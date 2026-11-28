@@ -16152,3 +16152,7 @@ src/auto/func_020a4bb0.c:
 src/auto/func_020ab178.c:
     complete
     .text       start:0x020ab178 end:0x020ab218
+
+src/auto/func_0201f640.c:
+    complete
+    .text       start:0x0201f640 end:0x0201f6c0
