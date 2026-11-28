@@ -6263,3 +6263,27 @@ src/auto/func_02072eb4.c:
 src/auto/func_02072ed4.c:
     complete
     .text       start:0x02072ed4 end:0x02072f10
+
+src/auto/func_020184d4.c:
+    complete
+    .text       start:0x020184d4 end:0x020185bc
+
+src/auto/func_02018cc8.c:
+    complete
+    .text       start:0x02018cc8 end:0x02018d50
+
+src/auto/func_02021540.c:
+    complete
+    .text       start:0x02021540 end:0x020216cc
+
+src/auto/func_020257d8.c:
+    complete
+    .text       start:0x020257d8 end:0x02025820
+
+src/auto/func_0202dc24.c:
+    complete
+    .text       start:0x0202dc24 end:0x0202dcb0
+
+src/auto/func_02043758.c:
+    complete
+    .text       start:0x02043758 end:0x02043880
