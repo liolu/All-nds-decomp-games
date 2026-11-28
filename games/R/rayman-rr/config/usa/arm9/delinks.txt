@@ -15467,3 +15467,19 @@ src/donor/FSi_FindPathCommand.c:
 src/donor/MakeWaveData.c:
     complete
     .text       start:0x020b3ea4 end:0x020b4734
+
+src/auto/FSi_InitRom.c:
+    complete
+    .text       start:0x0201440c end:0x020145ac
+
+src/auto/func_02071430.c:
+    complete
+    .text       start:0x02071430 end:0x020714d8
+
+src/auto/func_02071624.c:
+    complete
+    .text       start:0x02071624 end:0x020716e4
+
+src/auto/func_02071788.c:
+    complete
+    .text       start:0x02071788 end:0x02071818
