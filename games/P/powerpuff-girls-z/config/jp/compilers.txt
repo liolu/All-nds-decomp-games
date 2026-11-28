@@ -911,3 +911,8 @@ src/auto/func_02008dac.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
 src/auto/func_02008dd4.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
 src/auto/func_02008fbc.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
 src/auto/func_0204802c.c 1.2/sp2p3
+src/auto/func_0202765c.c 2.0/sp1p5 -O1,p -O2,p
+src/auto/func_02028688.c 2.0/sp1p5 -pid
+src/auto/func_02029f4c.c 2.0/sp1p5 -O1,p -O2,p
+src/auto/func_0203a980.c 2.0/sp1p5 -O1,p -O2,p
+src/auto/func_0203bbf8.c 2.0/sp1p5 -O1,p -O2,p
