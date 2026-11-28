@@ -2730,3 +2730,11 @@ src/donor/func_02113418.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/donor/func_021143bc.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/donor/func_02114c3c.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/auto/func_02108944.c 1.2/sp2p3
+src/auto/func_0200c340.c 1.2/sp2p3 -O4,s -flag no-opt_dead_assignments
+src/auto/func_02016a94.c 1.2/sp2p3 -O1 -O2,p
+src/auto/func_0206b8b4.c 1.2/sp2p3 -O4,s -O1,s
+src/auto/func_02070a48.c 1.2/sp2p3 -O4,s -flag no-opt_common_subs
+src/auto/func_02070ef0.c 2.0/sp1p5 -flag no-opt_arithtransformation
+src/auto/func_02077414.c 1.2/sp2p3 -flag no-opt_common_subs
+src/auto/func_02094738.c 2.0/sp1p5 -flag no-opt_dead_assignments
+src/auto/func_020b5698.c 1.2/b56 -flag no-opt_arithtransformation
