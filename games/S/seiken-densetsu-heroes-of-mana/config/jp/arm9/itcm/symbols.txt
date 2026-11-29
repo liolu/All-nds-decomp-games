@@ -258,7 +258,7 @@ func_01ffd4b8 kind:function(arm,size=0xc) addr:0x01ffd4b8
 func_01ffd4c4 kind:function(arm,size=0x4) addr:0x01ffd4c4
 func_01ffd4c8 kind:function(arm,size=0x4) addr:0x01ffd4c8
 func_01ffd50c kind:function(arm,size=0x14) addr:0x01ffd50c
-.L_01ffd540 kind:label(arm) addr:0x01ffd540 local
+lbl_01ffd540 kind:label(arm) addr:0x01ffd540
 func_01ffd71c kind:function(arm,size=0x58) addr:0x01ffd71c
 func_01ffd774 kind:function(arm,size=0x624) addr:0x01ffd774
 func_01ffdda0 kind:function(arm,size=0x560) addr:0x01ffdda0
