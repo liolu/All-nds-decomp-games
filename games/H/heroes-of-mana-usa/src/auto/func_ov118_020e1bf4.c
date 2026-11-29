@@ -1,0 +1,23 @@
+#include "m2c.h"
+
+M2C_UNK func_020096cc(s32, s32);         /* extern */
+M2C_UNK func_ov118_020e1b34(M2C_UNK);               /* extern */
+
+void func_ov118_020e1bf4(s32 arg0, s32 arg1) {
+    s32 var_r6;
+
+    var_r6 = 0;
+    if (arg0 > 0) {
+        return;
+    }
+    do {
+        func_ov118_020e1b34(2);
+        if (arg1 & 1) {
+            func_020096cc(0x0400006C, var_r6);
+        }
+        if (arg1 & 2) {
+            func_020096cc(0x0400106C, var_r6);
+        }
+        var_r6 -= 1;
+    } while (var_r6 >= arg0);
+}

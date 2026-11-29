@@ -1,0 +1,20 @@
+#include "m2c.h"
+typedef struct {
+    u32 a : 8;
+    u32 b : 24;
+    u8 p[0x22];
+    u16 h;
+} E;
+typedef struct {
+    u8 p[0x4fa];
+    u16 b : 1;
+} Q;
+extern u8 *data_ov119_020f2f48;
+void func_ov119_020edf94(void) {
+    E *e;
+    e                              = (E *) (data_ov119_020f2f48 + 0x20 + *(s32 *) (data_ov119_020f2f48 + 0xf0) * 0x18);
+    e->a                           = 0xf;
+    e                              = (E *) (data_ov119_020f2f48 + *(s32 *) (data_ov119_020f2f48 + 0xf0) * 0x18);
+    e->h                           = 0xffff;
+    ((Q *) data_ov119_020f2f48)->b = 1;
+}

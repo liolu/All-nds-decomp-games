@@ -1,0 +1,69 @@
+#include "m2c.h"
+
+typedef struct {
+    u8 p0;
+    u8 b1;
+    s16 h2;
+    u8 pad[4];
+    u32 lo : 8;
+    u32 f : 1;
+    u32 rest : 23;
+} Sw;
+typedef struct {
+    u8 pad[0xA10];
+    u32 st : 16;
+    u32 sthi : 16;
+    u32 a14;
+} Gw;
+typedef struct {
+    u32 w0;
+    u16 h4;
+    u16 pad;
+} Ent;
+extern Gw data_ov120_020f46bc;
+extern Ent data_ov120_020f4ecc[];
+extern void func_ov120_020ec230(void);
+extern void func_ov120_020ec28c(s32, s32, s32, s32);
+extern void func_ov120_020ec290(s32, s32, s32, s32);
+extern s32 func_ov120_020ed68c(s32);
+extern void func_ov120_020ec49c(s32, s32, s32, s32, s32, s32, s32, s32);
+extern void func_ov120_020edfc4(void *);
+extern void func_ov120_020ec200(s32, s32);
+
+static inline void GetPos(const Ent *oam, u32 *x, u32 *y) {
+    *x = (oam->w0 & 0x01ff0000) >> 16;
+    *y = oam->w0 & 0x000000ff;
+}
+static inline s32 GetEffect(const Ent *oam) {
+    s32 effect;
+    effect = oam->w0 & 0x00000300;
+    if (effect == 0x100 || effect == 0x300) {
+        return effect;
+    }
+    return effect | (oam->w0 & 0x30000000);
+}
+static inline s32 GetShape(const Ent *oam) {
+    return oam->w0 & (0x0000c000 | 0xc0000000);
+}
+static inline s32 GetCharName(const Ent *oam) {
+    return oam->h4 & 0x03ff;
+}
+
+void func_ov120_020efd94(void) {
+    s32 i;
+    Ent *e;
+    u32 px;
+    u32 py;
+    ((u32 *) &data_ov120_020f46bc)[3] = 1;
+    *(u32 *) 0x4001000 &= ~0xE000;
+    *(u32 *) 0x4001010 = 0;
+    func_ov120_020ec230();
+    for (i = 0, e = data_ov120_020f4ecc; i < 8; i++, e++) {
+        GetPos(e, &px, &py);
+        func_ov120_020ec49c(px, py, 0xF, GetCharName(e), GetEffect(e), GetShape(e), 1, 0);
+    }
+    func_ov120_020ec28c(0x80, 0x40, func_ov120_020ed68c(0x20) + 0x4E, 0);
+    func_ov120_020ec28c(0x80, 0x70, func_ov120_020ed68c(0x21) + 0x50, 0);
+    func_ov120_020ec28c(0x80, 0xA0, func_ov120_020ed68c(0x22) + 0x52, 0);
+    func_ov120_020ec200(0, 0x400);
+}

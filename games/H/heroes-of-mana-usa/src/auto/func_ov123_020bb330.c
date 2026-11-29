@@ -1,0 +1,29 @@
+/* compiler: 1.2/sp3 */
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef struct Rec {
+    u16 a;
+    u16 b;
+    u16 c;
+    u16 d;
+} Rec;
+typedef struct Tbl {
+    u8 b[14];
+} Tbl;
+extern Tbl data_ov123_020d8034;
+extern Rec data_ov123_020d80c8[];
+extern u8 data_ov123_020e4644;
+extern u8 data_ov123_020e464c;
+extern void func_ov123_020ae754(int, u16, u16, u16);
+void func_ov123_020bb330(void) {
+    Tbl tbl = data_ov123_020d8034;
+    int t   = tbl.b[data_ov123_020e4644];
+    Rec r;
+    if (t >= 3) {
+        func_ov123_020ae754(3, data_ov123_020d80c8[t].a, data_ov123_020d80c8[t].c, data_ov123_020d80c8[t].b);
+        return;
+    }
+    r = data_ov123_020d80c8[t];
+    r.b += data_ov123_020e464c * 0x1d;
+    func_ov123_020ae754(1, r.a, r.c, r.b);
+}

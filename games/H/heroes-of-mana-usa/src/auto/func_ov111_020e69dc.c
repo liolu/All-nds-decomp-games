@@ -1,0 +1,9 @@
+#include "m2c.h"
+
+M2C_UNK func_ov111_020e68cc();                      /* extern */
+extern void *data_ov111_020f1bb8;
+
+void func_ov111_020e69dc(void) {
+    func_ov111_020e68cc();
+    M2C_FIELD(data_ov111_020f1bb8, u16 *, 0x50C) = (u16) (M2C_FIELD(data_ov111_020f1bb8, u16 *, 0x50C) + 1);
+}

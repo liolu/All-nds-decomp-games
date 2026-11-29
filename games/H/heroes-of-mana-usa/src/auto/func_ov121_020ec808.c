@@ -1,0 +1,41 @@
+#include "m2c.h"
+
+typedef struct Q {
+    u16 x;
+    u16 y;
+    u16 t;
+    u16 v;
+} Q;
+typedef struct D {
+    u8 pad[0xa40];
+    u32 a;
+    u8 pad2[4];
+    u32 f0 : 24;
+    u32 f : 1;
+    u32 f1 : 7;
+} D;
+extern D data_ov121_020f6d40;
+void func_ov121_020ec75c(void);
+void func_02015278(void);
+s32 func_02015358(Q *);
+s32 func_ov121_020ead58(s32, s32, s32, s32, s32, s32);
+
+s32 func_ov121_020ec808(s32 n) {
+    Q q;
+    while (1) {
+        func_ov121_020ec75c();
+        do {
+            func_02015278();
+        } while (func_02015358(&q) != 0);
+        if (q.t == 1) {
+            if (q.v == 0) {
+                s32 t = func_ov121_020ead58(q.x, q.y, 0, 0x31, data_ov121_020f6d40.f, data_ov121_020f6d40.a);
+                if (t != n) {
+                    return 0;
+                }
+            }
+        } else {
+            return 1;
+        }
+    }
+}

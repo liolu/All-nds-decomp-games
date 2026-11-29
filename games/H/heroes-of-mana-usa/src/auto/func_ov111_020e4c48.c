@@ -1,0 +1,38 @@
+#include "m2c.h"
+
+extern void func_ov111_020e4ba8(void);
+extern void func_02015278(void);
+extern s32 func_02015358(void *);
+extern void *func_ov111_020e56fc(u16, u16, s32, s32, u32);
+
+typedef struct {
+    u8 pad[0x410];
+    u32 lo : 8;
+    u32 b : 1;
+    u32 hi : 23;
+} G;
+extern G data_ov111_020ec654;
+
+typedef struct {
+    u16 x;
+    u16 y;
+    u16 touch;
+    u16 valid;
+} TP;
+
+s32 func_ov111_020e4c48(void *arg0) {
+    TP tp;
+
+loop:
+    func_ov111_020e4ba8();
+    do {
+        func_02015278();
+    } while (func_02015358(&tp) != 0);
+    if (tp.touch == 1) {
+        if (tp.valid == 0 && func_ov111_020e56fc(tp.x, tp.y, 0, 0x10, data_ov111_020ec654.b) != arg0) {
+            return 0;
+        }
+        goto loop;
+    }
+    return 1;
+}

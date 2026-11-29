@@ -75,3 +75,183 @@ src/data/ov116_data_020e6552.c:
 src/data/ov116_data_020e6553.c:
     complete
     .data       start:0x020e6553 end:0x020e6554
+
+src/auto/func_ov116_020e2114.c:
+    complete
+    .text       start:0x020e2114 end:0x020e2150
+
+src/auto/func_ov116_020e2150.c:
+    complete
+    .text       start:0x020e2150 end:0x020e2184
+
+src/auto/func_ov116_020e2184.c:
+    complete
+    .text       start:0x020e2184 end:0x020e219c
+
+src/auto/func_ov116_020e219c.c:
+    complete
+    .text       start:0x020e219c end:0x020e21b4
+
+src/auto/func_ov116_020e14e0.c:
+    complete
+    .text       start:0x020e14e0 end:0x020e15a0
+
+src/auto/func_ov116_020e15a0.c:
+    complete
+    .text       start:0x020e15a0 end:0x020e16bc
+
+src/auto/func_ov116_020e16bc.c:
+    complete
+    .text       start:0x020e16bc end:0x020e1788
+
+src/auto/func_ov116_020e1d98.c:
+    complete
+    .text       start:0x020e1d98 end:0x020e1e84
+
+src/auto/func_ov116_020e2068.c:
+    complete
+    .text       start:0x020e2068 end:0x020e2114
+
+src/auto/func_ov116_020e21b4.c:
+    complete
+    .text       start:0x020e21b4 end:0x020e2258
+
+src/auto/func_ov116_020e2258.c:
+    complete
+    .text       start:0x020e2258 end:0x020e22c0
+
+src/auto/func_ov116_020e2310.c:
+    complete
+    .text       start:0x020e2310 end:0x020e23b4
+
+src/auto/func_ov116_020e27e4.c:
+    complete
+    .text       start:0x020e27e4 end:0x020e2810
+
+src/auto/func_ov116_020e2810.c:
+    complete
+    .text       start:0x020e2810 end:0x020e2850
+
+src/auto/func_ov116_020e2850.c:
+    complete
+    .text       start:0x020e2850 end:0x020e286c
+
+src/auto/func_ov116_020e2a60.c:
+    complete
+    .text       start:0x020e2a60 end:0x020e2af0
+
+src/auto/func_ov116_020e2b8c.c:
+    complete
+    .text       start:0x020e2b8c end:0x020e2c8c
+
+src/auto/func_ov116_020e3af0.c:
+    complete
+    .text       start:0x020e3af0 end:0x020e3b2c
+
+src/auto/func_ov116_020e3e94.c:
+    complete
+    .text       start:0x020e3e94 end:0x020e4030
+
+src/auto/func_ov116_020e4030.c:
+    complete
+    .text       start:0x020e4030 end:0x020e4160
+
+src/auto/func_ov116_020e42e4.c:
+    complete
+    .text       start:0x020e42e4 end:0x020e4354
+
+src/auto/func_ov116_020e3338.c:
+    complete
+    .text       start:0x020e3338 end:0x020e3404
+
+src/auto/func_ov116_020e3404.c:
+    complete
+    .text       start:0x020e3404 end:0x020e3448
+
+src/auto/func_ov116_020e3448.c:
+    complete
+    .text       start:0x020e3448 end:0x020e379c
+
+src/auto/func_ov116_020e3ab4.c:
+    complete
+    .text       start:0x020e3ab4 end:0x020e3af0
+
+src/auto/func_ov116_020e46a4.c:
+    complete
+    .text       start:0x020e46a4 end:0x020e4708
+
+src/auto/func_ov116_020e4708.c:
+    complete
+    .text       start:0x020e4708 end:0x020e476c
+
+src/auto/func_ov116_020e476c.c:
+    complete
+    .text       start:0x020e476c end:0x020e47cc
+
+src/auto/func_ov116_020e47cc.c:
+    complete
+    .text       start:0x020e47cc end:0x020e4830
+
+src/auto/func_ov116_020e4830.c:
+    complete
+    .text       start:0x020e4830 end:0x020e4894
+
+src/auto/func_ov116_020e4894.c:
+    complete
+    .text       start:0x020e4894 end:0x020e48f4
+
+src/auto/func_ov116_020e48f4.c:
+    complete
+    .text       start:0x020e48f4 end:0x020e49d4
+
+src/auto/func_ov116_020e52b8.c:
+    complete
+    .text       start:0x020e52b8 end:0x020e52f8
+
+src/auto/func_ov116_020e5434.c:
+    complete
+    .text       start:0x020e5434 end:0x020e551c
+
+src/auto/func_ov116_020e551c.c:
+    complete
+    .text       start:0x020e551c end:0x020e555c
+
+src/auto/func_ov116_020e555c.c:
+    complete
+    .text       start:0x020e555c end:0x020e559c
+
+src/auto/func_ov116_020e559c.c:
+    complete
+    .text       start:0x020e559c end:0x020e55c0
+
+src/auto/func_ov116_020e55c0.c:
+    complete
+    .text       start:0x020e55c0 end:0x020e5648
+
+src/auto/func_ov116_020e2cec.c:
+    complete
+    .text       start:0x020e2cec end:0x020e2e38
+
+src/auto/func_ov116_020e3238.c:
+    complete
+    .text       start:0x020e3238 end:0x020e32a0
+
+src/auto/func_ov116_020e32a0.c:
+    complete
+    .text       start:0x020e32a0 end:0x020e32c8
+
+src/auto/func_ov116_020e32c8.c:
+    complete
+    .text       start:0x020e32c8 end:0x020e3334
+
+src/auto/func_ov116_020e4608.c:
+    complete
+    .text       start:0x020e4608 end:0x020e4620
+
+src/auto/func_ov116_020e4620.c:
+    complete
+    .text       start:0x020e4620 end:0x020e4640
+
+src/auto/func_ov116_020e4640.c:
+    complete
+    .text       start:0x020e4640 end:0x020e46a4

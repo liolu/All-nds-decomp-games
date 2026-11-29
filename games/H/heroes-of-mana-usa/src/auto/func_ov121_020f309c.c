@@ -1,0 +1,50 @@
+#include "m2c.h"
+
+s32 func_0200a8e4();                             /* extern */
+s32 func_0200a860();                              /* extern */
+M2C_UNK func_0200acf4(M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK func_020096cc(s32, M2C_UNK);     /* extern */
+M2C_UNK func_02010294(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK func_0200acd8(s32, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
+M2C_UNK func_ov121_020e9aa8(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
+M2C_UNK func_ov121_020eb584(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
+M2C_UNK func_ov121_020ec608(M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK func_ov121_020ec6ac(M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK func_ov121_020f2b34();                      /* extern */
+s32 func_ov121_020f2c34(M2C_UNK);                   /* extern */
+extern M2C_UNK data_ov121_020f6d40;
+
+s32 func_ov121_020f309c(void) {
+    s32 temp_r4;
+    s32 temp_r5;
+
+    func_ov121_020ec6ac(-6, 1, 2);
+    func_ov121_020f2b34();
+    *(s16 *) 0x04000050 = 0;
+    func_0200acf4(0x04000050, 0x1B, -6);
+    func_020096cc(0x0400006C, 0);
+    func_02010294(M2C_FIELD(&data_ov121_020f6d40, s32 *, 0xA54), func_0200a860(), 0x800);
+    func_ov121_020e9aa8(0, 1, 2, 0, 3);
+    M2C_FIELD(&data_ov121_020f6d40, s32 *, 0) = 0x280;
+    M2C_FIELD(&data_ov121_020f6d40, s32 *, 0xA48) =
+        (s32) ((M2C_FIELD(&data_ov121_020f6d40, s32 *, 0xA48) | 0x40000000) & ~0x30000000);
+    M2C_FIELD((void *) 0x04000048, u16 *, 0)  = (u16) ((M2C_FIELD((void *) 0x04000048, u16 *, 0) & ~0x3F) | 0x1F);
+    M2C_FIELD((void *) 0x04000048, u16 *, 2)  = (u16) ((M2C_FIELD((void *) 0x04000048, u16 *, 2) & ~0x3F) | 0x3F);
+    M2C_FIELD((void *) 0x04000048, s16 *, -8) = 0x10F0;
+    M2C_FIELD((void *) 0x04000048, s16 *, -4) = 0x7098;
+    *(s32 *) 0x04000000                       = (*(s32 *) 0x04000000 & ~0xE000) | 0x2000;
+    func_ov121_020eb584(2, 0xE, 0x2A, 1, 2, 0);
+    temp_r4                                       = func_ov121_020f2c34(0);
+    M2C_FIELD(&data_ov121_020f6d40, s32 *, 0xA48) = (s32) (M2C_FIELD(&data_ov121_020f6d40, s32 *, 0xA48) & ~0x40000000);
+    *(s32 *) 0x04000000 &= ~0xE000;
+    func_ov121_020f2b34();
+    func_020096cc(0x0400006C, -6);
+    func_0200acf4(0x04000050, 0x1B, 0);
+    func_0200acd8(0x04000050, 4, 8, 9, 0xE);
+    func_ov121_020e9aa8(0, 0, 1, 2, 3);
+    *(s32 *) 0x04000000 = (*(s32 *) 0x04000000 & ~0x1F00) | 0x1F00;
+    temp_r5             = func_0200a860();
+    func_02010294(func_0200a8e4() + 0x800, temp_r5, 0x800);
+    func_ov121_020ec608(-6, 1, 2);
+    return temp_r4;
+}

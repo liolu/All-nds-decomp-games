@@ -1,3 +1,7 @@
     .text       start:0x020d0140 end:0x020d0868 kind:code align:32
     .ctor       start:0x020d0868 end:0x020d0868 kind:rodata align:4
     .bss        start:0x020d0880 end:0x020d0880 kind:bss align:32
+
+src/auto/func_ov005_020d0140.c:
+    complete
+    .text       start:0x020d0140 end:0x020d0158

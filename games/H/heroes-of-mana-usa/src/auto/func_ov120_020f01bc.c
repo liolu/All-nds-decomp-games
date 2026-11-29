@@ -1,0 +1,14 @@
+#include "m2c.h"
+
+extern M2C_UNK data_ov120_020f4208;
+extern M2C_UNK data_ov120_020f42b4;
+
+void func_ov120_020f01bc(s32 arg0) {
+    if (!(arg0 & 1)) {
+        M2C_FIELD(&data_ov120_020f4208, s32 *, 4) = (s32) (M2C_FIELD(&data_ov120_020f4208, s32 *, 4) & ~0x02000000);
+    }
+    if (arg0 & 2) {
+        return;
+    }
+    M2C_FIELD(&data_ov120_020f42b4, u16 *, 2) = (u16) (M2C_FIELD(&data_ov120_020f42b4, u16 *, 2) & ~1);
+}

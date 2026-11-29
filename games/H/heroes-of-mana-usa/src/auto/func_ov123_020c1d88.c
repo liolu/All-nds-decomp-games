@@ -1,0 +1,16 @@
+#include "m2c.h"
+
+M2C_UNK func_02010328(M2C_UNK, s32, M2C_UNK);     /* extern */
+s32 *func_ov123_020ca4ec(s32, M2C_UNK);             /* extern */
+s32 func_ov123_020cb6ac(M2C_UNK, M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
+extern s32 *data_ov123_020e469c;
+extern M2C_UNK func_ov123_020c1c88;
+
+void func_ov123_020c1d88(M2C_UNK arg0) {
+    s32 *temp_r0;
+
+    temp_r0             = func_ov123_020ca4ec(0x608, 4);
+    data_ov123_020e469c = temp_r0;
+    func_02010328(arg0, ((void *) ((u8 *) temp_r0 + 4)), 0x600);
+    *data_ov123_020e469c = func_ov123_020cb6ac(1, &func_ov123_020c1c88, 0, 0x78);
+}

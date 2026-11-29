@@ -1,0 +1,49 @@
+#include "m2c.h"
+
+extern s32 data_ov112_020eed90;
+void func_ov112_020e287c(void);
+void func_02015278(void);
+s32 func_02015358(u16 *);
+void func_020037e8(s32);
+
+void func_ov112_020e2a2c(s32 arg0) {
+    u16 res[4];
+    s32 cnt;
+
+    cnt = 0x12C;
+    while (1) {
+        func_ov112_020e287c();
+        if (data_ov112_020eed90 != 0) {
+            return;
+        }
+        do {
+            func_02015278();
+        } while (func_02015358(res) != 0);
+        if (res[2] != 1) {
+            break;
+        }
+        if (arg0 != 0) {
+            if (cnt-- < 0) {
+                return;
+            }
+        }
+    }
+    while (1) {
+        func_ov112_020e287c();
+        if (data_ov112_020eed90 != 0) {
+            return;
+        }
+        do {
+            func_02015278();
+        } while (func_02015358(res) != 0);
+        if (res[2] == 1 && res[3] == 0) {
+            func_020037e8(0x66);
+            return;
+        }
+        if (arg0 != 0) {
+            if (cnt-- < 0) {
+                return;
+            }
+        }
+    }
+}

@@ -1,0 +1,81 @@
+/* compiler: 1.2/sp3 */
+#include "m2c.h"
+
+typedef struct {
+    u8 pad0[0x14];
+    s32 cnt;
+    u8 *arr;
+    u8 pad1[1];
+    u8 b1d;
+} G;
+
+extern s32 func_ov123_02094a50(u8 *);
+extern s32 func_ov123_0209bd34(void);
+extern void func_ov123_02094378(s32, u8 *, void *);
+extern s32 func_02024d8c(void *, void *);
+extern void func_ov123_02094390(u8 *, s32);
+extern void func_ov123_020949e0(u8 *);
+extern s32 func_ov123_02094a5c(u8 *);
+extern s32 func_ov123_020943cc(s32, u8 *);
+extern s32 func_ov123_0209c688(u8 *, s32, s32);
+extern void func_ov123_0209cc3c(s32);
+extern G *data_ov123_020e18bc;
+
+void func_ov123_0209bf40(s32 unused, u8 *a1) {
+    s32 i;
+    s32 n;
+    s32 sp4;
+    s32 found;
+    s32 off;
+    u8 sp8[0x1C];
+    G *g;
+    s32 sp0;
+    s32 r6;
+
+    found = 0;
+    sp0   = 1;
+    if (*(s32 *) a1 != 0) {
+        return;
+    }
+    i = 0;
+    g = data_ov123_020e18bc;
+    n = g->cnt;
+    if (n > 0) {
+        off = 0;
+        sp4 = 1;
+        do {
+            if (func_ov123_02094a50(g->arr + off) == 1) {
+                func_ov123_02094378(func_ov123_0209bd34(), data_ov123_020e18bc->arr + off, sp8);
+                if (func_02024d8c(sp8, a1 + 0x8E) == 0) {
+                    func_ov123_02094390(data_ov123_020e18bc->arr + off, *(s32 *) (a1 + 4));
+                    func_ov123_020949e0(data_ov123_020e18bc->arr + off);
+                    found = 1;
+                }
+            } else if (func_ov123_02094a50(data_ov123_020e18bc->arr + off) == 3 ||
+                       func_ov123_02094a50(data_ov123_020e18bc->arr + off) == 2) {
+                if (func_ov123_02094a5c(data_ov123_020e18bc->arr + off) == 1) {
+                    sp0 = 0;
+                } else {
+                    r6 = *(s32 *) (a1 + 4);
+                    if (r6 == func_ov123_020943cc(func_ov123_0209bd34(), data_ov123_020e18bc->arr + off)) {
+                        func_ov123_02094390(data_ov123_020e18bc->arr + off, r6);
+                        func_ov123_020949e0(data_ov123_020e18bc->arr + off);
+                        found = sp4;
+                    }
+                }
+            }
+            i++;
+            g = data_ov123_020e18bc;
+            n = g->cnt;
+            off += 12;
+        } while (i < n);
+    }
+    if (found == 0) {
+        return;
+    }
+    r6 = func_ov123_0209c688(g->arr, n, *(s32 *) (a1 + 4));
+    if (sp0 != 0) {
+        func_ov123_0209cc3c(r6);
+    }
+    data_ov123_020e18bc->b1d = 1;
+}

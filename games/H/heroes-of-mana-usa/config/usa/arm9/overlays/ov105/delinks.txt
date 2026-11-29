@@ -5,3 +5,7 @@
 src/data/ov105_bss_020d08e0.c:
     complete
     .bss        start:0x020d08e0 end:0x020d0900
+
+src/auto/func_ov105_020d017c.c:
+    complete
+    .text       start:0x020d017c end:0x020d0484

@@ -1,0 +1,96 @@
+#include "m2c.h"
+
+typedef struct {
+    u32 w0;
+    u16 h4;
+    u16 h6;
+} Ent;
+
+typedef struct {
+    u32 b0 : 1;
+    u32 b1 : 1;
+    u32 b2 : 1;
+    u32 f3 : 9;
+    u32 v : 9;
+    u32 r21 : 11;
+} Row;
+
+typedef struct {
+    Row rows[259];
+    u8 p40c;
+    u8 first;
+    u8 pad40e[6];
+    u32 c0 : 8;
+    u32 more : 1;
+    u32 c9 : 23;
+} D1;
+
+typedef struct {
+    u8 pad[0xe];
+    s16 sy;
+} D2;
+
+void func_ov115_020e36e0(s32, s32, s32, s32);
+void func_ov115_020e7354(u32, s32, s32, s32, s32, s32, s32);
+void func_ov115_020e38d8(s32, s32, s32, s32, s32, s32, s32, s32);
+
+extern D1 data_ov115_020e8d1c;
+extern D2 data_ov115_020e911c;
+extern Ent data_ov115_020e9650[12][8];
+
+static inline void GetPos(const Ent *oam, u32 *x, s32 *y) {
+    *x = (oam->w0 & 0x01ff0000) >> 16;
+    *y = oam->w0 & 0x000000ff;
+}
+static inline s32 GetEffect(const Ent *oam) {
+    s32 effect;
+    effect = oam->w0 & 0x00000300;
+    if (effect == 0x100 || effect == 0x300) {
+        return effect;
+    }
+    return effect | (oam->w0 & 0x30000000);
+}
+static inline s32 GetShape(const Ent *oam) {
+    return oam->w0 & (0x0000c000 | 0xc0000000);
+}
+static inline s32 GetCharName(const Ent *oam) {
+    return oam->h4 & 0x03ff;
+}
+
+void func_ov115_020e4d48(void) {
+    u32 i;
+    s32 j;
+    s32 y;
+    s32 c;
+    u32 px;
+    s32 py;
+    Ent *e;
+
+    for (i = 0; i < data_ov115_020e8d1c.more + 6; i++) {
+        if (data_ov115_020e8d1c.rows[data_ov115_020e8d1c.first + i].b1 == 0) {
+            continue;
+        }
+        y = data_ov115_020e911c.sy + 0x30 + i * 0x18;
+        if (data_ov115_020e8d1c.rows[data_ov115_020e8d1c.first + i].b0 != 0) {
+            func_ov115_020e36e0(0x12, y + 10, 0x53, 1);
+        }
+        if (data_ov115_020e8d1c.rows[data_ov115_020e8d1c.first + i].v < 100) {
+            func_ov115_020e7354(data_ov115_020e8d1c.rows[data_ov115_020e8d1c.first + i].v, 0xe, y + 2, 2, 0, 1,
+                                data_ov115_020e8d1c.rows[data_ov115_020e8d1c.first + i].b2 * 10 + 0x30);
+        } else {
+            func_ov115_020e7354(data_ov115_020e8d1c.rows[data_ov115_020e8d1c.first + i].v, 10, y + 2, 3, 0, 1,
+                                data_ov115_020e8d1c.rows[data_ov115_020e8d1c.first + i].b2 * 10 + 0x30);
+        }
+        if (data_ov115_020e8d1c.rows[data_ov115_020e8d1c.first + i].b2 != 0) {
+            c = 0xd;
+        } else {
+            c = 0xf;
+        }
+        for (j = 0; j < 6; j++) {
+            e = &data_ov115_020e9650[(s32) (data_ov115_020e8d1c.first + i) % 12][j];
+            GetPos(e, &px, &py);
+            func_ov115_020e38d8(px + 0x20, py + y - 4, c, GetCharName(e), GetEffect(e), GetShape(e), 1, 0);
+        }
+        func_ov115_020e36e0(0x76, y + 2, data_ov115_020e8d1c.rows[data_ov115_020e8d1c.first + i].b2 + 0x2e, 1);
+    }
+}

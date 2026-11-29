@@ -1,0 +1,55 @@
+#include "m2c.h"
+
+typedef struct {
+    u16 x;
+    u16 y;
+    u16 touch;
+    u16 valid;
+} TpSample;
+
+typedef struct {
+    u8 pad0[0xa40];
+    s32 a40;
+    u32 pad44;
+    u32 pad48 : 24;
+    u32 bit : 1;
+    u32 rest : 7;
+} G121;
+
+typedef struct {
+    u8 pad[0xc];
+    u32 p : 26;
+    u32 q : 3;
+    u32 r : 3;
+} G0;
+
+extern G121 data_ov121_020f6d40;
+extern G0 *data_ov000_02051548;
+extern void func_ov121_020ec75c(void);
+extern void func_02015278(void);
+extern s32 func_02015358(TpSample *);
+extern s32 func_ov121_020ead58(u16, u16, s32, s32, s32, s32);
+
+s32 func_ov121_020ec8a4(s32 arg0) {
+    TpSample s;
+    s32 t;
+    while (1) {
+        func_ov121_020ec75c();
+        do {
+            func_02015278();
+        } while (func_02015358(&s) != 0);
+        if (s.touch == 1) {
+            if (s.valid == 0) {
+                t = func_ov121_020ead58(s.x, s.y, 0, 0x31, data_ov121_020f6d40.bit, data_ov121_020f6d40.a40);
+                if (t != arg0) {
+                    return 0;
+                }
+            }
+        } else {
+            return 1;
+        }
+        if (data_ov000_02051548 != 0 && data_ov000_02051548->q != 0) {
+            return 0;
+        }
+    }
+}

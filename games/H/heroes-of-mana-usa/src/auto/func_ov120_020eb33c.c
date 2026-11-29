@@ -1,0 +1,44 @@
+#include "m2c.h"
+typedef struct {
+    u16 a;
+    u16 b;
+    u16 touch;
+    u16 valid;
+} TP;
+void func_ov120_020eb1ec(void);
+void func_02015278(void);
+s32 func_02015358(TP *);
+void func_020037e8(s32);
+void func_ov120_020eb33c(s32 wait) {
+    TP t;
+    s32 cnt = 0x12c;
+    for (;;) {
+        func_ov120_020eb1ec();
+        do {
+            func_02015278();
+        } while (func_02015358(&t) != 0);
+        if (t.touch != 1) {
+            break;
+        }
+        if (wait != 0) {
+            if (cnt-- < 0) {
+                return;
+            }
+        }
+    }
+    for (;;) {
+        func_ov120_020eb1ec();
+        do {
+            func_02015278();
+        } while (func_02015358(&t) != 0);
+        if (t.touch == 1 && t.valid == 0) {
+            func_020037e8(0x66);
+            return;
+        }
+        if (wait != 0) {
+            if (cnt-- < 0) {
+                return;
+            }
+        }
+    }
+}

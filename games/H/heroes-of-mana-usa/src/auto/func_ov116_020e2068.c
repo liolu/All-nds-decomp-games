@@ -1,0 +1,31 @@
+#include "m2c.h"
+typedef struct S {
+    u8 pad[0x590];
+    void *buf[3];
+} S;
+typedef struct T {
+    u8 pad[0x5b0];
+    void *a;
+    void *b;
+    void *c;
+} T;
+extern S data_ov116_020e7188;
+extern T data_ov116_020e7168;
+extern void *func_0200ed38(u32, s32, s32);
+extern void func_0200ee40(u32, s32, void *);
+s32 func_ov116_020e2068(void) {
+    s32 i;
+    for (i = 0; i < 3; i++) {
+        data_ov116_020e7188.buf[i] = func_0200ed38(0, -1, 0x800);
+    }
+    if (data_ov116_020e7168.a != 0 && data_ov116_020e7168.b != 0 && data_ov116_020e7168.c != 0) {
+    } else {
+        for (i = 0; i < 3; i++) {
+            if (data_ov116_020e7188.buf[i] != 0) {
+                func_0200ee40(0, -1, data_ov116_020e7188.buf[i]);
+            }
+        }
+        return 0;
+    }
+    return 1;
+}

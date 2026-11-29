@@ -1,0 +1,50 @@
+/* near: 8 diffs with profile "2.0/sp1p5 -O4,s" */
+#include "m2c.h"
+
+extern s32 func_ov123_020ceef8(void *);
+extern s32 func_ov123_020cef0c(void *);
+extern u8 *func_ov123_020cef20(void *, s32);
+extern s16 func_ov123_020cef44(u16);
+
+void func_ov123_020cf4a0(u8 *arg0, void *arg1) {
+    u8 *row2;
+    s32 i2;
+    s32 j2;
+    u8 *row;
+    s32 i;
+    s16 v;
+    s32 j;
+    u8 *temp_r0;
+
+    temp_r0               = func_ov123_020cef20(arg1, 8);
+    *(u16 *) (arg0 + 4)   = *(u16 *) (temp_r0 + 0);
+    arg0[6]               = temp_r0[2];
+    arg0[7]               = temp_r0[3];
+    *(u16 *) (arg0 + 8)   = *(u16 *) (temp_r0 + 4);
+    arg0[0xA]             = temp_r0[6];
+    arg0[0xB]             = temp_r0[7];
+    *(s32 *) (arg0 + 0xC) = func_ov123_020cef0c(arg1);
+    i                     = 0;
+    do {
+        j = 0;
+
+        do {
+            v                                    = func_ov123_020cef44((u16) func_ov123_020ceef8(arg1));
+            ((s16(*)[0x100])(arg0 + 0x10))[i][j] = v;
+            j += 1;
+        } while (j < 0x100);
+        i += 1;
+    } while (i < 6);
+    *(s32 *) (arg0 + 0xC10) = func_ov123_020cef0c(arg1);
+    i2                      = 0;
+    do {
+        j2 = 0;
+
+        do {
+            v                                       = func_ov123_020cef44((u16) func_ov123_020ceef8(arg1));
+            ((s16(*)[0x100])(arg0 + 0xC14))[i2][j2] = v;
+            j2 += 1;
+        } while (j2 < 0x100);
+        i2 += 1;
+    } while (i2 < 6);
+}

@@ -26,3 +26,27 @@ src/data/ov108_data_020da3d8.c:
 src/data/ov108_data_020da3dc.c:
     complete
     .data       start:0x020da3dc end:0x020da600
+
+src/auto/func_ov108_020d800c.c:
+    complete
+    .text       start:0x020d800c end:0x020d8014
+
+src/auto/func_ov108_020d8354.c:
+    complete
+    .text       start:0x020d8354 end:0x020d835c
+
+src/auto/func_ov108_020d8660.c:
+    complete
+    .text       start:0x020d8660 end:0x020d8668
+
+src/auto/func_ov108_020d8714.c:
+    complete
+    .text       start:0x020d8714 end:0x020d871c
+
+src/auto/func_ov108_020d872c.c:
+    complete
+    .text       start:0x020d872c end:0x020d8734
+
+src/auto/func_ov108_020d87e0.c:
+    complete
+    .text       start:0x020d87e0 end:0x020d87e8

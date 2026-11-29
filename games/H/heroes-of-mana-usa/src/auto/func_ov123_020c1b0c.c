@@ -1,0 +1,43 @@
+/* compiler: 1.2/sp3 */
+#include "m2c.h"
+
+typedef struct Own {
+    u8 color;
+    u8 pad1;
+    u8 month, day;
+    u16 nick[10];
+    u16 nickLen;
+    u16 comment[26];
+    u16 commentLen;
+} Own;
+extern u8 data_ov123_020e4698;
+void func_ov123_020c1a48(void);
+void func_ov123_020ae8d8(s32);
+void func_ov123_020ae530(s32);
+void func_0200fbd0(Own *);
+void func_0201027c(s32, void *, s32);
+void func_02010294(void *, void *, s32);
+void func_ov123_020ae3b4(void *, s32);
+void func_ov123_020adaa0(s32);
+void func_ov123_020c4964(void (*)(void));
+void func_ov123_020c36bc(s32);
+void func_ov123_020b2410(void (*)(void));
+void func_ov123_020c1628(void);
+void func_ov123_020c1a0c(void);
+
+void func_ov123_020c1b0c(void) {
+    u16 name[11];
+    Own own;
+    data_ov123_020e4698 = 0;
+    func_ov123_020c1a48();
+    func_ov123_020ae8d8(8);
+    func_ov123_020ae530(2);
+    func_0200fbd0(&own);
+    func_0201027c(0, name, 0x16);
+    func_02010294(own.nick, name, own.nickLen * 2);
+    func_ov123_020ae3b4(name, 0x28);
+    func_ov123_020adaa0(0);
+    func_ov123_020c4964(func_ov123_020c1628);
+    func_ov123_020c36bc(0xb);
+    func_ov123_020b2410(func_ov123_020c1a0c);
+}

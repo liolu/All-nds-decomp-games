@@ -1,0 +1,77 @@
+/* compiler: 2.0/sp1p5 -flag no-opt_propagation */
+#include "m2c.h"
+
+typedef struct TP {
+    u16 x;
+    u16 y;
+    u16 touch;
+    u16 valid;
+} TP;
+
+typedef struct G {
+    u8 pad[0x4F8];
+    u16 st;
+    u16 fl : 1;
+} G;
+
+typedef struct Gl {
+    G *g;
+    u8 pad[8];
+    s32 f0C;
+} Gl;
+
+typedef struct F {
+    u8 pad[0x34];
+    u32 f34;
+} F;
+
+void func_02015278(void);
+s32 func_02015358(TP *);
+void func_020037e8(s32);
+s32 func_ov119_020edf58(s32);
+extern F data_ov119_020f2238;
+extern Gl data_ov119_020f2f48;
+
+void func_ov119_020efcb0(void) {
+    TP tp;
+    s32 temp_r4;
+    s32 temp_r5;
+    s32 temp_r6;
+    s32 temp_r7;
+    u32 key;
+    u16 x;
+    u16 y;
+
+    func_ov119_020edf58(1);
+    temp_r4 = func_ov119_020edf58(3);
+    temp_r5 = func_ov119_020edf58(5);
+    temp_r6 = temp_r4 + func_ov119_020edf58(7);
+    temp_r7 = temp_r5 + func_ov119_020edf58(9);
+    data_ov119_020f2238.f34 |= 0x4000;
+    do {
+        func_02015278();
+    } while (func_02015358(&tp) != 0);
+    {
+        s32 z                   = 0;
+        u16 touch               = tp.touch;
+        data_ov119_020f2f48.f0C = z;
+        x                       = tp.x;
+        y                       = tp.y;
+        if (touch == 1 && tp.valid == 0) {
+            if (x > temp_r4 && x < temp_r6 && y > temp_r5 && y < temp_r7) {
+                func_020037e8(0x65);
+                data_ov119_020f2f48.g->st += 0xB;
+                data_ov119_020f2238.f34 &= ~0x4000;
+                return;
+            }
+        }
+    }
+    key = (u16) (((*(u16 *) 0x04000130 | *(u16 *) 0x027FFFA8) ^ 0x2FFF) & 0x2FFF);
+    if (func_ov119_020edf58(1) & 0x3FF & key) {
+        data_ov119_020f2f48.f0C = 1;
+        data_ov119_020f2f48.g->st += 0xB;
+        data_ov119_020f2238.f34 &= ~0x4000;
+        return;
+    }
+    data_ov119_020f2f48.g->fl = 1;
+}

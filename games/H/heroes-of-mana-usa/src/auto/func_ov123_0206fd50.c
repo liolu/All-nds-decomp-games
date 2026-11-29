@@ -1,0 +1,44 @@
+/* compiler: 1.2/sp2p3 */
+#include "m2c.h"
+
+typedef struct ThrInfo {
+    u32 pad;
+    s32 f4;
+} ThrInfo;
+
+extern ThrInfo data_02038660;
+extern volatile s32 data_ov123_020df1d8;
+extern s32 data_ov123_020df1e0;
+extern volatile s32 data_ov123_020df204;
+extern u8 *data_ov123_020df208;
+extern volatile s32 data_ov123_020df20c;
+s32 func_0200fa98(void);
+void func_0200faac(s32);
+void func_0200dd50(s32);
+
+u8 *func_ov123_0206fd50(s32 *arg0) {
+    s32 saved;
+    u8 *buf;
+    u16 v;
+    saved = func_0200fa98();
+    if (data_ov123_020df1e0 == data_ov123_020df1d8) {
+        do {
+            data_ov123_020df204 = data_02038660.f4;
+            func_0200dd50(0);
+            data_ov123_020df204 = 0;
+        } while (data_ov123_020df1e0 == data_ov123_020df1d8);
+    }
+    func_0200faac(saved);
+    buf = data_ov123_020df208;
+    do {
+        if ((u32) (data_ov123_020df20c - data_ov123_020df1e0) < 2U) {
+            data_ov123_020df1e0 = 0;
+        }
+        v = *(u16 *) (buf + data_ov123_020df1e0);
+        if (v == 0) {
+            data_ov123_020df1e0 = 0;
+        }
+    } while (v == 0);
+    *arg0 = v - 2;
+    return data_ov123_020df208 + data_ov123_020df1e0 + 2;
+}

@@ -1,0 +1,9 @@
+/* compiler: 1.2/sp2p3 */
+#include "m2c.h"
+
+M2C_UNK func_0201ac44(s32, s32, M2C_UNK); /* extern */
+extern s32 data_ov123_020e46e8;
+
+void func_ov123_020c6684(M2C_UNK arg0) {
+    func_0201ac44(data_ov123_020e46e8 + 0x13E0, data_ov123_020e46e8 + 0x1C00, arg0);
+}

@@ -30,3 +30,31 @@ src/data/ov107_data_020e0dd8.c:
 src/data/ov107_data_020e0ddc.c:
     complete
     .data       start:0x020e0ddc end:0x020e14e0
+
+src/auto/func_ov107_020d800c.c:
+    complete
+    .text       start:0x020d800c end:0x020d8014
+
+src/auto/func_ov107_020d8354.c:
+    complete
+    .text       start:0x020d8354 end:0x020d835c
+
+src/auto/func_ov107_020d8660.c:
+    complete
+    .text       start:0x020d8660 end:0x020d8668
+
+src/auto/func_ov107_020d8714.c:
+    complete
+    .text       start:0x020d8714 end:0x020d871c
+
+src/auto/func_ov107_020d872c.c:
+    complete
+    .text       start:0x020d872c end:0x020d8734
+
+src/auto/func_ov107_020d87e0.c:
+    complete
+    .text       start:0x020d87e0 end:0x020d87e8
+
+src/auto/func_ov107_020dfe50.c:
+    complete
+    .text       start:0x020dfe50 end:0x020dff90

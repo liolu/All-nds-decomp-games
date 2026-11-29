@@ -1,0 +1,16 @@
+/* compiler: 1.2/sp3 */
+#include "m2c.h"
+
+s32 func_02018f84();                         /* extern */
+M2C_UNK func_ov123_020ca49c(s32 *);                 /* extern */
+extern s32 data_ov123_020e46ac;
+
+void func_ov123_020c29e0(void) {
+    if (data_ov123_020e46ac == 0) {
+        return;
+    }
+    do {
+
+    } while (func_02018f84() != 0x8000);
+    func_ov123_020ca49c(&data_ov123_020e46ac);
+}
