@@ -3285,3 +3285,100 @@ src/auto/func_ov111_020e21f0.c 2.0/sp1p5 -flag no-opt_arithtransformation
 src/auto/func_ov116_020e4374.c 2.0/sp1p5 -proc v5t
 src/auto/func_ov123_02082478.c 1.2/sp3 -flag no-opt_propagation
 src/auto/func_ov018_020d0bbc.c 2.0/sp1p5 -O2,p
+src/auto/SetBigTrans.c 2.0/sp1p5 -profile
+src/auto/func_ov123_020bfc4c.c 1.2/sp3
+src/auto/func_ov123_020bffa0.c 1.2/sp3
+src/auto/SetToGoThere.c 2.0/sp1p5 -profile
+src/auto/func_ov123_0207b35c.c 2.0/sp1p5
+src/auto/func_ov123_0208be3c.c 1.2/sp3 -flag no-opt_propagation
+src/auto/func_ov123_02091208.c 1.2/sp3
+src/auto/func_ov123_020ce504.c 2.0/sp1p5
+src/auto/CallOtherPersonProgramOnStandAlone.c 2.0/sp1p5 -profile
+src/auto/func_ov123_0208ed38.c 1.2/sp3 -flag no-opt_dead_assignments
+src/auto/func_ov123_0209a704.c 1.2/sp3
+src/auto/ReadFontheaderAndHaba.c 2.0/sp1p5 -profile
+src/auto/func_ov123_020a5810.c 1.2/sp3
+src/auto/checkMakeUnitKazuByRace.c 2.0/sp1p5 -profile
+src/auto/func_02007d7c.c 1.2/sp3
+src/auto/func_ov123_02072758.c 1.2/sp2p3
+src/auto/func_ov123_02074edc.c 1.2/sp2p3
+src/auto/func_ov123_020b9ac8.c 1.2/sp2p3
+src/auto/func_ov123_020c0334.c 2.0/sp1p5
+src/auto/func_ov123_020c5e0c.c 1.2/sp3 -flag no-opt_propagation
+src/auto/func_ov123_020cc134.c 2.0/sp1p5
+src/auto/rectCutModel.c 2.0/sp1p5 -profile
+src/auto/func_ov111_020e571c.c 2.0/sp1p5
+src/auto/func_ov123_0206ebe0.c 1.2/sp2p3
+src/auto/func_ov123_02078824.c 1.2/sp2p3
+src/auto/GetNowUnitKazuByUnitType.c 2.0/sp1p5 -profile
+src/auto/ChgIconButton.c 2.0/sp1p5 -profile
+src/auto/func_ov123_02072870.c 1.2/sp2p3
+src/auto/GetUnitTypeByNo.c 2.0/sp1p5 -profile
+src/auto/func_ov004_020c29f4.cpp 2.0/sp1p5
+src/auto/func_ov114_020e540c.c 2.0/sp1p5
+src/auto/func_ov115_020e7cac.c 2.0/sp1p5
+src/auto/func_ov122_0205d6d8.c 2.0/sp1p5
+src/auto/func_ov123_0206c040.c 1.2/sp2p3
+src/auto/func_ov123_020767c4.c 1.2/sp3 -O2,p
+src/auto/func_ov123_020a9f20.c 1.2/sp3 -thumb
+src/auto/func_ov123_020b0474.c 1.2/sp3
+src/auto/func_ov123_020adfe4.c 1.2/sp3
+src/auto/func_ov123_020c2c78.c 1.2/sp3
+src/auto/func_ov004_020bd0d8.c 2.0/sp1p5
+src/auto/func_ov004_020c9710.cpp 2.0/sp1p5 -flag no-opt_propagation
+src/auto/func_ov111_020e1c90.c 2.0/sp1p5
+src/auto/func_ov116_020e4914.c 2.0/sp1p5
+src/auto/func_ov123_0206d584.c 1.2/sp2p3 -flag no-opt_common_subs
+src/auto/func_ov123_020720f4.c 1.2/sp2p3
+src/auto/func_ov123_0208f5b0.c 1.2/sp3 -flag no-opt_propagation
+src/auto/checkConnect.c 2.0/sp1p5 -profile
+src/auto/ChgPalletToDarkByHP.c 2.0/sp1p5 -profile
+src/auto/func_ov123_02089944.c 1.2/sp3
+src/auto/GetType_around2.c 1.2/sp3 -profile
+src/auto/MemoStoryFlag.c 2.0/sp1p5 -profile
+src/auto/MovieMoveGo.c 2.0/sp1p5 -profile -flag no-opt_strength_reduction
+src/auto/MovingGameGo.c 2.0/sp1p5 -profile
+src/auto/SearchCanUseObjPalNo.c 2.0/sp1p5 -profile
+src/auto/func_ov112_020e40e8.c 2.0/sp1p5
+src/auto/func_ov112_020e7b40.c 2.0/sp1p5
+src/auto/func_ov123_020948ac.c 1.2/sp3
+src/auto/PutOneDamageHpRecover.c 2.0/sp1p5 -profile
+src/auto/func_ov096_020d03d0.c 2.0/sp1p5
+src/auto/func_ov119_020ebbbc.c 2.0/sp1p5
+src/auto/func_ov122_0205e778.c 2.0/sp1p5
+src/auto/GetType_fun.c 2.0/sp1p5 -profile
+src/auto/GetUnitOfFunc.c 2.0/sp1p5 -profile
+src/auto/func_ov112_020e4188.c 2.0/sp1p5 -flag no-opt_strength_reduction
+src/auto/func_ov115_020e3990.c 2.0/sp1p5 -flag no-opt_strength_reduction
+src/auto/func_ov123_02069df4.c 1.2/sp3
+src/auto/DeleteHelpInShip.c 2.0/sp1p5 -profile
+src/auto/func_ov114_020e3318.c 2.0/sp1p5
+src/auto/func_ov123_02069670.c 1.2/sp3
+src/auto/func_ov123_020cb7dc.c 1.2/sp3
+src/auto/SetATTACK_RagTime.c 2.0/sp1p5 -profile
+src/auto/ClearBtlBgVramMap.c 2.0/sp1p5 -profile
+src/auto/func_ov123_020c3944.c 1.2/sp3
+src/auto/func_ov123_020c3a1c.c 1.2/sp3
+src/auto/func_ov123_020c3af4.c 1.2/sp3
+src/auto/GetHowManyCariSt.c 2.0/sp1p5 -profile
+src/auto/func_ov123_0208f010.c 1.2/sp3
+src/auto/func_ov123_02090ba8.c 1.2/sp3
+src/auto/DelCheckWindowByGunUnit.c 2.0/sp1p5 -profile -O1
+src/auto/func_ov123_02069708.c 1.2/sp3
+src/auto/MoveScriptAlphaChg.c 2.0/sp1p5 -profile
+src/auto/func_ov123_020c6cdc.c 1.2/sp3
+src/auto/getNameString.c 2.0/sp1p5 -profile
+src/auto/func_ov112_020e6894.c 2.0/sp1p5 -flag no-opt_propagation
+src/auto/func_ov119_020eb8ec.c 2.0/sp1p5
+src/auto/func_ov119_020efcd0.c 2.0/sp1p5 -flag no-opt_propagation
+src/auto/func_ov123_0209bf40.c 1.2/sp3
+src/auto/func_ov123_020cf4a0.c 2.0/sp1p5
+src/auto/func_ov111_020e4bc8.c 2.0/sp1p5 -flag no-opt_dead_assignments
+src/auto/func_ov123_02068c28.c 1.2/sp2p3 -flag no-opt_strength_reduction
+src/auto/SetShisetuLevelBySeireiKazu.c 2.0/sp1p5 -profile
+src/auto/func_ov117_020e1b48.c 2.0/sp1p5
+src/auto/func_ov117_020e6590.c 2.0/sp1p5
+src/auto/MakeScreenAfterOverLay.c 2.0/sp1p5 -profile
+src/auto/PutAll_Anything_SyouriHaibokuJouken.c 2.0/sp1p5 -profile
+src/auto/PutK_UNITstatus.c 2.0/sp1p5 -profile
+src/auto/putOneSelUnitKazuIcon.c 2.0/sp1p5 -profile

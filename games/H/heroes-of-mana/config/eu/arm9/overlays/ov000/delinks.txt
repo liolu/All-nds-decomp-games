@@ -320,9 +320,6 @@ src/data/ov000_profrec_02051180.c:
     complete
     .data       start:0x02051180 end:0x02051190
 
-src/data/ov000_profrec_02051190.c:
-    complete
-    .data       start:0x02051190 end:0x020511a8
 
 
 
@@ -380,13 +377,7 @@ src/data/ov000_profrec_020513a8.c:
     .data       start:0x020513a8 end:0x020513bc
 
 
-src/data/ov000_profrec_020513d4.c:
-    complete
-    .data       start:0x020513d4 end:0x020513e8
 
-src/data/ov000_profrec_020513f8.c:
-    complete
-    .data       start:0x020513f8 end:0x02051408
 
 src/data/ov000_profrec_02051408.c:
     complete
@@ -968,3 +959,18 @@ src/auto/Sample_SetUp2PlayerVS.c:
 src/data/ov000_profpad_020506a6.c:
     complete
     .data       start:0x020506a6 end:0x020506a8
+
+src/auto/ReadFontheaderAndHaba.c:
+    complete
+    .text       start:0x0204a7b4 end:0x0204a904
+    .data       start:0x02051190 end:0x020511a8
+
+src/auto/ClearBtlBgVramMap.c:
+    complete
+    .text       start:0x0204e5a4 end:0x0204e604
+    .data       start:0x020513d4 end:0x020513e8
+
+src/auto/getNameString.c:
+    complete
+    .text       start:0x0204e690 end:0x0204e6e0
+    .data       start:0x020513f8 end:0x02051408

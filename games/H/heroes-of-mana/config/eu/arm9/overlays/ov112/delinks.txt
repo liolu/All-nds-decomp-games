@@ -491,3 +491,27 @@ src/auto/func_ov112_020e64bc.c:
 src/auto/func_ov112_020e8f9c.c:
     complete
     .text       start:0x020e8f9c end:0x020e9094
+
+src/auto/func_ov112_020e5be0.c:
+    complete
+    .text       start:0x020e5be0 end:0x020e6004
+
+src/auto/func_ov112_020e9ba8.c:
+    complete
+    .text       start:0x020e9ba8 end:0x020ea514
+
+src/auto/func_ov112_020e40e8.c:
+    complete
+    .text       start:0x020e40e8 end:0x020e4188
+
+src/auto/func_ov112_020e7b40.c:
+    complete
+    .text       start:0x020e7b40 end:0x020e7bc8
+
+src/auto/func_ov112_020e4188.c:
+    complete
+    .text       start:0x020e4188 end:0x020e422c
+
+src/auto/func_ov112_020e6894.c:
+    complete
+    .text       start:0x020e6894 end:0x020e6940

@@ -779,3 +779,15 @@ src/auto/func_ov111_020e52d8.c:
 src/auto/func_ov111_020e21f0.c:
     complete
     .text       start:0x020e21f0 end:0x020e22a4
+
+src/auto/func_ov111_020e571c.c:
+    complete
+    .text       start:0x020e571c end:0x020e57a0
+
+src/auto/func_ov111_020e1c90.c:
+    complete
+    .text       start:0x020e1c90 end:0x020e2098
+
+src/auto/func_ov111_020e4bc8.c:
+    complete
+    .text       start:0x020e4bc8 end:0x020e4c28

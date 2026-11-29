@@ -383,3 +383,23 @@ src/auto/func_ov115_020e35b4.c:
 src/auto/func_ov115_020e591c.c:
     complete
     .text       start:0x020e591c end:0x020e6004
+
+src/auto/func_ov115_020e49f4.c:
+    complete
+    .text       start:0x020e49f4 end:0x020e4b50
+
+src/auto/func_ov115_020e4d68.c:
+    complete
+    .text       start:0x020e4d68 end:0x020e4fc0
+
+src/auto/func_ov115_020e54ac.c:
+    complete
+    .text       start:0x020e54ac end:0x020e57e4
+
+src/auto/func_ov115_020e7cac.c:
+    complete
+    .text       start:0x020e7cac end:0x020e7f20
+
+src/auto/func_ov115_020e3990.c:
+    complete
+    .text       start:0x020e3990 end:0x020e3a2c

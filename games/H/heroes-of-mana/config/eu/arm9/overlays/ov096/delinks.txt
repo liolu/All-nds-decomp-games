@@ -26,3 +26,7 @@ src/data/ov096_rodata_020d1860.c:
 src/auto/func_ov096_020d02c4.c:
     complete
     .text       start:0x020d02c4 end:0x020d03bc
+
+src/auto/func_ov096_020d03d0.c:
+    complete
+    .text       start:0x020d03d0 end:0x020d1840
