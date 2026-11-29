@@ -1,7 +1,7 @@
 #include "m2c.h"
 
 M2C_UNK func_ov110_020dd388(s32, s32, s32, s32, s32, s32); /* extern */
-M2C_UNK func_ov110_020dd948();                      /* extern */
+M2C_UNK VX_Free();                      /* extern */
 
 typedef struct {
     void *obj;
@@ -30,15 +30,15 @@ void func_ov110_020dcf18(Obj *p) {
     func_ov110_020dd388(p->f_cc, p->f_b8, p->f_bc, p->f_c0, p->f_c4, p->f_c8);
     for (i = 0; i < 2; i++) {
         if (p->arr[i] != 0) {
-            func_ov110_020dd948();
+            VX_Free();
         }
         p->arr[i] = 0;
     }
     if (p->f_f4 != 0) {
-        func_ov110_020dd948();
+        VX_Free();
     }
     if (p->f_b4 != 0) {
-        func_ov110_020dd948();
+        VX_Free();
     }
     p->obj  = NULL;
     p->f_b4 = 0;

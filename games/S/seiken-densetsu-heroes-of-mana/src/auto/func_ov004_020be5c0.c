@@ -7,7 +7,7 @@ typedef struct {
 } V;
 s32 func_ov004_020b5b94(s32);
 void func_ov004_020b5be4(s32, s32);
-s32 func_ov004_020b58c0(s32);
+s32 null(s32);
 s32 *func_02031a94(s32);
 void func_02031ac0(s32 *);
 void func_ov004_020be5c0(V *v, s32 arg) {
@@ -23,7 +23,7 @@ void func_ov004_020be5c0(V *v, s32 arg) {
     n = func_ov004_020b5b94(arg);
     func_ov004_020b5be4(arg, 2);
     for (i = 0; i < n; i++) {
-        val = func_ov004_020b58c0(arg);
+        val = null(arg);
         if (v->cap < v->size + 1) {
             ncap = v->cap + (v->cap >> 1);
             if (ncap <= v->size + 1) {

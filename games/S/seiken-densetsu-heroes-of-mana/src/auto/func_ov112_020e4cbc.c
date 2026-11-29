@@ -92,7 +92,7 @@ s32 func_ov112_020e4c68(s32);
 s32 func_ov112_020e4c84(s32);
 s32 func_ov112_020e4780(s32, s32);
 s32 func_ov112_020e4870(s32, s32);
-s32 func_ov112_020e4a8c(s32, s32);
+s32 i(s32, s32);
 s32 func_ov112_020e496c(s32, s32);
 void func_ov112_020e0108(u32, s32, s32, s32, s32, s32, s32);
 void func_ov112_020df328(s32, s32);
@@ -220,7 +220,7 @@ void func_ov112_020e4cbc(void) {
     func_ov112_020ded44(0xb8, 0xb0, func_ov112_020e4c84(9) + 0xe, 2);
     v[0] = func_ov112_020e4780(data_ov112_020e7a68.h80, 0);
     v[1] = func_ov112_020e4870(data_ov112_020e7a68.h80, 0);
-    v[2] = func_ov112_020e4a8c(data_ov112_020e7a68.h80, 0);
+    v[2] = i(data_ov112_020e7a68.h80, 0);
     v[3] = func_ov112_020e496c(data_ov112_020e7a68.h80, 0);
     for (n = 0; n < 4; n++) {
         func_ov112_020e0108(v[n], 0x20, (n * 3 + 0xd) * 8, 3, 1, 1, 0);
@@ -235,7 +235,7 @@ void func_ov112_020e4cbc(void) {
     } else if (data_ov112_020e7afc.sel != 0) {
         v[4] = func_ov112_020e4780(data_ov112_020e7a68.h80, data_ov112_020e7afc.sel);
         v[5] = func_ov112_020e4870(data_ov112_020e7a68.h80, data_ov112_020e7afc.sel);
-        v[6] = func_ov112_020e4a8c(data_ov112_020e7a68.h80, data_ov112_020e7afc.sel);
+        v[6] = i(data_ov112_020e7a68.h80, data_ov112_020e7afc.sel);
         v[7] = func_ov112_020e496c(data_ov112_020e7a68.h80, data_ov112_020e7afc.sel);
         for (n = 0; n < 4; n++) {
             if (v[n] != v[n + 4]) {
