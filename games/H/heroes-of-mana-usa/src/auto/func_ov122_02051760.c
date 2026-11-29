@@ -1,0 +1,88 @@
+#include "m2c.h"
+
+void BGM_Fade(s32);
+void func_02009600(void);
+void func_0200a238(s32);
+void func_0200c884(s32);
+void func_0200c854(s32);
+void func_0200c684(s32, void *);
+void func_02015474(void);
+void func_020158c8(s32);
+void VBlankIntrWaitInGame(void);
+void func_02000f44(s32);
+void func_02000f78(s32);
+void func_02015374(s32, s32, s32, s32);
+void func_020158e0(s32);
+void func_ov122_020516cc(void);
+void func_ov122_020516f4(void);
+void func_ov122_02051704(void);
+void func_ov122_020529c4(void);
+void func_ov122_020556bc(s32, s32, s32);
+void func_ov122_02055780(s32, s32, s32);
+void func_ov122_02055af0(void);
+void func_ov122_0205ce60(s32, s32);
+void func_ov122_0205daf4(s32, s32);
+s32 func_ov123_020d2e20(void);
+void func_ov123_020d2ec0(void);
+void func_ov123_020d2f70(void);
+extern u8 func_02000fa0[];
+extern s32 data_ov000_0205154c;
+typedef struct S {
+    u8 pad[0xDE0];
+    s32 fDE0;
+    u8 pad2[0xE34 - 0xDE4];
+    s32 fE34;
+} S;
+extern S data_ov122_02065604;
+
+void func_ov122_02051760(void) {
+    s32 temp_r0;
+    s32 temp_r4;
+    u16 old;
+
+    temp_r4 = *(volatile u16 *) 0x04000304 & 0x20E;
+    func_02000f44(0x13);
+    func_ov122_020516cc();
+    temp_r0 = func_ov123_020d2e20();
+    switch (temp_r0) {
+        case 3:
+            func_ov122_0205daf4(0, 3);
+            break;
+        case 4:
+            data_ov122_02065604.fDE0 &= ~0x80;
+            data_ov122_02065604.fE34 = 0x3C;
+            func_ov122_0205ce60(0x100000, 0x80000000);
+            for (;;) {
+                func_ov122_02055af0();
+            }
+    }
+    BGM_Fade(1);
+    func_ov122_020516f4();
+    func_ov122_020529c4();
+    func_ov122_02051704();
+    func_ov122_020556bc(-0x10, 3, 1);
+    func_02015474();
+    func_020158c8(4);
+    func_020158e0(4);
+    func_0200c884(1);
+    func_ov123_020d2f70();
+    func_0200c684(1, func_02000fa0);
+    func_0200c854(1);
+    func_0200c854(0x40000);
+    old                          = *(volatile u16 *) 0x04000208;
+    *(volatile u16 *) 0x04000208 = 1;
+    func_0200a238(0x1FF);
+    func_ov122_02051704();
+    VBlankIntrWaitInGame();
+    func_02009600();
+    *(volatile u32 *) 0x04001000 |= 0x10000;
+    *(volatile u16 *) 0x04000304 = (*(volatile u16 *) 0x04000304 & 0xFFFFFDF1) | temp_r4;
+    func_ov122_02055780(-0x10, 3, 1);
+    func_ov122_020529c4();
+    func_02015374(0, 4, data_ov000_0205154c, 5);
+    func_020158c8(2);
+    func_020158e0(2);
+    func_ov123_020d2ec0();
+    func_02000f78(0x13);
+    BGM_Fade(0);
+}

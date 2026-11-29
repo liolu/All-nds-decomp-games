@@ -69,161 +69,65 @@ src/data/ov109_data_020ea1ac.c:
     complete
     .data       start:0x020ea1ac end:0x020ea1fc
 
-src/data/ov109_profrec_020e9aac.c:
-    complete
-    .data       start:0x020e9aac end:0x020e9abc
 
-src/data/ov109_profrec_020e9abc.c:
-    complete
-    .data       start:0x020e9abc end:0x020e9acc
 
-src/data/ov109_profrec_020e9acc.c:
-    complete
-    .data       start:0x020e9acc end:0x020e9adc
 
-src/data/ov109_profrec_020e9adc.c:
-    complete
-    .data       start:0x020e9adc end:0x020e9af4
 
-src/data/ov109_profrec_020e9af4.c:
-    complete
-    .data       start:0x020e9af4 end:0x020e9b04
 
-src/data/ov109_profrec_020e9b04.c:
-    complete
-    .data       start:0x020e9b04 end:0x020e9b14
 
-src/data/ov109_profrec_020e9b14.c:
-    complete
-    .data       start:0x020e9b14 end:0x020e9b30
 
-src/data/ov109_profrec_020e9b30.c:
-    complete
-    .data       start:0x020e9b30 end:0x020e9b4c
 
-src/data/ov109_profrec_020e9b4c.c:
-    complete
-    .data       start:0x020e9b4c end:0x020e9b5c
 
-src/data/ov109_profrec_020e9b5c.c:
-    complete
-    .data       start:0x020e9b5c end:0x020e9b70
 
-src/data/ov109_profrec_020e9b70.c:
-    complete
-    .data       start:0x020e9b70 end:0x020e9b88
 
-src/data/ov109_profrec_020e9b88.c:
-    complete
-    .data       start:0x020e9b88 end:0x020e9ba4
 
-src/data/ov109_profrec_020e9ba4.c:
-    complete
-    .data       start:0x020e9ba4 end:0x020e9bb4
 
-src/data/ov109_profrec_020e9bb4.c:
-    complete
-    .data       start:0x020e9bb4 end:0x020e9bc8
 
 src/data/ov109_profrec_020e9bc8.c:
     complete
     .data       start:0x020e9bc8 end:0x020e9bdc
 
-src/data/ov109_profrec_020e9bdc.c:
-    complete
-    .data       start:0x020e9bdc end:0x020e9bec
 
-src/data/ov109_profrec_020e9bec.c:
-    complete
-    .data       start:0x020e9bec end:0x020e9c00
 
 src/data/ov109_profrec_020e9c00.c:
     complete
     .data       start:0x020e9c00 end:0x020e9c14
 
-src/data/ov109_profrec_020e9c14.c:
-    complete
-    .data       start:0x020e9c14 end:0x020e9c2c
 
 src/data/ov109_profrec_020e9c2c.c:
     complete
     .data       start:0x020e9c2c end:0x020e9c44
 
-src/data/ov109_profrec_020e9c44.c:
-    complete
-    .data       start:0x020e9c44 end:0x020e9c58
 
-src/data/ov109_profrec_020e9c58.c:
-    complete
-    .data       start:0x020e9c58 end:0x020e9c70
 
-src/data/ov109_profrec_020e9c70.c:
-    complete
-    .data       start:0x020e9c70 end:0x020e9c88
 
-src/data/ov109_profrec_020e9c88.c:
-    complete
-    .data       start:0x020e9c88 end:0x020e9ca4
 
 src/data/ov109_profrec_020e9ca4.c:
     complete
     .data       start:0x020e9ca4 end:0x020e9cbc
 
-src/data/ov109_profrec_020e9cbc.c:
-    complete
-    .data       start:0x020e9cbc end:0x020e9cd4
 
 src/data/ov109_profrec_020e9cd4.c:
     complete
     .data       start:0x020e9cd4 end:0x020e9ce8
 
-src/data/ov109_profrec_020e9ce8.c:
-    complete
-    .data       start:0x020e9ce8 end:0x020e9d00
 
-src/data/ov109_profrec_020e9d00.c:
-    complete
-    .data       start:0x020e9d00 end:0x020e9d10
 
-src/data/ov109_profrec_020e9d10.c:
-    complete
-    .data       start:0x020e9d10 end:0x020e9d2c
 
-src/data/ov109_profrec_020e9d2c.c:
-    complete
-    .data       start:0x020e9d2c end:0x020e9d40
 
-src/data/ov109_profrec_020e9d40.c:
-    complete
-    .data       start:0x020e9d40 end:0x020e9d54
 
-src/data/ov109_profrec_020e9d54.c:
-    complete
-    .data       start:0x020e9d54 end:0x020e9d6c
 
-src/data/ov109_profrec_020e9d6c.c:
-    complete
-    .data       start:0x020e9d6c end:0x020e9d80
 
 src/data/ov109_profrec_020e9d80.c:
     complete
     .data       start:0x020e9d80 end:0x020e9d94
 
-src/data/ov109_profrec_020e9d94.c:
-    complete
-    .data       start:0x020e9d94 end:0x020e9da8
 
-src/data/ov109_profrec_020e9da8.c:
-    complete
-    .data       start:0x020e9da8 end:0x020e9dc0
 
 src/data/ov109_profrec_020e9dc0.c:
     complete
     .data       start:0x020e9dc0 end:0x020e9dd4
 
-src/data/ov109_profrec_020e9dd4.c:
-    complete
-    .data       start:0x020e9dd4 end:0x020e9dec
 
 src/data/ov109_profrec_020e9dec.c:
     complete
@@ -233,214 +137,122 @@ src/data/ov109_profrec_020e9e00.c:
     complete
     .data       start:0x020e9e00 end:0x020e9e10
 
-src/data/ov109_profrec_020e9e10.c:
-    complete
-    .data       start:0x020e9e10 end:0x020e9e20
 
-src/data/ov109_profrec_020e9e20.c:
-    complete
-    .data       start:0x020e9e20 end:0x020e9e2c
 
-src/data/ov109_profrec_020e9e2c.c:
-    complete
-    .data       start:0x020e9e2c end:0x020e9e44
 
-src/data/ov109_profrec_020e9e44.c:
-    complete
-    .data       start:0x020e9e44 end:0x020e9e5c
 
 src/data/ov109_profrec_020e9e5c.c:
     complete
     .data       start:0x020e9e5c end:0x020e9e70
 
-src/data/ov109_profrec_020e9e70.c:
-    complete
-    .data       start:0x020e9e70 end:0x020e9e90
 
-src/data/ov109_profrec_020e9e90.c:
-    complete
-    .data       start:0x020e9e90 end:0x020e9ea8
 
 src/data/ov109_profrec_020e9ea8.c:
     complete
     .data       start:0x020e9ea8 end:0x020e9ebc
 
-src/data/ov109_profrec_020e9ebc.c:
-    complete
-    .data       start:0x020e9ebc end:0x020e9ed0
 
-src/data/ov109_profrec_020e9ed0.c:
-    complete
-    .data       start:0x020e9ed0 end:0x020e9ee0
 
 src/data/ov109_profrec_020e9ee0.c:
     complete
     .data       start:0x020e9ee0 end:0x020e9efc
 
-src/data/ov109_profrec_020e9efc.c:
-    complete
-    .data       start:0x020e9efc end:0x020e9f14
 
-src/data/ov109_profrec_020e9f14.c:
-    complete
-    .data       start:0x020e9f14 end:0x020e9f28
 
-src/data/ov109_profrec_020e9f28.c:
-    complete
-    .data       start:0x020e9f28 end:0x020e9f40
 
-src/data/ov109_profrec_020e9f40.c:
-    complete
-    .data       start:0x020e9f40 end:0x020e9f5c
 
-src/data/ov109_profrec_020e9f5c.c:
-    complete
-    .data       start:0x020e9f5c end:0x020e9f70
 
-src/data/ov109_profrec_020e9f70.c:
-    complete
-    .data       start:0x020e9f70 end:0x020e9f90
 
-src/data/ov109_profrec_020e9f90.c:
-    complete
-    .data       start:0x020e9f90 end:0x020e9fac
 
-src/data/ov109_profrec_020e9fac.c:
-    complete
-    .data       start:0x020e9fac end:0x020e9fbc
 
-src/data/ov109_profrec_020e9fbc.c:
-    complete
-    .data       start:0x020e9fbc end:0x020e9fd0
 
-src/data/ov109_profrec_020e9fd0.c:
-    complete
-    .data       start:0x020e9fd0 end:0x020e9fe0
 
-src/data/ov109_profrec_020e9fe0.c:
-    complete
-    .data       start:0x020e9fe0 end:0x020e9ff8
 
-src/data/ov109_profrec_020e9ff8.c:
-    complete
-    .data       start:0x020e9ff8 end:0x020ea014
 
-src/data/ov109_profrec_020ea014.c:
-    complete
-    .data       start:0x020ea014 end:0x020ea028
 
-src/data/ov109_profrec_020ea028.c:
-    complete
-    .data       start:0x020ea028 end:0x020ea03c
 
 src/data/ov109_profrec_020ea03c.c:
     complete
     .data       start:0x020ea03c end:0x020ea04c
 
-src/data/ov109_profrec_020ea04c.c:
-    complete
-    .data       start:0x020ea04c end:0x020ea064
 
-src/data/ov109_profrec_020ea064.c:
-    complete
-    .data       start:0x020ea064 end:0x020ea078
 
-src/data/ov109_profrec_020ea078.c:
-    complete
-    .data       start:0x020ea078 end:0x020ea08c
 
-src/data/ov109_profrec_020ea08c.c:
-    complete
-    .data       start:0x020ea08c end:0x020ea0a8
 
-src/data/ov109_profrec_020ea0a8.c:
-    complete
-    .data       start:0x020ea0a8 end:0x020ea0bc
 
-src/data/ov109_profrec_020ea0bc.c:
-    complete
-    .data       start:0x020ea0bc end:0x020ea0d4
 
-src/data/ov109_profrec_020ea0d4.c:
-    complete
-    .data       start:0x020ea0d4 end:0x020ea0ec
 
-src/data/ov109_profrec_020ea0ec.c:
-    complete
-    .data       start:0x020ea0ec end:0x020ea108
 
-src/data/ov109_profrec_020ea108.c:
-    complete
-    .data       start:0x020ea108 end:0x020ea11c
 
-src/data/ov109_profrec_020ea11c.c:
-    complete
-    .data       start:0x020ea11c end:0x020ea134
 
-src/data/ov109_profrec_020ea134.c:
-    complete
-    .data       start:0x020ea134 end:0x020ea150
 
-src/data/ov109_profrec_020ea150.c:
-    complete
-    .data       start:0x020ea150 end:0x020ea168
 
-src/data/ov109_profrec_020ea168.c:
-    complete
-    .data       start:0x020ea168 end:0x020ea178
 
-src/data/ov109_profrec_020ea178.c:
-    complete
-    .data       start:0x020ea178 end:0x020ea190
 
-src/data/ov109_profrec_020ea190.c:
-    complete
-    .data       start:0x020ea190 end:0x020ea1ac
 
-src/data/ov109_profrec_020ea1fc.c:
-    complete
-    .data       start:0x020ea1fc end:0x020ea214
 
-src/data/ov109_profrec_020ea214.c:
-    complete
-    .data       start:0x020ea214 end:0x020ea230
 
-src/data/ov109_profrec_020ea230.c:
-    complete
-    .data       start:0x020ea230 end:0x020ea250
 
 src/data/ov109_profrec_020ea250.c:
     complete
     .data       start:0x020ea250 end:0x020ea26c
 
-src/data/ov109_profrec_020ea26c.c:
-    complete
-    .data       start:0x020ea26c end:0x020ea27c
 
 src/data/ov109_profrec_020ea27c.c:
     complete
     .data       start:0x020ea27c end:0x020ea298
 
-src/data/ov109_profrec_020ea298.c:
+src/auto/ChgColorShisetu.c:
     complete
-    .data       start:0x020ea298 end:0x020ea2a8
+    .text       start:0x020e50b0 end:0x020e516c
+    .data       start:0x020e9e10 end:0x020e9e20
 
-src/data/ov109_profrec_020ea2a8.c:
+src/auto/DeleteIconListWinInShip.c:
     complete
-    .data       start:0x020ea2a8 end:0x020ea2c0
+    .text       start:0x020e3fb8 end:0x020e40c4
+    .data       start:0x020e9cbc end:0x020e9cd4
 
-src/data/ov109_profrec_020ea2c0.c:
+src/auto/DeleteShisetuInShip.c:
     complete
-    .data       start:0x020ea2c0 end:0x020ea2d8
-
-src/data/ov109_profrec_020ea2d8.c:
-    complete
-    .data       start:0x020ea2d8 end:0x020ea2ec
-
-src/data/ov109_profrec_020ea2ec.c:
-    complete
+    .text       start:0x020e9954 end:0x020e99a8
     .data       start:0x020ea2ec end:0x020ea300
 
-src/data/ov109_profrec_020ea300.c:
+src/auto/FinishMakeUnit2.c:
     complete
+    .text       start:0x020e1b3c end:0x020e1bc4
+    .data       start:0x020e9acc end:0x020e9adc
+
+src/auto/PutListUnitIcon.c:
+    complete
+    .text       start:0x020e65e0 end:0x020e66c4
+    .data       start:0x020e9fac end:0x020e9fbc
+
+src/auto/ResetIconBright.c:
+    complete
+    .text       start:0x020e89ac end:0x020e8a04
+    .data       start:0x020ea26c end:0x020ea27c
+
+src/auto/SetCarismaUnitRelifeInWorld.c:
+    complete
+    .text       start:0x020e720c end:0x020e72a4
+    .data       start:0x020ea08c end:0x020ea0a8
+
+src/auto/SetUpDataInShip.c:
+    complete
+    .text       start:0x020e2c14 end:0x020e2eb4
+    .data       start:0x020e9ba4 end:0x020e9bb4
+
+src/auto/TouchSoundByShisetu.c:
+    complete
+    .text       start:0x020e99a8 end:0x020e9a7c
     .data       start:0x020ea300 end:0x020ea314
+
+src/auto/UpDownColorUnitList.c:
+    complete
+    .text       start:0x020e6bec end:0x020e6cbc
+    .data       start:0x020ea028 end:0x020ea03c
+
+src/auto/checkMakeUnitKazuByRace.c:
+    complete
+    .text       start:0x020e472c end:0x020e47d0
+    .data       start:0x020e9d54 end:0x020e9d6c
