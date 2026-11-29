@@ -38,3 +38,7 @@ src/data/ov018_rodata_020d288c.c:
 src/auto/func_ov018_020d0580.c:
     complete
     .text       start:0x020d0580 end:0x020d0ad8
+
+src/auto/func_ov018_020d0bbc.c:
+    complete
+    .text       start:0x020d0bbc end:0x020d286c

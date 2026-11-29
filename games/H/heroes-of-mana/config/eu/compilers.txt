@@ -3284,3 +3284,4 @@ src/auto/SetUpEffectForCreate.c 2.0/sp1p5 -profile -flag no-opt_addtogetherconst
 src/auto/func_ov111_020e21f0.c 2.0/sp1p5 -flag no-opt_arithtransformation
 src/auto/func_ov116_020e4374.c 2.0/sp1p5 -proc v5t
 src/auto/func_ov123_02082478.c 1.2/sp3 -flag no-opt_propagation
+src/auto/func_ov018_020d0bbc.c 2.0/sp1p5 -O2,p
