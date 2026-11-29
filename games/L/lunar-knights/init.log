@@ -1,0 +1,18 @@
+[INFO ] Loading ROM from extract/eu/config.yaml
+[INFO ] Function at 0x02037300 was adjusted to include pre-code constant pool at 0x020372ec
+[WARN ] Local function call from 0x0202e340 in ARM9 main to 0x02040c5c goes to middle of function 'func_02040c4c' at 0x02040c4c, adding an external label symbol
+[WARN ] Local function call from 0x0203cc6c in ARM9 main to 0x02040e18 goes to middle of function 'func_02040e0c' at 0x02040e0c, adding an external label symbol
+[WARN ] Local function call from 0x0203ea98 in ARM9 main to 0x02040e18 goes to middle of function 'func_02040e0c' at 0x02040e0c, adding an external label symbol
+[WARN ] Local function call from 0x02040e3c in ARM9 main to 0x02041068 goes to middle of function 'func_02041060' at 0x02041060, adding an external label symbol
+[WARN ] Local function call from 0x02041d40 in ARM9 main to 0x02041594 goes to middle of function 'func_0204125c' at 0x0204125c, adding an external label symbol
+[WARN ] Local function call from 0x020420b4 in ARM9 main to 0x02041d38 leads to no function, inserting an unknown function symbol
+[WARN ] Local function call from 0x01ff8e48 in overlay 62 to 0x01ff8dfc goes to middle of function 'func_ov062_01ff8dcc' at 0x01ff8dcc, adding an external label symbol
+[WARN ] No functions from 0x020a3000 in overlay 0 to 0x020a28c4:
+[WARN ] No functions from 0x020a3010 in overlay 2 to 0x020a28d4:
+[WARN ] No functions from 0x020a300c in overlay 11 to 0x020a2f60:
+[WARN ] No functions from 0x020a3004 in overlay 28 to 0x020a2eb8:
+[WARN ] No functions from 0x020a300c in overlay 39 to 0x020a28c0:
+[WARN ] No functions from 0x020a3004 in overlay 46 to 0x020a2f70:
+[WARN ] No functions from 0x020a3004 in overlay 58 to 0x020a2dd8:
+[WARN ] No functions from 0x020a301c in overlay 58 to 0x020a28a8:
+[WARN ] No functions from 0x020a3000 in overlay 61 to 0x020a29ba:
