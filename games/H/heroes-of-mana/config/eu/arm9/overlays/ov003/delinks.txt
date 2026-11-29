@@ -10029,9 +10029,17 @@ src/data/ov003_profpad_020aa6c6.c:
 src/auto/SearchCanUseVramNo.c:
     complete
     .text       start:0x02053d28 end:0x02053e50
-    .data       start:0x020a79f4 end:0x020a7a08
+    .data       start:0x020a79f4 end:0x020a7a07
 
 src/auto/RelifeCarisumaOne.c:
     complete
     .text       start:0x0206a320 end:0x0206a5f0
-    .data       start:0x020a9250 end:0x020a9264
+    .data       start:0x020a9250 end:0x020a9262
+
+src/data/ov003_profpad_020a7a07.c:
+    complete
+    .data       start:0x020a7a07 end:0x020a7a08
+
+src/data/ov003_profpad_020a9262.c:
+    complete
+    .data       start:0x020a9262 end:0x020a9264
