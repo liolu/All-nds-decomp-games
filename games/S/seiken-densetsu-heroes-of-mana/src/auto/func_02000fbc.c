@@ -1,0 +1,31 @@
+#include "m2c.h"
+
+s32 func_0200f3d4(M2C_UNK);
+s32 func_0200f3c0(M2C_UNK);
+M2C_UNK func_0200f17c(M2C_UNK, s32);
+s32 func_0200f0f4(M2C_UNK, s32, M2C_UNK);
+M2C_UNK func_0200f898(M2C_UNK, s32);
+s32 func_0200f7dc(M2C_UNK, s32, s32, M2C_UNK);
+s32 func_0200f73c(M2C_UNK, s32, s32);
+M2C_UNK func_02010910();
+extern s32 data_02038524;
+
+void func_02000fbc(void) {
+    s32 temp_r0;
+    s32 temp_r0_2;
+    s32 temp_r4;
+    s32 temp_r4_2;
+    s32 temp_r4_3;
+
+    temp_r4 = func_0200f3d4(0);
+    func_0200f17c(0, func_0200f7dc(0, func_0200f3c0(0), temp_r4, 1));
+    temp_r4_2     = func_0200f3c0(0);
+    temp_r4_3     = (func_0200f3d4(0) - temp_r4_2) - 0x10000;
+    temp_r0       = func_0200f0f4(0, temp_r4_3, 4);
+    temp_r0_2     = func_0200f73c(0, temp_r0, temp_r0 + temp_r4_3);
+    data_02038524 = temp_r0_2;
+    if (temp_r0_2 < 0) {
+        func_02010910();
+    }
+    func_0200f898(0, data_02038524);
+}

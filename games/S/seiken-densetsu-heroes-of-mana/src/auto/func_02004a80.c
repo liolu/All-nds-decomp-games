@@ -1,0 +1,32 @@
+#include "m2c.h"
+typedef struct {
+    u8 pad[8];
+    s32 a;
+    u8 pad2[0x28];
+    void (*fn)(s32, s32, s32, s32, s32);
+    s32 b;
+} Vt;
+typedef struct {
+    Vt *vt;
+    s32 size;
+    s32 x;
+    s32 src;
+    s32 dst;
+} Msg;
+extern u8 data_02038f6c[];
+extern s32 func_0200ec4c(void *, void **, s32);
+extern void func_0200f020(s32, s32);
+void func_02004a80(void) {
+    Msg *m[2];
+    Msg *p;
+    while (1) {
+        func_0200ec4c(data_02038f6c, (void **) m, 1);
+        p = m[0];
+        if (p == 0) {
+            return;
+        }
+        func_0200f020(p->src, p->size);
+        func_0200f020(p->dst, p->size);
+        p->vt->fn(p->src, p->dst, p->size, p->vt->a, p->vt->b);
+    }
+}

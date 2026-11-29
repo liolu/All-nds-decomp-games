@@ -1,0 +1,32 @@
+/* compiler: 1.2/sp3 */
+#include "m2c.h"
+
+M2C_UNK func_020049d8();             /* extern */
+M2C_UNK func_0200ef44();                    /* extern */
+M2C_UNK func_020073dc();                      /* extern */
+M2C_UNK func_0200eed4();                   /* extern */
+extern s32 data_02039504;
+extern M2C_UNK data_02039d88;
+
+void func_02007140(s32 arg0, s32 arg1, void *arg2) {
+    if (arg0 != M2C_FIELD(arg2, s32 *, 0x12C)) {
+        return;
+    }
+    func_0200ef44(&data_02039d88);
+    if (data_02039504 != 0) {
+        func_0200ef44(data_02039504 + 0x4C8);
+    }
+    func_020073dc(arg2);
+    M2C_FIELD(arg2, s32 *, 0x12C) = 0;
+    M2C_FIELD(arg2, s32 *, 0x130) = 0;
+    M2C_FIELD(arg2, s8 *, 0x124)  = 0;
+    if ((s32) M2C_FIELD(arg2, s32 *, 0x120) > 0) {
+        func_020049d8(arg2);
+        M2C_FIELD(arg2, s32 *, 0x120) = 0;
+    }
+    func_0200eed4(&data_02039d88);
+    if (data_02039504 == 0) {
+        return;
+    }
+    func_0200eed4(data_02039504 + 0x4C8);
+}

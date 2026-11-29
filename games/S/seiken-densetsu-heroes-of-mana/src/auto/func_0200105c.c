@@ -1,0 +1,17 @@
+#include "m2c.h"
+
+M2C_UNK func_0200109c(M2C_UNK);
+M2C_UNK func_020011dc();
+s32 func_0200f948(M2C_UNK, M2C_UNK, M2C_UNK);
+M2C_UNK func_02010e50(M2C_UNK, s32, M2C_UNK);
+extern s32 data_02038538;
+
+void func_0200105c(void) {
+    s32 temp_r0;
+
+    temp_r0       = func_0200f948(0, -1, 0x34);
+    data_02038538 = temp_r0;
+    func_02010e50(0, temp_r0, 0x34);
+    func_020011dc();
+    func_0200109c(0);
+}
