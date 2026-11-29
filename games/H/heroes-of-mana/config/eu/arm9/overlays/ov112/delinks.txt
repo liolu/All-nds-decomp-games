@@ -515,3 +515,7 @@ src/auto/func_ov112_020e4188.c:
 src/auto/func_ov112_020e6894.c:
     complete
     .text       start:0x020e6894 end:0x020e6940
+
+src/auto/func_ov112_020e92ac.c:
+    complete
+    .text       start:0x020e92ac end:0x020e9600

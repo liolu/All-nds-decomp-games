@@ -1,0 +1,106 @@
+#include "m2c.h"
+
+typedef struct St {
+    u8 pad[0x40];
+    s16 f40;
+    s16 f42;
+    s16 f44;
+    s16 f46;
+    s16 f48;
+    u16 s : 4;
+    u16 rest : 12;
+} St;
+
+typedef struct Pal {
+    u16 n : 4;
+    u16 rest : 12;
+} Pal;
+
+s32 func_ov118_020e20c4(void);
+s32 func_ov118_020e20e8(void);
+s32 func_ov118_020e1e48(s32, s32, s32, s32, s32);
+void func_0200acd8(void *, s32, s32, s32, s32);
+u16 func_ov118_020e2088(u16, s32);
+void MIi_CpuCopy16(void *, void *, s32);
+void func_ov118_020e205c(void *);
+extern s32 data_ov118_020e30c8[];
+extern u16 data_ov118_020e31e0[];
+extern u8 data_ov118_020e3200[];
+extern St data_ov118_020e32e0;
+extern u16 data_ov118_020e3300[];
+extern Pal data_ov118_020e332a;
+
+void func_ov118_020e210c(s32 arg0) {
+    u16 buf[16];
+    s32 a;
+    s32 b;
+    s32 j;
+    s32 mod;
+    s16 t;
+    u16 *pp;
+
+    if (arg0 != 0) {
+        return;
+    }
+    t                       = data_ov118_020e32e0.f44;
+    data_ov118_020e32e0.f44 = t + 1;
+    if (!(t & 3)) {
+        t                       = data_ov118_020e32e0.f48;
+        data_ov118_020e32e0.f48 = t + 1;
+        *(u32 *) 0x400001c      = 0x1ff0000 & (t << 16);
+    }
+    mod = (data_ov118_020e32e0.f44 >> 2) % 14;
+    switch (data_ov118_020e32e0.s) {
+        case 0:
+            if (data_ov118_020e32e0.f46 > 0) {
+                data_ov118_020e32e0.f46 -= 8;
+                a = func_ov118_020e20c4();
+                b = func_ov118_020e20e8();
+                func_ov118_020e1e48(a - data_ov118_020e32e0.f46, b, 1, 0, 0);
+            } else {
+                t                       = data_ov118_020e32e0.f40;
+                data_ov118_020e32e0.f40 = t + 1;
+                b                       = func_ov118_020e20e8();
+                a                       = func_ov118_020e20c4();
+                if (func_ov118_020e1e48(a, b, 2, 0, t) != 0) {
+                    data_ov118_020e332a.n++;
+                    data_ov118_020e32e0.f40 = 0;
+                    data_ov118_020e32e0.f46 = 0;
+                }
+            }
+            *(u32 *) 0x4000014 = data_ov118_020e32e0.f46 & 0x1ff;
+            return;
+        case 1:
+            if (data_ov118_020e32e0.f40 < 0x20) {
+                data_ov118_020e32e0.f40++;
+                func_0200acd8((void *) 0x4000050, 0x15, 0xe, 0x10, 0x10 - data_ov118_020e32e0.f40 / 2);
+                *(volatile u32 *) 0x4000000 = (*(volatile u32 *) 0x4000000 & ~0x1f00) | 0x1b00;
+                j                           = 0;
+                do {
+                    buf[j] = func_ov118_020e2088(data_ov118_020e31e0[0x10 + j + data_ov118_020e30c8[mod] * 16],
+                                                 data_ov118_020e32e0.f40);
+                    j++;
+                } while (j < 16);
+                MIi_CpuCopy16(buf, (void *) 0x5000080, 0x20);
+            } else {
+                data_ov118_020e32e0.s   = data_ov118_020e32e0.s + 1;
+                data_ov118_020e32e0.f40 = 0;
+            }
+            return;
+        case 2:
+            if (data_ov118_020e32e0.f40 < 0x20) {
+                data_ov118_020e32e0.f40++;
+                func_0200acd8((void *) 0x4000050, 0x14, 0xe, 0x10, data_ov118_020e32e0.f40 / 2);
+                *(u32 *) 0x4000000 = (*(u32 *) 0x4000000 & ~0x1f00) | 0x1f00;
+            }
+            t                       = data_ov118_020e32e0.f42;
+            data_ov118_020e32e0.f42 = t + 1;
+            if (t > 6) {
+                data_ov118_020e32e0.f42 = 0;
+                func_ov118_020e205c(data_ov118_020e3300);
+                MIi_CpuCopy16(data_ov118_020e3300, (void *) 0x5000060, 0x20);
+            }
+            MIi_CpuCopy16(data_ov118_020e3200 + data_ov118_020e30c8[mod] * 0x20, (void *) 0x5000080, 0x20);
+            return;
+    }
+}
