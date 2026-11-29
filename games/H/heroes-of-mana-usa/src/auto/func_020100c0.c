@@ -1,0 +1,34 @@
+/* compiler: 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto */
+typedef unsigned int u32;
+
+typedef volatile u32 vu32;
+
+extern void func_020100c0(u32 dmaNo);
+
+typedef unsigned short u16;
+
+typedef volatile u16 vu16;
+
+typedef int s32;
+
+extern void func_0200fddc(void);
+
+/* func_02067384 from https://github.com/GoldieLeGenie/DQIV-DECOMP libs/NitroSDK/src/mi/mi_dma.c (license: none), reused by
+ * tools/donor_match.py */
+static inline void UnkWaitDmaBusy(u32 dmaNo) {
+    vu32 *cnt = &(((vu32 *) 0x040000b0)[(dmaNo) * 3 + 2]);
+    while (*cnt & 0x80000000) {
+    }
+}
+
+void func_020100c0(u32 dmaNo) {
+    u32 e = func_0200fa98();
+    UnkWaitDmaBusy(dmaNo);
+    if (dmaNo == 0) {
+        vu32 *p = (vu32 *) (0x040000b0 + dmaNo * 12);
+        p[0]    = 0;
+        p[1]    = 0;
+        p[2]    = 0x81400001;
+    }
+    func_0200faac(e);
+}
