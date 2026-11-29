@@ -805,9 +805,17 @@ src/auto/checkMakeUnitKazuByRace.c:
 src/auto/DeleteHelpInShip.c:
     complete
     .text       start:0x020e27e4 end:0x020e28e4
-    .data       start:0x020e9b7c end:0x020e9b90
+    .data       start:0x020e9b7c end:0x020e9b8d
 
 src/auto/putOneSelUnitKazuIcon.c:
     complete
     .text       start:0x020e4af4 end:0x020e4bb0
-    .data       start:0x020e9dc8 end:0x020e9de0
+    .data       start:0x020e9dc8 end:0x020e9dde
+
+src/data/ov109_profpad_020e9b8d.c:
+    complete
+    .data       start:0x020e9b8d end:0x020e9b90
+
+src/data/ov109_profpad_020e9dde.c:
+    complete
+    .data       start:0x020e9dde end:0x020e9de0

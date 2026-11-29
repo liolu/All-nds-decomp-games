@@ -963,14 +963,26 @@ src/data/ov000_profpad_020506a6.c:
 src/auto/ReadFontheaderAndHaba.c:
     complete
     .text       start:0x0204a7b4 end:0x0204a904
-    .data       start:0x02051190 end:0x020511a8
+    .data       start:0x02051190 end:0x020511a6
 
 src/auto/ClearBtlBgVramMap.c:
     complete
     .text       start:0x0204e5a4 end:0x0204e604
-    .data       start:0x020513d4 end:0x020513e8
+    .data       start:0x020513d4 end:0x020513e6
 
 src/auto/getNameString.c:
     complete
     .text       start:0x0204e690 end:0x0204e6e0
-    .data       start:0x020513f8 end:0x02051408
+    .data       start:0x020513f8 end:0x02051406
+
+src/data/ov000_profpad_020511a6.c:
+    complete
+    .data       start:0x020511a6 end:0x020511a8
+
+src/data/ov000_profpad_020513e6.c:
+    complete
+    .data       start:0x020513e6 end:0x020513e8
+
+src/data/ov000_profpad_02051406.c:
+    complete
+    .data       start:0x02051406 end:0x02051408
