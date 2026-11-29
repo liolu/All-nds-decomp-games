@@ -116,7 +116,7 @@ func_ov112_020e95e0 kind:function(arm,size=0x6c) addr:0x020e95e0
 func_ov112_020e964c kind:function(arm,size=0xf0) addr:0x020e964c
 func_ov112_020e973c kind:function(arm,size=0xfc) addr:0x020e973c
 func_ov112_020e9838 kind:function(arm,size=0x120) addr:0x020e9838
-func_ov112_020e9958 kind:function(arm,size=0x144) addr:0x020e9958
+i kind:function(arm,size=0x144) addr:0x020e9958
 func_ov112_020e9a9c kind:function(arm,size=0x98) addr:0x020e9a9c
 func_ov112_020e9b34 kind:function(arm,size=0x1c) addr:0x020e9b34
 func_ov112_020e9b50 kind:function(arm,size=0x1c) addr:0x020e9b50
@@ -141,7 +141,7 @@ data_ov112_020ec440 kind:data(any) addr:0x020ec440
 data_ov112_020ec458 kind:data(any) addr:0x020ec458
 data_ov112_020ec47c kind:data(any) addr:0x020ec47c
 data_ov112_020ec4a4 kind:data(any) addr:0x020ec4a4
-data_ov112_020ec4d4 kind:data(any) addr:0x020ec4d4
+data_ov112_020ec4d4 kind:label(arm) addr:0x020ec4d4
 data_ov112_020ec504 kind:data(any) addr:0x020ec504
 data_ov112_020ec510 kind:data(any) addr:0x020ec510
 data_ov112_020ec520 kind:data(any) addr:0x020ec520

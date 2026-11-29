@@ -1,25 +1,25 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-extern u8 func_ov003_02067938[];
-extern u8 func_ov003_02067a8c[];
-extern u8 func_ov003_02067cb0[];
-extern u8 func_ov003_02067de0[];
-extern u8 func_ov003_02067f30[];
-extern u8 func_ov003_02068004[];
-extern u8 func_ov003_0206816c[];
+extern u8 GetType_Front[];
+extern u8 GetType_fun[];
+extern u8 GetType_3Grid[];
+extern u8 GetType_around2[];
+extern u8 GetType_bomb[];
+extern u8 GetType_around[];
+extern u8 GetType_cross[];
 
 u32 data_ov003_020a7bcc[8]  = {0x00000000, 0x00010001, 0x00010001, 0x00010001, 0x00010001, 0x00000000, 0x00000000, 0x00000000};
 u32 data_ov003_020a7bec[10] = {0x00000000,
-                               (u32) &func_ov003_02068004,
-                               (u32) &func_ov003_0206816c,
+                               (u32) &GetType_around,
+                               (u32) &GetType_cross,
                                0x00000000,
-                               (u32) &func_ov003_02067938,
-                               (u32) &func_ov003_02067a8c,
-                               (u32) &func_ov003_02067cb0,
+                               (u32) &GetType_Front,
+                               (u32) &GetType_fun,
+                               (u32) &GetType_3Grid,
                                0x00000000,
-                               (u32) &func_ov003_02067de0,
-                               (u32) &func_ov003_02067f30};
+                               (u32) &GetType_around2,
+                               (u32) &GetType_bomb};
 u32 data_ov003_020a7c14[11] = {0x02280227, 0x022C022B, 0x022E022D, 0x0230022F, 0x02320231, 0x02340233,
                                0x02360235, 0x02380237, 0x023A0239, 0x02260229, 0x0000022A};
 u32 data_ov003_020a7c40[12] = {0xFFFFFC00, 0x00000000, 0xFFFFFC00, 0xFFFFFC00, 0x00000000, 0x00000400,
