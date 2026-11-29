@@ -1,0 +1,5 @@
+/* compiler: 2.0/sp1p5 */
+#include "m2c.h"
+
+char data_ov003_020a7a54[12] = "GetTexArea";
+char data_ov003_020a7a60[20] = "ReleaseTexAreaOne";

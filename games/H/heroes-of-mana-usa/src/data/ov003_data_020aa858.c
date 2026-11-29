@@ -1,0 +1,5 @@
+/* compiler: 2.0/sp1p5 */
+#include "m2c.h"
+
+char data_ov003_020aa858[16] = "CallTrsForLoop";
+char data_ov003_020aa868[24] = "CallTrsForLoopVBlank";

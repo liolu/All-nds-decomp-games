@@ -281,10 +281,10 @@ from:0x020e3694 kind:arm_call to:0x02010294 module:main
 from:0x020e369c kind:load to:0x020e9150 module:overlay(115)
 from:0x020e36dc kind:load to:0x020e9140 module:overlay(115)
 from:0x020e3744 kind:arm_call to:0x0202d478 module:main
-from:0x020e38b0 kind:load to:0x020e819a module:overlay(115)
+from:0x020e38b0 kind:load to:0x020e8198 add:0x2 module:overlay(115)
 from:0x020e38b4 kind:load to:0x020e8198 module:overlay(115)
 from:0x020e38b8 kind:load to:0x020e8478 module:overlay(115)
-from:0x020e38c0 kind:load to:0x020e82e6 module:overlay(115)
+from:0x020e38c0 kind:load to:0x020e82e4 add:0x2 module:overlay(115)
 from:0x020e38c4 kind:load to:0x020e82e4 module:overlay(115)
 from:0x020e38c8 kind:load to:0x020e8610 module:overlay(115)
 from:0x020e38cc kind:load to:0x020e9150 module:overlay(115)

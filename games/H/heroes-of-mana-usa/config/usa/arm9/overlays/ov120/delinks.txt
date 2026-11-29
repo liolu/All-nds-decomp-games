@@ -3,3 +3,95 @@
     .ctor       start:0x020f3248 end:0x020f3248 kind:rodata align:4
     .data       start:0x020f3260 end:0x020f41e0 kind:data align:32
     .bss        start:0x020f41e0 end:0x020f5140 kind:bss align:32
+
+src/data/ov120_bss_020f41e0.c:
+    complete
+    .bss        start:0x020f41e0 end:0x020f41e4
+
+src/data/ov120_bss_020f41e4.c:
+    complete
+    .bss        start:0x020f41e4 end:0x020f41e8
+
+src/data/ov120_bss_020f41e8.c:
+    complete
+    .bss        start:0x020f41e8 end:0x020f41ec
+
+src/data/ov120_bss_020f41ec.c:
+    complete
+    .bss        start:0x020f41ec end:0x020f42b4
+
+src/data/ov120_bss_020f42b4.c:
+    complete
+    .bss        start:0x020f42b4 end:0x020f46b4
+
+src/data/ov120_bss_020f46b4.c:
+    complete
+    .bss        start:0x020f46b4 end:0x020f4acc
+
+src/data/ov120_bss_020f4acc.c:
+    complete
+    .bss        start:0x020f4acc end:0x020f4b0c
+
+src/data/ov120_bss_020f4b0c.c:
+    complete
+    .bss        start:0x020f4b0c end:0x020f4dcc
+
+src/data/ov120_bss_020f4dcc.c:
+    complete
+    .bss        start:0x020f4dcc end:0x020f50d0
+
+src/data/ov120_bss_020f50d0.c:
+    complete
+    .bss        start:0x020f50d0 end:0x020f5100
+
+src/data/ov120_bss_020f5100.c:
+    complete
+    .bss        start:0x020f5100 end:0x020f5140
+
+src/data/ov120_data_020f3260.c:
+    complete
+    .data       start:0x020f3260 end:0x020f3268
+
+src/data/ov120_data_020f3268.c:
+    complete
+    .data       start:0x020f3268 end:0x020f328c
+
+src/data/ov120_data_020f328c.c:
+    complete
+    .data       start:0x020f328c end:0x020f329c
+
+src/data/ov120_data_020f329c.c:
+    complete
+    .data       start:0x020f329c end:0x020f32c8
+
+src/data/ov120_data_020f32c8.c:
+    complete
+    .data       start:0x020f32c8 end:0x020f35bc
+
+src/data/ov120_data_020f35c0.c:
+    complete
+    .data       start:0x020f35c0 end:0x020f41e0
+
+src/data/ov120_rodata_020f19ac.c:
+    complete
+    .rodata     start:0x020f19ac end:0x020f1b50
+
+src/data/ov120_rodata_020f1b50.c:
+    complete
+    .rodata     start:0x020f1b50 end:0x020f3248
+
+src/data/ov120_data_020f35bc.c:
+    complete
+    .data       start:0x020f35bc end:0x020f35bd
+
+src/data/ov120_data_020f35bd.c:
+    complete
+    .data       start:0x020f35bd end:0x020f35be
+
+src/data/ov120_data_020f35be.c:
+    complete
+    .data       start:0x020f35be end:0x020f35bf
+
+src/data/ov120_data_020f35bf.c:
+    complete
+    .data       start:0x020f35bf end:0x020f35c0

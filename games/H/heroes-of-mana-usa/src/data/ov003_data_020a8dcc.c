@@ -1,0 +1,5 @@
+/* compiler: 2.0/sp1p5 */
+#include "m2c.h"
+
+char data_ov003_020a8dcc[16] = "GetCarisumaMap";
+char data_ov003_020a8ddc[24] = "SetCarisumaEffect4Obj";

@@ -1,0 +1,5 @@
+/* compiler: 2.0/sp1p5 */
+#include "m2c.h"
+
+char data_ov003_020aa444[20] = "PutOnePlanePicUPlcd";
+char data_ov003_020aa458[28] = "ReleaseWorkBeforeChangeMap";

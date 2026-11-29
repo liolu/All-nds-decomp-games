@@ -1,0 +1,5 @@
+/* compiler: 2.0/sp1p5 */
+#include "m2c.h"
+
+char data_ov003_020a9f50[12] = "SetPalette";
+char data_ov003_020a9f5c[20] = "GetType_TexRepeat";

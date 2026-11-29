@@ -543,7 +543,7 @@ from:0x020e55bc kind:arm_call to:0x020801c8 module:overlay(3)
 from:0x020e5644 kind:arm_call to:0x0200fb28 module:main
 from:0x020e5650 kind:load to:0x020e9e5c module:overlay(109)
 from:0x020e5654 kind:load to:0x02051548 module:overlay(0)
-from:0x020e5658 kind:load to:0x020ad76a module:overlay(3)
+from:0x020e5658 kind:load to:0x020ad768 add:0x2 module:overlay(3)
 from:0x020e565c kind:load to:0x020ea320 module:overlay(109)
 from:0x020e5660 kind:load to:0x020ad768 module:overlay(3)
 from:0x020e5664 kind:load to:0x020ea1b4 module:overlay(109)

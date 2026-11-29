@@ -1,0 +1,5 @@
+/* compiler: 2.0/sp1p5 */
+#include "m2c.h"
+
+char data_ov003_020a7ff8[20] = "ChgObjAnimeDirect";
+char data_ov003_020a800c[32] = "changeAnimationObjByMoveLook";

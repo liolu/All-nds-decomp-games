@@ -1,0 +1,5 @@
+/* compiler: 2.0/sp1p5 */
+#include "m2c.h"
+
+char data_ov003_020ab900[12] = "SetBOMBwork";
+char data_ov003_020ab90c[16] = "SetTrsFlyArm";

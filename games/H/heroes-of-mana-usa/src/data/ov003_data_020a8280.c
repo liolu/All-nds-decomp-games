@@ -1,0 +1,5 @@
+/* compiler: 2.0/sp1p5 */
+#include "m2c.h"
+
+char data_ov003_020a8280[16] = "SetNowDownId_i";
+char data_ov003_020a8290[24] = "objSetDistanceForOrder";

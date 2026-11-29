@@ -1,0 +1,5 @@
+/* compiler: 2.0/sp1p5 */
+#include "m2c.h"
+
+char data_ov003_020a91b0[20] = "GetCanBuildHouse";
+char data_ov003_020a91c4[24] = "GetCanBuildHouseDetail";

@@ -1,0 +1,5 @@
+/* compiler: 2.0/sp1p5 */
+#include "m2c.h"
+
+char data_ov003_020a7a30[16] = "DeleteTexPalMap";
+char data_ov003_020a7a40[20] = "countNoUseTexPal";

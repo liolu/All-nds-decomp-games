@@ -1,0 +1,5 @@
+/* compiler: 2.0/sp1p5 */
+#include "m2c.h"
+
+char data_ov003_020a8e18[12] = "IsItEnemy";
+char data_ov003_020a8e24[24] = "GetObjNoInDestination";

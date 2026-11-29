@@ -1,0 +1,5 @@
+/* compiler: 2.0/sp1p5 */
+#include "m2c.h"
+
+char data_ov003_020a933c[20] = "CanMakeUnitDetail";
+char data_ov003_020a9350[24] = "SetExtObjPaletteData";

@@ -1,0 +1,5 @@
+/* compiler: 2.0/sp1p5 */
+#include "m2c.h"
+
+char data_ov003_020a9874[24] = "AnimationAllMap_Object";
+char data_ov003_020a988c[28] = "AnimationAllMap_ObjectSub";

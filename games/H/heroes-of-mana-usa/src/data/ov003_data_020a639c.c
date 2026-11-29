@@ -1,0 +1,5 @@
+/* compiler: 2.0/sp1p5 */
+#include "m2c.h"
+
+char data_ov003_020a639c[16] = "ClearTensouBuff";
+char data_ov003_020a63ac[28] = "SetGameConditionForChild";

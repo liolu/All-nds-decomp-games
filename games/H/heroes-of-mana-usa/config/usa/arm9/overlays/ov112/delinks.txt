@@ -3,3 +3,79 @@
     .ctor       start:0x020ec438 end:0x020ec438 kind:rodata align:4
     .data       start:0x020ec440 end:0x020ec560 kind:data align:32
     .bss        start:0x020ec560 end:0x020eedc0 kind:bss align:32
+
+src/data/ov112_bss_020ec560.c:
+    complete
+    .bss        start:0x020ec560 end:0x020ec564
+
+src/data/ov112_bss_020ec564.c:
+    complete
+    .bss        start:0x020ec564 end:0x020ec960
+
+src/data/ov112_bss_020ec960.c:
+    complete
+    .bss        start:0x020ec960 end:0x020ec9f0
+
+src/data/ov112_bss_020ec9f0.c:
+    complete
+    .bss        start:0x020ec9f0 end:0x020ece04
+
+src/data/ov112_bss_020ece04.c:
+    complete
+    .bss        start:0x020ece04 end:0x020ed20c
+
+src/data/ov112_bss_020ed20c.c:
+    complete
+    .bss        start:0x020ed20c end:0x020ed560
+
+src/data/ov112_bss_020ed560.c:
+    complete
+    .bss        start:0x020ed560 end:0x020ed614
+
+src/data/ov112_bss_020ed614.c:
+    complete
+    .bss        start:0x020ed614 end:0x020ed660
+
+src/data/ov112_bss_020ed660.c:
+    complete
+    .bss        start:0x020ed660 end:0x020ed6fc
+
+src/data/ov112_bss_020ed6fc.c:
+    complete
+    .bss        start:0x020ed6fc end:0x020ed734
+
+src/data/ov112_bss_020ed734.c:
+    complete
+    .bss        start:0x020ed734 end:0x020eed90
+
+src/data/ov112_bss_020eed90.c:
+    complete
+    .bss        start:0x020eed90 end:0x020eedc0
+
+src/data/ov112_data_020ec440.c:
+    complete
+    .data       start:0x020ec440 end:0x020ec4d4
+
+src/data/ov112_data_020ec4d4.c:
+    complete
+    .data       start:0x020ec4d4 end:0x020ec504
+
+src/data/ov112_data_020ec504.c:
+    complete
+    .data       start:0x020ec504 end:0x020ec510
+
+src/data/ov112_data_020ec510.c:
+    complete
+    .data       start:0x020ec510 end:0x020ec560
+
+src/data/ov112_rodata_020eadc8.c:
+    complete
+    .rodata     start:0x020eadc8 end:0x020ebd64
+
+src/data/ov112_rodata_020ebd64.c:
+    complete
+    .rodata     start:0x020ebd64 end:0x020ec124
+
+src/data/ov112_rodata_020ec124.c:
+    complete
+    .rodata     start:0x020ec124 end:0x020ec438

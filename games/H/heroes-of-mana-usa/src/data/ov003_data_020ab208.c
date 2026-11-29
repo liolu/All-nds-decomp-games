@@ -1,0 +1,5 @@
+/* compiler: 2.0/sp1p5 */
+#include "m2c.h"
+
+char data_ov003_020ab208[16] = "newHPbarMake";
+char data_ov003_020ab218[20] = "SituationbarMake";

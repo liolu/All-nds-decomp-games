@@ -3,3 +3,43 @@
     .ctor       start:0x020e4888 end:0x020e4888 kind:rodata align:4
     .data       start:0x020e48a0 end:0x020e4920 kind:data align:32
     .bss        start:0x020e4920 end:0x020e53a0 kind:bss align:32
+
+src/data/ov113_bss_020e4920.c:
+    complete
+    .bss        start:0x020e4920 end:0x020e4d34
+
+src/data/ov113_bss_020e4d34.c:
+    complete
+    .bss        start:0x020e4d34 end:0x020e4e4c
+
+src/data/ov113_bss_020e4e4c.c:
+    complete
+    .bss        start:0x020e4e4c end:0x020e4f4c
+
+src/data/ov113_bss_020e4f4c.c:
+    complete
+    .bss        start:0x020e4f4c end:0x020e504c
+
+src/data/ov113_bss_020e504c.c:
+    complete
+    .bss        start:0x020e504c end:0x020e5370
+
+src/data/ov113_bss_020e5370.c:
+    complete
+    .bss        start:0x020e5370 end:0x020e53a0
+
+src/data/ov113_data_020e48a0.c:
+    complete
+    .data       start:0x020e48a0 end:0x020e48a4
+
+src/data/ov113_data_020e48a4.c:
+    complete
+    .data       start:0x020e48a4 end:0x020e48b4
+
+src/data/ov113_data_020e48b4.c:
+    complete
+    .data       start:0x020e48b4 end:0x020e4920
+
+src/data/ov113_rodata_020e3ea4.c:
+    complete
+    .rodata     start:0x020e3ea4 end:0x020e4888

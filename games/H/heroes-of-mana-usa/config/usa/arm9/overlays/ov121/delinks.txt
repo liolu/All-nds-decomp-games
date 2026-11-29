@@ -3,3 +3,179 @@
     .ctor       start:0x020f593c end:0x020f593c kind:rodata align:4
     .data       start:0x020f5940 end:0x020f5b60 kind:data align:32
     .bss        start:0x020f5b60 end:0x020f77e0 kind:bss align:32
+
+src/data/ov121_bss_020f5b60.c:
+    complete
+    .bss        start:0x020f5b60 end:0x020f5b68
+
+src/data/ov121_bss_020f5b68.c:
+    complete
+    .bss        start:0x020f5b68 end:0x020f5b6c
+
+src/data/ov121_bss_020f5b6c.c:
+    complete
+    .bss        start:0x020f5b6c end:0x020f5bb4
+
+src/data/ov121_bss_020f5bb4.c:
+    complete
+    .bss        start:0x020f5bb4 end:0x020f5c44
+
+src/data/ov121_bss_020f5c44.c:
+    complete
+    .bss        start:0x020f5c44 end:0x020f5c8c
+
+src/data/ov121_bss_020f5c8c.c:
+    complete
+    .bss        start:0x020f5c8c end:0x020f5d40
+
+src/data/ov121_bss_020f5d40.c:
+    complete
+    .bss        start:0x020f5d40 end:0x020f5d9c
+
+src/data/ov121_bss_020f5d9c.c:
+    complete
+    .bss        start:0x020f5d9c end:0x020f5df8
+
+src/data/ov121_bss_020f5df8.c:
+    complete
+    .bss        start:0x020f5df8 end:0x020f5e38
+
+src/data/ov121_bss_020f5e38.c:
+    complete
+    .bss        start:0x020f5e38 end:0x020f5e78
+
+src/data/ov121_bss_020f5e78.c:
+    complete
+    .bss        start:0x020f5e78 end:0x020f5eb8
+
+src/data/ov121_bss_020f5eb8.c:
+    complete
+    .bss        start:0x020f5eb8 end:0x020f5ef8
+
+src/data/ov121_bss_020f5ef8.c:
+    complete
+    .bss        start:0x020f5ef8 end:0x020f5f38
+
+src/data/ov121_bss_020f5f38.c:
+    complete
+    .bss        start:0x020f5f38 end:0x020f5f78
+
+src/data/ov121_bss_020f5f78.c:
+    complete
+    .bss        start:0x020f5f78 end:0x020f6018
+
+src/data/ov121_bss_020f6018.c:
+    complete
+    .bss        start:0x020f6018 end:0x020f601c
+
+src/data/ov121_bss_020f601c.c:
+    complete
+    .bss        start:0x020f601c end:0x020f65e8
+
+src/data/ov121_bss_020f65e8.c:
+    complete
+    .bss        start:0x020f65e8 end:0x020f6658
+
+src/data/ov121_bss_020f6658.c:
+    complete
+    .bss        start:0x020f6658 end:0x020f665c
+
+src/data/ov121_bss_020f665c.c:
+    complete
+    .bss        start:0x020f665c end:0x020f6b60
+
+src/data/ov121_bss_020f6b60.c:
+    complete
+    .bss        start:0x020f6b60 end:0x020f6cf0
+
+src/data/ov121_bss_020f6cf0.c:
+    complete
+    .bss        start:0x020f6cf0 end:0x020f6d40
+
+src/data/ov121_bss_020f6d40.c:
+    complete
+    .bss        start:0x020f6d40 end:0x020f7150
+
+src/data/ov121_bss_020f7150.c:
+    complete
+    .bss        start:0x020f7150 end:0x020f7190
+
+src/data/ov121_bss_020f7190.c:
+    complete
+    .bss        start:0x020f7190 end:0x020f71d0
+
+src/data/ov121_bss_020f71d0.c:
+    complete
+    .bss        start:0x020f71d0 end:0x020f7210
+
+src/data/ov121_bss_020f7210.c:
+    complete
+    .bss        start:0x020f7210 end:0x020f7250
+
+src/data/ov121_bss_020f7250.c:
+    complete
+    .bss        start:0x020f7250 end:0x020f7290
+
+src/data/ov121_bss_020f7290.c:
+    complete
+    .bss        start:0x020f7290 end:0x020f72d0
+
+src/data/ov121_bss_020f72d0.c:
+    complete
+    .bss        start:0x020f72d0 end:0x020f7310
+
+src/data/ov121_bss_020f7310.c:
+    complete
+    .bss        start:0x020f7310 end:0x020f7350
+
+src/data/ov121_bss_020f7350.c:
+    complete
+    .bss        start:0x020f7350 end:0x020f7390
+
+src/data/ov121_bss_020f7390.c:
+    complete
+    .bss        start:0x020f7390 end:0x020f73d0
+
+src/data/ov121_bss_020f73d0.c:
+    complete
+    .bss        start:0x020f73d0 end:0x020f7788
+
+src/data/ov121_bss_020f7788.c:
+    complete
+    .bss        start:0x020f7788 end:0x020f77bc
+
+src/data/ov121_bss_020f77bc.c:
+    complete
+    .bss        start:0x020f77bc end:0x020f77d8
+
+src/data/ov121_bss_020f77d8.c:
+    complete
+    .bss        start:0x020f77d8 end:0x020f77e0
+
+src/data/ov121_data_020f5940.c:
+    complete
+    .data       start:0x020f5940 end:0x020f5948
+
+src/data/ov121_data_020f5948.c:
+    complete
+    .data       start:0x020f5948 end:0x020f596c
+
+src/data/ov121_data_020f596c.c:
+    complete
+    .data       start:0x020f596c end:0x020f5970
+
+src/data/ov121_data_020f5970.c:
+    complete
+    .data       start:0x020f5970 end:0x020f59a4
+
+src/data/ov121_data_020f59a4.c:
+    complete
+    .data       start:0x020f59a4 end:0x020f5b60
+
+src/data/ov121_rodata_020f4380.c:
+    complete
+    .rodata     start:0x020f4380 end:0x020f4690
+
+src/data/ov121_rodata_020f4690.c:
+    complete
+    .rodata     start:0x020f4690 end:0x020f593c

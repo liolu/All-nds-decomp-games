@@ -1,0 +1,5 @@
+/* compiler: 2.0/sp1p5 */
+#include "m2c.h"
+
+char data_ov003_020aea5c[12] = "WH_Finalize";
+char data_ov003_020aea68[24] = "WH_End";

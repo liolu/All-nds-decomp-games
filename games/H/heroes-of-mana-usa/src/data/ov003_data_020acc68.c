@@ -1,0 +1,5 @@
+/* compiler: 2.0/sp1p5 */
+#include "m2c.h"
+
+char data_ov003_020acc68[16] = "PutSyouriJouken";
+char data_ov003_020acc78[28] = "Put_Any_SyouriHaibokuJouken";

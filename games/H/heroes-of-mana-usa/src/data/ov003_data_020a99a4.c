@@ -1,0 +1,5 @@
+/* compiler: 2.0/sp1p5 */
+#include "m2c.h"
+
+char data_ov003_020a99a4[16] = "SetKazuByObj";
+char data_ov003_020a99b4[20] = "SetNoAnimeObject";

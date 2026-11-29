@@ -1,0 +1,5 @@
+/* compiler: 2.0/sp1p5 */
+#include "m2c.h"
+
+char data_ov003_020abeb0[20] = "CheckBoxAroundNinja";
+char data_ov003_020abec4[24] = "CheckOneYOKOlineNinja";

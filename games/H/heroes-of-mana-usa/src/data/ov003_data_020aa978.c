@@ -1,0 +1,5 @@
+/* compiler: 2.0/sp1p5 */
+#include "m2c.h"
+
+char data_ov003_020aa978[16] = "ReleaseWmWorks";
+char data_ov003_020aa988[24] = "ReleaseWmWorksTrnsWork";

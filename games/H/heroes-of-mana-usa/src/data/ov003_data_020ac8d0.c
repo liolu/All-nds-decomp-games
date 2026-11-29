@@ -1,0 +1,5 @@
+/* compiler: 2.0/sp1p5 */
+#include "m2c.h"
+
+char data_ov003_020ac8d0[16] = "PutTutorialIcon";
+char data_ov003_020ac8e0[20] = "DeleteTutorialIcon";

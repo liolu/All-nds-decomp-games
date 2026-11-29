@@ -1,0 +1,5 @@
+/* compiler: 2.0/sp1p5 */
+#include "m2c.h"
+
+char data_ov003_020ab0e0[12] = "PutGaiaIcon";
+char data_ov003_020ab0ec[20] = "RedrawGaiaStoneKazu";

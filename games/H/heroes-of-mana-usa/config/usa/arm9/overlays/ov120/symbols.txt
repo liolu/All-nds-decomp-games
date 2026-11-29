@@ -97,12 +97,9 @@ func_ov120_020f16fc kind:function(arm,size=0x24) addr:0x020f16fc
 func_ov120_020f1720 kind:function(arm,size=0x88) addr:0x020f1720
 func_ov120_020f17a8 kind:function(arm,size=0x204) addr:0x020f17a8
 data_ov120_020f19ac kind:data(any) addr:0x020f19ac
-data_ov120_020f19b6 kind:data(any) addr:0x020f19b6
 data_ov120_020f1b50 kind:data(any) addr:0x020f1b50
 data_ov120_020f1c88 kind:data(any) addr:0x020f1c88
-data_ov120_020f1c8a kind:data(any) addr:0x020f1c8a
 data_ov120_020f1e88 kind:data(any) addr:0x020f1e88
-data_ov120_020f1e8a kind:data(any) addr:0x020f1e8a
 data_ov120_020f2100 kind:data(any) addr:0x020f2100
 data_ov120_020f23c0 kind:data(any) addr:0x020f23c0
 data_ov120_020f3260 kind:data(any) addr:0x020f3260

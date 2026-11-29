@@ -3026,7 +3026,6 @@ data_ov123_020d7964 kind:data(any) addr:0x020d7964
 data_ov123_020d7968 kind:data(any) addr:0x020d7968
 data_ov123_020d796c kind:data(any) addr:0x020d796c
 data_ov123_020d7974 kind:data(any) addr:0x020d7974
-data_ov123_020d7976 kind:data(any) addr:0x020d7976
 data_ov123_020d797c kind:data(any) addr:0x020d797c
 data_ov123_020d798c kind:data(any) addr:0x020d798c
 data_ov123_020d799c kind:data(any) addr:0x020d799c
@@ -3035,7 +3034,6 @@ data_ov123_020d79ac kind:data(any) addr:0x020d79ac
 data_ov123_020d79b4 kind:data(any) addr:0x020d79b4
 data_ov123_020d79bc kind:data(any) addr:0x020d79bc
 data_ov123_020d79d8 kind:data(any) addr:0x020d79d8
-data_ov123_020d79da kind:data(any) addr:0x020d79da
 data_ov123_020d79f4 kind:data(any) addr:0x020d79f4
 data_ov123_020d79fc kind:data(any) addr:0x020d79fc
 data_ov123_020d7a00 kind:data(any) addr:0x020d7a00
@@ -3060,7 +3058,6 @@ data_ov123_020d7a64 kind:data(any) addr:0x020d7a64
 data_ov123_020d7a68 kind:data(any) addr:0x020d7a68
 data_ov123_020d7a70 kind:data(any) addr:0x020d7a70
 data_ov123_020d7b2c kind:data(any) addr:0x020d7b2c
-data_ov123_020d7b2e kind:data(any) addr:0x020d7b2e
 data_ov123_020d7c00 kind:data(any) addr:0x020d7c00
 data_ov123_020d7cd4 kind:data(any) addr:0x020d7cd4
 data_ov123_020d7cd8 kind:data(any) addr:0x020d7cd8
@@ -3082,7 +3079,6 @@ data_ov123_020d7d2c kind:data(any) addr:0x020d7d2c
 data_ov123_020d7d38 kind:data(any) addr:0x020d7d38
 data_ov123_020d7d54 kind:data(any) addr:0x020d7d54
 data_ov123_020d7d7c kind:data(any) addr:0x020d7d7c
-data_ov123_020d7d7e kind:data(any) addr:0x020d7d7e
 data_ov123_020d7db4 kind:data(any) addr:0x020d7db4
 data_ov123_020d7dec kind:data(any) addr:0x020d7dec
 data_ov123_020d7df8 kind:data(any) addr:0x020d7df8
@@ -3090,7 +3086,6 @@ data_ov123_020d7dfc kind:data(any) addr:0x020d7dfc
 data_ov123_020d7e0c kind:data(any) addr:0x020d7e0c
 data_ov123_020d7e0e kind:data(any) addr:0x020d7e0e
 data_ov123_020d7e10 kind:data(any) addr:0x020d7e10
-data_ov123_020d7e12 kind:data(any) addr:0x020d7e12
 data_ov123_020d7e1c kind:data(any) addr:0x020d7e1c
 data_ov123_020d7e34 kind:data(any) addr:0x020d7e34
 data_ov123_020d7e3c kind:data(any) addr:0x020d7e3c
@@ -3102,7 +3097,6 @@ data_ov123_020d7e7c kind:data(any) addr:0x020d7e7c
 data_ov123_020d7e94 kind:data(any) addr:0x020d7e94
 data_ov123_020d7e96 kind:data(any) addr:0x020d7e96
 data_ov123_020d7e98 kind:data(any) addr:0x020d7e98
-data_ov123_020d7e9a kind:data(any) addr:0x020d7e9a
 data_ov123_020d7eac kind:data(any) addr:0x020d7eac
 data_ov123_020d7eb4 kind:data(any) addr:0x020d7eb4
 data_ov123_020d7eb8 kind:data(any) addr:0x020d7eb8
@@ -3129,7 +3123,6 @@ data_ov123_020d7fa8 kind:data(any) addr:0x020d7fa8
 data_ov123_020d7fbc kind:data(any) addr:0x020d7fbc
 data_ov123_020d7fc4 kind:data(any) addr:0x020d7fc4
 data_ov123_020d7fcc kind:data(any) addr:0x020d7fcc
-data_ov123_020d7fce kind:data(any) addr:0x020d7fce
 data_ov123_020d7fe8 kind:data(any) addr:0x020d7fe8
 data_ov123_020d7fec kind:data(any) addr:0x020d7fec
 data_ov123_020d7ff0 kind:data(any) addr:0x020d7ff0
@@ -3155,12 +3148,10 @@ data_ov123_020d8100 kind:data(any) addr:0x020d8100
 data_ov123_020d8104 kind:data(any) addr:0x020d8104
 data_ov123_020d810c kind:data(any) addr:0x020d810c
 data_ov123_020d8124 kind:data(any) addr:0x020d8124
-data_ov123_020d8126 kind:data(any) addr:0x020d8126
 data_ov123_020d813c kind:data(any) addr:0x020d813c
 data_ov123_020d8174 kind:data(any) addr:0x020d8174
 data_ov123_020d8176 kind:data(any) addr:0x020d8176
 data_ov123_020d8178 kind:data(any) addr:0x020d8178
-data_ov123_020d817a kind:data(any) addr:0x020d817a
 data_ov123_020d81ac kind:data(any) addr:0x020d81ac
 data_ov123_020d81b0 kind:data(any) addr:0x020d81b0
 data_ov123_020d81b8 kind:data(any) addr:0x020d81b8
@@ -3169,7 +3160,6 @@ data_ov123_020d81f0 kind:data(any) addr:0x020d81f0
 data_ov123_020d8230 kind:data(any) addr:0x020d8230
 data_ov123_020d8232 kind:data(any) addr:0x020d8232
 data_ov123_020d8234 kind:data(any) addr:0x020d8234
-data_ov123_020d8236 kind:data(any) addr:0x020d8236
 data_ov123_020d8270 kind:data(any) addr:0x020d8270
 data_ov123_020d827c kind:data(any) addr:0x020d827c
 data_ov123_020d8288 kind:data(any) addr:0x020d8288
@@ -3191,33 +3181,25 @@ data_ov123_020d8384 kind:data(any) addr:0x020d8384
 data_ov123_020d838c kind:data(any) addr:0x020d838c
 data_ov123_020d8394 kind:data(any) addr:0x020d8394
 data_ov123_020d83a0 kind:data(any) addr:0x020d83a0
-data_ov123_020d83a1 kind:data(any) addr:0x020d83a1
 data_ov123_020d83ac kind:data(any) addr:0x020d83ac
 data_ov123_020d83b8 kind:data(any) addr:0x020d83b8
 data_ov123_020d83cc kind:data(any) addr:0x020d83cc
-data_ov123_020d83ce kind:data(any) addr:0x020d83ce
 data_ov123_020d83e4 kind:data(any) addr:0x020d83e4
-data_ov123_020d83e6 kind:data(any) addr:0x020d83e6
 data_ov123_020d83fc kind:data(any) addr:0x020d83fc
-data_ov123_020d83fe kind:data(any) addr:0x020d83fe
 data_ov123_020d8414 kind:data(any) addr:0x020d8414
-data_ov123_020d8416 kind:data(any) addr:0x020d8416
 data_ov123_020d843c kind:data(any) addr:0x020d843c
 data_ov123_020d8440 kind:data(any) addr:0x020d8440
 data_ov123_020d8444 kind:data(any) addr:0x020d8444
 data_ov123_020d8448 kind:data(any) addr:0x020d8448
 data_ov123_020d844c kind:data(any) addr:0x020d844c
 data_ov123_020d8450 kind:data(any) addr:0x020d8450
-data_ov123_020d8452 kind:data(any) addr:0x020d8452
 data_ov123_020d8458 kind:data(any) addr:0x020d8458
 data_ov123_020d8460 kind:data(any) addr:0x020d8460
 data_ov123_020d8464 kind:data(any) addr:0x020d8464
 data_ov123_020d967c kind:data(any) addr:0x020d967c
-data_ov123_020d9686 kind:data(any) addr:0x020d9686
 data_ov123_020d97d8 kind:data(any) addr:0x020d97d8
 data_ov123_020d97e4 kind:data(any) addr:0x020d97e4
 __sinit_ov123_020d97f0 kind:function(arm,size=0x28) addr:0x020d97f0
-.p__sinit_ov123_020d97f0 kind:data(word) addr:0x020d9818
 data_ov123_020d9820 kind:data(any) addr:0x020d9820
 data_ov123_020d9824 kind:data(any) addr:0x020d9824
 data_ov123_020d982c kind:data(any) addr:0x020d982c
@@ -3245,7 +3227,6 @@ data_ov123_020d990c kind:data(any) addr:0x020d990c
 data_ov123_020d994c kind:data(any) addr:0x020d994c
 data_ov123_020d998c kind:data(any) addr:0x020d998c
 data_ov123_020d9a8c kind:data(any) addr:0x020d9a8c
-data_ov123_020d9a8d kind:data(any) addr:0x020d9a8d
 data_ov123_020d9acc kind:data(any) addr:0x020d9acc
 data_ov123_020d9ad0 kind:data(any) addr:0x020d9ad0
 data_ov123_020d9af4 kind:data(any) addr:0x020d9af4
@@ -4242,15 +4223,12 @@ data_ov123_020df20c kind:bss addr:0x020df20c
 data_ov123_020df210 kind:bss addr:0x020df210
 data_ov123_020df218 kind:bss addr:0x020df218
 data_ov123_020df220 kind:bss addr:0x020df220
-data_ov123_020df25a kind:bss addr:0x020df25a
 data_ov123_020df274 kind:bss addr:0x020df274
-data_ov123_020df27e kind:bss addr:0x020df27e
 data_ov123_020df2d4 kind:bss addr:0x020df2d4
 data_ov123_020df338 kind:bss addr:0x020df338
 data_ov123_020df39c kind:bss addr:0x020df39c
 data_ov123_020df45c kind:bss addr:0x020df45c
 data_ov123_020df51c kind:bss addr:0x020df51c
-data_ov123_020df546 kind:bss addr:0x020df546
 data_ov123_020df69c kind:bss addr:0x020df69c
 data_ov123_020df81c kind:bss addr:0x020df81c
 data_ov123_020e01e0 kind:bss addr:0x020e01e0
@@ -4276,7 +4254,6 @@ data_ov123_020e0ac4 kind:bss addr:0x020e0ac4
 data_ov123_020e0bc8 kind:bss addr:0x020e0bc8
 data_ov123_020e0bcc kind:bss addr:0x020e0bcc
 data_ov123_020e0bd0 kind:bss addr:0x020e0bd0
-data_ov123_020e0be3 kind:bss addr:0x020e0be3
 data_ov123_020e0be4 kind:bss addr:0x020e0be4
 data_ov123_020e0d54 kind:bss addr:0x020e0d54
 data_ov123_020e0d58 kind:bss addr:0x020e0d58
@@ -4290,7 +4267,6 @@ data_ov123_020e0dd8 kind:bss addr:0x020e0dd8
 data_ov123_020e0ddc kind:bss addr:0x020e0ddc
 data_ov123_020e0de0 kind:bss addr:0x020e0de0
 data_ov123_020e0de4 kind:bss addr:0x020e0de4
-data_ov123_020e0de9 kind:bss addr:0x020e0de9
 data_ov123_020e0e30 kind:bss addr:0x020e0e30
 data_ov123_020e0e34 kind:bss addr:0x020e0e34
 data_ov123_020e0e38 kind:bss addr:0x020e0e38
@@ -4304,7 +4280,6 @@ data_ov123_020e0e84 kind:bss addr:0x020e0e84
 data_ov123_020e0e88 kind:bss addr:0x020e0e88
 data_ov123_020e0e8c kind:bss addr:0x020e0e8c
 data_ov123_020e0f8c kind:bss addr:0x020e0f8c
-data_ov123_020e0fde kind:bss addr:0x020e0fde ambiguous
 data_ov123_020e108c kind:bss addr:0x020e108c
 data_ov123_020e128c kind:bss addr:0x020e128c
 data_ov123_020e1290 kind:bss addr:0x020e1290
@@ -4363,7 +4338,6 @@ data_ov123_020e18c8 kind:bss addr:0x020e18c8
 data_ov123_020e18cc kind:bss addr:0x020e18cc
 data_ov123_020e18d0 kind:bss addr:0x020e18d0
 data_ov123_020e18f0 kind:bss addr:0x020e18f0
-data_ov123_020e18f1 kind:bss addr:0x020e18f1
 data_ov123_020e18f8 kind:bss addr:0x020e18f8
 data_ov123_020e1ad0 kind:bss addr:0x020e1ad0 ambiguous
 data_ov123_020e1bc4 kind:bss addr:0x020e1bc4 ambiguous
@@ -4372,9 +4346,6 @@ data_ov123_020e202c kind:bss addr:0x020e202c
 data_ov123_020e2030 kind:bss addr:0x020e2030
 data_ov123_020e2034 kind:bss addr:0x020e2034
 data_ov123_020e2038 kind:bss addr:0x020e2038
-data_ov123_020e203d kind:bss addr:0x020e203d
-data_ov123_020e203e kind:bss addr:0x020e203e
-data_ov123_020e2042 kind:bss addr:0x020e2042
 data_ov123_020e2044 kind:bss addr:0x020e2044
 data_ov123_020e2060 kind:bss addr:0x020e2060
 data_ov123_020e2080 kind:bss addr:0x020e2080
@@ -4387,7 +4358,6 @@ data_ov123_020e2098 kind:bss addr:0x020e2098
 data_ov123_020e20a0 kind:bss addr:0x020e20a0
 data_ov123_020e20ac kind:bss addr:0x020e20ac
 data_ov123_020e20c8 kind:bss addr:0x020e20c8
-data_ov123_020e20ca kind:bss addr:0x020e20ca
 data_ov123_020e212c kind:bss addr:0x020e212c
 data_ov123_020e23ac kind:bss addr:0x020e23ac
 data_ov123_020e27ac kind:bss addr:0x020e27ac
@@ -4402,7 +4372,6 @@ data_ov123_020e2e58 kind:bss addr:0x020e2e58
 data_ov123_020e2e5c kind:bss addr:0x020e2e5c
 data_ov123_020e2e6c kind:bss addr:0x020e2e6c
 data_ov123_020e2e8c kind:bss addr:0x020e2e8c
-data_ov123_020e2e8e kind:bss addr:0x020e2e8e
 data_ov123_020e2f00 kind:bss addr:0x020e2f00
 data_ov123_020e2fc0 kind:bss addr:0x020e2fc0
 data_ov123_020e2fc4 kind:bss addr:0x020e2fc4
@@ -4582,3 +4551,4 @@ data_ov123_020e47b0 kind:bss addr:0x020e47b0
 data_ov123_020e47b4 kind:bss addr:0x020e47b4
 data_ov123_020e47bc kind:bss addr:0x020e47bc
 data_ov123_020e47c8 kind:bss addr:0x020e47c8
+data_ov123_020d9818 kind:data(any) addr:0x020d9818

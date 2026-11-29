@@ -2,3 +2,11 @@
     .rodata     start:0x020d1680 end:0x020d16b8 kind:rodata align:4
     .ctor       start:0x020d16b8 end:0x020d16b8 kind:rodata align:4
     .bss        start:0x020d16c0 end:0x020d16c0 kind:bss align:32
+
+src/data/ov012_rodata_020d1680.c:
+    complete
+    .rodata     start:0x020d1680 end:0x020d169c
+
+src/data/ov012_rodata_020d169c.c:
+    complete
+    .rodata     start:0x020d169c end:0x020d16b8

@@ -1,0 +1,5 @@
+/* compiler: 2.0/sp1p5 */
+#include "m2c.h"
+
+char data_ov003_020a8654[12] = "ObjToDeath";
+char data_ov003_020a8660[20] = "SetTrsDataForEtc";

@@ -1,0 +1,5 @@
+/* compiler: 2.0/sp1p5 */
+#include "m2c.h"
+
+char data_ov003_020ab768[16] = "CheckThereGrid";
+char data_ov003_020ab778[20] = "SetDamageAiteInGrid";

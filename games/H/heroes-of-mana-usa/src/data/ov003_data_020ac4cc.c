@@ -1,0 +1,5 @@
+/* compiler: 2.0/sp1p5 */
+#include "m2c.h"
+
+char data_ov003_020ac4cc[16] = "SetShisetuLevel";
+char data_ov003_020ac4dc[24] = "SetShisetuLevelByKuniNo";
