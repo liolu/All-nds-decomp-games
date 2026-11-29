@@ -1,0 +1,17 @@
+/* compiler: 2.0/sp1p5 -profile */
+#include "m2c.h"
+
+M2C_UNK func_0200e138(M2C_UNK);                    /* extern */
+extern void *data_ov000_0204d468;
+extern M2C_UNK data_ov003_020a84c0;
+
+void Routine_DownLCD_Is3DMap(void) {
+    M2C_FIELD(data_ov000_0204d468, s16 *, 0x7AC) = 1;
+    M2C_FIELD(data_ov000_0204d468, s32 *, 0x14)  = (s32) ((M2C_FIELD(data_ov000_0204d468, s32 *, 0x14) & ~0xF8000) | 0x8000);
+    M2C_FIELD(data_ov000_0204d468, s32 *, 0x760) = (s32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0x760) & ~1);
+    func_0200e138(0);
+    M2C_FIELD(data_ov000_0204d468, s32 *, 0x760) = (s32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0x760) & ~1);
+    func_0200e138(0);
+    M2C_FIELD(data_ov000_0204d468, s32 *, 0x760) = (s32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0x760) & ~1);
+    func_0200e138(0);
+}

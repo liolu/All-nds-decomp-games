@@ -1,0 +1,101 @@
+/* compiler: 2.0/sp1p5 -profile */
+#include "m2c.h"
+
+typedef struct {
+    u32 p0 : 11;
+    u32 a : 12;
+    u32 p1 : 9;
+} F8;
+typedef struct {
+    u32 lo : 12;
+    u32 mid : 12;
+    u32 p1 : 8;
+} FC;
+typedef struct {
+    u32 p0 : 28;
+    u32 side : 1;
+    u32 p1 : 3;
+} F10;
+typedef struct {
+    u8 pad0[8];
+    F8 f8;
+    FC fc;
+    F10 f10;
+    u8 pad1[0x38 - 0x14];
+    s16 s38;
+} G;
+typedef struct {
+    u8 c;
+    u8 month;
+    u8 day;
+    u8 pad;
+    u16 name[10];
+    u16 len;
+    u8 rest[0x50 - 0x1a];
+} Info;
+
+extern G *data_ov000_0204d468;
+extern u8 data_ov003_020b11cc[];
+extern u8 data_ov003_020b11dc[], data_ov003_020b11db[], data_ov003_020b11d7[], data_ov003_020b11d8[], data_ov003_020b11d9[];
+extern u8 data_ov003_020b11d4[], data_ov003_020b11d5[];
+
+void func_02010e50(s32, void *, s32);
+void func_020106b8(Info *);
+void func_02010e68(void *, void *, s32);
+s32 func_02002954(s32);
+u8 *GetCanSelMapInVS(void);
+void func_0200f8d4(u32, s32, void *);
+u8 GetCanSelMapNoVS(s32, s32);
+
+void SetMyParemForVS(void) {
+    Info info;
+    s32 i;
+    s32 flag;
+    s32 r;
+    u8 v;
+    u8 *m;
+    G *g;
+    u8 *d;
+
+    func_02010e50(0, data_ov003_020b11cc, 0x48);
+    func_020106b8(&info);
+    func_02010e68(info.name, data_ov003_020b11dc + (data_ov000_0204d468->f10.side << 5), info.len * 2);
+    data_ov003_020b11db[data_ov000_0204d468->f10.side << 5] = info.month;
+    data_ov003_020b11d7[data_ov000_0204d468->f10.side << 5] = data_ov000_0204d468->f8.a;
+    data_ov003_020b11d8[data_ov000_0204d468->f10.side << 5] = data_ov000_0204d468->fc.lo;
+    data_ov003_020b11d9[data_ov000_0204d468->f10.side << 5] = data_ov000_0204d468->fc.mid;
+    r                                                       = func_02002954(0);
+    if (data_ov000_0204d468->s38 == 0x18) {
+        r = 8;
+    }
+    data_ov003_020b11d4[data_ov000_0204d468->f10.side << 5] = (u8) r;
+    data_ov003_020b11d5[data_ov000_0204d468->f10.side << 5] = (u8) r;
+    if (data_ov000_0204d468->f10.side == 0) {
+        m = GetCanSelMapInVS();
+        if (m != NULL) {
+            flag = 0;
+            d    = data_ov003_020b11cc;
+            for (i = 0; i < 5; i++) {
+                d[3] = m[i];
+                if (m[i] != 0) {
+                    flag = 1;
+                }
+                d++;
+            }
+            if (m != NULL) {
+                func_0200f8d4(0, -1, m);
+            }
+            if (flag == 0) {
+                data_ov003_020b11cc[3] |= 2;
+            }
+        } else {
+            d = data_ov003_020b11cc;
+            for (i = 0; i < 5; i++) {
+                d[3] = 0;
+                d++;
+            }
+            data_ov003_020b11cc[3] = 1;
+        }
+        data_ov003_020b11cc[0] = GetCanSelMapNoVS(0, 1);
+    }
+}

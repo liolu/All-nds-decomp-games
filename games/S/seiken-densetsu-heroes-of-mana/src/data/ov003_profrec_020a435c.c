@@ -1,4 +1,0 @@
-/* compiler: 2.0/sp1p5 */
-#include "m2c.h"
-
-char data_ov003_020a435c[20] = "CancelTransTex2Vram";

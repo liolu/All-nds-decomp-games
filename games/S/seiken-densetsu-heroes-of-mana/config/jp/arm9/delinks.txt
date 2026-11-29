@@ -3309,3 +3309,19 @@ src/auto/func_0203221c.c:
 src/auto/func_020322e0.c:
     complete
     .text       start:0x020322e0 end:0x020322ec
+
+src/auto/AutoloadCallback.c:
+    complete
+    .text       start:0x02000a74 end:0x02000a78
+
+src/auto/func_020065d0.c:
+    complete
+    .text       start:0x020065d0 end:0x020065d4
+
+src/auto/func_020065f0.c:
+    complete
+    .text       start:0x020065f0 end:0x020065f4
+
+src/auto/func_02008404.c:
+    complete
+    .text       start:0x02008404 end:0x02008410
