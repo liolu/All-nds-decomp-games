@@ -1,0 +1,49 @@
+#include "m2c.h"
+
+typedef struct G {
+    u8 unk_0[0xE44];
+    s32 f44;
+    u8 unk_e48[4];
+    u32 cap;
+    s32 *vals;
+    s32 *keys;
+    u32 cnt;
+    u32 cnt2;
+} G;
+void func_ov123_020c8574(s32, s32);
+s32 func_ov123_020ca1fc();
+void func_ov123_020ca240();
+extern G *data_ov123_020dfc50;
+
+s32 func_ov123_020ca0fc(s32 arg0) {
+    u32 i;
+    s32 r;
+
+    if (data_ov123_020dfc50 != NULL && arg0 > 0) {
+        for (i = 0; i < data_ov123_020dfc50->cnt2; i++) {
+            if (arg0 == data_ov123_020dfc50->keys[i]) {
+                r = data_ov123_020dfc50->vals[i];
+                if (func_ov123_020ca1fc() != 0 && r == 0) {
+                    func_ov123_020c8574(6, -0x14);
+                }
+                return r;
+            }
+        }
+        for (; i < data_ov123_020dfc50->cnt; i++) {
+            if (arg0 == data_ov123_020dfc50->keys[i]) {
+                if (data_ov123_020dfc50->f44 == 3) {
+                    data_ov123_020dfc50->f44 = 1;
+                }
+                return 0;
+            }
+        }
+        if (data_ov123_020dfc50->cnt < data_ov123_020dfc50->cap) {
+            data_ov123_020dfc50->keys[data_ov123_020dfc50->cnt] = arg0;
+            data_ov123_020dfc50->cnt += 1;
+            data_ov123_020dfc50->f44 = 1;
+        } else {
+            func_ov123_020ca240();
+        }
+    }
+    return 0;
+}

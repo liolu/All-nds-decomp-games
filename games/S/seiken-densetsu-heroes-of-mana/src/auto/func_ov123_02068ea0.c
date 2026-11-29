@@ -1,0 +1,19 @@
+/* compiler: 1.2/sp2p3 */
+#include "m2c.h"
+
+M2C_UNK func_ov123_02068ee4(void *);                /* extern */
+M2C_UNK func_ov123_0206ffd0(void *);                /* extern */
+extern M2C_UNK data_0203a44c;
+
+void func_ov123_02068ea0(void) {
+    void *temp_r4;
+
+    temp_r4 = M2C_FIELD(M2C_FIELD(&data_0203a44c, void **, 4), void **, 0xA4);
+    if (temp_r4 == NULL) {
+        return;
+    }
+    if (M2C_FIELD(temp_r4, u8 *, 9) != 0) {
+        func_ov123_0206ffd0(temp_r4);
+    }
+    func_ov123_02068ee4(temp_r4);
+}

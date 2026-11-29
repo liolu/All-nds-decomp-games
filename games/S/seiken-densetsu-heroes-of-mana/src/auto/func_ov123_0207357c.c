@@ -1,0 +1,42 @@
+/* compiler: 1.2/sp2p3 */
+#include "m2c.h"
+
+typedef struct R {
+    u8 pad[0x20];
+    u8 mid[0x30];
+    u32 f50;
+    s32 f54;
+    u16 f58;
+    u8 f5a;
+    u8 pad2;
+} R;
+typedef struct O {
+    u8 a[0x30];
+    u8 ok;
+    u8 pad[0x43];
+    u8 b[0x20];
+} O;
+extern R data_ov123_020dc0e4[];
+s32 func_02010560(void);
+void func_02010574(s32);
+u64 func_0200fdf8(void);
+void func_02011008(void *, void *, s32);
+
+void func_ov123_0207357c(O *o, s32 a, s32 b) {
+    s32 irq;
+    s32 i;
+    R *r;
+    irq   = func_02010560();
+    r     = data_ov123_020dc0e4;
+    o->ok = 0;
+    for (i = 0; i < 4; i++, r++) {
+        if (r->f5a != 0 && r->f54 == a && r->f58 == b) {
+            func_02011008(r, o->b, 0x20);
+            func_02011008(r->mid, o, 0x30);
+            r->f50 = (u32) (func_0200fdf8() >> 16);
+            o->ok  = 1;
+            break;
+        }
+    }
+    func_02010574(irq);
+}

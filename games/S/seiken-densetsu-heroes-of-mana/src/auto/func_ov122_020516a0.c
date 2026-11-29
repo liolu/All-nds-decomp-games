@@ -1,0 +1,26 @@
+#include "m2c.h"
+
+M2C_UNK func_020094a0(s32, s32);         /* extern */
+M2C_UNK func_ov122_020515a4(M2C_UNK);               /* extern */
+extern M2C_UNK data_ov122_02061504;
+
+void func_ov122_020516a0(s32 arg0, s32 arg1) {
+    s32 var_r6;
+
+    var_r6 = 0;
+    if (arg0 > 0) {
+        return;
+    }
+    do {
+        func_ov122_020515a4(2);
+        if (arg1 & 1) {
+            func_020094a0(0x0400006C, var_r6);
+            M2C_FIELD(&data_ov122_02061504, s32 *, 0xDE0) = (s32) (M2C_FIELD(&data_ov122_02061504, s32 *, 0xDE0) & ~2);
+        }
+        if (arg1 & 2) {
+            func_020094a0(0x0400106C, var_r6);
+            M2C_FIELD(&data_ov122_02061504, s32 *, 0xDE0) = (s32) (M2C_FIELD(&data_ov122_02061504, s32 *, 0xDE0) & ~4);
+        }
+        var_r6 -= 1;
+    } while (var_r6 >= arg0);
+}

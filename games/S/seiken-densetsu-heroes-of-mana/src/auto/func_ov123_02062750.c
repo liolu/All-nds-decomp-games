@@ -1,0 +1,46 @@
+/* compiler: 1.2/sp2p3 */
+extern void *data_ov123_020da660;
+extern int func_ov123_020629cc;
+int func_0201af04(int *, int);
+void func_ov123_020635ac(int);
+void func_ov123_0206349c(void);
+void func_ov123_020636b0(int, void *, int, int);
+void func_ov123_02062750(void *arg0) {
+    int r;
+    switch (*(unsigned short *) ((unsigned char *) arg0 + 2)) {
+        case 0:
+            if (*(int *) ((unsigned char *) data_ov123_020da660 + 0x2260) == 0xC) {
+                func_ov123_020635ac(0xA);
+                func_ov123_0206349c();
+                return;
+            }
+            r = func_0201af04(&func_ov123_020629cc, 0);
+            switch (r) {
+                case 2:
+                    return;
+                case 8:
+                    func_ov123_020635ac(0xC);
+                    func_ov123_020636b0(1, (unsigned char *) data_ov123_020da660 + 0x2140, 0, 0x8B4);
+                    return;
+                case 3:
+                    func_ov123_020635ac(0xA);
+                    func_ov123_0206349c();
+                    return;
+                default:
+                    func_ov123_020635ac(0xB);
+                    func_ov123_020636b0(7, (unsigned char *) data_ov123_020da660 + 0x2140, 0, 0x8C0);
+                    return;
+            }
+        case 1:
+        case 3:
+            func_ov123_020635ac(0xA);
+            func_ov123_0206349c();
+            return;
+        case 2:
+        case 4:
+        default:
+            func_ov123_020635ac(0xB);
+            func_ov123_020636b0(7, (unsigned char *) data_ov123_020da660 + 0x2140, 0, 0x8D3);
+            return;
+    }
+}

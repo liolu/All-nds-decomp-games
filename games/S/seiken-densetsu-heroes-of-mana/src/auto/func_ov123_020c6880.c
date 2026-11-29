@@ -1,0 +1,14 @@
+/* compiler: 1.2/sp3 */
+typedef unsigned short u16;
+typedef unsigned int u32;
+extern u32 func_0200ccec(u32 m);
+extern void func_0200ce44(u32 a, u32 b);
+extern u32 data_ov123_020dfc08;
+extern u32 data_ov123_020dfc0c;
+void func_ov123_020c6880(void) {
+    volatile u16 *r = (volatile u16 *) 0x04000208;
+    u16 t           = *r;
+    *r              = 0;
+    func_0200ccec(data_ov123_020dfc0c);
+    func_0200ce44(1, data_ov123_020dfc08);
+}

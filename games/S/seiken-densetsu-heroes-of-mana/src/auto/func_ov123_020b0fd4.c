@@ -1,0 +1,15 @@
+/* compiler: 1.2/sp3 */
+#include "m2c.h"
+
+M2C_UNK func_ov123_020aa1cc(M2C_UNK);               /* extern */
+M2C_UNK func_ov123_020ae09c(M2C_UNK *);             /* extern */
+s32 func_ov123_020c5468(M2C_UNK);                   /* extern */
+extern M2C_UNK func_ov123_020b0fa0;
+
+void func_ov123_020b0fd4(void) {
+    if (func_ov123_020c5468(0) != 0) {
+        return;
+    }
+    func_ov123_020aa1cc(5);
+    func_ov123_020ae09c(&func_ov123_020b0fa0);
+}

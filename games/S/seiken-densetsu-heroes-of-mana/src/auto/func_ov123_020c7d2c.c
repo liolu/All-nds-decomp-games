@@ -1,0 +1,68 @@
+#include "m2c.h"
+
+typedef struct G {
+    u8 pad[0xE08];
+    s32 state;
+    u8 mutex[0x2C];
+    u32 f38;
+    u32 end;
+    u32 pos;
+} G;
+typedef struct H {
+    s32 f0;
+    s32 f4;
+    s32 f8;
+    s32 fc;
+    u32 f10;
+    u8 data[1];
+} H;
+void func_02011008(s32, void *, u32);
+void func_0200ef44(void *);
+void func_0200eed4(void *);
+void func_ov123_020c8114();
+extern G *data_ov123_020dfc50;
+extern H *data_ov123_020dfc54;
+
+void func_ov123_020c7d2c(s32 arg0) {
+    s32 base;
+    s32 flag;
+    u32 end;
+    u32 pos;
+    u32 n;
+
+    if (data_ov123_020dfc50->state != 5) {
+        return;
+    }
+    if (arg0 == 0) {
+        func_ov123_020c8114();
+        return;
+    }
+    func_0200ef44(data_ov123_020dfc50->mutex);
+    end = data_ov123_020dfc50->end;
+    pos = data_ov123_020dfc50->pos;
+    if (end > pos) {
+        n    = end - pos;
+        base = data_ov123_020dfc50->f38;
+        flag = 1;
+        if (n > 0x400U) {
+            n    = 0x400;
+            flag = 0;
+        }
+        data_ov123_020dfc54->f0 = n + 0x14;
+        data_ov123_020dfc54->f4 = 0x44535359;
+        data_ov123_020dfc54->f8 = 0xCF;
+        if (flag == 0) {
+            flag = 1;
+        } else {
+            flag = 0;
+        }
+        data_ov123_020dfc54->fc  = flag;
+        data_ov123_020dfc54->f10 = n;
+        if (base != 0) {
+            func_02011008(base + pos, data_ov123_020dfc54->data, n);
+        }
+        data_ov123_020dfc50->pos = data_ov123_020dfc50->pos + n;
+        func_ov123_020c8114();
+    }
+    func_0200eed4(data_ov123_020dfc50->mutex);
+}

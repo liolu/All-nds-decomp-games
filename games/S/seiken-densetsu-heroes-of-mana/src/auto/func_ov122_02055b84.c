@@ -1,0 +1,91 @@
+#include "m2c.h"
+
+typedef struct {
+    u32 w;
+    u16 h;
+    u16 pad;
+} Ent;
+
+static inline void GetPos(const Ent *oam, u32 *x, u32 *y) {
+    *x = (oam->w & 0x01ff0000) >> 16;
+    *y = oam->w & 0x000000ff;
+}
+static inline s32 GetEffect(const Ent *oam) {
+    s32 effect;
+    effect = oam->w & 0x00000300;
+    if (effect == 0x100 || effect == 0x300) {
+        return effect;
+    }
+    return effect | (oam->w & 0x30000000);
+}
+static inline s32 GetShape(const Ent *oam) {
+    return oam->w & (0x0000c000 | 0xc0000000);
+}
+static inline s32 GetCharName(const Ent *oam) {
+    return oam->h & 0x03ff;
+}
+static inline s32 GetColorParam(const Ent *oam) {
+    return (oam->h & 0xf000) >> 12;
+}
+
+typedef struct {
+    u32 act : 1;
+    u32 sel : 1;
+    u32 rest : 30;
+    u32 f4;
+} Slot;
+typedef union {
+    Slot ent[1];
+    struct {
+        u8 pad[0x78d];
+        u8 base;
+        u8 pad2[6];
+        u32 p : 8;
+        u32 more : 1;
+        u32 r : 23;
+    } s;
+} G880;
+typedef struct {
+    u8 pad[0x8e];
+    s16 y;
+} G80;
+extern G880 data_ov122_0205f780;
+extern G80 data_ov122_0205fe80;
+extern Ent data_ov122_0205fc68[];
+extern Ent data_ov122_0205f7e8[][12];
+void func_ov122_02051188(s32, s32, s32, s32, s32, s32, s32, s32);
+void func_ov122_02050d18(s32, s32, s32, s32);
+
+void func_ov122_02055b84(void) {
+    s32 i;
+    s32 j;
+    u32 y;
+    s32 c;
+    Ent *e;
+    u32 px;
+    u32 py;
+
+    for (i = 0; i < data_ov122_0205f780.s.more + 3; i++) {
+        if (data_ov122_0205f780.ent[data_ov122_0205f780.s.base + i].act) {
+            y = data_ov122_0205fe80.y + (i * 0x30 + 0x30);
+            if (data_ov122_0205f780.ent[data_ov122_0205f780.s.base + i].sel) {
+                c = 0xC;
+            } else {
+                c = 0xF;
+            }
+            for (j = 0; j < 12; j++) {
+                e = &data_ov122_0205fc68[j];
+                GetPos(e, &px, &py);
+                func_ov122_02051188(px + 0x30, py + y + 0x12, c, GetCharName(e), GetEffect(e), GetShape(e), 1, 0);
+            }
+            for (j = 0; j < 12; j++) {
+                e = &data_ov122_0205f7e8[(data_ov122_0205f780.s.base + i) % 6][j];
+                GetPos(e, &px, &py);
+                func_ov122_02051188(px + 0x10, py + y - 6, 0xF, GetCharName(e), GetEffect(e), GetShape(e), 1, 0);
+            }
+            func_ov122_02050d18(0x20, y + 0x18, data_ov122_0205f780.ent[data_ov122_0205f780.s.base + i].sel + 0x57, 1);
+            func_ov122_02050d18(0x74, y, 0x4B, 1);
+            func_ov122_02050d18(0x7C, y + 0x18, data_ov122_0205f780.ent[data_ov122_0205f780.s.base + i].sel + 0x4C, 1);
+        }
+    }
+}

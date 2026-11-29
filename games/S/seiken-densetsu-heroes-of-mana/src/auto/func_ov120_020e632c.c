@@ -1,0 +1,48 @@
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+typedef struct {
+    u16 x;
+    u16 y;
+    u16 touch;
+    u16 valid;
+} TP;
+typedef struct {
+    u8 pad[0xa10];
+    struct {
+        u32 b : 16;
+        u32 rest : 16;
+    } wa10;
+    struct {
+        u32 p0 : 16;
+        u32 a : 1;
+        u32 rest : 15;
+    } wa14;
+} G;
+extern G data_ov120_020ef63c;
+void func_ov120_020e6280(void);
+void func_0201677c(void);
+int func_020166fc(TP *);
+int func_ov120_020e6068(int, int, int, int, int, int);
+int func_ov120_020e632c(int a) {
+    TP t;
+    for (;;) {
+        func_ov120_020e6280();
+        do {
+            func_0201677c();
+        } while (func_020166fc(&t) != 0);
+        if (t.touch != 1) {
+            break;
+        }
+        if (t.valid != 0) {
+            continue;
+        }
+        {
+            int r = func_ov120_020e6068(t.x, t.y, 0, 35, data_ov120_020ef63c.wa14.a, data_ov120_020ef63c.wa10.b);
+            if (r != a) {
+                return 0;
+            }
+        }
+    }
+    return 1;
+}

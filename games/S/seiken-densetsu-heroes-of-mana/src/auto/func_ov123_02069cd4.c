@@ -1,0 +1,44 @@
+/* compiler: 1.2/sp2p3 */
+#include "m2c.h"
+
+M2C_UNK func_0200e084(s32);                 /* extern */
+M2C_UNK func_ov123_0206a494(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK func_ov123_0206a5d0(void *, M2C_UNK);       /* extern */
+M2C_UNK func_ov123_0206a5e4(void *, M2C_UNK);       /* extern */
+void *func_ov123_0206a728();                        /* extern */
+
+void func_ov123_02069cd4(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2) {
+    u8 temp_r1;
+    void *temp_r0;
+
+    temp_r0 = func_ov123_0206a728();
+    if (temp_r0 == NULL) {
+        return;
+    }
+    temp_r1 = M2C_FIELD(temp_r0, u8 *, 8);
+    switch (temp_r1) {                              /* irregular */
+        case 7:
+            M2C_FIELD(temp_r0, s32 *, 0x24) = (s32) (M2C_FIELD(temp_r0, s32 *, 0x24) + 1);
+            func_ov123_0206a5e4(temp_r0, 0);
+            M2C_FIELD(temp_r0, u8 *, 8) = 9U;
+            return;
+        case 8:
+            M2C_FIELD(temp_r0, s32 *, 0x24) = (s32) (M2C_FIELD(temp_r0, s32 *, 0x24) + 1);
+            func_ov123_0206a5e4(temp_r0, 0);
+            M2C_FIELD(temp_r0, u8 *, 8) = 0U;
+            if (M2C_FIELD(temp_r0, s32 *, 4) != 2) {
+                return;
+            }
+            M2C_FIELD(temp_r0, s32 *, 4) = 0;
+            func_0200e084(M2C_FIELD(temp_r0, s32 *, 0));
+            return;
+        case 4:
+            M2C_FIELD(temp_r0, s32 *, 0x24) = (s32) (M2C_FIELD(temp_r0, s32 *, 0x24) + 1);
+            func_ov123_0206a5d0(temp_r0, 0);
+            M2C_FIELD(temp_r0, u8 *, 8) = 6U;
+            return;
+        default:
+            func_ov123_0206a494(arg0, arg1, arg2, 0);
+            return;
+    }
+}

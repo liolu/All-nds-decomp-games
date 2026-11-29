@@ -1,0 +1,50 @@
+#include "m2c.h"
+
+typedef struct E {
+    s16 a;
+    s16 b;
+    s16 c;
+    u8 pad[0x18 - 6];
+} E;
+
+typedef struct G {
+    u8 pad0[0x14];
+    u8 *tab;
+    u8 pad1[0x14];
+    E e[8];
+    u8 pad2[4];
+    s32 idx;
+    u8 pad3[0x404];
+    u16 st;
+    u16 fl : 1;
+} G;
+
+void func_020094a0(s32, s16);
+s16 func_ov119_020e8bfc(s32);
+extern G *data_ov119_020edb88;
+
+void func_ov119_020e9770(void) {
+    G *g;
+
+    g = data_ov119_020edb88;
+    if (g->tab[g->st + 1] == 0) {
+        g->e[g->idx].a                                     = func_ov119_020e8bfc(2);
+        data_ov119_020edb88->e[data_ov119_020edb88->idx].b = data_ov119_020edb88->e[data_ov119_020edb88->idx].a;
+        data_ov119_020edb88->e[data_ov119_020edb88->idx].c = 0;
+        data_ov119_020edb88->st += 4;
+        return;
+    }
+    g->e[g->idx].a -= 1;
+    if (data_ov119_020edb88->e[data_ov119_020edb88->idx].a == 0) {
+        data_ov119_020edb88->e[data_ov119_020edb88->idx].a = data_ov119_020edb88->e[data_ov119_020edb88->idx].b;
+        data_ov119_020edb88->e[data_ov119_020edb88->idx].c -= 1;
+        func_020094a0(0x0400006C, data_ov119_020edb88->e[data_ov119_020edb88->idx].c);
+        func_020094a0(0x0400106C, data_ov119_020edb88->e[data_ov119_020edb88->idx].c);
+        *(volatile u16 *) 0x04000050 = 0;
+        *(volatile u16 *) 0x04001050 = 0;
+        if (data_ov119_020edb88->e[data_ov119_020edb88->idx].c <= -0x10) {
+            data_ov119_020edb88->st += 2;
+        }
+    }
+    data_ov119_020edb88->fl = 1;
+}

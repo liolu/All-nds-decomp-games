@@ -1,0 +1,13 @@
+#include "m2c.h"
+typedef struct {
+    u8 p[0x14];
+    u32 buf;
+    u8 q[0x4F8 - 0x18];
+    u16 pos;
+} S;
+extern S *data_ov119_020edb88;
+u16 func_ov119_020e8bc4(s32 a) {
+    u32 b = data_ov119_020edb88->buf;
+    s32 i = data_ov119_020edb88->pos + a;
+    return *(u8 *) (b + i) + (*(u8 *) (b + (i + 1)) << 8);
+}

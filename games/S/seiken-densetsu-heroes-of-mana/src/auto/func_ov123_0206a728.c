@@ -1,0 +1,28 @@
+/* compiler: 1.2/sp2p3 */
+#include "m2c.h"
+typedef struct Th {
+    u8 pad[0x68];
+    struct Th *next;
+    u8 pad2[0x38];
+    s32 *ctx;
+} Th;
+typedef struct TI {
+    u32 a, b;
+    Th *first;
+} TI;
+extern TI data_0203a44c;
+s32 func_ov123_0206a7a4(void *, void *, s32 *);
+s32 *func_ov123_0206a728(void *a, void *b) {
+    s32 *c;
+    Th *t = data_0203a44c.first;
+    if (t != 0) {
+        do {
+            c = t->ctx;
+            if (c != 0 && *c != 0 && func_ov123_0206a7a4(a, b, c) != 0) {
+                return c;
+            }
+            t = t->next;
+        } while (t != 0);
+    }
+    return 0;
+}

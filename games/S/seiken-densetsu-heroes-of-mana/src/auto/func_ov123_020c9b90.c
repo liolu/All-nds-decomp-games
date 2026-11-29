@@ -1,0 +1,11 @@
+#include "m2c.h"
+
+s32 func_020232a0(s32);                       /* extern */
+extern M2C_UNK data_ov123_020dfc64;
+
+s32 func_ov123_020c9b90(void) {
+    if (func_020232a0(M2C_FIELD(&data_ov123_020dfc64, s32 *, 8) + 0x4D) > 0) {
+        return 1;
+    }
+    return 0;
+}

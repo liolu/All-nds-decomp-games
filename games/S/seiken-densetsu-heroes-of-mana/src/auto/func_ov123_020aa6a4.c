@@ -1,0 +1,47 @@
+/* compiler: 1.2/sp3 */
+#include "m2c.h"
+
+typedef struct W {
+    u32 lo : 8;
+    u32 mid : 8;
+    u32 hi : 9;
+    u32 top : 7;
+} W;
+typedef struct H {
+    u16 a : 10;
+    u16 b : 2;
+    u16 c : 4;
+} H;
+typedef struct O {
+    W *w;
+    s32 pad;
+    s8 s8v;
+} O;
+typedef struct P {
+    u16 a;
+    u16 b;
+} P;
+extern P data_ov123_020d3284;
+extern u8 data_ov123_020d3288[];
+extern O *data_ov123_020dfa78;
+s32 func_0201aae0(void);
+s32 func_0201aa38(void);
+void func_ov123_020c4f6c(s32, u8, W *);
+
+void func_ov123_020aa6a4(void) {
+    u16 ime;
+    s32 lvl                      = 0;
+    ime                          = *(volatile u16 *) 0x04000208;
+    *(volatile u16 *) 0x04000208 = 0;
+    if (func_0201aae0() != 0x8000) {
+        lvl = func_0201aa38();
+    }
+    (void) *(volatile u16 *) 0x04000208;
+    *(volatile u16 *) 0x04000208 = ime;
+    func_ov123_020c4f6c(0, *(u8 *) (lvl + (s32) (data_ov123_020d3288 + data_ov123_020dfa78->s8v * 4)), data_ov123_020dfa78->w);
+    {
+        u32 *wp = (u32 *) data_ov123_020dfa78->w;
+        *wp     = (*wp & 0xFE00FF00) | (u8) data_ov123_020d3284.b | ((data_ov123_020d3284.a & 0x1FF) << 16);
+    }
+    ((H *) ((u8 *) data_ov123_020dfa78->w + 4))->b = 2;
+}

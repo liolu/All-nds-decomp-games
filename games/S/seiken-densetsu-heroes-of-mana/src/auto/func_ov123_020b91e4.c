@@ -1,0 +1,20 @@
+/* compiler: 1.2/sp3 */
+#include "m2c.h"
+
+M2C_UNK func_ov123_020aa254(M2C_UNK *, M2C_UNK *);  /* extern */
+extern M2C_UNK func_0200c650;
+extern M2C_UNK data_ov123_020d9888;
+extern M2C_UNK data_ov123_020d98a0;
+extern M2C_UNK data_ov123_020d98b8;
+extern M2C_UNK func_0200c18c;
+extern M2C_UNK func_0200beb4;
+
+void func_ov123_020b91e4(void) {
+    func_ov123_020aa254(&data_ov123_020d9888, &func_0200beb4);
+    func_ov123_020aa254(&data_ov123_020d98a0, &func_0200c650);
+    func_ov123_020aa254(&data_ov123_020d98b8, &func_0200c18c);
+    *(volatile u16 *) 0x04001008 = (*(volatile u16 *) 0x04001008 & ~3) | 3;
+    *(volatile u16 *) 0x0400100A = (*(volatile u16 *) 0x0400100A & ~3) | 3;
+    *(volatile u16 *) 0x0400000A = (*(volatile u16 *) 0x0400000A & ~3) | 3;
+    *(volatile u16 *) 0x0400000C = (*(volatile u16 *) 0x0400000C & ~3) | 3;
+}

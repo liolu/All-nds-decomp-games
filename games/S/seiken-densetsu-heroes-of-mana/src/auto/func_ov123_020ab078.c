@@ -1,0 +1,47 @@
+#include "m2c.h"
+
+extern s32 func_ov123_020c4bbc(s32, s32);
+extern void func_ov123_020c4f6c(s32, s32, s32);
+extern void func_ov123_020c48f4(s32, s32, s32);
+extern void func_ov123_020c4968(s32, s32, u16, u16);
+extern u8 *data_ov123_020dfa7c;
+extern u8 data_ov123_020d33b4[];
+
+void func_ov123_020ab078(void) {
+    u8 *p;
+    s32 r4;
+    s32 idx;
+    s32 t;
+    s32 ip;
+
+    p   = data_ov123_020dfa7c;
+    idx = *(s8 *) (p + 0x121) - 0x2F;
+    switch (idx) {
+        case 0:
+            r4 = 0x42;
+            break;
+        case 1:
+            r4 = 0x41;
+            break;
+        case 2:
+            r4 = 0x43;
+            break;
+        case 3:
+            r4 = 0x41;
+            break;
+        case 4:
+        case 5:
+            r4 = 0x45;
+            break;
+        default:
+            r4 = 0x40;
+            break;
+    }
+    t = func_ov123_020c4bbc(*(s32 *) (p + 0x114), 0);
+    func_ov123_020c4f6c(0, r4, t);
+    func_ov123_020c48f4(*(s32 *) (data_ov123_020dfa7c + 0x114), -1, 2);
+    p  = data_ov123_020dfa7c;
+    ip = *(s8 *) (p + 0x121) * 4;
+    func_ov123_020c4968(*(s32 *) (p + 0x114), -1, *(u16 *) (data_ov123_020d33b4 + ip),
+                        *(u16 *) (data_ov123_020d33b4 + 2 + ip));
+}

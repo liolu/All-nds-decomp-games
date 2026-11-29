@@ -10,3 +10,7 @@ src/data/ov095_bss_020cc9a0.c:
 src/data/ov095_rodata_020cc974.c:
     complete
     .rodata     start:0x020cc974 end:0x020cc99c
+
+src/auto/func_ov095_020cb544.c:
+    complete
+    .text       start:0x020cb544 end:0x020cb558

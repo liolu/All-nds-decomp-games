@@ -1,0 +1,10 @@
+#include "m2c.h"
+
+extern M2C_UNK data_ov122_020623a4;
+
+void func_ov122_02058e18(void) {
+    if (M2C_FIELD(&data_ov122_020623a4, M2C_UNK(**)(), 4) == NULL) {
+        return;
+    }
+    M2C_FIELD(&data_ov122_020623a4, M2C_UNK(**)(), 4)();
+}

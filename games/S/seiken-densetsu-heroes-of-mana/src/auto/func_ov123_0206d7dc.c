@@ -1,0 +1,87 @@
+/* compiler: 1.2/sp2p3 */
+#include "m2c.h"
+
+extern void func_02011008(void *, void *, s32);
+extern void func_0200e0b8(void *);
+extern s32 func_02010560();
+extern void func_02010574(s32);
+
+typedef struct Al {
+    u8 p0[0x18];
+    void *(*f18)(s32);
+} Al;
+extern Al *data_ov123_020dbee0;
+
+typedef struct Cnt {
+    s32 a;
+    s32 b;
+} Cnt;
+extern Cnt data_ov123_020dbf48;
+
+typedef struct Node {
+    struct Node *next;
+    s16 len;
+    u16 f6;
+    s32 f8;
+    u8 data[1];
+} Node;
+
+typedef struct Q {
+    u8 p0[0x100];
+    Node **volatile head;
+    Node *tail;
+    u16 used;
+    u16 cap;
+    u8 thread[1];
+} Q;
+
+typedef struct Src {
+    u8 p0[0xa];
+    u16 fa;
+    u8 pc[0xc];
+    u16 f18;
+    u16 f1a;
+    s32 f1c;
+    s32 f20;
+    u8 p24[0x74 - 0x24];
+    u16 f74;
+} Src;
+
+s32 func_ov123_0206d7dc(void *arg0, s16 arg1, Src *arg2) {
+    Q *temp_r6;
+    Node *temp_r0;
+    s32 temp_r4;
+
+    temp_r6 = *(Q **) ((u8 *) arg2 + 0x64);
+    temp_r4 = func_02010560();
+    if ((u32) temp_r6->cap >= (u32) (temp_r6->used + arg1)) {
+        temp_r0 = data_ov123_020dbee0->f18(arg1 + 0xC);
+        if (temp_r0 != NULL) {
+            temp_r6->used = temp_r6->used + arg1;
+            temp_r0->next = NULL;
+            temp_r0->len  = arg1;
+            temp_r0->f6   = arg2->f18;
+            temp_r0->f8   = arg2->f1c;
+            func_02011008(arg0, temp_r0->data, arg1);
+            if (temp_r6->head != NULL) {
+                *temp_r6->head = temp_r0;
+            }
+            temp_r6->head = (Node **) temp_r0;
+            if (temp_r6->tail == NULL) {
+                temp_r6->tail = temp_r0;
+            }
+        } else {
+            data_ov123_020dbf48.a = data_ov123_020dbf48.a + 1;
+        }
+    } else {
+        data_ov123_020dbf48.b = data_ov123_020dbf48.b + 1;
+    }
+    if (arg2->f74 == 0) {
+        arg2->f74 = arg2->fa;
+    }
+    arg2->f18 = arg2->f1a;
+    arg2->f1c = arg2->f20;
+    func_0200e0b8(temp_r6->thread);
+    func_02010574(temp_r4);
+    return 1;
+}

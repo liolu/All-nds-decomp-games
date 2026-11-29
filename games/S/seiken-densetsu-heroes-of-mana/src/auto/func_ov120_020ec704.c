@@ -1,0 +1,17 @@
+#include "m2c.h"
+
+extern u16 data_ov120_020ee54c[];
+
+void *func_ov120_020ec704(s32 arg0) {
+    s32 i;
+    for (i = 0; i < 0x100; i++) {
+        u16 id = data_ov120_020ee54c[i * 16 + 1];
+        if (id == 0xFF) {
+            return NULL;
+        }
+        if (id == arg0) {
+            return &data_ov120_020ee54c[i * 16];
+        }
+    }
+    return NULL;
+}

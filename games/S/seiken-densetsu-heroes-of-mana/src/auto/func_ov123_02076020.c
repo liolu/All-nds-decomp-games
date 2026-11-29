@@ -1,0 +1,16 @@
+/* compiler: 1.2/sp3 */
+#include "m2c.h"
+
+M2C_UNK func_02023580(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
+extern M2C_UNK data_ov123_020d5398;
+extern M2C_UNK data_ov123_020d53a4;
+
+s32 func_ov123_02076020(void *arg0, s32 arg1) {
+    if ((arg1 < 0) || (arg1 >= (s32) M2C_FIELD(arg0, s32 *, 0))) {
+        func_02023580(&data_ov123_020d53a4, &data_ov123_020d5398, 0, 0x94);
+    }
+    if ((arg1 < 0) || (arg1 >= (s32) M2C_FIELD(arg0, s32 *, 0))) {
+        return 0;
+    }
+    return (M2C_FIELD(arg0, s32 *, 8) * arg1) + M2C_FIELD(arg0, s32 *, 0x14);
+}

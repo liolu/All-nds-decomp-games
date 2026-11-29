@@ -1,0 +1,8 @@
+#include "m2c.h"
+
+M2C_UNK func_ov004_020b6a44();
+
+s32 func_ov004_020b6f90(s32 arg0) {
+    func_ov004_020b6a44();
+    return arg0;
+}

@@ -1,0 +1,10 @@
+#include "m2c.h"
+extern u8 data_ov004_020ca5a0;
+void func_ov004_020be6ac(void *, s32, s32, s8, s32);
+void *func_ov004_020c430c(s32 *p, s32 a, s32 b, s8 c, s32 d) {
+    func_ov004_020be6ac(p, a, b, c, d);
+    p[0] = (s32) &data_ov004_020ca5a0;
+    p[5] = a;
+    p[6] = -1;
+    return p;
+}
