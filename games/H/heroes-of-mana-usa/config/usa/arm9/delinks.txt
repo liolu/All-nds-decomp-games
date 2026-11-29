@@ -5389,3 +5389,79 @@ src/auto/func_0202fc28.c:
 src/auto/func_0202fcec.c:
     complete
     .text       start:0x0202fcec end:0x0202fcf8
+
+src/auto/AutoloadCallback.c:
+    complete
+    .text       start:0x02000a68 end:0x02000a6c
+
+src/auto/func_02000b54.c:
+    complete
+    .text       start:0x02000b54 end:0x02000b58
+
+src/auto/func_020065d0.c:
+    complete
+    .text       start:0x020065d0 end:0x020065d4
+
+src/auto/func_020065f0.c:
+    complete
+    .text       start:0x020065f0 end:0x020065f4
+
+src/auto/func_02008404.c:
+    complete
+    .text       start:0x02008404 end:0x02008410
+
+src/auto/func_020085a4.c:
+    complete
+    .text       start:0x020085a4 end:0x020085c0
+
+src/auto/func_0200940c.c:
+    complete
+    .text       start:0x0200940c end:0x02009410
+
+src/auto/func_0200c560.c:
+    complete
+    .text       start:0x0200c560 end:0x0200c564
+
+src/auto/func_0200f1bc.c:
+    complete
+    .text       start:0x0200f1bc end:0x0200f1c0
+
+src/auto/func_0200fb24.c:
+    complete
+    .text       start:0x0200fb24 end:0x0200fb28
+
+src/auto/func_0200fb28.c:
+    complete
+    .text       start:0x0200fb28 end:0x0200fb2c
+
+src/auto/func_0202a454.c:
+    complete
+    .text       start:0x0202a454 end:0x0202a458
+
+src/auto/func_0202bac4.c:
+    complete
+    .text       start:0x0202bac4 end:0x0202bac8
+
+src/auto/func_0202bae8.c:
+    complete
+    .text       start:0x0202bae8 end:0x0202baec
+
+src/auto/func_0202bb98.c:
+    complete
+    .text       start:0x0202bb98 end:0x0202bb9c
+
+src/auto/func_0202ddc4.c:
+    complete
+    .text       start:0x0202ddc4 end:0x0202ddc8
+
+src/auto/func_0202efe4.c:
+    complete
+    .text       start:0x0202efe4 end:0x0202efe8
+
+src/auto/func_0202f3f4.c:
+    complete
+    .text       start:0x0202f3f4 end:0x0202f3f8
+
+src/auto/func_0202f81c.c:
+    complete
+    .text       start:0x0202f81c end:0x0202f820
