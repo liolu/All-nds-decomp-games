@@ -1,5 +1,0 @@
-/* compiler: 2.0/sp1p5 */
-#include "m2c.h"
-
-char data_ov003_020a418c[16] = "objSetDistance";
-char data_ov003_020a419c[24] = "objSetDistanceForFly";
