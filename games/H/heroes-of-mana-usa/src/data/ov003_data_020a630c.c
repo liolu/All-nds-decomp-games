@@ -1,5 +1,0 @@
-/* compiler: 2.0/sp1p5 */
-#include "m2c.h"
-
-char data_ov003_020a630c[16] = "getNewPattern";
-char data_ov003_020a631c[24] = "getNewPatternPalette";

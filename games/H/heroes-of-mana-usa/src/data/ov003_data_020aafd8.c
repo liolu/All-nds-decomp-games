@@ -1,5 +1,0 @@
-/* compiler: 2.0/sp1p5 */
-#include "m2c.h"
-
-char data_ov003_020aafd8[20] = "putKisekiToDistance";
-char data_ov003_020aafec[28] = "MakeIconSetScreenOnVBlank";

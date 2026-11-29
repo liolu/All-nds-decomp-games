@@ -1,5 +1,0 @@
-/* compiler: 2.0/sp1p5 */
-#include "m2c.h"
-
-char data_ov003_020aab9c[12] = "ModeError";
-char data_ov003_020aaba8[16] = "SetMyParemForVS";

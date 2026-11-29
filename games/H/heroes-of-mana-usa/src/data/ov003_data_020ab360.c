@@ -1,5 +1,0 @@
-/* compiler: 2.0/sp1p5 */
-#include "m2c.h"
-
-char data_ov003_020ab360[16] = "PutYesNoIcon";
-char data_ov003_020ab370[24] = "DeleteWin_HookTakeOff";

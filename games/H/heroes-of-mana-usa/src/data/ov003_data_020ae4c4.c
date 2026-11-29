@@ -2,4 +2,3 @@
 #include "m2c.h"
 
 char data_ov003_020ae4c4[16] = "parent find\n";
-char data_ov003_020ae4d4[24] = "WH_StateOutStartScan";

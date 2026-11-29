@@ -1,5 +1,0 @@
-/* compiler: 2.0/sp1p5 */
-#include "m2c.h"
-
-char data_ov003_020aace0[20] = "SearchComObjByComno";
-char data_ov003_020aacf4[24] = "SearchComObjOneByComno";

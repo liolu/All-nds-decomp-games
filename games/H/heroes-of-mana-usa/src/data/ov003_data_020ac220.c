@@ -1,5 +1,0 @@
-/* compiler: 2.0/sp1p5 */
-#include "m2c.h"
-
-char data_ov003_020ac220[16] = "WaitSyncCase";
-char data_ov003_020ac230[24] = "WaitSyncCaseWithTwoPara";

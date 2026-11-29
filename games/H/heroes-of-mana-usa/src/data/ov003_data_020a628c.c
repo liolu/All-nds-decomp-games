@@ -1,5 +1,0 @@
-/* compiler: 2.0/sp1p5 */
-#include "m2c.h"
-
-char data_ov003_020a628c[16] = "AddModelTypeSt";
-char data_ov003_020a629c[32] = "RestoreModelTextureAndPalette";

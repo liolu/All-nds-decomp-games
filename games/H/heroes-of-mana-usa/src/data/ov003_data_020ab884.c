@@ -1,5 +1,0 @@
-/* compiler: 2.0/sp1p5 */
-#include "m2c.h"
-
-char data_ov003_020ab884[16] = "SetBOWGUNwork";
-char data_ov003_020ab894[20] = "SetBOWGUNworkBoth";

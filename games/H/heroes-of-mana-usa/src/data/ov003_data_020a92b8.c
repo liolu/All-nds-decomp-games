@@ -1,5 +1,0 @@
-/* compiler: 2.0/sp1p5 */
-#include "m2c.h"
-
-char data_ov003_020a92b8[20] = "SortieCheckFromShip";
-char data_ov003_020a92cc[24] = "Make2WaitCondForUnit";

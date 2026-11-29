@@ -1,5 +1,0 @@
-/* compiler: 2.0/sp1p5 */
-#include "m2c.h"
-
-char data_ov003_020aa07c[16] = "MoveViewPoint";
-char data_ov003_020aa08c[20] = "MoveChangeLookPos";

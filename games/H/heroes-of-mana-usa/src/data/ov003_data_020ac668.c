@@ -1,5 +1,0 @@
-/* compiler: 2.0/sp1p5 */
-#include "m2c.h"
-
-char data_ov003_020ac668[16] = "checkCanSeeUnit";
-char data_ov003_020ac678[20] = "checkRectPosUnit";

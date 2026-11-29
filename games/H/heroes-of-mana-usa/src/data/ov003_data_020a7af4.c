@@ -1,5 +1,0 @@
-/* compiler: 2.0/sp1p5 */
-#include "m2c.h"
-
-char data_ov003_020a7af4[12] = "TensouOam";
-char data_ov003_020a7b00[16] = "setPutObjData";
