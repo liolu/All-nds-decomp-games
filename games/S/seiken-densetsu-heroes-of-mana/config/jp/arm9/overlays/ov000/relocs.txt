@@ -638,7 +638,7 @@ from:0x020420d8 kind:arm_call to:0x02010608 module:main
 from:0x020420e4 kind:load to:0x0204c644 module:overlay(0)
 from:0x020420e8 kind:load to:0x0204d468 module:overlay(0)
 from:0x020420ec kind:load to:0x020acb90 module:overlay(3)
-from:0x020420f4 kind:load to:0x020acbb2 module:overlay(3)
+from:0x020420f4 kind:load to:0x020acb90 add:0x22 module:overlay(3)
 from:0x02042100 kind:arm_call to:0x02010604 module:main
 from:0x02042110 kind:arm_call to:0x0200cc6c module:main
 from:0x0204211c kind:arm_call to:0x0200ce44 module:main

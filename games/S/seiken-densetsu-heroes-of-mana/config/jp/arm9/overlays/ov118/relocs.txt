@@ -143,7 +143,7 @@ from:0x020dd4b8 kind:arm_call to:0x020dd15c module:overlay(118)
 from:0x020dd4c8 kind:arm_call to:0x02010e68 module:main
 from:0x020dd4e4 kind:arm_call to:0x02010e68 module:main
 from:0x020dd4f0 kind:load to:0x020de3e0 module:overlay(118)
-from:0x020dd500 kind:load to:0x020de42a module:overlay(118)
+from:0x020dd500 kind:load to:0x020de400 add:0x2a module:overlay(118)
 from:0x020dd510 kind:load to:0x020de1c8 module:overlay(118)
 from:0x020dd514 kind:load to:0x020de2e0 module:overlay(118)
 from:0x020dd51c kind:load to:0x020de400 module:overlay(118)

@@ -2,3 +2,271 @@
     .ctor       start:0x020ec618 end:0x020ec618 kind:rodata align:4
     .data       start:0x020ec620 end:0x020eca60 kind:data align:32
     .bss        start:0x020eca60 end:0x020edba0 kind:bss align:32
+
+src/data/ov119_bss_020eca60.c:
+    complete
+    .bss        start:0x020eca60 end:0x020eca64
+
+src/data/ov119_bss_020eca64.c:
+    complete
+    .bss        start:0x020eca64 end:0x020eca68
+
+src/data/ov119_bss_020eca68.c:
+    complete
+    .bss        start:0x020eca68 end:0x020eca6c
+
+src/data/ov119_bss_020eca6c.c:
+    complete
+    .bss        start:0x020eca6c end:0x020eca80
+
+src/data/ov119_bss_020eca80.c:
+    complete
+    .bss        start:0x020eca80 end:0x020eca84
+
+src/data/ov119_bss_020eca84.c:
+    complete
+    .bss        start:0x020eca84 end:0x020eca88
+
+src/data/ov119_bss_020eca88.c:
+    complete
+    .bss        start:0x020eca88 end:0x020eca8c
+
+src/data/ov119_bss_020eca8c.c:
+    complete
+    .bss        start:0x020eca8c end:0x020ecab8
+
+src/data/ov119_bss_020ecab8.c:
+    complete
+    .bss        start:0x020ecab8 end:0x020ecabc
+
+src/data/ov119_bss_020ecabc.c:
+    complete
+    .bss        start:0x020ecabc end:0x020ecac0
+
+src/data/ov119_bss_020ecac0.c:
+    complete
+    .bss        start:0x020ecac0 end:0x020ecac4
+
+src/data/ov119_bss_020ecac4.c:
+    complete
+    .bss        start:0x020ecac4 end:0x020ecac8
+
+src/data/ov119_bss_020ecac8.c:
+    complete
+    .bss        start:0x020ecac8 end:0x020ecacc
+
+src/data/ov119_bss_020ecacc.c:
+    complete
+    .bss        start:0x020ecacc end:0x020ecad0
+
+src/data/ov119_bss_020ecad0.c:
+    complete
+    .bss        start:0x020ecad0 end:0x020ecad4
+
+src/data/ov119_bss_020ecad4.c:
+    complete
+    .bss        start:0x020ecad4 end:0x020ecb00
+
+src/data/ov119_bss_020ecb00.c:
+    complete
+    .bss        start:0x020ecb00 end:0x020ecb04
+
+src/data/ov119_bss_020ecb04.c:
+    complete
+    .bss        start:0x020ecb04 end:0x020ecb08
+
+src/data/ov119_bss_020ecb08.c:
+    complete
+    .bss        start:0x020ecb08 end:0x020ecb0c
+
+src/data/ov119_bss_020ecb0c.c:
+    complete
+    .bss        start:0x020ecb0c end:0x020ecb20
+
+src/data/ov119_bss_020ecb20.c:
+    complete
+    .bss        start:0x020ecb20 end:0x020ecb24
+
+src/data/ov119_bss_020ecb24.c:
+    complete
+    .bss        start:0x020ecb24 end:0x020ecb28
+
+src/data/ov119_bss_020ecb28.c:
+    complete
+    .bss        start:0x020ecb28 end:0x020ecbc4
+
+src/data/ov119_bss_020ecbc4.c:
+    complete
+    .bss        start:0x020ecbc4 end:0x020ecbc8
+
+src/data/ov119_bss_020ecbc8.c:
+    complete
+    .bss        start:0x020ecbc8 end:0x020ecbcc
+
+src/data/ov119_bss_020ecbcc.c:
+    complete
+    .bss        start:0x020ecbcc end:0x020ecbd0
+
+src/data/ov119_bss_020ecbd0.c:
+    complete
+    .bss        start:0x020ecbd0 end:0x020ecc48
+
+src/data/ov119_bss_020ecc48.c:
+    complete
+    .bss        start:0x020ecc48 end:0x020ecc54
+
+src/data/ov119_bss_020ecc54.c:
+    complete
+    .bss        start:0x020ecc54 end:0x020ecc58
+
+src/data/ov119_bss_020ecc58.c:
+    complete
+    .bss        start:0x020ecc58 end:0x020ecc5c
+
+src/data/ov119_bss_020ecc5c.c:
+    complete
+    .bss        start:0x020ecc5c end:0x020ecc60
+
+src/data/ov119_bss_020ecc60.c:
+    complete
+    .bss        start:0x020ecc60 end:0x020eccb8
+
+src/data/ov119_bss_020eccb8.c:
+    complete
+    .bss        start:0x020eccb8 end:0x020eccbc
+
+src/data/ov119_bss_020eccbc.c:
+    complete
+    .bss        start:0x020eccbc end:0x020eccc0
+
+src/data/ov119_bss_020eccc0.c:
+    complete
+    .bss        start:0x020eccc0 end:0x020eccc4
+
+src/data/ov119_bss_020eccc4.c:
+    complete
+    .bss        start:0x020eccc4 end:0x020eccc8
+
+src/data/ov119_bss_020eccc8.c:
+    complete
+    .bss        start:0x020eccc8 end:0x020ecccc
+
+src/data/ov119_bss_020eccd0.c:
+    complete
+    .bss        start:0x020eccd0 end:0x020ecd3c
+
+src/data/ov119_bss_020ecd3c.c:
+    complete
+    .bss        start:0x020ecd3c end:0x020ecd40
+
+src/data/ov119_bss_020ecd40.c:
+    complete
+    .bss        start:0x020ecd40 end:0x020ecd44
+
+src/data/ov119_bss_020ecd44.c:
+    complete
+    .bss        start:0x020ecd44 end:0x020ecd48
+
+src/data/ov119_bss_020ecd48.c:
+    complete
+    .bss        start:0x020ecd48 end:0x020ecd4c
+
+src/data/ov119_bss_020ecd4c.c:
+    complete
+    .bss        start:0x020ecd4c end:0x020ecd50
+
+src/data/ov119_bss_020ecd50.c:
+    complete
+    .bss        start:0x020ecd50 end:0x020ecd54
+
+src/data/ov119_bss_020ecd5c.c:
+    complete
+    .bss        start:0x020ecd5c end:0x020ece78
+
+src/data/ov119_bss_020ece78.c:
+    complete
+    .bss        start:0x020ece78 end:0x020ece98
+
+src/data/ov119_bss_020ece98.c:
+    complete
+    .bss        start:0x020ece98 end:0x020eceac
+
+src/data/ov119_bss_020eceac.c:
+    complete
+    .bss        start:0x020eceac end:0x020ed2c8
+
+src/data/ov119_bss_020ed2c8.c:
+    complete
+    .bss        start:0x020ed2c8 end:0x020ed350
+
+src/data/ov119_bss_020ed350.c:
+    complete
+    .bss        start:0x020ed350 end:0x020ed354
+
+src/data/ov119_bss_020ed354.c:
+    complete
+    .bss        start:0x020ed354 end:0x020ed370
+
+src/data/ov119_bss_020ed370.c:
+    complete
+    .bss        start:0x020ed370 end:0x020edb7c
+
+src/data/ov119_bss_020edb7c.c:
+    complete
+    .bss        start:0x020edb7c end:0x020edba0
+
+src/data/ov119_data_020ec620.c:
+    complete
+    .data       start:0x020ec620 end:0x020ec634
+
+src/data/ov119_data_020ec634.c:
+    complete
+    .data       start:0x020ec634 end:0x020ec648
+
+src/data/ov119_data_020ec648.c:
+    complete
+    .data       start:0x020ec648 end:0x020ec65c
+
+src/data/ov119_data_020ec65c.c:
+    complete
+    .data       start:0x020ec65c end:0x020ec670
+
+src/data/ov119_data_020ec670.c:
+    complete
+    .data       start:0x020ec670 end:0x020ec69c
+
+src/data/ov119_data_020ec69c.c:
+    complete
+    .data       start:0x020ec69c end:0x020ec6ac
+
+src/data/ov119_data_020ec6ac.c:
+    complete
+    .data       start:0x020ec6ac end:0x020ec828
+
+src/data/ov119_data_020ec828.c:
+    complete
+    .data       start:0x020ec828 end:0x020eca60
+
+src/data/ov119_bss_020ecccc.c:
+    complete
+    .bss        start:0x020ecccc end:0x020eccce
+
+src/data/ov119_bss_020eccce.c:
+    complete
+    .bss        start:0x020eccce end:0x020eccd0
+
+src/data/ov119_bss_020ecd54.c:
+    complete
+    .bss        start:0x020ecd54 end:0x020ecd56
+
+src/data/ov119_bss_020ecd56.c:
+    complete
+    .bss        start:0x020ecd56 end:0x020ecd58
+
+src/data/ov119_bss_020ecd58.c:
+    complete
+    .bss        start:0x020ecd58 end:0x020ecd5a
+
+src/data/ov119_bss_020ecd5a.c:
+    complete
+    .bss        start:0x020ecd5a end:0x020ecd5c

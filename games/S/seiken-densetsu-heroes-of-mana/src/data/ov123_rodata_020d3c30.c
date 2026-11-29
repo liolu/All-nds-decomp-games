@@ -1,0 +1,6 @@
+/* compiler: 2.0/sp1p5 */
+#include "m2c.h"
+
+const u32 data_ov123_020d3c30[3] = {0x0057191B, 0x00591D23, 0x00001D23};
+const u32 data_ov123_020d3c3c[5] = {0x0010006C, 0x0010006C, 0x00100078, 0x00100078, 0x00100078};
+const u32 data_ov123_020d3c50[6] = {0x005000D8, 0x005000D8, 0x004F00E6, 0x004F00E6, 0x004800E6, 0x005C00DA};

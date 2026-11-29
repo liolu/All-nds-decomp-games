@@ -64,12 +64,9 @@ func_ov114_020e02d8 kind:function(arm,size=0x234) addr:0x020e02d8
 func_ov114_020e050c kind:function(arm,size=0x26c) addr:0x020e050c
 data_ov114_020e0778 kind:data(any) addr:0x020e0778
 data_ov114_020e082c kind:data(any) addr:0x020e082c
-data_ov114_020e082e kind:data(any) addr:0x020e082e
 data_ov114_020e08f4 kind:data(any) addr:0x020e08f4
-data_ov114_020e08f6 kind:data(any) addr:0x020e08f6
 data_ov114_020e09e4 kind:data(any) addr:0x020e09e4
 data_ov114_020e0ad8 kind:data(any) addr:0x020e0ad8
-data_ov114_020e0fde kind:data(any) addr:0x020e0fde ambiguous
 data_ov114_020e1160 kind:data(any) addr:0x020e1160
 data_ov114_020e1168 kind:data(any) addr:0x020e1168
 data_ov114_020e1178 kind:data(any) addr:0x020e1178

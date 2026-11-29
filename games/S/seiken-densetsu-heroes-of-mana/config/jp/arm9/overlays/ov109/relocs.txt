@@ -545,7 +545,7 @@ from:0x020e0758 kind:arm_call to:0x0207c08c module:overlay(3)
 from:0x020e07e0 kind:arm_call to:0x02010608 module:main
 from:0x020e07ec kind:load to:0x020e4ffc module:overlay(109)
 from:0x020e07f0 kind:load to:0x0204d468 module:overlay(0)
-from:0x020e07f4 kind:load to:0x020a960a module:overlay(3)
+from:0x020e07f4 kind:load to:0x020a9608 add:0x2 module:overlay(3)
 from:0x020e07f8 kind:load to:0x020e54c0 module:overlay(109)
 from:0x020e07fc kind:load to:0x020a9608 module:overlay(3)
 from:0x020e0800 kind:load to:0x020e5354 module:overlay(109)

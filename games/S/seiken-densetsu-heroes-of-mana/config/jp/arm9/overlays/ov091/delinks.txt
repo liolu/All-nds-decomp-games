@@ -2,3 +2,27 @@
     .rodata     start:0x020cc77c end:0x020cc814 kind:rodata align:4
     .ctor       start:0x020cc814 end:0x020cc814 kind:rodata align:4
     .bss        start:0x020cc820 end:0x020cc820 kind:bss align:32
+
+src/data/ov091_rodata_020cc77c.c:
+    complete
+    .rodata     start:0x020cc77c end:0x020cc794
+
+src/data/ov091_rodata_020cc794.c:
+    complete
+    .rodata     start:0x020cc794 end:0x020cc7ac
+
+src/data/ov091_rodata_020cc7ac.c:
+    complete
+    .rodata     start:0x020cc7ac end:0x020cc7c4
+
+src/data/ov091_rodata_020cc7c4.c:
+    complete
+    .rodata     start:0x020cc7c4 end:0x020cc7dc
+
+src/data/ov091_rodata_020cc7dc.c:
+    complete
+    .rodata     start:0x020cc7dc end:0x020cc7f8
+
+src/data/ov091_rodata_020cc7f8.c:
+    complete
+    .rodata     start:0x020cc7f8 end:0x020cc814

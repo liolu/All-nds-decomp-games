@@ -1,0 +1,7 @@
+/* compiler: 2.0/sp1p5 */
+#include "m2c.h"
+
+extern u8 data_ov121_020f0768[];
+extern u8 data_ov121_020f0778[];
+
+u32 data_ov121_020f0760[2] = {(u32) &data_ov121_020f0778, (u32) &data_ov121_020f0768};

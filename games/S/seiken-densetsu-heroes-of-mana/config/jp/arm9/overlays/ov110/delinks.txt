@@ -3,3 +3,59 @@
     .ctor       start:0x020ded40 end:0x020ded40 kind:rodata align:4
     .data       start:0x020ded60 end:0x020deec0 kind:data align:32
     .bss        start:0x020deec0 end:0x020deee0 kind:bss align:32
+
+src/data/ov110_bss_020deec0.c:
+    complete
+    .bss        start:0x020deec0 end:0x020deee0
+
+src/data/ov110_data_020ded68.c:
+    complete
+    .data       start:0x020ded68 end:0x020ded8c
+
+src/data/ov110_data_020ded8c.c:
+    complete
+    .data       start:0x020ded8c end:0x020deda8
+
+src/data/ov110_data_020deda8.c:
+    complete
+    .data       start:0x020deda8 end:0x020dedb4
+
+src/data/ov110_data_020dedb4.c:
+    complete
+    .data       start:0x020dedb4 end:0x020dedc0
+
+src/data/ov110_data_020dedc0.c:
+    complete
+    .data       start:0x020dedc0 end:0x020dede8
+
+src/data/ov110_data_020dede8.c:
+    complete
+    .data       start:0x020dede8 end:0x020dee04
+
+src/data/ov110_data_020dee04.c:
+    complete
+    .data       start:0x020dee04 end:0x020dee18
+
+src/data/ov110_data_020dee18.c:
+    complete
+    .data       start:0x020dee18 end:0x020dee60
+
+src/data/ov110_data_020dee60.c:
+    complete
+    .data       start:0x020dee60 end:0x020dee84
+
+src/data/ov110_data_020dee84.c:
+    complete
+    .data       start:0x020dee84 end:0x020deeac
+
+src/data/ov110_data_020deeac.c:
+    complete
+    .data       start:0x020deeac end:0x020deec0
+
+src/data/ov110_rodata_020dec80.c:
+    complete
+    .rodata     start:0x020dec80 end:0x020ded40
+
+src/data/ov110_data_020ded60.c:
+    complete
+    .data       start:0x020ded60 end:0x020ded68

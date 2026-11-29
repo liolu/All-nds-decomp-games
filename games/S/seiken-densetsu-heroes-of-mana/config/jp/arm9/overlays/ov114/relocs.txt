@@ -171,10 +171,10 @@ from:0x020dd264 kind:arm_call to:0x02010e68 module:main
 from:0x020dd26c kind:load to:0x020e11f8 module:overlay(114)
 from:0x020dd2ac kind:load to:0x020e11e8 module:overlay(114)
 from:0x020dd314 kind:arm_call to:0x0202fa9c module:main
-from:0x020dd480 kind:load to:0x020e082e module:overlay(114)
+from:0x020dd480 kind:load to:0x020e082c add:0x2 module:overlay(114)
 from:0x020dd484 kind:load to:0x020e082c module:overlay(114)
 from:0x020dd488 kind:load to:0x020e09e4 module:overlay(114)
-from:0x020dd490 kind:load to:0x020e08f6 module:overlay(114)
+from:0x020dd490 kind:load to:0x020e08f4 add:0x2 module:overlay(114)
 from:0x020dd494 kind:load to:0x020e08f4 module:overlay(114)
 from:0x020dd498 kind:load to:0x020e0ad8 module:overlay(114)
 from:0x020dd49c kind:load to:0x020e11f8 module:overlay(114)

@@ -68,15 +68,11 @@ func_ov116_020e06bc kind:function(arm,size=0x24) addr:0x020e06bc
 func_ov116_020e06e0 kind:function(arm,size=0x88) addr:0x020e06e0
 func_ov116_020e0768 kind:function(arm,size=0x204) addr:0x020e0768
 data_ov116_020e096c kind:data(any) addr:0x020e096c
-data_ov116_020e0973 kind:data(any) addr:0x020e0973
 data_ov116_020e09ec kind:data(any) addr:0x020e09ec
 data_ov116_020e0a70 kind:data(any) addr:0x020e0a70
-data_ov116_020e0a72 kind:data(any) addr:0x020e0a72
 data_ov116_020e0bb0 kind:data(any) addr:0x020e0bb0
-data_ov116_020e0bb2 kind:data(any) addr:0x020e0bb2
 data_ov116_020e0d24 kind:data(any) addr:0x020e0d24
 data_ov116_020e0edc kind:data(any) addr:0x020e0edc
-data_ov116_020e0fde kind:data(any) addr:0x020e0fde ambiguous
 data_ov116_020e1480 kind:data(any) addr:0x020e1480
 data_ov116_020e1484 kind:data(any) addr:0x020e1484
 data_ov116_020e1498 kind:data(any) addr:0x020e1498

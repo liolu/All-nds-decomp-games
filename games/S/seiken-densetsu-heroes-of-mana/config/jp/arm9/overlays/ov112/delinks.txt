@@ -3,3 +3,79 @@
     .ctor       start:0x020e7524 end:0x020e7524 kind:rodata align:4
     .data       start:0x020e7540 end:0x020e7660 kind:data align:32
     .bss        start:0x020e7660 end:0x020e9ec0 kind:bss align:32
+
+src/data/ov112_bss_020e7660.c:
+    complete
+    .bss        start:0x020e7660 end:0x020e7664
+
+src/data/ov112_bss_020e7664.c:
+    complete
+    .bss        start:0x020e7664 end:0x020e7a60
+
+src/data/ov112_bss_020e7a60.c:
+    complete
+    .bss        start:0x020e7a60 end:0x020e7af0
+
+src/data/ov112_bss_020e7af0.c:
+    complete
+    .bss        start:0x020e7af0 end:0x020e7f04
+
+src/data/ov112_bss_020e7f04.c:
+    complete
+    .bss        start:0x020e7f04 end:0x020e830c
+
+src/data/ov112_bss_020e830c.c:
+    complete
+    .bss        start:0x020e830c end:0x020e8660
+
+src/data/ov112_bss_020e8660.c:
+    complete
+    .bss        start:0x020e8660 end:0x020e8714
+
+src/data/ov112_bss_020e8714.c:
+    complete
+    .bss        start:0x020e8714 end:0x020e8760
+
+src/data/ov112_bss_020e8760.c:
+    complete
+    .bss        start:0x020e8760 end:0x020e87fc
+
+src/data/ov112_bss_020e87fc.c:
+    complete
+    .bss        start:0x020e87fc end:0x020e8834
+
+src/data/ov112_bss_020e8834.c:
+    complete
+    .bss        start:0x020e8834 end:0x020e9e90
+
+src/data/ov112_bss_020e9e90.c:
+    complete
+    .bss        start:0x020e9e90 end:0x020e9ec0
+
+src/data/ov112_data_020e7540.c:
+    complete
+    .data       start:0x020e7540 end:0x020e75d4
+
+src/data/ov112_data_020e75d4.c:
+    complete
+    .data       start:0x020e75d4 end:0x020e7604
+
+src/data/ov112_data_020e7604.c:
+    complete
+    .data       start:0x020e7604 end:0x020e7610
+
+src/data/ov112_data_020e7610.c:
+    complete
+    .data       start:0x020e7610 end:0x020e7660
+
+src/data/ov112_rodata_020e5eb4.c:
+    complete
+    .rodata     start:0x020e5eb4 end:0x020e6e50
+
+src/data/ov112_rodata_020e6e50.c:
+    complete
+    .rodata     start:0x020e6e50 end:0x020e7210
+
+src/data/ov112_rodata_020e7210.c:
+    complete
+    .rodata     start:0x020e7210 end:0x020e7524
