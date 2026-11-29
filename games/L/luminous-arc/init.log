@@ -1,0 +1,21 @@
+[INFO ] Loading ROM from extract/eu/config.yaml
+[WARN ] Local function call from 0x02042808 in ARM9 main to 0x0204de58 goes to middle of function 'func_0204de4c' at 0x0204de4c, adding an external label symbol
+[WARN ] Local function call from 0x02048184 in ARM9 main to 0x0204de58 goes to middle of function 'func_0204de4c' at 0x0204de4c, adding an external label symbol
+[WARN ] Local function call from 0x0204ae88 in ARM9 main to 0x0204de58 goes to middle of function 'func_0204de4c' at 0x0204de4c, adding an external label symbol
+[WARN ] Local function call from 0x0204de7c in ARM9 main to 0x0204e0c8 goes to middle of function 'func_0204e0c0' at 0x0204e0c0, adding an external label symbol
+[WARN ] Local function call from 0x020596ec in ARM9 main to 0x0204dc9c goes to middle of function 'func_0204dc8c' at 0x0204dc8c, adding an external label symbol
+[WARN ] Local function call from 0x02059780 in ARM9 main to 0x0204dc9c goes to middle of function 'func_0204dc8c' at 0x0204dc8c, adding an external label symbol
+[WARN ] Local function call from 0x020597fc in ARM9 main to 0x0204dc9c goes to middle of function 'func_0204dc8c' at 0x0204dc8c, adding an external label symbol
+[WARN ] Local function call from 0x020af554 in ARM9 main to 0x0204dc9c goes to middle of function 'func_0204dc8c' at 0x0204dc8c, adding an external label symbol
+[WARN ] Local function call from 0x020ba2e8 in ARM9 main to 0x0204dc9c goes to middle of function 'func_0204dc8c' at 0x0204dc8c, adding an external label symbol
+[WARN ] Local function call from 0x020cca18 in ARM9 main to 0x0204de58 goes to middle of function 'func_0204de4c' at 0x0204de4c, adding an external label symbol
+[WARN ] Local function call from 0x020ef56c in ARM9 main to 0x0204dc9c goes to middle of function 'func_0204dc8c' at 0x0204dc8c, adding an external label symbol
+[WARN ] Local function call from 0x01ff84d8 in ITCM to 0x01ff848c goes to middle of function 'func_01ff845c' at 0x01ff845c, adding an external label symbol
+[WARN ] Local function call from 0x01ff99f0 in ITCM to 0x01ffd470 leads to a label, updating the label to be external
+[WARN ] Local function call from 0x01ff9a38 in ITCM to 0x01ffd470 leads to a label, updating the label to be external
+[WARN ] Local function call from 0x01ff9e24 in ITCM to 0x01ffd470 leads to a label, updating the label to be external
+[WARN ] Local function call from 0x01ff9e6c in ITCM to 0x01ffd470 leads to a label, updating the label to be external
+[WARN ] Local function call from 0x01ffae10 in ITCM to 0x01ffd470 leads to a label, updating the label to be external
+[WARN ] Local function call from 0x01ffae48 in ITCM to 0x01ffd470 leads to a label, updating the label to be external
+[WARN ] Local function call from 0x01ffb2c8 in ITCM to 0x01ffd470 leads to a label, updating the label to be external
+[WARN ] Local function call from 0x01ffb300 in ITCM to 0x01ffd470 leads to a label, updating the label to be external
