@@ -260,339 +260,611 @@ src/auto/checkMakeUnitKazuByRace.c:
 src/auto/AengineSetUpForShipInner.c:
     complete
     .text       start:0x020e1ebc end:0x020e233c
-    .data       start:0x020e9b14 end:0x020e9b30
+    .data       start:0x020e9b14 end:0x020e9b2d
 
 src/auto/BengineSetUpForShipInner.c:
     complete
     .text       start:0x020e233c end:0x020e266c
-    .data       start:0x020e9b30 end:0x020e9b4c
+    .data       start:0x020e9b30 end:0x020e9b49
 
 src/auto/ChangeObjAnimeInShipAeng.c:
     complete
     .text       start:0x020e6570 end:0x020e65e0
-    .data       start:0x020e9f90 end:0x020e9fac
+    .data       start:0x020e9f90 end:0x020e9fa9
 
 src/auto/DeleteCancelButtonInShip.c:
     complete
     .text       start:0x020e3dc0 end:0x020e3e1c
-    .data       start:0x020e9c88 end:0x020e9ca4
+    .data       start:0x020e9c88 end:0x020e9ca1
 
 src/auto/DeleteCommonIconInShip.c:
     complete
     .text       start:0x020e43ec end:0x020e449c
-    .data       start:0x020e9ce8 end:0x020e9d00
+    .data       start:0x020e9ce8 end:0x020e9cff
 
 src/auto/DeleteConfirmationInShip.c:
     complete
     .text       start:0x020e2afc end:0x020e2c14
-    .data       start:0x020e9b88 end:0x020e9ba4
+    .data       start:0x020e9b88 end:0x020e9ba1
 
 src/auto/DeleteDeleteWinInShip.c:
     complete
     .text       start:0x020e3c1c end:0x020e3d24
-    .data       start:0x020e9c58 end:0x020e9c70
+    .data       start:0x020e9c58 end:0x020e9c6e
 
 src/auto/DeleteHelpInShip.c:
     complete
     .text       start:0x020e27c4 end:0x020e28c4
-    .data       start:0x020e9b5c end:0x020e9b70
+    .data       start:0x020e9b5c end:0x020e9b6d
 
 src/auto/DeleteMakingGage.c:
     complete
     .text       start:0x020e7040 end:0x020e70d0
-    .data       start:0x020ea064 end:0x020ea078
+    .data       start:0x020ea064 end:0x020ea075
 
 src/auto/DeleteMakingGageByPos.c:
     complete
     .text       start:0x020e6fa0 end:0x020e7040
-    .data       start:0x020ea04c end:0x020ea064
+    .data       start:0x020ea04c end:0x020ea062
 
 src/auto/DeleteSecchiIconGaiaKazuKazu.c:
     complete
     .text       start:0x020e64d0 end:0x020e6570
-    .data       start:0x020e9f70 end:0x020e9f90
+    .data       start:0x020e9f70 end:0x020e9f8d
 
 src/auto/DeleteShinjuHouseSel.c:
     complete
     .text       start:0x020e7398 end:0x020e73fc
-    .data       start:0x020ea0bc end:0x020ea0d4
+    .data       start:0x020ea0bc end:0x020ea0d1
 
 src/auto/DeleteShisetuIcon.c:
     complete
     .text       start:0x020e46ec end:0x020e472c
-    .data       start:0x020e9d40 end:0x020e9d54
+    .data       start:0x020e9d40 end:0x020e9d52
 
 src/auto/DeleteShisetuUnitName.c:
     complete
     .text       start:0x020e61c4 end:0x020e6238
-    .data       start:0x020e9f28 end:0x020e9f40
+    .data       start:0x020e9f28 end:0x020e9f3e
 
 src/auto/DeleteUnitStatusInShip.c:
     complete
     .text       start:0x020e3710 end:0x020e3860
-    .data       start:0x020e9c14 end:0x020e9c2c
+    .data       start:0x020e9c14 end:0x020e9c2b
 
 src/auto/FinishMakeUnit.c:
     complete
     .text       start:0x020e1ad0 end:0x020e1b3c
-    .data       start:0x020e9abc end:0x020e9acc
+    .data       start:0x020e9abc end:0x020e9acb
 
 src/auto/FinishMakeUnitBefore.c:
     complete
     .text       start:0x020e1bc4 end:0x020e1c10
-    .data       start:0x020e9adc end:0x020e9af4
+    .data       start:0x020e9adc end:0x020e9af1
 
 src/auto/GetEmptyUnitWorkInShipWithPos.c:
     complete
     .text       start:0x020e566c end:0x020e56d0
-    .data       start:0x020e9e70 end:0x020e9e90
+    .data       start:0x020e9e70 end:0x020e9e8e
 
 src/auto/GetMakingUnit.c:
     complete
     .text       start:0x020e1c10 end:0x020e1cc4
-    .data       start:0x020e9af4 end:0x020e9b04
+    .data       start:0x020e9af4 end:0x020e9b02
 
 src/auto/GetPosNoInShisetuIconList.c:
     complete
     .text       start:0x020e4570 end:0x020e462c
-    .data       start:0x020e9d10 end:0x020e9d2c
+    .data       start:0x020e9d10 end:0x020e9d2a
 
 src/auto/GetShisetuBoardPos.c:
     complete
     .text       start:0x020e98b0 end:0x020e9954
-    .data       start:0x020ea2d8 end:0x020ea2ec
+    .data       start:0x020ea2d8 end:0x020ea2eb
 
 src/auto/GetShisetuNo.c:
     complete
     .text       start:0x020e5cd8 end:0x020e5d9c
-    .data       start:0x020e9ed0 end:0x020e9ee0
+    .data       start:0x020e9ed0 end:0x020e9edd
 
 src/auto/InShipRoutine.c:
     complete
     .text       start:0x020e14e0 end:0x020e1ad0
-    .data       start:0x020e9aac end:0x020e9abc
+    .data       start:0x020e9aac end:0x020e9aba
 
 src/auto/MomentTouchPanelActionInShip.c:
     complete
     .text       start:0x020e7bcc end:0x020e7f68
-    .data       start:0x020ea230 end:0x020ea250
+    .data       start:0x020ea230 end:0x020ea24d
 
 src/auto/MoveShipShake.c:
     complete
     .text       start:0x020e7828 end:0x020e792c
-    .data       start:0x020ea168 end:0x020ea178
+    .data       start:0x020ea168 end:0x020ea176
 
 src/auto/PutCancelButtonInShip.c:
     complete
     .text       start:0x020e3d24 end:0x020e3dc0
-    .data       start:0x020e9c70 end:0x020e9c88
+    .data       start:0x020e9c70 end:0x020e9c86
 
 src/auto/PutCarisumaSkill.c:
     complete
     .text       start:0x020e74c0 end:0x020e7560
-    .data       start:0x020ea108 end:0x020ea11c
+    .data       start:0x020ea108 end:0x020ea119
 
 src/auto/PutCarisumaSkillName.c:
     complete
     .text       start:0x020e7728 end:0x020e7828
-    .data       start:0x020ea150 end:0x020ea168
+    .data       start:0x020ea150 end:0x020ea165
 
 src/auto/PutCarisumaSkillNamePlate.c:
     complete
     .text       start:0x020e76a4 end:0x020e7728
-    .data       start:0x020ea134 end:0x020ea150
+    .data       start:0x020ea134 end:0x020ea14e
 
 src/auto/PutConfirmationInShip.c:
     complete
     .text       start:0x020e28c4 end:0x020e2afc
-    .data       start:0x020e9b70 end:0x020e9b88
+    .data       start:0x020e9b70 end:0x020e9b86
 
 src/auto/PutDeleteWinInShip.c:
     complete
     .text       start:0x020e3ae8 end:0x020e3c1c
-    .data       start:0x020e9c44 end:0x020e9c58
+    .data       start:0x020e9c44 end:0x020e9c57
 
 src/auto/PutHelpInShip.c:
     complete
     .text       start:0x020e266c end:0x020e27c4
-    .data       start:0x020e9b4c end:0x020e9b5c
+    .data       start:0x020e9b4c end:0x020e9b5a
 
 src/auto/PutListBlackPlane.c:
     complete
     .text       start:0x020e4a50 end:0x020e4ad4
-    .data       start:0x020e9d94 end:0x020e9da8
+    .data       start:0x020e9d94 end:0x020e9da6
 
 src/auto/PutListRelifeIcon.c:
     complete
     .text       start:0x020e66c4 end:0x020e6864
-    .data       start:0x020e9fbc end:0x020e9fd0
+    .data       start:0x020e9fbc end:0x020e9fce
 
 src/auto/PutNowCanMakeUnitKazu.c:
     complete
     .text       start:0x020e7560 end:0x020e76a4
-    .data       start:0x020ea11c end:0x020ea134
+    .data       start:0x020ea11c end:0x020ea132
 
 src/auto/PutOffButton.c:
     complete
     .text       start:0x020e9714 end:0x020e978c
-    .data       start:0x020ea298 end:0x020ea2a8
+    .data       start:0x020ea298 end:0x020ea2a5
 
 src/auto/PutSecchiIconGaiaKazuKazu.c:
     complete
     .text       start:0x020e6238 end:0x020e642c
-    .data       start:0x020e9f40 end:0x020e9f5c
+    .data       start:0x020e9f40 end:0x020e9f5a
 
 src/auto/PutShinjuHouseSel.c:
     complete
     .text       start:0x020e72a4 end:0x020e7398
-    .data       start:0x020ea0a8 end:0x020ea0bc
+    .data       start:0x020ea0a8 end:0x020ea0ba
 
 src/auto/PutShisetuIcon.c:
     complete
     .text       start:0x020e449c end:0x020e4570
-    .data       start:0x020e9d00 end:0x020e9d10
+    .data       start:0x020e9d00 end:0x020e9d0f
 
 src/auto/PutShisetuUnitName.c:
     complete
     .text       start:0x020e6084 end:0x020e61c4
-    .data       start:0x020e9f14 end:0x020e9f28
+    .data       start:0x020e9f14 end:0x020e9f27
 
 src/auto/PutTouchWaitIconInShip.c:
     complete
     .text       start:0x020e73fc end:0x020e7484
-    .data       start:0x020ea0d4 end:0x020ea0ec
+    .data       start:0x020ea0d4 end:0x020ea0eb
 
 src/auto/ReadShipsCompFile.c:
     complete
     .text       start:0x020e32e4 end:0x020e3330
-    .data       start:0x020e9bec end:0x020e9c00
+    .data       start:0x020e9bec end:0x020e9bfe
 
 src/auto/ReadShipsFile.c:
     complete
     .text       start:0x020e3298 end:0x020e32e4
-    .data       start:0x020e9bdc end:0x020e9bec
+    .data       start:0x020e9bdc end:0x020e9bea
 
 src/auto/RedrawCoseByKazu.c:
     complete
     .text       start:0x020e642c end:0x020e64d0
-    .data       start:0x020e9f5c end:0x020e9f70
+    .data       start:0x020e9f5c end:0x020e9f6d
 
 src/auto/ReleaseDataInShip.c:
     complete
     .text       start:0x020e2eb4 end:0x020e3140
-    .data       start:0x020e9bb4 end:0x020e9bc8
+    .data       start:0x020e9bb4 end:0x020e9bc6
 
 src/auto/ReleaseUnitListGraData.c:
     complete
     .text       start:0x020e6a24 end:0x020e6a6c
-    .data       start:0x020e9fe0 end:0x020e9ff8
+    .data       start:0x020e9fe0 end:0x020e9ff7
 
 src/auto/ReleaseUnitListGraDataOne.c:
     complete
     .text       start:0x020e6a6c end:0x020e6b3c
-    .data       start:0x020e9ff8 end:0x020ea014
+    .data       start:0x020e9ff8 end:0x020ea012
 
 src/auto/ReleaseUpFactoryData.c:
     complete
     .text       start:0x020e5278 end:0x020e5360
-    .data       start:0x020e9e2c end:0x020e9e44
+    .data       start:0x020e9e2c end:0x020e9e41
 
 src/auto/ReleaseUpUnit256Data.c:
     complete
     .text       start:0x020e56d0 end:0x020e57ec
-    .data       start:0x020e9e90 end:0x020e9ea8
+    .data       start:0x020e9e90 end:0x020e9ea5
 
 src/auto/SetFactoryMakeInWorld.c:
     complete
     .text       start:0x020e5e7c end:0x020e6084
-    .data       start:0x020e9efc end:0x020e9f14
+    .data       start:0x020e9efc end:0x020e9f12
 
 src/auto/SetTouchPosThereInShip.c:
     complete
     .text       start:0x020e792c end:0x020e7a1c
-    .data       start:0x020ea178 end:0x020ea190
+    .data       start:0x020ea178 end:0x020ea18f
 
 src/auto/SetUnitMakeInWorld.c:
     complete
     .text       start:0x020e70d0 end:0x020e720c
-    .data       start:0x020ea078 end:0x020ea08c
+    .data       start:0x020ea078 end:0x020ea08b
 
 src/auto/SetUpEffectForCreate.c:
     complete
     .text       start:0x020e5360 end:0x020e5464
-    .data       start:0x020e9e44 end:0x020e9e5c
+    .data       start:0x020e9e44 end:0x020e9e59
 
 src/auto/UpDownColorShisetu.c:
     complete
     .text       start:0x020e5c08 end:0x020e5cd8
-    .data       start:0x020e9ebc end:0x020e9ed0
+    .data       start:0x020e9ebc end:0x020e9ecf
 
 src/auto/changeMoveLeftOneChar.c:
     complete
     .text       start:0x020e978c end:0x020e983c
-    .data       start:0x020ea2a8 end:0x020ea2c0
+    .data       start:0x020ea2a8 end:0x020ea2be
 
 src/auto/changeMoveRightOneChar.c:
     complete
     .text       start:0x020e983c end:0x020e98b0
-    .data       start:0x020ea2c0 end:0x020ea2d8
+    .data       start:0x020ea2c0 end:0x020ea2d7
 
 src/auto/changeShisetuPosBoard.c:
     complete
     .text       start:0x020e4d14 end:0x020e4e90
-    .data       start:0x020e9dd4 end:0x020e9dec
+    .data       start:0x020e9dd4 end:0x020e9dea
 
 src/auto/changeUnitListSel.c:
     complete
     .text       start:0x020e6b3c end:0x020e6bec
-    .data       start:0x020ea014 end:0x020ea028
+    .data       start:0x020ea014 end:0x020ea026
 
 src/auto/checkMakeUnitKazu.c:
     complete
     .text       start:0x020e47d0 end:0x020e4834
-    .data       start:0x020e9d6c end:0x020e9d80
+    .data       start:0x020e9d6c end:0x020e9d7e
 
 src/auto/chgPalData.c:
     complete
     .text       start:0x020e516c end:0x020e5278
-    .data       start:0x020e9e20 end:0x020e9e2c
+    .data       start:0x020e9e20 end:0x020e9e2b
 
 src/auto/deleteTouchPosIconInShip.c:
     complete
     .text       start:0x020e7a1c end:0x020e7a6c
-    .data       start:0x020ea190 end:0x020ea1ac
+    .data       start:0x020ea190 end:0x020ea1a9
 
 src/auto/deleteTouchWaitIconInShip.c:
     complete
     .text       start:0x020e7484 end:0x020e74c0
-    .data       start:0x020ea0ec end:0x020ea108
+    .data       start:0x020ea0ec end:0x020ea106
 
 src/auto/oneLoopInShip.c:
     complete
     .text       start:0x020e1cc4 end:0x020e1ebc
-    .data       start:0x020e9b04 end:0x020e9b14
+    .data       start:0x020e9b04 end:0x020e9b12
 
 src/auto/putOneSelUnitKazuIcon.c:
     complete
     .text       start:0x020e4ad4 end:0x020e4b90
-    .data       start:0x020e9da8 end:0x020e9dc0
+    .data       start:0x020e9da8 end:0x020e9dbe
 
 src/auto/putOneShisetuIcon.c:
     complete
     .text       start:0x020e462c end:0x020e46ec
-    .data       start:0x020e9d2c end:0x020e9d40
+    .data       start:0x020e9d2c end:0x020e9d3e
 
 src/auto/putOneUnitIcon.c:
     complete
     .text       start:0x020e6864 end:0x020e6a24
-    .data       start:0x020e9fd0 end:0x020e9fe0
+    .data       start:0x020e9fd0 end:0x020e9fdf
 
 src/auto/touchIconEffectInShip.c:
     complete
     .text       start:0x020e7a6c end:0x020e7ab0
-    .data       start:0x020ea1fc end:0x020ea214
+    .data       start:0x020ea1fc end:0x020ea212
 
 src/auto/touchIconEffectInShipCom.c:
     complete
     .text       start:0x020e7ab0 end:0x020e7bcc
-    .data       start:0x020ea214 end:0x020ea230
+    .data       start:0x020ea214 end:0x020ea22d
+
+src/data/ov109_profpad_020e9b2d.c:
+    complete
+    .data       start:0x020e9b2d end:0x020e9b30
+
+src/data/ov109_profpad_020e9b49.c:
+    complete
+    .data       start:0x020e9b49 end:0x020e9b4c
+
+src/data/ov109_profpad_020e9fa9.c:
+    complete
+    .data       start:0x020e9fa9 end:0x020e9fac
+
+src/data/ov109_profpad_020e9ca1.c:
+    complete
+    .data       start:0x020e9ca1 end:0x020e9ca4
+
+src/data/ov109_profpad_020e9cff.c:
+    complete
+    .data       start:0x020e9cff end:0x020e9d00
+
+src/data/ov109_profpad_020e9ba1.c:
+    complete
+    .data       start:0x020e9ba1 end:0x020e9ba4
+
+src/data/ov109_profpad_020e9c6e.c:
+    complete
+    .data       start:0x020e9c6e end:0x020e9c70
+
+src/data/ov109_profpad_020e9b6d.c:
+    complete
+    .data       start:0x020e9b6d end:0x020e9b70
+
+src/data/ov109_profpad_020ea075.c:
+    complete
+    .data       start:0x020ea075 end:0x020ea078
+
+src/data/ov109_profpad_020ea062.c:
+    complete
+    .data       start:0x020ea062 end:0x020ea064
+
+src/data/ov109_profpad_020e9f8d.c:
+    complete
+    .data       start:0x020e9f8d end:0x020e9f90
+
+src/data/ov109_profpad_020ea0d1.c:
+    complete
+    .data       start:0x020ea0d1 end:0x020ea0d4
+
+src/data/ov109_profpad_020e9d52.c:
+    complete
+    .data       start:0x020e9d52 end:0x020e9d54
+
+src/data/ov109_profpad_020e9f3e.c:
+    complete
+    .data       start:0x020e9f3e end:0x020e9f40
+
+src/data/ov109_profpad_020e9c2b.c:
+    complete
+    .data       start:0x020e9c2b end:0x020e9c2c
+
+src/data/ov109_profpad_020e9acb.c:
+    complete
+    .data       start:0x020e9acb end:0x020e9acc
+
+src/data/ov109_profpad_020e9af1.c:
+    complete
+    .data       start:0x020e9af1 end:0x020e9af4
+
+src/data/ov109_profpad_020e9e8e.c:
+    complete
+    .data       start:0x020e9e8e end:0x020e9e90
+
+src/data/ov109_profpad_020e9b02.c:
+    complete
+    .data       start:0x020e9b02 end:0x020e9b04
+
+src/data/ov109_profpad_020e9d2a.c:
+    complete
+    .data       start:0x020e9d2a end:0x020e9d2c
+
+src/data/ov109_profpad_020ea2eb.c:
+    complete
+    .data       start:0x020ea2eb end:0x020ea2ec
+
+src/data/ov109_profpad_020e9edd.c:
+    complete
+    .data       start:0x020e9edd end:0x020e9ee0
+
+src/data/ov109_profpad_020e9aba.c:
+    complete
+    .data       start:0x020e9aba end:0x020e9abc
+
+src/data/ov109_profpad_020ea24d.c:
+    complete
+    .data       start:0x020ea24d end:0x020ea250
+
+src/data/ov109_profpad_020ea176.c:
+    complete
+    .data       start:0x020ea176 end:0x020ea178
+
+src/data/ov109_profpad_020e9c86.c:
+    complete
+    .data       start:0x020e9c86 end:0x020e9c88
+
+src/data/ov109_profpad_020ea119.c:
+    complete
+    .data       start:0x020ea119 end:0x020ea11c
+
+src/data/ov109_profpad_020ea165.c:
+    complete
+    .data       start:0x020ea165 end:0x020ea168
+
+src/data/ov109_profpad_020ea14e.c:
+    complete
+    .data       start:0x020ea14e end:0x020ea150
+
+src/data/ov109_profpad_020e9b86.c:
+    complete
+    .data       start:0x020e9b86 end:0x020e9b88
+
+src/data/ov109_profpad_020e9c57.c:
+    complete
+    .data       start:0x020e9c57 end:0x020e9c58
+
+src/data/ov109_profpad_020e9b5a.c:
+    complete
+    .data       start:0x020e9b5a end:0x020e9b5c
+
+src/data/ov109_profpad_020e9da6.c:
+    complete
+    .data       start:0x020e9da6 end:0x020e9da8
+
+src/data/ov109_profpad_020e9fce.c:
+    complete
+    .data       start:0x020e9fce end:0x020e9fd0
+
+src/data/ov109_profpad_020ea132.c:
+    complete
+    .data       start:0x020ea132 end:0x020ea134
+
+src/data/ov109_profpad_020ea2a5.c:
+    complete
+    .data       start:0x020ea2a5 end:0x020ea2a8
+
+src/data/ov109_profpad_020e9f5a.c:
+    complete
+    .data       start:0x020e9f5a end:0x020e9f5c
+
+src/data/ov109_profpad_020ea0ba.c:
+    complete
+    .data       start:0x020ea0ba end:0x020ea0bc
+
+src/data/ov109_profpad_020e9d0f.c:
+    complete
+    .data       start:0x020e9d0f end:0x020e9d10
+
+src/data/ov109_profpad_020e9f27.c:
+    complete
+    .data       start:0x020e9f27 end:0x020e9f28
+
+src/data/ov109_profpad_020ea0eb.c:
+    complete
+    .data       start:0x020ea0eb end:0x020ea0ec
+
+src/data/ov109_profpad_020e9bfe.c:
+    complete
+    .data       start:0x020e9bfe end:0x020e9c00
+
+src/data/ov109_profpad_020e9bea.c:
+    complete
+    .data       start:0x020e9bea end:0x020e9bec
+
+src/data/ov109_profpad_020e9f6d.c:
+    complete
+    .data       start:0x020e9f6d end:0x020e9f70
+
+src/data/ov109_profpad_020e9bc6.c:
+    complete
+    .data       start:0x020e9bc6 end:0x020e9bc8
+
+src/data/ov109_profpad_020e9ff7.c:
+    complete
+    .data       start:0x020e9ff7 end:0x020e9ff8
+
+src/data/ov109_profpad_020ea012.c:
+    complete
+    .data       start:0x020ea012 end:0x020ea014
+
+src/data/ov109_profpad_020e9e41.c:
+    complete
+    .data       start:0x020e9e41 end:0x020e9e44
+
+src/data/ov109_profpad_020e9ea5.c:
+    complete
+    .data       start:0x020e9ea5 end:0x020e9ea8
+
+src/data/ov109_profpad_020e9f12.c:
+    complete
+    .data       start:0x020e9f12 end:0x020e9f14
+
+src/data/ov109_profpad_020ea18f.c:
+    complete
+    .data       start:0x020ea18f end:0x020ea190
+
+src/data/ov109_profpad_020ea08b.c:
+    complete
+    .data       start:0x020ea08b end:0x020ea08c
+
+src/data/ov109_profpad_020e9e59.c:
+    complete
+    .data       start:0x020e9e59 end:0x020e9e5c
+
+src/data/ov109_profpad_020e9ecf.c:
+    complete
+    .data       start:0x020e9ecf end:0x020e9ed0
+
+src/data/ov109_profpad_020ea2be.c:
+    complete
+    .data       start:0x020ea2be end:0x020ea2c0
+
+src/data/ov109_profpad_020ea2d7.c:
+    complete
+    .data       start:0x020ea2d7 end:0x020ea2d8
+
+src/data/ov109_profpad_020e9dea.c:
+    complete
+    .data       start:0x020e9dea end:0x020e9dec
+
+src/data/ov109_profpad_020ea026.c:
+    complete
+    .data       start:0x020ea026 end:0x020ea028
+
+src/data/ov109_profpad_020e9d7e.c:
+    complete
+    .data       start:0x020e9d7e end:0x020e9d80
+
+src/data/ov109_profpad_020e9e2b.c:
+    complete
+    .data       start:0x020e9e2b end:0x020e9e2c
+
+src/data/ov109_profpad_020ea1a9.c:
+    complete
+    .data       start:0x020ea1a9 end:0x020ea1ac
+
+src/data/ov109_profpad_020ea106.c:
+    complete
+    .data       start:0x020ea106 end:0x020ea108
+
+src/data/ov109_profpad_020e9b12.c:
+    complete
+    .data       start:0x020e9b12 end:0x020e9b14
+
+src/data/ov109_profpad_020e9dbe.c:
+    complete
+    .data       start:0x020e9dbe end:0x020e9dc0
+
+src/data/ov109_profpad_020e9d3e.c:
+    complete
+    .data       start:0x020e9d3e end:0x020e9d40
+
+src/data/ov109_profpad_020e9fdf.c:
+    complete
+    .data       start:0x020e9fdf end:0x020e9fe0
+
+src/data/ov109_profpad_020ea212.c:
+    complete
+    .data       start:0x020ea212 end:0x020ea214
+
+src/data/ov109_profpad_020ea22d.c:
+    complete
+    .data       start:0x020ea22d end:0x020ea230
