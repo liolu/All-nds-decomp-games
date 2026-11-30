@@ -1,9 +1,5 @@
 # Zoo Keeper decompilation (EU)
 
-<!-- bytematch:start -->
-[![Code](https://bytematch.dev/liolu/All-nds-decomp-games.svg?label=Code&measure=matched_code_percent&version=zoo-keeper)](https://bytematch.dev/liolu/All-nds-decomp-games/zoo-keeper) [![Data](https://bytematch.dev/liolu/All-nds-decomp-games.svg?label=Data&measure=matched_data_percent&version=zoo-keeper)](https://bytematch.dev/liolu/All-nds-decomp-games/zoo-keeper) [![Functions](https://bytematch.dev/liolu/All-nds-decomp-games.svg?label=Functions&measure=matched_functions&version=zoo-keeper)](https://bytematch.dev/liolu/All-nds-decomp-games/zoo-keeper)
-<!-- bytematch:end -->
-
 Nintendo DS, game code `AZKP`. Matching decompilation with Metrowerks mwccarm (compiler version still to be identified: `python ../../../tools/probe_compiler.py`).
 
 No game assets in this repository: see `extract/README.md`.

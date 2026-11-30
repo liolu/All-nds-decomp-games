@@ -1,7 +1,7 @@
 # Fairy Tail: Kardia decompilation (JP)
 
 <!-- bytematch:start -->
-[![Code](https://bytematch.dev/liolu/All-nds-decomp-games.svg?label=Code&measure=matched_code_percent&version=fairy-tail-kardia)](https://bytematch.dev/liolu/All-nds-decomp-games/fairy-tail-kardia) [![Data](https://bytematch.dev/liolu/All-nds-decomp-games.svg?label=Data&measure=matched_data_percent&version=fairy-tail-kardia)](https://bytematch.dev/liolu/All-nds-decomp-games/fairy-tail-kardia) [![Functions](https://bytematch.dev/liolu/All-nds-decomp-games.svg?label=Functions&measure=matched_functions&version=fairy-tail-kardia)](https://bytematch.dev/liolu/All-nds-decomp-games/fairy-tail-kardia)
+[![Code](https://bytematch.dev/liolu/fairy-tail-kardia-decomp.svg?label=Code&measure=matched_code_percent)](https://bytematch.dev/liolu/fairy-tail-kardia-decomp) [![Data](https://bytematch.dev/liolu/fairy-tail-kardia-decomp.svg?label=Data&measure=matched_data_percent)](https://bytematch.dev/liolu/fairy-tail-kardia-decomp) [![Functions](https://bytematch.dev/liolu/fairy-tail-kardia-decomp.svg?label=Functions&measure=matched_functions)](https://bytematch.dev/liolu/fairy-tail-kardia-decomp)
 <!-- bytematch:end -->
 
 Nintendo DS, game code `TFTJ`. Matching decompilation with Metrowerks mwccarm (compiler version still to be identified: `python ../../../tools/probe_compiler.py`).

@@ -1,9 +1,5 @@
 # Craftingmama decompilation (USA)
 
-<!-- bytematch:start -->
-[![Code](https://bytematch.dev/liolu/All-nds-decomp-games.svg?label=Code&measure=matched_code_percent&version=crafting-mama)](https://bytematch.dev/liolu/All-nds-decomp-games/crafting-mama) [![Data](https://bytematch.dev/liolu/All-nds-decomp-games.svg?label=Data&measure=matched_data_percent&version=crafting-mama)](https://bytematch.dev/liolu/All-nds-decomp-games/crafting-mama) [![Functions](https://bytematch.dev/liolu/All-nds-decomp-games.svg?label=Functions&measure=matched_functions&version=crafting-mama)](https://bytematch.dev/liolu/All-nds-decomp-games/crafting-mama)
-<!-- bytematch:end -->
-
 Nintendo DS, game code `BQ8E`. Matching decompilation with Metrowerks mwccarm (compiler version still to be identified: `python ../../../tools/probe_compiler.py`).
 
 No game assets in this repository: see `extract/README.md`.

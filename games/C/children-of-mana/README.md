@@ -1,9 +1,5 @@
 # Childrenmana decompilation (USA)
 
-<!-- bytematch:start -->
-[![Code](https://bytematch.dev/liolu/All-nds-decomp-games.svg?label=Code&measure=matched_code_percent&version=children-of-mana)](https://bytematch.dev/liolu/All-nds-decomp-games/children-of-mana) [![Data](https://bytematch.dev/liolu/All-nds-decomp-games.svg?label=Data&measure=matched_data_percent&version=children-of-mana)](https://bytematch.dev/liolu/All-nds-decomp-games/children-of-mana) [![Functions](https://bytematch.dev/liolu/All-nds-decomp-games.svg?label=Functions&measure=matched_functions&version=children-of-mana)](https://bytematch.dev/liolu/All-nds-decomp-games/children-of-mana)
-<!-- bytematch:end -->
-
 Nintendo DS, game code `ASEE`. Matching decompilation with Metrowerks mwccarm (compiler version still to be identified: `python ../../../tools/probe_compiler.py`).
 
 No game assets in this repository: see `extract/README.md`.

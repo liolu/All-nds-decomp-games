@@ -1,7 +1,7 @@
 # Code Lyoko decompilation (USA)
 
 <!-- bytematch:start -->
-[![Code](https://bytematch.dev/liolu/All-nds-decomp-games.svg?label=Code&measure=matched_code_percent&version=code-lyoko)](https://bytematch.dev/liolu/All-nds-decomp-games/code-lyoko) [![Data](https://bytematch.dev/liolu/All-nds-decomp-games.svg?label=Data&measure=matched_data_percent&version=code-lyoko)](https://bytematch.dev/liolu/All-nds-decomp-games/code-lyoko) [![Functions](https://bytematch.dev/liolu/All-nds-decomp-games.svg?label=Functions&measure=matched_functions&version=code-lyoko)](https://bytematch.dev/liolu/All-nds-decomp-games/code-lyoko)
+[![Code](https://bytematch.dev/liolu/code-lyoko-decomp.svg?label=Code&measure=matched_code_percent)](https://bytematch.dev/liolu/code-lyoko-decomp) [![Data](https://bytematch.dev/liolu/code-lyoko-decomp.svg?label=Data&measure=matched_data_percent)](https://bytematch.dev/liolu/code-lyoko-decomp) [![Functions](https://bytematch.dev/liolu/code-lyoko-decomp.svg?label=Functions&measure=matched_functions)](https://bytematch.dev/liolu/code-lyoko-decomp)
 <!-- bytematch:end -->
 
 Nintendo DS, game code `AL5E`. Matching decompilation with Metrowerks mwccarm (compiler version still to be identified: `python ../../../tools/probe_compiler.py`).

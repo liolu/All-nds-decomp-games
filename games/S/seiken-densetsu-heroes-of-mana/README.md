@@ -1,5 +1,9 @@
 # Heroesofmana decompilation (JP)
 
+<!-- bytematch:start -->
+[![Code](https://bytematch.dev/liolu/heroes-of-mana-decomp.svg?label=Code&measure=matched_code_percent&version=Seiken%20Densetsu%20-%20Heroes%20of%20Mana%20%28Japan%29)](https://bytematch.dev/liolu/heroes-of-mana-decomp) [![Data](https://bytematch.dev/liolu/heroes-of-mana-decomp.svg?label=Data&measure=matched_data_percent&version=Seiken%20Densetsu%20-%20Heroes%20of%20Mana%20%28Japan%29)](https://bytematch.dev/liolu/heroes-of-mana-decomp) [![Functions](https://bytematch.dev/liolu/heroes-of-mana-decomp.svg?label=Functions&measure=matched_functions&version=Seiken%20Densetsu%20-%20Heroes%20of%20Mana%20%28Japan%29)](https://bytematch.dev/liolu/heroes-of-mana-decomp)
+<!-- bytematch:end -->
+
 Nintendo DS, game code `AHEJ`. Matching decompilation with Metrowerks mwccarm (compiler version still to be identified: `python ../../../tools/probe_compiler.py`).
 
 No game assets in this repository: see `extract/README.md`.

@@ -1,9 +1,5 @@
 # Star Wars decompilation (EU)
 
-<!-- bytematch:start -->
-[![Code](https://bytematch.dev/liolu/All-nds-decomp-games.svg?label=Code&measure=matched_code_percent&version=star-wars-episode-iii-revenge-of-the-sit)](https://bytematch.dev/liolu/All-nds-decomp-games/star-wars-episode-iii-revenge-of-the-sit) [![Data](https://bytematch.dev/liolu/All-nds-decomp-games.svg?label=Data&measure=matched_data_percent&version=star-wars-episode-iii-revenge-of-the-sit)](https://bytematch.dev/liolu/All-nds-decomp-games/star-wars-episode-iii-revenge-of-the-sit) [![Functions](https://bytematch.dev/liolu/All-nds-decomp-games.svg?label=Functions&measure=matched_functions&version=star-wars-episode-iii-revenge-of-the-sit)](https://bytematch.dev/liolu/All-nds-decomp-games/star-wars-episode-iii-revenge-of-the-sit)
-<!-- bytematch:end -->
-
 Nintendo DS, game code `ASTP`. Matching decompilation with Metrowerks mwccarm (compiler version still to be identified: `python ../../../tools/probe_compiler.py`).
 
 No game assets in this repository: see `extract/README.md`.

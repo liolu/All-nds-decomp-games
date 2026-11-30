@@ -1,9 +1,5 @@
 # S.Mario64Ds decompilation (EU)
 
-<!-- bytematch:start -->
-[![Code](https://bytematch.dev/liolu/All-nds-decomp-games.svg?label=Code&measure=matched_code_percent&version=super-mario-64-ds)](https://bytematch.dev/liolu/All-nds-decomp-games/super-mario-64-ds) [![Data](https://bytematch.dev/liolu/All-nds-decomp-games.svg?label=Data&measure=matched_data_percent&version=super-mario-64-ds)](https://bytematch.dev/liolu/All-nds-decomp-games/super-mario-64-ds) [![Functions](https://bytematch.dev/liolu/All-nds-decomp-games.svg?label=Functions&measure=matched_functions&version=super-mario-64-ds)](https://bytematch.dev/liolu/All-nds-decomp-games/super-mario-64-ds)
-<!-- bytematch:end -->
-
 Nintendo DS, game code `ASMP`. Matching decompilation with Metrowerks mwccarm (compiler version still to be identified: `python ../../../tools/probe_compiler.py`).
 
 No game assets in this repository: see `extract/README.md`.

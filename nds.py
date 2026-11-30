@@ -33,6 +33,20 @@ ELSEWHERE = {
     "sims-2-the": ("The Sims 2", "https://github.com/liolu/sims-2-the-decomp"),
     "nintendogs": ("Nintendogs (every version)", "https://github.com/liolu/nintendogs"),
 }
+# ByteMatch page of the games in their own repository (the games here have `bytematch = "liolu/..."` in game.toml)
+ELSEWHERE_BYTEMATCH = {
+    "lego-star-wars-ii-the-original-trilogy": "liolu/lego-star-wars-ii-the-original-trilogy-decomp",
+    "sims-2-the": "liolu/sims-2-the-decomp",
+    "nintendogs": "liolu/nintendogs-dachshund-decomp",
+}
+
+
+def bytematch_link(d) -> str:
+    """`[ByteMatch](https://bytematch.dev/<project>)` from game.toml (`bytematch = "liolu/<game>-decomp"`), else "".
+    Every game has its own ByteMatch project; a region version of a game is a version of that game's project."""
+    t = (d / "game.toml").read_text(encoding="utf-8", errors="replace") if (d / "game.toml").exists() else ""
+    m = re.search(r'^bytematch\s*=\s*"([^"]+)"', t, re.M)
+    return f"[ByteMatch](https://bytematch.dev/{m.group(1)})" if m else ""
 
 
 def git(*args, check=False) -> str:
@@ -231,14 +245,16 @@ def cmd_readme(args):
         pct = float(m.group(1)) if m else 0.0
         rows.append((pct, title, code.group(1) if code else "", m, rel))
     rows.sort(key=lambda r: (-r[0], r[1].lower()))
-    lines = ["| Game | Code | Code matched | Data | Functions |", "|---|---|---|---|---|"]
+    lines = ["| Game | Code | Code matched | Data | Functions | Progress page |", "|---|---|---|---|---|---|"]
     for pct, title, code, m, rel in rows:
         data = f"{m.group(2)}%" if m and m.group(2) else ""
         fn = f"{m.group(3)}/{m.group(4)}" if m and m.group(3) else ""
-        lines.append(f"| [{title}]({rel}) | {code} | {pct:.2f}% | {data} | {fn} |" if m else
-                     f"| [{title}]({rel}) | {code} | set up | | |")
+        bm = bytematch_link(REPO / rel)
+        lines.append(f"| [{title}]({rel}) | {code} | {pct:.2f}% | {data} | {fn} | {bm} |" if m else
+                     f"| [{title}]({rel}) | {code} | set up | | | {bm} |")
     for slug, (title, url) in ELSEWHERE.items():
-        lines.append(f"| [{title}]({url}) (own repository) | | | | |")
+        bm = f"[ByteMatch](https://bytematch.dev/{ELSEWHERE_BYTEMATCH[slug]})" if slug in ELSEWHERE_BYTEMATCH else ""
+        lines.append(f"| [{title}]({url}) (own repository) | | | | | {bm} |")
     started = sum(1 for r in rows if r[3])
     head = f"{len(rows)} games in this repository ({started} with matched code), {len(ELSEWHERE)} in their own repository."
     block = "<!-- games:start -->\n" + head + "\n\n" + "\n".join(lines) + "\n<!-- games:end -->"

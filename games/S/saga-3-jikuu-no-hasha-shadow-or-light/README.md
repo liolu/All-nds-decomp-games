@@ -1,9 +1,5 @@
 # Saga3 decompilation (JP)
 
-<!-- bytematch:start -->
-[![Code](https://bytematch.dev/liolu/All-nds-decomp-games.svg?label=Code&measure=matched_code_percent&version=saga-3-jikuu-no-hasha-shadow-or-light)](https://bytematch.dev/liolu/All-nds-decomp-games/saga-3-jikuu-no-hasha-shadow-or-light) [![Data](https://bytematch.dev/liolu/All-nds-decomp-games.svg?label=Data&measure=matched_data_percent&version=saga-3-jikuu-no-hasha-shadow-or-light)](https://bytematch.dev/liolu/All-nds-decomp-games/saga-3-jikuu-no-hasha-shadow-or-light) [![Functions](https://bytematch.dev/liolu/All-nds-decomp-games.svg?label=Functions&measure=matched_functions&version=saga-3-jikuu-no-hasha-shadow-or-light)](https://bytematch.dev/liolu/All-nds-decomp-games/saga-3-jikuu-no-hasha-shadow-or-light)
-<!-- bytematch:end -->
-
 Nintendo DS, game code `BZ3J`. Matching decompilation with Metrowerks mwccarm (compiler version still to be identified: `python ../../../tools/probe_compiler.py`).
 
 No game assets in this repository: see `extract/README.md`.

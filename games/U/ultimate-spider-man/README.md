@@ -1,7 +1,7 @@
 # Ultimate Spider-Man decompilation (FRA)
 
 <!-- bytematch:start -->
-[![Code](https://bytematch.dev/liolu/All-nds-decomp-games.svg?label=Code&measure=matched_code_percent&version=ultimate-spider-man)](https://bytematch.dev/liolu/All-nds-decomp-games/ultimate-spider-man) [![Data](https://bytematch.dev/liolu/All-nds-decomp-games.svg?label=Data&measure=matched_data_percent&version=ultimate-spider-man)](https://bytematch.dev/liolu/All-nds-decomp-games/ultimate-spider-man) [![Functions](https://bytematch.dev/liolu/All-nds-decomp-games.svg?label=Functions&measure=matched_functions&version=ultimate-spider-man)](https://bytematch.dev/liolu/All-nds-decomp-games/ultimate-spider-man)
+[![Code](https://bytematch.dev/liolu/ultimate-spider-man-decomp.svg?label=Code&measure=matched_code_percent)](https://bytematch.dev/liolu/ultimate-spider-man-decomp) [![Data](https://bytematch.dev/liolu/ultimate-spider-man-decomp.svg?label=Data&measure=matched_data_percent)](https://bytematch.dev/liolu/ultimate-spider-man-decomp) [![Functions](https://bytematch.dev/liolu/ultimate-spider-man-decomp.svg?label=Functions&measure=matched_functions)](https://bytematch.dev/liolu/ultimate-spider-man-decomp)
 <!-- bytematch:end -->
 
 Nintendo DS, game code `AUSF`. Matching decompilation with Metrowerks mwccarm (compiler version still to be identified: `python ../../../tools/probe_compiler.py`).

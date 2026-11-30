@@ -1,9 +1,5 @@
 # Zootycoonds decompilation (EU)
 
-<!-- bytematch:start -->
-[![Code](https://bytematch.dev/liolu/All-nds-decomp-games.svg?label=Code&measure=matched_code_percent&version=zoo-tycoon-ds)](https://bytematch.dev/liolu/All-nds-decomp-games/zoo-tycoon-ds) [![Data](https://bytematch.dev/liolu/All-nds-decomp-games.svg?label=Data&measure=matched_data_percent&version=zoo-tycoon-ds)](https://bytematch.dev/liolu/All-nds-decomp-games/zoo-tycoon-ds) [![Functions](https://bytematch.dev/liolu/All-nds-decomp-games.svg?label=Functions&measure=matched_functions&version=zoo-tycoon-ds)](https://bytematch.dev/liolu/All-nds-decomp-games/zoo-tycoon-ds)
-<!-- bytematch:end -->
-
 Nintendo DS, game code `AZTP`. Matching decompilation with Metrowerks mwccarm (compiler version still to be identified: `python ../../../tools/probe_compiler.py`).
 
 No game assets in this repository: see `extract/README.md`.

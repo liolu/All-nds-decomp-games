@@ -1,9 +1,5 @@
 # Wheelfortune decompilation (USA)
 
-<!-- bytematch:start -->
-[![Code](https://bytematch.dev/liolu/All-nds-decomp-games.svg?label=Code&measure=matched_code_percent&version=wheel-of-fortune)](https://bytematch.dev/liolu/All-nds-decomp-games/wheel-of-fortune) [![Data](https://bytematch.dev/liolu/All-nds-decomp-games.svg?label=Data&measure=matched_data_percent&version=wheel-of-fortune)](https://bytematch.dev/liolu/All-nds-decomp-games/wheel-of-fortune) [![Functions](https://bytematch.dev/liolu/All-nds-decomp-games.svg?label=Functions&measure=matched_functions&version=wheel-of-fortune)](https://bytematch.dev/liolu/All-nds-decomp-games/wheel-of-fortune)
-<!-- bytematch:end -->
-
 Nintendo DS, game code `BW7E`. Matching decompilation with Metrowerks mwccarm (compiler version still to be identified: `python ../../../tools/probe_compiler.py`).
 
 No game assets in this repository: see `extract/README.md`.

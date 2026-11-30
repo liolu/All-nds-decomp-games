@@ -1,9 +1,5 @@
 # Pokemon Ss decompilation (FRA)
 
-<!-- bytematch:start -->
-[![Code](https://bytematch.dev/liolu/All-nds-decomp-games.svg?label=Code&measure=matched_code_percent&version=pokemon-version-argent-soulsilver)](https://bytematch.dev/liolu/All-nds-decomp-games/pokemon-version-argent-soulsilver) [![Data](https://bytematch.dev/liolu/All-nds-decomp-games.svg?label=Data&measure=matched_data_percent&version=pokemon-version-argent-soulsilver)](https://bytematch.dev/liolu/All-nds-decomp-games/pokemon-version-argent-soulsilver) [![Functions](https://bytematch.dev/liolu/All-nds-decomp-games.svg?label=Functions&measure=matched_functions&version=pokemon-version-argent-soulsilver)](https://bytematch.dev/liolu/All-nds-decomp-games/pokemon-version-argent-soulsilver)
-<!-- bytematch:end -->
-
 Nintendo DS, game code `IPGF`. Matching decompilation with Metrowerks mwccarm (compiler version still to be identified: `python ../../../tools/probe_compiler.py`).
 
 No game assets in this repository: see `extract/README.md`.

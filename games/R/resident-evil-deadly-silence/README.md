@@ -1,7 +1,7 @@
 # Resident Evil: Deadly Silence decompilation (USA)
 
 <!-- bytematch:start -->
-[![Code](https://bytematch.dev/liolu/All-nds-decomp-games.svg?label=Code&measure=matched_code_percent&version=resident-evil-deadly-silence)](https://bytematch.dev/liolu/All-nds-decomp-games/resident-evil-deadly-silence) [![Data](https://bytematch.dev/liolu/All-nds-decomp-games.svg?label=Data&measure=matched_data_percent&version=resident-evil-deadly-silence)](https://bytematch.dev/liolu/All-nds-decomp-games/resident-evil-deadly-silence) [![Functions](https://bytematch.dev/liolu/All-nds-decomp-games.svg?label=Functions&measure=matched_functions&version=resident-evil-deadly-silence)](https://bytematch.dev/liolu/All-nds-decomp-games/resident-evil-deadly-silence)
+[![Code](https://bytematch.dev/liolu/resident-evil-deadly-silence-decomp.svg?label=Code&measure=matched_code_percent)](https://bytematch.dev/liolu/resident-evil-deadly-silence-decomp) [![Data](https://bytematch.dev/liolu/resident-evil-deadly-silence-decomp.svg?label=Data&measure=matched_data_percent)](https://bytematch.dev/liolu/resident-evil-deadly-silence-decomp) [![Functions](https://bytematch.dev/liolu/resident-evil-deadly-silence-decomp.svg?label=Functions&measure=matched_functions)](https://bytematch.dev/liolu/resident-evil-deadly-silence-decomp)
 <!-- bytematch:end -->
 
 Nintendo DS, game code `ABHE`. Matching decompilation with Metrowerks mwccarm (compiler version still to be identified: `python ../../../tools/probe_compiler.py`).
