@@ -1,0 +1,4 @@
+/* compiler: 2.0/sp1p5 */
+#include "m2c.h"
+
+const u32 data_020e5100[8] = {0x540903E0, 0x7F5B69B2, 0x21082108, 0x318C294A, 0x421039CE, 0x4E734A52, 0x5EF756B5, 0x6B5A6318};

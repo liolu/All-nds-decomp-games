@@ -6,6 +6,18 @@ No game assets in this repository: see `extract/README.md`.
 
 From the root of All-nds-decomp-games:
 
+## Progress
+
+<!-- progress:start -->
+`░░░░░░░░░░░░░░░░░░░░` **0.00%** of the code matched · data 100.00% · 0/11766 functions
+
+| Part of the code | Files | Functions | Share of all code |
+|---|---|---|---|
+| Game code: `src/data/` | 3809 | 0/0 | 0.00% |
+
+*Updated 2026-11-30 by `python ../../../tools/match.py progress` ([DS Decomp Studio](https://github.com/liolu/ds-decomp-studio)). A function counts only when it compiles to the exact same bytes and the ROM still rebuilds byte for byte.*
+<!-- progress:end -->
+
 ```shell
 python nds.py build blue-dragon-awakened-shadow-usa
 python nds.py match blue-dragon-awakened-shadow-usa status

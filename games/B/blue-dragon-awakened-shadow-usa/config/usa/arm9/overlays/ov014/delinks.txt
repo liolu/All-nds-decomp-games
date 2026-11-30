@@ -2,3 +2,63 @@
     .ctor       start:0x02212594 end:0x02212594 kind:rodata align:4
     .data       start:0x022125a0 end:0x02212700 kind:data align:32
     .bss        start:0x02212700 end:0x02212700 kind:bss align:32
+
+src/data/ov014_data_022125a0.c:
+    complete
+    .data       start:0x022125a0 end:0x022125ac
+
+src/data/ov014_data_022125ac.c:
+    complete
+    .data       start:0x022125ac end:0x022125b8
+
+src/data/ov014_data_022125b8.c:
+    complete
+    .data       start:0x022125b8 end:0x022125d4
+
+src/data/ov014_data_022125d4.c:
+    complete
+    .data       start:0x022125d4 end:0x022125e4
+
+src/data/ov014_data_022125e4.c:
+    complete
+    .data       start:0x022125e4 end:0x022125f4
+
+src/data/ov014_data_022125f4.c:
+    complete
+    .data       start:0x022125f4 end:0x02212618
+
+src/data/ov014_data_02212618.c:
+    complete
+    .data       start:0x02212618 end:0x022126bc
+
+src/data/ov014_data_022126bc.c:
+    complete
+    .data       start:0x022126bc end:0x022126c0
+
+src/data/ov014_data_022126c0.c:
+    complete
+    .data       start:0x022126c0 end:0x022126c8
+
+src/data/ov014_data_022126c8.c:
+    complete
+    .data       start:0x022126c8 end:0x022126cc
+
+src/data/ov014_data_022126cc.c:
+    complete
+    .data       start:0x022126cc end:0x022126d8
+
+src/data/ov014_data_022126d8.c:
+    complete
+    .data       start:0x022126d8 end:0x022126e0
+
+src/data/ov014_data_022126e0.c:
+    complete
+    .data       start:0x022126e0 end:0x022126e8
+
+src/data/ov014_data_022126e8.c:
+    complete
+    .data       start:0x022126e8 end:0x022126ec
+
+src/data/ov014_data_022126ec.c:
+    complete
+    .data       start:0x022126ec end:0x02212700

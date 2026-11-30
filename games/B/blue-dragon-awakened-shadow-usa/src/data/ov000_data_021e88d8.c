@@ -1,0 +1,11 @@
+/* compiler: 2.0/sp1p5 */
+#include "m2c.h"
+
+extern u8 func_ov000_021793f4[];
+extern u8 func_ov000_02179454[];
+extern u8 func_ov000_0217958c[];
+
+u32 data_ov000_021e88d8[3]  = {(u32) &func_ov000_021793f4, (u32) &func_ov000_02179454, (u32) &func_ov000_0217958c};
+u32 data_ov000_021e88e4[8]  = {0x0C080400, 0x1C181410, 0x2C282420, 0x3C383430, 0x4C484440, 0x5C585450, 0x6C686460, 0x7C787470};
+u32 data_ov000_021e8904[16] = {0x7FFF7FFF, 0x7FFF7FFF, 0x7FFF7FFF, 0x7FFF7FFF, 0x7FFF7FFF, 0x7FFF7FFF, 0x7FFF7FFF, 0x7FFF7FFF,
+                               0x7FFF7FFF, 0x7FFF7FFF, 0x7FFF7FFF, 0x7FFF7FFF, 0x7FFF7FFF, 0x7FFF7FFF, 0x7FFF7FFF, 0x7FFF7FFF};

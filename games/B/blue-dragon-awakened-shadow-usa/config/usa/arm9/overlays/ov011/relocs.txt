@@ -939,8 +939,6 @@ from:0x021fdeb0 kind:arm_call to:0x0207d448 module:main
 from:0x021fdeb8 kind:arm_call to:0x0207d43c module:main
 from:0x021fdec4 kind:load to:0x021ff084 module:overlay(11)
 from:0x021fdff8 kind:load to:0x021fdfe0 module:overlay(11)
-from:0x021fe004 kind:load to:0x021fdfe5 module:overlay(11)
-from:0x021fe010 kind:load to:0x021fdfea module:overlay(11)
 from:0x021fe01c kind:load to:0x021f65e0 module:overlay(11)
 from:0x021fe020 kind:load to:0x021f79a8 module:overlay(11)
 from:0x021fe024 kind:load to:0x021f7984 module:overlay(11)

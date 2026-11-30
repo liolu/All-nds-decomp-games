@@ -1,0 +1,7 @@
+/* compiler: 2.0/sp1p5 */
+#include "m2c.h"
+
+const u32 data_ov000_021e6efc[25] = {0x30AB30A2, 0x30BF30B5, 0x30CF30CA, 0x30E430DE, 0x30EF30E9, 0x30AD30A4, 0x30C130B7,
+                                     0x30D230CB, 0x30E630DF, 0x30F230EA, 0x30AF30A6, 0x30C430B9, 0x30D530CC, 0x30E830E0,
+                                     0x30F330EB, 0x30B130A8, 0x30C630BB, 0x30D830CD, 0x300130E1, 0x30FC30EC, 0x30B330AA,
+                                     0x30C830BD, 0x30DB30CE, 0x300230E2, 0x300030ED};

@@ -87,3 +87,5 @@ data_ov005_02206248 kind:data(any) addr:0x02206248
 data_ov005_02206260 kind:bss addr:0x02206260
 data_ov005_02206284 kind:bss addr:0x02206284
 data_ov005_022062b8 kind:bss addr:0x022062b8
+data_ov005_02206200 kind:data(any) addr:0x02206200
+data_ov005_02205c68 kind:data(any) addr:0x02205c68
