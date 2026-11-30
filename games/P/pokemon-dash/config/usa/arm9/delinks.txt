@@ -16228,3 +16228,11 @@ src/auto/func_02056aa0.cpp:
 src/auto/func_0202da20.cpp:
     complete
     .text       start:0x0202da20 end:0x0202e020
+
+src/auto/func_0204ccfc.c:
+    complete
+    .text       start:0x0204ccfc end:0x0204d510
+
+src/auto/func_0205067c.c:
+    complete
+    .text       start:0x0205067c end:0x02051018
