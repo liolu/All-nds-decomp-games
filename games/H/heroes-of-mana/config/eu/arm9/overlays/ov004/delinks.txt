@@ -5580,3 +5580,11 @@ src/auto/func_ov004_020bc3e4.c:
 src/auto/func_ov004_020c6188.c:
     complete
     .text       start:0x020c6188 end:0x020c6294
+
+src/auto/func_ov004_020ba3c4.cpp:
+    complete
+    .text       start:0x020ba3c4 end:0x020ba488
+
+src/auto/func_ov004_020cb734.c:
+    complete
+    .text       start:0x020cb734 end:0x020cb7ac

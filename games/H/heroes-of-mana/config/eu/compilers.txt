@@ -3486,3 +3486,31 @@ src/auto/func_ov122_02056dbc.c 1.2/sp3 -O1
 src/auto/func_ov122_020573f4.c 2.0/sp1p5
 src/auto/func_02007ef8.c 1.2/sp3
 src/auto/func_01ff8288.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/auto/__dorounddecup.c 2.0/sp1p5
+src/auto/func_02002304.c 2.0/sp1p5
+src/auto/ChangeSelObjIcon.c 2.0/sp1p5 -profile
+src/auto/CheckNearHook.c 2.0/sp1p5 -profile
+src/auto/GetNearDistance.c 2.0/sp1p5 -profile
+src/auto/GetUnitBaseNoByAoo.c 2.0/sp1p5 -profile
+src/auto/func_ov004_020ba3c4.cpp 2.0/sp1p5
+src/auto/func_ov004_020cb734.c 2.0/sp1p5
+src/auto/func_ov112_020e422c.c 2.0/sp1p5
+src/auto/func_ov115_020e3d08.c 2.0/sp1p5 -flag no-opt_propagation
+src/auto/func_ov116_020e2b10.c 2.0/sp1p5 -flag no-opt_strength_reduction
+src/auto/func_ov116_020e2cac.c 2.0/sp1p5 -flag no-opt_propagation
+src/auto/func_ov117_020e2050.c 2.0/sp1p5 -flag no-opt_propagation
+src/auto/func_ov117_020eba20.c 2.0/sp1p5
+src/auto/func_ov119_020f08bc.c 2.0/sp1p5
+src/auto/func_ov123_0206e488.c 1.2/sp2p3
+src/auto/func_ov123_020747b4.c 1.2/sp2p3
+src/auto/func_ov123_020788a4.c 1.2/sp3
+src/auto/func_ov123_02091824.c 1.2/sp4
+src/auto/func_ov123_0209b1a8.c 1.2/sp4
+src/auto/func_ov123_0209c584.c 1.2/sp3
+src/auto/func_ov123_020a415c.c 1.2/sp3
+src/auto/func_ov123_020a9f50.c 1.2/sp3 -thumb
+src/auto/func_ov123_020aee94.c 1.2/sp3
+src/auto/func_ov123_020b7900.c 1.2/sp3
+src/auto/func_ov123_020b8e6c.c 1.2/sp3
+src/auto/func_ov123_020c4494.c 1.2/sp3
+src/auto/func_ov123_020c6c38.c 1.2/sp3

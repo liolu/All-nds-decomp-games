@@ -2792,9 +2792,6 @@ src/data/ov003_profrec_020a880c.c:
 
 
 
-src/data/ov003_profrec_020a89c4.c:
-    complete
-    .data       start:0x020a89c4 end:0x020a89d4
 
 
 
@@ -2836,9 +2833,6 @@ src/data/ov003_profrec_020a8cb8.c:
     .data       start:0x020a8cb8 end:0x020a8cc8
 
 
-src/data/ov003_profrec_020a8cec.c:
-    complete
-    .data       start:0x020a8cec end:0x020a8d00
 
 src/data/ov003_profrec_020a8d00.c:
     complete
@@ -2876,9 +2870,6 @@ src/data/ov003_profrec_020a8e08.c:
 
 
 
-src/data/ov003_profrec_020a8e7c.c:
-    complete
-    .data       start:0x020a8e7c end:0x020a8e90
 
 
 
@@ -3000,9 +2991,6 @@ src/data/ov003_profrec_020a9604.c:
 
 
 
-src/data/ov003_profrec_020a97f0.c:
-    complete
-    .data       start:0x020a97f0 end:0x020a9800
 
 
 
@@ -10291,3 +10279,35 @@ src/data/ov003_profpad_020a7ff7.c:
 src/data/ov003_profpad_020a96af.c:
     complete
     .data       start:0x020a96af end:0x020a96b0
+
+src/auto/ChangeSelObjIcon.c:
+    complete
+    .text       start:0x0206523c end:0x020652bc
+    .data       start:0x020a8cec end:0x020a8cfd
+
+src/auto/CheckNearHook.c:
+    complete
+    .text       start:0x020625f4 end:0x0206268c
+    .data       start:0x020a89c4 end:0x020a89d2
+
+src/auto/GetNearDistance.c:
+    complete
+    .text       start:0x0206e07c end:0x0206e110
+    .data       start:0x020a97f0 end:0x020a9800
+
+src/auto/GetUnitBaseNoByAoo.c:
+    complete
+    .text       start:0x02066888 end:0x020668d0
+    .data       start:0x020a8e7c end:0x020a8e8f
+
+src/data/ov003_profpad_020a8cfd.c:
+    complete
+    .data       start:0x020a8cfd end:0x020a8d00
+
+src/data/ov003_profpad_020a89d2.c:
+    complete
+    .data       start:0x020a89d2 end:0x020a89d4
+
+src/data/ov003_profpad_020a8e8f.c:
+    complete
+    .data       start:0x020a8e8f end:0x020a8e90

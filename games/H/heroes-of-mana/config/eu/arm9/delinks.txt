@@ -1650,9 +1650,6 @@ src/msl/w_pow.c:
     complete
     .text       start:0x0202a390 end:0x0202a39c
 
-src/auto/func_0202a454.c:
-    complete
-    .text       start:0x0202a454 end:0x0202a458
 
 src/msl/ansi_fp.c:
     complete
@@ -4975,3 +4972,11 @@ src/donor/__ieee754_pow.c:
 src/auto/func_02007ef8.c:
     complete
     .text       start:0x02007ef8 end:0x02008080
+
+src/auto/__dorounddecup.c:
+    complete
+    .text       start:0x0202a408 end:0x0202a458
+
+src/auto/func_02002304.c:
+    complete
+    .text       start:0x02002304 end:0x020023cc
