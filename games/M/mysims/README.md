@@ -1,7 +1,7 @@
 # MySims decompilation (USA)
 
 <!-- bytematch:start -->
-[![Code](https://bytematch.dev/liolu/mysims-decomp.svg?label=Code&measure=matched_code_percent)](https://bytematch.dev/liolu/mysims-decomp) [![Data](https://bytematch.dev/liolu/mysims-decomp.svg?label=Data&measure=matched_data_percent)](https://bytematch.dev/liolu/mysims-decomp) [![Functions](https://bytematch.dev/liolu/mysims-decomp.svg?label=Functions&measure=matched_functions)](https://bytematch.dev/liolu/mysims-decomp)
+[![Code](https://bytematch.dev/liolu/All-nds-decomp-games.svg?label=Code&measure=matched_code_percent&version=mysims)](https://bytematch.dev/liolu/All-nds-decomp-games/mysims) [![Data](https://bytematch.dev/liolu/All-nds-decomp-games.svg?label=Data&measure=matched_data_percent&version=mysims)](https://bytematch.dev/liolu/All-nds-decomp-games/mysims) [![Functions](https://bytematch.dev/liolu/All-nds-decomp-games.svg?label=Functions&measure=matched_functions&version=mysims)](https://bytematch.dev/liolu/All-nds-decomp-games/mysims)
 <!-- bytematch:end -->
 
 Nintendo DS, game code `AQIE`. Matching decompilation with Metrowerks mwccarm (compiler version still to be identified: `python ../../../tools/probe_compiler.py`).
@@ -18,7 +18,7 @@ No game assets in this repository: see `extract/README.md`.
 | Auto-matched (raw m2c output, to clean up) | 2608 | 2608/2608 | 12.03% |
 | NitroSDK (Nintendo's system library) | 2 | 2/2 | 0.00% |
 
-*Updated 2026-11-17 by `python ../../../tools/match.py progress` ([DS Decomp Studio](https://github.com/liolu/ds-decomp-studio)). A function counts only when it compiles to the exact same bytes and the ROM still rebuilds byte for byte.*
+*Updated 2026-11-30 by `python ../../../tools/match.py progress` ([DS Decomp Studio](https://github.com/liolu/ds-decomp-studio)). A function counts only when it compiles to the exact same bytes and the ROM still rebuilds byte for byte.*
 <!-- progress:end -->
 
 ```shell

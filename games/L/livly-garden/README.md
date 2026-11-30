@@ -1,7 +1,7 @@
 # Livly Garden decompilation (JP)
 
 <!-- bytematch:start -->
-[![Code](https://bytematch.dev/liolu/livly-garden-decomp.svg?label=Code&measure=matched_code_percent)](https://bytematch.dev/liolu/livly-garden-decomp) [![Data](https://bytematch.dev/liolu/livly-garden-decomp.svg?label=Data&measure=matched_data_percent)](https://bytematch.dev/liolu/livly-garden-decomp) [![Functions](https://bytematch.dev/liolu/livly-garden-decomp.svg?label=Functions&measure=matched_functions)](https://bytematch.dev/liolu/livly-garden-decomp)
+[![Code](https://bytematch.dev/liolu/All-nds-decomp-games.svg?label=Code&measure=matched_code_percent&version=livly-garden)](https://bytematch.dev/liolu/All-nds-decomp-games/livly-garden) [![Data](https://bytematch.dev/liolu/All-nds-decomp-games.svg?label=Data&measure=matched_data_percent&version=livly-garden)](https://bytematch.dev/liolu/All-nds-decomp-games/livly-garden) [![Functions](https://bytematch.dev/liolu/All-nds-decomp-games.svg?label=Functions&measure=matched_functions&version=livly-garden)](https://bytematch.dev/liolu/All-nds-decomp-games/livly-garden)
 <!-- bytematch:end -->
 
 Nintendo DS, game code `BLIJ`. Matching decompilation with Metrowerks mwccarm (compiler version still to be identified: `python ../../../tools/probe_compiler.py`).
@@ -19,7 +19,7 @@ No game assets in this repository: see `extract/README.md`.
 | Reused from other decompilations, not merged into files yet | 50 | 50/50 | 0.53% |
 | NitroSDK (Nintendo's system library) | 3 | 3/3 | 0.01% |
 
-*Updated 2026-11-16 by `python ../../../tools/match.py progress` ([DS Decomp Studio](https://github.com/liolu/ds-decomp-studio)). A function counts only when it compiles to the exact same bytes and the ROM still rebuilds byte for byte.*
+*Updated 2026-11-30 by `python ../../../tools/match.py progress` ([DS Decomp Studio](https://github.com/liolu/ds-decomp-studio)). A function counts only when it compiles to the exact same bytes and the ROM still rebuilds byte for byte.*
 <!-- progress:end -->
 
 ```shell

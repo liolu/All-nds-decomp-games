@@ -1,7 +1,7 @@
 # Farm Frenzy decompilation (USA)
 
 <!-- bytematch:start -->
-[![Code](https://bytematch.dev/liolu/farm-frenzy-decomp.svg?label=Code&measure=matched_code_percent)](https://bytematch.dev/liolu/farm-frenzy-decomp) [![Data](https://bytematch.dev/liolu/farm-frenzy-decomp.svg?label=Data&measure=matched_data_percent)](https://bytematch.dev/liolu/farm-frenzy-decomp) [![Functions](https://bytematch.dev/liolu/farm-frenzy-decomp.svg?label=Functions&measure=matched_functions)](https://bytematch.dev/liolu/farm-frenzy-decomp)
+[![Code](https://bytematch.dev/liolu/All-nds-decomp-games.svg?label=Code&measure=matched_code_percent&version=farm-frenzy)](https://bytematch.dev/liolu/All-nds-decomp-games/farm-frenzy) [![Data](https://bytematch.dev/liolu/All-nds-decomp-games.svg?label=Data&measure=matched_data_percent&version=farm-frenzy)](https://bytematch.dev/liolu/All-nds-decomp-games/farm-frenzy) [![Functions](https://bytematch.dev/liolu/All-nds-decomp-games.svg?label=Functions&measure=matched_functions&version=farm-frenzy)](https://bytematch.dev/liolu/All-nds-decomp-games/farm-frenzy)
 <!-- bytematch:end -->
 
 Nintendo DS, game code `BFZE`. Matching decompilation with Metrowerks mwccarm (compiler version still to be identified: `python ../../../tools/probe_compiler.py`).
@@ -20,7 +20,7 @@ No game assets in this repository: see `extract/README.md`.
 | NitroSDK (Nintendo's system library) | 2 | 2/2 | 0.02% |
 | Game code: `src/data/` | 419 | 0/0 | 0.00% |
 
-*Updated 2026-11-16 by `python ../../../tools/match.py progress` ([DS Decomp Studio](https://github.com/liolu/ds-decomp-studio)). A function counts only when it compiles to the exact same bytes and the ROM still rebuilds byte for byte.*
+*Updated 2026-11-30 by `python ../../../tools/match.py progress` ([DS Decomp Studio](https://github.com/liolu/ds-decomp-studio)). A function counts only when it compiles to the exact same bytes and the ROM still rebuilds byte for byte.*
 <!-- progress:end -->
 
 ```shell

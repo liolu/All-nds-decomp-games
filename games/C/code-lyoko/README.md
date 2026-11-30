@@ -1,7 +1,7 @@
 # Code Lyoko decompilation (USA)
 
 <!-- bytematch:start -->
-[![Code](https://bytematch.dev/liolu/code-lyoko-decomp.svg?label=Code&measure=matched_code_percent)](https://bytematch.dev/liolu/code-lyoko-decomp) [![Data](https://bytematch.dev/liolu/code-lyoko-decomp.svg?label=Data&measure=matched_data_percent)](https://bytematch.dev/liolu/code-lyoko-decomp) [![Functions](https://bytematch.dev/liolu/code-lyoko-decomp.svg?label=Functions&measure=matched_functions)](https://bytematch.dev/liolu/code-lyoko-decomp)
+[![Code](https://bytematch.dev/liolu/All-nds-decomp-games.svg?label=Code&measure=matched_code_percent&version=code-lyoko)](https://bytematch.dev/liolu/All-nds-decomp-games/code-lyoko) [![Data](https://bytematch.dev/liolu/All-nds-decomp-games.svg?label=Data&measure=matched_data_percent&version=code-lyoko)](https://bytematch.dev/liolu/All-nds-decomp-games/code-lyoko) [![Functions](https://bytematch.dev/liolu/All-nds-decomp-games.svg?label=Functions&measure=matched_functions&version=code-lyoko)](https://bytematch.dev/liolu/All-nds-decomp-games/code-lyoko)
 <!-- bytematch:end -->
 
 Nintendo DS, game code `AL5E`. Matching decompilation with Metrowerks mwccarm (compiler version still to be identified: `python ../../../tools/probe_compiler.py`).
@@ -18,7 +18,7 @@ No game assets in this repository: see `extract/README.md`.
 | Auto-matched (raw m2c output, to clean up) | 1803 | 1803/1803 | 6.77% |
 | Reused from other decompilations, not merged into files yet | 326 | 326/326 | 4.32% |
 
-*Updated 2026-11-17 by `python ../../../tools/match.py progress` ([DS Decomp Studio](https://github.com/liolu/ds-decomp-studio)). A function counts only when it compiles to the exact same bytes and the ROM still rebuilds byte for byte.*
+*Updated 2026-11-30 by `python ../../../tools/match.py progress` ([DS Decomp Studio](https://github.com/liolu/ds-decomp-studio)). A function counts only when it compiles to the exact same bytes and the ROM still rebuilds byte for byte.*
 <!-- progress:end -->
 
 ```shell

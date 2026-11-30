@@ -1,8 +1,27 @@
 # Nfsu2 decompilation (USA)
 
+<!-- bytematch:start -->
+[![Code](https://bytematch.dev/liolu/All-nds-decomp-games.svg?label=Code&measure=matched_code_percent&version=need-for-speed-underground-2)](https://bytematch.dev/liolu/All-nds-decomp-games/need-for-speed-underground-2) [![Data](https://bytematch.dev/liolu/All-nds-decomp-games.svg?label=Data&measure=matched_data_percent&version=need-for-speed-underground-2)](https://bytematch.dev/liolu/All-nds-decomp-games/need-for-speed-underground-2) [![Functions](https://bytematch.dev/liolu/All-nds-decomp-games.svg?label=Functions&measure=matched_functions&version=need-for-speed-underground-2)](https://bytematch.dev/liolu/All-nds-decomp-games/need-for-speed-underground-2)
+<!-- bytematch:end -->
+
 Nintendo DS, game code `AUGE`. Matching decompilation with Metrowerks mwccarm (compiler version still to be identified: `python ../../../tools/probe_compiler.py`).
 
 No game assets in this repository: see `extract/README.md`.
+
+## Progress
+
+<!-- progress:start -->
+`███░░░░░░░░░░░░░░░░░` **13.48%** of the code matched · data 0.38% · 722/2148 functions
+
+| Part of the code | Files | Functions | Share of all code |
+|---|---|---|---|
+| Reused from other decompilations, not merged into files yet | 381 | 381/381 | 9.26% |
+| Auto-matched (raw m2c output, to clean up) | 340 | 340/340 | 4.21% |
+| NitroSDK (Nintendo's system library) | 1 | 1/1 | 0.01% |
+| Game code: `src/data/` | 226 | 0/0 | 0.00% |
+
+*Updated 2026-11-30 by `python ../../../tools/match.py progress` ([DS Decomp Studio](https://github.com/liolu/ds-decomp-studio)). A function counts only when it compiles to the exact same bytes and the ROM still rebuilds byte for byte.*
+<!-- progress:end -->
 
 ```shell
 python ../../../tools/configure.py usa
