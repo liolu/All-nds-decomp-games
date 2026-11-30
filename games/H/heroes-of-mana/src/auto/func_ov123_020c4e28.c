@@ -1,0 +1,61 @@
+/* compiler: 1.2/sp3 */
+#include "m2c.h"
+
+typedef struct {
+    void *p0;
+    void *p4;
+    void *list[5];
+    u8 mode;
+} G;
+
+typedef struct {
+    u16 a;
+    u16 b;
+} P2;
+
+extern G *data_ov123_020e46e4;
+extern P2 data_ov123_020d83e8[];
+extern P2 data_ov123_020d8374;
+extern u8 data_ov123_020d8380[];
+extern u8 data_ov123_020d8398[][2];
+extern P2 data_ov123_020d8418[][2];
+extern P2 data_ov123_020d8400[];
+
+void func_ov123_020c8d2c(void *, s32, s32, s32);
+void func_ov123_020c4d9c(void *, s32);
+void func_ov123_020ca0b4(s32, s32, s32, s32, s32 *);
+void func_ov123_020ca244(s32, s32, s32 *);
+
+void func_ov123_020c4e28(s32 a) {
+    s32 i;
+    s32 lo;
+    s32 y1;
+    s32 buf[2];
+
+    func_ov123_020c8d2c(data_ov123_020e46e4->p0, -1, data_ov123_020d83e8[data_ov123_020e46e4->mode].a, a);
+    func_ov123_020c8d2c(data_ov123_020e46e4->p4, -1, data_ov123_020d8374.a + data_ov123_020d83e8[data_ov123_020e46e4->mode].a,
+                        a + data_ov123_020d8374.b);
+    func_ov123_020c4d9c(data_ov123_020e46e4->p0, a);
+    func_ov123_020c4d9c(data_ov123_020e46e4->p4, a);
+    for (i = 0; i < data_ov123_020d8380[data_ov123_020e46e4->mode]; i++) {
+        u8 idx = data_ov123_020d8398[data_ov123_020e46e4->mode][i];
+        func_ov123_020c8d2c(data_ov123_020e46e4->list[i], -1, data_ov123_020d8418[data_ov123_020e46e4->mode][idx].a,
+                            a + data_ov123_020d8418[data_ov123_020e46e4->mode][idx].b -
+                                data_ov123_020d83e8[data_ov123_020e46e4->mode].b);
+        func_ov123_020c4d9c(data_ov123_020e46e4->list[i], a);
+    }
+    lo = a & 0xff;
+    if (lo >= 0xc0) {
+        y1 = 0;
+        lo = y1;
+    } else {
+        y1 = lo + data_ov123_020d8400[data_ov123_020e46e4->mode].b;
+    }
+    if (y1 > 0xc0) {
+        y1 = 0xc0;
+    }
+    func_ov123_020ca0b4(data_ov123_020d83e8[data_ov123_020e46e4->mode].a, lo,
+                        data_ov123_020d83e8[data_ov123_020e46e4->mode].a + data_ov123_020d8400[data_ov123_020e46e4->mode].a,
+                        y1, buf);
+    func_ov123_020ca244(0, 0, buf);
+}

@@ -1,0 +1,95 @@
+/* compiler: 2.0/sp1p5 */
+#include "m2c.h"
+
+typedef struct {
+    u32 a : 8;
+    u32 b : 8;
+    u32 c : 1;
+    u32 d : 1;
+    u32 d2 : 1;
+    u32 e : 1;
+    u32 f : 1;
+    u32 g : 11;
+} BF;
+
+typedef struct {
+    u8 b[8];
+    u8 b8;
+    u8 pad9;
+    u16 sum;
+    u8 padc[8];
+    u8 b14;
+    u8 pad15[7];
+    u32 w1c_lo : 22;
+    u32 sel : 8;
+    u32 w1c_hi : 2;
+    u8 pad20[0x9a2];
+    u8 c2;
+    u8 c3;
+    u8 c4;
+    u8 c5;
+    u8 pad9c6[2];
+    BF bf;
+} S;
+
+typedef struct {
+    u16 a : 8;
+    u16 b : 8;
+} H;
+
+typedef struct {
+    u8 pad[0xc0];
+    u16 h0;
+    u8 pad2[4];
+    u16 h6;
+    u8 pad3[8];
+    u16 h10;
+    u8 pad4[0];
+    H hd2;
+} S2;
+
+extern S data_ov116_020e7188;
+extern S2 data_ov116_020e7a88;
+extern u8 data_ov116_020e7194[];
+
+u8 func_ov116_020e5668(u32, u32, void *);
+u8 func_ov116_020e553c(s32);
+u16 func_ov116_020e55bc(s32, u32);
+void func_ov116_020e1db8(s32, s32);
+
+void func_ov116_020e1ea4(void) {
+    s32 i;
+    u32 k;
+    s32 sum;
+    sum                             = 0;
+    data_ov116_020e7188.bf.c        = 0;
+    data_ov116_020e7188.bf.d        = 1;
+    data_ov116_020e7188.bf.d2       = 1;
+    data_ov116_020e7188.bf.e        = 0;
+    data_ov116_020e7188.bf.a        = 1;
+    data_ov116_020e7a88.h0          = 0;
+    data_ov116_020e7188.c2          = 0;
+    data_ov116_020e7188.c3          = 0;
+    data_ov116_020e7188.bf.b        = 0x10;
+    data_ov116_020e7a88.hd2.a       = 0x10;
+    data_ov116_020e7a88.hd2.b       = 0x10;
+    data_ov116_020e7188.c4          = 0;
+    data_ov116_020e7188.c5          = 0;
+    data_ov116_020e7a88.h6          = 0;
+    data_ov116_020e7a88.h10         = 0;
+    data_ov116_020e7188.bf.f        = 0;
+    k                               = data_ov116_020e7188.sel;
+    sum += data_ov116_020e7188.b[0] = func_ov116_020e5668(0, k, data_ov116_020e7194);
+    sum += data_ov116_020e7188.b[1] = func_ov116_020e5668(1, k, data_ov116_020e7194);
+    sum += data_ov116_020e7188.b[2] = func_ov116_020e5668(2, k, data_ov116_020e7194);
+    sum += data_ov116_020e7188.b[3] = func_ov116_020e5668(3, k, data_ov116_020e7194);
+    sum += data_ov116_020e7188.b[4] = func_ov116_020e5668(4, k, data_ov116_020e7194);
+    sum += data_ov116_020e7188.b[5] = func_ov116_020e5668(5, k, data_ov116_020e7194);
+    sum += data_ov116_020e7188.b[6] = func_ov116_020e5668(6, k, data_ov116_020e7194);
+    sum += data_ov116_020e7188.b8   = func_ov116_020e5668(7, k, data_ov116_020e7194);
+    data_ov116_020e7188.sum         = sum;
+    data_ov116_020e7188.b14         = func_ov116_020e55bc(data_ov116_020e7188.b[7] = func_ov116_020e553c(sum), k);
+    for (i = 0; i < 4; i++) {
+        func_ov116_020e1db8(data_ov116_020e7194[8 + i], 1);
+    }
+}

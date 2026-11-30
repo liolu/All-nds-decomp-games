@@ -431,3 +431,11 @@ src/auto/func_ov120_020efdb4.c:
 src/auto/func_ov120_020efed8.c:
     complete
     .text       start:0x020efed8 end:0x020f0044
+
+src/auto/func_ov120_020ecb98.c:
+    complete
+    .text       start:0x020ecb98 end:0x020eced0
+
+src/auto/func_ov120_020f12d8.c:
+    complete
+    .text       start:0x020f12d8 end:0x020f136c

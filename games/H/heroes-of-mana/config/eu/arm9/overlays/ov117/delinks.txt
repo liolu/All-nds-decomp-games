@@ -647,3 +647,11 @@ src/auto/func_ov117_020e1b48.c:
 src/auto/func_ov117_020e6590.c:
     complete
     .text       start:0x020e6590 end:0x020e66bc
+
+src/auto/func_ov117_020e2784.c:
+    complete
+    .text       start:0x020e2784 end:0x020e2970
+
+src/auto/func_ov117_020ec600.c:
+    complete
+    .text       start:0x020ec600 end:0x020ec938

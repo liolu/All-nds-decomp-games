@@ -4971,3 +4971,7 @@ src/donor/__sformatter.c:
 src/donor/__ieee754_pow.c:
     complete
     .text       start:0x02028cf8 end:0x02029e80
+
+src/auto/func_02007ef8.c:
+    complete
+    .text       start:0x02007ef8 end:0x02008080

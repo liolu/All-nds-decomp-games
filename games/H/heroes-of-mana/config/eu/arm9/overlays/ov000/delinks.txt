@@ -255,9 +255,6 @@ src/data/ov000_profrec_02050544.c:
 
 
 
-src/data/ov000_profrec_02050704.c:
-    complete
-    .data       start:0x02050704 end:0x02050718
 
 
 
@@ -356,13 +353,7 @@ src/data/ov000_profrec_020512f0.c:
 
 
 
-src/data/ov000_profrec_0205134c.c:
-    complete
-    .data       start:0x0205134c end:0x0205135c
 
-src/data/ov000_profrec_02051370.c:
-    complete
-    .data       start:0x02051370 end:0x02051388
 
 src/data/ov000_profrec_02051388.c:
     complete
@@ -986,3 +977,30 @@ src/data/ov000_profpad_020513e6.c:
 src/data/ov000_profpad_02051406.c:
     complete
     .data       start:0x02051406 end:0x02051408
+
+src/auto/PlayMovieRoutine.c:
+    complete
+    .text       start:0x02045c28 end:0x02045dbc
+    .data       start:0x02050704 end:0x02050715
+
+src/auto/deleteUseStringStOne.c:
+    complete
+    .text       start:0x0204d2b8 end:0x0204d458
+    .data       start:0x02051370 end:0x02051385
+
+src/auto/setStringToObj.c:
+    complete
+    .text       start:0x0204cf10 end:0x0204d270
+    .data       start:0x0205134c end:0x0205135b
+
+src/data/ov000_profpad_02050715.c:
+    complete
+    .data       start:0x02050715 end:0x02050718
+
+src/data/ov000_profpad_02051385.c:
+    complete
+    .data       start:0x02051385 end:0x02051388
+
+src/data/ov000_profpad_0205135b.c:
+    complete
+    .data       start:0x0205135b end:0x0205135c

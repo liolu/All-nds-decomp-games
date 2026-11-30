@@ -154,3 +154,11 @@ src/auto/func_ov118_020e1978.c:
 src/auto/func_ov118_020e210c.c:
     complete
     .text       start:0x020e210c end:0x020e2428
+
+src/auto/func_ov118_020e24a8.c:
+    complete
+    .text       start:0x020e24a8 end:0x020e2594
+
+src/auto/func_ov118_020e2594.c:
+    complete
+    .text       start:0x020e2594 end:0x020e28cc
