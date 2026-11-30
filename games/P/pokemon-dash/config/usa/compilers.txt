@@ -1744,3 +1744,7 @@ src/auto/func_02024290.c 1.2/b56
 src/auto/func_02048f04.c 1.2/sp2p3
 src/auto/func_0200db38.c 1.2/b56
 src/auto/func_02089668.c 1.2/b56
+src/auto/func_0204b8fc.c 1.2/sp2p3
+src/auto/func_0205ffac.c 1.2/sp2p3 -O4,s
+src/auto/func_0208c2cc.c 1.2/b56
+src/auto/func_020ae19c.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
