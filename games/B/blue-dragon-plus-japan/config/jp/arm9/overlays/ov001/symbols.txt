@@ -1,0 +1,16 @@
+func_ov001_021620c0 kind:function(thumb,size=0x2c) addr:0x021620c0
+func_ov001_021620ec kind:function(thumb,size=0xc) addr:0x021620ec
+func_ov001_021620f8 kind:function(thumb,size=0x28) addr:0x021620f8
+func_ov001_02162120 kind:function(thumb,size=0x24) addr:0x02162120
+func_ov001_02162144 kind:function(thumb,size=0xc) addr:0x02162144
+func_ov001_02162150 kind:function(thumb,size=0x12) addr:0x02162150
+func_ov001_02162164 kind:function(thumb,size=0x100) addr:0x02162164
+func_ov001_02162264 kind:function(thumb,size=0xc0) addr:0x02162264
+func_ov001_02162324 kind:function(thumb,size=0xe8) addr:0x02162324
+func_ov001_0216240c kind:function(thumb,size=0x68) addr:0x0216240c
+func_ov001_02162474 kind:function(thumb,size=0x2e) addr:0x02162474
+func_ov001_021624a4 kind:function(thumb,size=0x68) addr:0x021624a4
+func_ov001_0216250c kind:function(thumb,size=0x2e) addr:0x0216250c
+func_ov001_0216253c kind:function(thumb,size=0x2a) addr:0x0216253c
+data_ov001_02162588 kind:data(any) addr:0x02162588
+data_ov001_021625c0 kind:bss addr:0x021625c0

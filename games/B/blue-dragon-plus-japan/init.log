@@ -1,0 +1,48 @@
+[INFO ] Loading ROM from extract/jp/config.yaml
+[INFO ] Function at 0x0203ced4 was adjusted to include pre-code constant pool at 0x0203cec0
+[WARN ] Local function call from 0x020041c8 in ARM9 main to 0x02041f8c goes to middle of function 'func_02041f7c' at 0x02041f7c, adding an external label symbol
+[WARN ] Local function call from 0x02031538 in ARM9 main to 0x02041f8c goes to middle of function 'func_02041f7c' at 0x02041f7c, adding an external label symbol
+[WARN ] Local function call from 0x0204216c in ARM9 main to 0x020423e8 goes to middle of function 'func_020423e0' at 0x020423e0, adding an external label symbol
+[INFO ] Function at 0x02166214 was adjusted to include pre-code constant pool at 0x02166204
+[INFO ] Function at 0x02166214 was adjusted to include pre-code constant pool at 0x02166204
+[WARN ] Local function call from 0x0216d616 in overlay 9 to 0x0216e170 goes to middle of function 'func_ov009_0216d608' at 0x0216d608, adding an external label symbol
+[WARN ] Local function call from 0x0216d6ba in overlay 9 to 0x0216e170 goes to middle of function 'func_ov009_0216d608' at 0x0216d608, adding an external label symbol
+[WARN ] Local function call from 0x0216d6ee in overlay 9 to 0x0216e170 goes to middle of function 'func_ov009_0216d608' at 0x0216d608, adding an external label symbol
+[WARN ] Local function call from 0x0216d722 in overlay 9 to 0x0216e170 goes to middle of function 'func_ov009_0216d608' at 0x0216d608, adding an external label symbol
+[WARN ] Local function call from 0x0216d732 in overlay 9 to 0x0216e170 goes to middle of function 'func_ov009_0216d608' at 0x0216d608, adding an external label symbol
+[WARN ] Local function call from 0x0216d75a in overlay 9 to 0x0216e170 goes to middle of function 'func_ov009_0216d608' at 0x0216d608, adding an external label symbol
+[WARN ] Local function call from 0x0216d78e in overlay 9 to 0x0216e170 goes to middle of function 'func_ov009_0216d608' at 0x0216d608, adding an external label symbol
+[WARN ] Local function call from 0x0216d7be in overlay 9 to 0x0216e170 goes to middle of function 'func_ov009_0216d608' at 0x0216d608, adding an external label symbol
+[WARN ] Local function call from 0x0216d80e in overlay 9 to 0x0216e170 goes to middle of function 'func_ov009_0216d608' at 0x0216d608, adding an external label symbol
+[WARN ] Local function call from 0x0216d858 in overlay 9 to 0x0216e170 goes to middle of function 'func_ov009_0216d608' at 0x0216d608, adding an external label symbol
+[WARN ] Local function call from 0x0216d868 in overlay 9 to 0x0216e170 goes to middle of function 'func_ov009_0216d608' at 0x0216d608, adding an external label symbol
+[WARN ] Local function call from 0x0216d8b0 in overlay 9 to 0x0216e170 goes to middle of function 'func_ov009_0216d608' at 0x0216d608, adding an external label symbol
+[WARN ] Local function call from 0x0216d8da in overlay 9 to 0x0216e170 goes to middle of function 'func_ov009_0216d608' at 0x0216d608, adding an external label symbol
+[WARN ] Local function call from 0x0216d8f2 in overlay 9 to 0x0216e170 goes to middle of function 'func_ov009_0216d608' at 0x0216d608, adding an external label symbol
+[WARN ] Local function call from 0x0216d906 in overlay 9 to 0x0216e170 goes to middle of function 'func_ov009_0216d608' at 0x0216d608, adding an external label symbol
+[WARN ] Local function call from 0x0216d91a in overlay 9 to 0x0216e170 goes to middle of function 'func_ov009_0216d608' at 0x0216d608, adding an external label symbol
+[WARN ] Local function call from 0x0216c740 in overlay 10 to 0x0216d074 goes to middle of function 'func_ov010_0216c734' at 0x0216c734, adding an external label symbol
+[WARN ] Local function call from 0x0216c7de in overlay 10 to 0x0216d074 goes to middle of function 'func_ov010_0216c734' at 0x0216c734, adding an external label symbol
+[WARN ] Local function call from 0x0216c806 in overlay 10 to 0x0216d074 goes to middle of function 'func_ov010_0216c734' at 0x0216c734, adding an external label symbol
+[WARN ] Local function call from 0x021687ea in overlay 12 to 0x02169406 goes to middle of function 'func_ov012_0216879c' at 0x0216879c, adding an external label symbol
+[WARN ] Local function call from 0x02168a30 in overlay 12 to 0x02169406 goes to middle of function 'func_ov012_0216879c' at 0x0216879c, adding an external label symbol
+[WARN ] Local function call from 0x0216bfca in overlay 12 to 0x0216c854 goes to middle of function 'func_ov012_0216bfa8' at 0x0216bfa8, adding an external label symbol
+[WARN ] Local function call from 0x021675c4 in overlay 14 to 0x02167e46 goes to middle of function 'func_ov014_02167544' at 0x02167544, adding an external label symbol
+[WARN ] Local function call from 0x02179ba6 in overlay 15 to 0x0217a424 goes to middle of function 'func_ov015_02179b54' at 0x02179b54, adding an external label symbol
+[WARN ] Local function call from 0x021d19b4 in overlay 18 to 0x02190fec leads to no function, inserting an unknown function symbol
+[WARN ] Local function call from 0x021d1b80 in overlay 18 to 0x021953b4 leads to no function, inserting an unknown function symbol
+[WARN ] Local function call from 0x021d21f4 in overlay 18 to 0x02198120 leads to no function, inserting an unknown function symbol
+[WARN ] Local function call from 0x021d23a4 in overlay 18 to 0x0219b0c8 leads to no function, inserting an unknown function symbol
+[WARN ] Local function call from 0x021d3c04 in overlay 18 to 0x021b62cc leads to no function, inserting an unknown function symbol
+[WARN ] Local function call from 0x021d4a9c in overlay 18 to 0x021b8d30 leads to no function, inserting an unknown function symbol
+[WARN ] Local function call from 0x021d55b8 in overlay 18 to 0x021bbfd4 leads to no function, inserting an unknown function symbol
+[WARN ] Local function call from 0x0216ffce in overlay 18 to 0x021708d0 goes to middle of function 'func_ov018_0216ff80' at 0x0216ff80, adding an external label symbol
+[WARN ] Local function call from 0x02170042 in overlay 18 to 0x021708d0 goes to middle of function 'func_ov018_0216ff80' at 0x0216ff80, adding an external label symbol
+[WARN ] Local function call from 0x02170050 in overlay 18 to 0x021708d0 goes to middle of function 'func_ov018_0216ff80' at 0x0216ff80, adding an external label symbol
+[WARN ] Local function call from 0x0218fac8 in overlay 18 to 0x0218fb20 leads to no function, inserting an unknown function symbol
+[WARN ] Local function call from 0x021ef4dc in overlay 99 to 0x021f0120 goes to middle of function 'func_ov099_021ef340' at 0x021ef340, adding an external label symbol
+[WARN ] Local function call from 0x021ef4f0 in overlay 99 to 0x021f0120 goes to middle of function 'func_ov099_021ef340' at 0x021ef340, adding an external label symbol
+[WARN ] No functions from 0x0201a7d0 in ARM9 main to 0x02190be4:
+[WARN ] No functions from 0x021626ac in overlay 4 to 0x02042148:
+[WARN ] No functions from 0x02163c32 in overlay 8 to 0x02042148:
+[WARN ] No functions from 0x02163c4e in overlay 8 to 0x02042148:
