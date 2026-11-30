@@ -1,0 +1,139 @@
+rom_config: ../../../extract/fra/config.yaml
+build_path: ../../../build/fra
+delinks_path: ../../../build/fra/delinks
+enable_dsprot: true
+main_module:
+  name: main
+  object: ../../../build/fra/build/arm9.bin
+  hash: 28cc3d0d39cca95b
+  delinks: delinks.txt
+  symbols: symbols.txt
+  relocations: relocs.txt
+autoloads:
+  - kind: Itcm
+    name: itcm
+    object: ../../../build/fra/build/itcm.bin
+    hash: ae72ba75358900f8
+    delinks: itcm/delinks.txt
+    symbols: itcm/symbols.txt
+    relocations: itcm/relocs.txt
+  - kind: Dtcm
+    name: dtcm
+    object: ../../../build/fra/build/dtcm.bin
+    hash: aa665500d3e60261
+    delinks: dtcm/delinks.txt
+    symbols: dtcm/symbols.txt
+    relocations: dtcm/relocs.txt
+overlays:
+  - id: 0
+    name: ov000
+    object: ../../../build/fra/build/arm9_ov000.bin
+    hash: 7a2e8b93f8dd6e7e
+    delinks: overlays/ov000/delinks.txt
+    symbols: overlays/ov000/symbols.txt
+    relocations: overlays/ov000/relocs.txt
+  - id: 1
+    name: ov001
+    object: ../../../build/fra/build/arm9_ov001.bin
+    hash: 2ad27a7e8be89562
+    delinks: overlays/ov001/delinks.txt
+    symbols: overlays/ov001/symbols.txt
+    relocations: overlays/ov001/relocs.txt
+  - id: 2
+    name: ov002
+    object: ../../../build/fra/build/arm9_ov002.bin
+    hash: cc16713c162020da
+    delinks: overlays/ov002/delinks.txt
+    symbols: overlays/ov002/symbols.txt
+    relocations: overlays/ov002/relocs.txt
+  - id: 3
+    name: ov003
+    object: ../../../build/fra/build/arm9_ov003.bin
+    hash: ea2739b9d765d8d7
+    delinks: overlays/ov003/delinks.txt
+    symbols: overlays/ov003/symbols.txt
+    relocations: overlays/ov003/relocs.txt
+  - id: 4
+    name: ov004
+    object: ../../../build/fra/build/arm9_ov004.bin
+    hash: 5447c66f24762e83
+    delinks: overlays/ov004/delinks.txt
+    symbols: overlays/ov004/symbols.txt
+    relocations: overlays/ov004/relocs.txt
+  - id: 5
+    name: ov005
+    object: ../../../build/fra/build/arm9_ov005.bin
+    hash: 3be54e8e3cdc3f5e
+    delinks: overlays/ov005/delinks.txt
+    symbols: overlays/ov005/symbols.txt
+    relocations: overlays/ov005/relocs.txt
+  - id: 6
+    name: ov006
+    object: ../../../build/fra/build/arm9_ov006.bin
+    hash: 09c10c07d6eab0c3
+    delinks: overlays/ov006/delinks.txt
+    symbols: overlays/ov006/symbols.txt
+    relocations: overlays/ov006/relocs.txt
+  - id: 7
+    name: ov007
+    object: ../../../build/fra/build/arm9_ov007.bin
+    hash: f1030332374c70a8
+    delinks: overlays/ov007/delinks.txt
+    symbols: overlays/ov007/symbols.txt
+    relocations: overlays/ov007/relocs.txt
+  - id: 8
+    name: ov008
+    object: ../../../build/fra/build/arm9_ov008.bin
+    hash: da1d4e6e027acf3e
+    delinks: overlays/ov008/delinks.txt
+    symbols: overlays/ov008/symbols.txt
+    relocations: overlays/ov008/relocs.txt
+  - id: 9
+    name: ov009
+    object: ../../../build/fra/build/arm9_ov009.bin
+    hash: a3516d5b57d9838b
+    delinks: overlays/ov009/delinks.txt
+    symbols: overlays/ov009/symbols.txt
+    relocations: overlays/ov009/relocs.txt
+  - id: 10
+    name: ov010
+    object: ../../../build/fra/build/arm9_ov010.bin
+    hash: 99a1622e5bb5f5c9
+    delinks: overlays/ov010/delinks.txt
+    symbols: overlays/ov010/symbols.txt
+    relocations: overlays/ov010/relocs.txt
+  - id: 11
+    name: ov011
+    object: ../../../build/fra/build/arm9_ov011.bin
+    hash: 59e235351dcf3842
+    delinks: overlays/ov011/delinks.txt
+    symbols: overlays/ov011/symbols.txt
+    relocations: overlays/ov011/relocs.txt
+  - id: 12
+    name: ov012
+    object: ../../../build/fra/build/arm9_ov012.bin
+    hash: 6e7ebe062925808b
+    delinks: overlays/ov012/delinks.txt
+    symbols: overlays/ov012/symbols.txt
+    relocations: overlays/ov012/relocs.txt
+  - id: 13
+    name: ov013
+    object: ../../../build/fra/build/arm9_ov013.bin
+    hash: 0d8e14a59a2f6bbc
+    delinks: overlays/ov013/delinks.txt
+    symbols: overlays/ov013/symbols.txt
+    relocations: overlays/ov013/relocs.txt
+  - id: 14
+    name: ov014
+    object: ../../../build/fra/build/arm9_ov014.bin
+    hash: 3fae74c9aaa16619
+    delinks: overlays/ov014/delinks.txt
+    symbols: overlays/ov014/symbols.txt
+    relocations: overlays/ov014/relocs.txt
+  - id: 15
+    name: ov015
+    object: ../../../build/fra/build/arm9_ov015.bin
+    hash: 92f97cd92da67213
+    delinks: overlays/ov015/delinks.txt
+    symbols: overlays/ov015/symbols.txt
+    relocations: overlays/ov015/relocs.txt
