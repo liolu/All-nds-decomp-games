@@ -15483,3 +15483,11 @@ src/auto/func_02071624.c:
 src/auto/func_02071788.c:
     complete
     .text       start:0x02071788 end:0x02071818
+
+src/auto/G3i_OrthoW_.c:
+    complete
+    .text       start:0x02016ab8 end:0x02016db4
+
+src/auto/func_020b2bd4.c:
+    complete
+    .text       start:0x020b2bd4 end:0x020b2c8c
