@@ -4955,3 +4955,19 @@ src/auto/func_02007d7c.c:
 src/auto/OS_SetIrqStackChecker.c:
     complete
     .text       start:0x0200c8e0 end:0x0200c914
+
+src/donor/FSi_GetPathCommand.c:
+    complete
+    .text       start:0x0201219c end:0x02012548
+
+src/donor/__pformatter.c:
+    complete
+    .text       start:0x02022d00 end:0x02023524
+
+src/donor/__sformatter.c:
+    complete
+    .text       start:0x02023ca4 end:0x020249f8
+
+src/donor/__ieee754_pow.c:
+    complete
+    .text       start:0x02028cf8 end:0x02029e80
