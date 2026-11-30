@@ -1,0 +1,16 @@
+/* compiler: 2.0/sp1p5 -profile */
+#include "m2c.h"
+
+M2C_UNK func_0200e138(M2C_UNK);                    /* extern */
+extern void *data_ov000_0204d468;
+extern M2C_UNK data_ov003_020a83e4;
+
+void Routine_SaveGo(void) {
+    M2C_FIELD(data_ov000_0204d468, s32 *, 0xD0)  = (s32) ((M2C_FIELD(data_ov000_0204d468, s32 *, 0xD0) & ~0x1F) | 2);
+    M2C_FIELD(data_ov000_0204d468, s32 *, 0x760) = (s32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0x760) & ~1);
+    func_0200e138(0);
+    M2C_FIELD(data_ov000_0204d468, s32 *, 0x760) = (s32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0x760) & ~1);
+    func_0200e138(0);
+    M2C_FIELD(data_ov000_0204d468, s32 *, 0x760) = (s32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0x760) & ~1);
+    func_0200e138(0);
+}

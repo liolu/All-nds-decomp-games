@@ -1407,25 +1407,10 @@ src/data/ov003_profrec_020a21b0.c:
 
 
 
-src/data/ov003_profrec_020a2208.c:
-    complete
-    .data       start:0x020a2208 end:0x020a2218
 
-src/data/ov003_profrec_020a2218.c:
-    complete
-    .data       start:0x020a2218 end:0x020a2228
 
-src/data/ov003_profrec_020a2228.c:
-    complete
-    .data       start:0x020a2228 end:0x020a223c
 
-src/data/ov003_profrec_020a223c.c:
-    complete
-    .data       start:0x020a223c end:0x020a224c
 
-src/data/ov003_profrec_020a224c.c:
-    complete
-    .data       start:0x020a224c end:0x020a225c
 
 
 
@@ -1470,9 +1455,6 @@ src/data/ov003_profrec_020a3860.c:
 
 
 
-src/data/ov003_profrec_020a3900.c:
-    complete
-    .data       start:0x020a3900 end:0x020a3914
 
 
 
@@ -1527,9 +1509,6 @@ src/data/ov003_profrec_020a3da0.c:
     complete
     .data       start:0x020a3da0 end:0x020a3dbc
 
-src/data/ov003_profrec_020a3dbc.c:
-    complete
-    .data       start:0x020a3dbc end:0x020a3dd0
 
 
 
@@ -1543,9 +1522,6 @@ src/data/ov003_profrec_020a3e38.c:
 
 
 
-src/data/ov003_profrec_020a3e84.c:
-    complete
-    .data       start:0x020a3e84 end:0x020a3e94
 
 src/data/ov003_profrec_020a3e94.c:
     complete
@@ -1556,18 +1532,12 @@ src/data/ov003_profrec_020a3ea4.c:
     .data       start:0x020a3ea4 end:0x020a3eb8
 
 
-src/data/ov003_profrec_020a3ecc.c:
-    complete
-    .data       start:0x020a3ecc end:0x020a3eec
 
 src/data/ov003_profrec_020a3eec.c:
     complete
     .data       start:0x020a3eec end:0x020a3ef8
 
 
-src/data/ov003_profrec_020a3f14.c:
-    complete
-    .data       start:0x020a3f14 end:0x020a3f28
 
 src/data/ov003_profrec_020a3f28.c:
     complete
@@ -1583,9 +1553,6 @@ src/data/ov003_profrec_020a3f50.c:
     .data       start:0x020a3f50 end:0x020a3f60
 
 
-src/data/ov003_profrec_020a3f74.c:
-    complete
-    .data       start:0x020a3f74 end:0x020a3f88
 
 src/data/ov003_profrec_020a3f88.c:
     complete
@@ -1597,14 +1564,8 @@ src/data/ov003_profrec_020a3f98.c:
 
 
 
-src/data/ov003_profrec_020a3fc8.c:
-    complete
-    .data       start:0x020a3fc8 end:0x020a3fdc
 
 
-src/data/ov003_profrec_020a3ff0.c:
-    complete
-    .data       start:0x020a3ff0 end:0x020a4000
 
 
 src/data/ov003_profrec_020a4010.c:
@@ -1636,9 +1597,6 @@ src/data/ov003_profrec_020a40d0.c:
 
 
 
-src/data/ov003_profrec_020a4104.c:
-    complete
-    .data       start:0x020a4104 end:0x020a4110
 
 
 
@@ -1696,13 +1654,7 @@ src/data/ov003_profrec_020a4318.c:
     .data       start:0x020a4318 end:0x020a4330
 
 
-src/data/ov003_profrec_020a4338.c:
-    complete
-    .data       start:0x020a4338 end:0x020a4348
 
-src/data/ov003_profrec_020a4348.c:
-    complete
-    .data       start:0x020a4348 end:0x020a435c
 
 
 src/data/ov003_profrec_020a4370.c:
@@ -1727,14 +1679,8 @@ src/data/ov003_profrec_020a4404.c:
 
 
 
-src/data/ov003_profrec_020a445c.c:
-    complete
-    .data       start:0x020a445c end:0x020a446c
 
 
-src/data/ov003_profrec_020a4484.c:
-    complete
-    .data       start:0x020a4484 end:0x020a4494
 
 
 
@@ -1785,9 +1731,6 @@ src/data/ov003_profrec_020a4684.c:
     .data       start:0x020a4684 end:0x020a4694
 
 
-src/data/ov003_profrec_020a46a8.c:
-    complete
-    .data       start:0x020a46a8 end:0x020a46b8
 
 
 src/data/ov003_profrec_020a46cc.c:
@@ -1796,18 +1739,9 @@ src/data/ov003_profrec_020a46cc.c:
 
 
 
-src/data/ov003_profrec_020a4718.c:
-    complete
-    .data       start:0x020a4718 end:0x020a4730
-
-src/data/ov003_profrec_020a4730.c:
-    complete
-    .data       start:0x020a4730 end:0x020a4740
 
 
-src/data/ov003_profrec_020a4754.c:
-    complete
-    .data       start:0x020a4754 end:0x020a4764
+
 
 src/data/ov003_profrec_020a4764.c:
     complete
@@ -1983,23 +1917,14 @@ src/data/ov003_profrec_020a4f78.c:
     complete
     .data       start:0x020a4f78 end:0x020a4f8c
 
-src/data/ov003_profrec_020a4f8c.c:
-    complete
-    .data       start:0x020a4f8c end:0x020a4fa4
 
 src/data/ov003_profrec_020a4fa4.c:
     complete
     .data       start:0x020a4fa4 end:0x020a4fbc
 
 
-src/data/ov003_profrec_020a4fcc.c:
-    complete
-    .data       start:0x020a4fcc end:0x020a4fe0
 
 
-src/data/ov003_profrec_020a4ff4.c:
-    complete
-    .data       start:0x020a4ff4 end:0x020a500c
 
 src/data/ov003_profrec_020a500c.c:
     complete
@@ -2048,9 +1973,6 @@ src/data/ov003_profrec_020a5178.c:
     .data       start:0x020a5178 end:0x020a518c
 
 
-src/data/ov003_profrec_020a51a4.c:
-    complete
-    .data       start:0x020a51a4 end:0x020a51bc
 
 
 
@@ -2097,9 +2019,6 @@ src/data/ov003_profrec_020a5398.c:
     complete
     .data       start:0x020a5398 end:0x020a53c0
 
-src/data/ov003_profrec_020a53c0.c:
-    complete
-    .data       start:0x020a53c0 end:0x020a53d4
 
 
 
@@ -2108,9 +2027,6 @@ src/data/ov003_profrec_020a53c0.c:
 
 
 
-src/data/ov003_profrec_020a5460.c:
-    complete
-    .data       start:0x020a5460 end:0x020a547c
 
 
 src/data/ov003_profrec_020a5494.c:
@@ -2126,9 +2042,6 @@ src/data/ov003_profrec_020a54c4.c:
 
 
 
-src/data/ov003_profrec_020a5524.c:
-    complete
-    .data       start:0x020a5524 end:0x020a553c
 
 
 
@@ -2154,9 +2067,6 @@ src/data/ov003_profrec_020a562c.c:
 
 
 
-src/data/ov003_profrec_020a5688.c:
-    complete
-    .data       start:0x020a5688 end:0x020a56a0
 
 
 src/data/ov003_profrec_020a56b0.c:
@@ -2193,9 +2103,6 @@ src/data/ov003_profrec_020a581c.c:
     .data       start:0x020a581c end:0x020a582c
 
 
-src/data/ov003_profrec_020a583c.c:
-    complete
-    .data       start:0x020a583c end:0x020a5850
 
 
 src/data/ov003_profrec_020a5864.c:
@@ -2372,9 +2279,6 @@ src/data/ov003_profrec_020a5ec0.c:
     .data       start:0x020a5ec0 end:0x020a5ed0
 
 
-src/data/ov003_profrec_020a5ee0.c:
-    complete
-    .data       start:0x020a5ee0 end:0x020a5ef0
 
 
 
@@ -2401,9 +2305,6 @@ src/data/ov003_profrec_020a5f9c.c:
 
 
 
-src/data/ov003_profrec_020a601c.c:
-    complete
-    .data       start:0x020a601c end:0x020a602c
 
 
 
@@ -2461,9 +2362,6 @@ src/data/ov003_profrec_020a628c.c:
 
 
 
-src/data/ov003_profrec_020a62dc.c:
-    complete
-    .data       start:0x020a62dc end:0x020a62f0
 
 
 
@@ -2518,13 +2416,7 @@ src/data/ov003_profrec_020a6578.c:
 
 
 
-src/data/ov003_profrec_020a65dc.c:
-    complete
-    .data       start:0x020a65dc end:0x020a65ec
 
-src/data/ov003_profrec_020a65ec.c:
-    complete
-    .data       start:0x020a65ec end:0x020a6600
 
 
 
@@ -2556,17 +2448,11 @@ src/data/ov003_profrec_020a6754.c:
 
 
 
-src/data/ov003_profrec_020a6788.c:
-    complete
-    .data       start:0x020a6788 end:0x020a6798
 
 
 
 
 
-src/data/ov003_profrec_020a67e4.c:
-    complete
-    .data       start:0x020a67e4 end:0x020a67f4
 
 
 
@@ -2579,16 +2465,10 @@ src/data/ov003_profrec_020a6874.c:
     complete
     .data       start:0x020a6874 end:0x020a6890
 
-src/data/ov003_profrec_020a6890.c:
-    complete
-    .data       start:0x020a6890 end:0x020a68a4
 
 
 
 
-src/data/ov003_profrec_020a68c4.c:
-    complete
-    .data       start:0x020a68c4 end:0x020a68d8
 
 
 
@@ -2619,19 +2499,10 @@ src/data/ov003_profrec_020a6a1c.c:
 
 
 
-src/data/ov003_profrec_020a6a48.c:
-    complete
-    .data       start:0x020a6a48 end:0x020a6a5c
 
 
 
-src/data/ov003_profrec_020a6a78.c:
-    complete
-    .data       start:0x020a6a78 end:0x020a6a88
 
-src/data/ov003_profrec_020a6a88.c:
-    complete
-    .data       start:0x020a6a88 end:0x020a6a98
 
 
 
@@ -2645,29 +2516,6 @@ src/data/ov003_profrec_020a6ae8.c:
     .data       start:0x020a6ae8 end:0x020a6af4
 
 
-src/data/ov003_profrec_020a6b08.c:
-    complete
-    .data       start:0x020a6b08 end:0x020a6b24
-
-src/data/ov003_profrec_020a6b24.c:
-    complete
-    .data       start:0x020a6b24 end:0x020a6b40
-
-src/data/ov003_profrec_020a6b40.c:
-    complete
-    .data       start:0x020a6b40 end:0x020a6b54
-
-src/data/ov003_profrec_020a6b54.c:
-    complete
-    .data       start:0x020a6b54 end:0x020a6b6c
-
-src/data/ov003_profrec_020a6b6c.c:
-    complete
-    .data       start:0x020a6b6c end:0x020a6b84
-
-src/data/ov003_profrec_020a6b84.c:
-    complete
-    .data       start:0x020a6b84 end:0x020a6ba0
 
 
 
@@ -2676,14 +2524,13 @@ src/data/ov003_profrec_020a6b84.c:
 
 
 
-src/data/ov003_profrec_020a6c3c.c:
-    complete
-    .data       start:0x020a6c3c end:0x020a6c54
 
 
-src/data/ov003_profrec_020a6c70.c:
-    complete
-    .data       start:0x020a6c70 end:0x020a6c84
+
+
+
+
+
 
 
 
@@ -2693,9 +2540,6 @@ src/data/ov003_profrec_020a6cc8.c:
     complete
     .data       start:0x020a6cc8 end:0x020a6cd4
 
-src/data/ov003_profrec_020a6cd4.c:
-    complete
-    .data       start:0x020a6cd4 end:0x020a6ce0
 
 src/data/ov003_profrec_020a6ce0.c:
     complete
@@ -2720,9 +2564,6 @@ src/data/ov003_profrec_020a6d8c.c:
     complete
     .data       start:0x020a6d8c end:0x020a6da4
 
-src/data/ov003_profrec_020a6da4.c:
-    complete
-    .data       start:0x020a6da4 end:0x020a6db8
 
 src/data/ov003_profrec_020a6db8.c:
     complete
@@ -2776,9 +2617,6 @@ src/data/ov003_profrec_020a7024.c:
 
 
 
-src/data/ov003_profrec_020a7064.c:
-    complete
-    .data       start:0x020a7064 end:0x020a7074
 
 src/data/ov003_profrec_020a7074.c:
     complete
@@ -2991,13 +2829,7 @@ src/data/ov003_profrec_020a78e0.c:
     .data       start:0x020a78e0 end:0x020a78f0
 
 
-src/data/ov003_profrec_020a7904.c:
-    complete
-    .data       start:0x020a7904 end:0x020a7910
 
-src/data/ov003_profrec_020a7910.c:
-    complete
-    .data       start:0x020a7910 end:0x020a7924
 
 src/data/ov003_profrec_020a7924.c:
     complete
@@ -3054,9 +2886,6 @@ src/data/ov003_profrec_020a7a5c.c:
 
 
 
-src/data/ov003_profrec_020a7b84.c:
-    complete
-    .data       start:0x020a7b84 end:0x020a7b98
 
 
 
@@ -3068,14 +2897,8 @@ src/data/ov003_profrec_020a7be8.c:
 
 
 
-src/data/ov003_profrec_020a7c18.c:
-    complete
-    .data       start:0x020a7c18 end:0x020a7c2c
 
 
-src/data/ov003_profrec_020a7c44.c:
-    complete
-    .data       start:0x020a7c44 end:0x020a7c54
 
 src/data/ov003_profrec_020a7c54.c:
     complete
@@ -3142,17 +2965,11 @@ src/data/ov003_profrec_020a7de8.c:
     complete
     .data       start:0x020a7de8 end:0x020a7e00
 
-src/data/ov003_profrec_020a7e40.c:
-    complete
-    .data       start:0x020a7e40 end:0x020a7e4c
 
 src/data/ov003_profrec_020a7e4c.c:
     complete
     .data       start:0x020a7e4c end:0x020a7e58
 
-src/data/ov003_profrec_020a7e58.c:
-    complete
-    .data       start:0x020a7e58 end:0x020a7e68
 
 
 
@@ -3185,37 +3002,6 @@ src/data/ov003_profrec_020a7f1c.c:
 
 
 
-src/data/ov003_profrec_020a8074.c:
-    complete
-    .data       start:0x020a8074 end:0x020a8084
-
-src/data/ov003_profrec_020a8084.c:
-    complete
-    .data       start:0x020a8084 end:0x020a8098
-
-src/data/ov003_profrec_020a8098.c:
-    complete
-    .data       start:0x020a8098 end:0x020a80a8
-
-src/data/ov003_profrec_020a80a8.c:
-    complete
-    .data       start:0x020a80a8 end:0x020a80b8
-
-src/data/ov003_profrec_020a80b8.c:
-    complete
-    .data       start:0x020a80b8 end:0x020a80d0
-
-src/data/ov003_profrec_020a80d0.c:
-    complete
-    .data       start:0x020a80d0 end:0x020a80e0
-
-src/data/ov003_profrec_020a80e0.c:
-    complete
-    .data       start:0x020a80e0 end:0x020a80f0
-
-src/data/ov003_profrec_020a80f0.c:
-    complete
-    .data       start:0x020a80f0 end:0x020a8108
 
 
 
@@ -3225,18 +3011,16 @@ src/data/ov003_profrec_020a80f0.c:
 
 
 
-src/data/ov003_profrec_020a81b0.c:
-    complete
-    .data       start:0x020a81b0 end:0x020a81c4
 
 
-src/data/ov003_profrec_020a81d8.c:
-    complete
-    .data       start:0x020a81d8 end:0x020a81e8
 
-src/data/ov003_profrec_020a81e8.c:
-    complete
-    .data       start:0x020a81e8 end:0x020a81f8
+
+
+
+
+
+
+
 
 
 
@@ -3263,9 +3047,6 @@ src/data/ov003_profrec_020a82e8.c:
 
 
 
-src/data/ov003_profrec_020a8358.c:
-    complete
-    .data       start:0x020a8358 end:0x020a8368
 
 
 
@@ -3288,24 +3069,12 @@ src/data/ov003_profrec_020a83b4.c:
 
 
 
-src/data/ov003_profrec_020a84d8.c:
-    complete
-    .data       start:0x020a84d8 end:0x020a84ec
 
 
 
 
-src/data/ov003_profrec_020a8528.c:
-    complete
-    .data       start:0x020a8528 end:0x020a8538
 
-src/data/ov003_profrec_020a8538.c:
-    complete
-    .data       start:0x020a8538 end:0x020a854c
 
-src/data/ov003_profrec_020a854c.c:
-    complete
-    .data       start:0x020a854c end:0x020a8560
 
 
 
@@ -3329,9 +3098,6 @@ src/data/ov003_profrec_020a85c4.c:
 
 
 
-src/data/ov003_profrec_020a86a0.c:
-    complete
-    .data       start:0x020a86a0 end:0x020a86b4
 
 
 
@@ -3343,30 +3109,6 @@ src/data/ov003_profrec_020a86f0.c:
 
 
 
-src/data/ov003_profrec_020a8744.c:
-    complete
-    .data       start:0x020a8744 end:0x020a8758
-
-src/data/ov003_profrec_020a8758.c:
-    complete
-    .data       start:0x020a8758 end:0x020a876c
-
-
-src/data/ov003_profrec_020a8780.c:
-    complete
-    .data       start:0x020a8780 end:0x020a8790
-
-
-
-
-
-src/data/ov003_profrec_020a87dc.c:
-    complete
-    .data       start:0x020a87dc end:0x020a87f0
-
-src/data/ov003_profrec_020a87f0.c:
-    complete
-    .data       start:0x020a87f0 end:0x020a8808
 
 
 
@@ -3399,9 +3141,15 @@ src/data/ov003_profrec_020a87f0.c:
 
 
 
-src/data/ov003_profrec_020a8a8c.c:
-    complete
-    .data       start:0x020a8a8c end:0x020a8aa8
+
+
+
+
+
+
+
+
+
 
 
 
@@ -3419,9 +3167,6 @@ src/data/ov003_profrec_020a8b38.c:
 
 
 
-src/data/ov003_profrec_020a8bac.c:
-    complete
-    .data       start:0x020a8bac end:0x020a8bc0
 
 
 src/data/ov003_profrec_020a8bd8.c:
@@ -3441,13 +3186,6 @@ src/data/ov003_profrec_020a8bd8.c:
 
 
 
-src/data/ov003_profrec_020a8ce8.c:
-    complete
-    .data       start:0x020a8ce8 end:0x020a8d08
-
-src/data/ov003_profrec_020a8d08.c:
-    complete
-    .data       start:0x020a8d08 end:0x020a8d1c
 
 
 
@@ -3460,9 +3198,7 @@ src/data/ov003_profrec_020a8d08.c:
 
 
 
-src/data/ov003_profrec_020a8e28.c:
-    complete
-    .data       start:0x020a8e28 end:0x020a8e3c
+
 
 
 
@@ -3496,13 +3232,6 @@ src/data/ov003_profrec_020a9128.c:
 
 
 
-src/data/ov003_profrec_020a916c.c:
-    complete
-    .data       start:0x020a916c end:0x020a9184
-
-src/data/ov003_profrec_020a9184.c:
-    complete
-    .data       start:0x020a9184 end:0x020a91a4
 
 
 
@@ -3524,77 +3253,30 @@ src/data/ov003_profrec_020a9184.c:
 
 
 
-src/data/ov003_profrec_020a9fb0.c:
-    complete
-    .data       start:0x020a9fb0 end:0x020a9fc4
 
-src/data/ov003_profrec_020a9fc4.c:
-    complete
-    .data       start:0x020a9fc4 end:0x020a9fdc
 
-src/data/ov003_profrec_020a9fe8.c:
-    complete
-    .data       start:0x020a9fe8 end:0x020a9ffc
 
-src/data/ov003_profrec_020a9ffc.c:
-    complete
-    .data       start:0x020a9ffc end:0x020aa008
 
-src/data/ov003_profrec_020aa008.c:
-    complete
-    .data       start:0x020aa008 end:0x020aa024
 
-src/data/ov003_profrec_020aa024.c:
-    complete
-    .data       start:0x020aa024 end:0x020aa040
 
-src/data/ov003_profrec_020aa040.c:
-    complete
-    .data       start:0x020aa040 end:0x020aa05c
 
-src/data/ov003_profrec_020aa05c.c:
-    complete
-    .data       start:0x020aa05c end:0x020aa078
 
-src/data/ov003_profrec_020aa078.c:
-    complete
-    .data       start:0x020aa078 end:0x020aa090
+
 
 src/data/ov003_profrec_020aa14c.c:
     complete
     .data       start:0x020aa14c end:0x020aa164
 
-src/data/ov003_profrec_020aa164.c:
-    complete
-    .data       start:0x020aa164 end:0x020aa17c
 
 src/data/ov003_profrec_020aa1a4.c:
     complete
     .data       start:0x020aa1a4 end:0x020aa1c0
 
-src/data/ov003_profrec_020aa1c0.c:
-    complete
-    .data       start:0x020aa1c0 end:0x020aa1e0
 
-src/data/ov003_profrec_020aa200.c:
-    complete
-    .data       start:0x020aa200 end:0x020aa21c
 
-src/data/ov003_profrec_020aa21c.c:
-    complete
-    .data       start:0x020aa21c end:0x020aa234
 
-src/data/ov003_profrec_020aa250.c:
-    complete
-    .data       start:0x020aa250 end:0x020aa268
 
-src/data/ov003_profrec_020aa268.c:
-    complete
-    .data       start:0x020aa268 end:0x020aa27c
 
-src/data/ov003_profrec_020aa27c.c:
-    complete
-    .data       start:0x020aa27c end:0x020aa294
 
 src/data/ov003_profrec_020aa2c4.c:
     complete
@@ -3608,150 +3290,48 @@ src/data/ov003_profrec_020aa374.c:
     complete
     .data       start:0x020aa374 end:0x020aa38c
 
-src/data/ov003_profrec_020aa38c.c:
-    complete
-    .data       start:0x020aa38c end:0x020aa398
 
-src/data/ov003_profrec_020aa398.c:
-    complete
-    .data       start:0x020aa398 end:0x020aa3ac
 
-src/data/ov003_profrec_020aa3d4.c:
-    complete
-    .data       start:0x020aa3d4 end:0x020aa3e8
 
-src/data/ov003_profrec_020aa3e8.c:
-    complete
-    .data       start:0x020aa3e8 end:0x020aa404
 
-src/data/ov003_profrec_020aa434.c:
-    complete
-    .data       start:0x020aa434 end:0x020aa450
 
-src/data/ov003_profrec_020aa47c.c:
-    complete
-    .data       start:0x020aa47c end:0x020aa494
 
-src/data/ov003_profrec_020aa4fc.c:
-    complete
-    .data       start:0x020aa4fc end:0x020aa514
 
-src/data/ov003_profrec_020aa514.c:
-    complete
-    .data       start:0x020aa514 end:0x020aa52c
 
 src/data/ov003_profrec_020aa588.c:
     complete
     .data       start:0x020aa588 end:0x020aa5a0
 
-src/data/ov003_profrec_020aa5a0.c:
-    complete
-    .data       start:0x020aa5a0 end:0x020aa5c0
 
-src/data/ov003_profrec_020aa5c0.c:
-    complete
-    .data       start:0x020aa5c0 end:0x020aa5dc
 
-src/data/ov003_profrec_020aa5dc.c:
-    complete
-    .data       start:0x020aa5dc end:0x020aa5f4
 
-src/data/ov003_profrec_020aa5f4.c:
-    complete
-    .data       start:0x020aa5f4 end:0x020aa60c
 
-src/data/ov003_profrec_020aa60c.c:
-    complete
-    .data       start:0x020aa60c end:0x020aa620
 
-src/data/ov003_profrec_020aa620.c:
-    complete
-    .data       start:0x020aa620 end:0x020aa634
 
-src/data/ov003_profrec_020aa634.c:
-    complete
-    .data       start:0x020aa634 end:0x020aa644
 
-src/data/ov003_profrec_020aa644.c:
-    complete
-    .data       start:0x020aa644 end:0x020aa658
 
-src/data/ov003_profrec_020aa67c.c:
-    complete
-    .data       start:0x020aa67c end:0x020aa690
 
-src/data/ov003_profrec_020aa690.c:
-    complete
-    .data       start:0x020aa690 end:0x020aa6a8
 
-src/data/ov003_profrec_020aa6a8.c:
-    complete
-    .data       start:0x020aa6a8 end:0x020aa6c0
 
-src/data/ov003_profrec_020aa6c0.c:
-    complete
-    .data       start:0x020aa6c0 end:0x020aa6d0
 
-src/data/ov003_profrec_020aa6d0.c:
-    complete
-    .data       start:0x020aa6d0 end:0x020aa6dc
 
-src/data/ov003_profrec_020aa6dc.c:
-    complete
-    .data       start:0x020aa6dc end:0x020aa6f0
 
-src/data/ov003_profrec_020aa6f0.c:
-    complete
-    .data       start:0x020aa6f0 end:0x020aa700
 
-src/data/ov003_profrec_020aa700.c:
-    complete
-    .data       start:0x020aa700 end:0x020aa710
 
-src/data/ov003_profrec_020aa710.c:
-    complete
-    .data       start:0x020aa710 end:0x020aa724
 
-src/data/ov003_profrec_020aa724.c:
-    complete
-    .data       start:0x020aa724 end:0x020aa734
 
-src/data/ov003_profrec_020aa734.c:
-    complete
-    .data       start:0x020aa734 end:0x020aa74c
 
 src/data/ov003_profrec_020aa74c.c:
     complete
     .data       start:0x020aa74c end:0x020aa768
 
-src/data/ov003_profrec_020aa784.c:
-    complete
-    .data       start:0x020aa784 end:0x020aa7a0
-
-src/data/ov003_profrec_020aa7a0.c:
-    complete
-    .data       start:0x020aa7a0 end:0x020aa7b4
-
-src/data/ov003_profrec_020aa7cc.c:
-    complete
-    .data       start:0x020aa7cc end:0x020aa7e4
 
 
-src/data/ov003_profrec_020aa7f4.c:
-    complete
-    .data       start:0x020aa7f4 end:0x020aa804
 
-src/data/ov003_profrec_020aa804.c:
-    complete
-    .data       start:0x020aa804 end:0x020aa818
 
-src/data/ov003_profrec_020aa818.c:
-    complete
-    .data       start:0x020aa818 end:0x020aa830
 
-src/data/ov003_profrec_020aa830.c:
-    complete
-    .data       start:0x020aa830 end:0x020aa848
+
+
 
 src/data/ov003_profrec_020aa864.c:
     complete
@@ -3761,25 +3341,13 @@ src/data/ov003_profrec_020aa878.c:
     complete
     .data       start:0x020aa878 end:0x020aa888
 
-src/data/ov003_profrec_020aa89c.c:
-    complete
-    .data       start:0x020aa89c end:0x020aa8ac
 
-src/data/ov003_profrec_020aa8ac.c:
-    complete
-    .data       start:0x020aa8ac end:0x020aa8b8
 
-src/data/ov003_profrec_020aa8b8.c:
-    complete
-    .data       start:0x020aa8b8 end:0x020aa8c4
 
 src/data/ov003_profrec_020aa8fc.c:
     complete
     .data       start:0x020aa8fc end:0x020aa908
 
-src/data/ov003_profrec_020aa908.c:
-    complete
-    .data       start:0x020aa908 end:0x020aa910
 
 src/data/ov003_data_020a9fac.c:
     complete
@@ -4729,3 +4297,3748 @@ src/auto/setP_ObjTexture.c:
     complete
     .text       start:0x020553a8 end:0x020554a0
     .data       start:0x020a4000 end:0x020a4010
+
+src/auto/ActionWazaByLogic.c:
+    complete
+    .text       start:0x02068300 end:0x0206842c
+    .data       start:0x020a543c end:0x020a5450
+
+src/auto/AddFlyArm.c:
+    complete
+    .text       start:0x02088208 end:0x02088290
+    .data       start:0x020a7674 end:0x020a7680
+
+src/auto/AddIconPutSt.c:
+    complete
+    .text       start:0x0207c1ec end:0x0207c224
+    .data       start:0x020a6aa8 end:0x020a6ab8
+
+src/auto/AddModel.c:
+    complete
+    .text       start:0x0204d878 end:0x0204db20
+    .data       start:0x020a2130 end:0x020a213c
+
+src/auto/AddModelTypeSt.c:
+    complete
+    .text       start:0x0204dbe8 end:0x0204dd24
+    .data       start:0x020a214c end:0x020a215c
+
+src/auto/AddObjForCom.c:
+    complete
+    .text       start:0x0207c224 end:0x0207c2c4
+    .data       start:0x020a6ab8 end:0x020a6ac8
+
+src/auto/AddPutOrderSub.c:
+    complete
+    .text       start:0x02056344 end:0x020563ec
+    .data       start:0x020a409c end:0x020a40ac
+
+src/auto/AengineScreenSetUp.c:
+    complete
+    .text       start:0x0207166c end:0x020717f4
+    .data       start:0x020a5ef0 end:0x020a5f04
+
+src/auto/AllUnitStatusToNormal.c:
+    complete
+    .text       start:0x02059b58 end:0x02059be4
+    .data       start:0x020a4494 end:0x020a44ac
+
+src/auto/Ana_TPRecvCallback.c:
+    complete
+    .text       start:0x020747f4 end:0x020748f0
+    .data       start:0x020a6214 end:0x020a6228
+
+src/auto/AnimationAllMap_Object.c:
+    complete
+    .text       start:0x0206a148 end:0x0206a180
+    .data       start:0x020a5734 end:0x020a574c
+
+src/auto/AnimationAllMap_ObjectSub.c:
+    complete
+    .text       start:0x0206a180 end:0x0206a42c
+    .data       start:0x020a574c end:0x020a5768
+
+src/auto/Animation_FLYARMWORK.c:
+    complete
+    .text       start:0x0208657c end:0x02086728
+    .data       start:0x020a7594 end:0x020a75ac
+
+src/auto/Animation_aONEOBJ.c:
+    complete
+    .text       start:0x02055120 end:0x020552b8
+    .data       start:0x020a3fdc end:0x020a3ff0
+
+src/auto/Aob2DataAnimation.c:
+    complete
+    .text       start:0x0206cb14 end:0x0206cc3c
+    .data       start:0x020a5958 end:0x020a596c
+
+src/auto/AreaAZtoObjAZ.c:
+    complete
+    .text       start:0x020569c0 end:0x02056a0c
+    .data       start:0x020a40f4 end:0x020a4104
+
+src/auto/BengineScreenSetUp.c:
+    complete
+    .text       start:0x02071860 end:0x020719c4
+    .data       start:0x020a5f18 end:0x020a5f2c
+
+src/auto/CalRnd.c:
+    complete
+    .text       start:0x020993ec end:0x02099410
+    .data       start:0x020a85fc end:0x020a8604
+
+src/auto/CallTrsForLoop.c:
+    complete
+    .text       start:0x02079b30 end:0x02079b6c
+    .data       start:0x020a6718 end:0x020a6728
+
+src/auto/CallTrsForLoopVBlank.c:
+    complete
+    .text       start:0x02079b6c end:0x02079d44
+    .data       start:0x020a6728 end:0x020a6740
+
+src/auto/CallTrsForMainLoop.c:
+    complete
+    .text       start:0x02079ad4 end:0x02079b30
+    .data       start:0x020a6704 end:0x020a6718
+
+src/auto/CameraFlowAfterObject.c:
+    complete
+    .text       start:0x02072c34 end:0x02072cd0
+    .data       start:0x020a605c end:0x020a6074
+
+src/auto/CameraMove.c:
+    complete
+    .text       start:0x02095e14 end:0x02096064
+    .data       start:0x020a815c end:0x020a8168
+
+src/auto/CameraMoveAndWait.c:
+    complete
+    .text       start:0x02096064 end:0x020960ac
+    .data       start:0x020a8168 end:0x020a817c
+
+src/auto/CameraPosToObj.c:
+    complete
+    .text       start:0x02072d54 end:0x02072db8
+    .data       start:0x020a6084 end:0x020a6094
+
+src/auto/CanIUseSPwaza.c:
+    complete
+    .text       start:0x02062b80 end:0x02062c40
+    .data       start:0x020a4de8 end:0x020a4df8
+
+src/auto/CanMakeUnitDetail.c:
+    complete
+    .text       start:0x0206743c end:0x02067858
+    .data       start:0x020a51fc end:0x020a5210
+
+src/auto/CancelPutShipInner.c:
+    complete
+    .text       start:0x0209a024 end:0x0209a0cc
+    .data       start:0x020a876c end:0x020a8780
+
+src/auto/CancelTransTex2VramArm.c:
+    complete
+    .text       start:0x02086728 end:0x02086760
+    .data       start:0x020a75ac end:0x020a75c4
+
+src/auto/CancelTransTex2VramForArm.c:
+    complete
+    .text       start:0x02058938 end:0x02058970
+    .data       start:0x020a4388 end:0x020a43a4
+
+src/auto/CancelTransTex2VramSubForArm.c:
+    complete
+    .text       start:0x02058970 end:0x02058a00
+    .data       start:0x020a43a4 end:0x020a43c4
+
+src/auto/CancelUnitSelect.c:
+    complete
+    .text       start:0x0209b534 end:0x0209b558
+    .data       start:0x020a8b98 end:0x020a8bac
+
+src/auto/ChainAndAnchorSetOFF.c:
+    complete
+    .text       start:0x0205e460 end:0x0205e4b8
+    .data       start:0x020a486c end:0x020a4884
+
+src/auto/ChangeCamera2MyKuniLeader.c:
+    complete
+    .text       start:0x0205dae4 end:0x0205db70
+    .data       start:0x020a47ac end:0x020a47c8
+
+src/auto/ChangeComObjByFunc.c:
+    complete
+    .text       start:0x0207c7b4 end:0x0207c7d8
+    .data       start:0x020a6bdc end:0x020a6bf0
+
+src/auto/ChangeComObjOneByFunc.c:
+    complete
+    .text       start:0x0207c7d8 end:0x0207c848
+    .data       start:0x020a6bf0 end:0x020a6c08
+
+src/auto/ChangeComObjOneByFuncAndNo.c:
+    complete
+    .text       start:0x0207c86c end:0x0207c8ec
+    .data       start:0x020a6c20 end:0x020a6c3c
+
+src/auto/ChangeCompasIcon.c:
+    complete
+    .text       start:0x020809b4 end:0x020809e0
+    .data       start:0x020a6e14 end:0x020a6e28
+
+src/auto/ChangeKyotenNo.c:
+    complete
+    .text       start:0x02072b8c end:0x02072c34
+    .data       start:0x020a604c end:0x020a605c
+
+src/auto/ChangeNikoOrRace.c:
+    complete
+    .text       start:0x02084494 end:0x020845a8
+    .data       start:0x020a72b8 end:0x020a72cc
+
+src/auto/ChangeObjPicture.c:
+    complete
+    .text       start:0x0205ed0c end:0x0205eef0
+    .data       start:0x020a4904 end:0x020a4918
+
+src/auto/ChangeScriptAlphaChg.c:
+    complete
+    .text       start:0x02051b64 end:0x02051bbc
+    .data       start:0x020a3de4 end:0x020a3dfc
+
+src/auto/ChangeXYtoAreaMapScreenXY2.c:
+    complete
+    .text       start:0x02060894 end:0x02060908
+    .data       start:0x020a4b20 end:0x020a4b3c
+
+src/auto/CheckAikyoEffect.c:
+    complete
+    .text       start:0x02076f9c end:0x0207703c
+    .data       start:0x020a6538 end:0x020a654c
+
+src/auto/CheckAndSetGoingHook.c:
+    complete
+    .text       start:0x0205e344 end:0x0205e460
+    .data       start:0x020a4854 end:0x020a486c
+
+src/auto/CheckAreaMapMaskForEnemy.c:
+    complete
+    .text       start:0x020755fc end:0x02075668
+    .data       start:0x020a62a0 end:0x020a62bc
+
+src/auto/CheckAttackTarget.c:
+    complete
+    .text       start:0x02069aa0 end:0x02069bb8
+    .data       start:0x020a564c end:0x020a5660
+
+src/auto/CheckBoxAround.c:
+    complete
+    .text       start:0x0208fc60 end:0x0208fdc4
+    .data       start:0x020a7c90 end:0x020a7ca0
+
+src/auto/CheckBoxAround4fly.c:
+    complete
+    .text       start:0x02090e84 end:0x02090fc8
+    .data       start:0x020a7cf4 end:0x020a7d08
+
+src/auto/CheckDownGrid.c:
+    complete
+    .text       start:0x02068b8c end:0x02068bfc
+    .data       start:0x020a5514 end:0x020a5524
+
+src/auto/CheckDropItem.c:
+    complete
+    .text       start:0x020689ac end:0x02068a30
+    .data       start:0x020a54e8 end:0x020a54f8
+
+src/auto/CheckEfTakasa.c:
+    complete
+    .text       start:0x020636b4 end:0x020637fc
+    .data       start:0x020a4e58 end:0x020a4e68
+
+src/auto/CheckHook2Ship.c:
+    complete
+    .text       start:0x0205f998 end:0x0205fa88
+    .data       start:0x020a49e4 end:0x020a49f4
+
+src/auto/CheckHookUnderShip.c:
+    complete
+    .text       start:0x0205fa88 end:0x0205fb78
+    .data       start:0x020a49f4 end:0x020a4a08
+
+src/auto/CheckMoveLookPos.c:
+    complete
+    .text       start:0x02071fac end:0x02072014
+    .data       start:0x020a5f74 end:0x020a5f88
+
+src/auto/CheckObjIsResource.c:
+    complete
+    .text       start:0x020642b8 end:0x02064348
+    .data       start:0x020a4f00 end:0x020a4f14
+
+src/auto/CheckOneLine.c:
+    complete
+    .text       start:0x0208fb18 end:0x0208fc60
+    .data       start:0x020a7c80 end:0x020a7c90
+
+src/auto/CheckOneLine4fly.c:
+    complete
+    .text       start:0x02090d78 end:0x02090e84
+    .data       start:0x020a7ce0 end:0x020a7cf4
+
+src/auto/CheckOneLineNinja.c:
+    complete
+    .text       start:0x02091d50 end:0x02091eb8
+    .data       start:0x020a7d5c end:0x020a7d70
+
+src/auto/CheckOneTATEline.c:
+    complete
+    .text       start:0x0208ffd0 end:0x020901d4
+    .data       start:0x020a7cb4 end:0x020a7cc8
+
+src/auto/CheckSavePossible.c:
+    complete
+    .text       start:0x02076cb0 end:0x02076cfc
+    .data       start:0x020a64f8 end:0x020a650c
+
+src/auto/CheckThereGrid.c:
+    complete
+    .text       start:0x020870d4 end:0x020871ac
+    .data       start:0x020a7628 end:0x020a7638
+
+src/auto/ChgIconButton.c:
+    complete
+    .text       start:0x02084180 end:0x02084204
+    .data       start:0x020a7268 end:0x020a7278
+
+src/auto/ChgIconsAnime_Aengine.c:
+    complete
+    .text       start:0x02080750 end:0x0208079c
+    .data       start:0x020a6dd4 end:0x020a6dec
+
+src/auto/ChgObjAnimeDirect.c:
+    complete
+    .text       start:0x020539fc end:0x02053aa4
+    .data       start:0x020a3eb8 end:0x020a3ecc
+
+src/auto/ChgRaceIconOff.c:
+    complete
+    .text       start:0x020857fc end:0x02085844
+    .data       start:0x020a7468 end:0x020a7478
+
+src/auto/ChgRaceIconOffOne.c:
+    complete
+    .text       start:0x02085844 end:0x02085884
+    .data       start:0x020a7478 end:0x020a748c
+
+src/auto/ChgYesNoButton.c:
+    complete
+    .text       start:0x02084070 end:0x02084180
+    .data       start:0x020a7258 end:0x020a7268
+
+src/auto/ClearAreaMapMaskForEnemy.c:
+    complete
+    .text       start:0x020750ac end:0x020750e8
+    .data       start:0x020a6244 end:0x020a6260
+
+src/auto/ClearCanUseObjPalMap.c:
+    complete
+    .text       start:0x0204fb28 end:0x0204fb74
+    .data       start:0x020a3884 end:0x020a389c
+
+src/auto/ClearCanUseVramMap.c:
+    complete
+    .text       start:0x0204facc end:0x0204fb28
+    .data       start:0x020a3870 end:0x020a3884
+
+src/auto/ClearCarisumaMap.c:
+    complete
+    .text       start:0x02061b3c end:0x02061b90
+    .data       start:0x020a4c50 end:0x020a4c64
+
+src/auto/ClearDropItemExist.c:
+    complete
+    .text       start:0x020955a4 end:0x02095604
+    .data       start:0x020a7f64 end:0x020a7f78
+
+src/auto/ClearPolWork.c:
+    complete
+    .text       start:0x0206d46c end:0x0206d4c4
+    .data       start:0x020a5b38 end:0x020a5b48
+
+src/auto/ClearRecoverHpSw.c:
+    complete
+    .text       start:0x020643a4 end:0x02064400
+    .data       start:0x020a4f28 end:0x020a4f3c
+
+src/auto/ClearTensouOam.c:
+    complete
+    .text       start:0x020504a4 end:0x020504ec
+    .data       start:0x020a39a4 end:0x020a39b4
+
+src/auto/Clear_wmwork.c:
+    complete
+    .text       start:0x0207a494 end:0x0207a4cc
+    .data       start:0x020a67f4 end:0x020a6804
+
+src/auto/ClsTransTex2Vram.c:
+    complete
+    .text       start:0x02058a00 end:0x02058a44
+    .data       start:0x020a43c4 end:0x020a43d8
+
+src/auto/ContinueSameUnitConsider.c:
+    complete
+    .text       start:0x02096d4c end:0x02096ddc
+    .data       start:0x020a8294 end:0x020a82b0
+
+src/auto/CountEnemyUnit.c:
+    complete
+    .text       start:0x020978b8 end:0x0209794c
+    .data       start:0x020a837c end:0x020a838c
+
+src/auto/CountGaiaFind.c:
+    complete
+    .text       start:0x02097790 end:0x020977d0
+    .data       start:0x020a8338 end:0x020a8348
+
+src/auto/CountTrentFind.c:
+    complete
+    .text       start:0x020977d0 end:0x02097810
+    .data       start:0x020a8348 end:0x020a8358
+
+src/auto/CountingMapObj.c:
+    complete
+    .text       start:0x02062a90 end:0x02062b80
+    .data       start:0x020a4dd8 end:0x020a4de8
+
+src/auto/CutAndMakePolygonType.c:
+    complete
+    .text       start:0x0206d74c end:0x0206d930
+    .data       start:0x020a5b78 end:0x020a5b90
+
+src/auto/DecideBuildHouse.c:
+    complete
+    .text       start:0x020656fc end:0x020658dc
+    .data       start:0x020a509c end:0x020a50b0
+
+src/auto/DecideMakeUnitFromType.c:
+    complete
+    .text       start:0x02065f2c end:0x02066150
+    .data       start:0x020a50e4 end:0x020a50fc
+
+src/auto/DeleteAll_SyouriHaibokuJouken.c:
+    complete
+    .text       start:0x02085110 end:0x020851a4
+    .data       start:0x020a73f4 end:0x020a7414
+
+src/auto/DeleteAob2Data.c:
+    complete
+    .text       start:0x0206ca6c end:0x0206cb14
+    .data       start:0x020a5948 end:0x020a5958
+
+src/auto/DeleteEventObjPos.c:
+    complete
+    .text       start:0x0209765c end:0x020976fc
+    .data       start:0x020a830c end:0x020a8320
+
+src/auto/DeleteEventObjPosOne.c:
+    complete
+    .text       start:0x020976fc end:0x02097790
+    .data       start:0x020a8320 end:0x020a8338
+
+src/auto/DeleteInShipIcom.c:
+    complete
+    .text       start:0x02083c6c end:0x02083cac
+    .data       start:0x020a71e8 end:0x020a71fc
+
+src/auto/DeleteItemKuni.c:
+    complete
+    .text       start:0x020995e8 end:0x02099750
+    .data       start:0x020a8660 end:0x020a8670
+
+src/auto/DeleteItemOne.c:
+    complete
+    .text       start:0x020995ac end:0x020995e8
+    .data       start:0x020a8650 end:0x020a8660
+
+src/auto/DeleteMap_ObjectOneByIDandOpt.c:
+    complete
+    .text       start:0x0206a080 end:0x0206a0bc
+    .data       start:0x020a56f0 end:0x020a5710
+
+src/auto/DeleteNoAnimeObj.c:
+    complete
+    .text       start:0x0206b744 end:0x0206b7d0
+    .data       start:0x020a5888 end:0x020a589c
+
+src/auto/DeleteObjPalOneSub.c:
+    complete
+    .text       start:0x0205b24c end:0x0205b32c
+    .data       start:0x020a45a8 end:0x020a45bc
+
+src/auto/DeleteObjPatOneSub.c:
+    complete
+    .text       start:0x0205b0fc end:0x0205b228
+    .data       start:0x020a4584 end:0x020a4598
+
+src/auto/DeleteOneObj.c:
+    complete
+    .text       start:0x0207c730 end:0x0207c7b4
+    .data       start:0x020a6bcc end:0x020a6bdc
+
+src/auto/DeletePalDataFromVram.c:
+    complete
+    .text       start:0x0206ca08 end:0x0206ca6c
+    .data       start:0x020a5930 end:0x020a5948
+
+src/auto/DeleteShisetuInShipByShisetu.c:
+    complete
+    .text       start:0x02077798 end:0x020778f4
+    .data       start:0x020a65bc end:0x020a65dc
+
+src/auto/DeleteTutorialIcon.c:
+    complete
+    .text       start:0x0209a254 end:0x0209a2bc
+    .data       start:0x020a87a0 end:0x020a87b4
+
+src/auto/DeleteUnitRaceIcon.c:
+    complete
+    .text       start:0x020857bc end:0x020857fc
+    .data       start:0x020a7454 end:0x020a7468
+
+src/auto/DeleteUnitStatusParam.c:
+    complete
+    .text       start:0x02083154 end:0x020831c8
+    .data       start:0x020a7140 end:0x020a7158
+
+src/auto/DeleteWin_HookTakeOff.c:
+    complete
+    .text       start:0x02083fc8 end:0x02084014
+    .data       start:0x020a7230 end:0x020a7248
+
+src/auto/DeleteWirelessIcon.c:
+    complete
+    .text       start:0x0206d120 end:0x0206d1a8
+    .data       start:0x020a59ec end:0x020a5a00
+
+src/auto/Delete_MissionGameOver.c:
+    complete
+    .text       start:0x02084a64 end:0x02084b1c
+    .data       start:0x020a7344 end:0x020a735c
+
+src/auto/Delete_MissionStartCompleteWinLose.c:
+    complete
+    .text       start:0x020846bc end:0x0208471c
+    .data       start:0x020a72ec end:0x020a7310
+
+src/auto/DoSameRaceChoice.c:
+    complete
+    .text       start:0x02069628 end:0x020696fc
+    .data       start:0x020a5608 end:0x020a561c
+
+src/auto/DrawModel.c:
+    complete
+    .text       start:0x0204e0a0 end:0x0204e308
+    .data       start:0x020a218c end:0x020a2198
+
+src/auto/DropItemByNO.c:
+    complete
+    .text       start:0x020941e4 end:0x02094294
+    .data       start:0x020a7ea0 end:0x020a7eb0
+
+src/auto/DropItemBySetNoOne.c:
+    complete
+    .text       start:0x020940c8 end:0x02094170
+    .data       start:0x020a7e78 end:0x020a7e8c
+
+src/auto/EndGiveDataCheck.c:
+    complete
+    .text       start:0x0207b13c end:0x0207b194
+    .data       start:0x020a68e8 end:0x020a68fc
+
+src/auto/EndScriptRoutine.c:
+    complete
+    .text       start:0x0209b228 end:0x0209b2b4
+    .data       start:0x020a8adc end:0x020a8af0
+
+src/auto/EndTransCheck.c:
+    complete
+    .text       start:0x0207b09c end:0x0207b13c
+    .data       start:0x020a68d8 end:0x020a68e8
+
+src/auto/EquipItem.c:
+    complete
+    .text       start:0x02099750 end:0x020997dc
+    .data       start:0x020a8670 end:0x020a867c
+
+src/auto/EscapeAndShipInSet.c:
+    complete
+    .text       start:0x02054f5c end:0x02055018
+    .data       start:0x020a3fa4 end:0x020a3fb8
+
+src/auto/EventDurringTitle.c:
+    complete
+    .text       start:0x020968dc end:0x0209693c
+    .data       start:0x020a823c end:0x020a8250
+
+src/auto/ExtBGPaletteTrans.c:
+    complete
+    .text       start:0x02067b78 end:0x02067bdc
+    .data       start:0x020a52a4 end:0x020a52b8
+
+src/auto/ExtObjPaletteTrans.c:
+    complete
+    .text       start:0x02067904 end:0x02067968
+    .data       start:0x020a5228 end:0x020a523c
+
+src/auto/FadeInScreen.c:
+    complete
+    .text       start:0x0204f880 end:0x0204f8ac
+    .data       start:0x020a3828 end:0x020a3838
+
+src/auto/FadeOutScreen.c:
+    complete
+    .text       start:0x0204f604 end:0x0204f630
+    .data       start:0x020a37d0 end:0x020a37e0
+
+src/auto/FadeOutScreenByCount.c:
+    complete
+    .text       start:0x0204f630 end:0x0204f73c
+    .data       start:0x020a37e0 end:0x020a37f8
+
+src/auto/FadeOutScreenX2X.c:
+    complete
+    .text       start:0x0204f73c end:0x0204f770
+    .data       start:0x020a37f8 end:0x020a380c
+
+src/auto/FlyArmAllAnime.c:
+    complete
+    .text       start:0x02086058 end:0x0208608c
+    .data       start:0x020a7574 end:0x020a7584
+
+src/auto/FlyArmAllPut.c:
+    complete
+    .text       start:0x020868e4 end:0x02086918
+    .data       start:0x020a75f8 end:0x020a7608
+
+src/auto/FlyArmOnePut.c:
+    complete
+    .text       start:0x02086918 end:0x02086960
+    .data       start:0x020a7608 end:0x020a7618
+
+src/auto/GetAooByUnitno.c:
+    complete
+    .text       start:0x0205f76c end:0x0205f7f4
+    .data       start:0x020a498c end:0x020a499c
+
+src/auto/GetAooFromUnitBaseNo.c:
+    complete
+    .text       start:0x020680f0 end:0x02068168
+    .data       start:0x020a53d4 end:0x020a53ec
+
+src/auto/GetAooNoFromCharNo.c:
+    complete
+    .text       start:0x02068198 end:0x020681ec
+    .data       start:0x020a5404 end:0x020a5418
+
+src/auto/GetAooNoFromUnitBaseNo.c:
+    complete
+    .text       start:0x02068168 end:0x02068198
+    .data       start:0x020a53ec end:0x020a5404
+
+src/auto/GetAreaMapIcon.c:
+    complete
+    .text       start:0x0205ff80 end:0x020601e0
+    .data       start:0x020a4a74 end:0x020a4a84
+
+src/auto/GetBetterDireForAttack.c:
+    complete
+    .text       start:0x02063484 end:0x020636b4
+    .data       start:0x020a4e40 end:0x020a4e58
+
+src/auto/GetBlank_KEYWORD_INFO.c:
+    complete
+    .text       start:0x0209c544 end:0x0209c5ac
+    .data       start:0x020a8ebc end:0x020a8ed4
+
+src/auto/GetBlank_UNIT_INFO.c:
+    complete
+    .text       start:0x0209c244 end:0x0209c2b0
+    .data       start:0x020a8e50 end:0x020a8e64
+
+src/auto/GetCanBuildHouse.c:
+    complete
+    .text       start:0x020652b8 end:0x020653a8
+    .data       start:0x020a5070 end:0x020a5084
+
+src/auto/GetCanIsThereBoard.c:
+    complete
+    .text       start:0x020612c8 end:0x020614c8
+    .data       start:0x020a4be0 end:0x020a4bf4
+
+src/auto/GetCanSelMapNoVS.c:
+    complete
+    .text       start:0x02076784 end:0x02076808
+    .data       start:0x020a6464 end:0x020a6478
+
+src/auto/GetCanThroughKai.c:
+    complete
+    .text       start:0x02092c28 end:0x02092d98
+    .data       start:0x020a7dd4 end:0x020a7de8
+
+src/auto/GetCanUseSeireiByKazu.c:
+    complete
+    .text       start:0x02076618 end:0x02076680
+    .data       start:0x020a6438 end:0x020a6450
+
+src/auto/GetChannelMain.c:
+    complete
+    .text       start:0x0207b460 end:0x0207b4dc
+    .data       start:0x020a697c end:0x020a698c
+
+src/auto/GetClearTimer.c:
+    complete
+    .text       start:0x0209a8e8 end:0x0209a938
+    .data       start:0x020a88c4 end:0x020a88d4
+
+src/auto/GetCompasIconAtai.c:
+    complete
+    .text       start:0x02071ea4 end:0x02071fac
+    .data       start:0x020a5f60 end:0x020a5f74
+
+src/auto/GetCountCallByUnitBaseNo.c:
+    complete
+    .text       start:0x0209be14 end:0x0209be60
+    .data       start:0x020a8d74 end:0x020a8d90
+
+src/auto/GetCreateUnitSpeed.c:
+    complete
+    .text       start:0x020692a8 end:0x02069368
+    .data       start:0x020a55b0 end:0x020a55c4
+
+src/auto/GetDataMP.c:
+    complete
+    .text       start:0x0207accc end:0x0207aea4
+    .data       start:0x020a68b0 end:0x020a68bc
+
+src/auto/GetDireOfUnit.c:
+    complete
+    .text       start:0x0209b95c end:0x0209b998
+    .data       start:0x020a8c4c end:0x020a8c5c
+
+src/auto/GetEnemyInOneUnitSite.c:
+    complete
+    .text       start:0x0208d6f4 end:0x0208d7cc
+    .data       start:0x020a7a7c end:0x020a7a94
+
+src/auto/GetEnemyInSite.c:
+    complete
+    .text       start:0x0208d7cc end:0x0208d8b8
+    .data       start:0x020a7a94 end:0x020a7aa4
+
+src/auto/GetFreeScenarioOnOff.c:
+    complete
+    .text       start:0x0209bb88 end:0x0209bbe0
+    .data       start:0x020a8cd0 end:0x020a8ce8
+
+src/auto/GetFriendOfAbnormalInSite.c:
+    complete
+    .text       start:0x0208dfa4 end:0x0208e01c
+    .data       start:0x020a7b2c end:0x020a7b48
+
+src/auto/GetFriendOfHalfHP.c:
+    complete
+    .text       start:0x0208db5c end:0x0208dbd4
+    .data       start:0x020a7ab4 end:0x020a7ac8
+
+src/auto/GetGaiaTrentFromShip.c:
+    complete
+    .text       start:0x020628bc end:0x020628e8
+    .data       start:0x020a4d84 end:0x020a4d9c
+
+src/auto/GetGameLevelMode.c:
+    complete
+    .text       start:0x0209baa4 end:0x0209bae8
+    .data       start:0x020a8ca4 end:0x020a8cb8
+
+src/auto/GetHighPlace.c:
+    complete
+    .text       start:0x02058350 end:0x020583f8
+    .data       start:0x020a4284 end:0x020a4294
+
+src/auto/GetHookObjNo.c:
+    complete
+    .text       start:0x02062820 end:0x020628bc
+    .data       start:0x020a4d74 end:0x020a4d84
+
+src/auto/GetHouseBuildCost.c:
+    complete
+    .text       start:0x020691c8 end:0x0206922c
+    .data       start:0x020a5588 end:0x020a559c
+
+src/auto/GetHouseBuildSpeed.c:
+    complete
+    .text       start:0x0206922c end:0x020692a8
+    .data       start:0x020a559c end:0x020a55b0
+
+src/auto/GetHowManyCariSt.c:
+    complete
+    .text       start:0x020831c8 end:0x0208321c
+    .data       start:0x020a7158 end:0x020a716c
+
+src/auto/GetHpOrResourceAndMax.c:
+    complete
+    .text       start:0x02098f3c end:0x02098fc4
+    .data       start:0x020a8580 end:0x020a8598
+
+src/auto/GetID_takasa.c:
+    complete
+    .text       start:0x02092ba8 end:0x02092c28
+    .data       start:0x020a7dc4 end:0x020a7dd4
+
+src/auto/GetItemFromMap.c:
+    complete
+    .text       start:0x02068a30 end:0x02068b24
+    .data       start:0x020a54f8 end:0x020a5508
+
+src/auto/GetJunbanKuniUnit.c:
+    complete
+    .text       start:0x0205f8c4 end:0x0205f934
+    .data       start:0x020a49b4 end:0x020a49c8
+
+src/auto/GetKazuOfItem.c:
+    complete
+    .text       start:0x02099470 end:0x020994ac
+    .data       start:0x020a862c end:0x020a863c
+
+src/auto/GetKazuOfItemKuni.c:
+    complete
+    .text       start:0x020994ac end:0x020995ac
+    .data       start:0x020a863c end:0x020a8650
+
+src/auto/GetKisekiTable.c:
+    complete
+    .text       start:0x0205dbf4 end:0x0205dcf4
+    .data       start:0x020a47e0 end:0x020a47f0
+
+src/auto/GetLogicNo.c:
+    complete
+    .text       start:0x0208ca9c end:0x0208cb44
+    .data       start:0x020a79ac end:0x020a79b8
+
+src/auto/GetMapSitePer.c:
+    complete
+    .text       start:0x020990c4 end:0x020991bc
+    .data       start:0x020a85b4 end:0x020a85c4
+
+src/auto/GetNearerHOOKFromShip.c:
+    complete
+    .text       start:0x02069bb8 end:0x02069c9c
+    .data       start:0x020a5660 end:0x020a5678
+
+src/auto/GetNextId.c:
+    complete
+    .text       start:0x0206f6e4 end:0x0206f79c
+    .data       start:0x020a5c78 end:0x020a5c84
+
+src/auto/GetNoInCanOut.c:
+    complete
+    .text       start:0x02064c08 end:0x02064cc4
+    .data       start:0x020a4fbc end:0x020a4fcc
+
+src/auto/GetNowBGM_No.c:
+    complete
+    .text       start:0x0209b738 end:0x0209b75c
+    .data       start:0x020a8bec end:0x020a8bfc
+
+src/auto/GetNowBuildHouseKazu.c:
+    complete
+    .text       start:0x0206509c end:0x020650f8
+    .data       start:0x020a5044 end:0x020a505c
+
+src/auto/GetNowUnitKazu.c:
+    complete
+    .text       start:0x02066900 end:0x020669d0
+    .data       start:0x020a5130 end:0x020a5140
+
+src/auto/GetNowUnitKazuByUnitType.c:
+    complete
+    .text       start:0x020669d0 end:0x02066ab4
+    .data       start:0x020a5140 end:0x020a515c
+
+src/auto/GetNumberChoicePos.c:
+    complete
+    .text       start:0x0209b1e4 end:0x0209b228
+    .data       start:0x020a8ac8 end:0x020a8adc
+
+src/auto/GetObjCenter2D.c:
+    complete
+    .text       start:0x0205df10 end:0x0205dfa4
+    .data       start:0x020a4804 end:0x020a4814
+
+src/auto/GetObjNoInDestination.c:
+    complete
+    .text       start:0x02062450 end:0x0206247c
+    .data       start:0x020a4ce4 end:0x020a4cfc
+
+src/auto/GetPlanTimer.c:
+    complete
+    .text       start:0x0209aa04 end:0x0209aa50
+    .data       start:0x020a8904 end:0x020a8914
+
+src/auto/GetPosNoByShisetu.c:
+    complete
+    .text       start:0x0209b440 end:0x0209b4c0
+    .data       start:0x020a8b70 end:0x020a8b84
+
+src/auto/GetResourceNoFromShip.c:
+    complete
+    .text       start:0x02062940 end:0x02062a90
+    .data       start:0x020a4dc0 end:0x020a4dd8
+
+src/auto/GetRnd.c:
+    complete
+    .text       start:0x0204fd70 end:0x0204fdf8
+    .data       start:0x020a38c8 end:0x020a38d0
+
+src/auto/GetSeireiKazu_ShisetuLevTable.c:
+    complete
+    .text       start:0x02076400 end:0x02076440
+    .data       start:0x020a63b4 end:0x020a63d4
+
+src/auto/GetSeireiKazu_ShisetuLevTableSub.c:
+    complete
+    .text       start:0x020764a8 end:0x02076520
+    .data       start:0x020a63f8 end:0x020a641c
+
+src/auto/GetSelectKazu.c:
+    complete
+    .text       start:0x02061aa4 end:0x02061b3c
+    .data       start:0x020a4c40 end:0x020a4c50
+
+src/auto/GetSenkyou.c:
+    complete
+    .text       start:0x02075668 end:0x02075744
+    .data       start:0x020a62bc end:0x020a62c8
+
+src/auto/GetShipAooSt.c:
+    complete
+    .text       start:0x0205efac end:0x0205f078
+    .data       start:0x020a492c end:0x020a493c
+
+src/auto/GetShipAooStByScript.c:
+    complete
+    .text       start:0x0209be60 end:0x0209be84
+    .data       start:0x020a8d90 end:0x020a8da8
+
+src/auto/GetTaisouFlag.c:
+    complete
+    .text       start:0x020699ec end:0x02069aa0
+    .data       start:0x020a563c end:0x020a564c
+
+src/auto/GetTargetObj.c:
+    complete
+    .text       start:0x020696fc end:0x020698b4
+    .data       start:0x020a561c end:0x020a562c
+
+src/auto/GetTexArea.c:
+    complete
+    .text       start:0x0204fff8 end:0x02050100
+    .data       start:0x020a3914 end:0x020a3920
+
+src/auto/GetTrentFromShip.c:
+    complete
+    .text       start:0x02062914 end:0x02062940
+    .data       start:0x020a4dac end:0x020a4dc0
+
+src/auto/GetType_3Grid.c:
+    complete
+    .text       start:0x02063b74 end:0x02063ca4
+    .data       start:0x020a4e84 end:0x020a4e94
+
+src/auto/GetType_TexRepeat.c:
+    complete
+    .text       start:0x02070c28 end:0x02070c78
+    .data       start:0x020a5e1c end:0x020a5e30
+
+src/auto/GetType_TexSizeS.c:
+    complete
+    .text       start:0x0204d720 end:0x0204d7a0
+    .data       start:0x020a20f8 end:0x020a210c
+
+src/auto/GetType_TexSizeT.c:
+    complete
+    .text       start:0x0204d7a0 end:0x0204d820
+    .data       start:0x020a210c end:0x020a2120
+
+src/auto/GetType_around.c:
+    complete
+    .text       start:0x02063ec8 end:0x02064030
+    .data       start:0x020a4eb4 end:0x020a4ec4
+
+src/auto/GetUnitKazuInBoard.c:
+    complete
+    .text       start:0x02075744 end:0x020757e8
+    .data       start:0x020a62c8 end:0x020a62dc
+
+src/auto/GetUnitNoByBaseNo.c:
+    complete
+    .text       start:0x02066150 end:0x020661e4
+    .data       start:0x020a50fc end:0x020a5110
+
+src/auto/GetUnitNoFromConsider.c:
+    complete
+    .text       start:0x020641c0 end:0x020642b8
+    .data       start:0x020a4ee8 end:0x020a4f00
+
+src/auto/GetUnitNoFromOrder.c:
+    complete
+    .text       start:0x02064198 end:0x020641c0
+    .data       start:0x020a4ed4 end:0x020a4ee8
+
+src/auto/GetUnitOfFunc.c:
+    complete
+    .text       start:0x0208e3bc end:0x0208e448
+    .data       start:0x020a7b98 end:0x020a7ba8
+
+src/auto/GetUnitStatus.c:
+    complete
+    .text       start:0x02098aa8 end:0x02098b24
+    .data       start:0x020a84ec end:0x020a84fc
+
+src/auto/GetUnitStatusRect.c:
+    complete
+    .text       start:0x02098b24 end:0x02098bac
+    .data       start:0x020a84fc end:0x020a8510
+
+src/auto/GetUsualAlpha.c:
+    complete
+    .text       start:0x02051edc end:0x02051f20
+    .data       start:0x020a3e4c end:0x020a3e5c
+
+src/auto/GetVSGameTimerMax.c:
+    complete
+    .text       start:0x0209bd10 end:0x0209bd68
+    .data       start:0x020a8d1c end:0x020a8d30
+
+src/auto/GettingItemOne.c:
+    complete
+    .text       start:0x02099410 end:0x0209944c
+    .data       start:0x020a8604 end:0x020a8614
+
+src/auto/GettingItemOneForFree.c:
+    complete
+    .text       start:0x0209944c end:0x02099470
+    .data       start:0x020a8614 end:0x020a862c
+
+src/auto/Global2Local_ObjPara.c:
+    complete
+    .text       start:0x0209c8c8 end:0x0209c9c4
+    .data       start:0x020a90c0 end:0x020a90d8
+
+src/auto/GotoLoadData.c:
+    complete
+    .text       start:0x0209b0cc end:0x0209b158
+    .data       start:0x020a8aa8 end:0x020a8ab8
+
+src/auto/Goto_EventNoAndTitleNo.c:
+    complete
+    .text       start:0x0209b588 end:0x0209b644
+    .data       start:0x020a8bc0 end:0x020a8bd8
+
+src/auto/HikusenChainAnchorPut.c:
+    complete
+    .text       start:0x0205e06c end:0x0205e344
+    .data       start:0x020a483c end:0x020a4854
+
+src/auto/HowManyEnemyInSpWaza.c:
+    complete
+    .text       start:0x02068640 end:0x020686d8
+    .data       start:0x020a547c end:0x020a5494
+
+src/auto/HpBar_Status_IconOFF.c:
+    complete
+    .text       start:0x0209a468 end:0x0209a4ac
+    .data       start:0x020a881c end:0x020a8834
+
+src/auto/IconPalTrans.c:
+    complete
+    .text       start:0x0206ad68 end:0x0206af54
+    .data       start:0x020a582c end:0x020a583c
+
+src/auto/InShipIcomPut.c:
+    complete
+    .text       start:0x02083cac end:0x02083d60
+    .data       start:0x020a71fc end:0x020a720c
+
+src/auto/InitNowSelectUnitInAreaMap.c:
+    complete
+    .text       start:0x0205fd3c end:0x0205fdc4
+    .data       start:0x020a4a2c end:0x020a4a48
+
+src/auto/InitObjectETC.c:
+    complete
+    .text       start:0x0206aab4 end:0x0206ab1c
+    .data       start:0x020a57f8 end:0x020a5808
+
+src/auto/InitOfAreaMap.c:
+    complete
+    .text       start:0x020719c4 end:0x02071a58
+    .data       start:0x020a5f2c end:0x020a5f3c
+
+src/auto/InitResultData.c:
+    complete
+    .text       start:0x0209a4ac end:0x0209a600
+    .data       start:0x020a8834 end:0x020a8844
+
+src/auto/InitTransBigSizeData.c:
+    complete
+    .text       start:0x0207a634 end:0x0207a6dc
+    .data       start:0x020a6820 end:0x020a6838
+
+src/auto/InitTrsCommand.c:
+    complete
+    .text       start:0x020779b4 end:0x02077a1c
+    .data       start:0x020a6600 end:0x020a6610
+
+src/auto/Initial_polygon_work.c:
+    complete
+    .text       start:0x0206d1a8 end:0x0206d210
+    .data       start:0x020a5af8 end:0x020a5b10
+
+src/auto/InitializeKuniAndUnit.c:
+    complete
+    .text       start:0x02095518 end:0x02095564
+    .data       start:0x020a7f30 end:0x020a7f48
+
+src/auto/InitializeMap_Object.c:
+    complete
+    .text       start:0x02069fd4 end:0x0206a018
+    .data       start:0x020a56c0 end:0x020a56d8
+
+src/auto/InitializeOtherKuniAndUnit.c:
+    complete
+    .text       start:0x02095564 end:0x020955a4
+    .data       start:0x020a7f48 end:0x020a7f64
+
+src/auto/IsItEnemy.c:
+    complete
+    .text       start:0x020622e8 end:0x02062450
+    .data       start:0x020a4cd8 end:0x020a4ce4
+
+src/auto/IsThereAikyoEffect.c:
+    complete
+    .text       start:0x0209c084 end:0x0209c0e0
+    .data       start:0x020a8df8 end:0x020a8e0c
+
+src/auto/IsThereHookCondition.c:
+    complete
+    .text       start:0x0205f078 end:0x0205f0f8
+    .data       start:0x020a493c end:0x020a4954
+
+src/auto/IsThereIconByComno.c:
+    complete
+    .text       start:0x0207ca28 end:0x0207ca78
+    .data       start:0x020a6c98 end:0x020a6cac
+
+src/auto/IsThereInShipIcom.c:
+    complete
+    .text       start:0x02083c24 end:0x02083c6c
+    .data       start:0x020a71d4 end:0x020a71e8
+
+src/auto/IsThereMagicIcom.c:
+    complete
+    .text       start:0x02083ae8 end:0x02083b30
+    .data       start:0x020a71a0 end:0x020a71b4
+
+src/auto/IsThereSomeChoice.c:
+    complete
+    .text       start:0x0206958c end:0x02069628
+    .data       start:0x020a55f4 end:0x020a5608
+
+src/auto/Local2Global_ObjPara.c:
+    complete
+    .text       start:0x0209c740 end:0x0209c8c8
+    .data       start:0x020a90a8 end:0x020a90c0
+
+src/auto/MTG_BGM_FadeOutAndChange.c:
+    complete
+    .text       start:0x0209e838 end:0x0209e8a4
+    .data       start:0x020a926c end:0x020a9288
+
+src/auto/MTG_BecomeDarkScreen.c:
+    complete
+    .text       start:0x0209e8a4 end:0x0209e8f4
+    .data       start:0x020a9288 end:0x020a92a0
+
+src/auto/MTG_CarisumaPosArrange.c:
+    complete
+    .text       start:0x0209e648 end:0x0209e838
+    .data       start:0x020a9254 end:0x020a926c
+
+src/auto/MTG_Check_Live_No.c:
+    complete
+    .text       start:0x0209ed10 end:0x0209ed7c
+    .data       start:0x020a930c end:0x020a9320
+
+src/auto/MTG_EndEvent.c:
+    complete
+    .text       start:0x0209eac0 end:0x0209eb04
+    .data       start:0x020a92dc end:0x020a92ec
+
+src/auto/MTG_FreeBattleEnd1.c:
+    complete
+    .text       start:0x0209ed7c end:0x0209ee08
+    .data       start:0x020a9320 end:0x020a9334
+
+src/auto/MTG_FreeBattleEnd2.c:
+    complete
+    .text       start:0x0209ee08 end:0x0209ee54
+    .data       start:0x020a9334 end:0x020a9348
+
+src/auto/MTG_GameOver.c:
+    complete
+    .text       start:0x0209ec14 end:0x0209ed10
+    .data       start:0x020a92fc end:0x020a930c
+
+src/auto/MTG_ReturnDarkScreen.c:
+    complete
+    .text       start:0x0209e8f4 end:0x0209e944
+    .data       start:0x020a92a0 end:0x020a92b8
+
+src/auto/MTG_SaveParaReset.c:
+    complete
+    .text       start:0x0209e5a4 end:0x0209e648
+    .data       start:0x020a9240 end:0x020a9254
+
+src/auto/MTG_StartEvent.c:
+    complete
+    .text       start:0x0209e944 end:0x0209e9a0
+    .data       start:0x020a92b8 end:0x020a92c8
+
+src/auto/MTG_StartLastEvent.c:
+    complete
+    .text       start:0x0209e9a0 end:0x0209eac0
+    .data       start:0x020a92c8 end:0x020a92dc
+
+src/auto/MagicIcomPut.c:
+    complete
+    .text       start:0x02083b70 end:0x02083c24
+    .data       start:0x020a71c4 end:0x020a71d4
+
+src/auto/Make2DeleteForCarisuma.c:
+    complete
+    .text       start:0x02067268 end:0x020673cc
+    .data       start:0x020a51d0 end:0x020a51e8
+
+src/auto/Make2DeleteForUnit.c:
+    complete
+    .text       start:0x02067118 end:0x02067268
+    .data       start:0x020a51bc end:0x020a51d0
+
+src/auto/Make2WaitCondForUnit.c:
+    complete
+    .text       start:0x02066f28 end:0x02067054
+    .data       start:0x020a518c end:0x020a51a4
+
+src/auto/MakeBlankPosWork.c:
+    complete
+    .text       start:0x0205f0f8 end:0x0205f594
+    .data       start:0x020a4954 end:0x020a4968
+
+src/auto/MakeGameScreenOn.c:
+    complete
+    .text       start:0x02073100 end:0x02073194
+    .data       start:0x020a60e4 end:0x020a60f8
+
+src/auto/MakeHouseAndUnitInShip.c:
+    complete
+    .text       start:0x0208d0a4 end:0x0208d1cc
+    .data       start:0x020a7a30 end:0x020a7a48
+
+src/auto/MakeIconSetScreenOnVBlank.c:
+    complete
+    .text       start:0x02080e24 end:0x0208111c
+    .data       start:0x020a6eac end:0x020a6ec8
+
+src/auto/MakeKYOTEN_SET_GND_ByKyotenNo.c:
+    complete
+    .text       start:0x0205d45c end:0x0205d4ac
+    .data       start:0x020a46e8 end:0x020a4708
+
+src/auto/MakeObjTrsDataOneWork.c:
+    complete
+    .text       start:0x02078618 end:0x020786a8
+    .data       start:0x020a668c end:0x020a66a4
+
+src/auto/MakeOnePlane1bit.c:
+    complete
+    .text       start:0x02064d6c end:0x02064dc4
+    .data       start:0x020a4fe0 end:0x020a4ff4
+
+src/auto/MakeScreenAfterOverLay.c:
+    complete
+    .text       start:0x02073310 end:0x020736a0
+    .data       start:0x020a611c end:0x020a6134
+
+src/auto/MakeTexCoord.c:
+    complete
+    .text       start:0x02056104 end:0x020561c0
+    .data       start:0x020a4040 end:0x020a4050
+
+src/auto/MakeTexCoordFLYARMWORK.c:
+    complete
+    .text       start:0x0208814c end:0x02088208
+    .data       start:0x020a765c end:0x020a7674
+
+src/auto/MakeTexCoordXYsize.c:
+    complete
+    .text       start:0x020561c0 end:0x0205626c
+    .data       start:0x020a4050 end:0x020a4064
+
+src/auto/MapScrolByKey.c:
+    complete
+    .text       start:0x02070f30 end:0x02070f54
+    .data       start:0x020a5eb0 end:0x020a5ec0
+
+src/auto/MemoPersonFlag.c:
+    complete
+    .text       start:0x0209c2b0 end:0x0209c354
+    .data       start:0x020a8e64 end:0x020a8e74
+
+src/auto/MemoStoryFlag.c:
+    complete
+    .text       start:0x0209c3f0 end:0x0209c474
+    .data       start:0x020a8e88 end:0x020a8e98
+
+src/auto/MessageClose.c:
+    complete
+    .text       start:0x020963c8 end:0x02096460
+    .data       start:0x020a8204 end:0x020a8214
+
+src/auto/MessagePut.c:
+    complete
+    .text       start:0x020962f8 end:0x020963c8
+    .data       start:0x020a81f8 end:0x020a8204
+
+src/auto/MessagePutAndWait.c:
+    complete
+    .text       start:0x020961d4 end:0x020961fc
+    .data       start:0x020a81c4 end:0x020a81d8
+
+src/auto/ModeError.c:
+    complete
+    .text       start:0x0207bd80 end:0x0207bdc0
+    .data       start:0x020a6a5c end:0x020a6a68
+
+src/auto/ModelWorkInit.c:
+    complete
+    .text       start:0x0204d820 end:0x0204d878
+    .data       start:0x020a2120 end:0x020a2130
+
+src/auto/MoveActionAllP_Obj.c:
+    complete
+    .text       start:0x0204e714 end:0x0204e800
+    .data       start:0x020a21f4 end:0x020a2208
+
+src/auto/MoveModelShip.c:
+    complete
+    .text       start:0x0207015c end:0x02070200
+    .data       start:0x020a5d00 end:0x020a5d10
+
+src/auto/MoveOnClearTimer.c:
+    complete
+    .text       start:0x0209a860 end:0x0209a8a4
+    .data       start:0x020a88a0 end:0x020a88b4
+
+src/auto/MovePartysIconInAreaMapByMapXY.c:
+    complete
+    .text       start:0x020606c4 end:0x0206076c
+    .data       start:0x020a4adc end:0x020a4afc
+
+src/auto/MoveScriptAlphaChg.c:
+    complete
+    .text       start:0x02051bbc end:0x02051ca0
+    .data       start:0x020a3dfc end:0x020a3e10
+
+src/auto/MoveScriptAlphaChgAll.c:
+    complete
+    .text       start:0x02051f20 end:0x02051f84
+    .data       start:0x020a3e5c end:0x020a3e74
+
+src/auto/MoveSetOneUnit.c:
+    complete
+    .text       start:0x02056d54 end:0x02056e54
+    .data       start:0x020a4168 end:0x020a4178
+
+src/auto/MovingGameGo.c:
+    complete
+    .text       start:0x02096b64 end:0x02096d4c
+    .data       start:0x020a8284 end:0x020a8294
+
+src/auto/NoAnimeObjIncCount.c:
+    complete
+    .text       start:0x0206b928 end:0x0206ba44
+    .data       start:0x020a58e4 end:0x020a58f8
+
+src/auto/Obj2DeadStatus.c:
+    complete
+    .text       start:0x02059798 end:0x020597e0
+    .data       start:0x020a444c end:0x020a445c
+
+src/auto/ObjAZtoAreaAZ.c:
+    complete
+    .text       start:0x02056964 end:0x020569c0
+    .data       start:0x020a40e4 end:0x020a40f4
+
+src/auto/ObjConsiderAll.c:
+    complete
+    .text       start:0x0208b99c end:0x0208bafc
+    .data       start:0x020a78d0 end:0x020a78e0
+
+src/auto/ObjOneParaSet1.c:
+    complete
+    .text       start:0x02078800 end:0x0207882c
+    .data       start:0x020a66d4 end:0x020a66e4
+
+src/auto/ObjOneParaSet2.c:
+    complete
+    .text       start:0x0207882c end:0x02078858
+    .data       start:0x020a66e4 end:0x020a66f4
+
+src/auto/ObjParaSetFirstForParent.c:
+    complete
+    .text       start:0x0204f11c end:0x0204f224
+    .data       start:0x020a2320 end:0x020a233c
+
+src/auto/ObjTexGetInit.c:
+    complete
+    .text       start:0x020583f8 end:0x02058480
+    .data       start:0x020a4294 end:0x020a42a4
+
+src/auto/ObjWorkInitialize.c:
+    complete
+    .text       start:0x0206ab1c end:0x0206ac78
+    .data       start:0x020a5808 end:0x020a581c
+
+src/auto/OkSend.c:
+    complete
+    .text       start:0x0207aea4 end:0x0207af30
+    .data       start:0x020a68bc end:0x020a68c4
+
+src/auto/OneMovePartysIconInAreaMapByMapXY.c:
+    complete
+    .text       start:0x0206076c end:0x02060894
+    .data       start:0x020a4afc end:0x020a4b20
+
+src/auto/OnlyDeleteDelTex.c:
+    complete
+    .text       start:0x02058524 end:0x02058568
+    .data       start:0x020a42c8 end:0x020a42dc
+
+src/auto/OutPutFlyArm.c:
+    complete
+    .text       start:0x0205d4ac end:0x0205d668
+    .data       start:0x020a4708 end:0x020a4718
+
+src/auto/PaintScreenOutRect.c:
+    complete
+    .text       start:0x0208aa68 end:0x0208ad08
+    .data       start:0x020a783c end:0x020a7850
+
+src/auto/ParentModeConnect.c:
+    complete
+    .text       start:0x02079ef4 end:0x02079f44
+    .data       start:0x020a6768 end:0x020a677c
+
+src/auto/PickUpItem.c:
+    complete
+    .text       start:0x02068b24 end:0x02068b8c
+    .data       start:0x020a5508 end:0x020a5514
+
+src/auto/PutAreaMapUP_LCD.c:
+    complete
+    .text       start:0x0209ba80 end:0x0209baa4
+    .data       start:0x020a8c90 end:0x020a8ca4
+
+src/auto/PutBtlResult.c:
+    complete
+    .text       start:0x0209a650 end:0x0209a700
+    .data       start:0x020a885c end:0x020a886c
+
+src/auto/PutBtlResultForFreeWithoutSave.c:
+    complete
+    .text       start:0x0209a7b0 end:0x0209a860
+    .data       start:0x020a8880 end:0x020a88a0
+
+src/auto/PutCompasIcon.c:
+    complete
+    .text       start:0x020808a4 end:0x020809b4
+    .data       start:0x020a6e04 end:0x020a6e14
+
+src/auto/PutF_AllUnit.c:
+    complete
+    .text       start:0x020829dc end:0x02082b34
+    .data       start:0x020a70ec end:0x020a70fc
+
+src/auto/PutGetRECTIcon.c:
+    complete
+    .text       start:0x02082110 end:0x020821ac
+    .data       start:0x020a7040 end:0x020a7050
+
+src/auto/PutHaibokuJouken.c:
+    complete
+    .text       start:0x0209b35c end:0x0209b380
+    .data       start:0x020a8b14 end:0x020a8b28
+
+src/auto/PutHataIconFor3D.c:
+    complete
+    .text       start:0x0208260c end:0x020826f4
+    .data       start:0x020a70b4 end:0x020a70c8
+
+src/auto/PutNowCurSorIn3D.c:
+    complete
+    .text       start:0x0206f2e0 end:0x0206f494
+    .data       start:0x020a5c3c end:0x020a5c50
+
+src/auto/PutOffItem.c:
+    complete
+    .text       start:0x02099864 end:0x020998d0
+    .data       start:0x020a8688 end:0x020a8694
+
+src/auto/PutOnItem.c:
+    complete
+    .text       start:0x020997dc end:0x02099864
+    .data       start:0x020a867c end:0x020a8688
+
+src/auto/PutOnOffTimer.c:
+    complete
+    .text       start:0x0209aa98 end:0x0209aae4
+    .data       start:0x020a8924 end:0x020a8934
+
+src/auto/PutOneAreaIcon.c:
+    complete
+    .text       start:0x02060510 end:0x020606c4
+    .data       start:0x020a4acc end:0x020a4adc
+
+src/auto/PutOneDamageHpRecover.c:
+    complete
+    .text       start:0x0205987c end:0x02059a74
+    .data       start:0x020a446c end:0x020a4484
+
+src/auto/PutOneHITmark.c:
+    complete
+    .text       start:0x0205a514 end:0x0205a814
+    .data       start:0x020a4504 end:0x020a4514
+
+src/auto/PutOnePlanePicUP_LCD.c:
+    complete
+    .text       start:0x0209ba5c end:0x0209ba80
+    .data       start:0x020a8c78 end:0x020a8c90
+
+src/auto/PutOrderingInitialize.c:
+    complete
+    .text       start:0x0205626c end:0x020562b0
+    .data       start:0x020a4064 end:0x020a407c
+
+src/auto/PutSelectCancelBtn.c:
+    complete
+    .text       start:0x02081d70 end:0x02081e00
+    .data       start:0x020a6ff8 end:0x020a700c
+
+src/auto/PutSyouriHaibokuBoard.c:
+    complete
+    .text       start:0x020851a4 end:0x0208544c
+    .data       start:0x020a7414 end:0x020a742c
+
+src/auto/PutTargetOnCameraObj.c:
+    complete
+    .text       start:0x02072fcc end:0x02073100
+    .data       start:0x020a60cc end:0x020a60e4
+
+src/auto/PutTimerOnScreen.c:
+    complete
+    .text       start:0x020858d0 end:0x020859a0
+    .data       start:0x020a74a0 end:0x020a74b4
+
+src/auto/PutTouchWaitIcon.c:
+    complete
+    .text       start:0x02081c54 end:0x02081d18
+    .data       start:0x020a6fd0 end:0x020a6fe4
+
+src/auto/PutTrentoIcon.c:
+    complete
+    .text       start:0x020816bc end:0x020817f0
+    .data       start:0x020a6f68 end:0x020a6f78
+
+src/auto/PutWirelessLevel.c:
+    complete
+    .text       start:0x02079d44 end:0x02079df0
+    .data       start:0x020a6740 end:0x020a6754
+
+src/auto/PutYesNoIcon.c:
+    complete
+    .text       start:0x02083e90 end:0x02083fc8
+    .data       start:0x020a7220 end:0x020a7230
+
+src/auto/Put__MISSION_COMPLETE.c:
+    complete
+    .text       start:0x0209abe0 end:0x0209ac08
+    .data       start:0x020a89a0 end:0x020a89b8
+
+src/auto/Put__MISSION_DRAW.c:
+    complete
+    .text       start:0x0209ae40 end:0x0209af00
+    .data       start:0x020a89e0 end:0x020a89f4
+
+src/auto/Put__MISSION_GAMEOVER.c:
+    complete
+    .text       start:0x0209b008 end:0x0209b02c
+    .data       start:0x020a8a58 end:0x020a8a70
+
+src/auto/Put__MISSION_LOSE.c:
+    complete
+    .text       start:0x0209ad24 end:0x0209ae40
+    .data       start:0x020a89cc end:0x020a89e0
+
+src/auto/Put__MISSION_START.c:
+    complete
+    .text       start:0x0209abb8 end:0x0209abe0
+    .data       start:0x020a898c end:0x020a89a0
+
+src/auto/Put__MISSION_WIN.c:
+    complete
+    .text       start:0x0209ac08 end:0x0209ad24
+    .data       start:0x020a89b8 end:0x020a89cc
+
+src/auto/RagTimeSetToX.c:
+    complete
+    .text       start:0x02051f84 end:0x02052014
+    .data       start:0x020a3e74 end:0x020a3e84
+
+src/auto/ReOrderOrderUnit.c:
+    complete
+    .text       start:0x02062c74 end:0x02062da8
+    .data       start:0x020a4e08 end:0x020a4e1c
+
+src/auto/ReadUnitLogic.c:
+    complete
+    .text       start:0x02072784 end:0x0207285c
+    .data       start:0x020a600c end:0x020a601c
+
+src/auto/ReadySetUpWaza.c:
+    complete
+    .text       start:0x0208c944 end:0x0208c968
+    .data       start:0x020a7968 end:0x020a7978
+
+src/auto/ReadySetUpWazaAt.c:
+    complete
+    .text       start:0x0208c968 end:0x0208c9f8
+    .data       start:0x020a7978 end:0x020a798c
+
+src/auto/RecoverHpOrResourceByPer.c:
+    complete
+    .text       start:0x02098fc4 end:0x020990c4
+    .data       start:0x020a8598 end:0x020a85b4
+
+src/auto/RedrawShipIcon.c:
+    complete
+    .text       start:0x02082b7c end:0x02082be8
+    .data       start:0x020a710c end:0x020a711c
+
+src/auto/ReleaseDeleteObjST.c:
+    complete
+    .text       start:0x02050424 end:0x020504a4
+    .data       start:0x020a3970 end:0x020a3984
+
+src/auto/ReleaseExtBGPaletteTrans.c:
+    complete
+    .text       start:0x02067c74 end:0x02067cc0
+    .data       start:0x020a52d0 end:0x020a52ec
+
+src/auto/ReleaseExtObjPaletteTrans.c:
+    complete
+    .text       start:0x02067a00 end:0x02067a4c
+    .data       start:0x020a5254 end:0x020a5270
+
+src/auto/ReleaseFlyArmAll.c:
+    complete
+    .text       start:0x02088290 end:0x02088318
+    .data       start:0x020a7680 end:0x020a7694
+
+src/auto/ReleaseFlyArmWork.c:
+    complete
+    .text       start:0x02088318 end:0x0208835c
+    .data       start:0x020a7694 end:0x020a76a8
+
+src/auto/ReleaseHitMarkSt.c:
+    complete
+    .text       start:0x0208b69c end:0x0208b700
+    .data       start:0x020a7898 end:0x020a78ac
+
+src/auto/ReleaseNowGameData.c:
+    complete
+    .text       start:0x02076bac end:0x02076c14
+    .data       start:0x020a64d0 end:0x020a64e4
+
+src/auto/ReleaseObjPaletteTrans.c:
+    complete
+    .text       start:0x02067ee0 end:0x02067f2c
+    .data       start:0x020a5340 end:0x020a5358
+
+src/auto/ReleaseObjPaletteTransByNoAndSize.c:
+    complete
+    .text       start:0x02067fac end:0x02067ff8
+    .data       start:0x020a5374 end:0x020a5398
+
+src/auto/ReleaseObjTrsDataOneWork.c:
+    complete
+    .text       start:0x020786a8 end:0x020786fc
+    .data       start:0x020a66a4 end:0x020a66c0
+
+src/auto/ReleaseObjWorkOne.c:
+    complete
+    .text       start:0x02051300 end:0x02051384
+    .data       start:0x020a3d54 end:0x020a3d68
+
+src/auto/ReleaseObjectGraCommon.c:
+    complete
+    .text       start:0x02084d74 end:0x02084db8
+    .data       start:0x020a7370 end:0x020a7388
+
+src/auto/ReleaseSeireiKazu_ShisetuLevTable.c:
+    complete
+    .text       start:0x02076440 end:0x020764a8
+    .data       start:0x020a63d4 end:0x020a63f8
+
+src/auto/ReleaseTexAreaOne.c:
+    complete
+    .text       start:0x02050100 end:0x02050214
+    .data       start:0x020a3920 end:0x020a3934
+
+src/auto/ReleaseTexBefore.c:
+    complete
+    .text       start:0x020585c8 end:0x02058634
+    .data       start:0x020a42f0 end:0x020a4304
+
+src/auto/ReleaseTexGet.c:
+    complete
+    .text       start:0x02058480 end:0x020584c4
+    .data       start:0x020a42a4 end:0x020a42b4
+
+src/auto/ReleaseTexPaletteTrans.c:
+    complete
+    .text       start:0x0205da18 end:0x0205da64
+    .data       start:0x020a4778 end:0x020a4790
+
+src/auto/ReleaseTrsCommand.c:
+    complete
+    .text       start:0x02077c18 end:0x02077c6c
+    .data       start:0x020a6644 end:0x020a6658
+
+src/auto/ReleaseTrsData.c:
+    complete
+    .text       start:0x0204ece4 end:0x0204ed60
+    .data       start:0x020a22a4 end:0x020a22b4
+
+src/auto/ReleaseWmWorkDataw.c:
+    complete
+    .text       start:0x0207a7d4 end:0x0207a864
+    .data       start:0x020a6860 end:0x020a6874
+
+src/auto/ReleaseWmWorks.c:
+    complete
+    .text       start:0x0207a6dc end:0x0207a704
+    .data       start:0x020a6838 end:0x020a6848
+
+src/auto/ReleaseWmWorksTrnsWork.c:
+    complete
+    .text       start:0x0207a704 end:0x0207a7d4
+    .data       start:0x020a6848 end:0x020a6860
+
+src/auto/ReleaseWorkBeforeChangeMap.c:
+    complete
+    .text       start:0x02075b08 end:0x02075bd8
+    .data       start:0x020a6318 end:0x020a6334
+
+src/auto/RelifeCarisumaOne.c:
+    complete
+    .text       start:0x020661e4 end:0x020664b4
+    .data       start:0x020a5110 end:0x020a5124
+
+src/auto/ResetColorRoll.c:
+    complete
+    .text       start:0x0204f390 end:0x0204f42c
+    .data       start:0x020a379c end:0x020a37ac
+
+src/auto/ResetTexPalMap.c:
+    complete
+    .text       start:0x0204fdf8 end:0x0204fe38
+    .data       start:0x020a38d0 end:0x020a38e0
+
+src/auto/ResetVramMapX.c:
+    complete
+    .text       start:0x02050294 end:0x0205033c
+    .data       start:0x020a3944 end:0x020a3954
+
+src/auto/RestoreCameraPositon.c:
+    complete
+    .text       start:0x02095d20 end:0x02095d90
+    .data       start:0x020a8134 end:0x020a814c
+
+src/auto/RestoreObjPalette.c:
+    complete
+    .text       start:0x0205e678 end:0x0205e8cc
+    .data       start:0x020a48a4 end:0x020a48b8
+
+src/auto/RestoreObjTex.c:
+    complete
+    .text       start:0x0205e8cc end:0x0205eaa4
+    .data       start:0x020a48b8 end:0x020a48c8
+
+src/auto/RestoreUpDownParaUD_ST.c:
+    complete
+    .text       start:0x020645c8 end:0x0206463c
+    .data       start:0x020a4f60 end:0x020a4f78
+
+src/auto/Routine_BGMchange.c:
+    complete
+    .text       start:0x020988b0 end:0x020988ec
+    .data       start:0x020a8494 end:0x020a84a8
+
+src/auto/Routine_BGMvolChange.c:
+    complete
+    .text       start:0x020988ec end:0x02098950
+    .data       start:0x020a84a8 end:0x020a84c0
+
+src/auto/Routine_CameraFree.c:
+    complete
+    .text       start:0x02098640 end:0x02098684
+    .data       start:0x020a83d0 end:0x020a83e4
+
+src/auto/Routine_FadeInAll.c:
+    complete
+    .text       start:0x0209562c end:0x02095654
+    .data       start:0x020a7f8c end:0x020a7fa0
+
+src/auto/Routine_FadeInAllByCount.c:
+    complete
+    .text       start:0x02095684 end:0x020956b4
+    .data       start:0x020a7fbc end:0x020a7fd8
+
+src/auto/Routine_FadeInAllWithMoveByCount.c:
+    complete
+    .text       start:0x020956e4 end:0x02095714
+    .data       start:0x020a7ffc end:0x020a8020
+
+src/auto/Routine_FadeOutAll.c:
+    complete
+    .text       start:0x02095604 end:0x0209562c
+    .data       start:0x020a7f78 end:0x020a7f8c
+
+src/auto/Routine_FadeOutAllByCount.c:
+    complete
+    .text       start:0x02095654 end:0x02095684
+    .data       start:0x020a7fa0 end:0x020a7fbc
+
+src/auto/Routine_FadeOutAllWithMoveByCount.c:
+    complete
+    .text       start:0x020956b4 end:0x020956e4
+    .data       start:0x020a7fd8 end:0x020a7ffc
+
+src/auto/Routine_FadeOutAllWithUpDown.c:
+    complete
+    .text       start:0x02095714 end:0x02095738
+    .data       start:0x020a8020 end:0x020a8040
+
+src/auto/Routine_GetPosNoInShisetuIconList.c:
+    complete
+    .text       start:0x0209be84 end:0x0209bec8
+    .data       start:0x020a8da8 end:0x020a8dcc
+
+src/auto/Routine_KyotenChange.c:
+    complete
+    .text       start:0x02095c38 end:0x02095c8c
+    .data       start:0x020a8108 end:0x020a8120
+
+src/auto/Routine_MessageRectForInShip.c:
+    complete
+    .text       start:0x020960f0 end:0x02096134
+    .data       start:0x020a8190 end:0x020a81b0
+
+src/auto/Routine_PutEventTitle.c:
+    complete
+    .text       start:0x0209575c end:0x02095794
+    .data       start:0x020a805c end:0x020a8074
+
+src/auto/Routine_SaveGo.c:
+    complete
+    .text       start:0x02098684 end:0x02098710
+    .data       start:0x020a83e4 end:0x020a83f4
+
+src/auto/Routine_ScreenRGB_OFF.c:
+    complete
+    .text       start:0x02098844 end:0x02098868
+    .data       start:0x020a8450 end:0x020a8468
+
+src/auto/Routine_ScreenRGB_ON.c:
+    complete
+    .text       start:0x020987a4 end:0x020987c8
+    .data       start:0x020a8408 end:0x020a8420
+
+src/auto/Routine_ScreenRGB_rgb.c:
+    complete
+    .text       start:0x020987c8 end:0x02098810
+    .data       start:0x020a8420 end:0x020a8438
+
+src/auto/Routine_SetEvPos.c:
+    complete
+    .text       start:0x02096ddc end:0x02096e00
+    .data       start:0x020a82b0 end:0x020a82c4
+
+src/auto/Routine_SetEvPosFadeIn.c:
+    complete
+    .text       start:0x0209ab74 end:0x0209abb8
+    .data       start:0x020a8974 end:0x020a898c
+
+src/auto/Routine_SetEvPosMode.c:
+    complete
+    .text       start:0x02099e50 end:0x02099e9c
+    .data       start:0x020a8704 end:0x020a871c
+
+src/auto/Routine_WorldMap2.c:
+    complete
+    .text       start:0x02098710 end:0x020987a4
+    .data       start:0x020a83f4 end:0x020a8408
+
+src/auto/SG_judgeAdvantage.c:
+    complete
+    .text       start:0x0209e39c end:0x0209e578
+    .data       start:0x020a9218 end:0x020a922c
+
+src/auto/SG_setSisetuFree.c:
+    complete
+    .text       start:0x0209e134 end:0x0209e39c
+    .data       start:0x020a9204 end:0x020a9218
+
+src/auto/SafeDisconnect.c:
+    complete
+    .text       start:0x0207bba0 end:0x0207bcb4
+    .data       start:0x020a6a28 end:0x020a6a38
+
+src/auto/ScanParentBeacon.c:
+    complete
+    .text       start:0x0207b4dc end:0x0207b534
+    .data       start:0x020a698c end:0x020a69a0
+
+src/auto/ScanParentBeaconInit.c:
+    complete
+    .text       start:0x0207b7dc end:0x0207b830
+    .data       start:0x020a69dc end:0x020a69f4
+
+src/auto/ScanParentLifeDec.c:
+    complete
+    .text       start:0x0207b6e0 end:0x0207b778
+    .data       start:0x020a69b4 end:0x020a69c8
+
+src/auto/ScriptAlphaNormal.c:
+    complete
+    .text       start:0x02051d88 end:0x02051e48
+    .data       start:0x020a3e24 end:0x020a3e38
+
+src/auto/ScriptAlphaToDis.c:
+    complete
+    .text       start:0x02051ca0 end:0x02051d88
+    .data       start:0x020a3e10 end:0x020a3e24
+
+src/auto/ScrollCheckScreenEdge.c:
+    complete
+    .text       start:0x0208079c end:0x020808a4
+    .data       start:0x020a6dec end:0x020a6e04
+
+src/auto/SearchCanUseObjPalNo.c:
+    complete
+    .text       start:0x0204fb74 end:0x0204fc48
+    .data       start:0x020a389c end:0x020a38b4
+
+src/auto/SearchCanUseVramNo.c:
+    complete
+    .text       start:0x0204fc48 end:0x0204fd70
+    .data       start:0x020a38b4 end:0x020a38c8
+
+src/auto/SearchComObjOneByComno.c:
+    complete
+    .text       start:0x0207c6dc end:0x0207c730
+    .data       start:0x020a6bb4 end:0x020a6bcc
+
+src/auto/SearchModelTypeSt.c:
+    complete
+    .text       start:0x02070320 end:0x02070354
+    .data       start:0x020a5d20 end:0x020a5d34
+
+src/auto/SearchModelTypeStSub.c:
+    complete
+    .text       start:0x02070354 end:0x020703a4
+    .data       start:0x020a5d34 end:0x020a5d4c
+
+src/auto/SearchObjPal.c:
+    complete
+    .text       start:0x0205b040 end:0x0205b088
+    .data       start:0x020a4554 end:0x020a4564
+
+src/auto/SearchObjPat.c:
+    complete
+    .text       start:0x0205afa8 end:0x0205aff0
+    .data       start:0x020a4534 end:0x020a4544
+
+src/auto/SearchSetUpEventOccur.c:
+    complete
+    .text       start:0x02096460 end:0x02096508
+    .data       start:0x020a8214 end:0x020a822c
+
+src/auto/SearchUnitFunc.c:
+    complete
+    .text       start:0x0208e448 end:0x0208e4a0
+    .data       start:0x020a7ba8 end:0x020a7bb8
+
+src/auto/SearchXYforObj.c:
+    complete
+    .text       start:0x020563ec end:0x0205642c
+    .data       start:0x020a40ac end:0x020a40bc
+
+src/auto/Search_UNIT_INFO.c:
+    complete
+    .text       start:0x0209c1c8 end:0x0209c244
+    .data       start:0x020a8e3c end:0x020a8e50
+
+src/auto/SelectByGameOver.c:
+    complete
+    .text       start:0x0207dd7c end:0x0207ddd0
+    .data       start:0x020a6d04 end:0x020a6d18
+
+src/auto/SelectCarisumaChar.c:
+    complete
+    .text       start:0x02099e9c end:0x02099f28
+    .data       start:0x020a871c end:0x020a8730
+
+src/auto/SelectChannel.c:
+    complete
+    .text       start:0x020a0a70 end:0x020a0b64
+    .data       start:0x020aa7e4 end:0x020aa7f4
+
+src/auto/SelectUnitByDrawRect.c:
+    complete
+    .text       start:0x0208a5a0 end:0x0208a758
+    .data       start:0x020a780c end:0x020a7824
+
+src/auto/Send_startTrsTrig.c:
+    complete
+    .text       start:0x0207b194 end:0x0207b1d8
+    .data       start:0x020a68fc end:0x020a6910
+
+src/auto/Set3DAREAmapVIEW.c:
+    complete
+    .text       start:0x020717f4 end:0x02071860
+    .data       start:0x020a5f04 end:0x020a5f18
+
+src/auto/Set3DDefaultMaterial.c:
+    complete
+    .text       start:0x0204e308 end:0x0204e37c
+    .data       start:0x020a2198 end:0x020a21b0
+
+src/auto/Set3DireWazawork.c:
+    complete
+    .text       start:0x020893bc end:0x02089558
+    .data       start:0x020a7768 end:0x020a777c
+
+src/auto/SetATTACK_RagTime.c:
+    complete
+    .text       start:0x02068270 end:0x02068300
+    .data       start:0x020a5428 end:0x020a543c
+
+src/auto/SetActionToATTACK.c:
+    complete
+    .text       start:0x02062014 end:0x020620f4
+    .data       start:0x020a4cb4 end:0x020a4cc8
+
+src/auto/SetAdrsOfModel.c:
+    complete
+    .text       start:0x02070200 end:0x02070320
+    .data       start:0x020a5d10 end:0x020a5d20
+
+src/auto/SetAikyoEffectWithXYZ.c:
+    complete
+    .text       start:0x0209bec8 end:0x0209bf94
+    .data       start:0x020a8dcc end:0x020a8de4
+
+src/auto/SetAikyoEffectXYZ.c:
+    complete
+    .text       start:0x0209bf94 end:0x0209c084
+    .data       start:0x020a8de4 end:0x020a8df8
+
+src/auto/SetAikyoWaza.c:
+    complete
+    .text       start:0x02069c9c end:0x02069e00
+    .data       start:0x020a5678 end:0x020a5688
+
+src/auto/SetAnchorTrs.c:
+    complete
+    .text       start:0x0204f060 end:0x0204f11c
+    .data       start:0x020a2310 end:0x020a2320
+
+src/auto/SetAndGoLoopFlag.c:
+    complete
+    .text       start:0x02077130 end:0x02077180
+    .data       start:0x020a6564 end:0x020a6578
+
+src/auto/SetAreaMapMaskForEnemy.c:
+    complete
+    .text       start:0x020750e8 end:0x020751b4
+    .data       start:0x020a6260 end:0x020a6278
+
+src/auto/SetAroundwork.c:
+    complete
+    .text       start:0x02088688 end:0x02088824
+    .data       start:0x020a76c8 end:0x020a76d8
+
+src/auto/SetAroundworkBoth.c:
+    complete
+    .text       start:0x02088824 end:0x020889b4
+    .data       start:0x020a76d8 end:0x020a76ec
+
+src/auto/SetBOWGUNwork.c:
+    complete
+    .text       start:0x02089098 end:0x0208924c
+    .data       start:0x020a7744 end:0x020a7754
+
+src/auto/SetBssDescNo.c:
+    complete
+    .text       start:0x0207bcb4 end:0x0207bcfc
+    .data       start:0x020a6a38 end:0x020a6a48
+
+src/auto/SetCallBackForVS_Trs.c:
+    complete
+    .text       start:0x0207b8a0 end:0x0207b8d8
+    .data       start:0x020a6a04 end:0x020a6a1c
+
+src/auto/SetCameraPoint.c:
+    complete
+    .text       start:0x0206fe74 end:0x020700d4
+    .data       start:0x020a5cd8 end:0x020a5ce8
+
+src/auto/SetCarisumaEffect4Obj.c:
+    complete
+    .text       start:0x02061e64 end:0x02062014
+    .data       start:0x020a4c9c end:0x020a4cb4
+
+src/auto/SetCarisumaMapAllObj.c:
+    complete
+    .text       start:0x02061c5c end:0x02061db8
+    .data       start:0x020a4c74 end:0x020a4c8c
+
+src/auto/SetCarisumaSkillInShip.c:
+    complete
+    .text       start:0x02069088 end:0x020691c8
+    .data       start:0x020a5570 end:0x020a5588
+
+src/auto/SetClearShipSortieTiming.c:
+    complete
+    .text       start:0x0205f934 end:0x0205f998
+    .data       start:0x020a49c8 end:0x020a49e4
+
+src/auto/SetColorRoll.c:
+    complete
+    .text       start:0x0204f2d4 end:0x0204f390
+    .data       start:0x020a378c end:0x020a379c
+
+src/auto/SetDamageAfterEffect.c:
+    complete
+    .text       start:0x02068780 end:0x0206881c
+    .data       start:0x020a54ac end:0x020a54c4
+
+src/auto/SetDeathCheckForVS.c:
+    complete
+    .text       start:0x0209bdc8 end:0x0209be14
+    .data       start:0x020a8d60 end:0x020a8d74
+
+src/auto/SetDestination.c:
+    complete
+    .text       start:0x0206247c end:0x020624a8
+    .data       start:0x020a4cfc end:0x020a4d0c
+
+src/auto/SetDropItemByData.c:
+    complete
+    .text       start:0x02094170 end:0x020941e4
+    .data       start:0x020a7e8c end:0x020a7ea0
+
+src/auto/SetDropItemBySetNo.c:
+    complete
+    .text       start:0x0209ab2c end:0x0209ab50
+    .data       start:0x020a8950 end:0x020a8964
+
+src/auto/SetETC_TexAndPal.c:
+    complete
+    .text       start:0x0205ec6c end:0x0205ed0c
+    .data       start:0x020a48f0 end:0x020a4904
+
+src/auto/SetEntryflagBeacon.c:
+    complete
+    .text       start:0x0207b418 end:0x0207b460
+    .data       start:0x020a6968 end:0x020a697c
+
+src/auto/SetEventObjPos.c:
+    complete
+    .text       start:0x02096e00 end:0x02096ea0
+    .data       start:0x020a82c4 end:0x020a82d4
+
+src/auto/SetEventObjPosOne.c:
+    complete
+    .text       start:0x02096ea0 end:0x02096f48
+    .data       start:0x020a82d4 end:0x020a82e8
+
+src/auto/SetExtObjPaletteData.c:
+    complete
+    .text       start:0x02067858 end:0x02067904
+    .data       start:0x020a5210 end:0x020a5228
+
+src/auto/SetFirstUNITOnOff.c:
+    complete
+    .text       start:0x0205be74 end:0x0205bed4
+    .data       start:0x020a4644 end:0x020a4658
+
+src/auto/SetFlyArmAOM.c:
+    complete
+    .text       start:0x020889b4 end:0x02088a9c
+    .data       start:0x020a76ec end:0x020a76fc
+
+src/auto/SetFlyArmPal.c:
+    complete
+    .text       start:0x02085c4c end:0x02085cac
+    .data       start:0x020a7540 end:0x020a7550
+
+src/auto/SetFreeScenarioOnOff.c:
+    complete
+    .text       start:0x0209bae8 end:0x0209bb88
+    .data       start:0x020a8cb8 end:0x020a8cd0
+
+src/auto/SetGageKazuOne.c:
+    complete
+    .text       start:0x0206bd84 end:0x0206be28
+    .data       start:0x020a590c end:0x020a591c
+
+src/auto/SetGameConditionForChild.c:
+    complete
+    .text       start:0x0204ec5c end:0x0204eca0
+    .data       start:0x020a226c end:0x020a2288
+
+src/auto/SetGameConditionForParent.c:
+    complete
+    .text       start:0x0204eca0 end:0x0204ece4
+    .data       start:0x020a2288 end:0x020a22a4
+
+src/auto/SetGameTimeMax.c:
+    complete
+    .text       start:0x0209aa50 end:0x0209aa98
+    .data       start:0x020a8914 end:0x020a8924
+
+src/auto/SetHaibokuJouken.c:
+    complete
+    .text       start:0x0209b2b4 end:0x0209b308
+    .data       start:0x020a8af0 end:0x020a8b04
+
+src/auto/SetHataXYfor3D.c:
+    complete
+    .text       start:0x02060984 end:0x020609f4
+    .data       start:0x020a4b54 end:0x020a4b64
+
+src/auto/SetHikusenChainMdl.c:
+    complete
+    .text       start:0x020725a0 end:0x02072624
+    .data       start:0x020a5fcc end:0x020a5fe0
+
+src/auto/SetHikusenMdl.c:
+    complete
+    .text       start:0x020724c8 end:0x02072560
+    .data       start:0x020a5fac end:0x020a5fbc
+
+src/auto/SetHitMarkForDamageSense.c:
+    complete
+    .text       start:0x020596f0 end:0x02059798
+    .data       start:0x020a4430 end:0x020a444c
+
+src/auto/SetHitMarkPal.c:
+    complete
+    .text       start:0x0208b640 end:0x0208b69c
+    .data       start:0x020a7888 end:0x020a7898
+
+src/auto/SetHookCondSt.c:
+    complete
+    .text       start:0x0208ec4c end:0x0208ed78
+    .data       start:0x020a7bf8 end:0x020a7c08
+
+src/auto/SetHookRecover.c:
+    complete
+    .text       start:0x02064400 end:0x020644e8
+    .data       start:0x020a4f3c end:0x020a4f4c
+
+src/auto/SetImage.c:
+    complete
+    .text       start:0x02070a84 end:0x02070b78
+    .data       start:0x020a5e04 end:0x020a5e10
+
+src/auto/SetKAKUTOUwork.c:
+    complete
+    .text       start:0x02088a9c end:0x02088bf4
+    .data       start:0x020a76fc end:0x020a770c
+
+src/auto/SetKUNI_paras.c:
+    complete
+    .text       start:0x0207a13c end:0x0207a200
+    .data       start:0x020a67c4 end:0x020a67d4
+
+src/auto/SetKageTexAndPal.c:
+    complete
+    .text       start:0x0205154c end:0x02051658
+    .data       start:0x020a3d78 end:0x020a3d8c
+
+src/auto/SetLoopFlagAikyoEffect.c:
+    complete
+    .text       start:0x0207703c end:0x02077130
+    .data       start:0x020a654c end:0x020a6564
+
+src/auto/SetLoopFlagForAikyoEffect.c:
+    complete
+    .text       start:0x0209c0e0 end:0x0209c14c
+    .data       start:0x020a8e0c end:0x020a8e28
+
+src/auto/SetMapCanThere.c:
+    complete
+    .text       start:0x02071508 end:0x020715e4
+    .data       start:0x020a5ed0 end:0x020a5ee0
+
+src/auto/SetMissonFlag.c:
+    complete
+    .text       start:0x0209c474 end:0x0209c4cc
+    .data       start:0x020a8e98 end:0x020a8ea8
+
+src/auto/SetNoAnimeObject.c:
+    complete
+    .text       start:0x0206b584 end:0x0206b744
+    .data       start:0x020a5874 end:0x020a5888
+
+src/auto/SetNow3Dhata.c:
+    complete
+    .text       start:0x0208111c end:0x02081318
+    .data       start:0x020a6ec8 end:0x020a6ed8
+
+src/auto/SetNowDownId_a.c:
+    complete
+    .text       start:0x02056b40 end:0x02056ba0
+    .data       start:0x020a4120 end:0x020a4130
+
+src/auto/SetNowDownId_i.c:
+    complete
+    .text       start:0x02056bf4 end:0x02056cb0
+    .data       start:0x020a4140 end:0x020a4150
+
+src/auto/SetObjActionToNONE.c:
+    complete
+    .text       start:0x0205ec20 end:0x0205ec6c
+    .data       start:0x020a48dc end:0x020a48f0
+
+src/auto/SetObjGo.c:
+    complete
+    .text       start:0x020624a8 end:0x020625ec
+    .data       start:0x020a4d0c end:0x020a4d18
+
+src/auto/SetObjIdling.c:
+    complete
+    .text       start:0x0208c7e0 end:0x0208c864
+    .data       start:0x020a7934 end:0x020a7944
+
+src/auto/SetObjPaletteData.c:
+    complete
+    .text       start:0x02067d40 end:0x02067dec
+    .data       start:0x020a5308 end:0x020a531c
+
+src/auto/SetObjTrsDataOne.c:
+    complete
+    .text       start:0x0204ee78 end:0x0204ef8c
+    .data       start:0x020a22e0 end:0x020a22f4
+
+src/auto/SetObjTrsDataOne_forMove.c:
+    complete
+    .text       start:0x0204ef8c end:0x0204f060
+    .data       start:0x020a22f4 end:0x020a2310
+
+src/auto/SetOrderUnit.c:
+    complete
+    .text       start:0x02062c40 end:0x02062c74
+    .data       start:0x020a4df8 end:0x020a4e08
+
+src/auto/SetPalette.c:
+    complete
+    .text       start:0x02070b78 end:0x02070c28
+    .data       start:0x020a5e10 end:0x020a5e1c
+
+src/auto/SetParentChannel.c:
+    complete
+    .text       start:0x0207b234 end:0x0207b274
+    .data       start:0x020a6928 end:0x020a693c
+
+src/auto/SetParentTgid.c:
+    complete
+    .text       start:0x0207b204 end:0x0207b234
+    .data       start:0x020a6918 end:0x020a6928
+
+src/auto/SetPartysIconInAreaMap.c:
+    complete
+    .text       start:0x020603ec end:0x02060510
+    .data       start:0x020a4ab4 end:0x020a4acc
+
+src/auto/SetPlanTimer.c:
+    complete
+    .text       start:0x0209a9c0 end:0x0209aa04
+    .data       start:0x020a88f4 end:0x020a8904
+
+src/auto/SetPolygonAttributeForGame.c:
+    complete
+    .text       start:0x02070cc8 end:0x02070d1c
+    .data       start:0x020a5e40 end:0x020a5e5c
+
+src/auto/SetResultMapReferenceRate.c:
+    complete
+    .text       start:0x0209aae4 end:0x0209ab2c
+    .data       start:0x020a8934 end:0x020a8950
+
+src/auto/SetRoutineByCallGodBeast.c:
+    complete
+    .text       start:0x0209bd68 end:0x0209bda4
+    .data       start:0x020a8d30 end:0x020a8d4c
+
+src/auto/SetSLASHwork.c:
+    complete
+    .text       start:0x02088e04 end:0x02088fa0
+    .data       start:0x020a7720 end:0x020a7730
+
+src/auto/SetSLASHworkBoth.c:
+    complete
+    .text       start:0x02088fa0 end:0x02089098
+    .data       start:0x020a7730 end:0x020a7744
+
+src/auto/SetScenarioNoForResult.c:
+    complete
+    .text       start:0x0209a600 end:0x0209a650
+    .data       start:0x020a8844 end:0x020a885c
+
+src/auto/SetScreenRGB_AengineChangeRGB.c:
+    complete
+    .text       start:0x02074260 end:0x0207430c
+    .data       start:0x020a61bc end:0x020a61dc
+
+src/auto/SetScreenRGB_AengineOn.c:
+    complete
+    .text       start:0x02073f38 end:0x02074164
+    .data       start:0x020a618c end:0x020a61a4
+
+src/auto/SetShipXYZandRot.c:
+    complete
+    .text       start:0x0205dcf4 end:0x0205df10
+    .data       start:0x020a47f0 end:0x020a4804
+
+src/auto/SetSnowAndStonePal.c:
+    complete
+    .text       start:0x0205cad4 end:0x0205cc54
+    .data       start:0x020a46b8 end:0x020a46cc
+
+src/auto/SetStatusIcon.c:
+    complete
+    .text       start:0x0207c08c end:0x0207c1ec
+    .data       start:0x020a6a98 end:0x020a6aa8
+
+src/auto/SetSyouriHaibokuMesNo.c:
+    complete
+    .text       start:0x0208544c end:0x0208553c
+    .data       start:0x020a742c end:0x020a7444
+
+src/auto/SetTableUnitThere.c:
+    complete
+    .text       start:0x020577d0 end:0x02057868
+    .data       start:0x020a41c0 end:0x020a41d4
+
+src/auto/SetTex.c:
+    complete
+    .text       start:0x020586e0 end:0x0205875c
+    .data       start:0x020a4330 end:0x020a4338
+
+src/auto/SetTexPaletteData.c:
+    complete
+    .text       start:0x0205d858 end:0x0205d91c
+    .data       start:0x020a4740 end:0x020a4754
+
+src/auto/SetTitleNameNo.c:
+    complete
+    .text       start:0x0209693c end:0x02096990
+    .data       start:0x020a8250 end:0x020a8260
+
+src/auto/SetToGoThere.c:
+    complete
+    .text       start:0x0208d8b8 end:0x0208db5c
+    .data       start:0x020a7aa4 end:0x020a7ab4
+
+src/auto/SetTouchPosThere.c:
+    complete
+    .text       start:0x02072e48 end:0x02072f7c
+    .data       start:0x020a60a4 end:0x020a60b8
+
+src/auto/SetTrsDataFirstForParent.c:
+    complete
+    .text       start:0x0204ed60 end:0x0204edd0
+    .data       start:0x020a22b4 end:0x020a22d0
+
+src/auto/SetTrsDataForEtc.c:
+    complete
+    .text       start:0x0205aef8 end:0x0205afa8
+    .data       start:0x020a4520 end:0x020a4534
+
+src/auto/SetTrsFlyArm.c:
+    complete
+    .text       start:0x02089ee4 end:0x02089f58
+    .data       start:0x020a77cc end:0x020a77dc
+
+src/auto/SetTrsObjCommand.c:
+    complete
+    .text       start:0x02077c6c end:0x02077cc0
+    .data       start:0x020a6658 end:0x020a666c
+
+src/auto/SetTutorialModeOFF.c:
+    complete
+    .text       start:0x0209a300 end:0x0209a344
+    .data       start:0x020a87c8 end:0x020a87dc
+
+src/auto/SetTutorialModeON.c:
+    complete
+    .text       start:0x0209a2bc end:0x0209a300
+    .data       start:0x020a87b4 end:0x020a87c8
+
+src/auto/SetUD_ST_paras.c:
+    complete
+    .text       start:0x0207a200 end:0x0207a2c4
+    .data       start:0x020a67d4 end:0x020a67e4
+
+src/auto/SetUnitBaseNo.c:
+    complete
+    .text       start:0x0205bed4 end:0x0205c100
+    .data       start:0x020a4658 end:0x020a4668
+
+src/auto/SetUnitIconByAreaMap.c:
+    complete
+    .text       start:0x020601e0 end:0x020602f0
+    .data       start:0x020a4a84 end:0x020a4a9c
+
+src/auto/SetUnitPos4VS.c:
+    complete
+    .text       start:0x02072b2c end:0x02072b8c
+    .data       start:0x020a603c end:0x020a604c
+
+src/auto/SetUnitStatus.c:
+    complete
+    .text       start:0x02059be4 end:0x02059da0
+    .data       start:0x020a44ac end:0x020a44bc
+
+src/auto/SetUnitStatusIcon.c:
+    complete
+    .text       start:0x0205a4c4 end:0x0205a514
+    .data       start:0x020a44f0 end:0x020a4504
+
+src/auto/SetUnitTypeMax.c:
+    complete
+    .text       start:0x0209b9f4 end:0x0209ba5c
+    .data       start:0x020a8c68 end:0x020a8c78
+
+src/auto/SetUnitXZposition.c:
+    complete
+    .text       start:0x02069368 end:0x02069468
+    .data       start:0x020a55c4 end:0x020a55d8
+
+src/auto/SetUpCarisumaSally.c:
+    complete
+    .text       start:0x02099b60 end:0x02099c24
+    .data       start:0x020a86c8 end:0x020a86dc
+
+src/auto/SetUpNikoChanIcon.c:
+    complete
+    .text       start:0x02082be8 end:0x02082ddc
+    .data       start:0x020a711c end:0x020a7130
+
+src/auto/SetUpOneMapObjByFirstPos.c:
+    complete
+    .text       start:0x0205c100 end:0x0205c4f8
+    .data       start:0x020a4668 end:0x020a4684
+
+src/auto/SetUpOneObjByFirstPos.c:
+    complete
+    .text       start:0x0205b86c end:0x0205b8f8
+    .data       start:0x020a460c end:0x020a4624
+
+src/auto/SetUpSenarioScript.c:
+    complete
+    .text       start:0x02094e44 end:0x02094f58
+    .data       start:0x020a7ee4 end:0x020a7ef8
+
+src/auto/SetUseWaza.c:
+    complete
+    .text       start:0x0208ca28 end:0x0208ca9c
+    .data       start:0x020a79a0 end:0x020a79ac
+
+src/auto/SetWaterCantEnter.c:
+    complete
+    .text       start:0x02057be4 end:0x02057c80
+    .data       start:0x020a423c end:0x020a4250
+
+src/auto/ShakeControl.c:
+    complete
+    .text       start:0x02072db8 end:0x02072e48
+    .data       start:0x020a6094 end:0x020a60a4
+
+src/auto/ShipIsAtHook.c:
+    complete
+    .text       start:0x02062794 end:0x020627c4
+    .data       start:0x020a4d50 end:0x020a4d60
+
+src/auto/ShipIsAtHookByKuni.c:
+    complete
+    .text       start:0x020627c4 end:0x02062820
+    .data       start:0x020a4d60 end:0x020a4d74
+
+src/auto/ShitaToShita.c:
+    complete
+    .text       start:0x0206aa3c end:0x0206aab4
+    .data       start:0x020a57b8 end:0x020a57c8
+
+src/auto/SiteRestoreMaskMap.c:
+    complete
+    .text       start:0x02073ac8 end:0x02073bc8
+    .data       start:0x020a6168 end:0x020a617c
+
+src/auto/SiteStockMaskMap.c:
+    complete
+    .text       start:0x02073a40 end:0x02073ac8
+    .data       start:0x020a6154 end:0x020a6168
+
+src/auto/SiteSwitching.c:
+    complete
+    .text       start:0x02098d9c end:0x02098eec
+    .data       start:0x020a8560 end:0x020a8570
+
+src/auto/SprendBomb.c:
+    complete
+    .text       start:0x0208a478 end:0x0208a5a0
+    .data       start:0x020a7800 end:0x020a780c
+
+src/auto/StartForFreeBattle.c:
+    complete
+    .text       start:0x02076c14 end:0x02076cb0
+    .data       start:0x020a64e4 end:0x020a64f8
+
+src/auto/StartMovie.c:
+    complete
+    .text       start:0x0209b75c end:0x0209b7fc
+    .data       start:0x020a8bfc end:0x020a8c08
+
+src/auto/StartPictureEvent.c:
+    complete
+    .text       start:0x0209b7fc end:0x0209b890
+    .data       start:0x020a8c08 end:0x020a8c1c
+
+src/auto/Status2Normal.c:
+    complete
+    .text       start:0x0205a2cc end:0x0205a4c4
+    .data       start:0x020a44e0 end:0x020a44f0
+
+src/auto/StockAikyoEffect.c:
+    complete
+    .text       start:0x020776a4 end:0x02077798
+    .data       start:0x020a65a8 end:0x020a65bc
+
+src/auto/StockAikyoEffectWithAttackID.c:
+    complete
+    .text       start:0x02077664 end:0x020776a4
+    .data       start:0x020a6588 end:0x020a65a8
+
+src/auto/StockCameraPositon.c:
+    complete
+    .text       start:0x02095c8c end:0x02095d20
+    .data       start:0x020a8120 end:0x020a8134
+
+src/auto/StockDataForRetry.c:
+    complete
+    .text       start:0x0209bda4 end:0x0209bdc8
+    .data       start:0x020a8d4c end:0x020a8d60
+
+src/auto/StockNowGameData.c:
+    complete
+    .text       start:0x02076a80 end:0x02076b2c
+    .data       start:0x020a6488 end:0x020a649c
+
+src/auto/StopClearTimer.c:
+    complete
+    .text       start:0x0209a8a4 end:0x0209a8e8
+    .data       start:0x020a88b4 end:0x020a88c4
+
+src/auto/StopMovingGame.c:
+    complete
+    .text       start:0x02096a28 end:0x02096b64
+    .data       start:0x020a8274 end:0x020a8284
+
+src/auto/StopPlanTimer.c:
+    complete
+    .text       start:0x0209a97c end:0x0209a9c0
+    .data       start:0x020a88e4 end:0x020a88f4
+
+src/auto/StoreNowGameData.c:
+    complete
+    .text       start:0x02076b2c end:0x02076b6c
+    .data       start:0x020a649c end:0x020a64b0
+
+src/auto/StoreNowGameDataWithoutResult.c:
+    complete
+    .text       start:0x02076b6c end:0x02076bac
+    .data       start:0x020a64b0 end:0x020a64d0
+
+src/auto/SyncBigTransGo.c:
+    complete
+    .text       start:0x0207a5c0 end:0x0207a634
+    .data       start:0x020a6810 end:0x020a6820
+
+src/auto/TG_BattleRestart.c:
+    complete
+    .text       start:0x0209ca48 end:0x0209cb38
+    .data       start:0x020a90f4 end:0x020a9108
+
+src/auto/TG_deadMotionForEvent.c:
+    complete
+    .text       start:0x0209dd70 end:0x0209de14
+    .data       start:0x020a91a4 end:0x020a91bc
+
+src/auto/TG_eventTitle.c:
+    complete
+    .text       start:0x0209c9fc end:0x0209ca48
+    .data       start:0x020a90e4 end:0x020a90f4
+
+src/auto/TG_partyLookObj_withRelay.c:
+    complete
+    .text       start:0x0209dbf0 end:0x0209dc74
+    .data       start:0x020a9150 end:0x020a916c
+
+src/auto/TG_setElementsBeforeWorldmap.c:
+    complete
+    .text       start:0x0209df1c end:0x0209dff0
+    .data       start:0x020a91d8 end:0x020a91f8
+
+src/auto/TG_setPartyBeforeWorldmap.c:
+    complete
+    .text       start:0x0209de14 end:0x0209df1c
+    .data       start:0x020a91bc end:0x020a91d8
+
+src/auto/TG_setPartyDirection.c:
+    complete
+    .text       start:0x0209dc74 end:0x0209dcf4
+    .data       start:0x020a916c end:0x020a9184
+
+src/auto/TG_setPartyDirection_withRelay.c:
+    complete
+    .text       start:0x0209dcf4 end:0x0209dd70
+    .data       start:0x020a9184 end:0x020a91a4
+
+src/auto/TellToChild_VS_Battle_Endding.c:
+    complete
+    .text       start:0x0209bbe0 end:0x0209bc84
+    .data       start:0x020a8ce8 end:0x020a8d08
+
+src/auto/TensouICON_pallet_B.c:
+    complete
+    .text       start:0x0206af54 end:0x0206b00c
+    .data       start:0x020a583c end:0x020a5850
+
+src/auto/TexPaletteTrans.c:
+    complete
+    .text       start:0x0205d91c end:0x0205d980
+    .data       start:0x020a4754 end:0x020a4764
+
+src/auto/TransBigSizeData.c:
+    complete
+    .text       start:0x0207aa78 end:0x0207ab18
+    .data       start:0x020a6890 end:0x020a68a4
+
+src/auto/TransEnddingPhase.c:
+    complete
+    .text       start:0x0207af30 end:0x0207b09c
+    .data       start:0x020a68c4 end:0x020a68d8
+
+src/auto/TransTex2Vram.c:
+    complete
+    .text       start:0x0205875c end:0x020587ac
+    .data       start:0x020a4338 end:0x020a4348
+
+src/auto/TransTex2VramSub.c:
+    complete
+    .text       start:0x020587ac end:0x02058870
+    .data       start:0x020a4348 end:0x020a435c
+
+src/auto/TrsAikyoEffectToChild.c:
+    complete
+    .text       start:0x0205d668 end:0x0205d764
+    .data       start:0x020a4718 end:0x020a4730
+
+src/auto/TrsAnchorCondition.c:
+    complete
+    .text       start:0x0204e9e0 end:0x0204ea50
+    .data       start:0x020a2228 end:0x020a223c
+
+src/auto/TrsDeathToChild.c:
+    complete
+    .text       start:0x020597e0 end:0x0205987c
+    .data       start:0x020a445c end:0x020a446c
+
+src/auto/TrsEtcDataWork.c:
+    complete
+    .text       start:0x0204eb20 end:0x0204ec10
+    .data       start:0x020a224c end:0x020a225c
+
+src/auto/TrsFlyArmWork.c:
+    complete
+    .text       start:0x0204ea50 end:0x0204eb20
+    .data       start:0x020a223c end:0x020a224c
+
+src/auto/TrsGameWorkInit.c:
+    complete
+    .text       start:0x020778f4 end:0x02077968
+    .data       start:0x020a65dc end:0x020a65ec
+
+src/auto/TrsGameWorkRelease.c:
+    complete
+    .text       start:0x02077968 end:0x020779b4
+    .data       start:0x020a65ec end:0x020a6600
+
+src/auto/TrsGodbeastCallToChild.c:
+    complete
+    .text       start:0x02069e00 end:0x02069e7c
+    .data       start:0x020a5688 end:0x020a56a0
+
+src/auto/TrsMoveAction.c:
+    complete
+    .text       start:0x0204e800 end:0x0204e944
+    .data       start:0x020a2208 end:0x020a2218
+
+src/auto/TrsSetWorkEtc.c:
+    complete
+    .text       start:0x0204e944 end:0x0204e9e0
+    .data       start:0x020a2218 end:0x020a2228
+
+src/auto/UnReadUnitLogic.c:
+    complete
+    .text       start:0x0207285c end:0x020728d0
+    .data       start:0x020a601c end:0x020a602c
+
+src/auto/UnitConsiderContinue.c:
+    complete
+    .text       start:0x02064974 end:0x02064b18
+    .data       start:0x020a4f8c end:0x020a4fa4
+
+src/auto/UnitSelCanOrNot.c:
+    complete
+    .text       start:0x02097810 end:0x0209786c
+    .data       start:0x020a8358 end:0x020a8368
+
+src/auto/UpDownColor.c:
+    complete
+    .text       start:0x0207d4f0 end:0x0207d65c
+    .data       start:0x020a6cd4 end:0x020a6ce0
+
+src/auto/UseObjectSetUp.c:
+    complete
+    .text       start:0x0205caa8 end:0x0205cad4
+    .data       start:0x020a46a8 end:0x020a46b8
+
+src/auto/VS_Battle_Endding.c:
+    complete
+    .text       start:0x0209bc84 end:0x0209bd10
+    .data       start:0x020a8d08 end:0x020a8d1c
+
+src/auto/WH_ChangeSysState.c:
+    complete
+    .text       start:0x0209eee8 end:0x0209ef74
+    .data       start:0x020a9fe8 end:0x020a9ffc
+
+src/auto/WH_End.c:
+    complete
+    .text       start:0x020a118c end:0x020a11f0
+    .data       start:0x020aa908 end:0x020aa910
+
+src/auto/WH_EndScan.c:
+    complete
+    .text       start:0x0209fb28 end:0x0209fb74
+    .data       start:0x020aa38c end:0x020aa398
+
+src/auto/WH_GetBitmap.c:
+    complete
+    .text       start:0x020a0690 end:0x020a06c8
+    .data       start:0x020aa700 end:0x020aa710
+
+src/auto/WH_GetLastError.c:
+    complete
+    .text       start:0x020a0700 end:0x020a0738
+    .data       start:0x020aa724 end:0x020aa734
+
+src/auto/WH_GetLinkLevel.c:
+    complete
+    .text       start:0x020a066c end:0x020a0690
+    .data       start:0x020aa6f0 end:0x020aa700
+
+src/auto/WH_GetMeasureChannel.c:
+    complete
+    .text       start:0x020a09f8 end:0x020a0a70
+    .data       start:0x020aa7cc end:0x020aa7e4
+
+src/auto/WH_GetSystemState.c:
+    complete
+    .text       start:0x020a06c8 end:0x020a0700
+    .data       start:0x020aa710 end:0x020aa724
+
+src/auto/WH_GetWMErrCodeName.c:
+    complete
+    .text       start:0x0209ee54 end:0x0209eea4
+    .data       start:0x020a9fb0 end:0x020a9fc4
+
+src/auto/WH_GetWMStateCodeName.c:
+    complete
+    .text       start:0x0209eea4 end:0x0209eee8
+    .data       start:0x020a9fc4 end:0x020a9fdc
+
+src/auto/WH_IndicateHandler.c:
+    complete
+    .text       start:0x020a0be0 end:0x020a0c18
+    .data       start:0x020aa804 end:0x020aa818
+
+src/auto/WH_Initialize.c:
+    complete
+    .text       start:0x020a0b64 end:0x020a0be0
+    .data       start:0x020aa7f4 end:0x020aa804
+
+src/auto/WH_PortReceiveCallback.c:
+    complete
+    .text       start:0x020a0534 end:0x020a05b8
+    .data       start:0x020aa6a8 end:0x020aa6c0
+
+src/auto/WH_Reset.c:
+    complete
+    .text       start:0x020a0fd0 end:0x020a1030
+    .data       start:0x020aa8b8 end:0x020aa8c4
+
+src/auto/WH_SendData.c:
+    complete
+    .text       start:0x020a0fac end:0x020a0fd0
+    .data       start:0x020aa8ac end:0x020aa8b8
+
+src/auto/WH_SetError.c:
+    complete
+    .text       start:0x0209ef74 end:0x0209efb8
+    .data       start:0x020a9ffc end:0x020aa008
+
+src/auto/WH_SetGgid.c:
+    complete
+    .text       start:0x020a05f8 end:0x020a0630
+    .data       start:0x020aa6d0 end:0x020aa6dc
+
+src/auto/WH_SetReceiver.c:
+    complete
+    .text       start:0x020a0f40 end:0x020a0fac
+    .data       start:0x020aa89c end:0x020aa8ac
+
+src/auto/WH_SetUserGameInfo.c:
+    complete
+    .text       start:0x020a0630 end:0x020a066c
+    .data       start:0x020aa6dc end:0x020aa6f0
+
+src/auto/WH_StartMeasureChannel.c:
+    complete
+    .text       start:0x020a0738 end:0x020a0808
+    .data       start:0x020aa734 end:0x020aa74c
+
+src/auto/WH_StateInEndChild.c:
+    complete
+    .text       start:0x020a02dc end:0x020a032c
+    .data       start:0x020aa60c end:0x020aa620
+
+src/auto/WH_StateInEndChildKeyShare.c:
+    complete
+    .text       start:0x020a01d8 end:0x020a0248
+    .data       start:0x020aa5c0 end:0x020aa5dc
+
+src/auto/WH_StateInEndChildMP.c:
+    complete
+    .text       start:0x020a0248 end:0x020a0290
+    .data       start:0x020aa5dc end:0x020aa5f4
+
+src/auto/WH_StateInEndParent.c:
+    complete
+    .text       start:0x0209f6cc end:0x0209f70c
+    .data       start:0x020aa268 end:0x020aa27c
+
+src/auto/WH_StateInEndParentKeyShare.c:
+    complete
+    .text       start:0x0209f5a0 end:0x0209f61c
+    .data       start:0x020aa200 end:0x020aa21c
+
+src/auto/WH_StateInEndParentMP.c:
+    complete
+    .text       start:0x0209f61c end:0x0209f664
+    .data       start:0x020aa21c end:0x020aa234
+
+src/auto/WH_StateInEndScan.c:
+    complete
+    .text       start:0x0209fb74 end:0x0209fbb4
+    .data       start:0x020aa398 end:0x020aa3ac
+
+src/auto/WH_StateInInitialize.c:
+    complete
+    .text       start:0x020a0c18 end:0x020a0c74
+    .data       start:0x020aa818 end:0x020aa830
+
+src/auto/WH_StateInReset.c:
+    complete
+    .text       start:0x020a0368 end:0x020a03b0
+    .data       start:0x020aa634 end:0x020aa644
+
+src/auto/WH_StateInSetChildWEPKey.c:
+    complete
+    .text       start:0x0209fc58 end:0x0209fcd0
+    .data       start:0x020aa3e8 end:0x020aa404
+
+src/auto/WH_StateInSetMPData.c:
+    complete
+    .text       start:0x020a040c end:0x020a04dc
+    .data       start:0x020aa67c end:0x020aa690
+
+src/auto/WH_StateInSetParentParam.c:
+    complete
+    .text       start:0x0209efb8 end:0x0209f010
+    .data       start:0x020aa008 end:0x020aa024
+
+src/auto/WH_StateInSetParentWEPKey.c:
+    complete
+    .text       start:0x0209f08c end:0x0209f104
+    .data       start:0x020aa040 end:0x020aa05c
+
+src/auto/WH_StateInStartChild.c:
+    complete
+    .text       start:0x0209fd40 end:0x0209fdfc
+    .data       start:0x020aa47c end:0x020aa494
+
+src/auto/WH_StateInStartChildKeyShare.c:
+    complete
+    .text       start:0x020a0168 end:0x020a01d8
+    .data       start:0x020aa5a0 end:0x020aa5c0
+
+src/auto/WH_StateInStartChildMP.c:
+    complete
+    .text       start:0x0209ff8c end:0x020a000c
+    .data       start:0x020aa514 end:0x020aa52c
+
+src/auto/WH_StateInStartParent.c:
+    complete
+    .text       start:0x0209f154 end:0x0209f1c4
+    .data       start:0x020aa078 end:0x020aa090
+
+src/auto/WH_StateInStartParentKeyShare.c:
+    complete
+    .text       start:0x0209f554 end:0x0209f5a0
+    .data       start:0x020aa1c0 end:0x020aa1e0
+
+src/auto/WH_StateInStartParentMP.c:
+    complete
+    .text       start:0x0209f374 end:0x0209f418
+    .data       start:0x020aa164 end:0x020aa17c
+
+src/auto/WH_StateOutEnd.c:
+    complete
+    .text       start:0x020a05b8 end:0x020a05f8
+    .data       start:0x020aa6c0 end:0x020aa6d0
+
+src/auto/WH_StateOutEndChild.c:
+    complete
+    .text       start:0x020a032c end:0x020a0368
+    .data       start:0x020aa620 end:0x020aa634
+
+src/auto/WH_StateOutEndChildMP.c:
+    complete
+    .text       start:0x020a0290 end:0x020a02dc
+    .data       start:0x020aa5f4 end:0x020aa60c
+
+src/auto/WH_StateOutEndParent.c:
+    complete
+    .text       start:0x0209f70c end:0x0209f748
+    .data       start:0x020aa27c end:0x020aa294
+
+src/auto/WH_StateOutEndParentMP.c:
+    complete
+    .text       start:0x0209f664 end:0x0209f6cc
+    .data       start:0x020aa250 end:0x020aa268
+
+src/auto/WH_StateOutEndScan.c:
+    complete
+    .text       start:0x0209fbb4 end:0x0209fc58
+    .data       start:0x020aa3d4 end:0x020aa3e8
+
+src/auto/WH_StateOutInitialize.c:
+    complete
+    .text       start:0x020a0c74 end:0x020a0cdc
+    .data       start:0x020aa830 end:0x020aa848
+
+src/auto/WH_StateOutMeasureChannel.c:
+    complete
+    .text       start:0x020a08cc end:0x020a09c0
+    .data       start:0x020aa784 end:0x020aa7a0
+
+src/auto/WH_StateOutReset.c:
+    complete
+    .text       start:0x020a03b0 end:0x020a040c
+    .data       start:0x020aa644 end:0x020aa658
+
+src/auto/WH_StateOutSetChildWEPKey.c:
+    complete
+    .text       start:0x0209fcd0 end:0x0209fd40
+    .data       start:0x020aa434 end:0x020aa450
+
+src/auto/WH_StateOutSetMPData.c:
+    complete
+    .text       start:0x020a04dc end:0x020a0534
+    .data       start:0x020aa690 end:0x020aa6a8
+
+src/auto/WH_StateOutSetParentParam.c:
+    complete
+    .text       start:0x0209f010 end:0x0209f08c
+    .data       start:0x020aa024 end:0x020aa040
+
+src/auto/WH_StateOutSetParentWEPKey.c:
+    complete
+    .text       start:0x0209f104 end:0x0209f154
+    .data       start:0x020aa05c end:0x020aa078
+
+src/auto/WH_StateOutStartChild.c:
+    complete
+    .text       start:0x0209fdfc end:0x0209ff8c
+    .data       start:0x020aa4fc end:0x020aa514
+
+src/auto/WHi_MeasureChannel.c:
+    complete
+    .text       start:0x020a09c0 end:0x020a09f8
+    .data       start:0x020aa7a0 end:0x020aa7b4
+
+src/auto/WaitInShipMode.c:
+    complete
+    .text       start:0x0209a0cc end:0x0209a134
+    .data       start:0x020a8780 end:0x020a8790
+
+src/auto/WaitShipInnerToBtlField.c:
+    complete
+    .text       start:0x0209a3bc end:0x0209a424
+    .data       start:0x020a87f0 end:0x020a8808
+
+src/auto/WaitSyncAikyoEffect.c:
+    complete
+    .text       start:0x02095814 end:0x02095888
+    .data       start:0x020a8084 end:0x020a8098
+
+src/auto/WaitSyncAlphaChange.c:
+    complete
+    .text       start:0x0209c14c end:0x0209c1c8
+    .data       start:0x020a8e28 end:0x020a8e3c
+
+src/auto/WaitSyncBattle.c:
+    complete
+    .text       start:0x02096268 end:0x020962f8
+    .data       start:0x020a81e8 end:0x020a81f8
+
+src/auto/WaitSyncCamera.c:
+    complete
+    .text       start:0x020961fc end:0x02096268
+    .data       start:0x020a81d8 end:0x020a81e8
+
+src/auto/WaitSyncCase.c:
+    complete
+    .text       start:0x02095b60 end:0x02095bc8
+    .data       start:0x020a80e0 end:0x020a80f0
+
+src/auto/WaitSyncCaseWithTwoPara.c:
+    complete
+    .text       start:0x02095bc8 end:0x02095c38
+    .data       start:0x020a80f0 end:0x020a8108
+
+src/auto/WaitSyncCounter.c:
+    complete
+    .text       start:0x02095aa4 end:0x02095b60
+    .data       start:0x020a80d0 end:0x020a80e0
+
+src/auto/WaitSyncCounterTouch.c:
+    complete
+    .text       start:0x02095980 end:0x02095aa4
+    .data       start:0x020a80b8 end:0x020a80d0
+
+src/auto/WaitSyncMessageEnd.c:
+    complete
+    .text       start:0x02096134 end:0x020961d4
+    .data       start:0x020a81b0 end:0x020a81c4
+
+src/auto/WaitSyncSelectForGameOver.c:
+    complete
+    .text       start:0x0209b058 end:0x0209b0cc
+    .data       start:0x020a8a8c end:0x020a8aa8
+
+src/auto/WaitSyncTouch.c:
+    complete
+    .text       start:0x02095888 end:0x020958b4
+    .data       start:0x020a8098 end:0x020a80a8
+
+src/auto/WaitSyncTouchOrder.c:
+    complete
+    .text       start:0x0209a344 end:0x0209a3bc
+    .data       start:0x020a87dc end:0x020a87f0
+
+src/auto/WaitSyncTouchXY.c:
+    complete
+    .text       start:0x020958b4 end:0x02095980
+    .data       start:0x020a80a8 end:0x020a80b8
+
+src/auto/WaitSyncUnit.c:
+    complete
+    .text       start:0x02095794 end:0x02095814
+    .data       start:0x020a8074 end:0x020a8084
+
+src/auto/WazaRingSound.c:
+    complete
+    .text       start:0x0205d764 end:0x0205d858
+    .data       start:0x020a4730 end:0x020a4740
+
+src/auto/WhatNoEquipSeirei.c:
+    complete
+    .text       start:0x020999b4 end:0x02099a14
+    .data       start:0x020a86a0 end:0x020a86b4
+
+src/auto/ana_InitDisplay3D.c:
+    complete
+    .text       start:0x020757e8 end:0x02075814
+    .data       start:0x020a62dc end:0x020a62f0
+
+src/auto/ana_InitVRAM.c:
+    complete
+    .text       start:0x020715e4 end:0x0207166c
+    .data       start:0x020a5ee0 end:0x020a5ef0
+
+src/auto/animationAllP_Obj.c:
+    complete
+    .text       start:0x020550b4 end:0x02055120
+    .data       start:0x020a3fc8 end:0x020a3fdc
+
+src/auto/calcHitRate.c:
+    complete
+    .text       start:0x020934ec end:0x02093530
+    .data       start:0x020a7e40 end:0x020a7e4c
+
+src/auto/calcUnitSikai.c:
+    complete
+    .text       start:0x02093fdc end:0x02094034
+    .data       start:0x020a7e58 end:0x020a7e68
+
+src/auto/cameraTargetIconOFF.c:
+    complete
+    .text       start:0x02099fc0 end:0x0209a024
+    .data       start:0x020a8758 end:0x020a876c
+
+src/auto/cameraTargetIconON.c:
+    complete
+    .text       start:0x02099f7c end:0x02099fc0
+    .data       start:0x020a8744 end:0x020a8758
+
+src/auto/changeAnchoMode.c:
+    complete
+    .text       start:0x02052014 end:0x020520c0
+    .data       start:0x020a3e84 end:0x020a3e94
+
+src/auto/changeAnimationObjByMoveLook.c:
+    complete
+    .text       start:0x02053aa4 end:0x02053b94
+    .data       start:0x020a3ecc end:0x020a3eec
+
+src/auto/changeAreaCenterPos.c:
+    complete
+    .text       start:0x020802e0 end:0x020803a8
+    .data       start:0x020a6da4 end:0x020a6db8
+
+src/auto/changeDireForMove.c:
+    complete
+    .text       start:0x02051a68 end:0x02051afc
+    .data       start:0x020a3dbc end:0x020a3dd0
+
+src/auto/changeHpUpDown.c:
+    complete
+    .text       start:0x02059a74 end:0x02059b58
+    .data       start:0x020a4484 end:0x020a4494
+
+src/auto/changeOcc.c:
+    complete
+    .text       start:0x0208c060 end:0x0208c0c8
+    .data       start:0x020a7904 end:0x020a7910
+
+src/auto/changeOccWithKihon.c:
+    complete
+    .text       start:0x0208c0c8 end:0x0208c148
+    .data       start:0x020a7910 end:0x020a7924
+
+src/auto/changeParamVS.c:
+    complete
+    .text       start:0x0207a2c4 end:0x0207a494
+    .data       start:0x020a67e4 end:0x020a67f4
+
+src/auto/changePosByPos.c:
+    complete
+    .text       start:0x020821ec end:0x020822c8
+    .data       start:0x020a7064 end:0x020a7074
+
+src/auto/changePutModeP_Obj.c:
+    complete
+    .text       start:0x020547a8 end:0x02054814
+    .data       start:0x020a3f74 end:0x020a3f88
+
+src/auto/changePutObjByRect.c:
+    complete
+    .text       start:0x02053dcc end:0x02053e30
+    .data       start:0x020a3f14 end:0x020a3f28
+
+src/auto/changeUnitPatNo.c:
+    complete
+    .text       start:0x020552b8 end:0x020553a8
+    .data       start:0x020a3ff0 end:0x020a4000
+
+src/auto/checkBoxIn.c:
+    complete
+    .text       start:0x02056a0c end:0x02056a98
+    .data       start:0x020a4104 end:0x020a4110
+
+src/auto/checkCanSeeUnit.c:
+    complete
+    .text       start:0x02098c38 end:0x02098c6c
+    .data       start:0x020a8528 end:0x020a8538
+
+src/auto/checkCanSeeUnitByUser.c:
+    complete
+    .text       start:0x02068bfc end:0x02068c88
+    .data       start:0x020a5524 end:0x020a553c
+
+src/auto/checkConnect.c:
+    complete
+    .text       start:0x02079f90 end:0x02079ff4
+    .data       start:0x020a6788 end:0x020a6798
+
+src/auto/checkConnectParent.c:
+    complete
+    .text       start:0x0207bcfc end:0x0207bd80
+    .data       start:0x020a6a48 end:0x020a6a5c
+
+src/auto/checkEndOrderPos.c:
+    complete
+    .text       start:0x0208e2f8 end:0x0208e3bc
+    .data       start:0x020a7b84 end:0x020a7b98
+
+src/auto/checkHookStatus.c:
+    complete
+    .text       start:0x0208effc end:0x0208f0f0
+    .data       start:0x020a7c44 end:0x020a7c54
+
+src/auto/checkIsThereShip.c:
+    complete
+    .text       start:0x020989ec end:0x02098aa8
+    .data       start:0x020a84d8 end:0x020a84ec
+
+src/auto/checkMakeEndShisetu.c:
+    complete
+    .text       start:0x0209b558 end:0x0209b588
+    .data       start:0x020a8bac end:0x020a8bc0
+
+src/auto/checkRectPosCamp.c:
+    complete
+    .text       start:0x02098ce8 end:0x02098d9c
+    .data       start:0x020a854c end:0x020a8560
+
+src/auto/checkRectPosUnit.c:
+    complete
+    .text       start:0x02098c6c end:0x02098ce8
+    .data       start:0x020a8538 end:0x020a854c
+
+src/auto/checkUnitKazuInShip.c:
+    complete
+    .text       start:0x0208eec8 end:0x0208ef88
+    .data       start:0x020a7c18 end:0x020a7c2c
+
+src/auto/chgUpDownIconBrightBengine.c:
+    complete
+    .text       start:0x020685a4 end:0x02068640
+    .data       start:0x020a5460 end:0x020a547c
+
+src/auto/convertPlane1bitToFULL.c:
+    complete
+    .text       start:0x02064dc4 end:0x02064df8
+    .data       start:0x020a4ff4 end:0x020a500c
+
+src/auto/countDeathByCharNo.c:
+    complete
+    .text       start:0x020680a0 end:0x020680f0
+    .data       start:0x020a53c0 end:0x020a53d4
+
+src/auto/countNoUseTexPal.c:
+    complete
+    .text       start:0x0204ff9c end:0x0204fff8
+    .data       start:0x020a3900 end:0x020a3914
+
+src/auto/countingWaitCondForUnit.c:
+    complete
+    .text       start:0x02067054 end:0x02067118
+    .data       start:0x020a51a4 end:0x020a51bc
+
+src/auto/covertVCtoPlane1bit.c:
+    complete
+    .text       start:0x02064cc4 end:0x02064d6c
+    .data       start:0x020a4fcc end:0x020a4fe0
+
+src/auto/deleteComObj.c:
+    complete
+    .text       start:0x0207bff0 end:0x0207c030
+    .data       start:0x020a6a78 end:0x020a6a88
+
+src/auto/deleteComObjByComno.c:
+    complete
+    .text       start:0x0207c588 end:0x0207c5ac
+    .data       start:0x020a6b40 end:0x020a6b54
+
+src/auto/deleteComObjByComnoOther.c:
+    complete
+    .text       start:0x0207c4e0 end:0x0207c504
+    .data       start:0x020a6b08 end:0x020a6b24
+
+src/auto/deleteComObjByComnoRect.c:
+    complete
+    .text       start:0x0207c61c end:0x0207c640
+    .data       start:0x020a6b6c end:0x020a6b84
+
+src/auto/deleteComObjByPutflag.c:
+    complete
+    .text       start:0x0207c8ec end:0x0207c910
+    .data       start:0x020a6c3c end:0x020a6c54
+
+src/auto/deleteComObjBySt.c:
+    complete
+    .text       start:0x0207c980 end:0x0207c9a4
+    .data       start:0x020a6c70 end:0x020a6c84
+
+src/auto/deleteComObjOne.c:
+    complete
+    .text       start:0x0207c030 end:0x0207c08c
+    .data       start:0x020a6a88 end:0x020a6a98
+
+src/auto/deleteComObjOneByComno.c:
+    complete
+    .text       start:0x0207c5ac end:0x0207c61c
+    .data       start:0x020a6b54 end:0x020a6b6c
+
+src/auto/deleteComObjOneByComnoOther.c:
+    complete
+    .text       start:0x0207c504 end:0x0207c588
+    .data       start:0x020a6b24 end:0x020a6b40
+
+src/auto/deleteComObjOneByComnoRect.c:
+    complete
+    .text       start:0x0207c640 end:0x0207c6b8
+    .data       start:0x020a6b84 end:0x020a6ba0
+
+src/auto/deleteComObjOneByPutflag.c:
+    complete
+    .text       start:0x0207c910 end:0x0207c980
+    .data       start:0x020a6c54 end:0x020a6c70
+
+src/auto/deleteCompasIcon.c:
+    complete
+    .text       start:0x020809e0 end:0x02080a20
+    .data       start:0x020a6e28 end:0x020a6e3c
+
+src/auto/deleteGaiaIcon.c:
+    complete
+    .text       start:0x02081bec end:0x02081c54
+    .data       start:0x020a6fc0 end:0x020a6fd0
+
+src/auto/deleteGetRECTIcon.c:
+    complete
+    .text       start:0x020821ac end:0x020821ec
+    .data       start:0x020a7050 end:0x020a7064
+
+src/auto/deleteHataIcon.c:
+    complete
+    .text       start:0x020825a0 end:0x0208260c
+    .data       start:0x020a70a4 end:0x020a70b4
+
+src/auto/deleteSelectCancelBtn.c:
+    complete
+    .text       start:0x02081e00 end:0x02081e40
+    .data       start:0x020a700c end:0x020a7024
+
+src/auto/deleteShipIcon.c:
+    complete
+    .text       start:0x020820d0 end:0x02082110
+    .data       start:0x020a7030 end:0x020a7040
+
+src/auto/deleteTexByBefore.c:
+    complete
+    .text       start:0x02058634 end:0x02058678
+    .data       start:0x020a4304 end:0x020a4318
+
+src/auto/deleteTouchPosIcon.c:
+    complete
+    .text       start:0x02072f7c end:0x02072fcc
+    .data       start:0x020a60b8 end:0x020a60cc
+
+src/auto/deleteTrentoIcon.c:
+    complete
+    .text       start:0x02081920 end:0x02081988
+    .data       start:0x020a6f8c end:0x020a6fa0
+
+src/auto/deleteUPDOWNIcon.c:
+    complete
+    .text       start:0x02080a20 end:0x02080a60
+    .data       start:0x020a6e3c end:0x020a6e50
+
+src/auto/delete_SyouriHaibokuJouken.c:
+    complete
+    .text       start:0x0209b41c end:0x0209b440
+    .data       start:0x020a8b54 end:0x020a8b70
+
+src/auto/delete__MISSION_COMPLETE.c:
+    complete
+    .text       start:0x0209afc0 end:0x0209afe4
+    .data       start:0x020a8a20 end:0x020a8a3c
+
+src/auto/delete__MISSION_GAMEOVER.c:
+    complete
+    .text       start:0x0209b02c end:0x0209b058
+    .data       start:0x020a8a70 end:0x020a8a8c
+
+src/auto/delete__MISSION_START.c:
+    complete
+    .text       start:0x0209af28 end:0x0209afc0
+    .data       start:0x020a8a08 end:0x020a8a20
+
+src/auto/distanceForBattle.c:
+    complete
+    .text       start:0x0208c8f4 end:0x0208c944
+    .data       start:0x020a7954 end:0x020a7968
+
+src/auto/distanceForRecover.c:
+    complete
+    .text       start:0x020644e8 end:0x020645c8
+    .data       start:0x020a4f4c end:0x020a4f60
+
+src/auto/evenOrOdd.c:
+    complete
+    .text       start:0x0209c9c4 end:0x0209c9fc
+    .data       start:0x020a90d8 end:0x020a90e4
+
+src/auto/gameDataControlVS.c:
+    complete
+    .text       start:0x02075e5c end:0x02076168
+    .data       start:0x020a635c end:0x020a6370
+
+src/auto/getComIcon.c:
+    complete
+    .text       start:0x0207ca78 end:0x0207cb74
+    .data       start:0x020a6cac end:0x020a6cb8
+
+src/auto/getComIconRect.c:
+    complete
+    .text       start:0x0207cb74 end:0x0207cc80
+    .data       start:0x020a6cb8 end:0x020a6cc8
+
+src/auto/getErrForSetEntry.c:
+    complete
+    .text       start:0x0207b3ec end:0x0207b418
+    .data       start:0x020a6954 end:0x020a6968
+
+src/auto/getNewPattern.c:
+    complete
+    .text       start:0x0204e410 end:0x0204e5a0
+    .data       start:0x020a21cc end:0x020a21dc
+
+src/auto/getNewPatternPalette.c:
+    complete
+    .text       start:0x0204e5a0 end:0x0204e714
+    .data       start:0x020a21dc end:0x020a21f4
+
+src/auto/getOneSelUnit.c:
+    complete
+    .text       start:0x02061a0c end:0x02061aa4
+    .data       start:0x020a4c30 end:0x020a4c40
+
+src/auto/get_UnitOfFunc.c:
+    complete
+    .text       start:0x0208e53c end:0x0208e958
+    .data       start:0x020a7bd8 end:0x020a7be8
+
+src/auto/iconCommandEffect.c:
+    complete
+    .text       start:0x0207dc5c end:0x0207dd7c
+    .data       start:0x020a6cf0 end:0x020a6d04
+
+src/auto/is_thereFriendOfAbnormal.c:
+    complete
+    .text       start:0x0208e01c end:0x0208e180
+    .data       start:0x020a7b48 end:0x020a7b64
+
+src/auto/is_thereFriendOfAbnormalInSite.c:
+    complete
+    .text       start:0x0208e180 end:0x0208e2f8
+    .data       start:0x020a7b64 end:0x020a7b84
+
+src/auto/is_thereFriendOfHalfHP.c:
+    complete
+    .text       start:0x0208dc4c end:0x0208ddb0
+    .data       start:0x020a7ae0 end:0x020a7af8
+
+src/auto/is_thereFriendOfHalfHPInSite.c:
+    complete
+    .text       start:0x0208ddb0 end:0x0208df2c
+    .data       start:0x020a7af8 end:0x020a7b18
+
+src/auto/materialAlphaForShip.c:
+    complete
+    .text       start:0x0207079c end:0x020707fc
+    .data       start:0x020a5de0 end:0x020a5df8
+
+src/auto/mtx_Concat.c:
+    complete
+    .text       start:0x02050b50 end:0x02050f38
+    .data       start:0x020a39ec end:0x020a39f8
+
+src/auto/mtx_Copy.c:
+    complete
+    .text       start:0x02050abc end:0x02050b50
+    .data       start:0x020a39e0 end:0x020a39ec
+
+src/auto/mtx_Scale.c:
+    complete
+    .text       start:0x02050f38 end:0x02050f98
+    .data       start:0x020a39f8 end:0x020a3a04
+
+src/auto/mtx_Translate.c:
+    complete
+    .text       start:0x02050f98 end:0x02050ff0
+    .data       start:0x020a3a04 end:0x020a3a14
+
+src/auto/objSetDistance.c:
+    complete
+    .text       start:0x02056f14 end:0x020573c0
+    .data       start:0x020a418c end:0x020a419c
+
+src/auto/objSetDistanceForFly.c:
+    complete
+    .text       start:0x020573c0 end:0x02057534
+    .data       start:0x020a419c end:0x020a41b4
+
+src/auto/oneStatueSetDireByEyePos.c:
+    complete
+    .text       start:0x02053cf4 end:0x02053dcc
+    .data       start:0x020a3ef8 end:0x020a3f14
+
+src/auto/putAllMap_Object.c:
+    complete
+    .text       start:0x0206a42c end:0x0206a460
+    .data       start:0x020a5768 end:0x020a577c
+
+src/auto/putBoxArrowBox.c:
+    complete
+    .text       start:0x0206d3b4 end:0x0206d46c
+    .data       start:0x020a5b28 end:0x020a5b38
+
+src/auto/putBoxShadowAddSub.c:
+    complete
+    .text       start:0x0206fca4 end:0x0206fd90
+    .data       start:0x020a5ca4 end:0x020a5cb8
+
+src/auto/rectCutModel.c:
+    complete
+    .text       start:0x0206e660 end:0x0206e96c
+    .data       start:0x020a5bf4 end:0x020a5c04
+
+src/auto/redrawUnitConditionHpKazu.c:
+    complete
+    .text       start:0x02080b10 end:0x02080b84
+    .data       start:0x020a6e64 end:0x020a6e80
+
+src/auto/releaseUnitIconWorkOne.c:
+    complete
+    .text       start:0x0205fdc4 end:0x0205fe24
+    .data       start:0x020a4a48 end:0x020a4a60
+
+src/auto/searchGundanLeaderObj.c:
+    complete
+    .text       start:0x0205db70 end:0x0205dbf4
+    .data       start:0x020a47c8 end:0x020a47e0
+
+src/auto/searchHookSamePosObj.c:
+    complete
+    .text       start:0x02057b48 end:0x02057be4
+    .data       start:0x020a4224 end:0x020a423c
+
+src/auto/searchSamePosObj.c:
+    complete
+    .text       start:0x02057868 end:0x02057934
+    .data       start:0x020a41d4 end:0x020a41e8
+
+src/auto/searchSamePosObjWithoutFloor.c:
+    complete
+    .text       start:0x02057ac0 end:0x02057b48
+    .data       start:0x020a4204 end:0x020a4224
+
+src/auto/setFirstGameCondition.c:
+    complete
+    .text       start:0x02079ff4 end:0x0207a098
+    .data       start:0x020a6798 end:0x020a67b0
+
+src/auto/setMaskShadow.c:
+    complete
+    .text       start:0x0206fd90 end:0x0206fde8
+    .data       start:0x020a5cb8 end:0x020a5cc8
+
+src/auto/setObjParaAllFirst.c:
+    complete
+    .text       start:0x0207a098 end:0x0207a13c
+    .data       start:0x020a67b0 end:0x020a67c4
+
+src/auto/setP_ObjTextureFlyArm.c:
+    complete
+    .text       start:0x020867f0 end:0x020868e4
+    .data       start:0x020a75e0 end:0x020a75f8
+
+src/auto/setShadowPol.c:
+    complete
+    .text       start:0x0206fde8 end:0x0206fe74
+    .data       start:0x020a5cc8 end:0x020a5cd8
+
+src/auto/trsCommandNeed.c:
+    complete
+    .text       start:0x02077b74 end:0x02077c18
+    .data       start:0x020a6634 end:0x020a6644
+
+src/auto/trsCommandNeedInit.c:
+    complete
+    .text       start:0x02077ad0 end:0x02077b74
+    .data       start:0x020a6620 end:0x020a6634

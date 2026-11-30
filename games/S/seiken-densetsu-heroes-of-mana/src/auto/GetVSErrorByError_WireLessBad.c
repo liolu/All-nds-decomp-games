@@ -1,0 +1,49 @@
+/* compiler: 2.0/sp1p5 -profile */
+#include "m2c.h"
+
+typedef struct G {
+    u8 pad[0xa40];
+    s32 mode;
+    u8 pad2[4];
+    u32 : 31;
+    u32 top : 1;
+} G;
+
+extern s32 data_ov000_0204d460;
+extern G data_ov121_020f1b60;
+extern void func_ov121_020eea10(void);
+extern void func_ov121_020ee4b0(s32, s32);
+extern s32 func_ov121_020eeb78(void);
+extern s32 func_02016fd8(void);
+extern s32 func_02016ff4(s32);
+extern void func_ov121_020ee468(s32);
+extern void func_ov121_020ee220(s32, s32);
+extern s32 func_ov121_020e7db8(void);
+
+void GetVSErrorByError_WireLessBad(void) {
+    s32 r;
+    if (data_ov000_0204d460 != 0) {
+        if (data_ov121_020f1b60.top != 0) {
+            func_ov121_020eea10();
+        }
+        if (data_ov121_020f1b60.mode == 1) {
+            func_ov121_020ee4b0(0, 0x6b);
+            do {
+                r = func_ov121_020eeb78();
+            } while (r == 0 || r == 14);
+            func_ov121_020eea10();
+        } else {
+            if (func_02016fd8() == 0) {
+                s32 one = 1;
+                while (func_02016ff4(one) != 1) {
+                }
+            }
+            func_ov121_020ee468(0x80000);
+            func_ov121_020ee220(0x80000, 0x40000000);
+            do {
+                r = func_ov121_020e7db8();
+            } while (r == 0 || r == 14);
+            func_ov121_020ee468(0x80000);
+        }
+    }
+}

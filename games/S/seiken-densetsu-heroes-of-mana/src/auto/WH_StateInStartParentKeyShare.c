@@ -1,0 +1,21 @@
+/* compiler: 2.0/sp1p5 -profile */
+#include "m2c.h"
+
+s32 func_0201cbec(M2C_UNK *, M2C_UNK);         /* extern */
+M2C_UNK WH_ChangeSysState(M2C_UNK);               /* extern */
+M2C_UNK WH_SetError();                      /* extern */
+extern M2C_UNK data_ov003_020aa1c0;
+extern M2C_UNK data_ov003_020b2680;
+
+s32 WH_StateInStartParentKeyShare(void) {
+    M2C_UNK var_r0;
+
+    WH_ChangeSysState(6);
+    if (func_0201cbec(&data_ov003_020b2680, 0xD) == 0) {
+        var_r0 = 1;
+    } else {
+        WH_SetError();
+        var_r0 = 0;
+    }
+    return var_r0;
+}

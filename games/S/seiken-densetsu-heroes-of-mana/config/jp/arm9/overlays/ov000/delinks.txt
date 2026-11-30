@@ -509,3 +509,253 @@ src/auto/getIconObjAnimeData.c:
     complete
     .text       start:0x0204319c end:0x020431f0
     .data       start:0x0204c844 end:0x0204c858
+
+src/auto/AddDiscoveryItemToBag.c:
+    complete
+    .text       start:0x02043d44 end:0x02043e94
+    .data       start:0x0204c8a0 end:0x0204c8b8
+
+src/auto/AnaGameLoadAndWorkInit.c:
+    complete
+    .text       start:0x020407d8 end:0x02040904
+    .data       start:0x0204c548 end:0x0204c560
+
+src/auto/AnaGameUnLoad.c:
+    complete
+    .text       start:0x02040904 end:0x02040950
+    .data       start:0x0204c560 end:0x0204c570
+
+src/auto/BGM_Change.c:
+    complete
+    .text       start:0x02042564 end:0x020425d8
+    .data       start:0x0204c6f8 end:0x0204c704
+
+src/auto/BGM_Fade.c:
+    complete
+    .text       start:0x02042754 end:0x020427e4
+    .data       start:0x0204c760 end:0x0204c76c
+
+src/auto/BGM_volume.c:
+    complete
+    .text       start:0x02042620 end:0x02042644
+    .data       start:0x0204c72c end:0x0204c738
+
+src/auto/ChgNumIPLtoUseFont.c:
+    complete
+    .text       start:0x0204c290 end:0x0204c3b0
+    .data       start:0x0204d440 end:0x0204d454
+
+src/auto/ClearBtlBgVramMap.c:
+    complete
+    .text       start:0x0204a4f4 end:0x0204a554
+    .data       start:0x0204d2fc end:0x0204d310
+
+src/auto/CorrectData2PlayerVS.c:
+    complete
+    .text       start:0x0204157c end:0x0204193c
+    .data       start:0x0204c5e8 end:0x0204c600
+
+src/auto/CountSetUpEventOccur.c:
+    complete
+    .text       start:0x02045358 end:0x020453b0
+    .data       start:0x0204c970 end:0x0204c988
+
+src/auto/CutFromPartner.c:
+    complete
+    .text       start:0x0203ffcc end:0x0203fff8
+    .data       start:0x0204c440 end:0x0204c450
+
+src/auto/DeleteMessageNextIcon.c:
+    complete
+    .text       start:0x0204aecc end:0x0204af34
+    .data       start:0x0204d3a8 end:0x0204d3c0
+
+src/auto/DeleteNameByNoAnimeObj.c:
+    complete
+    .text       start:0x02048cf8 end:0x02048da8
+    .data       start:0x0204d240 end:0x0204d258
+
+src/auto/DeleteNameByNoAnimeObjByID.c:
+    complete
+    .text       start:0x02048da8 end:0x02048e60
+    .data       start:0x0204d258 end:0x0204d274
+
+src/auto/Ds_initBeforeOverLay.c:
+    complete
+    .text       start:0x0203e520 end:0x0203e55c
+    .data       start:0x0204c418 end:0x0204c430
+
+src/auto/GameSoftReset.c:
+    complete
+    .text       start:0x02042644 end:0x02042670
+    .data       start:0x0204c738 end:0x0204c748
+
+src/auto/GetEndSelNoFromKO.c:
+    complete
+    .text       start:0x020405b8 end:0x020405e4
+    .data       start:0x0204c4d4 end:0x0204c4e8
+
+src/auto/GetEndSelNoFromOYA.c:
+    complete
+    .text       start:0x020405e4 end:0x02040610
+    .data       start:0x0204c4e8 end:0x0204c4fc
+
+src/auto/GetKeyAndTouch.c:
+    complete
+    .text       start:0x02042374 end:0x0204239c
+    .data       start:0x0204c6a4 end:0x0204c6b4
+
+src/auto/GetPanelTouch.c:
+    complete
+    .text       start:0x0204239c end:0x0204242c
+    .data       start:0x0204c6b4 end:0x0204c6c4
+
+src/auto/GetVSErrorByError_WireLessBad.c:
+    complete
+    .text       start:0x020404dc end:0x020405b8
+    .data       start:0x0204c4b4 end:0x0204c4d4
+
+src/auto/InformationCuttingTrs.c:
+    complete
+    .text       start:0x02040728 end:0x02040798
+    .data       start:0x0204c520 end:0x0204c538
+
+src/auto/InitAnaGlobalWork.c:
+    complete
+    .text       start:0x020419d0 end:0x02041bb8
+    .data       start:0x0204c618 end:0x0204c62c
+
+src/auto/LocGetUpdateParent.c:
+    complete
+    .text       start:0x02040610 end:0x0204064c
+    .data       start:0x0204c4fc end:0x0204c510
+
+src/auto/MesWindowScrollIn.c:
+    complete
+    .text       start:0x02046f04 end:0x02047028
+    .data       start:0x0204d158 end:0x0204d16c
+
+src/auto/PutSelectIconInMes.c:
+    complete
+    .text       start:0x0204c1e0 end:0x0204c290
+    .data       start:0x0204d42c end:0x0204d440
+
+src/auto/ReadAnaFileNowSeekPos.c:
+    complete
+    .text       start:0x02042dac end:0x02042df4
+    .data       start:0x0204c7e0 end:0x0204c7f8
+
+src/auto/ReadAnaFileOfsSize.c:
+    complete
+    .text       start:0x02042d28 end:0x02042dac
+    .data       start:0x0204c7cc end:0x0204c7e0
+
+src/auto/ReleaseRetryData.c:
+    complete
+    .text       start:0x0204482c end:0x02044894
+    .data       start:0x0204c914 end:0x0204c928
+
+src/auto/ReleaseSenarioScript.c:
+    complete
+    .text       start:0x0204193c end:0x020419d0
+    .data       start:0x0204c600 end:0x0204c618
+
+src/auto/ReleaseShipInPara.c:
+    complete
+    .text       start:0x02042c18 end:0x02042c98
+    .data       start:0x0204c7ac end:0x0204c7c0
+
+src/auto/RestoreLoadGameDataOnlyKuni0Item.c:
+    complete
+    .text       start:0x02043e94 end:0x02043ed0
+    .data       start:0x0204c8b8 end:0x0204c8dc
+
+src/auto/RestoreLoadGameDataWithoutResult.c:
+    complete
+    .text       start:0x02043c3c end:0x02043d44
+    .data       start:0x0204c87c end:0x0204c8a0
+
+src/auto/RestoreRetryData.c:
+    complete
+    .text       start:0x020447ec end:0x0204482c
+    .data       start:0x0204c900 end:0x0204c914
+
+src/auto/Ring_SoundEffect.c:
+    complete
+    .text       start:0x020425d8 end:0x020425fc
+    .data       start:0x0204c704 end:0x0204c718
+
+src/auto/Sample_SeparateOfAfterBattle.c:
+    complete
+    .text       start:0x02040950 end:0x02040c20
+    .data       start:0x0204c570 end:0x0204c590
+
+src/auto/SetAnaIntr.c:
+    complete
+    .text       start:0x020421d4 end:0x02042248
+    .data       start:0x0204c678 end:0x0204c684
+
+src/auto/SetCutTrsMode.c:
+    complete
+    .text       start:0x02040798 end:0x020407d8
+    .data       start:0x0204c538 end:0x0204c548
+
+src/auto/SetNormalMessageFrame.c:
+    complete
+    .text       start:0x02046c6c end:0x02046dd8
+    .data       start:0x0204d130 end:0x0204d148
+
+src/auto/SetPaletteDataToVram.c:
+    complete
+    .text       start:0x02046a30 end:0x02046b04
+    .data       start:0x0204d108 end:0x0204d120
+
+src/auto/StockRetryData.c:
+    complete
+    .text       start:0x020447a4 end:0x020447ec
+    .data       start:0x0204c8f0 end:0x0204c900
+
+src/auto/Stop_SoundEffect.c:
+    complete
+    .text       start:0x020425fc end:0x02042620
+    .data       start:0x0204c718 end:0x0204c72c
+
+src/auto/TouchWorkClear.c:
+    complete
+    .text       start:0x02042474 end:0x020424c8
+    .data       start:0x0204c6d4 end:0x0204c6e4
+
+src/auto/WindowVramUpdate.c:
+    complete
+    .text       start:0x020487b4 end:0x02048844
+    .data       start:0x0204d1f0 end:0x0204d204
+
+src/auto/ana_InitCommon.c:
+    complete
+    .text       start:0x020420f8 end:0x020421d4
+    .data       start:0x0204c668 end:0x0204c678
+
+src/auto/deleteUseStringSt.c:
+    complete
+    .text       start:0x020491c0 end:0x02049208
+    .data       start:0x0204d284 end:0x0204d298
+
+src/auto/getIconObjPalData.c:
+    complete
+    .text       start:0x02043148 end:0x0204319c
+    .data       start:0x0204c830 end:0x0204c844
+
+src/auto/new_LowLevelWork.c:
+    complete
+    .text       start:0x02042248 end:0x020422e8
+    .data       start:0x0204c684 end:0x0204c698
+
+src/auto/panelOpenRoutine.c:
+    complete
+    .text       start:0x02042a9c end:0x02042c18
+    .data       start:0x0204c798 end:0x0204c7ac
+
+src/auto/release_AnaGlobalWork.c:
+    complete
+    .text       start:0x02041bb8 end:0x02041f64
+    .data       start:0x0204c62c end:0x0204c644

@@ -1,0 +1,15 @@
+/* compiler: 2.0/sp1p5 -profile */
+typedef struct {
+    char p[0x760];
+    unsigned f : 1;
+    unsigned r : 31;
+} G;
+extern G *data_ov000_0204d468;
+extern int CheckMoveLookPos(void);
+extern void func_0200e138(int);
+void WaitSyncCamera(void) {
+    while (!CheckMoveLookPos()) {
+        data_ov000_0204d468->f = 0;
+        func_0200e138(0);
+    }
+}

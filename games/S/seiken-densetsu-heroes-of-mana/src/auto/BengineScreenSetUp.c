@@ -1,0 +1,33 @@
+/* compiler: 2.0/sp1p5 -profile */
+#include "m2c.h"
+extern void func_02009d38(s32);
+extern void func_02009cbc(s32);
+extern void func_020094cc(s32);
+extern void func_02009c30(s32);
+extern void InitOfAreaMap(void);
+extern void AreaMapRoll(void);
+extern void func_0200af18(s32 *, s32, s32, s32, s32);
+extern u8 *data_ov000_0204d468;
+extern u8 *data_ov000_0204d46c;
+
+void BengineScreenSetUp(void) {
+    func_02009d38(4);
+    func_02009cbc(8);
+    *(volatile s32 *) 0x04001000 = (*(volatile s32 *) 0x04001000 & 0xFFCFFFEF) | 0x200010;
+    func_020094cc(3);
+    *(u16 *) (data_ov000_0204d46c + 0x604) = 0x1c;
+    *(volatile s32 *) 0x04001000 = (*(volatile s32 *) 0x04001000 & ~0x1F00) | (*(u16 *) (data_ov000_0204d46c + 0x604) << 8);
+    func_02009c30(0x80);
+    *(s32 *) (data_ov000_0204d468 + 0x480)            = 0x06204000;
+    *(s32 *) (data_ov000_0204d468 + 0x484)            = 0x06210000;
+    *(s32 *) (data_ov000_0204d468 + 0x488)            = 0x05000400;
+    *(volatile u16 *) 0x0400100E                      = (*(volatile u16 *) 0x0400100E & 0x43) | 0x4810;
+    *(volatile u16 *) 0x0400100C                      = (*(volatile u16 *) 0x0400100C & 0x43) | 0xA08;
+    **(volatile s16 **) (data_ov000_0204d468 + 0x488) = 0x3000;
+    *(volatile u16 *) 0x0400100C                      = (*(volatile u16 *) 0x0400100C & ~3) | 2;
+    *(volatile u16 *) 0x0400100E                      = (*(volatile u16 *) 0x0400100E & ~3) | 3;
+    InitOfAreaMap();
+    AreaMapRoll();
+    *(volatile s32 *) 0x04001000 = *(volatile s32 *) 0x04001000 & ~0xE000;
+    func_0200af18((s32 *) 0x04001050, 4, 8, 0x10, 8);
+}

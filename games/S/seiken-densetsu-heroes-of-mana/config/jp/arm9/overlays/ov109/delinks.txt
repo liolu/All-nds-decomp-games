@@ -266,3 +266,323 @@ src/auto/checkMakeUnitKazuByRace.c:
     complete
     .text       start:0x020df8c8 end:0x020df96c
     .data       start:0x020e4ef4 end:0x020e4f0c
+
+src/auto/AengineSetUpForShipInner.c:
+    complete
+    .text       start:0x020dcfdc end:0x020dd45c
+    .data       start:0x020e4cb4 end:0x020e4cd0
+
+src/auto/BengineSetUpForShipInner.c:
+    complete
+    .text       start:0x020dd45c end:0x020dd78c
+    .data       start:0x020e4cd0 end:0x020e4cec
+
+src/auto/ChangeObjAnimeInShipAeng.c:
+    complete
+    .text       start:0x020e170c end:0x020e177c
+    .data       start:0x020e5130 end:0x020e514c
+
+src/auto/DeleteCancelButtonInShip.c:
+    complete
+    .text       start:0x020def5c end:0x020defb8
+    .data       start:0x020e4e28 end:0x020e4e44
+
+src/auto/DeleteCommonIconInShip.c:
+    complete
+    .text       start:0x020df588 end:0x020df638
+    .data       start:0x020e4e88 end:0x020e4ea0
+
+src/auto/DeleteConfirmationInShip.c:
+    complete
+    .text       start:0x020ddc18 end:0x020ddd30
+    .data       start:0x020e4d28 end:0x020e4d44
+
+src/auto/DeleteDeleteWinInShip.c:
+    complete
+    .text       start:0x020dedb8 end:0x020deec0
+    .data       start:0x020e4df8 end:0x020e4e10
+
+src/auto/DeleteHelpInShip.c:
+    complete
+    .text       start:0x020dd8e4 end:0x020dd9e4
+    .data       start:0x020e4cfc end:0x020e4d10
+
+src/auto/DeleteMakingGage.c:
+    complete
+    .text       start:0x020e21dc end:0x020e226c
+    .data       start:0x020e5204 end:0x020e5218
+
+src/auto/DeleteMakingGageByPos.c:
+    complete
+    .text       start:0x020e213c end:0x020e21dc
+    .data       start:0x020e51ec end:0x020e5204
+
+src/auto/DeleteSecchiIconGaiaKazuKazu.c:
+    complete
+    .text       start:0x020e166c end:0x020e170c
+    .data       start:0x020e5110 end:0x020e5130
+
+src/auto/DeleteShinjuHouseSel.c:
+    complete
+    .text       start:0x020e2534 end:0x020e2598
+    .data       start:0x020e525c end:0x020e5274
+
+src/auto/DeleteShisetuIcon.c:
+    complete
+    .text       start:0x020df888 end:0x020df8c8
+    .data       start:0x020e4ee0 end:0x020e4ef4
+
+src/auto/DeleteShisetuUnitName.c:
+    complete
+    .text       start:0x020e1360 end:0x020e13d4
+    .data       start:0x020e50c8 end:0x020e50e0
+
+src/auto/DeleteUnitStatusInShip.c:
+    complete
+    .text       start:0x020de8ac end:0x020de9fc
+    .data       start:0x020e4db4 end:0x020e4dcc
+
+src/auto/FinishMakeUnit.c:
+    complete
+    .text       start:0x020dcbf0 end:0x020dcc5c
+    .data       start:0x020e4c5c end:0x020e4c6c
+
+src/auto/FinishMakeUnitBefore.c:
+    complete
+    .text       start:0x020dcce4 end:0x020dcd30
+    .data       start:0x020e4c7c end:0x020e4c94
+
+src/auto/GetEmptyUnitWorkInShipWithPos.c:
+    complete
+    .text       start:0x020e0808 end:0x020e086c
+    .data       start:0x020e5010 end:0x020e5030
+
+src/auto/GetMakingUnit.c:
+    complete
+    .text       start:0x020dcd30 end:0x020dcde4
+    .data       start:0x020e4c94 end:0x020e4ca4
+
+src/auto/GetPosNoInShisetuIconList.c:
+    complete
+    .text       start:0x020df70c end:0x020df7c8
+    .data       start:0x020e4eb0 end:0x020e4ecc
+
+src/auto/GetShisetuBoardPos.c:
+    complete
+    .text       start:0x020e4a4c end:0x020e4af0
+    .data       start:0x020e5478 end:0x020e548c
+
+src/auto/GetShisetuNo.c:
+    complete
+    .text       start:0x020e0e74 end:0x020e0f38
+    .data       start:0x020e5070 end:0x020e5080
+
+src/auto/InShipRoutine.c:
+    complete
+    .text       start:0x020dc600 end:0x020dcbf0
+    .data       start:0x020e4c4c end:0x020e4c5c
+
+src/auto/MomentTouchPanelActionInShip.c:
+    complete
+    .text       start:0x020e2d68 end:0x020e3104
+    .data       start:0x020e53d0 end:0x020e53f0
+
+src/auto/MoveShipShake.c:
+    complete
+    .text       start:0x020e29c4 end:0x020e2ac8
+    .data       start:0x020e5308 end:0x020e5318
+
+src/auto/PutCancelButtonInShip.c:
+    complete
+    .text       start:0x020deec0 end:0x020def5c
+    .data       start:0x020e4e10 end:0x020e4e28
+
+src/auto/PutCarisumaSkill.c:
+    complete
+    .text       start:0x020e265c end:0x020e26fc
+    .data       start:0x020e52a8 end:0x020e52bc
+
+src/auto/PutCarisumaSkillNamePlate.c:
+    complete
+    .text       start:0x020e2840 end:0x020e28c4
+    .data       start:0x020e52d4 end:0x020e52f0
+
+src/auto/PutDeleteWinInShip.c:
+    complete
+    .text       start:0x020dec84 end:0x020dedb8
+    .data       start:0x020e4de4 end:0x020e4df8
+
+src/auto/PutHelpInShip.c:
+    complete
+    .text       start:0x020dd78c end:0x020dd8e4
+    .data       start:0x020e4cec end:0x020e4cfc
+
+src/auto/PutListBlackPlane.c:
+    complete
+    .text       start:0x020dfbec end:0x020dfc70
+    .data       start:0x020e4f34 end:0x020e4f48
+
+src/auto/PutListRelifeIcon.c:
+    complete
+    .text       start:0x020e1860 end:0x020e1a00
+    .data       start:0x020e515c end:0x020e5170
+
+src/auto/PutOffButton.c:
+    complete
+    .text       start:0x020e48b0 end:0x020e4928
+    .data       start:0x020e5438 end:0x020e5448
+
+src/auto/PutSecchiIconGaiaKazuKazu.c:
+    complete
+    .text       start:0x020e13d4 end:0x020e15c8
+    .data       start:0x020e50e0 end:0x020e50fc
+
+src/auto/PutShinjuHouseSel.c:
+    complete
+    .text       start:0x020e2440 end:0x020e2534
+    .data       start:0x020e5248 end:0x020e525c
+
+src/auto/PutShisetuIcon.c:
+    complete
+    .text       start:0x020df638 end:0x020df70c
+    .data       start:0x020e4ea0 end:0x020e4eb0
+
+src/auto/PutTouchWaitIconInShip.c:
+    complete
+    .text       start:0x020e2598 end:0x020e2620
+    .data       start:0x020e5274 end:0x020e528c
+
+src/auto/ReadShipsCompFile.c:
+    complete
+    .text       start:0x020de400 end:0x020de44c
+    .data       start:0x020e4d8c end:0x020e4da0
+
+src/auto/ReadShipsFile.c:
+    complete
+    .text       start:0x020de3b4 end:0x020de400
+    .data       start:0x020e4d7c end:0x020e4d8c
+
+src/auto/RedrawCoseByKazu.c:
+    complete
+    .text       start:0x020e15c8 end:0x020e166c
+    .data       start:0x020e50fc end:0x020e5110
+
+src/auto/ReleaseDataInShip.c:
+    complete
+    .text       start:0x020ddfd0 end:0x020de25c
+    .data       start:0x020e4d54 end:0x020e4d68
+
+src/auto/ReleaseUnitListGraData.c:
+    complete
+    .text       start:0x020e1bc0 end:0x020e1c08
+    .data       start:0x020e5180 end:0x020e5198
+
+src/auto/ReleaseUnitListGraDataOne.c:
+    complete
+    .text       start:0x020e1c08 end:0x020e1cd8
+    .data       start:0x020e5198 end:0x020e51b4
+
+src/auto/ReleaseUpFactoryData.c:
+    complete
+    .text       start:0x020e0414 end:0x020e04fc
+    .data       start:0x020e4fcc end:0x020e4fe4
+
+src/auto/ReleaseUpUnit256Data.c:
+    complete
+    .text       start:0x020e086c end:0x020e0988
+    .data       start:0x020e5030 end:0x020e5048
+
+src/auto/SetFactoryMakeInWorld.c:
+    complete
+    .text       start:0x020e1018 end:0x020e1220
+    .data       start:0x020e509c end:0x020e50b4
+
+src/auto/SetTouchPosThereInShip.c:
+    complete
+    .text       start:0x020e2ac8 end:0x020e2bb8
+    .data       start:0x020e5318 end:0x020e5330
+
+src/auto/SetUnitMakeInWorld.c:
+    complete
+    .text       start:0x020e226c end:0x020e23a8
+    .data       start:0x020e5218 end:0x020e522c
+
+src/auto/SetUpEffectForCreate.c:
+    complete
+    .text       start:0x020e04fc end:0x020e0600
+    .data       start:0x020e4fe4 end:0x020e4ffc
+
+src/auto/UpDownColorShisetu.c:
+    complete
+    .text       start:0x020e0da4 end:0x020e0e74
+    .data       start:0x020e505c end:0x020e5070
+
+src/auto/changeMoveLeftOneChar.c:
+    complete
+    .text       start:0x020e4928 end:0x020e49d8
+    .data       start:0x020e5448 end:0x020e5460
+
+src/auto/changeMoveRightOneChar.c:
+    complete
+    .text       start:0x020e49d8 end:0x020e4a4c
+    .data       start:0x020e5460 end:0x020e5478
+
+src/auto/changeShisetuPosBoard.c:
+    complete
+    .text       start:0x020dfeb0 end:0x020e002c
+    .data       start:0x020e4f74 end:0x020e4f8c
+
+src/auto/changeUnitListSel.c:
+    complete
+    .text       start:0x020e1cd8 end:0x020e1d88
+    .data       start:0x020e51b4 end:0x020e51c8
+
+src/auto/checkMakeUnitKazu.c:
+    complete
+    .text       start:0x020df96c end:0x020df9d0
+    .data       start:0x020e4f0c end:0x020e4f20
+
+src/auto/chgPalData.c:
+    complete
+    .text       start:0x020e0308 end:0x020e0414
+    .data       start:0x020e4fc0 end:0x020e4fcc
+
+src/auto/deleteTouchPosIconInShip.c:
+    complete
+    .text       start:0x020e2bb8 end:0x020e2c08
+    .data       start:0x020e5330 end:0x020e534c
+
+src/auto/deleteTouchWaitIconInShip.c:
+    complete
+    .text       start:0x020e2620 end:0x020e265c
+    .data       start:0x020e528c end:0x020e52a8
+
+src/auto/oneLoopInShip.c:
+    complete
+    .text       start:0x020dcde4 end:0x020dcfdc
+    .data       start:0x020e4ca4 end:0x020e4cb4
+
+src/auto/putOneSelUnitKazuIcon.c:
+    complete
+    .text       start:0x020dfc70 end:0x020dfd2c
+    .data       start:0x020e4f48 end:0x020e4f60
+
+src/auto/putOneShisetuIcon.c:
+    complete
+    .text       start:0x020df7c8 end:0x020df888
+    .data       start:0x020e4ecc end:0x020e4ee0
+
+src/auto/putOneUnitIcon.c:
+    complete
+    .text       start:0x020e1a00 end:0x020e1bc0
+    .data       start:0x020e5170 end:0x020e5180
+
+src/auto/touchIconEffectInShip.c:
+    complete
+    .text       start:0x020e2c08 end:0x020e2c4c
+    .data       start:0x020e539c end:0x020e53b4
+
+src/auto/touchIconEffectInShipCom.c:
+    complete
+    .text       start:0x020e2c4c end:0x020e2d68
+    .data       start:0x020e53b4 end:0x020e53d0

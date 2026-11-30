@@ -1,0 +1,11 @@
+/* compiler: 2.0/sp1p5 -profile */
+#include "m2c.h"
+extern void *data_ov003_020b11c8;
+void *func_0200f948(u32, s32, s32);
+void func_02010e50(s16, void *, s32);
+void TrsGameWorkInit(s32 n) {
+    if (data_ov003_020b11c8 == 0) {
+        data_ov003_020b11c8 = func_0200f948(0, -1, n << 4);
+    }
+    func_02010e50(0, data_ov003_020b11c8, n << 4);
+}

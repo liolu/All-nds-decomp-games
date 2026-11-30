@@ -1,0 +1,24 @@
+/* compiler: 2.0/sp1p5 -profile */
+#include "m2c.h"
+
+extern u8 data_ov003_020b22e0[];
+extern u8 data_ov003_020b36e0[];
+extern u8 data_ov003_020aa658[];
+extern void WH_StateOutSetMPData(void);
+s32 func_0201b890(void *cb, s32 a, s32 b, s32 c, u16 d, u16 e, u16 f);
+void func_0200f058(u8 *p, s32 n);
+char *WH_GetWMErrCodeName(s32 code);
+
+s32 WH_StateInSetMPData(s32 arg0, s32 arg1, s32 arg2) {
+    s32 ret;
+
+    func_0200f058(data_ov003_020b36e0, *(s32 *) (data_ov003_020b22e0 + 0x28));
+    ret = func_0201b890(WH_StateOutSetMPData, arg2, arg0, arg1, 0xFFFF, 0xE, 2);
+    if (ret != 2) {
+        if (*(s32 *) (data_ov003_020b22e0 + 0x18) != 0) {
+            ((void (*)(u8 *, char *)) * (s32 *) (data_ov003_020b22e0 + 0x18))(data_ov003_020aa658, WH_GetWMErrCodeName(ret));
+        }
+        return 0;
+    }
+    return 1;
+}
