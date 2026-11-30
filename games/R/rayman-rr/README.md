@@ -23,11 +23,11 @@ to extract assets from.
 ## Progress
 
 <!-- progress:start -->
-`███████████░░░░░░░░░` **53.13%** of the code matched · data 100.00% · 2823/3608 functions
+`███████████░░░░░░░░░` **53.25%** of the code matched · data 100.00% · 2825/3608 functions
 
 | Part of the code | Files | Functions | Share of all code |
 |---|---|---|---|
-| Auto-matched (raw m2c output, to clean up) | 2222 | 2224/2224 | 43.26% |
+| Auto-matched (raw m2c output, to clean up) | 2224 | 2226/2226 | 43.38% |
 | Reused from other decompilations, not merged into files yet | 177 | 177/177 | 5.09% |
 | NitroSDK (Nintendo's system library) | 237 | 268/268 | 2.79% |
 | MSL (C standard library) | 38 | 47/47 | 0.87% |
