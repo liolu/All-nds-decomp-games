@@ -2,7 +2,7 @@
 /* _ll_sdiv from https://github.com/tangosdev/sm64ds-decomp src/_ll_sdiv.c (license: MIT), reused by tools/donor_match.py */
 extern int _s32_div_f(int num, int den);
 // clang-format off
-asm long long func_020b2620(long long num, long long den)
+asm long long _ll_sdiv(long long num, long long den)
 {
     stmdb sp!, {r4, r5, r6, r7, r11, r12, lr}
     eor r4, r1, r3

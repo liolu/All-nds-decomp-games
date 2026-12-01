@@ -5,7 +5,7 @@ typedef struct Q {
     s64 t;
     u8 f;
 } Q;
-s32 func_020b25c8(s64, s32, s32);
+s32 _ll_udiv(s64, s32, s32);
 extern s64 data_020d516c;
 extern s64 data_020d5174;
 s32 func_0201f640(u8 *p) {
@@ -20,5 +20,5 @@ s32 func_0201f640(u8 *p) {
         d = data_020d5174;
     }
     d = d - q->t;
-    return func_020b25c8(d << 6, 0x82EA, 0);
+    return _ll_udiv(d << 6, 0x82EA, 0);
 }

@@ -9214,7 +9214,7 @@ M2C_UNK func_020b1c94(M2C_UNK, M2C_UNK);
 M2C_UNK func_020b2180(M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_020b25c8
-M2C_UNK func_020b25c8(void);
+M2C_UNK _ll_udiv(void);
 #endif
 #ifndef M2C_SELF_func_020b29dc
 M2C_UNK _u32_div_f(M2C_UNK, M2C_UNK);
