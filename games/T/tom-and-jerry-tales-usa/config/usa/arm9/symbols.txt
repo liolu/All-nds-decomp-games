@@ -1966,7 +1966,6 @@ data_0206411c kind:data(any) addr:0x0206411c
 data_02064124 kind:data(any) addr:0x02064124
 data_02064130 kind:data(any) addr:0x02064130
 data_02064140 kind:data(any) addr:0x02064140
-data_02064152 kind:data(any) addr:0x02064152
 data_02064164 kind:data(any) addr:0x02064164
 data_020641b8 kind:data(any) addr:0x020641b8
 data_020641d8 kind:data(any) addr:0x020641d8
@@ -1991,14 +1990,12 @@ data_0206906c kind:data(any) addr:0x0206906c
 data_02069090 kind:data(any) addr:0x02069090
 data_02069110 kind:data(any) addr:0x02069110
 data_02069210 kind:data(any) addr:0x02069210
-data_02069215 kind:data(any) addr:0x02069215
 data_02069220 kind:data(any) addr:0x02069220
 data_02069230 kind:data(any) addr:0x02069230
 data_02069240 kind:data(any) addr:0x02069240
 data_02069250 kind:data(any) addr:0x02069250
 data_02069260 kind:data(any) addr:0x02069260
 data_02069270 kind:data(any) addr:0x02069270
-.p__sinit_02063d04 kind:data(word) addr:0x02069280
 data_020692a0 kind:data(any) addr:0x020692a0
 data_020692a4 kind:data(any) addr:0x020692a4
 data_020692c0 kind:data(any) addr:0x020692c0
@@ -2521,7 +2518,6 @@ data_0206b0e0 kind:data(any) addr:0x0206b0e0
 data_0206b0fc kind:data(any) addr:0x0206b0fc
 data_0206b11c kind:data(any) addr:0x0206b11c
 data_0206b138 kind:data(any) addr:0x0206b138
-data_0206b13e kind:data(any) addr:0x0206b13e
 data_0206b144 kind:data(any) addr:0x0206b144
 data_0206b15c kind:data(any) addr:0x0206b15c
 data_0206b174 kind:data(any) addr:0x0206b174
@@ -3151,7 +3147,6 @@ data_0206e6a8 kind:bss addr:0x0206e6a8
 data_0206e6b4 kind:bss addr:0x0206e6b4
 data_0206e6cc kind:bss addr:0x0206e6cc
 data_0206e6d4 kind:bss addr:0x0206e6d4
-data_0206e6da kind:bss addr:0x0206e6da
 data_0206e714 kind:bss addr:0x0206e714
 data_0206e778 kind:bss addr:0x0206e778
 data_0206e790 kind:bss addr:0x0206e790
@@ -3159,7 +3154,6 @@ data_0206e79c kind:bss addr:0x0206e79c
 data_0206e7ac kind:bss addr:0x0206e7ac
 data_0206e7c8 kind:bss addr:0x0206e7c8
 data_0206e9c8 kind:bss addr:0x0206e9c8
-data_0206e9ca kind:bss addr:0x0206e9ca
 data_0206e9d8 kind:bss addr:0x0206e9d8
 data_0206e9ec kind:bss addr:0x0206e9ec
 data_0206e9f4 kind:bss addr:0x0206e9f4
@@ -3172,15 +3166,12 @@ data_0206fc8c kind:bss addr:0x0206fc8c
 data_0206fd38 kind:bss addr:0x0206fd38
 data_02070da0 kind:bss addr:0x02070da0
 data_02070db8 kind:bss addr:0x02070db8
-data_020714d5 kind:bss addr:0x020714d5
 data_020714f0 kind:bss addr:0x020714f0
-data_02080fdf kind:bss addr:0x02080fdf
 data_02086a68 kind:bss addr:0x02086a68
 data_02086a78 kind:bss addr:0x02086a78
 data_02086a88 kind:bss addr:0x02086a88
 data_02086aa0 kind:bss addr:0x02086aa0
 data_02086ae8 kind:bss addr:0x02086ae8
-data_02086aeb kind:bss addr:0x02086aeb
 data_02086af4 kind:bss addr:0x02086af4
 data_02086b04 kind:bss addr:0x02086b04
 data_02086b08 kind:bss addr:0x02086b08
@@ -3191,7 +3182,6 @@ data_02086c60 kind:bss addr:0x02086c60
 data_02086ca0 kind:bss addr:0x02086ca0
 data_02086ce0 kind:bss addr:0x02086ce0
 data_02086ce8 kind:bss addr:0x02086ce8
-data_02086ce9 kind:bss addr:0x02086ce9
 data_02086d0c kind:bss addr:0x02086d0c
 data_02086d1c kind:bss addr:0x02086d1c
 data_02086d5c kind:bss addr:0x02086d5c
@@ -3209,10 +3199,6 @@ data_02086dec kind:bss addr:0x02086dec
 data_02086df4 kind:bss addr:0x02086df4
 data_02086df8 kind:bss addr:0x02086df8
 data_02086f88 kind:bss addr:0x02086f88
-data_02086f8f kind:bss addr:0x02086f8f
-data_02086f92 kind:bss addr:0x02086f92
-data_02086f93 kind:bss addr:0x02086f93
-data_02086f9a kind:bss addr:0x02086f9a
 data_02086f9c kind:bss addr:0x02086f9c
 data_02086f9e kind:bss addr:0x02086f9e
 data_02086fa0 kind:bss addr:0x02086fa0
@@ -3240,7 +3226,6 @@ data_02087078 kind:bss addr:0x02087078
 data_0208707c kind:bss addr:0x0208707c
 data_0208707d kind:bss addr:0x0208707d
 data_02087080 kind:bss addr:0x02087080
-data_02087082 kind:bss addr:0x02087082
 data_020870c8 kind:bss addr:0x020870c8
 data_02087118 kind:bss addr:0x02087118
 data_02087168 kind:bss addr:0x02087168
@@ -3272,7 +3257,6 @@ data_02087458 kind:bss addr:0x02087458
 data_0208745c kind:bss addr:0x0208745c
 data_0208745e kind:bss addr:0x0208745e
 data_02087460 kind:bss addr:0x02087460
-data_02087462 kind:bss addr:0x02087462
 data_02087463 kind:bss addr:0x02087463
 data_02087464 kind:bss addr:0x02087464
 data_02087465 kind:bss addr:0x02087465
@@ -3286,7 +3270,6 @@ data_02087470 kind:bss addr:0x02087470
 data_02087471 kind:bss addr:0x02087471
 data_02087472 kind:bss addr:0x02087472
 data_02087474 kind:bss addr:0x02087474
-data_02087476 kind:bss addr:0x02087476
 data_02087588 kind:bss addr:0x02087588
 data_020875d8 kind:bss addr:0x020875d8
 data_020875e0 kind:bss addr:0x020875e0
@@ -3347,7 +3330,6 @@ data_02087e90 kind:bss addr:0x02087e90
 data_02087eb0 kind:bss addr:0x02087eb0
 data_02087ed0 kind:bss addr:0x02087ed0
 data_02087ed4 kind:bss addr:0x02087ed4
-data_02087ed6 kind:bss addr:0x02087ed6
 data_02087f58 kind:bss addr:0x02087f58
 data_02087f60 kind:bss addr:0x02087f60
 data_02087f70 kind:bss addr:0x02087f70
@@ -3363,7 +3345,6 @@ data_020880d8 kind:bss addr:0x020880d8
 data_02088158 kind:bss addr:0x02088158
 data_02088178 kind:bss addr:0x02088178
 data_02088198 kind:bss addr:0x02088198
-data_02088199 kind:bss addr:0x02088199
 data_020881b8 kind:bss addr:0x020881b8
 data_020881c0 kind:bss addr:0x020881c0
 data_020881d8 kind:bss addr:0x020881d8
@@ -3382,7 +3363,6 @@ data_02088414 kind:bss addr:0x02088414
 data_02088418 kind:bss addr:0x02088418
 data_02088428 kind:bss addr:0x02088428
 data_02088430 kind:bss addr:0x02088430
-data_0208843a kind:bss addr:0x0208843a
 data_02088460 kind:bss addr:0x02088460
 data_02088488 kind:bss addr:0x02088488
 data_0208848a kind:bss addr:0x0208848a
@@ -3405,7 +3385,6 @@ data_0208874c kind:bss addr:0x0208874c
 data_02088750 kind:bss addr:0x02088750
 data_02088754 kind:bss addr:0x02088754
 data_0208875c kind:bss addr:0x0208875c
-data_0208875e kind:bss addr:0x0208875e
 data_02088764 kind:bss addr:0x02088764
 data_0208a00c kind:bss addr:0x0208a00c
 data_0208a018 kind:bss addr:0x0208a018
@@ -3422,8 +3401,6 @@ data_0208a360 kind:bss addr:0x0208a360
 data_0208a364 kind:bss addr:0x0208a364
 data_0208a368 kind:bss addr:0x0208a368
 data_0208a36c kind:bss addr:0x0208a36c
-data_0208a36f kind:bss addr:0x0208a36f
-data_0208a371 kind:bss addr:0x0208a371
 data_0208a372 kind:bss addr:0x0208a372
 data_0208a374 kind:bss addr:0x0208a374
 data_0208a376 kind:bss addr:0x0208a376
@@ -3438,13 +3415,11 @@ data_0208e030 kind:bss addr:0x0208e030
 data_0208e034 kind:bss addr:0x0208e034
 data_0208e038 kind:bss addr:0x0208e038
 data_0208e03c kind:bss addr:0x0208e03c
-data_0208e03e kind:bss addr:0x0208e03e
 data_0208e170 kind:bss addr:0x0208e170
 data_0208e174 kind:bss addr:0x0208e174
 data_0208ecb4 kind:bss addr:0x0208ecb4
 data_0208ecc4 kind:bss addr:0x0208ecc4
 data_0208ed7c kind:bss addr:0x0208ed7c
-data_0208f021 kind:bss addr:0x0208f021
 data_02091bc4 kind:bss addr:0x02091bc4
 data_020a0264 kind:bss addr:0x020a0264
 data_020a0268 kind:bss addr:0x020a0268
@@ -3477,7 +3452,6 @@ data_020b82e8 kind:bss addr:0x020b82e8
 data_020b84bc kind:bss addr:0x020b84bc
 data_020b84c0 kind:bss addr:0x020b84c0
 data_020b86d8 kind:bss addr:0x020b86d8
-data_020b875e kind:bss addr:0x020b875e
 data_020b87e4 kind:bss addr:0x020b87e4
 data_020b87e6 kind:bss addr:0x020b87e6
 data_020b87e8 kind:bss addr:0x020b87e8
@@ -3504,11 +3478,6 @@ data_020ba4a0 kind:bss addr:0x020ba4a0
 data_020ba4a4 kind:bss addr:0x020ba4a4
 data_020ba4ac kind:bss addr:0x020ba4ac
 data_020ba560 kind:bss addr:0x020ba560
-data_020e0fde kind:bss addr:0x020e0fde
-data_020ef022 kind:bss addr:0x020ef022
-data_02150fdd kind:bss addr:0x02150fdd
-data_0215f023 kind:bss addr:0x0215f023
-data_021701db kind:bss addr:0x021701db
 data_021a6d60 kind:bss addr:0x021a6d60
 data_021a6d68 kind:bss addr:0x021a6d68
 data_021a6d6c kind:bss addr:0x021a6d6c
@@ -3579,8 +3548,6 @@ data_021b0384 kind:bss addr:0x021b0384
 data_021b0386 kind:bss addr:0x021b0386
 data_021b0388 kind:bss addr:0x021b0388
 data_021b038c kind:bss addr:0x021b038c
-data_021b038e kind:bss addr:0x021b038e
-data_021b0392 kind:bss addr:0x021b0392
 data_021b0394 kind:bss addr:0x021b0394
 data_021b0396 kind:bss addr:0x021b0396
 data_021b0398 kind:bss addr:0x021b0398
@@ -3670,3 +3637,4 @@ data_021b43e0 kind:bss addr:0x021b43e0
 data_021b43e4 kind:bss addr:0x021b43e4
 data_021b4400 kind:bss addr:0x021b4400
 data_021b4408 kind:bss addr:0x021b4408
+data_02069280 kind:data(any) addr:0x02069280
