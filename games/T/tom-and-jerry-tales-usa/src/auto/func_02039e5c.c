@@ -81,9 +81,9 @@ extern Pool data_020ac13c;
 void *func_01ff8000(s32, s32);
 void func_020380d4(s32, s32, s32);
 Def *func_0203a564(s16);
-void func_02051ef0(void *, void *, s32);
-void func_0204b3dc(V3 *, M33 *, V3 *);
-void func_0204b8f0(V3 *, V3 *, V3 *);
+void MIi_CpuCopy32(void *, void *, s32);
+void MTX_MultVec33(V3 *, M33 *, V3 *);
+void VEC_Add(V3 *, V3 *, V3 *);
 u16 func_02033cf4(u16, V3 *);
 u16 func_0203b268(V3 *, s16 *);
 s32 func_02030144(s32, s32);
@@ -195,10 +195,10 @@ void func_02039e5c(s32 slot, s32 id, s32 heap) {
         if (nb != 0) {
             do {
                 nextb = nb->next;
-                func_02051ef0(tb, nb, 0x14);
+                MIi_CpuCopy32(tb, nb, 0x14);
                 nb->next = nextb;
-                func_0204b3dc(&v, &rec->m8, &v);
-                func_0204b8f0(&rec->v2c, &nb->v4, &v);
+                MTX_MultVec33(&v, &rec->m8, &v);
+                VEC_Add(&rec->v2c, &nb->v4, &v);
                 nb->v4 = tb->v4;
                 nb->f0 = func_02033cf4(tb->f0, &v);
                 nb     = nb->next;
@@ -212,10 +212,10 @@ void func_02039e5c(s32 slot, s32 id, s32 heap) {
         if (nc != 0) {
             do {
                 nextc = nc->next;
-                func_02051ef0(tc, nc, 0x24);
+                MIi_CpuCopy32(tc, nc, 0x24);
                 nc->next = nextc;
-                func_0204b3dc(&w, &rec->m8, &w);
-                func_0204b8f0(&rec->v2c, &nc->v14, &w);
+                MTX_MultVec33(&w, &rec->m8, &w);
+                VEC_Add(&rec->v2c, &nc->v14, &w);
                 nc->f0 = func_0203b268(&w, &nc->f2);
                 nc     = nc->next;
                 tc     = tc->next;

@@ -11,9 +11,9 @@ extern E data_020b8124[];
 extern char data_0206d4a8[];
 s32 func_0203b150(void);
 s32 func_020312b8(void *, void *);
-void func_02051a20(void);
-char *func_02059164(char *, const char *);
-char *func_02059264(char *, const char *);
+void OS_Terminate(void);
+char *STD_CopyString(char *, const char *);
+char *STD_ConcatenateString(char *, const char *);
 
 s32 func_0203b1dc(char *name) {
     char buf[0x40];
@@ -23,13 +23,13 @@ s32 func_0203b1dc(char *name) {
         s32 r;
         id                = data_020b8120.cnt;
         data_020b8120.cnt = id + 1;
-        func_02059164(buf, data_0206d4a8);
-        func_02059264(buf, name);
+        STD_CopyString(buf, data_0206d4a8);
+        STD_ConcatenateString(buf, name);
         e = &data_020b8124[id];
         r = func_020312b8(buf, e);
-        func_02059164(e->s, name);
+        STD_CopyString(e->s, name);
         if (r < 0) {
-            func_02051a20();
+            OS_Terminate();
         }
     }
     return id;

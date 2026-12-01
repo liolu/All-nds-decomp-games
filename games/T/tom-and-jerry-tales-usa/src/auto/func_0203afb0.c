@@ -22,21 +22,21 @@ typedef struct {
 } Hdr;
 extern Hdr data_020ac13c;
 extern Ent data_020ac15c[];
-s32 func_0205923c(const char *);
+s32 STD_GetStringLength(const char *);
 s32 func_02039e00(const char *);
-char *func_02059164(char *, const char *);
+char *STD_CopyString(char *, const char *);
 void func_020096f8(Ent *, s32);
 
 s32 func_0203afb0(const char *name, s32 arg) {
     s32 r;
     Ent *e;
     s32 n1;
-    if (func_0205923c(name) == 0) {
+    if (STD_GetStringLength(name) == 0) {
         return -1;
     }
     r = func_02039e00(name);
     if (r < 0) {
-        func_02059164(data_020ac15c[data_020ac13c.count].name, name);
+        STD_CopyString(data_020ac15c[data_020ac13c.count].name, name);
         r                   = data_020ac13c.count;
         e                   = &data_020ac15c[r];
         e->used             = 1;

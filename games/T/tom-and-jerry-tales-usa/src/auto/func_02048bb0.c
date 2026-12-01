@@ -6,7 +6,7 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef int s32;
 typedef s32 BOOL;
-extern void func_020530dc(void *bank, int index, void *waveArc);
+extern void SND_AssignWaveArc(void *bank, int index, void *waveArc);
 typedef struct UnkSndWaveArc UnkSndWaveArc;
 typedef struct UnkSndWaveArcLink {
     UnkSndWaveArc *waveArc;
@@ -30,15 +30,15 @@ typedef struct UnkSndWaveArcInfo {
     u32 fileId : 24;
     u32 flags : 8;
 } UnkSndWaveArcInfo;
-extern void *func_02048374(int index);
-extern void *func_020483d8(int index);
-extern void *func_02048650(u32 fileId);
+extern void *NNS_SndArcGetBankInfo(int index);
+extern void *NNS_SndArcGetWaveArcInfo(int index);
+extern void *NNS_SndArcGetFileAddress(u32 fileId);
 extern int func_02048bb0(int bankNo, u32 flags, void *heap, BOOL addToArc, void **pData);
-extern int func_02048cf0(int waveArcNo, u32 flags, void *heap, BOOL addToArc, void **pData);
-extern void *func_02048ef4(u32 fileId, void *heap, BOOL addToArc);
-extern BOOL func_020492e4(UnkSndWaveArc *waveArc, void *bank, int index, u32 fileId, void *heap);
+extern int NNSi_SndArcLoadWaveArc(int waveArcNo, u32 flags, void *heap, BOOL addToArc, void **pData);
+extern void *LoadBank(u32 fileId, void *heap, BOOL addToArc);
+extern BOOL LoadSingleWaves(UnkSndWaveArc *waveArc, void *bank, int index, u32 fileId, void *heap);
 int func_02048bb0(int bankNo, u32 flags, void *heap, BOOL addToArc, void **pData) {
-    UnkSndBankInfo *info = func_02048374(bankNo);
+    UnkSndBankInfo *info = NNS_SndArcGetBankInfo(bankNo);
     void *bank;
     int i;
 
@@ -47,12 +47,12 @@ int func_02048bb0(int bankNo, u32 flags, void *heap, BOOL addToArc, void **pData
     }
 
     if (flags & 2) {
-        bank = func_02048ef4(info->fileId, heap, addToArc);
+        bank = LoadBank(info->fileId, heap, addToArc);
         if (bank == 0) {
             return 8;
         }
     } else {
-        bank = func_02048650(info->fileId);
+        bank = NNS_SndArcGetFileAddress(info->fileId);
     }
 
     for (i = 0; i < 4; i++) {
@@ -64,24 +64,24 @@ int func_02048bb0(int bankNo, u32 flags, void *heap, BOOL addToArc, void **pData
             continue;
         }
 
-        waveArcInfo = func_020483d8(info->waveArcNo[i]);
+        waveArcInfo = NNS_SndArcGetWaveArcInfo(info->waveArcNo[i]);
         if (waveArcInfo == 0) {
             return 5;
         }
 
-        result = func_02048cf0(info->waveArcNo[i], flags, heap, addToArc, &waveArc);
+        result = NNSi_SndArcLoadWaveArc(info->waveArcNo[i], flags, heap, addToArc, &waveArc);
         if (result != 0) {
             return result;
         }
 
         if ((waveArcInfo->flags & 1) && (flags & 4)) {
-            if (!func_020492e4(waveArc, bank, i, waveArcInfo->fileId, heap)) {
+            if (!LoadSingleWaves(waveArc, bank, i, waveArcInfo->fileId, heap)) {
                 return 9;
             }
         }
 
         if (bank != 0 && waveArc != 0) {
-            func_020530dc(bank, i, waveArc);
+            SND_AssignWaveArc(bank, i, waveArc);
         }
     }
 
@@ -90,6 +90,6 @@ int func_02048bb0(int bankNo, u32 flags, void *heap, BOOL addToArc, void **pData
     }
     return 0;
 }
-extern int func_02048cf0(int waveArcNo, u32 flags, void *heap, BOOL addToArc, void **pData);
-extern void *func_02048ef4(u32 fileId, void *heap, BOOL addToArc);
-extern BOOL func_020492e4(UnkSndWaveArc *waveArc, void *bank, int index, u32 fileId, void *heap);
+extern int NNSi_SndArcLoadWaveArc(int waveArcNo, u32 flags, void *heap, BOOL addToArc, void **pData);
+extern void *LoadBank(u32 fileId, void *heap, BOOL addToArc);
+extern BOOL LoadSingleWaves(UnkSndWaveArc *waveArc, void *bank, int index, u32 fileId, void *heap);

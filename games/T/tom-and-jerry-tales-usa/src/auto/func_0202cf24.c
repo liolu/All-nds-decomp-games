@@ -25,7 +25,7 @@ extern void func_0203de3c();
 extern void func_0203de4c();
 extern void func_0203de5c();
 extern void func_0203de70();
-extern void func_0204d738();
+extern void G3X_Reset();
 typedef struct {
     char p0[2];
     unsigned char b2;
@@ -72,7 +72,7 @@ void func_0202cf24(void) {
             break;
         case 1:
             if (data_0206cbfc != 0) {
-                func_0204d738();
+                G3X_Reset();
                 func_020025e0();
                 *(int *) 0x04000444 = 0;
                 func_02003f70();

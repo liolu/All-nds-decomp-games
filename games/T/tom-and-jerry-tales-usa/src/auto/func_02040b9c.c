@@ -16,8 +16,8 @@ void func_02041618(void);
 s32 func_02041c0c(void *, s32, s32);
 s16 *func_0203a934(s32);
 void func_02041590(void *);
-s32 func_0205c504(void *, void *);
-void func_0205bdcc(void *, void *, s32, void *, ...);
+s32 strstr(void *, void *);
+void sprintf(void *, void *, s32, void *, ...);
 void func_02040d34(void *, s32, s32);
 void func_0204162c(s32, s32, s32);
 void func_020413c8(void *, void *, s32, s32, s32, s32);
@@ -47,10 +47,10 @@ s16 func_02040b9c(void *name, s32 a1, s32 a2) {
     rec.id   = func_02041c0c(name, a1, a2);
     r        = *func_0203a934((s16) rec.id);
     func_02041590(&rec);
-    if (func_0205c504(name, data_0206dc28) != 0 || func_0205c504(name, data_0206dc30) != 0) {
-        func_0205bdcc(buf, data_0206dc38, data_0206dba0, name);
+    if (strstr(name, data_0206dc28) != 0 || strstr(name, data_0206dc30) != 0) {
+        sprintf(buf, data_0206dc38, data_0206dba0, name);
     } else {
-        func_0205bdcc(buf, data_0206dc20, data_0206dba0, name, data_0206dc28);
+        sprintf(buf, data_0206dc20, data_0206dba0, name, data_0206dc28);
     }
     func_02040d34(buf, a1, a2);
     func_0204162c(0, a1, a2);

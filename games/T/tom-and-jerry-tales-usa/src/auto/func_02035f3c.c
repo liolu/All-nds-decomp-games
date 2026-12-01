@@ -41,7 +41,7 @@ s32 func_0203637c(Anim *, u16);
 void func_01ff9df0(Vec *, Vec *, Vec *, s32);
 void func_01ffa2dc(Q *, Q *, Q *, s32);
 void func_02039ce4(Joint *, Vec *, s32);
-void func_0204b8f0(Vec *, Vec *, Vec *);
+void VEC_Add(Vec *, Vec *, Vec *);
 
 void func_02035f3c(Blend *bl, Joint *out, s32 dtA, s32 dtB) {
     Anim *A;
@@ -84,11 +84,11 @@ void func_02035f3c(Blend *bl, Joint *out, s32 dtA, s32 dtB) {
         func_01ffa2dc(&qa, &qb, &out->q, bl->blend);
         func_02039ce4(a0, &va, ((0x1000 - bl->tA) * (0x1000 - bl->blend)) >> 12);
         func_02039ce4(a1, &tmp, (bl->tA * (0x1000 - bl->blend)) >> 12);
-        func_0204b8f0(&va, &tmp, &va);
+        VEC_Add(&va, &tmp, &va);
         func_02039ce4(b0, &vb, ((0x1000 - bl->tB) * bl->blend) >> 12);
         func_02039ce4(b1, &tmp, (bl->tB * bl->blend) >> 12);
-        func_0204b8f0(&vb, &tmp, &vb);
-        func_0204b8f0(&va, &vb, &out->v);
+        VEC_Add(&vb, &tmp, &vb);
+        VEC_Add(&va, &vb, &out->v);
         a0++;
         a1++;
         b0++;

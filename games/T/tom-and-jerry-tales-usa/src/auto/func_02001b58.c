@@ -21,9 +21,9 @@ extern unsigned char data_02087168;
 extern char data_020640dc[];
 extern short data_02064320[];
 int func_020306d4(int);
-void func_0204b8f0(void *, void *, void *);
-void func_0204b994(void *, void *, void *);
-void func_0204bb90(int, void *, void *, void *);
+void VEC_Add(void *, void *, void *);
+void VEC_CrossProduct(void *, void *, void *);
+void VEC_MultAdd(int, void *, void *, void *);
 
 void func_02001b58(void) {
     V3 a;
@@ -53,10 +53,10 @@ void func_02001b58(void) {
     } else {
         a = *(V3 *) (data_0206e9f4 + 0x94);
     }
-    func_0204b994(&a, data_020640dc, &b);
-    func_0204b994(&b, &a, data_0206e9c8.o->v8c);
-    func_0204b8f0(data_0206e9f4 + 0xAC, &a, data_0206e9c8.o->v80);
-    func_0204b8f0(data_0206e9c8.o->v80, &a, data_0206e9c8.o->v80);
-    func_0204bb90(-0x4D9F, &a, data_0206e9c8.o->v80, &data_0206e9c8.o->f74);
+    VEC_CrossProduct(&a, data_020640dc, &b);
+    VEC_CrossProduct(&b, &a, data_0206e9c8.o->v8c);
+    VEC_Add(data_0206e9f4 + 0xAC, &a, data_0206e9c8.o->v80);
+    VEC_Add(data_0206e9c8.o->v80, &a, data_0206e9c8.o->v80);
+    VEC_MultAdd(-0x4D9F, &a, data_0206e9c8.o->v80, &data_0206e9c8.o->f74);
     data_0206e9c8.o->f78 = *(int *) (data_0206e9f4 + 0xC8) + 0x3800;
 }

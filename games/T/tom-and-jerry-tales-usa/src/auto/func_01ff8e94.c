@@ -55,12 +55,12 @@ extern ColHit data_020a0b68[];
 extern ColMesh *data_027e0080;
 
 extern u16 *func_020365c4(ColCell *cell);
-extern void func_02051f54(const void *src, void *dst, u32 size);
+extern void MIi_CpuCopyFast(const void *src, void *dst, u32 size);
 extern s32 func_01ff8ac4(VecFx32 *pos, VecFx32 *a, VecFx32 *b, VecFx32 *c, ColPlane *plane, VecFx32 *out);
-extern void func_0204b924(const VecFx32 *a, const VecFx32 *b, VecFx32 *ab);
-extern s32 func_0204b958(const VecFx32 *a, const VecFx32 *b);
-extern void func_0204ba78(const VecFx32 *src, VecFx32 *dst);
-extern int func_020594e0(int);
+extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *ab);
+extern s32 VEC_DotProduct(const VecFx32 *a, const VecFx32 *b);
+extern void VEC_Normalize(const VecFx32 *src, VecFx32 *dst);
+extern int abs(int);
 
 static inline s32 FX_Mul(s32 a, s32 b) {
     return (s32) (((s64) a * b + 0x800) >> 12);
@@ -103,22 +103,22 @@ s32 func_01ff8e94(VecFx32 *pos, s32 radius, ColCell *cell, VecFx32 *out) {
             continue;
         }
         tri->flag++;
-        func_02051f54(tri, &t, sizeof(ColTri));
-        if (func_020594e0(func_020594e0(func_0204b958(&t.plane.n, pos)) - func_020594e0(t.plane.d)) - radius > 0) {
+        MIi_CpuCopyFast(tri, &t, sizeof(ColTri));
+        if (abs(abs(VEC_DotProduct(&t.plane.n, pos)) - abs(t.plane.d)) - radius > 0) {
             data_020a0b58.rejected++;
             continue;
         }
-        dd = func_0204b958(&t.edgeN[0], pos) - t.edgeD[0] - radius;
+        dd = VEC_DotProduct(&t.edgeN[0], pos) - t.edgeD[0] - radius;
         if (dd > 0) {
             data_020a0b58.rejected++;
             continue;
         }
-        dd = func_0204b958(&t.edgeN[1], pos) - t.edgeD[1] - radius;
+        dd = VEC_DotProduct(&t.edgeN[1], pos) - t.edgeD[1] - radius;
         if (dd > 0) {
             data_020a0b58.rejected++;
             continue;
         }
-        dd = func_0204b958(&t.edgeN[2], pos) - t.edgeD[2] - radius;
+        dd = VEC_DotProduct(&t.edgeN[2], pos) - t.edgeD[2] - radius;
         if (dd > 0) {
             data_020a0b58.rejected++;
             continue;
@@ -129,8 +129,8 @@ s32 func_01ff8e94(VecFx32 *pos, s32 radius, ColCell *cell, VecFx32 *out) {
             v2 = data_027e0080->verts[t.vtx[2]];
             func_01ff8ac4(pos, &v0, &v1, &v2, &t.plane, &near);
             data_020a0b58.tested++;
-            func_0204b924(pos, &near, &diff);
-            d2 = func_0204b958(&diff, &diff);
+            VEC_Subtract(pos, &near, &diff);
+            d2 = VEC_DotProduct(&diff, &diff);
             if (best == 0) {
                 *out = near;
                 best = d2;
@@ -147,9 +147,9 @@ s32 func_01ff8e94(VecFx32 *pos, s32 radius, ColCell *cell, VecFx32 *out) {
         }
         if (hit) {
             if (data_020a0b58.enabled != 0) {
-                t2 = func_0204b958(&near, &t.plane.n);
-                func_0204ba78(&diff, &dir);
-                dd = func_0204b958(&diff, &dir);
+                t2 = VEC_DotProduct(&near, &t.plane.n);
+                VEC_Normalize(&diff, &dir);
+                dd = VEC_DotProduct(&diff, &dir);
             }
             found = 0;
             hit   = data_020a0b58.enabled;

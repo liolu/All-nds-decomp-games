@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-void func_02051fa8(void);
+void MI_CpuFill8(void);
 /* Uses instructions the compiler never generates: written in assembly. */
 // clang-format off
 asm void func_0201329c(void) {
@@ -8,7 +8,7 @@ asm void func_0201329c(void) {
     mov r1, #0x0
     mov r2, #0x68
     mov r4, r0
-    bl func_02051fa8
+    bl MI_CpuFill8
     mov r0, #0xa
     str r0, [r4, #0x0]
     add r1, r4, #0xb

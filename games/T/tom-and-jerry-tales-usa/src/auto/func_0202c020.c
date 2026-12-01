@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-void *func_0204f468(void *, void *, ...);
+void *OS_SPrintf(void *, void *, ...);
 extern u8 data_0206cbc8[];
 extern u8 data_0206cbcc[];
 extern u8 data_0206cbd4[];
@@ -21,29 +21,29 @@ void *func_0202c020(s32 t, s32 mode) {
     c = t % 100;
     s = (t / 100) % 60;
     m = t / 6000;
-    func_0204f468(sp_a, data_0206cbc8, m);
+    OS_SPrintf(sp_a, data_0206cbc8, m);
     if (m < 10) {
-        func_0204f468(sp_a, data_0206cbcc, data_0206cbd4, m);
+        OS_SPrintf(sp_a, data_0206cbcc, data_0206cbd4, m);
     }
-    func_0204f468(sp_7, data_0206cbc8, s);
+    OS_SPrintf(sp_7, data_0206cbc8, s);
     if (s < 10) {
-        func_0204f468(sp_7, data_0206cbcc, data_0206cbd4, s);
+        OS_SPrintf(sp_7, data_0206cbcc, data_0206cbd4, s);
     }
-    func_0204f468(sp_4, data_0206cbc8, c);
+    OS_SPrintf(sp_4, data_0206cbc8, c);
     if (c < 10) {
-        func_0204f468(sp_4, data_0206cbcc, data_0206cbd4, c);
+        OS_SPrintf(sp_4, data_0206cbcc, data_0206cbd4, c);
     }
-    func_0204f468(data_02088158, data_0206cbd8, sp_a, sp_7, sp_4);
+    OS_SPrintf(data_02088158, data_0206cbd8, sp_a, sp_7, sp_4);
     if (t == 0) {
-        func_0204f468(data_02088158, data_0206cbe4, data_0206cbe8);
+        OS_SPrintf(data_02088158, data_0206cbe4, data_0206cbe8);
     }
     switch (mode) {
         case 2:
             return data_02088158;
     }
-    func_0204f468(data_02088178, data_0206cbc8, t);
+    OS_SPrintf(data_02088178, data_0206cbc8, t);
     if (t == 0) {
-        func_0204f468(data_02088178, data_0206cbe4, data_0206cbf4);
+        OS_SPrintf(data_02088178, data_0206cbe4, data_0206cbf4);
     }
     return data_02088178;
 }

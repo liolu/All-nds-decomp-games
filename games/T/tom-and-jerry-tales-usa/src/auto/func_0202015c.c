@@ -15,18 +15,18 @@ extern int data_0206e670, data_020692cc;
 extern void func_0203d0b0(int, int, int, int, int, int, void *);
 extern void func_0203d718(void *, int, int, int, int, int, void *);
 extern int func_020421f4(int);
-extern void func_0204f468();
+extern void OS_SPrintf();
 void func_0202015c(void) {
     int t = data_02087588.f2c;
     if (data_02087588.f28 != t) {
         data_02087588.f28 = t;
-        func_0204f468(&data_020876cc, &data_0206b6e8, func_020421f4(0x4F), t >> 12);
+        OS_SPrintf(&data_020876cc, &data_0206b6e8, func_020421f4(0x4F), t >> 12);
         func_0203d0b0(data_0206b23c[0], data_0206b24c[0], 0x8C, 0x19, 0, 0, &data_020b8b4c);
         func_0203d718(&data_020876cc, data_0206b23c[0], data_0206b24c[0], data_0206e670, 0, 0, &data_020b8b4c);
     }
     if (data_02087588.f4c != data_02087588.f18) {
         data_02087588.f4c = data_02087588.f18;
-        func_0204f468(&data_020876cc, &data_0206b758, data_02087588.f18 >> 12);
+        OS_SPrintf(&data_020876cc, &data_0206b758, data_02087588.f18 >> 12);
         func_0203d0b0(data_0206b23c[1], data_0206b24c[1], 0x32, 0x19, 0, 0, &data_020b8b4c);
         func_0203d718(&data_020876cc, data_0206b23c[1], data_0206b24c[1], data_0206e670, 0, 0, &data_020b8b4c);
     }

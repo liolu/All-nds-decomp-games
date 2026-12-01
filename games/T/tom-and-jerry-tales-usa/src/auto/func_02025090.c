@@ -4,7 +4,7 @@ typedef struct {
     u32 state;
 } G;
 extern G data_020877b0;
-extern void func_02051a20(void);
+extern void OS_Terminate(void);
 void func_02025090(void) {
     switch (data_020877b0.state) {
         case 0:
@@ -18,7 +18,7 @@ void func_02025090(void) {
         case 3:
             break;
         default:
-            func_02051a20();
+            OS_Terminate();
             break;
     }
 }

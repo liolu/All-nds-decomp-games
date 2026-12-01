@@ -70,9 +70,9 @@ void func_0203a480(void);
 void func_02040874(void);
 void func_02040b9c(void);
 void func_0204291c(void);
-void func_02051a20(void);
-void func_02059164(void);
-void func_02059264(void);
+void OS_Terminate(void);
+void STD_CopyString(void);
+void STD_ConcatenateString(void);
 // clang-format off
 asm void func_0200b70c(void) {
     stmdb sp!, {r3, r4, r5, r6, r7, r8, lr}
@@ -151,10 +151,10 @@ L_0200b810:
     ldrb r2, [r0, #0x2]
     add r0, sp, #0x1c
     ldr r1, [r1, r2, lsl #0x2]
-    bl func_02059164
+    bl STD_CopyString
     ldr r1, =data_0206a468
     add r0, sp, #0x1c
-    bl func_02059264
+    bl STD_ConcatenateString
     ldr r1, =data_0206e684
     ldr r2, =data_0206e678
     bl func_02040874
@@ -178,10 +178,10 @@ L_0200b87c:
     ldrb r2, [r0, #0x2]
     add r0, sp, #0x1c
     ldr r1, [r1, r2, lsl #0x2]
-    bl func_02059164
+    bl STD_CopyString
     ldr r1, =data_0206a470
     add r0, sp, #0x1c
-    bl func_02059264
+    bl STD_ConcatenateString
     ldr r1, =data_0206e684
     ldr r2, =data_0206e678
     bl func_02040874
@@ -205,20 +205,20 @@ L_0200b8e4:
     ldrb r2, [r0, #0x2]
     add r0, sp, #0x1c
     ldr r1, [r1, r2, lsl #0x2]
-    bl func_02059164
+    bl STD_CopyString
     ldr r1, =data_0206a478
     add r0, sp, #0x1c
-    bl func_02059264
+    bl STD_ConcatenateString
     ldr r1, =data_0206e684
     ldr r2, =data_0206e678
     bl func_02040874
     mov r4, #0x1
     b L_0200b958
 L_0200b94c:
-    bl func_02051a20
+    bl OS_Terminate
     b L_0200b958
 L_0200b954:
-    bl func_02051a20
+    bl OS_Terminate
 L_0200b958:
     ldr r0, =data_02086ce8
     ldr r1, =data_020692cc

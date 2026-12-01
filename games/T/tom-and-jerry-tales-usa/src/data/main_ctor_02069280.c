@@ -4,4 +4,4 @@
 extern u8 __sinit_02063d04[];
 #pragma define_section TABLE ".ctor"    \
                              ".ctor" RW
-__declspec(TABLE) u32 data_02069280[1] = {(u32) &__sinit_02063d04};
+__declspec(TABLE) u32 ARM9_CTOR_START[1] = {(u32) &__sinit_02063d04};

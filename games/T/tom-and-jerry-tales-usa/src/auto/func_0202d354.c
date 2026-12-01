@@ -4,7 +4,7 @@
 extern void func_0203d718();
 extern void func_0203d8b0();
 extern void func_020421f4();
-extern void func_02062ee4();
+extern void _s32_div_f();
 extern char data_02064090[];
 extern char data_0206cbfc[];
 extern char data_0206e670[];
@@ -25,7 +25,7 @@ asm void func_0202d354(void) {
     mov r1, r1, lsl #0x10
     mov r11, r1, lsr #0x10
     mov r1, r11
-    bl func_02062ee4
+    bl _s32_div_f
     ldr r4, =data_02088198
     and r5, r0, #0xff
     mov r6, #0x0

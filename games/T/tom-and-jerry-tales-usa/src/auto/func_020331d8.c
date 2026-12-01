@@ -9,8 +9,8 @@ typedef struct R {
 
 s32 func_02030f18(void *, s32 *, s32, s32);
 void func_020332b4(s32, s32);
-void func_0204f468(void *, void *, void *, void *);
-void func_02051a20(void);
+void OS_SPrintf(void *, void *, void *, void *);
+void OS_Terminate(void);
 
 extern u8 data_0206d1ec;
 extern u8 data_0206d1f8;
@@ -28,9 +28,9 @@ u16 func_020331d8(s32 arg0, s32 arg1) {
             R *r = &data_0208e174[i];
             if (r->used) {
                 sp0 = 0;
-                func_0204f468(sp4, &data_0206d1f8, &data_0206d1ec, r->name);
+                OS_SPrintf(sp4, &data_0206d1f8, &data_0206d1ec, r->name);
                 if (func_02030f18(sp4, &sp0, arg0, arg1) < 0 || sp0 == 0) {
-                    func_02051a20();
+                    OS_Terminate();
                 }
                 func_020332b4(sp0, i);
                 n += 1;

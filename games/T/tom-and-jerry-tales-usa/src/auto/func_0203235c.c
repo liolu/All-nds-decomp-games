@@ -1,14 +1,14 @@
 #include "m2c.h"
 
 M2C_UNK func_0203243c();
-M2C_UNK func_02051a20();
+M2C_UNK OS_Terminate();
 
 void func_0203235c(void *arg0) {
     u16 var_r6;
     void *temp_r1;
 
     if (arg0 == NULL) {
-        func_02051a20();
+        OS_Terminate();
     }
     var_r6 = 0;
     do {

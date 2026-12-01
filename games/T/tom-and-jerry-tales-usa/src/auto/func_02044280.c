@@ -2,9 +2,9 @@
 
 /* Uses instructions the compiler never generates: written in assembly. */
 extern void func_02059198();
-extern void func_0205923c();
-extern void func_02059288();
-extern char data_02069090[];
+extern void STD_GetStringLength();
+extern void STD_CompareString();
+extern char __upper_mapC[];
 extern char data_021a9084[];
 extern char data_021a90ec[];
 extern char data_021a90f0[];
@@ -17,7 +17,7 @@ asm void func_02044280(void) {
     mov r10, r0
     mov r9, r1
     ldr r7, [r2, #0xa6c]
-    bl func_0205923c
+    bl STD_GetStringLength
     mov r4, r0
     add r0, sp, #0x0
     mov r1, r10
@@ -27,7 +27,7 @@ asm void func_02044280(void) {
     cmp r4, #0x0
     mov r2, r8
     ble L_0204432c
-    ldr r1, =data_02069090
+    ldr r1, =__upper_mapC
     add r3, sp, #0x0
 L_020442f0:
     ldrsb r0, [r3, #0x0]
@@ -67,7 +67,7 @@ L_02044358:
     adds r0, r1, #0x9
     beq L_02044340
     mov r1, r10
-    bl func_02059288
+    bl STD_CompareString
     cmp r0, #0x0
     bne L_02044340
 L_02044380:
@@ -119,7 +119,7 @@ L_02044420:
 L_02044424:
     mov r1, r10
     add r0, r8, #0x2c
-    bl func_02059288
+    bl STD_CompareString
     cmp r0, #0x0
     add r5, r5, #0x1
     streq r9, [r8, #0x28]

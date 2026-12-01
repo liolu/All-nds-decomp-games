@@ -5,7 +5,7 @@ extern void func_02007428();
 extern void func_0203cd34();
 extern void func_0203d0b0();
 extern void func_0203d718();
-extern void func_02051704();
+extern void OS_SetTick();
 extern char data_0206ac58[];
 extern char data_0206ac5c[];
 extern char data_0206ac60[];
@@ -189,7 +189,7 @@ L_0201021c:
     bl func_0203d0b0
     mov r0, #0x0
     mov r1, r0
-    bl func_02051704
+    bl OS_SetTick
     mov r0, #0x0
     bl func_02007428
     ldr r1, =data_02086f88

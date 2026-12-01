@@ -11,9 +11,9 @@ extern s16 data_02064320[];
 extern s32 data_020b84bc;
 extern Blk data_020b84c0[];
 extern s32 func_0204b790(int);
-extern void func_02050afc(void *, int);
-extern void func_0204e004(void *, int, int);
-extern void func_0204e058(void *, int, int);
+extern void DC_FlushRange(void *, int);
+extern void GX_LoadOAM(void *, int, int);
+extern void GXS_LoadOAM(void *, int, int);
 
 void func_0203c540(int arg0, int arg1, int arg2, int arg3) {
     s32 k = (arg3 >> 4) * 2;
@@ -31,10 +31,10 @@ void func_0203c540(int arg0, int arg1, int arg2, int arg3) {
     e[1].w[3] = (c * x) >> 16;
     e[2].w[3] = -((c * y) >> 12) >> 4;
     e[3].w[3] = (s * y) >> 16;
-    func_02050afc(&data_020b84c0[data_020b84bc], 0x218);
+    DC_FlushRange(&data_020b84c0[data_020b84bc], 0x218);
     if (data_020b84bc == 0) {
-        func_0204e004(&data_020b84c0[data_020b84bc].e[arg0 * 4], arg0 * 32, 0x20);
+        GX_LoadOAM(&data_020b84c0[data_020b84bc].e[arg0 * 4], arg0 * 32, 0x20);
     } else {
-        func_0204e058(&data_020b84c0[data_020b84bc].e[arg0 * 4], arg0 * 32, 0x20);
+        GXS_LoadOAM(&data_020b84c0[data_020b84bc].e[arg0 * 4], arg0 * 32, 0x20);
     }
 }

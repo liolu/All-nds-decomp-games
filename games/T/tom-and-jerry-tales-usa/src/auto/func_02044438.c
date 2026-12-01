@@ -2,9 +2,9 @@
 
 /* Uses instructions the compiler never generates: written in assembly. */
 extern void func_02059198();
-extern void func_0205923c();
-extern void func_02059288();
-extern char data_02069090[];
+extern void STD_GetStringLength();
+extern void STD_CompareString();
+extern char __upper_mapC[];
 extern char data_021a9084[];
 extern char data_021a90ec[];
 extern char data_021a90f0[];
@@ -14,7 +14,7 @@ asm void func_02044438(void) {
     stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
     sub sp, sp, #0x44
     mov r10, r0
-    bl func_0205923c
+    bl STD_GetStringLength
     mov r4, r0
     add r0, sp, #0x0
     mov r1, r10
@@ -24,7 +24,7 @@ asm void func_02044438(void) {
     cmp r4, #0x0
     mov r3, r7
     ble L_020444d8
-    ldr r2, =data_02069090
+    ldr r2, =__upper_mapC
     add r5, sp, #0x0
 L_0204449c:
     ldrsb r1, [r5, #0x0]
@@ -65,7 +65,7 @@ L_02044504:
     beq L_020444ec
     mov r0, r1
     mov r1, r10
-    bl func_02059288
+    bl STD_CompareString
     cmp r0, #0x0
     bne L_020444ec
 L_02044530:
@@ -115,7 +115,7 @@ L_020445cc:
 L_020445d0:
     mov r1, r10
     add r0, r9, #0x2c
-    bl func_02059288
+    bl STD_CompareString
     cmp r0, #0x0
     addeq sp, sp, #0x44
     ldreq r0, [r9, #0x28]

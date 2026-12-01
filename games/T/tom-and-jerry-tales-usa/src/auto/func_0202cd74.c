@@ -15,7 +15,7 @@ void func_0203b958(void);
 void func_0203fef4(void);
 void func_0204006c(void);
 void func_02040200(void);
-void func_0204f468(void);
+void OS_SPrintf(void);
 extern char data_0206cbfc[];
 extern char data_0206cc18[];
 extern char data_0206e6b4[];
@@ -126,7 +126,7 @@ L_0202cedc:
     ldr r1, =data_0206cc18
     mov r2, #0x0
     mov r3, #0x8
-    bl func_0204f468
+    bl OS_SPrintf
     ldr r0, [r4, #0x1c]
     ldr r2, =data_020881b8
     mov r1, #0x2

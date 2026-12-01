@@ -81,8 +81,8 @@ void func_020401c0(void);
 void func_02040200(void);
 void func_020421f4(void);
 void func_0204d5d8(void);
-void func_0204f468(void);
-void func_02051a20(void);
+void OS_SPrintf(void);
+void OS_Terminate(void);
 /* Uses instructions the compiler never generates: written in assembly. */
 // clang-format off
 asm void func_02023c30(void) {
@@ -1022,7 +1022,7 @@ L_020249d8:
     ldr r1, =data_0206c26c
     mov r3, #0x5
     str ip, [sp, #0x4]
-    bl func_0204f468
+    bl OS_SPrintf
     b L_02024a68
 L_02024a4c:
     ldr r1, =data_0206b8f8
@@ -1031,7 +1031,7 @@ L_02024a4c:
     ldr r1, =data_0206c26c
     mov r3, #0x6
     str ip, [sp, #0x0]
-    bl func_0204f468
+    bl OS_SPrintf
 L_02024a68:
     ldr r0, [r4, #0x1c]
     ldr r2, =data_02087df0
@@ -1057,7 +1057,7 @@ L_02024a84:
     ldr r0, =data_02087df0
     ldr r1, =data_0206c278
     mov r2, #0x1
-    bl func_0204f468
+    bl OS_SPrintf
     ldr r0, [r4, #0x1c]
     mov r1, #0x2
     ldr r2, =data_02087df0
@@ -1082,7 +1082,7 @@ L_02024ae4:
     ldr r1, =data_0206c27c
     mov r2, #0x0
     mov r3, #0x8
-    bl func_0204f468
+    bl OS_SPrintf
     ldr r0, [r4, #0x1c]
     mov r1, #0x2
     ldr r2, =data_02087df0
@@ -1091,7 +1091,7 @@ L_02024ae4:
     bl func_0204006c
     b L_02024bcc
 L_02024bc8:
-    bl func_02051a20
+    bl OS_Terminate
 L_02024bcc:
     ldr r2, =data_020877b0
     ldrb r0, [r2, #0x4]

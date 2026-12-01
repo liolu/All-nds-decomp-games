@@ -12,7 +12,7 @@ void func_0203d0b0(void);
 void func_0203de80(void);
 void func_0203de90(void);
 void func_02040200(void);
-void func_0204f468(void);
+void OS_SPrintf(void);
 extern char data_0206a5a8[];
 extern char data_0206a6a0[];
 extern char data_0206a6a8[];
@@ -55,7 +55,7 @@ L_0200cc08:
     ldr r1, =data_0206a6a0
     mov r2, r4
     str r5, [sp, #0x0]
-    bl func_0204f468
+    bl OS_SPrintf
     mov r4, #0x1
     b L_0200ccd4
 L_0200cc30:
@@ -64,7 +64,7 @@ L_0200cc30:
     ldr r1, =data_0206a6a8
     mov r2, r4
     str r5, [sp, #0x0]
-    bl func_0204f468
+    bl OS_SPrintf
     mov r4, #0x1
     b L_0200ccd4
 L_0200cc50:
@@ -77,7 +77,7 @@ L_0200cc64:
     ldr r0, =data_02086d9c
     ldr r1, =data_0206a6b0
     mov r2, r4
-    bl func_0204f468
+    bl OS_SPrintf
     mov r4, #0x1
     b L_0200ccd4
 L_0200cc7c:
@@ -87,7 +87,7 @@ L_0200cc7c:
     ldr r1, =data_0206a6b8
     mov r2, r4
     str r5, [sp, #0x4]
-    bl func_0204f468
+    bl OS_SPrintf
     mov r4, #0x1
     b L_0200ccd4
 L_0200cca0:
@@ -96,7 +96,7 @@ L_0200cca0:
     ldr r1, =data_0206a6a8
     mov r2, r4
     str r5, [sp, #0x0]
-    bl func_0204f468
+    bl OS_SPrintf
     mov r4, #0x1
     b L_0200ccd4
 L_0200ccc0:

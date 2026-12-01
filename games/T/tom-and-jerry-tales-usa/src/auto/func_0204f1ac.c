@@ -4,11 +4,11 @@ typedef unsigned int u32;
 typedef unsigned short u16;
 typedef int s32;
 typedef s32 BOOL;
-extern u32 func_020517d0(void);
-extern u32 func_020517e4(u32 irq_flag);
-extern u32 func_020517fc(void);
-extern u32 func_02051810(u32 fiq_flag);
-extern s32 func_0205216c(u32 value, void *dst);
+extern u32 OS_DisableInterrupts(void);
+extern u32 OS_RestoreInterrupts(u32 irq_flag);
+extern u32 OS_DisableInterrupts_IrqAndFiq(void);
+extern u32 OS_RestoreInterrupts_IrqAndFiq(u32 fiq_flag);
+extern s32 MI_SwapWord(u32 value, void *dst);
 typedef struct UnkLockWord {
     u32 lockFlag;
     u16 ownerID;
@@ -23,12 +23,12 @@ s32 func_0204f1ac(u16 lockID, UnkLockWord *lockp, void (*ctrlFunc)(void), BOOL d
     u32 prev;
 
     if (disableFiq) {
-        prev = func_020517fc();
+        prev = OS_DisableInterrupts_IrqAndFiq();
     } else {
-        prev = func_020517d0();
+        prev = OS_DisableInterrupts();
     }
 
-    lastLockFlag = func_0205216c(lockID, &lockp->lockFlag);
+    lastLockFlag = MI_SwapWord(lockID, &lockp->lockFlag);
     if (lastLockFlag == 0) {
         if (ctrlFunc) {
             ctrlFunc();
@@ -37,9 +37,9 @@ s32 func_0204f1ac(u16 lockID, UnkLockWord *lockp, void (*ctrlFunc)(void), BOOL d
     }
 
     if (disableFiq) {
-        func_02051810(prev);
+        OS_RestoreInterrupts_IrqAndFiq(prev);
     } else {
-        func_020517e4(prev);
+        OS_RestoreInterrupts(prev);
     }
     return lastLockFlag;
 }

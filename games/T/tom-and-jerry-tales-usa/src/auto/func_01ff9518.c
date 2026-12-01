@@ -47,9 +47,9 @@ extern ColHit data_020a0b68[];
 extern ColMesh *data_027e0080;
 
 extern s32 func_01ff8ac4(VecFx32 *pos, VecFx32 *a, VecFx32 *b, VecFx32 *c, ColPlane *plane, VecFx32 *out);
-extern void func_0204b924(const VecFx32 *a, const VecFx32 *b, VecFx32 *ab);
-extern s32 func_0204b958(const VecFx32 *a, const VecFx32 *b);
-extern void func_0204ba78(const VecFx32 *src, VecFx32 *dst);
+extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *ab);
+extern s32 VEC_DotProduct(const VecFx32 *a, const VecFx32 *b);
+extern void VEC_Normalize(const VecFx32 *src, VecFx32 *dst);
 
 static inline s32 FX_Mul(s32 a, s32 b) {
     return (s32) (((s64) a * b + 0x800) >> 12);
@@ -90,8 +90,8 @@ s32 func_01ff9518(VecFx32 *pos, s32 radius, VecFx32 *out) {
         v1     = data_027e0080->verts[tri.vtx[1]];
         v2     = data_027e0080->verts[tri.vtx[2]];
         inside = (u8) func_01ff8ac4(pos, &v0, &v1, &v2, &tri.plane, &near);
-        func_0204b924(pos, &near, &diff);
-        d2 = func_0204b958(&diff, &diff);
+        VEC_Subtract(pos, &near, &diff);
+        d2 = VEC_DotProduct(&diff, &diff);
         if (best == 0) {
             *out = near;
             best = d2;
@@ -102,13 +102,13 @@ s32 func_01ff9518(VecFx32 *pos, s32 radius, VecFx32 *out) {
         }
         if (d2 <= rr && d2 > 0) {
             u16 cnt;
-            t = func_0204b958(&near, &tri.plane.n);
+            t = VEC_DotProduct(&near, &tri.plane.n);
             if (inside) {
                 dir = tri.plane.n;
             } else {
-                func_0204ba78(&diff, &dir);
+                VEC_Normalize(&diff, &dir);
             }
-            dd  = func_0204b958(&diff, &dir);
+            dd  = VEC_DotProduct(&diff, &dir);
             cnt = data_020a0b58.count;
             j   = 0;
             goto check;

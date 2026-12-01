@@ -19,11 +19,11 @@ s8 *func_020421f4(s32);
 s32 func_0203d8b0(s8 *, u8 *);
 u16 func_0203d718(s8 *, u16, u16, u8 *, u8, s32, Obj *);
 void func_02046d90(s32);
-void func_02046fd4(s32);
-void func_0204c254(volatile u16 *, s32);
-void func_020585a0(void);
+void NNS_SndPlayerStopSeqAll(s32);
+void GXx_SetMasterBrightness_(volatile u16 *, s32);
+void CARD_TerminateForPulledOut(void);
 void func_02051840(void);
-void func_02051a20(void);
+void OS_Terminate(void);
 void func_02022290(s32, s32, s32);
 void func_0202e810(s32 err) {
     u8 *font;
@@ -65,8 +65,8 @@ void func_0202e810(s32 err) {
         func_0203d718(s, px, py, font, 0, 0, data_020b8b9c);
     } else if (err == -1) {
         func_02046d90(0);
-        func_02046fd4(0);
-        func_0204c254((volatile u16 *) 0x400006C, -16);
+        NNS_SndPlayerStopSeqAll(0);
+        GXx_SetMasterBrightness_((volatile u16 *) 0x400006C, -16);
         func_0203d070(data_020b8b24);
         func_0203d070(data_020b8b9c);
         func_0203d070(data_020b8b74);
@@ -94,15 +94,15 @@ void func_0202e810(s32 err) {
         py   = 0x7D - ((u16) (font[*(s32 *) (font + 0x14)] + 6) >> 1);
         px   = 0x80 - (func_0203d8b0(s, font) >> 1);
         func_0203d718(s, px, py, font, 0, 0, data_020b8b9c);
-        func_0204c254((volatile u16 *) 0x400106C, 0);
-        func_0204c254((volatile u16 *) 0x400006C, 0);
-        func_020585a0();
+        GXx_SetMasterBrightness_((volatile u16 *) 0x400106C, 0);
+        GXx_SetMasterBrightness_((volatile u16 *) 0x400006C, 0);
+        CARD_TerminateForPulledOut();
         func_02051840();
-        func_02051a20();
+        OS_Terminate();
     } else if (err == -3) {
         func_02046d90(0);
-        func_02046fd4(0);
-        func_0204c254((volatile u16 *) 0x400006C, -16);
+        NNS_SndPlayerStopSeqAll(0);
+        GXx_SetMasterBrightness_((volatile u16 *) 0x400006C, -16);
         func_0203d070(data_020b8b24);
         func_0203d070(data_020b8b9c);
         func_0203d070(data_020b8b74);
@@ -130,11 +130,11 @@ void func_0202e810(s32 err) {
         py   = 0x7D - ((u16) (font[*(s32 *) (font + 0x14)] + 6) >> 1);
         px   = 0x80 - (func_0203d8b0(s, font) >> 1);
         func_0203d718(s, px, py, font, 0, 0, data_020b8b9c);
-        func_0204c254((volatile u16 *) 0x400106C, 0);
-        func_0204c254((volatile u16 *) 0x400006C, 0);
-        func_020585a0();
+        GXx_SetMasterBrightness_((volatile u16 *) 0x400106C, 0);
+        GXx_SetMasterBrightness_((volatile u16 *) 0x400006C, 0);
+        CARD_TerminateForPulledOut();
         func_02051840();
-        func_02051a20();
+        OS_Terminate();
     }
     func_02022290(0, 0, 3);
 }

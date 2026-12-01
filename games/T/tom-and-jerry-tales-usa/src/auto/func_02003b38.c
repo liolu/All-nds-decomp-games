@@ -6,7 +6,7 @@ extern void func_02003710();
 extern void func_0200390c();
 extern void func_02011a2c();
 extern void func_02032570();
-extern void func_0204b458();
+extern void MTX_Identity43_();
 extern char data_020640e8[];
 // clang-format off
 asm void func_02003b38(void) {
@@ -22,7 +22,7 @@ asm void func_02003b38(void) {
     mov r0, r5
     bl func_0200390c
     add r0, r5, #0x7c
-    bl func_0204b458
+    bl MTX_Identity43_
     add r0, r5, #0x33
     str r0, [sp, #0x8]
     add r0, r5, #0x1800

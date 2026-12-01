@@ -12,7 +12,7 @@ typedef struct {
     s32 count;
     s32 cap;
 } Tbl;
-s32 func_0204b754(s32, s32);
+s32 FX_Div(s32, s32);
 
 static inline Ent *Tbl_Next(Tbl *t, s32 *idx) {
     if (t->count == 0) {
@@ -58,7 +58,7 @@ s32 func_02044af4(Tbl *t, s32 x, s32 *out, s32 flag) {
         if (cur == prev) {
             *out = prev->val;
         } else {
-            s32 f = func_0204b754(x - (prev->key << 12), (cur->key - prev->key) << 12);
+            s32 f = FX_Div(x - (prev->key << 12), (cur->key - prev->key) << 12);
             *out  = prev->val + (s32) (((s64) f * (cur->val - prev->val) + 0x800) >> 12);
         }
     }

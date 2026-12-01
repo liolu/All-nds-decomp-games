@@ -1,0 +1,5 @@
+# Functions written as `asm void`: hand-written ITCM routines, same bytes as the functions allowed in the EU version
+# (games/T/tom-and-jerry-tales/config/asm_allowed.txt, user approval 2026-12-01). workbench.judge skips the fake-match
+# check for these names only.
+func_01ff8064  same bytes as func_01ff8064 allowed in the EU version (8-reg leaf, ip accumulator, pop {r4-r11} + bx lr)
+func_01ff8104  same bytes as func_01ff8104 allowed in the EU version (8-reg leaf, ip accumulator, pop {r4-r11} + bx lr)

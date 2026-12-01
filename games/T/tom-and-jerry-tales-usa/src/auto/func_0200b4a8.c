@@ -31,11 +31,11 @@ void func_02006924(s32 a, void *b);
 void func_020069dc(s32 a, void *b);
 void func_02006ae0(s32 a);
 void func_02012e00(void *a);
-void func_0204b924(void *a, void *b, void *c);
-void func_0204b994(void *a, void *b, void *c);
-s32 func_0204ba18(void *a);
-void func_0204ba78(void *a, void *b);
-void func_0204bb90(s32 a, void *b, void *c, void *d);
+void VEC_Subtract(void *a, void *b, void *c);
+void VEC_CrossProduct(void *a, void *b, void *c);
+s32 VEC_Mag(void *a);
+void VEC_Normalize(void *a, void *b);
+void VEC_MultAdd(s32 a, void *b, void *c, void *d);
 extern u8 data_020640dc[];
 extern s32 data_0206e674;
 extern P data_0206e6b4;
@@ -58,8 +58,8 @@ void func_0200b4a8(void) {
         data_0206e6b4.f10c = 0x147;
     } else {
         data_0206e6b4.f10c = data_0206e9f4->f4->f30;
-        func_0204b924(data_0206e79c, (u8 *) data_0206e9f4->f4 + 0xC, sp0);
-        temp_r0 = func_0204ba18(sp0);
+        VEC_Subtract(data_0206e79c, (u8 *) data_0206e9f4->f4 + 0xC, sp0);
+        temp_r0 = VEC_Mag(sp0);
         if (data_0206e6b4.fcc != 0 && temp_r0 > 0x6800 && temp_r0 < 0x7800 && data_0206e6b4.f104 > data_0206e9f4->f4->f28) {
             data_0206e6b4.fcc = 0;
         }
@@ -81,11 +81,11 @@ void func_0200b4a8(void) {
         data_0206e6b4.f104 = 0;
     }
     func_02012e00(data_0206e790);
-    func_0204b994(data_0206e7ac, data_020640dc, sp24);
-    func_0204ba78(sp24, sp24);
-    func_0204bb90(0x1666, sp24, data_0206e79c, sp18);
+    VEC_CrossProduct(data_0206e7ac, data_020640dc, sp24);
+    VEC_Normalize(sp24, sp24);
+    VEC_MultAdd(0x1666, sp24, data_0206e79c, sp18);
     func_02006924(4, sp18);
-    func_0204bb90(-0x1666, sp24, data_0206e79c, spC);
+    VEC_MultAdd(-0x1666, sp24, data_0206e79c, spC);
     func_02006924(5, spC);
     if (data_02086ce8.f18 != data_0206e674) {
         if (data_0206e674 != 0) {

@@ -15,7 +15,7 @@ typedef struct {
 } E1;
 extern E0 data_0208ecc4[];
 extern E1 data_02091bc4[];
-void func_01ffa724(int, int, int);
+void MI_SendGXCommand(int, int, int);
 void func_020328ec(int);
 void func_0203513c(void) {
     volatile int *reg = (volatile int *) 0x04000444;
@@ -35,7 +35,7 @@ void func_0203513c(void) {
             reg[0x28 / 4] = 0x4000;
             reg[0x28 / 4] = 0x4000;
             reg[0x28 / 4] = 0x4000;
-            func_01ffa724(3, p->e, p->d - p->e);
+            MI_SendGXCommand(3, p->e, p->d - p->e);
             reg[1] = 1;
             p->d   = p->e;
         }

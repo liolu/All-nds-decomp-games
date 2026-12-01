@@ -10,9 +10,9 @@ extern void func_020119ac();
 extern void func_020119dc();
 extern void func_0203f848();
 extern void func_02047128();
-extern void func_02061794();
-extern void func_020618c4();
-extern void func_02061940();
+extern void _dfix();
+extern void _dflt();
+extern void _dmul();
 extern char data_020692cc[];
 extern char data_0206e664[];
 extern char data_0206e6b4[];
@@ -76,13 +76,13 @@ L_0201361c:
 L_02013654:
     ldr r0, =data_020880a0
     ldrsh r0, [r0, #0xe]
-    bl func_020618c4
+    bl _dflt
     mov r2, r0
     mov r3, r1
     ldr r0, =0xcccccccd
     ldr r1, =0x3ff4cccc
-    bl func_02061940
-    bl func_02061794
+    bl _dmul
+    bl _dfix
     ldr r1, =data_020880a0
     ldrsh r1, [r1, #0x6]
     smull r2, r1, r0, r1

@@ -7,8 +7,8 @@ extern void func_0203b104();
 extern void func_0203f2f8();
 extern void func_0203f308();
 extern void func_0203f324();
-extern void func_02050afc();
-extern void func_02051ef0();
+extern void DC_FlushRange();
+extern void MIi_CpuCopy32();
 extern char data_0206a32c[];
 extern char data_02086c20[];
 extern char data_02086c60[];
@@ -34,10 +34,10 @@ L_02009ea0:
     ldr r0, =data_02086c60
     ldr r1, =data_02086c20
     mov r2, #0x40
-    bl func_02051ef0
+    bl MIi_CpuCopy32
     ldr r0, =data_02086c20
     mov r1, #0x40
-    bl func_02050afc
+    bl DC_FlushRange
     ldr r0, =data_02086c20
     ldr r2, =func_02009dc8
     mov r1, #0x40

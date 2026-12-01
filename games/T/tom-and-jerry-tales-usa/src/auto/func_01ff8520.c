@@ -25,7 +25,7 @@ typedef struct {
 
 extern void *func_01ff8000(void *heap, s32 size);
 extern void func_01ff8064(void *mtx, SkinVtx *in, s16 *out);
-extern void func_02051f54(const void *src, void *dst, u32 size);
+extern void MIi_CpuCopyFast(const void *src, void *dst, u32 size);
 
 extern SkinVtx *data_027e0078;
 extern u32 *data_027e0064;
@@ -44,7 +44,7 @@ void func_01ff8520(SkinModel *model, u8 *mtx, void *heap) {
     f             = (SkinFace *) &model->verts[model->nverts];
     v             = func_01ff8000(heap, model->nverts * 16);
     data_027e0078 = v;
-    func_02051f54(model->verts, v, model->nverts * 16);
+    MIi_CpuCopyFast(model->verts, v, model->nverts * 16);
     for (i = model->nverts; i > 0; i--) {
         if (v->w0 == 0xFF) {
             func_01ff8064(mtx + v->m0 * 0x30, v, &v->x);

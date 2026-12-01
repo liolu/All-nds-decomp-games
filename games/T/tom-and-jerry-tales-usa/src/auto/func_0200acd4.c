@@ -7,14 +7,14 @@ M2C_UNK func_020301c8();
 M2C_UNK func_0203513c();
 M2C_UNK func_020351e0(M2C_UNK);
 M2C_UNK func_0203ac54();
-M2C_UNK func_0204d738();
-M2C_UNK func_0204d7a4();
+M2C_UNK G3X_Reset();
+M2C_UNK G3X_ClearFifo();
 extern M2C_UNK data_0206a3f4;
 extern M2C_UNK data_0206a404;
 
 void func_0200acd4(void) {
-    func_0204d7a4();
-    func_0204d738();
+    G3X_ClearFifo();
+    G3X_Reset();
     func_020025e0();
     *(s32 *) 0x04000444 = 0;
     func_020351e0(1);

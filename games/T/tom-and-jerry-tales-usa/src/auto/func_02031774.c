@@ -16,10 +16,10 @@ extern u16 data_0208870c[];
 extern E data_0208874c[];
 extern char data_0206d1c8[];
 extern char data_0206d1d0[];
-void func_0204f468(char *, char *, char *, char *);
+void OS_SPrintf(char *, char *, char *, char *);
 void func_02030eac(s32 *, s32);
 s32 func_02030f18(char *, void **, s32, s32);
-void func_02051a20(void);
+void OS_Terminate(void);
 void func_02030eb8(s32 *, s32);
 s32 func_020319ec(void *, s32, s32, s32);
 s32 func_02031774(s32 lock) {
@@ -39,10 +39,10 @@ s32 func_02031774(s32 lock) {
         for (i = 0; i < data_0208870c[1]; i++) {
             E *e = &data_0208874c[i];
             if (e->loaded && !e->keep) {
-                func_0204f468(buf, data_0206d1c8, data_0206d1d0, e->name);
+                OS_SPrintf(buf, data_0206d1c8, data_0206d1d0, e->name);
                 func_02030eac(&tmp, lock);
                 if (func_02030f18(buf, &res, lock, lock) < 0 || res == 0) {
-                    func_02051a20();
+                    OS_Terminate();
                 }
                 if ((s8) * (s32 *) res == 5) {
                     cnt5++;
@@ -60,10 +60,10 @@ s32 func_02031774(s32 lock) {
             E *e = &data_0208874c[i];
             if (e->loaded) {
                 res2 = 0;
-                func_0204f468(buf2, data_0206d1c8, data_0206d1d0, e->name);
+                OS_SPrintf(buf2, data_0206d1c8, data_0206d1d0, e->name);
                 func_02030eac(&tmp2, lock);
                 if (func_02030f18(buf2, &res2, lock, lock) < 0 || res2 == 0) {
-                    func_02051a20();
+                    OS_Terminate();
                 }
                 if (e->keep) {
                     r = func_020319ec(res2, i, 1, 0);
@@ -81,7 +81,7 @@ s32 func_02031774(s32 lock) {
                     }
                     done++;
                 } else {
-                    func_02051a20();
+                    OS_Terminate();
                 }
                 func_02030eb8(&tmp2, lock);
             }

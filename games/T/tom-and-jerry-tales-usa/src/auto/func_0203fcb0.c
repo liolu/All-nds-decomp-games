@@ -1,11 +1,11 @@
 #include "m2c.h"
 
-void *func_0204843c();
+void *NNS_SndArcGetStrmInfo();
 
 u8 func_0203fcb0(void) {
     void *temp_r0;
 
-    temp_r0 = func_0204843c();
+    temp_r0 = NNS_SndArcGetStrmInfo();
     if (temp_r0 == NULL) {
         return 0U;
     }

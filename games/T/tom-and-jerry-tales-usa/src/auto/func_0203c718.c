@@ -21,8 +21,8 @@ void func_0204e640(void *, u32, u32);
 void func_0204e340(void *, u32, u32);
 void func_0204e700(void *, u32, u32);
 void func_0204e400(void *, u32, u32);
-void func_0204dea8(void *, u32, u32);
-void func_0204defc(void *, u32, u32);
+void GX_LoadBGPltt(void *, u32, u32);
+void GXS_LoadBGPltt(void *, u32, u32);
 static inline void setCtl(volatile u16 *reg, u32 size, u32 col, u32 scr, u32 chr) {
     *reg = (u16) ((*reg & 0x43) | (size << 14) | (col << 7) | (scr << 8) | (chr << 2));
 }
@@ -117,7 +117,7 @@ void func_0203c718(BgRes *res, u32 scr, u32 chr, u32 bg, u32 prio, s32 sub, u8 p
                 break;
         }
         if (pltt) {
-            func_0204dea8(res->pltt, 0, 0x200);
+            GX_LoadBGPltt(res->pltt, 0, 0x200);
         }
     } else {
         switch (bg) {
@@ -163,7 +163,7 @@ void func_0203c718(BgRes *res, u32 scr, u32 chr, u32 bg, u32 prio, s32 sub, u8 p
                 break;
         }
         if (pltt) {
-            func_0204defc(res->pltt, 0, 0x200);
+            GXS_LoadBGPltt(res->pltt, 0, 0x200);
         }
     }
 }

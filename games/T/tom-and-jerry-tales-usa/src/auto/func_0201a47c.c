@@ -4,7 +4,7 @@
 extern void func_0203b944();
 extern void func_0203c1c0();
 extern void func_0203c4a4();
-extern void func_02051ec0();
+extern void MIi_CpuCopy16();
 extern char data_020873f0[];
 extern char data_02087434[];
 extern char data_02087435[];
@@ -79,7 +79,7 @@ L_0201a4e4:
     mov r2, #0x20
     add r1, r0, r1, lsl #0x5
     add r0, r0, #0x40
-    bl func_02051ec0
+    bl MIi_CpuCopy16
     mov r0, r7, lsl #0x10
     mov r0, r0, lsr #0x10
     mov r1, #0x0

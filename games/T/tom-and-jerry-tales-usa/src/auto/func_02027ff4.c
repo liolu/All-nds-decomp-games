@@ -30,8 +30,8 @@ typedef struct {
 } Pal2;
 void func_0203b944(s32);
 void func_0203bc68(char *, void *, u16, u32, u32, u32, u32, u32);
-void func_02051ec0(void *, void *, u32);
-s32 func_0205bdcc(char *, const char *, ...);
+void MIi_CpuCopy16(void *, void *, u32);
+s32 sprintf(char *, const char *, ...);
 
 void func_02027ff4(void) {
     char buf[0x20];
@@ -59,7 +59,7 @@ void func_02027ff4(void) {
     func_0203bc68(data_0206c368, data_0206e678, 9, 0, 0xC0, 2, 0, 8);
     {
         u8 *p = (u8 *) 0x5000200;
-        func_02051ec0(p + 0x102, data_020877e8, 8);
+        MIi_CpuCopy16(p + 0x102, data_020877e8, 8);
     }
     func_0203b944(1);
     for (i = 0; i < 6; i++) {
@@ -73,7 +73,7 @@ void func_02027ff4(void) {
     func_0203bc68(data_0206c3e4, data_0206e678, 0x3E, 0, 0xC0, 0, 0, 15);
     func_0203bc68(data_0206c3fc, data_0206e678, 0x3F, 0, 0xC0, 0, 0, 15);
     for (i = 0; i < 4; i++) {
-        func_0205bdcc(buf, data_0206c414, i + 1);
+        sprintf(buf, data_0206c414, i + 1);
         func_0203bc68(buf, data_0206e678, i + 0x3A, 0, 0xC0, 1, 0, 0);
     }
 }

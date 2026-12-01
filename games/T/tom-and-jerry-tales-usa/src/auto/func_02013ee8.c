@@ -8,7 +8,7 @@ extern void func_0203b944();
 extern void func_0203c224();
 extern void func_0203fe8c();
 extern void func_020401c0();
-extern void func_02051704();
+extern void OS_SetTick();
 extern char data_0206ad14[];
 extern char data_0206e6b4[];
 extern char data_0206e778[];
@@ -123,7 +123,7 @@ L_0201409c:
     ldr r1, =data_0206e6b4
     ldr r0, [r1, #0xc4]
     ldr r1, [r1, #0xc8]
-    bl func_02051704
+    bl OS_SetTick
     mov r0, r4
     bl func_02013c9c
     ldrh r0, [r4, #0x34]

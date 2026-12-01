@@ -4,9 +4,9 @@
 extern void func_0201197c();
 extern void func_020119ac();
 extern void func_020119dc();
-extern void func_02061794();
-extern void func_020618c4();
-extern void func_02061940();
+extern void _dfix();
+extern void _dflt();
+extern void _dmul();
 extern char data_0206acc8[];
 extern char data_0206e9f4[];
 extern char data_020880a0[];
@@ -53,33 +53,33 @@ asm void func_02014710(void) {
     add r0, r0, #0x1000
     str r3, [r0, #0x844]
     ldrsh r0, [r1, #0x6]
-    bl func_020618c4
+    bl _dflt
     mov r2, r0
     mov r3, r1
     ldr r0, =0xcccccccd
     ldr r1, =0x3ffccccc
-    bl func_02061940
-    bl func_02061794
+    bl _dmul
+    bl _dfix
     bl func_0201197c
     ldr r0, =data_020880a0
     ldrsh r0, [r0, #0x6]
-    bl func_020618c4
+    bl _dflt
     mov r2, r0
     mov r3, r1
     ldr r0, =0xcccccccd
     ldr r1, =0x3ffccccc
-    bl func_02061940
-    bl func_02061794
+    bl _dmul
+    bl _dfix
     bl func_020119ac
     ldr r0, =data_020880a0
     ldrsh r0, [r0, #0x6]
-    bl func_020618c4
+    bl _dflt
     mov r2, r0
     mov r3, r1
     ldr r0, =0xcccccccd
     ldr r1, =0x3ffccccc
-    bl func_02061940
-    bl func_02061794
+    bl _dmul
+    bl _dfix
     bl func_020119dc
     mov r1, #0x0
     ldr r0, =data_0206acc8

@@ -51,7 +51,7 @@ extern s16 *func_0203a934(void);
 extern void func_0203a564(void);
 extern void func_0203b304(s32);
 extern void func_0203f97c(s32, s32);
-extern void func_02051a20(void);
+extern void OS_Terminate(void);
 
 void func_020296c4(C *ctx, u8 *lst) {
     u16 i;
@@ -125,7 +125,7 @@ void func_020296c4(C *ctx, u8 *lst) {
             case 15:
                 break;
             default:
-                func_02051a20();
+                OS_Terminate();
                 break;
         }
     }

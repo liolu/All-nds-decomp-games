@@ -97,7 +97,7 @@ extern char data_02069a24[];
 extern char data_02069a2c[];
 extern char data_02069a34[];
 extern char data_02069a3c[];
-void func_02051a20(void);
+void OS_Terminate(void);
 
 char *func_02004308(u32 id) {
     switch (id) {
@@ -298,7 +298,7 @@ char *func_02004308(u32 id) {
         case 97:
             return data_02069a3c;
         default:
-            func_02051a20();
+            OS_Terminate();
             return 0;
     }
 }

@@ -12,7 +12,7 @@ M2C_UNK func_0203add0(s32, u16, M2C_UNK);
 M2C_UNK func_0203fef4(s32, M2C_UNK, M2C_UNK *);
 M2C_UNK func_0204006c(s32);
 void *func_02040200();
-M2C_UNK func_0204f468(M2C_UNK *, M2C_UNK *, M2C_UNK);
+M2C_UNK OS_SPrintf(M2C_UNK *, M2C_UNK *, M2C_UNK);
 extern u16 data_0206a534;
 extern M2C_UNK data_0206a578;
 extern M2C_UNK data_02086d70;
@@ -23,7 +23,7 @@ void func_0200c614(void) {
 
     temp_r4 = func_02040200();
     if (func_020306d4(3) != 0) {
-        func_0204f468(&data_02086d84, &data_0206a578, 1);
+        OS_SPrintf(&data_02086d84, &data_0206a578, 1);
         func_0203fef4(M2C_FIELD(temp_r4, s32 *, 0x1C), 2, &data_02086d84);
         func_0204006c(M2C_FIELD(temp_r4, s32 *, 0x18));
     }

@@ -3,7 +3,7 @@
 /* Uses instructions the compiler never generates: written in assembly. */
 extern void func_02022290();
 extern void func_0203c224();
-extern void func_0204c254();
+extern void GXx_SetMasterBrightness_();
 extern void r0();
 extern char data_02088404[];
 // clang-format off
@@ -36,10 +36,10 @@ L_02030098:
     bl func_02022290
     ldr r0, =0x400006c
     mvn r1, #0xf
-    bl func_0204c254
+    bl GXx_SetMasterBrightness_
     ldr r0, =0x400106c
     mvn r1, #0xf
-    bl func_0204c254
+    bl GXx_SetMasterBrightness_
     mov r3, #0x4000000
     ldr r0, =data_02088404
     ldr r2, [r3, #0x0]

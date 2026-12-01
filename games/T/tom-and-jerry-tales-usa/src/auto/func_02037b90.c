@@ -24,7 +24,7 @@ extern E data_020a2e6c[];
 extern E data_020a1bac[];
 extern s16 func_02037a10(s32);
 extern s16 func_02037ad0(s32);
-extern void func_02051ef0(void *, void *, s32);
+extern void MIi_CpuCopy32(void *, void *, s32);
 
 void func_02037b90(Obj *obj) {
     s32 lo;
@@ -40,7 +40,7 @@ void func_02037b90(Obj *obj) {
     } else {
         pos = func_02037a10(lo);
         for (j = data_020a0f28; pos < j; j--) {
-            func_02051ef0(data_020a2e6c + (j - 1), data_020a2e6c + j, 12);
+            MIi_CpuCopy32(data_020a2e6c + (j - 1), data_020a2e6c + j, 12);
             data_020a2e6c[j].o->ia = j;
         }
     }
@@ -53,7 +53,7 @@ void func_02037b90(Obj *obj) {
     } else {
         pos = func_02037ad0(hi);
         for (j = data_020a0f28; pos < j; j--) {
-            func_02051ef0(data_020a1bac + (j - 1), data_020a1bac + j, 12);
+            MIi_CpuCopy32(data_020a1bac + (j - 1), data_020a1bac + j, 12);
             data_020a1bac[j].o->ib = j;
         }
     }

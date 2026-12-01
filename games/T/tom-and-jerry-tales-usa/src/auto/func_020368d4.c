@@ -40,9 +40,9 @@ extern char data_0206d284[];
 extern char data_0206d290[];
 void func_02030eac(s32 *, s32);
 void *func_01ff8000(s32, s32);
-void func_0204f468(char *, char *, char *);
+void OS_SPrintf(char *, char *, char *);
 s32 func_02030f18(char *, void *, s32, s32);
-void func_02051a20(void);
+void OS_Terminate(void);
 void func_02030eb8(s32 *, s32);
 void func_02036700(u16, V3 *);
 void func_020365e0(s32);
@@ -68,16 +68,16 @@ void func_020368d4(char *name, s32 heap, s32 lock) {
     data_027e0080->refs  = 0;
     data_027e0080->polys = 0;
     data_027e0080->verts = 0;
-    func_0204f468(path, data_0206d26c, name);
+    OS_SPrintf(path, data_0206d26c, name);
     data_027e0080->nVerts = func_02030f18(path, &data_027e0080->verts, heap, lock);
     if (data_027e0080->nVerts < 0 || data_027e0080->verts == 0) {
-        func_02051a20();
+        OS_Terminate();
     }
     data_027e0080->nVerts = data_027e0080->nVerts / 12;
-    func_0204f468(path, data_0206d278, name);
+    OS_SPrintf(path, data_0206d278, name);
     data_027e0080->nRefs = func_02030f18(path, &pRefs, lock, lock);
     if (data_027e0080->nRefs < 0 || pRefs == 0) {
-        func_02051a20();
+        OS_Terminate();
     }
     data_027e0080->nRefs = data_027e0080->nRefs / 2;
     data_027e0080->refs  = func_01ff8000(heap, data_027e0080->nRefs * 4);
@@ -89,11 +89,11 @@ void func_020368d4(char *name, s32 heap, s32 lock) {
     }
     pRefs = 0;
     func_02030eb8(&tok, lock);
-    func_0204f468(path, data_0206d284, name);
+    OS_SPrintf(path, data_0206d284, name);
     func_02030eac(&tok, lock);
     data_027e0080->nTris = func_02030f18(path, &pTris, lock, lock);
     if (data_027e0080->nTris < 0 || pTris == 0) {
-        func_02051a20();
+        OS_Terminate();
     }
     data_027e0080->nTris = data_027e0080->nTris / 6;
     data_027e0080->tris  = func_01ff8000(heap, data_027e0080->nTris * 16);
@@ -125,11 +125,11 @@ void func_020368d4(char *name, s32 heap, s32 lock) {
     }
     pTris = 0;
     func_02030eb8(&tok, lock);
-    func_0204f468(path, data_0206d290, name);
+    OS_SPrintf(path, data_0206d290, name);
     func_02030eac(&tok, lock);
     data_027e0080->nPolys = func_02030f18(path, &pPolys, lock, lock);
     if (data_027e0080->nPolys < 0 || pPolys == 0) {
-        func_02051a20();
+        OS_Terminate();
     }
     data_027e0080->nPolys = data_027e0080->nPolys / 7;
     data_027e0080->polys  = func_01ff8000(heap, data_027e0080->nPolys * 0x50);

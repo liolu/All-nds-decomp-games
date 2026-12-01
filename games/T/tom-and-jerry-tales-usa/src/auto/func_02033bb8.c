@@ -2,7 +2,7 @@
 
 extern char data_0208ecc4[];
 void func_02032570(void);
-void func_0205203c(void);
+void MI_CpuCopy8(void);
 // clang-format off
 asm void func_02033bb8(void) {
     stmdb sp!, {r3, r4, r5, lr}
@@ -12,7 +12,7 @@ asm void func_02033bb8(void) {
     mov r5, r0
     mov r1, r4
     mov r2, #0xa4
-    bl func_0205203c
+    bl MI_CpuCopy8
     add r0, r5, #0xa4
     bl func_02032570
     str r0, [r4, #0xb4]

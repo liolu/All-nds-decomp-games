@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK func_02051a20();
+M2C_UNK OS_Terminate();
 extern s32 data_0206e9d8;
 
 void func_02044950(void *arg0, s32 arg1, s32 arg2, s32 *arg3) {
@@ -18,7 +18,7 @@ void func_02044950(void *arg0, s32 arg1, s32 arg2, s32 *arg3) {
             *arg3 = data_0206e9d8 + 8;
             return;
         default:
-            func_02051a20();
+            OS_Terminate();
             return;
     }
 }

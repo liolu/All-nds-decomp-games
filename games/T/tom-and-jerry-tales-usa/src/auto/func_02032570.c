@@ -8,11 +8,11 @@ typedef struct {
 extern int data_0208a338;
 extern R data_0208a340[];
 s32 func_020324b8(void *);
-void func_02059164(void *, void *);
+void STD_CopyString(void *, void *);
 s32 func_02032570(void *s) {
     s32 i = func_020324b8(s);
     if (i < 0) {
-        func_02059164(data_0208a340[data_0208a338].name, s);
+        STD_CopyString(data_0208a340[data_0208a338].name, s);
         i                   = data_0208a338;
         data_0208a340[i].f0 = 1;
         data_0208a338       = i + 1;

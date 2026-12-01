@@ -7,13 +7,13 @@ extern void func_020293dc();
 extern void func_02030eac();
 extern void func_02030eb8();
 extern void func_020312a4();
-extern void func_0205203c();
-extern void func_02059164();
+extern void MI_CpuCopy8();
+extern void STD_CopyString();
 extern void func_02059198();
-extern void func_0205923c();
-extern void func_0205bdcc();
+extern void STD_GetStringLength();
+extern void sprintf();
 extern char data_020640e8[];
-extern char data_02069090[];
+extern char __upper_mapC[];
 extern char data_0206dda4[];
 extern char data_0206dde4[];
 extern char data_0206ddfc[];
@@ -33,7 +33,7 @@ asm void func_020445f0(void) {
     add r0, sp, #0x91
     mov r2, r10
     mov r5, #0x0
-    bl func_0205bdcc
+    bl sprintf
     ldr r1, =data_0206e678
     add r0, sp, #0x8
     bl func_02030eac
@@ -51,7 +51,7 @@ asm void func_020445f0(void) {
 L_02044670:
     ldr r1, [sp, #0xc]
     add r0, sp, #0x10
-    bl func_02059164
+    bl STD_CopyString
     add r0, sp, #0x10
     bl func_02004944
     cmp r0, #0x0
@@ -77,7 +77,7 @@ L_02044698:
     ldr r0, =data_0206e7c8
     add r2, sp, #0x10
     mov r3, r10
-    bl func_0205bdcc
+    bl sprintf
     mov r0, #0x5
     str r0, [sp, #0x4]
     ldr r0, =data_0206e7c8
@@ -91,9 +91,9 @@ L_02044698:
     ldr r1, =data_0206ddfc
     add r2, sp, #0x10
     mov r3, r10
-    bl func_0205bdcc
+    bl sprintf
     ldr r0, =data_0206e7c8
-    bl func_0205923c
+    bl STD_GetStringLength
     mov r7, r0
     ldr r1, =data_0206e7c8
     add r0, sp, #0x50
@@ -103,7 +103,7 @@ L_02044698:
     cmp r7, #0x0
     mov r1, r8
     ble L_02044788
-    ldr r0, =data_02069090
+    ldr r0, =__upper_mapC
     add r2, sp, #0x50
 L_0204474c:
     ldrsb r3, [r2, #0x0]
@@ -156,11 +156,11 @@ L_020447d8:
     swpb r0, r0, [r2]
     ldr r1, =data_0206e7c8
     add r0, r7, #0x9
-    bl func_02059164
+    bl STD_CopyString
     add r0, sp, #0x0
     mov r1, r7
     mov r2, #0x8
-    bl func_0205203c
+    bl MI_CpuCopy8
     ldr r0, [r9, #0x0]
     add r0, r0, #0x1
     str r0, [r9, #0x0]

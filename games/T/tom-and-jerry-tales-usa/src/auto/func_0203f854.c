@@ -14,7 +14,7 @@ extern u8 data_020ba3cc;
 extern u8 data_020ba3d0;
 extern u8 data_020ba3dc;
 u32 func_0203fcb0(void);
-s32 func_020499f0(void *);
+s32 NNS_SndArcStrmGetCurrentPlayingPos(void *);
 
 s32 func_0203f854(s32 arg0) {
     void *p;
@@ -44,5 +44,5 @@ s32 func_0203f854(s32 arg0) {
             p = &data_020ba3d0;
             break;
     }
-    return func_020499f0(p);
+    return NNS_SndArcStrmGetCurrentPlayingPos(p);
 }

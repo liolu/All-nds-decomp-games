@@ -2,18 +2,18 @@
 #include "m2c.h"
 
 extern u8 func_0204ecd8[];
-extern u8 func_0204ed64[];
-extern u8 func_0204ed74[];
-extern u8 func_0204ed84[];
-extern u8 func_0204ed94[];
-extern u8 func_0204eda4[];
-extern u8 func_0204edb4[];
-extern u8 func_0204edc4[];
-extern u8 func_0204edd4[];
+extern u8 OSi_IrqDma0[];
+extern u8 OSi_IrqDma1[];
+extern u8 OSi_IrqDma2[];
+extern u8 OSi_IrqDma3[];
+extern u8 OSi_IrqTimer0[];
+extern u8 OSi_IrqTimer1[];
+extern u8 OSi_IrqTimer2[];
+extern u8 OSi_IrqTimer3[];
 
-u32 data_027e0000[24] = {(u32) &func_0204ecd8, (u32) &func_0204ecd8, (u32) &func_0204ecd8, (u32) &func_0204eda4,
-                         (u32) &func_0204edb4, (u32) &func_0204edc4, (u32) &func_0204edd4, (u32) &func_0204ecd8,
-                         (u32) &func_0204ed64, (u32) &func_0204ed74, (u32) &func_0204ed84, (u32) &func_0204ed94,
-                         (u32) &func_0204ecd8, (u32) &func_0204ecd8, (u32) &func_0204ecd8, (u32) &func_0204ecd8,
-                         (u32) &func_0204ecd8, (u32) &func_0204ecd8, (u32) &func_0204ecd8, (u32) &func_0204ecd8,
-                         (u32) &func_0204ecd8, (u32) &func_0204ecd8, 0x00000000,           0x00000000};
+u32 SDK_AUTOLOAD_DTCM_START[24] = {(u32) &func_0204ecd8, (u32) &func_0204ecd8, (u32) &func_0204ecd8, (u32) &OSi_IrqTimer0,
+                                   (u32) &OSi_IrqTimer1, (u32) &OSi_IrqTimer2, (u32) &OSi_IrqTimer3, (u32) &func_0204ecd8,
+                                   (u32) &OSi_IrqDma0,   (u32) &OSi_IrqDma1,   (u32) &OSi_IrqDma2,   (u32) &OSi_IrqDma3,
+                                   (u32) &func_0204ecd8, (u32) &func_0204ecd8, (u32) &func_0204ecd8, (u32) &func_0204ecd8,
+                                   (u32) &func_0204ecd8, (u32) &func_0204ecd8, (u32) &func_0204ecd8, (u32) &func_0204ecd8,
+                                   (u32) &func_0204ecd8, (u32) &func_0204ecd8, 0x00000000,           0x00000000};

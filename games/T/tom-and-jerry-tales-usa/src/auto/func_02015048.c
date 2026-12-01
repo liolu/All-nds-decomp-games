@@ -1,7 +1,7 @@
 #include "m2c.h"
 
 /* Uses instructions the compiler never generates: written in assembly. */
-extern void func_02051fa8();
+extern void MI_CpuFill8();
 extern char data_0206ad28[];
 extern char data_0208703c[];
 extern char data_0208704c[];
@@ -18,7 +18,7 @@ asm void func_02015048(void) {
     ldr r0, =data_0208704c
     mov r1, #0x0
     mov r2, #0x20
-    bl func_02051fa8
+    bl MI_CpuFill8
     mov lr, #0x0
     ldr r2, =data_0208704c
     mov ip, lr

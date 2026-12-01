@@ -48,7 +48,7 @@ s32 func_0203d8b0(s8 *, u8 *);
 u16 func_0203d718(s8 *, u16, u16, u8 *, u8, s32, s32);
 void func_0203abf0(void);
 void func_0203a724(Ent *);
-void func_0204d738(void);
+void G3X_Reset(void);
 void func_02051840(void);
 void func_0203cc40(s32, s32);
 static inline void VEC_Set(V3 *v, s32 x, s32 y, s32 z) {
@@ -93,7 +93,7 @@ void func_0200c870(s32 id) {
     func_0203d718(rec->name, x, y, font, b, c, (s32) &data_020b8b24[m]);
     func_0203abf0();
     func_0203a724(data_02086d70.cur);
-    func_0204d738();
+    G3X_Reset();
     *(volatile u32 *) 0x4000540 = 1;
     func_02051840();
     func_0203cc40(0, 0);

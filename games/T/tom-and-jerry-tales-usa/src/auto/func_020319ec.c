@@ -22,13 +22,13 @@ typedef struct {
 } H;
 extern E data_0208874c[];
 extern H data_0208870c;
-void func_02051a20(void);
+void OS_Terminate(void);
 void func_020323b8(s32);
 u32 func_02031e8c(E *);
 s32 func_02032158(s32);
-void func_0204eb5c(void);
+void GX_BeginLoadTexPltt(void);
 void func_02031fb0(E *, s32 *, s32, u16);
-void func_0204ebfc(void);
+void GX_EndLoadTexPltt(void);
 void func_02031ed0(E *, u32, s32 *, s32 *, s32);
 s32 func_020319ec(s32 *src, s32 idx, s32 check, u16 sz) {
     u16 i;
@@ -41,7 +41,7 @@ s32 func_020319ec(s32 *src, s32 idx, s32 check, u16 sz) {
     saved = 0;
     if (check != 0) {
         if (e->type != *src) {
-            func_02051a20();
+            OS_Terminate();
         }
         func_020323b8(idx);
     }
@@ -55,32 +55,32 @@ s32 func_020319ec(s32 *src, s32 idx, s32 check, u16 sz) {
             src   = (s32 *) ((u8 *) src + (len >> 1));
         }
         if (check != 0 && e->u.w != *src) {
-            func_02051a20();
+            OS_Terminate();
         }
         e->u.w = *src++;
         if (e->u.s.n > 4) {
-            func_02051a20();
+            OS_Terminate();
         }
         if ((s8) e->type == 5 && e->u.s.n != 1) {
-            func_02051a20();
+            OS_Terminate();
         }
         if (check == 0 && sz != 0) {
             e->u.s.sz = sz;
         }
         if (check == 0) {
             if ((u32) (e->u.s.n * e->u.s.sz) > (u32) (data_0208870c.f4 - data_0208870c.fc)) {
-                func_02051a20();
+                OS_Terminate();
                 return 0;
             }
             e->f8            = func_02032158(data_0208870c.fc);
             data_0208870c.fc = e->u.s.n * func_02032158(e->u.s.sz) + data_0208870c.fc;
-            func_0204eb5c();
+            GX_BeginLoadTexPltt();
             for (i = 0; i < e->u.s.n; i++) {
                 cnt = *src;
                 func_02031fb0(e, src, idx, i);
                 src = (s32 *) ((u8 *) src + e->u.s.sz + 4 + cnt * 4);
             }
-            func_0204ebfc();
+            GX_EndLoadTexPltt();
         }
     }
     func_02031ed0(e, len, base, saved, check);

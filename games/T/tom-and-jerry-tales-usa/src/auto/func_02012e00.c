@@ -27,13 +27,13 @@ u16 func_02011cb0(u8, s32);
 s64 func_020124b0(u8, u16, s32);
 s64 func_02011d34(u8, u16, s32);
 void func_02039d40(V3 *, V3 *, s64);
-void func_0204b8f0(V3 *, V3 *, V3 *);
-s32 func_0204ba18(V3 *);
-s32 func_0204b754(s32, s32);
+void VEC_Add(V3 *, V3 *, V3 *);
+s32 VEC_Mag(V3 *);
+s32 FX_Div(s32, s32);
 s32 func_02012dd8(u8);
-void func_0204ba78(V3 *, V3 *);
-s32 func_0204be20(s32, s32);
-void func_0204b924(V3 *, V3 *, V3 *);
+void VEC_Normalize(V3 *, V3 *);
+s32 FX_Atan2Idx(s32, s32);
+void VEC_Subtract(V3 *, V3 *, V3 *);
 void func_02012e00(Obj *o) {
     V3 q0, q1, q2, q3;
     V3 p0, p1, p2, p3;
@@ -57,10 +57,10 @@ void func_02012e00(Obj *o) {
     func_02039d40(&p1, &p1, w1);
     func_02039d40(&p2, &p2, w2);
     func_02039d40(&p3, &p3, w3);
-    func_0204b8f0(&p0, &p1, &s);
-    func_0204b8f0(&s, &p2, &s);
-    func_0204b8f0(&s, &p3, &s);
-    t += func_0204b754(o->speed, func_0204ba18(&s));
+    VEC_Add(&p0, &p1, &s);
+    VEC_Add(&s, &p2, &s);
+    VEC_Add(&s, &p3, &s);
+    t += FX_Div(o->speed, VEC_Mag(&s));
     if (t >= func_02012dd8(o->idx)) {
         t = func_02012dd8(o->idx) - 1;
     }
@@ -77,13 +77,13 @@ void func_02012e00(Obj *o) {
     func_02039d40(&q1, &q1, w1);
     func_02039d40(&q2, &q2, w2);
     func_02039d40(&q3, &q3, w3);
-    func_0204b8f0(&q0, &q1, &o->pos);
-    func_0204b8f0(&o->pos, &q2, &o->pos);
-    func_0204b8f0(&o->pos, &q3, &o->pos);
-    func_0204ba78(&s, &o->dir);
-    o->ang = func_0204be20(s.x, s.z) >> 8;
+    VEC_Add(&q0, &q1, &o->pos);
+    VEC_Add(&o->pos, &q2, &o->pos);
+    VEC_Add(&o->pos, &q3, &o->pos);
+    VEC_Normalize(&s, &o->dir);
+    o->ang = FX_Atan2Idx(s.x, s.z) >> 8;
     o->t   = t;
-    func_0204b924(&o->pos, &o->prev, &q0);
-    o->f34  = func_0204ba18(&q0);
+    VEC_Subtract(&o->pos, &o->prev, &q0);
+    o->f34  = VEC_Mag(&q0);
     o->prev = o->pos;
 }

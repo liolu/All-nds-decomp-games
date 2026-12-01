@@ -1,7 +1,7 @@
 #include "m2c.h"
 
 /* Uses instructions the compiler never generates: written in assembly. */
-extern void func_0204c188();
+extern void GX_DispOn();
 extern void func_02051840();
 extern char data_0206cbfc[];
 extern char data_0206e6b4[];
@@ -18,7 +18,7 @@ asm void func_0202cc8c(void) {
     ldr r0, [r1, #0x0]
     orr r0, r0, #0x10000
     str r0, [r1, #0x0]
-    bl func_0204c188
+    bl GX_DispOn
     ldr r0, =data_02088198
     mov r1, #0x0
     add r3, r0, #0x7

@@ -3,12 +3,12 @@
 M2C_UNK func_020025e0();
 M2C_UNK func_0203513c();
 M2C_UNK func_0203ac54();
-M2C_UNK func_0204d738();
-M2C_UNK func_0204d7a4();
+M2C_UNK G3X_Reset();
+M2C_UNK G3X_ClearFifo();
 
 void func_02028d00(void) {
-    func_0204d7a4();
-    func_0204d738();
+    G3X_ClearFifo();
+    G3X_Reset();
     func_020025e0();
     *(s32 *) 0x04000444 = 0;
     func_0203ac54();

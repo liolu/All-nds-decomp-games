@@ -26,12 +26,12 @@ int func_020306d4(int);
 int func_02030698(int);
 void func_0204b02c(M33 *, int, int);
 void func_0204b048(M33 *, int, int);
-void func_0204b1bc(M33 *, M33 *, M33 *);
-void func_0204b3dc(V3 *, M33 *, V3 *);
-void func_0204b994(V3 *, void *, V3 *);
-void func_0204ba78(V3 *, V3 *);
-void func_0204bb90(int, V3 *, V3 *, V3 *);
-void func_0204b8f0(V3 *, V3 *, V3 *);
+void MTX_Concat33(M33 *, M33 *, M33 *);
+void MTX_MultVec33(V3 *, M33 *, V3 *);
+void VEC_CrossProduct(V3 *, void *, V3 *);
+void VEC_Normalize(V3 *, V3 *);
+void VEC_MultAdd(int, V3 *, V3 *, V3 *);
+void VEC_Add(V3 *, V3 *, V3 *);
 void func_02001ea8(void) {
     int dirz;
     int dirx;
@@ -82,10 +82,10 @@ void func_02001ea8(void) {
         idx = idx * 2;
         func_0204b048(&m2, data_02064320[idx], data_02064320[idx + 1]);
     }
-    func_0204b1bc(&m1, &m2, &m3);
-    func_0204b3dc(&v, &m3, &v);
-    func_0204b994(&v, data_020640dc, &u);
-    func_0204b994(&u, &v, &(*(Obj **) (data_0206e9c8 + 0x10))->v8c);
+    MTX_Concat33(&m1, &m2, &m3);
+    MTX_MultVec33(&v, &m3, &v);
+    VEC_CrossProduct(&v, data_020640dc, &u);
+    VEC_CrossProduct(&u, &v, &(*(Obj **) (data_0206e9c8 + 0x10))->v8c);
     if (func_02030698(3) == 0) {
         if (func_02030698(6) != 0) {
             dirz = 1;
@@ -101,16 +101,16 @@ void func_02001ea8(void) {
     if (dirz != 0 || dirx != 0) {
         u   = v;
         u.y = 0;
-        func_0204ba78(&u, &u);
+        VEC_Normalize(&u, &u);
     }
     if (dirz != 0) {
-        func_0204bb90(dirz * (*(Obj **) (data_0206e9c8 + 0x10))->fc8, &u, &(*(Obj **) (data_0206e9c8 + 0x10))->v74,
-                      &(*(Obj **) (data_0206e9c8 + 0x10))->v74);
+        VEC_MultAdd(dirz * (*(Obj **) (data_0206e9c8 + 0x10))->fc8, &u, &(*(Obj **) (data_0206e9c8 + 0x10))->v74,
+                    &(*(Obj **) (data_0206e9c8 + 0x10))->v74);
     }
     if (dirx != 0) {
-        func_0204b994(&u, data_020640dc, &u);
-        func_0204bb90(dirx * (*(Obj **) (data_0206e9c8 + 0x10))->fc8, &u, &(*(Obj **) (data_0206e9c8 + 0x10))->v74,
-                      &(*(Obj **) (data_0206e9c8 + 0x10))->v74);
+        VEC_CrossProduct(&u, data_020640dc, &u);
+        VEC_MultAdd(dirx * (*(Obj **) (data_0206e9c8 + 0x10))->fc8, &u, &(*(Obj **) (data_0206e9c8 + 0x10))->v74,
+                    &(*(Obj **) (data_0206e9c8 + 0x10))->v74);
     }
-    func_0204b8f0(&(*(Obj **) (data_0206e9c8 + 0x10))->v74, &v, &(*(Obj **) (data_0206e9c8 + 0x10))->v80);
+    VEC_Add(&(*(Obj **) (data_0206e9c8 + 0x10))->v74, &v, &(*(Obj **) (data_0206e9c8 + 0x10))->v80);
 }

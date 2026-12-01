@@ -2,8 +2,8 @@
 
 /* Uses instructions the compiler never generates: written in assembly. */
 extern void func_02004308();
-extern void func_0204f468();
-extern void func_02051a20();
+extern void OS_SPrintf();
+extern void OS_Terminate();
 extern char data_02069414[];
 extern char data_0206941c[];
 extern char data_02069434[];
@@ -95,7 +95,7 @@ L_02003090:
 L_020030ac:
     ldr r1, =data_0206941c
     mov r2, r5
-    bl func_0204f468
+    bl OS_SPrintf
     add sp, sp, #0x8
     ldr r0, =data_0206e7c8
     ldmfd sp!, {r4, r5, r6, r7, r8, pc}
@@ -106,7 +106,7 @@ L_020030c4:
     mov r2, r5
     mov r3, r7
     str r4, [sp, #0x4]
-    bl func_0204f468
+    bl OS_SPrintf
     add sp, sp, #0x8
     ldr r0, =data_0206e7c8
     ldmfd sp!, {r4, r5, r6, r7, r8, pc}
@@ -336,7 +336,7 @@ L_02003384:
     ldr r4, =data_020696a8
     b L_0200339c
 L_0200338c:
-    bl func_02051a20
+    bl OS_Terminate
     add sp, sp, #0x8
     ldr r0, =data_02069414
     ldmfd sp!, {r4, r5, r6, r7, r8, pc}
@@ -351,7 +351,7 @@ L_0200339c:
     ldr r1, =data_020696b4
     mov r2, r5
     mov r3, r4
-    bl func_0204f468
+    bl OS_SPrintf
     add sp, sp, #0x8
     ldr r0, =data_0206e7c8
     ldmfd sp!, {r4, r5, r6, r7, r8, pc}
@@ -361,7 +361,7 @@ L_020033d4:
     mov r2, r5
     mov r3, r5
     str r4, [sp, #0x0]
-    bl func_0204f468
+    bl OS_SPrintf
     add sp, sp, #0x8
     ldr r0, =data_0206e7c8
     ldmfd sp!, {r4, r5, r6, r7, r8, pc}
@@ -370,7 +370,7 @@ L_020033f8:
     ldr r1, =data_020696d4
     mov r2, r5
     mov r3, r4
-    bl func_0204f468
+    bl OS_SPrintf
     add sp, sp, #0x8
     ldr r0, =data_0206e7c8
     ldmfd sp!, {r4, r5, r6, r7, r8, pc}
@@ -382,19 +382,19 @@ L_02003420:
     mov r2, r5
     mov r3, r5
     str r7, [sp, #0x0]
-    bl func_0204f468
+    bl OS_SPrintf
     add sp, sp, #0x8
     ldr r0, =data_0206e7c8
     ldmfd sp!, {r4, r5, r6, r7, r8, pc}
 L_02003440:
-    bl func_02051a20
+    bl OS_Terminate
 L_02003444:
     ldr r0, =data_0206e7c8
     ldr r1, =data_0206970c
     mov r2, r5
     mov r3, r5
     str r4, [sp, #0x0]
-    bl func_0204f468
+    bl OS_SPrintf
     ldr r0, =data_0206e7c8
     add sp, sp, #0x8
     ldmfd sp!, {r4, r5, r6, r7, r8, pc}

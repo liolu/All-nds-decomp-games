@@ -1,28 +1,29 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-extern u8 func_02053b1c[];
-extern u8 func_02053b48[];
-extern u8 func_02053b74[];
-extern u8 func_02053c0c[];
-extern u8 func_02053d38[];
-extern u8 func_02053f1c[];
-extern u8 func_020542c8[];
-extern u8 func_02054348[];
+extern u8 FSi_ReadFileCommand[];
+extern u8 FSi_WriteFileCommand[];
+extern u8 FSi_SeekDirCommand[];
+extern u8 FSi_ReadDirCommand[];
+extern u8 FSi_FindPathCommand[];
+extern u8 FSi_GetPathCommand[];
+extern u8 FSi_OpenFileFastCommand[];
+extern u8 FSi_OpenFileDirectCommand[];
 extern u8 func_02054370[];
 
-const u32 data_0206906c[9]  = {(u32) &func_02053b1c, (u32) &func_02053b48, (u32) &func_02053b74,
-                               (u32) &func_02053c0c, (u32) &func_02053d38, (u32) &func_02053f1c,
-                               (u32) &func_020542c8, (u32) &func_02054348, (u32) &func_02054370};
-const u32 data_02069090[32] = {0x03020100, 0x07060504, 0x0B0A0908, 0x0F0E0D0C, 0x13121110, 0x17161514, 0x1B1A1918, 0x1F1E1D1C,
-                               0x23222120, 0x27262524, 0x2B2A2928, 0x2F2E2D2C, 0x33323130, 0x37363534, 0x3B3A3938, 0x3F3E3D3C,
-                               0x43424140, 0x47464544, 0x4B4A4948, 0x4F4E4D4C, 0x53525150, 0x57565554, 0x5B5A5958, 0x5F5E5D5C,
-                               0x43424160, 0x47464544, 0x4B4A4948, 0x4F4E4D4C, 0x53525150, 0x57565554, 0x7B5A5958, 0x7F7E7D7C};
-const u32 data_02069110[64] = {0x00040004, 0x00040004, 0x00040004, 0x00040004, 0x01060004, 0x01040104, 0x01040104, 0x00040004,
-                               0x00040004, 0x00040004, 0x00040004, 0x00040004, 0x00040004, 0x00040004, 0x00040004, 0x00040004,
-                               0x00D00142, 0x00D000D0, 0x00D000D0, 0x00D000D0, 0x00D000D0, 0x00D000D0, 0x00D000D0, 0x00D000D0,
-                               0x04580458, 0x04580458, 0x04580458, 0x04580458, 0x04580458, 0x00D000D0, 0x00D000D0, 0x00D000D0,
-                               0x065100D0, 0x06510651, 0x06510651, 0x02510651, 0x02510251, 0x02510251, 0x02510251, 0x02510251,
-                               0x02510251, 0x02510251, 0x02510251, 0x02510251, 0x02510251, 0x00D00251, 0x00D000D0, 0x00D000D0,
-                               0x047100D0, 0x04710471, 0x04710471, 0x00710471, 0x00710071, 0x00710071, 0x00710071, 0x00710071,
-                               0x00710071, 0x00710071, 0x00710071, 0x00710071, 0x00710071, 0x00D00071, 0x00D000D0, 0x000400D0};
+const u32 fsi_default_command[9] = {
+    (u32) &FSi_ReadFileCommand,     (u32) &FSi_WriteFileCommand,      (u32) &FSi_SeekDirCommand,
+    (u32) &FSi_ReadDirCommand,      (u32) &FSi_FindPathCommand,       (u32) &FSi_GetPathCommand,
+    (u32) &FSi_OpenFileFastCommand, (u32) &FSi_OpenFileDirectCommand, (u32) &func_02054370};
+const u32 __upper_mapC[32] = {0x03020100, 0x07060504, 0x0B0A0908, 0x0F0E0D0C, 0x13121110, 0x17161514, 0x1B1A1918, 0x1F1E1D1C,
+                              0x23222120, 0x27262524, 0x2B2A2928, 0x2F2E2D2C, 0x33323130, 0x37363534, 0x3B3A3938, 0x3F3E3D3C,
+                              0x43424140, 0x47464544, 0x4B4A4948, 0x4F4E4D4C, 0x53525150, 0x57565554, 0x5B5A5958, 0x5F5E5D5C,
+                              0x43424160, 0x47464544, 0x4B4A4948, 0x4F4E4D4C, 0x53525150, 0x57565554, 0x7B5A5958, 0x7F7E7D7C};
+const u32 __ctype_mapC[64] = {0x00040004, 0x00040004, 0x00040004, 0x00040004, 0x01060004, 0x01040104, 0x01040104, 0x00040004,
+                              0x00040004, 0x00040004, 0x00040004, 0x00040004, 0x00040004, 0x00040004, 0x00040004, 0x00040004,
+                              0x00D00142, 0x00D000D0, 0x00D000D0, 0x00D000D0, 0x00D000D0, 0x00D000D0, 0x00D000D0, 0x00D000D0,
+                              0x04580458, 0x04580458, 0x04580458, 0x04580458, 0x04580458, 0x00D000D0, 0x00D000D0, 0x00D000D0,
+                              0x065100D0, 0x06510651, 0x06510651, 0x02510651, 0x02510251, 0x02510251, 0x02510251, 0x02510251,
+                              0x02510251, 0x02510251, 0x02510251, 0x02510251, 0x02510251, 0x00D00251, 0x00D000D0, 0x00D000D0,
+                              0x047100D0, 0x04710471, 0x04710471, 0x00710471, 0x00710071, 0x00710071, 0x00710071, 0x00710071,
+                              0x00710071, 0x00710071, 0x00710071, 0x00710071, 0x00710071, 0x00D00071, 0x00D000D0, 0x000400D0};

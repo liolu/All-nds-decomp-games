@@ -4,8 +4,8 @@
 extern void func_0203fef4();
 extern void func_0204006c();
 extern void func_02040200();
-extern void func_0204f468();
-extern void func_0205bdcc();
+extern void OS_SPrintf();
+extern void sprintf();
 extern char data_02069390[];
 extern char data_020693b0[];
 extern char data_0206c4bc[];
@@ -44,14 +44,14 @@ asm void func_02028d98(void) {
     ldr r0, =data_02087e90
     ldr r1, =data_0206c4cc
     ldr r2, [r3, r2, lsl #0x2]
-    bl func_0205bdcc
+    bl sprintf
     ldr r0, =data_02087e78
     ldr r2, =data_020693b0
     ldrb r3, [r0, #0x1]
     ldr r0, =data_02087eb0
     ldr r1, =data_0206c4d8
     ldr r2, [r2, r3, lsl #0x2]
-    bl func_0205bdcc
+    bl sprintf
     b L_02028e84
 L_02028e40:
     cmp r0, #0x1
@@ -63,14 +63,14 @@ L_02028e40:
     ldr r0, =data_02087e90
     ldr r1, =data_0206c4e0
     ldr r2, [r3, r2, lsl #0x2]
-    bl func_0205bdcc
+    bl sprintf
     ldr r0, =data_02087e78
     ldr r2, =data_020693b0
     ldrb r3, [r0, #0x1]
     ldr r0, =data_02087eb0
     ldr r1, =data_0206c4ec
     ldr r2, [r2, r3, lsl #0x2]
-    bl func_0205bdcc
+    bl sprintf
 L_02028e84:
     ldr r0, =data_02087e78
     ldr r1, =data_0206c4bc
@@ -86,7 +86,7 @@ L_02028e84:
     ldr r1, =data_0206c4f8
     mov r2, #0x0
     mov r3, #0x6
-    bl func_0204f468
+    bl OS_SPrintf
     ldr r0, [r5, #0x1c]
     ldr r2, =data_02087e88
     mov r1, #0x2
@@ -101,7 +101,7 @@ L_02028edc:
     ldr r1, =data_0206c500
     mov r2, #0x2
     mov r3, #0x1
-    bl func_0204f468
+    bl OS_SPrintf
     ldr r0, [r5, #0x1c]
     ldr r2, =data_02087e88
     mov r1, #0x2

@@ -4,7 +4,7 @@ typedef struct {
 void func_020118f4(unsigned char);
 void func_02011a38(Big *, int);
 void func_02011bb4(Big *);
-void func_0204f468(Big *, void *, void *, int);
+void OS_SPrintf(Big *, void *, void *, int);
 extern char data_0206a8d8;
 void func_0200e2d0(char *arg0) {
     Big sp0;
@@ -14,7 +14,7 @@ void func_0200e2d0(char *arg0) {
     temp_r9 = arg0[0x10];
     func_020118f4(temp_r9);
     for (var_r8 = 0; var_r8 < temp_r9; var_r8++) {
-        func_0204f468(&sp0, &data_0206a8d8, arg0, var_r8 + 1);
+        OS_SPrintf(&sp0, &data_0206a8d8, arg0, var_r8 + 1);
         temp_r0 = arg0[0x11];
         switch (temp_r0) {
             case 0:

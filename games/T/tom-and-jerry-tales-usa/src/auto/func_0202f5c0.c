@@ -8,7 +8,7 @@ void func_020306d4(void);
 void func_0203d718(void);
 void func_0203d8b0(void);
 void func_020421f4(void);
-void func_0205bdcc(void);
+void sprintf(void);
 extern char data_0206cd9c[];
 extern char data_0206cdac[];
 extern char data_0206cdbc[];
@@ -55,7 +55,7 @@ asm void func_0202f5c0(void) {
     str r2, [sp, #0x0]
     ldrb r2, [sp, #0xf]
     ldrb r3, [sp, #0x10]
-    bl func_0205bdcc
+    bl sprintf
     b @3
 @2
     ldrb r2, [sp, #0xe]
@@ -63,13 +63,13 @@ asm void func_0202f5c0(void) {
     str r2, [sp, #0x0]
     ldrb r2, [sp, #0x10]
     ldrb r3, [sp, #0xf]
-    bl func_0205bdcc
+    bl sprintf
 @3
     ldrb r2, [sp, #0xc]
     ldrb r3, [sp, #0xd]
     ldr r1, =data_0206cdbc
     add r0, sp, #0x11
-    bl func_0205bdcc
+    bl sprintf
     ldr r1, =data_020881c0
     ldrb r2, [r4, #0x28]
     mov r0, #0x38
@@ -212,7 +212,7 @@ asm void func_0202f5c0(void) {
     str r2, [sp, #0x0]
     ldrb r2, [sp, #0xf]
     ldrb r3, [sp, #0x10]
-    bl func_0205bdcc
+    bl sprintf
     b @10
 @9
     ldrb r2, [sp, #0xe]
@@ -220,13 +220,13 @@ asm void func_0202f5c0(void) {
     str r2, [sp, #0x0]
     ldrb r2, [sp, #0x10]
     ldrb r3, [sp, #0xf]
-    bl func_0205bdcc
+    bl sprintf
 @10
     ldrb r2, [sp, #0xc]
     ldrb r3, [sp, #0xd]
     ldr r1, =data_0206cdbc
     add r0, sp, #0x11
-    bl func_0205bdcc
+    bl sprintf
     ldr r1, =data_020881c0
     ldrb r2, [r4, #0x28]
     mov r0, #0x38
@@ -323,7 +323,7 @@ asm void func_0202f5c0(void) {
     str r2, [sp, #0x0]
     ldrb r2, [sp, #0xf]
     ldrb r3, [sp, #0x10]
-    bl func_0205bdcc
+    bl sprintf
     b @14
 @13
     ldrb r2, [sp, #0xe]
@@ -331,13 +331,13 @@ asm void func_0202f5c0(void) {
     str r2, [sp, #0x0]
     ldrb r2, [sp, #0x10]
     ldrb r3, [sp, #0xf]
-    bl func_0205bdcc
+    bl sprintf
 @14
     ldrb r2, [sp, #0xc]
     ldrb r3, [sp, #0xd]
     ldr r1, =data_0206cdbc
     add r0, sp, #0x11
-    bl func_0205bdcc
+    bl sprintf
     ldr r1, =data_020881c0
     ldrb r2, [r4, #0x28]
     mov r0, #0x38

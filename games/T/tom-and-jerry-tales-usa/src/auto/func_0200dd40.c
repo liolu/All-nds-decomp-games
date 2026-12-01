@@ -24,8 +24,8 @@ void func_0203deb0(void);
 void func_0203fef4(void);
 void func_0204006c(void);
 void func_02040200(void);
-void func_0204b064(void);
-void func_0204f468(void);
+void MTX_RotAxis33(void);
+void OS_SPrintf(void);
 /* Uses instructions the compiler never generates: written in assembly. */
 // clang-format off
 asm void func_0200dd40(void) {
@@ -40,7 +40,7 @@ asm void func_0200dd40(void) {
     ldr r0, =data_02086dec
     ldr r1, =data_0206a8a0
     mov r2, #0x1
-    bl func_0204f468
+    bl OS_SPrintf
     ldr r0, [r4, #0x1c]
     ldr r2, =data_02086dec
     mov r1, #0x2
@@ -172,7 +172,7 @@ L_0200df4c:
     ldrsh r3, [r1, r0]
     ldr r1, =data_020640dc
     add r0, r4, #0x7c
-    bl func_0204b064
+    bl MTX_RotAxis33
     bl func_02003e5c
     add sp, sp, #0xc
     ldmia sp!, {r3, r4, r5, r6, r7, r8, pc}

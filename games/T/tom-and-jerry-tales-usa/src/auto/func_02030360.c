@@ -33,7 +33,7 @@ extern TP data_020884b0[6];
 extern Cfg data_0206cee8;
 extern St data_02088430[];
 s32 func_0203096c(void);
-void func_02059a5c(void *, void *, s32);
+void memcpy(void *, void *, s32);
 s32 func_0203097c(TP *, s16 *);
 s16 func_020307c8(u16, u16);
 
@@ -51,11 +51,11 @@ void func_02030360(void) {
         return;
     }
     if (func_0203096c() != 0 && data_0206cee8.enabled != 0 && data_02088430->busy == 0) {
-        func_02059a5c(data_02088460, data_02088488, sizeof(data_02088488));
+        memcpy(data_02088460, data_02088488, sizeof(data_02088488));
         data_02088430->result = func_0203097c(data_02088488, &data_02088430->idx);
         if (data_02088430->result != 0) {
             data_02088430->f80 = data_020884b0[data_0206cee8.n];
-            func_02059a5c(&data_020884b0[1], &data_02088488[1], data_0206cee8.n * sizeof(TP));
+            memcpy(&data_020884b0[1], &data_02088488[1], data_0206cee8.n * sizeof(TP));
             for (i = 1; i <= data_0206cee8.n; i++) {
                 if (i >= data_02088430->idx) {
                     s32 k2 = (i == data_02088430->idx) ? 0 : (u16) (i - 1);
@@ -68,7 +68,7 @@ void func_02030360(void) {
                 }
             }
         } else {
-            func_02059a5c(data_020884b0, data_02088488, sizeof(data_02088488));
+            memcpy(data_020884b0, data_02088488, sizeof(data_02088488));
         }
         if (data_02088430->mode == 1) {
             if (data_02088430->result != 1) {

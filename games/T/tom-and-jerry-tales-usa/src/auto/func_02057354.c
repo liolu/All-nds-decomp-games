@@ -51,9 +51,9 @@ typedef struct OSThread {
     void *userParam;
     s32 error;
 } OSThread;
-extern void func_020502e0(OSThreadQueue *queue);
-extern u32 func_020517d0(void);
-extern u32 func_020517e4(u32 irq_flag);
+extern void OS_WakeupThread(OSThreadQueue *queue);
+extern u32 OS_DisableInterrupts(void);
+extern u32 OS_RestoreInterrupts(u32 irq_flag);
 typedef struct UnkCardCmd {
     u32 unk_00;
     u32 unk_04;
@@ -105,29 +105,29 @@ typedef struct UnkCardCommon {
     u32 unk_118[2];
     u8 unk_120[0x100];
 } UnkCardCommon;
-extern UnkCardCommon data_021b2580;
-extern void func_02051a20(void);
+extern UnkCardCommon cardi_common;
+extern void OS_Terminate(void);
 extern void func_02057354(u16 lockId, u32 target);
-extern UnkCardCommon data_021b2580;
+extern UnkCardCommon cardi_common;
 void func_02057354(u16 lockId, u32 target) {
-    UnkCardCommon *const p = &data_021b2580;
-    u32 prevIRQState       = func_020517d0();
+    UnkCardCommon *const p = &cardi_common;
+    u32 prevIRQState       = OS_DisableInterrupts();
 
     if (p->unk_008 != lockId || p->unk_00c == 0) {
-        func_02051a20();
+        OS_Terminate();
     } else {
         s32 ref;
         if (p->unk_018 != target) {
-            func_02051a20();
+            OS_Terminate();
         }
         ref        = p->unk_00c - 1;
         p->unk_00c = ref;
         if (ref == 0) {
             p->unk_008 = -3;
             p->unk_018 = 0;
-            func_020502e0(&p->unk_010);
+            OS_WakeupThread(&p->unk_010);
         }
     }
     p->unk_000->unk_00 = 0;
-    func_020517e4(prevIRQState);
+    OS_RestoreInterrupts(prevIRQState);
 }

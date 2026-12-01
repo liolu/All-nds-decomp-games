@@ -25,7 +25,7 @@ s32 func_020372d0(Body *, Body *, V4 *, s32, s32 *);
 s32 func_0203710c(Body *, Body *, V4 *, s32, s32 *);
 s32 func_0203723c(Body *, Body *, V4 *, s32, s32 *);
 s32 func_020371a4(Body *, Body *, V4 *, s32, s32 *);
-void func_02051a20(void);
+void OS_Terminate(void);
 Ent *func_0203a934(s32);
 void func_0203a564(s32);
 void func_02039258(Ent *, Ent *, s32, V4 *, s32);
@@ -91,7 +91,7 @@ s32 func_020376c0(Body *a, Body *b, V4 *out, s32 *arg, s32 p) {
             break;
         default:
             r = 0;
-            func_02051a20();
+            OS_Terminate();
             break;
     }
     if (r != 0) {

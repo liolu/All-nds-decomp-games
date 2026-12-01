@@ -4,9 +4,9 @@ void func_0203d718(void);
 void func_0203d8b0(void);
 void func_0203e6fc(void);
 void func_0203e7f0(void);
-void func_02051a20(void);
-void func_0205203c(void);
-void func_0205923c(void);
+void OS_Terminate(void);
+void MI_CpuCopy8(void);
+void STD_GetStringLength(void);
 extern char data_020b8b24[];
 // clang-format off
 asm void func_0203e870(void) {
@@ -29,7 +29,7 @@ asm void func_0203e870(void) {
     str r0, [sp, #0x268]
     mov r5, #0x0
     bne L_0203e8e8
-    bl func_02051a20
+    bl OS_Terminate
 L_0203e8e8:
     ldr r2, =data_020b8b24
     ldr r0, [sp, #0x10]
@@ -59,7 +59,7 @@ L_0203e914:
     mov r0, r10
     add r1, sp, #0x28
     mov r2, r6
-    bl func_0205203c
+    bl MI_CpuCopy8
     ldr r1, [sp, #0x268]
     ldr r0, [sp, #0x24]
     cmp r1, r0
@@ -77,20 +77,20 @@ L_0203e914:
     ldr r2, [sp, #0x18]
     mov r0, r10
     mov r1, r4
-    bl func_0205203c
+    bl MI_CpuCopy8
     ldr r0, [sp, #0x18]
     add r1, r4, r0
     mov r0, #0x0
     swpb r0, r0, [r1]
     mov r0, r10
-    bl func_0205923c
+    bl STD_GetStringLength
     add r10, r10, r0
     b L_0203e9e0
 L_0203e9c0:
     mov r0, r10
     mov r1, r4
     mov r2, r6
-    bl func_0205203c
+    bl MI_CpuCopy8
     add r1, r4, r6
     mov r0, #0x0
     swpb r0, r0, [r1]

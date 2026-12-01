@@ -5,7 +5,7 @@ extern void func_01ff8000();
 extern void func_02030eac();
 extern void func_02030eb8();
 extern void func_020312a4();
-extern void func_0205203c();
+extern void MI_CpuCopy8();
 extern char data_0206e678[];
 extern char data_0206e684[];
 extern char data_02086fd4[];
@@ -53,7 +53,7 @@ asm void func_02011a38(void) {
     add r3, r3, r4
     ldrh r3, [r3, #0x4]
     mul r2, r3, r2
-    bl func_0205203c
+    bl MI_CpuCopy8
     ldr r2, =data_02086fd4
     mov r0, #0x14
     ldrb r3, [r2, #0x1]
@@ -87,7 +87,7 @@ asm void func_02011a38(void) {
     ldr r1, [r2, #0x8]
     ldrh r2, [r2, #0xc]
     mov r2, r2, lsl #0x2
-    bl func_0205203c
+    bl MI_CpuCopy8
     ldr r2, =data_02086fd4
     mov r0, #0x14
     ldrb r1, [r2, #0x1]

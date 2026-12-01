@@ -1,9 +1,9 @@
 #include "m2c.h"
 
-M2C_UNK func_0204b7f8();
-M2C_UNK func_0204b830();
+M2C_UNK FX_GetDivResult();
+M2C_UNK FX_InvAsync();
 
 void func_0204b790(void) {
-    func_0204b830();
-    func_0204b7f8();
+    FX_InvAsync();
+    FX_GetDivResult();
 }

@@ -20,7 +20,7 @@ void func_02043fa8(void);
 void func_020440c0(void);
 void func_02044280(void);
 void func_02044438(void);
-void func_02051704(void);
+void OS_SetTick(void);
 extern char data_020692cc[];
 extern char data_0206ad28[];
 extern char data_0206ad2c[];
@@ -506,7 +506,7 @@ asm s32 func_0201525c(s32 arg0) {
     str r2, [r0, #0x24]
     ldr r0, [r1, #0xc4]
     ldr r1, [r1, #0xc8]
-    bl func_02051704
+    bl OS_SetTick
     mov r0, #0x0
     str r0, [sp, #0x0]
     str r0, [sp, #0x4]

@@ -3,7 +3,7 @@
 /* Uses instructions the compiler never generates: written in assembly. */
 extern void func_02008788();
 extern void func_02030850();
-extern void func_020594e0();
+extern void abs();
 extern char data_0206e9f4[];
 extern char data_02086ae8[];
 // clang-format off
@@ -82,7 +82,7 @@ L_020086cc:
     cmp r0, #0x0
     mov r0, r4
     beq L_02008774
-    bl func_020594e0
+    bl abs
     cmp r0, #0x4
     bge L_02008700
     ldr r0, =data_02086ae8
@@ -122,7 +122,7 @@ L_0200873c:
     str r0, [r2, #0x14]
     ldmfd sp!, {r4, pc}
 L_02008774:
-    bl func_020594e0
+    bl abs
     cmp r0, #0xc
     ldmlefd sp!, {r4, pc}
     ldr r0, =data_02086ae8

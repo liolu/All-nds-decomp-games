@@ -6,14 +6,14 @@ typedef struct {
     s32 acc;
 } G;
 extern G data_0206e6b4;
-extern double func_020618c4(s32);
-extern double func_020632ec(double, double);
-extern s32 func_02061794(double);
+extern double _dflt(s32);
+extern double _ddiv(double, double);
+extern s32 _dfix(double);
 void func_0201db54(s32 arg0) {
     s32 t             = data_0206e6b4.acc + arg0;
     data_0206e6b4.acc = t;
     if (t >= 0x1000 || t <= -0x1000) {
-        data_0206e6b4.h   = data_0206e6b4.h + func_02061794(func_020632ec(func_020618c4(t), 4096.0));
+        data_0206e6b4.h   = data_0206e6b4.h + _dfix(_ddiv(_dflt(t), 4096.0));
         data_0206e6b4.acc = 0;
     }
     if (data_0206e6b4.h > 0x64) {

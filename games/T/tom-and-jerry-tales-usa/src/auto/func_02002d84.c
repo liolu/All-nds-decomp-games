@@ -21,12 +21,12 @@ typedef struct {
 } Actor;
 extern Cam *data_0206e9c8[];
 extern Actor *data_0206e9f4;
-s32 func_0204b754(s32, s32);
-void func_0204b924(Vec *, Vec *, Vec *);
-void func_0204ba78(Vec *, Vec *);
+s32 FX_Div(s32, s32);
+void VEC_Subtract(Vec *, Vec *, Vec *);
+void VEC_Normalize(Vec *, Vec *);
 void func_02002d28(Vec *, Vec *, Vec *, Vec *);
-s32 func_0204b958(Vec *, Vec *);
-void func_0204bb90(s32, Vec *, Vec *, Vec *);
+s32 VEC_DotProduct(Vec *, Vec *);
+void VEC_MultAdd(s32, Vec *, Vec *, Vec *);
 
 static inline s32 FX_Mul(s32 a, s32 b) {
     return (s32) (((s64) a * b + 0x800) >> 12);
@@ -46,21 +46,21 @@ void func_02002d84(s32 *pt, Vec *out) {
     Vec fwd;
     sx = pt[0] - 128;
     sy = 96 - pt[1];
-    rx = func_0204b754(FX_Mul(data_0206e9c8[4]->tanX, sx << 12), 0x100000);
-    ry = func_0204b754(FX_Mul(data_0206e9c8[4]->tanY, sy << 12), 0xC0000);
-    func_0204b924(&data_0206e9c8[4]->target, &data_0206e9c8[4]->pos, &fwd);
-    func_0204ba78(&fwd, &fwd);
+    rx = FX_Div(FX_Mul(data_0206e9c8[4]->tanX, sx << 12), 0x100000);
+    ry = FX_Div(FX_Mul(data_0206e9c8[4]->tanY, sy << 12), 0xC0000);
+    VEC_Subtract(&data_0206e9c8[4]->target, &data_0206e9c8[4]->pos, &fwd);
+    VEC_Normalize(&fwd, &fwd);
     func_02002d28(&fwd, &right, &up, &back);
     dir.x = FX_Mul(back.x, -data_0206e9c8[4]->dist) + (FX_Mul(right.x, rx) + FX_Mul(up.x, ry));
     dir.y = FX_Mul(back.y, -data_0206e9c8[4]->dist) + (FX_Mul(right.y, rx) + FX_Mul(up.y, ry));
     dir.z = FX_Mul(back.z, -data_0206e9c8[4]->dist) + (FX_Mul(right.z, rx) + FX_Mul(up.z, ry));
-    func_0204ba78(&dir, &dir);
-    func_0204b924(&data_0206e9f4->pos, &data_0206e9c8[4]->pos, &tmp);
+    VEC_Normalize(&dir, &dir);
+    VEC_Subtract(&data_0206e9f4->pos, &data_0206e9c8[4]->pos, &tmp);
     tmp.y += 0x51E;
-    d = func_0204b958(&dir, &data_0206e9c8[4]->up);
+    d = VEC_DotProduct(&dir, &data_0206e9c8[4]->up);
     if (d != 0) {
-        d = func_0204b754(func_0204b958(&tmp, &data_0206e9c8[4]->up), d);
-        func_0204bb90(d, &dir, &data_0206e9c8[4]->pos, out);
+        d = FX_Div(VEC_DotProduct(&tmp, &data_0206e9c8[4]->up), d);
+        VEC_MultAdd(d, &dir, &data_0206e9c8[4]->pos, out);
     } else {
         out->x = 0;
         out->y = 0;

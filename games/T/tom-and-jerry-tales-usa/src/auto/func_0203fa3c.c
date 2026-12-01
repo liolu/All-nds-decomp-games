@@ -5,8 +5,8 @@ extern D data_0206db30;
 extern char data_020ba3dc, data_020ba3c8, data_020ba3cc, data_020ba3d0;
 extern int data_020ba3c0[];
 int func_0203fcb0(void);
-void func_0204995c(char *, int, int);
-void func_0204999c(char *, int, int);
+void NNS_SndArcStrmStart(char *, int, int);
+void NNS_SndArcStrmMoveVolume(char *, int, int);
 void func_0203fa3c(int arg0) {
     char *r4;
     int r5 = func_0203fcb0();
@@ -31,15 +31,15 @@ void func_0203fa3c(int arg0) {
     if (data_020ba3c0[1] == 0) {
         return;
     }
-    func_0204995c(r4, arg0, 0);
+    NNS_SndArcStrmStart(r4, arg0, 0);
     switch (r5) {
         case 0:
-            func_0204999c(r4, data_0206db30.f0, 0);
+            NNS_SndArcStrmMoveVolume(r4, data_0206db30.f0, 0);
             break;
         case 1:
         case 2:
         case 3:
-            func_0204999c(r4, data_0206db30.f8, 0);
+            NNS_SndArcStrmMoveVolume(r4, data_0206db30.f8, 0);
             break;
     }
 }

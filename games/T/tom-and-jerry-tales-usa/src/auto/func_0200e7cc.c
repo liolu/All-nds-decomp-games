@@ -5,8 +5,8 @@ extern void func_02014d20();
 extern void func_02030eac();
 extern void func_02030eb8();
 extern void func_02040548();
-extern void func_02051a20();
-extern void func_02059164();
+extern void OS_Terminate();
+extern void STD_CopyString();
 extern char data_0206a8f0[];
 // clang-format off
 asm void func_0200e7cc(void) {
@@ -26,7 +26,7 @@ asm void func_0200e7cc(void) {
     mov r5, r0
     mov r1, r7
     add r0, r5, #0x8
-    bl func_02059164
+    bl STD_CopyString
     ldrh r1, [r4, #0x2]
     add r0, r5, #0x3c
     str r1, [r5, #0x4]
@@ -62,7 +62,7 @@ L_0200e8a4:
     swpb r1, r1, [r0]
     b L_0200e8b8
 L_0200e8b4:
-    bl func_02051a20
+    bl OS_Terminate
 L_0200e8b8:
     ldr r0, [r5, #0x40]
     cmp r0, #0x7

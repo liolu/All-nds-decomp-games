@@ -90,19 +90,19 @@ extern Params data_0208ecc4[];
 extern s16 data_02064320[];
 extern TexRef data_0208a340[];
 extern Img data_0208874c[];
-void func_0204ba78(V3 *, V3 *);
-void func_0204b994(V3 *, V3 *, V3 *);
-s32 func_0204b754(s32, s32);
+void VEC_Normalize(V3 *, V3 *);
+void VEC_CrossProduct(V3 *, V3 *, V3 *);
+s32 FX_Div(s32, s32);
 void func_02033dd0(s32);
 s32 func_02030144(s32, s32);
 void func_02033f30(Emitter *, Params *, u32);
 void func_0203385c(Emitter *, Params *);
 void func_02039ce4(V3 *, V3 *, s32);
-void func_0204b8f0(V3 *, V3 *, V3 *);
+void VEC_Add(V3 *, V3 *, V3 *);
 s32 func_0204b8b4(s32, s32);
-s32 func_020594e0(s32);
+s32 abs(s32);
 TexRef *func_020328d8(s32);
-void func_0204b3dc(V3 *, M33 *, V3 *);
+void MTX_MultVec33(V3 *, M33 *, V3 *);
 
 static inline s32 FX_SinIdx(int idx) {
     return data_02064320[(idx >> 4) * 2];
@@ -164,18 +164,18 @@ void func_0203437c(u32 dt, V3 *dir) {
     pz->z             = dir->z;
     n                 = 0x20;
     px                = (V3 *) (s32) &m.r0;
-    func_0204ba78(pz, pz);
-    func_0204b994(pz, &data_020640dc, px);
-    func_0204b994(px, pz, &m.r1);
+    VEC_Normalize(pz, pz);
+    VEC_CrossProduct(pz, &data_020640dc, px);
+    VEC_CrossProduct(px, pz, &m.r1);
     ps    = &m.r2;
     px    = &m2.r2;
     pz    = (V3 *) (s32) &m2.r0;
     px->x = -ps->x;
     px->y = -ps->y;
     px->z = -ps->z;
-    func_0204b994(px, &data_020640dc, pz);
-    func_0204b994(pz, px, &m2.r1);
-    step  = func_0204b754(dt << 12, 0x1E000);
+    VEC_CrossProduct(px, &data_020640dc, pz);
+    VEC_CrossProduct(pz, px, &m2.r1);
+    step  = FX_Div(dt << 12, 0x1E000);
     i     = 0;
     e     = data_02091bc4;
     step2 = step >> 1;
@@ -239,8 +239,8 @@ void func_0203437c(u32 dt, V3 *dir) {
             alive++;
             if (p->type != 3) {
                 func_02039ce4(&pt->vel, &tmp, step);
-                func_0204b8f0(&tmp, &g2, &tmp);
-                func_0204b8f0(&pt->pos, &tmp, &pt->pos);
+                VEC_Add(&tmp, &g2, &tmp);
+                VEC_Add(&pt->pos, &tmp, &pt->pos);
             } else {
                 pt->phase += pt->speed;
                 if (pt->phase > 0x6488) {
@@ -259,7 +259,7 @@ void func_0203437c(u32 dt, V3 *dir) {
                     pt->pos.z = e->center.z + FX_Mul(pt->dist, FX_CosIdx(q));
                 }
             }
-            func_0204b8f0(&pt->vel, &g1, &pt->vel);
+            VEC_Add(&pt->vel, &g1, &pt->vel);
             pt->size += pt->dsize * dt;
             cr = pt->r + pt->dr * dt;
             if (cr <= 0) {
@@ -324,7 +324,7 @@ void func_0203437c(u32 dt, V3 *dir) {
             lim = 0x20000 - pt->size;
             sy  = y;
             sz  = z;
-            if (func_020594e0(sx) >= lim || func_020594e0(sy) >= lim || func_020594e0(sz) >= lim) {
+            if (abs(sx) >= lim || abs(sy) >= lim || abs(sz) >= lim) {
                 pt->life = 0;
                 continue;
             }
@@ -443,7 +443,7 @@ void func_0203437c(u32 dt, V3 *dir) {
                         ofs.y = FX_Mul(half, -sn) + FX_Mul(-half, cs);
                         break;
                 }
-                func_0204b3dc(&ofs, mtx, &ofs);
+                MTX_MultVec33(&ofs, mtx, &ofs);
                 x += ofs.x;
                 y += ofs.y;
                 z += ofs.z;

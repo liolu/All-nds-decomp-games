@@ -24,12 +24,12 @@ void func_0203de3c(void);
 void func_0203f5e4(void);
 void func_0203f908(void);
 void func_020421f4(void);
-void func_02051704(void);
-void func_02059164(void);
-void func_0205bdcc(void);
-void func_020617e0(void);
-void func_020618c4(void);
-void func_020632ec(void);
+void OS_SetTick(void);
+void STD_CopyString(void);
+void sprintf(void);
+void _dfixu(void);
+void _dflt(void);
+void _ddiv(void);
 extern char data_020692cc[];
 extern char data_0206a974[];
 extern char data_0206ab98[];
@@ -77,7 +77,7 @@ asm void func_0201026c(void) {
     add r0, sp, #0x54
     mov r3, r5
     str r4, [sp, #0x0]
-    bl func_0205bdcc
+    bl sprintf
     ldr r1, =data_020871f0
     add r0, sp, #0x54
     ldr r1, [r1, #0x0]
@@ -131,7 +131,7 @@ L_020103a8:
     bne L_020103d8
     mov r0, #0x0
     mov r1, r0
-    bl func_02051704
+    bl OS_SetTick
     bl func_0200fa90
 L_020103d8:
     ldr r0, =data_0206e6b4
@@ -266,7 +266,7 @@ L_0201058c:
     beq L_020105f8
     ldr r1, =data_0206ac70
     add r0, sp, #0x54
-    bl func_0205bdcc
+    bl sprintf
     mov r0, #0x32
     mov r1, #0x2
     bl func_02011664
@@ -357,7 +357,7 @@ L_020106dc:
     beq L_02010750
     ldr r1, =data_0206ac70
     add r0, sp, #0x54
-    bl func_0205bdcc
+    bl sprintf
     mov r0, #0x32
     mov r1, #0x2
     bl func_02011664
@@ -386,7 +386,7 @@ L_02010750:
     ldrh r3, [r1, #0x6a]
     ldr r1, =data_0206ac74
     add r0, sp, #0x54
-    bl func_0205bdcc
+    bl sprintf
     ldr r0, =data_020b8b24
     ldr r0, [r0, #0x0]
     bl func_0203cd34
@@ -430,7 +430,7 @@ L_02010810:
     beq L_0201086c
     ldr r1, =data_0206ac70
     add r0, sp, #0x54
-    bl func_0205bdcc
+    bl sprintf
     mov r0, #0xa
     mov r1, #0x2
     bl func_02011664
@@ -521,7 +521,7 @@ L_0201094c:
     beq L_020109b8
     ldr r1, =data_0206ac70
     add r0, sp, #0x54
-    bl func_0205bdcc
+    bl sprintf
     mov r0, #0x20
     mov r1, #0x5
     bl func_02011664
@@ -626,11 +626,11 @@ L_02010abc:
     mov r0, #0x94
     ldrh r1, [r1, #0x88]
     mul r0, r1, r0
-    bl func_020618c4
+    bl _dflt
     ldr r3, =0x40590000
     mov r2, #0x0
-    bl func_020632ec
-    bl func_020617e0
+    bl _ddiv
+    bl _dfixu
     mov r0, r0, lsl #0x10
     mov r0, r0, lsr #0x10
     add r4, r0, #0x36
@@ -650,7 +650,7 @@ L_02010abc:
     ldr r1, =data_0206ab98
     ldrb r2, [r0, #0x2]
     add r0, sp, #0x34
-    bl func_0205bdcc
+    bl sprintf
     ldr r0, =data_0206a974
     mov r1, #0x0
     ldrb r0, [r0, #0x3]
@@ -722,7 +722,7 @@ L_02010c40:
 L_02010c6c:
     ldr r1, =data_0206ac38
     add r0, sp, #0x10
-    bl func_02059164
+    bl STD_CopyString
     ldr r0, =data_02086f88
     ldrb r2, [r0, #0x1]
     add r1, r0, #0x1
@@ -738,7 +738,7 @@ L_02010c6c:
     movhi r0, #0x0
     strhib r0, [sp, #0x10]
     add r0, sp, #0x14
-    bl func_0205bdcc
+    bl sprintf
     mov r0, #0x1
     str r0, [sp, #0x0]
     mov r0, #0x0

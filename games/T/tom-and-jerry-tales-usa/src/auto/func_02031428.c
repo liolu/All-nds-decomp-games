@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-void func_01ffa724(s32, void *, void *);
+void MI_SendGXCommand(s32, void *, void *);
 void func_020328ec(s32);
 void func_02032d34(s32);
 void func_02032f2c(s32);
@@ -19,7 +19,7 @@ void func_02031428(void *arg0, void *arg1, s32 arg2) {
         }
     }
     func_020328ec(arg2);
-    func_01ffa724(3, arg0, arg1);
+    MI_SendGXCommand(3, arg0, arg1);
     if (*(s32 *) (data_0208a358 + temp_r5) == 0) {
         return;
     }

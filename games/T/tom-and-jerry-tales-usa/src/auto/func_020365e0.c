@@ -19,7 +19,7 @@ typedef struct {
 } G;
 extern G *data_027e0080;
 extern unsigned short *func_020365c4(N *);
-extern void func_020594ec(void *, void *, void *, int);
+extern void __msl_assertion_failed(void *, void *, void *, int);
 extern char data_0206d22c, data_0206d240, data_0206d220, data_0206d24c;
 void func_020365e0(unsigned short idx) {
     unsigned short cnt;
@@ -29,13 +29,13 @@ void func_020365e0(unsigned short idx) {
     int lv, rv;
     n = &data_027e0080->nodes[idx];
     if (n->v != 0x80000000) {
-        func_020594ec(&data_0206d22c, &data_0206d240, &data_0206d220, 0xC0);
+        __msl_assertion_failed(&data_0206d22c, &data_0206d240, &data_0206d220, 0xC0);
     }
     if (n->f != 0) {
         unsigned short *list;
         unsigned short i;
         if (n->c != 0xFFFF) {
-            func_020594ec(&data_0206d24c, &data_0206d240, &data_0206d220, 0xC3);
+            __msl_assertion_failed(&data_0206d24c, &data_0206d240, &data_0206d220, 0xC3);
         }
         cnt  = n->n;
         list = func_020365c4(n);

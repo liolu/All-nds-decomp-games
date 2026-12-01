@@ -8,12 +8,12 @@ typedef struct {
     s32 _00, _01, _02, _10, _11, _12, _20, _21, _22;
 } MtxFx33;
 
-extern void func_0204b924(const VecFx32 *a, const VecFx32 *b, VecFx32 *ab);
-extern void func_0204b8f0(const VecFx32 *a, const VecFx32 *b, VecFx32 *ab);
-extern s32 func_0204b958(const VecFx32 *a, const VecFx32 *b);
-extern void func_0204ba78(const VecFx32 *src, VecFx32 *dst);
+extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *ab);
+extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *ab);
+extern s32 VEC_DotProduct(const VecFx32 *a, const VecFx32 *b);
+extern void VEC_Normalize(const VecFx32 *src, VecFx32 *dst);
 extern void func_02039ce4(const VecFx32 *v, VecFx32 *out, s32 s);
-extern int func_020594e0(int);
+extern int abs(int);
 
 s16 func_01ff99e8(VecFx32 *p, VecFx32 *center, MtxFx33 *rot, VecFx32 *half, VecFx32 *out, VecFx32 *normal) {
     VecFx32 d;
@@ -45,7 +45,7 @@ s16 func_01ff99e8(VecFx32 *p, VecFx32 *center, MtxFx33 *rot, VecFx32 *half, VecF
     s16 cnt;
     s32 *ps;
     normal->x = normal->y = normal->z = 0;
-    func_0204b924(p, center, &d);
+    VEC_Subtract(p, center, &d);
     *out  = *center;
     ex    = half->x;
     ey    = half->y;
@@ -60,7 +60,7 @@ s16 func_01ff99e8(VecFx32 *p, VecFx32 *center, MtxFx33 *rot, VecFx32 *half, VecF
     ax2.y = rot->_12;
     ax2.z = rot->_22;
 
-    dist0 = func_0204b958(&d, &ax0);
+    dist0 = VEC_DotProduct(&d, &ax0);
     e     = ex;
     if (dist0 > e) {
         dist0 = e;
@@ -68,12 +68,12 @@ s16 func_01ff99e8(VecFx32 *p, VecFx32 *center, MtxFx33 *rot, VecFx32 *half, VecF
     if (dist0 < -e) {
         dist0 = -e;
     }
-    pen0 = func_020594e0(e) - func_020594e0(dist0);
+    pen0 = abs(e) - abs(dist0);
     e0   = &ex;
     s0   = &dist0;
     a0   = &ax0;
 
-    dist1 = func_0204b958(&d, &ax1);
+    dist1 = VEC_DotProduct(&d, &ax1);
     e     = ey;
     if (dist1 > e) {
         dist1 = e;
@@ -81,12 +81,12 @@ s16 func_01ff99e8(VecFx32 *p, VecFx32 *center, MtxFx33 *rot, VecFx32 *half, VecF
     if (dist1 < -e) {
         dist1 = -e;
     }
-    pen1 = func_020594e0(e) - func_020594e0(dist1);
+    pen1 = abs(e) - abs(dist1);
     s1   = &dist1;
     e1   = &ey;
     a1   = &ax1;
 
-    dist2 = func_0204b958(&d, &ax2);
+    dist2 = VEC_DotProduct(&d, &ax2);
     e     = ez;
     if (dist2 > e) {
         dist2 = e;
@@ -94,7 +94,7 @@ s16 func_01ff99e8(VecFx32 *p, VecFx32 *center, MtxFx33 *rot, VecFx32 *half, VecF
     if (dist2 < -e) {
         dist2 = -e;
     }
-    pen2 = func_020594e0(e) - func_020594e0(dist2);
+    pen2 = abs(e) - abs(dist2);
     s2   = &dist2;
     e2   = &ez;
     a2   = &ax2;
@@ -156,32 +156,32 @@ s16 func_01ff99e8(VecFx32 *p, VecFx32 *center, MtxFx33 *rot, VecFx32 *half, VecF
             cnt++;
             if (*s1 > 0) {
                 *s1 = *e1;
-                func_0204b8f0(normal, a1, normal);
+                VEC_Add(normal, a1, normal);
             } else {
                 *s1 = -*e1;
-                func_0204b924(normal, a1, normal);
+                VEC_Subtract(normal, a1, normal);
             }
             if (pen2 == pen1) {
                 cnt++;
                 if (*s2 > 0) {
                     *s2 = *e2;
-                    func_0204b8f0(normal, a2, normal);
+                    VEC_Add(normal, a2, normal);
                 } else {
                     *s2 = -*e2;
-                    func_0204b924(normal, a2, normal);
+                    VEC_Subtract(normal, a2, normal);
                 }
             }
         }
-        if (func_0204b958(normal, normal) == 0) {
+        if (VEC_DotProduct(normal, normal) == 0) {
             return 0;
         }
-        func_0204ba78(normal, normal);
+        VEC_Normalize(normal, normal);
     }
     func_02039ce4(&ax0, &ax0, dist0);
-    func_0204b8f0(out, &ax0, out);
+    VEC_Add(out, &ax0, out);
     func_02039ce4(&ax1, &ax1, dist1);
-    func_0204b8f0(out, &ax1, out);
+    VEC_Add(out, &ax1, out);
     func_02039ce4(&ax2, &ax2, dist2);
-    func_0204b8f0(out, &ax2, out);
+    VEC_Add(out, &ax2, out);
     return cnt;
 }

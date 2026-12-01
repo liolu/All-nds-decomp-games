@@ -3,7 +3,7 @@
 /* Uses instructions the compiler never generates: written in assembly. */
 extern void func_0201194c();
 extern void func_02022290();
-extern void func_0204c188();
+extern void GX_DispOn();
 extern void func_02051840();
 extern char data_0206e64c[];
 extern char data_0206e650[];
@@ -25,7 +25,7 @@ asm void func_0200a810(void) {
     ldr r0, [r1, #0x0]
     orr r0, r0, #0x10000
     str r0, [r1, #0x0]
-    bl func_0204c188
+    bl GX_DispOn
     mvn r0, #0xf
     mov r1, #0x1e
     mov r2, #0x3

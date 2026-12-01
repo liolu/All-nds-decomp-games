@@ -1,7 +1,7 @@
 #include "m2c.h"
 
 /* Uses instructions the compiler never generates: written in assembly. */
-extern void func_02051a20();
+extern void OS_Terminate();
 extern char data_02087080[];
 // clang-format off
 asm void func_02016a24(void) {
@@ -21,7 +21,7 @@ asm void func_02016a24(void) {
     swpb r0, r3, [r2]
     ldmfd sp!, {r3, pc}
 L_02016a88:
-    bl func_02051a20
+    bl OS_Terminate
     ldmfd sp!, {r3, pc}
 }
 // clang-format on

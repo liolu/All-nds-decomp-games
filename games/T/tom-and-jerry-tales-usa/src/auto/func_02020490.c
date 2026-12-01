@@ -4,7 +4,7 @@
 extern void func_0203d0b0();
 extern void func_0203d718();
 extern void func_0203d8b0();
-extern void func_020630f0();
+extern void _u32_div_f();
 extern char data_0206b138[];
 extern char data_0206e670[];
 extern char data_02087588[];
@@ -26,7 +26,7 @@ asm void func_02020490(void) {
     ldr r1, =data_0206b138
     str r0, [r6, #0x44]
     ldrb r1, [r1, #0x3]
-    bl func_020630f0
+    bl _u32_div_f
     cmp r1, #0x0
     bne L_0202065c
     mov r3, r6
@@ -67,7 +67,7 @@ L_02020574:
     ldr r3, =0x55555556
     smull r2, r1, r3, r6
     add r1, r1, r6, lsr #0x1f
-    bl func_020630f0
+    bl _u32_div_f
     cmp r1, #0x0
     bne L_0202065c
     ldr r2, =data_02087588

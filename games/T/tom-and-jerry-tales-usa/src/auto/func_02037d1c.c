@@ -19,7 +19,7 @@ struct Obj {
 extern u16 data_020a0f28;
 extern Ent data_020a2e6c[];
 extern Ent data_020a1bac[];
-void func_02051f54(const void *src, void *dst, u32 size);
+void MIi_CpuCopyFast(const void *src, void *dst, u32 size);
 
 void func_02037d1c(Obj *o) {
     Ent tmpA;
@@ -55,9 +55,9 @@ void func_02037d1c(Obj *o) {
             }
         }
     swap0:
-        func_02051f54(&data_020a2e6c[idx], &tmpA, sizeof(Ent));
-        func_02051f54(&data_020a2e6c[idx + dir], &data_020a2e6c[idx], sizeof(Ent));
-        func_02051f54(&tmpA, &data_020a2e6c[idx + dir], sizeof(Ent));
+        MIi_CpuCopyFast(&data_020a2e6c[idx], &tmpA, sizeof(Ent));
+        MIi_CpuCopyFast(&data_020a2e6c[idx + dir], &data_020a2e6c[idx], sizeof(Ent));
+        MIi_CpuCopyFast(&tmpA, &data_020a2e6c[idx + dir], sizeof(Ent));
         data_020a2e6c[idx].obj->ix = idx;
         idx += dir;
     }
@@ -84,9 +84,9 @@ void func_02037d1c(Obj *o) {
             }
         }
     swap1:
-        func_02051f54(&data_020a1bac[idx], &tmpB, sizeof(Ent));
-        func_02051f54(&data_020a1bac[idx + dir], &data_020a1bac[idx], sizeof(Ent));
-        func_02051f54(&tmpB, &data_020a1bac[idx + dir], sizeof(Ent));
+        MIi_CpuCopyFast(&data_020a1bac[idx], &tmpB, sizeof(Ent));
+        MIi_CpuCopyFast(&data_020a1bac[idx + dir], &data_020a1bac[idx], sizeof(Ent));
+        MIi_CpuCopyFast(&tmpB, &data_020a1bac[idx + dir], sizeof(Ent));
         data_020a1bac[idx].obj->iy = idx;
         idx += dir;
     }

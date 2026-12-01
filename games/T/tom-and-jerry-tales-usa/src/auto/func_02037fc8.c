@@ -11,7 +11,7 @@ typedef struct {
     s32 c;
 } Ent;
 
-extern void func_02051ef0(void *, void *, s32);
+extern void MIi_CpuCopy32(void *, void *, s32);
 extern u16 data_020a0f28;
 extern Ent data_020a1bac[];
 extern Ent data_020a2e6c[];
@@ -37,7 +37,7 @@ void func_02037fc8(Self *self) {
     self->f36 = 0;
     i         = self->f30;
     self->f30 = -1;
-    func_02051ef0(&data_020a2e6c[i + 1], &data_020a2e6c[i], (data_020a0f28 - i) * 12);
+    MIi_CpuCopy32(&data_020a2e6c[i + 1], &data_020a2e6c[i], (data_020a0f28 - i) * 12);
     p = &data_020a2e6c[i];
     if (i < data_020a0f28) {
         do {
@@ -49,7 +49,7 @@ void func_02037fc8(Self *self) {
     j         = self->f32;
     self->f32 = -1;
     off       = j * 12;
-    func_02051ef0(&data_020a1bac[j + 1], (u8 *) data_020a1bac + off, (data_020a0f28 - j) * 12);
+    MIi_CpuCopy32(&data_020a1bac[j + 1], (u8 *) data_020a1bac + off, (data_020a0f28 - j) * 12);
     if (j < data_020a0f28) {
         p = (Ent *) ((u8 *) data_020a2e6c + off);
         do {

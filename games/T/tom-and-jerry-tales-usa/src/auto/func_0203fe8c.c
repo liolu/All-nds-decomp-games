@@ -15,12 +15,12 @@ typedef struct {
     u32 rest : 29;
 } E;
 extern E data_021a6ee8[16];
-s32 func_02059288(s32, void *);
+s32 STD_CompareString(s32, void *);
 s32 func_0203fe8c(void *arg0) {
     s32 i = 0;
     E *p  = data_021a6ee8;
     do {
-        if (p->b2 && func_02059288(p->f0, arg0) == 0) {
+        if (p->b2 && STD_CompareString(p->f0, arg0) == 0) {
             return data_021a6ee8[i].f18;
         }
         i++;

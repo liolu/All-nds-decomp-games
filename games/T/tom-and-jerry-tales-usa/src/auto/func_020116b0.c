@@ -5,7 +5,7 @@ M2C_UNK func_0203cd20(M2C_UNK *);                   /* extern */
 M2C_UNK func_0203cf44(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32); /* extern */
 M2C_UNK func_0203cfc8(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32); /* extern */
 M2C_UNK func_0203d470(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK *); /* extern */
-M2C_UNK func_02051a20();                            /* extern */
+M2C_UNK OS_Terminate();                            /* extern */
 extern u32 data_020692cc;
 extern M2C_UNK data_0206aac8;
 extern M2C_UNK data_0206ab20;
@@ -52,11 +52,11 @@ void func_020116b0(void) {
             }
             return;
         case 0:
-            func_02051a20();
+            OS_Terminate();
             return;
 
         default:
-            func_02051a20();
+            OS_Terminate();
             return;
     }
 }

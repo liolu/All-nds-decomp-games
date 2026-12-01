@@ -2,7 +2,7 @@
 
 extern char data_0206dc94[];
 void func_0205c230(void);
-void func_0205c2ec(void);
+void strspn(void);
 /* Uses instructions the compiler never generates: written in assembly. */
 // clang-format off
 asm void func_02042180(void) {
@@ -25,7 +25,7 @@ asm void func_02042180(void) {
 L_020421e8:
     mov r0, r5
     mov r1, r6
-    bl func_0205c2ec
+    bl strspn
     ldrsb r1, [r5, r0]
     add r2, r5, r0
     cmp r1, #0x0

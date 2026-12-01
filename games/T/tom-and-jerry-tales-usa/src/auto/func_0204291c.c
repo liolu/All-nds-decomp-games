@@ -3,12 +3,12 @@
 /* Uses instructions the compiler never generates: written in assembly. */
 extern void func_01ff8000();
 extern void func_01ffa258();
-extern void func_02051fa8();
-extern void func_0205203c();
-extern void func_02059164();
+extern void MI_CpuFill8();
+extern void MI_CpuCopy8();
+extern void STD_CopyString();
 extern void func_02059198();
-extern void func_0205923c();
-extern char data_02069090[];
+extern void STD_GetStringLength();
+extern char __upper_mapC[];
 extern char data_0206dd18[];
 extern char data_0206dd9c[];
 extern char data_0206e674[];
@@ -34,14 +34,14 @@ asm void func_0204291c(void) {
     ldr r0, =data_021a9af8
     mov r2, #0x2600
     str r1, [r7, #0x0]
-    bl func_02051fa8
+    bl MI_CpuFill8
     ldr r4, =data_0206dd9c
     ldr r1, =data_0206e9d8
     mov r2, #0x2
     mov r0, r4
     str r2, [sp, #0x4]
     str r1, [sp, #0x0]
-    bl func_0205923c
+    bl STD_GetStringLength
     mov r5, r0
     add r0, sp, #0x8
     mov r1, r4
@@ -51,7 +51,7 @@ asm void func_0204291c(void) {
     cmp r5, #0x0
     mov r2, r6
     ble L_02042a00
-    ldr r1, =data_02069090
+    ldr r1, =__upper_mapC
     add r3, sp, #0x8
 L_020429c4:
     ldrsb r0, [r3, #0x0]
@@ -107,11 +107,11 @@ L_02042a54:
     swpb r0, r0, [r2]
     mov r1, r4
     add r0, r5, #0x9
-    bl func_02059164
+    bl STD_CopyString
     add r0, sp, #0x0
     mov r1, r5
     mov r2, #0x8
-    bl func_0205203c
+    bl MI_CpuCopy8
     ldr r0, [r7, #0x0]
     add r0, r0, #0x1
     str r0, [r7, #0x0]
@@ -136,7 +136,7 @@ L_02042aa4:
     ldr r3, [r1, #0x38]
     mov r1, #0x0
     mul r2, r3, r2
-    bl func_02051fa8
+    bl MI_CpuFill8
     ldr r1, =data_021a9084
     mov r0, #0x0
     str r0, [r1, #0xa6c]

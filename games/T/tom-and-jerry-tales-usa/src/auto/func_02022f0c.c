@@ -43,9 +43,9 @@ extern void func_0203ff44();
 extern void func_020401c0();
 extern void func_02043fa8();
 extern void func_0204d5d8();
-extern void func_0204f468();
+extern void OS_SPrintf();
 extern void func_02051840();
-extern void func_02059164();
+extern void STD_CopyString();
 extern char data_02064060[];
 extern char data_0206b8f8[];
 extern char data_0206babc[];
@@ -762,7 +762,7 @@ L_0202394c:
     add r0, sp, #0x10
     mov r3, r4
     str ip, [sp, #0x0]
-    bl func_0204f468
+    bl OS_SPrintf
     ldr r4, =data_020b8b74
     ldr r1, =data_0206e678
     add r0, sp, #0x10
@@ -797,7 +797,7 @@ L_0202394c:
     strh r0, [r4, #0x28]
     ldr r1, =data_0206c230
     add r0, r4, #0x40
-    bl func_02059164
+    bl STD_CopyString
     mov r0, r4
     bl func_02014e0c
     ldr r0, =data_0206e6b4
@@ -823,7 +823,7 @@ L_02023a1c:
     strh r0, [r4, #0x28]
     ldr r1, =data_0206c238
     add r0, r4, #0x40
-    bl func_02059164
+    bl STD_CopyString
     mov r0, r4
     bl func_02014e0c
     ldr r0, =data_0206e6b4
@@ -859,7 +859,7 @@ L_02023a80:
     strh r0, [r4, #0x28]
     ldr r1, =data_0206c240
     add r0, r4, #0x40
-    bl func_02059164
+    bl STD_CopyString
     mov r0, r4
     bl func_02014e0c
     ldr r0, =data_0206e6b4

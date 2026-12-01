@@ -2,7 +2,7 @@
 /* func_ov001_0206890c from https://github.com/kh-recoded-decomp/kh-recoded-decomp
  * eu/src/overlays/ov001/calls/func_ov001_0206890c.c (license: MIT), reused by tools/donor_match.py */
 typedef unsigned long u32;
-extern u32 func_0204f35c();
+extern u32 OS_ReleaseLockID();
 void func_0203eb1c(u32 value) {
-    func_0204f35c(value & 0xffff);
+    OS_ReleaseLockID(value & 0xffff);
 }

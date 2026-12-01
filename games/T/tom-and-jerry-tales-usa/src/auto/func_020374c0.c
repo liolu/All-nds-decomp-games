@@ -37,7 +37,7 @@ s32 func_02038198(void *, void *);
 s32 func_02037088(void *, void *, void *, s32, s32);
 s32 func_02036ff8(void *, void *, void *, s32, s32);
 s32 func_020372d0(void *, void *, void *, s32, s32);
-void func_02051a20(void);
+void OS_Terminate(void);
 s16 *func_0203a934(s32);
 void func_0203a564(s32);
 void func_02039258(void *, void *, s32, void *, s32);
@@ -84,7 +84,7 @@ s32 func_020374c0(Obj *obj, Vec *in, Vec *out, s32 *a3, s32 a4) {
             break;
         default:
             r = 0;
-            func_02051a20();
+            OS_Terminate();
             break;
     }
     if (r != 0) {

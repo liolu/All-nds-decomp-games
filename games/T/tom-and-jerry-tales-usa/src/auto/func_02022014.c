@@ -11,7 +11,7 @@ void func_0202d4c8(void);
 void func_0203fef4(void);
 void func_0204006c(void);
 void func_02040200(void);
-void func_0204f468(void);
+void OS_SPrintf(void);
 // clang-format off
 asm void func_02022014(void) {
     stmdb sp!, {r3, r4, r5, lr}
@@ -55,7 +55,7 @@ L_020220c4:
     ldr r0, =data_02087754
     ldr r1, =data_0206b840
     mov r2, #0x1
-    bl func_0204f468
+    bl OS_SPrintf
     ldr r0, [r4, #0x1c]
     ldr r2, =data_02087754
     mov r1, #0x2
@@ -70,7 +70,7 @@ L_020220f0:
     ldr r1, =data_0206b844
     mov r2, #0x0
     mov r3, #0x4
-    bl func_0204f468
+    bl OS_SPrintf
     ldr r0, [r4, #0x1c]
     ldr r2, =data_02087754
     mov r1, #0x2

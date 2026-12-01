@@ -16,7 +16,7 @@ void func_02030eac(s32 *, s32);
 s32 func_02040548(void *, void *, s32);
 void func_02033bb8(s32, u16);
 void func_02030eb8(s32 *, s32);
-void func_0205bfc8(void *, void *);
+void strcpy(void *, void *);
 s32 func_02033a04(void *name, s32 b) {
     s32 tmp;
     s32 i;
@@ -26,7 +26,7 @@ s32 func_02033a04(void *name, s32 b) {
         func_02030eac(&tmp, b);
         func_02033bb8(func_02040548(name, data_0206d200, b), data_0208ecb4);
         func_02030eb8(&tmp, b);
-        func_0205bfc8(data_0208ecc4[data_0208ecb4].name, name);
+        strcpy(data_0208ecc4[data_0208ecb4].name, name);
         i             = data_0208ecb4;
         p             = &data_0208ed7c[i];
         p->v          = 0;

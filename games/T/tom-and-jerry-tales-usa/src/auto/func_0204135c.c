@@ -8,13 +8,13 @@ typedef struct {
 } Ent;
 extern Ent data_021a7284[];
 extern char data_021a7294[];
-s32 func_0205c0e0(void *, s32);
+s32 strcmp(void *, s32);
 s32 func_0204135c(s32 arg) {
     s32 i  = 0;
     Ent *p = data_021a7284;
     Ent *q = data_021a7284;
     do {
-        if (func_0205c0e0(p, arg) == 0 && q->e != 0) {
+        if (strcmp(p, arg) == 0 && q->e != 0) {
             return *(s32 *) (data_021a7294 + i * 0x14);
         }
         i++;

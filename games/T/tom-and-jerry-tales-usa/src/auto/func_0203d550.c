@@ -6,10 +6,10 @@ extern s32 data_02064124[];
 extern s32 data_0206411c[];
 extern u16 data_02064140[2][9];
 extern void func_0203e104(void *);
-extern void func_02050afc(void *, s32);
+extern void DC_FlushRange(void *, s32);
 extern s32 func_0203d040(s32);
 extern s32 func_0203d058(s32);
-extern void func_02051f54(void *, s32, s32);
+extern void MIi_CpuCopyFast(void *, s32, s32);
 extern void func_0203d8fc(s32, s32, s32, u32, u32, void *);
 
 void func_0203d550(u8 *obj, s32 a, s32 *p) {
@@ -62,8 +62,8 @@ void func_0203d550(u8 *obj, s32 a, s32 *p) {
     if (chg != 0) {
         func_0203e104(p);
     }
-    func_02050afc(obj + 0x208, off + sz + 4);
-    func_02051f54(dst, func_0203d040(p[0]), sz);
-    func_02051f54(obj + 0x208, func_0203d058(p[0]), off);
+    DC_FlushRange(obj + 0x208, off + sz + 4);
+    MIi_CpuCopyFast(dst, func_0203d040(p[0]), sz);
+    MIi_CpuCopyFast(obj + 0x208, func_0203d058(p[0]), off);
     func_0203d8fc(a, 0, 0, ((u32) data_02064140[0][p[1]] << 19) >> 16, ((u32) data_02064140[1][p[1]] << 19) >> 16, p);
 }

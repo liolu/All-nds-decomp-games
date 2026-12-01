@@ -4,7 +4,7 @@
 extern void func_02006ae0();
 extern void func_02006be8();
 extern void func_02033cf4();
-extern void func_0204b8f0();
+extern void VEC_Add();
 extern char data_020692c0[];
 extern char data_02086a68[];
 extern char data_02086a88[];
@@ -64,7 +64,7 @@ L_02006aac:
     mov r0, r7
     mov r1, r6
     mov r2, r7
-    bl func_0204b8f0
+    bl VEC_Add
     add r0, r9, #0x1
     mov r0, r0, lsl #0x10
     ldrb r1, [r5, #0x0]

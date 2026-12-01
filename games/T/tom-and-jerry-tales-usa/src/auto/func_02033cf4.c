@@ -15,7 +15,7 @@ typedef struct {
 extern H data_0208ecb4;
 extern A data_02091bc4[];
 extern C data_0208ed7c[];
-extern void func_02051ef0(void *, void *, int);
+extern void MIi_CpuCopy32(void *, void *, int);
 extern void func_02033c44(u16, u16);
 
 s32 func_02033cf4(s16 arg0, void *arg1) {
@@ -33,7 +33,7 @@ s32 func_02033cf4(s16 arg0, void *arg1) {
         i++;
     } while (i < 0x1e);
     data_02091bc4[idx].id = arg0;
-    func_02051ef0(arg1, (u8 *) &data_02091bc4[idx] + 8, 12);
+    MIi_CpuCopy32(arg1, (u8 *) &data_02091bc4[idx] + 8, 12);
     if (data_0208ed7c[data_02091bc4[idx].id].f != 0) {
         data_02091bc4[idx].fl = 1;
     } else {

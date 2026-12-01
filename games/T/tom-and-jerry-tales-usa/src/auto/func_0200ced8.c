@@ -12,7 +12,7 @@ extern void func_0203de80();
 extern void func_0203de90();
 extern void func_0203dea0();
 extern void func_0203deb0();
-extern void func_0205bdcc();
+extern void sprintf();
 extern char data_0206a584[];
 extern char data_0206a6c4[];
 extern char data_0206a6d8[];
@@ -90,7 +90,7 @@ L_0200cf34:
     ldr r1, =data_0206a6ec
     ldrh r2, [r2, #0x6e]
     add r0, sp, #0x10
-    bl func_0205bdcc
+    bl sprintf
     bl func_0203de80
     mov r6, r0
     bl func_0203dea0

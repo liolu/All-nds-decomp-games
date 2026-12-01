@@ -18,7 +18,7 @@ M2C_UNK func_0203fe8c(M2C_UNK *);
 M2C_UNK func_0203ff44(M2C_UNK *);
 void *func_020401c0();
 M2C_UNK func_0204d5d8(s32, M2C_UNK, M2C_UNK, M2C_UNK, s32);
-M2C_UNK func_0204d738();
+M2C_UNK G3X_Reset();
 extern M2C_UNK data_02063f5c;
 extern M2C_UNK data_02063f84;
 extern M2C_UNK data_0206a374;
@@ -34,7 +34,7 @@ void func_0200a878(void) {
     func_0204d5d8(0x04000050, 0x10, 1, 0xB, 4);
     M2C_FIELD((void *) 0x04000000, s32 *, 0)      = (s32) ((M2C_FIELD((void *) 0x04000000, s32 *, 0) & ~0x1F00) | 0x1100);
     M2C_FIELD((void *) 0x04000000, s32 *, 0x1000) = (s32) (M2C_FIELD((void *) 0x04000000, s32 *, 0x1000) & ~0x1F00);
-    func_0204d738();
+    G3X_Reset();
     func_020314a8();
     func_020321c4();
     func_02032514();

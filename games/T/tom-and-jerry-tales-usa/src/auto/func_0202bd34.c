@@ -1,6 +1,6 @@
 extern void func_020312b8(void *, void *);
-extern void func_02051a20(void);
-extern void func_0205bdcc(void *, void *, void *, void *, void *);
+extern void OS_Terminate(void);
+extern void sprintf(void *, void *, void *, void *, void *);
 extern char data_0206cb38;
 extern char data_0206cb40;
 extern char data_0206cb48;
@@ -42,7 +42,7 @@ void func_0202bd34(unsigned int a, unsigned int b) {
             r4 = &data_0206cb70;
             break;
         default:
-            func_02051a20();
+            OS_Terminate();
             break;
     }
     switch (b) {
@@ -60,9 +60,9 @@ void func_0202bd34(unsigned int a, unsigned int b) {
             r5 = &data_0206cb88;
             break;
         default:
-            func_02051a20();
+            OS_Terminate();
             break;
     }
-    func_0205bdcc(&data_0206e7c8, &data_0206cb90, &data_0206cb9c, r4, r5);
+    sprintf(&data_0206e7c8, &data_0206cb90, &data_0206cb9c, r4, r5);
     func_020312b8(&data_0206e7c8, &data_020880a0);
 }

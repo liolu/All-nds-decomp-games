@@ -24,7 +24,7 @@ extern void func_02043fa8();
 extern void func_02044280();
 extern void func_02044438();
 extern void func_02045d4c();
-extern void func_0205bdcc();
+extern void sprintf();
 extern char data_0206cca8[];
 extern char data_0206ccb0[];
 extern char data_0206ccdc[];
@@ -85,7 +85,7 @@ L_0202d7ac:
     beq L_0202d850
     ldr r0, =data_020883e4
     ldr r1, =data_0206cca8
-    bl func_0205bdcc
+    bl sprintf
     ldr r0, =data_020883e4
     bl func_02043964
     ldr r0, =data_020883e4
@@ -119,7 +119,7 @@ L_0202d7ac:
 L_0202d850:
     ldr r0, =data_020883e4
     ldr r1, =data_0206ccdc
-    bl func_0205bdcc
+    bl sprintf
     ldr r0, =data_020883e4
     bl func_02043964
     ldr r0, =data_020883e4
@@ -176,7 +176,7 @@ L_0202d8e4:
     bl func_02045d4c
     ldr r0, =data_020883e4
     ldr r1, =data_0206cce4
-    bl func_0205bdcc
+    bl sprintf
     ldr r0, =data_020883e4
     bl func_02043964
     ldr r0, =data_020883e4
@@ -225,7 +225,7 @@ L_0202d9e4:
     bl func_02045d4c
     ldr r0, =data_020883e4
     ldr r1, =data_0206ccec
-    bl func_0205bdcc
+    bl sprintf
     ldr r0, =data_020883e4
     bl func_02043964
     ldr r0, =data_020883e4
@@ -274,7 +274,7 @@ L_0202da8c:
     bl func_02045d4c
     ldr r0, =data_020883e4
     ldr r1, =data_0206ccf4
-    bl func_0205bdcc
+    bl sprintf
     ldr r0, =data_020883e4
     bl func_02043964
     ldr r0, =data_020883e4
@@ -311,7 +311,7 @@ L_0202db0c:
     bl func_02045d4c
     ldr r0, =data_020883e4
     ldr r1, =data_0206cca8
-    bl func_0205bdcc
+    bl sprintf
     ldr r0, =data_020883e4
     bl func_02043964
     ldr r0, =data_020883e4
@@ -397,7 +397,7 @@ L_0202dc50:
 L_0202dc74:
     ldr r0, =data_020883e4
     ldr r1, =data_0206cce4
-    bl func_0205bdcc
+    bl sprintf
     ldr r0, =data_020883e4
     bl func_02043964
     ldr r0, =data_020883e4

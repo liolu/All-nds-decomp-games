@@ -2,5 +2,5 @@
 #include "m2c.h"
 
 u32 data_021b2500[8];
-u32 data_021b2520[24];
-u32 data_021b2580[392];
+u32 cardi_arg[24];
+u32 cardi_common[392];

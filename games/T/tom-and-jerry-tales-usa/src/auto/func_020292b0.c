@@ -3,10 +3,10 @@
 M2C_UNK func_020025e0();
 M2C_UNK func_02003f70();
 M2C_UNK func_0203ac54();
-M2C_UNK func_0204d738();
+M2C_UNK G3X_Reset();
 
 void func_020292b0(void) {
-    func_0204d738();
+    G3X_Reset();
     func_020025e0();
     *(s32 *) 0x04000444 = 0;
     func_02003f70();

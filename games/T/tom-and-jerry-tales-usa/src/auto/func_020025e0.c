@@ -50,14 +50,14 @@ extern short data_02064320[];
 extern int data_0206e65c;
 extern Q data_0206e6b4;
 extern short data_020693d0;
-int func_0204b754(int, int);
-void func_0204db4c(int, int, int, int, int, int, int, void *);
-void func_0204b924(V3 *, V3 *, V3 *);
-void func_0204dd1c(V3 *, V3 *, V3 *, int, M43 *);
+int FX_Div(int, int);
+void G3i_PerspectiveW_(int, int, int, int, int, int, int, void *);
+void VEC_Subtract(V3 *, V3 *, V3 *);
+void G3i_LookAt_(V3 *, V3 *, V3 *, int, M43 *);
 void func_0204b010(M43 *, M33 *);
 void func_01ff9df0(V3 *, V3 *, V3 *, int);
 int func_02030144(int, int);
-void func_0204b8f0(V3 *, V3 *, V3 *);
+void VEC_Add(V3 *, V3 *, V3 *);
 
 static inline int fxmul(int a, int b) {
     return (int) (((long long) a * b + 0x800) >> 12);
@@ -80,18 +80,18 @@ void func_020025e0(void) {
     if (data_0206e9c8.o->fd4 != 0) {
         data_0206e9c8.o->fa4 = data_02064320[angleIdx(data_0206e9c8.o->fa0) * 2];
         data_0206e9c8.o->fa8 = data_02064320[angleIdx(data_0206e9c8.o->fa0) * 2 + 1];
-        r                    = func_0204b754(data_0206e9c8.o->fa4, data_0206e9c8.o->fa8);
+        r                    = FX_Div(data_0206e9c8.o->fa4, data_0206e9c8.o->fa8);
         data_0206e9c8.o->f9c = fxmul(data_0206e9c8.o->fac, r) << 1;
         data_0206e9c8.o->f98 = (int) (((long long) data_0206e9c8.o->f9c * 0x1555LL + 0x800) >> 12);
-        func_0204db4c(data_0206e9c8.o->fa4, data_0206e9c8.o->fa8, 0x1555, data_0206e9c8.o->fac, data_0206e9c8.o->fb0, 0x1000,
-                      1, 0);
+        G3i_PerspectiveW_(data_0206e9c8.o->fa4, data_0206e9c8.o->fa8, 0x1555, data_0206e9c8.o->fac, data_0206e9c8.o->fb0,
+                          0x1000, 1, 0);
         *(volatile int *) 0x400044C = 0;
         data_0206e9c8.o->fd4        = 0;
     }
 
     if (data_0206e9c8.f4 == 6) {
-        func_0204b924(&data_0206e9c8.o->v2c, &data_0206e9c8.o->v20, &data_0206e9c8.o->v68);
-        func_0204dd1c(&data_0206e9c8.o->v2c, &data_0206e9c8.o->v14, &data_0206e9c8.o->v68, 1, &m);
+        VEC_Subtract(&data_0206e9c8.o->v2c, &data_0206e9c8.o->v20, &data_0206e9c8.o->v68);
+        G3i_LookAt_(&data_0206e9c8.o->v2c, &data_0206e9c8.o->v14, &data_0206e9c8.o->v68, 1, &m);
         func_0204b010(&m, &data_0206e9c8.o->m38);
         data_0206e9c8.o->v5c = *(V3 *) &m.m[9];
         return;
@@ -117,8 +117,8 @@ void func_020025e0(void) {
         k.x = func_02030144(-amp, amp);
         k.y = func_02030144(-amp, amp);
         k.z = func_02030144(-amp, amp);
-        func_0204b8f0(&data_0206e9c8.o->v2c, &j, &j);
-        func_0204b8f0(&data_0206e9c8.o->v68, &k, &k);
+        VEC_Add(&data_0206e9c8.o->v2c, &j, &j);
+        VEC_Add(&data_0206e9c8.o->v68, &k, &k);
         pos              = &j;
         tgt              = &k;
         o                = data_0206e9c8.o;
@@ -132,7 +132,7 @@ void func_020025e0(void) {
         tgt = &o->v68;
         pos = &o->v2c;
     }
-    func_0204dd1c(pos, &o->v14, tgt, 1, &m);
+    G3i_LookAt_(pos, &o->v14, tgt, 1, &m);
     func_0204b010(&m, &data_0206e9c8.o->m38);
     data_0206e9c8.o->v5c = *(V3 *) &m.m[9];
 }

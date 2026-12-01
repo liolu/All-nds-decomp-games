@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK func_0204999c(M2C_UNK *, M2C_UNK *, M2C_UNK);
+M2C_UNK NNS_SndArcStrmMoveVolume(M2C_UNK *, M2C_UNK *, M2C_UNK);
 extern M2C_UNK data_020ba3c8;
 extern M2C_UNK data_020ba3cc;
 extern M2C_UNK data_020ba3d0;
@@ -28,5 +28,5 @@ void func_0203f7ec(M2C_UNK *arg0, u32 arg1, u32 arg2) {
             var_r0 = &data_020ba3d0;
             break;
     }
-    func_0204999c(var_r0, temp_r3, arg2);
+    NNS_SndArcStrmMoveVolume(var_r0, temp_r3, arg2);
 }

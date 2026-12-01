@@ -8,9 +8,9 @@ typedef struct {
 } Blk;
 extern s32 data_020b84bc;
 extern Blk data_020b84c0[];
-extern void func_02050afc(void *, int);
-extern void func_0204e004(void *, int, int);
-extern void func_0204e058(void *, int, int);
+extern void DC_FlushRange(void *, int);
+extern void GX_LoadOAM(void *, int, int);
+extern void GXS_LoadOAM(void *, int, int);
 static inline void setAttr(int arg0, u32 arg1, u32 arg2) {
     Blk *b = &data_020b84c0[data_020b84bc];
     u32 *w = &b->e[arg0].w;
@@ -32,10 +32,10 @@ void func_0203c30c(int arg0, int h, int v) {
         flag = 0;
     }
     setAttr(arg0, flag, 0);
-    func_02050afc(&data_020b84c0[data_020b84bc].e[arg0], 8);
+    DC_FlushRange(&data_020b84c0[data_020b84bc].e[arg0], 8);
     if (data_020b84bc == 0) {
-        func_0204e004(&data_020b84c0[data_020b84bc].e[arg0], arg0 * 8, 8);
+        GX_LoadOAM(&data_020b84c0[data_020b84bc].e[arg0], arg0 * 8, 8);
     } else {
-        func_0204e058(&data_020b84c0[data_020b84bc].e[arg0], arg0 * 8, 8);
+        GXS_LoadOAM(&data_020b84c0[data_020b84bc].e[arg0], arg0 * 8, 8);
     }
 }

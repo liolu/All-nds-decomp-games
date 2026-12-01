@@ -2,4 +2,4 @@
 #include "m2c.h"
 
 #pragma explicit_zero_data on
-u32 data_0206e1ec[1] = {0};
+u32 __pformatter_empty_string_2[1] = {0};

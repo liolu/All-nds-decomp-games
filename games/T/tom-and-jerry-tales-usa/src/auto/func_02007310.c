@@ -5,7 +5,7 @@ extern void func_020079cc();
 extern void func_0200820c();
 extern void func_02008350();
 extern void func_02008438();
-extern void func_02051a20();
+extern void OS_Terminate();
 extern char data_0206a2fc[];
 extern char data_02086ae8[];
 // clang-format off
@@ -84,7 +84,7 @@ L_02007430:
     add sp, sp, #0x4
     ldmfd sp!, {r3, r4, pc}
 L_0200743c:
-    bl func_02051a20
+    bl OS_Terminate
     add sp, sp, #0x4
     ldmfd sp!, {r3, r4, pc}
 }

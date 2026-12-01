@@ -4,7 +4,7 @@
 extern void func_0200e7cc();
 extern void func_0200e950();
 extern void func_020150bc();
-extern void func_02059164();
+extern void STD_CopyString();
 extern char data_0206e6b4[];
 extern char data_02087044[];
 extern char data_0208706c[];
@@ -40,7 +40,7 @@ asm void func_0200e38c(void) {
     ldrb r4, [r10, #0x158]
     add r0, r6, #0xe
     swpb r2, r4, [r3]
-    bl func_02059164
+    bl STD_CopyString
     ldr r0, [r10, #0x4]
     add r1, r6, #0x58
     str r0, [r6, #0x30]

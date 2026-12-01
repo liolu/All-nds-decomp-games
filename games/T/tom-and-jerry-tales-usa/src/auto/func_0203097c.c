@@ -16,10 +16,10 @@ extern TS data_0208869c;
 extern TP data_020886b0[];
 extern TP data_020886d8[];
 extern s32 data_0206cefc;
-void func_02055968(void);
-s32 func_02055a48(TP *);
+void TP_RequestSamplingAsync(void);
+s32 TP_WaitCalibratedResult(TP *);
 s32 func_02055c98(void);
-void func_02055e94(TP *, TP *);
+void TP_GetCalibratedPoint(TP *, TP *);
 
 s32 func_0203097c(TP *out, s16 *idx) {
     TP t;
@@ -31,8 +31,8 @@ s32 func_0203097c(TP *out, s16 *idx) {
     out[0] = data_020886b0[data_0208869c.n];
     *idx   = -1;
     if (data_0208869c.mode == 0) {
-        func_02055968();
-        if (func_02055a48(&out[1]) != 0) {
+        TP_RequestSamplingAsync();
+        if (TP_WaitCalibratedResult(&out[1]) != 0) {
             cnt = data_0208869c.n + 1;
             for (i = 0; i < cnt; i++) {
                 out[i] = data_020886b0[i];
@@ -54,7 +54,7 @@ s32 func_0203097c(TP *out, s16 *idx) {
             if (k < 0) {
                 k += data_0208869c.n + 1;
             }
-            func_02055e94(&cal, &data_020886d8[k]);
+            TP_GetCalibratedPoint(&cal, &data_020886d8[k]);
             if (*idx < 0 && cal.valid == 0) {
                 *idx = i + 1;
             }

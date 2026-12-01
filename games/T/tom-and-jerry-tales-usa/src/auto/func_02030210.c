@@ -2,7 +2,7 @@
 
 M2C_UNK func_02030734();
 M2C_UNK func_020308a4();
-M2C_UNK func_02051a20();
+M2C_UNK OS_Terminate();
 extern M2C_UNK data_0206cee8;
 extern M2C_UNK data_02088430;
 
@@ -22,7 +22,7 @@ void func_02030210(s32 arg0, s16 arg1) {
             func_02030734();
             break;
         default:
-            func_02051a20();
+            OS_Terminate();
             break;
     }
     M2C_FIELD(&data_02088430, s32 *, 0x24) = 0;

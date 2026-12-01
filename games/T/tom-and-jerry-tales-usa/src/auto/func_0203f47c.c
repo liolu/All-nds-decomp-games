@@ -1,15 +1,15 @@
 #include "m2c.h"
 
-void func_02046cd8(void);
+void NNS_SndInit(void);
 void func_02047014(void *);
 void func_020470a4(void *, s32);
-void func_02048030(void *, void *, s32, s32);
-s32 func_020486b8(void *, s32);
-s32 func_02048864(s32);
-s32 func_020493a4(s32);
-void func_0204971c(s32, s32);
+void NNS_SndArcInit(void *, void *, s32, s32);
+s32 NNS_SndHeapCreate(void *, s32);
+s32 NNS_SndHeapSaveState(s32);
+s32 NNS_SndArcPlayerSetup(s32);
+void NNS_SndArcStrmInit(s32, s32);
 void func_020499cc(void *);
-void func_02051a20(void);
+void OS_Terminate(void);
 extern s32 data_0206db30;
 extern u8 data_0206db5c[];
 extern u8 data_020ba3c0[];
@@ -28,19 +28,19 @@ void func_0203f47c(void) {
     u16 i;
 
     if (*(s32 *) (data_020ba3c0 + 4) == 1) {
-        func_02051a20();
+        OS_Terminate();
     }
-    func_02046cd8();
-    temp_r0                         = func_020486b8(data_020ba560, 0xEC800);
+    NNS_SndInit();
+    temp_r0                         = NNS_SndHeapCreate(data_020ba560, 0xEC800);
     *(s32 *) (data_020ba3c0 + 0x20) = temp_r0;
     if (temp_r0 == 0) {
-        func_02051a20();
+        OS_Terminate();
     }
-    func_02048030(data_020ba410, data_0206db5c, *(s32 *) (data_020ba3c0 + 0x20), 0);
-    if (func_020493a4(*(s32 *) (data_020ba3c0 + 0x20)) == 0) {
-        func_02051a20();
+    NNS_SndArcInit(data_020ba410, data_0206db5c, *(s32 *) (data_020ba3c0 + 0x20), 0);
+    if (NNS_SndArcPlayerSetup(*(s32 *) (data_020ba3c0 + 0x20)) == 0) {
+        OS_Terminate();
     }
-    func_0204971c(0xA, *(s32 *) (data_020ba3c0 + 0x20));
+    NNS_SndArcStrmInit(0xA, *(s32 *) (data_020ba3c0 + 0x20));
     func_02047014((void *) &data_020ba260[88]);
     func_02047014(data_020ba3d4);
     func_020499cc(data_020ba3dc);
@@ -55,5 +55,5 @@ void func_0203f47c(void) {
     *(s32 *) (data_020ba3c0 + 4) = 1;
     func_020470a4((void *) &data_020ba260[88], data_0206db30);
     *(s32 *) (data_020ba3c0 + 0x34) = 0;
-    *(s32 *) (data_020ba3c0 + 0x18) = func_02048864(*(s32 *) (data_020ba3c0 + 0x20));
+    *(s32 *) (data_020ba3c0 + 0x18) = NNS_SndHeapSaveState(*(s32 *) (data_020ba3c0 + 0x20));
 }

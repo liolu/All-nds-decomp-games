@@ -6,7 +6,7 @@ s32 func_02030f18(s32 a, u8 **b, s32 c, s32 d);
 void func_0203d2ac(u8 *a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 *h);
 void func_0203db58(u8 *a, s32 b);
 void func_0203dc18(u8 *a, s32 b, s32 c, s32 d);
-void func_02051a20(void);
+void OS_Terminate(void);
 
 void func_0203d190(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4, u8 arg5, u8 arg6, s32 *arg7) {
     u8 *sp14;
@@ -23,7 +23,7 @@ void func_0203d190(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4, u8 arg5, u8 
     sp10 = 0;
     func_02030eac(&sp10);
     if ((func_02030f18(arg0, &sp14, arg1, arg1) < 0) || (sp14 == NULL)) {
-        func_02051a20();
+        OS_Terminate();
     }
     p       = sp14;
     q1      = p + 1;

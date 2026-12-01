@@ -17,7 +17,7 @@ extern struct {
     s32 a;
     s32 b;
 } data_020ba3c0;
-void func_02049984(void *, s32);
+void NNS_SndArcStrmStop(void *, s32);
 u32 func_0203fcb0(void);
 
 void func_0203f97c(s32 arg0, s32 arg1) {
@@ -51,5 +51,5 @@ void func_0203f97c(s32 arg0, s32 arg1) {
     if (data_020ba3c0.b == 0) {
         return;
     }
-    func_02049984(p, arg1);
+    NNS_SndArcStrmStop(p, arg1);
 }

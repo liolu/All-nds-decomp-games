@@ -14,9 +14,9 @@ extern void func_02043964();
 extern void func_02043a88();
 extern void func_02043fa8();
 extern void func_02045d4c();
-extern void func_02056a88();
-extern void func_02056b70();
-extern void func_0205bdcc();
+extern void RTC_Init();
+extern void RTC_GetDateTime();
+extern void sprintf();
 extern char data_0206cdc8[];
 extern char data_0206cdd4[];
 extern char data_0206cde0[];
@@ -72,10 +72,10 @@ L_0202ef64:
     sub r0, r4, #0x1
     swpb r0, r0, [r1]
     bl func_020162f4
-    bl func_02056a88
+    bl RTC_Init
     add r0, sp, #0x14
     add r1, sp, #0x8
-    bl func_02056b70
+    bl RTC_GetDateTime
     cmp r0, #0x0
     bne L_0202efe0
     ldr r2, =data_0206e6b4
@@ -102,7 +102,7 @@ L_0202efe0:
     bl func_02045d4c
     ldr r0, =data_020883e4
     ldr r1, =data_0206cdc8
-    bl func_0205bdcc
+    bl sprintf
     ldr r0, =data_020883e4
     bl func_02043964
     ldr r0, =data_020883e4
@@ -123,7 +123,7 @@ L_0202f030:
     bl func_02045d4c
     ldr r0, =data_020883e4
     ldr r1, =data_0206cdd4
-    bl func_0205bdcc
+    bl sprintf
     ldr r0, =data_020883e4
     bl func_02043964
     ldr r0, =data_020883e4
@@ -144,7 +144,7 @@ L_0202f080:
     bl func_02045d4c
     ldr r0, =data_020883e4
     ldr r1, =data_0206cde0
-    bl func_0205bdcc
+    bl sprintf
     ldr r0, =data_020883e4
     bl func_02043964
     ldr r0, =data_020883e4

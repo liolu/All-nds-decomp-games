@@ -12,7 +12,7 @@ void func_02030eac(int *, int);
 void func_02030eb8(int *, int);
 void func_02032698(int, unsigned short, int);
 int func_02040548(int *, char *, int);
-void func_02051a20(void);
+void OS_Terminate(void);
 unsigned short func_020325dc(int arg0) {
     int sp0;
     unsigned short var_r8;
@@ -27,7 +27,7 @@ unsigned short func_020325dc(int arg0) {
                 func_02030eac(&sp0, arg0);
                 r10 = func_02040548(&p->g, &data_0206d1dc, arg0);
                 if (r10 == 0) {
-                    func_02051a20();
+                    OS_Terminate();
                 }
                 func_02032698(r10, var_r8, arg0);
                 func_02030eb8(&sp0, arg0);

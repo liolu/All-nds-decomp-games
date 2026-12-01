@@ -7,8 +7,8 @@ extern void func_02026db8();
 extern void func_0203513c();
 extern void func_0203ac54();
 extern void func_020440c0();
-extern void func_0204d738();
-extern void func_0204d7a4();
+extern void G3X_Reset();
+extern void G3X_ClearFifo();
 extern char data_0206e674[];
 extern char data_0206e9f4[];
 extern char data_0206fd38[];
@@ -17,8 +17,8 @@ extern char data_02087dd0[];
 // clang-format off
 asm void func_02024ca4(void) {
     stmfd sp!, {r3, lr}
-    bl func_0204d7a4
-    bl func_0204d738
+    bl G3X_ClearFifo
+    bl G3X_Reset
     bl func_020025e0
     bl func_0203ac54
     bl func_02003f70

@@ -1,26 +1,26 @@
 #include "m2c.h"
 
-M2C_UNK func_0204c1d0(M2C_UNK, M2C_UNK, M2C_UNK);
+M2C_UNK GX_SetGraphicsMode(M2C_UNK, M2C_UNK, M2C_UNK);
 M2C_UNK func_0204c238(M2C_UNK);
-M2C_UNK func_0204c394(M2C_UNK);
-M2C_UNK func_0204c624(M2C_UNK);
-M2C_UNK func_0204c774(M2C_UNK);
-M2C_UNK func_0204c874(M2C_UNK);
-M2C_UNK func_0204cc00(M2C_UNK);
-M2C_UNK func_0204cca8(M2C_UNK);
-M2C_UNK func_0204cd18(M2C_UNK);
-M2C_UNK func_0204cd98(M2C_UNK);
+M2C_UNK GX_SetBankForBG(M2C_UNK);
+M2C_UNK GX_SetBankForOBJ(M2C_UNK);
+M2C_UNK GX_SetBankForBGExtPltt(M2C_UNK);
+M2C_UNK GX_SetBankForOBJExtPltt(M2C_UNK);
+M2C_UNK GX_SetBankForSubBG(M2C_UNK);
+M2C_UNK GX_SetBankForSubOBJ(M2C_UNK);
+M2C_UNK GX_SetBankForSubBGExtPltt(M2C_UNK);
+M2C_UNK GX_SetBankForSubOBJExtPltt(M2C_UNK);
 
 void func_02021a8c(void) {
     *(u16 *) 0x04000304 &= ~0x8000;
-    func_0204c1d0(1, 0, 0);
-    func_0204c394(3);
-    func_0204c624(0x10);
-    func_0204c774(0);
-    func_0204c874(0);
+    GX_SetGraphicsMode(1, 0, 0);
+    GX_SetBankForBG(3);
+    GX_SetBankForOBJ(0x10);
+    GX_SetBankForBGExtPltt(0);
+    GX_SetBankForOBJExtPltt(0);
     func_0204c238(0);
-    func_0204cc00(4);
-    func_0204cca8(8);
-    func_0204cd18(0);
-    func_0204cd98(0);
+    GX_SetBankForSubBG(4);
+    GX_SetBankForSubOBJ(8);
+    GX_SetBankForSubBGExtPltt(0);
+    GX_SetBankForSubOBJExtPltt(0);
 }

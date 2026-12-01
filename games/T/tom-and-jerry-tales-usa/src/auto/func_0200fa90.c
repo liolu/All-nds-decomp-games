@@ -6,7 +6,7 @@ extern void func_0200fa2c();
 extern void func_0200fa54();
 extern void func_0203d0b0();
 extern void func_0203d718();
-extern void func_02051704();
+extern void OS_SetTick();
 extern char data_0206a974[];
 extern char data_02086f88[];
 extern char data_02086fbc[];
@@ -36,7 +36,7 @@ L_0200faec:
 L_0200fb00:
     mov r0, #0x0
     mov r1, r0
-    bl func_02051704
+    bl OS_SetTick
     ldr r0, =data_020880a0
     ldr r1, =0x88888889
     ldrh r6, [r0, #0x1e]

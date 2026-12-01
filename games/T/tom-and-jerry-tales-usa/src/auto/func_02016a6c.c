@@ -17,12 +17,12 @@ void func_0203cd04(void);
 void func_0203cf44(s32, s32, s32, s32, s32, s32, s32, s32);
 void func_0203cfc8(s32, s32, s32, s32, s32, s32, s32);
 void func_02046d90(s32);
-void func_02046fd4(s32);
-void func_0204c254(void *, s32);
+void NNS_SndPlayerStopSeqAll(s32);
+void GXx_SetMasterBrightness_(void *, s32);
 void func_0203bb58(void);
-void func_020585a0(void);
+void CARD_TerminateForPulledOut(void);
 void func_02051840(void);
-void func_02051a20(void);
+void OS_Terminate(void);
 void func_0203d070(void *);
 void func_0203d470(void *, void *, s32, s32, void *);
 void func_0203cd34(s32);
@@ -49,22 +49,22 @@ void func_02016a6c(s32 err) {
     }
     if (err == -1) {
         func_02046d90(0);
-        func_02046fd4(0);
-        func_0204c254((void *) 0x400006c, -16);
+        NNS_SndPlayerStopSeqAll(0);
+        GXx_SetMasterBrightness_((void *) 0x400006c, -16);
         func_0203b944(1);
         func_0203bb58();
-        func_0204c254((void *) 0x400106c, 0);
-        func_020585a0();
+        GXx_SetMasterBrightness_((void *) 0x400106c, 0);
+        CARD_TerminateForPulledOut();
         func_02051840();
-        func_02051a20();
+        OS_Terminate();
         return;
     }
     if (err != -3) {
         return;
     }
     func_02046d90(0);
-    func_02046fd4(0);
-    func_0204c254((void *) 0x400006c, -16);
+    NNS_SndPlayerStopSeqAll(0);
+    GXx_SetMasterBrightness_((void *) 0x400006c, -16);
     func_0203d070(&data_020b8b24);
     func_0203d070(data_020b8b4c);
     func_0203b944(1);
@@ -97,9 +97,9 @@ void func_02016a6c(s32 err) {
     y    = 0x7D - ((u16) (font[*(s32 *) (font + 0x14)] + 6) >> 1);
     x    = 0x80 - (func_0203d8b0(s, font) >> 1);
     func_0203d718(s, x, y, font, 0, 0, data_020b8b4c);
-    func_0204c254((void *) 0x400106c, 0);
-    func_0204c254((void *) 0x400006c, 0);
-    func_020585a0();
+    GXx_SetMasterBrightness_((void *) 0x400106c, 0);
+    GXx_SetMasterBrightness_((void *) 0x400006c, 0);
+    CARD_TerminateForPulledOut();
     func_02051840();
-    func_02051a20();
+    OS_Terminate();
 }

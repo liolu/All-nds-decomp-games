@@ -3,7 +3,7 @@
 void func_0202c1bc(void);
 void func_0202ca84(void);
 void func_0202cb80(void);
-void func_02062ee4(void);
+void _s32_div_f(void);
 extern char data_020692cc[];
 extern char data_0206b138[];
 extern char data_0206b210[];
@@ -88,7 +88,7 @@ L_0201dcd8:
     ldrh r5, [r3, #0x54]
     ldrh r1, [r2, #0x4]
     mov r0, r5
-    bl func_02062ee4
+    bl _s32_div_f
     ldr r1, =data_02087588
     strh r0, [r1, #0xc]
     ldrh r0, [r1, #0xc]
@@ -103,7 +103,7 @@ L_0201dcd8:
     ldr r1, =data_02087588
     mov r0, r5, lsl #0xc
     ldrh r1, [r1, #0xc]
-    bl func_02062ee4
+    bl _s32_div_f
     ldr r1, =data_02087588
     mov r2, r4, lsl #0xc
     str r0, [r1, #0x38]
@@ -168,7 +168,7 @@ L_0201de68:
     ldrh r0, [r4, r1]
     ldrh r1, [r7, r1]
     mov r0, r0, lsl #0xc
-    bl func_02062ee4
+    bl _s32_div_f
     add r1, r5, #0x1
     mov r1, r1, lsl #0x10
     str r0, [r6, r5, lsl #0x2]
@@ -180,13 +180,13 @@ L_0201de68:
     ldrsh r2, [r1, #0x64]
     ldrh r1, [r0, #0x8]
     mov r0, r2, lsl #0xc
-    bl func_02062ee4
+    bl _s32_div_f
     ldr r2, =data_02087588
     ldr r1, =data_0206b138
     str r0, [r2, #0x34]
     ldrh r1, [r1, #0xa]
     ldr r0, [r2, #0x38]
-    bl func_02062ee4
+    bl _s32_div_f
     ldr r2, =data_02087588
     ldr r1, =data_020692cc
     str r0, [r2, #0x60]

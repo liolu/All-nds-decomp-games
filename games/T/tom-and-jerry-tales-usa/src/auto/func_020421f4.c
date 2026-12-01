@@ -12,11 +12,11 @@ extern char data_021a8084[];
 extern char data_021a9084[];
 void func_02042454(void);
 void func_02054c34(void);
-void func_02054f14(void);
+void FS_OpenFile(void);
 void func_02054f5c(void);
 void func_020550a0(void);
-void func_020550b0(void);
-void func_0205bfac(void);
+void FS_SeekFile(void);
+void strlen(void);
 /* Uses instructions the compiler never generates: written in assembly. */
 // clang-format off
 asm void func_020421f4(void) {
@@ -45,37 +45,37 @@ asm void func_020421f4(void) {
 @L02042270:
     ldr r1, =data_0206dca0
     add r0, sp, #0x20c
-    bl func_02054f14
+    bl FS_OpenFile
     b @L020422cc
 @L02042280:
     ldr r1, =data_0206dcb0
     add r0, sp, #0x20c
-    bl func_02054f14
+    bl FS_OpenFile
     b @L020422cc
 @L02042290:
     ldr r1, =data_0206dcc4
     add r0, sp, #0x20c
-    bl func_02054f14
+    bl FS_OpenFile
     b @L020422cc
 @L020422a0:
     ldr r1, =data_0206dcd8
     add r0, sp, #0x20c
-    bl func_02054f14
+    bl FS_OpenFile
     b @L020422cc
 @L020422b0:
     ldr r1, =data_0206dcec
     add r0, sp, #0x20c
-    bl func_02054f14
+    bl FS_OpenFile
     b @L020422cc
 @L020422c0:
     ldr r1, =data_0206dd00
     add r0, sp, #0x20c
-    bl func_02054f14
+    bl FS_OpenFile
 @L020422cc:
     mov r1, #0x0
     add r0, sp, #0x20c
     mov r2, r1
-    bl func_020550b0
+    bl FS_SeekFile
     add r0, sp, #0x20c
     add r1, sp, #0x8
     mov r2, #0x4
@@ -83,7 +83,7 @@ asm void func_020421f4(void) {
     add r0, sp, #0x20c
     mov r1, r7, lsl #0x2
     mov r2, #0x1
-    bl func_020550b0
+    bl FS_SeekFile
     add r0, sp, #0x20c
     add r1, sp, #0x4
     mov r2, #0x4
@@ -91,7 +91,7 @@ asm void func_020421f4(void) {
     ldr r1, [sp, #0x4]
     add r0, sp, #0x20c
     mov r2, #0x0
-    bl func_020550b0
+    bl FS_SeekFile
     add r10, sp, #0x200
     add r9, sp, #0x20c
     add r8, sp, #0x0
@@ -119,7 +119,7 @@ asm void func_020421f4(void) {
     cmp r0, #0x22
     bne @L0204239c
     mov r0, r9
-    bl func_0205bfac
+    bl strlen
     sub r0, r0, #0x1
     add r1, r9, r0
     mov r0, #0x0
@@ -158,7 +158,7 @@ asm void func_020421f4(void) {
     bne @L020423a8
     ldr r0, =data_0206dc98
     ldr r0, [r0, #0x4]
-    bl func_0205bfac
+    bl strlen
     ldr r1, =data_0206dc98
     add r0, r0, #0x4
     ldr r2, [r1, #0x4]

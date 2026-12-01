@@ -7,13 +7,13 @@ M2C_UNK func_0202015c();
 M2C_UNK func_02020300();
 M2C_UNK func_0203513c();
 M2C_UNK func_0203ac54();
-M2C_UNK func_0204d738();
+M2C_UNK G3X_Reset();
 M2C_UNK func_02051840();
 extern s32 data_020692cc;
 
 void func_0201f140(void) {
     func_02051840();
-    func_0204d738();
+    G3X_Reset();
     func_020025e0();
     *(s32 *) 0x04000444 = 0;
     func_0203513c();

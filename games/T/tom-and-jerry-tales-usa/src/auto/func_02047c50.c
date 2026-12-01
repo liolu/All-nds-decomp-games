@@ -16,15 +16,15 @@ typedef struct {
     s32 cnt;
     u8 idx[8];
 } Strm;
-extern Ent data_021aee54[];
+extern Ent sStrmChannel[];
 extern s32 data_021aee14[];
-extern s32 func_020630f0(s32, s32);
+extern s32 _u32_div_f(s32, s32);
 void func_02047c50(Strm *s, s32 arg) {
-    s32 q    = func_020630f0(s->total, s->count);
+    s32 q    = _u32_div_f(s->total, s->count);
     s32 base = q * s->pos;
     s32 i;
     for (i = 0; i < s->cnt; i++) {
-        s32 t            = data_021aee54[s->idx[i]].v;
+        s32 t            = sStrmChannel[s->idx[i]].v;
         data_021aee14[i] = t + base;
     }
     s->fn(arg, s->cnt, data_021aee14, q, s->f20, s->f34);

@@ -14,7 +14,7 @@ typedef struct B {
 u32 func_0203ad84(void);
 A *func_0203a934(s16);
 B *func_0203a564(void);
-s32 func_02059288(char *, s32);
+s32 STD_CompareString(char *, s32);
 
 void func_02026ccc(s32 arg0, s32 arg1) {
     s32 f2 = 0;
@@ -29,7 +29,7 @@ void func_02026ccc(s32 arg0, s32 arg1) {
         if (a->id != -1) {
             b = func_0203a564();
             if (arg1 != 0) {
-                if (func_02059288(b->name, arg1) == 0) {
+                if (STD_CompareString(b->name, arg1) == 0) {
                     f1 = 1;
                     a->flags &= ~0x40;
                 }
@@ -37,7 +37,7 @@ void func_02026ccc(s32 arg0, s32 arg1) {
                 f1 = 1;
             }
             if (arg0 != 0) {
-                if (func_02059288(b->name, arg0) == 0) {
+                if (STD_CompareString(b->name, arg0) == 0) {
                     f2 = 1;
                     a->flags |= 0x40;
                 }

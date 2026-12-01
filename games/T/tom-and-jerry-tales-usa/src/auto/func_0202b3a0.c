@@ -18,8 +18,8 @@ void func_0203fef4(void);
 void func_0204006c(void);
 void func_020401c0(void);
 void func_02040200(void);
-void func_020470e0(void);
-void func_0204f468(void);
+void NNS_SndPlayerSetTrackVolume(void);
+void OS_SPrintf(void);
 extern char data_0206cb14[];
 extern char data_0206cb20[];
 extern char data_0206cb30[];
@@ -105,7 +105,7 @@ asm s32 func_0202b3a0(s32 arg0) {
     bl func_0203f848
     ldr r1, =0xffff
     mov r2, #0x28
-    bl func_020470e0
+    bl NNS_SndPlayerSetTrackVolume
     mov r0, #0x0
     mov r1, r0
     bl func_0203f6d4
@@ -158,7 +158,7 @@ asm s32 func_0202b3a0(s32 arg0) {
     bl func_0203f848
     ldr r1, =0xffff
     mov r2, #0x7f
-    bl func_020470e0
+    bl NNS_SndPlayerSetTrackVolume
     ldmia sp!, {r4, pc}
 @L_0202b5a8:
     mov r0, #0x3
@@ -174,7 +174,7 @@ asm s32 func_0202b3a0(s32 arg0) {
     ldr r1, =data_0206cb30
     mov r2, #0x0
     mov r3, #0x8
-    bl func_0204f468
+    bl OS_SPrintf
     ldr r0, [r4, #0x18]
     mov r1, #0x2
     ldr r2, =data_02088098

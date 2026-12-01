@@ -3,7 +3,7 @@
 s32 func_0203f348(s32);
 M2C_UNK func_020470a4(void *, s32);
 M2C_UNK func_0204710c(void *, s32, M2C_UNK);
-s32 func_020494b0(void *, s32, s32, M2C_UNK, s32, s32);
+s32 NNS_SndArcPlayerStartSeqArcEx(void *, s32, s32, M2C_UNK, s32, s32);
 extern M2C_UNK data_0206db30;
 extern M2C_UNK data_020ba4a0;
 
@@ -17,7 +17,7 @@ s32 func_0203f6f4(s32 arg0, s32 arg1, s32 arg2, M2C_UNK arg3, s32 arg4) {
     temp_r0 = func_0203f348(arg4);
     if (temp_r0 >= 0) {
         temp_r9 = (M2C_UNK *) ((s8 *) &data_020ba4a0 + (temp_r0 * 0x10));
-        if (func_020494b0(temp_r9, temp_r0 + 4, arg0, 0x7F, arg0, arg1) != 0) {
+        if (NNS_SndArcPlayerStartSeqArcEx(temp_r9, temp_r0 + 4, arg0, 0x7F, arg0, arg1) != 0) {
             func_020470a4(temp_r9, arg2);
             func_0204710c(temp_r9, 0xFFFF, arg3);
         }

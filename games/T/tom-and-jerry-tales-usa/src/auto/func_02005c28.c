@@ -8,7 +8,7 @@ typedef struct {
 u32 func_0203ad84(void);
 E *func_0203a934(s16);
 u8 *func_0203a564(s16);
-s32 func_02059288(void *, void *);
+s32 STD_CompareString(void *, void *);
 void func_0203a360(u16);
 void func_02005c28(void *name, s32 mode) {
     u16 i;
@@ -24,7 +24,7 @@ void func_02005c28(void *name, s32 mode) {
         e = func_0203a934(i);
         if (e->id != -1) {
             p = func_0203a564(e->id);
-            if (name != 0 && func_02059288(p + 0xC, name) == 0) {
+            if (name != 0 && STD_CompareString(p + 0xC, name) == 0) {
                 if (mode == 2) {
                     func_0203a360(e->f2);
                 } else if (mode == 1) {

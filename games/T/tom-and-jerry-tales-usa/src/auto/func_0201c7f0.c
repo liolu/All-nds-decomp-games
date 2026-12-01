@@ -1,5 +1,5 @@
 #include "m2c.h"
-void func_02051ec0(void *, void *, s32);
+void MIi_CpuCopy16(void *, void *, s32);
 typedef struct {
     u8 pad[0x30];
     u16 *p;
@@ -13,7 +13,7 @@ void func_0201c7f0(s8 *arg0) {
     s32 k    = base + 15;
     s32 m    = base + 12;
     t        = data_020873f0.p[k];
-    func_02051ec0(data_020873f0.p + i, buf, 8);
-    func_02051ec0(buf, data_020873f0.p + m, 8);
+    MIi_CpuCopy16(data_020873f0.p + i, buf, 8);
+    MIi_CpuCopy16(buf, data_020873f0.p + m, 8);
     data_020873f0.p[i] = t;
 }

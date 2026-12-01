@@ -6,9 +6,9 @@ void func_02030144(void);
 void func_02031428(void);
 void func_02035398(void);
 void func_020353e4(void);
-void func_0204b7f8(void);
-void func_0204b830(void);
-void func_0204da4c(void);
+void FX_GetDivResult(void);
+void FX_InvAsync(void);
+void G3X_GetBoxTestResult(void);
 extern char data_0208874c[];
 extern char data_0208a340[];
 // clang-format off
@@ -35,7 +35,7 @@ asm void func_0203331c(void) {
     str r0, [r2, #0x28]
     str r0, [r2, #0x28]
     str r0, [r2, #0x28]
-    bl func_0204b830
+    bl FX_InvAsync
 L_020333a0:
     ldr r0, =0x30c1
     ldr r1, =0x40004a4
@@ -57,7 +57,7 @@ L_020333d8:
     mov r4, r0, lsr #0x10
 L_020333e4:
     mov r0, r5
-    bl func_0204da4c
+    bl G3X_GetBoxTestResult
     cmp r0, #0x0
     beq L_020333fc
     cmp r4, #0x190
@@ -72,7 +72,7 @@ L_020333fc:
     ldrh r0, [r8, #0x6]
     cmp r0, #0x1
     bls L_02033434
-    bl func_0204b7f8
+    bl FX_GetDivResult
     ldr r1, =0x400046c
     str r0, [r1, #0x0]
     str r0, [r1, #0x0]
@@ -190,7 +190,7 @@ L_0203359c:
     add r9, sp, #0x10
 L_020335d0:
     mov r0, r9
-    bl func_0204da4c
+    bl G3X_GetBoxTestResult
     cmp r0, #0x0
     bne L_020335d0
 L_020335e0:

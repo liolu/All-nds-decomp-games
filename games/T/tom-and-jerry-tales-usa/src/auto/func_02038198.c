@@ -10,9 +10,9 @@ typedef struct {
     V v;
     s32 r;
 } S;
-extern void func_0204b8f0(u32, void *, void *);
-extern void func_0204b924(void *, void *, void *);
-extern s32 func_020594e0(s32);
+extern void VEC_Add(u32, void *, void *);
+extern void VEC_Subtract(void *, void *, void *);
+extern s32 abs(s32);
 
 s32 func_02038198(S *arg0, S *arg1) {
     V c;
@@ -23,11 +23,11 @@ s32 func_02038198(S *arg0, S *arg1) {
         arg0->a > 0x3000000 || arg1->a > 0x3000000) {
         return 0;
     }
-    func_0204b8f0(arg0->a, &arg0->v, &a);
-    func_0204b8f0(arg1->a, &arg1->v, &b);
-    func_0204b924(&a, &b, &c);
-    x = func_020594e0(c.z);
-    y = func_020594e0(c.x);
-    z = func_020594e0(c.y);
+    VEC_Add(arg0->a, &arg0->v, &a);
+    VEC_Add(arg1->a, &arg1->v, &b);
+    VEC_Subtract(&a, &b, &c);
+    x = abs(c.z);
+    y = abs(c.x);
+    z = abs(c.y);
     return x + (y + z) > (arg0->r + arg1->r) * 2;
 }

@@ -1,8 +1,8 @@
 #include "m2c.h"
 
-M2C_UNK func_020638f8();
+M2C_UNK _ZdlPv();
 
 s32 func_020466e4(s32 arg0) {
-    func_020638f8();
+    _ZdlPv();
     return arg0;
 }

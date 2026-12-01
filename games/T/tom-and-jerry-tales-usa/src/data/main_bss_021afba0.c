@@ -2,4 +2,4 @@
 #include "m2c.h"
 
 u32 data_021afba0[3];
-u32 data_021afbac[373];
+u32 sStrmPlayer[373];

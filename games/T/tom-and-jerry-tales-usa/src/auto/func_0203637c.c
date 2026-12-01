@@ -13,11 +13,11 @@ typedef struct {
     s32 sz;
 } Ctx;
 
-extern s32 func_02058590();
+extern s32 CARD_IsPulledOut();
 extern void func_020011cc();
 extern void func_02035e4c(void *, void *);
 extern void func_020550a0(void *, void *, s32);
-extern void func_020550b0(void *, s32, s32);
+extern void FS_SeekFile(void *, s32, s32);
 
 s32 func_0203637c(Ctx *c, s32 key) {
     u8 *p5;
@@ -27,7 +27,7 @@ s32 func_0203637c(Ctx *c, s32 key) {
     u32 off;
 
     found = -1;
-    if (func_02058590() != 0) {
+    if (CARD_IsPulledOut() != 0) {
         func_020011cc();
     }
     for (i = 0; i < 3; i++) {
@@ -42,7 +42,7 @@ s32 func_0203637c(Ctx *c, s32 key) {
             break;
         }
     }
-    func_020550b0(c, key * ((c->cnt + 1) * 12) + ((c->sz + 0x1B) & ~3), 0);
+    FS_SeekFile(c, key * ((c->cnt + 1) * 12) + ((c->sz + 0x1B) & ~3), 0);
     off = found * 0xA14;
     func_020550a0(c, (u8 *) c + 0x54 + off, (c->cnt + 1) * 12);
     i = 0;

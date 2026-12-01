@@ -30,7 +30,7 @@ typedef struct B {
 
 A *func_0203a934(s16);
 B *func_0203a564(s16);
-void func_02051ef0(void *, void *, s32);
+void MIi_CpuCopy32(void *, void *, s32);
 void func_02037b90(void *);
 
 void func_020380d4(s32 arg0, s32 arg1) {
@@ -47,7 +47,7 @@ void func_020380d4(s32 arg0, s32 arg1) {
     if (n != 0) {
         do {
             t = n->next;
-            func_02051ef0(m, n, 0x3C);
+            MIi_CpuCopy32(m, n, 0x3C);
             n->next                    = t;
             n->p0                      = a->f8;
             n->p4                      = a->f2c;

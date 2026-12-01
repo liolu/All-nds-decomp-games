@@ -15,15 +15,15 @@ extern u8 data_0206cff8[];
 void func_020310f4(s32, u8 **, s32, s32);
 void func_02030ec4(u8 *, ...);
 void *func_01ff8000(s32, s32);
-void func_02051a20(void);
+void OS_Terminate(void);
 void func_02030eac(s32 *, s32);
 void func_020312a4(s32, u8 **, s32);
-void func_02059a5c(void *, u8 *, s32);
-void func_02052174(u8 *, void *);
-void func_02052208(u8 *, void *);
-void func_020522e0(u8 *, void *);
+void memcpy(void *, u8 *, s32);
+void MI_UncompressLZ8(u8 *, void *);
+void MI_UncompressHuffman(u8 *, void *);
+void MI_UncompressRL8(u8 *, void *);
 void func_02030eb8(s32 *, s32);
-void func_02050afc(void *, s32);
+void DC_FlushRange(void *, s32);
 s32 func_02030f18(s32 name, void **outp, s32 heap, s32 lock) {
     u8 *buf;
     s32 tmp;
@@ -44,7 +44,7 @@ s32 func_02030f18(s32 name, void **outp, s32 heap, s32 lock) {
             if (((State *) data_02088700)->err != 0) {
                 ((State *) data_02088700)->err();
             }
-            func_02051a20();
+            OS_Terminate();
         }
     }
     func_02030eac(&tmp, lock);
@@ -52,19 +52,19 @@ s32 func_02030f18(s32 name, void **outp, s32 heap, s32 lock) {
     switch (type) {
         case 0:
             func_02030ec4(data_0206cf3c, name);
-            func_02059a5c(*outp, buf + 4, size);
+            memcpy(*outp, buf + 4, size);
             break;
         case 1:
             func_02030ec4(data_0206cf60, name);
-            func_02052174(buf, *outp);
+            MI_UncompressLZ8(buf, *outp);
             break;
         case 2:
             func_02030ec4(data_0206cf7c, name);
-            func_02052208(buf, *outp);
+            MI_UncompressHuffman(buf, *outp);
             break;
         case 3:
             func_02030ec4(data_0206cf9c, name);
-            func_020522e0(buf, *outp);
+            MI_UncompressRL8(buf, *outp);
             break;
         default:
             func_02030ec4(data_0206cfb8, name);
@@ -73,7 +73,7 @@ s32 func_02030f18(s32 name, void **outp, s32 heap, s32 lock) {
     }
     func_02030ec4(data_0206cff8, size, *outp);
     func_02030eb8(&tmp, lock);
-    func_02050afc(*outp, size);
+    DC_FlushRange(*outp, size);
     ((State *) data_02088700)->busy = 0;
     return size;
 }

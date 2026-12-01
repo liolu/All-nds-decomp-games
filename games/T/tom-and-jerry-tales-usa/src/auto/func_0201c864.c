@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK func_02051ec0(M2C_UNK *, M2C_UNK *, M2C_UNK);
+M2C_UNK MIi_CpuCopy16(M2C_UNK *, M2C_UNK *, M2C_UNK);
 extern M2C_UNK data_020873f0;
 
 void func_0201c864(void) {
@@ -8,7 +8,7 @@ void func_0201c864(void) {
     u16 temp_r4;
 
     temp_r4 = M2C_FIELD(M2C_FIELD(&data_020873f0, void **, 0x30), u16 *, 0x1DE);
-    func_02051ec0(M2C_FIELD(&data_020873f0, void **, 0x30) + 0x1CE, sp0, 0x10);
-    func_02051ec0(sp0, M2C_FIELD(&data_020873f0, void **, 0x30) + 0x1D0, 0x10);
+    MIi_CpuCopy16(M2C_FIELD(&data_020873f0, void **, 0x30) + 0x1CE, sp0, 0x10);
+    MIi_CpuCopy16(sp0, M2C_FIELD(&data_020873f0, void **, 0x30) + 0x1D0, 0x10);
     M2C_FIELD(M2C_FIELD(&data_020873f0, void **, 0x30), u16 *, 0x1CE) = temp_r4;
 }

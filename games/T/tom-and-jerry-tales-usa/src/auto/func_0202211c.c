@@ -14,7 +14,7 @@ typedef struct {
     s32 v10;
 } Ctl;
 
-void func_0204c254(s32, s32);
+void GXx_SetMasterBrightness_(s32, s32);
 s32 func_0202232c(s32);
 void func_02022110(void *);
 extern Ent data_02087798[];
@@ -57,9 +57,9 @@ void func_0202211c(u32 steps) {
             }
         }
         if (i != 0) {
-            func_0204c254(0x400106c, data_02087794.v10 >> 12);
+            GXx_SetMasterBrightness_(0x400106c, data_02087794.v10 >> 12);
         } else {
-            func_0204c254(0x400006c, data_02087794.v4 >> 12);
+            GXx_SetMasterBrightness_(0x400006c, data_02087794.v4 >> 12);
         }
         i++;
     } while (i < 2);
