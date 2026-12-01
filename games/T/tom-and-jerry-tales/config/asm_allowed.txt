@@ -1,0 +1,5 @@
+# Functions written as `asm void` with the user's approval (2026-12-01, "c'est pas du C++ si non rajoute asm allowes"):
+# hand-written ITCM matrix routines. The reason after each name is the clue found in its code.
+# workbench.judge skips the fake-match check for these names only.
+func_01ff8064  ITCM leaf, 8 regs r4-r11 pushed with ip as a 64-bit accumulator, 9 smull/smlal interleaved by hand, pop {r4-r11} + bx lr (mwcc returns with ldm ..., pc); no C form found after s1-s42 rounds
+func_01ff8104  same hand-written routine as func_01ff8064 (3x3 variant, >>15): 8-reg leaf, ip accumulator, pop {r4-r11} + bx lr
