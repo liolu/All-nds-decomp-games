@@ -9,12 +9,12 @@ From the root of All-nds-decomp-games:
 ## Progress
 
 <!-- progress:start -->
-`██████████████████░░` **87.59%** of the code matched · data 100.00% · 1803/1930 functions
+`███████████████████░` **93.37%** of the code matched · data 100.00% · 1891/1936 functions
 
 | Part of the code | Files | Functions | Share of all code |
 |---|---|---|---|
-| Auto-matched (raw m2c output, to clean up) | 1791 | 1800/1800 | 87.49% |
-| NitroSDK (Nintendo's system library) | 3 | 2/2 | 0.07% |
+| Auto-matched (raw m2c output, to clean up) | 1877 | 1887/1887 | 93.27% |
+| NitroSDK (Nintendo's system library) | 3 | 3/3 | 0.07% |
 | Reused from other decompilations, not merged into files yet | 1 | 1/1 | 0.03% |
 | Game code: `src/data/` | 1314 | 0/0 | 0.00% |
 
