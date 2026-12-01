@@ -1864,3 +1864,17 @@ src/donor/func_020adb90.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/donor/func_020ade74.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/donor/func_020ae640.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/donor/func_020b4908.c 2.0/sp1p5
+src/auto/func_0200fdfc.c 1.2/b56
+src/auto/func_02018574.c 1.2/b56
+src/auto/func_020185d8.c 1.2/b56
+src/auto/func_0201a344.c 1.2/b56 -flag no-opt_propagation
+src/auto/func_0201c35c.c 1.2/b56 -flag no-opt_propagation
+src/auto/func_0202061c.c 1.2/b56
+src/auto/func_0203c15c.c 1.2/b56 -flag no-opt_propagation
+src/auto/func_0203c894.c 1.2/b56 -flag no-opt_propagation
+src/auto/func_02064718.c 1.2/b56 -flag no-opt_propagation
+src/auto/func_02090ff8.c 1.2/b56 -flag no-opt_propagation
+src/auto/func_02092084.c 1.2/b56 -flag no-opt_propagation
+src/auto/func_02092110.c 1.2/b56 -flag no-opt_propagation
+src/auto/func_020b360c.c 1.2/sp2p3
+src/auto/func_020b4914.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
