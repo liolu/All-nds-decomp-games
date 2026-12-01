@@ -300,3 +300,9 @@ src/auto/func_0204b048.c 2.0/sp1p5 -thumb
 src/auto/OS_VSNPrintf.c 2.0/sp1p2 -O4,p -lang c99 -ipa file -inline on,noauto
 src/auto/func_02011d34.c 2.0/sp1p5 -pragma "opt_propagation off"
 src/auto/func_020124b0.c 2.0/sp1p5 -pragma "opt_propagation off"
+src/auto/double2hex.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/auto/float2str.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/auto/MakeWaveData.c 2.0/sp1p5
+src/auto/__ieee754_log.c 2.0/sp1p5 -Cpp_exceptions on
+src/auto/__dec2num.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/auto/__ieee754_pow.c 2.0/sp1p5

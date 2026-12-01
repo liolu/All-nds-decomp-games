@@ -12272,3 +12272,27 @@ src/auto/func_02011d34.c:
 src/auto/func_020124b0.c:
     complete
     .text       start:0x020124b0 end:0x02012dd8
+
+src/auto/double2hex.c:
+    complete
+    .text       start:0x0205a654 end:0x0205ab30
+
+src/auto/float2str.c:
+    complete
+    .text       start:0x0205ac54 end:0x0205b3b8
+
+src/auto/MakeWaveData.c:
+    complete
+    .text       start:0x0204a4d4 end:0x0204acfc
+
+src/auto/__ieee754_log.c:
+    complete
+    .text       start:0x0205e2d0 end:0x0205ea08
+
+src/auto/__dec2num.c:
+    complete
+    .text       start:0x02060cfc end:0x02061320
+
+src/auto/__ieee754_pow.c:
+    complete
+    .text       start:0x0205ea08 end:0x0205fb90
