@@ -1550,11 +1550,11 @@ SND_IsFinishedCommandTag kind:function(arm,size=0x50) addr:0x02052cc0
 SND_CountFreeCommand kind:function(arm,size=0x3c) addr:0x02052d10
 SND_CountReservedCommand kind:function(arm,size=0x3c) addr:0x02052d4c
 SND_CountWaitingCommand kind:function(arm,size=0x1c) addr:0x02052d88
-PxiFifoCallback kind:function(arm,size=0x24) addr:0x02052da4
-InitPXI kind:function(arm,size=0x60) addr:0x02052dc8
-RequestCommandProc kind:function(arm,size=0x28) addr:0x02052e28
-AllocCommand kind:function(arm,size=0x48) addr:0x02052e50
-IsCommandAvailable kind:function(arm,size=0x40) addr:0x02052e98
+PxiFifoCallback kind:function(arm,size=0x24) addr:0x02052da4 local
+InitPXI kind:function(arm,size=0x60) addr:0x02052dc8 local
+RequestCommandProc kind:function(arm,size=0x28) addr:0x02052e28 local
+AllocCommand kind:function(arm,size=0x48) addr:0x02052e50 local
+IsCommandAvailable kind:function(arm,size=0x40) addr:0x02052e98 local
 SND_AlarmInit kind:function(arm,size=0x30) addr:0x02052ed8
 SNDi_IncAlarmId kind:function(arm,size=0x20) addr:0x02052f08
 SNDi_SetAlarmHandler kind:function(arm,size=0x30) addr:0x02052f28
@@ -1854,7 +1854,7 @@ _dsub_join kind:function(arm,size=0x3a4) addr:0x02061e68
 _fadd kind:function(arm,size=0xc) addr:0x0206220c
 _fadd_join kind:function(arm,size=0x210) addr:0x02062218
 func_02062428 kind:function(arm,size=0x8) addr:0x02062428
-func_02062430 kind:function(arm,size=0x80) addr:0x02062430
+_dgeq kind:function(arm,size=0x80) addr:0x02062430
 _dgr kind:function(arm,size=0x80) addr:0x020624b0
 _dleq kind:function(arm,size=0x8c) addr:0x02062530
 _dls kind:function(arm,size=0x84) addr:0x020625bc
@@ -1996,10 +1996,11 @@ VolumeTable kind:data(any) addr:0x02068d98
 fsi_default_command kind:data(any) addr:0x0206906c
 __upper_mapC kind:data(any) addr:0x02069090
 __ctype_mapC kind:data(any) addr:0x02069110
-data_02069210 kind:data(any) addr:0x02069210
-data_02069220 kind:data(any) addr:0x02069220
-data_02069230 kind:data(any) addr:0x02069230
-data_02069240 kind:data(any) addr:0x02069240
+@strtold_nan kind:data(byte[5]) addr:0x02069210 local
+@strtold_inf kind:data(byte[9]) addr:0x02069215 local
+ln2HI kind:data(word[4]) addr:0x02069220 local
+halF kind:data(word[4]) addr:0x02069230 local
+ln2LO kind:data(word[4]) addr:0x02069240 local
 dp_h kind:data(any) addr:0x02069250
 bp kind:data(any) addr:0x02069260
 dp_l kind:data(any) addr:0x02069270
@@ -3087,8 +3088,8 @@ data_0206e1d0 kind:data(any) addr:0x0206e1d0
 data_0206e1d8 kind:data(any) addr:0x0206e1d8
 data_0206e1e0 kind:data(any) addr:0x0206e1e0
 data_0206e1e4 kind:data(any) addr:0x0206e1e4
-__pformatter_empty_string_1 kind:data(any) addr:0x0206e1e8
-__pformatter_empty_string_2 kind:data(any) addr:0x0206e1ec
+@pformatter_wempty kind:data(byte[2]) addr:0x0206e1e8 local
+@pformatter_empty kind:data(byte[1]) addr:0x0206e1ec local
 data_0206e1f0 kind:data(any) addr:0x0206e1f0
 strtok_ns kind:data(any) addr:0x0206e1f4
 data_0206e1fc kind:data(any) addr:0x0206e1fc
@@ -3569,7 +3570,7 @@ data_021b03e4 kind:bss addr:0x021b03e4
 data_021b040c kind:bss addr:0x021b040c
 data_021b0410 kind:bss addr:0x021b0410
 data_021b0414 kind:bss addr:0x021b0414
-data_021b043c kind:bss addr:0x021b043c
+isInitialized$4 kind:bss(size=0x4) addr:0x021b043c local
 OSi_SystemCallbackInSwitchThread kind:bss addr:0x021b0440
 OSi_ThreadInfo kind:bss addr:0x021b0464
 data_021b0468 kind:bss addr:0x021b0468
@@ -3588,13 +3589,18 @@ OSi_vramExclusive kind:bss addr:0x021b07a0
 OSi_vramLockId kind:bss addr:0x021b07a4
 data_021b07b8 kind:bss addr:0x021b07b8
 sSndMutex kind:bss addr:0x021b07bc
-sFreeList kind:bss addr:0x021b07e0
-sWaitingCommandListQueue kind:bss addr:0x021b0804
-sSharedWork kind:bss addr:0x021b0840
-sCommandArray kind:bss addr:0x021b0ac0
-data_021b0fdc kind:bss addr:0x021b0fdc
-data_021b17e0 kind:bss addr:0x021b17e0
-data_021b22a8 kind:bss addr:0x021b22a8
+sFreeList kind:bss(size=0x4) addr:0x021b07e0 local
+sFinishedTag kind:bss(size=0x4) addr:0x021b07e4 local
+sReserveList kind:bss(size=0x4) addr:0x021b07e8 local
+sReserveListEnd kind:bss(size=0x4) addr:0x021b07ec local
+sFreeListEnd kind:bss(size=0x4) addr:0x021b07f0 local
+sRecvIndex kind:bss(size=0x4) addr:0x021b07f4 local
+sSendIndex kind:bss(size=0x4) addr:0x021b07f8 local
+sCount kind:bss(size=0x4) addr:0x021b07fc local
+sCurrentTag kind:bss(size=0x4) addr:0x021b0800 local
+sWaitingCommandListQueue kind:bss(size=0x24) addr:0x021b0804 local
+sSharedWork kind:bss(size=0x280) addr:0x021b0840 local
+sCommandArray kind:bss(size=0x1800) addr:0x021b0ac0 local
 sCallbackTable kind:bss addr:0x021b22c0
 SNDi_SharedWork kind:bss addr:0x021b2320
 FifoCtrlInit kind:bss addr:0x021b2324
@@ -3625,7 +3631,8 @@ wmInitialized kind:bss addr:0x021b2e00
 bufMsgQ kind:bss addr:0x021b2e08
 CTRDGi_EnableFlag kind:bss addr:0x021b38a0
 CTRDGi_Work kind:bss addr:0x021b38a4
-data_021b38c0 kind:bss addr:0x021b38c0
+isInitialized$1 kind:bss(size=0x4) addr:0x021b38c0 local
+data_021b38c4 kind:bss addr:0x021b38c4
 data_021b38e0 kind:bss addr:0x021b38e0
 data_021b38e4 kind:bss addr:0x021b38e4
 data_021b39a0 kind:bss addr:0x021b39a0

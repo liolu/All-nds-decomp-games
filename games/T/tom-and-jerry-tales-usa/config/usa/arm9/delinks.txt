@@ -1,4 +1,6 @@
-    .text       start:0x02000000 end:0x02063d04 kind:code align:32
+    .text       start:0x02000000 end:0x02063a20 kind:code align:32
+    .exception  start:0x02063a20 end:0x02063a40 kind:rodata align:1
+    .exceptix   start:0x02063a40 end:0x02063d04 kind:rodata align:4
     .init       start:0x02063d04 end:0x02063db0 kind:code align:4
     .rodata     start:0x02063db0 end:0x02069280 kind:rodata align:4
     .ctor       start:0x02069280 end:0x02069284 kind:rodata align:4
@@ -1021,9 +1023,14 @@ src/data/main_bss_021b0410.c:
     complete
     .bss        start:0x021b0410 end:0x021b043c
 
-src/data/main_bss_021b043c.c:
+src/auto/OS_InitLock.c:
     complete
-    .bss        start:0x021b043c end:0x021b0464
+    .text       start:0x0204f000 end:0x0204f0cc
+    .bss        start:0x021b043c end:0x021b0440
+
+src/data/main_bss_021b0440.c:
+    complete
+    .bss        start:0x021b0440 end:0x021b0464
 
 src/data/main_bss_021b0464.c:
     complete
@@ -1057,13 +1064,14 @@ src/data/main_bss_021b07b8.c:
     complete
     .bss        start:0x021b07b8 end:0x021b07e0
 
-src/data/main_bss_021b07e0.c:
+src/nitro/snd/snd_command.c:
     complete
-    .bss        start:0x021b07e0 end:0x021b22a8
+    .text       start:0x02052824 end:0x02052ed8
+    .bss        start:0x021b07e0 end:0x021b22c0
 
-src/data/main_bss_021b22a8.c:
+src/data/main_bss_021b22c0.c:
     complete
-    .bss        start:0x021b22a8 end:0x021b2320
+    .bss        start:0x021b22c0 end:0x021b2320
 
 src/data/main_bss_021b2320.c:
     complete
@@ -1123,7 +1131,16 @@ src/data/main_bss_021b2e00.c:
 
 src/data/main_bss_021b38a0.c:
     complete
-    .bss        start:0x021b38a0 end:0x021b38e0
+    .bss        start:0x021b38a0 end:0x021b38c0
+
+src/auto/CTRDGi_InitModuleInfo.c:
+    complete
+    .text       start:0x02058d70 end:0x02058f24
+    .bss        start:0x021b38c0 end:0x021b38c4
+
+src/data/main_bss_021b38c4.c:
+    complete
+    .bss        start:0x021b38c4 end:0x021b38e0
 
 src/data/main_bss_021b38e0.c:
     complete
@@ -4565,14 +4582,6 @@ src/data/main_data_0206e1e4.c:
     complete
     .data       start:0x0206e1e4 end:0x0206e1e8
 
-src/data/main_data_0206e1e8.c:
-    complete
-    .data       start:0x0206e1e8 end:0x0206e1ec
-
-src/data/main_data_0206e1ec.c:
-    complete
-    .data       start:0x0206e1ec end:0x0206e1f0
-
 src/data/main_data_0206e1f0.c:
     complete
     .data       start:0x0206e1f0 end:0x0206e23c
@@ -4992,22 +5001,6 @@ src/data/main_rodata_02068d98.c:
 src/data/main_rodata_0206906c.c:
     complete
     .rodata     start:0x0206906c end:0x02069210
-
-src/data/main_rodata_02069210.c:
-    complete
-    .rodata     start:0x02069210 end:0x02069220
-
-src/data/main_rodata_02069220.c:
-    complete
-    .rodata     start:0x02069220 end:0x02069230
-
-src/data/main_rodata_02069230.c:
-    complete
-    .rodata     start:0x02069230 end:0x02069240
-
-src/data/main_rodata_02069240.c:
-    complete
-    .rodata     start:0x02069240 end:0x02069250
 
 src/data/main_rodata_02069250.c:
     complete
@@ -10917,10 +10910,6 @@ src/auto/SNDi_UnlockMutex.c:
     complete
     .text       start:0x02052810 end:0x02052824
 
-src/auto/SND_CountWaitingCommand.c:
-    complete
-    .text       start:0x02052d88 end:0x02052da4
-
 src/auto/SND_AlarmInit.c:
     complete
     .text       start:0x02052ed8 end:0x02052f08
@@ -11720,6 +11709,7 @@ src/auto/STD_CompareString.c:
 src/auto/nan.c:
     complete
     .text       start:0x0205944c end:0x02059464
+    .exceptix   start:0x02063a64 end:0x02063a70
 
 src/auto/abs.c:
     complete
@@ -11744,6 +11734,7 @@ src/auto/memcpy.c:
 src/auto/memset.c:
     complete
     .text       start:0x02059a7c end:0x02059a90
+    .exceptix   start:0x02063ad0 end:0x02063adc
 
 src/auto/memchr.c:
     complete
@@ -11808,10 +11799,12 @@ src/auto/strstr.c:
 src/auto/func_0205d89c.c:
     complete
     .text       start:0x0205d89c end:0x0205d8ac
+    .exceptix   start:0x02063b78 end:0x02063b84
 
 src/auto/atol.c:
     complete
     .text       start:0x0205dd5c end:0x0205dd70
+    .exceptix   start:0x02063b9c end:0x02063ba8
 
 src/auto/fwide.c:
     complete
@@ -11828,14 +11821,17 @@ src/auto/fabs.c:
 src/auto/func_0205fee0.c:
     complete
     .text       start:0x0205fee0 end:0x0205feec
+    .exceptix   start:0x02063be4 end:0x02063bf0
 
 src/auto/func_0205feec.c:
     complete
     .text       start:0x0205feec end:0x0205fef8
+    .exceptix   start:0x02063bf0 end:0x02063bfc
 
 src/auto/func_0205fef8.c:
     complete
     .text       start:0x0205fef8 end:0x0205ff04
+    .exceptix   start:0x02063bfc end:0x02063c08
 
 src/auto/__must_round.c:
     complete
@@ -11964,14 +11960,17 @@ src/auto/func_020638f0.c:
 src/auto/func_02063980.c:
     complete
     .text       start:0x02063980 end:0x02063994
+    .exceptix   start:0x02063cbc end:0x02063cc8
 
 src/auto/func_020639b0.c:
     complete
     .text       start:0x020639b0 end:0x020639c4
+    .exceptix   start:0x02063cd4 end:0x02063ce0
 
 src/auto/func_020639c4.c:
     complete
     .text       start:0x020639c4 end:0x020639d8
+    .exceptix   start:0x02063ce0 end:0x02063cec
 
 src/auto/__register_global_object.c:
     complete
@@ -11980,6 +11979,7 @@ src/auto/__register_global_object.c:
 src/auto/_ExitProcess.c:
     complete
     .text       start:0x02063a14 end:0x02063a20
+    .exceptix   start:0x02063cf8 end:0x02063d04
 
 src/auto/AutoloadCallback.c:
     complete
@@ -11992,30 +11992,37 @@ src/auto/func_02000b54.c:
 src/auto/fflush.c:
     complete
     .text       start:0x02059894 end:0x0205997c
+    .exceptix   start:0x02063aac end:0x02063ab8
 
 src/auto/free.c:
     complete
     .text       start:0x02059464 end:0x02059478
+    .exceptix   start:0x02063a70 end:0x02063a7c
 
 src/auto/__msl_assertion_failed.c:
     complete
     .text       start:0x020594ec end:0x02059528
+    .exceptix   start:0x02063a88 end:0x02063a94
 
 src/auto/__FileWrite.c:
     complete
     .text       start:0x0205bbdc end:0x0205bc08
+    .exceptix   start:0x02063b18 end:0x02063b24
 
 src/auto/func_02063994.c:
     complete
     .text       start:0x02063994 end:0x020639b0
+    .exceptix   start:0x02063cc8 end:0x02063cd4
 
 src/auto/__flush_buffer.c:
     complete
     .text       start:0x0205955c end:0x020595e4
+    .exceptix   start:0x02063a94 end:0x02063aa0
 
 src/auto/__flush_all.c:
     complete
     .text       start:0x02059478 end:0x020594e0
+    .exceptix   start:0x02063a7c end:0x02063a88
 
 src/auto/__sinit_02063d04.c:
     complete
@@ -12024,10 +12031,12 @@ src/auto/__sinit_02063d04.c:
 src/auto/__num2dec.c:
     complete
     .text       start:0x02060c54 end:0x02060cfc
+    .exceptix   start:0x02063c50 end:0x02063c5c
 
 src/auto/__timesdec.c:
     complete
     .text       start:0x020600cc end:0x02060250
+    .exceptix   start:0x02063c20 end:0x02063c2c
 
 src/auto/CARDi_RequestStreamCommandCore.c:
     complete
@@ -12040,6 +12049,7 @@ src/auto/CARD_IdentifyBackup.c:
 src/auto/raise.c:
     complete
     .text       start:0x0205be7c end:0x0205bfac
+    .exceptix   start:0x02063b54 end:0x02063b60
 
 src/auto/CARDi_RequestStreamCommand.c:
     complete
@@ -12112,6 +12122,7 @@ src/auto/func_02042030.c:
 src/auto/func_0205d7bc.c:
     complete
     .text       start:0x0205d7bc end:0x0205d89c
+    .exceptix   start:0x02063b6c end:0x02063b78
 
 src/nitro/init/crt0_3.c:
     complete
@@ -12276,10 +12287,12 @@ src/auto/func_020124b0.c:
 src/auto/double2hex.c:
     complete
     .text       start:0x0205a654 end:0x0205ab30
+    .exceptix   start:0x02063af4 end:0x02063b00
 
 src/auto/float2str.c:
     complete
     .text       start:0x0205ac54 end:0x0205b3b8
+    .exceptix   start:0x02063b00 end:0x02063b0c
 
 src/auto/MakeWaveData.c:
     complete
@@ -12288,14 +12301,19 @@ src/auto/MakeWaveData.c:
 src/auto/__ieee754_log.c:
     complete
     .text       start:0x0205e2d0 end:0x0205ea08
+    .exceptix   start:0x02063bb4 end:0x02063bc0
 
 src/auto/__dec2num.c:
     complete
     .text       start:0x02060cfc end:0x02061320
+    .exception  start:0x02063a38 end:0x02063a40
+    .exceptix   start:0x02063c5c end:0x02063c68
 
 src/auto/__ieee754_pow.c:
     complete
     .text       start:0x0205ea08 end:0x0205fb90
+    .exception  start:0x02063a30 end:0x02063a38
+    .exceptix   start:0x02063bc0 end:0x02063bcc
 
 src/auto/OS_InitThread.c:
     complete
@@ -12372,6 +12390,7 @@ src/auto/WaitByLoop.c:
 src/auto/_ZdlPv.c:
     complete
     .text       start:0x020638f8 end:0x0206390c
+    .exceptix   start:0x02063c98 end:0x02063ca4
 
 src/auto/func_02001b54.c:
     complete
@@ -12388,6 +12407,7 @@ src/auto/func_02021b04.c:
 src/auto/abort.c:
     complete
     .text       start:0x020592b4 end:0x020592d8
+    .exceptix   start:0x02063a40 end:0x02063a4c
 
 src/auto/func_0201dc1c.c:
     complete
@@ -12396,6 +12416,7 @@ src/auto/func_0201dc1c.c:
 src/auto/scalbn.c:
     complete
     .text       start:0x02061438 end:0x02061464
+    .exceptix   start:0x02063c68 end:0x02063c74
 
 src/auto/CTRDGi_PulledOutCallback.c:
     complete
@@ -12404,22 +12425,27 @@ src/auto/CTRDGi_PulledOutCallback.c:
 src/auto/__rounddec.c:
     complete
     .text       start:0x0205ffc0 end:0x02060000
+    .exceptix   start:0x02063c08 end:0x02063c14
 
 src/auto/exit.c:
     complete
     .text       start:0x020592d8 end:0x02059324
+    .exceptix   start:0x02063a4c end:0x02063a58
 
 src/auto/wcstombs.c:
     complete
     .text       start:0x020599e4 end:0x02059a5c
+    .exceptix   start:0x02063ac4 end:0x02063ad0
 
 src/auto/__str2dec.c:
     complete
     .text       start:0x02060250 end:0x020602ec
+    .exceptix   start:0x02063c2c end:0x02063c38
 
 src/auto/__fwrite.c:
     complete
     .text       start:0x020595e4 end:0x02059894
+    .exceptix   start:0x02063aa0 end:0x02063aac
 
 src/auto/LoadWaveArcTable.c:
     complete
@@ -12444,6 +12470,7 @@ src/auto/func_020213d4.c:
 src/auto/__sys_free.c:
     complete
     .text       start:0x02061464 end:0x0206147c
+    .exceptix   start:0x02063c74 end:0x02063c80
 
 src/auto/func_02004f68.c:
     complete
@@ -12456,14 +12483,17 @@ src/auto/GX_ResetBankForBGExtPltt.c:
 src/auto/__call_static_initializers.c:
     complete
     .text       start:0x0206390c end:0x02063938
+    .exceptix   start:0x02063ca4 end:0x02063cb0
 
 src/auto/__StringWrite.c:
     complete
     .text       start:0x0205bc08 end:0x0205bc4c
+    .exceptix   start:0x02063b24 end:0x02063b30
 
 src/auto/__ull2dec.c:
     complete
     .text       start:0x02060000 end:0x020600cc
+    .exceptix   start:0x02063c14 end:0x02063c20
 
 src/auto/CTRDG_Init.c:
     complete
@@ -12480,10 +12510,12 @@ src/auto/func_02004f6c.c:
 src/auto/__strtoul.c:
     complete
     .text       start:0x0205d8ac end:0x0205dc94
+    .exceptix   start:0x02063b84 end:0x02063b90
 
 src/auto/long2str.c:
     complete
     .text       start:0x0205a128 end:0x0205a374
+    .exceptix   start:0x02063adc end:0x02063ae8
 
 src/auto/GX_ResetBankForTexPltt.c:
     complete
@@ -12500,6 +12532,7 @@ src/auto/func_0204cfc8.c:
 src/auto/wctomb.c:
     complete
     .text       start:0x020599c8 end:0x020599e4
+    .exceptix   start:0x02063ab8 end:0x02063ac4
 
 src/auto/func_020219ac.c:
     complete
@@ -12508,6 +12541,7 @@ src/auto/func_020219ac.c:
 src/auto/__destroy_global_chain.c:
     complete
     .text       start:0x02063938 end:0x0206397c
+    .exceptix   start:0x02063cb0 end:0x02063cbc
 
 src/auto/OS_SetIrqFunction.c:
     complete
@@ -12516,18 +12550,22 @@ src/auto/OS_SetIrqFunction.c:
 src/auto/frexp.c:
     complete
     .text       start:0x0205fbd8 end:0x0205fc94
+    .exceptix   start:0x02063bcc end:0x02063bd8
 
 src/auto/vsnprintf.c:
     complete
     .text       start:0x0205bd64 end:0x0205bdcc
+    .exceptix   start:0x02063b3c end:0x02063b48
 
 src/auto/__read_console.c:
     complete
     .text       start:0x0206386c end:0x020638bc
+    .exceptix   start:0x02063c80 end:0x02063c8c
 
 src/auto/printf.c:
     complete
     .text       start:0x0205bc4c end:0x0205bd64
+    .exceptix   start:0x02063b30 end:0x02063b3c
 
 src/auto/func_020409e0.c:
     complete
@@ -12536,6 +12574,7 @@ src/auto/func_020409e0.c:
 src/auto/ldexp.c:
     complete
     .text       start:0x0205fc94 end:0x0205fee0
+    .exceptix   start:0x02063bd8 end:0x02063be4
 
 src/auto/func_02016ef0.c:
     complete
@@ -12556,46 +12595,35 @@ src/auto/func_0204d024.c:
 src/auto/func_020639d8.c:
     complete
     .text       start:0x020639d8 end:0x020639f4
-
-src/auto/PxiFifoCallback.c:
-    complete
-    .text       start:0x02052da4 end:0x02052dc8
+    .exceptix   start:0x02063cec end:0x02063cf8
 
 src/auto/sprintf.c:
     complete
     .text       start:0x0205bdcc end:0x0205bdf8
+    .exceptix   start:0x02063b48 end:0x02063b54
 
 src/auto/__write_console.c:
     complete
     .text       start:0x020638bc end:0x020638f0
-
-src/auto/IsCommandAvailable.c:
-    complete
-    .text       start:0x02052e98 end:0x02052ed8
+    .exceptix   start:0x02063c8c end:0x02063c98
 
 src/auto/func_0203f5e4.c:
     complete
     .text       start:0x0203f5e4 end:0x0203f638
 
-src/auto/SND_WaitForCommandProc.c:
-    complete
-    .text       start:0x02052c28 end:0x02052c94
-
 src/auto/OS_GetInitArenaHi.c:
     complete
     .text       start:0x02050d24 end:0x02050e08
 
-src/auto/SND_AllocCommand.c:
-    complete
-    .text       start:0x02052a08 end:0x02052a90
-
 src/auto/__exit.c:
     complete
     .text       start:0x02059324 end:0x0205944c
+    .exceptix   start:0x02063a58 end:0x02063a64
 
 src/auto/strtol.c:
     complete
     .text       start:0x0205dc94 end:0x0205dd5c
+    .exceptix   start:0x02063b90 end:0x02063b9c
 
 src/auto/main.c:
     complete
@@ -12608,11 +12636,46 @@ src/auto/PrepareStrm.c:
 src/auto/__num2dec_internal.c:
     complete
     .text       start:0x02060ad4 end:0x02060c54
+    .exceptix   start:0x02063c44 end:0x02063c50
 
 src/auto/__two_exp.c:
     complete
     .text       start:0x020602ec end:0x02060670
+    .exceptix   start:0x02063c38 end:0x02063c44
 
 src/auto/longlong2str.c:
     complete
     .text       start:0x0205a374 end:0x0205a654
+    .exceptix   start:0x02063ae8 end:0x02063af4
+
+src/auto/SVC_Sqrt.c:
+    complete
+    .text       start:0x02000430 end:0x02000434
+
+src/auto/__pformatter.c:
+    complete
+    .text       start:0x0205b3b8 end:0x0205bbdc
+    .data       start:0x0206e1e8 end:0x0206e1f0
+    .exception  start:0x02063a20 end:0x02063a28
+    .exceptix   start:0x02063b0c end:0x02063b18
+
+src/auto/__strtold.c:
+    complete
+    .text       start:0x0205c570 end:0x0205d7bc
+    .rodata     start:0x02069210 end:0x02069220
+    .exception  start:0x02063a28 end:0x02063a30
+    .exceptix   start:0x02063b60 end:0x02063b6c
+
+src/auto/func_0205dde4.c:
+    complete
+    .text       start:0x0205dde4 end:0x0205e2d0
+    .rodata     start:0x02069220 end:0x02069250
+    .exceptix   start:0x02063ba8 end:0x02063bb4
+
+src/auto/OSi_IrqCallback.c:
+    complete
+    .text       start:0x0204ecdc end:0x0204ed64
+
+src/auto/func_0203b398.c:
+    complete
+    .text       start:0x0203b398 end:0x0203b944

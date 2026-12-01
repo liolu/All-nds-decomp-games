@@ -1,3 +1,5 @@
 # linker-defined constants, from the donor version
 SDK_IRQ_STACKSIZE = 0x320;
 SDK_SYS_STACKSIZE = 0xe60;
+# ctrdg file statics block: its first word is CTRDGi_InitModuleInfo's function-local static isInitialized
+data_021b38c0 = 0x021b38c0;

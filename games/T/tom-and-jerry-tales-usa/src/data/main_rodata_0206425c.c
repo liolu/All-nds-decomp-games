@@ -4,7 +4,6 @@
 extern u8 data_020714f0[];
 extern u8 data_0208ed7c[];
 extern u8 data_020ba560[];
-extern u8 data_021b0fdc[];
 
 const u32 cAdpcmIndexTable[4]     = {0xFFFFFFFF, 0x08060402, 0xFFFFFFFF, 0x08060402};
 const u32 cAdpcmStepSizeTable[45] = {
@@ -722,7 +721,7 @@ const u32 data_02064720[3520] = {0x0EC8061F,
                                  0x022D0FDA,
                                  0x02270FDB,
                                  0x02210FDC,
-                                 (u32) &data_021b0fdc,
+                                 0x021B0FDC,
                                  (u32) ((u8 *) &data_020ba560 + 0x96a7d),
                                  (u32) ((u8 *) &data_020ba560 + 0x26a7e),
                                  (u32) ((u8 *) &data_020714f0 + 0xfaef),

@@ -188,7 +188,7 @@ src/auto/MI_CpuCopy8.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
 src/auto/MI_UncompressHuffman.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/auto/SND_StopTimer.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
 src/auto/SND_SetupChannelPcm.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
-src/auto/SND_CountWaitingCommand.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/nitro/snd/snd_command.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
 src/auto/SND_AlarmInit.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
 src/auto/SNDi_SetAlarmHandler.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
 src/auto/SNDi_InitSharedWork.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
@@ -283,14 +283,14 @@ src/auto/_s32_div_f.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
 src/auto/sys_WriteChar.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
 src/auto/sys_ReadChar.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
 src/auto/func_0206385c.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
-src/auto/fflush.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
-src/auto/__flush_buffer.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
-src/auto/__flush_all.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
-src/auto/__num2dec.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
-src/auto/__timesdec.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/auto/fflush.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto -Cpp_exceptions on
+src/auto/__flush_buffer.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto -Cpp_exceptions on
+src/auto/__flush_all.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto -Cpp_exceptions on
+src/auto/__num2dec.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto -Cpp_exceptions on
+src/auto/__timesdec.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto -Cpp_exceptions on
 src/auto/CARDi_RequestStreamCommandCore.c 2.0/sp1p5
 src/auto/CARD_IdentifyBackup.c 2.0/sp1p5
-src/auto/raise.c 2.0/sp1p5
+src/auto/raise.c 2.0/sp1p5 -Cpp_exceptions on
 src/auto/CARDi_RequestStreamCommand.c 2.0/sp1p5
 src/auto/func_0200c110.c 2.0/sp1p2
 src/donor/func_0204ec64.c 2.0/sp1p5
@@ -300,12 +300,12 @@ src/auto/func_0204b048.c 2.0/sp1p5 -thumb
 src/auto/OS_VSNPrintf.c 2.0/sp1p2 -O4,p -lang c99 -ipa file -inline on,noauto
 src/auto/func_02011d34.c 2.0/sp1p5 -pragma "opt_propagation off"
 src/auto/func_020124b0.c 2.0/sp1p5 -pragma "opt_propagation off"
-src/auto/double2hex.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
-src/auto/float2str.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/auto/double2hex.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto -Cpp_exceptions on
+src/auto/float2str.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto -Cpp_exceptions on
 src/auto/MakeWaveData.c 2.0/sp1p5
 src/auto/__ieee754_log.c 2.0/sp1p5 -Cpp_exceptions on
-src/auto/__dec2num.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
-src/auto/__ieee754_pow.c 2.0/sp1p5
+src/auto/__dec2num.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto -Cpp_exceptions on
+src/auto/__ieee754_pow.c 2.0/sp1p5 -Cpp_exceptions on
 src/auto/Div.c 2.0/sp1p5 -thumb
 src/auto/BitUnPack.c 2.0/sp1p5 -thumb
 src/auto/CpuSet.c 2.0/sp1p5 -thumb
@@ -323,12 +323,55 @@ src/auto/SoftReset.c 2.0/sp1p5 -thumb
 src/auto/RLUnCompReadByCallbackWrite16bit.c 2.0/sp1p5 -thumb
 src/auto/VBlankIntrWait.c 2.0/sp1p5 -thumb
 src/auto/WaitByLoop.c 2.0/sp1p5 -thumb
-src/auto/__strtoul.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
-src/auto/long2str.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
-src/auto/__destroy_global_chain.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
-src/auto/frexp.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
-src/auto/vsnprintf.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
-src/auto/__read_console.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
-src/auto/printf.c 2.0/sp1p5 -O2,p
-src/auto/ldexp.c 2.0/sp1p5
+src/auto/__strtoul.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto -Cpp_exceptions on
+src/auto/long2str.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto -Cpp_exceptions on
+src/auto/__destroy_global_chain.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto -Cpp_exceptions on
+src/auto/frexp.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto -Cpp_exceptions on
+src/auto/vsnprintf.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto -Cpp_exceptions on
+src/auto/__read_console.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto -Cpp_exceptions on
+src/auto/printf.c 2.0/sp1p5 -O2,p -Cpp_exceptions on
+src/auto/ldexp.c 2.0/sp1p5 -Cpp_exceptions on
 src/auto/longlong2str.c 2.0/sp1p2 -O4,p -lang c99 -ipa file -inline on,noauto -Cpp_exceptions on
+src/auto/SVC_Sqrt.c 2.0/sp1p5 -thumb
+src/auto/CTRDGi_InitModuleInfo.c 2.0/sp1p5 -O2 -pragma "opt_propagation off"
+src/auto/OS_InitLock.c 2.0/sp1p5
+src/auto/abort.c 2.0/sp1p5 -Cpp_exceptions on
+src/auto/exit.c 2.0/sp1p5 -Cpp_exceptions on
+src/auto/nan.c 2.0/sp1p5 -Cpp_exceptions on
+src/auto/free.c 2.0/sp1p5 -Cpp_exceptions on
+src/auto/__msl_assertion_failed.c 2.0/sp1p5 -Cpp_exceptions on
+src/auto/wctomb.c 2.0/sp1p5 -Cpp_exceptions on
+src/auto/wcstombs.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto -Cpp_exceptions on
+src/auto/memset.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto -Cpp_exceptions on
+src/auto/__FileWrite.c 2.0/sp1p5 -Cpp_exceptions on
+src/auto/__StringWrite.c 2.0/sp1p5 -Cpp_exceptions on
+src/auto/sprintf.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto -Cpp_exceptions on
+src/auto/func_0205d89c.c 2.0/sp1p5 -Cpp_exceptions on
+src/auto/strtol.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto -Cpp_exceptions on
+src/auto/atol.c 2.0/sp1p5 -Cpp_exceptions on
+src/auto/func_0205fee0.c 2.0/sp1p5 -Cpp_exceptions on
+src/auto/func_0205feec.c 2.0/sp1p5 -Cpp_exceptions on
+src/auto/func_0205fef8.c 2.0/sp1p5 -Cpp_exceptions on
+src/auto/__rounddec.c 2.0/sp1p5 -Cpp_exceptions on
+src/auto/__ull2dec.c 2.0/sp1p5 -Cpp_exceptions on
+src/auto/__str2dec.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto -Cpp_exceptions on
+src/auto/scalbn.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto -Cpp_exceptions on
+src/auto/__sys_free.c 2.0/sp1p5 -Cpp_exceptions on
+src/auto/__write_console.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto -Cpp_exceptions on
+src/auto/_ZdlPv.c 2.0/sp1p5 -Cpp_exceptions on
+src/auto/func_02063980.c 2.0/sp1p5 -Cpp_exceptions on
+src/auto/func_02063994.c 2.0/sp1p5 -Cpp_exceptions on
+src/auto/func_020639b0.c 2.0/sp1p5 -Cpp_exceptions on
+src/auto/func_020639c4.c 2.0/sp1p5 -Cpp_exceptions on
+src/auto/func_020639d8.c 2.0/sp1p5 -Cpp_exceptions on
+src/auto/_ExitProcess.c 2.0/sp1p5 -Cpp_exceptions on
+src/auto/__fwrite.c 2.0/sp1p5 -Cpp_exceptions on
+src/auto/__two_exp.c 2.0/sp1p5 -Cpp_exceptions on
+src/auto/__num2dec_internal.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto -Cpp_exceptions on
+src/auto/__exit.c 2.0/sp1p5 -Cpp_exceptions on
+src/auto/func_0205d7bc.c 2.0/sp1p5 -Cpp_exceptions on
+src/auto/__call_static_initializers.c 2.0/sp1p5 -Cpp_exceptions on
+src/auto/__pformatter.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto -Cpp_exceptions on
+src/auto/__strtold.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto -Cpp_exceptions on
+src/auto/func_0205dde4.c 2.0/sp1p5 -Cpp_exceptions on
+src/auto/OSi_IrqCallback.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
