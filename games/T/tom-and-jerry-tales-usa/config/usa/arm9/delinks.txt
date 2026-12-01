@@ -11980,3 +11980,11 @@ src/auto/func_020639f4.c:
 src/auto/func_02063a14.c:
     complete
     .text       start:0x02063a14 end:0x02063a20
+
+src/auto/AutoloadCallback.c:
+    complete
+    .text       start:0x02000a68 end:0x02000a6c
+
+src/auto/func_02000b54.c:
+    complete
+    .text       start:0x02000b54 end:0x02000b58
