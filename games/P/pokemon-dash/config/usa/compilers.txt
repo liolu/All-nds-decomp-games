@@ -1768,3 +1768,61 @@ src/auto/func_02031cac.c 1.2/b56
 src/auto/func_0203d724.c 1.2/b56
 src/auto/func_020445f8.cpp 1.2/b56
 src/auto/func_0200c554.cpp 1.2/b56
+src/auto/WaitByLoop.c 2.0/sp1p5 -thumb
+src/auto/__sinit_020be558.c 1.2/base
+src/auto/__sinit_020be5b0.c 1.2/base
+src/auto/__sinit_020be608.c 1.2/base
+src/auto/__sinit_020be60c.c 1.2/base
+src/auto/__sinit_020be610.c 1.2/base
+src/auto/func_020018a8.c 1.2/sp2p3
+src/auto/func_02002df8.c 1.2/sp2p3 -flag opt_unpromotetypes
+src/auto/func_0200366c.c 1.2/sp2p3
+src/auto/func_0200477c.c 1.2/b56
+src/auto/func_02005338.c 1.2/b56
+src/auto/func_02006d28.c 1.2/sp2p3
+src/auto/func_0200cff8.c 1.2/sp2p3
+src/auto/func_02011314.c 1.2/b56
+src/auto/func_02018964.c 1.2/b56
+src/auto/func_02018b44.c 1.2/b56
+src/auto/func_02019cac.c 1.2/b56
+src/auto/func_0201befc.c 1.2/b56
+src/auto/func_0201e5a0.c 1.2/b56
+src/auto/func_0202b648.c 1.2/b56
+src/auto/func_0202b6f0.c 1.2/sp2p3
+src/auto/func_0202b770.c 1.2/sp2p3
+src/auto/func_0202b870.c 1.2/sp2p3
+src/auto/func_0202b8f0.c 1.2/sp2p3
+src/auto/func_0202b970.c 1.2/sp2p3
+src/auto/func_0202b9f0.c 1.2/sp2p3
+src/auto/func_0202ba70.c 1.2/b56
+src/auto/func_0202bccc.c 1.2/b56
+src/auto/func_0202c43c.c 1.2/b56
+src/auto/func_0202c540.c 1.2/b56
+src/auto/func_0202c644.c 1.2/b56 -flag no-opt_propagation
+src/auto/func_020458e8.c 1.2/sp2p3
+src/auto/func_02046214.c 1.2/sp3 -flag no-opt_propagation
+src/auto/func_0204bcf4.c 1.2/b56
+src/auto/func_0204dd04.c 1.2/sp2p3
+src/auto/func_0204f008.c 1.2/sp2p3
+src/auto/func_020579d8.c 1.2/sp2p3
+src/auto/func_0205c8a4.c 1.2/sp2p3
+src/auto/func_0205e900.c 1.2/sp2p3
+src/auto/func_0205f644.c 1.2/sp2p3 -O4,s
+src/auto/func_0206c004.c 1.2/sp2p3 -O4,s
+src/auto/func_0206ca18.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto -flag no-opt_arithtransformation
+src/auto/func_02073e50.c 1.2/b56
+src/auto/func_02076df8.c 1.2/sp2p3 -O4,s
+src/auto/func_020822b8.c 1.2/sp2p3 -flag no-opt_dead_assignments
+src/auto/func_02083dd8.c 1.2/sp2p3 -O4,s
+src/auto/func_020880dc.c 1.2/sp2p3
+src/auto/func_02089438.c 1.2/b56
+src/auto/func_0208a960.c 1.2/b56
+src/auto/func_0208e23c.c 1.2/b56
+src/auto/func_0208f530.c 1.2/b56
+src/auto/func_02090ba0.c 1.2/b56
+src/auto/func_02090e38.c 1.2/b56 -flag no-opt_propagation
+src/auto/func_02091fec.c 1.2/b56
+src/auto/func_020954d8.c 1.2/b56
+src/auto/func_0209f104.c 1.2/b56
+src/auto/func_0209ffc0.c 1.2/b56 -msext on
+src/auto/func_020a75dc.c 1.2/b56
