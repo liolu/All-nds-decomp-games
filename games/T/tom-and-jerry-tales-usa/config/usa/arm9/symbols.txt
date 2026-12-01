@@ -1889,8 +1889,10 @@ func_020639c4 kind:function(arm,size=0x14) addr:0x020639c4
 func_020639d8 kind:function(arm,size=0x1c) addr:0x020639d8
 func_020639f4 kind:function(arm,size=0x20) addr:0x020639f4
 func_02063a14 kind:function(arm,size=0xc) addr:0x02063a14
-func_02063b3c kind:function(thumb,size=0x2) addr:0x02063b3c
-func_02063b44 kind:function(thumb,size=0x6) addr:0x02063b44
+@ET@__pformatter kind:data(byte[5]) addr:0x02063a20 local
+@ET@__strtold kind:data(byte[5]) addr:0x02063a28 local
+@ET@__ieee754_pow kind:data(byte[5]) addr:0x02063a30 local
+@ET@__dec2num kind:data(byte[5]) addr:0x02063a38 local
 __sinit_02063d04 kind:function(arm,size=0xac) addr:0x02063d04
 data_02063db0 kind:data(any) addr:0x02063db0
 data_02063dc8 kind:data(any) addr:0x02063dc8
