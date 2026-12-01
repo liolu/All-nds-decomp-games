@@ -12368,3 +12368,251 @@ src/auto/VBlankIntrWait.c:
 src/auto/WaitByLoop.c:
     complete
     .text       start:0x02000722 end:0x02000726
+
+src/auto/_ZdlPv.c:
+    complete
+    .text       start:0x020638f8 end:0x0206390c
+
+src/auto/func_02001b54.c:
+    complete
+    .text       start:0x02001b54 end:0x02001b58
+
+src/auto/func_0200a7e0.c:
+    complete
+    .text       start:0x0200a7e0 end:0x0200a7e4
+
+src/auto/func_02021b04.c:
+    complete
+    .text       start:0x02021b04 end:0x02021b08
+
+src/auto/abort.c:
+    complete
+    .text       start:0x020592b4 end:0x020592d8
+
+src/auto/func_0201dc1c.c:
+    complete
+    .text       start:0x0201dc1c end:0x0201dc20
+
+src/auto/scalbn.c:
+    complete
+    .text       start:0x02061438 end:0x02061464
+
+src/auto/CTRDGi_PulledOutCallback.c:
+    complete
+    .text       start:0x02058f50 end:0x02058fac
+
+src/auto/__rounddec.c:
+    complete
+    .text       start:0x0205ffc0 end:0x02060000
+
+src/auto/exit.c:
+    complete
+    .text       start:0x020592d8 end:0x02059324
+
+src/auto/wcstombs.c:
+    complete
+    .text       start:0x020599e4 end:0x02059a5c
+
+src/auto/__str2dec.c:
+    complete
+    .text       start:0x02060250 end:0x020602ec
+
+src/auto/__fwrite.c:
+    complete
+    .text       start:0x020595e4 end:0x02059894
+
+src/auto/LoadWaveArcTable.c:
+    complete
+    .text       start:0x02048fcc end:0x020490d4
+
+src/auto/func_02040874.c:
+    complete
+    .text       start:0x02040874 end:0x020409e0
+
+src/auto/func_0200d7f4.c:
+    complete
+    .text       start:0x0200d7f4 end:0x0200d7f8
+
+src/auto/func_02030ea8.c:
+    complete
+    .text       start:0x02030ea8 end:0x02030eac
+
+src/auto/func_020213d4.c:
+    complete
+    .text       start:0x020213d4 end:0x020213d8
+
+src/auto/__sys_free.c:
+    complete
+    .text       start:0x02061464 end:0x0206147c
+
+src/auto/func_02004f68.c:
+    complete
+    .text       start:0x02004f68 end:0x02004f6c
+
+src/auto/GX_ResetBankForBGExtPltt.c:
+    complete
+    .text       start:0x0204ce4c end:0x0204ce70
+
+src/auto/__call_static_initializers.c:
+    complete
+    .text       start:0x0206390c end:0x02063938
+
+src/auto/__StringWrite.c:
+    complete
+    .text       start:0x0205bc08 end:0x0205bc4c
+
+src/auto/__ull2dec.c:
+    complete
+    .text       start:0x02060000 end:0x020600cc
+
+src/auto/CTRDG_Init.c:
+    complete
+    .text       start:0x02058cbc end:0x02058d70
+
+src/auto/func_0200e288.c:
+    complete
+    .text       start:0x0200e288 end:0x0200e28c
+
+src/auto/func_02004f6c.c:
+    complete
+    .text       start:0x02004f6c end:0x02004f70
+
+src/auto/__strtoul.c:
+    complete
+    .text       start:0x0205d8ac end:0x0205dc94
+
+src/auto/long2str.c:
+    complete
+    .text       start:0x0205a128 end:0x0205a374
+
+src/auto/GX_ResetBankForTexPltt.c:
+    complete
+    .text       start:0x0204ce84 end:0x0204ce98
+
+src/auto/func_020415e8.c:
+    complete
+    .text       start:0x020415e8 end:0x02041618
+
+src/auto/func_0204cfc8.c:
+    complete
+    .text       start:0x0204cfc8 end:0x0204cfec
+
+src/auto/wctomb.c:
+    complete
+    .text       start:0x020599c8 end:0x020599e4
+
+src/auto/func_020219ac.c:
+    complete
+    .text       start:0x020219ac end:0x020219b0
+
+src/auto/__destroy_global_chain.c:
+    complete
+    .text       start:0x02063938 end:0x0206397c
+
+src/auto/OS_SetIrqFunction.c:
+    complete
+    .text       start:0x0204edfc end:0x0204ee84
+
+src/auto/frexp.c:
+    complete
+    .text       start:0x0205fbd8 end:0x0205fc94
+
+src/auto/vsnprintf.c:
+    complete
+    .text       start:0x0205bd64 end:0x0205bdcc
+
+src/auto/__read_console.c:
+    complete
+    .text       start:0x0206386c end:0x020638bc
+
+src/auto/printf.c:
+    complete
+    .text       start:0x0205bc4c end:0x0205bd64
+
+src/auto/func_020409e0.c:
+    complete
+    .text       start:0x020409e0 end:0x02040b9c
+
+src/auto/ldexp.c:
+    complete
+    .text       start:0x0205fc94 end:0x0205fee0
+
+src/auto/func_02016ef0.c:
+    complete
+    .text       start:0x02016ef0 end:0x02016ef4
+
+src/auto/func_02021b00.c:
+    complete
+    .text       start:0x02021b00 end:0x02021b04
+
+src/auto/func_02009f54.c:
+    complete
+    .text       start:0x02009f54 end:0x02009f58
+
+src/auto/func_0204d024.c:
+    complete
+    .text       start:0x0204d024 end:0x0204d038
+
+src/auto/func_020639d8.c:
+    complete
+    .text       start:0x020639d8 end:0x020639f4
+
+src/auto/PxiFifoCallback.c:
+    complete
+    .text       start:0x02052da4 end:0x02052dc8
+
+src/auto/sprintf.c:
+    complete
+    .text       start:0x0205bdcc end:0x0205bdf8
+
+src/auto/__write_console.c:
+    complete
+    .text       start:0x020638bc end:0x020638f0
+
+src/auto/IsCommandAvailable.c:
+    complete
+    .text       start:0x02052e98 end:0x02052ed8
+
+src/auto/func_0203f5e4.c:
+    complete
+    .text       start:0x0203f5e4 end:0x0203f638
+
+src/auto/SND_WaitForCommandProc.c:
+    complete
+    .text       start:0x02052c28 end:0x02052c94
+
+src/auto/OS_GetInitArenaHi.c:
+    complete
+    .text       start:0x02050d24 end:0x02050e08
+
+src/auto/SND_AllocCommand.c:
+    complete
+    .text       start:0x02052a08 end:0x02052a90
+
+src/auto/__exit.c:
+    complete
+    .text       start:0x02059324 end:0x0205944c
+
+src/auto/strtol.c:
+    complete
+    .text       start:0x0205dc94 end:0x0205dd5c
+
+src/auto/main.c:
+    complete
+    .text       start:0x02000b98 end:0x02000d04
+
+src/auto/PrepareStrm.c:
+    complete
+    .text       start:0x02049c18 end:0x02049e80
+
+src/auto/__num2dec_internal.c:
+    complete
+    .text       start:0x02060ad4 end:0x02060c54
+
+src/auto/__two_exp.c:
+    complete
+    .text       start:0x020602ec end:0x02060670
+
+src/auto/longlong2str.c:
+    complete
+    .text       start:0x0205a374 end:0x0205a654

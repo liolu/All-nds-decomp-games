@@ -323,3 +323,12 @@ src/auto/SoftReset.c 2.0/sp1p5 -thumb
 src/auto/RLUnCompReadByCallbackWrite16bit.c 2.0/sp1p5 -thumb
 src/auto/VBlankIntrWait.c 2.0/sp1p5 -thumb
 src/auto/WaitByLoop.c 2.0/sp1p5 -thumb
+src/auto/__strtoul.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/auto/long2str.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/auto/__destroy_global_chain.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/auto/frexp.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/auto/vsnprintf.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/auto/__read_console.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/auto/printf.c 2.0/sp1p5 -O2,p
+src/auto/ldexp.c 2.0/sp1p5
+src/auto/longlong2str.c 2.0/sp1p2 -O4,p -lang c99 -ipa file -inline on,noauto -Cpp_exceptions on

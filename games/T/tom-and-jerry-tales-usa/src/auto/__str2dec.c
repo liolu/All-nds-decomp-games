@@ -1,0 +1,46 @@
+typedef struct decimal {
+    char sgn;
+    char unused;
+    short exp;
+    struct {
+        unsigned char length;
+        unsigned char text[32];
+        unsigned char unused;
+    } sig;
+} decimal;
+extern void __dorounddecup(decimal *d, int digits);
+extern void __str2dec(decimal *d, const char *s, short exp);
+void __dorounddecup(decimal *d, int digits);
+void __str2dec(decimal *d, const char *s, short exp) {
+    int i;
+
+    d->exp = exp;
+    d->sgn = 0;
+
+    for (i = 0; i < 32 && *s != 0;) {
+        d->sig.text[i++] = *s++ - '0';
+    }
+    d->sig.length = i;
+
+    if (*s != 0) {
+        if (*s < 5) {
+            return;
+        }
+        if (*s > 5) {
+            goto round;
+        }
+        {
+            const char *p = s + 1;
+            for (; *p != 0; p++) {
+                if (*p != '0') {
+                    goto round;
+                }
+            }
+        }
+        if ((d->sig.text[i - 1] & 1) == 0) {
+            return;
+        }
+    round:
+        __dorounddecup(d, d->sig.length);
+    }
+}
