@@ -12300,3 +12300,71 @@ src/auto/__ieee754_pow.c:
 src/auto/OS_InitThread.c:
     complete
     .text       start:0x0204ff3c end:0x02050084
+
+src/auto/Div.c:
+    complete
+    .text       start:0x02000146 end:0x0200014a
+
+src/auto/BitUnPack.c:
+    complete
+    .text       start:0x0200057e end:0x02000582
+
+src/auto/CpuSet.c:
+    complete
+    .text       start:0x020006c0 end:0x020006c4
+
+src/auto/CpuFastSet.c:
+    complete
+    .text       start:0x02000362 end:0x02000366
+
+src/auto/GetCRC16.c:
+    complete
+    .text       start:0x020002aa end:0x020002ae
+
+src/auto/IntrWait.c:
+    complete
+    .text       start:0x020005ec end:0x020005f0
+
+src/auto/Halt.c:
+    complete
+    .text       start:0x02000226 end:0x0200022a
+
+src/auto/HuffUnCompReadByCallback.c:
+    complete
+    .text       start:0x020003c4 end:0x020003c8
+
+src/auto/IsDebugger.c:
+    complete
+    .text       start:0x0200006a end:0x0200006e
+
+src/auto/LZ77UnCompReadByCallbackWrite16bit.c:
+    complete
+    .text       start:0x0200078c end:0x02000790
+
+src/auto/Mod.c:
+    complete
+    .text       start:0x020000ea end:0x020000f0
+
+src/auto/LZ77UnCompReadNormalWrite8bit.c:
+    complete
+    .text       start:0x02000650 end:0x02000654
+
+src/auto/RLUnCompReadNormalWrite8bit.c:
+    complete
+    .text       start:0x020001ac end:0x020001b0
+
+src/auto/SoftReset.c:
+    complete
+    .text       start:0x0200048e end:0x02000492
+
+src/auto/RLUnCompReadByCallbackWrite16bit.c:
+    complete
+    .text       start:0x02000504 end:0x02000508
+
+src/auto/VBlankIntrWait.c:
+    complete
+    .text       start:0x02000306 end:0x0200030c
+
+src/auto/WaitByLoop.c:
+    complete
+    .text       start:0x02000722 end:0x02000726
