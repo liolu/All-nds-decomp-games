@@ -918,7 +918,7 @@ src/auto/func_020ae9e4.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/auto/func_020af1e8.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/auto/func_020af354.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
 src/auto/func_020af390.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
-src/auto/func_020b2620.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
+src/auto/_ll_sdiv.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/auto/_s32_div_f.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
 src/auto/func_020b34e0.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/auto/func_020b3514.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
@@ -1828,3 +1828,7 @@ src/auto/func_0209ffc0.c 1.2/b56 -msext on
 src/auto/func_020a75dc.c 1.2/b56
 src/auto/func_0200a3a0.c 1.2/b56
 src/auto/func_020abf78.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
+src/auto/func_0209ad8c.c 1.2/sp2p3
+src/auto/func_0209b088.c 1.2/sp2p3
+src/auto/func_020adf44.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
+src/auto/func_020ae7ec.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto

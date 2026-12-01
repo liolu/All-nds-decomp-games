@@ -5956,7 +5956,7 @@ src/auto/func_020af390.c:
     complete
     .text       start:0x020af390 end:0x020af3d0
 
-src/auto/func_020b2620.c:
+src/auto/_ll_sdiv.c:
     complete
     .text       start:0x020b2620 end:0x020b27d0
 
@@ -16520,3 +16520,19 @@ src/auto/func_0200a3a0.c:
 src/auto/func_020abf78.c:
     complete
     .text       start:0x020abf78 end:0x020ac5d0
+
+src/auto/func_0209ad8c.c:
+    complete
+    .text       start:0x0209ad8c end:0x0209b088
+
+src/auto/func_0209b088.c:
+    complete
+    .text       start:0x0209b088 end:0x0209b278
+
+src/auto/func_020adf44.c:
+    complete
+    .text       start:0x020adf44 end:0x020ae19c
+
+src/auto/func_020ae7ec.c:
+    complete
+    .text       start:0x020ae7ec end:0x020ae8bc
