@@ -12679,3 +12679,87 @@ src/auto/OSi_IrqCallback.c:
 src/auto/func_0203b398.c:
     complete
     .text       start:0x0203b398 end:0x0203b944
+
+src/auto/Entry.c:
+    complete
+    .text       start:0x02000800 end:0x02000930
+
+src/auto/func_0200390c.c:
+    complete
+    .text       start:0x0200390c end:0x02003a80
+
+src/auto/func_02019f6c.c:
+    complete
+    .text       start:0x02019f6c end:0x0201a10c
+
+src/auto/func_0201a10c.c:
+    complete
+    .text       start:0x0201a10c end:0x0201a28c
+
+src/auto/func_0201a28c.c:
+    complete
+    .text       start:0x0201a28c end:0x0201a47c
+
+src/auto/func_0201a67c.c:
+    complete
+    .text       start:0x0201a67c end:0x0201aa20
+
+src/auto/func_020200bc.c:
+    complete
+    .text       start:0x020200bc end:0x0202015c
+
+src/auto/func_02044dcc.c:
+    complete
+    .text       start:0x02044dcc end:0x0204527c
+
+src/auto/func_020134e8.c:
+    complete
+    .text       start:0x020134e8 end:0x02013568
+
+src/auto/func_020168d0.c:
+    complete
+    .text       start:0x020168d0 end:0x020169d0
+
+src/auto/func_020169d0.c:
+    complete
+    .text       start:0x020169d0 end:0x02016a24
+
+src/auto/func_02017538.c:
+    complete
+    .text       start:0x02017538 end:0x02017b2c
+
+src/auto/func_02018f7c.c:
+    complete
+    .text       start:0x02018f7c end:0x02019da0
+
+src/auto/func_0201e028.c:
+    complete
+    .text       start:0x0201e028 end:0x0201e728
+
+src/auto/func_02022dbc.c:
+    complete
+    .text       start:0x02022dbc end:0x02022f0c
+
+src/auto/func_0202c3e4.c:
+    complete
+    .text       start:0x0202c3e4 end:0x0202c840
+
+src/auto/func_02013a04.c:
+    complete
+    .text       start:0x02013a04 end:0x02013c9c
+
+src/auto/func_02019da0.c:
+    complete
+    .text       start:0x02019da0 end:0x02019f6c
+
+src/auto/func_020328ec.c:
+    complete
+    .text       start:0x020328ec end:0x02032ba0
+
+src/nitro/init/module_params.c:
+    complete
+    .text       start:0x02000b5c end:0x02000b80
+
+src/auto/func_020405ec.c:
+    complete
+    .text       start:0x020405ec end:0x02040874
