@@ -9175,7 +9175,7 @@ void func_020aeae8(void);
 void func_020aeaf4(void);
 #endif
 #ifndef M2C_SELF_func_020aeb00
-void func_020aeb00(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+void _dadd(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_020af09c
 M2C_UNK func_020af09c(M2C_UNK, M2C_UNK);
