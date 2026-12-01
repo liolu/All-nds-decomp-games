@@ -1,0 +1,62 @@
+typedef unsigned long long u64;
+typedef struct {
+    unsigned int z;
+    unsigned int lo;
+    unsigned int hi;
+    unsigned int prio;
+} T;
+typedef struct {
+    u64 t;
+    unsigned int a;
+    unsigned int b;
+} TT;
+typedef struct {
+    unsigned int prio;
+    unsigned int a;
+    unsigned int b;
+    unsigned int c;
+} PP;
+extern T data_020ba4a0[12];
+extern TT data_020ba4a4[12];
+extern PP data_020ba4ac[12];
+extern int func_02047038(int);
+extern u64 func_02051664(void);
+int func_0203f348(unsigned int arg0) {
+    unsigned short a = 0;
+    unsigned short b = 0;
+    unsigned short i = 0;
+    u64 now;
+    u64 t;
+    while (1) {
+        if (func_02047038(i + 4) == 0) {
+            data_020ba4ac[i].prio = arg0;
+            t                     = func_02051664();
+            data_020ba4a4[i].t    = t;
+            return i;
+        }
+        if (*(u64 *) &data_020ba4a0[i].lo < *(u64 *) &data_020ba4a0[a].lo) {
+            a = i;
+        }
+        if (data_020ba4a0[i].prio < data_020ba4a0[b].prio) {
+            b = i;
+        }
+        i++;
+        if (i >= 12) {
+            break;
+        }
+    }
+    now = func_02051664();
+    if (data_020ba4a4[a].t + 0xE1960 < now) {
+        data_020ba4ac[a].prio = arg0;
+        t                     = func_02051664();
+        data_020ba4a4[a].t    = t;
+        return a;
+    }
+    if (data_020ba4ac[b].prio >= arg0) {
+        return -1;
+    }
+    data_020ba4ac[b].prio = arg0;
+    t                     = func_02051664();
+    data_020ba4a4[b].t    = t;
+    return b;
+}
