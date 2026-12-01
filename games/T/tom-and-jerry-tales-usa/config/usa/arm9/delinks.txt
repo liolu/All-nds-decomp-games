@@ -12060,3 +12060,55 @@ src/auto/func_0203f47c.c:
 src/auto/OSi_EnterTimerCallback.c:
     complete
     .text       start:0x0204eecc end:0x0204ef14
+
+src/auto/func_020011fc.c:
+    complete
+    .text       start:0x020011fc end:0x02001298
+
+src/auto/func_02006150.c:
+    complete
+    .text       start:0x02006150 end:0x02006488
+
+src/auto/func_0200c110.c:
+    complete
+    .text       start:0x0200c110 end:0x0200c2fc
+
+src/auto/func_02013170.c:
+    complete
+    .text       start:0x02013170 end:0x0201329c
+
+src/auto/func_020289c0.c:
+    complete
+    .text       start:0x020289c0 end:0x02028d00
+
+src/auto/func_02033f30.c:
+    complete
+    .text       start:0x02033f30 end:0x02034340
+
+src/auto/func_02039258.c:
+    complete
+    .text       start:0x02039258 end:0x02039630
+
+src/auto/func_0203bcfc.c:
+    complete
+    .text       start:0x0203bcfc end:0x0203c1c0
+
+src/auto/func_02041f00.c:
+    complete
+    .text       start:0x02041f00 end:0x0204201c
+
+src/auto/func_02041c84.c:
+    complete
+    .text       start:0x02041c84 end:0x02041f00
+
+src/auto/func_020420b0.c:
+    complete
+    .text       start:0x020420b0 end:0x02042180
+
+src/auto/func_02042030.c:
+    complete
+    .text       start:0x02042030 end:0x020420ac
+
+src/auto/func_0205d7bc.c:
+    complete
+    .text       start:0x0205d7bc end:0x0205d89c
