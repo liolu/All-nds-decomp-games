@@ -298,3 +298,5 @@ src/auto/func_0204afe0.c 2.0/sp1p5 -thumb
 src/auto/func_0204b02c.c 2.0/sp1p5 -thumb
 src/auto/func_0204b048.c 2.0/sp1p5 -thumb
 src/auto/OS_VSNPrintf.c 2.0/sp1p2 -O4,p -lang c99 -ipa file -inline on,noauto
+src/auto/func_02011d34.c 2.0/sp1p5 -pragma "opt_propagation off"
+src/auto/func_020124b0.c 2.0/sp1p5 -pragma "opt_propagation off"
