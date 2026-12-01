@@ -12328,3 +12328,7 @@ src/auto/func_02011d5c.c:
 src/auto/func_020368fc.c:
     complete
     .text       start:0x020368fc end:0x02036eb4
+
+src/auto/func_020124d8.c:
+    complete
+    .text       start:0x020124d8 end:0x02012e00
