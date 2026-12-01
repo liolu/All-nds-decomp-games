@@ -199,3 +199,11 @@ src/auto/func_ov113_020e2fb0.c:
 src/auto/func_ov113_020e1c58.c:
     complete
     .text       start:0x020e1c58 end:0x020e1cb4
+
+src/auto/func_ov113_020e37ec.c:
+    complete
+    .text       start:0x020e37ec end:0x020e38d4
+
+src/auto/func_ov113_020e38d4.c:
+    complete
+    .text       start:0x020e38d4 end:0x020e3c0c

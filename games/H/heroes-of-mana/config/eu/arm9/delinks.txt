@@ -4980,3 +4980,7 @@ src/auto/__dorounddecup.c:
 src/auto/func_02002304.c:
     complete
     .text       start:0x02002304 end:0x020023cc
+
+src/auto/func_0200791c.c:
+    complete
+    .text       start:0x0200791c end:0x02007990
