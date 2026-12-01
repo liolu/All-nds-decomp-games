@@ -1,0 +1,2 @@
+# linker-defined constants, from the donor version
+SDK_IRQ_STACKSIZE = 0x320;

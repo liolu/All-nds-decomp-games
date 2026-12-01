@@ -124,3 +124,7 @@ src/auto/func_01ff8064.c:
 src/auto/func_01ff8104.c:
     complete
     .text       start:0x01ff8104 end:0x01ff8188
+
+src/auto/OS_IrqHandler.c:
+    complete
+    .text       start:0x01ffa438 end:0x01ffa490

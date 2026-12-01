@@ -11837,7 +11837,10 @@ from:0x02061448 kind:arm_call to:0x0205fbd8 module:main
 from:0x02061458 kind:arm_call to:0x0205fc94 module:main
 from:0x02061478 kind:load to:0x020510e0 module:main
 from:0x02061e3c kind:load to:0x021b43e0 module:main
+from:0x02062ce8 kind:arm_branch to:0x02062cfc module:main
 from:0x02062d28 kind:arm_call to:0x02062ee4 module:main
+from:0x02062d54 kind:arm_branch to:0x02062d60 module:main
+from:0x02062ea4 kind:arm_branch to:0x02062eb0 module:main
 from:0x02062ecc kind:arm_call to:0x020630f8 module:main
 from:0x02063888 kind:arm_call to:0x02063848 module:main
 from:0x020638d8 kind:arm_call to:0x02063834 module:main
