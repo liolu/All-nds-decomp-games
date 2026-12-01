@@ -9,11 +9,13 @@ From the root of All-nds-decomp-games:
 ## Progress
 
 <!-- progress:start -->
-`████████████████░░░░` **81.93%** of the code matched · data 100.00% · 1721/1926 functions
+`██████████████████░░` **87.59%** of the code matched · data 100.00% · 1803/1930 functions
 
 | Part of the code | Files | Functions | Share of all code |
 |---|---|---|---|
-| Auto-matched (raw m2c output, to clean up) | 1721 | 1721/1721 | 81.93% |
+| Auto-matched (raw m2c output, to clean up) | 1791 | 1800/1800 | 87.49% |
+| NitroSDK (Nintendo's system library) | 3 | 2/2 | 0.07% |
+| Reused from other decompilations, not merged into files yet | 1 | 1/1 | 0.03% |
 | Game code: `src/data/` | 1314 | 0/0 | 0.00% |
 
 *Updated 2026-12-01 by `python ../../../tools/match.py progress` ([DS Decomp Studio](https://github.com/liolu/ds-decomp-studio)). A function counts only when it compiles to the exact same bytes and the ROM still rebuilds byte for byte.*
