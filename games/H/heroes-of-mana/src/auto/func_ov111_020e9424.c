@@ -5,14 +5,14 @@ typedef struct {
     unsigned short a : 1;
 } Col;
 
-extern int func_0202d478(int, int);
+extern int _s32_div_f(int, int);
 
 void func_ov111_020e9424(Col *a, Col *b, Col *d, int mul, int div, int add) {
     int r, g, bl;
     d->a = 0;
-    r    = func_0202d478(b->r * mul, div);
-    g    = func_0202d478(b->g * mul, div);
-    bl   = func_0202d478(b->b * mul, div);
+    r    = _s32_div_f(b->r * mul, div);
+    g    = _s32_div_f(b->g * mul, div);
+    bl   = _s32_div_f(b->b * mul, div);
     if (add == 0) {
         int t;
         d->b = 0;

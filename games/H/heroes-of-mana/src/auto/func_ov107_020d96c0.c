@@ -7,7 +7,7 @@ typedef struct U {
     u8 pad2[0x3C];
     u16 *p;
 } U;
-s32 func_0202d478(s32, u16);
+s32 _s32_div_f(s32, u16);
 void ReOrderOrderUnit(void *);
 void researchHookObj(void *);
 s32 GetHookAooNo(void *, s32, s32, s32);
@@ -18,7 +18,7 @@ void func_ov107_020d96c0(U *arg0) {
     s32 r;
     if (arg0->st == 2) {
         u16 *q = arg0->p;
-        if (func_0202d478(q[8] * 100, q[9]) >= 50) {
+        if (_s32_div_f(q[8] * 100, q[9]) >= 50) {
             ReOrderOrderUnit(arg0);
             return;
         }

@@ -12,7 +12,7 @@ typedef struct {
     u8 pad[0x8C];
     u32 flags;
 } Glob;
-s32 func_0202d478(s32, s32);
+s32 _s32_div_f(s32, s32);
 void ReadySetUpWaza(Unit *);
 s32 GetEnemyInOneUnitSite(Unit *);
 s32 GetAooNoFromUnitBaseNo(s32);
@@ -30,7 +30,7 @@ void func_ov107_020e0860(Unit *u) {
     e = GetEnemyInOneUnitSite(u);
     if (e == -1) {
         st = u->stat;
-        r  = func_0202d478(st->a * 0x64, st->b);
+        r  = _s32_div_f(st->a * 0x64, st->b);
         if (r >= 0x50) {
             return;
         }

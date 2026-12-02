@@ -14,7 +14,7 @@ typedef struct {
     u32 flags;
 } Glob;
 
-s32 func_0202d478(s32, u16);
+s32 _s32_div_f(s32, u16);
 s32 distanceForRecover(s32, void *);
 s32 GetAooNoFromCharNo(s32);
 void changeOcc(s32, void *, s32, s32);
@@ -31,9 +31,9 @@ void func_ov107_020df4d8(Unit *arg0) {
 
     g = data_ov000_02051548;
     f = g->flags & 0x1000;
-    if ((func_0202d478(arg0->st->a * 0x64, arg0->st->b) < 0x28) || (f == 0x1000)) {
+    if ((_s32_div_f(arg0->st->a * 0x64, arg0->st->b) < 0x28) || (f == 0x1000)) {
         g->flags = g->flags | 0x1000;
-        if (func_0202d478(arg0->st->a * 0x64, arg0->st->b) > 0x3C) {
+        if (_s32_div_f(arg0->st->a * 0x64, arg0->st->b) > 0x3C) {
             data_ov000_02051548->flags = data_ov000_02051548->flags ^ 0x1000;
         }
         t = GetAooNoFromCharNo(0xF0A);
@@ -49,7 +49,7 @@ void func_ov107_020df4d8(Unit *arg0) {
     ReadySetUpWaza(arg0);
     v = GetEnemyInOneUnitSite(arg0);
     if (v == -1) {
-        if (func_0202d478(arg0->st->a * 0x64, arg0->st->b) < 0x5A) {
+        if (_s32_div_f(arg0->st->a * 0x64, arg0->st->b) < 0x5A) {
             v = GetAooNoFromCharNo(0);
         }
         if (v == -1) {

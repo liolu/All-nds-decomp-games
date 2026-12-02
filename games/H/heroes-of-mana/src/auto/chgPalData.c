@@ -8,7 +8,7 @@ typedef struct {
     u16 x : 1;
 } Col;
 
-s32 func_0202d478(s32, s32);
+s32 _s32_div_f(s32, s32);
 
 void chgPalData(Col *src, Col *dst, s32 mul, s32 div) {
     Col c;
@@ -19,9 +19,9 @@ void chgPalData(Col *src, Col *dst, s32 mul, s32 div) {
     src++;
     dst++;
     for (i = 0; i < 15; i++) {
-        g = func_0202d478(src->g * mul, div);
-        b = func_0202d478(src->b * mul, div);
-        r = func_0202d478(src->r * mul, div);
+        g = _s32_div_f(src->g * mul, div);
+        b = _s32_div_f(src->b * mul, div);
+        r = _s32_div_f(src->r * mul, div);
         src++;
         c.r  = r;
         c.g  = g;

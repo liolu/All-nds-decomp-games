@@ -2,9 +2,9 @@
 /* _s32_div_f from https://github.com/sturmds/advance-wars-dual-strike-decomp src/sdk/runtime/s32_div_f.c (license: CC0-1.0),
  * reused by tools/donor_match.py */
 typedef signed int s32;
-extern s32 func_0202d478(s32 dividend, s32 divisor);
+extern s32 _s32_div_f(s32 dividend, s32 divisor);
 // clang-format off
-asm s32 func_0202d478(s32 dividend, s32 divisor)
+asm s32 _s32_div_f(s32 dividend, s32 divisor)
 {
 
     eor r12, r0, r1

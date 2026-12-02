@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-s32 func_0202d478(s32, u16);                        /* extern */
+s32 _s32_div_f(s32, u16);                        /* extern */
 extern void *data_ov000_02051548;
 
 s32 func_ov107_020dfe70(void *arg0) {
@@ -8,7 +8,7 @@ s32 func_ov107_020dfe70(void *arg0) {
     void *p;
 
     p = M2C_FIELD(arg0, void **, 0xE8);
-    t = func_0202d478(M2C_FIELD(p, u16 *, 0x10) * 0x64, M2C_FIELD(p, u16 *, 0x12));
+    t = _s32_div_f(M2C_FIELD(p, u16 *, 0x10) * 0x64, M2C_FIELD(p, u16 *, 0x12));
     if (t > 0x4B) {
         return 0;
     }

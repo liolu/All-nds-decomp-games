@@ -12,7 +12,7 @@ void ActionWazaByLogic(void *, s32, s32, s32);
 void ReadySetUpWazaAt(void *);
 s32 distanceForBattle(void *, void *);
 void changeOcc(s32, void *, void *, s32);
-s32 func_0202d478(s32, u16);
+s32 _s32_div_f(s32, u16);
 
 void func_ov107_020df65c(void *a0, void *a1) {
     G *g   = data_ov000_02051548;
@@ -33,7 +33,7 @@ void func_ov107_020df65c(void *a0, void *a1) {
     g->cnt = g->cnt + 1;
     {
         u8 *s = *(u8 **) ((u8 *) a0 + 0xE8);
-        if (func_0202d478(*(u16 *) (s + 0x10) * 0x64, *(u16 *) (s + 0x12)) >= 0x1E) {
+        if (_s32_div_f(*(u16 *) (s + 0x10) * 0x64, *(u16 *) (s + 0x12)) >= 0x1E) {
             return;
         }
     }

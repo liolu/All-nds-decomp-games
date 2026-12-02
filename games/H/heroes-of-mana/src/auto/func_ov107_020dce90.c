@@ -14,7 +14,7 @@ typedef struct {
     u32 fl;
 } Gl;
 
-extern s32 func_0202d478(s32, u16);
+extern s32 _s32_div_f(s32, u16);
 extern s32 GetUnitOfFunc(Unit *, s32, s32, void *);
 extern s32 distanceForRecover(s32, Unit *);
 extern s32 distanceForBattle(s32, Unit *);
@@ -35,9 +35,9 @@ void func_ov107_020dce90(Unit *u) {
     s    = u->st;
     g    = data_ov000_02051548;
     flag = g->fl & 0x1000;
-    if (func_0202d478(s->a * 100, s->b) < 0x28 || flag == 0x1000) {
+    if (_s32_div_f(s->a * 100, s->b) < 0x28 || flag == 0x1000) {
         g->fl |= 0x1000;
-        if (func_0202d478(u->st->a * 100, u->st->b) > 0x50) {
+        if (_s32_div_f(u->st->a * 100, u->st->b) > 0x50) {
             data_ov000_02051548->fl ^= 0x1000;
         }
         t = GetUnitOfFunc(u, 0, 1, &SearchGoddessOrHookWithShipFunc);
@@ -54,7 +54,7 @@ void func_ov107_020dce90(Unit *u) {
     if (e == -1) {
         t = GetUnitOfFunc(u, 0, 1, &SearchGoddessOrHookWithShipFunc);
         if (t != -1 && distanceForRecover(t, u) == 1) {
-            if (func_0202d478(u->st->a * 100, u->st->b) < 0x64) {
+            if (_s32_div_f(u->st->a * 100, u->st->b) < 0x64) {
                 changeOcc(0, u, t, 0);
                 return;
             }

@@ -24,7 +24,7 @@ typedef struct {
 extern B data_ov119_020f2730[];
 extern A data_ov119_020f1f50[];
 void func_ov119_020ebe50(A *, s32, s32, s32);
-s32 func_0202d478(s32, s32);
+s32 _s32_div_f(s32, s32);
 
 typedef enum {
     FL0,
@@ -55,7 +55,7 @@ void func_ov119_020eb8ec(void) {
             func_ov119_020ebe50(a, r1, 0, r3);
         }
         if (b->on != 0) {
-            s32 x                       = func_0202d478(data_ov119_020f2730[i].cnt << 4, data_ov119_020f2730[i].lim);
+            s32 x                       = _s32_div_f(data_ov119_020f2730[i].cnt << 4, data_ov119_020f2730[i].lim);
             *(volatile u16 *) 0x4000052 = ((16 - x) | (x << 8));
             data_ov119_020f2730[i].cnt++;
             if (data_ov119_020f2730[i].cnt >= data_ov119_020f2730[i].lim) {

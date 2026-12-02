@@ -38,7 +38,7 @@ typedef struct Cnt {
 extern Gl *data_0203673c;
 extern Cnt *data_ov000_02051548;
 extern int SearchGoddessOrHookWithShipFunc;
-extern int func_0202d478(int, u16);
+extern int _s32_div_f(int, u16);
 extern int GetUnitType(Unit *);
 extern int GetUnitOfFunc(Unit *, int, int, void *);
 extern int distanceForRecover(int, Unit *);
@@ -58,7 +58,7 @@ void func_ov107_020d6c00(Unit *arg0) {
     int f;
     void *g;
     r5 = 0;
-    if (func_0202d478(arg0->info->h10 * 100, arg0->info->h12) < 40 && GetUnitType(arg0) == 5) {
+    if (_s32_div_f(arg0->info->h10 * 100, arg0->info->h12) < 40 && GetUnitType(arg0) == 5) {
         r4 = GetUnitOfFunc(arg0, r5, 1, &SearchGoddessOrHookWithShipFunc);
         if (r4 != -1) {
             if (distanceForRecover(r4, arg0) == 1) {

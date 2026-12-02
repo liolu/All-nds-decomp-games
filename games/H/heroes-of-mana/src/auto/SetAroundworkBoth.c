@@ -23,7 +23,7 @@ void MIi_CpuCopy16(void *, void *, s32);
 void SetFlyArmAOM(void *, void *, u32);
 void SetOneFlyArmWork(V3 *, u16, s32, s32, s32, u32, void *);
 void *func_0200ed38(s32, s32, s32);
-s32 func_0202d478(s32, s32);
+s32 _s32_div_f(s32, s32);
 extern G *data_0203673c;
 
 void SetAroundworkBoth(O *arg0) {
@@ -53,7 +53,7 @@ void SetAroundworkBoth(O *arg0) {
     if (cnt == 0) {
         cnt += 1;
     }
-    r8 = func_0202d478(0x4B0, cnt);
+    r8 = _s32_div_f(0x4B0, cnt);
     if (cnt != 0) {
         do {
             r5b = r7;

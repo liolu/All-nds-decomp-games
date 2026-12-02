@@ -5,7 +5,7 @@ s32 IsItEnemy(u8 *, s32);
 void ReadySetUpWaza(u8 *);
 s32 distanceForBattle(s32, u8 *);
 void changeOcc(s32, u8 *, s32, s32);
-s32 func_0202d478(s32, s32);
+s32 _s32_div_f(s32, s32);
 s32 GetUnitType(u8 *);
 s32 GetUnitOfFunc(u8 *, s32, s32, void *);
 s32 distanceForRecover(s32, u8 *);
@@ -38,7 +38,7 @@ void func_ov107_020d73ec(u8 *u) {
         return;
     }
     ld = *(u8 **) (u + 0xE8);
-    t  = func_0202d478(0x64 * *(u16 *) (ld + 0x10), *(u16 *) (ld + 0x12));
+    t  = _s32_div_f(0x64 * *(u16 *) (ld + 0x10), *(u16 *) (ld + 0x12));
     if (t < 0x1E) {
         if (GetUnitType(u) == 5) {
             r5 = GetUnitOfFunc(u, 0, 1, SearchGoddessOrHookWithShipFunc);
@@ -53,7 +53,7 @@ void func_ov107_020d73ec(u8 *u) {
         }
     }
     ld = *(u8 **) (u + 0xE8);
-    t  = func_0202d478(0x64 * *(u16 *) (ld + 0x10), *(u16 *) (ld + 0x12));
+    t  = _s32_div_f(0x64 * *(u16 *) (ld + 0x10), *(u16 *) (ld + 0x12));
     if (GetNearDistance(u, t < 0x32 ? 1 : 3) != 1) {
         goto LEND;
     }
@@ -111,7 +111,7 @@ L7654:
         goto L7754;
     }
     ld = *(u8 **) (u + 0xE8);
-    t  = func_0202d478(0x64 * *(u16 *) (ld + 0x10), *(u16 *) (ld + 0x12));
+    t  = _s32_div_f(0x64 * *(u16 *) (ld + 0x10), *(u16 *) (ld + 0x12));
     if (t < 0x32) {
         goto L7754;
     }
@@ -121,7 +121,7 @@ L7654:
             r5 = GetUnitOfFunc(u, 0, 1, SearchGoddessOrHookWithShipFunc);
             if (r5 != -1 && distanceForRecover(r5, u) == 1) {
                 ld = *(u8 **) (u + 0xE8);
-                t  = func_0202d478(0x64 * *(u16 *) (ld + 0x10), *(u16 *) (ld + 0x12));
+                t  = _s32_div_f(0x64 * *(u16 *) (ld + 0x10), *(u16 *) (ld + 0x12));
                 if (t < 0x64) {
                     changeOcc(0, u, r5, 0);
                     return;
@@ -140,7 +140,7 @@ L7754:
     r5 = GetUnitOfFunc(u, 0, 1, SearchGoddessOrHookWithShipFunc);
     if (r5 != -1 && distanceForRecover(r5, u) == 1) {
         ld = *(u8 **) (u + 0xE8);
-        t  = func_0202d478(0x64 * *(u16 *) (ld + 0x10), *(u16 *) (ld + 0x12));
+        t  = _s32_div_f(0x64 * *(u16 *) (ld + 0x10), *(u16 *) (ld + 0x12));
         if (t < 0x64) {
             changeOcc(0, u, r5, 0);
             return;

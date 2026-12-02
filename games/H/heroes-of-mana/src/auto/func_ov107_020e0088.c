@@ -12,7 +12,7 @@ s32 GetAooNoFromCharNo(s32);
 s32 GetUnitOfFunc(void *, s32, s32, void *);
 s32 distanceForBattle(s32, void *);
 void changeOcc(s32, void *, s32, s32);
-s32 func_0202d478(s32, s32);
+s32 _s32_div_f(s32, s32);
 
 void func_ov107_020e0088(UnitA *arg0) {
     s32 r5;
@@ -21,7 +21,7 @@ void func_ov107_020e0088(UnitA *arg0) {
     r5 = GetEnemyInOneUnitSite(arg0);
     if (r5 == -1) {
         u16 *s = arg0->stats;
-        t      = func_0202d478(s[8] * 100, s[9]);
+        t      = _s32_div_f(s[8] * 100, s[9]);
         if (t < 50) {
             r5 = GetAooNoFromCharNo(1);
             if (r5 == -1) {

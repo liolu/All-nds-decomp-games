@@ -16,7 +16,7 @@ typedef struct {
 
 extern G *data_ov000_02051548;
 
-s32 func_0202d478(s32, s32);
+s32 _s32_div_f(s32, s32);
 s32 GetUnitOfFunc(O *, s32, s32, void *);
 s32 distanceForRecover(s32, O *);
 void changeOcc(s32, O *, s32, s32);
@@ -34,9 +34,9 @@ void func_ov107_020de320(O *o) {
 
     g  = data_ov000_02051548;
     fl = g->f8c & 0x1000;
-    if (func_0202d478(o->unit->h10 * 100, o->unit->h12) < 0x28 || fl == 0x1000) {
+    if (_s32_div_f(o->unit->h10 * 100, o->unit->h12) < 0x28 || fl == 0x1000) {
         g->f8c |= 0x1000;
-        if (func_0202d478(o->unit->h10 * 100, o->unit->h12) > 0x50) {
+        if (_s32_div_f(o->unit->h10 * 100, o->unit->h12) > 0x50) {
             data_ov000_02051548->f8c ^= 0x1000;
         }
         t = GetUnitOfFunc(o, 0, 1, SearchGoddessOrHookWithShipFunc);
@@ -52,7 +52,7 @@ void func_ov107_020de320(O *o) {
     e = GetEnemyInOneUnitSite(o);
     if (e == -1) {
         t = GetUnitOfFunc(o, 0, 1, SearchGoddessOrHookWithShipFunc);
-        if (t != -1 && distanceForRecover(t, o) == 1 && func_0202d478(o->unit->h10 * 100, o->unit->h12) < 100) {
+        if (t != -1 && distanceForRecover(t, o) == 1 && _s32_div_f(o->unit->h10 * 100, o->unit->h12) < 100) {
             changeOcc(0, o, t, 0);
             return;
         }
@@ -64,7 +64,7 @@ void func_ov107_020de320(O *o) {
             changeOcc(2, o, a, 0);
             return;
         }
-        if (func_0202d478(o->unit->h10 * 100, o->unit->h12) > 0x5a) {
+        if (_s32_div_f(o->unit->h10 * 100, o->unit->h12) > 0x5a) {
             e = GetEnemyInSite(o);
             if (e == -1) {
                 return;

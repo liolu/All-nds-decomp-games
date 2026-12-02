@@ -43,7 +43,7 @@ s32 GetUnitTypeByNo(s32);
 void ReadySetUpWaza(O *);
 s32 distanceForBattle(s32, O *);
 void changeOcc(s32, O *, s32, s32);
-s32 func_0202d478(s32, s32);
+s32 _s32_div_f(s32, s32);
 void func_ov108_020d8fdc(O *o) {
     s32 f;
     s32 r;
@@ -114,7 +114,7 @@ void func_ov108_020d8fdc(O *o) {
         {
             U *u = o->u;
             if (u->hp <= data_ov003_020b0dd8[r].p->hp) {
-                if (func_0202d478(u->hp * 100, u->maxhp) >= 100) {
+                if (_s32_div_f(u->hp * 100, u->maxhp) >= 100) {
                     return;
                 }
             }

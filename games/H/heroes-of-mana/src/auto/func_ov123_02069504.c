@@ -3,7 +3,7 @@
 
 extern u8 data_ov123_020df1b0;
 extern u8 data_ov123_020df1b4[];
-s32 func_0202d478(s32, s32);
+s32 _s32_div_f(s32, s32);
 
 u8 func_ov123_02069504(void) {
     s32 sum = 0;
@@ -18,7 +18,7 @@ u8 func_ov123_02069504(void) {
         for (i = 0; i < (s32) cnt; i++) {
             sum += data_ov123_020df1b4[i];
         }
-        sum = func_0202d478(sum, (s32) cnt);
+        sum = _s32_div_f(sum, (s32) cnt);
     }
     return sum;
 }

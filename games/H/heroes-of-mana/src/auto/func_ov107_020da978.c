@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-s32 func_0202d478(s32, u16);                        /* extern */
+s32 _s32_div_f(s32, u16);                        /* extern */
 s32 GetAooNoFromCharNo(M2C_UNK);                   /* extern */
 M2C_UNK changeOcc(M2C_UNK, void *, s32, M2C_UNK); /* extern */
 s32 distanceForBattle(s32, void *);               /* extern */
@@ -12,7 +12,7 @@ s32 func_ov107_020da978(void *arg0, s32 arg1) {
 
     temp_r3 = M2C_FIELD(arg0, void **, 0xE8);
     var_r4  = arg1;
-    if (func_0202d478(M2C_FIELD(temp_r3, u16 *, 0x10) * 0x64, M2C_FIELD(temp_r3, u16 *, 0x12)) < 0x50) {
+    if (_s32_div_f(M2C_FIELD(temp_r3, u16 *, 0x10) * 0x64, M2C_FIELD(temp_r3, u16 *, 0x12)) < 0x50) {
         temp_r0 = GetAooNoFromCharNo(0xE);
         var_r4  = temp_r0;
         if (var_r4 == -1) {

@@ -9,7 +9,7 @@ typedef struct {
     u32 pad18 : 30;
 } G;
 extern G *data_ov000_02051548;
-s32 func_0202d478(s32, s32);
+s32 _s32_div_f(s32, s32);
 void SetBrightnessEng(s32, s32);
 void onceLoopOnAna(s32, s32, s32);
 void VBlankIntrWaitInGame(void);
@@ -22,7 +22,7 @@ void FadeOutScreenByCountWithX2X(s32 a, s32 n, s32 c, s32 s, s32 e) {
         if (n > 0) {
             acc = i;
             do {
-                SetBrightnessEng(a, s + func_0202d478(acc, n));
+                SetBrightnessEng(a, s + _s32_div_f(acc, n));
                 if (c != 0) {
                     onceLoopOnAna(0, 1, 0x1f);
                 } else {

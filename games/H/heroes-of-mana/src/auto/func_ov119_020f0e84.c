@@ -5,13 +5,13 @@ typedef struct C {
     u16 b : 5;
     u16 a : 1;
 } C;
-s32 func_0202d478(s32, s32);
+s32 _s32_div_f(s32, s32);
 void func_ov119_020f0e84(C *arg0, C *arg1, C *arg2, s32 arg3, s32 arg4, s32 arg5) {
     s32 dr, dg, db, t;
     arg2->a = 0;
-    dr      = func_0202d478(arg1->r * arg3, arg4);
-    dg      = func_0202d478(arg1->g * arg3, arg4);
-    db      = func_0202d478(arg1->b * arg3, arg4);
+    dr      = _s32_div_f(arg1->r * arg3, arg4);
+    dg      = _s32_div_f(arg1->g * arg3, arg4);
+    db      = _s32_div_f(arg1->b * arg3, arg4);
     if (arg5 == 0) {
         arg2->b = 0;
         arg2->g = arg2->b;

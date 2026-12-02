@@ -3,7 +3,7 @@ typedef struct {
     u8 pad[0xE8];
     u8 *p;
 } U;
-s32 func_0202d478(s32, u32);
+s32 _s32_div_f(s32, u32);
 void ReadySetUpWaza(U *);
 s32 GetEnemyInOneUnitSite(U *);
 s32 GetUnitOfFunc(U *, s32, s32, void *);
@@ -24,7 +24,7 @@ void func_ov107_020daacc(U *u) {
         b = GetUnitOfFunc(u, 0, 1, SearchGoddessOrHookWithShipFunc);
         if (b != -1 && distanceForRecover(b, u) == 1) {
             q = u->p;
-            if (func_0202d478(*(u16 *) (q + 0x10) * 100, *(u16 *) (q + 0x12)) < 100) {
+            if (_s32_div_f(*(u16 *) (q + 0x10) * 100, *(u16 *) (q + 0x12)) < 100) {
                 changeOcc(0, u, b, 0);
                 return;
             }

@@ -28,7 +28,7 @@ typedef struct {
 } Ent;
 
 extern Ent data_ov003_020b0dd8[];
-s32 func_0202d478(s32, s32);
+s32 _s32_div_f(s32, s32);
 s32 GetUnitOfFunc(Unit *, s32, s32, void *);
 s32 distanceForRecover(s32, Unit *);
 void changeOcc(s32, Unit *, s32, s32);
@@ -48,9 +48,9 @@ void func_ov107_020db68c(Unit *unit) {
 
     g = data_ov000_02051548;
     f = g->flags & 0x2000;
-    if (func_0202d478(unit->sub->a * 100, unit->sub->b) < 30 || f == 0x2000) {
+    if (_s32_div_f(unit->sub->a * 100, unit->sub->b) < 30 || f == 0x2000) {
         g->flags |= 0x2000;
-        if (func_0202d478(unit->sub->a * 100, unit->sub->b) > 80) {
+        if (_s32_div_f(unit->sub->a * 100, unit->sub->b) > 80) {
             data_ov000_02051548->flags ^= 0x2000;
         }
         t = GetUnitOfFunc(unit, 0, 1, SearchGoddessOrHookWithShipFunc);

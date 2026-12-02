@@ -21,7 +21,7 @@ typedef struct Row {
     u8 pad[0x110 - 4];
 } Row;
 
-s32 func_0202d478(s32, s32);
+s32 _s32_div_f(s32, s32);
 void ReOrderOrderUnit(Unit *);
 s32 GetGaiaTrentFromShip(Unit *);
 void researchHookObj(Unit *);
@@ -33,7 +33,7 @@ extern Row data_ov003_020b0dd8[];
 void func_ov107_020decb4(Unit *u) {
     s32 r;
     if (u->kind == 2) {
-        if (func_0202d478(u->sub->a * 100, u->sub->b) >= 0x32) {
+        if (_s32_div_f(u->sub->a * 100, u->sub->b) >= 0x32) {
             ReOrderOrderUnit(u);
             return;
         }

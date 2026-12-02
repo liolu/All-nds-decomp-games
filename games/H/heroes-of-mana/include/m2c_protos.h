@@ -22561,7 +22561,7 @@ void func_0202e4b4(M2C_UNK, M2C_UNK, M2C_UNK);
 void func_0202ed5c(void);
 #endif
 #ifndef M2C_SELF_func_0202ef3c
-void func_0202ef3c(M2C_UNK);
+void __unexpected(M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_0202efe8
 void func_0202efe8(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);

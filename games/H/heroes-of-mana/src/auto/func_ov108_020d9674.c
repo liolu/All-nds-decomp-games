@@ -14,7 +14,7 @@ typedef struct Ent {
 
 extern Ent data_ov003_020b0cf0[];
 void ReadySetUpWaza(void *);
-s32 func_0202d478(s32, u16);
+s32 _s32_div_f(s32, u16);
 s32 GetAooNoFromCharNo(s32);
 s32 distanceForBattle(s32, void *);
 void changeOcc(s32, void *, s32, s32);
@@ -27,7 +27,7 @@ void func_ov108_020d9674(void *arg0) {
 
     ReadySetUpWaza(arg0);
     s = ((Ent *) arg0)->sub;
-    if (func_0202d478(s->f10 * 100, s->f12) >= 50) {
+    if (_s32_div_f(s->f10 * 100, s->f12) >= 50) {
         r = GetAooNoFromCharNo(5);
     } else {
         a[0] = GetAooNoFromCharNo(5);

@@ -5,7 +5,7 @@ extern int func_0200fa98(void);
 extern void func_0200faac(int state);
 extern void OS_SleepThread(void *queue);
 extern void OS_WakeupThread(void *queue);
-extern long long func_0202d478(int a, int b);
+extern long long _s32_div_f(int a, int b);
 int func_0200e490(char *q, void *msg, int flags) {
     int enabled = func_0200fa98();
     void **slots;
@@ -16,8 +16,8 @@ int func_0200e490(char *q, void *msg, int flags) {
         }
         OS_SleepThread(q);
     }
-    *(int *) (q + 0x18) = (int) (func_0202d478(*(int *) (q + 0x18) + *(int *) (q + 0x14) - 1, *(int *) (q + 0x14)) >> 32);
-    slots               = *(void ***) (q + 0x10);
+    *(int *) (q + 0x18)        = (int) (_s32_div_f(*(int *) (q + 0x18) + *(int *) (q + 0x14) - 1, *(int *) (q + 0x14)) >> 32);
+    slots                      = *(void ***) (q + 0x10);
     slots[*(int *) (q + 0x18)] = msg;
     *(int *) (q + 0x1c)        = *(int *) (q + 0x1c) + 1;
     OS_WakeupThread(q + 8);

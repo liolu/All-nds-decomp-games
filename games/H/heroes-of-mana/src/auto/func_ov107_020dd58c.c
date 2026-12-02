@@ -3,7 +3,7 @@
 s32 GetEnemyInOneUnitSite(void *);
 s32 GetUnitOfFunc(void *, s32, s32, void *);
 s32 distanceForRecover(s32, void *);
-s32 func_0202d478(s32, u16);
+s32 _s32_div_f(s32, u16);
 void changeOcc(s32, void *, s32, s32);
 s32 GetAooNoFromCharNo(s32);
 void ReadySetUpWaza(void *);
@@ -17,7 +17,7 @@ void func_ov107_020dd58c(void *arg0) {
         b = GetUnitOfFunc(arg0, 0, 1, &SearchGoddessOrHookWithShipFunc);
         if (b != -1 && distanceForRecover(b, arg0) == 1) {
             u8 *p = *(u8 **) ((u8 *) arg0 + 0xE8);
-            if (func_0202d478(*(u16 *) (p + 0x10) * 0x64, *(u16 *) (p + 0x12)) < 0x64) {
+            if (_s32_div_f(*(u16 *) (p + 0x10) * 0x64, *(u16 *) (p + 0x12)) < 0x64) {
                 changeOcc(0, arg0, b, 0);
                 return;
             }

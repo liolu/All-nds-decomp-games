@@ -15,7 +15,7 @@ extern Ent data_ov003_020b0dd8[];
 void ReadySetUpWaza(U *);
 s32 GetEnemyInOneUnitSite(U *);
 s32 GetAooNoFromCharNo(s32);
-s32 func_0202d478(s32, s32);
+s32 _s32_div_f(s32, s32);
 s32 distanceForBattle(s32, U *);
 void changeOcc(s32, U *, s32, s32);
 void func_ov107_020dc544(U *u) {
@@ -45,7 +45,7 @@ void func_ov107_020dc544(U *u) {
             f |= 4;
         }
         f &= 7;
-        if (func_0202d478(*(u16 *) (u->q + 0x10) * 100, *(u16 *) (u->q + 0x12)) < 0x32) {
+        if (_s32_div_f(*(u16 *) (u->q + 0x10) * 100, *(u16 *) (u->q + 0x12)) < 0x32) {
             f = 7;
         }
         if (f != 7) {

@@ -12,7 +12,7 @@ typedef struct Mv {
     s32 y0;
 } Mv;
 extern Mv data_ov119_020f1e98[2];
-s32 func_0202d478(s32, s32);
+s32 _s32_div_f(s32, s32);
 void func_ov119_020f1470(void) {
     s32 i;
     s32 cur;
@@ -26,9 +26,9 @@ void func_ov119_020f1470(void) {
         if (m->active) {
             cur     = m->cur;
             total   = m->total;
-            dy      = func_0202d478(cur * (m->y1 - m->y0), total);
+            dy      = _s32_div_f(cur * (m->y1 - m->y0), total);
             x0      = m->x0;
-            dx      = func_0202d478(cur * (m->x1 - x0), total);
+            dx      = _s32_div_f(cur * (m->x1 - x0), total);
             m->outx = dx + x0;
             m->outy = dy + m->y0;
             if (m->cur < m->total) {

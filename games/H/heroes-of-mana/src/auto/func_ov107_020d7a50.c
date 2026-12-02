@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-s32 func_0202d478(s32, u16);                        /* extern */
+s32 _s32_div_f(s32, u16);                        /* extern */
 s32 GetRnd();                          /* extern */
 s32 IsItEnemy();                          /* extern */
 s32 GetObjNoInDestination(void *);                    /* extern */
@@ -19,7 +19,7 @@ void func_ov107_020d7a50(void *arg0, M2C_UNK arg1) {
 
     if ((IsItEnemy() == 1) && (GetUnitBaseNoByAoo(arg0) != 0x56) && (GetUnitBaseNoByAoo(arg0) != 0x72)) {
         temp_r1 = M2C_FIELD(arg0, void **, 0xE8);
-        if (func_0202d478(M2C_FIELD(temp_r1, u16 *, 0x10) * 0x64, M2C_FIELD(temp_r1, u16 *, 0x12)) > 0x32) {
+        if (_s32_div_f(M2C_FIELD(temp_r1, u16 *, 0x10) * 0x64, M2C_FIELD(temp_r1, u16 *, 0x12)) > 0x32) {
             changeOcc(3, arg0, arg1, 0);
             return;
         }

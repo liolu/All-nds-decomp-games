@@ -1,7 +1,7 @@
 #include "m2c.h"
 
 extern s32 GetAooNoFromCharNo(s32);
-extern s32 func_0202d478(s32, s32);
+extern s32 _s32_div_f(s32, s32);
 extern s32 distanceForBattle(s32, u8 *);
 extern void changeOcc(s32, u8 *, s32, s32);
 extern u8 data_ov003_020b0dd8[];
@@ -46,7 +46,7 @@ s32 func_ov107_020dc220(u8 *obj) {
     }
     p  = *(u8 **) (obj + 0xe8);
     r4 = r4 & 7;
-    if (func_0202d478(*(u16 *) (p + 0x10) * 100, *(u16 *) (p + 0x12)) < 0x32) {
+    if (_s32_div_f(*(u16 *) (p + 0x10) * 100, *(u16 *) (p + 0x12)) < 0x32) {
         r4 = 7;
     }
     if (r4 == 7) {

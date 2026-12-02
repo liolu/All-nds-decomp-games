@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-s32 func_0202d478(s32, u16);                        /* extern */
+s32 _s32_div_f(s32, u16);                        /* extern */
 M2C_UNK ReOrderOrderUnit(void *);                /* extern */
 s32 CheckObjIsResource(s32);                          /* extern */
 s32 GetAooNoFromCharNo(M2C_UNK);                   /* extern */
@@ -20,7 +20,7 @@ void func_ov107_020deb50(void *arg0) {
     var_r4 = GetEnemyInOneUnitSite(arg0);
     if (var_r4 == -1) {
         temp_r1 = M2C_FIELD(arg0, void **, 0xE8);
-        if (func_0202d478(M2C_FIELD(temp_r1, u16 *, 0x10) * 0x64, M2C_FIELD(temp_r1, u16 *, 0x12)) < 0x50) {
+        if (_s32_div_f(M2C_FIELD(temp_r1, u16 *, 0x10) * 0x64, M2C_FIELD(temp_r1, u16 *, 0x12)) < 0x50) {
             var_r4 = GetAooNoFromCharNo(1);
             if (var_r4 == -1) {
                 var_r4 = GetEnemyInSite(arg0);
@@ -47,7 +47,7 @@ block_10:
         return;
     }
     temp_r1_2 = M2C_FIELD(arg0, void **, 0xE8);
-    if (func_0202d478(M2C_FIELD(temp_r1_2, u16 *, 0x10) * 0x64, M2C_FIELD(temp_r1_2, u16 *, 0x12)) >= 0x50) {
+    if (_s32_div_f(M2C_FIELD(temp_r1_2, u16 *, 0x10) * 0x64, M2C_FIELD(temp_r1_2, u16 *, 0x12)) >= 0x50) {
         return;
     }
     changeOcc(2, arg0, var_r4, 0);

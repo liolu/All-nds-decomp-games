@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-extern s32 func_0202d478(s32, s32);
+extern s32 _s32_div_f(s32, s32);
 extern void ReadySetUpWaza(void *);
 extern s32 GetEnemyInOneUnitSite(void *);
 extern s32 GetAooNoFromCharNo(s32);
@@ -13,7 +13,7 @@ void func_ov107_020de024(u8 *arg0) {
     r4 = GetEnemyInOneUnitSite(arg0);
     if (r4 == -1) {
         u8 *p = *(u8 **) (arg0 + 0xE8);
-        if (func_0202d478(*(u16 *) (p + 0x10) * 100, *(u16 *) (p + 0x12)) < 99) {
+        if (_s32_div_f(*(u16 *) (p + 0x10) * 100, *(u16 *) (p + 0x12)) < 99) {
             r4 = GetAooNoFromCharNo(0);
         }
     }

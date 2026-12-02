@@ -5,7 +5,7 @@ s32 IsItEnemy(s32, s32);
 void ReadySetUpWaza(s32);
 s32 distanceForBattle(s32, s32);
 void changeOcc(s32, s32, s32, s32);
-s32 func_0202d478(s32, s32);
+s32 _s32_div_f(s32, s32);
 s32 GetUnitType(s32);
 s32 GetUnitOfFunc(s32, s32, s32, void *);
 s32 distanceForRecover(s32, s32);
@@ -36,7 +36,7 @@ void func_ov108_020d73ec(s32 u) {
         return;
     }
     e = *(u8 **) (u + 0xE8);
-    if (func_0202d478(M2C_FIELD(e, u16 *, 0x10) * 100, M2C_FIELD(e, u16 *, 0x12)) < 0x1E && GetUnitType(u) == 5) {
+    if (_s32_div_f(M2C_FIELD(e, u16 *, 0x10) * 100, M2C_FIELD(e, u16 *, 0x12)) < 0x1E && GetUnitType(u) == 5) {
         n = GetUnitOfFunc(u, 0, 1, SearchGoddessOrHookWithShipFunc);
         if (n != -1) {
             if (distanceForRecover(n, u) == 1) {
@@ -48,7 +48,7 @@ void func_ov108_020d73ec(s32 u) {
         }
     }
     e = *(u8 **) (u + 0xE8);
-    if (GetNearDistance(u, func_0202d478(M2C_FIELD(e, u16 *, 0x10) * 100, M2C_FIELD(e, u16 *, 0x12)) < 0x32 ? 1 : 3) == 1) {
+    if (GetNearDistance(u, _s32_div_f(M2C_FIELD(e, u16 *, 0x10) * 100, M2C_FIELD(e, u16 *, 0x12)) < 0x32 ? 1 : 3) == 1) {
         n = GetEnemyInOneUnitSite(u);
         if (n == -1) {
             if (GetUnitBaseNoByAoo(u) == 0x44 && CanIUseSPwaza(u) == 1) {
@@ -81,14 +81,14 @@ void func_ov108_020d73ec(s32 u) {
         }
         if (GetUnitType(u) != 5 && GetUnitType(u) != 6) {
             e = *(u8 **) (u + 0xE8);
-            if (func_0202d478(M2C_FIELD(e, u16 *, 0x10) * 100, M2C_FIELD(e, u16 *, 0x12)) >= 0x32) {
+            if (_s32_div_f(M2C_FIELD(e, u16 *, 0x10) * 100, M2C_FIELD(e, u16 *, 0x12)) >= 0x32) {
                 if (GetNearDistance(u, 2) == 1) {
                     n = GetEnemyInOneUnitSite(u);
                     if (n == -1) {
                         n = GetUnitOfFunc(u, 0, 1, SearchGoddessOrHookWithShipFunc);
                         if (n != -1 && distanceForRecover(n, u) == 1) {
                             e = *(u8 **) (u + 0xE8);
-                            if (func_0202d478(M2C_FIELD(e, u16 *, 0x10) * 100, M2C_FIELD(e, u16 *, 0x12)) < 0x64) {
+                            if (_s32_div_f(M2C_FIELD(e, u16 *, 0x10) * 100, M2C_FIELD(e, u16 *, 0x12)) < 0x64) {
                                 changeOcc(0, u, n, 0);
                                 return;
                             }
@@ -108,7 +108,7 @@ void func_ov108_020d73ec(s32 u) {
         n = GetUnitOfFunc(u, 0, 1, SearchGoddessOrHookWithShipFunc);
         if (n != -1 && distanceForRecover(n, u) == 1) {
             e = *(u8 **) (u + 0xE8);
-            if (func_0202d478(M2C_FIELD(e, u16 *, 0x10) * 100, M2C_FIELD(e, u16 *, 0x12)) < 0x64) {
+            if (_s32_div_f(M2C_FIELD(e, u16 *, 0x10) * 100, M2C_FIELD(e, u16 *, 0x12)) < 0x64) {
                 changeOcc(0, u, n, 0);
                 return;
             }

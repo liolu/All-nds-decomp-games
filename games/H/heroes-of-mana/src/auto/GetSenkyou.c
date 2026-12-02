@@ -1,7 +1,7 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-M2C_UNK func_0202d478(s32, s32);                    /* extern */
+M2C_UNK _s32_div_f(s32, s32);                    /* extern */
 s32 GetUnitKazuInBoard(M2C_UNK);                   /* extern */
 extern void *data_0203673c;
 extern M2C_UNK data_ov003_020aa3fc;
@@ -30,5 +30,5 @@ void GetSenkyou(s32 arg4) {
     } else {
         var_r1 = 0;
     }
-    func_0202d478(var_r4 * 0x64, var_r4 + var_r1);
+    _s32_div_f(var_r4 * 0x64, var_r4 + var_r1);
 }

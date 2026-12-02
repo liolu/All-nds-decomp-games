@@ -37,7 +37,7 @@ typedef struct {
 extern Glob *data_ov000_02051548;
 extern Ctx *data_0203673c;
 extern Ent data_ov003_020b0dd8[];
-s32 func_0202d478(s32, s32);
+s32 _s32_div_f(s32, s32);
 void SetDestination(Unit *, s32, s32);
 s32 GetNowUnitKazu(u8 *);
 void ReOrderOrderUnit(Unit *);
@@ -59,7 +59,7 @@ void func_ov107_020de86c(Unit *unit) {
         return;
     }
     if (unit->mode == 2) {
-        if (func_0202d478(unit->sub->a * 100, unit->sub->b) <= 50) {
+        if (_s32_div_f(unit->sub->a * 100, unit->sub->b) <= 50) {
             if (GetNowUnitKazu(c + 0x2d0) < 20) {
                 ReOrderOrderUnit(unit);
                 return;

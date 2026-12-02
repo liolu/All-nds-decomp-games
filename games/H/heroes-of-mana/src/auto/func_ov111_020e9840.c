@@ -10,7 +10,7 @@ typedef struct {
 } Fade;
 
 void GXx_SetMasterBrightness_(s32, s32);
-s32 func_0202d478(s32, s32);
+s32 _s32_div_f(s32, s32);
 void func_ov111_020e964c(u8 *);
 extern u8 *data_ov111_020ec1a4;
 extern Fade data_ov111_020f13a8[];
@@ -36,7 +36,7 @@ void func_ov111_020e9840(void) {
     f = data_ov111_020f13a8;
     do {
         if (f->act) {
-            v = func_0202d478(f->cur * 0x10, f->max);
+            v = _s32_div_f(f->cur * 0x10, f->max);
             if (!f->dir) {
                 GXx_SetMasterBrightness_(0x0400006C, v - 0x10);
                 *(s16 *) 0x04000050 = 0;

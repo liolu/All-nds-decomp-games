@@ -8,7 +8,7 @@ typedef struct U {
 extern void ReadySetUpWaza(U *);
 extern s32 GetEnemyInOneUnitSite(U *);
 extern s32 GetAooNoFromCharNo(s32);
-extern s32 func_0202d478(s32, s32);
+extern s32 _s32_div_f(s32, s32);
 extern s32 distanceForBattle(s32, U *);
 extern void changeOcc(s32, U *, s32, s32);
 
@@ -18,7 +18,7 @@ void func_ov107_020ddd80(U *u) {
     t = GetEnemyInOneUnitSite(u);
     if (GetAooNoFromCharNo(0x18) != -1) {
         u16 *s = u->st;
-        if (func_0202d478(s[8] * 100, s[9]) < 99) {
+        if (_s32_div_f(s[8] * 100, s[9]) < 99) {
             t = GetAooNoFromCharNo(2);
             if (t == -1) {
                 t = GetAooNoFromCharNo(0xd);

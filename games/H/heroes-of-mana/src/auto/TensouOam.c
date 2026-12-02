@@ -35,7 +35,7 @@ extern OamCount data_ov003_020aea9c[];
 extern OamHead data_ov003_020aeaa0[];
 extern s16 data_02030644[];
 
-s32 func_0202d478(s32 a, s32 b);
+s32 _s32_div_f(s32 a, s32 b);
 
 void TensouOam(s32 idx) {
     u16 *oam;
@@ -88,10 +88,10 @@ void TensouOam(s32 idx) {
                 a        = (((u8) -node->rot << 8) >> 4) << 1;
                 sn       = data_02030644[a] << 8;
                 cs       = data_02030644[a + 1] << 8;
-                affp[3]  = func_0202d478(cs, sx) >> 4;
-                affp[7]  = func_0202d478(sn, sx) >> 4;
-                affp[11] = -func_0202d478(sn, sy) >> 4;
-                affp[15] = func_0202d478(cs, sy) >> 4;
+                affp[3]  = _s32_div_f(cs, sx) >> 4;
+                affp[7]  = _s32_div_f(sn, sx) >> 4;
+                affp[11] = -_s32_div_f(sn, sy) >> 4;
+                affp[15] = _s32_div_f(cs, sy) >> 4;
                 n++;
                 oam[0] = node->attr0;
                 oam[1] = (node->attr1 & 0xC1FF) | (aff << 9);

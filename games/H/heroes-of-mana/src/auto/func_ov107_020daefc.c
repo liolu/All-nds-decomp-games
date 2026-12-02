@@ -4,7 +4,7 @@
 void ReadySetUpWaza(void *);
 s32 GetEnemyInOneUnitSite(void *);
 s32 GetAooNoFromCharNo(s32);
-s32 func_0202d478(s32, u16);
+s32 _s32_div_f(s32, u16);
 s32 GetEnemyInSite(void *);
 s32 distanceForBattle(s32, void *);
 void changeOcc(s32, void *, s32, s32);
@@ -40,7 +40,7 @@ void func_ov107_020daefc(void *arg0) {
         }
         p = *(u8 **) ((u8 *) arg0 + 0xE8);
         flags &= 3;
-        if (func_0202d478(*(u16 *) (p + 0x10) * 100, *(u16 *) (p + 0x12)) < 100) {
+        if (_s32_div_f(*(u16 *) (p + 0x10) * 100, *(u16 *) (p + 0x12)) < 100) {
             flags = 3;
         }
         if (GetAooNoFromCharNo(0x19) != -1) {

@@ -10,7 +10,7 @@ typedef struct {
 } O;
 void ReadySetUpWaza(O *);
 s32 GetEnemyInOneUnitSite(O *);
-s32 func_0202d478(s32, s32);
+s32 _s32_div_f(s32, s32);
 s32 GetAooNoFromUnitBaseNo(s32);
 s32 GetAooNoFromCharNo(s32);
 void changeOcc(s32, O *, s32, s32);
@@ -22,7 +22,7 @@ void func_ov108_020d9874(O *o) {
     ReadySetUpWaza(o);
     e = GetEnemyInOneUnitSite(o);
     if (e == -1) {
-        r = func_0202d478(o->st->a * 100, o->st->b);
+        r = _s32_div_f(o->st->a * 100, o->st->b);
         if (r >= 0x32) {
             return;
         }

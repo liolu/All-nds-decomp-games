@@ -14,7 +14,7 @@ typedef struct {
     u32 fl;
 } Gl;
 
-extern s32 func_0202d478(s32, u16);
+extern s32 _s32_div_f(s32, u16);
 extern s32 GetAooNoFromCharNo(s32);
 extern s32 distanceForRecover(s32, Unit *);
 extern s32 distanceForBattle(s32, Unit *);
@@ -33,9 +33,9 @@ void func_ov107_020e0400(Unit *u) {
     s    = u->st;
     g    = data_ov000_02051548;
     flag = g->fl & 0x1000;
-    if (func_0202d478(s->a * 100, s->b) < 0x1E || flag == 0x1000) {
+    if (_s32_div_f(s->a * 100, s->b) < 0x1E || flag == 0x1000) {
         g->fl |= 0x1000;
-        if (func_0202d478(u->st->a * 100, u->st->b) > 0x32) {
+        if (_s32_div_f(u->st->a * 100, u->st->b) > 0x32) {
             data_ov000_02051548->fl ^= 0x1000;
         }
         if (GetAooNoFromCharNo(0x16) == -1 || GetAooNoFromCharNo(0x23) == -1) {
@@ -55,7 +55,7 @@ void func_ov107_020e0400(Unit *u) {
     ReadySetUpWaza(u);
     e = GetEnemyInOneUnitSite(u);
     if (e == -1) {
-        if (func_0202d478(u->st->a * 100, u->st->b) < 0x50) {
+        if (_s32_div_f(u->st->a * 100, u->st->b) < 0x50) {
             e = GetAooNoFromCharNo(0);
         }
         if (e == -1) {

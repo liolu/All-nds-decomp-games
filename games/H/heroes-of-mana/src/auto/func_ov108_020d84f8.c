@@ -20,7 +20,7 @@ typedef struct {
     u32 flags;
 } Glob;
 
-s32 func_0202d478(s32, u16);
+s32 _s32_div_f(s32, u16);
 s32 GetNowUnitKazu(void *);
 void changeOccWithKihon(s32, void *, s32, s32);
 s32 GetHookAooNo(void *, s32, s32, s32);
@@ -37,7 +37,7 @@ void func_ov108_020d84f8(Ship *arg0) {
     if (((u32) (arg0->raw << 0x10) >> 0x1E) != 2) {
         return;
     }
-    if (func_0202d478(arg0->st->a * 0x64, arg0->st->b) >= 0x32) {
+    if (_s32_div_f(arg0->st->a * 0x64, arg0->st->b) >= 0x32) {
         return;
     }
     if ((u32) ((u32) (*(s32 *) (g + 0x4E0) * 0x10) >> 0x12) <= 2U) {

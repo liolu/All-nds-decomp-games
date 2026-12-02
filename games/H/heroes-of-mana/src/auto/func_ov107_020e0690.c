@@ -1,7 +1,7 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-s32 func_0202d478(s32, u16);
+s32 _s32_div_f(s32, u16);
 s32 GetRnd(void);
 typedef struct {
     u8 pad[0x8c];
@@ -15,7 +15,7 @@ s32 func_ov107_020e0690(void *arg0) {
     void *p;
 
     p = M2C_FIELD(arg0, void **, 0xE8);
-    r = func_0202d478(M2C_FIELD(p, u16 *, 0x10) * 0x64, M2C_FIELD(p, u16 *, 0x12));
+    r = _s32_div_f(M2C_FIELD(p, u16 *, 0x10) * 0x64, M2C_FIELD(p, u16 *, 0x12));
     if (r > 80) {
         return 0;
     }

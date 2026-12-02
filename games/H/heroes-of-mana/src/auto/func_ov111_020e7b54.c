@@ -24,7 +24,7 @@ typedef struct Sys {
     u16 f7;
 } Sys;
 
-s32 func_0202d478(s32, s32);
+s32 _s32_div_f(s32, s32);
 extern E data_ov111_020ec2d4[];
 extern Sys *data_ov111_020f1bd8;
 
@@ -37,7 +37,7 @@ void func_ov111_020e7b54(s32 arg0) {
     } else {
         a = data_ov111_020ec2d4[arg0].lim - data_ov111_020ec2d4[arg0].cnt;
     }
-    t = func_0202d478(a * 16, data_ov111_020ec2d4[arg0].lim);
+    t = _s32_div_f(a * 16, data_ov111_020ec2d4[arg0].lim);
     u = 16 - t;
     if (arg0 == 0) {
         *(vu16 *) 0x4000052 = u | (t << 8);

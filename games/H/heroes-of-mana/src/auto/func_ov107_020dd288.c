@@ -24,7 +24,7 @@ typedef struct Row {
 } Row;
 extern Row data_ov003_020b0dd8[];
 extern void SearchGoddessOrHookWithShipFunc(void);
-s32 func_0202d478(s32, s32);
+s32 _s32_div_f(s32, s32);
 s32 GetUnitOfFunc(Ob *, s32, s32, void *);
 s32 distanceForRecover(s32, Ob *);
 void changeOcc(s32, Ob *, s32, s32);
@@ -41,9 +41,9 @@ void func_ov107_020dd288(Ob *o) {
     St *s = o->st;
     g     = data_ov000_02051548;
     fl    = g->w8c & 0x4000;
-    if (func_0202d478(s->hp * 100, s->mhp) < 40 || fl == 0x4000) {
+    if (_s32_div_f(s->hp * 100, s->mhp) < 40 || fl == 0x4000) {
         g->w8c |= 0x4000;
-        if (func_0202d478(o->st->hp * 100, o->st->mhp) > 80) {
+        if (_s32_div_f(o->st->hp * 100, o->st->mhp) > 80) {
             data_ov000_02051548->w8c ^= 0x4000;
         }
         u = GetUnitOfFunc(o, 0, 1, SearchGoddessOrHookWithShipFunc);
@@ -59,7 +59,7 @@ void func_ov107_020dd288(Ob *o) {
     u = GetEnemyInOneUnitSite(o);
     if (u == -1) {
         u = GetUnitOfFunc(o, 0, 1, SearchGoddessOrHookWithShipFunc);
-        if (u != -1 && distanceForRecover(u, o) == 1 && func_0202d478(o->st->hp * 100, o->st->mhp) < 100) {
+        if (u != -1 && distanceForRecover(u, o) == 1 && _s32_div_f(o->st->hp * 100, o->st->mhp) < 100) {
             changeOcc(0, o, u, 0);
             return;
         }

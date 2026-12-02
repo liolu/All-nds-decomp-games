@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-s32 func_0202d478(s32, u16);                        /* extern */
+s32 _s32_div_f(s32, u16);                        /* extern */
 u32 GetRnd();                          /* extern */
 
 s32 func_ov108_020d9618(void *arg0) {
@@ -9,7 +9,7 @@ s32 func_ov108_020d9618(void *arg0) {
     void *temp_r1;
 
     temp_r1 = M2C_FIELD(arg0, void **, 0xE8);
-    if (func_0202d478(M2C_FIELD(temp_r1, u16 *, 0x10) * 0x64, M2C_FIELD(temp_r1, u16 *, 0x12)) >= 0x32) {
+    if (_s32_div_f(M2C_FIELD(temp_r1, u16 *, 0x10) * 0x64, M2C_FIELD(temp_r1, u16 *, 0x12)) >= 0x32) {
         return 0;
     }
     temp_ret = GetRnd();

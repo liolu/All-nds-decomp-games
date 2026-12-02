@@ -100,7 +100,7 @@ extern u8 func_0202e12c[];
 extern u8 func_0202e4b4[];
 extern u8 func_0202ed64[];
 extern u8 func_0202eeb8[];
-extern u8 func_0202ef3c[];
+extern u8 __unexpected[];
 extern u8 func_0202efe8[];
 extern u8 func_0202f048[];
 extern u8 func_0202f280[];
@@ -389,7 +389,7 @@ __declspec(TABLE) u32 data_0202fe30[348] = {(u32) &abort,
                                             (u32) &func_0202eeb8,
                                             0x00000085,
                                             0x00401F00,
-                                            (u32) &func_0202ef3c,
+                                            (u32) &__unexpected,
                                             0x000000A8,
                                             (u32) &data_0202fd64,
                                             (u32) &func_0202efe8,

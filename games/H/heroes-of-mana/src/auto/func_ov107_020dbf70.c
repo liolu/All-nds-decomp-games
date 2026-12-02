@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-s32 func_0202d478(s32, u16);                        /* extern */
+s32 _s32_div_f(s32, u16);                        /* extern */
 M2C_UNK SetDestination(void *, M2C_UNK, M2C_UNK); /* extern */
 s32 distanceForRecover(s32, void *);               /* extern */
 M2C_UNK changeOcc(M2C_UNK, void *, s32, M2C_UNK); /* extern */
@@ -22,11 +22,10 @@ void func_ov107_020dbf70(void *arg0) {
     temp_r3 = M2C_FIELD(arg0, void **, 0xE8);
     temp_r4 = data_ov000_02051548;
     temp_r6 = M2C_FIELD(temp_r4, s32 *, 0x8C) & 0x2000;
-    if ((func_0202d478(M2C_FIELD(temp_r3, u16 *, 0x10) * 0x64, M2C_FIELD(temp_r3, u16 *, 0x12)) < 0x32) ||
-        (temp_r6 == 0x2000)) {
+    if ((_s32_div_f(M2C_FIELD(temp_r3, u16 *, 0x10) * 0x64, M2C_FIELD(temp_r3, u16 *, 0x12)) < 0x32) || (temp_r6 == 0x2000)) {
         M2C_FIELD(temp_r4, s32 *, 0x8C) = (s32) (M2C_FIELD(temp_r4, s32 *, 0x8C) | 0x2000);
         temp_r1                         = M2C_FIELD(arg0, void **, 0xE8);
-        if (func_0202d478(M2C_FIELD(temp_r1, u16 *, 0x10) * 0x64, M2C_FIELD(temp_r1, u16 *, 0x12)) > 0x5A) {
+        if (_s32_div_f(M2C_FIELD(temp_r1, u16 *, 0x10) * 0x64, M2C_FIELD(temp_r1, u16 *, 0x12)) > 0x5A) {
             M2C_FIELD(data_ov000_02051548, s32 *, 0x8C) = (s32) (M2C_FIELD(data_ov000_02051548, s32 *, 0x8C) ^ 0x2000);
         }
         temp_r0 = GetUnitOfFunc(arg0, 0, 1, &SearchGoddessOrHookWithShipFunc);

@@ -21,7 +21,7 @@ typedef struct G {
 } G;
 
 void ActionWazaByLogic(A *, s32, s32, s32);
-s32 func_0202d478(s32, u16);
+s32 _s32_div_f(s32, u16);
 void ReadySetUpWazaAt(A *);
 s32 distanceForBattle(s32, A *);
 void changeOcc(s32, A *, s32, s32);
@@ -40,7 +40,7 @@ void func_ov107_020dfd88(A *a, s32 b) {
         return;
     }
     data_ov000_02051548->f68 += 1;
-    if (func_0202d478(a->fe8->f10 * 100, a->fe8->f12) >= 30) {
+    if (_s32_div_f(a->fe8->f10 * 100, a->fe8->f12) >= 30) {
         return;
     }
     ReadySetUpWazaAt(a);
