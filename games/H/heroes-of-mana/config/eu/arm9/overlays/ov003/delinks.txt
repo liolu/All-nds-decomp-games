@@ -10281,17 +10281,17 @@ src/auto/CheckAreaMapMaskDot.c:
 src/auto/CutAndMakePolygon.c:
     complete
     .text       start:0x02071c4c end:0x02071d24
-    .data       start:0x020a9ce0 end:0x020a9cf4
+    .data       start:0x020a9ce0 end:0x020a9cf2
 
 src/auto/GetGridKazuFromKiseki.c:
     complete
     .text       start:0x020735d0 end:0x02073650
-    .data       start:0x020a9d90 end:0x020a9da8
+    .data       start:0x020a9d90 end:0x020a9da6
 
 src/auto/KeepMaxChr.c:
     complete
     .text       start:0x020804e4 end:0x020805ac
-    .data       start:0x020aac28 end:0x020aac34
+    .data       start:0x020aac28 end:0x020aac33
 
 src/auto/MakePolygon.c:
     complete
@@ -10301,22 +10301,22 @@ src/auto/MakePolygon.c:
 src/auto/OneSyncUpDate.c:
     complete
     .text       start:0x02077d04 end:0x02078074
-    .data       start:0x020aa2bc end:0x020aa2cc
+    .data       start:0x020aa2bc end:0x020aa2ca
 
 src/auto/ReleaseWirelessIconPal.c:
     complete
     .text       start:0x02070f10 end:0x02070fac
-    .data       start:0x020a9ad8 end:0x020a9af0
+    .data       start:0x020a9ad8 end:0x020a9aef
 
 src/auto/ResetWirelessIconBit.c:
     complete
     .text       start:0x020710dc end:0x02071178
-    .data       start:0x020a9b04 end:0x020a9b1c
+    .data       start:0x020a9b04 end:0x020a9b19
 
 src/auto/SetFlyArmTexAndPal.c:
     complete
     .text       start:0x02089a24 end:0x02089cd0
-    .data       start:0x020ab66c end:0x020ab680
+    .data       start:0x020ab66c end:0x020ab67f
 
 src/auto/SetHitMarkTexAndPal.c:
     complete
@@ -10326,7 +10326,7 @@ src/auto/SetHitMarkTexAndPal.c:
 src/auto/StopAllAikyoEffect.c:
     complete
     .text       start:0x0207b018 end:0x0207b0d8
-    .data       start:0x020aa664 end:0x020aa678
+    .data       start:0x020aa664 end:0x020aa677
 
 src/auto/TG_objLookObj_withRelay.c:
     complete
@@ -10336,4 +10336,40 @@ src/auto/TG_objLookObj_withRelay.c:
 src/auto/TensouOam.c:
     complete
     .text       start:0x020545cc end:0x020548c4
-    .data       start:0x020a7af4 end:0x020a7b00
+    .data       start:0x020a7af4 end:0x020a7afe
+
+src/data/ov003_profpad_020a9cf2.c:
+    complete
+    .data       start:0x020a9cf2 end:0x020a9cf4
+
+src/data/ov003_profpad_020a9da6.c:
+    complete
+    .data       start:0x020a9da6 end:0x020a9da8
+
+src/data/ov003_profpad_020aac33.c:
+    complete
+    .data       start:0x020aac33 end:0x020aac34
+
+src/data/ov003_profpad_020aa2ca.c:
+    complete
+    .data       start:0x020aa2ca end:0x020aa2cc
+
+src/data/ov003_profpad_020a9aef.c:
+    complete
+    .data       start:0x020a9aef end:0x020a9af0
+
+src/data/ov003_profpad_020a9b19.c:
+    complete
+    .data       start:0x020a9b19 end:0x020a9b1c
+
+src/data/ov003_profpad_020ab67f.c:
+    complete
+    .data       start:0x020ab67f end:0x020ab680
+
+src/data/ov003_profpad_020aa677.c:
+    complete
+    .data       start:0x020aa677 end:0x020aa678
+
+src/data/ov003_profpad_020a7afe.c:
+    complete
+    .data       start:0x020a7afe end:0x020a7b00
