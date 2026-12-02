@@ -16044,3 +16044,11 @@ src/auto/func_ov123_020d16ec.cpp:
 src/auto/func_ov123_020d1738.cpp:
     complete
     .text       start:0x020d1738 end:0x020d17dc
+
+src/auto/func_ov123_0208b560.c:
+    complete
+    .text       start:0x0208b560 end:0x0208b62c
+
+src/auto/func_ov123_020870d0.c:
+    complete
+    .text       start:0x020870d0 end:0x02087208

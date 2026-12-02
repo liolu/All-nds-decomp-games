@@ -217,7 +217,7 @@ src/donor/_dfltu.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
 src/donor/sqrt.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/donor/_f2d.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
 src/donor/func_0202d458.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
-src/donor/func_0202d478.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/_s32_div_f.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
 src/donor/func_0202ddc8.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
 src/donor/func_0202dddc.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
 src/donor/func_0202ddf0.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
@@ -3596,3 +3596,6 @@ src/auto/func_ov123_020d06a0.cpp 2.0/sp1p5
 src/auto/func_ov123_020d1244.c 2.0/sp1p5
 src/auto/func_ov123_020d16ec.cpp 2.0/sp1p5
 src/auto/func_ov123_020d1738.cpp 2.0/sp1p5
+src/auto/func_ov123_0208b560.c 1.2/sp3 -flag no-opt_propagation
+src/auto/func_ov004_020c6820.cpp 2.0/sp1p5
+src/auto/func_ov123_020870d0.c 1.2/sp3
