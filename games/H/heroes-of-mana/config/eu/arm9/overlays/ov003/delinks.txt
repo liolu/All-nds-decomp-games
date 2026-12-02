@@ -2564,9 +2564,6 @@ src/data/ov003_profrec_020a79a0.c:
 
 
 
-src/data/ov003_profrec_020a7a94.c:
-    complete
-    .data       start:0x020a7a94 end:0x020a7ab0
 
 
 
@@ -3372,13 +3369,7 @@ src/data/ov003_profrec_020ab470.c:
 
 
 
-src/data/ov003_profrec_020ab4e4.c:
-    complete
-    .data       start:0x020ab4e4 end:0x020ab4fc
 
-src/data/ov003_profrec_020ab4fc.c:
-    complete
-    .data       start:0x020ab4fc end:0x020ab510
 
 
 
@@ -10373,3 +10364,18 @@ src/data/ov003_profpad_020aa677.c:
 src/data/ov003_profpad_020a7afe.c:
     complete
     .data       start:0x020a7afe end:0x020a7b00
+
+src/auto/PutAll_HaibokuJouken.c:
+    complete
+    .text       start:0x02088f08 end:0x02088fe4
+    .data       start:0x020ab4e4 end:0x020ab4fc
+
+src/auto/PutAll_SyouriJouken.c:
+    complete
+    .text       start:0x02088fe4 end:0x020890c0
+    .data       start:0x020ab4fc end:0x020ab510
+
+src/auto/deleteObjCharDataInVBlank.c:
+    complete
+    .text       start:0x0205441c end:0x02054504
+    .data       start:0x020a7a94 end:0x020a7ab0

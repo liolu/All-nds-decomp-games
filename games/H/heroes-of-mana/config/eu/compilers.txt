@@ -3599,3 +3599,9 @@ src/auto/func_ov123_020d1738.cpp 2.0/sp1p5
 src/auto/func_ov123_0208b560.c 1.2/sp3 -flag no-opt_propagation
 src/auto/func_ov004_020c6820.cpp 2.0/sp1p5
 src/auto/func_ov123_020870d0.c 1.2/sp3
+src/auto/func_ov123_0207ff14.c 1.2/sp3
+src/auto/func_ov123_020cf0f0.c 2.0/sp1p5 -flag no-opt_propagation
+src/auto/PutAll_HaibokuJouken.c 2.0/sp1p5 -profile
+src/auto/PutAll_SyouriJouken.c 2.0/sp1p5 -profile
+src/auto/deleteObjCharDataInVBlank.c 2.0/sp1p5 -profile
+src/auto/func_ov004_020b9640.cpp 2.0/sp1p5
