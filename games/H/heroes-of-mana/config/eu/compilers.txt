@@ -3527,3 +3527,72 @@ src/auto/func_ov123_020a9e20.c 1.2/sp2p3 -thumb
 src/auto/func_ov123_020b1af4.c 1.2/sp3
 src/auto/func_ov123_020b1b90.c 1.2/sp3
 src/auto/func_ov123_020b1c2c.c 1.2/sp3
+src/auto/UpDateParamVSByChild.c 2.0/sp1p5 -flag no-opt_propagation -profile
+src/auto/CheckAreaMapMaskDot.c 2.0/sp1p5 -profile
+src/auto/CutAndMakePolygon.c 2.0/sp1p5 -profile
+src/auto/GetGridKazuFromKiseki.c 2.0/sp1p5 -profile
+src/auto/KeepMaxChr.c 2.0/sp1p5 -profile
+src/auto/MakePolygon.c 2.0/sp1p5 -profile
+src/auto/OneSyncUpDate.c 2.0/sp1p5 -profile
+src/auto/ReleaseWirelessIconPal.c 2.0/sp1p5 -profile
+src/auto/ResetWirelessIconBit.c 2.0/sp1p5 -profile
+src/auto/SetFlyArmTexAndPal.c 2.0/sp1p5 -profile
+src/auto/SetHitMarkTexAndPal.c 2.0/sp1p5 -profile
+src/auto/StopAllAikyoEffect.c 2.0/sp1p5 -profile
+src/auto/TG_objLookObj_withRelay.c 2.0/sp1p5 -profile
+src/auto/TensouOam.c 2.0/sp1p5 -profile
+src/auto/func_ov004_020ba2bc.c 2.0/sp1p5
+src/auto/func_ov004_020c6434.c 2.0/sp1p5
+src/auto/func_ov004_020c7c3c.cpp 2.0/sp1p5
+src/auto/func_ov004_020ca538.cpp 2.0/sp1p5
+src/auto/func_ov032_020d3e5c.c 2.0/sp1p5
+src/auto/func_ov107_020e0690.c 2.0/sp1p5
+src/auto/func_ov111_020e6c44.c 2.0/sp1p5
+src/auto/func_ov111_020e75bc.c 2.0/sp1p5
+src/auto/func_ov112_020e191c.c 2.0/sp1p5
+src/auto/func_ov112_020e1cf4.c 2.0/sp1p5
+src/auto/func_ov112_020e975c.c 2.0/sp1p5
+src/auto/func_ov112_020e9858.c 2.0/sp1p5
+src/auto/func_ov113_020e1e0c.c 2.0/sp1p5
+src/auto/func_ov114_020e39c8.c 2.0/sp1p5
+src/auto/func_ov114_020e3d20.c 2.0/sp1p5
+src/auto/func_ov115_020e629c.c 2.0/sp1p5
+src/auto/func_ov116_020e2764.c 2.0/sp1p5
+src/auto/func_ov117_020e5474.c 2.0/sp1p5 -flag no-opt_strength_reduction
+src/auto/func_ov119_020ef764.c 2.0/sp1p5
+src/auto/func_ov120_020eb63c.c 2.0/sp1p5
+src/auto/func_ov123_020671dc.c 1.2/sp2p3
+src/auto/func_ov123_0206f900.c 1.2/sp2p3
+src/auto/func_ov123_02071430.c 1.2/sp2p3
+src/auto/func_ov123_02078998.c 1.2/sp2p3
+src/auto/func_ov123_0207be1c.c 1.2/sp3
+src/auto/func_ov123_0207dff4.c 1.2/sp3
+src/auto/func_ov123_0207e5e0.c 1.2/sp3
+src/auto/func_ov123_020858fc.c 1.2/sp3
+src/auto/func_ov123_020886f0.c 1.2/sp3
+src/auto/func_ov123_02088a1c.c 1.2/sp3
+src/auto/func_ov123_02089754.c 1.2/sp3 -flag no-opt_propagation
+src/auto/func_ov123_0208b074.c 1.2/sp3
+src/auto/func_ov123_0208d2f8.c 1.2/sp3
+src/auto/func_ov123_0208db64.c 1.2/sp3 -flag no-opt_propagation
+src/auto/func_ov123_0208e528.c 1.2/sp3
+src/auto/func_ov123_0208fa80.c 1.2/sp3 -flag no-opt_propagation
+src/auto/func_ov123_020902e0.c 1.2/sp3
+src/auto/func_ov123_02090744.c 1.2/sp3
+src/auto/func_ov123_02090db4.c 1.2/sp3
+src/auto/func_ov123_0209c2ac.c 1.2/sp3
+src/auto/func_ov123_0209c8f8.c 1.2/sp3
+src/auto/func_ov123_0209dc90.c 2.0/sp1p5 -flag no-opt_propagation
+src/auto/func_ov123_020ab12c.c 1.2/sp2p3 -thumb
+src/auto/func_ov123_020ad96c.c 1.2/sp3
+src/auto/func_ov123_020b120c.c 1.2/sp3
+src/auto/func_ov123_020b86b8.c 1.2/sp3
+src/auto/func_ov123_020b8ee8.c 1.2/sp3
+src/auto/func_ov123_020c6298.c 1.2/sp3
+src/auto/func_ov123_020c645c.c 1.2/sp3
+src/auto/func_ov123_020cd13c.c 2.0/sp1p5
+src/auto/func_ov123_020cfe08.c 2.0/sp1p5 -O2,p
+src/auto/func_ov123_020d06a0.cpp 2.0/sp1p5
+src/auto/func_ov123_020d1244.c 2.0/sp1p5
+src/auto/func_ov123_020d16ec.cpp 2.0/sp1p5
+src/auto/func_ov123_020d1738.cpp 2.0/sp1p5

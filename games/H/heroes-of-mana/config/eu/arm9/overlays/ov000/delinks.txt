@@ -241,9 +241,6 @@ src/data/ov000_profrec_0205052c.c:
     complete
     .data       start:0x0205052c end:0x02050544
 
-src/data/ov000_profrec_02050544.c:
-    complete
-    .data       start:0x02050544 end:0x0205055c
 
 
 
@@ -1004,3 +1001,8 @@ src/data/ov000_profpad_02051385.c:
 src/data/ov000_profpad_0205135b.c:
     complete
     .data       start:0x0205135b end:0x0205135c
+
+src/auto/UpDateParamVSByChild.c:
+    complete
+    .text       start:0x02043fb4 end:0x02044060
+    .data       start:0x02050544 end:0x0205055c

@@ -2570,9 +2570,6 @@ src/data/ov003_profrec_020a7a94.c:
 
 
 
-src/data/ov003_profrec_020a7af4.c:
-    complete
-    .data       start:0x020a7af4 end:0x020a7b00
 
 src/data/ov003_profrec_020a7b00.c:
     complete
@@ -3041,17 +3038,11 @@ src/data/ov003_profrec_020a9ac4.c:
     complete
     .data       start:0x020a9ac4 end:0x020a9ad8
 
-src/data/ov003_profrec_020a9ad8.c:
-    complete
-    .data       start:0x020a9ad8 end:0x020a9af0
 
 src/data/ov003_profrec_020a9af0.c:
     complete
     .data       start:0x020a9af0 end:0x020a9b04
 
-src/data/ov003_profrec_020a9b04.c:
-    complete
-    .data       start:0x020a9b04 end:0x020a9b1c
 
 
 
@@ -3067,17 +3058,11 @@ src/data/ov003_profrec_020a9cd0.c:
     complete
     .data       start:0x020a9cd0 end:0x020a9ce0
 
-src/data/ov003_profrec_020a9ce0.c:
-    complete
-    .data       start:0x020a9ce0 end:0x020a9cf4
 
 src/data/ov003_profrec_020a9cf4.c:
     complete
     .data       start:0x020a9cf4 end:0x020a9d04
 
-src/data/ov003_profrec_020a9d18.c:
-    complete
-    .data       start:0x020a9d18 end:0x020a9d24
 
 
 
@@ -3091,9 +3076,6 @@ src/data/ov003_profrec_020a9d68.c:
     .data       start:0x020a9d68 end:0x020a9d7c
 
 
-src/data/ov003_profrec_020a9d90.c:
-    complete
-    .data       start:0x020a9d90 end:0x020a9da8
 
 
 
@@ -3168,9 +3150,6 @@ src/data/ov003_profrec_020aa284.c:
     .data       start:0x020aa284 end:0x020aa294
 
 
-src/data/ov003_profrec_020aa2bc.c:
-    complete
-    .data       start:0x020aa2bc end:0x020aa2cc
 
 
 
@@ -3189,9 +3168,6 @@ src/data/ov003_profrec_020aa3b8.c:
     complete
     .data       start:0x020aa3b8 end:0x020aa3cc
 
-src/data/ov003_profrec_020aa3cc.c:
-    complete
-    .data       start:0x020aa3cc end:0x020aa3e0
 
 
 
@@ -3217,9 +3193,6 @@ src/data/ov003_profrec_020aa64c.c:
     complete
     .data       start:0x020aa64c end:0x020aa664
 
-src/data/ov003_profrec_020aa664.c:
-    complete
-    .data       start:0x020aa664 end:0x020aa678
 
 
 
@@ -3285,9 +3258,6 @@ src/data/ov003_profrec_020aac08.c:
     complete
     .data       start:0x020aac08 end:0x020aac28
 
-src/data/ov003_profrec_020aac28.c:
-    complete
-    .data       start:0x020aac28 end:0x020aac34
 
 
 
@@ -3416,9 +3386,6 @@ src/data/ov003_profrec_020ab4fc.c:
 
 
 
-src/data/ov003_profrec_020ab66c.c:
-    complete
-    .data       start:0x020ab66c end:0x020ab680
 
 
 src/data/ov003_profrec_020ab690.c:
@@ -3503,9 +3470,6 @@ src/data/ov003_profrec_020ab9a8.c:
     complete
     .data       start:0x020ab9a8 end:0x020ab9b4
 
-src/data/ov003_profrec_020ab9b4.c:
-    complete
-    .data       start:0x020ab9b4 end:0x020ab9c8
 
 
 src/data/ov003_profrec_020ab9ec.c:
@@ -3741,9 +3705,6 @@ src/data/ov003_profrec_020ad268.c:
     complete
     .data       start:0x020ad268 end:0x020ad288
 
-src/data/ov003_profrec_020ad288.c:
-    complete
-    .data       start:0x020ad288 end:0x020ad2a0
 
 
 
@@ -10311,3 +10272,68 @@ src/data/ov003_profpad_020a89d2.c:
 src/data/ov003_profpad_020a8e8f.c:
     complete
     .data       start:0x020a8e8f end:0x020a8e90
+
+src/auto/CheckAreaMapMaskDot.c:
+    complete
+    .text       start:0x02079668 end:0x02079738
+    .data       start:0x020aa3cc end:0x020aa3e0
+
+src/auto/CutAndMakePolygon.c:
+    complete
+    .text       start:0x02071c4c end:0x02071d24
+    .data       start:0x020a9ce0 end:0x020a9cf4
+
+src/auto/GetGridKazuFromKiseki.c:
+    complete
+    .text       start:0x020735d0 end:0x02073650
+    .data       start:0x020a9d90 end:0x020a9da8
+
+src/auto/KeepMaxChr.c:
+    complete
+    .text       start:0x020804e4 end:0x020805ac
+    .data       start:0x020aac28 end:0x020aac34
+
+src/auto/MakePolygon.c:
+    complete
+    .text       start:0x020722cc end:0x02072654
+    .data       start:0x020a9d18 end:0x020a9d24
+
+src/auto/OneSyncUpDate.c:
+    complete
+    .text       start:0x02077d04 end:0x02078074
+    .data       start:0x020aa2bc end:0x020aa2cc
+
+src/auto/ReleaseWirelessIconPal.c:
+    complete
+    .text       start:0x02070f10 end:0x02070fac
+    .data       start:0x020a9ad8 end:0x020a9af0
+
+src/auto/ResetWirelessIconBit.c:
+    complete
+    .text       start:0x020710dc end:0x02071178
+    .data       start:0x020a9b04 end:0x020a9b1c
+
+src/auto/SetFlyArmTexAndPal.c:
+    complete
+    .text       start:0x02089a24 end:0x02089cd0
+    .data       start:0x020ab66c end:0x020ab680
+
+src/auto/SetHitMarkTexAndPal.c:
+    complete
+    .text       start:0x0208f55c end:0x0208f6c4
+    .data       start:0x020ab9b4 end:0x020ab9c8
+
+src/auto/StopAllAikyoEffect.c:
+    complete
+    .text       start:0x0207b018 end:0x0207b0d8
+    .data       start:0x020aa664 end:0x020aa678
+
+src/auto/TG_objLookObj_withRelay.c:
+    complete
+    .text       start:0x020a1bd4 end:0x020a1ca8
+    .data       start:0x020ad288 end:0x020ad2a0
+
+src/auto/TensouOam.c:
+    complete
+    .text       start:0x020545cc end:0x020548c4
+    .data       start:0x020a7af4 end:0x020a7b00
