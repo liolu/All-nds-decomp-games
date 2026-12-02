@@ -10368,7 +10368,7 @@ src/data/ov003_profpad_020a7afe.c:
 src/auto/PutAll_HaibokuJouken.c:
     complete
     .text       start:0x02088f08 end:0x02088fe4
-    .data       start:0x020ab4e4 end:0x020ab4fc
+    .data       start:0x020ab4e4 end:0x020ab4f9
 
 src/auto/PutAll_SyouriJouken.c:
     complete
@@ -10378,4 +10378,12 @@ src/auto/PutAll_SyouriJouken.c:
 src/auto/deleteObjCharDataInVBlank.c:
     complete
     .text       start:0x0205441c end:0x02054504
-    .data       start:0x020a7a94 end:0x020a7ab0
+    .data       start:0x020a7a94 end:0x020a7aae
+
+src/data/ov003_profpad_020ab4f9.c:
+    complete
+    .data       start:0x020ab4f9 end:0x020ab4fc
+
+src/data/ov003_profpad_020a7aae.c:
+    complete
+    .data       start:0x020a7aae end:0x020a7ab0
