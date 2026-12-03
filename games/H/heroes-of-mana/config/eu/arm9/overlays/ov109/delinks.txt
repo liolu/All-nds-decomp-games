@@ -117,9 +117,6 @@ src/auto/changeMoveLeftOneChar.c:
 
 
 
-src/data/ov109_profrec_020e9be8.c:
-    complete
-    .data       start:0x020e9be8 end:0x020e9bfc
 
 
 
@@ -160,9 +157,6 @@ src/data/ov109_profrec_020e9de0.c:
     .data       start:0x020e9de0 end:0x020e9df4
 
 
-src/data/ov109_profrec_020e9e0c.c:
-    complete
-    .data       start:0x020e9e0c end:0x020e9e20
 
 src/data/ov109_profrec_020e9e20.c:
     complete
@@ -819,3 +813,13 @@ src/data/ov109_profpad_020e9b8d.c:
 src/data/ov109_profpad_020e9dde.c:
     complete
     .data       start:0x020e9dde end:0x020e9de0
+
+src/auto/IconPalTransInShip.c:
+    complete
+    .text       start:0x020e3160 end:0x020e32b8
+    .data       start:0x020e9be8 end:0x020e9bfc
+
+src/auto/SetUpFactoryData.c:
+    complete
+    .text       start:0x020e4eb0 end:0x020e5000
+    .data       start:0x020e9e0c end:0x020e9e20

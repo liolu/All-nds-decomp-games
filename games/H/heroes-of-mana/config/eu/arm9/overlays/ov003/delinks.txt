@@ -2541,9 +2541,6 @@ src/data/ov003_profrec_020a629c.c:
 
 
 
-src/data/ov003_profrec_020a7900.c:
-    complete
-    .data       start:0x020a7900 end:0x020a7910
 
 
 
@@ -2568,9 +2565,6 @@ src/data/ov003_profrec_020a79a0.c:
 
 
 
-src/data/ov003_profrec_020a7b00.c:
-    complete
-    .data       start:0x020a7b00 end:0x020a7b10
 
 src/data/ov003_profrec_020a7b10.c:
     complete
@@ -2616,9 +2610,6 @@ src/data/ov003_profrec_020a7fd4.c:
 
 
 
-src/data/ov003_profrec_020a802c.c:
-    complete
-    .data       start:0x020a802c end:0x020a8038
 
 
 src/data/ov003_profrec_020a8068.c:
@@ -2828,9 +2819,6 @@ src/data/ov003_profrec_020a8cb8.c:
 
 
 
-src/data/ov003_profrec_020a8d00.c:
-    complete
-    .data       start:0x020a8d00 end:0x020a8d20
 
 
 
@@ -2892,9 +2880,6 @@ src/data/ov003_profrec_020a90b8.c:
     .data       start:0x020a90b8 end:0x020a90cc
 
 
-src/data/ov003_profrec_020a90e4.c:
-    complete
-    .data       start:0x020a90e4 end:0x020a90fc
 
 
 
@@ -3031,14 +3016,8 @@ src/data/ov003_profrec_020a9aac.c:
     complete
     .data       start:0x020a9aac end:0x020a9ac4
 
-src/data/ov003_profrec_020a9ac4.c:
-    complete
-    .data       start:0x020a9ac4 end:0x020a9ad8
 
 
-src/data/ov003_profrec_020a9af0.c:
-    complete
-    .data       start:0x020a9af0 end:0x020a9b04
 
 
 
@@ -3315,14 +3294,8 @@ src/data/ov003_profrec_020ab098.c:
     .data       start:0x020ab098 end:0x020ab0a8
 
 
-src/data/ov003_profrec_020ab0b8.c:
-    complete
-    .data       start:0x020ab0b8 end:0x020ab0cc
 
 
-src/data/ov003_profrec_020ab0ec.c:
-    complete
-    .data       start:0x020ab0ec end:0x020ab100
 
 
 
@@ -3430,9 +3403,6 @@ src/data/ov003_profrec_020ab8bc.c:
     .data       start:0x020ab8bc end:0x020ab8d4
 
 
-src/data/ov003_profrec_020ab8e0.c:
-    complete
-    .data       start:0x020ab8e0 end:0x020ab8f0
 
 src/data/ov003_profrec_020ab8f0.c:
     complete
@@ -3537,9 +3507,6 @@ src/data/ov003_profrec_020abe14.c:
 
 
 
-src/data/ov003_profrec_020abe48.c:
-    complete
-    .data       start:0x020abe48 end:0x020abe60
 
 src/data/ov003_profrec_020abe60.c:
     complete
@@ -3751,9 +3718,6 @@ src/data/ov003_profrec_020ae9d8.c:
     complete
     .data       start:0x020ae9d8 end:0x020ae9e8
 
-src/data/ov003_profrec_020aea5c.c:
-    complete
-    .data       start:0x020aea5c end:0x020aea68
 
 src/data/ov003_data_020a70cc.c:
     complete
@@ -10387,3 +10351,63 @@ src/data/ov003_profpad_020ab4f9.c:
 src/data/ov003_profpad_020a7aae.c:
     complete
     .data       start:0x020a7aae end:0x020a7ab0
+
+src/auto/searchUnitNumberInKuni.c:
+    complete
+    .text       start:0x02068c54 end:0x02068d44
+    .data       start:0x020a90e4 end:0x020a90fc
+
+src/auto/CheckOneYOKOline4fly.c:
+    complete
+    .text       start:0x0209504c end:0x02095168
+    .data       start:0x020abe48 end:0x020abe60
+
+src/auto/SetWirelessIconPal.c:
+    complete
+    .text       start:0x02070e00 end:0x02070f10
+    .data       start:0x020a9ac4 end:0x020a9ad8
+
+src/auto/GetDisPosByDire.c:
+    complete
+    .text       start:0x0208da14 end:0x0208db44
+    .data       start:0x020ab8e0 end:0x020ab8f0
+
+src/auto/RedrawGaiaStoneKazu.c:
+    complete
+    .text       start:0x02085bf8 end:0x02085d28
+    .data       start:0x020ab0ec end:0x020ab100
+
+src/auto/RedrawTrentSeedKazu.c:
+    complete
+    .text       start:0x0208592c end:0x02085a5c
+    .data       start:0x020ab0b8 end:0x020ab0cc
+
+src/auto/SetWirelessIconBit.c:
+    complete
+    .text       start:0x02070fac end:0x020710dc
+    .data       start:0x020a9af0 end:0x020a9b04
+
+src/auto/objSetDistanceForOrderForSelObj.c:
+    complete
+    .text       start:0x020652bc end:0x02065404
+    .data       start:0x020a8d00 end:0x020a8d20
+
+src/auto/setPutObjData.c:
+    complete
+    .text       start:0x020548c4 end:0x02054a04
+    .data       start:0x020a7b00 end:0x020a7b10
+
+src/auto/MoveColorRoll.c:
+    complete
+    .text       start:0x0205358c end:0x020536e4
+    .data       start:0x020a7900 end:0x020a7910
+
+src/auto/OnceDrawObj.c:
+    complete
+    .text       start:0x02057c8c end:0x02057dec
+    .data       start:0x020a802c end:0x020a8038
+
+src/auto/WH_Finalize.c:
+    complete
+    .text       start:0x020a5174 end:0x020a52d0
+    .data       start:0x020aea5c end:0x020aea68
