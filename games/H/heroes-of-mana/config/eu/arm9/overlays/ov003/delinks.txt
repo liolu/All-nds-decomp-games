@@ -2516,9 +2516,6 @@ src/data/ov003_data_020ad768.c:
 
 
 
-src/data/ov003_profrec_020a629c.c:
-    complete
-    .data       start:0x020a629c end:0x020a62bc
 
 
 
@@ -2566,9 +2563,6 @@ src/data/ov003_profrec_020a79a0.c:
 
 
 
-src/data/ov003_profrec_020a7b10.c:
-    complete
-    .data       start:0x020a7b10 end:0x020a7b20
 
 
 
@@ -2612,9 +2606,6 @@ src/data/ov003_profrec_020a7fd4.c:
 
 
 
-src/data/ov003_profrec_020a8068.c:
-    complete
-    .data       start:0x020a8068 end:0x020a8078
 
 src/data/ov003_profrec_020a8078.c:
     complete
@@ -2778,9 +2769,6 @@ src/data/ov003_profrec_020a880c.c:
 
 
 
-src/data/ov003_profrec_020a8a08.c:
-    complete
-    .data       start:0x020a8a08 end:0x020a8a1c
 
 
 
@@ -2839,9 +2827,6 @@ src/data/ov003_profrec_020a8dcc.c:
     .data       start:0x020a8dcc end:0x020a8ddc
 
 
-src/data/ov003_profrec_020a8e08.c:
-    complete
-    .data       start:0x020a8e08 end:0x020a8e18
 
 
 
@@ -2872,9 +2857,6 @@ src/data/ov003_profrec_020a9004.c:
 
 
 
-src/data/ov003_profrec_020a90b8.c:
-    complete
-    .data       start:0x020a90b8 end:0x020a90cc
 
 
 
@@ -2889,14 +2871,8 @@ src/data/ov003_profrec_020a9164.c:
 
 
 
-src/data/ov003_profrec_020a91c4.c:
-    complete
-    .data       start:0x020a91c4 end:0x020a91dc
 
 
-src/data/ov003_profrec_020a91f0.c:
-    complete
-    .data       start:0x020a91f0 end:0x020a91fc
 
 
 
@@ -2909,9 +2885,6 @@ src/data/ov003_profrec_020a929c.c:
     complete
     .data       start:0x020a929c end:0x020a92b8
 
-src/data/ov003_profrec_020a92b8.c:
-    complete
-    .data       start:0x020a92b8 end:0x020a92cc
 
 
 
@@ -2976,9 +2949,6 @@ src/data/ov003_profrec_020a98d0.c:
     complete
     .data       start:0x020a98d0 end:0x020a98e8
 
-src/data/ov003_profrec_020a98e8.c:
-    complete
-    .data       start:0x020a98e8 end:0x020a98f8
 
 
 
@@ -3097,9 +3067,6 @@ src/data/ov003_profrec_020aa08c.c:
 
 
 
-src/data/ov003_profrec_020aa0dc.c:
-    complete
-    .data       start:0x020aa0dc end:0x020aa0ec
 
 
 
@@ -3143,9 +3110,6 @@ src/data/ov003_profrec_020aa3b8.c:
 
 
 
-src/data/ov003_profrec_020aa474.c:
-    complete
-    .data       start:0x020aa474 end:0x020aa488
 
 
 
@@ -3156,9 +3120,6 @@ src/data/ov003_profrec_020aa474.c:
 
 
 
-src/data/ov003_profrec_020aa64c.c:
-    complete
-    .data       start:0x020aa64c end:0x020aa664
 
 
 
@@ -3247,9 +3208,6 @@ src/data/ov003_profrec_020aae08.c:
 
 
 
-src/data/ov003_profrec_020aae58.c:
-    complete
-    .data       start:0x020aae58 end:0x020aae7c
 
 src/data/ov003_profrec_020aae9c.c:
     complete
@@ -3311,9 +3269,6 @@ src/data/ov003_profrec_020ab218.c:
     .data       start:0x020ab218 end:0x020ab22c
 
 
-src/data/ov003_profrec_020ab270.c:
-    complete
-    .data       start:0x020ab270 end:0x020ab280
 
 
 
@@ -3405,9 +3360,6 @@ src/data/ov003_profrec_020ab91c.c:
 
 
 
-src/data/ov003_profrec_020ab964.c:
-    complete
-    .data       start:0x020ab964 end:0x020ab970
 
 
 
@@ -3421,9 +3373,6 @@ src/data/ov003_profrec_020ab9a8.c:
 
 
 
-src/data/ov003_profrec_020ab9ec.c:
-    complete
-    .data       start:0x020ab9ec end:0x020aba00
 
 
 src/data/ov003_profrec_020aba20.c:
@@ -10455,3 +10404,88 @@ src/data/ov003_profpad_020a8543.c:
 src/data/ov003_profpad_020aa5c5.c:
     complete
     .data       start:0x020aa5c5 end:0x020aa5c8
+
+src/auto/choiceUnitDataForVS.c:
+    complete
+    .text       start:0x02079d14 end:0x02079e78
+    .data       start:0x020aa474 end:0x020aa488
+
+src/auto/NoAnimeTexToVram.c:
+    complete
+    .text       start:0x02062be0 end:0x02062d5c
+    .data       start:0x020a8a08 end:0x020a8a1c
+
+src/auto/RestoreModelTextureAndPalette.c:
+    complete
+    .text       start:0x02051e04 end:0x02051f98
+    .data       start:0x020a629c end:0x020a62bc
+
+src/auto/setPutObjData2.c:
+    complete
+    .text       start:0x02054a04 end:0x02054b9c
+    .data       start:0x020a7b10 end:0x020a7b20
+
+src/auto/BuildHouse.c:
+    complete
+    .text       start:0x02069a18 end:0x02069bdc
+    .data       start:0x020a91f0 end:0x020a91fc
+
+src/auto/AutoRecoveryHP.c:
+    complete
+    .text       start:0x02066230 end:0x02066424
+    .data       start:0x020a8e08 end:0x020a8e18
+
+src/auto/EffectEndCallBackForAna.c:
+    complete
+    .text       start:0x0207ae38 end:0x0207b018
+    .data       start:0x020aa64c end:0x020aa664
+
+src/auto/SetObjsOnOff.c:
+    complete
+    .text       start:0x02057f28 end:0x0205810c
+    .data       start:0x020a8068 end:0x020a8078
+
+src/auto/DrawLine.c:
+    complete
+    .text       start:0x0208e7dc end:0x0208ea74
+    .data       start:0x020ab964 end:0x020ab970
+
+src/auto/SetOneHitMarkWork.c:
+    complete
+    .text       start:0x0208f784 end:0x0208fa20
+    .data       start:0x020ab9ec end:0x020aba00
+
+src/auto/GetCanBuildHouseDetail.c:
+    complete
+    .text       start:0x020694e4 end:0x02069838
+    .data       start:0x020a91c4 end:0x020a91dc
+
+src/auto/SetTEST_Model.c:
+    complete
+    .text       start:0x020762b0 end:0x02076604
+    .data       start:0x020aa0dc end:0x020aa0ec
+
+src/auto/setOneAooByUD_ST.c:
+    complete
+    .text       start:0x02068778 end:0x02068ab0
+    .data       start:0x020a90b8 end:0x020a90cc
+
+src/auto/AddMap_Objects.c:
+    complete
+    .text       start:0x0206e7f0 end:0x0206eb78
+    .data       start:0x020a98e8 end:0x020a98f8
+
+src/auto/PutNikoCyanIcon.c:
+    complete
+    .text       start:0x02086f18 end:0x02087290
+    .data       start:0x020ab270 end:0x020ab280
+
+src/auto/SortieCheckFromShip.c:
+    complete
+    .text       start:0x0206ace8 end:0x0206b064
+    .data       start:0x020a92b8 end:0x020a92cc
+
+src/auto/MomentTouchPanelActionByGameOver.c:
+    complete
+    .text       start:0x02081f0c end:0x02082298
+    .data       start:0x020aae58 end:0x020aae7c

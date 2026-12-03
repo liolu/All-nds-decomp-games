@@ -133,14 +133,8 @@ src/data/ov109_profrec_020e9c4c.c:
 
 
 
-src/data/ov109_profrec_020e9cc4.c:
-    complete
-    .data       start:0x020e9cc4 end:0x020e9cdc
 
 
-src/data/ov109_profrec_020e9cf4.c:
-    complete
-    .data       start:0x020e9cf4 end:0x020e9d08
 
 
 
@@ -831,3 +825,13 @@ src/data/ov109_profpad_020e9bfb.c:
 src/data/ov109_profpad_020e9e1d.c:
     complete
     .data       start:0x020e9e1d end:0x020e9e20
+
+src/auto/PutIconListWinInShip.c:
+    complete
+    .text       start:0x020e3e3c end:0x020e3fd8
+    .data       start:0x020e9cc4 end:0x020e9cdc
+
+src/auto/PutCommonIconInShip.c:
+    complete
+    .text       start:0x020e40e4 end:0x020e440c
+    .data       start:0x020e9cf4 end:0x020e9d08

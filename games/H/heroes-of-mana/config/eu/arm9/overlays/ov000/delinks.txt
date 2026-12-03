@@ -264,9 +264,6 @@ src/data/ov000_profrec_0205052c.c:
 
 
 
-src/data/ov000_profrec_020508b8.c:
-    complete
-    .data       start:0x020508b8 end:0x020508cc
 
 
 
@@ -302,9 +299,6 @@ src/data/ov000_profrec_020510d0.c:
 
 
 
-src/data/ov000_profrec_02051160.c:
-    complete
-    .data       start:0x02051160 end:0x02051170
 
 src/data/ov000_profrec_02051170.c:
     complete
@@ -373,9 +367,6 @@ src/data/ov000_profrec_02051428.c:
     complete
     .data       start:0x02051428 end:0x0205143c
 
-src/data/ov000_profrec_0205143c.c:
-    complete
-    .data       start:0x0205143c end:0x02051454
 
 
 
@@ -1024,3 +1015,18 @@ src/data/ov000_profpad_020514d2.c:
 src/data/ov000_profpad_0205147f.c:
     complete
     .data       start:0x0205147f end:0x02051480
+
+src/auto/FaceReleaseInMessage.c:
+    complete
+    .text       start:0x0204ec54 end:0x0204edc0
+    .data       start:0x0205143c end:0x02051454
+
+src/auto/GetFilePosForSkana.c:
+    complete
+    .text       start:0x02046ae0 end:0x02046c74
+    .data       start:0x020508b8 end:0x020508cc
+
+src/auto/MesFrameChrLoad.c:
+    complete
+    .text       start:0x0204a310 end:0x0204a4d4
+    .data       start:0x02051160 end:0x02051170

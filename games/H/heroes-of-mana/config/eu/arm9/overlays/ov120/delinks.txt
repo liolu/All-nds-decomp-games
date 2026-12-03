@@ -447,3 +447,11 @@ src/auto/func_ov120_020eb63c.c:
 src/auto/func_ov120_020ef4ec.c:
     complete
     .text       start:0x020ef4ec end:0x020ef8cc
+
+src/auto/func_ov120_020ed39c.c:
+    complete
+    .text       start:0x020ed39c end:0x020ed530
+
+src/auto/func_ov120_020e9e28.c:
+    complete
+    .text       start:0x020e9e28 end:0x020ea1a8

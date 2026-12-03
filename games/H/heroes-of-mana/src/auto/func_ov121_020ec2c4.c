@@ -1,0 +1,119 @@
+/* compiler: 2.0/sp1p5 */
+#include "m2c.h"
+
+typedef struct Ent {
+    u16 h0;
+    s16 x;
+    s16 y;
+    u16 idx : 10;
+    u16 sz : 2;
+    u16 shape : 2;
+    u16 pad : 2;
+} Ent;
+typedef struct Obj {
+    s32 size;
+    void *ptr;
+    Ent e[0x80];
+    u32 pad;
+} Obj;
+typedef struct Out {
+    u32 w0;
+    u16 h4;
+    u16 pad;
+} Out;
+typedef struct G {
+    u32 pad0;
+    u32 pad4;
+    s32 f8;
+    s32 fc;
+} G;
+
+extern G data_ov121_020f6d60;
+
+typedef struct Str {
+    u8 pad[4];
+    u16 s[10];
+    u16 n;
+} Str;
+typedef struct Sys {
+    u8 pad[0x338];
+    u16 h338;
+} Sys;
+extern Sys *data_ov000_02051550;
+void *ChgNumIPLtoUseFont(u16 *, u16 *, s32 *);
+void setStringToObj(void *, void *, s32, Obj *);
+void OS_FreeToHeap(u32, s32, void *);
+void MIi_CpuCopy16(void *, s32, s32);
+
+s32 func_ov121_020ec2c4(s32 a1, s32 a2, Str *p, s32 mode, u32 flags, Out *out, s32 maxn) {
+    s32 dst;
+    s32 i;
+    u32 at;
+    s32 m;
+    s32 len;
+    s32 v;
+    s32 sh;
+    s32 j2;
+    s32 pal;
+    s32 idx;
+    u32 wd;
+    Obj obj;
+    s32 hv;
+    u8 *buf;
+
+    buf = ChgNumIPLtoUseFont(p->s, p->s + p->n, &len);
+    data_ov000_02051550->h338 |= 2;
+    setStringToObj(buf, buf + len, 2, &obj);
+    data_ov000_02051550->h338 &= ~2;
+    OS_FreeToHeap(0, -1, buf);
+    if (mode == 2) {
+        pal = 0xe;
+    } else {
+        pal = 0xf;
+    }
+    if (!(flags & 1)) {
+        idx                    = data_ov121_020f6d60.f8;
+        data_ov121_020f6d60.f8 = idx + obj.size / 32;
+        dst                    = 0x6400000;
+    } else {
+        idx                    = data_ov121_020f6d60.fc;
+        data_ov121_020f6d60.fc = idx + obj.size / 32;
+        dst                    = 0x6600000;
+    }
+    if (flags & 8) {
+        dst = 0x6808000;
+    }
+    MIi_CpuCopy16(obj.ptr, dst + idx * 32, obj.size);
+    for (i = 0; i < obj.e[0].h0; i++) {
+        if (i >= maxn) {
+            return 0;
+        }
+        hv = (idx + obj.e[i].idx * 4) / 2;
+        wd = ((u32) obj.e[i].sz << 14) | ((u32) obj.e[i].shape << 30);
+        {
+            s32 ty = a2 + obj.e[i].y;
+            s32 tx = a1 + obj.e[i].x;
+            wd     = wd | (ty & 0xff) | ((tx & 0x1ff) << 16);
+        }
+        out[i].w0 = wd;
+        out[i].h4 = hv | (pal << 12);
+    }
+    for (; i < maxn; i++) {
+        out[i].w0 = 0x200;
+        out[i].h4 = 0;
+    }
+    maxn = obj.e[0].h0;
+    m    = 0;
+    for (j2 = 0; j2 < maxn; j2++) {
+        sh = obj.e[j2].shape * 2;
+        if (sh == 0) {
+            sh++;
+        }
+        v = obj.e[j2].x + sh * 8;
+        if (m < v) {
+            m = v;
+        }
+    }
+    OS_FreeToHeap(0, -1, obj.ptr);
+    return -m / 2;
+}

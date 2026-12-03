@@ -3656,3 +3656,81 @@ src/auto/func_ov022_020d0c14.c 2.0/sp1p5 -flag no-opt_loop_invariants
 src/auto/func_ov121_020ef00c.c 2.0/sp1p5 -flag no-opt_loop_invariants
 src/auto/func_ov122_0205a9a0.c 2.0/sp1p5 -flag no-opt_loop_invariants
 src/auto/func_ov123_020d1cf8.c 2.0/sp1
+src/auto/FaceReleaseInMessage.c 2.0/sp1p5 -profile
+src/auto/func_ov123_020690b8.c 1.2/sp2p3
+src/auto/func_ov123_020b97bc.c 1.2/sp3
+src/auto/func_ov123_020c9018.c 1.2/sp3
+src/auto/choiceUnitDataForVS.c 2.0/sp1p5 -profile
+src/auto/func_02002c20.c 2.0/sp1p5
+src/auto/func_ov123_020b7a4c.c 1.2/sp3
+src/auto/NoAnimeTexToVram.c 2.0/sp1p5 -profile
+src/auto/NNSi_SndPlayerMain.c 1.2/sp3
+src/auto/GetFilePosForSkana.c 2.0/sp1p5 -profile
+src/auto/func_ov117_020ecdbc.c 2.0/sp1p5
+src/auto/func_ov120_020ed39c.c 2.0/sp1p5
+src/auto/func_ov123_020991e0.c 1.2/sp3
+src/auto/func_ov123_020a4210.c 1.2/sp3
+src/auto/func_ov123_020c4964.c 1.2/sp3
+src/auto/RestoreModelTextureAndPalette.c 2.0/sp1p5 -profile
+src/auto/PutIconListWinInShip.c 2.0/sp1p5 -profile
+src/auto/func_ov110_020e19c8.c 1.2/sp3
+src/auto/func_ov123_02072504.c 1.2/sp2p3
+src/auto/setPutObjData2.c 2.0/sp1p5 -profile
+src/auto/func_ov116_020e4fac.c 2.0/sp1p5
+src/auto/func_ov123_02074bcc.c 1.2/sp2p3
+src/auto/func_ov123_020c33c8.c 1.2/sp3
+src/auto/MesFrameChrLoad.c 2.0/sp1p5 -profile
+src/auto/func_ov111_020e7634.c 2.0/sp1p5
+src/auto/func_ov123_0206a288.c 1.2/sp3
+src/auto/BuildHouse.c 2.0/sp1p5 -profile
+src/auto/func_ov111_020e7808.c 2.0/sp1p5
+src/auto/func_ov123_0208c8d8.c 1.2/sp3
+src/auto/func_ov123_020b17d8.c 1.2/sp3
+src/auto/AutoRecoveryHP.c 2.0/sp1p5 -profile
+src/auto/EffectEndCallBackForAna.c 2.0/sp1p5 -profile
+src/auto/SetObjsOnOff.c 2.0/sp1p5 -profile
+src/auto/func_ov123_020a77d4.c 1.2/sp2p3 -thumb
+src/auto/func_ov123_020a7ab0.c 1.2/sp2p3 -thumb
+src/auto/func_ov111_020ea1ac.c 2.0/sp1p5
+src/auto/func_ov112_020e4dd8.c 2.0/sp1p5
+src/auto/func_ov119_020ec634.c 2.0/sp1p5
+src/auto/func_ov121_020ec2c4.c 2.0/sp1p5
+src/auto/func_ov122_02056f94.c 2.0/sp1p5
+src/auto/func_ov122_02057574.c 2.0/sp1p5
+src/auto/func_ov123_020c2508.c 1.2/sp3
+src/auto/func_ov121_020ebda8.c 2.0/sp1p5
+src/auto/func_ov122_020544a4.c 2.0/sp1p5
+src/auto/func_ov110_020e2324.c 1.2/sp3
+src/auto/func_ov115_020e6460.c 2.0/sp1p5
+src/auto/func_ov122_02054a6c.c 2.0/sp1p5
+src/auto/DrawLine.c 2.0/sp1p5 -profile
+src/auto/SetOneHitMarkWork.c 2.0/sp1p5 -profile
+src/auto/func_ov122_02059eac.c 2.0/sp1p5
+src/auto/func_ov123_020afd88.c 1.2/sp3
+src/auto/func_ov123_0206d780.c 1.2/sp2p3
+src/auto/func_ov123_02094d64.c 1.2/sp3
+src/auto/func_ov123_020a06e4.c 1.2/sp3
+src/auto/func_ov123_020bc2c0.c 1.2/sp3
+src/auto/func_ov123_020664ec.c 1.2/sp2p3
+src/auto/func_ov123_020b9e60.c 1.2/sp3
+src/auto/GetCanBuildHouseDetail.c 2.0/sp1p5 -profile
+src/auto/SetTEST_Model.c 2.0/sp1p5 -profile
+src/auto/PutCommonIconInShip.c 2.0/sp1p5 -profile
+src/auto/func_ov111_020e15e4.c 2.0/sp1p5
+src/auto/func_ov123_0207c324.c 1.2/sp3
+src/auto/func_ov123_02096d74.c 1.2/sp3
+src/auto/setOneAooByUD_ST.c 2.0/sp1p5 -profile
+src/auto/func_ov114_020e3df0.c 2.0/sp1p5 -O2,p
+src/auto/func_ov115_020e1958.c 2.0/sp1p5
+src/auto/func_ov116_020e3b4c.c 2.0/sp1p5 -O2,p
+src/auto/func_ov117_020e17c8.c 2.0/sp1p5
+src/auto/func_ov118_020e2d0c.c 2.0/sp1p5
+src/auto/func_ov120_020e9e28.c 2.0/sp1p5
+src/auto/AddMap_Objects.c 2.0/sp1p5 -profile
+src/auto/PutNikoCyanIcon.c 2.0/sp1p5 -flag no-opt_strength_reduction -profile
+src/auto/SortieCheckFromShip.c 2.0/sp1p5 -profile
+src/auto/func_ov116_020e17a8.c 2.0/sp1p5
+src/auto/func_ov116_020e23d4.c 2.0/sp1p5
+src/auto/func_ov122_02051c94.c 2.0/sp1p5
+src/auto/func_ov123_020acb70.c 1.2/sp2p3 -thumb
+src/auto/MomentTouchPanelActionByGameOver.c 2.0/sp1p5 -profile

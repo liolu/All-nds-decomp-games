@@ -4992,3 +4992,11 @@ src/auto/NNSi_SndArcStrmMain.c:
 src/auto/NNSi_SndArcLoadBank.c:
     complete
     .text       start:0x02005f58 end:0x020060a0
+
+src/auto/func_02002c20.c:
+    complete
+    .text       start:0x02002c20 end:0x02002d98
+
+src/auto/NNSi_SndPlayerMain.c:
+    complete
+    .text       start:0x020041ec end:0x0200436c

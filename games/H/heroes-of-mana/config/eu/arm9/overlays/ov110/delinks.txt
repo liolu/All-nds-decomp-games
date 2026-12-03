@@ -220,3 +220,11 @@ src/auto/MovieMoveGo.c:
     complete
     .text       start:0x020e3870 end:0x020e3b80
     .data       start:0x020e3dac end:0x020e3db8
+
+src/auto/func_ov110_020e19c8.c:
+    complete
+    .text       start:0x020e19c8 end:0x020e1b6c
+
+src/auto/func_ov110_020e2324.c:
+    complete
+    .text       start:0x020e2324 end:0x020e25f4
