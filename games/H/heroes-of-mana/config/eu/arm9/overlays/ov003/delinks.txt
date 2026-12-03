@@ -10355,17 +10355,17 @@ src/data/ov003_profpad_020a7aae.c:
 src/auto/searchUnitNumberInKuni.c:
     complete
     .text       start:0x02068c54 end:0x02068d44
-    .data       start:0x020a90e4 end:0x020a90fc
+    .data       start:0x020a90e4 end:0x020a90fb
 
 src/auto/CheckOneYOKOline4fly.c:
     complete
     .text       start:0x0209504c end:0x02095168
-    .data       start:0x020abe48 end:0x020abe60
+    .data       start:0x020abe48 end:0x020abe5d
 
 src/auto/SetWirelessIconPal.c:
     complete
     .text       start:0x02070e00 end:0x02070f10
-    .data       start:0x020a9ac4 end:0x020a9ad8
+    .data       start:0x020a9ac4 end:0x020a9ad7
 
 src/auto/GetDisPosByDire.c:
     complete
@@ -10385,7 +10385,7 @@ src/auto/RedrawTrentSeedKazu.c:
 src/auto/SetWirelessIconBit.c:
     complete
     .text       start:0x02070fac end:0x020710dc
-    .data       start:0x020a9af0 end:0x020a9b04
+    .data       start:0x020a9af0 end:0x020a9b03
 
 src/auto/objSetDistanceForOrderForSelObj.c:
     complete
@@ -10395,12 +10395,12 @@ src/auto/objSetDistanceForOrderForSelObj.c:
 src/auto/setPutObjData.c:
     complete
     .text       start:0x020548c4 end:0x02054a04
-    .data       start:0x020a7b00 end:0x020a7b10
+    .data       start:0x020a7b00 end:0x020a7b0e
 
 src/auto/MoveColorRoll.c:
     complete
     .text       start:0x0205358c end:0x020536e4
-    .data       start:0x020a7900 end:0x020a7910
+    .data       start:0x020a7900 end:0x020a790e
 
 src/auto/OnceDrawObj.c:
     complete
@@ -10411,3 +10411,27 @@ src/auto/WH_Finalize.c:
     complete
     .text       start:0x020a5174 end:0x020a52d0
     .data       start:0x020aea5c end:0x020aea68
+
+src/data/ov003_profpad_020a90fb.c:
+    complete
+    .data       start:0x020a90fb end:0x020a90fc
+
+src/data/ov003_profpad_020abe5d.c:
+    complete
+    .data       start:0x020abe5d end:0x020abe60
+
+src/data/ov003_profpad_020a9ad7.c:
+    complete
+    .data       start:0x020a9ad7 end:0x020a9ad8
+
+src/data/ov003_profpad_020a9b03.c:
+    complete
+    .data       start:0x020a9b03 end:0x020a9b04
+
+src/data/ov003_profpad_020a7b0e.c:
+    complete
+    .data       start:0x020a7b0e end:0x020a7b10
+
+src/data/ov003_profpad_020a790e.c:
+    complete
+    .data       start:0x020a790e end:0x020a7910

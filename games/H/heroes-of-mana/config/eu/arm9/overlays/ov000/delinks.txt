@@ -1005,7 +1005,7 @@ src/data/ov000_profpad_02050559.c:
 src/auto/changeFrameUpDown.c:
     complete
     .text       start:0x0204fca0 end:0x0204fddc
-    .data       start:0x020514c0 end:0x020514d4
+    .data       start:0x020514c0 end:0x020514d2
 
 src/auto/ClearFrameInner.c:
     complete
@@ -1015,4 +1015,12 @@ src/auto/ClearFrameInner.c:
 src/auto/PutMessageNextIcon.c:
     complete
     .text       start:0x0204ee20 end:0x0204ef7c
-    .data       start:0x0205146c end:0x02051480
+    .data       start:0x0205146c end:0x0205147f
+
+src/data/ov000_profpad_020514d2.c:
+    complete
+    .data       start:0x020514d2 end:0x020514d4
+
+src/data/ov000_profpad_0205147f.c:
+    complete
+    .data       start:0x0205147f end:0x02051480

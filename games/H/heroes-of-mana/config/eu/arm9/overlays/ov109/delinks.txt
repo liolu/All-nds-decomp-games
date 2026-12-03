@@ -817,9 +817,17 @@ src/data/ov109_profpad_020e9dde.c:
 src/auto/IconPalTransInShip.c:
     complete
     .text       start:0x020e3160 end:0x020e32b8
-    .data       start:0x020e9be8 end:0x020e9bfc
+    .data       start:0x020e9be8 end:0x020e9bfb
 
 src/auto/SetUpFactoryData.c:
     complete
     .text       start:0x020e4eb0 end:0x020e5000
-    .data       start:0x020e9e0c end:0x020e9e20
+    .data       start:0x020e9e0c end:0x020e9e1d
+
+src/data/ov109_profpad_020e9bfb.c:
+    complete
+    .data       start:0x020e9bfb end:0x020e9bfc
+
+src/data/ov109_profpad_020e9e1d.c:
+    complete
+    .data       start:0x020e9e1d end:0x020e9e20
