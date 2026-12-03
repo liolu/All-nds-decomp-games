@@ -3639,3 +3639,20 @@ src/auto/MoveColorRoll.c 2.0/sp1p5 -profile
 src/auto/OnceDrawObj.c 2.0/sp1p5 -profile
 src/auto/WH_Finalize.c 2.0/sp1p5 -profile
 src/auto/func_ov004_020c09b0.cpp 2.0/sp1p5
+src/auto/func_ov111_020ea3e8.c 2.0/sp1p5
+src/auto/func_ov027_020d0d20.c 2.0/sp1p5
+src/auto/func_ov088_020d060c.c 2.0/sp1p5
+src/auto/func_ov111_020e86c4.c 2.0/sp1p5 -flag no-opt_common_subs
+src/auto/func_ov116_020e37bc.c 2.0/sp1p5
+src/auto/func_ov117_020e7ecc.c 2.0/sp1p5
+src/auto/func_ov120_020ef4ec.c 2.0/sp1p5
+src/auto/func_ov123_020a315c.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/auto/func_ov123_020a6a44.c 1.2/sp2p3 -thumb
+src/auto/DrawModelType.c 2.0/sp1p5 -profile
+src/auto/GetVecPlane.c 2.0/sp1p5 -profile
+src/auto/objZahyou2ScreenZahyou.c 2.0/sp1p5 -profile
+src/auto/VsParaUpDown.c 2.0/sp1p5 -profile
+src/auto/func_ov022_020d0c14.c 2.0/sp1p5 -flag no-opt_loop_invariants
+src/auto/func_ov121_020ef00c.c 2.0/sp1p5 -flag no-opt_loop_invariants
+src/auto/func_ov122_0205a9a0.c 2.0/sp1p5 -flag no-opt_loop_invariants
+src/auto/func_ov123_020d1cf8.c 2.0/sp1

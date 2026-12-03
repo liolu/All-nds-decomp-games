@@ -70,3 +70,7 @@ src/data/ov027_rodata_020d253c.c:
 src/auto/func_ov027_020d0a10.c:
     complete
     .text       start:0x020d0a10 end:0x020d0b2c
+
+src/auto/func_ov027_020d0d20.c:
+    complete
+    .text       start:0x020d0d20 end:0x020d253c

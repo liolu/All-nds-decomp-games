@@ -2705,9 +2705,6 @@ src/data/ov003_profrec_020a83b0.c:
 
 
 
-src/data/ov003_profrec_020a852c.c:
-    complete
-    .data       start:0x020a852c end:0x020a8544
 
 src/data/ov003_profrec_020a8544.c:
     complete
@@ -3030,9 +3027,6 @@ src/data/ov003_profrec_020a9c50.c:
 
 
 
-src/data/ov003_profrec_020a9cd0.c:
-    complete
-    .data       start:0x020a9cd0 end:0x020a9ce0
 
 
 src/data/ov003_profrec_020a9cf4.c:
@@ -3161,9 +3155,6 @@ src/data/ov003_profrec_020aa474.c:
 
 
 
-src/data/ov003_profrec_020aa5b8.c:
-    complete
-    .data       start:0x020aa5b8 end:0x020aa5c8
 
 src/data/ov003_profrec_020aa64c.c:
     complete
@@ -3382,9 +3373,6 @@ src/data/ov003_profrec_020ab78c.c:
 
 
 
-src/data/ov003_profrec_020ab7fc.c:
-    complete
-    .data       start:0x020ab7fc end:0x020ab808
 
 
 
@@ -10435,3 +10423,23 @@ src/data/ov003_profpad_020a7b0e.c:
 src/data/ov003_profpad_020a790e.c:
     complete
     .data       start:0x020a790e end:0x020a7910
+
+src/auto/DrawModelType.c:
+    complete
+    .text       start:0x02071a6c end:0x02071c4c
+    .data       start:0x020a9cd0 end:0x020a9ce0
+
+src/auto/GetVecPlane.c:
+    complete
+    .text       start:0x0208c4c4 end:0x0208c70c
+    .data       start:0x020ab7fc end:0x020ab808
+
+src/auto/objZahyou2ScreenZahyou.c:
+    complete
+    .text       start:0x0205cb9c end:0x0205ccf4
+    .data       start:0x020a852c end:0x020a8544
+
+src/auto/VsParaUpDown.c:
+    complete
+    .text       start:0x0207a944 end:0x0207abbc
+    .data       start:0x020aa5b8 end:0x020aa5c8
