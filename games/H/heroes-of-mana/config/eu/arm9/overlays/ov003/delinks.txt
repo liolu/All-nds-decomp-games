@@ -10413,27 +10413,27 @@ src/auto/choiceUnitDataForVS.c:
 src/auto/NoAnimeTexToVram.c:
     complete
     .text       start:0x02062be0 end:0x02062d5c
-    .data       start:0x020a8a08 end:0x020a8a1c
+    .data       start:0x020a8a08 end:0x020a8a19
 
 src/auto/RestoreModelTextureAndPalette.c:
     complete
     .text       start:0x02051e04 end:0x02051f98
-    .data       start:0x020a629c end:0x020a62bc
+    .data       start:0x020a629c end:0x020a62ba
 
 src/auto/setPutObjData2.c:
     complete
     .text       start:0x02054a04 end:0x02054b9c
-    .data       start:0x020a7b10 end:0x020a7b20
+    .data       start:0x020a7b10 end:0x020a7b1f
 
 src/auto/BuildHouse.c:
     complete
     .text       start:0x02069a18 end:0x02069bdc
-    .data       start:0x020a91f0 end:0x020a91fc
+    .data       start:0x020a91f0 end:0x020a91fb
 
 src/auto/AutoRecoveryHP.c:
     complete
     .text       start:0x02066230 end:0x02066424
-    .data       start:0x020a8e08 end:0x020a8e18
+    .data       start:0x020a8e08 end:0x020a8e17
 
 src/auto/EffectEndCallBackForAna.c:
     complete
@@ -10443,37 +10443,37 @@ src/auto/EffectEndCallBackForAna.c:
 src/auto/SetObjsOnOff.c:
     complete
     .text       start:0x02057f28 end:0x0205810c
-    .data       start:0x020a8068 end:0x020a8078
+    .data       start:0x020a8068 end:0x020a8075
 
 src/auto/DrawLine.c:
     complete
     .text       start:0x0208e7dc end:0x0208ea74
-    .data       start:0x020ab964 end:0x020ab970
+    .data       start:0x020ab964 end:0x020ab96d
 
 src/auto/SetOneHitMarkWork.c:
     complete
     .text       start:0x0208f784 end:0x0208fa20
-    .data       start:0x020ab9ec end:0x020aba00
+    .data       start:0x020ab9ec end:0x020ab9fe
 
 src/auto/GetCanBuildHouseDetail.c:
     complete
     .text       start:0x020694e4 end:0x02069838
-    .data       start:0x020a91c4 end:0x020a91dc
+    .data       start:0x020a91c4 end:0x020a91db
 
 src/auto/SetTEST_Model.c:
     complete
     .text       start:0x020762b0 end:0x02076604
-    .data       start:0x020aa0dc end:0x020aa0ec
+    .data       start:0x020aa0dc end:0x020aa0ea
 
 src/auto/setOneAooByUD_ST.c:
     complete
     .text       start:0x02068778 end:0x02068ab0
-    .data       start:0x020a90b8 end:0x020a90cc
+    .data       start:0x020a90b8 end:0x020a90c9
 
 src/auto/AddMap_Objects.c:
     complete
     .text       start:0x0206e7f0 end:0x0206eb78
-    .data       start:0x020a98e8 end:0x020a98f8
+    .data       start:0x020a98e8 end:0x020a98f7
 
 src/auto/PutNikoCyanIcon.c:
     complete
@@ -10488,4 +10488,56 @@ src/auto/SortieCheckFromShip.c:
 src/auto/MomentTouchPanelActionByGameOver.c:
     complete
     .text       start:0x02081f0c end:0x02082298
-    .data       start:0x020aae58 end:0x020aae7c
+    .data       start:0x020aae58 end:0x020aae79
+
+src/data/ov003_profpad_020a8a19.c:
+    complete
+    .data       start:0x020a8a19 end:0x020a8a1c
+
+src/data/ov003_profpad_020a62ba.c:
+    complete
+    .data       start:0x020a62ba end:0x020a62bc
+
+src/data/ov003_profpad_020a7b1f.c:
+    complete
+    .data       start:0x020a7b1f end:0x020a7b20
+
+src/data/ov003_profpad_020a91fb.c:
+    complete
+    .data       start:0x020a91fb end:0x020a91fc
+
+src/data/ov003_profpad_020a8e17.c:
+    complete
+    .data       start:0x020a8e17 end:0x020a8e18
+
+src/data/ov003_profpad_020a8075.c:
+    complete
+    .data       start:0x020a8075 end:0x020a8078
+
+src/data/ov003_profpad_020ab96d.c:
+    complete
+    .data       start:0x020ab96d end:0x020ab970
+
+src/data/ov003_profpad_020ab9fe.c:
+    complete
+    .data       start:0x020ab9fe end:0x020aba00
+
+src/data/ov003_profpad_020a91db.c:
+    complete
+    .data       start:0x020a91db end:0x020a91dc
+
+src/data/ov003_profpad_020aa0ea.c:
+    complete
+    .data       start:0x020aa0ea end:0x020aa0ec
+
+src/data/ov003_profpad_020a90c9.c:
+    complete
+    .data       start:0x020a90c9 end:0x020a90cc
+
+src/data/ov003_profpad_020a98f7.c:
+    complete
+    .data       start:0x020a98f7 end:0x020a98f8
+
+src/data/ov003_profpad_020aae79.c:
+    complete
+    .data       start:0x020aae79 end:0x020aae7c
