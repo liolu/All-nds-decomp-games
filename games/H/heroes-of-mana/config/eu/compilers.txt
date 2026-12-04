@@ -3734,3 +3734,7 @@ src/auto/func_ov116_020e23d4.c 2.0/sp1p5
 src/auto/func_ov122_02051c94.c 2.0/sp1p5
 src/auto/func_ov123_020acb70.c 1.2/sp2p3 -thumb
 src/auto/MomentTouchPanelActionByGameOver.c 2.0/sp1p5 -profile
+src/auto/func_ov119_020ea390.c 2.0/sp1p5 -flag no-opt_strength_reduction
+src/auto/func_ov111_020e9a64.c 2.0/sp1p5
+src/auto/func_ov121_020f3c60.c 2.0/sp1p5
+src/auto/func_ov117_020e754c.c 2.0/sp1p5
