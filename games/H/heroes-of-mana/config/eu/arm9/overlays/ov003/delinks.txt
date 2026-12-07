@@ -10669,9 +10669,17 @@ src/data/ov003_profpad_020a820e.c:
 src/auto/ChangeDireOneByOne.c:
     complete
     .text       start:0x0205f560 end:0x0205f6c0
-    .data       start:0x020a871c end:0x020a8730
+    .data       start:0x020a871c end:0x020a872f
 
 src/auto/checkPoint.c:
     complete
     .text       start:0x0208ef30 end:0x0208f55c
-    .data       start:0x020ab9a8 end:0x020ab9b4
+    .data       start:0x020ab9a8 end:0x020ab9b3
+
+src/data/ov003_profpad_020a872f.c:
+    complete
+    .data       start:0x020a872f end:0x020a8730
+
+src/data/ov003_profpad_020ab9b3.c:
+    complete
+    .data       start:0x020ab9b3 end:0x020ab9b4
