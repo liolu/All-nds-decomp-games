@@ -2700,9 +2700,6 @@ src/data/ov003_profrec_020a8654.c:
 
 
 
-src/data/ov003_profrec_020a871c.c:
-    complete
-    .data       start:0x020a871c end:0x020a8730
 
 src/data/ov003_profrec_020a8730.c:
     complete
@@ -3301,9 +3298,6 @@ src/data/ov003_profrec_020ab990.c:
     complete
     .data       start:0x020ab990 end:0x020ab9a8
 
-src/data/ov003_profrec_020ab9a8.c:
-    complete
-    .data       start:0x020ab9a8 end:0x020ab9b4
 
 
 
@@ -10671,3 +10665,13 @@ src/data/ov003_profpad_020ab229.c:
 src/data/ov003_profpad_020a820e.c:
     complete
     .data       start:0x020a820e end:0x020a8210
+
+src/auto/ChangeDireOneByOne.c:
+    complete
+    .text       start:0x0205f560 end:0x0205f6c0
+    .data       start:0x020a871c end:0x020a8730
+
+src/auto/checkPoint.c:
+    complete
+    .text       start:0x0208ef30 end:0x0208f55c
+    .data       start:0x020ab9a8 end:0x020ab9b4
