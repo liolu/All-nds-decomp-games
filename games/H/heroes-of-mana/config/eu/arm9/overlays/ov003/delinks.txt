@@ -10497,17 +10497,17 @@ src/data/ov003_profpad_020aae79.c:
 src/auto/KihonPalTrans.c:
     complete
     .text       start:0x0206edb4 end:0x0206eea4
-    .data       start:0x020a995c end:0x020a996c
+    .data       start:0x020a995c end:0x020a996a
 
 src/auto/FinishScriptAlpha.c:
     complete
     .text       start:0x02055f2c end:0x02055fc0
-    .data       start:0x020a7f78 end:0x020a7f8c
+    .data       start:0x020a7f78 end:0x020a7f8a
 
 src/auto/SetCarisumaMap.c:
     complete
     .text       start:0x02065ccc end:0x02065d98
-    .data       start:0x020a8da4 end:0x020a8db4
+    .data       start:0x020a8da4 end:0x020a8db3
 
 src/auto/PutIconInit.c:
     complete
@@ -10517,7 +10517,7 @@ src/auto/PutIconInit.c:
 src/auto/SetObjBitMap.c:
     complete
     .text       start:0x0205bd78 end:0x0205bf20
-    .data       start:0x020a8390 end:0x020a83a0
+    .data       start:0x020a8390 end:0x020a839d
 
 src/auto/searchSamePosObjWithoutShip.c:
     complete
@@ -10527,7 +10527,7 @@ src/auto/searchSamePosObjWithoutShip.c:
 src/auto/CheckCanTargetting.c:
     complete
     .text       start:0x0206b508 end:0x0206b578
-    .data       start:0x020a9328 end:0x020a933c
+    .data       start:0x020a9328 end:0x020a933b
 
 src/auto/mtx_RotateX.c:
     complete
@@ -10537,12 +10537,12 @@ src/auto/mtx_RotateX.c:
 src/auto/GetKazeSortieWaitFromShip.c:
     complete
     .text       start:0x0206abf0 end:0x0206ace8
-    .data       start:0x020a929c end:0x020a92b8
+    .data       start:0x020a929c end:0x020a92b6
 
 src/auto/GetType_cross.c:
     complete
     .text       start:0x0206816c end:0x020682d4
-    .data       start:0x020a9004 end:0x020a9014
+    .data       start:0x020a9004 end:0x020a9012
 
 src/auto/WH_StateOutStartChildMP.c:
     complete
@@ -10552,12 +10552,12 @@ src/auto/WH_StateOutStartChildMP.c:
 src/auto/changeKiseki2short.c:
     complete
     .text       start:0x02093a54 end:0x02093b9c
-    .data       start:0x020abdac end:0x020abdc0
+    .data       start:0x020abdac end:0x020abdbf
 
 src/auto/GetArmOutInPos.c:
     complete
     .text       start:0x0208dfdc end:0x0208e2d4
-    .data       start:0x020ab91c end:0x020ab92c
+    .data       start:0x020ab91c end:0x020ab92b
 
 src/auto/CalcModelMatrix.c:
     complete
@@ -10567,9 +10567,53 @@ src/auto/CalcModelMatrix.c:
 src/auto/setHataPat3D.c:
     complete
     .text       start:0x02084658 end:0x0208488c
-    .data       start:0x020aaf04 end:0x020aaf14
+    .data       start:0x020aaf04 end:0x020aaf11
 
 src/auto/SearchXZinCutModel.c:
     complete
     .text       start:0x02072f30 end:0x0207341c
-    .data       start:0x020a9d68 end:0x020a9d7c
+    .data       start:0x020a9d68 end:0x020a9d7b
+
+src/data/ov003_profpad_020a996a.c:
+    complete
+    .data       start:0x020a996a end:0x020a996c
+
+src/data/ov003_profpad_020a7f8a.c:
+    complete
+    .data       start:0x020a7f8a end:0x020a7f8c
+
+src/data/ov003_profpad_020a8db3.c:
+    complete
+    .data       start:0x020a8db3 end:0x020a8db4
+
+src/data/ov003_profpad_020a839d.c:
+    complete
+    .data       start:0x020a839d end:0x020a83a0
+
+src/data/ov003_profpad_020a933b.c:
+    complete
+    .data       start:0x020a933b end:0x020a933c
+
+src/data/ov003_profpad_020a92b6.c:
+    complete
+    .data       start:0x020a92b6 end:0x020a92b8
+
+src/data/ov003_profpad_020a9012.c:
+    complete
+    .data       start:0x020a9012 end:0x020a9014
+
+src/data/ov003_profpad_020abdbf.c:
+    complete
+    .data       start:0x020abdbf end:0x020abdc0
+
+src/data/ov003_profpad_020ab92b.c:
+    complete
+    .data       start:0x020ab92b end:0x020ab92c
+
+src/data/ov003_profpad_020aaf11.c:
+    complete
+    .data       start:0x020aaf11 end:0x020aaf14
+
+src/data/ov003_profpad_020a9d7b.c:
+    complete
+    .data       start:0x020a9d7b end:0x020a9d7c
