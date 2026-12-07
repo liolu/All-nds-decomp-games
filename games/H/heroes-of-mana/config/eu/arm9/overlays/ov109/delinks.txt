@@ -152,9 +152,6 @@ src/data/ov109_profrec_020e9de0.c:
 
 
 
-src/data/ov109_profrec_020e9e20.c:
-    complete
-    .data       start:0x020e9e20 end:0x020e9e30
 
 
 
@@ -839,3 +836,8 @@ src/auto/PutCommonIconInShip.c:
 src/data/ov109_profpad_020e9cd9.c:
     complete
     .data       start:0x020e9cd9 end:0x020e9cdc
+
+src/auto/ChgShisetuKido.c:
+    complete
+    .text       start:0x020e5000 end:0x020e50d0
+    .data       start:0x020e9e20 end:0x020e9e30

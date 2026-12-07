@@ -3738,3 +3738,54 @@ src/auto/func_ov119_020ea390.c 2.0/sp1p5 -flag no-opt_strength_reduction
 src/auto/func_ov111_020e9a64.c 2.0/sp1p5
 src/auto/func_ov121_020f3c60.c 2.0/sp1p5
 src/auto/func_ov117_020e754c.c 2.0/sp1p5
+src/auto/SND_CommandInit.c 2.0/sp1p5 -O2,p
+src/auto/SND_RecvCommandReply.c 2.0/sp1p5
+src/auto/func_ov123_020d2440.cpp 2.0/sp1p5
+src/auto/CheckTouchMesFrame.c 2.0/sp1p5 -profile
+src/auto/func_ov115_020e3dec.c 2.0/sp1p5 -flag no-opt_propagation
+src/auto/func_ov123_020d1d80.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/auto/ChgShisetuKido.c 2.0/sp1p5 -profile
+src/auto/func_ov123_020caaac.c 1.2/sp3
+src/auto/func_ov004_020b8f30.cpp 2.0/sp1p5
+src/auto/KihonPalTrans.c 2.0/sp1p5 -profile
+src/auto/func_ov004_020b90c0.cpp 2.0/sp1p5
+src/auto/func_ov123_02069d34.c 1.2/sp3
+src/auto/FinishScriptAlpha.c 2.0/sp1p5 -profile
+src/auto/ReadOneString.c 2.0/sp1p5 -profile
+src/auto/func_ov123_02087348.c 1.2/sp3 -O3,p
+src/auto/func_ov117_020ec514.c 2.0/sp1p5 -flag no-opt_rebuildconditionals
+src/auto/func_ov123_02078bd0.c 1.2/sp2p3 -flag no-opt_common_subs
+src/auto/SetCarisumaMap.c 2.0/sp1p5 -profile
+src/auto/func_ov123_02070c78.c 1.2/sp2p3
+src/auto/PutIconInit.c 2.0/sp1p5 -profile
+src/auto/func_ov004_020bbe18.c 2.0/sp1p5
+src/auto/SetObjBitMap.c 2.0/sp1p5 -profile
+src/auto/func_ov112_020e2370.c 2.0/sp1p5
+src/auto/func_ov123_020a5d64.c 1.2/sp3
+src/auto/searchSamePosObjWithoutShip.c 2.0/sp1p5 -profile
+src/auto/func_ov123_02076a00.c 1.2/sp2p3
+src/auto/CheckCanTargetting.c 2.0/sp1p5 -profile
+src/auto/mtx_RotateX.c 2.0/sp1p5 -profile
+src/auto/func_ov111_020e994c.c 2.0/sp1p5
+src/auto/func_ov112_020e8e7c.c 2.0/sp1p5 -flag no-opt_common_subs
+src/auto/func_ov123_0209407c.c 1.2/sp3
+src/auto/GetKazeSortieWaitFromShip.c 2.0/sp1p5 -profile
+src/auto/func_ov123_020a90a8.c 1.2/base -thumb -flag no-opt_loop_invariants
+src/auto/func_ov123_020ac014.c 1.2/base -thumb
+src/auto/func_ov123_020add84.c 1.2/sp3 -flag no-opt_propagation
+src/auto/GetType_cross.c 2.0/sp1p5 -profile -flag no-opt_propagation
+src/auto/WH_StateOutStartChildMP.c 2.0/sp1p5 -profile -flag no-opt_common_subs -flag no-opt_propagation
+src/auto/changeKiseki2short.c 2.0/sp1p5 -profile -flag no-opt_common_subs
+src/auto/func_ov123_02095274.c 1.2/sp3
+src/auto/func_ov123_020a74d8.c 1.2/base -thumb
+src/auto/func_ov123_020a8edc.c 1.2/base -thumb
+src/auto/func_ov123_020b1d70.c 1.2/sp3
+src/auto/GetArmOutInPos.c 2.0/sp1p5 -profile -flag no-opt_addtogetherconstantpartsoftreeexpressions
+src/auto/CalcModelMatrix.c 2.0/sp1p5 -profile
+src/auto/func_ov123_020a6ee4.c 1.2/base -thumb
+src/auto/EndMessageScreenForDS.c 2.0/sp1p5 -profile
+src/auto/func_ov123_0208a6d0.c 1.2/sp2p3
+src/auto/func_ov123_020a7660.c 1.2/base -thumb
+src/auto/func_ov123_020a9164.c 1.2/base -thumb
+src/auto/setHataPat3D.c 2.0/sp1p5 -profile
+src/auto/SearchXZinCutModel.c 2.0/sp1p5 -profile

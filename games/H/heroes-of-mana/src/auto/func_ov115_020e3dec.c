@@ -1,0 +1,53 @@
+/* compiler: 2.0/sp1p5 -flag no-opt_propagation */
+/* r55 a2: MATCH (Pos global as u32[] array, off store before arr store) */
+#include "m2c.h"
+
+typedef struct {
+    u32 lo : 3;
+    u32 v : 9;
+    u32 hi : 20;
+} Ent;
+
+typedef struct {
+    Ent w[0x100];
+    u8 arr[12];
+    u8 b40c;
+    u8 cur;
+} Tbl;
+
+typedef struct {
+    u32 a0;
+    u32 a4;
+    u32 off;
+} Pos;
+
+extern Tbl data_ov115_020e8d3c;
+extern u32 data_ov115_020e9160[];
+extern u8 data_ov115_020e9670[][0x40];
+void func_ov115_020e3d78(s32);
+void func_ov115_020e28d4(void);
+void func_ov115_020e6a34(s32, s32, s32, s32, s32, u8 *);
+
+void func_ov115_020e3dec(s32 a, s32 b, s32 c) {
+    u32 old;
+    s32 off;
+    u32 st;
+    s32 idx;
+
+    idx                    = (data_ov115_020e8d3c.cur + a) % 12;
+    st                     = data_ov115_020e8d3c.w[data_ov115_020e8d3c.cur + a].v;
+    off                    = idx * 0x30 + 0x400;
+    old                    = data_ov115_020e8d3c.arr[idx];
+    data_ov115_020e9160[2] = off;
+    if (st == old) {
+        return;
+    }
+    func_ov115_020e3d78(idx);
+    if (b != 0) {
+        func_ov115_020e28d4();
+    }
+    idx                          = (data_ov115_020e8d3c.cur + a) % 12;
+    data_ov115_020e9160[2]       = idx * 0x30 + 0x400;
+    data_ov115_020e8d3c.arr[idx] = st;
+    func_ov115_020e6a34(0, 0, st, 0, c, data_ov115_020e9670[(data_ov115_020e8d3c.cur + a) % 12]);
+}

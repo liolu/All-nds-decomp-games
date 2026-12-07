@@ -293,9 +293,6 @@ src/data/ov000_profrec_020510b8.c:
     complete
     .data       start:0x020510b8 end:0x020510d0
 
-src/data/ov000_profrec_020510d0.c:
-    complete
-    .data       start:0x020510d0 end:0x020510e8
 
 
 
@@ -358,9 +355,6 @@ src/data/ov000_profrec_020513a8.c:
 
 
 
-src/data/ov000_profrec_02051408.c:
-    complete
-    .data       start:0x02051408 end:0x02051418
 
 
 src/data/ov000_profrec_02051428.c:
@@ -374,9 +368,6 @@ src/data/ov000_profrec_02051498.c:
     complete
     .data       start:0x02051498 end:0x020514ac
 
-src/data/ov000_profrec_020514ac.c:
-    complete
-    .data       start:0x020514ac end:0x020514c0
 
 
 
@@ -1038,3 +1029,18 @@ src/data/ov000_profpad_02051451.c:
 src/data/ov000_profpad_020508cb.c:
     complete
     .data       start:0x020508cb end:0x020508cc
+
+src/auto/CheckTouchMesFrame.c:
+    complete
+    .text       start:0x0204fc1c end:0x0204fca0
+    .data       start:0x020514ac end:0x020514c0
+
+src/auto/ReadOneString.c:
+    complete
+    .text       start:0x0204e6e0 end:0x0204e818
+    .data       start:0x02051408 end:0x02051418
+
+src/auto/EndMessageScreenForDS.c:
+    complete
+    .text       start:0x02049c14 end:0x02049e74
+    .data       start:0x020510d0 end:0x020510e8
