@@ -10618,4 +10618,8 @@ src/data/ov003_profpad_020a9d7b.c:
 src/auto/TG_setObjDirection_withRelay.c:
     complete
     .text       start:0x020a0c7c end:0x020a1bd4
-    .data       start:0x020ad268 end:0x020ad288
+    .data       start:0x020ad268 end:0x020ad285
+
+src/data/ov003_profpad_020ad285.c:
+    complete
+    .data       start:0x020ad285 end:0x020ad288

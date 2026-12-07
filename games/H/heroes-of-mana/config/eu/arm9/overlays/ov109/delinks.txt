@@ -846,4 +846,8 @@ src/data/ov109_profpad_020e9e2f.c:
 src/auto/KeepTouchPanelActionInShip.c:
     complete
     .text       start:0x020e7f88 end:0x020e89cc
-    .data       start:0x020ea270 end:0x020ea28c
+    .data       start:0x020ea270 end:0x020ea28b
+
+src/data/ov109_profpad_020ea28b.c:
+    complete
+    .data       start:0x020ea28b end:0x020ea28c
