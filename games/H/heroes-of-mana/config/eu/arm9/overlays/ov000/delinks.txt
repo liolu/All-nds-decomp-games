@@ -1057,4 +1057,8 @@ src/data/ov000_profpad_020510e6.c:
 src/auto/PutStringByObj.c:
     complete
     .text       start:0x0204c980 end:0x0204cd14
-    .data       start:0x020512f0 end:0x02051300
+    .data       start:0x020512f0 end:0x020512ff
+
+src/data/ov000_profpad_020512ff.c:
+    complete
+    .data       start:0x020512ff end:0x02051300
