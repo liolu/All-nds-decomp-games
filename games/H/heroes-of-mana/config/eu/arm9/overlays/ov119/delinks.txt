@@ -770,3 +770,11 @@ src/auto/func_ov119_020ea390.c:
 src/auto/func_ov119_020f06d8.c:
     complete
     .text       start:0x020f06d8 end:0x020f0738
+
+src/auto/func_ov119_020e9f30.c:
+    complete
+    .text       start:0x020e9f30 end:0x020ea11c
+
+src/auto/func_ov119_020ea11c.c:
+    complete
+    .text       start:0x020ea11c end:0x020ea390

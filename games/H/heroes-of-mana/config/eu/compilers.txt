@@ -3822,3 +3822,14 @@ src/auto/func_ov117_020e685c.c 2.0/sp1p5
 src/auto/func_ov117_020e69c8.c 2.0/sp1p5
 src/auto/func_ov123_0207c64c.c 1.2/sp3
 src/auto/func_ov123_02096238.c 1.2/sp3
+src/auto/func_ov107_020d963c.c 2.0/sp1p5 -flag opt_repositioncode
+src/auto/func_ov123_020889a0.c 1.2/sp3
+src/auto/SituationbarMake.c 2.0/sp1p5 -profile
+src/auto/func_ov004_020b95d0.cpp 2.0/sp1p5
+src/auto/func_ov117_020e2560.c 2.0/sp1p5
+src/auto/func_ov119_020e9f30.c 2.0/sp1p5
+src/auto/func_ov119_020ea11c.c 2.0/sp1p5
+src/auto/func_ov123_02090008.c 1.2/sp3
+src/auto/func_ov123_020a1a28.c 1.2/sp3
+src/auto/PutStringByObj.c 2.0/sp1p5 -profile
+src/auto/SearchXYforObjSub.c 2.0/sp1p5 -profile
