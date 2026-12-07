@@ -852,4 +852,8 @@ src/data/ov109_profpad_020ea28b.c:
 src/auto/SetUpUnitSymbolInShip.c:
     complete
     .text       start:0x020e3880 end:0x020e3b08
-    .data       start:0x020e9c4c end:0x020e9c64
+    .data       start:0x020e9c4c end:0x020e9c62
+
+src/data/ov109_profpad_020e9c62.c:
+    complete
+    .data       start:0x020e9c62 end:0x020e9c64
