@@ -2569,9 +2569,6 @@ src/data/ov003_profrec_020a79a0.c:
 
 
 
-src/data/ov003_profrec_020a7b60.c:
-    complete
-    .data       start:0x020a7b60 end:0x020a7b6c
 
 src/data/ov003_profrec_020a7b6c.c:
     complete
@@ -2807,9 +2804,6 @@ src/data/ov003_profrec_020a8d5c.c:
 
 
 
-src/data/ov003_profrec_020a8dcc.c:
-    complete
-    .data       start:0x020a8dcc end:0x020a8ddc
 
 
 
@@ -2890,9 +2884,6 @@ src/data/ov003_profrec_020a9164.c:
 
 
 
-src/data/ov003_profrec_020a9604.c:
-    complete
-    .data       start:0x020a9604 end:0x020a9628
 
 
 
@@ -3199,9 +3190,6 @@ src/data/ov003_profrec_020aaecc.c:
 
 
 
-src/data/ov003_profrec_020ab098.c:
-    complete
-    .data       start:0x020ab098 end:0x020ab0a8
 
 
 
@@ -3524,9 +3512,6 @@ src/data/ov003_profrec_020ac4f4.c:
 
 
 
-src/data/ov003_profrec_020acd18.c:
-    complete
-    .data       start:0x020acd18 end:0x020acd2c
 
 
 
@@ -10623,3 +10608,28 @@ src/auto/TG_setObjDirection_withRelay.c:
 src/data/ov003_profpad_020ad285.c:
     complete
     .data       start:0x020ad285 end:0x020ad288
+
+src/auto/GetCarisumaMap.c:
+    complete
+    .text       start:0x02065ef4 end:0x02065fa0
+    .data       start:0x020a8dcc end:0x020a8ddc
+
+src/auto/SetUpUnitSymbol.c:
+    complete
+    .text       start:0x02085524 end:0x020857f8
+    .data       start:0x020ab098 end:0x020ab0a8
+
+src/auto/SetBright3DScreen.c:
+    complete
+    .text       start:0x0209f6cc end:0x0209f7c0
+    .data       start:0x020acd18 end:0x020acd2c
+
+src/auto/mtx_RotateY.c:
+    complete
+    .text       start:0x02055150 end:0x020551dc
+    .data       start:0x020a7b60 end:0x020a7b6c
+
+src/auto/SetDamageAfterEffectWithAttackID.c:
+    complete
+    .text       start:0x0206c958 end:0x0206cae8
+    .data       start:0x020a9604 end:0x020a9628

@@ -3791,3 +3791,23 @@ src/auto/setHataPat3D.c 2.0/sp1p5 -profile
 src/auto/SearchXZinCutModel.c 2.0/sp1p5 -profile
 src/auto/KeepTouchPanelActionInShip.c 2.0/sp1p5 -profile
 src/auto/TG_setObjDirection_withRelay.c 2.0/sp1p5 -profile
+src/auto/func_ov123_020a2118.c 1.2/sp3
+src/auto/SetUpUnitSymbolInShip.c 2.0/sp1p5 -profile -flag no-opt_propagation
+src/auto/GetCarisumaMap.c 2.0/sp1p5 -profile
+src/auto/SetUpUnitSymbol.c 2.0/sp1p5 -profile -flag no-opt_propagation
+src/auto/func_ov112_020e2b3c.c 2.0/sp1p5
+src/auto/func_ov004_020b91a4.cpp 2.0/sp1p5
+src/auto/func_ov004_020b91ec.cpp 2.0/sp1p5
+src/auto/func_ov004_020c897c.cpp 2.0/sp1p5
+src/auto/func_ov123_020bad8c.c 1.2/sp3 -O3,p
+src/auto/SetBright3DScreen.c 2.0/sp1p5 -profile
+src/auto/mtx_RotateY.c 2.0/sp1p5 -profile
+src/auto/func_ov123_020ab624.c 1.2/sp3 -proc arm7tdmi -thumb -flag no-opt_strength_reduction
+src/auto/func_ov123_020d165c.cpp 2.0/sp1p5
+src/auto/func_ov004_020bb764.c 2.0/sp1p5 -flag no-opt_common_subs
+src/auto/func_ov004_020bc064.c 2.0/sp1p5 -flag no-opt_common_subs
+src/auto/func_ov112_020e966c.c 2.0/sp1p5
+src/auto/func_ov119_020f06d8.c 2.0/sp1p5
+src/auto/func_ov123_020d1e18.cpp 2.0/sp1p5
+src/auto/SetDamageAfterEffectWithAttackID.c 2.0/sp1p5 -profile
+src/auto/func_ov004_020beb74.c 2.0/sp1p5
