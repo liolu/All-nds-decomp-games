@@ -2570,9 +2570,6 @@ src/data/ov003_profrec_020a79a0.c:
 
 
 
-src/data/ov003_profrec_020a7b6c.c:
-    complete
-    .data       start:0x020a7b6c end:0x020a7b78
 
 
 
@@ -2608,9 +2605,6 @@ src/data/ov003_profrec_020a8090.c:
     .data       start:0x020a8090 end:0x020a80a0
 
 
-src/data/ov003_profrec_020a80c8.c:
-    complete
-    .data       start:0x020a80c8 end:0x020a80d8
 
 src/data/ov003_profrec_020a80d8.c:
     complete
@@ -3321,9 +3315,6 @@ src/data/ov003_profrec_020ab9a8.c:
 
 
 
-src/data/ov003_profrec_020aba20.c:
-    complete
-    .data       start:0x020aba20 end:0x020aba30
 
 
 
@@ -10645,3 +10636,18 @@ src/data/ov003_profpad_020acd2a.c:
 src/data/ov003_profpad_020a9625.c:
     complete
     .data       start:0x020a9625 end:0x020a9628
+
+src/auto/getAnimation.c:
+    complete
+    .text       start:0x0205890c end:0x02058994
+    .data       start:0x020a80c8 end:0x020a80d8
+
+src/auto/is_thereEnemy.c:
+    complete
+    .text       start:0x0208fb80 end:0x0208fe4c
+    .data       start:0x020aba20 end:0x020aba30
+
+src/auto/mtx_RotateZ.c:
+    complete
+    .text       start:0x020551dc end:0x02055264
+    .data       start:0x020a7b6c end:0x020a7b78

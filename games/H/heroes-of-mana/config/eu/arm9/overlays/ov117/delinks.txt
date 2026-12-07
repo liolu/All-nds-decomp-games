@@ -687,3 +687,19 @@ src/auto/func_ov117_020e754c.c:
 src/auto/func_ov117_020ec514.c:
     complete
     .text       start:0x020ec514 end:0x020ec600
+
+src/auto/func_ov117_020e2970.c:
+    complete
+    .text       start:0x020e2970 end:0x020e2ba8
+
+src/auto/func_ov117_020e66f8.c:
+    complete
+    .text       start:0x020e66f8 end:0x020e6820
+
+src/auto/func_ov117_020e685c.c:
+    complete
+    .text       start:0x020e685c end:0x020e698c
+
+src/auto/func_ov117_020e69c8.c:
+    complete
+    .text       start:0x020e69c8 end:0x020e6af8
