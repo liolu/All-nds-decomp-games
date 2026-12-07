@@ -198,9 +198,6 @@ src/data/ov109_profrec_020ea05c.c:
 
 
 
-src/data/ov109_profrec_020ea270.c:
-    complete
-    .data       start:0x020ea270 end:0x020ea28c
 
 
 src/data/ov109_profrec_020ea29c.c:
@@ -845,3 +842,8 @@ src/auto/ChgShisetuKido.c:
 src/data/ov109_profpad_020e9e2f.c:
     complete
     .data       start:0x020e9e2f end:0x020e9e30
+
+src/auto/KeepTouchPanelActionInShip.c:
+    complete
+    .text       start:0x020e7f88 end:0x020e89cc
+    .data       start:0x020ea270 end:0x020ea28c

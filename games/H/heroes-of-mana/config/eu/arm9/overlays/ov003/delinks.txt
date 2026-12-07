@@ -3551,9 +3551,6 @@ src/data/ov003_profrec_020acd18.c:
 
 
 
-src/data/ov003_profrec_020ad268.c:
-    complete
-    .data       start:0x020ad268 end:0x020ad288
 
 
 
@@ -10617,3 +10614,8 @@ src/data/ov003_profpad_020aaf11.c:
 src/data/ov003_profpad_020a9d7b.c:
     complete
     .data       start:0x020a9d7b end:0x020a9d7c
+
+src/auto/TG_setObjDirection_withRelay.c:
+    complete
+    .text       start:0x020a0c7c end:0x020a1bd4
+    .data       start:0x020ad268 end:0x020ad288
