@@ -137,9 +137,6 @@ src/data/ov109_profrec_020e9c20.c:
 
 
 
-src/data/ov109_profrec_020e9da0.c:
-    complete
-    .data       start:0x020e9da0 end:0x020e9db4
 
 
 
@@ -165,9 +162,6 @@ src/data/ov109_profrec_020e9ec8.c:
     .data       start:0x020e9ec8 end:0x020e9edc
 
 
-src/data/ov109_profrec_020e9f00.c:
-    complete
-    .data       start:0x020e9f00 end:0x020e9f1c
 
 
 
@@ -857,3 +851,13 @@ src/auto/SetUpUnitSymbolInShip.c:
 src/data/ov109_profpad_020e9c62.c:
     complete
     .data       start:0x020e9c62 end:0x020e9c64
+
+src/auto/GetShisetuNoWithGodBeast.c:
+    complete
+    .text       start:0x020e5dbc end:0x020e5e9c
+    .data       start:0x020e9f00 end:0x020e9f1c
+
+src/auto/PutSelUnitKazuIcon.c:
+    complete
+    .text       start:0x020e4854 end:0x020e4a70
+    .data       start:0x020e9da0 end:0x020e9db4

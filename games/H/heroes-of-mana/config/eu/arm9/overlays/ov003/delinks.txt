@@ -3260,9 +3260,6 @@ src/data/ov003_profrec_020ab894.c:
     .data       start:0x020ab894 end:0x020ab8a8
 
 
-src/data/ov003_profrec_020ab8bc.c:
-    complete
-    .data       start:0x020ab8bc end:0x020ab8d4
 
 
 
@@ -3342,9 +3339,6 @@ src/data/ov003_profrec_020abe08.c:
     complete
     .data       start:0x020abe08 end:0x020abe14
 
-src/data/ov003_profrec_020abe14.c:
-    complete
-    .data       start:0x020abe14 end:0x020abe20
 
 
 
@@ -10733,3 +10727,13 @@ src/auto/WH_StateOutStartParent.c:
 src/data/ov003_profpad_020ae2c3.c:
     complete
     .data       start:0x020ae2c3 end:0x020ae2c4
+
+src/auto/OnStartFly.c:
+    complete
+    .text       start:0x02094728 end:0x02094dfc
+    .data       start:0x020abe14 end:0x020abe20
+
+src/auto/Set3DireWazaworkBoth.c:
+    complete
+    .text       start:0x0208d5dc end:0x0208d860
+    .data       start:0x020ab8bc end:0x020ab8d4

@@ -3884,3 +3884,9 @@ src/auto/func_ov123_020664e4.c 2.0/sp1p5
 src/auto/func_0202f538.cpp 2.0/sp1p5 -Cpp_exceptions on
 src/auto/func_0202f6fc.cpp 2.0/sp1p5 -Cpp_exceptions on
 src/auto/func_0202f78c.cpp 2.0/sp1p5 -Cpp_exceptions on
+src/auto/func_ov115_020e7164.c 2.0/sp1p5
+src/auto/func_ov116_020e5158.c 2.0/sp1p5
+src/auto/GetShisetuNoWithGodBeast.c 2.0/sp1p5 -profile
+src/auto/OnStartFly.c 2.0/sp1p5 -flag no-opt_propagation -profile
+src/auto/PutSelUnitKazuIcon.c 2.0/sp1p5 -profile
+src/auto/Set3DireWazaworkBoth.c 2.0/sp1p5 -profile

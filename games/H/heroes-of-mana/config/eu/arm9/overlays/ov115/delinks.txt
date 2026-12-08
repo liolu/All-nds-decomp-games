@@ -439,3 +439,7 @@ src/auto/func_ov115_020e21b4.c:
 src/auto/func_ov115_020e6174.c:
     complete
     .text       start:0x020e6174 end:0x020e625c
+
+src/auto/func_ov115_020e7164.c:
+    complete
+    .text       start:0x020e7164 end:0x020e7374
