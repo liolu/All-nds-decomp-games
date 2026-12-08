@@ -160,3 +160,5 @@ src/auto/func_0206da7c.c 1.2/sp3
 src/auto/func_0206fa64.c 1.2/sp3
 src/auto/func_0206fd34.c 1.2/sp2p3
 src/auto/func_0206fe1c.c 1.2/sp3
+src/auto/func_020615fc.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/auto/func_02061894.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto

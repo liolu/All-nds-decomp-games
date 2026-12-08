@@ -7683,3 +7683,11 @@ src/auto/func_0206fd34.c:
 src/auto/func_0206fe1c.c:
     complete
     .text       start:0x0206fe1c end:0x0206fe68
+
+src/auto/func_020615fc.c:
+    complete
+    .text       start:0x020615fc end:0x02061630
+
+src/auto/func_02061894.c:
+    complete
+    .text       start:0x02061894 end:0x020618c8
