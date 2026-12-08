@@ -3333,3 +3333,23 @@ src/auto/__PROFILE_ENTRY.c:
 src/auto/__PROFILE_EXIT.c:
     complete
     .text       start:0x02010608 end:0x0201060c
+
+src/auto/func_02009024.c:
+    complete
+    .text       start:0x02009024 end:0x02009040
+
+src/auto/func_0201681c.c:
+    complete
+    .text       start:0x0201681c end:0x02016840
+
+src/auto/func_02017adc.c:
+    complete
+    .text       start:0x02017adc end:0x02017aec
+
+src/auto/func_0201fcfc.c:
+    complete
+    .text       start:0x0201fcfc end:0x0201fd10
+
+src/auto/func_02022784.c:
+    complete
+    .text       start:0x02022784 end:0x02022798

@@ -2809,3 +2809,13 @@ src/auto/putOneShisetuIcon.c 2.0/sp1p5 -profile
 src/auto/putOneUnitIcon.c 2.0/sp1p5 -profile
 src/auto/touchIconEffectInShip.c 2.0/sp1p5 -profile
 src/auto/touchIconEffectInShipCom.c 2.0/sp1p5 -profile
+src/auto/func_02009024.c 1.2/sp2p3
+src/auto/func_0201681c.c 1.2/sp2p3
+src/auto/func_02017adc.c 2.0/sp1p5
+src/auto/func_0201fcfc.c 2.0/sp1p5
+src/auto/func_02022784.c 2.0/sp1p5
+src/auto/func_ov117_020e0090.c 2.0/sp1p5 -O4,s
+src/auto/func_ov117_020e0494.c 2.0/sp1p5
+src/auto/func_ov117_020e07bc.c 2.0/sp1p5
+src/auto/func_ov117_020e4f44.c 2.0/sp1p5
+src/auto/func_ov117_020e4f94.c 2.0/sp1p5
