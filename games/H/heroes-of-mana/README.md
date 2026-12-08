@@ -11,11 +11,11 @@ No game assets in this repository: see `extract/README.md`.
 ## Progress
 
 <!-- progress:start -->
-`███████████████░░░░░` **74.87%** of the code matched · data 100.00% · 8784/9262 functions
+`███████████████░░░░░` **75.03%** of the code matched · data 100.00% · 8792/9262 functions
 
 | Part of the code | Files | Functions | Share of all code |
 |---|---|---|---|
-| Auto-matched (raw m2c output, to clean up) | 7988 | 7988/7988 | 69.69% |
+| Auto-matched (raw m2c output, to clean up) | 7996 | 7996/7996 | 69.85% |
 | Reused from other decompilations, not merged into files yet | 250 | 250/250 | 3.01% |
 | NitroSDK (Nintendo's system library) | 310 | 462/462 | 1.83% |
 | NitroSystem (Nintendo's middleware) | 39 | 52/52 | 0.13% |
