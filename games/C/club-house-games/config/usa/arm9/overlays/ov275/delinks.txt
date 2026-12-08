@@ -247,3 +247,6 @@ src/data/ov275_data_02294190.c:
 src/data/ov275_rodata_02283ec0.c:
     complete
     .rodata     start:0x02283ec0 end:0x0228bfc0
+src/auto/func_ov275_02283a34.c:
+    complete
+    .text       start:0x02283a34 end:0x02283a50

@@ -2143,3 +2143,18 @@ src/data/ov266_rodata_0229c8bc.c:
 src/data/ov266_rodata_0229cb8c.c:
     complete
     .rodata     start:0x0229cb8c end:0x0229cc60
+src/auto/func_ov266_0227caf8.c:
+    complete
+    .text       start:0x0227caf8 end:0x0227cb0c
+
+src/auto/func_ov266_02280d18.c:
+    complete
+    .text       start:0x02280d18 end:0x02280d28
+
+src/auto/func_ov266_02281724.c:
+    complete
+    .text       start:0x02281724 end:0x02281740
+
+src/auto/func_ov266_02293c18.c:
+    complete
+    .text       start:0x02293c18 end:0x02293c2c

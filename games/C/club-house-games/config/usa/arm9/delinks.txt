@@ -11390,3 +11390,7 @@ src/data/main_rodata_020a44cc.c:
 src/data/main_rodata_020a6c30.c:
     complete
     .rodata     start:0x020a6c30 end:0x020a84cc
+
+src/auto/func_02036e00.c:
+    complete
+    .text       start:0x02036e00 end:0x02036e10

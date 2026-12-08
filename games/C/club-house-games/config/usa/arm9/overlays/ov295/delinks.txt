@@ -6,3 +6,6 @@
 src/data/ov295_bss_0229c240.c:
     complete
     .bss        start:0x0229c240 end:0x0229c2a0
+src/auto/func_ov295_02299704.c:
+    complete
+    .text       start:0x02299704 end:0x0229971c

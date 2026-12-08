@@ -152,3 +152,17 @@ src/donor/func_0204949c.c 2.0/sp1p5
 src/donor/func_0205de38.c 2.0/sp1p5
 src/donor/func_020741e4.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/donor/func_0207aefc.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
+src/auto/func_01ffa880.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/auto/func_01ffb9b4.c 2.0/sp1p5
+src/auto/func_02036e00.c 2.0/sp1p5
+src/auto/func_ov266_0227caf8.c 2.0/sp1p5
+src/auto/func_ov266_02280d18.c 2.0/sp1p5
+src/auto/func_ov266_02281724.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/auto/func_ov266_02293c18.c 2.0/sp1p5
+src/auto/func_ov275_02283a34.c 2.0/sp1p5
+src/auto/func_ov285_0229ece8.c 2.0/sp1p5
+src/auto/func_ov287_0229a664.c 2.0/sp1p5
+src/auto/func_ov290_0229eccc.c 2.0/sp1p5
+src/auto/func_ov295_02299704.c 2.0/sp1p5
+src/auto/func_ov301_022a5760.c 2.0/sp1p5
+src/auto/func_ov302_022a5784.c 2.0/sp1p5
