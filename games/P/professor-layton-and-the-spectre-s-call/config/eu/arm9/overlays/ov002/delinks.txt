@@ -2,3 +2,19 @@
     .rodata     start:0x0205be7c end:0x0205bfd8 kind:rodata align:4
     .ctor       start:0x0205bfd8 end:0x0205bfd8 kind:rodata align:4
     .bss        start:0x0205bfe0 end:0x0205bfe0 kind:bss align:32
+
+src/auto/func_ov002_020505c0.c:
+    complete
+    .text       start:0x020505c0 end:0x020505cc
+
+src/auto/func_ov002_0205b778.c:
+    complete
+    .text       start:0x0205b778 end:0x0205b780
+
+src/auto/func_ov002_0205be4c.c:
+    complete
+    .text       start:0x0205be4c end:0x0205be58
+
+src/auto/func_ov002_0205be58.c:
+    complete
+    .text       start:0x0205be58 end:0x0205be64

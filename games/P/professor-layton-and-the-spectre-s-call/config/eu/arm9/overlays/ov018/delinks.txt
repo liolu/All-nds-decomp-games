@@ -2,3 +2,7 @@
     .ctor       start:0x02108a9c end:0x02108a9c kind:rodata align:4
     .data       start:0x02108aa0 end:0x02108c00 kind:data align:32
     .bss        start:0x02108c00 end:0x02108c20 kind:bss align:32
+
+src/auto/func_ov018_02106454.c:
+    complete
+    .text       start:0x02106454 end:0x02106468
