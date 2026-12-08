@@ -1,0 +1,9 @@
+/* compiler: 2.0/sp1p5 */
+#include "engine.h"
+#include "m2c.h"
+
+void func_ov005_0216b5bc(s32 arg0, s32 arg1) {
+    if (arg1 != 0) {
+        *(M2C_UNK *) arg0 = 1;
+    }
+}

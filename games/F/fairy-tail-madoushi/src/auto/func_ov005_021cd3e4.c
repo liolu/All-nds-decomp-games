@@ -1,0 +1,9 @@
+/* compiler: 2.0/sp1p5 */
+#include "engine.h"
+#include "m2c.h"
+
+void func_0201dcd4(M2C_UNK);
+
+void func_ov005_021cd3e4(void) {
+    func_0201dcd4(123);
+}

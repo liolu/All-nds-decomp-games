@@ -13859,3 +13859,11 @@ src/auto/func_020043e8.c:
 src/auto/func_020487a4.c:
     complete
     .text       start:0x020487a4 end:0x020487dc
+
+src/auto/func_0203cedc.c:
+    complete
+    .text       start:0x0203cedc end:0x0203cf10
+
+src/auto/func_0203d174.c:
+    complete
+    .text       start:0x0203d174 end:0x0203d1a8
