@@ -68,3 +68,19 @@ src/auto/func_01ffd794.c:
 src/auto/func_01ffd800.c:
     complete
     .text       start:0x01ffd800 end:0x01ffd810
+
+src/auto/func_01ffa554.c:
+    complete
+    .text       start:0x01ffa554 end:0x01ffa58c
+
+src/auto/func_01ffb51c.c:
+    complete
+    .text       start:0x01ffb51c end:0x01ffb534
+
+src/auto/func_01ffd8f0.c:
+    complete
+    .text       start:0x01ffd8f0 end:0x01ffd90c
+
+src/auto/func_01ffd90c.c:
+    complete
+    .text       start:0x01ffd90c end:0x01ffd91c
