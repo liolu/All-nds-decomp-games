@@ -151,3 +151,15 @@ src/data/ov001_rodata_02167ba4.c:
 src/data/ov001_rodata_02167ba8.c:
     complete
     .rodata     start:0x02167ba8 end:0x02167bac
+
+src/auto/func_ov001_02163a48.c:
+    complete
+    .text       start:0x02163a48 end:0x02163a68
+
+src/auto/func_ov001_02163a68.c:
+    complete
+    .text       start:0x02163a68 end:0x02163a90
+
+src/auto/func_ov001_02163df4.c:
+    complete
+    .text       start:0x02163df4 end:0x02163e1c

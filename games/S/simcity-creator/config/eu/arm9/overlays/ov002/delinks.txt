@@ -63,3 +63,15 @@ src/data/ov002_rodata_02165074.c:
 src/data/ov002_data_021650c0.c:
     complete
     .data       start:0x021650c0 end:0x021650cc
+
+src/auto/func_ov002_02163a48.c:
+    complete
+    .text       start:0x02163a48 end:0x02163a68
+
+src/auto/func_ov002_02163a68.c:
+    complete
+    .text       start:0x02163a68 end:0x02163a90
+
+src/auto/func_ov002_02164170.c:
+    complete
+    .text       start:0x02164170 end:0x0216418c

@@ -10,3 +10,19 @@ src/data/ov003_data_02163b2c.c:
 src/data/ov003_data_02163b20.c:
     complete
     .data       start:0x02163b20 end:0x02163b2c
+
+src/auto/func_ov003_02163a20.c:
+    complete
+    .text       start:0x02163a20 end:0x02163a40
+
+src/auto/func_ov003_02163a40.c:
+    complete
+    .text       start:0x02163a40 end:0x02163a54
+
+src/auto/func_ov003_02163a54.c:
+    complete
+    .text       start:0x02163a54 end:0x02163a70
+
+src/auto/func_ov003_02163a70.c:
+    complete
+    .text       start:0x02163a70 end:0x02163a7c

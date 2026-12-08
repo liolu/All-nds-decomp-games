@@ -43,3 +43,11 @@ src/data/ov006_rodata_02164a4c.c:
 src/data/ov006_data_02164a80.c:
     complete
     .data       start:0x02164a80 end:0x02164a8c
+
+src/auto/func_ov006_02163a54.c:
+    complete
+    .text       start:0x02163a54 end:0x02163a68
+
+src/auto/func_ov006_02163a68.c:
+    complete
+    .text       start:0x02163a68 end:0x02163a84

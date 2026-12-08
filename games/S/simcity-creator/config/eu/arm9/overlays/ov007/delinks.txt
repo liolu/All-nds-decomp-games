@@ -95,3 +95,19 @@ src/data/ov007_rodata_02165d34.c:
 src/data/ov007_rodata_02165d88.c:
     complete
     .rodata     start:0x02165d88 end:0x02165dd8
+
+src/auto/func_ov007_02163a20.c:
+    complete
+    .text       start:0x02163a20 end:0x02163a40
+
+src/auto/func_ov007_02163a40.c:
+    complete
+    .text       start:0x02163a40 end:0x02163a54
+
+src/auto/func_ov007_02163a54.c:
+    complete
+    .text       start:0x02163a54 end:0x02163a70
+
+src/auto/func_ov007_02163f70.c:
+    complete
+    .text       start:0x02163f70 end:0x02163f98
