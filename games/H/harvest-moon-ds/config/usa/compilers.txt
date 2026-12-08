@@ -232,3 +232,5 @@ src/auto/func_020b01a4.c 2.0/sp1p5 -flag no-opt_common_subs
 src/auto/func_020b2f20.c 2.0/sp1p5 -flag no-opt_rebuildlogicals
 src/auto/func_020c4520.c 2.0/sp1p5 -flag no-opt_rebuildlogicals
 src/auto/func_020c8aa4.c 2.0/sp1p5 -flag no-opt_common_subs
+src/auto/func_0213e494.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/auto/func_0213e72c.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
