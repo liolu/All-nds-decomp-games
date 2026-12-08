@@ -13,7 +13,6 @@ extern u8 data_0202fd78[];
 extern u8 data_0202fd80[];
 extern u8 data_0202fd88[];
 extern u8 data_0202fda0[];
-extern u8 data_0202fdb8[];
 extern u8 func_0202bb64[];
 extern u8 func_0202bb84[];
 extern u8 func_0202bb9c[];
@@ -35,11 +34,10 @@ extern u8 func_0202f45c[];
 extern u8 func_0202f470[];
 extern u8 func_0202f49c[];
 extern u8 func_0202f4a8[];
-extern u8 func_0202f538[];
 
 #pragma define_section TABLE ".exceptix"    \
                              ".exceptix" RW
-__declspec(TABLE) u32 data_02030190[78] = {(u32) &func_0202bb64,
+__declspec(TABLE) u32 data_02030190[75] = {(u32) &func_0202bb64,
                                            0x00000021,
                                            0x00100100,
                                            (u32) &func_0202bb84,
@@ -113,7 +111,4 @@ __declspec(TABLE) u32 data_02030190[78] = {(u32) &func_0202bb64,
                                            0x00100100,
                                            (u32) &__destroy_global_chain,
                                            0x00000045,
-                                           0x00200300,
-                                           (u32) &func_0202f538,
-                                           0x0000005C,
-                                           (u32) &data_0202fdb8};
+                                           0x00200300};

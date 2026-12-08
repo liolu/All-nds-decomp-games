@@ -4903,7 +4903,7 @@ src/data/main_exceptix_0202fe30.c:
 
 src/data/main_exceptix_02030190.c:
     complete
-    .exceptix   start:0x02030190 end:0x020302c8
+    .exceptix   start:0x02030190 end:0x020302bc
 
 src/data/main_exceptix_020302e0.c:
     complete
@@ -4915,7 +4915,7 @@ src/data/main_exception_0202fcf8.c:
 
 src/data/main_exception_0202fd44.c:
     complete
-    .exception  start:0x0202fd44 end:0x0202fdcc
+    .exception  start:0x0202fd44 end:0x0202fdb8
 
 src/data/main_exception_0202fdf4.c:
     complete
@@ -5046,3 +5046,9 @@ src/auto/func_0202bb24.cpp:
     .text       start:0x0202bb24 end:0x0202bb64
     .exception  start:0x0202fd30 end:0x0202fd44
     .exceptix   start:0x02030184 end:0x02030190
+
+src/auto/func_0202f538.cpp:
+    complete
+    .text       start:0x0202f538 end:0x0202f594
+    .exception  start:0x0202fdb8 end:0x0202fdcc
+    .exceptix   start:0x020302bc end:0x020302c8
