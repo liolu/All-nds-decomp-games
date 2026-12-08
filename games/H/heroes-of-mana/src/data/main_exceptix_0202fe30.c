@@ -2,7 +2,6 @@
 #include "m2c.h"
 
 extern u8 OSi_FreeStackAlloc[];
-extern u8 _ExitProcess[];
 extern u8 __StringWrite[];
 extern u8 __call_static_initializers[];
 extern u8 __dec2num[];
@@ -18,6 +17,7 @@ extern u8 __strtold[];
 extern u8 __strtoul[];
 extern u8 __strtoull[];
 extern u8 __ull2dec[];
+extern u8 __unexpected[];
 extern u8 abort[];
 extern u8 data_0202fcf8[];
 extern u8 data_0202fd00[];
@@ -36,10 +36,6 @@ extern u8 data_0202fd80[];
 extern u8 data_0202fd88[];
 extern u8 data_0202fda0[];
 extern u8 data_0202fdb8[];
-extern u8 data_0202fdcc[];
-extern u8 data_0202fde0[];
-extern u8 data_0202fdf4[];
-extern u8 data_0202fe1c[];
 extern u8 double2hex[];
 extern u8 exit[];
 extern u8 float2str[];
@@ -100,7 +96,6 @@ extern u8 func_0202e12c[];
 extern u8 func_0202e4b4[];
 extern u8 func_0202ed64[];
 extern u8 func_0202eeb8[];
-extern u8 __unexpected[];
 extern u8 func_0202efe8[];
 extern u8 func_0202f048[];
 extern u8 func_0202f280[];
@@ -112,23 +107,6 @@ extern u8 func_0202f470[];
 extern u8 func_0202f49c[];
 extern u8 func_0202f4a8[];
 extern u8 func_0202f538[];
-extern u8 func_0202f594[];
-extern u8 func_0202f64c[];
-extern u8 func_0202f6fc[];
-extern u8 func_0202f78c[];
-extern u8 func_0202f7e8[];
-extern u8 func_0202f820[];
-extern u8 func_0202f850[];
-extern u8 func_0202f864[];
-extern u8 func_0202f880[];
-extern u8 func_0202f894[];
-extern u8 func_0202f8a8[];
-extern u8 func_0202f8c4[];
-extern u8 func_0202f8d0[];
-extern u8 func_0202f8dc[];
-extern u8 func_0202f8f4[];
-extern u8 func_0202fb38[];
-extern u8 func_0202fbf8[];
 extern u8 ldexp[];
 extern u8 long2str[];
 extern u8 memset[];
@@ -138,9 +116,10 @@ extern u8 snprintf[];
 extern u8 sscanf[];
 extern u8 wctomb[];
 extern u8 wmemcpy[];
+
 #pragma define_section TABLE ".exceptix"    \
                              ".exceptix" RW
-__declspec(TABLE) u32 data_0202fe30[348] = {(u32) &abort,
+__declspec(TABLE) u32 data_0202fe30[294] = {(u32) &abort,
                                             0x00000025,
                                             0x00100000,
                                             (u32) &exit,
@@ -433,58 +412,4 @@ __declspec(TABLE) u32 data_0202fe30[348] = {(u32) &abort,
                                             0x00200300,
                                             (u32) &func_0202f538,
                                             0x0000005C,
-                                            (u32) &data_0202fdb8,
-                                            (u32) &func_0202f594,
-                                            0x000000B8,
-                                            (u32) &data_0202fdcc,
-                                            (u32) &func_0202f64c,
-                                            0x000000B0,
-                                            (u32) &data_0202fde0,
-                                            (u32) &func_0202f6fc,
-                                            0x00000090,
-                                            (u32) &data_0202fdf4,
-                                            (u32) &func_0202f78c,
-                                            0x0000005C,
-                                            (u32) &data_0202fe1c,
-                                            (u32) &func_0202f7e8,
-                                            0x00000035,
-                                            0x00200300,
-                                            (u32) &func_0202f820,
-                                            0x00000031,
-                                            0x00100000,
-                                            (u32) &func_0202f850,
-                                            0x00000015,
-                                            0x00100100,
-                                            (u32) &func_0202f864,
-                                            0x0000001D,
-                                            0x00100100,
-                                            (u32) &func_0202f880,
-                                            0x00000015,
-                                            0x00100100,
-                                            (u32) &func_0202f894,
-                                            0x00000015,
-                                            0x00100100,
-                                            (u32) &func_0202f8a8,
-                                            0x0000001D,
-                                            0x00100100,
-                                            (u32) &func_0202f8c4,
-                                            0x0000000D,
-                                            0x00000000,
-                                            (u32) &func_0202f8d0,
-                                            0x0000000D,
-                                            0x00000000,
-                                            (u32) &func_0202f8dc,
-                                            0x00000019,
-                                            0x00100000,
-                                            (u32) &func_0202f8f4,
-                                            0x00000019,
-                                            0x00100000,
-                                            (u32) &func_0202fb38,
-                                            0x000000A1,
-                                            0x00200700,
-                                            (u32) &func_0202fbf8,
-                                            0x00000031,
-                                            0x00200100,
-                                            (u32) &_ExitProcess,
-                                            0x0000000D,
-                                            0x00000000};
+                                            (u32) &data_0202fdb8};

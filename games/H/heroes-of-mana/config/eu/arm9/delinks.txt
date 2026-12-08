@@ -4899,11 +4899,19 @@ src/auto/func_0202bb9c.cpp:
 
 src/data/main_exceptix_0202fe30.c:
     complete
-    .exceptix   start:0x0202fe30 end:0x020303a0
+    .exceptix   start:0x0202fe30 end:0x020302c8
+
+src/data/main_exceptix_020302e0.c:
+    complete
+    .exceptix   start:0x020302e0 end:0x020303a0
 
 src/data/main_exception_0202fcf8.c:
     complete
-    .exception  start:0x0202fcf8 end:0x0202fe30
+    .exception  start:0x0202fcf8 end:0x0202fdcc
+
+src/data/main_exception_0202fdf4.c:
+    complete
+    .exception  start:0x0202fdf4 end:0x0202fe30
 
 src/donor/OS_VSNPrintf.c:
     complete
@@ -5012,3 +5020,15 @@ src/auto/SND_RecvCommandReply.c:
 src/auto/func_02006ff8.c:
     complete
     .text       start:0x02006ff8 end:0x02007140
+
+src/auto/func_0202f594.cpp:
+    complete
+    .text       start:0x0202f594 end:0x0202f64c
+    .exception  start:0x0202fdcc end:0x0202fde0
+    .exceptix   start:0x020302c8 end:0x020302d4
+
+src/auto/func_0202f64c.cpp:
+    complete
+    .text       start:0x0202f64c end:0x0202f6fc
+    .exception  start:0x0202fde0 end:0x0202fdf4
+    .exceptix   start:0x020302d4 end:0x020302e0
