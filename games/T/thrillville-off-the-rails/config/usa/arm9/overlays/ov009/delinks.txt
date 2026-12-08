@@ -4,3 +4,7 @@
     .ctor       start:0x02145dfc end:0x02145e00 kind:rodata align:4
     .data       start:0x02145e20 end:0x021463a0 kind:data align:32
     .bss        start:0x021463a0 end:0x02147180 kind:bss align:32
+
+src/auto/func_ov009_02145110.c:
+    complete
+    .text       start:0x02145110 end:0x02145124

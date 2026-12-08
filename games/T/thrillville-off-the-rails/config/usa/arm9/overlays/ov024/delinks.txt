@@ -4,3 +4,79 @@
     .ctor       start:0x0214d3a8 end:0x0214d3b8 kind:rodata align:4
     .data       start:0x0214d3c0 end:0x0214e940 kind:data align:32
     .bss        start:0x0214e940 end:0x0214efe0 kind:bss align:32
+
+src/auto/func_ov024_021439a0.c:
+    complete
+    .text       start:0x021439a0 end:0x021439b8
+
+src/auto/func_ov024_021439b8.c:
+    complete
+    .text       start:0x021439b8 end:0x021439d0
+
+src/auto/func_ov024_021439d0.c:
+    complete
+    .text       start:0x021439d0 end:0x021439e8
+
+src/auto/func_ov024_02144848.c:
+    complete
+    .text       start:0x02144848 end:0x02144864
+
+src/auto/func_ov024_02144864.c:
+    complete
+    .text       start:0x02144864 end:0x02144870
+
+src/auto/func_ov024_02144870.c:
+    complete
+    .text       start:0x02144870 end:0x0214487c
+
+src/auto/func_ov024_02144d9c.c:
+    complete
+    .text       start:0x02144d9c end:0x02144db8
+
+src/auto/func_ov024_02144dec.c:
+    complete
+    .text       start:0x02144dec end:0x02144e00
+
+src/auto/func_ov024_021470f4.c:
+    complete
+    .text       start:0x021470f4 end:0x02147108
+
+src/auto/func_ov024_0214715c.c:
+    complete
+    .text       start:0x0214715c end:0x02147164
+
+src/auto/func_ov024_02147164.c:
+    complete
+    .text       start:0x02147164 end:0x0214716c
+
+src/auto/func_ov024_02148c5c.c:
+    complete
+    .text       start:0x02148c5c end:0x02148c70
+
+src/auto/func_ov024_02148de8.c:
+    complete
+    .text       start:0x02148de8 end:0x02148dfc
+
+src/auto/func_ov024_02148e00.c:
+    complete
+    .text       start:0x02148e00 end:0x02148e14
+
+src/auto/func_ov024_02148e18.c:
+    complete
+    .text       start:0x02148e18 end:0x02148e2c
+
+src/auto/func_ov024_02148e30.c:
+    complete
+    .text       start:0x02148e30 end:0x02148e44
+
+src/auto/func_ov024_0214ce6c.c:
+    complete
+    .text       start:0x0214ce6c end:0x0214ce7c
+
+src/auto/func_ov024_0214d224.c:
+    complete
+    .text       start:0x0214d224 end:0x0214d238
+
+src/auto/func_ov024_0214d240.c:
+    complete
+    .text       start:0x0214d240 end:0x0214d254

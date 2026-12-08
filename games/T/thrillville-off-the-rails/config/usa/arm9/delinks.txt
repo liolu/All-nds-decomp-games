@@ -11797,3 +11797,11 @@ src/auto/func_020d45c4.c:
 src/auto/func_020d4754.c:
     complete
     .text       start:0x020d4754 end:0x020d47ac
+
+src/auto/func_02017690.c:
+    complete
+    .text       start:0x02017690 end:0x02017704
+
+src/auto/func_02021810.c:
+    complete
+    .text       start:0x02021810 end:0x02021844
