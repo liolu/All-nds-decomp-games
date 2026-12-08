@@ -7,14 +7,14 @@ No game assets in this repository: see `extract/README.md`.
 ## Progress
 
 <!-- progress:start -->
-`░░░░░░░░░░░░░░░░░░░░` **0.91%** of the code matched · data 0.00% · 163/10835 functions
+`░░░░░░░░░░░░░░░░░░░░` **0.91%** of the code matched · data 0.00% · 168/10835 functions
 
 | Part of the code | Files | Functions | Share of all code |
 |---|---|---|---|
-| Auto-matched (raw m2c output, to clean up) | 147 | 147/147 | 0.83% |
+| Auto-matched (raw m2c output, to clean up) | 152 | 152/152 | 0.83% |
 | Reused from other decompilations, not merged into files yet | 16 | 16/16 | 0.08% |
 
-*Updated 2026-11-30 by `python ../../../tools/match.py progress` ([DS Decomp Studio](https://github.com/liolu/ds-decomp-studio)). A function counts only when it compiles to the exact same bytes and the ROM still rebuilds byte for byte.*
+*Updated 2026-12-08 by `python ../../../tools/match.py progress` ([DS Decomp Studio](https://github.com/liolu/ds-decomp-studio)). A function counts only when it compiles to the exact same bytes and the ROM still rebuilds byte for byte.*
 <!-- progress:end -->
 
 ```shell
