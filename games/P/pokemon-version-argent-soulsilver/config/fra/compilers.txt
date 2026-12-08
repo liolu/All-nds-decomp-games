@@ -2099,3 +2099,17 @@ src/auto/func_ov096_021eac28.c 1.2/sp3 -thumb
 src/auto/func_ov096_021eaf8c.c 1.2/sp3 -thumb
 src/auto/func_ov096_0220ff90.c 1.2/sp3 -thumb
 src/auto/func_ov108_021e855c.c 1.2/sp3 -thumb
+src/auto/func_ov000_021ec2b4.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/auto/func_ov000_021ec348.c 2.0/sp1p5
+src/auto/func_ov000_021f958c.c 2.0/sp1p5
+src/auto/func_ov000_021f9cdc.c 2.0/sp1p5
+src/auto/func_ov013_0222b918.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/auto/func_ov013_0222b954.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/auto/func_ov013_022352e0.c 2.0/sp1p5
+src/auto/func_ov013_0223df20.c 2.0/sp1p5
+src/auto/func_ov013_0223e5d4.c 2.0/sp1p5
+src/auto/func_ov013_02242548.c 2.0/sp1p5
+src/auto/func_ov038_022218a8.c 2.0/sp1p5
+src/auto/func_ov038_022218bc.c 2.0/sp1p5
+src/auto/func_ov038_02223378.c 2.0/sp1p5
+src/auto/func_ov038_0222338c.c 2.0/sp1p5

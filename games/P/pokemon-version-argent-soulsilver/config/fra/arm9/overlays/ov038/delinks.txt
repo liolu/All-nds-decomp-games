@@ -331,3 +331,19 @@ src/auto/func_ov038_0221c034.c:
 src/auto/func_ov038_0221c040.c:
     complete
     .text       start:0x0221c040 end:0x0221c04c
+
+src/auto/func_ov038_022218a8.c:
+    complete
+    .text       start:0x022218a8 end:0x022218bc
+
+src/auto/func_ov038_022218bc.c:
+    complete
+    .text       start:0x022218bc end:0x022218d4
+
+src/auto/func_ov038_02223378.c:
+    complete
+    .text       start:0x02223378 end:0x0222338c
+
+src/auto/func_ov038_0222338c.c:
+    complete
+    .text       start:0x0222338c end:0x022233a4
