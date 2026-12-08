@@ -2238,3 +2238,23 @@ src/data/ov006_data_021b215c.c:
 src/auto/func_ov006_02163b58.c:
     complete
     .text       start:0x02163b58 end:0x02163b68
+
+src/auto/func_ov006_021680ec.c:
+    complete
+    .text       start:0x021680ec end:0x021680fc
+
+src/auto/func_ov006_0216abb0.c:
+    complete
+    .text       start:0x0216abb0 end:0x0216abc0
+
+src/auto/func_ov006_0216bf80.c:
+    complete
+    .text       start:0x0216bf80 end:0x0216bf90
+
+src/auto/func_ov006_0216ec14.c:
+    complete
+    .text       start:0x0216ec14 end:0x0216ec24
+
+src/auto/func_ov006_021703b4.c:
+    complete
+    .text       start:0x021703b4 end:0x021703c4

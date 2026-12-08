@@ -2498,3 +2498,19 @@ src/data/ov008_data_021b1b14.c:
 src/auto/func_ov008_021674f0.c:
     complete
     .text       start:0x021674f0 end:0x02167500
+
+src/auto/func_ov008_02168fa4.c:
+    complete
+    .text       start:0x02168fa4 end:0x02168fb4
+
+src/auto/func_ov008_02169f6c.c:
+    complete
+    .text       start:0x02169f6c end:0x02169f7c
+
+src/auto/func_ov008_0216aaf4.c:
+    complete
+    .text       start:0x0216aaf4 end:0x0216ab04
+
+src/auto/func_ov008_0216b304.c:
+    complete
+    .text       start:0x0216b304 end:0x0216b314
