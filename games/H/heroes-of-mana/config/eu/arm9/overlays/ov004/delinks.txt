@@ -5676,3 +5676,19 @@ src/auto/func_ov004_020beb74.c:
 src/auto/func_ov004_020b95d0.cpp:
     complete
     .text       start:0x020b95d0 end:0x020b9640
+
+src/auto/func_ov004_020cbc84.c:
+    complete
+    .text       start:0x020cbc84 end:0x020cbd84
+
+src/auto/func_ov004_020b9490.c:
+    complete
+    .text       start:0x020b9490 end:0x020b94e0
+
+src/auto/func_ov004_020beea4.cpp:
+    complete
+    .text       start:0x020beea4 end:0x020befbc
+
+src/auto/func_ov004_020cb0a4.cpp:
+    complete
+    .text       start:0x020cb0a4 end:0x020cb1dc
