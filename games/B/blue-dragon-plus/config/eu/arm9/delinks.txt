@@ -3047,3 +3047,7 @@ src/data/main_data_020827a4.c:
 src/data/main_data_02082aa8.c:
     complete
     .data       start:0x02082aa8 end:0x02082ab0
+
+src/auto/func_0201feb4.c:
+    complete
+    .text       start:0x0201feb4 end:0x0201fec8
