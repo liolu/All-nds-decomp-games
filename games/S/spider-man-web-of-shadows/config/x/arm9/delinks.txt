@@ -10022,3 +10022,11 @@ src/auto/func_02039cd0.c:
 src/auto/func_020e8950.c:
     complete
     .text       start:0x020e8950 end:0x020e89cc
+
+src/auto/func_020fc180.c:
+    complete
+    .text       start:0x020fc180 end:0x020fc1b4
+
+src/auto/func_020fc418.c:
+    complete
+    .text       start:0x020fc418 end:0x020fc44c

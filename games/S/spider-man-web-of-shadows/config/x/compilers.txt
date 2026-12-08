@@ -245,3 +245,9 @@ src/auto/func_0201c9a4.c 2.0/sp1p5 -flag no-opt_arithtransformation
 src/auto/func_0201cd5c.c 2.0/sp1p5 -pid
 src/auto/func_02039cd0.c 2.0/sp1p5 -O0
 src/auto/func_020e8950.c 2.0/sp1p5 -flag no-global_optimizer
+src/auto/func_01ff893c.c 2.0/sp1p5
+src/auto/func_01ffa854.c 2.0/sp1p5
+src/auto/func_01ffa8ac.c 2.0/sp1p5
+src/auto/func_01ffbf7c.c 2.0/sp1p5
+src/auto/func_020fc180.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/auto/func_020fc418.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
