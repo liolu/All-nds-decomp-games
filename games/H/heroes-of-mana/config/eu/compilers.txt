@@ -3908,3 +3908,5 @@ src/auto/WH_StartScan.c 2.0/sp1p5 -profile -flag no-opt_propagation -flag no-opt
 src/auto/WH_StateInStartScan.c 2.0/sp1p5 -profile -flag no-opt_propagation -flag no-opt_dead_assignments -flag no-opt_optimizecontrolflow
 src/auto/func_ov123_020a97d8.c 1.2/base -thumb
 src/auto/func_ov123_020ad584.c 1.2/base -thumb
+src/auto/func_ov123_020a8cf8.c 1.2/base -thumb
+src/auto/func_ov123_020ab818.c 1.2/base -flag no-opt_strength_reduction -thumb
