@@ -5008,3 +5008,7 @@ src/auto/SND_CommandInit.c:
 src/auto/SND_RecvCommandReply.c:
     complete
     .text       start:0x02010b78 end:0x02010c88
+
+src/auto/func_02006ff8.c:
+    complete
+    .text       start:0x02006ff8 end:0x02007140

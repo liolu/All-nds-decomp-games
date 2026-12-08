@@ -3509,9 +3509,6 @@ src/data/ov003_profrec_020ac4f4.c:
 
 
 
-src/data/ov003_profrec_020ae2ac.c:
-    complete
-    .data       start:0x020ae2ac end:0x020ae2c4
 
 
 
@@ -10727,3 +10724,8 @@ src/data/ov003_profpad_020abe99.c:
 src/data/ov003_profpad_020abf3d.c:
     complete
     .data       start:0x020abf3d end:0x020abf40
+
+src/auto/WH_StateOutStartParent.c:
+    complete
+    .text       start:0x020a3308 end:0x020a34b8
+    .data       start:0x020ae2ac end:0x020ae2c4
