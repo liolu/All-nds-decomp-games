@@ -604,3 +604,7 @@ src/data/ov002_data_020f7e1c.c:
 src/data/ov002_data_020f7f9c.c:
     complete
     .data       start:0x020f7f9c end:0x020f7fdc
+
+src/auto/func_ov002_020df244.c:
+    complete
+    .text       start:0x020df244 end:0x020df258
