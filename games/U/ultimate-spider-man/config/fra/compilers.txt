@@ -1334,3 +1334,21 @@ src/auto/func_02090df4.c 1.2/sp2p3
 src/auto/func_020999b4.c 1.2/sp2p3
 src/auto/func_02091bd4.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/auto/func_02091c60.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
+src/auto/func_01ff8030.c 1.2/sp2p3
+src/auto/func_01ff99ec.c 2.0/sp1p5
+src/auto/func_01ff99f4.c 2.0/sp1p5
+src/auto/func_01ff9a7c.c 2.0/sp1p5
+src/auto/func_01ff9b20.c 2.0/sp1p5
+src/auto/func_01ffa17c.c 2.0/sp1p5
+src/auto/func_01ffa198.c 2.0/sp1p5
+src/auto/func_01ffa1b4.c 2.0/sp1p5
+src/auto/func_01ffafa4.c 1.2/sp2p3
+src/auto/func_01ffb4c0.c 1.2/sp2p3
+src/auto/func_01ffb7d0.c 2.0/sp1p5
+src/auto/func_01ffc12c.c 2.0/sp1p5
+src/auto/func_01ffc9f8.c 2.0/sp1p5
+src/auto/func_01fff144.c 2.0/sp1p5
+src/auto/func_01fff154.c 2.0/sp1p5
+src/auto/func_01fff2e4.c 1.2/sp2p3
+src/auto/func_01fff300.c 2.0/sp1p5
+src/auto/func_020929ec.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto

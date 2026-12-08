@@ -11852,3 +11852,7 @@ src/auto/func_02091bd4.c:
 src/auto/func_02091c60.c:
     complete
     .text       start:0x02091c60 end:0x02091cec
+
+src/auto/func_020929ec.c:
+    complete
+    .text       start:0x020929ec end:0x02092a20
