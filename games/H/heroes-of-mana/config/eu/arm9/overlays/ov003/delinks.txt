@@ -10744,14 +10744,22 @@ src/auto/WH_ChildConnect.c:
 src/auto/WH_ParentConnect.c:
     complete
     .text       start:0x020a4e20 end:0x020a4f5c
-    .data       start:0x020ae9c4 end:0x020ae9d8
+    .data       start:0x020ae9c4 end:0x020ae9d5
 
 src/auto/WH_StartScan.c:
     complete
     .text       start:0x020a388c end:0x020a3938
-    .data       start:0x020ae424 end:0x020ae434
+    .data       start:0x020ae424 end:0x020ae431
 
 src/auto/WH_StateInStartScan.c:
     complete
     .text       start:0x020a3938 end:0x020a3a30
     .data       start:0x020ae434 end:0x020ae448
+
+src/data/ov003_profpad_020ae9d5.c:
+    complete
+    .data       start:0x020ae9d5 end:0x020ae9d8
+
+src/data/ov003_profpad_020ae431.c:
+    complete
+    .data       start:0x020ae431 end:0x020ae434
