@@ -1547,7 +1547,8 @@ data_02036450 kind:data(any) addr:0x02036450
 data_0203645c kind:data(any) addr:0x0203645c
 data_02036484 kind:data(any) addr:0x02036484
 data_02036490 kind:data(any) addr:0x02036490
-data_0203649c kind:data(any) addr:0x0203649c
+data_0203649c kind:data(byte[16]) addr:0x0203649c
+@9 kind:data(byte[17]) addr:0x020364ac local
 data_020364c0 kind:data(any) addr:0x020364c0
 data_020364e4 kind:data(any) addr:0x020364e4
 data_02036510 kind:data(any) addr:0x02036510

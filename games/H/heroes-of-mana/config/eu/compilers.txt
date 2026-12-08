@@ -3890,3 +3890,4 @@ src/auto/GetShisetuNoWithGodBeast.c 2.0/sp1p5 -profile
 src/auto/OnStartFly.c 2.0/sp1p5 -flag no-opt_propagation -profile
 src/auto/PutSelUnitKazuIcon.c 2.0/sp1p5 -profile
 src/auto/Set3DireWazaworkBoth.c 2.0/sp1p5 -profile
+src/auto/func_0202f470.cpp 2.0/sp1p5 -Cpp_exceptions on
