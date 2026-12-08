@@ -3,3 +3,15 @@
     .ctor       start:0x020d28a0 end:0x020d28a0 kind:rodata align:4
     .data       start:0x020d28c0 end:0x020d2980 kind:data align:32
     .bss        start:0x020d2980 end:0x020d29a0 kind:bss align:32
+
+src/auto/func_ov012_020d1480.c:
+    complete
+    .text       start:0x020d1480 end:0x020d148c
+
+src/auto/func_ov012_020d2480.c:
+    complete
+    .text       start:0x020d2480 end:0x020d2490
+
+src/auto/func_ov012_020d26d8.c:
+    complete
+    .text       start:0x020d26d8 end:0x020d26e0
