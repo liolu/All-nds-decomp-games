@@ -1,0 +1,10 @@
+/* compiler: 2.0/sp1p5 */
+#include "m2c.h"
+
+M2C_UNK func_ov020_02134310();                            /* extern */
+M2C_UNK func_ov020_021340f8(M2C_UNK);                     /* extern */
+
+void func_ov020_02134394(M2C_UNK arg0) {
+    func_ov020_02134310();
+    func_ov020_021340f8(arg0);
+}
