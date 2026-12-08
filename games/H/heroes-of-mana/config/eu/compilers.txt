@@ -3874,3 +3874,4 @@ src/auto/func_ov004_020b9490.c 1.2/sp2p3
 src/auto/func_ov112_020eaa90.c 2.0/sp1p5
 src/auto/func_ov004_020beea4.cpp 2.0/sp1p5 -flag no-opt_dead_assignments
 src/auto/func_ov004_020cb0a4.cpp 2.0/sp1p5
+src/auto/func_0202bb24.cpp 2.0/sp1p5 -Cpp_exceptions on
