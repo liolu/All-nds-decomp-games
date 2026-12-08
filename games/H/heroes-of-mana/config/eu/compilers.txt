@@ -3893,3 +3893,7 @@ src/auto/Set3DireWazaworkBoth.c 2.0/sp1p5 -profile
 src/auto/func_0202f470.cpp 2.0/sp1p5 -Cpp_exceptions on
 src/auto/func_0200273c.c 2.0/sp1p5
 src/auto/func_ov119_020f1680.c 2.0/sp1p5 -flag no-opt_dead_assignments
+src/auto/func_ov123_0208cbd8.c 1.2/sp3
+src/auto/func_ov123_0208e11c.c 1.2/sp3
+src/auto/func_ov123_020a7408.c 1.2/base -thumb
+src/auto/PutNoneAnimeTex.c 2.0/sp1p5 -profile
