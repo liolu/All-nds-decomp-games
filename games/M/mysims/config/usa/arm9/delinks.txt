@@ -10447,3 +10447,11 @@ src/auto/func_020702a8.c:
 src/auto/func_020826c4.c:
     complete
     .text       start:0x020826c4 end:0x02082710
+
+src/auto/func_02003e34.c:
+    complete
+    .text       start:0x02003e34 end:0x02003e68
+
+src/auto/func_020040cc.c:
+    complete
+    .text       start:0x020040cc end:0x02004100
