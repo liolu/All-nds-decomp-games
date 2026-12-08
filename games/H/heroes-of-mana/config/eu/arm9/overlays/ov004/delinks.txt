@@ -5692,3 +5692,15 @@ src/auto/func_ov004_020beea4.cpp:
 src/auto/func_ov004_020cb0a4.cpp:
     complete
     .text       start:0x020cb0a4 end:0x020cb1dc
+
+src/auto/func_ov004_020bb174.cpp:
+    complete
+    .text       start:0x020bb174 end:0x020bb1e8
+
+src/auto/func_ov004_020bb328.cpp:
+    complete
+    .text       start:0x020bb328 end:0x020bb39c
+
+src/auto/func_ov004_020bb518.c:
+    complete
+    .text       start:0x020bb518 end:0x020bb654
