@@ -2640,3 +2640,53 @@ src/auto/func_ov014_0214065c.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/auto/func_02004db0.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/auto/func_0200583c.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/auto/func_02006f44.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
+src/auto/func_ov000_0213145c.c 2.0/sp1p5
+src/auto/func_ov000_02132e04.c 1.2/sp2p3
+src/auto/func_ov000_0213379c.c 2.0/sp1p5
+src/auto/func_ov000_02133c4c.c 2.0/sp1p5
+src/auto/func_ov000_02134334.c 1.2/sp2p3
+src/auto/func_ov000_02134960.c 2.0/sp1p5
+src/auto/func_ov001_02131428.c 2.0/sp1p5
+src/auto/func_ov001_0213762c.c 2.0/sp1p5
+src/auto/func_ov004_02131468.c 1.2/sp2p3
+src/auto/func_ov004_021314e8.c 1.2/sp2p3
+src/auto/func_ov004_02133050.c 1.2/sp2p3
+src/auto/func_ov005_02134d58.c 1.2/sp2p3
+src/auto/func_ov006_021319c8.c 2.0/sp1p5
+src/auto/func_ov008_0213166c.c 1.2/sp2p3
+src/auto/func_ov008_02134cec.c 1.2/sp2p3
+src/auto/func_ov008_02134d44.c 1.2/sp2p3
+src/auto/func_ov013_0213c020.c 1.2/sp2p3
+src/auto/func_ov013_0213c04c.c 2.0/sp1p5
+src/auto/func_ov013_0213f09c.c 1.2/sp2p3
+src/auto/func_ov013_0213fc50.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
+src/auto/func_ov013_02140ba4.c 1.2/sp2p3
+src/auto/func_ov013_021414b0.c 1.2/sp2p3
+src/auto/func_ov013_02145a58.c 2.0/sp1p5
+src/auto/func_ov013_02147750.c 1.2/sp2p3
+src/auto/func_ov014_021314ac.c 1.2/sp2p3 -O4,s
+src/auto/func_ov014_021320d8.c 1.2/sp2p3
+src/auto/func_ov014_021323fc.c 1.2/sp2p3
+src/auto/func_ov014_0213261c.c 1.2/sp2p3
+src/auto/func_ov014_02134164.c 2.0/sp1p5
+src/auto/func_ov014_02134370.c 2.0/sp1p5
+src/auto/func_ov014_021343a8.c 2.0/sp1p5
+src/auto/func_ov014_0213445c.c 2.0/sp1p5
+src/auto/func_ov014_0213711c.c 1.2/sp2p3
+src/auto/func_ov014_02137378.c 1.2/sp2p3
+src/auto/func_ov014_02137394.c 1.2/sp2p3
+src/auto/func_ov014_021373b0.c 1.2/sp2p3
+src/auto/func_ov014_021373f8.c 1.2/sp2p3
+src/auto/func_ov014_021382f0.c 1.2/sp2p3
+src/auto/func_ov014_02138690.c 1.2/sp2p3
+src/auto/func_ov014_0213871c.c 1.2/sp2p3
+src/auto/func_ov014_021397a4.c 1.2/sp2p3
+src/auto/func_ov014_02139d60.c 1.2/sp2p3
+src/auto/func_ov014_0213b2c0.c 2.0/sp1p5
+src/auto/func_ov014_0213ca9c.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
+src/auto/func_ov014_0213d4b4.c 2.0/sp1p5
+src/auto/func_ov014_0213ea90.c 1.2/sp2p3
+src/auto/func_ov014_0213ff8c.c 2.0/sp1p5
+src/auto/func_ov014_02140724.c 2.0/sp1p5
+src/auto/func_ov014_02141b3c.c 2.0/sp1p5
+src/auto/func_ov014_021467dc.c 1.2/sp2p3
