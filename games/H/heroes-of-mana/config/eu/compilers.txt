@@ -3839,3 +3839,21 @@ src/auto/func_ov117_020e30d8.c 2.0/sp1p5
 src/auto/checkPoint.c 2.0/sp1p5 -profile
 src/auto/func_ov111_020e57a0.c 2.0/sp1p5
 src/auto/func_ov114_020e3738.c 2.0/sp1p5
+src/auto/func_ov123_02094ad0.c 1.2/sp3 -flag no-opt_propagation
+src/auto/func_ov112_020e4b44.c 2.0/sp1p5
+src/auto/func_ov112_020e7ecc.c 2.0/sp1p5
+src/auto/func_ov123_020ac654.c 1.2/sp2p3 -thumb
+src/auto/MoveChangeLookPos.c 2.0/sp1p5 -profile
+src/auto/SetObjsOnOffForMapObj.c 2.0/sp1p5 -profile
+src/auto/changeMoveAction.c 2.0/sp1p5 -profile
+src/auto/setOneMojiChr.c 2.0/sp1p5 -profile
+src/auto/func_ov110_020e1ef4.cpp 1.2/sp3
+src/auto/MoveViewPoint.c 2.0/sp1p5 -profile
+src/auto/func_ov121_020f07dc.c 2.0/sp1p5
+src/auto/func_ov123_02080244.c 1.2/sp3
+src/auto/LeaveTouchPanelAction.c 2.0/sp1p5 -profile
+src/auto/OnStartcul2.c 2.0/sp1p5 -flag no-opt_propagation -profile
+src/auto/OnStartcul2ninja.c 2.0/sp1p5 -flag no-opt_propagation -profile
+src/auto/OnStartcul4onlyWater.c 2.0/sp1p5 -flag no-opt_propagation -profile
+src/auto/func_ov120_020ed920.c 2.0/sp1p5 -O2,p
+src/auto/func_ov122_020571fc.c 2.0/sp1p5

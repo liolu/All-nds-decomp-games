@@ -2629,9 +2629,6 @@ src/data/ov003_profrec_020a8168.c:
 
 
 
-src/data/ov003_profrec_020a8210.c:
-    complete
-    .data       start:0x020a8210 end:0x020a8224
 
 
 
@@ -2900,9 +2897,6 @@ src/data/ov003_profrec_020a9164.c:
 
 
 
-src/data/ov003_profrec_020a98d0.c:
-    complete
-    .data       start:0x020a98d0 end:0x020a98e8
 
 
 
@@ -3003,13 +2997,7 @@ src/data/ov003_profrec_020aa000.c:
 
 
 
-src/data/ov003_profrec_020aa07c.c:
-    complete
-    .data       start:0x020aa07c end:0x020aa08c
 
-src/data/ov003_profrec_020aa08c.c:
-    complete
-    .data       start:0x020aa08c end:0x020aa0a0
 
 
 
@@ -3163,9 +3151,6 @@ src/data/ov003_profrec_020aaeb4.c:
     complete
     .data       start:0x020aaeb4 end:0x020aaecc
 
-src/data/ov003_profrec_020aaecc.c:
-    complete
-    .data       start:0x020aaecc end:0x020aaee4
 
 
 
@@ -3347,9 +3332,6 @@ src/data/ov003_profrec_020abd28.c:
 
 
 
-src/data/ov003_profrec_020abda0.c:
-    complete
-    .data       start:0x020abda0 end:0x020abdac
 
 
 
@@ -3375,9 +3357,6 @@ src/data/ov003_profrec_020abe78.c:
     complete
     .data       start:0x020abe78 end:0x020abe88
 
-src/data/ov003_profrec_020abe88.c:
-    complete
-    .data       start:0x020abe88 end:0x020abe9c
 
 
 
@@ -3395,9 +3374,6 @@ src/data/ov003_profrec_020abef4.c:
 
 
 
-src/data/ov003_profrec_020abf28.c:
-    complete
-    .data       start:0x020abf28 end:0x020abf40
 
 
 src/data/ov003_profrec_020abf8c.c:
@@ -10683,3 +10659,43 @@ src/data/ov003_profpad_020a872f.c:
 src/data/ov003_profpad_020ab9b3.c:
     complete
     .data       start:0x020ab9b3 end:0x020ab9b4
+
+src/auto/MoveChangeLookPos.c:
+    complete
+    .text       start:0x02075d20 end:0x02075fe0
+    .data       start:0x020aa08c end:0x020aa0a0
+
+src/auto/SetObjsOnOffForMapObj.c:
+    complete
+    .text       start:0x0206e6a8 end:0x0206e7f0
+    .data       start:0x020a98d0 end:0x020a98e8
+
+src/auto/changeMoveAction.c:
+    complete
+    .text       start:0x0205a6a0 end:0x0205aa5c
+    .data       start:0x020a8210 end:0x020a8224
+
+src/auto/MoveViewPoint.c:
+    complete
+    .text       start:0x02075b94 end:0x02075d20
+    .data       start:0x020aa07c end:0x020aa08c
+
+src/auto/LeaveTouchPanelAction.c:
+    complete
+    .text       start:0x02083870 end:0x0208441c
+    .data       start:0x020aaecc end:0x020aaee4
+
+src/auto/OnStartcul2.c:
+    complete
+    .text       start:0x02093354 end:0x02093a54
+    .data       start:0x020abda0 end:0x020abdac
+
+src/auto/OnStartcul2ninja.c:
+    complete
+    .text       start:0x0209563c end:0x02095dd4
+    .data       start:0x020abe88 end:0x020abe9c
+
+src/auto/OnStartcul4onlyWater.c:
+    complete
+    .text       start:0x02096e1c end:0x02097570
+    .data       start:0x020abf28 end:0x020abf40
