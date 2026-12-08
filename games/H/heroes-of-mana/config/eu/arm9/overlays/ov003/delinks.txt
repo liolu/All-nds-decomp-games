@@ -10663,27 +10663,27 @@ src/data/ov003_profpad_020ab9b3.c:
 src/auto/MoveChangeLookPos.c:
     complete
     .text       start:0x02075d20 end:0x02075fe0
-    .data       start:0x020aa08c end:0x020aa0a0
+    .data       start:0x020aa08c end:0x020aa09e
 
 src/auto/SetObjsOnOffForMapObj.c:
     complete
     .text       start:0x0206e6a8 end:0x0206e7f0
-    .data       start:0x020a98d0 end:0x020a98e8
+    .data       start:0x020a98d0 end:0x020a98e6
 
 src/auto/changeMoveAction.c:
     complete
     .text       start:0x0205a6a0 end:0x0205aa5c
-    .data       start:0x020a8210 end:0x020a8224
+    .data       start:0x020a8210 end:0x020a8221
 
 src/auto/MoveViewPoint.c:
     complete
     .text       start:0x02075b94 end:0x02075d20
-    .data       start:0x020aa07c end:0x020aa08c
+    .data       start:0x020aa07c end:0x020aa08a
 
 src/auto/LeaveTouchPanelAction.c:
     complete
     .text       start:0x02083870 end:0x0208441c
-    .data       start:0x020aaecc end:0x020aaee4
+    .data       start:0x020aaecc end:0x020aaee2
 
 src/auto/OnStartcul2.c:
     complete
@@ -10693,9 +10693,37 @@ src/auto/OnStartcul2.c:
 src/auto/OnStartcul2ninja.c:
     complete
     .text       start:0x0209563c end:0x02095dd4
-    .data       start:0x020abe88 end:0x020abe9c
+    .data       start:0x020abe88 end:0x020abe99
 
 src/auto/OnStartcul4onlyWater.c:
     complete
     .text       start:0x02096e1c end:0x02097570
-    .data       start:0x020abf28 end:0x020abf40
+    .data       start:0x020abf28 end:0x020abf3d
+
+src/data/ov003_profpad_020aa09e.c:
+    complete
+    .data       start:0x020aa09e end:0x020aa0a0
+
+src/data/ov003_profpad_020a98e6.c:
+    complete
+    .data       start:0x020a98e6 end:0x020a98e8
+
+src/data/ov003_profpad_020a8221.c:
+    complete
+    .data       start:0x020a8221 end:0x020a8224
+
+src/data/ov003_profpad_020aa08a.c:
+    complete
+    .data       start:0x020aa08a end:0x020aa08c
+
+src/data/ov003_profpad_020aaee2.c:
+    complete
+    .data       start:0x020aaee2 end:0x020aaee4
+
+src/data/ov003_profpad_020abe99.c:
+    complete
+    .data       start:0x020abe99 end:0x020abe9c
+
+src/data/ov003_profpad_020abf3d.c:
+    complete
+    .data       start:0x020abf3d end:0x020abf40
