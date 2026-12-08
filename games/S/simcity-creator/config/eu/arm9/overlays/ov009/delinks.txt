@@ -183,3 +183,7 @@ src/auto/func_ov009_02168004.c:
 src/auto/func_ov009_02168018.c:
     complete
     .text       start:0x02168018 end:0x0216802c
+
+src/auto/func_ov009_021650a4.c:
+    complete
+    .text       start:0x021650a4 end:0x021650d8

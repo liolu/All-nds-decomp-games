@@ -95,3 +95,27 @@ src/auto/func_ov010_02163ea0.c:
 src/auto/func_ov010_021644c0.c:
     complete
     .text       start:0x021644c0 end:0x021644cc
+
+src/auto/func_ov010_021640ec.c:
+    complete
+    .text       start:0x021640ec end:0x02164120
+
+src/auto/func_ov010_02164120.c:
+    complete
+    .text       start:0x02164120 end:0x02164154
+
+src/auto/func_ov010_02164154.c:
+    complete
+    .text       start:0x02164154 end:0x02164180
+
+src/auto/func_ov010_02164180.c:
+    complete
+    .text       start:0x02164180 end:0x021641ac
+
+src/auto/func_ov010_021641ac.c:
+    complete
+    .text       start:0x021641ac end:0x021641e0
+
+src/auto/func_ov010_021641e0.c:
+    complete
+    .text       start:0x021641e0 end:0x02164214
