@@ -1,0 +1,12 @@
+/* compiler: 2.0/sp1p5 */
+#include "engine.h"
+#include "m2c.h"
+
+extern M2C_UNK data_ov013_0215b3e0;
+
+void func_ov013_02159f94(s32 arg0) {
+    M2C_FIELD(&data_ov013_0215b3e0, s32 *, 0x2C) = arg0;
+    M2C_FIELD(&data_ov013_0215b3e0, s32 *, 0x30) = 0;
+    M2C_FIELD(&data_ov013_0215b3e0, s32 *, 0x34) = 0;
+    M2C_FIELD(&data_ov013_0215b3e0, s32 *, 0x38) = 1;
+}

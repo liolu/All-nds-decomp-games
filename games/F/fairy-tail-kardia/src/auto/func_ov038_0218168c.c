@@ -1,0 +1,9 @@
+/* compiler: 2.0/sp1p5 */
+#include "engine.h"
+#include "m2c.h"
+
+extern M2C_UNK data_ov038_021aeee0;
+
+void func_ov038_0218168c(void) {
+    M2C_FIELD(&data_ov038_021aeee0, s32 *, 0xC) = 0;
+}
