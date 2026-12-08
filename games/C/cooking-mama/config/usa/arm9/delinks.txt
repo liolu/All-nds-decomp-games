@@ -6287,3 +6287,11 @@ src/auto/func_0202dc24.c:
 src/auto/func_02043758.c:
     complete
     .text       start:0x02043758 end:0x02043880
+
+src/auto/func_02002c38.c:
+    complete
+    .text       start:0x02002c38 end:0x02002cac
+
+src/auto/func_02003920.c:
+    complete
+    .text       start:0x02003920 end:0x02003954
