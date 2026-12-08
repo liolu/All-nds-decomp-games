@@ -2959,3 +2959,7 @@ src/data/ov001_data_021291ec.c:
 src/data/ov001_data_0212922c.c:
     complete
     .data       start:0x0212922c end:0x0212932c
+
+src/auto/func_ov001_02123888.c:
+    complete
+    .text       start:0x02123888 end:0x02123890

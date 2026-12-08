@@ -36,3 +36,27 @@ src/auto/func_01ffae60.c:
 src/auto/func_01ffcd38.c:
     complete
     .text       start:0x01ffcd38 end:0x01ffcd50
+
+src/auto/func_01ff80ec.c:
+    complete
+    .text       start:0x01ff80ec end:0x01ff80fc
+
+src/auto/func_01ff9608.c:
+    complete
+    .text       start:0x01ff9608 end:0x01ff964c
+
+src/auto/func_01ff9b34.c:
+    complete
+    .text       start:0x01ff9b34 end:0x01ff9b54
+
+src/auto/func_01ffa69c.c:
+    complete
+    .text       start:0x01ffa69c end:0x01ffa79c
+
+src/auto/func_01ffa79c.c:
+    complete
+    .text       start:0x01ffa79c end:0x01ffa8a8
+
+src/auto/func_01ffdf54.c:
+    complete
+    .text       start:0x01ffdf54 end:0x01ffdf6c

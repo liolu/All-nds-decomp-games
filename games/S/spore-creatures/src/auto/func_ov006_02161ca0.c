@@ -1,0 +1,33 @@
+/* compiler: 2.0/sp1p5 */
+#include "m2c.h"
+
+extern M2C_UNK data_ov006_02166e54;
+
+void func_ov006_02161ca0(void *arg0) {
+    void *var_r1;
+    void *var_r3;
+
+    var_r3 = M2C_FIELD(&data_ov006_02166e54, void **, 0);
+    if (var_r3 == arg0) {
+        M2C_FIELD(&data_ov006_02166e54, void **, 0) = (void *) M2C_FIELD(arg0, void **, 0x78);
+        M2C_FIELD(arg0, void **, 0x78)              = NULL;
+        return;
+    }
+    if (var_r3 != NULL) {
+        var_r1 = M2C_FIELD(var_r3, void **, 0x78);
+        if (var_r1 != NULL) {
+        loop_6:
+            if (var_r1 == arg0) {
+                M2C_FIELD(var_r3, void **, 0x78) = (void *) M2C_FIELD(var_r1, void **, 0x78);
+                M2C_FIELD(arg0, void **, 0x78)   = NULL;
+                return;
+            }
+            var_r3 = var_r1;
+            var_r1 = M2C_FIELD(var_r1, void **, 0x78);
+            if (var_r1 == NULL) {
+                return;
+            }
+            goto loop_6;
+        }
+    }
+}
