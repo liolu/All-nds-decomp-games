@@ -1,0 +1,13 @@
+/* compiler: 2.0/sp1p5 */
+#include "engine.h"
+#include "m2c.h"
+
+s32 func_ov000_0216f580(s32 arg0, s32 arg1) {
+    s32 var_r0;
+
+    var_r0 = arg0;
+    if (M2C_FIELD(var_r0, s32 *, 8) != 1) {
+        var_r0 = M2C_FIELD(var_r0, s32 *, 0);
+    }
+    return var_r0 + (arg1 * 4);
+}
