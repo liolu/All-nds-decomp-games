@@ -1,0 +1,6 @@
+/* compiler: 2.0/sp1p5 */
+#include "m2c.h"
+
+void func_ov014_02158460(void *arg0) {
+    M2C_FIELD(arg0, s8 *, 0x44) = 0;
+}

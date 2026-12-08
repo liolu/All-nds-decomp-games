@@ -8521,3 +8521,11 @@ src/auto/func_020433a0.c:
 src/auto/func_0208ede4.c:
     complete
     .text       start:0x0208ede4 end:0x0208edfc
+
+src/auto/func_0200727c.c:
+    complete
+    .text       start:0x0200727c end:0x020072f0
+
+src/auto/func_02008814.c:
+    complete
+    .text       start:0x02008814 end:0x02008848
