@@ -3901,3 +3901,8 @@ src/auto/func_ov123_0208f2dc.c 1.2/sp3
 src/auto/func_ov123_0208f640.c 1.2/sp3
 src/auto/func_ov123_0208f7d0.c 1.2/sp3
 src/auto/func_ov123_020abe80.c 1.2/base -thumb
+src/auto/func_ov123_020a7de4.c 1.2/sp3 -proc arm7tdmi -thumb
+src/auto/WH_ChildConnect.c 2.0/sp1p5 -profile -flag no-opt_propagation -flag no-opt_dead_assignments -flag no-opt_optimizecontrolflow
+src/auto/WH_ParentConnect.c 2.0/sp1p5 -profile -flag no-opt_propagation -flag no-opt_dead_assignments -flag no-opt_optimizecontrolflow
+src/auto/WH_StartScan.c 2.0/sp1p5 -profile -flag no-opt_propagation -flag no-opt_dead_assignments -flag no-opt_optimizecontrolflow
+src/auto/WH_StateInStartScan.c 2.0/sp1p5 -profile -flag no-opt_propagation -flag no-opt_dead_assignments -flag no-opt_optimizecontrolflow
