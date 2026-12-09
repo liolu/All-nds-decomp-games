@@ -1,0 +1,152 @@
+/* compiler: 2.0/sp1p5 -flag opt_repositioncode */
+#include "m2c.h"
+
+typedef struct {
+    u32 f : 1;
+    u32 r : 31;
+    u32 w2;
+} Ent;
+extern Ent data_ov117_020f1d7c[];
+extern Ent data_ov117_020f209c[];
+extern Ent data_ov117_020f1718[];
+extern Ent data_ov117_020f1a38[];
+extern Ent data_ov117_020f2e94[];
+extern Ent data_ov117_020f3614[];
+extern void *data_ov117_020f3dcc;
+
+void MIi_CpuCopy16(void *, void *, s32);
+void *func_0200ed38(u32, s32, s32);
+void OS_FreeToHeap(u32, s32, void *);
+void func_0202071c(void *, s32, s32, void *, void *);
+void func_ov117_020eb370(void);
+void func_ov117_020eb3b8(void);
+void func_ov117_020eb414(void);
+
+/* clz: mwccarm has no C intrinsic for it (see func_ov123_020664e4); one inline asm
+   statement, like the SDK's MATH_CountLeadingZeros. The 100 / 240 operands come from
+   the literal pool because the asm needs them in a register. */
+// clang-format off
+static inline u32 CntLz(u32 x) {
+    asm { clz x, x }
+    return x;
+}
+// clang-format on
+
+static inline s32 ILog2(u32 x) {
+    return 31 - CntLz(x);
+}
+
+static inline u32 QStack(u32 n) {
+    return (ILog2(n) + 1) * sizeof(u32) * 2;
+}
+
+void func_ov117_020eb470(s32 mode) {
+    s32 i;
+    s32 n;
+    s32 cnt;
+
+    switch (mode) {
+        case 0:
+            i = n = 0;
+            for (; i < 100; i++) {
+                if (data_ov117_020f209c[i].f) {
+                    MIi_CpuCopy16(&data_ov117_020f209c[i], &data_ov117_020f1d7c[n], 8);
+                    n++;
+                }
+            }
+            cnt = n;
+            for (i = 0; i < 100; i++) {
+                if (!data_ov117_020f209c[i].f) {
+                    MIi_CpuCopy16(&data_ov117_020f209c[i], &data_ov117_020f1d7c[n], 8);
+                    n++;
+                }
+            }
+            data_ov117_020f3dcc = func_0200ed38(0, -1, QStack(100));
+            break;
+        case 1:
+        case 2:
+            MIi_CpuCopy16(data_ov117_020f209c, data_ov117_020f1d7c, 0x320);
+            data_ov117_020f3dcc = func_0200ed38(0, -1, QStack(100));
+            break;
+        case 3:
+            i = n = 0;
+            for (; i < 100; i++) {
+                if (data_ov117_020f1a38[i].f) {
+                    MIi_CpuCopy16(&data_ov117_020f1a38[i], &data_ov117_020f1718[n], 8);
+                    n++;
+                }
+            }
+            cnt = n;
+            for (i = 0; i < 100; i++) {
+                if (!data_ov117_020f1a38[i].f) {
+                    MIi_CpuCopy16(&data_ov117_020f1a38[i], &data_ov117_020f1718[n], 8);
+                    n++;
+                }
+            }
+            data_ov117_020f3dcc = func_0200ed38(0, -1, QStack(100));
+            break;
+        case 4:
+        case 5:
+            MIi_CpuCopy16(data_ov117_020f1a38, data_ov117_020f1718, 0x320);
+            data_ov117_020f3dcc = func_0200ed38(0, -1, QStack(100));
+            break;
+        case 6:
+            i = n = 0;
+            for (; i < 240; i++) {
+                if (data_ov117_020f3614[i].f) {
+                    MIi_CpuCopy16(&data_ov117_020f3614[i], &data_ov117_020f2e94[n], 8);
+                    n++;
+                }
+            }
+            cnt = n;
+            for (i = 0; i < 240; i++) {
+                if (!data_ov117_020f3614[i].f) {
+                    MIi_CpuCopy16(&data_ov117_020f3614[i], &data_ov117_020f2e94[n], 8);
+                    n++;
+                }
+            }
+            data_ov117_020f3dcc = func_0200ed38(0, -1, QStack(240));
+            break;
+        case 7:
+        case 8:
+            MIi_CpuCopy16(data_ov117_020f3614, data_ov117_020f2e94, 0x780);
+            data_ov117_020f3dcc = func_0200ed38(0, -1, QStack(240));
+            break;
+    }
+    switch (mode) {
+        case 0:
+            if (cnt > 1) {
+                func_0202071c(data_ov117_020f1d7c, cnt, 8, func_ov117_020eb370, data_ov117_020f3dcc);
+            }
+            break;
+        case 1:
+            func_0202071c(data_ov117_020f1d7c, 100, 8, func_ov117_020eb370, data_ov117_020f3dcc);
+            break;
+        case 2:
+            func_0202071c(data_ov117_020f1d7c, 100, 8, func_ov117_020eb3b8, data_ov117_020f3dcc);
+            break;
+        case 3:
+            if (cnt > 1) {
+                func_0202071c(data_ov117_020f1718, cnt, 8, func_ov117_020eb370, data_ov117_020f3dcc);
+            }
+            break;
+        case 4:
+            func_0202071c(data_ov117_020f1718, 100, 8, func_ov117_020eb370, data_ov117_020f3dcc);
+            break;
+        case 5:
+            func_0202071c(data_ov117_020f1718, 100, 8, func_ov117_020eb414, data_ov117_020f3dcc);
+            break;
+        case 6:
+            if (cnt > 1) {
+                func_0202071c(data_ov117_020f2e94, cnt, 8, func_ov117_020eb370, data_ov117_020f3dcc);
+            }
+            break;
+        case 7:
+            func_0202071c(data_ov117_020f2e94, 240, 8, func_ov117_020eb370, data_ov117_020f3dcc);
+            break;
+        case 8:
+            func_0202071c(data_ov117_020f2e94, 240, 8, func_ov117_020eb3b8, data_ov117_020f3dcc);
+            break;
+    }
+    OS_FreeToHeap(0, -1, data_ov117_020f3dcc);
+}

@@ -2611,9 +2611,6 @@ src/data/ov003_profrec_020a8090.c:
 
 
 
-src/data/ov003_profrec_020a8168.c:
-    complete
-    .data       start:0x020a8168 end:0x020a8180
 
 
 
@@ -2880,9 +2877,6 @@ src/data/ov003_profrec_020a9164.c:
 
 
 
-src/data/ov003_profrec_020a99a4.c:
-    complete
-    .data       start:0x020a99a4 end:0x020a99b4
 
 
 
@@ -10855,3 +10849,13 @@ src/auto/SetUpOneFlyShip.c:
 src/data/ov003_profpad_020ab6d3.c:
     complete
     .data       start:0x020ab6d3 end:0x020ab6d4
+
+src/auto/SetKazuByObj.c:
+    complete
+    .text       start:0x0206f1f4 end:0x0206f6c0
+    .data       start:0x020a99a4 end:0x020a99b4
+
+src/auto/Set_TrsRotScale_forOBJ.c:
+    complete
+    .text       start:0x02059cc0 end:0x0205a1fc
+    .data       start:0x020a8168 end:0x020a8180

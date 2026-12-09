@@ -723,3 +723,7 @@ src/auto/func_ov117_020e3bc8.c:
 src/auto/func_ov117_020ea064.c:
     complete
     .text       start:0x020ea064 end:0x020eb370
+
+src/auto/func_ov117_020eb470.c:
+    complete
+    .text       start:0x020eb470 end:0x020eb988
