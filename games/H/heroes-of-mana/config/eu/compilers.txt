@@ -3967,3 +3967,5 @@ src/auto/ObjSet.c 2.0/sp1p5 -profile
 src/auto/onceLoopOnAna.c 2.0/sp1p5 -profile
 src/auto/func_ov115_020e2a80.c 2.0/sp1p5
 src/auto/putOne_FlyArm.c 2.0/sp1p5 -profile
+src/auto/func_ov122_0205b384.c 2.0/sp1p5 -flag no-opt_strength_reduction -flag no-opt_propagation
+src/auto/func_ov123_020a3744.c 1.2/sp3
