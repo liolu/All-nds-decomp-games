@@ -16436,3 +16436,7 @@ src/auto/func_ov123_020a9f80.c:
 src/auto/func_ov123_020a09ec.c:
     complete
     .text       start:0x020a09ec end:0x020a18d8
+
+src/auto/func_ov123_020975dc.c:
+    complete
+    .text       start:0x020975dc end:0x0209858c
