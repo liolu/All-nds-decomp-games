@@ -3969,3 +3969,6 @@ src/auto/func_ov115_020e2a80.c 2.0/sp1p5
 src/auto/putOne_FlyArm.c 2.0/sp1p5 -profile
 src/auto/func_ov122_0205b384.c 2.0/sp1p5 -flag no-opt_strength_reduction -flag no-opt_propagation
 src/auto/func_ov123_020a3744.c 1.2/sp3
+src/auto/func_ov123_0207cdd4.c 1.2/sp3
+src/auto/func_ov123_02081fd0.c 1.2/sp3
+src/auto/func_ov123_02083c5c.c 1.2/sp3
