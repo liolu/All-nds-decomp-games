@@ -42,3 +42,7 @@ src/data/ov015_rodata_020d2b78.c:
 src/data/ov015_rodata_020d2b94.c:
     complete
     .rodata     start:0x020d2b94 end:0x020d2bb0
+
+src/auto/func_ov015_020d06a0.c:
+    complete
+    .text       start:0x020d06a0 end:0x020d2b78
