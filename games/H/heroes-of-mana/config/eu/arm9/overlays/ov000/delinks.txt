@@ -1075,4 +1075,8 @@ src/data/ov000_profpad_020510cf.c:
 src/auto/OverLayControl.c:
     complete
     .text       start:0x020421dc end:0x02043c6c
-    .data       start:0x020504f0 end:0x02050500
+    .data       start:0x020504f0 end:0x020504ff
+
+src/data/ov000_profpad_020504ff.c:
+    complete
+    .data       start:0x020504ff end:0x02050500
