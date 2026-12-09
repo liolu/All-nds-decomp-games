@@ -872,4 +872,8 @@ src/auto/PutUnitStatusInShip.c:
 src/auto/MoveUnitAllInShip.c:
     complete
     .text       start:0x020e580c end:0x020e5c28
-    .data       start:0x020e9ec8 end:0x020e9edc
+    .data       start:0x020e9ec8 end:0x020e9eda
+
+src/data/ov109_profpad_020e9eda.c:
+    complete
+    .data       start:0x020e9eda end:0x020e9edc

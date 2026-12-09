@@ -10845,9 +10845,13 @@ src/data/ov003_profpad_020ab765.c:
 src/auto/FlyArmOneAnime.c:
     complete
     .text       start:0x0208a110 end:0x0208a600
-    .data       start:0x020ab6c4 end:0x020ab6d4
+    .data       start:0x020ab6c4 end:0x020ab6d3
 
 src/auto/SetUpOneFlyShip.c:
     complete
     .text       start:0x02060634 end:0x02060acc
     .data       start:0x020a87c4 end:0x020a87d4
+
+src/data/ov003_profpad_020ab6d3.c:
+    complete
+    .data       start:0x020ab6d3 end:0x020ab6d4
