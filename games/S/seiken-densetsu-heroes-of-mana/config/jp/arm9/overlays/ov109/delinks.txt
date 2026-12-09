@@ -819,22 +819,22 @@ src/data/ov109_profpad_020e53cd.c:
 src/auto/ChgShisetuKido.c:
     complete
     .text       start:0x020e017c end:0x020e024c
-    .data       start:0x020e4fa0 end:0x020e4fb0
+    .data       start:0x020e4fa0 end:0x020e4faf
 
 src/auto/GetShisetuNoWithGodBeast.c:
     complete
     .text       start:0x020e0f38 end:0x020e1018
-    .data       start:0x020e5080 end:0x020e509c
+    .data       start:0x020e5080 end:0x020e5099
 
 src/auto/IconPalTransInShip.c:
     complete
     .text       start:0x020de25c end:0x020de3b4
-    .data       start:0x020e4d68 end:0x020e4d7c
+    .data       start:0x020e4d68 end:0x020e4d7b
 
 src/auto/KeepTouchPanelActionInShip.c:
     complete
     .text       start:0x020e3104 end:0x020e3b48
-    .data       start:0x020e53f0 end:0x020e540c
+    .data       start:0x020e53f0 end:0x020e540b
 
 src/auto/PutCommonIconInShip.c:
     complete
@@ -844,19 +844,51 @@ src/auto/PutCommonIconInShip.c:
 src/auto/PutIconListWinInShip.c:
     complete
     .text       start:0x020defb8 end:0x020df154
-    .data       start:0x020e4e44 end:0x020e4e5c
+    .data       start:0x020e4e44 end:0x020e4e59
 
 src/auto/PutSelUnitKazuIcon.c:
     complete
     .text       start:0x020df9d0 end:0x020dfbec
-    .data       start:0x020e4f20 end:0x020e4f34
+    .data       start:0x020e4f20 end:0x020e4f33
 
 src/auto/SetUpFactoryData.c:
     complete
     .text       start:0x020e002c end:0x020e017c
-    .data       start:0x020e4f8c end:0x020e4fa0
+    .data       start:0x020e4f8c end:0x020e4f9d
 
 src/auto/SetUpUnitSymbolInShip.c:
     complete
     .text       start:0x020de9fc end:0x020dec84
-    .data       start:0x020e4dcc end:0x020e4de4
+    .data       start:0x020e4dcc end:0x020e4de2
+
+src/data/ov109_profpad_020e4faf.c:
+    complete
+    .data       start:0x020e4faf end:0x020e4fb0
+
+src/data/ov109_profpad_020e5099.c:
+    complete
+    .data       start:0x020e5099 end:0x020e509c
+
+src/data/ov109_profpad_020e4d7b.c:
+    complete
+    .data       start:0x020e4d7b end:0x020e4d7c
+
+src/data/ov109_profpad_020e540b.c:
+    complete
+    .data       start:0x020e540b end:0x020e540c
+
+src/data/ov109_profpad_020e4e59.c:
+    complete
+    .data       start:0x020e4e59 end:0x020e4e5c
+
+src/data/ov109_profpad_020e4f33.c:
+    complete
+    .data       start:0x020e4f33 end:0x020e4f34
+
+src/data/ov109_profpad_020e4f9d.c:
+    complete
+    .data       start:0x020e4f9d end:0x020e4fa0
+
+src/data/ov109_profpad_020e4de2.c:
+    complete
+    .data       start:0x020e4de2 end:0x020e4de4

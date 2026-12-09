@@ -936,12 +936,12 @@ src/data/ov000_profpad_0204c642.c:
 src/auto/CheckTouchMesFrame.c:
     complete
     .text       start:0x0204bb6c end:0x0204bbf0
-    .data       start:0x0204d3d4 end:0x0204d3e8
+    .data       start:0x0204d3d4 end:0x0204d3e7
 
 src/auto/deleteUseStringStOne.c:
     complete
     .text       start:0x02049208 end:0x020493a8
-    .data       start:0x0204d298 end:0x0204d2b0
+    .data       start:0x0204d298 end:0x0204d2ad
 
 src/auto/MesFrameChrLoad.c:
     complete
@@ -951,29 +951,61 @@ src/auto/MesFrameChrLoad.c:
 src/auto/PutMessageNextIcon.c:
     complete
     .text       start:0x0204ad70 end:0x0204aecc
-    .data       start:0x0204d394 end:0x0204d3a8
+    .data       start:0x0204d394 end:0x0204d3a7
 
 src/auto/PutStringByObj.c:
     complete
     .text       start:0x020488d0 end:0x02048c64
-    .data       start:0x0204d218 end:0x0204d228
+    .data       start:0x0204d218 end:0x0204d227
 
 src/auto/ReadOneString.c:
     complete
     .text       start:0x0204a630 end:0x0204a768
-    .data       start:0x0204d330 end:0x0204d340
+    .data       start:0x0204d330 end:0x0204d33e
 
 src/auto/setStringToObj.c:
     complete
     .text       start:0x02048e60 end:0x020491c0
-    .data       start:0x0204d274 end:0x0204d284
+    .data       start:0x0204d274 end:0x0204d283
 
 src/auto/SetWindowPaletteDataToVram.c:
     complete
     .text       start:0x020469a4 end:0x02046a30
-    .data       start:0x0204d0ec end:0x0204d108
+    .data       start:0x0204d0ec end:0x0204d107
 
 src/auto/UpDateParamVSByChild.c:
     complete
     .text       start:0x02040314 end:0x020403c0
-    .data       start:0x0204c484 end:0x0204c49c
+    .data       start:0x0204c484 end:0x0204c499
+
+src/data/ov000_profpad_0204d3e7.c:
+    complete
+    .data       start:0x0204d3e7 end:0x0204d3e8
+
+src/data/ov000_profpad_0204d2ad.c:
+    complete
+    .data       start:0x0204d2ad end:0x0204d2b0
+
+src/data/ov000_profpad_0204d3a7.c:
+    complete
+    .data       start:0x0204d3a7 end:0x0204d3a8
+
+src/data/ov000_profpad_0204d227.c:
+    complete
+    .data       start:0x0204d227 end:0x0204d228
+
+src/data/ov000_profpad_0204d33e.c:
+    complete
+    .data       start:0x0204d33e end:0x0204d340
+
+src/data/ov000_profpad_0204d283.c:
+    complete
+    .data       start:0x0204d283 end:0x0204d284
+
+src/data/ov000_profpad_0204d107.c:
+    complete
+    .data       start:0x0204d107 end:0x0204d108
+
+src/data/ov000_profpad_0204c499.c:
+    complete
+    .data       start:0x0204c499 end:0x0204c49c
