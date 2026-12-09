@@ -1431,7 +1431,9 @@ data_02035314 kind:data(any) addr:0x02035314
 __upper_mapC kind:data(any) addr:0x02035394
 __ctype_mapC kind:data(any) addr:0x02035414
 data_02035514 kind:data(any) addr:0x02035514
-data_0203553c kind:data(any) addr:0x0203553c
+@strtold_nan kind:data(byte[5]) addr:0x0203553c local
+@strtold_inf kind:data(byte[9]) addr:0x02035541 local
+data_0203554c kind:data(any) addr:0x0203554c
 data_0203564c kind:data(any) addr:0x0203564c
 dp_h kind:data(any) addr:0x0203584c
 bp kind:data(any) addr:0x0203585c

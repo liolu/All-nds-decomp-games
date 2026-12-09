@@ -4593,9 +4593,9 @@ src/data/main_rodata_020303c0.c:
     complete
     .rodata     start:0x020303c0 end:0x02030580
 
-src/data/main_rodata_0203553c.c:
+src/data/main_rodata_0203554c.c:
     complete
-    .rodata     start:0x0203553c end:0x0203564c
+    .rodata     start:0x0203554c end:0x0203564c
 
 src/data/main_rodata_02030644.c:
     complete
@@ -4899,7 +4899,11 @@ src/auto/func_0202bb9c.cpp:
 
 src/data/main_exceptix_0202fe30.c:
     complete
-    .exceptix   start:0x0202fe30 end:0x02030184
+    .exceptix   start:0x0202fe30 end:0x0202ffa4
+
+src/data/main_exceptix_0202ffb0.c:
+    complete
+    .exceptix   start:0x0202ffb0 end:0x02030184
 
 src/data/main_exceptix_02030190.c:
     complete
@@ -4915,7 +4919,11 @@ src/data/main_exceptix_020302f8.c:
 
 src/data/main_exception_0202fcf8.c:
     complete
-    .exception  start:0x0202fcf8 end:0x0202fd30
+    .exception  start:0x0202fcf8 end:0x0202fd08
+
+src/data/main_exception_0202fd10.c:
+    complete
+    .exception  start:0x0202fd10 end:0x0202fd30
 
 src/data/main_exception_0202fd44.c:
     complete
@@ -5088,3 +5096,10 @@ src/auto/func_020282c0.c:
 src/auto/func_020274d4.c:
     complete
     .text       start:0x020274d4 end:0x020277b8
+
+src/auto/__strtold.c:
+    complete
+    .text       start:0x02024f7c end:0x020261c8
+    .exception  start:0x0202fd08 end:0x0202fd10
+    .rodata     start:0x0203553c end:0x0203554c
+    .exceptix   start:0x0202ffa4 end:0x0202ffb0
