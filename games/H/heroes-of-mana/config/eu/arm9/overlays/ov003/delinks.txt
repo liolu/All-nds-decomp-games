@@ -3117,9 +3117,6 @@ src/data/ov003_profrec_020aae08.c:
 
 
 
-src/data/ov003_profrec_020aaeb4.c:
-    complete
-    .data       start:0x020aaeb4 end:0x020aaecc
 
 
 
@@ -3200,9 +3197,6 @@ src/data/ov003_profrec_020ab6c4.c:
 
 
 
-src/data/ov003_profrec_020ab758.c:
-    complete
-    .data       start:0x020ab758 end:0x020ab768
 
 
 src/data/ov003_profrec_020ab778.c:
@@ -10835,3 +10829,13 @@ src/auto/putOne_FlyArm.c:
 src/data/ov003_profpad_020ab79a.c:
     complete
     .data       start:0x020ab79a end:0x020ab79c
+
+src/auto/KeepTouchPanelAction.c:
+    complete
+    .text       start:0x02083064 end:0x02083870
+    .data       start:0x020aaeb4 end:0x020aaecc
+
+src/auto/Move_FlyArms.c:
+    complete
+    .text       start:0x0208a9e4 end:0x0208b158
+    .data       start:0x020ab758 end:0x020ab768
