@@ -231,9 +231,6 @@ src/auto/SyncPutMessageOneChar.c:
     .text       start:0x0204ba74 end:0x0204bb50
     .data       start:0x02051294 end:0x020512aa
 
-src/data/ov000_profrec_020504f0.c:
-    complete
-    .data       start:0x020504f0 end:0x02050500
 
 
 
@@ -1074,3 +1071,8 @@ src/auto/InitMessageScreenForDS.c:
 src/data/ov000_profpad_020510cf.c:
     complete
     .data       start:0x020510cf end:0x020510d0
+
+src/auto/OverLayControl.c:
+    complete
+    .text       start:0x020421dc end:0x02043c6c
+    .data       start:0x020504f0 end:0x02050500

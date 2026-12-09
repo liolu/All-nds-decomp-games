@@ -3931,3 +3931,6 @@ src/auto/putAllP_Obj.c 2.0/sp1p5 -profile
 src/auto/func_020282c0.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
 src/auto/func_ov122_0205ef68.c 2.0/sp1p5
 src/auto/func_020274d4.c 2.0/base
+src/auto/OverLayControl.c 2.0/sp1p5 -flag no-opt_rebuildconditionals -profile
+src/auto/func_ov014_020d08e8.c 2.0/sp1p5
+src/auto/func_ov026_020d0fa0.c 2.0/sp1p5
