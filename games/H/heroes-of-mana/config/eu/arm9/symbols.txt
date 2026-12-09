@@ -1203,7 +1203,7 @@ _fsub kind:function(arm,size=0x278) addr:0x0202cfd8
 func_0202d250 kind:function(arm,size=0x1c0) addr:0x0202d250
 _ll_sdiv kind:label(arm) addr:0x0202d260
 _ll_udiv kind:function(arm,size=0x48) addr:0x0202d410
-.L_0202d41c kind:label(arm) addr:0x0202d41c
+_ull_mod kind:label(arm) addr:0x0202d41c
 _ll_mul kind:function(arm,size=0x20) addr:0x0202d458
 _s32_div_f kind:function(arm,size=0x20c) addr:0x0202d478
 _u32_div_f kind:function(arm,size=0x1e4) addr:0x0202d684
