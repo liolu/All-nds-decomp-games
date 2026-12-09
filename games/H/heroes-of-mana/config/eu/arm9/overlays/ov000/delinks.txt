@@ -273,9 +273,6 @@ src/data/ov000_profrec_02050944.c:
     .data       start:0x02050944 end:0x02050954
 
 
-src/data/ov000_profrec_020509b4.c:
-    complete
-    .data       start:0x020509b4 end:0x020509c8
 
 src/data/ov000_profrec_02050a14.c:
     complete
@@ -1080,3 +1077,8 @@ src/auto/OverLayControl.c:
 src/data/ov000_profpad_020504ff.c:
     complete
     .data       start:0x020504ff end:0x02050500
+
+src/auto/RestoreLoadGameData.c:
+    complete
+    .text       start:0x02047fb8 end:0x0204888c
+    .data       start:0x020509b4 end:0x020509c8
