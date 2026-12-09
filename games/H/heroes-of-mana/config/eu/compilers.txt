@@ -3962,3 +3962,7 @@ src/auto/MoveActionsObj.c 2.0/sp1p5 -profile
 src/auto/func_ov123_020a09ec.c 1.2/sp3
 src/auto/func_ov120_020f02b8.c 2.0/sp1p5
 src/auto/func_ov123_020975dc.c 1.2/sp3
+src/auto/calcDamage.c 2.0/sp1p5 -profile
+src/auto/ObjSet.c 2.0/sp1p5 -profile
+src/auto/onceLoopOnAna.c 2.0/sp1p5 -profile
+src/auto/func_ov115_020e2a80.c 2.0/sp1p5
