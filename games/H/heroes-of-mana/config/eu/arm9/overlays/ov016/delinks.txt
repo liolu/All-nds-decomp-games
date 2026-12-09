@@ -54,3 +54,7 @@ src/auto/func_ov016_020d074c.c:
 src/data/ov016_rodata_020d2354.c:
     complete
     .rodata     start:0x020d2354 end:0x020d23c4
+
+src/auto/func_ov016_020d0adc.c:
+    complete
+    .text       start:0x020d0adc end:0x020d2354
