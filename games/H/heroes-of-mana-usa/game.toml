@@ -6,3 +6,4 @@ lang = "c"                   # "c++" for C++ games
 extra_cc_flags = []
 dsd = "dsi-enhanced"         # dsd fork for this ROM (github.com/liolu/ds-decomp, branch dsi-enhanced), downloaded by the build
 bytematch = "liolu/heroes-of-mana-decomp"   # ByteMatch page: this region is the version "Heroes of Mana (USA)" of the EU project
+bytematch_version = "Heroes of Mana (USA)"
