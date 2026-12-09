@@ -86,3 +86,7 @@ src/data/ov007_rodata_020d3abc.c:
 src/data/ov007_rodata_020d3b28.c:
     complete
     .rodata     start:0x020d3b28 end:0x020d3b68
+
+src/auto/func_ov007_020d09f4.c:
+    complete
+    .text       start:0x020d09f4 end:0x020d3aa8

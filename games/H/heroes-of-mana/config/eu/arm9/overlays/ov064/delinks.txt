@@ -18,3 +18,7 @@ src/data/ov064_rodata_020d0784.c:
 src/data/ov064_rodata_020d07a0.c:
     complete
     .rodata     start:0x020d07a0 end:0x020d07bc
+
+src/auto/func_ov064_020d0338.c:
+    complete
+    .text       start:0x020d0338 end:0x020d0784

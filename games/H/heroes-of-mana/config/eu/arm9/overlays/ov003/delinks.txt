@@ -2968,9 +2968,6 @@ src/data/ov003_profrec_020a9f38.c:
 
 
 
-src/data/ov003_profrec_020aa000.c:
-    complete
-    .data       start:0x020aa000 end:0x020aa010
 
 
 
@@ -10803,3 +10800,8 @@ src/auto/MomentTouchPanelAction.c:
 src/data/ov003_profpad_020aaeb3.c:
     complete
     .data       start:0x020aaeb3 end:0x020aaeb4
+
+src/auto/MapScrolByPress.c:
+    complete
+    .text       start:0x02075090 end:0x02075644
+    .data       start:0x020aa000 end:0x020aa010
