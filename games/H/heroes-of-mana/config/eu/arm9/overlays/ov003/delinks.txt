@@ -10770,4 +10770,8 @@ src/data/ov003_profpad_020ac436.c:
 src/auto/NoAnimeObjPutSync.c:
     complete
     .text       start:0x0206fb80 end:0x0206fec0
-    .data       start:0x020a9a38 end:0x020a9a4c
+    .data       start:0x020a9a38 end:0x020a9a4a
+
+src/data/ov003_profpad_020a9a4a.c:
+    complete
+    .data       start:0x020a9a4a end:0x020a9a4c
