@@ -10830,4 +10830,8 @@ src/data/ov003_profpad_020abffe.c:
 src/auto/putOne_FlyArm.c:
     complete
     .text       start:0x0208b414 end:0x0208c1d0
-    .data       start:0x020ab78c end:0x020ab79c
+    .data       start:0x020ab78c end:0x020ab79a
+
+src/data/ov003_profpad_020ab79a.c:
+    complete
+    .data       start:0x020ab79a end:0x020ab79c
