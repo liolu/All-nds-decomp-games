@@ -3924,3 +3924,9 @@ src/auto/func_02027c74.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
 src/auto/func_ov123_020aa8e4.c 1.2/base -thumb
 src/auto/func_ov123_020aad0c.c 1.2/base -thumb
 src/auto/SetDamagePutWithID.c 2.0/sp1p5 -profile
+src/auto/InitMessageScreenForDS.c 2.0/sp1p5 -profile
+src/auto/putOneP_Obj.c 2.0/sp1p5 -profile
+src/auto/func_ov122_02057794.c 2.0/sp1p5 -O2,p
+src/auto/putAllP_Obj.c 2.0/sp1p5 -profile
+src/auto/func_020282c0.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/auto/func_ov122_0205ef68.c 2.0/sp1p5

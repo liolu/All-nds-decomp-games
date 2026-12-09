@@ -289,9 +289,6 @@ src/data/ov000_profrec_02050a2c.c:
     .data       start:0x02050a2c end:0x02050a48
 
 
-src/data/ov000_profrec_020510b8.c:
-    complete
-    .data       start:0x020510b8 end:0x020510d0
 
 
 
@@ -1068,3 +1065,8 @@ src/auto/setOneMojiChr.c:
 src/data/ov000_profpad_020513a6.c:
     complete
     .data       start:0x020513a6 end:0x020513a8
+
+src/auto/InitMessageScreenForDS.c:
+    complete
+    .text       start:0x02049594 end:0x02049c14
+    .data       start:0x020510b8 end:0x020510d0

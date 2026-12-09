@@ -5080,3 +5080,7 @@ src/auto/func_0200273c.c:
 src/auto/func_02027c74.c:
     complete
     .text       start:0x02027c74 end:0x020282c0
+
+src/auto/func_020282c0.c:
+    complete
+    .text       start:0x020282c0 end:0x02028bb0

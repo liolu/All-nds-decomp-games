@@ -2606,18 +2606,12 @@ src/data/ov003_profrec_020a8090.c:
 
 
 
-src/data/ov003_profrec_020a80d8.c:
-    complete
-    .data       start:0x020a80d8 end:0x020a80e4
 
 
 
 
 
 
-src/data/ov003_profrec_020a8150.c:
-    complete
-    .data       start:0x020a8150 end:0x020a815c
 
 
 src/data/ov003_profrec_020a8168.c:
@@ -10793,3 +10787,13 @@ src/data/ov003_profpad_020a8783.c:
 src/data/ov003_profpad_020a8557.c:
     complete
     .data       start:0x020a8557 end:0x020a8558
+
+src/auto/putOneP_Obj.c:
+    complete
+    .text       start:0x02059598 end:0x02059c64
+    .data       start:0x020a8150 end:0x020a815c
+
+src/auto/putAllP_Obj.c:
+    complete
+    .text       start:0x02058994 end:0x02059054
+    .data       start:0x020a80d8 end:0x020a80e4
