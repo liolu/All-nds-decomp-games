@@ -154,9 +154,6 @@ src/data/ov109_profrec_020e9e7c.c:
 
 
 
-src/data/ov109_profrec_020e9ec8.c:
-    complete
-    .data       start:0x020e9ec8 end:0x020e9edc
 
 
 
@@ -871,3 +868,8 @@ src/auto/PutUnitStatusInShip.c:
     complete
     .text       start:0x020e3350 end:0x020e3730
     .data       start:0x020e9c20 end:0x020e9c34
+
+src/auto/MoveUnitAllInShip.c:
+    complete
+    .text       start:0x020e580c end:0x020e5c28
+    .data       start:0x020e9ec8 end:0x020e9edc
