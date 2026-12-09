@@ -98,3 +98,7 @@ src/auto/func_ov032_020d3708.c:
 src/auto/func_ov032_020d3e5c.c:
     complete
     .text       start:0x020d3e5c end:0x020d4190
+
+src/auto/func_ov032_020d4524.c:
+    complete
+    .text       start:0x020d4524 end:0x020d6b9c
