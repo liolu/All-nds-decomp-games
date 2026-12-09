@@ -3985,3 +3985,4 @@ src/auto/SetUpOneFlyShip.c 2.0/sp1p5 -profile -flag no-opt_propagation
 src/auto/SetKazuByObj.c 2.0/sp1p5 -profile
 src/auto/Set_TrsRotScale_forOBJ.c 2.0/sp1p5 -profile
 src/auto/func_ov117_020eb470.c 2.0/sp1p5 -flag opt_repositioncode
+src/auto/func_ov111_020e26c4.c 2.0/sp1p5
