@@ -786,3 +786,7 @@ src/auto/func_ov119_020ecb24.c:
 src/auto/func_ov119_020f1680.c:
     complete
     .text       start:0x020f1680 end:0x020f19ec
+
+src/auto/func_ov119_020ed9d8.c:
+    complete
+    .text       start:0x020ed9d8 end:0x020eddc4

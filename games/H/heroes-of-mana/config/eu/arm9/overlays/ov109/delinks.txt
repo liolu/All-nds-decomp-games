@@ -120,9 +120,6 @@ src/auto/changeMoveLeftOneChar.c:
 
 
 
-src/data/ov109_profrec_020e9c20.c:
-    complete
-    .data       start:0x020e9c20 end:0x020e9c34
 
 
 
@@ -869,3 +866,8 @@ src/data/ov109_profpad_020e9f19.c:
 src/data/ov109_profpad_020e9db3.c:
     complete
     .data       start:0x020e9db3 end:0x020e9db4
+
+src/auto/PutUnitStatusInShip.c:
+    complete
+    .text       start:0x020e3350 end:0x020e3730
+    .data       start:0x020e9c20 end:0x020e9c34

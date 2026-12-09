@@ -2910,9 +2910,6 @@ src/data/ov003_profrec_020a99a4.c:
 
 
 
-src/data/ov003_profrec_020a9a38.c:
-    complete
-    .data       start:0x020a9a38 end:0x020a9a4c
 
 
 src/data/ov003_profrec_020a9a5c.c:
@@ -10769,3 +10766,8 @@ src/auto/AppearOneUnit.c:
 src/data/ov003_profpad_020ac436.c:
     complete
     .data       start:0x020ac436 end:0x020ac438
+
+src/auto/NoAnimeObjPutSync.c:
+    complete
+    .text       start:0x0206fb80 end:0x0206fec0
+    .data       start:0x020a9a38 end:0x020a9a4c
