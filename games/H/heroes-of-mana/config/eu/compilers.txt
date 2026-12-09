@@ -3954,3 +3954,5 @@ src/auto/func_ov092_020d0960.c 2.0/sp1p5
 src/auto/func_ov016_020d0adc.c 2.0/sp1p5
 src/auto/func_ov031_020d0d84.c 2.0/sp1p5
 src/auto/__strtold.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto -Cpp_exceptions on
+src/auto/func_ov121_020ece28.c 2.0/sp1p5
+src/auto/func_ov121_020f166c.c 2.0/sp1p5
