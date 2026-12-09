@@ -2586,9 +2586,6 @@ src/data/ov003_profrec_020a7ecc.c:
 
 
 
-src/data/ov003_profrec_020a7fd4.c:
-    complete
-    .data       start:0x020a7fd4 end:0x020a7fe4
 
 
 
@@ -10805,3 +10802,8 @@ src/auto/MapScrolByPress.c:
     complete
     .text       start:0x02075090 end:0x02075644
     .data       start:0x020aa000 end:0x020aa010
+
+src/auto/MoveActionsObj.c:
+    complete
+    .text       start:0x020561a4 end:0x02057970
+    .data       start:0x020a7fd4 end:0x020a7fe4
