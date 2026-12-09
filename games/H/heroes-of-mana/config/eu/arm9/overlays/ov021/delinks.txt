@@ -34,3 +34,7 @@ src/data/ov021_rodata_020d2df4.c:
 src/auto/func_ov021_020d01b4.c:
     complete
     .text       start:0x020d01b4 end:0x020d0744
+
+src/auto/func_ov021_020d08b8.c:
+    complete
+    .text       start:0x020d08b8 end:0x020d2dd8
