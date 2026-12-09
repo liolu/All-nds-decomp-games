@@ -153,9 +153,6 @@ src/data/ov109_profrec_020e9ea8.c:
 
 
 
-src/data/ov109_profrec_020e9ee0.c:
-    complete
-    .data       start:0x020e9ee0 end:0x020e9efc
 
 
 
@@ -868,3 +865,8 @@ src/data/ov109_profpad_020ea212.c:
 src/data/ov109_profpad_020ea22d.c:
     complete
     .data       start:0x020ea22d end:0x020ea230
+
+src/auto/GetShisetuNoWithGodBeast.c:
+    complete
+    .text       start:0x020e5d9c end:0x020e5e7c
+    .data       start:0x020e9ee0 end:0x020e9efc

@@ -3014,3 +3014,139 @@ src/auto/putOneShisetuIcon.c 2.0/sp1p5 -profile
 src/auto/putOneUnitIcon.c 2.0/sp1p5 -profile
 src/auto/touchIconEffectInShip.c 2.0/sp1p5 -profile
 src/auto/touchIconEffectInShipCom.c 2.0/sp1p5 -profile
+src/auto/AddCarisumaToParty.c 2.0/sp1p5 -profile
+src/auto/BuildHouse.c 2.0/sp1p5 -profile
+src/auto/AutoRecoveryHP.c 2.0/sp1p5 -profile
+src/auto/ChangeDireOneByOne.c 2.0/sp1p5 -profile
+src/auto/changeAnimationObj.c 2.0/sp1p5 -profile
+src/auto/ChangeSelObjIcon.c 2.0/sp1p5 -profile
+src/auto/changeKiseki2short.c 2.0/sp1p5 -profile -flag no-opt_common_subs
+src/auto/changeMoveAction.c 2.0/sp1p5 -profile
+src/auto/CheckCanTargetting.c 2.0/sp1p5 -profile
+src/auto/CheckAreaMapMaskDot.c 2.0/sp1p5 -profile
+src/auto/CheckNearHook.c 2.0/sp1p5 -profile
+src/auto/CheckDamageGet.c 2.0/sp1p5 -profile
+src/auto/CheckOneYOKOline4fly.c 2.0/sp1p5 -flag no-opt_loop_invariants -profile
+src/auto/CheckCanIsTherePos.c 2.0/sp1p5 -profile
+src/auto/checkCanMoveTo.c 2.0/sp1p5 -profile
+src/auto/CheckOneYOKOline.c 2.0/sp1p5 -profile
+src/auto/CheckTouchMesFrame.c 2.0/sp1p5 -profile
+src/auto/ClearFrameInner.c 2.0/sp1p5 -profile
+src/auto/ComIcomMoveOnly.c 2.0/sp1p5 -profile
+src/auto/func_01ff8288.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/auto/func_02002304.c 2.0/sp1p5
+src/auto/FinishScriptAlpha.c 2.0/sp1p5 -profile
+src/auto/func_0200273c.c 2.0/sp1p5
+src/auto/func_ov004_020b9490.c 1.2/sp2p3
+src/auto/func_ov004_020ba084.c 2.0/sp1p5
+src/auto/func_ov004_020ba2bc.c 2.0/sp1p5
+src/auto/func_ov004_020beb74.c 2.0/sp1p5
+src/auto/func_ov004_020bbe18.c 2.0/sp1p5
+src/auto/func_ov004_020bc064.c 2.0/sp1p5 -flag no-opt_common_subs
+src/auto/func_ov004_020c6434.c 2.0/sp1p5
+src/auto/func_ov004_020bb764.c 2.0/sp1p5 -flag no-opt_common_subs
+src/auto/func_ov004_020bb518.c 2.0/sp1p5
+src/auto/func_ov004_020be214.c 2.0/sp1p5
+src/auto/func_ov122_020521f0.c 2.0/sp1p5
+src/auto/func_ov122_020571fc.c 2.0/sp1p5
+src/auto/func_ov122_020573f4.c 2.0/sp1p5
+src/auto/func_ov122_02057574.c 2.0/sp1p5
+src/auto/func_ov122_02056f94.c 2.0/sp1p5
+src/auto/func_ov122_0205534c.c 2.0/sp1p5
+src/auto/func_ov122_02059eac.c 2.0/sp1p5
+src/auto/func_ov122_0205a9a0.c 2.0/sp1p5 -flag no-opt_loop_invariants
+src/auto/func_ov123_02069d34.c 1.2/sp3
+src/auto/func_ov123_0206a288.c 1.2/sp3
+src/auto/func_ov123_0206977c.c 1.2/sp3 -flag no-opt_lifetimes
+src/auto/func_ov123_0206b10c.c 1.2/sp3
+src/auto/func_ov123_020729dc.c 1.2/sp2p3
+src/auto/func_ov123_02071430.c 1.2/sp2p3
+src/auto/func_ov123_0206e488.c 1.2/sp2p3
+src/auto/func_ov123_020788a4.c 1.2/sp3
+src/auto/func_ov123_020786b4.c 1.2/sp2p3
+src/auto/func_ov123_0207c64c.c 1.2/sp3
+src/auto/func_ov123_020828e8.c 1.2/sp3
+src/auto/func_ov123_0207ff14.c 1.2/sp3
+src/auto/func_ov123_02087348.c 1.2/sp3 -O3,p
+src/auto/func_ov123_020886f0.c 1.2/sp3
+src/auto/func_ov123_0208a6d0.c 1.2/sp2p3
+src/auto/func_ov123_0208cf90.c 1.2/sp3 -flag no-opt_propagation
+src/auto/func_ov123_0208f640.c 1.2/sp3
+src/auto/func_ov123_0208f0c8.c 1.2/sp3 -flag no-opt_propagation
+src/auto/func_ov123_0208f7d0.c 1.2/sp3
+src/auto/func_ov123_020902e0.c 1.2/sp3
+src/auto/func_ov123_02093c84.c 1.2/sp3 -flag no-opt_strength_reduction
+src/auto/func_ov123_02090008.c 1.2/sp3
+src/auto/func_ov123_02094ad0.c 1.2/sp3 -flag no-opt_propagation
+src/auto/func_ov123_020991e0.c 1.2/sp3
+src/auto/func_ov123_020a2a0c.c 1.2/sp3
+src/auto/func_ov123_0209dc90.c 2.0/sp1p5 -flag no-opt_propagation
+src/auto/func_ov123_020a415c.c 1.2/sp3
+src/auto/func_ov123_020a4210.c 1.2/sp3
+src/auto/func_ov123_020a7408.c 1.2/base -thumb
+src/auto/func_ov123_020a74d8.c 1.2/base -thumb
+src/auto/func_ov123_020a9e20.c 1.2/sp2p3 -thumb
+src/auto/func_ov123_020a9f50.c 1.2/sp3 -thumb
+src/auto/func_ov123_020ac654.c 1.2/sp2p3 -thumb
+src/auto/getAnimation.c 1.2/sp2p3 -profile
+src/auto/func_ov123_020cf0f0.c 2.0/sp1p5 -flag no-opt_propagation
+src/auto/func_ov123_020cfe08.c 2.0/sp1p5 -O2,p
+src/auto/GetAooBySelectLittleNo.c 2.0/sp1p5 -profile
+src/auto/func_ov123_020d1244.c 2.0/sp1p5
+src/auto/GetCarisumaMap.c 2.0/sp1p5 -profile
+src/auto/GetDisPosByDire.c 2.0/sp1p5 -profile
+src/auto/GetCanMakeUnitType.c 2.0/sp1p5 -profile
+src/auto/GetKazeSortieWaitFromShip.c 2.0/sp1p5 -profile
+src/auto/GetNearDistance.c 2.0/sp1p5 -profile
+src/auto/GetGridKazuFromKiseki.c 2.0/sp1p5 -profile
+src/auto/GetType_bomb.c 2.0/sp1p5 -profile
+src/auto/GetShisetuNoWithGodBeast.c 2.0/sp1p5 -profile
+src/auto/GetType_Front.c 2.0/sp1p5 -profile
+src/auto/GetType_cross.c 2.0/sp1p5 -profile -flag no-opt_propagation
+src/auto/GetUnitBaseNoByAoo.c 2.0/sp1p5 -profile
+src/auto/KeepMaxChr.c 2.0/sp1p5 -profile
+src/auto/MomentTouchPanelActionByGameOver.c 2.0/sp1p5 -profile
+src/auto/mtx_RotateX.c 2.0/sp1p5 -profile
+src/auto/mtx_RotateY.c 2.0/sp1p5 -profile
+src/auto/mtx_RotateZ.c 2.0/sp1p5 -profile
+src/auto/objSetDistanceForOrderForSelObj.c 2.0/sp1p5 -profile
+src/auto/OnceDrawObj.c 2.0/sp1p5 -profile
+src/auto/PlayMovieRoutine.c 2.0/sp1p5 -profile
+src/auto/PutMessageNextIcon.c 2.0/sp1p5 -O2,p -profile
+src/auto/PutNikoCyanIcon.c 2.0/sp1p5 -flag no-opt_strength_reduction -profile
+src/auto/putOnePoint.c 2.0/sp1p5 -profile
+src/auto/RedrawGaiaStoneKazu.c 2.0/sp1 -profile
+src/auto/RedrawTrentSeedKazu.c 2.0/sp1 -profile
+src/auto/ReleaseWirelessIconPal.c 2.0/sp1p5 -profile
+src/auto/ResetWirelessIconBit.c 2.0/sp1p5 -profile
+src/auto/searchUnitNumberInKuni.c 2.0/sp1p5 -profile
+src/auto/searchSamePosObjWithoutShip.c 2.0/sp1p5 -profile
+src/auto/SelectOneRace.c 2.0/sp1p5 -profile
+src/auto/SetCarisumaMap.c 2.0/sp1p5 -profile
+src/auto/SetDamageAfterEffectWithAttackID.c 2.0/sp1p5 -profile
+src/auto/setHataPat3D.c 2.0/sp1p5 -profile
+src/auto/SetObjBitMap.c 2.0/sp1p5 -profile
+src/auto/setPutObjData2.c 2.0/sp1p5 -profile
+src/auto/SituationbarMake.c 2.0/sp1p5 -profile
+src/auto/SyncCallTransBigSizeData.c 2.0/sp1p5 -profile
+src/auto/TG_objLookObj_withRelay.c 2.0/sp1p5 -profile
+src/auto/TG_setObjDirection_withRelay.c 2.0/sp1p5 -profile
+src/auto/WH_Finalize.c 2.0/sp1p5 -profile
+src/auto/WH_StartScan.c 2.0/sp1p5 -profile -flag no-opt_propagation -flag no-opt_dead_assignments -flag no-opt_optimizecontrolflow
+src/auto/func_ov004_020b91a4.cpp 2.0/sp1p5
+src/auto/func_ov004_020b91ec.cpp 2.0/sp1p5
+src/auto/func_ov004_020b92b4.cpp 2.0/sp1p5
+src/auto/func_ov004_020b939c.cpp 2.0/sp1p5
+src/auto/func_ov004_020b95d0.cpp 2.0/sp1p5
+src/auto/func_ov004_020b9640.cpp 2.0/sp1p5
+src/auto/func_ov004_020bb328.cpp 2.0/sp1p5 -O2,p
+src/auto/func_ov004_020c09b0.cpp 2.0/sp1p5
+src/auto/func_ov004_020bb174.cpp 2.0/sp1p5 -O2,p
+src/auto/func_ov004_020c6820.cpp 2.0/sp1p5
+src/auto/func_ov004_020b98d8.cpp 2.0/sp1p5
+src/auto/func_ov004_020ba3c4.cpp 2.0/sp1p5
+src/auto/func_ov004_020ca538.cpp 2.0/sp1p5
+src/auto/func_ov123_020d16ec.cpp 2.0/sp1p5
+src/auto/func_ov123_020d165c.cpp 2.0/sp1p5
+src/auto/func_ov123_020d06a0.cpp 2.0/sp1p5
+src/auto/func_ov004_020cb0a4.cpp 2.0/sp1p5
