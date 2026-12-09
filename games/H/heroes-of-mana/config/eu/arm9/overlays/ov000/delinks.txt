@@ -1069,4 +1069,8 @@ src/data/ov000_profpad_020513a6.c:
 src/auto/InitMessageScreenForDS.c:
     complete
     .text       start:0x02049594 end:0x02049c14
-    .data       start:0x020510b8 end:0x020510d0
+    .data       start:0x020510b8 end:0x020510cf
+
+src/data/ov000_profpad_020510cf.c:
+    complete
+    .data       start:0x020510cf end:0x020510d0
