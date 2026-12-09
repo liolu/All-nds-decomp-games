@@ -3934,3 +3934,5 @@ src/auto/func_020274d4.c 2.0/base
 src/auto/OverLayControl.c 2.0/sp1p5 -flag no-opt_rebuildconditionals -profile
 src/auto/func_ov014_020d08e8.c 2.0/sp1p5
 src/auto/func_ov026_020d0fa0.c 2.0/sp1p5
+src/auto/func_ov123_020a9f80.c 1.2/base -thumb
+src/auto/func_ov020_020d0a40.c 2.0/sp1p5 -flag no-opt_loop_invariants
