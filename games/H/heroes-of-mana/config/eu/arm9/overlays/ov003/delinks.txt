@@ -2670,9 +2670,6 @@ src/data/ov003_profrec_020a83b0.c:
 
 
 
-src/data/ov003_profrec_020a8544.c:
-    complete
-    .data       start:0x020a8544 end:0x020a8558
 
 
 
@@ -2689,9 +2686,6 @@ src/data/ov003_profrec_020a860c.c:
 
 
 
-src/data/ov003_profrec_020a8654.c:
-    complete
-    .data       start:0x020a8654 end:0x020a8660
 
 
 
@@ -2703,9 +2697,6 @@ src/data/ov003_profrec_020a8730.c:
     .data       start:0x020a8730 end:0x020a874c
 
 
-src/data/ov003_profrec_020a8764.c:
-    complete
-    .data       start:0x020a8764 end:0x020a8784
 
 
 
@@ -10775,3 +10766,18 @@ src/auto/NoAnimeObjPutSync.c:
 src/data/ov003_profpad_020a9a4a.c:
     complete
     .data       start:0x020a9a4a end:0x020a9a4c
+
+src/auto/ObjToDeath.c:
+    complete
+    .text       start:0x0205e90c end:0x0205eff0
+    .data       start:0x020a8654 end:0x020a8660
+
+src/auto/SetUpOneObjByFirstPosByCntUnit.c:
+    complete
+    .text       start:0x0205f9f0 end:0x0205ffb0
+    .data       start:0x020a8764 end:0x020a8784
+
+src/auto/SetDamagePutWithID.c:
+    complete
+    .text       start:0x0205ccf4 end:0x0205d700
+    .data       start:0x020a8544 end:0x020a8558

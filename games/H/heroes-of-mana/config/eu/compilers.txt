@@ -3916,3 +3916,11 @@ src/auto/func_ov004_020c3610.cpp 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,
 src/auto/NoAnimeObjPutSync.c 2.0/sp1p5 -profile
 src/auto/PutUnitStatusInShip.c 2.0/sp1p5 -profile
 src/auto/func_ov119_020ed9d8.c 2.0/sp1p5
+src/auto/func_ov123_020ab2f0.c 1.2/sp3 -thumb
+src/auto/func_ov004_020c2cdc.cpp 2.0/sp1p5
+src/auto/ObjToDeath.c 2.0/sp1p5 -profile
+src/auto/SetUpOneObjByFirstPosByCntUnit.c 2.0/sp1p5 -profile
+src/auto/func_02027c74.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/auto/func_ov123_020aa8e4.c 1.2/base -thumb
+src/auto/func_ov123_020aad0c.c 1.2/base -thumb
+src/auto/SetDamagePutWithID.c 2.0/sp1p5 -profile
