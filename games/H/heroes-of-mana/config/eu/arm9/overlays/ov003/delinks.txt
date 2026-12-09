@@ -3209,9 +3209,6 @@ src/data/ov003_profrec_020ab778.c:
     complete
     .data       start:0x020ab778 end:0x020ab78c
 
-src/data/ov003_profrec_020ab78c.c:
-    complete
-    .data       start:0x020ab78c end:0x020ab79c
 
 
 
@@ -10829,3 +10826,8 @@ src/data/ov003_profpad_020ac4fb.c:
 src/data/ov003_profpad_020abffe.c:
     complete
     .data       start:0x020abffe end:0x020ac000
+
+src/auto/putOne_FlyArm.c:
+    complete
+    .text       start:0x0208b414 end:0x0208c1d0
+    .data       start:0x020ab78c end:0x020ab79c
