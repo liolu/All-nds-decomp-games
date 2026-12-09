@@ -89,9 +89,6 @@ src/data/ov109_profrec_020e4d44.c:
     .data       start:0x020e4d44 end:0x020e4d54
 
 
-src/data/ov109_profrec_020e4d68.c:
-    complete
-    .data       start:0x020e4d68 end:0x020e4d7c
 
 
 
@@ -100,22 +97,6 @@ src/data/ov109_profrec_020e4da0.c:
     .data       start:0x020e4da0 end:0x020e4db4
 
 
-src/data/ov109_profrec_020e4dcc.c:
-    complete
-    .data       start:0x020e4dcc end:0x020e4de4
-
-
-
-
-
-src/data/ov109_profrec_020e4e44.c:
-    complete
-    .data       start:0x020e4e44 end:0x020e4e5c
-
-
-src/data/ov109_profrec_020e4e74.c:
-    complete
-    .data       start:0x020e4e74 end:0x020e4e88
 
 
 
@@ -124,9 +105,13 @@ src/data/ov109_profrec_020e4e74.c:
 
 
 
-src/data/ov109_profrec_020e4f20.c:
-    complete
-    .data       start:0x020e4f20 end:0x020e4f34
+
+
+
+
+
+
+
 
 
 
@@ -135,13 +120,7 @@ src/data/ov109_profrec_020e4f60.c:
     .data       start:0x020e4f60 end:0x020e4f74
 
 
-src/data/ov109_profrec_020e4f8c.c:
-    complete
-    .data       start:0x020e4f8c end:0x020e4fa0
 
-src/data/ov109_profrec_020e4fa0.c:
-    complete
-    .data       start:0x020e4fa0 end:0x020e4fb0
 
 
 
@@ -159,9 +138,6 @@ src/data/ov109_profrec_020e5048.c:
 
 
 
-src/data/ov109_profrec_020e5080.c:
-    complete
-    .data       start:0x020e5080 end:0x020e509c
 
 
 src/data/ov109_profrec_020e50b4.c:
@@ -208,9 +184,6 @@ src/data/ov109_profrec_020e52f0.c:
 
 
 
-src/data/ov109_profrec_020e53f0.c:
-    complete
-    .data       start:0x020e53f0 end:0x020e540c
 
 
 src/data/ov109_profrec_020e541c.c:
@@ -842,3 +815,48 @@ src/data/ov109_profpad_020e53b2.c:
 src/data/ov109_profpad_020e53cd.c:
     complete
     .data       start:0x020e53cd end:0x020e53d0
+
+src/auto/ChgShisetuKido.c:
+    complete
+    .text       start:0x020e017c end:0x020e024c
+    .data       start:0x020e4fa0 end:0x020e4fb0
+
+src/auto/GetShisetuNoWithGodBeast.c:
+    complete
+    .text       start:0x020e0f38 end:0x020e1018
+    .data       start:0x020e5080 end:0x020e509c
+
+src/auto/IconPalTransInShip.c:
+    complete
+    .text       start:0x020de25c end:0x020de3b4
+    .data       start:0x020e4d68 end:0x020e4d7c
+
+src/auto/KeepTouchPanelActionInShip.c:
+    complete
+    .text       start:0x020e3104 end:0x020e3b48
+    .data       start:0x020e53f0 end:0x020e540c
+
+src/auto/PutCommonIconInShip.c:
+    complete
+    .text       start:0x020df260 end:0x020df588
+    .data       start:0x020e4e74 end:0x020e4e88
+
+src/auto/PutIconListWinInShip.c:
+    complete
+    .text       start:0x020defb8 end:0x020df154
+    .data       start:0x020e4e44 end:0x020e4e5c
+
+src/auto/PutSelUnitKazuIcon.c:
+    complete
+    .text       start:0x020df9d0 end:0x020dfbec
+    .data       start:0x020e4f20 end:0x020e4f34
+
+src/auto/SetUpFactoryData.c:
+    complete
+    .text       start:0x020e002c end:0x020e017c
+    .data       start:0x020e4f8c end:0x020e4fa0
+
+src/auto/SetUpUnitSymbolInShip.c:
+    complete
+    .text       start:0x020de9fc end:0x020dec84
+    .data       start:0x020e4dcc end:0x020e4de4

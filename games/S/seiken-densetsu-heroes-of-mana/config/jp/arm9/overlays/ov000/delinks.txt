@@ -136,9 +136,6 @@ src/data/ov000_profrec_0204c46c.c:
     complete
     .data       start:0x0204c46c end:0x0204c484
 
-src/data/ov000_profrec_0204c484.c:
-    complete
-    .data       start:0x0204c484 end:0x0204c49c
 
 src/data/ov000_profrec_0204c49c.c:
     complete
@@ -280,9 +277,6 @@ src/data/ov000_profrec_0204d074.c:
     complete
     .data       start:0x0204d074 end:0x0204d088
 
-src/data/ov000_profrec_0204d088.c:
-    complete
-    .data       start:0x0204d088 end:0x0204d098
 
 src/data/ov000_profrec_0204d098.c:
     complete
@@ -300,9 +294,6 @@ src/data/ov000_profrec_0204d0d0.c:
     complete
     .data       start:0x0204d0d0 end:0x0204d0ec
 
-src/data/ov000_profrec_0204d0ec.c:
-    complete
-    .data       start:0x0204d0ec end:0x0204d108
 
 
 src/data/ov000_profrec_0204d120.c:
@@ -344,21 +335,12 @@ src/data/ov000_profrec_0204d204.c:
     complete
     .data       start:0x0204d204 end:0x0204d218
 
-src/data/ov000_profrec_0204d218.c:
-    complete
-    .data       start:0x0204d218 end:0x0204d228
 
 
 
 
-src/data/ov000_profrec_0204d274.c:
-    complete
-    .data       start:0x0204d274 end:0x0204d284
 
 
-src/data/ov000_profrec_0204d298.c:
-    complete
-    .data       start:0x0204d298 end:0x0204d2b0
 
 src/data/ov000_profrec_0204d2b0.c:
     complete
@@ -379,9 +361,6 @@ src/data/ov000_profrec_0204d320.c:
     complete
     .data       start:0x0204d320 end:0x0204d330
 
-src/data/ov000_profrec_0204d330.c:
-    complete
-    .data       start:0x0204d330 end:0x0204d340
 
 src/data/ov000_profrec_0204d340.c:
     complete
@@ -396,18 +375,12 @@ src/data/ov000_profrec_0204d364.c:
     .data       start:0x0204d364 end:0x0204d37c
 
 
-src/data/ov000_profrec_0204d394.c:
-    complete
-    .data       start:0x0204d394 end:0x0204d3a8
 
 
 src/data/ov000_profrec_0204d3c0.c:
     complete
     .data       start:0x0204d3c0 end:0x0204d3d4
 
-src/data/ov000_profrec_0204d3d4.c:
-    complete
-    .data       start:0x0204d3d4 end:0x0204d3e8
 
 src/data/ov000_profrec_0204d3e8.c:
     complete
@@ -959,3 +932,48 @@ src/data/ov000_profpad_0204c7a9.c:
 src/data/ov000_profpad_0204c642.c:
     complete
     .data       start:0x0204c642 end:0x0204c644
+
+src/auto/CheckTouchMesFrame.c:
+    complete
+    .text       start:0x0204bb6c end:0x0204bbf0
+    .data       start:0x0204d3d4 end:0x0204d3e8
+
+src/auto/deleteUseStringStOne.c:
+    complete
+    .text       start:0x02049208 end:0x020493a8
+    .data       start:0x0204d298 end:0x0204d2b0
+
+src/auto/MesFrameChrLoad.c:
+    complete
+    .text       start:0x02046228 end:0x020463ec
+    .data       start:0x0204d088 end:0x0204d098
+
+src/auto/PutMessageNextIcon.c:
+    complete
+    .text       start:0x0204ad70 end:0x0204aecc
+    .data       start:0x0204d394 end:0x0204d3a8
+
+src/auto/PutStringByObj.c:
+    complete
+    .text       start:0x020488d0 end:0x02048c64
+    .data       start:0x0204d218 end:0x0204d228
+
+src/auto/ReadOneString.c:
+    complete
+    .text       start:0x0204a630 end:0x0204a768
+    .data       start:0x0204d330 end:0x0204d340
+
+src/auto/setStringToObj.c:
+    complete
+    .text       start:0x02048e60 end:0x020491c0
+    .data       start:0x0204d274 end:0x0204d284
+
+src/auto/SetWindowPaletteDataToVram.c:
+    complete
+    .text       start:0x020469a4 end:0x02046a30
+    .data       start:0x0204d0ec end:0x0204d108
+
+src/auto/UpDateParamVSByChild.c:
+    complete
+    .text       start:0x02040314 end:0x020403c0
+    .data       start:0x0204c484 end:0x0204c49c

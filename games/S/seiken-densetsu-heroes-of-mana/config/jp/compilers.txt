@@ -2819,3 +2819,184 @@ src/auto/func_ov117_020e0494.c 2.0/sp1p5
 src/auto/func_ov117_020e07bc.c 2.0/sp1p5
 src/auto/func_ov117_020e4f44.c 2.0/sp1p5
 src/auto/func_ov117_020e4f94.c 2.0/sp1p5
+src/auto/AddCarisumaToParty.c 2.0/sp1p5 -profile
+src/auto/CalcModelMatrix2.c 2.0/sp1p5 -profile
+src/auto/AddMap_Objects.c 2.0/sp1p5 -profile
+src/auto/AppearOneUnit.c 2.0/sp1p5 -profile
+src/auto/BuildHouse.c 2.0/sp1p5 -profile
+src/auto/AutoRecoveryHP.c 2.0/sp1p5 -profile
+src/auto/AreaMapRoll.c 2.0/sp1p5 -profile
+src/auto/CancelTransTex2VramSub.c 2.0/sp1p5 -profile
+src/auto/CancelTransTex2VramSubArm.c 2.0/sp1p5 -profile
+src/auto/ChangeDireOneByOne.c 2.0/sp1p5 -profile
+src/auto/changeKiseki2short.c 2.0/sp1p5 -profile -flag no-opt_common_subs
+src/auto/changeAnimationObj.c 2.0/sp1p5 -profile
+src/auto/ChangeSelObjIcon.c 2.0/sp1p5 -profile
+src/auto/CheckAreaMapMaskDot.c 2.0/sp1p5 -profile
+src/auto/changeMoveAction.c 2.0/sp1p5 -profile
+src/auto/CheckCanIsTherePos.c 2.0/sp1p5 -profile
+src/auto/CheckNearHook.c 2.0/sp1p5 -profile
+src/auto/checkCanMoveTo.c 2.0/sp1p5 -profile
+src/auto/CheckOneYOKOline4fly.c 2.0/sp1p5 -flag no-opt_loop_invariants -profile
+src/auto/CheckOneYOKOline.c 2.0/sp1p5 -profile
+src/auto/CheckCanTargetting.c 2.0/sp1p5 -profile
+src/auto/CheckDamageGet.c 2.0/sp1p5 -profile
+src/auto/checkPoint.c 2.0/sp1p5 -profile
+src/auto/CheckTouchMesFrame.c 2.0/sp1p5 -profile
+src/auto/choiceUnitDataForVS.c 2.0/sp1p5 -profile
+src/auto/ClsTransTex2VramSub.c 2.0/sp1p5 -profile
+src/auto/ChgShisetuKido.c 2.0/sp1p5 -profile
+src/auto/ClearPolWorkOnMDA.c 2.0/sp1p5 -profile
+src/auto/CheckPolyInBox.c 2.0/sp1p5 -profile
+src/auto/DecideMakeUnitType.c 2.0/sp1p5 -profile
+src/auto/DeleteMap_ObjectOneByIDandOptSub.c 2.0/sp1p5 -profile
+src/auto/convertPlane1bitToVC.c 2.0/sp1p5 -profile
+src/auto/CutAndMakePolygon.c 2.0/sp1p5 -profile
+src/auto/DeleteNoAnimeObjOne.c 2.0/sp1p5 -profile
+src/auto/DeleteModelTypeSub.c 2.0/sp1p5 -profile
+src/auto/deleteObjCharDataInVBlank.c 2.0/sp1p5 -profile
+src/auto/DeleteNoAnimeObjOnlyOneSub.c 2.0/sp1p5 -profile
+src/auto/DrawModelType.c 2.0/sp1p5 -profile
+src/auto/deleteTexByBeforeSub.c 2.0/sp1p5 -profile
+src/auto/DrawLine.c 2.0/sp1p5 -profile
+src/auto/deleteUseStringStOne.c 2.0/sp1p5 -profile
+src/auto/func_02002304.c 2.0/sp1p5
+src/auto/func_02002c20.c 2.0/sp1p5
+src/auto/ExtObjPaletteTransSub.c 2.0/sp1p5 -profile
+src/auto/func_0200273c.c 2.0/sp1p5
+src/auto/FinishScriptAlpha.c 2.0/sp1p5 -profile
+src/auto/ExtBGPaletteTransSub.c 2.0/sp1p5 -profile
+src/auto/func_0200791c.c 1.2/sp3
+src/auto/func_02006ff8.c 1.2/sp3
+src/auto/func_02007ef8.c 1.2/sp3
+src/auto/GetAooBySelectLittleNo.c 2.0/sp1p5 -profile
+src/auto/getAnimation.c 1.2/sp2p3 -profile
+src/auto/GetArmOutInPos.c 2.0/sp1p5 -profile -flag no-opt_addtogetherconstantpartsoftreeexpressions
+src/auto/GetCanBuildHouseDetail.c 2.0/sp1p5 -profile
+src/auto/GetArmOutByUnitType.c 2.0/sp1p5 -profile -flag no-opt_addtogetherconstantpartsoftreeexpressions
+src/auto/GetCanMakeUnitType.c 2.0/sp1p5 -profile
+src/auto/GetDisPosByDire.c 2.0/sp1p5 -profile
+src/auto/GetCarisumaMap.c 2.0/sp1p5 -profile
+src/auto/GetCanSelMapInVS.c 2.0/sp1p5 -profile
+src/auto/GetKazeSortieWaitFromShip.c 2.0/sp1p5 -profile
+src/auto/GetGridKazuFromKiseki.c 2.0/sp1p5 -profile
+src/auto/GetNearDestination.c 2.0/sp1p5 -profile
+src/auto/GetObj2ObjDire.c 2.0/sp1p5 -profile
+src/auto/GetNearDistance.c 2.0/sp1p5 -profile
+src/auto/GetType_bomb.c 2.0/sp1p5 -profile
+src/auto/GetShisetuNoWithGodBeast.c 2.0/sp1p5 -profile
+src/auto/GetType_cross.c 2.0/sp1p5 -profile -flag no-opt_propagation
+src/auto/IconPalTransInShip.c 2.0/sp1p5 -profile
+src/auto/GetType_Front.c 2.0/sp1p5 -profile
+src/auto/GetUnitBaseNoByAoo.c 2.0/sp1p5 -profile
+src/auto/InitKuniDataForVS.c 2.0/sp1p5 -profile
+src/auto/MemoKeywordChange.c 2.0/sp1p5 -profile
+src/auto/MemoPersonChange.c 2.0/sp1p5 -profile
+src/auto/KeepMaxChr.c 2.0/sp1p5 -profile
+src/auto/MakePolygon.c 2.0/sp1p5 -profile
+src/auto/KihonPalTrans.c 2.0/sp1p5 -profile
+src/auto/is_thereEnemy.c 2.0/sp1p5 -profile
+src/auto/KeepTouchPanelActionInShip.c 2.0/sp1p5 -profile
+src/auto/ModelWorkReleaseOneSub.c 2.0/sp1p5 -profile
+src/auto/MesFrameChrLoad.c 2.0/sp1p5 -profile
+src/auto/MomentTouchPanelActionByGameOver.c 2.0/sp1p5 -profile
+src/auto/ModelWorkReleaseAllSub.c 2.0/sp1p5 -profile
+src/auto/ModelTypeReleaseAllSub.c 2.0/sp1p5 -profile
+src/auto/MoveViewPoint.c 2.0/sp1p5 -profile
+src/auto/mtx_RotateY.c 2.0/sp1p5 -profile
+src/auto/mtx_RotateX.c 2.0/sp1p5 -profile
+src/auto/mtx_RotateZ.c 2.0/sp1p5 -profile
+src/auto/ObjPaletteTransSub.c 2.0/sp1p5 -profile
+src/auto/NoAnimeTexToVram.c 2.0/sp1p5 -profile
+src/auto/objSetDistanceForOrderForSelObj.c 2.0/sp1p5 -profile
+src/auto/OnceDrawObj.c 2.0/sp1p5 -profile
+src/auto/OnlyDeleteDelTexOne.c 2.0/sp1p5 -profile
+src/auto/OneSyncUpDate.c 2.0/sp1p5 -profile
+src/auto/OnStartcul2.c 2.0/sp1p5 -flag no-opt_propagation -profile
+src/auto/PutAll_HaibokuJouken.c 2.0/sp1p5 -profile
+src/auto/PutAll_SyouriJouken.c 2.0/sp1p5 -profile
+src/auto/PutCommonIconInShip.c 2.0/sp1p5 -profile
+src/auto/OnStartcul2ninja.c 2.0/sp1p5 -flag no-opt_propagation -profile
+src/auto/OnStartcul4onlyWater.c 2.0/sp1p5 -flag no-opt_propagation -profile
+src/auto/OnStartFly.c 2.0/sp1p5 -flag no-opt_propagation -profile
+src/auto/PutIconListWinInShip.c 2.0/sp1p5 -profile
+src/auto/PutNoneAnimeTex.c 2.0/sp1p5 -profile
+src/auto/PutMessageNextIcon.c 2.0/sp1p5 -O2,p -profile
+src/auto/PutIconInit.c 2.0/sp1p5 -profile
+src/auto/PutNikoCyanIcon.c 2.0/sp1p5 -flag no-opt_strength_reduction -profile
+src/auto/PutOrderingDelete.c 2.0/sp1p5 -profile
+src/auto/putOnePoint.c 2.0/sp1p5 -profile
+src/auto/PutOneGridPol.c 2.0/sp1p5 -profile
+src/auto/PutSelUnitKazuIcon.c 2.0/sp1p5 -profile
+src/auto/RedrawGaiaStoneKazu.c 2.0/sp1 -profile
+src/auto/RedrawTrentSeedKazu.c 2.0/sp1 -profile
+src/auto/Put_Any_SyouriHaibokuJouken.c 2.0/sp1p5 -profile
+src/auto/PutStringByObj.c 2.0/sp1p5 -profile
+src/auto/ReleaseExtObjPaletteTransSub.c 2.0/sp1p5 -profile
+src/auto/ReleaseExtBGPaletteTransSub.c 2.0/sp1p5 -profile
+src/auto/ReadOneString.c 2.0/sp1p5 -profile
+src/auto/ReleaseKaoGraCommonSub.c 2.0/sp1p5 -profile
+src/auto/ReleaseFlyArmOne.c 2.0/sp1p5 -profile
+src/auto/ReleaseObjectGraCommonSub.c 2.0/sp1p5 -profile
+src/auto/ReleaseObjPaletteTransSub.c 2.0/sp1p5 -profile
+src/auto/ReleaseMap_ObjectAll.c 2.0/sp1p5 -profile
+src/auto/ReleaseObjPaletteTransSubByNoAndSize.c 2.0/sp1p5 -profile
+src/auto/ResetWirelessIconBit.c 2.0/sp1p5 -profile
+src/auto/ReleaseWirelessIconPal.c 2.0/sp1p5 -profile
+src/auto/ReleaseTexGetSub.c 2.0/sp1p5 -profile
+src/auto/ReleaseTexPaletteTransSub.c 2.0/sp1p5 -profile
+src/auto/RestoreModelTextureAndPalette.c 2.0/sp1p5 -profile
+src/auto/SearchAXAZnowTouch.c 2.0/sp1p5 -profile
+src/auto/SearchXYforObjSub.c 2.0/sp1p5 -profile
+src/auto/searchUnitNumberInKuni.c 2.0/sp1p5 -profile
+src/auto/searchSamePosObjWithoutShip.c 2.0/sp1p5 -profile
+src/auto/SelectOneRace.c 2.0/sp1p5 -profile
+src/auto/SearchXZinCutModel.c 2.0/sp1p5 -profile
+src/auto/SetBrightnessEng.c 2.0/sp1p5 -profile
+src/auto/Set3DDefaultShininessTable.c 2.0/sp1p5 -profile
+src/auto/SetCarisumaMap.c 2.0/sp1p5 -profile
+src/auto/SetBright3DScreen.c 2.0/sp1p5 -profile
+src/auto/SetDamageAfterEffectWithAttackID.c 2.0/sp1p5 -profile
+src/auto/Set3DireWazaworkBoth.c 2.0/sp1p5 -profile
+src/auto/SetHitMarkTexAndPal.c 2.0/sp1p5 -profile
+src/auto/SetFlyArmTexAndPal.c 2.0/sp1p5 -profile
+src/auto/SetKAKUTOUworkBoth.c 2.0/sp1p5 -profile
+src/auto/SetDamageForNoFlyArm.c 2.0/sp1p5 -profile
+src/auto/setHataPat3D.c 2.0/sp1p5 -profile
+src/auto/SetNextKisekiPointAndDire.c 2.0/sp1p5 -profile
+src/auto/setPutObjData.c 2.0/sp1p5 -profile
+src/auto/setPutObjData2.c 2.0/sp1p5 -profile
+src/auto/setOneAooByUD_ST.c 2.0/sp1p5 -profile
+src/auto/SetOneHitMarkWork.c 2.0/sp1p5 -profile
+src/auto/SetObjBitMap.c 2.0/sp1p5 -profile
+src/auto/SetTEST_Model.c 2.0/sp1p5 -profile
+src/auto/SetTrsDataFirst.c 2.0/sp1p5 -profile
+src/auto/SetShipAnchor.c 2.0/sp1p5 -profile
+src/auto/setStringToObj.c 2.0/sp1p5 -profile
+src/auto/SetUpFactoryData.c 2.0/sp1p5 -profile -flag no-opt_addtogetherconstantpartsoftreeexpressions
+src/auto/SetWindowPaletteDataToVram.c 2.0/sp1p5 -profile
+src/auto/SetVRamFor3D.c 2.0/sp1p5 -profile
+src/auto/SetUpUnitSymbol.c 2.0/sp1p5 -profile -flag no-opt_propagation
+src/auto/SetUpUnitSymbolInShip.c 2.0/sp1p5 -profile -flag no-opt_propagation
+src/auto/SituationbarMake.c 2.0/sp1p5 -profile
+src/auto/SyncCallTransBigSizeData.c 2.0/sp1p5 -profile
+src/auto/StopAllAikyoEffect.c 2.0/sp1p5 -profile
+src/auto/SetWirelessIconBit.c 2.0/sp1p5 -flag no-opt_strength_reduction -profile
+src/auto/TensouOam.c 2.0/sp1p5 -profile
+src/auto/SortieCheckFromShip.c 2.0/sp1p5 -profile
+src/auto/SetWirelessIconPal.c 2.0/sp1p5 -flag no-opt_common_subs -profile
+src/auto/UncompressPlane.c 2.0/sp1p5 -profile
+src/auto/TexPaletteTransSub.c 2.0/sp1p5 -profile
+src/auto/UpDateParamVSByChild.c 2.0/sp1p5 -flag no-opt_propagation -profile
+src/auto/TG_objLookObj_withRelay.c 2.0/sp1p5 -profile
+src/auto/TG_setObjDirection_withRelay.c 2.0/sp1p5 -profile
+src/auto/WH_StateInMeasureChannel.c 2.0/sp1p5 -profile
+src/auto/WH_ParentConnect.c 2.0/sp1p5 -profile -flag no-opt_propagation -flag no-opt_dead_assignments -flag no-opt_optimizecontrolflow
+src/auto/WH_StateInStartScan.c 2.0/sp1p5 -profile -flag no-opt_propagation -flag no-opt_dead_assignments -flag no-opt_optimizecontrolflow
+src/auto/WH_StartScan.c 2.0/sp1p5 -profile -flag no-opt_propagation -flag no-opt_dead_assignments -flag no-opt_optimizecontrolflow
+src/auto/WH_Finalize.c 2.0/sp1p5 -profile
+src/auto/WH_StateOutStartParent.c 2.0/sp1p5 -profile
+src/auto/WH_StateOutStartChildMP.c 2.0/sp1p5 -profile -flag no-opt_common_subs -flag no-opt_propagation
+src/auto/WH_ChildConnect.c 2.0/sp1p5 -profile -flag no-opt_propagation -flag no-opt_dead_assignments -flag no-opt_optimizecontrolflow
+src/auto/WH_StateOutStartParentMP.c 2.0/sp1p5 -profile -flag no-opt_common_subs -flag no-opt_propagation
+src/auto/WH_StateOutStartScan.c 2.0/sp1p5 -profile -flag no-opt_rebuildlogicals
