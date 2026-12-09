@@ -10806,14 +10806,26 @@ src/data/ov003_profpad_020a7fe3.c:
 src/auto/calcDamage.c:
     complete
     .text       start:0x020975b4 end:0x02098060
-    .data       start:0x020abf8c end:0x020abf98
+    .data       start:0x020abf8c end:0x020abf97
 
 src/auto/ObjSet.c:
     complete
     .text       start:0x0209bca4 end:0x0209c684
-    .data       start:0x020ac4f4 end:0x020ac4fc
+    .data       start:0x020ac4f4 end:0x020ac4fb
 
 src/auto/onceLoopOnAna.c:
     complete
     .text       start:0x02098318 end:0x02098d1c
-    .data       start:0x020abff0 end:0x020ac000
+    .data       start:0x020abff0 end:0x020abffe
+
+src/data/ov003_profpad_020abf97.c:
+    complete
+    .data       start:0x020abf97 end:0x020abf98
+
+src/data/ov003_profpad_020ac4fb.c:
+    complete
+    .data       start:0x020ac4fb end:0x020ac4fc
+
+src/data/ov003_profpad_020abffe.c:
+    complete
+    .data       start:0x020abffe end:0x020ac000
