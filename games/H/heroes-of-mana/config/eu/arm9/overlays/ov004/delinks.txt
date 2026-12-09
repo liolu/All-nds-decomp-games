@@ -5716,3 +5716,7 @@ src/auto/func_ov004_020c3610.cpp:
 src/auto/func_ov004_020c2cdc.cpp:
     complete
     .text       start:0x020c2cdc end:0x020c314c
+
+src/auto/func_ov004_020c9ccc.cpp:
+    complete
+    .text       start:0x020c9ccc end:0x020ca1e4
