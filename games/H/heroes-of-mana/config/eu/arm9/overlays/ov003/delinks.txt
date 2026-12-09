@@ -10798,4 +10798,8 @@ src/auto/putAllP_Obj.c:
 src/auto/MomentTouchPanelAction.c:
     complete
     .text       start:0x020822e4 end:0x02083064
-    .data       start:0x020aae9c end:0x020aaeb4
+    .data       start:0x020aae9c end:0x020aaeb3
+
+src/data/ov003_profpad_020aaeb3.c:
+    complete
+    .data       start:0x020aaeb3 end:0x020aaeb4
