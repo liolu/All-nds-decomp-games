@@ -1,0 +1,5 @@
+    .text       start:0x021e5900 end:0x021e6d8c kind:code align:32
+    .rodata     start:0x021e6d8c end:0x021e6ff4 kind:rodata align:4
+    .ctor       start:0x021e6ff4 end:0x021e6ff4 kind:rodata align:4
+    .data       start:0x021e7000 end:0x021e7020 kind:data align:32
+    .bss        start:0x021e7020 end:0x021e7020 kind:bss align:32

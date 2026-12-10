@@ -1,0 +1,26 @@
+[INFO ] Loading ROM from extract/usa/config.yaml
+[INFO ] Function at 0x0209a3e0 was adjusted to include pre-code constant pool at 0x0209a3cc
+[WARN ] Local function call from 0x0200c4dc in ARM9 main to 0x020b3d50 goes to middle of function 'func_020b3d40' at 0x020b3d40, adding an external label symbol
+[WARN ] Local function call from 0x0200c510 in ARM9 main to 0x020b3d50 goes to middle of function 'func_020b3d40' at 0x020b3d40, adding an external label symbol
+[WARN ] Local function call from 0x0200c54c in ARM9 main to 0x020b3d50 goes to middle of function 'func_020b3d40' at 0x020b3d40, adding an external label symbol
+[WARN ] Local function call from 0x0200c5e8 in ARM9 main to 0x020b3d50 goes to middle of function 'func_020b3d40' at 0x020b3d40, adding an external label symbol
+[WARN ] Local function call from 0x0200c5f4 in ARM9 main to 0x020b3d50 goes to middle of function 'func_020b3d40' at 0x020b3d40, adding an external label symbol
+[WARN ] Local function call from 0x0200c600 in ARM9 main to 0x020b3d50 goes to middle of function 'func_020b3d40' at 0x020b3d40, adding an external label symbol
+[WARN ] Local function call from 0x0200c694 in ARM9 main to 0x020b3d50 goes to middle of function 'func_020b3d40' at 0x020b3d40, adding an external label symbol
+[WARN ] Local function call from 0x0200c6a0 in ARM9 main to 0x020b3d50 goes to middle of function 'func_020b3d40' at 0x020b3d40, adding an external label symbol
+[WARN ] Local function call from 0x0200c6ac in ARM9 main to 0x020b3d50 goes to middle of function 'func_020b3d40' at 0x020b3d40, adding an external label symbol
+[WARN ] Local function call from 0x0200c728 in ARM9 main to 0x020b3d50 goes to middle of function 'func_020b3d40' at 0x020b3d40, adding an external label symbol
+[WARN ] Local function call from 0x0200cb7c in ARM9 main to 0x020b3d50 goes to middle of function 'func_020b3d40' at 0x020b3d40, adding an external label symbol
+[WARN ] Local function call from 0x02011a38 in ARM9 main to 0x020b3d50 goes to middle of function 'func_020b3d40' at 0x020b3d40, adding an external label symbol
+[WARN ] Local function call from 0x02011a54 in ARM9 main to 0x020b3d50 goes to middle of function 'func_020b3d40' at 0x020b3d40, adding an external label symbol
+[WARN ] Local function call from 0x02011a74 in ARM9 main to 0x020b3d50 goes to middle of function 'func_020b3d40' at 0x020b3d40, adding an external label symbol
+[WARN ] Local function call from 0x02011abc in ARM9 main to 0x020b3d50 goes to middle of function 'func_020b3d40' at 0x020b3d40, adding an external label symbol
+[WARN ] Local function call from 0x02011ac8 in ARM9 main to 0x020b3d50 goes to middle of function 'func_020b3d40' at 0x020b3d40, adding an external label symbol
+[WARN ] Local function call from 0x02011b04 in ARM9 main to 0x020b3d50 goes to middle of function 'func_020b3d40' at 0x020b3d40, adding an external label symbol
+[WARN ] Local function call from 0x02011b10 in ARM9 main to 0x020b3d50 goes to middle of function 'func_020b3d40' at 0x020b3d40, adding an external label symbol
+[WARN ] Local function call from 0x02017d90 in ARM9 main to 0x020b3d50 goes to middle of function 'func_020b3d40' at 0x020b3d40, adding an external label symbol
+[WARN ] Local function call from 0x02017db8 in ARM9 main to 0x020b3d50 goes to middle of function 'func_020b3d40' at 0x020b3d40, adding an external label symbol
+[WARN ] Local function call from 0x0209d070 in ARM9 main to 0x020b3d50 goes to middle of function 'func_020b3d40' at 0x020b3d40, adding an external label symbol
+[WARN ] Local function call from 0x020a9750 in ARM9 main to 0x020b3f0c goes to middle of function 'func_020b3f00' at 0x020b3f00, adding an external label symbol
+[WARN ] Local function call from 0x020b02d4 in ARM9 main to 0x020b3f0c goes to middle of function 'func_020b3f00' at 0x020b3f00, adding an external label symbol
+[WARN ] Local function call from 0x020b3f30 in ARM9 main to 0x020b417c goes to middle of function 'func_020b4174' at 0x020b4174, adding an external label symbol

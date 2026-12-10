@@ -1,0 +1,66 @@
+func_ov064_021e5900 kind:function(thumb,size=0xc8) addr:0x021e5900
+func_ov064_021e59c8 kind:function(thumb,size=0x4e) addr:0x021e59c8
+func_ov064_021e5a18 kind:function(thumb,size=0x70) addr:0x021e5a18
+func_ov064_021e5a88 kind:function(thumb,size=0x24) addr:0x021e5a88
+func_ov064_021e5aac kind:function(thumb,size=0x1a) addr:0x021e5aac
+func_ov064_021e5ac8 kind:function(thumb,size=0x1a) addr:0x021e5ac8
+func_ov064_021e5ae4 kind:function(thumb,size=0x1a) addr:0x021e5ae4
+func_ov064_021e5b00 kind:function(thumb,size=0x10) addr:0x021e5b00
+func_ov064_021e5b10 kind:function(thumb,size=0x194) addr:0x021e5b10
+func_ov064_021e5ca4 kind:function(thumb,size=0x2c) addr:0x021e5ca4
+func_ov064_021e5cd0 kind:function(thumb,size=0x340) addr:0x021e5cd0
+func_ov064_021e6010 kind:function(thumb,size=0x1a) addr:0x021e6010
+func_ov064_021e602c kind:function(thumb,size=0x2e) addr:0x021e602c
+func_ov064_021e605c kind:function(thumb,size=0x1e) addr:0x021e605c
+func_ov064_021e607c kind:function(thumb,size=0x9c) addr:0x021e607c
+func_ov064_021e6118 kind:function(thumb,size=0x56) addr:0x021e6118
+func_ov064_021e6170 kind:function(thumb,size=0x9c) addr:0x021e6170
+func_ov064_021e620c kind:function(thumb,size=0x1e) addr:0x021e620c
+func_ov064_021e622c kind:function(thumb,size=0x34) addr:0x021e622c
+func_ov064_021e6260 kind:function(thumb,size=0x10) addr:0x021e6260
+func_ov064_021e6270 kind:function(thumb,size=0x2) addr:0x021e6270
+func_ov064_021e6274 kind:function(thumb,size=0x2) addr:0x021e6274
+func_ov064_021e6278 kind:function(thumb,size=0x8) addr:0x021e6278
+func_ov064_021e6280 kind:function(thumb,size=0x8) addr:0x021e6280
+func_ov064_021e6288 kind:function(thumb,size=0x1e) addr:0x021e6288
+func_ov064_021e62a8 kind:function(thumb,size=0x20) addr:0x021e62a8
+func_ov064_021e62c8 kind:function(thumb,size=0x230) addr:0x021e62c8
+func_ov064_021e64f8 kind:function(thumb,size=0x34) addr:0x021e64f8
+func_ov064_021e652c kind:function(thumb,size=0x228) addr:0x021e652c
+func_ov064_021e6754 kind:function(thumb,size=0x28) addr:0x021e6754
+func_ov064_021e677c kind:function(thumb,size=0x408) addr:0x021e677c
+func_ov064_021e6b84 kind:function(thumb,size=0x52) addr:0x021e6b84
+func_ov064_021e6bd8 kind:function(thumb,size=0x44) addr:0x021e6bd8
+func_ov064_021e6c1c kind:function(thumb,size=0x214) addr:0x021e6c1c
+func_ov064_021e6e30 kind:function(thumb,size=0x4c) addr:0x021e6e30
+data_ov064_021e6e7c kind:data(any) addr:0x021e6e7c
+data_ov064_021e6e88 kind:data(any) addr:0x021e6e88
+data_ov064_021e6e89 kind:data(any) addr:0x021e6e89 ambiguous
+data_ov064_021e6e98 kind:data(any) addr:0x021e6e98
+data_ov064_021e6ea8 kind:data(any) addr:0x021e6ea8
+data_ov064_021e6eb8 kind:data(any) addr:0x021e6eb8
+data_ov064_021e6ecc kind:data(any) addr:0x021e6ecc
+data_ov064_021e6ece kind:data(any) addr:0x021e6ece
+data_ov064_021e6ee4 kind:data(any) addr:0x021e6ee4
+data_ov064_021e6ef5 kind:data(any) addr:0x021e6ef5 ambiguous
+data_ov064_021e6efc kind:data(any) addr:0x021e6efc
+data_ov064_021e6f0d kind:data(any) addr:0x021e6f0d ambiguous
+data_ov064_021e6f18 kind:data(any) addr:0x021e6f18
+data_ov064_021e6f34 kind:data(any) addr:0x021e6f34
+data_ov064_021e6f35 kind:data(any) addr:0x021e6f35 ambiguous
+data_ov064_021e6f50 kind:data(any) addr:0x021e6f50
+data_ov064_021e6f6c kind:data(any) addr:0x021e6f6c
+data_ov064_021e6f8c kind:data(any) addr:0x021e6f8c
+data_ov064_021e6fac kind:data(any) addr:0x021e6fac
+data_ov064_021e6fd4 kind:data(any) addr:0x021e6fd4
+data_ov064_021e7008 kind:data(any) addr:0x021e7008
+data_ov064_021e7040 kind:data(any) addr:0x021e7040
+data_ov064_021e705d kind:data(any) addr:0x021e705d ambiguous
+data_ov064_021e70a5 kind:data(any) addr:0x021e70a5 ambiguous
+data_ov064_021e70c8 kind:data(any) addr:0x021e70c8
+data_ov064_021e70fc kind:data(any) addr:0x021e70fc
+data_ov064_021e7129 kind:data(any) addr:0x021e7129 ambiguous
+data_ov064_021e73a0 kind:data(any) addr:0x021e73a0
+data_ov064_021e73d4 kind:data(any) addr:0x021e73d4
+data_ov064_021e7408 kind:data(any) addr:0x021e7408
+data_ov064_021e743c kind:data(any) addr:0x021e743c

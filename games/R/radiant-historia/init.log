@@ -1,0 +1,11 @@
+[INFO ] Loading ROM from extract/usa/config.yaml
+[INFO ] Function at 0x02011ef4 was adjusted to include pre-code constant pool at 0x02011ee4
+[WARN ] Local function call from 0x02001d30 in ARM9 main to 0x0201f924 goes to middle of function 'func_0201f914' at 0x0201f914, adding an external label symbol
+[WARN ] Local function call from 0x02001e40 in ARM9 main to 0x0201f924 goes to middle of function 'func_0201f914' at 0x0201f914, adding an external label symbol
+[WARN ] Local function call from 0x02001eb4 in ARM9 main to 0x0201f924 goes to middle of function 'func_0201f914' at 0x0201f914, adding an external label symbol
+[WARN ] Local function call from 0x02001f10 in ARM9 main to 0x0201f924 goes to middle of function 'func_0201f914' at 0x0201f914, adding an external label symbol
+[WARN ] Local function call from 0x02014250 in ARM9 main to 0x0201fae0 goes to middle of function 'func_0201fad4' at 0x0201fad4, adding an external label symbol
+[WARN ] Local function call from 0x02018990 in ARM9 main to 0x0201fae0 goes to middle of function 'func_0201fad4' at 0x0201fad4, adding an external label symbol
+[WARN ] Local function call from 0x0201fb04 in ARM9 main to 0x0201fd30 goes to middle of function 'func_0201fd28' at 0x0201fd28, adding an external label symbol
+[WARN ] Local function call from 0x0212db04 in ARM9 main to 0x0201f924 goes to middle of function 'func_0201f914' at 0x0201f914, adding an external label symbol
+[WARN ] Local function call from 0x0212e368 in ARM9 main to 0x0201f924 goes to middle of function 'func_0201f914' at 0x0201f914, adding an external label symbol

@@ -1,0 +1,17 @@
+[INFO ] Loading ROM from extract/jp/config.yaml
+[INFO ] Function at 0x0200df5c was adjusted to include pre-code constant pool at 0x0200df48
+[WARN ] Local function call from 0x020029d0 in ARM9 main to 0x02020bf8 goes to middle of function 'func_02020be8' at 0x02020be8, adding an external label symbol
+[WARN ] Local function call from 0x02002ae0 in ARM9 main to 0x02020bf8 goes to middle of function 'func_02020be8' at 0x02020be8, adding an external label symbol
+[WARN ] Local function call from 0x02002b54 in ARM9 main to 0x02020bf8 goes to middle of function 'func_02020be8' at 0x02020be8, adding an external label symbol
+[WARN ] Local function call from 0x02002ba4 in ARM9 main to 0x02020bf8 goes to middle of function 'func_02020be8' at 0x02020be8, adding an external label symbol
+[WARN ] Local function call from 0x02010174 in ARM9 main to 0x02020bf8 goes to middle of function 'func_02020be8' at 0x02020be8, adding an external label symbol
+[WARN ] Local function call from 0x02015de0 in ARM9 main to 0x02020db4 goes to middle of function 'func_02020da8' at 0x02020da8, adding an external label symbol
+[WARN ] Local function call from 0x0201b2e8 in ARM9 main to 0x02020db4 goes to middle of function 'func_02020da8' at 0x02020da8, adding an external label symbol
+[WARN ] Local function call from 0x0201e0fc in ARM9 main to 0x02020db4 goes to middle of function 'func_02020da8' at 0x02020da8, adding an external label symbol
+[WARN ] Local function call from 0x02020dd8 in ARM9 main to 0x02021004 goes to middle of function 'func_02020ffc' at 0x02020ffc, adding an external label symbol
+[WARN ] Local function call from 0x0209c4f8 in ARM9 main to 0x02020bf8 goes to middle of function 'func_02020be8' at 0x02020be8, adding an external label symbol
+[WARN ] Local function call from 0x020a5e48 in ARM9 main to 0x02020bf8 goes to middle of function 'func_02020be8' at 0x02020be8, adding an external label symbol
+[WARN ] Local function call from 0x020add74 in ARM9 main to 0x02020bf8 goes to middle of function 'func_02020be8' at 0x02020be8, adding an external label symbol
+[WARN ] Local function call from 0x020adda4 in ARM9 main to 0x02020bf8 goes to middle of function 'func_02020be8' at 0x02020be8, adding an external label symbol
+[WARN ] Local function call from 0x020aea7c in ARM9 main to 0x02020bf8 goes to middle of function 'func_02020be8' at 0x02020be8, adding an external label symbol
+[WARN ] Local function call from 0x020aece8 in ARM9 main to 0x02020bf8 goes to middle of function 'func_02020be8' at 0x02020be8, adding an external label symbol
