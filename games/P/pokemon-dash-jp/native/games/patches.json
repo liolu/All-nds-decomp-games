@@ -1,0 +1,44 @@
+{
+ "APDJ": {
+  "data": {
+   "OSi_IrqThreadQueue": "0x023c0000",
+   "OSi_ThreadInfo": "0x020d7944"
+  },
+  "eh_end_catch": "0x020b0750",
+  "hooks": {
+   "0x0209a8dc": "nds_hook_game_halt",
+   "0x020a79b8": "nds_hook_game_halt"
+  },
+  "names": {
+   "0x02000128": "VBlankIntrWait",
+   "0x02000204": "GetCRC16",
+   "0x02000278": "Sqrt",
+   "0x020003c0": "IntrWait",
+   "0x02000580": "Halt",
+   "0x02000600": "CpuFastSet",
+   "0x02000668": "WaitByLoop",
+   "0x020006be": "CpuSet",
+   "0x02000794": "Div",
+   "0x02099408": "OS_SelectThread",
+   "0x02099954": "OS_InitContext",
+   "0x020999b8": "OS_SaveContext",
+   "0x02099a04": "OS_LoadContext",
+   "0x0209dee4": "FSi_ReadRomCallback",
+   "0x0209ed98": "TP_WaitBusy",
+   "0x0209edb0": "TP_GetCalibratedPoint",
+   "0x0209f150": "TP_WaitCalibratedResult",
+   "0x0209f1a8": "TP_RequestSamplingAsync",
+   "0x0209f34c": "TP_GetUserInfo",
+   "0x0209f3d8": "TP_Init",
+   "0x020a08a4": "RTC_GetTime",
+   "0x020a0964": "RTC_Init",
+   "0x020af534": "_s32_div_f",
+   "0x020af740": "_u32_div_f",
+   "0x020b02f8": "nds_eh_resume"
+  },
+  "overlays": true,
+  "values": {
+   "nds_old_sdk": "1"
+  }
+ }
+}
