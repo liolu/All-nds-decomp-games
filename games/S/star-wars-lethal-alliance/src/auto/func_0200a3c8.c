@@ -1,0 +1,26 @@
+#include "m2c.h"
+
+void *func_020035cc();                  /* extern */
+M2C_UNK func_020c8774(); /* extern */
+extern M2C_UNK data_020d956c;
+extern M2C_UNK data_020d95c8;
+extern M2C_UNK data_020d9bac;
+extern M2C_UNK data_020d9c08;
+extern s32 data_020ec368;
+
+void *func_0200a3c8(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2) {
+    void *temp_r0;
+
+    temp_r0 = func_020035cc(data_020ec368, 0xC8);
+    if (temp_r0 != NULL) {
+        func_020c8774(temp_r0, arg0, arg1, arg2);
+        M2C_FIELD(temp_r0, M2C_UNK **, 0)    = &data_020d956c;
+        M2C_FIELD(temp_r0, M2C_UNK **, 0x10) = &data_020d95c8;
+        M2C_FIELD(temp_r0, s32 *, 0xBC)      = 0;
+        M2C_FIELD(temp_r0, M2C_UNK **, 0)    = &data_020d9bac;
+        M2C_FIELD(temp_r0, M2C_UNK **, 0x10) = &data_020d9c08;
+        M2C_FIELD(temp_r0, s32 *, 0xC0)      = 0;
+        M2C_FIELD(temp_r0, s32 *, 0xC4)      = 0;
+    }
+    return temp_r0;
+}
