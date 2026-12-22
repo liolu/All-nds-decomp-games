@@ -1,0 +1,8 @@
+/* compiler: 1.2/sp2p3 */
+#include "m2c.h"
+
+extern M2C_UNK data_0208ac54;
+
+void func_02008cc0(s32 arg0) {
+    M2C_FIELD(&data_0208ac54, s32 *, 8) = arg0;
+}
