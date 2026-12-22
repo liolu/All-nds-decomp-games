@@ -1,0 +1,8 @@
+/* compiler: dsi/1.1p1 */
+#include "m2c.h"
+
+extern s32 data_02136664;
+
+void func_020c7a78(void) {
+    data_02136664 = 0;
+}

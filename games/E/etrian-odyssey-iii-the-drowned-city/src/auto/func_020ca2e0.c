@@ -1,0 +1,27 @@
+/* compiler: dsi/1.1p1 */
+#include "m2c.h"
+
+s32 func_020c94a8();                                /* extern */
+M2C_UNK func_ov000_01ff9c0c();                      /* extern */
+M2C_UNK func_ov000_01ff9c40();               /* extern */
+M2C_UNK func_ov000_01ff9c98();                      /* extern */
+M2C_UNK func_ov000_01ff9ce4();                      /* extern */
+M2C_UNK func_ov000_01ffb424(); /* extern */
+
+void func_020ca2e0(void) {
+    s32 temp_r8;
+    u8 var_r9;
+
+    temp_r8 = func_020c94a8();
+    func_ov000_01ff9c40(0x1F);
+    func_ov000_01ff9c0c();
+    func_ov000_01ff9c98();
+    var_r9 = 0;
+    do {
+        func_ov000_01ffb424(2, 0xF, M2C_FIELD((temp_r8 + (var_r9 * 4)), s32 *, 0x128) * 0x3E8, 0, 0, 0, 1);
+        var_r9 += 1;
+    } while ((u32) var_r9 < 2U);
+    func_ov000_01ff9c40(0x1F);
+    func_ov000_01ff9c0c();
+    func_ov000_01ff9ce4();
+}

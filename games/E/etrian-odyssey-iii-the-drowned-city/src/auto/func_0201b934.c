@@ -1,0 +1,6 @@
+/* compiler: dsi/1.1p1 */
+#include "m2c.h"
+
+void func_0201b934(void *arg0, s32 arg1) {
+    M2C_FIELD(arg0, s32 *, 0xC) = (s32) (M2C_FIELD(arg0, s32 *, 0xC) | arg1);
+}
