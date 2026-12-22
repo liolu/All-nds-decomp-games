@@ -1,0 +1,25 @@
+/* compiler: 1.2/b56 -thumb */
+#include "m2c.h"
+
+s32 func_0202f808();                        /* extern */
+M2C_UNK func_0207a908();                    /* extern */
+
+s32 func_0207a960(s32 arg0, s32 arg1, s32 arg2) {
+    s32 temp_r0;
+    s32 var_r4;
+    s32 var_r5;
+
+    var_r5 = arg0;
+    var_r4 = arg1;
+    if (var_r4 != 0) {
+        do {
+            temp_r0 = func_0202f808(0x18, var_r5);
+            if (temp_r0 != 0) {
+                func_0207a908(temp_r0, arg2);
+            }
+            var_r4 -= 1;
+            var_r5 += 0x18;
+        } while (var_r4 != 0);
+    }
+    return var_r5;
+}

@@ -1,0 +1,10 @@
+/* compiler: 1.2/b56 -thumb */
+#include "m2c.h"
+
+M2C_UNK func_0203aaec();                            /* extern */
+M2C_UNK func_020432e0();                         /* extern */
+
+void func_0204378c(s32 arg0) {
+    func_0203aaec();
+    func_020432e0(arg0);
+}
