@@ -1,0 +1,24 @@
+#include "m2c.h"
+
+M2C_UNK func_01ffebac();              /* extern */
+s32 func_02005e00();               /* extern */
+M2C_UNK func_02024f44();                      /* extern */
+s32 func_020465d4();                  /* extern */
+extern M2C_UNK data_02094eac;
+extern M2C_UNK data_02096280;
+extern M2C_UNK data_020af480;
+extern M2C_UNK data_021c0648;
+
+void *func_020414b4(void *arg0) {
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &data_02094eac;
+    if (M2C_FIELD(arg0, s32 *, 0x118) & 4) {
+        func_01ffebac(&data_020af480, M2C_FIELD(arg0, s32 *, 0xB0));
+    }
+    if (func_02005e00(arg0 + 0x8C, &data_02096280) == 0) {
+        do {
+
+        } while (func_020465d4(&data_021c0648, M2C_FIELD(arg0, s32 *, 0xB8)) != 3);
+    }
+    func_02024f44(arg0 + 4);
+    return arg0;
+}

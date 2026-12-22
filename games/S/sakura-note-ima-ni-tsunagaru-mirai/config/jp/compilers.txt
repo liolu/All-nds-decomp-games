@@ -1,2 +1,31 @@
 # Source files built with another compiler than tools/configure.py MWCC_VERSION
 # <source path> <mwccarm version> [extra flags]
+src/auto/func_02009428.c 2.0/sp1p5 -O2,p
+src/auto/func_0200b474.c 2.0/sp1p5 -O2,p
+src/auto/func_0200b5ec.c 2.0/sp1p5 -O2,p
+src/auto/func_02013cf0.c 2.0/sp1p5 -O2,p
+src/auto/func_0201694c.c 2.0/sp1p5 -O2,p
+src/auto/func_0201dc80.c 2.0/sp1p5 -O2,p
+src/auto/func_0201e61c.c dsi/1.1
+src/auto/func_0201e67c.c dsi/1.1
+src/auto/func_02035b68.c 2.0/sp1p5 -O2,p
+src/auto/func_0203c810.c dsi/1.1
+src/auto/func_0203c8c0.c dsi/1.1
+src/auto/func_0203ca44.c dsi/1.1
+src/auto/func_0203cb00.c dsi/1.1
+src/auto/func_0203cbe0.c dsi/1.1
+src/auto/func_0203ce68.c dsi/1.1
+src/auto/func_0203d734.c dsi/1.1
+src/auto/func_0204247c.c dsi/1.1
+src/auto/func_02053b78.c dsi/1.1
+src/auto/func_02053c68.c dsi/1.1
+src/auto/func_02056f5c.c dsi/1.1
+src/auto/func_020606f8.c dsi/1.1
+src/auto/func_02063558.c 2.0/sp1p5 -O4,s
+src/auto/func_02067b38.c 2.0/sp1p5 -O4,s
+src/auto/func_0206cd18.c 2.0/sp1p5 -O4,s
+src/auto/func_0206fe74.c dsi/1.1
+src/auto/func_0206febc.c dsi/1.1
+src/auto/func_02079b88.c 2.0/sp1p5 -O4,s
+src/auto/func_0207b74c.c 2.0/sp1p5 -O2,p
+src/auto/func_0207b7d8.c 2.0/sp1p5 -O2,p
