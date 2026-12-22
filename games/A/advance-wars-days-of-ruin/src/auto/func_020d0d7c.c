@@ -1,0 +1,27 @@
+#include "m2c.h"
+
+void func_020d0d7c(void *arg0, void *arg1) {
+    s16 temp_r2;
+    s16 temp_r3;
+
+    temp_r3 = M2C_FIELD(arg0, s16 *, 0xE);
+    if ((s32) temp_r3 <= 0) {
+        temp_r2 = M2C_FIELD(arg1, s16 *, 0xE);
+        if ((s32) temp_r2 <= 0) {
+            if ((s32) temp_r3 < (s32) temp_r2) {
+                M2C_FIELD(arg1, s16 *, 0xE) = 1;
+                M2C_FIELD(arg0, s16 *, 0xE) = 0;
+                return;
+            }
+            M2C_FIELD(arg0, s16 *, 0xE) = 1;
+            M2C_FIELD(arg1, s16 *, 0xE) = 0;
+            return;
+        }
+    }
+    if ((s32) temp_r3 < 0) {
+        M2C_FIELD(arg0, s16 *, 0xE) = 0;
+    }
+    if ((s32) M2C_FIELD(arg1, s16 *, 0xE) < 0) {
+        M2C_FIELD(arg1, s16 *, 0xE) = 0;
+    }
+}

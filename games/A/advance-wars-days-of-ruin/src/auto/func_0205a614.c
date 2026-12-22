@@ -1,0 +1,46 @@
+#include "m2c.h"
+
+M2C_UNK func_0205cef8();                      /* extern */
+M2C_UNK func_020640a8(); /* extern */
+extern M2C_UNK data_020ff680;
+extern M2C_UNK data_020ff774;
+extern M2C_UNK data_020ff77c;
+
+s32 func_0205a614(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
+    M2C_UNK (*var_ip)(void *, void *, M2C_UNK, M2C_UNK, s32, s32, s32);
+
+    if (arg0 == NULL) {
+        func_020640a8(&data_020ff774, &data_020ff77c, &data_020ff680, 0x160);
+    }
+    if (arg0 == NULL) {
+        return 1;
+    }
+    if (arg7 != 0) {
+        var_ip = M2C_FIELD(arg0, M2C_UNK(**)(void *, void *, M2C_UNK, M2C_UNK, s32, s32, s32), 0x28);
+    } else {
+        var_ip = M2C_FIELD(arg0, M2C_UNK(**)(void *, void *, M2C_UNK, M2C_UNK, s32, s32, s32), 0x2C);
+    }
+    if (var_ip == NULL) {
+        return 1;
+    }
+    if ((arg6 != 0) && (arg5 != 0)) {
+
+    } else {
+        arg6 = 0;
+        arg5 = 0;
+    }
+    M2C_FIELD(arg0, s32 *, 0x1C) = (s32) (M2C_FIELD(arg0, s32 *, 0x1C) + 1);
+    if (arg1 != NULL) {
+        M2C_FIELD(arg1, s32 *, 0x24) = (s32) (M2C_FIELD(arg1, s32 *, 0x24) + 1);
+    }
+    var_ip(arg0, arg1, arg2, arg3, arg4, arg5, arg6);
+    M2C_FIELD(arg0, s32 *, 0x1C) = (s32) (M2C_FIELD(arg0, s32 *, 0x1C) - 1);
+    if (arg1 != NULL) {
+        M2C_FIELD(arg1, s32 *, 0x24) = (s32) (M2C_FIELD(arg1, s32 *, 0x24) - 1);
+    }
+    if ((M2C_FIELD(arg0, s32 *, 0x14) != 0) && (M2C_FIELD(arg0, s32 *, 0x1C) == 0)) {
+        func_0205cef8(arg0);
+        return 0;
+    }
+    return 1;
+}
