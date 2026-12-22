@@ -1,0 +1,6 @@
+/* compiler: dsi/1.1 */
+#include "m2c.h"
+
+u8 func_02070de8(s32 arg0, s32 arg1) {
+    return M2C_FIELD((arg0 + arg1), u8 *, 0x70D);
+}

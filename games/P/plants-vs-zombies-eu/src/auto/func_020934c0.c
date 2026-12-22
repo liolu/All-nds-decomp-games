@@ -1,0 +1,13 @@
+/* compiler: dsi/1.1 */
+#include "m2c.h"
+
+M2C_UNK func_0204a988();                  /* extern */
+M2C_UNK func_02093518();                            /* extern */
+extern M2C_UNK data_020e9480;
+
+M2C_UNK **func_020934c0(M2C_UNK **arg0) {
+    *arg0 = &data_020e9480;
+    func_02093518();
+    func_0204a988(arg0);
+    return arg0;
+}
