@@ -1,2 +1,8 @@
 # Source files built with another compiler than tools/configure.py MWCC_VERSION
 # <source path> <mwccarm version> [extra flags]
+src/auto/func_020021c4.c 2.0/sp1p5 -O2,p
+src/auto/func_02003898.c 2.0/sp1p5 -O2,p
+src/auto/func_02003aa0.c 2.0/sp1p5 -O2,p
+src/auto/func_0200b288.c 2.0/sp1p5 -O2,p
+src/auto/func_0200d448.c 2.0/sp1p5 -O2,p
+src/auto/func_0206dcc0.c 2.0/sp1p5 -O2,p
