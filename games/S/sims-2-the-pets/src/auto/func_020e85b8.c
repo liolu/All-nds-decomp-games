@@ -1,0 +1,15 @@
+/* compiler: 1.2/sp3 */
+#include "m2c.h"
+
+void func_020e85b8(void *arg0) {
+    s32 *temp_r2;
+
+    temp_r2 = M2C_FIELD(arg0, s32 **, 0x148);
+    if (temp_r2 != NULL) {
+        *temp_r2                       = 0;
+        M2C_FIELD(arg0, s32 **, 0x148) = NULL;
+    }
+    M2C_FIELD(arg0, s32 *, 0x10C) = (s32) (M2C_FIELD(arg0, s32 *, 0x10C) & ~1);
+    M2C_FIELD(arg0, s32 *, 0x10C) = (s32) (M2C_FIELD(arg0, s32 *, 0x10C) & ~4);
+    M2C_FIELD(arg0, s32 *, 0x10C) = (s32) (M2C_FIELD(arg0, s32 *, 0x10C) & ~2);
+}
