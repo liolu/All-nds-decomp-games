@@ -1,0 +1,14 @@
+#include "m2c.h"
+
+M2C_UNK func_ov000_021bb254();                /* extern */
+s32 func_ov000_021bb2b4();                          /* extern */
+
+void func_02097ec8(void *arg0) {
+    if (func_ov000_021bb2b4() != 0) {
+        func_ov000_021bb254(arg0);
+    }
+    if (M2C_FIELD(arg0, s32 *, 0xA8) != 0) {
+        M2C_FIELD(arg0, s32 *, 0xA8) = 0;
+        M2C_FIELD(arg0, s32 *, 0xAC) = 0;
+    }
+}
