@@ -1,0 +1,7 @@
+#include "m2c.h"
+
+extern M2C_UNK data_020a7eb4;
+
+u8 func_020100cc(void *arg0) {
+    return M2C_FIELD(((M2C_FIELD(arg0, u16 *, 4) * 0x1A) + M2C_FIELD(&data_020a7eb4, s32 *, 4)), u8 *, 9);
+}

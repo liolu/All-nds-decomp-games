@@ -1,0 +1,12 @@
+/* compiler: 1.2/b56 */
+#include "m2c.h"
+
+s32 func_0206fecc();                                /* extern */
+s32 func_0206ff0c();                                /* extern */
+
+s32 func_0206feac(void) {
+    s32 temp_r4;
+
+    temp_r4 = func_0206ff0c();
+    return (0x100 - temp_r4) - func_0206fecc();
+}

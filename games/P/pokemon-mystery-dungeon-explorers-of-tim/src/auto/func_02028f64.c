@@ -1,0 +1,11 @@
+#include "m2c.h"
+
+M2C_UNK func_02001150();                            /* extern */
+M2C_UNK func_020201f8();                     /* extern */
+M2C_UNK func_020203a8();                            /* extern */
+
+void func_02028f64(M2C_UNK arg0) {
+    func_020203a8();
+    func_02001150();
+    func_020201f8(arg0);
+}

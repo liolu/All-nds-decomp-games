@@ -1,0 +1,11 @@
+#include "m2c.h"
+
+s32 func_020017b4(s32 arg0) {
+    s32 var_r0;
+
+    var_r0 = arg0;
+    if (var_r0 & 0xFF) {
+        var_r0 += 0x100;
+    }
+    return var_r0;
+}
