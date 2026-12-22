@@ -1,0 +1,7 @@
+#include "m2c.h"
+
+M2C_UNK func_0200939c(); /* extern */
+
+void func_02009068(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2) {
+    func_0200939c(arg0, arg1, 9, arg2, 1);
+}

@@ -1,0 +1,11 @@
+#include "m2c.h"
+
+s32 func_0204f43c();                         /* extern */
+s32 func_02051168();                /* extern */
+
+s32 func_02051124(M2C_UNK arg0, M2C_UNK arg1) {
+    if (func_0204f43c(arg1) == 0) {
+        return 0;
+    }
+    return func_02051168(arg0, 0);
+}
