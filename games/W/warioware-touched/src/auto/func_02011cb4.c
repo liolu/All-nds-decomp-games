@@ -1,0 +1,20 @@
+/* compiler: dsi/1.1 */
+#include "m2c.h"
+
+void func_02011cb4(s32 arg0, s32 arg1) {
+    s32 var_ip;
+    void *temp_r3;
+
+    var_ip = 0;
+loop_1:
+    temp_r3 = arg0 + (var_ip * 4);
+    if (M2C_FIELD(temp_r3, s32 *, 4) == arg1) {
+        M2C_FIELD(temp_r3, s32 *, 4) = 0;
+        return;
+    }
+    var_ip += 1;
+    if (var_ip >= 0x80) {
+        return;
+    }
+    goto loop_1;
+}
