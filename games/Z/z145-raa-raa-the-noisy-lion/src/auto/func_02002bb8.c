@@ -1,0 +1,18 @@
+/* compiler: dsi/1.1 */
+#include "m2c.h"
+
+s32 func_0200235c();                                /* extern */
+M2C_UNK func_0200737c(); /* extern */
+M2C_UNK func_0200780c();           /* extern */
+extern s32 data_0206fda4;
+
+void func_02002bb8(M2C_UNK arg0, s32 arg1, u32 arg2) {
+    s32 temp_lr;
+
+    temp_lr = func_0200235c();
+    if ((data_0206fda4 != -1) && (arg2 > 0x1CU)) {
+        func_0200737c(data_0206fda4, arg0, temp_lr + arg1, arg2, 1);
+        return;
+    }
+    func_0200780c(arg0, temp_lr + arg1, arg2);
+}
