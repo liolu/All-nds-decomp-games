@@ -1,0 +1,28 @@
+#include "m2c.h"
+
+s32 func_02053c7c(s8 *arg0) {
+    s32 var_r2;
+    s8 *var_r0;
+    u8 temp_r3;
+
+    var_r0 = arg0;
+    var_r2 = 0;
+    if (var_r0 == NULL) {
+        return 0;
+    }
+    if (*var_r0 != 0) {
+        do {
+            temp_r3 = M2C_FIELD(var_r0, u8 *, 0);
+            if (((temp_r3 & 0xE0) == 0xC0) && ((M2C_FIELD(var_r0, u8 *, 1) & 0xC0) == 0x80)) {
+                var_r0 += 2;
+            } else if (((temp_r3 & 0xF0) == 0xE0) && ((M2C_FIELD(var_r0, u8 *, 1) & 0xC0) == 0x80) &&
+                       ((M2C_FIELD(var_r0, u8 *, 2) & 0xC0) == 0x80)) {
+                var_r0 += 3;
+            } else {
+                var_r0 += 1;
+            }
+            var_r2 += 1;
+        } while (*var_r0 != 0);
+    }
+    return var_r2;
+}

@@ -1,0 +1,7 @@
+/* compiler: 2.0/sp1p5 -O4,s */
+#include "m2c.h"
+
+void func_02004b64(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    *(u16 *) 0x04000008 =
+        (*(u16 *) 0x04000008 & 0x43) | (arg0 << 0xE) | (arg1 << 7) | (arg2 << 8) | (arg3 * 4) | (arg4 << 0xD);
+}
