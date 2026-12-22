@@ -1,0 +1,13 @@
+/* compiler: dsi/1.1 */
+#include "m2c.h"
+
+M2C_UNK func_0202470c();          /* extern */
+
+void func_0204a9dc(void *arg0) {
+    M2C_UNK sp0;
+    s32 temp_r4;
+
+    temp_r4 = M2C_FIELD(arg0, s32 *, 4);
+    func_0202470c(&sp0, 1);
+    M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) - temp_r4);
+}

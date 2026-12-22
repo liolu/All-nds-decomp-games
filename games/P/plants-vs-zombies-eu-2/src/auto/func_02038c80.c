@@ -1,0 +1,9 @@
+/* compiler: dsi/1.1 */
+#include "m2c.h"
+
+M2C_UNK func_020b88dc();                         /* extern */
+extern s32 data_02109eec;
+
+void func_02038c80(void) {
+    func_020b88dc(data_02109eec);
+}
