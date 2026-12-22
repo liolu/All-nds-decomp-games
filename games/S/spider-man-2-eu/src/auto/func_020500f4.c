@@ -1,0 +1,8 @@
+/* compiler: 1.2/b56 */
+#include "m2c.h"
+
+M2C_UNK func_02050264();            /* extern */
+
+void func_020500f4(M2C_UNK arg0) {
+    func_02050264(arg0, 2);
+}

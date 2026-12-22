@@ -2538,7 +2538,7 @@ func_0205f804 kind:function(arm,size=0x18) addr:0x0205f804
 func_0205f81c kind:function(arm,size=0x50) addr:0x0205f81c
 Entry kind:function(arm,size=0xd8) addr:0x0205f86c
 func_0205f944 kind:function(arm,size=0xa4) addr:0x0205f944
-func_0205f9e8 kind:function(arm,size=0x74) addr:0x0205f9e8
+func_0205f9e8 kind:function(arm,size=0x70) addr:0x0205f9e8
 AutoloadCallback kind:function(arm,size=0x4) addr:0x0205fa58
 func_0205fa5c kind:function(arm,size=0xe8) addr:0x0205fa5c
 @ET@0203c120 kind:data(any) addr:0x0205fb44
