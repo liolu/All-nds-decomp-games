@@ -1,0 +1,9 @@
+/* compiler: 2.0/sp1p6 -thumb */
+#include "m2c.h"
+
+M2C_UNK func_02167bc4();                         /* extern */
+extern M2C_UNK data_021b6148;
+
+void func_02167c58(void) {
+    func_02167bc4(M2C_FIELD(&data_021b6148, u16 *, 0xA));
+}

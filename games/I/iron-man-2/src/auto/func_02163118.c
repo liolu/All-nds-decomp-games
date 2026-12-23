@@ -1,0 +1,12 @@
+/* compiler: 2.0/sp1p6 -thumb */
+#include "m2c.h"
+
+M2C_UNK func_0216367c();            /* extern */
+
+void func_02163118(void *arg0, s16 arg1) {
+    M2C_FIELD(arg0, s32 *, 0x30) = (s32) M2C_FIELD(arg0, s32 *, 8);
+    M2C_FIELD(arg0, s16 *, 0x34) = arg1;
+    M2C_FIELD(arg0, s16 *, 0x36) = 0;
+    M2C_FIELD(arg0, s32 *, 0x38) = 0;
+    func_0216367c(arg0, 2, 1);
+}

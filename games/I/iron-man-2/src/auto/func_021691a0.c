@@ -1,0 +1,8 @@
+/* compiler: 2.0/sp1p6 -thumb */
+#include "m2c.h"
+
+M2C_UNK func_021690f4();                         /* extern */
+
+void func_021691a0(void) {
+    func_021690f4(7);
+}

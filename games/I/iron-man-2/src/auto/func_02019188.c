@@ -1,0 +1,10 @@
+/* compiler: 2.0/sp1p6 -thumb */
+#include "m2c.h"
+
+M2C_UNK func_0200b450();               /* extern */
+M2C_UNK func_0200b4ac();               /* extern */
+
+void func_02019188(s32 *arg0, s32 arg1, s32 arg2) {
+    func_0200b450(arg1, 0x1C, 0);
+    func_0200b4ac(arg1, *arg0, arg2);
+}
