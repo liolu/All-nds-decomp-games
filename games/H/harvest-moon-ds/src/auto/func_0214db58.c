@@ -16,7 +16,7 @@ struct S {
 extern int __FindExceptionTable(struct S *p, int v);
 extern struct E *func_0214daf4(struct E *base, int count, unsigned int key);
 extern unsigned char *func_0214f32c(unsigned char *p);
-extern unsigned char *func_0214da68(unsigned char *p, int *out);
+extern unsigned char *_Z22__DecodeUnsignedNumberPcPm(unsigned char *p, int *out);
 void func_0214db58(int r4, struct S *sb) {
     struct E *e;
     unsigned char *p;
@@ -44,12 +44,12 @@ void func_0214db58(int r4, struct S *sb) {
     p      = func_0214f32c(sb->f1);
     acc    = 0;
     do {
-        p = func_0214da68(p, &a);
+        p = _Z22__DecodeUnsignedNumberPcPm(p, &a);
         if (a == 0) {
             return;
         }
-        p   = func_0214da68(p, &b);
-        p   = func_0214da68(p, &c);
+        p   = _Z22__DecodeUnsignedNumberPcPm(p, &b);
+        p   = _Z22__DecodeUnsignedNumberPcPm(p, &c);
         tmp = acc + (unsigned int) a;
         if (end < tmp) {
             return;

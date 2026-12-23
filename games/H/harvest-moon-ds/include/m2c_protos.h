@@ -6937,10 +6937,10 @@ s32 func_0214c7f8(void);
 s32 func_0214d9d4(void);
 #endif
 #ifndef M2C_SELF_func_0214d9dc
-unsigned char *func_0214d9dc(unsigned char *, int *);
+unsigned char *_Z20__DecodeSignedNumberPcPl(unsigned char *, int *);
 #endif
 #ifndef M2C_SELF_func_0214da68
-unsigned char *func_0214da68(unsigned char *, int *);
+unsigned char *_Z22__DecodeUnsignedNumberPcPm(unsigned char *, int *);
 #endif
 #ifndef M2C_SELF_func_0214daf4
 void *func_0214daf4(void *, int, unsigned int);
@@ -6970,7 +6970,7 @@ void func_0214f028(void);
 void func_0214f040(s32, s32, void *);
 #endif
 #ifndef M2C_SELF_func_0214f210
-void *func_0214f210(char *);
+void *_Z15__PopStackFrameP12ThrowContextP13ExceptionInfo(char *);
 #endif
 #ifndef M2C_SELF_func_0214f32c
 void func_0214f32c(u8 *);

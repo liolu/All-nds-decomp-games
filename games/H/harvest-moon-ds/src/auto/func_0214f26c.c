@@ -1,7 +1,7 @@
 /* compiler: 2.0/sp1p5 -pid */
 #include "m2c.h"
 
-void *func_0214da68(void *, void *);                /* extern */
+void *_Z22__DecodeUnsignedNumberPcPm(void *, void *);                /* extern */
 
 void func_0214f26c(void *arg0, void *arg1) {
     s32 temp_r4;
@@ -37,9 +37,9 @@ void func_0214f26c(void *arg0, void *arg1) {
     M2C_FIELD(arg0, volatile s8 *, 0x6C)  = var_r0;
     M2C_FIELD(arg0, volatile u16 *, 0x68) = (u16) (M2C_FIELD(temp_r1, volatile u8 *, 1) * 0x10);
     M2C_FIELD(arg0, volatile u16 *, 0x68) = (u16) (M2C_FIELD(arg0, volatile u16 *, 0x68) | 0x4000);
-    temp_r0_2                             = func_0214da68(temp_r1 + 2, arg0 + 0x60);
+    temp_r0_2                             = _Z22__DecodeUnsignedNumberPcPm(temp_r1 + 2, arg0 + 0x60);
     if (temp_r4 != 0) {
-        func_0214da68(temp_r0_2, arg0 + 0x64);
+        _Z22__DecodeUnsignedNumberPcPm(temp_r0_2, arg0 + 0x64);
     }
     if (temp_r4 != 0) {
         if (temp_r5 != 0) {

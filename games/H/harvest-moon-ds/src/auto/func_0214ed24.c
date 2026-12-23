@@ -24,8 +24,8 @@ void func_0214f028(void);
 void func_0214f26c(Obj *, T *);
 s32 func_0214e8b4(Obj *, T *);
 u8 *func_0214eaec(Obj *, T *, U *);
-u8 *func_0214da68(u8 *, s32 *);
-void func_0214d9dc(u8 *, s32 *);
+u8 *_Z22__DecodeUnsignedNumberPcPm(u8 *, s32 *);
+void _Z20__DecodeSignedNumberPcPl(u8 *, s32 *);
 void func_0214e004(Obj *, T *, u8 *);
 void func_0214ecc8(Obj *, s32, s32);
 void func_0214f35c(Obj *, T *, s32);
@@ -49,7 +49,7 @@ void func_0214ed24(Obj *self) {
     }
     p    = func_0214eaec(self, &t, &u);
     u.v4 = p[1] | (p[2] << 8) | (p[3] << 16) | (p[4] << 24);
-    func_0214d9dc(func_0214da68(p + 5, &v.g0), &v.g4);
+    _Z20__DecodeSignedNumberPcPl(_Z22__DecodeUnsignedNumberPcPm(p + 5, &v.g0), &v.g4);
     func_0214e004(self, &t, p);
     func_0214ecc8(self, v.g4, u.v0);
     func_0214f35c(self, &t, t.a + v.g0);

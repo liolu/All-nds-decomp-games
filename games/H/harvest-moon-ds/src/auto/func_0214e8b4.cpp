@@ -14,7 +14,7 @@ struct State {
     T t;
 };
 extern "C" {
-extern void func_0214d9dc(u32, s32 *);
+extern void _Z20__DecodeSignedNumberPcPl(u32, s32 *);
 extern u32 func_0214dc60(void *);
 extern u32 func_0214dc7c(void *);
 s8 *func_0214e8b4(s32 *self, A *in) {
@@ -61,7 +61,7 @@ s8 *func_0214e8b4(s32 *self, A *in) {
                 k = func_0214dc7c(&st);
                 break;
             case 13: {
-                func_0214d9dc(st.a.w2 + 1, &out);
+                _Z20__DecodeSignedNumberPcPl(st.a.w2 + 1, &out);
                 s32 base = st.h.w6;
                 s32 off  = out;
                 s8 *p    = (s8 *) (base + off);
