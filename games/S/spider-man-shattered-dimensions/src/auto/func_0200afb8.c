@@ -1,0 +1,9 @@
+/* compiler: dsi/1.1p1 -thumb */
+#include "m2c.h"
+
+M2C_UNK func_0210d62c();           /* extern */
+
+void func_0200afb8(void *arg0, M2C_UNK arg1, s32 arg2, s32 arg3) {
+    func_0210d62c(arg2 + M2C_FIELD(arg0, s32 *, 4), arg1, arg3);
+    M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) + arg3);
+}

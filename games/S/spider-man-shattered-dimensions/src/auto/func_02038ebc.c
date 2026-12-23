@@ -1,0 +1,21 @@
+/* compiler: dsi/1.1p1 -thumb */
+#include "m2c.h"
+
+s32 func_02031e80();                                /* extern */
+s32 func_020321a8();                                /* extern */
+M2C_UNK func_020321c8();                    /* extern */
+s32 func_02032484();   /* extern */
+extern M2C_UNK func_02038e9c;
+
+s32 func_02038ebc(s32 arg0, s32 arg1) {
+    s32 var_r4;
+
+    var_r4 = func_020321a8();
+    if (var_r4 == 0) {
+        var_r4 = func_02032484(arg0, &func_02038e9c, func_02031e80(), arg0, arg1);
+        if (var_r4 != 0) {
+            func_020321c8(arg0, var_r4);
+        }
+    }
+    return var_r4;
+}

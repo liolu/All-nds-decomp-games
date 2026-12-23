@@ -1,0 +1,8 @@
+/* compiler: dsi/1.1p1 -thumb */
+#include "m2c.h"
+
+M2C_UNK func_020ef1f4();                         /* extern */
+
+void func_020efb7c(void *arg0) {
+    func_020ef1f4(M2C_FIELD(arg0, s32 *, 8));
+}

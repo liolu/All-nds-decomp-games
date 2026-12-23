@@ -1,0 +1,22 @@
+/* compiler: dsi/1.1p1 -thumb */
+#include "m2c.h"
+
+M2C_UNK func_02009540();                         /* extern */
+M2C_UNK func_02014e9c();                         /* extern */
+M2C_UNK func_020158c0();                         /* extern */
+M2C_UNK func_02017d8c();                         /* extern */
+M2C_UNK func_02019104();                         /* extern */
+M2C_UNK func_02019260();                         /* extern */
+
+s32 func_02018a0c(s32 arg0) {
+    s32 temp_r4;
+
+    func_02019260(arg0 + 0x30);
+    temp_r4 = arg0 + 0x20;
+    func_02019104(temp_r4);
+    func_02014e9c(temp_r4);
+    func_020158c0(arg0 + 0xC);
+    func_02017d8c(arg0);
+    func_02009540(arg0);
+    return arg0;
+}
