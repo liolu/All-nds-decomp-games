@@ -1,0 +1,15 @@
+/* compiler: 2.0/sp1p6 -thumb */
+#include "m2c.h"
+
+extern M2C_UNK data_02160004;
+
+s32 func_020e6804(s32 arg0, s32 arg1) {
+    if (M2C_FIELD(&data_02160004, void **, 0xC) == NULL) {
+        return 0;
+    }
+    M2C_FIELD(M2C_FIELD(&data_02160004, void **, 0xC), s32 *, 0x34) = arg0;
+    if (arg1 != 0) {
+        M2C_FIELD(M2C_FIELD(&data_02160004, void **, 0xC), s32 *, 0x38) = arg1;
+    }
+    return 1;
+}

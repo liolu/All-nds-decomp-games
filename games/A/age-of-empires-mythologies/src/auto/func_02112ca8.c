@@ -1,0 +1,18 @@
+/* compiler: 2.0/sp1p6 -thumb */
+#include "m2c.h"
+
+s32 func_021123bc();                                /* extern */
+M2C_UNK func_02115178();          /* extern */
+M2C_UNK func_021154a0();               /* extern */
+extern s32 data_02153224;
+
+void func_02112ca8(s32 arg0, s32 arg1, u32 arg2) {
+    s32 temp_r2;
+
+    temp_r2 = func_021123bc();
+    if ((data_02153224 != -1) && (arg2 > 0x30U)) {
+        func_02115178(data_02153224, arg0, temp_r2 + arg1, arg2);
+        return;
+    }
+    func_021154a0(arg0, temp_r2 + arg1, arg2);
+}

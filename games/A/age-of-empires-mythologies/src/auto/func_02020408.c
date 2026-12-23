@@ -1,0 +1,21 @@
+/* compiler: 2.0/sp1p6 -thumb */
+#include "m2c.h"
+
+M2C_UNK func_02115bb8();          /* extern */
+M2C_UNK func_02115f88();                         /* extern */
+s32 func_0211609c();                             /* extern */
+s32 func_021160e0();                                /* extern */
+
+s32 func_02020408(void *arg0) {
+    s32 temp_r4;
+    s32 var_r0;
+
+    var_r0 = (s32) (M2C_FIELD(arg0, s32 *, 0x24) << 0x1E) >> 0x1F;
+    if (var_r0 != 0) {
+        func_02115bb8(M2C_FIELD(arg0, s32 *, 0x44), 0, 1 << M2C_FIELD(arg0, s32 *, 0x40), 0);
+        temp_r4 = func_021160e0();
+        func_02115f88(1);
+        var_r0 = func_0211609c(temp_r4);
+    }
+    return var_r0;
+}

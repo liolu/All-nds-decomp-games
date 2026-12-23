@@ -1,0 +1,15 @@
+/* compiler: 2.0/sp1p6 -thumb */
+#include "m2c.h"
+
+void *func_02005fb0();                           /* extern */
+s32 func_0200649c();                                /* extern */
+
+void func_0200633c(s32 arg0, s8 arg1) {
+    void *temp_r0;
+
+    if (func_0200649c() != 0) {
+        temp_r0                                    = func_02005fb0(arg0);
+        M2C_FIELD(temp_r0, s32 *, 0x34)            = (s32) (8 | M2C_FIELD(temp_r0, s32 *, 0x34));
+        M2C_FIELD(func_02005fb0(arg0), s8 *, 0x10) = arg1;
+    }
+}

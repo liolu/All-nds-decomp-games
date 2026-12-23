@@ -1,0 +1,18 @@
+/* compiler: 2.0/sp1p6 -thumb */
+#include "m2c.h"
+
+M2C_UNK func_02004634();                         /* extern */
+M2C_UNK func_020bf964();                         /* extern */
+M2C_UNK func_020ccb04();                      /* extern */
+
+void *func_020c8978(void *arg0) {
+    s32 temp_r4;
+
+    temp_r4 = M2C_FIELD(arg0, s32 *, 0x14);
+    if (temp_r4 != 0) {
+        func_020bf964(temp_r4);
+        func_02004634(temp_r4);
+    }
+    func_020ccb04(arg0);
+    return arg0;
+}
