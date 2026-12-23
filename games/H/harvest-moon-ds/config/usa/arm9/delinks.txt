@@ -10038,7 +10038,7 @@ src/auto/func_0214c7f8.c:
     complete
     .text       start:0x0214c7f8 end:0x0214c800
 
-src/auto/func_0214c800.c:
+src/auto/_dls.c:
     complete
     .text       start:0x0214c800 end:0x0214c884
 
@@ -10638,31 +10638,31 @@ src/auto/func_0214ba98.c:
     complete
     .text       start:0x0214ba98 end:0x0214bb08
 
-src/auto/func_0214beac.c:
+src/auto/_dmul.c:
     complete
     .text       start:0x0214beac end:0x0214c210
 
-src/auto/func_0214cdb4.c:
+src/auto/_ffix.c:
     complete
     .text       start:0x0214cdb4 end:0x0214cde8
 
-src/auto/func_0214cde8.c:
+src/auto/_ffixu.c:
     complete
     .text       start:0x0214cde8 end:0x0214ce28
 
-src/auto/func_0214ce28.c:
+src/auto/_fflt.c:
     complete
     .text       start:0x0214ce28 end:0x0214ce70
 
-src/auto/func_0214ce70.c:
+src/auto/_ffltu.c:
     complete
     .text       start:0x0214ce70 end:0x0214ceb8
 
-src/auto/func_0214ceb8.c:
+src/auto/_fmul.c:
     complete
     .text       start:0x0214ceb8 end:0x0214d098
 
-src/auto/func_0214d524.c:
+src/auto/_s32_div_f.c:
     complete
     .text       start:0x0214d524 end:0x0214d730
 

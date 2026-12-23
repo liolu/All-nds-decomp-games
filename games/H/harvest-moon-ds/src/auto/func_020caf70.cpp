@@ -27,7 +27,7 @@ struct Self {
 extern "C" {
 extern char data_02192db8[];
 extern void func_0212f09c(s32, void *, s32);
-extern s32 func_0214cdb4(s32);
+extern s32 _ffix(s32);
 void func_020caf70(Self *self, s16 id, u32 k, s32 a3, s32 a4) {
     s32 p;
     s32 q;
@@ -66,8 +66,8 @@ void func_020caf70(Self *self, s16 id, u32 k, s32 a3, s32 a4) {
                 func_0212f09c(k, e->o10, 0);
             }
             e->b0c = 3;
-            e->f0  = func_0214cdb4(a3);
-            e->f4  = func_0214cdb4(a4);
+            e->f0  = _ffix(a3);
+            e->f4  = _ffix(a4);
             return;
         }
     }

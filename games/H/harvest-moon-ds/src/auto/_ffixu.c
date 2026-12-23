@@ -1,9 +1,9 @@
 /* compiler: 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto */
-/* func_0214cde8 from https://github.com/kh-recoded-decomp/kh-recoded-decomp eu/src/asm_stubs/calls/func_0214cde8.c (license:
+/* _ffixu from https://github.com/kh-recoded-decomp/kh-recoded-decomp eu/src/asm_stubs/calls/_ffixu.c (license:
  * MIT), reused by tools/donor_match.py */
 // clang-format off
 #pragma ipa file
-asm unsigned int func_0214cde8 (float value)
+asm unsigned int _ffixu (float value)
 {
     tst r0, #0x80000000
     bne @negative

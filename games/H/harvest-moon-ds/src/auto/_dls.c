@@ -2,7 +2,7 @@
 
 /* Uses instructions the compiler never generates: written in assembly. */
 // clang-format off
-asm void func_0214c800(void) {
+asm void _dls(void) {
     mov ip, #0x200000
     cmn ip, r1, lsl #0x1
     bhs L_0214c860

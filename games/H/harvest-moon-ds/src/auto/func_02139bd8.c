@@ -23,7 +23,7 @@ typedef struct {
 extern E data_022c5df8[];
 extern char data_022c5dac[];
 extern void func_02139b4c(S *);
-extern u32 func_0214d730(u32, u32);
+extern u32 _u32_div_f(u32, u32);
 extern s32 func_02138e68(u32);
 extern void func_02141dec(s32, s32, void *, s32, s32, s32, s32, s32, s32, s32);
 extern void func_021399d0(void *);
@@ -41,7 +41,7 @@ s32 func_02139bd8(S *s, s32 fmt, u32 buf, u32 len, u32 a, s32 rate, s32 x, s32 y
         func_02139b4c(s);
     }
     {
-        u32 q = func_0214d730(len, s->n * (rate << 5));
+        u32 q = _u32_div_f(len, s->n * (rate << 5));
         q *= rate;
         s->size = q << 5;
     }
@@ -50,7 +50,7 @@ s32 func_02139bd8(S *s, s32 fmt, u32 buf, u32 len, u32 a, s32 rate, s32 x, s32 y
         if (fmt == 1) {
             n >>= 1;
         }
-        timer = func_0214d730(a * n, rate);
+        timer = _u32_div_f(a * n, rate);
     }
     s->h = func_02138e68(timer);
     if (s->h < 0) {

@@ -7,7 +7,7 @@ typedef struct {
     u8 pad2[9];
 } E;
 extern u8 *data_021c8c5c;
-extern s32 func_0214d524(s32, s32);
+extern s32 _s32_div_f(s32, s32);
 s16 func_020e2710(s32 arg0, u32 k) {
     s16 sum = 0;
     s16 i   = 0;
@@ -51,5 +51,5 @@ s16 func_020e2710(s32 arg0, u32 k) {
     if (n == 0) {
         return 0;
     }
-    return func_0214d524(sum, n);
+    return _s32_div_f(sum, n);
 }

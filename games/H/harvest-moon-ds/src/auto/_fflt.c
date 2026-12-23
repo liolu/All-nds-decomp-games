@@ -1,9 +1,9 @@
 /* compiler: 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto */
-/* func_0214ce28 from https://github.com/kh-recoded-decomp/kh-recoded-decomp eu/src/asm_stubs/calls/func_0214ce28.c (license:
+/* _fflt from https://github.com/kh-recoded-decomp/kh-recoded-decomp eu/src/asm_stubs/calls/_fflt.c (license:
  * MIT), reused by tools/donor_match.py */
 // clang-format off
 #pragma ipa file
-asm float func_0214ce28 (int value)
+asm float _fflt (int value)
 {
     ands r2, r0, #0x80000000
     rsbmi r0, r0, #0

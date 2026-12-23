@@ -1,9 +1,9 @@
 /* compiler: 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto */
-/* func_0214ceb8 from https://github.com/kh-recoded-decomp/kh-recoded-decomp eu/src/asm_stubs/calls/func_0214ceb8.c (license:
+/* _fmul from https://github.com/kh-recoded-decomp/kh-recoded-decomp eu/src/asm_stubs/calls/_fmul.c (license:
  * MIT), reused by tools/donor_match.py */
 // clang-format off
 #pragma ipa file
-asm float func_0214ceb8 (float left, float right)
+asm float _fmul (float left, float right)
 {
     eor r2, r0, r1
     and r2, r2, #0x80000000

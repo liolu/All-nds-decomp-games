@@ -14,7 +14,7 @@ typedef struct {
     u32 f11 : 3;
 } B;
 extern B *func_020fbe8c(u32, s32 *, s32 *);
-extern s32 func_0214ce28(s32);
+extern s32 _fflt(s32);
 extern void func_020caf70(void *, s32, s32, s32, s32);
 extern void func_020f7ca4(s32, s32, s32, s32);
 extern void func_020f7c54(s32, s32, s32, s32);
@@ -40,8 +40,8 @@ s32 func_020fbb0c(u32 arg0) {
     b->f8  = 0;
     b->f9  = 0;
     b->f10 = 0;
-    t      = func_0214ce28((x + 2) << 11);
-    func_020caf70(data_022beb04, 0x35, 0xB, t, func_0214ce28((y + 3) << 11));
+    t      = _fflt((x + 2) << 11);
+    func_020caf70(data_022beb04, 0x35, 0xB, t, _fflt((y + 3) << 11));
     if (data_022c20a8 != 0) {
         func_020f7ca4(data_022c20a8, x + 1, y + 1, arg0 % 3 + 6);
         t = data_022c20a8;

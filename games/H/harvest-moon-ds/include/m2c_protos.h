@@ -14209,31 +14209,31 @@ void func_0214b444(M2C_UNK, M2C_UNK);
 void func_0214b7c8(M2C_UNK, M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_0214bb08
-void func_0214bb08(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+void _dadd(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_0214be20
 M2C_UNK func_0214be20(M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_0214c228
-M2C_UNK func_0214c228(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+M2C_UNK _dsub(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_0214c5dc
-M2C_UNK func_0214c5dc(M2C_UNK, M2C_UNK);
+M2C_UNK _fadd(M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_0214c9fc
-M2C_UNK func_0214c9fc(M2C_UNK);
+M2C_UNK _fdiv(M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_0214d0a4
-M2C_UNK func_0214d0a4(M2C_UNK, M2C_UNK);
+M2C_UNK _fsub(M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_0214d31c
 void func_0214d31c(M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_0214d4dc
-M2C_UNK func_0214d4dc(void);
+M2C_UNK _ll_udiv(void);
 #endif
 #ifndef M2C_SELF_func_0214d730
-M2C_UNK func_0214d730(M2C_UNK, M2C_UNK);
+M2C_UNK _u32_div_f(M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_0214dc7c
 void func_0214dc7c(M2C_UNK);
