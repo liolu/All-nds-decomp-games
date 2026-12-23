@@ -1,0 +1,110 @@
+/* compiler: 2.0/sp1p6 -O4,s -thumb */
+#include "m2c.h"
+
+M2C_UNK func_02035dc4();       /* extern */
+M2C_UNK func_0203c734();                 /* extern */
+extern M2C_UNK data_020c0dfc;
+
+void func_020358a0(void *arg0) {
+    s32 var_r0;
+    void *temp_r2;
+
+    M2C_FIELD(arg0, s32 *, 0x108) = 0;
+    M2C_FIELD(arg0, s32 *, 0x10C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x15C) = 0;
+    M2C_FIELD(arg0, s32 *, 0xEC)  = 0;
+    func_0203c734(arg0, 1);
+    var_r0                                 = 0;
+    M2C_FIELD(arg0, s32 *, 0x11C)          = 0;
+    M2C_FIELD(arg0, s32 *, 0x304)          = (s32) (M2C_FIELD(arg0, s32 *, 0x2FC) + (M2C_FIELD(arg0, s32 *, 0x2F8) << 5));
+    M2C_FIELD(arg0, s32 *, 0x320)          = (s32) (M2C_FIELD(arg0, s32 *, 0x318) + (M2C_FIELD(arg0, s32 *, 0x314) * 4));
+    M2C_FIELD(&data_020c0dfc, s32 *, 0x24) = 0;
+    M2C_FIELD(arg0, s32 *, 0)              = 0;
+    do {
+        temp_r2 = arg0 + (var_r0 * 4);
+        var_r0 += 1;
+        M2C_FIELD(temp_r2, s32 *, 0xC) = 0;
+    } while (var_r0 < 5);
+    M2C_FIELD(arg0, s32 *, 0x4C)  = 0;
+    M2C_FIELD(arg0, s32 *, 0x50)  = -1;
+    M2C_FIELD(arg0, s32 *, 0x54)  = 0;
+    M2C_FIELD(arg0, s32 *, 0x58)  = 0;
+    M2C_FIELD(arg0, s32 *, 0x5C)  = 0;
+    M2C_FIELD(arg0, s32 *, 0x60)  = 0;
+    M2C_FIELD(arg0, s32 *, 0x64)  = 0;
+    M2C_FIELD(arg0, s32 *, 0x6C)  = 0;
+    M2C_FIELD(arg0, s32 *, 0x68)  = 0;
+    M2C_FIELD(arg0, s32 *, 0x70)  = 0;
+    M2C_FIELD(arg0, s32 *, 0x74)  = 0;
+    M2C_FIELD(arg0, s32 *, 0x78)  = 1;
+    M2C_FIELD(arg0, s32 *, 0x7C)  = 0;
+    M2C_FIELD(arg0, s32 *, 0x80)  = 0;
+    M2C_FIELD(arg0, s32 *, 0x84)  = 0;
+    M2C_FIELD(arg0, s32 *, 0x88)  = 0;
+    M2C_FIELD(arg0, s32 *, 0x8C)  = 0;
+    M2C_FIELD(arg0, s32 *, 0x90)  = 0;
+    M2C_FIELD(arg0, s32 *, 0x94)  = 0;
+    M2C_FIELD(arg0, s32 *, 0x98)  = 0;
+    M2C_FIELD(arg0, s32 *, 0x9C)  = 0;
+    M2C_FIELD(arg0, s32 *, 0xA0)  = 0;
+    M2C_FIELD(arg0, s32 *, 0xA4)  = 0;
+    M2C_FIELD(arg0, s32 *, 0xA8)  = 0;
+    M2C_FIELD(arg0, s32 *, 0xAC)  = 0;
+    M2C_FIELD(arg0, s32 *, 0xB0)  = 0;
+    M2C_FIELD(arg0, s32 *, 0xB4)  = 0;
+    M2C_FIELD(arg0, s32 *, 0xB8)  = 0;
+    M2C_FIELD(arg0, s32 *, 0xBC)  = 0;
+    M2C_FIELD(arg0, s32 *, 0xC0)  = 0;
+    M2C_FIELD(arg0, s32 *, 0xC4)  = 0;
+    M2C_FIELD(arg0, s32 *, 0xC8)  = 0;
+    M2C_FIELD(arg0, s32 *, 0xCC)  = 0;
+    M2C_FIELD(arg0, s32 *, 0xD4)  = 0;
+    M2C_FIELD(arg0, s32 *, 0xD8)  = 0;
+    M2C_FIELD(arg0, s32 *, 0xDC)  = 0;
+    M2C_FIELD(arg0, s32 *, 0xE0)  = 0;
+    M2C_FIELD(arg0, s32 *, 0x28)  = 0;
+    M2C_FIELD(arg0, s32 *, 0x2C)  = 0;
+    M2C_FIELD(arg0, s32 *, 0x30)  = 0;
+    M2C_FIELD(arg0, s32 *, 0x34)  = 0;
+    M2C_FIELD(arg0, s32 *, 0x38)  = 0;
+    M2C_FIELD(arg0, s32 *, 0x3C)  = 0;
+    M2C_FIELD(arg0, s32 *, 0x100) = (s32) M2C_FIELD(arg0, s32 *, 0x78);
+    M2C_FIELD(arg0, s32 *, 0x20)  = 0;
+    M2C_FIELD(arg0, s32 *, 0x24)  = 0;
+    M2C_FIELD(arg0, s32 *, 0xF0)  = 0;
+    M2C_FIELD(arg0, s32 *, 0xF4)  = 0;
+    M2C_FIELD(arg0, s32 *, 0xF8)  = 0;
+    M2C_FIELD(arg0, s32 *, 0xFC)  = 0;
+    M2C_FIELD(arg0, s32 *, 0x120) = 0;
+    M2C_FIELD(arg0, s32 *, 0x124) = 0;
+    M2C_FIELD(arg0, s32 *, 0x140) = 0;
+    M2C_FIELD(arg0, s32 *, 0x144) = 0;
+    M2C_FIELD(arg0, s32 *, 0x158) = 0;
+    M2C_FIELD(arg0, s32 *, 0x148) = 0;
+    M2C_FIELD(arg0, s32 *, 0x14C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x150) = 0;
+    M2C_FIELD(arg0, s32 *, 0x154) = 0;
+    M2C_FIELD(arg0, s32 *, 0x15C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x178) = 0;
+    M2C_FIELD(arg0, s32 *, 0x1D0) = 0;
+    M2C_FIELD(arg0, s16 *, 0x298) = 0;
+    M2C_FIELD(arg0, s16 *, 0x29A) = 0;
+    M2C_FIELD(arg0, s32 *, 0x2F4) = 0;
+    M2C_FIELD(arg0, s8 *, 0x324)  = 0;
+    M2C_FIELD(arg0, s8 *, 0x364)  = 0;
+    M2C_FIELD(arg0, s8 *, 0x3A4)  = 0;
+    M2C_FIELD(arg0, s8 *, 0x3E4)  = 0;
+    M2C_FIELD(arg0, s32 *, 0x424) = 0x40;
+    M2C_FIELD(arg0, s32 *, 0x128) = 0;
+    M2C_FIELD(arg0, s32 *, 0x12C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x130) = 0;
+    M2C_FIELD(arg0, s32 *, 0x134) = 0;
+    M2C_FIELD(arg0, s32 *, 0x138) = 0;
+    M2C_FIELD(arg0, s32 *, 0x13C) = 0;
+    M2C_FIELD(arg0, s32 *, 0xE4)  = 0;
+    M2C_FIELD(arg0, s32 *, 0xE8)  = 0;
+    M2C_FIELD(arg0, s32 *, 4)     = 0;
+    M2C_FIELD(arg0, s32 *, 0x294) = 0;
+    M2C_FIELD(arg0, s32 *, 8)     = 0;
+    func_02035dc4(arg0, 0, 0, 0);
+}

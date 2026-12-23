@@ -1,0 +1,8 @@
+/* compiler: 2.0/sp1p6 -thumb */
+#include "m2c.h"
+
+M2C_UNK func_02010144();                         /* extern */
+
+void func_02010120(void) {
+    func_02010144(2);
+}
