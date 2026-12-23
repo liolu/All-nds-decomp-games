@@ -1,0 +1,18 @@
+/* compiler: 2.0/sp1p5 -thumb */
+#include "m2c.h"
+
+extern M2C_UNK func_020685f4;
+
+s32 func_02001e5c(void *arg0) {
+    s32 var_r2;
+
+    if (M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x7C), void **, 0xC), s32 *, 8) != 3) {
+        var_r2 = 1;
+    } else {
+        var_r2 = 0;
+    }
+    if (var_r2 == 0) {
+        M2C_FIELD(arg0, M2C_UNK **, 0xC) = &func_020685f4;
+    }
+    return var_r2;
+}

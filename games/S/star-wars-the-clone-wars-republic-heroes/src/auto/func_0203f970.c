@@ -1,0 +1,20 @@
+/* compiler: 2.0/sp1p5 -thumb */
+#include "m2c.h"
+
+M2C_UNK func_02066130();                 /* extern */
+extern s32 data_0208db0c;
+extern M2C_UNK data_020a839c;
+extern M2C_UNK data_020a8430;
+
+void *func_0203f970(void *arg0) {
+    void *var_r1;
+
+    var_r1                            = arg0;
+    M2C_FIELD(arg0, M2C_UNK **, 0)    = &data_020a839c;
+    M2C_FIELD(arg0, M2C_UNK **, 0x20) = &data_020a8430;
+    if (arg0 != NULL) {
+        var_r1 += 0x20;
+    }
+    func_02066130(data_0208db0c, var_r1);
+    return arg0;
+}

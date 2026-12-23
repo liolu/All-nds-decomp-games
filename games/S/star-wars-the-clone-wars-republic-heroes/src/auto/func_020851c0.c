@@ -1,0 +1,23 @@
+/* compiler: 2.0/sp1p5 -thumb */
+#include "m2c.h"
+
+M2C_UNK func_020823c0();                         /* extern */
+s32 func_020823cc();                             /* extern */
+M2C_UNK func_020823d4();                         /* extern */
+M2C_UNK func_020823dc();                         /* extern */
+M2C_UNK func_020823e4();                         /* extern */
+s32 func_020823f0();                             /* extern */
+
+void func_020851c0(void *arg0, s32 arg1, u32 arg2) {
+    if (arg1 != 0) {
+        if ((u32) M2C_FIELD(arg0, u32 *, 4) <= arg2) {
+            func_020823dc(arg1);
+        } else if (func_020823f0(arg1) != 0) {
+            func_020823d4(arg1);
+        }
+        func_020823c0(arg1);
+        if ((func_020823cc(arg1) != 0) && (M2C_FIELD(arg0, u8 *, 8) != 0)) {
+            func_020823e4(arg1);
+        }
+    }
+}
