@@ -1,0 +1,22 @@
+/* compiler: 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto */
+/* func_0205f340 from https://github.com/watamelonman/smtsj-decomp libs/unknown/lib_0205f1d8.c (license: none), reused by
+ * tools/donor_match.py */
+typedef unsigned int u32;
+typedef struct {
+    u32 magic;
+    u32 count;
+    u32 dataOffset;
+    u32 sizes[1];
+} Unk05f1d8Resource;
+u32 *func_02036860(Unk05f1d8Resource *resource) {
+    u32 valid;
+
+    if (resource == 0) {
+        return 0;
+    }
+    valid = resource->magic == 0x4e494246;
+    if (valid == 0) {
+        return 0;
+    }
+    return resource->sizes;
+}

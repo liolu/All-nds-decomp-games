@@ -1,8 +1,8 @@
 /* compiler: dsi/1.1p1 */
 #include "m2c.h"
 
-s32 func_02019688();                                /* extern */
-s32 func_02019d10();                                /* extern */
+s32 _fflt();                                /* extern */
+s32 _ffix();                                /* extern */
 M2C_UNK func_0201a0dc();                /* extern */
 s32 func_0201c3e8();                                /* extern */
 M2C_UNK func_020b0300();                            /* extern */
@@ -21,8 +21,8 @@ s32 func_020b652c(M2C_UNK arg0) {
     var_r7  = 0;
     temp_r5 = func_020b63d8(arg0);
     func_020b0300();
-    func_0201a0dc(0x3E800000, func_02019688());
-    temp_r4 = func_02019d10();
+    func_0201a0dc(0x3E800000, _fflt());
+    temp_r4 = _ffix();
     if ((func_020b65a0(arg0) == 1) && (func_020b0764(temp_r5, M2C_FIELD(temp_r6, s32 *, 0x3B0)) == 2) &&
         (func_0201c3e8() >= temp_r4)) {
         var_r7 = 1;

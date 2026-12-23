@@ -2,8 +2,8 @@
 #include "m2c.h"
 
 M2C_UNK func_0200757c();                            /* extern */
-M2C_UNK func_02007684();          /* extern */
-s32 func_020076d0();                /* extern */
+M2C_UNK _Z24SetArm9IPCCommandHandleriPFvjjjE();          /* extern */
+s32 _Z29IsIPCCommandHandlerRegisteredi7IPCSide();                /* extern */
 extern M2C_UNK data_020ef938;
 extern M2C_UNK func_0200c324;
 
@@ -20,6 +20,6 @@ void func_0200c210(void) {
     func_0200757c();
     do {
 
-    } while (func_020076d0(5, 1) == 0);
-    func_02007684(5, &func_0200c324);
+    } while (_Z29IsIPCCommandHandlerRegisteredi7IPCSide(5, 1) == 0);
+    _Z24SetArm9IPCCommandHandleriPFvjjjE(5, &func_0200c324);
 }

@@ -2,7 +2,7 @@
 #include "m2c.h"
 
 M2C_UNK func_02037060();                     /* extern */
-M2C_UNK func_020370e0();                            /* extern */
+M2C_UNK _Z16unkfunc_02121100i();                            /* extern */
 s32 func_02037d34();                                /* extern */
 s32 func_02037df0();                                /* extern */
 extern M2C_UNK data_020e6270;
@@ -10,7 +10,7 @@ extern M2C_UNK data_02111620;
 
 void func_02037ca4(void *arg0) {
     if (M2C_FIELD(arg0, u16 *, 2) != 0) {
-        func_020370e0();
+        _Z16unkfunc_02121100i();
         return;
     }
     func_02037060(1);

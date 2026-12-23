@@ -2,8 +2,8 @@
 #include "m2c.h"
 
 M2C_UNK func_02003574();                      /* extern */
-s32 func_0200528c();                                /* extern */
-M2C_UNK func_020052a0();                         /* extern */
+s32 _Z20DisableIRQInterruptsv();                                /* extern */
+M2C_UNK _Z20SetIRQInterruptStatei();                         /* extern */
 s32 func_02007990();                      /* extern */
 void *func_02007d10();                  /* extern */
 
@@ -19,14 +19,14 @@ void func_02007ebc(void *arg0) {
         return;
     }
 loop_3:
-    temp_r8                       = func_0200528c();
+    temp_r8                       = _Z20DisableIRQInterruptsv();
     temp_r0                       = M2C_FIELD(var_r5, s32 *, 0xC) | 0x40;
     M2C_FIELD(var_r5, s32 *, 0xC) = temp_r0;
     if (temp_r0 & 4) {
         func_02003574(var_r5 + 0x18);
         var_r5 = NULL;
     }
-    func_020052a0(temp_r8);
+    _Z20SetIRQInterruptStatei(temp_r8);
     if (var_r5 == NULL) {
         return;
     }

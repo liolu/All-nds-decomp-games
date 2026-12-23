@@ -1,8 +1,8 @@
 /* compiler: dsi/1.6sp1 */
 #include "m2c.h"
 
-s32 func_0200528c();                                /* extern */
-M2C_UNK func_020052a0();                         /* extern */
+s32 _Z20DisableIRQInterruptsv();                                /* extern */
+M2C_UNK _Z20SetIRQInterruptStatei();                         /* extern */
 M2C_UNK func_02030cc8();             /* extern */
 s32 func_02031854();                                /* extern */
 M2C_UNK func_02031d1c();        /* extern */
@@ -20,12 +20,12 @@ void *func_02031014(void *arg0, s32 arg1) {
         (temp_r0 & 0x10) || (temp_r0 & 0x20)) {
         return NULL;
     }
-    temp_r4                     = func_0200528c();
+    temp_r4                     = _Z20DisableIRQInterruptsv();
     M2C_FIELD(arg0, s32 *, 8)   = func_02031f30(M2C_FIELD(arg0, s32 *, 0x20));
     M2C_FIELD(arg0, s32 *, 0xC) = arg1;
     func_02031d1c(arg0, M2C_FIELD(arg0, s32 *, 0x20), 0);
     M2C_FIELD(arg0, s32 *, 0x1C) = 0x508;
     func_02030cc8(arg0, 1);
-    func_020052a0(temp_r4);
+    _Z20SetIRQInterruptStatei(temp_r4);
     return arg0;
 }

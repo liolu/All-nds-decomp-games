@@ -1,7 +1,7 @@
 /* compiler: dsi/1.1p1 */
 #include "m2c.h"
 
-M2C_UNK func_020370e0();                            /* extern */
+M2C_UNK _Z16unkfunc_02121100i();                            /* extern */
 s32 func_0203775c();                                /* extern */
 M2C_UNK func_02038bbc();                            /* extern */
 extern M2C_UNK data_020e61b0;
@@ -9,7 +9,7 @@ extern M2C_UNK data_02111620;
 
 void func_0203770c(void *arg0) {
     if (M2C_FIELD(arg0, u16 *, 2) != 0) {
-        func_020370e0();
+        _Z16unkfunc_02121100i();
         func_02038bbc();
         return;
     }
