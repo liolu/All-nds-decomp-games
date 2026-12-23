@@ -1,0 +1,11 @@
+/* compiler: 2.0/sp1p6 -thumb */
+#include "m2c.h"
+
+M2C_UNK func_02025d4c();                         /* extern */
+M2C_UNK func_020482f8();                         /* extern */
+
+s32 func_02025e48(s32 arg0) {
+    func_020482f8(arg0 + 0x1C);
+    func_02025d4c(arg0 + 0xC);
+    return arg0;
+}
