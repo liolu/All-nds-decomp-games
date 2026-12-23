@@ -1,0 +1,11 @@
+/* compiler: dsi/1.1p1 -thumb */
+#include "m2c.h"
+
+M2C_UNK func_02039704();                         /* extern */
+extern M2C_UNK data_02060904;
+
+void *func_02050088(void *arg0) {
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &data_02060904;
+    func_02039704(M2C_FIELD(arg0, s32 *, 8));
+    return arg0;
+}

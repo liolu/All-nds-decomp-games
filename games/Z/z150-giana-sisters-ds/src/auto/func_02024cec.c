@@ -1,0 +1,9 @@
+/* compiler: dsi/1.1p1 -thumb */
+#include "m2c.h"
+
+s32 func_02024cec(void *arg0) {
+    if (arg0 != NULL) {
+        return M2C_FIELD(arg0, u16 *, 0x30) * 8;
+    }
+    return 0;
+}
