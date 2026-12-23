@@ -536,3 +536,78 @@ src/auto/func_ov008_020d2354.c:
 src/auto/func_ov008_020d2370.c:
     complete
     .text       start:0x020d2370 end:0x020d2384
+
+src/auto/__sinit_ov008_020d2bd8.c:
+    complete
+    .init       start:0x020d2bd8 end:0x020d2bf4
+    .ctor       start:0x020d2e5c end:0x020d2e60
+
+src/auto/__sinit_ov008_020d2bf4.c:
+    complete
+    .init       start:0x020d2bf4 end:0x020d2c30
+    .ctor       start:0x020d2e60 end:0x020d2e64
+
+src/auto/__sinit_ov008_020d2dfc.c:
+    complete
+    .init       start:0x020d2dfc end:0x020d2e54
+    .ctor       start:0x020d2e68 end:0x020d2e6c
+
+src/auto/func_ov008_020c2928.c:
+    complete
+    .text       start:0x020c2928 end:0x020c292c
+
+src/auto/func_ov008_020c2934.c:
+    complete
+    .text       start:0x020c2934 end:0x020c2938
+
+src/auto/func_ov008_020c2f34.c:
+    complete
+    .text       start:0x020c2f34 end:0x020c2f38
+
+src/auto/func_ov008_020c5b74.c:
+    complete
+    .text       start:0x020c5b74 end:0x020c5b78
+
+src/auto/func_ov008_020c61b8.c:
+    complete
+    .text       start:0x020c61b8 end:0x020c62b0
+
+src/auto/func_ov008_020ccec4.c:
+    complete
+    .text       start:0x020ccec4 end:0x020ccec8
+
+src/auto/func_ov008_020cd5bc.c:
+    complete
+    .text       start:0x020cd5bc end:0x020cd658
+
+src/auto/func_ov008_020cde04.c:
+    complete
+    .text       start:0x020cde04 end:0x020cde08
+
+src/auto/func_ov008_020cef08.c:
+    complete
+    .text       start:0x020cef08 end:0x020cefa4
+
+src/auto/func_ov008_020be204.c:
+    complete
+    .text       start:0x020be204 end:0x020be2b8
+
+src/auto/func_ov008_020c6d24.c:
+    complete
+    .text       start:0x020c6d24 end:0x020c6d54
+
+src/auto/func_ov008_020c6d54.c:
+    complete
+    .text       start:0x020c6d54 end:0x020c6d8c
+
+src/auto/func_ov008_020c2ef0.c:
+    complete
+    .text       start:0x020c2ef0 end:0x020c2f20
+
+src/auto/func_ov008_020c7808.c:
+    complete
+    .text       start:0x020c7808 end:0x020c782c
+
+src/auto/func_ov008_020d1f74.c:
+    complete
+    .text       start:0x020d1f74 end:0x020d2014

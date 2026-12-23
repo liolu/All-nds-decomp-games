@@ -6,3 +6,7 @@
 src/auto/func_ov004_020be148.c:
     complete
     .text       start:0x020be148 end:0x020be15c
+
+src/auto/func_ov004_020be144.c:
+    complete
+    .text       start:0x020be144 end:0x020be148
