@@ -1,0 +1,30 @@
+/* compiler: 2.0/sp1p6 -thumb */
+#include "m2c.h"
+
+M2C_UNK func_020138dc(); /* extern */
+
+void func_0202e96c(s32 arg0, s32 arg1) {
+    s32 var_r4;
+
+    if (arg1 != 0) {
+        func_020138dc(arg0, 2, 3, 0xB, 1, 2, 2);
+        func_020138dc(arg0, 0x1D, 3, 0xF, 1, 2, 2);
+    }
+    func_020138dc(arg0, 0xA, 3, 0x36, 3, 1, 2);
+    func_020138dc(arg0, 0xA, 4, 0x39, 3, 1, 2);
+    func_020138dc(arg0, 0x12, 3, 0x3C, 2, 1, 2);
+    func_020138dc(arg0, 0x12, 4, 0x3E, 2, 1, 2);
+    func_020138dc(arg0, 2, 7, 0x97, 8, 1, 1);
+    func_020138dc(arg0, 0x17, 7, 8, 1, 1, 2);
+    func_020138dc(arg0, 0x18, 7, 0x16, 1, 1, 2);
+    func_020138dc(arg0, 0x19, 7, 0x21, 4, 1, 2);
+    func_020138dc(arg0, 4, 9, 0x9F, 3, 1, 1);
+    func_020138dc(arg0, 3, 0xA, 0x8B, 1, 1, 1);
+    var_r4 = 5;
+    do {
+        func_020138dc(arg0, var_r4, 0xA, 0x8C, 1, 1, 1);
+        var_r4 += 1;
+    } while (var_r4 <= 0xC);
+    func_020138dc(arg0, 0xD, 0xA, 0x8D, 1, 1, 1);
+    func_020138dc(arg0, 4, 0xC, 0xA2, 3, 1, 1);
+}
