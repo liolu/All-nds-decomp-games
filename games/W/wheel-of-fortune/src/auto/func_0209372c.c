@@ -1,0 +1,14 @@
+/* compiler: dsi/1.1p1 -thumb */
+#include "m2c.h"
+
+M2C_UNK func_02093784();                 /* extern */
+
+void func_0209372c(void *arg0, s32 arg1) {
+    if (arg1 != 0) {
+        func_02093784(arg0, 4);
+        return;
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x88) == 0) {
+        func_02093784(arg0, 0);
+    }
+}

@@ -1,0 +1,11 @@
+/* compiler: dsi/1.1p1 -thumb */
+#include "m2c.h"
+
+M2C_UNK func_020158b0();                            /* extern */
+M2C_UNK func_020158c0();                         /* extern */
+
+s32 func_0201589c(s32 arg0) {
+    func_020158b0();
+    func_020158c0(arg0 + 0xC);
+    return arg0;
+}
