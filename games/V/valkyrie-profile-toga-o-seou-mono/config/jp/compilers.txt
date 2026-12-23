@@ -140,3 +140,49 @@ src/auto/func_0204ee7c.c 2.0/sp1p5 -O2,p
 src/auto/func_0206744c.c 2.0/sp1p5 -O2,p
 src/auto/func_0207bd70.c 2.0/sp1p5 -O2,p
 src/auto/func_02080104.c 2.0/sp1p5 -O2,p
+src/auto/func_ov002_020e01e8.c dsi/1.1
+src/auto/func_ov002_020e033c.c dsi/1.1
+src/auto/func_ov002_020ea094.c dsi/1.1
+src/auto/func_ov003_020c268c.c 2.0/sp1p5 -O4,s
+src/auto/func_ov003_020c5e48.c dsi/1.1
+src/auto/func_ov003_020c7490.c dsi/1.1
+src/auto/func_ov003_020c9f00.c dsi/1.1
+src/auto/func_ov003_020cd314.c dsi/1.1
+src/auto/func_ov005_020bfa3c.c 2.0/sp1p5 -O4,s
+src/auto/func_ov005_020c0f78.c dsi/1.1
+src/auto/func_ov006_020d52bc.c dsi/1.1
+src/auto/func_ov006_020d652c.c dsi/1.1
+src/auto/func_ov006_020d6e28.c dsi/1.1
+src/auto/func_ov006_020d8fa4.c dsi/1.1
+src/auto/func_ov006_020d9fc0.c dsi/1.1
+src/auto/func_ov009_020c2e08.c dsi/1.1
+src/auto/func_ov009_020c61cc.c 2.0/sp1p5 -O4,s
+src/auto/func_ov009_020c6220.c 2.0/sp1p5 -O4,s
+src/auto/func_0200175c.c 2.0/sp1p5 -flag opt_repositioncode
+src/auto/func_0200332c.c 1.2/sp2p3
+src/auto/func_02009c78.c 2.0/sp1p5 -flag no-opt_common_subs
+src/auto/func_02009e30.c dsi/1.1
+src/auto/func_0200a300.c 2.0/sp1p5 -flag no-opt_common_subs
+src/auto/func_0200c218.c 2.0/sp1p5 -O2,p
+src/auto/func_0200f3d4.c dsi/1.1
+src/auto/func_02021154.c 2.0/sp1p5 -flag opt_repositioncode
+src/auto/func_020242c4.c 1.2/sp2p3 -flag no-opt_common_subs
+src/auto/func_02026570.c 1.2/sp2p3
+src/auto/func_02028644.c dsi/1.1
+src/auto/func_020286a4.c dsi/1.1
+src/auto/func_0202925c.c 2.0/sp1p5 -flag no-opt_common_subs
+src/auto/func_0202c0d8.c 2.0/sp1p5 -O1,p
+src/auto/func_0202c358.c 2.0/sp1p5 -O2,p
+src/auto/func_02040fc0.c 2.0/sp1p5 -O2,p
+src/auto/func_020434ec.c 2.0/sp1p5 -O2,p
+src/auto/func_02043f78.c 1.2/sp2p3
+src/auto/func_02043f9c.c 1.2/sp2p3
+src/auto/func_0204b17c.c 2.0/sp1p5 -O4,s
+src/auto/func_0205d610.c 2.0/sp1p5 -O4,s
+src/auto/func_020655a4.c 2.0/sp1p5 -flag opt_repositioncode
+src/auto/func_02067968.c 2.0/sp1p5 -flag no-opt_common_subs
+src/auto/func_02067af4.c 2.0/sp1p5 -flag no-opt_common_subs
+src/auto/func_020755b8.c 2.0/sp1p5 -O1,p
+src/auto/func_020755d8.c 2.0/sp1p5 -O1,p
+src/auto/func_0207b584.c 2.0/sp1p5 -flag no-opt_common_subs
+src/auto/func_0207f1a4.c 1.2/sp2p3

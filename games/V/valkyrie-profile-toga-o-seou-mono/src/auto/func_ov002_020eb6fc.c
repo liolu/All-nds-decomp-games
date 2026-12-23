@@ -1,0 +1,11 @@
+#include "m2c.h"
+
+s32 func_ov002_020eb6fc(void *arg0) {
+    if (M2C_FIELD(arg0, u8 *, 7) == 0) {
+        return 0;
+    }
+    if (M2C_FIELD(arg0, u16 *, 4) & 0x16A) {
+        return 1;
+    }
+    return 0;
+}

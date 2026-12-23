@@ -3,3 +3,163 @@
     .ctor       start:0x020cec38 end:0x020cec38 kind:rodata align:4
     .data       start:0x020cec40 end:0x020cef80 kind:data align:32
     .bss        start:0x020cef80 end:0x020cefc0 kind:bss align:32
+
+src/auto/func_ov007_020c0460.c:
+    complete
+    .text       start:0x020c0460 end:0x020c0478
+
+src/auto/func_ov007_020c0478.c:
+    complete
+    .text       start:0x020c0478 end:0x020c0490
+
+src/auto/func_ov007_020c0490.c:
+    complete
+    .text       start:0x020c0490 end:0x020c04a8
+
+src/auto/func_ov007_020c04a8.c:
+    complete
+    .text       start:0x020c04a8 end:0x020c04c0
+
+src/auto/func_ov007_020c04c0.c:
+    complete
+    .text       start:0x020c04c0 end:0x020c04d8
+
+src/auto/func_ov007_020c04d8.c:
+    complete
+    .text       start:0x020c04d8 end:0x020c04f0
+
+src/auto/func_ov007_020c04f0.c:
+    complete
+    .text       start:0x020c04f0 end:0x020c0508
+
+src/auto/func_ov007_020c0508.c:
+    complete
+    .text       start:0x020c0508 end:0x020c052c
+
+src/auto/func_ov007_020c052c.c:
+    complete
+    .text       start:0x020c052c end:0x020c0550
+
+src/auto/func_ov007_020c0550.c:
+    complete
+    .text       start:0x020c0550 end:0x020c0574
+
+src/auto/func_ov007_020c0574.c:
+    complete
+    .text       start:0x020c0574 end:0x020c0598
+
+src/auto/func_ov007_020c0598.c:
+    complete
+    .text       start:0x020c0598 end:0x020c05bc
+
+src/auto/func_ov007_020c05bc.c:
+    complete
+    .text       start:0x020c05bc end:0x020c05d4
+
+src/auto/func_ov007_020c05d4.c:
+    complete
+    .text       start:0x020c05d4 end:0x020c05f8
+
+src/auto/func_ov007_020c05fc.c:
+    complete
+    .text       start:0x020c05fc end:0x020c0610
+
+src/auto/func_ov007_020c0610.c:
+    complete
+    .text       start:0x020c0610 end:0x020c061c
+
+src/auto/func_ov007_020c061c.c:
+    complete
+    .text       start:0x020c061c end:0x020c0628
+
+src/auto/func_ov007_020c0628.c:
+    complete
+    .text       start:0x020c0628 end:0x020c0658
+
+src/auto/func_ov007_020c0658.c:
+    complete
+    .text       start:0x020c0658 end:0x020c066c
+
+src/auto/func_ov007_020c0d78.c:
+    complete
+    .text       start:0x020c0d78 end:0x020c0d80
+
+src/auto/func_ov007_020c0d80.c:
+    complete
+    .text       start:0x020c0d80 end:0x020c0d88
+
+src/auto/func_ov007_020c0d88.c:
+    complete
+    .text       start:0x020c0d88 end:0x020c0d90
+
+src/auto/func_ov007_020c0d90.c:
+    complete
+    .text       start:0x020c0d90 end:0x020c0d98
+
+src/auto/func_ov007_020c0d98.c:
+    complete
+    .text       start:0x020c0d98 end:0x020c0da0
+
+src/auto/func_ov007_020c0da0.c:
+    complete
+    .text       start:0x020c0da0 end:0x020c0da8
+
+src/auto/func_ov007_020c0da8.c:
+    complete
+    .text       start:0x020c0da8 end:0x020c0dcc
+
+src/auto/func_ov007_020c0fe0.c:
+    complete
+    .text       start:0x020c0fe0 end:0x020c0ff0
+
+src/auto/func_ov007_020c1244.c:
+    complete
+    .text       start:0x020c1244 end:0x020c1284
+
+src/auto/func_ov007_020c1284.c:
+    complete
+    .text       start:0x020c1284 end:0x020c1294
+
+src/auto/func_ov007_020c138c.c:
+    complete
+    .text       start:0x020c138c end:0x020c1398
+
+src/auto/func_ov007_020c1398.c:
+    complete
+    .text       start:0x020c1398 end:0x020c13a4
+
+src/auto/func_ov007_020c13a4.c:
+    complete
+    .text       start:0x020c13a4 end:0x020c13dc
+
+src/auto/func_ov007_020c13dc.c:
+    complete
+    .text       start:0x020c13dc end:0x020c1428
+
+src/auto/func_ov007_020c1428.c:
+    complete
+    .text       start:0x020c1428 end:0x020c1498
+
+src/auto/func_ov007_020c1498.c:
+    complete
+    .text       start:0x020c1498 end:0x020c1514
+
+src/auto/func_ov007_020c1514.c:
+    complete
+    .text       start:0x020c1514 end:0x020c153c
+
+src/auto/func_ov007_020c1b14.c:
+    complete
+    .text       start:0x020c1b14 end:0x020c1b20
+
+src/auto/func_ov007_020c1b20.c:
+    complete
+    .text       start:0x020c1b20 end:0x020c1b28
+
+src/auto/func_ov007_020c1b28.c:
+    complete
+    .text       start:0x020c1b28 end:0x020c1b48
+
+src/auto/func_ov007_020c1b48.c:
+    complete
+    .text       start:0x020c1b48 end:0x020c1b70
