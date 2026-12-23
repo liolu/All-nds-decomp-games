@@ -1,0 +1,40 @@
+/* compiler: 2.0/sp1p5 -thumb */
+#include "m2c.h"
+
+M2C_UNK func_0200fcf4();                      /* extern */
+
+void *func_0209a328(void *arg0) {
+    void **var_r1;
+    void **var_r1_2;
+    void *temp_r0;
+    void *temp_r0_2;
+    void *var_r2;
+    void *var_r2_2;
+
+    var_r1 = M2C_FIELD(arg0, void ***, 0x24);
+    if (var_r1 != NULL) {
+        var_r2  = *var_r1;
+        temp_r0 = arg0 + 0x24;
+        if (var_r2 != temp_r0) {
+            do {
+                var_r1 = var_r2 + 4;
+                var_r2 = M2C_FIELD(var_r2, void **, 4);
+            } while (var_r2 != temp_r0);
+        }
+        *var_r1 = M2C_FIELD(arg0, void **, 0x28);
+    }
+    var_r1_2 = M2C_FIELD(arg0, void ***, 0x1C);
+    if (var_r1_2 != NULL) {
+        var_r2_2  = *var_r1_2;
+        temp_r0_2 = arg0 + 0x1C;
+        if (var_r2_2 != temp_r0_2) {
+            do {
+                var_r1_2 = var_r2_2 + 4;
+                var_r2_2 = M2C_FIELD(var_r2_2, void **, 4);
+            } while (var_r2_2 != temp_r0_2);
+        }
+        *var_r1_2 = M2C_FIELD(arg0, void **, 0x20);
+    }
+    func_0200fcf4(arg0);
+    return arg0;
+}

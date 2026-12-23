@@ -1,0 +1,25 @@
+/* compiler: dsi/1.1 -thumb */
+#include "m2c.h"
+
+void *func_020dd6a8();                           /* extern */
+M2C_UNK func_020dd764();                      /* extern */
+M2C_UNK func_020dd780();                      /* extern */
+M2C_UNK func_020dd82c();                      /* extern */
+M2C_UNK func_020dd95c();            /* extern */
+
+s32 func_020dde34(s32 arg0, s32 arg1) {
+    s32 var_r5;
+    void *temp_r0;
+
+    temp_r0 = func_020dd6a8(0xD);
+    func_020dd95c(temp_r0 + 0x10, arg0, 0x116);
+    func_020dd95c(temp_r0 + 0x23C, arg1, 0x116);
+    func_020dd780(temp_r0);
+    func_020dd82c(temp_r0);
+    var_r5 = 1;
+    if (M2C_FIELD(temp_r0, s32 *, 4) != 0) {
+        var_r5 = 0;
+    }
+    func_020dd764(temp_r0);
+    return var_r5;
+}

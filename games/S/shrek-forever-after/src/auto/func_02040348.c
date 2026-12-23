@@ -1,0 +1,13 @@
+/* compiler: 2.0/sp1p5 -thumb */
+#include "m2c.h"
+
+void func_02040348(void *arg0, void *arg1, s32 arg2, s32 arg3) {
+    if (4 & arg3) {
+        M2C_FIELD(arg0, s32 *, 0) = (s32) (1 | M2C_FIELD(arg0, s32 *, 0));
+    } else {
+        M2C_FIELD(arg0, s32 *, 4)   = (s32) M2C_FIELD(arg1, s32 *, 0);
+        M2C_FIELD(arg0, s32 *, 8)   = (s32) M2C_FIELD(arg1, s32 *, 4);
+        M2C_FIELD(arg0, s32 *, 0xC) = (s32) M2C_FIELD(arg1, s32 *, 8);
+    }
+    M2C_FIELD(arg0, s32 *, 0) = (s32) (0x18 | M2C_FIELD(arg0, s32 *, 0));
+}
