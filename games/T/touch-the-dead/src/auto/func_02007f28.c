@@ -1,0 +1,20 @@
+/* compiler: 2.0/sp1p5 -thumb */
+#include "m2c.h"
+
+s32 func_02052e98();                                /* extern */
+M2C_UNK func_020533c4();               /* extern */
+s32 func_02054330();                             /* extern */
+extern s32 data_020afb00;
+
+void func_02007f28(s32 arg0) {
+    s32 var_r0;
+
+    if (data_020afb00 == 0) {
+        var_r0 = func_02054330(0x4E08);
+        if (var_r0 != 0) {
+            var_r0 = func_02052e98();
+        }
+        data_020afb00 = var_r0;
+    }
+    func_020533c4(data_020afb00, arg0, 1);
+}

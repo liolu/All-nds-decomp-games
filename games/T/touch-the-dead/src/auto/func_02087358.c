@@ -1,0 +1,10 @@
+/* compiler: 2.0/sp1p5 -thumb */
+#include "m2c.h"
+
+M2C_UNK func_02087298();                   /* extern */
+extern M2C_UNK data_020d1e12;
+
+void func_02087358(void) {
+    *(s32 *) 0x04001000 &= 0xBFFFFFFF;
+    func_02087298(&data_020d1e12);
+}

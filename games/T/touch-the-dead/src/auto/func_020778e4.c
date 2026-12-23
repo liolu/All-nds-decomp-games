@@ -1,0 +1,28 @@
+/* compiler: 2.0/sp1p5 -thumb */
+#include "m2c.h"
+
+void *func_020778e4(void *arg0, u32 *arg1, void **arg2, s8 *arg3, s8 *arg4) {
+    void *var_r0;
+    void *var_r4;
+
+    *arg2  = NULL;
+    var_r4 = arg0 + 4;
+    var_r0 = M2C_FIELD(arg0, void **, 4);
+    *arg3  = 1;
+    *arg4  = 1;
+    if (var_r0 != NULL) {
+        do {
+            var_r4 = var_r0;
+            if ((u32) *arg1 < (u32) M2C_FIELD(var_r0, u32 *, 0xC)) {
+                var_r0 = M2C_FIELD(var_r0, void **, 0);
+                *arg3  = 1;
+            } else {
+                *arg2  = var_r0;
+                var_r0 = M2C_FIELD(var_r0, void **, 4);
+                *arg3  = 0;
+                *arg4  = 0;
+            }
+        } while (var_r0 != NULL);
+    }
+    return var_r4;
+}
