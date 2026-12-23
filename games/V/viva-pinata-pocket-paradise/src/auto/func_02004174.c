@@ -1,0 +1,14 @@
+/* compiler: 2.0/sp1p6 -thumb */
+#include "m2c.h"
+
+void func_02004174(void *arg0, M2C_UNK *arg1) {
+    M2C_UNK *temp_r2;
+
+    temp_r2 = M2C_FIELD(arg0, M2C_UNK **, 0);
+    if (temp_r2 != NULL) {
+        *arg1 = temp_r2;
+    } else {
+        M2C_FIELD(arg0, M2C_UNK **, 4) = arg1;
+    }
+    M2C_FIELD(arg0, M2C_UNK **, 0) = arg1;
+}

@@ -1,0 +1,8 @@
+/* compiler: 2.0/sp1p6 -thumb */
+#include "m2c.h"
+
+extern M2C_UNK data_020cd8a8;
+
+u8 func_0207e30c(void) {
+    return M2C_FIELD(&data_020cd8a8, u8 *, 0x11);
+}

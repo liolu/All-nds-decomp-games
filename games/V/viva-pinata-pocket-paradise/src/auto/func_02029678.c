@@ -1,0 +1,11 @@
+/* compiler: 2.0/sp1p6 -thumb */
+#include "m2c.h"
+
+void func_02029678(void *arg0) {
+    M2C_FIELD(arg0, s32 *, 0)    = 2;
+    M2C_FIELD(arg0, s32 *, 4)    = 2;
+    M2C_FIELD(arg0, s32 *, 0x10) = 0;
+    M2C_FIELD(arg0, s32 *, 8)    = 3;
+    M2C_FIELD(arg0, s32 *, 0x10) = 0;
+    M2C_FIELD(arg0, s32 *, 0x14) = 0;
+}
