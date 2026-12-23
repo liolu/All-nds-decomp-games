@@ -1,0 +1,6 @@
+/* compiler: 2.0/sp1p5 -thumb */
+#include "m2c.h"
+
+void func_020937d0(s32 *arg0, void *arg1) {
+    *arg0 = ((s32) (M2C_FIELD(arg1, u16 *, 4) << 0x10) >> 0xE) << 0xC;
+}

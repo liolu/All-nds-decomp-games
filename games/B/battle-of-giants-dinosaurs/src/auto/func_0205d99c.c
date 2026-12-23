@@ -1,0 +1,8 @@
+/* compiler: 2.0/sp1p5 -thumb */
+#include "m2c.h"
+
+M2C_UNK func_020146d0();                         /* extern */
+
+void func_0205d99c(void *arg0) {
+    func_020146d0(M2C_FIELD(arg0, s32 *, 4));
+}

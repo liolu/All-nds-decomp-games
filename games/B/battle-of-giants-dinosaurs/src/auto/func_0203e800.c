@@ -1,0 +1,8 @@
+/* compiler: 2.0/sp1p5 -thumb */
+#include "m2c.h"
+
+M2C_UNK func_0203e754();                         /* extern */
+
+void func_0203e800(void) {
+    func_0203e754(7);
+}
