@@ -24,11 +24,17 @@ void func_02000fa8(s32, s32);
 #ifndef M2C_SELF_func_02001720
 void func_02001720(void);
 #endif
+#ifndef M2C_SELF_func_0200175c
+void func_0200175c(void);
+#endif
 #ifndef M2C_SELF_func_0200180c
 void func_0200180c(s32);
 #endif
 #ifndef M2C_SELF_func_02001868
 void func_02001868(void);
+#endif
+#ifndef M2C_SELF_func_02002300
+void func_02002300(s32);
 #endif
 #ifndef M2C_SELF_func_02002538
 u16 func_02002538(u16 *);
@@ -114,6 +120,18 @@ s32 func_02002bac(void);
 #ifndef M2C_SELF_func_02002cfc
 void func_02002cfc(s32 *, s32, s32, s32, s32);
 #endif
+#ifndef M2C_SELF_func_02002d40
+void func_02002d40(s32);
+#endif
+#ifndef M2C_SELF_func_02002d5c
+void func_02002d5c(s32);
+#endif
+#ifndef M2C_SELF_func_02002d78
+void func_02002d78(s32);
+#endif
+#ifndef M2C_SELF_func_02002d94
+void func_02002d94(s32);
+#endif
 #ifndef M2C_SELF_func_02002f28
 void func_02002f28(void);
 #endif
@@ -131,6 +149,27 @@ void func_02003124(void);
 #endif
 #ifndef M2C_SELF_func_02003224
 void func_02003224(s32);
+#endif
+#ifndef M2C_SELF_func_0200332c
+void func_0200332c(s32, s32);
+#endif
+#ifndef M2C_SELF_func_02003368
+void func_02003368(s32, s32, s32);
+#endif
+#ifndef M2C_SELF_func_020033bc
+void func_020033bc(s32, s32, s32);
+#endif
+#ifndef M2C_SELF_func_02003414
+void func_02003414(s32, s32, s32);
+#endif
+#ifndef M2C_SELF_func_0200346c
+void func_0200346c(s32, s32, s32);
+#endif
+#ifndef M2C_SELF_func_020034c4
+void func_020034c4(s32, s32, s32);
+#endif
+#ifndef M2C_SELF_func_02003518
+void func_02003518(s32, s32, s32);
 #endif
 #ifndef M2C_SELF_func_02003620
 void func_02003620(M2C_UNK, s32, u32);
@@ -180,14 +219,35 @@ void func_02003b60(M2C_UNK, s32, u32);
 #ifndef M2C_SELF_func_02003bc0
 void func_02003bc0(M2C_UNK, s32, u32);
 #endif
+#ifndef M2C_SELF_func_02003d30
+void func_02003d30(void);
+#endif
 #ifndef M2C_SELF_func_02003d78
 void func_02003d78(void);
+#endif
+#ifndef M2C_SELF_func_02003e2c
+void func_02003e2c(void);
 #endif
 #ifndef M2C_SELF_func_02003e70
 void func_02003e70(void);
 #endif
+#ifndef M2C_SELF_func_02003eec
+void func_02003eec(void);
+#endif
 #ifndef M2C_SELF_func_02003f2c
 void func_02003f2c(void);
+#endif
+#ifndef M2C_SELF_func_02003fa8
+void func_02003fa8(void);
+#endif
+#ifndef M2C_SELF_func_02004184
+void func_02004184(void);
+#endif
+#ifndef M2C_SELF_func_02004270
+void func_02004270(void);
+#endif
+#ifndef M2C_SELF_func_02004418
+void func_02004418(void);
 #endif
 #ifndef M2C_SELF_func_020045c8
 void func_020045c8(void);
@@ -330,6 +390,18 @@ void func_02005b3c(void);
 #ifndef M2C_SELF_func_02005c40
 void func_02005c40(void);
 #endif
+#ifndef M2C_SELF_func_02005cac
+s32 func_02005cac(s32);
+#endif
+#ifndef M2C_SELF_func_02005cc0
+s32 func_02005cc0(s32);
+#endif
+#ifndef M2C_SELF_func_02005e60
+void func_02005e60(s32, s32);
+#endif
+#ifndef M2C_SELF_func_02005e74
+void func_02005e74(s32, s32);
+#endif
 #ifndef M2C_SELF_func_02005ef4
 void *func_02005ef4(void **, void *);
 #endif
@@ -344,6 +416,9 @@ void func_020063d8(void);
 #endif
 #ifndef M2C_SELF_func_02006450
 u16 func_02006450(void);
+#endif
+#ifndef M2C_SELF_func_020065f4
+void func_020065f4(void);
 #endif
 #ifndef M2C_SELF_func_02006634
 u16 func_02006634(void);
@@ -381,6 +456,9 @@ void func_02007524(M2C_UNK, M2C_UNK, M2C_UNK, s32);
 #ifndef M2C_SELF_func_0200754c
 void func_0200754c(M2C_UNK);
 #endif
+#ifndef M2C_SELF_func_0200756c
+void func_0200756c(s32, s32);
+#endif
 #ifndef M2C_SELF_func_0200758c
 void func_0200758c(M2C_UNK, M2C_UNK);
 #endif
@@ -396,8 +474,26 @@ void func_020075e4(M2C_UNK, M2C_UNK, M2C_UNK, s32);
 #ifndef M2C_SELF_func_02007670
 void func_02007670(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32);
 #endif
+#ifndef M2C_SELF_func_020076b0
+void func_020076b0(s32, s32);
+#endif
+#ifndef M2C_SELF_func_020076d0
+void func_020076d0(s32, s32);
+#endif
 #ifndef M2C_SELF_func_020076f0
 void func_020076f0(M2C_UNK, M2C_UNK, M2C_UNK);
+#endif
+#ifndef M2C_SELF_func_02007718
+void func_02007718(s32, s32);
+#endif
+#ifndef M2C_SELF_func_02007784
+void func_02007784(s32, s32);
+#endif
+#ifndef M2C_SELF_func_020077a4
+void func_020077a4(s32, s32);
+#endif
+#ifndef M2C_SELF_func_020077c4
+void func_020077c4(s32, s32);
 #endif
 #ifndef M2C_SELF_func_020077e4
 void func_020077e4(M2C_UNK, M2C_UNK, M2C_UNK, s32);
@@ -423,6 +519,12 @@ s32 func_02007abc(s32);
 #ifndef M2C_SELF_func_02007d38
 void func_02007d38(M2C_UNK);
 #endif
+#ifndef M2C_SELF_func_02007da4
+s32 func_02007da4(void);
+#endif
+#ifndef M2C_SELF_func_02007dd0
+s32 func_02007dd0(s32);
+#endif
 #ifndef M2C_SELF_func_02007e98
 s32 func_02007e98(void);
 #endif
@@ -437,6 +539,9 @@ void func_02007f38(void);
 #endif
 #ifndef M2C_SELF_func_02008018
 void func_02008018(s32);
+#endif
+#ifndef M2C_SELF_func_02008068
+void func_02008068(s32);
 #endif
 #ifndef M2C_SELF_func_020080ac
 s32 func_020080ac(void);
@@ -486,14 +591,23 @@ s32 func_02009a30(void *, M2C_UNK, M2C_UNK);
 #ifndef M2C_SELF_func_02009e10
 void func_02009e10(void *, s32, s32);
 #endif
+#ifndef M2C_SELF_func_02009eb4
+void func_02009eb4(s32);
+#endif
 #ifndef M2C_SELF_func_02009edc
 void func_02009edc(void *);
+#endif
+#ifndef M2C_SELF_func_0200a0c4
+s32 func_0200a0c4(M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_0200a104
 s32 func_0200a104(void *, s32, s32, s32, s32);
 #endif
 #ifndef M2C_SELF_func_0200a204
 s32 func_0200a204(void *);
+#endif
+#ifndef M2C_SELF_func_0200a300
+void func_0200a300(s32);
 #endif
 #ifndef M2C_SELF_func_0200a348
 void func_0200a348(M2C_UNK, M2C_UNK, M2C_UNK);
@@ -525,6 +639,12 @@ void func_0200a698(void *);
 #ifndef M2C_SELF_func_0200ac84
 s32 func_0200ac84(void);
 #endif
+#ifndef M2C_SELF_func_0200ac94
+s32 func_0200ac94(M2C_UNK, M2C_UNK);
+#endif
+#ifndef M2C_SELF_func_0200ace8
+s32 func_0200ace8(M2C_UNK, M2C_UNK);
+#endif
 #ifndef M2C_SELF_func_0200ad34
 void func_0200ad34(void *);
 #endif
@@ -533,6 +653,9 @@ void func_0200ad84(void *, s32, u32);
 #endif
 #ifndef M2C_SELF_func_0200b8b0
 void func_0200b8b0(void);
+#endif
+#ifndef M2C_SELF_func_0200bae4
+void func_0200bae4(s32);
 #endif
 #ifndef M2C_SELF_func_0200bc04
 void func_0200bc04(void);
@@ -545,6 +668,9 @@ void func_0200bfbc(s32);
 #endif
 #ifndef M2C_SELF_func_0200bfd4
 s32 func_0200bfd4(s32);
+#endif
+#ifndef M2C_SELF_func_0200bfe8
+s32 func_0200bfe8(void);
 #endif
 #ifndef M2C_SELF_func_0200c064
 void func_0200c064(s32, s32 *);
@@ -711,6 +837,9 @@ s32 func_0200eb54(void);
 #ifndef M2C_SELF_func_0200eca0
 void func_0200eca0(void *);
 #endif
+#ifndef M2C_SELF_func_0200ed78
+void func_0200ed78(s32, void *);
+#endif
 #ifndef M2C_SELF_func_0200ed9c
 void func_0200ed9c(M2C_UNK);
 #endif
@@ -741,6 +870,15 @@ void func_0200f218(M2C_UNK);
 #ifndef M2C_SELF_func_0200f350
 void func_0200f350(void *, s8);
 #endif
+#ifndef M2C_SELF_func_0200f380
+void func_0200f380(void *, s8, s32);
+#endif
+#ifndef M2C_SELF_func_0200f3d4
+void func_0200f3d4(s32, s32, s32);
+#endif
+#ifndef M2C_SELF_func_0200fcd0
+void func_0200fcd0(void);
+#endif
 #ifndef M2C_SELF_func_0200fcf4
 void func_0200fcf4(M2C_UNK);
 #endif
@@ -758,6 +896,9 @@ s32 func_020100b4(s16 *, u8 *, s32);
 #endif
 #ifndef M2C_SELF_func_020100ec
 s32 func_020100ec(s8 *, s8);
+#endif
+#ifndef M2C_SELF_func_02010100
+void func_02010100(s32, s32);
 #endif
 #ifndef M2C_SELF_func_020101b4
 s32 func_020101b4(s32);
@@ -782,6 +923,9 @@ void func_0201a128(void);
 #endif
 #ifndef M2C_SELF_func_0201a134
 void func_0201a134(void);
+#endif
+#ifndef M2C_SELF_func_0201a1fc
+void func_0201a1fc(s32, s32);
 #endif
 #ifndef M2C_SELF_func_0201c6f8
 s32 func_0201c6f8(void);
@@ -858,6 +1002,9 @@ void func_020202f0(M2C_UNK);
 #ifndef M2C_SELF_func_02020308
 void func_02020308(M2C_UNK);
 #endif
+#ifndef M2C_SELF_func_02020320
+void func_02020320(s32, s32);
+#endif
 #ifndef M2C_SELF_func_0202034c
 void *func_0202034c(void *, void *);
 #endif
@@ -866,6 +1013,9 @@ void *func_02020374(void *, void *, void *);
 #endif
 #ifndef M2C_SELF_func_02020850
 void func_02020850(void);
+#endif
+#ifndef M2C_SELF_func_0202088c
+void func_0202088c(s32, s32);
 #endif
 #ifndef M2C_SELF_func_020208c8
 void *func_020208c8(void *, M2C_UNK, s32);
@@ -878,6 +1028,9 @@ void func_020209d8(void *);
 #endif
 #ifndef M2C_SELF_func_02020a3c
 void func_02020a3c(void);
+#endif
+#ifndef M2C_SELF_func_02020a48
+void func_02020a48(s32, s32, s32);
 #endif
 #ifndef M2C_SELF_func_02020a7c
 void func_02020a7c(M2C_UNK, s32);
@@ -963,6 +1116,9 @@ s32 func_02021108(M2C_UNK, s32 *);
 #ifndef M2C_SELF_func_02021144
 void func_02021144(s32);
 #endif
+#ifndef M2C_SELF_func_02021154
+s32 func_02021154(M2C_UNK, s32 *);
+#endif
 #ifndef M2C_SELF_func_02021218
 void func_02021218(s32);
 #endif
@@ -1047,6 +1203,12 @@ void func_02023b08(void *, void *);
 #ifndef M2C_SELF_func_02023b18
 void func_02023b18(void *);
 #endif
+#ifndef M2C_SELF_func_02023c88
+void func_02023c88(s32);
+#endif
+#ifndef M2C_SELF_func_020242c4
+void func_020242c4(void);
+#endif
 #ifndef M2C_SELF_func_02024684
 void func_02024684(void);
 #endif
@@ -1118,6 +1280,9 @@ s32 func_02026548(void *);
 #endif
 #ifndef M2C_SELF_func_0202655c
 s32 func_0202655c(void *);
+#endif
+#ifndef M2C_SELF_func_02026570
+void func_02026570(void *, s32, s32);
 #endif
 #ifndef M2C_SELF_func_020266a8
 void func_020266a8(void);
@@ -1281,6 +1446,12 @@ s32 func_020285d4(void *);
 #ifndef M2C_SELF_func_020285e4
 s32 func_020285e4(void *);
 #endif
+#ifndef M2C_SELF_func_02028644
+void func_02028644(void);
+#endif
+#ifndef M2C_SELF_func_020286a4
+s32 func_020286a4(s32, s32, s32, s32);
+#endif
 #ifndef M2C_SELF_func_0202870c
 void func_0202870c(s32, s32, s32 *);
 #endif
@@ -1332,11 +1503,17 @@ void func_02029210(s32);
 #ifndef M2C_SELF_func_02029240
 void func_02029240(s32);
 #endif
+#ifndef M2C_SELF_func_0202925c
+s32 func_0202925c(void);
+#endif
 #ifndef M2C_SELF_func_020292a4
 void func_020292a4(s32);
 #endif
 #ifndef M2C_SELF_func_020292c4
 void func_020292c4(void);
+#endif
+#ifndef M2C_SELF_func_020292e0
+void func_020292e0(s32, s32);
 #endif
 #ifndef M2C_SELF_func_02029300
 void func_02029300(s32, s32);
@@ -1352,6 +1529,9 @@ void func_020294c8(s32 *);
 #endif
 #ifndef M2C_SELF_func_02029970
 void func_02029970(void);
+#endif
+#ifndef M2C_SELF_func_020299cc
+void func_020299cc(s32, s32);
 #endif
 #ifndef M2C_SELF_func_02029a18
 void func_02029a18(void *, u8);
@@ -1382,6 +1562,9 @@ void func_02029e2c(void *);
 #endif
 #ifndef M2C_SELF_func_02029ff4
 s32 func_02029ff4(void *);
+#endif
+#ifndef M2C_SELF_func_0202a048
+void func_0202a048(s32);
 #endif
 #ifndef M2C_SELF_func_0202a124
 void func_0202a124(void *, s32, M2C_UNK);
@@ -1434,6 +1617,9 @@ u32 func_0202ac28(s32, s32);
 #ifndef M2C_SELF_func_0202ac98
 void func_0202ac98(s32 *);
 #endif
+#ifndef M2C_SELF_func_0202ad6c
+void *func_0202ad6c(s32 *, s32, s32, s32, s32);
+#endif
 #ifndef M2C_SELF_func_0202add4
 s32 func_0202add4(void *);
 #endif
@@ -1443,6 +1629,12 @@ s32 func_0202aef4(s32 *);
 #ifndef M2C_SELF_func_0202af18
 void func_0202af18(M2C_UNK);
 #endif
+#ifndef M2C_SELF_func_0202af28
+s32 func_0202af28(s32 *, s32);
+#endif
+#ifndef M2C_SELF_func_0202af5c
+s32 func_0202af5c(s32 *);
+#endif
 #ifndef M2C_SELF_func_0202af98
 void func_0202af98(void);
 #endif
@@ -1451,6 +1643,9 @@ s32 func_0202afb8(void);
 #endif
 #ifndef M2C_SELF_func_0202afd0
 s32 func_0202afd0(M2C_UNK, M2C_UNK);
+#endif
+#ifndef M2C_SELF_func_0202b184
+s32 func_0202b184(s32, s32, s32, s32, s32 *);
 #endif
 #ifndef M2C_SELF_func_0202b3b0
 s32 func_0202b3b0(M2C_UNK, M2C_UNK, M2C_UNK, s32, s32);
@@ -1494,6 +1689,9 @@ s32 func_0202babc(M2C_UNK, s32, s32);
 #ifndef M2C_SELF_func_0202be38
 void func_0202be38(void *);
 #endif
+#ifndef M2C_SELF_func_0202bed0
+void func_0202bed0(s32);
+#endif
 #ifndef M2C_SELF_func_0202bf34
 void func_0202bf34(void *);
 #endif
@@ -1506,14 +1704,26 @@ void func_0202c034(void *);
 #ifndef M2C_SELF_func_0202c04c
 void func_0202c04c(void *, s32, s32);
 #endif
+#ifndef M2C_SELF_func_0202c074
+s32 func_0202c074(s32);
+#endif
 #ifndef M2C_SELF_func_0202c0a8
 void func_0202c0a8(void *);
 #endif
 #ifndef M2C_SELF_func_0202c0c0
 s32 func_0202c0c0(void *);
 #endif
+#ifndef M2C_SELF_func_0202c0d8
+void func_0202c0d8(void);
+#endif
 #ifndef M2C_SELF_func_0202c1b8
 s32 func_0202c1b8(s32);
+#endif
+#ifndef M2C_SELF_func_0202c1fc
+s32 func_0202c1fc(void **, s32, s32, s32);
+#endif
+#ifndef M2C_SELF_func_0202c234
+s32 func_0202c234(void **, s32);
 #endif
 #ifndef M2C_SELF_func_0202c26c
 u16 func_0202c26c(void *);
@@ -1532,6 +1742,12 @@ s32 func_0202c310(void *);
 #endif
 #ifndef M2C_SELF_func_0202c318
 s32 func_0202c318(s32);
+#endif
+#ifndef M2C_SELF_func_0202c358
+M2C_UNK **func_0202c358(void *, s32);
+#endif
+#ifndef M2C_SELF_func_0202c450
+void func_0202c450(s32);
 #endif
 #ifndef M2C_SELF_func_0202c49c
 void *func_0202c49c(void *, s32, M2C_UNK);
@@ -1704,6 +1920,9 @@ s32 func_0202da40(s32);
 #ifndef M2C_SELF_func_0202db9c
 s32 func_0202db9c(s32);
 #endif
+#ifndef M2C_SELF_func_0202dbb4
+s32 func_0202dbb4(void);
+#endif
 #ifndef M2C_SELF_func_0202dbd0
 s32 func_0202dbd0(s32);
 #endif
@@ -1839,8 +2058,17 @@ s32 func_0202f94c(void *);
 #ifndef M2C_SELF_func_0202f954
 void func_0202f954(M2C_UNK, M2C_UNK, s32 *);
 #endif
+#ifndef M2C_SELF_func_0202f98c
+void func_0202f98c(s32, s32);
+#endif
 #ifndef M2C_SELF_func_0202fa2c
 void func_0202fa2c(M2C_UNK, M2C_UNK, M2C_UNK, s32 *);
+#endif
+#ifndef M2C_SELF_func_0202fa6c
+void func_0202fa6c(s32, s32, s32);
+#endif
+#ifndef M2C_SELF_func_0202fac0
+void func_0202fac0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32 *);
 #endif
 #ifndef M2C_SELF_func_02030158
 s32 func_02030158(M2C_UNK, s32 *);
@@ -2021,6 +2249,9 @@ void func_02032054(void *);
 #endif
 #ifndef M2C_SELF_func_020320a8
 void func_020320a8(void *);
+#endif
+#ifndef M2C_SELF_func_020320fc
+s32 func_020320fc(s32, s32);
 #endif
 #ifndef M2C_SELF_func_0203215c
 s32 func_0203215c(s32);
@@ -2277,8 +2508,14 @@ u16 func_02034ad8(void *);
 #ifndef M2C_SELF_func_02034ae0
 void func_02034ae0(s32 *);
 #endif
+#ifndef M2C_SELF_func_02034d84
+s32 func_02034d84(s32, s32 *);
+#endif
 #ifndef M2C_SELF_func_02034da8
 void *func_02034da8(void *, s32);
+#endif
+#ifndef M2C_SELF_func_02034df4
+s32 *func_02034df4(s32 *);
 #endif
 #ifndef M2C_SELF_func_02034fdc
 void func_02034fdc(void *);
@@ -2406,11 +2643,23 @@ void func_02037440(void *);
 #ifndef M2C_SELF_func_02037464
 s32 func_02037464(M2C_UNK, s32 *);
 #endif
+#ifndef M2C_SELF_func_0203749c
+s32 func_0203749c(s32);
+#endif
 #ifndef M2C_SELF_func_020374bc
 s32 func_020374bc(M2C_UNK, s32 *);
 #endif
+#ifndef M2C_SELF_func_020374f4
+s32 func_020374f4(s32);
+#endif
 #ifndef M2C_SELF_func_02037514
 s32 func_02037514(M2C_UNK, s32 *);
+#endif
+#ifndef M2C_SELF_func_0203754c
+s32 func_0203754c(s32);
+#endif
+#ifndef M2C_SELF_func_0203756c
+void func_0203756c(s32, s32);
 #endif
 #ifndef M2C_SELF_func_020375b0
 void func_020375b0(M2C_UNK);
@@ -2453,6 +2702,9 @@ void func_020384b0(void *);
 #endif
 #ifndef M2C_SELF_func_02038504
 void func_02038504(s32, M2C_UNK);
+#endif
+#ifndef M2C_SELF_func_02038588
+void func_02038588(s32);
 #endif
 #ifndef M2C_SELF_func_020385c4
 s32 func_020385c4(void);
@@ -2550,6 +2802,12 @@ s32 func_02039020(void *);
 #ifndef M2C_SELF_func_02039028
 s32 func_02039028(void *);
 #endif
+#ifndef M2C_SELF_func_02039070
+void func_02039070(s32, s32);
+#endif
+#ifndef M2C_SELF_func_020391bc
+void func_020391bc(s16 *, s16 *, s32);
+#endif
 #ifndef M2C_SELF_func_020391dc
 void func_020391dc(s32, s32, s32, M2C_UNK);
 #endif
@@ -2558,6 +2816,15 @@ void func_02039214(s32, s32, s32, M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_02039308
 void func_02039308(void *);
+#endif
+#ifndef M2C_SELF_func_020393a8
+void func_020393a8(s32);
+#endif
+#ifndef M2C_SELF_func_02039430
+void func_02039430(void);
+#endif
+#ifndef M2C_SELF_func_02039458
+void func_02039458(void);
 #endif
 #ifndef M2C_SELF_func_02039480
 void func_02039480(void);
@@ -2829,6 +3096,9 @@ s32 func_0203d194(M2C_UNK, M2C_UNK);
 #ifndef M2C_SELF_func_0203d1c0
 s32 func_0203d1c0(M2C_UNK, M2C_UNK);
 #endif
+#ifndef M2C_SELF_func_0203d1e0
+void func_0203d1e0(s32);
+#endif
 #ifndef M2C_SELF_func_0203d200
 void func_0203d200(M2C_UNK);
 #endif
@@ -2840,6 +3110,9 @@ void func_0203d3bc(void);
 #endif
 #ifndef M2C_SELF_func_0203d5f0
 void func_0203d5f0(M2C_UNK);
+#endif
+#ifndef M2C_SELF_func_0203d60c
+void func_0203d60c(void *);
 #endif
 #ifndef M2C_SELF_func_0203d670
 s32 func_0203d670(M2C_UNK);
@@ -2982,6 +3255,9 @@ void func_0203eff4(void);
 #ifndef M2C_SELF_func_0203f0fc
 void func_0203f0fc(void);
 #endif
+#ifndef M2C_SELF_func_0203f110
+void func_0203f110(M2C_UNK, M2C_UNK);
+#endif
 #ifndef M2C_SELF_func_0203f14c
 void func_0203f14c(void);
 #endif
@@ -3060,6 +3336,9 @@ void func_0203fd68(void);
 #ifndef M2C_SELF_func_0203fd74
 void func_0203fd74(void);
 #endif
+#ifndef M2C_SELF_func_0203fd88
+void func_0203fd88(M2C_UNK, M2C_UNK);
+#endif
 #ifndef M2C_SELF_func_0203fdc4
 void func_0203fdc4(void);
 #endif
@@ -3119,6 +3398,12 @@ s32 func_02040504(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_02040540
 s32 func_02040540(void *, s32, s32, s32 *);
+#endif
+#ifndef M2C_SELF_func_020405ec
+void func_020405ec(void);
+#endif
+#ifndef M2C_SELF_func_02040614
+void func_02040614(void);
 #endif
 #ifndef M2C_SELF_func_0204063c
 void func_0204063c(void);
@@ -3203,6 +3488,9 @@ void func_02040e4c(M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_02040e68
 void func_02040e68(s32, s32);
+#endif
+#ifndef M2C_SELF_func_02040fc0
+void func_02040fc0(s32);
 #endif
 #ifndef M2C_SELF_func_02041000
 void func_02041000(s32);
@@ -3366,11 +3654,17 @@ void func_02041f14(void *, void *);
 #ifndef M2C_SELF_func_02042028
 void func_02042028(void *);
 #endif
+#ifndef M2C_SELF_func_02042090
+void func_02042090(s32);
+#endif
 #ifndef M2C_SELF_func_020420c0
 void func_020420c0(void);
 #endif
 #ifndef M2C_SELF_func_020420f8
 void func_020420f8(s32, s32);
+#endif
+#ifndef M2C_SELF_func_0204210c
+s32 func_0204210c(s32);
 #endif
 #ifndef M2C_SELF_func_0204215c
 s32 func_0204215c(s32, s32);
@@ -3414,6 +3708,9 @@ void func_020427c0(void);
 #ifndef M2C_SELF_func_02042860
 void func_02042860(void);
 #endif
+#ifndef M2C_SELF_func_020428b8
+void func_020428b8(s32, s32);
+#endif
 #ifndef M2C_SELF_func_02042cb0
 s32 func_02042cb0(void *);
 #endif
@@ -3429,11 +3726,17 @@ s32 func_02042ddc(void *);
 #ifndef M2C_SELF_func_020432f8
 void func_020432f8(void *);
 #endif
+#ifndef M2C_SELF_func_02043350
+void func_02043350(s32);
+#endif
 #ifndef M2C_SELF_func_020433bc
 void func_020433bc(void);
 #endif
 #ifndef M2C_SELF_func_020433f4
 void func_020433f4(void *, s8);
+#endif
+#ifndef M2C_SELF_func_020434ec
+void func_020434ec(void *, s32);
 #endif
 #ifndef M2C_SELF_func_020435e0
 void func_020435e0(void *, s16);
@@ -3462,6 +3765,9 @@ void func_020436f8(s32, s32);
 #ifndef M2C_SELF_func_02043708
 void func_02043708(M2C_UNK);
 #endif
+#ifndef M2C_SELF_func_020437b8
+s32 func_020437b8(s32, s32 *);
+#endif
 #ifndef M2C_SELF_func_020437f4
 void func_020437f4(void);
 #endif
@@ -3489,6 +3795,9 @@ s32 func_02043978(M2C_UNK);
 #ifndef M2C_SELF_func_020439cc
 void func_020439cc(M2C_UNK);
 #endif
+#ifndef M2C_SELF_func_020439e0
+void func_020439e0(s32);
+#endif
 #ifndef M2C_SELF_func_02043a30
 s32 func_02043a30(s32, s32, s32);
 #endif
@@ -3510,8 +3819,17 @@ s32 func_02043d70(void *);
 #ifndef M2C_SELF_func_02043e00
 s32 func_02043e00(void *);
 #endif
+#ifndef M2C_SELF_func_02043f78
+void func_02043f78(s16);
+#endif
+#ifndef M2C_SELF_func_02043f9c
+void func_02043f9c(void *, s16);
+#endif
 #ifndef M2C_SELF_func_02043fe0
 s16 func_02043fe0(void *);
+#endif
+#ifndef M2C_SELF_func_020440cc
+void func_020440cc(s32);
 #endif
 #ifndef M2C_SELF_func_020440fc
 s32 func_020440fc(void *);
@@ -3596,6 +3914,12 @@ void func_02045900(s32, s32, M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_0204629c
 void func_0204629c(s32 *, s32 *);
+#endif
+#ifndef M2C_SELF_func_020463e4
+void func_020463e4(s32);
+#endif
+#ifndef M2C_SELF_func_02046404
+void func_02046404(s32);
 #endif
 #ifndef M2C_SELF_func_02046460
 void func_02046460(void);
@@ -3692,6 +4016,9 @@ void func_020488b4(void *, void **);
 #endif
 #ifndef M2C_SELF_func_02048b44
 void func_02048b44(void *, s32, void *, void *);
+#endif
+#ifndef M2C_SELF_func_02048b88
+s32 func_02048b88(void *, s32);
 #endif
 #ifndef M2C_SELF_func_02048c24
 s32 func_02048c24(void *);
@@ -3879,6 +4206,9 @@ void func_0204a5a8(void *, s8);
 #ifndef M2C_SELF_func_0204a8e4
 s32 func_0204a8e4(void *);
 #endif
+#ifndef M2C_SELF_func_0204a93c
+void func_0204a93c(void *, s32);
+#endif
 #ifndef M2C_SELF_func_0204a958
 s32 func_0204a958(s32, u32);
 #endif
@@ -3926,6 +4256,9 @@ s32 func_0204b120(s32, u32);
 #endif
 #ifndef M2C_SELF_func_0204b168
 void func_0204b168(s32);
+#endif
+#ifndef M2C_SELF_func_0204b17c
+s32 func_0204b17c(void *, void *, M2C_UNK, s32);
 #endif
 #ifndef M2C_SELF_func_0204b1e4
 void func_0204b1e4(void *);
@@ -4020,6 +4353,9 @@ s32 func_0204b738(s32, s32, s16 *);
 #ifndef M2C_SELF_func_0204b7d4
 s32 func_0204b7d4(void);
 #endif
+#ifndef M2C_SELF_func_0204b800
+s32 func_0204b800(void);
+#endif
 #ifndef M2C_SELF_func_0204b818
 void func_0204b818(M2C_UNK, s32, M2C_UNK);
 #endif
@@ -4070,6 +4406,9 @@ s32 func_0204cb08(s32);
 #endif
 #ifndef M2C_SELF_func_0204cb1c
 void func_0204cb1c(void *);
+#endif
+#ifndef M2C_SELF_func_0204cb3c
+void *func_0204cb3c(void *);
 #endif
 #ifndef M2C_SELF_func_0204cb6c
 void func_0204cb6c(void *);
@@ -4149,6 +4488,9 @@ void func_0204ea00(void);
 #ifndef M2C_SELF_func_0204ea1c
 void func_0204ea1c(M2C_UNK);
 #endif
+#ifndef M2C_SELF_func_0204ea3c
+void func_0204ea3c(void **);
+#endif
 #ifndef M2C_SELF_func_0204ea50
 s32 func_0204ea50(void);
 #endif
@@ -4172,6 +4514,9 @@ s32 func_0204ee7c(void);
 #endif
 #ifndef M2C_SELF_func_0204f0ac
 s32 func_0204f0ac(void *, M2C_UNK, M2C_UNK);
+#endif
+#ifndef M2C_SELF_func_0204f250
+void func_0204f250(void);
 #endif
 #ifndef M2C_SELF_func_0204f284
 s32 func_0204f284(void);
@@ -4221,8 +4566,17 @@ void *func_0204f8dc(void *);
 #ifndef M2C_SELF_func_0204f91c
 void *func_0204f91c(void *);
 #endif
+#ifndef M2C_SELF_func_0204f954
+void func_0204f954(s32);
+#endif
+#ifndef M2C_SELF_func_0204fa6c
+void func_0204fa6c(void **);
+#endif
 #ifndef M2C_SELF_func_0204fa88
 s32 func_0204fa88(void *, void *);
+#endif
+#ifndef M2C_SELF_func_0204fb58
+void func_0204fb58(void *);
 #endif
 #ifndef M2C_SELF_func_0204fb74
 s32 func_0204fb74(void);
@@ -4253,6 +4607,9 @@ s32 func_020508f8(void);
 #endif
 #ifndef M2C_SELF_func_02050904
 s32 func_02050904(s32);
+#endif
+#ifndef M2C_SELF_func_02050ae0
+void func_02050ae0(void);
 #endif
 #ifndef M2C_SELF_func_02050b18
 void *func_02050b18(void *);
@@ -4323,8 +4680,14 @@ s32 func_02052638(void);
 #ifndef M2C_SELF_func_02052670
 s32 func_02052670(void);
 #endif
+#ifndef M2C_SELF_func_02052678
+void func_02052678(void **);
+#endif
 #ifndef M2C_SELF_func_0205268c
 s32 func_0205268c(void *);
+#endif
+#ifndef M2C_SELF_func_020526fc
+void func_020526fc(void **);
 #endif
 #ifndef M2C_SELF_func_02053190
 s32 func_02053190(void *);
@@ -4340,6 +4703,9 @@ void func_020537e4(void *, s32, s32);
 #endif
 #ifndef M2C_SELF_func_02053bfc
 void func_02053bfc(void *);
+#endif
+#ifndef M2C_SELF_func_02054408
+s32 func_02054408(void *);
 #endif
 #ifndef M2C_SELF_func_02054474
 void func_02054474(void *);
@@ -4434,6 +4800,9 @@ s16 func_02057818(void *);
 #ifndef M2C_SELF_func_0205784c
 s16 func_0205784c(void *);
 #endif
+#ifndef M2C_SELF_func_02057880
+void *func_02057880(void *);
+#endif
 #ifndef M2C_SELF_func_020578a4
 s32 func_020578a4(void *);
 #endif
@@ -4479,6 +4848,9 @@ void *func_020586ac(void *);
 #ifndef M2C_SELF_func_02058958
 s32 func_02058958(s32);
 #endif
+#ifndef M2C_SELF_func_0205896c
+void func_0205896c(s32);
+#endif
 #ifndef M2C_SELF_func_02058a4c
 s32 func_02058a4c(s32);
 #endif
@@ -4490,6 +4862,9 @@ s32 func_02058d14(void);
 #endif
 #ifndef M2C_SELF_func_02058d1c
 s32 func_02058d1c(s32);
+#endif
+#ifndef M2C_SELF_func_02058e00
+void func_02058e00(void **);
 #endif
 #ifndef M2C_SELF_func_0205a6d4
 s32 func_0205a6d4(s32);
@@ -4503,11 +4878,20 @@ s32 func_0205a864(s32);
 #ifndef M2C_SELF_func_0205a8cc
 s32 func_0205a8cc(s32);
 #endif
+#ifndef M2C_SELF_func_0205a9f4
+void *func_0205a9f4(void *);
+#endif
+#ifndef M2C_SELF_func_0205aa40
+void *func_0205aa40(void *);
+#endif
 #ifndef M2C_SELF_func_0205c2c4
 s32 func_0205c2c4(void);
 #endif
 #ifndef M2C_SELF_func_0205c2cc
 s32 func_0205c2cc(void);
+#endif
+#ifndef M2C_SELF_func_0205c320
+void func_0205c320(void);
 #endif
 #ifndef M2C_SELF_func_0205c358
 s32 func_0205c358(s32);
@@ -4559,6 +4943,9 @@ void func_0205d1e4(void);
 #endif
 #ifndef M2C_SELF_func_0205d57c
 s32 func_0205d57c(void);
+#endif
+#ifndef M2C_SELF_func_0205d5c4
+void func_0205d5c4(void);
 #endif
 #ifndef M2C_SELF_func_0205d5fc
 s32 func_0205d5fc(s32);
@@ -4671,11 +5058,26 @@ void func_0206015c(M2C_UNK);
 #ifndef M2C_SELF_func_02060178
 void func_02060178(M2C_UNK);
 #endif
+#ifndef M2C_SELF_func_020603b4
+void *func_020603b4(void *);
+#endif
+#ifndef M2C_SELF_func_02060420
+void *func_02060420(void *);
+#endif
+#ifndef M2C_SELF_func_02060494
+void *func_02060494(void *);
+#endif
+#ifndef M2C_SELF_func_02060500
+void func_02060500(void *);
+#endif
 #ifndef M2C_SELF_func_020607bc
 void func_020607bc(void);
 #endif
 #ifndef M2C_SELF_func_020607c8
 s32 func_020607c8(void);
+#endif
+#ifndef M2C_SELF_func_02060910
+void func_02060910(void *);
 #endif
 #ifndef M2C_SELF_func_02060954
 void func_02060954(void *);
@@ -4689,6 +5091,9 @@ void func_02060ed4(void);
 #ifndef M2C_SELF_func_02060ee0
 s32 func_02060ee0(void);
 #endif
+#ifndef M2C_SELF_func_02060ee8
+void func_02060ee8(void *);
+#endif
 #ifndef M2C_SELF_func_02061058
 void func_02061058(void);
 #endif
@@ -4701,14 +5106,29 @@ void func_02061070(void);
 #ifndef M2C_SELF_func_0206107c
 s32 func_0206107c(void);
 #endif
+#ifndef M2C_SELF_func_02061438
+void func_02061438(void *);
+#endif
 #ifndef M2C_SELF_func_0206198c
 s32 func_0206198c(void);
 #endif
 #ifndef M2C_SELF_func_02061d94
 M2C_UNK *func_02061d94(void);
 #endif
+#ifndef M2C_SELF_func_02062674
+void *func_02062674(void *);
+#endif
+#ifndef M2C_SELF_func_020626e8
+void *func_020626e8(void *);
+#endif
 #ifndef M2C_SELF_func_020629b4
 s32 func_020629b4(s32);
+#endif
+#ifndef M2C_SELF_func_020629d0
+void func_020629d0(void);
+#endif
+#ifndef M2C_SELF_func_02062a04
+void func_02062a04(void);
 #endif
 #ifndef M2C_SELF_func_02062afc
 s32 func_02062afc(s32);
@@ -4836,6 +5256,9 @@ s32 func_02065554(s32);
 #ifndef M2C_SELF_func_02065568
 s32 func_02065568(s32);
 #endif
+#ifndef M2C_SELF_func_020655a4
+s32 func_020655a4(void *, void *);
+#endif
 #ifndef M2C_SELF_func_020655d0
 s32 func_020655d0(s32);
 #endif
@@ -4844,6 +5267,9 @@ s32 func_020655e4(s32);
 #endif
 #ifndef M2C_SELF_func_020658e4
 void func_020658e4(void *, s32);
+#endif
+#ifndef M2C_SELF_func_02065930
+void func_02065930(s32, s32);
 #endif
 #ifndef M2C_SELF_func_02065a68
 s32 func_02065a68(s32);
@@ -4914,6 +5340,9 @@ s32 func_02066c94(s32, s32);
 #ifndef M2C_SELF_func_02066d50
 void func_02066d50(s32, s32);
 #endif
+#ifndef M2C_SELF_func_02066eac
+s32 func_02066eac(s32, s32);
+#endif
 #ifndef M2C_SELF_func_02067110
 s32 func_02067110(void);
 #endif
@@ -4956,6 +5385,12 @@ void func_02067648(M2C_UNK);
 #ifndef M2C_SELF_func_0206767c
 void func_0206767c(s32);
 #endif
+#ifndef M2C_SELF_func_0206768c
+void func_0206768c(s32);
+#endif
+#ifndef M2C_SELF_func_020676cc
+void func_020676cc(s32);
+#endif
 #ifndef M2C_SELF_func_02067734
 void func_02067734(M2C_UNK);
 #endif
@@ -4983,11 +5418,17 @@ void func_0206790c(M2C_UNK);
 #ifndef M2C_SELF_func_02067944
 s32 func_02067944(void);
 #endif
+#ifndef M2C_SELF_func_02067968
+void func_02067968(s32, M2C_UNK, s32);
+#endif
 #ifndef M2C_SELF_func_020679e0
 void func_020679e0(s32);
 #endif
 #ifndef M2C_SELF_func_02067a24
 s32 func_02067a24(s32);
+#endif
+#ifndef M2C_SELF_func_02067af4
+void func_02067af4(s32, s32);
 #endif
 #ifndef M2C_SELF_func_02067c04
 s32 func_02067c04(void);
@@ -5064,11 +5505,17 @@ void func_0206ba00(void *);
 #ifndef M2C_SELF_func_0206ba40
 void func_0206ba40(void *);
 #endif
+#ifndef M2C_SELF_func_0206d63c
+void func_0206d63c(void *);
+#endif
 #ifndef M2C_SELF_func_0206da9c
 void *func_0206da9c(void *);
 #endif
 #ifndef M2C_SELF_func_02070c90
 s32 func_02070c90(void *);
+#endif
+#ifndef M2C_SELF_func_02070c98
+s32 func_02070c98(void *);
 #endif
 #ifndef M2C_SELF_func_02070cbc
 s32 func_02070cbc(void *);
@@ -5109,6 +5556,9 @@ s32 func_02070de0(void);
 #ifndef M2C_SELF_func_02070ea8
 void func_02070ea8(void *);
 #endif
+#ifndef M2C_SELF_func_02071ad4
+void func_02071ad4(void);
+#endif
 #ifndef M2C_SELF_func_02071afc
 s32 func_02071afc(void);
 #endif
@@ -5123,6 +5573,9 @@ void func_02071c48(void *);
 #endif
 #ifndef M2C_SELF_func_02071ca8
 void func_02071ca8(void *);
+#endif
+#ifndef M2C_SELF_func_02071cb8
+void func_02071cb8(void *);
 #endif
 #ifndef M2C_SELF_func_02071ce8
 s32 func_02071ce8(s32);
@@ -5208,6 +5661,12 @@ void func_0207541c(void *);
 #ifndef M2C_SELF_func_02075430
 void func_02075430(void *);
 #endif
+#ifndef M2C_SELF_func_020755b8
+void func_020755b8(void *);
+#endif
+#ifndef M2C_SELF_func_020755d8
+void func_020755d8(void *);
+#endif
 #ifndef M2C_SELF_func_020756d0
 void func_020756d0(void *);
 #endif
@@ -5235,14 +5694,23 @@ void *func_02076238(void *);
 #ifndef M2C_SELF_func_0207629c
 void *func_0207629c(void *);
 #endif
+#ifndef M2C_SELF_func_020764a0
+void func_020764a0(s32);
+#endif
 #ifndef M2C_SELF_func_02076514
 void func_02076514(void *);
+#endif
+#ifndef M2C_SELF_func_02076534
+s32 func_02076534(void *, void *, s32, void *);
 #endif
 #ifndef M2C_SELF_func_02077568
 void func_02077568(void *);
 #endif
 #ifndef M2C_SELF_func_02077778
 s32 func_02077778(void *, s32, s32);
+#endif
+#ifndef M2C_SELF_func_02077a70
+void func_02077a70(void);
 #endif
 #ifndef M2C_SELF_func_02077aac
 s32 func_02077aac(s32);
@@ -5313,6 +5781,9 @@ s32 func_02079a14(s32);
 #ifndef M2C_SELF_func_02079a2c
 s32 func_02079a2c(s32);
 #endif
+#ifndef M2C_SELF_func_02079a88
+void func_02079a88(void);
+#endif
 #ifndef M2C_SELF_func_02079c50
 s32 func_02079c50(void *, void *);
 #endif
@@ -5340,6 +5811,9 @@ s32 func_0207b18c(s32);
 #ifndef M2C_SELF_func_0207b1a0
 s32 func_0207b1a0(s32);
 #endif
+#ifndef M2C_SELF_func_0207b1bc
+void func_0207b1bc(s32, s32, s32, s32);
+#endif
 #ifndef M2C_SELF_func_0207b460
 void func_0207b460(s32);
 #endif
@@ -5354,6 +5828,9 @@ void func_0207b540(void *);
 #endif
 #ifndef M2C_SELF_func_0207b55c
 s32 *func_0207b55c(s32 *);
+#endif
+#ifndef M2C_SELF_func_0207b584
+void func_0207b584(void *, s8, s8);
 #endif
 #ifndef M2C_SELF_func_0207b5cc
 void func_0207b5cc(s32 *);
@@ -5390,6 +5867,9 @@ s32 func_0207c43c(s32);
 #endif
 #ifndef M2C_SELF_func_0207c45c
 s32 func_0207c45c(s32);
+#endif
+#ifndef M2C_SELF_func_0207c484
+void func_0207c484(s32, s32);
 #endif
 #ifndef M2C_SELF_func_0207c94c
 s32 func_0207c94c(s32);
@@ -5600,6 +6080,9 @@ void func_02081ec0(void *, s32);
 #endif
 #ifndef M2C_SELF_func_02084250
 void func_02084250(void *);
+#endif
+#ifndef M2C_SELF_func_02084270
+void func_02084270(s32);
 #endif
 #ifndef M2C_SELF_func_020842dc
 s32 func_020842dc(void);
@@ -8562,9 +9045,6 @@ void func_020015a0(void);
 #ifndef M2C_SELF_func_020016ec
 void func_020016ec(M2C_UNK);
 #endif
-#ifndef M2C_SELF_func_0200175c
-void func_0200175c(void);
-#endif
 #ifndef M2C_SELF_func_020017a4
 void func_020017a4(M2C_UNK, M2C_UNK, M2C_UNK);
 #endif
@@ -8594,9 +9074,6 @@ void func_020020e4(M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_020021cc
 void func_020021cc(M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_02002300
-void func_02002300(M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_02002320
 void func_02002320(M2C_UNK);
@@ -8652,18 +9129,6 @@ void func_02002cb4(void);
 #ifndef M2C_SELF_func_02002d18
 void func_02002d18(M2C_UNK, M2C_UNK, M2C_UNK);
 #endif
-#ifndef M2C_SELF_func_02002d40
-void func_02002d40(void);
-#endif
-#ifndef M2C_SELF_func_02002d5c
-void func_02002d5c(void);
-#endif
-#ifndef M2C_SELF_func_02002d78
-void func_02002d78(void);
-#endif
-#ifndef M2C_SELF_func_02002d94
-void func_02002d94(void);
-#endif
 #ifndef M2C_SELF_func_02002db0
 void func_02002db0(void);
 #endif
@@ -8691,27 +9156,6 @@ void func_02003234(M2C_UNK);
 #ifndef M2C_SELF_func_020032c8
 void func_020032c8(void);
 #endif
-#ifndef M2C_SELF_func_0200332c
-void func_0200332c(M2C_UNK, M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_02003368
-void func_02003368(M2C_UNK, M2C_UNK, M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_020033bc
-void func_020033bc(M2C_UNK, M2C_UNK, M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_02003414
-void func_02003414(M2C_UNK, M2C_UNK, M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_0200346c
-void func_0200346c(M2C_UNK, M2C_UNK, M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_020034c4
-void func_020034c4(M2C_UNK, M2C_UNK, M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_02003518
-void func_02003518(M2C_UNK, M2C_UNK, M2C_UNK);
-#endif
 #ifndef M2C_SELF_func_02003570
 void func_02003570(M2C_UNK, M2C_UNK, M2C_UNK);
 #endif
@@ -8724,26 +9168,14 @@ void func_02003c20(void);
 #ifndef M2C_SELF_func_02003cc0
 void func_02003cc0(M2C_UNK, M2C_UNK, M2C_UNK);
 #endif
-#ifndef M2C_SELF_func_02003d30
-void func_02003d30(void);
-#endif
 #ifndef M2C_SELF_func_02003dc0
 void func_02003dc0(M2C_UNK, M2C_UNK, M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_02003e2c
-void func_02003e2c(void);
 #endif
 #ifndef M2C_SELF_func_02003e88
 void func_02003e88(M2C_UNK, M2C_UNK, M2C_UNK);
 #endif
-#ifndef M2C_SELF_func_02003eec
-void func_02003eec(void);
-#endif
 #ifndef M2C_SELF_func_02003f44
 void func_02003f44(M2C_UNK, M2C_UNK, M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_02003fa8
-void func_02003fa8(void);
 #endif
 #ifndef M2C_SELF_func_02003fe8
 void func_02003fe8(void);
@@ -8751,17 +9183,11 @@ void func_02003fe8(void);
 #ifndef M2C_SELF_func_02004044
 void func_02004044(M2C_UNK, M2C_UNK, M2C_UNK);
 #endif
-#ifndef M2C_SELF_func_02004184
-void func_02004184(void);
-#endif
 #ifndef M2C_SELF_func_020041d0
 void func_020041d0(void);
 #endif
 #ifndef M2C_SELF_func_02004204
 void func_02004204(M2C_UNK, M2C_UNK, M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_02004270
-void func_02004270(void);
 #endif
 #ifndef M2C_SELF_func_020042b4
 void func_020042b4(void);
@@ -8771,9 +9197,6 @@ void func_02004344(M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_020043ac
 void func_020043ac(M2C_UNK, M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_02004418
-void func_02004418(void);
 #endif
 #ifndef M2C_SELF_func_0200445c
 void func_0200445c(M2C_UNK, M2C_UNK);
@@ -8825,9 +9248,6 @@ void func_02004a10(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_02004a9c
 void func_02004a9c(void);
-#endif
-#ifndef M2C_SELF_func_02004b68
-M2C_UNK func_02004b68(void);
 #endif
 #ifndef M2C_SELF_func_02004bd0
 void func_02004bd0(M2C_UNK);
@@ -8889,12 +9309,6 @@ void func_020055e0(void);
 #ifndef M2C_SELF_func_0200561c
 void func_0200561c(M2C_UNK, M2C_UNK, M2C_UNK);
 #endif
-#ifndef M2C_SELF_func_020056a0
-M2C_UNK func_020056a0(M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_020056ec
-void func_020056ec(M2C_UNK);
-#endif
 #ifndef M2C_SELF_func_02005750
 M2C_UNK func_02005750(M2C_UNK, M2C_UNK, M2C_UNK);
 #endif
@@ -8904,50 +9318,20 @@ void func_02005890(M2C_UNK);
 #ifndef M2C_SELF_func_02005928
 M2C_UNK func_02005928(M2C_UNK);
 #endif
-#ifndef M2C_SELF_func_020059e4
-void func_020059e4(void);
-#endif
-#ifndef M2C_SELF_func_02005a10
-void func_02005a10(void);
-#endif
-#ifndef M2C_SELF_func_02005a44
-void func_02005a44(M2C_UNK, M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_02005a60
-void func_02005a60(M2C_UNK, M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_02005a7c
-void func_02005a7c(M2C_UNK, M2C_UNK);
-#endif
 #ifndef M2C_SELF_func_02005aa0
 void func_02005aa0(void);
 #endif
 #ifndef M2C_SELF_func_02005aac
 void func_02005aac(void);
 #endif
-#ifndef M2C_SELF_func_02005ab8
-void func_02005ab8(M2C_UNK, M2C_UNK);
-#endif
 #ifndef M2C_SELF_func_02005ad4
 void func_02005ad4(void);
-#endif
-#ifndef M2C_SELF_func_02005cac
-M2C_UNK func_02005cac(M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_02005cc0
-M2C_UNK func_02005cc0(M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_02005cd4
 void func_02005cd4(M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_02005db8
 void func_02005db8(M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_02005e60
-void func_02005e60(M2C_UNK, M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_02005e74
-void func_02005e74(M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_02005e88
 M2C_UNK func_02005e88(M2C_UNK, M2C_UNK, M2C_UNK);
@@ -8960,9 +9344,6 @@ void func_02005fe0(M2C_UNK, M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_020060e8
 void func_020060e8(M2C_UNK, M2C_UNK, M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_02006150
-M2C_UNK func_02006150(void);
 #endif
 #ifndef M2C_SELF_func_02006164
 void func_02006164(void);
@@ -9003,9 +9384,6 @@ M2C_UNK func_020064c8(void);
 #ifndef M2C_SELF_func_02006568
 void func_02006568(M2C_UNK);
 #endif
-#ifndef M2C_SELF_func_020065f4
-void func_020065f4(void);
-#endif
 #ifndef M2C_SELF_func_02006654
 void func_02006654(M2C_UNK, M2C_UNK, M2C_UNK);
 #endif
@@ -9024,32 +9402,8 @@ void func_020068e4(void);
 #ifndef M2C_SELF_func_020068f4
 M2C_UNK func_020068f4(void);
 #endif
-#ifndef M2C_SELF_func_02006a2c
-void func_02006a2c(void);
-#endif
-#ifndef M2C_SELF_func_02006a40
-M2C_UNK func_02006a40(void);
-#endif
-#ifndef M2C_SELF_func_02006a54
-void func_02006a54(M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_02006a6c
-void func_02006a6c(void);
-#endif
-#ifndef M2C_SELF_func_02006a80
-void func_02006a80(M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_02006a98
-M2C_UNK func_02006a98(void);
-#endif
-#ifndef M2C_SELF_func_02006aa4
-M2C_UNK func_02006aa4(void);
-#endif
 #ifndef M2C_SELF_func_02006ab0
 void func_02006ab0(M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_02006b60
-M2C_UNK func_02006b60(M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_02006b68
 void func_02006b68(void);
@@ -9111,38 +9465,14 @@ M2C_UNK func_02007234(M2C_UNK, M2C_UNK, M2C_UNK);
 #ifndef M2C_SELF_func_020072f0
 void func_020072f0(M2C_UNK, M2C_UNK, M2C_UNK);
 #endif
-#ifndef M2C_SELF_func_02007470
-M2C_UNK func_02007470(M2C_UNK, M2C_UNK);
-#endif
 #ifndef M2C_SELF_func_02007478
 void func_02007478(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_0200756c
-void func_0200756c(M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_0200760c
 void func_0200760c(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 #endif
-#ifndef M2C_SELF_func_020076b0
-void func_020076b0(M2C_UNK, M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_020076d0
-void func_020076d0(M2C_UNK, M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_02007718
-void func_02007718(M2C_UNK, M2C_UNK);
-#endif
 #ifndef M2C_SELF_func_02007738
 void func_02007738(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_02007784
-void func_02007784(M2C_UNK, M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_020077a4
-void func_020077a4(M2C_UNK, M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_020077c4
-void func_020077c4(M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_020078d8
 void func_020078d8(void);
@@ -9155,12 +9485,6 @@ void func_02007b44(M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_02007b7c
 void func_02007b7c(M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_02007da4
-M2C_UNK func_02007da4(void);
-#endif
-#ifndef M2C_SELF_func_02007dd0
-M2C_UNK func_02007dd0(M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_02007e20
 void func_02007e20(void);
@@ -9179,9 +9503,6 @@ void func_02007fe8(void);
 #endif
 #ifndef M2C_SELF_func_02008038
 void func_02008038(M2C_UNK, M2C_UNK, M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_02008068
-void func_02008068(M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_02008100
 void func_02008100(M2C_UNK);
@@ -9285,17 +9606,11 @@ void func_02009da0(M2C_UNK);
 #ifndef M2C_SELF_func_02009e30
 void func_02009e30(M2C_UNK, M2C_UNK);
 #endif
-#ifndef M2C_SELF_func_02009eb4
-void func_02009eb4(void);
-#endif
 #ifndef M2C_SELF_func_02009f04
-M2C_UNK func_02009f04(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+void func_02009f04(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_0200a048
 void func_0200a048(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_0200a0c4
-M2C_UNK func_0200a0c4(M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_0200a14c
 M2C_UNK func_0200a14c(M2C_UNK);
@@ -9305,9 +9620,6 @@ M2C_UNK func_0200a1bc(M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_0200a240
 M2C_UNK func_0200a240(M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_0200a300
-void func_0200a300(M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_0200a368
 M2C_UNK func_0200a368(M2C_UNK, M2C_UNK, M2C_UNK);
@@ -9348,12 +9660,6 @@ void func_0200aaa0(M2C_UNK);
 #ifndef M2C_SELF_func_0200ab94
 void func_0200ab94(M2C_UNK);
 #endif
-#ifndef M2C_SELF_func_0200ac94
-void func_0200ac94(M2C_UNK, M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_0200ace8
-void func_0200ace8(M2C_UNK, M2C_UNK);
-#endif
 #ifndef M2C_SELF_func_0200aed8
 void func_0200aed8(M2C_UNK, M2C_UNK);
 #endif
@@ -9381,9 +9687,6 @@ M2C_UNK func_0200b928(M2C_UNK);
 #ifndef M2C_SELF_func_0200b9bc
 void func_0200b9bc(M2C_UNK);
 #endif
-#ifndef M2C_SELF_func_0200bae4
-void func_0200bae4(M2C_UNK);
-#endif
 #ifndef M2C_SELF_func_0200bb04
 void func_0200bb04(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 #endif
@@ -9392,9 +9695,6 @@ M2C_UNK func_0200bcac(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_0200be98
 void func_0200be98(void);
-#endif
-#ifndef M2C_SELF_func_0200bfe8
-M2C_UNK func_0200bfe8(void);
 #endif
 #ifndef M2C_SELF_func_0200c024
 void func_0200c024(void);
@@ -9534,9 +9834,6 @@ void func_0200ece8(M2C_UNK);
 #ifndef M2C_SELF_func_0200ed1c
 void func_0200ed1c(M2C_UNK, M2C_UNK);
 #endif
-#ifndef M2C_SELF_func_0200ed78
-void func_0200ed78(M2C_UNK, M2C_UNK);
-#endif
 #ifndef M2C_SELF_func_0200eee8
 void func_0200eee8(void);
 #endif
@@ -9546,20 +9843,11 @@ void func_0200f22c(M2C_UNK);
 #ifndef M2C_SELF_func_0200f31c
 void func_0200f31c(M2C_UNK, M2C_UNK);
 #endif
-#ifndef M2C_SELF_func_0200f380
-void func_0200f380(M2C_UNK, M2C_UNK, M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_0200f3d4
-void func_0200f3d4(M2C_UNK, M2C_UNK, M2C_UNK);
-#endif
 #ifndef M2C_SELF_func_0200f42c
 M2C_UNK func_0200f42c(void);
 #endif
 #ifndef M2C_SELF_func_0200f454
 void func_0200f454(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_0200fcd0
-void func_0200fcd0(void);
 #endif
 #ifndef M2C_SELF_func_0200fd40
 void func_0200fd40(void);
@@ -9575,9 +9863,6 @@ M2C_UNK func_0200ffb0(M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_02010098
 void func_02010098(void);
-#endif
-#ifndef M2C_SELF_func_02010100
-M2C_UNK func_02010100(void);
 #endif
 #ifndef M2C_SELF_func_0201011c
 M2C_UNK func_0201011c(M2C_UNK, M2C_UNK, M2C_UNK);
@@ -9721,13 +10006,10 @@ M2C_UNK func_02019d50(M2C_UNK, M2C_UNK, M2C_UNK);
 void func_02019f9c(void);
 #endif
 #ifndef M2C_SELF_func_0201a140
-M2C_UNK func_0201a140(M2C_UNK, M2C_UNK);
+void func_0201a140(M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_0201a1ac
 void func_0201a1ac(M2C_UNK, M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_0201a1fc
-void func_0201a1fc(M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_0201a23c
 void func_0201a23c(M2C_UNK, M2C_UNK, M2C_UNK);
@@ -9786,9 +10068,6 @@ M2C_UNK func_0201bb08(M2C_UNK, M2C_UNK);
 #ifndef M2C_SELF_func_0201bb94
 M2C_UNK func_0201bb94(M2C_UNK);
 #endif
-#ifndef M2C_SELF_func_0201bbd4
-M2C_UNK func_0201bbd4(M2C_UNK);
-#endif
 #ifndef M2C_SELF_func_0201bc10
 M2C_UNK func_0201bc10(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 #endif
@@ -9818,21 +10097,6 @@ void func_0201c970(M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_0201c9fc
 void func_0201c9fc(M2C_UNK, M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_0201ca88
-void func_0201ca88(M2C_UNK, M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_0201cae4
-void func_0201cae4(M2C_UNK, M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_0201cb40
-void func_0201cb40(M2C_UNK, M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_0201cba8
-void func_0201cba8(M2C_UNK, M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_0201cc04
-void func_0201cc04(M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_0201cc78
 M2C_UNK func_0201cc78(M2C_UNK);
@@ -10005,9 +10269,6 @@ M2C_UNK func_020201e4(M2C_UNK, M2C_UNK);
 #ifndef M2C_SELF_func_02020274
 void func_02020274(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 #endif
-#ifndef M2C_SELF_func_02020320
-void func_02020320(M2C_UNK, M2C_UNK);
-#endif
 #ifndef M2C_SELF_func_020203a4
 M2C_UNK func_020203a4(M2C_UNK, M2C_UNK);
 #endif
@@ -10032,9 +10293,6 @@ M2C_UNK func_02020818(M2C_UNK, M2C_UNK);
 #ifndef M2C_SELF_func_0202085c
 void func_0202085c(M2C_UNK, M2C_UNK, M2C_UNK);
 #endif
-#ifndef M2C_SELF_func_0202088c
-void func_0202088c(M2C_UNK, M2C_UNK);
-#endif
 #ifndef M2C_SELF_func_02020910
 void func_02020910(M2C_UNK, M2C_UNK, M2C_UNK);
 #endif
@@ -10043,9 +10301,6 @@ void func_0202096c(M2C_UNK, M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_02020a04
 void func_02020a04(M2C_UNK, M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_02020a48
-M2C_UNK func_02020a48(M2C_UNK, M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_02020aa8
 void func_02020aa8(M2C_UNK, M2C_UNK);
@@ -10068,11 +10323,8 @@ void func_02020ef4(M2C_UNK);
 #ifndef M2C_SELF_func_02020fdc
 void func_02020fdc(M2C_UNK);
 #endif
-#ifndef M2C_SELF_func_02021154
-void func_02021154(M2C_UNK, M2C_UNK);
-#endif
 #ifndef M2C_SELF_func_02021188
-M2C_UNK func_02021188(M2C_UNK);
+void func_02021188(M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_020211d0
 void func_020211d0(M2C_UNK);
@@ -10203,9 +10455,6 @@ void func_02023b74(M2C_UNK);
 #ifndef M2C_SELF_func_02023c1c
 void func_02023c1c(void);
 #endif
-#ifndef M2C_SELF_func_02023c88
-void func_02023c88(M2C_UNK);
-#endif
 #ifndef M2C_SELF_func_02023cf0
 void func_02023cf0(M2C_UNK);
 #endif
@@ -10214,9 +10463,6 @@ void func_02023fc4(M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_020240a0
 void func_020240a0(void);
-#endif
-#ifndef M2C_SELF_func_020242c4
-void func_020242c4(void);
 #endif
 #ifndef M2C_SELF_func_02024314
 void func_02024314(M2C_UNK, M2C_UNK, M2C_UNK);
@@ -10301,9 +10547,6 @@ void func_020264b8(M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_02026520
 void func_02026520(M2C_UNK, M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_02026570
-void func_02026570(M2C_UNK, M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_0202659c
 void func_0202659c(M2C_UNK);
@@ -10395,12 +10638,6 @@ void func_02028254(M2C_UNK, M2C_UNK);
 #ifndef M2C_SELF_func_02028620
 void func_02028620(M2C_UNK, M2C_UNK);
 #endif
-#ifndef M2C_SELF_func_02028644
-void func_02028644(void);
-#endif
-#ifndef M2C_SELF_func_020286a4
-M2C_UNK func_020286a4(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-#endif
 #ifndef M2C_SELF_func_02028720
 M2C_UNK func_02028720(M2C_UNK);
 #endif
@@ -10433,12 +10670,6 @@ void func_02028f60(M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_02029070
 void func_02029070(void);
-#endif
-#ifndef M2C_SELF_func_0202925c
-M2C_UNK func_0202925c(void);
-#endif
-#ifndef M2C_SELF_func_020292e0
-void func_020292e0(M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_02029318
 M2C_UNK func_02029318(M2C_UNK, M2C_UNK, M2C_UNK);
@@ -10491,9 +10722,6 @@ M2C_UNK func_020298d8(M2C_UNK, M2C_UNK, M2C_UNK);
 #ifndef M2C_SELF_func_0202997c
 void func_0202997c(M2C_UNK);
 #endif
-#ifndef M2C_SELF_func_020299cc
-void func_020299cc(M2C_UNK, M2C_UNK);
-#endif
 #ifndef M2C_SELF_func_02029bb8
 M2C_UNK func_02029bb8(M2C_UNK);
 #endif
@@ -10508,9 +10736,6 @@ M2C_UNK func_02029dcc(M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_02029e54
 void func_02029e54(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_0202a048
-void func_0202a048(M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_0202a064
 void func_0202a064(M2C_UNK, M2C_UNK);
@@ -10543,7 +10768,7 @@ M2C_UNK func_0202a678(M2C_UNK, M2C_UNK, M2C_UNK);
 M2C_UNK func_0202a878(void);
 #endif
 #ifndef M2C_SELF_func_0202a8dc
-M2C_UNK func_0202a8dc(void);
+void func_0202a8dc(void);
 #endif
 #ifndef M2C_SELF_func_0202a940
 M2C_UNK func_0202a940(void);
@@ -10563,26 +10788,14 @@ M2C_UNK func_0202aaf8(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 #ifndef M2C_SELF_func_0202acb0
 void func_0202acb0(M2C_UNK);
 #endif
-#ifndef M2C_SELF_func_0202ad6c
-M2C_UNK func_0202ad6c(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-#endif
 #ifndef M2C_SELF_func_0202ae20
 void func_0202ae20(M2C_UNK, M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_0202af28
-void func_0202af28(M2C_UNK, M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_0202af5c
-M2C_UNK func_0202af5c(M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_0202affc
 void func_0202affc(M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_0202b100
 M2C_UNK func_0202b100(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_0202b184
-M2C_UNK func_0202b184(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_0202b1e4
 M2C_UNK func_0202b1e4(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
@@ -10614,20 +10827,11 @@ void func_0202bcfc(void);
 #ifndef M2C_SELF_func_0202be0c
 void func_0202be0c(M2C_UNK);
 #endif
-#ifndef M2C_SELF_func_0202bed0
-void func_0202bed0(M2C_UNK);
-#endif
 #ifndef M2C_SELF_func_0202bf58
 void func_0202bf58(M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_0202bff4
 void func_0202bff4(M2C_UNK, M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_0202c074
-M2C_UNK func_0202c074(M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_0202c0d8
-void func_0202c0d8(void);
 #endif
 #ifndef M2C_SELF_func_0202c104
 void func_0202c104(void);
@@ -10635,26 +10839,14 @@ void func_0202c104(void);
 #ifndef M2C_SELF_func_0202c1c4
 M2C_UNK func_0202c1c4(M2C_UNK);
 #endif
-#ifndef M2C_SELF_func_0202c1fc
-M2C_UNK func_0202c1fc(M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_0202c234
-void func_0202c234(M2C_UNK);
-#endif
 #ifndef M2C_SELF_func_0202c2b0
 M2C_UNK func_0202c2b0(M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_0202c32c
 M2C_UNK func_0202c32c(M2C_UNK, M2C_UNK);
 #endif
-#ifndef M2C_SELF_func_0202c358
-M2C_UNK func_0202c358(M2C_UNK, M2C_UNK);
-#endif
 #ifndef M2C_SELF_func_0202c3a4
-M2C_UNK func_0202c3a4(M2C_UNK, M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_0202c450
-void func_0202c450(M2C_UNK);
+void func_0202c3a4(M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_0202c478
 void func_0202c478(M2C_UNK);
@@ -10718,9 +10910,6 @@ void func_0202daf4(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_0202db68
 void func_0202db68(M2C_UNK, M2C_UNK, M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_0202dbb4
-M2C_UNK func_0202dbb4(void);
 #endif
 #ifndef M2C_SELF_func_0202dbe8
 M2C_UNK func_0202dbe8(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
@@ -10797,20 +10986,11 @@ void func_0202f770(M2C_UNK, M2C_UNK);
 #ifndef M2C_SELF_func_0202f87c
 void func_0202f87c(M2C_UNK, M2C_UNK);
 #endif
-#ifndef M2C_SELF_func_0202f98c
-void func_0202f98c(M2C_UNK, M2C_UNK);
-#endif
 #ifndef M2C_SELF_func_0202f9dc
 void func_0202f9dc(M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_0202fa1c
 M2C_UNK func_0202fa1c(M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_0202fa6c
-void func_0202fa6c(M2C_UNK, M2C_UNK, M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_0202fac0
-void func_0202fac0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_0202fb20
 void func_0202fb20(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
@@ -10891,7 +11071,7 @@ void func_02031524(M2C_UNK, M2C_UNK, M2C_UNK);
 void func_0203162c(M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_02031920
-M2C_UNK func_02031920(M2C_UNK, M2C_UNK);
+void func_02031920(M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_020319d4
 void func_020319d4(M2C_UNK, M2C_UNK);
@@ -10910,9 +11090,6 @@ void func_02031d90(M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_02031eec
 void func_02031eec(M2C_UNK, M2C_UNK, M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_020320fc
-M2C_UNK func_020320fc(M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_020321d0
 void func_020321d0(M2C_UNK, M2C_UNK);
@@ -11058,12 +11235,6 @@ void func_02034cdc(M2C_UNK, M2C_UNK);
 #ifndef M2C_SELF_func_02034d20
 void func_02034d20(M2C_UNK);
 #endif
-#ifndef M2C_SELF_func_02034d84
-void func_02034d84(M2C_UNK, M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_02034df4
-void func_02034df4(M2C_UNK);
-#endif
 #ifndef M2C_SELF_func_02034e48
 M2C_UNK func_02034e48(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 #endif
@@ -11154,18 +11325,6 @@ void func_02036ed0(M2C_UNK, M2C_UNK, M2C_UNK);
 #ifndef M2C_SELF_func_020373e4
 void func_020373e4(M2C_UNK);
 #endif
-#ifndef M2C_SELF_func_0203749c
-M2C_UNK func_0203749c(M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_020374f4
-M2C_UNK func_020374f4(M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_0203754c
-M2C_UNK func_0203754c(M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_0203756c
-void func_0203756c(M2C_UNK, M2C_UNK);
-#endif
 #ifndef M2C_SELF_func_0203767c
 void func_0203767c(M2C_UNK);
 #endif
@@ -11229,9 +11388,6 @@ void func_0203851c(M2C_UNK);
 #ifndef M2C_SELF_func_02038540
 void func_02038540(M2C_UNK, M2C_UNK);
 #endif
-#ifndef M2C_SELF_func_02038588
-void func_02038588(void);
-#endif
 #ifndef M2C_SELF_func_020385a0
 void func_020385a0(M2C_UNK);
 #endif
@@ -11262,29 +11418,14 @@ void func_02038f58(M2C_UNK, M2C_UNK);
 #ifndef M2C_SELF_func_02039030
 void func_02039030(M2C_UNK, M2C_UNK);
 #endif
-#ifndef M2C_SELF_func_02039070
-void func_02039070(M2C_UNK, M2C_UNK);
-#endif
 #ifndef M2C_SELF_func_020390b8
 void func_020390b8(M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_020391bc
-void func_020391bc(M2C_UNK, M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_02039228
 void func_02039228(M2C_UNK);
 #endif
-#ifndef M2C_SELF_func_020393a8
-void func_020393a8(M2C_UNK);
-#endif
 #ifndef M2C_SELF_func_020393e8
 void func_020393e8(M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_02039430
-void func_02039430(void);
-#endif
-#ifndef M2C_SELF_func_02039458
-void func_02039458(void);
 #endif
 #ifndef M2C_SELF_func_020394a0
 void func_020394a0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
@@ -11394,9 +11535,6 @@ void func_0203ca70(M2C_UNK);
 #ifndef M2C_SELF_func_0203ce70
 void func_0203ce70(M2C_UNK, M2C_UNK, M2C_UNK);
 #endif
-#ifndef M2C_SELF_func_0203d1e0
-void func_0203d1e0(void);
-#endif
 #ifndef M2C_SELF_func_0203d21c
 void func_0203d21c(M2C_UNK);
 #endif
@@ -11408,9 +11546,6 @@ void func_0203d4b4(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_0203d570
 void func_0203d570(M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_0203d60c
-void func_0203d60c(M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_0203d744
 void func_0203d744(M2C_UNK, M2C_UNK, M2C_UNK);
@@ -11469,9 +11604,6 @@ M2C_UNK func_0203edc4(void);
 #ifndef M2C_SELF_func_0203f008
 void func_0203f008(M2C_UNK);
 #endif
-#ifndef M2C_SELF_func_0203f110
-void func_0203f110(M2C_UNK, M2C_UNK);
-#endif
 #ifndef M2C_SELF_func_0203f164
 void func_0203f164(void);
 #endif
@@ -11490,9 +11622,6 @@ void func_0203f780(M2C_UNK, M2C_UNK, M2C_UNK);
 #ifndef M2C_SELF_func_0203f92c
 void func_0203f92c(M2C_UNK, M2C_UNK, M2C_UNK);
 #endif
-#ifndef M2C_SELF_func_0203fd88
-void func_0203fd88(M2C_UNK, M2C_UNK);
-#endif
 #ifndef M2C_SELF_func_0203fddc
 void func_0203fddc(void);
 #endif
@@ -11504,12 +11633,6 @@ void func_0203fed4(void);
 #endif
 #ifndef M2C_SELF_func_02040334
 void func_02040334(M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_020405ec
-void func_020405ec(void);
-#endif
-#ifndef M2C_SELF_func_02040614
-void func_02040614(void);
 #endif
 #ifndef M2C_SELF_func_0204066c
 void func_0204066c(void);
@@ -11553,9 +11676,6 @@ void func_02040ed8(M2C_UNK, M2C_UNK);
 #ifndef M2C_SELF_func_02040f6c
 M2C_UNK func_02040f6c(M2C_UNK);
 #endif
-#ifndef M2C_SELF_func_02040fc0
-void func_02040fc0(M2C_UNK);
-#endif
 #ifndef M2C_SELF_func_0204107c
 void func_0204107c(M2C_UNK, M2C_UNK);
 #endif
@@ -11592,12 +11712,6 @@ void func_02041ec4(void);
 #ifndef M2C_SELF_func_02041fb0
 void func_02041fb0(M2C_UNK);
 #endif
-#ifndef M2C_SELF_func_02042090
-void func_02042090(M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_0204210c
-void func_0204210c(M2C_UNK);
-#endif
 #ifndef M2C_SELF_func_02042248
 void func_02042248(M2C_UNK);
 #endif
@@ -11614,13 +11728,10 @@ void func_020424e4(M2C_UNK, M2C_UNK, M2C_UNK);
 void func_0204265c(M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_0204273c
-M2C_UNK func_0204273c(M2C_UNK);
+void func_0204273c(M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_020427cc
 void func_020427cc(void);
-#endif
-#ifndef M2C_SELF_func_020428b8
-void func_020428b8(M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_020428f8
 void func_020428f8(M2C_UNK, M2C_UNK, M2C_UNK);
@@ -11640,23 +11751,14 @@ void func_02042df8(M2C_UNK);
 #ifndef M2C_SELF_func_02042e08
 void func_02042e08(M2C_UNK);
 #endif
-#ifndef M2C_SELF_func_02043350
-void func_02043350(M2C_UNK);
-#endif
 #ifndef M2C_SELF_func_02043400
 void func_02043400(M2C_UNK, M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_020434ec
-void func_020434ec(M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_02043550
 void func_02043550(M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_02043744
-M2C_UNK func_02043744(M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_020437b8
-M2C_UNK func_020437b8(M2C_UNK, M2C_UNK);
+void func_02043744(M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_0204380c
 void func_0204380c(void);
@@ -11666,9 +11768,6 @@ void func_02043858(M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_0204398c
 void func_0204398c(void);
-#endif
-#ifndef M2C_SELF_func_020439e0
-void func_020439e0(M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_02043ae8
 void func_02043ae8(M2C_UNK, M2C_UNK, M2C_UNK);
@@ -11685,17 +11784,8 @@ void func_02043e28(M2C_UNK);
 #ifndef M2C_SELF_func_02043f20
 void func_02043f20(void);
 #endif
-#ifndef M2C_SELF_func_02043f78
-void func_02043f78(M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_02043f9c
-void func_02043f9c(M2C_UNK);
-#endif
 #ifndef M2C_SELF_func_02043fe8
 M2C_UNK func_02043fe8(M2C_UNK, M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_020440cc
-void func_020440cc(M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_020441b4
 void func_020441b4(M2C_UNK);
@@ -11722,7 +11812,7 @@ M2C_UNK func_020447e8(M2C_UNK, M2C_UNK, M2C_UNK);
 void func_02044e7c(M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_02044f20
-M2C_UNK func_02044f20(M2C_UNK);
+void func_02044f20(M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_02044f34
 void func_02044f34(M2C_UNK);
@@ -11759,12 +11849,6 @@ void func_02045d48(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_020462c4
 void func_020462c4(M2C_UNK, M2C_UNK, M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_020463e4
-void func_020463e4(void);
-#endif
-#ifndef M2C_SELF_func_02046404
-void func_02046404(M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_02046478
 void func_02046478(M2C_UNK);
@@ -11862,9 +11946,6 @@ M2C_UNK func_02048690(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 #ifndef M2C_SELF_func_02048940
 void func_02048940(M2C_UNK);
 #endif
-#ifndef M2C_SELF_func_02048b88
-void func_02048b88(M2C_UNK, M2C_UNK);
-#endif
 #ifndef M2C_SELF_func_02048bb8
 M2C_UNK func_02048bb8(M2C_UNK, M2C_UNK);
 #endif
@@ -11946,26 +12027,17 @@ void func_0204a784(M2C_UNK);
 #ifndef M2C_SELF_func_0204a84c
 void func_0204a84c(M2C_UNK, M2C_UNK);
 #endif
-#ifndef M2C_SELF_func_0204a93c
-void func_0204a93c(M2C_UNK);
-#endif
 #ifndef M2C_SELF_func_0204ac8c
 void func_0204ac8c(M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_0204aebc
 void func_0204aebc(M2C_UNK, M2C_UNK);
 #endif
-#ifndef M2C_SELF_func_0204b17c
-void func_0204b17c(M2C_UNK, M2C_UNK);
-#endif
 #ifndef M2C_SELF_func_0204b288
 void func_0204b288(M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_0204b4bc
 void func_0204b4bc(M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_0204b800
-void func_0204b800(void);
 #endif
 #ifndef M2C_SELF_func_0204b860
 void func_0204b860(void);
@@ -12001,7 +12073,7 @@ M2C_UNK func_0204c2a0(M2C_UNK);
 void func_0204c378(M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_0204c3fc
-M2C_UNK func_0204c3fc(void);
+void func_0204c3fc(void);
 #endif
 #ifndef M2C_SELF_func_0204c634
 void func_0204c634(void);
@@ -12015,14 +12087,11 @@ void func_0204c844(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 #ifndef M2C_SELF_func_0204c980
 void func_0204c980(M2C_UNK, M2C_UNK);
 #endif
-#ifndef M2C_SELF_func_0204cb3c
-void func_0204cb3c(M2C_UNK);
-#endif
 #ifndef M2C_SELF_func_0204cb8c
 M2C_UNK func_0204cb8c(M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_0204cc10
-M2C_UNK func_0204cc10(M2C_UNK, M2C_UNK);
+void func_0204cc10(M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_0204cc70
 void func_0204cc70(void);
@@ -12108,9 +12177,6 @@ void func_0204e770(M2C_UNK);
 #ifndef M2C_SELF_func_0204e7bc
 void func_0204e7bc(M2C_UNK);
 #endif
-#ifndef M2C_SELF_func_0204ea3c
-void func_0204ea3c(M2C_UNK);
-#endif
 #ifndef M2C_SELF_func_0204ea94
 M2C_UNK func_0204ea94(void);
 #endif
@@ -12144,9 +12210,6 @@ void func_0204f0cc(M2C_UNK);
 #ifndef M2C_SELF_func_0204f120
 M2C_UNK func_0204f120(void);
 #endif
-#ifndef M2C_SELF_func_0204f250
-void func_0204f250(void);
-#endif
 #ifndef M2C_SELF_func_0204f34c
 void func_0204f34c(M2C_UNK);
 #endif
@@ -12165,9 +12228,6 @@ void func_0204f694(M2C_UNK, M2C_UNK);
 #ifndef M2C_SELF_func_0204f6e8
 void func_0204f6e8(M2C_UNK, M2C_UNK);
 #endif
-#ifndef M2C_SELF_func_0204f954
-void func_0204f954(M2C_UNK);
-#endif
 #ifndef M2C_SELF_func_0204f970
 void func_0204f970(M2C_UNK, M2C_UNK);
 #endif
@@ -12177,14 +12237,8 @@ void func_0204f9c4(M2C_UNK, M2C_UNK);
 #ifndef M2C_SELF_func_0204fa18
 void func_0204fa18(M2C_UNK, M2C_UNK);
 #endif
-#ifndef M2C_SELF_func_0204fa6c
-void func_0204fa6c(M2C_UNK);
-#endif
 #ifndef M2C_SELF_func_0204fabc
 void func_0204fabc(M2C_UNK, M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_0204fb58
-void func_0204fb58(M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_0204fb7c
 void func_0204fb7c(M2C_UNK, M2C_UNK);
@@ -12252,9 +12306,6 @@ void func_020508b8(void);
 #ifndef M2C_SELF_func_02050918
 M2C_UNK func_02050918(void);
 #endif
-#ifndef M2C_SELF_func_02050ae0
-void func_02050ae0(void);
-#endif
 #ifndef M2C_SELF_func_02050c0c
 M2C_UNK func_02050c0c(M2C_UNK, M2C_UNK);
 #endif
@@ -12315,14 +12366,8 @@ void func_02052608(M2C_UNK);
 #ifndef M2C_SELF_func_02052640
 void func_02052640(M2C_UNK);
 #endif
-#ifndef M2C_SELF_func_02052678
-void func_02052678(M2C_UNK);
-#endif
 #ifndef M2C_SELF_func_02052694
 M2C_UNK func_02052694(void);
-#endif
-#ifndef M2C_SELF_func_020526fc
-void func_020526fc(M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_02052718
 void func_02052718(M2C_UNK);
@@ -12419,9 +12464,6 @@ void func_020542a4(void);
 #endif
 #ifndef M2C_SELF_func_02054354
 void func_02054354(void);
-#endif
-#ifndef M2C_SELF_func_02054408
-M2C_UNK func_02054408(M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_020544a0
 void func_020544a0(M2C_UNK, M2C_UNK, M2C_UNK);
@@ -12621,9 +12663,6 @@ void func_02057824(M2C_UNK, M2C_UNK);
 #ifndef M2C_SELF_func_02057858
 void func_02057858(M2C_UNK, M2C_UNK);
 #endif
-#ifndef M2C_SELF_func_02057880
-void func_02057880(M2C_UNK);
-#endif
 #ifndef M2C_SELF_func_020578e8
 void func_020578e8(M2C_UNK);
 #endif
@@ -12696,9 +12735,6 @@ void func_020587a4(M2C_UNK, M2C_UNK);
 #ifndef M2C_SELF_func_0205880c
 void func_0205880c(M2C_UNK, M2C_UNK);
 #endif
-#ifndef M2C_SELF_func_0205896c
-void func_0205896c(M2C_UNK);
-#endif
 #ifndef M2C_SELF_func_020589bc
 M2C_UNK func_020589bc(M2C_UNK, M2C_UNK);
 #endif
@@ -12731,9 +12767,6 @@ void func_02058d64(M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_02058d74
 M2C_UNK func_02058d74(void);
-#endif
-#ifndef M2C_SELF_func_02058e00
-void func_02058e00(M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_02058e1c
 void func_02058e1c(M2C_UNK);
@@ -12792,12 +12825,6 @@ void func_0205a880(M2C_UNK, M2C_UNK);
 #ifndef M2C_SELF_func_0205a8e0
 void func_0205a8e0(M2C_UNK);
 #endif
-#ifndef M2C_SELF_func_0205a9f4
-void func_0205a9f4(M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_0205aa40
-void func_0205aa40(M2C_UNK);
-#endif
 #ifndef M2C_SELF_func_0205aa94
 void func_0205aa94(M2C_UNK, M2C_UNK);
 #endif
@@ -12833,9 +12860,6 @@ void func_0205bff4(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_0205c230
 void func_0205c230(M2C_UNK, M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_0205c320
-void func_0205c320(void);
 #endif
 #ifndef M2C_SELF_func_0205c370
 void func_0205c370(M2C_UNK);
@@ -12881,9 +12905,6 @@ void func_0205d030(M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_0205d1f0
 void func_0205d1f0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_0205d5c4
-void func_0205d5c4(void);
 #endif
 #ifndef M2C_SELF_func_0205d680
 void func_0205d680(M2C_UNK);
@@ -13035,18 +13056,6 @@ M2C_UNK func_02060194(void);
 #ifndef M2C_SELF_func_02060324
 void func_02060324(void);
 #endif
-#ifndef M2C_SELF_func_020603b4
-void func_020603b4(M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_02060420
-void func_02060420(M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_02060494
-void func_02060494(M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_02060500
-void func_02060500(M2C_UNK);
-#endif
 #ifndef M2C_SELF_func_0206053c
 void func_0206053c(M2C_UNK);
 #endif
@@ -13062,17 +13071,11 @@ void func_020607d0(M2C_UNK);
 #ifndef M2C_SELF_func_0206086c
 void func_0206086c(M2C_UNK);
 #endif
-#ifndef M2C_SELF_func_02060910
-void func_02060910(M2C_UNK);
-#endif
 #ifndef M2C_SELF_func_02060acc
 void func_02060acc(M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_02060ddc
 void func_02060ddc(M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_02060ee8
-void func_02060ee8(M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_02060f24
 void func_02060f24(M2C_UNK);
@@ -13085,9 +13088,6 @@ void func_020611f0(M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_02061310
 void func_02061310(M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_02061438
-void func_02061438(M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_02061480
 void func_02061480(void);
@@ -13127,12 +13127,6 @@ void func_020625a8(M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_02062610
 void func_02062610(M2C_UNK, M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_02062674
-void func_02062674(M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_020626e8
-void func_020626e8(M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_02062754
 void func_02062754(M2C_UNK);
@@ -13193,12 +13187,6 @@ void func_02062874(void);
 #endif
 #ifndef M2C_SELF_func_0206290c
 void func_0206290c(void);
-#endif
-#ifndef M2C_SELF_func_020629d0
-void func_020629d0(void);
-#endif
-#ifndef M2C_SELF_func_02062a04
-void func_02062a04(void);
 #endif
 #ifndef M2C_SELF_func_02062a54
 void func_02062a54(void);
@@ -13347,9 +13335,6 @@ void func_02065584(M2C_UNK);
 #ifndef M2C_SELF_func_02065594
 void func_02065594(M2C_UNK);
 #endif
-#ifndef M2C_SELF_func_020655a4
-M2C_UNK func_020655a4(M2C_UNK, M2C_UNK);
-#endif
 #ifndef M2C_SELF_func_02065600
 M2C_UNK func_02065600(M2C_UNK, M2C_UNK, M2C_UNK);
 #endif
@@ -13370,9 +13355,6 @@ void func_020657cc(M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_020658c8
 void func_020658c8(M2C_UNK, M2C_UNK, M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_02065930
-void func_02065930(M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_02065954
 M2C_UNK func_02065954(M2C_UNK, M2C_UNK);
@@ -13452,9 +13434,6 @@ M2C_UNK func_02066d90(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 #ifndef M2C_SELF_func_02066e4c
 M2C_UNK func_02066e4c(M2C_UNK, M2C_UNK, M2C_UNK);
 #endif
-#ifndef M2C_SELF_func_02066eac
-M2C_UNK func_02066eac(M2C_UNK, M2C_UNK);
-#endif
 #ifndef M2C_SELF_func_02066f00
 M2C_UNK func_02066f00(M2C_UNK);
 #endif
@@ -13494,20 +13473,8 @@ void func_02067484(M2C_UNK);
 #ifndef M2C_SELF_func_02067514
 void func_02067514(void);
 #endif
-#ifndef M2C_SELF_func_0206768c
-void func_0206768c(M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_020676cc
-void func_020676cc(M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_02067968
-void func_02067968(M2C_UNK, M2C_UNK, M2C_UNK);
-#endif
 #ifndef M2C_SELF_func_02067a68
 void func_02067a68(M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_02067af4
-void func_02067af4(M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_02067b50
 void func_02067b50(M2C_UNK);
@@ -13605,9 +13572,6 @@ void func_0206bacc(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 #ifndef M2C_SELF_func_0206c800
 void func_0206c800(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 #endif
-#ifndef M2C_SELF_func_0206d63c
-void func_0206d63c(M2C_UNK);
-#endif
 #ifndef M2C_SELF_func_0206d664
 void func_0206d664(M2C_UNK, M2C_UNK);
 #endif
@@ -13620,9 +13584,6 @@ void func_0206db3c(M2C_UNK, M2C_UNK);
 #ifndef M2C_SELF_func_0206dde0
 void func_0206dde0(M2C_UNK, M2C_UNK, M2C_UNK);
 #endif
-#ifndef M2C_SELF_func_02070c98
-void func_02070c98(M2C_UNK);
-#endif
 #ifndef M2C_SELF_func_02070de8
 void func_02070de8(M2C_UNK);
 #endif
@@ -13634,9 +13595,6 @@ void func_02071a2c(M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_02071a54
 M2C_UNK func_02071a54(void);
-#endif
-#ifndef M2C_SELF_func_02071ad4
-void func_02071ad4(void);
 #endif
 #ifndef M2C_SELF_func_02071b04
 void func_02071b04(M2C_UNK, M2C_UNK);
@@ -13661,9 +13619,6 @@ void func_02071c28(M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_02071c38
 void func_02071c38(M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_02071cb8
-void func_02071cb8(M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_02071d1c
 void func_02071d1c(M2C_UNK, M2C_UNK);
@@ -13758,12 +13713,6 @@ void func_02075320(M2C_UNK, M2C_UNK);
 #ifndef M2C_SELF_func_02075444
 void func_02075444(M2C_UNK);
 #endif
-#ifndef M2C_SELF_func_020755b8
-void func_020755b8(M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_020755d8
-void func_020755d8(M2C_UNK);
-#endif
 #ifndef M2C_SELF_func_020755f8
 void func_020755f8(M2C_UNK);
 #endif
@@ -13796,12 +13745,6 @@ void func_020761a8(M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_02076308
 M2C_UNK func_02076308(M2C_UNK, M2C_UNK, M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_020764a0
-void func_020764a0(M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_02076534
-M2C_UNK func_02076534(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_0207659c
 void func_0207659c(M2C_UNK);
@@ -13850,9 +13793,6 @@ M2C_UNK func_02077818(M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_02077868
 M2C_UNK func_02077868(void);
-#endif
-#ifndef M2C_SELF_func_02077a70
-void func_02077a70(void);
 #endif
 #ifndef M2C_SELF_func_02077ac0
 void func_02077ac0(M2C_UNK);
@@ -13935,14 +13875,8 @@ void func_02079674(M2C_UNK);
 #ifndef M2C_SELF_func_02079778
 void func_02079778(M2C_UNK);
 #endif
-#ifndef M2C_SELF_func_02079a28
-void func_02079a28(void);
-#endif
 #ifndef M2C_SELF_func_02079a40
 M2C_UNK func_02079a40(void);
-#endif
-#ifndef M2C_SELF_func_02079a88
-void func_02079a88(void);
 #endif
 #ifndef M2C_SELF_func_02079ac0
 void func_02079ac0(M2C_UNK);
@@ -13986,9 +13920,6 @@ void func_0207adc0(M2C_UNK);
 #ifndef M2C_SELF_func_0207af24
 void func_0207af24(M2C_UNK);
 #endif
-#ifndef M2C_SELF_func_0207b1bc
-void func_0207b1bc(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-#endif
 #ifndef M2C_SELF_func_0207b1f0
 M2C_UNK func_0207b1f0(M2C_UNK);
 #endif
@@ -13997,9 +13928,6 @@ M2C_UNK func_0207b330(M2C_UNK, M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_0207b434
 void func_0207b434(M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_0207b584
-void func_0207b584(M2C_UNK, M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_0207b610
 void func_0207b610(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
@@ -14052,12 +13980,6 @@ void func_0207c054(M2C_UNK);
 #ifndef M2C_SELF_func_0207c13c
 void func_0207c13c(M2C_UNK);
 #endif
-#ifndef M2C_SELF_func_0207c438
-void func_0207c438(void);
-#endif
-#ifndef M2C_SELF_func_0207c484
-void func_0207c484(M2C_UNK, M2C_UNK);
-#endif
 #ifndef M2C_SELF_func_0207c4e0
 void func_0207c4e0(M2C_UNK);
 #endif
@@ -14081,9 +14003,6 @@ void func_0207d2fc(M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_0207d49c
 void func_0207d49c(M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_0207d4f0
-void func_0207d4f0(void);
 #endif
 #ifndef M2C_SELF_func_0207d508
 void func_0207d508(M2C_UNK);
@@ -14261,9 +14180,6 @@ void func_02082868(M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_02082cc4
 M2C_UNK func_02082cc4(M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_02084270
-void func_02084270(M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_020842e4
 void func_020842e4(M2C_UNK, M2C_UNK);

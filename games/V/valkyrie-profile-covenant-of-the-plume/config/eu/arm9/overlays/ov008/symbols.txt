@@ -337,10 +337,10 @@ __sinit_ov008_020d2cf4 kind:function(arm,size=0x1c8) addr:0x020d2cf4
 __sinit_ov008_020d2ebc kind:function(arm,size=0x58) addr:0x020d2ebc
 .p__sinit_ov008_020d29b4 kind:data(word) addr:0x020d2f14
 .p__sinit_ov008_020d2b60 kind:data(word) addr:0x020d2f18
-.p__sinit_ov008_020d2c9c kind:data(word) addr:0x020d2f1c
-.p__sinit_ov008_020d2cb8 kind:data(word) addr:0x020d2f20
+__sinit_ov008_020d2c9c_ctor kind:data(word) addr:0x020d2f1c
+__sinit_ov008_020d2cb8_ctor kind:data(word) addr:0x020d2f20
 .p__sinit_ov008_020d2cf4 kind:data(word) addr:0x020d2f24
-.p__sinit_ov008_020d2ebc kind:data(word) addr:0x020d2f28
+__sinit_ov008_020d2ebc_ctor kind:data(word) addr:0x020d2f28
 data_ov008_020d2f40 kind:data(any) addr:0x020d2f40
 data_ov008_020d2f48 kind:data(any) addr:0x020d2f48
 data_ov008_020d2f50 kind:data(any) addr:0x020d2f50

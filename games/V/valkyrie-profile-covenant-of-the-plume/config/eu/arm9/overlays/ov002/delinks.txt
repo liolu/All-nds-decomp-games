@@ -920,3 +920,157 @@ src/auto/func_ov002_020ef6c8.c:
 src/auto/func_ov002_020ef72c.c:
     complete
     .text       start:0x020ef72c end:0x020ef74c
+
+src/auto/__sinit_ov002_020f27bc.c:
+    complete
+    .init       start:0x020f27bc end:0x020f27d8
+
+src/auto/__sinit_ov002_020f27d8.c:
+    complete
+    .init       start:0x020f27d8 end:0x020f281c
+    .ctor       start:0x020f2948 end:0x020f294c
+
+src/auto/__sinit_ov002_020f281c.c:
+    complete
+    .init       start:0x020f281c end:0x020f2874
+    .ctor       start:0x020f294c end:0x020f2950
+
+src/auto/__sinit_ov002_020f2874.c:
+    complete
+    .init       start:0x020f2874 end:0x020f289c
+    .ctor       start:0x020f2950 end:0x020f2954
+
+src/auto/__sinit_ov002_020f289c.c:
+    complete
+    .init       start:0x020f289c end:0x020f28f4
+    .ctor       start:0x020f2954 end:0x020f2958
+
+src/auto/__sinit_ov002_020f28f4.c:
+    complete
+    .init       start:0x020f28f4 end:0x020f2920
+    .ctor       start:0x020f2958 end:0x020f295c
+
+src/auto/__sinit_ov002_020f2920.c:
+    complete
+    .init       start:0x020f2920 end:0x020f2944
+    .ctor       start:0x020f295c end:0x020f2960
+
+src/auto/func_ov002_020bfd9c.c:
+    complete
+    .text       start:0x020bfd9c end:0x020bfda0
+
+src/auto/func_ov002_020c6e6c.c:
+    complete
+    .text       start:0x020c6e6c end:0x020c6e70
+
+src/auto/func_ov002_020ca250.c:
+    complete
+    .text       start:0x020ca250 end:0x020ca254
+
+src/auto/func_ov002_020cb2f8.c:
+    complete
+    .text       start:0x020cb2f8 end:0x020cb39c
+
+src/auto/func_ov002_020cb558.c:
+    complete
+    .text       start:0x020cb558 end:0x020cb5fc
+
+src/auto/func_ov002_020cd688.c:
+    complete
+    .text       start:0x020cd688 end:0x020cd68c
+
+src/auto/func_ov002_020ce0b4.c:
+    complete
+    .text       start:0x020ce0b4 end:0x020ce0b8
+
+src/auto/func_ov002_020d82a0.c:
+    complete
+    .text       start:0x020d82a0 end:0x020d82a4
+
+src/auto/func_ov002_020d6790.c:
+    complete
+    .text       start:0x020d6790 end:0x020d6794
+
+src/auto/func_ov002_020d7d04.c:
+    complete
+    .text       start:0x020d7d04 end:0x020d7d08
+
+src/auto/func_ov002_020dc894.c:
+    complete
+    .text       start:0x020dc894 end:0x020dc898
+
+src/auto/func_ov002_020e8124.c:
+    complete
+    .text       start:0x020e8124 end:0x020e81d0
+
+src/auto/func_ov002_020ea0bc.c:
+    complete
+    .text       start:0x020ea0bc end:0x020ea0e4
+
+src/auto/func_ov002_020eb640.c:
+    complete
+    .text       start:0x020eb640 end:0x020eb644
+
+src/auto/func_ov002_020ec394.c:
+    complete
+    .text       start:0x020ec394 end:0x020ec398
+
+src/auto/func_ov002_020c4844.c:
+    complete
+    .text       start:0x020c4844 end:0x020c48e4
+
+src/auto/func_ov002_020c0944.c:
+    complete
+    .text       start:0x020c0944 end:0x020c0964
+
+src/auto/func_ov002_020c9b24.c:
+    complete
+    .text       start:0x020c9b24 end:0x020c9bf8
+
+src/auto/func_ov002_020cfce8.c:
+    complete
+    .text       start:0x020cfce8 end:0x020cfde0
+
+src/auto/func_ov002_020cfde0.c:
+    complete
+    .text       start:0x020cfde0 end:0x020cfee0
+
+src/auto/func_ov002_020d51d0.c:
+    complete
+    .text       start:0x020d51d0 end:0x020d5210
+
+src/auto/func_ov002_020e8c8c.c:
+    complete
+    .text       start:0x020e8c8c end:0x020e8cfc
+
+src/auto/func_ov002_020c0bc0.c:
+    complete
+    .text       start:0x020c0bc0 end:0x020c0c0c
+
+src/auto/func_ov002_020c32e8.cpp:
+    complete
+    .text       start:0x020c32e8 end:0x020c32f8
+
+src/auto/func_ov002_020d51c0.cpp:
+    complete
+    .text       start:0x020d51c0 end:0x020d51d0
+
+src/auto/func_ov002_020eae48.cpp:
+    complete
+    .text       start:0x020eae48 end:0x020eae58
+
+src/auto/func_ov002_020eae58.cpp:
+    complete
+    .text       start:0x020eae58 end:0x020eae68
+
+src/auto/func_ov002_020eae38.cpp:
+    complete
+    .text       start:0x020eae38 end:0x020eae48
+
+src/auto/func_ov002_020ece18.cpp:
+    complete
+    .text       start:0x020ece18 end:0x020ece28
+
+src/auto/func_ov002_020ece28.cpp:
+    complete
+    .text       start:0x020ece28 end:0x020ece38
