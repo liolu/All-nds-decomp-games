@@ -18,3 +18,71 @@ src/auto/func_0206744c.c 2.0/sp1p5 -O2,p
 src/auto/func_0207bd70.c 2.0/sp1p5 -O2,p
 src/auto/func_0207f1a4.c 2.0/sp1p5 -O4,s
 src/auto/func_02080104.c 2.0/sp1p5 -O2,p
+src/auto/func_ov002_020c0a18.c 1.2/sp3
+src/auto/func_ov002_020e0210.c 2.0/sp1p5 -O4,s
+src/auto/func_ov002_020e0364.c 2.0/sp1p5 -O4,s
+src/auto/func_ov002_020e6fd4.c 1.2/sp3
+src/auto/func_ov003_020c268c.c 2.0/sp1p5 -O4,s
+src/auto/func_ov003_020c5e48.c 2.0/sp1p5 -O4,s
+src/auto/func_ov003_020c7490.c 2.0/sp1p5 -O4,s
+src/auto/func_ov003_020c9f00.c 2.0/sp1p5 -O4,s
+src/auto/func_ov003_020cd314.c 2.0/sp1p5 -O4,s
+src/auto/func_ov005_020bfa08.c 2.0/sp1p5 -O4,s
+src/auto/func_ov006_020d52b8.c 2.0/sp1p5 -O4,s
+src/auto/func_ov006_020d6528.c 2.0/sp1p5 -O4,s
+src/auto/func_ov006_020d6e24.c 2.0/sp1p5 -O4,s
+src/auto/func_ov006_020d8fa0.c 2.0/sp1p5 -O4,s
+src/auto/func_ov006_020d9fbc.c 2.0/sp1p5 -O4,s
+src/auto/func_ov006_020ec3e8.c 1.2/sp3
+src/auto/func_ov006_020ec690.c 1.2/sp3
+src/auto/func_ov006_020ed14c.c 1.2/sp3
+src/auto/func_ov006_020ed168.c 1.2/sp3
+src/auto/func_ov006_020ed184.c 1.2/sp3
+src/auto/func_ov006_020ed18c.c 1.2/sp3
+src/auto/func_ov006_020ed1bc.c 1.2/sp3
+src/auto/func_ov006_020ed1e4.c 1.2/sp3
+src/auto/func_ov006_020ed228.c 1.2/sp3
+src/auto/func_ov007_020be854.c 1.2/sp3
+src/auto/func_ov007_020be88c.c 1.2/sp3
+src/auto/func_ov007_020be95c.c 1.2/sp3
+src/auto/func_ov007_020becec.c 1.2/sp3
+src/auto/func_ov007_020bed54.c 1.2/sp3
+src/auto/func_ov007_020beda8.c 1.2/sp3
+src/auto/func_ov007_020bf06c.c 1.2/sp3
+src/auto/func_ov007_020bf094.c 1.2/sp3
+src/auto/func_ov007_020bf224.c 1.2/sp3
+src/auto/func_ov007_020bf238.c 1.2/sp3
+src/auto/func_ov007_020bf510.c 1.2/sp3
+src/auto/func_ov007_020bf538.c 1.2/sp3
+src/auto/func_ov007_020bf54c.c 1.2/sp3
+src/auto/func_ov007_020bf5d0.c 1.2/sp3
+src/auto/func_ov007_020bf5f0.c 1.2/sp3
+src/auto/func_ov007_020c0014.c 1.2/sp3
+src/auto/func_ov007_020c0030.c 1.2/sp3
+src/auto/func_ov007_020c0114.c 1.2/sp3
+src/auto/func_ov009_020c2e08.c 2.0/sp1p5 -O4,s
+src/auto/func_ov009_020c61f0.c 1.2/sp3
+src/auto/func_ov009_020c6244.c 1.2/sp3
+src/auto/func_0200175c.c 2.0/sp1p5 -flag opt_repositioncode
+src/auto/func_0200332c.c 1.2/sp2p3
+src/auto/func_0200a300.c 2.0/sp1p5 -flag no-opt_common_subs
+src/auto/func_0200f3d4.c dsi/1.1
+src/auto/func_02021154.c 2.0/sp1p5 -flag opt_repositioncode
+src/auto/func_020242c4.c 1.2/sp2p3 -flag no-opt_common_subs
+src/auto/func_02026570.c 1.2/sp2p3
+src/auto/func_02028644.c dsi/1.1
+src/auto/func_020286a4.c dsi/1.1
+src/auto/func_0202925c.c 2.0/sp1p5 -flag no-opt_common_subs
+src/auto/func_0202c0d8.c 2.0/sp1p5 -O1,p
+src/auto/func_0202c358.c 2.0/sp1p5 -O2,p
+src/auto/func_02040fc0.c 2.0/sp1p5 -O2,p
+src/auto/func_020434ec.c 2.0/sp1p5 -O2,p
+src/auto/func_02043f78.c 1.2/sp2p3
+src/auto/func_02043f9c.c 1.2/sp2p3
+src/auto/func_0204b17c.c 2.0/sp1p5 -O4,s
+src/auto/func_020655a4.c 2.0/sp1p5 -flag opt_repositioncode
+src/auto/func_02067968.c 2.0/sp1p5 -flag no-opt_common_subs
+src/auto/func_02067af4.c 2.0/sp1p5 -flag no-opt_common_subs
+src/auto/func_020755b8.c 2.0/sp1p5 -O1,p
+src/auto/func_020755d8.c 2.0/sp1p5 -O1,p
+src/auto/func_0207b584.c 2.0/sp1p5 -flag no-opt_common_subs
