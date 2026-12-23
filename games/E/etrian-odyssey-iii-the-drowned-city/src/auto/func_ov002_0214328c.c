@@ -1,0 +1,20 @@
+/* compiler: dsi/1.1p1 */
+#include "m2c.h"
+
+s32 func_0201b55c();                                /* extern */
+void *func_02035bb0();                  /* extern */
+M2C_UNK func_02036278();   /* extern */
+s32 func_ov000_01ff9b94();                   /* extern */
+void *func_ov002_02140d4c();                        /* extern */
+extern M2C_UNK func_ov002_02143148;
+
+void func_ov002_0214328c(void) {
+    void *temp_r0;
+    void *temp_r5;
+
+    temp_r5                              = func_ov002_02140d4c();
+    temp_r0                              = func_02035bb0(0x1016, 0);
+    M2C_FIELD(temp_r0, M2C_UNK **, 0x74) = &func_ov002_02143148;
+    M2C_FIELD(temp_r0, s32 *, 0x8C)      = func_ov000_01ff9b94(0x3A);
+    func_02036278(func_0201b55c(), temp_r0, 6, M2C_FIELD(temp_r5, s32 *, 0x3B4));
+}

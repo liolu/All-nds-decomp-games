@@ -3168,7 +3168,7 @@ src/auto/func_02037060.c:
     complete
     .text       start:0x02037060 end:0x020370e0
 
-src/auto/_Z16unkfunc_02121100i.c:
+src/auto/func_020370e0.c:
     complete
     .text       start:0x020370e0 end:0x020370fc
 
@@ -11872,7 +11872,7 @@ src/donor/func_02028ae4.c:
     complete
     .text       start:0x02028ae4 end:0x02028af8
 
-src/donor/_Z16unkfunc_021227ecPKv.c:
+src/donor/func_02038b68.c:
     complete
     .text       start:0x02038b68 end:0x02038bbc
 
