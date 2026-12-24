@@ -391,3 +391,23 @@ src/auto/func_ov007_020bed08.c:
 src/auto/func_ov007_020c0290.c:
     complete
     .text       start:0x020c0290 end:0x020c02f8
+
+src/auto/func_ov007_020beed4.c:
+    complete
+    .text       start:0x020beed4 end:0x020bf020
+
+src/auto/func_ov007_020c1c5c.c:
+    complete
+    .text       start:0x020c1c5c end:0x020c1ccc
+
+src/auto/func_ov007_020c1ccc.c:
+    complete
+    .text       start:0x020c1ccc end:0x020c1d3c
+
+src/auto/func_ov007_020c1b70.c:
+    complete
+    .text       start:0x020c1b70 end:0x020c1bec
+
+src/auto/func_ov007_020c1bec.c:
+    complete
+    .text       start:0x020c1bec end:0x020c1c5c

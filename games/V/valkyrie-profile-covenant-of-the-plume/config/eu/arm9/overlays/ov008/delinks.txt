@@ -751,3 +751,19 @@ src/auto/func_ov008_020c6e98.cpp:
 src/auto/func_ov008_020c7164.c:
     complete
     .text       start:0x020c7164 end:0x020c7234
+
+src/auto/func_ov008_020c5c30.c:
+    complete
+    .text       start:0x020c5c30 end:0x020c5d6c
+
+src/auto/func_ov008_020c5d6c.c:
+    complete
+    .text       start:0x020c5d6c end:0x020c5f20
+
+src/auto/func_ov008_020cec24.cpp:
+    complete
+    .text       start:0x020cec24 end:0x020ced88
+
+src/auto/func_ov008_020ced88.cpp:
+    complete
+    .text       start:0x020ced88 end:0x020ceeec
