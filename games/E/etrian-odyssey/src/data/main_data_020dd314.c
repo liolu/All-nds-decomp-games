@@ -1,0 +1,25 @@
+#include "m2c.h"
+extern u8 func_02033228[];
+extern u8 func_02033368[];
+extern u8 func_02033458[];
+extern u8 func_0203345c[];
+extern u8 func_02033620[];
+extern u8 func_0203368c[];
+extern u8 func_020337e8[];
+extern u8 func_02033814[];
+extern u8 func_020338a0[];
+extern u8 func_020338b8[];
+extern u8 func_020338d0[];
+extern u8 func_020338e4[];
+extern u8 func_020338ec[];
+extern u8 func_020b791c[];
+extern u8 func_020b7b6c[];
+extern u8 func_020b7bd4[];
+extern u8 func_020b7c2c[];
+extern u8 func_020b7c64[];
+extern u8 func_020b7c88[];
+extern u8 func_020b8420[];
+extern u8 func_020b8438[];
+extern u8 func_020b8458[];
+extern u8 func_020b846c[];
+u32 data_020dd314[2] = {0x00000001, 0xFFFFFFFF};

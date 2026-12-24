@@ -634,7 +634,7 @@ func_020148e4 kind:function(arm,size=0x1c0) addr:0x020148e4
 .L_020148f4 kind:label(arm) addr:0x020148f4
 func_02014aa4 kind:function(arm,size=0x48) addr:0x02014aa4
 .L_02014ab0 kind:label(arm) addr:0x02014ab0
-func_02014aec kind:function(arm,size=0x20c) addr:0x02014aec
+_s32_div_f kind:function(arm,size=0x20c) addr:0x02014aec
 _u32_div_f kind:function(arm,size=0x1e4) addr:0x02014cf8
 .L_02014d00 kind:label(arm) addr:0x02014d00
 func_02014edc kind:function(arm,size=0x4) addr:0x02014edc
@@ -6791,3 +6791,4 @@ data_020f2e98 kind:bss addr:0x020f2e98
 data_020f2e9c kind:bss addr:0x020f2e9c
 data_020f2ea0 kind:bss addr:0x020f2ea0
 data_020f2ea4 kind:bss addr:0x020f2ea4
+data_020e76e0 kind:bss addr:0x020e76e0

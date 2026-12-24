@@ -1,0 +1,8 @@
+#include "m2c.h"
+
+s8 func_0206b93c(void *arg0) {
+    if (arg0 == NULL) {
+        return 0;
+    }
+    return M2C_FIELD(arg0, s8 *, 0x27E);
+}

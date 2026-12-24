@@ -7,7 +7,7 @@ extern s32 (*const data_02143898[])(u8 *);
 extern s32 (*const data_021438b0[])(u8 *);
 extern s32 (*const data_0214388c[])(u8 *);
 extern s32 (*const data_02143880[])(u8 *);
-extern s32 func_02014aec(s32, s32);
+extern s32 _s32_div_f(s32, s32);
 s32 func_02061ca8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 ret;
     if (arg2 == 0) {
@@ -20,10 +20,10 @@ s32 func_02061ca8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         return arg1;
     } else {
         s32 delta = arg1 - arg0;
-        ret       = func_02014aec(delta * arg3, arg2);
+        ret       = _s32_div_f(delta * arg3, arg2);
         ret += arg0;
         return ret;
     }
 }
 extern s32 func_02061ca8(s32, s32, s32, s32);
-extern s32 func_02014aec(s32, s32);
+extern s32 _s32_div_f(s32, s32);
