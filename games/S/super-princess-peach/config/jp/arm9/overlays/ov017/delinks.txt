@@ -11,3 +11,31 @@ src/auto/func_ov017_021f28f4.cpp:
 src/auto/func_ov017_021f2904.cpp:
     complete
     .text       start:0x021f2904 end:0x021f2914
+
+src/auto/func_ov017_021ea268.c:
+    complete
+    .text       start:0x021ea268 end:0x021ea274
+
+src/auto/func_ov017_021eb010.c:
+    complete
+    .text       start:0x021eb010 end:0x021eb018
+
+src/auto/func_ov017_021ed0a8.c:
+    complete
+    .text       start:0x021ed0a8 end:0x021ed0b0
+
+src/auto/func_ov017_021ed0b0.c:
+    complete
+    .text       start:0x021ed0b0 end:0x021ed0b8
+
+src/data/ov017_data_02204568.c:
+    complete
+    .data       start:0x02204568 end:0x02204574
+
+src/data/ov017_data_0220460c.c:
+    complete
+    .data       start:0x0220460c end:0x02204640
+
+src/data/ov017_data_02204640.c:
+    complete
+    .data       start:0x02204640 end:0x02204758

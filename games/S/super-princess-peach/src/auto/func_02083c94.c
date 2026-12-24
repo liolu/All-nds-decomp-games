@@ -1,0 +1,20 @@
+/* compiler: 1.2/sp2p3  */
+#include "m2c.h"
+
+M2C_UNK func_02002750(M2C_UNK, s32, M2C_UNK, s8);   /* extern */
+
+void func_02083c94(void *arg0, M2C_UNK arg1, s32 arg2, M2C_UNK arg3, u8 arg4, s8 arg5) {
+    s32 temp_ip;
+    s32 temp_ip_2;
+
+    temp_ip = M2C_FIELD(arg0, s32 *, 8);
+    if (temp_ip == 0) {
+        return;
+    }
+    temp_ip_2 = arg2 + temp_ip;
+    if (arg4 != 0) {
+        func_02002750(arg1, temp_ip_2, arg3, arg5);
+        return;
+    }
+    func_02002750(arg1, temp_ip_2, arg3, -1);
+}

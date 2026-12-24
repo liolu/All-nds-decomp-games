@@ -19,3 +19,39 @@ src/auto/func_ov015_021f0f94.cpp:
 src/auto/func_ov015_021f0fa4.cpp:
     complete
     .text       start:0x021f0fa4 end:0x021f0fb4
+
+src/auto/func_ov015_021ea4c8.c:
+    complete
+    .text       start:0x021ea4c8 end:0x021ea4d0
+
+src/auto/func_ov015_021eaf1c.c:
+    complete
+    .text       start:0x021eaf1c end:0x021eaf2c
+
+src/data/ov015_data_0221342c.c:
+    complete
+    .data       start:0x0221342c end:0x02213460
+
+src/data/ov015_data_02213460.c:
+    complete
+    .data       start:0x02213460 end:0x0221354c
+
+src/data/ov015_data_0221354c.c:
+    complete
+    .data       start:0x0221354c end:0x02213558
+
+src/data/ov015_data_0221395c.c:
+    complete
+    .data       start:0x0221395c end:0x02213990
+
+src/data/ov015_data_02213990.c:
+    complete
+    .data       start:0x02213990 end:0x02213a2c
+
+src/data/ov015_data_02213a2c.c:
+    complete
+    .data       start:0x02213a2c end:0x02213a4c
+
+src/data/ov015_data_02213a4c.c:
+    complete
+    .data       start:0x02213a4c end:0x02213a9c

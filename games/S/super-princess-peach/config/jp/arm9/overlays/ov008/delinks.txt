@@ -27,3 +27,43 @@ src/auto/func_ov008_021fc340.cpp:
 src/auto/func_ov008_021fc350.cpp:
     complete
     .text       start:0x021fc350 end:0x021fc360
+
+src/auto/func_ov008_021ea0d0.c:
+    complete
+    .text       start:0x021ea0d0 end:0x021ea0dc
+
+src/auto/func_ov008_021f0f60.c:
+    complete
+    .text       start:0x021f0f60 end:0x021f0f68
+
+src/data/ov008_rodata_021fc394.c:
+    complete
+    .rodata     start:0x021fc394 end:0x021fc398
+
+src/data/ov008_rodata_021fc398.c:
+    complete
+    .rodata     start:0x021fc398 end:0x021fc39c
+
+src/data/ov008_rodata_021fc39c.c:
+    complete
+    .rodata     start:0x021fc39c end:0x021fc40c
+
+src/data/ov008_data_02241330.c:
+    complete
+    .data       start:0x02241330 end:0x02241364
+
+src/data/ov008_data_0224146c.c:
+    complete
+    .data       start:0x0224146c end:0x022414a0
+
+src/data/ov008_data_022414a0.c:
+    complete
+    .data       start:0x022414a0 end:0x0224158c
+
+src/data/ov008_data_02241f80.c:
+    complete
+    .data       start:0x02241f80 end:0x02241fb4
+
+src/data/ov008_data_02241fb4.c:
+    complete
+    .data       start:0x02241fb4 end:0x022420a0

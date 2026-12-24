@@ -2,3 +2,91 @@
     .ctor       start:0x0224d698 end:0x0224d698 kind:rodata align:4
     .data       start:0x0224d6a0 end:0x0224f0c0 kind:data align:32
     .bss        start:0x0224f0c0 end:0x0224f0c0 kind:bss align:32
+
+src/data/ov026_rodata_021e6734.c:
+    complete
+    .rodata     start:0x021e6734 end:0x021e6740
+
+src/data/ov026_rodata_021e69bc.c:
+    complete
+    .rodata     start:0x021e69bc end:0x021e69c0
+
+src/data/ov026_rodata_021e6a34.c:
+    complete
+    .rodata     start:0x021e6a34 end:0x021e6a38
+
+src/data/ov026_rodata_021f6464.c:
+    complete
+    .rodata     start:0x021f6464 end:0x021f646c
+
+src/data/ov026_rodata_021f646c.c:
+    complete
+    .rodata     start:0x021f646c end:0x021f6474
+
+src/data/ov026_rodata_021f6474.c:
+    complete
+    .rodata     start:0x021f6474 end:0x021f647c
+
+src/data/ov026_rodata_021f647c.c:
+    complete
+    .rodata     start:0x021f647c end:0x021f6484
+
+src/data/ov026_rodata_021f6484.c:
+    complete
+    .rodata     start:0x021f6484 end:0x021f648c
+
+src/data/ov026_rodata_021f648c.c:
+    complete
+    .rodata     start:0x021f648c end:0x021f6494
+
+src/data/ov026_rodata_021f6494.c:
+    complete
+    .rodata     start:0x021f6494 end:0x021f64a4
+
+src/data/ov026_rodata_021f64a4.c:
+    complete
+    .rodata     start:0x021f64a4 end:0x021f64b4
+
+src/data/ov026_rodata_021f64b4.c:
+    complete
+    .rodata     start:0x021f64b4 end:0x021f64c4
+
+src/data/ov026_rodata_0223200c.c:
+    complete
+    .rodata     start:0x0223200c end:0x02232014
+
+src/data/ov026_rodata_02232014.c:
+    complete
+    .rodata     start:0x02232014 end:0x0223201c
+
+src/data/ov026_rodata_0223201c.c:
+    complete
+    .rodata     start:0x0223201c end:0x02232024
+
+src/data/ov026_rodata_02232024.c:
+    complete
+    .rodata     start:0x02232024 end:0x0223202c
+
+src/data/ov026_rodata_0223202c.c:
+    complete
+    .rodata     start:0x0223202c end:0x02232034
+
+src/data/ov026_rodata_02232034.c:
+    complete
+    .rodata     start:0x02232034 end:0x0223203c
+
+src/data/ov026_rodata_0223203c.c:
+    complete
+    .rodata     start:0x0223203c end:0x0223204c
+
+src/data/ov026_rodata_0223204c.c:
+    complete
+    .rodata     start:0x0223204c end:0x0223205c
+
+src/data/ov026_rodata_0223205c.c:
+    complete
+    .rodata     start:0x0223205c end:0x0223206c
+
+src/data/ov026_data_0224e170.c:
+    complete
+    .data       start:0x0224e170 end:0x0224e174

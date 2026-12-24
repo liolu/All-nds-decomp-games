@@ -11,3 +11,11 @@ src/auto/func_ov004_021e8834.cpp:
 src/auto/func_ov004_021e8844.cpp:
     complete
     .text       start:0x021e8844 end:0x021e8854
+
+src/data/ov004_data_021ede40.c:
+    complete
+    .data       start:0x021ede40 end:0x021ede74
+
+src/data/ov004_data_021ede74.c:
+    complete
+    .data       start:0x021ede74 end:0x021edf60

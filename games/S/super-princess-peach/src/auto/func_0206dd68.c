@@ -1,0 +1,5 @@
+#include "m2c.h"
+
+s32 func_0206dd68(s32 arg0, s32 arg1) {
+    return (s32) ((arg0 * arg1) << 8) >> 0x10;
+}
