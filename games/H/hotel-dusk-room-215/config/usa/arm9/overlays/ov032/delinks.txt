@@ -139,3 +139,7 @@ src/data/ov032_data_021fe7b4.c:
 src/data/ov032_data_021fe7c8.c:
     complete
     .data       start:0x021fe7c8 end:0x021fe7e0
+
+src/data/ov032_ctor_021fe634.c:
+    complete
+    .ctor       start:0x021fe634 end:0x021fe638

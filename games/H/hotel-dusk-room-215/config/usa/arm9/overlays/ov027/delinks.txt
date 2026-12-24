@@ -184,3 +184,11 @@ src/data/ov027_rodata_0220062c.c:
 src/data/ov027_rodata_02200638.c:
     complete
     .rodata     start:0x02200638 end:0x02200648
+
+src/data/ov027_rodata_02200628.c:
+    complete
+    .rodata     start:0x02200628 end:0x0220062c
+
+src/data/ov027_ctor_02200748.c:
+    complete
+    .ctor       start:0x02200748 end:0x0220074c

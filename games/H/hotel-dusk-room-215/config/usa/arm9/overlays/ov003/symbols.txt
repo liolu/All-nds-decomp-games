@@ -33,7 +33,6 @@ data_ov003_021ff364 kind:data(any) addr:0x021ff364
 data_ov003_021ff3ac kind:data(any) addr:0x021ff3ac
 data_ov003_021ff3fc kind:data(any) addr:0x021ff3fc
 __sinit_ov003_021ff45c kind:function(arm,size=0x4c) addr:0x021ff45c
-.p__sinit_ov003_021ff45c kind:data(word) addr:0x021ff4a8
 data_ov003_021ff4c0 kind:data(any) addr:0x021ff4c0
 data_ov003_021ff4c4 kind:data(any) addr:0x021ff4c4
 data_ov003_021ff4c8 kind:data(any) addr:0x021ff4c8
@@ -54,3 +53,4 @@ data_ov003_021ff5f0 kind:data(any) addr:0x021ff5f0
 data_ov003_021ff604 kind:data(any) addr:0x021ff604
 data_ov003_021ff620 kind:bss addr:0x021ff620
 data_ov003_021ff62c kind:bss addr:0x021ff62c
+data_ov003_021ff4a8 kind:data(any) addr:0x021ff4a8

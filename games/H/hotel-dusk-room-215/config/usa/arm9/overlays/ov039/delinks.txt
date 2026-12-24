@@ -195,3 +195,7 @@ src/data/ov039_data_021fec38.c:
 src/data/ov039_data_021fec5c.c:
     complete
     .data       start:0x021fec5c end:0x021fec80
+
+src/data/ov039_ctor_021fe998.c:
+    complete
+    .ctor       start:0x021fe998 end:0x021fe99c

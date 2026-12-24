@@ -172,3 +172,11 @@ src/data/ov029_data_0220029c.c:
 src/data/ov029_rodata_021fff74.c:
     complete
     .rodata     start:0x021fff74 end:0x021fffe4
+
+src/data/ov029_rodata_021fff70.c:
+    complete
+    .rodata     start:0x021fff70 end:0x021fff74
+
+src/data/ov029_ctor_0220006c.c:
+    complete
+    .ctor       start:0x0220006c end:0x02200070

@@ -140,3 +140,11 @@ src/data/ov019_data_021ffb74.c:
 src/data/ov019_rodata_021ff908.c:
     complete
     .rodata     start:0x021ff908 end:0x021ff968
+
+src/data/ov019_rodata_021ff8f8.c:
+    complete
+    .rodata     start:0x021ff8f8 end:0x021ff908
+
+src/data/ov019_ctor_021ff9b4.c:
+    complete
+    .ctor       start:0x021ff9b4 end:0x021ff9b8

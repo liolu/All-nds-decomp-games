@@ -124,3 +124,7 @@ src/data/ov016_data_021ff7c4.c:
 src/data/ov016_rodata_021ff584.c:
     complete
     .rodata     start:0x021ff584 end:0x021ff590
+
+src/data/ov016_ctor_021ff650.c:
+    complete
+    .ctor       start:0x021ff650 end:0x021ff654

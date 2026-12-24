@@ -155,3 +155,7 @@ src/data/ov015_data_021fe470.c:
 src/data/ov015_data_021fe484.c:
     complete
     .data       start:0x021fe484 end:0x021fe4a0
+
+src/data/ov015_ctor_021fe2a0.c:
+    complete
+    .ctor       start:0x021fe2a0 end:0x021fe2a4

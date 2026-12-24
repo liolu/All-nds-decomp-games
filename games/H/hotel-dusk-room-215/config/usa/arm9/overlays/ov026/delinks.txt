@@ -219,3 +219,7 @@ src/data/ov026_data_021fefbc.c:
 src/data/ov026_data_021fefc8.c:
     complete
     .data       start:0x021fefc8 end:0x021fefe0
+
+src/data/ov026_ctor_021fed08.c:
+    complete
+    .ctor       start:0x021fed08 end:0x021fed0c

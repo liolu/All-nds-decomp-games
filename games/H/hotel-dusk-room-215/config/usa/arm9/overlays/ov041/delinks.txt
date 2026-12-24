@@ -220,3 +220,7 @@ src/data/ov041_data_021ff1c8.c:
 src/data/ov041_rodata_021fede0.c:
     complete
     .rodata     start:0x021fede0 end:0x021fee00
+
+src/data/ov041_ctor_021fef04.c:
+    complete
+    .ctor       start:0x021fef04 end:0x021fef08

@@ -148,3 +148,7 @@ src/data/ov035_rodata_021ff0f8.c:
 src/data/ov035_rodata_021ff108.c:
     complete
     .rodata     start:0x021ff108 end:0x021ff144
+
+src/data/ov035_ctor_021ff190.c:
+    complete
+    .ctor       start:0x021ff190 end:0x021ff194

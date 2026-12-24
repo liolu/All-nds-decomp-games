@@ -240,3 +240,7 @@ src/data/ov002_rodata_02201a28.c:
 src/data/ov002_rodata_02201a3c.c:
     complete
     .rodata     start:0x02201a3c end:0x02201a50
+
+src/data/ov002_ctor_02201b0c.c:
+    complete
+    .ctor       start:0x02201b0c end:0x02201b10
