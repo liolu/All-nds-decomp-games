@@ -716,3 +716,6 @@ src/auto/func_020e7500.cpp 2.0/base
 src/auto/func_020e8af8.cpp 2.0/base
 src/auto/func_02034d9c.cpp 2.0/base -flag no-opt_propagation -flag no-opt_common_subs
 src/auto/func_020bf48c.cpp 2.0/sp1p5 -flag no-opt_strength_reduction
+src/auto/func_0214eea8.cpp 2.0/sp1p5 -Cpp_exceptions on
+src/auto/func_0214ef04.cpp 2.0/sp1p5 -Cpp_exceptions on
+src/auto/func_0214efb4.cpp 2.0/sp1p5 -Cpp_exceptions on

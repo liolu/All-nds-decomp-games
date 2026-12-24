@@ -4,4 +4,5 @@ mwcc_version = "2.0/sp1p5"   # default compiler; single files can differ in conf
 opt = "-O4,p"
 lang = "c"                   # "c++" for C++ games
 extra_cc_flags = []
+drop_exception_table = true   # the ROM has try/catch functions but an empty exception table
 bytematch = "liolu/harvest-moon-ds-decomp"   # ByteMatch page (the repository this game came from)
