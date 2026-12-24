@@ -1,0 +1,13 @@
+#include "m2c.h"
+
+void func_020027bc(void *arg0) {
+    void *temp_r1;
+
+    temp_r1 = M2C_FIELD(arg0, void **, 0x18);
+    if (temp_r1 == NULL) {
+        return;
+    }
+    if (M2C_FIELD(arg0, s32 *, 4) & 0x400) {
+        M2C_FIELD(temp_r1, s32 *, 4) = (s32) (M2C_FIELD(temp_r1, s32 *, 4) | 0x20);
+    }
+}

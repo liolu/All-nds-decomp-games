@@ -1069,3 +1069,69 @@ src/auto/func_020844b8.cpp 2.0/sp1p5 -O4,p -ipa file -inline on,noauto
 src/auto/func_02085328.c 1.2/sp3
 src/auto/_Z15__PopStackFrameP12ThrowContextP13ExceptionInfo.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
 src/auto/func_02085e40.c 1.2/sp2p3
+src/donor/_Z24SetTimerOverflowCallbackiPFviEi.cpp 1.2/sp2p3 -O4,p -inline on,noauto
+src/donor/_Z19LockGamecardBusLocktP15GamecardBusLockPFvvEb.cpp 1.2/sp2p3 -O4,p -inline on,noauto
+src/auto/func_02000cf0.c 2.0/sp1p5 -flag no-opt_rebuildconditionals
+src/auto/func_0200432c.c 2.0/sp1p5 -flag no-opt_rebuildconditionals
+src/auto/func_0200b04c.c 2.0/sp1p5 -flag no-opt_common_subs
+src/auto/func_0200cb28.c 2.0/sp1p5 -O4,s
+src/auto/func_0200d53c.c 2.0/sp1p5 -flag no-opt_common_subs
+src/auto/func_0200d5d4.c 2.0/sp1p5 -flag no-opt_common_subs
+src/auto/func_0200dc78.c 2.0/sp1p5 -O4,s
+src/auto/func_0200dcb0.c 2.0/sp1p5 -flag no-opt_common_subs
+src/auto/func_02013f04.c 2.0/sp1p5 -O4,s
+src/auto/func_0201a658.c 2.0/sp1p5 -O4,s
+src/auto/func_0201b940.c 1.2/sp2p3
+src/auto/func_02043918.c 2.0/sp1p5 -flag no-opt_common_subs
+src/auto/func_0204e5a8.c 2.0/sp1p5 -flag no-opt_common_subs
+src/auto/func_02050758.c 2.0/sp1p5 -flag no-opt_common_subs
+src/auto/func_02050794.c 2.0/sp1p5 -flag no-opt_common_subs
+src/auto/func_0205084c.c 2.0/sp1p5 -flag no-opt_common_subs
+src/auto/func_02050a04.c 1.2/sp2p3
+src/auto/func_02051490.c 2.0/sp1p5 -pid
+src/auto/func_020538b4.c 2.0/sp1p5 -O4,s
+src/auto/func_02054af0.c 2.0/sp1p5 -O4,s
+src/auto/func_02058628.c 2.0/sp1p5 -O4,s
+src/auto/func_02058eb4.c 2.0/sp1p5 -flag no-opt_rebuildconditionals
+src/auto/func_02059184.c 2.0/sp1p5 -O4,s
+src/auto/func_0205af90.c 2.0/sp1p5 -O1,p
+src/auto/func_0205bf0c.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/auto/func_0205c6a0.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/auto/func_0205f938.c 2.0/sp1p5 -O4,s
+src/auto/func_0205f984.c 2.0/sp1p5 -O4,s
+src/auto/func_0205fa88.c 2.0/sp1p5 -O4,s
+src/auto/func_0205fc90.c 1.2/sp2p3
+src/auto/func_02060c30.c 2.0/sp1p5 -O1,p
+src/auto/func_02069f8c.c 2.0/sp1p5 -O2,p
+src/auto/func_0206b9bc.c 2.0/sp1p5 -pid
+src/auto/func_02089ae8.c 2.0/sp1p5 -O2,p
+src/auto/func_0208b2a8.c 1.2/sp2p3
+src/auto/func_0208d69c.c 2.0/sp1p5 -flag no-opt_common_subs
+src/auto/func_0208d6c8.c 2.0/sp1p5 -flag no-opt_common_subs
+src/auto/func_0208de84.c 2.0/sp1p5 -flag no-opt_common_subs
+src/auto/func_02092674.c 2.0/sp1p5 -flag no-opt_rebuildlogicals
+src/auto/func_02097a6c.c 2.0/sp1p5 -O2,p
+src/auto/func_02097ab4.c 2.0/sp1p5 -flag no-opt_arithtransformation
+src/auto/func_02099220.c 2.0/sp1p5 -flag no-opt_strength_reduction
+src/auto/func_02099a48.c 2.0/sp1p5 -flag no-opt_common_subs
+src/auto/func_02099a9c.c 2.0/sp1p5 -proc arm7tdmi
+src/auto/func_020a18ec.c 2.0/sp1p5 -flag no-opt_common_subs
+src/auto/func_020a34b4.c 2.0/sp1p5 -flag no-opt_rebuildlogicals
+src/auto/func_020a3590.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/auto/func_020a39e4.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/auto/func_020a4c80.c 2.0/sp1p5 -flag no-opt_common_subs
+src/auto/func_020a721c.c 2.0/sp1p5 -O4,s
+src/auto/func_020a7270.c 2.0/sp1p5 -O4,s
+src/auto/func_020a7c90.c 2.0/sp1p5 -flag no-opt_common_subs
+src/auto/func_020a8248.c 2.0/sp1p5 -flag no-opt_common_subs
+src/auto/func_020a8280.c 2.0/sp1p5 -flag no-opt_common_subs
+src/auto/func_020a82c0.c 2.0/sp1p5 -flag no-opt_common_subs
+src/auto/func_020a914c.c 2.0/sp1p5 -flag no-opt_common_subs
+src/auto/func_020a918c.c 2.0/sp1p5 -flag no-opt_common_subs
+src/auto/func_020a91f4.c 2.0/sp1p5 -flag no-opt_common_subs
+src/auto/func_020a922c.c 2.0/sp1p5 -flag no-opt_common_subs
+src/auto/func_020aba60.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/auto/func_02074558.c 1.2/sp2p3
+src/auto/func_02080524.c 2.0/sp1p5 -nointerworking
+src/auto/func_020a0778.c 1.2/sp2p3
+src/auto/WaitByLoop.c 2.0/sp1p5 -thumb
