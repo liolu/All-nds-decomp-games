@@ -148,3 +148,15 @@ src/data/ov025_rodata_021ffc64.c:
 src/data/ov025_ctor_021ffd34.c:
     complete
     .ctor       start:0x021ffd34 end:0x021ffd38
+
+src/auto/func_ov025_021fd6f0.c:
+    complete
+    .text       start:0x021fd6f0 end:0x021fd71c
+
+src/auto/func_ov025_021ffc30.cpp:
+    complete
+    .text       start:0x021ffc30 end:0x021ffc40
+
+src/auto/func_ov025_021ffc40.cpp:
+    complete
+    .text       start:0x021ffc40 end:0x021ffc50

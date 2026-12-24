@@ -211,3 +211,15 @@ src/data/ov023_data_02200fd8.c:
 src/data/ov023_ctor_02200d8c.c:
     complete
     .ctor       start:0x02200d8c end:0x02200d90
+
+src/auto/func_ov023_021fd410.c:
+    complete
+    .text       start:0x021fd410 end:0x021fd43c
+
+src/auto/func_ov023_02200aa8.cpp:
+    complete
+    .text       start:0x02200aa8 end:0x02200ab8
+
+src/auto/func_ov023_02200ab8.cpp:
+    complete
+    .text       start:0x02200ab8 end:0x02200ac8

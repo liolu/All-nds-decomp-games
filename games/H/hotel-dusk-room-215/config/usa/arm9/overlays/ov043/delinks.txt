@@ -131,3 +131,35 @@ src/data/ov043_rodata_021fd788.c:
 src/data/ov043_rodata_021fd79c.c:
     complete
     .rodata     start:0x021fd79c end:0x021fd7e4
+
+src/auto/func_ov043_021fd438.c:
+    complete
+    .text       start:0x021fd438 end:0x021fd498
+
+src/auto/func_ov043_021fd704.cpp:
+    complete
+    .text       start:0x021fd704 end:0x021fd714
+
+src/auto/func_ov043_021fd714.cpp:
+    complete
+    .text       start:0x021fd714 end:0x021fd724
+
+src/auto/func_ov043_021fd724.cpp:
+    complete
+    .text       start:0x021fd724 end:0x021fd734
+
+src/auto/func_ov043_021fd734.cpp:
+    complete
+    .text       start:0x021fd734 end:0x021fd744
+
+src/auto/func_ov043_021fd744.cpp:
+    complete
+    .text       start:0x021fd744 end:0x021fd754
+
+src/auto/func_ov043_021fd754.cpp:
+    complete
+    .text       start:0x021fd754 end:0x021fd764
+
+src/auto/func_ov043_021fd764.cpp:
+    complete
+    .text       start:0x021fd764 end:0x021fd774

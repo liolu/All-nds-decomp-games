@@ -344,3 +344,15 @@ src/data/ov012_rodata_022079b8.c:
 src/data/ov012_ctor_0220800c.c:
     complete
     .ctor       start:0x0220800c end:0x02208010
+
+src/auto/func_ov012_021fd760.c:
+    complete
+    .text       start:0x021fd760 end:0x021fd78c
+
+src/auto/func_ov012_02207998.cpp:
+    complete
+    .text       start:0x02207998 end:0x022079a8
+
+src/auto/func_ov012_022079a8.cpp:
+    complete
+    .text       start:0x022079a8 end:0x022079b8

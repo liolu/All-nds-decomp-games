@@ -250,3 +250,11 @@ src/data/itcm_rodata_01ffa124.c:
 src/data/itcm_rodata_01ffa27c.c:
     complete
     .rodata     start:0x01ffa27c end:0x01ffa280
+
+src/auto/func_01ff88d4.c:
+    complete
+    .text       start:0x01ff88d4 end:0x01ff8920
+
+src/auto/func_01ff8920.c:
+    complete
+    .text       start:0x01ff8920 end:0x01ff896c

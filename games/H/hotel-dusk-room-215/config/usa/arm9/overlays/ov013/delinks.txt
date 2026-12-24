@@ -288,3 +288,15 @@ src/data/ov013_rodata_0220195c.c:
 src/data/ov013_ctor_02201b14.c:
     complete
     .ctor       start:0x02201b14 end:0x02201b18
+
+src/auto/func_ov013_021fd3cc.c:
+    complete
+    .text       start:0x021fd3cc end:0x021fd3f8
+
+src/auto/func_ov013_0220193c.cpp:
+    complete
+    .text       start:0x0220193c end:0x0220194c
+
+src/auto/func_ov013_0220194c.cpp:
+    complete
+    .text       start:0x0220194c end:0x0220195c
