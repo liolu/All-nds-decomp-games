@@ -176,3 +176,15 @@ src/data/ov030_rodata_02201290.c:
 src/data/ov030_ctor_02201744.c:
     complete
     .ctor       start:0x02201744 end:0x02201748
+
+src/auto/func_ov030_021fd6d4.c:
+    complete
+    .text       start:0x021fd6d4 end:0x021fd700
+
+src/auto/func_ov030_0220121c.cpp:
+    complete
+    .text       start:0x0220121c end:0x0220122c
+
+src/auto/func_ov030_0220122c.cpp:
+    complete
+    .text       start:0x0220122c end:0x0220123c

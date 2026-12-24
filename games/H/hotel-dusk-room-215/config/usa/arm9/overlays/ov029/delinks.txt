@@ -180,3 +180,15 @@ src/data/ov029_rodata_021fff70.c:
 src/data/ov029_ctor_0220006c.c:
     complete
     .ctor       start:0x0220006c end:0x02200070
+
+src/auto/func_ov029_021fd074.c:
+    complete
+    .text       start:0x021fd074 end:0x021fd0a0
+
+src/auto/func_ov029_021fff50.cpp:
+    complete
+    .text       start:0x021fff50 end:0x021fff60
+
+src/auto/func_ov029_021fff60.cpp:
+    complete
+    .text       start:0x021fff60 end:0x021fff70

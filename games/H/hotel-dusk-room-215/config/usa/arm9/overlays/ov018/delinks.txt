@@ -115,3 +115,15 @@ src/data/ov018_rodata_021fe6f0.c:
 src/data/ov018_rodata_021fe750.c:
     complete
     .rodata     start:0x021fe750 end:0x021fe780
+
+src/auto/func_ov018_021fd140.c:
+    complete
+    .text       start:0x021fd140 end:0x021fd16c
+
+src/auto/func_ov018_021fe6d0.cpp:
+    complete
+    .text       start:0x021fe6d0 end:0x021fe6e0
+
+src/auto/func_ov018_021fe6e0.cpp:
+    complete
+    .text       start:0x021fe6e0 end:0x021fe6f0

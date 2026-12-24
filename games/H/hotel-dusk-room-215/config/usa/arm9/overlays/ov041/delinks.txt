@@ -224,3 +224,35 @@ src/data/ov041_rodata_021fede0.c:
 src/data/ov041_ctor_021fef04.c:
     complete
     .ctor       start:0x021fef04 end:0x021fef08
+
+src/auto/func_ov041_021fda38.c:
+    complete
+    .text       start:0x021fda38 end:0x021fda98
+
+src/auto/func_ov041_021fed70.cpp:
+    complete
+    .text       start:0x021fed70 end:0x021fed80
+
+src/auto/func_ov041_021fed80.cpp:
+    complete
+    .text       start:0x021fed80 end:0x021fed90
+
+src/auto/func_ov041_021fed90.cpp:
+    complete
+    .text       start:0x021fed90 end:0x021feda0
+
+src/auto/func_ov041_021feda0.cpp:
+    complete
+    .text       start:0x021feda0 end:0x021fedb0
+
+src/auto/func_ov041_021fedb0.cpp:
+    complete
+    .text       start:0x021fedb0 end:0x021fedc0
+
+src/auto/func_ov041_021fedc0.cpp:
+    complete
+    .text       start:0x021fedc0 end:0x021fedd0
+
+src/auto/func_ov041_021fedd0.cpp:
+    complete
+    .text       start:0x021fedd0 end:0x021fede0

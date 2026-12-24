@@ -208,3 +208,15 @@ src/data/ov004_rodata_02203fd8.c:
 src/data/ov004_ctor_022040bc.c:
     complete
     .ctor       start:0x022040bc end:0x022040c0
+
+src/auto/func_ov004_021fd618.c:
+    complete
+    .text       start:0x021fd618 end:0x021fd644
+
+src/auto/func_ov004_02203f40.cpp:
+    complete
+    .text       start:0x02203f40 end:0x02203f50
+
+src/auto/func_ov004_02203f50.cpp:
+    complete
+    .text       start:0x02203f50 end:0x02203f60

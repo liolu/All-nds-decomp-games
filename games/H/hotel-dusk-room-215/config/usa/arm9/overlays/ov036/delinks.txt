@@ -90,3 +90,15 @@ src/data/ov036_data_021fd408.c:
 src/data/ov036_data_021fd414.c:
     complete
     .data       start:0x021fd414 end:0x021fd420
+
+src/auto/func_ov036_021fd1e4.c:
+    complete
+    .text       start:0x021fd1e4 end:0x021fd210
+
+src/auto/func_ov036_021fd2dc.cpp:
+    complete
+    .text       start:0x021fd2dc end:0x021fd2ec
+
+src/auto/func_ov036_021fd2ec.cpp:
+    complete
+    .text       start:0x021fd2ec end:0x021fd2fc

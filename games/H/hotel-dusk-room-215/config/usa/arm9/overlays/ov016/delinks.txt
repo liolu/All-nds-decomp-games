@@ -128,3 +128,15 @@ src/data/ov016_rodata_021ff584.c:
 src/data/ov016_ctor_021ff650.c:
     complete
     .ctor       start:0x021ff650 end:0x021ff654
+
+src/auto/func_ov016_021fd440.c:
+    complete
+    .text       start:0x021fd440 end:0x021fd46c
+
+src/auto/func_ov016_021ff564.cpp:
+    complete
+    .text       start:0x021ff564 end:0x021ff574
+
+src/auto/func_ov016_021ff574.cpp:
+    complete
+    .text       start:0x021ff574 end:0x021ff584

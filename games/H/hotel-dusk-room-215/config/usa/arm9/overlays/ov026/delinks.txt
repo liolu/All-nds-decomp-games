@@ -223,3 +223,31 @@ src/data/ov026_data_021fefc8.c:
 src/data/ov026_ctor_021fed08.c:
     complete
     .ctor       start:0x021fed08 end:0x021fed0c
+
+src/auto/func_ov026_021fdc24.c:
+    complete
+    .text       start:0x021fdc24 end:0x021fdc6c
+
+src/auto/func_ov026_021feb80.cpp:
+    complete
+    .text       start:0x021feb80 end:0x021feb90
+
+src/auto/func_ov026_021feb90.cpp:
+    complete
+    .text       start:0x021feb90 end:0x021feba0
+
+src/auto/func_ov026_021feba0.cpp:
+    complete
+    .text       start:0x021feba0 end:0x021febb0
+
+src/auto/func_ov026_021febb0.cpp:
+    complete
+    .text       start:0x021febb0 end:0x021febc0
+
+src/auto/func_ov026_021febc0.cpp:
+    complete
+    .text       start:0x021febc0 end:0x021febd0
+
+src/auto/func_ov026_021febd0.cpp:
+    complete
+    .text       start:0x021febd0 end:0x021febe0

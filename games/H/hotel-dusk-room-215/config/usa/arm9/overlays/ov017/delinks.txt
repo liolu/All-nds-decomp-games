@@ -132,3 +132,15 @@ src/data/ov017_rodata_021fe37c.c:
 src/data/ov017_ctor_021fe3e4.c:
     complete
     .ctor       start:0x021fe3e4 end:0x021fe3e8
+
+src/auto/func_ov017_021fd3a0.c:
+    complete
+    .text       start:0x021fd3a0 end:0x021fd3cc
+
+src/auto/func_ov017_021fe2d0.cpp:
+    complete
+    .text       start:0x021fe2d0 end:0x021fe2e0
+
+src/auto/func_ov017_021fe2e0.cpp:
+    complete
+    .text       start:0x021fe2e0 end:0x021fe2f0

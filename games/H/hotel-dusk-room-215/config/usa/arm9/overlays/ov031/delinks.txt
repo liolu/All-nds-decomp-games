@@ -171,3 +171,27 @@ src/data/ov031_data_021fe194.c:
 src/data/ov031_ctor_021fdfa0.c:
     complete
     .ctor       start:0x021fdfa0 end:0x021fdfa4
+
+src/auto/func_ov031_021fd700.c:
+    complete
+    .text       start:0x021fd700 end:0x021fd72c
+
+src/auto/func_ov031_021fdf04.cpp:
+    complete
+    .text       start:0x021fdf04 end:0x021fdf14
+
+src/auto/func_ov031_021fdf14.cpp:
+    complete
+    .text       start:0x021fdf14 end:0x021fdf24
+
+src/auto/func_ov031_021fdf24.cpp:
+    complete
+    .text       start:0x021fdf24 end:0x021fdf34
+
+src/auto/func_ov031_021fdf34.cpp:
+    complete
+    .text       start:0x021fdf34 end:0x021fdf44
+
+src/auto/func_ov031_021fdf44.cpp:
+    complete
+    .text       start:0x021fdf44 end:0x021fdf54

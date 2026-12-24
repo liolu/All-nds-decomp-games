@@ -143,3 +143,31 @@ src/data/ov032_data_021fe7c8.c:
 src/data/ov032_ctor_021fe634.c:
     complete
     .ctor       start:0x021fe634 end:0x021fe638
+
+src/auto/func_ov032_021fd3f8.c:
+    complete
+    .text       start:0x021fd3f8 end:0x021fd458
+
+src/auto/func_ov032_021fe54c.cpp:
+    complete
+    .text       start:0x021fe54c end:0x021fe55c
+
+src/auto/func_ov032_021fe55c.cpp:
+    complete
+    .text       start:0x021fe55c end:0x021fe56c
+
+src/auto/func_ov032_021fe56c.cpp:
+    complete
+    .text       start:0x021fe56c end:0x021fe57c
+
+src/auto/func_ov032_021fe57c.cpp:
+    complete
+    .text       start:0x021fe57c end:0x021fe58c
+
+src/auto/func_ov032_021fe58c.cpp:
+    complete
+    .text       start:0x021fe58c end:0x021fe59c
+
+src/auto/func_ov032_021fe59c.cpp:
+    complete
+    .text       start:0x021fe59c end:0x021fe5ac

@@ -184,3 +184,19 @@ src/data/ov033_rodata_021ffbb4.c:
 src/data/ov033_ctor_021ffd18.c:
     complete
     .ctor       start:0x021ffd18 end:0x021ffd1c
+
+src/auto/func_ov033_021fd334.c:
+    complete
+    .text       start:0x021fd334 end:0x021fd360
+
+src/auto/func_ov033_021ffb94.cpp:
+    complete
+    .text       start:0x021ffb94 end:0x021ffba4
+
+src/auto/func_ov033_021ffba4.cpp:
+    complete
+    .text       start:0x021ffba4 end:0x021ffbb4
+
+src/auto/func_ov033_021fcb40.c:
+    complete
+    .text       start:0x021fcb40 end:0x021fcb98
