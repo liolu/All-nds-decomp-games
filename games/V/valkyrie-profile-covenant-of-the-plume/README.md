@@ -9,11 +9,11 @@ From the root of All-nds-decomp-games:
 ## Progress
 
 <!-- progress:start -->
-`█████░░░░░░░░░░░░░░░` **26.07%** of the code matched · data 0.00% · 4176/6432 functions
+`█████░░░░░░░░░░░░░░░` **27.47%** of the code matched · data 0.00% · 4292/6432 functions
 
 | Part of the code | Files | Functions | Share of all code |
 |---|---|---|---|
-| Auto-matched (raw m2c output, to clean up) | 4176 | 4176/4176 | 26.07% |
+| Auto-matched (raw m2c output, to clean up) | 4292 | 4292/4292 | 27.47% |
 
 *Updated 2026-12-24 by `python ../../../tools/match.py progress` ([DS Decomp Studio](https://github.com/liolu/ds-decomp-studio)). A function counts only when it compiles to the exact same bytes and the ROM still rebuilds byte for byte.*
 <!-- progress:end -->
