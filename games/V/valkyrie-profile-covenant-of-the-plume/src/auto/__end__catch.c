@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-void func_0201f6d8(void *arg0) {
+void __end__catch(void *arg0) {
     M2C_UNK (*temp_r2)(s32, M2C_UNK);
     s32 temp_r1;
 

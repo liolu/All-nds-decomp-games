@@ -812,3 +812,69 @@ src/auto/func_ov008_020d036c.cpp 2.0/sp2p2
 src/auto/func_ov009_020c713c.c 2.0/sp2p2
 src/auto/func_ov009_020c7198.c 2.0/sp2p2
 src/auto/func_ov009_020c745c.c 2.0/sp2p2
+src/auto/func_0202314c.c 2.0/sp2p2
+src/auto/func_0202381c.c 2.0/sp2p2
+src/auto/func_02024314.c 2.0/sp2p2
+src/auto/func_020246a4.c 2.0/sp2p2
+src/auto/func_02024eec.c 2.0/sp2p2 -flag no-opt_strength_reduction
+src/auto/func_02025320.c 2.0/sp2p2
+src/auto/func_020253e4.c 2.0/sp2p2
+src/auto/func_02025914.c 2.0/sp2p2
+src/auto/func_0207e1bc.c 2.0/sp2p2
+src/auto/func_0207e37c.c 2.0/sp2p2
+src/auto/func_0207efe8.c 2.0/sp2p2
+src/auto/func_0207f47c.c 2.0/sp2p2
+src/auto/func_0207f558.c 2.0/sp2p2
+src/auto/func_02080220.cpp 2.0/sp2p2
+src/auto/func_02080430.cpp 2.0/sp2p2
+src/auto/func_0208087c.cpp 2.0/sp2p2
+src/auto/func_02080fbc.c 2.0/sp2p2
+src/auto/func_020811a4.c 2.0/sp2p2
+src/auto/func_020812c0.c 2.0/sp2p2
+src/auto/func_020814ac.cpp 2.0/sp2p2
+src/auto/func_020820b0.c 2.0/sp2p2
+src/auto/func_02081708.cpp 2.0/sp2p2 -Cpp_exceptions on
+src/auto/func_020029b8.c 2.0/sp2p2
+src/auto/func_02002ab0.c 2.0/sp2p2
+src/auto/func_02015720.c 2.0/sp2p2
+src/auto/func_02015f18.c 2.0/sp2p2
+src/auto/func_02020050.c 2.0/sp2p2
+src/auto/func_020200a4.c 2.0/sp2p2
+src/auto/func_02020910.c 2.0/sp2p2
+src/auto/func_0202096c.c 2.0/sp2p2
+src/auto/func_020228b0.c 2.0/sp2p2
+src/auto/func_02022b48.c 2.0/sp2p2
+src/auto/func_02025768.c 2.0/sp2p2
+src/auto/func_020257d0.c 2.0/sp2p2
+src/auto/func_0202fb20.c 2.0/sp2p2
+src/auto/func_0202fd14.cpp 2.0/sp2p2
+src/auto/func_0203c3d8.c 2.0/sp2p2
+src/auto/func_0203c5a8.c 2.0/sp2p2
+src/auto/func_02049e24.cpp 2.0/sp2p2
+src/auto/func_02049ec0.cpp 2.0/sp2p2
+src/auto/func_020641a8.c 2.0/sp2p2
+src/auto/func_020641f8.c 2.0/sp2p2
+src/auto/func_0206aa44.c 2.0/sp2p2
+src/auto/func_0206aa94.c 2.0/sp2p2
+src/auto/func_ov002_020e898c.c 2.0/sp2p2
+src/auto/func_ov002_020e89e4.c 2.0/sp2p2
+src/auto/func_ov002_020ea6f4.c 2.0/sp2p2
+src/auto/func_ov002_020ea858.c 2.0/sp2p2
+src/auto/func_ov003_020c2a2c.c 2.0/sp2p2
+src/auto/func_ov003_020c75d0.c 2.0/sp2p2
+src/auto/func_ov003_020cde30.c 2.0/sp2p2
+src/auto/func_ov003_020d2024.cpp 2.0/sp2p2 -Cpp_exceptions on
+src/auto/func_ov003_020d32e0.c 2.0/sp2p2
+src/auto/func_ov005_020bfe74.c 2.0/sp2p2
+src/auto/func_ov005_020c0038.c 2.0/sp2p2
+src/auto/func_ov006_020dccb4.cpp 2.0/sp2p2 -Cpp_exceptions on
+src/auto/func_ov006_020ed0ec.c 2.0/sp2p2
+src/auto/func_ov008_020c5148.c 2.0/sp2p2
+src/auto/func_ov008_020c6738.c 2.0/sp2p2
+src/auto/func_ov008_020c679c.c 2.0/sp2p2
+src/auto/func_ov009_020be61c.c 2.0/sp2p2
+src/auto/func_ov009_020be680.c 2.0/sp2p2
+src/auto/func_ov009_020c6aa4.cpp 2.0/sp2p2
+src/auto/func_ov009_020c6b14.cpp 2.0/sp2p2
+src/auto/func_0201fa10.cpp 2.0/sp2p2 -Cpp_exceptions on
+src/auto/func_0201faa0.cpp 2.0/sp2p2 -Cpp_exceptions on
