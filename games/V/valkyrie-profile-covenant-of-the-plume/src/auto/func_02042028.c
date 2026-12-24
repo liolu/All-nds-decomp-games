@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-s32 func_0201d7e4();                        /* extern */
+s32 _s32_div_f();                        /* extern */
 M2C_UNK func_02040830();                            /* extern */
 M2C_UNK func_02040840();                            /* extern */
 
@@ -19,7 +19,7 @@ void func_02042028(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x50) = 0;
     M2C_FIELD(arg0, s8 *, 1)     = 1;
     M2C_FIELD(arg0, s32 *, 0x64) =
-        (s32) (M2C_FIELD(arg0, s32 *, 0x64) + func_0201d7e4(M2C_FIELD(arg0, s32 *, 0x74), M2C_FIELD(arg0, s32 *, 0x58)));
+        (s32) (M2C_FIELD(arg0, s32 *, 0x64) + _s32_div_f(M2C_FIELD(arg0, s32 *, 0x74), M2C_FIELD(arg0, s32 *, 0x58)));
     M2C_FIELD(arg0, s32 *, 0x68) = (s32) M2C_FIELD(arg0, s32 *, 0x74);
     M2C_FIELD(arg0, s32 *, 0x6C) = 0;
     func_02040840();

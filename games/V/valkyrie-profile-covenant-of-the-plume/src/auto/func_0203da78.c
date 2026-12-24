@@ -1,7 +1,7 @@
 /* compiler: 2.0/sp1p5 -flag no-opt_arithtransformation */
 #include "m2c.h"
 
-s32 func_0201d7e4(s32, s32);                        /* extern */
+s32 _s32_div_f(s32, s32);                        /* extern */
 M2C_UNK func_0203a84c(M2C_UNK *);                   /* extern */
 s32 func_0203bd8c(s32);                             /* extern */
 s32 func_0203be50(s32);                             /* extern */
@@ -38,7 +38,7 @@ void func_0203da78(void *arg0, s8 arg1) {
                 M2C_FIELD(arg0, s32 *, 0xC0) = 0;
             } else {
                 M2C_FIELD(arg0, s32 *, 0xC0) =
-                    (s32) ((temp_r8 * func_0201d7e4(temp_r5 - (temp_r4 << 0xB), temp_r8)) + (temp_r4 << 0xB));
+                    (s32) ((temp_r8 * _s32_div_f(temp_r5 - (temp_r4 << 0xB), temp_r8)) + (temp_r4 << 0xB));
             }
         }
     }
