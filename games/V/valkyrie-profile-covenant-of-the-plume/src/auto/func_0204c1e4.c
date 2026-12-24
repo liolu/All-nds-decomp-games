@@ -1,9 +1,9 @@
 #include "m2c.h"
 
-s32 func_0201c4dc();                        /* extern */
-M2C_UNK func_0201cc78();                    /* extern */
-s32 func_0201d0b4();                                /* extern */
-s32 func_0201d130();                         /* extern */
+s32 _fadd();                        /* extern */
+M2C_UNK _fdiv();                    /* extern */
+s32 _ffix();                                /* extern */
+s32 _ffltu();                         /* extern */
 M2C_UNK func_02048f40();                    /* extern */
 M2C_UNK func_02048f70();                    /* extern */
 s32 *func_0204c2a0();                               /* extern */
@@ -23,8 +23,8 @@ void func_0204c1e4(s32 arg0, M2C_UNK arg1, M2C_UNK arg2) {
         return;
     }
     temp_r4 = func_0204c2a0();
-    func_0201cc78(func_0201c4dc(0x4184CCCD, func_0201d130(arg2)), 0x4185999A);
-    func_02048f40(*temp_r4, func_0201d0b4());
-    func_0201cc78(func_0201c4dc(0x4184CCCD, func_0201d130(arg1)), 0x4185999A);
-    func_02048f70(*temp_r4, func_0201d0b4());
+    _fdiv(_fadd(0x4184CCCD, _ffltu(arg2)), 0x4185999A);
+    func_02048f40(*temp_r4, _ffix());
+    _fdiv(_fadd(0x4184CCCD, _ffltu(arg1)), 0x4185999A);
+    func_02048f70(*temp_r4, _ffix());
 }

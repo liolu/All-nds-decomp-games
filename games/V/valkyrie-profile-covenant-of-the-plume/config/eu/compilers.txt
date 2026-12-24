@@ -235,3 +235,27 @@ src/auto/func_ov009_020c7a60.cpp 2.0/sp1p5
 src/auto/func_ov009_020c7a70.cpp 2.0/sp1p5
 src/auto/func_ov009_020c7a80.cpp 2.0/sp1p5
 src/auto/func_ov009_020c7a90.cpp 2.0/sp1p5
+src/auto/func_ov006_020d3728.c 2.0/sp2p2
+src/auto/func_020517e4.c 2.0/sp2p2
+src/auto/func_020519bc.c 2.0/sp2p2
+src/auto/func_ov003_020d03cc.c 2.0/sp2p2
+src/auto/func_ov006_020da618.c 2.0/sp2p2
+src/auto/func_ov009_020c54d4.c 2.0/sp2p2 -flag no-opt_propagation
+src/auto/func_ov009_020c6298.c 2.0/sp2p2 -flag no-opt_propagation
+src/auto/func_ov002_020d6c34.c 2.0/sp2p2
+src/auto/func_ov002_020d7a88.c 2.0/sp2p2
+src/auto/func_ov002_020d8824.c 2.0/sp2p2
+src/auto/func_02051d30.c 2.0/sp2p2 -flag no-opt_arithtransformation
+src/auto/func_020522e8.cpp 2.0/sp2p2
+src/auto/func_02052aac.cpp 2.0/sp2p2
+src/auto/func_02052f14.cpp 2.0/sp2p2
+src/auto/func_02053618.cpp 2.0/sp2p2
+src/auto/func_02053fbc.c 2.0/sp2p2
+src/auto/func_02054f78.cpp 2.0/sp2p2
+src/auto/func_02055bc4.cpp 2.0/sp2p2 -flag no-opt_propagation
+src/auto/func_02055e70.cpp 2.0/sp2p2 -flag no-opt_common_subs
+src/auto/func_02056240.c 2.0/sp2p2
+src/auto/func_02028254.c 2.0/sp2p2
+src/auto/func_0202c32c.c 2.0/sp2p2
+src/auto/func_0203f5dc.c 2.0/sp2p2
+src/auto/func_0203f92c.c 2.0/sp2p2

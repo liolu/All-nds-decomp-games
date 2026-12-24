@@ -1,0 +1,57 @@
+#include "m2c.h"
+
+s32 func_02000fd0();
+extern u16 data_020b8258;
+
+void func_0207c054(void *arg0) {
+    s32 temp_r0_2;
+    s32 temp_r1;
+    s32 var_r0;
+    s32 var_r0_2;
+    s32 var_r2;
+    s32 var_r3;
+    s32 temp_r0;
+
+loop_1:
+    temp_r0 = M2C_FIELD(arg0, u8 *, 0x115);
+    switch (temp_r0) {                              /* irregular */
+        case 1:
+            temp_r1   = M2C_FIELD(arg0, s32 *, 0x104);
+            temp_r0_2 = M2C_FIELD(arg0, s32 *, 0x108);
+            if (temp_r1 == temp_r0_2) {
+                M2C_FIELD(arg0, u8 *, 0x115) = 0U;
+            } else {
+                if (temp_r1 < temp_r0_2) {
+                    M2C_FIELD(arg0, u8 *, 0x115) = 2U;
+                    var_r0                       = temp_r0_2 - temp_r1;
+                } else {
+                    M2C_FIELD(arg0, u8 *, 0x115) = 3U;
+                    var_r0                       = temp_r1 - temp_r0_2;
+                }
+                var_r0_2 = func_02000fd0(var_r0, (s32) M2C_FIELD(arg0, s16 *, 0x110));
+                if (var_r0_2 == 0) {
+                    var_r0_2 = 1;
+                }
+                M2C_FIELD(arg0, s32 *, 0x10C) = var_r0_2;
+                goto loop_1;
+            }
+            break;
+        case 2:
+            var_r3 = (M2C_FIELD(arg0, s32 *, 0x10C) * data_020b8258) + M2C_FIELD(arg0, s32 *, 0x104);
+            if (var_r3 >= M2C_FIELD(arg0, s32 *, 0x108)) {
+                var_r3                       = M2C_FIELD(arg0, s32 *, 0x108);
+                M2C_FIELD(arg0, u8 *, 0x115) = 0U;
+            }
+            M2C_FIELD(arg0, s32 *, 0x104) = var_r3;
+            break;
+        case 3:
+            var_r2 = M2C_FIELD(arg0, s32 *, 0x104) - (M2C_FIELD(arg0, s32 *, 0x10C) * data_020b8258);
+            if (var_r2 <= M2C_FIELD(arg0, s32 *, 0x108)) {
+                var_r2                       = M2C_FIELD(arg0, s32 *, 0x108);
+                M2C_FIELD(arg0, u8 *, 0x115) = 0U;
+            }
+            M2C_FIELD(arg0, s32 *, 0x104) = var_r2;
+            break;
+    }
+    M2C_FIELD(arg0, s16 *, 0xA8) = (s16) M2C_FIELD(arg0, s32 *, 0x104);
+}
