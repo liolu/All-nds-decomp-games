@@ -1,7 +1,7 @@
 #include "m2c.h"
+extern u8 data_02105ad0[];
 extern u8 data_ov003_020ada54[];
 extern u8 data_02105ae4[];
-extern u8 data_02105ae3[];
 extern u8 data_02105ae6[];
 extern u8 data_ov003_020ada94[];
 extern u8 data_02105aec[];
@@ -59,6 +59,13 @@ extern u8 data_ov003_020adf98[];
 extern u8 data_ov003_020adfb4[];
 extern u8 data_ov003_020adfd4[];
 extern u8 data_ov003_020adff4[];
-u32 data_020ee06c[10] = {(u32) &data_02105ae3, (u32) &data_02105ae4, (u32) &data_02105ae5, (u32) &data_02105ae6,
-                         (u32) &data_02105ae7, (u32) &data_02105ae8, (u32) &data_02105ae9, (u32) &data_02105aea,
-                         (u32) &data_02105aeb, (u32) &data_02105aec};
+u32 data_020ee06c[10] = {(u32) ((u8 *) &data_02105ad0 + 0x13),
+                         (u32) &data_02105ae4,
+                         (u32) &data_02105ae5,
+                         (u32) &data_02105ae6,
+                         (u32) &data_02105ae7,
+                         (u32) &data_02105ae8,
+                         (u32) &data_02105ae9,
+                         (u32) &data_02105aea,
+                         (u32) &data_02105aeb,
+                         (u32) &data_02105aec};

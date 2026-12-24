@@ -4,7 +4,7 @@
 typedef signed char s8;
 typedef long s32;
 typedef s32 M2C_UNK;
-extern M2C_UNK func_0201bcf8(M2C_UNK, M2C_UNK);
+extern M2C_UNK _s32_div_f(M2C_UNK, M2C_UNK);
 s32 func_020209c8(s32 arg0) {
     s32 temp_r1;
     s32 temp_r2;
@@ -16,5 +16,5 @@ s32 func_020209c8(s32 arg0) {
         return (*(s32 *) ((s8 *) (arg0) + (4)));
     }
     temp_r4 = (*(s32 *) ((s8 *) (arg0) + (0)));
-    return temp_r4 + func_0201bcf8(temp_r2 * ((*(s32 *) ((s8 *) (arg0) + (4))) - temp_r4), temp_r1);
+    return temp_r4 + _s32_div_f(temp_r2 * ((*(s32 *) ((s8 *) (arg0) + (4))) - temp_r4), temp_r1);
 }

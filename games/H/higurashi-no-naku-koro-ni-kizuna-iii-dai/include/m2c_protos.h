@@ -2269,19 +2269,19 @@ void func_02019244(M2C_UNK, M2C_UNK, M2C_UNK);
 M2C_UNK func_0201946c(M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_0201aa80
-void func_0201aa80(M2C_UNK, M2C_UNK);
+void _fadd(M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_0201ac9c
 void func_0201ac9c(void);
 #endif
 #ifndef M2C_SELF_func_0201b14c
-void func_0201b14c(M2C_UNK);
+void _fdiv(M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_0201b878
-void func_0201b878(M2C_UNK, M2C_UNK);
+void _fsub(M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_0201baf0
-void func_0201baf0(M2C_UNK, M2C_UNK);
+void _ll_mod(M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_0201c644
 void func_0201c644(void);

@@ -1,0 +1,11 @@
+/* compiler: 2.0/sp2p2  */
+/* func_020456ec from valkyrie-profile-covenant-of-the-plume/src/auto/func_020456ec.c (same code in another game of this
+ * workspace), reused by tools/donor_match.py */
+typedef signed char s8;
+typedef long s32;
+s32 func_02042884(void *arg0) {
+    if ((*(s32 *) ((s8 *) (arg0) + (0x1AC))) == 0xC) {
+        return 1;
+    }
+    return 0;
+}
