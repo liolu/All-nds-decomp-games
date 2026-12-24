@@ -312,8 +312,10 @@ from:0x020c1b44 kind:load to:0x020cef80 module:overlay(7)
 from:0x020c1b6c kind:load to:0x020cef80 module:overlay(7)
 from:0x020c1ba0 kind:arm_call to:0x020071c0 module:main
 from:0x020c1be0 kind:load to:0x020cef80 module:overlay(7)
+from:0x020c1be8 kind:load to:0x020c7cd0 module:overlay(7)
 from:0x020c1c1c kind:arm_call to:0x020071c0 module:main
 from:0x020c1c54 kind:load to:0x020cef80 module:overlay(7)
+from:0x020c1c58 kind:load to:0x020c5bd0 module:overlay(7)
 from:0x020c1c8c kind:arm_call to:0x020071c0 module:main
 from:0x020c1cc4 kind:load to:0x020cef80 module:overlay(7)
 from:0x020c1cc8 kind:load to:0x020ce938 module:overlay(7)
