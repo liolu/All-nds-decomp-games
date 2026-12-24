@@ -30610,3 +30610,159 @@ src/data/main_rodata_020e6e88.c:
 src/data/main_rodata_020e7020.c:
     complete
     .rodata     start:0x020e7020 end:0x020e7070
+
+src/data/main_data_020fc638.c:
+    complete
+    .data       start:0x020fc638 end:0x020fc650
+
+src/data/main_rodata_020e148c.c:
+    complete
+    .rodata     start:0x020e148c end:0x020e1490
+
+src/data/main_rodata_020e6840.c:
+    complete
+    .rodata     start:0x020e6840 end:0x020e6844
+
+src/data/main_bss_020fd840.c:
+    complete
+    .bss        start:0x020fd840 end:0x020fd85a
+
+src/data/main_bss_020fd85a.c:
+    complete
+    .bss        start:0x020fd85a end:0x020fd878
+
+src/data/main_bss_021076b8.c:
+    complete
+    .bss        start:0x021076b8 end:0x0210773a
+
+src/data/main_bss_0210773a.c:
+    complete
+    .bss        start:0x0210773a end:0x0210773b
+
+src/data/main_bss_0210773b.c:
+    complete
+    .bss        start:0x0210773b end:0x0210773e
+
+src/data/main_bss_0210773e.c:
+    complete
+    .bss        start:0x0210773e end:0x02107740
+
+src/data/main_bss_021f9554.c:
+    complete
+    .bss        start:0x021f9554 end:0x021f9556
+
+src/data/main_bss_021f9556.c:
+    complete
+    .bss        start:0x021f9556 end:0x021f9558
+
+src/data/main_bss_021f955c.c:
+    complete
+    .bss        start:0x021f955c end:0x021f955e
+
+src/data/main_bss_021f955e.c:
+    complete
+    .bss        start:0x021f955e end:0x021f9562
+
+src/data/main_bss_021f9562.c:
+    complete
+    .bss        start:0x021f9562 end:0x021f9566
+
+src/data/main_bss_021f9566.c:
+    complete
+    .bss        start:0x021f9566 end:0x021f9568
+
+src/data/main_bss_021f9568.c:
+    complete
+    .bss        start:0x021f9568 end:0x021f956a
+
+src/data/main_bss_021f956a.c:
+    complete
+    .bss        start:0x021f956a end:0x021f9570
+
+src/data/main_ctor_020e7070.c:
+    complete
+    .ctor       start:0x020e7070 end:0x020e7074
+
+src/data/main_ctor_020e7074.c:
+    complete
+    .ctor       start:0x020e7074 end:0x020e7078
+
+src/data/main_ctor_020e7078.c:
+    complete
+    .ctor       start:0x020e7078 end:0x020e707c
+
+src/data/main_ctor_020e707c.c:
+    complete
+    .ctor       start:0x020e707c end:0x020e7080
+
+src/data/main_ctor_020e7080.c:
+    complete
+    .ctor       start:0x020e7080 end:0x020e7084
+
+src/data/main_ctor_020e7084.c:
+    complete
+    .ctor       start:0x020e7084 end:0x020e7088
+
+src/data/main_ctor_020e7088.c:
+    complete
+    .ctor       start:0x020e7088 end:0x020e708c
+
+src/data/main_ctor_020e708c.c:
+    complete
+    .ctor       start:0x020e708c end:0x020e7090
+
+src/data/main_ctor_020e7090.c:
+    complete
+    .ctor       start:0x020e7090 end:0x020e7094
+
+src/data/main_ctor_020e7094.c:
+    complete
+    .ctor       start:0x020e7094 end:0x020e7098
+
+src/data/main_ctor_020e7098.c:
+    complete
+    .ctor       start:0x020e7098 end:0x020e709c
+
+src/data/main_ctor_020e709c.c:
+    complete
+    .ctor       start:0x020e709c end:0x020e70a0
+
+src/data/main_ctor_020e70a0.c:
+    complete
+    .ctor       start:0x020e70a0 end:0x020e70a4
+
+src/data/main_ctor_020e70a4.c:
+    complete
+    .ctor       start:0x020e70a4 end:0x020e70a8
+
+src/data/main_ctor_020e70a8.c:
+    complete
+    .ctor       start:0x020e70a8 end:0x020e70ac
+
+src/data/main_ctor_020e70ac.c:
+    complete
+    .ctor       start:0x020e70ac end:0x020e70b0
+
+src/data/main_ctor_020e70b0.c:
+    complete
+    .ctor       start:0x020e70b0 end:0x020e70b4
+
+src/data/main_ctor_020e70b4.c:
+    complete
+    .ctor       start:0x020e70b4 end:0x020e70b8
+
+src/data/main_ctor_020e70b8.c:
+    complete
+    .ctor       start:0x020e70b8 end:0x020e70bc
+
+src/data/main_ctor_020e70bc.c:
+    complete
+    .ctor       start:0x020e70bc end:0x020e70c0
+
+src/data/main_ctor_020e70c0.c:
+    complete
+    .ctor       start:0x020e70c0 end:0x020e70c4
+
+src/data/main_ctor_020e70c4.c:
+    complete
+    .ctor       start:0x020e70c4 end:0x020e70c8

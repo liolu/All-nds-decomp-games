@@ -280,3 +280,7 @@ src/data/ov028_rodata_02202afc.c:
 src/data/ov028_rodata_02202b7c.c:
     complete
     .rodata     start:0x02202b7c end:0x02202bc4
+
+src/data/ov028_ctor_02202e30.c:
+    complete
+    .ctor       start:0x02202e30 end:0x02202e34

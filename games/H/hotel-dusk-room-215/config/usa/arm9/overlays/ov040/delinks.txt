@@ -204,3 +204,7 @@ src/data/ov040_rodata_02201adc.c:
 src/data/ov040_rodata_02201b6c.c:
     complete
     .rodata     start:0x02201b6c end:0x02201b7c
+
+src/data/ov040_ctor_02201bc8.c:
+    complete
+    .ctor       start:0x02201bc8 end:0x02201bcc

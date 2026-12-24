@@ -156,3 +156,11 @@ src/data/ov006_rodata_02200d24.c:
 src/data/ov006_rodata_02200d6c.c:
     complete
     .rodata     start:0x02200d6c end:0x02200db4
+
+src/data/ov006_rodata_02200cd0.c:
+    complete
+    .rodata     start:0x02200cd0 end:0x02200cdc
+
+src/data/ov006_ctor_02200e00.c:
+    complete
+    .ctor       start:0x02200e00 end:0x02200e04

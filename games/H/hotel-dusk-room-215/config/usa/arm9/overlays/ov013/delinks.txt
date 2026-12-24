@@ -280,3 +280,11 @@ src/data/ov013_data_02201eb4.c:
 src/data/ov013_rodata_02201968.c:
     complete
     .rodata     start:0x02201968 end:0x02201a58
+
+src/data/ov013_rodata_0220195c.c:
+    complete
+    .rodata     start:0x0220195c end:0x02201968
+
+src/data/ov013_ctor_02201b14.c:
+    complete
+    .ctor       start:0x02201b14 end:0x02201b18

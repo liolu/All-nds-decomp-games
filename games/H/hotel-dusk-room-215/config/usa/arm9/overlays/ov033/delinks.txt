@@ -176,3 +176,11 @@ src/data/ov033_rodata_021ffbb8.c:
 src/data/ov033_rodata_021ffbe8.c:
     complete
     .rodata     start:0x021ffbe8 end:0x021ffc18
+
+src/data/ov033_rodata_021ffbb4.c:
+    complete
+    .rodata     start:0x021ffbb4 end:0x021ffbb8
+
+src/data/ov033_ctor_021ffd18.c:
+    complete
+    .ctor       start:0x021ffd18 end:0x021ffd1c

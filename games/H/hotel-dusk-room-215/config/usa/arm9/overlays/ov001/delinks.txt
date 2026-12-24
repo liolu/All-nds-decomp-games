@@ -120,3 +120,11 @@ src/data/ov001_rodata_021fe718.c:
 src/data/ov001_rodata_021fe72c.c:
     complete
     .rodata     start:0x021fe72c end:0x021fe738
+
+src/data/ov001_rodata_021fe6fc.c:
+    complete
+    .rodata     start:0x021fe6fc end:0x021fe700
+
+src/data/ov001_ctor_021fe784.c:
+    complete
+    .ctor       start:0x021fe784 end:0x021fe788

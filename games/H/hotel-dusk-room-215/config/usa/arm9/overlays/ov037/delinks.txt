@@ -187,3 +187,7 @@ src/data/ov037_data_021fe350.c:
 src/data/ov037_data_021fe358.c:
     complete
     .data       start:0x021fe358 end:0x021fe360
+
+src/data/ov037_ctor_021fe13c.c:
+    complete
+    .ctor       start:0x021fe13c end:0x021fe140
