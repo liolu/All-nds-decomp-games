@@ -531,7 +531,7 @@ src/donor/func_02013ef4.c 2.0/sp1p5
 src/donor/func_02013f50.c 2.0/sp1p5
 src/donor/func_020143b0.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
 src/donor/func_020143f0.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
-src/donor/func_02014aec.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/_s32_div_f.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
 src/donor/func_020151ac.c 2.0/sp1p5
 src/donor/func_0201525c.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
 src/donor/func_02015cd8.c 2.0/sp1p5
@@ -1094,3 +1094,110 @@ src/donor/func_020b952c.c 2.0/sp1p5
 src/donor/func_020ba2c4.c 2.0/sp1p5
 src/donor/func_020ba3c8.c 2.0/sp1p5
 src/donor/func_020bb330.cpp 2.0/sp1p5 -O4,p -ipa file -inline on,noauto
+src/donor/_Z24EnableSpecificInterruptsj.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
+src/donor/_Z24SetDMACompletionCallbackiPFviEi.cpp 1.2/sp2p3 -O4,p -inline on,noauto
+src/donor/func_0200cf1c.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
+src/donor/_dmul.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
+src/donor/_dls.c 2.0/sp1p5
+src/donor/_deq.c 2.0/sp1p5
+src/donor/_fgr.c 2.0/sp1p5
+src/donor/_ffix.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/_ffltu.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/_fmul.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/_Z25RenderModelFromRenderDataP18ModelRenderContext.cpp 1.2/sp2p3 -O4,p -inline on,noauto
+src/donor/_Z28PopulateBitfieldFromAnimDataPjP13AnimationData.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
+src/donor/_Z25SetUpRenderCommandHandlerP20RenderCommandHandlerP18ModelRenderContext.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
+src/donor/func_02061be0.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/_ZN6Random5RandAEm.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/auto/func_02004b60.c 1.2/sp2p3
+src/auto/func_02006868.c 1.2/sp2p3
+src/auto/func_02006a04.c 1.2/sp2p3
+src/auto/func_02006eb0.c 1.2/sp2p3
+src/auto/func_0200e2fc.c 1.2/sp2p3
+src/auto/func_0200ef4c.c 1.2/sp2p3
+src/auto/func_0200f244.c 1.2/sp2p3
+src/auto/func_02017500.c 1.2/sp2p3
+src/auto/func_02017528.c 1.2/sp2p3
+src/auto/func_02017bec.c 1.2/sp2p3
+src/auto/func_0202cfc0.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/auto/func_0202da60.c 2.0/sp1p5 -O4,s
+src/auto/func_0202e718.c 2.0/sp1p5 -O4,s
+src/auto/func_0202ea5c.c 1.2/sp2p3
+src/auto/func_02030060.c 2.0/sp1p5 -O4,s
+src/auto/func_02030098.c 2.0/sp1p5 -O4,s
+src/auto/func_0203270c.c 2.0/sp1p5 -O4,s
+src/auto/func_02032b1c.c 2.0/sp1p5 -O4,s
+src/auto/func_02039d38.c 2.0/sp1p5 -O4,s
+src/auto/func_0203c2d8.c 2.0/sp1p5 -flag no-opt_rebuildconditionals
+src/auto/func_0203fa5c.c 2.0/sp1p5 -O4,s
+src/auto/func_0203fab8.c 2.0/sp1p5 -O4,s
+src/auto/func_02041354.c 2.0/sp1p5 -O4,s
+src/auto/func_020415d4.c 2.0/sp1p5 -O2,p
+src/auto/func_020457fc.c 2.0/sp1p5 -flag no-opt_common_subs
+src/auto/func_02046530.c 2.0/sp1p5 -flag opt_repositioncode
+src/auto/func_02048450.c 2.0/sp1p5 -O4,s
+src/auto/func_02048498.c 2.0/sp1p5 -O4,s
+src/auto/func_02048d6c.c 2.0/sp1p5 -O4,s
+src/auto/func_02048d9c.c 2.0/sp1p5 -O4,s
+src/auto/func_02048f3c.c 2.0/sp1p5 -O4,s
+src/auto/func_0204bc74.c 2.0/sp1p5 -flag no-opt_common_subs
+src/auto/func_0204bcb8.c 2.0/sp1p5 -flag no-opt_common_subs
+src/auto/func_0204c46c.c 2.0/sp1p5 -O4,s
+src/auto/func_0204c6c4.c 2.0/sp1p5 -flag no-opt_rebuildlogicals
+src/auto/func_0205104c.c 2.0/sp1p5 -flag no-opt_common_subs
+src/auto/func_020510fc.c 2.0/sp1p5 -flag no-opt_common_subs
+src/auto/func_0205147c.c 2.0/sp1p5 -O4,s
+src/auto/func_02054f34.c 2.0/sp1p5 -O4,s
+src/auto/func_020593b8.c 1.2/sp2p3 -O4,s
+src/auto/func_0205ca50.c 2.0/sp1p5 -O4,s
+src/auto/func_0205ce6c.c 2.0/sp1p5 -O4,s
+src/auto/func_0205ce9c.c 2.0/sp1p5 -O4,s
+src/auto/func_0205ced8.c 2.0/sp1p5 -O2,p
+src/auto/func_0205d528.c 2.0/sp1p5 -O4,s
+src/auto/func_0205d608.c 2.0/sp1p5 -O4,s
+src/auto/func_0205d660.c 2.0/sp1p5 -O2,p
+src/auto/func_0205d73c.c 2.0/sp1p5 -O4,s
+src/auto/func_0205d9fc.c 2.0/sp1p5 -O4,s
+src/auto/func_0205e574.c 2.0/sp1p5 -O4,s
+src/auto/func_020615a4.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/auto/func_0206b21c.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/auto/func_0206b904.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/auto/func_0206b984.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/auto/func_0206cb88.c 2.0/sp1p5 -O4,s
+src/auto/func_0206d68c.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/auto/func_0206e550.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/auto/func_0206e7e4.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/auto/func_0206f4c8.c 2.0/sp1p5 -O4,s
+src/auto/func_0206f51c.c 2.0/sp1p5 -O2,p
+src/auto/func_02070660.c 2.0/sp1p5 -O4,s
+src/auto/func_02078650.c 2.0/sp1p5 -O2,p
+src/auto/func_020789e0.c 2.0/sp1p5 -O4,s
+src/auto/func_02078f5c.c 2.0/sp1p5 -flag no-opt_common_subs
+src/auto/func_0207987c.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/auto/func_02079cc8.c 2.0/sp1p5 -O2,p
+src/auto/func_0207b370.c 2.0/sp1p5 -O4,s
+src/auto/func_0207b3e0.c 2.0/sp1p5 -O4,s
+src/auto/func_0207b428.c 2.0/sp1p5 -O4,s
+src/auto/func_0207e848.c 2.0/sp1p5 -O4,s
+src/auto/func_0207e888.c 2.0/sp1p5 -O4,s
+src/auto/func_0207e8c8.c 2.0/sp1p5 -O4,s
+src/auto/func_0207e90c.c 2.0/sp1p5 -O4,s
+src/auto/func_0207ea24.c 2.0/sp1p5 -O4,s
+src/auto/func_02080cd4.c 2.0/sp1p5 -flag no-opt_rebuildlogicals
+src/auto/func_0208acb8.c 2.0/sp1p5 -flag no-opt_rebuildconditionals
+src/auto/func_0208e7a8.c 2.0/sp1p5 -O1,p
+src/auto/func_02092a0c.c 2.0/sp1p5 -flag no-opt_common_subs
+src/auto/func_02093484.c 2.0/sp1p5 -flag no-opt_strength_reduction
+src/auto/func_020939fc.c 2.0/sp1p5 -O1,p
+src/auto/func_02093a3c.c 2.0/sp1p5 -flag no-opt_common_subs
+src/auto/func_02097668.c 2.0/sp1p5 -flag opt_repositioncode
+src/auto/func_02099148.c 2.0/sp1p5 -O2,p
+src/auto/func_020991d8.c 2.0/sp1p5 -O2,p
+src/auto/func_0209b770.c 2.0/sp1p5 -flag no-opt_strength_reduction
+src/auto/func_0209dda0.c 2.0/sp1p5 -O1,p
+src/auto/func_020ab0a8.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/auto/func_020b3550.c 2.0/sp1p5 -O4,s
+src/auto/func_020b35a8.c 2.0/sp1p5 -O4,s
+src/auto/func_020b8ae0.c 2.0/sp1p5 -pid
+src/auto/WaitByLoop.c 2.0/sp1p5 -thumb
+src/auto/func_02000dfc.c 2.0/sp1p5 -thumb
