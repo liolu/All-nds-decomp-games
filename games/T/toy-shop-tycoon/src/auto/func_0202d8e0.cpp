@@ -1,0 +1,19 @@
+/* compiler: 2.0/sp1p5 -O1,s */
+#include "m2c.h"
+struct VC0 {
+    virtual void d0();
+    virtual void d1();
+    virtual void d2();
+    virtual void v();
+};
+extern "C" {
+void func_02038178(...);
+extern M2C_UNK data_0207d400;
+
+M2C_UNK **func_0202d8e0(M2C_UNK **arg0) {
+    *arg0 = &data_0207d400;
+    ((VC0 *) (arg0))->v();
+    func_02038178(arg0);
+    return (M2C_UNK **) (arg0);
+}
+}

@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK func_02005bbc();             /* extern */
+M2C_UNK _Z15CleanCacheRangePKvj();             /* extern */
 M2C_UNK func_02007e08();                            /* extern */
 M2C_UNK func_02007e1c();                            /* extern */
 
@@ -15,7 +15,7 @@ void func_02008878(void *arg0) {
             temp_r6                       = M2C_FIELD(var_r0, void **, 4);
             M2C_FIELD(var_r0, s32 *, 0)   = 0;
             M2C_FIELD(var_r0, void **, 4) = NULL;
-            func_02005bbc(var_r0, 8);
+            _Z15CleanCacheRangePKvj(var_r0, 8);
             var_r0 = temp_r6;
         } while (temp_r6 != NULL);
     }

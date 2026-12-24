@@ -2,8 +2,8 @@
 
 M2C_UNK func_02005430();                      /* extern */
 M2C_UNK func_02005aec();              /* extern */
-s32 func_02006bf4();                                /* extern */
-M2C_UNK func_02006c08();                         /* extern */
+s32 _Z20DisableIRQInterruptsv();                                /* extern */
+M2C_UNK _Z20SetIRQInterruptStatei();                         /* extern */
 extern M2C_UNK data_02081a8c;
 
 void func_0200595c(void *arg0) {
@@ -11,7 +11,7 @@ void func_0200595c(void *arg0) {
     void *temp_r0;
     void *temp_r7;
 
-    temp_r4 = func_02006bf4();
+    temp_r4 = _Z20DisableIRQInterruptsv();
     temp_r7 = M2C_FIELD(&data_02081a8c, void **, 4);
 loop_1:
     temp_r0 = M2C_FIELD(arg0, void **, 8);
@@ -27,5 +27,5 @@ loop_1:
         M2C_FIELD(temp_r7, void **, 0x84) = NULL;
         goto loop_1;
     }
-    func_02006c08(temp_r4);
+    _Z20SetIRQInterruptStatei(temp_r4);
 }

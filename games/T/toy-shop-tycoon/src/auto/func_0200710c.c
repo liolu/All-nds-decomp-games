@@ -1,7 +1,7 @@
 #include "m2c.h"
 
 M2C_UNK func_01ff8480(); /* extern */
-M2C_UNK func_02004930(M2C_UNK, M2C_UNK (*)(s32), s32); /* extern */
+M2C_UNK _Z24SetDMACompletionCallbackiPFviEi(M2C_UNK, M2C_UNK (*)(s32), s32); /* extern */
 M2C_UNK func_020071a4();                     /* extern */
 M2C_UNK func_0200730c(); /* extern */
 
@@ -16,7 +16,7 @@ void func_0200710c(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, u32 arg3, M2C_UNK (
     }
     func_020071a4(arg0);
     if (arg4 != NULL) {
-        func_02004930(arg0, arg4, arg5);
+        _Z24SetDMACompletionCallbackiPFviEi(arg0, arg4, arg5);
         func_01ff8480(arg0, arg1, arg2, (arg3 >> 2) | 0xC4000000);
         return;
     }

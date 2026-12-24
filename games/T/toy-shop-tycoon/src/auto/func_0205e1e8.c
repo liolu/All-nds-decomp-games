@@ -1,0 +1,11 @@
+/* compiler: 2.0/sp1p5 -O1,s */
+#include "m2c.h"
+
+void func_0202d660();
+extern M2C_UNK data_0207d024;
+
+M2C_UNK **func_0205e1e8(M2C_UNK **arg0) {
+    *arg0 = &data_0207d024;
+    func_0202d660(arg0);
+    return arg0;
+}

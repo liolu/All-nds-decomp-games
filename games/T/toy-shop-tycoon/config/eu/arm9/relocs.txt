@@ -1551,7 +1551,7 @@ from:0x02013e90 kind:arm_call to:0x02017ef4 module:main
 from:0x02013ea8 kind:arm_call to:0x02016d04 module:main
 from:0x02013ec4 kind:arm_call to:0x02018730 module:main
 from:0x02013edc kind:arm_call to:0x02018608 module:main
-from:0x02013ef4 kind:load to:0x0207a32d module:main
+from:0x02013ef4 kind:load to:0x0207a328 add:0x5 module:main
 from:0x02013ef8 kind:load to:0x0207a328 module:main
 from:0x02013efc kind:load to:0x0207a200 module:main
 from:0x02013f00 kind:load to:0x0207a180 module:main
@@ -1823,8 +1823,16 @@ from:0x02017318 kind:load to:0x0207b888 module:main
 from:0x0201731c kind:load to:0x0207b774 module:main
 from:0x02017450 kind:arm_call to:0x02015bf8 module:main
 from:0x02017460 kind:arm_call to:0x02015cb4 module:main
+from:0x02017478 kind:arm_branch to:0x02017f04 module:main
 from:0x02017ed8 kind:load to:0x02084fa0 module:main
+from:0x02017f00 kind:arm_branch to:0x0201747c module:main
+from:0x020182b0 kind:arm_branch to:0x0201898c module:main
+from:0x02018988 kind:arm_branch to:0x020182b4 module:main
+from:0x02018c04 kind:arm_branch to:0x02018c18 module:main
 from:0x02018c44 kind:arm_call to:0x02018e00 module:main
+from:0x02018c70 kind:arm_branch to:0x02018c7c module:main
+from:0x02018dc0 kind:arm_branch to:0x02018dcc module:main
+from:0x02018de0 kind:arm_branch to:0x02018c7c module:main
 from:0x02018de8 kind:arm_call to:0x02019014 module:main
 from:0x020197a4 kind:arm_call to:0x02019764 module:main
 from:0x020197f4 kind:arm_call to:0x02019750 module:main
@@ -5556,7 +5564,7 @@ from:0x02031b08 kind:load to:0x02085d8c module:main
 from:0x02031b0c kind:load to:0x02085d34 module:main
 from:0x02031b10 kind:load to:0x02085d58 module:main
 from:0x02031b14 kind:load to:0x02085d44 module:main
-from:0x02031b18 kind:load to:0x02085d46 module:main
+from:0x02031b18 kind:load to:0x02085d44 add:0x2 module:main
 from:0x02031b1c kind:load to:0x02085d3c module:main
 from:0x02031b20 kind:load to:0x0207e2c4 module:main
 from:0x02031b24 kind:load to:0x0207c808 module:main
@@ -14391,8 +14399,6 @@ from:0x02075584 kind:arm_call to:0x0201b0b0 module:main
 from:0x0207558c kind:load to:0x020953e8 module:main
 from:0x02075590 kind:load to:0x02026fe4 module:main
 from:0x02075594 kind:load to:0x020953dc module:main
-from:0x0207644c kind:load to:0x02080fdf module:main
-from:0x020786e4 kind:load to:0x0208f021 module:main
 from:0x0207a0dc kind:load to:0x02009154 module:main
 from:0x0207a0e0 kind:load to:0x02009180 module:main
 from:0x0207a0e4 kind:load to:0x020091ac module:main
