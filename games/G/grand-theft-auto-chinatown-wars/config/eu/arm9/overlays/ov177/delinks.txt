@@ -82,3 +82,15 @@ src/auto/func_ov177_02235b6c.c:
 src/auto/func_ov177_02234f10.c:
     complete
     .text       start:0x02234f10 end:0x022351d0
+
+src/auto/func_ov177_022354b4.c:
+    complete
+    .text       start:0x022354b4 end:0x022355dc
+
+src/auto/func_ov177_022355dc.c:
+    complete
+    .text       start:0x022355dc end:0x02235728
+
+src/auto/func_ov177_02235bd0.c:
+    complete
+    .text       start:0x02235bd0 end:0x02235c4c

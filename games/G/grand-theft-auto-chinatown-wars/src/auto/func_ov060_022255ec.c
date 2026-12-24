@@ -1,0 +1,81 @@
+/* compiler: 2.0/sp1p6 -thumb */
+#include "m2c.h"
+
+void func_020bcfa0();
+void func_020b785c();
+void func_02016c74();
+void func_020a3818();
+void func_020a6d30();
+void func_020b40d4();
+void func_020b7dd0();
+void func_020b7b9c();
+void func_020bceb8();
+void func_020abc28();
+void func_02016c68();
+void func_02002008();
+void func_02001970();
+void func_02001c34();
+void func_020a6e68();
+void func_020abd84();
+void func_020a1694();
+s32 func_020b40f4();
+void func_020abdb8();
+void func_020a723c();
+void func_020a6f74();
+void func_ov060_02224798();
+extern M2C_UNK data_021ebfe9;
+extern M2C_UNK data_ov060_02228894;
+extern M2C_UNK data_ov060_02228994;
+
+void func_ov060_022255ec(void *arg0, s32 arg1, s32 arg2) {
+    s32 sp64[3];
+    s32 sp58[3];
+    s32 sp4C[3];
+    s32 sp40[3];
+    s32 sp34[3];
+    s32 sp2C[2];
+    s32 sp24[2];
+    s32 sp20[1];
+    s32 sp1C[1];
+    s32 sp18[1];
+    s32 sp14[1];
+    s32 sp10[1];
+    s32 spC[1];
+    s32 sp8[1];
+    s32 temp_r1;
+
+    func_020bcfa0(sp2C, &data_021ebfe9, arg2, 0, 1, 0);
+    func_020b785c(arg0 + 0x24, sp2C);
+    func_02016c74(sp2C);
+    func_020a3818(sp64, (s32) ((M2C_UNK *) ((s8 *) &data_ov060_02228994 + (0xC * arg1))));
+    func_020a6d30(arg0 + 0x24, sp64, 0, 0);
+    func_020b40d4(arg0 + 0x24, *((M2C_UNK *) ((s8 *) &data_ov060_02228894 + (arg1 * 4))));
+    func_020b7dd0(arg0 + 0x24, 1);
+    func_020b7b9c(arg0 + 0x24, 1);
+    func_020bceb8(sp24, &data_021ebfe9, 0xA, 0);
+    func_020abc28(arg0 + 0x1C, sp24);
+    func_02016c68(sp24);
+    func_02002008(sp18, 0);
+    func_02001970(sp20, -0x3800);
+    func_02001970(sp1C, 0x800);
+    func_02001c34(sp4C, sp20, sp1C, sp18);
+    func_020a6e68(sp58, arg0 + 0x24, sp4C);
+    func_020abd84(arg0 + 0x1C, sp58, 1);
+    func_02002008(sp8, 2);
+    func_02002008(spC, 0);
+    func_02001970(sp14, -0x3800);
+    func_02001970(sp10, 0x800);
+    func_02001c34(sp34, sp14, sp10, spC);
+    func_020a6e68(sp40, arg0 + 0x24, sp34);
+    func_020a1694(arg0 + 0x34, sp40, sp8);
+    temp_r1                      = func_020b40f4(arg0 + 0x24) + 0x10E;
+    M2C_FIELD(arg0, s32 *, 0x2C) = temp_r1;
+    func_020abdb8(arg0 + 0x1C, temp_r1);
+    func_020a723c(arg0 + 0x1C, 1);
+    func_020a723c(arg0 + 0x24, 1);
+    func_020a6f74(arg0 + 0x1C, 1);
+    func_020a6f74(arg0 + 0x24, 1);
+    M2C_FIELD(arg0, s32 *, 0x30) = 0;
+    M2C_FIELD(arg0, s8 *, 0x3C)  = 0;
+    func_ov060_02224798(arg0);
+}

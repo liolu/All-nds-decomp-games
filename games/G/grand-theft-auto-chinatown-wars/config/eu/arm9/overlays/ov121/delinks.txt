@@ -118,3 +118,11 @@ src/auto/func_ov121_02236780.c:
 src/auto/func_ov121_02236854.c:
     complete
     .text       start:0x02236854 end:0x022368f8
+
+src/auto/func_ov121_022351ec.c:
+    complete
+    .text       start:0x022351ec end:0x02235350
+
+src/auto/func_ov121_02236628.c:
+    complete
+    .text       start:0x02236628 end:0x022366dc

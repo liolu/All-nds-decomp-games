@@ -528,3 +528,23 @@ src/auto/func_ov061_02223078.c:
 src/auto/func_ov061_02222114.c:
     complete
     .text       start:0x02222114 end:0x0222219c
+
+src/auto/func_ov061_02220c64.cpp:
+    complete
+    .text       start:0x02220c64 end:0x02220ca0
+
+src/auto/func_ov061_0222133c.cpp:
+    complete
+    .text       start:0x0222133c end:0x022213f0
+
+src/auto/func_ov061_02221800.c:
+    complete
+    .text       start:0x02221800 end:0x02221834
+
+src/auto/func_ov061_02221834.c:
+    complete
+    .text       start:0x02221834 end:0x02221910
+
+src/auto/func_ov061_022222e0.c:
+    complete
+    .text       start:0x022222e0 end:0x02222494

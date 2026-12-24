@@ -31,3 +31,23 @@ src/auto/func_ov155_02235d00.c:
 src/auto/func_ov155_02235ae8.c:
     complete
     .text       start:0x02235ae8 end:0x02235b20
+
+src/auto/func_ov155_02235888.cpp:
+    complete
+    .text       start:0x02235888 end:0x02235960
+
+src/auto/func_ov155_02235960.cpp:
+    complete
+    .text       start:0x02235960 end:0x02235a08
+
+src/auto/func_ov155_02235a08.cpp:
+    complete
+    .text       start:0x02235a08 end:0x02235ae8
+
+src/auto/func_ov155_02235c24.cpp:
+    complete
+    .text       start:0x02235c24 end:0x02235ccc
+
+src/auto/func_ov155_022354dc.c:
+    complete
+    .text       start:0x022354dc end:0x02235730

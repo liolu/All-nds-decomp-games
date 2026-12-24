@@ -220,3 +220,11 @@ src/auto/func_ov023_02221d6c.c:
 src/auto/func_ov023_02225a80.c:
     complete
     .text       start:0x02225a80 end:0x02225ad8
+
+src/auto/func_ov023_022217b4.cpp:
+    complete
+    .text       start:0x022217b4 end:0x02221930
+
+src/auto/func_ov023_022250e4.cpp:
+    complete
+    .text       start:0x022250e4 end:0x02225328

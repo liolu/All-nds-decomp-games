@@ -63,3 +63,19 @@ src/auto/func_ov145_02236120.c:
 src/auto/func_ov145_02236170.c:
     complete
     .text       start:0x02236170 end:0x022361c0
+
+src/auto/func_ov145_02238dc8.cpp:
+    complete
+    .text       start:0x02238dc8 end:0x02238e88
+
+src/auto/func_ov145_02238f88.cpp:
+    complete
+    .text       start:0x02238f88 end:0x02239028
+
+src/auto/func_ov145_022353fc.c:
+    complete
+    .text       start:0x022353fc end:0x022355b4
+
+src/auto/func_ov145_02235f28.c:
+    complete
+    .text       start:0x02235f28 end:0x02235fb4

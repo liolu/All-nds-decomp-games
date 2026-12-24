@@ -1,0 +1,90 @@
+/* compiler: 2.0/sp1p6 -thumb */
+#include "m2c.h"
+
+typedef struct {
+    s32 a;
+    s32 b;
+} PAIR8;
+void func_ov000_0220e018();
+void func_020a3818();
+void func_ov000_0220e02c();
+void func_020af480();
+extern M2C_UNK data_ov000_02214970;
+extern M2C_UNK data_ov000_0221497c;
+extern M2C_UNK data_ov000_02214988;
+extern M2C_UNK data_ov000_02214994;
+extern M2C_UNK data_ov000_022149a0;
+extern M2C_UNK data_ov000_022149ac;
+extern M2C_UNK data_ov000_022149b8;
+extern M2C_UNK data_ov000_022149c4;
+extern M2C_UNK data_ov000_022149d0;
+extern M2C_UNK data_ov000_022149dc;
+extern M2C_UNK data_ov000_022149e8;
+extern M2C_UNK data_ov000_022149f4;
+extern M2C_UNK data_ov000_02214a00;
+extern M2C_UNK data_ov000_02214a0c;
+extern M2C_UNK data_ov000_022166f4;
+
+s32 func_ov000_0220dcfc(void *arg0) {
+    s32 spA8[3];
+    s32 sp9C[3];
+    s32 sp90[3];
+    s32 sp84[3];
+    s32 sp78[3];
+    s32 sp6C[3];
+    s32 sp60[3];
+    s32 sp54[3];
+    s32 sp48[3];
+    s32 sp3C[3];
+    s32 sp30[3];
+    s32 sp24[3];
+    s32 sp18[3];
+    s32 spC[3];
+
+    M2C_FIELD(arg0, s8 *, 0x1D)  = 0;
+    M2C_FIELD(arg0, s8 *, 0x1C)  = 0;
+    M2C_FIELD(arg0, s32 *, 0x20) = -1;
+    M2C_FIELD(arg0, s32 *, 0x24) = 0;
+    M2C_FIELD(arg0, s32 *, 0x30) = 0;
+    M2C_FIELD(arg0, s32 *, 0x2C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x28) = -1;
+    func_ov000_0220e018(arg0 + 0x40, 6, 0xB, 0, 0x40, 0x40);
+    func_020a3818(spA8, &data_ov000_02214970);
+    func_ov000_0220e02c(arg0 + 0x40, 0, 0x310, spA8, 0, 2, 0x344);
+    func_020a3818(sp9C, &data_ov000_0221497c);
+    func_ov000_0220e02c(arg0 + 0x40, 0, 0x310, sp9C, 0x5A, 0, 0x344);
+    func_ov000_0220e018(arg0 + 0xAC, 2, 1, 1, 0x3D, 0x3D);
+    func_020a3818(sp90, &data_ov000_02214988);
+    func_ov000_0220e02c(arg0 + 0xAC, 1, 0x311, sp90, 0x10E, 1, 0x344);
+    func_020a3818(sp84, &data_ov000_02214994);
+    func_ov000_0220e02c(arg0 + 0xAC, 1, 0x311, sp84, 0x10E, 1, 0x344);
+    func_ov000_0220e018(arg0 + 0x118, 2, 1, 1, 0x3A, 0x3A);
+    func_020a3818(sp78, &data_ov000_022149a0);
+    func_ov000_0220e02c(arg0 + 0x118, 2, 0x312, sp78, 0x5A, 0, 0x344);
+    func_020a3818(sp6C, &data_ov000_022149ac);
+    func_ov000_0220e02c(arg0 + 0x118, 2, 0x312, sp6C, -0x5A, 0, 0x344);
+    func_ov000_0220e018(arg0 + 0x184, 2, 1, 1, 0x3C, 0x3C);
+    func_020a3818(sp60, &data_ov000_022149b8);
+    func_ov000_0220e02c(arg0 + 0x184, 3, 0x313, sp60, 0, 0, 0x344);
+    func_ov000_0220e018(arg0 + 0x1F0, 2, 1, 1, 0x3B, 0x3B);
+    func_020a3818(sp54, &data_ov000_022149c4);
+    func_ov000_0220e02c(arg0 + 0x1F0, 4, 0x314, sp54, 0x5A, 1, 0x348);
+    func_020a3818(sp48, &data_ov000_022149d0);
+    func_ov000_0220e02c(arg0 + 0x1F0, 4, 0x314, sp48, 0x5A, 1, 0x348);
+    func_020a3818(sp3C, &data_ov000_022149dc);
+    func_ov000_0220e02c(arg0 + 0x1F0, 4, 0x314, sp3C, 0x5A, 0, 0x348);
+    func_ov000_0220e018(arg0 + 0x25C, 2, 1, 1, 0x33, 0x33);
+    func_020a3818(sp30, &data_ov000_022149e8);
+    func_ov000_0220e02c(arg0 + 0x25C, 5, 0x315, sp30, -0x5A, 0, 0x346);
+    func_ov000_0220e018(arg0 + 0x2C8, 6, 9, 0, 0x40, 0x40);
+    func_020a3818(sp24, &data_ov000_022149f4);
+    func_ov000_0220e02c(arg0 + 0x2C8, 6, 0x316, sp24, 0x5A, 0, 0x344);
+    func_020a3818(sp18, &data_ov000_02214a00);
+    func_ov000_0220e02c(arg0 + 0x2C8, 6, 0x316, sp18, 0xB4, 0, 0x344);
+    func_ov000_0220e018(arg0 + 0x334, 6, 3, 0, 0x40, 0x40);
+    func_020a3818(spC, &data_ov000_02214a0c);
+    func_ov000_0220e02c(arg0 + 0x334, 7, 0x317, spC, -0x5A, 2, 0x344);
+    M2C_FIELD(arg0, s32 *, 0x2C) = 8;
+    func_020af480(arg0, *(PAIR8 *) (&data_ov000_022166f4));
+    return 1;
+}

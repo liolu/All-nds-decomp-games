@@ -34,3 +34,11 @@ src/auto/func_ov141_022357d8.c:
 src/auto/func_ov141_0223515c.c:
     complete
     .text       start:0x0223515c end:0x02235238
+
+src/auto/func_ov141_02235458.c:
+    complete
+    .text       start:0x02235458 end:0x02235514
+
+src/auto/func_ov141_022355f4.cpp:
+    complete
+    .text       start:0x022355f4 end:0x022356c0

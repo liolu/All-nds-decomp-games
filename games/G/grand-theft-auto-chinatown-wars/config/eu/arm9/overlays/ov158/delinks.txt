@@ -98,3 +98,11 @@ src/auto/func_ov158_02237ab4.c:
 src/auto/func_ov158_02234cc0.c:
     complete
     .text       start:0x02234cc0 end:0x02234d18
+
+src/auto/func_ov158_022375b8.c:
+    complete
+    .text       start:0x022375b8 end:0x0223786c
+
+src/auto/func_ov158_02237948.c:
+    complete
+    .text       start:0x02237948 end:0x022379dc

@@ -50,3 +50,7 @@ src/auto/func_ov140_022352f4.c:
 src/auto/func_ov140_02235290.c:
     complete
     .text       start:0x02235290 end:0x022352f4
+
+src/auto/func_ov140_02234cc0.c:
+    complete
+    .text       start:0x02234cc0 end:0x02234d18

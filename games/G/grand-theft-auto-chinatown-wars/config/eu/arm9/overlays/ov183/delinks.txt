@@ -62,3 +62,7 @@ src/auto/func_ov183_022358c8.c:
 src/auto/func_ov183_022358f0.c:
     complete
     .text       start:0x022358f0 end:0x02235914
+
+src/auto/func_ov183_02235020.c:
+    complete
+    .text       start:0x02235020 end:0x02235160

@@ -34,3 +34,7 @@ src/auto/func_ov146_02234cc0.c:
 src/auto/func_ov146_022350a0.c:
     complete
     .text       start:0x022350a0 end:0x022351d0
+
+src/auto/func_ov146_022355a0.c:
+    complete
+    .text       start:0x022355a0 end:0x02235650

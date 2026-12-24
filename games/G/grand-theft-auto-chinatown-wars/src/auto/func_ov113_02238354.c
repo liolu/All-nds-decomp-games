@@ -1,0 +1,60 @@
+/* compiler: 2.0/sp1p6 -thumb */
+#include "m2c.h"
+
+s32 func_02004b6c();
+s32 func_02004b54();
+void func_020055f8();
+void func_020055bc();
+s32 func_0201a6b8();
+s32 func_0201a9d0();
+s32 func_0201c2dc();
+s32 func_0201d534();
+void func_02005684();
+void func_0205ca48();
+extern M2C_UNK data_021e1ae8;
+extern M2C_UNK func_ov113_02237d0c;
+void func_ov113_02238354(void) {
+    s32 sp80[32];
+    s32 sp60[8];
+    s32 sp5C[1];
+    s32 sp54[2];
+    s32 sp4C[2];
+    s32 sp44[2];
+    s8 *base_0;
+    s32 sp3C[2];
+    s32 sp34[2];
+    s32 sp2C[2];
+    s32 sp24[2];
+    s32 sp1C[2];
+    int new_var;
+    s32 sp14[2];
+    s32 spC[2];
+    s32 temp_r2;
+    temp_r2                        = func_02004b54(func_02004b6c(), 0x1C8);
+    *((s32 **) sp2C)               = sp80;
+    *((s32 *) (((s8 *) sp2C) + 4)) = 0x40;
+    func_020055f8(sp54, sp2C, temp_r2, 0x40);
+    *((s16 *) (((s8 *) sp5C) + 0)) = 0x20;
+    *((s16 *) (((s8 *) sp5C) + 2)) = 0;
+    *((s32 **) sp24)               = sp80;
+    *((s32 *) (((s8 *) sp24) + 4)) = 0x40;
+    func_020055bc(sp4C, sp24, sp5C, 0x40);
+    temp_r2                        = func_0201a9d0(func_0201a6b8());
+    new_var                        = func_0201c2dc() + 0x10;
+    temp_r2                        = func_0201d534(new_var + (0x58 * temp_r2));
+    *((s32 **) sp1C)               = sp60;
+    *((s32 *) (((s8 *) sp1C) + 4)) = 0x10;
+    func_02005684(sp44, sp1C, temp_r2, 0x20);
+    *((s32 **) sp14)               = sp80;
+    *((s32 *) (((s8 *) sp14) + 4)) = 0x40;
+    func_020055bc(sp3C, sp14, sp60, 0x40);
+    *((s16 *) (((s8 *) sp5C) + 0)) = 0x3F;
+    *((s16 *) (((s8 *) sp5C) + 2)) = 0;
+    *((s32 **) spC)                = sp80;
+    *((s32 *) (((s8 *) spC) + 4))  = 0x40;
+    func_020055bc(sp34, spC, sp5C, 0x40);
+    func_0205ca48(&data_021e1ae8, 1, func_02004b54(func_02004b6c(), 0x1AE), sp80, 0, 0, 0);
+    base_0                           = (s8 *) (&data_021e1ae8);
+    *((M2C_UNK **) (base_0 + 0x310)) = &func_ov113_02237d0c;
+    *((s32 *) (base_0 + 0x314))      = 0;
+}

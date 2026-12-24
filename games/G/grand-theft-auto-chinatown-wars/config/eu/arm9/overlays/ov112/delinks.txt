@@ -151,3 +151,23 @@ src/auto/func_ov112_0223967c.c:
 src/auto/func_ov112_02239a48.c:
     complete
     .text       start:0x02239a48 end:0x02239a88
+
+src/auto/func_ov112_022363c8.c:
+    complete
+    .text       start:0x022363c8 end:0x022364e8
+
+src/auto/func_ov112_022391f8.cpp:
+    complete
+    .text       start:0x022391f8 end:0x0223930c
+
+src/auto/func_ov112_0223930c.cpp:
+    complete
+    .text       start:0x0223930c end:0x02239420
+
+src/auto/func_ov112_02239880.c:
+    complete
+    .text       start:0x02239880 end:0x0223992c
+
+src/auto/func_ov112_02239aac.c:
+    complete
+    .text       start:0x02239aac end:0x02239af0

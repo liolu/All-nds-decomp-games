@@ -1,0 +1,104 @@
+/* compiler: 2.0/sp1p6 -thumb */
+#include "m2c.h"
+extern "C" {
+typedef struct {
+    s32 a;
+    s32 b;
+} PAIR8;
+void func_02001c54(...);
+void func_020b01d8(...);
+void func_020bcfa0(...);
+void func_020b785c(...);
+void func_02016c74(...);
+void func_020a6d30(...);
+void func_020b40d4(...);
+void func_020a723c(...);
+void func_020b8bfc(...);
+void func_020b7848(...);
+void func_020bcec4(...);
+void func_020abc28(...);
+void func_02016c68(...);
+void func_020abffc(...);
+void func_020ac2f0(...);
+void func_020ad208(...);
+void func_020ad218(...);
+void func_020ac300(...);
+void func_020ac40c(...);
+void func_020ace88(...);
+void func_020ac32c(...);
+void func_020b7b9c(...);
+void func_020a6b2c(...);
+void func_020a7e60(...);
+void func_020aa8d0(...);
+void func_020aa800(...);
+void func_020a6bcc(...);
+void func_020aa758(...);
+void func_02002008(...);
+void func_020a7f1c(...);
+void func_020b7d30(...);
+void func_020af480(...);
+extern M2C_UNK data_021ebfe9;
+extern M2C_UNK data_021ec7a8;
+extern M2C_UNK data_ov039_02227318;
+
+void func_ov039_02223a44(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    s32 sp4C[3];
+    s32 sp40[3];
+    s32 sp38[2];
+    s32 sp30[2];
+    s32 sp28[2];
+    s32 sp20[2];
+    s32 sp18[2];
+    s32 sp10[2];
+    s32 spC[1];
+
+    func_02001c54(arg0 + 0x8C, arg5);
+    func_02001c54(arg0 + 0x98, arg4);
+    func_020b01d8(arg0 + 0xAC, arg1);
+    func_020bcfa0(sp38, &data_021ebfe9, arg0 + 0xAC, 0, 1, 0);
+    func_020b785c(arg0 + 0xA4, sp38);
+    func_02016c74(sp38);
+    func_020a6d30(arg0 + 0xA4, arg2, 0, 0);
+    func_020b40d4(arg0 + 0xA4, arg3);
+    func_020a723c(arg0 + 0xA4, 1);
+    func_020b8bfc(arg0 + 0xA4, 0xAA);
+    func_020b7848(sp30, arg0 + 0xA4);
+    func_020bcec4(sp28, &data_021ebfe9, 8, sp30, 0, 0, 0);
+    func_020abc28(arg0 + 0x5C, sp28);
+    func_02016c68(sp28);
+    func_02016c74(sp30);
+    func_020abffc(arg0 + 0x5C, 8, -1, 0);
+    func_020ac2f0(arg0 + 0x5C, 0x1555);
+    func_020ad208(arg0 + 0x5C, 0x46);
+    func_020ad218(arg0 + 0x5C, 0x1E);
+    func_020ac300(arg0 + 0x5C, 0);
+    func_020ac40c(arg0 + 0x5C, 0);
+    func_020ace88(arg0 + 0x5C, 0xD);
+    func_020ac32c(arg0 + 0x5C, 1, 0);
+    func_020b7848(sp20, arg0 + 0xA4);
+    func_020bcec4(sp18, &data_021ebfe9, 8, sp20, 1, 0, 0);
+    func_020abc28(arg0 + 0x64, sp18);
+    func_02016c68(sp18);
+    func_02016c74(sp20);
+    func_020abffc(arg0 + 0x64, 8, -1, 0);
+    func_020ac2f0(arg0 + 0x64, 0x1555);
+    func_020ad208(arg0 + 0x64, 0x46);
+    func_020ad218(arg0 + 0x64, 0x1E);
+    func_020ac300(arg0 + 0x64, 0);
+    func_020ac40c(arg0 + 0x64, 0);
+    func_020ace88(arg0 + 0x64, 0xD);
+    func_020ac32c(arg0 + 0x64, 1, 0);
+    func_020b7b9c(arg0 + 0xA4, 1);
+    func_020a6b2c(sp10, arg0 + 0xA4);
+    func_020a7e60(sp4C, &data_021ec7a8, sp10, 4, 1);
+    func_020aa8d0(arg0 + 0x38, sp4C);
+    func_020aa800(sp4C);
+    func_020a6bcc(sp10);
+    func_020aa758(sp40, arg0 + 0x38);
+    func_02002008(spC, 1);
+    func_020a7f1c(&data_021ec7a8, sp40, 5, 2, spC, 0);
+    func_020aa800(sp40);
+    func_020b7d30(arg0 + 0xA4, 0x78);
+    func_020af480(arg0, *(PAIR8 *) (&data_ov039_02227318));
+}
+}

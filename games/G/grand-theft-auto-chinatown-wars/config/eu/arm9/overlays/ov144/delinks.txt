@@ -66,3 +66,7 @@ src/auto/func_ov144_02235870.c:
 src/auto/func_ov144_02235fcc.c:
     complete
     .text       start:0x02235fcc end:0x02235ff0
+
+src/auto/func_ov144_02235a60.c:
+    complete
+    .text       start:0x02235a60 end:0x02235b08

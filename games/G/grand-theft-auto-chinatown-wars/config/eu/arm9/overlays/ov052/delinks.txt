@@ -848,3 +848,35 @@ src/auto/func_ov052_022249e0.c:
 src/auto/func_ov052_022221e0.c:
     complete
     .text       start:0x022221e0 end:0x02222268
+
+src/auto/func_ov052_02220d58.c:
+    complete
+    .text       start:0x02220d58 end:0x02220da4
+
+src/auto/func_ov052_02220f64.cpp:
+    complete
+    .text       start:0x02220f64 end:0x02220fa0
+
+src/auto/func_ov052_0222188c.cpp:
+    complete
+    .text       start:0x0222188c end:0x02221964
+
+src/auto/func_ov052_02221c20.cpp:
+    complete
+    .text       start:0x02221c20 end:0x02221d30
+
+src/auto/func_ov052_022226e4.cpp:
+    complete
+    .text       start:0x022226e4 end:0x02222744
+
+src/auto/func_ov052_02222f1c.c:
+    complete
+    .text       start:0x02222f1c end:0x02223078
+
+src/auto/func_ov052_022231dc.cpp:
+    complete
+    .text       start:0x022231dc end:0x022232d8
+
+src/auto/func_ov052_02223754.c:
+    complete
+    .text       start:0x02223754 end:0x022239cc

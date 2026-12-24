@@ -75,3 +75,7 @@ src/auto/func_ov190_02234f74.cpp:
 src/auto/func_ov190_02235cf4.c:
     complete
     .text       start:0x02235cf4 end:0x02235fa8
+
+src/auto/func_ov190_02235044.c:
+    complete
+    .text       start:0x02235044 end:0x022351ac

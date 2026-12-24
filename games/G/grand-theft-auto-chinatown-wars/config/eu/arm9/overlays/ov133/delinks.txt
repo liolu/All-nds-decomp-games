@@ -46,3 +46,11 @@ src/auto/func_ov133_02235568.c:
 src/auto/func_ov133_02235504.c:
     complete
     .text       start:0x02235504 end:0x02235568
+
+src/auto/func_ov133_02235464.cpp:
+    complete
+    .text       start:0x02235464 end:0x022354d4
+
+src/auto/func_ov133_02234cc0.c:
+    complete
+    .text       start:0x02234cc0 end:0x02234d10

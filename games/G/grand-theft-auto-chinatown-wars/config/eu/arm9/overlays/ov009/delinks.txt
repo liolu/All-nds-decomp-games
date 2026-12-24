@@ -676,3 +676,19 @@ src/auto/func_ov009_02222ce4.cpp:
 src/auto/func_ov009_02222d9c.c:
     complete
     .text       start:0x02222d9c end:0x02222e20
+
+src/auto/func_ov009_02221070.c:
+    complete
+    .text       start:0x02221070 end:0x022211a4
+
+src/auto/func_ov009_0222150c.c:
+    complete
+    .text       start:0x0222150c end:0x02221598
+
+src/auto/func_ov009_022228e8.c:
+    complete
+    .text       start:0x022228e8 end:0x02222948
+
+src/auto/func_ov009_02222ad4.c:
+    complete
+    .text       start:0x02222ad4 end:0x02222b28

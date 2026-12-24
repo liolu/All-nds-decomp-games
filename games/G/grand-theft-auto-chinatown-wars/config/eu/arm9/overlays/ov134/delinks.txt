@@ -30,3 +30,15 @@ src/auto/func_ov134_02235440.c:
 src/auto/func_ov134_02235144.c:
     complete
     .text       start:0x02235144 end:0x02235218
+
+src/auto/func_ov134_02235218.c:
+    complete
+    .text       start:0x02235218 end:0x02235390
+
+src/auto/func_ov134_022353ac.cpp:
+    complete
+    .text       start:0x022353ac end:0x02235424
+
+src/auto/func_ov134_0223547c.cpp:
+    complete
+    .text       start:0x0223547c end:0x0223551c

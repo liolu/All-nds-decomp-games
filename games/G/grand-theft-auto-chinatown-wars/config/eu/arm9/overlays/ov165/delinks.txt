@@ -99,3 +99,11 @@ src/auto/func_ov165_02236e14.c:
 src/auto/func_ov165_02235b5c.c:
     complete
     .text       start:0x02235b5c end:0x02235ba0
+
+src/auto/func_ov165_02234dd0.c:
+    complete
+    .text       start:0x02234dd0 end:0x02234e4c
+
+src/auto/func_ov165_02234d30.c:
+    complete
+    .text       start:0x02234d30 end:0x02234dd0

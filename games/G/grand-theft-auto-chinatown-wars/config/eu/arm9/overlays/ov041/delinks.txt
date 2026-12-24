@@ -128,3 +128,7 @@ src/auto/func_ov041_02220c4c.c:
 src/auto/func_ov041_02221008.c:
     complete
     .text       start:0x02221008 end:0x02221134
+
+src/auto/func_ov041_02221134.c:
+    complete
+    .text       start:0x02221134 end:0x022211ac

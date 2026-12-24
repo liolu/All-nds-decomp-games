@@ -46,3 +46,7 @@ src/auto/func_ov191_02235b60.c:
 src/auto/func_ov191_02235b84.c:
     complete
     .text       start:0x02235b84 end:0x02235b8c
+
+src/auto/func_ov191_02235788.cpp:
+    complete
+    .text       start:0x02235788 end:0x02235a68

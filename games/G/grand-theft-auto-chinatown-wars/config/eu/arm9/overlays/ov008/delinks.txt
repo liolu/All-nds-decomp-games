@@ -43,3 +43,7 @@ src/auto/func_ov008_022229bc.c:
 src/auto/func_ov008_022229d0.c:
     complete
     .text       start:0x022229d0 end:0x022229e2
+
+src/auto/func_ov008_022225a0.c:
+    complete
+    .text       start:0x022225a0 end:0x0222294e

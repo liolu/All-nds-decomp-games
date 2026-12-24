@@ -55,3 +55,7 @@ src/auto/func_ov169_0223550c.c:
 src/auto/func_ov169_02235538.c:
     complete
     .text       start:0x02235538 end:0x02235564
+
+src/auto/func_ov169_02234fd4.c:
+    complete
+    .text       start:0x02234fd4 end:0x022350ac

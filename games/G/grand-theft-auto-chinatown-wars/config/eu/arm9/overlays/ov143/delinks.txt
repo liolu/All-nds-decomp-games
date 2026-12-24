@@ -22,3 +22,11 @@ src/auto/func_ov143_02234e70.c:
 src/auto/func_ov143_02234f00.c:
     complete
     .text       start:0x02234f00 end:0x02234f64
+
+src/auto/func_ov143_02234cfc.cpp:
+    complete
+    .text       start:0x02234cfc end:0x02234e70
+
+src/auto/func_ov143_02234e88.cpp:
+    complete
+    .text       start:0x02234e88 end:0x02234f00

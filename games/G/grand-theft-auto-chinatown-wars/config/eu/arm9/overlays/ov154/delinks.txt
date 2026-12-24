@@ -95,3 +95,7 @@ src/auto/func_ov154_02234cc0.cpp:
 src/auto/func_ov154_0223593c.cpp:
     complete
     .text       start:0x0223593c end:0x02235bbc
+
+src/auto/func_ov154_022357c0.c:
+    complete
+    .text       start:0x022357c0 end:0x0223593c

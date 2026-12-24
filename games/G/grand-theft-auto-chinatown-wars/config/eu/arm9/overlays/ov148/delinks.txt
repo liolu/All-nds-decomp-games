@@ -75,3 +75,11 @@ src/auto/func_ov148_022389e4.c:
 src/auto/func_ov148_02238a40.c:
     complete
     .text       start:0x02238a40 end:0x02238a6c
+
+src/auto/func_ov148_02237dc4.c:
+    complete
+    .text       start:0x02237dc4 end:0x02237f14
+
+src/auto/func_ov148_02237950.c:
+    complete
+    .text       start:0x02237950 end:0x022379cc

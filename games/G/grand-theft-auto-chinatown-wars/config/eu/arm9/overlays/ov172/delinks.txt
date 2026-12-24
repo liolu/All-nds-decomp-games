@@ -107,3 +107,7 @@ src/auto/func_ov172_02235f84.c:
 src/auto/func_ov172_02235d54.c:
     complete
     .text       start:0x02235d54 end:0x02235d98
+
+src/auto/func_ov172_02235c4c.c:
+    complete
+    .text       start:0x02235c4c end:0x02235c9c

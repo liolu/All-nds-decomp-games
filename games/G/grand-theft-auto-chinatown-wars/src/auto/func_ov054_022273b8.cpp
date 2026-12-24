@@ -1,0 +1,94 @@
+/* compiler: 2.0/sp1p6 -thumb */
+#include "m2c.h"
+extern "C" {
+void func_02016cf0(...);
+void func_020bcfa0(...);
+void func_020b785c(...);
+void func_02016c74(...);
+void func_020b7e8c(...);
+void func_020a723c(...);
+void func_020a3818(...);
+void func_020a6d30(...);
+void func_020b40d4(...);
+void func_020b8bfc(...);
+void func_020b8824(...);
+void func_020b7bc4(...);
+void func_020b7848(...);
+void func_ov054_022275a0(...);
+void func_ov054_02226b18(...);
+void func_ov054_02227714(...);
+void func_ov054_022278c0(...);
+void func_ov054_022278cc(...);
+void func_ov054_022278dc(...);
+void func_ov054_022278f4(...);
+void func_ov054_02226efc(...);
+void func_ov054_022255bc(...);
+void func_020a75ac(...);
+void func_02016c68(...);
+void func_020a6b2c(...);
+void func_020a7e60(...);
+void func_020aa8d0(...);
+void func_020aa800(...);
+void func_020a6bcc(...);
+void func_020b79c4(...);
+extern M2C_UNK data_021ebfe9;
+extern M2C_UNK data_021ec7a8;
+extern M2C_UNK data_ov054_02228768;
+extern M2C_UNK data_ov054_02229050;
+
+void func_ov054_022273b8(s32 arg0, s32 arg1) {
+    s32 sp44[3];
+    s32 sp38[3];
+    s32 sp30[2];
+    s32 sp28[2];
+    s32 sp20[2];
+    s32 sp18[2];
+    s32 sp10[2];
+    s32 sp8[2];
+
+    func_02016cf0(arg0, &data_ov054_02229050);
+    func_020bcfa0(sp30, &data_021ebfe9, arg1, 0, 1, 0);
+    func_020b785c(arg0 + 0x15C, sp30);
+    func_02016c74(sp30);
+    func_020b7e8c(arg0 + 0x15C, 0x14);
+    func_020a723c(arg0 + 0x15C, 1);
+    func_020a3818(sp44, &data_ov054_02228768);
+    func_020a6d30(arg0 + 0x15C, sp44, 0, 0);
+    func_020b40d4(arg0 + 0x15C, 0xB4);
+    func_020b8bfc(arg0 + 0x15C, 0xC8);
+    func_020b8824(arg0 + 0x15C, 0xC);
+    func_020b7bc4(arg0 + 0x15C, 1);
+    func_020b7848(sp28, arg0 + 0x15C);
+    func_ov054_022275a0(arg0 + 0x1C, 0xE, sp28, 0, 0);
+    func_02016c74(sp28);
+    func_ov054_02226b18(arg0 + 0x1C, 1);
+    func_ov054_02227714(arg0 + 0x1C, 0);
+    func_ov054_022278c0(arg0 + 0x1C);
+    func_ov054_022278cc(arg0 + 0x1C, 5, -1);
+    func_ov054_022278dc(arg0 + 0x1C, 1);
+    func_ov054_022278f4(arg0 + 0x1C, 1);
+    func_ov054_02226efc(arg0 + 0x1C, 0);
+    func_ov054_022255bc(sp20, arg0 + 0x1C);
+    func_020a75ac(sp20, 0);
+    func_02016c68(sp20);
+    func_020b7848(sp18, arg0 + 0x15C);
+    func_ov054_022275a0(arg0 + 0xBC, 0xE, sp18, 1, 0);
+    func_02016c74(sp18);
+    func_ov054_02226b18(arg0 + 0xBC, 1);
+    func_ov054_02227714(arg0 + 0xBC, 0);
+    func_ov054_022278c0(arg0 + 0xBC);
+    func_ov054_022278cc(arg0 + 0xBC, 5, -1);
+    func_ov054_022278dc(arg0 + 0xBC, 1);
+    func_ov054_022278f4(arg0 + 0xBC, 1);
+    func_ov054_02226efc(arg0 + 0xBC, 0);
+    func_ov054_022255bc(sp10, arg0 + 0xBC);
+    func_020a75ac(sp10, 0);
+    func_02016c68(sp10);
+    func_020a6b2c(sp8, arg0 + 0x15C);
+    func_020a7e60(sp38, &data_021ec7a8, sp8, 4, 1);
+    func_020aa8d0(arg0 + 0x164, sp38);
+    func_020aa800(sp38);
+    func_020a6bcc(sp8);
+    func_020b79c4(arg0 + 0x15C, 0xD);
+}
+}

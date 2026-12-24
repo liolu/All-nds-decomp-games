@@ -94,3 +94,19 @@ src/auto/func_ov128_02236c64.c:
 src/auto/func_ov128_02236de4.cpp:
     complete
     .text       start:0x02236de4 end:0x02236dfc
+
+src/auto/func_ov128_02234f24.c:
+    complete
+    .text       start:0x02234f24 end:0x022350e4
+
+src/auto/func_ov128_022350e4.c:
+    complete
+    .text       start:0x022350e4 end:0x022352b0
+
+src/auto/func_ov128_022352b0.cpp:
+    complete
+    .text       start:0x022352b0 end:0x022357c4
+
+src/auto/func_ov128_02235bbc.cpp:
+    complete
+    .text       start:0x02235bbc end:0x02235d48

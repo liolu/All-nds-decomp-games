@@ -46,3 +46,15 @@ src/auto/func_ov166_02234cc0.c:
 src/auto/func_ov166_022358f4.c:
     complete
     .text       start:0x022358f4 end:0x02235950
+
+src/auto/func_ov166_022351d4.cpp:
+    complete
+    .text       start:0x022351d4 end:0x02235324
+
+src/auto/func_ov166_02235810.c:
+    complete
+    .text       start:0x02235810 end:0x022358d4
+
+src/auto/func_ov166_02235370.c:
+    complete
+    .text       start:0x02235370 end:0x022354b8

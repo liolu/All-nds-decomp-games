@@ -50,3 +50,7 @@ src/auto/func_ov129_02236398.c:
 src/auto/func_ov129_02235430.c:
     complete
     .text       start:0x02235430 end:0x02235518
+
+src/auto/func_ov129_02235264.c:
+    complete
+    .text       start:0x02235264 end:0x022353a4

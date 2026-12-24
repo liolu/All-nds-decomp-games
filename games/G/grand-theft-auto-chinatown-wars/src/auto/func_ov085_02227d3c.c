@@ -1,0 +1,84 @@
+/* compiler: 2.0/sp1p6 -thumb */
+#include "m2c.h"
+
+void func_020ad194();
+void func_020a3818();
+void func_020abd84();
+void func_020a7298();
+void func_020bceb8();
+void func_020abc28();
+void func_02016c68();
+void func_020abdb8();
+void func_020abc14();
+void func_ov085_02227eb4();
+void func_020bcdb4();
+void func_020bcfa0();
+void func_020b785c();
+void func_02016c74();
+void func_02001968();
+void func_02002008();
+void func_02001c34();
+void func_01ff91c0();
+void func_020a6d30();
+void func_020b40d4();
+void func_020b7d44();
+void func_020b7848();
+s32 func_020abe58();
+extern M2C_UNK data_021ebfe9;
+extern M2C_UNK data_021ec67c;
+extern M2C_UNK data_ov085_02229068;
+extern M2C_UNK data_ov085_022290b0;
+extern M2C_UNK data_ov085_022290bc;
+
+void func_ov085_02227d3c(s32 arg0) {
+    s32 sp78[3];
+    s32 sp6C[3];
+    s32 sp60[3];
+    s32 sp54[3];
+    s32 sp48[3];
+    s32 sp3C[3];
+    s32 sp34[2];
+    s32 sp2C[2];
+    s32 sp24[2];
+    s32 sp1C[2];
+    s32 sp18[1];
+    s32 sp14[1];
+    s32 sp10[1];
+    s32 sp8[2];
+
+    func_020ad194(&data_021ec67c);
+    func_020a3818(sp78, &data_ov085_022290b0);
+    func_020abd84(&data_021ec67c, sp78, 1);
+    func_020a7298(&data_021ec67c, 0);
+    func_020bceb8(sp34, &data_021ebfe9, 0xE, 0);
+    func_020abc28(arg0 + 0x68, sp34);
+    func_02016c68(sp34);
+    func_020a3818(sp6C, &data_ov085_022290b0);
+    func_020abd84(arg0 + 0x68, sp6C, 1);
+    func_020abdb8(arg0 + 0x68, 0x10E);
+    func_020a7298(arg0 + 0x68, 0);
+    func_020abc14(sp2C, arg0 + 0x68);
+    func_ov085_02227eb4(sp2C);
+    func_02016c68(sp2C);
+    func_020bcdb4(sp24, &data_021ebfe9, 6, 1, 0);
+    func_020abc28(arg0 + 0x60, sp24);
+    func_02016c68(sp24);
+    func_020a3818(sp60, &data_ov085_022290bc);
+    func_020abd84(arg0 + 0x60, sp60, 1);
+    func_020abdb8(arg0 + 0x60, 0);
+    func_020bcfa0(sp1C, &data_021ebfe9, arg0 + 0x48, 0, 1, 0);
+    func_020b785c(arg0 + 0x40, sp1C);
+    func_02016c74(sp1C);
+    func_02001968(sp10, arg0 + 0x50);
+    func_02002008(sp14, 0);
+    func_02002008(sp18, 0);
+    func_02001c34(sp3C, sp18, sp14, sp10);
+    func_020a3818(sp48, &data_ov085_02229068);
+    func_01ff91c0(sp54, sp48, sp3C);
+    func_020a6d30(arg0 + 0x40, sp54, 0, 0);
+    func_020b40d4(arg0 + 0x40, 0x2D);
+    func_020b7d44(arg0 + 0x40, 0);
+    func_020b7848(sp8, arg0 + 0x40);
+    func_020abe58(arg0 + 0x60, sp8, 0, 0);
+    func_02016c74(sp8);
+}

@@ -248,3 +248,15 @@ src/auto/func_ov027_02221980.c:
 src/auto/func_ov027_02221e00.c:
     complete
     .text       start:0x02221e00 end:0x02221e6e
+
+src/auto/func_ov027_02220c1c.cpp:
+    complete
+    .text       start:0x02220c1c end:0x02220c6c
+
+src/auto/func_ov027_02220c6c.cpp:
+    complete
+    .text       start:0x02220c6c end:0x02220d10
+
+src/auto/func_ov027_02220d10.cpp:
+    complete
+    .text       start:0x02220d10 end:0x02220dc4

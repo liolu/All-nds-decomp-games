@@ -90,3 +90,15 @@ src/auto/func_ov175_02235eec.c:
 src/auto/func_ov175_02235f10.c:
     complete
     .text       start:0x02235f10 end:0x02235f34
+
+src/auto/func_ov175_02234dc0.c:
+    complete
+    .text       start:0x02234dc0 end:0x02234e3c
+
+src/auto/func_ov175_02235354.c:
+    complete
+    .text       start:0x02235354 end:0x022353bc
+
+src/auto/func_ov175_02235b98.c:
+    complete
+    .text       start:0x02235b98 end:0x02235e0c
