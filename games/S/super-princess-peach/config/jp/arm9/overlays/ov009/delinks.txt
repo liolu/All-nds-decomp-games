@@ -11,3 +11,63 @@ src/auto/func_ov009_021f8440.cpp:
 src/auto/func_ov009_021f8450.cpp:
     complete
     .text       start:0x021f8450 end:0x021f8460
+
+src/auto/func_ov009_021ec32c.c:
+    complete
+    .text       start:0x021ec32c end:0x021ec338
+
+src/auto/func_ov009_021effdc.c:
+    complete
+    .text       start:0x021effdc end:0x021effe4
+
+src/data/ov009_rodata_021f8460.c:
+    complete
+    .rodata     start:0x021f8460 end:0x021f8480
+
+src/data/ov009_rodata_021f8480.c:
+    complete
+    .rodata     start:0x021f8480 end:0x021f84a0
+
+src/data/ov009_rodata_021f84a0.c:
+    complete
+    .rodata     start:0x021f84a0 end:0x021f84c0
+
+src/data/ov009_rodata_021f84c0.c:
+    complete
+    .rodata     start:0x021f84c0 end:0x021f84e0
+
+src/data/ov009_rodata_021f84e0.c:
+    complete
+    .rodata     start:0x021f84e0 end:0x021f8500
+
+src/data/ov009_rodata_021f8500.c:
+    complete
+    .rodata     start:0x021f8500 end:0x021f8520
+
+src/data/ov009_rodata_021f8554.c:
+    complete
+    .rodata     start:0x021f8554 end:0x021f8558
+
+src/data/ov009_rodata_02213a2c.c:
+    complete
+    .rodata     start:0x02213a2c end:0x02213a4c
+
+src/data/ov009_rodata_02230704.c:
+    complete
+    .rodata     start:0x02230704 end:0x02230710
+
+src/data/ov009_data_02248388.c:
+    complete
+    .data       start:0x02248388 end:0x02248394
+
+src/data/ov009_data_022483a0.c:
+    complete
+    .data       start:0x022483a0 end:0x022483ac
+
+src/data/ov009_data_022488ac.c:
+    complete
+    .data       start:0x022488ac end:0x022488e0
+
+src/data/ov009_data_022488e0.c:
+    complete
+    .data       start:0x022488e0 end:0x022489f8

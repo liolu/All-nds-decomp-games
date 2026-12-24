@@ -11,3 +11,15 @@ src/auto/func_ov019_021edccc.cpp:
 src/auto/func_ov019_021edcdc.cpp:
     complete
     .text       start:0x021edcdc end:0x021edcec
+
+src/auto/func_ov019_021e7db8.c:
+    complete
+    .text       start:0x021e7db8 end:0x021e7dc4
+
+src/data/ov019_data_02206028.c:
+    complete
+    .data       start:0x02206028 end:0x0220605c
+
+src/data/ov019_data_0220605c.c:
+    complete
+    .data       start:0x0220605c end:0x02206080

@@ -15,3 +15,19 @@ src/auto/func_ov005_021eb034.cpp:
 src/auto/func_ov005_021eb044.cpp:
     complete
     .text       start:0x021eb044 end:0x021eb054
+
+src/data/ov005_data_021eeb40.c:
+    complete
+    .data       start:0x021eeb40 end:0x021eeb48
+
+src/data/ov005_data_021eeb64.c:
+    complete
+    .data       start:0x021eeb64 end:0x021eeb70
+
+src/data/ov005_data_021eebc0.c:
+    complete
+    .data       start:0x021eebc0 end:0x021eebf4
+
+src/data/ov005_data_021eee50.c:
+    complete
+    .data       start:0x021eee50 end:0x021eee54

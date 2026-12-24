@@ -1,0 +1,17 @@
+/* compiler: 1.2/sp2p3  */
+#include "m2c.h"
+
+M2C_UNK func_02002f2c(void *);                      /* extern */
+extern M2C_UNK data_02149aa0;
+extern M2C_UNK data_0214a058;
+extern M2C_UNK data_0214a0d0;
+extern M2C_UNK data_0214a134;
+
+void *func_0200ddb0(void *arg0) {
+    M2C_FIELD(arg0, M2C_UNK **, 0)    = &data_0214a134;
+    M2C_FIELD(arg0, M2C_UNK **, 0)    = &data_0214a058;
+    M2C_FIELD(arg0, M2C_UNK **, 0)    = &data_0214a0d0;
+    M2C_FIELD(arg0, M2C_UNK **, 0x14) = &data_02149aa0;
+    func_02002f2c(arg0 + 0x14);
+    return arg0;
+}
