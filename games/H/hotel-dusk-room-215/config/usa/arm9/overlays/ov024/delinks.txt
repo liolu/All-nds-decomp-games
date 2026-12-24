@@ -368,3 +368,15 @@ src/auto/func_ov024_0220351c.cpp:
 src/auto/func_ov024_021fcb40.c:
     complete
     .text       start:0x021fcb40 end:0x021fcbc8
+
+src/auto/func_ov024_021fd3c0.c:
+    complete
+    .text       start:0x021fd3c0 end:0x021fd4f8
+
+src/auto/func_ov024_02202f64.c:
+    complete
+    .text       start:0x02202f64 end:0x022030dc
+
+src/auto/func_ov024_02203338.c:
+    complete
+    .text       start:0x02203338 end:0x02203468

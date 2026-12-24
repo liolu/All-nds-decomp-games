@@ -272,3 +272,11 @@ src/auto/func_ov002_0220181c.cpp:
 src/auto/func_ov002_0220182c.cpp:
     complete
     .text       start:0x0220182c end:0x0220183c
+
+src/auto/func_ov002_02200e04.c:
+    complete
+    .text       start:0x02200e04 end:0x02200e64
+
+src/auto/func_ov002_02200e64.c:
+    complete
+    .text       start:0x02200e64 end:0x02200ec4

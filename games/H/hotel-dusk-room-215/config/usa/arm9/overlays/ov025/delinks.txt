@@ -160,3 +160,15 @@ src/auto/func_ov025_021ffc30.cpp:
 src/auto/func_ov025_021ffc40.cpp:
     complete
     .text       start:0x021ffc40 end:0x021ffc50
+
+src/auto/func_ov025_021fcbf0.c:
+    complete
+    .text       start:0x021fcbf0 end:0x021fcca4
+
+src/auto/func_ov025_021fe140.c:
+    complete
+    .text       start:0x021fe140 end:0x021fe174
+
+src/auto/func_ov025_021ff49c.c:
+    complete
+    .text       start:0x021ff49c end:0x021ff614
