@@ -18,7 +18,7 @@ static inline int __fpclassifyd(double x) {
     }
     return 4;
 }
-extern double func_020211e0(double a, double b);
+extern double _dmul(double a, double b);
 double func_0201f260(double x, int n) {
     int k;
     int hx;
@@ -36,11 +36,11 @@ double func_0201f260(double x, int n) {
             return x;
         }
 
-        x  = func_020211e0(*(double *) &x, 18014398509481984.0);
+        x  = _dmul(*(double *) &x, 18014398509481984.0);
         hx = ((int *) &x)[1];
         k  = ((hx & 0x7FF00000) >> 20) - 54;
         if (n < -50000) {
-            return func_020211e0(1.0e-300, x);
+            return _dmul(1.0e-300, x);
         }
     }
     if (k == 0x7FF) {
@@ -48,7 +48,7 @@ double func_0201f260(double x, int n) {
     }
     k = k + n;
     if (k > 0x7FE) {
-        return func_020211e0(1.0e300, func_0201f154(1.0e300, x));
+        return _dmul(1.0e300, func_0201f154(1.0e300, x));
     }
     if (k > 0) {
         ((int *) &x)[1] = (hx & 0x800FFFFF) | (k << 20);
@@ -57,13 +57,13 @@ double func_0201f260(double x, int n) {
     if (k <= -54) {
 
         if (n > 50000) {
-            return func_020211e0(1.0e300, func_0201f154(1.0e300, x));
+            return _dmul(1.0e300, func_0201f154(1.0e300, x));
         } else {
-            return func_020211e0(1.0e-300, func_0201f154(1.0e-300, x));
+            return _dmul(1.0e-300, func_0201f154(1.0e-300, x));
         }
     }
 
     k += 54;
     ((int *) &x)[1] = (hx & 0x800FFFFF) | (k << 20);
-    return func_020211e0(5.55111512312578270212e-17, x);
+    return _dmul(5.55111512312578270212e-17, x);
 }

@@ -2065,7 +2065,7 @@ from:0x02015918 kind:arm_call to:0x020154c4 module:main
 from:0x02015974 kind:arm_call to:0x020112ac module:main
 from:0x02015980 kind:load to:0x020da014 module:main
 from:0x02015984 kind:load to:0x020da040 module:main
-from:0x02015988 kind:load to:0x020da04e module:main
+from:0x02015988 kind:load to:0x020da048 add:0x6 module:main
 from:0x0201598c kind:load to:0x020da048 module:main
 from:0x020159d8 kind:load to:0x020da014 module:main
 from:0x02015a20 kind:arm_call to:0x02015ae8 module:main
@@ -2754,9 +2754,13 @@ from:0x02020a58 kind:arm_call to:0x02023010 module:main
 from:0x02020a74 kind:arm_call to:0x02023004 module:main
 from:0x02020b00 kind:arm_call to:0x02020b78 module:main
 from:0x02020b1c kind:arm_call to:0x02020b28 module:main
+from:0x02020c70 kind:arm_branch to:0x020216f8 module:main
+from:0x020216f4 kind:arm_branch to:0x02020c74 module:main
+from:0x02021aa4 kind:arm_branch to:0x02022d98 module:main
 from:0x02022260 kind:arm_branch to:0x020221f4 module:main
 from:0x02022408 kind:arm_branch to:0x02022388 module:main
 from:0x020225b0 kind:arm_branch to:0x02022530 module:main
+from:0x02022d94 kind:arm_branch to:0x02021aa8 module:main
 from:0x02023034 kind:arm_call to:0x02023420 module:main
 from:0x02023098 kind:arm_call to:0x0202320c module:main
 from:0x02023b74 kind:load to:0x02023d6c module:main
@@ -13975,7 +13979,7 @@ from:0x0207efe8 kind:arm_call to:0x02051704 module:main
 from:0x0207f040 kind:arm_call to:0x0207ed4c module:main
 from:0x0207f048 kind:arm_call to:0x02006f18 module:main
 from:0x0207f050 kind:load to:0x020e2dc8 module:main
-from:0x0207f054 kind:load to:0x020e2dee module:main
+from:0x0207f054 kind:load to:0x020e2dd8 add:0x16 module:main
 from:0x0207f058 kind:load to:0x020e2def module:main
 from:0x0207f05c kind:load to:0x020e2df0 module:main
 from:0x0207f060 kind:load to:0x020e2df1 module:main
@@ -19258,7 +19262,6 @@ from:0x020c4274 kind:arm_call to:0x02007bb8 module:main
 from:0x020c429c kind:arm_call to:0x02018ed8 module:main
 from:0x020c42e8 kind:arm_call to:0x02018ed8 module:main
 from:0x020c4328 kind:load to:0x020cb158 module:main
-from:0x020c51ec kind:load to:0x020e0fde module:main
 from:0x020c8780 kind:load to:0x02009b8c module:main
 from:0x020c8784 kind:load to:0x02009b58 module:main
 from:0x020c8788 kind:load to:0x02009ac4 module:main
