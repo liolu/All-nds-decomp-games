@@ -84,3 +84,103 @@ src/auto/func_ov027_022005b0.c:
 src/auto/func_ov027_022005b4.c:
     complete
     .text       start:0x022005b4 end:0x022005b8
+
+src/data/ov027_bss_02200980.c:
+    complete
+    .bss        start:0x02200980 end:0x0220098c
+
+src/data/ov027_bss_0220098c.c:
+    complete
+    .bss        start:0x0220098c end:0x02200998
+
+src/data/ov027_bss_02200998.c:
+    complete
+    .bss        start:0x02200998 end:0x022009a4
+
+src/data/ov027_bss_022009a4.c:
+    complete
+    .bss        start:0x022009a4 end:0x022009c0
+
+src/data/ov027_bss_022009c0.c:
+    complete
+    .bss        start:0x022009c0 end:0x022009d0
+
+src/data/ov027_bss_022009d0.c:
+    complete
+    .bss        start:0x022009d0 end:0x02200a00
+
+src/data/ov027_data_02200760.c:
+    complete
+    .data       start:0x02200760 end:0x02200768
+
+src/data/ov027_data_02200768.c:
+    complete
+    .data       start:0x02200768 end:0x02200770
+
+src/data/ov027_data_02200770.c:
+    complete
+    .data       start:0x02200770 end:0x0220081c
+
+src/data/ov027_data_0220081c.c:
+    complete
+    .data       start:0x0220081c end:0x02200848
+
+src/data/ov027_data_02200848.c:
+    complete
+    .data       start:0x02200848 end:0x02200854
+
+src/data/ov027_data_02200854.c:
+    complete
+    .data       start:0x02200854 end:0x02200870
+
+src/data/ov027_data_02200870.c:
+    complete
+    .data       start:0x02200870 end:0x02200880
+
+src/data/ov027_data_02200880.c:
+    complete
+    .data       start:0x02200880 end:0x02200890
+
+src/data/ov027_data_02200890.c:
+    complete
+    .data       start:0x02200890 end:0x022008a0
+
+src/data/ov027_data_022008a0.c:
+    complete
+    .data       start:0x022008a0 end:0x022008b0
+
+src/data/ov027_data_022008b0.c:
+    complete
+    .data       start:0x022008b0 end:0x022008c0
+
+src/data/ov027_data_022008c0.c:
+    complete
+    .data       start:0x022008c0 end:0x022008ec
+
+src/data/ov027_data_022008ec.c:
+    complete
+    .data       start:0x022008ec end:0x02200908
+
+src/data/ov027_data_02200908.c:
+    complete
+    .data       start:0x02200908 end:0x02200918
+
+src/data/ov027_data_02200918.c:
+    complete
+    .data       start:0x02200918 end:0x02200934
+
+src/data/ov027_data_02200934.c:
+    complete
+    .data       start:0x02200934 end:0x02200950
+
+src/data/ov027_data_02200950.c:
+    complete
+    .data       start:0x02200950 end:0x02200980
+
+src/data/ov027_rodata_0220062c.c:
+    complete
+    .rodata     start:0x0220062c end:0x02200638
+
+src/data/ov027_rodata_02200638.c:
+    complete
+    .rodata     start:0x02200638 end:0x02200648

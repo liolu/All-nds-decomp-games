@@ -56,3 +56,123 @@ src/auto/func_ov033_021ffb8c.c:
 src/auto/func_ov033_021ffb90.c:
     complete
     .text       start:0x021ffb90 end:0x021ffb94
+
+src/data/ov033_bss_021fff60.c:
+    complete
+    .bss        start:0x021fff60 end:0x021fff6c
+
+src/data/ov033_bss_021fff6c.c:
+    complete
+    .bss        start:0x021fff6c end:0x021fff78
+
+src/data/ov033_bss_021fff78.c:
+    complete
+    .bss        start:0x021fff78 end:0x021fff84
+
+src/data/ov033_bss_021fff84.c:
+    complete
+    .bss        start:0x021fff84 end:0x021fffa0
+
+src/data/ov033_bss_021fffa0.c:
+    complete
+    .bss        start:0x021fffa0 end:0x021fffb0
+
+src/data/ov033_bss_021fffb0.c:
+    complete
+    .bss        start:0x021fffb0 end:0x021fffe0
+
+src/data/ov033_data_021ffd20.c:
+    complete
+    .data       start:0x021ffd20 end:0x021ffd2c
+
+src/data/ov033_data_021ffd2c.c:
+    complete
+    .data       start:0x021ffd2c end:0x021ffd34
+
+src/data/ov033_data_021ffd34.c:
+    complete
+    .data       start:0x021ffd34 end:0x021ffdc0
+
+src/data/ov033_data_021ffdc0.c:
+    complete
+    .data       start:0x021ffdc0 end:0x021ffdcc
+
+src/data/ov033_data_021ffdcc.c:
+    complete
+    .data       start:0x021ffdcc end:0x021ffde8
+
+src/data/ov033_data_021ffde8.c:
+    complete
+    .data       start:0x021ffde8 end:0x021ffdf8
+
+src/data/ov033_data_021ffdf8.c:
+    complete
+    .data       start:0x021ffdf8 end:0x021ffe08
+
+src/data/ov033_data_021ffe08.c:
+    complete
+    .data       start:0x021ffe08 end:0x021ffe2c
+
+src/data/ov033_data_021ffe2c.c:
+    complete
+    .data       start:0x021ffe2c end:0x021ffe40
+
+src/data/ov033_data_021ffe40.c:
+    complete
+    .data       start:0x021ffe40 end:0x021ffe6c
+
+src/data/ov033_data_021ffe6c.c:
+    complete
+    .data       start:0x021ffe6c end:0x021ffe88
+
+src/data/ov033_data_021ffe88.c:
+    complete
+    .data       start:0x021ffe88 end:0x021ffe94
+
+src/data/ov033_data_021ffe94.c:
+    complete
+    .data       start:0x021ffe94 end:0x021ffea8
+
+src/data/ov033_data_021ffea8.c:
+    complete
+    .data       start:0x021ffea8 end:0x021ffeb4
+
+src/data/ov033_data_021ffeb4.c:
+    complete
+    .data       start:0x021ffeb4 end:0x021ffec0
+
+src/data/ov033_data_021ffec0.c:
+    complete
+    .data       start:0x021ffec0 end:0x021ffecc
+
+src/data/ov033_data_021ffecc.c:
+    complete
+    .data       start:0x021ffecc end:0x021ffed8
+
+src/data/ov033_data_021ffed8.c:
+    complete
+    .data       start:0x021ffed8 end:0x021ffee4
+
+src/data/ov033_data_021ffee4.c:
+    complete
+    .data       start:0x021ffee4 end:0x021ffefc
+
+src/data/ov033_data_021ffefc.c:
+    complete
+    .data       start:0x021ffefc end:0x021fff18
+
+src/data/ov033_data_021fff18.c:
+    complete
+    .data       start:0x021fff18 end:0x021fff34
+
+src/data/ov033_data_021fff34.c:
+    complete
+    .data       start:0x021fff34 end:0x021fff60
+
+src/data/ov033_rodata_021ffbb8.c:
+    complete
+    .rodata     start:0x021ffbb8 end:0x021ffbe8
+
+src/data/ov033_rodata_021ffbe8.c:
+    complete
+    .rodata     start:0x021ffbe8 end:0x021ffc18

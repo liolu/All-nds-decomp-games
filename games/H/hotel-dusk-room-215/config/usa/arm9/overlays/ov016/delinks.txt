@@ -44,3 +44,83 @@ src/auto/func_ov016_021ff430.c:
 src/auto/func_ov016_021ff560.c:
     complete
     .text       start:0x021ff560 end:0x021ff564
+
+src/data/ov016_bss_021ff7e0.c:
+    complete
+    .bss        start:0x021ff7e0 end:0x021ff7ec
+
+src/data/ov016_bss_021ff7ec.c:
+    complete
+    .bss        start:0x021ff7ec end:0x021ff7f8
+
+src/data/ov016_bss_021ff7f8.c:
+    complete
+    .bss        start:0x021ff7f8 end:0x021ff814
+
+src/data/ov016_bss_021ff814.c:
+    complete
+    .bss        start:0x021ff814 end:0x021ff840
+
+src/data/ov016_data_021ff660.c:
+    complete
+    .data       start:0x021ff660 end:0x021ff66c
+
+src/data/ov016_data_021ff66c.c:
+    complete
+    .data       start:0x021ff66c end:0x021ff680
+
+src/data/ov016_data_021ff680.c:
+    complete
+    .data       start:0x021ff680 end:0x021ff6e4
+
+src/data/ov016_data_021ff6e4.c:
+    complete
+    .data       start:0x021ff6e4 end:0x021ff6f0
+
+src/data/ov016_data_021ff6f0.c:
+    complete
+    .data       start:0x021ff6f0 end:0x021ff714
+
+src/data/ov016_data_021ff714.c:
+    complete
+    .data       start:0x021ff714 end:0x021ff724
+
+src/data/ov016_data_021ff724.c:
+    complete
+    .data       start:0x021ff724 end:0x021ff734
+
+src/data/ov016_data_021ff734.c:
+    complete
+    .data       start:0x021ff734 end:0x021ff744
+
+src/data/ov016_data_021ff744.c:
+    complete
+    .data       start:0x021ff744 end:0x021ff754
+
+src/data/ov016_data_021ff754.c:
+    complete
+    .data       start:0x021ff754 end:0x021ff77c
+
+src/data/ov016_data_021ff77c.c:
+    complete
+    .data       start:0x021ff77c end:0x021ff794
+
+src/data/ov016_data_021ff794.c:
+    complete
+    .data       start:0x021ff794 end:0x021ff7a0
+
+src/data/ov016_data_021ff7a0.c:
+    complete
+    .data       start:0x021ff7a0 end:0x021ff7b8
+
+src/data/ov016_data_021ff7b8.c:
+    complete
+    .data       start:0x021ff7b8 end:0x021ff7c4
+
+src/data/ov016_data_021ff7c4.c:
+    complete
+    .data       start:0x021ff7c4 end:0x021ff7e0
+
+src/data/ov016_rodata_021ff584.c:
+    complete
+    .rodata     start:0x021ff584 end:0x021ff590

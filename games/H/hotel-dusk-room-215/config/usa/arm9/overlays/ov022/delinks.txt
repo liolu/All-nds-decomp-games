@@ -60,3 +60,79 @@ src/auto/func_ov022_021fd278.c:
 src/auto/func_ov022_02201da0.c:
     complete
     .text       start:0x02201da0 end:0x02201da4
+
+src/data/ov022_bss_02202060.c:
+    complete
+    .bss        start:0x02202060 end:0x02202074
+
+src/data/ov022_bss_02202074.c:
+    complete
+    .bss        start:0x02202074 end:0x02202090
+
+src/data/ov022_bss_02202090.c:
+    complete
+    .bss        start:0x02202090 end:0x022020a0
+
+src/data/ov022_data_02201f00.c:
+    complete
+    .data       start:0x02201f00 end:0x02201f14
+
+src/data/ov022_data_02201f14.c:
+    complete
+    .data       start:0x02201f14 end:0x02201f1c
+
+src/data/ov022_data_02201f1c.c:
+    complete
+    .data       start:0x02201f1c end:0x02201f30
+
+src/data/ov022_data_02201f30.c:
+    complete
+    .data       start:0x02201f30 end:0x02201f94
+
+src/data/ov022_data_02201f94.c:
+    complete
+    .data       start:0x02201f94 end:0x02201fa0
+
+src/data/ov022_data_02201fa0.c:
+    complete
+    .data       start:0x02201fa0 end:0x02201fbc
+
+src/data/ov022_data_02201fbc.c:
+    complete
+    .data       start:0x02201fbc end:0x02201fcc
+
+src/data/ov022_data_02201fcc.c:
+    complete
+    .data       start:0x02201fcc end:0x02201fdc
+
+src/data/ov022_data_02201fdc.c:
+    complete
+    .data       start:0x02201fdc end:0x02202008
+
+src/data/ov022_data_02202008.c:
+    complete
+    .data       start:0x02202008 end:0x02202024
+
+src/data/ov022_data_02202024.c:
+    complete
+    .data       start:0x02202024 end:0x02202034
+
+src/data/ov022_data_02202034.c:
+    complete
+    .data       start:0x02202034 end:0x02202044
+
+src/data/ov022_data_02202044.c:
+    complete
+    .data       start:0x02202044 end:0x02202054
+
+src/data/ov022_data_02202054.c:
+    complete
+    .data       start:0x02202054 end:0x02202060
+
+src/data/ov022_rodata_02201dc4.c:
+    complete
+    .rodata     start:0x02201dc4 end:0x02201df4
+
+src/data/ov022_rodata_02201df4.c:
+    complete
+    .rodata     start:0x02201df4 end:0x02201e24

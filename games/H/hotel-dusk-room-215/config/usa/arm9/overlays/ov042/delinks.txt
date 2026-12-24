@@ -58,3 +58,83 @@ src/auto/func_ov042_021fe5a4.c:
 src/auto/func_ov042_021fe5bc.c:
     complete
     .text       start:0x021fe5bc end:0x021fe5c0
+
+src/data/ov042_data_021fe640.c:
+    complete
+    .data       start:0x021fe640 end:0x021fe644
+
+src/data/ov042_data_021fe644.c:
+    complete
+    .data       start:0x021fe644 end:0x021fe64c
+
+src/data/ov042_data_021fe64c.c:
+    complete
+    .data       start:0x021fe64c end:0x021fe654
+
+src/data/ov042_data_021fe654.c:
+    complete
+    .data       start:0x021fe654 end:0x021fe670
+
+src/data/ov042_data_021fe670.c:
+    complete
+    .data       start:0x021fe670 end:0x021fe6ac
+
+src/data/ov042_data_021fe6ac.c:
+    complete
+    .data       start:0x021fe6ac end:0x021fe70c
+
+src/data/ov042_data_021fe70c.c:
+    complete
+    .data       start:0x021fe70c end:0x021fe720
+
+src/data/ov042_data_021fe720.c:
+    complete
+    .data       start:0x021fe720 end:0x021fe72c
+
+src/data/ov042_data_021fe72c.c:
+    complete
+    .data       start:0x021fe72c end:0x021fe73c
+
+src/data/ov042_data_021fe73c.c:
+    complete
+    .data       start:0x021fe73c end:0x021fe74c
+
+src/data/ov042_data_021fe74c.c:
+    complete
+    .data       start:0x021fe74c end:0x021fe75c
+
+src/data/ov042_data_021fe75c.c:
+    complete
+    .data       start:0x021fe75c end:0x021fe7a0
+
+src/data/ov042_data_021fe7a0.c:
+    complete
+    .data       start:0x021fe7a0 end:0x021fe7bc
+
+src/data/ov042_data_021fe7bc.c:
+    complete
+    .data       start:0x021fe7bc end:0x021fe7cc
+
+src/data/ov042_data_021fe7cc.c:
+    complete
+    .data       start:0x021fe7cc end:0x021fe7e8
+
+src/data/ov042_data_021fe7e8.c:
+    complete
+    .data       start:0x021fe7e8 end:0x021fe7f8
+
+src/data/ov042_data_021fe7f8.c:
+    complete
+    .data       start:0x021fe7f8 end:0x021fe808
+
+src/data/ov042_data_021fe808.c:
+    complete
+    .data       start:0x021fe808 end:0x021fe824
+
+src/data/ov042_data_021fe824.c:
+    complete
+    .data       start:0x021fe824 end:0x021fe834
+
+src/data/ov042_data_021fe834.c:
+    complete
+    .data       start:0x021fe834 end:0x021fe840

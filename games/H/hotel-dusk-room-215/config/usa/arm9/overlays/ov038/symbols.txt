@@ -39,7 +39,6 @@ func_ov038_02200344 kind:function(arm,size=0x10) addr:0x02200344
 func_ov038_02200354 kind:function(arm,size=0x10) addr:0x02200354
 data_ov038_02200366 kind:data(any) addr:0x02200366
 data_ov038_02200370 kind:data(any) addr:0x02200370
-data_ov038_0220037a kind:data(any) addr:0x0220037a
 data_ov038_0220037c kind:data(any) addr:0x0220037c
 data_ov038_02200390 kind:data(any) addr:0x02200390
 data_ov038_02200398 kind:data(any) addr:0x02200398

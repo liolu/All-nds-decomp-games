@@ -72,3 +72,83 @@ src/auto/func_ov010_021fdd18.c:
 src/auto/func_ov010_02201ed4.c:
     complete
     .text       start:0x02201ed4 end:0x02201ed8
+
+src/data/ov010_bss_02202260.c:
+    complete
+    .bss        start:0x02202260 end:0x02202280
+
+src/data/ov010_data_02202040.c:
+    complete
+    .data       start:0x02202040 end:0x0220206c
+
+src/data/ov010_data_0220206c.c:
+    complete
+    .data       start:0x0220206c end:0x02202074
+
+src/data/ov010_data_02202074.c:
+    complete
+    .data       start:0x02202074 end:0x02202104
+
+src/data/ov010_data_02202104.c:
+    complete
+    .data       start:0x02202104 end:0x02202134
+
+src/data/ov010_data_02202134.c:
+    complete
+    .data       start:0x02202134 end:0x02202140
+
+src/data/ov010_data_02202140.c:
+    complete
+    .data       start:0x02202140 end:0x02202154
+
+src/data/ov010_data_02202154.c:
+    complete
+    .data       start:0x02202154 end:0x02202170
+
+src/data/ov010_data_02202170.c:
+    complete
+    .data       start:0x02202170 end:0x02202180
+
+src/data/ov010_data_02202180.c:
+    complete
+    .data       start:0x02202180 end:0x02202190
+
+src/data/ov010_data_02202190.c:
+    complete
+    .data       start:0x02202190 end:0x022021b8
+
+src/data/ov010_data_022021b8.c:
+    complete
+    .data       start:0x022021b8 end:0x022021d0
+
+src/data/ov010_data_022021d0.c:
+    complete
+    .data       start:0x022021d0 end:0x022021e8
+
+src/data/ov010_data_022021e8.c:
+    complete
+    .data       start:0x022021e8 end:0x02202200
+
+src/data/ov010_data_02202200.c:
+    complete
+    .data       start:0x02202200 end:0x02202210
+
+src/data/ov010_data_02202210.c:
+    complete
+    .data       start:0x02202210 end:0x0220222c
+
+src/data/ov010_data_0220222c.c:
+    complete
+    .data       start:0x0220222c end:0x02202260
+
+src/data/ov010_rodata_02201ef8.c:
+    complete
+    .rodata     start:0x02201ef8 end:0x02201f40
+
+src/data/ov010_rodata_02201f40.c:
+    complete
+    .rodata     start:0x02201f40 end:0x02201f88
+
+src/data/ov010_rodata_02201f88.c:
+    complete
+    .rodata     start:0x02201f88 end:0x02201fd0

@@ -110,3 +110,143 @@ src/auto/func_01ff9878.c:
 src/auto/func_01ff987c.c:
     complete
     .text       start:0x01ff987c end:0x01ff9880
+
+src/data/itcm_bss_01ffa580.c:
+    complete
+    .bss        start:0x01ffa580 end:0x01ffa5a0
+
+src/data/itcm_data_01ffa280.c:
+    complete
+    .data       start:0x01ffa280 end:0x01ffa28c
+
+src/data/itcm_data_01ffa28c.c:
+    complete
+    .data       start:0x01ffa28c end:0x01ffa298
+
+src/data/itcm_data_01ffa298.c:
+    complete
+    .data       start:0x01ffa298 end:0x01ffa2a4
+
+src/data/itcm_data_01ffa2a4.c:
+    complete
+    .data       start:0x01ffa2a4 end:0x01ffa2b0
+
+src/data/itcm_data_01ffa2b0.c:
+    complete
+    .data       start:0x01ffa2b0 end:0x01ffa2bc
+
+src/data/itcm_data_01ffa2bc.c:
+    complete
+    .data       start:0x01ffa2bc end:0x01ffa2c8
+
+src/data/itcm_data_01ffa2c8.c:
+    complete
+    .data       start:0x01ffa2c8 end:0x01ffa2d4
+
+src/data/itcm_data_01ffa2d4.c:
+    complete
+    .data       start:0x01ffa2d4 end:0x01ffa2e0
+
+src/data/itcm_data_01ffa2e0.c:
+    complete
+    .data       start:0x01ffa2e0 end:0x01ffa2ec
+
+src/data/itcm_data_01ffa2ec.c:
+    complete
+    .data       start:0x01ffa2ec end:0x01ffa2f8
+
+src/data/itcm_data_01ffa2f8.c:
+    complete
+    .data       start:0x01ffa2f8 end:0x01ffa304
+
+src/data/itcm_data_01ffa304.c:
+    complete
+    .data       start:0x01ffa304 end:0x01ffa310
+
+src/data/itcm_data_01ffa310.c:
+    complete
+    .data       start:0x01ffa310 end:0x01ffa31c
+
+src/data/itcm_data_01ffa31c.c:
+    complete
+    .data       start:0x01ffa31c end:0x01ffa350
+
+src/data/itcm_data_01ffa350.c:
+    complete
+    .data       start:0x01ffa350 end:0x01ffa384
+
+src/data/itcm_data_01ffa384.c:
+    complete
+    .data       start:0x01ffa384 end:0x01ffa3a4
+
+src/data/itcm_data_01ffa3a4.c:
+    complete
+    .data       start:0x01ffa3a4 end:0x01ffa464
+
+src/data/itcm_data_01ffa464.c:
+    complete
+    .data       start:0x01ffa464 end:0x01ffa494
+
+src/data/itcm_data_01ffa494.c:
+    complete
+    .data       start:0x01ffa494 end:0x01ffa4bc
+
+src/data/itcm_data_01ffa4bc.c:
+    complete
+    .data       start:0x01ffa4bc end:0x01ffa4c8
+
+src/data/itcm_data_01ffa4c8.c:
+    complete
+    .data       start:0x01ffa4c8 end:0x01ffa4d4
+
+src/data/itcm_data_01ffa4d4.c:
+    complete
+    .data       start:0x01ffa4d4 end:0x01ffa4e0
+
+src/data/itcm_data_01ffa4e0.c:
+    complete
+    .data       start:0x01ffa4e0 end:0x01ffa4e8
+
+src/data/itcm_data_01ffa4e8.c:
+    complete
+    .data       start:0x01ffa4e8 end:0x01ffa4ec
+
+src/data/itcm_data_01ffa4ec.c:
+    complete
+    .data       start:0x01ffa4ec end:0x01ffa4f0
+
+src/data/itcm_data_01ffa4f0.c:
+    complete
+    .data       start:0x01ffa4f0 end:0x01ffa4f4
+
+src/data/itcm_data_01ffa4f4.c:
+    complete
+    .data       start:0x01ffa4f4 end:0x01ffa530
+
+src/data/itcm_data_01ffa530.c:
+    complete
+    .data       start:0x01ffa530 end:0x01ffa538
+
+src/data/itcm_data_01ffa538.c:
+    complete
+    .data       start:0x01ffa538 end:0x01ffa544
+
+src/data/itcm_data_01ffa544.c:
+    complete
+    .data       start:0x01ffa544 end:0x01ffa54c
+
+src/data/itcm_data_01ffa54c.c:
+    complete
+    .data       start:0x01ffa54c end:0x01ffa550
+
+src/data/itcm_data_01ffa550.c:
+    complete
+    .data       start:0x01ffa550 end:0x01ffa580
+
+src/data/itcm_rodata_01ffa124.c:
+    complete
+    .rodata     start:0x01ffa124 end:0x01ffa27c
+
+src/data/itcm_rodata_01ffa27c.c:
+    complete
+    .rodata     start:0x01ffa27c end:0x01ffa280

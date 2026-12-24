@@ -39,3 +39,171 @@ src/auto/func_ov023_021fd284.c:
 src/auto/func_ov023_02200aa4.c:
     complete
     .text       start:0x02200aa4 end:0x02200aa8
+
+src/data/ov023_bss_02200fe0.c:
+    complete
+    .bss        start:0x02200fe0 end:0x02200ff0
+
+src/data/ov023_bss_02200ff0.c:
+    complete
+    .bss        start:0x02200ff0 end:0x02200ffc
+
+src/data/ov023_bss_02200ffc.c:
+    complete
+    .bss        start:0x02200ffc end:0x02201008
+
+src/data/ov023_bss_02201008.c:
+    complete
+    .bss        start:0x02201008 end:0x02201014
+
+src/data/ov023_bss_02201014.c:
+    complete
+    .bss        start:0x02201014 end:0x02201020
+
+src/data/ov023_bss_02201020.c:
+    complete
+    .bss        start:0x02201020 end:0x0220102c
+
+src/data/ov023_bss_0220102c.c:
+    complete
+    .bss        start:0x0220102c end:0x02201038
+
+src/data/ov023_bss_02201038.c:
+    complete
+    .bss        start:0x02201038 end:0x02201044
+
+src/data/ov023_bss_02201044.c:
+    complete
+    .bss        start:0x02201044 end:0x02201050
+
+src/data/ov023_bss_02201050.c:
+    complete
+    .bss        start:0x02201050 end:0x0220105c
+
+src/data/ov023_bss_0220105c.c:
+    complete
+    .bss        start:0x0220105c end:0x02201068
+
+src/data/ov023_bss_02201068.c:
+    complete
+    .bss        start:0x02201068 end:0x02201084
+
+src/data/ov023_bss_02201084.c:
+    complete
+    .bss        start:0x02201084 end:0x02201094
+
+src/data/ov023_bss_02201094.c:
+    complete
+    .bss        start:0x02201094 end:0x022010a4
+
+src/data/ov023_bss_022010a4.c:
+    complete
+    .bss        start:0x022010a4 end:0x022010b4
+
+src/data/ov023_bss_022010b4.c:
+    complete
+    .bss        start:0x022010b4 end:0x022010c4
+
+src/data/ov023_bss_022010c4.c:
+    complete
+    .bss        start:0x022010c4 end:0x022010d4
+
+src/data/ov023_bss_022010d4.c:
+    complete
+    .bss        start:0x022010d4 end:0x02201100
+
+src/data/ov023_data_02200da0.c:
+    complete
+    .data       start:0x02200da0 end:0x02200db0
+
+src/data/ov023_data_02200db0.c:
+    complete
+    .data       start:0x02200db0 end:0x02200db8
+
+src/data/ov023_data_02200db8.c:
+    complete
+    .data       start:0x02200db8 end:0x02200dcc
+
+src/data/ov023_data_02200dcc.c:
+    complete
+    .data       start:0x02200dcc end:0x02200df8
+
+src/data/ov023_data_02200df8.c:
+    complete
+    .data       start:0x02200df8 end:0x02200e08
+
+src/data/ov023_data_02200e08.c:
+    complete
+    .data       start:0x02200e08 end:0x02200e18
+
+src/data/ov023_data_02200e18.c:
+    complete
+    .data       start:0x02200e18 end:0x02200e70
+
+src/data/ov023_data_02200e70.c:
+    complete
+    .data       start:0x02200e70 end:0x02200e7c
+
+src/data/ov023_data_02200e7c.c:
+    complete
+    .data       start:0x02200e7c end:0x02200e98
+
+src/data/ov023_data_02200e98.c:
+    complete
+    .data       start:0x02200e98 end:0x02200ea8
+
+src/data/ov023_data_02200ea8.c:
+    complete
+    .data       start:0x02200ea8 end:0x02200eb8
+
+src/data/ov023_data_02200eb8.c:
+    complete
+    .data       start:0x02200eb8 end:0x02200ee4
+
+src/data/ov023_data_02200ee4.c:
+    complete
+    .data       start:0x02200ee4 end:0x02200f00
+
+src/data/ov023_data_02200f00.c:
+    complete
+    .data       start:0x02200f00 end:0x02200f0c
+
+src/data/ov023_data_02200f0c.c:
+    complete
+    .data       start:0x02200f0c end:0x02200f24
+
+src/data/ov023_data_02200f24.c:
+    complete
+    .data       start:0x02200f24 end:0x02200f48
+
+src/data/ov023_data_02200f48.c:
+    complete
+    .data       start:0x02200f48 end:0x02200f58
+
+src/data/ov023_data_02200f58.c:
+    complete
+    .data       start:0x02200f58 end:0x02200f64
+
+src/data/ov023_data_02200f64.c:
+    complete
+    .data       start:0x02200f64 end:0x02200f70
+
+src/data/ov023_data_02200f70.c:
+    complete
+    .data       start:0x02200f70 end:0x02200fa4
+
+src/data/ov023_data_02200fa4.c:
+    complete
+    .data       start:0x02200fa4 end:0x02200fc0
+
+src/data/ov023_data_02200fc0.c:
+    complete
+    .data       start:0x02200fc0 end:0x02200fd0
+
+src/data/ov023_data_02200fd0.c:
+    complete
+    .data       start:0x02200fd0 end:0x02200fd8
+
+src/data/ov023_data_02200fd8.c:
+    complete
+    .data       start:0x02200fd8 end:0x02200fe0
