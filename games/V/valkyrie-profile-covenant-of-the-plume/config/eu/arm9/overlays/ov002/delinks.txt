@@ -1414,3 +1414,11 @@ src/auto/func_ov002_020dbddc.c:
 src/auto/func_ov002_020dbef0.c:
     complete
     .text       start:0x020dbef0 end:0x020dbf40
+
+src/auto/func_ov002_020d9e50.c:
+    complete
+    .text       start:0x020d9e50 end:0x020d9ec8
+
+src/auto/func_ov002_020da0ec.c:
+    complete
+    .text       start:0x020da0ec end:0x020da130
