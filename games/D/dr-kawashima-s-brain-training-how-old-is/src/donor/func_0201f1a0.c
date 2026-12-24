@@ -1,7 +1,7 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
 /* func_02006acc from children-of-mana/src/auto/func_02006acc.c (same code in another game of this workspace), reused by
  * tools/donor_match.py */
-extern double func_020211e0(double x, double y);
+extern double _dmul(double x, double y);
 double func_0201f1a0(double x, int *eptr) {
     int hi = ((int *) (&x))[1];
     int lo = ((int *) (&x))[0];
@@ -12,7 +12,7 @@ double func_0201f1a0(double x, int *eptr) {
         return x;
     }
     if (ix < 0x100000) {
-        x     = func_020211e0(x, 0x1.0p54);
+        x     = _dmul(x, 0x1.0p54);
         hi    = ((int *) (&x))[1];
         *eptr = -54;
         ix    = hi & 0x7fffffff;

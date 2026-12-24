@@ -3229,13 +3229,13 @@ void func_0202251c(M2C_UNK, M2C_UNK);
 void func_020225b0(void);
 #endif
 #ifndef M2C_SELF_func_02022660
-M2C_UNK func_02022660(M2C_UNK);
+M2C_UNK _fdiv(M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_02022d8c
 M2C_UNK func_02022d8c(M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_02023004
-M2C_UNK func_02023004(void);
+M2C_UNK _ll_udiv(void);
 #endif
 #ifndef M2C_SELF_func_02023614
 M2C_UNK func_02023614(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);

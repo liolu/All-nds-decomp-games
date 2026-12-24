@@ -35,8 +35,8 @@ extern void func_02020438(Decimal *dec, long exponent);
 extern void func_02020870(Decimal *result, const Decimal *x, const Decimal *y);
 extern void func_02020a08(Decimal *dec, u64 value);
 extern int func_02020be8(u32 value);
-extern double func_020216e8(double a, double b);
-extern u64 func_020210d8(double x);
+extern double _dsub(double a, double b);
+extern u64 _ll_ufrom_d(double x);
 static inline int CountTrailingZeros(double x) {
     u32 *words = (u32 *) &x;
 
@@ -63,7 +63,7 @@ void func_0201fd48(Decimal *dec, double x) {
         return;
     }
     if (sign) {
-        x = func_020216e8(0.0, x);
+        x = _dsub(0.0, x);
     }
 
     {
@@ -74,7 +74,7 @@ void func_0201fd48(Decimal *dec, double x) {
         Decimal power;
 
         func_02020438(&power, exponent - bits);
-        func_02020a08(&mantissa, func_020210d8(func_0201f260(fraction, bits)));
+        func_02020a08(&mantissa, _ll_ufrom_d(func_0201f260(fraction, bits)));
         func_02020870(dec, &mantissa, &power);
         dec->sign = sign;
     }
