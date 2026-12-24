@@ -9,8 +9,8 @@ void **func_020857c4();  /* extern */
 M2C_UNK func_020c388c();               /* extern */
 M2C_UNK func_020c3938();               /* extern */
 M2C_UNK func_020cde50();               /* extern */
-s32 func_020d8cd4();                        /* extern */
-s32 func_020d9184();                             /* extern */
+s32 _fdiv();                        /* extern */
+s32 _fflt();                             /* extern */
 extern M2C_UNK data_020fe578;
 
 s32 func_020684c0(void *arg0, M2C_UNK arg1, M2C_UNK arg2, s16 arg3, s16 arg4) {
@@ -62,7 +62,7 @@ s32 func_020684c0(void *arg0, M2C_UNK arg1, M2C_UNK arg2, s16 arg3, s16 arg4) {
     func_02068c90(arg0, M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, s32 *, 8), (s16) M2C_FIELD(arg0, u16 *, 0x16));
     M2C_FIELD(arg0, s16 *, 0x10) = arg3;
     M2C_FIELD(arg0, s16 *, 0x14) = arg4;
-    M2C_FIELD(arg0, s32 *, 0x1C) = func_020d8cd4(0x41F80000, func_020d9184(arg3));
+    M2C_FIELD(arg0, s32 *, 0x1C) = _fdiv(0x41F80000, _fflt(arg3));
     M2C_FIELD(arg0, s8 *, 0x1A)  = 0;
     M2C_FIELD(arg0, s16 *, 0x12) = 0;
     return 1;

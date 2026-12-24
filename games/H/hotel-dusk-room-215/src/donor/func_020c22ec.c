@@ -5,7 +5,7 @@ extern int func_020c306c(void);
 extern void func_020c3080(int state);
 extern void func_020c1ae0(void *queue);
 extern void func_020c1a60(void *queue);
-extern long long func_020d99cc(int a, int b);
+extern long long _s32_div_f(int a, int b);
 int func_020c22ec(char *q, void **out, int flags) {
     int enabled = func_020c306c();
     while (*(int *) (q + 0x1c) == 0) {
@@ -18,7 +18,7 @@ int func_020c22ec(char *q, void **out, int flags) {
     if (out != 0) {
         *out = (*(void ***) (q + 0x10))[*(int *) (q + 0x18)];
     }
-    *(int *) (q + 0x18) = (int) (func_020d99cc(*(int *) (q + 0x18) + 1, *(int *) (q + 0x14)) >> 32);
+    *(int *) (q + 0x18) = (int) (_s32_div_f(*(int *) (q + 0x18) + 1, *(int *) (q + 0x14)) >> 32);
     *(int *) (q + 0x1c) = *(int *) (q + 0x1c) - 1;
     func_020c1a60(q);
     func_020c3080(enabled);

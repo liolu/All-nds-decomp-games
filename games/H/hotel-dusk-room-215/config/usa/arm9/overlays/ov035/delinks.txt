@@ -164,3 +164,11 @@ src/auto/func_ov035_021ff0d8.cpp:
 src/auto/func_ov035_021ff0e8.cpp:
     complete
     .text       start:0x021ff0e8 end:0x021ff0f8
+
+src/auto/func_ov035_021fd1ac.c:
+    complete
+    .text       start:0x021fd1ac end:0x021fd1fc
+
+src/auto/func_ov035_021feddc.c:
+    complete
+    .text       start:0x021feddc end:0x021feebc

@@ -308,3 +308,11 @@ src/auto/func_ov013_021fcb90.c:
 src/auto/func_ov013_021fcda0.c:
     complete
     .text       start:0x021fcda0 end:0x021fcdcc
+
+src/auto/func_ov013_021fd4d4.c:
+    complete
+    .text       start:0x021fd4d4 end:0x021fd728
+
+src/auto/func_ov013_0220040c.c:
+    complete
+    .text       start:0x0220040c end:0x022004b8

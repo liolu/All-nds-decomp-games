@@ -292,3 +292,15 @@ src/auto/func_ov011_02204ad8.cpp:
 src/auto/func_ov011_021fea10.c:
     complete
     .text       start:0x021fea10 end:0x021fea90
+
+src/auto/func_ov011_021fd6e8.c:
+    complete
+    .text       start:0x021fd6e8 end:0x021fd74c
+
+src/auto/func_ov011_021fd93c.c:
+    complete
+    .text       start:0x021fd93c end:0x021fda10
+
+src/auto/func_ov011_021feb90.c:
+    complete
+    .text       start:0x021feb90 end:0x021feda0

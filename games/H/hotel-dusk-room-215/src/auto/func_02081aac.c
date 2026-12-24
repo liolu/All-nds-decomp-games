@@ -3,7 +3,7 @@
 s32 func_02007904();
 void func_02098da4();
 s32 func_02098e2c();
-s32 func_020d9110();
+s32 _ffix();
 void func_020bd544();
 extern M2C_UNK data_020fda08;
 
@@ -24,8 +24,8 @@ void func_02081aac(void *arg0) {
             goto block_5;
         }
     block_5:
-        temp_r5 = (s16) func_020d9110(func_02098e2c(arg0 + 0x1D4));
-        temp_r6 = (s16) func_020d9110(func_02098e2c(arg0 + 0x1E0));
+        temp_r5 = (s16) _ffix(func_02098e2c(arg0 + 0x1D4));
+        temp_r6 = (s16) _ffix(func_02098e2c(arg0 + 0x1E0));
         if ((M2C_FIELD(arg0, u8 *, 0x1DA) == 0) && (temp_r5 == 0) && (temp_r6 == 0)) {
 
         } else {
@@ -47,8 +47,8 @@ void func_02081aac(void *arg0) {
         goto block_17;
     }
 block_17:
-    temp_r5_2 = (s16) func_020d9110(func_02098e2c(arg0 + 0x1D4));
-    temp_r1   = (s16) func_020d9110(func_02098e2c(arg0 + 0x1E0));
+    temp_r5_2 = (s16) _ffix(func_02098e2c(arg0 + 0x1D4));
+    temp_r1   = (s16) _ffix(func_02098e2c(arg0 + 0x1E0));
     if ((M2C_FIELD(arg0, u8 *, 0x1E6) == 0) && (temp_r5_2 == 0) && (temp_r1 == 0)) {
 
     } else {

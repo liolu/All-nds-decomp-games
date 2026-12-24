@@ -3,8 +3,8 @@
  * by tools/donor_match.py */
 typedef long s32;
 typedef s32 M2C_UNK;
-extern M2C_UNK func_020d908c();
+extern M2C_UNK _f2d();
 extern s32 data_020fd0b0;
 void func_020cd890(void) {
-    func_020d908c(data_020fd0b0);
+    _f2d(data_020fd0b0);
 }

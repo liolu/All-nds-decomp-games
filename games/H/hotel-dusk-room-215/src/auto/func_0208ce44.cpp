@@ -2,7 +2,7 @@
 extern "C" {
 void func_02098e48(...);
 void func_02098e64(...);
-s32 func_020d954c(...);
+s32 _fsub(...);
 void func_02099028(...);
 void func_02098fd0(...);
 void func_02098ea0(...);
@@ -21,7 +21,7 @@ void func_0208ce44(s8 *arg0) {
     func_02098e48(spC0);
     func_02098e48(sp80);
     func_02098e64(spC0);
-    func_02099028(sp80, func_020d954c(0, M2C_FIELD(arg0, s32 *, 0xA4)));
+    func_02099028(sp80, _fsub(0, M2C_FIELD(arg0, s32 *, 0xA4)));
     func_02098fd0(spC0, M2C_FIELD(arg0, s32 *, 0x98), M2C_FIELD(arg0, s32 *, 0x9C), M2C_FIELD(arg0, s32 *, 0xA0));
     func_02098e48(sp40);
     func_02098ea0(sp0, sp80, spC0);
