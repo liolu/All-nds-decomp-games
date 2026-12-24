@@ -36,3 +36,15 @@ src/auto/func_ov017_021fd394.c:
 src/auto/func_ov017_021fe1b4.c:
     complete
     .text       start:0x021fe1b4 end:0x021fe1cc
+
+src/auto/func_ov017_021fd384.c:
+    complete
+    .text       start:0x021fd384 end:0x021fd388
+
+src/auto/func_ov017_021fd388.c:
+    complete
+    .text       start:0x021fd388 end:0x021fd38c
+
+src/auto/func_ov017_021fe2cc.c:
+    complete
+    .text       start:0x021fe2cc end:0x021fe2d0

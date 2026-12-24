@@ -6,6 +6,19 @@ No game assets in this repository: see `extract/README.md`.
 
 From the root of All-nds-decomp-games:
 
+## Progress
+
+<!-- progress:start -->
+`████░░░░░░░░░░░░░░░░` **20.46%** of the code matched · data 0.00% · 4061/6324 functions
+
+| Part of the code | Files | Functions | Share of all code |
+|---|---|---|---|
+| Auto-matched (raw m2c output, to clean up) | 2805 | 2805/2805 | 12.84% |
+| Reused from other decompilations, not merged into files yet | 1256 | 1256/1256 | 7.62% |
+
+*Updated 2026-12-24 by `python ../../../tools/match.py progress` ([DS Decomp Studio](https://github.com/liolu/ds-decomp-studio)). A function counts only when it compiles to the exact same bytes and the ROM still rebuilds byte for byte.*
+<!-- progress:end -->
+
 ```shell
 python nds.py build hotel-dusk-room-215
 python nds.py match hotel-dusk-room-215 status

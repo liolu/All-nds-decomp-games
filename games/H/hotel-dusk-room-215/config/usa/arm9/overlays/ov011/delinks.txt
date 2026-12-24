@@ -76,3 +76,23 @@ src/auto/func_ov011_02204a64.c:
 src/auto/func_ov011_02204a6c.c:
     complete
     .text       start:0x02204a6c end:0x02204a80
+
+src/auto/func_ov011_021fd6e4.c:
+    complete
+    .text       start:0x021fd6e4 end:0x021fd6e8
+
+src/auto/func_ov011_02204a3c.c:
+    complete
+    .text       start:0x02204a3c end:0x02204a40
+
+src/auto/func_ov011_02204a40.c:
+    complete
+    .text       start:0x02204a40 end:0x02204a5c
+
+src/auto/func_ov011_02204a80.c:
+    complete
+    .text       start:0x02204a80 end:0x02204a84
+
+src/auto/func_ov011_02204a84.c:
+    complete
+    .text       start:0x02204a84 end:0x02204a88

@@ -48,3 +48,23 @@ src/auto/func_ov040_02201858.c:
 src/auto/func_ov040_02201860.c:
     complete
     .text       start:0x02201860 end:0x02201874
+
+src/auto/func_ov040_021fdc80.c:
+    complete
+    .text       start:0x021fdc80 end:0x021fdc84
+
+src/auto/func_ov040_02201830.c:
+    complete
+    .text       start:0x02201830 end:0x02201834
+
+src/auto/func_ov040_02201834.c:
+    complete
+    .text       start:0x02201834 end:0x02201850
+
+src/auto/func_ov040_02201874.c:
+    complete
+    .text       start:0x02201874 end:0x02201878
+
+src/auto/func_ov040_02201878.c:
+    complete
+    .text       start:0x02201878 end:0x0220187c

@@ -64,3 +64,27 @@ src/auto/func_ov021_021ff9b8.c:
 src/auto/func_ov021_021ff9c0.c:
     complete
     .text       start:0x021ff9c0 end:0x021ff9d4
+
+src/auto/func_ov021_021fd52c.c:
+    complete
+    .text       start:0x021fd52c end:0x021fd530
+
+src/auto/func_ov021_021fddc0.c:
+    complete
+    .text       start:0x021fddc0 end:0x021fdeac
+
+src/auto/func_ov021_021ff990.c:
+    complete
+    .text       start:0x021ff990 end:0x021ff994
+
+src/auto/func_ov021_021ff994.c:
+    complete
+    .text       start:0x021ff994 end:0x021ff9b0
+
+src/auto/func_ov021_021ff9d4.c:
+    complete
+    .text       start:0x021ff9d4 end:0x021ff9d8
+
+src/auto/func_ov021_021ff9d8.c:
+    complete
+    .text       start:0x021ff9d8 end:0x021ff9dc

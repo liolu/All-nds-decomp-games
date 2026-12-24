@@ -60,3 +60,15 @@ src/auto/func_ov010_021ff680.c:
 src/auto/func_ov010_02201e78.c:
     complete
     .text       start:0x02201e78 end:0x02201ed4
+
+src/auto/func_ov010_021fd620.c:
+    complete
+    .text       start:0x021fd620 end:0x021fd624
+
+src/auto/func_ov010_021fdd18.c:
+    complete
+    .text       start:0x021fdd18 end:0x021fdd1c
+
+src/auto/func_ov010_02201ed4.c:
+    complete
+    .text       start:0x02201ed4 end:0x02201ed8

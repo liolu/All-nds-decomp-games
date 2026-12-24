@@ -48,3 +48,11 @@ src/auto/func_ov006_021fdb84.c:
 src/auto/func_ov006_021fe658.c:
     complete
     .text       start:0x021fe658 end:0x021fe664
+
+src/auto/func_ov006_021fd390.c:
+    complete
+    .text       start:0x021fd390 end:0x021fd394
+
+src/auto/func_ov006_02200cac.c:
+    complete
+    .text       start:0x02200cac end:0x02200cb0

@@ -52,3 +52,15 @@ src/auto/func_ov003_021ff2e0.c:
 src/auto/func_ov003_021ff328.c:
     complete
     .text       start:0x021ff328 end:0x021ff33c
+
+src/auto/func_ov003_021fd0c0.c:
+    complete
+    .text       start:0x021fd0c0 end:0x021fd0c4
+
+src/auto/func_ov003_021ff33c.c:
+    complete
+    .text       start:0x021ff33c end:0x021ff340
+
+src/auto/func_ov003_021ff340.c:
+    complete
+    .text       start:0x021ff340 end:0x021ff344
