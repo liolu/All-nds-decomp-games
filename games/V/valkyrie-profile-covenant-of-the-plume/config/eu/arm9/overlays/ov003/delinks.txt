@@ -983,3 +983,19 @@ src/auto/func_ov003_020ceb40.cpp:
 src/auto/func_ov003_020d03cc.c:
     complete
     .text       start:0x020d03cc end:0x020d05f8
+
+src/auto/func_ov003_020cfd18.cpp:
+    complete
+    .text       start:0x020cfd18 end:0x020cfd7c
+
+src/auto/func_ov003_020d6698.cpp:
+    complete
+    .text       start:0x020d6698 end:0x020d66fc
+
+src/auto/func_ov003_020c4dfc.c:
+    complete
+    .text       start:0x020c4dfc end:0x020c4e74
+
+src/auto/func_ov003_020d062c.c:
+    complete
+    .text       start:0x020d062c end:0x020d0790

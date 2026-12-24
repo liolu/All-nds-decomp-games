@@ -1,0 +1,33 @@
+/* compiler: 2.0/sp2p2 */
+#include "m2c.h"
+
+typedef struct {
+    u8 id;
+    u8 unk_01;
+    u8 unk_02;
+    u8 unk_03;
+    u16 unk_04;
+    u8 unk_06[4];
+    u8 unk_0A[2];
+    u16 unk_0C;
+} Entry;
+
+extern Entry data_ov002_020f0878[6];
+
+static inline u16 Entry_Find(int id) {
+    int i;
+
+    for (i = 0; i < 6; i++) {
+        if (id == data_ov002_020f0878[i].id) {
+            break;
+        }
+    }
+    if (i == 6) {
+        i = 0;
+    }
+    return i;
+}
+
+u16 func_ov002_020dbd8c(int id) {
+    return data_ov002_020f0878[Entry_Find(id)].unk_04;
+}

@@ -547,3 +547,11 @@ src/auto/func_ov009_020c6298.c:
 src/auto/func_ov009_020bed4c.c:
     complete
     .text       start:0x020bed4c end:0x020bed94
+
+src/auto/func_ov009_020bf3fc.cpp:
+    complete
+    .text       start:0x020bf3fc end:0x020bf7b0
+
+src/auto/func_ov009_020bee0c.c:
+    complete
+    .text       start:0x020bee0c end:0x020bee84
