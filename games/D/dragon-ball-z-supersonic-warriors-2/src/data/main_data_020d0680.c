@@ -1,0 +1,65 @@
+#include "m2c.h"
+extern u8 func_0201ee14[];
+extern u8 func_0201f6b0[];
+extern u8 func_0201ee14[];
+extern u8 func_0202014c[];
+extern u8 func_0201f878[];
+extern u8 func_0201ee14[];
+extern u8 func_020200a8[];
+extern u8 func_01ff9470[];
+extern u8 func_0201ee14[];
+extern u8 func_020200a8[];
+extern u8 func_0202014c[];
+extern u8 func_01ff974c[];
+extern u8 func_0201ee14[];
+extern u8 func_0201eb3c[];
+extern u8 func_01ff9880[];
+extern u8 func_020200a8[];
+extern u8 func_0201ee14[];
+extern u8 func_0202014c[];
+extern u8 func_0201eca0[];
+extern u8 func_0201eb9c[];
+extern u8 func_0201ee14[];
+extern u8 func_0201ed4c[];
+extern u8 func_0201fd3c[];
+extern u8 func_020200a8[];
+extern u8 func_0201eb9c[];
+extern u8 func_02000e94[];
+extern u8 func_02000e98[];
+extern u8 func_0202014c[];
+extern u8 func_02000ea0[];
+extern u8 func_0200b044[];
+extern u8 func_0200b048[];
+extern u8 func_0201bcdc[];
+extern u8 func_0201bce0[];
+extern u8 func_0201bce4[];
+extern u8 func_0201bcf4[];
+extern u8 func_0201ca7c[];
+extern u8 func_0201caa0[];
+extern u8 func_0201cacc[];
+extern u8 func_0201ee14[];
+extern u8 func_0201ee14[];
+extern u8 func_0201f8e4[];
+extern u8 func_0201ec5c[];
+extern u8 func_0201ee14[];
+extern u8 func_0202014c[];
+extern u8 func_020200a8[];
+extern u8 func_020200a8[];
+extern u8 func_0201ee14[];
+extern u8 func_0201ed4c[];
+extern u8 func_0202014c[];
+extern u8 func_0201fd64[];
+extern u8 func_0201ee14[];
+extern u8 func_0201fd64[];
+extern u8 func_0202014c[];
+extern u8 func_020200a8[];
+extern u8 func_0201ee14[];
+u32 data_020d0680[40] = {
+    (u32) &func_0201f8e4, (u32) &func_0201ee14, (u32) &func_020200a8, (u32) &func_0201ec5c, (u32) &func_020200a8,
+    (u32) &func_0201eca0, (u32) &func_0202014c, (u32) &func_0201ee14, (u32) &func_0201fd3c, (u32) &func_0201ee14,
+    (u32) &func_0202014c, (u32) &func_0201ee14, (u32) &func_0202014c, (u32) &func_0201ee14, (u32) &func_0202014c,
+    (u32) &func_0201ee14, (u32) &func_0201fd64, (u32) &func_0201ed4c, (u32) &func_020200a8, (u32) &func_0201eb3c,
+    (u32) &func_020200a8, (u32) &func_0201eb9c, (u32) &func_0202014c, (u32) &func_0201ee14, (u32) &func_0201f878,
+    (u32) &func_0201ee14, (u32) &func_0202014c, (u32) &func_0201ee14, (u32) &func_0201f6b0, (u32) &func_0201ee14,
+    (u32) &func_020200a8, (u32) &func_0201ee14, (u32) &func_020200a8, (u32) &func_0201eb9c, (u32) &func_020200a8,
+    (u32) &func_0201ee14, (u32) &func_0201fd64, (u32) &func_0201ed4c, (u32) &func_0202014c, (u32) &func_0201ee14};
