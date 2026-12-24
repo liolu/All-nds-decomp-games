@@ -1,9 +1,9 @@
 #include "m2c.h"
 
-M2C_UNK func_02020024();                         /* extern */
+M2C_UNK _ZN11TiXmlStringD1Ev();                         /* extern */
 
 s32 func_02021268(s32 arg0) {
-    func_02020024(arg0 + 0x18);
-    func_02020024(arg0 + 0x14);
+    _ZN11TiXmlStringD1Ev(arg0 + 0x18);
+    _ZN11TiXmlStringD1Ev(arg0 + 0x14);
     return arg0;
 }

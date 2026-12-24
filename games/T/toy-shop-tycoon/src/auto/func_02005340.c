@@ -1,13 +1,13 @@
 #include "m2c.h"
 
 M2C_UNK func_0200539c();                         /* extern */
-M2C_UNK func_0200576c(void *, M2C_UNK (*)(s32));    /* extern */
+M2C_UNK _Z26InitializeContextRegistersP16ProcessorContextjj(void *, M2C_UNK (*)(s32));    /* extern */
 M2C_UNK func_0200583c();                      /* extern */
 extern M2C_UNK data_02081a68;
 
 void func_02005340(void *arg0, s32 arg1) {
     if (M2C_FIELD(&data_02081a68, s32 *, 0x1C) != 0) {
-        func_0200576c(arg0, func_0200539c);
+        _Z26InitializeContextRegistersP16ProcessorContextjj(arg0, func_0200539c);
         M2C_FIELD(arg0, s32 *, 4)    = arg1;
         M2C_FIELD(arg0, s32 *, 0)    = (s32) (M2C_FIELD(arg0, s32 *, 0) | 0x80);
         M2C_FIELD(arg0, s32 *, 0x64) = 1;
