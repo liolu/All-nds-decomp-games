@@ -1,0 +1,4 @@
+/* compiler: 2.0/sp1p5 */
+#include "m2c.h"
+
+u32 data_020fbe60[8] = {0xC182458F, 0x4A83BD82, 0x89835083, 0xBC96CC82, 0xF0824F91, 0xCD97FC93, 0xC482B582, 0x00000000};

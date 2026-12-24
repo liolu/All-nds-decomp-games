@@ -1,0 +1,15 @@
+/* compiler: 2.0/sp1p5  */
+/* func_020cb620 from luminous-arc-2/src/auto/func_020cb620.c (same code in another game of this workspace), reused by
+ * tools/donor_match.py */
+typedef long s32;
+typedef s32 M2C_UNK;
+extern s32 func_0207c6f0(s32);
+extern M2C_UNK func_0207cb04(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32);
+extern M2C_UNK func_0207cba4(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32);
+void func_0207ca84(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3, s32 arg4, s32 arg5) {
+    if (func_0207c6f0(arg4) & 1) {
+        func_0207cba4(arg0, arg1, arg2, arg3, arg4, arg5);
+        return;
+    }
+    func_0207cb04(arg0, arg1, arg2, arg3, arg4, arg5);
+}

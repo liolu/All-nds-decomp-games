@@ -1,0 +1,8 @@
+/* compiler: 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto */
+/* Ov002_UiBlitTilesA from https://github.com/Yokimitsuro/khdays-decomp src/overlays/scenes/ov002_field/Ov002_UiBlitTilesA.c
+ * (license: CC0-1.0), reused by tools/donor_match.py */
+extern int func_0207f604();
+extern int data_02111bdc();
+int func_0209a078(int arg0) {
+    return func_0207f604(arg0, data_02111bdc, 1);
+}
