@@ -12015,3 +12015,7 @@ src/auto/func_0201fa10.cpp:
 src/auto/func_0201faa0.cpp:
     complete
     .text       start:0x0201faa0 end:0x0201fafc
+
+src/auto/func_02026cd4.c:
+    complete
+    .text       start:0x02026cd4 end:0x02026e0c
