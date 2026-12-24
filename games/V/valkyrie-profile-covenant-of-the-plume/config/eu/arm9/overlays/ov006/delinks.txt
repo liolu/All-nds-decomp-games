@@ -1287,3 +1287,19 @@ src/auto/func_ov006_020d8344.cpp:
 src/auto/func_ov006_020caa28.cpp:
     complete
     .text       start:0x020caa28 end:0x020caad0
+
+src/auto/func_ov006_020c57d4.c:
+    complete
+    .text       start:0x020c57d4 end:0x020c5884
+
+src/auto/func_ov006_020c5884.c:
+    complete
+    .text       start:0x020c5884 end:0x020c5968
+
+src/auto/func_ov006_020d47f0.c:
+    complete
+    .text       start:0x020d47f0 end:0x020d48c8
+
+src/auto/func_ov006_020d48c8.c:
+    complete
+    .text       start:0x020d48c8 end:0x020d49a0

@@ -739,3 +739,15 @@ src/auto/func_ov008_020c306c.c:
 src/auto/func_ov008_020c2f88.cpp:
     complete
     .text       start:0x020c2f88 end:0x020c3004
+
+src/auto/func_ov008_020c6db0.cpp:
+    complete
+    .text       start:0x020c6db0 end:0x020c6e98
+
+src/auto/func_ov008_020c6e98.cpp:
+    complete
+    .text       start:0x020c6e98 end:0x020c6f80
+
+src/auto/func_ov008_020c7164.c:
+    complete
+    .text       start:0x020c7164 end:0x020c7234
