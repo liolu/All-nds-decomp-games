@@ -767,3 +767,27 @@ src/auto/func_ov008_020cec24.cpp:
 src/auto/func_ov008_020ced88.cpp:
     complete
     .text       start:0x020ced88 end:0x020ceeec
+
+src/auto/func_ov008_020c50d0.c:
+    complete
+    .text       start:0x020c50d0 end:0x020c5148
+
+src/auto/func_ov008_020c5524.cpp:
+    complete
+    .text       start:0x020c5524 end:0x020c55a0
+
+src/auto/func_ov008_020c55a0.cpp:
+    complete
+    .text       start:0x020c55a0 end:0x020c5614
+
+src/auto/func_ov008_020c6678.cpp:
+    complete
+    .text       start:0x020c6678 end:0x020c6708
+
+src/auto/func_ov008_020c67f8.c:
+    complete
+    .text       start:0x020c67f8 end:0x020c6898
+
+src/auto/func_ov008_020c69fc.c:
+    complete
+    .text       start:0x020c69fc end:0x020c6a7c

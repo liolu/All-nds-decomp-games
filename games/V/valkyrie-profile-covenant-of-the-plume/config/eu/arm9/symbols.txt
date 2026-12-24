@@ -743,7 +743,7 @@ _fsub kind:function(arm,size=0x278) addr:0x0201d364
 _ll_mod kind:function(arm,size=0x1c0) addr:0x0201d5dc
 lbl_0201d5ec kind:label(arm) addr:0x0201d5ec
 _ll_udiv kind:function(arm,size=0x48) addr:0x0201d79c
-lbl_0201d7a8 kind:label(arm) addr:0x0201d7a8
+_ull_mod kind:label(arm) addr:0x0201d7a8
 _s32_div_f kind:function(arm,size=0x20c) addr:0x0201d7e4
 _u32_div_f kind:function(arm,size=0x1e4) addr:0x0201d9f0
 lbl_0201d9f8 kind:label(arm) addr:0x0201d9f8
@@ -765,7 +765,7 @@ func_0201e820 kind:function(arm,size=0x8a8) addr:0x0201e820
 func_0201f0c8 kind:function(arm,size=0x8) addr:0x0201f0c8
 func_0201f0d0 kind:function(arm,size=0x154) addr:0x0201f0d0
 func_0201f224 kind:function(arm,size=0x84) addr:0x0201f224
-func_0201f2a8 kind:function(arm,size=0xa8) addr:0x0201f2a8
+__unexpected kind:function(arm,size=0xa8) addr:0x0201f2a8
 func_0201f350 kind:function(arm,size=0x4) addr:0x0201f350
 func_0201f354 kind:function(arm,size=0x60) addr:0x0201f354
 func_0201f3b4 kind:function(arm,size=0x1dc) addr:0x0201f3b4
@@ -2653,12 +2653,8 @@ func_0204e270 kind:function(arm,size=0x38) addr:0x0204e270
 func_0204e2a8 kind:function(arm,size=0x88) addr:0x0204e2a8
 func_0204e330 kind:function(arm,size=0x70) addr:0x0204e330
 func_0204e3a0 kind:function(arm,size=0x70) addr:0x0204e3a0
-func_0204e410 kind:function(arm,size=0x30) addr:0x0204e410
-func_0204e440 kind:function(arm,size=0xc) addr:0x0204e440
-func_0204e44c kind:function(arm,size=0x8) addr:0x0204e44c
-func_0204e454 kind:function(arm,size=0x30) addr:0x0204e454
-func_0204e484 kind:function(arm,size=0xc) addr:0x0204e484
-func_0204e490 kind:function(arm,size=0x8) addr:0x0204e490
+func_0204e410 kind:function(arm,size=0x44) addr:0x0204e410
+func_0204e454 kind:function(arm,size=0x44) addr:0x0204e454
 func_0204e498 kind:function(arm,size=0x74) addr:0x0204e498
 func_0204e50c kind:function(arm,size=0x8) addr:0x0204e50c
 func_0204e514 kind:function(arm,size=0x8) addr:0x0204e514
