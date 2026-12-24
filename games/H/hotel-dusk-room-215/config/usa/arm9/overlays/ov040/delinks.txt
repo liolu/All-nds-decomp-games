@@ -236,3 +236,11 @@ src/auto/func_ov040_022018bc.cpp:
 src/auto/func_ov040_022018cc.cpp:
     complete
     .text       start:0x022018cc end:0x022018dc
+
+src/auto/func_ov040_021ffc84.c:
+    complete
+    .text       start:0x021ffc84 end:0x021ffd90
+
+src/auto/func_ov040_021fffb4.c:
+    complete
+    .text       start:0x021fffb4 end:0x021fffe8
