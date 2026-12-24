@@ -1,0 +1,229 @@
+/* compiler: 2.0/sp2p2 */
+#include "m2c.h"
+
+/* Four signed bytes: position and size of a window. */
+struct Rect8 {
+    s8 x;
+    s8 y;
+    s8 width;
+    s8 height;
+};
+
+struct Popup {
+    virtual void f0();
+    virtual void f1();
+    virtual void f2();
+    virtual void f3();
+    virtual void f4();
+    virtual void f5();
+    virtual void f6();
+    virtual void f7();
+    virtual void f8();
+    virtual void f9();
+    virtual void f10();
+    virtual void f11();
+    virtual void f12();
+    virtual void open(int x, int y, int width, int height);
+    virtual void close();
+    /* 0x04 */ u8 unk_04[0x28];
+    /* 0x2C */ s16 unk_2C;
+    /* 0x2E */ u8 unk_2E[0x4E];
+    /* 0x7C */ int state;
+    /* 0x80 */ u8 unk_80[0x14];
+    /* 0x94 */ u8 unk_94;
+};
+
+struct Point {
+    int x;
+    int y;
+};
+
+struct Cursor {
+    /* 0x00 */ u8 unk_00[0x1C];
+    /* 0x1C */ s16 visible;
+    /* 0x1E */ u8 unk_1E[0x22];
+    /* 0x40 */ int x;
+    /* 0x44 */ int y;
+    /* 0x48 */ u8 unk_48[0x17];
+    /* 0x5F */ u8 flags;
+};
+
+struct Gauge {
+    /* 0x00 */ u8 unk_00[0x16];
+    /* 0x16 */ s16 unk_16;
+};
+
+struct Entry {
+    /* 0x00 */ u8 unk_00[0x2C];
+};
+
+/* Access to the save memory. */
+struct Card {
+    /* 0x00 */ u8 unk_00[0x20];
+    /* 0x20 */ int result;
+    /* 0x24 */ u8 unk_24[0x18];
+    /* 0x3C */ Entry *entries;
+    /* 0x40 */ u8 unk_40[4];
+    /* 0x44 */ u8 done;
+    /* 0x45 */ u8 unk_45;
+};
+
+struct Battle {
+    /* 0x00 */ u8 unk_00[0x4C];
+    /* 0x4C */ Card *card;
+};
+
+struct Config {
+    /* 0x00 */ u8 unk_00[0x15];
+    /* 0x15 */ u8 unk_15;
+};
+
+struct Game {
+    /* 0x000 */ u8 unk_000[0xA50];
+    /* 0xA50 */ Config *config;
+    /* 0xA54 */ u8 unk_A54[0xC];
+    /* 0xA60 */ Battle *battle;
+};
+
+struct Save {
+    /* 0x000 */ u8 unk_000[0xD8A];
+    /* 0xD8A */ u8 cursors;
+};
+
+struct Self {
+    /* 0x00 */ u8 unk_00[0xD];
+    /* 0x0D */ s8 cursor;
+    /* 0x0E */ u8 unk_0E[6];
+    /* 0x14 */ void *unk_14;
+    /* 0x18 */ u8 unk_18[0xE];
+    /* 0x26 */ s8 unk_26;
+    /* 0x27 */ s8 unk_27;
+    /* 0x28 */ int timer;
+    /* 0x2C */ int state;
+    /* 0x30 */ u8 unk_30[0x14];
+    /* 0x44 */ Gauge *gauges[4];
+    /* 0x54 */ Cursor *pointer;
+    /* 0x58 */ u8 unk_58[4];
+    /* 0x5C */ Popup *popup;
+    /* 0x60 */ u8 unk_60[0x10];
+    /* 0x70 */ int unk_70;
+    /* 0x74 */ u8 unk_74[6];
+    /* 0x7A */ u8 unk_7A;
+};
+
+extern "C" {
+int func_0200e9d0(void);
+void func_0200e9e0(void);
+void func_ov008_020c51a8(Card *card);
+void func_ov008_020c51c4(Card *card);
+void func_ov008_020c51e0(Card *card);
+void func_ov008_020c51fc(Card *card);
+void func_ov008_020c5218(Card *card);
+void func_ov008_020c5234(Card *card);
+void func_ov008_020c52a4(Card *card);
+void func_ov008_020c5428(Card *card, int index);
+void func_ov008_020c7628(Popup *popup, int id, int row, int y, int a, int b, int c, int d, int e);
+void func_ov008_020cf0c4(Gauge *gauge, Entry *entry, u8 index);
+void func_ov008_020cf598(Gauge *gauge);
+void func_ov008_020d091c(void *arg);
+extern Game data_020bcc00;
+extern Save data_020bbc00;
+extern Point data_ov008_020d3728[];
+
+static inline int Card_IsRemoved(void) {
+    return func_0200e9d0() != 0;
+}
+
+static inline void Cursor_Place(Cursor *cursor, const Point *point) {
+    cursor->x = point->x;
+    cursor->y = point->y;
+}
+
+static inline void Self_Fail(Self *self, int state) {
+    self->pointer->visible = 1;
+    self->popup->close();
+    self->state = state;
+}
+
+int func_ov008_020cc6e4(Self *self) {
+    Card *card     = data_020bcc00.battle->card;
+    Config *config = data_020bcc00.config;
+
+    switch (self->state) {
+        case 0:
+            self->unk_70 = 0;
+            self->cursor = -1;
+            self->state++;
+            break;
+        case 1:
+            self->cursor++;
+            if (self->cursor >= 4) {
+                self->state = 6;
+            } else {
+                func_ov008_020c5428(card, self->cursor);
+                func_ov008_020c51fc(card);
+                self->state++;
+            }
+            break;
+        case 2:
+            if (card->done != 0) {
+                if (card->result == 1) {
+                    func_ov008_020c52a4(card);
+                    if (self->unk_70 == 0) {
+                        self->unk_70 = 1;
+                    }
+                    self->state = 1;
+                } else if (card->result == 4) {
+                    card->unk_45 = 1;
+                    func_ov008_020c5428(card, self->cursor);
+                    func_ov008_020c51fc(card);
+                    self->state = 3;
+                } else {
+                    self->unk_70 = 3;
+                    self->state  = 6;
+                }
+            }
+            break;
+        case 3:
+            if (card->done != 0) {
+                if (card->result == 1) {
+                    func_ov008_020c52a4(card);
+                    if (self->unk_70 == 0) {
+                        self->unk_70 = 1;
+                    }
+                    self->state = 1;
+                } else if (card->result == 4) {
+                    config->unk_15 = 0;
+                    func_ov008_020c5428(card, self->cursor);
+                    self->unk_70 = 2;
+                    self->state  = 4;
+                } else {
+                    self->unk_70 = 3;
+                    self->state  = 6;
+                }
+            }
+            break;
+        case 4:
+            func_ov008_020c5428(card, self->cursor);
+            func_ov008_020c5234(card);
+            self->state++;
+            break;
+        case 5:
+            if (card->done != 0) {
+                if (card->result == 1) {
+                    self->state = 1;
+                } else {
+                    self->state  = 6;
+                    self->unk_70 = 3;
+                }
+            }
+            break;
+        case 6:
+            config->unk_15 = 1;
+            self->cursor   = 0;
+            self->state    = 0;
+            return 1;
+    }
+    return 0;
+}
+}
