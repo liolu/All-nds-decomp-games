@@ -3,12 +3,12 @@
  * workspace), reused by tools/donor_match.py */
 typedef signed int s32;
 extern double _dsub(double, double);
-extern int func_020d7ab0(double);
+extern int _dfix(double);
 double func_020d5640(double x, double y, int iy) {
     double z, v, r;
     s32 ix = ((s32 *) &x)[1] & 0x7fffffff;
     if (ix < 0x3e400000) {
-        if (func_020d7ab0(x) == 0) {
+        if (_dfix(x) == 0) {
             return x;
         }
     }

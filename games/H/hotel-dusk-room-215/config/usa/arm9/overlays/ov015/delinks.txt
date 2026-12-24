@@ -187,3 +187,11 @@ src/auto/func_ov015_021fe180.cpp:
 src/auto/func_ov015_021fe190.cpp:
     complete
     .text       start:0x021fe190 end:0x021fe1a0
+
+src/auto/func_ov015_021fce70.c:
+    complete
+    .text       start:0x021fce70 end:0x021fcf20
+
+src/auto/func_ov015_021fd9a8.c:
+    complete
+    .text       start:0x021fd9a8 end:0x021fdb84

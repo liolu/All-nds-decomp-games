@@ -180,3 +180,7 @@ src/auto/func_ov014_021fe4e8.cpp:
 src/auto/func_ov014_021fdd04.c:
     complete
     .text       start:0x021fdd04 end:0x021fdd94
+
+src/auto/func_ov014_021fd194.c:
+    complete
+    .text       start:0x021fd194 end:0x021fd2b4

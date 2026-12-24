@@ -166,3 +166,7 @@ src/auto/func_ov042_021fe600.cpp:
 src/auto/func_ov042_021fe610.cpp:
     complete
     .text       start:0x021fe610 end:0x021fe620
+
+src/auto/func_ov042_021fcdb0.c:
+    complete
+    .text       start:0x021fcdb0 end:0x021fced8

@@ -1,0 +1,62 @@
+#include "m2c.h"
+
+void func_02026dd4();
+void func_ov004_021fcde4();
+s32 func_02088f64();
+void func_02007a14();
+void func_020079f4();
+void func_02083c54();
+s32 func_02083420();
+void func_02026518();
+void func_0208b518();
+void func_020271c8();
+void func_02064c94();
+void func_02007944();
+void func_0208a028();
+void func_01ff98f8();
+void func_0208a3f4();
+extern M2C_UNK data_020fda08;
+extern M2C_UNK data_020fe578;
+extern M2C_UNK data_02101b44;
+
+s32 func_ov004_021fd1c0(s32 arg0) {
+    func_02026dd4(arg0 + 0xC);
+    func_ov004_021fcde4(arg0);
+    func_02088f64(arg0 + 0x960, 0, 0, 0);
+    func_02007a14(&data_020fda08, 0x10);
+    func_020079f4(&data_020fda08);
+    func_02083c54(&data_020fe578, 1, 0, 1, 1);
+    func_02083420(&data_020fe578, 1, 0);
+    func_02083c54(&data_020fe578, 1, 1, 1, 1);
+    func_02083420(&data_020fe578, 1, 1);
+    func_02083c54(&data_020fe578, 1, 2, 1, 1);
+    func_02083420(&data_020fe578, 1, 2);
+    func_02026518(arg0 + 0xC, -1);
+    func_02083c54(&data_020fe578, 6, 0xA, 1, 1);
+    func_02083420(&data_020fe578, 6, 0xA);
+    func_02083c54(&data_020fe578, 6, 0xB, 1, 1);
+    func_02083420(&data_020fe578, 6, 0xB);
+    func_02083c54(&data_020fe578, 6, 0xC, 1, 1);
+    func_02083420(&data_020fe578, 6, 0xC);
+    func_02083c54(&data_020fe578, 6, 0xD, 1, 1);
+    func_02083420(&data_020fe578, 6, 0xD);
+    func_02083c54(&data_020fe578, 6, 0xE, 1, 1);
+    func_02083420(&data_020fe578, 6, 0xE);
+    func_02083c54(&data_020fe578, 6, 0xF, 1, 1);
+    func_02083420(&data_020fe578, 6, 0xF);
+    func_0208b518(arg0 + 0x778);
+    func_0208b518(arg0 + 0x798);
+    func_0208b518(arg0 + 0x7B8);
+    func_02083c54(&data_020fe578, 6, 0x14, 1, 1);
+    func_02083420(&data_020fe578, 6, 0x14);
+    func_02083c54(&data_020fe578, 6, 0x15, 1, 1);
+    func_02083420(&data_020fe578, 6, 0x15);
+    func_020271c8(arg0 + 0xC);
+    func_02064c94(arg0);
+    func_02007944(&data_020fda08);
+    func_0208a028(&data_02101b44, 0);
+    func_0208a028(&data_02101b44, 1);
+    func_01ff98f8(arg0 + 0xAD8);
+    func_0208a3f4(&data_02101b44, 1);
+    return 1;
+}

@@ -1,9 +1,9 @@
 #include "m2c.h"
 
-s32 func_020d9184();
-s32 func_020d8cd4();
-s32 func_020d927c();
-s32 func_020d9110();
+s32 _fflt();
+s32 _fdiv();
+s32 _fmul();
+s32 _ffix();
 void func_02067da8();
 void func_0207ef2c();
 void func_0207edc8();
@@ -27,8 +27,8 @@ s32 func_02067c14(void *arg0, s32 arg1) {
         return -1;
     }
     M2C_FIELD(arg0, s32 *, 0x39C) = (s32) M2C_FIELD(arg0, s32 *, 0x398);
-    temp_r4                       = func_020d9184(arg1);
-    temp_r0 = func_020d9110(func_020d927c(0x43000000, func_020d8cd4(temp_r4, func_020d9184(M2C_FIELD(arg0, s32 *, 0x394)))));
+    temp_r4                       = _fflt(arg1);
+    temp_r0                       = _ffix(_fmul(0x43000000, _fdiv(temp_r4, _fflt(M2C_FIELD(arg0, s32 *, 0x394)))));
     M2C_FIELD(arg0, s32 *, 0x398) = temp_r0;
     var_r5                        = M2C_FIELD(arg0, s32 *, 0x39C);
     if ((s32) (temp_r0 - var_r5) > 1) {

@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-s32 func_020d9110();
+s32 _ffix();
 void func_02084d54();
 extern M2C_UNK data_020fe578;
 
@@ -11,7 +11,7 @@ void func_02095928(void *arg0, s32 arg1) {
     s32 temp_r3;
 
     if (arg1 == 0) {
-        var_r0 = (s16) func_020d9110(M2C_FIELD(arg0, s32 *, 0x10));
+        var_r0 = (s16) _ffix(M2C_FIELD(arg0, s32 *, 0x10));
         if ((s32) var_r0 > 0x30) {
             var_r0 = 0x30;
         }

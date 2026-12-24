@@ -380,3 +380,15 @@ src/auto/func_ov024_02202f64.c:
 src/auto/func_ov024_02203338.c:
     complete
     .text       start:0x02203338 end:0x02203468
+
+src/auto/func_ov024_0220237c.c:
+    complete
+    .text       start:0x0220237c end:0x02202420
+
+src/auto/func_ov024_022028fc.c:
+    complete
+    .text       start:0x022028fc end:0x02202a6c
+
+src/auto/func_ov024_022030dc.c:
+    complete
+    .text       start:0x022030dc end:0x02203338

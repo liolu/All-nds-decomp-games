@@ -11,8 +11,8 @@ M2C_UNK func_02098ec8(...);
 M2C_UNK func_02098ff4(...);
 M2C_UNK func_02099028(...);
 M2C_UNK func_0209905c(...);
-s32 func_020d8cd4(...);
-s32 func_020d927c(...);
+s32 _fdiv(...);
+s32 _fmul(...);
 M2C_UNK func_ov028_022006c4(...);
 
 void func_ov028_0220037c(s8 *arg0, M2C_UNK arg1) {
@@ -32,9 +32,9 @@ void func_ov028_0220037c(s8 *arg0, M2C_UNK arg1) {
     func_02098e64(sp80);
     func_02098e64(sp40);
     func_02098e64(sp0);
-    func_0209905c(sp80, func_020d8cd4(func_020d927c(0x40490FD9, M2C_FIELD(arg0, s32 *, 0x4A8)), 0x43340000));
-    func_02098ff4(sp100, func_020d8cd4(func_020d927c(0x40490FD9, M2C_FIELD(arg0, s32 *, 0x4A0)), 0x43340000));
-    func_02099028(spC0, func_020d8cd4(func_020d927c(0x40490FD9, M2C_FIELD(arg0, s32 *, 0x4A4)), 0x43340000));
+    func_0209905c(sp80, _fdiv(_fmul(0x40490FD9, M2C_FIELD(arg0, s32 *, 0x4A8)), 0x43340000));
+    func_02098ff4(sp100, _fdiv(_fmul(0x40490FD9, M2C_FIELD(arg0, s32 *, 0x4A0)), 0x43340000));
+    func_02099028(spC0, _fdiv(_fmul(0x40490FD9, M2C_FIELD(arg0, s32 *, 0x4A4)), 0x43340000));
     func_02098e64(sp40);
     func_02098ec8(sp40, M2C_FIELD(arg0, s32 *, 0x4AC), M2C_FIELD(arg0, s32 *, 0x4B0), M2C_FIELD(arg0, s32 *, 0x4B4));
     func_02098e88(sp0, sp80);

@@ -16,7 +16,7 @@ M2C_UNK func_02095ec0();                      /* extern */
 M2C_UNK func_02097518();                            /* extern */
 s32 func_0209bdfc();                             /* extern */
 M2C_UNK func_0209c870();                    /* extern */
-s32 func_020d84d0();                    /* extern */
+s32 _fadd();                    /* extern */
 extern s32 data_020fd6c4;
 extern M2C_UNK data_021046b8;
 
@@ -52,7 +52,7 @@ void func_0204d78c(void *arg0) {
         if (temp_r0_2 == 1) {
             func_020913cc(arg0 + 0xBE4, 0);
             func_020879d0(arg0 + 0x2EC);
-            data_020fd6c4 = func_020d84d0(data_020fd6c4, 0x3FC00000);
+            data_020fd6c4 = _fadd(data_020fd6c4, 0x3FC00000);
             func_0209c870(func_0209bdfc(M2C_FIELD(arg0, s32 *, 0x1050) + 0x1B8), data_020fd6c4);
             if (M2C_FIELD(&data_021046b8, u8 *, 0x36) != 0) {
                 M2C_FIELD(&data_021046b8, u8 *, 0x36) = 0U;

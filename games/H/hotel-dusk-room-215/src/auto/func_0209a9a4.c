@@ -3,7 +3,7 @@
 void func_0208a028();
 s32 func_02089d68();
 s32 func_02089df0();
-s32 func_020d99cc();
+s32 _s32_div_f();
 extern M2C_UNK data_020fa5f4;
 extern M2C_UNK data_020fa5f8;
 extern M2C_UNK data_020fa5fc;
@@ -53,5 +53,5 @@ void func_0209a9a4(void *arg0) {
     }
     temp_r1 = M2C_FIELD(arg0, s32 *, 0xC);
     func_02089d68(&data_02101b44, 0, 0x90, 0xEF, &data_020fa608, /* extra? */ (M2C_FIELD(arg0, s32 *, 0x18) + 1),
-                  /* extra? */ func_020d99cc(M2C_FIELD(arg0, s32 *, 8) + (temp_r1 - 1), temp_r1));
+                  /* extra? */ _s32_div_f(M2C_FIELD(arg0, s32 *, 8) + (temp_r1 - 1), temp_r1));
 }

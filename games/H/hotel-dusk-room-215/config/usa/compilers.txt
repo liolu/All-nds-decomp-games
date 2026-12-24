@@ -1194,33 +1194,33 @@ src/donor/func_020d74f0.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
 src/donor/func_020d75e4.c 2.0/sp1p5
 src/donor/func_020d75f8.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
 src/donor/func_020d7668.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
-src/donor/func_020d79ac.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
-src/donor/func_020d7ab0.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
-src/donor/func_020d7afc.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
-src/donor/func_020d7b88.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
-src/donor/func_020d7bc8.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/_d2f.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/_dfix.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/_ll_ufrom_d.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/_dflt.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/_dfltu.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
 src/donor/func_020d7c04.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
-src/donor/func_020d7f68.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
-src/donor/func_020d86f4.c 2.0/sp1p5
+src/donor/_dsqrt.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
+src/donor/_dgeq.c 2.0/sp1p5
 src/donor/func_020d878c.c 2.0/sp1p5
-src/donor/func_020d8824.c 2.0/sp1p5
+src/donor/_dleq.c 2.0/sp1p5
 src/donor/func_020d88c8.c 2.0/sp1p5
-src/donor/func_020d8964.c 2.0/sp1p5
+src/donor/_deq.c 2.0/sp1p5
 src/donor/func_020d89f0.c 2.0/sp1p5
-src/donor/func_020d8a7c.c 2.0/sp1p5
-src/donor/func_020d8ad8.c 2.0/sp1p5
-src/donor/func_020d8b34.c 2.0/sp1p5
-src/donor/func_020d8b9c.c 2.0/sp1p5
-src/donor/func_020d8bf8.c 2.0/sp1p5
-src/donor/func_020d8c60.c 2.0/sp1p5
-src/donor/func_020d908c.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
-src/donor/func_020d9110.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
-src/donor/func_020d9144.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
-src/donor/func_020d9184.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
-src/donor/func_020d91cc.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
-src/donor/func_020d927c.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
-src/donor/func_020d945c.c 2.0/sp1p5
-src/donor/func_020d99cc.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/_fgeq.c 2.0/sp1p5
+src/donor/_fgr.c 2.0/sp1p5
+src/donor/_fleq.c 2.0/sp1p5
+src/donor/_fls.c 2.0/sp1p5
+src/donor/_feq.c 2.0/sp1p5
+src/donor/_fneq.c 2.0/sp1p5
+src/donor/_f2d.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/_ffix.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/_ffixu.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/_fflt.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/_ffltu.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/_fmul.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/_fsqrt.c 2.0/sp1p5
+src/donor/_s32_div_f.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
 src/donor/func_020da31c.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
 src/donor/func_020da330.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
 src/donor/func_020da344.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto

@@ -5,8 +5,8 @@ s32 func_ov032_021fe3ac();
 s64 func_020c2e14();
 s32 func_020258e0();
 s32 func_02081550();
-s32 func_020d9184();
-s32 func_020d927c();
+s32 _fflt();
+s32 _fmul();
 s32 func_0200a060();
 void func_02026b98();
 s32 func_020264d8();
@@ -60,7 +60,7 @@ s32 func_ov032_021fd478(void *arg0) {
             M2C_FIELD(arg0, s16 *, 0x440) = (s16) (M2C_FIELD(arg0, s16 *, 0x440) + 1);
             temp_r0_3                     = M2C_FIELD(arg0, s16 *, 0x440);
             if ((s32) temp_r0_3 < 3) {
-                M2C_FIELD(arg0, s32 *, 0x444) = func_020d927c(0x3CAC0831, func_020d9184((s32) temp_r0_3));
+                M2C_FIELD(arg0, s32 *, 0x444) = _fmul(0x3CAC0831, _fflt((s32) temp_r0_3));
             } else {
                 func_0200a060((s32) &data_020fdc60, 0, 0x25);
                 M2C_FIELD(arg0, s16 *, 0x43E) = (s16) (M2C_FIELD(arg0, s16 *, 0x43E) + 1);
@@ -70,7 +70,7 @@ s32 func_ov032_021fd478(void *arg0) {
             M2C_FIELD(arg0, s16 *, 0x440) = (s16) (M2C_FIELD(arg0, s16 *, 0x440) - 1);
             temp_r0_4                     = M2C_FIELD(arg0, s16 *, 0x440);
             if ((s32) temp_r0_4 > -2) {
-                M2C_FIELD(arg0, s32 *, 0x444) = func_020d927c(0x3CAC0831, func_020d9184((s32) temp_r0_4));
+                M2C_FIELD(arg0, s32 *, 0x444) = _fmul(0x3CAC0831, _fflt((s32) temp_r0_4));
             } else {
                 M2C_FIELD(arg0, s16 *, 0x43E) = (s16) (M2C_FIELD(arg0, s16 *, 0x43E) + 1);
             }
@@ -79,7 +79,7 @@ s32 func_ov032_021fd478(void *arg0) {
             M2C_FIELD(arg0, s16 *, 0x440) = (s16) (M2C_FIELD(arg0, s16 *, 0x440) + 1);
             temp_r0_5                     = M2C_FIELD(arg0, s16 *, 0x440);
             if ((s32) temp_r0_5 < 0) {
-                M2C_FIELD(arg0, s32 *, 0x444) = func_020d927c(0x3BE56042, func_020d9184((s32) temp_r0_5));
+                M2C_FIELD(arg0, s32 *, 0x444) = _fmul(0x3BE56042, _fflt((s32) temp_r0_5));
                 M2C_FIELD(arg0, s16 *, 0x440) = 0;
                 M2C_FIELD(arg0, s16 *, 0x43E) = (s16) (M2C_FIELD(arg0, s16 *, 0x43E) + 1);
             }

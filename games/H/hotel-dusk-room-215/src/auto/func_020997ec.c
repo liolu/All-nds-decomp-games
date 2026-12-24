@@ -1,8 +1,8 @@
 #include "m2c.h"
 
-s32 func_020d84d0();                        /* extern */
-s32 func_020d927c();                        /* extern */
-M2C_UNK func_020d945c();                            /* extern */
+s32 _fadd();                        /* extern */
+s32 _fmul();                        /* extern */
+M2C_UNK _fsqrt();                            /* extern */
 
 void func_020997ec(void *arg0) {
     s32 temp_r0;
@@ -12,10 +12,10 @@ void func_020997ec(void *arg0) {
     s32 temp_r5;
 
     temp_r0   = M2C_FIELD(arg0, s32 *, 8);
-    temp_r5   = func_020d927c(temp_r0, temp_r0);
+    temp_r5   = _fmul(temp_r0, temp_r0);
     temp_r0_2 = M2C_FIELD(arg0, s32 *, 0);
-    temp_r4   = func_020d927c(temp_r0_2, temp_r0_2);
+    temp_r4   = _fmul(temp_r0_2, temp_r0_2);
     temp_r0_3 = M2C_FIELD(arg0, s32 *, 4);
-    func_020d84d0(temp_r5, func_020d84d0(temp_r4, func_020d927c(temp_r0_3, temp_r0_3)));
-    func_020d945c();
+    _fadd(temp_r5, _fadd(temp_r4, _fmul(temp_r0_3, temp_r0_3)));
+    _fsqrt();
 }

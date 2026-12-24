@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-s32 func_020d84d0();
+s32 _fadd();
 s32 func_020258a4();
 void func_02026c20();
 s32 func_020264d8();
@@ -12,7 +12,7 @@ s32 func_ov021_021fddc0(void *arg0) {
     var_r4 = 0;
     if ((*((s16 *) (((s8 *) arg0) + 0x2B0))) == 3) {
         *((s32 *) (((s8 *) arg0) + 0x304)) =
-            func_020258a4((s32) (arg0 + 0xC), func_020d84d0(0x3C23D70A, *((s32 *) (((s8 *) arg0) + 0x304))), 0, 0x3F000000);
+            func_020258a4((s32) (arg0 + 0xC), _fadd(0x3C23D70A, *((s32 *) (((s8 *) arg0) + 0x304))), 0, 0x3F000000);
     }
     temp_r0 = *((s16 *) (((s8 *) arg0) + 0x2AE));
     switch (temp_r0) {

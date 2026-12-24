@@ -1,7 +1,7 @@
 #include "m2c.h"
 
 void func_0208da50();
-s32 func_020d9110();
+s32 _ffix();
 s32 func_0208db78();
 extern M2C_UNK data_02107740;
 
@@ -50,15 +50,14 @@ s32 func_02026330(void *arg0, s32 arg1, s32 arg2, s16 arg3) {
             *(s32 *) (temp_r5 + (arg2 * 8)) = 0x43808000;
             break;
     }
-    temp_r4 = func_020d9110(*(s32 *) (temp_r0 + (arg2 * 8)));
+    temp_r4 = _ffix(*(s32 *) (temp_r0 + (arg2 * 8)));
     func_0208db78(&data_02107740,
                   (s32) ((struct {
                       u8 p[0xD0];
                       s16 v[1];
                   } *) (arg0))
                       ->v[arg2],
-                  (s32) M2C_FIELD(arg0, s16 *, 0x110), temp_r4, func_020d9110(*(s32 *) (temp_r5 + (arg2 * 8))), 0x80000000,
-                  -1);
+                  (s32) M2C_FIELD(arg0, s16 *, 0x110), temp_r4, _ffix(*(s32 *) (temp_r5 + (arg2 * 8))), 0x80000000, -1);
     ((struct {
         u8 p[0xD0];
         s16 v[1];

@@ -2,12 +2,12 @@
 /* func_02013b74 from atama-de-do-kotencotenco/src/donor/func_02013b74.c (same code in another game of this workspace), reused
  * by tools/donor_match.py */
 typedef signed int s32;
-extern int func_020d7ab0(double);
+extern int _dfix(double);
 double func_020d4764(double x, double y) {
     double a, hz, z, r, qx;
     s32 ix = ((s32 *) &x)[1] & 0x7fffffff;
     if (ix < 0x3e400000) {
-        if (func_020d7ab0(x) == 0) {
+        if (_dfix(x) == 0) {
             return 1.0;
         }
     }
