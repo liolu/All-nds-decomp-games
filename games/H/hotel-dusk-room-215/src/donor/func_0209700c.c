@@ -1,0 +1,9 @@
+/* compiler: 2.0/sp1p5  */
+/* func_020056a4 from advance-wars-days-of-ruin/src/auto/func_020056a4.c (same code in another game of this workspace), reused
+ * by tools/donor_match.py */
+typedef long s32;
+typedef s32 M2C_UNK;
+extern M2C_UNK func_02096c50();
+void func_0209700c(void) {
+    func_02096c50();
+}

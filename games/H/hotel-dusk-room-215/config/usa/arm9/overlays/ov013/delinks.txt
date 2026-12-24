@@ -4,3 +4,79 @@
     .ctor       start:0x02201b14 end:0x02201b18 kind:rodata align:4
     .data       start:0x02201b20 end:0x02201f00 kind:data align:32
     .bss        start:0x02201f00 end:0x02201f80 kind:bss align:32
+
+src/auto/func_ov013_021fcb40.c:
+    complete
+    .text       start:0x021fcb40 end:0x021fcb90
+
+src/auto/func_ov013_021fcbec.c:
+    complete
+    .text       start:0x021fcbec end:0x021fcc20
+
+src/auto/func_ov013_021fcc20.c:
+    complete
+    .text       start:0x021fcc20 end:0x021fcc5c
+
+src/auto/func_ov013_021fd128.c:
+    complete
+    .text       start:0x021fd128 end:0x021fd1e4
+
+src/auto/func_ov013_021fd1e4.c:
+    complete
+    .text       start:0x021fd1e4 end:0x021fd2f0
+
+src/auto/func_ov013_021fd3b8.c:
+    complete
+    .text       start:0x021fd3b8 end:0x021fd3c0
+
+src/auto/func_ov013_021fd3c0.c:
+    complete
+    .text       start:0x021fd3c0 end:0x021fd3cc
+
+src/auto/func_ov013_021fd3f8.c:
+    complete
+    .text       start:0x021fd3f8 end:0x021fd41c
+
+src/auto/func_ov013_021fd41c.c:
+    complete
+    .text       start:0x021fd41c end:0x021fd43c
+
+src/auto/func_ov013_021fd43c.c:
+    complete
+    .text       start:0x021fd43c end:0x021fd46c
+
+src/auto/func_ov013_021fd46c.c:
+    complete
+    .text       start:0x021fd46c end:0x021fd498
+
+src/auto/func_ov013_021fd728.c:
+    complete
+    .text       start:0x021fd728 end:0x021fd770
+
+src/auto/func_ov013_021fe824.c:
+    complete
+    .text       start:0x021fe824 end:0x021fe9a0
+
+src/auto/func_ov013_021fee08.c:
+    complete
+    .text       start:0x021fee08 end:0x021feecc
+
+src/auto/func_ov013_021feecc.c:
+    complete
+    .text       start:0x021feecc end:0x021fef90
+
+src/auto/func_ov013_02200374.c:
+    complete
+    .text       start:0x02200374 end:0x022003b8
+
+src/auto/func_ov013_022003b8.c:
+    complete
+    .text       start:0x022003b8 end:0x0220040c
+
+src/auto/func_ov013_022004b8.c:
+    complete
+    .text       start:0x022004b8 end:0x02200518
+
+src/auto/func_ov013_022014e0.c:
+    complete
+    .text       start:0x022014e0 end:0x02201544

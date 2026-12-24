@@ -1,0 +1,8 @@
+/* compiler: 2.0/sp1p5  */
+/* func_0207e8c4 from children-of-mana/src/auto/func_0207e8c4.c (same code in another game of this workspace), reused by
+ * tools/donor_match.py */
+typedef signed char s8;
+typedef long s32;
+void func_0204411c(s32 arg0) {
+    (*(s8 *) ((s8 *) (arg0) + (0x18))) = 1;
+}

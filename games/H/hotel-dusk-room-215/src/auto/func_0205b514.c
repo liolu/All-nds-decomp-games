@@ -1,0 +1,54 @@
+#include "m2c.h"
+
+void func_020536a0();
+void func_02053704();
+void func_02053544();
+void func_020535a0();
+void func_0205b514(s32 arg0) {
+    func_020536a0(arg0 + 0x40, 0xA);
+    func_02053704(arg0 + 0x40, 1, 0);
+    func_02053704(arg0 + 0x40, 0x18, 0x41000000);
+    func_02053704(arg0 + 0x40, 0xC, 0x41F00000);
+    func_02053704(arg0 + 0x40, 1, 0x42700000);
+    func_02053704(arg0 + 0x40, 0, 0x42960000);
+    func_02053544(arg0 + 0x64, 0xA);
+    func_020535a0(arg0 + 0x64, 0x3DCCCCCD, 0);
+    func_020535a0(arg0 + 0x64, 0x3F800000, 0x41700000);
+    func_020535a0(arg0 + 0x64, 0x3FC00000, 0x41F00000);
+    func_020535a0(arg0 + 0x64, 0x3FD9999A, 0x42700000);
+    func_020535a0(arg0 + 0x64, 0x40000000, 0x42960000);
+    func_020536a0(arg0 + 0x4C, 0xA);
+    func_02053704(arg0 + 0x4C, 1, 0);
+    func_02053704(arg0 + 0x4C, 0x18, 0x41300000);
+    func_02053704(arg0 + 0x4C, 0xC, 0x42040000);
+    func_02053704(arg0 + 0x4C, 1, 0x42800000);
+    func_02053704(arg0 + 0x4C, 0, 0x42960000);
+    func_02053544(arg0 + 0x70, 0xA);
+    func_020535a0(arg0 + 0x70, 0x3DCCCCCD, 0);
+    func_020535a0(arg0 + 0x70, 0x3F800000, 0x41900000);
+    func_020535a0(arg0 + 0x70, 0x3FC00000, 0x42040000);
+    func_020535a0(arg0 + 0x70, 0x3FD9999A, 0x42800000);
+    func_020535a0(arg0 + 0x70, 0x40000000, 0x42960000);
+    func_020536a0(arg0 + 0x58, 0xA);
+    func_02053704(arg0 + 0x58, 1, 0);
+    func_02053704(arg0 + 0x58, 0x1E, 0x41300000);
+    func_02053704(arg0 + 0x58, 0x1E, 0x42700000);
+    func_02053704(arg0 + 0x58, 1, 0x42960000);
+    func_02053544(arg0 + 0x7C, 0xA);
+    func_020535a0(arg0 + 0x7C, 0x3DCCCCCD, 0);
+    func_020535a0(arg0 + 0x7C, 0x3F800000, 0x41300000);
+    func_020535a0(arg0 + 0x7C, 0x3F99999A, 0x42140000);
+    func_020535a0(arg0 + 0x7C, 0x3FA66666, 0x42700000);
+    func_020535a0(arg0 + 0x7C, 0x3FA66666, 0x42960000);
+    func_020536a0(arg0 + 0x88, 0x1E);
+    func_02053704(arg0 + 0x88, 1, 0);
+    func_02053704(arg0 + 0x88, 0x19, 0x41200000);
+    func_02053704(arg0 + 0x88, 0x19, 0x42200000);
+    func_02053704(arg0 + 0x88, 1, 0x42A00000);
+    func_02053544(arg0 + 0x94, 0x1E);
+    func_020535a0(arg0 + 0x94, 0, 0);
+    func_020535a0(arg0 + 0x94, 0x3F8CCCCD, 0x41A00000);
+    func_020535a0(arg0 + 0x94, 0x3F4CCCCD, 0x42200000);
+    func_020535a0(arg0 + 0x94, 0x3F8CCCCD, 0x42700000);
+    func_020535a0(arg0 + 0x94, 0x3F4CCCCD, 0x42A00000);
+}
