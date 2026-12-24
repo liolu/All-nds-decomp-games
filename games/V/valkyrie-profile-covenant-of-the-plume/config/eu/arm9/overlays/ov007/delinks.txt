@@ -423,3 +423,7 @@ src/auto/func_ov007_020bf254.c:
 src/auto/func_ov007_020bf3f4.c:
     complete
     .text       start:0x020bf3f4 end:0x020bf474
+
+src/auto/func_ov007_020bf2f4.c:
+    complete
+    .text       start:0x020bf2f4 end:0x020bf3b8

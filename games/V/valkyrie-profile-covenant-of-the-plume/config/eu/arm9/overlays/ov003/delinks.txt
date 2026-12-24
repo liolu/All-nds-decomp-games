@@ -1191,3 +1191,27 @@ src/auto/func_ov003_020ccf64.c:
 src/auto/func_ov003_020d30c4.c:
     complete
     .text       start:0x020d30c4 end:0x020d3150
+
+src/auto/func_ov003_020bf2a0.c:
+    complete
+    .text       start:0x020bf2a0 end:0x020bf310
+
+src/auto/func_ov003_020c1284.c:
+    complete
+    .text       start:0x020c1284 end:0x020c1388
+
+src/auto/func_ov003_020c143c.c:
+    complete
+    .text       start:0x020c143c end:0x020c14f8
+
+src/auto/func_ov003_020c7f5c.c:
+    complete
+    .text       start:0x020c7f5c end:0x020c7fc8
+
+src/auto/func_ov003_020d47d0.c:
+    complete
+    .text       start:0x020d47d0 end:0x020d4de4
+
+src/auto/func_ov003_020d4de4.c:
+    complete
+    .text       start:0x020d4de4 end:0x020d53f0
