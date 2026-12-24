@@ -1,0 +1,12 @@
+#include "m2c.h"
+
+/* Uses instructions the compiler never generates: written in assembly. */
+// clang-format off
+asm void func_02055e98(void) {
+    mvn r1, #0x0
+    swpb r1, r1, [r0]
+    mov r1, #0x0
+    str r1, [r0, #0x4]
+    bx lr
+}
+// clang-format on
