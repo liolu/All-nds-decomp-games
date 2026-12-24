@@ -1,0 +1,80 @@
+#include "m2c.h"
+
+s32 func_0209be14();
+s32 func_0209d628();
+s32 func_0209d640();
+s32 func_0209d668();
+void func_02037d40();
+void func_02037d64();
+void func_02037d88();
+void func_0203837c();
+void func_02038708();
+s32 func_020bd2fc();
+void func_020bd074();
+void func_020bd21c();
+void func_02038cd8(void *arg0) {
+    s32 sp24[3];
+    s32 sp18[3];
+    s32 spC[3];
+    s32 sp0[3];
+    s32 temp_r0;
+    s32 temp_r0_2;
+    s32 temp_r4;
+    s32 temp_r5;
+    s32 temp_r6;
+    s32 temp_r8;
+    void *temp_r0_3;
+    void *temp_r0_4;
+    void *temp_r0_5;
+
+    temp_r0                   = func_0209be14(arg0 + 0x1B8);
+    temp_r6                   = temp_r0;
+    (*(s32 *) sp18)           = 0x4EE1;
+    M2C_FIELD(sp18, s32 *, 4) = 0x4000;
+    M2C_FIELD(sp18, s32 *, 8) = 0x6E1;
+    (*(s32 *) sp24)           = -0x2EE1;
+    M2C_FIELD(sp24, s32 *, 4) = 0x4000;
+    M2C_FIELD(sp24, s32 *, 8) = 0x6E1;
+    (*(s32 *) sp0)            = 0x4852;
+    M2C_FIELD(sp0, s32 *, 4)  = 0x2800;
+    M2C_FIELD(sp0, s32 *, 8)  = 0xFFFFC829;
+    (*(s32 *) spC)            = 0x4852;
+    M2C_FIELD(spC, s32 *, 4)  = 0x2800;
+    M2C_FIELD(spC, s32 *, 8)  = 0xFFFFC829;
+    if (func_0209d628(temp_r0) != 0) {
+        temp_r8                   = func_0209d640(temp_r6, 0);
+        temp_r5                   = func_0209d640(temp_r6, 1);
+        temp_r4                   = func_0209d668(temp_r6, 0);
+        temp_r0_2                 = func_0209d668(temp_r6, 1);
+        (*(s32 *) sp18)           = M2C_FIELD(temp_r8, s32 *, 0x20);
+        M2C_FIELD(sp18, s32 *, 4) = M2C_FIELD(temp_r8, s32 *, 0x24);
+        M2C_FIELD(sp18, s32 *, 8) = M2C_FIELD(temp_r8, s32 *, 0x28);
+        (*(s32 *) sp24)           = M2C_FIELD(temp_r5, s32 *, 0x20);
+        M2C_FIELD(sp24, s32 *, 4) = M2C_FIELD(temp_r5, s32 *, 0x24);
+        M2C_FIELD(sp24, s32 *, 8) = M2C_FIELD(temp_r5, s32 *, 0x28);
+        (*(s32 *) sp0)            = M2C_FIELD(temp_r4, s32 *, 0x20);
+        M2C_FIELD(sp0, s32 *, 4)  = M2C_FIELD(temp_r4, s32 *, 0x24);
+        M2C_FIELD(sp0, s32 *, 8)  = M2C_FIELD(temp_r4, s32 *, 0x28);
+        (*(s32 *) spC)            = M2C_FIELD(temp_r0_2, s32 *, 0x20);
+        M2C_FIELD(spC, s32 *, 4)  = M2C_FIELD(temp_r0_2, s32 *, 0x24);
+        M2C_FIELD(spC, s32 *, 8)  = M2C_FIELD(temp_r0_2, s32 *, 0x28);
+    }
+    func_02037d40(arg0 + 0x348, 0, sp0);
+    func_02037d40(arg0 + 0x348, 1, spC);
+    func_02037d64(arg0 + 0x348, 0, sp18);
+    func_02037d64(arg0 + 0x348, 1, sp24);
+    func_02037d88(arg0 + 0x348, M2C_FIELD(arg0, s32 *, 0x344));
+    func_0203837c(arg0 + 0x348, arg0 + 0x1D8);
+    func_02038708(arg0 + 0x348, arg0 + 0x1E4);
+    M2C_FIELD(arg0, s32 *, 0x208) = 0;
+    M2C_FIELD(arg0, s32 *, 0x20C) = 0x1000;
+    M2C_FIELD(arg0, s32 *, 0x210) = 0;
+    func_020bd2fc(arg0 + 0x1E4, arg0 + 0x1D8, arg0 + 0x1F0);
+    temp_r0_3 = arg0 + 0x1F0;
+    func_020bd074(temp_r0_3, temp_r0_3);
+    temp_r0_4 = arg0 + 0x208;
+    func_020bd074(temp_r0_4, temp_r0_4);
+    func_020bd21c(arg0 + 0x208, arg0 + 0x1F0, arg0 + 0x1FC);
+    temp_r0_5 = arg0 + 0x1FC;
+    func_020bd074(temp_r0_5, temp_r0_5);
+}

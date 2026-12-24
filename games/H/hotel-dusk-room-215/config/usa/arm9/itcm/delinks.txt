@@ -1,2 +1,100 @@
     .text       start:0x01ff8000 end:0x01ffa124 kind:code align:32
-    .bss        start:0x01ffa140 end:0x01ffa160 kind:bss align:32
+    .rodata     start:0x01ffa124 end:0x01ffa280 kind:rodata align:4
+    .data       start:0x01ffa280 end:0x01ffa580 kind:data align:32
+    .bss        start:0x01ffa580 end:0x01ffa5a0 kind:bss align:32
+
+src/auto/func_01ff8000.c:
+    complete
+    .text       start:0x01ff8000 end:0x01ff8010
+
+src/auto/func_01ff80c0.c:
+    complete
+    .text       start:0x01ff80c0 end:0x01ff8100
+
+src/auto/func_01ff8100.c:
+    complete
+    .text       start:0x01ff8100 end:0x01ff817c
+
+src/auto/func_01ff820c.c:
+    complete
+    .text       start:0x01ff820c end:0x01ff8218
+
+src/auto/func_01ff86e4.c:
+    complete
+    .text       start:0x01ff86e4 end:0x01ff873c
+
+src/auto/func_01ff873c.c:
+    complete
+    .text       start:0x01ff873c end:0x01ff8808
+
+src/auto/func_01ff8808.c:
+    complete
+    .text       start:0x01ff8808 end:0x01ff883c
+
+src/auto/func_01ff883c.c:
+    complete
+    .text       start:0x01ff883c end:0x01ff8870
+
+src/auto/func_01ff8e98.c:
+    complete
+    .text       start:0x01ff8e98 end:0x01ff8f2c
+
+src/auto/func_01ff8f2c.c:
+    complete
+    .text       start:0x01ff8f2c end:0x01ff8f40
+
+src/auto/func_01ff8f40.c:
+    complete
+    .text       start:0x01ff8f40 end:0x01ff8f5c
+
+src/auto/func_01ff913c.c:
+    complete
+    .text       start:0x01ff913c end:0x01ff9140
+
+src/auto/func_01ff9144.c:
+    complete
+    .text       start:0x01ff9144 end:0x01ff9158
+
+src/auto/func_01ff92fc.c:
+    complete
+    .text       start:0x01ff92fc end:0x01ff930c
+
+src/auto/func_01ff930c.c:
+    complete
+    .text       start:0x01ff930c end:0x01ff9320
+
+src/auto/func_01ff9320.c:
+    complete
+    .text       start:0x01ff9320 end:0x01ff93a8
+
+src/auto/func_01ff93a8.c:
+    complete
+    .text       start:0x01ff93a8 end:0x01ff93b8
+
+src/auto/func_01ff963c.c:
+    complete
+    .text       start:0x01ff963c end:0x01ff9694
+
+src/auto/func_01ff9880.c:
+    complete
+    .text       start:0x01ff9880 end:0x01ff98d8
+
+src/auto/func_01ff98d8.c:
+    complete
+    .text       start:0x01ff98d8 end:0x01ff98f8
+
+src/auto/func_01ff98f8.c:
+    complete
+    .text       start:0x01ff98f8 end:0x01ff9930
+
+src/auto/func_01ff99ac.c:
+    complete
+    .text       start:0x01ff99ac end:0x01ff99f0
+
+src/auto/func_01ff99f0.c:
+    complete
+    .text       start:0x01ff99f0 end:0x01ff9a30
+
+src/auto/func_01ff9a30.c:
+    complete
+    .text       start:0x01ff9a30 end:0x01ff9a38
