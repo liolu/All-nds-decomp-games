@@ -3,3 +3,79 @@
     .ctor       start:0x020503a8 end:0x020503a8 kind:rodata align:4
     .data       start:0x020503c0 end:0x02053ce0 kind:data align:32
     .bss        start:0x02053ce0 end:0x02053d20 kind:bss align:32
+
+src/auto/func_ov001_0204e7ac.c:
+    complete
+    .text       start:0x0204e7ac end:0x0204e7c4
+
+src/data/ov001_rodata_02050160.c:
+    complete
+    .rodata     start:0x02050160 end:0x02050164
+
+src/data/ov001_rodata_02050164.c:
+    complete
+    .rodata     start:0x02050164 end:0x02050168
+
+src/data/ov001_rodata_02050238.c:
+    complete
+    .rodata     start:0x02050238 end:0x02050244
+
+src/data/ov001_data_020503c8.c:
+    complete
+    .data       start:0x020503c8 end:0x020503f4
+
+src/data/ov001_data_02050a44.c:
+    complete
+    .data       start:0x02050a44 end:0x02050a70
+
+src/data/ov001_data_02050a70.c:
+    complete
+    .data       start:0x02050a70 end:0x02050ac4
+
+src/data/ov001_data_02052404.c:
+    complete
+    .data       start:0x02052404 end:0x02052430
+
+src/data/ov001_data_02052998.c:
+    complete
+    .data       start:0x02052998 end:0x020529c4
+
+src/data/ov001_data_02052c7c.c:
+    complete
+    .data       start:0x02052c7c end:0x02052ca8
+
+src/data/ov001_data_020532c0.c:
+    complete
+    .data       start:0x020532c0 end:0x020532e4
+
+src/data/ov001_data_020532e4.c:
+    complete
+    .data       start:0x020532e4 end:0x02053308
+
+src/data/ov001_data_02053308.c:
+    complete
+    .data       start:0x02053308 end:0x02053334
+
+src/data/ov001_data_02053674.c:
+    complete
+    .data       start:0x02053674 end:0x02053688
+
+src/data/ov001_data_02053690.c:
+    complete
+    .data       start:0x02053690 end:0x02053694
+
+src/data/ov001_data_02053698.c:
+    complete
+    .data       start:0x02053698 end:0x0205369c
+
+src/data/ov001_data_020536ac.c:
+    complete
+    .data       start:0x020536ac end:0x020536b0
+
+src/data/ov001_data_020536b0.c:
+    complete
+    .data       start:0x020536b0 end:0x020536e0
+
+src/data/ov001_data_020536e0.c:
+    complete
+    .data       start:0x020536e0 end:0x0205370c
