@@ -44,3 +44,15 @@ src/auto/func_ov033_021fdfe0.c:
 src/auto/func_ov033_021ffb78.c:
     complete
     .text       start:0x021ffb78 end:0x021ffb8c
+
+src/auto/func_ov033_021fd2cc.c:
+    complete
+    .text       start:0x021fd2cc end:0x021fd2d0
+
+src/auto/func_ov033_021ffb8c.c:
+    complete
+    .text       start:0x021ffb8c end:0x021ffb90
+
+src/auto/func_ov033_021ffb90.c:
+    complete
+    .text       start:0x021ffb90 end:0x021ffb94

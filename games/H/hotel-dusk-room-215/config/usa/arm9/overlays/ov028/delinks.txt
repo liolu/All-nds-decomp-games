@@ -48,3 +48,27 @@ src/auto/func_ov028_02202a50.c:
 src/auto/func_ov028_02202a58.c:
     complete
     .text       start:0x02202a58 end:0x02202a6c
+
+src/auto/func_ov028_021fd3f0.cpp:
+    complete
+    .text       start:0x021fd3f0 end:0x021fd4dc
+
+src/auto/func_ov028_022006c4.c:
+    complete
+    .text       start:0x022006c4 end:0x022006c8
+
+src/auto/func_ov028_02202a28.c:
+    complete
+    .text       start:0x02202a28 end:0x02202a2c
+
+src/auto/func_ov028_02202a2c.c:
+    complete
+    .text       start:0x02202a2c end:0x02202a48
+
+src/auto/func_ov028_02202a6c.c:
+    complete
+    .text       start:0x02202a6c end:0x02202a70
+
+src/auto/func_ov028_02202a70.c:
+    complete
+    .text       start:0x02202a70 end:0x02202a74

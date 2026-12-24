@@ -64,3 +64,11 @@ src/auto/func_ov005_021ff15c.c:
 src/auto/func_ov005_021ff190.c:
     complete
     .text       start:0x021ff190 end:0x021ff19c
+
+src/auto/func_ov005_021fd3a4.c:
+    complete
+    .text       start:0x021fd3a4 end:0x021fd3a8
+
+src/auto/func_ov005_02201294.c:
+    complete
+    .text       start:0x02201294 end:0x02201298

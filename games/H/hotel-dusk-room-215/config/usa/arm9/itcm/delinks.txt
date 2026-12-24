@@ -98,3 +98,15 @@ src/auto/func_01ff99f0.c:
 src/auto/func_01ff9a30.c:
     complete
     .text       start:0x01ff9a30 end:0x01ff9a38
+
+src/auto/func_01ff9140.c:
+    complete
+    .text       start:0x01ff9140 end:0x01ff9144
+
+src/auto/func_01ff9878.c:
+    complete
+    .text       start:0x01ff9878 end:0x01ff987c
+
+src/auto/func_01ff987c.c:
+    complete
+    .text       start:0x01ff987c end:0x01ff9880

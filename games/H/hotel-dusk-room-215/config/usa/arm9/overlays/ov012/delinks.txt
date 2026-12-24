@@ -72,3 +72,15 @@ src/auto/func_ov012_02203ee8.cpp:
 src/auto/func_ov012_022078ec.cpp:
     complete
     .text       start:0x022078ec end:0x02207994
+
+src/auto/func_ov012_021fd4dc.c:
+    complete
+    .text       start:0x021fd4dc end:0x021fd614
+
+src/auto/func_ov012_021fd614.c:
+    complete
+    .text       start:0x021fd614 end:0x021fd618
+
+src/auto/func_ov012_02207994.c:
+    complete
+    .text       start:0x02207994 end:0x02207998
