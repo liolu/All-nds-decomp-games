@@ -1,0 +1,12 @@
+/* compiler: 2.0/sp1p6 -thumb */
+#include "m2c.h"
+
+M2C_UNK func_ov047_02220cb8();   /* extern */
+M2C_UNK func_ov047_02220d0c();        /* extern */
+
+void func_ov047_02220c9c(s32 arg0, s32 arg1, s32 arg2) {
+    M2C_UNK sp0;
+
+    func_ov047_02220d0c(&sp0, arg2);
+    func_ov047_02220cb8(arg0, arg1, &sp0);
+}

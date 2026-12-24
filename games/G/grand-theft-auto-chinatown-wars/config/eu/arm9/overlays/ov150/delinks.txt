@@ -2,3 +2,47 @@
     .ctor       start:0x02235444 end:0x02235444 kind:rodata align:4
     .data       start:0x02235460 end:0x02235560 kind:data align:32
     .bss        start:0x02235560 end:0x02235560 kind:bss align:32
+
+src/auto/func_ov150_02234cc0.c:
+    complete
+    .text       start:0x02234cc0 end:0x02234d24
+
+src/auto/func_ov150_02234d24.c:
+    complete
+    .text       start:0x02234d24 end:0x02234d38
+
+src/auto/func_ov150_02234d38.c:
+    complete
+    .text       start:0x02234d38 end:0x02234d58
+
+src/auto/func_ov150_02235168.c:
+    complete
+    .text       start:0x02235168 end:0x022351e0
+
+src/auto/func_ov150_022351e0.c:
+    complete
+    .text       start:0x022351e0 end:0x02235230
+
+src/auto/func_ov150_02235230.c:
+    complete
+    .text       start:0x02235230 end:0x0223525c
+
+src/auto/func_ov150_022352c0.c:
+    complete
+    .text       start:0x022352c0 end:0x022352d4
+
+src/auto/func_ov150_02235410.c:
+    complete
+    .text       start:0x02235410 end:0x02235412
+
+src/auto/func_ov150_02235414.c:
+    complete
+    .text       start:0x02235414 end:0x02235444
+
+src/auto/func_ov150_0223525c.cpp:
+    complete
+    .text       start:0x0223525c end:0x02235298
+
+src/auto/func_ov150_02235298.cpp:
+    complete
+    .text       start:0x02235298 end:0x022352c0

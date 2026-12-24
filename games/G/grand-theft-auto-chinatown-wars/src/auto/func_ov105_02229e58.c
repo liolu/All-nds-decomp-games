@@ -1,0 +1,28 @@
+/* compiler: 2.0/sp1p6 -thumb */
+#include "m2c.h"
+
+M2C_UNK func_02001970();              /* extern */
+M2C_UNK func_020a6b2c();        /* extern */
+M2C_UNK func_020a6bcc();                   /* extern */
+s32 func_020aa5f0();       /* extern */
+M2C_UNK func_ov105_02225fd4();                   /* extern */
+M2C_UNK func_ov105_0222603c();                      /* extern */
+M2C_UNK func_ov105_02229ea4();                   /* extern */
+extern M2C_UNK data_021ec67c;
+
+void func_ov105_02229e58(s32 arg0) {
+    s32 sp4[2];
+    s32 sp0[1];
+    s32 temp_r4;
+
+    func_ov105_0222603c();
+    func_020a6b2c(sp4, &data_021ec67c);
+    func_02001970(sp0, 0x1000);
+    temp_r4 = func_020aa5f0(arg0 + 0x1C, sp4, sp0);
+    func_020a6bcc(sp4);
+    if (temp_r4 != 0) {
+        func_ov105_02229ea4(arg0);
+        return;
+    }
+    func_ov105_02225fd4(arg0);
+}

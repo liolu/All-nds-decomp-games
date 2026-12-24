@@ -1,0 +1,21 @@
+/* compiler: 2.0/sp1p6 -thumb */
+#include "m2c.h"
+
+M2C_UNK func_02002a58();                         /* extern */
+M2C_UNK func_020af3e8();                         /* extern */
+M2C_UNK func_ov016_02226610();                   /* extern */
+M2C_UNK func_ov016_022267d0();                   /* extern */
+M2C_UNK func_ov016_022267e8();                   /* extern */
+
+s32 func_ov016_0222677c(s32 arg0) {
+    func_ov016_022267d0(arg0 + 0x18C);
+    func_ov016_022267e8(arg0 + 0x178);
+    func_ov016_02226610(arg0 + 0x11C);
+    func_ov016_02226610(arg0 + 0xD0);
+    func_ov016_02226610(arg0 + 0x84);
+    func_ov016_02226610(arg0 + 0x38);
+    func_02002a58(arg0 + 0x2C);
+    func_02002a58(arg0 + 0x24);
+    func_020af3e8(arg0);
+    return arg0;
+}

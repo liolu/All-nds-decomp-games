@@ -4,7 +4,7 @@ func_ov156_02234f14 kind:function(thumb,size=0x78) addr:0x02234f14
 func_ov156_02234f8c kind:function(thumb,size=0x134) addr:0x02234f8c
 func_ov156_022350c0 kind:function(thumb,size=0x2c0) addr:0x022350c0
 func_ov156_02235380 kind:function(thumb,size=0x90c) addr:0x02235380
-.L_02235c76 kind:label(thumb) addr:0x02235c76
+.L_02235c76_ov156 kind:label(thumb) addr:0x02235c76
 func_ov156_02235c8c kind:function(thumb,size=0x32) addr:0x02235c8c
 func_ov156_02235cc0 kind:function(thumb,size=0x8) addr:0x02235cc0
 func_ov156_02235cc8 kind:function(thumb,size=0x9c) addr:0x02235cc8

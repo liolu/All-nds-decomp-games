@@ -1,0 +1,14 @@
+/* compiler: 2.0/sp1p6 -thumb */
+#include "m2c.h"
+
+M2C_UNK func_020af3e8();                         /* extern */
+M2C_UNK func_02148bac();    /* extern */
+M2C_UNK func_ov000_02212cc4();                   /* extern */
+extern M2C_UNK func_ov000_02212e08;
+
+s32 func_ov000_02212e18(s32 arg0) {
+    func_02148bac(arg0 + 0xD8, 0x15, 0x5C, &func_ov000_02212e08);
+    func_ov000_02212cc4(arg0 + 0x20);
+    func_020af3e8(arg0);
+    return arg0;
+}

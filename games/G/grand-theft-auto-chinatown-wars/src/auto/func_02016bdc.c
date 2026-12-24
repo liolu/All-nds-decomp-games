@@ -1,0 +1,8 @@
+/* compiler: 2.0/sp1p6 -thumb */
+#include "m2c.h"
+
+void func_02016bdc(void *arg0) {
+    if (M2C_FIELD(arg0, u8 *, 0x20) != 0) {
+        M2C_FIELD(arg0, u8 *, 0x20) -= 1;
+    }
+}

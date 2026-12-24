@@ -1,0 +1,44 @@
+/* compiler: 2.0/sp1p6 -thumb */
+#include "m2c.h"
+
+typedef struct { s32 a; s32 b; } PAIR8;
+M2C_UNK func_02002a58();                   /* extern */
+s32 func_020a1988();                             /* extern */
+M2C_UNK func_020a22a0();          /* extern */
+M2C_UNK func_020a3a94(); /* extern */
+M2C_UNK func_020af750(); /* extern */
+M2C_UNK func_020af7a4(); /* extern */
+M2C_UNK func_020af7b8();       /* extern */
+M2C_UNK func_020af7e4();            /* extern */
+s32 func_ov087_022273a8();                 /* extern */
+extern M2C_UNK data_ov087_0222bcd0;
+extern M2C_UNK data_ov087_0222bcd8;
+extern M2C_UNK data_ov087_0222bea0;
+extern M2C_UNK data_ov087_0222bea8;
+extern M2C_UNK data_ov087_0222c6a0;
+
+void func_ov087_022272c8(void *arg0) {
+    s32 sp24[2];
+    s32 sp1C[2];
+    s32 sp14[2];
+    s32 spC[2];
+
+    func_020a3a94(sp24, arg0, *(PAIR8 *) (&data_ov087_0222bcd8));
+    func_020af7a4(arg0, M2C_FIELD(arg0, s32 *, 0x34), 0, sp24);
+    func_02002a58(sp24);
+    func_020a3a94(sp1C, arg0, *(PAIR8 *) (&data_ov087_0222bcd0));
+    func_020af7a4(arg0, M2C_FIELD(arg0, s32 *, 0x34), 1, sp1C);
+    func_02002a58(sp1C);
+    func_020a3a94(sp14, arg0, *(PAIR8 *) (&data_ov087_0222bea8));
+    func_020af7a4(arg0, M2C_FIELD(arg0, s32 *, 0x34), 0x1B, sp14);
+    func_02002a58(sp14);
+    func_020a3a94(spC, arg0, *(PAIR8 *) (&data_ov087_0222bea0));
+    func_020af7a4(arg0, M2C_FIELD(arg0, s32 *, 0x34), 0x1C, spC);
+    func_02002a58(spC);
+    func_020af7b8(arg0, M2C_FIELD(arg0, s32 *, 0x34), 0, 0);
+    func_020af7e4(arg0, M2C_FIELD(arg0, s32 *, 0x34), 0x19);
+    func_020af750(arg0, M2C_FIELD(arg0, s32 *, 0x34), 0x4C0, 7, 1, 0, 1);
+    if (func_ov087_022273a8(&data_ov087_0222c6a0) == 0) {
+        func_020a22a0(func_020a1988(0), 0x1E, 0, 1);
+    }
+}

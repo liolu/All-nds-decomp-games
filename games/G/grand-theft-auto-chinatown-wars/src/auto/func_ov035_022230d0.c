@@ -1,0 +1,11 @@
+/* compiler: 2.0/sp1p6 -thumb */
+#include "m2c.h"
+
+M2C_UNK func_ov035_02222ed8();                   /* extern */
+M2C_UNK func_ov035_022230bc();                   /* extern */
+
+s32 func_ov035_022230d0(s32 arg0) {
+    func_ov035_022230bc(arg0 + 8);
+    func_ov035_02222ed8(arg0);
+    return arg0;
+}

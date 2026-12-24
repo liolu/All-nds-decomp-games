@@ -1,0 +1,12 @@
+/* compiler: 2.0/sp1p6 -thumb */
+#include "m2c.h"
+
+M2C_UNK func_ov001_02206ee4();             /* extern */
+s32 func_ov001_02212140();                          /* extern */
+extern M2C_UNK func_ov001_0220d830;
+
+void func_ov001_0220d98c(void) {
+    if (func_ov001_02212140() == 0) {
+        func_ov001_02206ee4(&func_ov001_0220d830);
+    }
+}

@@ -1,0 +1,73 @@
+/* compiler: 2.0/sp1p6 -thumb */
+#include "m2c.h"
+
+void func_020af2dc();
+void func_020a14b8();
+void func_ov051_0222bac8();
+void func_ov051_0222bb8c();
+void func_ov051_0222bc50();
+void func_ov051_0222bca0();
+void func_ov051_0222bd54();
+void func_ov051_0222bd9c();
+void func_ov051_0222be10();
+void func_ov051_0222bebc();
+void func_ov051_0222bf74();
+void func_ov051_0222c008();
+void func_ov051_0222c028();
+void func_ov051_0222c088();
+void func_ov051_0222c0c8();
+void func_ov051_0222c0e8();
+void func_ov051_0222c148();
+void func_ov051_0222c1b0();
+void func_ov051_0222c238();
+void func_ov051_0222bcfc();
+void func_020aa740();
+void func_020a297c();
+void func_02001c44();
+void func_020b8d1c();
+extern M2C_UNK data_ov051_0222eaec;
+
+s32 func_ov051_0222b924(s32 arg0) {
+    func_020af2dc(arg0);
+    *(M2C_UNK *)arg0 = &data_ov051_0222eaec;
+    func_020a14b8(arg0 + 0x1C);
+    func_020a14b8(arg0 + 0x24);
+    func_020a14b8(arg0 + 0x2C);
+    func_020a14b8(arg0 + 0x34);
+    func_020a14b8(arg0 + 0x3C);
+    func_020a14b8(arg0 + 0x44);
+    func_020a14b8(arg0 + 0x4C);
+    func_020a14b8(arg0 + 0x54);
+    func_020a14b8(arg0 + 0x5C);
+    func_020a14b8(arg0 + 0x64);
+    func_020a14b8(arg0 + 0x6C);
+    func_ov051_0222bac8(arg0 + 0x74);
+    func_ov051_0222bb8c(arg0 + 0x174);
+    func_ov051_0222bc50(arg0 + 0x204);
+    func_ov051_0222bca0(arg0 + 0x294);
+    func_ov051_0222bd54(arg0 + 0x304);
+    func_ov051_0222bd9c(arg0 + 0x34C);
+    func_ov051_0222be10(arg0 + 0x3B4);
+    func_ov051_0222bebc(arg0 + 0x42C);
+    func_ov051_0222bf74(arg0 + 0x4D8);
+    func_ov051_0222c008(arg0 + 0x584);
+    func_ov051_0222c028(arg0 + 0x5A0);
+    func_ov051_0222c088(arg0 + 0x5F0);
+    func_ov051_0222c0c8(arg0 + 0x634);
+    func_ov051_0222c0e8(arg0 + 0x650);
+    func_ov051_0222c148(arg0 + 0x6C0);
+    func_ov051_0222c1b0(arg0 + 0x718);
+    func_ov051_0222c238(arg0 + 0x7C8);
+    func_ov051_0222c238(arg0 + 0x1570);
+    func_ov051_0222bcfc(arg0 + 0x2318);
+    func_ov051_0222bcfc(arg0 + 0x2320);
+    func_020aa740(arg0 + 0x2338);
+    func_020aa740(arg0 + 0x2344);
+    func_020aa740(arg0 + 0x2350);
+    func_020aa740(arg0 + 0x235C);
+    func_020a297c(arg0 + 0x2368);
+    func_020a297c(arg0 + 0x2370);
+    func_02001c44(arg0 + 0x2378);
+    func_020b8d1c(arg0 + 0x2384);
+    return arg0;
+}

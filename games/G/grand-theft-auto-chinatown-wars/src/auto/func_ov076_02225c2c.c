@@ -1,0 +1,9 @@
+/* compiler: 2.0/sp1p6 -thumb */
+#include "m2c.h"
+
+M2C_UNK func_ov076_02225c3c();             /* extern */
+extern M2C_UNK data_ov076_0222749c;
+
+void func_ov076_02225c2c(void) {
+    func_ov076_02225c3c(&data_ov076_0222749c);
+}

@@ -1,0 +1,8 @@
+/* compiler: 2.0/sp1p6 -thumb */
+#include "m2c.h"
+
+extern M2C_UNK data_ov001_0221d940;
+
+u16 func_ov001_022133cc(void) {
+    return M2C_FIELD(M2C_FIELD(&data_ov001_0221d940, void **, 4), u16 *, 0x52);
+}

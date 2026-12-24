@@ -2,3 +2,91 @@
     .ctor       start:0x02235f34 end:0x02235f34 kind:rodata align:4
     .data       start:0x02235f40 end:0x022360a0 kind:data align:32
     .bss        start:0x022360a0 end:0x022360a0 kind:bss align:32
+
+src/auto/func_ov175_02234cc0.c:
+    complete
+    .text       start:0x02234cc0 end:0x02234cca
+
+src/auto/func_ov175_02234ccc.c:
+    complete
+    .text       start:0x02234ccc end:0x02234cec
+
+src/auto/func_ov175_02234cec.c:
+    complete
+    .text       start:0x02234cec end:0x02234d34
+
+src/auto/func_ov175_02234e3c.c:
+    complete
+    .text       start:0x02234e3c end:0x02234eac
+
+src/auto/func_ov175_02234fc4.c:
+    complete
+    .text       start:0x02234fc4 end:0x02235008
+
+src/auto/func_ov175_02235008.c:
+    complete
+    .text       start:0x02235008 end:0x0223506c
+
+src/auto/func_ov175_02235438.c:
+    complete
+    .text       start:0x02235438 end:0x02235444
+
+src/auto/func_ov175_02235444.c:
+    complete
+    .text       start:0x02235444 end:0x02235450
+
+src/auto/func_ov175_022354c8.c:
+    complete
+    .text       start:0x022354c8 end:0x02235520
+
+src/auto/func_ov175_02235520.c:
+    complete
+    .text       start:0x02235520 end:0x0223552c
+
+src/auto/func_ov175_0223552c.c:
+    complete
+    .text       start:0x0223552c end:0x02235544
+
+src/auto/func_ov175_02235e0c.c:
+    complete
+    .text       start:0x02235e0c end:0x02235e12
+
+src/auto/func_ov175_02235e14.c:
+    complete
+    .text       start:0x02235e14 end:0x02235e1a
+
+src/auto/func_ov175_02235e1c.c:
+    complete
+    .text       start:0x02235e1c end:0x02235e4c
+
+src/auto/func_ov175_02235e4c.c:
+    complete
+    .text       start:0x02235e4c end:0x02235eec
+
+src/auto/func_ov175_02235450.c:
+    complete
+    .text       start:0x02235450 end:0x02235480
+
+src/auto/func_ov175_02235480.c:
+    complete
+    .text       start:0x02235480 end:0x022354a4
+
+src/auto/func_ov175_022354a4.c:
+    complete
+    .text       start:0x022354a4 end:0x022354c8
+
+src/auto/func_ov175_02235544.c:
+    complete
+    .text       start:0x02235544 end:0x02235a30
+
+src/auto/func_ov175_02235a30.c:
+    complete
+    .text       start:0x02235a30 end:0x02235b98
+
+src/auto/func_ov175_02235eec.c:
+    complete
+    .text       start:0x02235eec end:0x02235f10
+
+src/auto/func_ov175_02235f10.c:
+    complete
+    .text       start:0x02235f10 end:0x02235f34

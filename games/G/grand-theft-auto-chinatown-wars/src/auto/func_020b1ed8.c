@@ -1,0 +1,57 @@
+/* compiler: 2.0/sp1p6 -thumb */
+#include "m2c.h"
+
+typedef struct { s32 a; s32 b; } PAIR8;
+M2C_UNK func_01fff558();    /* extern */
+M2C_UNK func_02002a58();                   /* extern */
+M2C_UNK func_02016c74();                   /* extern */
+s32 func_020a6c54();                  /* extern */
+s32 func_020a74d8();                       /* extern */
+M2C_UNK func_020abcc4();        /* extern */
+M2C_UNK func_020ace08();        /* extern */
+M2C_UNK func_020af454();                            /* extern */
+M2C_UNK func_020b1f80();              /* extern */
+M2C_UNK func_020b2028();                         /* extern */
+s32 func_020bcd88();                  /* extern */
+extern M2C_UNK data_02162088;
+extern M2C_UNK data_021ebfe9;
+extern M2C_UNK data_021ec67c;
+
+void func_020b1ed8(s32 arg0) {
+    s32 sp18[2];
+    s32 sp10[2];
+    s32 sp8[2];
+    s32 sp0[2];
+    s32 temp_r4;
+    s32 var_r4;
+    s32 var_r6;
+
+    func_020af454();
+    func_020abcc4(sp18, &data_021ec67c);
+    temp_r4 = func_020a74d8(sp18);
+    func_02016c74(sp18);
+    if (temp_r4 != 0) {
+        var_r6 = 0;
+        var_r4 = 1;
+        if (func_020bcd88(&data_021ebfe9, 0) != 0) {
+            func_020abcc4(sp10, &data_021ec67c);
+            var_r6 = 1;
+            if (func_020a6c54(arg0 + 0x1C, sp10) == 0) {
+                var_r4 = 0;
+            }
+        }
+        if (var_r6 != 0) {
+            func_02016c74(sp10);
+        }
+        if (var_r4 != 0) {
+            func_020abcc4(sp8, &data_021ec67c);
+            func_020b1f80(arg0, sp8);
+            func_02016c74(sp8);
+            return;
+        }
+        func_020b2028(arg0);
+        func_01fff558(sp0, arg0, *(PAIR8 *) (&data_02162088));
+        func_020ace08(&data_021ec67c, sp0);
+        func_02002a58(sp0);
+    }
+}

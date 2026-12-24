@@ -1,0 +1,22 @@
+/* compiler: 2.0/sp1p6 -thumb */
+#include "m2c.h"
+
+M2C_UNK func_020a3818();        /* extern */
+s32 func_020a6f30();                       /* extern */
+s32 func_020a74d8();                       /* extern */
+M2C_UNK func_020abf90();              /* extern */
+M2C_UNK func_020ac720();   /* extern */
+M2C_UNK func_020af750(); /* extern */
+extern M2C_UNK data_021ec67c;
+extern M2C_UNK data_ov097_0222f41c;
+
+void func_ov097_0222272c(void *arg0) {
+    s32 spC[3];
+
+    func_020af750(arg0, M2C_FIELD(arg0, s32 *, 0x54), 0x4C1, 7, 1, 0, 1);
+    if ((func_020a74d8(&data_021ec67c) != 0) && (func_020a6f30(&data_021ec67c) != 0)) {
+        func_020a3818(spC, &data_ov097_0222f41c);
+        func_020ac720(&data_021ec67c, spC, 0x100000);
+        func_020abf90(&data_021ec67c, 1);
+    }
+}

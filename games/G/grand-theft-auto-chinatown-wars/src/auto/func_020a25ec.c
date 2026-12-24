@@ -1,0 +1,13 @@
+/* compiler: 2.0/sp1p6 -thumb */
+#include "m2c.h"
+
+M2C_UNK func_0209251c();                    /* extern */
+s32 func_020a24a0();                                /* extern */
+s32 func_020a74c8();                             /* extern */
+
+void func_020a25ec(s32 arg0, s32 arg1) {
+    s32 temp_r4;
+
+    temp_r4 = func_020a24a0();
+    func_0209251c(temp_r4, func_020a74c8(arg1));
+}

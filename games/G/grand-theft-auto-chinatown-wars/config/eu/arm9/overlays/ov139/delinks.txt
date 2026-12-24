@@ -2,3 +2,31 @@
     .ctor       start:0x02235440 end:0x02235440 kind:rodata align:4
     .data       start:0x02235460 end:0x022355a0 kind:data align:32
     .bss        start:0x022355a0 end:0x022355a0 kind:bss align:32
+
+src/auto/func_ov139_02234cc0.c:
+    complete
+    .text       start:0x02234cc0 end:0x02234cf0
+
+src/auto/func_ov139_02234cf0.c:
+    complete
+    .text       start:0x02234cf0 end:0x02234cfc
+
+src/auto/func_ov139_02234cfc.c:
+    complete
+    .text       start:0x02234cfc end:0x02234d14
+
+src/auto/func_ov139_02235200.c:
+    complete
+    .text       start:0x02235200 end:0x02235208
+
+src/auto/func_ov139_02235208.c:
+    complete
+    .text       start:0x02235208 end:0x02235224
+
+src/auto/func_ov139_022353bc.c:
+    complete
+    .text       start:0x022353bc end:0x022353f0
+
+src/auto/func_ov139_02235108.c:
+    complete
+    .text       start:0x02235108 end:0x02235200

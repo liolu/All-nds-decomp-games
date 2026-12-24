@@ -1,0 +1,6 @@
+/* compiler: 2.0/sp1p6 -thumb */
+#include "m2c.h"
+
+u16 func_02134fe0(void *arg0) {
+    return M2C_FIELD(arg0, u16 *, 4);
+}

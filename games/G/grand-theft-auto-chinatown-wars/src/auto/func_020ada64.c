@@ -1,0 +1,9 @@
+/* compiler: 2.0/sp1p6 -thumb */
+#include "m2c.h"
+
+s32 func_020a74b4();                                /* extern */
+M2C_UNK func_020f94dc();                    /* extern */
+
+void func_020ada64(s32 arg0, s32 arg1) {
+    func_020f94dc(func_020a74b4() + 0xE54, arg1);
+}

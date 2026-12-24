@@ -3,3 +3,79 @@
     .ctor       start:0x02235a90 end:0x02235a90 kind:rodata align:4
     .data       start:0x02235aa0 end:0x02235c40 kind:data align:32
     .bss        start:0x02235c40 end:0x02235c40 kind:bss align:32
+
+src/auto/func_ov184_02234cc0.c:
+    complete
+    .text       start:0x02234cc0 end:0x02234d1c
+
+src/auto/func_ov184_02234d1c.c:
+    complete
+    .text       start:0x02234d1c end:0x02234d28
+
+src/auto/func_ov184_02234d28.c:
+    complete
+    .text       start:0x02234d28 end:0x02234d40
+
+src/auto/func_ov184_022358e8.c:
+    complete
+    .text       start:0x022358e8 end:0x022358fe
+
+src/auto/func_ov184_0223591c.c:
+    complete
+    .text       start:0x0223591c end:0x02235932
+
+src/auto/func_ov184_02235934.c:
+    complete
+    .text       start:0x02235934 end:0x02235950
+
+src/auto/func_ov184_02235988.c:
+    complete
+    .text       start:0x02235988 end:0x022359a0
+
+src/auto/func_ov184_022359f0.c:
+    complete
+    .text       start:0x022359f0 end:0x02235a24
+
+src/auto/func_ov184_02235344.c:
+    complete
+    .text       start:0x02235344 end:0x022353fc
+
+src/auto/func_ov184_022353fc.c:
+    complete
+    .text       start:0x022353fc end:0x02235558
+
+src/auto/func_ov184_02235820.cpp:
+    complete
+    .text       start:0x02235820 end:0x0223583c
+
+src/auto/func_ov184_0223583c.cpp:
+    complete
+    .text       start:0x0223583c end:0x02235858
+
+src/auto/func_ov184_022358cc.cpp:
+    complete
+    .text       start:0x022358cc end:0x022358e8
+
+src/auto/func_ov184_02235900.cpp:
+    complete
+    .text       start:0x02235900 end:0x0223591c
+
+src/auto/func_ov184_0223596c.cpp:
+    complete
+    .text       start:0x0223596c end:0x02235988
+
+src/auto/func_ov184_022357d4.c:
+    complete
+    .text       start:0x022357d4 end:0x02235820
+
+src/auto/func_ov184_02235a24.c:
+    complete
+    .text       start:0x02235a24 end:0x02235a88
+
+src/auto/func_ov184_02235858.cpp:
+    complete
+    .text       start:0x02235858 end:0x022358cc
+
+src/auto/func_ov184_022359a0.c:
+    complete
+    .text       start:0x022359a0 end:0x022359f0

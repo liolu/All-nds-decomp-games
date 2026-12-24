@@ -2,3 +2,175 @@
     .ctor       start:0x022371e0 end:0x022371e0 kind:rodata align:4
     .data       start:0x02237200 end:0x02237460 kind:data align:32
     .bss        start:0x02237460 end:0x02237460 kind:bss align:32
+
+src/auto/func_ov180_02234cc0.c:
+    complete
+    .text       start:0x02234cc0 end:0x02234cce
+
+src/auto/func_ov180_02234cd0.c:
+    complete
+    .text       start:0x02234cd0 end:0x02234cd6
+
+src/auto/func_ov180_02234d70.c:
+    complete
+    .text       start:0x02234d70 end:0x02234d7a
+
+src/auto/func_ov180_02234d7c.c:
+    complete
+    .text       start:0x02234d7c end:0x02234d86
+
+src/auto/func_ov180_02234d88.c:
+    complete
+    .text       start:0x02234d88 end:0x02234dba
+
+src/auto/func_ov180_02234dbc.c:
+    complete
+    .text       start:0x02234dbc end:0x02234dc4
+
+src/auto/func_ov180_02234f50.c:
+    complete
+    .text       start:0x02234f50 end:0x02234f6c
+
+src/auto/func_ov180_02234fd0.c:
+    complete
+    .text       start:0x02234fd0 end:0x02235028
+
+src/auto/func_ov180_02235028.c:
+    complete
+    .text       start:0x02235028 end:0x0223502a
+
+src/auto/func_ov180_0223502c.c:
+    complete
+    .text       start:0x0223502c end:0x022350b4
+
+src/auto/func_ov180_022350b4.c:
+    complete
+    .text       start:0x022350b4 end:0x022350e0
+
+src/auto/func_ov180_022358e0.c:
+    complete
+    .text       start:0x022358e0 end:0x022358ea
+
+src/auto/func_ov180_02235904.c:
+    complete
+    .text       start:0x02235904 end:0x0223590a
+
+src/auto/func_ov180_0223590c.c:
+    complete
+    .text       start:0x0223590c end:0x02235924
+
+src/auto/func_ov180_02235e4c.c:
+    complete
+    .text       start:0x02235e4c end:0x02235e62
+
+src/auto/func_ov180_02235e64.c:
+    complete
+    .text       start:0x02235e64 end:0x02235ea0
+
+src/auto/func_ov180_02235ea0.c:
+    complete
+    .text       start:0x02235ea0 end:0x02235eb8
+
+src/auto/func_ov180_02236020.c:
+    complete
+    .text       start:0x02236020 end:0x022360ec
+
+src/auto/func_ov180_022360ec.c:
+    complete
+    .text       start:0x022360ec end:0x022360f2
+
+src/auto/func_ov180_02236364.c:
+    complete
+    .text       start:0x02236364 end:0x02236410
+
+src/auto/func_ov180_02236440.c:
+    complete
+    .text       start:0x02236440 end:0x02236456
+
+src/auto/func_ov180_02236458.c:
+    complete
+    .text       start:0x02236458 end:0x02236488
+
+src/auto/func_ov180_0223652c.c:
+    complete
+    .text       start:0x0223652c end:0x02236548
+
+src/auto/func_ov180_02236548.c:
+    complete
+    .text       start:0x02236548 end:0x02236560
+
+src/auto/func_ov180_022365e4.c:
+    complete
+    .text       start:0x022365e4 end:0x022365fe
+
+src/auto/func_ov180_02236acc.c:
+    complete
+    .text       start:0x02236acc end:0x02236ae4
+
+src/auto/func_ov180_02236ae4.c:
+    complete
+    .text       start:0x02236ae4 end:0x02236aea
+
+src/auto/func_ov180_02236aec.c:
+    complete
+    .text       start:0x02236aec end:0x02236afc
+
+src/auto/func_ov180_02236afc.c:
+    complete
+    .text       start:0x02236afc end:0x02236c0c
+
+src/auto/func_ov180_02236c0c.c:
+    complete
+    .text       start:0x02236c0c end:0x02236c1a
+
+src/auto/func_ov180_02236ef0.c:
+    complete
+    .text       start:0x02236ef0 end:0x02236ef8
+
+src/auto/func_ov180_02236ef8.c:
+    complete
+    .text       start:0x02236ef8 end:0x02236f00
+
+src/auto/func_ov180_02237020.c:
+    complete
+    .text       start:0x02237020 end:0x0223704e
+
+src/auto/func_ov180_0223710c.c:
+    complete
+    .text       start:0x0223710c end:0x02237140
+
+src/auto/func_ov180_02235dd8.c:
+    complete
+    .text       start:0x02235dd8 end:0x02235e4c
+
+src/auto/func_ov180_02236410.c:
+    complete
+    .text       start:0x02236410 end:0x02236440
+
+src/auto/func_ov180_022366c8.c:
+    complete
+    .text       start:0x022366c8 end:0x022366e0
+
+src/auto/func_ov180_022366e0.c:
+    complete
+    .text       start:0x022366e0 end:0x02236704
+
+src/auto/func_ov180_02236f00.c:
+    complete
+    .text       start:0x02236f00 end:0x02236f64
+
+src/auto/func_ov180_022371bc.c:
+    complete
+    .text       start:0x022371bc end:0x022371e0
+
+src/auto/func_ov180_022370cc.c:
+    complete
+    .text       start:0x022370cc end:0x0223710c
+
+src/auto/func_ov180_02234dc4.c:
+    complete
+    .text       start:0x02234dc4 end:0x02234dd4
+
+src/auto/func_ov180_022358ec.c:
+    complete
+    .text       start:0x022358ec end:0x02235902
