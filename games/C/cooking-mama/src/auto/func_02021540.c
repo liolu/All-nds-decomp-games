@@ -2,7 +2,7 @@
 /* near start: 5 diffs with profile "1.2/sp2p3 -nointerworking" */
 #include "m2c.h"
 
-s32 func_02016228(s32, s32);                        /* extern */
+s32 _s32_div_f(s32, s32);                        /* extern */
 M2C_UNK func_020197fc();                            /* extern */
 s32 func_02019808();                                /* extern */
 M2C_UNK func_02019818(M2C_UNK);                     /* extern */
@@ -64,7 +64,7 @@ void func_02021540(void) {
             temp_r6   = data_020d4360;
             temp_r5   = data_020d4368;
             var_r7    = 0;
-            temp_r0_2 = func_02016228(temp_r6 * 0x64, temp_r5);
+            temp_r0_2 = _s32_div_f(temp_r6 * 0x64, temp_r5);
             if (temp_r0_2 < 0x32) {
                 var_r7 = 2;
             } else if (temp_r0_2 < 0x50) {

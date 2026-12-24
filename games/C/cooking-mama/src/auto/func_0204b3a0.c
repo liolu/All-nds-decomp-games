@@ -1,0 +1,92 @@
+/* compiler: 1.2/sp4 */
+#include "m2c.h"
+
+s32 func_0202b024();
+s32 func_0202b014();
+extern s32 data_0210fad8[];
+extern M2C_UNK data_0210fbe8;
+extern M2C_UNK data_0210fc50;
+extern M2C_UNK data_0210fcb8;
+extern M2C_UNK data_0210fd20;
+
+void func_0204b3a0(void) {
+    s32 sp4;
+    s32 temp_r0;
+    s32 temp_r0_10;
+    s32 temp_r0_11;
+    s32 temp_r0_12;
+    s32 temp_r0_13;
+    s32 temp_r0_14;
+    s32 temp_r0_15;
+    s32 temp_r0_16;
+    s32 temp_r0_17;
+    s32 temp_r0_2;
+    s32 temp_r0_3;
+    s32 temp_r0_4;
+    s32 temp_r0_5;
+    s32 temp_r0_6;
+    s32 temp_r0_7;
+    s32 temp_r0_8;
+    s32 temp_r0_9;
+    s32 var_r10;
+
+    temp_r0                            = func_0202b024(1, &data_0210fc50, 1, -1, 1);
+    M2C_FIELD(data_0210fad8, s32 *, 0) = temp_r0;
+    func_0202b014(temp_r0, 0x80, -0x32, 0xD);
+    M2C_FIELD(M2C_FIELD(data_0210fad8, s32 *, 0), s16 *, 0xC) = 0x800;
+    temp_r0_2                                                 = func_0202b024(1, &data_0210fbe8, 2, -1, 0);
+    M2C_FIELD(data_0210fad8, s32 *, 0xD0)                     = temp_r0_2;
+    func_0202b014(temp_r0_2, 0x81, 0x47, 0x14);
+    temp_r0_3                          = func_0202b024(1, &data_0210fbe8, 5, -1, 0);
+    M2C_FIELD(data_0210fad8, s32 *, 4) = temp_r0_3;
+    func_0202b014(temp_r0_3, 0x80, 0x47, 0x13);
+    temp_r0_4                              = func_0202b024(1, &data_0210fd20, -1, 2, 2);
+    var_r10                                = 0;
+    M2C_FIELD(data_0210fad8, s32 *, 0x104) = temp_r0_4;
+    M2C_FIELD(temp_r0_4, s16 *, 6)         = -0x32;
+    sp4                                    = 0xB;
+    do {
+        data_0210fad8[(u32) (var_r10 + 0x2E)] = func_0202b024(1, &data_0210fbe8, -1, 6, 0);
+        func_0202b014(data_0210fad8[(u32) (var_r10 + 0x2E)], -0x32, 0x47, sp4);
+        var_r10 += 1;
+    } while (var_r10 < 6);
+    temp_r0_5                              = func_0202b024(1, &data_0210fd20, 3, -1, 0);
+    M2C_FIELD(data_0210fad8, s32 *, 0x100) = temp_r0_5;
+    func_0202b014(temp_r0_5, 0x80, -0x32, (s32) (s16) (M2C_FIELD(M2C_FIELD(data_0210fad8, s32 *, 0), s16 *, 0xA) - 1));
+    temp_r0_6                             = func_0202b024(1, &data_0210fbe8, 1, -1, 0);
+    M2C_FIELD(data_0210fad8, s32 *, 0xF8) = temp_r0_6;
+    func_0202b014(temp_r0_6, 0xB4, 0xB3, 0xD);
+    temp_r0_7                             = func_0202b024(1, &data_0210fbe8, 0, -1, 0);
+    M2C_FIELD(data_0210fad8, s32 *, 0xFC) = temp_r0_7;
+    func_0202b014(temp_r0_7, 0x98, 0xB4, 0xC);
+    temp_r0_8                              = func_0202b024(1, &data_0210fbe8, 9, -1, 0);
+    M2C_FIELD(data_0210fad8, s32 *, 0x10C) = temp_r0_8;
+    func_0202b014(temp_r0_8, -0x32, 0x9F, 9);
+    temp_r0_9                             = func_0202b024(1, &data_0210fbe8, -1, 8, 0x10);
+    M2C_FIELD(data_0210fad8, s32 *, 0xD4) = temp_r0_9;
+    func_0202b014(temp_r0_9, 0x74, 0x77, 2);
+    temp_r0_10                            = func_0202b024(1, &data_0210fbe8, -1, 8, 0);
+    M2C_FIELD(data_0210fad8, s32 *, 0xD8) = temp_r0_10;
+    func_0202b014(temp_r0_10, 0x8E, 0x77, 2);
+    temp_r0_11                            = func_0202b024(1, &data_0210fbe8, -1, 0xB, 0x10);
+    M2C_FIELD(data_0210fad8, s32 *, 0xDC) = temp_r0_11;
+    func_0202b014(temp_r0_11, 0x60, 0x63, 0x16);
+    temp_r0_12                            = func_0202b024(1, &data_0210fbe8, -1, 0xB, 0);
+    M2C_FIELD(data_0210fad8, s32 *, 0xE0) = temp_r0_12;
+    func_0202b014(temp_r0_12, 0xA2, 0x63, 0x16);
+    temp_r0_13                            = func_0202b024(1, &data_0210fbe8, -1, 8, 0x10);
+    M2C_FIELD(data_0210fad8, s32 *, 0xE4) = temp_r0_13;
+    func_0202b014(temp_r0_13, 0x74, 0x54, 0x16);
+    temp_r0_14                            = func_0202b024(1, &data_0210fbe8, -1, 0xB, 0);
+    M2C_FIELD(data_0210fad8, s32 *, 0xE8) = temp_r0_14;
+    func_0202b014(temp_r0_14, 0x8E, 0x54, 0x16);
+    temp_r0_15                            = func_0202b024(1, &data_0210fbe8, -1, 0xD, 0x10);
+    M2C_FIELD(data_0210fad8, s32 *, 0xEC) = temp_r0_15;
+    func_0202b014(temp_r0_15, 0x74, 0x6C, 0x16);
+    temp_r0_16                            = func_0202b024(1, &data_0210fbe8, -1, 0xD, 0);
+    M2C_FIELD(data_0210fad8, s32 *, 0xF0) = temp_r0_16;
+    func_0202b014(temp_r0_16, 0x8E, 0x6C, 0x16);
+    temp_r0_17                            = func_0202b024(1, &data_0210fcb8, 0, 0, 0);
+    M2C_FIELD(data_0210fad8, s32 *, 0xF4) = temp_r0_17;
+    M2C_FIELD(temp_r0_17, s16 *, 6)       = -0x32;
+}
