@@ -555,3 +555,11 @@ src/auto/func_ov009_020bf3fc.cpp:
 src/auto/func_ov009_020bee0c.c:
     complete
     .text       start:0x020bee0c end:0x020bee84
+
+src/auto/func_ov009_020c5304.c:
+    complete
+    .text       start:0x020c5304 end:0x020c5358
+
+src/auto/func_ov009_020c5358.c:
+    complete
+    .text       start:0x020c5358 end:0x020c53a8
