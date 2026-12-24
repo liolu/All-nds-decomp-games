@@ -1,0 +1,5 @@
+/* compiler: 2.0/sp1p5 */
+#include "m2c.h"
+
+char data_ov014_021fe764[16] = "13CTrickUtility";
+char data_ov014_021fe774[28] = "/data/trick/pointtie.tbl";

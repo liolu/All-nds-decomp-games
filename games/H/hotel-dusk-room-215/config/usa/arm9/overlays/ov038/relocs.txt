@@ -380,7 +380,7 @@ from:0x021fecf8 kind:arm_call to:0x02026e90 module:main
 from:0x021fed38 kind:load to:0x020fd840 module:main
 from:0x021fed40 kind:load to:0x020fd85a module:main
 from:0x021fed44 kind:load to:0x0220037c module:overlay(38)
-from:0x021fed48 kind:load to:0x0220037a module:overlay(38)
+from:0x021fed48 kind:load to:0x02200370 add:0xa module:overlay(38)
 from:0x021fed54 kind:load to:0x022009a4 module:overlay(38)
 from:0x021fed58 kind:load to:0x02200390 module:overlay(38)
 from:0x021fed5c kind:load to:0x020fdc60 module:main

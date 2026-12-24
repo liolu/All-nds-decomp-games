@@ -48,3 +48,83 @@ src/auto/func_ov017_021fd388.c:
 src/auto/func_ov017_021fe2cc.c:
     complete
     .text       start:0x021fe2cc end:0x021fe2d0
+
+src/data/ov017_bss_021fe540.c:
+    complete
+    .bss        start:0x021fe540 end:0x021fe560
+
+src/data/ov017_data_021fe400.c:
+    complete
+    .data       start:0x021fe400 end:0x021fe408
+
+src/data/ov017_data_021fe408.c:
+    complete
+    .data       start:0x021fe408 end:0x021fe41c
+
+src/data/ov017_data_021fe41c.c:
+    complete
+    .data       start:0x021fe41c end:0x021fe480
+
+src/data/ov017_data_021fe480.c:
+    complete
+    .data       start:0x021fe480 end:0x021fe48c
+
+src/data/ov017_data_021fe48c.c:
+    complete
+    .data       start:0x021fe48c end:0x021fe4a8
+
+src/data/ov017_data_021fe4a8.c:
+    complete
+    .data       start:0x021fe4a8 end:0x021fe4b8
+
+src/data/ov017_data_021fe4b8.c:
+    complete
+    .data       start:0x021fe4b8 end:0x021fe4c8
+
+src/data/ov017_data_021fe4c8.c:
+    complete
+    .data       start:0x021fe4c8 end:0x021fe4f4
+
+src/data/ov017_data_021fe4f4.c:
+    complete
+    .data       start:0x021fe4f4 end:0x021fe510
+
+src/data/ov017_data_021fe510.c:
+    complete
+    .data       start:0x021fe510 end:0x021fe540
+
+src/data/ov017_rodata_021fe2f0.c:
+    complete
+    .rodata     start:0x021fe2f0 end:0x021fe300
+
+src/data/ov017_rodata_021fe300.c:
+    complete
+    .rodata     start:0x021fe300 end:0x021fe310
+
+src/data/ov017_rodata_021fe310.c:
+    complete
+    .rodata     start:0x021fe310 end:0x021fe320
+
+src/data/ov017_rodata_021fe320.c:
+    complete
+    .rodata     start:0x021fe320 end:0x021fe330
+
+src/data/ov017_rodata_021fe330.c:
+    complete
+    .rodata     start:0x021fe330 end:0x021fe340
+
+src/data/ov017_rodata_021fe340.c:
+    complete
+    .rodata     start:0x021fe340 end:0x021fe350
+
+src/data/ov017_rodata_021fe350.c:
+    complete
+    .rodata     start:0x021fe350 end:0x021fe360
+
+src/data/ov017_rodata_021fe360.c:
+    complete
+    .rodata     start:0x021fe360 end:0x021fe37c
+
+src/data/ov017_rodata_021fe37c.c:
+    complete
+    .rodata     start:0x021fe37c end:0x021fe398

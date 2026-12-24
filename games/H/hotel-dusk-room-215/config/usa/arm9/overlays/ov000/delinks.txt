@@ -66,3 +66,23 @@ src/auto/func_ov000_01ffb34c.c:
 src/auto/func_ov000_01ffc0f0.c:
     complete
     .text       start:0x01ffc0f0 end:0x01ffc0f4
+
+src/data/ov000_bss_01ffc4c0.c:
+    complete
+    .bss        start:0x01ffc4c0 end:0x01ffc500
+
+src/data/ov000_data_01ffc4a0.c:
+    complete
+    .data       start:0x01ffc4a0 end:0x01ffc4ac
+
+src/data/ov000_data_01ffc4ac.c:
+    complete
+    .data       start:0x01ffc4ac end:0x01ffc4b4
+
+src/data/ov000_data_01ffc4b4.c:
+    complete
+    .data       start:0x01ffc4b4 end:0x01ffc4bc
+
+src/data/ov000_data_01ffc4bc.c:
+    complete
+    .data       start:0x01ffc4bc end:0x01ffc4c0

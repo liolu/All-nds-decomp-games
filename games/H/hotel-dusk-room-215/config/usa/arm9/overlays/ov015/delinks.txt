@@ -71,3 +71,87 @@ src/auto/func_ov015_021fe138.c:
 src/auto/func_ov015_021fe13c.c:
     complete
     .text       start:0x021fe13c end:0x021fe140
+
+src/data/ov015_bss_021fe4a0.c:
+    complete
+    .bss        start:0x021fe4a0 end:0x021fe4ac
+
+src/data/ov015_bss_021fe4ac.c:
+    complete
+    .bss        start:0x021fe4ac end:0x021fe4b8
+
+src/data/ov015_bss_021fe4b8.c:
+    complete
+    .bss        start:0x021fe4b8 end:0x021fe4c4
+
+src/data/ov015_bss_021fe4c4.c:
+    complete
+    .bss        start:0x021fe4c4 end:0x021fe4e0
+
+src/data/ov015_bss_021fe4e0.c:
+    complete
+    .bss        start:0x021fe4e0 end:0x021fe4f0
+
+src/data/ov015_bss_021fe4f0.c:
+    complete
+    .bss        start:0x021fe4f0 end:0x021fe520
+
+src/data/ov015_data_021fe2c0.c:
+    complete
+    .data       start:0x021fe2c0 end:0x021fe2cc
+
+src/data/ov015_data_021fe2cc.c:
+    complete
+    .data       start:0x021fe2cc end:0x021fe2d4
+
+src/data/ov015_data_021fe2d4.c:
+    complete
+    .data       start:0x021fe2d4 end:0x021fe2dc
+
+src/data/ov015_data_021fe2dc.c:
+    complete
+    .data       start:0x021fe2dc end:0x021fe384
+
+src/data/ov015_data_021fe384.c:
+    complete
+    .data       start:0x021fe384 end:0x021fe3b0
+
+src/data/ov015_data_021fe3b0.c:
+    complete
+    .data       start:0x021fe3b0 end:0x021fe3b8
+
+src/data/ov015_data_021fe3b8.c:
+    complete
+    .data       start:0x021fe3b8 end:0x021fe3c0
+
+src/data/ov015_data_021fe3c0.c:
+    complete
+    .data       start:0x021fe3c0 end:0x021fe3e4
+
+src/data/ov015_data_021fe3e4.c:
+    complete
+    .data       start:0x021fe3e4 end:0x021fe3f4
+
+src/data/ov015_data_021fe3f4.c:
+    complete
+    .data       start:0x021fe3f4 end:0x021fe404
+
+src/data/ov015_data_021fe404.c:
+    complete
+    .data       start:0x021fe404 end:0x021fe444
+
+src/data/ov015_data_021fe444.c:
+    complete
+    .data       start:0x021fe444 end:0x021fe460
+
+src/data/ov015_data_021fe460.c:
+    complete
+    .data       start:0x021fe460 end:0x021fe470
+
+src/data/ov015_data_021fe470.c:
+    complete
+    .data       start:0x021fe470 end:0x021fe484
+
+src/data/ov015_data_021fe484.c:
+    complete
+    .data       start:0x021fe484 end:0x021fe4a0

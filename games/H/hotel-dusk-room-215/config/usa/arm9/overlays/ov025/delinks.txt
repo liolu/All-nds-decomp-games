@@ -48,3 +48,99 @@ src/auto/func_ov025_021ff22c.c:
 src/auto/func_ov025_021ffc2c.c:
     complete
     .text       start:0x021ffc2c end:0x021ffc30
+
+src/data/ov025_bss_021fff00.c:
+    complete
+    .bss        start:0x021fff00 end:0x021fff0c
+
+src/data/ov025_bss_021fff0c.c:
+    complete
+    .bss        start:0x021fff0c end:0x021fff18
+
+src/data/ov025_bss_021fff18.c:
+    complete
+    .bss        start:0x021fff18 end:0x021fff34
+
+src/data/ov025_bss_021fff34.c:
+    complete
+    .bss        start:0x021fff34 end:0x021fff60
+
+src/data/ov025_data_021ffd40.c:
+    complete
+    .data       start:0x021ffd40 end:0x021ffd5c
+
+src/data/ov025_data_021ffd5c.c:
+    complete
+    .data       start:0x021ffd5c end:0x021ffd64
+
+src/data/ov025_data_021ffd64.c:
+    complete
+    .data       start:0x021ffd64 end:0x021ffd78
+
+src/data/ov025_data_021ffd78.c:
+    complete
+    .data       start:0x021ffd78 end:0x021ffddc
+
+src/data/ov025_data_021ffddc.c:
+    complete
+    .data       start:0x021ffddc end:0x021ffde8
+
+src/data/ov025_data_021ffde8.c:
+    complete
+    .data       start:0x021ffde8 end:0x021ffdf4
+
+src/data/ov025_data_021ffdf4.c:
+    complete
+    .data       start:0x021ffdf4 end:0x021ffe10
+
+src/data/ov025_data_021ffe10.c:
+    complete
+    .data       start:0x021ffe10 end:0x021ffe20
+
+src/data/ov025_data_021ffe20.c:
+    complete
+    .data       start:0x021ffe20 end:0x021ffe4c
+
+src/data/ov025_data_021ffe4c.c:
+    complete
+    .data       start:0x021ffe4c end:0x021ffe68
+
+src/data/ov025_data_021ffe68.c:
+    complete
+    .data       start:0x021ffe68 end:0x021ffe7c
+
+src/data/ov025_data_021ffe7c.c:
+    complete
+    .data       start:0x021ffe7c end:0x021ffe88
+
+src/data/ov025_data_021ffe88.c:
+    complete
+    .data       start:0x021ffe88 end:0x021ffeac
+
+src/data/ov025_data_021ffeac.c:
+    complete
+    .data       start:0x021ffeac end:0x021ffec0
+
+src/data/ov025_data_021ffec0.c:
+    complete
+    .data       start:0x021ffec0 end:0x021ffed4
+
+src/data/ov025_data_021ffed4.c:
+    complete
+    .data       start:0x021ffed4 end:0x021ffee0
+
+src/data/ov025_data_021ffee0.c:
+    complete
+    .data       start:0x021ffee0 end:0x021ffef4
+
+src/data/ov025_data_021ffef4.c:
+    complete
+    .data       start:0x021ffef4 end:0x021fff00
+
+src/data/ov025_rodata_021ffc50.c:
+    complete
+    .rodata     start:0x021ffc50 end:0x021ffc64
+
+src/data/ov025_rodata_021ffc64.c:
+    complete
+    .rodata     start:0x021ffc64 end:0x021ffc70
