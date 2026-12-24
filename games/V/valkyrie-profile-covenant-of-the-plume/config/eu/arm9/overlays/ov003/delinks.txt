@@ -1187,3 +1187,7 @@ src/auto/func_ov003_020ccd70.c:
 src/auto/func_ov003_020ccf64.c:
     complete
     .text       start:0x020ccf64 end:0x020cd140
+
+src/auto/func_ov003_020d30c4.c:
+    complete
+    .text       start:0x020d30c4 end:0x020d3150

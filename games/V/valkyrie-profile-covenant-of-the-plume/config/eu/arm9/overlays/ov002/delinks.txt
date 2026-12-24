@@ -1514,3 +1514,11 @@ src/auto/func_ov002_020ebfe0.cpp:
 src/auto/func_ov002_020ec150.cpp:
     complete
     .text       start:0x020ec150 end:0x020ec208
+
+src/auto/func_ov002_020ea654.c:
+    complete
+    .text       start:0x020ea654 end:0x020ea6f4
+
+src/auto/func_ov002_020ea758.c:
+    complete
+    .text       start:0x020ea758 end:0x020ea7e4
