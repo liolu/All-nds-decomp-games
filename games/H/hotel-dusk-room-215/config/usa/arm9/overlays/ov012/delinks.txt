@@ -360,3 +360,7 @@ src/auto/func_ov012_022079a8.cpp:
 src/auto/func_ov012_02204b04.c:
     complete
     .text       start:0x02204b04 end:0x02204d50
+
+src/auto/func_ov012_021fe0d0.c:
+    complete
+    .text       start:0x021fe0d0 end:0x021fe1dc

@@ -180,3 +180,7 @@ src/auto/func_ov025_021fe174.c:
 src/auto/func_ov025_021fe40c.c:
     complete
     .text       start:0x021fe40c end:0x021fe604
+
+src/auto/func_ov025_021fe604.c:
+    complete
+    .text       start:0x021fe604 end:0x021fe728

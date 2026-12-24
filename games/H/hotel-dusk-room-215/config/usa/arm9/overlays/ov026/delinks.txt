@@ -255,3 +255,11 @@ src/auto/func_ov026_021febd0.cpp:
 src/auto/func_ov026_021fd458.cpp:
     complete
     .text       start:0x021fd458 end:0x021fd7bc
+
+src/auto/func_ov026_021fe3c8.c:
+    complete
+    .text       start:0x021fe3c8 end:0x021fe3fc
+
+src/auto/func_ov026_021fe7ec.c:
+    complete
+    .text       start:0x021fe7ec end:0x021fe910
