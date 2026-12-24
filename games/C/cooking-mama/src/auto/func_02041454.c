@@ -1,0 +1,30 @@
+/* compiler: 1.2/sp2p3 -nointerworking */
+#include "m2c.h"
+
+typedef struct {
+    s32 w[14];
+} Copy56;
+
+void func_0202c490();
+void func_0202c3c4();
+void func_02038554();
+void func_0202e4c4();
+void func_0202e404();
+extern M2C_UNK data_02082958;
+extern M2C_UNK data_020b7fd4;
+
+void func_02041454(void) {
+    s32 sp4[7];
+    s32 sp20[7];
+
+    *(Copy56 *) sp4 = *(Copy56 *) &data_02082958;
+    func_0202c490();
+    func_0202c3c4();
+    func_02038554();
+    func_0202e4c4(sp4, 0);
+    func_0202e4c4(sp20, 0);
+    *(s32 *) 0x04000018 = 0x28;
+    func_0202e404(0, 1, 5, 8, &data_020b7fd4);
+    *(s32 *) 0x04000000 = (*(s32 *) 0x04000000 & ~0x1F00) | 0x1D00;
+    *(u16 *) 0x04000304 &= ~0x8000;
+}

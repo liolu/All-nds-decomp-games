@@ -1,0 +1,15 @@
+/* compiler: 1.2/sp2p3 -nointerworking */
+#include "m2c.h"
+
+void func_0202e5e0();
+extern M2C_UNK data_021111ac;
+
+void func_02054e00(void) {
+    s32 var_r5;
+
+    var_r5 = 0;
+    do {
+        func_0202e5e0(((M2C_UNK *) ((s8 *) &data_021111ac + var_r5 * 0x68)));
+        var_r5 += 1;
+    } while (var_r5 < 7);
+}
