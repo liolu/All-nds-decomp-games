@@ -1,0 +1,24 @@
+/* compiler: 1.2/sp3 */
+#include "m2c.h"
+typedef struct {
+    volatile u32 s;
+    volatile u32 d;
+    volatile u32 c;
+} Dma;
+s32 func_02006e9c(void);
+void func_02006eb0(s32);
+void func_01ff8540(s32 ch, u32 src, u32 dst, u32 ctl) {
+    s32 st = func_02006e9c();
+    Dma *r = &((Dma *) 0x040000B0)[ch];
+    r->s   = src;
+    r->d   = dst;
+    r->c   = ctl;
+    *(volatile u32 *) 0x040000B0;
+    *(volatile u32 *) 0x040000B0;
+    if (ch == 0) {
+        r->s = 0;
+        r->d = 0;
+        r->c = 0x81400001;
+    }
+    func_02006eb0(st);
+}

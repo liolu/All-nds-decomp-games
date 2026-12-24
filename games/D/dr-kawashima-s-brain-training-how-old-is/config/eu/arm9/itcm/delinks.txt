@@ -1,2 +1,10 @@
     .text       start:0x01ff8000 end:0x01ff85fc kind:code align:32
     .bss        start:0x01ff8600 end:0x01ff8600 kind:bss align:32
+
+src/auto/func_01ff850c.c:
+    complete
+    .text       start:0x01ff850c end:0x01ff8540
+
+src/auto/func_01ff8540.c:
+    complete
+    .text       start:0x01ff8540 end:0x01ff85b0
