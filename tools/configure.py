@@ -89,6 +89,9 @@ CC_FLAGS = " ".join([
     "-msgstyle gcc",        # Use GCC-like messages (some IDEs will make file names clickable)
     *GAME_CFG.get("extra_cc_flags", []),
 ])
+# game.toml: drop_exception_table = true -> link without the C++ exception table, for a ROM whose table is empty although
+# some of its functions were compiled with try/catch
+LD_ALIGN_FLAGS = "--drop-exception-table " if GAME_CFG.get("drop_exception_table") else ""
 # Passed to all modules and final arm9.o link
 LD_FLAGS = " ".join([
     "-proc arm946e",        # Target processor
@@ -364,7 +367,7 @@ def main():
         n.rule(
             name="mwld",
             # ld_align.py: halfword-aligned objects (Thumb stubs at addr % 4 == 2) despite dsd's ALIGNALL(4)
-            command=f'{PYTHON} {TOOLS_REL}/ld_align.py {WINE} "{LD}" {LD_FLAGS} $extra_ld_flags @$objects_file $lcf_file -o $out'
+            command=f'{PYTHON} {TOOLS_REL}/ld_align.py {LD_ALIGN_FLAGS}{WINE} "{LD}" {LD_FLAGS} $extra_ld_flags @$objects_file $lcf_file -o $out'
         )
         n.newline()
 
