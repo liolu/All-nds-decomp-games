@@ -13,19 +13,19 @@ struct VC3 {
     virtual void v();
 };
 extern "C" {
-s32 func_020a2488(...);                       
-M2C_UNK func_020a25d0(...);        
-M2C_UNK func_020a2660(...);                   
-M2C_UNK func_020a2a74(...);                   
-M2C_UNK func_020a72ac(...);                 
-s32 func_020a74d8(...);                          
-M2C_UNK func_020aa438(...);                      
-s32 func_020aa570(...);                          
-M2C_UNK func_020ac2c0(...);           
-M2C_UNK func_020af454(...);                            
-M2C_UNK func_020b400c(...);           
-s32 func_ov073_0222986c(...);                    
-M2C_UNK func_ov073_0222df58(...);                      
+s32 func_020a2488(...);
+M2C_UNK func_020a25d0(...);
+M2C_UNK func_020a2660(...);
+M2C_UNK func_020a2a74(...);
+M2C_UNK func_020a72ac(...);
+s32 func_020a74d8(...);
+M2C_UNK func_020aa438(...);
+s32 func_020aa570(...);
+M2C_UNK func_020ac2c0(...);
+M2C_UNK func_020af454(...);
+M2C_UNK func_020b400c(...);
+s32 func_ov073_0222986c(...);
+M2C_UNK func_ov073_0222df58(...);
 
 void func_ov073_02229780(s8 *arg0, s32 arg1) {
     s32 sp8[1];

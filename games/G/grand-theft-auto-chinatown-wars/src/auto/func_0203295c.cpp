@@ -54,7 +54,7 @@ void func_0203295c(s32 arg0, s32 arg1, s32 arg2) {
     temp_r4 = (s32) (func_0203c1e8(func_02032a8c(arg0)));
     func_0203c250(arg0 + 0x12A, arg1, arg2);
     if (temp_r4 != func_0203c1e8(func_02032a8c(arg0))) {
-        func_02074ef0(((VC0 *) ((M2C_UNK *)arg0))->v());
+        func_02074ef0(((VC0 *) ((M2C_UNK *) arg0))->v());
     }
 }
 }

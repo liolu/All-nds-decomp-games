@@ -18,7 +18,7 @@ s32 func_ov100_02226bec(void) {
 
     func_02001c44(sp10);
     var_r4 = func_020b7774(0, 6);
-    func_020a3818(sp4, (M2C_UNK *)((s8 *)&data_ov100_02228848 + (0xC * var_r4)));
+    func_020a3818(sp4, (M2C_UNK *) ((s8 *) &data_ov100_02228848 + (0xC * var_r4)));
     func_02001c54(sp10, sp4);
     func_02002008(sp0, 5);
     if (func_020be358(&data_021ebfe9, sp10, sp0, 0) != 0) {

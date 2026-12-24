@@ -8,7 +8,7 @@ u8 func_0210cae4(void) {
     u32 temp_r0;
     u8 var_r4;
 
-    var_r4 = 0xFF;
+    var_r4  = 0xFF;
     temp_r0 = func_0210cdf4();
     if ((temp_r0 >= 0xAU) && (temp_r0 <= 0x10U)) {
         var_r4 = M2C_FIELD(M2C_FIELD(&data_021f2a9c, void **, 0xC), u8 *, 0x17);

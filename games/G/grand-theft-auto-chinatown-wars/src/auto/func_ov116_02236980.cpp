@@ -13,12 +13,12 @@ struct VC0 {
     virtual void v(s32, s32);
 };
 extern "C" {
-M2C_UNK func_02004948(...);                         
-M2C_UNK func_02007ac4(...);         
-M2C_UNK func_020088d4(...);         
-M2C_UNK func_020089d0(...);    
-M2C_UNK func_0200bda4(...);                         
-M2C_UNK func_02057ddc(...);                      
+M2C_UNK func_02004948(...);
+M2C_UNK func_02007ac4(...);
+M2C_UNK func_020088d4(...);
+M2C_UNK func_020089d0(...);
+M2C_UNK func_0200bda4(...);
+M2C_UNK func_02057ddc(...);
 extern M2C_UNK data_02178a30;
 extern M2C_UNK data_027e0118;
 
@@ -58,7 +58,7 @@ void func_ov116_02236980(s8 *arg0) {
         M2C_FIELD(arg0, s32 *, 0x3A4) = (s32) (0);
     }
     func_02057ddc(arg0 + 0x3BC);
-    ((VC0 *) ((s8 *)(arg0) + 0x3BC))->v((s32) (1), (s32) (0));
+    ((VC0 *) ((s8 *) (arg0) + 0x3BC))->v((s32) (1), (s32) (0));
     temp_r5 = (s32) (M2C_FIELD(arg0, s32 *, 0x8E4));
     if (temp_r5 != 0) {
         if (temp_r5 != 0) {

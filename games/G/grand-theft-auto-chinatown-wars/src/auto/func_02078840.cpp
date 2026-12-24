@@ -14,7 +14,7 @@ s32 func_02078840(s8 *arg0, s8 **arg1) {
     s8 *temp_r5;
 
     temp_r5 = (s8 *) (*arg1);
-    var_r4 = (s32) (1);
+    var_r4  = (s32) (1);
     if (M2C_FIELD(temp_r5, u8 *, 0x95) == 0) {
         var_r4 = (s32) (0);
     }

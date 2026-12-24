@@ -13,7 +13,7 @@ s32 func_0200df34(void *arg0) {
     void *temp_r0;
 
     var_r4 = M2C_FIELD(arg0, u16 *, 6);
-    sp0 = arg0;
+    sp0    = arg0;
     if ((var_r4 != 0xFFFF) && (var_r4 != 0xFFFF)) {
         do {
             temp_r5 = M2C_FIELD(*func_01ff95a0(&data_021726e0, var_r4), u16 *, 4);

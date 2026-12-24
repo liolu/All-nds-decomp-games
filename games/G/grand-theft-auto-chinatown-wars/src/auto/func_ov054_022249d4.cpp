@@ -46,28 +46,28 @@ struct VC3 {
     virtual void v();
 };
 extern "C" {
-M2C_UNK func_02016c68(...);                   
-M2C_UNK func_02016c74(...);                   
-M2C_UNK func_020a297c(...);                   
-M2C_UNK func_020a6f74(...);                 
-s32 func_020a74d8(...);                       
-M2C_UNK func_020abc14(...);        
-M2C_UNK func_020abc28(...);        
-M2C_UNK func_020ace88(...);              
-M2C_UNK func_020b7848(...);           
-M2C_UNK func_020b785c(...);           
-M2C_UNK func_020b7890(...);      
-M2C_UNK func_020b79c4(...);                 
-s32 func_020b7b34(...);                          
-M2C_UNK func_020b7cc0(...);                 
-M2C_UNK func_020b7d30(...);                 
-s32 func_020b8d60(...);                          
-M2C_UNK func_020bd054(...); 
-M2C_UNK func_ov054_02224ba8(...);     
-M2C_UNK func_ov054_02224d08(...);     
-s32 func_ov054_02224dd0(...);    
-s32 func_ov054_02224f80(...); 
-M2C_UNK func_ov054_022250f0(...);                
+M2C_UNK func_02016c68(...);
+M2C_UNK func_02016c74(...);
+M2C_UNK func_020a297c(...);
+M2C_UNK func_020a6f74(...);
+s32 func_020a74d8(...);
+M2C_UNK func_020abc14(...);
+M2C_UNK func_020abc28(...);
+M2C_UNK func_020ace88(...);
+M2C_UNK func_020b7848(...);
+M2C_UNK func_020b785c(...);
+M2C_UNK func_020b7890(...);
+M2C_UNK func_020b79c4(...);
+s32 func_020b7b34(...);
+M2C_UNK func_020b7cc0(...);
+M2C_UNK func_020b7d30(...);
+s32 func_020b8d60(...);
+M2C_UNK func_020bd054(...);
+M2C_UNK func_ov054_02224ba8(...);
+M2C_UNK func_ov054_02224d08(...);
+s32 func_ov054_02224dd0(...);
+s32 func_ov054_02224f80(...);
+M2C_UNK func_ov054_022250f0(...);
 extern M2C_UNK data_021ebfe9;
 
 s32 func_ov054_022249d4(s8 *arg0) {
@@ -107,7 +107,7 @@ s32 func_ov054_022249d4(s8 *arg0) {
     func_ov054_02224d08(sp30, arg0 + 0x1C);
     func_020ace88(sp30, 0xD);
     func_02016c68(sp30);
-    ((VC2 *) ((s8 *)(arg0) + 0x1C))->v();
+    ((VC2 *) ((s8 *) (arg0) + 0x1C))->v();
     if (M2C_FIELD(arg0, u8 *, 0xB5) != 0) {
         func_020b7848(sp28, arg0 + 0xAC);
         temp_r5 = (s32) (func_ov054_02224dd0(arg0 + 0x64, M2C_FIELD(arg0, s32 *, 0xC8), sp28));
@@ -116,7 +116,7 @@ s32 func_ov054_022249d4(s8 *arg0) {
             func_ov054_02224d08(sp20, arg0 + 0x64);
             func_020ace88(sp20, 0xD);
             func_02016c68(sp20);
-            ((VC1 *) ((s8 *)(arg0) + 0x64))->v();
+            ((VC1 *) ((s8 *) (arg0) + 0x64))->v();
         }
     } else if (func_020b7b34(arg0 + 0xAC) > 0) {
         func_020b7848(sp18, arg0 + 0xAC);
@@ -126,7 +126,7 @@ s32 func_ov054_022249d4(s8 *arg0) {
             func_ov054_02224d08(sp10, arg0 + 0x64);
             func_020ace88(sp10, 0xD);
             func_02016c68(sp10);
-            ((VC0 *) ((s8 *)(arg0) + 0x64))->v();
+            ((VC0 *) ((s8 *) (arg0) + 0x64))->v();
         }
     }
     if ((func_020b8d60(arg0 + 0xC0) == 0) && (M2C_FIELD(arg0, u8 *, 0xB5) == 0)) {

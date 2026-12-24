@@ -13,6 +13,6 @@ s32 func_020b7990(s32 arg0, s32 arg1) {
     if (((u32) (M2C_FIELD(temp_r0, s32 *, 0x3D4) << 0x11) >> 0x1F) != 0) {
         return 0;
     }
-    func_020ed640(temp_r0, *((M2C_UNK *)((s8 *)&data_027e06f8 + (arg1 * 4))));
+    func_020ed640(temp_r0, *((M2C_UNK *) ((s8 *) &data_027e06f8 + (arg1 * 4))));
     return func_020e7cd4(temp_r0, 1);
 }

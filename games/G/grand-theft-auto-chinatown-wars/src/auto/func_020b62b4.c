@@ -44,10 +44,10 @@ s32 func_020b62b4(void *arg0, s32 arg1, u32 arg2) {
     sp10 = arg1;
     sp24 = func_020b7774(0, 0x50);
     func_020c0ae8(sp34, &data_021ebfe9, sp24);
-    sp20 = func_020c1b3c(&data_021ebfe0, sp34);
-    sp1C = func_020b663c(arg0, 4);
-    var_r7 = func_020b6678(arg0 + 0x1C + (0x14 * func_020b6724(arg0, sp1C)));
-    sp18 = func_020b7774(2, 4);
+    sp20    = func_020c1b3c(&data_021ebfe0, sp34);
+    sp1C    = func_020b663c(arg0, 4);
+    var_r7  = func_020b6678(arg0 + 0x1C + (0x14 * func_020b6724(arg0, sp1C)));
+    sp18    = func_020b7774(2, 4);
     temp_r6 = func_020b6290(arg0 + 0x1C + (0x14 * func_020b6724(arg0, sp1C)));
     if ((arg2 != -1U) && (func_020b7774(0, 2) == 0)) {
         sp24 = arg2;
@@ -68,38 +68,38 @@ s32 func_020b62b4(void *arg0, s32 arg1, u32 arg2) {
                 }
             }
             M2C_FIELD(arg0, u32 *, 0x3E4) = var_r4_2;
-            temp_r0 = func_020b7710(&data_021ec8b0, sp24);
+            temp_r0                       = func_020b7710(&data_021ec8b0, sp24);
             switch (temp_r0) {                      /* switch 1 */
-            case 0:                                 /* switch 1 */
-                var_r4_3 = var_r4_2 + 0x4D5;
-                break;
-            case 1:                                 /* switch 1 */
-                var_r4_3 = var_r4_2 + 0x4E7;
-                break;
-            case 2:                                 /* switch 1 */
-                var_r4_3 = var_r4_2 + 0x4E1;
-                break;
-            case 3:                                 /* switch 1 */
-                var_r4_3 = var_r4_2 + 0x4C9;
-                break;
-            case 4:                                 /* switch 1 */
-                var_r4_3 = var_r4_2 + 0x4DB;
-                break;
-            case 5:                                 /* switch 1 */
-                var_r4_3 = var_r4_2 + 0x4F3;
-                break;
-            case 6:                                 /* switch 1 */
-                var_r4_3 = var_r4_2 + 0x4F9;
-                break;
-            case 7:                                 /* switch 1 */
-                var_r4_3 = var_r4_2 + 0x4CF;
-                break;
-            case 8:                                 /* switch 1 */
-                var_r4_3 = var_r4_2 + 0x4ED;
-                break;
-            default:                                /* switch 1 */
-                var_r4_3 = var_r4_2 + 0x4C3;
-                break;
+                case 0:                                 /* switch 1 */
+                    var_r4_3 = var_r4_2 + 0x4D5;
+                    break;
+                case 1:                                 /* switch 1 */
+                    var_r4_3 = var_r4_2 + 0x4E7;
+                    break;
+                case 2:                                 /* switch 1 */
+                    var_r4_3 = var_r4_2 + 0x4E1;
+                    break;
+                case 3:                                 /* switch 1 */
+                    var_r4_3 = var_r4_2 + 0x4C9;
+                    break;
+                case 4:                                 /* switch 1 */
+                    var_r4_3 = var_r4_2 + 0x4DB;
+                    break;
+                case 5:                                 /* switch 1 */
+                    var_r4_3 = var_r4_2 + 0x4F3;
+                    break;
+                case 6:                                 /* switch 1 */
+                    var_r4_3 = var_r4_2 + 0x4F9;
+                    break;
+                case 7:                                 /* switch 1 */
+                    var_r4_3 = var_r4_2 + 0x4CF;
+                    break;
+                case 8:                                 /* switch 1 */
+                    var_r4_3 = var_r4_2 + 0x4ED;
+                    break;
+                default:                                /* switch 1 */
+                    var_r4_3 = var_r4_2 + 0x4C3;
+                    break;
             }
         } else if (sp24 == arg2) {
             var_r4_3 = func_020b7774(0, 5) + 0x41A;
@@ -107,15 +107,15 @@ s32 func_020b62b4(void *arg0, s32 arg1, u32 arg2) {
             var_r4_3 = func_020b7774(0, 5) + 0x424;
         }
         switch (temp_r6) {                          /* switch 2; irregular */
-        case 0:                                     /* switch 2 */
-            var_r7 = func_020b7774(3, 8) + 0x64;
-            break;
-        case 1:                                     /* switch 2 */
-            var_r7 = func_020b7774(0x19, 0x7D) + 0x1F4;
-            break;
-        case 2:                                     /* switch 2 */
-            var_r7 = func_020b7774(0x32, 0x1F4) + 0x3E8;
-            break;
+            case 0:                                     /* switch 2 */
+                var_r7 = func_020b7774(3, 8) + 0x64;
+                break;
+            case 1:                                     /* switch 2 */
+                var_r7 = func_020b7774(0x19, 0x7D) + 0x1F4;
+                break;
+            case 2:                                     /* switch 2 */
+                var_r7 = func_020b7774(0x32, 0x1F4) + 0x3E8;
+                break;
         }
     } else {
         sp14 = 0;
@@ -128,38 +128,38 @@ s32 func_020b62b4(void *arg0, s32 arg1, u32 arg2) {
                 }
             }
             M2C_FIELD(arg0, u32 *, 0x3E4) = var_r4_4;
-            temp_r0_2 = func_020b7710(&data_021ec8b0, sp24);
+            temp_r0_2                     = func_020b7710(&data_021ec8b0, sp24);
             switch (temp_r0_2) {                    /* switch 3 */
-            case 0:                                 /* switch 3 */
-                var_r4_3 = var_r4_4 + 0x4D2;
-                break;
-            case 1:                                 /* switch 3 */
-                var_r4_3 = var_r4_4 + 0x4E4;
-                break;
-            case 2:                                 /* switch 3 */
-                var_r4_3 = var_r4_4 + 0x4DE;
-                break;
-            case 3:                                 /* switch 3 */
-                var_r4_3 = var_r4_4 + 0x4C6;
-                break;
-            case 4:                                 /* switch 3 */
-                var_r4_3 = var_r4_4 + 0x4D8;
-                break;
-            case 5:                                 /* switch 3 */
-                var_r4_3 = var_r4_4 + 0x4F0;
-                break;
-            case 6:                                 /* switch 3 */
-                var_r4_3 = var_r4_4 + 0x4F6;
-                break;
-            case 7:                                 /* switch 3 */
-                var_r4_3 = var_r4_4 + 0x4CC;
-                break;
-            case 8:                                 /* switch 3 */
-                var_r4_3 = var_r4_4 + 0x4EA;
-                break;
-            default:                                /* switch 3 */
-                var_r4_3 = var_r4_4 + 0x4C0;
-                break;
+                case 0:                                 /* switch 3 */
+                    var_r4_3 = var_r4_4 + 0x4D2;
+                    break;
+                case 1:                                 /* switch 3 */
+                    var_r4_3 = var_r4_4 + 0x4E4;
+                    break;
+                case 2:                                 /* switch 3 */
+                    var_r4_3 = var_r4_4 + 0x4DE;
+                    break;
+                case 3:                                 /* switch 3 */
+                    var_r4_3 = var_r4_4 + 0x4C6;
+                    break;
+                case 4:                                 /* switch 3 */
+                    var_r4_3 = var_r4_4 + 0x4D8;
+                    break;
+                case 5:                                 /* switch 3 */
+                    var_r4_3 = var_r4_4 + 0x4F0;
+                    break;
+                case 6:                                 /* switch 3 */
+                    var_r4_3 = var_r4_4 + 0x4F6;
+                    break;
+                case 7:                                 /* switch 3 */
+                    var_r4_3 = var_r4_4 + 0x4CC;
+                    break;
+                case 8:                                 /* switch 3 */
+                    var_r4_3 = var_r4_4 + 0x4EA;
+                    break;
+                default:                                /* switch 3 */
+                    var_r4_3 = var_r4_4 + 0x4C0;
+                    break;
             }
         } else if (sp24 == arg2) {
             var_r4_3 = func_020b7774(sp14, 5) + 0x41F;
@@ -167,15 +167,15 @@ s32 func_020b62b4(void *arg0, s32 arg1, u32 arg2) {
             var_r4_3 = func_020b7774(sp14, 5) + 0x429;
         }
         switch (temp_r6) {                          /* switch 4; irregular */
-        case 0:                                     /* switch 4 */
-            var_r7 = 8 - func_020b7774(3, 8);
-            break;
-        case 1:                                     /* switch 4 */
-            var_r7 = 0x96 - func_020b7774(0x19, 0x7D);
-            break;
-        case 2:                                     /* switch 4 */
-            var_r7 = 0x258 - func_020b7774(0x32, 0x1F4);
-            break;
+            case 0:                                     /* switch 4 */
+                var_r7 = 8 - func_020b7774(3, 8);
+                break;
+            case 1:                                     /* switch 4 */
+                var_r7 = 0x96 - func_020b7774(0x19, 0x7D);
+                break;
+            case 2:                                     /* switch 4 */
+                var_r7 = 0x258 - func_020b7774(0x32, 0x1F4);
+                break;
         }
         if (var_r7 <= 0) {
             var_r7 = 1;

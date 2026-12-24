@@ -16,19 +16,19 @@ void func_ov177_02235310(void *arg0) {
 
     temp_r1 = M2C_FIELD(arg0, s32 *, 0xA4);
     switch (temp_r1) {                              /* irregular */
-    case 0:
-        if (func_ov177_022354b4((s32) arg0) != 0) {
-            M2C_FIELD(arg0, s16 *, 0xA8) = 0;
-            M2C_FIELD(arg0, s32 *, 0xA4) = (s32) (M2C_FIELD(arg0, s32 *, 0xA4) + 1);
-            M2C_FIELD(arg0, s32 *, 0xF4) = (s32) data_027e02cc;
-        }
-        break;
-    case 1:
-        if (func_ov177_022355dc((s32) arg0) != 0) {
-            M2C_FIELD(arg0, s16 *, 0xA8) = 0;
-            M2C_FIELD(arg0, s32 *, 0xA4) = (s32) (M2C_FIELD(arg0, s32 *, 0xA4) + 1);
-        }
-        break;
+        case 0:
+            if (func_ov177_022354b4((s32) arg0) != 0) {
+                M2C_FIELD(arg0, s16 *, 0xA8) = 0;
+                M2C_FIELD(arg0, s32 *, 0xA4) = (s32) (M2C_FIELD(arg0, s32 *, 0xA4) + 1);
+                M2C_FIELD(arg0, s32 *, 0xF4) = (s32) data_027e02cc;
+            }
+            break;
+        case 1:
+            if (func_ov177_022355dc((s32) arg0) != 0) {
+                M2C_FIELD(arg0, s16 *, 0xA8) = 0;
+                M2C_FIELD(arg0, s32 *, 0xA4) = (s32) (M2C_FIELD(arg0, s32 *, 0xA4) + 1);
+            }
+            break;
     }
     func_ov177_0223539c((s32) arg0);
     func_ov177_02235728((s32) arg0);

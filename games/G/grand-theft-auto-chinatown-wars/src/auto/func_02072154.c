@@ -17,11 +17,11 @@ void *func_02072154(void *arg0, s8 arg1) {
     M2C_FIELD(arg0, s32 *, 0x94) = 0;
     M2C_FIELD(arg0, s32 *, 0x98) = 0;
     M2C_FIELD(arg0, s16 *, 0x9C) = 0xFFFFF000;
-    M2C_FIELD(arg0, s8 *, 0x9E) = 7;
-    M2C_FIELD(arg0, s8 *, 0x9F) = 0;
-    M2C_FIELD(arg0, s8 *, 0xA0) = 0;
-    M2C_FIELD(arg0, s8 *, 0xA1) = 0;
-    M2C_FIELD(arg0, s8 *, 0xA2) = arg1;
+    M2C_FIELD(arg0, s8 *, 0x9E)  = 7;
+    M2C_FIELD(arg0, s8 *, 0x9F)  = 0;
+    M2C_FIELD(arg0, s8 *, 0xA0)  = 0;
+    M2C_FIELD(arg0, s8 *, 0xA1)  = 0;
+    M2C_FIELD(arg0, s8 *, 0xA2)  = arg1;
     func_020721ec(arg0);
     var_r0 = 0;
     var_r2 = arg0;

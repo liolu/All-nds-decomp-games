@@ -113,6 +113,7 @@ struct VC0 {
 extern "C" {
 void func_02099eec(...);
 void func_020e6bd4(s8 *arg0) {
-    func_02099eec((s32) (arg0 + 0x19C), 0x1F, ((VC0 *) (arg0))->v(), (s32) ((u32) (M2C_FIELD(arg0, s32 *, 0x3D0) << 7) >> 0x1B));
+    func_02099eec((s32) (arg0 + 0x19C), 0x1F, ((VC0 *) (arg0))->v(),
+                  (s32) ((u32) (M2C_FIELD(arg0, s32 *, 0x3D0) << 7) >> 0x1B));
 }
 }

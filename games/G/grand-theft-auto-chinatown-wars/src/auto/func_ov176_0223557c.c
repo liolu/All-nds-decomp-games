@@ -39,13 +39,13 @@ void func_ov176_0223557c(void *arg0) {
     func_020545f8();
     func_020a841c(&data_021ec7a8);
     func_02058d00(&data_021e2360);
-    M2C_FIELD(data_021e2360, M2C_UNK (**)(void **, s32, s32), 0x24)(&data_021e2360, 1, 1);
+    M2C_FIELD(data_021e2360, M2C_UNK(**)(void **, s32, s32), 0x24)(&data_021e2360, 1, 1);
     sp8 = 0;
     sp4 = arg0;
     do {
         var_r5 = sp4;
         var_r4 = 0;
-loop_2:
+    loop_2:
         temp_r1 = M2C_FIELD(var_r5, s32 *, 0xF0);
         if (temp_r1 != 0) {
             func_02007ac4(&data_027e0118, temp_r1, 0);
@@ -61,7 +61,7 @@ loop_2:
         }
         sp4 += 0x18;
         temp_r0 = sp8 + 1;
-        sp8 = (s32) temp_r0;
+        sp8     = (s32) temp_r0;
     } while ((s32) temp_r0 < 3);
     var_r5_2 = 0;
     do {

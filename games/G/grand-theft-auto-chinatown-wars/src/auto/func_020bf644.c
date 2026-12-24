@@ -38,7 +38,7 @@ s32 func_020bf644(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
         func_02001970(sp24, 0x24000);
         if (func_020a4e40(sp28, sp24) != 0) {
             temp_r6 = arg0 + 0x190;
-            if ((s32) *(s32 *) ((s8 *) temp_r6 + temp_r4) > -1) {
+            if ((s32) * (s32 *) ((s8 *) temp_r6 + temp_r4) > -1) {
                 func_020a671c(sp1C, arg2);
                 func_020b7848(sp14, sp8);
                 func_020a671c(spC, arg4);

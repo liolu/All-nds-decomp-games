@@ -10,8 +10,8 @@ void func_ov087_02227ee0(void *arg0, s32 arg1, s32 arg2) {
 
     M2C_FIELD(arg0, s32 *, 0xD94) = arg1;
     M2C_FIELD(arg0, s32 *, 0xD98) = arg2;
-    var_r4 = 0;
-    var_r5 = arg0 + 0x1C;
+    var_r4                        = 0;
+    var_r5                        = arg0 + 0x1C;
     do {
         if (func_ov087_02222440(var_r5) != 0) {
             func_ov087_02227f18(var_r5, arg1, arg2);

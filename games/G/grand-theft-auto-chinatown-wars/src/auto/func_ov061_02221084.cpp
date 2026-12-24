@@ -13,7 +13,7 @@ extern M2C_UNK data_021ebfe8;
 void func_ov061_02221084(s32 arg0) {
     func_020af454(arg0);
     if (func_020a74d8(arg0 + 0x1C) != 0) {
-        func_020b43d0((s32) &data_021ebfe8, 0x17E, 0x3C, 0xD,  0,  0,  0x3F);
+        func_020b43d0((s32) &data_021ebfe8, 0x17E, 0x3C, 0xD, 0, 0, 0x3F);
         func_020a69f4(arg0 + 0x1C, 0);
         ((VC0 *) (((s8 *) arg0 + 0x1C)))->v();
     }

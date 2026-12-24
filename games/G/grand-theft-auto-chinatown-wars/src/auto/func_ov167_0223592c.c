@@ -13,7 +13,7 @@ M2C_UNK func_ov167_02236f58();                /* extern */
 void func_ov167_0223592c(void *arg0) {
     M2C_FIELD(arg0, s16 *, 0xA4) = 0;
     M2C_FIELD(arg0, s32 *, 0xA8) = (s32) (M2C_FIELD(arg0, s32 *, 0xA8) + 1);
-    M2C_FIELD(arg0, s8 *, 0xAC) = 0;
+    M2C_FIELD(arg0, s8 *, 0xAC)  = 0;
     func_ov167_02236d74(arg0);
     func_ov167_02236da4(arg0);
     func_ov167_02236dd4(arg0);

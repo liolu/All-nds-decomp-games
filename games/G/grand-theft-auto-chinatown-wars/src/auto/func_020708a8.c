@@ -14,7 +14,11 @@ void func_020708a8(void *arg0) {
     u8 temp_r2;
 
     temp_r2 = M2C_FIELD(arg0, u8 *, 0xC7);
-    if ((temp_r2 != 0) && (temp_r4 = func_02070dec(arg0 + 0x14 + (0x14 * temp_r2)), M2C_FIELD(arg0, u8 *, 0xC7) = (u8) (M2C_FIELD(arg0, u8 *, 0xC7) - 1), func_02070cf0(arg0 + 0x14 + (0x14 * M2C_FIELD(arg0, u8 *, 0xC7)), 1, temp_r4, func_020db35c(*((M2C_UNK *)((s8 *)&data_027e06f8 + (data_027e06f4 * 4))) + 0x298)), (M2C_FIELD(arg0, u8 *, 0xC7) == 0))) {
+    if ((temp_r2 != 0) && (temp_r4                     = func_02070dec(arg0 + 0x14 + (0x14 * temp_r2)),
+                           M2C_FIELD(arg0, u8 *, 0xC7) = (u8) (M2C_FIELD(arg0, u8 *, 0xC7) - 1),
+                           func_02070cf0(arg0 + 0x14 + (0x14 * M2C_FIELD(arg0, u8 *, 0xC7)), 1, temp_r4,
+                                         func_020db35c(*((M2C_UNK *) ((s8 *) &data_027e06f8 + (data_027e06f4 * 4))) + 0x298)),
+                           (M2C_FIELD(arg0, u8 *, 0xC7) == 0))) {
         if (M2C_FIELD(arg0, s32 *, 0x10) == 2) {
             func_02070980(arg0);
             return;

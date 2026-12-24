@@ -26,7 +26,8 @@ s32 func_ov000_0220841c(s32 arg0, s32 arg1, s32 arg2, u32 arg3) {
         if (func_020a2b9c(arg1, sp28) != 0) {
             func_02001970(sp20, 0x1666);
             func_020a2b30(sp18, 0x28, sp20);
-            if ((func_020a2bb4(arg1, sp18) != 0) && (func_020a2234(arg1 + 4, -0xF) != 0) && (func_020a2290(arg1 + 4, 0xF) != 0)) {
+            if ((func_020a2bb4(arg1, sp18) != 0) && (func_020a2234(arg1 + 4, -0xF) != 0) &&
+                (func_020a2290(arg1 + 4, 0xF) != 0)) {
                 return 1;
             }
         }

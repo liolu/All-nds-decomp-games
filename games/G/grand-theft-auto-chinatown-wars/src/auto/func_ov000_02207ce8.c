@@ -35,7 +35,7 @@ void func_ov000_02207ce8(void *arg0) {
         func_02016cf4(sp1C);
         func_020a4e08(sp24, temp_r6);
         func_020a6d30(arg0 + 0x44, sp24, 0, 0);
-        func_020b40d4(arg0 + 0x44, *((M2C_UNK *)((s8 *)&data_ov000_022152c8 + (temp_r4 * 4))));
+        func_020b40d4(arg0 + 0x44, *((M2C_UNK *) ((s8 *) &data_ov000_022152c8 + (temp_r4 * 4))));
         func_02002008(sp18, 0);
         func_020a6984(arg0 + 0x44, sp18);
         func_020a723c(arg0 + 0x44, 1);

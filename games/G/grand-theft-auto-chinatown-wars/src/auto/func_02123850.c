@@ -12,7 +12,7 @@ void func_02123850(void *arg0) {
     s32 var_r4;
 
     temp_r0 = func_02110b90(M2C_FIELD(arg0, s32 *, 4));
-    var_r4 = 0;
+    var_r4  = 0;
     if (temp_r0 > 0) {
         do {
             func_021237a4(arg0, *func_02110b94(M2C_FIELD(arg0, s32 *, 4), var_r4));

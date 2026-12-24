@@ -15,17 +15,17 @@ void *func_ov170_022353b0(void *arg0) {
         func_02007ac4((s32) &data_027e0118, temp_r1, 0);
     }
     M2C_FIELD(arg0, s32 *, 0x1C) = 0;
-    temp_r1_2 = M2C_FIELD(arg0, s32 *, 0x20);
+    temp_r1_2                    = M2C_FIELD(arg0, s32 *, 0x20);
     if (temp_r1_2 != 0) {
         func_02007ac4((s32) &data_027e0118, temp_r1_2, 0);
     }
     M2C_FIELD(arg0, s32 *, 0x20) = 0;
-    temp_r1_3 = M2C_FIELD(arg0, s32 *, 0x24);
+    temp_r1_3                    = M2C_FIELD(arg0, s32 *, 0x24);
     if (temp_r1_3 != 0) {
         func_02007ac4((s32) &data_027e0118, temp_r1_3, 0);
     }
     M2C_FIELD(arg0, s32 *, 0x24) = 0;
-    temp_r1_4 = M2C_FIELD(arg0, s32 *, 0x28);
+    temp_r1_4                    = M2C_FIELD(arg0, s32 *, 0x28);
     if (temp_r1_4 != 0) {
         func_02007ac4((s32) &data_027e0118, temp_r1_4, 0);
     }

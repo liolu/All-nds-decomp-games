@@ -1,7 +1,10 @@
 /* compiler: 2.0/sp1p6 -thumb */
 #include "m2c.h"
 
-typedef struct { s32 a; s32 b; } PAIR8;
+typedef struct {
+    s32 a;
+    s32 b;
+} PAIR8;
 s32 func_020a74d8();
 s32 func_020a6f30();
 s32 func_020acda0();
@@ -30,7 +33,8 @@ void func_ov000_022022a8(s32 arg0) {
         func_020ac9dc(arg0 + 0x34, 0x100000);
     }
     if (func_020a74d8(arg0 + 0x2C) == 0) {
-        if ((func_020b2b3c((s32) &data_021ebff0, 0x38) == 0) && (func_020c111c((s32) &data_021ebfe9, 0x34D) != 0) && (func_020a74d8(arg0 + 0x1C) != 0)) {
+        if ((func_020b2b3c((s32) &data_021ebff0, 0x38) == 0) && (func_020c111c((s32) &data_021ebfe9, 0x34D) != 0) &&
+            (func_020a74d8(arg0 + 0x1C) != 0)) {
             var_r7 = 0;
             var_r6 = 0;
             var_r4 = 0;

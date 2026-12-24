@@ -13,7 +13,7 @@ void func_020dade8(void *arg0, s32 arg1, s32 arg2) {
     } else if (arg1 == 1) {
         M2C_FIELD(arg0, u32 *, 4) = func_020dafdc();
     } else {
-        temp_r6 = func_020dadb8();
+        temp_r6                   = func_020dadb8();
         M2C_FIELD(arg0, u32 *, 4) = (u32) ((u32) (temp_r6 + func_020dadb8(arg0, arg1 + 1)) >> 1);
     }
     func_020dafe8(arg0);

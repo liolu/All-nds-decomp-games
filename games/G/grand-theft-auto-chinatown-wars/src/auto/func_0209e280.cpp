@@ -55,7 +55,7 @@ s32 func_0209e280(s32 arg0) {
     var_r4 = (u32) (0);
     var_r5 = (s32) (arg0);
     do {
-        ((VC5 *) ((M2C_UNK *)var_r5))->v();
+        ((VC5 *) ((M2C_UNK *) var_r5))->v();
         var_r4 += 1;
         var_r5 += 0x78;
     } while (var_r4 < 3U);

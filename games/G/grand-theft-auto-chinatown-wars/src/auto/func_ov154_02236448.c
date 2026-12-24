@@ -9,10 +9,10 @@ void func_ov154_02236448(void *arg0) {
         func_ov154_02235bbc(arg0, 3);
         M2C_FIELD(arg0, s32 *, 0xA0) = 0x2F;
     }
-    M2C_FIELD(arg0, s8 *, 0x4B0) = 0;
-    M2C_FIELD(arg0, s8 *, 0x4B1) = 0;
-    M2C_FIELD(arg0, s8 *, 0x4B3) = 0;
-    M2C_FIELD(arg0, s8 *, 0x4B2) = 0;
-    M2C_FIELD(arg0, s8 *, 0x4B5) = 0;
+    M2C_FIELD(arg0, s8 *, 0x4B0)  = 0;
+    M2C_FIELD(arg0, s8 *, 0x4B1)  = 0;
+    M2C_FIELD(arg0, s8 *, 0x4B3)  = 0;
+    M2C_FIELD(arg0, s8 *, 0x4B2)  = 0;
+    M2C_FIELD(arg0, s8 *, 0x4B5)  = 0;
     M2C_FIELD(arg0, s32 *, 0x4BC) = 0;
 }

@@ -4,20 +4,20 @@ struct VC0 {
     virtual void v();
 };
 extern "C" {
-M2C_UNK func_02016c80(...);                      
-s32 func_020a2488(...);                       
-M2C_UNK func_020a25d0(...);        
-M2C_UNK func_020a2660(...);                   
-M2C_UNK func_020a2a74(...);                   
-M2C_UNK func_020a72ac(...);                 
-s32 func_020a74d8(...);                          
-s32 func_020aa570(...);                          
-M2C_UNK func_020ac2c0(...);           
-M2C_UNK func_020af454(...);                            
-M2C_UNK func_020b400c(...);           
-s8 *func_ov074_02226238(...);             
-s32 func_ov074_0222662c(...);                    
-s32 func_ov074_02226638(...);                    
+M2C_UNK func_02016c80(...);
+s32 func_020a2488(...);
+M2C_UNK func_020a25d0(...);
+M2C_UNK func_020a2660(...);
+M2C_UNK func_020a2a74(...);
+M2C_UNK func_020a72ac(...);
+s32 func_020a74d8(...);
+s32 func_020aa570(...);
+M2C_UNK func_020ac2c0(...);
+M2C_UNK func_020af454(...);
+M2C_UNK func_020b400c(...);
+s8 *func_ov074_02226238(...);
+s32 func_ov074_0222662c(...);
+s32 func_ov074_02226638(...);
 
 void func_ov074_022299c4(s8 *arg0) {
     M2C_UNK sp0;
@@ -67,7 +67,7 @@ void func_ov074_022299c4(s8 *arg0) {
     }
     if (func_020a74d8(sp0 + 0x1C) != 0) {
         temp_r0 = (s8 *) (sp0 + 0x1C);
-        sp0 = (M2C_UNK) (temp_r0);
+        sp0     = (M2C_UNK) (temp_r0);
         func_020a72ac(temp_r0, 0);
     }
 }

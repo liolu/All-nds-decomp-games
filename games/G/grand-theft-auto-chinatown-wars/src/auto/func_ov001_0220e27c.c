@@ -32,7 +32,7 @@ void func_ov001_0220e27c(void) {
         var_r2 = 0;
         if (temp_r0 > 0) {
             var_r3 = sp4;
-loop_5:
+        loop_5:
             if (M2C_FIELD(var_r3, u8 *, 0x28) == 2) {
                 var_r2 += 1;
                 var_r3 += 0x2A;

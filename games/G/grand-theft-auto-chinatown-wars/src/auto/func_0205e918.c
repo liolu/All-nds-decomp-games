@@ -12,8 +12,8 @@ s32 func_0205e918(s32 arg0) {
     M2C_FIELD(arg0, s32 *, 0x44) = 0;
     M2C_FIELD(arg0, s32 *, 0x4C) = 0;
     M2C_FIELD(arg0, s32 *, 0x50) = 0;
-    M2C_FIELD(arg0, s8 *, 0x48) = 0;
-    M2C_FIELD(arg0, s8 *, 0x49) = 0;
-    M2C_FIELD(arg0, s8 *, 0x4A) = 0;
+    M2C_FIELD(arg0, s8 *, 0x48)  = 0;
+    M2C_FIELD(arg0, s8 *, 0x49)  = 0;
+    M2C_FIELD(arg0, s8 *, 0x4A)  = 0;
     return arg0;
 }

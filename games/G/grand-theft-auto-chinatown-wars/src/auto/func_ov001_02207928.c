@@ -20,14 +20,14 @@ void func_ov001_02207928(void) {
         func_ov001_02215510(1, 1);
         func_ov001_02215510(0, 0x14);
         switch (M2C_FIELD(&data_ov001_0221d87c, u8 *, 0)) { /* irregular */
-        case 0:
-            func_ov001_02206ef0(1, 0);
-            func_ov001_02206ee4(&func_ov001_0220e484);
-            return;
-        case 1:
-            func_ov001_02206ef0(0, 0);
-            func_ov001_02206ee4(&func_ov001_0220815c);
-            break;
+            case 0:
+                func_ov001_02206ef0(1, 0);
+                func_ov001_02206ee4(&func_ov001_0220e484);
+                return;
+            case 1:
+                func_ov001_02206ef0(0, 0);
+                func_ov001_02206ee4(&func_ov001_0220815c);
+                break;
         }
     }
 }

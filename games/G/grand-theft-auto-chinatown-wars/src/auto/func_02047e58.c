@@ -10,7 +10,7 @@ void *func_02047e58(void *arg0) {
     void *temp_r2;
 
     M2C_FIELD(arg0, M2C_UNK **, 0) = &data_0215b0f0;
-    temp_r2 = *M2C_FIELD(arg0, void ***, 0x6C);
+    temp_r2                        = *M2C_FIELD(arg0, void ***, 0x6C);
     if (temp_r2 != NULL) {
         M2C_FIELD(temp_r2, u8 *, 0xA2) = (u8) (4 | M2C_FIELD(temp_r2, u8 *, 0xA2));
     }

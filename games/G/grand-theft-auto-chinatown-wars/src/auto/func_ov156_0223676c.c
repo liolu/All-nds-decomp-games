@@ -10,7 +10,7 @@ void func_ov156_0223676c(void *arg0) {
     s32 temp_r0;
 
     M2C_FIELD(arg0, s32 *, 0x60) = (s32) data_027e02cc;
-    temp_r0 = M2C_FIELD(arg0, s32 *, 0);
+    temp_r0                      = M2C_FIELD(arg0, s32 *, 0);
     if (temp_r0 != 0) {
         func_0200c49c(temp_r0, 0xA);
         func_0200c384(M2C_FIELD(arg0, s32 *, 0), 1);

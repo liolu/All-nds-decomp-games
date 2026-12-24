@@ -17,9 +17,9 @@ void func_ov107_02228064(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 a
     s32 var_r6;
     s32 var_r7;
 
-    sp10 = arg1;
-    spC = arg0;
-    sp14 = arg2;
+    sp10   = arg1;
+    spC    = arg0;
+    sp14   = arg2;
     var_r7 = arg3;
     func_ov107_0222631c(arg0);
     if (var_r7 > 4) {

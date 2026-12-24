@@ -35,9 +35,9 @@ void func_ov177_02234e08(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x90) = var_r0;
     func_02008ec4(&data_02178a30, 1, &data_ov177_02235d00);
     func_020076fc(&data_027e0118, 1, &data_ov177_02235d24);
-    M2C_FIELD(data_021e2360, M2C_UNK (**)(void **, s32, s32), 0x24)(&data_021e2360, 1, 1);
-    M2C_FIELD(data_021e1a48, M2C_UNK (**)(void **, s32, s32), 0x24)(&data_021e1a48, 1, 1);
-    M2C_FIELD(data_021e1a48, M2C_UNK (**)(void **, s32), 0x20)(&data_021e1a48, 0);
+    M2C_FIELD(data_021e2360, M2C_UNK(**)(void **, s32, s32), 0x24)(&data_021e2360, 1, 1);
+    M2C_FIELD(data_021e1a48, M2C_UNK(**)(void **, s32, s32), 0x24)(&data_021e1a48, 1, 1);
+    M2C_FIELD(data_021e1a48, M2C_UNK(**)(void **, s32), 0x20)(&data_021e1a48, 0);
     func_ov177_02234f10(arg0);
     func_02008758(&data_02178a30, 1, 1, &data_ov177_02235d44, &data_ov177_02235d60, 0x20, 0x20, 0);
     func_020086e4(&data_02178a30, 1, 1, 1, 1);

@@ -12,6 +12,7 @@ extern "C" {
 s32 func_02004b6c(...);
 s32 func_02004b54(...);
 void func_02053708(s8 **arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
-    ((VC0 *) (arg0))->v((s32) (func_02004b54(func_02004b6c(), arg1)), (s32) (arg2), (s32) (arg3), (s32) (arg4), (s32) (arg5), (s32) (0));
+    ((VC0 *) (arg0))
+        ->v((s32) (func_02004b54(func_02004b6c(), arg1)), (s32) (arg2), (s32) (arg3), (s32) (arg4), (s32) (arg5), (s32) (0));
 }
 }

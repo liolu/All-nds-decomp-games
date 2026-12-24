@@ -17,7 +17,7 @@ void func_ov152_02234ee4(void *arg0) {
     u32 var_r4;
     void *var_r5;
 
-    sp0 = arg0;
+    sp0     = arg0;
     temp_r1 = M2C_FIELD(arg0, s32 *, 0xAC);
     if (temp_r1 != 0) {
         func_02007ac4((s32) &data_027e0118, temp_r1, 0);
@@ -34,7 +34,7 @@ void func_ov152_02234ee4(void *arg0) {
             func_02007ac4((s32) &data_027e0118, temp_r1_3, 0);
         }
         M2C_FIELD(var_r5, s32 *, 0xC8) = 0;
-        temp_r1_4 = M2C_FIELD(var_r5, s32 *, 0xE8);
+        temp_r1_4                      = M2C_FIELD(var_r5, s32 *, 0xE8);
         if (temp_r1_4 != 0) {
             func_02007ac4((s32) &data_027e0118, temp_r1_4, 1);
         }

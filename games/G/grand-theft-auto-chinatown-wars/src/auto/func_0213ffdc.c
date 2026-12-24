@@ -16,8 +16,8 @@ void func_0213ffdc(void *arg0, s32 arg1, s32 arg2, s16 arg3) {
         }
         var_r0 += 1;
     } while (var_r0 < 0xF);
-    M2C_FIELD(arg0, u8 *, 0x358) = var_r4;
+    M2C_FIELD(arg0, u8 *, 0x358)  = var_r4;
     M2C_FIELD(arg0, s16 *, 0x35A) = (s16) (arg2 | 1);
     M2C_FIELD(arg0, s16 *, 0x35C) = arg3;
-    M2C_FIELD(arg0, u8 *, 0x4B4) = (u8) (M2C_FIELD(arg0, u8 *, 0x4B4) + 1);
+    M2C_FIELD(arg0, u8 *, 0x4B4)  = (u8) (M2C_FIELD(arg0, u8 *, 0x4B4) + 1);
 }

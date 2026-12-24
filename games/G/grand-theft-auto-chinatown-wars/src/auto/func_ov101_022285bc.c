@@ -50,9 +50,9 @@ void func_ov101_022285bc(s32 arg0) {
     func_020a690c(arg0 + 0x10B0, 0xA);
     func_020a723c(arg0 + 0x10B0, 1);
     func_020a6f74(arg0 + 0x10B0, 1);
-    var_r7 = &data_ov101_0222b738;
+    var_r7   = &data_ov101_0222b738;
     var_r4_2 = 0;
-    sp18 = &data_ov101_0222b828;
+    sp18     = &data_ov101_0222b828;
     do {
         if (var_r4_2 == 3) {
             func_020bd22c(sp24, &data_021ebfe9, 0x90, 0);
@@ -70,6 +70,6 @@ void func_ov101_022285bc(s32 arg0) {
         func_020a6f74(func_ov101_0222727c(arg0 + 0x1090, var_r4_2), 1);
         var_r4_2 += 1;
         var_r7 = (s32 *) ((s8 *) var_r7 + 4);
-        sp18 = (M2C_UNK *) ((s8 *) sp18 + 0xC);
+        sp18   = (M2C_UNK *) ((s8 *) sp18 + 0xC);
     } while (var_r4_2 < 4);
 }

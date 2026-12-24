@@ -33,7 +33,7 @@ void func_ov061_022216cc(void *arg0) {
 
     sp8 = arg0;
     func_020a80f8(&data_021ec7a8);
-    var_r5 = 0;
+    var_r5  = 0;
     temp_r4 = sp8 + 0x44;
     temp_r6 = sp8 + 0x5C;
 loop_1:

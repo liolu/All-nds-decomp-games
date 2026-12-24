@@ -14,7 +14,7 @@ s32 func_ov039_02224ea8(s32 arg0) {
     s32 var_r0;
     s32 var_r5;
 
-    sp0 = arg0;
+    sp0    = arg0;
     var_r0 = M2C_FIELD(arg0, s32 *, 0x1C);
     var_r5 = 0;
     if (var_r0 > 0) {

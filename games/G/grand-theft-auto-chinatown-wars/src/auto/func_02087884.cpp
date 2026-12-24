@@ -96,7 +96,7 @@ void func_02087884(s8 *arg0, s8 *arg1, s32 *arg2) {
 
     temp_r4 = (s8 **) (*M2C_FIELD(arg0, s8 ****, 0x14));
     temp_r0 = (s32) (M2C_FIELD(arg1, s32 *, 0));
-    var_r6 = (s32) (0);
+    var_r6  = (s32) (0);
     if (temp_r0 != 0) {
         var_r6 = (s32) (temp_r0);
     } else {

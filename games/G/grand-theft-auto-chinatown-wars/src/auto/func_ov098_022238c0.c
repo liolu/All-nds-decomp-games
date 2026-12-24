@@ -1,7 +1,10 @@
 /* compiler: 2.0/sp1p6 -thumb */
 #include "m2c.h"
 
-typedef struct { s32 a; s32 b; } PAIR8;
+typedef struct {
+    s32 a;
+    s32 b;
+} PAIR8;
 M2C_UNK func_02001970();              /* extern */
 M2C_UNK func_02001ff8();              /* extern */
 M2C_UNK func_02016c74();                   /* extern */
@@ -63,14 +66,16 @@ void func_ov098_022238c0(void *arg0) {
             func_02001970(sp8, 0x7800);
             if (func_020a15a0(sp28, sp8) != 0) {
                 func_020abcc4(sp20, &data_021ec67c);
-                if ((func_020a74d8(sp20) == 0) || ((func_020a74d8(sp20) != 0) && (func_020b7c58(sp4, sp20), func_02001970(sp0, 0xA000), (func_020a15a0(sp4, sp0) != 0)))) {
+                if ((func_020a74d8(sp20) == 0) ||
+                    ((func_020a74d8(sp20) != 0) &&
+                     (func_020b7c58(sp4, sp20), func_02001970(sp0, 0xA000), (func_020a15a0(sp4, sp0) != 0)))) {
                     if (M2C_FIELD(arg0, u8 *, 0x35) == 0) {
                         M2C_FIELD(arg0, u8 *, 0x35) = 1U;
                         if (func_02016cd0(arg0 + 0x3C) != 0) {
                             func_02016c80(arg0 + 0x3C);
                         }
                     } else {
-                        temp_r0 = M2C_FIELD(arg0, s32 *, 0x38) + 1;
+                        temp_r0                      = M2C_FIELD(arg0, s32 *, 0x38) + 1;
                         M2C_FIELD(arg0, s32 *, 0x38) = temp_r0;
                         if (temp_r0 == 0x96) {
                             func_020af480(arg0, *(PAIR8 *) (&data_ov098_0222e6e0));
@@ -80,7 +85,7 @@ void func_ov098_022238c0(void *arg0) {
                 func_02016c74(sp20);
                 return;
             }
-            M2C_FIELD(arg0, u8 *, 0x35) = 0U;
+            M2C_FIELD(arg0, u8 *, 0x35)  = 0U;
             M2C_FIELD(arg0, s32 *, 0x38) = 0;
         }
     } else if ((func_020a74d8(arg0 + 0x1C) != 0) && (func_020a6f30(arg0 + 0x1C) != 0)) {

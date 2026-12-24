@@ -16,16 +16,16 @@ void func_02015ccc(void *arg0) {
     temp_r1 = M2C_FIELD(arg0, s32 *, 0x14);
     if (temp_r1 != temp_r0) {
         if (temp_r1 > temp_r0) {
-            temp_r1_2 = temp_r1 - M2C_FIELD(arg0, s32 *, 0x10);
+            temp_r1_2                    = temp_r1 - M2C_FIELD(arg0, s32 *, 0x10);
             M2C_FIELD(arg0, s32 *, 0x14) = temp_r1_2;
-            temp_r0_2 = M2C_FIELD(arg0, s32 *, 0xC);
+            temp_r0_2                    = M2C_FIELD(arg0, s32 *, 0xC);
             if (temp_r1_2 < temp_r0_2) {
                 M2C_FIELD(arg0, s32 *, 0x14) = temp_r0_2;
             }
         } else if (temp_r1 < temp_r0) {
-            temp_r1_3 = temp_r1 + M2C_FIELD(arg0, s32 *, 0x10);
+            temp_r1_3                    = temp_r1 + M2C_FIELD(arg0, s32 *, 0x10);
             M2C_FIELD(arg0, s32 *, 0x14) = temp_r1_3;
-            temp_r0_3 = M2C_FIELD(arg0, s32 *, 0xC);
+            temp_r0_3                    = M2C_FIELD(arg0, s32 *, 0xC);
             if (temp_r1_3 > temp_r0_3) {
                 M2C_FIELD(arg0, s32 *, 0x14) = temp_r0_3;
             }

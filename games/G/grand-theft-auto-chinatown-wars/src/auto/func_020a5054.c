@@ -38,7 +38,8 @@ void func_020a5054(void *arg0) {
         func_020b7dd0(sp0, 0);
     }
     temp_r0 = func_020bfc6c(&data_021ebfe9);
-    if ((temp_r0 != 0x2D2) && (temp_r0 != 0x2D3) && (temp_r0 != 0x2D4) && (temp_r0 != 0x2D5) && (temp_r0 != 0x2D6) && (temp_r0 != 0x2DD) && (temp_r0 != 0x2CF) && (temp_r0 != 0x2D7)) {
+    if ((temp_r0 != 0x2D2) && (temp_r0 != 0x2D3) && (temp_r0 != 0x2D4) && (temp_r0 != 0x2D5) && (temp_r0 != 0x2D6) &&
+        (temp_r0 != 0x2DD) && (temp_r0 != 0x2CF) && (temp_r0 != 0x2D7)) {
         func_020be378(&data_021ebfe9, 0, 1, 0);
     }
     func_02016c74(sp0);

@@ -13,7 +13,7 @@ void func_ov074_02228c24(s32 arg0) {
             if (func_020a74d8(func_ov074_022267c4(arg0 + 0xC58, var_r4)) != 0) {
                 {
                     s32 *obj = (s32 *) func_ov074_022267c4(arg0 + 0xC58, var_r4);
-                    (**(M2C_UNK (***)()) obj)(obj);
+                    (**(M2C_UNK(***)()) obj)(obj);
                 }
             }
             var_r4 += 1;

@@ -46,11 +46,11 @@ struct VC1 {
     virtual void v(s32);
 };
 extern "C" {
-s8 **func_02048230(...);           
-M2C_UNK func_020a6ac4(...);                         
-M2C_UNK func_020a6b2c(...);              
-M2C_UNK func_020a6b94(...);          
-M2C_UNK func_020a6bcc(...);                   
+s8 **func_02048230(...);
+M2C_UNK func_020a6ac4(...);
+M2C_UNK func_020a6b2c(...);
+M2C_UNK func_020a6b94(...);
+M2C_UNK func_020a6bcc(...);
 extern s32 data_027e06f8;
 
 void func_020a79d0(s32 arg0, s32 arg1, s32 arg2) {

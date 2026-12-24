@@ -33,7 +33,7 @@ s32 func_02066978(s32 arg0, s32 arg1, s32 arg2) {
     s32 var_r5;
 
     var_r5 = (s32) (arg0);
-    ((VC0 *) ((M2C_UNK *)arg0))->v();
+    ((VC0 *) ((M2C_UNK *) arg0))->v();
     var_r0 = (s32) (0);
     do {
         temp_r3 = (s32) (M2C_FIELD(arg1, s32 *, 4) + ((arg2 + var_r0) * 0x14));

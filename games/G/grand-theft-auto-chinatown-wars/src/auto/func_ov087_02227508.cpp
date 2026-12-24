@@ -4,8 +4,8 @@ struct VC0 {
     virtual void v();
 };
 extern "C" {
-M2C_UNK func_020a1664(...);        
-s32 func_020aa570(...);                 
+M2C_UNK func_020a1664(...);
+s32 func_020aa570(...);
 
 void func_ov087_02227508(s32 arg0) {
     s32 var_r4;

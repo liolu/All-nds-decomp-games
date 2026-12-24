@@ -10,16 +10,16 @@ struct VC2 {
     virtual void v();
 };
 extern "C" {
-M2C_UNK func_02002008(...);              
-M2C_UNK func_02016c74(...);                   
-s32 func_020a2a14(...);               
-s32 func_020a6f30(...);                          
-s32 func_020a74d8(...);                          
-M2C_UNK func_020abcc4(...);        
-M2C_UNK func_020af454(...);                            
-M2C_UNK func_020b8494(...); 
-M2C_UNK func_ov070_02227e50(...);                
-s32 func_ov070_02228aa4(...);                       
+M2C_UNK func_02002008(...);
+M2C_UNK func_02016c74(...);
+s32 func_020a2a14(...);
+s32 func_020a6f30(...);
+s32 func_020a74d8(...);
+M2C_UNK func_020abcc4(...);
+M2C_UNK func_020af454(...);
+M2C_UNK func_020b8494(...);
+M2C_UNK func_ov070_02227e50(...);
+s32 func_ov070_02228aa4(...);
 extern M2C_UNK data_021ec67c;
 
 void func_ov070_022289e4(s8 *arg0) {

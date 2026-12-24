@@ -21,7 +21,7 @@ s32 func_021265f0(void *arg0) {
 
     temp_r4 = M2C_FIELD(arg0, void **, 4);
     temp_r0 = M2C_FIELD(temp_r4, s8 *, 0x73);
-    var_r1 = 1;
+    var_r1  = 1;
     if ((temp_r0 != 0) && (temp_r0 != 4)) {
         var_r1 = 0;
     }

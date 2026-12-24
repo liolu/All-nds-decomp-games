@@ -18,9 +18,9 @@ s32 func_ov024_02223590(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     if (func_020b5ac8(arg0) == 0) {
         return 0;
     }
-    M2C_FIELD(arg0, s32 *, 8) = arg2;
-    M2C_FIELD(arg0, s32 *, 0xC) = arg3;
-    M2C_FIELD(arg0, s32 *, 4) = -1;
+    M2C_FIELD(arg0, s32 *, 8)    = arg2;
+    M2C_FIELD(arg0, s32 *, 0xC)  = arg3;
+    M2C_FIELD(arg0, s32 *, 4)    = -1;
     M2C_FIELD(arg0, s32 *, 0x10) = arg1;
     return 1;
 }

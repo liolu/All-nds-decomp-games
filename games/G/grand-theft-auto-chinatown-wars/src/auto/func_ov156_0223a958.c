@@ -43,19 +43,25 @@ void func_ov156_0223a958(void *arg0) {
         }
         if (var_r0 != 0) {
             if (M2C_FIELD(arg0, s32 *, 0x70C) == 1) {
-                M2C_FIELD(arg0, s32 *, 0x700) = func_02008758(&data_02178a30, 1, 1, &data_ov156_0223bd5c, &data_ov156_0223bd74, 0x20, 0x20, 0);
+                M2C_FIELD(arg0, s32 *, 0x700) =
+                    func_02008758(&data_02178a30, 1, 1, &data_ov156_0223bd5c, &data_ov156_0223bd74, 0x20, 0x20, 0);
             } else {
-                M2C_FIELD(arg0, s32 *, 0x700) = func_02008758(&data_02178a30, 1, 1, &data_ov156_0223bd90, &data_ov156_0223bda8, 0x20, 0x20, 0);
+                M2C_FIELD(arg0, s32 *, 0x700) =
+                    func_02008758(&data_02178a30, 1, 1, &data_ov156_0223bd90, &data_ov156_0223bda8, 0x20, 0x20, 0);
             }
         } else if (M2C_FIELD(arg0, s32 *, 0x70C) == 1) {
-            M2C_FIELD(arg0, s32 *, 0x700) = func_02008758(&data_02178a30, 1, 1, &data_ov156_0223bdc0, &data_ov156_0223bddc, 0x20, 0x20, 0);
+            M2C_FIELD(arg0, s32 *, 0x700) =
+                func_02008758(&data_02178a30, 1, 1, &data_ov156_0223bdc0, &data_ov156_0223bddc, 0x20, 0x20, 0);
         } else {
-            M2C_FIELD(arg0, s32 *, 0x700) = func_02008758(&data_02178a30, 1, 1, &data_ov156_0223bdf8, &data_ov156_0223be10, 0x20, 0x20, 0);
+            M2C_FIELD(arg0, s32 *, 0x700) =
+                func_02008758(&data_02178a30, 1, 1, &data_ov156_0223bdf8, &data_ov156_0223be10, 0x20, 0x20, 0);
         }
     } else if (M2C_FIELD(arg0, s32 *, 0x70C) == 1) {
-        M2C_FIELD(arg0, s32 *, 0x700) = func_02008758(&data_02178a30, 1, 1, &data_ov156_0223be2c, &data_ov156_0223be48, 0x20, 0x20, 0);
+        M2C_FIELD(arg0, s32 *, 0x700) =
+            func_02008758(&data_02178a30, 1, 1, &data_ov156_0223be2c, &data_ov156_0223be48, 0x20, 0x20, 0);
     } else {
-        M2C_FIELD(arg0, s32 *, 0x700) = func_02008758(&data_02178a30, 1, 1, &data_ov156_0223be64, &data_ov156_0223be80, 0x20, 0x20, 0);
+        M2C_FIELD(arg0, s32 *, 0x700) =
+            func_02008758(&data_02178a30, 1, 1, &data_ov156_0223be64, &data_ov156_0223be80, 0x20, 0x20, 0);
     }
     func_02009640(M2C_FIELD(arg0, s32 *, 0x700), 0);
     M2C_FIELD(arg0, s32 *, 0x70C) = 3;

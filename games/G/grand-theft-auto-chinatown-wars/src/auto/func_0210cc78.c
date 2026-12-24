@@ -13,7 +13,7 @@ void func_0210cc78(s32 arg0, s32 arg1, s32 arg2) {
         temp_r1 = M2C_FIELD(temp_r0, u8 *, 8);
         if (temp_r1 & arg0) {
             M2C_FIELD(temp_r0, u8 *, 8) = (u8) (~arg0 & temp_r1);
-            M2C_FIELD(temp_r0, M2C_UNK (**)(s32, s32, s32), 4)(arg0, arg1, arg2);
+            M2C_FIELD(temp_r0, M2C_UNK(**)(s32, s32, s32), 4)(arg0, arg1, arg2);
             if (arg0 == 1) {
                 M2C_FIELD(&data_021f2a9c, s32 *, 0xC) = 0;
             }

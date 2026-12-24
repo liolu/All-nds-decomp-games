@@ -25,14 +25,14 @@ loop_3:
     var_r5 += 1;
     if (var_r5 > 0x16U) {
         var_r4 = 0;
-loop_7:
+    loop_7:
         var_r6 = 4;
         if (var_r4 >= 3) {
             var_r6 = 3;
         }
         var_r5_2 = 0;
         if (var_r6 > 0) {
-loop_10:
+        loop_10:
             if (func_020b3c84(&data_021ebff0, var_r4, var_r5_2) != 0) {
                 return 1;
             }
@@ -42,11 +42,11 @@ loop_10:
             }
             goto loop_10;
         }
-block_13:
+    block_13:
         var_r4 += 1;
         if (var_r4 >= 5) {
             var_r5_3 = 0;
-loop_15:
+        loop_15:
             if (func_020b3df8(&data_021ebff0, var_r5_3) > 0) {
                 return 1;
             }

@@ -85,8 +85,8 @@ void func_0202196c(s8 *arg0) {
     s32 sp0[1];
 
     M2C_FIELD(arg0, s32 *, 0x44) = (s32) ((s32) (0xFFFFDFFF & M2C_FIELD(arg0, s32 *, 0x44)));
-    (*(s32 *) sp4) = (s32) M2C_FIELD(arg0, u8 *, 0x40);
-    (*(s32 *) sp0) = (s32) M2C_FIELD(arg0, u8 *, 0x43);
+    (*(s32 *) sp4)               = (s32) M2C_FIELD(arg0, u8 *, 0x40);
+    (*(s32 *) sp0)               = (s32) M2C_FIELD(arg0, u8 *, 0x43);
     ((VC0 *) (arg0))->v((s32) (sp4), (s32) (sp0));
     M2C_FIELD(arg0, u8 *, 0x40) = (u8) ((u8) (*(s32 *) sp4));
     M2C_FIELD(arg0, s8 *, 0x41) = (s8) ((s8) ((1 << M2C_FIELD(arg0, u8 *, 0x40)) - 1));

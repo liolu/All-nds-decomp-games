@@ -3,13 +3,13 @@
 
 s32 func_ov000_0220016c(s32 arg0, s32 arg1) {
     switch (arg1) {                                 /* irregular */
-    case 0:
-        return 0x2A;
-    case 2:
-        return 0x1F;
-    case 1:
-        return 3;
-    default:
-        return -1;
+        case 0:
+            return 0x2A;
+        case 2:
+            return 0x1F;
+        case 1:
+            return 3;
+        default:
+            return -1;
     }
 }

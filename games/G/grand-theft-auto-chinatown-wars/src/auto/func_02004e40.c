@@ -16,6 +16,6 @@ void func_02004e40(void) {
             func_02005544(temp_r4);
         }
         M2C_FIELD(&data_021715a0, s32 *, 0x1C) = 0;
-        data_02171a60 = 0;
+        data_02171a60                          = 0;
     }
 }

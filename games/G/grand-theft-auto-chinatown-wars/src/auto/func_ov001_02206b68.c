@@ -27,7 +27,7 @@ s32 func_ov001_02206b68(s32 arg0, s32 arg1, s32 arg2) {
     func_ov001_02206ee4(&func_ov001_02207488);
     do {
         func_ov001_022158ac();
-        M2C_FIELD(&data_ov001_0221d84c, M2C_UNK (**)(), 0xC)();
+        M2C_FIELD(&data_ov001_0221d84c, M2C_UNK(**)(), 0xC)();
         func_ov001_02216474(0);
         func_ov001_02215d0c();
         func_ov001_02216378();

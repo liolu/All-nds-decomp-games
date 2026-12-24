@@ -1,28 +1,28 @@
 /* compiler: 2.0/sp1p6 -thumb */
 #include "m2c.h"
 extern "C" {
-M2C_UNK func_02001970(...);              
-M2C_UNK func_02001c34(...); 
-M2C_UNK func_02001c54(...);              
-M2C_UNK func_02016c68(...);                   
-M2C_UNK func_020a6b2c(...);              
-M2C_UNK func_020a6bcc(...);                   
-M2C_UNK func_020a6fc0(...);    
-M2C_UNK func_020a7004(...); 
-M2C_UNK func_020a719c(...);                    
-M2C_UNK func_020abc28(...);              
-M2C_UNK func_020abffc(...);          
-M2C_UNK func_020ac2f0(...);                    
-M2C_UNK func_020ac300(...);                    
-M2C_UNK func_020ac40c(...);                    
-M2C_UNK func_020ace88(...);                    
-M2C_UNK func_020ad15c(...);               
-M2C_UNK func_020ad208(...);                    
-M2C_UNK func_020ad218(...);                    
-M2C_UNK func_020bceb8(...); 
-s32 func_ov080_02223150(...);                  
-M2C_UNK func_ov080_02225064(...);             
-s32 func_ov080_02225080(...);            
+M2C_UNK func_02001970(...);
+M2C_UNK func_02001c34(...);
+M2C_UNK func_02001c54(...);
+M2C_UNK func_02016c68(...);
+M2C_UNK func_020a6b2c(...);
+M2C_UNK func_020a6bcc(...);
+M2C_UNK func_020a6fc0(...);
+M2C_UNK func_020a7004(...);
+M2C_UNK func_020a719c(...);
+M2C_UNK func_020abc28(...);
+M2C_UNK func_020abffc(...);
+M2C_UNK func_020ac2f0(...);
+M2C_UNK func_020ac300(...);
+M2C_UNK func_020ac40c(...);
+M2C_UNK func_020ace88(...);
+M2C_UNK func_020ad15c(...);
+M2C_UNK func_020ad208(...);
+M2C_UNK func_020ad218(...);
+M2C_UNK func_020bceb8(...);
+s32 func_ov080_02223150(...);
+M2C_UNK func_ov080_02225064(...);
+s32 func_ov080_02225080(...);
 extern M2C_UNK data_021ebfe9;
 
 void func_ov080_02224ec8(s32 arg0) {
@@ -54,7 +54,7 @@ void func_ov080_02224ec8(s32 arg0) {
     func_02001970(sp2C, 0x800);
     func_02001c34(sp44, sp34, sp30, sp2C);
     func_02001c54(func_ov080_02225080(sp5C, 1), sp44);
-    var_r5 = (s32) (0);
+    var_r5  = (s32) (0);
     temp_r4 = (s32) (sp18 + 0x24);
     sp18 += 0x68;
 loop_1:

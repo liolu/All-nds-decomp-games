@@ -20,11 +20,11 @@ void *func_02095cb4(u16 *arg0, s32 arg1) {
     u32 temp_r0;
     u32 var_r7;
 
-    sp4 = arg0;
-    sp18 = NULL;
-    spC = 0;
+    sp4    = arg0;
+    sp18   = NULL;
+    spC    = 0;
     var_r7 = 0x7FFF;
-    sp8 = arg0;
+    sp8    = arg0;
     do {
         temp_r1 = *sp8;
         if (temp_r1 != 0) {
@@ -40,9 +40,9 @@ void *func_02095cb4(u16 *arg0, s32 arg1) {
                     temp_r0_2 = M2C_FIELD(var_r4, u16 *, 0xA) + M2C_FIELD(var_r4, u16 *, 8);
                     if ((u32) temp_r0_2 < var_r7) {
                         var_r7 = (u32) temp_r0_2;
-                        sp18 = var_r4;
-                        sp14 = var_r6;
-                        sp10 = spC;
+                        sp18   = var_r4;
+                        sp14   = var_r6;
+                        sp10   = spC;
                     }
                     var_r6 = var_r4;
                     var_r4 = func_020915d8(arg1, (s32) M2C_FIELD(var_r4, u16 *, 6));
@@ -54,9 +54,9 @@ void *func_02095cb4(u16 *arg0, s32 arg1) {
                 } while (var_r0_2 != 0);
             }
         }
-        sp8 = (u16 *) ((s8 *) sp8 + 2);
+        sp8     = (u16 *) ((s8 *) sp8 + 2);
         temp_r0 = spC + 1;
-        spC = temp_r0;
+        spC     = temp_r0;
     } while (temp_r0 < 0xAU);
     if (sp18 != 0) {
         func_02095e90((s32) sp4, sp10, sp18, sp14, /* extra? */ arg1);

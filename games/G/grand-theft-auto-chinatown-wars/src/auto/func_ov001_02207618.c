@@ -14,14 +14,14 @@ void func_ov001_02207618(void) {
     if ((func_ov001_02214d44(1) == 0) && (func_ov001_02214d44(0) == 0)) {
         temp_r0 = func_ov001_02206f4c();
         switch (temp_r0) {                          /* irregular */
-        case 0:
-            func_ov001_02206ef0(0, 1);
-            func_ov001_02206ee4(&func_ov001_02207664);
-            return;
-        case 1:
-            func_ov001_02206ef0(1, 1);
-            func_ov001_02206ee4(&func_ov001_0220e484);
-            break;
+            case 0:
+                func_ov001_02206ef0(0, 1);
+                func_ov001_02206ee4(&func_ov001_02207664);
+                return;
+            case 1:
+                func_ov001_02206ef0(1, 1);
+                func_ov001_02206ee4(&func_ov001_0220e484);
+                break;
         }
     }
 }

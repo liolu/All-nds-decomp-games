@@ -22,7 +22,7 @@ s32 func_02124cf4(void *arg0) {
         func_02123a5c(arg0);
         return 3;
     }
-    var_r6 = 0;
+    var_r6                       = 0;
     M2C_FIELD(arg0, s32 *, 0x80) = (s32) (M2C_FIELD(arg0, s32 *, 0x80) + temp_r0);
     if ((M2C_FIELD(arg0, s32 *, 0) == 2) || ((s32) M2C_FIELD(arg0, s32 *, 0x7CC) > 0)) {
         func_02122170(arg0 + 0x6C0, M2C_FIELD(arg0, s32 *, 0x7C) + temp_r4, M2C_FIELD(arg0, s32 *, 0x80) - temp_r4);

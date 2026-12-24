@@ -7,8 +7,13 @@ struct VC0 {
 };
 extern "C" {
 s32 func_020f5240(...);
-typedef struct { u8 _p : 4; u8 f : 4; } BF_u8_4_4;
-typedef struct { u8 f : 4; } BF_u8_0_4;
+typedef struct {
+    u8 _p : 4;
+    u8 f : 4;
+} BF_u8_4_4;
+typedef struct {
+    u8 f : 4;
+} BF_u8_0_4;
 
 s32 func_020e6a34(s8 *arg0) {
     s32 temp_r0;
@@ -23,8 +28,8 @@ s32 func_020e6a34(s8 *arg0) {
         return (s32) (1);
     }
     temp_r0 = (s32) (func_020f5240((s32) temp_r1, 0));
-    var_r4 = (s32) (temp_r0);
-    if ((var_r4 == 0) || ((((VC0 *) ((M2C_UNK *)temp_r0))->v() - 0x37) != 0)) {
+    var_r4  = (s32) (temp_r0);
+    if ((var_r4 == 0) || ((((VC0 *) ((M2C_UNK *) temp_r0))->v() - 0x37) != 0)) {
         var_r4 = (s32) (0);
     }
     if (var_r4 != 0) {

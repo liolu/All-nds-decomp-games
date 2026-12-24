@@ -18,14 +18,16 @@ s32 func_0208967c(void *arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4) {
         if (M2C_FIELD(arg0, u8 *, 0x4A) != 0) {
             return 0;
         }
-        if (!(((u32) (M2C_FIELD(temp_r4, u8 *, 0x391) << 0x18) >> 0x1C) & (1 << temp_r3)) && ((M2C_FIELD(temp_r4, u8 *, 0x393) == 0) || (arg4 != 0))) {
+        if (!(((u32) (M2C_FIELD(temp_r4, u8 *, 0x391) << 0x18) >> 0x1C) & (1 << temp_r3)) &&
+            ((M2C_FIELD(temp_r4, u8 *, 0x393) == 0) || (arg4 != 0))) {
             func_0208b214((s32) arg0, arg1, (s32) temp_r4, temp_r3);
             return 1;
         }
         func_0208b628((s32) arg0, arg1, arg2);
         return 0;
     }
-    if (!(((u32) (M2C_FIELD(temp_r4, u8 *, 0x391) << 0x18) >> 0x1C) & (1 << temp_r3)) && ((M2C_FIELD(temp_r4, u8 *, 0x393) == 0) || (arg4 != 0))) {
+    if (!(((u32) (M2C_FIELD(temp_r4, u8 *, 0x391) << 0x18) >> 0x1C) & (1 << temp_r3)) &&
+        ((M2C_FIELD(temp_r4, u8 *, 0x393) == 0) || (arg4 != 0))) {
         func_0208b214((s32) arg0, arg1, (s32) temp_r4, temp_r3);
         return 1;
     }

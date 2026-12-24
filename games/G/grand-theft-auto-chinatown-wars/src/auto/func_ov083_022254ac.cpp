@@ -15,22 +15,25 @@ struct VC0 {
     virtual void v();
 };
 extern "C" {
-M2C_UNK func_01fff558(...); 
-M2C_UNK func_02001970(...);              
-M2C_UNK func_02001c44(...);                   
-M2C_UNK func_02001c54(...);        
-M2C_UNK func_02002a58(...);                   
-M2C_UNK func_020a3818(...);           
-s32 func_020a6f30(...);                             
-s32 func_020a74d8(...);                             
-M2C_UNK func_020a7674(...); 
-M2C_UNK func_020ac720(...);      
-M2C_UNK func_020af454(...);                      
+M2C_UNK func_01fff558(...);
+M2C_UNK func_02001970(...);
+M2C_UNK func_02001c44(...);
+M2C_UNK func_02001c54(...);
+M2C_UNK func_02002a58(...);
+M2C_UNK func_020a3818(...);
+s32 func_020a6f30(...);
+s32 func_020a74d8(...);
+M2C_UNK func_020a7674(...);
+M2C_UNK func_020ac720(...);
+M2C_UNK func_020af454(...);
 extern M2C_UNK data_ov083_0222cbe0;
 extern M2C_UNK data_ov083_0222cbf8;
 extern M2C_UNK data_ov083_0222d9b8;
 
-typedef struct { s32 a; s32 b; } PAIR8;
+typedef struct {
+    s32 a;
+    s32 b;
+} PAIR8;
 void func_ov083_022254ac(s8 *arg0) {
     s32 sp24[3];
     s32 sp18[3];
@@ -45,16 +48,16 @@ void func_ov083_022254ac(s8 *arg0) {
         func_02001c44(sp24);
         temp_r0 = (u32) (M2C_FIELD(arg0, u32 *, 0x12EC));
         switch (temp_r0) {
-        case 0:
-        case 2:
-            func_020a3818(sp18, (M2C_UNK *)((s8 *)&data_ov083_0222cbe0 + (0xC * M2C_FIELD(arg0, s32 *, 0x12E8))));
-            func_02001c54(sp24, sp18);
-            break;
-        case 1:
-        case 3:
-            func_020a3818(spC, (M2C_UNK *)((s8 *)&data_ov083_0222cbf8 + (0xC * M2C_FIELD(arg0, s32 *, 0x12E8))));
-            func_02001c54(sp24, spC);
-            break;
+            case 0:
+            case 2:
+                func_020a3818(sp18, (M2C_UNK *) ((s8 *) &data_ov083_0222cbe0 + (0xC * M2C_FIELD(arg0, s32 *, 0x12E8))));
+                func_02001c54(sp24, sp18);
+                break;
+            case 1:
+            case 3:
+                func_020a3818(spC, (M2C_UNK *) ((s8 *) &data_ov083_0222cbf8 + (0xC * M2C_FIELD(arg0, s32 *, 0x12E8))));
+                func_02001c54(sp24, spC);
+                break;
         }
         func_020ac720(arg0 + 0x1C, sp24, 0x20100000);
         func_01fff558(sp0, arg0, *(PAIR8 *) (&data_ov083_0222d9b8));

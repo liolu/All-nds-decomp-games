@@ -15,14 +15,14 @@ u8 *func_02145504(u8 *arg0, u8 *arg1) {
     if (arg1 != NULL) {
         temp_r3 = *arg1;
         if (temp_r3 != 0) {
-            var_r2 = var_r0 + 1;
+            var_r2   = var_r0 + 1;
             var_r0_2 = *var_r0;
             if (var_r0_2 != 0) {
-loop_3:
+            loop_3:
                 if (var_r0_2 == temp_r3) {
                     var_r6 = var_r2;
                     var_r5 = arg1 + 1;
-loop_5:
+                loop_5:
                     temp_r4 = *var_r5;
                     temp_r0 = *var_r6;
                     var_r5 += 1;
@@ -37,7 +37,7 @@ loop_5:
                     }
                     goto block_9;
                 }
-block_9:
+            block_9:
                 var_r0_2 = *var_r2;
                 var_r2 += 1;
                 if (var_r0_2 == 0) {
@@ -45,9 +45,9 @@ block_9:
                 }
                 goto loop_3;
             }
-block_10:
+        block_10:
             var_r0 = NULL;
-            }
+        }
     }
     return var_r0;
 }

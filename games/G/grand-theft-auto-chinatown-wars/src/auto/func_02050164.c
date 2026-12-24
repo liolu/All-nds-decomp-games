@@ -13,14 +13,17 @@ extern s32 data_021f114c;
 extern M2C_UNK data_021f1e94;
 extern M2C_UNK data_027e06f8;
 
-typedef struct { u32 _p : 26; u32 f : 1; } BF_u32_26_1;
+typedef struct {
+    u32 _p : 26;
+    u32 f : 1;
+} BF_u32_26_1;
 
 void func_02050164(s32 arg0, s32 arg1) {
     s32 temp_r0;
     s32 temp_r4;
 
-    temp_r4 = arg1 * 4;
-    *(s32 *) ((s8 *) arg0 + temp_r4) = 0;
+    temp_r4                           = arg1 * 4;
+    *(s32 *) ((s8 *) arg0 + temp_r4)  = 0;
     M2C_FIELD((arg0 + arg1), s8 *, 8) = 1;
     func_020b49f4((s32) &data_021ec68c);
     func_020fbf28((s32) &data_021f1e94);

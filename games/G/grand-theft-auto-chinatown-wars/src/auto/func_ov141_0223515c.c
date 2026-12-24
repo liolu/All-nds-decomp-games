@@ -28,21 +28,21 @@ void func_ov141_0223515c(void *arg0) {
     }
     temp_r0 = M2C_FIELD(arg0, void ***, 0xA0);
     if (temp_r0 != NULL) {
-        M2C_FIELD(*temp_r0, M2C_UNK (**)(), 4)(temp_r0);
+        M2C_FIELD(*temp_r0, M2C_UNK(**)(), 4)(temp_r0);
     }
     M2C_FIELD(arg0, void ***, 0xA0) = NULL;
-    temp_r0_2 = M2C_FIELD(arg0, void ***, 0xA4);
+    temp_r0_2                       = M2C_FIELD(arg0, void ***, 0xA4);
     if (temp_r0_2 != NULL) {
-        M2C_FIELD(*temp_r0_2, M2C_UNK (**)(), 4)(temp_r0_2);
+        M2C_FIELD(*temp_r0_2, M2C_UNK(**)(), 4)(temp_r0_2);
     }
     M2C_FIELD(arg0, void ***, 0xA4) = NULL;
-    temp_r5 = M2C_FIELD(arg0, s32 *, 0x90);
+    temp_r5                         = M2C_FIELD(arg0, s32 *, 0x90);
     if (temp_r5 != 0) {
         func_0200bda4(temp_r5);
         func_02004948(temp_r5);
     }
     M2C_FIELD(arg0, s32 *, 0x90) = 0;
-    temp_r1 = M2C_FIELD(arg0, s32 *, 0xB8);
+    temp_r1                      = M2C_FIELD(arg0, s32 *, 0xB8);
     if (temp_r1 != 0) {
         func_02007ac4(&data_027e0118, temp_r1, 1);
         M2C_FIELD(arg0, s32 *, 0xB8) = 0;

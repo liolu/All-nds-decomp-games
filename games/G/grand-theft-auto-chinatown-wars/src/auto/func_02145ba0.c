@@ -7,7 +7,7 @@ void func_02145ba0(void *arg0, s32 arg1) {
     s32 temp_r0;
 
     if ((arg1 > 0) && (arg1 < (s32) M2C_FIELD(arg0, u8 *, 4))) {
-        temp_r0 = func_02145b1c((s32) arg0, arg1);
+        temp_r0                  = func_02145b1c((s32) arg0, arg1);
         M2C_FIELD(arg0, u8 *, 4) = (u8) arg1;
         if (temp_r0 >= 0) {
             func_02145b68((s32) arg0, arg1);

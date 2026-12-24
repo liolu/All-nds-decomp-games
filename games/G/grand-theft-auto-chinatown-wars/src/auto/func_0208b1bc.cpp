@@ -133,7 +133,7 @@ void func_0208b1bc(s32 *arg0, s8 *arg1, s32 arg2) {
     temp_r0 = (s8 **) (*M2C_FIELD(arg1, s8 ****, 0x2C));
     ((VC0 *) (temp_r0))->v((s32) (arg2), (s32) (arg0));
     if ((func_020ecbd0((s32) *M2C_FIELD(arg1, s8 ****, 0x2C)) != 0) && ((u32) (arg2 - 2) <= 1U)) {
-        *arg0 = 0;
+        *arg0                       = 0;
         M2C_FIELD(arg1, s8 *, 0x4B) = (s8) (1);
     }
 }

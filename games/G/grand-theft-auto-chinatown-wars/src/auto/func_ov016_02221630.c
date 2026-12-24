@@ -6,7 +6,7 @@ void func_ov016_02221630(void *arg0, s32 *arg1) {
     s32 temp_r2;
 
     temp_r2 = *arg1 + 1;
-    *arg1 = temp_r2;
+    *arg1   = temp_r2;
     temp_r0 = M2C_FIELD(arg0, s32 *, 0x24);
     if (temp_r2 >= temp_r0) {
         *arg1 = temp_r2 - temp_r0;

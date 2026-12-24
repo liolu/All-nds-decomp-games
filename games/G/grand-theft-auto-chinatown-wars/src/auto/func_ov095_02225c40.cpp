@@ -13,7 +13,8 @@ void func_ov095_02225c40(s8 *arg0) {
     var_r6 = (s32) (0);
     var_r4 = (s32) (0);
     do {
-        if ((func_020a74d8(M2C_FIELD(arg0, s32 *, 0x580) + var_r4 + 0x1C) != 0) && (func_020a6f30(M2C_FIELD(arg0, s32 *, 0x580) + var_r4 + 0x1C) != 0)) {
+        if ((func_020a74d8(M2C_FIELD(arg0, s32 *, 0x580) + var_r4 + 0x1C) != 0) &&
+            (func_020a6f30(M2C_FIELD(arg0, s32 *, 0x580) + var_r4 + 0x1C) != 0)) {
             ((VC0 *) (((s8 *) (M2C_FIELD(arg0, s32 *, 0x580) + var_r4) + 0x1C)))->v();
         }
         var_r6 += 1;

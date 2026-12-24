@@ -1,7 +1,10 @@
 /* compiler: 2.0/sp1p6 -thumb */
 #include "m2c.h"
 
-typedef struct { s32 a; s32 b; } PAIR8;
+typedef struct {
+    s32 a;
+    s32 b;
+} PAIR8;
 M2C_UNK func_01fff558(); /* extern */
 M2C_UNK func_02002a58();                   /* extern */
 M2C_UNK func_020b61e8();   /* extern */
@@ -16,7 +19,7 @@ void func_ov070_02228810(void *arg0) {
     s32 temp_r4;
 
     M2C_FIELD(arg0, s8 *, 0xA8) = 1;
-    temp_r4 = func_020b7774(0x78, 0x96);
+    temp_r4                     = func_020b7774(0x78, 0x96);
     if (func_ov070_02223d60() != 0) {
         func_020b884c(arg0 + 0x7C, 1, temp_r4);
     } else {

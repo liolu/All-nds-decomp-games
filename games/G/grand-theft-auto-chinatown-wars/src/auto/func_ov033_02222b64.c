@@ -39,7 +39,8 @@ u8 func_ov033_02222b64(void *arg0) {
     func_020a860c(&data_021ec7a8, var_r0_2, 0x80 - (temp_r4 >> 1), 0x68, 2, 0x96, 0);
     temp_r1 = M2C_FIELD(arg0, s32 *, 0xBD4);
     if (temp_r1 != 0) {
-        func_020a8384(&data_021ec7a8, temp_r1, arg0 + 0xBD8, arg0 + 0xBDC, arg0 + 0xBE0, arg0 + 0xBE4, arg0 + 0xBE8, 0, 0xD2, 0, 1, 1, 1);
+        func_020a8384(&data_021ec7a8, temp_r1, arg0 + 0xBD8, arg0 + 0xBDC, arg0 + 0xBE0, arg0 + 0xBE4, arg0 + 0xBE8, 0, 0xD2,
+                      0, 1, 1, 1);
     }
     return M2C_FIELD(arg0, u8 *, 0xB99);
 }

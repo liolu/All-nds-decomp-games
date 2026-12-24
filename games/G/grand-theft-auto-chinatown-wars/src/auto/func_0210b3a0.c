@@ -14,7 +14,7 @@ s32 func_0210b3a0(s32 arg0, s32 arg1) {
 
     temp_r5 = arg0 + 0x19F8;
     temp_r0 = func_02145300(arg1);
-    var_r2 = M2C_FIELD(temp_r5, s32 *, 8) - M2C_FIELD(temp_r5, s32 *, 4);
+    var_r2  = M2C_FIELD(temp_r5, s32 *, 8) - M2C_FIELD(temp_r5, s32 *, 4);
     if (temp_r0 > var_r2) {
         if (func_0210b470(arg0, temp_r5, (temp_r0 - var_r2) + 1) == 0) {
             return 1;

@@ -16,7 +16,7 @@ void func_0205e6d8(void *arg0, s32 arg1) {
     void *temp_r6;
     void *var_r4;
 
-    sp0 = arg1;
+    sp0    = arg1;
     var_r6 = 0;
     if (var_r6 < (u32) M2C_FIELD(arg0, u8 *, 0x66C)) {
         var_r4 = arg0;
@@ -36,8 +36,8 @@ void func_0205e6d8(void *arg0, s32 arg1) {
         func_0200c384(temp_r0_2, 0);
     }
     if (sp0 >= 0) {
-        temp_r4 = sp0 * 0x10;
-        temp_r6 = arg0 + 0x1C;
+        temp_r4   = sp0 * 0x10;
+        temp_r6   = arg0 + 0x1C;
         temp_r0_3 = *(s32 *) ((s8 *) temp_r6 + temp_r4);
         if (temp_r0_3 != 0) {
             func_0200c384(temp_r0_3, 1);

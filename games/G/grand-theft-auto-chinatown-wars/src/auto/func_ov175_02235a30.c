@@ -69,7 +69,7 @@ void func_ov175_02235a30(void *arg0) {
     temp_r0 = M2C_FIELD(arg0, void ***, 0xA8);
     if (temp_r0 != NULL) {
         if (temp_r0 != NULL) {
-            M2C_FIELD(*temp_r0, M2C_UNK (**)(), 4)(temp_r0);
+            M2C_FIELD(*temp_r0, M2C_UNK(**)(), 4)(temp_r0);
         }
         M2C_FIELD(arg0, void ***, 0xA8) = NULL;
     }

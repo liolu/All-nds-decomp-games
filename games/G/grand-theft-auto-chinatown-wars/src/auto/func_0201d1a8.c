@@ -20,7 +20,7 @@ void func_0201d1a8(s32 arg0) {
     if (var_r5 != NULL) {
         do {
             temp_r6 = var_r5;
-            var_r4 = func_02142508(var_r5, &data_0215a128);
+            var_r4  = func_02142508(var_r5, &data_0215a128);
             if (var_r4 != NULL) {
                 *var_r4 = 0;
                 var_r4 += 1;

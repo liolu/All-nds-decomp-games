@@ -7,13 +7,13 @@ extern M2C_UNK data_027e0118;
 void *func_ov157_02234cc0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *var_r4;
 
-    var_r4 = NULL;
+    var_r4                      = NULL;
     M2C_FIELD(arg0, void **, 0) = NULL;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+    M2C_FIELD(arg0, s32 *, 4)   = 0;
     if (arg1 != 0) {
         var_r4 = func_02007778(&data_027e0118, arg1, 0, 0, 0, arg2, arg3, 3, 0x10, 0, 0);
     }
-    M2C_FIELD(arg0, void **, 0) = var_r4;
+    M2C_FIELD(arg0, void **, 0)   = var_r4;
     M2C_FIELD(var_r4, u8 *, 0x12) = (u8) (0x1C | (M2C_FIELD(var_r4, u8 *, 0x12) & 3));
     return arg0;
 }

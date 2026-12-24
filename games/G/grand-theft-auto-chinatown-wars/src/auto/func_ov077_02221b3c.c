@@ -16,7 +16,7 @@ void func_ov077_02221b3c(s32 arg0) {
 
     func_020af454();
     func_ov077_02221ba4(&data_ov077_022276c0);
-    var_r5 = 0;
+    var_r5  = 0;
     temp_r4 = arg0 + 0x4C;
     do {
         func_ov077_02221be8(temp_r4, var_r5);

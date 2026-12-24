@@ -17,7 +17,8 @@ void func_02096db8(void *arg0) {
     if (M2C_FIELD(arg0, u8 *, 0x86) == 0) {
         func_0200c5a4(&data_027e01ac, arg0 + 0x78);
     }
-    if (((M2C_FIELD(&data_021efbd4, u8 *, 0x1E) == 0) || (M2C_FIELD(&data_021efb94, s32 *, 0x30) == 2)) && ((u32) (M2C_FIELD(&data_021efb94, s32 *, 0xC) - 0x6000) > 0xEFFFU)) {
+    if (((M2C_FIELD(&data_021efbd4, u8 *, 0x1E) == 0) || (M2C_FIELD(&data_021efb94, s32 *, 0x30) == 2)) &&
+        ((u32) (M2C_FIELD(&data_021efb94, s32 *, 0xC) - 0x6000) > 0xEFFFU)) {
         var_r1 = 1;
     } else {
         var_r1 = 0;

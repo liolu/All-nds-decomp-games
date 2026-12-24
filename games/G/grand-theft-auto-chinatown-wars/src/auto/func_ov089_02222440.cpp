@@ -22,9 +22,9 @@ void func_020a7004(...);
 void func_020a71f4(...);
 void func_ov089_02222440(s32 arg0) {
     func_020af454(arg0);
-    ((VC0 *) ((M2C_UNK *)arg0))->v();
+    ((VC0 *) ((M2C_UNK *) arg0))->v();
     if ((func_020a74d8(arg0 + 0x2C) != 0) && (func_020a6f30(arg0 + 0x2C) != 0)) {
-        func_020a7004(arg0 + 0x2C, 0, 0, 0,  0,  0,  1,  0,  0,  0);
+        func_020a7004(arg0 + 0x2C, 0, 0, 0, 0, 0, 1, 0, 0, 0);
         func_020a71f4(arg0 + 0x2C, 0);
     }
 }

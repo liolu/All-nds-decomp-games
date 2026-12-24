@@ -8,10 +8,10 @@ void func_02118554(void **arg0, void *arg1) {
     void *var_r3;
 
     temp_r4 = *arg0;
-    var_r3 = NULL;
-    var_r2 = M2C_FIELD(temp_r4, void **, 0x5C4);
+    var_r3  = NULL;
+    var_r2  = M2C_FIELD(temp_r4, void **, 0x5C4);
     if (var_r2 != NULL) {
-loop_1:
+    loop_1:
         if (var_r2 == arg1) {
             if (var_r3 == NULL) {
                 M2C_FIELD(temp_r4, void **, 0x5C4) = (void *) M2C_FIELD(var_r2, void **, 0x20);

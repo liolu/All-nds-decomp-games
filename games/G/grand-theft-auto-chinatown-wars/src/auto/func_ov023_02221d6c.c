@@ -1,7 +1,10 @@
 /* compiler: 2.0/sp1p6 -thumb */
 #include "m2c.h"
 
-typedef struct { s32 a; s32 b; } PAIR8;
+typedef struct {
+    s32 a;
+    s32 b;
+} PAIR8;
 M2C_UNK func_01ff80e0();                  /* extern */
 M2C_UNK func_01fff558();        /* extern */
 s32 func_020a1988();                             /* extern */
@@ -27,16 +30,16 @@ void func_ov023_02221d6c(s32 arg0) {
     s32 temp_r2;
 
     func_020a6cf8(sp14, &data_021ec67c);
-    temp_r1 = M2C_FIELD(sp14, s32 *, 4) - 0xA000;
+    temp_r1                   = M2C_FIELD(sp14, s32 *, 4) - 0xA000;
     M2C_FIELD(sp14, s32 *, 4) = temp_r1;
-    (*(s32 *) sp20) = (*(s32 *) sp14);
+    (*(s32 *) sp20)           = (*(s32 *) sp14);
     M2C_FIELD(sp20, s32 *, 4) = temp_r1;
     M2C_FIELD(sp20, s32 *, 8) = M2C_FIELD(sp14, s32 *, 8);
     func_020a6cf8(sp2C, &data_021ec67c);
-    temp_r2 = M2C_FIELD(sp2C, s32 *, 4) - 0xA000;
-    temp_r1_2 = M2C_FIELD(sp2C, s32 *, 8) + 0x19000;
+    temp_r2                   = M2C_FIELD(sp2C, s32 *, 4) - 0xA000;
+    temp_r1_2                 = M2C_FIELD(sp2C, s32 *, 8) + 0x19000;
     M2C_FIELD(sp2C, s32 *, 4) = temp_r2;
-    (*(s32 *) sp38) = (*(s32 *) sp2C);
+    (*(s32 *) sp38)           = (*(s32 *) sp2C);
     M2C_FIELD(sp2C, s32 *, 8) = temp_r1_2;
     M2C_FIELD(sp38, s32 *, 4) = temp_r2;
     M2C_FIELD(sp38, s32 *, 8) = temp_r1_2;

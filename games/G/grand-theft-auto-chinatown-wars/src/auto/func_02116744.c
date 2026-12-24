@@ -41,8 +41,10 @@ s32 func_02116744(void **arg0, void *arg1) {
     M2C_FIELD(arg1, void **, 0x14) = NULL;
     func_02111970(M2C_FIELD(arg1, void **, 0x1C));
     M2C_FIELD(arg1, void **, 0x1C) = NULL;
-    M2C_FIELD(arg1, s32 *, 0x18) = 0;
-    if ((M2C_FIELD(arg1, s32 *, 0x10) == 0) || ((M2C_FIELD(temp_r4, s32 *, 0x104) == 1) && (M2C_FIELD(arg1, void **, 8) == NULL) && (M2C_FIELD(arg1, void **, 0xC) == NULL))) {
+    M2C_FIELD(arg1, s32 *, 0x18)   = 0;
+    if ((M2C_FIELD(arg1, s32 *, 0x10) == 0) ||
+        ((M2C_FIELD(temp_r4, s32 *, 0x104) == 1) && (M2C_FIELD(arg1, void **, 8) == NULL) &&
+         (M2C_FIELD(arg1, void **, 0xC) == NULL))) {
         func_02119624(arg0, arg1);
         return 0;
     }

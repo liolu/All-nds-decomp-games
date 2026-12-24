@@ -26,10 +26,10 @@ void func_ov085_02227614(s32 arg0) {
     s32 temp_r4;
     s32 var_r5;
 
-    var_r7 = &data_ov085_022291e8;
-    var_r6 = &data_ov085_0222900c;
-    sp0 = arg0;
-    var_r5 = 0;
+    var_r7  = &data_ov085_022291e8;
+    var_r6  = &data_ov085_0222900c;
+    sp0     = arg0;
+    var_r5  = 0;
     temp_r4 = arg0 + 0x1C;
     do {
         func_020bd22c(spC, &data_021ebfe9, 0x5D, 0);
@@ -48,6 +48,6 @@ void func_ov085_02227614(s32 arg0) {
     func_020a3818(sp14, &data_ov085_022290d4);
     func_020a6d30(sp0 + 0x2C, sp14, 0, 0);
     temp_r0 = sp0 + 0x2C;
-    sp0 = temp_r0;
+    sp0     = temp_r0;
     func_020a690c(temp_r0, 1);
 }

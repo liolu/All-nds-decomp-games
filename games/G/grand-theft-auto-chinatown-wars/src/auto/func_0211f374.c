@@ -6,8 +6,8 @@ s32 func_0211f374(s32 arg0, s32 arg1) {
     void *temp_r2;
     void *temp_r3;
 
-    temp_r3 = *(M2C_UNK *)arg0;
-    temp_r2 = *(M2C_UNK *)arg1;
+    temp_r3 = *(M2C_UNK *) arg0;
+    temp_r2 = *(M2C_UNK *) arg1;
     temp_r1 = M2C_FIELD(temp_r2, s32 *, 0);
     if (M2C_FIELD(temp_r3, s32 *, 0) != temp_r1) {
         return M2C_FIELD(temp_r3, s32 *, 0) - temp_r1;

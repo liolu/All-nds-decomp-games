@@ -18,7 +18,7 @@ void func_020fd2f4(void *arg0) {
         } else {
             var_r0 = NULL;
         }
-        M2C_FIELD(arg0, void **, 4) = var_r0;
+        M2C_FIELD(arg0, void **, 4)   = var_r0;
         M2C_FIELD(var_r0, u8 *, 0x12) = (u8) (3 & M2C_FIELD(var_r0, u8 *, 0x12));
         func_0200c420(M2C_FIELD(arg0, void **, 4), 0);
         func_0200c4d0(M2C_FIELD(arg0, void **, 4), 0);

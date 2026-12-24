@@ -37,10 +37,11 @@ s32 func_ov018_02222480(void *arg0) {
         return 0;
     }
     M2C_FIELD(arg0, s8 *, 0x16A) = 1;
-    temp_r1_2 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x20), s32 *, 8);
+    temp_r1_2                    = M2C_FIELD(M2C_FIELD(arg0, void **, 0x20), s32 *, 8);
     if ((temp_r1_2 <= 0) || ((s32) M2C_FIELD(M2C_FIELD(arg0, void **, 0x1C), s32 *, 0x18) <= temp_r1_2)) {
         temp_r2_2 = M2C_FIELD(arg0, void **, 0x1C);
-        if (func_ov018_022225b8(&data_ov018_0222772c, M2C_FIELD(temp_r2_2, s32 *, 0x2C), M2C_FIELD(temp_r2_2, s32 *, 0x18)) != 0) {
+        if (func_ov018_022225b8(&data_ov018_0222772c, M2C_FIELD(temp_r2_2, s32 *, 0x2C), M2C_FIELD(temp_r2_2, s32 *, 0x18)) !=
+            0) {
             M2C_FIELD(arg0, s8 *, 0x169) = 1;
         }
         temp_r4_2 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x1C), s32 *, 0x2C) + 1;

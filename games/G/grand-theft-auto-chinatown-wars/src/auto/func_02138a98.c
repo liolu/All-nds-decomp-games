@@ -15,18 +15,18 @@ s32 func_02138a98(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, 
     M2C_FIELD(arg0, s32 *, 0x38) = arg5;
     M2C_FIELD(arg0, s32 *, 0x40) = arg4;
     M2C_FIELD(arg0, s32 *, 0x34) = arg4;
-    var_r1 = arg6;
+    var_r1                       = arg6;
     if (var_r1 == NULL) {
         var_r1 = &func_02138650;
     }
     M2C_FIELD(arg0, M2C_UNK **, 0x48) = var_r1;
-    var_r1_2 = arg7;
+    var_r1_2                          = arg7;
     if (var_r1_2 == NULL) {
         var_r1_2 = &func_02138660;
     }
     M2C_FIELD(arg0, M2C_UNK **, 0x4C) = var_r1_2;
     M2C_FIELD(arg0, M2C_UNK **, 0x50) = (M2C_UNK *) M2C_FIELD(arg0, M2C_UNK **, 0x48);
-    M2C_FIELD(arg0, s32 *, 0x44) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1C) = (s32) (2 | M2C_FIELD(arg0, s32 *, 0x1C));
+    M2C_FIELD(arg0, s32 *, 0x44)      = 0;
+    M2C_FIELD(arg0, s32 *, 0x1C)      = (s32) (2 | M2C_FIELD(arg0, s32 *, 0x1C));
     return 1;
 }

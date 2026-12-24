@@ -10,9 +10,9 @@ void func_ov180_02237020(void *arg0) {
     void *temp_r2;
 
     func_020538f4();
-    var_r1 = 0;
+    var_r1                      = 0;
     M2C_FIELD(arg0, s8 *, 0xB0) = 0;
-    temp_r2 = M2C_FIELD(arg0, void **, 0xC4);
+    temp_r2                     = M2C_FIELD(arg0, void **, 0xC4);
     if (temp_r2 != NULL) {
         temp_r0 = M2C_FIELD(temp_r2, s32 *, 8);
         if (temp_r0 != 0) {

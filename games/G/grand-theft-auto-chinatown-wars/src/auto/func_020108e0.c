@@ -8,7 +8,7 @@ void func_020108e0(s32 arg0, void *arg1, s32 arg2) {
     s32 var_r4;
     void *var_r5;
 
-    sp0 = arg2;
+    sp0    = arg2;
     var_r4 = 0;
     var_r5 = arg1;
     do {

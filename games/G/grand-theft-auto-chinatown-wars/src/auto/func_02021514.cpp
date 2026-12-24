@@ -53,7 +53,8 @@ void func_02021514(s8 *arg0) {
     M2C_FIELD(arg0, u8 *, 0x59) = (u8) ((u8) (M2C_FIELD(arg0, u8 *, 0x59) | 1));
     if (M2C_FIELD(arg0, s32 *, 0x10) != 0) {
         func_01ffa7f0((s32) sp0, M2C_FIELD(arg0, s32 *, 0x30), M2C_FIELD(arg0, s32 *, 0x34));
-        temp_r0 = (s8 *) ((s8 *) func_01ffa838((s32) &data_021def20, (s32) M2C_FIELD(sp0, u8 *, 1), (s32) M2C_FIELD(sp0, u8 *, 0)));
+        temp_r0 =
+            (s8 *) ((s8 *) func_01ffa838((s32) &data_021def20, (s32) M2C_FIELD(sp0, u8 *, 1), (s32) M2C_FIELD(sp0, u8 *, 0)));
         if (M2C_FIELD(temp_r0, u8 *, 8) == 0) {
             func_02020cdc((s32) temp_r0);
         }

@@ -8,7 +8,7 @@ void func_ov089_02224d0c(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4) {
 
     temp_r4 = arg1 * 0x50;
     func_02001c54(arg0 + 0x54 + temp_r4, arg2);
-    temp_r1 = arg0 + temp_r4;
+    temp_r1                         = arg0 + temp_r4;
     M2C_FIELD(temp_r1, s32 *, 0x60) = arg3;
-    M2C_FIELD(temp_r1, u8 *, 0x64) = (u8) arg4;
+    M2C_FIELD(temp_r1, u8 *, 0x64)  = (u8) arg4;
 }

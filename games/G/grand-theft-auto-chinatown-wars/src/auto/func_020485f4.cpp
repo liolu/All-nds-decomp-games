@@ -60,6 +60,6 @@ extern "C" {
 void func_01ffa8fc(...);
 void func_020485f4(s32 arg0, s32 arg1) {
     func_01ffa8fc(arg0, arg1);
-    ((VC0 *) ((M2C_UNK *)arg0))->v();
+    ((VC0 *) ((M2C_UNK *) arg0))->v();
 }
 }

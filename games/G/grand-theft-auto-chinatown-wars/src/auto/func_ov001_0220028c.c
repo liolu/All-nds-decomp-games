@@ -17,7 +17,7 @@ s32 func_ov001_0220028c(s32 arg0, s32 arg1) {
     if (temp_r0 > 0) {
         var_r4 = 0;
         if (temp_r0 > 0) {
-loop_2:
+        loop_2:
             if (var_r4 < arg1) {
                 func_02136d30(func_0212f2e4((u16) var_r4), var_r5, 0xC0);
                 var_r4 += 1;

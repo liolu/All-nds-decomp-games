@@ -21,7 +21,8 @@ s32 func_ov012_02222110(s32 arg0) {
     if ((s32) M2C_FIELD(arg0, s32 *, 0x590) > 0) {
         temp_r4 = (s32) (arg0 + 0xE8);
         do {
-            if ((func_ov012_022219a0(func_ov012_022219ac(temp_r4, var_r5)) != 0) && (func_ov012_022219b8(func_ov012_022219ac(temp_r4, var_r5)) != 0)) {
+            if ((func_ov012_022219a0(func_ov012_022219ac(temp_r4, var_r5)) != 0) &&
+                (func_ov012_022219b8(func_ov012_022219ac(temp_r4, var_r5)) != 0)) {
                 func_ov012_022219c4(func_ov012_022219ac(temp_r4, var_r5));
             }
             var_r5 += 1;

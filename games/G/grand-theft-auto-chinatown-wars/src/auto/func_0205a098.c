@@ -16,7 +16,7 @@ void func_0205a098(void *arg0) {
 
     func_02053b54();
     M2C_FIELD(arg0, s32 *, 0x94) = func_020013c4(&data_027e0154, M2C_FIELD(arg0, u8 *, 0x91) * 4);
-    var_r1 = 0;
+    var_r1                       = 0;
     if (var_r1 < (u32) M2C_FIELD(arg0, u8 *, 0x91)) {
         var_r2 = 0;
         do {

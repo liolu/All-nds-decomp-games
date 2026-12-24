@@ -26,7 +26,7 @@ loop_2:
         var_r4 += 1;
         if (var_r4 >= 0x14U) {
             temp_r0 = sp0 + 1;
-            sp0 = temp_r0;
+            sp0     = temp_r0;
             if (temp_r0 >= 8U) {
                 var_r0 = 0;
                 /* Duplicate return node #8. Try simplifying control flow for better match */

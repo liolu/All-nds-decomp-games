@@ -35,7 +35,8 @@ s32 func_0211e298(void *arg0, s32 arg1, s32 arg2) {
         return 1;
     }
     M2C_FIELD(arg0, s32 *, 0xC) = 4;
-    if (func_0211d424(M2C_FIELD(arg0, void **, 8), arg0, M2C_FIELD(arg0, s32 *, 0), M2C_FIELD(arg0, u16 *, 4), func_021115a8() - M2C_FIELD(arg0, s32 *, 0x8C), arg1 + 0x20, arg2 - 0x20) != 0) {
+    if (func_0211d424(M2C_FIELD(arg0, void **, 8), arg0, M2C_FIELD(arg0, s32 *, 0), M2C_FIELD(arg0, u16 *, 4),
+                      func_021115a8() - M2C_FIELD(arg0, s32 *, 0x8C), arg1 + 0x20, arg2 - 0x20) != 0) {
         return 1;
     }
     return 0;

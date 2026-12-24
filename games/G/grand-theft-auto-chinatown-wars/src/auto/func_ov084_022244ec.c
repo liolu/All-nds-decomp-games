@@ -15,16 +15,16 @@ void func_ov084_022244ec(void *arg0) {
     func_ov084_0222456c(arg0);
     temp_r0 = M2C_FIELD(arg0, s32 *, 0x1C);
     switch (temp_r0) {                              /* irregular */
-    case 1:
-        func_020a8444(&data_021ec7a8);
-        func_020be378(&data_021ebfe9, 0, 3, 0x4CF);
-        return;
-    case 2:
-        func_020a8444(&data_021ec7a8);
-        func_020be378(&data_021ebfe9, 0, 3, 0x4D0);
-        return;
-    default:
-        func_020be378(&data_021ebfe9, 0, 0, 0);
-        return;
+        case 1:
+            func_020a8444(&data_021ec7a8);
+            func_020be378(&data_021ebfe9, 0, 3, 0x4CF);
+            return;
+        case 2:
+            func_020a8444(&data_021ec7a8);
+            func_020be378(&data_021ebfe9, 0, 3, 0x4D0);
+            return;
+        default:
+            func_020be378(&data_021ebfe9, 0, 0, 0);
+            return;
     }
 }

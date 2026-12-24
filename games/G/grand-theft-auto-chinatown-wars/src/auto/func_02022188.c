@@ -15,7 +15,7 @@ void func_02022188(s32 arg0, s32 arg1, s32 arg2) {
     func_02021ee8();
     func_020231a0();
     temp_r0 = func_01ff9590(&data_021de1e4, 0xC);
-    var_r7 = temp_r0;
+    var_r7  = temp_r0;
     if (var_r7 != 0) {
         var_r7 = func_02022d60(temp_r0, arg1, arg0, arg2, 4);
     }

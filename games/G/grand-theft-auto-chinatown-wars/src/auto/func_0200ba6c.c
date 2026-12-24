@@ -16,7 +16,7 @@ s32 func_0200ba6c(s32 arg0, s32 arg1, s32 arg2) {
     s32 temp_r4;
 
     temp_r0 = func_02002db4((s32) &data_02172268, arg1);
-    temp_r4 = *((M2C_UNK *)((s8 *)&data_02172284 + (temp_r0 * 0x14)));
+    temp_r4 = *((M2C_UNK *) ((s8 *) &data_02172284 + (temp_r0 * 0x14)));
     func_02002ed8((s32) &data_02172268, temp_r0);
     if (temp_r4 != 0x20) {
         return 0;

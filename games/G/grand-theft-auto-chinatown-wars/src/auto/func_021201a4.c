@@ -11,7 +11,7 @@ void func_021201a4(void *arg0, s32 arg1, s32 arg2, u8 *arg3) {
     u8 *var_r5;
     u8 temp_r0;
 
-    var_r3 = arg3;
+    var_r3                       = arg3;
     M2C_FIELD(arg0, s32 *, 0x44) = arg1;
     M2C_FIELD(arg0, s32 *, 0x48) = arg2;
     if (var_r3 != NULL) {
@@ -27,7 +27,8 @@ void func_021201a4(void *arg0, s32 arg1, s32 arg2, u8 *arg3) {
     }
     if ((u32) (arg1 - 1) <= 1U) {
         M2C_FIELD(arg0, s32 *, 0x10) = 3;
-        M2C_FIELD(arg0, M2C_UNK (**)(s32, s32, void *, s32), 0x3C)(M2C_FIELD(arg0, s32 *, 0x44), M2C_FIELD(arg0, s32 *, 0x48), arg0 + 0x4C, M2C_FIELD(arg0, s32 *, 0x40));
+        M2C_FIELD(arg0, M2C_UNK(**)(s32, s32, void *, s32), 0x3C)(M2C_FIELD(arg0, s32 *, 0x44), M2C_FIELD(arg0, s32 *, 0x48),
+                                                                  arg0 + 0x4C, M2C_FIELD(arg0, s32 *, 0x40));
         func_02120654(M2C_FIELD(arg0, s32 *, 8));
         return;
     }

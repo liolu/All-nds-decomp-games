@@ -7,10 +7,10 @@ struct VC1 {
     virtual void v();
 };
 extern "C" {
-M2C_UNK func_020a72ac(...);                 
-M2C_UNK func_020abffc(...);    
-M2C_UNK func_020ac070(...);              
-M2C_UNK func_020adb04(...);              
+M2C_UNK func_020a72ac(...);
+M2C_UNK func_020abffc(...);
+M2C_UNK func_020ac070(...);
+M2C_UNK func_020adb04(...);
 extern M2C_UNK data_021ec67c;
 
 void func_ov051_02222a6c(s8 *arg0) {

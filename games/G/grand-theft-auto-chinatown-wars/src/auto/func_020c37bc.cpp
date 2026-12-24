@@ -16,7 +16,7 @@ void func_020c37bc(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s16 arg4, u8 arg5) {
     var_r4 = (s32) (arg1);
     func_020c3474(arg0, 0);
     temp_r6 = (s32) (func_020c3810(arg0, 0, var_r4, arg3, (s32) arg4));
-    if ((var_r4 == 0) || ((((VC0 *) ((M2C_UNK *)var_r4))->v() - 0x37) != 0)) {
+    if ((var_r4 == 0) || ((((VC0 *) ((M2C_UNK *) var_r4))->v() - 0x37) != 0)) {
         var_r4 = (s32) (0);
     }
     func_020c3320(arg0, var_r4, temp_r6, arg2, (s32) arg5, 0);

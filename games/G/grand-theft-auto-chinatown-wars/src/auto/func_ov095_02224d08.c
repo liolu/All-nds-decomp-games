@@ -18,7 +18,7 @@ s32 func_ov095_02224d08(void *arg0, s32 arg1) {
     s32 sp14[3];
     s32 sp10[1];
 
-    func_020a3818(sp14, (M2C_UNK *)((s8 *)&data_ov095_0222890c + (0xC * arg1)));
+    func_020a3818(sp14, (M2C_UNK *) ((s8 *) &data_ov095_0222890c + (0xC * arg1)));
     func_020a6cf8(sp20, arg0 + 0x1B0);
     func_020a2998(sp2C, sp20, sp14);
     func_020a2990(sp10, sp2C);
@@ -27,7 +27,7 @@ s32 func_ov095_02224d08(void *arg0, s32 arg1) {
             func_020a8364(&data_021ec7a8, 0x4D6, 0, 0xD2, 1, 1, 1, 1);
             return 0;
         }
-        M2C_FIELD(arg0, s32 *, 0x2C) = arg1;
+        M2C_FIELD(arg0, s32 *, 0x2C)         = arg1;
         M2C_FIELD((arg0 + arg1), s8 *, 0x1C) = 1;
         func_02016c80(arg0 + 0x5AC);
         func_020af454(arg0);

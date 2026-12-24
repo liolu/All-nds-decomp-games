@@ -12,7 +12,7 @@ void func_0209826c(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u8 arg5) {
     s32 sp0;
 
     var_r4 = (s32) (0);
-    sp0 = (s32) (arg3);
+    sp0    = (s32) (arg3);
     var_r0 = (u32) (0);
     var_r1 = (s32) (arg0);
     do {
@@ -27,9 +27,9 @@ void func_0209826c(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u8 arg5) {
     }
     if (var_r4 == 0) {
         var_r1_2 = (u32) (0);
-        var_r2 = (s32) (arg0);
+        var_r2   = (s32) (arg0);
         do {
-            if (*(M2C_UNK *)var_r2 == 0) {
+            if (*(M2C_UNK *) var_r2 == 0) {
                 var_r4 = (s32) (var_r2);
             }
             var_r1_2 += 1;

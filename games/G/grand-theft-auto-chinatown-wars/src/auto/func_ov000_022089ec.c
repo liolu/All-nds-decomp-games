@@ -13,5 +13,9 @@ void func_ov000_022089ec(s32 *arg0) {
 
     temp_r4 = func_020b3954(&data_021ebff0, *arg0);
     func_020be2d0(&sp0, &data_021ebfe9);
-    ((struct { u8 p[0x48]; s32 v[1]; } *) (arg0))->v[temp_r4] = (s32) (func_020a22f4(&sp0) + 2);
+    ((struct {
+        u8 p[0x48];
+        s32 v[1];
+    } *) (arg0))
+        ->v[temp_r4] = (s32) (func_020a22f4(&sp0) + 2);
 }

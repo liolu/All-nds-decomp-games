@@ -15,6 +15,6 @@ s32 func_ov001_02214e9c(s16 arg0) {
     M2C_FIELD(temp_r4, s32 *, 0) = func_ov001_022164d8(1, &func_ov001_02214ed0, temp_r4, 0xC8);
     M2C_FIELD(temp_r4, s16 *, 4) = 0;
     M2C_FIELD(temp_r4, s16 *, 6) = arg0;
-    M2C_FIELD(temp_r4, s8 *, 9) = 1;
+    M2C_FIELD(temp_r4, s8 *, 9)  = 1;
     return 1;
 }

@@ -19,24 +19,24 @@ s32 func_02131f8c(u32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     u32 temp_r0_2;
     void *temp_r2;
 
-    var_r7 = arg1;
-    sp0 = arg2;
-    var_r6 = arg3;
-    sp4 = data_021f8790;
+    var_r7  = arg1;
+    sp0     = arg2;
+    var_r6  = arg3;
+    sp4     = data_021f8790;
     temp_r2 = M2C_FIELD(data_021f8790, void **, 0x84);
     if (arg0 >= (u32) M2C_FIELD(temp_r2, u32 *, 8)) {
         return -1;
     }
-    spC = temp_r2 + 0xC + (arg0 * 0x10);
+    spC     = temp_r2 + 0xC + (arg0 * 0x10);
     temp_r0 = M2C_FIELD(sp4, s32 *, 0x90);
-    sp8 = temp_r0;
+    sp8     = temp_r0;
     if (temp_r0 == 0) {
         sp8 = sp0;
     }
     var_r4 = 0;
     if (sp0 > 0) {
         sp4 += 0x34;
-loop_6:
+    loop_6:
         var_r5 = sp0 - var_r4;
         if (var_r5 > sp8) {
             var_r5 = sp8;

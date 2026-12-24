@@ -12,12 +12,13 @@ void func_ov001_0220aea0(void) {
     u8 temp_r1;
 
     temp_r1 = M2C_FIELD(data_ov001_0221d8c0, u8 *, 0x29);
-    var_r3 = temp_r1 & 0xF;
-    var_r2 = (s32) temp_r1 >> 4;
+    var_r3  = temp_r1 & 0xF;
+    var_r2  = (s32) temp_r1 >> 4;
     if ((u32) temp_r1 >= 0x20U) {
         var_r3 = 0xF;
         var_r2 = 1;
     }
-    temp_r1_2 = M2C_FIELD(data_ov001_0221d8c0, s32 **, 4);
-    *temp_r1_2 = ((u32) (*(u8 *) ((s8 *) &data_ov001_02219398 + var_r3) << 0x17) >> 7) | (*(u8 *) ((s8 *) &data_ov001_02219394 + var_r2) | (*temp_r1_2 & 0xFE00FF00));
+    temp_r1_2  = M2C_FIELD(data_ov001_0221d8c0, s32 **, 4);
+    *temp_r1_2 = ((u32) (*(u8 *) ((s8 *) &data_ov001_02219398 + var_r3) << 0x17) >> 7) |
+                 (*(u8 *) ((s8 *) &data_ov001_02219394 + var_r2) | (*temp_r1_2 & 0xFE00FF00));
 }

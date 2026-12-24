@@ -1,20 +1,23 @@
 /* compiler: 2.0/sp1p6 -thumb */
 #include "m2c.h"
 extern "C" {
-M2C_UNK func_01fff558(...);    
-M2C_UNK func_02002008(...);              
-M2C_UNK func_02002a58(...);                   
-M2C_UNK func_020a3818(...);        
-M2C_UNK func_020b61e8(...);   
-s32 func_020b780c(...);                             
-M2C_UNK func_020b7d30(...);                    
-M2C_UNK func_020b7dec(...);                    
-M2C_UNK func_020b7f50(...); 
+M2C_UNK func_01fff558(...);
+M2C_UNK func_02002008(...);
+M2C_UNK func_02002a58(...);
+M2C_UNK func_020a3818(...);
+M2C_UNK func_020b61e8(...);
+s32 func_020b780c(...);
+M2C_UNK func_020b7d30(...);
+M2C_UNK func_020b7dec(...);
+M2C_UNK func_020b7f50(...);
 extern M2C_UNK data_021ebfe2;
 extern M2C_UNK data_ov078_02230654;
 extern M2C_UNK data_ov078_02231a08;
 
-typedef struct { s32 a; s32 b; } PAIR8;
+typedef struct {
+    s32 a;
+    s32 b;
+} PAIR8;
 void func_ov078_022285c4(s32 arg0) {
     s32 sp20[3];
     s32 sp1C[1];
@@ -26,7 +29,7 @@ void func_ov078_022285c4(s32 arg0) {
     s32 var_r6;
 
     var_r4 = (M2C_UNK *) (&data_ov078_02230654);
-    spC = (s32) (arg0);
+    spC    = (s32) (arg0);
     var_r6 = (s32) (0);
     var_r5 = (s32) (arg0 + 0x40);
     do {

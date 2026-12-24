@@ -14,8 +14,8 @@ void func_ov001_021fe2ac(void *arg0) {
     M2C_FIELD(&data_ov001_0221b320, s32 *, 0x24) = (s32) (arg0 + 6);
     M2C_FIELD(&data_ov001_0221b320, s32 *, 0x28) = (s32) M2C_FIELD(arg0, u16 *, 4);
     M2C_FIELD(&data_ov001_0221b320, s32 *, 0x2C) = (s32) (0xF & M2C_FIELD(arg0, u16 *, 0));
-    M2C_FIELD(&data_ov001_0221b340, u8 *, 0x1D) = (u8) M2C_FIELD(arg0, u8 *, 2);
+    M2C_FIELD(&data_ov001_0221b340, u8 *, 0x1D)  = (u8) M2C_FIELD(arg0, u8 *, 2);
     M2C_FIELD(&data_ov001_0221b320, s32 *, 0x30) = 0;
     M2C_FIELD(&data_ov001_0221b320, s32 *, 0x34) = 0xC0A80B01;
-    M2C_FIELD(&data_ov001_0221b340, s8 *, 0x1C) = 0;
+    M2C_FIELD(&data_ov001_0221b340, s8 *, 0x1C)  = 0;
 }

@@ -13,7 +13,7 @@ extern M2C_UNK data_021715a0;
 extern M2C_UNK data_021724a0;
 
 s32 func_020194e8(s32 arg0, s32 arg1) {
-    M2C_FIELD(&data_021715a0, s32 *, 0xC) = 0x480;
+    M2C_FIELD(&data_021715a0, s32 *, 0xC)  = 0x480;
     M2C_FIELD(&data_021714a0, s32 *, 0x70) = 0x100;
     M2C_FIELD(&data_021714a0, s32 *, 0x38) = arg0;
     func_020187cc(3);

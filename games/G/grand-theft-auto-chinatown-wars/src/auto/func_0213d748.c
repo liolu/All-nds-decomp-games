@@ -12,7 +12,7 @@ s32 func_0213d748(s32 arg0, s32 arg1) {
 
     var_r0 = func_0213cd68(1, 2);
     if (var_r0 == 0) {
-        temp_r0 = func_0213cd18();
+        temp_r0                          = func_0213cd18();
         M2C_FIELD(temp_r0, s16 *, 0x150) = 0;
         M2C_FIELD(temp_r0, s32 *, 0x14C) = 0;
         func_0213cc04(8, arg0);

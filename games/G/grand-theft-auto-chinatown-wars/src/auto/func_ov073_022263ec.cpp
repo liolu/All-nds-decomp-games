@@ -1,11 +1,11 @@
 /* compiler: 2.0/sp1p6 -thumb */
 #include "m2c.h"
 extern "C" {
-M2C_UNK func_02001c34(...); 
-M2C_UNK func_02002008(...);              
-M2C_UNK func_020a6ac4(...);                   
-M2C_UNK func_020a6bcc(...);                   
-M2C_UNK func_020ad314(...); 
+M2C_UNK func_02001c34(...);
+M2C_UNK func_02002008(...);
+M2C_UNK func_020a6ac4(...);
+M2C_UNK func_020a6bcc(...);
+M2C_UNK func_020ad314(...);
 extern M2C_UNK data_021ec67c;
 
 void func_ov073_022263ec(void) {

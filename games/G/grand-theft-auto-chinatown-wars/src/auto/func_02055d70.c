@@ -14,21 +14,21 @@ void func_02055d70(void *arg0, s32 arg1, s32 arg2) {
 
     var_r6 = saved_reg_r6;
     var_r7 = saved_reg_r7;
-    sp0 = arg2;
+    sp0    = arg2;
     func_02053608(arg0, arg1, 1);
     switch (arg1) {                                 /* irregular */
-    case 0:
-        var_r7 = 6;
-        var_r6 = 1;
-        break;
-    case 1:
-        var_r7 = 6;
-        var_r6 = 5;
-        break;
-    case 2:
-        var_r7 = 6;
-        var_r6 = 5;
-        break;
+        case 0:
+            var_r7 = 6;
+            var_r6 = 1;
+            break;
+        case 1:
+            var_r7 = 6;
+            var_r6 = 5;
+            break;
+        case 2:
+            var_r7 = 6;
+            var_r6 = 5;
+            break;
     }
     if ((sp0 != 0) && (M2C_FIELD(arg0, u8 *, 0xAA) != 0)) {
         temp_r0 = M2C_FIELD(arg0, void **, 0x88);

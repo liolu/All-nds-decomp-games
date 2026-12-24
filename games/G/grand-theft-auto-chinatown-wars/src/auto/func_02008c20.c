@@ -9,7 +9,7 @@ extern M2C_UNK data_021721b8;
 
 void func_02008c20(s32 arg0) {
     func_021336a8(0x20);
-    M2C_FIELD(&data_021721b8, s32 *, 0) = 0x11318;
+    M2C_FIELD(&data_021721b8, s32 *, 0)   = 0x11318;
     M2C_FIELD(&data_021721b8, s16 *, 0xA) = 0x501;
     M2C_FIELD(&data_021721b8, s16 *, 0xC) = 0x681;
     M2C_FIELD(&data_021721b8, s16 *, 0xE) = 0x781;

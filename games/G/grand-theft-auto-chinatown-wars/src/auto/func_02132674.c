@@ -21,7 +21,7 @@ loop_1:
         if ((M2C_FIELD(temp_r0, s32 *, 4) != 0) && (arg0 != 0)) {
             var_r5 = 0;
             if ((s32) M2C_FIELD(temp_r0, u8 *, 0) > 0) {
-loop_5:
+            loop_5:
                 if (func_0213154c(var_r6, arg0, M2C_FIELD(temp_r0, s32 *, 4)) == 0) {
                     return 0;
                 }

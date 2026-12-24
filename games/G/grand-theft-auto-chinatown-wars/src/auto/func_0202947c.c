@@ -11,10 +11,10 @@ void func_0202947c(void *arg0, s32 arg1, u32 *arg2) {
     u32 var_r4;
 
     var_r4 = 0;
-    sp0 = (u32) M2C_FIELD((*M2C_FIELD(arg0, s32 **, 8) + (arg1 * 4)), u16 *, 2);
+    sp0    = (u32) M2C_FIELD((*M2C_FIELD(arg0, s32 **, 8) + (arg1 * 4)), u16 *, 2);
     if (arg2 != NULL) {
         var_r4 = *arg2;
-        sp0 = var_r4 + 1;
+        sp0    = var_r4 + 1;
     }
     if (var_r4 < sp0) {
         do {

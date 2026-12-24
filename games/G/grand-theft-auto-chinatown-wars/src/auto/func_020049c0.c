@@ -10,7 +10,7 @@ void *func_020049c0(void *arg0, u32 arg1) {
     M2C_FIELD(arg0, s32 *, 4) = 0;
     M2C_FIELD(arg0, u32 *, 0) = arg1;
     M2C_FIELD(arg0, s32 *, 4) = func_020054fc(arg1 * 4);
-    var_r2 = 0;
+    var_r2                    = 0;
     if (var_r2 < (u32) M2C_FIELD(arg0, u32 *, 0)) {
         var_r3 = 0;
         do {

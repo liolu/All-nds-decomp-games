@@ -8,8 +8,12 @@ extern M2C_UNK data_ov073_02230514;
 extern M2C_UNK data_ov073_02230580;
 
 void func_ov073_0222c664(s32 arg0, s32 arg1) {
-    struct { s32 w[3]; } sp18;
-    struct { s32 w[3]; } spC;
+    struct {
+        s32 w[3];
+    } sp18;
+    struct {
+        s32 w[3];
+    } spC;
     s32 temp_r4;
     s32 var_r1;
 
@@ -21,5 +25,5 @@ void func_ov073_0222c664(s32 arg0, s32 arg1) {
     } else {
         var_r1 = 0;
     }
-    func_ov073_0222b6ac(arg0, &sp18, &spC, *((M2C_UNK *)((s8 *)&data_ov073_022303a4 + (arg1 * 4))), 0, var_r1, 0);
+    func_ov073_0222b6ac(arg0, &sp18, &spC, *((M2C_UNK *) ((s8 *) &data_ov073_022303a4 + (arg1 * 4))), 0, var_r1, 0);
 }

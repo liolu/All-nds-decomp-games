@@ -8,8 +8,8 @@ s32 func_ov107_022294b4(void *arg0) {
     void *var_r0;
     void *var_r5;
 
-    var_r0 = arg0;
-    temp_r1 = M2C_FIELD(var_r0, s32 *, 0xD88);
+    var_r0   = arg0;
+    temp_r1  = M2C_FIELD(var_r0, s32 *, 0xD88);
     var_r4_2 = temp_r1;
     if (temp_r1 < 0x20) {
         var_r5 = var_r0 + (0x38 * temp_r1);

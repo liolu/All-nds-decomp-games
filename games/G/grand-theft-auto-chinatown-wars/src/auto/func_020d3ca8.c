@@ -19,7 +19,7 @@ void *func_020d3ca8(void *arg0, M2C_UNK arg1, M2C_UNK arg2, s32 arg3) {
     } else {
         var_r1 = 0;
     }
-    M2C_FIELD(arg0, s8 *, 0xA5) = var_r1;
+    M2C_FIELD(arg0, s8 *, 0xA5)  = var_r1;
     M2C_FIELD(arg0, s32 *, 0x9C) = (s32) *func_01ff95a0(&data_021726e0, M2C_FIELD(&data_021efbf4, u16 *, 0x2E));
     return arg0;
 }

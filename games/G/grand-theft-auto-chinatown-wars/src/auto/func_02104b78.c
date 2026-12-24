@@ -29,9 +29,10 @@ void func_02104b78(s32 arg0, s32 arg1) {
         } else {
             var_r6 = 0;
         }
-        sp8 = func_021095c4();
+        sp8     = func_021095c4();
         temp_r4 = func_02102d4c(M2C_FIELD((void *) func_021095c4(), s32 *, 0x20C));
-        M2C_FIELD(sp8, M2C_UNK (**)(s32, s32, s32, s32, s32, s32), 0x464)(arg0, 0, var_r6, var_r7, temp_r4, M2C_FIELD((void *) func_021095c4(), s32 *, 0x468));
+        M2C_FIELD(sp8, M2C_UNK(**)(s32, s32, s32, s32, s32, s32), 0x464)(arg0, 0, var_r6, var_r7, temp_r4,
+                                                                         M2C_FIELD((void *) func_021095c4(), s32 *, 0x468));
         func_02105614();
     }
 }

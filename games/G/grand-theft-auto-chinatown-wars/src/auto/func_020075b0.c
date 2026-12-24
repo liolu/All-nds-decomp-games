@@ -26,13 +26,13 @@ void func_020075b0(void *arg0) {
     }
     func_0213380c(0x40);
     M2C_FIELD(&data_021721b8, s32 *, 0) = (s32) (0x10 | (M2C_FIELD(&data_021721b8, s32 *, 0) & 0xFFCFFFEF));
-    temp_r0 = M2C_FIELD(arg0, void **, 0);
+    temp_r0                             = M2C_FIELD(arg0, void **, 0);
     if (temp_r0 != NULL) {
         func_02006270(temp_r0, 0);
     }
     func_02133cf8(8);
     M2C_FIELD(&data_021721b8, s32 *, 0x58) = (s32) (0x200010 | (M2C_FIELD(&data_021721b8, s32 *, 0x58) & 0xFFCFFFEF));
-    temp_r0_2 = M2C_FIELD(arg0, void **, 4);
+    temp_r0_2                              = M2C_FIELD(arg0, void **, 4);
     if (temp_r0_2 != NULL) {
         func_02006270(temp_r0_2, 1);
     }

@@ -6,7 +6,8 @@ M2C_UNK func_020ef638();         /* extern */
 
 void func_020f3fdc(void *arg0, s32 arg1) {
     if (!(0x90 & M2C_FIELD(arg0, u8 *, 0x5AE))) {
-        M2C_FIELD(arg0, s32 *, 0x57C) = (s32) (M2C_FIELD(arg0, s32 *, 0x57C) - func_01ff8a30(0x333, 1 << M2C_FIELD(arg0, u8 *, 0x40)));
+        M2C_FIELD(arg0, s32 *, 0x57C) =
+            (s32) (M2C_FIELD(arg0, s32 *, 0x57C) - func_01ff8a30(0x333, 1 << M2C_FIELD(arg0, u8 *, 0x40)));
         if ((s32) M2C_FIELD(arg0, s32 *, 0x57C) < 0) {
             M2C_FIELD(arg0, s32 *, 0x57C) = 0;
         }

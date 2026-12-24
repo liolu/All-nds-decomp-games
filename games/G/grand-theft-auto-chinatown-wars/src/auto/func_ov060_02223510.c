@@ -9,7 +9,7 @@ s32 func_ov060_02223510(void *arg0, s32 arg1) {
     void *var_r4;
     void *var_r5;
 
-    sp0 = arg0;
+    sp0    = arg0;
     var_r6 = 0;
     var_r4 = arg0;
     var_r5 = arg0 + 0x684;

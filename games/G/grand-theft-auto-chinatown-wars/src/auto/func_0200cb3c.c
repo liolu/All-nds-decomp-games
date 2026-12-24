@@ -10,8 +10,8 @@ void func_0200cb3c(s32 arg0, s32 arg1, s32 arg2) {
     u8 var_r5;
 
     var_r4 = 0;
-    sp0 = arg0;
-    sp4 = arg1;
+    sp0    = arg0;
+    sp4    = arg1;
     var_r5 = 0;
     do {
         temp_r6 = var_r5 * 4;

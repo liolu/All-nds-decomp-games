@@ -28,9 +28,10 @@ M2C_UNK *func_ov001_02212744(s32 *arg0) {
 block_5:
     if (func_0213f554(var_r4) != 0) {
         M2C_FIELD(data_ov001_0221d93c, void **, 0x1B144) = (void *) (data_ov001_0221d93c + 0x2C);
-        temp_r1 = M2C_FIELD(data_ov001_0221d93c, void **, 0x1B144);
-        if ((temp_r1 != NULL) && (func_0213f5a8(var_r4, temp_r1, 0x10000) != 0) && (func_0213f918(arg0, M2C_FIELD(data_ov001_0221d93c, void **, 0x1B144)) != 0)) {
-            var_r5 = (M2C_UNK *)1;
+        temp_r1                                          = M2C_FIELD(data_ov001_0221d93c, void **, 0x1B144);
+        if ((temp_r1 != NULL) && (func_0213f5a8(var_r4, temp_r1, 0x10000) != 0) &&
+            (func_0213f918(arg0, M2C_FIELD(data_ov001_0221d93c, void **, 0x1B144)) != 0)) {
+            var_r5 = (M2C_UNK *) 1;
         }
     }
     if (var_r4 == sp0) {

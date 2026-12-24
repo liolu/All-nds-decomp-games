@@ -22,8 +22,8 @@ void func_ov050_02224688(void *arg0) {
     s32 sp14[3];
     s32 sp0[5];
 
-    func_020a3818(sp2C, (M2C_UNK *)((s8 *)&data_ov050_0222a2b0 + (0xC * M2C_FIELD(arg0, s32 *, 0x2C))));
-    func_020a3818(sp20, (M2C_UNK *)((s8 *)&data_ov050_0222a25c + (0xC * M2C_FIELD(arg0, s32 *, 0x2C))));
+    func_020a3818(sp2C, (M2C_UNK *) ((s8 *) &data_ov050_0222a2b0 + (0xC * M2C_FIELD(arg0, s32 *, 0x2C))));
+    func_020a3818(sp20, (M2C_UNK *) ((s8 *) &data_ov050_0222a25c + (0xC * M2C_FIELD(arg0, s32 *, 0x2C))));
     if (func_020a4e30(&sp2C[2], 0) != 0) {
         func_02002010(&sp2C[2], 0x1E);
     }

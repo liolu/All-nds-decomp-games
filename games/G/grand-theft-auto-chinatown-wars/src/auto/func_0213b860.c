@@ -20,8 +20,8 @@ loop_1:
     var_r5 += 4;
     if (var_r4 >= 8) {
         var_r4_2 = 0;
-        var_r2 = 1;
-        var_r3 = 0;
+        var_r2   = 1;
+        var_r3   = 0;
         do {
             var_r4_2 += 1;
             var_r1 += ((arg0 >> var_r3) & 0xF) * var_r2;

@@ -4,5 +4,5 @@
 M2C_UNK func_02074f3c();                    /* extern */
 
 void func_0202df0c(void **arg0, s32 arg1) {
-    func_02074f3c(M2C_FIELD(*arg0, s32 (**)(), 0xA4)(arg0), arg1);
+    func_02074f3c(M2C_FIELD(*arg0, s32(**)(), 0xA4)(arg0), arg1);
 }

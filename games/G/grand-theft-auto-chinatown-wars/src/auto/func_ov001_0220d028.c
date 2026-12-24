@@ -19,7 +19,7 @@ void func_ov001_0220d028(s32 arg0) {
     func_ov001_022102cc();
     func_ov001_02204670();
     M2C_FIELD(&data_ov001_0221d8cc, u16 *, 4) = (u16) (M2C_FIELD(&data_ov001_0221d8cc, u16 *, 4) + 6);
-    temp_r0 = func_0213312c(M2C_FIELD(&data_ov001_0221d8cc, u16 *, 4), 0x1D);
+    temp_r0                                   = func_0213312c(M2C_FIELD(&data_ov001_0221d8cc, u16 *, 4), 0x1D);
     if (temp_r0 >= 6) {
         func_ov001_0220cc94();
         return;

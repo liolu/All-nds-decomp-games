@@ -4,13 +4,13 @@ struct VC0 {
     virtual void v();
 };
 extern "C" {
-M2C_UNK func_02016c68(...);                   
-M2C_UNK func_02016c80(...);                      
-s32 func_02016cd0(...);                          
-s32 func_020a74d8(...);                          
-M2C_UNK func_020abc14(...);           
-M2C_UNK func_020af454(...);                            
-M2C_UNK func_ov088_02224408(...);        
+M2C_UNK func_02016c68(...);
+M2C_UNK func_02016c80(...);
+s32 func_02016cd0(...);
+s32 func_020a74d8(...);
+M2C_UNK func_020abc14(...);
+M2C_UNK func_020af454(...);
+M2C_UNK func_ov088_02224408(...);
 
 void func_ov088_022243a0(s8 *arg0) {
     s32 sp0[2];

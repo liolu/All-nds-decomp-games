@@ -57,13 +57,13 @@ void func_ov000_02201968(s32 arg0) {
 
     var_r5 = arg0 + 0x34;
     var_r6 = 0;
-    sp4 = arg0;
-    sp1C = arg0;
+    sp4    = arg0;
+    sp1C   = arg0;
     var_r7 = 0;
     var_r4 = arg0 + 0x2C;
-    sp18 = var_r5;
-    sp14 = var_r5;
-    sp1C = arg0 + 0x1C;
+    sp18   = var_r5;
+    sp14   = var_r5;
+    sp1C   = arg0 + 0x1C;
 loop_1:
     if (var_r6 == 0) {
         var_r6 = 1;
@@ -112,7 +112,7 @@ loop_1:
                 }
             } else {
                 sp10 = 0;
-                spC = 0;
+                spC  = 0;
                 if (func_ov000_02201ce8(var_r4) == 0) {
                     func_020abcc4((s32) sp20, (s32) &data_021ec67c);
                     sp10 = 1;

@@ -6,5 +6,6 @@ void func_020b7d10(s32 arg0, s32 arg1) {
     void *temp_r0;
 
     temp_r0 = (void *) func_020a74bc(arg0);
-    M2C_FIELD(temp_r0, s32 *, 0x3D0) = (s32) ((M2C_FIELD(temp_r0, s32 *, 0x3D0) & 0xFFFFFBFF) | ((u32) (arg1 << 0x1F) >> 0x15));
+    M2C_FIELD(temp_r0, s32 *, 0x3D0) =
+        (s32) ((M2C_FIELD(temp_r0, s32 *, 0x3D0) & 0xFFFFFBFF) | ((u32) (arg1 << 0x1F) >> 0x15));
 }

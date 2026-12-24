@@ -11,26 +11,26 @@ s32 func_ov016_022223a0(s32 arg0, s32 arg1, s32 arg2) {
 
     var_r4 = 0;
     switch (arg1) {                                 /* switch 1; irregular */
-    case 3:                                         /* switch 1 */
-        var_r4 = 0xFA;
-        break;
-    case 2:                                         /* switch 1 */
-        var_r4 = 0x96;
-        break;
-    case 1:                                         /* switch 1 */
-        var_r4 = 0x64;
-        break;
+        case 3:                                         /* switch 1 */
+            var_r4 = 0xFA;
+            break;
+        case 2:                                         /* switch 1 */
+            var_r4 = 0x96;
+            break;
+        case 1:                                         /* switch 1 */
+            var_r4 = 0x64;
+            break;
     }
     switch (arg2) {                                 /* switch 2; irregular */
-    case 3:                                         /* switch 2 */
-        var_r4 -= 0xFA;
-        break;
-    case 2:                                         /* switch 2 */
-        var_r4 -= 0x96;
-        break;
-    case 1:                                         /* switch 2 */
-        var_r4 -= 0x64;
-        break;
+        case 3:                                         /* switch 2 */
+            var_r4 -= 0xFA;
+            break;
+        case 2:                                         /* switch 2 */
+            var_r4 -= 0x96;
+            break;
+        case 1:                                         /* switch 2 */
+            var_r4 -= 0x64;
+            break;
     }
     if (var_r4 < 0) {
         var_r4 = 0;

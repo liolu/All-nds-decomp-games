@@ -13,7 +13,7 @@ void func_ov161_02236410(void *arg0) {
     void *temp_r4;
 
     M2C_FIELD(arg0, s8 *, 0x109) = 1;
-    temp_r6 = data_027e06f8;
+    temp_r6                      = data_027e06f8;
     func_0208d708(temp_r6, M2C_FIELD(arg0, s32 *, 0x9C));
     temp_r4 = func_020aba0c();
     if (func_0203798c(temp_r6) != 0) {

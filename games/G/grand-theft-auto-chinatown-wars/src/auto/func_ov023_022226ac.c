@@ -1,7 +1,10 @@
 /* compiler: 2.0/sp1p6 -thumb */
 #include "m2c.h"
 
-typedef struct { s32 a; s32 b; } PAIR8;
+typedef struct {
+    s32 a;
+    s32 b;
+} PAIR8;
 M2C_UNK func_01fff558(); /* extern */
 M2C_UNK func_02002a58();                   /* extern */
 M2C_UNK func_020a83d0();         /* extern */
@@ -32,35 +35,35 @@ void func_ov023_022226ac(void *arg0) {
     func_020b61e8(&data_021ebfe2, 2, sp0);
     func_02002a58(sp0);
     M2C_FIELD(arg0, s32 *, 0x1C) = 0;
-    temp_r0 = M2C_FIELD(arg0, u32 *, 0x20);
+    temp_r0                      = M2C_FIELD(arg0, u32 *, 0x20);
     switch (temp_r0) {
-    case 1:
-        func_ov023_022250e4(arg0);
-        return;
-    case 2:
-        if (func_020b3e6c(&data_021ebff0, 0x21) == 0) {
-            func_020a83d0(&data_021ec7a8, 0x21, 1);
-            M2C_FIELD(arg0, s8 *, 0xEF0) = 1;
-        }
-        func_ov023_02224dcc(arg0);
-        return;
-    case 3:
-        func_ov023_02224904(arg0);
-        return;
-    case 4:
-        if (func_020b3e6c(&data_021ebff0, 0x21) == 1) {
-            func_020a83d0(&data_021ec7a8, 0x21, 2);
-            M2C_FIELD(arg0, s8 *, 0xEF0) = 1;
-        }
-        func_ov023_022244a4(arg0);
-        return;
-    case 5:
-        func_ov023_02223fdc(arg0);
-        return;
-    case 6:
-        func_ov023_02223a64(arg0);
+        case 1:
+            func_ov023_022250e4(arg0);
+            return;
+        case 2:
+            if (func_020b3e6c(&data_021ebff0, 0x21) == 0) {
+                func_020a83d0(&data_021ec7a8, 0x21, 1);
+                M2C_FIELD(arg0, s8 *, 0xEF0) = 1;
+            }
+            func_ov023_02224dcc(arg0);
+            return;
+        case 3:
+            func_ov023_02224904(arg0);
+            return;
+        case 4:
+            if (func_020b3e6c(&data_021ebff0, 0x21) == 1) {
+                func_020a83d0(&data_021ec7a8, 0x21, 2);
+                M2C_FIELD(arg0, s8 *, 0xEF0) = 1;
+            }
+            func_ov023_022244a4(arg0);
+            return;
+        case 5:
+            func_ov023_02223fdc(arg0);
+            return;
+        case 6:
+            func_ov023_02223a64(arg0);
         /* fallthrough */
-    default:
-        return;
+        default:
+            return;
     }
 }

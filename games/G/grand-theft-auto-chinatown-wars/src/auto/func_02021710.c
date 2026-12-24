@@ -4,5 +4,5 @@
 extern M2C_UNK data_027e06f8;
 
 s32 func_02021710(void *arg0) {
-    return *((M2C_UNK *)((s8 *)&data_027e06f8 + (M2C_FIELD(arg0, u8 *, 0x56) * 4)));
+    return *((M2C_UNK *) ((s8 *) &data_027e06f8 + (M2C_FIELD(arg0, u8 *, 0x56) * 4)));
 }

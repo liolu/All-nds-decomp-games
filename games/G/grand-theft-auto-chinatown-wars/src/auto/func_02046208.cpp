@@ -28,7 +28,7 @@ struct VC3 {
     virtual s32 v();
 };
 extern "C" {
-M2C_UNK func_02044878(...);           
+M2C_UNK func_02044878(...);
 extern M2C_UNK data_02178100;
 
 void func_02046208(s8 *arg0, s8 ****arg1) {
@@ -52,12 +52,13 @@ void func_02046208(s8 *arg0, s8 ****arg1) {
             if ((var_r5 == NULL) || ((((VC1 *) (var_r5))->v() - 0x37) != 0)) {
                 var_r5 = (s8 **) (NULL);
             }
-            if ((var_r4_2 == NULL) || (var_r5 == NULL) || (temp_r1 = *M2C_FIELD(var_r5, s32 **, 0x64), (temp_r1 == 0)) || (temp_r0 = *M2C_FIELD(var_r4_2, s32 **, 0x64), (temp_r0 == 0)) || (temp_r1 != temp_r0)) {
+            if ((var_r4_2 == NULL) || (var_r5 == NULL) || (temp_r1 = *M2C_FIELD(var_r5, s32 **, 0x64), (temp_r1 == 0)) ||
+                (temp_r0 = *M2C_FIELD(var_r4_2, s32 **, 0x64), (temp_r0 == 0)) || (temp_r1 != temp_r0)) {
                 goto block_17;
             }
         }
     } else {
-block_17:
+    block_17:
         func_02044878(arg0, arg1);
         ((VC0 *) (arg0))->v((s32) (0), (s32) (0));
     }

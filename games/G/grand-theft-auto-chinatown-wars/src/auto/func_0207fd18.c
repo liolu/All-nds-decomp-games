@@ -11,7 +11,7 @@ void func_0207fd18(void *arg0) {
         if ((temp_r1 != NULL) && (M2C_FIELD(temp_r1, u8 *, 0x4C) != 0)) {
             func_02074084((s32) arg0, (s32) temp_r1);
             temp_r0 = *M2C_FIELD(arg0, void ****, 0x24);
-            M2C_FIELD(*temp_r0, M2C_UNK (**)(void **, void *), 0x28)(temp_r0, arg0 + 0x30);
+            M2C_FIELD(*temp_r0, M2C_UNK(**)(void **, void *), 0x28)(temp_r0, arg0 + 0x30);
         }
         M2C_FIELD(arg0, s32 *, 0x20) = 5;
     }

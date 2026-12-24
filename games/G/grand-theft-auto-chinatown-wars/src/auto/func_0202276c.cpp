@@ -113,7 +113,10 @@ extern "C" {
 void func_02022ad8(...);
 extern M2C_UNK data_021de1d8;
 
-typedef struct { u32 _p : 1; u32 f : 1; } BF_u32_1_1;
+typedef struct {
+    u32 _p : 1;
+    u32 f : 1;
+} BF_u32_1_1;
 
 s32 func_0202276c(s32 arg0, s32 arg1) {
     s32 temp_r1;

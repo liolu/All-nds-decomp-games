@@ -17,7 +17,7 @@ void func_02069878(void) {
         }
         M2C_FIELD(&data_027e028c, s8 *, 0x1C) = 1;
         M2C_FIELD(&data_021e277c, s8 *, 0x1D) = 1;
-        M2C_FIELD(&data_021f034c, s8 *, 1) = 0;
+        M2C_FIELD(&data_021f034c, s8 *, 1)    = 0;
         func_020515b8((s32) &data_021e1a3c, 0x10, 0, 1, /* extra? */ 0, /* extra? */ 0);
     }
 }

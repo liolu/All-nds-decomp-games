@@ -15,7 +15,7 @@ void func_0200892c(s32 arg0, s32 arg1, s32 arg2) {
     func_02009a68(*(s32 *) ((s8 *) temp_r0 + temp_r4), 0, 0);
     temp_r0_2 = *(s32 *) ((s8 *) temp_r0 + temp_r4);
     if (temp_r0_2 != NULL) {
-        M2C_FIELD(*temp_r0_2, M2C_UNK (**)(), 4)(temp_r0_2);
+        M2C_FIELD(*temp_r0_2, M2C_UNK(**)(), 4)(temp_r0_2);
     }
     *(s32 *) ((s8 *) temp_r0 + temp_r4) = 0;
 }

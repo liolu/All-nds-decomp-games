@@ -35,10 +35,10 @@ void func_ov152_022353f8(void *arg0) {
         }
         M2C_FIELD(arg0, void **, 0xA8) = var_r0_2;
     }
-    temp_r2 = M2C_FIELD(arg0, void **, 0xA8);
+    temp_r2                        = M2C_FIELD(arg0, void **, 0xA8);
     M2C_FIELD(temp_r2, u8 *, 0x12) = (u8) (0xC | (M2C_FIELD(temp_r2, u8 *, 0x12) & 3));
-    sp1C = M2C_FIELD(&data_ov152_0223a360, s32 *, 0);
-    sp20 = M2C_FIELD(&data_ov152_0223a360, s32 *, 0x20);
+    sp1C                           = M2C_FIELD(&data_ov152_0223a360, s32 *, 0);
+    sp20                           = M2C_FIELD(&data_ov152_0223a360, s32 *, 0x20);
     func_0200be64(M2C_FIELD(arg0, void **, 0xA8), &sp20, &sp1C);
     func_0200c408(M2C_FIELD(arg0, void **, 0xA8), M2C_FIELD(arg0, s32 *, 0x98) - 4, M2C_FIELD(arg0, s32 *, 0x9C) + 0x100);
 }

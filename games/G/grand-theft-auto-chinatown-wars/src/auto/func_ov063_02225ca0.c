@@ -12,7 +12,7 @@ void func_ov063_02225ca0(void *arg0) {
     M2C_UNK sp0;
 
     func_020af454();
-    M2C_FIELD(arg0, s8 *, 0x108) = 1;
+    M2C_FIELD(arg0, s8 *, 0x108)  = 1;
     M2C_FIELD(arg0, s32 *, 0x11C) = -1;
     func_ov063_02225cf4(arg0 + 0x1C);
     if (func_ov063_02224834(arg0 + 0x1C) != 0) {

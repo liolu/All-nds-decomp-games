@@ -10,7 +10,8 @@ extern M2C_UNK data_021e2360;
 extern M2C_UNK data_021e273c;
 
 void func_0201f138(s32 arg0) {
-    if ((func_02052f40(&data_021e1a3c) != 0x1E) && (func_02052f40(&data_021e1a3c) != 0x1F) && (func_02052f40(&data_021e1a3c) != 0x23)) {
+    if ((func_02052f40(&data_021e1a3c) != 0x1E) && (func_02052f40(&data_021e1a3c) != 0x1F) &&
+        (func_02052f40(&data_021e1a3c) != 0x23)) {
         if (func_02052f40(&data_021e1a3c) >= 0x32) {
             func_0201f020(arg0, 0, 1);
             return;

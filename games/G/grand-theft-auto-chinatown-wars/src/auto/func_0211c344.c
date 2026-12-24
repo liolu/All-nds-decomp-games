@@ -24,7 +24,7 @@ s32 func_0211c344(void) {
         return 0;
     }
     if (func_0211c988(M2C_FIELD(&data_0216ee8c, s32 *, 8)) != 0) {
-loop_6:
+    loop_6:
         if ((s32) (M2C_FIELD(&data_021f2ca0, s32 *, 0x14) - M2C_FIELD(&data_021f2ca0, s32 *, 0xC)) < 0x80) {
             if ((s32) M2C_FIELD(&data_021f2ca0, s32 *, 0x14) < 0x100) {
                 M2C_FIELD(&data_021f2ca0, s32 *, 0x14) = 0x100;
@@ -38,20 +38,23 @@ loop_6:
             }
             goto block_12;
         }
-block_12:
-        temp_r0_2 = func_02111280(M2C_FIELD(&data_0216ee8c, s32 *, 8), M2C_FIELD(&data_021f2ca0, s32 *, 0x28) + M2C_FIELD(&data_021f2ca0, s32 *, 0xC), M2C_FIELD(&data_021f2ca0, s32 *, 0x14) - M2C_FIELD(&data_021f2ca0, s32 *, 0xC), 0);
+    block_12:
+        temp_r0_2 = func_02111280(M2C_FIELD(&data_0216ee8c, s32 *, 8),
+                                  M2C_FIELD(&data_021f2ca0, s32 *, 0x28) + M2C_FIELD(&data_021f2ca0, s32 *, 0xC),
+                                  M2C_FIELD(&data_021f2ca0, s32 *, 0x14) - M2C_FIELD(&data_021f2ca0, s32 *, 0xC), 0);
         if (temp_r0_2 <= 0) {
             func_0211c0f8();
             return 0;
         }
-        temp_r2 = M2C_FIELD(&data_021f2ca0, s32 *, 0xC) + temp_r0_2;
-        M2C_FIELD(&data_021f2ca0, s32 *, 0xC) = temp_r2;
+        temp_r2                                                           = M2C_FIELD(&data_021f2ca0, s32 *, 0xC) + temp_r0_2;
+        M2C_FIELD(&data_021f2ca0, s32 *, 0xC)                             = temp_r2;
         *(s8 *) ((s8 *) M2C_FIELD(&data_021f2ca0, s32 *, 0x28) + temp_r2) = 0;
         temp_r0_3 = func_0211ccac(M2C_FIELD(&data_021f2ca0, s32 *, 0x28), M2C_FIELD(&data_021f2ca0, s32 *, 0xC));
         if (temp_r0_3 == M2C_FIELD(&data_021f2ca0, s32 *, 0xC)) {
             var_r0 = 0;
         } else {
-            func_021438c4(M2C_FIELD(&data_021f2ca0, s32 *, 0x28), M2C_FIELD(&data_021f2ca0, s32 *, 0x28) + temp_r0_3, M2C_FIELD(&data_021f2ca0, s32 *, 0xC) - temp_r0_3);
+            func_021438c4(M2C_FIELD(&data_021f2ca0, s32 *, 0x28), M2C_FIELD(&data_021f2ca0, s32 *, 0x28) + temp_r0_3,
+                          M2C_FIELD(&data_021f2ca0, s32 *, 0xC) - temp_r0_3);
             var_r0 = M2C_FIELD(&data_021f2ca0, s32 *, 0xC) - temp_r0_3;
         }
         M2C_FIELD(&data_021f2ca0, s32 *, 0xC) = var_r0;

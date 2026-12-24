@@ -15,7 +15,7 @@ void func_ov087_02229558(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 a
     if (func_ov087_02226a08(arg0 + 0x1C) < 0x14) {
         func_ov087_02226cc8((s32) sp0);
         M2C_FIELD(sp0, s32 *, 4) = arg6;
-        (*(s32 *) sp0) = arg1;
+        (*(s32 *) sp0)           = arg1;
         func_02001c54((s32) sp8, arg2);
         func_02001c54((s32) sp14, arg4);
         M2C_FIELD(sp14, s32 *, 12) = arg3;

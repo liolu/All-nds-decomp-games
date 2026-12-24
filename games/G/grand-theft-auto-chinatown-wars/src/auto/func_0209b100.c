@@ -12,7 +12,7 @@ void func_0209b100(void *arg0) {
 
     if ((M2C_FIELD(arg0, u8 *, 0x680) != 0) && (func_0201856c(&data_021789e0, arg0 + 0x280) != 0)) {
         func_0201a038(&data_02178100, arg0 + 0x280);
-        var_r3 = 0;
+        var_r3                       = 0;
         M2C_FIELD(arg0, u8 *, 0x680) = (u8) (M2C_FIELD(arg0, u8 *, 0x680) - 1);
         if ((s32) M2C_FIELD(arg0, u8 *, 0x680) > 0) {
             var_r5 = arg0;

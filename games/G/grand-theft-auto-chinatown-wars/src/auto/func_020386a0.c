@@ -36,50 +36,53 @@ s32 func_020386a0(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
             return 0;
         }
         M2C_FIELD(temp_r0, s32 *, 0x1F0) = (s32) (M2C_FIELD(temp_r0, s32 *, 0x1F0) & ~0x80);
-        M2C_FIELD(temp_r0, u8 *, 0x210) = (u8) (M2C_FIELD(temp_r0, u8 *, 0x210) & ~0xC0);
+        M2C_FIELD(temp_r0, u8 *, 0x210)  = (u8) (M2C_FIELD(temp_r0, u8 *, 0x210) & ~0xC0);
         return 1;
     }
     if (arg3 != 0) {
         func_020f495c(arg1 + 0x380, 1, arg1);
     } else {
         switch (arg2) {                             /* irregular */
-        case 18:
-            func_020f495c(arg1 + 0x380, 1, arg1);
-            break;
-        case 4:
-            func_020f495c(arg1 + 0x380, 3, arg1);
-            break;
-        case 34:
-            func_020f495c(arg1 + 0x380, 3, arg1);
-            break;
-        case 7:
-            func_020f495c(arg1 + 0x380, 3, arg1);
-            break;
-        case 13:
-            if (func_020210d0(&data_021def20) == 1) {
-                var_r0 = 1;
-            } else if (func_020210d0(&data_021def20) == 2) {
-                var_r0 = 0;
-            } else if (func_01ff8a88(2) == 0) {
-                var_r0 = 1;
-            } else {
-                var_r0 = 0;
-            }
-            if (var_r0 != 0) {
-                M2C_FIELD(arg1, s32 *, 0x3D0) = (s32) (2 | M2C_FIELD(arg1, s32 *, 0x3D0));
+            case 18:
                 func_020f495c(arg1 + 0x380, 1, arg1);
-            } else {
-                func_020f495c(arg1 + 0x380, 9, arg1);
-            }
-            break;
-        default:
-            temp_r4_2 = func_01ff8a88(2);
-            if ((M2C_FIELD((M2C_FIELD(&data_021ede18, s32 *, 0x18) + (func_020711e4(M2C_FIELD(arg1, u8 *, 0x416), func_02021710(arg1)) * 0x138)), s32 *, 0x10C) == 1) || (temp_r4_2 == 0)) {
-                func_020f495c(arg1 + 0x380, 1, arg1);
-            } else {
+                break;
+            case 4:
                 func_020f495c(arg1 + 0x380, 3, arg1);
-            }
-            break;
+                break;
+            case 34:
+                func_020f495c(arg1 + 0x380, 3, arg1);
+                break;
+            case 7:
+                func_020f495c(arg1 + 0x380, 3, arg1);
+                break;
+            case 13:
+                if (func_020210d0(&data_021def20) == 1) {
+                    var_r0 = 1;
+                } else if (func_020210d0(&data_021def20) == 2) {
+                    var_r0 = 0;
+                } else if (func_01ff8a88(2) == 0) {
+                    var_r0 = 1;
+                } else {
+                    var_r0 = 0;
+                }
+                if (var_r0 != 0) {
+                    M2C_FIELD(arg1, s32 *, 0x3D0) = (s32) (2 | M2C_FIELD(arg1, s32 *, 0x3D0));
+                    func_020f495c(arg1 + 0x380, 1, arg1);
+                } else {
+                    func_020f495c(arg1 + 0x380, 9, arg1);
+                }
+                break;
+            default:
+                temp_r4_2 = func_01ff8a88(2);
+                if ((M2C_FIELD((M2C_FIELD(&data_021ede18, s32 *, 0x18) +
+                                (func_020711e4(M2C_FIELD(arg1, u8 *, 0x416), func_02021710(arg1)) * 0x138)),
+                               s32 *, 0x10C) == 1) ||
+                    (temp_r4_2 == 0)) {
+                    func_020f495c(arg1 + 0x380, 1, arg1);
+                } else {
+                    func_020f495c(arg1 + 0x380, 3, arg1);
+                }
+                break;
         }
     }
     return 1;

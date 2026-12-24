@@ -13,7 +13,8 @@ void func_ov047_02224088(s32 arg0) {
     s32 sp0[2];
 
     func_020af454();
-    if ((func_020a74d8(arg0 + 0x3C) != 0) && (func_020a6f30(arg0 + 0x3C) != 0) && (func_020a74d8(arg0 + 0x44) != 0) && (func_020a6f30(arg0 + 0x44) != 0)) {
+    if ((func_020a74d8(arg0 + 0x3C) != 0) && (func_020a6f30(arg0 + 0x3C) != 0) && (func_020a74d8(arg0 + 0x44) != 0) &&
+        (func_020a6f30(arg0 + 0x44) != 0)) {
         func_020ad194(arg0 + 0x3C);
         func_020b400c(sp0, arg0 + 0x44);
         func_020ac968(arg0 + 0x3C, sp0, 0x100000);

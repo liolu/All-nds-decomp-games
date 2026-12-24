@@ -18,13 +18,13 @@ void *func_02090d3c(void *arg0) {
     temp_r0 = func_01ff9590(&data_021e29c8, 0xC);
     if (temp_r0 != NULL) {
         M2C_FIELD(temp_r0, M2C_UNK **, 0) = &data_0215a30c;
-        temp_r0_2 = func_01ff9590(&data_027e00d4, 8);
+        temp_r0_2                         = func_01ff9590(&data_027e00d4, 8);
         if (temp_r0_2 != NULL) {
             M2C_FIELD(temp_r0_2, void **, 0) = temp_r0;
-            M2C_FIELD(temp_r0_2, s32 *, 4) = 0;
+            M2C_FIELD(temp_r0_2, s32 *, 4)   = 0;
         }
-        M2C_FIELD(temp_r0, void **, 4) = temp_r0_2;
-        M2C_FIELD(temp_r0_2, s32 *, 4) = (s32) (M2C_FIELD(temp_r0_2, s32 *, 4) + 1);
+        M2C_FIELD(temp_r0, void **, 4)    = temp_r0_2;
+        M2C_FIELD(temp_r0_2, s32 *, 4)    = (s32) (M2C_FIELD(temp_r0_2, s32 *, 4) + 1);
         M2C_FIELD(temp_r0, M2C_UNK **, 0) = &data_0215f8c4;
     }
     M2C_FIELD(temp_r0, u8 *, 9) = 4U;

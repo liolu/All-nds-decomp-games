@@ -18,7 +18,7 @@ s32 func_020a3294(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4) {
 
     if (func_020a8414((s32) &data_021ec7a8) != 0) {
         temp_r0 = func_020a8414((s32) &data_021ec7a8);
-        spC = temp_r0;
+        spC     = temp_r0;
         if (func_02005630(temp_r0, func_020a8474((s32) &data_021ec7a8, arg1)) != 0) {
             func_020a8424((s32) &data_021ec7a8);
             func_020a3bec(arg0, 0, 0xF0);
@@ -36,10 +36,10 @@ s32 func_020a3294(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4) {
         return 1;
     }
     if (arg3 != 0) {
-        M2C_FIELD(arg0, s8 *, 0x44) = 1;
+        M2C_FIELD(arg0, s8 *, 0x44)  = 1;
         M2C_FIELD(arg0, s32 *, 0x48) = arg1;
         M2C_FIELD(arg0, s32 *, 0x4C) = arg2;
-        M2C_FIELD(arg0, u8 *, 0x50) = (u8) arg4;
+        M2C_FIELD(arg0, u8 *, 0x50)  = (u8) arg4;
     }
     return 0;
 }

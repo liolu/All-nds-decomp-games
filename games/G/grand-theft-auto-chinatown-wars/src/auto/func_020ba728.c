@@ -11,7 +11,7 @@ s32 func_020ba728(s32 arg0, s32 arg1, s32 arg2) {
     s32 var_r4;
 
     var_r4 = 0;
-    sp0 = 0;
+    sp0    = 0;
 loop_1:
     func_020bff14(&data_021ebfe9, var_r4, &sp4, &sp0);
     if ((sp4 == 0) || (sp4 != arg1) || (var_r0 = sp0, (arg2 >= var_r0))) {

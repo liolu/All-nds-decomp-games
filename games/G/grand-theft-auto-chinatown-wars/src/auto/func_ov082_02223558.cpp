@@ -13,7 +13,7 @@ void func_ov082_02223558(s32 arg0) {
     if (func_020a74d8(arg0 + 0x3C) != 0) {
         if (M2C_FIELD(arg0, u8 *, 0x38) == 1) {
             func_020ad640(arg0 + 0x3C, 1);
-            func_020a7004(arg0 + 0x3C, 0, 0, 0,  0,  0,  0,  0,  0,  0);
+            func_020a7004(arg0 + 0x3C, 0, 0, 0, 0, 0, 0, 0, 0, 0);
         }
         ((VC0 *) (((s8 *) arg0 + 0x3C)))->v();
     }

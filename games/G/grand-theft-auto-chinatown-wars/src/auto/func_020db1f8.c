@@ -12,7 +12,7 @@ void func_020db1f8(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
     if ((arg2 == 0) || (func_020db3a8() < arg1)) {
         temp_r0 = func_020db3a8(arg0);
-        spC = temp_r0;
+        spC     = temp_r0;
         if (arg1 != temp_r0) {
             if (arg1 != func_020db3a8(arg0)) {
                 var_r0 = 1;

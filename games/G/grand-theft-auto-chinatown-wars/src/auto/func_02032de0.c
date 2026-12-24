@@ -8,7 +8,7 @@ void func_02032de0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     u8 temp_r2;
 
     func_02028e28((s32) &data_021e0cf4, (s32) M2C_FIELD(arg0, u8 *, 0x204), (s32) M2C_FIELD(arg0, u8 *, 0x205));
-    temp_r2 = (u8) arg1;
+    temp_r2                      = (u8) arg1;
     M2C_FIELD(arg0, u8 *, 0x165) = temp_r2;
     M2C_FIELD(arg0, u8 *, 0x166) = temp_r2;
     M2C_FIELD(arg0, u8 *, 0x185) = temp_r2;

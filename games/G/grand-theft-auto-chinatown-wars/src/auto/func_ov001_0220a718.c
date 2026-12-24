@@ -9,8 +9,8 @@ void func_ov001_0220a718(void) {
 
     if (M2C_FIELD(M2C_FIELD(&data_ov001_0221d8b8, void **, 4), u8 *, 0x56) != 0) {
         temp_r1 = ((func_0213312c(M2C_FIELD(&data_ov001_0221d8b8, u16 *, 2), 0x1C) - 0x32) << 0x10) & 0x01FF0000;
-        M2C_FIELD((void *)0x04000010, s32 *, 0) = temp_r1;
-        M2C_FIELD((void *)0x04000010, s32 *, 8) = temp_r1;
+        M2C_FIELD((void *) 0x04000010, s32 *, 0)                           = temp_r1;
+        M2C_FIELD((void *) 0x04000010, s32 *, 8)                           = temp_r1;
         M2C_FIELD(M2C_FIELD(&data_ov001_0221d8b8, void **, 4), u8 *, 0x56) = 0U;
     }
 }

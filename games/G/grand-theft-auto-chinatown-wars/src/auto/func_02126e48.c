@@ -6,19 +6,19 @@ s32 func_02126e48(void *arg0, s32 arg1, s32 arg2) {
         return -1;
     }
     switch (arg1) {                                 /* irregular */
-    case 3:
-        if (M2C_FIELD(arg0, s8 *, 0x72) == 1) {
-            return 0;
-        }
-        return 4;
-    case 4:
-        if (4 & arg2) {
-            M2C_FIELD(arg0, s8 *, 0x72) = 0;
-        } else {
-            M2C_FIELD(arg0, s8 *, 0x72) = 1;
-        }
+        case 3:
+            if (M2C_FIELD(arg0, s8 *, 0x72) == 1) {
+                return 0;
+            }
+            return 4;
+        case 4:
+            if (4 & arg2) {
+                M2C_FIELD(arg0, s8 *, 0x72) = 0;
+            } else {
+                M2C_FIELD(arg0, s8 *, 0x72) = 1;
+            }
         /* fallthrough */
-    default:
-        return 0;
+        default:
+            return 0;
     }
 }

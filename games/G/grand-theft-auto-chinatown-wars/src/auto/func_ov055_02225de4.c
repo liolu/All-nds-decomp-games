@@ -19,7 +19,7 @@ void func_ov055_02225de4(void *arg0) {
             if (func_ov055_02225e48() != 0) {
                 func_ov055_02225e60(temp_r6, var_r4);
                 M2C_FIELD(arg0, s32 *, 0x1B0) = func_ov055_02225e68();
-                var_r4 = M2C_FIELD(arg0, s32 *, 0x1AC);
+                var_r4                        = M2C_FIELD(arg0, s32 *, 0x1AC);
             }
             var_r4 += 1;
         } while (var_r4 < (s32) M2C_FIELD(arg0, s32 *, 0x1AC));

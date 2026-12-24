@@ -19,7 +19,7 @@ s32 func_0213e7d4(s32 arg0, s16 arg1, s16 arg2, s16 arg3, u16 arg4) {
         M2C_FIELD(sp0, s16 *, 4) = arg2;
         M2C_FIELD(sp0, s16 *, 6) = arg3;
         M2C_FIELD(sp0, u16 *, 8) = (u16) arg4;
-        var_r0 = func_0213cccc(sp0, 0xA);
+        var_r0                   = func_0213cccc(sp0, 0xA);
         if (var_r0 == 0) {
             var_r0 = 2;
         }

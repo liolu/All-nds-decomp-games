@@ -11,8 +11,8 @@ struct VC0 {
     virtual void v(s32, s32);
 };
 extern "C" {
-M2C_UNK func_020a6cf8(...);              
-s8 **func_020aa690(...);                             
+M2C_UNK func_020a6cf8(...);
+s8 **func_020aa690(...);
 
 void func_020aa5f0(s32 arg0, s32 arg1, s32 *arg2) {
     s32 sp4[3];
@@ -20,7 +20,7 @@ void func_020aa5f0(s32 arg0, s32 arg1, s32 *arg2) {
     s8 **temp_r5;
 
     (*(s32 *) sp0) = *arg2;
-    temp_r5 = (s8 **) (func_020aa690(arg0));
+    temp_r5        = (s8 **) (func_020aa690(arg0));
     func_020a6cf8(sp4, arg1);
     ((VC0 *) (temp_r5))->v((s32) (sp4), (s32) (sp0));
 }

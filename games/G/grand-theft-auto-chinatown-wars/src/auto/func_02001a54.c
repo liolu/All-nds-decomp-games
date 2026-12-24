@@ -9,9 +9,9 @@ void func_02001a54(s32 arg0, s32 arg1) {
     s32 temp_r6;
 
     func_01ff8160(arg0);
-    temp_r6 = func_01ff8114(arg1 + 0x4000);
-    temp_r0 = func_01ff8114(arg1);
-    temp_r1 = (s16) temp_r6;
+    temp_r6                   = func_01ff8114(arg1 + 0x4000);
+    temp_r0                   = func_01ff8114(arg1);
+    temp_r1                   = (s16) temp_r6;
     M2C_FIELD(arg0, s16 *, 0) = temp_r1;
     M2C_FIELD(arg0, s16 *, 6) = (s16) temp_r0;
     M2C_FIELD(arg0, s16 *, 2) = (s16) (0 - temp_r0);

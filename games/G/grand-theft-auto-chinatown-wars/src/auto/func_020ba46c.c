@@ -9,7 +9,7 @@ void func_020ba46c(void *arg0) {
     s32 var_r4;
     void *var_r5;
 
-    var_r4 = 0;
+    var_r4                       = 0;
     M2C_FIELD(arg0, s32 *, 0x50) = 0;
     if ((s32) M2C_FIELD(arg0, s32 *, 0x4C) > 0) {
         var_r5 = arg0;

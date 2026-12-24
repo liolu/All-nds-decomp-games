@@ -20,5 +20,5 @@ s32 func_020013d4(void *arg0, s32 arg1) {
             return temp_r0;
         }
     }
-    return M2C_FIELD(arg0, s32 (**)(void *, s32), 0xC)(arg0, arg1);
+    return M2C_FIELD(arg0, s32(**)(void *, s32), 0xC)(arg0, arg1);
 }

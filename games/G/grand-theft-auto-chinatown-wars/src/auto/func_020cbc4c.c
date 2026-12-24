@@ -25,7 +25,7 @@ loop_4:
             var_r4 = 7;
         }
         temp_r0 = M2C_FIELD((arg0 + (var_r4 * 4)), void ***, 0x14);
-        if ((temp_r0 != NULL) && (M2C_FIELD(*temp_r0, s32 (**)(), 0x24)(temp_r0) != 0)) {
+        if ((temp_r0 != NULL) && (M2C_FIELD(*temp_r0, s32(**)(), 0x24)(temp_r0) != 0)) {
             return var_r4;
         }
         goto block_17;
@@ -38,7 +38,7 @@ loop_4:
         var_r4 = 9;
     }
     temp_r0_2 = M2C_FIELD((arg0 + (var_r4 * 4)), void ***, 0x14);
-    if ((temp_r0_2 != NULL) && (M2C_FIELD(*temp_r0_2, s32 (**)(), 0x24)(temp_r0_2) != 0)) {
+    if ((temp_r0_2 != NULL) && (M2C_FIELD(*temp_r0_2, s32(**)(), 0x24)(temp_r0_2) != 0)) {
         return var_r4;
     }
 block_17:

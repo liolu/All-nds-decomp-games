@@ -41,10 +41,10 @@ void func_ov083_022236d8(s32 arg0) {
     s32 var_r4;
     s32 var_r4_2;
 
-    var_r4 = (s32) (0);
-    var_r7 = (s32 *) (&data_ov083_0222cdfc);
-    spC = (s32) (0);
-    sp8 = (M2C_UNK *) (&data_ov083_0222d300);
+    var_r4  = (s32) (0);
+    var_r7  = (s32 *) (&data_ov083_0222cdfc);
+    spC     = (s32) (0);
+    sp8     = (M2C_UNK *) (&data_ov083_0222d300);
     temp_r6 = (s32) (arg0 + 0x1C);
     do {
         if (spC == 0) {
@@ -70,13 +70,13 @@ void func_ov083_022236d8(s32 arg0) {
         }
         var_r4 += 1;
         var_r7 = (s32 *) ((s8 *) var_r7 + 4);
-        sp8 = (M2C_UNK *) ((s8 *) sp8 + 0xC);
+        sp8    = (M2C_UNK *) ((s8 *) sp8 + 0xC);
     } while (var_r4 < 0xC);
     var_r7_2 = (M2C_UNK *) (&data_ov083_0222cbc8);
-    var_r6 = (s32 *) (&data_ov083_0222c9b4);
+    var_r6   = (s32 *) (&data_ov083_0222c9b4);
     var_r4_2 = (s32) (0);
     do {
-        func_020bcfa0((s32) sp14, (s32) &data_021ebfe9, arg0 + 0x29C, 0,  1,  0);
+        func_020bcfa0((s32) sp14, (s32) &data_021ebfe9, arg0 + 0x29C, 0, 1, 0);
         func_020b785c(func_ov083_022239d4(arg0 + 0x28C, var_r4_2), (s32) sp14);
         func_02016c74((s32) sp14);
         func_020a3818((s32) sp34, (s32) var_r7_2);
@@ -84,7 +84,7 @@ void func_ov083_022236d8(s32 arg0) {
         func_020b40d4(func_ov083_022239d4(arg0 + 0x28C, var_r4_2), *var_r6);
         var_r4_2 += 1;
         var_r7_2 = (M2C_UNK *) ((s8 *) var_r7_2 + 0xC);
-        var_r6 = (s32 *) ((s8 *) var_r6 + 4);
+        var_r6   = (s32 *) ((s8 *) var_r6 + 4);
     } while (var_r4_2 < 2);
 }
 }

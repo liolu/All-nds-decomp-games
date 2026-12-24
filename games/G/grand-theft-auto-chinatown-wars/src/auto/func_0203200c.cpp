@@ -100,7 +100,8 @@ extern "C" {
 s32 func_02021710(...);
 void func_02033034(...);
 void func_0203200c(s8 *arg0, s32 arg1) {
-    if ((M2C_FIELD(arg0, u8 *, 0x218) != 0) && ((M2C_FIELD(arg0, u8 *, 0x204) != 0xA) || (((VC0 *) ((s8 **) func_02021710((s32) arg0)))->v() == 0))) {
+    if ((M2C_FIELD(arg0, u8 *, 0x218) != 0) &&
+        ((M2C_FIELD(arg0, u8 *, 0x204) != 0xA) || (((VC0 *) ((s8 **) func_02021710((s32) arg0)))->v() == 0))) {
         func_02033034((s32) arg0, arg1, (s32) M2C_FIELD(arg0, u8 *, 0x204), (s32) M2C_FIELD(arg0, u8 *, 0x205));
     }
 }

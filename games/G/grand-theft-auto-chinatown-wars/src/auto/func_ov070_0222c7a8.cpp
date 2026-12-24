@@ -1,36 +1,39 @@
 /* compiler: 2.0/sp1p6 -thumb */
 #include "m2c.h"
 extern "C" {
-M2C_UNK func_01fff558(...);    
-M2C_UNK func_02001970(...);              
-M2C_UNK func_02001c34(...); 
-M2C_UNK func_02001c44(...);                   
-M2C_UNK func_02001c54(...);        
-M2C_UNK func_02001ff8(...);        
-M2C_UNK func_02002008(...);              
-M2C_UNK func_02002a58(...);                   
-M2C_UNK func_02016c68(...);                   
-M2C_UNK func_020a4e24(...);                   
-M2C_UNK func_020a6e68(...);   
-M2C_UNK func_020a6f74(...);                    
-s32 func_020a74d8(...);                             
-M2C_UNK func_020a7650(...); 
-M2C_UNK func_020abc28(...);              
-M2C_UNK func_020abd84(...);               
-M2C_UNK func_020abdb8(...);                    
-M2C_UNK func_020abf34(...);                    
-M2C_UNK func_020ac7d0(...);               
-M2C_UNK func_020acb28(...);                    
-M2C_UNK func_020ad684(...);              
-M2C_UNK func_020ad6f0(...);              
-M2C_UNK func_020bceb8(...); 
-M2C_UNK func_020bd448(...); 
+M2C_UNK func_01fff558(...);
+M2C_UNK func_02001970(...);
+M2C_UNK func_02001c34(...);
+M2C_UNK func_02001c44(...);
+M2C_UNK func_02001c54(...);
+M2C_UNK func_02001ff8(...);
+M2C_UNK func_02002008(...);
+M2C_UNK func_02002a58(...);
+M2C_UNK func_02016c68(...);
+M2C_UNK func_020a4e24(...);
+M2C_UNK func_020a6e68(...);
+M2C_UNK func_020a6f74(...);
+s32 func_020a74d8(...);
+M2C_UNK func_020a7650(...);
+M2C_UNK func_020abc28(...);
+M2C_UNK func_020abd84(...);
+M2C_UNK func_020abdb8(...);
+M2C_UNK func_020abf34(...);
+M2C_UNK func_020ac7d0(...);
+M2C_UNK func_020acb28(...);
+M2C_UNK func_020ad684(...);
+M2C_UNK func_020ad6f0(...);
+M2C_UNK func_020bceb8(...);
+M2C_UNK func_020bd448(...);
 extern M2C_UNK data_021ebfe9;
 extern M2C_UNK data_021ec67c;
 extern M2C_UNK data_ov070_0222f0a0;
 extern M2C_UNK data_ov070_0222f140;
 
-typedef struct { s32 a; s32 b; } PAIR8;
+typedef struct {
+    s32 a;
+    s32 b;
+} PAIR8;
 void func_ov070_0222c7a8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 sp60[3];
     s32 sp54[3];

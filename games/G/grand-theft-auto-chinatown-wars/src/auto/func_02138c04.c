@@ -24,7 +24,7 @@ s32 func_02138c04(void *arg0) {
         }
         if (var_r1 != 0) {
             M2C_FIELD(arg0, s32 *, 0x1C) &= ~4;
-            var_r4 = M2C_FIELD(arg0, s32 *, 0x44);
+            var_r4                       = M2C_FIELD(arg0, s32 *, 0x44);
             M2C_FIELD(arg0, s32 *, 0x44) = 0;
             M2C_FIELD(arg0, s32 *, 0x2C) = (s32) M2C_FIELD(arg0, s32 *, 0x3C);
             M2C_FIELD(arg0, s32 *, 0x34) = (s32) M2C_FIELD(arg0, s32 *, 0x40);

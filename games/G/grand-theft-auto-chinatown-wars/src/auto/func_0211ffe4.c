@@ -11,7 +11,7 @@ void func_0211ffe4(s32 arg0) {
 
     var_r4 = 0;
     if (func_02110b90(data_021f335c) > 0) {
-loop_2:
+    loop_2:
         if (arg0 == func_02110b94(data_021f335c, var_r4)) {
             func_02110c3c(data_021f335c, var_r4);
             return;

@@ -4,7 +4,10 @@ struct VC0 {
     virtual void v();
 };
 extern "C" {
-typedef struct { s32 a; s32 b; } PAIR8;
+typedef struct {
+    s32 a;
+    s32 b;
+} PAIR8;
 s32 func_ov012_02221e4c(...);
 void func_020af480(...);
 void func_020ae0d8(...);
@@ -27,9 +30,9 @@ void func_ov012_02221d9c(s8 *arg0) {
             ((VC0 *) (((s8 *) arg0 + 0x3C)))->v();
         }
         if ((M2C_FIELD(arg0, s32 *, 0x590) - 1) == (M2C_FIELD(arg0, s32 *, 0x4C) + M2C_FIELD(arg0, s32 *, 0x48))) {
-            func_020a8364((s32) &data_021ec7a8, 0x4CF, 0, 0xD2,  1,  1,  1,  1);
+            func_020a8364((s32) &data_021ec7a8, 0x4CF, 0, 0xD2, 1, 1, 1, 1);
         } else {
-            func_020a8364((s32) &data_021ec7a8, 0x4C3, 0, 0xD2,  1,  1,  1,  1);
+            func_020a8364((s32) &data_021ec7a8, 0x4C3, 0, 0xD2, 1, 1, 1, 1);
         }
         func_020af480((s32) arg0, *(PAIR8 *) (&data_ov012_02224388));
     }

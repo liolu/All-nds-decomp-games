@@ -89,6 +89,6 @@ s32 func_020ec00c(s32 arg0, s32 arg1) {
     if (arg1 == M2C_FIELD(arg0, s32 *, 4)) {
         return (s32) (0);
     }
-    return (s32) (((VC0 *) ((M2C_UNK *)arg1))->v());
+    return (s32) (((VC0 *) ((M2C_UNK *) arg1))->v());
 }
 }

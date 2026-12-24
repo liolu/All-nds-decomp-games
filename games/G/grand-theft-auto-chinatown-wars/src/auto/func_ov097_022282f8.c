@@ -19,7 +19,7 @@ void func_ov097_022282f8(void *arg0) {
     if (func_ov097_022280b8() != 0) {
         func_020b7cc0(arg0 + 0x38, 0xFF);
         if (func_020a77c0(arg0 + 0x38) == 0xA) {
-            temp_r0 = M2C_FIELD(arg0, s32 *, 0x4C) - 0x28;
+            temp_r0                      = M2C_FIELD(arg0, s32 *, 0x4C) - 0x28;
             M2C_FIELD(arg0, s32 *, 0x4C) = temp_r0;
             if (temp_r0 < 0) {
                 M2C_FIELD(arg0, s32 *, 0x4C) = 0;

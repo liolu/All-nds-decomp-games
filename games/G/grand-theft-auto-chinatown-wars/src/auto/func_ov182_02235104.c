@@ -13,7 +13,7 @@ void func_ov182_02235104(void *arg0) {
         M2C_FIELD(arg0, s8 *, 0xB8) = 1;
         func_0200c420(M2C_FIELD(arg0, s32 *, 0xB0));
         M2C_FIELD(arg0, s32 *, 0xBC) = 0x1E;
-        M2C_FIELD(arg0, s8 *, 0xC0) = 1;
+        M2C_FIELD(arg0, s8 *, 0xC0)  = 1;
         func_ov182_022354a0(arg0);
     }
 }

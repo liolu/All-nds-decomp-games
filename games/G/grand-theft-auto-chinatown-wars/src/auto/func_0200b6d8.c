@@ -5,7 +5,7 @@ extern M2C_UNK data_02158cb4;
 
 void func_0200b6d8(void *arg0) {
     M2C_FIELD(arg0, M2C_UNK **, 0) = &data_02158cb4;
-    M2C_FIELD(arg0, s16 *, 4) = 0;
-    M2C_FIELD(arg0, s16 *, 6) = 0;
-    M2C_FIELD(arg0, s16 *, 8) = 0;
+    M2C_FIELD(arg0, s16 *, 4)      = 0;
+    M2C_FIELD(arg0, s16 *, 6)      = 0;
+    M2C_FIELD(arg0, s16 *, 8)      = 0;
 }

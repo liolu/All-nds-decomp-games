@@ -19,6 +19,6 @@ void func_0211c0f8(void) {
         func_02111970();
         M2C_FIELD(&data_021f2ca0, s32 *, 0x28) = 0;
         M2C_FIELD(&data_021f2ca0, s32 *, 0x14) = 0;
-        M2C_FIELD(&data_021f2ca0, s32 *, 0xC) = 0;
+        M2C_FIELD(&data_021f2ca0, s32 *, 0xC)  = 0;
     }
 }

@@ -10,12 +10,12 @@ struct VC2 {
     virtual void v();
 };
 extern "C" {
-s32 func_020a6f30(...);                 
-M2C_UNK func_020a72ac(...);        
-s32 func_020a74d8(...);                 
-s32 func_020a74f0(...);                 
-s32 func_020aa570(...);                             
-M2C_UNK func_020af454(...);                            
+s32 func_020a6f30(...);
+M2C_UNK func_020a72ac(...);
+s32 func_020a74d8(...);
+s32 func_020a74f0(...);
+s32 func_020aa570(...);
+M2C_UNK func_020af454(...);
 
 void func_ov087_02224370(s8 *arg0) {
     s32 var_r4;

@@ -13,7 +13,7 @@ s32 func_ov038_022242a4(void *arg0) {
     s32 sp0[2];
     s32 temp_r4;
 
-    func_020abcc4(sp8, (M2C_UNK *)((s8 *)&data_021ec67c + (M2C_FIELD(arg0, s32 *, 0xA8) * 8)));
+    func_020abcc4(sp8, (M2C_UNK *) ((s8 *) &data_021ec67c + (M2C_FIELD(arg0, s32 *, 0xA8) * 8)));
     func_020b7848(sp0, sp8);
     temp_r4 = func_ov038_02222b8c(func_ov038_022211e0(arg0 + 0x1C), sp0);
     func_02016c74(sp0);

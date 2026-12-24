@@ -11,5 +11,5 @@ void func_0201d69c(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
         var_r0 = func_0201d560(var_r0, arg1, arg2, arg3, /* extra? */ arg4);
     }
     *(s32 *) ((s8 *) arg0 + (arg1 * 4)) = var_r0;
-    M2C_FIELD(arg0, u8 *, 0x20) = (u8) (M2C_FIELD(arg0, u8 *, 0x20) + 1);
+    M2C_FIELD(arg0, u8 *, 0x20)         = (u8) (M2C_FIELD(arg0, u8 *, 0x20) + 1);
 }

@@ -6,7 +6,7 @@ extern M2C_UNK data_021e0e00;
 
 s32 func_020f4794(s32 arg0) {
     func_020e186c(arg0);
-    *(M2C_UNK *)arg0 = (s32) M2C_FIELD(&data_021e0e00, s32 *, 0);
+    *(M2C_UNK *) arg0                   = (s32) M2C_FIELD(&data_021e0e00, s32 *, 0);
     M2C_FIELD(&data_021e0e00, s32 *, 0) = arg0;
     M2C_FIELD(&data_021e0e00, u16 *, 4) += 1;
     return arg0;

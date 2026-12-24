@@ -24,13 +24,14 @@ void func_ov083_02225e94(s32 arg0) {
     s32 temp_r7;
     s32 var_r5;
 
-    sp0 = (s32) (arg0);
-    var_r5 = (s32) (0);
+    sp0     = (s32) (arg0);
+    var_r5  = (s32) (0);
     temp_r4 = (s32) (arg0 + 0x1C);
     temp_r6 = (s32) (arg0 + 0x64);
-    sp0 = (s32) (arg0 + 0x44);
+    sp0     = (s32) (arg0 + 0x44);
     do {
-        if ((func_020a74d8(func_ov083_02225e38(temp_r4, var_r5)) != 0) && (func_020a6f30(func_ov083_02225e38(temp_r4, var_r5)) != 0) && (func_020a74d8(temp_r6) != 0)) {
+        if ((func_020a74d8(func_ov083_02225e38(temp_r4, var_r5)) != 0) &&
+            (func_020a6f30(func_ov083_02225e38(temp_r4, var_r5)) != 0) && (func_020a74d8(temp_r6) != 0)) {
             func_020a6cf8((s32) sp24, func_ov083_02225e38(temp_r4, var_r5));
             func_020a6cf8((s32) sp18, temp_r6);
             func_ov083_02223a88((s32) sp8, (s32) sp24, (s32) sp18);

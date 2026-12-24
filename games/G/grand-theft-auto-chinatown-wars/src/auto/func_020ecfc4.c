@@ -8,6 +8,6 @@ void func_020ecfc4(s32 arg0, s32 arg1) {
     s32 temp_r4;
 
     temp_r4 = arg0 + 0x3DE;
-    func_020e604c((s32) &data_021edeb0, (s32) *(s8 *) ((s8 *) temp_r4 + arg1));
+    func_020e604c((s32) &data_021edeb0, (s32) * (s8 *) ((s8 *) temp_r4 + arg1));
     *(s8 *) ((s8 *) temp_r4 + arg1) = -1;
 }

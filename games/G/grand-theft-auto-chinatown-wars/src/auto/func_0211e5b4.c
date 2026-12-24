@@ -19,20 +19,20 @@ void func_0211e5b4(void *arg0, void *arg1, s32 arg2) {
     void *temp_r0_2;
 
     temp_r7 = M2C_FIELD(arg1, s32 *, 4);
-    sp4 = M2C_FIELD(arg1, s32 *, 0);
-    var_r5 = 0;
+    sp4     = M2C_FIELD(arg1, s32 *, 0);
+    var_r5  = 0;
     func_02110c70(M2C_FIELD(arg0, s32 *, 0x5C), arg2);
     temp_r0 = func_02110b90(M2C_FIELD(arg0, s32 *, 0x5C));
-    var_r4 = 0;
-    sp0 = temp_r0;
+    var_r4  = 0;
+    sp0     = temp_r0;
     if (temp_r0 > 0) {
         do {
             temp_r0_2 = func_02110b94(M2C_FIELD(arg0, s32 *, 0x5C), var_r4);
-            temp_r2 = M2C_FIELD(temp_r0_2, s32 *, 0);
+            temp_r2   = M2C_FIELD(temp_r0_2, s32 *, 0);
             if (temp_r2 > sp4) {
-                temp_r1 = temp_r2 - temp_r7;
+                temp_r1                        = temp_r2 - temp_r7;
                 M2C_FIELD(temp_r0_2, s32 *, 0) = temp_r1;
-                temp_r0_3 = temp_r1 + M2C_FIELD(temp_r0_2, s32 *, 4);
+                temp_r0_3                      = temp_r1 + M2C_FIELD(temp_r0_2, s32 *, 4);
                 if (var_r5 <= temp_r0_3) {
                     var_r5 = temp_r0_3;
                 }

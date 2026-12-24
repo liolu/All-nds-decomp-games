@@ -1,34 +1,34 @@
 /* compiler: 2.0/sp1p6 -thumb */
 #include "m2c.h"
 extern "C" {
-M2C_UNK func_02001c44(...);                      
-M2C_UNK func_020028e8(...);                      
-M2C_UNK func_020a14b8(...);                      
-M2C_UNK func_020a243c(...);                      
-M2C_UNK func_020a2a28(...);                      
-M2C_UNK func_020a2a3c(...);            
-M2C_UNK func_020aa740(...);                      
-M2C_UNK func_020af2dc(...);                            
-M2C_UNK func_020b8d1c(...);                      
-M2C_UNK func_ov073_0222e808(...);                
-M2C_UNK func_ov073_0222e858(...);                
-M2C_UNK func_ov073_0222e908(...);                
-M2C_UNK func_ov073_0222e9a8(...);                
-M2C_UNK func_ov073_0222e9ec(...);                
-M2C_UNK func_ov073_0222ea54(...);                
-M2C_UNK func_ov073_0222ec28(...);                
-M2C_UNK func_ov073_0222ec78(...);                
-M2C_UNK func_ov073_0222ecb4(...);                
-M2C_UNK func_ov073_0222edb4(...);                
-M2C_UNK func_ov073_0222eeb0(...);                
-M2C_UNK func_ov073_0222ef28(...);                
-M2C_UNK func_ov073_0222efb0(...);                
-M2C_UNK func_ov073_0222f0e8(...);                
-M2C_UNK func_ov073_0222f124(...);                
-M2C_UNK func_ov073_0222f160(...);                
-M2C_UNK func_ov073_0222f19c(...);                
-M2C_UNK func_ov073_0222f220(...);                
-M2C_UNK func_ov073_0222f2e8(...);                
+M2C_UNK func_02001c44(...);
+M2C_UNK func_020028e8(...);
+M2C_UNK func_020a14b8(...);
+M2C_UNK func_020a243c(...);
+M2C_UNK func_020a2a28(...);
+M2C_UNK func_020a2a3c(...);
+M2C_UNK func_020aa740(...);
+M2C_UNK func_020af2dc(...);
+M2C_UNK func_020b8d1c(...);
+M2C_UNK func_ov073_0222e808(...);
+M2C_UNK func_ov073_0222e858(...);
+M2C_UNK func_ov073_0222e908(...);
+M2C_UNK func_ov073_0222e9a8(...);
+M2C_UNK func_ov073_0222e9ec(...);
+M2C_UNK func_ov073_0222ea54(...);
+M2C_UNK func_ov073_0222ec28(...);
+M2C_UNK func_ov073_0222ec78(...);
+M2C_UNK func_ov073_0222ecb4(...);
+M2C_UNK func_ov073_0222edb4(...);
+M2C_UNK func_ov073_0222eeb0(...);
+M2C_UNK func_ov073_0222ef28(...);
+M2C_UNK func_ov073_0222efb0(...);
+M2C_UNK func_ov073_0222f0e8(...);
+M2C_UNK func_ov073_0222f124(...);
+M2C_UNK func_ov073_0222f160(...);
+M2C_UNK func_ov073_0222f19c(...);
+M2C_UNK func_ov073_0222f220(...);
+M2C_UNK func_ov073_0222f2e8(...);
 extern M2C_UNK data_ov073_02231790;
 
 M2C_UNK **func_ov073_0222e650(M2C_UNK **arg0) {

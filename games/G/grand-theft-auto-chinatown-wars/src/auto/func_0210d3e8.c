@@ -12,12 +12,12 @@ s32 func_0210d3e8(void) {
     var_r4 = func_0210cdf4();
     func_0210cd64(0x10);
     switch (var_r4) {                               /* irregular */
-    case 7:
-        var_r4 = func_0210d414();
-        break;
-    case 8:
-        var_r4 = func_0210d4e0();
-        break;
+        case 7:
+            var_r4 = func_0210d414();
+            break;
+        case 8:
+            var_r4 = func_0210d4e0();
+            break;
     }
     return var_r4;
 }

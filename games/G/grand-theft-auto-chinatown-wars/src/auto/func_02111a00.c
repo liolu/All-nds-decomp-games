@@ -36,11 +36,11 @@ void func_02111a00(s32 arg0) {
         var_r0 = sp0;
     }
     if (func_02111984(var_r0, 0x6CFC, &data_021f2b80) != 0) {
-        temp_r0 = func_021111ec(2, 2, 0);
+        temp_r0                             = func_021111ec(2, 2, 0);
         M2C_FIELD(&data_021f2b78, s32 *, 4) = temp_r0;
         if (temp_r0 != -1) {
             M2C_FIELD(&data_021f2b78, s8 *, 0x10) = 9;
-            temp_r0_2 = func_02145300(arg0);
+            temp_r0_2                             = func_02145300(arg0);
             func_021438a8(&data_021f2b8d, arg0, temp_r0_2 + 1);
             M2C_FIELD(&data_021f2b78, s32 *, 0x50) = (s32) (temp_r0_2 + 6);
             func_021119cc();

@@ -16,8 +16,8 @@ s32 func_ov001_021ff38c(s32 arg0, s32 arg1, s32 arg2, s8 *arg3, s16 *arg4, s16 *
     s32 sp0[1];
     s32 temp_r0;
 
-    *arg3 = func_ov001_021ff560(arg0, arg2);
-    temp_r0 = func_ov001_021fd740(arg2);
+    *arg3                    = func_ov001_021ff560(arg0, arg2);
+    temp_r0                  = func_ov001_021fd740(arg2);
     M2C_FIELD(sp4, s32 *, 8) = temp_r0;
     if (temp_r0 == 0) {
         return -1;

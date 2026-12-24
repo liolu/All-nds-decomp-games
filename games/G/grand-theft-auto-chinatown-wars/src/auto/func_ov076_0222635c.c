@@ -38,9 +38,9 @@ void *func_ov076_0222635c(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x70) = 0x7F;
     M2C_FIELD(arg0, s32 *, 0x74) = func_020b780c(0x32);
     M2C_FIELD(arg0, s32 *, 0x78) = 0xC;
-    M2C_FIELD(arg0, s8 *, 0x7C) = 1;
-    M2C_FIELD(arg0, s8 *, 0x7D) = 0;
-    M2C_FIELD(arg0, s8 *, 0xA8) = 0;
+    M2C_FIELD(arg0, s8 *, 0x7C)  = 1;
+    M2C_FIELD(arg0, s8 *, 0x7D)  = 0;
+    M2C_FIELD(arg0, s8 *, 0xA8)  = 0;
     M2C_FIELD(arg0, s32 *, 0xAC) = 0;
     M2C_FIELD(arg0, s32 *, 0xB0) = 0;
     M2C_FIELD(arg0, s32 *, 0xB4) = 0;

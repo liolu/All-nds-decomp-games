@@ -24,7 +24,7 @@ void func_ov082_02222f54(s32 arg0) {
     func_020af454(arg0);
     func_020a8454((s32) &data_021ec7a8);
     func_020a6cf8((s32) spC, (s32) &data_021ec67c);
-    func_020b439c((s32) &data_021ebfe8, 0x303, 0x64, 0x258,  spC,  0,  1);
+    func_020b439c((s32) &data_021ebfe8, 0x303, 0x64, 0x258, spC, 0, 1);
     if (func_020aa570(arg0 + 0x44) != 0) {
         ((VC1 *) (((s8 *) arg0 + 0x44)))->v();
     }

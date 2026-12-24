@@ -14,7 +14,7 @@ void func_ov118_0223baa8(void *arg0) {
     s32 temp_r1_7;
 
     M2C_FIELD(arg0, s8 *, 0x9E4) = 0;
-    temp_r1 = M2C_FIELD(arg0, s32 *, 0x9C0);
+    temp_r1                      = M2C_FIELD(arg0, s32 *, 0x9C0);
     if (temp_r1 != 0) {
         func_02007ac4((s32) &data_027e0118, temp_r1, 0);
         M2C_FIELD(arg0, s32 *, 0x9C0) = 0;

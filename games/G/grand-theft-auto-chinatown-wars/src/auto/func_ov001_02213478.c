@@ -11,7 +11,7 @@ u16 func_ov001_02213478(u16 arg0) {
     s32 temp_r0;
     u16 var_r4;
 
-    var_r4 = arg0;
+    var_r4  = arg0;
     temp_r0 = func_0213d318();
     if (temp_r0 == 0x8000) {
         func_ov001_02212e7c(3);

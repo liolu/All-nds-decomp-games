@@ -11,7 +11,7 @@ void func_020a1eb8(s32 *arg0, s32 arg1) {
     s32 temp_r6;
     s32 var_r4;
 
-    temp_r6 = *((M2C_UNK *)((s8 *)&data_027e06f8 + (*arg0 * 4)));
+    temp_r6 = *((M2C_UNK *) ((s8 *) &data_027e06f8 + (*arg0 * 4)));
     func_02044b54(sp0, 0, 0, 2);
     var_r4 = 0;
     if (arg1 > 0) {

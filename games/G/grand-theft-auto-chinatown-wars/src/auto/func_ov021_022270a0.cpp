@@ -4,32 +4,32 @@ struct VC0 {
     virtual void v();
 };
 extern "C" {
-s32 func_020a1988(...);                             
-M2C_UNK func_020a1ac4(...);               
-M2C_UNK func_020a239c(...);                    
-s32 func_020a6f30(...);                       
-M2C_UNK func_020a6ff0(...);                   
-M2C_UNK func_020a719c(...);              
-M2C_UNK func_020a72ac(...);              
-s32 func_020a74d8(...);                       
-s32 func_020a7508(...);                       
-M2C_UNK func_020a86d0(...);                   
-M2C_UNK func_020a86d8(...);           
-s32 func_020aa570(...);                 
-M2C_UNK func_020abd84(...);       
-M2C_UNK func_020abdb8(...);              
-M2C_UNK func_020abf34(...);              
-M2C_UNK func_020abffc(...);    
-M2C_UNK func_020ac030(...);              
-M2C_UNK func_020ac084(...);                   
-M2C_UNK func_020ac094(...);               
-M2C_UNK func_020ad884(...);              
-M2C_UNK func_020aeedc(...);              
-M2C_UNK func_020af454(...);                      
-M2C_UNK func_020b4580(...);              
-s32 func_020b5ac8(...);                          
-M2C_UNK func_020be378(...);    
-M2C_UNK func_020c12e0(...);                         
+s32 func_020a1988(...);
+M2C_UNK func_020a1ac4(...);
+M2C_UNK func_020a239c(...);
+s32 func_020a6f30(...);
+M2C_UNK func_020a6ff0(...);
+M2C_UNK func_020a719c(...);
+M2C_UNK func_020a72ac(...);
+s32 func_020a74d8(...);
+s32 func_020a7508(...);
+M2C_UNK func_020a86d0(...);
+M2C_UNK func_020a86d8(...);
+s32 func_020aa570(...);
+M2C_UNK func_020abd84(...);
+M2C_UNK func_020abdb8(...);
+M2C_UNK func_020abf34(...);
+M2C_UNK func_020abffc(...);
+M2C_UNK func_020ac030(...);
+M2C_UNK func_020ac084(...);
+M2C_UNK func_020ac094(...);
+M2C_UNK func_020ad884(...);
+M2C_UNK func_020aeedc(...);
+M2C_UNK func_020af454(...);
+M2C_UNK func_020b4580(...);
+s32 func_020b5ac8(...);
+M2C_UNK func_020be378(...);
+M2C_UNK func_020c12e0(...);
 extern M2C_UNK data_021ebfe8;
 extern M2C_UNK data_021ebfe9;
 extern M2C_UNK data_021ec67c;
@@ -74,7 +74,7 @@ void func_ov021_022270a0(s8 *arg0) {
     func_020aeedc(&data_021ec67c, 1);
     func_020a1ac4(func_020a1988(0), 1, 1);
     func_020a239c(func_020a1988(0), 0);
-    var_r6 = (s32) (0);
+    var_r6   = (s32) (0);
     var_r4_2 = (s8 *) ((s8 *) (arg0 + 0x2108));
     do {
         if (func_020aa570(var_r4_2) != 0) {
@@ -160,7 +160,7 @@ void func_ov021_022270a0(s8 *arg0) {
             func_020a6ff0(&data_021ec67c);
         }
         if (func_020a6f30(&data_021ec67c) != 0) {
-            (*(s32 *) sp0) = 0x4B9D99;
+            (*(s32 *) sp0)           = 0x4B9D99;
             M2C_FIELD(sp0, s32 *, 4) = (s32) (0xFFEA207B);
             M2C_FIELD(sp0, s32 *, 8) = (s32) (0);
             func_020abd84(&data_021ec67c, sp0, 1);

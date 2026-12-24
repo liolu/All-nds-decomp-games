@@ -19,10 +19,11 @@ s32 func_0211472c(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     void *temp_r0_3;
     void *temp_r1;
 
-    sp0 = arg3;
+    sp0    = arg3;
     var_r4 = func_02118e5c(arg0, arg1);
     if (var_r4 == 0) {
-        if ((func_0211952c(arg0, arg1, (s32) &sp4) == 0) || (temp_r0_3 = M2C_FIELD(sp4, void **, 0xC), (temp_r0_3 == NULL)) || (M2C_FIELD(temp_r0_3, u16 *, 0x20) == 0)) {
+        if ((func_0211952c(arg0, arg1, (s32) &sp4) == 0) || (temp_r0_3 = M2C_FIELD(sp4, void **, 0xC), (temp_r0_3 == NULL)) ||
+            (M2C_FIELD(temp_r0_3, u16 *, 0x20) == 0)) {
             if (arg4 == 0xB00) {
                 return 3;
             }
@@ -45,7 +46,7 @@ s32 func_0211472c(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
         }
         goto block_22;
     }
-    if ((*(M2C_UNK *)var_r4 == 0x6A) && (func_0211952c(arg0, arg1, (s32) &sp4) != 0)) {
+    if ((*(M2C_UNK *) var_r4 == 0x6A) && (func_0211952c(arg0, arg1, (s32) &sp4) != 0)) {
         temp_r1 = M2C_FIELD(sp4, void **, 0xC);
         if (temp_r1 != NULL) {
             M2C_FIELD(temp_r1, s16 *, 0x20) = 0;

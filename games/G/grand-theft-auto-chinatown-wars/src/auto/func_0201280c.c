@@ -13,7 +13,7 @@ void func_0201280c(void *arg0) {
         if (M2C_FIELD(var_r5, s32 *, 0x2B30) != 0) {
             func_0201206c(arg0, M2C_FIELD(var_r5, s32 *, 0x2B34));
             M2C_FIELD(var_r5, s32 *, 0x2B30) = 0;
-            M2C_FIELD(var_r5, s8 *, 0x2B3C) = 0;
+            M2C_FIELD(var_r5, s8 *, 0x2B3C)  = 0;
             M2C_FIELD(var_r5, s32 *, 0x2B34) = -1;
         }
         var_r4 += 1;

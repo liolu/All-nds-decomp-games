@@ -11,7 +11,7 @@ void func_ov152_02237be0(s32 arg0) {
     void *temp_r0;
     void *temp_r4;
 
-    temp_r4 = *((M2C_UNK *)((s8 *)&data_027e06f8 + (data_027e06f4 * 4))) + 0xDE8;
+    temp_r4 = *((M2C_UNK *) ((s8 *) &data_027e06f8 + (data_027e06f4 * 4))) + 0xDE8;
     if (M2C_FIELD(temp_r4, u8 *, 0xB) == 0) {
         var_r1 = 1;
     } else {

@@ -7,7 +7,7 @@ s32 *func_ov045_02225314(s32 *arg0, s32 arg1) {
     s32 temp_r0;
 
     temp_r0 = func_ov045_0222109c(arg1);
-    *arg0 = temp_r0;
+    *arg0   = temp_r0;
     func_ov045_0222532c((s32) arg0, temp_r0);
     return arg0;
 }

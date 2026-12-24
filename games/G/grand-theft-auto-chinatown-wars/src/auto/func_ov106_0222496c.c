@@ -27,8 +27,8 @@ void func_ov106_0222496c(s32 arg0, s32 arg1, M2C_UNK *arg2) {
     s32 sp8[1];
     s32 sp0[2];
 
-    func_ov106_022249f0(sp14, func_ov106_02224a2c(*((M2C_UNK *)((s8 *)&data_ov106_02225de8 + (arg1 * 4)))));
-    func_020a3818(sp4C, (M2C_UNK *)((s8 *)&data_ov106_02225e78 + (0xC * arg1)));
+    func_ov106_022249f0(sp14, func_ov106_02224a2c(*((M2C_UNK *) ((s8 *) &data_ov106_02225de8 + (arg1 * 4)))));
+    func_020a3818(sp4C, (M2C_UNK *) ((s8 *) &data_ov106_02225e78 + (0xC * arg1)));
     func_02002008(sp8, 0);
     func_02001968(spC, sp18);
     func_02001968(sp10, sp14);

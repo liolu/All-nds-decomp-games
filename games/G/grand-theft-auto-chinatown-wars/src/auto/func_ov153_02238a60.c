@@ -11,8 +11,8 @@ void func_ov153_02238a60(void *arg0, s32 arg1) {
     s8 var_r1;
     u8 temp_r4;
 
-    temp_r7 = arg0 + 0x32C;
-    temp_r4 = *(u8 *) ((s8 *) temp_r7 + arg1);
+    temp_r7                       = arg0 + 0x32C;
+    temp_r4                       = *(u8 *) ((s8 *) temp_r7 + arg1);
     M2C_FIELD(arg0, s32 *, 0x33C) = arg1;
     if ((arg1 == M2C_FIELD(arg0, s32 *, 0x33C)) && (M2C_FIELD(arg0, s32 *, 0x2E8) == 1)) {
         if (temp_r4 != 0) {

@@ -1,21 +1,21 @@
 /* compiler: 2.0/sp1p6 -thumb */
 #include "m2c.h"
 extern "C" {
-M2C_UNK func_02016c68(...);                   
-M2C_UNK func_020a7004(...); 
-s32 func_020a74d8(...);                       
-M2C_UNK func_ov080_02221ca4(...);                      
-M2C_UNK func_ov080_02221cc4(...);              
-M2C_UNK func_ov080_0222366c(...);                   
-M2C_UNK func_ov080_02223e4c(...);        
-s32 func_ov080_02223e58(...);                  
-M2C_UNK func_ov080_02223e60(...);                      
-M2C_UNK func_ov080_02223e68(...);                      
-M2C_UNK func_ov080_02223ebc(...);                      
-M2C_UNK func_ov080_02223f38(...);                      
-M2C_UNK func_ov080_02223f54(...);                      
-M2C_UNK func_ov080_02224028(...);        
-M2C_UNK func_ov080_02224628(...);                   
+M2C_UNK func_02016c68(...);
+M2C_UNK func_020a7004(...);
+s32 func_020a74d8(...);
+M2C_UNK func_ov080_02221ca4(...);
+M2C_UNK func_ov080_02221cc4(...);
+M2C_UNK func_ov080_0222366c(...);
+M2C_UNK func_ov080_02223e4c(...);
+s32 func_ov080_02223e58(...);
+M2C_UNK func_ov080_02223e60(...);
+M2C_UNK func_ov080_02223e68(...);
+M2C_UNK func_ov080_02223ebc(...);
+M2C_UNK func_ov080_02223f38(...);
+M2C_UNK func_ov080_02223f54(...);
+M2C_UNK func_ov080_02224028(...);
+M2C_UNK func_ov080_02224628(...);
 
 void func_ov080_0222453c(s32 arg0) {
     s32 sp28[2];

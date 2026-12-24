@@ -1,14 +1,14 @@
 /* compiler: 2.0/sp1p6 -thumb */
 #include "m2c.h"
 extern "C" {
-M2C_UNK func_02001970(...);              
-s32 func_020a15a0(...);            
-M2C_UNK func_020a6cf8(...);              
-M2C_UNK func_ov083_02223a88(...); 
-s32 func_ov083_02227098(...);                          
-s32 func_ov083_022270a0(...);                  
-s32 func_ov083_022270a8(...);                          
-M2C_UNK func_ov083_022270b0(...);        
+M2C_UNK func_02001970(...);
+s32 func_020a15a0(...);
+M2C_UNK func_020a6cf8(...);
+M2C_UNK func_ov083_02223a88(...);
+s32 func_ov083_02227098(...);
+s32 func_ov083_022270a0(...);
+s32 func_ov083_022270a8(...);
+M2C_UNK func_ov083_022270b0(...);
 
 s32 func_ov083_02227014(s32 arg0) {
     s32 sp14[3];
@@ -18,7 +18,7 @@ s32 func_ov083_02227014(s32 arg0) {
     s32 temp_r4;
     s32 var_r5;
 
-    var_r5 = (s32) (0);
+    var_r5  = (s32) (0);
     temp_r4 = (s32) (arg0 + 0x1C);
 loop_1:
     func_ov083_022270a0(temp_r4, var_r5);

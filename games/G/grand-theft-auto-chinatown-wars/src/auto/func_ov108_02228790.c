@@ -62,11 +62,11 @@ void func_ov108_02228790(s32 arg0) {
     func_ov108_022277bc(arg0 + 0xD0);
     func_ov108_022259f4(arg0 + 0xD0);
     func_ov108_02228a3c(arg0 + 0x2C);
-    sp10 = arg0;
+    sp10   = arg0;
     var_r7 = &data_ov108_0222d544;
     var_r6 = &data_ov108_0222d2e0;
     var_r4 = 0;
-    sp10 = arg0 + 0x2C;
+    sp10   = arg0 + 0x2C;
     do {
         func_ov108_02227778(sp5C, sp10);
         func_020a3818(spDC, var_r7);

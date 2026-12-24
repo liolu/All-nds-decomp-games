@@ -15,14 +15,17 @@ struct VC0 {
     virtual void v();
 };
 extern "C" {
-typedef struct { s32 a; s32 b; } PAIR8;
-M2C_UNK func_02016c68(...);                   
-s32 func_020a6f30(...);                             
-s32 func_020a74d8(...);                             
-M2C_UNK func_020abc14(...);           
-M2C_UNK func_020af454(...);                      
-M2C_UNK func_020af480(...);       
-M2C_UNK func_ov083_02226a5c(...);     
+typedef struct {
+    s32 a;
+    s32 b;
+} PAIR8;
+M2C_UNK func_02016c68(...);
+s32 func_020a6f30(...);
+s32 func_020a74d8(...);
+M2C_UNK func_020abc14(...);
+M2C_UNK func_020af454(...);
+M2C_UNK func_020af480(...);
+M2C_UNK func_ov083_02226a5c(...);
 extern M2C_UNK data_ov083_0222d8c0;
 extern M2C_UNK data_ov083_0222dd58;
 
@@ -37,17 +40,17 @@ void func_ov083_022269b4(s8 *arg0) {
         func_020af454(arg0);
         ((VC0 *) (arg0))->v();
         M2C_FIELD(arg0, s32 *, 0x338) = (s32) ((s32) (M2C_FIELD(arg0, s32 *, 0x338) + 1));
-        temp_r0 = (s32) (M2C_FIELD(arg0, s32 *, 0x33C));
-        switch (temp_r0) {                          
-        case 0:
-            var_r4 = (s32) (0xA);
-            break;
-        case 1:
-            var_r4 = (s32) (0xA);
-            break;
-        case 2:
-            var_r4 = (s32) (0xA);
-            break;
+        temp_r0                       = (s32) (M2C_FIELD(arg0, s32 *, 0x33C));
+        switch (temp_r0) {
+            case 0:
+                var_r4 = (s32) (0xA);
+                break;
+            case 1:
+                var_r4 = (s32) (0xA);
+                break;
+            case 2:
+                var_r4 = (s32) (0xA);
+                break;
         }
         if (M2C_FIELD(arg0, s32 *, 0x338) == (var_r4 - 1)) {
             func_020abc14(sp0, arg0 + 0x1C);

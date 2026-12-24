@@ -12,7 +12,7 @@ void func_02009b54(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x20) = (s32) data_027e02cc;
     M2C_FIELD(arg0, s32 *, 0x24) = 4;
     M2C_FIELD(arg0, s32 *, 0x38) = (s32) M2C_FIELD(arg0, s32 *, 0x30);
-    temp_r2 = M2C_FIELD(arg0, s32 *, 0x34);
+    temp_r2                      = M2C_FIELD(arg0, s32 *, 0x34);
     M2C_FIELD(arg0, s32 *, 0x3C) = temp_r2;
     M2C_FIELD(arg0, s32 *, 0x2C) = (s32) (temp_r2 + (arg1 << 0xC));
     func_02009a68(arg0, (s32) M2C_FIELD(arg0, s32 *, 0x30) >> 0xC, (s32) M2C_FIELD(arg0, s32 *, 0x34) >> 0xC);

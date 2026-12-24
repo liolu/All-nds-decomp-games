@@ -7,9 +7,9 @@ extern M2C_UNK func_021348d4;
 
 void func_ov001_0220dccc(void) {
     func_ov001_022043f8(&data_ov001_0221a408, &func_021348d4);
-    M2C_FIELD((void *)0x04001008, u16 *, 0) = (u16) ((M2C_FIELD((void *)0x04001008, u16 *, 0) & ~3) | 3);
-    M2C_FIELD((void *)0x04001008, u16 *, 2) = (u16) ((M2C_FIELD((void *)0x04001008, u16 *, 2) & ~3) | 3);
-    M2C_FIELD((void *)0x04000008, u16 *, 0) = (u16) ((M2C_FIELD((void *)0x04000008, u16 *, 0) & ~3) | 3);
-    M2C_FIELD((void *)0x04000008, u16 *, 2) = (u16) ((M2C_FIELD((void *)0x04000008, u16 *, 2) & ~3) | 3);
-    M2C_FIELD((void *)0x04000008, u16 *, 4) = (u16) ((M2C_FIELD((void *)0x04000008, u16 *, 4) & ~3) | 3);
+    M2C_FIELD((void *) 0x04001008, u16 *, 0) = (u16) ((M2C_FIELD((void *) 0x04001008, u16 *, 0) & ~3) | 3);
+    M2C_FIELD((void *) 0x04001008, u16 *, 2) = (u16) ((M2C_FIELD((void *) 0x04001008, u16 *, 2) & ~3) | 3);
+    M2C_FIELD((void *) 0x04000008, u16 *, 0) = (u16) ((M2C_FIELD((void *) 0x04000008, u16 *, 0) & ~3) | 3);
+    M2C_FIELD((void *) 0x04000008, u16 *, 2) = (u16) ((M2C_FIELD((void *) 0x04000008, u16 *, 2) & ~3) | 3);
+    M2C_FIELD((void *) 0x04000008, u16 *, 4) = (u16) ((M2C_FIELD((void *) 0x04000008, u16 *, 4) & ~3) | 3);
 }

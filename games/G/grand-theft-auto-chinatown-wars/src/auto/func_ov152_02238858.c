@@ -12,7 +12,7 @@ extern M2C_UNK data_027e06f8;
 void func_ov152_02238858(void) {
     void *temp_r4;
 
-    temp_r4 = *((M2C_UNK *)((s8 *)&data_027e06f8 + (data_027e06f4 * 4))) + 0x298;
+    temp_r4 = *((M2C_UNK *) ((s8 *) &data_027e06f8 + (data_027e06f4 * 4))) + 0x298;
     if ((M2C_FIELD(temp_r4, u8 *, 9) == 2) || (func_020db830(temp_r4) == 0)) {
         func_0206d96c(&data_021e1164, 0, 0xC);
         return;

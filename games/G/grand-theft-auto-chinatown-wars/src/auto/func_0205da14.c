@@ -43,7 +43,7 @@ void func_0205da14(void *arg0) {
         }
         M2C_FIELD(arg0, u8 *, 0x33C) = 0U;
         M2C_FIELD(arg0, u8 *, 0x33D) = 0U;
-        temp_r1 = M2C_FIELD(arg0, M2C_UNK (**)(s32), 0x318);
+        temp_r1                      = M2C_FIELD(arg0, M2C_UNK(**)(s32), 0x318);
         if (temp_r1 != NULL) {
             temp_r1(M2C_FIELD(arg0, s32 *, 0x31C));
         }
@@ -66,7 +66,8 @@ void func_0205da14(void *arg0) {
         func_0205dc38(arg0);
     }
     if (M2C_FIELD(arg0, s32 *, 0x90) == 3) {
-        if ((M2C_FIELD(&data_0217212c, s32 *, 0x4C) != 0) && (M2C_FIELD(&data_0217212c, s32 *, 0x50) == 0) && (M2C_FIELD(&data_0217212c, s32 *, 0x58) == 0)) {
+        if ((M2C_FIELD(&data_0217212c, s32 *, 0x4C) != 0) && (M2C_FIELD(&data_0217212c, s32 *, 0x50) == 0) &&
+            (M2C_FIELD(&data_0217212c, s32 *, 0x58) == 0)) {
             var_r0 = 1;
         } else {
             var_r0 = 0;
@@ -79,11 +80,14 @@ void func_0205da14(void *arg0) {
         }
     }
     temp_r0 = M2C_FIELD(arg0, u32 *, 0x324);
-    if ((temp_r0 != 0) && (M2C_FIELD(arg0, u8 *, 0x98) != 0) && ((u32) (data_027e02cc - M2C_FIELD(arg0, s32 *, 0x320)) > temp_r0)) {
+    if ((temp_r0 != 0) && (M2C_FIELD(arg0, u8 *, 0x98) != 0) &&
+        ((u32) (data_027e02cc - M2C_FIELD(arg0, s32 *, 0x320)) > temp_r0)) {
         M2C_FIELD(arg0, s32 *, 0x94) = 0;
         func_0205dcf8(arg0);
     }
-    if ((M2C_FIELD(arg0, u8 *, 0x99) != 0) && (M2C_FIELD(arg0, u8 *, 0x98) != 0) && ((0x2FFF & M2C_FIELD(func_02035850(*((M2C_UNK *)((s8 *)&data_027e06f8 + (data_027e06f4 * 4)))), u16 *, 8)) || ((s32) M2C_FIELD(*((M2C_UNK *)((s8 *)&data_027e06f8 + (data_027e06f4 * 4))), s32 *, 0xE58) >= 0))) {
+    if ((M2C_FIELD(arg0, u8 *, 0x99) != 0) && (M2C_FIELD(arg0, u8 *, 0x98) != 0) &&
+        ((0x2FFF & M2C_FIELD(func_02035850(*((M2C_UNK *) ((s8 *) &data_027e06f8 + (data_027e06f4 * 4)))), u16 *, 8)) ||
+         ((s32) M2C_FIELD(*((M2C_UNK *) ((s8 *) &data_027e06f8 + (data_027e06f4 * 4))), s32 *, 0xE58) >= 0))) {
         M2C_FIELD(arg0, s32 *, 0x94) = 0;
         func_0205dcf8(arg0);
     }

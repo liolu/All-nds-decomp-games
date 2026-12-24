@@ -19,7 +19,8 @@ void func_ov118_0223c1b0(void *arg0, s32 arg1) {
             }
             if (var_r4 == 4) {
                 temp_r0 = M2C_FIELD(arg0, void **, 0x9EC);
-                if ((temp_r0 != NULL) && (M2C_FIELD(temp_r0, s32 *, 0x84) != 0) && (M2C_FIELD(func_020b6a84(M2C_FIELD(arg0, s32 *, 0x9B8), func_020b67b0()), u16 *, 4) != 0)) {
+                if ((temp_r0 != NULL) && (M2C_FIELD(temp_r0, s32 *, 0x84) != 0) &&
+                    (M2C_FIELD(func_020b6a84(M2C_FIELD(arg0, s32 *, 0x9B8), func_020b67b0()), u16 *, 4) != 0)) {
                     var_r4 = 5;
                 }
             }

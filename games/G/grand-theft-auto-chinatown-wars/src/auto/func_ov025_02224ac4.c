@@ -43,7 +43,7 @@ void func_ov025_02224ac4(void *arg0) {
         func_020a2990(sp0, sp24);
         temp_r0 = func_020a22f4(sp0);
         if (temp_r0 < var_r6) {
-            var_r6 = temp_r0;
+            var_r6                       = temp_r0;
             M2C_FIELD(arg0, s32 *, 0xD0) = var_r4;
         }
         var_r4 += 1;

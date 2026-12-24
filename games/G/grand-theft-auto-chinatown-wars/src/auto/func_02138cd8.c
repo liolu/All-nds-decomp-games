@@ -12,7 +12,7 @@ s32 func_02138cd8(void *arg0) {
     s32 var_r4;
     s32 var_r6;
 
-    var_r6 = 0;
+    var_r6  = 0;
     temp_r7 = func_021366d4();
     if (8 & M2C_FIELD(arg0, s32 *, 0x1C)) {
         var_r0 = 1;

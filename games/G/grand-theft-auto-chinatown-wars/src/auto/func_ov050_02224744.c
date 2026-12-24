@@ -20,7 +20,7 @@ void func_ov050_02224744(void *arg0) {
     s32 sp8[3];
     s32 sp0[2];
 
-    func_020a3818(sp14, (M2C_UNK *)((s8 *)&data_ov050_0222a1e4 + (0xC * M2C_FIELD(arg0, s32 *, 0x30))));
+    func_020a3818(sp14, (M2C_UNK *) ((s8 *) &data_ov050_0222a1e4 + (0xC * M2C_FIELD(arg0, s32 *, 0x30))));
     if (func_020a4e30(&sp14[2], 0) != 0) {
         func_02002010(&sp14[2], 0x28);
     }

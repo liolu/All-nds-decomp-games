@@ -74,7 +74,7 @@ extern M2C_UNK data_02162544;
 
 s8 *func_020a6b94(s8 *arg0, s8 *arg1) {
     M2C_FIELD(arg0, M2C_UNK **, 0) = (M2C_UNK *) (&data_02162544);
-    M2C_FIELD(arg0, s8 **, 4) = (s8 *) (arg1);
+    M2C_FIELD(arg0, s8 **, 4)      = (s8 *) (arg1);
     if (arg1 != NULL) {
         if (M2C_FIELD(arg1, u8 *, 0x18) == 0) {
             ((VC0 *) (arg1))->v();

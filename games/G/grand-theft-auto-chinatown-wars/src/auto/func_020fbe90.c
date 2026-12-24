@@ -16,13 +16,13 @@ void func_020fbe90(void *arg0) {
     M2C_FIELD(arg0, s8 *, 0x17) = 0;
     M2C_FIELD(arg0, s8 *, 0x15) = 0;
     M2C_FIELD(arg0, s8 *, 0x16) = 0;
-    var_r4 = func_02001848(0x14C);
+    var_r4                      = func_02001848(0x14C);
     if (var_r4 != NULL) {
         var_r4 = func_02059384(var_r4, 0xF9, 0x16, 3, func_02004b54(func_02004b6c(), 0x60), arg0 + 0x10, 0, 1, 0);
     }
-    M2C_FIELD(arg0, void **, 4) = var_r4;
+    M2C_FIELD(arg0, void **, 4)     = var_r4;
     M2C_FIELD(var_r4, s32 *, 0x148) = 6;
-    if (M2C_FIELD(*((M2C_UNK *)((s8 *)&data_027e06f8 + (data_027e06f4 * 4))), u8 *, 0xECB) != 0) {
+    if (M2C_FIELD(*((M2C_UNK *) ((s8 *) &data_027e06f8 + (data_027e06f4 * 4))), u8 *, 0xECB) != 0) {
         func_02059aec(M2C_FIELD(arg0, void **, 4));
         func_02059a30(M2C_FIELD(arg0, void **, 4), 0);
     }

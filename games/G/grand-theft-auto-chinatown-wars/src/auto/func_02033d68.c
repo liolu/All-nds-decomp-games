@@ -8,7 +8,7 @@ extern M2C_UNK data_021eb1d4;
 s32 func_02033d68(void **arg0) {
     s32 var_r0;
 
-    if ((M2C_FIELD(*arg0, s32 (**)(), 8)(arg0) - 0x37) == 0) {
+    if ((M2C_FIELD(*arg0, s32(**)(), 8)(arg0) - 0x37) == 0) {
         var_r0 = 1;
     } else {
         var_r0 = 0;

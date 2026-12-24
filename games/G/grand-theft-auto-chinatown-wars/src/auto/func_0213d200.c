@@ -31,7 +31,7 @@ s32 func_0213d200(void) {
     }
     func_02135d3c(temp_r0 + 0x3E, 2);
     temp_r0_2 = M2C_FIELD(temp_r5, void **, 4);
-    temp_r4 = M2C_FIELD(temp_r0_2, u16 *, 0x3E);
+    temp_r4   = M2C_FIELD(temp_r0_2, u16 *, 0x3E);
     if (var_r6 == 1) {
         func_02135d3c(temp_r0_2 + 0xF8, 2);
         return ((((temp_r4 + 0xC) * M2C_FIELD(M2C_FIELD(temp_r5, void **, 4), u16 *, 0xF8)) + 0x29) & ~0x1F) * 2;

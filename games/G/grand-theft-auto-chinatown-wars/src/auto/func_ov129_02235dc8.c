@@ -27,7 +27,7 @@ void func_ov129_02235dc8(void *arg0) {
     u32 var_r4;
     void *var_r5;
 
-    var_r5 = arg0;
+    var_r5  = arg0;
     temp_r1 = M2C_FIELD(var_r5, s32 *, 0x1B8);
     if (temp_r1 != 0) {
         func_02007ac4(&data_027e0118, temp_r1, 1);

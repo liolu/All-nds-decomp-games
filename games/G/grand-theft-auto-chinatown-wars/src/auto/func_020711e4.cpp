@@ -103,6 +103,6 @@ s32 func_020711e4(s32 arg0, s8 **arg1) {
     if ((arg0 == 0x12) && (((VC0 *) (arg1))->v() < 2)) {
         return (s32) (0xD);
     }
-    return (s32) (*((M2C_UNK *)((s8 *)&data_0216182c + (arg0 * 4))));
+    return (s32) (*((M2C_UNK *) ((s8 *) &data_0216182c + (arg0 * 4))));
 }
 }

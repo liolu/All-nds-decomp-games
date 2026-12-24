@@ -7,21 +7,24 @@ struct VC1 {
     virtual void v();
 };
 extern "C" {
-typedef struct { s32 a; s32 b; } PAIR8;
-M2C_UNK func_01fff558(...); 
-M2C_UNK func_02001970(...);              
-M2C_UNK func_02002008(...);              
-M2C_UNK func_02002a58(...);                   
-M2C_UNK func_020a1694(...); 
-M2C_UNK func_020a3818(...);           
-M2C_UNK func_020a6b2c(...);           
-M2C_UNK func_020a6bcc(...);                   
-M2C_UNK func_020a7770(...);   
-s32 func_020aa570(...);                          
-s32 func_020aa5f0(...);    
-M2C_UNK func_020af454(...);                            
-M2C_UNK func_ov050_02224688(...);                
-M2C_UNK func_ov050_02224744(...);                
+typedef struct {
+    s32 a;
+    s32 b;
+} PAIR8;
+M2C_UNK func_01fff558(...);
+M2C_UNK func_02001970(...);
+M2C_UNK func_02002008(...);
+M2C_UNK func_02002a58(...);
+M2C_UNK func_020a1694(...);
+M2C_UNK func_020a3818(...);
+M2C_UNK func_020a6b2c(...);
+M2C_UNK func_020a6bcc(...);
+M2C_UNK func_020a7770(...);
+s32 func_020aa570(...);
+s32 func_020aa5f0(...);
+M2C_UNK func_020af454(...);
+M2C_UNK func_ov050_02224688(...);
+M2C_UNK func_ov050_02224744(...);
 extern M2C_UNK data_ov050_0222a220;
 extern M2C_UNK data_ov050_0222a304;
 extern M2C_UNK data_ov050_0222b770;
@@ -46,7 +49,7 @@ void func_ov050_022247cc(s8 *arg0) {
     }
     if ((s32) M2C_FIELD(arg0, s32 *, 0x2C) < 7) {
         func_02002008(sp28, 0xA);
-        func_020a3818(sp38, (M2C_UNK *)((s8 *)&data_ov050_0222a304 + (0xC * M2C_FIELD(arg0, s32 *, 0x2C))));
+        func_020a3818(sp38, (M2C_UNK *) ((s8 *) &data_ov050_0222a304 + (0xC * M2C_FIELD(arg0, s32 *, 0x2C))));
         func_020a1694(arg0 + 0x1C, sp38, sp28);
     }
     if (func_020aa570(arg0 + 0x24) != 0) {
@@ -54,7 +57,7 @@ void func_ov050_022247cc(s8 *arg0) {
     }
     if ((s32) M2C_FIELD(arg0, s32 *, 0x30) < 5) {
         func_02002008(sp24, 0xA);
-        func_020a3818(sp2C, (M2C_UNK *)((s8 *)&data_ov050_0222a220 + (0xC * M2C_FIELD(arg0, s32 *, 0x30))));
+        func_020a3818(sp2C, (M2C_UNK *) ((s8 *) &data_ov050_0222a220 + (0xC * M2C_FIELD(arg0, s32 *, 0x30))));
         func_020a1694(arg0 + 0x24, sp2C, sp24);
     }
     if (func_020aa570(arg0 + 0x1C) != 0) {

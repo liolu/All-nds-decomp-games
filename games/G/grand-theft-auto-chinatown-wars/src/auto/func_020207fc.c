@@ -9,7 +9,7 @@ void func_020207fc(void *arg0) {
     void *var_r1;
 
     if (M2C_FIELD(arg0, u8 *, 0x1DA0) != 0) {
-        var_r1 = M2C_FIELD(arg0, void **, 0x1D88);
+        var_r1  = M2C_FIELD(arg0, void **, 0x1D88);
         temp_r4 = arg0 + 0x1D88;
         if (var_r1 != temp_r4) {
             do {

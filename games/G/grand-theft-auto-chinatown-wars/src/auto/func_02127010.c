@@ -18,6 +18,7 @@ s32 func_02127010(s32 arg0, s32 arg1, s32 arg2, u32 arg3) {
     }
     func_02136ea8(arg1, &sp10, 4);
     func_02127060(sp10, &spC);
-    func_0213509c(arg2, 0x10, &data_02170a60, M2C_FIELD(&spC, u8 *, 3), (s32) M2C_FIELD(&spC, u8 *, 2), (s32) M2C_FIELD(&spC, u8 *, 1), (s32) M2C_FIELD(&spC, u8 *, 0));
+    func_0213509c(arg2, 0x10, &data_02170a60, M2C_FIELD(&spC, u8 *, 3), (s32) M2C_FIELD(&spC, u8 *, 2),
+                  (s32) M2C_FIELD(&spC, u8 *, 1), (s32) M2C_FIELD(&spC, u8 *, 0));
     return arg2;
 }

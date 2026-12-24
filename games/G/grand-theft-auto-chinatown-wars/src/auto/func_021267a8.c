@@ -27,7 +27,7 @@ s32 func_021267a8(void) {
         func_02127374();
         func_02127368(0);
         if (M2C_FIELD(data_02170a10, s32 *, 0x28) == 0) {
-            M2C_FIELD(data_02170a10, M2C_UNK (**)(s32), 0x1C)(M2C_FIELD(&data_021f37dc, s32 *, 0x1C));
+            M2C_FIELD(data_02170a10, M2C_UNK(**)(s32), 0x1C)(M2C_FIELD(&data_021f37dc, s32 *, 0x1C));
         }
         data_02170a10 = NULL;
     }

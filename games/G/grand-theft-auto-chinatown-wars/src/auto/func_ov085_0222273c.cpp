@@ -18,18 +18,18 @@ struct VC1 {
     virtual void v();
 };
 extern "C" {
-M2C_UNK func_02001970(...);              
-M2C_UNK func_020a2660(...);                   
-s32 func_020a6f30(...);                          
-s32 func_020a74d8(...);                          
-M2C_UNK func_020a7f1c(...); 
-s32 func_020aa570(...);                          
-M2C_UNK func_020aa758(...);           
-M2C_UNK func_020aa800(...);                   
-M2C_UNK func_020aca90(...);      
-M2C_UNK func_020af454(...);                            
-M2C_UNK func_020b400c(...);        
-M2C_UNK func_ov085_0222283c(...);                
+M2C_UNK func_02001970(...);
+M2C_UNK func_020a2660(...);
+s32 func_020a6f30(...);
+s32 func_020a74d8(...);
+M2C_UNK func_020a7f1c(...);
+s32 func_020aa570(...);
+M2C_UNK func_020aa758(...);
+M2C_UNK func_020aa800(...);
+M2C_UNK func_020aca90(...);
+M2C_UNK func_020af454(...);
+M2C_UNK func_020b400c(...);
+M2C_UNK func_ov085_0222283c(...);
 extern M2C_UNK data_021ec67c;
 extern M2C_UNK data_021ec7a8;
 

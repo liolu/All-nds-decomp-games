@@ -12,7 +12,7 @@ void func_ov113_022360c8(void *arg0) {
         temp_r0 = M2C_FIELD(var_r5, void ***, 0x9C);
         if (temp_r0 != NULL) {
             if (temp_r0 != NULL) {
-                M2C_FIELD(*temp_r0, M2C_UNK (**)(), 4)(temp_r0);
+                M2C_FIELD(*temp_r0, M2C_UNK(**)(), 4)(temp_r0);
             }
             M2C_FIELD(var_r5, void ***, 0x9C) = NULL;
         }

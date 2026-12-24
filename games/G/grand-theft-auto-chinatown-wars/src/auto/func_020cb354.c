@@ -10,7 +10,7 @@ s32 func_020cb354(void *arg0, s32 arg1) {
     var_r4 = 0;
 loop_1:
     temp_r0 = M2C_FIELD(var_r5, void ***, 0x14);
-    if ((temp_r0 != NULL) && (arg1 == M2C_FIELD(*temp_r0, s32 (**)(), 0x1C)(temp_r0))) {
+    if ((temp_r0 != NULL) && (arg1 == M2C_FIELD(*temp_r0, s32(**)(), 0x1C)(temp_r0))) {
         return 1;
     }
     var_r4 += 1;

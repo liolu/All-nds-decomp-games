@@ -10,7 +10,7 @@ void *func_02009da8(void *arg0) {
     s32 temp_r1;
 
     M2C_FIELD(arg0, M2C_UNK **, 0) = &data_02158c3c;
-    temp_r1 = M2C_FIELD(arg0, s32 *, 0x40);
+    temp_r1                        = M2C_FIELD(arg0, s32 *, 0x40);
     if (temp_r1 != 0) {
         func_02001498((s32) &data_027e0130, temp_r1);
         M2C_FIELD(arg0, s32 *, 0x40) = 0;

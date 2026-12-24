@@ -16,8 +16,8 @@ loop_1:
         var_r4 = temp_r6 + 6;
         goto loop_1;
     }
-    *var_r4 = M2C_FIELD(temp_r6, u16 *, 6);
-    *(s32 *) ((s8 *) M2C_FIELD(arg0, s32 *, 0xEC) + temp_r2) = 0;
+    *var_r4                                                       = M2C_FIELD(temp_r6, u16 *, 6);
+    *(s32 *) ((s8 *) M2C_FIELD(arg0, s32 *, 0xEC) + temp_r2)      = 0;
     M2C_FIELD((M2C_FIELD(arg0, s32 *, 0xEC) + temp_r2), u16 *, 6) = (u16) M2C_FIELD(arg0, u16 *, 0xF0);
-    M2C_FIELD(arg0, u16 *, 0xF0) = temp_r3;
+    M2C_FIELD(arg0, u16 *, 0xF0)                                  = temp_r3;
 }

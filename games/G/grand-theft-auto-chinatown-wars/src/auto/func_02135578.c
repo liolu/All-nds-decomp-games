@@ -27,8 +27,8 @@ void func_02135578(s32 arg0, s32 arg1, s32 arg2) {
         var_r2 = M2C_FIELD(arg0, s32 *, 0x94) - 4;
     }
     func_021358f0(arg0, &func_0213549c, var_r2);
-    M2C_FIELD(arg0, s32 *, 4) = arg1;
-    M2C_FIELD(arg0, s32 *, 0) = (s32) (0x80 | M2C_FIELD(arg0, s32 *, 0));
+    M2C_FIELD(arg0, s32 *, 4)    = arg1;
+    M2C_FIELD(arg0, s32 *, 0)    = (s32) (0x80 | M2C_FIELD(arg0, s32 *, 0));
     M2C_FIELD(arg0, s32 *, 0x64) = 1;
     func_021358a0();
     func_02135784(arg0, arg2);

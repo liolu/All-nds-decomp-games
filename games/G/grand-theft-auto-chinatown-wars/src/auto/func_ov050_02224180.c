@@ -34,11 +34,11 @@ void func_ov050_02224180(s32 arg0, s32 arg1) {
     func_020a3818(sp20, (s8 *) &data_ov050_0222a60c + temp_r5);
     func_020a3818(sp14, (s8 *) &data_ov050_0222a78c + temp_r5);
     if (temp_r6 != -1) {
-        M2C_FIELD((arg0 + arg1), s8 *, 0x20) = 1;
+        M2C_FIELD((arg0 + arg1), s8 *, 0x20)           = 1;
         M2C_FIELD((arg0 + (temp_r6 * 4)), s32 *, 0x94) = arg1;
         func_020bceb8(sp0, &data_021ebfe9, 1, 0);
         temp_r5_2 = arg0 + 0x54;
-        temp_r4 = temp_r6 * 8;
+        temp_r4   = temp_r6 * 8;
         func_020abc28(temp_r5_2 + temp_r4, sp0);
         func_02016c68(sp0);
         M2C_FIELD((arg0 + temp_r6), s8 *, 0x49) = 0;

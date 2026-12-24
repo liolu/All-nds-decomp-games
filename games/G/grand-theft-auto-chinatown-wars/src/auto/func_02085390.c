@@ -4,7 +4,7 @@
 extern M2C_UNK data_027e0080;
 
 s32 func_02085390(s32 arg0) {
-    *(M2C_UNK *)arg0 = &data_027e0080;
+    *(M2C_UNK *) arg0                   = &data_027e0080;
     M2C_FIELD(&data_027e0080, s32 *, 4) = (s32) (M2C_FIELD(&data_027e0080, s32 *, 4) + 1);
     return arg0;
 }

@@ -10,8 +10,8 @@ void func_ov007_02222d44(void *arg0) {
     s32 temp_r2_3;
 
     M2C_FIELD(arg0, s32 *, 0x44) = -1;
-    temp_r2 = M2C_FIELD(arg0, s32 *, 0x38);
-    temp_r1 = M2C_FIELD(arg0, s32 *, 0x28);
+    temp_r2                      = M2C_FIELD(arg0, s32 *, 0x38);
+    temp_r1                      = M2C_FIELD(arg0, s32 *, 0x28);
     if (temp_r1 < temp_r2) {
         M2C_FIELD(arg0, s32 *, 0x48) = 0;
     } else if (temp_r1 > temp_r2) {

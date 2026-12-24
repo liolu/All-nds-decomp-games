@@ -11,7 +11,7 @@ void func_ov024_02225ddc(void *arg0, s32 arg1, s32 arg2) {
     s32 var_r5;
 
     func_ov024_02225e58(arg0 + 0x60, func_ov024_02220e58());
-    temp_r1 = M2C_FIELD(arg0, s32 *, 0x78) + 1;
+    temp_r1                      = M2C_FIELD(arg0, s32 *, 0x78) + 1;
     M2C_FIELD(arg0, s32 *, 0x78) = temp_r1;
     if (temp_r1 > 1) {
         if (temp_r1 > (s32) M2C_FIELD(arg0, s32 *, 0x70)) {

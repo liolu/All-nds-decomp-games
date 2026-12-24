@@ -7,10 +7,10 @@ struct VC1 {
     virtual void v();
 };
 extern "C" {
-s32 func_020a74d8(...);                 
-M2C_UNK func_020af454(...);                            
-M2C_UNK func_020b8dc8(...);                         
-M2C_UNK func_020bde44(...);         
+s32 func_020a74d8(...);
+M2C_UNK func_020af454(...);
+M2C_UNK func_020b8dc8(...);
+M2C_UNK func_020bde44(...);
 extern M2C_UNK data_021ebfe9;
 
 void func_ov050_02227bac(s32 arg0) {
@@ -36,7 +36,7 @@ void func_ov050_02227bac(s32 arg0) {
         var_r5 += 8;
     } while (var_r7 < 8);
     var_r4_2 = (s32) (0);
-    var_r6 = (s32) (arg0 + 0xBC);
+    var_r6   = (s32) (arg0 + 0xBC);
     do {
         func_020b8dc8(var_r6);
         var_r4_2 += 1;

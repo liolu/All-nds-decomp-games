@@ -12,12 +12,12 @@ s32 func_0212598c(void *arg0) {
     s32 var_r6;
 
     temp_r4 = M2C_FIELD(arg0, void **, 4);
-    var_r6 = 0;
+    var_r6  = 0;
     temp_r7 = M2C_FIELD(temp_r4, void **, 0x64);
     func_02135b94(temp_r7 + 0xE0);
     func_02129048((s32) M2C_FIELD(arg0, u16 *, 0x10), (s32) M2C_FIELD(arg0, u16 *, 0x12), M2C_FIELD(arg0, s32 *, 0x14));
     M2C_FIELD(temp_r7, s32 *, 0xF8) = 0;
-    temp_r0 = M2C_FIELD(arg0, s8 *, 0xC);
+    temp_r0                         = M2C_FIELD(arg0, s8 *, 0xC);
     if ((temp_r0 == 0) || (temp_r0 == 4)) {
         var_r6 = func_02129154();
     }

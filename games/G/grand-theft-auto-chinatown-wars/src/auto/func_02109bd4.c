@@ -19,30 +19,30 @@ void func_02109bd4(s32 arg0, s32 arg1, s32 arg2) {
     temp_r4 = func_0210172c();
     temp_r0 = func_02109b6c();
     switch (temp_r0) {
-    case 0:
-        temp_r0_2 = func_02109914(arg1);
-        if ((temp_r0_2 >= 2U) && (temp_r0_2 <= 4U)) {
+        case 0:
+            temp_r0_2 = func_02109914(arg1);
+            if ((temp_r0_2 >= 2U) && (temp_r0_2 <= 4U)) {
+                func_02109cc4(temp_r4, arg1, arg2);
+                return;
+            }
+            return;
+        case 1:
             func_02109cc4(temp_r4, arg1, arg2);
             return;
-        }
-        return;
-    case 1:
-        func_02109cc4(temp_r4, arg1, arg2);
-        return;
-    case 2:
-        func_02109d3c(temp_r4, arg1, arg2);
-        return;
-    case 3:
-        func_02109dcc(temp_r4, arg1, arg2);
-        return;
-    case 4:
-        temp_r0_3 = 0x30 * temp_r4;
-        M2C_FIELD((data_021f29e4 + temp_r0_3), s8 *, 0x1D) = 1;
-        M2C_FIELD((data_021f29e4 + temp_r0_3), s32 *, 0x10) = 0;
-        M2C_FIELD((data_021f29e4 + temp_r0_3), s32 *, 0x18) = 0;
-        return;
-    default:
-        func_021006d4(6, 0xFFFE82B6);
-        break;
+        case 2:
+            func_02109d3c(temp_r4, arg1, arg2);
+            return;
+        case 3:
+            func_02109dcc(temp_r4, arg1, arg2);
+            return;
+        case 4:
+            temp_r0_3                                           = 0x30 * temp_r4;
+            M2C_FIELD((data_021f29e4 + temp_r0_3), s8 *, 0x1D)  = 1;
+            M2C_FIELD((data_021f29e4 + temp_r0_3), s32 *, 0x10) = 0;
+            M2C_FIELD((data_021f29e4 + temp_r0_3), s32 *, 0x18) = 0;
+            return;
+        default:
+            func_021006d4(6, 0xFFFE82B6);
+            break;
     }
 }

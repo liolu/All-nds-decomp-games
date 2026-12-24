@@ -19,7 +19,7 @@ s32 func_ov006_02221f38(void *arg0) {
     temp_r1 = M2C_FIELD(arg0, u32 *, 0x2958);
     if (temp_r1 != 0) {
         if (temp_r1 < (u32) (data_027e02d0 - M2C_FIELD(arg0, s32 *, 0x2954))) {
-            var_r2 = 1;
+            var_r2                         = 1;
             M2C_FIELD(arg0, s32 *, 0x295C) = (s32) M2C_FIELD(arg0, s32 *, 0x2950);
         } else if (var_r3 == 0) {
             if (M2C_FIELD(arg0, s32 *, 0x2950) == 0) {

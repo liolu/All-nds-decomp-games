@@ -1,24 +1,27 @@
 /* compiler: 2.0/sp1p6 -thumb */
 #include "m2c.h"
 extern "C" {
-M2C_UNK func_01fff558(...);    
-M2C_UNK func_02002a58(...);                   
-M2C_UNK func_02004c58(...);                   
-M2C_UNK func_02016cf0(...);              
-M2C_UNK func_020bd540(...);              
-M2C_UNK func_020bf128(...);        
-M2C_UNK func_020bf1c0(...); 
-M2C_UNK func_020bf1e4(...);              
-M2C_UNK func_020bf1f8(...);              
-M2C_UNK func_020bfa7c(...);              
-M2C_UNK func_ov083_0222c368(...);                   
-M2C_UNK func_ov083_0222c418(...);                   
+M2C_UNK func_01fff558(...);
+M2C_UNK func_02002a58(...);
+M2C_UNK func_02004c58(...);
+M2C_UNK func_02016cf0(...);
+M2C_UNK func_020bd540(...);
+M2C_UNK func_020bf128(...);
+M2C_UNK func_020bf1c0(...);
+M2C_UNK func_020bf1e4(...);
+M2C_UNK func_020bf1f8(...);
+M2C_UNK func_020bfa7c(...);
+M2C_UNK func_ov083_0222c368(...);
+M2C_UNK func_ov083_0222c418(...);
 extern M2C_UNK data_021ebfe9;
 extern M2C_UNK data_ov083_0222db60;
 extern M2C_UNK data_ov083_0222dd98;
 extern M2C_UNK data_ov083_0222dda0;
 
-typedef struct { s32 a; s32 b; } PAIR8;
+typedef struct {
+    s32 a;
+    s32 b;
+} PAIR8;
 void func_ov083_0222c2ec(s32 arg0) {
     s32 sp4[2];
 

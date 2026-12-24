@@ -17,8 +17,9 @@ void func_02110fac(void *arg0, s32 arg1) {
         func_02143468((s32) &data_0216d448, (s32) &data_0216d41c, (s32) &data_0216d3c4, 0x71);
     }
     if (arg0 != 0) {
-        temp_r4 = M2C_FIELD(arg0, s32 (**)(s32, s32), 0xC)(arg1, M2C_FIELD(arg0, s32 *, 4)) * 4;
-        temp_r0 = func_02110cb4(*(s32 *) ((s8 *) M2C_FIELD(arg0, s32 *, 0) + temp_r4), arg1, M2C_FIELD(arg0, s32 *, 0x10), 0, /* extra? */ 0);
+        temp_r4 = M2C_FIELD(arg0, s32(**)(s32, s32), 0xC)(arg1, M2C_FIELD(arg0, s32 *, 4)) * 4;
+        temp_r0 = func_02110cb4(*(s32 *) ((s8 *) M2C_FIELD(arg0, s32 *, 0) + temp_r4), arg1, M2C_FIELD(arg0, s32 *, 0x10), 0,
+                                /* extra? */ 0);
         if (temp_r0 == -1) {
             func_02110bac(*(s32 *) ((s8 *) M2C_FIELD(arg0, s32 *, 0) + temp_r4), arg1);
             return;

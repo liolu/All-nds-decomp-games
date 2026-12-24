@@ -14,10 +14,10 @@ void func_ov055_02228d08(s32 arg0) {
     M2C_FIELD(arg0, s32 *, 0x54) = 0;
     M2C_FIELD(arg0, s32 *, 0x90) = 0xD;
     M2C_FIELD(arg0, s32 *, 0x94) = 0x11;
-    M2C_FIELD(arg0, s8 *, 0xA0) = 0;
-    M2C_FIELD(arg0, s8 *, 0xA1) = 1;
-    M2C_FIELD(arg0, s8 *, 0xA2) = 0;
-    M2C_FIELD(arg0, s8 *, 0xA3) = 0;
+    M2C_FIELD(arg0, s8 *, 0xA0)  = 0;
+    M2C_FIELD(arg0, s8 *, 0xA1)  = 1;
+    M2C_FIELD(arg0, s8 *, 0xA2)  = 0;
+    M2C_FIELD(arg0, s8 *, 0xA3)  = 0;
     func_ov055_02228dcc(arg0, 1, 0);
     func_ov055_02228e40(arg0, 1, 0);
     func_ov055_02228eb4(arg0, 1, 0);

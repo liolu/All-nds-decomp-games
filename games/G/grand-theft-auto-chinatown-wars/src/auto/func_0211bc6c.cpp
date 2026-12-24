@@ -6,8 +6,8 @@ s8 *func_0211bc6c(s8 *arg0) {
     s8 *var_r0;
     s8 var_r4;
 
-    var_r0 = (s8 *) (arg0);
-    var_r4 = (s8) (*var_r0);
+    var_r0  = (s8 *) (arg0);
+    var_r4  = (s8) (*var_r0);
     temp_r3 = (s8 *) (var_r0);
     if (var_r4 != 0) {
         do {

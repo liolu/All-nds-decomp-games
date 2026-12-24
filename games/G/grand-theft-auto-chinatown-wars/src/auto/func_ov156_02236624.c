@@ -20,7 +20,7 @@ void func_ov156_02236624(void **arg0, void *arg1) {
     }
     *arg0 = var_r0;
     func_0200c48c(var_r0, 1);
-    temp_r2 = *arg0;
+    temp_r2                        = *arg0;
     M2C_FIELD(temp_r2, u8 *, 0x12) = (u8) (0x1C | (M2C_FIELD(temp_r2, u8 *, 0x12) & 3));
     func_0200c4d0(*arg0, 1);
     func_ov156_02236688(arg0, 0);

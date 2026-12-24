@@ -47,7 +47,8 @@ extern "C" {
 void func_ov118_0223bc34(...);
 void func_ov118_022380b8(...);
 void func_ov118_0223b36c(s8 *arg0, s8 *arg1) {
-    if ((M2C_FIELD(arg0, u8 *, 0x265) != 0) && (M2C_FIELD(arg0, s32 *, 0x24C) == 0) && (((VC0 *) (arg0))->v((s32) (M2C_FIELD(arg1, s32 *, 0x84))) == 0)) {
+    if ((M2C_FIELD(arg0, u8 *, 0x265) != 0) && (M2C_FIELD(arg0, s32 *, 0x24C) == 0) &&
+        (((VC0 *) (arg0))->v((s32) (M2C_FIELD(arg1, s32 *, 0x84))) == 0)) {
         func_ov118_0223bc34((s32) arg0, 0xF, 0, 0x96);
     }
     func_ov118_022380b8((s32) arg0);

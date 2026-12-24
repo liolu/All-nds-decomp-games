@@ -42,7 +42,7 @@ void func_ov066_02223540(void *arg0) {
             func_020a2660(sp24);
         }
     }
-    var_r5 = 0;
+    var_r5  = 0;
     temp_r4 = sp0 + 0x3C;
     do {
         var_r7 = 0;

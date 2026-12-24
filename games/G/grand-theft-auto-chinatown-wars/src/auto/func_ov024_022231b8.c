@@ -14,7 +14,7 @@ void func_ov024_022231b8(void *arg0) {
     func_020af454();
     M2C_FIELD(arg0, s32 *, 0x38) = -1;
     M2C_FIELD(arg0, s32 *, 0x1C) = 0;
-    M2C_FIELD(arg0, s8 *, 0x44) = 0;
+    M2C_FIELD(arg0, s8 *, 0x44)  = 0;
     func_ov024_02220f20(arg0 + 0x20);
     var_r5 = 0;
     if (func_ov024_0222320c(arg0 + 0x48) > 0) {

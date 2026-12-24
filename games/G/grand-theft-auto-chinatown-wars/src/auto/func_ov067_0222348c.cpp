@@ -25,12 +25,12 @@ void func_ov067_0222348c(s32 arg0) {
         if (var_r4 == 1) {
             func_ov067_0222351c((s32) spC, arg0 + 0x9D0);
             func_020a3818((s32) sp20, (s32) var_r7);
-            func_ov067_02223564(func_ov067_022224cc(arg0 + 0x57C, var_r4), (s32) sp20, *var_r6, (s32) spC,  1);
+            func_ov067_02223564(func_ov067_022224cc(arg0 + 0x57C, var_r4), (s32) sp20, *var_r6, (s32) spC, 1);
             func_020b01b8((s32) spC);
         } else {
             func_ov067_0222351c((s32) sp4, arg0 + 0x9D0);
             func_020a3818((s32) sp14, (s32) var_r7);
-            func_ov067_02223564(func_ov067_022224cc(arg0 + 0x57C, var_r4), (s32) sp14, *var_r6, (s32) sp4,  0);
+            func_ov067_02223564(func_ov067_022224cc(arg0 + 0x57C, var_r4), (s32) sp14, *var_r6, (s32) sp4, 0);
             func_020b01b8((s32) sp4);
         }
         var_r4 += 1;

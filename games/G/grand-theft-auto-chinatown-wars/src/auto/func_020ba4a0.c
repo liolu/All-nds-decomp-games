@@ -18,14 +18,14 @@ void func_020ba4a0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 var_r6;
     u32 var_r7;
 
-    sp8 = arg1;
+    sp8    = arg1;
     var_r6 = -1;
     var_r7 = 0;
-    sp4 = arg0;
-    spC = arg2;
-    sp10 = arg3;
-    sp18 = -1;
-    sp14 = -1;
+    sp4    = arg0;
+    spC    = arg2;
+    sp10   = arg3;
+    sp18   = -1;
+    sp14   = -1;
     var_r4 = 0;
     var_r5 = arg0 + 0x1F4;
 loop_1:
@@ -36,7 +36,7 @@ loop_1:
             var_r6 = var_r4;
         } else if (func_020b6298(var_r5) > var_r7) {
             var_r7 = func_020b6298(var_r5);
-            sp18 = var_r4;
+            sp18   = var_r4;
         }
         var_r4 += 1;
         var_r5 += 0x54;

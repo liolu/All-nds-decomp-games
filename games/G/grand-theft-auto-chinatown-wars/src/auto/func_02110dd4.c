@@ -10,12 +10,12 @@ s32 func_02110dd4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 (*arg4)(s32, s32),
     s32 var_r4;
     s32 var_r5;
 
-    sp0 = arg0;
+    sp0    = arg0;
     var_r4 = 0;
-    sp4 = arg1;
-    sp8 = arg3;
+    sp4    = arg1;
+    sp8    = arg3;
     var_r5 = arg2 - 1;
-    *arg5 = 0;
+    *arg5  = 0;
     if (var_r5 >= 0) {
         do {
             temp_r6 = (s32) (var_r4 + var_r5) >> 1;

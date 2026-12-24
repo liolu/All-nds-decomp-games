@@ -8,7 +8,7 @@ void func_020b5a50(void *arg0, s16 arg1, s16 arg2) {
 
     M2C_FIELD(arg0, s16 *, 0x18) = arg1;
     M2C_FIELD(arg0, s16 *, 0x1A) = arg2;
-    temp_r0 = M2C_FIELD(arg0, s32 *, 0x14);
+    temp_r0                      = M2C_FIELD(arg0, s32 *, 0x14);
     if (temp_r0 != 0) {
         func_0200c408(temp_r0, M2C_FIELD(arg0, s16 *, 0x18), M2C_FIELD(arg0, s16 *, 0x1A));
     }

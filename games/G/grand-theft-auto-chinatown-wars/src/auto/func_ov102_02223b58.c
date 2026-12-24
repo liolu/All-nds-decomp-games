@@ -23,7 +23,7 @@ s32 func_ov102_02223b58(void *arg0) {
     if (temp_r1 == 0) {
         return 1;
     }
-    func_020a3818(sp14, (M2C_UNK *)((s8 *)&data_ov102_02227b7c + (0xC * (temp_r1 - 1))));
+    func_020a3818(sp14, (M2C_UNK *) ((s8 *) &data_ov102_02227b7c + (0xC * (temp_r1 - 1))));
     func_020a6cf8(sp8, &data_021ec67c);
     func_020a2998(sp20, sp14, sp8);
     func_020a2990(sp4, sp20);

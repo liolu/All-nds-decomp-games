@@ -9,7 +9,7 @@ void func_ov025_022231fc(void *arg0, s32 arg1, s32 arg2) {
     s8 *temp_r0;
 
     func_020b785c(arg0 + 0x234);
-    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x1C)  = 0;
     M2C_FIELD(arg0, s32 *, 0x23C) = 0;
     if (arg2 < 0x4E2) {
         M2C_FIELD(arg0, s32 *, 0x24) = 0x4E2;

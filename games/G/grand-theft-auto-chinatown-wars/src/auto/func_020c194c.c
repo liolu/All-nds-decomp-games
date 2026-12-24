@@ -14,7 +14,7 @@ void func_020c194c(s32 arg0, s32 arg1, s32 arg2) {
     s32 sp8[1];
     s32 temp_r4;
 
-    temp_r4 = arg2 << 0xC;
+    temp_r4        = arg2 << 0xC;
     (*(s32 *) spC) = temp_r4;
     func_0204e7f8(&data_027e0728, arg1, spC);
     func_020a14b8(sp10);

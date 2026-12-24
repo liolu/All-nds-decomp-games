@@ -39,7 +39,7 @@ void func_ov171_02235324(void *arg0) {
     var_r5 = arg0;
     func_020545f8();
     func_02058d00(&data_021e2360);
-    M2C_FIELD(data_021e2360, M2C_UNK (**)(void **, s32, s32), 0x24)(&data_021e2360, 1, 1);
+    M2C_FIELD(data_021e2360, M2C_UNK(**)(void **, s32, s32), 0x24)(&data_021e2360, 1, 1);
     func_020088d4(&data_02178a30, 1, 1);
     func_020088d4(&data_02178a30, 1, 2);
     func_020088d4(&data_02178a30, 0, 2);

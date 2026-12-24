@@ -26,7 +26,7 @@ struct VC0 {
     virtual void v(s32);
 };
 extern "C" {
-M2C_UNK func_02020cdc(...);                            
+M2C_UNK func_02020cdc(...);
 
 void func_020204a0(s32 arg0, s32 arg1, s32 arg2) {
     s32 temp_r1;
@@ -38,10 +38,10 @@ void func_020204a0(s32 arg0, s32 arg1, s32 arg2) {
         M2C_FIELD(arg0, u8 *, 8) = (u8) ((u8) (M2C_FIELD(arg0, u8 *, 8) + 1));
     }
     ((VC0 *) (arg2))->v((s32) (arg1));
-    temp_r1 = (s32) ((arg0 + 0xC + (((u32) (M2C_FIELD(arg2, s32 *, 0x44) << 0x16) >> 0x1C) * 8)) - 0x10);
+    temp_r1                      = (s32) ((arg0 + 0xC + (((u32) (M2C_FIELD(arg2, s32 *, 0x44) << 0x16) >> 0x1C) * 8)) - 0x10);
     M2C_FIELD(arg2, s8 **, 0x14) = (s8 *) ((s8 *) M2C_FIELD(temp_r1, s8 **, 0x14));
     M2C_FIELD(arg2, s8 **, 0x10) = (s8 *) (temp_r1);
     M2C_FIELD(M2C_FIELD(temp_r1, s8 **, 0x14), s8 **, 0x10) = (s8 *) (arg2);
-    M2C_FIELD(temp_r1, s8 **, 0x14) = (s8 *) (arg2);
+    M2C_FIELD(temp_r1, s8 **, 0x14)                         = (s8 *) (arg2);
 }
 }

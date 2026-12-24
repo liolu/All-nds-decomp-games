@@ -18,7 +18,7 @@ void func_ov180_02235dd8(void *arg0) {
     void *var_r5_3;
 
     var_r4 = 0;
-    sp0 = arg0;
+    sp0    = arg0;
     var_r5 = arg0;
     do {
         temp_r1 = M2C_FIELD(var_r5, s32 *, 4);

@@ -14,7 +14,7 @@ s32 func_020114e0(s32 arg0, s32 arg1, s32 arg2, u32 arg3) {
     if ((var_r2 <= 0) || (arg3 > 0x186A0U)) {
         return 0;
     }
-    if (M2C_FIELD(*((M2C_UNK *)((s8 *)&data_027e06f8 + (data_027e06f4 * 4))), u8 *, 0xECB) != 0) {
+    if (M2C_FIELD(*((M2C_UNK *) ((s8 *) &data_027e06f8 + (data_027e06f4 * 4))), u8 *, 0xECB) != 0) {
         var_r2 += 0x514;
     }
     if (arg3 > (u32) var_r2) {

@@ -84,11 +84,11 @@ struct VC0 {
     virtual void v(s32);
 };
 extern "C" {
-s32 func_01ff8ae0(...);                             
-s32 *func_01ff95a0(...);                 
-M2C_UNK func_020d4a68(...); 
-M2C_UNK func_020d4ce8(...);                 
-M2C_UNK func_020d9ac0(...);    
+s32 func_01ff8ae0(...);
+s32 *func_01ff95a0(...);
+M2C_UNK func_020d4a68(...);
+M2C_UNK func_020d4ce8(...);
+M2C_UNK func_020d9ac0(...);
 extern M2C_UNK data_02166ee4;
 extern M2C_UNK data_021726e0;
 extern u8 data_021ee310;
@@ -103,49 +103,52 @@ s8 *func_020d965c(s8 *arg0, M2C_UNK arg1, s8 *arg2, s16 *arg3, u8 arg4, u8 arg5,
     (*(s32 *) sp10) = 0x4000;
     func_020d4a68(arg0, arg1, 0xA, sp10, 0);
     M2C_FIELD(arg0, M2C_UNK **, 0) = (M2C_UNK *) (&data_02166ee4);
-    M2C_FIELD(arg0, u16 *, 0xA6) = (u16) ((u16) arg6);
-    M2C_FIELD(arg0, u8 *, 0xA8) = (u8) ((u8) arg4);
-    M2C_FIELD(arg0, u8 *, 0xA9) = (u8) ((u8) arg5);
-    M2C_FIELD(arg0, s8 *, 0xAA) = (s8) (0);
-    M2C_FIELD(arg0, s8 *, 0xAB) = (s8) (0);
-    M2C_FIELD(arg0, u16 *, 0x78) = (u16) ((u16) M2C_FIELD(arg0, u16 *, 0xA6));
-    M2C_FIELD(arg0, s8 *, 0xA0) = (s8) (1);
+    M2C_FIELD(arg0, u16 *, 0xA6)   = (u16) ((u16) arg6);
+    M2C_FIELD(arg0, u8 *, 0xA8)    = (u8) ((u8) arg4);
+    M2C_FIELD(arg0, u8 *, 0xA9)    = (u8) ((u8) arg5);
+    M2C_FIELD(arg0, s8 *, 0xAA)    = (s8) (0);
+    M2C_FIELD(arg0, s8 *, 0xAB)    = (s8) (0);
+    M2C_FIELD(arg0, u16 *, 0x78)   = (u16) ((u16) M2C_FIELD(arg0, u16 *, 0xA6));
+    M2C_FIELD(arg0, s8 *, 0xA0)    = (s8) (1);
     func_020d4ce8(arg0, 0x28);
     temp_r0 = (u8) (M2C_FIELD(arg0, u8 *, 0xA8));
-    switch (temp_r0) {                              
-    case 0:
-        M2C_FIELD(arg0, s32 *, 0x9C) = (s32) ((s32) *func_01ff95a0(&data_021726e0, M2C_FIELD(&data_021efbf4, u16 *, 0x1E)));
-        M2C_FIELD(arg0, s16 *, 0x7A) = (s16) ((s16) ((s32) (0xB33 * *arg3) >> 0xC));
-        M2C_FIELD(arg0, s16 *, 0x7C) = (s16) ((s16) ((s32) (0x199 * *arg3) >> 0xC));
-        M2C_FIELD(arg0, s8 *, 0x82) = (s8) (0);
-        M2C_FIELD(arg0, s8 *, 0x81) = (s8) (0xF);
-        break;
-    case 1:
-        M2C_FIELD(arg0, u8 *, 0xA2) = (u8) ((u8) ((M2C_FIELD(arg0, u8 *, 0xA2) & ~1) | 1));
-        func_020d4ce8(arg0, 0x50);
-        M2C_FIELD(arg0, s32 *, 0x9C) = (s32) ((s32) *func_01ff95a0(&data_021726e0, M2C_FIELD(&data_021efbf4, u16 *, 0x22)));
-        M2C_FIELD(arg0, s8 *, 0xAA) = (s8) (5);
-        (*(s32 *) sp4) = (s32) *arg3;
-        M2C_FIELD(sp4, s16 *, 4) = (s16) ((s16) M2C_FIELD(arg2, s16 *, 0));
-        M2C_FIELD(sp4, s16 *, 6) = (s16) ((s16) M2C_FIELD(arg2, s16 *, 2));
-        M2C_FIELD(sp4, s16 *, 8) = (s16) ((s16) M2C_FIELD(arg2, s16 *, 4));
-        func_020d9ac0(arg0, sp8, sp4);
-        *arg3 = (s16) ((s16) *arg3 >> 1);
-        M2C_FIELD(arg0, s16 *, 0x7A) = (s16) ((s16) ((s32) (0xCCC * *arg3) >> 0xC));
-        M2C_FIELD(arg0, s16 *, 0x7C) = (s16) ((s16) ((s32) (0x11E * *arg3) >> 0xC));
-        M2C_FIELD(arg0, s8 *, 0x81) = (s8) (0x1E);
-        if (arg5 != 0) {
-            M2C_FIELD(arg0, s8 *, 0x82) = (s8) (-1);
-        }
-        M2C_FIELD(arg0, s16 *, 0x74) = (s16) ((s16) (u8) (func_01ff8ae0(0x2000) - 0xE39));
-        break;
-    case 2:
-        M2C_FIELD(arg0, s8 *, 0xAA) = (s8) (3);
-        M2C_FIELD(arg0, s32 *, 0x9C) = (s32) ((s32) *func_01ff95a0(&data_021726e0, M2C_FIELD(&data_021efbf4, u16 *, 0x12)));
-        M2C_FIELD(arg0, s16 *, 0x7A) = (s16) ((s16) ((s32) (0x666 * *arg3) >> 0xC));
-        M2C_FIELD(arg0, s16 *, 0x7C) = (s16) ((s16) ((s32) (0x7A * *arg3) >> 0xC));
-        M2C_FIELD(arg0, s8 *, 0x82) = (s8) (0);
-        break;
+    switch (temp_r0) {
+        case 0:
+            M2C_FIELD(arg0, s32 *, 0x9C) =
+                (s32) ((s32) *func_01ff95a0(&data_021726e0, M2C_FIELD(&data_021efbf4, u16 *, 0x1E)));
+            M2C_FIELD(arg0, s16 *, 0x7A) = (s16) ((s16) ((s32) (0xB33 * *arg3) >> 0xC));
+            M2C_FIELD(arg0, s16 *, 0x7C) = (s16) ((s16) ((s32) (0x199 * *arg3) >> 0xC));
+            M2C_FIELD(arg0, s8 *, 0x82)  = (s8) (0);
+            M2C_FIELD(arg0, s8 *, 0x81)  = (s8) (0xF);
+            break;
+        case 1:
+            M2C_FIELD(arg0, u8 *, 0xA2) = (u8) ((u8) ((M2C_FIELD(arg0, u8 *, 0xA2) & ~1) | 1));
+            func_020d4ce8(arg0, 0x50);
+            M2C_FIELD(arg0, s32 *, 0x9C) =
+                (s32) ((s32) *func_01ff95a0(&data_021726e0, M2C_FIELD(&data_021efbf4, u16 *, 0x22)));
+            M2C_FIELD(arg0, s8 *, 0xAA) = (s8) (5);
+            (*(s32 *) sp4)              = (s32) *arg3;
+            M2C_FIELD(sp4, s16 *, 4)    = (s16) ((s16) M2C_FIELD(arg2, s16 *, 0));
+            M2C_FIELD(sp4, s16 *, 6)    = (s16) ((s16) M2C_FIELD(arg2, s16 *, 2));
+            M2C_FIELD(sp4, s16 *, 8)    = (s16) ((s16) M2C_FIELD(arg2, s16 *, 4));
+            func_020d9ac0(arg0, sp8, sp4);
+            *arg3                        = (s16) ((s16) *arg3 >> 1);
+            M2C_FIELD(arg0, s16 *, 0x7A) = (s16) ((s16) ((s32) (0xCCC * *arg3) >> 0xC));
+            M2C_FIELD(arg0, s16 *, 0x7C) = (s16) ((s16) ((s32) (0x11E * *arg3) >> 0xC));
+            M2C_FIELD(arg0, s8 *, 0x81)  = (s8) (0x1E);
+            if (arg5 != 0) {
+                M2C_FIELD(arg0, s8 *, 0x82) = (s8) (-1);
+            }
+            M2C_FIELD(arg0, s16 *, 0x74) = (s16) ((s16) (u8) (func_01ff8ae0(0x2000) - 0xE39));
+            break;
+        case 2:
+            M2C_FIELD(arg0, s8 *, 0xAA) = (s8) (3);
+            M2C_FIELD(arg0, s32 *, 0x9C) =
+                (s32) ((s32) *func_01ff95a0(&data_021726e0, M2C_FIELD(&data_021efbf4, u16 *, 0x12)));
+            M2C_FIELD(arg0, s16 *, 0x7A) = (s16) ((s16) ((s32) (0x666 * *arg3) >> 0xC));
+            M2C_FIELD(arg0, s16 *, 0x7C) = (s16) ((s16) ((s32) (0x7A * *arg3) >> 0xC));
+            M2C_FIELD(arg0, s8 *, 0x82)  = (s8) (0);
+            break;
     }
     M2C_FIELD(arg0, s8 *, 0xA3) = (s8) (1);
     ((VC0 *) (arg0))->v((s32) (0));

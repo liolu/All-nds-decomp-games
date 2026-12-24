@@ -12,12 +12,12 @@ void *func_ov055_0222ba08(void *arg0) {
     func_020a2a28(arg0 + 0x90);
     func_ov055_02220e1c(arg0 + 0x9C);
     func_020b8d1c(arg0 + 0xA4);
-    M2C_FIELD(arg0, s8 *, 0x98) = 1;
-    M2C_FIELD(arg0, s8 *, 0xB0) = 0;
-    M2C_FIELD(arg0, s8 *, 0xB8) = 1;
-    M2C_FIELD(arg0, s8 *, 0xB9) = 1;
+    M2C_FIELD(arg0, s8 *, 0x98)  = 1;
+    M2C_FIELD(arg0, s8 *, 0xB0)  = 0;
+    M2C_FIELD(arg0, s8 *, 0xB8)  = 1;
+    M2C_FIELD(arg0, s8 *, 0xB9)  = 1;
     M2C_FIELD(arg0, s32 *, 0xC4) = 3;
-    M2C_FIELD(arg0, s8 *, 0x99) = 0;
+    M2C_FIELD(arg0, s8 *, 0x99)  = 0;
     M2C_FIELD(arg0, s32 *, 0xBC) = 0x64;
     M2C_FIELD(arg0, s32 *, 0xB4) = 0xB4;
     return arg0;

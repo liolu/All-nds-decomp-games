@@ -24,7 +24,28 @@ s32 func_ov000_02208ac8(s32 *arg0) {
             var_r4 = 1;
         }
     }
-    if (((((struct { u8 p[0xC]; s32 v[1]; } *) (arg0))->v[func_020b3954(&data_021ebff0, *arg0)] == 0) || ((((struct { u8 p[0xC]; s32 v[1]; } *) (arg0))->v[func_020b3954(&data_021ebff0, *arg0)] == 1) && (var_r4 != 0)) || ((((struct { u8 p[0xC]; s32 v[1]; } *) (arg0))->v[func_020b3954(&data_021ebff0, *arg0)] == 2) && (var_r4 == 0))) && (((struct { u8 p[0x48]; s32 v[1]; } *) (arg0))->v[func_020b3954(&data_021ebff0, *arg0)] == 0)) {
+    if (((((struct {
+              u8 p[0xC];
+              s32 v[1];
+          } *) (arg0))
+              ->v[func_020b3954(&data_021ebff0, *arg0)] == 0) ||
+         ((((struct {
+               u8 p[0xC];
+               s32 v[1];
+           } *) (arg0))
+               ->v[func_020b3954(&data_021ebff0, *arg0)] == 1) &&
+          (var_r4 != 0)) ||
+         ((((struct {
+               u8 p[0xC];
+               s32 v[1];
+           } *) (arg0))
+               ->v[func_020b3954(&data_021ebff0, *arg0)] == 2) &&
+          (var_r4 == 0))) &&
+        (((struct {
+             u8 p[0x48];
+             s32 v[1];
+         } *) (arg0))
+             ->v[func_020b3954(&data_021ebff0, *arg0)] == 0)) {
         return 1;
     }
     return 0;

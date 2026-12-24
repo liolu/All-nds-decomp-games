@@ -35,8 +35,8 @@ void func_020ba9ec(s32 arg0) {
     do {
         if (func_020b3234(&data_021ebff0, sp0) == 0) {
             var_r4_2 = sp4;
-            var_r5 = 0;
-            temp_r6 = var_r4_2 + 2;
+            var_r5   = 0;
+            temp_r6  = var_r4_2 + 2;
             if (var_r4_2 < temp_r6) {
                 do {
                     if (func_020b327c(&data_021ebff0, var_r4_2) != 0) {
@@ -51,7 +51,7 @@ void func_020ba9ec(s32 arg0) {
         }
         sp4 += 2;
         temp_r0 = sp0 + 1;
-        sp0 = temp_r0;
+        sp0     = temp_r0;
     } while (temp_r0 < 3U);
     func_020b33b0(&data_021ebff0);
 }

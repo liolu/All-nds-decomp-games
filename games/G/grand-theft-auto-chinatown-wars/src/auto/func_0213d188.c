@@ -11,7 +11,7 @@ s32 func_0213d188(s32 arg0) {
     void *temp_r4;
 
     temp_r4 = func_0213cd18();
-    var_r0 = func_0213cd24();
+    var_r0  = func_0213cd24();
     if (var_r0 == 0) {
         if (arg0 == 0) {
             return 6;

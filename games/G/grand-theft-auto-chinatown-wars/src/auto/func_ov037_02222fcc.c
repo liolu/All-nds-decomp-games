@@ -27,23 +27,23 @@ void func_ov037_02222fcc(void *arg0) {
     func_ov037_02224e7c(arg0);
     temp_r0 = M2C_FIELD(arg0, u32 *, 0x5F4);
     switch (temp_r0) {
-    case 1:
-        func_020be378(&data_021ebfe9, 0, 3, 0x4CD);
-        return;
-    case 2:
-        func_020be378(&data_021ebfe9, 0, 3, 0x4CE);
-        return;
-    case 3:
-        func_020be378(&data_021ebfe9, 0, 3, 0x4CF);
-        return;
-    case 4:
-        func_020be378(&data_021ebfe9, 0, 3, 0x4CC);
-        return;
-    case 5:
-        func_020be378(&data_021ebfe9, 0, 1, 0);
-        return;
-    default:
-        func_020be378(&data_021ebfe9, 0, 0, 0);
-        return;
+        case 1:
+            func_020be378(&data_021ebfe9, 0, 3, 0x4CD);
+            return;
+        case 2:
+            func_020be378(&data_021ebfe9, 0, 3, 0x4CE);
+            return;
+        case 3:
+            func_020be378(&data_021ebfe9, 0, 3, 0x4CF);
+            return;
+        case 4:
+            func_020be378(&data_021ebfe9, 0, 3, 0x4CC);
+            return;
+        case 5:
+            func_020be378(&data_021ebfe9, 0, 1, 0);
+            return;
+        default:
+            func_020be378(&data_021ebfe9, 0, 0, 0);
+            return;
     }
 }

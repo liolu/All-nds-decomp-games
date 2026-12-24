@@ -3,8 +3,14 @@
 
 extern s32 data_027e0728;
 
-typedef struct { u32 _p : 20; u32 f : 1; } BF_u32_20_1;
-typedef struct { u32 _p : 3; u32 f : 6; } BF_u32_3_6;
+typedef struct {
+    u32 _p : 20;
+    u32 f : 1;
+} BF_u32_20_1;
+typedef struct {
+    u32 _p : 3;
+    u32 f : 6;
+} BF_u32_3_6;
 
 s32 func_02049dc0(void *arg0) {
     u32 temp_r2;

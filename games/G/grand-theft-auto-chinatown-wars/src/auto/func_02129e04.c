@@ -32,25 +32,25 @@ loop_4:
     }
     func_021290a8();
     if (temp_r0 == 2) {
-        *arg0 = (u32) M2C_FIELD(&data_021f39cc, u32 *, 0x4C) >> 1;
+        *arg0                                  = (u32) M2C_FIELD(&data_021f39cc, u32 *, 0x4C) >> 1;
         M2C_FIELD(&data_021f39cc, u32 *, 0x38) = (u32) ((u32) (M2C_FIELD(&data_021f39cc, u32 *, 0x4C) * 3) >> 3);
         return 1;
     }
-    temp_r1 = (u32) M2C_FIELD(&data_021f39cc, u32 *, 0x38) >> 1;
+    temp_r1                                = (u32) M2C_FIELD(&data_021f39cc, u32 *, 0x38) >> 1;
     M2C_FIELD(&data_021f39cc, u32 *, 0x38) = temp_r1;
-    *arg0 = temp_r1;
+    *arg0                                  = temp_r1;
     switch (arg1) {                                 /* irregular */
-    case 1:
-        if (temp_r1 < 0x3CU) {
-            *arg0 = 1;
-            M2C_FIELD(&data_021f39cc, u32 *, 0x38) = (u32) ((u32) M2C_FIELD(&data_021f39cc, u32 *, 0x4C) >> 3);
-        }
-        break;
-    case 2:
-        if (temp_r1 < 0x3CU) {
-            *arg0 = 1;
-        }
-        break;
+        case 1:
+            if (temp_r1 < 0x3CU) {
+                *arg0                                  = 1;
+                M2C_FIELD(&data_021f39cc, u32 *, 0x38) = (u32) ((u32) M2C_FIELD(&data_021f39cc, u32 *, 0x4C) >> 3);
+            }
+            break;
+        case 2:
+            if (temp_r1 < 0x3CU) {
+                *arg0 = 1;
+            }
+            break;
     }
     return 0;
 }

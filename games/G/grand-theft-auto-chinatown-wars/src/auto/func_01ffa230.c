@@ -22,7 +22,8 @@ void func_01ffa230(void) {
         M2C_FIELD(&data_021721b8, u8 *, 4) = (u8) (0x10 | M2C_FIELD(&data_021721b8, u8 *, 4));
     } else if (M2C_FIELD(&data_027e027c, u8 *, 3) != 0) {
         M2C_FIELD(&data_021721b8, u8 *, 4) = (u8) (0x10 | M2C_FIELD(&data_021721b8, u8 *, 4));
-    } else if ((M2C_FIELD(&data_021e263c, void **, 0x18) != NULL) && ((u32) (M2C_FIELD(M2C_FIELD(&data_021e263c, void **, 0x18), s32 *, 0xF0) - 2) <= 1U)) {
+    } else if ((M2C_FIELD(&data_021e263c, void **, 0x18) != NULL) &&
+               ((u32) (M2C_FIELD(M2C_FIELD(&data_021e263c, void **, 0x18), s32 *, 0xF0) - 2) <= 1U)) {
         M2C_FIELD(&data_021721b8, u8 *, 4) = (u8) (0x10 | M2C_FIELD(&data_021721b8, u8 *, 4));
     } else {
         M2C_FIELD(&data_021721b8, u8 *, 4) = (u8) (M2C_FIELD(&data_021721b8, u8 *, 4) & ~0x10);

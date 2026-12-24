@@ -25,7 +25,7 @@ void func_ov006_02222be8(s8 *arg0, s8 *arg1) {
     M2C_FIELD(arg0, s32 *, 0x3C4) = (s32) (-1);
     M2C_FIELD(arg0, s32 *, 0x3C8) = (s32) (-1);
     M2C_FIELD(arg0, s32 *, 0x3CC) = (s32) (0);
-    M2C_FIELD(arg0, s8 *, 0x44D) = (s8) (0);
+    M2C_FIELD(arg0, s8 *, 0x44D)  = (s8) (0);
     func_020aabfc((s32) (arg0 + 0x448), 0);
     func_0200c420(M2C_FIELD(arg0, s32 *, 0x450), 0);
     ((VC0 *) (arg0))->v((s32) (1));

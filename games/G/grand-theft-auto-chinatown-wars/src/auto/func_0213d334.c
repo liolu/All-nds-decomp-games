@@ -18,16 +18,16 @@ u16 func_0213d334(void) {
     temp_r0 = M2C_FIELD(temp_r4, void **, 4);
     temp_r1 = M2C_FIELD(temp_r0, u16 *, 0);
     switch (temp_r1) {                              /* irregular */
-    case 9:
-        func_02135d3c(temp_r0 + 0x182, 2);
-        if (M2C_FIELD(M2C_FIELD(temp_r4, void **, 4), u16 *, 0x182) == 0) {
+        case 9:
+            func_02135d3c(temp_r0 + 0x182, 2);
+            if (M2C_FIELD(M2C_FIELD(temp_r4, void **, 4), u16 *, 0x182) == 0) {
+                return 0U;
+            }
+        case 10:
+        case 11:
+            func_02135d3c(M2C_FIELD(temp_r4, void **, 4) + 0xBC, 2);
+            return M2C_FIELD(M2C_FIELD(temp_r4, void **, 4), u16 *, 0xBC);
+        default:
             return 0U;
-        }
-    case 10:
-    case 11:
-        func_02135d3c(M2C_FIELD(temp_r4, void **, 4) + 0xBC, 2);
-        return M2C_FIELD(M2C_FIELD(temp_r4, void **, 4), u16 *, 0xBC);
-    default:
-        return 0U;
     }
 }

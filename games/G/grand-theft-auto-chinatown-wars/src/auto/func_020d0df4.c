@@ -14,7 +14,7 @@ void *func_020d0df4(void *arg0, M2C_UNK arg1, u32 arg2, s16 arg3, s32 arg4) {
     }
     func_020d002c(arg0, arg1, 0, 0x3E0, var_r0, arg4);
     M2C_FIELD(arg0, M2C_UNK **, 0) = &data_02164f80;
-    M2C_FIELD(arg0, s16 *, 0x7C) = (s16) arg2;
-    M2C_FIELD(arg0, s16 *, 0x6C) = arg3;
+    M2C_FIELD(arg0, s16 *, 0x7C)   = (s16) arg2;
+    M2C_FIELD(arg0, s16 *, 0x6C)   = arg3;
     return arg0;
 }

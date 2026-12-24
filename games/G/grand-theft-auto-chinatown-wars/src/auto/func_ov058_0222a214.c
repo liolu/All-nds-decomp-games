@@ -96,12 +96,13 @@ void func_ov058_0222a214(void *arg0) {
     var_r7 = &data_ov058_0222d3c8;
     var_r6 = &data_ov058_0222d0ec;
     var_r4 = 0;
-    sp20 = arg0 + 0x1068;
+    sp20   = arg0 + 0x1068;
     do {
         func_ov058_0222b0f0(arg0);
         func_ov058_02227f54(sp3C, func_ov058_022275ec(arg0 + 0x316C, M2C_FIELD(arg0, s32 *, 0x331C)));
         func_020a3818(spC4, var_r7);
-        func_ov058_02228bb4(func_ov058_02227548(arg0 + 0x1074, var_r4), spC4, *var_r6, 0, 5, 0x1E, 0x14, 0x28, sp3C, 0x96, sp20, 1);
+        func_ov058_02228bb4(func_ov058_02227548(arg0 + 0x1074, var_r4), spC4, *var_r6, 0, 5, 0x1E, 0x14, 0x28, sp3C, 0x96,
+                            sp20, 1);
         func_02016c74(sp3C);
         func_ov058_02227548(arg0 + 0x1074, var_r4);
         func_ov058_02228c14();

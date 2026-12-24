@@ -14,11 +14,11 @@ struct VC0 {
     virtual void v(s32);
 };
 extern "C" {
-M2C_UNK func_020a6a8c(...);                  
-M2C_UNK func_020a6c10(...);                   
-M2C_UNK func_020ad670(...);       
-M2C_UNK func_020ad690(...);           
-s8 *func_020d1070(...); 
+M2C_UNK func_020a6a8c(...);
+M2C_UNK func_020a6c10(...);
+M2C_UNK func_020ad670(...);
+M2C_UNK func_020ad690(...);
+s8 *func_020d1070(...);
 extern M2C_UNK data_02162514;
 extern M2C_UNK data_021ece40;
 extern s32 data_027e06f8;

@@ -41,6 +41,6 @@ void func_ov000_0221272c(void *arg0, s32 arg1, M2C_UNK *arg2, M2C_UNK *arg3, s32
     if (arg5 != 0) {
         M2C_FIELD(arg0, s8 *, 0x35) = 0;
     }
-    M2C_FIELD(arg0, u8 *, 0x36) = (u8) arg5;
+    M2C_FIELD(arg0, u8 *, 0x36)  = (u8) arg5;
     M2C_FIELD(arg0, s32 *, 0x38) = 0;
 }

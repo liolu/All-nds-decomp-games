@@ -22,21 +22,21 @@ s32 func_0211d554(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (arg0 == NULL) {
         return 1;
     }
-    if (M2C_FIELD(arg0, M2C_UNK (**)(void *, s32, s32, s32), 0x2C) == NULL) {
+    if (M2C_FIELD(arg0, M2C_UNK(**)(void *, s32, s32, s32), 0x2C) == NULL) {
         return 1;
     }
     if ((var_r6 == 0) || (var_r4 == 0)) {
         var_r4 = 0;
         var_r6 = 0;
     }
-    M2C_FIELD(arg0, s32 *, 0x24) = (s32) (M2C_FIELD(arg0, s32 *, 0x24) + 1);
-    temp_r1 = M2C_FIELD(arg0, void **, 8);
+    M2C_FIELD(arg0, s32 *, 0x24)    = (s32) (M2C_FIELD(arg0, s32 *, 0x24) + 1);
+    temp_r1                         = M2C_FIELD(arg0, void **, 8);
     M2C_FIELD(temp_r1, s32 *, 0x1C) = (s32) (M2C_FIELD(temp_r1, s32 *, 0x1C) + 1);
-    M2C_FIELD(arg0, M2C_UNK (**)(void *, s32, s32, s32), 0x2C)(arg0, var_r4, var_r6, arg3);
-    M2C_FIELD(arg0, s32 *, 0x24) = (s32) (M2C_FIELD(arg0, s32 *, 0x24) - 1);
-    temp_r1_2 = M2C_FIELD(arg0, void **, 8);
+    M2C_FIELD(arg0, M2C_UNK(**)(void *, s32, s32, s32), 0x2C)(arg0, var_r4, var_r6, arg3);
+    M2C_FIELD(arg0, s32 *, 0x24)      = (s32) (M2C_FIELD(arg0, s32 *, 0x24) - 1);
+    temp_r1_2                         = M2C_FIELD(arg0, void **, 8);
     M2C_FIELD(temp_r1_2, s32 *, 0x1C) = (s32) (M2C_FIELD(temp_r1_2, s32 *, 0x1C) - 1);
-    temp_r0 = M2C_FIELD(arg0, void **, 8);
+    temp_r0                           = M2C_FIELD(arg0, void **, 8);
     if ((M2C_FIELD(temp_r0, s32 *, 0x14) != 0) && (M2C_FIELD(temp_r0, s32 *, 0x1C) == 0)) {
         func_0211f53c((s32) temp_r0);
         return 0;

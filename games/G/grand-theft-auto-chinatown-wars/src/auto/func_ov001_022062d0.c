@@ -44,7 +44,7 @@ loop_3:
     if (var_r4 >= 0xA) {
         var_r4_2 = &data_ov001_02219178;
         var_r5_2 = 0;
-loop_8:
+    loop_8:
         func_ov001_022154a4(var_r4_2, &data_ov001_02219158, sp0);
         if (func_ov001_02215b08(sp0) != 0) {
             if (M2C_FIELD(data_ov001_0221d840, s8 *, 0x61) == (var_r5_2 + 0xA)) {
@@ -72,7 +72,7 @@ loop_8:
             if (var_r5_2 >= 2) {
                 var_r4_3 = &data_ov001_02219180;
                 var_r5_3 = 0;
-loop_17:
+            loop_17:
                 func_ov001_022154a4(var_r4_3, &data_ov001_0221915c, sp0);
                 if (func_ov001_02215b08(sp0) != 0) {
                     temp_r5 = var_r5_3 + 0xC;
@@ -85,13 +85,13 @@ loop_17:
                     var_r5_3 += 1;
                     var_r4_3 = (M2C_UNK *) ((s8 *) var_r4_3 + 4);
                     if (var_r5_3 >= 2) {
-block_21:
+                    block_21:
                         func_ov001_02206418(-1);
                     } else {
                         goto loop_17;
                     }
                 }
-block_22:
+            block_22:
                 M2C_FIELD(data_ov001_0221d840, u8 *, 0x65) = 0U;
                 return;
             }

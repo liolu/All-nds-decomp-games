@@ -50,7 +50,7 @@ void func_ov078_02228b68(s8 *arg0) {
         var_r4_2 += 8;
     } while (var_r6_2 < 2);
     var_r4_3 = (s32) (0);
-    var_r5 = (s8 *) ((s8 *) (arg0 + 0x5C));
+    var_r5   = (s8 *) ((s8 *) (arg0 + 0x5C));
     do {
         if (func_020a74d8((s32) var_r5) != 0) {
             ((VC0 *) (var_r5))->v();

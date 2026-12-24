@@ -15,12 +15,12 @@ void func_0212401c(void *arg0) {
     }
     M2C_FIELD(arg0, s32 *, 0x7C) = 0;
     M2C_FIELD(arg0, s32 *, 0x80) = 0;
-    temp_r0_2 = M2C_FIELD(arg0, s32 *, 0x6B4);
+    temp_r0_2                    = M2C_FIELD(arg0, s32 *, 0x6B4);
     if (temp_r0_2 != -1) {
         func_021111fc(temp_r0_2);
     }
     M2C_FIELD(arg0, s32 *, 0x6B4) = -1;
-    M2C_FIELD(arg0, s32 *, 0) = 1;
+    M2C_FIELD(arg0, s32 *, 0)     = 1;
     func_02123fdc((s32) arg0);
     M2C_FIELD(arg0, s32 *, 0x484) = -1;
     func_02123fa4((s32) arg0);

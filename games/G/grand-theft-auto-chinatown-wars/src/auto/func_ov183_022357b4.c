@@ -5,7 +5,7 @@ s32 func_0208d320();
 s32 func_ov183_022357b4(void **arg0) {
     s32 temp_r4;
 
-    temp_r4 = M2C_FIELD(*arg0, s32 (**)(), 0x14)(arg0);
+    temp_r4 = M2C_FIELD(*arg0, s32(**)(), 0x14)(arg0);
     if (temp_r4 == func_0208d320()) {
         return 1;
     }

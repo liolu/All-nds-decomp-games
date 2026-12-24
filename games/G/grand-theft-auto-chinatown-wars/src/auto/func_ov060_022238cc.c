@@ -11,7 +11,8 @@ s32 func_ov060_022238cc(s32 arg0) {
     var_r4 = 0;
     if (func_ov060_022235fc(arg0 + 0xDC8) > 0) {
         do {
-            if ((func_020a74d8(func_ov060_022235f4(arg0 + 0xDC8, var_r4)) != 0) && (func_020a6f30(func_ov060_022235f4(arg0 + 0xDC8, var_r4)) != 0)) {
+            if ((func_020a74d8(func_ov060_022235f4(arg0 + 0xDC8, var_r4)) != 0) &&
+                (func_020a6f30(func_ov060_022235f4(arg0 + 0xDC8, var_r4)) != 0)) {
                 return 1;
             }
             var_r4 += 1;

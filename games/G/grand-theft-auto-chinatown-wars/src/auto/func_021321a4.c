@@ -7,7 +7,7 @@ void func_0212f940();
 s32 func_021321a4(s32 arg0) {
     s32 temp_r0;
 
-    temp_r0 = func_0212ffa4(*(M2C_UNK *)arg0, 0x14, 4);
+    temp_r0 = func_0212ffa4(*(M2C_UNK *) arg0, 0x14, 4);
     if (temp_r0 == 0) {
         return 0;
     }

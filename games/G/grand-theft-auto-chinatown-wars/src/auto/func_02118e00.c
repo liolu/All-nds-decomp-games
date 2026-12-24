@@ -22,7 +22,8 @@ s32 func_02118e00(void **arg0) {
                 func_02118d64(arg0, var_r4);
             } else {
                 temp_r0 = func_02118ce8(arg0, var_r4);
-                if ((M2C_FIELD(var_r4, s32 *, 0) == 0x6A) || (temp_r0 != 0) || (func_0211150c(0) > (s32) M2C_FIELD(var_r4, s32 *, 0x14))) {
+                if ((M2C_FIELD(var_r4, s32 *, 0) == 0x6A) || (temp_r0 != 0) ||
+                    (func_0211150c(0) > (s32) M2C_FIELD(var_r4, s32 *, 0x14))) {
                     func_02118d64(arg0, var_r4);
                 }
             }

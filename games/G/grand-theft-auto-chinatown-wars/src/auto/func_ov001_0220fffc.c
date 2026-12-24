@@ -21,7 +21,7 @@ void func_ov001_0220fffc(void) {
     } else {
         data_ov001_0221d90c = 1;
         func_ov001_02211290(7);
-block_4:
+    block_4:
         func_ov001_02212104();
         func_ov001_02206ee4(&func_ov001_02210038);
     }

@@ -26,7 +26,9 @@ void func_020b231c(s32 arg0, s32 arg1, s8 arg2) {
     sp8 = arg1;
     func_02001ff8(sp30);
     temp_r0 = func_020b223c(arg0, sp30, 1, 1, 0, 0xE10);
-    if ((temp_r0 != -1) && (temp_r4 = temp_r0 * 0x28, func_02001ff8(sp18, arg0 + 0x1A4 + temp_r4), func_020a2998(sp24, sp18, sp8), func_020c1cbc(sp10, sp24), func_02001970(spC, 0x24000), (func_020a4e40(sp10, spC) != 0))) {
+    if ((temp_r0 != -1) &&
+        (temp_r4 = temp_r0 * 0x28, func_02001ff8(sp18, arg0 + 0x1A4 + temp_r4), func_020a2998(sp24, sp18, sp8),
+         func_020c1cbc(sp10, sp24), func_02001970(spC, 0x24000), (func_020a4e40(sp10, spC) != 0))) {
         if (arg2 != 0) {
             temp_r1 = M2C_FIELD((arg0 + temp_r4), s32 *, 0x190);
             if (temp_r1 > -1) {

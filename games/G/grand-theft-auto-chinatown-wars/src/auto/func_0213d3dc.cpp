@@ -20,6 +20,6 @@ u16 func_0213d3dc(void) {
         var_r3 += 1;
         var_r1 += temp_r0;
     } while (var_r2 < 6);
-    return (u16) ((u16) (((s32) ((s32) (u16) (13 * (u16) (var_r1 + *(s32 *)0x027FFC3C))) % (s32) (0xa)) + 0x1e));
+    return (u16) ((u16) (((s32) ((s32) (u16) (13 * (u16) (var_r1 + *(s32 *) 0x027FFC3C))) % (s32) (0xa)) + 0x1e));
 }
 }

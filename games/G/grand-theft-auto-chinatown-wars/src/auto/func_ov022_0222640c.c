@@ -17,14 +17,14 @@ void func_ov022_0222640c(void *arg0) {
     }
     temp_r0 = M2C_FIELD(arg0, s32 *, 0x784);
     switch (temp_r0) {                              /* irregular */
-    case 0:
-        func_ov022_0222645c(arg0);
-        return;
-    case 1:
-        func_ov022_0222593c(arg0);
-        return;
-    case 2:
-        func_ov022_022264c4(arg0);
-        return;
+        case 0:
+            func_ov022_0222645c(arg0);
+            return;
+        case 1:
+            func_ov022_0222593c(arg0);
+            return;
+        case 2:
+            func_ov022_022264c4(arg0);
+            return;
     }
 }

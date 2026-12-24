@@ -13,7 +13,7 @@ void func_ov077_02223744(s32 arg0) {
 
     func_020af454();
     func_ov077_02223780(arg0);
-    var_r4 = 0;
+    var_r4  = 0;
     temp_r5 = arg0 + 0x24;
     do {
         func_ov077_02222ed8(temp_r5, var_r4);

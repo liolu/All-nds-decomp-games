@@ -12,6 +12,6 @@ void func_0200ea70(void *arg0) {
     }
     M2C_FIELD(arg0, s32 *, 8) = 0;
     func_021343b4();
-    M2C_FIELD((void *)0x04000440, s32 *, 0) = 2;
-    M2C_FIELD((void *)0x04000440, s32 *, 0x10) = 0;
+    M2C_FIELD((void *) 0x04000440, s32 *, 0)    = 2;
+    M2C_FIELD((void *) 0x04000440, s32 *, 0x10) = 0;
 }

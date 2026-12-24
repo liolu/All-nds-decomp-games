@@ -4,7 +4,7 @@ struct VC0 {
     virtual void v();
 };
 extern "C" {
-s32 func_020a74d8(...);                                
+s32 func_020a74d8(...);
 
 void func_ov009_02222b80(M2C_UNK (***arg0)()) {
     if (func_020a74d8() != 0) {

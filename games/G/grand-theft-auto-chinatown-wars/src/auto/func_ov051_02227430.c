@@ -13,7 +13,7 @@ s32 func_ov051_02227430(s32 arg0) {
     s32 var_r6;
 
     var_r6 = 0;
-    sp0 = arg0;
+    sp0    = arg0;
     var_r4 = 0;
 loop_1:
     func_ov051_02227484((s32) sp4, func_ov051_02227490(sp0 + 0x174, var_r4));

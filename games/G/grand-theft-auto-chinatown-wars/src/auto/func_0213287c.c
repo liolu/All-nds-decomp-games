@@ -6,7 +6,7 @@ void func_0213287c(void *arg0) {
 
     temp_r3 = M2C_FIELD(arg0, s32 **, 0x14C);
     if (temp_r3 != NULL) {
-        *temp_r3 = 0;
+        *temp_r3                       = 0;
         M2C_FIELD(arg0, s32 **, 0x14C) = NULL;
     }
     M2C_FIELD(arg0, s32 *, 0x110) = (s32) (M2C_FIELD(arg0, s32 *, 0x110) & ~1);

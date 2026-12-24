@@ -22,21 +22,21 @@ void func_0209d888(void *arg0) {
 
     if (M2C_FIELD(arg0, u8 *, 0x60) != 0) {
         func_02018438(sp0, 0xF);
-        (*(s32 * *) sp0) = &data_02161c58;
+        (*(s32 **) sp0)          = &data_02161c58;
         M2C_FIELD(sp0, s16 *, 8) = 0x60;
-        var_r1 = 0;
-        var_r2 = arg0;
-        var_r3 = (s8 *) (sp0);
+        var_r1                   = 0;
+        var_r2                   = arg0;
+        var_r3                   = (s8 *) (sp0);
         do {
             var_r1 += 1;
             M2C_FIELD(var_r3, s16 *, 0x10) = (s16) M2C_FIELD(var_r2, s32 *, 0);
-            temp_r0 = M2C_FIELD(var_r2, s32 *, 0x18);
+            temp_r0                        = M2C_FIELD(var_r2, s32 *, 0x18);
             var_r2 += 4;
             M2C_FIELD(var_r3, s16 *, 0x1C) = (s16) temp_r0;
             var_r3 += 2;
         } while (var_r1 < 6);
         var_r2_2 = (s8 *) (sp0);
-        var_r0 = 0;
+        var_r0   = 0;
         var_r1_2 = arg0;
         var_r3_2 = (s8 *) (var_r2_2);
         do {

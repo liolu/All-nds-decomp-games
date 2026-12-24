@@ -12,13 +12,14 @@ void func_0201a24c(void *arg0) {
     void *temp_r0;
     void *temp_r6;
 
-    var_r4 = 0;
+    var_r4  = 0;
     temp_r2 = M2C_FIELD(arg0, u8 *, 0x7BC);
-    var_ip = 0;
+    var_ip  = 0;
     if ((u32) var_r4 < (u32) temp_r2) {
-loop_2:
+    loop_2:
         temp_r0 = arg0 + (var_r4 * 0xF0);
-        if (((u32) (M2C_FIELD(arg0, s32 *, 0x928) - M2C_FIELD(temp_r0, s32 *, 0x128)) >= 0x96U) || (M2C_FIELD(temp_r0, u8 *, 0x119) == 2)) {
+        if (((u32) (M2C_FIELD(arg0, s32 *, 0x928) - M2C_FIELD(temp_r0, s32 *, 0x128)) >= 0x96U) ||
+            (M2C_FIELD(temp_r0, u8 *, 0x119) == 2)) {
             if ((s32) var_r4 < (s32) (temp_r2 - 1)) {
                 temp_r6 = arg0 + 0x3C;
                 do {
@@ -36,7 +37,7 @@ loop_2:
         }
     }
     if (var_ip != 0) {
-        temp_r1 = M2C_FIELD(arg0, M2C_UNK (**)(s32), 0x8B0);
+        temp_r1 = M2C_FIELD(arg0, M2C_UNK(**)(s32), 0x8B0);
         if (temp_r1 != NULL) {
             temp_r1(M2C_FIELD(arg0, s32 *, 0x8B4));
         }

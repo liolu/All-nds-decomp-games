@@ -75,8 +75,8 @@ s8 *func_020a6b2c(s8 *arg0, s8 *arg1) {
     s8 *temp_r4;
 
     M2C_FIELD(arg0, M2C_UNK **, 0) = (M2C_UNK *) (&data_02162544);
-    temp_r4 = (s8 *) (M2C_FIELD(arg1, s8 **, 4));
-    M2C_FIELD(arg0, s8 **, 4) = (s8 *) (temp_r4);
+    temp_r4                        = (s8 *) (M2C_FIELD(arg1, s8 **, 4));
+    M2C_FIELD(arg0, s8 **, 4)      = (s8 *) (temp_r4);
     if (temp_r4 != NULL) {
         if (M2C_FIELD(temp_r4, u8 *, 0x18) == 0) {
             ((VC0 *) (temp_r4))->v();

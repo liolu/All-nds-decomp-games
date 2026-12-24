@@ -44,26 +44,26 @@ void func_ov050_02222684(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 a
     func_02001c34(sp38, sp30, sp2C, sp28);
     func_02001c54(arg0 + 0x30, sp38);
     switch (arg1) {                                 /* irregular */
-    case 0:
-        func_020bd22c(sp20, &data_021ebfe9, 0xCB, 0);
-        func_020a68dc(arg0 + 0x1C, sp20);
-        func_02016cf4(sp20);
-        break;
-    case 1:
-        func_020bd22c(sp18, &data_021ebfe9, 0xD2, 0);
-        func_020a68dc(arg0 + 0x1C, sp18);
-        func_02016cf4(sp18);
-        break;
-    case 2:
-        func_020bd22c(sp10, &data_021ebfe9, 0xD3, 0);
-        func_020a68dc(arg0 + 0x1C, sp10);
-        func_02016cf4(sp10);
-        break;
-    default:
-        func_020bd22c(sp8, &data_021ebfe9, 0xCB, 0);
-        func_020a68dc(arg0 + 0x1C, sp8);
-        func_02016cf4(sp8);
-        break;
+        case 0:
+            func_020bd22c(sp20, &data_021ebfe9, 0xCB, 0);
+            func_020a68dc(arg0 + 0x1C, sp20);
+            func_02016cf4(sp20);
+            break;
+        case 1:
+            func_020bd22c(sp18, &data_021ebfe9, 0xD2, 0);
+            func_020a68dc(arg0 + 0x1C, sp18);
+            func_02016cf4(sp18);
+            break;
+        case 2:
+            func_020bd22c(sp10, &data_021ebfe9, 0xD3, 0);
+            func_020a68dc(arg0 + 0x1C, sp10);
+            func_02016cf4(sp10);
+            break;
+        default:
+            func_020bd22c(sp8, &data_021ebfe9, 0xCB, 0);
+            func_020a68dc(arg0 + 0x1C, sp8);
+            func_02016cf4(sp8);
+            break;
     }
     func_020bd22c(sp0, &data_021ebfe9, 0xCB, 0);
     func_020a68dc(arg0 + 0x1C, sp0);

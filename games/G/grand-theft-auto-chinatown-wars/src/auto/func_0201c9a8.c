@@ -14,7 +14,7 @@ void func_0201c9a8(void *arg0) {
 
     if (M2C_FIELD(arg0, u8 *, 5) != 0) {
         temp_r0 = M2C_FIELD(func_0201a6b8(), s32 *, 0x14);
-        var_r1 = 1;
+        var_r1  = 1;
         if ((temp_r0 != 7) && (temp_r0 != 3)) {
             var_r1 = 0;
         }

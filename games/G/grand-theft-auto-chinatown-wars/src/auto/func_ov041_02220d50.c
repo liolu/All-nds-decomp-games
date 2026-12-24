@@ -1,7 +1,10 @@
 /* compiler: 2.0/sp1p6 -thumb */
 #include "m2c.h"
 
-typedef struct { s32 a; s32 b; } PAIR8;
+typedef struct {
+    s32 a;
+    s32 b;
+} PAIR8;
 M2C_UNK func_02002a58();                   /* extern */
 M2C_UNK func_02016cbc();                    /* extern */
 M2C_UNK func_020a3a94(); /* extern */
@@ -40,54 +43,54 @@ void func_ov041_02220d50(void *arg0, s32 arg1) {
     func_020af774(arg0, M2C_FIELD(arg0, s32 *, 0x3C), 0);
     temp_r0 = M2C_FIELD(arg0, s32 *, 0x38) + 1;
     switch (temp_r0) {                              /* irregular */
-    case 2:
-        M2C_FIELD(arg0, s32 *, 0x40) = func_020af6c4(arg0, &data_ov041_02221900, 0);
-        break;
-    case 3:
-        M2C_FIELD(arg0, s32 *, 0x40) = func_020af6c4(arg0, &data_ov041_022219a8, 0);
-        break;
-    case 4:
-        M2C_FIELD(arg0, s32 *, 0x40) = func_020af6c4(arg0, &data_ov041_022218e8, 0);
-        break;
-    case 6:
-        M2C_FIELD(arg0, s32 *, 0x40) = func_020af6c4(arg0, &data_ov041_02221978, 0);
-        break;
-    case 9:
-        M2C_FIELD(arg0, s32 *, 0x40) = func_020af6c4(arg0, &data_ov041_02221948, 0);
-        break;
-    case 11:
-        M2C_FIELD(arg0, s32 *, 0x40) = func_020af6c4(arg0, &data_ov041_022218b8, 0);
-        break;
-    case 12:
-        M2C_FIELD(arg0, s32 *, 0x40) = func_020af6c4(arg0, &data_ov041_02221888, 0);
-        break;
-    case 13:
-        M2C_FIELD(arg0, s32 *, 0x40) = func_020af6c4(arg0, &data_ov041_02221990, 0);
-        break;
-    case 14:
-        M2C_FIELD(arg0, s32 *, 0x40) = func_020af6c4(arg0, &data_ov041_02221960, 0);
-        break;
-    case 15:
-        M2C_FIELD(arg0, s32 *, 0x40) = func_020af6c4(arg0, &data_ov041_02221930, 0);
-        break;
-    case 16:
-        M2C_FIELD(arg0, s32 *, 0x40) = func_020af6c4(arg0, &data_ov041_02221918, 0);
-        break;
-    case 17:
-        M2C_FIELD(arg0, s32 *, 0x40) = func_020af6c4(arg0, &data_ov041_022218d0, 0);
-        break;
-    case 18:
-        M2C_FIELD(arg0, s32 *, 0x40) = func_020af6c4(arg0, &data_ov041_022218a0, 0);
-        break;
-    case 19:
-        M2C_FIELD(arg0, s32 *, 0x40) = func_020af6c4(arg0, &data_ov041_02221870, 0);
-        break;
-    case 20:
-        M2C_FIELD(arg0, s32 *, 0x40) = func_020af6c4(arg0, &data_ov041_02221858, 0);
-        break;
-    case 21:
-        M2C_FIELD(arg0, s32 *, 0x40) = func_020af6c4(arg0, &data_ov041_022219c0, 0);
-        break;
+        case 2:
+            M2C_FIELD(arg0, s32 *, 0x40) = func_020af6c4(arg0, &data_ov041_02221900, 0);
+            break;
+        case 3:
+            M2C_FIELD(arg0, s32 *, 0x40) = func_020af6c4(arg0, &data_ov041_022219a8, 0);
+            break;
+        case 4:
+            M2C_FIELD(arg0, s32 *, 0x40) = func_020af6c4(arg0, &data_ov041_022218e8, 0);
+            break;
+        case 6:
+            M2C_FIELD(arg0, s32 *, 0x40) = func_020af6c4(arg0, &data_ov041_02221978, 0);
+            break;
+        case 9:
+            M2C_FIELD(arg0, s32 *, 0x40) = func_020af6c4(arg0, &data_ov041_02221948, 0);
+            break;
+        case 11:
+            M2C_FIELD(arg0, s32 *, 0x40) = func_020af6c4(arg0, &data_ov041_022218b8, 0);
+            break;
+        case 12:
+            M2C_FIELD(arg0, s32 *, 0x40) = func_020af6c4(arg0, &data_ov041_02221888, 0);
+            break;
+        case 13:
+            M2C_FIELD(arg0, s32 *, 0x40) = func_020af6c4(arg0, &data_ov041_02221990, 0);
+            break;
+        case 14:
+            M2C_FIELD(arg0, s32 *, 0x40) = func_020af6c4(arg0, &data_ov041_02221960, 0);
+            break;
+        case 15:
+            M2C_FIELD(arg0, s32 *, 0x40) = func_020af6c4(arg0, &data_ov041_02221930, 0);
+            break;
+        case 16:
+            M2C_FIELD(arg0, s32 *, 0x40) = func_020af6c4(arg0, &data_ov041_02221918, 0);
+            break;
+        case 17:
+            M2C_FIELD(arg0, s32 *, 0x40) = func_020af6c4(arg0, &data_ov041_022218d0, 0);
+            break;
+        case 18:
+            M2C_FIELD(arg0, s32 *, 0x40) = func_020af6c4(arg0, &data_ov041_022218a0, 0);
+            break;
+        case 19:
+            M2C_FIELD(arg0, s32 *, 0x40) = func_020af6c4(arg0, &data_ov041_02221870, 0);
+            break;
+        case 20:
+            M2C_FIELD(arg0, s32 *, 0x40) = func_020af6c4(arg0, &data_ov041_02221858, 0);
+            break;
+        case 21:
+            M2C_FIELD(arg0, s32 *, 0x40) = func_020af6c4(arg0, &data_ov041_022219c0, 0);
+            break;
     }
     func_020a3a94(sp14, arg0, *(PAIR8 *) (&data_ov041_02221660));
     func_020af7a4(arg0, M2C_FIELD(arg0, s32 *, 0x40), 0x1B, sp14);

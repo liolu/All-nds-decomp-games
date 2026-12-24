@@ -17,7 +17,7 @@ M2C_UNK func_ov001_02216440();                      /* extern */
 
 void func_ov001_02206e98(void) {
     func_021334c8();
-    *(s32 *)0x04001000 &= 0xFFFEFFFF;
+    *(s32 *) 0x04001000 &= 0xFFFEFFFF;
     func_ov001_02216394();
     func_ov001_02215884();
     func_ov001_02215dac();

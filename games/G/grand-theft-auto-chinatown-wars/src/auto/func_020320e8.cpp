@@ -61,7 +61,7 @@ struct VC1 {
     virtual void d52();
     virtual void d53();
     virtual void d54();
-    virtual void ** v();
+    virtual void **v();
 };
 extern "C" {
 s32 func_020320e8(s32 arg0, s8 ***arg1) {
@@ -74,7 +74,7 @@ s32 func_020320e8(s32 arg0, s8 ***arg1) {
         return (s32) (0);
     }
     temp_r0_2 = (s8 **) (((VC1 *) (temp_r0))->v());
-    var_r4 = (s8 **) (temp_r0_2);
+    var_r4    = (s8 **) (temp_r0_2);
     if ((var_r4 == NULL) || ((((VC0 *) (temp_r0_2))->v() - 0x37) != 0)) {
         var_r4 = (s8 **) (NULL);
     }

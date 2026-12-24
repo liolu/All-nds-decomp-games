@@ -3,6 +3,6 @@
 
 void func_ov074_02224bec(void **arg0) {
     if (arg0 != NULL) {
-        M2C_FIELD(*arg0, M2C_UNK (**)(), 4)(arg0);
+        M2C_FIELD(*arg0, M2C_UNK(**)(), 4)(arg0);
     }
 }

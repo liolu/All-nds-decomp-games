@@ -14,7 +14,7 @@ void func_ov062_02223414(s32 arg0) {
     if ((func_020a74d8(arg0 + 0xBC) != 0) && (func_020a6f30(arg0 + 0xBC) != 0)) {
         func_020b8744(arg0 + 0xBC);
     }
-    var_r4 = 0;
+    var_r4  = 0;
     temp_r5 = arg0 + 0xC4;
     do {
         func_ov062_0222249c(temp_r5, var_r4);

@@ -33,12 +33,12 @@ void func_02003b60(void *arg0) {
                     goto block_9;
                 }
             } else {
-block_9:
+            block_9:
                 if (M2C_FIELD(sp0, u16 *, 4) == 1) {
                     if (M2C_FIELD(sp0, u16 *, 6) == 0) {
-                        M2C_FIELD(arg0, s32 *, 0x4C) = 1;
-                        M2C_FIELD(arg0, u16 *, 0x48) = (u16) M2C_FIELD(sp0, u16 *, 0);
-                        M2C_FIELD(arg0, u16 *, 0x4A) = (u16) M2C_FIELD(sp0, u16 *, 2);
+                        M2C_FIELD(arg0, s32 *, 0x4C)           = 1;
+                        M2C_FIELD(arg0, u16 *, 0x48)           = (u16) M2C_FIELD(sp0, u16 *, 0);
+                        M2C_FIELD(arg0, u16 *, 0x4A)           = (u16) M2C_FIELD(sp0, u16 *, 2);
                         M2C_FIELD(&data_027e028c, s32 *, 0x20) = (s32) data_027e02d0;
                     }
                     if ((M2C_FIELD(arg0, s32 *, 0x4C) != 0) || (M2C_FIELD(arg0, s32 *, 0x58) != 0)) {

@@ -24,7 +24,7 @@ void func_020228e8(s8 *arg0, s32 arg1) {
     s32 sp0[2];
     s32 temp_r4;
 
-    temp_r4 = (s32) (func_01ff8114(arg1 + 0x4000));
+    temp_r4                  = (s32) (func_01ff8114(arg1 + 0x4000));
     M2C_FIELD(sp0, s16 *, 0) = (s16) ((s16) func_01ff8114(arg1));
     M2C_FIELD(sp0, s16 *, 2) = (s16) ((s16) temp_r4);
     M2C_FIELD(sp0, s16 *, 4) = (s16) (0);

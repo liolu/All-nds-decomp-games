@@ -77,8 +77,8 @@ void func_02038228(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 spC[1];
     s32 temp_r0;
 
-    func_02037b20(arg1, arg2, arg3, (s32) sp10,  0,  2,  1);
-    func_02037b20(arg1, arg2, arg3, (s32) sp10,  spC,  arg4,  1);
+    func_02037b20(arg1, arg2, arg3, (s32) sp10, 0, 2, 1);
+    func_02037b20(arg1, arg2, arg3, (s32) sp10, spC, arg4, 1);
     if ((*(s32 *) spC) == 0x7F) {
         *arg0 = 0;
         return;
@@ -88,7 +88,7 @@ void func_02038228(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
         return;
     }
     temp_r0 = (s32) (func_02037fa8(arg1, (*(s32 *) spC), 0));
-    *arg0 = temp_r0;
+    *arg0   = temp_r0;
     if (temp_r0 != 0) {
         if (M2C_FIELD(temp_r0, u8 *, 0x18) == 0) {
             ((VC0 *) (temp_r0))->v();

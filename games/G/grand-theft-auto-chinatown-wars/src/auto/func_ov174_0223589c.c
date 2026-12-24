@@ -35,8 +35,8 @@ void func_ov174_0223589c(void *arg0) {
     if (var_r0 != 0) {
         if (M2C_FIELD(arg0, u8 *, 0xC4) != 0) {
             temp_r0 = M2C_FIELD(arg0, void **, 0xB8);
-            var_r1 = M2C_FIELD(temp_r0, s16 *, 0x18) - 5;
-            var_r2 = M2C_FIELD(temp_r0, s16 *, 0x1A) + 5;
+            var_r1  = M2C_FIELD(temp_r0, s16 *, 0x18) - 5;
+            var_r2  = M2C_FIELD(temp_r0, s16 *, 0x1A) + 5;
             if (var_r1 < 0x40) {
                 var_r1 = 0x80;
             }
@@ -49,7 +49,7 @@ void func_ov174_0223589c(void *arg0) {
         }
         M2C_FIELD(arg0, u32 *, 0xBC) = (u32) (M2C_FIELD(arg0, u32 *, 0xBC) + 1);
         if ((u32) M2C_FIELD(arg0, u32 *, 0xBC) > 0x1EU) {
-            M2C_FIELD(arg0, u8 *, 0xC4) = 1U;
+            M2C_FIELD(arg0, u8 *, 0xC4)  = 1U;
             M2C_FIELD(arg0, u32 *, 0xBC) = 0U;
         }
     } else {

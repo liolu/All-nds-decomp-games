@@ -31,7 +31,7 @@ void func_ov162_022354e0(void *arg0) {
     func_ov162_02236208();
     func_020545f8(arg0);
     func_02058d00(&data_021e2360);
-    M2C_FIELD(data_021e2360, M2C_UNK (**)(void **, s32, s32), 0x24)(&data_021e2360, 1, 1);
+    M2C_FIELD(data_021e2360, M2C_UNK(**)(void **, s32, s32), 0x24)(&data_021e2360, 1, 1);
     func_020088d4(&data_02178a30, 1, 1);
     func_020088d4(&data_02178a30, 1, 2);
     func_02008efc(&data_02178a30, 1);
@@ -50,7 +50,7 @@ void func_ov162_022354e0(void *arg0) {
     }
     var_r4 = 0;
     do {
-        temp_r6 = var_r4 * 4;
+        temp_r6   = var_r4 * 4;
         temp_r1_3 = M2C_FIELD((arg0 + temp_r6), s32 *, 0xDC);
         if (temp_r1_3 != 0) {
             func_02007ac4(&data_027e0118, temp_r1_3, 0);
@@ -66,7 +66,7 @@ void func_ov162_022354e0(void *arg0) {
         }
         M2C_FIELD(arg0, s32 *, 0x90) = 0;
     }
-    if (M2C_FIELD(*((M2C_UNK *)((s8 *)&data_027e06f8 + (data_027e06f4 * 4))), u8 *, 0xDF1) == 0) {
+    if (M2C_FIELD(*((M2C_UNK *) ((s8 *) &data_027e06f8 + (data_027e06f4 * 4))), u8 *, 0xDF1) == 0) {
         func_020a842c(&data_021ec7a8);
         return;
     }

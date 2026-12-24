@@ -105,8 +105,8 @@ extern M2C_UNK data_027e06f8;
 void func_0209dcdc(s32 arg0, M2C_UNK arg1, M2C_UNK arg2) {
     s8 **temp_r0;
 
-    temp_r0 = (s8 **) (*((M2C_UNK *)((s8 *)&data_027e06f8 + (data_027e06f4 * 4))));
+    temp_r0 = (s8 **) (*((M2C_UNK *) ((s8 *) &data_027e06f8 + (data_027e06f4 * 4))));
     ((VC0 *) (temp_r0))->v((s32) (arg1), (s32) (arg2), (s32) (1));
-    func_020cb290(*((M2C_UNK *)((s8 *)&data_027e06f8 + (data_027e06f4 * 4))) + 0xD8, 0, 0);
+    func_020cb290(*((M2C_UNK *) ((s8 *) &data_027e06f8 + (data_027e06f4 * 4))) + 0xD8, 0, 0);
 }
 }

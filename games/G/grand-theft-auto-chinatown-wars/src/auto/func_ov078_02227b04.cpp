@@ -41,20 +41,23 @@ loop_3:
 
     } else {
         M2C_FIELD(arg0, s32 *, 0x230) = (s32) (func_ov078_02227d28(arg0));
-        func_020bcfa0((s32) sp8, (s32) &data_021ebfe9, func_ov078_0222795c(temp_r7, var_r6), 0,  1,  0);
+        func_020bcfa0((s32) sp8, (s32) &data_021ebfe9, func_ov078_0222795c(temp_r7, var_r6), 0, 1, 0);
         func_020b785c(temp_r4 + (M2C_FIELD(arg0, s32 *, 0x230) * 8), (s32) sp8);
         func_02016c74((s32) sp8);
         if (func_020a74d8(temp_r4 + (M2C_FIELD(arg0, s32 *, 0x230) * 8)) != 0) {
             func_020a6d30(temp_r4 + (M2C_FIELD(arg0, s32 *, 0x230) * 8), func_ov078_0222795c(temp_r7, var_r6) + 0xC, 0, 0);
-            func_020b40d4(temp_r4 + (M2C_FIELD(arg0, s32 *, 0x230) * 8), M2C_FIELD((s8 *) func_ov078_0222795c(temp_r7, var_r6), s32 *, 0x18));
+            func_020b40d4(temp_r4 + (M2C_FIELD(arg0, s32 *, 0x230) * 8),
+                          M2C_FIELD((s8 *) func_ov078_0222795c(temp_r7, var_r6), s32 *, 0x18));
             func_020a6f74(temp_r4 + (M2C_FIELD(arg0, s32 *, 0x230) * 8), 1);
-            func_020b7cc0(temp_r4 + (M2C_FIELD(arg0, s32 *, 0x230) * 8), M2C_FIELD((s8 *) func_ov078_0222795c(temp_r7, var_r6), s32 *, 0x20));
+            func_020b7cc0(temp_r4 + (M2C_FIELD(arg0, s32 *, 0x230) * 8),
+                          M2C_FIELD((s8 *) func_ov078_0222795c(temp_r7, var_r6), s32 *, 0x20));
             func_020b8bfc(temp_r4 + (M2C_FIELD(arg0, s32 *, 0x230) * 8), 0xC8);
             func_020b8b38(temp_r4 + (M2C_FIELD(arg0, s32 *, 0x230) * 8), 1);
             func_020a71f4(temp_r4 + (M2C_FIELD(arg0, s32 *, 0x230) * 8), 0);
             func_020b8cc4(temp_r4 + (M2C_FIELD(arg0, s32 *, 0x230) * 8), 1);
             if (M2C_FIELD((s8 *) func_ov078_0222795c(temp_r7, var_r6), s32 *, 8) != 0x19) {
-                func_020b8824(temp_r4 + (M2C_FIELD(arg0, s32 *, 0x230) * 8), M2C_FIELD((s8 *) func_ov078_0222795c(temp_r7, var_r6), s32 *, 8));
+                func_020b8824(temp_r4 + (M2C_FIELD(arg0, s32 *, 0x230) * 8),
+                              M2C_FIELD((s8 *) func_ov078_0222795c(temp_r7, var_r6), s32 *, 8));
             }
             M2C_FIELD((s8 *) func_ov078_0222795c(temp_r7, var_r6), s32 *, 0x24) = (s32) ((s32) M2C_FIELD(arg0, s32 *, 0x230));
             M2C_FIELD(arg0, s32 *, 0x234) = (s32) ((s32) (M2C_FIELD(arg0, s32 *, 0x234) + 1));

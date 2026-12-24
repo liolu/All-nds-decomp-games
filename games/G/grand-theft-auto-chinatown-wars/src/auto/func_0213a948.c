@@ -16,7 +16,7 @@ s32 func_0213a948(s32 arg0, s32 arg1) {
     }
     M2C_FIELD(&data_021fb4ec, s32 *, 4) = 1;
     func_021366e8(temp_r0, (s32) &data_021fb4ec);
-    M2C_FIELD(&data_021fb4ec, s32 *, 8) = arg0;
+    M2C_FIELD(&data_021fb4ec, s32 *, 8)   = arg0;
     M2C_FIELD(&data_021fb4ec, s32 *, 0xC) = arg1;
     if (func_0213ab24() != 0) {
         return 0;

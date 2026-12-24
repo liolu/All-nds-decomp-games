@@ -1,7 +1,7 @@
 /* compiler: 2.0/sp1p6 -thumb */
 #include "m2c.h"
 extern "C" {
-s8 *func_021095c4(...);                              
+s8 *func_021095c4(...);
 
 u8 func_0210848c(s32 arg0, s32 arg1) {
     s32 var_r4;

@@ -10,7 +10,7 @@ void func_020601c8(void *arg0, u8 arg1) {
     void *temp_r0_2;
 
     M2C_FIELD(arg0, u8 *, 0x43) = arg1;
-    temp_r0 = M2C_FIELD(arg0, void **, 0x24);
+    temp_r0                     = M2C_FIELD(arg0, void **, 0x24);
     if ((temp_r0 != NULL) && ((M2C_FIELD(temp_r0, u8 *, 0xC) != 0) || (arg1 == 0))) {
         func_0200c49c(temp_r0, 0xA);
         func_0200c384(M2C_FIELD(arg0, void **, 0x24), M2C_FIELD(arg0, u8 *, 0x43));

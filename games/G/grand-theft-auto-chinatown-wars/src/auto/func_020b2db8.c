@@ -15,14 +15,14 @@ s32 func_020b2db8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 var_r5;
     s32 var_r6;
 
-    sp0 = arg1;
-    sp4 = arg2;
-    sp8 = arg3;
+    sp0    = arg1;
+    sp4    = arg2;
+    sp8    = arg3;
     var_r6 = 0;
     if ((s32) M2C_FIELD((void *) func_020b2af8(arg0), u8 *, 0x797) > 0) {
         var_r5 = 0;
         do {
-            temp_r0 = func_020b2af8(arg0);
+            temp_r0                  = func_020b2af8(arg0);
             M2C_FIELD(spC, u16 *, 0) = (u16) M2C_FIELD((temp_r0 + var_r5), u16 *, 0x68);
             M2C_FIELD(spC, u16 *, 2) = (u16) M2C_FIELD((temp_r0 + var_r5), u16 *, 0x6A);
             M2C_FIELD(spC, u16 *, 4) = (u16) M2C_FIELD((temp_r0 + var_r5), u16 *, 0x6C);

@@ -10,7 +10,7 @@ u16 func_0212ae44(s32 arg0, s32 arg1, s32 arg2) {
     u16 *var_r5;
 
     var_r5 = (u16 *) (&data_02170a98);
-    sp0 = (s32) (arg2);
+    sp0    = (s32) (arg2);
     var_r4 = (u32) (0);
 loop_1:
     if (func_0212ae10(arg0, arg1, sp0, (s32) *var_r5) != 0) {

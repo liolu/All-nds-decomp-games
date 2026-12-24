@@ -35,7 +35,7 @@ s32 func_ov106_022239a8(s32 arg0) {
 
     var_r4 = 0;
     if (func_ov106_022235dc() > 0) {
-loop_2:
+    loop_2:
         func_ov106_022235c8(arg0, var_r4);
         if (func_ov106_02223358() != 0) {
             func_ov106_02223b24(sp1C, func_ov106_022235c8(arg0, var_r4));

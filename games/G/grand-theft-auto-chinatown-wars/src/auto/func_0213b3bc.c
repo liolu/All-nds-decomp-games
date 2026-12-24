@@ -9,8 +9,8 @@ extern M2C_UNK func_0213b544;
 
 void func_0213b3bc(void) {
     if (M2C_FIELD(&data_021fb578, u16 *, 0) == 0) {
-        M2C_FIELD(&data_021fb578, u16 *, 0) = 1U;
-        M2C_FIELD(&data_021fb578, s32 *, 0xC) = 0;
+        M2C_FIELD(&data_021fb578, u16 *, 0)    = 1U;
+        M2C_FIELD(&data_021fb578, s32 *, 0xC)  = 0;
         M2C_FIELD(&data_021fb578, s32 *, 0x10) = 0;
         M2C_FIELD(&data_021fb578, s32 *, 0x28) = 0;
         M2C_FIELD(&data_021fb578, s32 *, 0x14) = 0;

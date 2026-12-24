@@ -16,18 +16,18 @@ s32 func_ov188_02236448(void *arg0, s32 arg1) {
     }
     temp_r2 = M2C_FIELD(arg0, u32 *, 0x1A0);
     switch (temp_r2) {
-    case 0:
-        func_02053928(arg0);
-        func_02011128(&data_021818e4, 0x34C, 0x10);
-        func_020515b8(&data_021e1a3c, 5, 0, 0, 0, 0);
-        return 1;
-    case 1:
-    case 2:
-    case 3:
-    case 4:
-        func_ov188_022364c0(arg1);
-        return 1;
-    default:
-        return 0;
+        case 0:
+            func_02053928(arg0);
+            func_02011128(&data_021818e4, 0x34C, 0x10);
+            func_020515b8(&data_021e1a3c, 5, 0, 0, 0, 0);
+            return 1;
+        case 1:
+        case 2:
+        case 3:
+        case 4:
+            func_ov188_022364c0(arg1);
+            return 1;
+        default:
+            return 0;
     }
 }

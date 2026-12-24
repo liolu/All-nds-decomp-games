@@ -8,13 +8,13 @@ s32 func_ov011_022262cc(void) {
 
     temp_r0 = func_020b7774(0, 3);
     switch (temp_r0) {                              /* irregular */
-    case 0:
-        return 0x4D3;
-    case 1:
-        return 0x4D4;
-    case 2:
-        return 0x4D5;
-    default:
-        return 0x4D3;
+        case 0:
+            return 0x4D3;
+        case 1:
+            return 0x4D4;
+        case 2:
+            return 0x4D5;
+        default:
+            return 0x4D3;
     }
 }

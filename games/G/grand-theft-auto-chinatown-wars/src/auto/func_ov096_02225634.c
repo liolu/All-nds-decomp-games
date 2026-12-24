@@ -13,7 +13,7 @@ void func_ov096_02225634(s32 arg0, s32 arg1) {
         func_020a787c(temp_r6, func_020b7774(0x96, 0xD2));
         {
             s32 *obj = (s32 *) func_ov096_0222530c(arg0 + 0x760, arg1);
-            (**(M2C_UNK (***)()) obj)(obj);
+            (**(M2C_UNK(***)()) obj)(obj);
         }
     }
 }

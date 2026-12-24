@@ -10,7 +10,7 @@ s32 func_02107bbc(s32 arg0) {
     s32 *temp_r0;
 
     M2C_FIELD(func_021095c4(), s32 *, 0x20C) = arg0;
-    temp_r0 = func_02101790(arg0, M2C_FIELD(func_021095c4(), u8 *, 0xD) + 1);
+    temp_r0                                  = func_02101790(arg0, M2C_FIELD(func_021095c4(), u8 *, 0xD) + 1);
     if (temp_r0 != NULL) {
         M2C_FIELD(func_021095c4(), s8 *, 0x1A8) = 2;
         func_0211deb0(*temp_r0);

@@ -11,7 +11,7 @@ s32 func_02101790(s32 arg0, s32 arg1) {
 
     var_r2 = 0;
     if (arg1 > 0) {
-loop_2:
+    loop_2:
         if (arg0 != M2C_FIELD((data_021f20bc + (var_r2 * 4)), s32 *, 0x46C)) {
             var_r2 += 1;
             if ((s32) var_r2 < arg1) {

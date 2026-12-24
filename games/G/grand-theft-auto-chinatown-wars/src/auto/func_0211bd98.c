@@ -55,7 +55,7 @@ s32 func_0211bd98(s32 arg0, s32 arg1) {
     if (func_0211c72c(sp8, 0x74E0, sp0, 0) == 0) {
         return 2;
     }
-    temp_r0 = func_021111ec(2, 1, 0);
+    temp_r0                             = func_021111ec(2, 1, 0);
     M2C_FIELD(&data_0216ee8c, s32 *, 8) = temp_r0;
     if (temp_r0 == -1) {
         return 1;
@@ -69,13 +69,13 @@ s32 func_0211bd98(s32 arg0, s32 arg1) {
             return 3;
         }
     }
-    temp_r0_3 = func_02111950(0x40);
+    temp_r0_3                              = func_02111950(0x40);
     M2C_FIELD(&data_021f2ca0, s32 *, 0x28) = temp_r0_3;
     if (temp_r0_3 == 0) {
         return 3;
     }
     M2C_FIELD(&data_021f2ca0, s32 *, 0x14) = 0x40;
-    M2C_FIELD(&data_021f2ca0, s32 *, 0xC) = 0;
+    M2C_FIELD(&data_021f2ca0, s32 *, 0xC)  = 0;
     M2C_FIELD(&data_021f2ca0, s32 *, 0x18) = func_021115a8();
     M2C_FIELD(&data_021f2ca0, s32 *, 0x2C) = 2;
     return 6;

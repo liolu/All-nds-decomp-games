@@ -69,48 +69,48 @@ s32 func_02044154(s8 *arg0, s8 **arg1) {
     s8 **var_r4;
 
     temp_r0 = (u32) (M2C_FIELD(arg0, u32 *, 0x14));
-    var_r4 = (s8 **) (arg1);
+    var_r4  = (s8 **) (arg1);
     switch (temp_r0) {
-    case 0:
-    case 1:
-    case 2:
-    case 3:
-    case 5:
-    case 10:
-    case 11:
-    case 12:
-    case 13:
-        return (s32) (0);
-    case 15:
-        return (s32) (7);
-    case 4:
-    case 6:
-    case 7:
-    case 16:
-        return (s32) (3);
-    case 17:
-        return (s32) (4);
-    case 8:
-        if ((var_r4 == NULL) || ((u32) (((VC1 *) (var_r4))->v() - 0x36) > 1U)) {
-            var_r4 = (s8 **) (NULL);
-        }
-        if (var_r4 != NULL) {
-            temp_r0_2 = (s8 **) (M2C_FIELD(arg0, s8 ***, 0));
-            if ((temp_r0_2 != NULL) && (((VC0 *) (temp_r0_2))->v() != 0)) {
-                return (s32) (2);
+        case 0:
+        case 1:
+        case 2:
+        case 3:
+        case 5:
+        case 10:
+        case 11:
+        case 12:
+        case 13:
+            return (s32) (0);
+        case 15:
+            return (s32) (7);
+        case 4:
+        case 6:
+        case 7:
+        case 16:
+            return (s32) (3);
+        case 17:
+            return (s32) (4);
+        case 8:
+            if ((var_r4 == NULL) || ((u32) (((VC1 *) (var_r4))->v() - 0x36) > 1U)) {
+                var_r4 = (s8 **) (NULL);
             }
-        }
-        return (s32) (5);
-    case 9:
-        return (s32) (5);
-    case 21:
-        return (s32) (0);
-    case 14:
-        return (s32) (6);
-    case 18:
-        return (s32) (8);
-    default:
-        return (s32) (3);
+            if (var_r4 != NULL) {
+                temp_r0_2 = (s8 **) (M2C_FIELD(arg0, s8 ***, 0));
+                if ((temp_r0_2 != NULL) && (((VC0 *) (temp_r0_2))->v() != 0)) {
+                    return (s32) (2);
+                }
+            }
+            return (s32) (5);
+        case 9:
+            return (s32) (5);
+        case 21:
+            return (s32) (0);
+        case 14:
+            return (s32) (6);
+        case 18:
+            return (s32) (8);
+        default:
+            return (s32) (3);
     }
 }
 }

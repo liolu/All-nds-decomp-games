@@ -106,7 +106,7 @@ void func_0203c858(s32 arg0) {
     if ((*(s32 *) sp4) != 0) {
         var_r5 = (s8 ***) (sp8);
         do {
-            temp_r0 = (s8 **) (*var_r5);
+            temp_r0        = (s8 **) (*var_r5);
             (*(s32 *) sp0) = 0x1000;
             ((VC0 *) (temp_r0))->v((s32) (sp0));
             var_r4 += 1;

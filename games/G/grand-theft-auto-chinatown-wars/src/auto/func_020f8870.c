@@ -28,7 +28,7 @@ void func_020f8870(void *arg0) {
     func_020f8918(&data_021726e0, M2C_FIELD(&data_021ddf90, u16 *, 0x22), arg0 + 0x9C);
     func_020f8a04(arg0, arg0 + 0x9E, 0, 3);
     if ((u32) M2C_FIELD(arg0, u32 *, 0) > 0xB200U) {
-loop_1:
+    loop_1:
         goto loop_1;
     }
 }

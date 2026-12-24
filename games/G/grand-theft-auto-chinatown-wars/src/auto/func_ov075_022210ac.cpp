@@ -1,10 +1,10 @@
 /* compiler: 2.0/sp1p6 -thumb */
 #include "m2c.h"
 extern "C" {
-M2C_UNK func_02001968(...);              
-M2C_UNK func_02001c34(...); 
-M2C_UNK func_020a29ec(...);        
-M2C_UNK func_ov075_02220c20(...); 
+M2C_UNK func_02001968(...);
+M2C_UNK func_02001c34(...);
+M2C_UNK func_020a29ec(...);
+M2C_UNK func_ov075_02220c20(...);
 
 void func_ov075_022210ac(s32 arg0, s32 arg1, s32 arg2) {
     s32 sp2C[1];

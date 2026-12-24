@@ -11,9 +11,9 @@ u16 func_0213d09c(s32 arg0) {
     s32 var_r4;
 
     temp_r0 = func_021366d4(arg0);
-    var_r1 = &data_021fbec0;
+    var_r1  = &data_021fbec0;
     if (M2C_FIELD(&data_021fbec0, void **, 4) != NULL) {
-        var_r1 = (M2C_UNK *)0x14C;
+        var_r1 = (M2C_UNK *) 0x14C;
         var_r4 = M2C_FIELD(M2C_FIELD(&data_021fbec0, void **, 4), s32 *, 0x14C);
     } else {
         var_r4 = 0;

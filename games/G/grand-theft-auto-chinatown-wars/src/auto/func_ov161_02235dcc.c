@@ -18,8 +18,8 @@ void func_ov161_02235dcc(void *arg0, s32 arg1, s32 arg2) {
     u8 var_r4_2;
     void *temp_r6_2;
 
-    M2C_FIELD(arg0, s32 *, 0xB0) = 1;
-    M2C_FIELD(arg0, s32 *, 0xFC) = arg1;
+    M2C_FIELD(arg0, s32 *, 0xB0)  = 1;
+    M2C_FIELD(arg0, s32 *, 0xFC)  = arg1;
     M2C_FIELD(arg0, s32 *, 0x100) = arg2;
     func_0200837c(data_027e06f8 + 0xEAC, 4, 0);
     func_ov161_02236b2c(arg0);
@@ -36,7 +36,7 @@ void func_ov161_02235dcc(void *arg0, s32 arg1, s32 arg2) {
     }
     var_r4 = 0;
     do {
-        temp_r6 = var_r4 * 4;
+        temp_r6   = var_r4 * 4;
         temp_r1_3 = M2C_FIELD((arg0 + temp_r6), s32 *, 0xE4);
         if (temp_r1_3 != 0) {
             func_02007ac4(&data_027e0118, temp_r1_3, 0);

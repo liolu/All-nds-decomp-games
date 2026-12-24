@@ -16,6 +16,6 @@ void func_0201f894(s8 *arg0, s8 *arg1) {
     ((VC0 *) (arg1))->v();
     M2C_FIELD(M2C_FIELD(arg1, s8 **, 8), s8 **, 0xC) = (s8 *) ((s8 *) M2C_FIELD(arg1, s8 **, 0xC));
     M2C_FIELD(M2C_FIELD(arg1, s8 **, 0xC), s8 **, 8) = (s8 *) ((s8 *) M2C_FIELD(arg1, s8 **, 8));
-    M2C_FIELD(arg1, s8 **, 8) = (s8 *) (NULL);
+    M2C_FIELD(arg1, s8 **, 8)                        = (s8 *) (NULL);
 }
 }

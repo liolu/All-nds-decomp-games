@@ -2,6 +2,6 @@
 #include "m2c.h"
 
 void func_ov118_02236068(void *arg0) {
-    M2C_FIELD(arg0, s8 *, 0x3BF) = 1;
+    M2C_FIELD(arg0, s8 *, 0x3BF)  = 1;
     M2C_FIELD(arg0, s32 *, 0x3C0) = 0;
 }

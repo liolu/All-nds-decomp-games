@@ -15,5 +15,5 @@ void func_020b778c(s32 *arg0, s32 *arg1, s32 *arg2) {
         *arg2 = temp_r3;
     }
     temp_r4 = *arg1;
-    *arg0 = temp_r4 + func_01ff8a58(*arg2 - temp_r4);
+    *arg0   = temp_r4 + func_01ff8a58(*arg2 - temp_r4);
 }

@@ -13,7 +13,7 @@ void func_020c34c4(void *arg0) {
         }
     } else if ((M2C_FIELD(arg0, u8 *, 0xB) != 0) && (M2C_FIELD(arg0, u8 *, 4) != 0)) {
         M2C_FIELD(arg0, s16 *, 0xC) = (s16) (M2C_FIELD(arg0, s16 *, 0xC) - 1);
-        if (M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0), void **, 0), s32 (**)(), 0x28)(M2C_FIELD(arg0, void **, 0)) != 0) {
+        if (M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0), void **, 0), s32(**)(), 0x28)(M2C_FIELD(arg0, void **, 0)) != 0) {
             M2C_FIELD(arg0, s16 *, 0xC) = -1;
         }
         if ((s32) M2C_FIELD(arg0, s16 *, 0xC) < 0) {

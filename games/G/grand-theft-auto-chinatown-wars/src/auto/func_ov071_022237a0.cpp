@@ -1,24 +1,24 @@
 /* compiler: 2.0/sp1p6 -thumb */
 #include "m2c.h"
 extern "C" {
-M2C_UNK func_01fff558(...); 
-M2C_UNK func_02002a58(...);                   
-M2C_UNK func_020a6b2c(...);           
-M2C_UNK func_020a6bcc(...);                   
-s32 func_020a6f30(...);                          
-s32 func_020a74d8(...);                          
-M2C_UNK func_020a75c0(...);           
-M2C_UNK func_020a76a8(...);           
-M2C_UNK func_020a77b0(...);           
-M2C_UNK func_020a7e60(...); 
-M2C_UNK func_020a8364(...); 
-s32 func_020aa570(...);                          
-M2C_UNK func_020aa800(...);                   
-M2C_UNK func_020aa8d0(...);           
-M2C_UNK func_020ace18(...);        
-M2C_UNK func_ov071_02223570(...);     
-M2C_UNK func_ov071_0222399c(...);     
-M2C_UNK func_ov071_022239a8(...); 
+M2C_UNK func_01fff558(...);
+M2C_UNK func_02002a58(...);
+M2C_UNK func_020a6b2c(...);
+M2C_UNK func_020a6bcc(...);
+s32 func_020a6f30(...);
+s32 func_020a74d8(...);
+M2C_UNK func_020a75c0(...);
+M2C_UNK func_020a76a8(...);
+M2C_UNK func_020a77b0(...);
+M2C_UNK func_020a7e60(...);
+M2C_UNK func_020a8364(...);
+s32 func_020aa570(...);
+M2C_UNK func_020aa800(...);
+M2C_UNK func_020aa8d0(...);
+M2C_UNK func_020ace18(...);
+M2C_UNK func_ov071_02223570(...);
+M2C_UNK func_ov071_0222399c(...);
+M2C_UNK func_ov071_022239a8(...);
 extern M2C_UNK data_021ec67c;
 extern M2C_UNK data_021ec7a8;
 extern M2C_UNK data_ov071_02226958;
@@ -33,7 +33,10 @@ extern M2C_UNK data_ov071_02226998;
 extern M2C_UNK data_ov071_022269a0;
 extern M2C_UNK data_ov071_022269a8;
 
-typedef struct { s32 a; s32 b; } PAIR8;
+typedef struct {
+    s32 a;
+    s32 b;
+} PAIR8;
 void func_ov071_022237a0(s8 *arg0) {
     s32 sp70[3];
     s32 sp68[2];
@@ -49,7 +52,7 @@ void func_ov071_022237a0(s8 *arg0) {
     s32 sp18[2];
     s32 sp10[2];
 
-    M2C_FIELD(arg0, s8 *, 0xEB) = (s8) (1);
+    M2C_FIELD(arg0, s8 *, 0xEB)   = (s8) (1);
     M2C_FIELD(arg0, s32 *, 0x294) = (s32) (7);
     func_01fff558(sp68, arg0, *(PAIR8 *) (&data_ov071_022269a8));
     func_020a75c0(arg0 + 0x10C, sp68);

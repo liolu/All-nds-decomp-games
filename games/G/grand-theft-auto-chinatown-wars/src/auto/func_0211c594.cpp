@@ -15,7 +15,7 @@ s32 func_0211c594(s32 arg0, s32 arg1) {
     s32 temp_r4;
     s32 var_r5;
 
-    var_r5 = (s32) (0);
+    var_r5                                   = (s32) (0);
     M2C_FIELD(&data_0216ee8c, M2C_UNK **, 0) = (M2C_UNK *) (&data_0216ef18);
     func_0211c608(arg0, arg1);
     func_02145314(arg0 + arg1, (s32) &data_0216eeec);
@@ -34,7 +34,7 @@ s32 func_0211c594(s32 arg0, s32 arg1) {
                 return (s32) (-1);
             }
             var_r5 += temp_r0_2;
-    block_10:
+        block_10:
         } while (var_r5 < temp_r4);
     }
     return (s32) (var_r5);

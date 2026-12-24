@@ -21,10 +21,10 @@ void func_ov091_0222288c(void *arg0) {
         if (func_ov091_02222908(arg0) != 0) {
             if (M2C_FIELD(arg0, u8 *, 0x24) == 0) {
                 M2C_FIELD(arg0, s32 *, 0x30) = (s32) (func_ov091_02222958() + 0x78);
-                M2C_FIELD(arg0, u8 *, 0x24) = 1U;
+                M2C_FIELD(arg0, u8 *, 0x24)  = 1U;
                 return;
             }
-            temp_r0 = func_ov091_02222958();
+            temp_r0                      = func_ov091_02222958();
             M2C_FIELD(arg0, s32 *, 0x34) = temp_r0;
             if (temp_r0 > (s32) M2C_FIELD(arg0, s32 *, 0x30)) {
                 func_ov091_0222296c(arg0);

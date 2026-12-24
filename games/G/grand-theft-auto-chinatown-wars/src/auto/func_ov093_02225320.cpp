@@ -28,7 +28,7 @@ void func_ov093_02225320(s32 arg0, s32 arg1) {
         if (func_020a74d8(arg0 + 0x2C) != 0) {
             func_020a72ac(arg0 + 0x2C, 0);
         }
-        var_r4 = (s32) (0);
+        var_r4  = (s32) (0);
         temp_r5 = (s32) (arg0 + 0x1C);
         do {
             if (func_020a74d8(func_ov093_022212bc(temp_r5, var_r4)) != 0) {
@@ -44,7 +44,7 @@ void func_ov093_02225320(s32 arg0, s32 arg1) {
     if (func_020a74d8(arg0 + 0x2C) != 0) {
         ((VC1 *) (((s8 *) arg0 + 0x2C)))->v();
     }
-    var_r4_2 = (s32) (0);
+    var_r4_2  = (s32) (0);
     temp_r5_2 = (s32) (arg0 + 0x1C);
     do {
         if (func_020a74d8(func_ov093_022212bc(temp_r5_2, var_r4_2)) != 0) {

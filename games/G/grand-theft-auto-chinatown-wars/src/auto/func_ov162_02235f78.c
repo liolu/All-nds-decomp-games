@@ -18,7 +18,7 @@ void func_ov162_02235f78(void *arg0) {
         var_r0 = NULL;
     }
     M2C_FIELD(arg0, void **, 0xA8) = var_r0;
-    temp_r2 = M2C_FIELD(arg0, void **, 0xA8);
+    temp_r2                        = M2C_FIELD(arg0, void **, 0xA8);
     M2C_FIELD(temp_r2, u8 *, 0x12) = (u8) (0x30 | (M2C_FIELD(temp_r2, u8 *, 0x12) & 3));
     func_ov162_02235fdc(arg0, 0);
 }

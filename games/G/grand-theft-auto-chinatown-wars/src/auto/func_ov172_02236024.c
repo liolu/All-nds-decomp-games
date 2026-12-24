@@ -8,9 +8,9 @@ void func_ov172_02236024(void *arg0) {
     u32 var_r4;
     void *var_r5;
 
-    var_r4 = 0;
+    var_r4                      = 0;
     M2C_FIELD(arg0, s8 *, 0xA5) = 0;
-    var_r5 = arg0;
+    var_r5                      = arg0;
     do {
         func_0200c420(M2C_FIELD(var_r5, s32 *, 0xCC), 0);
         var_r4 += 1;

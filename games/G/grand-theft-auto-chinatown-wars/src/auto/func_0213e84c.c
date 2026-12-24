@@ -8,7 +8,7 @@ extern void *data_021fcb8c;
 void func_0213e84c(s32 arg0) {
     s32 temp_r0;
 
-    temp_r0 = func_021366d4(arg0);
+    temp_r0                                 = func_021366d4(arg0);
     M2C_FIELD(data_021fcb8c, s32 *, 0x14E4) = arg0;
     func_021366e8(temp_r0, 0x14E4);
 }

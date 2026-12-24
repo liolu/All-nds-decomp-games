@@ -18,15 +18,16 @@ void func_0206aadc(s32 arg0) {
     u8 temp_r2;
     void *temp_r0;
 
-    sp0 = arg0;
+    sp0    = arg0;
     var_r5 = 0;
     if (func_020b2d18(&data_021ebff0) > 0) {
         do {
-loop_2:
-            var_r4 = 0;
+        loop_2:
+            var_r4  = 0;
             temp_r0 = func_020b2ec8(&data_021ebff0, var_r5);
             temp_r2 = M2C_FIELD(temp_r0, u8 *, 7);
-            if (!(temp_r2 & 4) && ((temp_r0_2 = M2C_FIELD(temp_r0, u16 *, 0), ((u32) temp_r0_2 < 0x38AU)) || ((u32) temp_r0_2 > 0x3D9U))) {
+            if (!(temp_r2 & 4) &&
+                ((temp_r0_2 = M2C_FIELD(temp_r0, u16 *, 0), ((u32) temp_r0_2 < 0x38AU)) || ((u32) temp_r0_2 > 0x3D9U))) {
                 temp_r0_3 = M2C_FIELD(temp_r0, u8 *, 6) - 1;
                 if (temp_r0_3 <= 0) {
                     if (1 & temp_r2) {

@@ -11,7 +11,7 @@ void func_ov014_02225258(void *arg0) {
     void *temp_r5;
 
     func_020af454();
-    var_r4 = 0;
+    var_r4                        = 0;
     M2C_FIELD(arg0, s32 *, 0xC30) = 0;
     if (func_ov014_022252b4(arg0 + 0x20) > 0) {
         temp_r5 = arg0 + 0x20;

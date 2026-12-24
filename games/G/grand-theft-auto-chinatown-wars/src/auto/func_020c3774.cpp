@@ -12,7 +12,7 @@ void func_020c3774(s32 arg0, s8 **arg1, s32 arg2, s32 arg3, u8 arg4, s16 arg5, u
     s32 temp_r7;
     s8 **var_r4;
 
-    var_r4 = (s8 **) (arg1);
+    var_r4  = (s8 **) (arg1);
     temp_r7 = (s32) (func_020c3810(arg0, 1, arg2, (s32) arg4, (s32) arg5));
     if ((var_r4 == 0) || ((((VC0 *) (var_r4))->v() - 0x37) != 0)) {
         var_r4 = (s8 **) (NULL);

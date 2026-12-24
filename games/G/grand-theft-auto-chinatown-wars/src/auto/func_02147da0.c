@@ -32,14 +32,14 @@ void func_02147da0(s32 arg0, void *arg1) {
                 var_r1 = M2C_FIELD(temp_r0, void **, 8);
             }
             M2C_FIELD(arg1, void **, 4) = var_r1;
-            M2C_FIELD(arg1, s32 *, 0) = (s32) M2C_FIELD(temp_r0, s32 *, 0);
-            temp_r4 = arg0 - M2C_FIELD(temp_r0, s32 *, 0);
-            var_r0 = func_02148e54(M2C_FIELD(arg1, void **, 4));
-            var_r5 = 0;
-loop_6:
+            M2C_FIELD(arg1, s32 *, 0)   = (s32) M2C_FIELD(temp_r0, s32 *, 0);
+            temp_r4                     = arg0 - M2C_FIELD(temp_r0, s32 *, 0);
+            var_r0                      = func_02148e54(M2C_FIELD(arg1, void **, 4));
+            var_r5                      = 0;
+        loop_6:
             temp_r0_2 = func_02147d0c(var_r0, &sp8);
             if (sp8 != 0) {
-                var_r0 = func_02147d0c(func_02147d0c(temp_r0_2, &sp4), &sp0);
+                var_r0  = func_02147d0c(func_02147d0c(temp_r0_2, &sp4), &sp0);
                 temp_r2 = var_r5 + sp8;
                 if (temp_r4 >= temp_r2) {
                     var_r5 = temp_r2 + sp4;

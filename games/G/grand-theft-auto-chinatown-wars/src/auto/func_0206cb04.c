@@ -12,7 +12,7 @@ void func_0206cb04(s32 arg0, u32 arg1) {
     u32 var_r5;
     void *var_r2;
 
-    var_r5 = arg1;
+    var_r5  = arg1;
     temp_r4 = var_r5 * 4;
     temp_r7 = arg0 + 0x6C;
     temp_r1 = *(s32 *) ((s8 *) temp_r7 + temp_r4);

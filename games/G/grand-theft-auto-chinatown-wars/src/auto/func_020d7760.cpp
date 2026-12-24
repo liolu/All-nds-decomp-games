@@ -23,10 +23,10 @@ void func_020d7760(s8 *arg0) {
 
     temp_r1 = (s8 *) (*M2C_FIELD(arg0, s8 ***, 0xA8));
     if (temp_r1 != NULL) {
-        temp_r2 = (s8 *) (temp_r1 + 0x30);
-        (*(s32 *) sp0) = M2C_FIELD(temp_r1, s32 *, 0x30);
+        temp_r2                  = (s8 *) (temp_r1 + 0x30);
+        (*(s32 *) sp0)           = M2C_FIELD(temp_r1, s32 *, 0x30);
         M2C_FIELD(sp0, s32 *, 4) = (s32) (M2C_FIELD(temp_r2, s32 *, 4));
-        temp_r2_2 = (s32) (M2C_FIELD(temp_r2, s32 *, 8));
+        temp_r2_2                = (s32) (M2C_FIELD(temp_r2, s32 *, 8));
         M2C_FIELD(sp0, s32 *, 8) = (s32) (temp_r2_2);
         M2C_FIELD(sp0, s32 *, 8) = (s32) (temp_r2_2 + 0x2266);
         ((VC0 *) (arg0))->v((s32) (sp0));

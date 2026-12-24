@@ -206,7 +206,7 @@ extern "C" {
 s32 func_020f94e0(...);
 void func_02035f84(...);
 void func_0202c864(...);
-extern s8 * data_027e06f8;
+extern s8 *data_027e06f8;
 
 void func_02035534(s32 arg0, s32 arg1, s32 arg2) {
     s8 *temp_r0;
@@ -224,12 +224,12 @@ void func_02035534(s32 arg0, s32 arg1, s32 arg2) {
         temp_r4 = (s8 *) (arg0 + 0xDF8);
         if (temp_r4 != NULL) {
             if (M2C_FIELD(arg0, u8 *, 0xE10) == 0) {
-                ((VC1 *) ((s8 *)(arg0) + 0xDF8))->v();
+                ((VC1 *) ((s8 *) (arg0) + 0xDF8))->v();
             }
-            temp_r1 = (s8 *) (arg0 + 0xDF8);
+            temp_r1                        = (s8 *) (arg0 + 0xDF8);
             M2C_FIELD(temp_r1, u8 *, 0x18) = (u8) ((u8) (M2C_FIELD(temp_r1, u8 *, 0x18) + 1));
         }
-        temp_r0 = (s8 *) (data_027e06f8);
+        temp_r0       = (s8 *) (data_027e06f8);
         data_027e06f8 = temp_r4;
         if (temp_r0 != NULL) {
             M2C_FIELD(temp_r0, u8 *, 0x18) = (u8) ((u8) (M2C_FIELD(temp_r0, u8 *, 0x18) - 1));

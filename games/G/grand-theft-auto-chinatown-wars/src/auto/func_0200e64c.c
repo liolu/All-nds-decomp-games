@@ -11,7 +11,7 @@ void func_0200e64c(s32 arg0) {
     s32 var_r0;
     s32 var_r4;
 
-    var_r0 = arg0;
+    var_r0  = arg0;
     temp_r5 = var_r0;
 loop_1:
     temp_r0 = func_021366d4(var_r0);

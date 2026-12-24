@@ -12,13 +12,13 @@ s32 func_02130104(void *arg0, s32 arg1, s32 arg2, s32 *arg3) {
     s32 var_r1_3;
     s32 var_r4;
 
-    sp4 = arg2;
-    temp_r7 = M2C_FIELD(arg0, s32 (**)(s32 *), 4);
-    sp0 = arg3;
-    var_r4 = 0;
-    var_r1 = temp_r7(&sp4);
+    sp4     = arg2;
+    temp_r7 = M2C_FIELD(arg0, s32(**)(s32 *), 4);
+    sp0     = arg3;
+    var_r4  = 0;
+    var_r1  = temp_r7(&sp4);
     if (var_r1 != 0) {
-loop_1:
+    loop_1:
         if (var_r1 != 0xA) {
             var_r1_2 = func_021300a8((s32) arg0, var_r1);
             if (var_r1_2 == 0xFFFF) {

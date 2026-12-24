@@ -40,9 +40,9 @@ void func_ov108_022254a0(void *arg0) {
     func_020abd84(sp18 + 0x34, sp38, 1);
     func_020abdb8(sp18 + 0x34, 0);
     func_020a7004(sp18 + 0x34, 1, 1, 1, 1, 1, 1, 1, 1, 0);
-    var_r7 = &data_ov108_0222d508;
-    var_r6 = &data_ov108_0222d2cc;
-    var_r5 = 0;
+    var_r7  = &data_ov108_0222d508;
+    var_r6  = &data_ov108_0222d2cc;
+    var_r5  = 0;
     temp_r4 = sp18 + 0x3C;
     do {
         func_020bceb8(sp1C, &data_021ebfe9, 0xB, 0);

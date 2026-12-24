@@ -22,14 +22,15 @@ void func_ov081_022236fc(s32 arg0) {
     s32 temp_r4;
     s32 var_r5;
 
-    sp0 = arg0;
+    sp0    = arg0;
     var_r5 = 0;
     if (func_ov081_02223450(arg0 + 0x48) > 0) {
-        var_r7 = &data_ov081_02228170;
-        var_r6 = &data_ov081_02228194;
+        var_r7  = &data_ov081_02228170;
+        var_r6  = &data_ov081_02228194;
         temp_r4 = sp0 + 0x48;
         do {
-            if ((func_020a74d8(func_ov081_022234c0(temp_r4, var_r5)) != 0) && (func_020a6f30(func_ov081_022234c0(temp_r4, var_r5)) != 0)) {
+            if ((func_020a74d8(func_ov081_022234c0(temp_r4, var_r5)) != 0) &&
+                (func_020a6f30(func_ov081_022234c0(temp_r4, var_r5)) != 0)) {
                 func_020ad194(func_ov081_022234c0(temp_r4, var_r5));
                 func_020a3818((s32) sp10, (s32) var_r7);
                 func_020abe24(func_ov081_022234c0(temp_r4, var_r5), (s32) sp10, 1, 1);

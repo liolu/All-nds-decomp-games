@@ -23,9 +23,9 @@ void func_ov100_02225768(void *arg0) {
     s32 temp_r5_2;
 
     func_020a2a28(sp10);
-    temp_r0 = func_020b7be4(arg0 + 0x30);
+    temp_r0                      = func_020b7be4(arg0 + 0x30);
     M2C_FIELD(arg0, s32 *, 0x50) = temp_r0;
-    temp_r5 = M2C_FIELD(arg0, s32 *, 0x54) - temp_r0;
+    temp_r5                      = M2C_FIELD(arg0, s32 *, 0x54) - temp_r0;
     M2C_FIELD(arg0, s32 *, 0x54) = temp_r0;
     func_020abcc4(sp8, &data_021ec67c);
     func_020b785c(sp10, sp8);

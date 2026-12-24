@@ -10,7 +10,7 @@ s32 func_020cc438(void *arg0, s32 arg1) {
         if (arg1 == 0) {
             return 1;
         }
-        if (M2C_FIELD(*temp_r0, s32 (**)(), 0x24)(temp_r0) != 0) {
+        if (M2C_FIELD(*temp_r0, s32(**)(), 0x24)(temp_r0) != 0) {
             return 1;
         }
         goto block_5;
@@ -21,7 +21,7 @@ block_5:
         if (arg1 == 0) {
             return 1;
         }
-        if (M2C_FIELD(*temp_r0_2, s32 (**)(), 0x24)(temp_r0_2) != 0) {
+        if (M2C_FIELD(*temp_r0_2, s32(**)(), 0x24)(temp_r0_2) != 0) {
             return 1;
         }
     }

@@ -18,7 +18,7 @@ s32 func_02134ef0(s16 arg0, void *arg1, M2C_UNK (*arg2)(), s32 arg3) {
         sp0 = func_021366d4();
     }
     temp_r0 = func_02136fe8(arg0, arg1);
-    sp4 = temp_r0;
+    sp4     = temp_r0;
     if (temp_r0 == 0) {
         if (arg2 != NULL) {
             arg2();

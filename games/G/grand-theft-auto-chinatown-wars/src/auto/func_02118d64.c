@@ -26,7 +26,7 @@ void func_02118d64(void **arg0, void *arg1) {
         }
         var_r0 = M2C_FIELD(var_r1, void **, 0x4C);
         if (var_r0 != arg1) {
-loop_5:
+        loop_5:
             if (var_r0 == NULL) {
                 func_02143468(&data_0216e728, &data_0216e72c, &data_0216e664, 0x299);
                 return;
@@ -38,15 +38,16 @@ loop_5:
             }
             goto loop_5;
         }
-block_8:
+    block_8:
         M2C_FIELD(var_r1, void **, 0x4C) = (void *) M2C_FIELD(arg1, void **, 0x4C);
-block_9:
+    block_9:
         if (func_02110b90(M2C_FIELD(arg1, s32 *, 0x3C)) != 0) {
             do {
-                temp_r0 = func_02110b94(M2C_FIELD(arg1, s32 *, 0x3C), 0);
+                temp_r0   = func_02110b94(M2C_FIELD(arg1, s32 *, 0x3C), 0);
                 temp_r2_2 = M2C_FIELD(temp_r0, s32 *, 0x10);
                 if (temp_r2_2 < 0x64) {
-                    func_02114660(arg0, M2C_FIELD(arg1, s32 *, 0x10), temp_r2_2, M2C_FIELD(temp_r0, s32 *, 0) + M2C_FIELD(temp_r0, s32 *, 0x14));
+                    func_02114660(arg0, M2C_FIELD(arg1, s32 *, 0x10), temp_r2_2,
+                                  M2C_FIELD(temp_r0, s32 *, 0) + M2C_FIELD(temp_r0, s32 *, 0x14));
                 }
                 func_02110c70(M2C_FIELD(arg1, s32 *, 0x3C), 0);
             } while (func_02110b90(M2C_FIELD(arg1, s32 *, 0x3C)) != 0);

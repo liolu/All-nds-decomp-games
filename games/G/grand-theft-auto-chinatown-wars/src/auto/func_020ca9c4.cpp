@@ -38,10 +38,10 @@ void func_020ca9c4(s8 **arg0, s8 *arg1) {
             var_r0 = (s32) (0);
         }
         if ((var_r0 != 0) && (M2C_FIELD(arg1, u8 *, 0xECE) == 2)) {
-            (*(s32 *) sp14) = 0;
+            (*(s32 *) sp14)           = 0;
             M2C_FIELD(sp14, s32 *, 4) = (s32) (0);
             M2C_FIELD(sp14, s32 *, 8) = (s32) (0);
-            func_02010754((s32) &data_021818e4, 0x7C, 0x32, (s32) M2C_FIELD(arg1, u16 *, 0x54),  0xC8,  -1,  1,  sp14,  0);
+            func_02010754((s32) &data_021818e4, 0x7C, 0x32, (s32) M2C_FIELD(arg1, u16 *, 0x54), 0xC8, -1, 1, sp14, 0);
             return;
         }
         ((VC0 *) (arg0))->v((s32) (arg1));

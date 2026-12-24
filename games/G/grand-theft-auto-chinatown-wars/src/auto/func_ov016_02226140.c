@@ -4,7 +4,7 @@
 M2C_UNK func_ov016_0222615c(); /* extern */
 
 void func_ov016_02226140(void *arg0) {
-    M2C_FIELD(arg0, s8 *, 0) = 0;
+    M2C_FIELD(arg0, s8 *, 0)  = 0;
     M2C_FIELD(arg0, s32 *, 4) = 0;
     M2C_FIELD(arg0, s32 *, 8) = 0;
     func_ov016_0222615c(arg0, 0xF0, 0x1E0, 0x26C);

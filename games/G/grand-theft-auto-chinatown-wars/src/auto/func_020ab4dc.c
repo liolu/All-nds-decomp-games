@@ -26,7 +26,7 @@ void func_020ab4dc(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4, s32 arg5) {
         var_r4 -= 7;
     }
     temp_r0 = func_02004b6c();
-    sp10 = temp_r0;
+    sp10    = temp_r0;
     temp_r7 = func_02004b54(func_02004b6c(), arg2);
     temp_r5 = func_02004b54(func_02004b6c(), arg3);
     func_02004a80(temp_r0, spC, temp_r7, temp_r5, func_02004b54(func_02004b6c(), var_r4 + 0xE2), 0, 0);

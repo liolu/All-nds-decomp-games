@@ -24,7 +24,7 @@ void func_0200c5ec(void *arg0, void *arg1) {
     } else {
         M2C_FIELD(arg0, void ***, 0x10) = temp_r0_2;
     }
-    M2C_FIELD(arg1, void **, 0) = NULL;
+    M2C_FIELD(arg1, void **, 0)  = NULL;
     M2C_FIELD(arg1, void ***, 4) = NULL;
-    M2C_FIELD(arg1, s8 *, 0xE) = 0;
+    M2C_FIELD(arg1, s8 *, 0xE)   = 0;
 }

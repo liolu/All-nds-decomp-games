@@ -30,7 +30,7 @@ void func_ov086_02226720(s32 arg0) {
         if (func_020aa570(func_ov086_02226910(arg0 + 0x43C, var_r4)) != 0) {
             {
                 s32 *obj = (s32 *) func_ov086_02226910(arg0 + 0x43C, var_r4);
-                (**(M2C_UNK (***)()) obj)(obj);
+                (**(M2C_UNK(***)()) obj)(obj);
             }
         }
         var_r4 += 1;
@@ -40,7 +40,7 @@ void func_ov086_02226720(s32 arg0) {
         if (func_020aa570(func_ov086_02226918(arg0 + 0x418, var_r4_2)) != 0) {
             {
                 s32 *obj = (s32 *) func_ov086_02226918(arg0 + 0x418, var_r4_2);
-                (**(M2C_UNK (***)()) obj)(obj);
+                (**(M2C_UNK(***)()) obj)(obj);
             }
         }
         var_r4_2 += 1;

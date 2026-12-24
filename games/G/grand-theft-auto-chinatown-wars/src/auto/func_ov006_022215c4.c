@@ -19,10 +19,10 @@ void func_ov006_022215c4(s32 arg0) {
     func_ov006_02221d98(arg0);
     if (func_ov006_02221f38(arg0) != 0) {
         if (M2C_FIELD(arg0, s32 *, 0x2958) == 0) {
-            var_r5 = &data_027e06f8;
+            var_r5                         = &data_027e06f8;
             M2C_FIELD(arg0, s32 *, 0x2958) = (s32) (data_027e02d0 - M2C_FIELD(arg0, s32 *, 0x2954));
-            M2C_FIELD(arg0, s32 *, 0x6C) = 3;
-            var_r4 = 0;
+            M2C_FIELD(arg0, s32 *, 0x6C)   = 3;
+            var_r4                         = 0;
             do {
                 temp_r0 = *var_r5;
                 if (temp_r0 != 0) {

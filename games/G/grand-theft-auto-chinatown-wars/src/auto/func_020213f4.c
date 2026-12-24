@@ -24,11 +24,11 @@ void *func_020213f4(void *arg0) {
     func_01ff80e0(M2C_FIELD(arg0, s32 *, 0x64), arg0 + 0x64);
     func_01ff80e0(M2C_FIELD(arg0, s32 *, 0x60), arg0 + 0x60);
     M2C_FIELD(arg0, M2C_UNK **, 0) = &data_0215a360;
-    temp_r1 = M2C_FIELD(arg0, void **, 0x10);
+    temp_r1                        = M2C_FIELD(arg0, void **, 0x10);
     if (temp_r1 != NULL) {
-        M2C_FIELD(temp_r1, void **, 0x14) = (void *) M2C_FIELD(arg0, void **, 0x14);
+        M2C_FIELD(temp_r1, void **, 0x14)                        = (void *) M2C_FIELD(arg0, void **, 0x14);
         M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), void **, 0x10) = (void *) M2C_FIELD(arg0, void **, 0x10);
-        M2C_FIELD(arg0, void **, 0x10) = NULL;
+        M2C_FIELD(arg0, void **, 0x10)                           = NULL;
     }
     func_020282cc(arg0);
     func_02001870(arg0);

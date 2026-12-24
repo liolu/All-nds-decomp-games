@@ -7,11 +7,11 @@ void func_02001028(void *arg0, void **arg1) {
     void *var_r2;
 
     M2C_FIELD(arg0, s32 *, 0xC) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-    var_r2 = *arg1;
+    M2C_FIELD(arg0, s32 *, 8)   = 0;
+    var_r2                      = *arg1;
     if (var_r2 == NULL) {
         M2C_FIELD(arg0, void ***, 0x10) = arg1;
-        *arg1 = arg0;
+        *arg1                           = arg0;
         return;
     }
 loop_3:
@@ -21,7 +21,7 @@ loop_3:
             var_r2 = temp_r1;
             goto loop_3;
         }
-        M2C_FIELD(var_r2, void **, 8) = arg0;
+        M2C_FIELD(var_r2, void **, 8)   = arg0;
         M2C_FIELD(arg0, void ***, 0x10) = (void **) (var_r2 + 8);
         return;
     }

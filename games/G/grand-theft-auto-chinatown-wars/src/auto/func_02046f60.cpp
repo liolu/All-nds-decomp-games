@@ -57,13 +57,13 @@ struct VC0 {
     virtual void v();
 };
 extern "C" {
-s8 **func_01ff95a0(...);               
-M2C_UNK func_020020e8(...);           
-M2C_UNK func_0200cf80(...);      
-M2C_UNK func_0203f728(...);                      
-M2C_UNK func_0203f7a4(...);           
-M2C_UNK func_02044aa8(...);                            
-M2C_UNK func_02136dcc(...);              
+s8 **func_01ff95a0(...);
+M2C_UNK func_020020e8(...);
+M2C_UNK func_0200cf80(...);
+M2C_UNK func_0203f728(...);
+M2C_UNK func_0203f7a4(...);
+M2C_UNK func_02044aa8(...);
+M2C_UNK func_02136dcc(...);
 extern M2C_UNK data_021726e0;
 extern M2C_UNK data_021e4c50;
 
@@ -71,7 +71,8 @@ void func_02046f60(s8 *arg0) {
     s32 sp0[8];
 
     func_02044aa8();
-    if ((M2C_FIELD(arg0, u8 *, 0xAE) == 0) && (M2C_FIELD(*func_01ff95a0(&data_021726e0, M2C_FIELD(arg0, u16 *, 0x9C)), u16 *, 8) == 5)) {
+    if ((M2C_FIELD(arg0, u8 *, 0xAE) == 0) &&
+        (M2C_FIELD(*func_01ff95a0(&data_021726e0, M2C_FIELD(arg0, u16 *, 0x9C)), u16 *, 8) == 5)) {
         func_0200cf80(arg0 + 0x9C, &data_021e4c50, 0);
         ((VC0 *) (arg0))->v();
     }

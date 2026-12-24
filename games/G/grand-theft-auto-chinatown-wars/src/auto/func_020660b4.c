@@ -19,7 +19,7 @@ void func_020660b4(void *arg0) {
     }
     temp_r0 = M2C_FIELD(arg0, void **, 8);
     if (temp_r0 != NULL) {
-        M2C_FIELD(M2C_FIELD(temp_r0, void **, 0), M2C_UNK (**)(void *, s32, s32), 0x24)(temp_r0, 1, 1);
+        M2C_FIELD(M2C_FIELD(temp_r0, void **, 0), M2C_UNK(**)(void *, s32, s32), 0x24)(temp_r0, 1, 1);
     }
     temp_r0_2 = M2C_FIELD(arg0, void **, 8);
     if ((temp_r0_2 != NULL) && (M2C_FIELD(temp_r0_2, s32 *, 0xDC) != 0)) {

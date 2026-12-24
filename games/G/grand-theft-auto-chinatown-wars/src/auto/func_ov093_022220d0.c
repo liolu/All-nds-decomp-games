@@ -17,7 +17,8 @@ loop_1:
             M2C_FIELD(arg0, s32 *, 0x4C4) = func_ov093_02222150((s32) arg0);
             func_02001ff8((s32) sp0, func_ov093_022220c8((s32) (arg0 + 0x13C), var_r4));
             func_ov093_022221c4(func_ov093_022221bc(arg0 + 0x1C, M2C_FIELD(arg0, s32 *, 0x4C4)), (s32) sp0);
-            M2C_FIELD((void *) func_ov093_022220c8((s32) (arg0 + 0x13C), var_r4), s32 *, 0x10) = (s32) M2C_FIELD(arg0, s32 *, 0x4C4);
+            M2C_FIELD((void *) func_ov093_022220c8((s32) (arg0 + 0x13C), var_r4), s32 *, 0x10) =
+                (s32) M2C_FIELD(arg0, s32 *, 0x4C4);
             M2C_FIELD(arg0, s32 *, 0x4C0) = (s32) (M2C_FIELD(arg0, s32 *, 0x4C0) + 1);
         }
         var_r4 += 1;

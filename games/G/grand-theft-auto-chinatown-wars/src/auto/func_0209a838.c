@@ -10,7 +10,7 @@ void func_0209a838(M2C_UNK *arg0) {
         do {
             temp_r2 = *var_r3;
             *var_r3 = NULL;
-            var_r3 = temp_r2;
+            var_r3  = temp_r2;
         } while (temp_r2 != arg0);
     }
     M2C_FIELD(arg0, M2C_UNK **, 4) = arg0;

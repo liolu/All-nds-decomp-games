@@ -195,13 +195,13 @@ struct VC1 {
     virtual s32 v(s32, s32, s32);
 };
 extern "C" {
-M2C_UNK func_02022ad8(...);              
-s32 func_02035814(...);                          
-s32 func_02035f3c(...);                          
-s32 func_020c8ce8(...);                        
-s32 func_020cb354(...);                     
-s32 func_020cc578(...);                     
-s32 func_020d2c38(...);                     
+M2C_UNK func_02022ad8(...);
+s32 func_02035814(...);
+s32 func_02035f3c(...);
+s32 func_020c8ce8(...);
+s32 func_020cb354(...);
+s32 func_020cc578(...);
+s32 func_020d2c38(...);
 extern M2C_UNK data_021de1d8;
 extern M2C_UNK data_027e06f8;
 
@@ -211,9 +211,9 @@ s32 func_020d2b54(s8 *arg0, s32 arg1, s32 arg2) {
     s32 temp_r5;
     s8 *temp_r4;
 
-    sp4 = (M2C_UNK) (arg0);
-    temp_r4 = (s8 *) (*((M2C_UNK *)((s8 *)&data_027e06f8 + (arg1 * 4))));
-    sp0 = (s32) (arg1);
+    sp4     = (M2C_UNK) (arg0);
+    temp_r4 = (s8 *) (*((M2C_UNK *) ((s8 *) &data_027e06f8 + (arg1 * 4))));
+    sp0     = (s32) (arg1);
     if (M2C_FIELD(arg0, u8 *, 0x74) != 0) {
         return (s32) (func_020d2c38(arg0, arg1));
     }
@@ -222,7 +222,8 @@ s32 func_020d2b54(s8 *arg0, s32 arg1, s32 arg2) {
     }
     if (func_020cb354(temp_r4 + 0xD8, arg2) == 0) {
         temp_r5 = (s32) (func_02035814(temp_r4));
-        if ((func_020cc578(temp_r4 + 0xD8, arg2) != 0) || ((M2C_FIELD(temp_r4, u8 *, 0xECC) != 0) && (func_020c8ce8(temp_r5, 8) != 0))) {
+        if ((func_020cc578(temp_r4 + 0xD8, arg2) != 0) ||
+            ((M2C_FIELD(temp_r4, u8 *, 0xECC) != 0) && (func_020c8ce8(temp_r5, 8) != 0))) {
             ((VC0 *) (temp_r4))->v((s32) (arg2), (s32) (M2C_FIELD(sp4, u16 *, 0x7C)), (s32) (1));
             return (s32) (func_020d2c38(sp4, sp0));
         }

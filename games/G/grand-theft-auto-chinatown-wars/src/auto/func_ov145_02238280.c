@@ -18,7 +18,8 @@ void func_ov145_02238280(void *arg0) {
     do {
         if (M2C_FIELD((arg0 + var_r4), u8 *, 0x498) != 0) {
             temp_r6 = M2C_FIELD(var_r5, s32 *, 0x478);
-            temp_r0 = func_ov145_02238718(arg0, M2C_FIELD(arg0, s32 *, 0xAC), func_02004b54(func_02004b6c(), temp_r6), 0, temp_r6);
+            temp_r0 =
+                func_ov145_02238718(arg0, M2C_FIELD(arg0, s32 *, 0xAC), func_02004b54(func_02004b6c(), temp_r6), 0, temp_r6);
             if (temp_r0 != NULL) {
                 func_0205b9b0(temp_r0, &func_ov145_02236170);
                 M2C_FIELD(temp_r0, u32 *, 0x84) = var_r4;

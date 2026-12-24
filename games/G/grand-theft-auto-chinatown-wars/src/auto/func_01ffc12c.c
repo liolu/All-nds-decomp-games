@@ -11,7 +11,7 @@ s32 func_01ffc12c(s32 arg0, s32 arg1, s32 arg2) {
     } else {
         var_r3 = arg1;
     }
-    M2C_FIELD(arg0, s32 *, 0) = (s32) *(M2C_UNK *)var_r3;
+    M2C_FIELD(arg0, s32 *, 0) = (s32) * (M2C_UNK *) var_r3;
     if (2 & arg2) {
         var_r3_2 = arg1 + 0x10;
     } else {

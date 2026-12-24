@@ -16,11 +16,11 @@ void func_0200c2e0(void *arg0) {
         temp_r4 = M2C_FIELD(arg0, void **, 0x2C);
         if (temp_r4 != NULL) {
             func_0200c154(temp_r4);
-            M2C_FIELD(temp_r4, void **, 0) = (void *) M2C_FIELD(&data_021716a0, void **, 0x40);
+            M2C_FIELD(temp_r4, void **, 0)           = (void *) M2C_FIELD(&data_021716a0, void **, 0x40);
             M2C_FIELD(&data_021716a0, void **, 0x40) = temp_r4;
-            M2C_FIELD(&data_021716e0, u16 *, 4) = (u16) (M2C_FIELD(&data_021716e0, u16 *, 4) + 1);
+            M2C_FIELD(&data_021716e0, u16 *, 4)      = (u16) (M2C_FIELD(&data_021716e0, u16 *, 4) + 1);
         }
         M2C_FIELD(arg0, void **, 0x2C) = temp_r6;
-        M2C_FIELD(arg0, u8 *, 0x14) = 2U;
+        M2C_FIELD(arg0, u8 *, 0x14)    = 2U;
     }
 }

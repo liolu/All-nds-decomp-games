@@ -2,7 +2,7 @@
 #include "m2c.h"
 
 s32 func_020b5ce8(s32 arg0) {
-    if (*(M2C_UNK *)arg0 == (arg0 - 8)) {
+    if (*(M2C_UNK *) arg0 == (arg0 - 8)) {
         return 1;
     }
     return 0;

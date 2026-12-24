@@ -12,7 +12,7 @@ s32 func_ov001_022107a8(s32 *arg0) {
 
     var_r4 = 0;
     var_r5 = data_ov001_0221d920 + 0x1300;
-    *arg0 = var_r5;
+    *arg0  = var_r5;
     var_r6 = 0;
     do {
         if (func_02143940(var_r5 + 0x20, &data_ov001_022196c4, 6) != 0) {

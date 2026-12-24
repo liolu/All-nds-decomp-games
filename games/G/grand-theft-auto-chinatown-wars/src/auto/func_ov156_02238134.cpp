@@ -111,11 +111,11 @@ struct VC2 {
     virtual void v(s32, s32, s32, s32, s32, s32);
 };
 extern "C" {
-M2C_UNK func_02005598(...);       
-M2C_UNK func_0200c408(...);            
-M2C_UNK func_0200c4d0(...);                 
-M2C_UNK func_020537f4(...);                      
-M2C_UNK func_0213506c(...);   
+M2C_UNK func_02005598(...);
+M2C_UNK func_0200c408(...);
+M2C_UNK func_0200c4d0(...);
+M2C_UNK func_020537f4(...);
+M2C_UNK func_0213506c(...);
 extern M2C_UNK data_ov156_0223bc84;
 
 void func_ov156_02238134(s8 **arg0, s8 *arg1, s32 arg2) {
@@ -126,7 +126,7 @@ void func_ov156_02238134(s8 **arg0, s8 *arg1, s32 arg2) {
 
     func_020537f4(arg1);
     func_0213506c(sp14, &data_ov156_0223bc84, arg2);
-    (*(s32 * *) spC) = sp54;
+    (*(s32 **) spC)          = sp54;
     M2C_FIELD(spC, s32 *, 4) = (s32) (0x40);
     func_02005598(sp14, spC);
     ((VC2 *) (arg1))->v((s32) (sp54), (s32) (2), (s32) (1), (s32) (0xF0), (s32) (2), (s32) (0));

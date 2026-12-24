@@ -1,8 +1,8 @@
 /* compiler: 2.0/sp1p6 -thumb */
 #include "m2c.h"
 extern "C" {
-s32 func_02102d18(...);                              
-s8 *func_021095c4(...);                              
+s32 func_02102d18(...);
+s8 *func_021095c4(...);
 
 s32 func_02108398(s32 arg0) {
     s32 temp_r0;

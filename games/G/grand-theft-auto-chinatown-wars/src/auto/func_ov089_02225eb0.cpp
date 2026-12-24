@@ -15,10 +15,10 @@ struct VC0 {
     virtual void v();
 };
 extern "C" {
-M2C_UNK func_020a8454(...);                   
-M2C_UNK func_020af454(...);                            
-M2C_UNK func_ov089_022262f0(...);               
-M2C_UNK func_ov089_02226a04(...);               
+M2C_UNK func_020a8454(...);
+M2C_UNK func_020af454(...);
+M2C_UNK func_ov089_022262f0(...);
+M2C_UNK func_ov089_02226a04(...);
 extern M2C_UNK data_021ec7a8;
 
 void func_ov089_02225eb0(s8 **arg0) {

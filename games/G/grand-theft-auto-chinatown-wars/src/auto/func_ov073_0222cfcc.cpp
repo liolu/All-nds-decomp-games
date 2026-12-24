@@ -74,7 +74,7 @@ s32 func_ov073_0222cfcc(s32 arg0) {
     if (var_r0 != 0) {
         {
             s32 *obj = (s32 *) func_ov073_02225070(arg0 + 0x70, 2);
-            var_r0 = (s32) (((VC0 *) (obj))->v());
+            var_r0   = (s32) (((VC0 *) (obj))->v());
         }
     }
     return (s32) (var_r0);

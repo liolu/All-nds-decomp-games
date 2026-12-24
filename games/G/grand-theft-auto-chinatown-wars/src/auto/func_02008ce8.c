@@ -6,7 +6,7 @@ extern M2C_UNK data_021721b8;
 extern M2C_UNK data_021721f8;
 
 void func_02008ce8(void *arg0, s8 arg1) {
-    M2C_FIELD(arg0, s8 *, 0xA34) = arg1;
+    M2C_FIELD(arg0, s8 *, 0xA34)           = arg1;
     M2C_FIELD(&data_021721b8, s32 *, 0x58) = (s32) ((M2C_FIELD(&data_021721b8, s32 *, 0x58) & ~7) | 3);
     func_02133c98(0x180);
     M2C_FIELD(&data_021721f8, u16 *, 0x20) = (u16) (0xB00 | (M2C_FIELD(&data_021721f8, u16 *, 0x20) & 0x43));

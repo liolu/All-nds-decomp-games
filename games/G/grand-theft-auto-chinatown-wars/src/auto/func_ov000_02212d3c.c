@@ -44,6 +44,6 @@ void func_ov000_02212d3c(void *arg0) {
     func_02001c34(sp30, sp8, sp4, sp0);
     func_02001c54(arg0 + 0x3C, sp30);
     M2C_FIELD(arg0, s32 *, 0x30) = 0;
-    M2C_FIELD(arg0, s8 *, 0x4C) = 0;
+    M2C_FIELD(arg0, s8 *, 0x4C)  = 0;
     M2C_FIELD(arg0, s32 *, 0x38) = 0;
 }

@@ -29,10 +29,10 @@ s32 func_ov108_02224e5c(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4, s32 arg
     func_02001c54(arg0 + 0x34 + (0x50 * M2C_FIELD(arg0, s32 *, 0x15C)), arg2);
     func_020b4020(arg0 + 0x20 + (0x50 * M2C_FIELD(arg0, s32 *, 0x15C)), arg1);
     M2C_FIELD((arg0 + (M2C_FIELD(arg0, s32 *, 0x15C) * 0x50)), s32 *, 0x4C) = arg3;
-    M2C_FIELD((arg0 + (M2C_FIELD(arg0, s32 *, 0x15C) * 0x50)), u8 *, 0x50) = (u8) arg4;
+    M2C_FIELD((arg0 + (M2C_FIELD(arg0, s32 *, 0x15C) * 0x50)), u8 *, 0x50)  = (u8) arg4;
     M2C_FIELD((arg0 + (M2C_FIELD(arg0, s32 *, 0x15C) * 0x50)), s32 *, 0x60) = -1;
     M2C_FIELD((arg0 + (0x50 * M2C_FIELD(arg0, s32 *, 0x15C))), s32 *, 0x68) = arg5;
-    temp_r0 = M2C_FIELD(arg0, s32 *, 0x15C);
-    M2C_FIELD(arg0, s32 *, 0x15C) = (s32) (temp_r0 + 1);
+    temp_r0                                                                 = M2C_FIELD(arg0, s32 *, 0x15C);
+    M2C_FIELD(arg0, s32 *, 0x15C)                                           = (s32) (temp_r0 + 1);
     return temp_r0;
 }

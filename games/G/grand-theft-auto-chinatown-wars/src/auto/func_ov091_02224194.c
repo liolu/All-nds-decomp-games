@@ -31,7 +31,7 @@ void func_ov091_02224194(s32 arg0) {
     s32 temp_r7;
     s32 var_r5;
 
-    var_r5 = 0;
+    var_r5  = 0;
     temp_r4 = arg0 + 0x1C;
     do {
         func_ov091_02224280(sp28, func_ov091_0222428c(temp_r4, var_r5));

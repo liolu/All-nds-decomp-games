@@ -35,6 +35,6 @@ void func_ov023_02220bf4(void *arg0) {
     func_020a1ac4(func_020a1988(0), 0, 0);
     temp_r0 = *M2C_FIELD(arg0, void ****, 0x38);
     if (temp_r0 != NULL) {
-        M2C_FIELD(*temp_r0, M2C_UNK (**)(void **, u32), 8)(temp_r0, (u32) (M2C_FIELD(arg0, s32 *, 0x3C) * 4) >> 2);
+        M2C_FIELD(*temp_r0, M2C_UNK(**)(void **, u32), 8)(temp_r0, (u32) (M2C_FIELD(arg0, s32 *, 0x3C) * 4) >> 2);
     }
 }

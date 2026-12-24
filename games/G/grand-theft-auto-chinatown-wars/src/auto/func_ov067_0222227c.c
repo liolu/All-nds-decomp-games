@@ -1,6 +1,4 @@
 /* compiler: 2.0/sp1p6 -thumb */
 #include "m2c.h"
 
-void func_ov067_0222227c(void) {
-
-}
+void func_ov067_0222227c(void) {}

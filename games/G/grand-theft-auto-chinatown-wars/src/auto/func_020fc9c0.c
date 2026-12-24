@@ -7,7 +7,7 @@ u32 func_020fc9c0(u32 arg0) {
     u32 sp0;
     u32 var_r5;
 
-    sp0 = arg0;
+    sp0    = arg0;
     var_r5 = arg0;
     do {
         func_02136d48(0, var_r5, 0x14);

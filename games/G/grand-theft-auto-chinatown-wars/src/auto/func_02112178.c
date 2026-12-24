@@ -17,9 +17,9 @@ s32 func_02112178(s32 arg0, s16 arg1, s32 *arg2) {
         *arg2 = 3;
         return 0xB;
     }
-    (*(s32 *) sp4) = arg0;
+    (*(s32 *) sp4)           = arg0;
     M2C_FIELD(sp4, s16 *, 4) = arg1;
-    temp_r0_2 = func_02110cb4(M2C_FIELD(temp_r0, s32 *, 4), (s32) sp4, (s32) &func_02111c08, 0, /* extra? */ 0);
+    temp_r0_2                = func_02110cb4(M2C_FIELD(temp_r0, s32 *, 4), (s32) sp4, (s32) &func_02111c08, 0, /* extra? */ 0);
     if (temp_r0_2 == -1) {
         *arg2 = 3;
         return 0;

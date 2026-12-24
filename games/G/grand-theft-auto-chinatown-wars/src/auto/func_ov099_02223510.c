@@ -27,7 +27,7 @@ void func_ov099_02223510(void *arg0) {
         func_ov099_02223484(arg0);
         return;
     }
-    temp_r0 = M2C_FIELD(arg0, s32 *, 0x3C) + 1;
+    temp_r0                      = M2C_FIELD(arg0, s32 *, 0x3C) + 1;
     M2C_FIELD(arg0, s32 *, 0x3C) = temp_r0;
     if (temp_r0 > 5) {
         func_ov099_02223484(arg0);

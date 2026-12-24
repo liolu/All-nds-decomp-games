@@ -9,7 +9,7 @@ void *func_ov087_02225c50(void *arg0, void *arg1) {
     M2C_FIELD(arg0, s32 *, 4) = (s32) M2C_FIELD(arg1, s32 *, 4);
     func_02001c54(arg0 + 8, arg1 + 8);
     func_02001960(arg0 + 0x14, arg1 + 0x14);
-    M2C_FIELD(arg0, u8 *, 0x18) = (u8) M2C_FIELD(arg1, u8 *, 0x18);
+    M2C_FIELD(arg0, u8 *, 0x18)  = (u8) M2C_FIELD(arg1, u8 *, 0x18);
     M2C_FIELD(arg0, s32 *, 0x1C) = (s32) M2C_FIELD(arg1, s32 *, 0x1C);
     return arg0;
 }

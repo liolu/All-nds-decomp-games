@@ -3,9 +3,9 @@
 
 void func_0200f250();
 void *func_0200f220(void *arg0) {
-    M2C_FIELD(arg0, s8 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+    M2C_FIELD(arg0, s8 *, 0)     = 0;
+    M2C_FIELD(arg0, s32 *, 4)    = 0;
+    M2C_FIELD(arg0, s32 *, 8)    = 0;
     M2C_FIELD(arg0, s32 *, 0x10) = 0;
     M2C_FIELD(arg0, s32 *, 0x14) = 0;
     M2C_FIELD(arg0, s32 *, 0x18) = 0;

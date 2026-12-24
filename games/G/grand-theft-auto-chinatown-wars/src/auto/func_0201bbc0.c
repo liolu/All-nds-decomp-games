@@ -2,18 +2,14 @@
 #include "m2c.h"
 
 void func_0201c2c0();
-void func_0201bbc0(s32 arg0)
-{
-  u32 var_r4;
-  s32 var_r5;
-  var_r4 = 0;
-  var_r5 = arg0 + 4;
-  do
-  {
-    func_0201c2c0(var_r5);
-    var_r4 += 1;
-    var_r5 += 0x28;
-  }
-  while (8U > var_r4);
+void func_0201bbc0(s32 arg0) {
+    u32 var_r4;
+    s32 var_r5;
+    var_r4 = 0;
+    var_r5 = arg0 + 4;
+    do {
+        func_0201c2c0(var_r5);
+        var_r4 += 1;
+        var_r5 += 0x28;
+    } while (8U > var_r4);
 }
-

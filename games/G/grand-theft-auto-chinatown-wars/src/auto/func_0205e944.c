@@ -13,21 +13,21 @@ void func_0205e944(void *arg0) {
     temp_r0 = M2C_FIELD(arg0, void ***, 0x24);
     if (temp_r0 != NULL) {
         if (temp_r0 != NULL) {
-            M2C_FIELD(*temp_r0, M2C_UNK (**)(), 4)(temp_r0);
+            M2C_FIELD(*temp_r0, M2C_UNK(**)(), 4)(temp_r0);
         }
         M2C_FIELD(arg0, void ***, 0x24) = NULL;
     }
     temp_r0_2 = M2C_FIELD(arg0, void ***, 0x28);
     if (temp_r0_2 != NULL) {
         if (temp_r0_2 != NULL) {
-            M2C_FIELD(*temp_r0_2, M2C_UNK (**)(), 4)(temp_r0_2);
+            M2C_FIELD(*temp_r0_2, M2C_UNK(**)(), 4)(temp_r0_2);
         }
         M2C_FIELD(arg0, void ***, 0x28) = NULL;
     }
     temp_r0_3 = M2C_FIELD(arg0, void ***, 0x4C);
     if (temp_r0_3 != NULL) {
         if (temp_r0_3 != NULL) {
-            M2C_FIELD(*temp_r0_3, M2C_UNK (**)(), 4)(temp_r0_3);
+            M2C_FIELD(*temp_r0_3, M2C_UNK(**)(), 4)(temp_r0_3);
         }
         M2C_FIELD(arg0, void ***, 0x4C) = NULL;
     }

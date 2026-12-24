@@ -19,7 +19,7 @@ s32 func_02008ba8(void *arg0) {
     func_02008c20();
     func_020089d0(arg0, 0, 0x2000, 0);
     temp_r0 = func_01ff9590(&data_021716b8, 0x48);
-    var_r4 = temp_r0;
+    var_r4  = temp_r0;
     if (var_r4 != 0) {
         var_r4 = func_0200b414(temp_r0, 1, 0);
     }
@@ -28,7 +28,7 @@ s32 func_02008ba8(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x42C) = var_r4;
     func_02008a98(arg0);
     temp_r0_2 = func_01ff9590(&data_021716b8, 0x48);
-    var_r4_2 = temp_r0_2;
+    var_r4_2  = temp_r0_2;
     if (var_r4_2 != 0) {
         var_r4_2 = func_0200b414(temp_r0_2, 0, 1);
     }

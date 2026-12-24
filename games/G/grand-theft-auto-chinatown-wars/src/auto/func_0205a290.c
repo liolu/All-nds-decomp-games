@@ -29,7 +29,7 @@ void func_0205a290(void *arg0) {
     } else {
         temp_r0 = M2C_FIELD(arg0, void ***, 0xDC);
         if (temp_r0 != NULL) {
-            M2C_FIELD(*temp_r0, M2C_UNK (**)(void **, s32), 0x20)(temp_r0, 0);
+            M2C_FIELD(*temp_r0, M2C_UNK(**)(void **, s32), 0x20)(temp_r0, 0);
         }
     }
     func_02053bdc(arg0);

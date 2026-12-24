@@ -52,9 +52,9 @@ struct VC0 {
     virtual void v(s32);
 };
 extern "C" {
-M2C_UNK func_020326b4(...);                            
-M2C_UNK func_0203624c(...);                     
-M2C_UNK func_020a82c4(...);                   
+M2C_UNK func_020326b4(...);
+M2C_UNK func_0203624c(...);
+M2C_UNK func_020a82c4(...);
 extern M2C_UNK data_021ec7a8;
 
 void func_02035c7c(s8 **arg0) {

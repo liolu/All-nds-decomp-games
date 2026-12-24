@@ -22,10 +22,10 @@ void func_ov016_02225ccc(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32
 
     M2C_FIELD(arg0, s32 *, 0x88) = 0;
     M2C_FIELD(arg0, s32 *, 0x38) = 0x1E;
-    M2C_FIELD(arg0, s8 *, 0xA4) = 0;
-    M2C_FIELD(arg0, s8 *, 0xA5) = 0;
+    M2C_FIELD(arg0, s8 *, 0xA4)  = 0;
+    M2C_FIELD(arg0, s8 *, 0xA5)  = 0;
     func_02002010(arg0 + 0x80, 5);
-    M2C_FIELD(arg0, s8 *, 0x74) = 0;
+    M2C_FIELD(arg0, s8 *, 0x74)  = 0;
     M2C_FIELD(arg0, s32 *, 0x78) = arg3;
     M2C_FIELD(arg0, s32 *, 0x7C) = arg4;
     func_020b01d8(arg0 + 0x24, arg2);
@@ -34,7 +34,7 @@ void func_ov016_02225ccc(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32
     func_020adaa8(&data_021ec67c, 1, 1);
     M2C_FIELD(arg0, void **, 0xD8) = func_ov016_02223224(&data_ov016_02228acc, M2C_FIELD(arg0, s32 *, 0x84));
     if (M2C_FIELD(arg0, void **, 0xD8) != NULL) {
-        var_r4 = 0;
+        var_r4                       = 0;
         M2C_FIELD(arg0, s32 *, 0xC8) = 0;
         M2C_FIELD(arg0, s32 *, 0xC4) = arg5;
         M2C_FIELD(arg0, s32 *, 0xD4) = arg1;

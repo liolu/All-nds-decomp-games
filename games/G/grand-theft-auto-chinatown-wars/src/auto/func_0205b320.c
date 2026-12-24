@@ -17,14 +17,14 @@ void func_0205b320(void *arg0) {
         if (temp_r0_2 != 0) {
             func_0205df1c((s32) sp1C, temp_r4, 0, 0, /* extra? */ 0, /* extra? */ 0);
             (*(s32 *) sp1C) = 0xB;
-            ((M2C_UNK (*)(s32 *)) temp_r0_2)(sp1C);
+            ((M2C_UNK(*)(s32 *)) temp_r0_2)(sp1C);
             return;
         }
         temp_r0_3 = func_02053838(temp_r4, 0);
         if (temp_r0_3 != 0) {
             func_0205df1c((s32) sp8, temp_r4, 0, 0, /* extra? */ 0, /* extra? */ 0);
             (*(s32 *) sp8) = 0xB;
-            ((M2C_UNK (*)(s32 *)) temp_r0_3)(sp8);
+            ((M2C_UNK(*)(s32 *)) temp_r0_3)(sp8);
         }
     }
 }

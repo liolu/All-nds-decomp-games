@@ -10,7 +10,7 @@ s32 func_0210cb38(void) {
     u8 sp0;
     u8 temp_r0;
 
-    sp0 = func_0210cdf4();
+    sp0     = func_0210cdf4();
     temp_r0 = sp0;
     if ((temp_r0 == 0) || (temp_r0 == 0x12)) {
         func_0210ccb4();

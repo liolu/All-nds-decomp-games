@@ -2,10 +2,8 @@
 #include "m2c.h"
 
 s32 func_020b2af8();
-u8 func_020b2bfc(s32 arg0, s32 arg1)
-{
-  s32 new_var;
-  new_var = func_020b2af8();
-  return *((u8 *) (((s8 *) (new_var + arg1)) + 0x782));
+u8 func_020b2bfc(s32 arg0, s32 arg1) {
+    s32 new_var;
+    new_var = func_020b2af8();
+    return *((u8 *) (((s8 *) (new_var + arg1)) + 0x782));
 }
-

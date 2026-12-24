@@ -13,9 +13,9 @@ void func_01ffbc08(s32 arg0, s32 *arg1, s32 arg2, s32 *arg3, s32 arg4) {
     s32 temp_r0;
     s32 temp_r4;
 
-    *arg3 = 0;
+    *arg3   = 0;
     temp_r4 = *arg1;
-    sp8 = arg2;
+    sp8     = arg2;
     func_01ffd61c((s32) sp10, (s32) &data_027e0718, arg0);
 loop_1:
     temp_r0 = func_0203d988((s32) sp10);

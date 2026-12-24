@@ -8,6 +8,6 @@ void func_020aaa38(s32 arg0, s32 *arg1) {
     void **temp_r0;
 
     temp_r0 = func_020aa690();
-    sp0 = *arg1;
-    M2C_FIELD(*temp_r0, M2C_UNK (**)(void **, s32 *), 0x40)(temp_r0, &sp0);
+    sp0     = *arg1;
+    M2C_FIELD(*temp_r0, M2C_UNK(**)(void **, s32 *), 0x40)(temp_r0, &sp0);
 }

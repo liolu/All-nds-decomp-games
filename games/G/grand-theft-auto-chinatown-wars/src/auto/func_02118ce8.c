@@ -10,7 +10,7 @@ s32 func_02118ce8(s32 arg0, void *arg1) {
     s32 var_r4;
 
     temp_r2 = M2C_FIELD(arg1, s32 *, 0);
-    var_r4 = 0;
+    var_r4  = 0;
     if (temp_r2 == 0x64) {
         return 3;
     }

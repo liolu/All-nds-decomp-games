@@ -37,26 +37,26 @@ void func_ov157_0223712c(void *arg0) {
     func_ov157_02235a18(arg0);
     temp_r0 = M2C_FIELD(arg0, u32 *, 0x104);
     switch (temp_r0) {
-    case 0:
-        func_02008ec4(&data_02178a30, 1, &data_ov157_0223863c);
-        func_02008758(&data_02178a30, 1, 2, &data_ov157_02238664, &data_ov157_02238680, 0x20, 0x20, 2);
-        break;
-    case 1:
-        func_02008ec4(&data_02178a30, 1, &data_ov157_0223869c);
-        func_02008758(&data_02178a30, 1, 2, &data_ov157_022386c0, &data_ov157_022386e0, 0x20, 0x20, 2);
-        break;
-    case 2:
-        func_02008ec4(&data_02178a30, 1, &data_ov157_02238700);
-        func_02008758(&data_02178a30, 1, 2, &data_ov157_02238728, &data_ov157_02238744, 0x20, 0x20, 2);
-        break;
-    case 3:
-        func_02008ec4(&data_02178a30, 1, &data_ov157_02238760);
-        func_02008758(&data_02178a30, 1, 2, &data_ov157_02238788, &data_ov157_022387ac, 0x20, 0x20, 2);
-        break;
-    case 4:
-        func_02008ec4(&data_02178a30, 1, &data_ov157_022387d0);
-        func_02008758(&data_02178a30, 1, 2, &data_ov157_022387f0, &data_ov157_0223880c, 0x20, 0x20, 2);
-        break;
+        case 0:
+            func_02008ec4(&data_02178a30, 1, &data_ov157_0223863c);
+            func_02008758(&data_02178a30, 1, 2, &data_ov157_02238664, &data_ov157_02238680, 0x20, 0x20, 2);
+            break;
+        case 1:
+            func_02008ec4(&data_02178a30, 1, &data_ov157_0223869c);
+            func_02008758(&data_02178a30, 1, 2, &data_ov157_022386c0, &data_ov157_022386e0, 0x20, 0x20, 2);
+            break;
+        case 2:
+            func_02008ec4(&data_02178a30, 1, &data_ov157_02238700);
+            func_02008758(&data_02178a30, 1, 2, &data_ov157_02238728, &data_ov157_02238744, 0x20, 0x20, 2);
+            break;
+        case 3:
+            func_02008ec4(&data_02178a30, 1, &data_ov157_02238760);
+            func_02008758(&data_02178a30, 1, 2, &data_ov157_02238788, &data_ov157_022387ac, 0x20, 0x20, 2);
+            break;
+        case 4:
+            func_02008ec4(&data_02178a30, 1, &data_ov157_022387d0);
+            func_02008758(&data_02178a30, 1, 2, &data_ov157_022387f0, &data_ov157_0223880c, 0x20, 0x20, 2);
+            break;
     }
     func_020086e4(&data_02178a30, 1, 2, 1, 1);
     func_ov157_02236804(arg0);

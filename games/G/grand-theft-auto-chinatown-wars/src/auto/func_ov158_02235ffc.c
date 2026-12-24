@@ -21,5 +21,7 @@ void func_ov158_02235ffc(void *arg0, s32 arg1) {
     } else {
         var_r0 = func_02004a80(func_02005274(), 9, (s32) (arg0 + 0xAC), 0, /* extra? */ 0, /* extra? */ 0, /* extra? */ 0);
     }
-    M2C_FIELD(arg0, s32 *, 0xF0) = func_020078ac((s32) &data_027e0118, var_r0, 2, 0x17, /* extra? */ 0x108, /* extra? */ 1, /* extra? */ 0x10, /* extra? */ 0xF0, /* extra? */ 0, /* extra? */ 0, /* extra? */ 0xFFFF, /* extra? */ 0, /* extra? */ 0);
+    M2C_FIELD(arg0, s32 *, 0xF0) =
+        func_020078ac((s32) &data_027e0118, var_r0, 2, 0x17, /* extra? */ 0x108, /* extra? */ 1, /* extra? */ 0x10,
+                      /* extra? */ 0xF0, /* extra? */ 0, /* extra? */ 0, /* extra? */ 0xFFFF, /* extra? */ 0, /* extra? */ 0);
 }

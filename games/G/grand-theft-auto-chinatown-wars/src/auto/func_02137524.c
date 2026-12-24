@@ -31,7 +31,7 @@ s32 func_02137524(s32 arg0) {
             goto block_11;
         }
         func_021375a8(1);
-block_11:
+    block_11:
         func_02137814();
         do {
             func_0213747c(1);

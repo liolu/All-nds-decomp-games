@@ -23,15 +23,15 @@ void func_ov138_02234fe0(void *arg0) {
     void **temp_r0;
 
     func_020545f8();
-    M2C_FIELD(&data_021716a4, s32 *, 0xC) = (s32) M2C_FIELD(arg0, s32 *, 0x19C);
+    M2C_FIELD(&data_021716a4, s32 *, 0xC)  = (s32) M2C_FIELD(arg0, s32 *, 0x19C);
     M2C_FIELD(&data_02178980, s32 *, 0x30) = 0;
     M2C_FIELD(&data_02178980, s32 *, 0x34) = 0;
-    temp_r0 = M2C_FIELD(arg0, void ***, 0xA4);
+    temp_r0                                = M2C_FIELD(arg0, void ***, 0xA4);
     if (temp_r0 != NULL) {
-        M2C_FIELD(*temp_r0, M2C_UNK (**)(), 4)(temp_r0);
+        M2C_FIELD(*temp_r0, M2C_UNK(**)(), 4)(temp_r0);
     }
     M2C_FIELD(arg0, void ***, 0xA4) = NULL;
-    temp_r1 = M2C_FIELD(arg0, s32 *, 0xAC);
+    temp_r1                         = M2C_FIELD(arg0, s32 *, 0xAC);
     if (temp_r1 != 0) {
         func_02007ac4(&data_027e0118, temp_r1, 1);
         M2C_FIELD(arg0, s32 *, 0xAC) = 0;

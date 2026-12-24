@@ -10,9 +10,9 @@ void func_ov113_0223659c(void *arg0) {
     M2C_UNK (*temp_r1)(s32);
     void *temp_r4;
 
-    temp_r4 = M2C_FIELD(M2C_FIELD(arg0, void **, 4), void **, 0x68);
+    temp_r4                         = M2C_FIELD(M2C_FIELD(arg0, void **, 4), void **, 0x68);
     M2C_FIELD(temp_r4, s8 *, 0x704) = 1;
-    temp_r1 = M2C_FIELD(temp_r4, M2C_UNK (**)(s32), 0x730);
+    temp_r1                         = M2C_FIELD(temp_r4, M2C_UNK(**)(s32), 0x730);
     if (temp_r1 != NULL) {
         temp_r1(M2C_FIELD(temp_r4, s32 *, 0x734));
     }

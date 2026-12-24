@@ -12,7 +12,7 @@ void func_020603dc(void *arg0) {
     void *var_r5;
 
     var_r4 = 0;
-    sp0 = arg0;
+    sp0    = arg0;
     var_r5 = arg0;
     do {
         temp_r1 = M2C_FIELD(var_r5, s32 *, 8);
@@ -30,5 +30,5 @@ void func_020603dc(void *arg0) {
     } while (var_r4 < 0x20U);
     M2C_FIELD(sp0, s32 *, 0x108) = 0;
     M2C_FIELD(sp0, s32 *, 0x114) = 0;
-    M2C_FIELD(sp0, s8 *, 0x11C) = 0;
+    M2C_FIELD(sp0, s8 *, 0x11C)  = 0;
 }

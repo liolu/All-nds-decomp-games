@@ -13,7 +13,7 @@ s32 func_0212f250(void) {
 
     temp_r4 = func_021366d4();
     temp_r0 = func_0212e3dc();
-    var_r5 = 0;
+    var_r5  = 0;
     if (temp_r0 == NULL) {
         func_021366e8(temp_r4);
         return 0;

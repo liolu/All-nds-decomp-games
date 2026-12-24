@@ -18,7 +18,7 @@ void func_0208b42c(void *arg0, void **arg1, s32 arg2) {
     if (arg2 == 0) {
         temp_r7 = *arg1;
         if (temp_r4 != *M2C_FIELD(temp_r7, s32 **, 0x19C)) {
-            sp8 = func_020ea0f0(temp_r4);
+            sp8     = func_020ea0f0(temp_r4);
             temp_r0 = func_020ea148(temp_r4);
             if (((u32) (M2C_FIELD(temp_r7, s32 *, 0x44) << 0x1E) >> 0x1F) != 0) {
                 var_r1 = 1;

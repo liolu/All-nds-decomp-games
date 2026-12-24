@@ -16,7 +16,7 @@ void func_020588f0(void *arg0) {
         if (temp_r0_2 != 0) {
             temp_r4 = func_02053838(temp_r0_2, 0);
             func_0205df1c((s32) sp8, temp_r0_2, 0, 0, /* extra? */ 0, /* extra? */ 0);
-            ((M2C_UNK (*)(M2C_UNK *)) temp_r4)(sp8);
+            ((M2C_UNK(*)(M2C_UNK *)) temp_r4)(sp8);
         }
     }
 }

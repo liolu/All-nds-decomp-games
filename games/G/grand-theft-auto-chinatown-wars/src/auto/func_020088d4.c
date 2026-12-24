@@ -15,13 +15,13 @@ void func_020088d4(s32 arg0, s32 arg1, s32 arg2) {
     void **temp_r0_3;
     void *temp_r0_2;
 
-    sp0 = arg1;
+    sp0     = arg1;
     temp_r0 = func_02008d88(arg0, arg1);
     temp_r4 = arg2 * 4;
     func_02009640(*(s32 *) ((s8 *) temp_r0 + temp_r4), 0);
     func_02009a68(*(s32 *) ((s8 *) temp_r0 + temp_r4), 0, 0);
     temp_r0_2 = *(s32 *) ((s8 *) temp_r0 + temp_r4);
-    temp_r6 = M2C_FIELD(temp_r0_2, s32 *, 0x1C);
+    temp_r6   = M2C_FIELD(temp_r0_2, s32 *, 0x1C);
     if (temp_r6 != 0) {
         if (M2C_FIELD(temp_r0_2, s32 *, 0x10) == 1) {
             var_r2 = 1;
@@ -32,7 +32,7 @@ void func_020088d4(s32 arg0, s32 arg1, s32 arg2) {
     }
     temp_r0_3 = *(s32 *) ((s8 *) temp_r0 + temp_r4);
     if (temp_r0_3 != NULL) {
-        M2C_FIELD(*temp_r0_3, M2C_UNK (**)(), 4)(temp_r0_3);
+        M2C_FIELD(*temp_r0_3, M2C_UNK(**)(), 4)(temp_r0_3);
     }
     *(s32 *) ((s8 *) temp_r0 + temp_r4) = 0;
 }

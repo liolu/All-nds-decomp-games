@@ -33,7 +33,7 @@ struct VC0 {
     virtual void d29();
     virtual void d30();
     virtual void d31();
-    virtual void ** v();
+    virtual void **v();
 };
 struct VC1 {
     virtual void d0();
@@ -77,7 +77,7 @@ struct VC2 {
     virtual void d29();
     virtual void d30();
     virtual void d31();
-    virtual void ** v();
+    virtual void **v();
 };
 struct VC3 {
     virtual void d0();
@@ -89,7 +89,7 @@ struct VC3 {
 extern "C" {
 void func_02052f54(...);
 extern M2C_UNK data_021e1a3c;
-extern s8 ** data_021eb1d4;
+extern s8 **data_021eb1d4;
 
 void func_ov004_022217fc(void) {
     s8 **temp_r4;

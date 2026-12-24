@@ -13,7 +13,7 @@ s32 func_020ac0cc(s32 arg0, s32 arg1) {
         var_r0 = M2C_FIELD((temp_r0 + 0xD8 + (M2C_FIELD(temp_r0, u8 *, 0xD8) * 4)), void ***, 0x14);
     }
     if (var_r0 != NULL) {
-        return M2C_FIELD(*var_r0, s32 (**)(), 0x1C)(var_r0);
+        return M2C_FIELD(*var_r0, s32(**)(), 0x1C)(var_r0);
     }
     return 0x1D;
 }

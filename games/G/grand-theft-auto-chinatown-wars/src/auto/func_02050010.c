@@ -9,7 +9,7 @@ s32 func_02050010(s32 arg0) {
     var_r3 = 0;
     var_r4 = arg0;
     do {
-        *(M2C_UNK *)var_r4 = 0;
+        *(M2C_UNK *) var_r4 = 0;
         var_r4 += 4;
         temp_r1 = arg0 + var_r3;
         var_r3 += 1;

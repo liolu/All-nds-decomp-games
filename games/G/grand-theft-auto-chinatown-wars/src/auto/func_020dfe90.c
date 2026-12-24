@@ -23,10 +23,10 @@ s32 func_020dfe90(s32 arg0, s32 *arg1) {
     func_01ffd6ac((s32) sp14, (s32) &data_027e0718, arg0 + 0x30, 0, /* extra? */ 0, /* extra? */ 0, /* extra? */ 0);
     if (M2C_FIELD(sp34, u8 *, 0xC) != 0) {
         (*(s32 *) sp10) = -0x2800;
-        var_r0 = sp10;
+        var_r0          = sp10;
     } else {
         (*(s32 *) spC) = -0x7800;
-        var_r0 = spC;
+        var_r0         = spC;
     }
     temp_r5 = *var_r0;
     func_02041118(arg0, (s32) sp44);

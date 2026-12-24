@@ -16,7 +16,7 @@ void func_ov093_02226bd4(void *arg0, s32 arg1, s32 arg2) {
     s32 sp0[1];
 
     M2C_FIELD(arg0, s32 *, 0x1C) = 0;
-    M2C_FIELD(arg0, s8 *, 0x20) = 0;
+    M2C_FIELD(arg0, s8 *, 0x20)  = 0;
     func_02002008(sp0);
     func_02002008(sp4, 0);
     func_02002008(sp8, 0);

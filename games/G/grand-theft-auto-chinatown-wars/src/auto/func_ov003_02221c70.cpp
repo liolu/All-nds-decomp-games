@@ -22,7 +22,7 @@ void func_ov003_02222cb0(...);
 void func_ov003_02222f5c(...);
 extern M2C_UNK data_021e1a3c;
 extern M2C_UNK data_021e1b3c;
-extern s8 * data_021eb1d4;
+extern s8 *data_021eb1d4;
 
 void func_ov003_02221c70(void) {
     s8 *temp_r4;

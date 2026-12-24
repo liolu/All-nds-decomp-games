@@ -15,7 +15,7 @@ void func_ov045_022241e0(s32 arg0) {
     func_020af454(arg0);
     func_020a3b24(0, 0);
     if (func_020a74d8(arg0 + 0x3C) != 0) {
-        func_020a7004(arg0 + 0x3C, 0, 0, 0,  0,  0,  1,  0,  0,  0);
+        func_020a7004(arg0 + 0x3C, 0, 0, 0, 0, 0, 1, 0, 0, 0);
         func_020a71f4(arg0 + 0x3C, 0);
         ((VC0 *) (((s8 *) arg0 + 0x3C)))->v();
     }

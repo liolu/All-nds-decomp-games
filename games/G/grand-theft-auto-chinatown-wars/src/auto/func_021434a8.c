@@ -14,7 +14,8 @@ s32 func_021434a8(void *arg0, s32 *arg1) {
         if (((u32) (M2C_FIELD(arg0, s32 *, 4) << 0x13) >> 0x1F) == 0) {
             func_0214348c(M2C_FIELD(arg0, s32 *, 0x1C), arg0 + 0x28);
         }
-        var_r0 = M2C_FIELD(arg0, s32 (**)(s32, s32, void *, s32), 0x40)(M2C_FIELD(arg0, s32 *, 0), M2C_FIELD(arg0, s32 *, 0x1C), arg0 + 0x28, M2C_FIELD(arg0, s32 *, 0x48));
+        var_r0 = M2C_FIELD(arg0, s32(**)(s32, s32, void *, s32), 0x40)(M2C_FIELD(arg0, s32 *, 0), M2C_FIELD(arg0, s32 *, 0x1C),
+                                                                       arg0 + 0x28, M2C_FIELD(arg0, s32 *, 0x48));
         if (arg1 != NULL) {
             *arg1 = M2C_FIELD(arg0, s32 *, 0x28);
         }
@@ -23,7 +24,7 @@ s32 func_021434a8(void *arg0, s32 *arg1) {
             goto block_7;
         }
     } else {
-block_7:
+    block_7:
         func_02143490(arg0);
         var_r0 = 0;
     }

@@ -11,7 +11,7 @@ extern M2C_UNK data_0217231c;
 void func_0201b83c(void) {
     s32 temp_r1;
 
-    temp_r1 = M2C_FIELD(&data_02171520, s32 *, 0x18) - 1;
+    temp_r1                                = M2C_FIELD(&data_02171520, s32 *, 0x18) - 1;
     M2C_FIELD(&data_02171520, s32 *, 0x18) = temp_r1;
     if (temp_r1 == 0) {
         if (func_02135c4c(&data_02171794) == 0) {

@@ -34,11 +34,11 @@ void func_ov156_022380b8(s8 *arg0) {
         func_0206c070((s32) (arg0 + 0x19C));
     }
     if (M2C_FIELD(arg0, u8 *, 0x10D) == 0) {
-        ((VC1 *) ((s8 *)(arg0) + 0xA0))->v((s32) (0));
+        ((VC1 *) ((s8 *) (arg0) + 0xA0))->v((s32) (0));
         func_0206c3d8((s32) (arg0 + 0xA0), 0);
     }
     if (M2C_FIELD(arg0, u8 *, 0x209) == 0) {
-        ((VC0 *) ((s8 *)(arg0) + 0x19C))->v((s32) (0));
+        ((VC0 *) ((s8 *) (arg0) + 0x19C))->v((s32) (0));
         func_0206c3d8((s32) (arg0 + 0x19C), 0);
     }
 }

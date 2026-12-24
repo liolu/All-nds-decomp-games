@@ -22,7 +22,7 @@ void func_ov062_022259b0(s32 arg0) {
     if ((func_020a74d8(arg0 + 0x20) != 0) && (func_020a6f30(arg0 + 0x20) != 0)) {
         func_02002008((s32) spC, 1);
         func_02002008((s32) sp10, 0x28);
-        func_020b7f50(arg0 + 0x20, func_ov062_02221c04(arg0 + 0x74, 0), 1, 0,  0x21,  sp10,  spC);
+        func_020b7f50(arg0 + 0x20, func_ov062_02221c04(arg0 + 0x74, 0), 1, 0, 0x21, sp10, spC);
     }
 }
 }

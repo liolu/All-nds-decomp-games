@@ -13,7 +13,8 @@ extern M2C_UNK func_02018e6c;
 s32 func_02018e0c(void) {
     u16 var_r0;
 
-    if ((M2C_FIELD(&data_021714a0, s32 *, 0x34) == 4) || (M2C_FIELD(&data_021714a0, s32 *, 0x34) == 6) || (M2C_FIELD(&data_021714a0, s32 *, 0x34) == 5)) {
+    if ((M2C_FIELD(&data_021714a0, s32 *, 0x34) == 4) || (M2C_FIELD(&data_021714a0, s32 *, 0x34) == 6) ||
+        (M2C_FIELD(&data_021714a0, s32 *, 0x34) == 5)) {
         return 1;
     }
     func_020187cc(3);

@@ -45,12 +45,12 @@ void func_ov169_02234ef8(void *arg0) {
         func_02007ac4(&data_027e0118, temp_r1, 0);
         M2C_FIELD(sp0, s32 *, 0x110) = 0;
     }
-    sp4 = 0;
+    sp4                          = 0;
     M2C_FIELD(sp0, s32 *, 0x100) = 0;
     do {
         var_r5 = sp0;
         var_r4 = 0;
-loop_12:
+    loop_12:
         temp_r1_2 = M2C_FIELD(var_r5, s32 *, 0xAC);
         if (temp_r1_2 != 0) {
             func_02007ac4(&data_027e0118, temp_r1_2, 0);
@@ -63,6 +63,6 @@ loop_12:
         }
         sp0 += 0x14;
         temp_r0 = sp4 + 1;
-        sp4 = temp_r0;
+        sp4     = temp_r0;
     } while (temp_r0 < 2);
 }

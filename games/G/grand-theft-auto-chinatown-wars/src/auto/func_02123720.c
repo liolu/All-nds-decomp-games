@@ -8,7 +8,7 @@ s32 func_02123720(void *arg0, s32 arg1) {
     s32 var_r4;
 
     temp_r0 = func_02110b90(M2C_FIELD(arg0, s32 *, 4));
-    var_r4 = 0;
+    var_r4  = 0;
     if (temp_r0 > 0) {
         do {
             if (arg1 == *(s32 *) func_02110b94(M2C_FIELD(arg0, s32 *, 4), var_r4)) {

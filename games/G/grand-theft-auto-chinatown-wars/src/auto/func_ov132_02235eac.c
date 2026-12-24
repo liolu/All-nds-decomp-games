@@ -12,10 +12,10 @@ void func_ov132_02235eac(void) {
     s32 var_r4;
 
     if ((s32) M2C_FIELD(&data_ov132_022369a0, s32 *, 0x10) > 0) {
-        temp_r0 = M2C_FIELD(&data_ov132_022369a0, s32 *, 0x10) - 1;
+        temp_r0                                      = M2C_FIELD(&data_ov132_022369a0, s32 *, 0x10) - 1;
         M2C_FIELD(&data_ov132_022369a0, s32 *, 0x10) = temp_r0;
         if (temp_r0 == 1) {
-            var_r4 = 0;
+            var_r4    = 0;
             temp_r0_2 = _s32_div_f(M2C_FIELD(&data_ov132_022369a0, s16 *, 4), 0x60);
             do {
                 if (var_r4 == temp_r0_2) {

@@ -6,5 +6,5 @@ extern M2C_UNK data_021eddc4;
 
 void func_020e6a1c(void) {
     M2C_FIELD(&data_021eddc4, s8 *, 0xA) = 0;
-    data_02168c10 = 1;
+    data_02168c10                        = 1;
 }

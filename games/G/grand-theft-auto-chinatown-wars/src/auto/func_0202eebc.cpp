@@ -114,7 +114,7 @@ void func_0202eebc(s8 *arg0, s32 *arg1, s8 *arg2) {
     u8 temp_r0;
 
     if (M2C_FIELD(arg0, u8 *, 0x9A) != 0) {
-        *arg2 = 0;
+        *arg2   = 0;
         temp_r0 = (u8) (M2C_FIELD(arg0, u8 *, 0x9A));
         if (((temp_r0 == 0x65) || (temp_r0 == 1)) && (M2C_FIELD(arg0, u8 *, 0x169) != 0)) {
             M2C_FIELD(arg0, u8 *, 0x9A) = (u8) (0U);
@@ -126,20 +126,20 @@ void func_0202eebc(s8 *arg0, s32 *arg1, s8 *arg2) {
             if ((u32) M2C_FIELD(arg0, u8 *, 0x9A) > 0x6EU) {
                 return;
             }
-            (*(s32 *) sp14) = 0;
+            (*(s32 *) sp14)           = 0;
             M2C_FIELD(sp14, s32 *, 4) = (s32) (0);
             M2C_FIELD(sp14, s32 *, 8) = (s32) (0);
-            func_02010754((s32) &data_021818e4, 0x19, 0x7F, (s32) M2C_FIELD(arg0, u16 *, 0x54),  0xC8,  -1,  1,  sp14,  0);
+            func_02010754((s32) &data_021818e4, 0x19, 0x7F, (s32) M2C_FIELD(arg0, u16 *, 0x54), 0xC8, -1, 1, sp14, 0);
             M2C_FIELD(arg0, u8 *, 0x9A) = (u8) (0x66U);
             return;
         }
         if (((u32) temp_r0 > 0xAU) && ((u32) temp_r0 <= 0x10U)) {
             M2C_FIELD(arg0, u8 *, 0x9A) -= (1 << M2C_FIELD(arg0, u8 *, 0x40));
             if ((u32) M2C_FIELD(arg0, u8 *, 0x9A) <= 0xAU) {
-                (*(s32 *) sp14) = 0;
+                (*(s32 *) sp14)           = 0;
                 M2C_FIELD(sp14, s32 *, 4) = (s32) (0);
                 M2C_FIELD(sp14, s32 *, 8) = (s32) (0);
-                func_02010754((s32) &data_021818e4, 0x19, 0x7F, (s32) M2C_FIELD(arg0, u16 *, 0x54),  0xC8,  -1,  1,  sp14,  0);
+                func_02010754((s32) &data_021818e4, 0x19, 0x7F, (s32) M2C_FIELD(arg0, u16 *, 0x54), 0xC8, -1, 1, sp14, 0);
                 M2C_FIELD(arg0, u8 *, 0x9A) = (u8) (2U);
             }
         } else {
@@ -152,15 +152,15 @@ void func_0202eebc(s8 *arg0, s32 *arg1, s8 *arg2) {
                 return;
             }
             if (temp_r0 == 0xCA) {
-                *arg2 = 1;
+                *arg2                       = 1;
                 M2C_FIELD(arg0, u8 *, 0x9A) = (u8) (0xC9U);
             }
             if (M2C_FIELD(arg0, u8 *, 0x9A) == 2) {
-                *arg2 = 1;
+                *arg2                       = 1;
                 M2C_FIELD(arg0, u8 *, 0x9A) = (u8) (1U);
             }
             if (M2C_FIELD(arg0, u8 *, 0x9A) == 0x66) {
-                *arg2 = 1;
+                *arg2                       = 1;
                 M2C_FIELD(arg0, u8 *, 0x9A) = (u8) (0x65U);
             }
             if (M2C_FIELD(arg0, u8 *, 0x9A) == 1) {

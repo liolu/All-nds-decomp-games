@@ -74,11 +74,11 @@ struct VC2 {
     virtual s32 v();
 };
 extern "C" {
-s8 **func_020224c0(...);                       
-s32 func_02022ad8(...);                  
-M2C_UNK func_020db708(...);         
-M2C_UNK func_020e8b48(...);            
-s32 func_020ec980(...);                          
+s8 **func_020224c0(...);
+s32 func_02022ad8(...);
+M2C_UNK func_020db708(...);
+M2C_UNK func_020e8b48(...);
+s32 func_020ec980(...);
 extern M2C_UNK data_021de1d8;
 
 s32 func_020ebbb0(s8 *arg0, s8 **arg1) {
@@ -87,7 +87,8 @@ s32 func_020ebbb0(s8 *arg0, s8 **arg1) {
 
     var_r4 = (s8 **) (arg1);
     var_r0 = (s32) (((VC2 *) (arg0))->v());
-    if ((var_r0 == 0) && ((func_020224c0(arg0) == NULL) || !(8 & M2C_FIELD(arg0, u16 *, 0x4E)) || (var_r0 = ((VC1 *) (func_020224c0(arg0)))->v() - 0x16, (var_r0 != 0)))) {
+    if ((var_r0 == 0) && ((func_020224c0(arg0) == NULL) || !(8 & M2C_FIELD(arg0, u16 *, 0x4E)) ||
+                          (var_r0 = ((VC1 *) (func_020224c0(arg0)))->v() - 0x16, (var_r0 != 0)))) {
         func_020e8b48(arg0, 1, 0x12C);
         if (var_r4 != NULL) {
             if ((var_r4 == NULL) || ((((VC0 *) (var_r4))->v() - 0x37) != 0)) {

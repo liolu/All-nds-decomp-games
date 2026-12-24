@@ -7,9 +7,9 @@ struct VC1 {
     virtual void v();
 };
 extern "C" {
-M2C_UNK func_020a3818(...);        
-s32 func_020aa570(...);                          
-M2C_UNK func_020bf39c(...);   
+M2C_UNK func_020a3818(...);
+s32 func_020aa570(...);
+M2C_UNK func_020bf39c(...);
 extern M2C_UNK data_021ebfe9;
 extern M2C_UNK data_ov054_0222878c;
 

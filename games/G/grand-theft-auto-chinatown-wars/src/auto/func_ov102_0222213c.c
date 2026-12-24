@@ -24,7 +24,7 @@ void func_ov102_0222213c(s32 arg0) {
         func_020a3818(sp14, &data_ov102_022278cc);
         func_020b7f50(arg0 + 0x50, sp14, 0, 0, 0x21, sp10, spC);
     }
-    var_r5 = 0;
+    var_r5  = 0;
     temp_r4 = arg0 + 0x98;
     do {
         func_ov102_022220b0(temp_r4, var_r5);

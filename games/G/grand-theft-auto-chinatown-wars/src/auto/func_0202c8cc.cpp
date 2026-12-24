@@ -65,7 +65,7 @@ void func_0202c8cc(s32 arg0) {
     s32 temp_r5;
 
     if (func_02032950(arg0) != 0) {
-        temp_r5 = (s32) (((VC0 *) ((M2C_UNK *)arg0))->v());
+        temp_r5 = (s32) (((VC0 *) ((M2C_UNK *) arg0))->v());
         func_0202313c(func_02032950(arg0), temp_r5);
         func_02023204(func_02032950(arg0), temp_r5);
     }

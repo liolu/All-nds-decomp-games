@@ -13,7 +13,8 @@ s32 func_020fd660(void *arg0) {
         return 0;
     }
     if ((func_02052f40(&data_021e1a3c) == 0x31) || (M2C_FIELD(&data_021e263c, s32 *, 0x70) != 0x31)) {
-        if ((func_0200843c(*((M2C_UNK *)((s8 *)&data_027e06f8 + (data_027e06f4 * 4))) + 0xE94) != 0) || (func_0200843c(*((M2C_UNK *)((s8 *)&data_027e06f8 + (data_027e06f4 * 4))) + 0xEAC) != 0)) {
+        if ((func_0200843c(*((M2C_UNK *) ((s8 *) &data_027e06f8 + (data_027e06f4 * 4))) + 0xE94) != 0) ||
+            (func_0200843c(*((M2C_UNK *) ((s8 *) &data_027e06f8 + (data_027e06f4 * 4))) + 0xEAC) != 0)) {
             return 0;
         }
         return 1;

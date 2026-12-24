@@ -63,15 +63,16 @@ struct VC1 {
     virtual void v();
 };
 extern "C" {
-s32 func_01ffa838(...);               
-s32 func_01ffa87c(...);               
-M2C_UNK func_020204a0(...);         
-M2C_UNK func_020209b8(...);           
-s32 func_02020bd0(...);                          
+s32 func_01ffa838(...);
+s32 func_01ffa87c(...);
+M2C_UNK func_020204a0(...);
+M2C_UNK func_020209b8(...);
+s32 func_02020bd0(...);
 extern M2C_UNK data_021def20;
 
 s32 func_020218c8(s8 *arg0, s8 *arg1) {
-    if ((func_01ffa87c(&data_021def20, M2C_FIELD(arg1, u8 *, 1), M2C_FIELD(arg1, u8 *, 0)) == 0) || (func_02020bd0(arg1) != 0)) {
+    if ((func_01ffa87c(&data_021def20, M2C_FIELD(arg1, u8 *, 1), M2C_FIELD(arg1, u8 *, 0)) == 0) ||
+        (func_02020bd0(arg1) != 0)) {
         if (M2C_FIELD(arg0, u8 *, 0x18) == 0) {
             if (M2C_FIELD(arg0, u8 *, 0x4C) != 0) {
                 ((VC1 *) (arg0))->v();

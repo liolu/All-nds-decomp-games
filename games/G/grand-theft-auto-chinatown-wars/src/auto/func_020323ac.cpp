@@ -74,10 +74,10 @@ void func_020323ac(s8 *arg0) {
     s8 *temp_r4;
 
     M2C_FIELD(arg0, s8 *, 0x218) = (s8) (0);
-    M2C_FIELD(arg0, s8 *, 0x95) = (s8) (0);
+    M2C_FIELD(arg0, s8 *, 0x95)  = (s8) (0);
     M2C_FIELD(arg0, s8 *, 0x20F) = (s8) (1);
     M2C_FIELD(arg0, s8 *, 0x20E) = (s8) (2);
-    temp_r4 = (s8 *) (*M2C_FIELD(arg0, s8 ***, 0x19C));
+    temp_r4                      = (s8 *) (*M2C_FIELD(arg0, s8 ***, 0x19C));
     if (temp_r4 != NULL) {
         if (M2C_FIELD(temp_r4, u8 *, 0x18) == 0) {
             ((VC0 *) (temp_r4))->v();

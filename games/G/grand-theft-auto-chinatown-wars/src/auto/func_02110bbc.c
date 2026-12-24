@@ -15,8 +15,8 @@ void func_02110bbc(void *arg0, s32 arg1, s32 arg2) {
     if (M2C_FIELD(arg0, s32 *, 0) == M2C_FIELD(arg0, s32 *, 4)) {
         func_02110af8((s32) arg0);
     }
-    temp_r0 = M2C_FIELD(arg0, s32 *, 0) + 1;
-    temp_r6 = temp_r0 - 1;
+    temp_r0                   = M2C_FIELD(arg0, s32 *, 0) + 1;
+    temp_r6                   = temp_r0 - 1;
     M2C_FIELD(arg0, s32 *, 0) = temp_r0;
     if (arg2 < temp_r6) {
         temp_r7 = func_02110b94((s32) arg0, arg2 + 1);

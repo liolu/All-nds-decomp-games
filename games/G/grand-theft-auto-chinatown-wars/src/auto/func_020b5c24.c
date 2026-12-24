@@ -4,7 +4,7 @@
 void func_020c1c7c();
 void func_020c1c9c();
 void func_020b5c24(s32 arg0) {
-    if (*(M2C_UNK *)arg0 != (arg0 - 8)) {
+    if (*(M2C_UNK *) arg0 != (arg0 - 8)) {
         func_020c1c7c(arg0);
         func_020c1c9c(arg0);
     }

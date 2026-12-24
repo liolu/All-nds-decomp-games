@@ -10,7 +10,7 @@ s32 func_020400c8(void *arg0) {
         return 0;
     }
     M2C_FIELD(arg0, s32 *, 8) = (s32) (temp_r1 - 1);
-    temp_r2 = M2C_FIELD(arg0, s32 *, 4);
+    temp_r2                   = M2C_FIELD(arg0, s32 *, 4);
     M2C_FIELD(arg0, s32 *, 4) = (s32) (temp_r2 + 0x1C);
     return temp_r2;
 }

@@ -62,7 +62,7 @@ void func_ov000_021fe8f4(void *arg0) {
             }
             var_r4 += 8;
             temp_r0 = sp4 + 1;
-            sp4 = temp_r0;
+            sp4     = temp_r0;
             var_r5 += 8;
         } while (temp_r0 < (s32) M2C_FIELD(sp0, s32 *, 0x48));
     }

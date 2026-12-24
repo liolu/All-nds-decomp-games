@@ -61,5 +61,6 @@ void func_0201dc9c(void) {
     func_0200289c(&data_021ecae4, &data_0215a1f0, 0x52, 0x20, 0);
     func_0200289c(&data_021716cc, &data_0215a1f8, 0x140, 0x30, 0);
     func_0200289c(&data_021716e0, &data_0215a200, 4, 0x10, 0);
-    func_02000f08(&data_02171884, M2C_FIELD(data_02171860, s32 (**)(void **, s32, s32), 4)(&data_02171860, 0x19800, 0x400), 0x19800, 0);
+    func_02000f08(&data_02171884, M2C_FIELD(data_02171860, s32(**)(void **, s32, s32), 4)(&data_02171860, 0x19800, 0x400),
+                  0x19800, 0);
 }

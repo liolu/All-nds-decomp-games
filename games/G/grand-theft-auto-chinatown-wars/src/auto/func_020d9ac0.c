@@ -8,9 +8,9 @@ void func_020d9ac0(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     s32 sp0[1];
     s16 temp_r2;
 
-    (*(s32 *) sp10) = (s32) M2C_FIELD(arg1, s16 *, 0);
+    (*(s32 *) sp10)           = (s32) M2C_FIELD(arg1, s16 *, 0);
     M2C_FIELD(sp10, s32 *, 4) = (s32) M2C_FIELD(arg1, s16 *, 2);
-    temp_r2 = M2C_FIELD(arg1, s16 *, 4);
+    temp_r2                   = M2C_FIELD(arg1, s16 *, 4);
     M2C_FIELD(sp10, s32 *, 8) = (s32) temp_r2;
     if (M2C_FIELD(arg0, u8 *, 0xA9) != 0) {
         M2C_FIELD(sp10, s32 *, 8) = temp_r2 + 0x800;

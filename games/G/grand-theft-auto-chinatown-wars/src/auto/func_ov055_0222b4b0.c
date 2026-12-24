@@ -33,10 +33,10 @@ void *func_ov055_0222b4b0(void *arg0) {
     func_020aab48(arg0 + 0xC44);
     func_ov055_0222b918(arg0 + 0xC50);
     func_02001c44(arg0 + 0xC58);
-    M2C_FIELD(arg0, s8 *, 0xC84) = 0;
-    M2C_FIELD(arg0, s32 *, 0x68) = 0;
-    M2C_FIELD(arg0, s8 *, 0xC7D) = 0;
-    M2C_FIELD(arg0, s8 *, 0xC7C) = 0;
+    M2C_FIELD(arg0, s8 *, 0xC84)  = 0;
+    M2C_FIELD(arg0, s32 *, 0x68)  = 0;
+    M2C_FIELD(arg0, s8 *, 0xC7D)  = 0;
+    M2C_FIELD(arg0, s8 *, 0xC7C)  = 0;
     M2C_FIELD(arg0, s32 *, 0xC64) = 0;
     M2C_FIELD(arg0, s32 *, 0xC74) = 0;
     M2C_FIELD(arg0, s32 *, 0xC78) = 0;

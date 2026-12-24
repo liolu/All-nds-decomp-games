@@ -4,15 +4,15 @@ struct VC0 {
     virtual void v();
 };
 extern "C" {
-M2C_UNK func_020a2660(...);                   
-s32 func_020a6f30(...);                             
-s32 func_020a74d8(...);                             
-M2C_UNK func_020ac7d0(...);            
-M2C_UNK func_020ad3b4(...);       
-M2C_UNK func_020b4020(...);           
-M2C_UNK func_ov068_02220f08(...);                      
-M2C_UNK func_ov068_022210fc(...);             
-M2C_UNK func_ov068_02221110(...);                
+M2C_UNK func_020a2660(...);
+s32 func_020a6f30(...);
+s32 func_020a74d8(...);
+M2C_UNK func_020ac7d0(...);
+M2C_UNK func_020ad3b4(...);
+M2C_UNK func_020b4020(...);
+M2C_UNK func_ov068_02220f08(...);
+M2C_UNK func_ov068_022210fc(...);
+M2C_UNK func_ov068_02221110(...);
 
 void func_ov068_02220e9c(s8 *arg0) {
     s32 sp0[2];

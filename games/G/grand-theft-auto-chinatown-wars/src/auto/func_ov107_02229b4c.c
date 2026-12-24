@@ -13,7 +13,7 @@ void func_ov107_02229b4c(void *arg0) {
     s32 var_r4;
     void *temp_r5;
 
-    var_r4 = 0;
+    var_r4                       = 0;
     M2C_FIELD(arg0, s8 *, 0xFBC) = 0;
     if (func_ov107_0222709c(arg0 + 0x1C) > 0) {
         temp_r5 = arg0 + 0x1C;

@@ -6,11 +6,11 @@ void func_020870c0(void *arg0) {
 
     temp_r1 = M2C_FIELD(arg0, u8 *, 0x1E);
     switch (temp_r1) {                              /* irregular */
-    case 1:
-        M2C_FIELD(arg0, u8 *, 0x1E) = 2U;
-        return;
-    case 3:
-        M2C_FIELD(arg0, u8 *, 0x1E) = 1U;
-        return;
+        case 1:
+            M2C_FIELD(arg0, u8 *, 0x1E) = 2U;
+            return;
+        case 3:
+            M2C_FIELD(arg0, u8 *, 0x1E) = 1U;
+            return;
     }
 }

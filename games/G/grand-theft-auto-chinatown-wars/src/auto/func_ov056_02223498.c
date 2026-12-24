@@ -5,8 +5,8 @@ void func_ov056_02223498(void *arg0) {
     s32 var_r3;
     void *var_r0;
 
-    var_r0 = arg0;
-    var_r3 = 0;
+    var_r0                          = arg0;
+    var_r3                          = 0;
     M2C_FIELD(var_r0, s32 *, 0xD84) = 0;
     M2C_FIELD(var_r0, s32 *, 0x67C) = 0;
     M2C_FIELD(var_r0, s32 *, 0xD88) = 0;

@@ -39,10 +39,10 @@ void func_ov190_02235cf4(void *arg0) {
     do {
         var_r1 = 0;
         var_r3 = var_r2;
-loop_2:
+    loop_2:
         var_r1 += 1;
         M2C_FIELD(var_r3, u16 *, 8) = (u16) (M2C_FIELD(var_r3, u16 *, 8) | 0x80);
-        var_r3 = (M2C_UNK *) ((s8 *) var_r3 + 2);
+        var_r3                      = (M2C_UNK *) ((s8 *) var_r3 + 2);
         if (var_r1 < 4U) {
             goto loop_2;
         }
@@ -89,8 +89,8 @@ loop_2:
     func_0213506c(arg0 + 0x1EC, &data_ov190_02236bb0);
     func_0213506c(arg0 + 0x210, &data_ov190_02236bb8);
     func_0213506c(arg0 + 0x234, &data_ov190_02236bb8);
-    M2C_FIELD(arg0, s32 *, 0xC8) = 0x3E;
-    M2C_FIELD(arg0, s32 *, 0xEC) = 2;
+    M2C_FIELD(arg0, s32 *, 0xC8)  = 0x3E;
+    M2C_FIELD(arg0, s32 *, 0xEC)  = 2;
     M2C_FIELD(arg0, s32 *, 0x110) = 2;
     M2C_FIELD(arg0, s32 *, 0x134) = 2;
     M2C_FIELD(arg0, s32 *, 0x158) = 2;

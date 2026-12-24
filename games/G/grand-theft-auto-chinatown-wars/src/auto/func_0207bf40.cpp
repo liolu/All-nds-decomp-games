@@ -125,10 +125,10 @@ void func_0207bf40(s32 arg0, s32 arg1, s32 arg2) {
     }
     func_02071064(temp_r0, var_r1, (s32) M2C_FIELD(arg0, u8 *, 0x25));
     func_0207c1f0(arg0, (s32) sp18, (s32) spC);
-    (*(s32 *) sp0) = 0 - (*(s32 *) sp18);
+    (*(s32 *) sp0)           = 0 - (*(s32 *) sp18);
     M2C_FIELD(sp0, s32 *, 4) = (s32) (0 - M2C_FIELD(sp18, s32 *, 4));
     M2C_FIELD(sp0, s32 *, 8) = (s32) (0 - M2C_FIELD(sp18, s32 *, 8));
-    temp_r0_2 = (s8 **) (*M2C_FIELD(arg0, s8 ****, 0x20));
+    temp_r0_2                = (s8 **) (*M2C_FIELD(arg0, s8 ****, 0x20));
     ((VC0 *) (temp_r0_2))->v((s32) (sp0));
     func_0207c178(arg0, 1);
 }

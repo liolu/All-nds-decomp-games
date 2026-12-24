@@ -15,9 +15,9 @@ void func_ov117_0223b5dc(void *arg0, s32 arg1) {
     s32 *var_r5;
     s32 sp0;
 
-    sp0 = arg1;
+    sp0     = arg1;
     temp_r7 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x90), s32 *, 4);
-    var_r4 = 0;
+    var_r4  = 0;
     if (var_r4 < (u32) M2C_FIELD(arg0, u8 *, 0xD9C)) {
         var_r5 = arg0 + 0x74C;
         do {
@@ -30,8 +30,8 @@ void func_ov117_0223b5dc(void *arg0, s32 arg1) {
             var_r5 = (s32 *) ((s8 *) var_r5 + 0x10);
         } while (var_r4 < (u32) M2C_FIELD(arg0, u8 *, 0xD9C));
     }
-    temp_r4 = arg0 + 0x74C;
-    temp_r5 = sp0 * 0x10;
+    temp_r4   = arg0 + 0x74C;
+    temp_r5   = sp0 * 0x10;
     temp_r0_2 = *(s32 *) ((s8 *) temp_r4 + temp_r5);
     if (temp_r0_2 != 0) {
         if (M2C_FIELD(arg0, s32 *, 0x5E0) == 7) {

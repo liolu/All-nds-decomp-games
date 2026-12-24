@@ -1,7 +1,10 @@
 /* compiler: 2.0/sp1p6 -thumb */
 #include "m2c.h"
 
-typedef struct { u32 _p : 12; u32 f : 12; } BF_u32_12_12;
+typedef struct {
+    u32 _p : 12;
+    u32 f : 12;
+} BF_u32_12_12;
 
 void func_020b4b0c(void *arg0, u32 arg1) {
     void *temp_r0;

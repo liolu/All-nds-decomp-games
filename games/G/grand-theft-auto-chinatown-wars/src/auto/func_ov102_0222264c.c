@@ -11,13 +11,13 @@ void func_ov102_0222264c(s32 arg0) {
     s32 var_r5;
 
     func_020af454(arg0);
-    var_r5 = 0;
+    var_r5  = 0;
     temp_r4 = arg0 + 0x40;
     do {
         if (func_020a74d8(func_ov102_022220b0(temp_r4, var_r5)) != 0) {
             {
                 s32 *obj = (s32 *) func_ov102_022220b0(temp_r4, var_r5);
-                (**(M2C_UNK (***)()) obj)(obj);
+                (**(M2C_UNK(***)()) obj)(obj);
             }
         }
         var_r5 += 1;

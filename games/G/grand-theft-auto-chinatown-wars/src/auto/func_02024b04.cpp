@@ -21,8 +21,8 @@ struct VC0 {
     virtual void v();
 };
 extern "C" {
-M2C_UNK func_01ff80e0(...);                 
-M2C_UNK func_02023740(...);                      
+M2C_UNK func_01ff80e0(...);
+M2C_UNK func_02023740(...);
 extern M2C_UNK data_0215a58c;
 
 s8 *func_02024b04(s8 *arg0) {

@@ -9,7 +9,7 @@ s32 func_020a1334(s32 arg0) {
     var_r3 = arg0;
     do {
         var_r2 += 1;
-        *(M2C_UNK *)var_r3 = 0;
+        *(M2C_UNK *) var_r3 = 0;
         var_r3 += 4;
     } while (var_r2 < 4);
     return arg0;

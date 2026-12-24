@@ -12,7 +12,7 @@ s32 func_ov076_02221954(s32 arg0, s32 arg1) {
     s32 temp_r0;
     s32 var_r4;
 
-    sp0 = func_ov076_022219b8(func_ov076_02221410(arg0));
+    sp0    = func_ov076_022219b8(func_ov076_02221410(arg0));
     var_r4 = func_ov076_022216c0(arg0);
     if (var_r4 < (s32) (func_ov076_02221694(func_ov076_02221410(arg0)) - 1)) {
         do {

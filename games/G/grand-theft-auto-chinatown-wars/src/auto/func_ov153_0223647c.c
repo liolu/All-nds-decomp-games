@@ -37,8 +37,8 @@ void func_ov153_0223647c(void *arg0) {
     func_ov153_02234e08(arg0 + 0x2F0);
     func_020627e4(&data_021e1a48);
     func_02060c50(&data_021e26bc, 0, 3);
-    M2C_FIELD(data_021e2360, M2C_UNK (**)(void **, s32, s32), 0x24)(&data_021e2360, 1, 1);
-    M2C_FIELD(data_021e2360, M2C_UNK (**)(void **, s32), 0x20)(&data_021e2360, 0);
+    M2C_FIELD(data_021e2360, M2C_UNK(**)(void **, s32, s32), 0x24)(&data_021e2360, 1, 1);
+    M2C_FIELD(data_021e2360, M2C_UNK(**)(void **, s32), 0x20)(&data_021e2360, 0);
     func_02058d00(&data_021e2360);
     temp_r5 = M2C_FIELD(arg0, s32 *, 0x484);
     if (temp_r5 != 0) {

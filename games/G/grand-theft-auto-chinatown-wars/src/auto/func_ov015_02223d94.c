@@ -1,7 +1,10 @@
 /* compiler: 2.0/sp1p6 -thumb */
 #include "m2c.h"
 
-typedef struct { s32 a; s32 b; } PAIR8;
+typedef struct {
+    s32 a;
+    s32 b;
+} PAIR8;
 M2C_UNK func_01fff558(); /* extern */
 M2C_UNK func_02001970();              /* extern */
 M2C_UNK func_02001c34(); /* extern */
@@ -78,7 +81,7 @@ void func_ov015_02223d94(void *arg0) {
     func_020bde44(&data_021ebfe9, 0x64, 0);
     func_ov015_02223fec(arg0 + 0x14C);
     func_ov015_02223ff4(arg0);
-    func_020a3818(sp8C, (M2C_UNK *)((s8 *)&data_ov015_02226304 + (0xC * func_ov015_0222406c(&data_ov015_02226e0c))));
+    func_020a3818(sp8C, (M2C_UNK *) ((s8 *) &data_ov015_02226304 + (0xC * func_ov015_0222406c(&data_ov015_02226e0c))));
     func_02001970(sp48, 0x5000);
     func_020a1694(sp54, sp8C, sp48);
     func_020bd7d8(sp40, &data_021ebfe9, sp54, 0, 1);
@@ -105,13 +108,14 @@ void func_ov015_02223d94(void *arg0) {
         temp_r5_2 = func_020a74d8(sp1C);
         func_02016c74(sp1C);
         if (temp_r5_2 != 0) {
-            func_020a3818(sp68, (M2C_UNK *)((s8 *)&data_ov015_02226340 + (0xC * func_ov015_0222406c(&data_ov015_02226e0c))));
+            func_020a3818(sp68, (M2C_UNK *) ((s8 *) &data_ov015_02226340 + (0xC * func_ov015_0222406c(&data_ov015_02226e0c))));
             func_020abe24(&data_021ec67c, sp68, 1, 1);
         } else {
-            func_020a3818(sp5C, (M2C_UNK *)((s8 *)&data_ov015_02226340 + (0xC * func_ov015_0222406c(&data_ov015_02226e0c))));
+            func_020a3818(sp5C, (M2C_UNK *) ((s8 *) &data_ov015_02226340 + (0xC * func_ov015_0222406c(&data_ov015_02226e0c))));
             func_020abd84(&data_021ec67c, sp5C, 1);
         }
-        func_020abdb8(&data_021ec67c, *((M2C_UNK *)((s8 *)&data_ov015_022262b4 + (func_ov015_0222406c(&data_ov015_02226e0c) * 4))));
+        func_020abdb8(&data_021ec67c,
+                      *((M2C_UNK *) ((s8 *) &data_ov015_022262b4 + (func_ov015_0222406c(&data_ov015_02226e0c) * 4))));
     }
     func_020a239c(func_020a1988(0), 0);
     func_020a7298(&data_021ec67c, 1);

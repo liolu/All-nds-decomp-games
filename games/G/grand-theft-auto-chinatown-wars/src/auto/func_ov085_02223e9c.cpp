@@ -15,19 +15,20 @@ struct VC0 {
     virtual void v();
 };
 extern "C" {
-M2C_UNK func_020a2660(...);                   
-s32 func_020a6f30(...);                          
-s32 func_020a74d8(...);                          
-M2C_UNK func_020ac968(...);      
-M2C_UNK func_020af454(...);                            
-M2C_UNK func_020b400c(...);           
+M2C_UNK func_020a2660(...);
+s32 func_020a6f30(...);
+s32 func_020a74d8(...);
+M2C_UNK func_020ac968(...);
+M2C_UNK func_020af454(...);
+M2C_UNK func_020b400c(...);
 
 void func_ov085_02223e9c(s8 **arg0) {
     s32 sp0[2];
 
     func_020af454();
     ((VC0 *) (arg0))->v();
-    if ((func_020a74d8((s8 *) arg0 + 0x1C) != 0) && (func_020a6f30((s8 *) arg0 + 0x1C) != 0) && (func_020a74d8((s8 *) arg0 + 0x40) != 0)) {
+    if ((func_020a74d8((s8 *) arg0 + 0x1C) != 0) && (func_020a6f30((s8 *) arg0 + 0x1C) != 0) &&
+        (func_020a74d8((s8 *) arg0 + 0x40) != 0)) {
         func_020b400c(sp0, (s8 *) arg0 + 0x40);
         func_020ac968((s8 *) arg0 + 0x1C, sp0, 0x100000);
         func_020a2660(sp0);

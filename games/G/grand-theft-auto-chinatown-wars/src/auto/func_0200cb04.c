@@ -15,10 +15,10 @@ void func_0200cb04(void *arg0, s32 arg1) {
     }
     M2C_FIELD(var_r0, void **, 0x10) = (void *) M2C_FIELD(arg0, void **, 0x10);
     M2C_FIELD(var_r0, void **, 0x14) = arg0;
-    temp_r1 = M2C_FIELD(var_r0, void **, 0x10);
+    temp_r1                          = M2C_FIELD(var_r0, void **, 0x10);
     if (temp_r1 != NULL) {
         M2C_FIELD(temp_r1, void **, 0x14) = var_r0;
     }
     M2C_FIELD(arg0, void **, 0x10) = var_r0;
-    M2C_FIELD(arg0, s32 *, 0xC) = arg1;
+    M2C_FIELD(arg0, s32 *, 0xC)    = arg1;
 }

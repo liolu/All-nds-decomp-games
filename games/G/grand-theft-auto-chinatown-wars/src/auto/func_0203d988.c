@@ -10,8 +10,9 @@ void *func_0203d988(void *arg0) {
 
     var_r4 = M2C_FIELD(arg0, void **, 0);
     if (var_r4 != NULL) {
-        M2C_FIELD(arg0, void **, 0) = (void *) (var_r4 + ((M2C_FIELD(var_r4, u16 *, 0x12) * 0x28) + 0x14 + (0xC * M2C_FIELD(var_r4, u16 *, 0x10))));
-        temp_r1 = M2C_FIELD(arg0, s32 *, 4) - 1;
+        M2C_FIELD(arg0, void **, 0) =
+            (void *) (var_r4 + ((M2C_FIELD(var_r4, u16 *, 0x12) * 0x28) + 0x14 + (0xC * M2C_FIELD(var_r4, u16 *, 0x10))));
+        temp_r1                   = M2C_FIELD(arg0, s32 *, 4) - 1;
         M2C_FIELD(arg0, s32 *, 4) = temp_r1;
         if (temp_r1 == 0) {
             M2C_FIELD(arg0, void **, 0) = NULL;

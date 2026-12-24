@@ -128,7 +128,7 @@ void func_0201edf8(void *arg0) {
     func_0200e2e4((s32) &data_027e019c, 0);
     if (M2C_FIELD(sp0, s32 *, 0xC) != 2) {
         func_0203c858((s32) &data_027e0718);
-        (**(s32 (***)()) data_021e0de8)(data_021e0de8);
+        (**(s32(***)()) data_021e0de8)(data_021e0de8);
     }
     func_0200ea70((s32) &data_027e019c);
     if (M2C_FIELD(&data_027e025c, u8 *, 0xF) == 0) {

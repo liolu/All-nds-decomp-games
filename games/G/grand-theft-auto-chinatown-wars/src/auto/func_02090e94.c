@@ -11,7 +11,7 @@ void *func_02090e94(void *arg0) {
     M2C_FIELD(arg0, M2C_UNK **, 0) = &data_0215f8c4;
     func_02090e48(&data_021e2b1c, arg0);
     M2C_FIELD(arg0, M2C_UNK **, 0) = &data_0215a30c;
-    *M2C_FIELD(arg0, s32 **, 4) = 0;
+    *M2C_FIELD(arg0, s32 **, 4)    = 0;
     func_01ff80e0(M2C_FIELD(arg0, s32 **, 4), arg0 + 4);
     return arg0;
 }

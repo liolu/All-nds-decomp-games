@@ -10,7 +10,7 @@ s32 func_02120090(void) {
     s32 var_r5;
     s32 var_r6;
 
-    var_r6 = (s32) (0);
+    var_r6  = (s32) (0);
     temp_r0 = (s32) (func_02111450());
     if (temp_r0 == 0) {
         return (s32) (0);

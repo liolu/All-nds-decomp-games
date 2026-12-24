@@ -11,7 +11,7 @@ s32 func_02132308(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 temp_r0;
     s32 temp_r0_2;
 
-    sp4 = arg0;
+    sp4       = arg0;
     temp_r0_2 = func_02131f6c();
     if (temp_r0_2 == 0) {
         return 0;

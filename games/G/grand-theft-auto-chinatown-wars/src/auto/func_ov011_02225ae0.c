@@ -10,7 +10,7 @@ s32 func_ov011_02225ae0(s32 arg0, s32 *arg1) {
     if (func_ov011_02225ad8(arg0) > 0) {
         var_r5 = arg0;
         do {
-            if (*arg1 == *(M2C_UNK *)var_r5) {
+            if (*arg1 == *(M2C_UNK *) var_r5) {
                 return var_r4;
             }
             var_r5 += 4;

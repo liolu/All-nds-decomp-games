@@ -33,8 +33,8 @@ void func_020564c0(void *arg0, void *arg1) {
     }
     if (arg1 != NULL) {
         M2C_FIELD(arg0, void **, 0x88) = arg1;
-        temp_r1_2 = M2C_FIELD(arg0, void **, 0x88);
-        temp_r0_2 = M2C_FIELD(temp_r1_2, u8 *, 0x14);
+        temp_r1_2                      = M2C_FIELD(arg0, void **, 0x88);
+        temp_r0_2                      = M2C_FIELD(temp_r1_2, u8 *, 0x14);
         if (temp_r0_2 == 2) {
             var_r0_2 = M2C_FIELD(temp_r1_2, void **, 0x2C);
         } else if (temp_r0_2 == 3) {

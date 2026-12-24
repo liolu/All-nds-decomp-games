@@ -12,7 +12,8 @@ void func_ov045_0222485c(s32 arg0) {
     s32 sp0[2];
     s32 temp_r5;
 
-    if ((func_020a74d8(arg0 + 0x388) != 0) && (func_020a6f30(arg0 + 0x388) != 0) && (func_020a74d8(arg0 + 0x380) != 0) && (func_020a6f30(arg0 + 0x380) != 0)) {
+    if ((func_020a74d8(arg0 + 0x388) != 0) && (func_020a6f30(arg0 + 0x388) != 0) && (func_020a74d8(arg0 + 0x380) != 0) &&
+        (func_020a6f30(arg0 + 0x380) != 0)) {
         func_020abcc4(sp0, arg0 + 0x380);
         temp_r5 = func_020a6c54(sp0, arg0 + 0x388);
         func_02016c74(sp0);

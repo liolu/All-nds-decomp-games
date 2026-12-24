@@ -25,22 +25,22 @@ void func_ov085_02221b64(void *arg0) {
     }
     temp_r0 = func_020a77c0(arg0 + 0x1C);
     switch (temp_r0) {                              /* irregular */
-    case 10:
-        M2C_FIELD(arg0, s32 *, 0x38) = (s32) (M2C_FIELD(arg0, s32 *, 0x38) - 0x55);
-        var_r0 = 1;
-        break;
-    case 1:
-    case 2:
-        M2C_FIELD(arg0, s32 *, 0x38) = (s32) (M2C_FIELD(arg0, s32 *, 0x38) - 1);
-        var_r0 = 1;
-        break;
-    default:
-        var_r0 = 0;
-        break;
+        case 10:
+            M2C_FIELD(arg0, s32 *, 0x38) = (s32) (M2C_FIELD(arg0, s32 *, 0x38) - 0x55);
+            var_r0                       = 1;
+            break;
+        case 1:
+        case 2:
+            M2C_FIELD(arg0, s32 *, 0x38) = (s32) (M2C_FIELD(arg0, s32 *, 0x38) - 1);
+            var_r0                       = 1;
+            break;
+        default:
+            var_r0 = 0;
+            break;
     }
     if (var_r0 != 0) {
         temp_r0_2 = M2C_FIELD(arg0, s32 *, 0x38);
-        var_r4 = 0;
+        var_r4    = 0;
         if (temp_r0_2 > 0xBE) {
             func_020b7cc0(arg0 + 0x1C, 0xFF);
         } else if (temp_r0_2 > 0xA0) {

@@ -29,27 +29,30 @@ struct VC1 {
     virtual void v();
 };
 extern "C" {
-typedef struct { s32 a; s32 b; } PAIR8;
-M2C_UNK func_02016c68(...);                   
-M2C_UNK func_02016c74(...);                   
-s32 func_020a6f30(...);                             
-M2C_UNK func_020a6f74(...);              
-s32 func_020a74d8(...);                             
-M2C_UNK func_020a75ac(...);              
-M2C_UNK func_020abffc(...);    
-M2C_UNK func_020ac32c(...);         
-M2C_UNK func_020ace88(...);              
-M2C_UNK func_020ad0b8(...);         
-M2C_UNK func_020ad208(...);              
-M2C_UNK func_020ad218(...);              
-M2C_UNK func_020af480(...);       
-s32 func_020b7774(...);                        
-M2C_UNK func_020b7848(...);           
-M2C_UNK func_020b785c(...);                    
-M2C_UNK func_ov070_02227440(...);      
-M2C_UNK func_ov070_022274a0(...);     
-s32 func_ov070_02228e88(...); 
-M2C_UNK func_ov070_02228f40(...);        
+typedef struct {
+    s32 a;
+    s32 b;
+} PAIR8;
+M2C_UNK func_02016c68(...);
+M2C_UNK func_02016c74(...);
+s32 func_020a6f30(...);
+M2C_UNK func_020a6f74(...);
+s32 func_020a74d8(...);
+M2C_UNK func_020a75ac(...);
+M2C_UNK func_020abffc(...);
+M2C_UNK func_020ac32c(...);
+M2C_UNK func_020ace88(...);
+M2C_UNK func_020ad0b8(...);
+M2C_UNK func_020ad208(...);
+M2C_UNK func_020ad218(...);
+M2C_UNK func_020af480(...);
+s32 func_020b7774(...);
+M2C_UNK func_020b7848(...);
+M2C_UNK func_020b785c(...);
+M2C_UNK func_ov070_02227440(...);
+M2C_UNK func_ov070_022274a0(...);
+s32 func_ov070_02228e88(...);
+M2C_UNK func_ov070_02228f40(...);
 extern M2C_UNK data_ov070_0222f3d0;
 
 s32 func_ov070_0222c9c4(s8 *arg0, s32 arg1) {
@@ -103,7 +106,7 @@ s32 func_ov070_0222c9c4(s8 *arg0, s32 arg1) {
         func_ov070_02228f40(sp78, 8);
         func_02016c68(sp78);
         func_ov070_02227440(arg0 + 0x38, 5, 3);
-        ((VC1 *) ((s8 *)(arg0) + 0x1C))->v();
+        ((VC1 *) ((s8 *) (arg0) + 0x1C))->v();
         func_ov070_022274a0(sp70, arg0 + 0x38);
         func_020ad0b8(sp70, 0, 1);
         func_02016c68(sp70);
@@ -139,7 +142,7 @@ s32 func_ov070_0222c9c4(s8 *arg0, s32 arg1) {
         func_ov070_02228f40(sp28, 8);
         func_02016c68(sp28);
         func_ov070_02227440(arg0 + 0x68, 5, 3);
-        ((VC0 *) ((s8 *)(arg0) + 0x4C))->v();
+        ((VC0 *) ((s8 *) (arg0) + 0x4C))->v();
         func_ov070_022274a0(sp20, arg0 + 0x68);
         func_020ad0b8(sp20, 0, 1);
         func_02016c68(sp20);

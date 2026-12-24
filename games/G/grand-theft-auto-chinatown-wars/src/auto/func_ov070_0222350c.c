@@ -1,7 +1,10 @@
 /* compiler: 2.0/sp1p6 -thumb */
 #include "m2c.h"
 
-typedef struct { s32 a; s32 b; } PAIR8;
+typedef struct {
+    s32 a;
+    s32 b;
+} PAIR8;
 M2C_UNK func_02001c34(); /* extern */
 M2C_UNK func_02001c54();           /* extern */
 M2C_UNK func_02002008();              /* extern */

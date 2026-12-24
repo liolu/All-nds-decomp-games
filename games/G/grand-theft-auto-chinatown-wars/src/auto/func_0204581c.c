@@ -18,11 +18,12 @@ void func_0204581c(void *arg0, s32 arg1, s32 arg2) {
         } else {
             var_r1 = 0;
         }
-        (*(s32 *) sp10) = 0;
+        (*(s32 *) sp10)           = 0;
         M2C_FIELD(sp10, s32 *, 4) = 0;
         M2C_FIELD(sp10, s32 *, 8) = 0;
-        (*(s16 *) spC) = 0x1000;
-        func_020f60a0(*M2C_FIELD(arg0, s32 **, 0xA0), (s32) (arg0 + 0x30), 5, (s32) spC, /* extra? */ sp10, /* extra? */ var_r1, /* extra? */ 0);
+        (*(s16 *) spC)            = 0x1000;
+        func_020f60a0(*M2C_FIELD(arg0, s32 **, 0xA0), (s32) (arg0 + 0x30), 5, (s32) spC, /* extra? */ sp10,
+                      /* extra? */ var_r1, /* extra? */ 0);
     }
     func_020216bc((s32) arg0, arg1, arg2);
 }

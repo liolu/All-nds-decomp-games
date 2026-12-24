@@ -11,9 +11,9 @@ struct VC1 {
     virtual s32 v();
 };
 extern "C" {
-s32 func_02032bdc(...);                    
-M2C_UNK func_020330b4(...); 
-s32 func_02044154(...);                   
+s32 func_02032bdc(...);
+M2C_UNK func_020330b4(...);
+s32 func_02044154(...);
 
 s32 func_02033034(s32 arg0, s8 ***arg1, s32 arg2, s32 arg3) {
     s32 sp8;
@@ -21,7 +21,7 @@ s32 func_02033034(s32 arg0, s8 ***arg1, s32 arg2, s32 arg3) {
     s8 **var_r5_2;
 
     var_r5 = (s8 **) (*arg1);
-    sp8 = (s32) (arg3);
+    sp8    = (s32) (arg3);
     if (var_r5 == NULL) {
         return (s32) (0);
     }

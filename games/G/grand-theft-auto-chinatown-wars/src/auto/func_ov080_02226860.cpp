@@ -7,20 +7,23 @@ struct VC1 {
     virtual void v();
 };
 extern "C" {
-typedef struct { s32 a; s32 b; } PAIR8;
-M2C_UNK func_02016c68(...);                   
-s32 func_020a6f30(...);                       
-s32 func_020a74d8(...);                       
-M2C_UNK func_020a8454(...);                   
-s32 func_020aa570(...);                          
-M2C_UNK func_020aabd0(...);                      
-s32 func_020aac08(...);                          
-M2C_UNK func_020af480(...);       
-M2C_UNK func_ov080_02222adc(...);                
-M2C_UNK func_ov080_02223e4c(...);        
-s32 func_ov080_02223e58(...);               
-M2C_UNK func_ov080_02224028(...);     
-M2C_UNK func_ov080_02226988(...);                      
+typedef struct {
+    s32 a;
+    s32 b;
+} PAIR8;
+M2C_UNK func_02016c68(...);
+s32 func_020a6f30(...);
+s32 func_020a74d8(...);
+M2C_UNK func_020a8454(...);
+s32 func_020aa570(...);
+M2C_UNK func_020aabd0(...);
+s32 func_020aac08(...);
+M2C_UNK func_020af480(...);
+M2C_UNK func_ov080_02222adc(...);
+M2C_UNK func_ov080_02223e4c(...);
+s32 func_ov080_02223e58(...);
+M2C_UNK func_ov080_02224028(...);
+M2C_UNK func_ov080_02226988(...);
 extern M2C_UNK data_021ec7a8;
 extern M2C_UNK data_ov080_02229500;
 
@@ -70,8 +73,8 @@ void func_ov080_02226860(s8 *arg0) {
     M2C_FIELD(arg0, s8 *, 0x72C) = (s8) (0);
     M2C_FIELD(arg0, s8 *, 0x9C4) = (s8) (0);
     M2C_FIELD(arg0, u8 *, 0x2E5) = (u8) (0U);
-    M2C_FIELD(arg0, s8 *, 0xCD) = (s8) (0);
-    M2C_FIELD(arg0, s8 *, 0xCC) = (s8) (0);
+    M2C_FIELD(arg0, s8 *, 0xCD)  = (s8) (0);
+    M2C_FIELD(arg0, s8 *, 0xCC)  = (s8) (0);
     func_020af480(arg0, *(PAIR8 *) (&data_ov080_02229500));
 }
 }

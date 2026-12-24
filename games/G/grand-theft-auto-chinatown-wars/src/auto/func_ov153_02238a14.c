@@ -9,7 +9,7 @@ extern M2C_UNK data_021e1a3c;
 void func_ov153_02238a14(void *arg0, s32 arg1) {
     if (M2C_FIELD(arg0, s32 *, 0x2E8) != 1) {
         M2C_FIELD(arg0, s32 *, 0x33C) = arg1;
-        M2C_FIELD(arg0, s8 *, 0x34D) = 1;
+        M2C_FIELD(arg0, s8 *, 0x34D)  = 1;
         func_02053330(&data_021e1a3c, 2);
         return;
     }

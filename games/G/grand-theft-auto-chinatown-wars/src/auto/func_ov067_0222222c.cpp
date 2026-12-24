@@ -4,7 +4,10 @@ struct VC0 {
     virtual void v();
 };
 extern "C" {
-typedef struct { s32 a; s32 b; } PAIR8;
+typedef struct {
+    s32 a;
+    s32 b;
+} PAIR8;
 s32 func_020a74d8(...);
 void func_020b8be8(...);
 void func_020b7b9c(...);

@@ -8,7 +8,7 @@ extern M2C_UNK data_021ebff0;
 void func_ov117_0223c034(void) {
     s32 temp_r1;
 
-    temp_r1 = M2C_FIELD(&data_021e273c, s32 *, 0x1C) + 1;
+    temp_r1                                = M2C_FIELD(&data_021e273c, s32 *, 0x1C) + 1;
     M2C_FIELD(&data_021e273c, s32 *, 0x1C) = temp_r1;
     if (temp_r1 == 5) {
         func_020b338c(&data_021ebff0);

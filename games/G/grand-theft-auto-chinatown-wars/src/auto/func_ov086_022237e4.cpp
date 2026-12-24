@@ -7,17 +7,17 @@ struct VC1 {
     virtual void v();
 };
 extern "C" {
-M2C_UNK func_02001970(...);              
-M2C_UNK func_02002008(...);              
-M2C_UNK func_020a1694(...);   
-M2C_UNK func_020a3818(...);        
-M2C_UNK func_020a6b2c(...);              
-M2C_UNK func_020a6bcc(...);                   
-s32 func_020aa5f0(...);       
-s32 func_020b40f4(...);                             
-s32 func_020b787c(...);                             
-s32 func_020b7be4(...);                             
-s32 func_020b8d00(...);                             
+M2C_UNK func_02001970(...);
+M2C_UNK func_02002008(...);
+M2C_UNK func_020a1694(...);
+M2C_UNK func_020a3818(...);
+M2C_UNK func_020a6b2c(...);
+M2C_UNK func_020a6bcc(...);
+s32 func_020aa5f0(...);
+s32 func_020b40f4(...);
+s32 func_020b787c(...);
+s32 func_020b7be4(...);
+s32 func_020b8d00(...);
 extern M2C_UNK data_ov086_02229a64;
 
 s32 func_ov086_022237e4(s8 *arg0) {
@@ -32,7 +32,9 @@ s32 func_ov086_022237e4(s8 *arg0) {
     func_020a1694(arg0 + 0x4C, sp10, spC);
     func_020a6b2c(sp4, arg0 + 0x3C);
     func_02001970(sp0, 0x1000);
-    if ((func_020aa5f0(arg0 + 0x4C, sp4, sp0) != 0) && (func_020b8d00(arg0 + 0x3C) == 0) && (func_020b7be4(arg0 + 0x3C) > 0xBE) && (func_020b787c(arg0 + 0x3C) != 0) && (func_020b40f4(arg0 + 0x3C) >= 0x14F) && (func_020b40f4(arg0 + 0x3C) <= 0x163)) {
+    if ((func_020aa5f0(arg0 + 0x4C, sp4, sp0) != 0) && (func_020b8d00(arg0 + 0x3C) == 0) &&
+        (func_020b7be4(arg0 + 0x3C) > 0xBE) && (func_020b787c(arg0 + 0x3C) != 0) && (func_020b40f4(arg0 + 0x3C) >= 0x14F) &&
+        (func_020b40f4(arg0 + 0x3C) <= 0x163)) {
         var_r5 = (s32) (1);
     } else {
         var_r5 = (s32) (0);

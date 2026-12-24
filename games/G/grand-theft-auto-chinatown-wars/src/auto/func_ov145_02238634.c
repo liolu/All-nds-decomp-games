@@ -22,7 +22,7 @@ loop_3:
     var_r5 += 1;
     if (var_r5 > 0x3FU) {
         var_r5_2 = 0x40;
-loop_8:
+    loop_8:
         if ((func_020b46b8(&data_021ec68c, var_r5_2) != 0) || (func_020b3d18(&data_021ebff0, var_r5_2 - 0x40) != 0)) {
             return 1;
         }

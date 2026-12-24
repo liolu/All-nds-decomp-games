@@ -40,9 +40,9 @@ s32 func_ov078_02227f24(s32 arg0) {
     s32 var_r6;
     s32 var_r7;
 
-    sp0 = (s32) (arg0);
+    sp0       = (s32) (arg0);
     temp_r0_2 = (s32) (M2C_FIELD(arg0, s32 *, 0x410));
-    var_r7 = (s32) (0);
+    var_r7    = (s32) (0);
     if (temp_r0_2 <= 0) {
         return (s32) (temp_r0_2);
     }

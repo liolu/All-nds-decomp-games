@@ -15,10 +15,10 @@ s32 func_02134ca4(u32 arg0) {
 loop_1:
     if (var_r0 & 1) {
         if ((var_r3 >= 8) && (var_r3 <= 0xB)) {
-            return *((M2C_UNK *)((s8 *)&data_021f945c + ((var_r3 - 8) * 0xC)));
+            return *((M2C_UNK *) ((s8 *) &data_021f945c + ((var_r3 - 8) * 0xC)));
         }
         if ((var_r3 >= 3) && (var_r3 <= 6)) {
-            return *((M2C_UNK *)((s8 *)&data_021f945c + ((var_r3 + 1) * 0xC)));
+            return *((M2C_UNK *) ((s8 *) &data_021f945c + ((var_r3 + 1) * 0xC)));
         }
         return *var_r4;
     }

@@ -44,8 +44,8 @@ struct VC0 {
     virtual void v();
 };
 extern "C" {
-M2C_UNK func_020216bc(...);           
-M2C_UNK func_02074ce4(...);                            
+M2C_UNK func_020216bc(...);
+M2C_UNK func_02074ce4(...);
 
 void func_0202ad6c(s8 **arg0, s32 arg1, s32 arg2) {
     ((VC0 *) (arg0))->v();

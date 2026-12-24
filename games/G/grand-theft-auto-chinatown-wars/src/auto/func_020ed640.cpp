@@ -105,7 +105,8 @@ void func_020ed640(s8 *arg0, s8 *arg1) {
     }
     ((VC0 *) (arg1))->v();
     M2C_FIELD(arg0, u8 *, 0x418) = (u8) ((u8) data_02156b3c);
-    M2C_FIELD(arg0, s32 *, 0x3D4) = (s32) ((s32) ((M2C_FIELD(arg0, s32 *, 0x3D4) & 0x9FFFFFFF) | ((u32) (M2C_FIELD(arg1, s32 *, 0xE7C) << 0x1E) >> 1)));
+    M2C_FIELD(arg0, s32 *, 0x3D4) =
+        (s32) ((s32) ((M2C_FIELD(arg0, s32 *, 0x3D4) & 0x9FFFFFFF) | ((u32) (M2C_FIELD(arg1, s32 *, 0xE7C) << 0x1E) >> 1)));
     M2C_FIELD(arg0, s32 *, 0x3D4) = (s32) ((s32) (0x7FFFFFFF & M2C_FIELD(arg0, s32 *, 0x3D4)));
 }
 }

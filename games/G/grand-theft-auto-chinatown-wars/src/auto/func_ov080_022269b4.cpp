@@ -1,7 +1,10 @@
 /* compiler: 2.0/sp1p6 -thumb */
 #include "m2c.h"
 extern "C" {
-typedef struct { s32 a; s32 b; } PAIR8;
+typedef struct {
+    s32 a;
+    s32 b;
+} PAIR8;
 s32 func_ov080_02226a80(...);
 void func_020af480(...);
 s32 func_ov080_02224068(...);
@@ -23,7 +26,7 @@ void func_ov080_022269b4(s32 arg0) {
     s32 var_r6;
 
     temp_r0 = (s32) (func_ov080_02226a80(arg0 + 0x16C));
-    sp0 = (s32) (temp_r0);
+    sp0     = (s32) (temp_r0);
     if (temp_r0 == 9) {
         func_020af480(arg0, *(PAIR8 *) (&data_ov080_02228fa8));
         return;
@@ -41,9 +44,10 @@ void func_ov080_022269b4(s32 arg0) {
     do {
         temp_r3 = (s32) (M2C_FIELD(arg0, s32 *, 0x940));
         if (temp_r3 < 0x16) {
-            func_020a3818((s32) sp4, (s32) ((M2C_UNK *)((s8 *)&data_ov080_02228de8 + (temp_r3 * 0xC))));
+            func_020a3818((s32) sp4, (s32) ((M2C_UNK *) ((s8 *) &data_ov080_02228de8 + (temp_r3 * 0xC))));
             temp_r4 = (s32) (M2C_FIELD(arg0, s32 *, 0x940));
-            func_ov080_022263c8(func_ov080_02224068(arg0 + 0x730, temp_r4), (s32) sp4, *((M2C_UNK *)((s8 *)&data_ov080_02228d0c + (temp_r4 * 4))));
+            func_ov080_022263c8(func_ov080_02224068(arg0 + 0x730, temp_r4), (s32) sp4,
+                                *((M2C_UNK *) ((s8 *) &data_ov080_02228d0c + (temp_r4 * 4))));
             func_ov080_022263d8(func_ov080_02224068(arg0 + 0x730, M2C_FIELD(arg0, s32 *, 0x940)));
             M2C_FIELD(arg0, s32 *, 0x940) += 1;
         }

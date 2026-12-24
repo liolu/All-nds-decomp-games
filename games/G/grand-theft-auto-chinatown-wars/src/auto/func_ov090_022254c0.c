@@ -11,7 +11,7 @@ s32 func_ov090_022254c0(s32 arg0) {
     s32 temp_r4;
     s32 var_r5;
 
-    var_r5 = 0;
+    var_r5  = 0;
     temp_r4 = arg0 + 0x1C;
 loop_1:
     temp_r0 = func_020b7774(0, func_ov090_02223dc0(temp_r4));

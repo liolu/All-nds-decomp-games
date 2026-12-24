@@ -10,20 +10,20 @@ struct VC2 {
     virtual void v();
 };
 extern "C" {
-s32 func_020a2488(...);                       
-M2C_UNK func_020a25d0(...);        
-M2C_UNK func_020a2660(...);                   
-M2C_UNK func_020a2a74(...);                   
-s32 func_020a74d8(...);                          
-s32 func_020aa570(...);                          
-M2C_UNK func_020ac2c0(...);           
-M2C_UNK func_020ac9dc(...);                 
-M2C_UNK func_020aca90(...);      
-M2C_UNK func_020af454(...);                            
-M2C_UNK func_020b400c(...);           
-M2C_UNK func_ov020_022216c4(...);                
-s32 func_ov020_022227a0(...);                    
-s32 func_ov020_022227ac(...);                    
+s32 func_020a2488(...);
+M2C_UNK func_020a25d0(...);
+M2C_UNK func_020a2660(...);
+M2C_UNK func_020a2a74(...);
+s32 func_020a74d8(...);
+s32 func_020aa570(...);
+M2C_UNK func_020ac2c0(...);
+M2C_UNK func_020ac9dc(...);
+M2C_UNK func_020aca90(...);
+M2C_UNK func_020af454(...);
+M2C_UNK func_020b400c(...);
+M2C_UNK func_ov020_022216c4(...);
+s32 func_ov020_022227a0(...);
+s32 func_ov020_022227ac(...);
 
 void func_ov020_022226c4(s8 *arg0) {
     s32 sp10[1];

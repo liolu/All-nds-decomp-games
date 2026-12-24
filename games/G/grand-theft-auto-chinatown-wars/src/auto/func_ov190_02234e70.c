@@ -38,6 +38,6 @@ void func_ov190_02234e70(void *arg0) {
     M2C_FIELD(&data_021721f8, u16 *, 0x22) = (u16) ((M2C_FIELD(&data_021721f8, u16 *, 0x22) & 0x43) | 4);
     M2C_FIELD(&data_021721f8, u16 *, 0x24) = (u16) (0x10C | (M2C_FIELD(&data_021721f8, u16 *, 0x24) & 0x43));
     M2C_FIELD(&data_021721f8, u16 *, 0x26) = (u16) (0x214 | (M2C_FIELD(&data_021721f8, u16 *, 0x26) & 0x43));
-    M2C_FIELD(&data_021721b8, u16 *, 0xC) = (u16) (4 | (M2C_FIELD(&data_021721b8, u16 *, 0xC) & 0x43));
-    M2C_FIELD(&data_021721b8, u16 *, 0xE) = (u16) ((M2C_FIELD(&data_021721b8, u16 *, 0xE) & 0x43) | 0x114);
+    M2C_FIELD(&data_021721b8, u16 *, 0xC)  = (u16) (4 | (M2C_FIELD(&data_021721b8, u16 *, 0xC) & 0x43));
+    M2C_FIELD(&data_021721b8, u16 *, 0xE)  = (u16) ((M2C_FIELD(&data_021721b8, u16 *, 0xE) & 0x43) | 0x114);
 }

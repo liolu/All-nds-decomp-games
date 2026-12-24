@@ -31,15 +31,15 @@ s32 func_0214524c(s32 arg0) {
     }
     temp_r1 = (arg0 - 1) * 4;
     temp_r4 = *(s32 *) ((s8 *) &data_021fd704 + temp_r1);
-    if (temp_r4 != (M2C_UNK (*)(s32))1) {
+    if (temp_r4 != (M2C_UNK(*)(s32)) 1) {
         *(s32 *) ((s8 *) &data_021fd704 + temp_r1) = 0;
     }
-    temp_r1_2 = M2C_FIELD(&data_021fd304, s32 *, 0x1C) - 1;
+    temp_r1_2                              = M2C_FIELD(&data_021fd304, s32 *, 0x1C) - 1;
     M2C_FIELD(&data_021fd304, s32 *, 0x1C) = temp_r1_2;
     if (temp_r1_2 == 0) {
         func_02135be8(&data_021fd3d0);
     }
-    if ((temp_r4 == (M2C_UNK (*)(s32))1) || ((temp_r4 == NULL) && (arg0 == 1))) {
+    if ((temp_r4 == (M2C_UNK(*)(s32)) 1) || ((temp_r4 == NULL) && (arg0 == 1))) {
         return 0;
     }
     if (temp_r4 == NULL) {

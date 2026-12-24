@@ -11,7 +11,7 @@ void func_020aa5c0(s8 *arg0, s8 *arg1) {
     if (arg1 != NULL) {
         M2C_FIELD(arg1, u8 *, 8) = (u8) ((u8) (M2C_FIELD(arg1, u8 *, 8) + 1));
     }
-    temp_r2 = (s8 *) (M2C_FIELD(arg0, s8 **, 4));
+    temp_r2                   = (s8 *) (M2C_FIELD(arg0, s8 **, 4));
     M2C_FIELD(arg0, s8 **, 4) = (s8 *) (arg1);
     if (temp_r2 != NULL) {
         M2C_FIELD(temp_r2, u8 *, 8) = (u8) ((u8) (M2C_FIELD(temp_r2, u8 *, 8) - 1));

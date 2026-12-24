@@ -21,7 +21,7 @@ s32 func_0213e6a8(s32 arg0, u32 arg1, s32 arg2, s32 arg3) {
             func_02135d58(arg3, 0x50);
             goto block_7;
         }
-block_7:
+    block_7:
         func_0213cc04(0x27, arg0);
         var_r0 = func_0213cc50(0x27, 3, arg1, arg3, arg2);
         if (var_r0 == 0) {

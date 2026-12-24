@@ -1,7 +1,10 @@
 /* compiler: 2.0/sp1p6 -thumb */
 #include "m2c.h"
 
-typedef struct { s32 a; s32 b; } PAIR8;
+typedef struct {
+    s32 a;
+    s32 b;
+} PAIR8;
 M2C_UNK func_02001970();              /* extern */
 M2C_UNK func_02016c68();                   /* extern */
 M2C_UNK func_020a269c();      /* extern */
@@ -70,7 +73,7 @@ void func_ov067_02223284(void *arg0) {
         }
         var_r4 += 1;
     } while (var_r4 < 5);
-    var_r4_2 = 0;
+    var_r4_2  = 0;
     temp_r6_2 = arg0 + 0x1C;
     do {
         func_ov067_02222950(sp2C, func_ov067_0222295c(temp_r6_2, var_r4_2));

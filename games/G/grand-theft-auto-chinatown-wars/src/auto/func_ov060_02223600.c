@@ -23,10 +23,12 @@ void func_ov060_02223600(s32 arg0) {
     sp4 = 0;
     if (func_ov060_022235fc(arg0 + 0xDC8) > 0) {
         do {
-            if (((func_020a74d8(func_ov060_022235f4(sp0 + 0xDC8, sp4)) == 0) || (func_020a6f30(func_ov060_022235f4(sp0 + 0xDC8, sp4)) == 0)) && (func_020aa570(func_ov060_022236bc(sp0 + 0xDD8, sp4)) != 0)) {
+            if (((func_020a74d8(func_ov060_022235f4(sp0 + 0xDC8, sp4)) == 0) ||
+                 (func_020a6f30(func_ov060_022235f4(sp0 + 0xDC8, sp4)) == 0)) &&
+                (func_020aa570(func_ov060_022236bc(sp0 + 0xDD8, sp4)) != 0)) {
                 {
                     s32 *obj = (s32 *) func_ov060_022236bc(sp0 + 0xDD8, sp4);
-                    (**(M2C_UNK (***)()) obj)(obj);
+                    (**(M2C_UNK(***)()) obj)(obj);
                 }
                 var_r5 = &data_ov060_022288a4;
                 var_r4 = 0;

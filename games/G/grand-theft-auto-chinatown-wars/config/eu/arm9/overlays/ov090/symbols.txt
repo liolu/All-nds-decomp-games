@@ -286,7 +286,6 @@ func_ov090_02226fa8 kind:function(thumb,size=0x88) addr:0x02226fa8
 func_ov090_02227030 kind:function(thumb,size=0x28) addr:0x02227030
 func_ov090_02227058 kind:function(thumb,size=0x24) addr:0x02227058
 func_ov090_0222707c kind:function(thumb,size=0x108) addr:0x0222707c
-.L_022270fa kind:label(thumb) addr:0x022270fa
 func_ov090_02227184 kind:function(thumb,size=0x1c) addr:0x02227184
 func_ov090_022271a0 kind:function(thumb,size=0x24) addr:0x022271a0
 func_ov090_022271c4 kind:function(thumb,size=0x1c) addr:0x022271c4

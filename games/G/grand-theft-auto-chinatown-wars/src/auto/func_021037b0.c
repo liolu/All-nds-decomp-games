@@ -14,8 +14,8 @@ void func_021037b0(s32 arg0, s32 arg1, s32 arg2) {
         return;
     }
     M2C_FIELD(M2C_FIELD(&data_021f2250, void **, 0xC), s32 *, 0x24) = arg1;
-    M2C_FIELD(&data_021f2250, s32 *, 8) = 2;
-    temp_r2 = M2C_FIELD(M2C_FIELD(&data_021f2250, void **, 0xC), M2C_UNK (**)(s32, s32), 0x4C);
+    M2C_FIELD(&data_021f2250, s32 *, 8)                             = 2;
+    temp_r2 = M2C_FIELD(M2C_FIELD(&data_021f2250, void **, 0xC), M2C_UNK(**)(s32, s32), 0x4C);
     if (temp_r2 != NULL) {
         temp_r2(0, M2C_FIELD(M2C_FIELD(&data_021f2250, void **, 0xC), s32 *, 0x50));
     }

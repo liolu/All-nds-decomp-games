@@ -17,7 +17,7 @@ void func_ov106_02223560(s32 arg0, s32 arg1) {
                 } else {
                     {
                         s32 *obj = (s32 *) func_ov106_022235bc(arg0 + 0x570, var_r4);
-                        (**(M2C_UNK (***)()) obj)(obj);
+                        (**(M2C_UNK(***)()) obj)(obj);
                     }
                 }
             }

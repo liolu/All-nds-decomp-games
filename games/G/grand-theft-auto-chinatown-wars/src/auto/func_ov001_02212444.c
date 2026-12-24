@@ -13,7 +13,7 @@ void func_ov001_02212444(s32 arg0, s32 arg1) {
     s32 var_r4;
 
     temp_r0 = func_ov001_02214984();
-    var_r4 = 0;
+    var_r4  = 0;
     if (temp_r0 > 0) {
         do {
             func_ov001_02214b54(arg0, var_r4, &sp4, &sp0);

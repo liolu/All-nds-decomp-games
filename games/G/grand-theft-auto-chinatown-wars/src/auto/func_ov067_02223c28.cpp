@@ -27,7 +27,7 @@ loop_1:
     if (var_r7 != 0) {
         var_r4 += 1;
         if ((var_r4 == 4) && (M2C_FIELD(arg0, u8 *, 0x6C6) == 0)) {
-            func_020a8364((s32) &data_021ec7a8, 0x4D0, 0, 0xD2,  0,  1,  1,  1);
+            func_020a8364((s32) &data_021ec7a8, 0x4D0, 0, 0xD2, 0, 1, 1, 1);
             M2C_FIELD(arg0, u8 *, 0x6C6) = (u8) (1U);
             goto block_10;
         }

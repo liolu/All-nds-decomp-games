@@ -93,6 +93,6 @@ extern "C" {
 void func_020219c0(...);
 void func_02044aa8(s32 arg0) {
     func_020219c0(arg0);
-    ((VC0 *) ((M2C_UNK *)arg0))->v();
+    ((VC0 *) ((M2C_UNK *) arg0))->v();
 }
 }

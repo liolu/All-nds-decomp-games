@@ -15,7 +15,7 @@ void func_ov131_02235270(void *arg0) {
     if ((s32) M2C_FIELD(arg0, s32 *, 0x104) > 0) {
         M2C_FIELD(arg0, s32 *, 0x104) = 0;
         M2C_FIELD(arg0, s32 *, 0x108) = 0;
-        M2C_FIELD(arg0, s8 *, 0x10C) = 1;
+        M2C_FIELD(arg0, s8 *, 0x10C)  = 1;
     }
     if (0xC00 & M2C_FIELD(&data_021721b8, s32 *, 0x58)) {
         var_r1 = M2C_FIELD(arg0, s32 *, 0x104);

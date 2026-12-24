@@ -7,7 +7,7 @@ s32 func_ov055_02225bf0(s32 arg0) {
     s32 var_r4;
 
     temp_r1 = M2C_FIELD(arg0, s32 *, 0x138);
-    var_r4 = M2C_FIELD(arg0, s32 *, 0x134);
+    var_r4  = M2C_FIELD(arg0, s32 *, 0x134);
     if (var_r4 >= temp_r1) {
         return 0;
     }

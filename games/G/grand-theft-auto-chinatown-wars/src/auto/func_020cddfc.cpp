@@ -106,7 +106,7 @@ void func_020cddfc(s8 *arg0, s8 **arg1, s32 arg2, s8 *arg3) {
             func_020cae30((s32) arg0, 5, 0);
             return;
         }
-block_12:
+    block_12:
         func_020cae30((s32) arg0, 1, 0);
     }
 }

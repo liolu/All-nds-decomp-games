@@ -42,34 +42,34 @@ s32 func_ov087_022260dc(s32 arg0) {
     func_020ad15c(arg0 + 0x1C, 0, 0xB);
     M2C_FIELD(arg0, s32 *, 0x74) = (s32) (0);
     M2C_FIELD(arg0, s32 *, 0x78) = (s32) (0);
-    M2C_FIELD(arg0, s8 *, 0x40) = (s8) (0);
-    temp_r0 = (u32) (M2C_FIELD(arg0, u32 *, 0x24));
+    M2C_FIELD(arg0, s8 *, 0x40)  = (s8) (0);
+    temp_r0                      = (u32) (M2C_FIELD(arg0, u32 *, 0x24));
     switch (temp_r0) {
-    case 0:
-        func_020abffc(arg0 + 0x1C, 5, -1, 0);
-        func_020ac2f0(arg0 + 0x1C, func_ov087_02224014(0x1E));
-        func_020ad218(arg0 + 0x1C, 0x14);
-        func_020ad208(arg0 + 0x1C, 0x32);
-        break;
-    case 3:
-        func_020abffc(arg0 + 0x1C, 5, -1, 0);
-        func_020ac2f0(arg0 + 0x1C, func_ov087_02224014(0x14));
-        func_020ad218(arg0 + 0x1C, 0x14);
-        func_020ad208(arg0 + 0x1C, 0x5A);
-        break;
-    case 1:
-    case 4:
-        func_020abffc(arg0 + 0x1C, 8, -1, 0);
-        func_020ac2f0(arg0 + 0x1C, func_ov087_02224014(0x23));
-        func_020ad218(arg0 + 0x1C, 0x23);
-        func_020ad208(arg0 + 0x1C, 0x28);
-        break;
-    case 2:
-        func_020abffc(arg0 + 0x1C, 0xD, -1, 0);
-        func_020ac2f0(arg0 + 0x1C, func_ov087_02224014(0x32));
-        func_020ad218(arg0 + 0x1C, 0x1E);
-        func_020ad208(arg0 + 0x1C, 0x1E);
-        break;
+        case 0:
+            func_020abffc(arg0 + 0x1C, 5, -1, 0);
+            func_020ac2f0(arg0 + 0x1C, func_ov087_02224014(0x1E));
+            func_020ad218(arg0 + 0x1C, 0x14);
+            func_020ad208(arg0 + 0x1C, 0x32);
+            break;
+        case 3:
+            func_020abffc(arg0 + 0x1C, 5, -1, 0);
+            func_020ac2f0(arg0 + 0x1C, func_ov087_02224014(0x14));
+            func_020ad218(arg0 + 0x1C, 0x14);
+            func_020ad208(arg0 + 0x1C, 0x5A);
+            break;
+        case 1:
+        case 4:
+            func_020abffc(arg0 + 0x1C, 8, -1, 0);
+            func_020ac2f0(arg0 + 0x1C, func_ov087_02224014(0x23));
+            func_020ad218(arg0 + 0x1C, 0x23);
+            func_020ad208(arg0 + 0x1C, 0x28);
+            break;
+        case 2:
+            func_020abffc(arg0 + 0x1C, 0xD, -1, 0);
+            func_020ac2f0(arg0 + 0x1C, func_ov087_02224014(0x32));
+            func_020ad218(arg0 + 0x1C, 0x1E);
+            func_020ad208(arg0 + 0x1C, 0x1E);
+            break;
     }
     if ((u32) (M2C_FIELD(arg0, u32 *, 0x24) - 3) <= 1U) {
         func_020ac300(arg0 + 0x1C, 1);

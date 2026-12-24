@@ -8,7 +8,8 @@ s32 func_0205a544(void) {
 
     if (M2C_FIELD(&data_021e263c, void **, 0x18) != NULL) {
         var_r1 = 0;
-        if ((M2C_FIELD(M2C_FIELD(&data_021e263c, void **, 0x18), s32 *, 0xF0) != 0) && (M2C_FIELD(M2C_FIELD(&data_021e263c, void **, 0x18), s32 *, 0xF0) != 3)) {
+        if ((M2C_FIELD(M2C_FIELD(&data_021e263c, void **, 0x18), s32 *, 0xF0) != 0) &&
+            (M2C_FIELD(M2C_FIELD(&data_021e263c, void **, 0x18), s32 *, 0xF0) != 3)) {
             var_r1 = 1;
         }
         if (var_r1 != 0) {

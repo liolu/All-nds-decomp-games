@@ -28,10 +28,10 @@ void func_020fa47c(s32 arg0) {
     do {
         var_r0 = func_0200bacc(&data_02178e7c, var_r5);
         var_r1 = 0;
-loop_2:
+    loop_2:
         var_r1 += 1;
         *var_r0 = 0;
-        var_r0 = (s16 *) ((s8 *) var_r0 + 2);
+        var_r0  = (s16 *) ((s8 *) var_r0 + 2);
         if (var_r1 < 0x10) {
             goto loop_2;
         }

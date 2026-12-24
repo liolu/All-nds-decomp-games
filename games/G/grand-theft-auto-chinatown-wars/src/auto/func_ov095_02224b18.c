@@ -23,7 +23,7 @@ void func_ov095_02224b18(void *arg0) {
         if (var_r3 == 0) {
             M2C_FIELD(arg0, s8 *, 0x5A4) = 0;
             M2C_FIELD(arg0, s8 *, 0x1AB) = 0;
-            M2C_FIELD(arg0, u8 *, 0x38) = 0U;
+            M2C_FIELD(arg0, u8 *, 0x38)  = 0U;
             func_ov095_02224b78(arg0 + 0x584);
             func_02016c80(arg0 + 0x5BC);
         }

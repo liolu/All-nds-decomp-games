@@ -33,9 +33,9 @@ void func_02010ae0(s32 arg0) {
 
     func_0201298c(arg0);
     M2C_FIELD(arg0, s32 *, 0x2A60) = (s32) M2C_FIELD(arg0, s32 *, 0x2A58);
-    M2C_FIELD(arg0, u8 *, 0x2A64) = (u8) M2C_FIELD(arg0, u8 *, 0x2A5C);
+    M2C_FIELD(arg0, u8 *, 0x2A64)  = (u8) M2C_FIELD(arg0, u8 *, 0x2A5C);
     M2C_FIELD(arg0, s32 *, 0x2A58) = 0;
-    M2C_FIELD(arg0, u8 *, 0x2A5C) = 0U;
+    M2C_FIELD(arg0, u8 *, 0x2A5C)  = 0U;
     func_02016bdc(arg0 + 0x2AD8);
     var_r6 = 1;
     var_r4 = 0;

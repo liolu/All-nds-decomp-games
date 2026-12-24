@@ -28,7 +28,7 @@ void func_020cdbd4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 var_r0;
     s32 var_r1;
 
-    ((VC0 *) ((M2C_UNK *)arg0))->v((s32) (arg1));
+    ((VC0 *) ((M2C_UNK *) arg0))->v((s32) (arg1));
     var_r1 = (s32) (func_02044dc0((s32) &data_021e0dec, 2, 0xB4));
     if (var_r1 != 0) {
         if (M2C_FIELD(arg3, u8 *, 9) != 0) {
@@ -36,7 +36,7 @@ void func_020cdbd4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         } else {
             var_r0 = (s32) (0);
         }
-        var_r1 = (s32) (func_0204600c(var_r1, arg1 + 0x30, arg1, (s32) M2C_FIELD(arg3, s16 *, 0x12),  var_r0));
+        var_r1 = (s32) (func_0204600c(var_r1, arg1 + 0x30, arg1, (s32) M2C_FIELD(arg3, s16 *, 0x12), var_r0));
     }
     func_01ff80c4(arg0 + 0x14, var_r1);
 }

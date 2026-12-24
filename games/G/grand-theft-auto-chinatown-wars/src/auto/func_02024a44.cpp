@@ -32,8 +32,8 @@ struct VC1 {
     virtual void v(s32);
 };
 extern "C" {
-s32 func_01fff3bc(...);                             
-M2C_UNK func_02023778(...);                     
+s32 func_01fff3bc(...);
+M2C_UNK func_02023778(...);
 
 void func_02024a44(s8 **arg0) {
     if (func_01fff3bc((s8 *) arg0 + 0x30) == 0) {

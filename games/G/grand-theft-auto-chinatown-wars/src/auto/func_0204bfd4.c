@@ -5,6 +5,6 @@ s32 func_0204bfd4(void *arg0) {
     if ((1 & M2C_FIELD(arg0, u8 *, 0x59)) == 1) {
         return 0;
     }
-    M2C_FIELD(M2C_FIELD(arg0, void **, 0), M2C_UNK (**)(void *, s32, s32), 0x24)(arg0, 0, 0);
+    M2C_FIELD(M2C_FIELD(arg0, void **, 0), M2C_UNK(**)(void *, s32, s32), 0x24)(arg0, 0, 0);
     return 1;
 }

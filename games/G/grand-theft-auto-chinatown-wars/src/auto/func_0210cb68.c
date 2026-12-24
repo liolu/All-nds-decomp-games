@@ -11,7 +11,7 @@ void func_0210cb68(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     void *temp_r0;
     void *temp_r4;
 
-    sp0 = arg2;
+    sp0     = arg2;
     temp_r0 = func_0210cd64(1);
     temp_r4 = temp_r0;
     if (arg3 != 0) {

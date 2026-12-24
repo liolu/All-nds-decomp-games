@@ -13,7 +13,7 @@ s32 func_02131af4(void *arg0) {
     if (var_r0 == 0) {
         func_0213b37c(arg0 + 8);
         func_0213b38c(arg0 + 0x14);
-        var_r0 = 2 | M2C_FIELD(arg0, s32 *, 0x24);
+        var_r0                       = 2 | M2C_FIELD(arg0, s32 *, 0x24);
         M2C_FIELD(arg0, s32 *, 0x24) = var_r0;
     }
     return var_r0;

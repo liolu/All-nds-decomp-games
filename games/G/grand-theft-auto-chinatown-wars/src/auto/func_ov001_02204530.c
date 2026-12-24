@@ -5,5 +5,5 @@ s32 func_ov001_02206f40();                          /* extern */
 extern M2C_UNK data_ov001_02218e20;
 
 s32 func_ov001_02204530(void) {
-    return *((M2C_UNK *)((s8 *)&data_ov001_02218e20 + (func_ov001_02206f40() * 4)));
+    return *((M2C_UNK *) ((s8 *) &data_ov001_02218e20 + (func_ov001_02206f40() * 4)));
 }

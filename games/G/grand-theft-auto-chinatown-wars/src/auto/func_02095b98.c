@@ -1,6 +1,4 @@
 /* compiler: 2.0/sp1p6 -thumb */
 #include "m2c.h"
 
-void func_02095b98(void) {
-
-}
+void func_02095b98(void) {}

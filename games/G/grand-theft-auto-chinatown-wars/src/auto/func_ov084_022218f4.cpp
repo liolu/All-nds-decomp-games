@@ -1,9 +1,9 @@
 /* compiler: 2.0/sp1p6 -thumb */
 #include "m2c.h"
 extern "C" {
-s32 func_020a1590(...);                  
-s32 func_020a15a0(...);                  
-M2C_UNK func_020a3818(...);        
+s32 func_020a1590(...);
+s32 func_020a15a0(...);
+M2C_UNK func_020a3818(...);
 extern M2C_UNK data_ov084_022255cc;
 extern M2C_UNK data_ov084_022255d8;
 

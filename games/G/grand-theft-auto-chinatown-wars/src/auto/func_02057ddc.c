@@ -13,7 +13,7 @@ void func_02057ddc(void *arg0) {
             temp_r0 = *(s32 *) ((s8 *) M2C_FIELD(arg0, s32 *, 0x88) + var_r4);
             if (temp_r0 != 0) {
                 if (temp_r0 != 0) {
-                    M2C_FIELD(*temp_r0, M2C_UNK (**)(), 4)(temp_r0);
+                    M2C_FIELD(*temp_r0, M2C_UNK(**)(), 4)(temp_r0);
                 }
                 *(s32 *) ((s8 *) M2C_FIELD(arg0, s32 *, 0x88) + var_r4) = 0;
             }

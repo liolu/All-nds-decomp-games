@@ -14,13 +14,13 @@ void func_ov039_02224ae4(void *arg0) {
 
     *func_ov039_02224dc0(arg0 + 0x3E0, 0) = 0;
     *func_ov039_02224dc0(arg0 + 0x3E0, 1) = 2;
-    *func_ov039_02224dc0(arg0 + 0x3E0) = 4;
+    *func_ov039_02224dc0(arg0 + 0x3E0)    = 4;
     *func_ov039_02224dc0(arg0 + 0x3E0, 3) = 6;
     *func_ov039_02224dc0(arg0 + 0x3E0, 4) = 0;
     *func_ov039_02224dc0(arg0 + 0x3E0, 5) = 2;
     *func_ov039_02224dc0(arg0 + 0x3E0, 6) = 4;
     *func_ov039_02224dc0(arg0 + 0x3E0, 7) = 6;
-    var_r4 = 0;
+    var_r4                                = 0;
     if ((s32) M2C_FIELD(arg0, s32 *, 0x1C) > 0) {
         temp_r6 = arg0 + 0x20;
         do {

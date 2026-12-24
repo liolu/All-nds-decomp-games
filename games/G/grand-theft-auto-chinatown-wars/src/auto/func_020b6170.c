@@ -12,7 +12,7 @@ void func_020b6170(s32 arg0, void *arg1) {
     M2C_UNK sp0;
 
     var_r4 = M2C_FIELD(arg1, void **, 0xC);
-    sp0 = arg1;
+    sp0    = arg1;
     if (var_r4 != NULL) {
         do {
             if (M2C_FIELD(var_r4, s32 *, 0xC) != 0) {

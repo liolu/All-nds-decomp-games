@@ -10,8 +10,8 @@ void func_ov132_02235bd0(void *arg0) {
     s32 var_r4;
     void *var_r5;
 
-    var_r5 = arg0;
-    var_r4 = 0;
+    var_r5  = arg0;
+    var_r4  = 0;
     temp_r6 = _s32_div_f(M2C_FIELD(var_r5, s32 *, 0xE94), 0x60);
     do {
         if (var_r4 == temp_r6) {

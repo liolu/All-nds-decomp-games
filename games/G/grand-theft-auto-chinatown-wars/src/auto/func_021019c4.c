@@ -15,7 +15,7 @@ void func_021019c4(s32 arg0, s32 arg1) {
     } else {
         func_0210182c(0);
     }
-    temp_r3 = M2C_FIELD(data_021f20bc, M2C_UNK (**)(s32, s32, s32), 0x70);
+    temp_r3 = M2C_FIELD(data_021f20bc, M2C_UNK(**)(s32, s32, s32), 0x70);
     if (temp_r3 != NULL) {
         temp_r3(arg0, arg1, M2C_FIELD(data_021f20bc, s32 *, 0x74));
     }

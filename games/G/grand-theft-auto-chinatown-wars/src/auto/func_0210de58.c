@@ -7,7 +7,7 @@ void func_0210de58(u32 arg0) {
     u32 var_r4;
     void *temp_r0;
 
-    var_r4 = arg0;
+    var_r4  = arg0;
     temp_r0 = func_0210cd64(0x10);
     if (var_r4 > 0xDU) {
         var_r4 = 0xD;

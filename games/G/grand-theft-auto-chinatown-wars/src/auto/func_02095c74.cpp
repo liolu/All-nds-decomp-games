@@ -11,8 +11,8 @@ void func_02095c74(s32 arg0, s8 *arg1, s32 arg2) {
 
     M2C_FIELD(sp0, u16 *, 0) = (u16) ((u16) M2C_FIELD(arg1, u16 *, 0));
     M2C_FIELD(sp0, u16 *, 2) = (u16) ((u16) M2C_FIELD(arg1, u16 *, 2));
-    temp_r7 = (s32) (((s32) ((s32) M2C_FIELD(sp0, u16 *, 0)) % (s32) (0xA)) * 2);
-    temp_r1 = (u16) (*(u16 *) ((s8 *) arg0 + temp_r7));
+    temp_r7                  = (s32) (((s32) ((s32) M2C_FIELD(sp0, u16 *, 0)) % (s32) (0xA)) * 2);
+    temp_r1                  = (u16) (*(u16 *) ((s8 *) arg0 + temp_r7));
     if (temp_r1 != 0) {
         M2C_FIELD(arg1, s16 *, 6) = (s16) ((s16) func_020915e4(arg2, func_020915d8(arg2, (s32) temp_r1)));
     }

@@ -12,9 +12,9 @@ s32 func_ov025_02222654(void *arg0) {
     s32 var_r5;
 
     M2C_FIELD(arg0, s32 *, 0x230) = -1;
-    sp0 = arg0;
-    var_r5 = 0;
-    sp0 = arg0 + 0xEC;
+    sp0                           = arg0;
+    var_r5                        = 0;
+    sp0                           = arg0 + 0xEC;
 loop_1:
     func_020b7848((s32) sp4, func_ov025_0222244c((s32) sp0, var_r5) + 0x1C);
     temp_r4 = func_ov025_022226b0((s32) arg0, (s32) sp4);

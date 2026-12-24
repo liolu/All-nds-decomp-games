@@ -39,10 +39,10 @@ void func_ov156_02239f08(s8 *arg0) {
         M2C_FIELD(arg0, s32 *, 0x71C) = (s32) (0);
         if (M2C_FIELD(arg0, u8 *, 0x656) == 0) {
             if (M2C_FIELD(arg0, s32 *, 0x988) == 0x43B) {
-                ((VC1 *) ((s8 *)(arg0) + 0xA0))->v((s32) (1));
+                ((VC1 *) ((s8 *) (arg0) + 0xA0))->v((s32) (1));
                 func_0206c3d8((s32) (arg0 + 0xA0), 1);
             } else {
-                ((VC0 *) ((s8 *)(arg0) + 0x19C))->v((s32) (1));
+                ((VC0 *) ((s8 *) (arg0) + 0x19C))->v((s32) (1));
                 func_0206c3d8((s32) (arg0 + 0x19C), 1);
             }
             temp_r0 = (s32) (M2C_FIELD(arg0, s32 *, 0x768));

@@ -32,9 +32,9 @@ s32 func_ov007_02220cb0(s32 arg0, s32 arg1) {
     if (var_r0 != 0) {
         func_020ad0d0(arg0 + 0x1C, 1, 0, 1);
         func_ov007_02220c58(arg0);
-        var_r0 = 2;
+        var_r0                       = 2;
         M2C_FIELD(arg0, s32 *, 0x34) = 2;
-        M2C_FIELD(arg0, s8 *, 0x38) = (s8) arg1;
+        M2C_FIELD(arg0, s8 *, 0x38)  = (s8) arg1;
     }
     return var_r0;
 }

@@ -20,7 +20,7 @@ void func_ov013_022225c8(s32 arg0, s32 arg1) {
 
     func_020af454(arg0);
     M2C_FIELD(arg0, s32 *, 0x94) = 0;
-    var_r1 = M2C_FIELD(arg0, s32 *, 0x94);
+    var_r1                       = M2C_FIELD(arg0, s32 *, 0x94);
     if (var_r1 < 5) {
         temp_r5 = arg0 + 0x1C;
         do {
@@ -30,7 +30,7 @@ void func_ov013_022225c8(s32 arg0, s32 arg1) {
                 } else {
                     {
                         s32 *obj = (s32 *) func_ov013_0222271c(temp_r5, M2C_FIELD(arg0, s32 *, 0x94));
-                        (**(M2C_UNK (***)()) obj)(obj);
+                        (**(M2C_UNK(***)()) obj)(obj);
                     }
                 }
             }
@@ -39,7 +39,7 @@ void func_ov013_022225c8(s32 arg0, s32 arg1) {
         } while (var_r1 < 5);
     }
     M2C_FIELD(arg0, s32 *, 0x94) = 0;
-    var_r1_2 = M2C_FIELD(arg0, s32 *, 0x94);
+    var_r1_2                     = M2C_FIELD(arg0, s32 *, 0x94);
     if (var_r1_2 < 5) {
         temp_r5_2 = arg0 + 0x44;
         do {
@@ -49,7 +49,7 @@ void func_ov013_022225c8(s32 arg0, s32 arg1) {
                 } else {
                     {
                         s32 *obj = (s32 *) func_ov013_02222724(temp_r5_2, M2C_FIELD(arg0, s32 *, 0x94));
-                        (**(M2C_UNK (***)()) obj)(obj);
+                        (**(M2C_UNK(***)()) obj)(obj);
                     }
                 }
             }
@@ -58,7 +58,7 @@ void func_ov013_022225c8(s32 arg0, s32 arg1) {
         } while (var_r1_2 < 5);
     }
     M2C_FIELD(arg0, s32 *, 0x94) = 0;
-    var_r1_3 = M2C_FIELD(arg0, s32 *, 0x94);
+    var_r1_3                     = M2C_FIELD(arg0, s32 *, 0x94);
     if (var_r1_3 < 5) {
         temp_r5_3 = arg0 + 0x6C;
         do {
@@ -68,7 +68,7 @@ void func_ov013_022225c8(s32 arg0, s32 arg1) {
                 } else {
                     {
                         s32 *obj = (s32 *) func_ov013_0222272c(temp_r5_3, M2C_FIELD(arg0, s32 *, 0x94));
-                        (**(M2C_UNK (***)()) obj)(obj);
+                        (**(M2C_UNK(***)()) obj)(obj);
                     }
                 }
             }

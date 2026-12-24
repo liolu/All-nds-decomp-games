@@ -11,14 +11,14 @@ void func_ov057_02226b20(void *arg0) {
     func_ov057_02226b74();
     temp_r0 = M2C_FIELD(arg0, s32 *, 0x12C8);
     switch (temp_r0) {                              /* irregular */
-    case 0:
-        func_020be378(&data_021ebfe9, 0, 0, 0);
-        return;
-    case 1:
-        func_020be378(&data_021ebfe9, 0, 3, 0x4D8);
-        return;
-    case 2:
-        func_020be378(&data_021ebfe9, 0, 3, 0x4D9);
-        return;
+        case 0:
+            func_020be378(&data_021ebfe9, 0, 0, 0);
+            return;
+        case 1:
+            func_020be378(&data_021ebfe9, 0, 3, 0x4D8);
+            return;
+        case 2:
+            func_020be378(&data_021ebfe9, 0, 3, 0x4D9);
+            return;
     }
 }

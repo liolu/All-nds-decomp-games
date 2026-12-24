@@ -10,7 +10,7 @@ void func_020ba764(s32 arg0, s32 arg1) {
     s32 var_r4;
     s32 var_r5;
 
-    sp0 = func_020ba7a0();
+    sp0    = func_020ba7a0();
     var_r4 = 0;
     var_r5 = arg0 + 0x1F4;
 loop_1:

@@ -21,8 +21,8 @@ struct VC0 {
     virtual void v();
 };
 extern "C" {
-M2C_UNK func_01ff80e0(...);                 
-M2C_UNK func_02023740(...);                   
+M2C_UNK func_01ff80e0(...);
+M2C_UNK func_02023740(...);
 extern M2C_UNK data_0215a58c;
 extern M2C_UNK data_021de1b0;
 extern M2C_UNK data_021de1f0;
@@ -33,9 +33,9 @@ M2C_UNK *func_02024b34(M2C_UNK *arg0) {
     func_01ff80e0(M2C_FIELD(arg0, s32 *, 0x4C), (s8 *) arg0 + 0x4C);
     func_01ff80e0(M2C_FIELD(arg0, s32 *, 0x3C), (s8 *) arg0 + 0x3C);
     func_02023740(arg0);
-    M2C_FIELD(arg0, M2C_UNK **, 0) = (M2C_UNK *) ((M2C_UNK *) M2C_FIELD(&data_021de1b0, M2C_UNK **, 0x5C));
+    M2C_FIELD(arg0, M2C_UNK **, 0)              = (M2C_UNK *) ((M2C_UNK *) M2C_FIELD(&data_021de1b0, M2C_UNK **, 0x5C));
     M2C_FIELD(&data_021de1b0, M2C_UNK **, 0x5C) = (M2C_UNK *) (arg0);
-    M2C_FIELD(&data_021de1f0, u16 *, 0x20) = (u16) ((u16) (M2C_FIELD(&data_021de1f0, u16 *, 0x20) + 1));
+    M2C_FIELD(&data_021de1f0, u16 *, 0x20)      = (u16) ((u16) (M2C_FIELD(&data_021de1f0, u16 *, 0x20) + 1));
     return (M2C_UNK *) (arg0);
 }
 }

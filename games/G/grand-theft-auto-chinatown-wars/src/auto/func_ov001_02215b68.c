@@ -7,7 +7,7 @@ s32 func_ov001_02215b68(void *arg0) {
     u16 temp_r2;
     u16 temp_r3;
 
-    if (((s32) (0x8000 & *(u16 *)0x027FFFA8) >> 0xF) != 0) {
+    if (((s32) (0x8000 & *(u16 *) 0x027FFFA8) >> 0xF) != 0) {
         return 0;
     }
     if (((u32) (M2C_FIELD(M2C_FIELD(&data_ov001_0221d968, void **, 4), u8 *, 0x38) << 0x1E) >> 0x1F) == 0) {

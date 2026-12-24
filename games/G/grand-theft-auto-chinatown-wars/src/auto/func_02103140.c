@@ -22,13 +22,13 @@ s32 func_02103140(s32 arg0, s32 arg1, s32 arg2) {
     s32 var_r5;
     s32 var_r6;
 
-    sp0 = arg0;
+    sp0  = arg0;
     sp14 = -1;
     sp10 = 0;
-    sp4 = arg1;
-    sp8 = arg2;
+    sp4  = arg1;
+    sp8  = arg2;
     if (arg1 > 0) {
-        spC = sp0;
+        spC    = sp0;
         var_r6 = sp0;
         do {
             temp_r0 = func_02102d18(sp10);
@@ -58,7 +58,7 @@ s32 func_02103140(s32 arg0, s32 arg1, s32 arg2) {
             var_r6 += 0xC;
             spC += 0xC;
             temp_r1 = sp10 + 1;
-            sp10 = temp_r1;
+            sp10    = temp_r1;
         } while (temp_r1 < sp4);
     }
     return sp14;

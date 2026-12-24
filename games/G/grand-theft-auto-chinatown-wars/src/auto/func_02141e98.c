@@ -12,7 +12,7 @@ void func_02141e98(s32 arg0, void *arg1) {
 
 loop_1:
     M2C_FIELD(arg1, s32 *, 4) = func_021366d4();
-    temp_r0 = func_02134fe0(0x027FFFE8) & 0x40;
+    temp_r0                   = func_02134fe0(0x027FFFE8) & 0x40;
     M2C_FIELD(arg1, s32 *, 0) = temp_r0;
     if ((temp_r0 == 0) && (func_02134f5c(arg0) != 0)) {
         func_021366e8(M2C_FIELD(arg1, s32 *, 4));

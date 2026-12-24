@@ -1,21 +1,21 @@
 /* compiler: 2.0/sp1p6 -thumb */
 #include "m2c.h"
 extern "C" {
-M2C_UNK func_02001c44(...);                   
-M2C_UNK func_020abffc(...);    
-M2C_UNK func_020ac084(...);                   
-M2C_UNK func_020ad9d0(...);              
-M2C_UNK func_020ad9fc(...);              
-M2C_UNK func_020bde44(...);         
-M2C_UNK func_020bde58(...);         
-M2C_UNK func_020bde74(...);         
-M2C_UNK func_020bf1c0(...); 
-M2C_UNK func_020bf1e4(...);              
-M2C_UNK func_020bf1f8(...);              
-M2C_UNK func_020bf9dc(...);              
-M2C_UNK func_020bfa7c(...);              
-M2C_UNK func_ov063_0222b90c(...);                   
-M2C_UNK func_ov063_0222bf50(...);                   
+M2C_UNK func_02001c44(...);
+M2C_UNK func_020abffc(...);
+M2C_UNK func_020ac084(...);
+M2C_UNK func_020ad9d0(...);
+M2C_UNK func_020ad9fc(...);
+M2C_UNK func_020bde44(...);
+M2C_UNK func_020bde58(...);
+M2C_UNK func_020bde74(...);
+M2C_UNK func_020bf1c0(...);
+M2C_UNK func_020bf1e4(...);
+M2C_UNK func_020bf1f8(...);
+M2C_UNK func_020bf9dc(...);
+M2C_UNK func_020bfa7c(...);
+M2C_UNK func_ov063_0222b90c(...);
+M2C_UNK func_ov063_0222bf50(...);
 extern M2C_UNK data_021ebfe9;
 extern M2C_UNK data_021ec67c;
 

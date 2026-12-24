@@ -20,7 +20,7 @@ void *func_ov017_022261c4(void *arg0) {
     func_ov017_02226260(arg0 + 0x178);
     func_ov017_02226284(arg0 + 0x18C);
     M2C_FIELD(arg0, s32 *, 0x1C) = 0;
-    M2C_FIELD(arg0, s8 *, 0x34) = 0;
+    M2C_FIELD(arg0, s8 *, 0x34)  = 0;
     M2C_FIELD(arg0, s8 *, 0x168) = 0;
     M2C_FIELD(arg0, s8 *, 0x169) = 0;
     return arg0;

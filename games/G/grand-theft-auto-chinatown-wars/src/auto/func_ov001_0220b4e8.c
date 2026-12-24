@@ -20,9 +20,9 @@ s32 func_ov001_0220b4e8(s32 arg0) {
         return 1;
     }
     func_02136ea8(temp_r2 + temp_r1, &sp0, 3);
-    var_r2 = 0;
+    var_r2                   = 0;
     M2C_FIELD(&sp0, s8 *, 3) = 0;
-    var_r3 = &sp0;
+    var_r3                   = &sp0;
 loop_4:
     if (*var_r3 == 0) {
         var_r2 += 1;

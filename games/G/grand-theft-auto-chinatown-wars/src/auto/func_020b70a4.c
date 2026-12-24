@@ -10,7 +10,7 @@ s32 func_020b70a4(s32 arg0, s32 arg1) {
     s32 temp_r4;
     u32 var_r5;
 
-    sp0 = arg0;
+    sp0    = arg0;
     var_r5 = 0;
 loop_1:
     temp_r4 = func_020b6fd0(&data_021ec8b0, var_r5);

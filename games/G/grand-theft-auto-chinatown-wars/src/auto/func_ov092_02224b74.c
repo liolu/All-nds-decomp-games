@@ -1,7 +1,10 @@
 /* compiler: 2.0/sp1p6 -thumb */
 #include "m2c.h"
 
-typedef struct { s32 a; s32 b; } PAIR8;
+typedef struct {
+    s32 a;
+    s32 b;
+} PAIR8;
 M2C_UNK func_01fff558();    /* extern */
 M2C_UNK func_02002a58();                   /* extern */
 M2C_UNK func_02016c68();                   /* extern */
@@ -78,14 +81,14 @@ void func_ov092_02224b74(s32 arg0, s32 arg1, M2C_UNK *arg2) {
     s32 var_r5_2;
     s32 var_r5_3;
 
-    sp8 = arg0;
-    sp14 = &data_ov092_02225fb0;
-    var_r7 = &data_ov092_02225f4c;
-    sp20 = arg0;
-    spC = arg1;
-    sp10 = arg2;
-    var_r5 = 0;
-    sp20 = arg0 + 0x6C;
+    sp8     = arg0;
+    sp14    = &data_ov092_02225fb0;
+    var_r7  = &data_ov092_02225f4c;
+    sp20    = arg0;
+    spC     = arg1;
+    sp10    = arg2;
+    var_r5  = 0;
+    sp20    = arg0 + 0x6C;
     temp_r4 = sp8 + 0x1C;
     do {
         func_020bceb8(sp84, &data_021ebfe9, 0xA, 0);
@@ -105,13 +108,13 @@ void func_ov092_02224b74(s32 arg0, s32 arg1, M2C_UNK *arg2) {
         func_020a6bcc(sp7C);
         var_r5 += 1;
         var_r7 = (s32 *) ((s8 *) var_r7 + 4);
-        sp14 = (M2C_UNK *) ((s8 *) sp14 + 0xC);
+        sp14   = (M2C_UNK *) ((s8 *) sp14 + 0xC);
     } while (var_r5 < 4);
-    sp18 = &data_ov092_02225f5c;
-    var_r7_2 = &data_ov092_02225ec0;
-    sp24 = sp8;
-    var_r5_2 = 0;
-    sp24 = sp8 + 0x6C;
+    sp18      = &data_ov092_02225f5c;
+    var_r7_2  = &data_ov092_02225ec0;
+    sp24      = sp8;
+    var_r5_2  = 0;
+    sp24      = sp8 + 0x6C;
     temp_r4_2 = sp8 + 0x3C;
     do {
         func_020bcdb4(sp6C, &data_021ebfe9, 1, 4, 0);
@@ -130,13 +133,13 @@ void func_ov092_02224b74(s32 arg0, s32 arg1, M2C_UNK *arg2) {
         func_020a6bcc(sp64);
         var_r5_2 += 1;
         var_r7_2 = (s32 *) ((s8 *) var_r7_2 + 4);
-        sp18 = (M2C_UNK *) ((s8 *) sp18 + 0xC);
+        sp18     = (M2C_UNK *) ((s8 *) sp18 + 0xC);
     } while (var_r5_2 < 2);
-    sp1C = &data_ov092_02225f8c;
-    var_r7_3 = &data_ov092_02225f34;
-    sp28 = sp8;
-    var_r5_3 = 0;
-    sp28 = sp8 + 0x6C;
+    sp1C      = &data_ov092_02225f8c;
+    var_r7_3  = &data_ov092_02225f34;
+    sp28      = sp8;
+    var_r5_3  = 0;
+    sp28      = sp8 + 0x6C;
     temp_r4_3 = sp8 + 0x4C;
     do {
         func_020bcfa0(sp54, &data_021ebfe9, spC, 0, 1, 0);
@@ -155,7 +158,7 @@ void func_ov092_02224b74(s32 arg0, s32 arg1, M2C_UNK *arg2) {
         func_020a6bcc(sp4C);
         var_r5_3 += 1;
         var_r7_3 = (s32 *) ((s8 *) var_r7_3 + 4);
-        sp1C = (M2C_UNK *) ((s8 *) sp1C + 0xC);
+        sp1C     = (M2C_UNK *) ((s8 *) sp1C + 0xC);
     } while (var_r5_3 < 3);
     func_020b7dd0(func_ov092_02224fc8(sp8 + 0x4C, 0), 1);
     func_020b7dd0(func_ov092_02224fc8(sp8 + 0x4C, 2), 1);

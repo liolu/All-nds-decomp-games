@@ -13,7 +13,7 @@ extern M2C_UNK data_ov105_0222d2b0;
 
 s32 func_ov105_0222a974(s32 arg0) {
     func_020af2dc(arg0);
-    *(M2C_UNK *)arg0 = &data_ov105_0222d2b0;
+    *(M2C_UNK *) arg0 = &data_ov105_0222d2b0;
     func_020b8d1c(arg0 + 0x20);
     func_ov105_0222a9d8(arg0 + 0x28);
     func_020aa740(arg0 + 0x30);

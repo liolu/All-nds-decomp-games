@@ -10,8 +10,9 @@ void func_020c3474(void *arg0, u8 arg1) {
     void *temp_r1;
 
     temp_r1 = M2C_FIELD(arg0, void **, 0);
-    if ((temp_r1 != NULL) && (temp_r0 = *M2C_FIELD(temp_r1, s32 **, 0x11C), (temp_r0 != 0)) && (M2C_FIELD(arg0, u8 *, 0xB) != arg1)) {
-        temp_r1_2 = func_02021710(temp_r0);
+    if ((temp_r1 != NULL) && (temp_r0 = *M2C_FIELD(temp_r1, s32 **, 0x11C), (temp_r0 != 0)) &&
+        (M2C_FIELD(arg0, u8 *, 0xB) != arg1)) {
+        temp_r1_2                  = func_02021710(temp_r0);
         M2C_FIELD(arg0, u8 *, 0xB) = arg1;
         if (arg1 != 0) {
             func_020c3548((s32) arg0, temp_r1_2);

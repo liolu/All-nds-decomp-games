@@ -13,7 +13,7 @@ extern M2C_UNK data_ov001_0221c260;
 s32 func_ov001_0220048c(s32 arg0, s32 arg1, s32 arg2) {
     s32 temp_r4;
 
-    temp_r4 = func_021366d4();
+    temp_r4                                     = func_021366d4();
     M2C_FIELD(&data_ov001_0221c260, s32 *, 0xC) = arg2;
     if (arg1 != 0) {
         func_02136ea8(arg1, M2C_FIELD(&data_ov001_0221c260, s32 *, 0x24), 0x50);
@@ -26,7 +26,9 @@ s32 func_ov001_0220048c(s32 arg0, s32 arg1, s32 arg2) {
         func_021366e8(temp_r4);
         return 1;
     }
-    if ((M2C_FIELD(&data_ov001_0221c260, s32 *, 0x18) == 3) && (func_0212dfb8(M2C_FIELD(&data_ov001_0221c260, s32 *, 0x20), M2C_FIELD(&data_ov001_0221c260, s32 *, 0x24), M2C_FIELD(&data_ov001_0221c260, s32 *, 0xC)) == 3)) {
+    if ((M2C_FIELD(&data_ov001_0221c260, s32 *, 0x18) == 3) &&
+        (func_0212dfb8(M2C_FIELD(&data_ov001_0221c260, s32 *, 0x20), M2C_FIELD(&data_ov001_0221c260, s32 *, 0x24),
+                       M2C_FIELD(&data_ov001_0221c260, s32 *, 0xC)) == 3)) {
         M2C_FIELD(&data_ov001_0221c260, s32 *, 0x18) = 8;
         func_021366e8(temp_r4);
         return 1;

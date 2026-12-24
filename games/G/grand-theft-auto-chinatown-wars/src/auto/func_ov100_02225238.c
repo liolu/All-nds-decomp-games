@@ -1,7 +1,10 @@
 /* compiler: 2.0/sp1p6 -thumb */
 #include "m2c.h"
 
-typedef struct { s32 a; s32 b; } PAIR8;
+typedef struct {
+    s32 a;
+    s32 b;
+} PAIR8;
 M2C_UNK func_01fff558(); /* extern */
 M2C_UNK func_02002a58();                   /* extern */
 s32 func_020a6f30();                             /* extern */
@@ -29,23 +32,23 @@ void func_ov100_02225238(void *arg0) {
     func_02002a58(sp8);
     temp_r0 = M2C_FIELD(arg0, u32 *, 0x13C);
     switch (temp_r0) {
-    case 0:
-        func_ov100_02225330(arg0 + 0x2C, 7);
-        return;
-    case 1:
-        func_ov100_02225330(arg0 + 0x2C, M2C_FIELD(arg0, s32 *, 0x120));
-        return;
-    case 2:
-        func_ov100_02225330(arg0 + 0x2C, M2C_FIELD(arg0, s32 *, 0x124));
-        return;
-    case 3:
-        func_ov100_02225330(arg0 + 0x2C, 0);
-        return;
-    case 4:
-        func_ov100_02225330(arg0 + 0x2C, 8);
-        return;
-    default:
-        func_ov100_02225330(arg0 + 0x2C, 7);
-        return;
+        case 0:
+            func_ov100_02225330(arg0 + 0x2C, 7);
+            return;
+        case 1:
+            func_ov100_02225330(arg0 + 0x2C, M2C_FIELD(arg0, s32 *, 0x120));
+            return;
+        case 2:
+            func_ov100_02225330(arg0 + 0x2C, M2C_FIELD(arg0, s32 *, 0x124));
+            return;
+        case 3:
+            func_ov100_02225330(arg0 + 0x2C, 0);
+            return;
+        case 4:
+            func_ov100_02225330(arg0 + 0x2C, 8);
+            return;
+        default:
+            func_ov100_02225330(arg0 + 0x2C, 7);
+            return;
     }
 }

@@ -14,7 +14,7 @@ void func_020560f4(void *arg0, s32 arg1) {
             var_r1 = 1;
         }
         M2C_FIELD(temp_r2, u8 *, 0x12) = (u8) (0x18 | (M2C_FIELD(temp_r2, u8 *, 0x12) & 3));
-        temp_r4 = M2C_FIELD(arg0, void **, 0x8C);
+        temp_r4                        = M2C_FIELD(arg0, void **, 0x8C);
         if (temp_r4 != NULL) {
             M2C_FIELD(temp_r4, u8 *, 0x12) = (u8) ((M2C_FIELD(temp_r4, u8 *, 0x12) & 3) | ((u32) (var_r1 << 0x1C) >> 0x1A));
         }

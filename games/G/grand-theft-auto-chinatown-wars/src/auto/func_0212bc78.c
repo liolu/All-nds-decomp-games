@@ -28,10 +28,10 @@ void func_0212bc78(void *arg0) {
     M2C_FIELD(temp_r0, s8 *, 4) = 1;
     M2C_FIELD(temp_r0, s8 *, 5) = 1;
     func_02136e14(temp_r5 + 0x1CC, 0, 8);
-    M2C_FIELD(temp_r0, s8 *, 6) = 0x16;
-    M2C_FIELD(temp_r0, s8 *, 7) = 3;
-    M2C_FIELD(temp_r0, s8 *, 8) = 0;
-    M2C_FIELD(temp_r0, s8 *, 9) = 0;
+    M2C_FIELD(temp_r0, s8 *, 6)   = 0x16;
+    M2C_FIELD(temp_r0, s8 *, 7)   = 3;
+    M2C_FIELD(temp_r0, s8 *, 8)   = 0;
+    M2C_FIELD(temp_r0, s8 *, 9)   = 0;
     M2C_FIELD(temp_r0, s8 *, 0xA) = 0x28;
     M2C_FIELD(temp_r0, s8 *, 0xB) = 0x14;
     M2C_FIELD(temp_r0, s8 *, 0xC) = 0;

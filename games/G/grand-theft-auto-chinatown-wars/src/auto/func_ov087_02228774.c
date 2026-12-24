@@ -18,7 +18,7 @@ void func_ov087_02228774(s32 arg0, s32 arg1, s32 arg2) {
         func_ov087_02225c80(sp0);
         func_02001c54(sp8, arg1);
         func_02002010(sp14, -1);
-        M2C_FIELD(sp0, s32 *, 4) = 0x64;
+        M2C_FIELD(sp0, s32 *, 4)  = 0x64;
         M2C_FIELD(sp14, s32 *, 8) = -1;
         if (var_r4 < 0xA) {
             M2C_FIELD(sp0, s8 *, 0x18) = 0;
@@ -27,15 +27,15 @@ void func_ov087_02228774(s32 arg0, s32 arg1, s32 arg2) {
             var_r4 -= 0xA;
         }
         switch (var_r4) {                           /* irregular */
-        case 0:
-            (*(s32 *) sp0) = 0;
-            break;
-        case 1:
-            (*(s32 *) sp0) = 1;
-            break;
-        case 2:
-            (*(s32 *) sp0) = 2;
-            break;
+            case 0:
+                (*(s32 *) sp0) = 0;
+                break;
+            case 1:
+                (*(s32 *) sp0) = 1;
+                break;
+            case 2:
+                (*(s32 *) sp0) = 2;
+                break;
         }
         func_ov087_022287ec(arg0 + 0x6DC, sp0);
     }

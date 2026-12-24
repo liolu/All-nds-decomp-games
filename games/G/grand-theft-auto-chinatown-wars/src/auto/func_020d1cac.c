@@ -11,20 +11,20 @@ s32 func_020d1cac(s32 arg0, u32 arg1) {
         return 0xE10;
     }
     switch (arg1) {
-    case 0:
-        return 0x4650;
-    case 1:
-        return 0x4650;
-    case 2:
-        return 0x4650;
-    case 3:
-        return 0x4650;
-    case 4:
-        return 0x4650;
-    case 5:
-        var_r0 = 0xE10;
+        case 0:
+            return 0x4650;
+        case 1:
+            return 0x4650;
+        case 2:
+            return 0x4650;
+        case 3:
+            return 0x4650;
+        case 4:
+            return 0x4650;
+        case 5:
+            var_r0 = 0xE10;
         /* fallthrough */
-    default:
-        return var_r0;
+        default:
+            return var_r0;
     }
 }

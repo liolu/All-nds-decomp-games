@@ -29,5 +29,5 @@ void func_ov189_02234ef8(void *arg0) {
     func_02008e94(&data_02178a30, 1);
     func_020089d0(&data_02178a30, 0, 0x2000, 0);
     func_020623ac(&data_021e1a48, 1);
-    M2C_FIELD(data_021e1a48, M2C_UNK (**)(void **, s32), 0x20)(&data_021e1a48, 1);
+    M2C_FIELD(data_021e1a48, M2C_UNK(**)(void **, s32), 0x20)(&data_021e1a48, 1);
 }

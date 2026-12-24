@@ -9,9 +9,9 @@ void func_02135c20(void *arg0) {
 
     if (M2C_FIELD(arg0, s32 *, 0x88) != 0) {
         do {
-            temp_r0 = func_02135190(arg0 + 0x88);
+            temp_r0                        = func_02135190(arg0 + 0x88);
             M2C_FIELD(temp_r0, s32 *, 0xC) = 0;
-            M2C_FIELD(temp_r0, s32 *, 8) = 0;
+            M2C_FIELD(temp_r0, s32 *, 8)   = 0;
             func_02135688();
         } while (M2C_FIELD(arg0, s32 *, 0x88) != 0);
     }

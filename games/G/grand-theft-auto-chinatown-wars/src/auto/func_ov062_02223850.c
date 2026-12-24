@@ -1,7 +1,10 @@
 /* compiler: 2.0/sp1p6 -thumb */
 #include "m2c.h"
 
-typedef struct { s32 a; s32 b; } PAIR8;
+typedef struct {
+    s32 a;
+    s32 b;
+} PAIR8;
 s32 func_ov062_0222314c();
 void func_020bcfa0();
 s32 func_ov062_02223714();
@@ -53,12 +56,12 @@ void func_ov062_02223850(s32 arg0) {
     s32 temp_r7;
     s32 var_r5;
 
-    spC = arg0;
-    sp10 = &data_ov062_02228778;
-    sp14 = arg0;
-    var_r6 = &data_ov062_02228888;
-    var_r5 = 0;
-    sp14 = arg0 + 0x4C;
+    spC     = arg0;
+    sp10    = &data_ov062_02228778;
+    sp14    = arg0;
+    var_r6  = &data_ov062_02228888;
+    var_r5  = 0;
+    sp14    = arg0 + 0x4C;
     temp_r4 = spC + 0x6C;
     temp_r7 = spC + 0x94;
 loop_1:
@@ -100,14 +103,14 @@ loop_1:
         func_020b7d30(func_ov062_02223714(temp_r4, var_r5), 0x32);
     } else {
         temp_r0 = func_ov062_02223714(temp_r4, var_r5);
-        sp1C = temp_r0;
+        sp1C    = temp_r0;
         func_020b7d30(temp_r0, func_020b7774(0x23, 0x2D));
     }
     func_020a6f74(func_ov062_02223714(temp_r4, var_r5), 1);
     func_020a6f74(func_ov062_0222370c(temp_r7, var_r5), 1);
     var_r5 += 1;
     var_r6 = (M2C_UNK *) ((s8 *) var_r6 + 0xC);
-    sp10 = (s32 *) ((s8 *) sp10 + 4);
+    sp10   = (s32 *) ((s8 *) sp10 + 4);
     if (var_r5 < 5) {
         goto loop_1;
     }

@@ -18,14 +18,14 @@ void func_ov072_02223640(s32 arg0) {
     s32 var_r5;
     s32 var_r7;
 
-    sp8 = arg0;
-    spC = 0;
+    sp8    = arg0;
+    spC    = 0;
     var_r7 = 6;
-    sp8 = arg0 + 0x1C;
+    sp8    = arg0 + 0x1C;
     do {
         var_r5 = sp8;
         var_r4 = 0;
-loop_2:
+    loop_2:
         func_020a84e4(&sp10, &data_021ec7a8, var_r4 + 8, var_r7, 5, 3);
         func_ov072_022236b8(var_r5, &sp10);
         func_020b45f0(&sp10);
@@ -41,6 +41,6 @@ loop_2:
         var_r7 += 0x1E;
         sp8 += 0x1C;
         temp_r0 = spC + 1;
-        spC = temp_r0;
+        spC     = temp_r0;
     } while (temp_r0 < 2);
 }

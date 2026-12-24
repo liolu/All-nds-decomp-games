@@ -78,13 +78,14 @@ void func_ov156_0223b5dc(void) {
     s8 *temp_r5;
 
     temp_r5 = (s8 *) (M2C_FIELD(&data_021e1a3c, s8 **, 4));
-    if ((func_02056074(temp_r5 + 0xA64) != 0) && (M2C_FIELD((s8 *) func_02056074(temp_r5 + 0xA64), u8 *, 0xC) != 0) && (M2C_FIELD(temp_r5, s8 *, 0xB25) == -1)) {
+    if ((func_02056074(temp_r5 + 0xA64) != 0) && (M2C_FIELD((s8 *) func_02056074(temp_r5 + 0xA64), u8 *, 0xC) != 0) &&
+        (M2C_FIELD(temp_r5, s8 *, 0xB25) == -1)) {
         temp_r0 = (s32) (func_020b6d48((s32) &data_021ec8b0));
         if (temp_r0 != 0) {
             temp_r4 = (s32) (func_020b6ab8(temp_r0));
             if ((u32) temp_r4 >= (u32) func_020b6ab4(temp_r0)) {
                 ((VC1 *) (temp_r5))->v((s32) (0x384));
-                ((VC0 *) ((s8 *)(temp_r5) + 0x19C))->v((s32) (0));
+                ((VC0 *) ((s8 *) (temp_r5) + 0x19C))->v((s32) (0));
                 func_0206c3d8((s32) (temp_r5 + 0x19C), 0);
                 return;
             }

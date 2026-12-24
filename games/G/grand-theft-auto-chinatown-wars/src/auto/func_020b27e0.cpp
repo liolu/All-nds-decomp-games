@@ -7,16 +7,16 @@ struct VC1 {
     virtual void v();
 };
 extern "C" {
-M2C_UNK func_02002008(...);              
-M2C_UNK func_020a7edc(...); 
-M2C_UNK func_020a7f1c(...); 
-M2C_UNK func_020a8004(...);   
-s32 func_020aa570(...);                          
-M2C_UNK func_020aa758(...);           
-M2C_UNK func_020aa800(...);                   
-M2C_UNK func_020aa8d0(...);           
-s32 func_020bfc3c(...);                       
-s32 func_020bfc6c(...);                       
+M2C_UNK func_02002008(...);
+M2C_UNK func_020a7edc(...);
+M2C_UNK func_020a7f1c(...);
+M2C_UNK func_020a8004(...);
+s32 func_020aa570(...);
+M2C_UNK func_020aa758(...);
+M2C_UNK func_020aa800(...);
+M2C_UNK func_020aa8d0(...);
+s32 func_020bfc3c(...);
+s32 func_020bfc6c(...);
 extern M2C_UNK data_021ebfe9;
 extern M2C_UNK data_021ec7a8;
 
@@ -35,7 +35,8 @@ void func_020b27e0(s8 *arg0, s32 arg1, s32 arg2) {
         ((VC1 *) (((s8 *) arg0 + 0x50)))->v();
         return;
     }
-    if (((func_020bfc3c(&data_021ebfe9) != 0) && (M2C_FIELD(arg0, s32 *, 0x38) != 2)) || (func_020bfc6c(&data_021ebfe9) == 0x344)) {
+    if (((func_020bfc3c(&data_021ebfe9) != 0) && (M2C_FIELD(arg0, s32 *, 0x38) != 2)) ||
+        (func_020bfc6c(&data_021ebfe9) == 0x344)) {
         if (func_020aa570(arg0 + 0x50) != 0) {
             ((VC0 *) (((s8 *) arg0 + 0x50)))->v();
         }

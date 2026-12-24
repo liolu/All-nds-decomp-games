@@ -11,8 +11,8 @@ void func_02088208(void *arg0, s32 arg1, void *arg2) {
         M2C_FIELD(arg2, s8 *, 6) = 1;
         return;
     }
-    temp_r2 = M2C_FIELD(arg2, void **, 0);
+    temp_r2                        = M2C_FIELD(arg2, void **, 0);
     M2C_FIELD(temp_r2, s8 *, 0xAC) = 1;
     M2C_FIELD(temp_r2, s8 *, 0xAB) = 0;
-    M2C_FIELD(arg2, s8 *, 4) = 0;
+    M2C_FIELD(arg2, s8 *, 4)       = 0;
 }

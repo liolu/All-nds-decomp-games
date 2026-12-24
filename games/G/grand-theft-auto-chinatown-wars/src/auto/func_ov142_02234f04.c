@@ -28,10 +28,10 @@ void func_ov142_02234f04(void *arg0) {
         func_02004948(temp_r4);
     }
     M2C_FIELD(var_r5, s32 *, 0x90) = 0;
-    temp_r0 = M2C_FIELD(var_r5, void ***, 0xA0);
+    temp_r0                        = M2C_FIELD(var_r5, void ***, 0xA0);
     if (temp_r0 != NULL) {
         if (temp_r0 != NULL) {
-            M2C_FIELD(*temp_r0, M2C_UNK (**)(), 4)(temp_r0);
+            M2C_FIELD(*temp_r0, M2C_UNK(**)(), 4)(temp_r0);
         }
         M2C_FIELD(var_r5, void ***, 0xA0) = NULL;
     }

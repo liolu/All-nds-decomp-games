@@ -15,22 +15,22 @@ struct VC0 {
     virtual void v();
 };
 extern "C" {
-M2C_UNK func_02016cf4(...);                   
-M2C_UNK func_020a3818(...);        
-M2C_UNK func_020a68dc(...);              
-M2C_UNK func_020a6d30(...);    
-M2C_UNK func_020a6f74(...);                    
-M2C_UNK func_020a7004(...); 
-M2C_UNK func_020a719c(...);                    
-M2C_UNK func_020a72ac(...);                    
-s32 func_020a74d8(...);                                
-M2C_UNK func_020af454(...);                      
-M2C_UNK func_020b40d4(...);                    
-M2C_UNK func_020bd22c(...); 
-M2C_UNK func_ov105_0222772c(...);   
-M2C_UNK func_ov105_022277b0(...); 
-M2C_UNK func_ov105_02227f5c(...); 
-s32 func_ov105_02228010(...);               
+M2C_UNK func_02016cf4(...);
+M2C_UNK func_020a3818(...);
+M2C_UNK func_020a68dc(...);
+M2C_UNK func_020a6d30(...);
+M2C_UNK func_020a6f74(...);
+M2C_UNK func_020a7004(...);
+M2C_UNK func_020a719c(...);
+M2C_UNK func_020a72ac(...);
+s32 func_020a74d8(...);
+M2C_UNK func_020af454(...);
+M2C_UNK func_020b40d4(...);
+M2C_UNK func_020bd22c(...);
+M2C_UNK func_ov105_0222772c(...);
+M2C_UNK func_ov105_022277b0(...);
+M2C_UNK func_ov105_02227f5c(...);
+s32 func_ov105_02228010(...);
 extern M2C_UNK data_021ebfe9;
 extern M2C_UNK data_ov000_02218b24;
 extern M2C_UNK data_ov000_02219fc8;
@@ -79,9 +79,9 @@ void func_ov105_02227dd8(s8 *arg0) {
         }
         var_r4 += 1;
     } while (var_r4 < 5);
-    var_r7 = (s32 *) (&data_ov105_0222bee0);
+    var_r7   = (s32 *) (&data_ov105_0222bee0);
     var_r4_2 = (s32) (0);
-    sp18 = (M2C_UNK *) (&data_ov105_0222c460);
+    sp18     = (M2C_UNK *) (&data_ov105_0222c460);
     do {
         func_020bd22c(sp1C, &data_021ebfe9, 0x2F, 0);
         func_020a68dc(func_ov105_02228010(arg0 + 0x13E0, var_r4_2), sp1C);
@@ -94,7 +94,7 @@ void func_ov105_02227dd8(s8 *arg0) {
         func_020a6f74(func_ov105_02228010(arg0 + 0x13E0, var_r4_2), 1);
         var_r4_2 += 1;
         var_r7 = (s32 *) ((s8 *) var_r7 + 4);
-        sp18 = (M2C_UNK *) ((s8 *) sp18 + 0xC);
+        sp18   = (M2C_UNK *) ((s8 *) sp18 + 0xC);
     } while (var_r4_2 < 5);
 }
 }

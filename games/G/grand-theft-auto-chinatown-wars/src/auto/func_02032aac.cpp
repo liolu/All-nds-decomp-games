@@ -28,7 +28,8 @@ s32 func_02032aac(s32 arg0, s8 **arg1) {
     } else {
         var_r3 = (s8 **) (NULL);
     }
-    if ((var_r3 != NULL) && (func_02032a98(arg0, (s32) M2C_FIELD(var_r3, u8 *, 0x204), (s32) M2C_FIELD(var_r3, u8 *, 0x205)) != 0)) {
+    if ((var_r3 != NULL) &&
+        (func_02032a98(arg0, (s32) M2C_FIELD(var_r3, u8 *, 0x204), (s32) M2C_FIELD(var_r3, u8 *, 0x205)) != 0)) {
         return (s32) (1);
     }
     if ((var_r4 == NULL) || ((u32) (((VC0 *) (var_r4))->v() - 0x29) > 0xCU)) {

@@ -19,7 +19,7 @@ void func_0207ca4c(void *arg0) {
     }
     func_02071048(temp_r0, var_r1, M2C_FIELD(arg0, u8 *, 0x25));
     M2C_FIELD(arg0, u8 *, 0x25) = (u8) (M2C_FIELD(arg0, u8 *, 0x25) - 1);
-    temp_r0_2 = func_0208f7bc(arg0 + 0x14);
+    temp_r0_2                   = func_0208f7bc(arg0 + 0x14);
     if (M2C_FIELD(arg0, u8 *, 0x26) != 0) {
         var_r1_2 = 1;
     } else {

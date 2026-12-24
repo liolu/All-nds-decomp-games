@@ -9,7 +9,7 @@ s32 func_020db1b0(u32 arg0, s32 arg1) {
     if (arg1 == 0) {
         return 0;
     }
-    temp_r2 = *((M2C_UNK *)((s8 *)&data_021553d0 + (arg1 * 4)));
+    temp_r2 = *((M2C_UNK *) ((s8 *) &data_021553d0 + (arg1 * 4)));
     if (arg0 < temp_r2) {
         return 0;
     }

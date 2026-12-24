@@ -11,7 +11,7 @@ void func_020c33d4(s32 arg0, s8 *arg1, s32 arg2, s32 arg3, s32 arg4, u8 arg5, u8
     s32 temp_r2;
     s32 var_r4;
 
-    spC = (s32) (arg2);
+    spC    = (s32) (arg2);
     var_r4 = (s32) (arg4);
     if (arg5 != 0) {
         var_r4 = (s32) ((s32) (s16) (var_r4 + func_02021a4c(data_027e06f8)));

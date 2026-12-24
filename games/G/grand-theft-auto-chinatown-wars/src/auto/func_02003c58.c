@@ -9,7 +9,7 @@ s32 func_02003c58(void *arg0) {
     s32 var_r1_2;
 
     temp_r4 = M2C_FIELD(arg0, s32 *, 0x64);
-    var_r1 = 0;
+    var_r1  = 0;
     if ((temp_r4 == data_027e02cc) || (M2C_FIELD(arg0, s32 *, 0x68) == data_027e02cc)) {
         var_r1_2 = temp_r4 - M2C_FIELD(arg0, s32 *, 0x68);
         if (var_r1_2 <= 0) {

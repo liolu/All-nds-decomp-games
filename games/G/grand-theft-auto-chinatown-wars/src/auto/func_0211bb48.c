@@ -27,8 +27,8 @@ s32 func_0211bb48(s32 arg0, s32 arg1, s32 arg2) {
     if (M2C_FIELD(temp_r0, s32 *, 4) != 2) {
         func_02143468(&data_0216ee70, &data_0216ee64, &data_0216ee50, 0xCE);
     }
-    temp_r7 = func_0211bcdc(temp_r0);
-    temp_r5 = func_02145300();
+    temp_r7   = func_0211bcdc(temp_r0);
+    temp_r5   = func_02145300();
     temp_r0_2 = func_02111950(temp_r5 + func_02145300(arg2) + 1);
     func_02145314(temp_r0_2, temp_r7);
     func_021453c8(temp_r0_2, arg2);

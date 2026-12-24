@@ -11,8 +11,8 @@ s32 func_02137784(s32 arg0) {
     s32 var_r4;
 
     temp_r0 = func_021366d4(arg0);
-    var_r4 = 0;
-    var_r1 = M2C_FIELD(&data_021f9860, M2C_UNK **, 8);
+    var_r4  = 0;
+    var_r1  = M2C_FIELD(&data_021f9860, M2C_UNK **, 8);
     if (var_r1 != NULL) {
         do {
             var_r1 = *var_r1;

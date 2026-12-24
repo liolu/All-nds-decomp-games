@@ -58,21 +58,21 @@ struct VC1 {
     virtual void v();
 };
 extern "C" {
-M2C_UNK func_02004948(...);                         
-M2C_UNK func_02007728(...);              
-M2C_UNK func_02007ac4(...);         
-M2C_UNK func_020088d4(...);         
-M2C_UNK func_02008e94(...);              
-M2C_UNK func_02008efc(...);              
-M2C_UNK func_0200bda4(...);                         
-M2C_UNK func_0201f020(...);         
-M2C_UNK func_020545f8(...);                            
-M2C_UNK func_0206255c(...);                     
-M2C_UNK func_02062580(...);                     
-M2C_UNK func_ov118_02237ee4(...);                
+M2C_UNK func_02004948(...);
+M2C_UNK func_02007728(...);
+M2C_UNK func_02007ac4(...);
+M2C_UNK func_020088d4(...);
+M2C_UNK func_02008e94(...);
+M2C_UNK func_02008efc(...);
+M2C_UNK func_0200bda4(...);
+M2C_UNK func_0201f020(...);
+M2C_UNK func_020545f8(...);
+M2C_UNK func_0206255c(...);
+M2C_UNK func_02062580(...);
+M2C_UNK func_ov118_02237ee4(...);
 extern M2C_UNK data_021716a4;
 extern M2C_UNK data_02178a30;
-extern s8 * data_021e1a48;
+extern s8 *data_021e1a48;
 extern M2C_UNK data_027e0118;
 extern M2C_UNK data_027e028c;
 
@@ -172,7 +172,7 @@ void func_ov118_02236ee4(s8 *arg0) {
     }
     M2C_FIELD(sp0, s32 *, 0x8BC) = (s32) (0);
     M2C_FIELD(sp0, s32 *, 0x978) = (s32) (0);
-    temp_r4_2 = (s32) (M2C_FIELD(sp0, s32 *, 0x754));
+    temp_r4_2                    = (s32) (M2C_FIELD(sp0, s32 *, 0x754));
     if (temp_r4_2 != 0) {
         if (temp_r4_2 != 0) {
             func_0200bda4(temp_r4_2);
@@ -185,7 +185,7 @@ void func_ov118_02236ee4(s8 *arg0) {
     do {
         var_r5 = (s8 *) (sp4);
         var_r4 = (u32) (0);
-loop_32:
+    loop_32:
         temp_r1_9 = (s32) (M2C_FIELD(var_r5, s32 *, 0x774));
         if (temp_r1_9 != 0) {
             func_02007ac4(&data_027e0118, temp_r1_9, 0);
@@ -203,7 +203,7 @@ loop_32:
         }
         sp4 += 0x3C;
         temp_r0 = (u32) (sp8 + 1);
-        sp8 = (u32) (temp_r0);
+        sp8     = (u32) (temp_r0);
     } while (temp_r0 < 2U);
     temp_r1_11 = (s32) (M2C_FIELD(sp0, s32 *, 0x980));
     if (temp_r1_11 != 0) {

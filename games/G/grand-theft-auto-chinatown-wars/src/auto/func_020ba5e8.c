@@ -27,16 +27,16 @@ void func_020ba5e8(s32 arg0, s32 arg1, s32 *arg2, u32 *arg3, s32 *arg4, u32 *arg
     u32 temp_r0_2;
     s32 temp_r0;
 
-    sp0 = arg1;
-    *arg2 = -1;
-    *arg4 = -1;
+    sp0    = arg1;
+    *arg2  = -1;
+    *arg4  = -1;
     var_r4 = 0x05F5E0FF;
-    sp4 = arg3;
-    sp8 = 0;
+    sp4    = arg3;
+    sp8    = 0;
     var_r6 = arg0 + 0xB0;
     do {
         var_r5 = 0;
-loop_2:
+    loop_2:
         func_02002008(sp10, 0);
         func_02002008(sp14, 0);
         func_02002008(&sp14[1], 0);
@@ -49,11 +49,11 @@ loop_2:
             func_020a2990(spC, sp34);
             temp_r0_2 = func_020a22f4(spC);
             if (temp_r0_2 < var_r4) {
-                *arg4 = *arg2;
-                *arg5 = var_r4;
+                *arg4  = *arg2;
+                *arg5  = var_r4;
                 var_r4 = temp_r0_2;
-                *arg2 = sp8;
-                *sp4 = temp_r0_2;
+                *arg2  = sp8;
+                *sp4   = temp_r0_2;
             }
         }
         var_r5 += 1;
@@ -62,7 +62,7 @@ loop_2:
         }
         var_r6 += 0x24;
         temp_r0 = sp8 + 1;
-        sp8 = temp_r0;
+        sp8     = temp_r0;
     } while (temp_r0 < 9);
     if ((s32) *sp4 > 0x1F4) {
         *arg2 = -1;

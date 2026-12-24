@@ -4,8 +4,8 @@ struct VC0 {
     virtual void v();
 };
 extern "C" {
-s32 func_020a74d8(...);                 
-s32 func_020ad6a4(...);                 
+s32 func_020a74d8(...);
+s32 func_020ad6a4(...);
 
 void func_ov087_0222649c(s8 *arg0) {
     s8 *var_r4;
@@ -13,9 +13,9 @@ void func_ov087_0222649c(s8 *arg0) {
     s32 var_r7;
     s8 *var_r5;
 
-    var_r5 = (s8 *) (arg0);
-    var_r7 = (s32) (0);
-    var_r4 = (s8 *) ((s8 *) (var_r5 + 0x1C));
+    var_r5  = (s8 *) (arg0);
+    var_r7  = (s32) (0);
+    var_r4  = (s8 *) ((s8 *) (var_r5 + 0x1C));
     temp_r6 = (s32 *) (var_r5 + 0x168);
     do {
         if ((func_020a74d8(var_r4) != 0) && (func_020ad6a4(var_r4) != 0)) {

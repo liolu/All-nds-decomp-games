@@ -17,6 +17,6 @@ s32 func_020864ac(void *arg0) {
     if (func_020863ec((s32) arg0) == 0) {
         var_r5 += 1;
     }
-    M2C_FIELD(arg0, u8 *, 0x2F) = (u8) *((M2C_UNK *)((s8 *)&data_02155738 + (var_r5 * 4)));
+    M2C_FIELD(arg0, u8 *, 0x2F) = (u8) * ((M2C_UNK *) ((s8 *) &data_02155738 + (var_r5 * 4)));
     return 0;
 }

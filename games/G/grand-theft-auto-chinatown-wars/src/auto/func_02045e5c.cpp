@@ -88,11 +88,11 @@ s32 func_02045e5c(s32 arg0, s32 arg1) {
             } else {
                 var_r3 = (s32) (0);
             }
-            (*(s32 *) sp10) = 0;
+            (*(s32 *) sp10)           = 0;
             M2C_FIELD(sp10, s32 *, 4) = (s32) (0);
             M2C_FIELD(sp10, s32 *, 8) = (s32) (0);
-            (*(s16 *) spC) = 0x1000;
-            func_020f60a0(arg0, arg0 + 0x30, 9, (s32) spC,  sp10,  var_r3,  0);
+            (*(s16 *) spC)            = 0x1000;
+            func_020f60a0(arg0, arg0 + 0x30, 9, (s32) spC, sp10, var_r3, 0);
             ((VC2 *) (arg0))->v((s32) (1));
             M2C_FIELD(arg0, s16 *, 0xAC) = (s16) (0);
             return (s32) (0);
@@ -100,7 +100,9 @@ s32 func_02045e5c(s32 arg0, s32 arg1) {
         return (s32) ((s32) var_r0);
     }
     var_r0 = (u32) ((u32) func_02045570(arg0, arg1, 1));
-    if ((var_r0 != 0) && ((temp_r0 = *M2C_FIELD(arg1, s8 ****, 0), (temp_r0 == 0)) || ((u32) (((VC1 *) (temp_r0))->v() - 0x36) > 1U) || (var_r0 = (u32) M2C_FIELD(arg0, s16 *, 0xAC), ((s32) var_r0 >= 8)))) {
+    if ((var_r0 != 0) &&
+        ((temp_r0 = *M2C_FIELD(arg1, s8 ****, 0), (temp_r0 == 0)) || ((u32) (((VC1 *) (temp_r0))->v() - 0x36) > 1U) ||
+         (var_r0 = (u32) M2C_FIELD(arg0, s16 *, 0xAC), ((s32) var_r0 >= 8)))) {
         temp_r0_2 = (s8 **) (*M2C_FIELD(arg1, s8 ****, 0));
         if ((temp_r0_2 != 0) && ((((VC0 *) (temp_r0_2))->v() - 0x2D) == 0)) {
             M2C_FIELD(arg0, s8 *, 0xAF) = (s8) (1);
@@ -109,7 +111,7 @@ s32 func_02045e5c(s32 arg0, s32 arg1) {
         }
         func_02044878(arg0, arg1);
         func_02043c14(arg0, (s32) &data_0215addc);
-        var_r0 = (u32) (0);
+        var_r0                       = (u32) (0);
         M2C_FIELD(arg0, s16 *, 0xAC) = (s16) (0);
     }
     return (s32) ((s32) var_r0);

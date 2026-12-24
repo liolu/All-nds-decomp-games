@@ -28,9 +28,9 @@ void func_ov103_02222484(s32 arg0) {
     s32 var_r4;
     s32 temp_r5;
 
-    var_r7 = &data_ov103_0222dd0c;
-    var_r6 = &data_ov103_0222dcf4;
-    var_r4 = 0;
+    var_r7  = &data_ov103_0222dd0c;
+    var_r6  = &data_ov103_0222dcf4;
+    var_r4  = 0;
     temp_r5 = arg0 + 0x48;
     do {
         if (var_r4 == 1) {
@@ -47,7 +47,8 @@ void func_ov103_02222484(s32 arg0) {
         func_020a3818((s32) sp34, (s32) var_r6);
         func_020a7564(func_ov103_0222257c(temp_r5, var_r4), (s32) sp34);
         func_020a719c(func_ov103_0222257c(temp_r5, var_r4), 1);
-        func_020a7004(func_ov103_0222257c(temp_r5, var_r4), 1, 1, 1, /* extra? */ 1, /* extra? */ 1, /* extra? */ 1, /* extra? */ 0, /* extra? */ 0, /* extra? */ 0);
+        func_020a7004(func_ov103_0222257c(temp_r5, var_r4), 1, 1, 1, /* extra? */ 1, /* extra? */ 1, /* extra? */ 1,
+                      /* extra? */ 0, /* extra? */ 0, /* extra? */ 0);
         func_020acb28(func_ov103_0222257c(temp_r5, var_r4), 1);
         func_020a3818((s32) sp28, (s32) var_r6);
         func_020ac720(func_ov103_0222257c(temp_r5, var_r4), (s32) sp28, 0x100000);

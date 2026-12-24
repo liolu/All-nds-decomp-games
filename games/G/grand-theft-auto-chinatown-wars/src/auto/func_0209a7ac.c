@@ -20,13 +20,13 @@ loop_1:
         }
     }
     if (var_r0 < 4) {
-        (*(s32 *) sp0) = M2C_FIELD(arg3, s32 *, 0);
+        (*(s32 *) sp0)           = M2C_FIELD(arg3, s32 *, 0);
         M2C_FIELD(sp0, s32 *, 4) = M2C_FIELD(arg3, s32 *, 4);
         M2C_FIELD(sp0, s32 *, 8) = M2C_FIELD(arg3, s32 *, 8);
-        (*(s32 *) spC) = M2C_FIELD(arg2, s32 *, 0);
+        (*(s32 *) spC)           = M2C_FIELD(arg2, s32 *, 0);
         M2C_FIELD(spC, s32 *, 4) = M2C_FIELD(arg2, s32 *, 4);
         M2C_FIELD(spC, s32 *, 8) = M2C_FIELD(arg2, s32 *, 8);
-        temp_r5 = var_r0 * 0x78;
+        temp_r5                  = var_r0 * 0x78;
         func_0209a444((s32) (arg0 + temp_r5), arg1, (s32) spC, (s32) sp0);
         return arg0 + temp_r5;
     }

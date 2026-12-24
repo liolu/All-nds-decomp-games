@@ -22,21 +22,21 @@ void func_ov110_02222654(void *arg0) {
         } else {
             temp_r0 = M2C_FIELD(arg0, u32 *, 0x1C);
             switch (temp_r0) {
-            case 1:
-                func_020be378(&data_021ebfe9, 0, 3, 0x4C9);
-                break;
-            case 2:
-                func_020be378(&data_021ebfe9, 0, 3, 0x4CC);
-                break;
-            case 3:
-                func_020be378(&data_021ebfe9, 0, 3, 0x4CD);
-                break;
-            case 4:
-                func_020be378(&data_021ebfe9, 0, 3, 0x4D1);
-                break;
-            default:
-                func_020be378(&data_021ebfe9, 0, 0, 0);
-                break;
+                case 1:
+                    func_020be378(&data_021ebfe9, 0, 3, 0x4C9);
+                    break;
+                case 2:
+                    func_020be378(&data_021ebfe9, 0, 3, 0x4CC);
+                    break;
+                case 3:
+                    func_020be378(&data_021ebfe9, 0, 3, 0x4CD);
+                    break;
+                case 4:
+                    func_020be378(&data_021ebfe9, 0, 3, 0x4D1);
+                    break;
+                default:
+                    func_020be378(&data_021ebfe9, 0, 0, 0);
+                    break;
             }
             M2C_FIELD(arg0, u8 *, 0x20) = 1U;
         }

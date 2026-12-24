@@ -14,7 +14,7 @@ void *func_0211ff50(s32 arg0) {
     }
     var_r4 = 0;
     if (func_02110b90() > 0) {
-loop_4:
+    loop_4:
         var_r0 = func_02110b94(data_021f335c, var_r4);
         if (M2C_FIELD(var_r0, s32 *, 8) != arg0) {
             var_r4 += 1;
@@ -24,7 +24,7 @@ loop_4:
             goto loop_4;
         }
     } else {
-block_6:
+    block_6:
         var_r0 = NULL;
     }
     return var_r0;

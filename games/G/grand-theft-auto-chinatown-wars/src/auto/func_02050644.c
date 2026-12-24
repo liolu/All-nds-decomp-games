@@ -10,8 +10,8 @@ void func_02050644(s32 arg0, s32 arg1) {
     s32 var_r4;
     void *temp_r5;
 
-    temp_r5 = *((M2C_UNK *)((s8 *)&data_027e06f8 + (arg0 * 4)));
-    var_r4 = func_020db394(temp_r5 + 0x298);
+    temp_r5 = *((M2C_UNK *) ((s8 *) &data_027e06f8 + (arg0 * 4)));
+    var_r4  = func_020db394(temp_r5 + 0x298);
     if (arg1 != 0) {
         if ((var_r4 < 6) && (var_r4 < (s32) M2C_FIELD(temp_r5, s32 *, 0x2A4))) {
             var_r4 += 1;

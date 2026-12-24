@@ -23,7 +23,7 @@ s32 func_ov073_02229690(s32 arg0) {
         do {
             func_020a3818(sp10, var_r5);
             if (func_020a15a0(arg0, sp14) != 0) {
-                func_020a3818(sp4, (M2C_UNK *)((s8 *)&data_ov073_022304cc + (0xC * var_r4)));
+                func_020a3818(sp4, (M2C_UNK *) ((s8 *) &data_ov073_022304cc + (0xC * var_r4)));
                 func_020a2b90(sp0, sp8, arg0);
                 return func_020a2234(sp0, 5);
             }

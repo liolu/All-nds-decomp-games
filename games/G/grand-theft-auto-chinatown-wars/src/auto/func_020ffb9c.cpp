@@ -127,7 +127,7 @@ void func_020ffb9c(s32 arg0, s8 *arg1, s32 arg2) {
     M2C_FIELD(arg1, u16 *, 0x4E) = (u16) ((u16) (M2C_FIELD(arg1, u16 *, 0x4E) | 0x100));
     M2C_FIELD(arg1, u16 *, 0x4E) = (u16) ((u16) (M2C_FIELD(arg1, u16 *, 0x4E) | 2));
     M2C_FIELD(arg1, u16 *, 0x4E) = (u16) ((u16) (M2C_FIELD(arg1, u16 *, 0x4E) | 8));
-    (*(s32 *) sp0) = 0x50000;
+    (*(s32 *) sp0)               = 0x50000;
     ((VC0 *) (arg1))->v((s32) (sp0));
 }
 }

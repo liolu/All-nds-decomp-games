@@ -16,7 +16,8 @@ extern M2C_UNK func_ov001_02208e38;
 extern M2C_UNK func_ov001_02209084;
 
 void func_ov001_022094e0(void) {
-    if ((func_ov001_02214d44(0) == 0) && ((data_ov001_0221d8a8 != 0) || (func_ov001_02214d44(1) == 0)) && (func_ov001_02203fe8() != 0) && ((data_ov001_0221d8a8 != 0) || (func_ov001_0220713c() != 0))) {
+    if ((func_ov001_02214d44(0) == 0) && ((data_ov001_0221d8a8 != 0) || (func_ov001_02214d44(1) == 0)) &&
+        (func_ov001_02203fe8() != 0) && ((data_ov001_0221d8a8 != 0) || (func_ov001_0220713c() != 0))) {
         func_ov001_02203e40();
         func_ov001_0221524c(0);
         if (data_ov001_0221d8a8 == 0) {

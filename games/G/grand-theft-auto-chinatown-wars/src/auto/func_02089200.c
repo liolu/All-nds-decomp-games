@@ -9,6 +9,6 @@ void func_02089200(void *arg0) {
     func_0208823c();
     temp_r0 = *M2C_FIELD(arg0, void ****, 0x1C);
     if (temp_r0 != NULL) {
-        M2C_FIELD(*temp_r0, M2C_UNK (**)(void **, s32), 0x80)(temp_r0, 1);
+        M2C_FIELD(*temp_r0, M2C_UNK(**)(void **, s32), 0x80)(temp_r0, 1);
     }
 }

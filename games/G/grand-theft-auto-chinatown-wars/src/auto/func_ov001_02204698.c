@@ -17,11 +17,11 @@ void func_ov001_02204698(void) {
     func_ov001_022043f8(&data_ov001_02219c44, &func_021349c4);
     temp_r0 = func_ov001_02206f4c();
     switch (temp_r0) {                              /* irregular */
-    case 0:
-        func_ov001_022043f8(M2C_FIELD(&data_ov001_02219bf4, M2C_UNK **, 0), &func_0213485c);
-        return;
-    case 1:
-        func_ov001_022043f8(M2C_FIELD(&data_ov001_02219bf4, M2C_UNK **, 4), &func_0213485c);
-        return;
+        case 0:
+            func_ov001_022043f8(M2C_FIELD(&data_ov001_02219bf4, M2C_UNK **, 0), &func_0213485c);
+            return;
+        case 1:
+            func_ov001_022043f8(M2C_FIELD(&data_ov001_02219bf4, M2C_UNK **, 4), &func_0213485c);
+            return;
     }
 }

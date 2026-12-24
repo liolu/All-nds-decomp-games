@@ -12,5 +12,5 @@ void func_02078c30(M2C_UNK arg0, void *arg1, void *arg2) {
     }
     func_020789c8(arg0, M2C_FIELD(arg1, s32 *, 0), M2C_FIELD(arg2, void **, 0));
     M2C_FIELD(M2C_FIELD(arg2, void **, 0), s8 *, 0x66) = 0;
-    M2C_FIELD(arg2, s8 *, 4) = 0;
+    M2C_FIELD(arg2, s8 *, 4)                           = 0;
 }

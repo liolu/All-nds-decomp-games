@@ -13,7 +13,8 @@ extern M2C_UNK data_027e06f8;
 void func_020367bc(s32 arg0, s32 arg1) {
     u32 var_r1;
 
-    if ((M2C_FIELD(arg0, u8 *, 0x212) == 0) && (arg1 != 0) && (arg0 == *((M2C_UNK *)((s8 *)&data_027e06f8 + (data_027e06f4 * 4))))) {
+    if ((M2C_FIELD(arg0, u8 *, 0x212) == 0) && (arg1 != 0) &&
+        (arg0 == *((M2C_UNK *) ((s8 *) &data_027e06f8 + (data_027e06f4 * 4))))) {
         func_0205eaac((s32) &data_021e1110, 1);
     }
     var_r1 = arg1 + M2C_FIELD(arg0, u8 *, 0x212);

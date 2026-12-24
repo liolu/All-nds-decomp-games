@@ -22,17 +22,17 @@ void func_ov018_02224edc(s32 arg0) {
     func_ov018_02225018(arg0 + 0x370, &sp8);
     temp_r0 = func_ov018_02225028(arg0 + 0xEEC);
     switch (temp_r0) {                              /* irregular */
-    case 0:
-        func_ov018_0222502c(arg0 + 0x370, 0x52, &data_ov018_02226a10, &data_ov018_02226a1c, 1, 6);
-        return;
-    case 1:
-        func_ov018_0222502c(arg0 + 0x370, 0x52, &data_ov018_02226a28, &data_ov018_02226a34, 1, 6);
-        return;
-    case 2:
-        func_ov018_0222502c(arg0 + 0x370, 0x52, &data_ov018_02226a54, &data_ov018_02226a6c, 2, 6);
-        return;
-    default:
-        func_ov018_0222502c(arg0 + 0x370, 0x52, &data_ov018_02226a10, &data_ov018_02226a1c, 1, 6);
-        return;
+        case 0:
+            func_ov018_0222502c(arg0 + 0x370, 0x52, &data_ov018_02226a10, &data_ov018_02226a1c, 1, 6);
+            return;
+        case 1:
+            func_ov018_0222502c(arg0 + 0x370, 0x52, &data_ov018_02226a28, &data_ov018_02226a34, 1, 6);
+            return;
+        case 2:
+            func_ov018_0222502c(arg0 + 0x370, 0x52, &data_ov018_02226a54, &data_ov018_02226a6c, 2, 6);
+            return;
+        default:
+            func_ov018_0222502c(arg0 + 0x370, 0x52, &data_ov018_02226a10, &data_ov018_02226a1c, 1, 6);
+            return;
     }
 }

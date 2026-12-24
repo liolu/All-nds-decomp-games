@@ -42,7 +42,7 @@ void func_02070cf0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
             func_0200c420(M2C_FIELD(arg0, s32 *, 4), 1);
         }
     } else {
-        M2C_FIELD(arg0, s8 *, 0xD) = 0;
+        M2C_FIELD(arg0, s8 *, 0xD)   = 0;
         M2C_FIELD(arg0, s16 *, 0x10) = 0;
         if (M2C_FIELD(arg0, u8 *, 0xC) != 0) {
             func_0200c420(M2C_FIELD(arg0, s32 *, 0), 1);

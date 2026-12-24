@@ -18,7 +18,7 @@ void func_ov081_022235d8(s32 arg0) {
             if (func_020a74d8(func_ov081_022234c0(temp_r4, var_r5)) != 0) {
                 {
                     s32 *obj = (s32 *) func_ov081_022234c0(temp_r4, var_r5);
-                    (**(M2C_UNK (***)()) obj)(obj);
+                    (**(M2C_UNK(***)()) obj)(obj);
                 }
             }
             var_r5 += 1;

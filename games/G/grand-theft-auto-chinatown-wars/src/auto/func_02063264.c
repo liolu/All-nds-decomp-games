@@ -13,7 +13,7 @@ void func_02063264(void *arg0) {
 
     var_r5 = arg0;
     func_02007ac4(&data_027e0118, M2C_FIELD(var_r5, s32 *, 0x354), 0);
-    var_r6 = 0;
+    var_r6                          = 0;
     M2C_FIELD(var_r5, s32 *, 0x354) = 0;
     if (M2C_FIELD(&data_021e11e4, s32 *, 0x58) == 1) {
         var_r4 = var_r5;

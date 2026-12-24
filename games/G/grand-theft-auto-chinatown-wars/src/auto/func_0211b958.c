@@ -23,10 +23,10 @@ void func_0211b958(s32 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (var_r5 == NULL) {
         func_02143468(&data_0216ee60, &data_0216ee64, &data_0216ee44, 0x75);
     }
-    (*(s32 *) sp0) = func_02111550(arg1);
+    (*(s32 *) sp0)            = func_02111550(arg1);
     M2C_FIELD(sp0, s32 *, 12) = 0;
-    M2C_FIELD(sp0, s32 *, 8) = 1;
-    M2C_FIELD(sp0, s32 *, 4) = arg2;
+    M2C_FIELD(sp0, s32 *, 8)  = 1;
+    M2C_FIELD(sp0, s32 *, 4)  = arg2;
     func_0211bc90(sp0, arg3);
     func_02110fac(*var_r5, sp0);
     func_0211bcf4(var_r5, arg1);

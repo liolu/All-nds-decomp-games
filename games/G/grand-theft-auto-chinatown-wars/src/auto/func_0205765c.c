@@ -22,11 +22,11 @@ void func_0205765c(void *arg0, s32 arg1) {
         if ((*(s32 *) sp8) <= 0x1000) {
             func_020538ac(arg0, arg1);
             if (M2C_FIELD(arg0, s32 *, 0xEC) != 0) {
-                M2C_FIELD(arg0, s32 *, 0xBC) = 0;
-                M2C_FIELD(arg0, s32 *, 0xC0) = 0;
+                M2C_FIELD(arg0, s32 *, 0xBC)        = 0;
+                M2C_FIELD(arg0, s32 *, 0xC0)        = 0;
                 M2C_FIELD(&data_021e1040, s16 *, 6) = 0;
-                M2C_FIELD(arg0, s8 *, 0xF8) = 1;
-                M2C_FIELD(arg0, u8 *, 0xDF) = 1U;
+                M2C_FIELD(arg0, s8 *, 0xF8)         = 1;
+                M2C_FIELD(arg0, u8 *, 0xDF)         = 1U;
                 func_020578dc(arg0);
                 func_020602d4(arg0 + 0x98);
                 func_02053330(&data_021e1a3c, 0xA);

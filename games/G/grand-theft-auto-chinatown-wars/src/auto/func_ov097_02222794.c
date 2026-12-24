@@ -5,17 +5,14 @@ void func_020a3818();
 void func_ov097_02222678();
 extern M2C_UNK data_ov000_02218b24;
 extern M2C_UNK data_ov097_0222f470;
-void func_ov097_02222794(void)
-{
-  int new_var2;
-  s32 sp0[3];
-  unsigned int new_var;
-  new_var = (!sp0) && (!sp0);
-  if (new_var)
-  {
-  }
-  func_020a3818((s32) sp0, (s32) (&data_ov097_0222f470));
-  new_var2 = (s32) sp0;
-  func_ov097_02222678((s32) (&data_ov000_02218b24), new_var2, 0x2);
+void func_ov097_02222794(void) {
+    int new_var2;
+    s32 sp0[3];
+    unsigned int new_var;
+    new_var = (!sp0) && (!sp0);
+    if (new_var) {
+    }
+    func_020a3818((s32) sp0, (s32) (&data_ov097_0222f470));
+    new_var2 = (s32) sp0;
+    func_ov097_02222678((s32) (&data_ov000_02218b24), new_var2, 0x2);
 }
-

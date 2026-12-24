@@ -26,7 +26,7 @@ void func_02062254(void *arg0, s32 arg1) {
             }
             M2C_FIELD(arg0, void **, 0x914) = var_r0;
             func_0200c48c(M2C_FIELD(arg0, void **, 0x914), 1);
-            temp_r2 = M2C_FIELD(arg0, void **, 0x914);
+            temp_r2                        = M2C_FIELD(arg0, void **, 0x914);
             M2C_FIELD(temp_r2, u8 *, 0x12) = (u8) (0x34 | (M2C_FIELD(temp_r2, u8 *, 0x12) & 3));
         }
     } else {

@@ -11,9 +11,9 @@ s32 func_020ab094(s32 arg0, s32 arg1) {
     u32 var_r4;
 
     temp_r0 = func_020b2d18(&data_021ebff0);
-    var_r4 = 0;
+    var_r4  = 0;
     if (temp_r0 != 0) {
-loop_2:
+    loop_2:
         if (arg1 == M2C_FIELD(func_020b2ec8(&data_021ebff0, var_r4), u16 *, 2)) {
             var_r0 = 1;
             if (M2C_FIELD(func_020b2ec8(&data_021ebff0, var_r4), u8 *, 7) & 1) {

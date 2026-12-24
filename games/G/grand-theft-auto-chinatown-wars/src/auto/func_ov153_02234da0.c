@@ -26,7 +26,7 @@ void func_ov153_02234da0(void *arg0) {
         } while (var_r4 < (u32) M2C_FIELD(arg0, u8 *, 0x30));
     }
     M2C_FIELD(arg0, u8 *, 0x30) = 0U;
-    temp_r1_2 = M2C_FIELD(arg0, s32 *, 0x58);
+    temp_r1_2                   = M2C_FIELD(arg0, s32 *, 0x58);
     if (temp_r1_2 != 0) {
         func_02007ac4((s32) &data_027e0118, temp_r1_2, 1);
         M2C_FIELD(arg0, s32 *, 0x58) = 0;

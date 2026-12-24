@@ -49,9 +49,9 @@ void func_ov108_02228d1c(s32 arg0) {
     func_ov108_022277bc(arg0 + 0xD0);
     func_ov108_022259f4(arg0 + 0xD0);
     func_ov108_02228ef8(arg0 + 0x2C);
-    sp10 = arg0;
+    sp10   = arg0;
     var_r4 = 0;
-    sp10 = arg0 + 0x2C;
+    sp10   = arg0 + 0x2C;
     do {
         func_ov108_02227778(sp24, sp10);
         temp_r7 = func_ov108_02227018(arg0 + 0x1128, var_r4);

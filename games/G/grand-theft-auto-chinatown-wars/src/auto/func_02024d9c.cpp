@@ -12,7 +12,7 @@ void func_02024d9c(s8 **arg0, s32 arg1, s32 arg2) {
         do {
             temp_r0 = (s8 *) (var_r4);
             temp_r1 = (u8) (M2C_FIELD(temp_r0, u8 *, 0xA));
-            var_r4 = (s8 *) (M2C_FIELD(var_r4, s8 **, 0x10));
+            var_r4  = (s8 *) (M2C_FIELD(var_r4, s8 **, 0x10));
             if (temp_r1 != 0) {
                 if (arg2 == 1) {
                     M2C_FIELD(temp_r0, s8 *, 0xC) = (s8) (0);

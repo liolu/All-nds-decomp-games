@@ -13,7 +13,8 @@ struct VC1 {
 extern "C" {
 s32 func_020ecb4c(...);
 s32 func_020ed6cc(s8 **arg0) {
-    if (((((VC1 *) (arg0))->v() - 0x2F) == 0) || ((u32) (((VC0 *) (arg0))->v() - 0x2A) <= 2U) || (func_020ecb4c((s32) arg0) != 0)) {
+    if (((((VC1 *) (arg0))->v() - 0x2F) == 0) || ((u32) (((VC0 *) (arg0))->v() - 0x2A) <= 2U) ||
+        (func_020ecb4c((s32) arg0) != 0)) {
         return (s32) (1);
     }
     return (s32) (0);

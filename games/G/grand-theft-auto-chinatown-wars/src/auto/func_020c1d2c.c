@@ -10,14 +10,14 @@ void *func_020c1d2c(void *arg0) {
     void *temp_r1;
 
     M2C_FIELD(arg0, M2C_UNK **, 0) = &data_02162560;
-    temp_r1 = M2C_FIELD(arg0, void **, 8);
+    temp_r1                        = M2C_FIELD(arg0, void **, 8);
     if (temp_r1 != NULL) {
-        M2C_FIELD(temp_r1, void **, 0xC) = (void *) M2C_FIELD(arg0, void **, 0xC);
+        M2C_FIELD(temp_r1, void **, 0xC)                     = (void *) M2C_FIELD(arg0, void **, 0xC);
         M2C_FIELD(M2C_FIELD(arg0, void **, 0xC), void **, 8) = (void *) M2C_FIELD(arg0, void **, 8);
-        M2C_FIELD(arg0, void **, 8) = NULL;
+        M2C_FIELD(arg0, void **, 8)                          = NULL;
     }
     M2C_FIELD(arg0, M2C_UNK **, 0) = &data_0215a30c;
-    *M2C_FIELD(arg0, s32 **, 4) = 0;
+    *M2C_FIELD(arg0, s32 **, 4)    = 0;
     func_01ff80e0(M2C_FIELD(arg0, s32 **, 4), arg0 + 4);
     func_02001870(arg0);
     return arg0;

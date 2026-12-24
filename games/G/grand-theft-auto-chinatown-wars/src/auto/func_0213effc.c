@@ -22,7 +22,7 @@ void func_0213effc(s32 arg0) {
         var_r1 += 1;
     } while ((u32) var_r1 < 0x10U);
     data_021fc9e0 = 0;
-    var_r4 = 1;
+    var_r4        = 1;
     do {
         temp_r0_2 = func_0213d288(arg0, var_r4);
         if (temp_r0_2 != NULL) {

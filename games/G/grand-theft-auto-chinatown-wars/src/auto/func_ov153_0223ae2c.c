@@ -17,7 +17,8 @@ void func_ov153_0223ae2c(void) {
     void *temp_r4;
 
     temp_r4 = M2C_FIELD(&data_021e1a3c, void **, 4);
-    if ((temp_r4 != NULL) && (M2C_FIELD(temp_r4, u8 *, 0x459) != 1) && (M2C_FIELD(temp_r4, u8 *, 0x458) != 1) && (M2C_FIELD(temp_r4, s32 *, 0x2E4) == 0)) {
+    if ((temp_r4 != NULL) && (M2C_FIELD(temp_r4, u8 *, 0x459) != 1) && (M2C_FIELD(temp_r4, u8 *, 0x458) != 1) &&
+        (M2C_FIELD(temp_r4, s32 *, 0x2E4) == 0)) {
         func_02053330(&data_021e1a3c, 0xA);
         func_02056d38(temp_r4 + 0x37C, 1);
         func_02059214(&data_021e2360);

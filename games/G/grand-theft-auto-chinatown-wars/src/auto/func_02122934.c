@@ -20,7 +20,7 @@ s32 func_02122934(void *arg0, s32 arg1, s32 arg2) {
         return 0;
     }
     (*(s32 *) sp0) = arg1;
-    temp_r0 = func_0211107c(M2C_FIELD(arg0, s32 *, 0x18), (s32) sp0);
+    temp_r0        = func_0211107c(M2C_FIELD(arg0, s32 *, 0x18), (s32) sp0);
     if ((temp_r0 == 0) || (temp_r4 = M2C_FIELD(temp_r0, s32 *, 4), (func_02145300(temp_r4) == 0))) {
         return arg2;
     }

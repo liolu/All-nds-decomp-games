@@ -1,7 +1,10 @@
 /* compiler: 2.0/sp1p6 -thumb */
 #include "m2c.h"
 
-typedef struct { s32 a; s32 b; } PAIR8;
+typedef struct {
+    s32 a;
+    s32 b;
+} PAIR8;
 M2C_UNK func_01fff558();    /* extern */
 M2C_UNK func_02002a58();                   /* extern */
 M2C_UNK func_02016c68();                   /* extern */
@@ -67,15 +70,15 @@ void func_ov011_02224b04(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (func_ov011_0222375c(arg0 + 0x2C) == 0x7F) {
         var_r5 = 0;
         if (func_ov011_02223508(arg0 + 0x2C) > 0) {
-            sp14 = arg0;
-            sp14 = arg0 + 0x5C;
+            sp14    = arg0;
+            sp14    = arg0 + 0x5C;
             temp_r7 = arg0 + 0x2C;
             do {
                 func_01fff558(sp40, arg0, *(PAIR8 *) (&data_ov011_02226e08));
                 func_01fff558(sp38, arg0, *(PAIR8 *) (&data_ov011_02226f70));
                 sp18 = func_ov011_02223500(sp14, var_r5);
                 func_ov011_02223c60(sp4C, temp_r7);
-                sp1C = func_ov011_0222405c(temp_r7);
+                sp1C    = func_ov011_0222405c(temp_r7);
                 temp_r4 = func_ov011_02224760(arg0, func_ov011_02224744(temp_r7), sp10);
                 func_ov011_02224d30(sp18, sp4C, sp1C, var_r5, temp_r4, sp40, sp38, func_ov011_02223a58(temp_r7));
                 func_02002a58(sp38);

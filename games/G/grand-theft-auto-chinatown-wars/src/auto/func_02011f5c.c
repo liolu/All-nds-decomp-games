@@ -13,7 +13,8 @@ s32 func_02011f5c(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, 
         if (arg4 != 0) {
             var_r4 = 1;
         }
-        var_r0 = func_0200fa14((s32) &data_0217be40, arg1, arg2, arg3, /* extra? */ var_r4, /* extra? */ arg5, /* extra? */ arg6, /* extra? */ 0, /* extra? */ 0);
+        var_r0 = func_0200fa14((s32) &data_0217be40, arg1, arg2, arg3, /* extra? */ var_r4, /* extra? */ arg5,
+                               /* extra? */ arg6, /* extra? */ 0, /* extra? */ 0);
     } else {
         var_r0 = 0xFF;
     }

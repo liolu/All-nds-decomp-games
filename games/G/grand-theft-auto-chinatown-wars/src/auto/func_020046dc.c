@@ -16,7 +16,7 @@ void func_020046dc(void *arg0) {
     do {
         temp_r0 = *(s32 *) ((s8 *) M2C_FIELD(arg0, s32 *, 0xEC) + var_r5);
         if (temp_r0 != 0) {
-            M2C_FIELD(*temp_r0, M2C_UNK (**)(), 0xC)(temp_r0);
+            M2C_FIELD(*temp_r0, M2C_UNK(**)(), 0xC)(temp_r0);
         }
         var_r4 += 1;
         var_r5 += 8;

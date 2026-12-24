@@ -1,15 +1,15 @@
 /* compiler: 2.0/sp1p6 -thumb */
 #include "m2c.h"
 extern "C" {
-M2C_UNK func_02001c44(...);                   
-M2C_UNK func_02001c54(...);        
-M2C_UNK func_020a2998(...); 
-M2C_UNK func_020a6cf8(...);              
-s32 func_020b40f4(...);                             
-M2C_UNK func_020b43d0(...); 
-s32 func_020b4410(...);             
-M2C_UNK func_020b4438(...);              
-M2C_UNK func_ov095_02222120(...);                
+M2C_UNK func_02001c44(...);
+M2C_UNK func_02001c54(...);
+M2C_UNK func_020a2998(...);
+M2C_UNK func_020a6cf8(...);
+s32 func_020b40f4(...);
+M2C_UNK func_020b43d0(...);
+s32 func_020b4410(...);
+M2C_UNK func_020b4438(...);
+M2C_UNK func_ov095_02222120(...);
 extern M2C_UNK data_021ebfe8;
 
 void func_ov095_02222394(s8 *arg0) {
@@ -27,20 +27,20 @@ void func_ov095_02222394(s8 *arg0) {
     M2C_FIELD(arg0, s32 *, 0xA4) = (s32) (func_020b40f4(arg0 + 0xC0));
     M2C_FIELD(arg0, s32 *, 0xA8) = (s32) ((s32) M2C_FIELD(arg0, s32 *, 0xA4));
     M2C_FIELD(arg0, s32 *, 0xAC) = (s32) ((s32) (M2C_FIELD(arg0, s32 *, 0xA4) + 0xB4));
-    temp_r0 = (u32) (M2C_FIELD(arg0, u32 *, 0xB8));
+    temp_r0                      = (u32) (M2C_FIELD(arg0, u32 *, 0xB8));
     switch (temp_r0) {
-    case 0:
-        M2C_FIELD(arg0, s32 *, 0xAC) -= 0x1E;
-        break;
-    case 1:
-        M2C_FIELD(arg0, s32 *, 0xAC) += 0x1E;
-        break;
-    case 2:
-        M2C_FIELD(arg0, s32 *, 0xAC) -= 0x3C;
-        break;
-    case 3:
-        M2C_FIELD(arg0, s32 *, 0xAC) += 0x3C;
-        break;
+        case 0:
+            M2C_FIELD(arg0, s32 *, 0xAC) -= 0x1E;
+            break;
+        case 1:
+            M2C_FIELD(arg0, s32 *, 0xAC) += 0x1E;
+            break;
+        case 2:
+            M2C_FIELD(arg0, s32 *, 0xAC) -= 0x3C;
+            break;
+        case 3:
+            M2C_FIELD(arg0, s32 *, 0xAC) += 0x3C;
+            break;
     }
     if ((s32) M2C_FIELD(arg0, s32 *, 0xAC) > 0x167) {
         M2C_FIELD(arg0, s32 *, 0xAC) -= 0x168;

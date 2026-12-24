@@ -10,11 +10,11 @@ void func_ov001_02214988(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     var_r5 = M2C_FIELD(arg0, s32 **, 8);
     if (arg1 >= 0) {
         if ((arg2 != 0x100) && (arg2 != 0x300)) {
-            temp_r3 = arg1 * 8;
+            temp_r3                            = arg1 * 8;
             *(s32 *) ((s8 *) var_r5 + temp_r3) = arg2 | (0xC1FFFCFF & *(s32 *) ((s8 *) var_r5 + temp_r3));
             return;
         }
-        temp_r1 = arg1 * 8;
+        temp_r1                            = arg1 * 8;
         *(s32 *) ((s8 *) var_r5 + temp_r1) = arg2 | (0xC1FFFCFF & *(s32 *) ((s8 *) var_r5 + temp_r1)) | (arg3 << 0x19);
         return;
     }

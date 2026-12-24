@@ -29,7 +29,8 @@ s32 func_02032bdc(s32 arg0, s32 arg1) {
     } else {
         var_r3 = (s32) (0);
     }
-    if ((var_r3 != 0) && (func_02032bc8(arg0, (s32) M2C_FIELD(var_r3, u8 *, 0x204), (s32) M2C_FIELD(var_r3, u8 *, 0x205)) != 0)) {
+    if ((var_r3 != 0) &&
+        (func_02032bc8(arg0, (s32) M2C_FIELD(var_r3, u8 *, 0x204), (s32) M2C_FIELD(var_r3, u8 *, 0x205)) != 0)) {
         return (s32) (1);
     }
     if ((arg1 != 0) && ((u32) (((VC0 *) (arg1))->v() - 0x29) <= 0xCU)) {

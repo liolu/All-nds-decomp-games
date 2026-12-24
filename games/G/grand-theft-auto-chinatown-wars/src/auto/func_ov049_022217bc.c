@@ -18,7 +18,7 @@ void func_ov049_022217bc(s32 arg0, s32 arg1) {
 
     if ((func_020a74d8(arg0 + 0x44) != 0) && (func_020a6f30(arg0 + 0x44) != 0)) {
         func_020abf90(arg0 + 0x44, 1);
-        func_020a3818(sp8, (M2C_UNK *)((s8 *)&data_ov049_022221c4 + (0xC * arg1)));
+        func_020a3818(sp8, (M2C_UNK *) ((s8 *) &data_ov049_022221c4 + (0xC * arg1)));
         func_020abd84(arg0 + 0x44, sp8, 1);
         func_020a6b2c(sp0, &data_021ec67c);
         func_020a7514(arg0 + 0x44, sp0);

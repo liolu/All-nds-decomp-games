@@ -1,7 +1,10 @@
 /* compiler: 2.0/sp1p6 -thumb */
 #include "m2c.h"
 
-typedef struct { s32 a; s32 b; } PAIR8;
+typedef struct {
+    s32 a;
+    s32 b;
+} PAIR8;
 M2C_UNK func_01fff558();    /* extern */
 M2C_UNK func_02001970();              /* extern */
 M2C_UNK func_02002a58();                   /* extern */
@@ -56,14 +59,14 @@ void func_ov089_022235a8(s32 arg0) {
 
     sp8 = arg0;
     func_020af454();
-    sp14 = &data_ov089_022292f4;
-    sp10 = &data_ov089_02229080;
-    var_r7 = &data_ov089_02229078;
-    spC = &data_ov089_0222930c;
-    var_r5 = 0;
-    sp18 = arg0;
+    sp14    = &data_ov089_022292f4;
+    sp10    = &data_ov089_02229080;
+    var_r7  = &data_ov089_02229078;
+    spC     = &data_ov089_0222930c;
+    var_r5  = 0;
+    sp18    = arg0;
     temp_r4 = sp8 + 0x1C;
-    sp18 = arg0 + 0x3C;
+    sp18    = arg0 + 0x3C;
     temp_r6 = sp8 + 0x2C;
     do {
         func_020bcfa0(sp38, &data_021ebfe9, func_ov089_02223738(sp18, var_r5), 0, 1, 0);
@@ -80,10 +83,10 @@ void func_ov089_022235a8(s32 arg0) {
         func_020abdb8(func_ov089_022235a0(temp_r4, var_r5), *var_r7);
         func_020acb28(func_ov089_022235a0(temp_r4, var_r5), 1);
         var_r5 += 1;
-        sp14 = (M2C_UNK *) ((s8 *) sp14 + 0xC);
+        sp14   = (M2C_UNK *) ((s8 *) sp14 + 0xC);
         var_r7 = (s32 *) ((s8 *) var_r7 + 4);
-        sp10 = (s32 *) ((s8 *) sp10 + 4);
-        spC = (M2C_UNK *) ((s8 *) spC + 0xC);
+        sp10   = (s32 *) ((s8 *) sp10 + 4);
+        spC    = (M2C_UNK *) ((s8 *) spC + 0xC);
     } while (var_r5 < 2);
     func_020b7cc0(func_ov089_02223740(sp8 + 0x2C, 1), 0x64);
     func_020ad3b4(func_ov089_022235a0(sp8 + 0x1C, 1), 0xFF, 0x40100000, 0);

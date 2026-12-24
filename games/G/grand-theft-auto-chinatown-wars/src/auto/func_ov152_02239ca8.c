@@ -11,10 +11,10 @@ s32 func_ov152_02239ca8(void *arg0) {
     if (M2C_FIELD(arg0, u8 *, 0x21B) != 0) {
         return 0x1C;
     }
-    temp_r1 = *((M2C_UNK *)((s8 *)&data_027e06f8 + (data_027e06f4 * 4))) + 0xD8;
+    temp_r1 = *((M2C_UNK *) ((s8 *) &data_027e06f8 + (data_027e06f4 * 4))) + 0xD8;
     temp_r0 = M2C_FIELD((temp_r1 + (M2C_FIELD(temp_r1, u8 *, 1) * 4)), void ***, 0x14);
     if (temp_r0 != NULL) {
-        return M2C_FIELD(*temp_r0, s32 (**)(), 0x1C)(temp_r0);
+        return M2C_FIELD(*temp_r0, s32(**)(), 0x1C)(temp_r0);
     }
     return 0x1C;
 }

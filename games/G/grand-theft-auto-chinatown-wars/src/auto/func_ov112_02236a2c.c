@@ -13,7 +13,7 @@ void func_ov112_02236a2c(void *arg0, s32 arg1) {
     }
     if (M2C_FIELD(arg0, s32 *, 0xA4C) != arg1) {
         M2C_FIELD(arg0, s32 *, 0xA4C) = arg1;
-        M2C_FIELD(arg0, s8 *, 0xA50) = 1;
+        M2C_FIELD(arg0, s8 *, 0xA50)  = 1;
         if (M2C_FIELD(arg0, s32 *, 0xA4C) == 0) {
             M2C_FIELD(arg0, s32 *, 0xA54) = -1;
         }

@@ -7,7 +7,10 @@ struct VC1 {
     virtual void v();
 };
 extern "C" {
-typedef struct { s32 a; s32 b; } PAIR8;
+typedef struct {
+    s32 a;
+    s32 b;
+} PAIR8;
 void func_ov097_0222cefc(...);
 void func_ov097_022289f0(...);
 s32 func_020aa570(...);

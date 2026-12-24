@@ -11,7 +11,7 @@ u32 func_02038668(s32 arg0, s32 arg1) {
     var_r0 = func_01ff8a58(func_0203a3c0(arg1));
     var_r2 = 0;
 loop_1:
-    temp_r1 = ((u32) *(s32 *) ((s8 *) arg1 + (var_r2 & ~3)) >> (7 * (var_r2 & 3))) & 0x7F;
+    temp_r1 = ((u32) * (s32 *) ((s8 *) arg1 + (var_r2 & ~3)) >> (7 * (var_r2 & 3))) & 0x7F;
     if ((u32) var_r0 >= temp_r1) {
         var_r2 += 1;
         var_r0 -= temp_r1;

@@ -8,6 +8,6 @@ extern M2C_UNK data_027e06f8;
 
 void func_ov004_02221fcc(s32 arg0, s32 arg1) {
     func_0209f550();
-    func_020db274(*((M2C_UNK *)((s8 *)&data_027e06f8 + (arg1 * 4))) + 0x298, 3);
+    func_020db274(*((M2C_UNK *) ((s8 *) &data_027e06f8 + (arg1 * 4))) + 0x298, 3);
     func_ov004_02221f80(arg0, arg1);
 }

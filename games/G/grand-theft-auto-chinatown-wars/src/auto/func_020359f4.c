@@ -18,11 +18,11 @@ void func_020359f4(void) {
             func_020214d8(temp_r0, 0);
         }
         temp_r0_2 = *var_r5;
-        *var_r5 = NULL;
+        *var_r5   = NULL;
         if (temp_r0_2 != NULL) {
             M2C_FIELD(temp_r0_2, u8 *, 0x18) = (u8) (M2C_FIELD(temp_r0_2, u8 *, 0x18) - 1);
             if (M2C_FIELD(temp_r0_2, u8 *, 0x18) == 0) {
-                M2C_FIELD(M2C_FIELD(temp_r0_2, void **, 0), M2C_UNK (**)(), 0x108)(temp_r0_2);
+                M2C_FIELD(M2C_FIELD(temp_r0_2, void **, 0), M2C_UNK(**)(), 0x108)(temp_r0_2);
             }
         }
         var_r4 += 1;

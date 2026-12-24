@@ -34,7 +34,7 @@ void func_ov087_02226034(void *arg0, void *arg1, s32 arg2) {
         func_020a7514(arg0 + 0x1C, sp0);
         func_020a6bcc(sp0);
         M2C_FIELD(arg0, s32 *, 0x24) = (s32) M2C_FIELD(arg1, s32 *, 0);
-        M2C_FIELD(arg0, u8 *, 0x7C) = (u8) M2C_FIELD(arg1, u8 *, 0x18);
+        M2C_FIELD(arg0, u8 *, 0x7C)  = (u8) M2C_FIELD(arg1, u8 *, 0x18);
         M2C_FIELD(arg0, s32 *, 0x80) = arg2;
         func_ov087_022260dc(arg0);
     }

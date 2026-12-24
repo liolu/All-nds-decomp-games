@@ -32,7 +32,7 @@ s32 func_ov063_022269a4(s32 arg0) {
     }
 block_8:
     if (temp_r0 == 7) {
-        temp_r4 = func_020b7be4(arg0);
+        temp_r4   = func_020b7be4(arg0);
         temp_r1_2 = temp_r4 - _s32_div_f(M2C_FIELD(arg0, s32 *, 0x1C), 0xA);
         if (temp_r1_2 <= 0x1E) {
             return 0;

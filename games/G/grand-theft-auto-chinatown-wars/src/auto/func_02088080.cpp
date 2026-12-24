@@ -42,10 +42,10 @@ s32 func_02088080(s8 *arg0, s32 arg1) {
 
     if ((arg1 != 0) && (func_02044798(arg1) != 0)) {
         temp_r0_2 = (s32) (((VC1 *) (arg0))->v());
-        temp_r0 = (s32) (func_02043c24(arg1, temp_r0_2, 1, 1));
+        temp_r0   = (s32) (func_02043c24(arg1, temp_r0_2, 1, 1));
         if (temp_r0 == 0) {
             if (temp_r0_2 != 0) {
-                ((VC0 *) ((M2C_UNK *)temp_r0_2))->v();
+                ((VC0 *) ((M2C_UNK *) temp_r0_2))->v();
             }
         } else {
             M2C_FIELD(arg0, s32 *, 0x14) = (s32) (temp_r0_2);

@@ -34,7 +34,7 @@ void func_ov048_022253cc(void *arg0) {
     }
     if ((M2C_FIELD(arg0, u32 *, 0x35C) == 1) && (func_020a74d8(arg0 + 0x30C) != 0)) {
         func_020a14b8(sp10);
-        func_020a3818(sp18, (M2C_UNK *)((s8 *)&data_ov048_022275c0 + (0xC * M2C_FIELD(arg0, s32 *, 0x114))));
+        func_020a3818(sp18, (M2C_UNK *) ((s8 *) &data_ov048_022275c0 + (0xC * M2C_FIELD(arg0, s32 *, 0x114))));
         func_02001970(spC, 0x3C000);
         func_020a1694(sp10, sp18, spC);
         func_020a6b2c(sp4, arg0 + 0x30C);
@@ -49,19 +49,19 @@ void func_ov048_022253cc(void *arg0) {
     func_ov048_02225510(arg0);
     temp_r0 = M2C_FIELD(arg0, u32 *, 0x35C);
     switch (temp_r0) {
-    case 0:
-        func_020be378(&data_021ebfe9, 0, 0, 0);
-        return;
-    case 1:
-        func_020be378(&data_021ebfe9, 0, 3, 0x4D5);
-        return;
-    case 2:
-        func_020be378(&data_021ebfe9, 0, 3, 0x4D6);
-        return;
-    case 3:
-        func_020be378(&data_021ebfe9, 0, 3, 0x4D7);
+        case 0:
+            func_020be378(&data_021ebfe9, 0, 0, 0);
+            return;
+        case 1:
+            func_020be378(&data_021ebfe9, 0, 3, 0x4D5);
+            return;
+        case 2:
+            func_020be378(&data_021ebfe9, 0, 3, 0x4D6);
+            return;
+        case 3:
+            func_020be378(&data_021ebfe9, 0, 3, 0x4D7);
         /* fallthrough */
-    default:
-        return;
+        default:
+            return;
     }
 }

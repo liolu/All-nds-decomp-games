@@ -18,6 +18,6 @@ extern "C" {
 void func_020af454(...);
 void func_ov056_02224860(s32 arg0) {
     func_020af454(arg0);
-    ((VC0 *) ((M2C_UNK *)arg0))->v();
+    ((VC0 *) ((M2C_UNK *) arg0))->v();
 }
 }

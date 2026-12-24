@@ -24,7 +24,7 @@ void func_ov044_02222ad0(s32 arg0) {
     s32 var_r5;
 
     if (func_020a74d8(arg0 + 0x4C) != 0) {
-        func_020a7004(arg0 + 0x4C, 0, 0, 0,  0,  0,  0,  0,  0,  0);
+        func_020a7004(arg0 + 0x4C, 0, 0, 0, 0, 0, 0, 0, 0, 0);
         ((VC2 *) (((s8 *) arg0 + 0x4C)))->v();
     }
     if ((s32) M2C_FIELD(arg0, s32 *, 0x8C) >= 1) {

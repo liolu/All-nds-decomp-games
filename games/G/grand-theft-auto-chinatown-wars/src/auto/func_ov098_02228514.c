@@ -33,9 +33,9 @@ void func_ov098_02228514(s32 arg0) {
     s32 var_r4;
     s32 var_r4_2;
 
-    var_r7 = &data_ov098_0222d530;
-    var_r4 = 0;
-    sp8 = &data_ov098_0222d848;
+    var_r7  = &data_ov098_0222d530;
+    var_r4  = 0;
+    sp8     = &data_ov098_0222d848;
     temp_r6 = arg0 + 0xF4;
     do {
         if (func_020a74d8(func_ov098_0222866c(temp_r6, var_r4)) == 0) {
@@ -50,14 +50,15 @@ void func_ov098_02228514(s32 arg0) {
         func_020b40d4(func_ov098_0222866c(temp_r6, var_r4), *var_r7);
         var_r4 += 1;
         var_r7 = (s32 *) ((s8 *) var_r7 + 4);
-        sp8 = (M2C_UNK *) ((s8 *) sp8 + 0xC);
+        sp8    = (M2C_UNK *) ((s8 *) sp8 + 0xC);
     } while (var_r4 < 5);
     var_r7_2 = &data_ov098_0222d580;
     var_r4_2 = 0;
-    spC = &data_ov098_0222d9b0;
+    spC      = &data_ov098_0222d9b0;
     do {
         if (func_020a74d8(func_ov098_02228674(arg0 + 0x11C, var_r4_2)) == 0) {
-            func_020bcfa0((s32) sp10, (s32) &data_021ebfe9, func_ov098_0222867c(arg0 + 0x15C, func_020b7774(0, 2)), 0, /* extra? */ 1, /* extra? */ 0);
+            func_020bcfa0((s32) sp10, (s32) &data_021ebfe9, func_ov098_0222867c(arg0 + 0x15C, func_020b7774(0, 2)), 0,
+                          /* extra? */ 1, /* extra? */ 0);
             func_020b785c(func_ov098_02228674(arg0 + 0x11C, var_r4_2), (s32) sp10);
             func_02016c74((s32) sp10);
             func_020b8b38(func_ov098_02228674(arg0 + 0x11C, var_r4_2), 1);
@@ -69,6 +70,6 @@ void func_ov098_02228514(s32 arg0) {
         func_020b40d4(func_ov098_02228674(arg0 + 0x11C, var_r4_2), *var_r7_2);
         var_r4_2 += 1;
         var_r7_2 = (s32 *) ((s8 *) var_r7_2 + 4);
-        spC = (M2C_UNK *) ((s8 *) spC + 0xC);
+        spC      = (M2C_UNK *) ((s8 *) spC + 0xC);
     } while (var_r4_2 < 6);
 }

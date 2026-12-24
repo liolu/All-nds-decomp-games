@@ -13,12 +13,12 @@ s32 func_0212fb68(s32 arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(temp_r4, s16 *, 0x10) = 0;
     M2C_FIELD(temp_r4, u16 *, 0x12) = 0U;
     M2C_FIELD(temp_r4, u16 *, 0x12) = (u16) (M2C_FIELD(temp_r4, u16 *, 0x12) & ~1);
-    (*(s32 *) sp4) = M2C_FIELD(arg0, s32 *, 0x18);
-    M2C_FIELD(sp4, s32 *, 4) = M2C_FIELD(arg0, s32 *, 0x1C);
-    temp_r0 = func_0212fb4c((s32) sp4, 0x4652);
-    M2C_FIELD(arg0, s32 *, 0x24) = temp_r0;
-    M2C_FIELD(temp_r4, s32 *, 4) = temp_r0;
-    M2C_FIELD(temp_r4, s32 *, 8) = 0;
-    M2C_FIELD(temp_r4, s32 *, 0xC) = 0;
+    (*(s32 *) sp4)                  = M2C_FIELD(arg0, s32 *, 0x18);
+    M2C_FIELD(sp4, s32 *, 4)        = M2C_FIELD(arg0, s32 *, 0x1C);
+    temp_r0                         = func_0212fb4c((s32) sp4, 0x4652);
+    M2C_FIELD(arg0, s32 *, 0x24)    = temp_r0;
+    M2C_FIELD(temp_r4, s32 *, 4)    = temp_r0;
+    M2C_FIELD(temp_r4, s32 *, 8)    = 0;
+    M2C_FIELD(temp_r4, s32 *, 0xC)  = 0;
     return arg0;
 }

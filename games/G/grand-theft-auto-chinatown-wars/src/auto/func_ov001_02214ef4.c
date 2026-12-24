@@ -21,8 +21,8 @@ void func_ov001_02214ef4(void) {
     s32 var_r7;
     s32 var_r7_2;
 
-    temp_r0 = func_ov001_022157c4(0x680, 4);
-    data_ov001_0221d960 = temp_r0;
+    temp_r0                                      = func_ov001_022157c4(0x680, 4);
+    data_ov001_0221d960                          = temp_r0;
     M2C_FIELD(data_ov001_0221d960, s32 *, 0x670) = func_ov001_02214c60(0x20, temp_r0 + 0x10, 0x30);
     if (func_ov001_02206f40() == 6) {
         var_r7 = 0;

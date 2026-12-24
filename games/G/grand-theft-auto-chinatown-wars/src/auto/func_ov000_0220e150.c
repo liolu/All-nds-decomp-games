@@ -10,7 +10,8 @@ void func_ov000_0220e150(void *arg0) {
     var_r4 = 0;
     do {
         if (func_020b38f4((s32) &data_021ebff0, var_r4) != 0) {
-            M2C_FIELD((arg0 + (M2C_FIELD(arg0, s32 *, 0x768) * 4)), s32 *, 0x758) = func_020b38f4((s32) &data_021ebff0, var_r4);
+            M2C_FIELD((arg0 + (M2C_FIELD(arg0, s32 *, 0x768) * 4)), s32 *, 0x758) =
+                func_020b38f4((s32) &data_021ebff0, var_r4);
             M2C_FIELD(arg0, s32 *, 0x768) += 1;
         }
         var_r4 += 1;

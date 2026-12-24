@@ -7,7 +7,7 @@ extern M2C_UNK func_02020388;
 
 void *func_020202d8(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s8 *, 8) = 0;
+    M2C_FIELD(arg0, s8 *, 8)  = 0;
     func_02148adc(arg0 + 0xC, 0xD, 8, &func_02020388, &func_02020050);
     M2C_FIELD(arg0, s32 *, 0x78) = 0;
     M2C_FIELD(arg0, s32 *, 0x7C) = 0;
@@ -20,9 +20,9 @@ void *func_020202d8(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0x9C) = 0;
     M2C_FIELD(arg0, s32 *, 0xA0) = 0;
     M2C_FIELD(arg0, s32 *, 0xA4) = 0;
-    M2C_FIELD(arg0, s8 *, 0xB8) = 0;
-    M2C_FIELD(arg0, s8 *, 0xB9) = 0;
-    M2C_FIELD(arg0, s8 *, 0xBC) = 0;
+    M2C_FIELD(arg0, s8 *, 0xB8)  = 0;
+    M2C_FIELD(arg0, s8 *, 0xB9)  = 0;
+    M2C_FIELD(arg0, s8 *, 0xBC)  = 0;
     M2C_FIELD(arg0, s32 *, 0x74) = 0;
     M2C_FIELD(arg0, s32 *, 0xA8) = arg1;
     M2C_FIELD(arg0, s32 *, 0xAC) = arg2;

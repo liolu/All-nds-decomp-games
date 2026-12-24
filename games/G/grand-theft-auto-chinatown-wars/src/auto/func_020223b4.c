@@ -16,7 +16,7 @@ void func_020223b4(s32 arg0, s32 arg1, s32 *arg2, s32 arg3) {
     func_02021ee8();
     func_02023274();
     temp_r0 = func_01ff9590(&data_021de1f8, 0x1C);
-    sp4 = temp_r0;
+    sp4     = temp_r0;
     if (temp_r0 != 0) {
         sp8 = *arg2;
         sp4 = func_02022ffc(temp_r0, arg1, &sp8, arg3, 1);

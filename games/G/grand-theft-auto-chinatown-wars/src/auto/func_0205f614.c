@@ -11,7 +11,7 @@ void func_0205f614(void *arg0) {
     s32 temp_r5;
 
     M2C_FIELD(arg0, s8 *, 5) = 0;
-    temp_r5 = M2C_FIELD(arg0, s32 *, 0);
+    temp_r5                  = M2C_FIELD(arg0, s32 *, 0);
     if (temp_r5 != 0) {
         if (temp_r5 != 0) {
             func_0205fa74(temp_r5);

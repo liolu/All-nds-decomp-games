@@ -9,7 +9,8 @@ void func_02009e50(void *arg0, s32 arg1, s32 arg2, s8 arg3) {
     temp_r4 = M2C_FIELD(arg0, s32 *, 0x40);
     temp_r2 = arg1 + (arg2 << 7);
     temp_r1 = *(u8 *) ((s8 *) temp_r4 + temp_r2);
-    if (((temp_r1 != M2C_FIELD(arg0, u8 *, 0x44)) && (temp_r1 != M2C_FIELD(arg0, u8 *, 0x45))) || (M2C_FIELD(arg0, u8 *, 0x46) == 0)) {
+    if (((temp_r1 != M2C_FIELD(arg0, u8 *, 0x44)) && (temp_r1 != M2C_FIELD(arg0, u8 *, 0x45))) ||
+        (M2C_FIELD(arg0, u8 *, 0x46) == 0)) {
         *(u8 *) ((s8 *) temp_r4 + temp_r2) = arg3;
     }
 }

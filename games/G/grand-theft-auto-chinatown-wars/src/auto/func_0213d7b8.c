@@ -22,17 +22,17 @@ s32 func_0213d7b8(s32 arg0, void *arg1) {
             return 6;
         }
         func_0213cc04(0xA, arg0);
-        M2C_FIELD(sp0, s16 *, 0) = 0xA;
-        M2C_FIELD(sp0, u16 *, 2) = (u16) M2C_FIELD(arg1, u16 *, 4);
-        M2C_FIELD(sp0, s32 *, 4) = M2C_FIELD(arg1, s32 *, 0);
-        M2C_FIELD(sp0, u16 *, 8) = (u16) M2C_FIELD(arg1, u16 *, 6);
+        M2C_FIELD(sp0, s16 *, 0)  = 0xA;
+        M2C_FIELD(sp0, u16 *, 2)  = (u16) M2C_FIELD(arg1, u16 *, 4);
+        M2C_FIELD(sp0, s32 *, 4)  = M2C_FIELD(arg1, s32 *, 0);
+        M2C_FIELD(sp0, u16 *, 8)  = (u16) M2C_FIELD(arg1, u16 *, 6);
         M2C_FIELD(sp0, u8 *, 0xA) = (u8) M2C_FIELD(arg1, u8 *, 8);
         M2C_FIELD(sp0, u8 *, 0xB) = (u8) M2C_FIELD(arg1, u8 *, 9);
         M2C_FIELD(sp0, u8 *, 0xC) = (u8) M2C_FIELD(arg1, u8 *, 0xA);
         M2C_FIELD(sp0, u8 *, 0xD) = (u8) M2C_FIELD(arg1, u8 *, 0xB);
         M2C_FIELD(sp0, u8 *, 0xE) = (u8) M2C_FIELD(arg1, u8 *, 0xC);
         M2C_FIELD(sp0, u8 *, 0xF) = (u8) M2C_FIELD(arg1, u8 *, 0xD);
-        var_r0 = func_0213cccc((s32) sp0, 0x10);
+        var_r0                    = func_0213cccc((s32) sp0, 0x10);
         if (var_r0 == 0) {
             var_r0 = 2;
         }

@@ -30,18 +30,18 @@ void func_ov001_022084e8(void) {
             return;
         }
         switch (M2C_FIELD(&data_ov001_0221d888, u8 *, 0)) { /* irregular */
-        case 0:
-            func_ov001_02206ef0(0, 1);
-            func_ov001_02206ee4(&func_ov001_02207e34);
-            return;
-        case 1:
-            func_ov001_02206ef0(0, 1);
-            func_ov001_02206ee4(&func_ov001_02207a0c);
-            return;
-        case 2:
-            func_ov001_02206ef0(0, 1);
-            func_ov001_02206ee4(&func_ov001_02208ab0);
-            break;
+            case 0:
+                func_ov001_02206ef0(0, 1);
+                func_ov001_02206ee4(&func_ov001_02207e34);
+                return;
+            case 1:
+                func_ov001_02206ef0(0, 1);
+                func_ov001_02206ee4(&func_ov001_02207a0c);
+                return;
+            case 2:
+                func_ov001_02206ef0(0, 1);
+                func_ov001_02206ee4(&func_ov001_02208ab0);
+                break;
         }
     }
 }

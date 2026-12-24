@@ -59,9 +59,9 @@ loop_3:
             if (func_020a15a0((s32) &sp54[2], (s32) spC) != 0) {
                 func_020abf34((s32) sp10, 0);
             }
-            temp_r4_2 = func_ov087_02225c04((s32) (arg0 + 0x6DC), var_r6);
+            temp_r4_2                      = func_ov087_02225c04((s32) (arg0 + 0x6DC), var_r6);
             M2C_FIELD(temp_r4_2, s32 *, 4) = func_020abf24((s32) sp10);
-            temp_r4_3 = func_ov087_02225c04((s32) (arg0 + 0x6DC), var_r6);
+            temp_r4_3                      = func_ov087_02225c04((s32) (arg0 + 0x6DC), var_r6);
             func_020a6cf8((s32) sp48, (s32) sp10);
             func_02001c54(temp_r4_3 + 8, (s32) sp48);
             func_02001ff8((s32) sp3C, func_ov087_02225c04((s32) (arg0 + 0x6DC), var_r6) + 8);

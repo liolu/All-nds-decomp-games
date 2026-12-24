@@ -17,7 +17,7 @@ void func_ov112_022397d0(void *arg0) {
     temp_r4 = M2C_FIELD(&data_021e1a3c, void **, 4);
     if (M2C_FIELD(temp_r4, u8 *, 0xA6D) == 0) {
         temp_r3 = M2C_FIELD(arg0, s32 *, 0);
-        var_r2 = 0;
+        var_r2  = 0;
         temp_r1 = M2C_FIELD(arg0, void **, 4);
         if ((temp_r3 != 0xD) && (temp_r3 != 0xE) && ((s32) M2C_FIELD(arg0, s32 *, 8) >= 0x87)) {
             var_r2 = 1;

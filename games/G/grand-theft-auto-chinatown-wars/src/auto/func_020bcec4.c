@@ -25,22 +25,22 @@ void func_020bcec4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
     s32 temp_r7;
     s32 var_r4;
 
-    sp4 = arg2;
+    sp4     = arg2;
     temp_r6 = func_020a74bc(arg3);
-    var_r4 = arg4;
+    var_r4  = arg4;
     if (var_r4 == -1) {
         var_r4 = func_020f5218(temp_r6 + 0x380);
     }
     func_020a6a8c((s32) sp10);
-    (*(s32 * *) sp10) = &data_0215a888;
-    (*(s32 * *) sp10) = &data_02161b1c;
+    (*(s32 **) sp10) = &data_0215a888;
+    (*(s32 **) sp10) = &data_02161b1c;
     if (var_r4 != 4) {
         func_020bcdb4((s32) sp8, arg1, sp4, arg6, /* extra? */ arg5);
         func_020abc28((s32) sp10, (s32) sp8);
         func_020a6c10((s32) sp8);
         if (func_020a74d8((s32) sp10) == 0) {
             func_020a6a8c(arg0);
-            *(M2C_UNK *)arg0 = &data_02161b1c;
+            *(M2C_UNK *) arg0 = &data_02161b1c;
             func_020a6c10((s32) sp10);
             return;
         }
@@ -51,7 +51,7 @@ void func_020bcec4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
         if (func_020f4c74(temp_r7, temp_r6, var_r4, 1, /* extra? */ 0) == 0) {
             func_020a72ac((s32) sp10, 0);
             func_020a6a8c(arg0);
-            *(M2C_UNK *)arg0 = &data_02161b1c;
+            *(M2C_UNK *) arg0 = &data_02161b1c;
             func_020a6c10((s32) sp10);
             return;
         }

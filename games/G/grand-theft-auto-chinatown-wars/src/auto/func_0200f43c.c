@@ -18,8 +18,8 @@ void func_0200f43c(void) {
     s32 temp_r0;
 
     func_0213506c(sp4, &data_0215a074, data_02158f90, &data_0215a07c);
-    temp_r0 = func_02002db4(&data_02172268, sp4);
-    *((M2C_UNK *)((s8 *)&data_02172288 + (temp_r0 * 0x14))) = 0;
+    temp_r0                                                   = func_02002db4(&data_02172268, sp4);
+    *((M2C_UNK *) ((s8 *) &data_02172288 + (temp_r0 * 0x14))) = 0;
     func_02002ef4(&data_02172268, temp_r0, sp0, 4);
     func_02002ef4(&data_02172268, temp_r0, &data_0217f090, 0xC * (*(s32 *) sp0));
     func_02002ed8(&data_02172268, temp_r0);

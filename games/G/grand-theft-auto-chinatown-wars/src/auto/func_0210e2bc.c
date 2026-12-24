@@ -12,10 +12,10 @@ s8 func_0210e2bc(void *arg0, s8 arg1) {
     if (var_r4 == 0x11) {
         return var_r4;
     }
-    var_r0 = 0;
+    var_r0  = 0;
     temp_r1 = M2C_FIELD(arg0, u8 *, 0xD12);
     if ((u32) var_r0 < (u32) temp_r1) {
-loop_4:
+    loop_4:
         if (M2C_FIELD((arg0 + (var_r0 * 4)), u8 *, 0x444) != 0) {
             var_r0 += 1;
             if ((u32) var_r0 < (u32) temp_r1) {
@@ -47,7 +47,7 @@ block_18:
     M2C_FIELD(arg0, u8 *, 0xD13) = var_r0;
     if (func_0212df50((s32) var_r0) != 1) {
         M2C_FIELD(arg0, s8 *, 0xD0E) = var_r4;
-        var_r4 = 7;
+        var_r4                       = 7;
     }
     return var_r4;
 }

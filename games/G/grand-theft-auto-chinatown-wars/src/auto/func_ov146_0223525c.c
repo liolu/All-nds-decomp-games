@@ -10,7 +10,7 @@ void func_ov146_0223525c(void *arg0) {
     if (var_r0 != NULL) {
         do {
             M2C_FIELD(var_r0, s8 *, 0x14) = 0;
-            var_r0 = func_020b5d68(var_r0, 0);
+            var_r0                        = func_020b5d68(var_r0, 0);
         } while (var_r0 != NULL);
     }
 }

@@ -12,6 +12,6 @@ void func_02031294(void *arg0, u32 arg1) {
     }
     M2C_FIELD(arg0, u8 *, 0x211) = (u8) var_r1;
     if ((M2C_FIELD(arg0, u8 *, 0x211) == 0) && (4 & M2C_FIELD(arg0, u8 *, 0x59))) {
-        M2C_FIELD(M2C_FIELD(arg0, void **, 0), M2C_UNK (**)(), 0xF8)(arg0);
+        M2C_FIELD(M2C_FIELD(arg0, void **, 0), M2C_UNK(**)(), 0xF8)(arg0);
     }
 }

@@ -1,17 +1,17 @@
 /* compiler: 2.0/sp1p6 -thumb */
 #include "m2c.h"
 extern "C" {
-M2C_UNK func_02001ff8(...);        
-M2C_UNK func_020a2998(...); 
-M2C_UNK func_020a6cf8(...);           
-s32 func_020bc96c(...);            
-M2C_UNK func_020c1cbc(...);        
-M2C_UNK func_ov076_02221108(...);   
-s32 func_ov076_02221410(...);                    
-s32 func_ov076_02221694(...);                          
-s8 *func_ov076_0222169c(...);                
-s32 func_ov076_022216b0(...);                    
-s32 func_ov076_022216b8(...);                    
+M2C_UNK func_02001ff8(...);
+M2C_UNK func_020a2998(...);
+M2C_UNK func_020a6cf8(...);
+s32 func_020bc96c(...);
+M2C_UNK func_020c1cbc(...);
+M2C_UNK func_ov076_02221108(...);
+s32 func_ov076_02221410(...);
+s32 func_ov076_02221694(...);
+s8 *func_ov076_0222169c(...);
+s32 func_ov076_022216b0(...);
+s32 func_ov076_022216b8(...);
 
 s32 func_ov076_02221584(s8 *arg0, s32 arg1) {
     s32 sp58[3];
@@ -57,7 +57,7 @@ s32 func_ov076_02221584(s8 *arg0, s32 arg1) {
         return (s32) (1);
     }
     temp_r0_2 = (s32) (M2C_FIELD(temp_r4_2, s32 *, 0x30));
-    temp_r6 = (s32) (M2C_FIELD(arg0, s32 *, 0x30));
+    temp_r6   = (s32) (M2C_FIELD(arg0, s32 *, 0x30));
     if (temp_r6 > temp_r0_2) {
         return (s32) (0);
     }

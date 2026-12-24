@@ -22,7 +22,7 @@ void func_ov056_022210ec(s32 arg0) {
     if (func_020aa570(arg0 + 0x2C) != 0) {
         ((VC0 *) (((s8 *) arg0 + 0x2C)))->v();
     }
-    M2C_FIELD(arg0, s8 *, 0x34) = (s8) (0);
+    M2C_FIELD(arg0, s8 *, 0x34)  = (s8) (0);
     M2C_FIELD(arg0, s32 *, 0x68) = (s32) (0);
 }
 }

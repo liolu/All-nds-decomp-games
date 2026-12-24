@@ -27,9 +27,9 @@ void func_ov157_02235014(void *arg0) {
     if (func_020b75c8(&data_021ec8b0) != 0) {
         func_020b72e4(&data_021ec8b0);
     }
-    M2C_FIELD(data_021e2360, M2C_UNK (**)(void **, s32, s32), 0x24)(&data_021e2360, 1, 1);
-    M2C_FIELD(data_021e1a48, M2C_UNK (**)(void **, s32, s32), 0x24)(&data_021e1a48, 1, 1);
-    M2C_FIELD(data_021e1a48, M2C_UNK (**)(void **, s32), 0x20)(&data_021e1a48, 0);
+    M2C_FIELD(data_021e2360, M2C_UNK(**)(void **, s32, s32), 0x24)(&data_021e2360, 1, 1);
+    M2C_FIELD(data_021e1a48, M2C_UNK(**)(void **, s32, s32), 0x24)(&data_021e1a48, 1, 1);
+    M2C_FIELD(data_021e1a48, M2C_UNK(**)(void **, s32), 0x20)(&data_021e1a48, 0);
     M2C_FIELD(arg0, s32 *, 0x90) = func_ov157_022359fc();
     M2C_FIELD(arg0, s32 *, 0xB4) = func_ov157_022359e0();
     func_ov157_02237504(arg0);

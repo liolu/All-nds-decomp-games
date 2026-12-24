@@ -2,10 +2,10 @@
 #include "m2c.h"
 
 s32 func_02012c88(s32 arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0x2BC;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
+    M2C_FIELD(arg0, s32 *, 0)    = 0;
+    M2C_FIELD(arg0, s32 *, 4)    = 0x2BC;
+    M2C_FIELD(arg0, s32 *, 8)    = 0;
+    M2C_FIELD(arg0, s32 *, 0xC)  = 0;
     M2C_FIELD(arg0, s32 *, 0x10) = 0;
     M2C_FIELD(arg0, s16 *, 0x14) = 0;
     M2C_FIELD(arg0, s32 *, 0x18) = 0;
@@ -25,12 +25,12 @@ s32 func_02012c88(s32 arg0) {
     M2C_FIELD(arg0, s16 *, 0x50) = 0;
     M2C_FIELD(arg0, s32 *, 0x54) = 0;
     M2C_FIELD(arg0, s32 *, 0x58) = 0;
-    M2C_FIELD(arg0, s8 *, 0x5C) = -1;
-    M2C_FIELD(arg0, s8 *, 0x5D) = 0;
-    M2C_FIELD(arg0, s8 *, 0x5E) = 1;
-    M2C_FIELD(arg0, s8 *, 0x5F) = 0;
-    M2C_FIELD(arg0, s8 *, 0x60) = 0;
-    M2C_FIELD(arg0, s8 *, 0x61) = 0;
-    M2C_FIELD(arg0, s8 *, 0x62) = 0;
+    M2C_FIELD(arg0, s8 *, 0x5C)  = -1;
+    M2C_FIELD(arg0, s8 *, 0x5D)  = 0;
+    M2C_FIELD(arg0, s8 *, 0x5E)  = 1;
+    M2C_FIELD(arg0, s8 *, 0x5F)  = 0;
+    M2C_FIELD(arg0, s8 *, 0x60)  = 0;
+    M2C_FIELD(arg0, s8 *, 0x61)  = 0;
+    M2C_FIELD(arg0, s8 *, 0x62)  = 0;
     return arg0;
 }

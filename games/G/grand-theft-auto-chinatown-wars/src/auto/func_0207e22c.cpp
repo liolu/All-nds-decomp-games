@@ -18,11 +18,11 @@ s32 func_0207e22c(s32 arg0, s8 **arg1, s32 arg2, s32 *arg3) {
     var_r4 = (s8 **) (arg1);
     func_02073974(arg0, arg2);
     M2C_FIELD(arg0, M2C_UNK **, 0) = (M2C_UNK *) (&data_02160870);
-    M2C_FIELD(arg0, s32 *, 0x10) = (s32) (0);
+    M2C_FIELD(arg0, s32 *, 0x10)   = (s32) (0);
     func_02072154(arg0 + 0x14, 0);
-    M2C_FIELD(arg0, s8 *, 0xBA) = (s8) (0);
-    M2C_FIELD(arg0, s8 *, 0xBB) = (s8) (1);
-    M2C_FIELD(arg0, s8 *, 0xBC) = (s8) (0);
+    M2C_FIELD(arg0, s8 *, 0xBA)  = (s8) (0);
+    M2C_FIELD(arg0, s8 *, 0xBB)  = (s8) (1);
+    M2C_FIELD(arg0, s8 *, 0xBC)  = (s8) (0);
     M2C_FIELD(arg0, s16 *, 0xB8) = (s16) ((s16) *arg3);
     if ((var_r4 == NULL) || ((u32) (((VC0 *) (var_r4))->v() - 0x29) > 0xCU)) {
         var_r4 = (s8 **) (NULL);

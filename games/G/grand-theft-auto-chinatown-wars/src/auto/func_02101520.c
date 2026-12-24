@@ -12,7 +12,8 @@ extern void *data_021f20bc;
 s32 func_02101520(void) {
     s32 temp_r0;
 
-    if ((data_021f20bc == NULL) || (func_021006c0() != 0) || ((temp_r0 = M2C_FIELD(data_021f20bc, s32 *, 0x24), (temp_r0 != 5)) && (temp_r0 != 6))) {
+    if ((data_021f20bc == NULL) || (func_021006c0() != 0) ||
+        ((temp_r0 = M2C_FIELD(data_021f20bc, s32 *, 0x24), (temp_r0 != 5)) && (temp_r0 != 6))) {
         return -1;
     }
     if (M2C_FIELD(data_021f20bc, u8 *, 0x385) == 0) {

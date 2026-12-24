@@ -25,16 +25,16 @@ void func_ov103_02228fb8(void *arg0) {
         }
         temp_r0 = M2C_FIELD(arg0, s32 *, 0x20);
         switch (temp_r0) {                          /* irregular */
-        case 1:
-            func_020be378(&data_021ebfe9, 0, 3, 0x4D4);
-            break;
-        case 2:
-            func_020be378(&data_021ebfe9, 0, 3, 0x4D8);
-            break;
-        default:
-        case 0:
-            func_020be378(&data_021ebfe9, 0, 0, 0);
-            break;
+            case 1:
+                func_020be378(&data_021ebfe9, 0, 3, 0x4D4);
+                break;
+            case 2:
+                func_020be378(&data_021ebfe9, 0, 3, 0x4D8);
+                break;
+            default:
+            case 0:
+                func_020be378(&data_021ebfe9, 0, 0, 0);
+                break;
         }
         M2C_FIELD(arg0, u8 *, 0x1C) = 1U;
     }

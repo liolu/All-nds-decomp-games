@@ -1,7 +1,10 @@
 /* compiler: 2.0/sp1p6 -thumb */
 #include "m2c.h"
 
-typedef struct { s32 a; s32 b; } PAIR8;
+typedef struct {
+    s32 a;
+    s32 b;
+} PAIR8;
 M2C_UNK func_01fff558();    /* extern */
 M2C_UNK func_02002a58();                   /* extern */
 M2C_UNK func_02016cbc();                    /* extern */
@@ -49,9 +52,9 @@ void func_ov098_022272c0(s32 arg0, s32 arg1) {
     func_02016cf0(arg0, &data_ov098_0222e9d8);
     func_020a2e2c(0, 0);
     func_02016cbc(arg0 + 0x15C, arg1);
-    temp_r4 = func_ov098_02225e44(arg0 + 0x38, 0);
-    *temp_r4 = func_020af6c4(arg0, &data_ov098_0222ea88, 0x46);
-    temp_r4_2 = func_ov098_02225e44(arg0 + 0x38, 1);
+    temp_r4    = func_ov098_02225e44(arg0 + 0x38, 0);
+    *temp_r4   = func_020af6c4(arg0, &data_ov098_0222ea88, 0x46);
+    temp_r4_2  = func_ov098_02225e44(arg0 + 0x38, 1);
     *temp_r4_2 = func_020af6c4(arg0, &data_ov098_0222ea6c, 0x46);
     func_020a3a94(sp58, arg0, *(PAIR8 *) (&data_ov098_0222e908));
     func_020af7a4(arg0, *func_ov098_02225e44(arg0 + 0x38, 0), 0, sp58);

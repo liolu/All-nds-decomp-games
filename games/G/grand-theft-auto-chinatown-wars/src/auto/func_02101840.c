@@ -10,10 +10,10 @@ s32 func_02101840(s32 arg0) {
     u8 *var_r3;
 
     temp_r0 = func_021050c8((s32) &sp0);
-    var_r0 = 0;
+    var_r0  = 0;
     if (temp_r0 > 0) {
         var_r3 = sp0;
-loop_2:
+    loop_2:
         if (arg0 != *var_r3) {
             var_r0 += 1;
             var_r3 += 1;

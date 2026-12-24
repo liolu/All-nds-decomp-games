@@ -13,8 +13,8 @@ void func_0209dc78(void *arg0) {
     s32 sp0[8];
 
     func_02018438(sp0, 0x10);
-    (*(s32 * *) sp0) = &data_02161c48;
-    M2C_FIELD(sp0, s16 *, 8) = 0x20;
+    (*(s32 **) sp0)            = &data_02161c48;
+    M2C_FIELD(sp0, s16 *, 8)   = 0x20;
     M2C_FIELD(sp0, u8 *, 0x10) = (u8) M2C_FIELD(arg0, u8 *, 0x6C);
     if (M2C_FIELD(func_0201a6b8(), u8 *, 0x10) != 0) {
         func_0201b06c(func_0201a6b8(), sp0, 0);

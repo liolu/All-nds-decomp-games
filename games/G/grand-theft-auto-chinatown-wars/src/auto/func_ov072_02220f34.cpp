@@ -72,7 +72,7 @@ void func_ov072_02220f34(s8 *arg0) {
                 func_020a6d30((s32) var_r6, (s32) var_r5, 0, 0);
             }
             temp_r0 = (s32) (sp4 + 1);
-            sp4 = (s32) (temp_r0);
+            sp4     = (s32) (temp_r0);
             var_r4 += 0x50;
             var_r6 += 0x50;
             var_r7 += 0x50;

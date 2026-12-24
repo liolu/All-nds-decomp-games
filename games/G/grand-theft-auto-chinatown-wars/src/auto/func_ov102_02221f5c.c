@@ -60,10 +60,10 @@ void func_ov102_02221f5c(s32 arg0) {
     func_02001c34(sp48, sp14, sp10, spC);
     func_020a6fc0(arg0 + 0x68, sp18, sp48, 1);
     func_020a6bcc(sp18);
-    var_r6 = &data_ov102_022278a4;
-    var_r7 = &data_ov102_0222799c;
-    var_r4 = 0;
-    sp0 = &data_ov102_022279b4;
+    var_r6  = &data_ov102_022278a4;
+    var_r7  = &data_ov102_0222799c;
+    var_r4  = 0;
+    sp0     = &data_ov102_022279b4;
     temp_r5 = arg0 + 0x98;
     do {
         func_020bceb8(sp4, &data_021ebfe9, 1, 0);
@@ -76,7 +76,7 @@ void func_ov102_02221f5c(s32 arg0) {
         func_020ac720(func_ov102_022220b0(temp_r5, var_r4), sp30, 0x100000);
         func_020ad15c(func_ov102_022220b0(temp_r5, var_r4), 1, 0xB);
         var_r4 += 1;
-        sp0 = (M2C_UNK *) ((s8 *) sp0 + 0xC);
+        sp0    = (M2C_UNK *) ((s8 *) sp0 + 0xC);
         var_r6 = (s32 *) ((s8 *) var_r6 + 4);
         var_r7 = (M2C_UNK *) ((s8 *) var_r7 + 0xC);
     } while (var_r4 < 2);

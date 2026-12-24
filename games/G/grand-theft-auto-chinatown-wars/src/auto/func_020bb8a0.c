@@ -73,7 +73,7 @@ void func_020bb8a0(void *arg0, s32 arg1, M2C_UNK *arg2) {
         func_02016cf4(sp24);
     }
     func_020a6d30(arg0 + 0x44, arg2, 0, 0);
-    temp_r7 = *((M2C_UNK *)((s8 *)&data_02155e2c + (arg1 * 4)));
+    temp_r7 = *((M2C_UNK *) ((s8 *) &data_02155e2c + (arg1 * 4)));
     func_020b40d4(arg0 + 0x44, temp_r7);
     func_02002008(sp20, 0);
     func_020a6984(arg0 + 0x44, sp20);

@@ -23,11 +23,11 @@ void func_ov092_02225094(s32 arg0, s32 arg1) {
     s32 var_r6;
 
     var_r6 = 0;
-    sp0 = arg1;
+    sp0    = arg1;
     if (func_020aa570(func_ov092_0222511c(arg0 + 0x2C, 0)) == 0) {
         func_ov092_02225210(arg0, 1);
     }
-    var_r4 = 0;
+    var_r4  = 0;
     temp_r5 = arg0 + 0x2C;
     do {
         func_020a6b2c((s32) sp8, (s32) &data_021ec67c);

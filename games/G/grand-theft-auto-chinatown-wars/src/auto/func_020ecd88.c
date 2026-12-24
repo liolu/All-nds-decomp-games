@@ -2,8 +2,13 @@
 #include "m2c.h"
 
 s32 func_020f5240();
-typedef struct { u8 _p : 4; u8 f : 4; } BF_u8_4_4;
-typedef struct { u8 f : 4; } BF_u8_0_4;
+typedef struct {
+    u8 _p : 4;
+    u8 f : 4;
+} BF_u8_4_4;
+typedef struct {
+    u8 f : 4;
+} BF_u8_0_4;
 
 s32 func_020ecd88(void *arg0) {
     void *temp_r1;

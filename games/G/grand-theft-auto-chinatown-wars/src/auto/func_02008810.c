@@ -15,8 +15,8 @@ s32 func_02008810(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u16 arg5, u1
     s32 temp_r4;
     s32 var_r0;
 
-    spC = arg0;
-    sp10 = arg3;
+    spC     = arg0;
+    sp10    = arg3;
     temp_r0 = func_02008d88(arg0, arg1);
     temp_r4 = arg2 * 4;
     if (*(s32 *) ((s8 *) temp_r0 + temp_r4) != 0) {

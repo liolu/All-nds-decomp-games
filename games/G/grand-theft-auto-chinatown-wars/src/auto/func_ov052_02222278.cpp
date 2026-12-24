@@ -10,15 +10,15 @@ struct VC2 {
     virtual void v();
 };
 extern "C" {
-M2C_UNK func_020a2660(...);                   
-s32 func_020a6f30(...);                       
-M2C_UNK func_020a72ac(...);                 
-s32 func_020a74d8(...);                       
-s32 func_020a74f0(...);                          
-M2C_UNK func_020aca90(...);      
-M2C_UNK func_020af454(...);                            
-M2C_UNK func_020b400c(...);        
-M2C_UNK func_ov052_02222320(...);                
+M2C_UNK func_020a2660(...);
+s32 func_020a6f30(...);
+M2C_UNK func_020a72ac(...);
+s32 func_020a74d8(...);
+s32 func_020a74f0(...);
+M2C_UNK func_020aca90(...);
+M2C_UNK func_020af454(...);
+M2C_UNK func_020b400c(...);
+M2C_UNK func_ov052_02222320(...);
 extern M2C_UNK data_021ec67c;
 
 void func_ov052_02222278(s8 *arg0) {
@@ -28,7 +28,8 @@ void func_ov052_02222278(s8 *arg0) {
     func_ov052_02222320(arg0);
     if (func_020a74d8(arg0 + 0x1C) != 0) {
         if (func_020a6f30(arg0 + 0x1C) != 0) {
-            if ((func_020a74f0(arg0 + 0x1C) != 0) && (func_020a74d8(&data_021ec67c) != 0) && (func_020a6f30(&data_021ec67c) != 0)) {
+            if ((func_020a74f0(arg0 + 0x1C) != 0) && (func_020a74d8(&data_021ec67c) != 0) &&
+                (func_020a6f30(&data_021ec67c) != 0)) {
                 func_020b400c(sp0, &data_021ec67c);
                 func_020aca90(arg0 + 0x1C, sp0, 0x20100000);
                 func_020a2660(sp0);

@@ -32,13 +32,14 @@ void func_ov025_02221f24(void *arg0) {
     s32 var_r4;
     void *temp_r6;
 
-    var_r4 = 0;
+    var_r4  = 0;
     temp_r6 = arg0 + 0xEC;
 loop_1:
     if (*func_ov025_0222205c(arg0 + 0x1F4, var_r4) == 0) {
         func_020b7848(sp18, arg0 + 0x234);
         func_ov025_02222060(sp10, func_ov025_022220a8(arg0 + 0x20C, 1));
-        temp_r7 = func_ov025_022220b0(func_ov025_0222244c(temp_r6, var_r4), sp18, var_r4, M2C_FIELD(arg0, s32 *, 0x21C), sp10, M2C_FIELD(arg0, s32 *, 0x228), M2C_FIELD(arg0, s32 *, 0x22C));
+        temp_r7 = func_ov025_022220b0(func_ov025_0222244c(temp_r6, var_r4), sp18, var_r4, M2C_FIELD(arg0, s32 *, 0x21C), sp10,
+                                      M2C_FIELD(arg0, s32 *, 0x228), M2C_FIELD(arg0, s32 *, 0x22C));
         func_020b01b8(sp10);
         func_02016c74(sp18);
         if (temp_r7 != 0) {

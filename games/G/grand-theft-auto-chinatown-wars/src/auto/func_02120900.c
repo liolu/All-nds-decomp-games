@@ -25,11 +25,11 @@ void func_02120900(s32 arg0, void *arg1, s32 arg2) {
             return;
         }
         M2C_FIELD(arg0, s32 *, 0x30) = (s32) M2C_FIELD(arg1, s32 *, 0xC);
-        temp_r1 = M2C_FIELD(arg1, u16 *, 0x10);
+        temp_r1                      = M2C_FIELD(arg1, u16 *, 0x10);
         M2C_FIELD(arg0, s16 *, 0x34) = (s16) ((u8) ((s32) temp_r1 >> 8) | (0xFF00 & (temp_r1 << 8)));
         M2C_FIELD(arg0, s32 *, 0x24) = 0;
         M2C_FIELD(arg0, s32 *, 0x10) = 2;
-        M2C_FIELD(arg0, M2C_UNK (**)(s32, s32), 0x38)(2, M2C_FIELD(arg0, s32 *, 0x40));
+        M2C_FIELD(arg0, M2C_UNK(**)(s32, s32), 0x38)(2, M2C_FIELD(arg0, s32 *, 0x40));
         func_021203a8(arg0);
     }
 }

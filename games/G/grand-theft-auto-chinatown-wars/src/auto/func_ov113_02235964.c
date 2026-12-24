@@ -22,9 +22,9 @@ void func_ov113_02235964(void *arg0, u32 arg1) {
     s32 temp_r1;
     u32 temp_r0;
 
-    M2C_FIELD(arg0, u32 *, 0x90) = arg1;
-    M2C_FIELD(arg0, s8 *, 0x694) = 1;
-    M2C_FIELD(arg0, u8 *, 0x695) = 1U;
+    M2C_FIELD(arg0, u32 *, 0x90)  = arg1;
+    M2C_FIELD(arg0, s8 *, 0x694)  = 1;
+    M2C_FIELD(arg0, u8 *, 0x695)  = 1U;
     M2C_FIELD(arg0, s32 *, 0x698) = 0;
     func_ov113_022360f4(arg0);
     func_ov113_022360c8(arg0);
@@ -41,42 +41,46 @@ void func_ov113_02235964(void *arg0, u32 arg1) {
     func_0200c420(M2C_FIELD(arg0, s32 *, 0x72C), 0);
     temp_r0 = M2C_FIELD(arg0, u32 *, 0x90);
     switch (temp_r0) {                              /* switch 1; irregular */
-    case 0:                                         /* switch 1 */
-        M2C_FIELD(arg0, s32 *, 0x708) = func_02008758(&data_02178a30, 1, 2, &data_ov113_02238538, &data_ov113_02238550, 0x20, 0x20, 0);
-        func_020086e4(&data_02178a30, 1, 2, 1, 1);
-        func_0200c420(M2C_FIELD(arg0, s32 *, 0x710), 1);
-        return;
-    case 1:                                         /* switch 1 */
-        M2C_FIELD(arg0, s32 *, 0x708) = func_02008758(&data_02178a30, 1, 2, &data_ov113_02238568, &data_ov113_0223857c, 0x20, 0x20, 0);
-        func_020086e4(&data_02178a30, 1, 2, 1, 1);
-        func_0200c420(M2C_FIELD(arg0, s32 *, 0x714), 1);
-        return;
-    case 2:                                         /* switch 1 */
-        M2C_FIELD(arg0, s32 *, 0x708) = func_02008758(&data_02178a30, 1, 2, &data_ov113_02238590, &data_ov113_022385a4, 0x20, 0x20, 0);
-        func_020086e4(&data_02178a30, 1, 2, 1, 1);
-        func_0200c420(M2C_FIELD(arg0, s32 *, 0x70C), 1);
-        func_0200c420(M2C_FIELD(arg0, s32 *, 0x718), 1);
-        temp_r1 = M2C_FIELD(arg0, s32 *, 0x698);
-        switch (temp_r1) {                          /* switch 2; irregular */
-        case 0:                                     /* switch 2 */
-            func_0200c420(M2C_FIELD(arg0, s32 *, 0x720), 1);
-            break;
-        case 1:                                     /* switch 2 */
-            func_0200c420(M2C_FIELD(arg0, s32 *, 0x724), 1);
-            break;
-        case 2:                                     /* switch 2 */
-            func_0200c420(M2C_FIELD(arg0, s32 *, 0x71C), 1);
-            break;
-        }
-        if (M2C_FIELD(arg0, u8 *, 0x695) == 0) {
-            func_0200c420(M2C_FIELD(arg0, s32 *, 0x728), 1);
+        case 0:                                         /* switch 1 */
+            M2C_FIELD(arg0, s32 *, 0x708) =
+                func_02008758(&data_02178a30, 1, 2, &data_ov113_02238538, &data_ov113_02238550, 0x20, 0x20, 0);
+            func_020086e4(&data_02178a30, 1, 2, 1, 1);
+            func_0200c420(M2C_FIELD(arg0, s32 *, 0x710), 1);
             return;
-        }
-        func_0200c420(M2C_FIELD(arg0, s32 *, 0x72C), 1);
-        return;
-    case 3:                                         /* switch 1 */
-        M2C_FIELD(arg0, s32 *, 0x708) = func_02008758(&data_02178a30, 1, 2, &data_ov113_022385b8, &data_ov113_022385d0, 0x20, 0x20, 0);
-        func_020086e4(&data_02178a30, 1, 2, 1, 1);
-        return;
+        case 1:                                         /* switch 1 */
+            M2C_FIELD(arg0, s32 *, 0x708) =
+                func_02008758(&data_02178a30, 1, 2, &data_ov113_02238568, &data_ov113_0223857c, 0x20, 0x20, 0);
+            func_020086e4(&data_02178a30, 1, 2, 1, 1);
+            func_0200c420(M2C_FIELD(arg0, s32 *, 0x714), 1);
+            return;
+        case 2:                                         /* switch 1 */
+            M2C_FIELD(arg0, s32 *, 0x708) =
+                func_02008758(&data_02178a30, 1, 2, &data_ov113_02238590, &data_ov113_022385a4, 0x20, 0x20, 0);
+            func_020086e4(&data_02178a30, 1, 2, 1, 1);
+            func_0200c420(M2C_FIELD(arg0, s32 *, 0x70C), 1);
+            func_0200c420(M2C_FIELD(arg0, s32 *, 0x718), 1);
+            temp_r1 = M2C_FIELD(arg0, s32 *, 0x698);
+            switch (temp_r1) {                          /* switch 2; irregular */
+                case 0:                                     /* switch 2 */
+                    func_0200c420(M2C_FIELD(arg0, s32 *, 0x720), 1);
+                    break;
+                case 1:                                     /* switch 2 */
+                    func_0200c420(M2C_FIELD(arg0, s32 *, 0x724), 1);
+                    break;
+                case 2:                                     /* switch 2 */
+                    func_0200c420(M2C_FIELD(arg0, s32 *, 0x71C), 1);
+                    break;
+            }
+            if (M2C_FIELD(arg0, u8 *, 0x695) == 0) {
+                func_0200c420(M2C_FIELD(arg0, s32 *, 0x728), 1);
+                return;
+            }
+            func_0200c420(M2C_FIELD(arg0, s32 *, 0x72C), 1);
+            return;
+        case 3:                                         /* switch 1 */
+            M2C_FIELD(arg0, s32 *, 0x708) =
+                func_02008758(&data_02178a30, 1, 2, &data_ov113_022385b8, &data_ov113_022385d0, 0x20, 0x20, 0);
+            func_020086e4(&data_02178a30, 1, 2, 1, 1);
+            return;
     }
 }

@@ -4,7 +4,7 @@
 s32 func_020b5c80(s32 arg0) {
     s32 var_r1;
 
-    var_r1 = *(M2C_UNK *)arg0;
+    var_r1 = *(M2C_UNK *) arg0;
     if (var_r1 == (arg0 - 8)) {
         var_r1 = 0;
     }

@@ -10,7 +10,7 @@ void func_ov170_02235704(void *arg0) {
 
     if ((s32) M2C_FIELD(arg0, s32 *, 0x14) <= 0) {
         M2C_FIELD(arg0, s32 *, 0x14) = 6;
-        var_r4 = 0x15D;
+        var_r4                       = 0x15D;
         if (func_01ff8ab0(0x64) > 0x32U) {
             var_r4 = 0x15E;
         }

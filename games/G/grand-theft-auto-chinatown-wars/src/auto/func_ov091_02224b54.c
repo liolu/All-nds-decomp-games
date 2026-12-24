@@ -32,13 +32,13 @@ void func_ov091_02224b54(s32 arg0) {
     if ((M2C_FIELD(arg0, u8 *, 0x2FB) == 0) && (func_ov091_02224ca8(arg0 + 0x328) != 0)) {
         func_ov091_02224354(arg0 + 0x328);
         M2C_FIELD(arg0, s32 *, 0x480) = (s32) (M2C_FIELD(arg0, s32 *, 0x480) + 1);
-        M2C_FIELD(arg0, u8 *, 0x2FB) = 1U;
+        M2C_FIELD(arg0, u8 *, 0x2FB)  = 1U;
         func_ov091_022249ec(arg0 + 0x42C, M2C_FIELD(arg0, s32 *, 0x480));
     }
     if ((M2C_FIELD(arg0, u8 *, 0x2FC) == 0) && (func_ov091_02224cd4(arg0 + 0x328) != 0)) {
         func_ov091_022242e8(arg0 + 0x328);
         M2C_FIELD(arg0, s32 *, 0x480) = (s32) (M2C_FIELD(arg0, s32 *, 0x480) + 1);
-        M2C_FIELD(arg0, u8 *, 0x2FC) = 1U;
+        M2C_FIELD(arg0, u8 *, 0x2FC)  = 1U;
         func_ov091_022249ec(arg0 + 0x42C, M2C_FIELD(arg0, s32 *, 0x480));
     }
     if ((M2C_FIELD(arg0, u8 *, 0x2FB) == 1) && (M2C_FIELD(arg0, u8 *, 0x2FC) == 1)) {
@@ -56,7 +56,8 @@ void func_ov091_02224b54(s32 arg0) {
                 func_ov091_02223260((s32) spC, arg0 + 0x4E0);
                 func_020b7848((s32) sp4, arg0 + 0x4D8);
                 func_020a3818((s32) sp18, (s32) ((s8 *) &data_ov091_02226ea8 + temp_r6));
-                func_ov091_02224d00(arg0 + 0x328, (s32) spC, (s32) sp18, *((M2C_UNK *)((s8 *)&data_ov091_02226e30 + (temp_r4 * 4))), /* extra? */ sp4);
+                func_ov091_02224d00(arg0 + 0x328, (s32) spC, (s32) sp18,
+                                    *((M2C_UNK *) ((s8 *) &data_ov091_02226e30 + (temp_r4 * 4))), /* extra? */ sp4);
                 func_02016c74((s32) sp4);
                 func_020b01b8((s32) spC);
             }

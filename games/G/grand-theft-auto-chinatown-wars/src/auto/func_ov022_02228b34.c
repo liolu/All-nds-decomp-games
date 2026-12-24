@@ -1,7 +1,10 @@
 /* compiler: 2.0/sp1p6 -thumb */
 #include "m2c.h"
 
-typedef struct { s32 a; s32 b; } PAIR8;
+typedef struct {
+    s32 a;
+    s32 b;
+} PAIR8;
 M2C_UNK func_02002a58();                   /* extern */
 M2C_UNK func_02016c68();                   /* extern */
 M2C_UNK func_02016cbc();                 /* extern */
@@ -48,18 +51,18 @@ void func_ov022_02228b34(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_02016c68(sp24);
     temp_r0 = M2C_FIELD(arg0, s32 *, 0x38);
     switch (temp_r0) {                              /* switch 1; irregular */
-    case 31:                                        /* switch 1 */
-        M2C_FIELD(arg0, s32 *, 0x34) = func_020af6c4(arg0, &data_ov022_0222ac00, 0x5A);
-        func_020a3818(sp38, (M2C_UNK *)0x02229920);
-        func_020abd84(arg0 + 0x3C, sp38, 1);
-        func_020abdb8(arg0 + 0x3C, 0x10E);
-        break;
-    case 32:                                        /* switch 1 */
-        M2C_FIELD(arg0, s32 *, 0x34) = func_020af6c4(arg0, &data_ov022_0222ab90, 0x5A);
-        func_020a3818(sp2C, &data_ov022_02229938);
-        func_020abd84(arg0 + 0x3C, sp2C, 1);
-        func_020abdb8(arg0 + 0x3C, 0);
-        break;
+        case 31:                                        /* switch 1 */
+            M2C_FIELD(arg0, s32 *, 0x34) = func_020af6c4(arg0, &data_ov022_0222ac00, 0x5A);
+            func_020a3818(sp38, (M2C_UNK *) 0x02229920);
+            func_020abd84(arg0 + 0x3C, sp38, 1);
+            func_020abdb8(arg0 + 0x3C, 0x10E);
+            break;
+        case 32:                                        /* switch 1 */
+            M2C_FIELD(arg0, s32 *, 0x34) = func_020af6c4(arg0, &data_ov022_0222ab90, 0x5A);
+            func_020a3818(sp2C, &data_ov022_02229938);
+            func_020abd84(arg0 + 0x3C, sp2C, 1);
+            func_020abdb8(arg0 + 0x3C, 0);
+            break;
     }
     func_020a7298(arg0 + 0x3C, 0);
     func_020a3a94(sp1C, arg0, *(PAIR8 *) (&data_ov022_0222a440));
@@ -74,11 +77,11 @@ void func_ov022_02228b34(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_020af7b8(arg0, M2C_FIELD(arg0, s32 *, 0x34), 0, 0);
     temp_r0_2 = M2C_FIELD(arg0, s32 *, 0x38);
     switch (temp_r0_2) {                            /* switch 2; irregular */
-    case 31:                                        /* switch 2 */
-        func_020af750(arg0, M2C_FIELD(arg0, s32 *, 0x34), 0x4C1, 7, 1, 0, 1);
-        return;
-    case 32:                                        /* switch 2 */
-        func_020af750(arg0, M2C_FIELD(arg0, s32 *, 0x34), 0x4C0, 7, 1, 0, 1);
-        return;
+        case 31:                                        /* switch 2 */
+            func_020af750(arg0, M2C_FIELD(arg0, s32 *, 0x34), 0x4C1, 7, 1, 0, 1);
+            return;
+        case 32:                                        /* switch 2 */
+            func_020af750(arg0, M2C_FIELD(arg0, s32 *, 0x34), 0x4C0, 7, 1, 0, 1);
+            return;
     }
 }

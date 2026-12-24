@@ -9,8 +9,8 @@ void func_ov001_02201434(s32 arg0, s32 arg1, s32 arg2) {
     s32 sp8[2];
     s32 sp4[1];
 
-    M2C_FIELD(sp4, s8 *, 4) = 8;
-    M2C_FIELD(sp4, s8 *, 5) = 2;
+    M2C_FIELD(sp4, s8 *, 4)  = 8;
+    M2C_FIELD(sp4, s8 *, 5)  = 2;
     M2C_FIELD(sp8, s32 *, 4) = -1;
     M2C_FIELD(sp4, s16 *, 6) = 0x1E6;
     func_02127060(func_02126998(), sp4);

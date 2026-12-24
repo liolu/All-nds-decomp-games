@@ -235,8 +235,8 @@ struct VC4 {
     virtual void v();
 };
 extern "C" {
-M2C_UNK func_01ffaa28(...);                 
-M2C_UNK func_0204bff8(...);            
+M2C_UNK func_01ffaa28(...);
+M2C_UNK func_0204bff8(...);
 
 void func_0204e0a0(s8 *arg0) {
     s32 temp_r2;
@@ -262,17 +262,17 @@ void func_0204e0a0(s8 *arg0) {
     }
     temp_r2 = (s32) (M2C_FIELD(arg0, s32 *, 0x1C4));
     temp_r0 = (u32) ((u32) (temp_r2 << 8) >> 0x1E);
-    switch (temp_r0) {                              
-    case 0:
-    case 1:
-        break;
-    case 2:
-        if (M2C_FIELD(arg0, u8 *, 0x18) == 0) {
-            ((VC1 *) (arg0))->v((s32) (0), (s32) (0));
-        } else {
-            M2C_FIELD(arg0, s32 *, 0x1C4) = (s32) ((s32) (0x400000 | (temp_r2 & 0xFF3FFFFF)));
-        }
-        break;
+    switch (temp_r0) {
+        case 0:
+        case 1:
+            break;
+        case 2:
+            if (M2C_FIELD(arg0, u8 *, 0x18) == 0) {
+                ((VC1 *) (arg0))->v((s32) (0), (s32) (0));
+            } else {
+                M2C_FIELD(arg0, s32 *, 0x1C4) = (s32) ((s32) (0x400000 | (temp_r2 & 0xFF3FFFFF)));
+            }
+            break;
     }
     if (M2C_FIELD(arg0, u8 *, 0x1D4) != 0) {
         M2C_FIELD(arg0, u8 *, 0x1D6) = (u8) ((u8) (M2C_FIELD(arg0, u8 *, 0x1D6) + 1));

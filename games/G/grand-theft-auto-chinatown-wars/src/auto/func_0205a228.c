@@ -7,7 +7,7 @@ void func_0205a228(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK (*temp_r1)(s32);
 
     M2C_FIELD(arg0, s32 *, 0xF4) = arg1;
-    temp_r1 = M2C_FIELD(arg0, M2C_UNK (**)(s32), 0xFC);
+    temp_r1                      = M2C_FIELD(arg0, M2C_UNK(**)(s32), 0xFC);
     if ((temp_r1 != NULL) && (arg1 != 0) && (arg2 == 0)) {
         temp_r1(arg1);
     }

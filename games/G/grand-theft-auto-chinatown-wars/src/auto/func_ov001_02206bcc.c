@@ -3,10 +3,12 @@
 
 extern M2C_UNK data_ov001_0221d84c;
 
-typedef struct { u32 f : 4; } BF_u32_0_4;
+typedef struct {
+    u32 f : 4;
+} BF_u32_0_4;
 
 s32 func_ov001_02206bcc(s8 arg0, u32 arg1) {
-    M2C_FIELD(&data_ov001_0221d84c, s8 *, 0) = arg0;
+    M2C_FIELD(&data_ov001_0221d84c, s8 *, 0)  = arg0;
     M2C_FIELD(&data_ov001_0221d84c, u32 *, 8) = arg1;
     if (((s32) arg0 < 0) || ((s32) arg0 > 6)) {
         return 0;

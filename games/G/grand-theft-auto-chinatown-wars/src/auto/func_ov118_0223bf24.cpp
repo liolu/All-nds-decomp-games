@@ -117,7 +117,7 @@ void func_ov118_0223bf24(s8 **arg0, s8 *arg1, s32 arg2) {
 
     temp_r4 = (s32) (M2C_FIELD(arg1, s32 *, 0x84));
     if (temp_r4 != 0) {
-        sp4 = (s32) ((s32) *(u16 *) func_020b67b0(temp_r4));
+        sp4 = (s32) ((s32) * (u16 *) func_020b67b0(temp_r4));
         sp8 = (s32) (func_020b75ac((s32) &data_021ec8b0, func_020b67b0(temp_r4)));
         func_0206c448(arg2, sp8, func_02004b54(func_02004b6c(), sp4));
         if (M2C_FIELD(temp_r4, u16 *, 2) == 0) {

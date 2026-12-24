@@ -42,7 +42,7 @@ void func_ov096_022251f0(s32 arg0, s32 arg1) {
             func_02001970(sp28, 0);
             func_02001970(sp24, 0x1800);
             func_02001c34(sp30, sp2C, sp28, sp24);
-            func_020a3818(sp3C, (M2C_UNK *)((s8 *)&data_ov096_02227af0 + (0xC * arg1)));
+            func_020a3818(sp3C, (M2C_UNK *) ((s8 *) &data_ov096_02227af0 + (0xC * arg1)));
             func_01ff91c0(sp48, sp3C, sp30);
             func_020a78c0(sp1C, &data_021ebfe7, sp48, 1);
             func_020a785c(func_ov096_0222530c(arg0 + 0x760, arg1), sp1C);

@@ -14,7 +14,8 @@ s32 func_0211f0d8(s32 arg0, s32 arg1, s32 arg2) {
     s32 temp_r2;
     s32 temp_r7;
 
-    if ((arg2 < 2) || (func_02143940(arg1 + M2C_FIELD(M2C_FIELD(arg0, void **, 8), s32 *, 0x44), (s32) &data_0216f384, 2) != 0)) {
+    if ((arg2 < 2) ||
+        (func_02143940(arg1 + M2C_FIELD(M2C_FIELD(arg0, void **, 8), s32 *, 0x44), (s32) &data_0216f384, 2) != 0)) {
         if (func_0211da64(arg0, arg1, arg2) == 0) {
             return 0;
         }

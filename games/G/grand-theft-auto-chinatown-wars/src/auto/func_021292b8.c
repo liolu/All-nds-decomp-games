@@ -19,6 +19,6 @@ s32 func_021292b8(s32 arg0) {
         }
         return func_02129268(arg0, (s32) temp_r1);
     }
-    *(M2C_UNK *)arg0 = 0;
+    *(M2C_UNK *) arg0 = 0;
     return 0;
 }

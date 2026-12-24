@@ -7,7 +7,7 @@ void *func_0201c2dc();                              /* extern */
 
 void func_0201c9e8(s32 arg0) {
     if (arg0 == 0) {
-        M2C_FIELD(func_0201c2dc(), s8 *, 5) = 1;
+        M2C_FIELD(func_0201c2dc(), s8 *, 5)     = 1;
         M2C_FIELD(func_0201c2dc(), s8 *, 0x2D4) = 1;
         return;
     }

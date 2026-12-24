@@ -10,17 +10,17 @@ void func_02137958(s32 arg0) {
     s32 var_r5;
     s32 var_r6;
 
-    var_r3 = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s16 *, 8) = 0;
+    var_r3                      = 0;
+    M2C_FIELD(arg0, s32 *, 4)   = 0;
+    M2C_FIELD(arg0, s16 *, 8)   = 0;
     M2C_FIELD(arg0, s16 *, 0xA) = 0;
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    var_r5 = arg0;
+    M2C_FIELD(arg0, s32 *, 0)   = 0;
+    var_r5                      = arg0;
     do {
         M2C_FIELD(var_r5, s32 *, 0x40) = 0;
-        var_r4 = 0;
-        var_r6 = var_r5;
-loop_2:
+        var_r4                         = 0;
+        var_r6                         = var_r5;
+    loop_2:
         var_r4 += 1;
         M2C_FIELD(var_r6, s16 *, 0x20) = -1;
         var_r6 += 2;

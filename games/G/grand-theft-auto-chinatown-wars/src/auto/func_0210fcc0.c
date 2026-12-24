@@ -38,7 +38,8 @@ s32 func_0210fcc0(void *arg0) {
         goto block_13;
     }
 block_13:
-    if ((func_02143940(arg0 + 0xC8, &data_02157410, 4) != 0) && (func_0210f594(arg0 + 0xC8) == 0) && (func_0210f594(arg0 + 0xCC) == 0)) {
+    if ((func_02143940(arg0 + 0xC8, &data_02157410, 4) != 0) && (func_0210f594(arg0 + 0xC8) == 0) &&
+        (func_0210f594(arg0 + 0xCC) == 0)) {
         return 0;
     }
     return 1;

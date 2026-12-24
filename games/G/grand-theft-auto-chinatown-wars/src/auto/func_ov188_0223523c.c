@@ -22,7 +22,9 @@ void func_ov188_0223523c(void *arg0, s32 arg1) {
         }
         if (arg1 != 0) {
             func_020534cc(&sp24, arg0);
-            M2C_FIELD(arg0, s32 *, 0x94) = func_020078ac(&data_027e0118, func_02004b54(func_02004b6c(), 0x23B), 2, M2C_FIELD(&sp24, s16 *, 0), M2C_FIELD(&sp24, s16 *, 2) + 0x88, 3, 0x10, 0x5F, 1, 0, 0xFFFF, 0, 0);
+            M2C_FIELD(arg0, s32 *, 0x94) =
+                func_020078ac(&data_027e0118, func_02004b54(func_02004b6c(), 0x23B), 2, M2C_FIELD(&sp24, s16 *, 0),
+                              M2C_FIELD(&sp24, s16 *, 2) + 0x88, 3, 0x10, 0x5F, 1, 0, 0xFFFF, 0, 0);
             func_0200c48c(M2C_FIELD(arg0, s32 *, 0x94), 1);
             func_0200c4d0(M2C_FIELD(arg0, s32 *, 0x94), 1);
         }

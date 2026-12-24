@@ -33,7 +33,7 @@ void func_ov089_0222227c(s32 arg0, s32 arg1) {
         }
         if (func_020a74d8(arg0 + 0x1C) != 0) {
             func_020a723c(arg0 + 0x1C, 0);
-            func_020a7004(arg0 + 0x1C, 0, 0, 0,  0,  0,  1,  0,  0,  0);
+            func_020a7004(arg0 + 0x1C, 0, 0, 0, 0, 0, 1, 0, 0, 0);
             func_020a71f4(arg0 + 0x1C, 1);
             ((VC0 *) (((s8 *) arg0 + 0x1C)))->v();
         }

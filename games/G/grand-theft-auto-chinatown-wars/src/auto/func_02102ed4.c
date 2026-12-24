@@ -5,7 +5,7 @@ extern M2C_UNK data_021f2250;
 
 void func_02102ed4(void) {
     if (M2C_FIELD(&data_021f2250, void **, 0xC) != NULL) {
-        M2C_FIELD(M2C_FIELD(&data_021f2250, void **, 0xC), s32 *, 0) = 0;
+        M2C_FIELD(M2C_FIELD(&data_021f2250, void **, 0xC), s32 *, 0)   = 0;
         M2C_FIELD(M2C_FIELD(&data_021f2250, void **, 0xC), s8 *, 0x1E) = 0;
         M2C_FIELD(M2C_FIELD(&data_021f2250, void **, 0xC), s8 *, 0x1F) = 0;
     }

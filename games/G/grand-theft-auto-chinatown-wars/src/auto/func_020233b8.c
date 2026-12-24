@@ -7,7 +7,7 @@ void func_02002968();
 extern M2C_UNK data_0215a32c;
 
 s32 func_020233b8(s32 arg0) {
-    *(M2C_UNK *)arg0 = &data_0215a32c;
+    *(M2C_UNK *) arg0 = &data_0215a32c;
     func_0202330c(arg0);
     func_02023360(arg0);
     func_02002968(arg0 + 0x44);

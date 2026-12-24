@@ -17,7 +17,7 @@ void func_021328ac(void *arg0) {
         func_02131b2c(arg0);
     }
     if (((s32) (M2C_FIELD(arg0, s32 *, 0x110) << 0x1F) >> 0x1F) != 0) {
-        M2C_FIELD(arg0, M2C_UNK (**)(void *), 0x170)(arg0);
+        M2C_FIELD(arg0, M2C_UNK(**)(void *), 0x170)(arg0);
     }
     func_02132918(arg0);
     func_02135be8(&data_021f8e48);

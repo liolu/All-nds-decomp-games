@@ -21,7 +21,7 @@ void func_ov080_022230d0(s32 arg0) {
         func_02002008(&sp10, 0x28);
         func_020b7f50(arg0 + 0x68, arg0 + 0x78, 0, 0, 0x20000200, &sp10, &spC);
     }
-    var_r5 = 0;
+    var_r5  = 0;
     temp_r4 = arg0 + 0x24;
     do {
         func_ov080_02223150(temp_r4, var_r5);

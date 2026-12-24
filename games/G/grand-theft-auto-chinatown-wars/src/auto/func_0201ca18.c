@@ -8,7 +8,7 @@ s32 func_0201ca18(s32 arg0, s32 arg1, s32 arg2) {
 
     M2C_FIELD((void *) func_0201c2dc(), s8 *, 0xE) = 0;
     if (arg0 == 0) {
-        temp_r0 = (void *) func_0201c2dc();
+        temp_r0                         = (void *) func_0201c2dc();
         M2C_FIELD(temp_r0, s8 *, 0x2D9) = 1;
         return (s32) temp_r0;
     }
@@ -21,7 +21,7 @@ s32 func_0201ca18(s32 arg0, s32 arg1, s32 arg2) {
         var_r0 = 0;
     }
     if ((arg0 != 0) && (var_r0 != 0)) {
-        var_r0 = func_0201c2dc();
+        var_r0                         = func_0201c2dc();
         M2C_FIELD(var_r0, s8 *, 0x2D5) = 1;
     }
     return var_r0;

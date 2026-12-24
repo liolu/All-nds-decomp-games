@@ -16,7 +16,7 @@ s32 func_0213afac(s32 arg0, s32 arg1) {
             } else {
                 var_r1 = 0;
             }
-            *(M2C_UNK *)arg0 = var_r1;
+            *(M2C_UNK *) arg0 = var_r1;
         }
         if (arg1 != 0) {
             if (4 & sp0) {
@@ -24,7 +24,7 @@ s32 func_0213afac(s32 arg0, s32 arg1) {
             } else {
                 var_r1_2 = 0;
             }
-            *(M2C_UNK *)arg1 = var_r1_2;
+            *(M2C_UNK *) arg1 = var_r1_2;
         }
     }
     return temp_r0;

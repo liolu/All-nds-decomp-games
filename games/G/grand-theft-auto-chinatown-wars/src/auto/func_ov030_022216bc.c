@@ -19,7 +19,7 @@ void func_ov030_022216bc(void *arg0) {
 
     if (M2C_FIELD(arg0, u8 *, 0xB8C) == 0) {
         M2C_FIELD(arg0, s32 *, 0xBD4) = 0;
-        M2C_FIELD(arg0, u8 *, 0xB8C) = 1U;
+        M2C_FIELD(arg0, u8 *, 0xB8C)  = 1U;
         func_ov030_02222680(arg0, func_020a2930(arg0 + 0xBAC));
         temp_r4 = func_ov030_0222262c(arg0, func_020a2930(arg0 + 0xBAC));
         if (func_ov030_02221770(arg0) != 0) {

@@ -12,7 +12,7 @@ void func_0202c864(void *arg0) {
     func_020305ac();
     if (M2C_FIELD(arg0, u8 *, 0x59) & 2) {
         M2C_FIELD(arg0, u16 *, 0x200) = (u16) (M2C_FIELD(arg0, u16 *, 0x200) | 4);
-        M2C_FIELD(arg0, u8 *, 0x21A) = 0xFFU;
+        M2C_FIELD(arg0, u8 *, 0x21A)  = 0xFFU;
     } else {
         temp_r1 = M2C_FIELD(arg0, u8 *, 0x21A);
         if (temp_r1 != 0) {

@@ -18,7 +18,7 @@ void func_02141994(void *arg0, s32 arg1) {
         data_021fcbc0 = arg0;
         func_02141a04(arg0 + 0xC4);
         M2C_FIELD(arg0, s32 *, 0xC0) = 0;
-        temp_r4 = (arg1 - 0xE4) & ~3;
+        temp_r4                      = (arg1 - 0xE4) & ~3;
         func_02135370(arg0, &func_021418c8, arg0, arg0 + 0xE4 + temp_r4, temp_r4, 0);
         func_021356d0(arg0);
     }

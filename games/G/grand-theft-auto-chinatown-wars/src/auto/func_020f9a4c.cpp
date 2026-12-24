@@ -44,7 +44,7 @@ void func_020f9a4c(s8 *arg0, s8 *arg1) {
     M2C_FIELD(arg0, s32 *, 0) = (s32) (0);
     ((VC0 *) (arg1))->v((s32) (1));
     func_020340a4((s32) arg1, 0);
-    func_020c33d4((s32) (arg1 + 0xDE8), (s32) arg1, 0, 1,  0xFFFF8000,  1,  1);
+    func_020c33d4((s32) (arg1 + 0xDE8), (s32) arg1, 0, 1, 0xFFFF8000, 1, 1);
     M2C_FIELD(arg1, s8 *, 0xDED) = (s8) (0);
     func_020347e0((s32) arg1, 1, 0, 0);
     M2C_FIELD(arg0, s8 *, 0xD) = (s8) (0);

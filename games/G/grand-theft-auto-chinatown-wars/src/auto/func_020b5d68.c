@@ -17,7 +17,7 @@ s32 func_020b5d68(void *arg0, s32 arg1) {
     }
     var_r1 = M2C_FIELD(arg0, void **, 0x10);
     if (var_r1 != NULL) {
-loop_7:
+    loop_7:
         var_r0 = M2C_FIELD(var_r1, s32 *, 4);
         if (var_r0 == 0) {
             var_r1 = M2C_FIELD(var_r1, void **, 0x10);
@@ -27,7 +27,7 @@ loop_7:
             goto loop_7;
         }
     } else {
-block_9:
+    block_9:
         var_r0 = 0;
     }
     return var_r0;

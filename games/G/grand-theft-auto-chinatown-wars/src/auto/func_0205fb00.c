@@ -11,9 +11,9 @@ void func_0205fb00(void *arg0, s32 arg1, s32 arg2) {
     void *var_r5;
 
     M2C_FIELD(arg0, s32 *, 0) = arg1;
-    sp0 = arg0;
+    sp0                       = arg0;
     M2C_FIELD(arg0, s32 *, 4) = arg2;
-    sp4 = arg1;
+    sp4                       = arg1;
     func_0200c408(M2C_FIELD(arg0, s32 *, 0x10), arg1, arg2);
     var_r5 = sp0;
     var_r4 = 0;
@@ -25,7 +25,7 @@ void func_0205fb00(void *arg0, s32 arg1, s32 arg2) {
     temp_r0 = M2C_FIELD(sp0, s32 *, 0x24);
     if (temp_r0 != 0) {
         temp_r1 = sp4 + 0xA;
-        sp4 = temp_r1;
+        sp4     = temp_r1;
         func_0200c408(temp_r0, temp_r1, arg2);
     }
 }

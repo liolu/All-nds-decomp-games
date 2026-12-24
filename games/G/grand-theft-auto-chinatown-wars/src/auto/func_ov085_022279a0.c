@@ -26,13 +26,13 @@ void func_ov085_022279a0(s32 arg0, s32 arg1) {
     s32 var_r5;
 
     func_020b785c(arg0 + 0x1C, arg1);
-    var_r5 = 0;
+    var_r5                        = 0;
     M2C_FIELD(arg0, s32 *, 0x1A4) = 0;
     M2C_FIELD(arg0, s32 *, 0x1C4) = 0;
-    sp0 = arg0;
-    M2C_FIELD(arg0, s8 *, 0x1C0) = 0;
-    sp0 = arg0 + 0x24;
-    temp_r4 = arg0 + 0x1C;
+    sp0                           = arg0;
+    M2C_FIELD(arg0, s8 *, 0x1C0)  = 0;
+    sp0                           = arg0 + 0x24;
+    temp_r4                       = arg0 + 0x1C;
     do {
         func_02002008((s32) sp10, 0x18);
         func_02002008((s32) sp18, 0);

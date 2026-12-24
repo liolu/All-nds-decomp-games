@@ -35,7 +35,7 @@ s32 func_ov059_0222697c(s32 arg0) {
     }
     func_020abcc4(sp20, &data_021ec67c);
     var_r4_2 = 0;
-    var_r5 = 0;
+    var_r5   = 0;
     if (func_020b40f4(sp20) > 0x3C) {
         func_020abcc4(sp18, &data_021ec67c);
         var_r4_2 = 1;

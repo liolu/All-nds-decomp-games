@@ -8,5 +8,6 @@ void func_020cb840(void *arg0, s32 arg1) {
     if (arg1 == 0) {
         var_r2 = M2C_FIELD(arg0, u8 *, 1);
     }
-    M2C_FIELD(*M2C_FIELD((arg0 + (var_r2 * 4)), void ***, 0x14), M2C_UNK (**)(), 0x14)(M2C_FIELD((arg0 + (var_r2 * 4)), void ***, 0x14));
+    M2C_FIELD(*M2C_FIELD((arg0 + (var_r2 * 4)), void ***, 0x14), M2C_UNK(**)(),
+              0x14)(M2C_FIELD((arg0 + (var_r2 * 4)), void ***, 0x14));
 }

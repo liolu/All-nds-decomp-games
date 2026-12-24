@@ -9,7 +9,7 @@ void func_02109fac(void) {
     M2C_UNK (*temp_r4)(M2C_UNK *, void *, s32);
 
     if (M2C_FIELD(&data_021f29e8, void **, 8) != NULL) {
-        temp_r4 = M2C_FIELD(M2C_FIELD(&data_021f29e8, void **, 8), M2C_UNK (**)(M2C_UNK *, void *, s32), 0x1210);
+        temp_r4 = M2C_FIELD(M2C_FIELD(&data_021f29e8, void **, 8), M2C_UNK(**)(M2C_UNK *, void *, s32), 0x1210);
         if (M2C_FIELD(M2C_FIELD(&data_021f29e8, void **, 8), s32 *, 0x1314) != 0) {
             func_0210b144();
         }

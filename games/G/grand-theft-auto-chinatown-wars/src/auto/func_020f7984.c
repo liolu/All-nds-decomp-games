@@ -9,7 +9,7 @@ void func_020f7984(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x1898) = 0;
     M2C_FIELD(arg0, s32 *, 0x189C) = 0;
     M2C_FIELD(arg0, s32 *, 0x18A8) = 8;
-    M2C_FIELD(arg0, s8 *, 0x18DC) = 0;
-    M2C_FIELD(arg0, s8 *, 0x18DD) = 0;
-    M2C_FIELD(arg0, s8 *, 0x18DF) = 0;
+    M2C_FIELD(arg0, s8 *, 0x18DC)  = 0;
+    M2C_FIELD(arg0, s8 *, 0x18DD)  = 0;
+    M2C_FIELD(arg0, s8 *, 0x18DF)  = 0;
 }

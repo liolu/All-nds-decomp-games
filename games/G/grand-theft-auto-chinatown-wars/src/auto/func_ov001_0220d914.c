@@ -16,17 +16,17 @@ void func_ov001_0220d914(void) {
 
     temp_r0 = func_ov001_02207358();
     switch (temp_r0) {                              /* irregular */
-    case 2:
-        data_ov001_0221d8d8 = 1;
-        func_ov001_02206ee4(&func_ov001_0220d830);
-        return;
-    case 4:
-        data_ov001_0221d8d8 = 0;
-        func_ov001_022112d4();
-        func_ov001_02211290(9);
-        func_ov001_02211f00(0xD, 1, 1, -1, 0);
-        func_ov001_02204018();
-        func_ov001_02206ee4(&func_ov001_0220d96c);
-        return;
+        case 2:
+            data_ov001_0221d8d8 = 1;
+            func_ov001_02206ee4(&func_ov001_0220d830);
+            return;
+        case 4:
+            data_ov001_0221d8d8 = 0;
+            func_ov001_022112d4();
+            func_ov001_02211290(9);
+            func_ov001_02211f00(0xD, 1, 1, -1, 0);
+            func_ov001_02204018();
+            func_ov001_02206ee4(&func_ov001_0220d96c);
+            return;
     }
 }

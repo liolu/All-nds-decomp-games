@@ -12,14 +12,19 @@ s32 func_0210d1a8(s32 arg0, void *arg1, M2C_UNK arg2, void *arg3) {
     u8 temp_r3;
     void *var_r2;
 
-    sp0 = arg0;
-    sp4 = -1;
+    sp0     = arg0;
+    sp4     = -1;
     temp_r3 = M2C_FIELD(arg3, u8 *, 0xD12);
-    var_r0 = 0;
+    var_r0  = 0;
     if ((s32) temp_r3 > 0) {
         var_r2 = arg3 + 0x474;
-loop_2:
-        if ((M2C_FIELD(arg1, u8 *, 4) == M2C_FIELD(var_r2, u8 *, 0)) && (M2C_FIELD(arg1, u8 *, 5) == M2C_FIELD(var_r2, u8 *, 1)) && (M2C_FIELD(arg1, u8 *, 6) == M2C_FIELD(var_r2, u8 *, 2)) && (M2C_FIELD(arg1, u8 *, 7) == M2C_FIELD(var_r2, u8 *, 3)) && (M2C_FIELD(arg1, u8 *, 8) == M2C_FIELD(var_r2, u8 *, 4)) && (M2C_FIELD(arg1, u8 *, 9) == M2C_FIELD(var_r2, u8 *, 5))) {
+    loop_2:
+        if ((M2C_FIELD(arg1, u8 *, 4) == M2C_FIELD(var_r2, u8 *, 0)) &&
+            (M2C_FIELD(arg1, u8 *, 5) == M2C_FIELD(var_r2, u8 *, 1)) &&
+            (M2C_FIELD(arg1, u8 *, 6) == M2C_FIELD(var_r2, u8 *, 2)) &&
+            (M2C_FIELD(arg1, u8 *, 7) == M2C_FIELD(var_r2, u8 *, 3)) &&
+            (M2C_FIELD(arg1, u8 *, 8) == M2C_FIELD(var_r2, u8 *, 4)) &&
+            (M2C_FIELD(arg1, u8 *, 9) == M2C_FIELD(var_r2, u8 *, 5))) {
             sp4 = var_r0;
         } else {
             var_r0 += 1;

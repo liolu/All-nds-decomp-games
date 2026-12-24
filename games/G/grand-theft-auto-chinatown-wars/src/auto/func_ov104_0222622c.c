@@ -39,7 +39,7 @@ void func_ov104_0222622c(s32 arg0) {
     var_r4 = 0;
     if (func_ov104_0222615c(arg0 + 0x38C) > 0) {
         var_r7 = &data_ov104_0222b3cc;
-        sp0 = &data_ov104_0222b66c;
+        sp0    = &data_ov104_0222b66c;
         do {
             func_ov104_02226154(arg0 + 0x38C, var_r4);
             if (func_020a74d8() == 0) {
@@ -57,7 +57,7 @@ void func_ov104_0222622c(s32 arg0) {
                 func_020a2660(spC);
             }
             var_r7 = (s32 *) ((s8 *) var_r7 + 4);
-            sp0 = (M2C_UNK *) ((s8 *) sp0 + 0xC);
+            sp0    = (M2C_UNK *) ((s8 *) sp0 + 0xC);
             var_r4 += 1;
         } while (var_r4 < func_ov104_0222615c(arg0 + 0x38C));
     }

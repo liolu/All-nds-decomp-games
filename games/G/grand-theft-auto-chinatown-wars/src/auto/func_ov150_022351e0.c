@@ -11,7 +11,8 @@ void func_ov150_022351e0(void *arg0) {
     void *var_r5;
 
     func_02054648();
-    if (((s32) M2C_FIELD(&data_021e273c, s32 *, 0x18) > 3) && (M2C_FIELD(arg0, u8 *, 0x17D) != 1) && (M2C_FIELD(arg0, u8 *, 0x17C) != 1)) {
+    if (((s32) M2C_FIELD(&data_021e273c, s32 *, 0x18) > 3) && (M2C_FIELD(arg0, u8 *, 0x17D) != 1) &&
+        (M2C_FIELD(arg0, u8 *, 0x17C) != 1)) {
         func_ov150_02235410(arg0);
     }
     var_r4 = 0;

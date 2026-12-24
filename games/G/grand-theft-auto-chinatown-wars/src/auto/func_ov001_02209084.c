@@ -20,8 +20,8 @@ void func_ov001_02209084(void) {
     s32 temp_r4;
     void *temp_r5;
 
-    temp_r5 = func_ov001_0220716c();
-    temp_r4 = func_ov001_02215098(0, 0);
+    temp_r5                                  = func_ov001_0220716c();
+    temp_r4                                  = func_ov001_02215098(0, 0);
     M2C_FIELD(&data_ov001_0221d8a4, s8 *, 1) = 0;
     M2C_FIELD(&data_ov001_0221d8a4, s8 *, 0) = 0;
     func_ov001_02209108();

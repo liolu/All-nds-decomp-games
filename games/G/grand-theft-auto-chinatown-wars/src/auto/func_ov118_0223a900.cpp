@@ -39,8 +39,8 @@ struct VC0 {
     virtual void v();
 };
 extern "C" {
-M2C_UNK func_ov118_02239cdc(...);               
-M2C_UNK func_ov118_02239d30(...);               
+M2C_UNK func_ov118_02239cdc(...);
+M2C_UNK func_ov118_02239d30(...);
 extern M2C_UNK data_021e1a3c;
 
 void func_ov118_0223a900(void) {

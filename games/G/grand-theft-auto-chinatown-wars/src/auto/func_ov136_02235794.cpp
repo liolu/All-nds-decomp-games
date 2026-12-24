@@ -45,6 +45,6 @@ void func_ov136_02235794(void) {
 
     temp_r4 = (s32) (M2C_FIELD(&data_021e1a3c, s32 *, 4));
     func_ov136_0223585c(temp_r4);
-    ((VC0 *) ((M2C_UNK *)temp_r4))->v();
+    ((VC0 *) ((M2C_UNK *) temp_r4))->v();
 }
 }

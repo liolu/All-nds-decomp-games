@@ -99,11 +99,11 @@ struct VC0 {
     virtual s32 v();
 };
 extern "C" {
-s32 func_0203a9b4(...);    
-M2C_UNK func_02044b54(...);    
-M2C_UNK func_02044bd4(...);                   
-s8 **func_020a74b8(...);                          
-s32 func_020a74d4(...);                             
+s32 func_0203a9b4(...);
+M2C_UNK func_02044b54(...);
+M2C_UNK func_02044bd4(...);
+s8 **func_020a74b8(...);
+s32 func_020a74d4(...);
 
 s32 func_020ac1f8(s32 arg0, s32 arg1) {
     s32 sp0[48];
@@ -112,9 +112,9 @@ s32 func_020ac1f8(s32 arg0, s32 arg1) {
     s8 **temp_r4_2;
 
     func_02044b54(sp0, 0, 0, 2);
-    temp_r6 = (s32) (((VC0 *) (func_020a74b8(arg0)))->v());
+    temp_r6   = (s32) (((VC0 *) (func_020a74b8(arg0)))->v());
     temp_r4_2 = (s8 **) (func_020a74b8(arg0));
-    temp_r4 = (s32) (func_0203a9b4(temp_r6, temp_r4_2, func_020a74d4(arg1), sp0));
+    temp_r4   = (s32) (func_0203a9b4(temp_r6, temp_r4_2, func_020a74d4(arg1), sp0));
     func_02044bd4(sp0);
     return (s32) (temp_r4);
 }

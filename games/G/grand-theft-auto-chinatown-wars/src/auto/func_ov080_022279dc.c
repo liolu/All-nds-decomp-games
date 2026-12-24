@@ -25,7 +25,7 @@ s32 func_ov080_022279dc(s32 arg0) {
     s32 var_r4;
 
     func_020af2dc(arg0);
-    *(M2C_UNK *)arg0 = &data_ov080_02229878;
+    *(M2C_UNK *) arg0 = &data_ov080_02229878;
     func_ov080_02227b0c(arg0 + 0x1C);
     func_020b8d1c(arg0 + 0x8C);
     func_ov080_02227b80(arg0 + 0x94);

@@ -39,7 +39,7 @@ void func_ov179_02234e3c(void *arg0) {
         var_r0 = 0;
     }
     M2C_FIELD(arg0, s32 *, 0xA4) = var_r0;
-    temp_r1_2 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x90), s32 *, 4) + 0x3C;
+    temp_r1_2                    = M2C_FIELD(M2C_FIELD(arg0, void **, 0x90), s32 *, 4) + 0x3C;
     if (temp_r1_2 != 0) {
         var_r0_2 = func_02007778(&data_027e0118, temp_r1_2, 0, 0, 0, 0x82, 0xEC, 1, 0, 0, 0);
     } else {
@@ -55,29 +55,29 @@ void func_ov179_02234e3c(void *arg0) {
         var_r0_3 = 0;
     }
     M2C_FIELD(arg0, s32 *, 0xB0) = var_r0_3;
-    temp_r1_4 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x90), s32 *, 4) + 0x8C;
+    temp_r1_4                    = M2C_FIELD(M2C_FIELD(arg0, void **, 0x90), s32 *, 4) + 0x8C;
     if (temp_r1_4 != 0) {
         var_r0_4 = func_02007778(&data_027e0118, temp_r1_4, 0, 0, 0, 0xE0, 0x119, 1, 0, 0, 0);
     } else {
         var_r0_4 = 0;
     }
     M2C_FIELD(arg0, s32 *, 0xB4) = var_r0_4;
-    temp_r1_5 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x90), s32 *, 4) + 0x28;
+    temp_r1_5                    = M2C_FIELD(M2C_FIELD(arg0, void **, 0x90), s32 *, 4) + 0x28;
     if (temp_r1_5 != 0) {
         var_r0_5 = func_02007778(&data_027e0118, temp_r1_5, 0, 0, 0, 0x82, 0xEC, 1, 0, 0, 0);
     } else {
         var_r0_5 = 0;
     }
     M2C_FIELD(arg0, s32 *, 0xA8) = var_r0_5;
-    temp_r1_6 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x90), s32 *, 4);
+    temp_r1_6                    = M2C_FIELD(M2C_FIELD(arg0, void **, 0x90), s32 *, 4);
     if (temp_r1_6 != 0) {
         var_r0_6 = func_02007778(&data_027e0118, temp_r1_6, 0, 0, 0, 0xE6, 0x13F, 1, 0, 0, 0);
     } else {
         var_r0_6 = 0;
     }
     M2C_FIELD(arg0, s32 *, 0xB8) = var_r0_6;
-    sp1C = 0x199;
-    sp20 = 0x1000;
+    sp1C                         = 0x199;
+    sp20                         = 0x1000;
     func_0200be64(M2C_FIELD(arg0, s32 *, 0xB8), &sp20, &sp1C);
     temp_r1_7 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x90), s32 *, 4) + 0xB4;
     if (temp_r1_7 != 0) {
@@ -86,7 +86,7 @@ void func_ov179_02234e3c(void *arg0) {
         var_r0_7 = 0;
     }
     M2C_FIELD(arg0, s32 *, 0xBC) = var_r0_7;
-    temp_r1_8 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x90), s32 *, 4) + 0xA0;
+    temp_r1_8                    = M2C_FIELD(M2C_FIELD(arg0, void **, 0x90), s32 *, 4) + 0xA0;
     if (temp_r1_8 != 0) {
         var_r0_8 = func_02007778(&data_027e0118, temp_r1_8, 0, 0, 0, 0x65, 0x15A, 1, 0, 0, 0);
     } else {

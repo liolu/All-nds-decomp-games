@@ -28,7 +28,7 @@ void func_ov121_0223609c(void *arg0, s32 arg1, u32 *arg2, void *arg3, u32 arg4, 
         *arg2 = temp_r1 - 1;
         func_0205baf4(arg3, 5);
         func_0213506c(sp64, &data_ov121_02236b7c, *arg2);
-        (*(s32 * *) sp1C) = sp124;
+        (*(s32 **) sp1C)          = sp124;
         M2C_FIELD(sp1C, s32 *, 4) = 0x40;
         func_02005598(sp64, sp1C);
         func_0205ba4c(arg3, sp124, 0, M2C_FIELD(arg0, s32 *, 0x1FC), M2C_FIELD(arg0, s32 *, 0x200), 0xB0, 0xC, 0x40, 1);
@@ -45,7 +45,7 @@ void func_ov121_0223609c(void *arg0, s32 arg1, u32 *arg2, void *arg3, u32 arg4, 
         *arg2 = temp_r1_2 + 1;
         func_0205baf4(arg3, 5);
         func_0213506c(sp24, &data_ov121_02236b7c, *arg2);
-        (*(s32 * *) sp14) = spA4;
+        (*(s32 **) sp14)          = spA4;
         M2C_FIELD(sp14, s32 *, 4) = 0x40;
         func_02005598(sp24, sp14);
         func_0205ba4c(arg3, spA4, 0, M2C_FIELD(arg0, s32 *, 0x1FC), M2C_FIELD(arg0, s32 *, 0x200), 0xB0, 0xC, 0x40, 1);

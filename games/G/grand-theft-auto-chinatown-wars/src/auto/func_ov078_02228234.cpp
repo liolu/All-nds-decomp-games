@@ -10,8 +10,8 @@ struct VC2 {
     virtual void v();
 };
 extern "C" {
-s32 func_020a74d8(...);                 
-M2C_UNK func_020af454(...);                            
+s32 func_020a74d8(...);
+M2C_UNK func_020af454(...);
 
 void func_ov078_02228234(s32 arg0) {
     s8 *var_r4;
@@ -41,7 +41,7 @@ void func_ov078_02228234(s32 arg0) {
         var_r4_2 += 8;
     } while (var_r6_2 < 0xA);
     var_r4_3 = (s32) (0);
-    var_r5 = (s8 *) ((s8 *) (arg0 + 0x98));
+    var_r5   = (s8 *) ((s8 *) (arg0 + 0x98));
     do {
         if (func_020a74d8(var_r5) != 0) {
             ((VC0 *) (var_r5))->v();

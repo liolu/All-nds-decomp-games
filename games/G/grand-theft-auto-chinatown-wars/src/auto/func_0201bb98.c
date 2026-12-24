@@ -7,7 +7,7 @@ M2C_UNK func_0201c2b4();                         /* extern */
 s8 *func_0201bb98(s8 *arg0) {
     void *var_r5;
 
-    *arg0 = 0;
+    *arg0  = 0;
     var_r5 = arg0 + 4;
     do {
         func_0201c2b4((u32) var_r5);

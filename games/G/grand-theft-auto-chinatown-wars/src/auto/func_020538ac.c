@@ -5,10 +5,10 @@ M2C_UNK func_020a1380();                            /* extern */
 M2C_UNK func_020a144c();                            /* extern */
 
 void func_020538ac(void *arg0, s32 arg1) {
-    if (M2C_FIELD(arg0, M2C_UNK (**)(s32), 0x1C) != NULL) {
+    if (M2C_FIELD(arg0, M2C_UNK(**)(s32), 0x1C) != NULL) {
         func_020a144c();
         func_020a1380();
-        M2C_FIELD(arg0, M2C_UNK (**)(s32), 0x1C)(arg1);
+        M2C_FIELD(arg0, M2C_UNK(**)(s32), 0x1C)(arg1);
         func_020a144c();
         func_020a1380();
     }

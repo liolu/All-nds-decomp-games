@@ -1,7 +1,10 @@
 /* compiler: 2.0/sp1p6 -thumb */
 #include "m2c.h"
 
-typedef struct { s32 a; s32 b; } PAIR8;
+typedef struct {
+    s32 a;
+    s32 b;
+} PAIR8;
 M2C_UNK func_01fff558(); /* extern */
 M2C_UNK func_02001970();              /* extern */
 M2C_UNK func_02002a58();                   /* extern */
@@ -57,15 +60,15 @@ void func_ov050_022254d4(void *arg0) {
         if (temp_r5 != 0) {
             temp_r0 = M2C_FIELD(arg0, s32 *, 0x1C);
             switch (temp_r0) {                      /* irregular */
-            case 0:
-                M2C_FIELD(arg0, s32 *, 0x24) = 0x4C4;
-                break;
-            case 1:
-                M2C_FIELD(arg0, s32 *, 0x24) = 0x4C5;
-                break;
-            case 2:
-                M2C_FIELD(arg0, s32 *, 0x24) = 0x11F;
-                break;
+                case 0:
+                    M2C_FIELD(arg0, s32 *, 0x24) = 0x4C4;
+                    break;
+                case 1:
+                    M2C_FIELD(arg0, s32 *, 0x24) = 0x4C5;
+                    break;
+                case 2:
+                    M2C_FIELD(arg0, s32 *, 0x24) = 0x11F;
+                    break;
             }
             temp_r1 = M2C_FIELD(arg0, s32 *, 0x24);
             if (temp_r1 != 0) {

@@ -21,27 +21,27 @@ void func_ov090_02224d1c(void *arg0, u32 arg1, s32 arg2) {
     func_ov090_02224ec8(arg0);
     temp_r0 = M2C_FIELD(arg0, u32 *, 0xB6C);
     switch (temp_r0) {
-    case 0:
-        func_020a80cc(&data_021ec7a8, 1);
-        func_ov090_02224e10(arg0);
-        func_020a8364(&data_021ec7a8, 0x4C6, 0, 0xD2, 0, 0, 1, 1);
-        return;
-    case 1:
-        func_ov090_02224c50(arg0);
-        func_020a8364(&data_021ec7a8, 0x4C7, 0, 0xD2, 0, 0, 1, 1);
-        return;
-    case 2:
-        func_020a80cc(&data_021ec7a8, 1);
-        func_020aa740(sp10);
-        func_02001ff8(sp1C, arg2);
-        func_020a8108(&data_021ec7a8, sp1C, 0, 0x4C3, 5, sp10);
-        func_020aa800(sp10);
-        func_020a8364(&data_021ec7a8, 0x4CB, 0, 0xD2, 0, 0, 1, 1);
-        return;
-    case 3:
-        func_020a8364(&data_021ec7a8, 0x4CA, 0, 0xD2, 0, 0, 1, 1);
+        case 0:
+            func_020a80cc(&data_021ec7a8, 1);
+            func_ov090_02224e10(arg0);
+            func_020a8364(&data_021ec7a8, 0x4C6, 0, 0xD2, 0, 0, 1, 1);
+            return;
+        case 1:
+            func_ov090_02224c50(arg0);
+            func_020a8364(&data_021ec7a8, 0x4C7, 0, 0xD2, 0, 0, 1, 1);
+            return;
+        case 2:
+            func_020a80cc(&data_021ec7a8, 1);
+            func_020aa740(sp10);
+            func_02001ff8(sp1C, arg2);
+            func_020a8108(&data_021ec7a8, sp1C, 0, 0x4C3, 5, sp10);
+            func_020aa800(sp10);
+            func_020a8364(&data_021ec7a8, 0x4CB, 0, 0xD2, 0, 0, 1, 1);
+            return;
+        case 3:
+            func_020a8364(&data_021ec7a8, 0x4CA, 0, 0xD2, 0, 0, 1, 1);
         /* fallthrough */
-    default:
-        return;
+        default:
+            return;
     }
 }

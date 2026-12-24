@@ -20,6 +20,6 @@ s32 func_02141070(void) {
         var_r3 += 1;
         var_r1 += temp_r0;
     } while (var_r2 < 6);
-    return (s32) (((u32) (7 * (var_r1 + *(s32 *)0x027FFC3C)) % (u32) (0x14)));
+    return (s32) (((u32) (7 * (var_r1 + *(s32 *) 0x027FFC3C)) % (u32) (0x14)));
 }
 }

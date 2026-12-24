@@ -31,7 +31,7 @@ void func_ov025_022241f8(s32 arg0) {
     func_ov025_022219b4(arg0 + 0x28, 1);
     if (func_020a74d8(arg0 + 0x1FC) != 0) {
         func_ov025_02223bc0(arg0);
-        func_020a7004(arg0 + 0x1FC, 0, 0, 0,  0,  0,  1,  0,  0,  0);
+        func_020a7004(arg0 + 0x1FC, 0, 0, 0, 0, 0, 1, 0, 0, 0);
         func_020a71f4(arg0 + 0x1FC, 1);
         func_020a723c(arg0 + 0x1FC, 0);
         func_020ac084(arg0 + 0x1FC);

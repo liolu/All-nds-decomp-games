@@ -16,18 +16,18 @@ void func_0201c33c(void *arg0) {
     u32 var_r0;
     void *temp_r2;
 
-    var_r0 = 0;
-    M2C_FIELD(arg0, s8 *, 5) = 0;
-    M2C_FIELD(arg0, s8 *, 0xE) = 0;
-    M2C_FIELD(arg0, s8 *, 0x2D4) = 0;
-    M2C_FIELD(arg0, s8 *, 0x2D5) = 0;
-    M2C_FIELD(arg0, s8 *, 0x2D6) = 0;
-    M2C_FIELD(arg0, s8 *, 0x2D7) = 0;
-    M2C_FIELD(arg0, s8 *, 0x2D8) = 0;
-    M2C_FIELD(arg0, s8 *, 0x2D9) = 0;
+    var_r0                        = 0;
+    M2C_FIELD(arg0, s8 *, 5)      = 0;
+    M2C_FIELD(arg0, s8 *, 0xE)    = 0;
+    M2C_FIELD(arg0, s8 *, 0x2D4)  = 0;
+    M2C_FIELD(arg0, s8 *, 0x2D5)  = 0;
+    M2C_FIELD(arg0, s8 *, 0x2D6)  = 0;
+    M2C_FIELD(arg0, s8 *, 0x2D7)  = 0;
+    M2C_FIELD(arg0, s8 *, 0x2D8)  = 0;
+    M2C_FIELD(arg0, s8 *, 0x2D9)  = 0;
     M2C_FIELD(arg0, s32 *, 0x2D0) = 0;
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s8 *, 4) = 0;
+    M2C_FIELD(arg0, s32 *, 0)     = 0;
+    M2C_FIELD(arg0, s8 *, 4)      = 0;
     do {
         temp_r2 = arg0 + var_r0;
         var_r0 += 1;

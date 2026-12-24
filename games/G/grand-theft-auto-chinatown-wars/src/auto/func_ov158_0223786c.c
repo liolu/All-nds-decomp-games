@@ -10,7 +10,7 @@ void func_ov158_0223786c(void *arg0) {
     }
     M2C_FIELD(arg0, s32 *, 0xB0) = 7;
     M2C_FIELD(arg0, s16 *, 0xAA) = 0;
-    temp_r0 = M2C_FIELD(arg0, s32 *, 0xF4);
+    temp_r0                      = M2C_FIELD(arg0, s32 *, 0xF4);
     if (temp_r0 != 0) {
         func_020601c8(temp_r0, 0);
     }

@@ -8,10 +8,10 @@ void *func_0200c88c(s32 *arg0, s32 arg1, void *arg2, u32 arg3, s32 arg4, u32 arg
     void *temp_r7;
     void *var_r4;
 
-    var_r4 = arg2;
+    var_r4                                                = arg2;
     M2C_FIELD(M2C_FIELD(var_r4, void **, 0), void ***, 4) = (void **) M2C_FIELD(var_r4, void ***, 4);
-    *M2C_FIELD(var_r4, void ***, 4) = M2C_FIELD(var_r4, void **, 0);
-    M2C_FIELD(var_r4, void **, 0) = NULL;
+    *M2C_FIELD(var_r4, void ***, 4)                       = M2C_FIELD(var_r4, void **, 0);
+    M2C_FIELD(var_r4, void **, 0)                         = NULL;
     *arg0 -= M2C_FIELD(var_r4, s32 *, 0xC);
     if (arg5 > (u32) M2C_FIELD(var_r4, u32 *, 8)) {
         temp_r7 = func_0200cb04(var_r4, M2C_FIELD(var_r4, s32 *, 0xC) - arg4);

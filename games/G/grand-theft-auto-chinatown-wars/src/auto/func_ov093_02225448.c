@@ -17,7 +17,7 @@ void func_ov093_02225448(s32 arg0, s32 arg1) {
 
     var_r6 = &data_ov093_02229a60;
     var_r5 = &data_ov093_0222988c;
-    sp0 = arg1;
+    sp0    = arg1;
     var_r4 = 0;
     do {
         if (sp0 != 0) {

@@ -16,7 +16,7 @@ s32 func_020cbcc0(void *arg0, s32 arg1) {
         var_r6 = 0;
         do {
             temp_r0 = M2C_FIELD(var_r5, void ***, 0x14);
-            if ((temp_r0 != NULL) && (M2C_FIELD(*temp_r0, s32 (**)(), 0x24)(temp_r0) != 0)) {
+            if ((temp_r0 != NULL) && (M2C_FIELD(*temp_r0, s32(**)(), 0x24)(temp_r0) != 0)) {
                 var_r4 += 1;
             }
             var_r6 += 1;
@@ -27,7 +27,7 @@ s32 func_020cbcc0(void *arg0, s32 arg1) {
         var_r5_2 = var_r5 + 0x20;
         do {
             temp_r0_2 = M2C_FIELD(var_r5_2, void ***, 0x14);
-            if ((temp_r0_2 != NULL) && (M2C_FIELD(*temp_r0_2, s32 (**)(), 0x24)(temp_r0_2) != 0)) {
+            if ((temp_r0_2 != NULL) && (M2C_FIELD(*temp_r0_2, s32(**)(), 0x24)(temp_r0_2) != 0)) {
                 var_r4 += 1;
             }
             var_r6_2 += 1;

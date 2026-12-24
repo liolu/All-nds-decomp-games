@@ -5,7 +5,7 @@ s32 func_0200c420(s32 arg0, s32 arg1) {
     s32 var_r0;
 
     M2C_FIELD(arg0, s8 *, 0xC) = (s8) arg1;
-    var_r0 = M2C_FIELD(arg0, s32 *, 8);
+    var_r0                     = M2C_FIELD(arg0, s32 *, 8);
     if (var_r0 != 0) {
         var_r0 = func_0200c420(var_r0, arg1);
     }

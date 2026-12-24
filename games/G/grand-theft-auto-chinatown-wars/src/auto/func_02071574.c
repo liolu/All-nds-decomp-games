@@ -17,7 +17,8 @@ void func_02071574(s32 arg0) {
             } else {
                 var_r2 = 0;
             }
-            M2C_FIELD(arg0, u16 *, 0x16) = (u16) ((M2C_FIELD(arg0, u16 *, 0x16) & 0xFFFFFDFF) | ((u32) (var_r2 << 0x1F) >> 0x16));
+            M2C_FIELD(arg0, u16 *, 0x16) =
+                (u16) ((M2C_FIELD(arg0, u16 *, 0x16) & 0xFFFFFDFF) | ((u32) (var_r2 << 0x1F) >> 0x16));
             return;
         }
         M2C_FIELD(arg0, u16 *, 0x16) = (u16) (0x200 | M2C_FIELD(arg0, u16 *, 0x16));

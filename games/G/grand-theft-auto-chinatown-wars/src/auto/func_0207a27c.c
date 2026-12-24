@@ -18,7 +18,7 @@ void func_0207a27c(void *arg0, s32 arg1, s32 arg2) {
         func_02073edc((s32) arg0, arg1, arg2);
     }
     if (M2C_FIELD(arg0, s32 *, 0xC) == 0) {
-        var_r0 = 1;
+        var_r0                   = 1;
         M2C_FIELD(arg2, s8 *, 4) = 1;
         if (var_r4 != 1) {
             var_r0 = 0;

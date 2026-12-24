@@ -31,7 +31,7 @@ s32 func_ov000_0220cbec(void *arg0, s32 arg1, s32 arg2) {
             M2C_FIELD((arg0 + (0x28 * M2C_FIELD(arg0, s32 *, 0x7F4))), s8 *, 0x194) = 0;
         }
         M2C_FIELD((arg0 + (0x28 * M2C_FIELD(arg0, s32 *, 0x7F4))), s32 *, 0x190) = -1;
-        M2C_FIELD(arg0, s32 *, 0x7F4) = (s32) (M2C_FIELD(arg0, s32 *, 0x7F4) + 1);
+        M2C_FIELD(arg0, s32 *, 0x7F4)                                            = (s32) (M2C_FIELD(arg0, s32 *, 0x7F4) + 1);
         return M2C_FIELD(arg0, s32 *, 0x7F4) - 1;
     }
     return -1;

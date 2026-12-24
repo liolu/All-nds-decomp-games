@@ -48,8 +48,8 @@ s32 func_021150b4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
     var_r4 = (s32) (M2C_FIELD(sp8, s32 *, 0));
     var_r5 = (s32) (M2C_FIELD(sp8, s32 *, 8));
     var_r7 = (s32) (M2C_FIELD(sp8, s32 *, 4));
-    sp14 = (s32) (0);
-    sp10 = (s32) (0);
+    sp14   = (s32) (0);
+    sp10   = (s32) (0);
 loop_9:
     temp_r1 = (s32) (var_r5 + 0x800);
     if (temp_r1 > var_r7) {
@@ -85,8 +85,8 @@ block_21:
         M2C_FIELD(sp8, s32 *, 0) = (s32) (var_r4);
         M2C_FIELD(sp8, s32 *, 8) = (s32) (var_r5);
         M2C_FIELD(sp8, s32 *, 4) = (s32) (var_r7);
-        *(M2C_UNK *)spC = sp14;
-        *arg4 = sp10;
+        *(M2C_UNK *) spC         = sp14;
+        *arg4                    = sp10;
         return (s32) (0);
     }
     goto loop_9;

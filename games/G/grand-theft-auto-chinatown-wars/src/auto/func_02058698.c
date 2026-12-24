@@ -9,7 +9,7 @@ void func_02058698(void *arg0, s32 arg1) {
 
     func_020602d4(arg0 + 0x98);
     M2C_FIELD(arg0, s16 *, 0x90) = (s16) ((arg1 * 0x60) - 0x20);
-    temp_r1 = (s16) func_02058684((s32) arg0);
+    temp_r1                      = (s16) func_02058684((s32) arg0);
     if ((s32) M2C_FIELD(arg0, s16 *, 0x90) > (s32) temp_r1) {
         M2C_FIELD(arg0, s16 *, 0x90) = temp_r1;
     }

@@ -21,7 +21,7 @@ extern M2C_UNK data_ov068_0222c690;
 
 s32 func_ov068_0222a68c(s32 arg0) {
     func_020af2dc(arg0);
-    *(M2C_UNK *)arg0 = &data_ov068_0222c690;
+    *(M2C_UNK *) arg0 = &data_ov068_0222c690;
     func_ov068_0222a790(arg0 + 0x1C);
     func_ov068_0222a7e0(arg0 + 0x64);
     func_ov068_0222a7e0(arg0 + 0x6C);

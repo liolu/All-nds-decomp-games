@@ -17,7 +17,7 @@ void func_ov089_02223748(s32 arg0) {
     s32 var_r5_2;
 
     func_020af454();
-    var_r5 = 0;
+    var_r5  = 0;
     temp_r4 = arg0 + 0x2C;
     do {
         func_ov089_02223740(temp_r4, var_r5);
@@ -26,7 +26,7 @@ void func_ov089_02223748(s32 arg0) {
         }
         var_r5 += 1;
     } while (var_r5 < 2);
-    var_r5_2 = 0;
+    var_r5_2  = 0;
     temp_r4_2 = arg0 + 0x1C;
     do {
         func_ov089_022235a0(temp_r4_2, var_r5_2);

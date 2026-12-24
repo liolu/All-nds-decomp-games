@@ -13,9 +13,9 @@ s32 func_ov173_02234fec(void *arg0) {
         } else {
             func_ov173_022351c4();
         }
-        if (M2C_FIELD(arg0, M2C_UNK (**)(M2C_UNK *), 0x34) != NULL) {
+        if (M2C_FIELD(arg0, M2C_UNK(**)(M2C_UNK *), 0x34) != NULL) {
             func_0205df14((s32) sp0, 9, (s32) arg0);
-            M2C_FIELD(arg0, M2C_UNK (**)(M2C_UNK *), 0x34)(sp0);
+            M2C_FIELD(arg0, M2C_UNK(**)(M2C_UNK *), 0x34)(sp0);
         }
         return 4;
     }

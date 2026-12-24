@@ -180,7 +180,8 @@ void func_ov000_0220b41c(void *arg0) {
             func_020ab258(&data_021ebfe3, var_r4);
             var_r4 += 1;
         } while (var_r4 < 0xA);
-        if ((func_020c12ec(&data_021ebfe9) == 0) && ((func_ov000_0220a624(&data_ov000_0221c3f8) != 0) || (data_ov000_02215f60 == -1))) {
+        if ((func_020c12ec(&data_021ebfe9) == 0) &&
+            ((func_ov000_0220a624(&data_ov000_0221c3f8) != 0) || (data_ov000_02215f60 == -1))) {
             data_ov000_02215f60 = -1;
             func_020bfb08(&data_021ebfe9, 0x344, 0);
             func_020ada64(&data_021ec67c, 1);

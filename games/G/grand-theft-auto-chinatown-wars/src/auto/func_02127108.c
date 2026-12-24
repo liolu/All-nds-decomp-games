@@ -22,7 +22,7 @@ void func_02127108(s32 arg0) {
     } else {
         var_r3 = 0;
     }
-    M2C_FIELD(&data_021f39cc, s32 *, 0xC) = arg0;
+    M2C_FIELD(&data_021f39cc, s32 *, 0xC)  = arg0;
     M2C_FIELD(&data_021f39cc, s32 *, 0x50) = 0;
     M2C_FIELD(&data_021f39cc, s32 *, 0x1C) = 0;
     M2C_FIELD(&data_021f39cc, s32 *, 0x2C) = 0;
@@ -48,11 +48,11 @@ void func_02127108(s32 arg0) {
                 var_r5 = M2C_FIELD(var_r5, void **, 0x68);
             } while (var_r5 != NULL);
         }
-        var_r4 = 0;
+        var_r4   = 0;
         var_r5_2 = &data_021f3cf4;
         do {
             if (M2C_FIELD(var_r5_2, u16 *, 4) != 0) {
-                M2C_FIELD(&data_021f39cc, M2C_UNK (**)(s32), 0x40)(M2C_FIELD(var_r5_2, s32 *, 0x34));
+                M2C_FIELD(&data_021f39cc, M2C_UNK(**)(s32), 0x40)(M2C_FIELD(var_r5_2, s32 *, 0x34));
                 M2C_FIELD(var_r5_2, u16 *, 4) = 0U;
             }
             var_r4 += 1;

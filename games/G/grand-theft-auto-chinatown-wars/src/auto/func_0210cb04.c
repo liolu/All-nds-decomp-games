@@ -10,9 +10,10 @@ s32 func_0210cb04(s32 arg0) {
     u32 temp_r0;
     u8 temp_r1;
 
-    var_r4 = 0;
+    var_r4  = 0;
     temp_r0 = func_0210cdf4();
-    if ((temp_r0 >= 0xAU) && (temp_r0 <= 0x10U) && ((temp_r1 = M2C_FIELD(M2C_FIELD(&data_021f2a9c, void **, 0xC), u8 *, 0x17), (temp_r1 == 4)) || (temp_r1 == 8))) {
+    if ((temp_r0 >= 0xAU) && (temp_r0 <= 0x10U) &&
+        ((temp_r1 = M2C_FIELD(M2C_FIELD(&data_021f2a9c, void **, 0xC), u8 *, 0x17), (temp_r1 == 4)) || (temp_r1 == 8))) {
         func_02136ea8(M2C_FIELD(&data_021f2a9c, void **, 0xC) + 0x18, arg0, 0xA);
         var_r4 = 1;
     }

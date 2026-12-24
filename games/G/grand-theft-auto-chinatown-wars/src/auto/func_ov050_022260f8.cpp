@@ -7,13 +7,13 @@ struct VC1 {
     virtual void v();
 };
 extern "C" {
-s32 func_020aa570(...);                          
-M2C_UNK func_020af454(...);                            
-M2C_UNK func_020be32c(...);                   
-M2C_UNK func_020bf1e4(...);              
-M2C_UNK func_020bfa7c(...);              
-M2C_UNK func_ov050_022258c8(...);                   
-M2C_UNK func_ov050_02226160(...);                
+s32 func_020aa570(...);
+M2C_UNK func_020af454(...);
+M2C_UNK func_020be32c(...);
+M2C_UNK func_020bf1e4(...);
+M2C_UNK func_020bfa7c(...);
+M2C_UNK func_ov050_022258c8(...);
+M2C_UNK func_ov050_02226160(...);
 extern M2C_UNK data_021ebfe9;
 
 void func_ov050_022260f8(s8 *arg0) {

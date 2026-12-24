@@ -1,7 +1,10 @@
 /* compiler: 2.0/sp1p6 -thumb */
 #include "m2c.h"
 
-typedef struct { s32 a; s32 b; } PAIR8;
+typedef struct {
+    s32 a;
+    s32 b;
+} PAIR8;
 M2C_UNK func_01fff558(); /* extern */
 M2C_UNK func_02002a58();                   /* extern */
 M2C_UNK func_02016c74();                   /* extern */
@@ -16,7 +19,8 @@ M2C_UNK func_ov019_02221674();                /* extern */
 extern M2C_UNK data_021ec67c;
 extern M2C_UNK data_ov019_02224e98;
 
-void func_ov019_02222324(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 argA, s32 argB, u8 argC, u8 argD) {
+void func_ov019_02222324(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9,
+                         s32 argA, s32 argB, u8 argC, u8 argD) {
     s32 sp8[2];
     s32 sp0[2];
 
@@ -35,8 +39,8 @@ void func_ov019_02222324(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32
     M2C_FIELD(arg0, s32 *, 0x64) = arg9;
     M2C_FIELD(arg0, s32 *, 0x80) = argA;
     M2C_FIELD(arg0, s32 *, 0x84) = argB;
-    M2C_FIELD(arg0, u8 *, 0x88) = (u8) argC;
-    M2C_FIELD(arg0, u8 *, 0x89) = (u8) argD;
+    M2C_FIELD(arg0, u8 *, 0x88)  = (u8) argC;
+    M2C_FIELD(arg0, u8 *, 0x89)  = (u8) argD;
     if (M2C_FIELD(arg0, u8 *, 0x89) == 0) {
         func_01fff558(sp0, arg0, *(PAIR8 *) (&data_ov019_02224e98));
         func_020a2eb0(sp0, 0xF, 1);

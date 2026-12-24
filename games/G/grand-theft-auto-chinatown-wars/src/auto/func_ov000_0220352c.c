@@ -14,7 +14,8 @@ s32 func_ov000_0220352c(void) {
     s32 var_r4;
 
     func_020abcc4(sp0, &data_021ec67c);
-    if ((func_020a74d8(sp0) != 0) || (func_020ad50c(&data_021ec67c) == 0) || (func_020ad92c(&data_021ec67c) == 0) || (func_020acda0(&data_021ec67c, 8, 1) != 0)) {
+    if ((func_020a74d8(sp0) != 0) || (func_020ad50c(&data_021ec67c) == 0) || (func_020ad92c(&data_021ec67c) == 0) ||
+        (func_020acda0(&data_021ec67c, 8, 1) != 0)) {
         var_r4 = 1;
     } else {
         var_r4 = 0;

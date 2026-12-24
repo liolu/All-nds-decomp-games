@@ -17,7 +17,8 @@ extern M2C_UNK func_ov001_0220ed30;
 void func_ov001_0220987c(void) {
     s32 var_r0;
 
-    if ((func_ov001_02214d44(0) == 0) && ((data_ov001_0221d8ac != 0) || (func_ov001_02214d44(1) == 0)) && (func_ov001_02203fe8() != 0)) {
+    if ((func_ov001_02214d44(0) == 0) && ((data_ov001_0221d8ac != 0) || (func_ov001_02214d44(1) == 0)) &&
+        (func_ov001_02203fe8() != 0)) {
         if (data_ov001_0221d8ac != 0) {
             var_r0 = 1;
         } else {

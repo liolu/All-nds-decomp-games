@@ -18,7 +18,9 @@ void func_ov011_022249b4(s32 arg0, s32 arg1) {
     func_020abcc4(sp10, &data_021ec67c);
     temp_r5 = func_020a74d8(sp10);
     func_02016c74(sp10);
-    if ((temp_r5 != 0) && ((func_020abcc4(sp8, &data_021ec67c), temp_r5_2 = func_020b7c48(sp8), func_02016c74(sp8), (temp_r5_2 == 0x12)) || (temp_r5_2 == 4) || (temp_r5_2 == 0x22))) {
+    if ((temp_r5 != 0) &&
+        ((func_020abcc4(sp8, &data_021ec67c), temp_r5_2 = func_020b7c48(sp8), func_02016c74(sp8), (temp_r5_2 == 0x12)) ||
+         (temp_r5_2 == 4) || (temp_r5_2 == 0x22))) {
         func_020abcc4(sp0, &data_021ec67c);
         func_020b7dd0(sp0, arg1);
         func_02016c74(sp0);

@@ -21,7 +21,7 @@ s32 func_ov056_0222633c(void *arg0, s32 arg1, s32 arg2) {
     void *var_r5;
 
     var_r4 = 0;
-    sp0 = arg2;
+    sp0    = arg2;
     if ((s32) M2C_FIELD(arg0, s32 *, 0x620) > 0) {
         var_r5 = arg0 + 0xD4;
         do {

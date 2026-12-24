@@ -21,7 +21,7 @@ void func_ov098_02229f78(s32 arg0) {
     s32 var_r4_2;
 
     func_020af454(arg0);
-    var_r4 = (s32) (0);
+    var_r4  = (s32) (0);
     temp_r6 = (s32) (arg0 + 0xF4);
     do {
         if (func_020a74d8(func_ov098_0222866c(temp_r6, var_r4)) != 0) {

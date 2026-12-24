@@ -6,7 +6,7 @@ s32 func_02075374(void ***arg0) {
 
     temp_r0 = *arg0;
     if (temp_r0 != NULL) {
-        return M2C_FIELD(*temp_r0, s32 (**)(), 0x38)(temp_r0);
+        return M2C_FIELD(*temp_r0, s32(**)(), 0x38)(temp_r0);
     }
     return 0;
 }

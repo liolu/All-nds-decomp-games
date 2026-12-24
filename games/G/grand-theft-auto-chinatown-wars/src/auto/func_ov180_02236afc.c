@@ -33,7 +33,7 @@ void func_ov180_02236afc(void *arg0) {
     func_020163bc(&data_021842bc);
     func_020a841c(&data_021ec7a8);
     func_02058d00(&data_021e2360);
-    M2C_FIELD(data_021e2360, M2C_UNK (**)(void **, s32, s32), 0x24)(&data_021e2360, 1, 1);
+    M2C_FIELD(data_021e2360, M2C_UNK(**)(void **, s32, s32), 0x24)(&data_021e2360, 1, 1);
     var_r4 = 0;
     var_r5 = arg0;
     do {

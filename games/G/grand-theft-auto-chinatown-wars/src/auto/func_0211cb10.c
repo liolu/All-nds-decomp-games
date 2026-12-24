@@ -35,7 +35,7 @@ void func_0211cb10(s32 arg0) {
     temp_r0 = func_0211c9e8(1, temp_r4, temp_r6);
     if (temp_r0 != -1) {
         func_0211c718(arg0, &data_0216f004);
-        var_r4 = func_02145878();
+        var_r4    = func_02145878();
         temp_r0_2 = func_02145504(arg0, &data_0216f00c);
         if (temp_r0_2 == 0) {
             var_r4 = 0;

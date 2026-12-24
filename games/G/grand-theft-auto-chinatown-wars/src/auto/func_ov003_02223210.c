@@ -13,8 +13,8 @@ void func_ov003_02223210(void *arg0) {
 
     if (M2C_FIELD(data_021eb1d4, s32 *, 0x650) != 1) {
         M2C_FIELD(arg0, s32 *, 0x44) = -1;
-        temp_r2 = M2C_FIELD(arg0, s32 *, 0x38);
-        temp_r1 = M2C_FIELD(arg0, s32 *, 0x28);
+        temp_r2                      = M2C_FIELD(arg0, s32 *, 0x38);
+        temp_r1                      = M2C_FIELD(arg0, s32 *, 0x28);
         if ((temp_r1 < temp_r2) && (temp_r1 != 0)) {
             M2C_FIELD(arg0, s32 *, 0x48) = 0;
         } else if ((temp_r1 > temp_r2) && (temp_r2 != 0)) {

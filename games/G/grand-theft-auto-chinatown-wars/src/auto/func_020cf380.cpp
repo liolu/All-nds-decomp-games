@@ -25,7 +25,8 @@ struct VC0 {
 extern "C" {
 void func_020cae30(...);
 void func_020cf380(s8 *arg0, s32 arg1, s32 arg2, s8 *arg3) {
-    if ((M2C_FIELD(arg0, s32 *, 8) == 0) && (((u32) (M2C_FIELD(arg0, u8 *, 0x14) << 0x1D) >> 0x1D) == 0) && ((s32) M2C_FIELD(arg0, s8 *, 0x1C) > 1)) {
+    if ((M2C_FIELD(arg0, s32 *, 8) == 0) && (((u32) (M2C_FIELD(arg0, u8 *, 0x14) << 0x1D) >> 0x1D) == 0) &&
+        ((s32) M2C_FIELD(arg0, s8 *, 0x1C) > 1)) {
         if (M2C_FIELD(arg3, u8 *, 8) == 0) {
             ((VC0 *) (arg0))->v((s32) (arg1), (s32) (arg2), (s32) (arg3));
             M2C_FIELD(arg0, u8 *, 0x14) = (u8) ((u8) (1 | (M2C_FIELD(arg0, u8 *, 0x14) & ~7)));

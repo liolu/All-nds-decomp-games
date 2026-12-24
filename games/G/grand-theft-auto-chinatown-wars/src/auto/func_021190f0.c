@@ -35,7 +35,7 @@ s32 func_021190f0(s32 arg0, void *arg1, M2C_UNK *arg2, s32 arg3) {
             var_r0 = func_02114fd4(arg0, arg1, 0);
             if (var_r0 == 0) {
                 M2C_FIELD(arg1, s32 *, 0x14) = (s32) (func_0211150c(0) + 0x2710);
-                var_r0 = 0;
+                var_r0                       = 0;
             }
         }
     }

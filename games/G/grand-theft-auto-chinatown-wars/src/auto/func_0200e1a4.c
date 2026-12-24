@@ -12,7 +12,7 @@ loop_1:
     if (func_0200c8e8(&data_0217203c, arg1, 8, 0) == 0) {
         func_020ee310(&data_021ede18);
         if (func_020edd60(&data_021ede18) == 0) {
-loop_3:
+        loop_3:
             goto loop_3;
         }
         goto loop_1;

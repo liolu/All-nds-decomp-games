@@ -12,7 +12,7 @@ void func_ov128_02236e08(void *arg0) {
     u32 var_r4;
     void *var_r5;
 
-    var_r5 = arg0;
+    var_r5  = arg0;
     temp_r1 = M2C_FIELD(var_r5, s32 *, 0);
     if (temp_r1 != 0) {
         func_02007ac4(&data_027e0118, temp_r1, 1);

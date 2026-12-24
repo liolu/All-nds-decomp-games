@@ -19,7 +19,8 @@ void func_ov147_02235488(s8 *arg0) {
         M2C_FIELD(arg0, s32 *, 0x1A0) = (s32) (0);
     }
     ((VC0 *) (arg0))->v();
-    if ((M2C_FIELD(&data_021e23bc, s32 *, 0x34) == 3) && (M2C_FIELD(arg0, u8 *, 0x181) != 1) && (M2C_FIELD(arg0, u8 *, 0x180) != 1)) {
+    if ((M2C_FIELD(&data_021e23bc, s32 *, 0x34) == 3) && (M2C_FIELD(arg0, u8 *, 0x181) != 1) &&
+        (M2C_FIELD(arg0, u8 *, 0x180) != 1)) {
         M2C_FIELD(arg0, s32 *, 0x94) = (s32) (4);
     }
 }

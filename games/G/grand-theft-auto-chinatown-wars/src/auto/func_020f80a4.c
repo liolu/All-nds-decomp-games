@@ -13,7 +13,7 @@ void func_020f80a4(void *arg0) {
         if ((u32) temp_r4 > 0x1EU) {
             var_r4 = temp_r4 - 0x1E;
         } else {
-            var_r4 = 1;
+            var_r4                         = 1;
             M2C_FIELD(arg0, s32 *, 0x18AC) = 0;
         }
         if (var_r4 > 6U) {

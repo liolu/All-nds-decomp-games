@@ -11,9 +11,9 @@ void *func_ov014_02226714(void *arg0) {
     M2C_FIELD(arg0, M2C_UNK **, 0) = &data_ov014_02227fa0;
     func_ov014_02220c40(arg0 + 0x20);
     func_020a2a3c(arg0 + 0x38, 0, 0);
-    M2C_FIELD(arg0, s8 *, 0x1C) = 0;
-    M2C_FIELD(arg0, s8 *, 0x34) = 0;
-    M2C_FIELD(arg0, s8 *, 0x35) = 0;
+    M2C_FIELD(arg0, s8 *, 0x1C)  = 0;
+    M2C_FIELD(arg0, s8 *, 0x34)  = 0;
+    M2C_FIELD(arg0, s8 *, 0x35)  = 0;
     M2C_FIELD(arg0, s32 *, 0x28) = 0;
     M2C_FIELD(arg0, s32 *, 0x2C) = 0;
     M2C_FIELD(arg0, s32 *, 0x30) = -1;

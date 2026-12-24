@@ -25,7 +25,7 @@ void func_02137a74(s32 arg0) {
                 func_02135d58((s32) temp_r0, 0x3C);
             } else {
                 if (var_r1 != 0) {
-loop_5:
+                loop_5:
                     temp_r0_2 = M2C_FIELD(var_r1, void **, 4);
                     if (var_r4 != temp_r0_2) {
                         var_r1 = temp_r0_2;

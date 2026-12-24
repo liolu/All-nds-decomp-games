@@ -272,9 +272,9 @@ extern M2C_UNK data_02160648;
 s32 func_02076ac0(s32 arg0, s8 arg1, s8 **arg2, s8 arg3) {
     func_02073974(arg0, 0x10041B);
     M2C_FIELD(arg0, M2C_UNK **, 0) = (M2C_UNK *) (&data_02160648);
-    M2C_FIELD(arg0, s8 *, 0x10) = (s8) (arg1);
-    M2C_FIELD(arg0, s8 *, 0x11) = (s8) (0);
-    M2C_FIELD(arg0, s8 *, 0x12) = (s8) (arg3);
+    M2C_FIELD(arg0, s8 *, 0x10)    = (s8) (arg1);
+    M2C_FIELD(arg0, s8 *, 0x11)    = (s8) (0);
+    M2C_FIELD(arg0, s8 *, 0x12)    = (s8) (arg3);
     if (((VC1 *) (arg2))->v() == 0) {
         ((VC0 *) (arg2))->v((s32) (1));
     }

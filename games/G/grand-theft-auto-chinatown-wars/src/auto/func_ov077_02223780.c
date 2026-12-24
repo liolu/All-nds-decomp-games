@@ -7,13 +7,13 @@ void func_ov077_02223780(s32 arg0) {
     s32 temp_r4;
     s32 var_r5;
 
-    var_r5 = 0;
+    var_r5  = 0;
     temp_r4 = arg0 + 0x6C;
     do {
         if (func_020aa570(func_ov077_02222ed0(temp_r4, var_r5)) != 0) {
             {
                 s32 *obj = (s32 *) func_ov077_02222ed0(temp_r4, var_r5);
-                (**(M2C_UNK (***)()) obj)(obj);
+                (**(M2C_UNK(***)()) obj)(obj);
             }
         }
         var_r5 += 1;

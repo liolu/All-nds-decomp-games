@@ -18,7 +18,7 @@ s32 func_02143940(u8 *arg0, u8 *arg1, s32 arg2) {
             var_r0 += 1;
             var_r1 += 1;
             if (temp_r4 != temp_r3) {
-                if ((u32) *(var_r0 - 1) < (u32) *(var_r1 - 1)) {
+                if ((u32) * (var_r0 - 1) < (u32) * (var_r1 - 1)) {
                     return -1;
                 }
                 return 1;

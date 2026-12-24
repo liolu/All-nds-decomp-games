@@ -7,7 +7,7 @@ void func_ov172_022362cc(void *arg0) {
     u32 temp_r1;
 
     M2C_FIELD(arg0, u32 *, 0xF8) = (u32) (M2C_FIELD(arg0, u32 *, 0xF8) + 1);
-    temp_r1 = M2C_FIELD(arg0, u32 *, 0xF8);
+    temp_r1                      = M2C_FIELD(arg0, u32 *, 0xF8);
     if (temp_r1 < 4U) {
         func_0200c420(M2C_FIELD(arg0, s32 *, 0xB0), 1);
         return;

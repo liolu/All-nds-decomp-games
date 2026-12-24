@@ -11,7 +11,7 @@ void func_ov097_02224558(void *arg0) {
     if (func_ov097_02224d2c() != 0) {
         M2C_FIELD(arg0, s8 *, 0x52) = 0;
         M2C_FIELD(arg0, s8 *, 0x53) = 0;
-        temp_r1 = M2C_FIELD(arg0, void **, 0x24);
+        temp_r1                     = M2C_FIELD(arg0, void **, 0x24);
         if (temp_r1 != NULL) {
             if (M2C_FIELD(temp_r1, s32 *, 0x34) == 2) {
                 M2C_FIELD(temp_r1, s32 *, 0x34) = 1;

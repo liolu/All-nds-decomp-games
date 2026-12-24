@@ -36,29 +36,29 @@ void func_ov016_022253c8(s32 arg0) {
     func_ov016_02225690(arg0 + 0x1BE8, &sp8);
     temp_r0 = func_ov016_022256a0(arg0 + 0x2764);
     switch (temp_r0) {                              /* irregular */
-    case 0:
-        func_ov016_022256a4(arg0 + 0x370, 0x75, &data_ov016_02227a80, 0, 0xE, 0xC);
-        func_ov016_022256a4(arg0 + 0xFAC, 0xF, &data_ov016_0222790c, 0, 0xA, 0xC);
-        func_ov016_022258b4(arg0 + 0x1BE8, 0x2C, &data_ov016_022275c0, &data_ov016_022275f0, 4, 6);
-        return;
-    case 1:
-        func_ov016_022256a4(arg0 + 0x370, 0x75, &data_ov016_02227984, 0, 0xA, 0xC);
-        func_ov016_022256a4(arg0 + 0xFAC, 0xF, &data_ov016_022277dc, 0, 7, 0xC);
-        func_ov016_022258b4(arg0 + 0x1BE8, 0x2C, &data_ov016_02227530, &data_ov016_02227554, 3, 6);
-        return;
-    case 3:
-        func_ov016_022256a4(arg0 + 0x370, 0x75, &data_ov016_02227b28, 0, 0x12, 0xC);
-        func_ov016_022256a4(arg0 + 0xFAC, 0xF, &data_ov016_02227c00, 0, 0x12, 0xC);
-        func_ov016_022258b4(arg0 + 0x1BE8, 0x2C, &data_ov016_02227620, &data_ov016_02227650, 4, 6);
-        return;
-    case 2:
-        func_ov016_022256a4(arg0 + 0x370, 0x75, &data_ov016_02227518, 0, 2, 0xC);
-        func_ov016_022256a4(arg0 + 0xFAC, 0xF, &data_ov016_022279fc, 0, 0xB, 0xC);
-        func_ov016_022258b4(arg0 + 0x1BE8, 0x2C, &data_ov016_02227578, &data_ov016_0222759c, 3, 6);
-        return;
-    default:
-        func_ov016_022256a4(arg0 + 0x370, 0x75, &data_ov016_02227a80, 0, 0xE, 0xC);
-        func_ov016_022258b4(arg0 + 0x1BE8, 0x2C, &data_ov016_022275c0, &data_ov016_022275f0, 4, 6);
-        return;
+        case 0:
+            func_ov016_022256a4(arg0 + 0x370, 0x75, &data_ov016_02227a80, 0, 0xE, 0xC);
+            func_ov016_022256a4(arg0 + 0xFAC, 0xF, &data_ov016_0222790c, 0, 0xA, 0xC);
+            func_ov016_022258b4(arg0 + 0x1BE8, 0x2C, &data_ov016_022275c0, &data_ov016_022275f0, 4, 6);
+            return;
+        case 1:
+            func_ov016_022256a4(arg0 + 0x370, 0x75, &data_ov016_02227984, 0, 0xA, 0xC);
+            func_ov016_022256a4(arg0 + 0xFAC, 0xF, &data_ov016_022277dc, 0, 7, 0xC);
+            func_ov016_022258b4(arg0 + 0x1BE8, 0x2C, &data_ov016_02227530, &data_ov016_02227554, 3, 6);
+            return;
+        case 3:
+            func_ov016_022256a4(arg0 + 0x370, 0x75, &data_ov016_02227b28, 0, 0x12, 0xC);
+            func_ov016_022256a4(arg0 + 0xFAC, 0xF, &data_ov016_02227c00, 0, 0x12, 0xC);
+            func_ov016_022258b4(arg0 + 0x1BE8, 0x2C, &data_ov016_02227620, &data_ov016_02227650, 4, 6);
+            return;
+        case 2:
+            func_ov016_022256a4(arg0 + 0x370, 0x75, &data_ov016_02227518, 0, 2, 0xC);
+            func_ov016_022256a4(arg0 + 0xFAC, 0xF, &data_ov016_022279fc, 0, 0xB, 0xC);
+            func_ov016_022258b4(arg0 + 0x1BE8, 0x2C, &data_ov016_02227578, &data_ov016_0222759c, 3, 6);
+            return;
+        default:
+            func_ov016_022256a4(arg0 + 0x370, 0x75, &data_ov016_02227a80, 0, 0xE, 0xC);
+            func_ov016_022258b4(arg0 + 0x1BE8, 0x2C, &data_ov016_022275c0, &data_ov016_022275f0, 4, 6);
+            return;
     }
 }

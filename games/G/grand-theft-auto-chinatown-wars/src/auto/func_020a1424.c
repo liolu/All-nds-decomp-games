@@ -10,9 +10,9 @@ void func_020a1424(s32 arg0) {
     var_r4 = 0;
     var_r5 = arg0;
     do {
-        temp_r0 = *(M2C_UNK *)var_r5;
+        temp_r0 = *(M2C_UNK *) var_r5;
         if (temp_r0 != NULL) {
-            M2C_FIELD(*temp_r0, M2C_UNK (**)(), 0x10)(temp_r0);
+            M2C_FIELD(*temp_r0, M2C_UNK(**)(), 0x10)(temp_r0);
         }
         var_r4 += 1;
         var_r5 += 4;

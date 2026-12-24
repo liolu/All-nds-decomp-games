@@ -53,8 +53,8 @@ void func_ov131_02234e10(void *arg0) {
     } while ((u32) var_r4_2 < 4U);
     M2C_FIELD(arg0, s32 *, 0x104) = -0x10;
     M2C_FIELD(arg0, s32 *, 0x108) = 0;
-    M2C_FIELD(arg0, s8 *, 0x10C) = 0;
-    var_r1 = M2C_FIELD(arg0, s32 *, 0x104);
+    M2C_FIELD(arg0, s8 *, 0x10C)  = 0;
+    var_r1                        = M2C_FIELD(arg0, s32 *, 0x104);
     if (var_r1 > 0) {
         var_r1 |= 0x4000;
     } else if (var_r1 < 0) {

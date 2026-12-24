@@ -13,7 +13,7 @@ void func_ov174_02234cec(void **arg0, s32 arg1) {
     } else {
         var_r0 = NULL;
     }
-    *arg0 = var_r0;
+    *arg0                         = var_r0;
     M2C_FIELD(var_r0, u8 *, 0x12) = (u8) (4 | (M2C_FIELD(var_r0, u8 *, 0x12) & 3));
     func_0200c420(*arg0, 0);
 }

@@ -14,7 +14,7 @@ void func_0207d884(s32 arg0, s32 arg1) {
 
     var_r4 = (s32) (arg1);
     func_02073ebc(arg0);
-    if ((var_r4 == 0) || ((u32) (((VC0 *) ((M2C_UNK *)var_r4))->v() - 0x29) > 0xCU)) {
+    if ((var_r4 == 0) || ((u32) (((VC0 *) ((M2C_UNK *) var_r4))->v() - 0x29) > 0xCU)) {
         var_r4 = (s32) (0);
     }
     if (var_r4 != 0) {

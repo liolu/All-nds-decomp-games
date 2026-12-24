@@ -13,7 +13,7 @@ s32 func_0211b748(s32 arg0, s32 arg1, s32 *arg2) {
 
     (*(s32 *) sp4) = 0;
     (*(s32 *) sp0) = 0;
-    temp_r0 = (s32) (func_02111338(arg1, 0, (s32) sp4, (s32) sp0));
+    temp_r0        = (s32) (func_02111338(arg1, 0, (s32) sp4, (s32) sp0));
     if (temp_r0 == -1) {
         func_0211b8dc(arg0, 5, (s32) &data_0216ede4);
         func_021154fc(arg0, 3, 1);

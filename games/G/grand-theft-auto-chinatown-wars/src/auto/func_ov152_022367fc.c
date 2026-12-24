@@ -17,7 +17,7 @@ void func_ov152_022367fc(void *arg0, s32 arg1) {
             func_02022ad8(&data_021de1d8, &data_021e2664);
         }
         M2C_FIELD(&data_021e263c, s16 *, 0x26) = 1;
-        M2C_FIELD(arg0, s8 *, 0x161) = 0;
+        M2C_FIELD(arg0, s8 *, 0x161)           = 0;
         func_ov152_02236958(arg0);
         return;
     }
@@ -27,5 +27,5 @@ void func_ov152_022367fc(void *arg0, s32 arg1) {
         func_02022ad8(&data_021de1d8, &data_021e2668);
     }
     M2C_FIELD(&data_021e263c, s16 *, 0x26) = 0;
-    M2C_FIELD(arg0, s8 *, 0x161) = 0;
+    M2C_FIELD(arg0, s8 *, 0x161)           = 0;
 }

@@ -16,8 +16,8 @@ void func_02020738(s32 arg0) {
     func_020201e8(temp_r0, 1);
     func_02028b04(arg0 + 0x1D80, temp_r0);
     M2C_FIELD(M2C_FIELD(temp_r0, void **, 0), void ***, 4) = (void **) M2C_FIELD(temp_r0, void ***, 4);
-    *M2C_FIELD(temp_r0, void ***, 4) = M2C_FIELD(temp_r0, void **, 0);
-    M2C_FIELD(temp_r0, void **, 0) = NULL;
+    *M2C_FIELD(temp_r0, void ***, 4)                       = M2C_FIELD(temp_r0, void **, 0);
+    M2C_FIELD(temp_r0, void **, 0)                         = NULL;
     func_01ffa70c(&data_027e02e8, M2C_FIELD(temp_r0, s32 *, 0xA8), M2C_FIELD(temp_r0, s32 *, 0xAC));
     if (temp_r0 != NULL) {
         func_02020010(temp_r0);

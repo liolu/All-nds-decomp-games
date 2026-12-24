@@ -8,7 +8,7 @@ void func_01ff9844(void *arg0) {
     void *temp_r4;
     void *var_r5;
 
-    var_r5 = M2C_FIELD(arg0, void **, 0x10);
+    var_r5  = M2C_FIELD(arg0, void **, 0x10);
     temp_r4 = arg0 + 0x10;
     if (var_r5 != temp_r4) {
         do {

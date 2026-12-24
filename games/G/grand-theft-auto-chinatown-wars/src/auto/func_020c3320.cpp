@@ -39,7 +39,7 @@ void func_020c3320(s8 **arg0, s8 *arg1, s8 *arg2, s32 arg3, u8 arg4, u8 arg5) {
         if (temp_r1 != 0) {
             ((VC1 *) (arg2))->v((s32) (temp_r1), (s32) (arg3), (s32) (arg5));
             M2C_FIELD(arg2, s32 *, 0x100) = (s32) ((s32) M2C_FIELD(*arg0, s32 *, 0x100));
-            temp_r0 = (s8 *) (*arg0);
+            temp_r0                       = (s8 *) (*arg0);
             if (temp_r0 != 0) {
                 ((VC0 *) (temp_r0))->v();
             }

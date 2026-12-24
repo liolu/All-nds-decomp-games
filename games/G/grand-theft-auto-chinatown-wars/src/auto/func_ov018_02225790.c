@@ -18,9 +18,9 @@ s32 func_ov018_02225790(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
     M2C_FIELD(arg0, s32 *, 0x60) = arg3;
     M2C_FIELD(arg0, s32 *, 0x64) = arg2;
-    sp8 = arg3;
+    sp8                          = arg3;
     M2C_FIELD(arg0, s32 *, 0x6C) = arg1;
-    var_r4 = 0;
+    var_r4                       = 0;
     if (func_ov018_02225884() > 0) {
         do {
             func_ov018_022217f0(arg0, var_r4);
@@ -29,12 +29,13 @@ s32 func_ov018_02225790(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
         } while (var_r4 < func_ov018_02225884(arg0));
     }
     M2C_FIELD(arg0, s8 *, 0x68) = func_020b3c04(&data_021ebff0, M2C_FIELD(arg0, s32 *, 0x64));
-    var_r4_2 = 0;
+    var_r4_2                    = 0;
     if (sp8 > 0) {
         do {
             temp_r7 = func_ov018_022217f0(arg0, var_r4_2);
             temp_r6 = func_ov018_022217f0(arg0, var_r4_2);
-            func_020b3c18(&data_021ebff0, M2C_FIELD(arg0, s32 *, 0x64), var_r4_2, temp_r7, temp_r6 + 4, func_ov018_022217f0(arg0, var_r4_2) + 8);
+            func_020b3c18(&data_021ebff0, M2C_FIELD(arg0, s32 *, 0x64), var_r4_2, temp_r7, temp_r6 + 4,
+                          func_ov018_022217f0(arg0, var_r4_2) + 8);
             var_r4_2 += 1;
         } while (var_r4_2 < sp8);
     }

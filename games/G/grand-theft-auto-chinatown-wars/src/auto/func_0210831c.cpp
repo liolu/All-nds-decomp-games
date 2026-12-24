@@ -1,8 +1,8 @@
 /* compiler: 2.0/sp1p6 -thumb */
 #include "m2c.h"
 extern "C" {
-M2C_UNK func_02100740(...);               
-M2C_UNK func_02136d1c(...);         
+M2C_UNK func_02100740(...);
+M2C_UNK func_02136d1c(...);
 extern M2C_UNK data_021f2284;
 
 void func_0210831c(void) {

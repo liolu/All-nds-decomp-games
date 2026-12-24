@@ -3,11 +3,11 @@
 
 s32 func_020acb38(s32 arg0) {
     switch (arg0) {                                 /* irregular */
-    case 0:
-        return 0;
-    case 1:
-        return 1;
-    default:
-        return 2;
+        case 0:
+            return 0;
+        case 1:
+            return 1;
+        default:
+            return 2;
     }
 }

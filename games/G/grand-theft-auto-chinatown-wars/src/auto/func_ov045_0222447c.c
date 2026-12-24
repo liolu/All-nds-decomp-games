@@ -13,7 +13,8 @@ void func_ov045_0222447c(void *arg0) {
     func_020af454();
     if ((s32) M2C_FIELD(arg0, s32 *, 0x17C) < 8) {
         func_020b7848(sp0, arg0 + 0x44);
-        func_ov045_022244c4(func_ov045_02224380(arg0 + 0x5C, M2C_FIELD(arg0, s32 *, 0x17C)), sp0, M2C_FIELD(arg0, s32 *, 0x4C));
+        func_ov045_022244c4(func_ov045_02224380(arg0 + 0x5C, M2C_FIELD(arg0, s32 *, 0x17C)), sp0,
+                            M2C_FIELD(arg0, s32 *, 0x4C));
         func_02016c74(sp0);
         M2C_FIELD(arg0, s32 *, 0x17C) = (s32) (M2C_FIELD(arg0, s32 *, 0x17C) + 1);
     }

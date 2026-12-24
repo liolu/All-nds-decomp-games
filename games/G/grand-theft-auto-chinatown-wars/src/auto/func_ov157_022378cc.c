@@ -21,7 +21,8 @@ void func_ov157_022378cc(void *arg0) {
     } while (var_r5 < 4U);
     temp_r1 = M2C_FIELD(arg0, u32 *, 0x100);
     if (temp_r1 < 4U) {
-        func_ov157_02237d78(arg0, *(s32 *) ((s8 *) &data_ov157_022384e4 + (M2C_FIELD((arg0 + (temp_r1 * 4)), s32 *, 0xD8) * 4)));
+        func_ov157_02237d78(arg0,
+                            *(s32 *) ((s8 *) &data_ov157_022384e4 + (M2C_FIELD((arg0 + (temp_r1 * 4)), s32 *, 0xD8) * 4)));
     } else {
         func_ov157_02237d78(arg0, 0);
     }

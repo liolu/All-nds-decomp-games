@@ -17,7 +17,7 @@ void func_ov001_02214920(void *arg0) {
         do {
             var_r1 += 1;
             *var_r0 = (*var_r0 & 0xC1FFFCFF) | 0x200;
-            var_r0 = (s32 *) ((s8 *) var_r0 + 8);
+            var_r0  = (s32 *) ((s8 *) var_r0 + 8);
         } while (var_r1 < (s32) M2C_FIELD(arg0, u8 *, 0xC));
     }
     func_ov001_02215e24((s32) arg0);

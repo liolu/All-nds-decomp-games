@@ -30,11 +30,11 @@ void *func_ov103_0222d07c(void *arg0) {
     func_020a1984(arg0 + 0x88);
     func_020a1984(arg0 + 0x90);
     func_020a1984(arg0 + 0x94);
-    M2C_FIELD(arg0, s8 *, 0x79) = 0;
-    M2C_FIELD(arg0, s8 *, 0x99) = 0;
-    M2C_FIELD(arg0, s8 *, 0x9B) = 0;
-    M2C_FIELD(arg0, s8 *, 0x9A) = 1;
-    M2C_FIELD(arg0, s8 *, 0x78) = 1;
+    M2C_FIELD(arg0, s8 *, 0x79)  = 0;
+    M2C_FIELD(arg0, s8 *, 0x99)  = 0;
+    M2C_FIELD(arg0, s8 *, 0x9B)  = 0;
+    M2C_FIELD(arg0, s8 *, 0x9A)  = 1;
+    M2C_FIELD(arg0, s8 *, 0x78)  = 1;
     M2C_FIELD(arg0, s32 *, 0xA8) = -1;
     M2C_FIELD(arg0, s32 *, 0xA0) = 0x5A;
     func_02001970(&sp4, 0x1000);

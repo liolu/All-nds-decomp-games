@@ -12,7 +12,7 @@ struct VC1 {
 };
 extern "C" {
 s32 func_ov003_02222874(...);
-extern s8 * data_027e06f8;
+extern s8 *data_027e06f8;
 
 void func_ov003_022220b8(s32 arg0) {
     s32 temp_r0;
@@ -24,7 +24,7 @@ void func_ov003_022220b8(s32 arg0) {
     s8 **var_r5;
 
     temp_r0 = (s32) (func_ov003_02222874(arg0));
-    var_r3 = (s32) (0);
+    var_r3  = (s32) (0);
     if (temp_r0 == 0) {
         var_r3 = (s32) (1);
     }
@@ -32,7 +32,7 @@ void func_ov003_022220b8(s32 arg0) {
         temp_r3 = (u32) (M2C_FIELD((arg0 + (temp_r0 << 6)), s32 *, 0x50C) - M2C_FIELD((arg0 + (var_r3 << 6)), s32 *, 0x50C));
         if ((temp_r3 >= 2U) && (M2C_FIELD(arg0, u8 *, 0x56A) == 0)) {
             M2C_FIELD(arg0, u8 *, 0x56A) = (u8) (1U);
-            var_r4 = (s8 **) (*M2C_FIELD((&data_027e06f8)[var_r3], s8 ****, 0x19C));
+            var_r4                       = (s8 **) (*M2C_FIELD((&data_027e06f8)[var_r3], s8 ****, 0x19C));
             if ((var_r4 == NULL) || ((u32) (((VC1 *) (var_r4))->v() - 0x2E) > 7U)) {
                 var_r4 = (s8 **) (NULL);
             }
@@ -40,8 +40,8 @@ void func_ov003_022220b8(s32 arg0) {
                 M2C_FIELD(var_r4, s32 *, 0x588) = (s32) (0x1148);
             }
         } else if ((M2C_FIELD(arg0, u8 *, 0x56A) != 0) && (temp_r3 < 2U)) {
-            var_r6 = (u32) (0);
-            var_r5 = (s8 **) (&data_027e06f8);
+            var_r6                       = (u32) (0);
+            var_r5                       = (s8 **) (&data_027e06f8);
             M2C_FIELD(arg0, u8 *, 0x56A) = (u8) (0U);
             do {
                 var_r4_2 = (s8 **) (*M2C_FIELD(*var_r5, s8 ****, 0x19C));

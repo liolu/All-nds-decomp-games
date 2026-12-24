@@ -85,7 +85,7 @@ struct VC1 {
     virtual void d76();
     virtual void d77();
     virtual void d78();
-    virtual void ** v();
+    virtual void **v();
 };
 struct VC2 {
     virtual void d0();
@@ -172,7 +172,7 @@ struct VC3 {
     virtual void d76();
     virtual void d77();
     virtual void d78();
-    virtual void ** v();
+    virtual void **v();
 };
 extern "C" {
 void func_020f65b8(...);
@@ -192,26 +192,26 @@ s32 func_020f7204(s32 arg0, s32 arg1, s32 arg2, s8 *arg3, s32 arg4, u8 arg5) {
 
     func_020f65b8(arg0, arg1, arg2, arg4, (s32) arg5);
     M2C_FIELD(arg0, M2C_UNK **, 0) = (M2C_UNK *) (&data_0216b960);
-    M2C_FIELD(arg0, s16 *, 0x78) = (s16) ((s16) M2C_FIELD(arg3, s16 *, 0));
-    M2C_FIELD(arg0, s16 *, 0x7A) = (s16) ((s16) M2C_FIELD(arg3, s16 *, 2));
-    M2C_FIELD(arg0, s16 *, 0x7C) = (s16) ((s16) M2C_FIELD(arg3, s16 *, 4));
-    temp_r0 = (s8 **) (((VC3 *) (arg0))->v());
-    var_r4 = (s8 **) (temp_r0);
+    M2C_FIELD(arg0, s16 *, 0x78)   = (s16) ((s16) M2C_FIELD(arg3, s16 *, 0));
+    M2C_FIELD(arg0, s16 *, 0x7A)   = (s16) ((s16) M2C_FIELD(arg3, s16 *, 2));
+    M2C_FIELD(arg0, s16 *, 0x7C)   = (s16) ((s16) M2C_FIELD(arg3, s16 *, 4));
+    temp_r0                        = (s8 **) (((VC3 *) (arg0))->v());
+    var_r4                         = (s8 **) (temp_r0);
     if ((var_r4 == 0) || ((u32) (((VC2 *) (temp_r0))->v() - 0x23) > 0x12U)) {
         var_r4 = (s8 **) (NULL);
     }
     temp_r0_2 = (s8 **) (((VC1 *) (arg0))->v());
-    var_r6 = (s8 **) (temp_r0_2);
+    var_r6    = (s8 **) (temp_r0_2);
     if ((var_r6 == 0) || ((u32) (((VC0 *) (temp_r0_2))->v() - 0x13) > 0xFU)) {
         var_r6 = (s8 **) (NULL);
     }
     if (var_r4 != 0) {
         func_02041250((s32) sp8, (s32) var_r4);
-        temp_r1 = (s32) ((*(s32 *) sp8) * 4);
+        temp_r1        = (s32) ((*(s32 *) sp8) * 4);
         (*(s32 *) spC) = temp_r1;
         if (temp_r1 > 0x3000) {
             (*(s32 *) sp4) = 0x3000;
-            var_r0 = (s32 *) (sp4);
+            var_r0         = (s32 *) (sp4);
         } else {
             var_r0 = (s32 *) (spC);
         }

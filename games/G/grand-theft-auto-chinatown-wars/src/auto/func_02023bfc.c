@@ -13,7 +13,7 @@ void func_02023bfc(void *arg0, u32 arg1, s32 arg2) {
         } else {
             var_r0 = arg0 + 0x2B;
         }
-        *var_r0 = (s8) arg1;
+        *var_r0                      = (s8) arg1;
         M2C_FIELD(arg0, s16 *, 0x28) = 0x1000;
     }
 }

@@ -13,7 +13,7 @@ s32 func_021317c4(s32 *arg0, s32 arg1, s32 arg2) {
     s32 temp_r0_2;
     void *temp_r4;
 
-    temp_r4 = (M2C_UNK *)((s8 *)&data_021f7c44 + (0x24 * arg1));
+    temp_r4 = (M2C_UNK *) ((s8 *) &data_021f7c44 + (0x24 * arg1));
     if (*arg0 != 0) {
         func_021315c0((s32) arg0);
     }
@@ -34,7 +34,7 @@ block_8:
         return 0;
     }
     func_02131924((s32) temp_r4, temp_r0);
-    *(M2C_UNK *)temp_r0 = arg0;
-    *arg0 = temp_r0;
+    *(M2C_UNK *) temp_r0 = arg0;
+    *arg0                = temp_r0;
     return temp_r0;
 }

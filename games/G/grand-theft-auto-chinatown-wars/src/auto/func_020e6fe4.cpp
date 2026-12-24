@@ -346,7 +346,8 @@ void func_020e6fe4(s32 arg0) {
             if ((u32) var_r4 < 0x1FU) {
                 var_r4 += 2;
                 if ((u32) var_r4 >= 0x1FU) {
-                    func_02099eec(arg0 + 0x19C, var_r4, ((VC2 *) (arg0))->v(), (s32) ((u32) (M2C_FIELD(arg0, s32 *, 0x3D0) << 7) >> 0x1B));
+                    func_02099eec(arg0 + 0x19C, var_r4, ((VC2 *) (arg0))->v(),
+                                  (s32) ((u32) (M2C_FIELD(arg0, s32 *, 0x3D0) << 7) >> 0x1B));
                     var_r4 = (s32) (0x1F);
                 } else {
                     func_02099eec(arg0 + 0x19C, var_r4, ((VC1 *) (arg0))->v(), 0);

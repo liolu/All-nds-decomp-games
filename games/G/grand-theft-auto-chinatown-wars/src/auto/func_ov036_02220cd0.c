@@ -1,7 +1,10 @@
 /* compiler: 2.0/sp1p6 -thumb */
 #include "m2c.h"
 
-typedef struct { s32 a; s32 b; } PAIR8;
+typedef struct {
+    s32 a;
+    s32 b;
+} PAIR8;
 s32 func_ov036_022211e0();
 s32 func_ov036_02220d48();
 s32 func_ov036_02220d4c();
@@ -15,8 +18,8 @@ void func_ov036_02220cd0(s32 arg0) {
     s32 temp_r0;
     s32 temp_r1;
 
-    temp_r0 = func_ov036_02220d48(func_ov036_022211e0(arg0));
-    temp_r1 = M2C_FIELD(arg0, s32 *, 0x30) + 1;
+    temp_r0                      = func_ov036_02220d48(func_ov036_022211e0(arg0));
+    temp_r1                      = M2C_FIELD(arg0, s32 *, 0x30) + 1;
     M2C_FIELD(arg0, s32 *, 0x30) = temp_r1;
     if (temp_r1 >= temp_r0) {
         M2C_FIELD(arg0, s32 *, 0x30) = 0;

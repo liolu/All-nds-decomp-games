@@ -31,14 +31,14 @@ void func_0205675c(void *arg0, void *arg1) {
             temp_r0 = data_027e02cc - M2C_FIELD(arg0, s32 *, 0xDC);
             if ((temp_r0 >= 0xFU) && (temp_r0 <= 0x19U) && ((s32) M2C_FIELD(arg1, s32 *, 0x18) <= 0x10)) {
                 M2C_FIELD(arg0, void **, 0xD8) = func_02007b80(&data_027e0118, func_02056074(arg0));
-                temp_r2 = M2C_FIELD(arg0, void **, 0xD8);
+                temp_r2                        = M2C_FIELD(arg0, void **, 0xD8);
                 M2C_FIELD(temp_r2, u8 *, 0x12) = (u8) (0x18 | (M2C_FIELD(temp_r2, u8 *, 0x12) & 3));
                 func_02007760(&data_027e0118, M2C_FIELD(arg0, void **, 0xD8));
                 M2C_FIELD(arg0, u8 *, 0xD5) = 1U;
                 M2C_FIELD(arg0, u8 *, 0xE0) = 0U;
                 func_02011128(&data_021818e4, 0x140, 0x7F);
                 temp_r0_2 = M2C_FIELD(arg0, void ***, 0x68);
-                M2C_FIELD(*temp_r0_2, M2C_UNK (**)(void **, s32, s32), 0x24)(temp_r0_2, 2, 1);
+                M2C_FIELD(*temp_r0_2, M2C_UNK(**)(void **, s32, s32), 0x24)(temp_r0_2, 2, 1);
             }
         }
     }

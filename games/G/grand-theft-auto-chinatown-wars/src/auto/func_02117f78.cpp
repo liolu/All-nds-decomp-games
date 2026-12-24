@@ -18,7 +18,7 @@ s32 func_02117f78(s32 arg0, s32 arg1, s32 arg2, s32 *arg3) {
         return (s32) (2);
     }
     (*(s32 *) sp4) = func_02111550(arg2);
-    temp_r0 = (s32) (func_02110cb4(arg1, (s32) sp4, (s32) &func_02117eb0, 0,  1));
+    temp_r0        = (s32) (func_02110cb4(arg1, (s32) sp4, (s32) &func_02117eb0, 0, 1));
     if (temp_r0 != -1) {
         *arg3 = M2C_FIELD((s8 *) func_02110b94(arg1, temp_r0), s32 *, 4);
     }

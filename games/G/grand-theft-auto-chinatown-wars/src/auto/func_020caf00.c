@@ -9,10 +9,10 @@ void *func_020caf00(void *arg0) {
     void *var_r2;
 
     func_020ccce4(arg0 + 4);
-    var_r1 = 0;
+    var_r1                      = 0;
     M2C_FIELD(arg0, s8 *, 0x4B) = 0;
     M2C_FIELD(arg0, s8 *, 0x4C) = 0;
-    var_r2 = arg0;
+    var_r2                      = arg0;
     do {
         var_r1 += 1;
         M2C_FIELD(var_r2, s32 *, 0x14) = 0;

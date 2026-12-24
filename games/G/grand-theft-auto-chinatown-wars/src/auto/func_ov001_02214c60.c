@@ -9,9 +9,9 @@ void func_ov001_02214c60(s32 arg0, s32 arg1, s32 arg2) {
     void *temp_r0;
     void *var_r2;
 
-    var_r4 = arg1;
+    var_r4  = arg1;
     temp_r0 = func_ov001_02214c44();
-    var_r1 = 0;
+    var_r1  = 0;
     if (arg0 > 0) {
         var_r2 = temp_r0;
         do {

@@ -15,10 +15,10 @@ void func_02009e7c(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     u32 temp_r5;
 
     var_r3 = arg3;
-    sp0 = arg0;
-    sp4 = arg1;
+    sp0    = arg0;
+    sp4    = arg1;
     var_r6 = arg2;
-    sp8 = arg4;
+    sp8    = arg4;
     if (arg1 < 0) {
         var_r3 += arg1;
         sp4 = 0;
@@ -35,7 +35,7 @@ void func_02009e7c(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     }
     if ((u32) (var_r6 + sp8) > 0x80U) {
         temp_r0 = 0x80 - var_r6;
-        sp8 = temp_r0;
+        sp8     = temp_r0;
         if (temp_r0 < 0) {
             sp8 = 0;
         }
@@ -51,7 +51,7 @@ void func_02009e7c(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
                 } while ((u32) var_r4 < temp_r5);
             }
             temp_r0_2 = sp8 - 1;
-            sp8 = temp_r0_2;
+            sp8       = temp_r0_2;
         } while (temp_r0_2 != 0);
     }
 }

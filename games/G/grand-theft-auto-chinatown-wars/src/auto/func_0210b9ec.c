@@ -14,7 +14,7 @@ void func_0210b9ec(void) {
     void *temp_r1;
     void *temp_r1_2;
 
-    temp_r4 = M2C_FIELD(M2C_FIELD(&data_021f2a0c, void **, 0), M2C_UNK (**)(M2C_UNK *, void *, s32), 0x110C);
+    temp_r4 = M2C_FIELD(M2C_FIELD(&data_021f2a0c, void **, 0), M2C_UNK(**)(M2C_UNK *, void *, s32), 0x110C);
     if (M2C_FIELD(&data_021f2a0c, void **, 0x14) != NULL) {
         func_0210b144();
         temp_r4(&data_0216c360, M2C_FIELD(&data_021f2a0c, void **, 0x14), 0);

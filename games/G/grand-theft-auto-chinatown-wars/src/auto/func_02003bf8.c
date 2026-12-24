@@ -5,8 +5,8 @@ void func_02003bf8(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x64) = -1;
     M2C_FIELD(arg0, s32 *, 0x68) = -1;
     M2C_FIELD(arg0, s32 *, 0x6C) = 0;
-    M2C_FIELD(arg0, s8 *, 0x70) = 0;
-    M2C_FIELD(arg0, s8 *, 0x71) = 0;
+    M2C_FIELD(arg0, s8 *, 0x70)  = 0;
+    M2C_FIELD(arg0, s8 *, 0x71)  = 0;
     M2C_FIELD(arg0, s32 *, 0x50) = 0;
     M2C_FIELD(arg0, s32 *, 0x4C) = 0;
     M2C_FIELD(arg0, s32 *, 0x58) = 0;

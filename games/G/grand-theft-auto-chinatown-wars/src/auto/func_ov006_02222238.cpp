@@ -84,17 +84,19 @@ void func_ov006_02222238(s8 **arg0, s32 arg1, s32 arg2) {
     s32 temp_r5;
     s32 temp_r5_2;
 
-    switch (arg2) {                                 
-    case 0:
-        temp_r5 = (s32) (M2C_FIELD(*((M2C_UNK *)((s8 *)&data_027e06f8 + (data_027e06f4 * 4))), s32 *, 0xE7C));
-        temp_r0 = (s32) (((VC1 *) (arg0))->v());
-        func_0213506c((s32) sp0, (s32) &data_ov006_02223e0c, M2C_FIELD((temp_r0 + (temp_r5 * 0x10)), s32 *, 0x28), temp_r0);
-        break;
-    case 1:
-        temp_r5_2 = (s32) (M2C_FIELD(*((M2C_UNK *)((s8 *)&data_027e06f8 + (data_027e06f4 * 4))), s32 *, 0xE7C));
-        temp_r0_2 = (s32) (((VC0 *) (arg0))->v());
-        func_0213506c((s32) sp0, (s32) &data_ov006_02223e0c, M2C_FIELD((temp_r0_2 + (temp_r5_2 * 0x10)), s32 *, 0x2C), temp_r0_2);
-        break;
+    switch (arg2) {
+        case 0:
+            temp_r5 = (s32) (M2C_FIELD(*((M2C_UNK *) ((s8 *) &data_027e06f8 + (data_027e06f4 * 4))), s32 *, 0xE7C));
+            temp_r0 = (s32) (((VC1 *) (arg0))->v());
+            func_0213506c((s32) sp0, (s32) &data_ov006_02223e0c, M2C_FIELD((temp_r0 + (temp_r5 * 0x10)), s32 *, 0x28),
+                          temp_r0);
+            break;
+        case 1:
+            temp_r5_2 = (s32) (M2C_FIELD(*((M2C_UNK *) ((s8 *) &data_027e06f8 + (data_027e06f4 * 4))), s32 *, 0xE7C));
+            temp_r0_2 = (s32) (((VC0 *) (arg0))->v());
+            func_0213506c((s32) sp0, (s32) &data_ov006_02223e0c, M2C_FIELD((temp_r0_2 + (temp_r5_2 * 0x10)), s32 *, 0x2C),
+                          temp_r0_2);
+            break;
     }
     func_02005598((s32) sp0, arg1);
 }

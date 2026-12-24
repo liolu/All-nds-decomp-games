@@ -10,7 +10,7 @@ void func_ov000_0220e4bc(s32 arg0) {
     s32 var_r5;
 
     var_r5 = 0;
-    sp0 = arg0;
+    sp0    = arg0;
     do {
         func_020b3d30((s32) &data_021ebff0, var_r5, 0);
         func_020af1d4(arg0 + 0x1C, var_r5);

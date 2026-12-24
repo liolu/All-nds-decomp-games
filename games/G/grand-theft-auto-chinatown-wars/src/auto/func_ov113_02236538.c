@@ -15,7 +15,7 @@ void func_ov113_02236538(void *arg0) {
     temp_r0 = func_0200566c(temp_r4 + 0x69C);
     if (temp_r0 >= 1U) {
         M2C_FIELD((temp_r4 + (temp_r0 * 2)), s16 *, 0x69A) = 0;
-        M2C_FIELD(temp_r4, s8 *, 0x704) = 1;
+        M2C_FIELD(temp_r4, s8 *, 0x704)                    = 1;
     }
     func_0200c408(M2C_FIELD(temp_r4, s32 *, 0x6F4), 0xC4, 0x196);
     func_0200c420(M2C_FIELD(temp_r4, s32 *, 0x6F4), 1);

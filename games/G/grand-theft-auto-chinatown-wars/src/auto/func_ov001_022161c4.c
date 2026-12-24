@@ -19,10 +19,10 @@ M2C_UNK func_ov001_0221630c();                      /* extern */
 extern M2C_UNK data_ov001_0221d990;
 
 void func_ov001_022161c4(void) {
-    M2C_FIELD(&data_ov001_0221d990, s32 *, 0) = func_02133ee0();
-    M2C_FIELD(&data_ov001_0221d990, s32 *, 4) = func_02133ef0();
-    M2C_FIELD(&data_ov001_0221d990, s32 *, 8) = func_02133f00();
-    M2C_FIELD(&data_ov001_0221d990, s32 *, 0xC) = func_02133f20();
+    M2C_FIELD(&data_ov001_0221d990, s32 *, 0)    = func_02133ee0();
+    M2C_FIELD(&data_ov001_0221d990, s32 *, 4)    = func_02133ef0();
+    M2C_FIELD(&data_ov001_0221d990, s32 *, 8)    = func_02133f00();
+    M2C_FIELD(&data_ov001_0221d990, s32 *, 0xC)  = func_02133f20();
     M2C_FIELD(&data_ov001_0221d990, s32 *, 0x10) = func_02133f40();
     M2C_FIELD(&data_ov001_0221d990, s32 *, 0x14) = func_02133f50();
     M2C_FIELD(&data_ov001_0221d990, s32 *, 0x18) = func_02133f60();

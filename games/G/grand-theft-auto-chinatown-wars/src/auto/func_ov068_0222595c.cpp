@@ -1,26 +1,26 @@
 /* compiler: 2.0/sp1p6 -thumb */
 #include "m2c.h"
 extern "C" {
-M2C_UNK func_02016c68(...);                   
-M2C_UNK func_020a2660(...);                   
-s32 func_020a74d8(...);                       
-M2C_UNK func_020b400c(...);        
-s32 func_ov068_0222586c(...);                       
-M2C_UNK func_ov068_02225a8c(...);        
-s32 func_ov068_02225a98(...);                       
-s32 func_ov068_02225aa0(...);                       
-s8 *func_ov068_02225aa8(...);                     
-M2C_UNK func_ov068_02225aac(...);                   
-M2C_UNK func_ov068_02225abc(...);              
-M2C_UNK func_ov068_02225ac8(...);        
-M2C_UNK func_ov068_02225ad4(...);                   
-M2C_UNK func_ov068_02225aec(...);                   
-s32 func_ov068_02225b04(...);                       
-M2C_UNK func_ov068_02225b0c(...);                   
-s32 func_ov068_02225b1c(...);                       
-M2C_UNK func_ov068_02225b24(...);                   
-s32 func_ov068_02225b34(...);    
-s32 func_ov068_02225b94(...);               
+M2C_UNK func_02016c68(...);
+M2C_UNK func_020a2660(...);
+s32 func_020a74d8(...);
+M2C_UNK func_020b400c(...);
+s32 func_ov068_0222586c(...);
+M2C_UNK func_ov068_02225a8c(...);
+s32 func_ov068_02225a98(...);
+s32 func_ov068_02225aa0(...);
+s8 *func_ov068_02225aa8(...);
+M2C_UNK func_ov068_02225aac(...);
+M2C_UNK func_ov068_02225abc(...);
+M2C_UNK func_ov068_02225ac8(...);
+M2C_UNK func_ov068_02225ad4(...);
+M2C_UNK func_ov068_02225aec(...);
+s32 func_ov068_02225b04(...);
+M2C_UNK func_ov068_02225b0c(...);
+s32 func_ov068_02225b1c(...);
+M2C_UNK func_ov068_02225b24(...);
+s32 func_ov068_02225b34(...);
+s32 func_ov068_02225b94(...);
 
 void func_ov068_0222595c(s8 *arg0) {
     s32 sp14[2];
@@ -36,7 +36,7 @@ void func_ov068_0222595c(s8 *arg0) {
 
     var_r6 = (s32) (0);
     var_r4 = (s32) (arg0 + 0x1C);
-    sp0 = (s32) (arg0 + 0x684);
+    sp0    = (s32) (arg0 + 0x684);
 loop_1:
     if (func_ov068_0222586c(var_r4) != 0) {
         func_ov068_02225a8c(sp14, var_r4);
@@ -54,7 +54,7 @@ loop_1:
             } else {
                 temp_r0 = (s32) (func_ov068_02225b94(arg0, var_r6));
                 if (temp_r0 != -1) {
-                    temp_r3 = (s32) (temp_r0 * 0x38);
+                    temp_r3                                   = (s32) (temp_r0 * 0x38);
                     M2C_FIELD((arg0 + temp_r3), s32 *, 0x6B8) = (s32) (2);
                     func_ov068_02225abc(var_r4, sp0 + temp_r3);
                     func_ov068_02225ac8(spC, var_r4);

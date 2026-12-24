@@ -17,6 +17,6 @@ M2C_UNK *func_ov001_022043bc(s32 arg0) {
     if ((M2C_FIELD(arg0, u8 *, 5) == 0x79) && (temp_r0 != 0)) {
         return &data_ov001_0221d7f0;
     }
-    M2C_FIELD(&data_ov001_0221d7f0, u8 *, 5) = (u8) *(u8 *) ((s8 *) &data_ov001_02218e58 + temp_r0);
+    M2C_FIELD(&data_ov001_0221d7f0, u8 *, 5) = (u8) * (u8 *) ((s8 *) &data_ov001_02218e58 + temp_r0);
     return &data_ov001_0221d7f0;
 }

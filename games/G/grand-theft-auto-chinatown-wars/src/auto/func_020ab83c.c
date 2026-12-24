@@ -11,7 +11,8 @@ void func_020ab83c(s32 arg0, s32 arg1) {
 
     if (func_02052f40((s32) &data_021e1a3c) == 0x10) {
         temp_r4 = M2C_FIELD(&data_021e1a3c, void **, 4);
-        if ((temp_r4 != NULL) && (M2C_FIELD(*M2C_FIELD(temp_r4, void ***, 0x130), s32 (**)(), 0x5C)(M2C_FIELD(temp_r4, void ***, 0x130)) == 2)) {
+        if ((temp_r4 != NULL) &&
+            (M2C_FIELD(*M2C_FIELD(temp_r4, void ***, 0x130), s32(**)(), 0x5C)(M2C_FIELD(temp_r4, void ***, 0x130)) == 2)) {
             temp_r0 = M2C_FIELD(temp_r4, s32 *, 0x130);
             if (temp_r0 != 0) {
                 func_ov152_02236ffc(temp_r0, arg1);

@@ -3,5 +3,9 @@
 
 s32 func_020b2af8();
 void func_020b3ca0(s32 arg0, s32 arg1, s16 arg2) {
-    ((struct { u8 p[0x6EE]; s16 v[1]; } *) (func_020b2af8()))->v[arg1] = arg2;
+    ((struct {
+        u8 p[0x6EE];
+        s16 v[1];
+    } *) (func_020b2af8()))
+        ->v[arg1] = arg2;
 }

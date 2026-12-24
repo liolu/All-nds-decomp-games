@@ -13,9 +13,9 @@ void func_020b69cc(void *arg0) {
     var_r3 = 0;
     do {
         var_r1 += 1;
-        *(s16 *) ((s8 *) M2C_FIELD(arg0, s32 *, 0x34) + var_r3) = *M2C_FIELD(var_r2, u16 **, 0);
+        *(s16 *) ((s8 *) M2C_FIELD(arg0, s32 *, 0x34) + var_r3)      = *M2C_FIELD(var_r2, u16 **, 0);
         M2C_FIELD((M2C_FIELD(arg0, s32 *, 0x34) + var_r3), u16 *, 2) = (u16) M2C_FIELD(var_r2, u16 *, 4);
-        temp_r5 = M2C_FIELD(var_r2, u16 *, 6);
+        temp_r5                                                      = M2C_FIELD(var_r2, u16 *, 6);
         var_r2 += 8;
         temp_r4 = M2C_FIELD(arg0, s32 *, 0x34) + var_r3;
         var_r3 += 6;

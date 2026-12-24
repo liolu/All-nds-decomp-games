@@ -20,7 +20,7 @@ void func_0210ce2c(s32 arg0) {
         var_r1 = func_0210ce90(arg0);
     }
     M2C_FIELD(M2C_FIELD(&data_021f2a9c, void **, 0xC), u8 *, 0x17) = var_r1;
-    temp_r0 = func_0212f5e4(0);
+    temp_r0                                                        = func_0212f5e4(0);
     if (temp_r0 != 0) {
         func_02135d3c(temp_r0, 0x20);
         func_0210e7dc(temp_r0, M2C_FIELD(&data_021f2a9c, void **, 0xC) + 0x18);

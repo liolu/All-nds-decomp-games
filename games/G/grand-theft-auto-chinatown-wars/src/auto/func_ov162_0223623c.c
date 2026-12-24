@@ -6,5 +6,6 @@ s32 func_0200fa14();
 extern M2C_UNK data_0217be40;
 
 void func_ov162_0223623c(void) {
-    func_0200fa14((s32) &data_0217be40, 0x2CA, 0x7F, 2, /* extra? */ 2, /* extra? */ 0, /* extra? */ 0x3F, /* extra? */ func_01ff8ab0(0x64), /* extra? */ 0);
+    func_0200fa14((s32) &data_0217be40, 0x2CA, 0x7F, 2, /* extra? */ 2, /* extra? */ 0, /* extra? */ 0x3F,
+                  /* extra? */ func_01ff8ab0(0x64), /* extra? */ 0);
 }

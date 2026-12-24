@@ -11,7 +11,7 @@ void func_020c0b4c(s32 arg0, s8 arg1) {
     M2C_UNK *var_r5;
     s32 var_r6;
 
-    var_r4 = &data_ov000_022184a8;
+    var_r4                                      = &data_ov000_022184a8;
     M2C_FIELD(&data_ov000_022184a8, s8 *, 0x1C) = arg1;
     if (arg1 == 0) {
         var_r6 = 0;

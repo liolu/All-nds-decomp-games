@@ -1,18 +1,18 @@
 /* compiler: 2.0/sp1p6 -thumb */
 #include "m2c.h"
 extern "C" {
-M2C_UNK func_02016c68(...);                   
-M2C_UNK func_020abc14(...);              
-M2C_UNK func_020ace88(...);                    
-M2C_UNK func_020aced0(...);                         
-M2C_UNK func_020ad208(...);                    
-M2C_UNK func_020ad218(...);                    
-s32 func_020b7774(...);                        
-s32 func_ov070_02227428(...);                       
-M2C_UNK func_ov070_02227440(...);         
-s32 func_ov070_0222adb8(...);                       
-s32 func_ov070_0222adc4(...);  
-M2C_UNK func_ov070_0222afd4(...);   
+M2C_UNK func_02016c68(...);
+M2C_UNK func_020abc14(...);
+M2C_UNK func_020ace88(...);
+M2C_UNK func_020aced0(...);
+M2C_UNK func_020ad208(...);
+M2C_UNK func_020ad218(...);
+s32 func_020b7774(...);
+s32 func_ov070_02227428(...);
+M2C_UNK func_ov070_02227440(...);
+s32 func_ov070_0222adb8(...);
+s32 func_ov070_0222adc4(...);
+M2C_UNK func_ov070_0222afd4(...);
 
 s32 func_ov070_0222acf8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 sp14[2];
@@ -22,7 +22,7 @@ s32 func_ov070_0222acf8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 temp_r6;
     s32 temp_r6_2;
 
-    sp0 = (s32) (arg3);
+    sp0     = (s32) (arg3);
     temp_r6 = (s32) (func_020b7774(0, 0x64));
     if (func_ov070_02227428(arg0) == 0) {
         return (s32) (0);

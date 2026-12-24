@@ -7,9 +7,9 @@ s32 func_02110d94(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 (*arg4)(s32, s32))
     s32 var_r4;
     s32 var_r5;
 
-    sp0 = (s32) (arg0);
+    sp0    = (s32) (arg0);
     var_r4 = (s32) (0);
-    sp4 = (s32) (arg3);
+    sp4    = (s32) (arg3);
     if (arg2 > 0) {
         var_r5 = (s32) (0);
         do {

@@ -679,8 +679,13 @@ extern "C" {
 extern M2C_UNK data_021efb94;
 extern s32 data_027e02d0;
 
-typedef struct { u8 _p : 4; u8 f : 4; } BF_u8_4_4;
-typedef struct { u8 f : 4; } BF_u8_0_4;
+typedef struct {
+    u8 _p : 4;
+    u8 f : 4;
+} BF_u8_4_4;
+typedef struct {
+    u8 f : 4;
+} BF_u8_0_4;
 
 void func_020f43f4(s8 *arg0) {
     s32 temp_r4;
@@ -693,7 +698,7 @@ void func_020f43f4(s8 *arg0) {
         temp_r3 = (s8 *) (arg0 + 0x380);
         temp_r2 = (s8 *) (M2C_FIELD(arg0, s8 **, 0));
         if (1 & ((((BF_u8_0_4 *) ((s8 *) (temp_r3) + (0x11)))->f) | (((BF_u8_4_4 *) ((s8 *) (temp_r3) + (0x10)))->f))) {
-            if ((((VC4 *) ((s8 *)(arg0) + 0))->v() != 0) && ((4 & M2C_FIELD(arg0, u8 *, 0x59)) == 4)) {
+            if ((((VC4 *) ((s8 *) (arg0) + 0))->v() != 0) && ((4 & M2C_FIELD(arg0, u8 *, 0x59)) == 4)) {
                 if (!(0x7F & temp_r4)) {
                     if ((u32) (M2C_FIELD(&data_021efb94, s32 *, 0xC) - 0x6000) > 0xEFFFU) {
                         var_r1 = (s32) (1);
@@ -705,7 +710,7 @@ void func_020f43f4(s8 *arg0) {
             } else {
                 ((VC2 *) (arg0))->v((s32) (0));
             }
-        } else if ((((VC1 *) ((s8 *)(arg0) + 0))->v() == 0) || !(4 & M2C_FIELD(arg0, u8 *, 0x59))) {
+        } else if ((((VC1 *) ((s8 *) (arg0) + 0))->v() == 0) || !(4 & M2C_FIELD(arg0, u8 *, 0x59))) {
             ((VC0 *) (arg0))->v((s32) (0));
         }
     }

@@ -1,7 +1,10 @@
 /* compiler: 2.0/sp1p6 -thumb */
 #include "m2c.h"
 
-typedef struct { s32 a; s32 b; } PAIR8;
+typedef struct {
+    s32 a;
+    s32 b;
+} PAIR8;
 M2C_UNK func_02001970();              /* extern */
 M2C_UNK func_02016c68();                   /* extern */
 M2C_UNK func_02016cf0();           /* extern */
@@ -44,27 +47,27 @@ void func_ov081_02225b6c(void *arg0, s32 arg1) {
     }
     func_02016cf0(arg0, var_r1);
     M2C_FIELD(arg0, s32 *, 0x1D0) = arg1;
-    temp_r0 = M2C_FIELD(arg0, s32 *, 0x1D0);
+    temp_r0                       = M2C_FIELD(arg0, s32 *, 0x1D0);
     switch (temp_r0) {                              /* irregular */
-    case 0:
-        func_02001970(sp20, 0x4000);
-        func_ov081_022272a4(sp30, sp20);
-        func_ov081_02225cc0(arg0 + 0x1C, 0x13, sp30, 0);
-        func_ov081_02225f84(arg0 + 0x1C, 8, 6);
-        func_ov081_02223d58(arg0 + 0x1C, 0xF);
-        func_ov081_02225f94(arg0 + 0x1C, 1);
-        func_ov081_02225efc(arg0 + 0x1C, 1);
-        break;
-    case 1:
-        func_020a3818(sp24, &data_ov081_022281b8);
-        func_ov081_02225cc0(arg0 + 0x1C, 0x13, sp24, 0);
-        func_ov081_02223ad8(sp18, arg0 + 0x1C);
-        func_020ad0b8(sp18, 0x2B, 0x2B);
-        func_02016c68(sp18);
-        func_ov081_02223ad8(sp10, arg0 + 0x1C);
-        func_020abf54(sp10, 0xC8);
-        func_02016c68(sp10);
-        break;
+        case 0:
+            func_02001970(sp20, 0x4000);
+            func_ov081_022272a4(sp30, sp20);
+            func_ov081_02225cc0(arg0 + 0x1C, 0x13, sp30, 0);
+            func_ov081_02225f84(arg0 + 0x1C, 8, 6);
+            func_ov081_02223d58(arg0 + 0x1C, 0xF);
+            func_ov081_02225f94(arg0 + 0x1C, 1);
+            func_ov081_02225efc(arg0 + 0x1C, 1);
+            break;
+        case 1:
+            func_020a3818(sp24, &data_ov081_022281b8);
+            func_ov081_02225cc0(arg0 + 0x1C, 0x13, sp24, 0);
+            func_ov081_02223ad8(sp18, arg0 + 0x1C);
+            func_020ad0b8(sp18, 0x2B, 0x2B);
+            func_02016c68(sp18);
+            func_ov081_02223ad8(sp10, arg0 + 0x1C);
+            func_020abf54(sp10, 0xC8);
+            func_02016c68(sp10);
+            break;
     }
     func_ov081_02223b3c(arg0 + 0x1C);
     func_ov081_02223ad8(sp8, arg0 + 0x1C);

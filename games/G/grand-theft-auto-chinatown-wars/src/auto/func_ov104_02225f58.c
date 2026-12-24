@@ -14,7 +14,7 @@ void func_ov104_02225f58(void *arg0) {
     if (func_020ada1c(&data_021ec67c) == 0) {
         if (M2C_FIELD(arg0, u8 *, 0x38B) == 0) {
             M2C_FIELD(arg0, u8 *, 0x38B) = 1U;
-            temp_r0 = M2C_FIELD(arg0, s32 *, 0x1C);
+            temp_r0                      = M2C_FIELD(arg0, s32 *, 0x1C);
             if ((temp_r0 != 0) && (temp_r0 == 1)) {
                 func_020be378(&data_021ebfe9, 0, 3, 0x4CA);
                 return;

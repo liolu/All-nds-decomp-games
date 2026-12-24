@@ -29,7 +29,7 @@ void func_ov062_02221c40(s8 *arg0) {
         var_r4 += 1;
     } while (var_r4 < 3);
     var_r4_2 = (s32) (0);
-    temp_r5 = (s8 *) (arg0 + 0x50);
+    temp_r5  = (s8 *) (arg0 + 0x50);
     do {
         if (func_020a74d8(func_ov062_02221014((s32) temp_r5, var_r4_2)) != 0) {
             func_020a72ac(func_ov062_02221014((s32) temp_r5, var_r4_2), 0);

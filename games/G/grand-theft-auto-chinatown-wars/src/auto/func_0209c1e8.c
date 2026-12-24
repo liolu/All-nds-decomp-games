@@ -27,11 +27,11 @@ void func_0209c1e8(s32 arg0, void *arg1) {
 
     func_0201d558();
     if (arg0 != *func_0201d770()) {
-        temp_r5 = M2C_FIELD(arg1, u8 *, 0x10);
+        temp_r5                                = M2C_FIELD(arg1, u8 *, 0x10);
         M2C_FIELD(func_0209de84(), u8 *, 0xD8) = temp_r5;
         if ((M2C_FIELD(func_0209de84(), u8 *, 0x6C) != 0) && (M2C_FIELD(func_0209de84(), u8 *, 0xD8) != 0)) {
             func_02018438(sp0, 0x11);
-            (*(s32 * *) sp0) = &data_02161c28;
+            (*(s32 **) sp0)          = &data_02161c28;
             M2C_FIELD(sp0, s16 *, 8) = 0x20;
             if (M2C_FIELD(func_0201a6b8(), u8 *, 0x10) != 0) {
                 func_0201b06c(func_0201a6b8(), sp0, 1);

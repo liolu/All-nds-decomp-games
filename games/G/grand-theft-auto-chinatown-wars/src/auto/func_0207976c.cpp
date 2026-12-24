@@ -22,14 +22,15 @@ s32 func_0207976c(s32 arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, M2C_UNK **, 0) = (M2C_UNK *) (&data_0216030c);
     func_02072154(arg0 + 0x10, 1);
     M2C_FIELD(arg0, s32 *, 0xB4) = (s32) (0);
-    M2C_FIELD(arg0, s16 *, 0xB8) = (s16) ((s16) (0 - (s16) func_021332d0(0 - M2C_FIELD(var_r4, s16 *, 0x22), (s32) M2C_FIELD((var_r4 + 0x22), s16 *, 2))));
+    M2C_FIELD(arg0, s16 *, 0xB8) = (s16) ((
+        s16) (0 - (s16) func_021332d0(0 - M2C_FIELD(var_r4, s16 *, 0x22), (s32) M2C_FIELD((var_r4 + 0x22), s16 *, 2))));
     M2C_FIELD(arg0, s32 *, 0xBC) = (s32) ((s32) data_027e02d0);
-    M2C_FIELD(arg0, s8 *, 0xC0) = (s8) (0);
-    M2C_FIELD(arg0, s8 *, 0xC1) = (s8) (0);
-    M2C_FIELD(arg0, s8 *, 0xC2) = (s8) (0);
-    M2C_FIELD(arg0, s8 *, 0xC3) = (s8) (0);
-    M2C_FIELD(arg0, s8 *, 0xC4) = (s8) (0);
-    M2C_FIELD(arg0, s8 *, 0xC5) = (s8) (0);
+    M2C_FIELD(arg0, s8 *, 0xC0)  = (s8) (0);
+    M2C_FIELD(arg0, s8 *, 0xC1)  = (s8) (0);
+    M2C_FIELD(arg0, s8 *, 0xC2)  = (s8) (0);
+    M2C_FIELD(arg0, s8 *, 0xC3)  = (s8) (0);
+    M2C_FIELD(arg0, s8 *, 0xC4)  = (s8) (0);
+    M2C_FIELD(arg0, s8 *, 0xC5)  = (s8) (0);
     if ((var_r4 == 0) || ((u32) (((VC0 *) (var_r4))->v() - 0x29) > 0xCU)) {
         var_r4 = (s32) (0);
     }

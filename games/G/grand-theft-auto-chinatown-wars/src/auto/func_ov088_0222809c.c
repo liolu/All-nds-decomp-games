@@ -19,20 +19,20 @@ void func_ov088_0222809c(void *arg0, s32 arg1, s32 arg2) {
     func_020b40d4(arg0 + 0x1C, arg2);
     func_020a7004(arg0 + 0x1C, 1, 1, 1, 1, 1, 1, 0, 0, 0);
     switch (arg2) {                                 /* irregular */
-    case 0x0:
-        M2C_FIELD(arg0, s32 *, 0x30) = 0x5A;
-        break;
-    case 0x5A:
-        M2C_FIELD(arg0, s32 *, 0x30) = 0;
-        break;
-    case 0xB4:
-        M2C_FIELD(arg0, s32 *, 0x30) = 0x5A;
-        break;
-    case 0x10E:
-        M2C_FIELD(arg0, s32 *, 0x30) = 0;
-        break;
+        case 0x0:
+            M2C_FIELD(arg0, s32 *, 0x30) = 0x5A;
+            break;
+        case 0x5A:
+            M2C_FIELD(arg0, s32 *, 0x30) = 0;
+            break;
+        case 0xB4:
+            M2C_FIELD(arg0, s32 *, 0x30) = 0x5A;
+            break;
+        case 0x10E:
+            M2C_FIELD(arg0, s32 *, 0x30) = 0;
+            break;
     }
     M2C_FIELD(arg0, s32 *, 0x28) = arg2;
     M2C_FIELD(arg0, s32 *, 0x2C) = arg2;
-    M2C_FIELD(arg0, s8 *, 0x24) = 0;
+    M2C_FIELD(arg0, s8 *, 0x24)  = 0;
 }

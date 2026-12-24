@@ -21,7 +21,11 @@ void func_ov095_02224bf8(void *arg0, s32 arg1) {
 
     temp_r4 = arg1 * 0xA8;
     temp_r6 = M2C_FIELD(arg0, s32 *, 0x580);
-    if (((struct { u8 p[0x54]; u8 v[1]; } *) (temp_r4))->v[temp_r6] == 0) {
+    if (((struct {
+            u8 p[0x54];
+            u8 v[1];
+        } *) (temp_r4))
+            ->v[temp_r6] == 0) {
         func_020a6cf8(sp20, arg0 + 0x1B0);
         func_020a6cf8(sp14, temp_r6 + temp_r4 + 0x1C);
         func_020a2998(sp2C, sp20, sp14);

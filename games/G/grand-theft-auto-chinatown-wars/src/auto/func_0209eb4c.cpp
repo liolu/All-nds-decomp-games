@@ -6,7 +6,7 @@ struct VC0 {
     virtual void v();
 };
 extern "C" {
-M2C_UNK func_0209e6e4(...);                  
+M2C_UNK func_0209e6e4(...);
 extern M2C_UNK data_02161cf8;
 
 M2C_UNK **func_0209eb4c(M2C_UNK **arg0) {

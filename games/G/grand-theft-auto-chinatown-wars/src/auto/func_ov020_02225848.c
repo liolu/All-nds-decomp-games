@@ -21,9 +21,9 @@ s32 func_ov020_02225848(s32 arg0) {
     u32 temp_r6;
 
     func_020af2dc(arg0);
-    *(M2C_UNK *)arg0 = &data_ov020_02227a90;
+    *(M2C_UNK *) arg0 = &data_ov020_02227a90;
     func_020b8d1c(arg0 + 0x1C);
-    var_r4 = arg0 + 0x24;
+    var_r4  = arg0 + 0x24;
     temp_r6 = arg0 + 0x204;
     do {
         func_ov020_02225914(var_r4);

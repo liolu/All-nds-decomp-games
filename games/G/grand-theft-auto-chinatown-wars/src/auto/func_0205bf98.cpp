@@ -39,7 +39,7 @@ void func_0205bf98(s8 *arg0, s32 arg1) {
             var_r5 += 4;
         } while (var_r4 < 7U);
     }
-    ((VC0 *) ((s8 *)(arg0) + 0xF4))->v((s32) (sp0));
+    ((VC0 *) ((s8 *) (arg0) + 0xF4))->v((s32) (sp0));
     func_0205bbd0((s32) arg0, sp0);
 }
 }

@@ -1,11 +1,11 @@
 /* compiler: 2.0/sp1p6 -thumb */
 #include "m2c.h"
 extern "C" {
-M2C_UNK func_02016c74(...);                   
-s32 func_020a2a14(...);                  
-s32 func_020a74d8(...);                       
-M2C_UNK func_020abcc4(...);        
-s32 func_020b40f4(...);                       
+M2C_UNK func_02016c74(...);
+s32 func_020a2a14(...);
+s32 func_020a74d8(...);
+M2C_UNK func_020abcc4(...);
+s32 func_020b40f4(...);
 extern M2C_UNK data_021ec67c;
 
 s32 func_ov070_0222c388(s32 arg0) {
@@ -35,7 +35,7 @@ s32 func_ov070_0222c388(s32 arg0) {
     }
     func_020abcc4(sp20, &data_021ec67c);
     var_r4_2 = (s32) (0);
-    var_r5 = (s32) (0);
+    var_r5   = (s32) (0);
     if (func_020b40f4(sp20) > 0x3C) {
         func_020abcc4(sp18, &data_021ec67c);
         var_r4_2 = (s32) (1);

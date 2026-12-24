@@ -8,7 +8,7 @@ s32 func_0212f88c(void) {
     u32 temp_r0;
 
     temp_r0 = func_0212f83c();
-    var_r1 = 0;
+    var_r1  = 0;
     if (temp_r0 >= 0x1CU) {
         var_r1 = 3;
     } else if (temp_r0 >= 0x16U) {

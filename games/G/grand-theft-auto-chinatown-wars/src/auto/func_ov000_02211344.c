@@ -34,8 +34,11 @@ void func_ov000_02211344(void *arg0, s32 arg1) {
                             func_ov000_0221144c(var_r5);
                         }
                     } else if (func_ov000_02211570(var_r5) != 0) {
-                        func_020bfbb0(sp0, &data_ov000_0221c3f8, func_020a67ec(&data_ov000_0221c3f8, func_ov000_02211570(var_r5)));
-                        if ((func_ov000_0220a654(sp0) == 0) && (((func_ov000_02211570(var_r5) == 0x381) && (func_020b3980(&data_021ebff0, 2) != 0)) || (func_ov000_02211570(var_r5) != 0x381))) {
+                        func_020bfbb0(sp0, &data_ov000_0221c3f8,
+                                      func_020a67ec(&data_ov000_0221c3f8, func_ov000_02211570(var_r5)));
+                        if ((func_ov000_0220a654(sp0) == 0) &&
+                            (((func_ov000_02211570(var_r5) == 0x381) && (func_020b3980(&data_021ebff0, 2) != 0)) ||
+                             (func_ov000_02211570(var_r5) != 0x381))) {
                             if (func_020c1094(&data_021ebfe9) == 0) {
                                 func_ov000_02211574(arg0, func_020a6248(var_r5));
                             } else {

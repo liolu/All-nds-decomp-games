@@ -42,8 +42,9 @@ void func_02120678(void *arg0) {
     }
     temp_r0 = M2C_FIELD(arg0, s32 *, 0);
     if ((temp_r0 != -1) && (func_02111418(temp_r0) != 0)) {
-loop_9:
-        temp_r0_2 = func_02111290(M2C_FIELD(arg0, s32 *, 0), (s32) &data_021f3460, 0x200, 0, /* extra? */ sp14, /* extra? */ sp10);
+    loop_9:
+        temp_r0_2 =
+            func_02111290(M2C_FIELD(arg0, s32 *, 0), (s32) &data_021f3460, 0x200, 0, /* extra? */ sp14, /* extra? */ sp10);
         if (temp_r0_2 != -1) {
             func_02120a8c((s32) &data_021f3460, temp_r0_2, (s32) sp14);
             if (M2C_FIELD(arg0, s32 *, 0x10) != 4) {
@@ -75,11 +76,11 @@ loop_9:
         }
     }
     if ((M2C_FIELD(arg0, s32 *, 0x10) == 3) && ((u32) func_021115a8() > (u32) M2C_FIELD(arg0, u32 *, 0x2C))) {
-        M2C_FIELD(sp8, s8 *, 1) = 2;
-        temp_r3 = M2C_FIELD(arg0, u16 *, 0x34);
+        M2C_FIELD(sp8, s8 *, 1)  = 2;
+        temp_r3                  = M2C_FIELD(arg0, u16 *, 0x34);
         M2C_FIELD(sp8, s16 *, 2) = (s16) ((u8) ((s32) temp_r3 >> 8) | (0xFF00 & (temp_r3 << 8)));
         M2C_FIELD(sp8, s32 *, 4) = M2C_FIELD(arg0, s32 *, 0x30);
-        temp_r2 = M2C_FIELD(arg0, s32 *, 4);
+        temp_r2                  = M2C_FIELD(arg0, s32 *, 4);
         if (temp_r2 == -1) {
             func_021201a4((s32) arg0, 0, M2C_FIELD(arg0, s32 *, 0), (s32) sp8);
         } else {
@@ -91,7 +92,8 @@ loop_9:
     }
     if ((M2C_FIELD(arg0, s32 *, 0x10) == 5) && ((u32) func_021115a8() > (u32) M2C_FIELD(arg0, u32 *, 0x2C))) {
         if ((s32) M2C_FIELD(arg0, s32 *, 0x24) > (s32) M2C_FIELD(arg0, s32 *, 0x28)) {
-            M2C_FIELD(arg0, M2C_UNK (**)(s32, s32, void *, s32), 0x3C)(M2C_FIELD(arg0, s32 *, 0x44), M2C_FIELD(arg0, s32 *, 0x48), arg0 + 0x4C, M2C_FIELD(arg0, s32 *, 0x40));
+            M2C_FIELD(arg0, M2C_UNK(**)(s32, s32, void *, s32), 0x3C)(
+                M2C_FIELD(arg0, s32 *, 0x44), M2C_FIELD(arg0, s32 *, 0x48), arg0 + 0x4C, M2C_FIELD(arg0, s32 *, 0x40));
             if (M2C_FIELD(arg0, s32 *, 4) == -1) {
                 M2C_FIELD(arg0, s32 *, 0) = -1;
             }

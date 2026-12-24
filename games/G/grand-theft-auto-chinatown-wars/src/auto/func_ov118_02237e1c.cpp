@@ -12,10 +12,10 @@ struct VC0 {
     virtual void v(s32);
 };
 extern "C" {
-M2C_UNK func_02009640(...);                    
-M2C_UNK func_0206c1c4(...);                 
-M2C_UNK func_0206c220(...);                      
-M2C_UNK func_0206c3d4(...);                 
+M2C_UNK func_02009640(...);
+M2C_UNK func_0206c1c4(...);
+M2C_UNK func_0206c220(...);
+M2C_UNK func_0206c3d4(...);
 
 void func_ov118_02237e1c(s8 *arg0, s8 *arg1) {
     s32 temp_r0;

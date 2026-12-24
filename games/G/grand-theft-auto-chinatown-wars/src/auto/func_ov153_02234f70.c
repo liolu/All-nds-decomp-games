@@ -9,7 +9,7 @@ extern s32 data_027e02cc;
 void func_ov153_02234f70(void *arg0) {
     s32 temp_r0;
 
-    temp_r0 = func_01ff897c((data_027e02cc - M2C_FIELD(arg0, s32 *, 0x34)) << 0xC, 0xA);
+    temp_r0                      = func_01ff897c((data_027e02cc - M2C_FIELD(arg0, s32 *, 0x34)) << 0xC, 0xA);
     M2C_FIELD(arg0, s32 *, 0x54) = temp_r0;
     if (temp_r0 >= 0x1000) {
         M2C_FIELD(arg0, s32 *, 0x54) = 0x1000;

@@ -26,7 +26,7 @@ void func_0200d6c0(s8 *arg0) {
     if (temp_r1 != 0) {
         func_0200cbb4((s32) &data_02172a38, temp_r1);
     }
-    temp_r0 = (s8 *) ((s8 *) func_020f8a68((s32) &data_021efbf4, 0xF));
+    temp_r0                      = (s8 *) ((s8 *) func_020f8a68((s32) &data_021efbf4, 0xF));
     M2C_FIELD(arg0, s32 *, 0x10) = (s32) ((s32) M2C_FIELD(temp_r0, s32 *, 0x10));
     M2C_FIELD(arg0, s32 *, 0x14) = (s32) ((s32) M2C_FIELD(temp_r0, s32 *, 0x14));
     ((VC0 *) (arg0))->v();

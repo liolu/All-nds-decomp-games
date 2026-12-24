@@ -13,7 +13,7 @@ void func_0201d6d0(s32 arg0, s32 arg1) {
     var_r2 = 0;
     var_r3 = arg0;
 loop_1:
-    temp_r0 = *(M2C_UNK *)var_r3;
+    temp_r0 = *(M2C_UNK *) var_r3;
     if ((temp_r0 != NULL) && (arg1 == *temp_r0)) {
         temp_r6 = var_r2 * 4;
         temp_r4 = *(s32 *) ((s8 *) arg0 + temp_r6);
@@ -22,7 +22,7 @@ loop_1:
             func_02001870(temp_r4);
         }
         *(s32 *) ((s8 *) arg0 + temp_r6) = 0;
-        M2C_FIELD(arg0, u8 *, 0x20) = (u8) (M2C_FIELD(arg0, u8 *, 0x20) - 1);
+        M2C_FIELD(arg0, u8 *, 0x20)      = (u8) (M2C_FIELD(arg0, u8 *, 0x20) - 1);
         return;
     }
     var_r2 += 1;

@@ -16,6 +16,8 @@ void func_ov001_02207998(s32 arg0) {
         data_ov001_0221d87c ^= 1;
         func_ov001_02211290(8);
         temp_r3 = data_ov001_0221d87c * 8;
-        func_ov001_022045e0((s32) *(u16 *) ((s8 *) &data_ov001_02219266 + temp_r3), (s32) *(u16 *) ((s8 *) &data_ov001_0221926a + temp_r3), (s32) *(u16 *) ((s8 *) &data_ov001_02219268 + temp_r3), (s32) *(u16 *) ((s8 *) &data_ov001_0221926c + temp_r3));
+        func_ov001_022045e0(
+            (s32) * (u16 *) ((s8 *) &data_ov001_02219266 + temp_r3), (s32) * (u16 *) ((s8 *) &data_ov001_0221926a + temp_r3),
+            (s32) * (u16 *) ((s8 *) &data_ov001_02219268 + temp_r3), (s32) * (u16 *) ((s8 *) &data_ov001_0221926c + temp_r3));
     }
 }

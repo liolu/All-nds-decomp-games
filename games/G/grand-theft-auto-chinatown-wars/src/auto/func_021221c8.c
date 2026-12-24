@@ -7,7 +7,7 @@ void *func_021221c8(void *arg0) {
 
     temp_r2 = M2C_FIELD(arg0, void **, 0);
     if (temp_r2 != NULL) {
-        temp_r1 = M2C_FIELD(temp_r2, void **, 0x24);
+        temp_r1                     = M2C_FIELD(temp_r2, void **, 0x24);
         M2C_FIELD(arg0, void **, 0) = temp_r1;
         if (temp_r1 == NULL) {
             M2C_FIELD(arg0, s32 *, 4) = 0;

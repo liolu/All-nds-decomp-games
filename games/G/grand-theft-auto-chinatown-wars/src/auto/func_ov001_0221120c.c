@@ -15,7 +15,7 @@ extern M2C_UNK func_ov001_022112e8;
 void func_ov001_0221120c(void) {
     M2C_UNK sp0;
 
-    data_ov001_0221d928 = func_ov001_022157c4(0xA0, 4);
+    data_ov001_0221d928                         = func_ov001_022157c4(0xA0, 4);
     M2C_FIELD(data_ov001_0221d928, s32 *, 0x98) = func_ov001_0221463c(&data_ov001_0221a670, &sp0, 0x20);
     func_02131428();
     func_02131d90(data_ov001_0221d928, M2C_FIELD(data_ov001_0221d928, s32 *, 0x98));

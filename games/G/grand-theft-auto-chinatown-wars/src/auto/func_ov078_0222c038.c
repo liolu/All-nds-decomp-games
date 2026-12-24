@@ -10,5 +10,5 @@ void func_ov078_0222c038(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32
     func_02001c54(arg0 + 0x44, arg4);
     M2C_FIELD(arg0, s32 *, 0x54) = arg2;
     M2C_FIELD(arg0, s32 *, 0x58) = arg5;
-    M2C_FIELD(arg0, s8 *, 0x50) = 0;
+    M2C_FIELD(arg0, s8 *, 0x50)  = 0;
 }

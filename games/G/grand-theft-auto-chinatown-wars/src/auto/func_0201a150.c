@@ -13,7 +13,7 @@ void func_0201a150(void *arg0) {
     temp_r4 = func_0201916c();
     if ((func_0201d714(func_0201d558(), 1) != 0) && !(2 & temp_r4)) {
         func_0201d6d0(func_0201d558(), 1);
-        temp_r2 = M2C_FIELD(arg0, M2C_UNK (**)(s32), 0x8B8);
+        temp_r2 = M2C_FIELD(arg0, M2C_UNK(**)(s32), 0x8B8);
         if ((temp_r2 != NULL) && (M2C_FIELD(arg0, u8 *, 0x92D) == 0)) {
             temp_r2(M2C_FIELD(arg0, s32 *, 0x8BC));
         }

@@ -3,11 +3,11 @@
 
 s32 func_ov006_02222218(s32 arg0, s32 arg1) {
     switch (arg1) {                                 /* irregular */
-    case 0:
-        return 0x25E;
-    case 1:
-        return 0x25F;
-    default:
-        return 0;
+        case 0:
+            return 0x25E;
+        case 1:
+            return 0x25F;
+        default:
+            return 0;
     }
 }

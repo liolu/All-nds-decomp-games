@@ -4,25 +4,28 @@ struct VC0 {
     virtual void v();
 };
 extern "C" {
-typedef struct { s32 a; s32 b; } PAIR8;
-M2C_UNK _s32_div_f(...);                       
-M2C_UNK func_01fff558(...); 
-M2C_UNK func_02001960(...);        
-M2C_UNK func_02001970(...);              
-M2C_UNK func_02002a58(...);                   
-s32 func_020a1590(...);            
-s32 func_020a15a0(...);            
-M2C_UNK func_020a1984(...);                   
-M2C_UNK func_020a2990(...);        
-M2C_UNK func_020a2998(...); 
-M2C_UNK func_020a3818(...);           
-M2C_UNK func_020a6cf8(...);        
-M2C_UNK func_020a72ac(...);              
-s32 func_020a74d8(...);                       
-s32 func_020a74f0(...);                       
-M2C_UNK func_020af454(...);                            
-M2C_UNK func_020b61e8(...);   
-M2C_UNK func_ov050_022243ec(...);           
+typedef struct {
+    s32 a;
+    s32 b;
+} PAIR8;
+M2C_UNK _s32_div_f(...);
+M2C_UNK func_01fff558(...);
+M2C_UNK func_02001960(...);
+M2C_UNK func_02001970(...);
+M2C_UNK func_02002a58(...);
+s32 func_020a1590(...);
+s32 func_020a15a0(...);
+M2C_UNK func_020a1984(...);
+M2C_UNK func_020a2990(...);
+M2C_UNK func_020a2998(...);
+M2C_UNK func_020a3818(...);
+M2C_UNK func_020a6cf8(...);
+M2C_UNK func_020a72ac(...);
+s32 func_020a74d8(...);
+s32 func_020a74f0(...);
+M2C_UNK func_020af454(...);
+M2C_UNK func_020b61e8(...);
+M2C_UNK func_ov050_022243ec(...);
 extern M2C_UNK data_021ebfe2;
 extern M2C_UNK data_021ec67c;
 extern M2C_UNK data_ov050_0222accc;
@@ -87,7 +90,7 @@ void func_ov050_0222426c(s8 *arg0) {
         do {
             temp_r2 = (s32) (M2C_FIELD(arg0, s32 *, 0x1C));
             if (M2C_FIELD((arg0 + temp_r2), u8 *, 0x21) == 0) {
-                func_020a3818(sp24, (M2C_UNK *)((s8 *)&data_ov050_0222accc + (0xC * temp_r2)));
+                func_020a3818(sp24, (M2C_UNK *) ((s8 *) &data_ov050_0222accc + (0xC * temp_r2)));
                 func_020a6cf8(sp30, &data_021ec67c);
                 func_020a2998(sp3C, sp30, sp24);
                 func_020a2990(sp14, sp3C);

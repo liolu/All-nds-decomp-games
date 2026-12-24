@@ -41,17 +41,20 @@ struct VC0 {
     virtual void d37();
     virtual void d38();
     virtual void d39();
-    virtual void * v();
+    virtual void *v();
 };
 extern "C" {
 s32 func_020f5240(...);
-typedef struct { u8 f : 4; } BF_u8_0_4;
+typedef struct {
+    u8 f : 4;
+} BF_u8_0_4;
 
 s8 *func_020e8c90(s8 *arg0) {
     s8 *temp_r1;
 
     temp_r1 = (s8 *) (arg0 + 0x380);
-    if ((((((BF_u8_0_4 *) ((s8 *) (temp_r1) + (0x11)))->f) | ((u32) (M2C_FIELD(temp_r1, u8 *, 0x10) << 0x18) >> 0x1C)) & 1) && !((((BF_u8_0_4 *) ((s8 *) (arg0) + (0x391)))->f) & 1)) {
+    if ((((((BF_u8_0_4 *) ((s8 *) (temp_r1) + (0x11)))->f) | ((u32) (M2C_FIELD(temp_r1, u8 *, 0x10) << 0x18) >> 0x1C)) & 1) &&
+        !((((BF_u8_0_4 *) ((s8 *) (arg0) + (0x391)))->f) & 1)) {
         return (s8 *) (((VC0 *) ((s8 **) func_020f5240((s32) temp_r1, 0)))->v());
     }
     return (s8 *) (arg0 + 0x394);

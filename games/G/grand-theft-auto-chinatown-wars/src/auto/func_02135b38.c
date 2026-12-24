@@ -10,7 +10,7 @@ s32 func_02135b38(void *arg0, s32 *arg1, s32 arg2) {
 
     sp0 = func_021366d4();
     if (M2C_FIELD(arg0, s32 *, 0x1C) == 0) {
-loop_2:
+    loop_2:
         if (!(arg2 & 1)) {
             func_021366e8(sp0);
             return 0;

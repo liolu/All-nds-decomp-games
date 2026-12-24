@@ -16,6 +16,6 @@ void func_ov001_02214c98(void *arg0, s32 arg1) {
         func_02136a60();
     }
     M2C_FIELD((arg0 + (M2C_FIELD(arg0, u8 *, 3) * 4)), s32 *, 4) = arg1;
-    M2C_FIELD(arg0, u8 *, 3) = temp_r0;
+    M2C_FIELD(arg0, u8 *, 3)                                     = temp_r0;
     func_02134d50(temp_r7);
 }

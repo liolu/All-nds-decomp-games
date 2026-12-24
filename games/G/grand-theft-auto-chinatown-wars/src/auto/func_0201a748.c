@@ -17,9 +17,9 @@ extern M2C_UNK func_0201b2f0;
 void func_0201a748(void *arg0) {
     s32 temp_r4;
 
-    M2C_FIELD(arg0, s8 *, 4) = 0;
-    temp_r4 = func_02001420(&data_021eada0, 0x700, 0x20);
-    M2C_FIELD(arg0, s32 *, 8) = func_02110264();
+    M2C_FIELD(arg0, s8 *, 4)     = 0;
+    temp_r4                      = func_02001420(&data_021eada0, 0x700, 0x20);
+    M2C_FIELD(arg0, s32 *, 8)    = func_02110264();
     M2C_FIELD(arg0, s8 *, 0xEC1) = 0;
     func_02001498(&data_021eada0, temp_r4);
     func_02100708(&func_0201b2bc, &func_0201b2f0);

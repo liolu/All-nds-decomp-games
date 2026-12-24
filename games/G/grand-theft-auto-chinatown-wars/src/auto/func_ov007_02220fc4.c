@@ -28,10 +28,10 @@ void func_ov007_02220fc4(void *arg0) {
     func_02001880(temp_r0);
     func_020b8d74(arg0 + 0x74, M2C_FIELD(arg0, s32 *, 0x2FB4));
     func_020b8d74(arg0 + 0x7C, M2C_FIELD(arg0, s32 *, 0x2FB0));
-    M2C_FIELD(arg0, s32 *, 0x84) = (s32) M2C_FIELD(arg0, s32 *, 0x2FAC);
-    var_r4 = &data_027e06f8;
+    M2C_FIELD(arg0, s32 *, 0x84)  = (s32) M2C_FIELD(arg0, s32 *, 0x2FAC);
+    var_r4                        = &data_027e06f8;
     M2C_FIELD(arg0, u8 *, 0x2FD1) = (u8) M2C_FIELD(arg0, u8 *, 0x2FA1);
-    var_r6 = 0;
+    var_r6                        = 0;
     do {
         temp_r0_2 = *var_r4;
         if (temp_r0_2 != 0) {

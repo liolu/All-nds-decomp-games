@@ -95,13 +95,13 @@ s8 **func_02033aa4(s8 *arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4) {
     s8 **var_r4;
 
     var_r4 = (s8 **) (saved_reg_r4);
-    sp4 = (s32) (arg2);
-    sp8 = (s32) (arg3);
+    sp4    = (s32) (arg2);
+    sp8    = (s32) (arg3);
     if ((arg1 != 3) || (func_020506ac() != 0)) {
         M2C_FIELD(arg0, u8 *, 0x221) = (u8) (0xF0U);
     }
     M2C_FIELD(arg0, u8 *, 0x221) = (u8) ((u8) (M2C_FIELD(arg0, u8 *, 0x221) + (1 << M2C_FIELD(arg0, u8 *, 0x40))));
-    var_r6 = (s32) (0);
+    var_r6                       = (s32) (0);
     if (func_020506ac() != 0) {
         var_r2 = (s32) (7);
     } else {
@@ -117,7 +117,7 @@ s8 **func_02033aa4(s8 *arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4) {
     }
     if (var_r6 != 0) {
         M2C_FIELD(arg0, u8 *, 0x221) = (u8) (0U);
-        var_r4 = (s8 **) ((s8 **) func_020443c4((s32) arg0, arg1, sp4, sp8, (s32) arg4));
+        var_r4                       = (s8 **) ((s8 **) func_020443c4((s32) arg0, arg1, sp4, sp8, (s32) arg4));
     }
     if ((var_r4 != 0) && (func_02044714(M2C_FIELD(var_r4, s32 *, 0x7C)) != 0)) {
         return (s8 **) (NULL);

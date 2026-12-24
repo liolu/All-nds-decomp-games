@@ -44,11 +44,11 @@ void func_ov108_02228ad4(s32 arg0) {
     s32 var_r4;
     s32 var_r4_2;
 
-    sp10 = arg0;
+    sp10   = arg0;
     var_r7 = &data_ov108_0222d43c;
     var_r6 = &data_ov108_0222d2ac;
     var_r4 = 0;
-    sp10 = arg0 + 0x2C;
+    sp10   = arg0 + 0x2C;
     do {
         func_ov108_02227778(sp44, sp10);
         func_020a3818(sp7C, var_r7);

@@ -48,7 +48,7 @@ void func_ov065_022225c0(s32 arg0) {
     if (func_020aa570(arg0 + 0x24) != 0) {
         func_020aa438(arg0 + 0x24);
     }
-    var_r4 = (s32) (0);
+    var_r4  = (s32) (0);
     temp_r6 = (s32) (arg0 + 0x70);
     temp_r7 = (s32) (arg0 + 0x34);
     do {
@@ -66,7 +66,7 @@ void func_ov065_022225c0(s32 arg0) {
         }
         var_r4 += 1;
     } while (var_r4 < 3);
-    var_r4_2 = (s32) (0);
+    var_r4_2  = (s32) (0);
     temp_r6_2 = (s32) (arg0 + 0x94);
     do {
         func_ov065_02222704((s32) sp0, func_ov065_02222710(temp_r6_2, var_r4_2));

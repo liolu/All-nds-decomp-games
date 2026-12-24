@@ -1,9 +1,9 @@
 /* compiler: 2.0/sp1p6 -thumb */
 #include "m2c.h"
 extern "C" {
-M2C_UNK func_02001ff8(...);                   
-M2C_UNK func_020a2990(...);              
-M2C_UNK func_020a2998(...);   
+M2C_UNK func_02001ff8(...);
+M2C_UNK func_020a2990(...);
+M2C_UNK func_020a2998(...);
 
 void func_ov083_02223a88(s32 arg0, s32 arg1, s32 arg2) {
     s32 spC[3];

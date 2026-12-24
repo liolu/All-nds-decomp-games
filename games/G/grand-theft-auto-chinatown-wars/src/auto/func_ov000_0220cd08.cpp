@@ -14,8 +14,8 @@ void func_ov000_0220cd08(s8 *arg0, s8 arg1, s8 arg2, s8 arg3) {
     M2C_FIELD(arg0, s8 *, 0x7F8) = (s8) (arg1);
     M2C_FIELD(arg0, s8 *, 0x7FA) = (s8) (arg2);
     M2C_FIELD(arg0, s8 *, 0x7F9) = (s8) (arg3);
-    var_r2 = (s32) (0);
-    var_r3 = (s8 *) (arg0);
+    var_r2                       = (s32) (0);
+    var_r3                       = (s8 *) (arg0);
     do {
         var_r2 += 1;
         M2C_FIELD(var_r3, s32 *, 0x7FC) = (s32) (-1);

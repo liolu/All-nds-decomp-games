@@ -7,5 +7,5 @@ u16 func_0213d318(void) {
     if (func_0213cd24() != 0) {
         return 0x8000U;
     }
-    return *(u16 *)0x027FFCFA;
+    return *(u16 *) 0x027FFCFA;
 }

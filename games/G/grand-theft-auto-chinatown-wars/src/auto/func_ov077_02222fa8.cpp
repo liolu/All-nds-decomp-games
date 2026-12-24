@@ -4,24 +4,27 @@ struct VC0 {
     virtual void v();
 };
 extern "C" {
-typedef struct { s32 a; s32 b; } PAIR8;
-M2C_UNK func_01fff558(...); 
-M2C_UNK func_02002008(...);              
-M2C_UNK func_02002a58(...);                   
-M2C_UNK func_020a2660(...);                   
-s32 func_020a74d8(...);                                
-M2C_UNK func_020a75c0(...);           
-M2C_UNK func_020a7600(...); 
-s32 func_020aa570(...);                          
-M2C_UNK func_020ac32c(...);               
-M2C_UNK func_020b400c(...);        
-M2C_UNK func_020b7d30(...);                 
-M2C_UNK func_020b8548(...);      
-M2C_UNK func_020b89f4(...);                      
-M2C_UNK func_020b8b88(...);                 
-M2C_UNK func_020b8b98(...);           
-s32 func_ov077_02221be8(...);               
-s32 func_ov077_02223210(...);                    
+typedef struct {
+    s32 a;
+    s32 b;
+} PAIR8;
+M2C_UNK func_01fff558(...);
+M2C_UNK func_02002008(...);
+M2C_UNK func_02002a58(...);
+M2C_UNK func_020a2660(...);
+s32 func_020a74d8(...);
+M2C_UNK func_020a75c0(...);
+M2C_UNK func_020a7600(...);
+s32 func_020aa570(...);
+M2C_UNK func_020ac32c(...);
+M2C_UNK func_020b400c(...);
+M2C_UNK func_020b7d30(...);
+M2C_UNK func_020b8548(...);
+M2C_UNK func_020b89f4(...);
+M2C_UNK func_020b8b88(...);
+M2C_UNK func_020b8b98(...);
+s32 func_ov077_02221be8(...);
+s32 func_ov077_02223210(...);
 extern M2C_UNK data_021ec67c;
 extern M2C_UNK data_ov077_022270b0;
 extern M2C_UNK data_ov077_022270b8;
@@ -58,7 +61,7 @@ void func_ov077_02222fa8(s8 *arg0) {
         func_01fff558(sp0, arg0, *(PAIR8 *) (&data_ov077_022270b0));
         func_020b8b98(arg0 + 0x1C, sp0);
         func_02002a58(sp0);
-        var_r4 = (s32) (0);
+        var_r4  = (s32) (0);
         temp_r5 = (s8 *) (arg0 + 0x2C);
         do {
             func_ov077_02221be8(temp_r5, var_r4);

@@ -89,7 +89,7 @@ void func_02032454(s8 *arg0, s8 *arg1) {
                 goto block_6;
             }
         } else {
-block_6:
+        block_6:
             func_020214d8((s32) arg1, 1);
         }
     }

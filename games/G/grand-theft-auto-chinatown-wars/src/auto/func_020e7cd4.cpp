@@ -30,7 +30,11 @@ s32 func_020e7cd4(s8 *arg0, s32 arg1) {
         }
         if (var_r2 != 0) {
             (*(s32 *) sp0) = M2C_FIELD(arg0, s32 *, 0x48);
-            if (func_020c2ccc(M2C_FIELD(*(s32 *) ((s8 *) &data_027e06f8 + (((u32) (M2C_FIELD(arg0, s32 *, 0x3D4) * 2) >> 0x1E) * 4)), s32 *, 0xDE8), (s32) (arg0 + 0x30), (s32) sp0) & 2) {
+            if (func_020c2ccc(
+                    M2C_FIELD(*(s32 *) ((s8 *) &data_027e06f8 + (((u32) (M2C_FIELD(arg0, s32 *, 0x3D4) * 2) >> 0x1E) * 4)),
+                              s32 *, 0xDE8),
+                    (s32) (arg0 + 0x30), (s32) sp0) &
+                2) {
                 var_r2 = (s32) (1);
             } else {
                 var_r2 = (s32) (0);
@@ -39,15 +43,20 @@ s32 func_020e7cd4(s8 *arg0, s32 arg1) {
     } else {
         var_r2 = (s32) (1);
     }
-    if ((((u32) (M2C_FIELD(arg0, s32 *, 0x3D4) << 0x11) >> 0x1F) == 0) && (M2C_FIELD(arg0, u8 *, 0x418) != 0) && (var_r2 != 0) && (((((VC1 *) (arg0))->v() - 0x34) != 0) || (((u32) (M2C_FIELD(arg0, s32 *, 0x44) << 0x1E) >> 0x1F) != 0))) {
+    if ((((u32) (M2C_FIELD(arg0, s32 *, 0x3D4) << 0x11) >> 0x1F) == 0) && (M2C_FIELD(arg0, u8 *, 0x418) != 0) &&
+        (var_r2 != 0) &&
+        (((((VC1 *) (arg0))->v() - 0x34) != 0) || (((u32) (M2C_FIELD(arg0, s32 *, 0x44) << 0x1E) >> 0x1F) != 0))) {
         if ((u32) (((VC0 *) (arg0))->v() - 0x2A) <= 2U) {
             var_r0 = (s32) (1);
         } else {
             var_r0 = (s32) (0);
         }
-        if ((var_r0 == 0) && (func_020e6868((s32) arg0, *(s32 *) ((s8 *) &data_027e06f8 + (((u32) (M2C_FIELD(arg0, s32 *, 0x3D4) * 2) >> 0x1E) * 4))) != 0)) {
+        if ((var_r0 == 0) &&
+            (func_020e6868((s32) arg0, *(s32 *) ((s8 *) &data_027e06f8 +
+                                                 (((u32) (M2C_FIELD(arg0, s32 *, 0x3D4) * 2) >> 0x1E) * 4))) != 0)) {
             func_020e7a04((s32) arg0, 1);
-            func_02037710(*(s32 *) ((s8 *) &data_027e06f8 + (((u32) (M2C_FIELD(arg0, s32 *, 0x3D4) * 2) >> 0x1E) * 4)), (s32) arg0);
+            func_02037710(*(s32 *) ((s8 *) &data_027e06f8 + (((u32) (M2C_FIELD(arg0, s32 *, 0x3D4) * 2) >> 0x1E) * 4)),
+                          (s32) arg0);
             return (s32) (1);
         }
     }

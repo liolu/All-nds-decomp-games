@@ -37,6 +37,6 @@ block_6:
     if (temp_r0 == -1) {
         func_021236f4(arg0, var_r6);
     }
-    M2C_FIELD(arg0, M2C_UNK (**)(void *, s32, s32, s32), 0x488)(arg0, 1, var_r6, M2C_FIELD(arg0, s32 *, 0x494));
+    M2C_FIELD(arg0, M2C_UNK(**)(void *, s32, s32, s32), 0x488)(arg0, 1, var_r6, M2C_FIELD(arg0, s32 *, 0x494));
     return 0;
 }

@@ -9,8 +9,8 @@ s32 func_02005630(u16 *arg0, u16 *arg1) {
     u32 temp_r6;
     u32 var_r2;
 
-    var_r4 = arg1;
-    var_r5 = arg0;
+    var_r4  = arg1;
+    var_r5  = arg0;
     temp_r6 = func_0200566c();
     if (temp_r6 != func_0200566c(var_r4)) {
         return 0;

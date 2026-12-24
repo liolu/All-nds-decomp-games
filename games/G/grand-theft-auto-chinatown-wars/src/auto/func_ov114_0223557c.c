@@ -46,7 +46,7 @@ void func_ov114_0223557c(void *arg0) {
     temp_r0 = M2C_FIELD(arg0, void ***, 0x1EC);
     if (temp_r0 != NULL) {
         if (temp_r0 != NULL) {
-            M2C_FIELD(*temp_r0, M2C_UNK (**)(), 4)(temp_r0);
+            M2C_FIELD(*temp_r0, M2C_UNK(**)(), 4)(temp_r0);
         }
         M2C_FIELD(arg0, void ***, 0x1EC) = NULL;
     }
@@ -88,7 +88,7 @@ void func_ov114_0223557c(void *arg0) {
         func_02004948(temp_r4);
     }
     M2C_FIELD(arg0, s32 *, 0x90) = 0;
-    temp_r4_2 = M2C_FIELD(arg0, s32 *, 0x214);
+    temp_r4_2                    = M2C_FIELD(arg0, s32 *, 0x214);
     if (temp_r4_2 != 0) {
         if (temp_r4_2 != 0) {
             func_0200bda4(temp_r4_2);

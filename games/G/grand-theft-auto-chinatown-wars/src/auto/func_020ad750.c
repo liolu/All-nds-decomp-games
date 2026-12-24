@@ -27,9 +27,9 @@ void func_020ad750(void) {
         return;
     }
     func_020a6a8c(sp0);
-    (*(s32 * *) sp0) = &data_0215a888;
-    (*(s32 * *) sp0) = &data_02161b1c;
-    (*(s32 * *) sp0) = &data_02161b10;
+    (*(s32 **) sp0) = &data_0215a888;
+    (*(s32 **) sp0) = &data_02161b1c;
+    (*(s32 **) sp0) = &data_02161b10;
     func_020ad894(&data_021ec684, sp0);
     func_020a6c10(sp0);
 }

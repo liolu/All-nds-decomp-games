@@ -31,7 +31,8 @@ void func_02107934(void) {
         }
         temp_r7 = func_021095c4();
         temp_r4 = func_02102d4c(M2C_FIELD(func_021095c4(), s32 *, 0x20C));
-        M2C_FIELD(temp_r7, M2C_UNK (**)(s32, s32, s32, s32, s32, s32), 0x464)(0, 1, var_r6, var_r5, temp_r4, M2C_FIELD(func_021095c4(), s32 *, 0x468));
+        M2C_FIELD(temp_r7, M2C_UNK(**)(s32, s32, s32, s32, s32, s32), 0x464)(0, 1, var_r6, var_r5, temp_r4,
+                                                                             M2C_FIELD(func_021095c4(), s32 *, 0x468));
         M2C_FIELD(func_021095c4(), s8 *, 0x1A9) = 0;
     }
 }

@@ -16,13 +16,13 @@ void *func_02008450(void *arg0) {
     func_0200c724(arg0 + 0x8CC);
     func_0200c724(arg0 + 0x944);
     func_0200c724(arg0 + 0x9BC);
-    var_r5 = 0;
+    var_r5                       = 0;
     M2C_FIELD(arg0, s8 *, 0xA34) = 0;
     do {
-        temp_r2 = arg0 + (var_r5 * 4);
-        M2C_FIELD(temp_r2, s32 *, 4) = 0;
+        temp_r2                          = arg0 + (var_r5 * 4);
+        M2C_FIELD(temp_r2, s32 *, 4)     = 0;
         M2C_FIELD(temp_r2, s32 *, 0x42C) = 0;
-        M2C_FIELD(temp_r2, s32 *, 0x14) = 0;
+        M2C_FIELD(temp_r2, s32 *, 0x14)  = 0;
         M2C_FIELD(temp_r2, s32 *, 0x43C) = 0;
         var_r5 += 1;
     } while ((u32) var_r5 < 4U);

@@ -1,12 +1,12 @@
 /* compiler: 2.0/sp1p6 -thumb */
 #include "m2c.h"
 extern "C" {
-M2C_UNK func_020b01b8(...);                   
-M2C_UNK func_ov070_02226214(...);                   
-M2C_UNK func_ov070_02226380(...);                      
-M2C_UNK func_ov070_02227fec(...);        
-M2C_UNK func_ov070_022296c8(...);              
-M2C_UNK func_ov070_022297a8(...); 
+M2C_UNK func_020b01b8(...);
+M2C_UNK func_ov070_02226214(...);
+M2C_UNK func_ov070_02226380(...);
+M2C_UNK func_ov070_02227fec(...);
+M2C_UNK func_ov070_022296c8(...);
+M2C_UNK func_ov070_022297a8(...);
 
 void func_ov070_0222972c(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8) {
     s32 sp20[2];
@@ -19,11 +19,11 @@ void func_ov070_0222972c(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 a
     s32 var_r6;
     s32 var_r7;
 
-    sp14 = (s32) (arg1);
+    sp14   = (s32) (arg1);
     var_r7 = (s32) (arg4);
-    sp10 = (s32) (arg0);
-    sp18 = (s32) (arg2);
-    sp1C = (s32) (arg3);
+    sp10   = (s32) (arg0);
+    sp18   = (s32) (arg2);
+    sp1C   = (s32) (arg3);
     func_ov070_02226380(arg0);
     if (var_r7 > 4) {
         var_r7 = (s32) (4);

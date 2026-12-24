@@ -1,26 +1,29 @@
 /* compiler: 2.0/sp1p6 -thumb */
 #include "m2c.h"
 extern "C" {
-M2C_UNK func_01fff558(...); 
-M2C_UNK func_02002a58(...);                   
-M2C_UNK func_020a2a74(...);                   
-M2C_UNK func_020b01b8(...);                   
-M2C_UNK func_020b61e8(...);   
-s32 func_020b7774(...);                        
-s32 func_ov074_022245ac(...);                          
-s32 func_ov074_02226034(...);                          
-s32 func_ov074_022299b8(...);               
-s32 func_ov074_022299c0(...);                    
-M2C_UNK func_ov074_0222a3c0(...);     
-s32 func_ov074_0222a408(...); 
-M2C_UNK func_ov074_0222a634(...);                      
-M2C_UNK func_ov074_0222a638(...);                
-M2C_UNK func_ov074_0222a640(...);     
-s32 func_ov074_0222a64c(...); 
+M2C_UNK func_01fff558(...);
+M2C_UNK func_02002a58(...);
+M2C_UNK func_020a2a74(...);
+M2C_UNK func_020b01b8(...);
+M2C_UNK func_020b61e8(...);
+s32 func_020b7774(...);
+s32 func_ov074_022245ac(...);
+s32 func_ov074_02226034(...);
+s32 func_ov074_022299b8(...);
+s32 func_ov074_022299c0(...);
+M2C_UNK func_ov074_0222a3c0(...);
+s32 func_ov074_0222a408(...);
+M2C_UNK func_ov074_0222a634(...);
+M2C_UNK func_ov074_0222a638(...);
+M2C_UNK func_ov074_0222a640(...);
+s32 func_ov074_0222a64c(...);
 extern M2C_UNK data_021ebfe2;
 extern M2C_UNK data_ov074_0222e698;
 
-typedef struct { s32 a; s32 b; } PAIR8;
+typedef struct {
+    s32 a;
+    s32 b;
+} PAIR8;
 void func_ov074_0222a25c(s8 *arg0) {
     s32 sp14[2];
     s32 spC[2];
@@ -60,7 +63,7 @@ void func_ov074_0222a25c(s8 *arg0) {
         }
         var_r5_2 = (s32) (0);
         if (func_ov074_022299c0(arg0 + 0x9B0) > 0) {
-loop_12:
+        loop_12:
             func_ov074_022299b8(arg0 + 0x9B0, var_r5_2);
             if (func_ov074_02226034() == 0) {
                 func_ov074_0222a638(arg0);
@@ -77,13 +80,13 @@ loop_12:
                 func_020a2a74(sp0);
                 func_020b01b8(sp4);
                 if (temp_r7 != 0) {
-                    temp_r5_2 = (s32) (func_ov074_022245ac());
+                    temp_r5_2                     = (s32) (func_ov074_022245ac());
                     M2C_FIELD(arg0, s32 *, 0xAA0) = (s32) ((s32) (temp_r5_2 + func_020b7774(0x1E, 0x3C)));
                     return;
                 }
                 goto block_18;
             }
-block_18:
+        block_18:
             var_r5_2 += 1;
             if (var_r5_2 >= func_ov074_022299c0(arg0 + 0x9B0)) {
 

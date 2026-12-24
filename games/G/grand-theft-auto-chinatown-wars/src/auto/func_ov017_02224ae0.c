@@ -31,19 +31,23 @@ s32 func_ov017_02224ae0(void *arg0) {
         if (func_ov017_02220fa8() != 0) {
             temp_r5 = func_ov017_02223f08(&data_ov017_022277cc, M2C_FIELD(arg0, s32 *, 0x4C));
             if (temp_r5 < func_ov017_022221c4(&data_ov017_022277cc, M2C_FIELD(arg0, s32 *, 0x4C))) {
-                func_ov017_02221f2c(func_ov017_02223f08(&data_ov017_022277cc, M2C_FIELD(arg0, s32 *, 0x4C)), &sp30, &sp2C, &sp28, &sp24, &sp20);
+                func_ov017_02221f2c(func_ov017_02223f08(&data_ov017_022277cc, M2C_FIELD(arg0, s32 *, 0x4C)), &sp30, &sp2C,
+                                    &sp28, &sp24, &sp20);
                 func_ov017_022223a0(arg0 + 0xB0, 0x17, 0x4CB, 0x70, sp30, sp2C, sp28, sp24, sp20, 0, 0x2FF, 0);
             } else {
-                func_ov017_02221f2c(func_ov017_022221c4(&data_ov017_022277cc, M2C_FIELD(arg0, s32 *, 0x4C)), &sp30, &sp2C, &sp28, &sp24, &sp20);
+                func_ov017_02221f2c(func_ov017_022221c4(&data_ov017_022277cc, M2C_FIELD(arg0, s32 *, 0x4C)), &sp30, &sp2C,
+                                    &sp28, &sp24, &sp20);
                 func_ov017_022223a0(arg0 + 0xB0, 0x17, 0x4CA, 0x70, sp30, sp2C, sp28, sp24, sp20, 0, 0x2FF, 0);
             }
         } else {
-            func_ov017_02221f2c(func_ov017_022221c4(&data_ov017_022277cc, M2C_FIELD(arg0, s32 *, 0x4C)), &sp30, &sp2C, &sp28, &sp24, &sp20);
+            func_ov017_02221f2c(func_ov017_022221c4(&data_ov017_022277cc, M2C_FIELD(arg0, s32 *, 0x4C)), &sp30, &sp2C, &sp28,
+                                &sp24, &sp20);
             func_ov017_022223a0(arg0 + 0xB0, 0x17, 0x4CA, 0x70, sp30, sp2C, sp28, sp24, sp20, 0, 0x2FF, 0);
         }
         func_ov017_02224cc0(&data_ov017_022277cc, M2C_FIELD(arg0, s32 *, 0x4C));
         if (func_ov017_02220fa8() != 0) {
-            func_ov017_02221f2c(func_ov017_02224cc0(&data_ov017_022277cc, M2C_FIELD(arg0, s32 *, 0x4C)), &sp30, &sp2C, &sp28, &sp24, &sp20);
+            func_ov017_02221f2c(func_ov017_02224cc0(&data_ov017_022277cc, M2C_FIELD(arg0, s32 *, 0x4C)), &sp30, &sp2C, &sp28,
+                                &sp24, &sp20);
             func_ov017_022223a0(arg0 + 0xFC, 0x17, 0x4C9, 0x7C, sp30, sp2C, sp28, sp24, sp20, 0, 0x2FF, 0);
         }
     }

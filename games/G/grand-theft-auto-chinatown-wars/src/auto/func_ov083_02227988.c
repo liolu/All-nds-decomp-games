@@ -9,7 +9,8 @@ M2C_UNK func_ov083_02227b30();              /* extern */
 M2C_UNK func_ov083_02227b9c();              /* extern */
 
 s32 func_ov083_02227988(s32 arg0) {
-    if ((func_ov083_022279d8(arg0 + 0xA8) != 0) && (func_ov083_02227a84(arg0 + 0x44) != 0) && (func_ov083_02227b08(arg0 + 0x358) != 0)) {
+    if ((func_ov083_022279d8(arg0 + 0xA8) != 0) && (func_ov083_02227a84(arg0 + 0x44) != 0) &&
+        (func_ov083_02227b08(arg0 + 0x358) != 0)) {
         func_ov083_02224cf0(arg0 + 0xA8, 1);
         func_ov083_02227b30(arg0 + 0x44, 1);
         func_ov083_02227b9c(arg0 + 0x358, 1);

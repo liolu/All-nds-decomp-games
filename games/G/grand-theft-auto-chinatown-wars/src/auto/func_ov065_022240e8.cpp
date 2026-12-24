@@ -15,7 +15,10 @@ struct VC0 {
     virtual void v();
 };
 extern "C" {
-typedef struct { s32 a; s32 b; } PAIR8;
+typedef struct {
+    s32 a;
+    s32 b;
+} PAIR8;
 void func_020af454(...);
 void func_020a8364(...);
 void func_ov065_022241b0(...);
@@ -41,12 +44,12 @@ void func_ov065_022240e8(s32 arg0) {
     s32 var_r5;
 
     func_020af454(arg0);
-    ((VC0 *) ((M2C_UNK *)arg0))->v();
-    func_020a8364((s32) &data_021ec7a8, 0x4C8, 0, 0xD2,  0,  1,  1,  1);
+    ((VC0 *) ((M2C_UNK *) arg0))->v();
+    func_020a8364((s32) &data_021ec7a8, 0x4C8, 0, 0xD2, 0, 1, 1, 1);
     func_ov065_022241b0(arg0);
     func_ov065_02224274((s32) &data_ov000_02217e78, 0);
     func_020ad9fc((s32) &data_021ec67c, 0x10);
-    var_r5 = (s32) (0);
+    var_r5  = (s32) (0);
     temp_r4 = (s32) (arg0 + 0x34);
     do {
         if (func_020a74d8(func_ov065_022226fc(temp_r4, var_r5)) != 0) {

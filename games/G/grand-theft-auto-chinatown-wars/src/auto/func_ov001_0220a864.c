@@ -14,6 +14,7 @@ void func_ov001_0220a864(void) {
         }
     } else {
         func_ov001_02211290(0x13);
-        M2C_FIELD(M2C_FIELD(&data_ov001_0221d8b8, void **, 4), s32 *, 0x38) = func_ov001_022164d8(0, &func_ov001_0220a630, 0, 0x78);
+        M2C_FIELD(M2C_FIELD(&data_ov001_0221d8b8, void **, 4), s32 *, 0x38) =
+            func_ov001_022164d8(0, &func_ov001_0220a630, 0, 0x78);
     }
 }

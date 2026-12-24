@@ -24,7 +24,7 @@ s32 func_0210ca10(void) {
         var_r5 = func_0210e3b8();
     } else if (var_r5 < 7U) {
         temp_r4_2 = func_021366d4();
-        var_r5 = func_0210dde0();
+        var_r5    = func_0210dde0();
         func_0210cda8();
         func_021366e8(temp_r4_2);
     } else if (var_r5 < 9U) {

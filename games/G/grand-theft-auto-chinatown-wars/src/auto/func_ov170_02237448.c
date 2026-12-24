@@ -12,7 +12,7 @@ void func_ov170_02237448(void *arg0) {
     if (M2C_FIELD(temp_r6, u8 *, 0xDD) == 0) {
         temp_r4 = M2C_FIELD(arg0, s32 *, 4);
         if ((M2C_FIELD((void *) func_02056074(temp_r4), u8 *, 0xC) != 0) && (M2C_FIELD(temp_r4, s32 *, 0xBC) != 2)) {
-            M2C_FIELD(temp_r6, s8 *, 0xDE) = 1;
+            M2C_FIELD(temp_r6, s8 *, 0xDE)  = 1;
             M2C_FIELD(temp_r6, s32 *, 0xE0) = (s32) (M2C_FIELD(arg0, s32 *, 8) + M2C_FIELD(temp_r4, s32 *, 0x74));
             M2C_FIELD(temp_r6, s32 *, 0xE4) = (s32) (M2C_FIELD(arg0, s32 *, 0xC) + M2C_FIELD(temp_r4, s32 *, 0x78));
         }

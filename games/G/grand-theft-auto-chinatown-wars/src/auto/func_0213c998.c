@@ -16,7 +16,7 @@ void func_0213c998(void) {
     func_02136bc8(1);
     func_02136bc8(2);
     func_02136bc8(3);
-    if (((s32) (0x8000 & *(u16 *)0x027FFFA8) >> 0xF) != 0) {
+    if (((s32) (0x8000 & *(u16 *) 0x027FFFA8) >> 0xF) != 0) {
         var_r0 = func_0213af54();
         if (var_r0 == 4) {
             do {

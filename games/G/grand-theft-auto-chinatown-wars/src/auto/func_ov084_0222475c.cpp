@@ -1,14 +1,14 @@
 /* compiler: 2.0/sp1p6 -thumb */
 #include "m2c.h"
 extern "C" {
-s32 _s32_div_f(...);                           
-M2C_UNK func_02001968(...);           
-M2C_UNK func_02001970(...);              
-M2C_UNK func_020a1984(...);                   
-s32 func_020a22f4(...);                       
-M2C_UNK func_020a2a98(...);        
-M2C_UNK func_020a4e64(...); 
-M2C_UNK func_ov084_022247c4(...); 
+s32 _s32_div_f(...);
+M2C_UNK func_02001968(...);
+M2C_UNK func_02001970(...);
+M2C_UNK func_020a1984(...);
+s32 func_020a22f4(...);
+M2C_UNK func_020a2a98(...);
+M2C_UNK func_020a4e64(...);
+M2C_UNK func_ov084_022247c4(...);
 
 void func_ov084_0222475c(s8 *arg0) {
     s32 sp14[1];

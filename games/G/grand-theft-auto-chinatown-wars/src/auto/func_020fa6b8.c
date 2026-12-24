@@ -12,8 +12,8 @@ extern M2C_UNK data_021f034c;
 void func_020fa6b8(void *arg0) {
     func_020fb0f0(arg0, 0);
     func_02003000(&data_021715c8, 0xD01);
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
+    M2C_FIELD(arg0, s32 *, 4)    = 0;
+    M2C_FIELD(arg0, s32 *, 0xC)  = 0;
     M2C_FIELD(arg0, s32 *, 0x10) = 0x1FF8;
     M2C_FIELD(arg0, s32 *, 0x14) = 8;
     M2C_FIELD(arg0, s32 *, 0x18) = 0;

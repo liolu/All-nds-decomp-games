@@ -16,8 +16,8 @@ void *func_02020010(void *arg0) {
     temp_r1 = M2C_FIELD(arg0, void **, 0);
     if (temp_r1 != NULL) {
         M2C_FIELD(temp_r1, void ***, 4) = (void **) M2C_FIELD(arg0, void ***, 4);
-        *M2C_FIELD(arg0, void ***, 4) = M2C_FIELD(arg0, void **, 0);
-        M2C_FIELD(arg0, void **, 0) = NULL;
+        *M2C_FIELD(arg0, void ***, 4)   = M2C_FIELD(arg0, void **, 0);
+        M2C_FIELD(arg0, void **, 0)     = NULL;
     }
     return arg0;
 }

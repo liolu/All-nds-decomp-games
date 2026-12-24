@@ -1,7 +1,10 @@
 /* compiler: 2.0/sp1p6 -thumb */
 #include "m2c.h"
 
-typedef struct { s32 a; s32 b; } PAIR8;
+typedef struct {
+    s32 a;
+    s32 b;
+} PAIR8;
 M2C_UNK func_02001c54();           /* extern */
 M2C_UNK func_02016c68();                   /* extern */
 M2C_UNK func_02016c80();                      /* extern */
@@ -73,48 +76,48 @@ void func_ov100_02225008(void *arg0) {
     func_02016c68(sp0);
     temp_r0 = M2C_FIELD(arg0, u32 *, 0x28);
     switch (temp_r0) {                              /* irregular */
-    case 0:
-        func_ov100_022251fc(arg0 + 0x2C, 1);
-        func_020af480(arg0, *(PAIR8 *) (&data_ov100_02228ed0));
-        return;
-    case 1:
-        func_020a3818(sp54, &data_ov100_02228794);
-        func_02001c54(arg0 + 0x1C, sp54);
-        func_020af480(arg0, *(PAIR8 *) (&data_ov100_02228ec8));
-        return;
-    case 2:
-        func_020a3818(sp48, &data_ov100_022287a0);
-        func_02001c54(arg0 + 0x1C, sp48);
-        func_020af480(arg0, *(PAIR8 *) (&data_ov100_02228ec0));
-        return;
-    case 3:
-        func_020a3818(sp3C, &data_ov100_022287ac);
-        func_02001c54(arg0 + 0x1C, sp3C);
-        func_020af480(arg0, *(PAIR8 *) (&data_ov100_02228eb8));
-        return;
-    case 4:
-        func_020a3818(sp30, &data_ov100_022287b8);
-        func_02001c54(arg0 + 0x1C, sp30);
-        func_020af480(arg0, *(PAIR8 *) (&data_ov100_02228eb0));
-        return;
-    case 5:
-        func_020a3818(sp24, &data_ov100_022287c4);
-        func_02001c54(arg0 + 0x1C, sp24);
-        func_020af480(arg0, *(PAIR8 *) (&data_ov100_02228ea8));
-        return;
-    case 6:
-        func_020a3818(sp18, &data_ov100_022287d0);
-        func_02001c54(arg0 + 0x1C, sp18);
-        func_020af480(arg0, *(PAIR8 *) (&data_ov100_02228ea0));
-        return;
-    case 7:
-        func_020af480(arg0, *(PAIR8 *) (&data_ov100_02228e98));
-        return;
-    case 8:
-        func_020af480(arg0, *(PAIR8 *) (&data_ov100_02228e90));
-        return;
-    default:
-        func_020af480(arg0, *(PAIR8 *) (&data_ov100_02228e88));
-        return;
+        case 0:
+            func_ov100_022251fc(arg0 + 0x2C, 1);
+            func_020af480(arg0, *(PAIR8 *) (&data_ov100_02228ed0));
+            return;
+        case 1:
+            func_020a3818(sp54, &data_ov100_02228794);
+            func_02001c54(arg0 + 0x1C, sp54);
+            func_020af480(arg0, *(PAIR8 *) (&data_ov100_02228ec8));
+            return;
+        case 2:
+            func_020a3818(sp48, &data_ov100_022287a0);
+            func_02001c54(arg0 + 0x1C, sp48);
+            func_020af480(arg0, *(PAIR8 *) (&data_ov100_02228ec0));
+            return;
+        case 3:
+            func_020a3818(sp3C, &data_ov100_022287ac);
+            func_02001c54(arg0 + 0x1C, sp3C);
+            func_020af480(arg0, *(PAIR8 *) (&data_ov100_02228eb8));
+            return;
+        case 4:
+            func_020a3818(sp30, &data_ov100_022287b8);
+            func_02001c54(arg0 + 0x1C, sp30);
+            func_020af480(arg0, *(PAIR8 *) (&data_ov100_02228eb0));
+            return;
+        case 5:
+            func_020a3818(sp24, &data_ov100_022287c4);
+            func_02001c54(arg0 + 0x1C, sp24);
+            func_020af480(arg0, *(PAIR8 *) (&data_ov100_02228ea8));
+            return;
+        case 6:
+            func_020a3818(sp18, &data_ov100_022287d0);
+            func_02001c54(arg0 + 0x1C, sp18);
+            func_020af480(arg0, *(PAIR8 *) (&data_ov100_02228ea0));
+            return;
+        case 7:
+            func_020af480(arg0, *(PAIR8 *) (&data_ov100_02228e98));
+            return;
+        case 8:
+            func_020af480(arg0, *(PAIR8 *) (&data_ov100_02228e90));
+            return;
+        default:
+            func_020af480(arg0, *(PAIR8 *) (&data_ov100_02228e88));
+            return;
     }
 }

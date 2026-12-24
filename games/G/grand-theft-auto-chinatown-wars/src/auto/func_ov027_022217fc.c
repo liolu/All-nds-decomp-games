@@ -52,9 +52,9 @@ void func_ov027_022217fc(void *arg0) {
     func_020a7da8(arg0 + 0xF4);
     func_020b2b0c(&data_021ebff0, 0x23, 1);
     func_020a1a68(func_020a1988(0), 1, 5);
-    M2C_FIELD(arg0, s8 *, 0xF0) = 0;
-    M2C_FIELD(arg0, s32 *, 0xD8) = 1;
-    M2C_FIELD(arg0, s32 *, 0xDC) = 0;
+    M2C_FIELD(arg0, s8 *, 0xF0)   = 0;
+    M2C_FIELD(arg0, s32 *, 0xD8)  = 1;
+    M2C_FIELD(arg0, s32 *, 0xDC)  = 0;
     M2C_FIELD(arg0, s32 *, 0x100) = 0;
     func_ov027_022219d8(arg0);
     func_ov027_0222179c(arg0);

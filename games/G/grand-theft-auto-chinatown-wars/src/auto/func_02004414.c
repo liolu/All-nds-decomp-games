@@ -14,9 +14,9 @@ s32 func_02004414(s32 arg0, void *arg1) {
         temp_r4 = func_021366d4();
         if (arg1 != NULL) {
             func_02003e78(arg1);
-            M2C_FIELD(arg1, void **, 0) = (void *) M2C_FIELD(&data_02171620, void **, 0x70);
+            M2C_FIELD(arg1, void **, 0)              = (void *) M2C_FIELD(&data_02171620, void **, 0x70);
             M2C_FIELD(&data_02171620, void **, 0x70) = arg1;
-            M2C_FIELD(&data_02171660, u16 *, 0x34) = (u16) (M2C_FIELD(&data_02171660, u16 *, 0x34) + 1);
+            M2C_FIELD(&data_02171660, u16 *, 0x34)   = (u16) (M2C_FIELD(&data_02171660, u16 *, 0x34) + 1);
         }
         func_021366e8(temp_r4);
         return 1;

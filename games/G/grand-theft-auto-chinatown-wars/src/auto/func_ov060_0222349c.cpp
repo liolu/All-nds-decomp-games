@@ -15,7 +15,8 @@ void func_ov060_0222349c(s32 arg0) {
     M2C_UNK *var_r5;
 
     sp0 = (s32) (arg0);
-    if ((M2C_FIELD(arg0, u8 *, 0xDC4) == 0) && (func_020a74d8(sp0 + 0xDF8) != 0) && (func_020a6f30(sp0 + 0xDF8) != 0) && (func_020b7be4(sp0 + 0xDF8) < 0x32)) {
+    if ((M2C_FIELD(arg0, u8 *, 0xDC4) == 0) && (func_020a74d8(sp0 + 0xDF8) != 0) && (func_020a6f30(sp0 + 0xDF8) != 0) &&
+        (func_020b7be4(sp0 + 0xDF8) < 0x32)) {
         var_r5 = (M2C_UNK *) (&data_ov060_022288a4);
         var_r4 = (s32) (0);
         do {

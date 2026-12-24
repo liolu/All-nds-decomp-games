@@ -11,7 +11,7 @@ void *func_0200bda4(void *arg0) {
     u16 temp_r7;
 
     temp_r7 = M2C_FIELD(arg0, u16 *, 0);
-    var_r6 = 0;
+    var_r6  = 0;
     if ((s32) temp_r7 > 0) {
         var_r4 = 0;
         do {

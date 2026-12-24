@@ -16,18 +16,18 @@ s32 func_0200baf4(void *arg0, s32 arg1) {
     temp_r0 = func_0200d548(arg0 + 4, 0x200, 1);
     temp_r1 = M2C_FIELD(arg0, u32 *, 0x404);
     switch (temp_r1) {
-    case 0:
-        func_021346c0(temp_r0, arg1, 0x200);
-        break;
-    case 1:
-        func_021346fc(temp_r0, arg1, 0x200);
-        break;
-    case 2:
-        func_02134648(temp_r0, arg1, 0x200);
-        break;
-    case 3:
-        func_02134684(temp_r0, arg1, 0x200);
-        break;
+        case 0:
+            func_021346c0(temp_r0, arg1, 0x200);
+            break;
+        case 1:
+            func_021346fc(temp_r0, arg1, 0x200);
+            break;
+        case 2:
+            func_02134648(temp_r0, arg1, 0x200);
+            break;
+        case 3:
+            func_02134684(temp_r0, arg1, 0x200);
+            break;
     }
     return 1;
 }

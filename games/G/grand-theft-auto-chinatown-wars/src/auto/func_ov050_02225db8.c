@@ -3,7 +3,7 @@
 
 void func_ov050_02225dcc();
 s32 func_ov050_02225db8(s32 arg0, s32 arg1) {
-    *(M2C_UNK *)arg0 = (s32) *(M2C_UNK *)arg1;
+    *(M2C_UNK *) arg0 = (s32) * (M2C_UNK *) arg1;
     func_ov050_02225dcc(arg0 + 4, arg1 + 4);
     return arg0;
 }

@@ -15,7 +15,7 @@ void func_ov001_02204d2c(s32 arg0) {
 
     func_ov001_02214b54(M2C_FIELD(data_ov001_0221d83c, s32 *, 0xFC), 0, (s32) &sp4, (s32) &sp0);
     temp_r2 = sp0 - 0xC;
-    sp0 = temp_r2;
+    sp0     = temp_r2;
     if (temp_r2 > 0xAA) {
         func_ov001_02205414((s32) M2C_FIELD(data_ov001_0221d83c, u8 *, 0x11D), 4, temp_r2);
         return;

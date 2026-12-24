@@ -8,7 +8,7 @@ s32 func_0205afa4(void *arg0, s32 arg1) {
 
     if (arg1 != 0) {
         temp_r4 = M2C_FIELD(arg0, u8 *, 0x91);
-        var_r3 = 0;
+        var_r3  = 0;
         if ((s32) temp_r4 > 0) {
             var_r2 = M2C_FIELD(arg0, s32 **, 0x94);
             do {

@@ -36,7 +36,8 @@ s32 func_020b54e4(void *arg0) {
     if (temp_r2 < 0x5AU) {
         return 0x4EC;
     }
-    if ((temp_r2 < 0x64U) || (temp_r0 = M2C_FIELD(*((M2C_UNK *)((s8 *)&data_027e06f8 + (data_027e06f4 * 4))), s32 *, 0x2A4), (temp_r0 <= 4))) {
+    if ((temp_r2 < 0x64U) ||
+        (temp_r0 = M2C_FIELD(*((M2C_UNK *) ((s8 *) &data_027e06f8 + (data_027e06f4 * 4))), s32 *, 0x2A4), (temp_r0 <= 4))) {
         return 0x4ED;
     }
     if (temp_r2 < 0x6EU) {

@@ -11,19 +11,19 @@ void func_ov093_02226948(void *arg0) {
     func_020af454();
     temp_r0 = M2C_FIELD(arg0, u32 *, 0xEC4);
     switch (temp_r0) {
-    case 1:
-        func_020be378(&data_021ebfe9, 0, 0, 0);
-        return;
-    case 2:
-        func_020be378(&data_021ebfe9, 0, 3, 0x4DB);
-        return;
-    case 3:
-        func_020be378(&data_021ebfe9, 0, 3, 0x4DC);
-        return;
-    case 4:
-        func_020be378(&data_021ebfe9, 0, 3, 0x4DD);
+        case 1:
+            func_020be378(&data_021ebfe9, 0, 0, 0);
+            return;
+        case 2:
+            func_020be378(&data_021ebfe9, 0, 3, 0x4DB);
+            return;
+        case 3:
+            func_020be378(&data_021ebfe9, 0, 3, 0x4DC);
+            return;
+        case 4:
+            func_020be378(&data_021ebfe9, 0, 3, 0x4DD);
         /* fallthrough */
-    default:
-        return;
+        default:
+            return;
     }
 }

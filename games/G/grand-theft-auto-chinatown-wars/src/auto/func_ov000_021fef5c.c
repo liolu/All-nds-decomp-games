@@ -42,9 +42,9 @@ void func_ov000_021fef5c(void *arg0) {
     void *var_r6;
 
     M2C_FIELD(arg0, s8 *, 0x1C) = 1;
-    sp0 = arg0;
+    sp0                         = arg0;
     M2C_FIELD(arg0, s8 *, 0x1D) = 0;
-    sp4 = 0;
+    sp4                         = 0;
     if (M2C_FIELD(arg0, u8 *, 0x1E) != 0) {
         return;
     }
@@ -81,7 +81,7 @@ void func_ov000_021fef5c(void *arg0) {
             func_020a173c(var_r6, sp60, sp48);
             var_r5 += 8;
             temp_r0 = sp4 + 1;
-            sp4 = temp_r0;
+            sp4     = temp_r0;
             var_r7 += 8;
             var_r6 += 8;
         } while (temp_r0 < (s32) M2C_FIELD(sp0, s32 *, 0x48));

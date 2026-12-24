@@ -8,7 +8,7 @@ s32 func_020a9798(s32 arg0, s32 arg1) {
     s32 var_r1;
 
     temp_r0 = func_020a970c(arg0, arg1);
-    var_r1 = 0;
+    var_r1  = 0;
     if (temp_r0 != 0) {
         var_r1 = func_0200566c(temp_r0);
     }

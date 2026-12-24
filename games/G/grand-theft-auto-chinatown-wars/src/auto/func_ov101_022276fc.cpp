@@ -18,7 +18,7 @@ void func_ov101_022276fc(s32 arg0) {
     if (func_020a74d8(arg0 + 0xC4) != 0) {
         ((VC0 *) (((s8 *) arg0 + 0xC4)))->v();
     }
-    var_r5 = (s32) (0);
+    var_r5  = (s32) (0);
     temp_r4 = (s32) (arg0 + 0x24);
     do {
         if (func_020a74d8(func_ov101_022256e0(temp_r4, var_r5)) != 0) {

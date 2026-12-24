@@ -9,8 +9,9 @@ void func_020b606c(void *arg0, s32 arg1) {
     void *var_r4;
 
     if ((arg1 != 0) && (var_r4 = M2C_FIELD(arg0, void **, 4), (var_r4 != NULL))) {
-loop_2:
-        if ((*M2C_FIELD(var_r4, s32 **, 0) != 0) && (func_020b59a4() != 0) && (func_02005630(arg1, func_020b59a4(*M2C_FIELD(var_r4, s32 **, 0))) != 0)) {
+    loop_2:
+        if ((*M2C_FIELD(var_r4, s32 **, 0) != 0) && (func_020b59a4() != 0) &&
+            (func_02005630(arg1, func_020b59a4(*M2C_FIELD(var_r4, s32 **, 0))) != 0)) {
             func_020b60ec(arg0, var_r4);
             return;
         }

@@ -9,7 +9,7 @@ void func_02129048(s16 arg0, u16 arg1, s32 arg2) {
     s32 var_r2;
     void *temp_r4;
 
-    var_r2 = arg2;
+    var_r2  = arg2;
     temp_r4 = M2C_FIELD(M2C_FIELD(&data_021f94e4, void **, 4), void **, 0xA4);
     if (temp_r4 != NULL) {
         if (var_r2 == 0x7F000001) {

@@ -15,7 +15,9 @@ loop_1:
         do {
             temp_r0 = (s8 *) ((s8 *) func_02110b94(M2C_FIELD(arg0, s32 *, 0x5C), var_r4));
             if (M2C_FIELD(temp_r0, u16 *, 0xC) == M2C_FIELD(arg0, u16 *, 0x66)) {
-                if (func_0211e400((s32) arg0, M2C_FIELD(temp_r0, s32 *, 8), M2C_FIELD(arg0, s32 *, 0x44) + M2C_FIELD(temp_r0, s32 *, 0), M2C_FIELD(temp_r0, s32 *, 4)) == 0) {
+                if (func_0211e400((s32) arg0, M2C_FIELD(temp_r0, s32 *, 8),
+                                  M2C_FIELD(arg0, s32 *, 0x44) + M2C_FIELD(temp_r0, s32 *, 0),
+                                  M2C_FIELD(temp_r0, s32 *, 4)) == 0) {
                     return (s32) (0);
                 }
                 func_0211e5b4((s32) arg0, (s32) temp_r0, var_r4);

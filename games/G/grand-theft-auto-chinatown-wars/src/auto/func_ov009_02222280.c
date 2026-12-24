@@ -23,7 +23,8 @@ void func_ov009_02222280(void *arg0) {
                 M2C_FIELD(var_r5, s8 *, 0x938) = 1;
             } else {
                 temp_r1_2 = M2C_FIELD(var_r5, s32 *, 0x924);
-                if ((temp_r1_2 != 0) && (func_020c1168((s32) &data_021ebfe9, temp_r1_2) != 0) && (func_020c111c((s32) &data_021ebfe9, M2C_FIELD(var_r5, s32 *, 0x924)) == 0)) {
+                if ((temp_r1_2 != 0) && (func_020c1168((s32) &data_021ebfe9, temp_r1_2) != 0) &&
+                    (func_020c111c((s32) &data_021ebfe9, M2C_FIELD(var_r5, s32 *, 0x924)) == 0)) {
                     M2C_FIELD(var_r5, s8 *, 0x938) = 1;
                 }
             }

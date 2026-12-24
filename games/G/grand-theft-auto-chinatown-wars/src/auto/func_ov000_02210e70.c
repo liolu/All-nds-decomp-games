@@ -6,7 +6,7 @@ s32 func_ov000_02210e70(s32 arg0) {
     s32 var_r4;
     s32 var_r5;
 
-    if (*(M2C_UNK *)arg0 != 0) {
+    if (*(M2C_UNK *) arg0 != 0) {
         var_r4 = 0;
         var_r5 = arg0 + 4;
         do {

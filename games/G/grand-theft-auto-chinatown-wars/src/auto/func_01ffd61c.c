@@ -13,7 +13,7 @@ void func_01ffd61c(s32 arg0, s32 arg1, void *arg2) {
     s32 sp8[1];
     s32 sp0[2];
 
-    (*(s32 *) sp0) = M2C_FIELD(arg2, s32 *, 0);
+    (*(s32 *) sp0)           = M2C_FIELD(arg2, s32 *, 0);
     M2C_FIELD(sp0, s32 *, 4) = M2C_FIELD(arg2, s32 *, 4);
     func_01ffb760(sp0, spC, sp8);
     if (func_01ffa87c(&data_021def20, (*(s32 *) spC), (*(s32 *) sp8)) == 0) {

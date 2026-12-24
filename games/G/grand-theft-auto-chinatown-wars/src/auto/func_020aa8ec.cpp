@@ -44,8 +44,8 @@ struct VC1 {
     virtual void v();
 };
 extern "C" {
-s32 func_020aa570(...);                             
-s8 **func_020aa690(...);                          
+s32 func_020aa570(...);
+s8 **func_020aa690(...);
 
 void func_020aa8ec(s32 arg0, s32 arg1) {
     s8 **temp_r4;

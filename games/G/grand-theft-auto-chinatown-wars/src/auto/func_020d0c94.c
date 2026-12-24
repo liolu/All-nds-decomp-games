@@ -31,8 +31,8 @@ void *func_020d0c94(void) {
         func_020028e8(temp_r0 + 0x3C);
         func_020028e8(temp_r0 + 0x40);
         func_020028e8(temp_r0 + 0x44);
-        M2C_FIELD(temp_r0, s8 *, 0x48) = 0;
-        M2C_FIELD(temp_r0, s8 *, 0x49) = 0;
+        M2C_FIELD(temp_r0, s8 *, 0x48)    = 0;
+        M2C_FIELD(temp_r0, s8 *, 0x49)    = 0;
         M2C_FIELD(temp_r0, M2C_UNK **, 0) = &data_0216385c;
         func_020028e8(temp_r0 + 0x4A);
     }

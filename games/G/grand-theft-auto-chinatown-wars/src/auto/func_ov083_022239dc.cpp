@@ -20,7 +20,7 @@ s32 func_02016cd0(...);
 void func_02016c80(...);
 void func_ov083_022239dc(s32 arg0) {
     func_020af454(arg0);
-    ((VC0 *) ((M2C_UNK *)arg0))->v();
+    ((VC0 *) ((M2C_UNK *) arg0))->v();
     if (func_02016cd0(arg0 + 0x5C) != 0) {
         func_02016c80(arg0 + 0x5C);
     }

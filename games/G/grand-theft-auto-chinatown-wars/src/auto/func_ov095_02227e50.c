@@ -10,7 +10,7 @@ extern M2C_UNK data_ov095_02229148;
 
 s32 func_ov095_02227e50(s32 arg0) {
     func_ov095_02228210(arg0);
-    *(M2C_UNK *)arg0 = &data_ov095_02229148;
+    *(M2C_UNK *) arg0 = &data_ov095_02229148;
     func_020a2a28(arg0 + 0x34);
     func_020a297c(arg0 + 0x3c);
     func_020a297c(arg0 + 0x44);

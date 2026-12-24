@@ -10,7 +10,7 @@ void func_02037208(void *arg0) {
     temp_r4 = (u32) (temp_r1 << 0x1C) >> 0x1C;
     if (temp_r4 != 0) {
         M2C_FIELD(arg0, u16 *, 0xEC4) = (u16) ((temp_r1 & ~0xF) | (0xF & (u16) (temp_r4 - 1)));
-        temp_r2 = M2C_FIELD(arg0, u16 *, 0xEC4);
+        temp_r2                       = M2C_FIELD(arg0, u16 *, 0xEC4);
         if (((u32) (temp_r2 << 0x1C) >> 0x1C) == 0) {
             M2C_FIELD(arg0, u16 *, 0xEC4) = (u16) (temp_r2 & ~0x30);
         }

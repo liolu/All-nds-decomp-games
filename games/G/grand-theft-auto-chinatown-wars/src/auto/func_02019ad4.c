@@ -23,33 +23,33 @@ void func_02019ad4(void *arg0) {
     }
     temp_r0 = M2C_FIELD(arg0, u32 *, 8);
     switch (temp_r0) {
-    case 1:
-        func_0201a198(arg0);
-        break;
-    case 2:
-        func_0201a1ac(arg0);
-        break;
-    case 3:
-        func_0201a1b0(arg0);
-        break;
-    case 4:
-        func_0201a1f8(arg0);
-        break;
-    case 5:
-        func_0201a224(arg0);
-        break;
-    case 6:
-        func_0201a24c(arg0);
-        break;
-    case 7:
-        func_0201a320(arg0);
-        break;
-    case 8:
-        func_0201a300(arg0);
-        break;
-    case 10:
-        func_02019964(arg0);
-        break;
+        case 1:
+            func_0201a198(arg0);
+            break;
+        case 2:
+            func_0201a1ac(arg0);
+            break;
+        case 3:
+            func_0201a1b0(arg0);
+            break;
+        case 4:
+            func_0201a1f8(arg0);
+            break;
+        case 5:
+            func_0201a224(arg0);
+            break;
+        case 6:
+            func_0201a24c(arg0);
+            break;
+        case 7:
+            func_0201a320(arg0);
+            break;
+        case 8:
+            func_0201a300(arg0);
+            break;
+        case 10:
+            func_02019964(arg0);
+            break;
     }
     if (func_02019178() == 5) {
         func_0201a398(arg0);

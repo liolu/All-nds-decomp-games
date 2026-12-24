@@ -8,8 +8,8 @@ void func_0210cda8(u8 arg0) {
     void *temp_r4;
     void *temp_r6;
 
-    temp_r4 = func_0210cd64(1);
-    temp_r6 = func_0210cd64(0x10);
+    temp_r4                     = func_0210cd64(1);
+    temp_r6                     = func_0210cd64(0x10);
     M2C_FIELD(temp_r4, u8 *, 9) = arg0;
     if (((u32) arg0 < 0x10U) && ((u32) arg0 > (u32) M2C_FIELD(temp_r4, u8 *, 0x16))) {
         M2C_FIELD(temp_r4, u8 *, 0x16) = arg0;

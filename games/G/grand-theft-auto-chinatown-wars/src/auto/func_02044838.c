@@ -11,7 +11,8 @@ void func_02044838(void *arg0, s32 arg1) {
     s32 var_r3;
 
     var_r3 = 0;
-    if ((M2C_FIELD(arg0, s32 *, 0) == *((M2C_UNK *)((s8 *)&data_027e06f8 + (data_027e06f4 * 4)))) && ((arg1 == 0) || (M2C_FIELD(arg0, s32 *, 0x14) == 3))) {
+    if ((M2C_FIELD(arg0, s32 *, 0) == *((M2C_UNK *) ((s8 *) &data_027e06f8 + (data_027e06f4 * 4)))) &&
+        ((arg1 == 0) || (M2C_FIELD(arg0, s32 *, 0x14) == 3))) {
         var_r3 = 1;
     }
     if (var_r3 != 0) {

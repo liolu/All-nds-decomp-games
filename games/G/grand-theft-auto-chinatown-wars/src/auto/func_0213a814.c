@@ -16,7 +16,7 @@ void func_0213a814(void) {
         do {
 
         } while (func_02137d4c(9, 1) == 0);
-        *(s32 *)0x027FFF90 = 0;
+        *(s32 *) 0x027FFF90 = 0;
         func_02137d00(9, &func_0213a9b4);
     }
 }

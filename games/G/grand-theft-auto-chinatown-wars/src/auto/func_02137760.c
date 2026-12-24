@@ -11,8 +11,8 @@ s32 func_02137760(s32 arg0) {
     s32 var_r4;
 
     temp_r0 = func_021366d4(arg0);
-    var_r4 = 0;
-    var_r1 = data_021f9860;
+    var_r4  = 0;
+    var_r1  = data_021f9860;
     if (var_r1 != NULL) {
         do {
             var_r1 = *var_r1;

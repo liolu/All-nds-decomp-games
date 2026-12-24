@@ -22,7 +22,8 @@ void func_020183a4(s32 arg0, void *arg1) {
         func_02148c30(&data_02171980, &func_0201d838, &data_02171600);
         data_02171948 |= 1;
     }
-    func_0201d87c(&data_02171980, arg0, M2C_FIELD(arg1, s32 *, 0x10), M2C_FIELD(arg1, s32 *, 0x14), M2C_FIELD(arg1, s32 *, 0x18));
+    func_0201d87c(&data_02171980, arg0, M2C_FIELD(arg1, s32 *, 0x10), M2C_FIELD(arg1, s32 *, 0x14),
+                  M2C_FIELD(arg1, s32 *, 0x18));
     if (M2C_FIELD(arg1, u8 *, 0x1C) != 0) {
         var_r1 = 1;
     } else {

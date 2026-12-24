@@ -11,9 +11,9 @@ void func_0210b908(void *arg0, void *arg1, s32 arg2) {
     s32 var_r6;
     void *var_r5;
 
-    var_r5 = arg1;
-    var_r6 = 0;
-    temp_r4 = M2C_FIELD(arg0, M2C_UNK (**)(M2C_UNK *, s32, s32), 0x1014);
+    var_r5  = arg1;
+    var_r6  = 0;
+    temp_r4 = M2C_FIELD(arg0, M2C_UNK(**)(M2C_UNK *, s32, s32), 0x1014);
     if (arg2 > 0) {
         do {
             temp_r1 = M2C_FIELD(var_r5, s32 *, 0);

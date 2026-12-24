@@ -4,6 +4,6 @@
 void func_020b47e8(void *arg0) {
     void *temp_r1;
 
-    temp_r1 = M2C_FIELD(arg0, void **, 4);
+    temp_r1                         = M2C_FIELD(arg0, void **, 4);
     M2C_FIELD(temp_r1, u16 *, 0x70) = (u16) (M2C_FIELD(temp_r1, u16 *, 0x70) + 1);
 }

@@ -9,7 +9,7 @@ void func_ov103_022291f4(void *arg0) {
 
     if ((M2C_FIELD(arg0, u8 *, 0x2F4) != 0) && (M2C_FIELD(arg0, u8 *, 0x2F5) == 0)) {
         func_020af454((s32) arg0);
-        var_r4 = 0;
+        var_r4                       = 0;
         M2C_FIELD(arg0, u8 *, 0x2F4) = 0U;
         M2C_FIELD(arg0, u8 *, 0x2F5) = 1U;
         do {

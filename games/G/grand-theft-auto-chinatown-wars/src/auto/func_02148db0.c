@@ -28,16 +28,16 @@ void func_02148db0(void *arg0, void *arg1) {
         var_r3_2 = 0;
     }
     M2C_FIELD(arg0, s8 *, 0x6A) = var_r3_2;
-    temp_r6 = temp_r1 & 0x80;
+    temp_r6                     = temp_r1 & 0x80;
     if (temp_r6 != 0) {
         var_r2 = 1;
     } else {
         var_r2 = 0;
     }
-    M2C_FIELD(arg0, s8 *, 0x6C) = var_r2;
+    M2C_FIELD(arg0, s8 *, 0x6C)  = var_r2;
     M2C_FIELD(arg0, u16 *, 0x68) = (u16) (M2C_FIELD(temp_r0, u8 *, 1) * 0x10);
     M2C_FIELD(arg0, u16 *, 0x68) = (u16) (M2C_FIELD(arg0, u16 *, 0x68) | 0x4000);
-    temp_r0_2 = func_02147d0c(temp_r0 + 2, arg0 + 0x60);
+    temp_r0_2                    = func_02147d0c(temp_r0 + 2, arg0 + 0x60);
     if (temp_r4 != 0) {
         func_02147d0c(temp_r0_2, arg0 + 0x64);
     }

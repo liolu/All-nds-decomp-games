@@ -30,7 +30,8 @@ void func_ov041_02221324(void *arg0) {
 
     (*(s32 *) sp2C) = func_ov041_02220be0(M2C_FIELD(arg0, s32 *, 0x20));
     func_020a6cf8(sp48, &data_021ec67c);
-    func_020a862c(&data_021ec7a8, 0xB9, 9, 0x22, func_020a8474(&data_021ec7a8, func_020c1b3c(&data_021ebfe0, sp48)), 0, 0, 0, 0, 0, 0, 0);
+    func_020a862c(&data_021ec7a8, 0xB9, 9, 0x22, func_020a8474(&data_021ec7a8, func_020c1b3c(&data_021ebfe0, sp48)), 0, 0, 0,
+                  0, 0, 0, 0);
     if (func_020ad978(&data_021ec67c) >= (*(s32 *) sp2C)) {
         func_020a862c(&data_021ec7a8, 0xBA, 9, 0x2E, sp2C, 0, 0, 0, 0, 0, 0, 0);
     } else {

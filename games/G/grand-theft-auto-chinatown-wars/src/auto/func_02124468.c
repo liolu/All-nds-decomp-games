@@ -26,7 +26,7 @@ s32 func_02124468(s32 arg0, u8 *arg1, s32 arg2) {
     }
     temp_r7 = *arg1;
     temp_r0 = func_0212410c(temp_r7);
-    sp4 = temp_r0;
+    sp4     = temp_r0;
     if (arg2 < temp_r0) {
         return 0;
     }

@@ -11,8 +11,8 @@ void func_020584bc(void *arg0, s32 arg1) {
         func_020538d0((s32) arg0, arg1);
         func_020602d4((s32) (arg0 + 0x98));
         M2C_FIELD(&data_021e1040, s16 *, 6) = 0;
-        M2C_FIELD(arg0, u16 *, 0xB0) = (u16) M2C_FIELD(&data_0217216c, u16 *, 8);
-        M2C_FIELD(arg0, u16 *, 0xB2) = (u16) M2C_FIELD(&data_0217216c, u16 *, 0xA);
-        M2C_FIELD(arg0, s8 *, 0xCC) = 1;
+        M2C_FIELD(arg0, u16 *, 0xB0)        = (u16) M2C_FIELD(&data_0217216c, u16 *, 8);
+        M2C_FIELD(arg0, u16 *, 0xB2)        = (u16) M2C_FIELD(&data_0217216c, u16 *, 0xA);
+        M2C_FIELD(arg0, s8 *, 0xCC)         = 1;
     }
 }

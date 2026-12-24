@@ -18,7 +18,7 @@ s32 func_02020940(s32 arg0, s32 arg1, s32 arg2) {
         func_020207ec(arg0);
     }
     temp_r0 = func_02001848(0xC0);
-    var_r4 = temp_r0;
+    var_r4  = temp_r0;
     if (var_r4 != 0) {
         var_r4 = func_020202d8(temp_r0, arg1, arg2);
     }

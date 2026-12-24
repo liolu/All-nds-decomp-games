@@ -59,8 +59,8 @@ void func_ov190_02235fa8(void *arg0) {
     func_0213506c(arg0 + 0x1EC, &data_ov190_02236b6c);
     func_0213506c(arg0 + 0x210, &data_ov190_02236b6c);
     func_0213506c(arg0 + 0x234, &data_ov190_02236b6c);
-    M2C_FIELD(arg0, s32 *, 0xC8) = 0x28;
-    M2C_FIELD(arg0, s32 *, 0xEC) = 2;
+    M2C_FIELD(arg0, s32 *, 0xC8)  = 0x28;
+    M2C_FIELD(arg0, s32 *, 0xEC)  = 2;
     M2C_FIELD(arg0, s32 *, 0x110) = 2;
     M2C_FIELD(arg0, s32 *, 0x134) = 2;
     M2C_FIELD(arg0, s32 *, 0x158) = 2;

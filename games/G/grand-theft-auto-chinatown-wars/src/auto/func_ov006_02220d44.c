@@ -18,11 +18,11 @@ void *func_ov006_02220d44(void *arg0, s32 arg1) {
 
     func_0209eef4(arg0, 6);
     M2C_FIELD(arg0, M2C_UNK **, 0) = &data_ov006_02223d3c;
-    M2C_FIELD(arg0, s32 *, 0x6C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x70) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x74) = 0;
-    M2C_FIELD(arg0, s32 *, 0x78) = 0;
-    M2C_FIELD(arg0, s32 *, 0x7C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x6C)   = 0;
+    M2C_FIELD(arg0, s32 *, 0x70)   = arg1;
+    M2C_FIELD(arg0, s32 *, 0x74)   = 0;
+    M2C_FIELD(arg0, s32 *, 0x78)   = 0;
+    M2C_FIELD(arg0, s32 *, 0x7C)   = 0;
     func_ov006_0222280c(arg0 + 0x80);
     func_020a1074(arg0 + 0xD4);
     M2C_FIELD(arg0, s32 *, 0x294C) = -1;
@@ -35,8 +35,8 @@ void *func_ov006_02220d44(void *arg0, s32 arg1) {
     func_020a243c(arg0 + 0x2B9C);
     func_020a243c(arg0 + 0x2BA0);
     M2C_FIELD(arg0, void **, 0x60) = (void *) (arg0 + 0x80);
-    var_r2 = 0;
-    var_r3 = arg0;
+    var_r2                         = 0;
+    var_r3                         = arg0;
     do {
         var_r2 += 1;
         M2C_FIELD(var_r3, s32 *, 0x3704) = -1;

@@ -17,7 +17,7 @@ extern M2C_UNK data_021ebfe9;
 s32 func_ov063_0222ab88(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 sp8[2];
 
-    func_020bcfa0((s32) sp8, (s32) &data_021ebfe9, arg1, 0,  6,  0);
+    func_020bcfa0((s32) sp8, (s32) &data_021ebfe9, arg1, 0, 6, 0);
     func_020b785c(arg0, (s32) sp8);
     func_02016c74((s32) sp8);
     if (func_020a74d8(arg0) == 0) {

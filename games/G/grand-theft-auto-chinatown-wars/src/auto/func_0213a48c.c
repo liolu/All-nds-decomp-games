@@ -14,7 +14,7 @@ s32 func_0213a48c(void *arg0) {
         M2C_FIELD(arg0, u16 *, 2) = (u16) M2C_FIELD(&data_021fb4b0, u16 *, 0xA);
         M2C_FIELD(arg0, u16 *, 4) = (u16) M2C_FIELD(&data_021fb4b0, u16 *, 0xC);
         M2C_FIELD(arg0, u16 *, 6) = (u16) M2C_FIELD(&data_021fb4b0, u16 *, 0xE);
-        var_r0 = 0;
+        var_r0                    = 0;
     }
     return var_r0;
 }

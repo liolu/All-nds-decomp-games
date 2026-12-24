@@ -10,7 +10,10 @@ struct VC2 {
     virtual void v();
 };
 extern "C" {
-typedef struct { s32 a; s32 b; } PAIR8;
+typedef struct {
+    s32 a;
+    s32 b;
+} PAIR8;
 void func_020a719c(...);
 s32 func_020a74d8(...);
 void func_020a7004(...);
@@ -23,7 +26,7 @@ extern M2C_UNK data_ov086_0222a2d0;
 void func_ov086_02223380(s8 *arg0) {
     func_020a719c((s32) &data_021ec67c, 0);
     if (func_020a74d8(arg0 + 0x34) != 0) {
-        func_020a7004(arg0 + 0x34, 0, 0, 0,  0,  0,  0,  0,  0,  0);
+        func_020a7004(arg0 + 0x34, 0, 0, 0, 0, 0, 0, 0, 0, 0);
         func_020a71f4(arg0 + 0x34, 1);
         func_020a719c(arg0 + 0x34, 0);
         ((VC2 *) (((s8 *) arg0 + 0x34)))->v();

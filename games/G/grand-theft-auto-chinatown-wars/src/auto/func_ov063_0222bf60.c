@@ -14,10 +14,10 @@ void func_ov063_0222bf60(void *arg0) {
 
     M2C_FIELD(arg0, s32 *, 0) = func_020abf24(&data_021ec67c);
     M2C_FIELD(arg0, s32 *, 4) = func_020ad91c(&data_021ec67c);
-    var_r4 = 0;
+    var_r4                    = 0;
     do {
-        temp_r5 = arg0 + (var_r4 * 4);
-        M2C_FIELD(temp_r5, s32 *, 8) = func_020ac0cc(&data_021ec67c, var_r4);
+        temp_r5                         = arg0 + (var_r4 * 4);
+        M2C_FIELD(temp_r5, s32 *, 8)    = func_020ac0cc(&data_021ec67c, var_r4);
         M2C_FIELD(temp_r5, s32 *, 0x34) = func_020ac164(&data_021ec67c, var_r4);
         var_r4 += 1;
     } while ((u32) var_r4 < 0xBU);

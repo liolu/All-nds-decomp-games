@@ -44,7 +44,7 @@ void func_ov082_022269a0(s32 arg0) {
             }
             func_02016c74((s32) sp10);
             if (var_r6_2 != 0) {
-                func_020a8364((s32) &data_021ec7a8, 0x4C8, 0, 0xD2,  1,  1,  1,  1);
+                func_020a8364((s32) &data_021ec7a8, 0x4C8, 0, 0xD2, 1, 1, 1, 1);
             }
         }
         var_r4 += 1;

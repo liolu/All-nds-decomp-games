@@ -35,10 +35,10 @@ loop_1:
     if ((s32) M2C_FIELD(arg0, s32 *, 0xB68) >= 3) {
         M2C_FIELD(arg0, s32 *, 0xB68) = 0;
     }
-    func_020a3818(sp34, (M2C_UNK *)((s8 *)&data_ov090_02227658 + (M2C_FIELD(arg0, s32 *, 0xB68) * 0xC)));
+    func_020a3818(sp34, (M2C_UNK *) ((s8 *) &data_ov090_02227658 + (M2C_FIELD(arg0, s32 *, 0xB68) * 0xC)));
     func_02001970(sp1C, 0x6000);
     if (func_020be358(&data_021ebfe9, sp34, sp1C, 0) == 0) {
-        func_020a3818(sp28, (M2C_UNK *)((s8 *)&data_ov090_02227658 + (M2C_FIELD(arg0, s32 *, 0xB68) * 0xC)));
+        func_020a3818(sp28, (M2C_UNK *) ((s8 *) &data_ov090_02227658 + (M2C_FIELD(arg0, s32 *, 0xB68) * 0xC)));
         func_02001970(sp18, 0x6000);
         func_020a1694(sp20, sp28, sp18);
         func_020bd7d8(sp10, &data_021ebfe9, sp20, 0, 1);

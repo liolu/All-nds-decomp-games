@@ -92,7 +92,8 @@ void func_ov096_02225314(s32 arg0, s32 arg1) {
         func_02001c34((s32) sp12C, (s32) sp7C, (s32) sp78, (s32) sp74);
         func_020a3818((s32) sp138, (s32) ((s8 *) &data_ov096_02227af0 + temp_r6));
         func_01ff91c0((s32) sp144, (s32) sp138, (s32) sp12C);
-        func_020a7bb8((s32) &data_021ebfe7, (s32) sp144, 5, 5, /* extra? */ 5, /* extra? */ 7, /* extra? */ 7, /* extra? */ 7, /* extra? */ sp120);
+        func_020a7bb8((s32) &data_021ebfe7, (s32) sp144, 5, 5, /* extra? */ 5, /* extra? */ 7, /* extra? */ 7, /* extra? */ 7,
+                      /* extra? */ sp120);
         func_02002008((s32) sp50, 1);
         func_02002008((s32) sp54, 1);
         func_02002008((s32) sp58, 0);
@@ -103,7 +104,8 @@ void func_ov096_02225314(s32 arg0, s32 arg1) {
         func_02001c34((s32) spFC, (s32) sp64, (s32) sp60, (s32) sp5C);
         func_020a3818((s32) sp108, (s32) ((s8 *) &data_ov096_02227af0 + temp_r6));
         func_01ff91c0((s32) sp114, (s32) sp108, (s32) spFC);
-        func_020a7bb8((s32) &data_021ebfe7, (s32) sp114, 5, 5, /* extra? */ 5, /* extra? */ 7, /* extra? */ 7, /* extra? */ 7, /* extra? */ spF0);
+        func_020a7bb8((s32) &data_021ebfe7, (s32) sp114, 5, 5, /* extra? */ 5, /* extra? */ 7, /* extra? */ 7, /* extra? */ 7,
+                      /* extra? */ spF0);
         func_02002008((s32) sp38, 1);
         func_02002008((s32) sp3C, 0);
         func_02002008((s32) sp40, -1);
@@ -114,7 +116,8 @@ void func_ov096_02225314(s32 arg0, s32 arg1) {
         func_02001c34((s32) spCC, (s32) sp4C, (s32) sp48, (s32) sp44);
         func_020a3818((s32) spD8, (s32) ((s8 *) &data_ov096_02227af0 + temp_r6));
         func_01ff91c0((s32) spE4, (s32) spD8, (s32) spCC);
-        func_020a7bb8((s32) &data_021ebfe7, (s32) spE4, 5, 5, /* extra? */ 5, /* extra? */ 7, /* extra? */ 7, /* extra? */ 7, /* extra? */ spC0);
+        func_020a7bb8((s32) &data_021ebfe7, (s32) spE4, 5, 5, /* extra? */ 5, /* extra? */ 7, /* extra? */ 7, /* extra? */ 7,
+                      /* extra? */ spC0);
         func_02002008((s32) sp20, 1);
         func_02002008((s32) sp24, -1);
         func_02002008((s32) sp28, 0);
@@ -125,13 +128,14 @@ void func_ov096_02225314(s32 arg0, s32 arg1) {
         func_02001c34((s32) sp9C, (s32) sp34, (s32) sp30, (s32) sp2C);
         func_020a3818((s32) spA8, (s32) ((s8 *) &data_ov096_02227af0 + temp_r6));
         func_01ff91c0((s32) spB4, (s32) spA8, (s32) sp9C);
-        func_020a7bb8((s32) &data_021ebfe7, (s32) spB4, 5, 5, /* extra? */ 5, /* extra? */ 7, /* extra? */ 7, /* extra? */ 7, /* extra? */ sp90);
+        func_020a7bb8((s32) &data_021ebfe7, (s32) spB4, 5, 5, /* extra? */ 5, /* extra? */ 7, /* extra? */ 7, /* extra? */ 7,
+                      /* extra? */ sp90);
     }
     func_ov096_02225634(arg0, arg1);
     if (func_020aa570(func_ov096_02225680(arg0 + 0xD0, arg1)) != 0) {
         {
             s32 *obj = (s32 *) func_ov096_02225680(arg0 + 0xD0, arg1);
-            (**(M2C_UNK (***)()) obj)(obj);
+            (**(M2C_UNK(***)()) obj)(obj);
         }
     }
     if (func_020a74d8(func_ov096_02225010(arg0 + 0x1C, arg1)) != 0) {
@@ -142,8 +146,9 @@ void func_ov096_02225314(s32 arg0, s32 arg1) {
     func_02016cf4((s32) sp18);
     func_020a3818((s32) sp84, (s32) ((s8 *) &data_ov096_02227af0 + temp_r6));
     func_020a6d30(func_ov096_02225010(arg0 + 0x1C, arg1), (s32) sp84, 0, 0);
-    func_020b40d4(func_ov096_02225010(arg0 + 0x1C, arg1), *((M2C_UNK *)((s8 *)&data_ov096_02227a3c + (arg1 * 4))));
-    func_020a7004(func_ov096_02225010(arg0 + 0x1C, arg1), 1, 1, 1, /* extra? */ 1, /* extra? */ 1, /* extra? */ 1, /* extra? */ 1, /* extra? */ 1, /* extra? */ 0);
+    func_020b40d4(func_ov096_02225010(arg0 + 0x1C, arg1), *((M2C_UNK *) ((s8 *) &data_ov096_02227a3c + (arg1 * 4))));
+    func_020a7004(func_ov096_02225010(arg0 + 0x1C, arg1), 1, 1, 1, /* extra? */ 1, /* extra? */ 1, /* extra? */ 1,
+                  /* extra? */ 1, /* extra? */ 1, /* extra? */ 0);
     func_020a71f4(func_ov096_02225010(arg0 + 0x1C, arg1), 0);
     func_020a6f74(func_ov096_02225010(arg0 + 0x1C, arg1), 1);
     *(s8 *) func_ov096_0222500c(arg0 + 0xAC, arg1) = 0;

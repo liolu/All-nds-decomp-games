@@ -17,7 +17,7 @@ void func_ov138_022353a0(void) {
     } else {
         var_r1 = 0;
     }
-    M2C_FIELD(temp_r4, s8 *, 0x1A0) = var_r1;
+    M2C_FIELD(temp_r4, s8 *, 0x1A0)      = var_r1;
     M2C_FIELD(&data_02178a20, s8 *, 0xC) = 0;
     func_0209ad90(&data_021eb1d4, 3);
     M2C_FIELD(temp_r4, s8 *, 0xB1) = 1;

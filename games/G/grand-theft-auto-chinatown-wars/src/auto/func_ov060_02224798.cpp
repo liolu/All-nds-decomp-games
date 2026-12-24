@@ -1,13 +1,13 @@
 /* compiler: 2.0/sp1p6 -thumb */
 #include "m2c.h"
 extern "C" {
-M2C_UNK func_01fff558(...); 
-M2C_UNK func_02002a58(...);                   
-M2C_UNK func_020a7790(...);   
-M2C_UNK func_020a77b0(...);           
-M2C_UNK func_020ace08(...);        
-M2C_UNK func_020af454(...);                            
-M2C_UNK func_020b61e8(...);   
+M2C_UNK func_01fff558(...);
+M2C_UNK func_02002a58(...);
+M2C_UNK func_020a7790(...);
+M2C_UNK func_020a77b0(...);
+M2C_UNK func_020ace08(...);
+M2C_UNK func_020af454(...);
+M2C_UNK func_020b61e8(...);
 extern M2C_UNK data_021ebfe2;
 extern M2C_UNK data_021ec67c;
 extern M2C_UNK data_ov060_02228de8;
@@ -16,7 +16,10 @@ extern M2C_UNK data_ov060_02228df8;
 extern M2C_UNK data_ov060_02228e00;
 extern M2C_UNK data_ov060_02228e08;
 
-typedef struct { s32 a; s32 b; } PAIR8;
+typedef struct {
+    s32 a;
+    s32 b;
+} PAIR8;
 void func_ov060_02224798(s8 *arg0) {
     s32 sp20[2];
     s32 sp18[2];

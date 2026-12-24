@@ -6,7 +6,7 @@ s32 func_ov172_022361dc(s32 arg0) {
     s32 temp_r0;
 
     M2C_FIELD(arg0, s32 *, 0xF0) = (s32) (M2C_FIELD(arg0, s32 *, 0xF0) + 1);
-    temp_r0 = M2C_FIELD(arg0, s32 *, 0xF0);
+    temp_r0                      = M2C_FIELD(arg0, s32 *, 0xF0);
     if (temp_r0 == 3) {
         return 0;
     }

@@ -31,9 +31,10 @@ s32 func_ov101_022277f4(s32 arg0) {
         return 1;
     }
     var_r4_2 = 0;
-    temp_r5 = arg0 + 0x5C;
+    temp_r5  = arg0 + 0x5C;
 loop_7:
-    if ((func_020a74d8(func_ov101_0222738c(temp_r5, var_r4_2) + 0x1C) != 0) && (func_020a6f30(func_ov101_0222738c(temp_r5, var_r4_2) + 0x1C) != 0)) {
+    if ((func_020a74d8(func_ov101_0222738c(temp_r5, var_r4_2) + 0x1C) != 0) &&
+        (func_020a6f30(func_ov101_0222738c(temp_r5, var_r4_2) + 0x1C) != 0)) {
         func_020a6cf8(sp8, func_ov101_0222738c(temp_r5, var_r4_2) + 0x1C);
         func_02001970(sp0, 0xA000);
         if (func_020be358(&data_021ebfe9, sp8, sp0, 0) != 0) {

@@ -37,18 +37,18 @@ void func_ov098_0222a520(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         func_020a71f4(arg0 + 0x1C, 1);
         func_020ad15c(arg0 + 0x1C, 0, 0xB);
         switch (arg3) {                             /* irregular */
-        case 0:
-            func_020abffc(arg0 + 0x1C, 5, -1, 0);
-            func_020ac2f0(arg0 + 0x1C, func_ov098_0222a62c(0x28));
-            func_020ad218(arg0 + 0x1C, 0x14);
-            func_020ad208(arg0 + 0x1C, 0x32);
-            break;
-        case 1:
-            func_020abffc(arg0 + 0x1C, 8, -1, 0);
-            func_020ac2f0(arg0 + 0x1C, func_ov098_0222a62c(0x3C));
-            func_020ad218(arg0 + 0x1C, 0xF);
-            func_020ad208(arg0 + 0x1C, 0x28);
-            break;
+            case 0:
+                func_020abffc(arg0 + 0x1C, 5, -1, 0);
+                func_020ac2f0(arg0 + 0x1C, func_ov098_0222a62c(0x28));
+                func_020ad218(arg0 + 0x1C, 0x14);
+                func_020ad208(arg0 + 0x1C, 0x32);
+                break;
+            case 1:
+                func_020abffc(arg0 + 0x1C, 8, -1, 0);
+                func_020ac2f0(arg0 + 0x1C, func_ov098_0222a62c(0x3C));
+                func_020ad218(arg0 + 0x1C, 0xF);
+                func_020ad208(arg0 + 0x1C, 0x28);
+                break;
         }
         func_020ac300(arg0 + 0x1C, 1);
     }

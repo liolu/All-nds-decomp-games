@@ -18,18 +18,18 @@ void func_020bdd28(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4, u8 arg5, M2C
     s32 var_r5;
 
     temp_r0 = (s32) (func_020bd934(arg2, arg3, (s32) arg4, (s32) arg5, &arg7, &arg6, (s32) arg8));
-    var_r4 = (s32) (0);
-    var_r5 = (s32) (0);
+    var_r4  = (s32) (0);
+    var_r5  = (s32) (0);
     if (temp_r0 != 0) {
         func_020abc48((s32) sp14, temp_r0);
         var_r4 = (s32) (1);
         var_r1 = (M2C_UNK **) (sp14);
     } else {
         func_020a6a8c((s32) spC);
-        var_r5 = (s32) (1);
-        (*(s32 * *) spC) = &data_0215a888;
-        var_r1 = (M2C_UNK **) (spC);
-        (*(s32 * *) spC) = &data_02161b1c;
+        var_r5          = (s32) (1);
+        (*(s32 **) spC) = &data_0215a888;
+        var_r1          = (M2C_UNK **) (spC);
+        (*(s32 **) spC) = &data_02161b1c;
     }
     func_020abc14(arg0, (s32) var_r1);
     if (var_r5 != 0) {

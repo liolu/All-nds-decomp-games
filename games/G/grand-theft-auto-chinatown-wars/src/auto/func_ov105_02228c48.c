@@ -9,6 +9,6 @@ void func_ov105_02228c48(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 temp_r0;
 
     temp_r0 = func_ov105_02226bec(arg0 + 0x24);
-    sp0 = (s32) M2C_FIELD(&sp0, u8 *, 0x14);
+    sp0     = (s32) M2C_FIELD(&sp0, u8 *, 0x14);
     func_ov105_02228c68(temp_r0, arg2, arg3, arg4);
 }

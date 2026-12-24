@@ -1,7 +1,10 @@
 /* compiler: 2.0/sp1p6 -thumb */
 #include "m2c.h"
 
-typedef struct { s32 a; s32 b; } PAIR8;
+typedef struct {
+    s32 a;
+    s32 b;
+} PAIR8;
 s32 func_020a74d8();
 s32 func_020a6f30();
 void func_020b8c48();
@@ -37,18 +40,19 @@ void func_ov093_0222183c(s32 arg0) {
     s32 temp_r7;
     s32 var_r5;
 
-    sp8 = arg0;
+    sp8                         = arg0;
     M2C_FIELD(arg0, s8 *, 0x61) = 1;
     if ((func_020a74d8(arg0 + 0x1C) != 0) && (func_020a6f30(sp8 + 0x1C) != 0)) {
         func_020b8c48(sp8 + 0x1C, 1);
         func_020b8bfc(sp8 + 0x1C, 0x19);
         func_020a71f4(sp8 + 0x1C, 0);
     }
-    var_r5 = 0;
+    var_r5  = 0;
     temp_r4 = sp8 + 0x30;
     temp_r6 = sp8 + 0x40;
     do {
-        if ((func_020a74d8(func_ov093_022212bc(temp_r4, var_r5)) != 0) && (func_020a6f30(func_ov093_022212bc(temp_r4, var_r5)) != 0)) {
+        if ((func_020a74d8(func_ov093_022212bc(temp_r4, var_r5)) != 0) &&
+            (func_020a6f30(func_ov093_022212bc(temp_r4, var_r5)) != 0)) {
             func_020aced0(func_ov093_022212bc(temp_r4, var_r5));
             func_020abcc4((s32) sp18, func_ov093_022212bc(temp_r4, var_r5));
             temp_r7 = func_020a74d8((s32) sp18);

@@ -10,10 +10,10 @@ void func_02070928(void *arg0) {
     u32 var_r4;
     void *var_r5;
 
-    var_r4 = 0;
+    var_r4                      = 0;
     M2C_FIELD(arg0, s8 *, 0xC7) = 0;
     M2C_FIELD(arg0, s8 *, 0xC8) = 0;
-    var_r5 = arg0 + 0x14;
+    var_r5                      = arg0 + 0x14;
     do {
         func_02070c54(var_r5, 0);
         func_02070d8c(var_r5, 0, 0, 0);

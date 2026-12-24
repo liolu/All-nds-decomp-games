@@ -16,7 +16,7 @@ void func_ov070_022291bc(s32 arg0) {
 
     func_020af454(arg0);
     func_ov070_02229240(arg0 + 0x14C);
-    var_r4 = 0;
+    var_r4                       = 0;
     M2C_FIELD(arg0, s8 *, 0xEF4) = 0;
     if (func_ov070_02229270(arg0 + 0x1C) > 0) {
         temp_r6 = arg0 + 0x1C;
@@ -31,7 +31,7 @@ void func_ov070_022291bc(s32 arg0) {
             if (func_020a74d8(func_ov070_02229274(arg0 + 0x13C, var_r4_2)) != 0) {
                 {
                     s32 *obj = (s32 *) func_ov070_02229274(arg0 + 0x13C, var_r4_2);
-                    (**(M2C_UNK (***)()) obj)(obj);
+                    (**(M2C_UNK(***)()) obj)(obj);
                 }
             }
             var_r4_2 += 1;

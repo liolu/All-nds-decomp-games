@@ -26,9 +26,9 @@ void func_ov007_02222da0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *temp_r0;
     void *temp_r6;
 
-    spC = arg1;
+    spC     = arg1;
     temp_r7 = arg2 << 5;
-    sp10 = arg3;
+    sp10    = arg3;
     func_020b7848(sp2C, arg0 + 0x3C4 + temp_r7);
     func_020bcec4(sp24, &data_021ebfe9, M2C_FIELD(arg0, s32 *, 0x84), sp2C, sp10, (s32) *func_0201d714(func_0201d558(), 0), 0);
     temp_r4 = spC * 0x3C;
@@ -41,7 +41,7 @@ void func_ov007_02222da0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_020abc14(sp1C, temp_r6 + temp_r4);
     func_02032b9c(func_0209f63c(arg0, sp1C), M2C_FIELD(arg0, s32 *, 0x84), 0);
     func_020a6c10(sp1C);
-    temp_r0 = arg0 + temp_r7;
+    temp_r0                                  = arg0 + temp_r7;
     M2C_FIELD((temp_r0 + sp10), s8 *, 0x3DC) = (s8) spC;
     M2C_FIELD((arg0 + temp_r4), u8 *, 0x125) = (u8) M2C_FIELD(temp_r0, u8 *, 0x3CC);
     func_020abc14(sp14, temp_r6 + temp_r4);

@@ -23,7 +23,7 @@ void func_02120e98(void *arg0) {
     if ((temp_r0 != -1) && (M2C_FIELD(var_r4, s32 *, 0xC4) != 0)) {
         func_021111fc(temp_r0);
     }
-    M2C_FIELD(var_r4, s32 *, 0) = -1;
+    M2C_FIELD(var_r4, s32 *, 0)    = -1;
     M2C_FIELD(var_r4, s32 *, 0xAC) = 0;
     if (M2C_FIELD(var_r4, s32 *, 0xC4) != 0) {
         func_021115a4();

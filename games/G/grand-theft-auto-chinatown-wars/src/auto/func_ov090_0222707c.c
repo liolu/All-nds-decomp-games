@@ -43,11 +43,11 @@ void *func_ov090_0222707c(void *arg0) {
     func_020a2a28(sp0);
     func_020b785c(arg0 + 0x1C, sp0);
     func_02016c74(sp0);
-    M2C_FIELD(arg0, s32 *, 0xD8) = 0;
-    M2C_FIELD(arg0, s8 *, 0xDC) = 0;
-    M2C_FIELD(arg0, s8 *, 0xDD) = 0;
+    M2C_FIELD(arg0, s32 *, 0xD8)  = 0;
+    M2C_FIELD(arg0, s8 *, 0xDC)   = 0;
+    M2C_FIELD(arg0, s8 *, 0xDD)   = 0;
     M2C_FIELD(arg0, s32 *, 0x120) = 0xA8C;
     M2C_FIELD(arg0, s32 *, 0x124) = 0;
-    M2C_FIELD(arg0, s32 *, 0xA8) = -1;
+    M2C_FIELD(arg0, s32 *, 0xA8)  = -1;
     return arg0;
 }

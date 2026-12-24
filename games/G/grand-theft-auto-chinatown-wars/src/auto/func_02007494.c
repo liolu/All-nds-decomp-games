@@ -19,7 +19,7 @@ void func_02007494(void *arg0) {
 
     func_0213380c(0x40);
     data_021721b8 = 0x10 | (data_021721b8 & 0xFFCFFFEF);
-    temp_r0 = M2C_FIELD(arg0, s32 *, 0);
+    temp_r0       = M2C_FIELD(arg0, s32 *, 0);
     if (temp_r0 != 0) {
         func_02006270(temp_r0, 0);
     }
@@ -29,7 +29,7 @@ void func_02007494(void *arg0) {
         var_r0 = func_0200b9b0(var_r0, 0);
     }
     M2C_FIELD(arg0, s32 *, 8) = var_r0;
-    var_r0_2 = func_02001848(0x408);
+    var_r0_2                  = func_02001848(0x408);
     if (var_r0_2 != 0) {
         var_r0_2 = func_0200b9b0(var_r0_2, 1);
     }

@@ -11,13 +11,13 @@ void *func_0200b5a0(void *arg0, u8 arg1) {
     u32 var_r2;
 
     M2C_FIELD(arg0, M2C_UNK **, 0) = &data_02158b4c;
-    M2C_FIELD(arg0, u8 *, 0xC) = arg1;
+    M2C_FIELD(arg0, u8 *, 0xC)     = arg1;
     if (M2C_FIELD(arg0, u8 *, 0xC) != 0) {
         var_r0 = func_020013c4((s32) &data_027e0130, 0x40);
     } else {
         var_r0 = func_0200490c(0x40);
     }
-    var_r2 = 0;
+    var_r2                    = 0;
     M2C_FIELD(arg0, s32 *, 4) = var_r0;
     do {
         *(s8 *) ((s8 *) M2C_FIELD(arg0, s32 *, 4) + var_r2) = 0;

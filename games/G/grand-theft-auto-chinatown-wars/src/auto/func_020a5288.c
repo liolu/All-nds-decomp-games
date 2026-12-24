@@ -1,7 +1,10 @@
 /* compiler: 2.0/sp1p6 -thumb */
 #include "m2c.h"
 
-typedef struct { s32 a; s32 b; } PAIR8;
+typedef struct {
+    s32 a;
+    s32 b;
+} PAIR8;
 M2C_UNK func_02002a58();                   /* extern */
 M2C_UNK func_02016c74();                   /* extern */
 M2C_UNK func_02017100();                 /* extern */
@@ -45,7 +48,10 @@ void func_020a5288(void *arg0) {
     func_020a841c(&data_021ec7a8);
     func_020ada7c(&data_021ec67c, 0, 1);
     temp_r1 = M2C_FIELD(arg0, s32 *, 0x5F8);
-    if ((temp_r1 != 0x2E4) && (temp_r1 != 0x2E5) && (temp_r1 != 0x2E6) && (temp_r1 != 0x2E7) && (temp_r1 != 0x2E8) && (temp_r1 != 0x2E9) && (temp_r1 != 0x2EA) && (temp_r1 != 0x2D2) && (temp_r1 != 0x2D3) && (temp_r1 != 0x2D4) && (temp_r1 != 0x2D5) && (temp_r1 != 0x2D6) && (temp_r1 != 0x2D1) && (temp_r1 != 0x2D7) && (temp_r1 != 0x2DD) && (temp_r1 != 0x2DA)) {
+    if ((temp_r1 != 0x2E4) && (temp_r1 != 0x2E5) && (temp_r1 != 0x2E6) && (temp_r1 != 0x2E7) && (temp_r1 != 0x2E8) &&
+        (temp_r1 != 0x2E9) && (temp_r1 != 0x2EA) && (temp_r1 != 0x2D2) && (temp_r1 != 0x2D3) && (temp_r1 != 0x2D4) &&
+        (temp_r1 != 0x2D5) && (temp_r1 != 0x2D6) && (temp_r1 != 0x2D1) && (temp_r1 != 0x2D7) && (temp_r1 != 0x2DD) &&
+        (temp_r1 != 0x2DA)) {
         func_020a2a3c(sp0, 0, 0);
         func_020a53b4(arg0 + 0x1C, sp0);
         func_02002a58(sp0);

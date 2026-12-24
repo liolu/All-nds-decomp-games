@@ -15,20 +15,23 @@ struct VC0 {
     virtual void v();
 };
 extern "C" {
-M2C_UNK func_01fff558(...); 
-M2C_UNK func_02002a58(...);                   
-M2C_UNK func_02016c74(...);                   
-M2C_UNK func_020a8364(...); 
-M2C_UNK func_020af454(...);                            
-s32 func_ov085_02226268(...);              
-M2C_UNK func_ov085_022268a4(...);     
-M2C_UNK func_ov085_02226b44(...);           
-M2C_UNK func_ov085_0222714c(...);   
-M2C_UNK func_ov085_02227404(...);        
+M2C_UNK func_01fff558(...);
+M2C_UNK func_02002a58(...);
+M2C_UNK func_02016c74(...);
+M2C_UNK func_020a8364(...);
+M2C_UNK func_020af454(...);
+s32 func_ov085_02226268(...);
+M2C_UNK func_ov085_022268a4(...);
+M2C_UNK func_ov085_02226b44(...);
+M2C_UNK func_ov085_0222714c(...);
+M2C_UNK func_ov085_02227404(...);
 extern M2C_UNK data_021ec7a8;
 extern M2C_UNK data_ov085_02229b30;
 
-typedef struct { s32 a; s32 b; } PAIR8;
+typedef struct {
+    s32 a;
+    s32 b;
+} PAIR8;
 void func_ov085_02227458(s8 **arg0) {
     s32 sp18[2];
     s32 sp10[2];

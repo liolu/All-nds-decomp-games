@@ -23,16 +23,16 @@ s32 func_021205cc(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     if (temp_r0 == NULL) {
         return 1;
     }
-    M2C_FIELD(temp_r0, s32 *, 4) = arg0;
-    M2C_FIELD(temp_r0, s32 *, 0xC) = arg2;
-    M2C_FIELD(temp_r0, s32 *, 8) = arg1;
+    M2C_FIELD(temp_r0, s32 *, 4)    = arg0;
+    M2C_FIELD(temp_r0, s32 *, 0xC)  = arg2;
+    M2C_FIELD(temp_r0, s32 *, 8)    = arg1;
     M2C_FIELD(temp_r0, s32 *, 0x38) = sp0;
     M2C_FIELD(temp_r0, s32 *, 0x3C) = arg4;
     M2C_FIELD(temp_r0, s32 *, 0x40) = arg5;
-    M2C_FIELD(temp_r0, s32 *, 0) = func_021111ec(2, 2, 0);
+    M2C_FIELD(temp_r0, s32 *, 0)    = func_021111ec(2, 2, 0);
     M2C_FIELD(temp_r0, s32 *, 0x24) = 0;
-    M2C_FIELD(temp_r0, s8 *, 0x36) = 0;
-    M2C_FIELD(temp_r0, s8 *, 0x37) = 0;
+    M2C_FIELD(temp_r0, s8 *, 0x36)  = 0;
+    M2C_FIELD(temp_r0, s8 *, 0x37)  = 0;
     M2C_FIELD(temp_r0, s32 *, 0x30) = 0;
     M2C_FIELD(temp_r0, s16 *, 0x34) = 0;
     M2C_FIELD(temp_r0, s32 *, 0x28) = 0;

@@ -12,7 +12,7 @@ s32 func_020af71c(s32 arg0, s32 arg1) {
     if (arg1 > -1) {
         var_r0 = M2C_FIELD(arg0, u32 *, 0x28);
         if ((u32) arg1 < var_r0) {
-            var_r0 = M2C_FIELD(arg0, u32 *, 0x2C);
+            var_r0  = M2C_FIELD(arg0, u32 *, 0x2C);
             temp_r6 = arg1 * 4;
             temp_r4 = *(s32 *) ((s8 *) var_r0 + temp_r6);
             if (temp_r4 != 0) {
@@ -20,7 +20,7 @@ s32 func_020af71c(s32 arg0, s32 arg1) {
                     func_020fcedc(temp_r4);
                     func_02001870(temp_r4);
                 }
-                var_r0 = M2C_FIELD(arg0, u32 *, 0x2C);
+                var_r0                             = M2C_FIELD(arg0, u32 *, 0x2C);
                 *(s32 *) ((s8 *) var_r0 + temp_r6) = 0;
             }
         }

@@ -14,7 +14,8 @@ void func_02036834(s32 arg0, s32 arg1) {
     s32 var_r4;
 
     var_r4 = arg1;
-    if ((M2C_FIELD(arg0, u8 *, 0x212) == 0) && (var_r4 != 0) && (arg0 == *((M2C_UNK *)((s8 *)&data_027e06f8 + (data_027e06f4 * 4))))) {
+    if ((M2C_FIELD(arg0, u8 *, 0x212) == 0) && (var_r4 != 0) &&
+        (arg0 == *((M2C_UNK *) ((s8 *) &data_027e06f8 + (data_027e06f4 * 4))))) {
         func_0205eaac((s32) &data_021e1110, 1);
     }
     if ((u32) var_r4 >= (u32) M2C_FIELD(&data_0215a7d4, u32 *, 0x3C)) {

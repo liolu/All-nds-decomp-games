@@ -79,7 +79,7 @@ void func_020381e4(s32 *arg0, s32 arg1, s32 arg2) {
         return;
     }
     temp_r0 = (s32) (func_02037fa8(arg1, arg2, 1));
-    *arg0 = temp_r0;
+    *arg0   = temp_r0;
     if (temp_r0 != 0) {
         if (M2C_FIELD(temp_r0, u8 *, 0x18) == 0) {
             ((VC0 *) (temp_r0))->v();

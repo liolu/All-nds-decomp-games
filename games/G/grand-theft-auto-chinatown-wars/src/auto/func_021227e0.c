@@ -13,7 +13,7 @@ void func_021227e0(void *arg0) {
             func_021227b8(arg0);
         }
         if (M2C_FIELD(arg0, s32 *, 0x10) == 0) {
-            M2C_FIELD(arg0, M2C_UNK (**)(void *, s32, s32, s32), 0x44)(arg0, 2, 0, M2C_FIELD(arg0, s32 *, 0x48));
+            M2C_FIELD(arg0, M2C_UNK(**)(void *, s32, s32, s32), 0x44)(arg0, 2, 0, M2C_FIELD(arg0, s32 *, 0x48));
         }
     }
 }

@@ -12,6 +12,6 @@ s32 func_02028c34(s32 arg0) {
     func_02028b3c(arg0 + 0x78);
     func_02028b3c(arg0 + 0x70);
     func_02148bac(arg0 + 4, 0xD, 8, (s32) &func_0201f690);
-    func_01ff80e0(*(M2C_UNK *)arg0, arg0);
+    func_01ff80e0(*(M2C_UNK *) arg0, arg0);
     return arg0;
 }

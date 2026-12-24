@@ -74,7 +74,7 @@ void func_02047904(s32 arg0, s16 arg1) {
             return;
         }
         M2C_FIELD(arg0, s16 *, 0xA0) = (s16) (-1);
-        M2C_FIELD(arg0, s8 *, 0x9A) = (s8) (0);
+        M2C_FIELD(arg0, s8 *, 0x9A)  = (s8) (0);
         if (M2C_FIELD(arg0, s8 *, 0x9A) == 0) {
             ((VC0 *) (arg0))->v();
         }

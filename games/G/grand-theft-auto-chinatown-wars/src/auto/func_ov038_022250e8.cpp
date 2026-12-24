@@ -26,11 +26,11 @@ void func_ov038_022250e8(s32 arg0) {
     M2C_FIELD(arg0, s32 *, 0x2C) = (s32) (0);
     M2C_FIELD(arg0, s32 *, 0x30) = (s32) (0);
     M2C_FIELD(arg0, s32 *, 0x34) = (s32) (0);
-    M2C_FIELD(arg0, s8 *, 0x38) = (s8) (0);
+    M2C_FIELD(arg0, s8 *, 0x38)  = (s8) (0);
     M2C_FIELD(arg0, s32 *, 0x3C) = (s32) (1);
-    M2C_FIELD(arg0, s8 *, 0x48) = (s8) (0);
-    M2C_FIELD(arg0, s8 *, 0x49) = (s8) (0);
-    M2C_FIELD(arg0, s8 *, 0x4A) = (s8) (0);
+    M2C_FIELD(arg0, s8 *, 0x48)  = (s8) (0);
+    M2C_FIELD(arg0, s8 *, 0x49)  = (s8) (0);
+    M2C_FIELD(arg0, s8 *, 0x4A)  = (s8) (0);
     func_02002ae4(arg0 + 0x50);
     func_02002ae4(arg0 + 0x54);
     func_02002ae4(arg0 + 0x58);

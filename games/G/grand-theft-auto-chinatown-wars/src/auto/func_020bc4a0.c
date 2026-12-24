@@ -11,7 +11,8 @@ s32 func_020bc4a0(void) {
     s32 sp0[2];
 
     func_020abcc4(sp0, &data_021ec67c);
-    if ((func_020a74d8(sp0) != 0) && ((func_020b7c48(sp0) == 0x12) || (func_020b7c48(sp0) == 8) || (func_020b7c48(sp0) == 6) || (func_020b7c48(sp0) == 4) || (func_020b7c48(sp0) == 0x22))) {
+    if ((func_020a74d8(sp0) != 0) && ((func_020b7c48(sp0) == 0x12) || (func_020b7c48(sp0) == 8) || (func_020b7c48(sp0) == 6) ||
+                                      (func_020b7c48(sp0) == 4) || (func_020b7c48(sp0) == 0x22))) {
         func_02016c74(sp0);
         return 1;
     }

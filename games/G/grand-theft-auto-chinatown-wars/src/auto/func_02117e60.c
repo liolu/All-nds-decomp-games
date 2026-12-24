@@ -9,7 +9,7 @@ extern M2C_UNK func_02117e44;
 s32 func_02117e60(void **arg0) {
     void *temp_r4;
 
-    temp_r4 = *arg0;
+    temp_r4                          = *arg0;
     M2C_FIELD(temp_r4, s32 *, 0x3B4) = func_02110b2c(8, 1, &func_02117e44);
     if (M2C_FIELD(temp_r4, s32 *, 0x3B4) == 0) {
         func_0211b8f8(arg0, &data_0216e560);

@@ -57,7 +57,7 @@ s32 func_ov036_022213bc(void *arg0, s32 arg1) {
         return 1;
     }
     temp_r0_2 = M2C_FIELD(temp_r4_2, s32 *, 0x30);
-    temp_r6 = M2C_FIELD(arg0, s32 *, 0x30);
+    temp_r6   = M2C_FIELD(arg0, s32 *, 0x30);
     if (temp_r6 > temp_r0_2) {
         return 0;
     }

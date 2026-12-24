@@ -18,7 +18,7 @@ void func_020f6574(s8 **arg0, s32 arg1) {
             var_r5 = (s8 **) (NULL);
         }
         if (var_r5 != NULL) {
-            func_020db708(*((M2C_UNK *)((s8 *)&data_027e06f8 + (M2C_FIELD(var_r5, s32 *, 0xE7C) * 4))) + 0x298, 0xB, arg1);
+            func_020db708(*((M2C_UNK *) ((s8 *) &data_027e06f8 + (M2C_FIELD(var_r5, s32 *, 0xE7C) * 4))) + 0x298, 0xB, arg1);
         }
     }
 }

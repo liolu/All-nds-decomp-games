@@ -29,37 +29,37 @@ void func_020151c8(void *arg0) {
         }
         temp_r0 = M2C_FIELD(arg0, u32 *, 0);
         switch (temp_r0) {
-        case 1:
-            func_02015290(arg0);
-            break;
-        case 2:
-            if (M2C_FIELD(arg0, u8 *, 0x1C) != 0) {
-                func_02015854(arg0);
-            } else {
-                func_020152c4(arg0);
+            case 1:
+                func_02015290(arg0);
+                break;
+            case 2:
+                if (M2C_FIELD(arg0, u8 *, 0x1C) != 0) {
+                    func_02015854(arg0);
+                } else {
+                    func_020152c4(arg0);
+                    func_02015ccc(arg0);
+                }
+                break;
+            case 0:
+                if (M2C_FIELD(arg0, u8 *, 0x1C) != 0) {
+                    func_02015854(arg0);
+                } else {
+                    func_02015e4c(arg0);
+                    func_02015e84(arg0);
+                    func_02015298(arg0);
+                    func_02015ccc(arg0);
+                }
+                break;
+            case 3:
                 func_02015ccc(arg0);
-            }
-            break;
-        case 0:
-            if (M2C_FIELD(arg0, u8 *, 0x1C) != 0) {
-                func_02015854(arg0);
-            } else {
-                func_02015e4c(arg0);
-                func_02015e84(arg0);
-                func_02015298(arg0);
-                func_02015ccc(arg0);
-            }
-            break;
-        case 3:
-            func_02015ccc(arg0);
-            break;
-        case 4:
-            M2C_FIELD(arg0, s8 *, 0x1D) = 1;
-            if (M2C_FIELD(arg0, u8 *, 0x1C) == 0) {
-                M2C_FIELD(arg0, s8 *, 0x1D) = 0;
-                M2C_FIELD(arg0, u32 *, 0) = 1U;
-            }
-            break;
+                break;
+            case 4:
+                M2C_FIELD(arg0, s8 *, 0x1D) = 1;
+                if (M2C_FIELD(arg0, u8 *, 0x1C) == 0) {
+                    M2C_FIELD(arg0, s8 *, 0x1D) = 0;
+                    M2C_FIELD(arg0, u32 *, 0)   = 1U;
+                }
+                break;
         }
         func_020160c8(arg0);
     }

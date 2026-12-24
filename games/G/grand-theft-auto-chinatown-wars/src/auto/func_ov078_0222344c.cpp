@@ -21,7 +21,7 @@ void func_ov078_02223d5c(...);
 void func_ov078_0222344c(s32 arg0) {
     if (func_020a74d8(arg0 + 0x1C) != 0) {
         func_020af454(arg0);
-        ((VC0 *) ((M2C_UNK *)arg0))->v();
+        ((VC0 *) ((M2C_UNK *) arg0))->v();
         func_ov078_02223d5c(arg0, 0, 1);
     }
 }

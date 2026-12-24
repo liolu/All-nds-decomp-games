@@ -6,8 +6,8 @@ s32 func_0203798c(void **arg0) {
     s32 var_r1;
     void *temp_r0;
 
-    temp_r0 = M2C_FIELD(*arg0, void * (**)(), 0xA0)(arg0);
-    var_r1 = M2C_FIELD(temp_r0, s32 *, 4);
+    temp_r0 = M2C_FIELD(*arg0, void *(**) (), 0xA0)(arg0);
+    var_r1  = M2C_FIELD(temp_r0, s32 *, 4);
     if (var_r1 == 0) {
         var_r1 = M2C_FIELD(temp_r0, s32 *, 0);
     }

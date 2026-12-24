@@ -3,7 +3,8 @@
 
 M2C_UNK func_0200a23c(); /* extern */
 
-void func_020090a8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, u8 argA, u8 argB) {
+void func_020090a8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, u8 argA,
+                   u8 argB) {
     s32 temp_r0;
     s32 temp_r0_2;
 

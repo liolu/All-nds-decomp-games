@@ -28,7 +28,7 @@ void func_020fbe14(void *arg0) {
     func_020fbf14(arg0);
     func_020626a4(&data_021e1a48, 0);
     func_020fb744(arg0);
-    M2C_FIELD(arg0, s8 *, 0x18) = 0;
+    M2C_FIELD(arg0, s8 *, 0x18)            = 0;
     M2C_FIELD(func_0206a9a4(), s8 *, 0x29) = 0;
     func_02053338(&data_021e1a3c, 3);
     func_02062324(&data_021e1a48, 0);

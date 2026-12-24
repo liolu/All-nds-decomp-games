@@ -12,7 +12,7 @@ void func_020323f8(void *arg0) {
     s32 temp_r5;
 
     func_02028e28(&data_021e0cf4, M2C_FIELD(arg0, u8 *, 0x204), M2C_FIELD(arg0, u8 *, 0x205));
-    M2C_FIELD(arg0, s8 *, 0x95) = func_020294d0();
+    M2C_FIELD(arg0, s8 *, 0x95)  = func_020294d0();
     M2C_FIELD(arg0, s8 *, 0x218) = 1;
     M2C_FIELD(arg0, s8 *, 0x20F) = 0;
     M2C_FIELD(arg0, s8 *, 0x20E) = 3;

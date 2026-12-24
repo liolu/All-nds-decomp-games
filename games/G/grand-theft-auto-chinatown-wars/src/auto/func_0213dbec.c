@@ -14,11 +14,11 @@ s32 func_0213dbec(s32 arg0, s32 arg1, s32 arg2, u32 arg3, u16 arg4, u16 arg5, u1
     u16 var_r7;
     void *temp_r4;
 
-    sp14 = arg0;
-    sp18 = arg1;
-    var_r7 = 1;
+    sp14    = arg0;
+    sp18    = arg1;
+    var_r7  = 1;
     temp_r4 = M2C_FIELD(func_0213cd18(), void **, 4);
-    var_r0 = func_0213cd68(2, 9, 0xA);
+    var_r0  = func_0213cd68(2, 9, 0xA);
     if (var_r0 == 0) {
         func_02135d3c(temp_r4 + 0x188, 2);
         if (M2C_FIELD(temp_r4, u16 *, 0x188) == 0) {

@@ -14,7 +14,7 @@ void *func_021329e4(void *arg0, s32 arg1) {
     }
     temp_r3 = arg1 * 0xC;
     temp_r0 = arg0 + 0x20;
-    var_r1 = temp_r0 + temp_r3;
+    var_r1  = temp_r0 + temp_r3;
     if (*(s32 *) ((s8 *) temp_r0 + temp_r3) == -1) {
         var_r1 = NULL;
     }

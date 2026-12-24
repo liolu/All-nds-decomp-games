@@ -8,7 +8,7 @@ s32 func_020fc508(void *arg0, s32 arg1, s32 arg2) {
     s32 var_r5;
 
     temp_r1 = M2C_FIELD(arg0, s16 *, 8);
-    var_r5 = arg2;
+    var_r5  = arg2;
     if (var_r5 >= (s32) temp_r1) {
         return -1;
     }

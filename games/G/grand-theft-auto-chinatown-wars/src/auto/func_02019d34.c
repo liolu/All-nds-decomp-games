@@ -25,7 +25,7 @@ void func_02019d34(void *arg0) {
     u8 var_r1_3;
     void *temp_r0;
 
-    (*(s32 * *) sp8) = sp14;
+    (*(s32 **) sp8)          = sp14;
     M2C_FIELD(sp8, s32 *, 4) = 0xB;
     func_0201f288(&data_027e028c, sp8, sp10, 0);
     func_02018670(arg0 + 0xC, sp14, (u16) (*(s32 *) sp10));
@@ -37,7 +37,7 @@ void func_02019d34(void *arg0) {
         var_r1 = 0;
     }
     M2C_FIELD(arg0, s8 *, 0x26) = var_r1;
-    temp_r0 = *((M2C_UNK *)((s8 *)&data_027e06f8 + (data_027e06f4 * 4)));
+    temp_r0                     = *((M2C_UNK *) ((s8 *) &data_027e06f8 + (data_027e06f4 * 4)));
     if (((u32) (data_021f114c << 0xE) >> 0x1F) != 0) {
         var_r2 = 1;
     } else {
@@ -55,7 +55,7 @@ void func_02019d34(void *arg0) {
     } else {
         var_r2_3 = 0;
     }
-    M2C_FIELD(arg0, s8 *, 0x2E) = var_r2_3;
+    M2C_FIELD(arg0, s8 *, 0x2E)  = var_r2_3;
     M2C_FIELD(arg0, s32 *, 0x28) = (s32) M2C_FIELD(temp_r0, u8 *, 0xE88);
     if (((u32) (M2C_FIELD(temp_r0, u16 *, 0xEC4) << 0x14) >> 0x1F) != 0) {
         var_r1_2 = 1;

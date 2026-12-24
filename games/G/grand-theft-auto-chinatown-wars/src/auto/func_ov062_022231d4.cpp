@@ -7,7 +7,10 @@ struct VC1 {
     virtual void v();
 };
 extern "C" {
-typedef struct { s32 a; s32 b; } PAIR8;
+typedef struct {
+    s32 a;
+    s32 b;
+} PAIR8;
 s32 func_ov062_02222bc0(...);
 s32 func_020a74d8(...);
 void func_020a787c(...);
@@ -26,7 +29,7 @@ void func_ov062_022231d4(s32 arg0) {
     if (func_020a74d8(arg0 + 0xE4) != 0) {
         func_020a787c(arg0 + 0xE4, 0);
     }
-    var_r5 = (s32) (0);
+    var_r5  = (s32) (0);
     temp_r4 = (s32) (arg0 + 0xEC);
     do {
         if (func_020a74d8(func_ov062_0222249c(temp_r4, var_r5)) != 0) {

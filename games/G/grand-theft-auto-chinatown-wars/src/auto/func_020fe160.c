@@ -11,7 +11,7 @@ void func_020fe160(void *arg0) {
     s32 var_r5;
     void *var_r4;
 
-    var_r4 = arg0;
+    var_r4                             = arg0;
     M2C_FIELD(&data_021f1fa4, s8 *, 1) = 0;
     M2C_FIELD(&data_021f1fa4, s8 *, 0) = 0;
     if (func_020aad50(func_020aac74(0), 0xC03) != 0) {

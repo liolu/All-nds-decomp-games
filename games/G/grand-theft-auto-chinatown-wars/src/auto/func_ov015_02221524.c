@@ -22,7 +22,8 @@ s32 func_ov015_02221524(void *arg0) {
         do {
             temp_r6 = func_ov015_02221590(arg0, var_r4);
             temp_r7 = func_ov015_02221590(arg0, var_r4);
-            func_020b3ba8(&data_021ebff0, M2C_FIELD(arg0, s32 *, 0x64), var_r4, *temp_r6, M2C_FIELD(temp_r7, s32 *, 4), M2C_FIELD(func_ov015_02221590(arg0, var_r4), s32 *, 8));
+            func_020b3ba8(&data_021ebff0, M2C_FIELD(arg0, s32 *, 0x64), var_r4, *temp_r6, M2C_FIELD(temp_r7, s32 *, 4),
+                          M2C_FIELD(func_ov015_02221590(arg0, var_r4), s32 *, 8));
             var_r4 += 1;
         } while (var_r4 < (s32) M2C_FIELD(arg0, s32 *, 0x60));
     }

@@ -31,6 +31,6 @@ void func_ov066_02224710(s32 arg0) {
     if (func_020a74d8(arg0 + 0x980) != 0) {
         func_020ad6bc(arg0 + 0x980);
     }
-    func_020c1214((s32) &data_021ebfe9, 0xC, 0x64, 0x64,  0);
+    func_020c1214((s32) &data_021ebfe9, 0xC, 0x64, 0x64, 0);
 }
 }

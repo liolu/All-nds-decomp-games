@@ -6,5 +6,6 @@ extern void *data_02171860;
 extern M2C_UNK data_021eada0;
 
 void func_0209a93c(s32 arg0) {
-    func_02000f08(&data_021eada0, M2C_FIELD(data_02171860, s32 (**)(void **, s32, s32), 4)(&data_02171860, arg0, 0x400), arg0, 0);
+    func_02000f08(&data_021eada0, M2C_FIELD(data_02171860, s32(**)(void **, s32, s32), 4)(&data_02171860, arg0, 0x400), arg0,
+                  0);
 }

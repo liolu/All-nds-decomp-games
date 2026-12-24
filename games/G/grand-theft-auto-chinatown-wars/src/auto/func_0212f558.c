@@ -12,7 +12,8 @@ void func_0212f558(void) {
     void *temp_r0;
 
     temp_r0 = func_0212e3dc();
-    if ((temp_r0 != NULL) && (M2C_FIELD(temp_r0, s32 *, 0x2260) == 9) && (M2C_FIELD(temp_r0, u8 *, 0x226B) != 1) && (func_0212f7a0(&data_021f539c) != 0) && (func_0213dd64(&func_0212f790, temp_r0 + 0x2144, temp_r0 + 0xF00, 0) != 2)) {
+    if ((temp_r0 != NULL) && (M2C_FIELD(temp_r0, s32 *, 0x2260) == 9) && (M2C_FIELD(temp_r0, u8 *, 0x226B) != 1) &&
+        (func_0212f7a0(&data_021f539c) != 0) && (func_0213dd64(&func_0212f790, temp_r0 + 0x2144, temp_r0 + 0xF00, 0) != 2)) {
         func_0212f7cc(&data_021f539c);
     }
 }

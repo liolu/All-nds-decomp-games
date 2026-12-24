@@ -86,12 +86,12 @@ void func_ov010_02221ef4(void *arg0) {
     }
     func_020a3818(sp90, &data_ov010_02223dd0);
     func_02001c54(arg0 + 0x4C, sp90);
-    sp0 = arg0;
-    sp0 = arg0 + 0x3C;
-    var_r6 = 0;
-    sp4 = arg0;
+    sp0                          = arg0;
+    sp0                          = arg0 + 0x3C;
+    var_r6                       = 0;
+    sp4                          = arg0;
     M2C_FIELD(arg0, s32 *, 0x48) = 0;
-    sp4 = arg0 + 0x4C;
+    sp4                          = arg0 + 0x4C;
 loop_8:
     temp_r0 = func_020b7774(0, 0x4F);
     if (M2C_FIELD(arg0, s32 *, 0x310) == M2C_FIELD((arg0 + (temp_r0 * 4)), s32 *, 0x1D4)) {

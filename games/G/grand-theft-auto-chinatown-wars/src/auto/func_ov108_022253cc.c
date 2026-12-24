@@ -36,6 +36,6 @@ void func_ov108_022253cc(s32 arg0) {
     func_020abf90(sp0 + 0x34, 0);
     func_020a3818(spC, &data_ov108_0222d058);
     temp_r0 = sp0 + 0x34;
-    sp0 = temp_r0;
+    sp0     = temp_r0;
     func_020ac720(temp_r0, spC, 0x20D00000);
 }

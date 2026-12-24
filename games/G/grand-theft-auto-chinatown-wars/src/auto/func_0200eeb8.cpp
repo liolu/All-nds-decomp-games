@@ -1,19 +1,19 @@
 /* compiler: 2.0/sp1p6 -thumb */
 #include "m2c.h"
 extern "C" {
-M2C_UNK func_0201a654(...);                            
-s8 *func_0201a6b8(...);                              
-M2C_UNK func_0201b638(...);                            
-M2C_UNK func_0201b678(...);                            
-M2C_UNK func_020fa5cc(...);                   
-M2C_UNK func_02136750(...);                            
-M2C_UNK func_0213b004(...);               
+M2C_UNK func_0201a654(...);
+s8 *func_0201a6b8(...);
+M2C_UNK func_0201b638(...);
+M2C_UNK func_0201b678(...);
+M2C_UNK func_020fa5cc(...);
+M2C_UNK func_02136750(...);
+M2C_UNK func_0213b004(...);
 extern M2C_UNK data_021f034c;
 
 void func_0200eeb8(s8 *arg0) {
     u8 var_r1;
 
-    if (((s32) (0x8000 & *(u16 *)0x027FFFA8) >> 0xF) != 0) {
+    if (((s32) (0x8000 & *(u16 *) 0x027FFFA8) >> 0xF) != 0) {
         var_r1 = (u8) (1);
     } else {
         var_r1 = (u8) (0);

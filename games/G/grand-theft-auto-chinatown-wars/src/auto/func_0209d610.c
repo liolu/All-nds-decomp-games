@@ -28,6 +28,6 @@ void func_0209d610(void *arg0) {
         }
         func_0209d6d4(arg0 + (0x54 * var_r1));
         M2C_FIELD(arg0, s32 *, 0x2A0) = (s32) (M2C_FIELD(arg0, s32 *, 0x2A0) - 1);
-        M2C_FIELD(arg0, s8 *, 0x2A4) = 1;
+        M2C_FIELD(arg0, s8 *, 0x2A4)  = 1;
     }
 }

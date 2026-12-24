@@ -1,10 +1,10 @@
 /* compiler: 2.0/sp1p6 -thumb */
 #include "m2c.h"
 extern "C" {
-M2C_UNK func_02016c68(...);                   
-M2C_UNK func_020ac32c(...);         
-M2C_UNK func_020aced0(...);                   
-M2C_UNK func_ov068_0222680c(...);        
+M2C_UNK func_02016c68(...);
+M2C_UNK func_020ac32c(...);
+M2C_UNK func_020aced0(...);
+M2C_UNK func_ov068_0222680c(...);
 
 void func_ov068_02227c78(s32 arg0) {
     s32 sp8[2];

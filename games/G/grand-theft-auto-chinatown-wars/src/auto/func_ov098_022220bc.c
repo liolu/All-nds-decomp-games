@@ -36,7 +36,7 @@ void func_ov098_022220bc(void *arg0) {
 
     var_r6 = 0;
     var_r4 = arg0 + 0x1C;
-    sp0 = arg0 + 0x684;
+    sp0    = arg0 + 0x684;
 loop_1:
     if (func_ov098_02221fcc(var_r4) != 0) {
         func_ov098_022221ec(sp14, var_r4);
@@ -54,7 +54,7 @@ loop_1:
             } else {
                 temp_r0 = func_ov098_022222f4(arg0, var_r6);
                 if (temp_r0 != -1) {
-                    temp_r3 = temp_r0 * 0x38;
+                    temp_r3                                   = temp_r0 * 0x38;
                     M2C_FIELD((arg0 + temp_r3), s32 *, 0x6B8) = 2;
                     func_ov098_0222221c(var_r4, sp0 + temp_r3);
                     func_ov098_02222228(spC, var_r4);

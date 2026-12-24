@@ -14,7 +14,7 @@ void func_ov057_022250c8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 sp4[3];
     s32 sp0[1];
 
-    func_020a3818(sp4, (M2C_UNK *)((s8 *)&data_ov057_0222a05c + (0xC * arg3)));
+    func_020a3818(sp4, (M2C_UNK *) ((s8 *) &data_ov057_0222a05c + (0xC * arg3)));
     func_020a6cf8(sp10, arg1);
     func_020a2998(sp1C, sp10, sp4);
     func_020a2990(sp0, sp1C);

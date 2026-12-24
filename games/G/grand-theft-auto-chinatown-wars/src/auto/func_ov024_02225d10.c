@@ -14,12 +14,12 @@ void func_ov024_02225d10(s32 arg0, s32 arg1, s32 arg2) {
     s32 var_r4;
     s32 var_r7;
 
-    sp0 = arg1;
-    sp4 = arg2;
+    sp0    = arg1;
+    sp4    = arg2;
     var_r7 = -1;
     var_r4 = 0;
     if (func_ov024_02221434(arg0 + 0x1A0) > 0) {
-loop_2:
+    loop_2:
         func_ov024_0222142c(arg0 + 0x1A0, var_r4);
         if (func_ov024_02225d7c() != 0) {
             var_r7 = var_r4;

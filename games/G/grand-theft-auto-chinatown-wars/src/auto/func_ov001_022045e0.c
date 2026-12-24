@@ -16,10 +16,10 @@ void func_ov001_022045e0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 var_r4;
     s32 var_r5;
 
-    sp0 = arg0;
-    sp4 = arg1;
-    sp8 = arg2;
-    spC = arg3;
+    sp0    = arg0;
+    sp4    = arg1;
+    sp8    = arg2;
+    spC    = arg3;
     var_r6 = 6;
     func_ov001_02204670();
     var_r4 = 0;

@@ -14,9 +14,9 @@ void func_02139ae4(void *arg0, s32 arg1, u32 arg2) {
     u32 temp_r1_2;
     u32 temp_r7;
 
-    var_r4 = arg1;
+    var_r4  = arg1;
     temp_r6 = arg0 + 0x20;
-    sp0 = arg2;
+    sp0     = arg2;
     if (arg2 != 0) {
         temp_r1 = M2C_FIELD(arg0, u32 *, 0x14);
         temp_r0 = temp_r1 + (arg2 * 8);
@@ -25,7 +25,7 @@ void func_02139ae4(void *arg0, s32 arg1, u32 arg2) {
         }
         M2C_FIELD(arg0, s32 *, 0x18) = (s32) (M2C_FIELD(arg0, s32 *, 0x18) + (sp0 >> 0x1D));
         M2C_FIELD(arg0, u32 *, 0x14) = temp_r0;
-        temp_r1_2 = M2C_FIELD(arg0, u32 *, 0x1C);
+        temp_r1_2                    = M2C_FIELD(arg0, u32 *, 0x1C);
         if (temp_r1_2 != 0) {
             if ((u32) (temp_r1_2 + sp0) >= 0x40U) {
                 temp_r7 = 0x40 - temp_r1_2;
@@ -40,7 +40,7 @@ void func_02139ae4(void *arg0, s32 arg1, u32 arg2) {
             M2C_FIELD(arg0, u32 *, 0x1C) = (u32) (M2C_FIELD(arg0, u32 *, 0x1C) + sp0);
             return;
         }
-block_7:
+    block_7:
         if (sp0 >= 0x40U) {
             var_r7 = sp0 & ~0x3F;
             sp0 -= var_r7;

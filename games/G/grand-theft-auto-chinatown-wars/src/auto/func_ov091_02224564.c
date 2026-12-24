@@ -35,7 +35,7 @@ void func_ov091_02224564(void *arg0) {
     if (func_ov091_022246b4() == 0) {
         return;
     }
-    var_r5 = 0;
+    var_r5  = 0;
     temp_r4 = arg0 + 0x1C;
     do {
         func_ov091_02224280(sp40, func_ov091_0222428c(temp_r4, var_r5));

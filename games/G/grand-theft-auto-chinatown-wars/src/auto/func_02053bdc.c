@@ -12,7 +12,7 @@ void func_02053bdc(void *arg0) {
         do {
             temp_r0 = *(s32 *) ((s8 *) M2C_FIELD(arg0, s32 *, 0x88) + (var_r4 * 4));
             if (temp_r0 != 0) {
-                M2C_FIELD(*temp_r0, M2C_UNK (**)(), 8)(temp_r0);
+                M2C_FIELD(*temp_r0, M2C_UNK(**)(), 8)(temp_r0);
             }
             var_r4 += 1;
         } while ((u32) var_r4 < (u32) M2C_FIELD(arg0, u8 *, 0x8D));

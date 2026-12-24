@@ -12,7 +12,8 @@ s32 func_ov001_0220d480(void) {
     if (M2C_FIELD(temp_r0, u8 *, 0x40) == 0) {
         return 0;
     }
-    if ((M2C_FIELD(temp_r0, u8 *, 0xF6) == 0) && (func_0210f594(temp_r0 + 0xC8) == 0) && (func_0210f594(temp_r0 + 0xCC) == 0)) {
+    if ((M2C_FIELD(temp_r0, u8 *, 0xF6) == 0) && (func_0210f594(temp_r0 + 0xC8) == 0) &&
+        (func_0210f594(temp_r0 + 0xCC) == 0)) {
         return 0;
     }
     if (M2C_FIELD(temp_r0, u8 *, 0xF5) == 0) {

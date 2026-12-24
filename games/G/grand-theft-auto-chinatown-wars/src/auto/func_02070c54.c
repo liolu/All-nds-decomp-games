@@ -6,7 +6,7 @@ void func_02070c54(void *arg0, s8 arg1) {
     s32 var_r1;
     s8 var_r4;
 
-    var_r4 = arg1;
+    var_r4                     = arg1;
     M2C_FIELD(arg0, s8 *, 0xC) = var_r4;
     if (var_r4 != 0) {
         if (M2C_FIELD(arg0, u8 *, 0xD) == 0) {

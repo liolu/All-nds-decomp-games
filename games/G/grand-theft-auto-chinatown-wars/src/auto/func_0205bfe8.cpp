@@ -15,7 +15,7 @@ struct VC0 {
 extern "C" {
 void func_02055d70(...);
 void func_0205bfe8(s8 *arg0, s32 arg1, s32 arg2) {
-    ((VC0 *) ((s8 *)(arg0) + 0xF4))->v((s32) (arg1), (s32) (arg2));
+    ((VC0 *) ((s8 *) (arg0) + 0xF4))->v((s32) (arg1), (s32) (arg2));
     func_02055d70((s32) arg0, arg1, arg2);
 }
 }

@@ -6,7 +6,8 @@ s32 func_ov018_022225b8(void *arg0, s32 arg1, s32 arg2) {
     if (arg1 >= (s32) M2C_FIELD(arg0, s32 *, 0x60)) {
         return 0;
     }
-    if (((s32) M2C_FIELD((void *) func_ov018_022217f0((s32) arg0, arg1), s32 *, 8) <= 0) || (arg2 <= (s32) M2C_FIELD((void *) func_ov018_022217f0((s32) arg0, arg1), s32 *, 8))) {
+    if (((s32) M2C_FIELD((void *) func_ov018_022217f0((s32) arg0, arg1), s32 *, 8) <= 0) ||
+        (arg2 <= (s32) M2C_FIELD((void *) func_ov018_022217f0((s32) arg0, arg1), s32 *, 8))) {
         M2C_FIELD((void *) func_ov018_022217f0((s32) arg0, arg1), s32 *, 8) = arg2;
         return 1;
     }

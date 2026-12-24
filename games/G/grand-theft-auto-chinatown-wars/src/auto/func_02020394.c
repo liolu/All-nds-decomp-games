@@ -20,23 +20,23 @@ void func_02020394(void *arg0, s32 arg1) {
     void *temp_r0_3;
 
     temp_r3 = M2C_FIELD(arg0, u8 *, 1);
-    var_r4 = temp_r3 - arg1;
+    var_r4  = temp_r3 - arg1;
     if (var_r4 < 0) {
         var_r4 = 0;
     }
     temp_r0 = M2C_FIELD(arg0, u8 *, 0);
     temp_r2 = temp_r0 - arg1;
-    sp8 = temp_r2;
+    sp8     = temp_r2;
     if (temp_r2 < 0) {
         sp8 = 0;
     }
     temp_r2_2 = arg1 + temp_r3;
-    sp4 = temp_r2_2;
+    sp4       = temp_r2_2;
     if (temp_r2_2 >= 0x8C) {
         sp4 = 0x8B;
     }
     temp_r0_2 = arg1 + temp_r0;
-    sp0 = temp_r0_2;
+    sp0       = temp_r0_2;
     if (temp_r0_2 >= 0x64) {
         sp0 = 0x63;
     }

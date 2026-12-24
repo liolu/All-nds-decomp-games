@@ -35,7 +35,7 @@ void func_02004654(s32 arg0) {
     } while (func_02098ed8(&data_027e0954) != 0);
     func_0200ea70(&data_027e019c);
     do {
-loop_5:
+    loop_5:
         func_020045e4(&data_021726e0);
         func_0200e64c(&data_027e019c);
         func_0200e148(&data_021753b0);

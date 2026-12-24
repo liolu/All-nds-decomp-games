@@ -96,8 +96,8 @@ s8 *func_0209313c(s8 *arg0) {
     s8 *var_r5;
 
     M2C_FIELD(arg0, M2C_UNK **, 0) = (M2C_UNK *) (&data_02161154);
-    var_r4 = (s32) (0);
-    var_r5 = (s8 *) (arg0);
+    var_r4                         = (s32) (0);
+    var_r5                         = (s8 *) (arg0);
     do {
         if (func_0209379c((s32) arg0, var_r4) == 0) {
             ((VC0 *) (arg0))->v((s32) (*M2C_FIELD(var_r5, s32 **, 0x6C)));

@@ -13,7 +13,7 @@ void func_ov059_0222594c(s32 arg0) {
     s32 temp_r4;
     s32 var_r5;
 
-    var_r5 = 0;
+    var_r5  = 0;
     temp_r4 = arg0 + 0x3C;
     do {
         func_ov059_022259ac(temp_r4, var_r5);

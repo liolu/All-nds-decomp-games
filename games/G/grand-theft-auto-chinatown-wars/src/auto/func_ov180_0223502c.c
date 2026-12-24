@@ -15,12 +15,12 @@ void func_ov180_0223502c(void *arg0, s32 arg1) {
     s32 var_r6;
     s32 var_r7;
 
-    sp0 = arg1;
-    var_r6 = 0;
+    sp0                         = arg1;
+    var_r6                      = 0;
     M2C_FIELD(arg0, s8 *, 0x15) = (s8) (M2C_FIELD(arg0, s8 *, 0x15) + 1);
     if ((s32) M2C_FIELD(arg0, s8 *, 0x15) >= (s32) M2C_FIELD(arg0, s8 *, 0x14)) {
         M2C_FIELD(arg0, s8 *, 0x15) = 0;
-        var_r6 = 1;
+        var_r6                      = 1;
     }
     var_r7 = 0;
     if ((s32) M2C_FIELD(arg0, u8 *, 0x16) > 0) {
@@ -30,10 +30,11 @@ void func_ov180_0223502c(void *arg0, s32 arg1) {
                 func_ov180_02234dd4(M2C_FIELD(arg0, s32 *, 0x10) + var_r4);
             } else if (var_r6 != 0) {
                 var_r6 = 0;
-                sp8 = (s32) M2C_FIELD(arg0, s32 *, 0) >> 0xC;
-                spC = func_01ff8ab0((s32) M2C_FIELD(arg0, s32 *, 8) >> 0xC);
-                sp4 = (s32) M2C_FIELD(arg0, s32 *, 4) >> 0xC;
-                func_ov180_02234cd8(M2C_FIELD(arg0, s32 *, 0x10) + var_r4, sp8 + spC, sp4 + func_01ff8ab0((s32) M2C_FIELD(arg0, s32 *, 0xC) >> 0xC), sp0);
+                sp8    = (s32) M2C_FIELD(arg0, s32 *, 0) >> 0xC;
+                spC    = func_01ff8ab0((s32) M2C_FIELD(arg0, s32 *, 8) >> 0xC);
+                sp4    = (s32) M2C_FIELD(arg0, s32 *, 4) >> 0xC;
+                func_ov180_02234cd8(M2C_FIELD(arg0, s32 *, 0x10) + var_r4, sp8 + spC,
+                                    sp4 + func_01ff8ab0((s32) M2C_FIELD(arg0, s32 *, 0xC) >> 0xC), sp0);
             }
             var_r7 += 1;
             var_r4 += 0x24;

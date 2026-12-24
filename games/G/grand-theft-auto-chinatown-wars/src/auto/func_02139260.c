@@ -1,7 +1,9 @@
 /* compiler: 2.0/sp1p6 -thumb */
 #include "m2c.h"
 
-typedef struct { u32 f : 24; } BF_u32_0_24;
+typedef struct {
+    u32 f : 24;
+} BF_u32_0_24;
 
 u32 func_02139260(void *arg0) {
 

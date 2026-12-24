@@ -16,7 +16,7 @@ void func_ov001_0220accc(void) {
     s32 sp4[1];
     u8 temp_r0;
 
-    (*(s32 *) sp8) = M2C_FIELD(&data_ov001_0221937c, s32 *, 8);
+    (*(s32 *) sp8)           = M2C_FIELD(&data_ov001_0221937c, s32 *, 8);
     M2C_FIELD(sp8, s32 *, 4) = M2C_FIELD(&data_ov001_0221937c, s32 *, 0xC);
     if (func_ov001_02204b70() == 0) {
         temp_r0 = M2C_FIELD(data_ov001_0221d8c0, u8 *, 0x2A);

@@ -6,7 +6,7 @@ s32 func_02111338(s32 arg0, s32 *arg1, s32 *arg2, s32 *arg3) {
     s32 sp0[2];
     s32 temp_r0;
 
-    (*(s32 *) sp0) = arg0;
+    (*(s32 *) sp0)           = arg0;
     M2C_FIELD(sp0, s16 *, 4) = 0;
     if (arg1 != NULL) {
         M2C_FIELD(sp0, s16 *, 4) = (s16) (1 | M2C_FIELD(sp0, s16 *, 4));
@@ -15,7 +15,7 @@ s32 func_02111338(s32 arg0, s32 *arg1, s32 *arg2, s32 *arg3) {
         M2C_FIELD(sp0, s16 *, 4) = (s16) (8 | M2C_FIELD(sp0, s16 *, 4));
     }
     M2C_FIELD(sp0, s16 *, 6) = 0;
-    temp_r0 = func_02127070((s32) sp0, 1, 0, 0);
+    temp_r0                  = func_02127070((s32) sp0, 1, 0, 0);
     if (temp_r0 < 0) {
         return -1;
     }

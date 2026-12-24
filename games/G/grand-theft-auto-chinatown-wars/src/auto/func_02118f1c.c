@@ -12,7 +12,7 @@ s32 func_02118f1c(s32 arg0, void *arg1) {
         var_r0 = func_02117bc4(arg0, M2C_FIELD(arg1, s32 *, 0x10), M2C_FIELD(spC, s32 *, 0x18));
         if (var_r0 == 0) {
             M2C_FIELD(arg1, s32 *, 0) = 0x65;
-            var_r0 = 0;
+            var_r0                    = 0;
         }
     }
     return var_r0;

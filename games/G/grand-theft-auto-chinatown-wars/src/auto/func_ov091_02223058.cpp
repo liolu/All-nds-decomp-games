@@ -13,15 +13,18 @@ struct VC3 {
     virtual void v();
 };
 extern "C" {
-typedef struct { s32 a; s32 b; } PAIR8;
-s32 func_020a2234(...);                  
-M2C_UNK func_020a2990(...);        
-M2C_UNK func_020a2998(...); 
-M2C_UNK func_020a3818(...);        
-M2C_UNK func_020a6cf8(...);        
-s32 func_020a74d8(...);                          
-s32 func_020aa570(...);                          
-M2C_UNK func_020af480(...);       
+typedef struct {
+    s32 a;
+    s32 b;
+} PAIR8;
+s32 func_020a2234(...);
+M2C_UNK func_020a2990(...);
+M2C_UNK func_020a2998(...);
+M2C_UNK func_020a3818(...);
+M2C_UNK func_020a6cf8(...);
+s32 func_020a74d8(...);
+s32 func_020aa570(...);
+M2C_UNK func_020af480(...);
 extern M2C_UNK data_021ec67c;
 extern M2C_UNK data_ov091_02226da0;
 extern M2C_UNK data_ov091_02227638;

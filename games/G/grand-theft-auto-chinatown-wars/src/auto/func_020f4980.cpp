@@ -20,8 +20,8 @@ s32 func_020f4980(s8 *arg0) {
         return (s32) (0);
     }
     temp_r0 = (s32) (func_020f5240((s32) arg0, 0));
-    var_r4 = (s32) (temp_r0);
-    if ((var_r4 == 0) || ((((VC0 *) ((M2C_UNK *)temp_r0))->v() - 0x37) != 0)) {
+    var_r4  = (s32) (temp_r0);
+    if ((var_r4 == 0) || ((((VC0 *) ((M2C_UNK *) temp_r0))->v() - 0x37) != 0)) {
         var_r4 = (s32) (0);
     }
     if (var_r4 == 0) {

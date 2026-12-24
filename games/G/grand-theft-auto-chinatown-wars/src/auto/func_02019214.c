@@ -12,7 +12,7 @@ u16 func_02019214(u16 arg0) {
     s32 temp_r0;
     u16 var_r4;
 
-    var_r4 = arg0;
+    var_r4  = arg0;
     temp_r0 = func_0213d318();
     if (temp_r0 == 0x8000) {
         func_020187d8(3);
@@ -35,7 +35,7 @@ u16 func_02019214(u16 arg0) {
                 }
                 return 0x18U;
             }
-    block_10:
+        block_10:
         } while (!((1 << (var_r4 - 1)) & temp_r0));
     }
     return (u16) func_02019310((s32) &func_02019298, (s32) var_r4);

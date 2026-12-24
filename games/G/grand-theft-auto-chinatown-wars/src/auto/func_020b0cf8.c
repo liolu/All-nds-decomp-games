@@ -25,12 +25,12 @@ void func_020b0cf8(void *arg0) {
     func_020b1d8c(arg0, 0);
     temp_r0 = M2C_FIELD(arg0, s32 *, 0x4C);
     switch (temp_r0) {                              /* irregular */
-    case 0:
-        func_02016c80(arg0 + 0x20);
-        break;
-    case 3:
-        func_02016c80(arg0 + 0x28);
-        break;
+        case 0:
+            func_02016c80(arg0 + 0x20);
+            break;
+        case 3:
+            func_02016c80(arg0 + 0x28);
+            break;
     }
     func_020b0d68(arg0);
 }

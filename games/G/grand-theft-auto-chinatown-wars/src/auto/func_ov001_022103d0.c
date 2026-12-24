@@ -18,11 +18,13 @@ void func_ov001_022103d0(void) {
     if (func_ov001_02215b08((s32) &data_ov001_02219880) != 0) {
         func_ov001_02215cc8((s32) &sp0);
         if ((s32) M2C_FIELD(&sp0, u16 *, 0) >= (s32) (M2C_FIELD(data_ov001_0221d91c, u16 *, 0x10) - 0x1E)) {
-            var_r4 = M2C_FIELD(data_ov001_0221d91c, u8 *, 0x18) + (M2C_FIELD(&sp0, u16 *, 2) - M2C_FIELD(data_ov001_0221d91c, u16 *, 0x16));
+            var_r4 = M2C_FIELD(data_ov001_0221d91c, u8 *, 0x18) +
+                     (M2C_FIELD(&sp0, u16 *, 2) - M2C_FIELD(data_ov001_0221d91c, u16 *, 0x16));
             if (var_r4 < 0) {
                 var_r4 = 0;
             } else {
-                temp_r0 = M2C_FIELD(data_ov001_0221d91c, u8 *, 0x19) - *(u8 *) ((s8 *) &data_ov001_022196bc + M2C_FIELD(data_ov001_0221d91c, u8 *, 0x1B));
+                temp_r0 = M2C_FIELD(data_ov001_0221d91c, u8 *, 0x19) -
+                          *(u8 *) ((s8 *) &data_ov001_022196bc + M2C_FIELD(data_ov001_0221d91c, u8 *, 0x1B));
                 if (var_r4 >= temp_r0) {
                     var_r4 = temp_r0;
                 }

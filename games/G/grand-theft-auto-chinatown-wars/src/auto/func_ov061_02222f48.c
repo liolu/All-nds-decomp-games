@@ -16,6 +16,6 @@ void func_ov061_02222f48(void *arg0) {
     *func_ov061_022219e4(arg0 + 0x83, 0) = 0;
     *func_ov061_022219e4(arg0 + 0x83, 1) = 1;
     *func_ov061_022219e4(arg0 + 0x83, 2) = 0;
-    M2C_FIELD(arg0, s8 *, 0xF8) = 0;
-    M2C_FIELD(arg0, s8 *, 0xF9) = 0;
+    M2C_FIELD(arg0, s8 *, 0xF8)          = 0;
+    M2C_FIELD(arg0, s8 *, 0xF9)          = 0;
 }

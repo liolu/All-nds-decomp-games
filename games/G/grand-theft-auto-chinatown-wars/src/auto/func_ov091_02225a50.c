@@ -7,7 +7,7 @@ void func_ov091_02225a50(void *arg0) {
     s32 var_r4;
     s8 *temp_r0;
 
-    var_r4 = 0;
+    var_r4                       = 0;
     M2C_FIELD(arg0, s8 *, 0x2F0) = 0;
     M2C_FIELD(arg0, s8 *, 0x2F1) = 0;
     M2C_FIELD(arg0, s8 *, 0x2F2) = 0;

@@ -13,7 +13,7 @@ u32 func_020af6c4(void *arg0, s32 arg1, s32 arg2) {
     u32 var_r4;
 
     temp_r2 = M2C_FIELD(arg0, u32 *, 0x28);
-    var_r4 = 0;
+    var_r4  = 0;
     if (var_r4 < temp_r2) {
         var_r1 = M2C_FIELD(arg0, s32 **, 0x2C);
         do {
@@ -22,9 +22,10 @@ u32 func_020af6c4(void *arg0, s32 arg1, s32 arg2) {
                 if (var_r0 != 0) {
                     var_r0 = func_020fcde8(var_r0, arg1, (s32) arg0, arg2);
                 }
-                temp_r3 = var_r4 * 4;
+                temp_r3                                                   = var_r4 * 4;
                 *(s32 *) ((s8 *) M2C_FIELD(arg0, s32 **, 0x2C) + temp_r3) = var_r0;
-                M2C_FIELD(*(s32 *) ((s8 *) M2C_FIELD(arg0, s32 **, 0x2C) + temp_r3), s8 *, 0x1F) = (s8) M2C_FIELD(&data_021ebfe0, s32 *, 0x34);
+                M2C_FIELD(*(s32 *) ((s8 *) M2C_FIELD(arg0, s32 **, 0x2C) + temp_r3), s8 *, 0x1F) =
+                    (s8) M2C_FIELD(&data_021ebfe0, s32 *, 0x34);
                 M2C_FIELD(&data_021ebfe0, s32 *, 0x34) = 0;
                 return var_r4;
             }

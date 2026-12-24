@@ -1,7 +1,10 @@
 /* compiler: 2.0/sp1p6 -thumb */
 #include "m2c.h"
 
-typedef struct { s32 a; s32 b; } PAIR8;
+typedef struct {
+    s32 a;
+    s32 b;
+} PAIR8;
 M2C_UNK func_01fff558(); /* extern */
 M2C_UNK func_02002a58();                   /* extern */
 M2C_UNK func_02016c74();                   /* extern */
@@ -38,10 +41,12 @@ void func_ov101_02227c34(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 var_r7;
 
     var_r4 = arg1;
-    sp8 = arg2;
+    sp8    = arg2;
     var_r7 = arg3;
     func_ov101_022240d8(arg0 + 0x105C, 0);
-    if ((func_020a74d8() == 0) || (func_ov101_022240d8(arg0 + 0x105C, 0), (func_020a6f30() == 0)) || (func_ov101_022240d8(arg0 + 0x105C, 1), (func_020a74d8() == 0)) || (func_ov101_022240d8(arg0 + 0x105C, 1), (func_020a6f30() == 0))) {
+    if ((func_020a74d8() == 0) || (func_ov101_022240d8(arg0 + 0x105C, 0), (func_020a6f30() == 0)) ||
+        (func_ov101_022240d8(arg0 + 0x105C, 1), (func_020a74d8() == 0)) ||
+        (func_ov101_022240d8(arg0 + 0x105C, 1), (func_020a6f30() == 0))) {
         return;
     }
     if ((var_r4 != -1) && (sp8 != -1) && (var_r4 < sp8)) {

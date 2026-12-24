@@ -20,7 +20,10 @@ void func_0206c448(void *arg0, s32 arg1, s32 arg2) {
         func_02007ac4((s32) &data_027e0118, temp_r1, 1);
         *(s32 *) ((s8 *) temp_r4 + temp_r5) = 0;
     }
-    *(s32 *) ((s8 *) temp_r4 + temp_r5) = func_020078ac((s32) &data_027e0118, arg2, 0, 0, /* extra? */ 0x100, /* extra? */ 1, /* extra? */ 0x10, /* extra? */ (s32) M2C_FIELD(arg0, u8 *, 0xAA), /* extra? */ 1, /* extra? */ 0, /* extra? */ 0xFFFF, /* extra? */ 0, /* extra? */ 0);
+    *(s32 *) ((s8 *) temp_r4 + temp_r5) =
+        func_020078ac((s32) &data_027e0118, arg2, 0, 0, /* extra? */ 0x100, /* extra? */ 1, /* extra? */ 0x10,
+                      /* extra? */ (s32) M2C_FIELD(arg0, u8 *, 0xAA), /* extra? */ 1, /* extra? */ 0, /* extra? */ 0xFFFF,
+                      /* extra? */ 0, /* extra? */ 0);
     func_0200c48c(*(s32 *) ((s8 *) temp_r4 + temp_r5), 1);
     func_0200c420(*(s32 *) ((s8 *) temp_r4 + temp_r5), 0);
     func_0200c4d0(*(s32 *) ((s8 *) temp_r4 + temp_r5), 1);

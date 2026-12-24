@@ -1,7 +1,10 @@
 /* compiler: 2.0/sp1p6 -thumb */
 #include "m2c.h"
 
-typedef struct { s32 a; s32 b; } PAIR8;
+typedef struct {
+    s32 a;
+    s32 b;
+} PAIR8;
 M2C_UNK func_01fff558(); /* extern */
 M2C_UNK func_02002a58();                   /* extern */
 M2C_UNK func_020b61e8();   /* extern */
@@ -42,7 +45,7 @@ void func_ov000_02200400(void *arg0) {
 
     var_r6 = saved_reg_r6;
     var_r7 = saved_reg_r7;
-    sp0 = arg0;
+    sp0    = arg0;
     func_ov000_0220056c();
     if (func_020c10a0(&data_021ebfe9) == 0) {
         func_01fff558(spC, sp0, *(PAIR8 *) (&data_ov000_02216674));
@@ -56,7 +59,7 @@ void func_ov000_02200400(void *arg0) {
             var_r4 = 0;
             if ((s32) M2C_FIELD(sp0, s32 *, 0xAC) > 0) {
                 var_r6_2 = sp0;
-                var_r5 = var_r6_2 + 0x1C;
+                var_r5   = var_r6_2 + 0x1C;
                 do {
                     func_020b6240(var_r5, M2C_FIELD(var_r6_2, s32 *, 0x94));
                     func_ov000_02200574(var_r5, func_020b7774(-5, 5));
@@ -73,18 +76,18 @@ void func_ov000_02200400(void *arg0) {
                     if (func_020b7774(0, 0xA) == 0) {
                         temp_r0 = func_020b6290(var_r5_2);
                         switch (temp_r0) {          /* irregular */
-                        case 0:
-                            var_r7 = -2;
-                            var_r6 = 2;
-                            break;
-                        case 1:
-                            var_r7 = -5;
-                            var_r6 = 0xF;
-                            break;
-                        case 2:
-                            var_r7 = -1;
-                            var_r6 = 0x19;
-                            break;
+                            case 0:
+                                var_r7 = -2;
+                                var_r6 = 2;
+                                break;
+                            case 1:
+                                var_r7 = -5;
+                                var_r6 = 0xF;
+                                break;
+                            case 2:
+                                var_r7 = -1;
+                                var_r6 = 0x19;
+                                break;
                         }
                         func_ov000_02200574(var_r5_2, func_020b7774(var_r7, var_r6));
                     }

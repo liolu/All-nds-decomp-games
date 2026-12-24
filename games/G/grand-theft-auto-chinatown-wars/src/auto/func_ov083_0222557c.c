@@ -10,12 +10,12 @@ void func_ov083_0222557c(void *arg0) {
     func_020af454();
     temp_r0 = M2C_FIELD(arg0, s32 *, 0x30);
     switch (temp_r0) {                              /* irregular */
-    case 0:
-        M2C_FIELD(arg0, s32 *, 0x12EC) = 1;
-        break;
-    case 1:
-        M2C_FIELD(arg0, s32 *, 0x12EC) = 3;
-        break;
+        case 0:
+            M2C_FIELD(arg0, s32 *, 0x12EC) = 1;
+            break;
+        case 1:
+            M2C_FIELD(arg0, s32 *, 0x12EC) = 3;
+            break;
     }
     func_ov083_0222568c(arg0);
 }

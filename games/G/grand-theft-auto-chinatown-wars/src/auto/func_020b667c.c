@@ -11,7 +11,7 @@ s32 func_020b667c(s32 arg0, s32 arg1) {
     u32 var_r4;
 
     temp_r0 = func_020b3784(&data_021ebff0);
-    var_r4 = 0;
+    var_r4  = 0;
     if (temp_r0 != 0) {
         do {
             func_020b376c(&data_021ebff0, var_r4);

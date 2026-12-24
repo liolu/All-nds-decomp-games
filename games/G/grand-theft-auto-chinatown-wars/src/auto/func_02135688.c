@@ -16,7 +16,7 @@ void func_02135688(void *arg0) {
     if (temp_r0 != 0) {
         if (temp_r0 != 0) {
             do {
-                temp_r0_2 = func_0213512c(arg0);
+                temp_r0_2                         = func_0213512c(arg0);
                 M2C_FIELD(temp_r0_2, s32 *, 0x64) = 1;
                 M2C_FIELD(temp_r0_2, s32 *, 0x78) = 0;
                 M2C_FIELD(temp_r0_2, s32 *, 0x80) = 0;

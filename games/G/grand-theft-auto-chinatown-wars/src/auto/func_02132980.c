@@ -12,7 +12,7 @@ void func_02132980(s32 arg0, s32 arg1) {
     void *temp_r6;
     void *var_r4;
 
-    sp0 = func_021366d4();
+    sp0    = func_021366d4();
     var_r4 = func_0212fa0c(arg0, NULL);
     if (var_r4 != NULL) {
         do {

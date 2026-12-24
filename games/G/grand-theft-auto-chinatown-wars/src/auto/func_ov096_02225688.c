@@ -15,13 +15,13 @@ void func_ov096_02225688(s32 arg0, s32 arg1) {
     if (func_020aa570(func_ov096_02225680(arg0 + 0xD0, arg1)) != 0) {
         {
             s32 *obj = (s32 *) func_ov096_02225680(arg0 + 0xD0, arg1);
-            (**(M2C_UNK (***)()) obj)(obj);
+            (**(M2C_UNK(***)()) obj)(obj);
         }
     }
     if (func_020a74d8(func_ov096_02225010(arg0 + 0x1C, arg1)) != 0) {
         {
             s32 *obj = (s32 *) func_ov096_02225010(arg0 + 0x1C, arg1);
-            (**(M2C_UNK (***)()) obj)(obj);
+            (**(M2C_UNK(***)()) obj)(obj);
         }
     }
 }

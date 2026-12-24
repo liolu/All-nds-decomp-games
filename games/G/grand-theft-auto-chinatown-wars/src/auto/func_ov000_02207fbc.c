@@ -17,6 +17,7 @@ void func_ov000_02207fbc(void *arg0, s32 arg1) {
     func_020af13c(arg0 + 0x1C, arg1);
     func_020a8808(&data_021ec7a8, func_020a845c(&data_021ec7a8, 0x2FC, arg0 + 0x50, &data_ov000_02213f04, 0, 0, 0));
     M2C_FIELD(arg0, s32 *, 0x50) += 1;
-    func_020a33bc(&data_ov000_02217fe0, func_020a845c(&data_021ec7a8, 0x2FC, arg0 + 0x50, &data_ov000_02213f04, 0, 0, 0), 0xF0, 1);
+    func_020a33bc(&data_ov000_02217fe0, func_020a845c(&data_021ec7a8, 0x2FC, arg0 + 0x50, &data_ov000_02213f04, 0, 0, 0), 0xF0,
+                  1);
     func_ov000_0220803c(arg0);
 }

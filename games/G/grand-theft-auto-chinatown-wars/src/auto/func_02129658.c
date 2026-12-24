@@ -15,7 +15,8 @@ s32 func_02129658(void) {
             return func_0212c31c((s32) temp_r0);
         }
         temp_r1 = M2C_FIELD(temp_r0, s32 *, 0x44);
-        if ((temp_r1 != 0) || (temp_r0_2 = M2C_FIELD(temp_r0, u8 *, 8), (temp_r0_2 == 4)) || ((u32) (u8) (temp_r0_2 + 0xF6) <= 1U)) {
+        if ((temp_r1 != 0) || (temp_r0_2 = M2C_FIELD(temp_r0, u8 *, 8), (temp_r0_2 == 4)) ||
+            ((u32) (u8) (temp_r0_2 + 0xF6) <= 1U)) {
             return temp_r1;
         }
         return -1;
