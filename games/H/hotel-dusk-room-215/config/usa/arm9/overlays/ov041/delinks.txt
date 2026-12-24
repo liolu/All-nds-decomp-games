@@ -256,3 +256,7 @@ src/auto/func_ov041_021fedc0.cpp:
 src/auto/func_ov041_021fedd0.cpp:
     complete
     .text       start:0x021fedd0 end:0x021fede0
+
+src/auto/func_ov041_021feb1c.c:
+    complete
+    .text       start:0x021feb1c end:0x021fecb4

@@ -223,3 +223,11 @@ src/auto/func_ov023_02200aa8.cpp:
 src/auto/func_ov023_02200ab8.cpp:
     complete
     .text       start:0x02200ab8 end:0x02200ac8
+
+src/auto/func_ov023_021fd288.c:
+    complete
+    .text       start:0x021fd288 end:0x021fd3fc
+
+src/auto/func_ov023_021fef94.c:
+    complete
+    .text       start:0x021fef94 end:0x021fefc8

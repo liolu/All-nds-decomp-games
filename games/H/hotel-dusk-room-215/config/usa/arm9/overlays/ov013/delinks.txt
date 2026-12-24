@@ -300,3 +300,11 @@ src/auto/func_ov013_0220193c.cpp:
 src/auto/func_ov013_0220194c.cpp:
     complete
     .text       start:0x0220194c end:0x0220195c
+
+src/auto/func_ov013_021fcb90.c:
+    complete
+    .text       start:0x021fcb90 end:0x021fcbec
+
+src/auto/func_ov013_021fcda0.c:
+    complete
+    .text       start:0x021fcda0 end:0x021fcdcc
