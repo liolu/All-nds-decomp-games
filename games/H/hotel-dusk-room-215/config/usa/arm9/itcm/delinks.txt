@@ -278,3 +278,27 @@ src/auto/func_01ff8a7c.c:
 src/auto/func_01ff817c.c:
     complete
     .text       start:0x01ff817c end:0x01ff820c
+
+src/auto/func_01ff8870.c:
+    complete
+    .text       start:0x01ff8870 end:0x01ff88d4
+
+src/auto/func_01ff8b24.c:
+    complete
+    .text       start:0x01ff8b24 end:0x01ff8b70
+
+src/auto/func_01ff8ddc.c:
+    complete
+    .text       start:0x01ff8ddc end:0x01ff8e98
+
+src/auto/func_01ff9930.c:
+    complete
+    .text       start:0x01ff9930 end:0x01ff99ac
+
+src/auto/func_01ff9f7c.c:
+    complete
+    .text       start:0x01ff9f7c end:0x01ff9fb4
+
+src/auto/func_01ffa028.c:
+    complete
+    .text       start:0x01ffa028 end:0x01ffa078

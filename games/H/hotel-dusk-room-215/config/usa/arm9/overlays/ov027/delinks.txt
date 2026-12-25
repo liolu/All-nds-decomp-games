@@ -232,3 +232,7 @@ src/auto/func_ov027_021fd0b4.c:
 src/auto/func_ov027_02200340.c:
     complete
     .text       start:0x02200340 end:0x02200434
+
+src/auto/func_ov027_021ff2c0.c:
+    complete
+    .text       start:0x021ff2c0 end:0x021ff340

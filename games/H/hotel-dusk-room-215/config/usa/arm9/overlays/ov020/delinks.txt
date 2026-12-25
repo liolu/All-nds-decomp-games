@@ -476,3 +476,11 @@ src/auto/func_ov020_0220149c.cpp:
 src/auto/func_ov020_021fdae4.c:
     complete
     .text       start:0x021fdae4 end:0x021fdbf0
+
+src/auto/func_ov020_022011c0.c:
+    complete
+    .text       start:0x022011c0 end:0x02201238
+
+src/auto/func_ov020_022012e4.c:
+    complete
+    .text       start:0x022012e4 end:0x0220133c

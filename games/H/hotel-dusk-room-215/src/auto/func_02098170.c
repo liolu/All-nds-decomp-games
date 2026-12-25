@@ -1,0 +1,8 @@
+#include "m2c.h"
+s32 func_02098170(s32 arg0, s32 arg1) {
+    s32 bits;
+    u8 bit;
+    bits = M2C_FIELD((arg0 + ((u32) arg1 >> 3)), u8 *, 0x12FE);
+    bit  = (bits >> (arg1 % 8)) & 1;
+    return bit != 0;
+}
