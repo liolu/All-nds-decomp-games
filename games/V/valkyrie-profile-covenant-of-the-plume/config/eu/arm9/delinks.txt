@@ -14713,3 +14713,7 @@ src/auto/func_02067cc8.c:
 src/auto/func_0207d9ac.c:
     complete
     .text       start:0x0207d9ac end:0x0207d9f8
+
+src/auto/func_0204cc10.cpp:
+    complete
+    .text       start:0x0204cc10 end:0x0204cc64
