@@ -368,3 +368,11 @@ src/auto/func_ov034_021fd40c.c:
 src/auto/func_ov034_021fed78.c:
     complete
     .text       start:0x021fed78 end:0x021fee84
+
+src/auto/func_ov034_02204f04.c:
+    complete
+    .text       start:0x02204f04 end:0x02204f48
+
+src/auto/func_ov034_022055dc.c:
+    complete
+    .text       start:0x022055dc end:0x02205640
