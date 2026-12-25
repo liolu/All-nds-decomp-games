@@ -1639,3 +1639,11 @@ src/auto/func_ov006_020d3328.c:
 src/auto/func_ov006_020ec220.c:
     complete
     .text       start:0x020ec220 end:0x020ec2bc
+
+src/auto/func_ov006_020ca2d4.c:
+    complete
+    .text       start:0x020ca2d4 end:0x020ca384
+
+src/auto/func_ov006_020c1bb8.c:
+    complete
+    .text       start:0x020c1bb8 end:0x020c1c50
