@@ -1,0 +1,10 @@
+/* compiler: 1.2/sp2p3 */
+#include "m2c.h"
+
+u16 func_020c3b04(u8 *arg0, s32 arg1) {
+    s32 i = arg1 - 1;
+    if (i < 0 || i >= arg0[2]) {
+        return 0;
+    }
+    return *(u16 *) ((u8 *) arg0 + *(s32 *) (arg0 + 4) + i * 8);
+}
