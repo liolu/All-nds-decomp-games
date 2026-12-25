@@ -1,16 +1,16 @@
 /* compiler: dsi/1.1 */
 #include "m2c.h"
 
-s32 func_0201d0b4();                                /* extern */
-M2C_UNK func_0201d178();                         /* extern */
+s32 _ffix();                                /* extern */
+M2C_UNK _fmul();                         /* extern */
 
 void func_ov002_020e01e8(void *arg0, s32 arg1) {
     s32 temp_r0;
     s32 var_r3;
     void *temp_r2;
 
-    func_0201d178(0x45800000);
-    temp_r0 = func_0201d0b4();
+    _fmul(0x45800000);
+    temp_r0 = _ffix();
     var_r3  = 0;
     if ((s32) M2C_FIELD(arg0, u8 *, 0x17) > 0) {
         do {
