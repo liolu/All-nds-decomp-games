@@ -8,3 +8,15 @@ src/auto/func_01ff9ed4.c:
 src/auto/func_01ffa360.c:
     complete
     .text       start:0x01ffa360 end:0x01ffa3b0
+
+src/auto/func_01ff81e4.c:
+    complete
+    .text       start:0x01ff81e4 end:0x01ff8218
+
+src/auto/func_01ff8530.c:
+    complete
+    .text       start:0x01ff8530 end:0x01ff8554
+
+src/auto/func_01ff8554.c:
+    complete
+    .text       start:0x01ff8554 end:0x01ff85b8

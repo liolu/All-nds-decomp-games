@@ -1902,3 +1902,4 @@ src/auto/SoftReset.c 2.0/sp1p5 -thumb
 src/auto/VBlankIntrWait.c 2.0/sp1p5 -thumb
 src/auto/LZ77UnCompReadByCallbackWrite16bit.c 2.0/sp1p5 -thumb
 src/auto/RLUnCompReadNormalWrite8bit.c 2.0/sp1p5 -thumb
+src/auto/func_0207e3e8.c 1.2/sp3 -O4,p
