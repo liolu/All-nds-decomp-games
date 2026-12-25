@@ -1247,3 +1247,11 @@ src/auto/func_ov003_020c98c0.c:
 src/auto/func_ov003_020d747c.c:
     complete
     .text       start:0x020d747c end:0x020d7560
+
+src/auto/func_ov003_020c5320.c:
+    complete
+    .text       start:0x020c5320 end:0x020c5414
+
+src/auto/func_ov003_020beaa0.c:
+    complete
+    .text       start:0x020beaa0 end:0x020bead0
