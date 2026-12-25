@@ -1623,3 +1623,7 @@ src/auto/func_ov006_020eaae8.c:
 src/auto/func_ov006_020d52e8.c:
     complete
     .text       start:0x020d52e8 end:0x020d5384
+
+src/auto/func_ov006_020c30d8.c:
+    complete
+    .text       start:0x020c30d8 end:0x020c318c
