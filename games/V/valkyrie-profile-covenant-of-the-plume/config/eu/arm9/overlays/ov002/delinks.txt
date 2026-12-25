@@ -2038,3 +2038,15 @@ src/auto/func_ov002_020eb904.c:
 src/auto/func_ov002_020e7a88.c:
     complete
     .text       start:0x020e7a88 end:0x020e7a9c
+
+src/auto/func_ov002_020c1b10.c:
+    complete
+    .text       start:0x020c1b10 end:0x020c1c28
+
+src/auto/func_ov002_020e8c50.c:
+    complete
+    .text       start:0x020e8c50 end:0x020e8c8c
+
+src/auto/func_ov002_020ea584.c:
+    complete
+    .text       start:0x020ea584 end:0x020ea5f0
