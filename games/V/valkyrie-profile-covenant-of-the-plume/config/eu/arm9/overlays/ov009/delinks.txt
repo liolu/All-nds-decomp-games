@@ -731,3 +731,11 @@ src/auto/func_ov009_020c0214.c:
 src/auto/func_ov009_020c4cd8.c:
     complete
     .text       start:0x020c4cd8 end:0x020c4ddc
+
+src/auto/func_ov009_020c0274.c:
+    complete
+    .text       start:0x020c0274 end:0x020c0364
+
+src/auto/func_ov009_020c8c34.c:
+    complete
+    .text       start:0x020c8c34 end:0x020c8ce0

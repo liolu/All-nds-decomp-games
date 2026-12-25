@@ -891,3 +891,15 @@ src/auto/func_ov008_020c95ac.c:
 src/auto/func_ov008_020c6a7c.c:
     complete
     .text       start:0x020c6a7c end:0x020c6ad4
+
+src/auto/func_ov008_020c5aec.c:
+    complete
+    .text       start:0x020c5aec end:0x020c5b64
+
+src/auto/func_ov008_020c695c.c:
+    complete
+    .text       start:0x020c695c end:0x020c69c0
+
+src/auto/func_ov008_020cfff8.c:
+    complete
+    .text       start:0x020cfff8 end:0x020d004c
