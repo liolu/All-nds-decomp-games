@@ -1235,3 +1235,15 @@ src/auto/func_ov003_020d2024.cpp:
 src/auto/func_ov003_020d32e0.c:
     complete
     .text       start:0x020d32e0 end:0x020d3348
+
+src/auto/func_ov003_020c0e38.c:
+    complete
+    .text       start:0x020c0e38 end:0x020c0ed0
+
+src/auto/func_ov003_020c98c0.c:
+    complete
+    .text       start:0x020c98c0 end:0x020c99e8
+
+src/auto/func_ov003_020d747c.c:
+    complete
+    .text       start:0x020d747c end:0x020d7560

@@ -435,3 +435,19 @@ src/auto/func_ov005_020bfe74.c:
 src/auto/func_ov005_020c0038.c:
     complete
     .text       start:0x020c0038 end:0x020c0080
+
+src/auto/func_ov005_020bf2f0.c:
+    complete
+    .text       start:0x020bf2f0 end:0x020bf34c
+
+src/auto/func_ov005_020c109c.c:
+    complete
+    .text       start:0x020c109c end:0x020c1190
+
+src/auto/func_ov005_020c0d1c.c:
+    complete
+    .text       start:0x020c0d1c end:0x020c0d38
+
+src/auto/func_ov005_020c4044.c:
+    complete
+    .text       start:0x020c4044 end:0x020c40a0

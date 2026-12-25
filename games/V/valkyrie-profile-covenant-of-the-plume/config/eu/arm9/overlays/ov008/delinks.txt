@@ -879,3 +879,11 @@ src/auto/func_ov008_020c3368.c:
 src/auto/func_ov008_020c35a0.c:
     complete
     .text       start:0x020c35a0 end:0x020c379c
+
+src/auto/func_ov008_020c8500.c:
+    complete
+    .text       start:0x020c8500 end:0x020c8640
+
+src/auto/func_ov008_020c95ac.c:
+    complete
+    .text       start:0x020c95ac end:0x020c973c
