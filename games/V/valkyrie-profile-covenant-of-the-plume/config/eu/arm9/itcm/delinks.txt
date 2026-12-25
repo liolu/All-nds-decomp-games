@@ -4,3 +4,11 @@
 src/auto/func_01ff81e4.c:
     complete
     .text       start:0x01ff81e4 end:0x01ff8224
+
+src/auto/func_01ff82b8.c:
+    complete
+    .text       start:0x01ff82b8 end:0x01ff831c
+
+src/auto/func_01ff831c.c:
+    complete
+    .text       start:0x01ff831c end:0x01ff83b0

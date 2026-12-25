@@ -2425,8 +2425,16 @@ from:0x0201b54c kind:load to:0x02096ce0 module:main
 from:0x0201b550 kind:load to:0x02096bcc module:main
 from:0x0201b684 kind:arm_call to:0x02019c94 module:main
 from:0x0201b694 kind:arm_call to:0x02019d50 module:main
+from:0x0201b6ac kind:arm_branch to:0x0201c138 module:main
 from:0x0201c10c kind:load to:0x020ad2a0 module:main
+from:0x0201c134 kind:arm_branch to:0x0201b6b0 module:main
+from:0x0201c4e4 kind:arm_branch to:0x0201d370 module:main
+from:0x0201d36c kind:arm_branch to:0x0201c4e8 module:main
+from:0x0201d5e8 kind:arm_branch to:0x0201d5fc module:main
 from:0x0201d628 kind:arm_call to:0x0201d7e4 module:main
+from:0x0201d654 kind:arm_branch to:0x0201d660 module:main
+from:0x0201d7a4 kind:arm_branch to:0x0201d7b0 module:main
+from:0x0201d7c4 kind:arm_branch to:0x0201d660 module:main
 from:0x0201d7cc kind:arm_call to:0x0201d9f8 module:main
 from:0x0201e188 kind:arm_call to:0x0201e148 module:main
 from:0x0201e1d8 kind:arm_call to:0x0201e134 module:main
