@@ -479,3 +479,11 @@ src/auto/func_ov005_020c18c4.c:
 src/auto/func_ov005_020c233c.c:
     complete
     .text       start:0x020c233c end:0x020c243c
+
+src/auto/func_ov005_020c1d98.c:
+    complete
+    .text       start:0x020c1d98 end:0x020c1eac
+
+src/auto/func_ov005_020bff80.c:
+    complete
+    .text       start:0x020bff80 end:0x020bffd8

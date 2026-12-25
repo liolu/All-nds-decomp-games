@@ -1,0 +1,13 @@
+# Functions written as `asm void`: hand-written memory copy / clear / FIFO routines of the library, certain from their code.
+# The reason after each name is the clue found in it. workbench.judge skips the fake-match check for these names only.
+func_02000954  clear loop: one `cmp` tested by two branch pairs with the stm between them (condition flags kept across a memory write; the compiler compares again)
+func_02007120  same routine as func_02000954, byte for byte
+func_0200713c  copy loop: one `cmp` tested by three branches with an ldm and an stm of one register between them
+func_020070c4  halfword clear loop: one `cmp` tested by three branches, the counter is increased under the old flags
+func_020070ec  halfword copy loop: one `cmp` tested by four branches, load, store and counter each skipped on its own
+func_02007164  fast clear: seven copies of the value in r2-r8 and an stm of 8 registers, flags of one `cmp` tested twice, push {r4-r9} + bx lr
+func_020071c0  fast copy: ldm / stm of 8 registers (r2-r9), flags of one `cmp` tested three times, push {r4-r10} + bx lr
+func_02004480  FIFO send: ldm / stm of 8 registers to a destination that never moves, no C form (a struct copy moves both pointers, 4 registers at most)
+func_0200449c  FIFO send, same routine as func_02004480 with 4 blocks
+func_0200445c  FIFO send: ldm / stm of 3 registers to a destination that never moves
+func_02007218  32-byte copy split 3 + 3 + 2 registers with writeback on both sides (the compiler's struct copy uses blocks of 4)
