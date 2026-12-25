@@ -959,3 +959,7 @@ src/auto/func_ov008_020c78b0.c:
 src/auto/func_ov008_020cbda4.c:
     complete
     .text       start:0x020cbda4 end:0x020cbe70
+
+src/auto/func_ov008_020c5fc4.c:
+    complete
+    .text       start:0x020c5fc4 end:0x020c60ac
