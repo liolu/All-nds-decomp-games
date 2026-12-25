@@ -9940,76 +9940,76 @@ M2C_UNK func_0201b604(void);
 M2C_UNK func_0201b674(M2C_UNK, M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_0201b6a0
-M2C_UNK func_0201b6a0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+M2C_UNK _dadd(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_0201b9b8
-M2C_UNK func_0201b9b8(M2C_UNK, M2C_UNK);
+M2C_UNK _d2f(M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_0201babc
-M2C_UNK func_0201babc(M2C_UNK, M2C_UNK);
+M2C_UNK _dfix(M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_0201bb08
-M2C_UNK func_0201bb08(M2C_UNK, M2C_UNK);
+M2C_UNK _ll_ufrom_d(M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_0201bb94
-M2C_UNK func_0201bb94(M2C_UNK);
+M2C_UNK _dflt(M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_0201bc10
-M2C_UNK func_0201bc10(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+M2C_UNK _dmul(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_0201bf74
-M2C_UNK func_0201bf74(M2C_UNK, M2C_UNK);
+M2C_UNK _dsqrt(M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_0201c128
-M2C_UNK func_0201c128(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+M2C_UNK _dsub(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_0201c4dc
-M2C_UNK func_0201c4dc(M2C_UNK, M2C_UNK);
+M2C_UNK _fadd(M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_0201c700
-void func_0201c700(M2C_UNK, M2C_UNK);
+void _dgeq(M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_0201c798
-void func_0201c798(M2C_UNK, M2C_UNK);
+void _dgr(M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_0201c830
-void func_0201c830(M2C_UNK, M2C_UNK);
+void _dleq(M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_0201c8d4
-void func_0201c8d4(M2C_UNK, M2C_UNK);
+void _dls(M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_0201cc78
-M2C_UNK func_0201cc78(M2C_UNK);
+M2C_UNK _fdiv(M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_0201d0b4
-M2C_UNK func_0201d0b4(M2C_UNK);
+M2C_UNK _ffix(M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_0201d0e8
-M2C_UNK func_0201d0e8(M2C_UNK);
+M2C_UNK _fflt(M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_0201d130
-void func_0201d130(M2C_UNK);
+void _ffltu(M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_0201d178
-M2C_UNK func_0201d178(M2C_UNK, M2C_UNK);
+M2C_UNK _fmul(M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_0201d364
-M2C_UNK func_0201d364(M2C_UNK, M2C_UNK);
+M2C_UNK _fsub(M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_0201d5dc
-M2C_UNK func_0201d5dc(M2C_UNK, M2C_UNK);
+M2C_UNK _ll_mod(M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_0201d79c
-M2C_UNK func_0201d79c(void);
+M2C_UNK _ll_udiv(void);
 #endif
 #ifndef M2C_SELF_func_0201d7e4
-M2C_UNK func_0201d7e4(M2C_UNK, M2C_UNK);
+M2C_UNK _s32_div_f(M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_0201d9f0
-M2C_UNK func_0201d9f0(M2C_UNK, M2C_UNK);
+M2C_UNK _u32_div_f(M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_0201dbec
-M2C_UNK func_0201dbec(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+M2C_UNK _ddiv(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_func_0201e134
 void func_0201e134(M2C_UNK);
