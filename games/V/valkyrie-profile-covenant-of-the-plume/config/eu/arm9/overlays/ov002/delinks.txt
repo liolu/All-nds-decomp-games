@@ -2114,3 +2114,7 @@ src/auto/func_ov002_020e00d0.c:
 src/auto/func_ov002_020eebb0.c:
     complete
     .text       start:0x020eebb0 end:0x020eecc0
+
+src/auto/func_ov002_020e6df0.c:
+    complete
+    .text       start:0x020e6df0 end:0x020e6e0c
