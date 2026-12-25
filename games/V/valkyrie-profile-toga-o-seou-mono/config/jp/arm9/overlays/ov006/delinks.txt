@@ -1499,3 +1499,23 @@ src/auto/func_ov006_020de670.c:
 src/auto/func_ov006_020d995c.cpp:
     complete
     .text       start:0x020d995c end:0x020d9c68
+
+src/auto/func_ov006_020c5968.c:
+    complete
+    .text       start:0x020c5968 end:0x020c59d8
+
+src/auto/func_ov006_020c59d8.c:
+    complete
+    .text       start:0x020c59d8 end:0x020c5a64
+
+src/auto/func_ov006_020c68bc.c:
+    complete
+    .text       start:0x020c68bc end:0x020c694c
+
+src/auto/func_ov006_020ca9f8.c:
+    complete
+    .text       start:0x020ca9f8 end:0x020caa10
+
+src/auto/func_ov006_020caa10.c:
+    complete
+    .text       start:0x020caa10 end:0x020caa28
