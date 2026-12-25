@@ -1806,3 +1806,27 @@ src/auto/func_ov002_020cee7c.cpp:
 src/auto/func_ov002_020cf438.cpp:
     complete
     .text       start:0x020cf438 end:0x020cf58c
+
+src/auto/func_ov002_020ce5cc.c:
+    complete
+    .text       start:0x020ce5cc end:0x020ce5dc
+
+src/auto/func_ov002_020cf600.c:
+    complete
+    .text       start:0x020cf600 end:0x020cf610
+
+src/auto/func_ov002_020da108.c:
+    complete
+    .text       start:0x020da108 end:0x020da118
+
+src/auto/func_ov002_020db500.c:
+    complete
+    .text       start:0x020db500 end:0x020db5d4
+
+src/auto/func_ov002_020dd104.c:
+    complete
+    .text       start:0x020dd104 end:0x020dd114
+
+src/auto/func_ov002_020dd6f4.c:
+    complete
+    .text       start:0x020dd6f4 end:0x020dd704
