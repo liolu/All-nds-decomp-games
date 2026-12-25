@@ -711,7 +711,8 @@ func_0201b55c kind:function(arm,size=0x94) addr:0x0201b55c
 func_0201b5f0 kind:function(arm,size=0x14) addr:0x0201b5f0
 func_0201b604 kind:function(arm,size=0x70) addr:0x0201b604
 func_0201b674 kind:function(arm,size=0x2c) addr:0x0201b674
-_dadd kind:function(arm,size=0x318) addr:0x0201b6a0
+_dadd kind:function(arm,size=0x10) addr:0x0201b6a0
+_dadd_join kind:function(arm,size=0x308) addr:0x0201b6b0
 _d2f kind:function(arm,size=0x104) addr:0x0201b9b8
 _dfix kind:function(arm,size=0x4c) addr:0x0201babc
 _ll_ufrom_d kind:function(arm,size=0x8c) addr:0x0201bb08
@@ -719,8 +720,10 @@ _dflt kind:function(arm,size=0x40) addr:0x0201bb94
 _dfltu kind:function(arm,size=0x3c) addr:0x0201bbd4
 _dmul kind:function(arm,size=0x364) addr:0x0201bc10
 _dsqrt kind:function(arm,size=0x19c) addr:0x0201bf74
-_dsub kind:function(arm,size=0x3b4) addr:0x0201c128
-_fadd kind:function(arm,size=0x21c) addr:0x0201c4dc
+_dsub kind:function(arm,size=0x10) addr:0x0201c128
+_dsub_join kind:function(arm,size=0x3a4) addr:0x0201c138
+_fadd kind:function(arm,size=0xc) addr:0x0201c4dc
+_fadd_join kind:function(arm,size=0x210) addr:0x0201c4e8
 func_0201c6f8 kind:function(arm,size=0x8) addr:0x0201c6f8
 _dgeq kind:function(arm,size=0x98) addr:0x0201c700
 _dgr kind:function(arm,size=0x98) addr:0x0201c798
@@ -739,14 +742,18 @@ _ffix kind:function(arm,size=0x34) addr:0x0201d0b4
 _fflt kind:function(arm,size=0x48) addr:0x0201d0e8
 _ffltu kind:function(arm,size=0x48) addr:0x0201d130
 _fmul kind:function(arm,size=0x1e0) addr:0x0201d178
-_fsub kind:function(arm,size=0x278) addr:0x0201d364
-_ll_mod kind:function(arm,size=0x1c0) addr:0x0201d5dc
-lbl_0201d5ec kind:label(arm) addr:0x0201d5ec
-_ll_udiv kind:function(arm,size=0x48) addr:0x0201d79c
-_ull_mod kind:label(arm) addr:0x0201d7a8
+_fsub kind:function(arm,size=0xc) addr:0x0201d364
+_fsub_join kind:function(arm,size=0x26c) addr:0x0201d370
+_ll_mod kind:function(arm,size=0x10) addr:0x0201d5dc
+_ll_sdiv kind:function(arm,size=0x10) addr:0x0201d5ec
+_ll_sdiv_common kind:function(arm,size=0x64) addr:0x0201d5fc
+_ll_div_core kind:function(arm,size=0x13c) addr:0x0201d660
+_ll_udiv kind:function(arm,size=0xc) addr:0x0201d79c
+_ull_mod kind:function(arm,size=0x8) addr:0x0201d7a8
+_ll_udiv_common kind:function(arm,size=0x34) addr:0x0201d7b0
 _s32_div_f kind:function(arm,size=0x20c) addr:0x0201d7e4
-_u32_div_f kind:function(arm,size=0x1e4) addr:0x0201d9f0
-lbl_0201d9f8 kind:label(arm) addr:0x0201d9f8
+_u32_div_f kind:function(arm,size=0x8) addr:0x0201d9f0
+_u32_div_not_0_f kind:function(arm,size=0x1dc) addr:0x0201d9f8
 _ddiv kind:function(arm,size=0x544) addr:0x0201dbec
 func_0201e130 kind:function(arm,size=0x4) addr:0x0201e130
 func_0201e134 kind:function(arm,size=0x14) addr:0x0201e134
@@ -3934,8 +3941,8 @@ func_02084318 kind:function(arm,size=0x1c) addr:0x02084318
 @ET@0201f354 kind:data(any) addr:0x020843a0
 @ET@0201f3b4 kind:data(any) addr:0x020843a8
 @ET@0201f790 kind:data(any) addr:0x020843b0 local
-@ET@0201f7ec kind:data(any) addr:0x020843c4
-@ET@0201f8a4 kind:data(any) addr:0x020843d8
+@ET@0201f7ec kind:data(any) addr:0x020843c4 local
+@ET@0201f8a4 kind:data(any) addr:0x020843d8 local
 @ET@0201f960 kind:data(any) addr:0x020843ec
 @ET@0201fa10 kind:data(any) addr:0x02084400
 @ET@0201faa0 kind:data(any) addr:0x02084428
@@ -4410,8 +4417,8 @@ func_02084318 kind:function(arm,size=0x1c) addr:0x02084318
 @EX@0201f720 kind:data(word[3]) addr:0x02086f7c
 @EX@0201f74c kind:data(word[3]) addr:0x02086f88
 @EX@0201f790 kind:data(word[3]) addr:0x02086f94 local
-@EX@0201f7ec kind:data(word[3]) addr:0x02086fa0
-@EX@0201f8a4 kind:data(word[3]) addr:0x02086fac
+@EX@0201f7ec kind:data(word[3]) addr:0x02086fa0 local
+@EX@0201f8a4 kind:data(word[3]) addr:0x02086fac local
 @EX@0201f960 kind:data(word[3]) addr:0x02086fb8
 @EX@0201fa10 kind:data(word[3]) addr:0x02086fc4
 @EX@0201faa0 kind:data(word[3]) addr:0x02086fd0

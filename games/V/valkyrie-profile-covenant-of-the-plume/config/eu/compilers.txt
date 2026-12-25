@@ -1594,3 +1594,69 @@ src/auto/func_02066f5c.cpp 2.0/sp2p2
 src/auto/func_0207bc1c.c 2.0/sp2p2
 src/auto/func_ov009_020bf01c.c 2.0/sp2p2
 src/auto/func_0201f790.cpp 2.0/sp2p2 -Cpp_exceptions on
+src/auto/BitUnPack.c 2.0/sp1p5 -thumb
+src/auto/CpuFastSet.c 2.0/sp1p5 -thumb
+src/auto/CpuSet.c 2.0/sp1p5 -thumb
+src/auto/Div.c 2.0/sp1p5 -thumb
+src/auto/GetCRC16.c 2.0/sp1p5 -thumb
+src/auto/Halt.c 2.0/sp1p5 -thumb
+src/auto/HuffUnCompReadByCallback.c 2.0/sp1p5 -thumb
+src/auto/IsDebugger.c 2.0/sp1p5 -thumb
+src/auto/LZ77UnCompReadNormalWrite8bit.c 2.0/sp1p5 -thumb
+src/auto/RLUnCompReadByCallbackWrite16bit.c 2.0/sp1p5 -thumb
+src/auto/IntrWait.c 2.0/sp1p5 -thumb
+src/auto/Mod.c 2.0/sp1p5 -thumb
+src/auto/Sqrt.c 2.0/sp1p5 -thumb
+src/auto/SoftReset.c 2.0/sp1p5 -thumb
+src/auto/VBlankIntrWait.c 2.0/sp1p5 -thumb
+src/auto/WaitByLoop.c 2.0/sp1p5 -thumb
+src/auto/LZ77UnCompReadByCallbackWrite16bit.c 2.0/sp1p5 -thumb
+src/auto/RLUnCompReadNormalWrite8bit.c 2.0/sp1p5 -thumb
+src/auto/func_ov006_020c6148.c 2.0/sp2p2
+src/auto/func_ov006_020cadd0.c 2.0/sp2p2
+src/auto/func_ov006_020e5a70.c 2.0/sp2p2
+src/auto/func_ov006_020ebf34.c 2.0/sp2p2
+src/auto/func_01ff82b8.c 2.0/sp2p2
+src/auto/func_01ff831c.c 2.0/sp2p2
+src/auto/func_020032c8.c 2.0/sp2p2
+src/auto/func_02032d50.c 2.0/sp2p2
+src/auto/func_02034844.c 2.0/sp2p2
+src/auto/func_0203767c.cpp 2.0/sp2p2
+src/auto/func_02037f00.c 2.0/sp2p2
+src/auto/func_0204ec88.cpp 2.0/sp2p2
+src/auto/func_020500d0.c 2.0/sp2p2
+src/auto/func_020524e4.cpp 2.0/sp2p2
+src/auto/func_02052e58.cpp 2.0/sp2p2
+src/auto/func_020530dc.c 2.0/sp2p2
+src/auto/func_02056d40.c 2.0/sp2p2
+src/auto/func_02059bb8.c 2.0/sp2p2
+src/auto/func_020618e0.cpp 2.0/sp2p2
+src/auto/func_02063f04.c 2.0/sp2p2
+src/auto/func_02066d90.cpp 2.0/sp2p2
+src/auto/func_0206734c.c 2.0/sp2p2
+src/auto/func_0207659c.c 2.0/sp2p2
+src/auto/func_02077470.c 2.0/sp2p2
+src/auto/func_ov002_020c0d64.c 2.0/sp2p2
+src/auto/func_ov002_020dba74.c 2.0/sp2p2
+src/auto/func_ov002_020debdc.c 2.0/sp2p2
+src/auto/func_ov002_020e0734.c 2.0/sp2p2
+src/auto/func_ov002_020e3950.c 2.0/sp2p2
+src/auto/func_ov002_020eb904.c 2.0/sp2p2
+src/auto/func_ov006_020e750c.c 2.0/sp2p2
+src/auto/func_ov007_020bf518.c 2.0/sp2p2
+src/auto/func_ov008_020c2e54.c 2.0/sp2p2
+src/auto/func_ov008_020c5bc4.c 2.0/sp2p2
+src/auto/func_ov009_020bf0b0.c 2.0/sp2p2
+src/auto/func_ov009_020c53e0.c 2.0/sp2p2
+src/auto/func_ov009_020c7ba0.c 2.0/sp2p2
+src/auto/func_ov009_020c8b60.c 2.0/sp2p2
+src/auto/func_ov003_020c5218.c 2.0/sp2p2
+src/auto/func_0202e328.c 2.0/sp2p2
+src/auto/func_02031b34.cpp 2.0/sp2p2
+src/auto/func_0203366c.cpp 2.0/sp2p2
+src/auto/func_02035aa4.c 2.0/sp2p2
+src/auto/func_02062bc8.cpp 2.0/sp2p2
+src/auto/func_02079d6c.c 2.0/sp2p2
+src/auto/func_ov002_020e7a88.c 2.0/sp2p2
+src/auto/func_0201f7ec.cpp 2.0/sp2p2 -Cpp_exceptions on
+src/auto/func_0201f8a4.cpp 2.0/sp2p2 -Cpp_exceptions on
