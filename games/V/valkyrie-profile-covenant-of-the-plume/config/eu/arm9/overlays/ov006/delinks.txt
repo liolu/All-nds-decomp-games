@@ -1631,3 +1631,11 @@ src/auto/func_ov006_020c30d8.c:
 src/auto/func_ov006_020ca978.c:
     complete
     .text       start:0x020ca978 end:0x020ca98c
+
+src/auto/func_ov006_020d3328.c:
+    complete
+    .text       start:0x020d3328 end:0x020d343c
+
+src/auto/func_ov006_020ec220.c:
+    complete
+    .text       start:0x020ec220 end:0x020ec2bc
