@@ -919,3 +919,11 @@ src/auto/func_ov008_020c2e54.c:
 src/auto/func_ov008_020c5bc4.c:
     complete
     .text       start:0x020c5bc4 end:0x020c5c30
+
+src/auto/func_ov008_020c7e50.c:
+    complete
+    .text       start:0x020c7e50 end:0x020c7f10
+
+src/auto/func_ov008_020c7a94.cpp:
+    complete
+    .text       start:0x020c7a94 end:0x020c7b40
