@@ -771,3 +771,15 @@ src/auto/func_ov009_020c14e8.cpp:
 src/auto/func_ov009_020c8a50.c:
     complete
     .text       start:0x020c8a50 end:0x020c8b60
+
+src/auto/func_ov009_020c0110.cpp:
+    complete
+    .text       start:0x020c0110 end:0x020c0214
+
+src/auto/func_ov009_020c1eac.cpp:
+    complete
+    .text       start:0x020c1eac end:0x020c1fb0
+
+src/auto/func_ov009_020c7e48.cpp:
+    complete
+    .text       start:0x020c7e48 end:0x020c7f04
