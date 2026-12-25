@@ -927,3 +927,15 @@ src/auto/func_ov008_020c7e50.c:
 src/auto/func_ov008_020c7a94.cpp:
     complete
     .text       start:0x020c7a94 end:0x020c7b40
+
+src/auto/func_ov008_020c38f8.c:
+    complete
+    .text       start:0x020c38f8 end:0x020c3a18
+
+src/auto/func_ov008_020d1e78.c:
+    complete
+    .text       start:0x020d1e78 end:0x020d1f98
+
+src/auto/func_ov008_020c773c.cpp:
+    complete
+    .text       start:0x020c773c end:0x020c7804

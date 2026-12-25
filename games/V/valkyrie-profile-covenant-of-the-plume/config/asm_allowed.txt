@@ -11,3 +11,18 @@ func_02004480  FIFO send: ldm / stm of 8 registers to a destination that never m
 func_0200449c  FIFO send, same routine as func_02004480 with 4 blocks
 func_0200445c  FIFO send: ldm / stm of 3 registers to a destination that never moves
 func_02007218  32-byte copy split 3 + 3 + 2 registers with writeback on both sides (the compiler's struct copy uses blocks of 4)
+func_01ff8000  interrupt entry: clz, `ldr lr, =func_01ff8068` then bx (return address set by hand), pairs of branches on flags kept from ands
+func_01ff8068  thread switch on interrupt: msr cpsr_c, mrs / msr spsr, ldmib / stmib with ^ (user registers), sp rewritten
+func_0200b5b4  saves the divider / square root registers: push {r4} without lr, 4 + 2 register ldm / stm with writeback, ldrh at [r1, #-0x10] after the base moved
+func_0200561c  thread context set-up: flags of one tst / ands tested by two pairs of branches with a str between them, value read from the old flags
+func_02004830  0x400 loaded from the literal pool (it fits in an immediate) and used as a negative register offset [r0, -r1]
+func_02004bd0  one `cmp` tested by three pairs of branches (bpl, bpl, bmi) around additions and subtractions
+func_02007234  byte fill: early returns written `cmp; beq ret; b next`, subs / bics flags reused, five pairs of branches
+func_020072f0  byte copy, same author and same shape as func_02007234: ten pairs of branches on kept flags
+func_02003234  clears a hardware FIFO: four separate mov #0, then 32 stm of {r1, r2, r3, ip} to an address that never moves
+func_02006ab0  busy wait: `subs r0, r0, #4; bhs` on itself (carry of the subtraction as the only loop test)
+func_020068e4  interrupt handler wrapper: push {r0, lr}, call, pop {r0, lr}, bx lr (keeps the caller's r0, lr popped by hand)
+func_0200629c  interrupt handler wrapper, same shape as func_020068e4 with two calls
+func_0201ff3c  exception runtime: loads r4-r11 and sp from a saved context without having saved them, then bx r2
+func_0201ff6c  exception runtime: stores r4-r11, sp and lr of its caller in a 0x70 context, no return, branches to func_0201f5ec
+func_0200b5f4  restores the divider / square root registers, twin of func_0200b5b4: push {r4} without lr, 4 + 2 register ldm / stm to a hardware address, strh at [r1, #-0x10]

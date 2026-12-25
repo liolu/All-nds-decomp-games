@@ -4445,7 +4445,7 @@ func_02084318 kind:function(arm,size=0x1c) addr:0x02084318
 @EX@0204c980 kind:data(word[3]) addr:0x020870cc
 @EX@0204cb08 kind:data(word[3]) addr:0x020870d8
 @EX@0204cb3c kind:data(word[3]) addr:0x020870e4
-@EX@0204cb8c kind:data(word[3]) addr:0x020870f0
+@EX@0204cb8c kind:data(word[3]) addr:0x020870f0 local
 @EX@0204cc10 kind:data(word[3]) addr:0x020870fc
 @EX@0204cc70 kind:data(word[3]) addr:0x02087108
 @EX@0204ccf0 kind:data(word[3]) addr:0x02087114
@@ -4951,7 +4951,7 @@ func_02084318 kind:function(arm,size=0x1c) addr:0x02084318
 @EX@020663c0 kind:data(word[3]) addr:0x02088884
 @EX@020663e0 kind:data(word[3]) addr:0x02088890
 @EX@02066428 kind:data(word[3]) addr:0x0208889c
-@EX@02066490 kind:data(word[3]) addr:0x020888a8
+@EX@02066490 kind:data(word[3]) addr:0x020888a8 local
 @EX@02066528 kind:data(word[3]) addr:0x020888b4
 @EX@0206687c kind:data(word[3]) addr:0x020888c0
 @EX@02066888 kind:data(word[3]) addr:0x020888cc

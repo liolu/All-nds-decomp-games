@@ -16,3 +16,11 @@ src/auto/func_01ff831c.c:
 src/auto/func_01ff8294.c:
     complete
     .text       start:0x01ff8294 end:0x01ff82b8
+
+src/auto/func_01ff8000.c:
+    complete
+    .text       start:0x01ff8000 end:0x01ff8068
+
+src/auto/func_01ff8068.c:
+    complete
+    .text       start:0x01ff8068 end:0x01ff81e4
