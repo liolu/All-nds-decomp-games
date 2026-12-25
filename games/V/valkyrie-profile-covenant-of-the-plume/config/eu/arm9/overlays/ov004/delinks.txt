@@ -10,3 +10,7 @@ src/auto/func_ov004_020be148.c:
 src/auto/func_ov004_020be144.c:
     complete
     .text       start:0x020be144 end:0x020be148
+
+src/auto/func_ov004_020be140.c:
+    complete
+    .text       start:0x020be140 end:0x020be144

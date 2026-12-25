@@ -13895,3 +13895,173 @@ src/auto/func_02079ac0.c:
 src/auto/func_0207bb58.cpp:
     complete
     .text       start:0x0207bb58 end:0x0207bc1c
+
+src/auto/func_0200d7d4.c:
+    complete
+    .text       start:0x0200d7d4 end:0x0200d820
+
+src/auto/func_0201e16c.c:
+    complete
+    .text       start:0x0201e16c end:0x0201e1bc
+
+src/auto/func_0202db68.c:
+    complete
+    .text       start:0x0202db68 end:0x0202db98
+
+src/auto/func_02033af4.c:
+    complete
+    .text       start:0x02033af4 end:0x02033b00
+
+src/auto/func_02034010.c:
+    complete
+    .text       start:0x02034010 end:0x0203406c
+
+src/auto/func_02035960.c:
+    complete
+    .text       start:0x02035960 end:0x020359d8
+
+src/auto/func_02036460.c:
+    complete
+    .text       start:0x02036460 end:0x020364c0
+
+src/auto/func_0204eb20.c:
+    complete
+    .text       start:0x0204eb20 end:0x0204eb40
+
+src/auto/func_02057e20.c:
+    complete
+    .text       start:0x02057e20 end:0x02057e38
+
+src/auto/func_02058000.c:
+    complete
+    .text       start:0x02058000 end:0x02058040
+
+src/auto/func_020581a8.c:
+    complete
+    .text       start:0x020581a8 end:0x020581d0
+
+src/auto/func_0206454c.c:
+    complete
+    .text       start:0x0206454c end:0x02064578
+
+src/auto/func_020660c4.cpp:
+    complete
+    .text       start:0x020660c4 end:0x02066110
+
+src/auto/func_02080188.cpp:
+    complete
+    .text       start:0x02080188 end:0x020801d8
+
+src/auto/func_0201b5f0.c:
+    complete
+    .text       start:0x0201b5f0 end:0x0201b604
+
+src/auto/func_0202c2b0.c:
+    complete
+    .text       start:0x0202c2b0 end:0x0202c2f4
+
+src/auto/func_0202c578.c:
+    complete
+    .text       start:0x0202c578 end:0x0202c5d0
+
+src/auto/func_0203c304.c:
+    complete
+    .text       start:0x0203c304 end:0x0203c370
+
+src/auto/func_020534ac.c:
+    complete
+    .text       start:0x020534ac end:0x020534f0
+
+src/auto/func_02057824.c:
+    complete
+    .text       start:0x02057824 end:0x0205784c
+
+src/auto/func_02057858.c:
+    complete
+    .text       start:0x02057858 end:0x02057880
+
+src/auto/func_02058a54.c:
+    complete
+    .text       start:0x02058a54 end:0x02058abc
+
+src/auto/func_02058c58.c:
+    complete
+    .text       start:0x02058c58 end:0x02058cc8
+
+src/auto/func_0205ba78.c:
+    complete
+    .text       start:0x0205ba78 end:0x0205bae8
+
+src/auto/func_02060324.cpp:
+    complete
+    .text       start:0x02060324 end:0x020603b4
+
+src/auto/func_02067080.cpp:
+    complete
+    .text       start:0x02067080 end:0x020670c8
+
+src/auto/func_0206725c.c:
+    complete
+    .text       start:0x0206725c end:0x0206727c
+
+src/auto/func_0206b38c.cpp:
+    complete
+    .text       start:0x0206b38c end:0x0206b3dc
+
+src/auto/func_020842e4.c:
+    complete
+    .text       start:0x020842e4 end:0x02084304
+
+src/auto/func_0207c9f8.c:
+    complete
+    .text       start:0x0207c9f8 end:0x0207cac8
+
+src/auto/func_020101c8.c:
+    complete
+    .text       start:0x020101c8 end:0x020101f4
+
+src/auto/func_02030c08.cpp:
+    complete
+    .text       start:0x02030c08 end:0x02030c2c
+
+src/auto/func_02031d34.cpp:
+    complete
+    .text       start:0x02031d34 end:0x02031d58
+
+src/auto/func_020322d0.cpp:
+    complete
+    .text       start:0x020322d0 end:0x0203231c
+
+src/auto/func_02033b58.cpp:
+    complete
+    .text       start:0x02033b58 end:0x02033b7c
+
+src/auto/func_02033c1c.cpp:
+    complete
+    .text       start:0x02033c1c end:0x02033c80
+
+src/auto/func_02038138.c:
+    complete
+    .text       start:0x02038138 end:0x02038160
+
+src/auto/func_020383bc.cpp:
+    complete
+    .text       start:0x020383bc end:0x02038438
+
+src/auto/func_0204f34c.c:
+    complete
+    .text       start:0x0204f34c end:0x0204f3f0
+
+src/auto/func_02066f5c.cpp:
+    complete
+    .text       start:0x02066f5c end:0x02067080
+
+src/auto/func_0207bc1c.c:
+    complete
+    .text       start:0x0207bc1c end:0x0207bd70
+
+src/auto/func_0201f790.cpp:
+    complete
+    .text       start:0x0201f790 end:0x0201f7ec
+    .exceptix   start:0x02086f94 end:0x02086fa0
+    .exception  start:0x020843b0 end:0x020843c4
