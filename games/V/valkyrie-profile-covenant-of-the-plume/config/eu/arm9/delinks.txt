@@ -14427,3 +14427,23 @@ src/auto/func_020071c0.c:
 src/auto/func_02007218.c:
     complete
     .text       start:0x02007218 end:0x02007234
+
+src/auto/func_02062874.c:
+    complete
+    .text       start:0x02062874 end:0x0206290c
+
+src/auto/func_020325fc.c:
+    complete
+    .text       start:0x020325fc end:0x02032680
+
+src/auto/func_02032e70.c:
+    complete
+    .text       start:0x02032e70 end:0x02032ed4
+
+src/auto/func_0204cd70.c:
+    complete
+    .text       start:0x0204cd70 end:0x0204cdac
+
+src/auto/func_02063070.cpp:
+    complete
+    .text       start:0x02063070 end:0x0206314c
