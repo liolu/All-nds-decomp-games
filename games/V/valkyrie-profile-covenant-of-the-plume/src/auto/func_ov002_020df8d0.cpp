@@ -119,22 +119,6 @@ static inline void SetPlanes(u32 planes) {
     *(volatile u32 *) 0x04000000 = (*(volatile u32 *) 0x04000000 & ~0x1F00) | (planes << 8);
 }
 
-static inline void Popup_Wait(Popup *popup, u8 step) {
-    if (step >= popup->timer) {
-        popup->timer = 0;
-    } else {
-        popup->timer -= step;
-    }
-}
-
-static inline void Popup_Wait2(Popup *popup, u8 step) {
-    if (step >= popup->timer) {
-        popup->timer = 0;
-        return;
-    }
-    popup->timer -= step;
-}
-
 /* Opens the lines of the message one after the other. */
 void func_ov002_020df8d0(Banner *self) {
     Popup *popup = &self->popup;

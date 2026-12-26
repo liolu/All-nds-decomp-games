@@ -314,60 +314,6 @@ void func_ov002_020eb934(Icon *icon, int flags, int kind, int arg3);
 }
 
 extern "C" {
-static inline void Model_SetMotion(Model *model, int motion) {
-    func_ov002_020ecb3c(model);
-    model->motion      = motion;
-    model->motionStart = 1;
-}
-
-static inline void Unit_SetMotion(Unit *self, int motion) {
-    if (func_ov002_020eb750(&self->status) != 1) {
-        Model_SetMotion(self->model, motion);
-    }
-}
-
-static inline void Unit_LookAt(Unit *self, const Vec3 *pos) {
-    if (self->unk_17B == 1) {
-        self->model->direction = func_ov002_020de388(&self->model->pos, pos, 0);
-    } else {
-        self->model->direction = self->direction;
-    }
-}
-
-static inline void Unit_FaceTarget(Unit *self) {
-    Unit *target = data_020bcc00.battle->units[self->target - 1];
-
-    if (target != 0) {
-        if (self->id == 0x84) {
-            self->model->direction = self->direction;
-        } else {
-            Model *model = target->model;
-            Vec3 pos;
-
-            pos.x = model->pos.x;
-            pos.y = model->pos.y;
-            pos.z = model->pos.z;
-            Unit_LookAt(self, &pos);
-        }
-    }
-}
-
-static inline s32 Script_IsDone(Script *script) {
-    return script->done != 0 ? 1 : 0;
-}
-
-static inline void Unit_UpdateMore(Unit *self) {
-    if (self->comboStep >= 3 || self->combo[self->comboStep] == -1) {
-        self->more = 0;
-    } else {
-        self->more = 1;
-    }
-}
-
-static inline void Model_SetAlpha(Model *model, u8 a, u8 b) {
-    model->unk_C6 = a;
-    model->unk_C9 = b;
-}
 
 static inline Attack *Unit_GetBaseAttack(Unit *self) {
     if (self->special == 1) {
@@ -377,21 +323,6 @@ static inline Attack *Unit_GetBaseAttack(Unit *self) {
         return self->attacks[0];
     }
     return self->attacks[self->attack];
-}
-
-static inline Attack *Unit_GetAttack(Unit *self) {
-    Attack *attack = Unit_GetBaseAttack(self);
-
-    if (self->attackLevel != 0) {
-        attack += self->attackLevel - 1;
-    }
-    return attack;
-}
-
-static inline void Unit_ClearDir(Unit *self) {
-    self->dir.x = 0;
-    self->dir.y = 0;
-    self->dir.z = 0;
 }
 }
 extern "C" {
@@ -418,19 +349,6 @@ extern const u16 data_ov002_020f0708[];
 
 static inline int Unit_TestFlags(Unit *self, int mask) {
     return (self->unk_16C & mask) ? 1 : 0;
-}
-
-static inline int Unit_TestEvents(Unit *self, int mask) {
-    return (self->unk_16E & mask) ? 1 : 0;
-}
-
-static inline Unit *Battle_GetUnit(Battle *battle, int id) {
-    u32 index = id - 1;
-    return battle->units[index];
-}
-
-static inline int Unit_IsImmune(const Unit *self) {
-    return self->stat->unk_B6 != 0 ? 1 : 0;
 }
 
 static inline u8 Unit_GetSound(Unit *self, int kind) {

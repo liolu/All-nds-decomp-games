@@ -115,11 +115,6 @@ static inline void Number_SetValue(Number *number, int value) {
     number->dirty = 1;
 }
 
-static inline void List_SetSize(ListBase *list, int x, int count) {
-    list->unk_3A = x;
-    list->count  = count;
-}
-
 static inline void List_SetText(ListBase *list, u8 color, int text) {
     list->color = color;
     list->text  = text;

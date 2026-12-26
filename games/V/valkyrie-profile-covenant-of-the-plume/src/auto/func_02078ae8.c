@@ -1,10 +1,6 @@
 /* compiler: 2.0/sp2p2 */
 #include "m2c.h"
 
-static inline s32 Mul(s32 a, s32 b) {
-    s32 r = a * b;
-    return r >> 12;
-}
 static inline s32 Lerp(s32 a, s32 b, s32 c, s32 d, s32 fx, s32 fy) {
     s32 xy = (fx * fy) >> 12;
     s32 x  = (b - a) * fx;

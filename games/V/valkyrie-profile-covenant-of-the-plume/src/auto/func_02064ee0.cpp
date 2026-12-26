@@ -164,13 +164,6 @@ static inline s32 PaletteSize(s32 format) {
     return size;
 }
 
-static inline void func_SetName(Name *d, const Name *s) {
-    *d = *s;
-}
-static inline void func_SetName2(Texture *d, const Name *s) {
-    d->name = *s;
-}
-
 static inline void Free(void *p) {
     if (p != 0) {
         func_0204e454(p);

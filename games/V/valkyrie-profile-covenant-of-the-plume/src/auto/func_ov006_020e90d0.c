@@ -132,22 +132,6 @@ static inline int HasCond(Unit *unit, int condition) {
     return unit->stat->conditions[condition] != 0;
 }
 
-static inline int GetHpPercent(Stat *stat) {
-    int value;
-
-    if (stat->state & 1) {
-        return 0;
-    }
-    value = stat->hp;
-    if (value > 0) {
-        value = value * 100 / stat->maxHp;
-        if (value == 0) {
-            value = 1;
-        }
-    }
-    return value;
-}
-
 static inline void AddUnit(Btl *self, u8 id) {
     self->list[self->listCount++] = id;
 }
@@ -156,52 +140,10 @@ typedef struct Offsets {
     s16 v[8];
 } Offsets;
 
-static inline int InMap(Battle *battle, int x, int y) {
-    return x >= 0 && y >= 0 && x < battle->map->width && y < battle->map->height;
-}
-
 extern u8 data_020bd660[];
-
-static inline int Distance(int x, int y) {
-    if (x < 0) {
-        x *= -1;
-    }
-    if (y < 0) {
-        y *= -1;
-    }
-    return x + y;
-}
-
-static inline int Distance2(int y, int x) {
-    if (y < 0) {
-        y *= -1;
-    }
-    if (x < 0) {
-        x *= -1;
-    }
-    return x + y;
-}
 
 static inline Battle *GetBattle(void) {
     return *(Battle **) data_020bd660;
-}
-
-static inline int Abs(int a) {
-    if (a < 0) {
-        a *= -1;
-    }
-    return a;
-}
-
-static inline int Distance3(int x, int y) {
-    int dy = Abs(y);
-    int dx = Abs(x);
-
-    return dx + dy;
-}
-
-static inline int Distance4(int x, int y) {
-    return Abs(x) + Abs(y);
 }
 
 /* Lists the units of side `kind` at `range` cells or less of (cx, cy). */

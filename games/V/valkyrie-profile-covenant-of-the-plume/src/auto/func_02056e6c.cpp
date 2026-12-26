@@ -121,15 +121,7 @@ static inline Material *GetMaterial(Model *m, int i) {
 static inline Geometry *GetGeometry(Model *m, int i) {
     return m->slots != NULL ? m->slots[i].geometry : 0;
 }
-static inline void Set2(s32 *d, s32 a, s32 b) {
-    d[0] = a;
-    d[1] = b;
-}
-static inline void Set3(s32 *d, s32 a, s32 b, s32 c) {
-    d[0] = a;
-    d[1] = b;
-    d[2] = c;
-}
+
 static inline void Set4(s32 *d, s32 a, s32 b, s32 c, s32 e) {
     d[0] = a;
     d[1] = b;

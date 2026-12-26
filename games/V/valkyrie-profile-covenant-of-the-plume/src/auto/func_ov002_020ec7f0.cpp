@@ -85,15 +85,6 @@ struct Sprite {
     s32 bias;
 };
 
-static inline s32 Quarter(u16 angle) {
-    return angle / 0x4000;
-}
-
-static inline s32 Camera_GetQuarter(Camera *camera) {
-    int angle = (u16) camera->angle;
-    return angle / 0x4000;
-}
-
 static inline s32 Mul(s32 a, s32 b) {
     return (s32) (((s64) a * b + 0x800) >> 12);
 }

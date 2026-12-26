@@ -154,21 +154,6 @@ extern Stat data_020bafe8[];
 extern void *data_020b8260;
 }
 
-static inline int Clamp(int value, int count) {
-    if (value < 0) {
-        value = 0;
-    } else if (value >= count) {
-        value = count - 1;
-    }
-    return value;
-}
-
-static inline void Vec3_Set(Vec3 *v, s32 x, s32 y, s32 z) {
-    v->x = x;
-    v->y = y;
-    v->z = z;
-}
-
 static inline void Task_End(Task *self) {
     self->unk_18 = 0;
     self->flags |= 1;

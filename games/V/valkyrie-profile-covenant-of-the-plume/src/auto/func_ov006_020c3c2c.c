@@ -220,12 +220,6 @@ static inline void Near_Sort(Near *list, int count) {
     }
 }
 
-static inline void Vec3_Set(Vec3 *v, int x, int y, int z) {
-    v->x = x;
-    v->y = y;
-    v->z = z;
-}
-
 static inline void Vec3_SetCell(Vec3 *v, int x, int y) {
     v->x = x << 12;
     v->y = 0;
@@ -234,21 +228,6 @@ static inline void Vec3_SetCell(Vec3 *v, int x, int y) {
 
 static inline int Fx_Half(int v) {
     return v < 0 ? -0x800 : 0x800;
-}
-
-static inline int Fx_Round(int v) {
-    int half;
-    if (v >= 0) {
-        half = 0x800;
-    } else {
-        half = -0x800;
-    }
-    return (v + half) >> 12;
-}
-
-static inline void Cell_FromPos(int x, int z, int *cx, int *cy) {
-    *cx = Fx_Round(x);
-    *cy = Fx_Round(z);
 }
 
 void func_ov006_020c3c2c(Field *self) {

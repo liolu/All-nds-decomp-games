@@ -178,46 +178,13 @@ static inline void Unit_SetState(Unit *self, int state) {
     self->step  = 0;
 }
 
-static inline void Field_SetUnit(Field *field, int x, int y, int id) {
-    u8 *row = field->units + field->width * y;
-
-    row[x] = id;
-}
-
 static inline s32 Map_GetHeight(int x, int y) {
     return data_ov006_020ee3d4[y * data_ov006_020efcc8 + x].height;
-}
-
-static inline s32 FxMul(s32 a, s32 b) {
-    return (s32) (((s64) a * b + 0x800) >> 12);
-}
-
-static inline void Vec3_Add(Vec3 *v, Vec3 *delta) {
-    v->x += delta->x;
-    v->y += delta->y;
-    v->z += delta->z;
-}
-
-static inline void Vec3_Scale(Vec3 *v, s32 scale) {
-    v->x = FxMul(v->x, scale);
-    v->y = FxMul(v->y, scale);
-    v->z = FxMul(v->z, scale);
-}
-
-static inline void Vec3_Copy(Vec3 *dst, Vec3 *src) {
-    dst->x = src->x;
-    dst->y = src->y;
-    dst->z = src->z;
 }
 
 static inline void Model_SetAnimation(Model *model, int animation) {
     model->animation = animation;
     model->unk_78    = 1;
-}
-
-static inline void Stat_SetPos(Stat *stat, u8 x, u8 y) {
-    stat->x = x;
-    stat->y = y;
 }
 
 static inline void Unit_Warp(Unit *self, u8 x, u8 y) {

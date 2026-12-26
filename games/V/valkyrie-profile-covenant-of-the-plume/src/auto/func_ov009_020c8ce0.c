@@ -36,13 +36,6 @@ typedef struct Menu {
 extern Touch data_020bd612;
 void func_ov009_020c7db0(Vec2 *size, void *text, s32 id, s32 *out);
 
-static inline s32 InTiles(s32 px, s32 py, u8 left, u8 top, u8 right, u8 bottom) {
-    if (px <= left << 15 || px >= right << 15 || py <= top << 15 || py >= bottom << 15) {
-        return 0;
-    }
-    return 1;
-}
-
 static inline s32 InTiles2(s32 px, s32 py, s32 left, s32 top, s32 right, s32 bottom) {
     if (px <= left << 15 || px >= right << 15 || py <= top << 15 || py >= bottom << 15) {
         return 0;

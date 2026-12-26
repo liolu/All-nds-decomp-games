@@ -132,50 +132,11 @@ static inline int HasCond(Stat *stat, int condition) {
     return stat->conditions[condition] != 0;
 }
 
-static inline int GetHpPercent(Stat *stat) {
-    int value;
-
-    if (stat->state & 1) {
-        return 0;
-    }
-    value = stat->hp;
-    if (value > 0) {
-        value = value * 100 / stat->maxHp;
-        if (value == 0) {
-            value = 1;
-        }
-    }
-    return value;
-}
-
-static inline void AddUnit(Btl *self, u8 id) {
-    self->list[self->listCount++] = id;
-}
-
 typedef struct Offsets {
     s16 v[8];
 } Offsets;
 
-static inline int InMap(Battle *battle, int x, int y) {
-    if (x >= 0 && y >= 0 && x < battle->map->width && y < battle->map->height) {
-        return 1;
-    }
-    return 0;
-}
-
 int func_ov006_020e55cc(Btl *self, int x, int y, int tx, int ty);
-
-static inline int GetRange(Stat *stat) {
-    int range = stat->range;
-
-    if (range == 0) {
-        range++;
-    }
-    if (HasCond(stat, 17)) {
-        range += 2;
-    }
-    return range;
-}
 
 static inline int InSquare(int x, int y, int cx, int cy, int size) {
     if (x < cx - size) {
@@ -208,48 +169,6 @@ static inline int GetDist(int x, int y, int tx, int ty) {
         dx = dy;
     }
     return dx;
-}
-
-static inline int GetDist2(int x, int y, int tx, int ty) {
-    int dx = x - tx;
-    int dy;
-
-    if (dx < 0) {
-        dx *= -1;
-    }
-    dy = y - ty;
-    if (dy < 0) {
-        dy *= -1;
-    }
-    if (dx < dy) {
-        dx = dy;
-    }
-    return dx;
-}
-
-static inline int GetDist3(int x, int y, int tx, int ty) {
-    int dy = Abs(y - ty);
-    int dx = Abs(x - tx);
-
-    return dx < dy ? dy : dx;
-}
-
-static inline int InRange(Btl *self, int x, int y, int tx, int ty, int range) {
-    return GetDist(x, y, tx, ty) <= range && func_ov006_020e55cc(self, x, y, tx, ty);
-}
-
-static inline int GetRange2(Stat *stat) {
-    int range = stat->range;
-    int bonus;
-
-    if (range == 0) {
-        range++;
-    }
-    bonus = HasCond(stat, 17);
-    if (bonus) {
-        range += 2;
-    }
-    return range;
 }
 
 /* Distance to unit `target` if it can be attacked after a move, else 0. */

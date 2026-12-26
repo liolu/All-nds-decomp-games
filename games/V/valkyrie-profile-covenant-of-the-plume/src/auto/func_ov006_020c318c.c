@@ -258,10 +258,6 @@ void func_ov006_020c30d8(Field *self, int arg);
 int func_ov006_020ca854(int job);
 int func_ov006_020ca808(int x0, int y0, int x1, int y1);
 
-static inline int IsValidJob(u32 job) {
-    return job >= 1 && job <= 0x1C;
-}
-
 static inline int Stat_GetJob(Stat *stat) {
     int valid = 0;
     u16 job   = stat->job;

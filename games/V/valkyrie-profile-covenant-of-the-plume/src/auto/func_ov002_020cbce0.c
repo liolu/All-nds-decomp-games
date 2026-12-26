@@ -96,10 +96,6 @@ static inline int Unit_TestFlag(Unit *self, int flag) {
     return (self->unk_16C & flag) ? 1 : 0;
 }
 
-static inline int Unit_TestFlag2(Unit *self, int flag) {
-    return (self->unk_16E & flag) ? 1 : 0;
-}
-
 static inline int Stat_IsGuest(Stat *stat) {
     return stat->unk_B6 ? 1 : 0;
 }

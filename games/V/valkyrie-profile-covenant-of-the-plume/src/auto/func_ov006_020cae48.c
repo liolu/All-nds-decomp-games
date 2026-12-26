@@ -153,14 +153,6 @@ static inline Popup *Popup_New(void) {
     return popup;
 }
 
-static inline void Popup_Add(int x, int y, s32 heal) {
-    int px       = x >> 12;
-    int py       = y >> 12;
-    Popup *popup = Popup_New();
-    func_ov006_020d3144(popup, px, py, heal, 0);
-    func_0204ffe4(data_020b8260, popup);
-}
-
 static inline void Scene_ShowHeal(Scene *self, Unit *unit, s32 heal) {
     Vec4 pos;
     Model *model = unit->model;

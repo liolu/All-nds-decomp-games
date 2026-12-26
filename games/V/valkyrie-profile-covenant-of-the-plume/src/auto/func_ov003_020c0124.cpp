@@ -244,10 +244,6 @@ static inline void Window_DrawCursor(Window *self) {
     Icon_SetTiles(self->help, Battle_GetTiles(self->battle, 0, self->cursor == 4 ? 30 : 28));
 }
 
-static inline void Window_SetState(Window *self, int state) {
-    self->state = state;
-}
-
 static inline void Screen_SetDirty(Screen *screen, Plane plane) {
     screen->dirty[plane] = 1;
 }

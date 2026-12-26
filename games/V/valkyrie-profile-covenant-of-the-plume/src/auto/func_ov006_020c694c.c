@@ -50,14 +50,6 @@ void func_0204e548(void *heap, void *mem);
 void func_02007234(void *dst, int value, int size);
 extern void *data_020b8a98;
 
-static inline int Min(int a, int b) {
-    return a < b ? a : b;
-}
-
-static inline int Max(int a, int b) {
-    return a > b ? a : b;
-}
-
 static inline void Overlay_AddTile(Overlay *self, int bucket, int height, int x, int y, int kind) {
     int count            = self->counts[bucket];
     Tile *tile           = &self->tiles[bucket][count];

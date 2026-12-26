@@ -72,10 +72,6 @@ static inline int Font_GetAdvance(Font *font, u16 ch) {
     return func_020269dc(font, Font_FindGlyph(font, ch))->advance;
 }
 
-static inline int Message_Advance(Message *self, Font *font, u16 ch) {
-    return Font_GetAdvance(font, ch) + self->spacing;
-}
-
 void func_0207f644(Message *self) {
     int total;
     int y;

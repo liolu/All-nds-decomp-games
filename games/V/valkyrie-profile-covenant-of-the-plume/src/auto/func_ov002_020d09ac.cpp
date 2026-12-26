@@ -342,46 +342,12 @@ static inline void Unit_FaceTarget(Unit *self) {
     }
 }
 
-static inline s32 Script_IsDone(Script *script) {
-    return script->done != 0 ? 1 : 0;
-}
-
 static inline void Unit_UpdateMore(Unit *self) {
     if (self->comboStep >= 3 || self->combo[self->comboStep] == -1) {
         self->more = 0;
     } else {
         self->more = 1;
     }
-}
-
-static inline void Model_SetAlpha(Model *model, u8 a, u8 b) {
-    model->unk_C6 = a;
-    model->unk_C9 = b;
-}
-
-static inline Attack *Unit_GetBaseAttack(Unit *self) {
-    if (self->special == 1) {
-        return self->attacks[3];
-    }
-    if (self->attack == 0) {
-        return self->attacks[0];
-    }
-    return self->attacks[self->attack];
-}
-
-static inline Attack *Unit_GetAttack(Unit *self) {
-    Attack *attack = Unit_GetBaseAttack(self);
-
-    if (self->attackLevel != 0) {
-        attack += self->attackLevel - 1;
-    }
-    return attack;
-}
-
-static inline void Unit_ClearDir(Unit *self) {
-    self->dir.x = 0;
-    self->dir.y = 0;
-    self->dir.z = 0;
 }
 }
 typedef struct {

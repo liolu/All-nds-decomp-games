@@ -151,10 +151,6 @@ static inline int GetHpPercent(Stat *stat) {
     return value;
 }
 
-static inline void AddUnit(Btl *self, u8 id) {
-    self->list[self->listCount++] = id;
-}
-
 static inline void AddUnique(Btl *self, int id) {
     int i;
     int count = self->listCount;
