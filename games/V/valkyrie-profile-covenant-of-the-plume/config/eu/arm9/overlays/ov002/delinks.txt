@@ -2618,3 +2618,11 @@ src/auto/func_ov002_020c5d98.cpp:
 src/auto/func_ov002_020ee18c.cpp:
     complete
     .text       start:0x020ee18c end:0x020ee7fc
+
+src/auto/func_ov002_020e0fa0.cpp:
+    complete
+    .text       start:0x020e0fa0 end:0x020e1e50
+
+src/auto/func_ov002_020c78c4.cpp:
+    complete
+    .text       start:0x020c78c4 end:0x020c7e24
