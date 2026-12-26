@@ -13,3 +13,7 @@ src/auto/func_ov000_01ff89dc.c:
 src/auto/func_ov000_01ff8b70.c:
     complete
     .text       start:0x01ff8b70 end:0x01ff8d04
+
+src/auto/func_ov000_01ff8e2c.cpp:
+    complete
+    .text       start:0x01ff8e2c end:0x01ff948c
