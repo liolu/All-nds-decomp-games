@@ -29,3 +29,5 @@ func_0200b5f4  restores the divider / square root registers, twin of func_0200b5
 func_0200b334  SHA-1 block: its 5 literals sit BEFORE the function (0x0200b320-0x0200b330; the compiler always puts them after), ip saved and restored by push / pop, ldm / stm of 5 registers including ip
 func_ov007_020c3130  audio filter: passes arguments in r1-r10 to its subroutine func_ov007_020c2f54 and expects them kept after the bl, table address by add r5, pc, literals before the function, pop {.. ip, lr} + bx lr
 func_ov007_020c2f54  subroutine of func_ov007_020c3130: reads r3-r10 without setting them, changes r3 / r4 / r9 without saving, returns the moved r3 / r4, mov pc, lr
+func_ov007_020c29a8  audio frame header reader, subroutine of func_ov007_020c3130: overwrites r4-r8 without saving them, table addresses by sub ip, pc, literals before the function, mov pc, lr
+func_ov007_020c1554  YUV to RGB block converter: push / pop {r10} on each turn of the outer loop to keep the counter on the stack, second push {r5-r10} as local storage, ip saved and restored, lr used as a pointer

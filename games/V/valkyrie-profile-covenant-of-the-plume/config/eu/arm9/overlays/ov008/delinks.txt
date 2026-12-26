@@ -1055,3 +1055,11 @@ src/auto/func_ov008_020be2b8.cpp:
 src/auto/func_ov008_020c40e4.c:
     complete
     .text       start:0x020c40e4 end:0x020c4d60
+
+src/auto/func_ov008_020c8cc4.cpp:
+    complete
+    .text       start:0x020c8cc4 end:0x020c93b8
+
+src/auto/func_ov008_020ca8f4.cpp:
+    complete
+    .text       start:0x020ca8f4 end:0x020cbbd8
