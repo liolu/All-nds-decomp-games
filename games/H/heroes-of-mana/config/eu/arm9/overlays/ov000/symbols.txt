@@ -170,7 +170,7 @@ data_ov000_020507c4 kind:label(arm) addr:0x020507c4
 data_ov000_020507d8 kind:label(arm) addr:0x020507d8
 data_ov000_020507ec kind:label(arm) addr:0x020507ec
 data_ov000_020507f8 kind:label(arm) addr:0x020507f8
-data_ov000_02050808 kind:data(any) addr:0x02050808
+data_ov000_02050808 kind:label(arm) addr:0x02050808
 data_ov000_02050814 kind:label(arm) addr:0x02050814
 data_ov000_02050820 kind:label(arm) addr:0x02050820
 data_ov000_0205082c kind:label(arm) addr:0x0205082c

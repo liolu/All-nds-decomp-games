@@ -30,31 +30,31 @@ src/auto/OSi_ReferSymbol.c:
     complete
     .text       start:0x02000b58 end:0x02000b5c
 
-src/nitro/init/module_params.c:
+src/nitro/init/module_params.cpp:
     complete
     .text       start:0x02000b5c end:0x02000b80
 
-src/nitro/init/version_backup.c:
+src/nitro/init/version_backup.cpp:
     complete
     .text       start:0x02000b80 end:0x02000b98
 
-src/nitro/init/version_vx.c:
+src/nitro/init/version_vx.cpp:
     complete
     .text       start:0x02000b98 end:0x02000bac
 
-src/nitro/init/version_cps.c:
+src/nitro/init/version_cps.cpp:
     complete
     .text       start:0x02000bac end:0x02000bc4
 
-src/nitro/init/version_wifi.c:
+src/nitro/init/version_wifi.cpp:
     complete
     .text       start:0x02000bc4 end:0x02000bec
 
-src/nitro/init/version_ssl.c:
+src/nitro/init/version_ssl.cpp:
     complete
     .text       start:0x02000bec end:0x02000c04
 
-src/nitro/init/version_dwc.c:
+src/nitro/init/version_dwc.cpp:
     complete
     .text       start:0x02000c04 end:0x02000c3c
 
@@ -1478,13 +1478,11 @@ src/nitro/mb/mb_wm_base.c:
     complete
     .text       start:0x0201d9d0 end:0x0201da80
 
-src/nitro/mb/mb_wm_base_2.c:
+src/nitro/mb/mb_wm_base_2.cpp:
     complete
-    .text       start:0x0201ece0 end:0x0201ed50
-
-src/nitro/mb/mb_wm_base_3.c:
-    complete
-    .text       start:0x0201ede8 end:0x0201eebc
+    .text       start:0x0201eb28 end:0x0201eebc
+    .data       start:0x02035ce0 end:0x02035d04
+    .bss        start:0x020415e0 end:0x02041620
 
 src/nitro/mb/mb_wm_base_4.c:
     complete
@@ -3522,10 +3520,6 @@ src/auto/func_02002954.c:
     complete
     .text       start:0x02002954 end:0x02002994
 
-src/auto/MB_SetParentCommParam.c:
-    complete
-    .text       start:0x0201ed50 end:0x0201ede8
-
 src/auto/MIi_CardDmaCopy32.c:
     complete
     .text       start:0x02010600 end:0x02010674
@@ -4014,10 +4008,6 @@ src/data/main_bss_0203e380.c:
     complete
     .bss        start:0x0203e380 end:0x0203e398
 
-src/data/main_bss_020415e0.c:
-    complete
-    .bss        start:0x020415e0 end:0x02041620
-
 src/data/main_bss_02041620.c:
     complete
     .bss        start:0x02041620 end:0x02041638
@@ -4028,7 +4018,11 @@ src/data/main_bss_02041638.c:
 
 src/data/main_bss_0204163c.c:
     complete
-    .bss        start:0x0204163c end:0x02041660
+    .bss        start:0x0204163c end:0x02041640
+
+src/data/main_bss_02041644.c:
+    complete
+    .bss        start:0x02041644 end:0x02041660
 
 src/data/main_bss_02041660.c:
     complete
@@ -4142,13 +4136,9 @@ src/data/main_data_02035cdc.c:
     complete
     .data       start:0x02035cdc end:0x02035ce0
 
-src/data/main_data_02035ce0.c:
+src/data/main_data_02035d04.c:
     complete
-    .data       start:0x02035ce0 end:0x02035cf0
-
-src/data/main_data_02035cf0.c:
-    complete
-    .data       start:0x02035cf0 end:0x02035de8
+    .data       start:0x02035d04 end:0x02035de8
 
 src/data/main_data_02035de8.c:
     complete
@@ -5136,3 +5126,160 @@ src/auto/func_02002474.c:
 src/auto/func_0202071c.c:
     complete
     .text       start:0x0202071c end:0x020209a4
+
+src/auto/_dsub.c:
+    complete
+    .text       start:0x0202c680 end:0x0202ca34
+
+src/auto/_fsub.c:
+    complete
+    .text       start:0x0202cfd8 end:0x0202d250
+
+src/auto/_ddiv.c:
+    complete
+    .text       start:0x0202d880 end:0x0202ddc4
+
+src/auto/_dadd.c:
+    complete
+    .text       start:0x0202bbf8 end:0x0202bf10
+
+src/auto/_fadd.c:
+    complete
+    .text       start:0x0202ca34 end:0x0202cc50
+
+src/auto/_ll_mod.c:
+    complete
+    .text       start:0x0202d250 end:0x0202d410
+
+src/auto/_ll_udiv.c:
+    complete
+    .text       start:0x0202d410 end:0x0202d458
+
+src/auto/_u32_div_f.c:
+    complete
+    .text       start:0x0202d684 end:0x0202d868
+
+src/auto/Div.c:
+    complete
+    .text       start:0x020001fe end:0x02000202
+
+src/auto/Mod.c:
+    complete
+    .text       start:0x020006a0 end:0x020006a6
+
+src/auto/Halt.c:
+    complete
+    .text       start:0x02000786 end:0x0200078a
+
+src/auto/SVC_Sqrt.c:
+    complete
+    .text       start:0x020000d0 end:0x020000d4
+
+src/auto/IntrWait.c:
+    complete
+    .text       start:0x020004f6 end:0x020004fa
+
+src/auto/IsDebugger.c:
+    complete
+    .text       start:0x02000422 end:0x02000426
+
+src/auto/CpuSet.c:
+    complete
+    .text       start:0x0200048e end:0x02000492
+
+src/auto/CpuFastSet.c:
+    complete
+    .text       start:0x02000562 end:0x02000566
+
+src/auto/VBlankIntrWait.c:
+    complete
+    .text       start:0x0200013e end:0x02000144
+
+src/auto/RLUnCompReadByCallbackWrite16bit.c:
+    complete
+    .text       start:0x020005d6 end:0x020005da
+
+src/auto/func_020083f8.c:
+    complete
+    .text       start:0x020083f8 end:0x02008404
+
+src/auto/func_020085c0.c:
+    complete
+    .text       start:0x020085c0 end:0x020085dc
+
+src/auto/func_02008738.c:
+    complete
+    .text       start:0x02008738 end:0x02008756
+
+src/auto/func_02008758.c:
+    complete
+    .text       start:0x02008758 end:0x02008772
+
+src/auto/func_02008774.c:
+    complete
+    .text       start:0x02008774 end:0x0200878e
+
+src/auto/func_0202fc58.c:
+    complete
+    .text       start:0x0202fc58 end:0x0202fca0
+
+src/auto/__rethrow.c:
+    complete
+    .text       start:0x0202fca0 end:0x0202fcec
+
+src/auto/__FindExceptionTable.c:
+    complete
+    .text       start:0x0202fbd8 end:0x0202fbf8
+
+src/auto/__call_static_initializers.c:
+    complete
+    .text       start:0x0202f4c8 end:0x0202f4f4
+
+src/auto/func_0202f3f8.cpp:
+    complete
+    .text       start:0x0202f3f8 end:0x0202f45c
+
+src/auto/__strtoull.c:
+    complete
+    .text       start:0x020266a0 end:0x02026aec
+
+src/auto/func_020277b8.c:
+    complete
+    .text       start:0x020277b8 end:0x02027b50
+
+src/auto/DGTi_Hash2ProcessBlock.c:
+    complete
+    .text       start:0x02014a84 end:0x02014d04
+
+src/auto/MBi_ParentCallback.c:
+    complete
+    .text       start:0x0201da80 end:0x0201e220
+
+src/auto/MBi_ChildCallback.c:
+    complete
+    .text       start:0x0201e290 end:0x0201eac0
+
+src/auto/CTRDGi_InitModuleInfo.cpp:
+    complete
+    .text       start:0x020200f0 end:0x020202a4
+    .bss        start:0x02041640 end:0x02041644
+
+src/auto/func_02001d60.c:
+    complete
+    .text       start:0x02001d60 end:0x0200223c
+
+src/auto/game_main.c:
+    complete
+    .text       start:0x02000c3c end:0x02000ee0
+
+src/auto/func_0202e4b4.cpp:
+    complete
+    .text       start:0x0202e4b4 end:0x0202ed64
+
+src/auto/func_0202efe8.cpp:
+    complete
+    .text       start:0x0202efe8 end:0x0202f048
+
+src/auto/__unexpected.cpp:
+    complete
+    .text       start:0x0202ef3c end:0x0202efe4

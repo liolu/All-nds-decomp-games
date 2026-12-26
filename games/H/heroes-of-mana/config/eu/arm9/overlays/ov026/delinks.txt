@@ -50,3 +50,7 @@ src/auto/func_ov026_020d0a10.c:
 src/auto/func_ov026_020d0fa0.c:
     complete
     .text       start:0x020d0fa0 end:0x020d35bc
+
+src/auto/func_ov026_020d0b9c.c:
+    complete
+    .text       start:0x020d0b9c end:0x020d0fa0

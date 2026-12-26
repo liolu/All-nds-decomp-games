@@ -42,6 +42,15 @@ void DeleteFrameMes(s32 n, s32 updown);
 void FaceReleaseInMessage(u32 face, s32 n);
 void MIi_CpuClear16(u16 data, void *dest, u32 size);
 
+/* Text column at the start of a line: `indent` columns when a face is shown on this side of the window. */
+static inline void SetLineStart(s32 n, s32 side, s32 indent) {
+    if (data_ov000_02051550[n].sub[side].flag) {
+        ((FrameCtl *) data_ov000_02051550)->unk_344 = indent;
+    } else {
+        ((FrameCtl *) data_ov000_02051550)->unk_344 = 0;
+    }
+}
+
 void changeFrameUpDown(s32 n, s32 updown) {
     data_ov000_02051550[n].updown = updown;
     DeleteNameByNoAnimeObj(n, data_ov000_02051550[n].face);
@@ -52,9 +61,5 @@ void changeFrameUpDown(s32 n, s32 updown) {
     ((FrameCtl *) data_ov000_02051550)->unk_340 = ((FrameCtl *) data_ov000_02051550)->unk_33e;
     MIi_CpuClear16(0, data_ov000_02051550[n].buf, 0x900);
     ((FrameCtl *) data_ov000_02051550)->cur = data_ov000_02051550[n].buf;
-    if (data_ov000_02051550[n].sub[data_ov000_02051550[n].face].flag) {
-        ((FrameCtl *) data_ov000_02051550)->unk_344 = 0;
-        return;
-    }
-    ((FrameCtl *) data_ov000_02051550)->unk_344 = 0;
+    SetLineStart(n, data_ov000_02051550[n].face, 0);
 }

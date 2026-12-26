@@ -1,36 +1,66 @@
-/* Uses instructions the compiler never generates: written in assembly. */
+/* compiler: 2.0/sp1p5 */
+/* Hand-written assembly: registers outside the calling convention, shared epilogues. */
+extern void func_01ff84ec();
+extern void lbl_01ff851c();
+void lbl_01ff85fc(void);
+void lbl_01ff8600(void);
 // clang-format off
 asm void func_01ff85e8(void) {
-    stmfd sp!, {r11, ip, lr}
-    sub r11, pc, #0x30
-    add ip, r0, #0x3a
-    ldr r8, [r0, #0x0]
-    mov r7, r5, lsr #0x2
-L_01ff85fc:
-    mov r6, r4, lsr #0x2
-L_01ff8600:
-    ldrb r10, [ip, #-0x5]
-    ldrb r9, [ip, #-0x1]
+    stmfd sp!, {r11, r12, lr}
+    sub r11, pc, #48
+    add r12, r0, #58
+    ldr r8, [r0]
+    mov r7, r5, lsr #2
+}
+
+asm void lbl_01ff85fc(void) {
+    mov r6, r4, lsr #2
+}
+
+asm void lbl_01ff8600(void) {
+    ldrb r10, [r12, #-5]
+    ldrb r9, [r12, #-1]
     cmp r10, r9
     movgt r10, r9
-    cmp r10, #0x9
-    moveq r10, #0x2
+    cmp r10, #9
+    moveq r10, #2
     adds r3, r3, r3
-    blo L_01ff8634
-    sub r2, r2, #0x1
-    strb r10, [ip], #0x1
-    ldr r9, [r11, r10, lsl #0x2]
-    add lr, pc, #0x24
+    bcc L_01ff8634
+    sub r2, r2, #1
+    strb r10, [r12], #1
+    ldr r9, [r11, r10, lsl #2]
+    add lr, pc, #36
     mov pc, r9
 L_01ff8634:
-    mov r9, r3, lsr #0x1d
-    mov r3, r3, lsl #0x3
-    sub r2, r2, #0x4
+    mov r9, r3, lsr #29
+    mov r3, r3, lsl #3
+    sub r2, r2, #4
     cmp r9, r10
-    addge r9, r9, #0x1
-    strb r9, [ip], #0x1
-    ldr r9, [r11, r9, lsl #0x2]
+    addge r9, r9, #1
+    strb r9, [r12], #1
+    ldr r9, [r11, r9, lsl #2]
     mov lr, pc
     mov pc, r9
+}
+
+asm void func_01ff8658(void) {
+    cmn r2, #12
+    bllt lbl_01ff851c
+    add r8, r8, #4
+    subs r6, r6, #1
+    bne lbl_01ff8600
+    sub r12, r12, r4, lsr #2
+    add r12, r12, #5
+    sub r8, r8, r4
+    add r8, r8, #1024
+    subs r7, r7, #1
+    bne lbl_01ff85fc
+    cmp r2, #0
+    bllt lbl_01ff851c
+    bl func_01ff84ec
+    sub r8, pc, #284
+    ldr r8, [r8, r6, lsl #2]
+    mov lr, pc
+    mov pc, r8
 }
 // clang-format on

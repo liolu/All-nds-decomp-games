@@ -42,3 +42,7 @@ src/auto/func_ov091_020d04d4.c:
 src/auto/func_ov091_020d05b8.c:
     complete
     .text       start:0x020d05b8 end:0x020d1680
+
+src/auto/func_ov091_020d025c.c:
+    complete
+    .text       start:0x020d025c end:0x020d04d4

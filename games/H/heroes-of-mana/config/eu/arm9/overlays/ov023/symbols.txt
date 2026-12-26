@@ -9,7 +9,7 @@ func_ov023_020d0684 kind:function(arm,size=0x6c) addr:0x020d0684
 func_ov023_020d06f0 kind:function(arm,size=0x6c) addr:0x020d06f0
 func_ov023_020d075c kind:function(arm,size=0x74) addr:0x020d075c
 func_ov023_020d07d0 kind:function(arm,size=0x18a0) addr:0x020d07d0
-data_ov023_020d2070 kind:data(any) addr:0x020d2070
-data_ov023_020d2074 kind:data(any) addr:0x020d2074
-data_ov023_020d209c kind:data(any) addr:0x020d209c
-data_ov023_020d20cc kind:data(any) addr:0x020d20cc
+@93 kind:data(any) addr:0x020d2070 local
+@21 kind:data(any) addr:0x020d2074 local
+@84 kind:data(any) addr:0x020d209c local
+@95 kind:data(any) addr:0x020d20cc local

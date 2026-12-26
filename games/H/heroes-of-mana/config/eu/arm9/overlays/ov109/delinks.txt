@@ -159,9 +159,6 @@ src/auto/changeMoveLeftOneChar.c:
 
 
 
-src/data/ov109_profrec_020ea05c.c:
-    complete
-    .data       start:0x020ea05c end:0x020ea06c
 
 
 
@@ -887,3 +884,8 @@ src/auto/forShipHPbarMake.c:
     complete
     .text       start:0x020e4bb0 end:0x020e4d34
     .data       start:0x020e9de0 end:0x020e9df4
+
+src/auto/PutMakingGage.c:
+    complete
+    .text       start:0x020e6cdc end:0x020e6fc0
+    .data       start:0x020ea05c end:0x020ea06c
