@@ -1,6 +1,6 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
-extern void func_02010e50(u16, void *, s32);
+extern void MIi_CpuClear16(u16, void *, s32);
 
 void UncompressPlane(u8 *src, u32 *dst, s32 size) {
     s32 bits = size << 3;
@@ -8,10 +8,10 @@ void UncompressPlane(u8 *src, u32 *dst, s32 size) {
     s32 cnt;
     s32 n;
     s32 val;
-    func_02010e50(0, dst, size);
+    MIi_CpuClear16(0, dst, size);
     n = *(s32 *) src;
     if (n == 0) {
-        func_02010e50(0xFFFF, dst, size);
+        MIi_CpuClear16(0xFFFF, dst, size);
         return;
     }
     src += 4;

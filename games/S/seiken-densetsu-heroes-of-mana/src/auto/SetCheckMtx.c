@@ -10,7 +10,7 @@ typedef struct {
 } Mtx;
 extern u8 *data_ov000_0204d468;
 extern Vec data_ov003_020a11f0;
-extern void func_0200b6bc(Vec *, Vec *, Vec *, s32, Mtx *);
+extern void G3i_LookAt_(Vec *, Vec *, Vec *, s32, Mtx *);
 extern void mtx_Scale(Mtx *, s32, s32, s32);
 extern void mtx_Concat(Mtx *, Mtx *, void *);
 
@@ -28,7 +28,7 @@ void SetCheckMtx(void) {
     pos.x = *(s32 *) (g + 0x2f8) / 4 / 10;
     pos.y = *(s32 *) (g + 0x2fc) / 4 / 10;
     pos.z = *(s32 *) (g + 0x300) / 4 / 10;
-    func_0200b6bc(&pos, &up, &tgt, 0, &look);
+    G3i_LookAt_(&pos, &up, &tgt, 0, &look);
     mtx_Scale(&scale, 0x1000, 0x1000, 0x1000);
     mtx_Concat(&look, &scale, data_ov000_0204d468 + 0x30c);
 }

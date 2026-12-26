@@ -2,4 +2,4 @@
 #include "m2c.h"
 
 u32 data_0203a7b0[1];
-u32 data_0203a7b4[6];
+u32 sSndMutex[6];

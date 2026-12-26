@@ -2,4 +2,4 @@
 #include "m2c.h"
 
 u32 data_0203a6a8[1];
-u32 data_0203a6ac[9];
+u32 OSiHeapInfo[9];

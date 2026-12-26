@@ -12,7 +12,7 @@ typedef struct N {
     struct N *next;
 } N;
 N *func_0200f948(s32, s32, s32);
-void func_02010e50(s32, void *, s32);
+void MIi_CpuClear16(s32, void *, s32);
 extern u8 *data_ov000_0204d468;
 
 N *StockAikyoEffect(s16 a, s32 b, s32 c, s32 d, s32 e) {
@@ -20,7 +20,7 @@ N *StockAikyoEffect(s16 a, s32 b, s32 c, s32 d, s32 e) {
     N **link;
     N *p;
     n = func_0200f948(0, -1, 0x20);
-    func_02010e50(0, n, 0x20);
+    MIi_CpuClear16(0, n, 0x20);
     p    = *(N **) (data_ov000_0204d468 + 0x778);
     link = (N **) (data_ov000_0204d468 + 0x778);
     if (p != NULL) {

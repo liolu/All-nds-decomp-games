@@ -15,7 +15,7 @@ typedef struct N {
 
 void ReleaseTexAreaOne(void *);
 void DeleteTexPalMap(void *, void *);
-void func_0200f8d4(s32, s32, void *);
+void OS_FreeToHeap(s32, s32, void *);
 
 void DeleteModelTypeSub(s32 type, s32 id, N **link) {
     N *n = *link;
@@ -24,12 +24,12 @@ void DeleteModelTypeSub(s32 type, s32 id, N **link) {
             ReleaseTexAreaOne(n->p8);
             DeleteTexPalMap(n->pc, n->p10);
             if (n->p14 != 0) {
-                func_0200f8d4(0, -1, n->p14);
+                OS_FreeToHeap(0, -1, n->p14);
                 n->p14 = 0;
             }
             *link = n->next;
             if (n != 0) {
-                func_0200f8d4(0, -1, n);
+                OS_FreeToHeap(0, -1, n);
             }
         } else {
             DeleteModelTypeSub(type, id, &n->next);

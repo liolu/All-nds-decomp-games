@@ -9,7 +9,7 @@ typedef struct Gl {
     unsigned char pad[0xEC];
     E t[4][8];
 } Gl;
-extern void func_0200f8d4(int, int, void *);
+extern void OS_FreeToHeap(int, int, void *);
 extern void deleteComObjByComno(void *, int);
 extern Gl *data_ov109_020e54c0;
 
@@ -18,12 +18,12 @@ void ReleaseUpUnit256Data(int a, int b) {
     x = data_ov109_020e54c0->t[b][a].w0;
     if (x != 0) {
         if (x != 0) {
-            func_0200f8d4(0, -1, x);
+            OS_FreeToHeap(0, -1, x);
             data_ov109_020e54c0->t[b][a].w0 = 0;
         }
         x = data_ov109_020e54c0->t[b][a].w1;
         if (x != 0) {
-            func_0200f8d4(0, -1, x);
+            OS_FreeToHeap(0, -1, x);
             data_ov109_020e54c0->t[b][a].w1 = 0;
         }
         data_ov109_020e54c0->t[b][a].w0 = 0;

@@ -1,7 +1,7 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
-s32 func_0200b0d0(s32 *);
-void func_0200b020(s32);
+s32 G3X_GetBoxTestResult(s32 *);
+void G3_LoadMtx43(s32);
 typedef struct {
     s32 pad[3];
     s32 x0, y0, z0, x1, y1, z1;
@@ -48,14 +48,14 @@ s32 CheckPolyInBox(Box *b, s32 m) {
     }
     p[5]                         = a + 0x333;
     *(volatile u32 *) 0x04000440 = 1;
-    func_0200b020(m);
+    G3_LoadMtx43(m);
     geo[0]    = 0x30C1;
     geo[0x17] = 0;
     geo[0x18] = 0;
     geo[0x47] = *(u32 *) &p[0];
     geo[0x47] = *(u32 *) &p[2];
     geo[0x47] = *(u32 *) &p[4];
-    while (func_0200b0d0(&res) != 0) {
+    while (G3X_GetBoxTestResult(&res) != 0) {
     }
     return res != 0;
 }

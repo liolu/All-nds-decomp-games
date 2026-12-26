@@ -1,13 +1,9 @@
-#include "m2c.h"
-u8 func_ov115_020e2638(u8 *arg0) {
-    u32 i;
-    u8 sum = 0;
-    u8 t;
-    i = 0;
-    do {
-        t = arg0[i];
-        i += 1;
-        sum += (u8) (t ^ 0xFF);
-    } while (i < 0xE);
-    return sum;
+/* compiler: 1.2/sp2p3 */
+unsigned char func_ov115_020e2638(unsigned char *a) {
+    unsigned char s = 0;
+    unsigned i;
+    for (i = 0; i < 0xe; i++) {
+        s += (unsigned char) (a[i] ^ 0xff);
+    }
+    return s;
 }

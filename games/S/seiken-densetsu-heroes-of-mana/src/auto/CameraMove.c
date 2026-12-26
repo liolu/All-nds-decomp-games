@@ -25,7 +25,7 @@ typedef struct {
 } G;
 
 extern G *data_ov000_0204d468;
-void func_02010e68(void *, void *, s32);
+void MIi_CpuCopy16(void *, void *, s32);
 s32 GetHighPlace(s32, s32);
 void *Get_aONEOBJadrsByCharno(s32);
 void SetCameraObject(void *, s32);
@@ -49,7 +49,7 @@ void CameraMove(s32 spd, s32 mode, s32 a, s32 b, s32 e, s32 c, s32 d) {
             data_ov000_0204d468->t21c = data_ov000_0204d468->c230;
             data_ov000_0204d468->s220 = spd;
             data_ov000_0204d468->x1d0 = data_ov000_0204d468->c224;
-            func_02010e68(data_ov000_0204d468->v234, &data_ov000_0204d468->x1c0, 12);
+            MIi_CpuCopy16(data_ov000_0204d468->v234, &data_ov000_0204d468->x1c0, 12);
             data_ov000_0204d468->x1cc = spd;
         }
         return;

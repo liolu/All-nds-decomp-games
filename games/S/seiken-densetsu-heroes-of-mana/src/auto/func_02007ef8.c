@@ -23,11 +23,11 @@ typedef struct {
     void *end;
 } Region;
 
-void func_02008188(Region *, MB *);
-MB *func_02008160(MBList *, MB *);
-MB *func_02008100(Region *, u16);
-MB *func_02008130(MBList *, MB *, MB *);
-void func_02010e84(u32, void *, u32);
+void GetRegionOfMBlock(Region *, MB *);
+MB *RemoveMBlock(MBList *, MB *);
+MB *InitMBlock(Region *, u16);
+MB *InsertMBlock(MBList *, MB *, MB *);
+void MIi_CpuClear32(u32, void *, u32);
 
 static inline void *AddU32ToPtr(void *p, u32 v) {
     return (void *) (v + (u32) p);
@@ -40,12 +40,12 @@ static inline u32 GetOffsetFromPtr(void *s, void *e) {
 }
 
 static inline MB *InitFreeMBlock(Region *r) {
-    return func_02008100(r, 0x4652);
+    return InitMBlock(r, 0x4652);
 }
 
 static inline void FillAllocMemory(ExpHeap *h, void *mem, u32 size) {
     if ((u16) (*(u32 *) ((u32) h - 4) & 0xFF) & 1) {
-        func_02010e84(0, mem, size);
+        MIi_CpuClear32(0, mem, size);
     }
 }
 
@@ -63,7 +63,7 @@ static inline void SetGroupIDForMBlock(MB *b, u16 g) {
     b->attr |= v;
 }
 static inline MB *AppendMBlock(MBList *l, MB *b) {
-    return func_02008130(l, b, l->tail);
+    return InsertMBlock(l, b, l->tail);
 }
 
 void *func_02007ef8(ExpHeap *h, MB *freeB, void *mem, u32 size, u16 dir) {
@@ -71,20 +71,20 @@ void *func_02007ef8(ExpHeap *h, MB *freeB, void *mem, u32 size, u16 dir) {
     Region rB;
     MB *prev;
 
-    func_02008188(&rT, freeB);
+    GetRegionOfMBlock(&rT, freeB);
     rB.end   = rT.end;
     rB.start = AddU32ToPtr(mem, size);
     rT.end   = SubU32ToPtr(mem, sizeof(MB));
-    prev     = func_02008160(&h->freeList, freeB);
+    prev     = RemoveMBlock(&h->freeList, freeB);
     if (GetOffsetFromPtr(rT.start, rT.end) < sizeof(MB)) {
         rT.end = rT.start;
     } else {
-        prev = func_02008130(&h->freeList, InitFreeMBlock(&rT), prev);
+        prev = InsertMBlock(&h->freeList, InitFreeMBlock(&rT), prev);
     }
     if (GetOffsetFromPtr(rB.start, rB.end) < sizeof(MB)) {
         rB.start = rB.end;
     } else {
-        func_02008130(&h->freeList, InitFreeMBlock(&rB), prev);
+        InsertMBlock(&h->freeList, InitFreeMBlock(&rB), prev);
     }
     FillAllocMemory(h, rT.end, GetOffsetFromPtr(rT.end, rB.start));
     {
@@ -92,7 +92,7 @@ void *func_02007ef8(ExpHeap *h, MB *freeB, void *mem, u32 size, u16 dir) {
         Region r;
         r.start = SubU32ToPtr(mem, sizeof(MB));
         r.end   = rB.start;
-        nb      = func_02008100(&r, 0x5544);
+        nb      = InitMBlock(&r, 0x5544);
         SetAllocDirForMBlock(nb, dir);
         SetAlignmentForMBlock(nb, (u16) GetOffsetFromPtr(rT.end, nb));
         SetGroupIDForMBlock(nb, h->groupID);

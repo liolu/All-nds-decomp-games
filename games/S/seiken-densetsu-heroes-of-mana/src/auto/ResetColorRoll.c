@@ -14,7 +14,7 @@ typedef struct G {
     N *head;
 } G;
 extern G *data_ov000_0204d468;
-extern void func_0200f8d4(int, int, void *);
+extern void OS_FreeToHeap(int, int, void *);
 void ResetColorRoll(int id) {
     N **pp = &data_ov000_0204d468->head;
     N *p   = *pp;
@@ -22,7 +22,7 @@ void ResetColorRoll(int id) {
         if (p->id == id) {
             *pp = p->next;
             if (p != 0) {
-                func_0200f8d4(0, -1, p);
+                OS_FreeToHeap(0, -1, p);
             }
         } else {
             pp = &p->next;

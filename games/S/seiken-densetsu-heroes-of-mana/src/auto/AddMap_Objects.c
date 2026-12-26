@@ -94,7 +94,7 @@ typedef struct {
 extern Pair data_ov003_020a9608[];
 
 void *func_0200f948(u32, s32, s32);
-void func_02010e50(s16, void *, s32);
+void MIi_CpuClear16(s16, void *, s32);
 s32 GetRnd(void);
 void *getNewPattern(u16, s32);
 void *getNewPatternPalette(u32, u32);
@@ -109,7 +109,7 @@ MObj *AddMap_Objects(MSrc *src, int px, int pz) {
     s32 t;
 
     o = func_0200f948(0, -1, 0x110);
-    func_02010e50(0, o, 0x110);
+    MIi_CpuClear16(0, o, 0x110);
     o->a                                     = 1;
     o->v94                                   = 0x1000;
     *(void **) (data_ov000_0204d468 + 0x2e0) = *(void **) (data_ov000_0204d468 + 0x2ec);

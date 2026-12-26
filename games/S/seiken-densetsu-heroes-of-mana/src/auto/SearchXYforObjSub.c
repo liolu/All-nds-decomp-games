@@ -27,7 +27,7 @@ typedef struct Node {
     struct Node *next;
 } Node;
 extern G *data_ov000_0204d468;
-extern int func_0202fa9c(int, int);
+extern int _s32_div_f(int, int);
 
 Obj *SearchXYforObjSub(Node *n, int x, int y) {
     int t;
@@ -48,15 +48,15 @@ Obj *SearchXYforObjSub(Node *n, int x, int y) {
         t  = -s * sc;
         d  = o->i78;
         a  = x - o->s74;
-        if (a >= func_0202fa9c(t / 712, d)) {
+        if (a >= _s32_div_f(t / 712, d)) {
             t = sc * (o->u88 - s);
-            if (a <= func_0202fa9c(t / 712, d)) {
+            if (a <= _s32_div_f(t / 712, d)) {
                 s = o->s8e;
                 t = -s * sc;
                 a = y - o->s76;
-                if (a >= func_0202fa9c(t / 712, d)) {
+                if (a >= _s32_div_f(t / 712, d)) {
                     t = sc * (o->u8a - s);
-                    if (a <= func_0202fa9c(t / 712, d)) {
+                    if (a <= _s32_div_f(t / 712, d)) {
                         g->hit = n;
                         return o;
                     }

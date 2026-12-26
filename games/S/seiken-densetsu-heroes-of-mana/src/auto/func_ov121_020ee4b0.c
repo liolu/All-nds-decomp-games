@@ -1,0 +1,145 @@
+#include "m2c.h"
+
+typedef struct {
+    u32 pad0 : 8;
+    u32 bg : 5;
+    u32 p13 : 3;
+    u32 pad16 : 16;
+} DispCnt;
+typedef struct {
+    u32 pad : 4;
+    u32 f4 : 4;
+    u32 f8 : 8;
+    u32 rest : 16;
+} Dummy;
+typedef struct {
+    u8 pad0[0xa40];
+    s32 w0;
+    s32 mode;
+} Dummy2;
+typedef struct {
+    s32 w0;
+    u8 pad4[4];
+    s32 w8;
+    u8 padc[0xa40 - 0xc];
+    s32 a40;
+    s32 a44;
+    u32 pad_a48 : 31;
+    u32 top : 1;
+    u8 padA4c[0xa70 - 0xa4c];
+    void *a70;
+    u8 padA74[4];
+    void *a78;
+} G;
+typedef struct {
+    u8 pad0[0xb4];
+    u32 lo : 14;
+    u32 v : 4;
+    u32 mid : 4;
+    u32 w : 4;
+    u32 hi : 6;
+} P5;
+typedef struct {
+    u8 pad[8];
+    s32 w8;
+} A;
+
+extern G data_ov121_020f1b60;
+extern u32 data_ov121_020f1408;
+extern s32 data_ov121_020f25f4;
+extern u8 data_ov121_020f1b10[];
+extern u8 data_ov121_020f0bbc[];
+extern P5 data_ov121_020f0b60;
+
+void func_ov121_020e7728(s32, s32, s32);
+void func_ov121_020edae0(void);
+void G2x_SetBlendBrightness_(void *, s32, s32);
+void GXx_SetMasterBrightness_(void *, s32);
+void *G2_GetBG2ScrPtr(void);
+void MIi_CpuCopy16(void *, void *, s32);
+void func_ov121_020edb78(s32, s32, s32, s32, s32, s32, s32);
+void func_ov121_020e4b88(s32, s32, s32, s32, s32);
+void func_ov121_020e6604(s32, s32, s32, s32, s32, s32);
+void func_ov121_020e7320(s32, s32, void *, s32, s32, void *, s32);
+s32 func_ov121_020ef060(s32);
+
+void func_ov121_020ee4b0(s32 mode, s32 arg) {
+    s32 z;
+    G *g = &data_ov121_020f1b60;
+
+    data_ov121_020f1b60.top = 1;
+    func_ov121_020e7728(-6, 1, 2);
+    func_ov121_020edae0();
+    *(volatile u16 *) 0x4000050 = 0;
+    G2x_SetBlendBrightness_((void *) 0x4000050, 0x1b, -6);
+    GXx_SetMasterBrightness_((void *) 0x400006c, 0);
+    ((DispCnt *) 0x4000000)->bg  = 0x1b;
+    data_ov121_020f1b60.w0       = 0x260;
+    *(volatile u16 *) 0x4000048  = (*(volatile u16 *) 0x4000048 & ~0x3f) | 0x1f;
+    *(volatile u16 *) 0x400004a  = (*(volatile u16 *) 0x400004a & ~0x3f) | 0x3f;
+    *(volatile u16 *) 0x4000040  = 0x10f0;
+    *(volatile u16 *) 0x4000044  = 0x2880;
+    ((DispCnt *) 0x4000000)->p13 = 1;
+    data_ov121_020f1b60.a44      = mode;
+    switch (mode) {
+        case 1:
+            MIi_CpuCopy16(data_ov121_020f1b60.a70, G2_GetBG2ScrPtr(), 0x800);
+            func_ov121_020edb78(0x14, 0x18, 0xa, 3, 0xb, 0x13, 0);
+            func_ov121_020e4b88(0, 1, 2, 0, 3);
+            func_ov121_020e6604(0xa, 0xa, 0x42, 1, 2, 0);
+            data_ov121_020f1408 |= 0x10;
+            data_ov121_020f1b60.a40     = 2;
+            ((DispCnt *) 0x4000000)->bg = 0x1f;
+            data_ov121_020f25f4         = 1;
+            return;
+        case 2:
+            data_ov121_020f1b60.w8 = 0x7a0;
+            func_ov121_020e7320(0, 0, data_ov121_020f0bbc, 0, 0, data_ov121_020f1b10, 8);
+            MIi_CpuCopy16(data_ov121_020f1b60.a70, G2_GetBG2ScrPtr(), 0x800);
+            func_ov121_020edb78(0, 0x18, 0xa, 3, 5, 0x13, 0);
+            func_ov121_020edb78(0xa, 0x18, 0xa, 3, 0x11, 0x13, 0);
+            func_ov121_020e4b88(0, 1, 2, 0, 3);
+            func_ov121_020e6604(5, 6, 0x31, 1, 2, 0);
+            func_ov121_020e6604(5, 0xe, 0x32, 1, 2, 0);
+            {
+                s32 t                 = func_ov121_020ef060(data_ov121_020f0b60.v);
+                data_ov121_020f0b60.w = t;
+            }
+            data_ov121_020f1b60.a40 = 4;
+            data_ov121_020f1408 |= 0x20;
+            ((DispCnt *) 0x4000000)->bg = 0x1f;
+            data_ov121_020f25f4         = 2;
+            return;
+        case 3:
+            MIi_CpuCopy16(data_ov121_020f1b60.a70, G2_GetBG2ScrPtr(), 0x800);
+            func_ov121_020edb78(0x14, 0x18, 0xa, 3, 0xb, 0x13, 0);
+            func_ov121_020e4b88(0, 1, 2, 0, 3);
+            func_ov121_020e6604(9, 0xa, 0x44, 1, 2, 0);
+            data_ov121_020f1408 |= 0x40;
+            data_ov121_020f1b60.a40     = 8;
+            ((DispCnt *) 0x4000000)->bg = 0x1f;
+            data_ov121_020f25f4         = 3;
+            return;
+        case 0:
+            MIi_CpuCopy16(data_ov121_020f1b60.a70, G2_GetBG2ScrPtr(), 0x800);
+            func_ov121_020edb78(0, 0x18, 0xa, 3, 0xb, 0x13, 0);
+            func_ov121_020e4b88(0, 1, 2, 0, 3);
+            if (arg == 0x6b) {
+                z = 0;
+                func_ov121_020e6604(9, 9, 0x6b, 1, 2, z);
+                func_ov121_020e6604(7, 0xb, 0x39, 1, 2, z);
+            } else if (arg == 0x68 || arg == 0x69) {
+                z = 0;
+                func_ov121_020e6604(9, 9, arg, 1, 2, z);
+                func_ov121_020e6604(6, 0xb, 0x39, 1, 2, z);
+            } else {
+                z = 0;
+                func_ov121_020e6604(9, 0xa, arg, 1, 2, z);
+            }
+            data_ov121_020f1408 |= 0x40;
+            data_ov121_020f1b60.a40     = 0x10;
+            ((DispCnt *) 0x4000000)->bg = 0x1f;
+            data_ov121_020f25f4         = 4;
+            break;
+    }
+}

@@ -18,8 +18,8 @@ s32 func_02016988(void *);
 void func_02016840(void *);
 void func_ov118_020dcd80(void);
 void func_020037e8(s32);
-void func_0201677c(void);
-s32 func_020166fc(TP *);
+void TP_RequestSamplingAsync(void);
+s32 TP_WaitCalibratedResult(TP *);
 
 s32 func_ov118_020dcdd4(void) {
     s32 n;
@@ -41,8 +41,8 @@ s32 func_ov118_020dcdd4(void) {
             }
         }
         do {
-            func_0201677c();
-        } while (func_020166fc(&tp) != 0);
+            TP_RequestSamplingAsync();
+        } while (TP_WaitCalibratedResult(&tp) != 0);
         if (tp.w4 == 1 && tp.w6 == 0) {
             if (data_ov118_020de3e0.lo == 2) {
                 func_020037e8(0x66);

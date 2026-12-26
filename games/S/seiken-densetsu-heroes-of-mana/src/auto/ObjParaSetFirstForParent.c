@@ -20,8 +20,8 @@ typedef struct {
 } Game;
 
 extern Game *data_02038538;
-void func_02010e68(Item *, Item *, s32);
-void func_0200f8d4(s32, s32, Item *);
+void MIi_CpuCopy16(Item *, Item *, s32);
+void OS_FreeToHeap(s32, s32, Item *);
 void gameDataControlVS(void);
 void SetGameConditionForChild(void);
 
@@ -50,7 +50,7 @@ void ObjParaSetFirstForParent(Para *p) {
     if (j < 0x58) {
         do {
             if (src->used) {
-                func_02010e68(src, dst, 0x34);
+                MIi_CpuCopy16(src, dst, 0x34);
                 dst->kind = 1;
                 dst++;
             }
@@ -59,7 +59,7 @@ void ObjParaSetFirstForParent(Para *p) {
         } while (j < 0x58);
     }
     if (p->items != NULL) {
-        func_0200f8d4(0, -1, p->items);
+        OS_FreeToHeap(0, -1, p->items);
         p->items = NULL;
     }
     gameDataControlVS();

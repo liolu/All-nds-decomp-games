@@ -1,7 +1,7 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-extern void func_02010e50(u16, void *, u32);
+extern void MIi_CpuClear16(u16, void *, u32);
 extern void SetSyouriHaibokuMesNo(s32, s32, u32 *);
 extern void PutSyouriHaibokuBoard(s32, s32 *, s32);
 typedef struct G {
@@ -20,9 +20,9 @@ void PutAll_SyouriJouken(void) {
     s32 i;
     s32 sh;
     u32 v;
-    func_02010e50(0, &buf, 4);
+    MIi_CpuClear16(0, &buf, 4);
     SetSyouriHaibokuMesNo(0, data_ov000_0204d468->f, &buf);
-    func_02010e50(0, data_ov000_0204d468->mes, 4);
+    MIi_CpuClear16(0, data_ov000_0204d468->mes, 4);
     n = 0;
     for (i = 0, sh = 0; i < 4; i++, sh += 8) {
         v       = (buf >> sh) & 0xff;

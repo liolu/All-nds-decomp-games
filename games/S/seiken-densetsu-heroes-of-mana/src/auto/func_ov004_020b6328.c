@@ -14,14 +14,14 @@ typedef struct {
     s32 pltCnt;
     Ent *plt;
 } Obj;
-void func_0200c994(void);
-void func_0200c7c0(void);
+void GX_BeginLoadTex(void);
+void GX_EndLoadTex(void);
 void func_020105dc(void);
-void func_0200f058(void *, u32);
-void func_0200c830(void *, u32, u32);
-void func_0200c778(void);
-void func_0200c6ac(void);
-void func_0200c704(void *, u32, u32);
+void DC_FlushRange(void *, u32);
+void GX_LoadTex(void *, u32, u32);
+void GX_BeginLoadTexPltt(void);
+void GX_EndLoadTexPltt(void);
+void GX_LoadTexPltt(void *, u32, u32);
 void func_ov004_020b6474(Obj *, s32);
 void func_ov004_020b64d4(Obj *);
 void func_ov004_020b6328(Obj *o) {
@@ -35,39 +35,39 @@ void func_ov004_020b6328(Obj *o) {
         o->pltCnt = 0;
         return;
     }
-    func_0200c994();
+    GX_BeginLoadTex();
     for (i = 0; i < o->texCnt; i++) {
         if (o->tex[i].off < 0xf0000000) {
             v = *(volatile u16 *) 0x4000006;
             if (v > 0xd5) {
-                func_0200c7c0();
+                GX_EndLoadTex();
                 func_020105dc();
-                func_0200c994();
+                GX_BeginLoadTex();
             }
             p = o->tex;
             e = &p[i];
-            func_0200f058(p[i].data, e->size);
-            func_0200c830(p[i].data, e->off, e->size);
+            DC_FlushRange(p[i].data, e->size);
+            GX_LoadTex(p[i].data, e->off, e->size);
         }
     }
-    func_0200c7c0();
+    GX_EndLoadTex();
     o->texCnt = 0;
-    func_0200c778();
+    GX_BeginLoadTexPltt();
     for (j = 0; j < o->pltCnt; j++) {
         if (o->plt[j].off < 0xf0000000) {
             v = *(volatile u16 *) 0x4000006;
             if (v > 0xd5) {
-                func_0200c6ac();
+                GX_EndLoadTexPltt();
                 func_020105dc();
-                func_0200c778();
+                GX_BeginLoadTexPltt();
             }
             p = o->plt;
             e = &p[j];
-            func_0200f058(p[j].data, e->size);
-            func_0200c704(p[j].data, e->off, e->size);
+            DC_FlushRange(p[j].data, e->size);
+            GX_LoadTexPltt(p[j].data, e->off, e->size);
         }
     }
-    func_0200c6ac();
+    GX_EndLoadTexPltt();
     o->pltCnt = 0;
     func_ov004_020b6474(o, 0);
     func_ov004_020b64d4(o);

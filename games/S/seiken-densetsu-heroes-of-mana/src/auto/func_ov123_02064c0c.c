@@ -1,7 +1,7 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-M2C_UNK func_02010efc(void *, void *, M2C_UNK);   /* extern */
+M2C_UNK MIi_CpuCopyFast(void *, void *, M2C_UNK);   /* extern */
 void *func_ov123_02063aac();                        /* extern */
 M2C_UNK func_ov123_02064924(void *);                /* extern */
 void *func_ov123_02064a60(void *);                  /* extern */
@@ -33,6 +33,6 @@ void func_ov123_02064c0c(void *arg0, s16 arg1) {
         return;
     }
     M2C_FIELD(var_r6, s16 *, 2) = arg1;
-    func_02010efc(arg0, var_r6 + 0x10, 0xC0);
+    MIi_CpuCopyFast(arg0, var_r6 + 0x10, 0xC0);
     func_ov123_02064924(var_r6);
 }

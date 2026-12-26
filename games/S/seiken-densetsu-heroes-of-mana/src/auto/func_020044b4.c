@@ -1,7 +1,7 @@
-/* compiler: 1.2/sp3 */
+/* compiler: 1.2/sp3  */
 #include "m2c.h"
 
-M2C_UNK func_0200783c(void *, s32, M2C_UNK);              /* extern */
+M2C_UNK NNSi_SndFaderSet(void *, s32, M2C_UNK);              /* extern */
 
 void func_020044b4(void **arg0, s32 arg1, s32 arg2) {
     void *temp_r3;
@@ -13,5 +13,5 @@ void func_020044b4(void **arg0, s32 arg1, s32 arg2) {
     if (M2C_FIELD(temp_r3, u8 *, 0x2C) == 2) {
         return;
     }
-    func_0200783c(temp_r3 + 0x1C, arg1 << 8, arg2);
+    NNSi_SndFaderSet(temp_r3 + 0x1C, arg1 << 8, arg2);
 }

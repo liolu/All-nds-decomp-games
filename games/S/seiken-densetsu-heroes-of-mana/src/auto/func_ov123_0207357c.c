@@ -20,7 +20,7 @@ extern R data_ov123_020dc0e4[];
 s32 func_02010560(void);
 void func_02010574(s32);
 u64 func_0200fdf8(void);
-void func_02011008(void *, void *, s32);
+void MI_CpuCopy8(void *, void *, s32);
 
 void func_ov123_0207357c(O *o, s32 a, s32 b) {
     s32 irq;
@@ -31,8 +31,8 @@ void func_ov123_0207357c(O *o, s32 a, s32 b) {
     o->ok = 0;
     for (i = 0; i < 4; i++, r++) {
         if (r->f5a != 0 && r->f54 == a && r->f58 == b) {
-            func_02011008(r, o->b, 0x20);
-            func_02011008(r->mid, o, 0x30);
+            MI_CpuCopy8(r, o->b, 0x20);
+            MI_CpuCopy8(r->mid, o, 0x30);
             r->f50 = (u32) (func_0200fdf8() >> 16);
             o->ok  = 1;
             break;

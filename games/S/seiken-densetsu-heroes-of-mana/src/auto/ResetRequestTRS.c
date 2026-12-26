@@ -13,7 +13,7 @@ typedef struct G {
     u8 pad[0x2c];
     T *tab;
 } G;
-void func_0200f8d4(u32, s32, void *);
+void OS_FreeToHeap(u32, s32, void *);
 extern G data_ov003_020b1388;
 void ResetRequestTRS(s32 n) {
     if (data_ov003_020b1388.tab[n].f2) {
@@ -21,7 +21,7 @@ void ResetRequestTRS(s32 n) {
         data_ov003_020b1388.tab[n].f1 = 0;
         if (data_ov003_020b1388.tab[n].p != 0) {
             if (data_ov003_020b1388.tab[n].p != 0) {
-                func_0200f8d4(0, -1, data_ov003_020b1388.tab[n].p);
+                OS_FreeToHeap(0, -1, data_ov003_020b1388.tab[n].p);
                 data_ov003_020b1388.tab[n].p = 0;
             }
             data_ov003_020b1388.tab[n].p = 0;

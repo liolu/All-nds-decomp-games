@@ -32,7 +32,7 @@ extern int data_ov123_020da700;
 extern int data_ov123_020dbee4, data_ov123_020dbee8, data_ov123_020dbeec;
 extern Out data_ov123_020dbef4;
 extern char func_ov123_0206bcbc, func_ov123_0206c840, func_ov123_0206c864, func_ov123_0206c87c, func_ov123_0206e94c;
-extern void func_02010f74(void *, int, int);
+extern void MI_CpuFill8(void *, int, int);
 extern void func_ov123_0206c2e8(int);
 extern void func_ov123_02065130(void *);
 extern void func_ov123_0206c384(void *);
@@ -43,7 +43,7 @@ void func_ov123_0206c8f8(void) {
     Cf *c  = (Cf *) data_ov123_020dbee0;
     int r0, r2;
     u32 ip;
-    func_02010f74(o, 0, 0x30);
+    MI_CpuFill8(o, 0, 0x30);
     o->a4  = c->a18;
     o->a8  = c->a1c;
     o->a10 = &func_ov123_0206c840;

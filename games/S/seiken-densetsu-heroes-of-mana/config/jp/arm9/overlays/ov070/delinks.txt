@@ -3,6 +3,14 @@
     .ctor       start:0x020cb8fc end:0x020cb8fc kind:rodata align:4
     .bss        start:0x020cb900 end:0x020cb900 kind:bss align:32
 
+src/auto/func_ov070_020cb260.c:
+    complete
+    .text       start:0x020cb260 end:0x020cb3f4
+
 src/data/ov070_rodata_020cb8c4.c:
     complete
     .rodata     start:0x020cb8c4 end:0x020cb8fc
+
+src/auto/func_ov070_020cb3f4.c:
+    complete
+    .text       start:0x020cb3f4 end:0x020cb8c4

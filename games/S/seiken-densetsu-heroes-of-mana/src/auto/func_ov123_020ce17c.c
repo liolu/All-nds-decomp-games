@@ -1,10 +1,10 @@
 #include "m2c.h"
 
-void func_020106b8(void *);
+void OS_GetOwnerInfo(void *);
 
 u8 func_ov123_020ce17c(void) {
     u8 buf[0x50];
 
-    func_020106b8(buf);
+    OS_GetOwnerInfo(buf);
     return buf[1];
 }

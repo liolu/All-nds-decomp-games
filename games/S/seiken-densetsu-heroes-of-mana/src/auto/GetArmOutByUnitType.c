@@ -31,7 +31,7 @@ static inline s32 CosIdx(s32 idx) {
 }
 void func_020084e8(void *, s32, s32);
 void func_02008504(void *, s32, s32);
-void func_02008520(void *, void *, void *);
+void MTX_MultVec33(void *, void *, void *);
 
 s32 GetArmOutByUnitType(Obj *o, s32 *out) {
     s32 v30[3];
@@ -59,10 +59,10 @@ s32 GetArmOutByUnitType(Obj *o, s32 *out) {
     v30[0] = -(dx << 9) / 16;
     v30[1] = (dz << 9) / 16;
     v30[2] = 0;
-    func_02008520(v30, mat, v24);
+    MTX_MultVec33(v30, mat, v24);
     a = (u16) ((-data_ov000_0204d468->w1e0 << 16) / 1200);
     func_02008504(mat, SinIdx(a), CosIdx(a));
-    func_02008520(v24, mat, v30);
+    MTX_MultVec33(v24, mat, v30);
     out[0] += v30[0];
     out[1] += v30[1];
     out[2] += v30[2];

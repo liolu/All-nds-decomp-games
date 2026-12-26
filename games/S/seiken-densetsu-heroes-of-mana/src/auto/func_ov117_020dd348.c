@@ -24,13 +24,13 @@ extern Dst data_ov117_020ec010;
 
 void func_ov117_020de7f0(void);
 void func_02014788(FSFile *);
-void func_02014438(FSFile *, s32);
+void FS_OpenFile(FSFile *, s32);
 void *func_0200f948(u32, s32, s32);
-void func_0200f058(void *, s32);
-void func_02014248(FSFile *, s32, s32);
+void DC_FlushRange(void *, s32);
+void FS_SeekFile(FSFile *, s32, s32);
 void func_020142b4(FSFile *, void *, s32);
-void func_02010e68(void *, s32, s32);
-void func_0200f8d4(u32, s32, void *);
+void MIi_CpuCopy16(void *, s32, s32);
+void OS_FreeToHeap(u32, s32, void *);
 void func_020143f0(FSFile *);
 
 void func_ov117_020dd348(s32 arg) {
@@ -43,13 +43,13 @@ void func_ov117_020dd348(s32 arg) {
     len = data_ov117_020eacb0.file;
     func_ov117_020de7f0();
     func_02014788(&f);
-    func_02014438(&f, len);
+    FS_OpenFile(&f, len);
     len = f.b - f.a;
     buf = func_0200f948(0, -1, 0x10000);
-    func_0200f058(buf, len);
-    func_02014248(&f, arg * 4, 0);
+    DC_FlushRange(buf, len);
+    FS_SeekFile(&f, arg * 4, 0);
     func_020142b4(&f, &off, 4);
-    func_02014248(&f, off, 0);
+    FS_SeekFile(&f, off, 0);
     func_020142b4(&f, &size, 4);
     data_ov117_020ec010.p88 = func_0200f948(0, -1, size);
     func_020142b4(&f, data_ov117_020ec010.p88, size);
@@ -66,12 +66,12 @@ void func_ov117_020dd348(s32 arg) {
     func_020142b4(&f, buf, size);
     {
         u8 *vr = (u8 *) 0x6600000;
-        func_02010e68(buf, (s32) (vr + 0xae00), size);
+        MIi_CpuCopy16(buf, (s32) (vr + 0xae00), size);
     }
     func_020142b4(&f, &size, 4);
     func_020142b4(&f, buf, size);
-    func_02010e68(buf, 0x5000760, size);
-    func_0200f8d4(0, -1, buf);
+    MIi_CpuCopy16(buf, 0x5000760, size);
+    OS_FreeToHeap(0, -1, buf);
     func_020143f0(&f);
     data_ov117_020ec010.f90 |= 2;
 }

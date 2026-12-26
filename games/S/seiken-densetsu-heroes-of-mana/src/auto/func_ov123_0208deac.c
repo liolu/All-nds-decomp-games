@@ -12,7 +12,7 @@ typedef struct {
     u8 pad2[0xD13 - 0x47C - 0xC0 * 10];
     u8 idx;
 } S;
-void func_02011008(u8 *, u8 *, s32);
+void MI_CpuCopy8(u8 *, u8 *, s32);
 void func_ov123_0208ff8c(u8 *, u8 *);
 void func_ov123_02090014(u8 *, u8 *);
 
@@ -29,7 +29,7 @@ s32 func_ov123_0208deac(u8 *p, u32 k, u8 *out) {
             p += 0x100;
         case 0:
             out[0] = ((BF *) (p + 0xE6))->v;
-            func_02011008(p + 0x80, out + 2, 0x50);
+            MI_CpuCopy8(p + 0x80, out + 2, 0x50);
             break;
         case 5:
             p += 0x100;
@@ -37,7 +37,7 @@ s32 func_ov123_0208deac(u8 *p, u32 k, u8 *out) {
             p += 0x100;
         case 3:
             out[0] = 1;
-            func_02011008(p + 0xD1, out + 2, 0x14);
+            MI_CpuCopy8(p + 0xD1, out + 2, 0x14);
             out[0x16] = 0;
             break;
         case 6:

@@ -20,7 +20,7 @@ typedef struct ShipWin {
     u16 *list;
 } ShipWin;
 
-void func_0200f8d4(s32 arena, s32 heap, void *p);
+void OS_FreeToHeap(s32 arena, s32 heap, void *p);
 u16 *ReadShipsCompFile(s32 a, s32 b, s32 *size);
 void *SetStatusIcon(s32 id, s32 a, s32 x, s32 y, s32 pal, s32 b, s32 c, void *obj, s32 d, s32 e);
 extern ShipWin *data_ov109_020e54c0;
@@ -47,7 +47,7 @@ void PutIconListWinInShip(void) {
         dst++;
     }
     if (buf != 0) {
-        func_0200f8d4(0, -1, buf);
+        OS_FreeToHeap(0, -1, buf);
     }
     pal                      = data_ov109_020e54c0->f34c;
     *(s16 *) ((u8 *) SetStatusIcon(0xFF06, 0x30, 0x40, 0xB0, pal, 0, 0, data_ov109_020e54c0->obj3c, data_ov109_020e54c0->f18,

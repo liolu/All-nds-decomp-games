@@ -8,8 +8,8 @@ typedef struct Q {
     unsigned char cf5;
     unsigned char cf6;
 } Q;
-extern void func_02011008(void *, void *, int);
-extern void func_02010f74(void *, int, int);
+extern void MI_CpuCopy8(void *, void *, int);
+extern void MI_CpuFill8(void *, int, int);
 extern void func_ov123_020bec1c(void);
 extern unsigned char *data_ov123_020dfb90;
 
@@ -20,8 +20,8 @@ void func_ov123_020beb04(unsigned char *a) {
     unsigned char *d;
     unsigned char *s;
     q = (Q *) (data_ov123_020dfb90 + 0x400);
-    func_02010f74(q, 0, 0xEF);
-    func_02011008(a, q->b + 0x40, 0x20);
+    MI_CpuFill8(q, 0, 0xEF);
+    MI_CpuCopy8(a, q->b + 0x40, 0x20);
     switch (*(int *) (a + 0x20)) {
         case 1:
             n     = 5;
@@ -45,13 +45,13 @@ void func_ov123_020beb04(unsigned char *a) {
     q->hi = 0;
     i     = 0;
     do {
-        func_02011008(s, d, n);
+        MI_CpuCopy8(s, d, n);
         i++;
         d += 0x10;
         s += 0x20;
     } while (i < 4);
     q->c7 = 2;
-    func_02010f74((unsigned char *) q + 0xF0, 0, 4);
+    MI_CpuFill8((unsigned char *) q + 0xF0, 0, 4);
     q->cf5 = 1;
     q->cf6 = 1;
     func_ov123_020bec1c();

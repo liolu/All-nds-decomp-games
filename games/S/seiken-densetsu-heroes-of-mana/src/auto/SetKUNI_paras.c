@@ -17,12 +17,12 @@ typedef struct H {
 } H;
 extern G *data_ov000_0204d468;
 extern H *data_02038538;
-extern void func_02010e68(s32, void *, s32);
+extern void MIi_CpuCopy16(s32, void *, s32);
 void SetKUNI_paras(s32 src, s32 size) {
     Dst *d  = (Dst *) (data_ov000_0204d468->base + data_ov000_0204d468->off);
     d->a    = 13;
     d->size = size;
     d->off  = src - data_02038538->start;
-    func_02010e68(src, (u8 *) d + 4, size);
+    MIi_CpuCopy16(src, (u8 *) d + 4, size);
     data_ov000_0204d468->off += ((size + 3) & ~3) + 4;
 }

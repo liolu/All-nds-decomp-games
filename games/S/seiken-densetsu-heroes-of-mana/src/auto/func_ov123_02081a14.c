@@ -3,7 +3,7 @@
 
 M2C_UNK func_ov123_02081f10(M2C_UNK, M2C_UNK *);    /* extern */
 void *func_ov123_020954c4(s32);                     /* extern */
-M2C_UNK func_02023c00(void *, M2C_UNK, M2C_UNK);           /* extern */
+M2C_UNK memset(void *, M2C_UNK, M2C_UNK);           /* extern */
 extern M2C_UNK data_ov123_020d66b4;
 
 s32 func_ov123_02081a14(M2C_UNK arg0, void **arg1, s32 arg2) {
@@ -14,7 +14,7 @@ s32 func_ov123_02081a14(M2C_UNK arg0, void **arg1, s32 arg2) {
         func_ov123_02081f10(arg0, &data_ov123_020d66b4);
         return 1;
     }
-    func_02023c00(temp_r0, 0, 0x144);
+    memset(temp_r0, 0, 0x144);
     M2C_FIELD(temp_r0, s32 *, 0)      = arg2;
     M2C_FIELD(temp_r0, s32 *, 4)      = -1;
     M2C_FIELD(temp_r0, s32 *, 8)      = 0;

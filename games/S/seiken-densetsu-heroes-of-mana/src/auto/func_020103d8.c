@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-extern u16 data_0203a770;
+extern u16 OSi_UseAlarm;
 
 u16 func_020103d8(void) {
-    return data_0203a770;
+    return OSi_UseAlarm;
 }

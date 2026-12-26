@@ -9,7 +9,7 @@ typedef struct {
     Node *head;
 } G;
 extern G *data_ov000_0204d468;
-extern void func_0200f8d4(s32, s32, void *);
+extern void OS_FreeToHeap(s32, s32, void *);
 void ReleaseDeleteObjST(void) {
     Node *p = data_ov000_0204d468->head;
     if (p != 0) {
@@ -17,7 +17,7 @@ void ReleaseDeleteObjST(void) {
             Node *q = p;
             p       = q->next;
             if (q != 0) {
-                func_0200f8d4(0, -1, q);
+                OS_FreeToHeap(0, -1, q);
             }
         } while (p != 0);
     }

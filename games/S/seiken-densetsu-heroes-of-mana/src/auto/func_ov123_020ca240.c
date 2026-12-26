@@ -10,7 +10,7 @@ typedef struct G {
     s32 f5c;
 } G;
 extern G *data_ov123_020dfc50;
-extern void func_02010e84(s32, void *, s32);
+extern void MIi_CpuClear32(s32, void *, s32);
 extern s32 func_ov123_020ca078(s32);
 void func_ov123_020ca240(void) {
     s32 n;
@@ -18,8 +18,8 @@ void func_ov123_020ca240(void) {
     if (data_ov123_020dfc50 == 0) {
         return;
     }
-    func_02010e84(0, data_ov123_020dfc50->a, data_ov123_020dfc50->cnt * 4);
-    func_02010e84(0, data_ov123_020dfc50->b, data_ov123_020dfc50->cnt * 4);
+    MIi_CpuClear32(0, data_ov123_020dfc50->a, data_ov123_020dfc50->cnt * 4);
+    MIi_CpuClear32(0, data_ov123_020dfc50->b, data_ov123_020dfc50->cnt * 4);
     n = 0;
     for (i = 0; i < data_ov123_020dfc50->cnt; i++) {
         s32 v = func_ov123_020ca078(i);

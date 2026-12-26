@@ -19,9 +19,9 @@ typedef struct {
 extern u8 data_ov123_020d3674;
 extern u8 data_ov123_020dfa84;
 extern G *data_ov123_020dfa88;
-void func_02011008(void *, void *, s32);
-void func_02010e50(s32, void *, s32);
-void func_02010734(void *);
+void MI_CpuCopy8(void *, void *, s32);
+void MIi_CpuClear16(s32, void *, s32);
+void OS_GetMacAddress(void *);
 void func_02010910(void);
 s32 func_ov123_020a4e38(void *, void *);
 void *func_ov123_020c60c0(s32, s32);
@@ -31,10 +31,10 @@ void func_ov123_020adeb8(void) {
     L l;
     data_ov123_020dfa88 = func_ov123_020c60c0(0x26c, 4);
     data_ov123_020dfa84 = 0;
-    func_02010e50(0, &l, 0x104);
+    MIi_CpuClear16(0, &l, 0x104);
     l.a = 0x50;
     l.b = 0xc;
-    func_02011008(&data_ov123_020d3674, l.d, 0xc);
+    MI_CpuCopy8(&data_ov123_020d3674, l.d, 0xc);
     data_ov123_020dfa88->mode = 3;
     data_ov123_020dfa88->body = l;
     data_ov123_020dfa88->f106 = 1;
@@ -42,7 +42,7 @@ void func_ov123_020adeb8(void) {
     data_ov123_020dfa88->f10a = 1;
     data_ov123_020dfa88->f10c = -1;
     data_ov123_020dfa88->f10e = -1;
-    func_02010734(data_ov123_020dfa88->mac);
+    OS_GetMacAddress(data_ov123_020dfa88->mac);
     if (func_ov123_020a4e38(func_ov123_020adddc, func_ov123_020addd0) != 0) {
         func_02010910();
     }

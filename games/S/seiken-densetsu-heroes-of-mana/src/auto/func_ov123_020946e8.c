@@ -15,15 +15,15 @@ typedef struct {
 
 s32 func_020274a4(char *);
 s32 func_020181b0(RTCDate *);
-s32 func_020180f0(RTCTime *);
-s64 func_02018430(RTCDate *, RTCTime *);
+s32 RTC_GetTime(RTCTime *);
+s64 RTC_ConvertDateTimeToSecond(RTCDate *, RTCTime *);
 char *func_020274c0(char *, char *);
 s32 func_020294c8(char *);
 s32 func_02027608(char *, char *);
 
 extern char data_ov123_020d7e58[];
 extern char *data_ov123_020d7e28[];
-extern s32 data_0203e4e0;
+extern s32 errno;
 extern s32 data_ov123_020dcbe4;
 extern s64 data_ov123_020dcbe8;
 
@@ -59,23 +59,23 @@ s32 func_ov123_020946e8(char *str) {
     if (func_020181b0(&d) != 0) {
         goto fail;
     }
-    if (func_020180f0(&t) != 0) {
+    if (RTC_GetTime(&t) != 0) {
         goto fail;
     }
-    now = func_02018430(&d, &t);
+    now = RTC_ConvertDateTimeToSecond(&d, &t);
     if (now == -1) {
         goto fail;
     }
     func_020274c0(buf, str);
-    buf[7]        = 0;
-    buf[11]       = 0;
-    buf[16]       = 0;
-    buf[19]       = 0;
-    buf[22]       = 0;
-    buf[25]       = 0;
-    data_0203e4e0 = 0;
-    d.year        = func_020294c8(&buf[12]);
-    if (data_0203e4e0 == 0x22) {
+    buf[7]  = 0;
+    buf[11] = 0;
+    buf[16] = 0;
+    buf[19] = 0;
+    buf[22] = 0;
+    buf[25] = 0;
+    errno   = 0;
+    d.year  = func_020294c8(&buf[12]);
+    if (errno == 0x22) {
         goto fail;
     }
     d.year -= 2000;
@@ -89,27 +89,27 @@ s32 func_ov123_020946e8(char *str) {
     if ((u32) d.month > 12) {
         goto fail;
     }
-    data_0203e4e0 = 0;
-    d.day         = func_020294c8(&buf[5]);
-    if (data_0203e4e0 == 0x22) {
+    errno = 0;
+    d.day = func_020294c8(&buf[5]);
+    if (errno == 0x22) {
         goto fail;
     }
-    data_0203e4e0 = 0;
-    t.hour        = func_020294c8(&buf[17]);
-    if (data_0203e4e0 == 0x22) {
+    errno  = 0;
+    t.hour = func_020294c8(&buf[17]);
+    if (errno == 0x22) {
         goto fail;
     }
-    data_0203e4e0 = 0;
-    t.minute      = func_020294c8(&buf[20]);
-    if (data_0203e4e0 == 0x22) {
+    errno    = 0;
+    t.minute = func_020294c8(&buf[20]);
+    if (errno == 0x22) {
         goto fail;
     }
-    data_0203e4e0 = 0;
-    t.second      = func_020294c8(&buf[23]);
-    if (data_0203e4e0 == 0x22) {
+    errno    = 0;
+    t.second = func_020294c8(&buf[23]);
+    if (errno == 0x22) {
         goto fail;
     }
-    cmp = func_02018430(&d, &t);
+    cmp = RTC_ConvertDateTimeToSecond(&d, &t);
     if (cmp == -1) {
         goto fail;
     }

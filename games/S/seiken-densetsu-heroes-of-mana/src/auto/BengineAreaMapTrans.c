@@ -18,12 +18,12 @@ typedef struct G2 {
 extern G1 *data_ov000_0204d46c;
 extern G2 *data_ov000_0204d468;
 extern void *ReadFileAndUncomp(int, P *, int *);
-extern void func_0200efec(void);
-extern void func_0200bb04(void);
-extern void func_0200ba90(void *, int, int);
-extern void func_0200ba44(void);
-extern void func_0200f8d4(int, int, void *);
-extern void func_02010e68(void *, int, int);
+extern void DC_FlushAll(void);
+extern void GXS_BeginLoadBGExtPltt(void);
+extern void GXS_LoadBGExtPltt(void *, int, int);
+extern void GXS_EndLoadBGExtPltt(void);
+extern void OS_FreeToHeap(int, int, void *);
+extern void MIi_CpuCopy16(void *, int, int);
 
 void BengineAreaMapTrans(void) {
     int sp4, sp0;
@@ -37,13 +37,13 @@ void BengineAreaMapTrans(void) {
     pb.b                      = 0;
     pb.c                      = data_ov000_0204d468->h258;
     r4                        = ReadFileAndUncomp(3, &pb, &sp4);
-    func_0200efec();
-    func_0200bb04();
-    func_0200ba90(r4, 0x4000, 0x200);
-    func_0200ba90(r4, 0x6000, 0x200);
-    func_0200ba44();
+    DC_FlushAll();
+    GXS_BeginLoadBGExtPltt();
+    GXS_LoadBGExtPltt(r4, 0x4000, 0x200);
+    GXS_LoadBGExtPltt(r4, 0x6000, 0x200);
+    GXS_EndLoadBGExtPltt();
     if (r4 != 0) {
-        func_0200f8d4(0, -1, r4);
+        OS_FreeToHeap(0, -1, r4);
     }
     r4                         = 0;
     *data_ov000_0204d468->a488 = 0;
@@ -51,8 +51,8 @@ void BengineAreaMapTrans(void) {
     pa.a                       = 0;
     pa.c                       = data_ov000_0204d468->h258;
     r4                         = ReadFileAndUncomp(3, &pa, &sp0);
-    func_02010e68(r4, data_ov000_0204d468->a484, 0x10000);
+    MIi_CpuCopy16(r4, data_ov000_0204d468->a484, 0x10000);
     if (r4 != 0) {
-        func_0200f8d4(0, -1, r4);
+        OS_FreeToHeap(0, -1, r4);
     }
 }

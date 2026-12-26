@@ -1,19 +1,19 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-M2C_UNK func_0200efec();                              /* extern */
-M2C_UNK func_0200c778();                      /* extern */
-M2C_UNK func_0200c6ac();                        /* extern */
+M2C_UNK DC_FlushAll();                              /* extern */
+M2C_UNK GX_BeginLoadTexPltt();                      /* extern */
+M2C_UNK GX_EndLoadTexPltt();                        /* extern */
 M2C_UNK TexPaletteTransSub(s32);                   /* extern */
 extern void *data_ov000_0204d468;
 extern M2C_UNK data_ov003_020a4754;
 
 void TexPaletteTrans(void) {
     if (M2C_FIELD(data_ov000_0204d468, s32 *, 0x4B0) != 0) {
-        func_0200c778();
-        func_0200efec();
+        GX_BeginLoadTexPltt();
+        DC_FlushAll();
         TexPaletteTransSub(M2C_FIELD(data_ov000_0204d468, s32 *, 0x4B0));
-        func_0200c6ac();
+        GX_EndLoadTexPltt();
         M2C_FIELD(data_ov000_0204d468, s32 *, 0x4B0) = 0;
     }
 }

@@ -643,7 +643,7 @@ from:0x020e1768 kind:arm_call to:0x02010608 module:main
 from:0x020e1774 kind:load to:0x020e5130 module:overlay(109)
 from:0x020e1778 kind:load to:0x020e54c0 module:overlay(109)
 from:0x020e1784 kind:arm_call to:0x02010604 module:main
-from:0x020e17c0 kind:arm_call to:0x0206743c module:overlay(3)
+from:0x020e17c0 kind:arm_call to:0x0206743c module:overlays(3,123)
 from:0x020e17f8 kind:arm_call to:0x020e1bc0 module:overlay(109)
 from:0x020e1828 kind:arm_call to:0x020e1a00 module:overlay(109)
 from:0x020e1848 kind:arm_call to:0x02010608 module:main

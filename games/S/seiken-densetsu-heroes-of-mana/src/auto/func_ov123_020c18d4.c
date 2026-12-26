@@ -1,7 +1,7 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK func_0201fe88(u16);                    /* extern */
+M2C_UNK MB_DisconnectChild(u16);                    /* extern */
 s32 func_02010560(void);                            /* extern */
 M2C_UNK func_02010574(s32);                            /* extern */
 s32 func_0201e290(u16, M2C_UNK);                    /* extern */
@@ -31,7 +31,7 @@ void func_ov123_020c18d4(void) {
                 M2C_FIELD(data_ov123_020dfba8, u16 *, 0xA) = (u16) (M2C_FIELD(data_ov123_020dfba8, u16 *, 0xA) & temp_r7);
                 M2C_FIELD(data_ov123_020dfba8, u16 *, 0xC) = (u16) (M2C_FIELD(data_ov123_020dfba8, u16 *, 0xC) & temp_r7);
                 func_02010574(old);
-                func_0201fe88(var_r9);
+                MB_DisconnectChild(var_r9);
             }
         }
         var_r9 += 1;

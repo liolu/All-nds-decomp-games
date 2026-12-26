@@ -16,7 +16,7 @@ typedef struct O {
 void *GetUnitForAttack(O *, u16, s32 *, s32 *, s32, s32);
 void SetDamageAfterEffect(u16, u8, s32, void *, s32);
 void SetUseWaza(O *, s32, u16);
-void func_0200f8d4(s32, s32, void *);
+void OS_FreeToHeap(s32, s32, void *);
 
 void SetDamageForNoFlyArm(O *o) {
     s32 a;
@@ -26,6 +26,6 @@ void SetDamageForNoFlyArm(O *o) {
     SetDamageAfterEffect(o->d6, o->b38, a, u, 0);
     SetUseWaza(o, 0, o->e8->w);
     if (u != NULL) {
-        func_0200f8d4(0, -1, u);
+        OS_FreeToHeap(0, -1, u);
     }
 }

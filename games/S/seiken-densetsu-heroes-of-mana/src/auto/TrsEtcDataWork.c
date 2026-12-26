@@ -14,8 +14,8 @@ typedef struct {
     s32 used;
 } G;
 
-extern void func_02010e68(void *, void *, s32);
-extern void func_0200f8d4(u32, s32, void *);
+extern void MIi_CpuCopy16(void *, void *, s32);
+extern void OS_FreeToHeap(u32, s32, void *);
 extern G *data_ov000_0204d468;
 
 void TrsEtcDataWork(void) {
@@ -31,16 +31,16 @@ void TrsEtcDataWork(void) {
                 break;
             }
             cur = n;
-            func_02010e68(n->data, dst, n->size);
+            MIi_CpuCopy16(n->data, dst, n->size);
             dst += n->size;
             data_ov000_0204d468->used += n->size;
             n = n->next;
             if (cur->data != NULL) {
-                func_0200f8d4(0, -1, cur->data);
+                OS_FreeToHeap(0, -1, cur->data);
                 cur->data = NULL;
             }
             if (cur != NULL) {
-                func_0200f8d4(0, -1, cur);
+                OS_FreeToHeap(0, -1, cur);
             }
         } while (n != NULL);
     }

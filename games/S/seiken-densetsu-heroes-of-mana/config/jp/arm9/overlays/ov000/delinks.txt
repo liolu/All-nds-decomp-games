@@ -3,6 +3,41 @@
     .data       start:0x0204c3c0 end:0x0204d460 kind:data align:32
     .bss        start:0x0204d460 end:0x0204d480 kind:bss align:32
 
+src/auto/AllFaceReleaseInMessage.c:
+    complete
+    .text       start:0x0204ad10 end:0x0204ad70
+    .data       start:0x0204d37c end:0x0204d394
+
+src/auto/CheckMoveWinBGscrol.c:
+    complete
+    .text       start:0x02045fdc end:0x0204603c
+    .data       start:0x0204d04c end:0x0204d060
+
+src/auto/GetItemAdrsForRetry.c:
+    complete
+    .text       start:0x02044894 end:0x020448dc
+    .data       start:0x0204c928 end:0x0204c93c
+
+src/auto/GetTouchPanelStatus.c:
+    complete
+    .text       start:0x020424c8 end:0x02042564
+    .data       start:0x0204c6e4 end:0x0204c6f8
+
+src/auto/MessageFramePut.c:
+    complete
+    .text       start:0x02045d8c end:0x02045e30
+    .data       start:0x0204d010 end:0x0204d020
+
+src/auto/ReadOneFontData.c:
+    complete
+    .text       start:0x0204a554 end:0x0204a5e0
+    .data       start:0x0204d310 end:0x0204d320
+
+src/auto/Sample_WaitingConsentVS.c:
+    complete
+    .text       start:0x02040e88 end:0x02041028
+    .data       start:0x0204c5b8 end:0x0204c5d0
+
 src/data/ov000_bss_0204d460.c:
     complete
     .bss        start:0x0204d460 end:0x0204d464
@@ -21,472 +56,20 @@ src/data/ov000_bss_0204d46c.c:
 
 src/data/ov000_data_0204c3c8.c:
     complete
-    .data       start:0x0204c3c8 end:0x0204c418
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+    .data       start:0x0204c3c8 end:0x0204c3ec
 
 src/data/ov000_data_0204c658.c:
     complete
     .data       start:0x0204c658 end:0x0204c660
 
-src/data/ov000_data_0204c660.c:
-    complete
-    .data       start:0x0204c660 end:0x0204c668
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 src/data/ov000_data_0204c988.c:
     complete
-    .data       start:0x0204c988 end:0x0204cfc8
+    .data       start:0x0204c988 end:0x0204ca08
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-src/data/ov000_data_0204c3c0.c:
-    complete
-    .data       start:0x0204c3c0 end:0x0204c3c8
-
-
-src/data/ov000_profrec_0204c430.c:
-    complete
-    .data       start:0x0204c430 end:0x0204c440
-
-
-
-
-src/data/ov000_profrec_0204c46c.c:
-    complete
-    .data       start:0x0204c46c end:0x0204c484
-
-
-src/data/ov000_profrec_0204c49c.c:
-    complete
-    .data       start:0x0204c49c end:0x0204c4b4
-
-
-
-
-
-src/data/ov000_profrec_0204c510.c:
-    complete
-    .data       start:0x0204c510 end:0x0204c520
-
-
-
-
-
-
-src/data/ov000_profrec_0204c590.c:
-    complete
-    .data       start:0x0204c590 end:0x0204c5a4
-
-
-
-src/data/ov000_profrec_0204c5d0.c:
-    complete
-    .data       start:0x0204c5d0 end:0x0204c5e8
-
-
-
-
-
-src/data/ov000_profrec_0204c644.c:
-    complete
-    .data       start:0x0204c644 end:0x0204c658
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-src/data/ov000_profrec_0204c748.c:
-    complete
-    .data       start:0x0204c748 end:0x0204c754
-
-src/data/ov000_profrec_0204c754.c:
-    complete
-    .data       start:0x0204c754 end:0x0204c760
-
-
-src/data/ov000_profrec_0204c76c.c:
-    complete
-    .data       start:0x0204c76c end:0x0204c784
-
-
-
-
-
-
-
-src/data/ov000_profrec_0204c7f8.c:
-    complete
-    .data       start:0x0204c7f8 end:0x0204c80c
-
-src/data/ov000_profrec_0204c80c.c:
-    complete
-    .data       start:0x0204c80c end:0x0204c81c
-
-src/data/ov000_profrec_0204c81c.c:
-    complete
-    .data       start:0x0204c81c end:0x0204c830
-
-
-
-
-src/data/ov000_profrec_0204c86c.c:
-    complete
-    .data       start:0x0204c86c end:0x0204c87c
-
-
-
-
-src/data/ov000_profrec_0204c8dc.c:
-    complete
-    .data       start:0x0204c8dc end:0x0204c8f0
-
-
-
-
-
-src/data/ov000_profrec_0204c93c.c:
-    complete
-    .data       start:0x0204c93c end:0x0204c954
-
-src/data/ov000_profrec_0204c954.c:
-    complete
-    .data       start:0x0204c954 end:0x0204c970
-
-
-src/data/ov000_profrec_0204cfc8.c:
-    complete
-    .data       start:0x0204cfc8 end:0x0204cfe0
-
-src/data/ov000_profrec_0204cfe0.c:
-    complete
-    .data       start:0x0204cfe0 end:0x0204cff8
-
-src/data/ov000_profrec_0204cff8.c:
-    complete
-    .data       start:0x0204cff8 end:0x0204d010
-
-
-src/data/ov000_profrec_0204d020.c:
-    complete
-    .data       start:0x0204d020 end:0x0204d038
-
-src/data/ov000_profrec_0204d038.c:
-    complete
-    .data       start:0x0204d038 end:0x0204d04c
-
-src/data/ov000_profrec_0204d04c.c:
-    complete
-    .data       start:0x0204d04c end:0x0204d060
-
-src/data/ov000_profrec_0204d060.c:
-    complete
-    .data       start:0x0204d060 end:0x0204d074
-
-src/data/ov000_profrec_0204d074.c:
-    complete
-    .data       start:0x0204d074 end:0x0204d088
-
-
-src/data/ov000_profrec_0204d098.c:
-    complete
-    .data       start:0x0204d098 end:0x0204d0a8
-
-src/data/ov000_profrec_0204d0a8.c:
-    complete
-    .data       start:0x0204d0a8 end:0x0204d0b8
-
-src/data/ov000_profrec_0204d0b8.c:
-    complete
-    .data       start:0x0204d0b8 end:0x0204d0d0
-
-src/data/ov000_profrec_0204d0d0.c:
-    complete
-    .data       start:0x0204d0d0 end:0x0204d0ec
-
-
-
-src/data/ov000_profrec_0204d120.c:
-    complete
-    .data       start:0x0204d120 end:0x0204d130
-
-
-src/data/ov000_profrec_0204d148.c:
-    complete
-    .data       start:0x0204d148 end:0x0204d158
-
-
-src/data/ov000_profrec_0204d16c.c:
-    complete
-    .data       start:0x0204d16c end:0x0204d17c
-
-src/data/ov000_profrec_0204d17c.c:
-    complete
-    .data       start:0x0204d17c end:0x0204d18c
-
-src/data/ov000_profrec_0204d18c.c:
-    complete
-    .data       start:0x0204d18c end:0x0204d1a8
-
-src/data/ov000_profrec_0204d1a8.c:
-    complete
-    .data       start:0x0204d1a8 end:0x0204d1bc
-
-src/data/ov000_profrec_0204d1bc.c:
-    complete
-    .data       start:0x0204d1bc end:0x0204d1d4
-
-src/data/ov000_profrec_0204d1d4.c:
-    complete
-    .data       start:0x0204d1d4 end:0x0204d1f0
-
-
-src/data/ov000_profrec_0204d204.c:
-    complete
-    .data       start:0x0204d204 end:0x0204d218
-
-
-
-
-
-
-
-
-src/data/ov000_profrec_0204d2b0.c:
-    complete
-    .data       start:0x0204d2b0 end:0x0204d2c0
-
-src/data/ov000_profrec_0204d2c0.c:
-    complete
-    .data       start:0x0204d2c0 end:0x0204d2d0
-
-src/data/ov000_profrec_0204d2d0.c:
-    complete
-    .data       start:0x0204d2d0 end:0x0204d2e4
-
-
-
-
-src/data/ov000_profrec_0204d320.c:
-    complete
-    .data       start:0x0204d320 end:0x0204d330
-
-
-src/data/ov000_profrec_0204d340.c:
-    complete
-    .data       start:0x0204d340 end:0x0204d350
-
-src/data/ov000_profrec_0204d350.c:
-    complete
-    .data       start:0x0204d350 end:0x0204d364
-
-src/data/ov000_profrec_0204d364.c:
-    complete
-    .data       start:0x0204d364 end:0x0204d37c
-
-
-
-
-src/data/ov000_profrec_0204d3c0.c:
-    complete
-    .data       start:0x0204d3c0 end:0x0204d3d4
-
-
-src/data/ov000_profrec_0204d3e8.c:
-    complete
-    .data       start:0x0204d3e8 end:0x0204d3fc
-
-src/data/ov000_profrec_0204d3fc.c:
-    complete
-    .data       start:0x0204d3fc end:0x0204d40c
-
-src/data/ov000_profrec_0204d40c.c:
-    complete
-    .data       start:0x0204d40c end:0x0204d41c
-
-src/data/ov000_profrec_0204d41c.c:
-    complete
-    .data       start:0x0204d41c end:0x0204d42c
-
-src/auto/AllFaceReleaseInMessage.c:
-    complete
-    .text       start:0x0204ad10 end:0x0204ad70
-    .data       start:0x0204d37c end:0x0204d394
-
-src/auto/ChangePaletteOfNameByID.c:
-    complete
-    .text       start:0x02048c64 end:0x02048cf8
-    .data       start:0x0204d228 end:0x0204d240
-
-src/auto/GetItemAdrsForRetry.c:
-    complete
-    .text       start:0x02044894 end:0x020448dc
-    .data       start:0x0204c928 end:0x0204c93c
-
-src/auto/GetOkFromParent.c:
-    complete
-    .text       start:0x02040154 end:0x02040190
-    .data       start:0x0204c45c end:0x0204c46c
-
-src/auto/GetTouchPanelStatus.c:
-    complete
-    .text       start:0x020424c8 end:0x02042564
-    .data       start:0x0204c6e4 end:0x0204c6f8
-
-src/auto/MessageFramePut.c:
-    complete
-    .text       start:0x02045d8c end:0x02045e30
-    .data       start:0x0204d010 end:0x0204d020
-
-src/auto/ReadAnaFile.c:
-    complete
-    .text       start:0x02042c98 end:0x02042d28
-    .data       start:0x0204c7c0 end:0x0204c7cc
-
-src/auto/ReadAreaMapSiteMask.c:
-    complete
-    .text       start:0x020431f0 end:0x02043280
-    .data       start:0x0204c858 end:0x0204c86c
-
-src/auto/ReadOneFontData.c:
-    complete
-    .text       start:0x0204a554 end:0x0204a5e0
-    .data       start:0x0204d310 end:0x0204d320
-
-src/auto/ReflectSystemConfig.c:
-    complete
-    .text       start:0x020429e8 end:0x02042a9c
-    .data       start:0x0204c784 end:0x0204c798
-
-src/auto/Sample_WaitingConsentVS.c:
-    complete
-    .text       start:0x02040e88 end:0x02041028
-    .data       start:0x0204c5b8 end:0x0204c5d0
-
-src/auto/SearchCanUseBtlBgVramNo.c:
-    complete
-    .text       start:0x0204a3d8 end:0x0204a4f4
-    .data       start:0x0204d2e4 end:0x0204d2fc
-
-src/auto/SetTouchPadCali.c:
-    complete
-    .text       start:0x0204242c end:0x02042474
-    .data       start:0x0204c6c4 end:0x0204c6d4
-
-src/auto/SubWindowMessageSet.c:
-    complete
-    .text       start:0x02040d8c end:0x02040e88
-    .data       start:0x0204c5a4 end:0x0204c5b8
-
-src/auto/ana_ReadKey.c:
-    complete
-    .text       start:0x020422e8 end:0x02042374
-    .data       start:0x0204c698 end:0x0204c6a4
-
-src/auto/appearChild.c:
-    complete
-    .text       start:0x0203fff8 end:0x02040154
-    .data       start:0x0204c450 end:0x0204c45c
-
-src/auto/getIconObjAnimeData.c:
-    complete
-    .text       start:0x0204319c end:0x020431f0
-    .data       start:0x0204c844 end:0x0204c858
-
-src/auto/AddDiscoveryItemToBag.c:
+src/auto/CutFromPartner.c:
     complete
-    .text       start:0x02043d44 end:0x02043e94
-    .data       start:0x0204c8a0 end:0x0204c8b6
+    .text       start:0x0203ffcc end:0x0203fff8
+    .data       start:0x0204c440 end:0x0204c44f
 
 src/auto/AnaGameLoadAndWorkInit.c:
     complete
@@ -498,65 +81,10 @@ src/auto/AnaGameUnLoad.c:
     .text       start:0x02040904 end:0x02040950
     .data       start:0x0204c560 end:0x0204c56e
 
-src/auto/BGM_Change.c:
+src/auto/DoingScrolWindow.c:
     complete
-    .text       start:0x02042564 end:0x020425d8
-    .data       start:0x0204c6f8 end:0x0204c703
-
-src/auto/BGM_Fade.c:
-    complete
-    .text       start:0x02042754 end:0x020427e4
-    .data       start:0x0204c760 end:0x0204c769
-
-src/auto/BGM_volume.c:
-    complete
-    .text       start:0x02042620 end:0x02042644
-    .data       start:0x0204c72c end:0x0204c737
-
-src/auto/ChgNumIPLtoUseFont.c:
-    complete
-    .text       start:0x0204c290 end:0x0204c3b0
-    .data       start:0x0204d440 end:0x0204d453
-
-src/auto/ClearBtlBgVramMap.c:
-    complete
-    .text       start:0x0204a4f4 end:0x0204a554
-    .data       start:0x0204d2fc end:0x0204d30e
-
-src/auto/CorrectData2PlayerVS.c:
-    complete
-    .text       start:0x0204157c end:0x0204193c
-    .data       start:0x0204c5e8 end:0x0204c5fd
-
-src/auto/CountSetUpEventOccur.c:
-    complete
-    .text       start:0x02045358 end:0x020453b0
-    .data       start:0x0204c970 end:0x0204c985
-
-src/auto/CutFromPartner.c:
-    complete
-    .text       start:0x0203ffcc end:0x0203fff8
-    .data       start:0x0204c440 end:0x0204c44f
-
-src/auto/DeleteMessageNextIcon.c:
-    complete
-    .text       start:0x0204aecc end:0x0204af34
-    .data       start:0x0204d3a8 end:0x0204d3be
-
-src/auto/DeleteNameByNoAnimeObj.c:
-    complete
-    .text       start:0x02048cf8 end:0x02048da8
-    .data       start:0x0204d240 end:0x0204d257
-
-src/auto/DeleteNameByNoAnimeObjByID.c:
-    complete
-    .text       start:0x02048da8 end:0x02048e60
-    .data       start:0x0204d258 end:0x0204d273
-
-src/auto/Ds_initBeforeOverLay.c:
-    complete
-    .text       start:0x0203e520 end:0x0203e55c
-    .data       start:0x0204c418 end:0x0204c42d
+    .text       start:0x0204603c end:0x02046088
+    .data       start:0x0204d060 end:0x0204d071
 
 src/auto/GameSoftReset.c:
     complete
@@ -573,95 +101,25 @@ src/auto/GetEndSelNoFromOYA.c:
     .text       start:0x020405e4 end:0x02040610
     .data       start:0x0204c4e8 end:0x0204c4fb
 
-src/auto/GetKeyAndTouch.c:
-    complete
-    .text       start:0x02042374 end:0x0204239c
-    .data       start:0x0204c6a4 end:0x0204c6b3
-
-src/auto/GetPanelTouch.c:
-    complete
-    .text       start:0x0204239c end:0x0204242c
-    .data       start:0x0204c6b4 end:0x0204c6c2
-
-src/auto/GetVSErrorByError_WireLessBad.c:
-    complete
-    .text       start:0x020404dc end:0x020405b8
-    .data       start:0x0204c4b4 end:0x0204c4d2
-
-src/auto/InformationCuttingTrs.c:
-    complete
-    .text       start:0x02040728 end:0x02040798
-    .data       start:0x0204c520 end:0x0204c536
-
 src/auto/InitAnaGlobalWork.c:
     complete
     .text       start:0x020419d0 end:0x02041bb8
     .data       start:0x0204c618 end:0x0204c62a
 
-src/auto/LocGetUpdateParent.c:
+src/auto/InitMessageWorkForDS.c:
     complete
-    .text       start:0x02040610 end:0x0204064c
-    .data       start:0x0204c4fc end:0x0204c50f
-
-src/auto/MesWindowScrollIn.c:
-    complete
-    .text       start:0x02046f04 end:0x02047028
-    .data       start:0x0204d158 end:0x0204d16a
-
-src/auto/PutSelectIconInMes.c:
-    complete
-    .text       start:0x0204c1e0 end:0x0204c290
-    .data       start:0x0204d42c end:0x0204d43f
-
-src/auto/ReadAnaFileNowSeekPos.c:
-    complete
-    .text       start:0x02042dac end:0x02042df4
-    .data       start:0x0204c7e0 end:0x0204c7f6
-
-src/auto/ReadAnaFileOfsSize.c:
-    complete
-    .text       start:0x02042d28 end:0x02042dac
-    .data       start:0x0204c7cc end:0x0204c7df
-
-src/auto/ReleaseRetryData.c:
-    complete
-    .text       start:0x0204482c end:0x02044894
-    .data       start:0x0204c914 end:0x0204c925
+    .text       start:0x020453b0 end:0x020454ac
+    .data       start:0x0204cfc8 end:0x0204cfdd
 
 src/auto/ReleaseSenarioScript.c:
     complete
     .text       start:0x0204193c end:0x020419d0
     .data       start:0x0204c600 end:0x0204c615
 
-src/auto/ReleaseShipInPara.c:
-    complete
-    .text       start:0x02042c18 end:0x02042c98
-    .data       start:0x0204c7ac end:0x0204c7be
-
-src/auto/RestoreLoadGameDataOnlyKuni0Item.c:
-    complete
-    .text       start:0x02043e94 end:0x02043ed0
-    .data       start:0x0204c8b8 end:0x0204c8d9
-
-src/auto/RestoreLoadGameDataWithoutResult.c:
-    complete
-    .text       start:0x02043c3c end:0x02043d44
-    .data       start:0x0204c87c end:0x0204c89d
-
 src/auto/RestoreRetryData.c:
     complete
     .text       start:0x020447ec end:0x0204482c
     .data       start:0x0204c900 end:0x0204c911
-
-src/auto/Ring_SoundEffect.c:
-    complete
-    .text       start:0x020425d8 end:0x020425fc
-    .data       start:0x0204c704 end:0x0204c715
-
-src/auto/Sample_SeparateOfAfterBattle.c:
-    complete
-    .text       start:0x02040950 end:0x02040c20
-    .data       start:0x0204c570 end:0x0204c58d
 
 src/auto/SetAnaIntr.c:
     complete
@@ -673,15 +131,60 @@ src/auto/SetCutTrsMode.c:
     .text       start:0x02040798 end:0x020407d8
     .data       start:0x0204c538 end:0x0204c546
 
-src/auto/SetNormalMessageFrame.c:
+src/auto/SetWinBGscrolOut.c:
     complete
-    .text       start:0x02046c6c end:0x02046dd8
-    .data       start:0x0204d130 end:0x0204d146
+    .text       start:0x02045f70 end:0x02045fdc
+    .data       start:0x0204d038 end:0x0204d049
 
-src/auto/SetPaletteDataToVram.c:
+src/auto/ana_InitCommon.c:
     complete
-    .text       start:0x02046a30 end:0x02046b04
-    .data       start:0x0204d108 end:0x0204d11d
+    .text       start:0x020420f8 end:0x020421d4
+    .data       start:0x0204c668 end:0x0204c677
+
+src/auto/new_LowLevelWork.c:
+    complete
+    .text       start:0x02042248 end:0x020422e8
+    .data       start:0x0204c684 end:0x0204c695
+
+src/auto/ReleaseRetryData.c:
+    complete
+    .text       start:0x0204482c end:0x02044894
+    .data       start:0x0204c914 end:0x0204c925
+
+src/auto/SetTouchPadCali.c:
+    complete
+    .text       start:0x0204242c end:0x02042474
+    .data       start:0x0204c6c4 end:0x0204c6d4
+
+src/auto/GetKeyAndTouch.c:
+    complete
+    .text       start:0x02042374 end:0x0204239c
+    .data       start:0x0204c6a4 end:0x0204c6b3
+
+src/auto/BGM_volume.c:
+    complete
+    .text       start:0x02042620 end:0x02042644
+    .data       start:0x0204c72c end:0x0204c737
+
+src/auto/deleteUseStringSt.c:
+    complete
+    .text       start:0x020491c0 end:0x02049208
+    .data       start:0x0204d284 end:0x0204d296
+
+src/auto/Ds_initBeforeOverLay.c:
+    complete
+    .text       start:0x0203e520 end:0x0203e55c
+    .data       start:0x0204c418 end:0x0204c42d
+
+src/auto/RestoreLoadGameDataOnlyKuni0Item.c:
+    complete
+    .text       start:0x02043e94 end:0x02043ed0
+    .data       start:0x0204c8b8 end:0x0204c8d9
+
+src/auto/Ring_SoundEffect.c:
+    complete
+    .text       start:0x020425d8 end:0x020425fc
+    .data       start:0x0204c704 end:0x0204c715
 
 src/auto/StockRetryData.c:
     complete
@@ -693,49 +196,274 @@ src/auto/Stop_SoundEffect.c:
     .text       start:0x020425fc end:0x02042620
     .data       start:0x0204c718 end:0x0204c729
 
-src/auto/TouchWorkClear.c:
+src/auto/LocGetUpdateParent.c:
     complete
-    .text       start:0x02042474 end:0x020424c8
-    .data       start:0x0204c6d4 end:0x0204c6e3
+    .text       start:0x02040610 end:0x0204064c
+    .data       start:0x0204c4fc end:0x0204c50f
 
-src/auto/WindowVramUpdate.c:
+src/auto/ReadAnaFileNowSeekPos.c:
     complete
-    .text       start:0x020487b4 end:0x02048844
-    .data       start:0x0204d1f0 end:0x0204d201
+    .text       start:0x02042dac end:0x02042df4
+    .data       start:0x0204c7e0 end:0x0204c7f6
 
-src/auto/ana_InitCommon.c:
+src/auto/ReflectSystemConfig.c:
     complete
-    .text       start:0x020420f8 end:0x020421d4
-    .data       start:0x0204c668 end:0x0204c677
+    .text       start:0x020429e8 end:0x02042a9c
+    .data       start:0x0204c784 end:0x0204c798
 
-src/auto/deleteUseStringSt.c:
+src/auto/RestoreLoadGameDataWithoutResult.c:
     complete
-    .text       start:0x020491c0 end:0x02049208
-    .data       start:0x0204d284 end:0x0204d296
+    .text       start:0x02043c3c end:0x02043d44
+    .data       start:0x0204c87c end:0x0204c89d
 
-src/auto/getIconObjPalData.c:
+src/auto/SetCenteringStr.c:
     complete
-    .text       start:0x02043148 end:0x0204319c
-    .data       start:0x0204c830 end:0x0204c842
+    .text       start:0x0204bd2c end:0x0204bdf8
+    .data       start:0x0204d3fc end:0x0204d40c
 
-src/auto/new_LowLevelWork.c:
+src/auto/SetPaletteDataToVram.c:
     complete
-    .text       start:0x02042248 end:0x020422e8
-    .data       start:0x0204c684 end:0x0204c695
+    .text       start:0x02046a30 end:0x02046b04
+    .data       start:0x0204d108 end:0x0204d11d
 
-src/auto/panelOpenRoutine.c:
+src/auto/SyncPutMessageOneChar.c:
     complete
-    .text       start:0x02042a9c end:0x02042c18
-    .data       start:0x0204c798 end:0x0204c7a9
+    .text       start:0x020479c4 end:0x02047aa0
+    .data       start:0x0204d1bc end:0x0204d1d2
+
+src/data/ov000_data_0204c3ec.c:
+    complete
+    .data       start:0x0204c3ec end:0x0204c418
+
+src/data/ov000_data_0204c660.c:
+    complete
+    .data       start:0x0204c660 end:0x0204c668
+
+src/data/ov000_profpad_0204c753.c:
+    complete
+    .data       start:0x0204c753 end:0x0204c754
+
+src/data/ov000_data_0204ca08.c:
+    complete
+    .data       start:0x0204ca08 end:0x0204cfc8
+
+src/data/ov000_data_0204c3c0.c:
+    complete
+    .data       start:0x0204c3c0 end:0x0204c3c8
+
+src/auto/ana_ReadKey.c:
+    complete
+    .text       start:0x020422e8 end:0x02042374
+    .data       start:0x0204c698 end:0x0204c6a4
+
+src/auto/Sample_VsInvitation.c:
+    complete
+    .text       start:0x02040c20 end:0x02040d8c
+    .data       start:0x0204c590 end:0x0204c5a4
+
+src/auto/CountFileKazu.c:
+    complete
+    .text       start:0x02042f50 end:0x020430c4
+    .data       start:0x0204c80c end:0x0204c81a
+
+src/auto/SubWindowMessageSet.c:
+    complete
+    .text       start:0x02040d8c end:0x02040e88
+    .data       start:0x0204c5a4 end:0x0204c5b8
 
 src/auto/release_AnaGlobalWork.c:
     complete
     .text       start:0x02041bb8 end:0x02041f64
     .data       start:0x0204c62c end:0x0204c642
 
-src/data/ov000_profpad_0204c8b6.c:
+src/auto/ReadFileAndUncomp.c:
     complete
-    .data       start:0x0204c8b6 end:0x0204c8b8
+    .text       start:0x020430c4 end:0x02043148
+    .data       start:0x0204c81c end:0x0204c82e
+
+src/auto/DeleteNameByNoAnimeObjByID.c:
+    complete
+    .text       start:0x02048da8 end:0x02048e60
+    .data       start:0x0204d258 end:0x0204d273
+
+src/auto/DeleteNameByNoAnimeObj.c:
+    complete
+    .text       start:0x02048cf8 end:0x02048da8
+    .data       start:0x0204d240 end:0x0204d257
+
+src/auto/GetOneMojiHaba.c:
+    complete
+    .text       start:0x0204c130 end:0x0204c1e0
+    .data       start:0x0204d41c end:0x0204d42b
+
+src/auto/MessageFramePutWriteSub.c:
+    complete
+    .text       start:0x02045e30 end:0x02045f70
+    .data       start:0x0204d020 end:0x0204d038
+
+src/auto/SetUpStringReadHeaderPos.c:
+    complete
+    .text       start:0x02046828 end:0x020469a4
+    .data       start:0x0204d0d0 end:0x0204d0e9
+
+src/auto/AddDiscoveryItemToBag.c:
+    complete
+    .text       start:0x02043d44 end:0x02043e94
+    .data       start:0x0204c8a0 end:0x0204c8b6
+
+src/auto/VBlankIntrWaitInGame.c:
+    complete
+    .text       start:0x020427e4 end:0x020429e8
+    .data       start:0x0204c76c end:0x0204c781
+
+src/auto/TouchWorkClear.c:
+    complete
+    .text       start:0x02042474 end:0x020424c8
+    .data       start:0x0204c6d4 end:0x0204c6e3
+
+src/auto/CountSetUpEventOccur.c:
+    complete
+    .text       start:0x02045358 end:0x020453b0
+    .data       start:0x0204c970 end:0x0204c985
+
+src/auto/getIconObjAnimeData.c:
+    complete
+    .text       start:0x0204319c end:0x020431f0
+    .data       start:0x0204c844 end:0x0204c858
+
+src/auto/getIconObjPalData.c:
+    complete
+    .text       start:0x02043148 end:0x0204319c
+    .data       start:0x0204c830 end:0x0204c842
+
+src/auto/ChangePaletteOfNameByID.c:
+    complete
+    .text       start:0x02048c64 end:0x02048cf8
+    .data       start:0x0204d228 end:0x0204d240
+
+src/auto/BGM_Change.c:
+    complete
+    .text       start:0x02042564 end:0x020425d8
+    .data       start:0x0204c6f8 end:0x0204c703
+
+src/auto/BGM_Fade.c:
+    complete
+    .text       start:0x02042754 end:0x020427e4
+    .data       start:0x0204c760 end:0x0204c769
+
+src/auto/GetOneStringBitData.c:
+    complete
+    .text       start:0x02048844 end:0x020488d0
+    .data       start:0x0204d204 end:0x0204d218
+
+src/auto/GetPanelTouch.c:
+    complete
+    .text       start:0x0204239c end:0x0204242c
+    .data       start:0x0204c6b4 end:0x0204c6c2
+
+src/auto/InformationCuttingTrs.c:
+    complete
+    .text       start:0x02040728 end:0x02040798
+    .data       start:0x0204c520 end:0x0204c536
+
+src/auto/ReleaseShipInPara.c:
+    complete
+    .text       start:0x02042c18 end:0x02042c98
+    .data       start:0x0204c7ac end:0x0204c7be
+
+src/auto/SetWindowPaletteDataToVram.c:
+    complete
+    .text       start:0x020469a4 end:0x02046a30
+    .data       start:0x0204d0ec end:0x0204d107
+
+src/auto/GetVSErrorByError_WireLessBad.c:
+    complete
+    .text       start:0x020404dc end:0x020405b8
+    .data       start:0x0204c4b4 end:0x0204c4d2
+
+src/auto/WindowVramUpdate.c:
+    complete
+    .text       start:0x020487b4 end:0x02048844
+    .data       start:0x0204d1f0 end:0x0204d201
+
+src/auto/ReadAnaFile.c:
+    complete
+    .text       start:0x02042c98 end:0x02042d28
+    .data       start:0x0204c7c0 end:0x0204c7cc
+
+src/auto/ReadAnaFileOfsSize.c:
+    complete
+    .text       start:0x02042d28 end:0x02042dac
+    .data       start:0x0204c7cc end:0x0204c7df
+
+src/auto/CallMenuRoutine.c:
+    complete
+    .text       start:0x0204064c end:0x02040728
+    .data       start:0x0204c510 end:0x0204c520
+
+src/auto/GetVSErrorByError_Link.c:
+    complete
+    .text       start:0x020403c0 end:0x020404dc
+    .data       start:0x0204c49c end:0x0204c4b3
+
+src/auto/MessageOneSet.c:
+    complete
+    .text       start:0x02047028 end:0x020471cc
+    .data       start:0x0204d16c end:0x0204d17a
+
+src/auto/PutMessageStart.c:
+    complete
+    .text       start:0x02046b04 end:0x02046c6c
+    .data       start:0x0204d120 end:0x0204d130
+
+src/auto/SearchCanUseBtlBgVramNo.c:
+    complete
+    .text       start:0x0204a3d8 end:0x0204a4f4
+    .data       start:0x0204d2e4 end:0x0204d2fc
+
+src/auto/SetNormalMessageFrame.c:
+    complete
+    .text       start:0x02046c6c end:0x02046dd8
+    .data       start:0x0204d130 end:0x0204d146
+
+src/auto/appearChild.c:
+    complete
+    .text       start:0x0203fff8 end:0x02040154
+    .data       start:0x0204c450 end:0x0204c45c
+
+src/auto/winBGscrolControl.c:
+    complete
+    .text       start:0x02046088 end:0x02046228
+    .data       start:0x0204d074 end:0x0204d086
+
+src/auto/panelOpenRoutine.c:
+    complete
+    .text       start:0x02042a9c end:0x02042c18
+    .data       start:0x0204c798 end:0x0204c7a9
+
+src/auto/MesWindowScrollIn.c:
+    complete
+    .text       start:0x02046f04 end:0x02047028
+    .data       start:0x0204d158 end:0x0204d16a
+
+src/auto/PutSelectIconInMes.c:
+    complete
+    .text       start:0x0204c1e0 end:0x0204c290
+    .data       start:0x0204d42c end:0x0204d43f
+
+src/auto/ReadAreaMapSiteMask.c:
+    complete
+    .text       start:0x020431f0 end:0x02043280
+    .data       start:0x0204c858 end:0x0204c86c
+
+src/auto/Sample_SeparateOfAfterBattle.c:
+    complete
+    .text       start:0x02040950 end:0x02040c20
+    .data       start:0x0204c570 end:0x0204c58d
+
+src/data/ov000_profpad_0204c44f.c:
+    complete
+    .data       start:0x0204c44f end:0x0204c450
 
 src/data/ov000_profpad_0204c55f.c:
     complete
@@ -745,53 +473,9 @@ src/data/ov000_profpad_0204c56e.c:
     complete
     .data       start:0x0204c56e end:0x0204c570
 
-src/data/ov000_profpad_0204c703.c:
+src/data/ov000_profpad_0204d071.c:
     complete
-    .data       start:0x0204c703 end:0x0204c704
-
-src/data/ov000_profpad_0204c769.c:
-    complete
-    .data       start:0x0204c769 end:0x0204c76c
-
-src/data/ov000_profpad_0204c737.c:
-    complete
-    .data       start:0x0204c737 end:0x0204c738
-
-src/data/ov000_profpad_0204d453.c:
-    complete
-    .data       start:0x0204d453 end:0x0204d454
-
-src/data/ov000_profpad_0204d30e.c:
-    complete
-    .data       start:0x0204d30e end:0x0204d310
-
-src/data/ov000_profpad_0204c5fd.c:
-    complete
-    .data       start:0x0204c5fd end:0x0204c600
-
-src/data/ov000_profpad_0204c985.c:
-    complete
-    .data       start:0x0204c985 end:0x0204c988
-
-src/data/ov000_profpad_0204c44f.c:
-    complete
-    .data       start:0x0204c44f end:0x0204c450
-
-src/data/ov000_profpad_0204d3be.c:
-    complete
-    .data       start:0x0204d3be end:0x0204d3c0
-
-src/data/ov000_profpad_0204d257.c:
-    complete
-    .data       start:0x0204d257 end:0x0204d258
-
-src/data/ov000_profpad_0204d273.c:
-    complete
-    .data       start:0x0204d273 end:0x0204d274
-
-src/data/ov000_profpad_0204c42d.c:
-    complete
-    .data       start:0x0204c42d end:0x0204c430
+    .data       start:0x0204d071 end:0x0204d074
 
 src/data/ov000_profpad_0204c746.c:
     complete
@@ -805,77 +489,21 @@ src/data/ov000_profpad_0204c4fb.c:
     complete
     .data       start:0x0204c4fb end:0x0204c4fc
 
-src/data/ov000_profpad_0204c6b3.c:
-    complete
-    .data       start:0x0204c6b3 end:0x0204c6b4
-
-src/data/ov000_profpad_0204c6c2.c:
-    complete
-    .data       start:0x0204c6c2 end:0x0204c6c4
-
-src/data/ov000_profpad_0204c4d2.c:
-    complete
-    .data       start:0x0204c4d2 end:0x0204c4d4
-
-src/data/ov000_profpad_0204c536.c:
-    complete
-    .data       start:0x0204c536 end:0x0204c538
-
 src/data/ov000_profpad_0204c62a.c:
     complete
     .data       start:0x0204c62a end:0x0204c62c
 
-src/data/ov000_profpad_0204c50f.c:
+src/data/ov000_profpad_0204cfdd.c:
     complete
-    .data       start:0x0204c50f end:0x0204c510
-
-src/data/ov000_profpad_0204d16a.c:
-    complete
-    .data       start:0x0204d16a end:0x0204d16c
-
-src/data/ov000_profpad_0204d43f.c:
-    complete
-    .data       start:0x0204d43f end:0x0204d440
-
-src/data/ov000_profpad_0204c7f6.c:
-    complete
-    .data       start:0x0204c7f6 end:0x0204c7f8
-
-src/data/ov000_profpad_0204c7df.c:
-    complete
-    .data       start:0x0204c7df end:0x0204c7e0
-
-src/data/ov000_profpad_0204c925.c:
-    complete
-    .data       start:0x0204c925 end:0x0204c928
+    .data       start:0x0204cfdd end:0x0204cfe0
 
 src/data/ov000_profpad_0204c615.c:
     complete
     .data       start:0x0204c615 end:0x0204c618
 
-src/data/ov000_profpad_0204c7be.c:
-    complete
-    .data       start:0x0204c7be end:0x0204c7c0
-
-src/data/ov000_profpad_0204c8d9.c:
-    complete
-    .data       start:0x0204c8d9 end:0x0204c8dc
-
-src/data/ov000_profpad_0204c89d.c:
-    complete
-    .data       start:0x0204c89d end:0x0204c8a0
-
 src/data/ov000_profpad_0204c911.c:
     complete
     .data       start:0x0204c911 end:0x0204c914
-
-src/data/ov000_profpad_0204c715.c:
-    complete
-    .data       start:0x0204c715 end:0x0204c718
-
-src/data/ov000_profpad_0204c58d.c:
-    complete
-    .data       start:0x0204c58d end:0x0204c590
 
 src/data/ov000_profpad_0204c683.c:
     complete
@@ -885,13 +513,45 @@ src/data/ov000_profpad_0204c546.c:
     complete
     .data       start:0x0204c546 end:0x0204c548
 
-src/data/ov000_profpad_0204d146.c:
+src/data/ov000_profpad_0204d049.c:
     complete
-    .data       start:0x0204d146 end:0x0204d148
+    .data       start:0x0204d049 end:0x0204d04c
 
-src/data/ov000_profpad_0204d11d.c:
+src/data/ov000_profpad_0204c677.c:
     complete
-    .data       start:0x0204d11d end:0x0204d120
+    .data       start:0x0204c677 end:0x0204c678
+
+src/data/ov000_profpad_0204c695.c:
+    complete
+    .data       start:0x0204c695 end:0x0204c698
+
+src/data/ov000_profpad_0204c925.c:
+    complete
+    .data       start:0x0204c925 end:0x0204c928
+
+src/data/ov000_profpad_0204c6b3.c:
+    complete
+    .data       start:0x0204c6b3 end:0x0204c6b4
+
+src/data/ov000_profpad_0204c737.c:
+    complete
+    .data       start:0x0204c737 end:0x0204c738
+
+src/data/ov000_profpad_0204d296.c:
+    complete
+    .data       start:0x0204d296 end:0x0204d298
+
+src/data/ov000_profpad_0204c42d.c:
+    complete
+    .data       start:0x0204c42d end:0x0204c430
+
+src/data/ov000_profpad_0204c8d9.c:
+    complete
+    .data       start:0x0204c8d9 end:0x0204c8dc
+
+src/data/ov000_profpad_0204c715.c:
+    complete
+    .data       start:0x0204c715 end:0x0204c718
 
 src/data/ov000_profpad_0204c8ff.c:
     complete
@@ -901,111 +561,470 @@ src/data/ov000_profpad_0204c729.c:
     complete
     .data       start:0x0204c729 end:0x0204c72c
 
-src/data/ov000_profpad_0204c6e3.c:
+src/data/ov000_profpad_0204c50f.c:
     complete
-    .data       start:0x0204c6e3 end:0x0204c6e4
+    .data       start:0x0204c50f end:0x0204c510
 
-src/data/ov000_profpad_0204d201.c:
+src/data/ov000_profpad_0204c7f6.c:
     complete
-    .data       start:0x0204d201 end:0x0204d204
+    .data       start:0x0204c7f6 end:0x0204c7f8
 
-src/data/ov000_profpad_0204c677.c:
+src/data/ov000_profpad_0204c89d.c:
     complete
-    .data       start:0x0204c677 end:0x0204c678
+    .data       start:0x0204c89d end:0x0204c8a0
 
-src/data/ov000_profpad_0204d296.c:
+src/data/ov000_profpad_0204d11d.c:
     complete
-    .data       start:0x0204d296 end:0x0204d298
+    .data       start:0x0204d11d end:0x0204d120
 
-src/data/ov000_profpad_0204c842.c:
+src/data/ov000_profpad_0204d1d2.c:
     complete
-    .data       start:0x0204c842 end:0x0204c844
+    .data       start:0x0204d1d2 end:0x0204d1d4
 
-src/data/ov000_profpad_0204c695.c:
+src/data/ov000_profpad_0204c81a.c:
     complete
-    .data       start:0x0204c695 end:0x0204c698
-
-src/data/ov000_profpad_0204c7a9.c:
-    complete
-    .data       start:0x0204c7a9 end:0x0204c7ac
+    .data       start:0x0204c81a end:0x0204c81c
 
 src/data/ov000_profpad_0204c642.c:
     complete
     .data       start:0x0204c642 end:0x0204c644
 
-src/auto/CheckTouchMesFrame.c:
+src/data/ov000_profpad_0204c82e.c:
     complete
-    .text       start:0x0204bb6c end:0x0204bbf0
-    .data       start:0x0204d3d4 end:0x0204d3e7
+    .data       start:0x0204c82e end:0x0204c830
+
+src/data/ov000_profpad_0204d273.c:
+    complete
+    .data       start:0x0204d273 end:0x0204d274
+
+src/data/ov000_profpad_0204d257.c:
+    complete
+    .data       start:0x0204d257 end:0x0204d258
+
+src/data/ov000_profpad_0204d42b.c:
+    complete
+    .data       start:0x0204d42b end:0x0204d42c
+
+src/data/ov000_profpad_0204d0e9.c:
+    complete
+    .data       start:0x0204d0e9 end:0x0204d0ec
+
+src/data/ov000_profpad_0204c8b6.c:
+    complete
+    .data       start:0x0204c8b6 end:0x0204c8b8
+
+src/data/ov000_profpad_0204c781.c:
+    complete
+    .data       start:0x0204c781 end:0x0204c784
+
+src/data/ov000_profpad_0204c6e3.c:
+    complete
+    .data       start:0x0204c6e3 end:0x0204c6e4
+
+src/data/ov000_profpad_0204c985.c:
+    complete
+    .data       start:0x0204c985 end:0x0204c988
+
+src/data/ov000_profpad_0204c842.c:
+    complete
+    .data       start:0x0204c842 end:0x0204c844
+
+src/data/ov000_profpad_0204c703.c:
+    complete
+    .data       start:0x0204c703 end:0x0204c704
+
+src/data/ov000_profpad_0204c769.c:
+    complete
+    .data       start:0x0204c769 end:0x0204c76c
+
+src/data/ov000_profpad_0204c6c2.c:
+    complete
+    .data       start:0x0204c6c2 end:0x0204c6c4
+
+src/data/ov000_profpad_0204c536.c:
+    complete
+    .data       start:0x0204c536 end:0x0204c538
+
+src/data/ov000_profpad_0204c7be.c:
+    complete
+    .data       start:0x0204c7be end:0x0204c7c0
+
+src/data/ov000_profpad_0204d107.c:
+    complete
+    .data       start:0x0204d107 end:0x0204d108
+
+src/data/ov000_profpad_0204c4d2.c:
+    complete
+    .data       start:0x0204c4d2 end:0x0204c4d4
+
+src/data/ov000_profpad_0204d201.c:
+    complete
+    .data       start:0x0204d201 end:0x0204d204
+
+src/data/ov000_profpad_0204c7df.c:
+    complete
+    .data       start:0x0204c7df end:0x0204c7e0
+
+src/data/ov000_profpad_0204c4b3.c:
+    complete
+    .data       start:0x0204c4b3 end:0x0204c4b4
+
+src/data/ov000_profpad_0204d17a.c:
+    complete
+    .data       start:0x0204d17a end:0x0204d17c
+
+src/data/ov000_profpad_0204d146.c:
+    complete
+    .data       start:0x0204d146 end:0x0204d148
+
+src/data/ov000_profpad_0204d086.c:
+    complete
+    .data       start:0x0204d086 end:0x0204d088
+
+src/data/ov000_profpad_0204c7a9.c:
+    complete
+    .data       start:0x0204c7a9 end:0x0204c7ac
+
+src/data/ov000_profpad_0204d16a.c:
+    complete
+    .data       start:0x0204d16a end:0x0204d16c
+
+src/data/ov000_profpad_0204d43f.c:
+    complete
+    .data       start:0x0204d43f end:0x0204d440
+
+src/data/ov000_profpad_0204c58d.c:
+    complete
+    .data       start:0x0204c58d end:0x0204c590
+
+src/auto/HBlankIntr.c:
+    complete
+    .text       start:0x02042704 end:0x02042754
+    .data       start:0x0204c754 end:0x0204c75f
+
+src/data/ov000_profpad_0204c75f.c:
+    complete
+    .data       start:0x0204c75f end:0x0204c760
+
+src/auto/GetOkFromParent.c:
+    complete
+    .text       start:0x02040154 end:0x02040190
+    .data       start:0x0204c45c end:0x0204c46c
+
+src/auto/GetOneLineDot.c:
+    complete
+    .text       start:0x0204bdf8 end:0x0204c130
+    .data       start:0x0204d40c end:0x0204d41a
+
+src/auto/DeleteMessageNextIcon.c:
+    complete
+    .text       start:0x0204aecc end:0x0204af34
+    .data       start:0x0204d3a8 end:0x0204d3be
+
+src/auto/CorrectData2PlayerVS.c:
+    complete
+    .text       start:0x0204157c end:0x0204193c
+    .data       start:0x0204c5e8 end:0x0204c5fd
+
+src/auto/getMessString.c:
+    complete
+    .text       start:0x0204a768 end:0x0204a7c0
+    .data       start:0x0204d340 end:0x0204d34e
+
+src/data/ov000_profpad_0204d41a.c:
+    complete
+    .data       start:0x0204d41a end:0x0204d41c
+
+src/data/ov000_profpad_0204d3be.c:
+    complete
+    .data       start:0x0204d3be end:0x0204d3c0
+
+src/data/ov000_profpad_0204c5fd.c:
+    complete
+    .data       start:0x0204c5fd end:0x0204c600
+
+src/data/ov000_profpad_0204d34e.c:
+    complete
+    .data       start:0x0204d34e end:0x0204d350
+
+src/auto/ChgNumIPLtoUseFont.c:
+    complete
+    .text       start:0x0204c290 end:0x0204c3b0
+    .data       start:0x0204d440 end:0x0204d453
+
+src/data/ov000_profpad_0204d453.c:
+    complete
+    .data       start:0x0204d453 end:0x0204d454
+
+src/auto/Sample_SetUp2PlayerVS.c:
+    complete
+    .text       start:0x02041028 end:0x0204157c
+    .data       start:0x0204c5d0 end:0x0204c5e6
+
+src/data/ov000_profpad_0204c5e6.c:
+    complete
+    .data       start:0x0204c5e6 end:0x0204c5e8
+
+src/auto/ReadFontheaderAndHaba.c:
+    complete
+    .text       start:0x020466cc end:0x02046828
+    .data       start:0x0204d0b8 end:0x0204d0ce
+
+src/auto/ClearBtlBgVramMap.c:
+    complete
+    .text       start:0x0204a4f4 end:0x0204a554
+    .data       start:0x0204d2fc end:0x0204d30e
+
+src/auto/getNameString.c:
+    complete
+    .text       start:0x0204a5e0 end:0x0204a630
+    .data       start:0x0204d320 end:0x0204d32e
+
+src/data/ov000_profpad_0204d0ce.c:
+    complete
+    .data       start:0x0204d0ce end:0x0204d0d0
+
+src/data/ov000_profpad_0204d30e.c:
+    complete
+    .data       start:0x0204d30e end:0x0204d310
+
+src/data/ov000_profpad_0204d32e.c:
+    complete
+    .data       start:0x0204d32e end:0x0204d330
+
+src/auto/PlayMovieRoutine.c:
+    complete
+    .text       start:0x02041f64 end:0x020420f8
+    .data       start:0x0204c644 end:0x0204c655
 
 src/auto/deleteUseStringStOne.c:
     complete
     .text       start:0x02049208 end:0x020493a8
     .data       start:0x0204d298 end:0x0204d2ad
 
-src/auto/MesFrameChrLoad.c:
-    complete
-    .text       start:0x02046228 end:0x020463ec
-    .data       start:0x0204d088 end:0x0204d098
-
-src/auto/PutMessageNextIcon.c:
-    complete
-    .text       start:0x0204ad70 end:0x0204aecc
-    .data       start:0x0204d394 end:0x0204d3a7
-
-src/auto/PutStringByObj.c:
-    complete
-    .text       start:0x020488d0 end:0x02048c64
-    .data       start:0x0204d218 end:0x0204d227
-
-src/auto/ReadOneString.c:
-    complete
-    .text       start:0x0204a630 end:0x0204a768
-    .data       start:0x0204d330 end:0x0204d33e
-
 src/auto/setStringToObj.c:
     complete
     .text       start:0x02048e60 end:0x020491c0
     .data       start:0x0204d274 end:0x0204d283
 
-src/auto/SetWindowPaletteDataToVram.c:
+src/data/ov000_profpad_0204c655.c:
     complete
-    .text       start:0x020469a4 end:0x02046a30
-    .data       start:0x0204d0ec end:0x0204d107
+    .data       start:0x0204c655 end:0x0204c658
+
+src/data/ov000_profpad_0204d2ad.c:
+    complete
+    .data       start:0x0204d2ad end:0x0204d2b0
+
+src/data/ov000_profpad_0204d283.c:
+    complete
+    .data       start:0x0204d283 end:0x0204d284
 
 src/auto/UpDateParamVSByChild.c:
     complete
     .text       start:0x02040314 end:0x020403c0
     .data       start:0x0204c484 end:0x0204c499
 
-src/data/ov000_profpad_0204d3e7.c:
+src/data/ov000_profpad_0204c499.c:
     complete
-    .data       start:0x0204d3e7 end:0x0204d3e8
+    .data       start:0x0204c499 end:0x0204c49c
 
-src/data/ov000_profpad_0204d2ad.c:
+src/auto/changeFrameUpDown.c:
     complete
-    .data       start:0x0204d2ad end:0x0204d2b0
+    .text       start:0x0204bbf0 end:0x0204bd2c
+    .data       start:0x0204d3e8 end:0x0204d3fa
+
+src/auto/ClearFrameInner.c:
+    complete
+    .text       start:0x0204656c end:0x020466cc
+    .data       start:0x0204d0a8 end:0x0204d0b8
+
+src/auto/PutMessageNextIcon.c:
+    complete
+    .text       start:0x0204ad70 end:0x0204aecc
+    .data       start:0x0204d394 end:0x0204d3a7
+
+src/data/ov000_profpad_0204d3fa.c:
+    complete
+    .data       start:0x0204d3fa end:0x0204d3fc
 
 src/data/ov000_profpad_0204d3a7.c:
     complete
     .data       start:0x0204d3a7 end:0x0204d3a8
 
-src/data/ov000_profpad_0204d227.c:
+src/auto/FaceReleaseInMessage.c:
     complete
-    .data       start:0x0204d227 end:0x0204d228
+    .text       start:0x0204aba4 end:0x0204ad10
+    .data       start:0x0204d364 end:0x0204d379
+
+src/auto/GetFilePosForSkana.c:
+    complete
+    .text       start:0x02042df4 end:0x02042f50
+    .data       start:0x0204c7f8 end:0x0204c80b
+
+src/auto/MesFrameChrLoad.c:
+    complete
+    .text       start:0x02046228 end:0x020463ec
+    .data       start:0x0204d088 end:0x0204d098
+
+src/data/ov000_profpad_0204d379.c:
+    complete
+    .data       start:0x0204d379 end:0x0204d37c
+
+src/data/ov000_profpad_0204c80b.c:
+    complete
+    .data       start:0x0204c80b end:0x0204c80c
+
+src/auto/CheckTouchMesFrame.c:
+    complete
+    .text       start:0x0204bb6c end:0x0204bbf0
+    .data       start:0x0204d3d4 end:0x0204d3e7
+
+src/auto/ReadOneString.c:
+    complete
+    .text       start:0x0204a630 end:0x0204a768
+    .data       start:0x0204d330 end:0x0204d33e
+
+src/auto/EndMessageScreenForDS.c:
+    complete
+    .text       start:0x02045b2c end:0x02045d8c
+    .data       start:0x0204cff8 end:0x0204d00e
+
+src/data/ov000_profpad_0204d3e7.c:
+    complete
+    .data       start:0x0204d3e7 end:0x0204d3e8
 
 src/data/ov000_profpad_0204d33e.c:
     complete
     .data       start:0x0204d33e end:0x0204d340
 
-src/data/ov000_profpad_0204d283.c:
+src/data/ov000_profpad_0204d00e.c:
     complete
-    .data       start:0x0204d283 end:0x0204d284
+    .data       start:0x0204d00e end:0x0204d010
 
-src/data/ov000_profpad_0204d107.c:
+src/auto/PutStringByObj.c:
     complete
-    .data       start:0x0204d107 end:0x0204d108
+    .text       start:0x020488d0 end:0x02048c64
+    .data       start:0x0204d218 end:0x0204d227
 
-src/data/ov000_profpad_0204c499.c:
+src/data/ov000_profpad_0204d227.c:
     complete
-    .data       start:0x0204c499 end:0x0204c49c
+    .data       start:0x0204d227 end:0x0204d228
+
+src/auto/setOneMojiChr.c:
+    complete
+    .text       start:0x02049e10 end:0x0204a014
+    .data       start:0x0204d2c0 end:0x0204d2ce
+
+src/data/ov000_profpad_0204d2ce.c:
+    complete
+    .data       start:0x0204d2ce end:0x0204d2d0
+
+src/auto/InitMessageScreenForDS.c:
+    complete
+    .text       start:0x020454ac end:0x02045b2c
+    .data       start:0x0204cfe0 end:0x0204cff7
+
+src/data/ov000_profpad_0204cff7.c:
+    complete
+    .data       start:0x0204cff7 end:0x0204cff8
+
+src/auto/OverLayControl.c:
+    complete
+    .text       start:0x0203e55c end:0x0203ffcc
+    .data       start:0x0204c430 end:0x0204c43f
+
+src/data/ov000_profpad_0204c43f.c:
+    complete
+    .data       start:0x0204c43f end:0x0204c440
+
+src/auto/RestoreLoadGameData.c:
+    complete
+    .text       start:0x02043ed0 end:0x020447a4
+    .data       start:0x0204c8dc end:0x0204c8f0
+
+src/auto/putOneSomeFrame.c:
+    complete
+    .text       start:0x020463ec end:0x0204656c
+    .data       start:0x0204d098 end:0x0204d0a8
+
+src/auto/PutMessageEnd.c:
+    complete
+    .text       start:0x020471cc end:0x020475cc
+    .data       start:0x0204d17c end:0x0204d18a
+
+src/auto/setOneMojiChr1_x.c:
+    complete
+    .text       start:0x0204a014 end:0x0204a3d8
+    .data       start:0x0204d2d0 end:0x0204d2e1
+
+src/data/ov000_profpad_0204d18a.c:
+    complete
+    .data       start:0x0204d18a end:0x0204d18c
+
+src/data/ov000_profpad_0204d2e1.c:
+    complete
+    .data       start:0x0204d2e1 end:0x0204d2e4
+
+src/auto/func_ov000_02042670.cpp:
+    complete
+    .text       start:0x02042670 end:0x02042704
+    .data       start:0x0204c748 end:0x0204c753
+
+src/auto/UpDateParamVSByParent.c:
+    complete
+    .text       start:0x02040190 end:0x02040314
+    .data       start:0x0204c46c end:0x0204c484
+
+src/auto/DeleteFrameMes.c:
+    complete
+    .text       start:0x02046dd8 end:0x02046f04
+    .data       start:0x0204d148 end:0x0204d158
+
+src/auto/FaceSetInMessage.c:
+    complete
+    .text       start:0x0204a7c0 end:0x0204aba4
+    .data       start:0x0204d350 end:0x0204d364
+
+src/auto/GetCompressDataForRetry.c:
+    complete
+    .text       start:0x020448dc end:0x02044df4
+    .data       start:0x0204c93c end:0x0204c954
+
+src/auto/GetSaveGameData.c:
+    complete
+    .text       start:0x02043280 end:0x02043c3c
+    .data       start:0x0204c86c end:0x0204c87c
+
+src/auto/GetUncompressDataForRetry.c:
+    complete
+    .text       start:0x02044df4 end:0x02045358
+    .data       start:0x0204c954 end:0x0204c970
+
+src/auto/MessageRectChange.c:
+    complete
+    .text       start:0x020477c8 end:0x020479c4
+    .data       start:0x0204d1a8 end:0x0204d1bc
+
+src/auto/MessageRectChangeForInShip.c:
+    complete
+    .text       start:0x020475cc end:0x020477c8
+    .data       start:0x0204d18c end:0x0204d1a8
+
+src/auto/StringToChrData.c:
+    complete
+    .text       start:0x020493a8 end:0x02049e10
+    .data       start:0x0204d2b0 end:0x0204d2c0
+
+src/auto/SyncPutMessageOneCharONE.c:
+    complete
+    .text       start:0x02047aa0 end:0x020487b4
+    .data       start:0x0204d1d4 end:0x0204d1f0
+
+src/auto/MessageCodeControl.c:
+    complete
+    .text       start:0x0204af34 end:0x0204bb6c
+    .data       start:0x0204d3c0 end:0x0204d3d4
+
+src/data/ov000_data_0204d454.c:
+    complete
+    .data       start:0x0204d454 end:0x0204d460

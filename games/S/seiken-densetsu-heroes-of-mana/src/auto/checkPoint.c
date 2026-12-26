@@ -8,7 +8,7 @@ typedef struct {
     u16 k;
 } Pt;
 
-extern void func_02010e68(void *src, void *dst, u32 size);
+extern void MIi_CpuCopy16(void *src, void *dst, u32 size);
 
 static inline u32 isSet(u8 *g, s32 x, s32 y) {
     u32 m = 0xf;
@@ -55,7 +55,7 @@ void checkPoint(u8 *g, Pt *L, s32 *cntp) {
         } while (isSet(g, L[i].x, L[i].y));
         *cntp = *cntp - i;
         if (*cntp != 0) {
-            func_02010e68(L + i, L, *cntp * 4);
+            MIi_CpuCopy16(L + i, L, *cntp * 4);
         }
         return;
     }
@@ -68,7 +68,7 @@ void checkPoint(u8 *g, Pt *L, s32 *cntp) {
                 end--;
                 *cntp = *cntp - 1;
                 if (*cntp != 0) {
-                    func_02010e68(L + 1, L, *cntp * 4);
+                    MIi_CpuCopy16(L + 1, L, *cntp * 4);
                 }
             }
             if (y != 0) {
@@ -121,7 +121,7 @@ void checkPoint(u8 *g, Pt *L, s32 *cntp) {
                 end--;
                 *cntp = *cntp - 1;
                 if (*cntp != 0) {
-                    func_02010e68(L + 1, L, *cntp * 4);
+                    MIi_CpuCopy16(L + 1, L, *cntp * 4);
                 }
             }
             if (y != 0) {

@@ -10,12 +10,12 @@ typedef struct Arc {
 } Arc;
 
 extern u8 func_020059a8;
-s32 func_02012210(Arc *, u32);
+s32 SND_GetWaveDataAddress(Arc *, u32);
 s32 func_02012290(Arc *);
-s32 func_02005640(s32, s32, void *, Arc *, u32);
+s32 NNS_SndHeapAlloc(s32, s32, void *, Arc *, u32);
 s32 func_02004ea0(s32, s32, s32, s32);
-void func_0200f03c(s32, s32);
-void func_02012258(Arc *, u32, s32);
+void DC_StoreRange(s32, s32);
+void SND_SetWaveDataAddress(Arc *, u32, s32);
 
 s32 func_020058c8(Arc *arc, u32 idx, s32 src, s32 heap) {
     s32 len;
@@ -23,7 +23,7 @@ s32 func_020058c8(Arc *arc, u32 idx, s32 src, s32 heap) {
     s32 buf;
     u32 last;
     u32 *e;
-    if (func_02012210(arc, idx) != 0) {
+    if (SND_GetWaveDataAddress(arc, idx) != 0) {
         return 1;
     }
     last  = func_02012290(arc);
@@ -33,14 +33,14 @@ s32 func_020058c8(Arc *arc, u32 idx, s32 src, s32 heap) {
     if (heap == 0) {
         return 0;
     }
-    buf = func_02005640(heap, len + 0x20, &func_020059a8, arc, idx);
+    buf = NNS_SndHeapAlloc(heap, len + 0x20, &func_020059a8, arc, idx);
     if (buf == 0) {
         return 0;
     }
     if (len != func_02004ea0(src, buf, len, start)) {
         return 0;
     }
-    func_0200f03c(buf, len);
-    func_02012258(arc, idx, buf);
+    DC_StoreRange(buf, len);
+    SND_SetWaveDataAddress(arc, idx, buf);
     return 1;
 }

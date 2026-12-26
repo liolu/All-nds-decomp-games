@@ -1,3 +1,19 @@
     .text       start:0x020cb260 end:0x020cc234 kind:code align:32
     .ctor       start:0x020cc234 end:0x020cc234 kind:rodata align:4
     .bss        start:0x020cc240 end:0x020cc240 kind:bss align:32
+
+src/auto/func_ov097_020cb430.c:
+    complete
+    .text       start:0x020cb430 end:0x020cb480
+
+src/auto/func_ov097_020cb260.c:
+    complete
+    .text       start:0x020cb260 end:0x020cb3b8
+
+src/auto/func_ov097_020cb3b8.c:
+    complete
+    .text       start:0x020cb3b8 end:0x020cb430
+
+src/auto/func_ov097_020cb480.c:
+    complete
+    .text       start:0x020cb480 end:0x020cc234

@@ -9,7 +9,7 @@ s32 func_ov123_02083490(void *, s32);               /* extern */
 void *func_ov123_020869d8();                        /* extern */
 s32 func_ov123_02086c60(void *, s32, s16);          /* extern */
 M2C_UNK func_ov123_02095490(void *);                /* extern */
-M2C_UNK func_02023c00(void *, M2C_UNK, M2C_UNK);           /* extern */
+M2C_UNK memset(void *, M2C_UNK, M2C_UNK);           /* extern */
 
 s32 func_ov123_020867b4(void *arg0, s32 *arg1, s32 arg2, s16 arg3) {
     void *sp0;
@@ -22,7 +22,7 @@ s32 func_ov123_020867b4(void *arg0, s32 *arg1, s32 arg2, s16 arg3) {
     temp_r0 = func_ov123_020869d8();
     sp0     = temp_r0;
     if (temp_r0 != NULL) {
-        func_02023c00(temp_r0, 0, 0xA0);
+        memset(temp_r0, 0, 0xA0);
         M2C_FIELD(sp0, s32 *, 0)    = arg2;
         M2C_FIELD(sp0, s16 *, 4)    = arg3;
         M2C_FIELD(sp0, void **, 8)  = arg0;

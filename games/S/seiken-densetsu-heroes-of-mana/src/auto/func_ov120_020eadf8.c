@@ -27,7 +27,7 @@ extern void func_ov120_020e7304(s32, s32, s32, s32);
 extern void func_ov120_020ec290(s32, s32, s32, s32);
 extern s32 func_ov120_020e8700(s32);
 extern void func_ov120_020e7514(s32, s32, s32, s32, s32, s32, s32, s32);
-extern void func_ov120_020edfc4(void *);
+extern void func_ov120_020e9018(void *);
 extern void func_ov120_020e7294(s32, s32);
 
 static inline void GetPos(const Ent *oam, u32 *x, u32 *y) {

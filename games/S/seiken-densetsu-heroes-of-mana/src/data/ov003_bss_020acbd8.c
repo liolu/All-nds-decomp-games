@@ -3,4 +3,3 @@
 
 u32 data_ov003_020acbd8[1];
 u32 data_ov003_020acbdc[5];
-u32 data_ov003_020acbf0[12];

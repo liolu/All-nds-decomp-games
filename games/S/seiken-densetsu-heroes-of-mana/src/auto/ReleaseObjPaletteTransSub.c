@@ -6,16 +6,16 @@ typedef struct Pal {
     u32 flags;
     struct Pal *next;
 } Pal;
-extern void func_0200f8d4(s32, s32, void *);
+extern void OS_FreeToHeap(s32, s32, void *);
 void ReleaseObjPaletteTransSub(Pal *p) {
     if (p != 0) {
         ReleaseObjPaletteTransSub(p->next);
         if ((p->flags >> 31) && p->buf != 0) {
-            func_0200f8d4(0, -1, p->buf);
+            OS_FreeToHeap(0, -1, p->buf);
             p->buf = 0;
         }
         if (p != 0) {
-            func_0200f8d4(0, -1, p);
+            OS_FreeToHeap(0, -1, p);
         }
     }
 }

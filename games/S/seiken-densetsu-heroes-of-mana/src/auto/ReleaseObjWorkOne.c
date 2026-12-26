@@ -7,7 +7,7 @@ typedef struct {
 } Mgr;
 extern Mgr *data_ov000_0204d468;
 void ClearObjGraData(void *);
-void func_02010e50(s32, void *, s32);
+void MIi_CpuClear16(s32, void *, s32);
 void CancelTransTex2Vram(void *);
 
 void ReleaseObjWorkOne(u8 *obj) {
@@ -16,7 +16,7 @@ void ReleaseObjWorkOne(u8 *obj) {
         m->cur = 0;
     }
     ClearObjGraData(obj);
-    func_02010e50(0, obj, 0x110);
+    MIi_CpuClear16(0, obj, 0x110);
     *(s32 *) (obj + 0xb4) = -1;
     *(s32 *) (obj + 0xb8) = -1;
     CancelTransTex2Vram(obj);

@@ -43,7 +43,7 @@ typedef struct Game {
 } Game;
 
 void *func_0200f948(s32, s32, s32);
-void func_02010e50(u16, void *, u32);
+void MIi_CpuClear16(u16, void *, u32);
 Pat *getNewPattern(u16, s32);
 Cell *getNewPatternPalette(u16, s32);
 Pat *SearchObjPat(u16, s32);
@@ -53,7 +53,7 @@ extern Game *data_ov000_0204d468;
 
 void SetHitMarkTexAndPal(void) {
     HitMark *h = func_0200f948(0, -1, 0x110);
-    func_02010e50(0, h, 0x110);
+    MIi_CpuClear16(0, h, 0x110);
     h->fca = 0;
     h->f1a = 0;
     h->f1c = h->fca;

@@ -1,7 +1,7 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-s32 func_0201b3f8(M2C_UNK *);                      /* extern */
+s32 WM_StartParent(M2C_UNK *);                      /* extern */
 M2C_UNK WH_SetError();                      /* extern */
 extern M2C_UNK data_ov003_020aa078;
 extern M2C_UNK data_ov003_020b22e0;
@@ -12,7 +12,7 @@ s32 WH_StateInStartParent(void) {
 
     if ((u32) (M2C_FIELD(&data_ov003_020b22e0, s32 *, 0x10) - 4) <= 2U) {
         var_r0 = 1;
-    } else if (func_0201b3f8(&WH_StateOutStartParent) != 2) {
+    } else if (WM_StartParent(&WH_StateOutStartParent) != 2) {
         WH_SetError();
         var_r0 = 0;
     } else {

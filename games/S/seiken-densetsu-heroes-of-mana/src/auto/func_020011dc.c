@@ -3,7 +3,7 @@
 M2C_UNK func_020013ac();
 s32 func_02001598(M2C_UNK, s32 *);
 void *func_0200f948(M2C_UNK, M2C_UNK, s32);
-M2C_UNK func_02010e50(M2C_UNK, void *, s32);
+M2C_UNK MIi_CpuClear16(M2C_UNK, void *, s32);
 extern s32 data_02038534;
 extern void *data_02038538;
 
@@ -21,13 +21,13 @@ void func_020011dc(void) {
     M2C_FIELD(data_02038538, s32 *, 0x14)   = func_02001598(5, &sp0);
     M2C_FIELD(data_02038538, u32 *, 0x20)   = (u32) ((u32) (sp0 - 8) >> 3);
     M2C_FIELD(data_02038538, void **, 0x24) = func_0200f948(0, -1, 0x11E0);
-    func_02010e50(0, M2C_FIELD(data_02038538, void **, 0x24), 0x11E0);
+    MIi_CpuClear16(0, M2C_FIELD(data_02038538, void **, 0x24), 0x11E0);
     M2C_FIELD(data_02038538, void **, 0x28) = func_0200f948(0, -1, 0xB40);
-    func_02010e50(0, M2C_FIELD(data_02038538, void **, 0x28), 0xB40);
+    MIi_CpuClear16(0, M2C_FIELD(data_02038538, void **, 0x28), 0xB40);
     M2C_FIELD(data_02038538, void **, 0x2C) = func_0200f948(0, -1, 0x113C);
-    func_02010e50(0, M2C_FIELD(data_02038538, void **, 0x2C), 0x113C);
+    MIi_CpuClear16(0, M2C_FIELD(data_02038538, void **, 0x2C), 0x113C);
     M2C_FIELD(data_02038538, void **, 0x30) = func_0200f948(0, -1, 0x14);
-    func_02010e50(0, M2C_FIELD(data_02038538, void **, 0x30), 0x14);
+    MIi_CpuClear16(0, M2C_FIELD(data_02038538, void **, 0x30), 0x14);
     temp_r0                             = M2C_FIELD(data_02038538, void **, 0x2C);
     M2C_FIELD(temp_r0, s32 *, 0x108C)   = (s32) ((M2C_FIELD(temp_r0, s32 *, 0x108C) & ~7) | 2);
     temp_r0_2                           = M2C_FIELD(data_02038538, void **, 0x2C);

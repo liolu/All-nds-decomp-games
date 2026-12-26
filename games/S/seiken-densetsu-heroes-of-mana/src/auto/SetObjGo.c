@@ -35,7 +35,7 @@ typedef struct {
     W8 *w8p;
 } O;
 s32 GetKisekiTable(u32, s32, s32, s32, s32, s32);
-void func_0200f8d4(s32, s32, s32);
+void OS_FreeToHeap(s32, s32, s32);
 void ObjAZtoAreaAZ(s32 *, s32 *);
 extern u8 *data_ov000_0204d468;
 
@@ -56,7 +56,7 @@ s32 SetObjGo(O *o) {
     h = o->heap;
     if (h != 0) {
         if (h != 0) {
-            func_0200f8d4(0, -1, h);
+            OS_FreeToHeap(0, -1, h);
             o->heap = 0;
         }
         o->hc8  = 0;

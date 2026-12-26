@@ -36,7 +36,7 @@ extern PalWork *data_ov000_0204d46c;
 extern u8 data_ov003_020a1e20[];
 
 s32 SearchCanUseObjPalNo(s32 a, u16 b);
-void func_02010e68(const void *src, void *dst, u32 size);
+void MIi_CpuCopy16(const void *src, void *dst, u32 size);
 
 void SetWirelessIconPal(s32 i) {
     s32 pal;
@@ -52,9 +52,9 @@ void SetWirelessIconPal(s32 i) {
         off                           = i * 0x4b0;
         *(u16 *) (off + (s32) data_ov000_0204d46c + 0x602) |= 1 << pal;
         if (((PalWork *) ((u8 *) data_ov000_0204d46c + off))->vram == 1) {
-            func_02010e68(data_ov003_020a1e20, ((PalWork *) ((u8 *) data_ov000_0204d46c + off))->ptr + pal * 32, 0x20);
+            MIi_CpuCopy16(data_ov003_020a1e20, ((PalWork *) ((u8 *) data_ov000_0204d46c + off))->ptr + pal * 32, 0x20);
         } else {
-            func_02010e68(data_ov003_020a1e20, (u8 *) data_ov000_0204d46c + 0x368 + off + pal * 32, 0x20);
+            MIi_CpuCopy16(data_ov003_020a1e20, (u8 *) data_ov000_0204d46c + 0x368 + off + pal * 32, 0x20);
         }
     }
 }

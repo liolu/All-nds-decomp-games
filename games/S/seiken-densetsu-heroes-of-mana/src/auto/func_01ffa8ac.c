@@ -8,7 +8,7 @@ asm void func_01ffa8ac(void) {
     ldr r11, [sp, #0x0]
     add r4, r4, r9
     add r5, r5, r9
-L_01ffa888:
+L_01ffa8c8:
     ldrh r6, [r4], #0x2
     ldrh r8, [r4, #0x4]
     ldr r7, [r4], #0xfe
@@ -18,7 +18,7 @@ L_01ffa888:
     orr r7, r7, r8, lsl #0x10
     stmia r5, {r6, r7}
     add r5, r5, #0x100
-    bne L_01ffa888
+    bne L_01ffa8c8
     ldr r4, [sp, #0x8]
     ldr r5, [r0, #-0x4]
     add r4, r4, ip
@@ -27,7 +27,7 @@ L_01ffa888:
     add r4, r4, r9
     add r5, r5, r9
     mov r11, r11, lsr #0x1
-L_01ffa8d0:
+L_01ffa910:
     ldrh r6, [r4], #0x2
     ldrh r8, [r4, #0x4]
     ldr r7, [r4], #0xfe
@@ -37,7 +37,7 @@ L_01ffa8d0:
     orr r7, r7, r8, lsl #0x10
     stmia r5, {r6, r7}
     add r5, r5, #0x100
-    bne L_01ffa8d0
+    bne L_01ffa910
     ldmfd sp!, {r11, ip, pc}
 }
 // clang-format on

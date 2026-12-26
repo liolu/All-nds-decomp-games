@@ -21,7 +21,7 @@ s32 func_02010560(void);
 void func_02010574(s32);
 void func_ov123_020637c4(s32, s32, s32);
 void func_ov123_020635ac(s32);
-void func_0200f020(void *, u32);
+void DC_InvalidateRange(void *, u32);
 s32 func_0201b130(void *, Buf *);
 void func_ov123_02062ddc(void);
 
@@ -47,7 +47,7 @@ s32 func_ov123_0206424c(s32 a, s32 b, s32 c) {
             return 1;
         case 3:
             func_ov123_020637c4(a, b, c);
-            func_0200f020(data_ov123_020da660->buf.p, data_ov123_020da660->buf.sz);
+            DC_InvalidateRange(data_ov123_020da660->buf.p, data_ov123_020da660->buf.sz);
             data_ov123_020da660->cnt++;
             switch (func_0201b130(func_ov123_02062ddc, &data_ov123_020da660->buf)) {
                 case 2:

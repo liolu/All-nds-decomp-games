@@ -27,7 +27,7 @@ typedef struct {
 void AddIconPutSt(Icon *, s32);
 void AddObjForCom(void *, u16, u16, s32, s32, u16);
 s32 GetRnd(void);
-void func_02010e50(s32, void *, s32);
+void MIi_CpuClear16(s32, void *, s32);
 Icon *func_0200f948(s32, s32, s32);
 
 Icon *SetStatusIcon(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 i, s32 j) {
@@ -36,7 +36,7 @@ Icon *SetStatusIcon(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 
     s32 r;
 
     o = func_0200f948(0, -1, 0x80);
-    func_02010e50(0, o, 0x80);
+    MIi_CpuClear16(0, o, 0x80);
     o->f0  = c;
     o->f4  = d;
     o->b8  = 0x10;

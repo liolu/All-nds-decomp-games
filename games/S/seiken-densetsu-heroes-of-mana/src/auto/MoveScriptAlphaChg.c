@@ -21,7 +21,7 @@ typedef struct G {
 } G;
 
 void FinishScriptAlpha(S *);
-s32 func_0202fa9c(s32, u32);
+s32 _s32_div_f(s32, u32);
 extern G *data_ov000_0204d46c;
 
 void MoveScriptAlphaChg(S *s) {
@@ -43,7 +43,7 @@ void MoveScriptAlphaChg(S *s) {
                 hi     = s->hi;
                 lo     = s->lo;
                 hi -= lo;
-                s->col = func_0202fa9c(hi * v, s->tgt) + lo;
+                s->col = _s32_div_f(hi * v, s->tgt) + lo;
             }
         }
     }

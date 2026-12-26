@@ -1,7 +1,7 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-M2C_UNK func_02011008(s32, s32, u32);                 /* extern */
+M2C_UNK MI_CpuCopy8(s32, s32, u32);                 /* extern */
 M2C_UNK func_ov123_02068be0(u32, M2C_UNK);          /* extern */
 s32 func_ov123_02068d20(u32 *, M2C_UNK);            /* extern */
 
@@ -21,7 +21,7 @@ loop_1:
     if (sp0 > var_r6) {
         sp0 = var_r6;
     }
-    func_02011008(temp_r0, var_r7, sp0);
+    MI_CpuCopy8(temp_r0, var_r7, sp0);
     func_ov123_02068be0(sp0, arg2);
     var_r6 -= sp0;
     var_r7 += sp0;

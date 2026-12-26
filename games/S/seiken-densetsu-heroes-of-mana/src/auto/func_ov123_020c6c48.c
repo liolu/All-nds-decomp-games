@@ -12,8 +12,8 @@ typedef struct Pl {
 } Pl;
 extern Pl *data_ov123_020dfc14;
 extern N *func_ov123_020c5058(int);
-extern int func_0200cc6c(int);
-extern void func_0200ccb4(int);
+extern int OS_DisableIrqMask(int);
+extern void OS_EnableIrqMask(int);
 extern void func_ov123_020c6968(N *, N *);
 extern void func_02010910(void);
 
@@ -27,7 +27,7 @@ N *func_ov123_020c6c48(int idx, int sz, int dir, int *out) {
     n     = func_ov123_020c5058(*(int *) ((char *) data_ov123_020dfc14 + off + 0x19c));
     len   = (sz + 3 & ~3) >> 2;
     n->ha = len;
-    irq   = func_0200cc6c(1);
+    irq   = OS_DisableIrqMask(1);
     if (dir != 0) {
         p = (N *) ((char *) &data_ov123_020dfc14[idx] + 0x180);
         if (p != (N *) ((char *) &data_ov123_020dfc14[idx] + 0x18c)) {
@@ -64,6 +64,6 @@ N *func_ov123_020c6c48(int idx, int sz, int dir, int *out) {
         }
     }
     *out = n->h8;
-    func_0200ccb4(irq);
+    OS_EnableIrqMask(irq);
     return n;
 }

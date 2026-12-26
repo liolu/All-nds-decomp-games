@@ -12,7 +12,7 @@ typedef struct T {
 extern S data_ov116_020e22a8;
 extern T data_ov116_020e2288;
 extern void *func_0200f948(u32, s32, s32);
-extern void func_0200f8d4(u32, s32, void *);
+extern void OS_FreeToHeap(u32, s32, void *);
 s32 func_ov116_020dd188(void) {
     s32 i;
     for (i = 0; i < 3; i++) {
@@ -22,7 +22,7 @@ s32 func_ov116_020dd188(void) {
     } else {
         for (i = 0; i < 3; i++) {
             if (data_ov116_020e22a8.buf[i] != 0) {
-                func_0200f8d4(0, -1, data_ov116_020e22a8.buf[i]);
+                OS_FreeToHeap(0, -1, data_ov116_020e22a8.buf[i]);
             }
         }
         return 0;

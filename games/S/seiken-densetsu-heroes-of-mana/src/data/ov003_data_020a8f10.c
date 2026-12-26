@@ -69,7 +69,6 @@ extern u8 func_ov095_020cb5d8[];
 extern u8 func_ov096_020cb4d0[];
 extern u8 func_ov097_020cb480[];
 extern u8 func_ov105_020cb5a4[];
-
 u32 data_ov003_020a8f10[102] = {
     (u32) &func_ov005_020cb278, (u32) &func_ov006_020cb2b8, (u32) &func_ov007_020cbaf4, (u32) &func_ov008_020cb730,
     (u32) &func_ov009_020cb804, (u32) &func_ov010_020cba6c, (u32) &func_ov011_020cba78, (u32) &func_ov012_020cb720,

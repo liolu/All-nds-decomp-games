@@ -56,7 +56,7 @@ Ship *GetShipAooSt(s32);
 s32 CheckCanTargetting(Un *);
 s32 checkCanSeeUnitByUser(Un *);
 s32 CheckAreaMapMaskForEnemy(s32, s32);
-s32 func_02008fd4(s32);
+s32 FX_Sqrt(s32);
 
 s32 is_thereEnemyInSite(Un *self, u32 side) {
     Un *p;
@@ -141,7 +141,7 @@ s32 is_thereEnemyInSite(Un *self, u32 side) {
         if (r != 1) {
             continue;
         }
-        d = func_02008fd4(((p->x - self->x) * (p->x - self->x) + (p->y - self->y) * (p->y - self->y)) << 12);
+        d = FX_Sqrt(((p->x - self->x) * (p->x - self->x) + (p->y - self->y) * (p->y - self->y)) << 12);
         if ((p->w70 & self->w6c) == 0) {
             d += 0x64000;
         }

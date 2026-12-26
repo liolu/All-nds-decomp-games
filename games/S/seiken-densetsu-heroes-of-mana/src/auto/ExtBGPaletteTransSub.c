@@ -8,19 +8,19 @@ typedef struct Pal {
     u32 own : 1;
     struct Pal *next;
 } Pal;
-void func_0200bcc8(void *, u32, u32);
-void func_0200f8d4(s32, s32, void *);
+void GX_LoadBGExtPltt(void *, u32, u32);
+void OS_FreeToHeap(s32, s32, void *);
 
 void ExtBGPaletteTransSub(Pal *p) {
     if (p != 0) {
         ExtBGPaletteTransSub(p->next);
-        func_0200bcc8(p->data, p->dst, p->size);
+        GX_LoadBGExtPltt(p->data, p->dst, p->size);
         if (p->own != 0 && p->data != 0) {
-            func_0200f8d4(0, -1, p->data);
+            OS_FreeToHeap(0, -1, p->data);
             p->data = 0;
         }
         if (p != 0) {
-            func_0200f8d4(0, -1, p);
+            OS_FreeToHeap(0, -1, p);
         }
     }
 }

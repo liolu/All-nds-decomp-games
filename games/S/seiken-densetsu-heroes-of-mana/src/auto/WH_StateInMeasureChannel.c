@@ -3,12 +3,12 @@
 extern void WH_ChangeSysState(s32);
 extern void WH_SetError(s32);
 extern s32 WHi_MeasureChannel(void *, u16);
-extern u16 func_0201aae0(void);
+extern u16 WM_GetAllowedChannel(void);
 extern u8 WH_StateOutMeasureChannel[];
 
 u16 WH_StateInMeasureChannel(u16 ch) {
     u16 ret;
-    u16 mask = func_0201aae0();
+    u16 mask = WM_GetAllowedChannel();
     if (mask == 0x8000) {
         WH_SetError(3);
         WH_ChangeSysState(9);

@@ -33,15 +33,15 @@ typedef struct {
 
 extern Glob data_ov003_020aa920;
 
-M2C_UNK func_0200efec(void);
-M2C_UNK func_0200c994(void);
-M2C_UNK func_0200c778(void);
-M2C_UNK func_0200c7c0(void);
-M2C_UNK func_0200c6ac(void);
-M2C_UNK func_0200c830(void *, s32, s32);
-M2C_UNK func_0200c704(void *, s32, s32);
+M2C_UNK DC_FlushAll(void);
+M2C_UNK GX_BeginLoadTex(void);
+M2C_UNK GX_BeginLoadTexPltt(void);
+M2C_UNK GX_EndLoadTex(void);
+M2C_UNK GX_EndLoadTexPltt(void);
+M2C_UNK GX_LoadTex(void *, s32, s32);
+M2C_UNK GX_LoadTexPltt(void *, s32, s32);
 s32 GetTexArea(s32);
-M2C_UNK func_0200f8d4(s32, s32, void *);
+M2C_UNK OS_FreeToHeap(s32, s32, void *);
 void *ReadAnaFile(s32, AnaReq *, s32 *);
 s32 SearchTexPalMap(s32);
 M2C_UNK VBlankIntrWaitInGame(void);
@@ -78,14 +78,14 @@ void SetVRamFor3D(Obj *o) {
         req.c = o->id;
         buf   = ReadAnaFile(3, &req, &size);
         VBlankIntrWaitInGame();
-        func_0200efec();
-        func_0200c994();
+        DC_FlushAll();
+        GX_BeginLoadTex();
         o->tex     = size;
         o->texArea = GetTexArea(size);
-        func_0200c830(buf, o->texArea, size);
-        func_0200c7c0();
+        GX_LoadTex(buf, o->texArea, size);
+        GX_EndLoadTex();
         if (buf != 0) {
-            func_0200f8d4(0, -1, buf);
+            OS_FreeToHeap(0, -1, buf);
         }
         data_ov003_020aa920.cfg->sub->x8 = o->texArea;
     }
@@ -94,15 +94,15 @@ void SetVRamFor3D(Obj *o) {
         req.c = o->id;
         buf   = ReadAnaFile(3, &req, &size);
         VBlankIntrWaitInGame();
-        func_0200efec();
-        func_0200c778();
+        DC_FlushAll();
+        GX_BeginLoadTexPltt();
         *data_ov003_020aa920.cfg->palp = (s32 *) SearchTexPalMap((size + 0x1f) / 32);
         o->pal                         = (s32) *data_ov003_020aa920.cfg->palp;
         o->palCnt                      = (size + 0x1f) / 32;
-        func_0200c704(buf, (s32) *data_ov003_020aa920.cfg->palp, size);
-        func_0200c6ac();
+        GX_LoadTexPltt(buf, (s32) *data_ov003_020aa920.cfg->palp, size);
+        GX_EndLoadTexPltt();
         if (buf != 0) {
-            func_0200f8d4(0, -1, buf);
+            OS_FreeToHeap(0, -1, buf);
         }
     }
 }

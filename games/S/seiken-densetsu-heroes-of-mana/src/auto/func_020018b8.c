@@ -38,7 +38,7 @@ typedef struct {
 
 extern Sys *data_02038538;
 extern u32 data_02038534;
-void func_02010e50(u16 v, void *dst, u32 size);
+void MIi_CpuClear16(u16 v, void *dst, u32 size);
 
 void func_020018b8(void) {
     int i, j;
@@ -52,15 +52,15 @@ void func_020018b8(void) {
         c->b26 = 0;
         c->f2  = 0;
         c->b23 = 0;
-        func_02010e50(0, c->ch, 8);
-        func_02010e50(0, c->c210, 12);
-        func_02010e50(0, c->e, 0x48);
-        func_02010e50(0, c->tbl, 0x4a);
+        MIi_CpuClear16(0, c->ch, 8);
+        MIi_CpuClear16(0, c->c210, 12);
+        MIi_CpuClear16(0, c->e, 0x48);
+        MIi_CpuClear16(0, c->tbl, 0x4a);
         c->s[0] = 0;
         c->s[1] = 0;
         c->s[2] = 0;
-        func_02010e50(0, c->b2b4, 12);
-        func_02010e50(0, c->c2c0, 16);
+        MIi_CpuClear16(0, c->b2b4, 12);
+        MIi_CpuClear16(0, c->c2c0, 16);
         c->on   = 1;
         c->mode = i;
         c->f17  = 0;
@@ -79,7 +79,7 @@ void func_020018b8(void) {
         }
         c->s[0] = 0xffff;
     }
-    func_02010e50(0, data_02038538->buf24, 0x11e0);
-    func_02010e50(0, data_02038538->buf30, 0x14);
+    MIi_CpuClear16(0, data_02038538->buf24, 0x11e0);
+    MIi_CpuClear16(0, data_02038538->buf30, 0x14);
     data_02038534 = 5;
 }

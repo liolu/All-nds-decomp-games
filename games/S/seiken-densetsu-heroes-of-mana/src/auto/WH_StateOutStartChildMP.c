@@ -4,7 +4,7 @@ void WH_ChangeSysState(s32);
 void WH_Finalize(void);
 void WH_SetError(s32);
 s32 WH_StateInStartChildKeyShare(void);
-s32 func_0201c964(void *, u16, u16, u16, s32);
+s32 WM_StartDataSharing(void *, u16, u16, u16, s32);
 typedef struct {
     u8 pad0[0x10];
     s32 state;
@@ -59,7 +59,7 @@ void WH_StateOutStartChildMP(void *arg) {
             } else if (data_ov003_020b22e0.sub == 5) {
                 s32 r;
                 bm = (u16) ((1 << 2) - 1);
-                r  = func_0201c964(&data_ov003_020b2ea0, 0xD, bm, 0xF8, 1);
+                r  = WM_StartDataSharing(&data_ov003_020b2ea0, 0xD, bm, 0xF8, 1);
                 if (r != 0) {
                     WH_SetError(r);
                     WH_Finalize();

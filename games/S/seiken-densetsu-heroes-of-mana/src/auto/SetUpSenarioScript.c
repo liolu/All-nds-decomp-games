@@ -23,11 +23,11 @@ typedef struct Gd {
 extern Gd *data_ov000_0204d468;
 extern int data_ov003_020a8f10[];
 extern void ReleaseSenarioScript(void);
-extern void func_02010e50(int, int, int);
+extern void MIi_CpuClear16(int, int, int);
 extern int func_0200dd08(void);
-extern void func_0200e5b8(void);
+extern void OS_InitThread(void);
 extern void func_02000f44(int);
-extern void func_0200e4b0(void *, int, int, int, int, int);
+extern void OS_CreateThread(void *, int, int, int, int, int);
 
 void SetUpSenarioScript(int n) {
     ReleaseSenarioScript();
@@ -37,12 +37,13 @@ void SetUpSenarioScript(int n) {
         data_ov000_0204d468->wcc   = 0;
         data_ov000_0204d468->s38   = n;
         data_ov000_0204d468->w758  = data_ov000_0204d468->w75c;
-        func_02010e50(0, data_ov000_0204d468->w758, 0x1400);
+        MIi_CpuClear16(0, data_ov000_0204d468->w758, 0x1400);
         if (func_0200dd08() != 1) {
-            func_0200e5b8();
+            OS_InitThread();
         }
         func_02000f44(n + 0x16);
-        func_0200e4b0(data_ov000_0204d468->thr, data_ov003_020a8f10[n], 0x7B, data_ov000_0204d468->w758 + 0x1400, 0x1400, 10);
+        OS_CreateThread(data_ov000_0204d468->thr, data_ov003_020a8f10[n], 0x7B, data_ov000_0204d468->w758 + 0x1400, 0x1400,
+                        10);
         data_ov000_0204d468->wc8_f = 0;
         data_ov000_0204d468->s3a   = -1;
     }

@@ -20,7 +20,7 @@ typedef struct Ship {
     void *a360;
 } Ship;
 
-void func_0200f8d4(s32, s32, void *);
+void OS_FreeToHeap(s32, s32, void *);
 void ReleaseUpUnit256Data(s32, s32);
 void ReleaseUpFactoryData(s32);
 void ReleaseUnitListGraData(void);
@@ -53,45 +53,45 @@ void ReleaseDataInShip(void) {
     DeleteHelpInShip();
     DeleteConfirmationInShip();
     if (data_ov109_020e54c0->a18 != NULL) {
-        func_0200f8d4(0, -1, data_ov109_020e54c0->a18);
+        OS_FreeToHeap(0, -1, data_ov109_020e54c0->a18);
         data_ov109_020e54c0->a18 = NULL;
     }
     for (i = 0; i < 3; i++) {
         if (data_ov109_020e54c0->a1c[i] != NULL) {
-            func_0200f8d4(0, -1, data_ov109_020e54c0->a1c[i]);
+            OS_FreeToHeap(0, -1, data_ov109_020e54c0->a1c[i]);
             data_ov109_020e54c0->a1c[i] = NULL;
         }
     }
     if (data_ov109_020e54c0->a28 != NULL) {
-        func_0200f8d4(0, -1, data_ov109_020e54c0->a28);
+        OS_FreeToHeap(0, -1, data_ov109_020e54c0->a28);
         data_ov109_020e54c0->a28 = NULL;
     }
     if (data_ov109_020e54c0->a2c != NULL) {
-        func_0200f8d4(0, -1, data_ov109_020e54c0->a2c);
+        OS_FreeToHeap(0, -1, data_ov109_020e54c0->a2c);
         data_ov109_020e54c0->a2c = NULL;
     }
     if (data_ov109_020e54c0->a44 != NULL) {
-        func_0200f8d4(0, -1, data_ov109_020e54c0->a44);
+        OS_FreeToHeap(0, -1, data_ov109_020e54c0->a44);
         data_ov109_020e54c0->a44 = NULL;
     }
     if (data_ov109_020e54c0->e350[1].q != NULL) {
-        func_0200f8d4(0, -1, data_ov109_020e54c0->e350[1].q);
+        OS_FreeToHeap(0, -1, data_ov109_020e54c0->e350[1].q);
         data_ov109_020e54c0->e350[1].q = NULL;
     }
     if (data_ov109_020e54c0->a360 != NULL) {
-        func_0200f8d4(0, -1, data_ov109_020e54c0->a360);
+        OS_FreeToHeap(0, -1, data_ov109_020e54c0->a360);
         data_ov109_020e54c0->a360 = NULL;
     }
     for (i = 0; i < 2; i++) {
         if (data_ov109_020e54c0->e350[i].p != NULL) {
-            func_0200f8d4(0, -1, data_ov109_020e54c0->e350[i].p);
+            OS_FreeToHeap(0, -1, data_ov109_020e54c0->e350[i].p);
             data_ov109_020e54c0->e350[i].p = NULL;
         }
     }
     deleteComObj(data_ov109_020e54c0->c3c);
     deleteComObj(data_ov109_020e54c0->c40);
     if (data_ov109_020e54c0 != NULL) {
-        func_0200f8d4(0, -1, data_ov109_020e54c0);
+        OS_FreeToHeap(0, -1, data_ov109_020e54c0);
         data_ov109_020e54c0 = NULL;
     }
 }

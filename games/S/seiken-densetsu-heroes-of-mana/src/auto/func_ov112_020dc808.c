@@ -29,7 +29,7 @@ extern void func_ov112_020dd88c(s32, s32, s32);
 extern s32 func_ov112_020ddc3c(void);
 extern void func_ov112_020dd930(s32, s32, s32);
 extern void func_ov112_020dd470(void);
-extern void func_0200a62c(s32);
+extern void GX_SetBankForBG(s32);
 s32 func_ov112_020dc808(u16 a, u8 b) {
     s32 r;
     *(u8 *) ((u8 *) &data_ov112_020e7664 + 2) = b;
@@ -53,6 +53,6 @@ s32 func_ov112_020dc808(u16 a, u8 b) {
     func_ov112_020dd930(-16, 3, 2);
     func_ov112_020dd470();
     func_ov112_020dc970();
-    func_0200a62c(1);
+    GX_SetBankForBG(1);
     return r;
 }

@@ -42,7 +42,7 @@ typedef struct {
     u32 f10;
 } Sys;
 extern Sys *data_ov000_0204d468;
-extern void func_0200f8d4(s32, s32, s32);
+extern void OS_FreeToHeap(s32, s32, s32);
 extern s32 CheckCanIsTherePos(s32, s32, s32);
 extern void ObjAZtoAreaAZ(s32 *, s32 *);
 extern s32 SetNowDownId_a2(s32, s32, Obj *);
@@ -63,7 +63,7 @@ s32 objSetDistance(Obj *o, s32 x, s32 z) {
     s32 la, lb;
     if (o->fc4 != 0) {
         if (o->fc4 != 0) {
-            func_0200f8d4(0, -1, o->fc4);
+            OS_FreeToHeap(0, -1, o->fc4);
             o->fc4 = 0;
         }
         o->fc8 = 0;

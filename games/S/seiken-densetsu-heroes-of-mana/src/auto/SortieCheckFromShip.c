@@ -80,8 +80,8 @@ extern Obj data_ov003_020acb90[];
 
 s8 GetEmptyObjWork(void);
 Ship *GetShipAooSt(s32);
-void func_02010e50(s32, void *, s32);
-void func_0200f8d4(s32, s32, void *);
+void MIi_CpuClear16(s32, void *, s32);
+void OS_FreeToHeap(s32, s32, void *);
 void OneMovePartysIconInAreaMapByMapXY(void *);
 void SetConsiderFromData(void *, s32, s32, s32);
 s32 SetNowDownId_a(s8, s8, s32);
@@ -102,7 +102,7 @@ void SortieCheckFromShip(void) {
     s8 c;
 
     buf = func_0200f948(0, -1, 0x10);
-    func_02010e50(0, buf, 0x10);
+    MIi_CpuClear16(0, buf, 0x10);
     u = *(U **) (data_02038538 + 0x24);
     for (i = 0; i < 0x58; i++, u++) {
         if (u->act == 0) {
@@ -131,7 +131,7 @@ void SortieCheckFromShip(void) {
             u->a29 = GetEmptyObjWork();
             if (u->a29 == -1) {
                 if (buf != 0) {
-                    func_0200f8d4(0, -1, buf);
+                    OS_FreeToHeap(0, -1, buf);
                 }
                 return;
             }
@@ -186,6 +186,6 @@ void SortieCheckFromShip(void) {
         }
     }
     if (buf != 0) {
-        func_0200f8d4(0, -1, buf);
+        OS_FreeToHeap(0, -1, buf);
     }
 }

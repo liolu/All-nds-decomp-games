@@ -47,11 +47,11 @@ typedef struct {
 } Info;
 
 extern Sys *data_02038538;
-void func_02010e50(u16 v, void *dst, u32 size);
-void func_02010e68(void *src, void *dst, u32 size);
+void MIi_CpuClear16(u16 v, void *dst, u32 size);
+void MIi_CpuCopy16(void *src, void *dst, u32 size);
 Info *func_02001598(u32 type, s32 *size);
 void func_02002994(Chan *c, u32 bit);
-void func_0200f8d4(u32 a, s32 b, void *p);
+void OS_FreeToHeap(u32 a, s32 b, void *p);
 
 void func_02001ba0(void) {
     int i;
@@ -67,7 +67,7 @@ void func_02001ba0(void) {
     src  = info->data;
     c    = data_02038538->chan;
     for (i = 0; i < 4; i++, src += 12, c++) {
-        func_02010e50(0, c, 0x2d0);
+        MIi_CpuClear16(0, c, 0x2d0);
         if (i < n) {
             c->on   = 1;
             c->mode = i;
@@ -78,7 +78,7 @@ void func_02001ba0(void) {
             for (j = 0; j < 12; j++) {
                 c->b2b4[j].vol = 0x7f;
             }
-            func_02010e68(src, &c->c210, 12);
+            MIi_CpuCopy16(src, &c->c210, 12);
             if (c->c210.bit28 == 1) {
                 c->b26 = 1;
                 c->f2  = 1;
@@ -98,7 +98,7 @@ void func_02001ba0(void) {
         c->s[0] = 0xffff;
     }
     if (info != 0) {
-        func_0200f8d4(0, -1, info);
+        OS_FreeToHeap(0, -1, info);
     }
-    func_02010e50(0, data_02038538->buf24, 0x11e0);
+    MIi_CpuClear16(0, data_02038538->buf24, 0x11e0);
 }

@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-M2C_UNK func_02010eb0(M2C_UNK, s32, M2C_UNK);    /* extern */
-M2C_UNK func_02010e68(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK MIi_CpuClearFast(M2C_UNK, s32, M2C_UNK);    /* extern */
+M2C_UNK MIi_CpuCopy16(s32, s32, M2C_UNK);           /* extern */
 s32 func_0200ae20();                                /* extern */
 s32 func_0200adcc();                                /* extern */
 M2C_UNK func_ov112_020e5b60();                      /* extern */
@@ -15,9 +15,9 @@ void func_ov112_020e5628(void) {
     s32 var_r2;
     u8 *var_r3;
 
-    func_02010e68(data_ov112_020e7aa8[M2C_FIELD(&data_ov112_020e7668, u8 *, 0x482) + 4], func_0200adcc(), 0x800);
+    MIi_CpuCopy16(data_ov112_020e7aa8[M2C_FIELD(&data_ov112_020e7668, u8 *, 0x482) + 4], func_0200adcc(), 0x800);
     M2C_FIELD(&data_ov112_020e7668, s32 *, 0x488) = (s32) ((M2C_FIELD(&data_ov112_020e7668, s32 *, 0x488) & 0xFFFFF807) | 8);
-    func_02010eb0(0, func_0200ae20(), 0x800);
+    MIi_CpuClearFast(0, func_0200ae20(), 0x800);
     if (M2C_FIELD(&data_ov112_020e7664, u8 *, 2) != 0) {
         *(volatile s32 *) 0x04000010 = 0x01FE0004;
     } else {

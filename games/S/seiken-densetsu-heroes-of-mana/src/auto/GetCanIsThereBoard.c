@@ -7,7 +7,7 @@ typedef struct Tb {
 } Tb;
 extern Tb *data_ov000_0204d468;
 void *func_0200f948(u32, s32, s32);
-void func_02010e50(s16, void *, s32);
+void MIi_CpuClear16(s16, void *, s32);
 
 u8 *GetCanIsThereBoard(s32 kind) {
     u8 *out = func_0200f948(0, -1, 0x640);
@@ -15,7 +15,7 @@ u8 *GetCanIsThereBoard(s32 kind) {
     u8 *o;
     s32 x, y;
     u32 f;
-    func_02010e50(0, out, 0x640);
+    MIi_CpuClear16(0, out, 0x640);
     o   = out;
     idx = (u16 *) data_ov000_0204d468->map;
     switch (kind) {

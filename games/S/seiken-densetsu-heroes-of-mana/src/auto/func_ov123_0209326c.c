@@ -1,0 +1,62 @@
+/* compiler: 1.2/sp3 */
+/* near start: 1 diffs with profile "1.2/sp3" */
+#include "m2c.h"
+
+typedef struct {
+    s32 w[7];
+} S28;
+
+typedef struct {
+    u8 pad0[0x1000];
+    u8 b;
+    u8 p1[3];
+    S28 cfg;
+    s32 r;
+    u8 p2[0x19c8 - 0x1024];
+    s32 h1;
+    s32 h2;
+    u8 p3[0x1a04 - 0x19d0];
+    u8 t[0x28];
+    s32 m0;
+    s32 m1;
+} C;
+
+extern u8 data_ov123_020d7c14[];
+extern u8 data_ov123_020d7c2c[];
+void MI_CpuFill8(void *, s32, s32);
+s32 func_ov123_0209244c(void *, s32);
+s32 func_ov123_020926b4(void *, void *, s32);
+s32 func_ov123_020929ec(void *);
+
+s32 func_ov123_0209326c(C *a, S28 *b) {
+    s32 (*fn)(void *, s32);
+
+    fn = (s32(*)(void *, s32)) b->w[3];
+    MI_CpuFill8(a, 0, 0x1c10);
+    a->m0  = -1;
+    a->m1  = -1;
+    a->cfg = *b;
+    a->h1  = fn(data_ov123_020d7c14, 0xb68);
+    if (a->h1 == 0) {
+        a->r = 1;
+        return 1;
+    }
+    a->h2 = fn(data_ov123_020d7c2c, 0x5ea);
+    if (a->h2 == 0) {
+        a->r = 1;
+        return 1;
+    }
+    if (func_ov123_020926b4(a, a->t, a->cfg.w[2]) == 0) {
+        a->r = 1;
+        return 1;
+    }
+    if (func_ov123_0209244c(a, b->w[0]) == 0) {
+        a->r = 1;
+        return 1;
+    }
+    a->r = func_ov123_020929ec(a);
+    if (a->r == 0) {
+        a->b = 0xff;
+    }
+    return a->r;
+}

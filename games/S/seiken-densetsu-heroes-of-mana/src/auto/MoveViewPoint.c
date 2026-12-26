@@ -1,7 +1,7 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-s32 func_0202fa9c(s32, s32);
+s32 _s32_div_f(s32, s32);
 
 typedef struct {
     u8 pad0[0x10];
@@ -31,7 +31,7 @@ extern V data_ov003_020b11c0;
 
 static inline void Approach(G *g, s32 k) {
     s32 *p = &g->v1b4;
-    p[k]   = p[k] + func_0202fa9c(p[k + 3] - p[k], g->v1cc);
+    p[k]   = p[k] + _s32_div_f(p[k + 3] - p[k], g->v1cc);
 }
 
 void MoveViewPoint(void) {

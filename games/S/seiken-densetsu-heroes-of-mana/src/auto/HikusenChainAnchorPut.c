@@ -51,8 +51,8 @@ typedef struct {
 void Ring_SoundEffect(s32);
 s32 GetHighPlace(s32, s32);
 void AreaAZtoObjAZ(V3 *, s32 *);
-u16 func_020092c8(s32, s32);
-s32 func_02008fd4(s32);
+u16 FX_Atan2Idx(s32, s32);
+s32 FX_Sqrt(s32);
 
 extern G1 *data_ov000_0204d46c;
 extern G2 *data_ov000_0204d468;
@@ -99,11 +99,11 @@ void HikusenChainAnchorPut(Obj *o) {
     dz     = v.z - z;
     hz     = dz >> 12;
     dy     = v.y - y;
-    a->h2e = 0x10000 - func_020092c8((-dx) >> 12, hz);
+    a->h2e = 0x10000 - FX_Atan2Idx((-dx) >> 12, hz);
     t0     = dz * hz;
     t1     = dx * (dx >> 12);
-    a->h2c = func_020092c8(func_02008fd4(t1 + t0), dy);
-    len    = func_02008fd4(t0 + (dy * (dy >> 12) + t1));
+    a->h2c = FX_Atan2Idx(FX_Sqrt(t1 + t0), dy);
+    len    = FX_Sqrt(t0 + (dy * (dy >> 12) + t1));
     t0     = len * o->bf;
     a->w38 = t0 / 400;
     b->x   = (x + dx * (o->bf + 15) / 100) / 4;

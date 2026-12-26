@@ -1,18 +1,29 @@
-func_01ff8000 kind:function(arm,size=0x58) addr:0x01ff8000
-func_01ff8058 kind:function(arm,size=0x15c) addr:0x01ff8058
+.L_01ff8878 kind:label(arm) addr:0x01ff8878 local
+.L_01ff889c kind:data(any) addr:0x01ff889c local
+.L_01ff88c8 kind:label(arm) addr:0x01ff88c8 local
+.L_01ff8920 kind:data(any) addr:0x01ff8920 local
+.L_01ff8928 kind:label(arm) addr:0x01ff8928 local
+.L_01ff8a20 kind:label(arm) addr:0x01ff8a20 local
+.L_01ffeb38 kind:data(any) addr:0x01ffeb38 local
+.L_01ffeb44 kind:label(arm) addr:0x01ffeb44 local
+.L_01ffeb44 kind:label(arm) addr:0x01ffeb44 local
+OS_IrqHandler kind:function(arm,size=0x58) addr:0x01ff8000
+OS_IrqHandler_ThreadSwitch kind:function(arm,size=0x15c) addr:0x01ff8058
 func_01ff81b4 kind:function(arm,size=0x60) addr:0x01ff81b4
-func_01ff8214 kind:function(arm,size=0x38) addr:0x01ff8214
+MIi_DmaSetParams_noInt kind:function(arm,size=0x38) addr:0x01ff8214
 func_01ff824c kind:function(arm,size=0x74) addr:0x01ff824c
-func_01ff82c0 kind:function(arm,size=0x50) addr:0x01ff82c0
+MIi_DmaSetParams kind:function(arm,size=0x50) addr:0x01ff82c0
 func_01ff8310 kind:function(arm,size=0xac) addr:0x01ff8310
 func_01ff83c0 kind:function(arm,size=0x16c) addr:0x01ff83c0
-func_01ff852c kind:function(arm,size=0x44) addr:0x01ff852c
-.L_01ff855c kind:label(arm) addr:0x01ff855c
+func_01ff852c kind:function(arm,size=0x30) addr:0x01ff852c
+lbl_01ff855c kind:function(arm,size=0x14) addr:0x01ff855c
 func_01ff8570 kind:function(arm,size=0x3c) addr:0x01ff8570
 func_01ff85cc kind:function(arm,size=0x24) addr:0x01ff85cc
 func_01ff85f0 kind:function(arm,size=0x10) addr:0x01ff85f0
 func_01ff8600 kind:function(arm,size=0x4) addr:0x01ff8600
-func_01ff8628 kind:function(arm,size=0x70) addr:0x01ff8628
+func_01ff8628 kind:function(arm,size=0x14) addr:0x01ff8628
+lbl_01ff863c kind:function(arm,size=0x4) addr:0x01ff863c
+lbl_01ff8640 kind:function(arm,size=0x58) addr:0x01ff8640
 func_01ff8698 kind:function(arm,size=0x48) addr:0x01ff8698
 func_01ff86e0 kind:function(arm,size=0x4) addr:0x01ff86e0
 func_01ff86e4 kind:function(arm,size=0x4c) addr:0x01ff86e4
@@ -215,7 +226,9 @@ func_01ffc7b0 kind:function(arm,size=0x4) addr:0x01ffc7b0
 func_01ffc7b4 kind:function(arm,size=0x2c) addr:0x01ffc7b4
 func_01ffc820 kind:function(arm,size=0x14) addr:0x01ffc820
 func_01ffc834 kind:function(arm,size=0x28) addr:0x01ffc834
-func_01ffc85c kind:function(arm,size=0x120) addr:0x01ffc85c
+func_01ffc85c kind:function(arm,size=0x38) addr:0x01ffc85c
+lbl_01ffc894 kind:function(arm,size=0x70) addr:0x01ffc894
+lbl_01ffc904 kind:function(arm,size=0x78) addr:0x01ffc904
 func_01ffc97c kind:function(arm,size=0xf8) addr:0x01ffc97c
 func_01ffca74 kind:function(arm,size=0xa4) addr:0x01ffca74
 func_01ffcb18 kind:function(arm,size=0x2ac) addr:0x01ffcb18
@@ -258,9 +271,18 @@ func_01ffd4b8 kind:function(arm,size=0xc) addr:0x01ffd4b8
 func_01ffd4c4 kind:function(arm,size=0x4) addr:0x01ffd4c4
 func_01ffd4c8 kind:function(arm,size=0x4) addr:0x01ffd4c8
 func_01ffd50c kind:function(arm,size=0x14) addr:0x01ffd50c
-lbl_01ffd540 kind:label(arm) addr:0x01ffd540
-func_01ffd71c kind:function(arm,size=0x58) addr:0x01ffd71c
-func_01ffd774 kind:function(arm,size=0x624) addr:0x01ffd774
+lbl_01ffd540 kind:function(arm,size=0x1c4) addr:0x01ffd540
+func_01ffd71c kind:function(arm,size=0x30) addr:0x01ffd71c
+lbl_01ffd74c kind:function(arm,size=0x28) addr:0x01ffd74c
+func_01ffd774 kind:function(arm,size=0x9c) addr:0x01ffd774
+lbl_01ffd810 kind:function(arm,size=0x64) addr:0x01ffd810
+lbl_01ffd874 kind:function(arm,size=0x60) addr:0x01ffd874
+lbl_01ffd8d4 kind:function(arm,size=0x3c) addr:0x01ffd8d4
+lbl_01ffd910 kind:function(arm,size=0x8) addr:0x01ffd910
+lbl_01ffd918 kind:function(arm,size=0x24,unknown) addr:0x01ffd918
+lbl_01ffd93c kind:function(arm,size=0x1c) addr:0x01ffd93c
+lbl_01ffd958 kind:function(arm,size=0x38) addr:0x01ffd958
+lbl_01ffd990 kind:function(arm,size=0x408) addr:0x01ffd990
 func_01ffdda0 kind:function(arm,size=0x560) addr:0x01ffdda0
 func_01ffe300 kind:function(arm,size=0x28) addr:0x01ffe300
 func_01ffe328 kind:function(arm,size=0x148) addr:0x01ffe328

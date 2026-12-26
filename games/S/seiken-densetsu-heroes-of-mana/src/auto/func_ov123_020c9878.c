@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-s32 func_020232a0();                          /* extern */
+s32 STD_GetStringLength();                          /* extern */
 M2C_UNK func_020232c8(void *, s32, s32);            /* extern */
 s32 func_ov123_020c8540();                          /* extern */
 M2C_UNK func_ov123_020c883c(M2C_UNK *, M2C_UNK);    /* extern */
@@ -22,7 +22,7 @@ void func_ov123_020c9878(void) {
     M2C_FIELD(temp_r4, s32 *, 0) = 3;
     temp_r5                      = ((void *) ((u8 *) temp_r4 + 0xBDC));
     func_ov123_020c9bb8();
-    temp_r0                          = func_020232a0();
+    temp_r0                          = STD_GetStringLength();
     M2C_FIELD(temp_r5, s32 *, 8)     = 0xD3;
     M2C_FIELD(temp_r5, s32 *, 4)     = 0x44535359;
     M2C_FIELD(temp_r4, s32 *, 0xBDC) = (s32) (temp_r0 + 0x19);

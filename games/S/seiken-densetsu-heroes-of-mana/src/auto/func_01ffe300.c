@@ -7,10 +7,10 @@ asm void func_01ffe300(void) {
     mov r9, #0x0
     mov r10, #0x0
     mov r11, #0x0
-L_01ffe2d8:
+L_01ffe318:
     stmia r7!, {r8, r9, r10, r11}
     subs r6, r6, #0x1
-    bne L_01ffe2d8
+    bne L_01ffe318
     mov pc, lr
 }
 // clang-format on

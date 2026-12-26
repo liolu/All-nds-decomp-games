@@ -24,8 +24,8 @@ typedef struct P {
 extern P data_ov123_020d3284;
 extern u8 data_ov123_020d3288[];
 extern O *data_ov123_020dfa78;
-s32 func_0201aae0(void);
-s32 func_0201aa38(void);
+s32 WM_GetAllowedChannel(void);
+s32 WM_GetLinkLevel(void);
 void func_ov123_020c4f6c(s32, u8, W *);
 
 void func_ov123_020aa6a4(void) {
@@ -33,8 +33,8 @@ void func_ov123_020aa6a4(void) {
     s32 lvl                      = 0;
     ime                          = *(volatile u16 *) 0x04000208;
     *(volatile u16 *) 0x04000208 = 0;
-    if (func_0201aae0() != 0x8000) {
-        lvl = func_0201aa38();
+    if (WM_GetAllowedChannel() != 0x8000) {
+        lvl = WM_GetLinkLevel();
     }
     (void) *(volatile u16 *) 0x04000208;
     *(volatile u16 *) 0x04000208 = ime;

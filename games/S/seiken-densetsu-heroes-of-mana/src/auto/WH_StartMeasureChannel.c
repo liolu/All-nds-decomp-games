@@ -1,7 +1,7 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 extern u8 data_ov003_020b22e0[];
-extern void func_02010734(u8 *);
+extern void OS_GetMacAddress(u8 *);
 extern void WH_ChangeSysState(s32);
 extern s32 WH_StateInMeasureChannel(s32);
 extern void WH_SetError(s32);
@@ -12,7 +12,7 @@ static inline u32 OS_GetVBlankCount(void) {
 s32 WH_StartMeasureChannel(void) {
     u16 mac[3];
     s32 r;
-    func_02010734((u8 *) mac);
+    OS_GetMacAddress((u8 *) mac);
     *(u32 *) (data_ov003_020b22e0 + 0x2C) = (u32) (mac[0] + OS_GetVBlankCount() + mac[1] + mac[2]) * 69069 + 12345;
     *(u16 *) (data_ov003_020b22e0 + 8)    = 0;
     *(u16 *) (data_ov003_020b22e0 + 2)    = 0x65;

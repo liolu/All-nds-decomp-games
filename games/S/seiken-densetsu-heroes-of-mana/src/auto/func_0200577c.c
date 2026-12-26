@@ -1,7 +1,7 @@
-/* compiler: 1.2/sp3 */
+/* compiler: 1.2/sp3  */
 #include "m2c.h"
 
-M2C_UNK func_0200822c(s32);                 /* extern */
+M2C_UNK NNS_FndDestroyFrmHeap(s32);                 /* extern */
 s32 func_020055f4(u32, s32);                        /* extern */
 s32 func_02008238(s32, s32, M2C_UNK);               /* extern */
 
@@ -27,6 +27,6 @@ u32 func_0200577c(s32 arg0, s32 arg1) {
     if (func_020055f4(temp_r5, temp_r0_2) != 0) {
         return temp_r5;
     }
-    func_0200822c(temp_r0_2);
+    NNS_FndDestroyFrmHeap(temp_r0_2);
     return 0U;
 }

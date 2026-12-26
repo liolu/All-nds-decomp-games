@@ -1,4 +1,4 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-u32 data_02037ca8[1] = {0x7F800000};
+u32 __float_huge[1] = {0x7F800000};

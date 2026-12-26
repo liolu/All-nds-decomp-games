@@ -34,7 +34,7 @@ extern Tbl *LoadNclNceNcg2Table(s32 *, s32, s32);
 extern Icon *SetStatusIcon(s32, s32, s32, s32, s32, s32, s32, void *, s32, s32);
 extern s32 getNameString(s32, s32, s32 *);
 extern void PutStringByObj(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-extern void func_0200f8d4(s32, s32, void *);
+extern void OS_FreeToHeap(s32, s32, void *);
 extern void SetPaletteDataToVram(void *, s32);
 
 void PutSyouriHaibokuBoard(s32 a, s32 *list, s32 count) {
@@ -63,7 +63,7 @@ void PutSyouriHaibokuBoard(s32 a, s32 *list, s32 count) {
                 p = getNameString(7, a + 0xf, &len);
                 PutStringByObj(p, p + len, 0, 0x3c, y - 0x1b, 0, 1, 0, 0, 1, 0);
                 if (p != 0) {
-                    func_0200f8d4(0, -1, (void *) p);
+                    OS_FreeToHeap(0, -1, (void *) p);
                 }
             }
             ic = SetStatusIcon(0xffa5, 1, 0x80, y, tbl->b8, 1, 0, (u8 *) data_ov000_0204d468 + 0x78c, tbl->first, 0);
@@ -72,7 +72,7 @@ void PutSyouriHaibokuBoard(s32 a, s32 *list, s32 count) {
             p = getNameString(a + 0xc, list[i], &len);
             PutStringByObj(p, p + len, 0, 0x80, y - 6, 0, 1, 0, 0, 1, 0);
             if (p != 0) {
-                func_0200f8d4(0, -1, (void *) p);
+                OS_FreeToHeap(0, -1, (void *) p);
             }
             y += 0x18;
         }

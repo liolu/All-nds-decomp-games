@@ -11,9 +11,9 @@ typedef struct {
     u16 f86;
 } W;
 void WH_SetError(s32);
-u16 func_0201aae0(void);
-u16 func_0201a8f0(void);
-s32 func_0201b2b0(void *, void *);
+u16 WM_GetAllowedChannel(void);
+u16 WM_GetDispersionScanPeriod(void);
+s32 WM_StartScan(void *, void *);
 void func_02010910(void);
 extern u8 WH_StateOutStartScan;
 extern W data_ov003_020b22e0;
@@ -24,7 +24,7 @@ s32 WH_StateInStartScan(void) {
     s32 r;
     s32 ch;
     (void) (data_ov003_020b22e0.f10 == 2 || (func_02010910(), 0));
-    ch = func_0201aae0();
+    ch = WM_GetAllowedChannel();
     if (ch == 0x8000) {
         WH_SetError(3);
         r = 0;
@@ -46,9 +46,9 @@ s32 WH_StateInStartScan(void) {
             data_ov003_020b22e0.f84 = data_ov003_020b22e0.f4;
         }
     done:
-        data_ov003_020b22e0.f86 = func_0201a8f0();
+        data_ov003_020b22e0.f86 = WM_GetDispersionScanPeriod();
         data_ov003_020b22e0.f80 = &data_ov003_020b23c0;
-        r                       = func_0201b2b0(&WH_StateOutStartScan, &data_ov003_020b2360);
+        r                       = WM_StartScan(&WH_StateOutStartScan, &data_ov003_020b2360);
         if (r == 2) {
             r = 1;
         } else {

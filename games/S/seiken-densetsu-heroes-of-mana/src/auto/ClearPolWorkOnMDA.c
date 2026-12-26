@@ -1,7 +1,7 @@
 /* compiler: 2.0/sp1p5 -profile */
 typedef unsigned char u8;
 typedef unsigned short u16;
-void func_0200f8d4(int, int, void *);
+void OS_FreeToHeap(int, int, void *);
 void ClearPolWorkOnMDA(u8 *obj) {
     int i = 0;
     int off;
@@ -9,7 +9,7 @@ void ClearPolWorkOnMDA(u8 *obj) {
         off = 0;
         do {
             if (*(void **) (*(u8 **) (obj + 0x3c) + off) != 0) {
-                func_0200f8d4(0, -1, *(void **) (*(u8 **) (obj + 0x3c) + off));
+                OS_FreeToHeap(0, -1, *(void **) (*(u8 **) (obj + 0x3c) + off));
                 *(int *) (*(u8 **) (obj + 0x3c) + off) = 0;
             }
             i++;

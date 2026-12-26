@@ -10,9 +10,9 @@ extern u8 *data_ov000_0204d46c;
 extern u16 data_ov003_020a57cc[];
 
 s32 SearchCanUseObjPalNo(u32, u16);
-void func_02010e68(void *, void *, s32);
+void MIi_CpuCopy16(void *, void *, s32);
 void TensouICON_pallet_B(u16, s32);
-void func_0200f8d4(u32, s32, void *);
+void OS_FreeToHeap(u32, s32, void *);
 void *getIconObjPalData(s32 *, s32);
 
 void IconPalTrans(void) {
@@ -42,9 +42,9 @@ void IconPalTrans(void) {
             } while ((s32) k < (sp0 / 32));
         }
         if (((Flag158 *) (data_ov000_0204d46c + off + 0x158))->flag == 1) {
-            func_02010e68(data, (u8 *) *(u32 *) (data_ov000_0204d46c + off + 0x160) + (pal << 5), sp0);
+            MIi_CpuCopy16(data, (u8 *) *(u32 *) (data_ov000_0204d46c + off + 0x160) + (pal << 5), sp0);
         }
-        func_02010e68(data, data_ov000_0204d46c + 0x368 + off + (pal << 5), sp0);
+        MIi_CpuCopy16(data, data_ov000_0204d46c + 0x368 + off + (pal << 5), sp0);
         if (r6 == 1) {
             pal2                                         = SearchCanUseObjPalNo(4, r6);
             m                                            = 0;
@@ -62,6 +62,6 @@ void IconPalTrans(void) {
         off += 0x4B0;
     } while ((s32) r6 < 2);
     if (0 != data) {
-        func_0200f8d4(0, -1, data);
+        OS_FreeToHeap(0, -1, data);
     }
 }

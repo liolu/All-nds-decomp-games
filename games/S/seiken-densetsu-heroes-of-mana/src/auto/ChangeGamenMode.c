@@ -60,7 +60,7 @@ void CutAndMakePolygonType(s32);
 void SetETC_TexAndPal(s32);
 void Global2Local_ObjPara(void);
 void SetUnitPos4VS(void);
-void func_02010e50(s16, void *, s32);
+void MIi_CpuClear16(s16, void *, s32);
 void PutIconInit(s32, s32);
 void SetCreateInShipPara(s32);
 void ChangeKyotenNo(s32);
@@ -100,7 +100,7 @@ void ChangeGamenMode(void) {
             SetUnitPos4VS();
         }
     } else {
-        func_02010e50(0, data_ov003_020acb90, 0x4620);
+        MIi_CpuClear16(0, data_ov003_020acb90, 0x4620);
         SetETC_TexAndPal(1);
     }
     PutIconInit(data_ov000_0204d468->h7ac != 0, 0);

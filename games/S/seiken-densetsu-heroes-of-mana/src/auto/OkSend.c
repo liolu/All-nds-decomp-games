@@ -13,7 +13,7 @@ typedef struct {
 } Snd;
 extern Snd data_ov003_020b1220;
 void func_02010910(void);
-void func_0200f8d4(s32, s32, void *);
+void OS_FreeToHeap(s32, s32, void *);
 void SendOnePack(void);
 
 void OkSend(s32 arg0) {
@@ -25,7 +25,7 @@ void OkSend(s32 arg0) {
     if (n == 0) {
         data_ov003_020b1220.w174 &= ~0x20;
         if (data_ov003_020b1220.w180 != 0) {
-            func_0200f8d4(0, -1, data_ov003_020b1220.w180);
+            OS_FreeToHeap(0, -1, data_ov003_020b1220.w180);
             data_ov003_020b1220.w180 = 0;
         }
     } else {

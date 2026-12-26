@@ -1,7 +1,7 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 s32 func_ov123_02075694(u16 *, s32);
-void func_02010f74(void *, u32, u32);
+void MI_CpuFill8(void *, u32, u32);
 void func_ov123_020751f8(u16 *dst, u16 *src, u32 mul, s32 n) {
     s32 m = func_ov123_02075694(src, n);
     s32 i;
@@ -19,5 +19,5 @@ void func_ov123_020751f8(u16 *dst, u16 *src, u32 mul, s32 n) {
         dst[i] = carry;
         i++;
     }
-    func_02010f74(dst + i, 0, (n - i) * 2);
+    MI_CpuFill8(dst + i, 0, (n - i) * 2);
 }

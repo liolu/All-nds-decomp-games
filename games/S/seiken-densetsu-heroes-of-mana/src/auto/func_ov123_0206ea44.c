@@ -29,7 +29,7 @@ typedef struct {
     void (*fn)(void *);
 } Alloc;
 
-void func_0200e0b8(void *);
+void OS_WakeupThread(void *);
 s32 func_02010560(void);
 void func_02010574(s32);
 void func_ov123_0206e994(Sub *);
@@ -67,7 +67,7 @@ void func_ov123_0206ea44(Obj *o) {
         o->a->w108 = 0;
         o->a->w100 = 0;
         o->a->head = NULL;
-        func_0200e0b8(o->a->thr);
+        OS_WakeupThread(o->a->thr);
         func_ov123_0206e994(o->a);
     } else if (t == 2) {
         func_ov123_0206e994(o->b);

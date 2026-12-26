@@ -1,6 +1,6 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
-void func_02010e84(u32, void *, u32);
+void MIi_CpuClear32(u32, void *, u32);
 typedef struct Heap {
     u32 head;
     u32 tail;
@@ -15,7 +15,7 @@ void *func_020082c4(Heap *h, u32 size, s32 align) {
     }
     len = tail - aligned;
     if ((u16) (((u32 *) h)[-1] & 0xff) & 1) {
-        func_02010e84(0, (void *) aligned, len);
+        MIi_CpuClear32(0, (void *) aligned, len);
     }
     h->tail = aligned;
     return (void *) aligned;

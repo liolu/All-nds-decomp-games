@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-M2C_UNK func_0200e4b0(void *, M2C_UNK *, M2C_UNK, void *, s32, s32); /* extern */
-M2C_UNK func_0200e2b8(void *, M2C_UNK);             /* extern */
+M2C_UNK OS_CreateThread(void *, M2C_UNK *, M2C_UNK, void *, s32, s32); /* extern */
+M2C_UNK OS_KillThread(void *, M2C_UNK);             /* extern */
 s32 func_0200e18c(void *);                          /* extern */
 M2C_UNK func_0200df60(void *, M2C_UNK);             /* extern */
 M2C_UNK func_ov123_020c8574(M2C_UNK, M2C_UNK);      /* extern */
@@ -32,16 +32,16 @@ void func_ov123_020c88c8(s32 arg0, s16 arg1, s32 arg2) {
     M2C_FIELD(data_ov123_020dfc60, s16 *, 0x20)   = arg1;
     M2C_FIELD(data_ov123_020dfc60, s32 *, 0x19E4) = arg2;
     if (func_0200e18c(data_ov123_020dfc60 + 0x920) == 0) {
-        func_0200e2b8(data_ov123_020dfc60 + 0x920, 0);
+        OS_KillThread(data_ov123_020dfc60 + 0x920, 0);
     }
     if (func_0200e18c(data_ov123_020dfc60 + 0x860) == 0) {
-        func_0200e2b8(data_ov123_020dfc60 + 0x860, 0);
+        OS_KillThread(data_ov123_020dfc60 + 0x860, 0);
     }
     if ((s32) M2C_FIELD(data_ov123_020dfc60, s32 *, 0x2C) >= 0) {
         func_ov123_020c8c48();
     }
-    func_0200e4b0(data_ov123_020dfc60 + 0x860, &func_ov123_020c8d34, 0, data_ov123_020dfc60 + 0x11E4, 0x800,
-                  (s32) M2C_FIELD(data_ov123_020dfc60, u8 *, 0x9E0));
+    OS_CreateThread(data_ov123_020dfc60 + 0x860, &func_ov123_020c8d34, 0, data_ov123_020dfc60 + 0x11E4, 0x800,
+                    (s32) M2C_FIELD(data_ov123_020dfc60, u8 *, 0x9E0));
     func_0200df60(data_ov123_020dfc60 + 0x860, 0x80);
     func_ov123_020c8ce0(data_ov123_020dfc60 + 0x860);
     M2C_FIELD(data_ov123_020dfc60, s32 *, 0) = (s32) (M2C_FIELD(data_ov123_020dfc60, s32 *, 0) | 2);

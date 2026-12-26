@@ -14,8 +14,8 @@ extern G data_ov121_020f1b60;
 extern void func_ov121_020eea10(void);
 extern void func_ov121_020ee4b0(s32, s32);
 extern s32 func_ov121_020eeb78(void);
-extern s32 func_02016fd8(void);
-extern s32 func_02016ff4(s32);
+extern s32 PM_GetLCDPower(void);
+extern s32 PM_SetLCDPower(s32);
 extern void func_ov121_020ee468(s32);
 extern void func_ov121_020ee220(s32, s32);
 extern s32 func_ov121_020e7db8(void);
@@ -33,9 +33,9 @@ void GetVSErrorByError_WireLessBad(void) {
             } while (r == 0 || r == 14);
             func_ov121_020eea10();
         } else {
-            if (func_02016fd8() == 0) {
+            if (PM_GetLCDPower() == 0) {
                 s32 one = 1;
-                while (func_02016ff4(one) != 1) {
+                while (PM_SetLCDPower(one) != 1) {
                 }
             }
             func_ov121_020ee468(0x80000);

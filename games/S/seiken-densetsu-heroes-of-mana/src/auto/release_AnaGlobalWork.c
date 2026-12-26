@@ -28,7 +28,7 @@ typedef struct AnaWork {
     void *f_784;
 } AnaWork;
 
-M2C_UNK func_0200f8d4(M2C_UNK, M2C_UNK, void *);
+M2C_UNK OS_FreeToHeap(M2C_UNK, M2C_UNK, void *);
 M2C_UNK ReleaseShipInPara();
 M2C_UNK ReleaseTrsData();
 M2C_UNK ReleaseDeleteObjST();
@@ -60,68 +60,68 @@ void release_AnaGlobalWork(void) {
             TrsGameWorkRelease();
         }
         if (data_ov000_0204d468->f_784 != 0) {
-            func_0200f8d4(0, -1, data_ov000_0204d468->f_784);
+            OS_FreeToHeap(0, -1, data_ov000_0204d468->f_784);
             data_ov000_0204d468->f_784 = 0;
         }
         if (data_ov000_0204d468->f_680 != 0) {
-            func_0200f8d4(0, -1, data_ov000_0204d468->f_680);
+            OS_FreeToHeap(0, -1, data_ov000_0204d468->f_680);
             data_ov000_0204d468->f_680 = 0;
         }
         if (data_ov000_0204d468->f_684 != 0) {
-            func_0200f8d4(0, -1, data_ov000_0204d468->f_684);
+            OS_FreeToHeap(0, -1, data_ov000_0204d468->f_684);
             data_ov000_0204d468->f_684 = 0;
         }
         if (data_ov000_0204d468->f_770 != 0) {
-            func_0200f8d4(0, -1, data_ov000_0204d468->f_770);
+            OS_FreeToHeap(0, -1, data_ov000_0204d468->f_770);
             data_ov000_0204d468->f_770 = 0;
         }
         if (data_ov000_0204d468->f_4F8 != 0) {
-            func_0200f8d4(0, -1, data_ov000_0204d468->f_4F8);
+            OS_FreeToHeap(0, -1, data_ov000_0204d468->f_4F8);
             data_ov000_0204d468->f_4F8 = 0;
         }
         if (data_ov000_0204d468->f_12C != 0) {
-            func_0200f8d4(0, -1, data_ov000_0204d468->f_12C);
+            OS_FreeToHeap(0, -1, data_ov000_0204d468->f_12C);
             data_ov000_0204d468->f_12C = 0;
         }
         if (data_ov000_0204d468->f_688 != 0) {
-            func_0200f8d4(0, -1, data_ov000_0204d468->f_688);
+            OS_FreeToHeap(0, -1, data_ov000_0204d468->f_688);
             data_ov000_0204d468->f_688 = 0;
         }
         if (data_ov000_0204d468->f_130 != 0) {
-            func_0200f8d4(0, -1, data_ov000_0204d468->f_130);
+            OS_FreeToHeap(0, -1, data_ov000_0204d468->f_130);
             data_ov000_0204d468->f_130 = 0;
         }
         if (data_ov000_0204d468->f_134 != 0) {
-            func_0200f8d4(0, -1, data_ov000_0204d468->f_134);
+            OS_FreeToHeap(0, -1, data_ov000_0204d468->f_134);
             data_ov000_0204d468->f_134 = 0;
         }
         if (data_ov000_0204d468->f_138 != 0) {
-            func_0200f8d4(0, -1, data_ov000_0204d468->f_138);
+            OS_FreeToHeap(0, -1, data_ov000_0204d468->f_138);
             data_ov000_0204d468->f_138 = 0;
         }
         if (data_ov000_0204d468->f_2D8 != 0) {
-            func_0200f8d4(0, -1, data_ov000_0204d468->f_2D8);
+            OS_FreeToHeap(0, -1, data_ov000_0204d468->f_2D8);
             data_ov000_0204d468->f_2D8 = 0;
         }
         if (data_ov000_0204d468->f_2EC != 0) {
-            func_0200f8d4(0, -1, data_ov000_0204d468->f_2EC);
+            OS_FreeToHeap(0, -1, data_ov000_0204d468->f_2EC);
             data_ov000_0204d468->f_2EC = 0;
         }
         if (data_ov000_0204d468->f_508 != 0) {
-            func_0200f8d4(0, -1, data_ov000_0204d468->f_508);
+            OS_FreeToHeap(0, -1, data_ov000_0204d468->f_508);
             data_ov000_0204d468->f_508 = 0;
         }
         if (data_ov000_0204d468->f_50C != 0) {
-            func_0200f8d4(0, -1, data_ov000_0204d468->f_50C);
+            OS_FreeToHeap(0, -1, data_ov000_0204d468->f_50C);
             data_ov000_0204d468->f_50C = 0;
         }
         if (data_ov000_0204d468->f_75C != 0) {
-            func_0200f8d4(0, -1, data_ov000_0204d468->f_75C);
+            OS_FreeToHeap(0, -1, data_ov000_0204d468->f_75C);
             data_ov000_0204d468->f_75C = 0;
         }
         ReleaseShipInPara();
         if (data_ov000_0204d468 != NULL) {
-            func_0200f8d4(0, -1, data_ov000_0204d468);
+            OS_FreeToHeap(0, -1, data_ov000_0204d468);
         }
         data_ov000_0204d468 = NULL;
     }

@@ -70,9 +70,9 @@ typedef struct {
 } S;
 
 S *func_ov123_020990d8(void);
-void func_02010e84(s32, void *, s32);
-void func_02010e50(s32, void *, s32);
-void func_02010f74(void *, s32, s32);
+void MIi_CpuClear32(s32, void *, s32);
+void MIi_CpuClear16(s32, void *, s32);
+void MI_CpuFill8(void *, s32, s32);
 s16 func_ov123_02095b74(s32);
 void func_ov123_020990c4(s32);
 
@@ -113,7 +113,7 @@ void func_ov123_0209e0f0(s32 arg0) {
     temp_r0_4                   = func_ov123_020990d8();
     temp_r0_4->f1f0             = 0;
     temp_r0_4->f1f4             = 0;
-    func_02010e84(0, (u8 *) func_ov123_020990d8() + 0x3CC, 0x98);
+    MIi_CpuClear32(0, (u8 *) func_ov123_020990d8() + 0x3CC, 0x98);
     if (arg0 == 2) {
         temp_r4      = func_ov123_020990d8();
         temp_r4->f14 = func_ov123_020990d8()->fd;
@@ -147,14 +147,14 @@ void func_ov123_0209e0f0(s32 arg0) {
     func_ov123_020990d8()->f204 = 0;
     func_ov123_020990d8()->f208 = 0;
     func_ov123_020990d8()->f2f0 = 0;
-    func_02010e84(0, (u8 *) func_ov123_020990d8() + 0x24, 0x80);
-    func_02010e50(0, (u8 *) func_ov123_020990d8() + 0xA4, 0x40);
-    func_02010e84(0, (u8 *) func_ov123_020990d8() + 0xF4, 0x80);
-    func_02010e84(0, (u8 *) func_ov123_020990d8() + 0x194, 0xC);
-    func_02010e84(0, (u8 *) func_ov123_020990d8() + 0x210, 0x80);
-    func_02010e50(0, (u8 *) func_ov123_020990d8() + 0x290, 0x40);
-    func_02010f74((u8 *) func_ov123_020990d8() + 0x2D0, 0, 0x20);
-    func_02010e84(0, (u8 *) func_ov123_020990d8() + 0x348, 0x84);
+    MIi_CpuClear32(0, (u8 *) func_ov123_020990d8() + 0x24, 0x80);
+    MIi_CpuClear16(0, (u8 *) func_ov123_020990d8() + 0xA4, 0x40);
+    MIi_CpuClear32(0, (u8 *) func_ov123_020990d8() + 0xF4, 0x80);
+    MIi_CpuClear32(0, (u8 *) func_ov123_020990d8() + 0x194, 0xC);
+    MIi_CpuClear32(0, (u8 *) func_ov123_020990d8() + 0x210, 0x80);
+    MIi_CpuClear16(0, (u8 *) func_ov123_020990d8() + 0x290, 0x40);
+    MI_CpuFill8((u8 *) func_ov123_020990d8() + 0x2D0, 0, 0x20);
+    MIi_CpuClear32(0, (u8 *) func_ov123_020990d8() + 0x348, 0x84);
     if (arg0 == 1) {
         if (func_ov123_020990d8()->f15 == 0) {
             func_ov123_020990c4(3);

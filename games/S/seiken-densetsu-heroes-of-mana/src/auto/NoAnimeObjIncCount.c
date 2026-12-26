@@ -1,7 +1,7 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-M2C_UNK func_0200f8d4(M2C_UNK, M2C_UNK, void *);    /* extern */
+M2C_UNK OS_FreeToHeap(M2C_UNK, M2C_UNK, void *);    /* extern */
 M2C_UNK ResetVramMapX(s16, s16, u32);         /* extern */
 extern void *data_ov000_0204d468;
 extern void *data_ov000_0204d46c;
@@ -38,7 +38,7 @@ void NoAnimeObjIncCount(s32 arg8) {
                                       (u32) (temp_r1_2 << 0x1F) >> 0x1F);
                     }
                     if (temp_r5 != NULL) {
-                        func_0200f8d4(0, -1, temp_r5);
+                        OS_FreeToHeap(0, -1, temp_r5);
                     }
                 } else {
                     var_r4 = temp_r5 + 0x20;

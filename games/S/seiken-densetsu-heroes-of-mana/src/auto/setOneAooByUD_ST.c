@@ -95,7 +95,7 @@ extern D *data_02038538;
 extern Obj data_ov003_020acb90[];
 
 void *func_0200f948(s32, s32, s32);
-void func_02010e50(s32, void *, s32);
+void MIi_CpuClear16(s32, void *, s32);
 void SetUpOneMapObjByFirstPos(s32, Obj *, Pos *, s32, s32, s32);
 s32 SetUpOneFlyShip(s32, Obj *, Fly *, s32);
 void *SetHikusenMdl(s32);
@@ -105,7 +105,7 @@ s32 CheckHookUnderShip(Obj *);
 s32 searchUnitNumberInKuni(s32);
 s32 SetUpOneObjByFirstPos(s32, Obj *, Pos *, s32);
 void changeAnimationObj(Obj *, s32, s32);
-void func_0200f8d4(s32, s32, void *);
+void OS_FreeToHeap(s32, s32, void *);
 
 void setOneAooByUD_ST(s32 a, s32 b) {
     Ent *ent;
@@ -116,7 +116,7 @@ void setOneAooByUD_ST(s32 a, s32 b) {
     ent = &data_02038538->ents[b];
     obj = &data_ov003_020acb90[a];
     pos = func_0200f948(0, -1, 8);
-    func_02010e50(0, pos, 8);
+    MIi_CpuClear16(0, pos, 8);
     pos->x      = ent->x1a;
     pos->y      = ent->y1b;
     pos->b2     = 0;
@@ -162,6 +162,6 @@ void setOneAooByUD_ST(s32 a, s32 b) {
         }
     }
     if (pos != NULL) {
-        func_0200f8d4(0, -1, pos);
+        OS_FreeToHeap(0, -1, pos);
     }
 }

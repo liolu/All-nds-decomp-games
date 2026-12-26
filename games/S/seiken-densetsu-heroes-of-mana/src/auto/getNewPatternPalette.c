@@ -21,7 +21,7 @@ typedef struct G {
 extern G *data_ov000_0204d468;
 Pal *SearchObjPal(u32, u32);
 void *func_0200f948(u32, s32, s32);
-void func_02010e50(s16, void *, s32);
+void MIi_CpuClear16(s16, void *, s32);
 void *ReadAnaFile(s32, Q *, u32 *);
 
 Pal *getNewPatternPalette(u32 id, u32 mode) {
@@ -31,7 +31,7 @@ Pal *getNewPatternPalette(u32 id, u32 mode) {
     p = SearchObjPal(id, mode);
     if (p == 0) {
         p = func_0200f948(0, -1, 0x10);
-        func_02010e50(0, p, 0x10);
+        MIi_CpuClear16(0, p, 0x10);
         p->id   = id;
         p->cnt  = 1;
         p->mode = (u16) mode;

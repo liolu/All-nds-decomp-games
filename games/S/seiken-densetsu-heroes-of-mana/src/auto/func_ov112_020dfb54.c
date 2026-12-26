@@ -4,10 +4,10 @@ void *func_0200ae20(void);
 void *func_0200ab60(void);
 void *func_0200ae00(void);
 void *func_0200ab40(void);
-void *func_0200ad20(void);
-void *func_0200aa94(void);
-void *func_0200aca0(void);
-void *func_0200aa4c(void);
+void *G2_GetBG2ScrPtr(void);
+void *G2_GetBG2CharPtr(void);
+void *G2S_GetBG2ScrPtr(void);
+void *G2S_GetBG2CharPtr(void);
 
 void func_ov112_020dfb54(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     u8 *base;
@@ -29,11 +29,11 @@ void func_ov112_020dfb54(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 a
         }
     } else {
         if (!(arg5 & 1)) {
-            base = func_0200ad20();
-            func_0200aa94();
+            base = G2_GetBG2ScrPtr();
+            G2_GetBG2CharPtr();
         } else {
-            base = func_0200aca0();
-            func_0200aa4c();
+            base = G2S_GetBG2ScrPtr();
+            G2S_GetBG2CharPtr();
         }
         if (arg5 & 4) {
             base += 0x800;

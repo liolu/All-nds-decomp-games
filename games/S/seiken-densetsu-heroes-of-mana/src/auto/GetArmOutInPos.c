@@ -24,7 +24,7 @@ extern Cam *data_ov000_0204d468;
 extern s16 data_02032b88;
 void func_020084e8(void *, s32, s32);
 void func_02008504(void *, s32, s32);
-void func_02008520(void *, void *, void *);
+void MTX_MultVec33(void *, void *, void *);
 
 void GetArmOutInPos(ArmObj *o, s32 mode, s32 *out) {
     s32 v[3];
@@ -75,11 +75,11 @@ void GetArmOutInPos(ArmObj *o, s32 mode, s32 *out) {
                 v[1] = ((o->b - (o->a >> 1)) << 9) / 16;
             }
             v[2] = 0;
-            func_02008520(v, m, r);
+            MTX_MultVec33(v, m, r);
             i = (u16) (((-data_ov000_0204d468->rotA) << 16) / 1200) >> 4;
             i *= 2;
             func_02008504(m, *(&data_02032b88 + i), *(&data_02032b88 + (i + 1)));
-            func_02008520(r, m, v);
+            MTX_MultVec33(r, m, v);
             out[0] += v[0];
             out[1] += v[1];
             out[2] += v[2];

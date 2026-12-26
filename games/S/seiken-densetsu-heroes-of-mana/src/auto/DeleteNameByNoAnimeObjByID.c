@@ -7,7 +7,7 @@ typedef struct Nd {
     struct Nd *next;
 } Nd;
 void DeleteNoAnimeObjOnlyOne(s32);
-void func_0200f8d4(u32, s32, void *);
+void OS_FreeToHeap(u32, s32, void *);
 extern u8 *data_ov000_0204d470;
 void DeleteNameByNoAnimeObjByID(s32 a, s32 b, u8 id) {
     Nd **pp;
@@ -21,7 +21,7 @@ void DeleteNameByNoAnimeObjByID(s32 a, s32 b, u8 id) {
             next    = n->next;
             DeleteNoAnimeObjOnlyOne(obj);
             if (n != 0) {
-                func_0200f8d4(0, -1, n);
+                OS_FreeToHeap(0, -1, n);
             }
             *pp = next;
         } else {

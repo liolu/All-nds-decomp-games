@@ -4,8 +4,8 @@
 extern u32 data_ov123_020da700;
 extern u8 data_ov123_020da710;
 
-void func_02010f74(void *, s32, s32);
-void func_02011008(void *, void *, s32);
+void MI_CpuFill8(void *, s32, s32);
+void MI_CpuCopy8(void *, void *, s32);
 s32 func_ov123_0206bf90(u8 *, s32, s32, s32);
 
 void func_ov123_0206b998(u32 x) {
@@ -16,15 +16,15 @@ void func_ov123_0206b998(u32 x) {
     s32 dlo;
     s32 dhi;
 
-    func_02010f74(buf, 0, 0x2a);
-    func_02010f74(buf, 0xff, 6);
-    func_02011008(&data_ov123_020da710, buf + 6, 6);
+    MI_CpuFill8(buf, 0, 0x2a);
+    MI_CpuFill8(buf, 0xff, 6);
+    MI_CpuCopy8(&data_ov123_020da710, buf + 6, 6);
     *(u16 *) (buf + 0xc)  = 0x608;
     buf[0xf]              = 1;
     buf[0x15]             = 1;
     buf[0x10]             = 8;
     *(u16 *) (buf + 0x12) = 0x406;
-    func_02011008(&data_ov123_020da710, buf + 0x16, 6);
+    MI_CpuCopy8(&data_ov123_020da710, buf + 0x16, 6);
     d                     = data_ov123_020da700;
     dhi                   = (u16) (d >> 16);
     dlo                   = (u16) d;

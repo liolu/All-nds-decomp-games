@@ -12,7 +12,7 @@ typedef struct {
     u8 b455;
 } T;
 int func_ov123_020724c0(int, int);
-void func_02011008(void *, void *, int);
+void MI_CpuCopy8(void *, void *, int);
 void func_ov123_02073624(T *);
 int func_ov123_020724d0(void *, int, int);
 void func_ov123_02072344(T *self, u8 *buf) {
@@ -23,13 +23,13 @@ void func_ov123_02072344(T *self, u8 *buf) {
     if (func_ov123_020724c0(buf[0], buf[1]) == 0) {
         return;
     }
-    func_02011008(buf + 2, (u8 *) self + 0x34, 0x20);
+    MI_CpuCopy8(buf + 2, (u8 *) self + 0x34, 0x20);
     n = buf[0x22];
     p = buf + 0x23;
     if (n != 0x20) {
         self->b30 = 0;
     } else {
-        func_02011008(p, (u8 *) self + 0x74, 0x20);
+        MI_CpuCopy8(p, (u8 *) self + 0x74, 0x20);
         func_ov123_02073624(self);
     }
     q = p + n;

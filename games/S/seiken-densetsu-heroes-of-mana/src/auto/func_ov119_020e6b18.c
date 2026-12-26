@@ -1,13 +1,12 @@
-typedef unsigned short u16;
-typedef int s32;
-extern void func_0201677c(void);
-extern s32 func_020166fc(u16 *p);
+#include "m2c.h"
+void TP_RequestSamplingAsync(void);
+s32 TP_WaitCalibratedResult(void *);
 s32 func_ov119_020e6b18(void) {
-    u16 buf[4];
+    u8 sp[8];
     do {
-        func_0201677c();
-    } while (func_020166fc(buf) != 0);
-    if (buf[2] == 1 && buf[3] == 0) {
+        TP_RequestSamplingAsync();
+    } while (TP_WaitCalibratedResult(sp) != 0);
+    if (*(u16 *) (sp + 4) == 1 && *(u16 *) (sp + 6) == 0) {
         return 1;
     }
     return 0;

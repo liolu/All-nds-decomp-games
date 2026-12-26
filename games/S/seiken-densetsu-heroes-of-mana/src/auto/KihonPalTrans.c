@@ -20,7 +20,7 @@ typedef struct {
     u8 head[0x158];
     E e[2];
 } G;
-extern void func_02010e68(void *, void *, s32);
+extern void MIi_CpuCopy16(void *, void *, s32);
 extern s16 SearchCanUseObjPalNo(s32, u16);
 extern u8 data_020328e4[];
 extern G *data_ov000_0204d46c;
@@ -36,9 +36,9 @@ void KihonPalTrans(void) {
         data_ov000_0204d46c->e[i].pal = pal;
         *(u16 *) ((u8 *) (off + (s32) data_ov000_0204d46c) + 0x602) |= 1 << pal;
         if (data_ov000_0204d46c->e[i].f0.b0 == 1) {
-            func_02010e68(data_020328e4, data_ov000_0204d46c->e[i].f8 + (pal << 5), 0x20);
+            MIi_CpuCopy16(data_020328e4, data_ov000_0204d46c->e[i].f8 + (pal << 5), 0x20);
         } else {
-            func_02010e68(data_020328e4, data_ov000_0204d46c->e[i].buf + (pal << 5), 0x20);
+            MIi_CpuCopy16(data_020328e4, data_ov000_0204d46c->e[i].buf + (pal << 5), 0x20);
         }
     }
 }

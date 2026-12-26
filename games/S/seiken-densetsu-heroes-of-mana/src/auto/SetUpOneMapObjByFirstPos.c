@@ -155,7 +155,7 @@ typedef struct {
 
 extern G *data_02038538;
 extern u16 data_ov003_020a9608[];
-void func_02010e50(s32, void *, s32);
+void MIi_CpuClear16(s32, void *, s32);
 void *getNewPattern(s32, s32);
 void *getNewPatternPalette(s32, s32);
 void CancelTransTex2Vram(void *);
@@ -176,7 +176,7 @@ s32 SetUpOneMapObjByFirstPos(s32 a, Obj *o, Pos *p, s32 d, s32 idx, s32 val) {
     s32 r5;
     Pat *pat;
 
-    func_02010e50(0, o, 0x110);
+    MIi_CpuClear16(0, o, 0x110);
     o->w8.q = p->w4.lo;
     if (idx == 0xFFFF) {
         return 0;

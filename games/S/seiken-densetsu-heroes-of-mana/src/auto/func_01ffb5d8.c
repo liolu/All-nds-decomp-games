@@ -4,14 +4,14 @@ extern void func_01ffa778();
 asm void func_01ffb5d8(void) {
     ldr r5, [r0, #-0x20]
     ldr r6, [r0, #-0x1c]
-    b L_01ffa18c
+    b L_01ffb5fc
     ldr r5, [r0, #-0x18]
     ldr r6, [r0, #-0x14]
-    b L_01ffa18c
+    b L_01ffb5fc
     ldr r5, [r0, #-0x10]
     ldr r6, [r0, #-0xc]
-    b L_01ffa18c
-L_01ffa18c:
+    b L_01ffb5fc
+L_01ffb5fc:
     mov r4, #0x4
     bl func_01ffa778
     ldmfd sp!, {pc}

@@ -14,14 +14,14 @@ typedef struct {
 } Ctx;
 extern Ctx *data_ov000_0204d468;
 extern u8 *func_0200f948(u32, s32, s32);
-extern void func_02010e50(s16, void *, s32);
-extern void func_0200f8d4(u32, s32, void *);
+extern void MIi_CpuClear16(s16, void *, s32);
+extern void OS_FreeToHeap(u32, s32, void *);
 
 s32 GetEmptyModelId(void) {
     Node *n = data_ov000_0204d468->head;
     u8 *buf = func_0200f948(0, -1, 0x100);
     s32 i;
-    func_02010e50(0, buf, 0x100);
+    MIi_CpuClear16(0, buf, 0x100);
     for (; n != 0; n = n->next) {
         buf[(u8) n->id] = 1;
     }
@@ -31,7 +31,7 @@ s32 GetEmptyModelId(void) {
         }
     }
     if (buf != 0) {
-        func_0200f8d4(0, -1, buf);
+        OS_FreeToHeap(0, -1, buf);
     }
     return i;
 }

@@ -50,8 +50,8 @@ extern SyncGlob *data_ov000_0204d468;
 extern SyncCfg *data_ov000_0204d46c;
 extern Vec32 data_ov003_020a1208;
 
-void func_0200b424(void);
-void func_0200b294(void);
+void G3X_Reset(void);
+void G3X_ResetMtxStack(void);
 void MoveViewPoint(void);
 void MoveChangeLookPos(void);
 void SetCameraPoint(void);
@@ -65,8 +65,8 @@ void AnimationAllMap_Object(s32 a);
 void FlyArmAllAnime(void);
 void ClearPolWorkOne(s32 a);
 s32 GetRnd(void);
-void func_0200b6bc(void *eye, Vec32 *cam, Vec32 *at, s32 flag, void *mtx);
-void func_0200b020(void *m);
+void G3i_LookAt_(void *eye, Vec32 *cam, Vec32 *at, s32 flag, void *mtx);
+void G3_LoadMtx43(void *m);
 void PutNowCurSorIn3D(void);
 void putKisekiToDistance(void);
 void DrawModelType(s32 a, s32 b);
@@ -100,8 +100,8 @@ void OneSyncUpDate(void) {
     Vec32 cam;
     Vec32 at;
 
-    func_0200b424();
-    func_0200b294();
+    G3X_Reset();
+    G3X_ResetMtxStack();
     MoveViewPoint();
     MoveChangeLookPos();
     SetCameraPoint();
@@ -127,22 +127,22 @@ void OneSyncUpDate(void) {
     if (data_ov000_0204d468->shake) {
         at.x += (GetRnd() & 0x7FF) - 0x3FF;
     }
-    func_0200b6bc(data_ov000_0204d468->lookAt, &cam, &at, 1, data_ov000_0204d468->mtx);
+    G3i_LookAt_(data_ov000_0204d468->lookAt, &cam, &at, 1, data_ov000_0204d468->mtx);
     *(vu32 *) 0x040004C8 = 0x2D8B6127;
     *(vu32 *) 0x040004CC = 0x7FFF;
     *(vu32 *) 0x04000440 = 2;
     *(vu32 *) 0x04000444 = 0;
-    func_0200b020(data_ov000_0204d468->mtx);
+    G3_LoadMtx43(data_ov000_0204d468->mtx);
     PutNowCurSorIn3D();
     putKisekiToDistance();
     DrawModelType(1, 0);
     DrawModelType(0, 0);
-    func_0200b020(data_ov000_0204d468->mtx);
+    G3_LoadMtx43(data_ov000_0204d468->mtx);
     PutNowCurSorIn3D();
     putKisekiToDistance();
     DrawModelType(1, 1);
     DrawModelType(0, 1);
-    func_0200b020(data_ov000_0204d468->mtx);
+    G3_LoadMtx43(data_ov000_0204d468->mtx);
     PutOrderingInitialize();
     putAllP_Obj();
     putAllMap_Object();

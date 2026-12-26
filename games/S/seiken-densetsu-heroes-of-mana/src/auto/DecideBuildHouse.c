@@ -20,8 +20,8 @@ typedef struct {
 extern G *data_ov000_0204d468;
 
 s32 *func_0200f948(s32, s32, s32);
-void func_02010e50(s32, void *, s32);
-void func_0200f8d4(s32, s32, void *);
+void MIi_CpuClear16(s32, void *, s32);
+void OS_FreeToHeap(s32, s32, void *);
 s32 GetRnd(void);
 
 s32 DecideBuildHouse(A *a, L *l) {
@@ -38,7 +38,7 @@ s32 DecideBuildHouse(A *a, L *l) {
         return 9;
     }
     buf = func_0200f948(0, -1, 0x18);
-    func_02010e50(0, buf, 0x18);
+    MIi_CpuClear16(0, buf, 0x18);
     cnt = 0;
     for (i = 0; i < l->n; i++) {
         v = l->items[i];
@@ -52,7 +52,7 @@ s32 DecideBuildHouse(A *a, L *l) {
     }
     if (cnt == 0) {
         if (buf != 0) {
-            func_0200f8d4(0, -1, buf);
+            OS_FreeToHeap(0, -1, buf);
         }
         return 9;
     }
@@ -84,7 +84,7 @@ s32 DecideBuildHouse(A *a, L *l) {
         k = sel;
     }
     if (buf != 0) {
-        func_0200f8d4(0, -1, buf);
+        OS_FreeToHeap(0, -1, buf);
     }
     return k;
 }

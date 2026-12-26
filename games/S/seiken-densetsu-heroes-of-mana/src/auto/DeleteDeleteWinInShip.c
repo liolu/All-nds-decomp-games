@@ -1,7 +1,7 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 u16 *ReadShipsCompFile(int, int, int *);
-void func_0200f8d4(int, int);
+void OS_FreeToHeap(int, int);
 void deleteComObjByComno(void *, int);
 extern u8 *data_ov109_020e54c0;
 void DeleteDeleteWinInShip(void) {
@@ -26,7 +26,7 @@ void DeleteDeleteWinInShip(void) {
             dst++;
         }
         if (buf != 0) {
-            func_0200f8d4(0, -1);
+            OS_FreeToHeap(0, -1);
         }
         deleteComObjByComno(data_ov109_020e54c0 + 0x3C, 0xFF01);
     }

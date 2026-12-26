@@ -21,7 +21,7 @@ void func_ov123_020c3964(void);
 void func_ov123_020c3778(void);
 void func_ov123_020c3760(void);
 s32 func_ov123_020c3724(void);
-void func_02020034(void);
+void MB_EndToIdle(void);
 s32 func_ov123_020c29f0(void);
 s32 func_ov123_020c203c(void);
 void func_ov123_020c2098(void);
@@ -77,7 +77,7 @@ void func_ov123_020c3cc0(void) {
             func_ov123_020c3724();
             return;
         case 18:
-            func_02020034();
+            MB_EndToIdle();
             data_ov123_020dfbcc->f9c   = 0;
             data_ov123_020dfbcc->state = 0x16;
             return;

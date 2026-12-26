@@ -33,8 +33,8 @@ typedef struct {
 void func_ov121_020ee220(s32, s32);
 s32 func_ov121_020e7bc8(void);
 void func_ov121_020ee468(s32);
-s32 func_02016fd8(void);
-s32 func_02016ff4(s32);
+s32 PM_GetLCDPower(void);
+s32 PM_SetLCDPower(s32);
 s32 func_ov121_020e7db8(void);
 void SetTrsObjCommand(s32, s32, s32, s32);
 void func_ov121_020e77d8(void);
@@ -51,9 +51,9 @@ s32 Sample_SeparateOfAfterBattle(void) {
     func_ov121_020ee220(0x10000, 0x40000000);
     func_ov121_020e7bc8();
     func_ov121_020ee468(0x10000);
-    if (((s32) (*(volatile u16 *) 0x27fffa8 & 0x8000) >> 15) == 0 && func_02016fd8() == 0) {
+    if (((s32) (*(volatile u16 *) 0x27fffa8 & 0x8000) >> 15) == 0 && PM_GetLCDPower() == 0) {
         do {
-        } while (func_02016ff4(1) != 1);
+        } while (PM_SetLCDPower(1) != 1);
     }
     if (data_ov000_0204d468->f28 == 0) {
         func_ov121_020ee220(0x20000, 0x40000000);

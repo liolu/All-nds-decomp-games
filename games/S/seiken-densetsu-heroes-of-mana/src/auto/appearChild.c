@@ -32,7 +32,7 @@ typedef struct {
     u8 b2e;
     u8 b2f;
 } Cfg;
-void func_02010e68(void *, void *, s32);
+void MIi_CpuCopy16(void *, void *, s32);
 void SetEntryflagBeacon(s32);
 s32 func_ov121_020ef060(u8);
 void func_ov121_020ef250(Beacon *);
@@ -45,7 +45,7 @@ void appearChild(void) {
 
     SetEntryflagBeacon(0);
     if (data_ov000_0204d460 != 0) {
-        func_02010e68(&data_ov003_020b11fc, s.data, 0x14);
+        MIi_CpuCopy16(&data_ov003_020b11fc, s.data, 0x14);
         s.b    = data_ov003_020b11cc.b2f;
         s.f6   = func_ov121_020ef060(data_ov003_020b11cc.b29);
         s.f0   = 1;

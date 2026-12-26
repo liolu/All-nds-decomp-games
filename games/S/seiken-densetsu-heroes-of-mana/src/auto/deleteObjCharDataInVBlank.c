@@ -14,7 +14,7 @@ typedef struct G {
     Node *list;
 } G;
 
-void func_0200f8d4(s32, s32, void *);
+void OS_FreeToHeap(s32, s32, void *);
 extern G *data_ov000_0204d468;
 extern u8 *data_ov000_0204d46c;
 
@@ -33,7 +33,7 @@ void deleteObjCharDataInVBlank(void) {
             (data_ov000_0204d46c + cur->bank * 0x4b0)[(b >> 3) + 0x580] &= ~(1 << (b & 7));
         }
         if (cur != NULL) {
-            func_0200f8d4(0, -1, cur);
+            OS_FreeToHeap(0, -1, cur);
         }
     }
     data_ov000_0204d468->list = NULL;

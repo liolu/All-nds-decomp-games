@@ -4,7 +4,7 @@ typedef struct S {
     struct S *b;
 } S;
 extern void ReleaseTexAreaOne(int);
-extern void func_0200f8d4(int, int, void *);
+extern void OS_FreeToHeap(int, int, void *);
 void deleteTexByBeforeSub(S *p) {
     if (p) {
         if (p->b) {
@@ -12,7 +12,7 @@ void deleteTexByBeforeSub(S *p) {
         }
         ReleaseTexAreaOne(p->a);
         if (p) {
-            func_0200f8d4(0, -1, p);
+            OS_FreeToHeap(0, -1, p);
         }
     }
 }

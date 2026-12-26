@@ -10,7 +10,7 @@ extern u8 *data_ov000_0204d468;
 extern u8 data_ov003_020a5e90[];
 
 void *func_0200f948(u32 a, s32 b, s32 c);
-void func_02010e50(u16 v, void *dst, u32 n);
+void MIi_CpuClear16(u16 v, void *dst, u32 n);
 s32 GetFreeScenarioOnOff(s32 v);
 
 u8 *GetCanSelMapInVS(void) {
@@ -21,7 +21,7 @@ u8 *GetCanSelMapInVS(void) {
     u32 m;
 
     buf = (u8 *) func_0200f948(0, -1, 8);
-    func_02010e50(0, buf, 8);
+    MIi_CpuClear16(0, buf, 8);
     n = *(s32 *) (data_ov000_0204d468 + 0x90);
     if (n >= 0x28) {
         n = 0x27;

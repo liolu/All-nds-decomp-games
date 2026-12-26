@@ -66,9 +66,9 @@ extern MapDef data_ov003_020a9364[];
 extern MapMdl data_ov003_020a936c[];
 
 void AddModel(u16 id, s32 flag, VecFx32 *scale, VecFx32 *pos, SVec *rot, s32 a, s32 b, s32 c);
-void func_0200f8d4(s32 a, s32 b, void *p);
+void OS_FreeToHeap(s32 a, s32 b, void *p);
 void *func_0200f948(s32 a, s32 b, u32 size);
-void func_02010e68(const void *src, void *dst, u32 size);
+void MIi_CpuCopy16(const void *src, void *dst, u32 size);
 s32 GetHighPlace(s32 x, s32 z);
 void AddMap_Objects(void *obj, s32 a, s32 b);
 
@@ -94,11 +94,11 @@ void SetTEST_Model(void) {
     rot.z   = 0;
     AddModel(data_ov000_0204d468->map, 1, &scale, &pos, &rot, 0, 0, 0);
     if (data_ov000_0204d468->buf != NULL) {
-        func_0200f8d4(0, -1, data_ov000_0204d468->buf);
+        OS_FreeToHeap(0, -1, data_ov000_0204d468->buf);
         data_ov000_0204d468->buf = NULL;
     }
     data_ov000_0204d468->buf = func_0200f948(0, -1, data_ov000_0204d468->size);
-    func_02010e68(data_ov000_0204d468->src, data_ov000_0204d468->buf, data_ov000_0204d468->size);
+    MIi_CpuCopy16(data_ov000_0204d468->src, data_ov000_0204d468->buf, data_ov000_0204d468->size);
     e = data_ov003_020a936c[data_ov000_0204d468->map].mdl;
     for (i = 0; i < data_ov003_020a9364[data_ov000_0204d468->map].nmdl; i++) {
         scale.x = e->sx * 0x199 / 256;

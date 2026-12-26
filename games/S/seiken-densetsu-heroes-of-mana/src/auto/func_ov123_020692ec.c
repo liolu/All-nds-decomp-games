@@ -1,6 +1,6 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
-extern u8 data_0203a44c[];
+extern u8 OSi_ThreadInfo[];
 extern u16 data_ov123_020da6b8;
 u16 func_ov123_020692ec(void) {
     s32 found;
@@ -8,7 +8,7 @@ u16 func_ov123_020692ec(void) {
     u16 id;
     u8 *p;
     u8 *head;
-    head = *(u8 **) (data_0203a44c + 8);
+    head = *(u8 **) (OSi_ThreadInfo + 8);
     do {
         found               = 0;
         data_ov123_020da6b8 = data_ov123_020da6b8 + 1;

@@ -30,8 +30,8 @@ extern G *data_ov000_0204d468;
 extern T *data_02038538;
 
 void *func_0200f948(u32, s32, s32);
-void func_02010e50(s32, void *, s32);
-void func_0200f8d4(u32, s32, void *);
+void MIi_CpuClear16(s32, void *, s32);
+void OS_FreeToHeap(u32, s32, void *);
 s32 GetRnd(void);
 
 u8 DecideMakeUnitFromType(O *o, s32 type) {
@@ -49,7 +49,7 @@ u8 DecideMakeUnitFromType(O *o, s32 type) {
         return 0;
     }
     w = func_0200f948(0, -1, 12);
-    func_02010e50(0, w, 12);
+    MIi_CpuClear16(0, w, 12);
     base = t7 * 6;
     cnt  = 0;
     for (i = 0; i < 3; i++) {
@@ -61,7 +61,7 @@ u8 DecideMakeUnitFromType(O *o, s32 type) {
     }
     if (cnt == 0) {
         if (w != NULL) {
-            func_0200f8d4(0, -1, w);
+            OS_FreeToHeap(0, -1, w);
         }
         return 0;
     }
@@ -93,7 +93,7 @@ u8 DecideMakeUnitFromType(O *o, s32 type) {
         k = sel;
     }
     if (w != NULL) {
-        func_0200f8d4(0, -1, w);
+        OS_FreeToHeap(0, -1, w);
     }
     return data_ov000_0204d468->p[o->w4.sel][base + k * 2 + 0x14];
 }

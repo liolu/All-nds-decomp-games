@@ -3,7 +3,7 @@
 extern s32 data_ov120_020ef63c[];
 extern u8 data_ov120_020ef160[];
 s32 func_0200f948(u32 a, s32 b, s32 c);
-void func_0200f8d4(u32 a, s32 b, void *c);
+void OS_FreeToHeap(u32 a, s32 b, void *c);
 
 s32 func_ov120_020e58f8(void) {
     s32 i;
@@ -33,7 +33,7 @@ s32 func_ov120_020e58f8(void) {
         do {
             v = data_ov120_020ef63c[646 + k];
             if (v != 0) {
-                func_0200f8d4(0, -1, (void *) v);
+                OS_FreeToHeap(0, -1, (void *) v);
             }
             k += 1;
         } while (k < 0xB);

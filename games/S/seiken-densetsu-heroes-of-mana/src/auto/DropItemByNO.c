@@ -8,7 +8,7 @@ typedef struct Ana {
 Ana *ReadAnaFile(s32, s32 *, s32 *);
 void SetDropItemByData(void *);
 void func_02010910(void);
-void func_0200f8d4(u32, s32, void *);
+void OS_FreeToHeap(u32, s32, void *);
 void DropItemByNO(s32 no) {
     s32 args[4];
     s32 out;
@@ -24,7 +24,7 @@ void DropItemByNO(s32 no) {
             func_02010910();
         }
         if (a != 0) {
-            func_0200f8d4(0, -1, a);
+            OS_FreeToHeap(0, -1, a);
         }
     } else {
         func_02010910();

@@ -51,7 +51,7 @@ typedef struct {
 extern u16 data_ov003_020a3a6c[];
 extern G *data_02038538;
 
-s32 func_0202fa9c(s32, s32);
+s32 _s32_div_f(s32, s32);
 
 s32 GetAreaMapIcon(O *o) {
     s32 icon, pct;
@@ -94,7 +94,7 @@ s32 GetAreaMapIcon(O *o) {
                     }
                 }
 
-                pct = func_0202fa9c(data_02038538->e[o->hd8].h10 * 100, data_02038538->e[o->hd8].h12);
+                pct = _s32_div_f(data_02038538->e[o->hd8].h10 * 100, data_02038538->e[o->hd8].h12);
                 if (pct < 0x51) {
                     if (pct >= 0x33) {
                         icon += 4;

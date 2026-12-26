@@ -1,0 +1,16 @@
+#include "m2c.h"
+
+u32 func_02010560(void);                            /* extern */
+void func_02010574(u32 arg0);                       /* extern */
+
+void MIi_DmaSetParams(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    u32 irq;
+    u32 *p;
+
+    irq  = func_02010560();
+    p    = (u32 *) (arg0 * 0xC + 0x040000B0);
+    p[0] = arg1;
+    p[1] = arg2;
+    p[2] = arg3;
+    func_02010574(irq);
+}

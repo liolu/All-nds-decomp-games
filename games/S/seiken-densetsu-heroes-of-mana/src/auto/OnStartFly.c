@@ -27,14 +27,14 @@ typedef struct {
 
 extern H *data_ov000_0204d468;
 extern void *func_0200f948(s32, s32, s32);
-extern void func_02010e50(s32, void *, s32);
-extern void func_02010e68(void *, void *, s32);
+extern void MIi_CpuClear16(s32, void *, s32);
+extern void MIi_CpuCopy16(void *, void *, s32);
 extern void SetObjBitMap(void *, s32, s32, s32, s32);
 extern s32 GetBoxSize4fly(E *, s32, s32);
 extern void CheckBoxAround4fly(E *, E *, u16);
 extern void CheckOneLine4fly(E *, E *, s32);
 extern u16 changeKiseki2short(u8 *, s32);
-extern void func_0200f8d4(s32, s32, void *);
+extern void OS_FreeToHeap(s32, s32, void *);
 
 void *OnStartFly(s32 a0, s32 a1, s32 x, s32 y) {
     s32 sp0c = 0;
@@ -51,7 +51,7 @@ void *OnStartFly(s32 a0, s32 a1, s32 x, s32 y) {
     data_ov000_0204d468->p288 = func_0200f948(0, -1, 0x2400);
     data_ov000_0204d468->p28c = func_0200f948(0, -1, 0x2400);
     r10                       = func_0200f948(0, -1, 0x300);
-    func_02010e50(0, data_ov000_0204d468->p2d8, 0x1900);
+    MIi_CpuClear16(0, data_ov000_0204d468->p2d8, 0x1900);
     SetObjBitMap(data_ov000_0204d468->p2d8, a0, a1, x, y);
     data_ov000_0204d468->p288->mode = 2;
     data_ov000_0204d468->p288->b0   = a0;
@@ -64,7 +64,7 @@ void *OnStartFly(s32 a0, s32 a1, s32 x, s32 y) {
         do {
             s32 r5;
             H *g;
-            func_02010e68(data_ov000_0204d468->p288, &cur, 0xc);
+            MIi_CpuCopy16(data_ov000_0204d468->p288, &cur, 0xc);
             g  = data_ov000_0204d468;
             r4 = 1;
             r5 = 0;
@@ -76,7 +76,7 @@ void *OnStartFly(s32 a0, s32 a1, s32 x, s32 y) {
                     E *e   = (E *) (pb + r6);
                     if (cur.b0 == pb[r6] && cur.b1 == e->b1) {
                     } else {
-                        func_02010e68(e, (u8 *) data_ov000_0204d468->p288 + r7, 0xc);
+                        MIi_CpuCopy16(e, (u8 *) data_ov000_0204d468->p288 + r7, 0xc);
                         r7 += 0xc;
                         r5++;
                     }
@@ -88,13 +88,13 @@ void *OnStartFly(s32 a0, s32 a1, s32 x, s32 y) {
             g->h2dc = r5;
             r4      = 1;
             if (cur.b0 == x && cur.b1 == y) {
-                func_02010e68(&cur, (u8 *) data_ov000_0204d468->p28c + sp08 * 0xc, 0xc);
+                MIi_CpuCopy16(&cur, (u8 *) data_ov000_0204d468->p28c + sp08 * 0xc, 0xc);
                 sp08++;
                 break;
             }
             r4 = GetBoxSize4fly(&cur, x, y);
             if (cur.b2 != 0 && cur.b3 != 0) {
-                func_02010e68(&cur, (u8 *) data_ov000_0204d468->p28c + sp04, 0xc);
+                MIi_CpuCopy16(&cur, (u8 *) data_ov000_0204d468->p28c + sp04, 0xc);
                 sp04 += 0xc;
                 sp08++;
                 if (r4 == 1) {
@@ -117,15 +117,15 @@ void *OnStartFly(s32 a0, s32 a1, s32 x, s32 y) {
     }
     if (r4 == 0) {
         if (data_ov000_0204d468->p288 != 0) {
-            func_0200f8d4(0, -1, data_ov000_0204d468->p288);
+            OS_FreeToHeap(0, -1, data_ov000_0204d468->p288);
             data_ov000_0204d468->p288 = 0;
         }
         if (data_ov000_0204d468->p28c != 0) {
-            func_0200f8d4(0, -1, data_ov000_0204d468->p28c);
+            OS_FreeToHeap(0, -1, data_ov000_0204d468->p28c);
             data_ov000_0204d468->p28c = 0;
         }
         if (r10 != 0) {
-            func_0200f8d4(0, -1, r10);
+            OS_FreeToHeap(0, -1, r10);
         }
         return 0;
     }
@@ -191,18 +191,18 @@ void *OnStartFly(s32 a0, s32 a1, s32 x, s32 y) {
     }
     data_ov000_0204d468->h2f4 = changeKiseki2short(r10, data_ov000_0204d468->h2f4);
     if (data_ov000_0204d468->p288 != 0) {
-        func_0200f8d4(0, -1, data_ov000_0204d468->p288);
+        OS_FreeToHeap(0, -1, data_ov000_0204d468->p288);
         data_ov000_0204d468->p288 = 0;
     }
     if (data_ov000_0204d468->p28c != 0) {
-        func_0200f8d4(0, -1, data_ov000_0204d468->p28c);
+        OS_FreeToHeap(0, -1, data_ov000_0204d468->p28c);
         data_ov000_0204d468->p28c = 0;
     }
     {
         void *res = func_0200f948(0, -1, data_ov000_0204d468->h2f4 * 2);
-        func_02010e68(r10, res, data_ov000_0204d468->h2f4 * 2);
+        MIi_CpuCopy16(r10, res, data_ov000_0204d468->h2f4 * 2);
         if (r10 != 0) {
-            func_0200f8d4(0, -1, r10);
+            OS_FreeToHeap(0, -1, r10);
         }
         return res;
     }

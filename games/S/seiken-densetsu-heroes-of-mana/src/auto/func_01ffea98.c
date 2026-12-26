@@ -9,10 +9,10 @@ asm void func_01ffea98(void) {
     str r9, [r1, #0x6c]
     add r8, r1, #0x78
     mov r9, #0x0
-L_01ffea78:
+L_01ffeab8:
     str r9, [r8], #0x4
     subs r7, r7, #0x1
-    bne L_01ffea78
+    bne L_01ffeab8
     mov pc, lr
 }
 // clang-format on

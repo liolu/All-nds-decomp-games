@@ -29,9 +29,9 @@ extern u8 *data_ov000_0204d46c;
 void ResetObjPalMapX(s32, s32, s32);
 s32 SearchCanUseObjPalNo(s32, s32);
 void *getIconObjPalData(s32 *, s32);
-void func_02010e68(void *, void *, s32);
-void func_0200f8d4(u32, s32, void *);
-void func_0200ae9c(void *, s32, s32, s32, s32, s32);
+void MIi_CpuCopy16(void *, void *, s32);
+void OS_FreeToHeap(u32, s32, void *);
+void G2x_SetBlendBrightnessExt_(void *, s32, s32, s32, s32, s32);
 void *getIconObjAnimeData(s32);
 
 void SetUpNikoChanIcon(void) {
@@ -47,18 +47,18 @@ void SetUpNikoChanIcon(void) {
     *(u16 *) (data_ov000_0204d46c + 0x602) |= 1 << data_ov000_0204d468->pal;
     data = getIconObjPalData(&sz, 2);
     if (((NikoB *) data_ov000_0204d46c)->f158.flag == 1) {
-        func_02010e68(data, ((NikoB *) data_ov000_0204d46c)->p160 + (data_ov000_0204d468->pal << 5), 0x20);
-        func_02010e68(data, data_ov000_0204d46c + 0x368 + (data_ov000_0204d468->pal << 5), 0x20);
+        MIi_CpuCopy16(data, ((NikoB *) data_ov000_0204d46c)->p160 + (data_ov000_0204d468->pal << 5), 0x20);
+        MIi_CpuCopy16(data, data_ov000_0204d46c + 0x368 + (data_ov000_0204d468->pal << 5), 0x20);
     } else {
-        func_02010e68(data, data_ov000_0204d46c + 0x368 + (data_ov000_0204d468->pal << 5), 0x20);
+        MIi_CpuCopy16(data, data_ov000_0204d46c + 0x368 + (data_ov000_0204d468->pal << 5), 0x20);
     }
     if (data != 0) {
-        func_0200f8d4(0, -1, data);
+        OS_FreeToHeap(0, -1, data);
     }
     zero = 0;
-    func_0200ae9c((void *) 0x4000050, 0x10, 0xF, 0x10, zero, zero);
+    G2x_SetBlendBrightnessExt_((void *) 0x4000050, 0x10, 0xF, 0x10, zero, zero);
     if (data_ov000_0204d468->p138 != 0) {
-        func_0200f8d4(0, -1, data_ov000_0204d468->p138);
+        OS_FreeToHeap(0, -1, data_ov000_0204d468->p138);
         data_ov000_0204d468->p138 = (void *) zero;
     }
     data_ov000_0204d468->p138 = getIconObjAnimeData(2);

@@ -2,7 +2,7 @@
 #include "m2c.h"
 
 u16 *ReadShipsCompFile(s32, s32, s32 *);
-void func_0200f8d4(s32, s32, void *);
+void OS_FreeToHeap(s32, s32, void *);
 void DeleteNameByNoAnimeObjByID(s32, s32, s32);
 typedef struct S {
     u32 lo : 4;
@@ -36,7 +36,7 @@ void DeleteHelpInShip(void) {
             } while (i < cnt / 2);
         }
         if (buf != NULL) {
-            func_0200f8d4(0, -1, buf);
+            OS_FreeToHeap(0, -1, buf);
         }
         DeleteNameByNoAnimeObjByID(1, 0, 0);
     }

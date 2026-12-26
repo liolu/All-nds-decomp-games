@@ -17,8 +17,8 @@ typedef struct Gs {
 } Gs;
 extern Gs *data_ov000_0204d468;
 void *func_0200f948(u32, s32, s32);
-void func_02010e68(void *, void *, s32);
-void func_02010e50(s16, void *, s32);
+void MIi_CpuCopy16(void *, void *, s32);
+void MIi_CpuClear16(s16, void *, s32);
 void checkPoint(void *, Pt *, s32 *);
 void func_02010910(void);
 void ComIcomPut(void *, s32, s32, s32);
@@ -28,10 +28,10 @@ void VBlankIntrWaitInGame(void);
 void deleteGetRECTIcon(void);
 void func_0200af18(void *, s32, s32, s32, s32);
 void ScenarioScriptMove(void);
-void func_0200ae9c(void *, s32, s32, s32, s32, s32);
+void G2x_SetBlendBrightnessExt_(void *, s32, s32, s32, s32, s32);
 void putMode2NormalP_Obj(void);
 void putMode2SelectRect_Obj(void *);
-void func_0200f8d4(u32, s32, void *);
+void OS_FreeToHeap(u32, s32, void *);
 
 void PaintScreenOutRect(void) {
     u8 *buf;
@@ -39,7 +39,7 @@ void PaintScreenOutRect(void) {
     s32 cnt;
     s32 i;
     buf = func_0200f948(0, -1, 0x6000);
-    func_02010e68(*(void **) ((u8 *) data_ov000_0204d468 + 0x46C), buf, 0x6000);
+    MIi_CpuCopy16(*(void **) ((u8 *) data_ov000_0204d468 + 0x46C), buf, 0x6000);
     pts      = func_0200f948(0, -1, 0x6000);
     cnt      = 4;
     pts[0].x = 0;
@@ -67,7 +67,7 @@ void PaintScreenOutRect(void) {
         MoveUnitAndAnime(1, 0);
     }
     VBlankIntrWaitInGame();
-    func_02010e68(buf, *(void **) ((u8 *) data_ov000_0204d468 + 0x46C), 0x6000);
+    MIi_CpuCopy16(buf, *(void **) ((u8 *) data_ov000_0204d468 + 0x46C), 0x6000);
     deleteGetRECTIcon();
     func_0200af18((void *) 0x4000050, 2, 1, 0, 7);
     for (i = 0; i < 0x1E; i++) {
@@ -83,14 +83,14 @@ void PaintScreenOutRect(void) {
         }
         VBlankIntrWaitInGame();
     }
-    func_0200ae9c((void *) 0x4000050, 0x10, 0xF, 0x10, 0, 0);
+    G2x_SetBlendBrightnessExt_((void *) 0x4000050, 0x10, 0xF, 0x10, 0, 0);
     putMode2NormalP_Obj();
     putMode2SelectRect_Obj(buf);
-    func_02010e50(0, *(void **) ((u8 *) data_ov000_0204d468 + 0x46C), 0x6000);
+    MIi_CpuClear16(0, *(void **) ((u8 *) data_ov000_0204d468 + 0x46C), 0x6000);
     if (buf != NULL) {
-        func_0200f8d4(0, -1, buf);
+        OS_FreeToHeap(0, -1, buf);
     }
     if (pts != NULL) {
-        func_0200f8d4(0, -1, pts);
+        OS_FreeToHeap(0, -1, pts);
     }
 }

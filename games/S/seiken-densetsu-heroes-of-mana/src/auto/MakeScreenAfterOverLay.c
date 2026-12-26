@@ -106,7 +106,7 @@ extern Ent110 data_ov003_020acb90[];
 void ReadUnitLogic(u32);
 s32 MakeOnePlane1bit(void);
 void UncompressPlane(void *, void *, s32);
-void func_020094a0(u32, s32);
+void GXx_SetMasterBrightness_(u32, s32);
 void SiteRestoreMaskMap(void);
 void ChangeGamenMode(void);
 void SiteSwitching(u32);
@@ -138,8 +138,8 @@ void MakeScreenAfterOverLay(Fl *flags) {
             }
             UncompressPlane(data_ov000_0204d468->f680, data_ov000_0204d468->f688, 0x1800);
         }
-        func_020094a0(0x0400006C, -0x10);
-        func_020094a0(0x0400106C, -0x10);
+        GXx_SetMasterBrightness_(0x0400006C, -0x10);
+        GXx_SetMasterBrightness_(0x0400106C, -0x10);
         t = data_ov000_0204d468->fD8.sel;
         if (data_ov000_0204d468->f10.b29) {
             SiteRestoreMaskMap();
@@ -161,8 +161,8 @@ void MakeScreenAfterOverLay(Fl *flags) {
     }
     *(u16 *) 0x04000304 = (*(u16 *) 0x04000304 & ~0x8000) | ((data_ov000_0204d468->f7AC != 0) << 0xF);
     ana_InitVRAM();
-    func_020094a0(0x0400006C, -0x10);
-    func_020094a0(0x0400106C, -0x10);
+    GXx_SetMasterBrightness_(0x0400006C, -0x10);
+    GXx_SetMasterBrightness_(0x0400106C, -0x10);
     if (flags->b4) {
         MakeGameScreenOn();
         SelectUnitInAreaMap();

@@ -8,14 +8,14 @@ typedef struct {
     u32 a;
     u8 *p;
 } T;
-extern T data_0203a44c;
+extern T OSi_ThreadInfo;
 extern s32 (*data_ov123_020da6f8)(void);
 
 void func_ov123_02068e0c(void) {
     u8 *r4;
     s32 r6;
 
-    r4 = *(u8 **) (data_0203a44c.p + 0xA4);
+    r4 = *(u8 **) (OSi_ThreadInfo.p + 0xA4);
     if (r4 == 0) {
         return;
     }

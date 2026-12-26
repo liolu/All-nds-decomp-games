@@ -24,9 +24,9 @@ void func_02010910(void);
 void WH_ChangeSysState(s32);
 s32 WH_StateInSetChildWEPKey(void);
 s32 WH_StateInStartChild(void);
-void func_02011008(void *, void *, u32);
-void func_0200f058(void *, u32);
-void func_0200f07c(void);
+void MI_CpuCopy8(void *, void *, u32);
+void DC_FlushRange(void *, u32);
+void DC_WaitWriteBufferEmpty(void);
 
 s32 WH_ChildConnect(s32 mode, u8 *bss) {
     (void) (data_ov003_020b22e0.sysState == 1 || (func_02010910(), 0));
@@ -41,9 +41,9 @@ s32 WH_ChildConnect(s32 mode, u8 *bss) {
     data_ov003_020b22e0.mode = mode;
     WH_ChangeSysState(3);
     if (mode == 1 || mode == 3 || mode == 5) {
-        func_02011008(bss, data_ov003_020b23c0, 0xc0);
-        func_0200f058(data_ov003_020b23c0, 0xc0);
-        func_0200f07c();
+        MI_CpuCopy8(bss, data_ov003_020b23c0, 0xc0);
+        DC_FlushRange(data_ov003_020b23c0, 0xc0);
+        DC_WaitWriteBufferEmpty();
         if (data_ov003_020b22e0.wepKey != 0) {
             return WH_StateInSetChildWEPKey();
         }

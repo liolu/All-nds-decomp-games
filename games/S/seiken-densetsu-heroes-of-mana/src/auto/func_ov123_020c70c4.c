@@ -1,7 +1,7 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK func_02009e04(s32);                     /* extern */
+M2C_UNK GX_SetBankForARM7(s32);                     /* extern */
 s32 func_0200998c();                                /* extern */
 s32 func_02009978();                                /* extern */
 s32 func_02009954();                                /* extern */
@@ -32,6 +32,6 @@ void func_ov123_020c70c4(void) {
     M2C_FIELD(&data_ov123_020dfc18, s32 *, 0x28) = func_02009854();
     M2C_FIELD(&data_ov123_020dfc18, s32 *, 0x2C) = func_020098e0();
     M2C_FIELD(&data_ov123_020dfc18, s32 *, 0x30) = func_020098cc();
-    func_02009e04(M2C_FIELD(&data_ov123_020dfc18, s32 *, 0x2C));
+    GX_SetBankForARM7(M2C_FIELD(&data_ov123_020dfc18, s32 *, 0x2C));
     func_ov123_020c6efc();
 }

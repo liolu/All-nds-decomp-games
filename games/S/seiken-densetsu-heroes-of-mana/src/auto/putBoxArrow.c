@@ -2,7 +2,7 @@
 #include "m2c.h"
 
 M2C_UNK QuadArrow(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-extern M2C_UNK data_ov003_020a9c5c;
+extern M2C_UNK data_ov003_020a5b1c;
 
 void putBoxArrow(void) {
     *(s32 *) 0x04000500 = 1;

@@ -15,7 +15,7 @@ typedef struct {
 } Ent;
 extern Ent data_ov119_020ecc48[];
 extern s32 data_ov119_020ece98[];
-M2C_UNK func_02010e68(s32, s32, M2C_UNK);
+M2C_UNK MIi_CpuCopy16(s32, s32, M2C_UNK);
 s32 func_0200ae20();
 s32 func_0200ae00();
 s32 func_ov119_020e78f4(s32 arg0) {
@@ -25,9 +25,9 @@ s32 func_ov119_020e78f4(s32 arg0) {
     }
     if (e->f.b6 == 0) {
         if (arg0 == 0) {
-            func_02010e68(data_ov119_020ece98[e->f.b7], func_0200ae20(), 0x400);
+            MIi_CpuCopy16(data_ov119_020ece98[e->f.b7], func_0200ae20(), 0x400);
         } else {
-            func_02010e68(data_ov119_020ece98[e->f.b7], func_0200ae00(), 0x400);
+            MIi_CpuCopy16(data_ov119_020ece98[e->f.b7], func_0200ae00(), 0x400);
         }
     }
     e->f.b8 = 1;

@@ -1,14 +1,14 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-M2C_UNK func_0200df7c();                           /* extern */
+M2C_UNK OS_YieldThread();                           /* extern */
 M2C_UNK func_ov123_0206a5d0(void *, M2C_UNK);       /* extern */
 M2C_UNK func_ov123_0206a5e4(void *, M2C_UNK);       /* extern */
 
 void func_ov123_02068ee4(void *arg0) {
     u8 temp_r1;
 
-    func_0200df7c();
+    OS_YieldThread();
     temp_r1 = M2C_FIELD(arg0, u8 *, 8);
     if ((u32) (u8) (temp_r1 + 0xFD) <= 1U) {
         func_ov123_0206a5d0(arg0, 0x19);

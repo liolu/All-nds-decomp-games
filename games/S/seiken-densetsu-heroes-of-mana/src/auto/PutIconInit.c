@@ -31,7 +31,7 @@ typedef struct W2 {
 extern G2 *data_ov000_0204d468;
 extern u8 data_02032904[];
 s32 SearchCanUseVramNo(s32, u16);
-void func_02010e68(void *, void *, s32);
+void MIi_CpuCopy16(void *, void *, s32);
 void PutCompasIcon(s32);
 void PutChangeUpDownIcon(s32);
 void PutSituationGageIcon(s32, s32, s32);
@@ -53,7 +53,7 @@ void PutIconInit(s32 idx, s32 flag) {
         } while (k < 10);
         sp = (u32) data_02032904;
         for (j = 0; j < 10; j++) {
-            func_02010e68((u8 *) (sp + j * 0x20), ((W2 *) data_ov000_0204d46c)[idx].f15c + (base + j) * 0x80, 0x20);
+            MIi_CpuCopy16((u8 *) (sp + j * 0x20), ((W2 *) data_ov000_0204d46c)[idx].f15c + (base + j) * 0x80, 0x20);
         }
         ((B158 *) ((u8 *) &data_ov000_0204d46c->f158 + idx * 0x4b0))->b1 = 1;
     }

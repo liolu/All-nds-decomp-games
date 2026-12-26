@@ -38,7 +38,7 @@ typedef struct {
 } Out;
 
 extern Kage data_ov003_020ac750[];
-void func_02010e50(s32, void *, s32);
+void MIi_CpuClear16(s32, void *, s32);
 void TensouKagePatPal(s32);
 Pat *getNewPattern(u16, s32);
 s32 getNewPatternPalette(u16, s32);
@@ -51,7 +51,7 @@ void SetKageTexAndPal(s32 unused, s32 arg) {
     i = 0;
     k = data_ov003_020ac750;
     do {
-        func_02010e50(0, k, 0x110);
+        MIi_CpuClear16(0, k, 0x110);
         k->s_ca = 0;
         k->id1  = 1;
         k->id2  = 1;

@@ -17,7 +17,7 @@ typedef struct {
 
 extern P *data_02038538;
 extern Q data_ov120_020ef63c;
-void func_0200a62c(s32);
+void GX_SetBankForBG(s32);
 void func_ov120_020e4e1c(void);
 void func_ov120_020e4ee8(void);
 s32 func_ov120_020e58f8(void);
@@ -61,6 +61,6 @@ s32 func_ov120_020e4c44(void) {
     }
     func_ov120_020e5a14();
     func_ov120_020e4e1c();
-    func_0200a62c(1);
+    GX_SetBankForBG(1);
     return r4;
 }

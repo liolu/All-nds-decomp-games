@@ -1,9 +1,9 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-extern void func_02010e50(s32, void *, s32);
-extern void func_02010e68(void *, void *, s32);
-extern void func_0200f8d4(s32, s32, void *);
+extern void MIi_CpuClear16(s32, void *, s32);
+extern void MIi_CpuCopy16(void *, void *, s32);
+extern void OS_FreeToHeap(s32, s32, void *);
 extern s32 SearchCanUseVramNo(u16, u16);
 
 typedef struct {
@@ -104,7 +104,7 @@ void PutStringByObj(s32 a0, s32 a1, u16 a2, s32 a3, s32 a4, s32 bank, u32 flags,
             j++;
         } while (m > j);
     }
-    func_02010e68(L.buf, *(u8 **) (data_ov000_0204d46c + bank * 0x4B0 + 0x15C) + r5 * 128, m * 128);
+    MIi_CpuCopy16(L.buf, *(u8 **) (data_ov000_0204d46c + bank * 0x4B0 + 0x15C) + r5 * 128, m * 128);
     r7 = 0;
     if ((flags & 0xF) == 1) {
         for (r4 = 0; r4 < L.e[0].a; r4++) {
@@ -121,7 +121,7 @@ void PutStringByObj(s32 a0, s32 a1, u16 a2, s32 a3, s32 a4, s32 bank, u32 flags,
     }
     for (r4 = 0; r4 < L.e[0].a; r4++) {
         n = func_0200f948(0, -1, 0xC);
-        func_02010e50(0, n, 0xC);
+        MIi_CpuClear16(0, n, 0xC);
         n->w4.v = a10;
         n->spr  = SetNoAnimeObject(r5 + L.e[r4].f.lo, L.e[r4].f.d, a2, r7 + (a3 + L.e[r4].x), a4 + L.e[r4].y, L.e[r4].f.b,
                                    L.e[r4].f.c, a8, bank, a7);
@@ -132,11 +132,11 @@ void PutStringByObj(s32 a0, s32 a1, u16 a2, s32 a3, s32 a4, s32 bank, u32 flags,
             n->next = data_ov000_0204d470[bank].lists[data_ov000_0204d470[bank].w44.bit].head;
             data_ov000_0204d470[bank].lists[data_ov000_0204d470[bank].w44.bit].head = n;
         } else if (n != 0) {
-            func_0200f8d4(0, -1, n);
+            OS_FreeToHeap(0, -1, n);
         }
     }
     if (L.buf != 0) {
-        func_0200f8d4(0, -1, L.buf);
+        OS_FreeToHeap(0, -1, L.buf);
         L.buf = 0;
     }
 }

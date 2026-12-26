@@ -1,7 +1,7 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-extern void func_0200afe8(u32 *);
+extern void G3_Shininess(u32 *);
 
 void Set3DDefaultShininessTable(void) {
     u8 tbl[128];
@@ -14,5 +14,5 @@ void Set3DDefaultShininessTable(void) {
         p[i] = (x * x * x * x) >> 24;
     }
     p[0x7F] = 0xFF;
-    func_0200afe8((u32 *) tbl);
+    G3_Shininess((u32 *) tbl);
 }

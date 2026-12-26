@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK func_02011008(void *, s32, s32);              /* extern */
+M2C_UNK MI_CpuCopy8(void *, s32, s32);              /* extern */
 extern void *data_ov123_020dfc50;
 
 void func_ov123_020c7bc4(void *arg0) {
@@ -21,7 +21,7 @@ void func_ov123_020c7bc4(void *arg0) {
             var_r5 = temp_r1 - temp_ip;
         }
         if (temp_r3 != 0) {
-            func_02011008(arg0 + 0x14, temp_r3 + temp_ip, var_r5);
+            MI_CpuCopy8(arg0 + 0x14, temp_r3 + temp_ip, var_r5);
         }
         M2C_FIELD(data_ov123_020dfc50, s32 *, 0xE40) = (s32) (M2C_FIELD(data_ov123_020dfc50, s32 *, 0xE40) + var_r5);
         if (M2C_FIELD(arg0, s32 *, 0xC) != 0) {

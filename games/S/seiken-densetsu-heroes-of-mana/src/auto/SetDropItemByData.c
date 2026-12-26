@@ -10,10 +10,10 @@ typedef struct G {
     E e[3];
 } G;
 extern G *data_ov000_0204d468;
-void func_02010e68(void *, void *, s32);
+void MIi_CpuCopy16(void *, void *, s32);
 void SetDropItemByData(void *src) {
     s32 i;
-    func_02010e68(src, data_ov000_0204d468->e, 0xc);
+    MIi_CpuCopy16(src, data_ov000_0204d468->e, 0xc);
     for (i = 0; i < 3; i++) {
         E *e = data_ov000_0204d468->e;
         if (e[i].id == 0) {

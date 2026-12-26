@@ -15,7 +15,7 @@ typedef struct {
     u32 pad4[0x27];
     SubB *s;
 } Obj;
-u16 func_020092c8(s32, s32);
+u16 FX_Atan2Idx(s32, s32);
 s32 GetObj2ObjDire(Obj *a, Obj *b) {
     if (b->f0 == 0) {
         return -1;
@@ -26,5 +26,5 @@ s32 GetObj2ObjDire(Obj *a, Obj *b) {
     if (*((u32 *) b->s + 2) << 8 >> 31 != 0) {
         return -1;
     }
-    return (u16) (func_020092c8(-(b->x - a->x) >> 12, (b->z - a->z) >> 12) + 0x1000) >> 13;
+    return (u16) (FX_Atan2Idx(-(b->x - a->x) >> 12, (b->z - a->z) >> 12) + 0x1000) >> 13;
 }

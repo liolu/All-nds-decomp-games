@@ -43,7 +43,7 @@ extern Gl *data_ov000_0204d468;
 s32 CheckCanTargetting(U *);
 s32 checkCanSeeUnitByUser(U *);
 s32 CheckAreaMapMaskForEnemy(s32, s32);
-s32 func_02008fd4(s32);
+s32 FX_Sqrt(s32);
 
 s32 is_thereFriendOfAbnormalInSite(U *me, u32 team) {
     U *u;
@@ -67,7 +67,7 @@ s32 is_thereFriendOfAbnormalInSite(U *me, u32 team) {
             if (r == 1) {
                 s32 dx = u->y - me->y;
                 s32 dy = u->x - me->x;
-                s32 d  = func_02008fd4((dy * dy + dx * dx) << 12);
+                s32 d  = FX_Sqrt((dy * dy + dx * dx) << 12);
                 if ((u->m70 & me->m6c) == 0) {
                     d += 0x64000;
                 }

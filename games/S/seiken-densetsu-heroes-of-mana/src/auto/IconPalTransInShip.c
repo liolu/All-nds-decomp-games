@@ -20,12 +20,12 @@ typedef struct {
 extern Scr *data_ov000_0204d46c;
 extern ShipW *data_ov109_020e54c0;
 extern u8 *ReadShipsFile(s32, s32, s32 *);
-extern void func_0200efec(void);
+extern void DC_FlushAll(void);
 extern s32 SearchCanUseObjPalNo(u16, u16);
-extern void func_0200c580(void *, s32, s32);
-extern void func_0200c518(void *, s32, s32);
-extern void func_02010e68(void *, void *, s32);
-extern void func_0200f8d4(s32, s32, void *);
+extern void GX_LoadOBJPltt(void *, s32, s32);
+extern void GXS_LoadOBJPltt(void *, s32, s32);
+extern void MIi_CpuCopy16(void *, void *, s32);
+extern void OS_FreeToHeap(s32, s32, void *);
 
 void IconPalTransInShip(s32 a, s32 b, s32 c) {
     s32 len;
@@ -34,19 +34,19 @@ void IconPalTransInShip(s32 a, s32 b, s32 c) {
     u16 i;
 
     buf = ReadShipsFile(0, a, &len);
-    func_0200efec();
+    DC_FlushAll();
     pal                            = SearchCanUseObjPalNo(len / 32, b);
     data_ov109_020e54c0->pal[b][c] = pal;
     for (i = 0; i < len / 32; i++) {
         data_ov000_0204d46c->r[b].mask |= 1 << (pal + i);
     }
     if (b == 0) {
-        func_0200c580(buf, pal << 5, len);
+        GX_LoadOBJPltt(buf, pal << 5, len);
     } else {
-        func_0200c518(buf, pal << 5, len);
+        GXS_LoadOBJPltt(buf, pal << 5, len);
     }
-    func_02010e68(buf, data_ov000_0204d46c->r[b].plt + pal * 32, len);
+    MIi_CpuCopy16(buf, data_ov000_0204d46c->r[b].plt + pal * 32, len);
     if (buf != NULL) {
-        func_0200f8d4(0, -1, buf);
+        OS_FreeToHeap(0, -1, buf);
     }
 }

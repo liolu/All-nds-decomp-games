@@ -11,8 +11,8 @@ extern s32 data_ov114_020e11ac[];
 s32 func_ov114_020e01ac(void);
 void func_ov114_020e0178(void);
 void *func_0200f948(s32, s32, s32);
-s32 func_02018dc4(s32, void *, s32, s32, s32, s32, s32, s32, s32);
-void func_0200f8d4(s32, s32, void *);
+s32 CARDi_RequestStreamCommand(s32, void *, s32, s32, s32, s32, s32, s32, s32);
+void OS_FreeToHeap(s32, s32, void *);
 void func_ov114_020e00a0(void *);
 u8 func_ov114_020e00f0(void *);
 void func_ov114_020e015c(void *);
@@ -30,36 +30,36 @@ s32 func_ov114_020e02d8(s32 a) {
     if (buf == NULL) {
         return 1;
     }
-    if (func_02018dc4(data_ov114_020e11ac[a], buf, 0x8000, 0, 0, 0, 6, 1, 0) != 1) {
-        if (func_02018dc4(data_ov114_020e11ac[a] + 0x18000, buf, 0x8000, 0, 0, 0, 6, 1, 0) != 1) {
-            func_0200f8d4(0, -1, buf);
+    if (CARDi_RequestStreamCommand(data_ov114_020e11ac[a], buf, 0x8000, 0, 0, 0, 6, 1, 0) != 1) {
+        if (CARDi_RequestStreamCommand(data_ov114_020e11ac[a] + 0x18000, buf, 0x8000, 0, 0, 0, 6, 1, 0) != 1) {
+            OS_FreeToHeap(0, -1, buf);
             func_ov114_020e0178();
             return 1;
         }
         func_ov114_020e00a0(buf);
         if (buf->sum != func_ov114_020e00f0(buf)) {
             func_ov114_020e0178();
-            func_0200f8d4(0, -1, buf);
+            OS_FreeToHeap(0, -1, buf);
             return 2;
         }
     } else {
         func_ov114_020e00a0(buf);
         if (buf->sum != func_ov114_020e00f0(buf)) {
-            if (func_02018dc4(data_ov114_020e11ac[a] + 0x18000, buf, 0x8000, 0, 0, 0, 6, 1, 0) != 1) {
-                func_0200f8d4(0, -1, buf);
+            if (CARDi_RequestStreamCommand(data_ov114_020e11ac[a] + 0x18000, buf, 0x8000, 0, 0, 0, 6, 1, 0) != 1) {
+                OS_FreeToHeap(0, -1, buf);
                 func_ov114_020e0178();
                 return 1;
             }
             func_ov114_020e00a0(buf);
             if (buf->sum != func_ov114_020e00f0(buf)) {
                 func_ov114_020e0178();
-                func_0200f8d4(0, -1, buf);
+                OS_FreeToHeap(0, -1, buf);
                 return 2;
             }
         }
     }
     func_ov114_020e0178();
     func_ov114_020e015c(buf);
-    func_0200f8d4(0, -1, buf);
+    OS_FreeToHeap(0, -1, buf);
     return 0;
 }

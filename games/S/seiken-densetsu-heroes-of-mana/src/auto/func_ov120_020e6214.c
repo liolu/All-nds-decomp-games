@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK func_020094a0(s32, s32);         /* extern */
+M2C_UNK GXx_SetMasterBrightness_(s32, s32);         /* extern */
 M2C_UNK func_ov120_020e6158(M2C_UNK);               /* extern */
 
 void func_ov120_020e6214(s32 arg0, s32 arg1) {
@@ -13,10 +13,10 @@ void func_ov120_020e6214(s32 arg0, s32 arg1) {
     do {
         func_ov120_020e6158(2);
         if (arg1 & 1) {
-            func_020094a0(0x0400006C, var_r6);
+            GXx_SetMasterBrightness_(0x0400006C, var_r6);
         }
         if (arg1 & 2) {
-            func_020094a0(0x0400106C, var_r6);
+            GXx_SetMasterBrightness_(0x0400106C, var_r6);
         }
         var_r6 -= 1;
     } while (var_r6 >= arg0);

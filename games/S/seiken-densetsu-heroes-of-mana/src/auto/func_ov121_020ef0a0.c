@@ -39,7 +39,7 @@ typedef struct {
     W58 w58;
 } Dst;
 
-void func_02010e68(void *, void *, s32);
+void MIi_CpuCopy16(void *, void *, s32);
 Dst *func_ov121_020eefcc(u32);
 Dst *func_ov121_020ef010(u16);
 typedef struct {
@@ -56,7 +56,7 @@ s32 func_ov121_020ef0a0(Src *arg0) {
     if (t == 0) {
         d = func_ov121_020eefcc(t);
         if (d != NULL) {
-            func_02010e68((u8 *) arg0 + 0xC, (u8 *) d + 4, 0x14);
+            MIi_CpuCopy16((u8 *) arg0 + 0xC, (u8 *) d + 4, 0x14);
             d->h18   = arg0->y0;
             d->b1    = arg0->y1;
             d->a     = (arg0->x0 + arg0->y2) + arg0->x1;

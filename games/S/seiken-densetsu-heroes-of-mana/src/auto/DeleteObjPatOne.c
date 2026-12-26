@@ -2,7 +2,7 @@
 #include "m2c.h"
 
 M2C_UNK DeleteObjPatOneSub(s32);                   /* extern */
-extern M2C_UNK data_ov003_020a86b4;
+extern M2C_UNK data_ov003_020a4574;
 
 void DeleteObjPatOne(s32 arg0) {
     DeleteObjPatOneSub(arg0);

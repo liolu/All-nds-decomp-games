@@ -22,7 +22,7 @@ typedef struct Game {
 
 extern Game *data_02038538;
 
-void func_02010e68(const void *src, void *dst, u32 size);
+void MIi_CpuCopy16(const void *src, void *dst, u32 size);
 
 void func_02002c20(s32 id, s32 team) {
     s32 i;
@@ -50,7 +50,7 @@ void func_02002c20(s32 id, s32 team) {
     }
     i = data_02038538->teams[team].count;
     for (k = 0xfe; k >= i; k--) {
-        func_02010e68(&data_02038538->teams[team].items[k], &data_02038538->teams[team].items[k + 1], 2);
+        MIi_CpuCopy16(&data_02038538->teams[team].items[k], &data_02038538->teams[team].items[k + 1], 2);
     }
     p        = data_02038538->teams[(u32) team].items;
     p[i].id  = (u16) id;

@@ -17,7 +17,7 @@ typedef struct PalSys {
 
 extern PalSys *data_ov000_0204d468;
 PalHdr **SearchObjPalSub(void *, s32, s32);
-void func_0200f8d4(s32, s32, void *);
+void OS_FreeToHeap(s32, s32, void *);
 
 void DeleteObjPalOneSub(s32 a, s32 b) {
     PalHdr **pp;
@@ -33,11 +33,11 @@ void DeleteObjPalOneSub(s32 a, s32 b) {
         if (h->cnt == 0) {
             *pp = h->next;
             if (h->buf != NULL) {
-                func_0200f8d4(0, -1, h->buf);
+                OS_FreeToHeap(0, -1, h->buf);
                 h->buf = NULL;
             }
             if (h != NULL) {
-                func_0200f8d4(0, -1, h);
+                OS_FreeToHeap(0, -1, h);
             }
         }
     }

@@ -1,7 +1,7 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-M2C_UNK func_02010e50(M2C_UNK, void *, s32);       /* extern */
+M2C_UNK MIi_CpuClear16(M2C_UNK, void *, s32);       /* extern */
 void *func_0200f948(M2C_UNK, M2C_UNK, s32);         /* extern */
 extern M2C_UNK data_ov000_0204c684;
 extern M2C_UNK data_ov000_0204d464;
@@ -11,7 +11,7 @@ void new_LowLevelWork(void) {
 
     temp_r0                                     = func_0200f948(0, -1, 0xAFC);
     M2C_FIELD(&data_ov000_0204d464, void **, 8) = temp_r0;
-    func_02010e50(0, temp_r0, 0xAFC);
+    MIi_CpuClear16(0, temp_r0, 0xAFC);
     M2C_FIELD(M2C_FIELD(&data_ov000_0204d464, void **, 8), s32 *, 0x164) = 0x07000000;
     M2C_FIELD(M2C_FIELD(&data_ov000_0204d464, void **, 8), s32 *, 0x614) = 0x07000400;
     M2C_FIELD(M2C_FIELD(&data_ov000_0204d464, void **, 8), s32 *, 0x160) = 0x05000200;

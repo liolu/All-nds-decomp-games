@@ -41,7 +41,7 @@ typedef struct Dummy {
 } Dummy;
 extern u8 *data_ov000_0204d468;
 void *func_0200f948(u32, s32, s32);
-void func_02010e50(s32, void *, s32);
+void MIi_CpuClear16(s32, void *, s32);
 s32 GetRnd(void);
 void getAnimation(void *, s32, s32, Rr *);
 void ReadAnaFileOfsSize(s32, void *, s32);
@@ -85,7 +85,7 @@ Obj *SetOneHitMarkWork(s32 a, V3 *b, s32 c) {
     s32 rnd;
     src = *(Obj **) (data_ov000_0204d468 + 0x24C);
     o   = func_0200f948(0, -1, 0x110);
-    func_02010e50(0, o, 0x110);
+    MIi_CpuClear16(0, o, 0x110);
     o->hcc          = 4;
     o->hce          = c;
     o->pos.x        = b->x;

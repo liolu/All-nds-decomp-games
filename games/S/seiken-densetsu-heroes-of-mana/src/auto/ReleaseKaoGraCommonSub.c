@@ -7,7 +7,7 @@ typedef struct Kao {
     u32 rest : 31;
     struct Kao *next;
 } Kao;
-void func_0200f8d4(u32, s32, void *);
+void OS_FreeToHeap(u32, s32, void *);
 void ReleaseKaoGraCommonSub(Kao *k) {
     if (k == 0) {
         return;
@@ -16,14 +16,14 @@ void ReleaseKaoGraCommonSub(Kao *k) {
         ReleaseKaoGraCommonSub(k->next);
     }
     if (k->flag == 0 && k->a != 0) {
-        func_0200f8d4(0, -1, k->a);
+        OS_FreeToHeap(0, -1, k->a);
         k->a = 0;
     }
     if (k->b != 0) {
-        func_0200f8d4(0, -1, k->b);
+        OS_FreeToHeap(0, -1, k->b);
         k->b = 0;
     }
     if (k != 0) {
-        func_0200f8d4(0, -1, k);
+        OS_FreeToHeap(0, -1, k);
     }
 }

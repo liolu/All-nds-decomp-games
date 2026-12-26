@@ -1,7 +1,7 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 void ResetVramMapX(s32, s32, s32);
-void func_0200f8d4(u32, s32, void *);
+void OS_FreeToHeap(u32, s32, void *);
 typedef struct O {
     u8 pad0[4];
     s16 x;
@@ -18,7 +18,7 @@ void DeleteNoAnimeObjOne(O *o) {
         }
         ResetVramMapX(o->x, o->y, o->f);
         if (o != NULL) {
-            func_0200f8d4(0, -1, o);
+            OS_FreeToHeap(0, -1, o);
         }
     }
 }

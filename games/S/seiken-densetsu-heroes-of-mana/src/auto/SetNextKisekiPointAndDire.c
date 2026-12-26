@@ -40,7 +40,7 @@ void Logic_separateForObstacle(O *, s32);
 void changeDireForMove(O *, s32, s32);
 s32 GetDirectionByAddXZ(s32, s32);
 void changeAnimationObj(O *, s32, s32);
-void func_0200f8d4(u32, s32, void *);
+void OS_FreeToHeap(u32, s32, void *);
 
 void SetNextKisekiPointAndDire(O *o) {
     s32 dx;
@@ -108,7 +108,7 @@ void SetNextKisekiPointAndDire(O *o) {
         changeAnimationObj(o, 1, o->dir);
     }
     if (o->idx == 0 && o->path != 0) {
-        func_0200f8d4(0, -1, o->path);
+        OS_FreeToHeap(0, -1, o->path);
         o->path = 0;
     }
 }

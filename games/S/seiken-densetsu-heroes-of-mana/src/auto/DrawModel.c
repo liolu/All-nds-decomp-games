@@ -65,7 +65,7 @@ typedef struct {
 extern D data_ov003_020aa920;
 extern K *data_ov000_0204d468;
 s32 SetMaterial(s16, s32, s32);
-void func_02010adc(u32);
+void MI_WaitDma(u32);
 void func_01ff8310(s32, u32, u32);
 void DrawModel(s32, s32);
 
@@ -111,7 +111,7 @@ void DrawModel(s32 idx, s32 arg) {
                         }
                     } else {
                         Dl *dl;
-                        func_02010adc(3);
+                        MI_WaitDma(3);
                         dl = &data_ov003_020aa920.m->x18[list[1]];
                         func_01ff8310(3, dl->w0, dl->w4);
                     }
@@ -119,7 +119,7 @@ void DrawModel(s32 idx, s32 arg) {
             }
         }
     }
-    func_02010adc(3);
+    MI_WaitDma(3);
     if (node->b1 != -1) {
         DrawModel(node->b1, arg);
     }

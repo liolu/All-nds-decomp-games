@@ -28,12 +28,12 @@ static inline s32 GetColorParam(const Ent *oam) {
     return (oam->h & 0xf000) >> 12;
 }
 
-void func_ov122_02054db8(void);
-s32 func_ov122_02056af8(s32);
-void func_ov122_02054e24(s32, s32, s32, s32);
+void func_ov122_02050cd8(void);
+s32 func_ov122_02052a18(s32);
+void func_ov122_02050d44(s32, s32, s32, s32);
 void func_ov122_020511d4(s32, s32, s32, s32, s32, s32, s32, s32);
-void func_ov122_02054d5c(s32, s32);
-extern Ent data_ov122_02065a74[];
+void func_ov122_02050c7c(s32, s32);
+extern Ent data_ov122_02061974[];
 typedef struct {
     u8 pad[0xdd0];
     s32 xoff;

@@ -9,7 +9,7 @@ typedef struct G {
     N *list;
 } G;
 extern G *data_ov000_0204d468;
-void func_0200f8d4(int, int, N *);
+void OS_FreeToHeap(int, int, N *);
 void ReleaseAllColorRoll(void) {
     N *p = data_ov000_0204d468->list;
     N *cur;
@@ -18,7 +18,7 @@ void ReleaseAllColorRoll(void) {
             cur = p;
             p   = p->next;
             if (cur != 0) {
-                func_0200f8d4(0, -1, cur);
+                OS_FreeToHeap(0, -1, cur);
             }
         } while (p != 0);
     }

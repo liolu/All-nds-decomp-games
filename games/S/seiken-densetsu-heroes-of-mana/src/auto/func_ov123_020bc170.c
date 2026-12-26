@@ -1,7 +1,7 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK func_02011008(s32, s32, M2C_UNK);             /* extern */
+M2C_UNK MI_CpuCopy8(s32, s32, M2C_UNK);             /* extern */
 s32 func_ov123_0208d43c();                          /* extern */
 s32 func_ov123_020a0bcc();                          /* extern */
 M2C_UNK func_ov123_020a9734();                      /* extern */
@@ -21,8 +21,8 @@ void func_ov123_020bc170(void) {
     if (func_ov123_0208d43c() == 0) {
         return;
     }
-    func_02011008(func_ov123_020a0bcc(), temp_r4 + 0xF0, 0xE);
-    func_02011008(func_ov123_020a0bcc(), temp_r4 + 0x1F0, 0xE);
+    MI_CpuCopy8(func_ov123_020a0bcc(), temp_r4 + 0xF0, 0xE);
+    MI_CpuCopy8(func_ov123_020a0bcc(), temp_r4 + 0x1F0, 0xE);
     func_ov123_020a9734();
     func_ov123_020c573c(0);
     func_ov123_020c5f78(0, 0x15);

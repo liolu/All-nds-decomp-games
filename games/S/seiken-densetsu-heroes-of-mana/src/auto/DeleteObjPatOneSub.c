@@ -24,7 +24,7 @@ typedef struct {
 extern G *data_ov000_0204d468;
 
 N *SearchObjPatSub(void *, s32, s32);
-void func_0200f8d4(s32, s32, void *);
+void OS_FreeToHeap(s32, s32, void *);
 
 void DeleteObjPatOneSub(s32 a, s32 b) {
     N *n;
@@ -39,19 +39,19 @@ void DeleteObjPatOneSub(s32 a, s32 b) {
         if (p->ref == 0) {
             n->p = p->next;
             if (p->pc != 0) {
-                func_0200f8d4(0, -1, p->pc);
+                OS_FreeToHeap(0, -1, p->pc);
                 p->pc = 0;
             }
             if (p->p10 != 0) {
-                func_0200f8d4(0, -1, p->p10);
+                OS_FreeToHeap(0, -1, p->p10);
                 p->p10 = 0;
             }
             if (p->p4 == 0 && p->p8 != 0) {
-                func_0200f8d4(0, -1, p->p8);
+                OS_FreeToHeap(0, -1, p->p8);
                 p->p8 = 0;
             }
             if (p != 0) {
-                func_0200f8d4(0, -1, p);
+                OS_FreeToHeap(0, -1, p);
             }
         }
     }

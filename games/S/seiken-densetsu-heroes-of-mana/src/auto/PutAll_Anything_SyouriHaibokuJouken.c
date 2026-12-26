@@ -7,7 +7,7 @@ typedef struct G {
     u16 b[4];
 } G;
 extern G *data_ov000_0204d468;
-void func_02010e50(u16, void *, u32);
+void MIi_CpuClear16(u16, void *, u32);
 void PutSyouriHaibokuBoard(s32, s32 *, s32);
 
 void PutAll_Anything_SyouriHaibokuJouken(s32 mode, s32 *list) {
@@ -15,9 +15,9 @@ void PutAll_Anything_SyouriHaibokuJouken(s32 mode, s32 *list) {
     s32 i;
     s32 v;
     if (mode == 0) {
-        func_02010e50(0, data_ov000_0204d468->a, 4);
+        MIi_CpuClear16(0, data_ov000_0204d468->a, 4);
     } else {
-        func_02010e50(0, data_ov000_0204d468->b, 8);
+        MIi_CpuClear16(0, data_ov000_0204d468->b, 8);
     }
     n = 0;
     for (i = 0; i < 4; i++) {

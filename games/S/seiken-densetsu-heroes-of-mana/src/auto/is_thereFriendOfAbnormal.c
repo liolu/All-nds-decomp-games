@@ -31,7 +31,7 @@ typedef struct O {
 } O;
 extern O data_ov003_020acb90[];
 extern s32 CheckCanTargetting(O *);
-extern s32 func_02008fd4(s32);
+extern s32 FX_Sqrt(s32);
 
 s32 is_thereFriendOfAbnormal(O *o, s32 side) {
     O *p      = data_ov003_020acb90;
@@ -45,7 +45,7 @@ s32 is_thereFriendOfAbnormal(O *o, s32 side) {
                 s32 dx = ((p->x - o->x) << 8) / 0x4000;
                 s32 dy = ((p->y - o->y) << 8) / 0x4000;
                 s32 dz = ((p->z - o->z) << 8) / 0x4000;
-                s32 d  = func_02008fd4(dx * dx + dy * dy + dz * dz);
+                s32 d  = FX_Sqrt(dx * dx + dy * dy + dz * dz);
                 if (d <= range && best > d) {
                     best  = d;
                     found = i;

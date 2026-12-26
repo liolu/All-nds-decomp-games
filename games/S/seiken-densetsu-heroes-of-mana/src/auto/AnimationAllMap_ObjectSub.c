@@ -48,13 +48,13 @@ typedef struct G2 {
 extern G1 *data_ov000_0204d468;
 extern G2 *data_ov000_0204d46c;
 void ReleaseObjWorkOne(Obj2 *);
-void func_0200f8d4(s32, s32, void *);
+void OS_FreeToHeap(s32, s32, void *);
 void MoveActionsObj(Obj2 *);
 void SetObjActionToNONE(Obj2 *);
 s32 ShitaToShita(s32, s32, s32);
 void SetShipXYZandRot(Obj2 *);
 void Animation_aONEOBJ(Obj2 *, s32);
-s32 func_0202fa9c();
+s32 _s32_div_f();
 void AnimationAllMap_ObjectSub();
 
 void AnimationAllMap_ObjectSub(Obj2 **pp, s32 arg) {
@@ -74,7 +74,7 @@ void AnimationAllMap_ObjectSub(Obj2 **pp, s32 arg) {
         *pp = o->next;
         ReleaseObjWorkOne(o);
         if (o != 0) {
-            func_0200f8d4(0, -1, o);
+            OS_FreeToHeap(0, -1, o);
         }
         return;
     }
@@ -92,7 +92,7 @@ void AnimationAllMap_ObjectSub(Obj2 **pp, s32 arg) {
                 *pp = o->next;
                 ReleaseObjWorkOne(o);
                 if (o != 0) {
-                    func_0200f8d4(0, -1, o);
+                    OS_FreeToHeap(0, -1, o);
                 }
                 return;
             }
@@ -106,7 +106,7 @@ void AnimationAllMap_ObjectSub(Obj2 **pp, s32 arg) {
                 SetObjActionToNONE(o);
             } else {
                 a30    = o->s30;
-                o->f4c = o->f4c + func_0202fa9c(spd * (a30 - o->f4c), a98, a30, spd);
+                o->f4c = o->f4c + _s32_div_f(spd * (a30 - o->f4c), a98, a30, spd);
                 o->s2e = o->s2e - data_ov000_0204d46c->spd;
             }
             break;
@@ -115,7 +115,7 @@ void AnimationAllMap_ObjectSub(Obj2 **pp, s32 arg) {
             a30 = o->s30;
             d   = a30 - a98;
             if ((d < 0 ? -d : d) > 0x400) {
-                d      = func_0202fa9c(d < 0 ? -d : d, o->s32);
+                d      = _s32_div_f(d < 0 ? -d : d, o->s32);
                 o->s98 = ShitaToShita(a30, a98, (u16) d);
                 o->s32 = o->s32 - 1;
             } else {
@@ -139,7 +139,7 @@ void AnimationAllMap_ObjectSub(Obj2 **pp, s32 arg) {
         *pp = o->next;
         ReleaseObjWorkOne(o);
         if (o != 0) {
-            func_0200f8d4(0, -1, o);
+            OS_FreeToHeap(0, -1, o);
         }
     }
 }

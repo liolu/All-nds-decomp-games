@@ -33,7 +33,7 @@ void changeAnimationObj(O *, s32, u32);
 void SetObjActionToNONE(O *);
 void SetConsiderFromData(O *, s32, s32, s32);
 void SetOrderUnit(O *);
-void func_0200f8d4(s32, s32, s32);
+void OS_FreeToHeap(s32, s32, s32);
 void changeAnchoMode(O *);
 
 void SetShipAnchor(O *o) {
@@ -59,7 +59,7 @@ void SetShipAnchor(O *o) {
     h = o->heap;
     if (h != 0) {
         if (h != 0) {
-            func_0200f8d4(0, -1, h);
+            OS_FreeToHeap(0, -1, h);
             o->heap = 0;
         }
         o->fC8 = 0;

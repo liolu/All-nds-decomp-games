@@ -1,6 +1,5 @@
-#include "m2c.h"
-
-extern "C" s32 func_ov004_020b7254(void *, s32, s32);
+typedef int s32;
+typedef unsigned char u8;
 
 struct VA {
     virtual void f0();
@@ -23,10 +22,11 @@ struct VA {
     virtual void f17();
     virtual void f18();
     virtual void f19(s32, s32, s32);
-    u8 pad[0x38];
-    s32 f3c;
 };
 
-extern "C" void func_ov004_020b7178(VA *arg0, s32 arg1, s32 arg2) {
-    arg0->f19(arg2, func_ov004_020b7254(arg0, 0, arg1), arg0->f3c);
+extern "C" s32 func_ov004_020b7254(VA *, s32, s32);
+
+extern "C" void func_ov004_020b7178(VA *obj, s32 p1, s32 p2) {
+    s32 t = func_ov004_020b7254(obj, 0, p1);
+    obj->f19(p2, t, *(s32 *) ((u8 *) obj + 0x3C));
 }

@@ -26,7 +26,7 @@ typedef struct G {
     u16 v;
 } G;
 extern G *data_ov000_0204d468;
-void func_0200f8d4(u32, s32, void *);
+void OS_FreeToHeap(u32, s32, void *);
 void *OnStartFly(s32, s32, s32, s32);
 void changeAnimationObj(Ob *, s32, s32);
 s32 CheckShipMoveTiming(Ob *);
@@ -36,7 +36,7 @@ void SetNextKisekiPointAndDire(Ob *);
 s32 objSetDistanceForFly(Ob *o, s32 a, s32 b) {
     if (o->buf != 0) {
         if (o->buf != 0) {
-            func_0200f8d4(0, -1, o->buf);
+            OS_FreeToHeap(0, -1, o->buf);
             o->buf = 0;
         }
         o->h = 0;

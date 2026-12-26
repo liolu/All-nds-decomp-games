@@ -56,6 +56,7 @@ FadeOutInMovie kind:function(arm,size=0xdc) addr:0x020ddfd4
 VXmovie_PlayMovieFile kind:function(arm,size=0x8c0) addr:0x020de0b0
 MovieMoveGo kind:function(arm,size=0x310) addr:0x020de970
 data_ov110_020dec80 kind:data(any) addr:0x020dec80
+data_ov110_020ded60 kind:data(any) addr:0x020ded60
 data_ov110_020ded68 kind:data(any) addr:0x020ded68
 data_ov110_020ded8c kind:data(any) addr:0x020ded8c
 data_ov110_020deda8 kind:label(arm) addr:0x020deda8
@@ -72,5 +73,5 @@ data_ov110_020dee70 kind:label(arm) addr:0x020dee70
 data_ov110_020dee84 kind:label(arm) addr:0x020dee84
 data_ov110_020dee94 kind:label(arm) addr:0x020dee94
 data_ov110_020deeac kind:label(arm) addr:0x020deeac
+data_ov110_020deeb8 kind:data(any) addr:0x020deeb8
 data_ov110_020deec0 kind:bss addr:0x020deec0
-data_ov110_020ded60 kind:data(any) addr:0x020ded60

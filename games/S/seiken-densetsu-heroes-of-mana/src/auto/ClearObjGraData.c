@@ -1,7 +1,7 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-M2C_UNK func_0200f8d4(M2C_UNK, M2C_UNK, void *);            /* extern */
+M2C_UNK OS_FreeToHeap(M2C_UNK, M2C_UNK, void *);            /* extern */
 M2C_UNK DeleteTexPalMap(s32, u32);              /* extern */
 M2C_UNK ReleaseTexBefore(s32);                   /* extern */
 M2C_UNK CancelTransTex2Vram(void *);                /* extern */
@@ -35,7 +35,7 @@ void ClearObjGraData(void *arg0) {
         }
         temp_r0_5 = M2C_FIELD(arg0, void **, 0x10);
         if ((temp_r0_5 != NULL) && (M2C_FIELD(temp_r0_5, s32 *, 4) != 0) && (M2C_FIELD(arg0, s32 **, 0xAC) != NULL)) {
-            func_0200f8d4(0, -1, M2C_FIELD(arg0, s32 **, 0xAC));
+            OS_FreeToHeap(0, -1, M2C_FIELD(arg0, s32 **, 0xAC));
             M2C_FIELD(arg0, s32 **, 0xAC) = NULL;
         }
     } else {
@@ -62,7 +62,7 @@ void ClearObjGraData(void *arg0) {
     temp_r2 = M2C_FIELD(arg0, s32 *, 0xC4);
     if (temp_r2 != 0) {
         if (temp_r2 != 0) {
-            func_0200f8d4(0, -1, temp_r2);
+            OS_FreeToHeap(0, -1, temp_r2);
             M2C_FIELD(arg0, s32 *, 0xC4) = 0;
         }
         M2C_FIELD(arg0, s16 *, 0xC8) = 0;

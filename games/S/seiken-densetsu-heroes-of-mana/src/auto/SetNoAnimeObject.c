@@ -34,7 +34,7 @@ typedef struct {
     Node *head;
 } G;
 
-extern void func_02010e50(s32, void *, s32);
+extern void MIi_CpuClear16(s32, void *, s32);
 extern void *func_0200f948(s32, s32, s32);
 extern G *data_ov000_0204d468;
 
@@ -51,7 +51,7 @@ Node *SetNoAnimeObject(s16 a, s16 b, s16 c, s16 d, s32 e, u16 f, u16 g, u32 h, u
         } while (p != 0);
     }
     *pp = func_0200f948(0, -1, 0x24);
-    func_02010e50(0, *pp, 0x24);
+    MIi_CpuClear16(0, *pp, 0x24);
     (*pp)->w4   = a;
     (*pp)->w6   = b;
     (*pp)->ba   = c;

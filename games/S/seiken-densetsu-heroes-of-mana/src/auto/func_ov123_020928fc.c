@@ -19,7 +19,7 @@ s32 func_ov123_020928fc(u8 *arg0, char *arg1, char *arg2) {
     char *temp_r0;
     s32 *temp_r5;
 
-    temp_r5   = (s32 *) (arg0 + 0x19F4);
+    temp_r5   = (s32 *) (arg0 + 0x19f4);
     temp_r4   = func_020274a4(arg2);
     temp_r9   = func_020274a4(data_ov123_020d7b28);
     temp_r4_2 = temp_r4 + ((temp_r9 - 4) + func_020274a4(arg1));

@@ -39,7 +39,7 @@ asm void func_01ffe328(void) {
     mov ip, ip, asr #0x4
     str ip, [r3], #0x4
     mov ip, #0x72
-L_01ffe380:
+L_01ffe3c0:
     ldmia r4!, {r6, r7, r8, r9, r10, r11}
     mov r6, r6, asr #0x1
     mov r7, r7, asr #0x1
@@ -49,7 +49,7 @@ L_01ffe380:
     mov r11, r11, asr #0x1
     stmia r3!, {r6, r7, r8, r9, r10, r11}
     subs ip, ip, #0x6
-    bne L_01ffe380
+    bne L_01ffe3c0
     ldr r2, [r4], #0x4
     ldr r7, [r4], #0x4
     ldr r8, [r4], #0x4

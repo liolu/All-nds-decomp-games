@@ -27,7 +27,7 @@ typedef struct Ext {
     u8 *p34;
 } Ext;
 
-void func_02010e50(s32, void *, s32);
+void MIi_CpuClear16(s32, void *, s32);
 s32 check3pointRect(u32 *, u32 *, u32 *, u32 *);
 extern G *data_ov000_0204d468;
 extern u32 data_ov003_020a5a00;
@@ -51,7 +51,7 @@ s32 rectCutModel(u32 *src, u32 *dst, s32 size, s32 *offs) {
     data_ov000_0204d468->f41c = 0x80008000;
     data_ov000_0204d468->f420 = 0x80008000;
     sp0                       = &data_ov003_020a5a00;
-    func_02010e50(0, data_ov000_0204d468->clr, 0x60);
+    MIi_CpuClear16(0, data_ov000_0204d468->clr, 0x60);
     bytes                     = 0;
     data_ov000_0204d468->f424 = 0;
     data_ov000_0204d468->f42c = 0;

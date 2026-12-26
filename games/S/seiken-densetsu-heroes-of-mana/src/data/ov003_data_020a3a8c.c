@@ -1,13 +1,13 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-extern u8 GetType_Front[];
-extern u8 GetType_fun[];
 extern u8 GetType_3Grid[];
+extern u8 GetType_Front[];
+extern u8 GetType_around[];
 extern u8 GetType_around2[];
 extern u8 GetType_bomb[];
-extern u8 GetType_around[];
 extern u8 GetType_cross[];
+extern u8 GetType_fun[];
 
 u32 data_ov003_020a3a8c[8]  = {0x00000000, 0x00010001, 0x00010001, 0x00010001, 0x00010001, 0x00000000, 0x00000000, 0x00000000};
 u32 data_ov003_020a3aac[10] = {0x00000000,

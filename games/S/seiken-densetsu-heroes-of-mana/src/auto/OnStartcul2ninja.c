@@ -27,13 +27,13 @@ typedef struct {
 
 extern G *data_ov000_0204d468;
 extern void *func_0200f948(s32, s32, s32);
-extern void func_02010e50(s32, void *, s32);
-extern void func_02010e68(void *, void *, s32);
+extern void MIi_CpuClear16(s32, void *, s32);
+extern void MIi_CpuCopy16(void *, void *, s32);
 extern void SetObjBitMap(u32 *, s32, s32, s32, s32);
 extern s32 GetBoxSizeNinja(Box *, s32, s32);
 extern void CheckBoxAroundNinja(Box *, Box *, u16);
 extern void CheckOneLineNinja(Box *, Box *, s32);
-extern void func_0200f8d4(s32, s32, void *);
+extern void OS_FreeToHeap(s32, s32, void *);
 extern void SetWaterCantEnter(u32 *);
 extern void func_02010910(void);
 extern s32 changeKiseki2short(u8 *, s32);
@@ -89,7 +89,7 @@ void *OnStartcul2ninja(s32 a0, s32 a1, s32 xx, s32 yy, s32 e) {
     data_ov000_0204d468->A = func_0200f948(0, -1, 0x3000);
     data_ov000_0204d468->B = func_0200f948(0, -1, 0x3000);
     path                   = func_0200f948(0, -1, 0x400);
-    func_02010e50(0, data_ov000_0204d468->bm, 0x1900);
+    MIi_CpuClear16(0, data_ov000_0204d468->bm, 0x1900);
     SetObjBitMap(data_ov000_0204d468->bm, a0, a1, x, y);
     SetWaterCantEnter(data_ov000_0204d468->bm);
     data_ov000_0204d468->A->kind = 2;
@@ -102,7 +102,7 @@ void *OnStartcul2ninja(s32 a0, s32 a1, s32 xx, s32 yy, s32 e) {
     if (data_ov000_0204d468->cnt != 0) {
         off = 0;
         do {
-            func_02010e68(data_ov000_0204d468->A, &tmp, 12);
+            MIi_CpuCopy16(data_ov000_0204d468->A, &tmp, 12);
             {
                 G *g = data_ov000_0204d468;
                 i    = 1;
@@ -115,7 +115,7 @@ void *OnStartcul2ninja(s32 a0, s32 a1, s32 xx, s32 yy, s32 e) {
                         Box *q = (Box *) (pb + r6);
                         if (tmp.x == pb[r6] && tmp.y == q->y) {
                         } else {
-                            func_02010e68(q, (u8 *) data_ov000_0204d468->A + r7, 12);
+                            MIi_CpuCopy16(q, (u8 *) data_ov000_0204d468->A + r7, 12);
                             r7 += 12;
                             j++;
                         }
@@ -128,7 +128,7 @@ void *OnStartcul2ninja(s32 a0, s32 a1, s32 xx, s32 yy, s32 e) {
             }
             ok = 1;
             if (tmp.x == x && tmp.y == y) {
-                func_02010e68(&tmp, (u8 *) data_ov000_0204d468->B + n * 12, 12);
+                MIi_CpuCopy16(&tmp, (u8 *) data_ov000_0204d468->B + n * 12, 12);
                 n++;
                 if (n >= 0x400) {
                     func_02010910();
@@ -137,7 +137,7 @@ void *OnStartcul2ninja(s32 a0, s32 a1, s32 xx, s32 yy, s32 e) {
             }
             ok = GetBoxSizeNinja(&tmp, x, y);
             if (tmp.w != 0 && tmp.h != 0) {
-                func_02010e68(&tmp, (u8 *) data_ov000_0204d468->B + off, 12);
+                MIi_CpuCopy16(&tmp, (u8 *) data_ov000_0204d468->B + off, 12);
                 n++;
                 off += 12;
                 if (n >= 0x400) {
@@ -163,15 +163,15 @@ void *OnStartcul2ninja(s32 a0, s32 a1, s32 xx, s32 yy, s32 e) {
     }
     if (ok == 0) {
         if (data_ov000_0204d468->A != 0) {
-            func_0200f8d4(0, -1, data_ov000_0204d468->A);
+            OS_FreeToHeap(0, -1, data_ov000_0204d468->A);
             data_ov000_0204d468->A = 0;
         }
         if (data_ov000_0204d468->B != 0) {
-            func_0200f8d4(0, -1, data_ov000_0204d468->B);
+            OS_FreeToHeap(0, -1, data_ov000_0204d468->B);
             data_ov000_0204d468->B = 0;
         }
         if (path != 0) {
-            func_0200f8d4(0, -1, path);
+            OS_FreeToHeap(0, -1, path);
         }
         return 0;
     }
@@ -235,18 +235,18 @@ void *OnStartcul2ninja(s32 a0, s32 a1, s32 xx, s32 yy, s32 e) {
     }
     data_ov000_0204d468->cnt2 = changeKiseki2short(path, data_ov000_0204d468->cnt2);
     if (data_ov000_0204d468->A != 0) {
-        func_0200f8d4(0, -1, data_ov000_0204d468->A);
+        OS_FreeToHeap(0, -1, data_ov000_0204d468->A);
         data_ov000_0204d468->A = 0;
     }
     if (data_ov000_0204d468->B != 0) {
-        func_0200f8d4(0, -1, data_ov000_0204d468->B);
+        OS_FreeToHeap(0, -1, data_ov000_0204d468->B);
         data_ov000_0204d468->B = 0;
     }
     {
         void *r = func_0200f948(0, -1, data_ov000_0204d468->cnt2 * 2);
-        func_02010e68(path, r, data_ov000_0204d468->cnt2 * 2);
+        MIi_CpuCopy16(path, r, data_ov000_0204d468->cnt2 * 2);
         if (path != 0) {
-            func_0200f8d4(0, -1, path);
+            OS_FreeToHeap(0, -1, path);
         }
         return r;
     }

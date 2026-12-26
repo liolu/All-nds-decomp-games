@@ -40,7 +40,7 @@ extern G *data_ov000_0204d468;
 extern int CheckCanTargetting(U *);
 extern int checkCanSeeUnitByUser(U *);
 extern int CheckAreaMapMaskForEnemy(int, int);
-extern int func_02008fd4(int);
+extern int FX_Sqrt(int);
 
 int is_thereFriendOfHalfHPInSite(U *me, int side) {
     U *p = data_ov003_020acb90;
@@ -65,7 +65,7 @@ int is_thereFriendOfHalfHPInSite(U *me, int side) {
                     if (v == 1) {
                         int dy = p->y - me->y;
                         int dx = p->x - me->x;
-                        int d  = func_02008fd4((dx * dx + dy * dy) << 12);
+                        int d  = FX_Sqrt((dx * dx + dy * dy) << 12);
                         if (!(p->m70 & me->m6c)) {
                             d += 0x64000;
                         }

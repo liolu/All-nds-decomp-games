@@ -1,13 +1,13 @@
-/* compiler: 1.2/sp3 */
+/* compiler: 1.2/sp3  */
 #include "m2c.h"
 
-M2C_UNK func_02011344();                       /* extern */
-M2C_UNK func_02011370(M2C_UNK);                  /* extern */
+M2C_UNK SND_ResetMasterPan();                       /* extern */
+M2C_UNK SND_SetMasterPan(M2C_UNK);                  /* extern */
 
 void func_02003bc0(s32 arg0) {
     if (arg0 != 0) {
-        func_02011370(0x40);
+        SND_SetMasterPan(0x40);
         return;
     }
-    func_02011344();
+    SND_ResetMasterPan();
 }

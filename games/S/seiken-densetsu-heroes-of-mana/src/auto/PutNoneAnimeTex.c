@@ -36,8 +36,8 @@ extern s16 data_02032b88[];
 extern u8 *data_ov000_0204d468;
 extern Tab data_ov003_020a3a60;
 
-void func_0200b680(s32 a, s32 b);
-void func_0200b644(s32 a, s32 b);
+void G3_RotX(s32 a, s32 b);
+void G3_RotY(s32 a, s32 b);
 void Set3DDefaultMaterial(s32 a, s32 b);
 s32 GetType_TexSizeT(s32 a);
 s32 GetType_TexSizeS(s32 a);
@@ -71,13 +71,13 @@ void PutNoneAnimeTex(Obj *o, s32 idx, s32 r2v, s32 r3v, s32 s18, s32 s1c) {
     e                            = &ent[idx];
     t                            = (q >> 4) * 2;
     u                            = t + 1;
-    func_0200b644(data_02032b88[t], data_02032b88[u]);
+    G3_RotY(data_02032b88[t], data_02032b88[u]);
     ang = -*(s32 *) (data_ov000_0204d468 + 0x1E4);
     t   = ang << 16;
     q   = t / 1200;
     t   = (q >> 4) * 2;
     u   = t + 1;
-    func_0200b680(data_02032b88[t], data_02032b88[u]);
+    G3_RotX(data_02032b88[t], data_02032b88[u]);
     *(volatile u32 *) 0x0400046C = 0x20AA;
     *(volatile u32 *) 0x0400046C = 0x20AA;
     *(volatile u32 *) 0x0400046C = 0x20AA;

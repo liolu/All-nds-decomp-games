@@ -1,7 +1,7 @@
 /* compiler: 1.2/sp2p3 -profile */
 #include "m2c.h"
 
-extern M2C_UNK data_ov003_020a7f8c;
+extern M2C_UNK data_ov003_020a3e4c;
 
 s32 GetUsualAlpha(M2C_UNK arg0) {
     s32 temp_r1;

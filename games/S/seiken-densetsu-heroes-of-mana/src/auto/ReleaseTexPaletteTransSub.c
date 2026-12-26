@@ -7,16 +7,16 @@ typedef struct M {
     u32 fl : 1;
     struct M *next;
 } M;
-void func_0200f8d4(u32, s32, void *);
+void OS_FreeToHeap(u32, s32, void *);
 void ReleaseTexPaletteTransSub(M *m) {
     if (m != 0) {
         ReleaseTexPaletteTransSub(m->next);
         if (m->fl && m->p != 0) {
-            func_0200f8d4(0, -1, m->p);
+            OS_FreeToHeap(0, -1, m->p);
             m->p = 0;
         }
         if (m != 0) {
-            func_0200f8d4(0, -1, m);
+            OS_FreeToHeap(0, -1, m);
         }
     }
 }

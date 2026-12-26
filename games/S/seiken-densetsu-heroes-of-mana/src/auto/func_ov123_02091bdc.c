@@ -23,18 +23,18 @@ extern u8 data_ov123_020d7984[];
 extern u8 data_ov123_020d7990[];
 extern u8 data_ov123_020d79ac[];
 
-void func_02010f74(void *, s32, s32);
+void MI_CpuFill8(void *, s32, s32);
 void func_0200db9c(u8 *, s32, u8 *, ...);
 void func_02010910(void);
-void func_02011008(void *, void *, s32);
-void func_02010734(u8 *);
-void func_0200dbe4(u8 *, u8 *, ...);
-void func_020106b8(Own *);
+void MI_CpuCopy8(void *, void *, s32);
+void OS_GetMacAddress(u8 *);
+void OS_SPrintf(u8 *, u8 *, ...);
+void OS_GetOwnerInfo(Own *);
 s32 func_020181b0(s32 *);
-s32 func_020180f0(s32 *);
+s32 RTC_GetTime(s32 *);
 s32 func_02010560(void);
 u8 *func_ov123_020651c4(void);
-void func_0200f020(void *, s32);
+void DC_InvalidateRange(void *, s32);
 void func_02010574(s32);
 s32 func_ov123_0208d48c(void);
 u8 *func_ov123_02065154(u16 *);
@@ -50,7 +50,7 @@ s32 func_ov123_02091bdc(u8 *out, Info *info) {
     s32 ie;
     u8 *p;
     u8 *q;
-    func_02010f74(out, 0, 0x94);
+    MI_CpuFill8(out, 0, 0x94);
     if (info->a != 0) {
         func_0200db9c(out, 0xe, data_ov123_020d796c, info->a);
     } else {
@@ -60,46 +60,46 @@ s32 func_ov123_02091bdc(u8 *out, Info *info) {
     if (*(u8 *) 0x27ffe0c == 0) {
         func_02010910();
     }
-    func_02011008((void *) 0x27ffe0c, out + 0x15, 4);
+    MI_CpuCopy8((void *) 0x27ffe0c, out + 0x15, 4);
     if (*(u8 *) 0x27ffe10 == 0) {
         func_02010910();
     }
-    func_02011008((void *) 0x27ffe10, out + 0x1a, 2);
+    MI_CpuCopy8((void *) 0x27ffe10, out + 0x1a, 2);
     out[0x1d] = 0x30;
-    func_02010734(mac);
+    OS_GetMacAddress(mac);
     for (i = 0; i < 6; i++) {
-        func_0200dbe4(out + 0x1f + i * 2, data_ov123_020d797c, mac[i]);
+        OS_SPrintf(out + 0x1f + i * 2, data_ov123_020d797c, mac[i]);
     }
-    func_020106b8(&own);
+    OS_GetOwnerInfo(&own);
     if (own.color > 6) {
         own.color = 1;
     }
     func_0200db9c(out + 0x2c, 3, data_ov123_020d797c, own.color);
-    func_02011008(own.nick, out + 0x7e, 0x14);
+    MI_CpuCopy8(own.nick, out + 0x7e, 0x14);
     func_0200db9c(out + 0x2f, 5, data_ov123_020d7984, own.mon, own.day);
-    if (func_020181b0(date) != 0 || func_020180f0(time) != 0) {
+    if (func_020181b0(date) != 0 || RTC_GetTime(time) != 0) {
         return 0;
     }
     func_0200db9c(out + 0x34, 0xd, data_ov123_020d7990, date[0], date[1], date[2], time[0], time[1], time[2]);
     ie = func_02010560();
     p  = func_ov123_020651c4();
-    func_0200f020(p, 6);
+    DC_InvalidateRange(p, 6);
     if (p == 0) {
         func_02010574(ie);
         return 0;
     }
     for (i = 0; i < 6; i++) {
-        func_0200dbe4(out + 0x41 + i * 2, data_ov123_020d797c, p[i]);
+        OS_SPrintf(out + 0x41 + i * 2, data_ov123_020d797c, p[i]);
     }
     func_0200db9c(out + 0x6f, 0xe, data_ov123_020d79ac, func_ov123_0208d48c());
     q = func_ov123_02065154(&x14);
-    func_0200f020(q, 0x20);
+    DC_InvalidateRange(q, 0x20);
     if (q == 0) {
         func_02010574(ie);
         return 0;
     }
     func_ov123_0208ffc8(q, out + 0x72);
-    func_02011008(q, out + 0x4e, 0x20);
+    MI_CpuCopy8(q, out + 0x4e, 0x20);
     func_02010574(ie);
     return 1;
 }
