@@ -280,6 +280,7 @@ from:0x020c09c0 kind:arm_call to:0x020c0014 module:overlay(7)
 from:0x020c0a00 kind:arm_call to:0x020c0014 module:overlay(7)
 from:0x020c0a24 kind:arm_call to:0x02007164 module:main
 from:0x020c0a50 kind:arm_call to:0x020c0014 module:overlay(7)
+from:0x020c0c00 kind:load to:0x020c5bd0 add:-0x2100 module:overlay(7)
 from:0x020c0c4c kind:arm_call to:0x020c0030 module:overlay(7)
 from:0x020c0c74 kind:arm_call to:0x020c0030 module:overlay(7)
 from:0x020c0c8c kind:arm_call to:0x020c0030 module:overlay(7)

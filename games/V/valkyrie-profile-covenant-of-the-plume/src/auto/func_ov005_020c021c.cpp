@@ -125,9 +125,7 @@ static inline void VecFx_Set(VecFx *v, int x, int y, int z) {
 static inline int G(const int *p) {
     return *p;
 }
-static inline u8 K(const Info *p) {
-    return p->kind;
-}
+
 extern "C" void func_ov005_020c021c(Self *self) {
     Info *info           = self->info;
     u8 kind              = (u8) G(&info->kind);

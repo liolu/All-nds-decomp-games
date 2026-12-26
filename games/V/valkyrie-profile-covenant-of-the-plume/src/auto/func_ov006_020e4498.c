@@ -99,13 +99,6 @@ static inline Unit *GetUnit(Field *field, u8 id) {
     return field->units[id - 1];
 }
 
-static inline s32 Abs(s32 v) {
-    if (v < 0) {
-        v *= -1;
-    }
-    return v;
-}
-
 /* Moves away: towards the free quarter of the map, or to the most expensive cell that can be reached. */
 void func_ov006_020e4498(Btl *btl) {
     s32 right;

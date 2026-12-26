@@ -114,13 +114,6 @@ static inline int Unit_HasFlag(Unit *self, int flag) {
     return (self->flags & flag) ? 1 : 0;
 }
 
-static inline int Unit_TakeCondition(Unit *self, int flag) {
-    int had = self->conditions & flag;
-
-    self->conditions &= ~flag;
-    return had ? 1 : 0;
-}
-
 void func_ov002_020ca6c4(Battle *self) {
     int i;
     u32 damage;

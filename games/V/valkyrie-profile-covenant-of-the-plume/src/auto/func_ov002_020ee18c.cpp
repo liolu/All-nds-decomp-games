@@ -90,10 +90,6 @@ struct Scene {
     s32 hits;
 };
 
-static inline void SetMode(Effect *effect, u8 mode) {
-    effect->mode = mode;
-}
-
 extern "C" {
 extern Global data_020bcc00;
 extern Battle *data_020bd660;

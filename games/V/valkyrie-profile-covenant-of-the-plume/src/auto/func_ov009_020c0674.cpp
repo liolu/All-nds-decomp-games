@@ -128,28 +128,6 @@ static inline void Limit(s32 *v, s32 max) {
     }
 }
 
-static inline s32 IsInside(s32 x, s32 y) {
-    return x > 8 && x < 0xF8 && y > 8 && y < 0xB8;
-}
-
-static inline void Picker_Drag(Picker *self, Touch *touch, s32 x, s32 y) {
-    s32 dy;
-    s32 dx;
-    s32 ox;
-    s32 oy;
-    dx = -(touch->x - touch->prevX);
-    dy = touch->y - touch->prevY;
-    oy = touch->y - y;
-    ox = -(touch->x - x);
-
-    if ((Abs(dx) > 0 || Abs(dy) > 0) && (Abs(ox) > 1 || Abs(oy) > 1)) {
-        self->drag.x = (dx << 12) >> 4;
-        self->drag.z = (dy << 12) >> 4;
-        Limit(&self->drag.x, 0xA00);
-        Limit(&self->drag.z, 0xA00);
-    }
-}
-
 extern "C" s32 func_ov009_020c0674(Picker *self) {
     Point *listA;
     Touch *touch;

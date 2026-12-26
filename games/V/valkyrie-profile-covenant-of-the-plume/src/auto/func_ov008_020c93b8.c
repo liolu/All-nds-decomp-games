@@ -40,14 +40,6 @@ extern const u8 data_ov008_020d24c0[];
 void func_ov008_020d0a7c(void *p);
 void func_ov008_020c8010(void *w);
 
-static inline u8 GetVal(Menu *self, s32 i) {
-    return self->val[i];
-}
-
-static inline u8 GetMax(s32 i) {
-    return data_ov008_020d24c0[i];
-}
-
 static inline void SetPrev(Menu *self, s32 i) {
     self->prev = i;
 }

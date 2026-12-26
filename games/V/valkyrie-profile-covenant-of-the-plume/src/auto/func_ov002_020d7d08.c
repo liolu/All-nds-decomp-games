@@ -61,18 +61,6 @@ typedef struct {
 
 extern Global data_020bcc00;
 
-static inline void Vec3_Copy(Vec3 *out, Vec3 *in) {
-    out->x = in->x;
-    out->y = in->y;
-    out->z = in->z;
-}
-
-static inline void Vec3_Add(Vec3 *v, Vec3 *a) {
-    v->x += a->x;
-    v->y += a->y;
-    v->z += a->z;
-}
-
 typedef struct {
     Vec3 unk_00;
     Vec3 unk_0C;
@@ -139,23 +127,6 @@ s32 func_ov002_020de558(Vec3 *, Vec3 *);
 
 static inline s32 FxMul(s32 a, s32 b) {
     return (s32) (((s64) a * b + 0x800) >> 12);
-}
-
-static inline void Pos_SetXZ(Vec3 *p, s32 x, s32 z) {
-    p->x = x;
-    p->z = z;
-}
-
-static inline s32 Sin(s32 angle) {
-    return data_0208ee10[(angle >> 4) * 2];
-}
-
-static inline s32 Cos(s32 angle) {
-    return data_0208ee10[(angle >> 4) * 2 + 1];
-}
-
-static inline s32 Min(s32 a, s32 b) {
-    return a > b ? b : a;
 }
 
 static inline s32 SinIdx(int idx) {

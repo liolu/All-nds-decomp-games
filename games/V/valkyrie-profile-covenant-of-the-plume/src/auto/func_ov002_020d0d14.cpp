@@ -406,27 +406,6 @@ static inline int Unit_IsWeak(Unit *self) {
     return weak;
 }
 
-static inline void Unit_PlayAttackVoice(Unit *self, Battle **battle) {
-    if (self->stat->kind != 7 && self->comboStep < 3) {
-        int sound = 0;
-
-        if (self->unk_16C & 0x800) {
-            sound = func_ov002_020ec74c((*battle)->sounds->bank, self->id, 5, 0);
-        } else {
-            int count = func_ov002_020ec788((*battle)->sounds->bank, self->id, 4);
-
-            if (count != 0) {
-                void *bank = (*battle)->sounds->bank;
-
-                sound = func_ov002_020ec74c(bank, self->id, 4, func_ov002_020ddc08(count));
-            }
-        }
-        if (sound != 0) {
-            func_ov002_020ea5f0((*battle)->sounds, sound, 0, self->unk_1B0);
-        }
-    }
-}
-
 extern "C" int func_ov002_020d0d14(Unit *self) {
     int critical;
     Model *model;

@@ -81,13 +81,6 @@ static inline s32 Fx_Cos(u16 angle) {
     return data_0208ee10[(angle >> 4) * 2 + 1];
 }
 
-static inline void Rect_Set(Rect *r, s32 x, s32 y, s32 w, s32 h) {
-    r->x = x;
-    r->y = y;
-    r->w = w;
-    r->h = h;
-}
-
 static inline void Matrix_Identity(Matrix *mtx) {
     u32 *d = (u32 *) mtx;
 

@@ -306,12 +306,6 @@ static inline void Backdrop_Load(Backdrop *backdrop, u8 image, u8 kind, u8 arg3,
     backdrop->loading = 1;
 }
 
-static inline void Backdrop_Fade(Backdrop *backdrop, u16 time, int target) {
-    backdrop->target = target;
-    backdrop->time   = time;
-    backdrop->fading = 1;
-}
-
 static inline bool ScreenFade_IsDone(ScreenFade *fade) {
     return fade->mainDone != 0 && fade->subDone != 0;
 }
@@ -337,52 +331,6 @@ static inline void Caption_SetText(Caption *caption, u8 bank, u16 text) {
 static inline void Caption_Open(Caption *caption) {
     Caption_SetState(caption, 1);
     caption->opening = 1;
-}
-
-static inline void Panel_SetState(Panel *panel, int state) {
-    panel->state = state;
-    panel->step  = 0;
-}
-
-static inline void Panel_Open(Panel *panel) {
-    Panel_SetState(panel, 1);
-    panel->opening = 1;
-}
-
-static inline void Cursor_Set(Cursor *cursor, int kind) {
-    cursor->kind  = kind;
-    cursor->dirty = 1;
-}
-
-static inline void Help_Show(Help *help) {
-    help->lamp->unk_88 = 1;
-    help->unk_C1       = 1;
-}
-
-static inline void Help_Hide(Help *help) {
-    help->lamp->unk_89 = 1;
-    help->unk_C1       = 0;
-}
-
-static inline void Save_SetValue(Save *save, int id, int value) {
-    u32 index = (u32) id - 1;
-
-    save->values[index] = value;
-}
-
-static inline int Save_HasFlag(Save *save, int id) {
-    u32 index = (u32) id - 1;
-    int bit   = index;
-
-    return save->flags[bit >> 3] & (u8) (1 << (bit & 7));
-}
-
-static inline void Save_SetState(Save *save, int id, int state) {
-    u32 index = id - 1;
-
-    if ((save->states[index] & ~0x80) != state) {
-        save->states[index] = state | 0x80;
-    }
 }
 
 extern "C" void func_ov003_020d4168(Screen *self) {

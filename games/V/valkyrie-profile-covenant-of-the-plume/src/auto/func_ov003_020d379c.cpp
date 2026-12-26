@@ -286,12 +286,6 @@ static inline void Task_Start(Task *task, int mode) {
     task->flags &= ~1;
 }
 
-static inline void Screen_SetMode(Screen *self, int mode) {
-    self->mode = mode;
-    self->step = 0;
-    self->flags &= ~1;
-}
-
 static inline void Fader_Start(Fader *fader, u8 image) {
     fader->image = image;
     fader->speed = 0x1000;

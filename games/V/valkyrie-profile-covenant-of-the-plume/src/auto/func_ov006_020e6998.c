@@ -125,107 +125,15 @@ static inline Unit *GetUnit(Field *field, u8 id) {
     return field->units[id - 1];
 }
 
-static inline int HasCond(Unit *unit, int condition) {
-    if (unit->stat->state & 1) {
-        return 0;
-    }
-    return unit->stat->conditions[condition] != 0;
-}
-
-static inline int GetHpPercent(Stat *stat) {
-    int value;
-
-    if (stat->state & 1) {
-        return 0;
-    }
-    value = stat->hp;
-    if (value > 0) {
-        value = value * 100 / stat->maxHp;
-        if (value == 0) {
-            value = 1;
-        }
-    }
-    return value;
-}
-
-static inline void AddUnit(Btl *self, u8 id) {
-    self->list[self->listCount++] = id;
-}
-
 typedef struct Offsets {
     s16 v[8];
 } Offsets;
-
-static inline int InMap(Battle *battle, int x, int y) {
-    if (x >= 0 && y >= 0 && x < battle->map->width && y < battle->map->height) {
-        return 1;
-    }
-    return 0;
-}
-
-static inline int HasCond2(Unit *unit, int condition) {
-    Stat *stat = unit->stat;
-
-    if (stat->state & 1) {
-        return 0;
-    }
-    return stat->conditions[condition] != 0;
-}
 
 static inline int HasCond3(Stat *stat, int condition) {
     if (stat->state & 1) {
         return 0;
     }
     return stat->conditions[condition] != 0;
-}
-
-static inline int GetHp(Unit *unit) {
-    return unit->stat->hp;
-}
-
-static inline int IsOut(Unit *unit) {
-    return unit->stat->state & 1;
-}
-
-static inline Unit *GetUnit2(Btl *self, u8 id) {
-    return GetUnit(self->field, id);
-}
-
-static inline Unit *GetUnit3(Field *field, u8 id) {
-    Unit *unit;
-
-    if (id == 0) {
-        unit = NULL;
-    } else {
-        unit = field->units[id - 1];
-    }
-    return unit;
-}
-
-static inline Unit *GetUnit4(Field *field, u8 id) {
-    return id == 0 ? NULL : field->units[id - 1];
-}
-
-static inline Unit *GetUnitI(Field *field, int id) {
-    if (id == 0) {
-        return NULL;
-    }
-    return field->units[id - 1];
-}
-
-static inline Unit *GetUnitS(Btl *self, int id) {
-    Unit *unit;
-
-    if ((u8) id == 0) {
-        unit = NULL;
-    } else {
-        unit = self->field->units[(u8) id - 1];
-    }
-    return unit;
-}
-
-static inline int IsOut2(Stat *stat) {
-    return stat->state & 1;
 }
 
 int func_ov006_020e6998(Btl *self, int kind, int any) {

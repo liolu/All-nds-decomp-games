@@ -67,15 +67,6 @@ extern int func_ov003_020beb44(Battle *battle);
 extern Keys data_020bd600;
 extern void func_02067800(int id, int arg1);
 
-static inline void Part_SetValue(Part *part, int value) {
-    part->value = value;
-    part->dirty = 1;
-}
-
-static inline u16 *Battle_GetTiles(Battle *battle, int x, int y) {
-    return battle->tiles + (y * 0x20 + x);
-}
-
 static inline void Window_ShowRow(Window *self, int cursor) {
     int index = cursor - 1;
     int i;
