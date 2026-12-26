@@ -983,3 +983,15 @@ src/auto/func_ov008_020c2c0c.cpp:
 src/auto/func_ov008_020cf9a0.c:
     complete
     .text       start:0x020cf9a0 end:0x020cfad8
+
+src/auto/func_ov008_020c7cd8.c:
+    complete
+    .text       start:0x020c7cd8 end:0x020c7e50
+
+src/auto/func_ov008_020c99f0.cpp:
+    complete
+    .text       start:0x020c99f0 end:0x020c9b44
+
+src/auto/func_ov008_020cfad8.c:
+    complete
+    .text       start:0x020cfad8 end:0x020cfc18

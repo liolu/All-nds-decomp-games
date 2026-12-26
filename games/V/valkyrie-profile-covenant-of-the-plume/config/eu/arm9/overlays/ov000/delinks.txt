@@ -5,3 +5,11 @@
 src/auto/func_ov000_01ff8890.c:
     complete
     .text       start:0x01ff8890 end:0x01ff89dc
+
+src/auto/func_ov000_01ff89dc.c:
+    complete
+    .text       start:0x01ff89dc end:0x01ff8b70
+
+src/auto/func_ov000_01ff8b70.c:
+    complete
+    .text       start:0x01ff8b70 end:0x01ff8d04
