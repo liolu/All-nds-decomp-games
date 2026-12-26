@@ -151,4 +151,31 @@ extern u16 data_ov003_020a7bcc[];
 /* from HighLightUpDown */
 extern u16 data_ov003_020a648c[];
 
+/* from no */
+typedef struct {
+    u8 pad0[0x10];
+    u8 *pat;
+    u8 *pal;
+    u8 pad18[0x88 - 0x18];
+    u16 h88;
+    u16 h8a;
+    u16 h8c;
+    u16 h8e;
+    u8 pad90[0x98 - 0x90];
+    u16 w;
+    u16 h;
+    u8 pad9c[0xac - 0x9c];
+    u8 *buf;
+    s32 size;
+    s32 area;
+    s32 padb8;
+    s32 palno;
+    s32 palno2;
+    u8 padc4[0xfc - 0xc4];
+    u16 oc;
+    u8 padfe[0x110 - 0xfe];
+} Ov003Kage;
+
+extern Ov003Kage data_ov003_020b08b0[];
+
 #endif

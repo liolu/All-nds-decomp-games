@@ -3612,7 +3612,7 @@ src/auto/func_ov123_020cc238.c 2.0/sp1p5
 src/auto/searchUnitNumberInKuni.c 2.0/sp1p5 -profile
 src/auto/func_ov004_020b939c.cpp 2.0/sp1p5
 src/auto/func_ov123_020c85c8.c 1.2/sp3
-src/auto/CheckOneYOKOline4fly.c 2.0/sp1p5 -flag no-opt_loop_invariants -profile
+src/auto/CheckOneYOKOline4fly.c 2.0/sp1p5 -profile
 src/auto/SetWirelessIconPal.c 2.0/sp1p5 -flag no-opt_common_subs -profile
 src/auto/NNSi_SndArcStrmMain.c 1.2/sp3
 src/auto/func_ov123_0208c740.c 1.2/sp3
@@ -3868,7 +3868,7 @@ src/auto/func_ov123_02093c84.c 1.2/sp3 -flag no-opt_strength_reduction
 src/auto/func_0202f594.cpp 2.0/sp1p5 -Cpp_exceptions on
 src/auto/func_0202f64c.cpp 2.0/sp1p5 -Cpp_exceptions on
 src/auto/func_ov121_020ec130.c 2.0/sp1p5 -flag no-opt_propagation
-src/auto/func_ov004_020cbc84.c 2.0/sp1p5 -flag no-opt_propagation
+src/auto/func_ov004_020cbc84.cpp 2.0/sp1p5
 src/auto/func_ov112_020ea638.c 2.0/sp1p5
 src/auto/func_ov004_020b9490.c 1.2/sp2p3
 src/auto/func_ov112_020eaa90.c 2.0/sp1p5
@@ -4119,3 +4119,208 @@ src/auto/func_ov123_020ac2b0.c 1.2/base -thumb
 src/auto/commandToMove.c 2.0/sp1p5 -profile
 src/auto/GetUnitForAttack.c 2.0/sp1p5 -profile
 src/auto/func_ov123_020b0668.c 1.2/sp3
+src/auto/MakeObjWorkByOBJTRS_PARA_0.c 2.0/sp1p5 -profile
+src/auto/func_01ff984c.c 2.0/sp1p5
+src/auto/func_01ff987c.c 2.0/sp1p5
+src/auto/func_01ff98ac.c 2.0/sp1p5
+src/auto/func_01ff98bc.c 2.0/sp1p5
+src/auto/func_01ff98c8.c 2.0/sp1p5
+src/auto/func_01ff98d8.c 2.0/sp1p5
+src/auto/func_01ff9ca0.c 2.0/sp1p5
+src/auto/func_01ff9cd0.c 2.0/sp1p5
+src/auto/func_01ff9d00.c 2.0/sp1p5
+src/auto/func_01ff9d10.c 2.0/sp1p5
+src/auto/func_01ff9d1c.c 2.0/sp1p5
+src/auto/func_01ff9d2c.c 2.0/sp1p5
+src/auto/func_01ffac7c.c 2.0/sp1p5
+src/auto/func_01ffacac.c 2.0/sp1p5
+src/auto/func_01ffacdc.c 2.0/sp1p5
+src/auto/func_01ffacec.c 2.0/sp1p5
+src/auto/func_01ffacf8.c 2.0/sp1p5
+src/auto/func_01ffad08.c 2.0/sp1p5
+src/auto/func_01ffae30.c 2.0/sp1p5
+src/auto/func_01ffb154.c 2.0/sp1p5
+src/auto/func_01ffb184.c 2.0/sp1p5
+src/auto/func_01ffb1b4.c 2.0/sp1p5
+src/auto/func_01ffb1c4.c 2.0/sp1p5
+src/auto/func_01ffb1d0.c 2.0/sp1p5
+src/auto/func_01ffb1e0.c 2.0/sp1p5
+src/auto/func_01ffb2f8.c 2.0/sp1p5
+src/auto/func_01ffdd60.c 1.2/sp2p3
+src/auto/func_01ffe6b8.c 2.0/sp1p5
+src/auto/func_01ff8530.c 2.0/sp1p5
+src/auto/func_01ff86a4.c 2.0/sp1p5
+src/auto/func_01ff86f0.c 2.0/sp1p5
+src/auto/func_01ff98e8.c 2.0/sp1p5
+src/auto/func_01ff9d3c.c 2.0/sp1p5
+src/auto/func_01ffad18.c 2.0/sp1p5
+src/auto/func_01ffb1f0.c 2.0/sp1p5
+src/auto/func_01ffea88.c 2.0/sp1p5
+src/auto/func_01ff8740.c 2.0/sp1p5
+src/auto/_ddiv.c 2.0/sp1p5
+src/auto/_dadd.c 2.0/sp1p5
+src/auto/_dsub.c 2.0/sp1p5
+src/auto/_fadd.c 2.0/sp1p5
+src/auto/_fsub.c 2.0/sp1p5
+src/auto/_ll_mod.c 2.0/sp1p5
+src/auto/_ll_udiv.c 2.0/sp1p5
+src/auto/_u32_div_f.c 2.0/sp1p5
+src/auto/Div.c 2.0/sp1p5 -thumb
+src/auto/Mod.c 2.0/sp1p5 -thumb
+src/auto/Halt.c 2.0/sp1p5 -thumb
+src/auto/SVC_Sqrt.c 2.0/sp1p5 -thumb
+src/auto/IntrWait.c 2.0/sp1p5 -thumb
+src/auto/IsDebugger.c 2.0/sp1p5 -thumb
+src/auto/CpuSet.c 2.0/sp1p5 -thumb
+src/auto/CpuFastSet.c 2.0/sp1p5 -thumb
+src/auto/VBlankIntrWait.c 2.0/sp1p5 -thumb
+src/auto/RLUnCompReadByCallbackWrite16bit.c 2.0/sp1p5 -thumb
+src/auto/func_020083f8.c 2.0/sp1p5 -thumb
+src/auto/func_020085c0.c 2.0/sp1p5 -thumb
+src/auto/func_02008738.c 2.0/sp1p5 -thumb
+src/auto/func_02008758.c 2.0/sp1p5 -thumb
+src/auto/func_02008774.c 2.0/sp1p5 -thumb
+src/auto/func_0202fc58.c 2.0/sp2p2
+src/auto/__rethrow.c 1.2/sp2p3
+src/auto/func_01ff84ec.c 2.0/sp1p5
+src/auto/func_01ff85e8.c 2.0/sp1p5
+src/auto/func_01ffc7f4.c 2.0/sp1p5
+src/auto/lbl_01ffd500.c 2.0/sp1p5
+src/auto/func_01ffd6dc.c 2.0/sp1p5
+src/auto/func_01ff9a80.c 2.0/sp1p5
+src/auto/func_01ff9ac8.c 2.0/sp1p5
+src/auto/func_01ff9eb4.c 2.0/sp1p5
+src/auto/func_01ff9efc.c 2.0/sp1p5
+src/auto/func_01ffaea0.c 2.0/sp1p5
+src/auto/func_01ffaed8.c 2.0/sp1p5
+src/auto/func_01ffb358.c 2.0/sp1p5
+src/auto/func_01ffb390.c 2.0/sp1p5
+src/auto/__FindExceptionTable.c 1.2/sp2p3
+src/auto/__call_static_initializers.c 2.0/sp1p5
+src/auto/check3pointRect.c 2.0/sp1p5 -profile
+src/auto/func_0202f3f8.cpp 2.0/sp1p5 -Cpp_exceptions on
+src/auto/func_ov123_020664c0.c 2.0/sp1p5
+src/auto/func_ov000_02046334.cpp 2.0/sp1p5 -profile
+src/auto/TensouKagePatPal.c 2.0/sp1p5 -profile
+src/auto/func_ov123_020a1dc0.c 1.2/sp3
+src/auto/UpDateParamVSByParent.c 2.0/sp1p5 -profile
+src/auto/func_ov115_020e475c.c 2.0/sp1p5
+src/auto/func_ov123_0206a6c4.c 1.2/sp3
+src/auto/func_ov123_0206a860.c 1.2/sp3
+src/auto/func_ov123_0206aacc.c 1.2/sp3
+src/auto/func_ov123_0206ac1c.c 1.2/sp3
+src/auto/SetBOWGUNworkBoth.c 2.0/sp1p5 -flag no-opt_propagation -profile
+src/auto/func_ov123_0206a4bc.c 1.2/sp3
+src/auto/func_ov123_02070568.c 1.2/base
+src/auto/func_ov123_02076d80.c 1.2/base
+src/auto/__strtoull.c 2.0/base
+src/auto/func_020277b8.c 2.0/base
+src/auto/func_ov123_020921cc.c 1.2/sp3
+src/auto/DGTi_Hash2ProcessBlock.c 2.0/sp1p5
+src/auto/func_ov123_0209ffec.c 1.2/sp3
+src/auto/func_ov123_02079858.c 1.2/sp3
+src/auto/func_ov123_020c536c.c 1.2/sp4
+src/auto/func_ov123_020af5e8.c 1.2/sp3
+src/auto/func_ov123_020b0f78.c 1.2/sp3
+src/auto/func_ov123_020788c0.c 2.0/sp1p5
+src/auto/func_ov123_020788d4.c 2.0/sp1p5
+src/auto/func_ov123_020bcfa4.c 1.2/sp4
+src/auto/func_ov123_020c99c0.c 1.2/sp3
+src/auto/func_ov123_020ca904.c 1.2/sp4 -lang c99
+src/auto/MBi_ParentCallback.c 2.0/sp1p5
+src/auto/MBi_ChildCallback.c 2.0/sp1p5 -O2,p -flag no-opt_propagation -flag no-opt_common_subs
+src/auto/func_ov123_02079028.c 1.2/base
+src/auto/CTRDGi_InitModuleInfo.cpp 2.0/sp1p5 -O2 -flag no-opt_propagation
+src/auto/CheckOneTATElineNinja.c 2.0/sp1p5 -profile
+src/auto/CheckOneYOKOlineNinja.c 2.0/sp1p5 -profile
+src/auto/ComIcomPut.c 2.0/sp1p5 -profile
+src/auto/DeleteFrameMes.c 2.0/sp1p5 -profile
+src/auto/FaceSetInMessage.c 2.0/sp1p5 -profile
+src/auto/GetAnimeParasAob2Data.c 2.0/sp1p5 -profile
+src/auto/GetBoxSize.c 2.0/sp1p5 -profile
+src/auto/GetBoxSize4fly.c 2.0/sp1p5 -profile -flag no-opt_common_subs
+src/auto/GetBoxSizeNinja.c 2.0/sp1p5 -profile
+src/auto/GetCanMoveDisPos.c 2.0/sp1p5 -profile
+src/auto/GetCompressDataForRetry.c 2.0/sp1p5 -profile
+src/auto/GetSaveGameData.c 2.0/sp1p5 -profile
+src/auto/GetUncompressDataForRetry.c 2.0/sp1p5 -profile
+src/auto/MakeDataForParentBeacon.c 2.0/sp1p5 -profile
+src/auto/MessageRectChange.c 2.0/sp1p5 -profile
+src/auto/MessageRectChangeForInShip.c 2.0/sp1p5 -profile
+src/auto/ObjInitializeByFirstPara.c 2.0/sp1p5 -profile
+src/auto/ObjOneParaSet.c 2.0/sp1p5 -profile
+src/auto/PutMakingGage.c 2.0/sp1p5 -profile
+src/auto/PutShapeForAob2data.c 2.0/sp1p5 -profile
+src/auto/PutShipIcon.c 2.0/sp1p5 -profile
+src/auto/QuadAddSub.c 2.0/sp1p5 -profile
+src/auto/QuadArrow.c 2.0/sp1p5 -profile
+src/auto/ScanParentCallback.c 2.0/sp1p5 -profile
+src/auto/SetAreaMapMaskDot.c 2.0/sp1p5 -profile
+src/auto/SetDamageAiteInGrid.c 2.0/sp1p5 -profile
+src/auto/SetObjsY2.c 2.0/sp1p5 -profile
+src/auto/SetObjsY2forFly.c 2.0/sp1p5 -profile
+src/auto/SetYUMIworkBoth.c 2.0/sp1p5 -profile
+src/auto/StringToChrData.c 2.0/sp1p5 -profile
+src/auto/SyncPutMessageOneCharONE.c 2.0/sp1p5 -profile
+src/auto/TrsModeSet.c 2.0/sp1p5 -profile
+src/auto/UnitStatusEffect.c 2.0/sp1p5 -profile
+src/auto/VXmovie_PlayMovieFile.c 2.0/base -profile
+src/auto/func_02001d60.c 2.0/sp1p5
+src/auto/func_ov004_020b94fc.cpp 2.0/sp1p5
+src/auto/func_ov004_020b9554.cpp 2.0/sp1p5 -flag no-opt_dead_assignments
+src/auto/func_ov004_020c0098.cpp 2.0/sp1p5 -ipa file
+src/auto/func_ov004_020c068c.cpp 2.0/sp1p5 -ipa file
+src/auto/func_ov004_020c0bd0.cpp 2.0/sp1p5 -ipa file
+src/auto/func_ov004_020c1154.cpp 2.0/sp1p5 -ipa file
+src/auto/func_ov004_020c1264.cpp 2.0/sp1p5 -ipa file
+src/auto/func_ov004_020c319c.cpp 2.0/sp1p5 -ipa file
+src/auto/func_ov004_020c3848.cpp 2.0/sp1p5 -ipa file
+src/auto/func_ov004_020c3c9c.cpp 2.0/sp1p5 -ipa file
+src/auto/func_ov004_020c3fd4.cpp 2.0/sp1p5 -ipa file
+src/auto/func_ov004_020c4210.cpp 2.0/sp1p5 -ipa file
+src/auto/func_ov004_020c4914.cpp 2.0/sp1p5 -ipa file
+src/auto/func_ov004_020c512c.cpp 2.0/sp1p5
+src/auto/func_ov004_020c579c.cpp 2.0/sp1p5 -ipa file
+src/auto/func_ov004_020ca33c.cpp 2.0/sp1p5 -flag no-opt_dead_assignments
+src/auto/func_ov004_020ca768.cpp 2.0/sp1p5
+src/auto/func_ov004_020cadd0.cpp 2.0/sp1p5
+src/auto/func_ov026_020d0b9c.c 2.0/sp1p5
+src/auto/func_ov091_020d025c.c 2.0/sp1p5
+src/auto/func_ov111_020ea9b0.c 2.0/sp1p5
+src/auto/func_ov112_020e1d9c.c 2.0/sp1p5
+src/auto/func_ov112_020e3c44.c 2.0/sp1p5 -flag no-opt_strength_reduction
+src/auto/func_ov112_020e7d20.c 2.0/sp1p5
+src/auto/func_ov112_020e8330.c 2.0/sp1p5
+src/auto/func_ov113_020e18a8.c 2.0/sp1p5
+src/auto/func_ov116_020e2e5c.c 2.0/sp1p5
+src/auto/func_ov117_020e5510.c 2.0/sp1p5 -flag no-opt_strength_reduction
+src/auto/func_ov118_020e16a8.c 2.0/sp1p5
+src/auto/func_ov119_020eb608.c 2.0/sp1p5
+src/auto/func_ov119_020ebe50.c 2.0/sp1p5 -flag no-opt_strength_reduction
+src/auto/func_ov119_020ed0dc.c 2.0/sp1p5
+src/auto/func_ov121_020ea6c0.c 2.0/sp1p5
+src/auto/func_ov121_020eb0b8.c 2.0/sp1p5 -flag no-opt_strength_reduction
+src/auto/func_ov121_020ef73c.c 2.0/sp1p5
+src/auto/func_ov121_020f3294.c 2.0/sp1p5
+src/auto/func_ov122_02054e50.c 2.0/sp1p5 -flag no-opt_strength_reduction
+src/auto/func_ov122_0205507c.c 2.0/sp1p5 -flag no-opt_strength_reduction
+src/auto/func_ov123_020cfd90.cpp 2.0/sp1p5
+src/auto/h.c 2.0/sp1p5
+src/auto/game_main.c 2.0/sp1p5
+src/auto/newHPbarMake.c 2.0/sp1p5 -profile
+src/auto/putOneP_ObjsKage.c 2.0/sp1p5 -profile
+src/auto/func_ov023_020d07d0.c 2.0/sp1p5
+src/auto/func_ov122_02055af0.cpp 2.0/sp1p5
+src/auto/func_ov004_020bf258.cpp 2.0/sp1p5 -ipa file
+src/auto/func_ov112_020e3e44.c 2.0/sp1p5 -flag no-opt_strength_reduction
+src/auto/func_ov111_020e5344.c 2.0/sp1p5 -flag no-opt_strength_reduction
+src/auto/MessageCodeControl.c 2.0/sp1p5 -profile
+src/auto/func_ov111_020e24fc.c 2.0/sp1p5
+src/auto/func_ov004_020cbb8c.cpp 2.0/sp1p5
+src/auto/func_ov119_020efe68.c 2.0/sp1p5 -ipa file
+src/nitro/mb/mb_wm_base_2.cpp 2.0/sp1p5 -ipa file
+src/auto/ObjAnimePatWorkSetForAob2Data.c 2.0/sp1p5 -profile
+src/auto/CheckOneTATEline4fly.c 2.0/sp1p5 -profile
+src/auto/func_0202e4b4.cpp 2.0/sp1p5 -Cpp_exceptions on
+src/auto/func_0202efe8.cpp 2.0/sp1p5 -Cpp_exceptions on
+src/auto/__unexpected.cpp 2.0/sp1p5 -Cpp_exceptions on

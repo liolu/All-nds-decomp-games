@@ -13,19 +13,19 @@ Modding guide: [docs/modding.md](docs/modding.md) (English) · [docs/modding.fr.
 ## Progress
 
 <!-- progress:start -->
-`███████████████████░` **93.12%** of the code matched · data 99.94% · 9039/9259 functions
+`████████████████████` **100.00%** of the code matched · data 99.77% · 9283/9283 functions
 
 | Part of the code | Files | Functions | Share of all code |
 |---|---|---|---|
-| Auto-matched (raw m2c output, to clean up) | 8243 | 8243/8243 | 87.94% |
+| Auto-matched (raw m2c output, to clean up) | 8451 | 8485/8485 | 94.79% |
 | Reused from other decompilations, not merged into files yet | 250 | 250/250 | 3.01% |
-| NitroSDK (Nintendo's system library) | 310 | 462/462 | 1.83% |
+| NitroSDK (Nintendo's system library) | 309 | 464/464 | 1.86% |
 | NitroSystem (Nintendo's middleware) | 39 | 52/52 | 0.13% |
 | MSL (C standard library) | 21 | 23/23 | 0.13% |
 | Other libraries | 9 | 9/9 | 0.08% |
-| Game code: `src/data/` | 3511 | 0/0 | 0.00% |
+| Game code: `src/data/` | 3463 | 0/0 | 0.00% |
 
-*Updated 2026-12-17 by `python ../../../tools/match.py progress` ([DS Decomp Studio](https://github.com/liolu/ds-decomp-studio)). A function counts only when it compiles to the exact same bytes and the ROM still rebuilds byte for byte.*
+*Updated 2026-12-26 by `python ../../../tools/match.py progress` ([DS Decomp Studio](https://github.com/liolu/ds-decomp-studio)). A function counts only when it compiles to the exact same bytes and the ROM still rebuilds byte for byte.*
 <!-- progress:end -->
 
 ```shell

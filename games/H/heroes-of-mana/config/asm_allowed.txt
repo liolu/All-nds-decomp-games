@@ -264,3 +264,30 @@ func_01ffe9e8  saves ip on the stack (the compiler never does)
 func_01ffea58  writes callee-saved r7,r8,r9 without saving them
 func_01ffea88  instruction the compiler never emits; pc-relative address; saves ip on the stack (the compiler never does)
 func_0202071c  MATH_QSort: swp/swpb (instruction the compiler never emits); sp lowered by a clz-computed size and push in mid-function (the compiler fixes its frame in the prologue)
+lbl_01ff851c  entry point inside hand-written ITCM code (func_01ff84ec): reached by a branch from another routine, reads/writes r4-r11 and ip without saving them
+lbl_01ff85fc  entry point inside hand-written ITCM code (func_01ff85e8): reached by a branch from another routine, reads/writes r4-r11 and ip without saving them
+lbl_01ff8600  entry point inside hand-written ITCM code (func_01ff85e8): reached by a branch from another routine, reads/writes r4-r11 and ip without saving them
+lbl_01ffc854  entry point inside hand-written ITCM code (func_01ffc7f4): reached by a branch from another routine, reads/writes r4-r11 and ip without saving them
+lbl_01ffc8c4  entry point inside hand-written ITCM code (func_01ffc7f4): reached by a branch from another routine, reads/writes r4-r11 and ip without saving them
+lbl_01ffd500  entry point inside hand-written ITCM code (lbl_01ffd500): reached by a branch from another routine, reads/writes r4-r11 and ip without saving them
+lbl_01ffd70c  entry point inside hand-written ITCM code (func_01ffd6dc): reached by a branch from another routine, reads/writes r4-r11 and ip without saving them
+lbl_01ffd7d0  entry point inside hand-written ITCM code (func_01ffd6dc): reached by a branch from another routine, reads/writes r4-r11 and ip without saving them
+lbl_01ffd834  entry point inside hand-written ITCM code (func_01ffd6dc): reached by a branch from another routine, reads/writes r4-r11 and ip without saving them
+lbl_01ffd894  entry point inside hand-written ITCM code (func_01ffd6dc): reached by a branch from another routine, reads/writes r4-r11 and ip without saving them
+lbl_01ffd8d0  entry point inside hand-written ITCM code (func_01ffd6dc): reached by a branch from another routine, reads/writes r4-r11 and ip without saving them
+lbl_01ffd8d8  entry point inside hand-written ITCM code (func_01ffd6dc): reached by a branch from another routine, reads/writes r4-r11 and ip without saving them
+lbl_01ffd8fc  entry point inside hand-written ITCM code (func_01ffd6dc): reached by a branch from another routine, reads/writes r4-r11 and ip without saving them
+lbl_01ffd918  entry point inside hand-written ITCM code (func_01ffd6dc): reached by a branch from another routine, reads/writes r4-r11 and ip without saving them
+lbl_01ffd950  entry point inside hand-written ITCM code (func_01ffd6dc): reached by a branch from another routine, reads/writes r4-r11 and ip without saving them
+func_01ff9a80  entry point inside hand-written ITCM code (func_01ff9a80): reached by a branch from another routine, reads/writes r4-r11 and ip without saving them
+func_01ff9ac8  entry point inside hand-written ITCM code (func_01ff9ac8): reached by a branch from another routine, reads/writes r4-r11 and ip without saving them
+func_01ff9eb4  entry point inside hand-written ITCM code (func_01ff9eb4): reached by a branch from another routine, reads/writes r4-r11 and ip without saving them
+func_01ff9efc  entry point inside hand-written ITCM code (func_01ff9efc): reached by a branch from another routine, reads/writes r4-r11 and ip without saving them
+func_01ffaea0  entry point inside hand-written ITCM code (func_01ffaea0): reached by a branch from another routine, reads/writes r4-r11 and ip without saving them
+func_01ffaed8  entry point inside hand-written ITCM code (func_01ffaed8): reached by a branch from another routine, reads/writes r4-r11 and ip without saving them
+func_01ffb358  entry point inside hand-written ITCM code (func_01ffb358): reached by a branch from another routine, reads/writes r4-r11 and ip without saving them
+func_01ffb390  entry point inside hand-written ITCM code (func_01ffb390): reached by a branch from another routine, reads/writes r4-r11 and ip without saving them
+func_ov123_020664c0  clz (no intrinsic: instruction the compiler never emits) in an unrotated loop left by a conditional bxlo lr
+DGTi_Hash2ProcessBlock  loads its five SHA-1 constants from the words just BEFORE the function, pc-relative (ldr r8, [pc, #-0x28]); the compiler puts pools after the code (NitroSDK hash2_arm4)
+func_ov123_020788c0  hand-written in the original (biginteger.o get48bits_3: one debug row per instruction and no DWARF locals; two public decomps also have it as asm)
+func_ov123_020788d4  hand-written in the original (biginteger.o get64bits: one debug row per instruction and no DWARF locals; two public decomps also have it as asm)

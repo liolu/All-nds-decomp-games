@@ -3723,8 +3723,16 @@ from:0x0202bb70 kind:arm_call to:0x0202bb24 module:main
 from:0x0202bb78 kind:arm_call to:0x0202f45c module:main
 from:0x0202bb8c kind:arm_call to:0x0202f45c module:main
 from:0x0202bbc4 kind:arm_call to:0x0202bbcc module:main
+from:0x0202bc04 kind:arm_branch to:0x0202c690 module:main
 from:0x0202c664 kind:load to:0x02042160 module:main
+from:0x0202c68c kind:arm_branch to:0x0202bc08 module:main
+from:0x0202ca3c kind:arm_branch to:0x0202cfe4 module:main
+from:0x0202cfe0 kind:arm_branch to:0x0202ca40 module:main
+from:0x0202d25c kind:arm_branch to:0x0202d270 module:main
 from:0x0202d29c kind:arm_call to:0x0202d478 module:main
+from:0x0202d2c8 kind:arm_branch to:0x0202d2d4 module:main
+from:0x0202d418 kind:arm_branch to:0x0202d424 module:main
+from:0x0202d438 kind:arm_branch to:0x0202d2d4 module:main
 from:0x0202d440 kind:arm_call to:0x0202d68c module:main
 from:0x0202de1c kind:arm_call to:0x0202dddc module:main
 from:0x0202de6c kind:arm_call to:0x0202ddc8 module:main

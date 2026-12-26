@@ -1,0 +1,128 @@
+/* compiler: 2.0/sp1p5 */
+/* Hand-written assembly: registers outside the calling convention, shared epilogues. */
+extern void func_01ff84ec();
+extern void func_01ffd734();
+// clang-format off
+asm void lbl_01ffd500(void) {
+    ldr r5, [r0, #-4]
+    ldr r6, [r0, #12]
+    ldr r7, [r0, #-8]
+    ldr r8, [r0, #8]
+    ldr r9, [r0, #4]
+    ldr r10, [r0]
+    add r5, r5, r9
+    add r7, r7, r10
+L_01ffd520:
+    stmfd sp!, {r5, r6, r7, r8, r11, r12}
+L_01ffd524:
+    stmfd sp!, {r5, r6, r7, r8, r11}
+    bl func_01ff84ec
+    sub r11, pc, #84
+    ldrb r4, [r11, r6]
+    mov r11, r7
+    mov r12, r8
+    tst r4, #1
+    moveq r9, #0
+    streqb r9, [r12]
+    beq L_01ffd570
+    stmfd sp!, {r4}
+    ldrb r9, [r12, #-1]
+    ldrb r10, [r12, #-65]
+    add r10, r10, r9
+    add r10, r10, #1
+    mov r10, r10, lsr #1
+    mov r4, #1
+    bl func_01ffd734
+    ldmfd sp!, {r4}
+L_01ffd570:
+    add r11, r11, #4
+    add r12, r12, #1
+    tst r4, #2
+    moveq r9, #0
+    streqb r9, [r12]
+    beq L_01ffd5ac
+    stmfd sp!, {r4}
+    ldrb r9, [r12, #-1]
+    ldrb r10, [r12, #-65]
+    add r10, r10, r9
+    add r10, r10, #1
+    mov r10, r10, lsr #1
+    mov r4, #1
+    bl func_01ffd734
+    ldmfd sp!, {r4}
+L_01ffd5ac:
+    add r11, r11, #1020
+    add r12, r12, #64
+    tst r4, #4
+    moveq r9, #0
+    streqb r9, [r12]
+    beq L_01ffd5e8
+    stmfd sp!, {r4}
+    ldrb r9, [r12, #-1]
+    ldrb r10, [r12, #-65]
+    add r10, r10, r9
+    add r10, r10, #1
+    mov r10, r10, lsr #1
+    mov r4, #1
+    bl func_01ffd734
+    ldmfd sp!, {r4}
+L_01ffd5e8:
+    add r11, r11, #4
+    add r12, r12, #1
+    tst r4, #8
+    moveq r9, #0
+    streqb r9, [r12]
+    beq L_01ffd624
+    stmfd sp!, {r4}
+    ldrb r9, [r12, #-1]
+    ldrb r10, [r12, #-65]
+    add r10, r10, r9
+    add r10, r10, #1
+    mov r10, r10, lsr #1
+    mov r4, #1
+    bl func_01ffd734
+    ldmfd sp!, {r4}
+L_01ffd624:
+    ldmia sp, {r11, r12}
+    tst r4, #16
+    moveq r9, #0
+    streqb r9, [r12]
+    beq L_01ffd688
+    ldrb r9, [r12, #-1]
+    ldrb r10, [r12, #-33]
+    add r10, r10, r9
+    add r10, r10, #1
+    mov r10, r10, lsr #1
+    stmfd sp!, {r10}
+    mov r4, #2
+    bl func_01ffd734
+    ldmfd sp!, {r10}
+    ldrb r9, [r12]
+    add r11, r11, #1
+    mov r4, #2
+    stmfd sp!, {r9}
+    bl func_01ffd734
+    ldrb r10, [r12]
+    ldmfd sp!, {r9}
+    add r9, r9, r10
+    add r9, r9, #1
+    mov r9, r9, lsr #1
+    strb r9, [r12]
+L_01ffd688:
+    ldmfd sp!, {r5, r6, r7, r8, r11}
+    subs r11, r11, #8
+    add r7, r7, #8
+    add r5, r5, #8
+    add r8, r8, #2
+    add r6, r6, #1
+    bne L_01ffd524
+    ldmfd sp!, {r5, r6, r7, r8, r11, r12}
+    add r7, r7, #2048
+    add r8, r8, #130
+    add r5, r5, #1024
+    add r6, r6, #33
+    subs r12, r12, #8
+    bne L_01ffd520
+    ldmfd sp!, {r11, r12, pc}
+}
+// clang-format on

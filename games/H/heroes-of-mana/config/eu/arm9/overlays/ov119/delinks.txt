@@ -51,14 +51,6 @@ src/auto/func_ov119_020ee018.c:
     complete
     .text       start:0x020ee018 end:0x020ee03c
 
-src/auto/func_ov119_020f0474.c:
-    complete
-    .text       start:0x020f0474 end:0x020f0498
-
-src/auto/func_ov119_020f0498.c:
-    complete
-    .text       start:0x020f0498 end:0x020f04bc
-
 src/auto/func_ov119_020eb1a4.c:
     complete
     .text       start:0x020eb1a4 end:0x020eb1d0
@@ -211,10 +203,6 @@ src/auto/func_ov119_020ef074.c:
     complete
     .text       start:0x020ef074 end:0x020ef11c
 
-src/auto/func_ov119_020f0508.c:
-    complete
-    .text       start:0x020f0508 end:0x020f05b0
-
 src/auto/func_ov119_020f15d4.c:
     complete
     .text       start:0x020f15d4 end:0x020f1680
@@ -230,10 +218,6 @@ src/auto/func_ov119_020eb2f0.c:
 src/auto/func_ov119_020ed010.c:
     complete
     .text       start:0x020ed010 end:0x020ed0dc
-
-src/auto/func_ov119_020f009c.c:
-    complete
-    .text       start:0x020f009c end:0x020f0170
 
 src/auto/func_ov119_020eb4f0.c:
     complete
@@ -485,7 +469,16 @@ src/data/ov119_bss_020f2750.c:
 
 src/data/ov119_bss_020f2f5c.c:
     complete
-    .bss        start:0x020f2f5c end:0x020f2f80
+    .bss        start:0x020f2f5c end:0x020f2f68
+
+src/data/ov119_bss_020f2f78.c:
+    complete
+    .bss        start:0x020f2f78 end:0x020f2f80
+
+src/auto/func_ov119_020efe68.c:
+    complete
+    .text       start:0x020efe68 end:0x020f05b0
+    .bss        start:0x020f2f68 end:0x020f2f78
 
 src/data/ov119_data_020f1a00.c:
     complete
@@ -595,10 +588,6 @@ src/auto/func_ov119_020eb3b4.c:
     complete
     .text       start:0x020eb3b4 end:0x020eb4f0
 
-src/auto/func_ov119_020f0278.c:
-    complete
-    .text       start:0x020f0278 end:0x020f0474
-
 src/auto/func_ov119_020f0b28.c:
     complete
     .text       start:0x020f0b28 end:0x020f0d28
@@ -606,10 +595,6 @@ src/auto/func_ov119_020f0b28.c:
 src/auto/func_ov119_020ee73c.c:
     complete
     .text       start:0x020ee73c end:0x020ee794
-
-src/auto/func_ov119_020f04bc.c:
-    complete
-    .text       start:0x020f04bc end:0x020f0508
 
 src/auto/func_ov119_020f11bc.c:
     complete
@@ -670,10 +655,6 @@ src/auto/func_ov119_020eec80.c:
 src/auto/func_ov119_020efb4c.c:
     complete
     .text       start:0x020efb4c end:0x020efc2c
-
-src/auto/func_ov119_020f0170.c:
-    complete
-    .text       start:0x020f0170 end:0x020f0278
 
 src/auto/func_ov119_020f10ac.c:
     complete
@@ -798,3 +779,15 @@ src/auto/func_ov119_020ebc54.c:
 src/auto/func_ov119_020ea92c.c:
     complete
     .text       start:0x020ea92c end:0x020eacec
+
+src/auto/func_ov119_020eb608.c:
+    complete
+    .text       start:0x020eb608 end:0x020eb8ec
+
+src/auto/func_ov119_020ebe50.c:
+    complete
+    .text       start:0x020ebe50 end:0x020ec1fc
+
+src/auto/func_ov119_020ed0dc.c:
+    complete
+    .text       start:0x020ed0dc end:0x020ed9d8

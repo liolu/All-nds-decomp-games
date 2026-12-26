@@ -5677,7 +5677,7 @@ src/auto/func_ov004_020b95d0.cpp:
     complete
     .text       start:0x020b95d0 end:0x020b9640
 
-src/auto/func_ov004_020cbc84.c:
+src/auto/func_ov004_020cbc84.cpp:
     complete
     .text       start:0x020cbc84 end:0x020cbd84
 
@@ -5756,3 +5756,83 @@ src/auto/func_ov004_020c8a44.cpp:
 src/auto/__sinit_ov004_020cd590.cpp:
     complete
     .init       start:0x020cd590 end:0x020cd5cc
+
+src/auto/func_ov004_020b94fc.cpp:
+    complete
+    .text       start:0x020b94fc end:0x020b9554
+
+src/auto/func_ov004_020b9554.cpp:
+    complete
+    .text       start:0x020b9554 end:0x020b95d0
+
+src/auto/func_ov004_020c0098.cpp:
+    complete
+    .text       start:0x020c0098 end:0x020c02f4
+
+src/auto/func_ov004_020c068c.cpp:
+    complete
+    .text       start:0x020c068c end:0x020c09b0
+
+src/auto/func_ov004_020c0bd0.cpp:
+    complete
+    .text       start:0x020c0bd0 end:0x020c0dc8
+
+src/auto/func_ov004_020c1154.cpp:
+    complete
+    .text       start:0x020c1154 end:0x020c122c
+
+src/auto/func_ov004_020c1264.cpp:
+    complete
+    .text       start:0x020c1264 end:0x020c1410
+
+src/auto/func_ov004_020c319c.cpp:
+    complete
+    .text       start:0x020c319c end:0x020c3610
+
+src/auto/func_ov004_020c3848.cpp:
+    complete
+    .text       start:0x020c3848 end:0x020c3a8c
+
+src/auto/func_ov004_020c3c9c.cpp:
+    complete
+    .text       start:0x020c3c9c end:0x020c3f18
+
+src/auto/func_ov004_020c3fd4.cpp:
+    complete
+    .text       start:0x020c3fd4 end:0x020c41f0
+
+src/auto/func_ov004_020c4210.cpp:
+    complete
+    .text       start:0x020c4210 end:0x020c4460
+
+src/auto/func_ov004_020c4914.cpp:
+    complete
+    .text       start:0x020c4914 end:0x020c4db0
+
+src/auto/func_ov004_020c512c.cpp:
+    complete
+    .text       start:0x020c512c end:0x020c5230
+
+src/auto/func_ov004_020c579c.cpp:
+    complete
+    .text       start:0x020c579c end:0x020c5c78
+
+src/auto/func_ov004_020ca33c.cpp:
+    complete
+    .text       start:0x020ca33c end:0x020ca450
+
+src/auto/func_ov004_020ca768.cpp:
+    complete
+    .text       start:0x020ca768 end:0x020ca90c
+
+src/auto/func_ov004_020cadd0.cpp:
+    complete
+    .text       start:0x020cadd0 end:0x020cb0a4
+
+src/auto/func_ov004_020bf258.cpp:
+    complete
+    .text       start:0x020bf258 end:0x020bf658
+
+src/auto/func_ov004_020cbb8c.cpp:
+    complete
+    .text       start:0x020cbb8c end:0x020cbc84

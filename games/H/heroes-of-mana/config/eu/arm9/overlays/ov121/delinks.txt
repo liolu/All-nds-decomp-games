@@ -603,3 +603,23 @@ src/auto/func_ov121_020eb3e0.c:
 src/auto/func_ov121_020eaec4.c:
     complete
     .text       start:0x020eaec4 end:0x020eb0b8
+
+src/auto/func_ov121_020ea6c0.c:
+    complete
+    .text       start:0x020ea6c0 end:0x020eab6c
+
+src/auto/func_ov121_020eb0b8.c:
+    complete
+    .text       start:0x020eb0b8 end:0x020eb2ac
+
+src/auto/func_ov121_020ef73c.c:
+    complete
+    .text       start:0x020ef73c end:0x020ef800
+
+src/auto/func_ov121_020f3294.c:
+    complete
+    .text       start:0x020f3294 end:0x020f34dc
+
+src/auto/h.c:
+    complete
+    .text       start:0x020ef838 end:0x020ef9dc

@@ -879,3 +879,19 @@ src/auto/func_ov111_020e2c20.c:
 src/auto/func_ov111_020e9c50.c:
     complete
     .text       start:0x020e9c50 end:0x020e9cb8
+
+src/auto/func_ov111_020eb030.c:
+    complete
+    .text       start:0x020eb030 end:0x020eb45c
+
+src/auto/func_ov111_020ea9b0.c:
+    complete
+    .text       start:0x020ea9b0 end:0x020eaeb8
+
+src/auto/func_ov111_020e5344.c:
+    complete
+    .text       start:0x020e5344 end:0x020e5640
+
+src/auto/func_ov111_020e24fc.c:
+    complete
+    .text       start:0x020e24fc end:0x020e261c

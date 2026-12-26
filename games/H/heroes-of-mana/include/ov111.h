@@ -51,4 +51,11 @@ typedef struct {
 extern Ov111Route data_ov111_020ed298[];
 void func_ov111_020e9c50(s32 route, f64 a, f64 b, f64 c, s32 idx);
 
+/* from ap1 */
+typedef volatile u32 Ov111vu32;
+
+typedef volatile u16 Ov111vu16;
+
+extern s16 data_02030644[];
+
 #endif

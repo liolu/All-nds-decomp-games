@@ -43,10 +43,7 @@ src/auto/func_ov023_020d0608.c:
     complete
     .text       start:0x020d0608 end:0x020d0654
 
-src/data/ov023_rodata_020d2070.c:
+src/auto/func_ov023_020d07d0.c:
     complete
-    .rodata     start:0x020d2070 end:0x020d20cc
-
-src/data/ov023_rodata_020d20cc.c:
-    complete
-    .rodata     start:0x020d20cc end:0x020d20fc
+    .text       start:0x020d07d0 end:0x020d2070
+    .rodata     start:0x020d2070 end:0x020d20fc

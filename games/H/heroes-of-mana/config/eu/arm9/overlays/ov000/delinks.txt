@@ -234,9 +234,6 @@ src/auto/SyncPutMessageOneChar.c:
 
 
 
-src/data/ov000_profrec_0205052c.c:
-    complete
-    .data       start:0x0205052c end:0x02050544
 
 
 
@@ -268,19 +265,10 @@ src/data/ov000_profrec_0205052c.c:
 
 
 
-src/data/ov000_profrec_02050944.c:
-    complete
-    .data       start:0x02050944 end:0x02050954
 
 
 
-src/data/ov000_profrec_02050a14.c:
-    complete
-    .data       start:0x02050a14 end:0x02050a2c
 
-src/data/ov000_profrec_02050a2c.c:
-    complete
-    .data       start:0x02050a2c end:0x02050a48
 
 
 
@@ -295,24 +283,12 @@ src/data/ov000_profrec_02050a2c.c:
 
 
 
-src/data/ov000_profrec_02051220.c:
-    complete
-    .data       start:0x02051220 end:0x02051230
 
 
 
 
-src/data/ov000_profrec_02051264.c:
-    complete
-    .data       start:0x02051264 end:0x02051280
 
-src/data/ov000_profrec_02051280.c:
-    complete
-    .data       start:0x02051280 end:0x02051294
 
-src/data/ov000_profrec_020512ac.c:
-    complete
-    .data       start:0x020512ac end:0x020512c8
 
 
 
@@ -322,9 +298,6 @@ src/data/ov000_profrec_020512ac.c:
 
 
 
-src/data/ov000_profrec_02051388.c:
-    complete
-    .data       start:0x02051388 end:0x02051398
 
 
 
@@ -333,16 +306,10 @@ src/data/ov000_profrec_02051388.c:
 
 
 
-src/data/ov000_profrec_02051428.c:
-    complete
-    .data       start:0x02051428 end:0x0205143c
 
 
 
 
-src/data/ov000_profrec_02051498.c:
-    complete
-    .data       start:0x02051498 end:0x020514ac
 
 
 
@@ -358,9 +325,9 @@ src/data/ov000_data_02050720.c:
     complete
     .data       start:0x02050720 end:0x02050728
 
-src/data/ov000_data_02050808.c:
+src/data/ov000_profpad_02050813.c:
     complete
-    .data       start:0x02050808 end:0x02050814
+    .data       start:0x02050813 end:0x02050814
 
 src/data/ov000_data_02050ae0.c:
     complete
@@ -1096,3 +1063,63 @@ src/data/ov000_profpad_02051262.c:
 src/data/ov000_profpad_020513b9.c:
     complete
     .data       start:0x020513b9 end:0x020513bc
+
+src/auto/func_ov000_02046334.cpp:
+    complete
+    .text       start:0x02046334 end:0x020463c8
+    .data       start:0x02050808 end:0x02050813
+
+src/auto/UpDateParamVSByParent.c:
+    complete
+    .text       start:0x02043e30 end:0x02043fb4
+    .data       start:0x0205052c end:0x02050544
+
+src/auto/DeleteFrameMes.c:
+    complete
+    .text       start:0x0204ae88 end:0x0204afb4
+    .data       start:0x02051220 end:0x02051230
+
+src/auto/FaceSetInMessage.c:
+    complete
+    .text       start:0x0204e870 end:0x0204ec54
+    .data       start:0x02051428 end:0x0205143c
+
+src/auto/GetCompressDataForRetry.c:
+    complete
+    .text       start:0x020489c4 end:0x02048edc
+    .data       start:0x02050a14 end:0x02050a2c
+
+src/auto/GetSaveGameData.c:
+    complete
+    .text       start:0x02047368 end:0x02047d24
+    .data       start:0x02050944 end:0x02050954
+
+src/auto/GetUncompressDataForRetry.c:
+    complete
+    .text       start:0x02048edc end:0x02049440
+    .data       start:0x02050a2c end:0x02050a48
+
+src/auto/MessageRectChange.c:
+    complete
+    .text       start:0x0204b878 end:0x0204ba74
+    .data       start:0x02051280 end:0x02051294
+
+src/auto/MessageRectChangeForInShip.c:
+    complete
+    .text       start:0x0204b67c end:0x0204b878
+    .data       start:0x02051264 end:0x02051280
+
+src/auto/StringToChrData.c:
+    complete
+    .text       start:0x0204d458 end:0x0204dec0
+    .data       start:0x02051388 end:0x02051398
+
+src/auto/SyncPutMessageOneCharONE.c:
+    complete
+    .text       start:0x0204bb50 end:0x0204c864
+    .data       start:0x020512ac end:0x020512c8
+
+src/auto/MessageCodeControl.c:
+    complete
+    .text       start:0x0204efe4 end:0x0204fc1c
+    .data       start:0x02051498 end:0x020514ac

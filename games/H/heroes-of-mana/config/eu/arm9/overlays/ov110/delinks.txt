@@ -234,9 +234,6 @@ src/auto/func_ov110_020e1ef4.cpp:
 
 
 
-src/data/ov110_profrec_020e3d94.c:
-    complete
-    .data       start:0x020e3d94 end:0x020e3dac
 
 src/auto/AlarmIntrForMovie.c:
     complete
@@ -327,3 +324,8 @@ src/auto/VXmovie_StartSoundStream.c:
 src/data/ov110_profpad_020e3d01.c:
     complete
     .data       start:0x020e3d01 end:0x020e3d04
+
+src/auto/VXmovie_PlayMovieFile.c:
+    complete
+    .text       start:0x020e2fb0 end:0x020e3870
+    .data       start:0x020e3d94 end:0x020e3dac

@@ -1182,7 +1182,8 @@ func_0202bb84 kind:function(arm,size=0x14) addr:0x0202bb84
 func_0202bb98 kind:function(arm,size=0x4) addr:0x0202bb98
 func_0202bb9c kind:function(arm,size=0x30) addr:0x0202bb9c
 func_0202bbcc kind:function(arm,size=0x2c) addr:0x0202bbcc
-_dadd kind:function(arm,size=0x318) addr:0x0202bbf8
+_dadd kind:function(arm,size=0x10) addr:0x0202bbf8
+_dadd_join kind:function(arm,size=0x308) addr:0x0202bc08
 _d2f kind:function(arm,size=0x104) addr:0x0202bf10
 func_0202c014 kind:function(arm,size=0x4c) addr:0x0202c014
 _ll_ufrom_d kind:function(arm,size=0x8c) addr:0x0202c060
@@ -1190,8 +1191,10 @@ _dflt kind:function(arm,size=0x40) addr:0x0202c0ec
 _dfltu kind:function(arm,size=0x3c) addr:0x0202c12c
 _dmul kind:function(arm,size=0x364) addr:0x0202c168
 sqrt kind:function(arm,size=0x19c) addr:0x0202c4cc
-_dsub kind:function(arm,size=0x3b4) addr:0x0202c680
-func_0202ca34 kind:function(arm,size=0x21c) addr:0x0202ca34
+_dsub kind:function(arm,size=0x10) addr:0x0202c680
+_dsub_join kind:function(arm,size=0x3a4) addr:0x0202c690
+_fadd kind:function(arm,size=0xc) addr:0x0202ca34
+_fadd_join kind:function(arm,size=0x210) addr:0x0202ca40
 func_0202cc50 kind:function(arm,size=0x8) addr:0x0202cc50
 _dgr kind:function(arm,size=0x98) addr:0x0202cc58
 _dleq kind:function(arm,size=0xa4) addr:0x0202ccf0
@@ -1199,16 +1202,21 @@ _dls kind:function(arm,size=0x9c) addr:0x0202cd94
 _deq kind:function(arm,size=0x8c) addr:0x0202ce30
 _dneq kind:function(arm,size=0x8c) addr:0x0202cebc
 _f2d kind:function(arm,size=0x84) addr:0x0202cf48
-_fsub kind:function(arm,size=0x278) addr:0x0202cfd8
-func_0202d250 kind:function(arm,size=0x1c0) addr:0x0202d250
-_ll_sdiv kind:label(arm) addr:0x0202d260
-_ll_udiv kind:function(arm,size=0x48) addr:0x0202d410
-_ull_mod kind:label(arm) addr:0x0202d41c
+_fsub kind:function(arm,size=0xc) addr:0x0202cfd8
+_fsub_join kind:function(arm,size=0x26c) addr:0x0202cfe4
+_ll_mod kind:function(arm,size=0x10) addr:0x0202d250
+_ll_sdiv kind:function(arm,size=0x10) addr:0x0202d260
+_ll_sdiv_common kind:function(arm,size=0x64) addr:0x0202d270
+_ll_div_core kind:function(arm,size=0x13c) addr:0x0202d2d4
+_ll_udiv kind:function(arm,size=0xc) addr:0x0202d410
+_ull_mod kind:function(arm,size=0x8) addr:0x0202d41c
+_ll_udiv_common kind:function(arm,size=0x34) addr:0x0202d424
 _ll_mul kind:function(arm,size=0x20) addr:0x0202d458
 _s32_div_f kind:function(arm,size=0x20c) addr:0x0202d478
-_u32_div_f kind:function(arm,size=0x1e4) addr:0x0202d684
-.L_0202d68c kind:label(arm) addr:0x0202d68c
+_u32_div_f kind:function(arm,size=0x8) addr:0x0202d684
+_u32_div_not_0_f kind:function(arm,size=0x1dc) addr:0x0202d68c
 _ddiv kind:function(arm,size=0x544) addr:0x0202d880
+.L_0202dab8 kind:label(arm) addr:0x0202dab8 local
 func_0202ddc4 kind:function(arm,size=0x4) addr:0x0202ddc4
 func_0202ddc8 kind:function(arm,size=0x14) addr:0x0202ddc8
 func_0202dddc kind:function(arm,size=0x14) addr:0x0202dddc
@@ -1459,7 +1467,12 @@ data_02035cd4 kind:data(any) addr:0x02035cd4
 data_02035cd8 kind:data(any) addr:0x02035cd8
 data_02035cdc kind:data(any) addr:0x02035cdc
 mbi_life_frame kind:data(any) addr:0x02035ce0
-data_02035cf0 kind:data(any) addr:0x02035cf0
+mbi_life_cam kind:data(any) addr:0x02035ce2
+mbi_life_mp kind:data(any) addr:0x02035ce4
+mbi_life_table_no kind:data(any) addr:0x02035ce6
+game$40 kind:data(any) addr:0x02035ce8 local
+mbi_power_save_mode kind:data(any) addr:0x02035cec
+@41 kind:data(any) addr:0x02035cf0 local
 __files kind:data(any) addr:0x02035d04
 data_02035d50 kind:data(any) addr:0x02035d50
 data_02035de8 kind:data(any) addr:0x02035de8
@@ -1714,14 +1727,17 @@ data_0203bb90 kind:bss addr:0x0203bb90
 data_0203bbe8 kind:bss addr:0x0203bbe8
 data_0203e380 kind:bss addr:0x0203e380
 data_0203e398 kind:bss addr:0x0203e398
-WM_DMA_NO kind:bss addr:0x020415e0
-mbc kind:bss addr:0x020415ec
-data_02041600 kind:bss addr:0x02041600
+WM_DMA_NO kind:bss(size=0x2) addr:0x020415e0
+wmBuf kind:bss(size=0x4) addr:0x020415e4
+p_mbi_param kind:bss(size=0x4) addr:0x020415e8
+mbc kind:bss(size=0x4) addr:0x020415ec
+scanParam kind:bss(size=0x20) addr:0x02041600
 mbi_task_work kind:bss addr:0x02041620
 req_data_piece_idx kind:bss addr:0x02041624
 CTRDGi_EnableFlag kind:bss addr:0x02041638
 CTRDGi_Work kind:bss addr:0x0204163c
 data_02041640 kind:bss addr:0x02041640
+data_02041644 kind:bss addr:0x02041644
 data_02041660 kind:bss addr:0x02041660
 data_02041664 kind:bss addr:0x02041664
 data_02041720 kind:bss addr:0x02041720
