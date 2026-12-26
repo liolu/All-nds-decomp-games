@@ -7,3 +7,7 @@
 src/auto/func_ov001_020be800.cpp:
     complete
     .text       start:0x020be800 end:0x020be908
+
+src/auto/func_ov001_020be908.cpp:
+    complete
+    .text       start:0x020be908 end:0x020bec54
