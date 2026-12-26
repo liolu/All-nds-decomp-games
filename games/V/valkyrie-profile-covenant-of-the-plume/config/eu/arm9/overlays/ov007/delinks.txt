@@ -475,3 +475,11 @@ src/auto/func_ov007_020bf0ac.c:
 src/auto/func_ov007_020bf618.c:
     complete
     .text       start:0x020bf618 end:0x020bf85c
+
+src/auto/func_ov007_020be370.cpp:
+    complete
+    .text       start:0x020be370 end:0x020be564
+
+src/auto/func_ov007_020be99c.cpp:
+    complete
+    .text       start:0x020be99c end:0x020beb04
