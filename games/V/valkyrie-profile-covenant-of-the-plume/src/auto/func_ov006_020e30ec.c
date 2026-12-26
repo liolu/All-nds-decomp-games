@@ -81,13 +81,6 @@ static inline Unit *GetUnit(Field *field, u8 id) {
     return field->units[id - 1];
 }
 
-static inline s32 Abs(s32 v) {
-    if (v < 0) {
-        v *= -1;
-    }
-    return v;
-}
-
 static inline s32 Distance(s32 x, s32 y, s32 x2, s32 y2) {
     s32 dx = x - x2;
     s32 dy = y - y2;

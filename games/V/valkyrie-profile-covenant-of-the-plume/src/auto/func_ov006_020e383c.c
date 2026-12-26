@@ -111,13 +111,6 @@ s32 func_ov006_020e4110(Btl *btl, s32 *x, s32 *y, s32 targetX, s32 targetY);
 s32 func_ov006_020e42c0(Btl *btl, s32 *x, s32 *y, s32 targetX, s32 targetY);
 s32 func_ov006_020e49f0(Btl *btl, s32 foe, s32 side, s32 far);
 
-static inline s32 Abs(s32 v) {
-    if (v < 0) {
-        v *= -1;
-    }
-    return v;
-}
-
 static inline s32 Dist(s32 x0, s32 y0, s32 x1, s32 y1) {
     s32 dx = x0 - x1;
     s32 dy = y0 - y1;

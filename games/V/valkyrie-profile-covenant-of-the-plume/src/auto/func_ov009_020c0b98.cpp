@@ -82,15 +82,6 @@ static inline void Unit_SetXZ(Unit *unit, s32 x, s32 z) {
     unit->pos.z = z;
 }
 
-static inline s32 Unit_IsActive(Unit *unit) {
-    s32 r = 0;
-
-    if (unit->state != 0 && unit->state != 5) {
-        r = 1;
-    }
-    return r;
-}
-
 /* Ground position under a unit, at the height of the cursor. */
 static inline void Picker_GetGround(Picker *self, Vec3 *out, Unit *unit) {
     Vec3 point;

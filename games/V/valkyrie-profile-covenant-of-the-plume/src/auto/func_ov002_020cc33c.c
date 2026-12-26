@@ -17,12 +17,7 @@ typedef struct {
     u8 p2[4];
     Q4 q[4];
 } A1;
-static inline void ClrQ(Q4 *q) {
-    q->a = 0;
-    q->b = 0;
-    q->c = 0;
-    q->d = 0;
-}
+
 static inline void Clr(A1 *u) {
     u->total = 0;
     u->e[0]  = 0;

@@ -199,12 +199,7 @@ static inline Skill *At(const Unit *u, Skill *p) {
 static inline Stat *GS(const Unit *u) {
     return u->stat;
 }
-static inline Stat *GS2(Stat *q) {
-    return q;
-}
-static inline Unit *US(Unit *q) {
-    return q;
-}
+
 int func_ov002_020dd93c(Unit *self, Unit *target, int second, int piercing, u8 reduced) {
     Stat *stat  = GS(self);
     Stat *other = target->stat;

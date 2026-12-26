@@ -180,18 +180,6 @@ static inline void Camera_SetTarget(Camera *camera, const int *v) {
     camera->angle    = 0xFCC;
 }
 
-static inline void Set3(int *v, int x, int y, int z) {
-    v[0] = x;
-    v[1] = y;
-    v[2] = z;
-}
-
-static inline void Vec3_Set(Vec3 *v, int x, int y, int z) {
-    v->x = x;
-    v->y = y;
-    v->z = z;
-}
-
 void func_ov002_020c78c4(Battle *self) {
     int i;
     s32 j;

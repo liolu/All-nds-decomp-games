@@ -98,63 +98,14 @@ static inline s32 FxMul(s32 a, u32 b) {
     return (s32) (((s64) a * b + 0x800) >> 12);
 }
 
-static inline s16 SinIdx(s32 angle) {
-    return data_0208ee10[(angle >> 4) * 2];
-}
-
-static inline s32 CosIdx(s32 angle) {
-    return data_0208ee10[(angle >> 4) * 2 + 1];
-}
-
 static inline void Model_SetPos(Model *model, s32 x, s32 y, s32 z) {
     model->pos.x = x;
     model->pos.y = y;
     model->pos.z = z;
 }
 
-static inline void Model_Move(Model *model, s32 x, s32 y, s32 z) {
-    model->pos.x += x;
-    model->pos.y += y;
-    model->pos.z += z;
-}
-
-static inline void Model_Move2(Model *model, s32 dx, s32 dy, s32 dz) {
-    s32 x        = model->pos.x;
-    s32 y        = model->pos.y;
-    s32 z        = model->pos.z;
-    model->pos.x = x + dx;
-    model->pos.y = y + dy;
-    model->pos.z = z + dz;
-}
-
-static inline void Model_Add(Model *model, s32 x, s32 y, s32 z) {
-    x += model->pos.x;
-    y += model->pos.y;
-    z += model->pos.z;
-    model->pos.x = x;
-    model->pos.y = y;
-    model->pos.z = z;
-}
-
-static inline void Vec3_Add(Vec3 *a, const Vec3 *b) {
-    s32 x = a->x + b->x;
-    s32 y = a->y + b->y;
-    s32 z = a->z + b->z;
-    a->x  = x;
-    a->y  = y;
-    a->z  = z;
-}
-
 static inline s32 Table(s32 index) {
     return data_0208ee10[index];
-}
-
-static inline void Model_SetHead(Model *model, Model *from, s32 height) {
-    s32 x = from->pos.x;
-    s32 y = from->pos.y;
-    s32 z = from->pos.z;
-    y += FxMul(height, 0x80);
-    Model_SetPos(model, x, y + 0x400, z);
 }
 
 static inline void Actor_Move(Actor *self) {
@@ -180,22 +131,6 @@ static inline void Actor_Move(Actor *self) {
 static inline void Model_SetScale(Model *model, s32 x, s32 y) {
     model->scaleX = x;
     model->scaleY = y;
-}
-
-static inline void Model_SetKind(Model *model, u8 kind) {
-    func_ov002_020ecb3c(model);
-    model->unk_B2 = kind;
-    model->unk_78 = 1;
-}
-
-static inline void Model_SetKind2(Model *model, u32 kind) {
-    func_ov002_020ecb3c(model);
-    model->unk_B2 = kind;
-    model->unk_78 = 1;
-}
-
-static inline s32 GetSpeedY(const Actor *self) {
-    return self->speedY;
 }
 
 static inline Unit *GetUnit(s32 id) {

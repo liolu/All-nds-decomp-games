@@ -106,16 +106,6 @@ static inline void Item_Set(Item *item, u8 a, s32 label) {
     item->dirty  = 1;
 }
 
-static inline ChoiceList *GetList(s32 kind) {
-    return &data_ov003_020d78e0[kind];
-}
-static inline s32 GetCount(s32 kind) {
-    return data_ov003_020d78e0[kind].count;
-}
-static inline Choice *GetChoices(s32 kind) {
-    ChoiceList *l = &data_ov003_020d78e0[kind];
-    return l->choices;
-}
 static inline s32 GetResult(s32 kind, s32 cursor) {
     ChoiceList *list = &data_ov003_020d78e0[kind];
     u32 index        = cursor - 1;

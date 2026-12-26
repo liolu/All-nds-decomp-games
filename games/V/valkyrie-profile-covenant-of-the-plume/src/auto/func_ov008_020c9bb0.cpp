@@ -187,10 +187,6 @@ static inline void clearMap(MapBuffer *buffer) {
     buffer->dirty = 1;
 }
 
-static inline Entry *getEntry(Card *card, int i) {
-    return &card->entries[i];
-}
-
 extern "C" s32 func_ov008_020c9bb0(Self *self) {
     u8 a;
     u8 b;

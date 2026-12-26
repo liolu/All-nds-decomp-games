@@ -300,43 +300,6 @@ static inline void Action_SelectUnit(Action *self, u8 id) {
     Vec3_Copy(&self->pos, &unit->model->pos);
 }
 
-static inline void Camera_Move(Camera *camera, Vec3 *pos, int kind) {
-    func_ov006_020c7538(camera, pos, 0x800, 0x80, 0x80);
-    camera->kind = kind;
-}
-
-static inline void Action_FocusPos(Action *self, int x, int y, int kind) {
-    Vec3 pos;
-
-    pos.x = (x << 12) + 0x800;
-    pos.z = (y << 12) + 0x800;
-    pos.y = Field_GetHeight(self->field, x, y);
-    Camera_Move(self->camera, &pos, kind);
-}
-
-static inline void Action_FocusUnit(Action *self, int id, int kind) {
-    Unit *unit = Field_GetUnit(self->field, id);
-
-    if (unit != 0) {
-        Stat *stat = unit->stat;
-
-        Action_FocusPos(self, stat->x, stat->y, kind);
-    }
-}
-
-static inline void Action_FocusCell(Action *self, const Pos8 *cell, int kind) {
-    Vec3 pos;
-
-    pos.x = (cell->x << 12) + 0x800;
-    pos.z = (cell->y << 12) + 0x800;
-    pos.y = Field_GetHeight(self->field, cell->x, cell->y);
-    Camera_Move(self->camera, &pos, kind);
-}
-
-static inline void Action_FocusTarget(Action *self, int kind) {
-    Action_FocusCell(self, &self->field->targetPos, kind);
-}
-
 static inline void Action_FreeRequests(Action *self) {
     void **request;
     s32 i;
@@ -399,13 +362,6 @@ static inline void Fade_Start(Fade *fade, u8 r, u8 g, u8 b, int level, int frame
 
 static inline Fade *Display_GetFade(const Display *display) {
     return display->fade;
-}
-
-static inline int Fade_IsBusy(const Fade *fade) {
-    if (fade->request != 0 || fade->active != 0) {
-        return 1;
-    }
-    return 0;
 }
 
 extern "C" void func_ov006_020cea34(Action *self) {

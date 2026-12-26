@@ -280,11 +280,6 @@ static inline void Cursor_SetPos(Cursor *cursor, int x, int y) {
     cursor->pos.y = y;
 }
 
-static inline void Point_Copy(Point *dst, const Point *src) {
-    dst->x = src->x;
-    dst->y = src->y;
-}
-
 static inline void Popup_SetMode(Popup *popup, int a, int b) {
     popup->unk_2C = a;
     popup->unk_94 = b;
@@ -316,11 +311,6 @@ static inline void Self_ShowSprites(Self *self) {
     self->arrow->visible    = 1;
     self->sprite54->visible = 1;
     self->sprite58->visible = 1;
-}
-
-static inline void Self_ShowSprite58(Self *self, int x, int y) {
-    self->sprite58->visible = 1;
-    Cursor_SetPos(self->sprite58, x + 0xDF000, y);
 }
 
 static inline void Self_DeleteMessage(Self *self) {

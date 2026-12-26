@@ -128,29 +128,6 @@ static inline Unit *GetUnit(Field *field, u8 id) {
     return field->units[id - 1];
 }
 
-static inline int HasCond(Unit *unit, int condition) {
-    if (unit->stat->state & 1) {
-        return 0;
-    }
-    return unit->stat->conditions[condition] != 0;
-}
-
-static inline int GetHpPercent(Stat *stat) {
-    int value;
-
-    if (stat->state & 1) {
-        return 0;
-    }
-    value = stat->hp;
-    if (value > 0) {
-        value = value * 100 / stat->maxHp;
-        if (value == 0) {
-            value = 1;
-        }
-    }
-    return value;
-}
-
 /* Lists the units of the side selected by the command. */
 int func_ov006_020ea430(Btl *self) {
     int kind;

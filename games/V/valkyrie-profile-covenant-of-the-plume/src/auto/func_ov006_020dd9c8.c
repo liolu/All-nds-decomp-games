@@ -350,11 +350,6 @@ static inline void Number_SetValue(Number *number, int value) {
     number->dirty = 1;
 }
 
-static inline void Pair_SetColor(Pair *pair, u8 color) {
-    pair->color    = color;
-    pair->maxColor = color;
-}
-
 static inline void Icon_SetMedal(Icon *icon, int medal) {
     const IconImage *p = &data_ov006_020edb90[medal];
     Icon_SetImage2(icon, p->image, p->palette);

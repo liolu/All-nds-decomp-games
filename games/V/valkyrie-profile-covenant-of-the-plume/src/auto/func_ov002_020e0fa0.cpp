@@ -203,17 +203,6 @@ static inline s32 Unit_IsOut(Unit *unit) {
     return unit->flags & 0x20 ? 1 : 0;
 }
 
-static inline Effect *Effect_Create(void) {
-    Effect *effect = (Effect *) func_0204e330(0x64);
-
-    if (effect != 0) {
-        func_ov002_020eae68(effect);
-        effect->vtable = &data_ov002_020f3cf8;
-        effect->unk_24 = 0;
-    }
-    return effect;
-}
-
 static inline void Text_SetPos(Text *text, s32 x, s32 y) {
     text->x = x;
     text->y = y;

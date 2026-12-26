@@ -455,57 +455,6 @@ static inline void Battle_ShowPlaces(Battle *self) {
     func_ov002_020d7a88(self->formation, self->unk_AC == 0 ? 1 : self->unk_AC != 3 ? 7 : 8, mask);
 }
 
-static inline void Battle_SetOrders(Battle *self) {
-    int count;
-    Slot *slots;
-    if (self->unk_A4 == 1 || self->unk_A4 == 2) {
-        count = self->numA;
-        slots = self->a;
-    } else {
-        count = self->numB;
-        slots = self->b;
-    }
-    for (int i = 0; i < count; i++) {
-        self->unk_C68[i] = data_ov002_020f0764[slots[i].order];
-    }
-}
-
-static inline Slot *Battle_GetSlots(Battle *self, int *count) {
-    if (self->unk_A4 == 1 || self->unk_A4 == 2) {
-        *count = self->numA;
-        return self->a;
-    }
-    *count = self->numB;
-    return self->b;
-}
-
-static inline void Battle_SetOrder(Battle *self, int i, u16 order) {
-    self->unk_C68[i] = data_ov002_020f0764[order];
-}
-
-static inline void Battle_SetOrders2(Battle *self, Slot *slots, int count) {
-    for (int i = 0; i < count; i++) {
-        self->unk_C68[i] = data_ov002_020f0764[slots[i].order];
-    }
-}
-
-static inline s32 Point_GetX(const Point *self) {
-    return self->x;
-}
-
-static inline s32 Point_GetZ(const Point *self) {
-    return self->z;
-}
-
-static inline const Point *Place_Get(s32 place, s32 number) {
-    u32 row = place - 1;
-    return &data_ov002_020f0924[row][number];
-}
-
-static inline Battle *Game_GetBattle() {
-    return data_020bcc00.battle;
-}
-
 static inline s32 Battle_IsDefense(const Battle *self) {
     s32 result = 0;
     if (self->unk_A4 == 2 || self->unk_A4 == 4) {

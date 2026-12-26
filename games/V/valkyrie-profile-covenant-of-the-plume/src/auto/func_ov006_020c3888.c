@@ -212,11 +212,6 @@ static inline int Min(int a, int b) {
     return a < b ? a : b;
 }
 
-static inline void Hud_Set(Hud *hud, int turn, int phase) {
-    hud->turn  = Min(turn, 99);
-    hud->phase = phase;
-}
-
 static inline int Clamp(int v, int min, int max) {
     if (v < min) {
         v = min;
@@ -224,17 +219,6 @@ static inline int Clamp(int v, int min, int max) {
         v = max;
     }
     return v;
-}
-
-static inline int Field_HasUnit(Field *self, int first, int last) {
-    int i;
-
-    for (i = first; i <= last; i++) {
-        if (Field_GetUnit(self, i) != NULL) {
-            return 1;
-        }
-    }
-    return 0;
 }
 
 void func_ov006_020c3888(Field *self) {

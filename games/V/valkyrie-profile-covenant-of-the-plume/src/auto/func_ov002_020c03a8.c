@@ -68,26 +68,10 @@ static inline void Unit_ClearDamage(Unit *unit) {
     __builtin__clear(unit->marks, sizeof(unit->marks));
 }
 
-static inline Battle **GetB(void) {
-    Battle **p = &data_020bd660;
-    return p;
-}
 typedef struct {
     Battle *p;
 } Holder;
-static inline void Foo(Battle **mgr, u32 damage, Vec2 *pos) {
-    func_ov002_020cb39c(*mgr, damage, pos, 0, 2);
-    func_ov002_020e9fbc((*mgr)->sound, 0x11, 0);
-}
-static inline void Foo2(Holder *mgr, u32 damage, Vec2 *pos) {
-    func_ov002_020cb39c(mgr->p, damage, pos, 0, 2);
-    func_ov002_020e9fbc(mgr->p->sound, 0x11, 0);
-}
-static inline void Foo3(u32 damage, Vec2 *pos) {
-    Battle **mgr = &data_020bd660;
-    func_ov002_020cb39c(*mgr, damage, pos, 0, 2);
-    func_ov002_020e9fbc((*mgr)->sound, 0x11, 0);
-}
+
 int func_ov002_020c03a8(Task *self, u8 *state) {
     u8 s = *state;
 

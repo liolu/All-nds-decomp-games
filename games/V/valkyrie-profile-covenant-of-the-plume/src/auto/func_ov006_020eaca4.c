@@ -106,21 +106,6 @@ static inline s16 *GetGoal(s32 n) {
     return &data_ov006_020efa40.goals[index];
 }
 
-static inline Stat *GetEnemy(u8 id) {
-    return &data_020bafe8[(u32) (id - 1)];
-}
-
-static inline Stat *FindEnemy(s32 id) {
-    return &data_020bafe8[(u32) (id - 1)];
-}
-
-static inline s32 IsEnemyKind(Entry *entry, s32 kind) {
-    if (entry != NULL && entry->actor >= 1 && entry->actor <= 20) {
-        return data_020bafe8[(u32) (entry->actor - 1)].kind == kind;
-    }
-    return 0;
-}
-
 static inline s32 CheckDuel(void) {
     s32 flags;
     Stat *stat2;
