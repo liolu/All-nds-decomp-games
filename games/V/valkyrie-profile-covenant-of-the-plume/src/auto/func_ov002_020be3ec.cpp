@@ -130,17 +130,6 @@ static inline s32 IsOut(Unit *u) {
     return (u->flags & 0x80) ? 1 : 0;
 }
 
-static inline s32 GetWidth(Stat *st) {
-    s32 hp = st->hp;
-    s32 w  = hp * 0x30 / st->maxHp;
-    if (hp != 0 && w == 0) {
-        w = 1;
-    } else if (w >= 0x30) {
-        w = 0x2F;
-    }
-    return w;
-}
-
 void func_ov002_020be3ec(Self *self) {
     switch (self->step) {
         case 0: {

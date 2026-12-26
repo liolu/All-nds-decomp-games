@@ -243,20 +243,6 @@ static inline Unit *Field_GetUnit(Field *field, u8 id) {
     return field->units[id - 1];
 }
 
-static inline int Field_GetHeight(Field *field, int x, int y) {
-    return field->cells[y * field->width + x].height;
-}
-
-static inline void Unit_SetState(Unit *unit, int state) {
-    unit->state = state;
-    unit->step  = 0;
-}
-
-static inline void Unit_Stand(Unit *unit) {
-    Unit_SetState(unit, 1);
-    unit->unk_E9 = 0;
-}
-
 static inline void Hud_Open(Hud *hud) {
     hud->opening = 1;
 }
@@ -298,30 +284,6 @@ static inline void Action_SelectUnit(Action *self, u8 id) {
     Vec3_Copy(&self->pos, &unit->model->pos);
 }
 
-static inline void Camera_Move(Camera *camera, Vec3 *pos, int kind) {
-    func_ov006_020c7538(camera, pos, 0x800, 0x80, 0x80);
-    camera->kind = kind;
-}
-
-static inline void Action_FocusPos(Action *self, int x, int y, int kind) {
-    Vec3 pos;
-
-    pos.x = (x << 12) + 0x800;
-    pos.z = (y << 12) + 0x800;
-    pos.y = Field_GetHeight(self->field, x, y);
-    Camera_Move(self->camera, &pos, kind);
-}
-
-static inline void Action_FocusUnit(Action *self, int id, int kind) {
-    Unit *unit = Field_GetUnit(self->field, id);
-
-    if (unit != 0) {
-        Stat *stat = unit->stat;
-
-        Action_FocusPos(self, stat->x, stat->y, kind);
-    }
-}
-
 static inline void Action_FreeRequests(Action *self) {
     void **request;
     s32 i;
@@ -352,14 +314,6 @@ static inline void Stat_SetHp(Stat *stat, s32 hp) {
         hp = 999999;
     }
     stat->hp = hp;
-}
-
-static inline Popup *Popup_New(void) {
-    Popup *popup = (Popup *) func_0204e330(sizeof(Popup));
-    if (popup != 0) {
-        func_ov006_020d3044(popup);
-    }
-    return popup;
 }
 
 static inline void Action_ShowHeal(Action *self, Unit *unit, s32 heal) {

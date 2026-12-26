@@ -156,12 +156,6 @@ static inline int IsInMap(int x, int y) {
     return x >= 0 && y >= 0 && x < GetMap()->width && y < GetMap()->height;
 }
 
-static inline void AddCell(Btl *self, int x, int y, u8 id) {
-    self->cells[self->listCount].x = x;
-    self->cells[self->listCount].y = y;
-    self->list[self->listCount++]  = id;
-}
-
 /* Lists the units that can be reached, with the cell to stand on. */
 int func_ov006_020e7f24(Btl *self, int kind, int range) {
     Unit *unit  = GetUnit(self->field, self->id);

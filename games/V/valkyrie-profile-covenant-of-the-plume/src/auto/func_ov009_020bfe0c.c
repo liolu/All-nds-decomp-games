@@ -48,12 +48,6 @@ static inline void Add(const Vec3 *a, const Vec3 *b, Vec3 *d) {
     d->z = a->z + b->z;
 }
 
-static inline void Set(Vec3 *d, s32 x, s32 y, s32 z) {
-    d->x = x;
-    d->y = y;
-    d->z = z;
-}
-
 static inline void Scale(const Vec3 *v, s32 k, Vec3 *d) {
     d->x = Mul(v->x, k);
     d->y = Mul(v->y, k);

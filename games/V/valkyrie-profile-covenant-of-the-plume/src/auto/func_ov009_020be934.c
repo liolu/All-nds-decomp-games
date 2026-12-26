@@ -60,10 +60,6 @@ void func_0204e454(void *p);
 void func_020070ec(const void *src, void *dst, u32 size);
 void *func_ov009_020bee0c(BgLayer *self);
 
-static inline s32 IsMain(s32 bg) {
-    return bg <= 3;
-}
-
 static inline s32 CntM(void) {
     return (*(volatile u32 *) 0x04000000 & 0x40000000) ? 1 : 0;
 }

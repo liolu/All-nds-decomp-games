@@ -134,14 +134,6 @@ static inline void Part_Delete(Part **slot) {
     }
 }
 
-static inline s32 Fade_IsDone(const Fade *fade) {
-    return fade->unk_2A != 0 && fade->unk_3A != 0;
-}
-
-static inline void SetTimer(Panel *self, u16 timer) {
-    self->timer = timer;
-}
-
 /* Runs the panel that shows the results of a turn. */
 void func_ov002_020e331c(Panel *self) {
     s32 i;

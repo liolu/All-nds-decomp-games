@@ -139,10 +139,6 @@ static inline int Distance(int x, int y) {
     return x + y;
 }
 
-static inline Unit *GetUnitAt(Btl *self, int index) {
-    return GetUnit(self->field, self->list[index]);
-}
-
 /* Nearest unit (mode 2: the second nearest), -1 if none. */
 int func_ov006_020e6558(Btl *self, int kind, int mode) {
     Stat *stat  = GetUnit(self->field, self->id)->stat;

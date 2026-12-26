@@ -88,13 +88,6 @@ static inline Unit *GetUnit(Field *field, u8 id) {
     return field->units[id - 1];
 }
 
-static inline s32 Abs(s32 v) {
-    if (v < 0) {
-        v *= -1;
-    }
-    return v;
-}
-
 static inline s32 GetHeight(Field *field, s32 x, s32 y) {
     s32 index = x;
     index += y * field->width;

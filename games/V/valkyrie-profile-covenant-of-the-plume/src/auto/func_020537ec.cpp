@@ -72,17 +72,6 @@ static inline s32 FxMul(s32 a, s32 b) {
     return (s32) (((s64) a * b + 0x800) >> 12);
 }
 
-static inline void Vec4_Add(Vec4 *v, s32 d) {
-    v->x += d;
-    v->y += d;
-    v->z += d;
-}
-static inline void Vec4_Set(Vec4 *v, s32 x, s32 y, s32 z) {
-    v->x = x;
-    v->y = y;
-    v->z = z;
-}
-
 void func_020537ec(Shake *self, s32 arg1, Context *ctx) {
     Config *config = self->owner->config;
     Target *target = ctx->target;

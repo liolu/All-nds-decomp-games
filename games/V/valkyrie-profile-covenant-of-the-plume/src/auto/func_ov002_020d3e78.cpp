@@ -316,44 +316,6 @@ static inline void Unit_SetMotion(Unit *self, int motion) {
     }
 }
 
-static inline void Unit_LookAt(Unit *self, const Vec3 *pos) {
-    if (self->unk_17B == 1) {
-        self->model->direction = func_ov002_020de388(&self->model->pos, pos, 0);
-    } else {
-        self->model->direction = self->direction;
-    }
-}
-
-static inline void Unit_FaceTarget(Unit *self) {
-    Unit *target = data_020bcc00.battle->units[self->target - 1];
-
-    if (target != 0) {
-        if (self->id == 0x84) {
-            self->model->direction = self->direction;
-        } else {
-            Model *model = target->model;
-            Vec3 pos;
-
-            pos.x = model->pos.x;
-            pos.y = model->pos.y;
-            pos.z = model->pos.z;
-            Unit_LookAt(self, &pos);
-        }
-    }
-}
-
-static inline s32 Script_IsDone(Script *script) {
-    return script->done != 0 ? 1 : 0;
-}
-
-static inline void Unit_UpdateMore(Unit *self) {
-    if (self->comboStep >= 3 || self->combo[self->comboStep] == -1) {
-        self->more = 0;
-    } else {
-        self->more = 1;
-    }
-}
-
 static inline void Model_SetAlpha(Model *model, u8 a, u8 b) {
     model->unk_C6 = a;
     model->unk_C9 = b;

@@ -157,18 +157,8 @@ typedef struct {
     Battle *battle;
 } Game;
 
-static inline void Label_SetValue(Label *label, u8 fontId, int value) {
-    label->fontId = fontId;
-    label->value  = value;
-    label->dirty  = 1;
-}
-
 static inline u16 *Tiles_At(u16 *tiles, int x, int y) {
     return &tiles[(y << 5) + x];
-}
-
-static inline u16 *Texts_GetTiles(Texts *texts, int x, int y) {
-    return &texts->tiles[(y << 5) + x];
 }
 
 extern "C" {
@@ -237,19 +227,6 @@ static inline int Game_HasFlag(Game *game, int mask) {
 static inline void Number_SetValue(Number *icon, int value) {
     icon->value = value;
     icon->dirty = 1;
-}
-
-static inline void Icon_SetVisible(Widget *icon, u8 visible) {
-    icon->visible = visible;
-    icon->dirty   = 1;
-}
-
-static inline Texts *Texts_Get(void) {
-    return data_020be12c;
-}
-
-static inline Battle *Battle_Get(void) {
-    return data_020bcc00.battle;
 }
 
 void func_ov006_020d8c30(Window *self) {

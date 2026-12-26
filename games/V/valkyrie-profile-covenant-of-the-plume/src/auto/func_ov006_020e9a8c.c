@@ -132,22 +132,6 @@ static inline int HasCond(Unit *unit, int condition) {
     return unit->stat->conditions[condition] != 0;
 }
 
-static inline int GetHpPercent(Stat *stat) {
-    int value;
-
-    if (stat->state & 1) {
-        return 0;
-    }
-    value = stat->hp;
-    if (value > 0) {
-        value = value * 100 / stat->maxHp;
-        if (value == 0) {
-            value = 1;
-        }
-    }
-    return value;
-}
-
 static inline void AddUnit(Btl *self, u8 id) {
     self->list[self->listCount++] = id;
 }

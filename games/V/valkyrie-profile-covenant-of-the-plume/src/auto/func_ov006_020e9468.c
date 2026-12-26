@@ -125,43 +125,9 @@ static inline Unit *GetUnit(Field *field, u8 id) {
     return field->units[id - 1];
 }
 
-static inline int HasCond(Unit *unit, int condition) {
-    if (unit->stat->state & 1) {
-        return 0;
-    }
-    return unit->stat->conditions[condition] != 0;
-}
-
-static inline int GetHpPercent(Stat *stat) {
-    int value;
-
-    if (stat->state & 1) {
-        return 0;
-    }
-    value = stat->hp;
-    if (value > 0) {
-        value = value * 100 / stat->maxHp;
-        if (value == 0) {
-            value = 1;
-        }
-    }
-    return value;
-}
-
-static inline void AddUnit(Btl *self, u8 id) {
-    self->list[self->listCount++] = id;
-}
-
 typedef struct Offsets {
     s16 v[8];
 } Offsets;
-
-static inline int InMap(Battle *battle, int x, int y) {
-    if (x >= 0 && y >= 0 && x < battle->map->width && y < battle->map->height) {
-        return 1;
-    }
-    return 0;
-}
 
 /* Counts the units of both sides in the four quarters around the unit. */
 void func_ov006_020e9468(Btl *self, int mode) {

@@ -96,12 +96,6 @@ static inline s32 IsBlocked(Field *field, Stat *stat, s32 fromX, s32 fromY, s32 
     return field->cells[y * field->width + x].walkable[large] == 0;
 }
 
-static inline s32 GetMoveKind(Unit *unit, s32 x, s32 y) {
-    u32 index = y * data_ov006_020efcc8 + x;
-
-    return unit->moves[index].kind;
-}
-
 /* walk from *y towards target; returns 0 and the last cell where the unit can stop, or -1 */
 s32 func_ov006_020e42c0(Btl *btl, s32 *x, s32 *y, s32 targetX, s32 targetY) {
     Stat *stat;

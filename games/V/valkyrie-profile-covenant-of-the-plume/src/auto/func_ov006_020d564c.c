@@ -61,10 +61,6 @@ static inline void Button_SetAnim(Button *b, s32 anim) {
     }
 }
 
-static inline void Actor_SetDirection(Actor *actor, int direction) {
-    actor->model->direction = direction;
-}
-
 void func_ov006_020d564c(Menu *self, s32 extra1, s32 extra2, s32 extra3) {
     int choice = 0;
     int index;

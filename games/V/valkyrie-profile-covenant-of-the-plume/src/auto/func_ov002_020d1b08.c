@@ -293,18 +293,6 @@ void func_ov002_020eb8a8(Icon *icon, int arg1, int arg2);
 void func_ov002_020eb904(Icon *icon, Unit *unit);
 void func_ov002_020eb934(Icon *icon, int flags, int kind, int arg3);
 
-static inline void Model_SetMotion(Model *model, int motion) {
-    func_ov002_020ecb3c(model);
-    model->motion      = motion;
-    model->motionStart = 1;
-}
-
-static inline void Unit_SetMotion(Unit *self, int motion) {
-    if (func_ov002_020eb750(&self->status) != 1) {
-        Model_SetMotion(self->model, motion);
-    }
-}
-
 static inline void Unit_LookAt(Unit *self, const Vec3 *pos) {
     if (self->unk_17B == 1) {
         self->model->direction = func_ov002_020de388(&self->model->pos, pos, 0);
@@ -335,19 +323,6 @@ static inline s32 Script_IsDone(Script *script) {
     return script->done != 0 ? 1 : 0;
 }
 
-static inline void Unit_UpdateMore(Unit *self) {
-    if (self->comboStep >= 3 || self->combo[self->comboStep] == -1) {
-        self->more = 0;
-    } else {
-        self->more = 1;
-    }
-}
-
-static inline void Model_SetAlpha(Model *model, u8 a, u8 b) {
-    model->unk_C6 = a;
-    model->unk_C9 = b;
-}
-
 static inline Attack *Unit_GetBaseAttack(Unit *self) {
     if (self->special == 1) {
         return self->attacks[3];
@@ -365,12 +340,6 @@ static inline Attack *Unit_GetAttack(Unit *self) {
         attack += self->attackLevel - 1;
     }
     return attack;
-}
-
-static inline void Unit_ClearDir(Unit *self) {
-    self->dir.x = 0;
-    self->dir.y = 0;
-    self->dir.z = 0;
 }
 
 int func_02001108(const Vec3 *v);

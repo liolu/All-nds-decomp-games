@@ -177,21 +177,6 @@ static inline void Release(Res *r) {
     }
 }
 
-static inline void Init(Result *r, s32 file, s32 lv) {
-    func_ov002_020e0a7c(r, file, lv);
-}
-
-static inline void Init2(Battle *self, s32 file) {
-    func_ov002_020e0a7c(self->result, file, self->unk_BE);
-}
-
-static inline void SetRank(Result *r, s32 n) {
-    if (n > 20) {
-        n = 20;
-    }
-    r->rank = n;
-}
-
 static inline s32 IsOut(Unit *u) {
     return (u->flags & 0x20) ? 1 : 0;
 }

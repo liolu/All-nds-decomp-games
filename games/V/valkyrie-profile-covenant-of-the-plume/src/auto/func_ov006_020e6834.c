@@ -125,43 +125,9 @@ static inline Unit *GetUnit(Field *field, u8 id) {
     return field->units[id - 1];
 }
 
-static inline int HasCond(Unit *unit, int condition) {
-    if (unit->stat->state & 1) {
-        return 0;
-    }
-    return unit->stat->conditions[condition] != 0;
-}
-
-static inline int GetHpPercent(Stat *stat) {
-    int value;
-
-    if (stat->state & 1) {
-        return 0;
-    }
-    value = stat->hp;
-    if (value > 0) {
-        value = value * 100 / stat->maxHp;
-        if (value == 0) {
-            value = 1;
-        }
-    }
-    return value;
-}
-
-static inline void AddUnit(Btl *self, u8 id) {
-    self->list[self->listCount++] = id;
-}
-
 typedef struct Offsets {
     s16 v[8];
 } Offsets;
-
-static inline int InMap(Battle *battle, int x, int y) {
-    if (x >= 0 && y >= 0 && x < battle->map->width && y < battle->map->height) {
-        return 1;
-    }
-    return 0;
-}
 
 static inline int Distance(int x, int y, int tx, int ty) {
     int dx = x - tx;
@@ -174,33 +140,6 @@ static inline int Distance(int x, int y, int tx, int ty) {
         dy *= -1;
     }
     return dx + dy;
-}
-
-static inline int Distance2(Btl *self, Unit *unit) {
-    return Distance(unit->stat->x, unit->stat->y, self->pos.x, self->pos.y);
-}
-
-static inline int Distance3(Pos8 *pos, Stat *stat) {
-    return Distance(stat->x, stat->y, pos->x, pos->y);
-}
-
-static inline Unit *GetUnitOf(Btl *self, u8 id) {
-    return GetUnit(self->field, id);
-}
-
-static inline Unit *GetUnitI(Field *field, int id) {
-    if ((u8) id == 0) {
-        return NULL;
-    }
-    return field->units[(u8) id - 1];
-}
-
-static inline int IsOut(Unit *unit) {
-    return unit->stat->state & 1;
-}
-
-static inline int IsAlive(Unit *unit) {
-    return unit != NULL && !(unit->stat->state & 1);
 }
 
 static inline int HasCond2(Unit *unit, int condition) {

@@ -323,72 +323,9 @@ static inline void Unit_SetMotion(Unit *self, int motion) {
     }
 }
 
-static inline void Unit_LookAt(Unit *self, const Vec3 *pos) {
-    if (self->unk_17B == 1) {
-        self->model->direction = func_ov002_020de388(&self->model->pos, pos, 0);
-    } else {
-        self->model->direction = self->direction;
-    }
-}
-
-static inline void Unit_FaceTarget(Unit *self) {
-    Unit *target = data_020bcc00.battle->units[self->target - 1];
-
-    if (target != 0) {
-        if (self->id == 0x84) {
-            self->model->direction = self->direction;
-        } else {
-            Model *model = target->model;
-            Vec3 pos;
-
-            pos.x = model->pos.x;
-            pos.y = model->pos.y;
-            pos.z = model->pos.z;
-            Unit_LookAt(self, &pos);
-        }
-    }
-}
-
-static inline s32 Script_IsDone(Script *script) {
-    return script->done != 0 ? 1 : 0;
-}
-
-static inline void Unit_UpdateMore(Unit *self) {
-    if (self->comboStep >= 3 || self->combo[self->comboStep] == -1) {
-        self->more = 0;
-    } else {
-        self->more = 1;
-    }
-}
-
 static inline void Model_SetAlpha(Model *model, u8 a, u8 b) {
     model->unk_C6 = a;
     model->unk_C9 = b;
-}
-
-static inline Attack *Unit_GetBaseAttack(Unit *self) {
-    if (self->special == 1) {
-        return self->attacks[3];
-    }
-    if (self->attack == 0) {
-        return self->attacks[0];
-    }
-    return self->attacks[self->attack];
-}
-
-static inline Attack *Unit_GetAttack(Unit *self) {
-    Attack *attack = Unit_GetBaseAttack(self);
-
-    if (self->attackLevel != 0) {
-        attack += self->attackLevel - 1;
-    }
-    return attack;
-}
-
-static inline void Unit_ClearDir(Unit *self) {
-    self->dir.x = 0;
-    self->dir.y = 0;
-    self->dir.z = 0;
 }
 }
 typedef struct {
@@ -411,14 +348,6 @@ static inline int Unit_HasFlag(Unit *self, int flag) {
 static inline void Icon_Show(Icon *icon) {
     icon->visible = 1;
     icon->unk_40  = 1;
-}
-
-static inline void Model_ChangeMotion(Model *model, int motion) {
-    func_ov002_020ecb3c(model);
-    if (model->motion != motion) {
-        model->motion      = motion;
-        model->motionStart = 1;
-    }
 }
 
 static inline int Fx_Mul(int a, int b) {
@@ -444,11 +373,6 @@ static inline void Model_SetVisible(Model *model, u8 visible) {
 static inline void Model_SetFade(Model *model, u8 a, u8 b) {
     model->unk_54 = a;
     model->unk_C8 = model->unk_C9 = b;
-}
-
-static inline void Model_SetColor(Model *model, int color, int level) {
-    model->fadeColor = color;
-    model->fadeLevel = level;
 }
 
 static inline void Unit_Stun(Unit *self) {
@@ -491,21 +415,7 @@ static inline void Unit_SetIcon(Unit *self, int active) {
         Model_SetMotion(self->model, 6);
     }
 }
-static inline void Unit_ClearFlag(Unit *self, u16 f) {
-    self->unk_16C &= ~f;
-}
-static inline void Unit_AddFlag(Unit *self, u16 f) {
-    self->unk_16C |= f;
-}
-static inline int Stat_TestFlag(Stat *s, int f) {
-    return s->unk_00 & f ? 1 : 0;
-}
-static inline void Unit_End(Unit *self) {
-    self->unk_16C &= ~8;
-    if (self->stat->unk_00 & 8) {
-        self->unk_16C |= 0x1000;
-    }
-}
+
 struct Effect {
     int unk_00[12];
     void *sprite; /* 0x30 */

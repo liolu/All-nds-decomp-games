@@ -122,13 +122,6 @@ static inline Unit *GetUnit(Field *field, u8 id) {
     return field->units[id - 1];
 }
 
-static inline int HasCond(Unit *unit, int condition) {
-    if (unit->stat->state & 1) {
-        return 0;
-    }
-    return unit->stat->conditions[condition] != 0;
-}
-
 u32 func_0204ee7c(void);
 int func_ov006_020e30ec(Btl *self, int arg1);
 void func_ov006_020e3610(Btl *self);

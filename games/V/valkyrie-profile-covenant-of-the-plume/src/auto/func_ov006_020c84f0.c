@@ -170,12 +170,6 @@ static inline void Unit_SetState(Unit *self, int state) {
     self->step  = 0;
 }
 
-static inline void Field_SetUnit(Field *field, int x, int y, int id) {
-    u8 *row = field->units + field->width * y;
-
-    row[x] = id;
-}
-
 static inline s32 Map_GetHeight(int x, int y) {
     return data_ov006_020ee3d4[y * data_ov006_020efcc8 + x].height;
 }
@@ -218,9 +212,7 @@ static inline s32 Unit_GetHeight(const Unit *self) {
 static inline Model *Unit_GetModel(const Unit *self) {
     return self->model;
 }
-static inline int Unit_GetTile(const Unit *self) {
-    return self->y * data_ov006_020efcc8 + self->x;
-}
+
 static inline void Unit_SetTarget(Unit *self) {
     Model *model = self->model;
     s32 tx       = (self->x << 12) + 0x800;

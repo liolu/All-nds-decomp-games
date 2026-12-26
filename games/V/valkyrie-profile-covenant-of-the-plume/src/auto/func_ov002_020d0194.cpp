@@ -372,9 +372,6 @@ static inline void Tick(u8 *p) {
 static inline u8 Unit_GetStop(const Unit *self) {
     return self->unk_C4;
 }
-static inline int Unit_IsStop(const Unit *self) {
-    return self->unk_C4 != 0;
-}
 
 static inline int Unit_TestEvent(Unit *self, int flag) {
     if (self->unk_C0 != 0) {

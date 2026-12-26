@@ -237,12 +237,6 @@ void func_ov006_020cb984(Action *self, u8 unitId, int arg2);
 extern void *data_020b8260;
 }
 
-static inline void Vec3_Copy(Vec3 *dst, const Vec3 *src) {
-    dst->x = src->x;
-    dst->y = src->y;
-    dst->z = src->z;
-}
-
 static inline Unit *Field_GetUnit(Field *field, u8 id) {
     if (id == 0) {
         return 0;
@@ -250,102 +244,9 @@ static inline Unit *Field_GetUnit(Field *field, u8 id) {
     return field->units[id - 1];
 }
 
-static inline int Field_GetHeight(Field *field, int x, int y) {
-    return field->cells[y * field->width + x].height;
-}
-
 static inline void Unit_SetState(Unit *unit, int state) {
     unit->state = state;
     unit->step  = 0;
-}
-
-static inline void Unit_Stand(Unit *unit) {
-    Unit_SetState(unit, 1);
-    unit->unk_E9 = 0;
-}
-
-static inline void Hud_Open(Hud *hud) {
-    hud->opening = 1;
-}
-
-static inline void Hud_Close(Hud *hud) {
-    hud->closing = 1;
-}
-
-static inline void Hud_SetMessage(Hud *hud, int message) {
-    hud->message = message;
-    hud->dirty   = 1;
-}
-
-static inline void Effect_SetPos(Effect *effect, Vec3 *pos) {
-    Vec3_Copy(&effect->pos, pos);
-    effect->particles->node->setPosition(pos);
-}
-
-static inline Effect *Effect_New(void) {
-    void *mem = func_0204e330(0x7C);
-
-    if (mem != 0) {
-        func_ov006_020caa28(mem);
-    }
-    return (Effect *) mem;
-}
-
-static inline void Action_SelectUnit(Action *self, u8 id) {
-    Unit *unit;
-    Stat *stat;
-
-    self->unitId = id;
-    unit         = Field_GetUnit(self->field, self->unitId);
-    self->unit   = unit;
-    stat         = unit->stat;
-    self->stat   = stat;
-    self->cell.x = stat->x;
-    self->cell.y = stat->y;
-    Vec3_Copy(&self->pos, &unit->model->pos);
-}
-
-static inline void Camera_Move(Camera *camera, Vec3 *pos, int kind) {
-    func_ov006_020c7538(camera, pos, 0x800, 0x80, 0x80);
-    camera->kind = kind;
-}
-
-static inline void Action_FocusPos(Action *self, int x, int y, int kind) {
-    Vec3 pos;
-
-    pos.x = (x << 12) + 0x800;
-    pos.z = (y << 12) + 0x800;
-    pos.y = Field_GetHeight(self->field, x, y);
-    Camera_Move(self->camera, &pos, kind);
-}
-
-static inline void Action_FocusUnit(Action *self, int id, int kind) {
-    Unit *unit = Field_GetUnit(self->field, id);
-
-    if (unit != 0) {
-        Stat *stat = unit->stat;
-
-        Action_FocusPos(self, stat->x, stat->y, kind);
-    }
-}
-
-static inline void Action_FreeRequests(Action *self) {
-    void **request;
-    s32 i;
-
-    request = self->requests;
-    for (i = 0; i < 4; request++, i++) {
-
-        if (*request != 0) {
-            func_0204e454(*request);
-            *request = 0;
-        }
-    }
-}
-
-static inline void Action_End(Action *self) {
-    self->state = 0;
-    self->flags |= 1;
 }
 
 static inline void Stat_SetHp(Stat *stat, s32 hp) {

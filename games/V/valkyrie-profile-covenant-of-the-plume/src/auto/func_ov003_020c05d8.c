@@ -117,10 +117,6 @@ static inline void Window_DrawCursor(Window *self) {
     Icon_SetTiles(self->help, Battle_GetTiles(self->battle, 0, self->cursor == 4 ? 30 : 28));
 }
 
-static inline void Window_SetState(Window *self, int state) {
-    self->state = state;
-}
-
 void func_ov003_020c086c(Window *self);
 void func_ov003_020bf994(Window *self);
 void func_ov003_020bf900(Window *self);

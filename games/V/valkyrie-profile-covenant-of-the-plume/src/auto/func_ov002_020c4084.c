@@ -108,50 +108,6 @@ static inline int Battle_IsReplay(Battle *self) {
     return result;
 }
 
-static inline void Vec3_Set(Vec3 *v, int x, int y, int z) {
-    v->x = x;
-    v->y = y;
-    v->z = z;
-}
-
-static inline void Vec3_Set2(Vec3 *v, const Entry *e) {
-    v->x = e->x << 12;
-    v->y = 0xA00;
-    v->z = e->z << 12;
-}
-static inline void Vec3_Set3(Vec3 *v, int x, int z) {
-    v->x = x << 12;
-    v->y = 0xA00;
-    v->z = z << 12;
-}
-
-static inline void Vec3_SetZ(Vec3 *v, int z, int x, int y) {
-    v->x = x;
-    v->y = y;
-    v->z = z;
-}
-
-static inline void Vec3_Mk(Vec3 *v, s8 x, int y, s8 z) {
-    v->x = x << 12;
-    v->y = y;
-    v->z = z << 12;
-}
-static inline void Vec3_Mk2(Vec3 *v, s8 x, s8 z) {
-    v->y = 0xA00;
-    v->x = x << 12;
-    v->z = z << 12;
-}
-static inline void Vec3_Mk3(Vec3 *v, int z, int y, int x) {
-    v->y = y;
-    v->x = x;
-    v->z = z;
-}
-static inline void Vec3_Mk4(Vec3 *v, int x, int y, int z) {
-    v->z = z;
-    v->y = y;
-    v->x = x;
-}
-
 static inline Stat *Entry_GetStat(Entry *entry) {
     return (Stat *) ((entry->actor - 1) * 0x148 + (s32) data_020bafe8);
 }

@@ -294,10 +294,6 @@ static inline int Unit_GetExpRate(Unit *unit, u8 level, int exp) {
     return rate;
 }
 
-static inline int Banner_IsIdle(Banner *banner) {
-    return banner->busy == 0 && banner->unk_8C == 0 && banner->unk_84 == 0 && banner->unk_28 == 0;
-}
-
 static inline Unit *GetUnit(u8 id) {
     return &data_020b8c08[id - 1];
 }

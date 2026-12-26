@@ -141,14 +141,6 @@ static inline void Transpose(Mtx44 *d, const Mtx44 *s) {
     d->m[3][3] = s->m[3][3];
 }
 
-static inline void ApplyProj(Camera *camera) {
-    if (camera != 0) {
-        Mtx44 m;
-        Transpose(&m, &camera->proj);
-        LoadProj(&m);
-    }
-}
-
 void func_02061550(Obj *self) {
     Mtx44 m;
     s32 i2;

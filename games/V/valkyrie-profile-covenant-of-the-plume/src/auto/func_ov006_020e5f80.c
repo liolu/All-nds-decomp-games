@@ -134,33 +134,9 @@ static inline int HasCond(Unit *unit, int condition) {
     return stat->conditions[condition] != 0;
 }
 
-static inline int GetHpPercent(Stat *stat) {
-    int value;
-
-    if (stat->state & 1) {
-        return 0;
-    }
-    value = stat->hp;
-    if (value > 0) {
-        value = value * 100 / stat->maxHp;
-        if (value == 0) {
-            value = 1;
-        }
-    }
-    return value;
-}
-
-static inline void AddUnit(Btl *self, u8 id) {
-    self->list[self->listCount++] = id;
-}
-
 typedef struct Offsets {
     s16 v[8];
 } Offsets;
-
-static inline int InMap(Battle *battle, int x, int y) {
-    return x >= 0 && y >= 0 && x < battle->map->width && y < battle->map->height;
-}
 
 extern int data_ov006_020efcc8;
 typedef struct Work {
@@ -169,103 +145,11 @@ typedef struct Work {
 } Work;
 extern Work data_020bcc00;
 
-static inline Battle *GetBattle(void) {
-    return data_020bcc00.battle;
-}
-
-static inline int GetRange(Unit *unit) {
-    int range = unit->stat->range;
-
-    if (range == 0) {
-        range = 1;
-    }
-    if (HasCond(unit, 17)) {
-        range += 2;
-    }
-    return range;
-}
-
-static inline int CanReach(Unit *unit, int x, int y) {
-    return unit->moves[x + y * data_ov006_020efcc8].kind >= 2;
-}
-
-static inline int CanReach2(Move *moves, int x, int y) {
-    return moves[x + y * data_ov006_020efcc8].kind >= 2;
-}
-
-static inline int HasCond4(Unit *unit, int condition) {
-    if (unit->stat->state & 1) {
-        return 0;
-    }
-    return unit->stat->conditions[condition] != 0;
-}
-
-static inline int CellIndex(int x, int y) {
-    return x + y * data_ov006_020efcc8;
-}
-
-static inline Move *GetMove(Unit *unit, int x, int y) {
-    return &unit->moves[x + y * data_ov006_020efcc8];
-}
-
-static inline int GetKind(Unit *unit, int x, int y) {
-    return unit->moves[x + y * data_ov006_020efcc8].kind;
-}
-
-/* 1 if a unit of the other side can reach (mode 0), see (1) or attack (2) the cell. */
-static inline int F1(int x, int y) {
-    x += y * data_ov006_020efcc8;
-    return x;
-}
-
-static inline int F2(int x, int y) {
-    y *= data_ov006_020efcc8;
-    return x + y;
-}
-
-static inline int F3(Unit *unit, int x, int y) {
-    x += y * data_ov006_020efcc8;
-    return unit->moves[x].kind;
-}
-
-static inline int F4(Unit *unit, int x, int y) {
-    y = x + y * data_ov006_020efcc8;
-    return unit->moves[y].kind;
-}
-
-static inline int F5(Unit *unit, int x, int y) {
-    int index = y * data_ov006_020efcc8;
-
-    index += x;
-    return unit->moves[index].kind;
-}
-
 static inline u8 F6(Unit *unit, int x, int y) {
     Move *move = unit->moves;
 
     move += x + y * data_ov006_020efcc8;
     return move->kind;
-}
-
-static inline int F7(Unit *unit, int x, int y) {
-    Move *moves = unit->moves;
-    int index   = x + y * data_ov006_020efcc8;
-
-    return moves[index].kind;
-}
-
-static inline int F8(Unit *unit, int x, int y) {
-    int width = data_ov006_020efcc8;
-
-    return unit->moves[x + y * width].kind;
-}
-
-static inline int F9(const Unit *unit, const int x, const int y) {
-    return unit->moves[x + y * data_ov006_020efcc8].kind;
-}
-
-static inline int FA(Unit *unit, u32 x, u32 y) {
-    return unit->moves[x + y * data_ov006_020efcc8].kind;
 }
 
 static inline u8 FB(Unit *unit, int x, int y) {
