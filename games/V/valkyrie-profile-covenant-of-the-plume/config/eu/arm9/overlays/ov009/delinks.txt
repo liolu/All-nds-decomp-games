@@ -835,3 +835,23 @@ src/auto/func_ov009_020c5ecc.cpp:
 src/auto/func_ov009_020c8ce0.c:
     complete
     .text       start:0x020c8ce0 end:0x020c8ef0
+
+src/auto/func_ov009_020be934.c:
+    complete
+    .text       start:0x020be934 end:0x020bec38
+
+src/auto/func_ov009_020bfe0c.c:
+    complete
+    .text       start:0x020bfe0c end:0x020c00f0
+
+src/auto/func_ov009_020c03e4.c:
+    complete
+    .text       start:0x020c03e4 end:0x020c0674
+
+src/auto/func_ov009_020c4e70.c:
+    complete
+    .text       start:0x020c4e70 end:0x020c5130
+
+src/auto/func_ov009_020c3718.cpp:
+    complete
+    .text       start:0x020c3718 end:0x020c3ae8
