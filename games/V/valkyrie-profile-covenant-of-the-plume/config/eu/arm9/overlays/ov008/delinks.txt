@@ -1083,3 +1083,7 @@ src/auto/func_ov008_020c93b8.c:
 src/auto/func_ov008_020d20f4.c:
     complete
     .text       start:0x020d20f4 end:0x020d2410
+
+src/auto/func_ov008_020bed9c.cpp:
+    complete
+    .text       start:0x020bed9c end:0x020c2924
