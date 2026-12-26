@@ -1,4 +1,3 @@
-/* thunkobj: data _SDK_NintendoBackup */
 #include "m2c.h"
 
 /* NitroSDK version string (VERSION section of the SDK), placed in .text after the module parameters

@@ -1,4 +1,3 @@
-/* thunkobj: data BuildInfo */
 #include "m2c.h"
 
 /* NitroSDK crt0 module parameters (_start_ModuleParams): data the original build places in .text

@@ -1,4 +1,3 @@
-/* thunkobj: data _SDK_ActimagineVx */
 #include "m2c.h"
 
 /* NitroSDK version string (VERSION section of the SDK), placed in .text after the module parameters

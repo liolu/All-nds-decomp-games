@@ -4,4 +4,5 @@ mwcc_version = "2.0/sp1p5"   # default compiler; single files can differ in conf
 opt = "-O4,p"
 lang = "c"                   # "c++" for C++ games
 extra_cc_flags = []
+dsd = "dsi-enhanced"         # the dsd fork: marks the tables inside the hand-written assembly of the ITCM
 bytematch = "liolu/heroes-of-mana-decomp"   # ByteMatch page (the repository this game came from)
