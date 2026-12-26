@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK func_0200a62c(M2C_UNK);                   /* extern */
+M2C_UNK GX_SetBankForBG(M2C_UNK);                   /* extern */
 M2C_UNK func_ov118_020dc67c();                      /* extern */
 s32 func_ov118_020dc6c0();                          /* extern */
 M2C_UNK func_ov118_020dc6c8();                      /* extern */
@@ -29,5 +29,5 @@ void func_ov118_020dc600(s32 arg0) {
     func_ov118_020dcd14(-0x10, 3);
     func_ov118_020dc6c8();
     func_ov118_020ddd60();
-    func_0200a62c(1);
+    GX_SetBankForBG(1);
 }

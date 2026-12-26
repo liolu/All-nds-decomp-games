@@ -2,7 +2,7 @@
 /* near start: 4 diffs with profile "1.2/sp3" */
 #include "m2c.h"
 
-extern void func_02010f74(void *, u8, u32);
+extern void MI_CpuFill8(void *, u8, u32);
 extern s32 func_ov123_0208deac(void *, u8, void *);
 extern u8 func_ov123_0208dfdc(u8 *);
 
@@ -22,7 +22,7 @@ typedef struct S {
 s32 func_ov123_0208e2c0(u8 *p) {
     E *q     = (E *) (p + 0x470) + p[0xD13];
     p[0xD0D] = func_ov123_0208dfdc(p);
-    func_02010f74(p + 0xCB8, 0, 0x52);
+    MI_CpuFill8(p + 0xCB8, 0, 0x52);
     if (func_ov123_0208deac(p, p[0xD0D], p + 0xCB8) != 0) {
         p[0xD0B] = (p[0xD0B] & ~0xC) | 4;
         if (!((q->f2c >> 4) & 1)) {

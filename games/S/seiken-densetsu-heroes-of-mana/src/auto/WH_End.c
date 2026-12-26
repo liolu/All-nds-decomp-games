@@ -1,7 +1,7 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-s32 func_0201b5d0(M2C_UNK *);                              /* extern */
+s32 WM_End(M2C_UNK *);                              /* extern */
 M2C_UNK func_02010910();                            /* extern */
 M2C_UNK WH_ChangeSysState(M2C_UNK);               /* extern */
 extern M2C_UNK data_ov003_020aa908;
@@ -15,7 +15,7 @@ s32 WH_End(void) {
         func_02010910();
     }
     WH_ChangeSysState(3);
-    if (func_0201b5d0(&WH_StateOutEnd) == 2) {
+    if (WM_End(&WH_StateOutEnd) == 2) {
         var_r0 = 1;
     } else {
         WH_ChangeSysState(9);

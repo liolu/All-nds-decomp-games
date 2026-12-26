@@ -23,7 +23,7 @@ typedef struct Arm {
     void *f8;
 } Arm;
 
-void func_0200f8d4(s32, s32, void *);
+void OS_FreeToHeap(s32, s32, void *);
 void ReleaseTexBefore(s32);
 void CancelTransTex2VramForArm(Part *);
 
@@ -33,7 +33,7 @@ void ReleaseFlyArmOne(Arm *a) {
         ReleaseFlyArmOne(a->next);
         p = a->p;
         if (p->fc->f4 != 0 && p->f54 != 0) {
-            func_0200f8d4(0, -1, p->f54);
+            OS_FreeToHeap(0, -1, p->f54);
             p->f54 = 0;
         }
         ReleaseTexBefore(p->f58);
@@ -41,15 +41,15 @@ void ReleaseFlyArmOne(Arm *a) {
         CancelTransTex2VramForArm(p);
         p->f78 = 0;
         if (a->f8 != 0) {
-            func_0200f8d4(0, -1, a->f8);
+            OS_FreeToHeap(0, -1, a->f8);
             a->f8 = 0;
         }
         if (a->p != 0) {
-            func_0200f8d4(0, -1, a->p);
+            OS_FreeToHeap(0, -1, a->p);
             a->p = 0;
         }
         if (a != 0) {
-            func_0200f8d4(0, -1, a);
+            OS_FreeToHeap(0, -1, a);
         }
     }
 }

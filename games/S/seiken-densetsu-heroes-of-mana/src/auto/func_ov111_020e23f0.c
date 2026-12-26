@@ -12,7 +12,7 @@ typedef struct {
     u16 pc;
 } Efc;
 
-s64 func_0202e710(s32);
+s64 _dflt(s32);
 s32 func_ov111_020e0e98(s32);
 void func_ov111_020e4d50(s32, s64, s64, s64, s32);
 void func_ov111_020e4db8(void *);
@@ -36,12 +36,11 @@ void func_ov111_020e23f0(void) {
     e  = data_ov111_020eccd8;
     switch (e->prog[e->pc + 1]) {
         case 2:
-            func_ov111_020e4d50(r6, func_0202e710(e->x), func_0202e710(e->y), func_0202e710(e->z), 0);
+            func_ov111_020e4d50(r6, _dflt(e->x), _dflt(e->y), _dflt(e->z), 0);
             f   = data_ov111_020eccd8;
             idx = ((s32) (u16) (f->ang + 0x8000) >> 4) * 2;
-            func_ov111_020e4d50(r6, func_0202e710(f->x + ((*(s16 *) ((u8 *) data_02032b88 + idx * 2) * 0x5000) >> 12)),
-                                func_0202e710(f->y),
-                                func_0202e710(f->z + ((*(s16 *) ((u8 *) data_02032b88 + (idx + 1) * 2) * 0x5000) >> 12)), 1);
+            func_ov111_020e4d50(r6, _dflt(f->x + ((*(s16 *) ((u8 *) data_02032b88 + idx * 2) * 0x5000) >> 12)), _dflt(f->y),
+                                _dflt(f->z + ((*(s16 *) ((u8 *) data_02032b88 + (idx + 1) * 2) * 0x5000) >> 12)), 1);
             data_ov111_020eccdc[r6]              = 2;
             off                                  = r6 * 0x820;
             *(s64 *) (data_ov111_020e8b9c + off) = 0;

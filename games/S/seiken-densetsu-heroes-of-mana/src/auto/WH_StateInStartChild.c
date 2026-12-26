@@ -1,7 +1,7 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-s32 func_0201b00c(void *, void *, void *, M2C_UNK, s32); /* extern */
+s32 WM_StartConnectEx(void *, void *, void *, M2C_UNK, s32); /* extern */
 M2C_UNK WH_ChangeSysState(M2C_UNK);               /* extern */
 M2C_UNK WH_SetError();                      /* extern */
 extern M2C_UNK data_ov003_020aa450;
@@ -23,7 +23,7 @@ s32 WH_StateInStartChild(void) {
     } else {
         WH_ChangeSysState(3);
         var_r0 = M2C_FIELD(&data_ov003_020b22e0, s32 *, 0x24) != 0;
-        if (func_0201b00c(&WH_StateOutStartChild, &data_ov003_020b23c0, &data_ov003_020b36c0, 1, (s32) var_r0) == 2) {
+        if (WM_StartConnectEx(&WH_StateOutStartChild, &data_ov003_020b23c0, &data_ov003_020b36c0, 1, (s32) var_r0) == 2) {
             return 1;
         }
         WH_SetError();

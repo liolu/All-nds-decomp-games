@@ -39,7 +39,7 @@ typedef struct G2 {
 
 extern G1 *data_02038538;
 extern G2 *data_ov000_0204d468;
-void func_02010e50(u16, void *, u32);
+void MIi_CpuClear16(u16, void *, u32);
 
 void InitKuniDataForVS(void) {
     s32 i;
@@ -51,7 +51,7 @@ void InitKuniDataForVS(void) {
     for (i = 0; i < 4; i++, k++) {
         if (i != data_ov000_0204d468->idx) {
             k->w0 &= ~0x10000;
-            func_02010e50(0, k, sizeof(Kuni));
+            MIi_CpuClear16(0, k, sizeof(Kuni));
         }
         for (j = 0; j < 37; j++) {
             k->a[j] = 0xFFFF;
@@ -63,7 +63,7 @@ void InitKuniDataForVS(void) {
         }
         e = k->e;
         for (j = 0; j < 9; j++, e++) {
-            func_02010e50(0, e, sizeof(KE));
+            MIi_CpuClear16(0, e, sizeof(KE));
             e->f = 0;
         }
     }

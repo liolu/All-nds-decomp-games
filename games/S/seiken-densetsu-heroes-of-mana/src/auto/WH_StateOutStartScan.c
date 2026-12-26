@@ -41,8 +41,8 @@ void WH_SetError(s32);
 void WH_ChangeSysState(s32);
 s32 WH_StateInEndScan(void);
 s32 WH_StateInStartScan(void);
-void func_0200f020(void *, s32);
-s32 func_020231f4(void *);
+void DC_InvalidateRange(void *, s32);
+s32 CTRDGi_IsAgbCartridge(void *);
 
 void WH_StateOutStartScan(ScanCb *cb) {
     s32 ok;
@@ -69,8 +69,8 @@ void WH_StateOutStartScan(ScanCb *cb) {
                 data_ov003_020b22e0.trace(data_ov003_020aa2e8, cb->mac[0], cb->mac[1], cb->mac[2], cb->mac[3], cb->mac[4],
                                           cb->mac[5]);
             }
-            func_0200f020(data_ov003_020b23c0, 0xc0);
-            if (data_ov003_020b22e0.agbCheck != 0 && func_020231f4(data_ov003_020b23c0)) {
+            DC_InvalidateRange(data_ov003_020b23c0, 0xc0);
+            if (data_ov003_020b22e0.agbCheck != 0 && CTRDGi_IsAgbCartridge(data_ov003_020b23c0)) {
                 if (data_ov003_020b22e0.trace != NULL) {
                     data_ov003_020b22e0.trace(data_ov003_020aa320);
                 }

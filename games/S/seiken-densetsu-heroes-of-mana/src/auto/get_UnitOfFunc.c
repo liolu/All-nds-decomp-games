@@ -63,7 +63,7 @@ extern Un data_ov003_020acb90[];
 extern Tp *data_02038538;
 s32 checkCanSeeUnitByUser(Un *);
 s32 CheckAreaMapMaskForEnemy(s32, s32);
-s32 func_02008fd4(s32);
+s32 FX_Sqrt(s32);
 
 s32 get_UnitOfFunc(Un *self, s32 a1, s32 mode, s32 (*fn)(Un *, s32)) {
     Un *p = data_ov003_020acb90;
@@ -94,7 +94,7 @@ s32 get_UnitOfFunc(Un *self, s32 a1, s32 mode, s32 (*fn)(Un *, s32)) {
                 d     = a * a;
                 d += b * b;
                 d += c * c;
-                d = func_02008fd4(d);
+                d = FX_Sqrt(d);
                 if (d > thr) {
                     break;
                 }
@@ -116,7 +116,7 @@ s32 get_UnitOfFunc(Un *self, s32 a1, s32 mode, s32 (*fn)(Un *, s32)) {
                 if (r != 1) {
                     break;
                 }
-                d = func_02008fd4(((p->x - self->x) * (p->x - self->x) + (p->y - self->y) * (p->y - self->y)) << 12);
+                d = FX_Sqrt(((p->x - self->x) * (p->x - self->x) + (p->y - self->y) * (p->y - self->y)) << 12);
                 if ((p->w70 & self->w6c) == 0) {
                     d += 0x64000;
                 }

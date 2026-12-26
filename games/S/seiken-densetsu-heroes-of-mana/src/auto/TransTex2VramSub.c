@@ -10,8 +10,8 @@ typedef struct N {
 } N;
 
 extern u32 data_ov003_020ac74c;
-void func_0200c830(s32, s32, s32);
-void func_0200f8d4(s32, s32, void *);
+void GX_LoadTex(s32, s32, s32);
+void OS_FreeToHeap(s32, s32, void *);
 
 void TransTex2VramSub(N **pp) {
     N *n = *pp;
@@ -20,11 +20,11 @@ void TransTex2VramSub(N **pp) {
             TransTex2VramSub(&n->next);
         }
         if (data_ov003_020ac74c < 0x8000) {
-            func_0200c830((*pp)->w4, (*pp)->w8, (*pp)->wc);
+            GX_LoadTex((*pp)->w4, (*pp)->w8, (*pp)->wc);
             *(*pp)->p0 = 1;
             data_ov003_020ac74c += (*pp)->wc;
             if (*pp != 0) {
-                func_0200f8d4(0, -1, *pp);
+                OS_FreeToHeap(0, -1, *pp);
                 *pp = 0;
             }
             *pp = 0;

@@ -1,50 +1,45 @@
-/* near start: 3 diffs with profile "2.0/sp1p5" */
 #include "m2c.h"
 
-extern s32 data_ov119_020ec620;
+extern u8 *data_ov119_020ec620;
 extern u8 data_ov119_020ed370[];
-extern void func_02014788(void *fs);
-extern s32 func_02014438(void *fs, s32 id);
-extern void func_02014248(void *fs, u32 pos, s32 mode);
-extern u32 *func_0200f948(s32 heap, s32 size, u32 align);
-extern s32 func_020142b4(void *fs, void *dst, u32 n);
-extern void func_020143f0(void *fs);
-extern void func_02011140(u32 *src, u32 *dst);
-extern void func_0200f058(u32 *p, u32 n);
-extern void func_0200f8d4(s32 heap, s32 unused, u32 *p);
 
-typedef struct {
-    u32 pos;
-    u8 fs[0x44];
-    u32 pad;
-} Loc;
+void func_02014788(void *f);
+s32 FS_OpenFile(void *f, u8 *name);
+void FS_SeekFile(void *f, s32 pos, s32 whence);
+void func_020142b4(void *f, void *buf, s32 n);
+void *func_0200f948(u32 a, s32 b, s32 c);
+void MI_UncompressLZ8(void *src, void *dst);
+void DC_FlushRange(void *p, s32 n);
+void OS_FreeToHeap(u32 a, s32 b, void *p);
+s32 func_020143f0(void *f);
 
-void func_ov119_020e6138(s32 idx) {
-    Loc L;
-    u32 *buf;
-    u32 size;
-    u32 *tmp;
-    s32 id;
+void func_ov119_020e6138(s32 arg0) {
+    u32 tmp;
+    u8 file[0x48];
+    u8 *name;
+    u8 *p;
+    u8 *q;
+    u32 sz;
 
-    id = data_ov119_020ec620;
-    func_02014788(L.fs);
-    if (func_02014438(L.fs, id) == 0) {
+    name = data_ov119_020ec620;
+    func_02014788(file);
+    if (FS_OpenFile(file, name) == 0) {
         return;
     }
-    buf = func_0200f948(0, -1, 0x8000);
-    if (buf != NULL) {
-        func_02014248(L.fs, idx << 2, 0);
-        func_020142b4(L.fs, &L.pos, 4);
-        func_02014248(L.fs, L.pos, 0);
-        func_020142b4(L.fs, buf, 0x8000);
-        size                                    = buf[0] >> 8;
-        tmp                                     = func_0200f948(0, -1, size);
-        *(u32 **) (data_ov119_020ed370 + 0x808) = tmp;
-        if (tmp != NULL) {
-            func_02011140(buf, tmp);
-            func_0200f058(*(u32 **) (data_ov119_020ed370 + 0x808), size);
+    p = func_0200f948(0, -1, 0x8000);
+    if (p != NULL) {
+        FS_SeekFile(file, arg0 << 2, 0);
+        func_020142b4(file, &tmp, 4);
+        FS_SeekFile(file, tmp, 0);
+        func_020142b4(file, p, 0x8000);
+        sz                                     = *(u32 *) p >> 8;
+        q                                      = func_0200f948(0, -1, sz);
+        *(u8 **) (data_ov119_020ed370 + 0x808) = q;
+        if (q != NULL) {
+            MI_UncompressLZ8(p, q);
+            DC_FlushRange(*(u8 **) (data_ov119_020ed370 + 0x808), sz);
         }
-        func_0200f8d4(0, -1, buf);
+        OS_FreeToHeap(0, -1, p);
     }
-    func_020143f0(L.fs);
+    func_020143f0(file);
 }

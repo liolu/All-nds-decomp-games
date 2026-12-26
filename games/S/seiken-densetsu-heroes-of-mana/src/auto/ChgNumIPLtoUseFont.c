@@ -2,7 +2,7 @@
 /* near start: 6 diffs with profile "2.0/sp1p5 -profile" */
 #include "m2c.h"
 
-extern void func_02010e50(s32, u16 *, s32);
+extern void MIi_CpuClear16(s32, u16 *, s32);
 extern u16 *func_0200f948(s32, s32, s32);
 extern u16 data_ov000_0204ca08[];
 
@@ -28,7 +28,7 @@ u16 *ChgNumIPLtoUseFont(u16 *src, u16 *end, s32 *outLen) {
     var_r4  = (u32) ((u8 *) end - (u8 *) var_r6) >> 1;
     temp_r9 = var_r4 * 2;
     temp_r0 = func_0200f948(0, -1, temp_r9 + 2);
-    func_02010e50(0, temp_r0, temp_r9 + 2);
+    MIi_CpuClear16(0, temp_r0, temp_r9 + 2);
     var_r1 = temp_r0;
     if (var_r4 != 0) {
         fb = ((var_r8 & 0xFF) << 8) | ((var_r8 >> 8) & 0xFF);

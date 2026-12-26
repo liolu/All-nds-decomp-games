@@ -8,7 +8,7 @@ typedef struct {
 } S;
 extern void func_02023580(void *, void *, s32, s32);
 extern s32 func_ov123_02075aa8(s32, s32, s32, s32, s32, s32 *);
-extern s32 func_0202fa9c(s32, s32);
+extern s32 _s32_div_f(s32, s32);
 extern void func_ov123_02075f14(S *, s32, s32);
 extern u8 data_ov123_020d53c4[];
 extern u8 data_ov123_020d5398[];
@@ -19,6 +19,6 @@ void func_ov123_02075e98(S *s, s32 x, s32 k) {
         func_02023580(data_ov123_020d53c4, data_ov123_020d5398, 0, 0xb7);
     }
     r = func_ov123_02075aa8(x, s->c, s->a, s->b, k, tmp);
-    r = func_0202fa9c(r - s->c, s->b);
+    r = _s32_div_f(r - s->c, s->b);
     func_ov123_02075f14(s, x, r);
 }

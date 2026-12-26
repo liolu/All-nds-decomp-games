@@ -34,7 +34,7 @@ struct Obj {
     void (*close)(Obj *);
 };
 
-extern s32 *func_02005030(s32);
+extern s32 *NNS_SndArcGetStrmInfo(s32);
 extern void func_020066ec(Obj *, s32);
 
 void func_02006ff8(Obj *obj) {
@@ -51,7 +51,7 @@ void func_02006ff8(Obj *obj) {
     if (obj->read(0, &a, &b, obj->arg) == 0) {
         return;
     }
-    p = func_02005030(b.a);
+    p = NNS_SndArcGetStrmInfo(b.a);
     if (p == 0) {
         return;
     }

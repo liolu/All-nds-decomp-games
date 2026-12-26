@@ -39,12 +39,12 @@ extern u8 data_ov003_020b11cc[];
 extern u8 data_ov003_020b11dc[], data_ov003_020b11db[], data_ov003_020b11d7[], data_ov003_020b11d8[], data_ov003_020b11d9[];
 extern u8 data_ov003_020b11d4[], data_ov003_020b11d5[];
 
-void func_02010e50(s32, void *, s32);
-void func_020106b8(Info *);
-void func_02010e68(void *, void *, s32);
+void MIi_CpuClear16(s32, void *, s32);
+void OS_GetOwnerInfo(Info *);
+void MIi_CpuCopy16(void *, void *, s32);
 s32 func_02002954(s32);
 u8 *GetCanSelMapInVS(void);
-void func_0200f8d4(u32, s32, void *);
+void OS_FreeToHeap(u32, s32, void *);
 u8 GetCanSelMapNoVS(s32, s32);
 
 void SetMyParemForVS(void) {
@@ -57,9 +57,9 @@ void SetMyParemForVS(void) {
     G *g;
     u8 *d;
 
-    func_02010e50(0, data_ov003_020b11cc, 0x48);
-    func_020106b8(&info);
-    func_02010e68(info.name, data_ov003_020b11dc + (data_ov000_0204d468->f10.side << 5), info.len * 2);
+    MIi_CpuClear16(0, data_ov003_020b11cc, 0x48);
+    OS_GetOwnerInfo(&info);
+    MIi_CpuCopy16(info.name, data_ov003_020b11dc + (data_ov000_0204d468->f10.side << 5), info.len * 2);
     data_ov003_020b11db[data_ov000_0204d468->f10.side << 5] = info.month;
     data_ov003_020b11d7[data_ov000_0204d468->f10.side << 5] = data_ov000_0204d468->f8.a;
     data_ov003_020b11d8[data_ov000_0204d468->f10.side << 5] = data_ov000_0204d468->fc.lo;
@@ -83,7 +83,7 @@ void SetMyParemForVS(void) {
                 d++;
             }
             if (m != NULL) {
-                func_0200f8d4(0, -1, m);
+                OS_FreeToHeap(0, -1, m);
             }
             if (flag == 0) {
                 data_ov003_020b11cc[3] |= 2;

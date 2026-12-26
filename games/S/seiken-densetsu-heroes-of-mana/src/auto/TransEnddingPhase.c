@@ -25,7 +25,7 @@ typedef struct Gl {
 
 extern Gl data_ov003_020b1220;
 void trsCommandNeed(void);
-void func_0200f8d4(u32, s32, void *);
+void OS_FreeToHeap(u32, s32, void *);
 
 void TransEnddingPhase(void) {
     u32 i;
@@ -55,7 +55,7 @@ void TransEnddingPhase(void) {
         if (data_ov003_020b1220.cnt > 0x78) {
             data_ov003_020b1220.flag5 = 0;
             if (data_ov003_020b1220.heap != 0) {
-                func_0200f8d4(0, -1, data_ov003_020b1220.heap);
+                OS_FreeToHeap(0, -1, data_ov003_020b1220.heap);
                 data_ov003_020b1220.heap = 0;
             }
             data_ov003_020b1220.cnt = 0;

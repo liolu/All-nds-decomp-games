@@ -11,7 +11,7 @@ struct N {
     u32 flag : 1;
     N *next;
 };
-void func_0200f8d4(s32, s32, void *);
+void OS_FreeToHeap(s32, s32, void *);
 
 void ReleaseObjPaletteTransSubByNoAndSize(N **head, u32 no, u32 size) {
     N *n = *head;
@@ -19,11 +19,11 @@ void ReleaseObjPaletteTransSubByNoAndSize(N **head, u32 no, u32 size) {
         if (no == n->no && size == n->size) {
             *head = n->next;
             if (n->flag && n->buf != NULL) {
-                func_0200f8d4(0, -1, n->buf);
+                OS_FreeToHeap(0, -1, n->buf);
                 n->buf = NULL;
             }
             if (n != NULL) {
-                func_0200f8d4(0, -1, n);
+                OS_FreeToHeap(0, -1, n);
             }
         } else {
             ReleaseObjPaletteTransSubByNoAndSize(&n->next, no, size);

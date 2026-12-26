@@ -7,7 +7,7 @@ typedef struct {
 } Blk;
 
 extern u8 *data_ov123_020dd52c;
-s16 func_02022d68(void *, void *, s32);
+s16 MATH_CalcCRC16(void *, void *, s32);
 s32 func_ov123_020a0d88(void *, s32, void *);
 s32 func_ov123_020a0d3c(void *, void *, s32, void *);
 s32 func_ov123_020a0cd0(void);
@@ -21,7 +21,7 @@ s32 func_ov123_020a14e4(Blk *arg0) {
     b   = arg0;
     i   = 0;
     do {
-        arg0[i].crc = func_02022d68(arg0 + 5, b, 0xfe);
+        arg0[i].crc = MATH_CalcCRC16(arg0 + 5, b, 0xfe);
         do {
             func_ov123_020a0d88(src, 0x100, b);
         } while (func_ov123_020a0d3c(b, src, 0x100, arg0 + 4) == 0);

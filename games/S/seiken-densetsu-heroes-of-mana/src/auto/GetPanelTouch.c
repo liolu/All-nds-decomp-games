@@ -16,11 +16,11 @@ typedef struct {
 } G;
 extern G data_ov000_0204d464;
 void func_020160d8(void *p, void *q);
-void func_02010e68(void *a, void *b, s32 n);
+void MIi_CpuCopy16(void *a, void *b, s32 n);
 void GetPanelTouch(void) {
     func_020160d8(data_ov000_0204d464.t->buf, data_ov000_0204d464.t);
     if (data_ov000_0204d464.t->f26 == 0) {
-        func_02010e68(data_ov000_0204d464.t->buf, data_ov000_0204d464.t->f28, 8);
+        MIi_CpuCopy16(data_ov000_0204d464.t->buf, data_ov000_0204d464.t->f28, 8);
         data_ov000_0204d464.t->trig = data_ov000_0204d464.t->prev ^ data_ov000_0204d464.t->f24;
         data_ov000_0204d464.t->prev = data_ov000_0204d464.t->f24;
     } else {

@@ -1,7 +1,7 @@
 /* compiler: 1.2/sp2p3 */
 extern void *data_ov123_020da660;
 extern int func_ov123_020629cc;
-int func_0201af04(int *, int);
+int WM_Disconnect(int *, int);
 void func_ov123_020635ac(int);
 void func_ov123_0206349c(void);
 void func_ov123_020636b0(int, void *, int, int);
@@ -14,7 +14,7 @@ void func_ov123_02062750(void *arg0) {
                 func_ov123_0206349c();
                 return;
             }
-            r = func_0201af04(&func_ov123_020629cc, 0);
+            r = WM_Disconnect(&func_ov123_020629cc, 0);
             switch (r) {
                 case 2:
                     return;

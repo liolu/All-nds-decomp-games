@@ -5,7 +5,7 @@ typedef struct {
     void *next;
 } M;
 extern void ReleaseObjWorkOne(M *);
-extern void func_0200f8d4(s32, s32, void *);
+extern void OS_FreeToHeap(s32, s32, void *);
 void ReleaseMap_ObjectAll(M *m) {
     if (m != 0) {
         if (m->next != 0) {
@@ -13,7 +13,7 @@ void ReleaseMap_ObjectAll(M *m) {
         }
         ReleaseObjWorkOne(m);
         if (m != 0) {
-            func_0200f8d4(0, -1, m);
+            OS_FreeToHeap(0, -1, m);
         }
     }
 }

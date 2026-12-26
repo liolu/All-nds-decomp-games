@@ -53,7 +53,7 @@ extern FlyGlobal *data_ov000_0204d468;
 
 s32 CountFileKazu(s32 kind, KazuArg *arg);
 void *func_0200f948(s32 a, s32 b, u32 size);
-void func_02010e50(u16 v, void *dst, u32 n);
+void MIi_CpuClear16(u16 v, void *dst, u32 n);
 ObjRes *SearchObjPat(u16 id, s32 f);
 ObjRes *SearchObjPal(u16 id, s32 f);
 ObjRes *getNewPattern(u16 id, s32 f);
@@ -76,7 +76,7 @@ void SetFlyArmTexAndPal(void) {
     ka.b                       = 0;
     data_ov000_0204d468->count = CountFileKazu(2, &ka);
     arms                       = func_0200f948(0, -1, data_ov000_0204d468->count * sizeof(FlyArm));
-    func_02010e50(0, arms, data_ov000_0204d468->count * sizeof(FlyArm));
+    MIi_CpuClear16(0, arms, data_ov000_0204d468->count * sizeof(FlyArm));
     arm = arms;
     for (i = 0; i < data_ov000_0204d468->count; i++) {
         arm->idx = i;

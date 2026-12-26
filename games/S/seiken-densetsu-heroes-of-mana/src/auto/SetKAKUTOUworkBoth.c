@@ -46,7 +46,7 @@ extern Row data_ov003_020acb90[];
 extern s32 data_ov003_020a74e4[];
 extern s32 data_ov003_020a74c4[];
 void *func_0200f948(s32, s32, s32);
-u16 func_020092c8(s32, s32);
+u16 FX_Atan2Idx(s32, s32);
 void SetFlyArmAOM(void *, Obj *, s32);
 void SetOneFlyArmWork(Vec *, u16, s32, s32, s32, s32, void *);
 
@@ -82,7 +82,7 @@ void SetKAKUTOUworkBoth(Obj *o) {
             v.z = i * data_ov003_020a74c4[dir] + v.z;
             ez  = v.z + data_ov003_020a74c4[dir];
             buf = func_0200f948(0, heap, 0xC);
-            ang = (u16) (func_020092c8(-(ex - v.x) >> 12, (ez - v.z) >> 12) + 0x8000);
+            ang = (u16) (FX_Atan2Idx(-(ex - v.x) >> 12, (ez - v.z) >> 12) + 0x8000);
             ang = (u16) (((u32) ang * 0x4B0) >> 16);
             SetFlyArmAOM(buf, o, o->id);
             SetOneFlyArmWork(&v, ang, 0x12C, 0x400, 1, k + o->f5 + (i - 1) * 10, buf);

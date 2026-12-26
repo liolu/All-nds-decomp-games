@@ -1,7 +1,7 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-s32 func_02008fd4(s32);
+s32 FX_Sqrt(s32);
 
 typedef struct {
     u32 active : 1;
@@ -47,7 +47,7 @@ void *GetNearerHOOKFromShip(void *arg0) {
         if (e->active && (e != (Ent *) arg0) && ((unit = e->obj) != NULL) && (unit->f23 == 0) && (e->kind == 4)) {
             dy = e->f61 - M2C_FIELD(arg0, s8 *, 0x61);
             dx = e->f60 - M2C_FIELD(arg0, s8 *, 0x60);
-            d  = func_02008fd4((dx * dx + dy * dy) << 0xC);
+            d  = FX_Sqrt((dx * dx + dy * dy) << 0xC);
             if ((e->mask70 & M2C_FIELD(arg0, s32 *, 0x6C)) == 0) {
                 d += 0x64000;
             }

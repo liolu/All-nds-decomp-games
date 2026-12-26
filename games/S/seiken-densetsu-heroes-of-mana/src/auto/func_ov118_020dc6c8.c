@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-u32 func_0200f8d4(M2C_UNK, M2C_UNK, s32);           /* extern */
+u32 OS_FreeToHeap(M2C_UNK, M2C_UNK, s32);           /* extern */
 extern M2C_UNK data_ov118_020de2e0;
 
 u32 func_ov118_020dc6c8(void) {
@@ -10,8 +10,8 @@ u32 func_ov118_020dc6c8(void) {
     if (temp_r0 == 0) {
         return temp_r0;
     }
-    func_0200f8d4(0, -1, M2C_FIELD(&data_ov118_020de2e0, s32 *, 0x10));
-    func_0200f8d4(0, -1, M2C_FIELD(&data_ov118_020de2e0, s32 *, 0x14));
-    func_0200f8d4(0, -1, M2C_FIELD(&data_ov118_020de2e0, s32 *, 0x18));
-    return func_0200f8d4(0, -1, M2C_FIELD(&data_ov118_020de2e0, s32 *, 0x1C));
+    OS_FreeToHeap(0, -1, M2C_FIELD(&data_ov118_020de2e0, s32 *, 0x10));
+    OS_FreeToHeap(0, -1, M2C_FIELD(&data_ov118_020de2e0, s32 *, 0x14));
+    OS_FreeToHeap(0, -1, M2C_FIELD(&data_ov118_020de2e0, s32 *, 0x18));
+    return OS_FreeToHeap(0, -1, M2C_FIELD(&data_ov118_020de2e0, s32 *, 0x1C));
 }

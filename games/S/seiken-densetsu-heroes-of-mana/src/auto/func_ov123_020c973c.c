@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-M2C_UNK func_02011008(void *, s32, u32);              /* extern */
-M2C_UNK func_0200ef44(s32);                          /* extern */
+M2C_UNK MI_CpuCopy8(void *, s32, u32);              /* extern */
+M2C_UNK OS_LockMutex(s32);                          /* extern */
 M2C_UNK func_0200eed4(void *);                      /* extern */
 M2C_UNK func_ov123_020c8574(M2C_UNK, M2C_UNK);      /* extern */
 s32 func_ov123_020c8a68(void *, M2C_UNK *, M2C_UNK); /* extern */
@@ -31,8 +31,8 @@ s32 func_ov123_020c973c(void *arg0, s32 arg1) {
     if (M2C_FIELD(arg0, s32 *, 4) != 0x44535359) {
         return 0;
     }
-    func_0200ef44(M2C_FIELD(&data_ov123_020dfc64, void **, 8) + 0xD2C);
-    func_02011008(arg0, M2C_FIELD(&data_ov123_020dfc64, void **, 8) + 0x620, temp_r4);
+    OS_LockMutex(M2C_FIELD(&data_ov123_020dfc64, void **, 8) + 0xD2C);
+    MI_CpuCopy8(arg0, M2C_FIELD(&data_ov123_020dfc64, void **, 8) + 0x620, temp_r4);
     M2C_FIELD(M2C_FIELD(&data_ov123_020dfc64, void **, 8), s32 *, 0xBD4) = 1;
     M2C_FIELD(M2C_FIELD(&data_ov123_020dfc64, void **, 8), s32 *, 0xBD8) = arg1;
     if (func_ov123_020c95d4() != 0) {

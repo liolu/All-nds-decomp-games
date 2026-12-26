@@ -51,13 +51,13 @@ typedef struct TexHdr {
 } TexHdr;
 
 TexHdr *func_0200f948(u32, s32, s32);
-void func_0200c994(void);
-void func_0200c7c0(void);
-void func_0200c830(void *, u32, s32);
-void func_0200efec(void);
+void GX_BeginLoadTex(void);
+void GX_EndLoadTex(void);
+void GX_LoadTex(void *, u32, s32);
+void DC_FlushAll(void);
 s32 ReadAnaFileOfsSize(u32, void *, s32);
 void SetTexPaletteData(u32, u32, u32, u32);
-void func_0200f8d4(u32, s32, void *);
+void OS_FreeToHeap(u32, s32, void *);
 
 void NoAnimeTexToVram(AnimeTex *p) {
     u32 i;
@@ -70,7 +70,7 @@ void NoAnimeTexToVram(AnimeTex *p) {
         return;
     }
     buf = func_0200f948(0, -1, p->size + 0xc);
-    func_0200c994();
+    GX_BeginLoadTex();
     for (i = 0; i < p->cnt; i++) {
         ReadAnaFileOfsSize(p->ana->base + (p->ana->tbl[i + 1] & ~0xff000000), buf, p->size + 0xc);
         p->recs[i].w  = buf->w;
@@ -79,14 +79,14 @@ void NoAnimeTexToVram(AnimeTex *p) {
         p->recs[i].u8 = buf->b;
         p->recs[i].ua = buf->c;
         p->recs[i].uc = buf->d;
-        func_0200efec();
-        func_0200c830(buf->data, p->recs[i].id, p->recs[i].w * p->recs[i].h / 2);
+        DC_FlushAll();
+        GX_LoadTex(buf->data, p->recs[i].id, p->recs[i].w * p->recs[i].h / 2);
     }
-    func_0200c7c0();
+    GX_EndLoadTex();
     if (p->pal != NULL) {
         SetTexPaletteData(p->pal->f4, p->palsize, p->pal->f8, 0);
     }
     if (buf != NULL) {
-        func_0200f8d4(0, -1, buf);
+        OS_FreeToHeap(0, -1, buf);
     }
 }

@@ -1,6 +1,6 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
-extern s32 func_0201cf3c(void *, s32, void *);
+extern s32 WM_SetWEPKey(void *, s32, void *);
 extern void func_ov123_020c3354(void);
 extern void func_ov123_020c3374(s32);
 extern void func_ov123_020c31c8(void);
@@ -15,7 +15,7 @@ s32 func_ov123_020c3210(void) {
     s32 r;
     func_ov123_020c3374(3);
     r = (*data_ov123_020dfbc8->fn)(data_ov123_020dfbc8->buf, data_ov123_020dfbc8);
-    if (func_0201cf3c((void *) func_ov123_020c31c8, r, data_ov123_020dfbc8->buf) == 2) {
+    if (WM_SetWEPKey((void *) func_ov123_020c31c8, r, data_ov123_020dfbc8->buf) == 2) {
         return 1;
     }
     func_ov123_020c3354();

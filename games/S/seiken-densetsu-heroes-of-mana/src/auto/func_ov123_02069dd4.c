@@ -30,9 +30,9 @@ typedef struct Con {
     u8 *buf;
     s32 f44;
 } Con;
-extern void func_02011008(void *, void *, u32);
-extern u32 func_0200e084(s32);
-extern void func_0200df7c(u32);
+extern void MI_CpuCopy8(void *, void *, u32);
+extern u32 OS_WakeupThreadDirect(s32);
+extern void OS_YieldThread(u32);
 extern s32 func_02010560(void);
 extern void func_02010574(s32);
 extern u32 func_ov123_0206a494(s32, void *, u32, s32);
@@ -76,7 +76,7 @@ void func_ov123_02069dd4(s32 arg0, Pkt *arg1, u32 arg2) {
             r       = c->wake;
             if (r == 1) {
                 c->wake = 0;
-                r       = func_0200e084(c->thread);
+                r       = OS_WakeupThreadDirect(c->thread);
             }
             if (n != 0) {
                 case 4:
@@ -90,14 +90,14 @@ void func_ov123_02069dd4(s32 arg0, Pkt *arg1, u32 arg2) {
                     }
                     if (n != 0) {
                         save = func_02010560();
-                        func_02011008((u8 *) arg1 + (arg1->b0C & 0xF0) / 4, c->buf + c->f44, n);
+                        MI_CpuCopy8((u8 *) arg1 + (arg1->b0C & 0xF0) / 4, c->buf + c->f44, n);
                         c->f44 = c->f44 + n;
                         c->f24 = c->f24 + n;
                         func_02010574(save);
                         r = c->wake;
                         if (r == 2) {
                             c->wake = 0;
-                            r       = func_0200e084(c->thread);
+                            r       = OS_WakeupThreadDirect(c->thread);
                         }
                     }
                     if (full != 0 && (r = flags & 1, r != 0)) {
@@ -108,7 +108,7 @@ void func_ov123_02069dd4(s32 arg0, Pkt *arg1, u32 arg2) {
                             r = c->wake;
                             if (r == 2) {
                                 c->wake = 0;
-                                r       = func_0200e084(c->thread);
+                                r       = OS_WakeupThreadDirect(c->thread);
                             }
                         }
                     } else if (n != 0) {
@@ -125,7 +125,7 @@ void func_ov123_02069dd4(s32 arg0, Pkt *arg1, u32 arg2) {
                 r       = c->wake;
                 if (r == 2) {
                     c->wake = 0;
-                    r       = func_0200e084(c->thread);
+                    r       = OS_WakeupThreadDirect(c->thread);
                 }
             } else {
                 if (n != 0) {
@@ -142,7 +142,7 @@ void func_ov123_02069dd4(s32 arg0, Pkt *arg1, u32 arg2) {
             r       = c->wake;
             if (r == 2) {
                 c->wake = 0;
-                r       = func_0200e084(c->thread);
+                r       = OS_WakeupThreadDirect(c->thread);
             }
             break;
         default:
@@ -154,5 +154,5 @@ void func_ov123_02069dd4(s32 arg0, Pkt *arg1, u32 arg2) {
             r = func_ov123_0206a5e4(c, 0);
             break;
     }
-    func_0200df7c(r);
+    OS_YieldThread(r);
 }

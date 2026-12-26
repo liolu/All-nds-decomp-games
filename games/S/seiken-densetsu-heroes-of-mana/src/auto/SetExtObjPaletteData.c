@@ -13,10 +13,10 @@ typedef struct Root {
 } Root;
 extern Root *data_ov000_0204d468;
 PalObj *func_0200f948(s32, s32, s32);
-void func_02010e50(s32, void *, s32);
+void MIi_CpuClear16(s32, void *, s32);
 void SetExtObjPaletteData(void *p, void *q, u32 sz, u32 flag) {
     PalObj *o = func_0200f948(0, -1, 0x10);
-    func_02010e50(0, o, 0x10);
+    MIi_CpuClear16(0, o, 0x10);
     o->flag                   = flag;
     o->a                      = p;
     o->b                      = q;

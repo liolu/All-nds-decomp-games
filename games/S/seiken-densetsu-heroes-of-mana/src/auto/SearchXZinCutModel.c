@@ -18,10 +18,10 @@ typedef struct {
 } CutWork;
 extern CutWork *data_ov000_0204d468;
 
-void func_020086c0(void *v, void *m, void *out);
-void func_020091e8(void *a, void *b, void *out);
-void func_02009040(void *a, void *out);
-s32 func_0202fa9c(s32 a, s32 b);
+void MTX_MultVec43(void *v, void *m, void *out);
+void VEC_CrossProduct(void *a, void *b, void *out);
+void VEC_Normalize(void *a, void *out);
+s32 _s32_div_f(s32 a, s32 b);
 
 s32 SearchXZinCutModel(u32 *p, s32 ax, s32 az, s32 d) {
     Vec tri[3];
@@ -70,7 +70,7 @@ s32 SearchXZinCutModel(u32 *p, s32 ax, s32 az, s32 d) {
                     a.y = hy;
                     a.z = hz;
                     p += 2;
-                    func_020086c0(&a, data_ov000_0204d468->m30C, &tri[data_ov000_0204d468->cnt]);
+                    MTX_MultVec43(&a, data_ov000_0204d468->m30C, &tri[data_ov000_0204d468->cnt]);
                     data_ov000_0204d468->cnt++;
                     if (data_ov000_0204d468->cnt == 3) {
                         s32 nx;
@@ -87,20 +87,20 @@ s32 SearchXZinCutModel(u32 *p, s32 ax, s32 az, s32 d) {
                             b.x = tri[2].x - tri[0].x;
                             b.y = tri[2].y - tri[0].y;
                             b.z = tri[2].z - tri[0].z;
-                            func_020091e8(&a, &b, &n);
+                            VEC_CrossProduct(&a, &b, &n);
                         }
-                        func_02009040(&n, &n);
+                        VEC_Normalize(&n, &n);
                         ny  = n.y;
                         nz  = n.z;
                         ty  = tri[0].y;
                         tx  = tri[0].x;
                         tz  = tri[0].z;
                         nx  = n.x;
-                        t14 = func_0202fa9c(nx * ax, d);
-                        den = func_0202fa9c(ny * az, d);
-                        P.z = func_0202fa9c(nx * tx + ny * ty + nz * tz, nz + (t14 + den));
-                        P.y = func_0202fa9c(P.z * az, d);
-                        P.x = func_0202fa9c(P.z * ax, d);
+                        t14 = _s32_div_f(nx * ax, d);
+                        den = _s32_div_f(ny * az, d);
+                        P.z = _s32_div_f(nx * tx + ny * ty + nz * tz, nz + (t14 + den));
+                        P.y = _s32_div_f(P.z * az, d);
+                        P.x = _s32_div_f(P.z * ax, d);
                         if (P.y > ty && P.y > tri[1].y && P.y > tri[2].y) {
                             break;
                         }
@@ -135,11 +135,11 @@ s32 SearchXZinCutModel(u32 *p, s32 ax, s32 az, s32 d) {
                             c.x = P.x - tri[2].x;
                             c.y = P.y - tri[2].y;
                             c.z = P.z - tri[2].z;
-                            func_020091e8(&a, &b, &n2);
+                            VEC_CrossProduct(&a, &b, &n2);
                             s1 = -(n2.y == 0 ? 0 : (n2.y < 0 ? -1 : 1));
-                            func_020091e8(&b, &c, &n2);
+                            VEC_CrossProduct(&b, &c, &n2);
                             s2 = -(n2.y == 0 ? 0 : (n2.y < 0 ? -1 : 1));
-                            func_020091e8(&c, &a, &n2);
+                            VEC_CrossProduct(&c, &a, &n2);
                             s3 = -(n2.y == 0 ? 0 : (n2.y < 0 ? -1 : 1));
                             if (s1 > 0 || s2 > 0 || s3 > 0) {
                                 break;
@@ -147,7 +147,7 @@ s32 SearchXZinCutModel(u32 *p, s32 ax, s32 az, s32 d) {
                             if ((s1 | s2 | s3) == 0) {
                                 break;
                             }
-                            func_020086c0(&P, data_ov000_0204d468->m33C, &a);
+                            MTX_MultVec43(&P, data_ov000_0204d468->m33C, &a);
                             if (data_ov000_0204d468->w460 >= P.z) {
                                 break;
                             }

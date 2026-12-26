@@ -23,7 +23,7 @@ extern WCtl *data_ov000_0204d468;
 extern WUnit *data_ov000_0204d46c;
 extern u8 data_ov003_020a1e40[];
 s16 SearchCanUseVramNo(s32 kind, u16 n);
-void func_02010e68(const void *src, void *dst, u32 size);
+void MIi_CpuCopy16(const void *src, void *dst, u32 size);
 
 void SetWirelessIconBit(s32 n) {
     s16 vno;
@@ -42,7 +42,7 @@ void SetWirelessIconBit(s32 n) {
         }
         data_ov000_0204d468->icon[n].vram = vno;
         for (j = 0, k = vno << 5, off = 0; j < 5; j++, k += 0x20, off += 0x80) {
-            func_02010e68(&data_ov003_020a1e40[off], &data_ov000_0204d46c[n].vram[k], 0x80);
+            MIi_CpuCopy16(&data_ov003_020a1e40[off], &data_ov000_0204d46c[n].vram[k], 0x80);
         }
     }
 }

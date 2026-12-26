@@ -2,7 +2,7 @@
 #include "m2c.h"
 
 extern u8 *data_ov000_0204d468;
-extern void func_0200f8d4(s32, s32, void *);
+extern void OS_FreeToHeap(s32, s32, void *);
 
 typedef struct Node {
     u16 id;
@@ -23,7 +23,7 @@ s32 SearchSetUpEventOccur(s32 a0, s32 a1) {
             *link = next;
             v     = n->low;
             if (n != 0) {
-                func_0200f8d4(0, -1, n);
+                OS_FreeToHeap(0, -1, n);
             }
             return v;
         }

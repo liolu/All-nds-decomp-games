@@ -1,6 +1,6 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
-void func_02010e68(s32, s32, s32);
+void MIi_CpuCopy16(s32, s32, s32);
 extern u8 *data_02038538;
 extern u8 *data_ov000_0204d468;
 
@@ -23,7 +23,7 @@ void SetShisetuLevelBySeireiKazu(s32 a, s32 b) {
             b = c - 1;
         }
         t4 = a * 0x2D0;
-        func_02010e68(src + b * 8, *(s32 *) (*gp + 0x28) + t4 + 0x214, 8);
+        MIi_CpuCopy16(src + b * 8, *(s32 *) (*gp + 0x28) + t4 + 0x214, 8);
         i     = 0;
         flags = *(s32 *) (*(s32 *) (data_02038538 + 0x28) + t4 + 0x218);
         do {

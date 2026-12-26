@@ -44,7 +44,7 @@ extern u8 data_ov003_020a3c44[];
 
 u32 GetHouseBuildCost(House *h, s32 kind);
 void func_02010910(void);
-void func_02010e68(const void *src, void *dst, u32 size);
+void MIi_CpuCopy16(const void *src, void *dst, u32 size);
 
 s32 GetCanBuildHouseDetail(House *h, Det *out) {
     Det tmp;
@@ -166,6 +166,6 @@ s32 GetCanBuildHouseDetail(House *h, Det *out) {
             tmp.n++;
         }
     }
-    func_02010e68(&tmp, out, sizeof(Det));
+    MIi_CpuCopy16(&tmp, out, sizeof(Det));
     return 1;
 }

@@ -1,7 +1,7 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 extern s32 func_ov123_02075694(u16 *, s32);
-extern void func_02010f74(void *, s32, s32);
+extern void MI_CpuFill8(void *, s32, s32);
 void func_ov123_02075430(u16 *dst, u16 *a, u16 *b, s32 n) {
     s32 i;
     s32 len;
@@ -29,5 +29,5 @@ void func_ov123_02075430(u16 *dst, u16 *a, u16 *b, s32 n) {
     if (dst == b) {
         return;
     }
-    func_02010f74(dst + i, 0, (n - i) * 2);
+    MI_CpuFill8(dst + i, 0, (n - i) * 2);
 }

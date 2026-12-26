@@ -1,44 +1,48 @@
 #include "m2c.h"
-typedef struct {
-    u16 a;
-    u16 b;
+typedef struct TP {
+    u16 x;
+    u16 y;
     u16 touch;
     u16 valid;
 } TP;
-void func_ov120_020e6280(void);
-void func_0201677c(void);
-s32 func_020166fc(TP *);
-void func_020037e8(s32);
-void func_ov120_020e63d0(s32 wait) {
-    TP t;
-    s32 cnt = 0x12c;
-    for (;;) {
+extern void func_ov120_020e6280(void);
+extern void TP_RequestSamplingAsync(void);
+extern s32 TP_WaitCalibratedResult(TP *);
+extern void func_020037e8(s32);
+void func_ov120_020e63d0(s32 a) {
+    TP tp;
+    s32 n = 300;
+    while (1) {
         func_ov120_020e6280();
         do {
-            func_0201677c();
-        } while (func_020166fc(&t) != 0);
-        if (t.touch != 1) {
+            TP_RequestSamplingAsync();
+        } while (TP_WaitCalibratedResult(&tp) != 0);
+        if (tp.touch != 1) {
             break;
         }
-        if (wait != 0) {
-            if (cnt-- < 0) {
-                return;
-            }
+        if (a == 0) {
+            continue;
         }
+        if (n-- >= 0) {
+            continue;
+        }
+        return;
     }
-    for (;;) {
+    while (1) {
         func_ov120_020e6280();
         do {
-            func_0201677c();
-        } while (func_020166fc(&t) != 0);
-        if (t.touch == 1 && t.valid == 0) {
+            TP_RequestSamplingAsync();
+        } while (TP_WaitCalibratedResult(&tp) != 0);
+        if (tp.touch == 1 && tp.valid == 0) {
             func_020037e8(0x66);
             return;
         }
-        if (wait != 0) {
-            if (cnt-- < 0) {
-                return;
-            }
+        if (a == 0) {
+            continue;
         }
+        if (n-- >= 0) {
+            continue;
+        }
+        return;
     }
 }

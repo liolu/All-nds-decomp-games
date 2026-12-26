@@ -23,8 +23,8 @@ typedef struct G {
     Cur cur;
 } G;
 
-void func_02010f74(void *, s32, s32);
-void func_02011008(void *, void *, s32);
+void MI_CpuFill8(void *, s32, s32);
+void MI_CpuCopy8(void *, void *, s32);
 s8 func_ov123_020a1488(void *);
 void func_ov123_020be778(u8);
 extern G *data_ov123_020dfb90;
@@ -34,18 +34,18 @@ void func_ov123_020bec1c(void) {
     S *slot = (S *) ((u8 *) data_ov123_020dfb90 + (c->f4 << 8));
     *slot   = c->s;
     if (c->f5 != 0) {
-        func_02010f74(slot->c0, 0, 4);
-        func_02010f74(slot->c4, 0, 4);
+        MI_CpuFill8(slot->c0, 0, 4);
+        MI_CpuFill8(slot->c4, 0, 4);
         slot->d0 = 0;
     } else {
-        func_02011008(c->s.c0, slot->c0, 4);
-        func_02011008(c->s.c4, slot->c4, 4);
+        MI_CpuCopy8(c->s.c0, slot->c0, 4);
+        MI_CpuCopy8(c->s.c4, slot->c4, 4);
         slot->d0 = func_ov123_020a1488(c->f0);
     }
     if (c->f6 != 0) {
-        func_02010f74(slot->c8, 0, 8);
+        MI_CpuFill8(slot->c8, 0, 8);
     } else {
-        func_02011008(c->s.c8, slot->c8, 8);
+        MI_CpuCopy8(c->s.c8, slot->c8, 8);
     }
     func_ov123_020be778(c->f4);
 }

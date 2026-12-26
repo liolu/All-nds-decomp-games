@@ -1,7 +1,7 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-void *func_ov123_02075c2c_dummy(void);
+void *func_ov123_02071ab8_dummy(void);
 s32 func_ov123_02071ab8(void *obj, u8 *data, s32 size);
 void func_ov123_02073800(void *obj);
 void func_ov123_02073740(void *obj, void *src, s32 size);
@@ -9,7 +9,7 @@ void func_ov123_020736cc(void *obj, void *dst);
 void func_ov123_02073e40(void *obj);
 void func_ov123_02073d80(void *obj, void *src, s32 size);
 void func_ov123_02073d0c(void *obj, void *dst);
-void func_02010f74(void *dst, u8 value, u32 size);
+void MI_CpuFill8(void *dst, u8 value, u32 size);
 s32 func_02023c6c(void *a, void *b, s32 size);
 void func_ov123_02071ad4(void *obj);
 
@@ -34,7 +34,7 @@ s32 func_ov123_0207187c(void *self, u8 *pkt) {
             pkt[4] = (u8) n;
             func_ov123_02073800(obj);
             func_ov123_02073740(obj, *(void **) ((u8 *) self + 0x1D4), 0x10);
-            func_02010f74(L.b, 0x36, 0x30);
+            MI_CpuFill8(L.b, 0x36, 0x30);
             func_ov123_02073740(obj, L.b, 0x30);
             func_ov123_02073740(obj, (u8 *) self + 0x2E4, 8);
             func_ov123_02073740(obj, pkt, 1);
@@ -42,7 +42,7 @@ s32 func_ov123_0207187c(void *self, u8 *pkt) {
             func_ov123_020736cc(obj, L.a);
             func_ov123_02073800(obj);
             func_ov123_02073740(obj, *(void **) ((u8 *) self + 0x1D4), 0x10);
-            func_02010f74(L.b, 0x5C, 0x30);
+            MI_CpuFill8(L.b, 0x5C, 0x30);
             func_ov123_02073740(obj, L.b, 0x30);
             func_ov123_02073740(obj, L.a, 0x10);
             func_ov123_020736cc(obj, L.a);
@@ -55,7 +55,7 @@ s32 func_ov123_0207187c(void *self, u8 *pkt) {
             pkt[4] = (u8) n;
             func_ov123_02073e40(obj);
             func_ov123_02073d80(obj, *(void **) ((u8 *) self + 0x1D4), 0x14);
-            func_02010f74(L.b, 0x36, 0x28);
+            MI_CpuFill8(L.b, 0x36, 0x28);
             func_ov123_02073d80(obj, L.b, 0x28);
             func_ov123_02073d80(obj, (u8 *) self + 0x2E4, 8);
             func_ov123_02073d80(obj, pkt, 1);
@@ -63,7 +63,7 @@ s32 func_ov123_0207187c(void *self, u8 *pkt) {
             func_ov123_02073d0c(obj, L.a);
             func_ov123_02073e40(obj);
             func_ov123_02073d80(obj, *(void **) ((u8 *) self + 0x1D4), 0x14);
-            func_02010f74(L.b, 0x5C, 0x28);
+            MI_CpuFill8(L.b, 0x5C, 0x28);
             func_ov123_02073d80(obj, L.b, 0x28);
             func_ov123_02073d80(obj, L.a, 0x14);
             func_ov123_02073d0c(obj, L.a);

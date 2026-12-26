@@ -25,8 +25,8 @@ typedef struct F {
     u32 f34;
 } F;
 
-void func_0201677c(void);
-s32 func_020166fc(TP *);
+void TP_RequestSamplingAsync(void);
+s32 TP_WaitCalibratedResult(TP *);
 void func_020037e8(s32);
 s32 func_ov119_020e8bfc(s32);
 extern F data_ov119_020ece78;
@@ -49,8 +49,8 @@ void func_ov119_020ea954(void) {
     temp_r7 = temp_r5 + func_ov119_020e8bfc(9);
     data_ov119_020ece78.f34 |= 0x4000;
     do {
-        func_0201677c();
-    } while (func_020166fc(&tp) != 0);
+        TP_RequestSamplingAsync();
+    } while (TP_WaitCalibratedResult(&tp) != 0);
     {
         s32 z                   = 0;
         u16 touch               = tp.touch;

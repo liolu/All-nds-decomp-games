@@ -17,12 +17,12 @@ typedef struct G {
 } G;
 extern Root *data_ov000_0204d468;
 extern G *data_02038538;
-void func_02011008(void *, void *, s32);
+void MI_CpuCopy8(void *, void *, s32);
 void SetUD_ST_paras(u8 *src, s32 n) {
     Hd *h   = (Hd *) (data_ov000_0204d468->buf + data_ov000_0204d468->pos);
     h->type = 14;
     h->size = n;
     h->off  = (s32) src - data_02038538->base;
-    func_02011008(src, h + 1, n);
+    MI_CpuCopy8(src, h + 1, n);
     data_ov000_0204d468->pos += ((n + 3) & ~3) + 4;
 }

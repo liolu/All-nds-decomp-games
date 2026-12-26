@@ -1,7 +1,7 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-void func_02010e68(int, int, int);
+void MIi_CpuCopy16(int, int, int);
 extern u8 data_ov000_0204d1f0;
 typedef struct {
     u8 p0[0x4c];
@@ -27,7 +27,7 @@ void WindowVramUpdate(void) {
     for (; i < 2; i++) {
         W *w = (W *) ((u8 *) data_ov000_0204d470 + off);
         if (w->flag) {
-            func_02010e68(w->src, w->dst, 0x800);
+            MIi_CpuCopy16(w->src, w->dst, 0x800);
             w       = (W *) ((u8 *) data_ov000_0204d470 + off);
             w->flag = 0;
         }

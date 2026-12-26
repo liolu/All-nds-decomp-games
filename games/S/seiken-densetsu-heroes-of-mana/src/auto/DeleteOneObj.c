@@ -3,7 +3,7 @@
 
 void DeleteAob2Data(void *);
 void DeletePalDataFromVram(void *);
-void func_0200f8d4(int, int, void *);
+void OS_FreeToHeap(int, int, void *);
 extern u8 data_ov003_020a6bcc;
 
 typedef struct O {
@@ -27,6 +27,6 @@ void DeleteOneObj(O **pp) {
         DeletePalDataFromVram(o->data);
     }
     if (o != 0) {
-        func_0200f8d4(0, -1, o);
+        OS_FreeToHeap(0, -1, o);
     }
 }

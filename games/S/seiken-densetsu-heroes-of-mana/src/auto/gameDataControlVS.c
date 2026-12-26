@@ -84,7 +84,7 @@ typedef struct {
 extern G *data_02038538;
 extern Tab data_ov003_020b11cc[];
 
-void func_02010e50(s16, void *, s32);
+void MIi_CpuClear16(s16, void *, s32);
 void RestoreUpDownParaUD_ST(void);
 void SetCarisumaSkillInShip(void);
 void SetShisetuLevelBySeireiKazu(s32, u8);
@@ -114,7 +114,7 @@ void gameDataControlVS(void) {
         b  = 0;
         cp = &pl->cell[0];
         do {
-            func_02010e50(0, cp, 8);
+            MIi_CpuClear16(0, cp, 8);
             b += 1;
             cp->lo = 0;
             cp += 1;
@@ -140,7 +140,7 @@ void gameDataControlVS(void) {
         pl += 1;
     } while (k < 2);
 
-    func_02010e50(0, sp0, 0x10);
+    MIi_CpuClear16(0, sp0, 0x10);
     e = data_02038538->ents;
     for (k = 0; k < 0x58; k++, e++) {
         u32 sl;

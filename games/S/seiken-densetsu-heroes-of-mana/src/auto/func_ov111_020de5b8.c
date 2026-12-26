@@ -91,11 +91,11 @@ typedef struct {
 extern char *data_ov111_020e70a4[];
 
 extern void func_02014788(Fs *f);
-extern s32 func_02014438(Fs *f, char *path);
+extern s32 FS_OpenFile(Fs *f, char *path);
 extern void *func_0200f948(s32 a, s32 b, s32 c);
 extern s32 func_020142b4(Fs *f, void *buf, s32 n);
-extern void func_0200f058(void *p, s32 n);
-extern void func_0200f8d4(s32 a, s32 b, void *p);
+extern void DC_FlushRange(void *p, s32 n);
+extern void OS_FreeToHeap(s32 a, s32 b, void *p);
 extern void func_020143f0(Fs *f);
 
 void func_ov111_020de5b8(s32 idx, Ctx *o) {
@@ -111,14 +111,14 @@ void func_ov111_020de5b8(s32 idx, Ctx *o) {
         return;
     }
     func_02014788(&fs);
-    if (!func_02014438(&fs, path)) {
+    if (!FS_OpenFile(&fs, path)) {
         return;
     }
     size = fs.end - fs.start;
     buf  = func_0200f948(0, -1, size);
     if (buf != 0) {
         n = func_020142b4(&fs, buf, size);
-        func_0200f058(buf, n);
+        DC_FlushRange(buf, n);
         o->b1       = 1;
         o->p4c      = func_0200f948(0, -1, 0x40);
         o->p4c->w0  = buf[0];
@@ -205,7 +205,7 @@ void func_ov111_020de5b8(s32 idx, Ctx *o) {
                 sr += 0x3a;
             }
         }
-        func_0200f8d4(0, -1, buf);
+        OS_FreeToHeap(0, -1, buf);
     }
     func_020143f0(&fs);
 }

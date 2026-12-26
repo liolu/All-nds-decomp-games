@@ -24,7 +24,7 @@ extern char data_ov003_020aa12c[];
 void WH_SetError(s32);
 void WH_ChangeSysState(s32 st);
 s32 WH_StateInStartParentKeyShare(void);
-s32 func_0201c964(void *a, u16 b, u16 c, u16 d, s32 e);
+s32 WM_StartDataSharing(void *a, u16 b, u16 c, u16 d, s32 e);
 
 void WH_StateOutStartParentMP(void *arg) {
     WHCb *cb = arg;
@@ -53,7 +53,7 @@ void WH_StateOutStartParentMP(void *arg) {
             } else if (data_ov003_020b22e0.mode == 4) {
                 u16 aid;
                 aid = (u16) ((1 << (1 + 1)) - 1);
-                r   = func_0201c964(data_ov003_020b2ea0, 0xD, aid, 0xF8, 1);
+                r   = WM_StartDataSharing(data_ov003_020b2ea0, 0xD, aid, 0xF8, 1);
                 if (r != 0) {
                     WH_SetError(r);
                     WH_ChangeSysState(9);

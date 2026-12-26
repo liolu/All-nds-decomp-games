@@ -1,19 +1,19 @@
 #include "m2c.h"
 
-s32 func_02016fd8(s32);                            /* extern */
-M2C_UNK func_02016ff4(M2C_UNK);                    /* extern */
+s32 PM_GetLCDPower(s32);                            /* extern */
+M2C_UNK PM_SetLCDPower(M2C_UNK);                    /* extern */
 M2C_UNK func_ov121_020ec29c();                      /* extern */
 M2C_UNK func_ov121_020ec420();                      /* extern */
 typedef struct {
     u32 a : 24;
     u32 b : 1;
     u32 r : 7;
-} B_data_ov121_020f6d60;
+} B_data_ov121_020f1b60;
 typedef struct {
     u8 pad[2632];
-    B_data_ov121_020f6d60 f;
-} D_data_ov121_020f6d60;
-extern D_data_ov121_020f6d60 data_ov121_020f1b60;
+    B_data_ov121_020f1b60 f;
+} D_data_ov121_020f1b60;
+extern D_data_ov121_020f1b60 data_ov121_020f1b60;
 
 s32 func_ov121_020e7a24(void) {
     s32 temp_r0;
@@ -26,8 +26,8 @@ s32 func_ov121_020e7a24(void) {
     func_ov121_020ec29c();
     func_ov121_020ec420();
     temp_r0 = (s32) (*(u16 *) 0x027FFFA8 & 0x8000) >> 0xF;
-    if ((temp_r0 == 0) && (func_02016fd8(temp_r0) == 0)) {
-        func_02016ff4(1);
+    if ((temp_r0 == 0) && (PM_GetLCDPower(temp_r0) == 0)) {
+        PM_SetLCDPower(1);
     }
     return 1;
 }

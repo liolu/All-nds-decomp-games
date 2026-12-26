@@ -14,7 +14,7 @@ typedef struct Big {
     u8 pad1[0x1124 - 0x100C];
     M2C_UNK *f1124;
     M2C_UNK *f1128;
-    u8 pad2[0x19F4 - 0x112C];
+    u8 pad2[0x19f4 - 0x112C];
     Sub sub;
 } Big;
 

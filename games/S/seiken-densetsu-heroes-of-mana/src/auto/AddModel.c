@@ -52,7 +52,7 @@ typedef struct Glob {
 extern Glob *data_ov000_0204d468;
 extern Cur data_ov003_020aa920;
 void *func_0200f948(s32, s32, s32);
-void func_02010e50(s32, void *, s32);
+void MIi_CpuClear16(s32, void *, s32);
 s32 GetEmptyModelId(void);
 void CopyVecFx32(void *, void *);
 void CopyVecFx16(void *, void *);
@@ -61,7 +61,7 @@ TypeSt *AddModelTypeSt(s32, s32, s32);
 Model *AddModel(s32 a, s32 b, s32 *pos, s32 *rot, s16 *sc, s32 flg, s32 s8, s32 sa) {
     Model *m = func_0200f948(0, -1, 0x40);
     TypeSt *st;
-    func_02010e50(0, m, 0x40);
+    MIi_CpuClear16(0, m, 0x40);
     m->on                     = 1;
     m->next                   = data_ov000_0204d468->list;
     data_ov000_0204d468->list = m;
@@ -83,19 +83,19 @@ Model *AddModel(s32 a, s32 b, s32 *pos, s32 *rot, s16 *sc, s32 flg, s32 s8, s32 
         if (m->aa != 5) {
             m->cnt = st->na;
             m->f3c = func_0200f948(0, -1, data_ov003_020aa920.st->na * 0x34);
-            func_02010e50(0, m->f3c, data_ov003_020aa920.st->na * 0x34);
+            MIi_CpuClear16(0, m->f3c, data_ov003_020aa920.st->na * 0x34);
         } else {
             m->cnt = 10;
             m->f3c = func_0200f948(0, -1, 0x208);
-            func_02010e50(0, m->f3c, 0x208);
+            MIi_CpuClear16(0, m->f3c, 0x208);
         }
     } else {
         m->cnt = 3000;
         m->f3c = func_0200f948(0, -1, 0x26160);
-        func_02010e50(0, m->f3c, 0x26160);
+        MIi_CpuClear16(0, m->f3c, 0x26160);
     }
     m->f34 = func_0200f948(0, -1, data_ov003_020aa920.st->n8 * 0x30);
-    func_02010e50(0, m->f34, data_ov003_020aa920.st->n8 * 0x30);
+    MIi_CpuClear16(0, m->f34, data_ov003_020aa920.st->n8 * 0x30);
     if (b == 1) {
         data_ov000_0204d468->curModel = m;
         data_ov000_0204d468->curSt    = m->st;

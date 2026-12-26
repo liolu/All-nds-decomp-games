@@ -2,4 +2,4 @@
 #include "m2c.h"
 
 u32 data_0203a36c[1];
-u32 data_0203a370[3];
+u32 sRootList[3];

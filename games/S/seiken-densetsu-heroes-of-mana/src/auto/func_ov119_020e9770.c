@@ -19,7 +19,7 @@ typedef struct G {
     u16 fl : 1;
 } G;
 
-void func_020094a0(s32, s16);
+void GXx_SetMasterBrightness_(s32, s16);
 s16 func_ov119_020e8bfc(s32);
 extern G *data_ov119_020edb88;
 
@@ -38,8 +38,8 @@ void func_ov119_020e9770(void) {
     if (data_ov119_020edb88->e[data_ov119_020edb88->idx].a == 0) {
         data_ov119_020edb88->e[data_ov119_020edb88->idx].a = data_ov119_020edb88->e[data_ov119_020edb88->idx].b;
         data_ov119_020edb88->e[data_ov119_020edb88->idx].c -= 1;
-        func_020094a0(0x0400006C, data_ov119_020edb88->e[data_ov119_020edb88->idx].c);
-        func_020094a0(0x0400106C, data_ov119_020edb88->e[data_ov119_020edb88->idx].c);
+        GXx_SetMasterBrightness_(0x0400006C, data_ov119_020edb88->e[data_ov119_020edb88->idx].c);
+        GXx_SetMasterBrightness_(0x0400106C, data_ov119_020edb88->e[data_ov119_020edb88->idx].c);
         *(volatile u16 *) 0x04000050 = 0;
         *(volatile u16 *) 0x04001050 = 0;
         if (data_ov119_020edb88->e[data_ov119_020edb88->idx].c <= -0x10) {

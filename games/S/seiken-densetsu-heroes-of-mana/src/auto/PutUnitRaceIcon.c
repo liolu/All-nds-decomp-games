@@ -95,9 +95,9 @@ typedef struct {
     u16 h56c;
 } Gm2;
 
-void func_02010e50(u32, void *, u32);
+void MIi_CpuClear16(u32, void *, u32);
 Icon *SetStatusIcon(s32, u8, s32, s32, u16, s32, s32, void *, s32, s32);
-void func_0200ae9c(u32, s32, s32, s32, s32, s32);
+void G2x_SetBlendBrightnessExt_(u32, s32, s32, s32, s32, s32);
 extern Gm *data_ov000_0204d468;
 extern Gm2 *data_ov000_0204d46c;
 extern T *data_02038538;
@@ -116,7 +116,7 @@ void PutUnitRaceIcon(void) {
     u32 m;
 
     if (data_ov000_0204d468->hide == 0) {
-        func_02010e50(0, flags, 0x20);
+        MIi_CpuClear16(0, flags, 0x20);
         for (i = 0; i < 0x25; i++) {
             u16 id = data_02038538->map[data_ov000_0204d468->sel].ids[i];
             if (id != 0xFFFF) {
@@ -152,6 +152,6 @@ void PutUnitRaceIcon(void) {
                 y += 0x18;
             }
         }
-        func_0200ae9c(0x4000050, 0x10, 0xF, 0x10, 0, 0);
+        G2x_SetBlendBrightnessExt_(0x4000050, 0x10, 0xF, 0x10, 0, 0);
     }
 }

@@ -15,14 +15,14 @@ void SetTouchPosThereInShip(void);
 void VBlankIntrWaitInGame(void);
 void *func_0200adcc(s32);
 void *func_0200ae00(void);
-void func_02010e68(void *, void *, s32);
+void MIi_CpuCopy16(void *, void *, s32);
 void ExtObjPaletteTrans(void);
 void ExtBGPaletteTrans(void);
 void ComIcomPut(void *, s32, s32, s32);
 void NoAnimeObjPutSync(void);
 void TensouOam(s32);
 void deleteObjCharDataInVBlank(void);
-void func_0200af34(void *, void *, s32, s32, s32, s32);
+void G2x_SetBGyAffine_(void *, void *, s32, s32, s32, s32);
 void func_020083e0(void *);
 
 s32 oneLoopInShip(s32 arg0) {
@@ -42,12 +42,12 @@ s32 oneLoopInShip(s32 arg0) {
     VBlankIntrWaitInGame();
     bit = ((u32) (*(data_ov109_020e54c0 + 0x34E) << 0x1F)) >> 0x1F;
     if (bit != 0) {
-        func_02010e68(*(void **) (data_ov109_020e54c0 + 0x350), func_0200adcc(bit), 0x800);
+        MIi_CpuCopy16(*(void **) (data_ov109_020e54c0 + 0x350), func_0200adcc(bit), 0x800);
         *(data_ov109_020e54c0 + 0x34E) = *(data_ov109_020e54c0 + 0x34E) & ~1;
     }
     bit = ((u32) (*(data_ov109_020e54c0 + 0x356) << 0x1F)) >> 0x1F;
     if (bit != 0) {
-        func_02010e68(*(void **) (data_ov109_020e54c0 + 0x358), func_0200ae00(), 0x800);
+        MIi_CpuCopy16(*(void **) (data_ov109_020e54c0 + 0x358), func_0200ae00(), 0x800);
         *(data_ov109_020e54c0 + 0x356) = *(data_ov109_020e54c0 + 0x356) & ~1;
     }
     ExtObjPaletteTrans();
@@ -61,7 +61,7 @@ s32 oneLoopInShip(s32 arg0) {
     TensouOam(0);
     TensouOam(1);
     deleteObjCharDataInVBlank();
-    func_0200af34((void *) 0x04000030, loc, 0, 0, 0, *(u32 *) (data_ov109_020e54c0 + 0x14) >> 2);
+    G2x_SetBGyAffine_((void *) 0x04000030, loc, 0, 0, 0, *(u32 *) (data_ov109_020e54c0 + 0x14) >> 2);
     *(s32 *) (data_ov109_020e54c0 + 0x14) += 1;
     return 1;
 }

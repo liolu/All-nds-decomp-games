@@ -20,7 +20,7 @@ typedef struct {
     u8 pad2[4];
 } Loc;
 
-void func_02010f74(void *, s32, s32);
+void MI_CpuFill8(void *, s32, s32);
 s32 func_ov123_02090434(u8 *);
 void func_ov123_02090620(u8 *, s32, u8 *);
 s32 func_ov123_02090444(u8 *);
@@ -29,7 +29,7 @@ void func_ov123_020904d4(u8 *);
 u64 func_0200fdf8(void);
 void func_ov123_020908d0(u8 *, s32);
 s32 func_ov123_02095b48(s32);
-void func_02011008(void *, void *, s32);
+void MI_CpuCopy8(void *, void *, s32);
 void func_020274c0(char *, u8 *);
 s32 func_ov123_02095588(s32, s32, s32);
 void func_ov123_020955a8(void);
@@ -41,7 +41,7 @@ void func_ov123_02097618(s32 a, s32 b) {
     s32 h;
     u64 t;
 
-    func_02010f74(&loc, 0, 0x48);
+    MI_CpuFill8(&loc, 0, 0x48);
     data_ov123_020dcdb0 = a;
     data_ov123_020dcda8 = b;
     if (func_ov123_02090434(*(u8 **) (data_ov123_020dcdac + 0x1C)) != 0) {
@@ -61,11 +61,11 @@ void func_ov123_02097618(s32 a, s32 b) {
         func_ov123_02090620(data_ov123_020dcdac + 0x3C, *(s32 *) (data_ov123_020dcdac + 0xC), data_ov123_020dcdac + 0x248);
     }
     h = func_ov123_02095b48(*(s32 *) (data_ov123_020dcdac + 0x10));
-    func_02011008(*(void **) (data_ov123_020dcdac + 0x10), &loc, h * 2 + 2);
+    MI_CpuCopy8(*(void **) (data_ov123_020dcdac + 0x10), &loc, h * 2 + 2);
     func_020274c0(loc.name, &data_ov123_020dcdac[0x251]);
     loc.cb1                               = func_ov123_020955a8;
     loc.cb2                               = func_ov123_02095568;
-    h                                     = func_ov123_02095588(0, 0x1C10, 4);
+    h                                     = func_ov123_02095588(0, 0x1c10, 4);
     *(s32 *) (data_ov123_020dcdac + 0x24) = h;
     t                                     = func_0200fdf8();
     *(u64 *) (data_ov123_020dcdac + 0x28) = t;

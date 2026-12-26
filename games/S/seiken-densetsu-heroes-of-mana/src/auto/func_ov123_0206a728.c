@@ -10,11 +10,11 @@ typedef struct TI {
     u32 a, b;
     Th *first;
 } TI;
-extern TI data_0203a44c;
+extern TI OSi_ThreadInfo;
 s32 func_ov123_0206a7a4(void *, void *, s32 *);
 s32 *func_ov123_0206a728(void *a, void *b) {
     s32 *c;
-    Th *t = data_0203a44c.first;
+    Th *t = OSi_ThreadInfo.first;
     if (t != 0) {
         do {
             c = t->ctx;

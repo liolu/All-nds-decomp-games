@@ -1,7 +1,7 @@
 /* compiler: 1.2/sp2p3 */
 typedef int s32;
 typedef unsigned char u8;
-extern void func_0200eda0(void *, s32, s32);
+extern void OS_InitMessageQueue(void *, s32, s32);
 extern void func_ov123_0206ccf0(s32);
 extern u8 *data_ov123_020dbee0;
 extern s32 data_ov123_020dbf24;
@@ -18,7 +18,7 @@ s32 func_ov123_0206ce04(s32 arg0) {
     if (temp_r0 == 0) {
         return -1;
     }
-    func_0200eda0(&data_ov123_020dbf28, temp_r0, var_r4);
+    OS_InitMessageQueue(&data_ov123_020dbf28, temp_r0, var_r4);
     var_r5 = temp_r0 + temp_r5;
     if (var_r4 > 0) {
         do {

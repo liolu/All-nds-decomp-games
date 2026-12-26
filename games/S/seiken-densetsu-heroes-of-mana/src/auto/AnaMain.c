@@ -27,7 +27,7 @@ void ChangeGamenMode(void);
 void FadeInScreen(s32);
 s32 onceLoopOnAna(s32, s32, s32);
 void FadeOutScreen(s32);
-void func_0201170c(s32);
+void SND_StopSeq(s32);
 void ReleaseSeireiKazu_ShisetuLevTable(void);
 void ReleaseStock_VSMotoData(void);
 void ReleaseNowGameData(void);
@@ -59,7 +59,7 @@ void AnaMain(s32 a) {
     while (onceLoopOnAna(1, 1, 0x3f) != 0) {
     }
     FadeOutScreen(3);
-    func_0201170c(0);
+    SND_StopSeq(0);
     ReleaseSeireiKazu_ShisetuLevTable();
     ReleaseStock_VSMotoData();
     ReleaseNowGameData();

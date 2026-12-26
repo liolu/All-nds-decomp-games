@@ -26,7 +26,7 @@ void func_ov123_020747c4(void *, void *, s32, s32);
 s32 func_ov123_02073360(void);
 void func_ov123_02074cf0(void *, void *, void *, s32, void *);
 void func_ov123_02073328(s32);
-void func_02011008(void *, void *, s32);
+void MI_CpuCopy8(void *, void *, s32);
 s32 func_ov123_02068834(u8 *, s32, s32, s32, Obj *);
 void func_ov123_020715b8(Sess *, u8 *, s32);
 
@@ -59,7 +59,7 @@ void func_ov123_020707a0(Obj *o) {
     func_ov123_02071054(p5 + 2, n - 0x33);
     t     = n - 0x31;
     p5[t] = 0;
-    func_02011008(s, p5 + n - 0x30, 0x30);
+    MI_CpuCopy8(s, p5 + n - 0x30, 0x30);
     p9 = data_ov123_020da6c4(h * 8);
     if (p9 == 0) {
         data_ov123_020da6f0(p5);

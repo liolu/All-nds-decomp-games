@@ -1,7 +1,7 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-s32 func_0201cbec(M2C_UNK *, M2C_UNK);         /* extern */
+s32 WM_StartKeySharing(M2C_UNK *, M2C_UNK);         /* extern */
 M2C_UNK WH_ChangeSysState(M2C_UNK);               /* extern */
 M2C_UNK WH_SetError();                      /* extern */
 extern M2C_UNK data_ov003_020aa5a0;
@@ -17,7 +17,7 @@ s32 WH_StateInStartChildKeyShare(void) {
         var_r0 = 0;
     } else {
         WH_ChangeSysState(6);
-        if (func_0201cbec(&data_ov003_020b2680, 0xD) == 0) {
+        if (WM_StartKeySharing(&data_ov003_020b2680, 0xD) == 0) {
             var_r0 = 1;
         } else {
             WH_SetError();

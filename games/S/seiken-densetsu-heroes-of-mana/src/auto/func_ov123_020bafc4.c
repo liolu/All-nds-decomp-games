@@ -16,7 +16,7 @@ extern u8 *func_ov123_020bf244(void);
 extern void func_ov123_020ae04c(s32, s32);
 extern void func_ov123_020b68d4(s32);
 extern void func_ov123_020c6070(void *);
-extern u8 func_0200c580;
+extern u8 GX_LoadOBJPltt;
 extern u8 data_ov123_020d9990;
 extern u8 data_ov123_020dfb50;
 typedef struct {
@@ -61,7 +61,7 @@ void func_ov123_020bafc4(void) {
     func_ov123_020aa2fc();
     func_ov123_020a9f34();
     func_ov123_020c447c(data_ov123_020dfb54->a);
-    func_ov123_020aa254(&data_ov123_020d9990, &func_0200c580);
+    func_ov123_020aa254(&data_ov123_020d9990, &GX_LoadOBJPltt);
     func_ov123_020c5f78(1, 1);
     func_ov123_020c5f78(0, 0x14);
     if (data_ov123_020dfb54->d == 2) {

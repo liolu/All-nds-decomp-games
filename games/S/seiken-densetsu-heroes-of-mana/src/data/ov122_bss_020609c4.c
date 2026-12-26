@@ -2,4 +2,3 @@
 #include "m2c.h"
 
 u32 data_ov122_020609c4[6];
-u32 data_ov122_020609dc[439];

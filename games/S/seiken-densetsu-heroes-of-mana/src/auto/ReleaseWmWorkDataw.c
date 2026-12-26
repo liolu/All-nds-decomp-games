@@ -12,13 +12,13 @@ typedef struct {
     u32 cnt;
 } Wm;
 extern Wm data_ov003_020b1220;
-void func_0200f8d4(s32, s32, void *);
+void OS_FreeToHeap(s32, s32, void *);
 
 void ReleaseWmWorkDataw(void) {
     u32 i;
     for (i = 0; i < data_ov003_020b1220.cnt; i++) {
         if (data_ov003_020b1220.tbl[i].p != 0) {
-            func_0200f8d4(0, -1, data_ov003_020b1220.tbl[i].p);
+            OS_FreeToHeap(0, -1, data_ov003_020b1220.tbl[i].p);
             data_ov003_020b1220.tbl[i].p = 0;
         }
     }

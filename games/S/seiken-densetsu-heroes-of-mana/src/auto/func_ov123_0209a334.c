@@ -1,7 +1,7 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK func_02010e84(M2C_UNK, M2C_UNK *, s32);    /* extern */
+M2C_UNK MIi_CpuClear32(M2C_UNK, M2C_UNK *, s32);    /* extern */
 M2C_UNK func_ov123_02095568(M2C_UNK, s32, M2C_UNK); /* extern */
 extern M2C_UNK data_ov123_020dcde8;
 
@@ -20,5 +20,5 @@ void func_ov123_0209a334(void) {
         var_r7 += 1;
         var_r6 += 12;
     } while (var_r7 < 0x9A);
-    func_02010e84(0, &data_ov123_020dcde8, 0x738);
+    MIi_CpuClear32(0, &data_ov123_020dcde8, 0x738);
 }

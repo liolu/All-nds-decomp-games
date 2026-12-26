@@ -19,7 +19,7 @@ extern G1 *data_ov109_020e54c0;
 void DeleteMessageNextIcon(void);
 void PutMessageEnd(s32);
 void EndMessageScreenForDS(s32);
-void func_0200e138(s32);
+void OS_SleepThread(s32);
 
 void MessageClose(void) {
     DeleteMessageNextIcon();
@@ -27,6 +27,6 @@ void MessageClose(void) {
     EndMessageScreenForDS(0);
     while (data_ov109_020e54c0->a != 0 || data_ov109_020e54c0->b != 0) {
         data_ov000_0204d468->f760_0 = 0;
-        func_0200e138(0);
+        OS_SleepThread(0);
     }
 }

@@ -3,7 +3,7 @@
 extern void func_02010910(void);
 
 extern void WH_ChangeSysState(s32);
-extern u16 func_0201a994(void);
+extern u16 WM_GetDispersionBeaconPeriod(void);
 extern s32 WH_StateInSetParentParam(void);
 extern u8 data_ov003_020b22e0[];
 extern u8 data_ov003_020aa294[];
@@ -26,7 +26,7 @@ s32 WH_ParentConnect(s32 mode, u16 chan, u16 maxEntry) {
     WH_ChangeSysState(3);
     *(u16 *) (data_ov003_020b22e0 + 0xac) = chan;
     *(u16 *) (data_ov003_020b22e0 + 0xd2) = maxEntry;
-    *(u16 *) (data_ov003_020b22e0 + 0xb8) = func_0201a994();
+    *(u16 *) (data_ov003_020b22e0 + 0xb8) = WM_GetDispersionBeaconPeriod();
     *(u16 *) (data_ov003_020b22e0 + 0xd4) = 500;
     *(u16 *) (data_ov003_020b22e0 + 0xd6) = 0xf8;
     *(u16 *) (data_ov003_020b22e0 + 0xb0) = 1;

@@ -25,7 +25,7 @@ typedef struct {
 extern void WH_SetError(s32);
 extern void WH_ChangeSysState(s32);
 extern s32 WH_StateInStartParentMP(void);
-extern s32 func_0201af04(s32, u16);
+extern s32 WM_Disconnect(s32, u16);
 extern Sys data_ov003_020b22e0;
 extern u8 data_ov003_020aa090[];
 extern u8 data_ov003_020aa0c0[];
@@ -48,7 +48,7 @@ void WH_StateOutStartParent(void *arg0) {
             }
             if (data_ov003_020b22e0.cb2 != 0) {
                 if (!data_ov003_020b22e0.cb2(arg)) {
-                    s32 r = func_0201af04(0, arg->aid);
+                    s32 r = WM_Disconnect(0, arg->aid);
                     if (r != 2) {
                         WH_SetError(r);
                         WH_ChangeSysState(9);

@@ -39,7 +39,7 @@ Ring_SoundEffect kind:function(arm,size=0x24) addr:0x020425d8
 Stop_SoundEffect kind:function(arm,size=0x24) addr:0x020425fc
 BGM_volume kind:function(arm,size=0x24) addr:0x02042620
 GameSoftReset kind:function(arm,size=0x2c) addr:0x02042644
-VBlankIntr kind:function(arm,size=0x94) addr:0x02042670
+func_ov000_02042670 kind:function(arm,size=0x94) addr:0x02042670
 HBlankIntr kind:function(arm,size=0x50) addr:0x02042704
 BGM_Fade kind:function(arm,size=0x90) addr:0x02042754
 VBlankIntrWaitInGame kind:function(arm,size=0x204) addr:0x020427e4
@@ -124,6 +124,7 @@ GetOneLineDot kind:function(arm,size=0x338) addr:0x0204bdf8
 GetOneMojiHaba kind:function(arm,size=0xb0) addr:0x0204c130
 PutSelectIconInMes kind:function(arm,size=0xb0) addr:0x0204c1e0
 ChgNumIPLtoUseFont kind:function(arm,size=0x120) addr:0x0204c290
+data_ov000_0204c3c0 kind:data(any) addr:0x0204c3c0
 data_ov000_0204c3c8 kind:data(any) addr:0x0204c3c8
 data_ov000_0204c3ec kind:data(any) addr:0x0204c3ec
 data_ov000_0204c418 kind:label(arm) addr:0x0204c418
@@ -184,6 +185,7 @@ data_ov000_0204c80c kind:label(arm) addr:0x0204c80c
 data_ov000_0204c81c kind:label(arm) addr:0x0204c81c
 data_ov000_0204c830 kind:label(arm) addr:0x0204c830
 data_ov000_0204c844 kind:label(arm) addr:0x0204c844
+data_ov000_0204c858 kind:label(arm) addr:0x0204c858
 data_ov000_0204c858 kind:label(arm) addr:0x0204c858
 data_ov000_0204c86c kind:label(arm) addr:0x0204c86c
 data_ov000_0204c87c kind:label(arm) addr:0x0204c87c
@@ -256,9 +258,9 @@ data_ov000_0204d40c kind:label(arm) addr:0x0204d40c
 data_ov000_0204d41c kind:label(arm) addr:0x0204d41c
 data_ov000_0204d42c kind:label(arm) addr:0x0204d42c
 data_ov000_0204d440 kind:label(arm) addr:0x0204d440
+data_ov000_0204d454 kind:data(any) addr:0x0204d454
 data_ov000_0204d460 kind:bss addr:0x0204d460
 data_ov000_0204d464 kind:bss addr:0x0204d464
 data_ov000_0204d468 kind:bss addr:0x0204d468
 data_ov000_0204d46c kind:bss addr:0x0204d46c
 data_ov000_0204d470 kind:bss addr:0x0204d470
-data_ov000_0204c3c0 kind:data(any) addr:0x0204c3c0

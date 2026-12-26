@@ -40,7 +40,7 @@ typedef struct Cfg {
 extern Game *data_02038538;
 extern Cfg *data_ov000_0204d468;
 
-void func_02010e68(const void *src, void *dst, u32 size);
+void MIi_CpuCopy16(const void *src, void *dst, u32 size);
 
 void choiceUnitDataForVS(void) {
     Unit *src;
@@ -58,7 +58,7 @@ void choiceUnitDataForVS(void) {
         if (src->active) {
             if ((data_02038538->limit > src->kind || src->kind == 0x3c) && src->team == data_ov000_0204d468->team) {
                 if (src != dst) {
-                    func_02010e68(src, dst, 0x34);
+                    MIi_CpuCopy16(src, dst, 0x34);
                     dst->b29    = -1;
                     src->active = 0;
                 }

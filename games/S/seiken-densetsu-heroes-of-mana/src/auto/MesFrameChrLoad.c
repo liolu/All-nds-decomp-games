@@ -21,8 +21,8 @@ typedef struct {
     s32 e;
 } FileReq;
 
-void func_02010e68(void *src, void *dst, u32 size);
-void func_0200f8d4(s32 arena, s32 heap, void *p);
+void MIi_CpuCopy16(void *src, void *dst, u32 size);
+void OS_FreeToHeap(s32 arena, s32 heap, void *p);
 void *ReadFileAndUncomp(s32 kind, FileReq *req, s32 *size);
 u16 SearchCanUseBtlBgVramNo(u16 n, u16 idx);
 extern MesFrame *data_ov000_0204d470;
@@ -42,7 +42,7 @@ void MesFrameChrLoad(s32 idx) {
     buf                         = ReadFileAndUncomp(3, &req, &size);
     data_ov000_0204d470[idx].hi = 0x80;
     data_ov000_0204d470[idx].lo = SearchCanUseBtlBgVramNo(data_ov000_0204d470[idx].hi, idx);
-    func_02010e68(buf, (void *) (data_ov000_0204d470[idx].vram + (data_ov000_0204d470[idx].lo << 5)), 0x1000);
+    MIi_CpuCopy16(buf, (void *) (data_ov000_0204d470[idx].vram + (data_ov000_0204d470[idx].lo << 5)), 0x1000);
     i = 0;
     if (data_ov000_0204d470[idx].hi != 0) {
         do {
@@ -52,7 +52,7 @@ void MesFrameChrLoad(s32 idx) {
         } while (i < data_ov000_0204d470[(u32) idx].hi);
     }
     if (buf != NULL) {
-        func_0200f8d4(0, -1, buf);
+        OS_FreeToHeap(0, -1, buf);
     }
     data_ov000_0204d470[(u32) idx].loaded = 1;
 }

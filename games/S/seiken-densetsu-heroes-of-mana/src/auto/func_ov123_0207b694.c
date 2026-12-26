@@ -35,7 +35,7 @@ void func_ov123_02081f10(Ctx *, char *);
 void func_ov123_02082400(void *, void *, s32);
 void func_ov123_020771e8(void *);
 void *func_ov123_020954c4(s32);
-void func_02023c00(void *, s32, s32);
+void memset(void *, s32, s32);
 s32 func_ov123_0207ddb0(Ctx *, s32, void *, Out **, s32, s32, s32);
 s32 func_ov123_0207b8ec(Ctx *, Out *);
 void func_ov123_0207de68(Ctx *, Out *);
@@ -82,7 +82,7 @@ s32 func_ov123_0207b694(Ctx *ctx, void *s1, void *s2, void *s3, void *a4, s8 *a5
         func_ov123_02081f10(ctx, data_ov123_020d5d98);
         return 1;
     }
-    func_02023c00(q, 0, 0x308);
+    memset(q, 0, 0x308);
     ((Q *) q)->f304 = a9;
     if (*a5 != 0 && *a6 != 0) {
         func_ov123_02082400(q + 0xc2, a5, 0x100);

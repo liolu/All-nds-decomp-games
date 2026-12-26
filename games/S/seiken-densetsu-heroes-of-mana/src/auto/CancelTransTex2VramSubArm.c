@@ -7,7 +7,7 @@ typedef struct Node {
     struct Node *next;
 } Node;
 void CancelTransTex2VramSubArm(Node **pp, u32 base);
-void func_0200f8d4(s32, s32, void *);
+void OS_FreeToHeap(s32, s32, void *);
 
 void CancelTransTex2VramSubArm(Node **pp, u32 base) {
     Node *n = *pp;
@@ -19,7 +19,7 @@ void CancelTransTex2VramSubArm(Node **pp, u32 base) {
         if (n->a >= base && n->a < base + 0x7c) {
             *pp = n->next;
             if (n != 0) {
-                func_0200f8d4(0, -1, n);
+                OS_FreeToHeap(0, -1, n);
             }
         }
     }

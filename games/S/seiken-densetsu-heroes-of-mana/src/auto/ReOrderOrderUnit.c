@@ -42,13 +42,13 @@ typedef struct Row {
 s32 CheckObjIsResource(s32);
 Ship *GetShipAooSt(u32);
 s32 GetUnitNoFromConsider(Unit *, void *);
-void func_02010e68(void *, void *, s32);
+void MIi_CpuCopy16(void *, void *, s32);
 void changeOccasion(s32, void *, Unit *, s32, s32);
 void objSetDistance(Unit *, u32, u32);
 extern Row data_ov003_020acc78[];
 
 void ReOrderOrderUnit(Unit *u) {
-    func_02010e68(&u->d, &u->c, 4);
+    MIi_CpuCopy16(&u->d, &u->c, 4);
     if (u->a != NULL && u->b != NULL && u->b->type == 7) {
         if (u->a->flag != 0) {
             Ship *s = GetShipAooSt(u->shipNo);

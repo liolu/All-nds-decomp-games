@@ -2,4 +2,3 @@
 #include "m2c.h"
 
 u32 data_ov111_020e7b90[2];
-u32 data_ov111_020e7b98[12];

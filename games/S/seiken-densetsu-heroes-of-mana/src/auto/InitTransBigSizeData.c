@@ -23,12 +23,12 @@ typedef struct {
 extern G data_ov003_020b1220;
 void GetDataMP(void);
 void WH_SetReceiver(void (*)(void));
-void func_0200f8d4(int, int, void *);
+void OS_FreeToHeap(int, int, void *);
 void InitTransBigSizeData(int a, int b) {
     WH_SetReceiver(GetDataMP);
     data_ov003_020b1220.f168 = 0;
     if (data_ov003_020b1220.f180 != 0) {
-        func_0200f8d4(0, -1, data_ov003_020b1220.f180);
+        OS_FreeToHeap(0, -1, data_ov003_020b1220.f180);
         data_ov003_020b1220.f180 = 0;
     }
     data_ov003_020b1220.b5   = 0;

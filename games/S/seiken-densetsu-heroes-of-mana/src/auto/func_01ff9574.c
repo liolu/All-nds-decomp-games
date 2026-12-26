@@ -22,10 +22,10 @@ asm void func_01ff9574(void) {
     ldmia sp, {r11}
     add r4, r4, r9
     add r5, r5, r9
-L_01ff9584:
+L_01ff95c4:
     stmfd sp!, {r11}
     mov r11, #0x4
-L_01ff958c:
+L_01ff95cc:
     ldrb r9, [r4], #0x4
     ldrb r10, [r4, #-0x3]
     adds r9, r9, r8, lsl #0x1
@@ -51,12 +51,12 @@ L_01ff958c:
     add r9, r9, r10, lsl #0x18
     str r9, [r5], #0x4
     subs r11, r11, #0x1
-    bne L_01ff958c
+    bne L_01ff95cc
     ldmfd sp!, {r11}
     add r4, r4, #0xf0
     add r5, r5, #0xf0
     subs r11, r11, #0x1
-    bne L_01ff9584
+    bne L_01ff95c4
     ldr r4, [r0, #-0x1c]
     ldr r5, [r0, #-0x4]
     add r4, r4, ip
@@ -65,10 +65,10 @@ L_01ff958c:
     add r4, r4, r9
     add r5, r5, r9
     mov r11, r11, lsr #0x1
-L_01ff9628:
+L_01ff9668:
     stmfd sp!, {r11}
     mov r11, #0x4
-L_01ff9630:
+L_01ff9670:
     ldrh r8, [r4, #0x0]
     ldrh r10, [r4, #0x2]
     add r4, r4, #0x4
@@ -97,12 +97,12 @@ L_01ff9630:
     orr r9, r9, r10, lsl #0x18
     str r9, [r5], #0x4
     subs r11, r11, #0x1
-    bne L_01ff9630
+    bne L_01ff9670
     ldmfd sp!, {r11}
     add r4, r4, #0xf0
     add r5, r5, #0xf0
     subs r11, r11, #0x1
-    bne L_01ff9628
+    bne L_01ff9668
     ldmfd sp!, {r11, ip, pc}
 }
 // clang-format on

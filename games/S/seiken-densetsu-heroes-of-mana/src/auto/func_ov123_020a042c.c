@@ -18,7 +18,7 @@ typedef struct Root2 {
 } Root2;
 extern Ent *data_ov123_020dd520;
 u8 func_ov123_020967e0(s32);
-void func_02011008(void *, void *, s32);
+void MI_CpuCopy8(void *, void *, s32);
 s64 func_0200fdf8(void);
 void func_ov123_020a042c(s32 arg, void *src, s32 size) {
     u8 idx = func_ov123_020967e0(arg);
@@ -29,7 +29,7 @@ void func_ov123_020a042c(s32 arg, void *src, s32 size) {
     if (e->cap < size) {
         return;
     }
-    func_02011008(src, e->buf, size);
+    MI_CpuCopy8(src, e->buf, size);
     if (((Root2 *) data_ov123_020dd520)->cb != 0) {
         ((Root2 *) data_ov123_020dd520)->cb(idx, e->buf, size);
     }

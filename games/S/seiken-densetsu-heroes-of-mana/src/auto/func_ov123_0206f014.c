@@ -14,7 +14,7 @@ typedef struct Ctx {
     s32 f4c;
     u8 pad2[0x14];
 } Ctx;
-void func_02010f74(void *, s32, s32);
+void MI_CpuFill8(void *, s32, s32);
 void func_ov123_02069288(Ctx *);
 s32 func_ov123_020671e0(s32);
 void func_ov123_02069270(void);
@@ -30,7 +30,7 @@ s32 func_ov123_0206f014(s32 a) {
     if (buf == 0) {
         return 0;
     }
-    func_02010f74(&c, 0, 0x64);
+    MI_CpuFill8(&c, 0, 0x64);
     c.f40 = (s32) buf;
     c.f3c = 0xb68;
     c.f4c = (s32) (buf + 0xb68);

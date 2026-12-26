@@ -5,9 +5,9 @@ typedef struct Blk {
     s32 a[17];
 } Blk;
 
-void func_02010e50(s32, void *, s32);
-s16 func_0201a8f0(void);
-s32 func_0201b658(void *, void *, s32);
+void MIi_CpuClear16(s32, void *, s32);
+s16 WM_GetDispersionScanPeriod(void);
+s32 WM_Initialize(void *, void *, s32);
 s32 func_0201ad70(void *);
 s32 func_ov123_020be52c(void);
 extern Blk data_ov123_020d3b20;
@@ -16,8 +16,8 @@ extern void func_ov123_020be398(void);
 
 s32 func_ov123_020be56c(void) {
     u8 *b;
-    func_02010e50(0, data_ov123_020dfb8c + 0x1300, 0x348);
-    if (func_0201b658(data_ov123_020dfb8c, func_ov123_020be398, 3) != 2) {
+    MIi_CpuClear16(0, data_ov123_020dfb8c + 0x1300, 0x348);
+    if (WM_Initialize(data_ov123_020dfb8c, func_ov123_020be398, 3) != 2) {
         return 0;
     }
     do {
@@ -26,7 +26,7 @@ s32 func_ov123_020be56c(void) {
     } while (*(u16 *) (b + 0x168c) != 2);
     *(Blk *) (b + 0x1648)                   = data_ov123_020d3b20;
     *(void **) (b + 0x1648)                 = b + 0xf00;
-    *(s16 *) (data_ov123_020dfb8c + 0x1650) = func_0201a8f0();
+    *(s16 *) (data_ov123_020dfb8c + 0x1650) = WM_GetDispersionScanPeriod();
     if (func_ov123_020be52c() != 0) {
         return 1;
     }

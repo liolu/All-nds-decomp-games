@@ -1,7 +1,7 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-void func_0200df7c(void);
+void OS_YieldThread(void);
 s32 func_ov123_0206a314(void *, s32, s32);
 void func_ov123_0206a3a4(void *, s32, s32);
 s32 func_ov123_0206a860(void *, s32);
@@ -31,7 +31,7 @@ void func_ov123_0206a210(u8 *arg0, s32 arg1, s32 arg2) {
         func_ov123_0206a3a4(arg0, arg1, r);
         return;
     }
-    func_0200df7c();
+    OS_YieldThread();
     r = func_ov123_0206a860(arg0, arg1);
     if (r == 0) {
         return;

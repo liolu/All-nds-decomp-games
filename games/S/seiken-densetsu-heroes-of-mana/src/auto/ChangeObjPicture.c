@@ -79,7 +79,7 @@ void DeleteTexPalMap(s32, s32);
 void DeleteObjPalOne(u16, s32);
 Pat *getNewPattern(u16, s32);
 PalH *getNewPatternPalette(u16, s32);
-void func_0200f8d4(s32, s32, void *);
+void OS_FreeToHeap(s32, s32, void *);
 void *func_0200f948(s32, s32, s32);
 void SetUnitsGraYofs(Obj *);
 s32 SearchTexPalMap(s32);
@@ -109,7 +109,7 @@ void ChangeObjPicture(Obj *o, s32 pic) {
     }
     o->sz = *o->pat->p10;
     if (o->buf != 0) {
-        func_0200f8d4(0, -1, o->buf);
+        OS_FreeToHeap(0, -1, o->buf);
         o->buf = 0;
     }
     o->buf = func_0200f948(0, -1, o->sz + 0xc);

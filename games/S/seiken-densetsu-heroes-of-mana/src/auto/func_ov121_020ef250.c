@@ -10,7 +10,7 @@ typedef struct {
     u32 lo : 16;
     u32 hi : 16;
 } B;
-void func_02010e68(void *, void *, s32);
+void MIi_CpuCopy16(void *, void *, s32);
 s16 func_ov121_020ef228(void *);
 extern G data_ov121_020f0b60;
 extern u8 data_ov121_020f0bbc[];
@@ -18,7 +18,7 @@ extern u8 data_ov121_020f0bc0[];
 extern B data_ov121_020f1408;
 
 s32 func_ov121_020ef250(u8 *src) {
-    func_02010e68(src, data_ov121_020f0bbc, 0x5C);
+    MIi_CpuCopy16(src, data_ov121_020f0bbc, 0x5C);
     data_ov121_020f0b60.h  = func_ov121_020ef228(data_ov121_020f0bc0);
     data_ov121_020f1408.hi = *(u32 *) (src + 0x54) >> 16;
     data_ov121_020f0b60.f |= 2;

@@ -1,6 +1,6 @@
 /* compiler: 1.2/sp2p3 */
-extern int func_01ff8000;
-void func_0200e0b8(void *);
+extern int OS_IrqHandler;
+void OS_WakeupThread(void *);
 typedef struct {
     int a;
     int b;
@@ -8,7 +8,7 @@ typedef struct {
     int d;
 } S;
 void func_ov123_02064ea8(S *p) {
-    if (p->c != &func_01ff8000) {
+    if (p->c != &OS_IrqHandler) {
         return;
     }
     p->d = p->d - 1;
@@ -16,5 +16,5 @@ void func_ov123_02064ea8(S *p) {
         return;
     }
     p->c = 0;
-    func_0200e0b8(p);
+    OS_WakeupThread(p);
 }

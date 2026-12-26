@@ -9,7 +9,7 @@ typedef struct Effect {
 } Effect;
 
 extern u8 *data_ov000_0204d468;
-void func_0200f8d4(u32, s32, void *);
+void OS_FreeToHeap(u32, s32, void *);
 void func_ov004_020c70f0(s32);
 
 void StopAllAikyoEffect(void) {
@@ -26,12 +26,12 @@ void StopAllAikyoEffect(void) {
             *link = next;
         } else {
             if (e->buf != NULL) {
-                func_0200f8d4(0, -1, e->buf);
+                OS_FreeToHeap(0, -1, e->buf);
                 e->buf = NULL;
             }
             *link = e->next;
             if (e != NULL) {
-                func_0200f8d4(0, -1, e);
+                OS_FreeToHeap(0, -1, e);
             }
         }
         e = *link;

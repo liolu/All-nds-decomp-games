@@ -19,7 +19,7 @@ typedef struct T8 {
     T4s b;
 } T8;
 
-void func_0200ae54(s32, s32);
+void G2x_ChangeBlendBrightness_(s32, s32);
 s32 func_02008e78(s32, s32);
 void func_ov123_020c71f0(s32, s32);
 extern u8 data_ov123_020d3cc4[];
@@ -42,17 +42,17 @@ void func_ov123_020c5250(s32 a, B *b) {
         r = -r;
     }
     if (b == data_ov123_020dfbe0) {
-        func_0200ae54(0x04001050, r);
+        G2x_ChangeBlendBrightness_(0x04001050, r);
     } else {
-        func_0200ae54(0x04000050, r);
+        G2x_ChangeBlendBrightness_(0x04000050, r);
     }
     if (b->cnt < b->max) {
         return;
     }
     if (b == data_ov123_020dfbe0) {
-        func_0200ae54(0x04001050, sp.b.v[b->idx]);
+        G2x_ChangeBlendBrightness_(0x04001050, sp.b.v[b->idx]);
     } else {
-        func_0200ae54(0x04000050, sp.b.v[b->idx]);
+        G2x_ChangeBlendBrightness_(0x04000050, sp.b.v[b->idx]);
     }
     b->flag = 0;
     func_ov123_020c71f0(1, a);

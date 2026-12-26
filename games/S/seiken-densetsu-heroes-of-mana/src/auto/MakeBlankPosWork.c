@@ -41,9 +41,9 @@ typedef struct OB {
 } OB;
 
 extern void *func_0200f948(s32, s32, s32);
-extern void func_02010e50(s32, void *, s32);
-extern void func_02010e68(void *, void *, s32);
-extern void func_0200f8d4(s32, s32, void *);
+extern void MIi_CpuClear16(s32, void *, s32);
+extern void MIi_CpuCopy16(void *, void *, s32);
+extern void OS_FreeToHeap(s32, s32, void *);
 extern s32 SetNowDownId_a(s32, s32, s32);
 extern s32 SetNowDownId_i(s32, s32, s32);
 
@@ -65,9 +65,9 @@ s32 *MakeBlankPosWork(s32 x, s32 y) {
     u8 *base;
 
     g = func_0200f948(0, -1, 0x1e4);
-    func_02010e50(0, g, 0x1e4);
+    MIi_CpuClear16(0, g, 0x1e4);
     q = func_0200f948(0, -1, 0x3c8);
-    func_02010e50(0, q, 0x3c8);
+    MIi_CpuClear16(0, q, 0x3c8);
     q->x  = x;
     q->y  = y;
     q->id = SetNowDownId_i(x, y, SetNowDownId_a(x, y, -1));
@@ -123,7 +123,7 @@ s32 *MakeBlankPosWork(s32 x, s32 y) {
             }
         }
         if (n - 1 != 0) {
-            func_02010e68(q + 1, q, (n - 1) * 8);
+            MIi_CpuCopy16(q + 1, q, (n - 1) * 8);
         }
         n--;
         if (!((((m != 0xffffff) & ~1) == 0) && px == x && py == y)) {
@@ -142,7 +142,7 @@ s32 *MakeBlankPosWork(s32 x, s32 y) {
         }
     }
     if (q != 0) {
-        func_0200f8d4(0, -1, q);
+        OS_FreeToHeap(0, -1, q);
     }
     return g;
 }

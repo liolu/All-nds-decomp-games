@@ -7,7 +7,7 @@ typedef struct Node {
 } Node;
 extern u8 *data_ov000_0204d470;
 extern void DeleteNoAnimeObjOnlyOne(s32);
-extern void func_0200f8d4(u32, s32, void *);
+extern void OS_FreeToHeap(u32, s32, void *);
 void DeleteNameByNoAnimeObj(s32 i, s32 j) {
     Node *cur;
     Node *n;
@@ -20,7 +20,7 @@ void DeleteNameByNoAnimeObj(s32 i, s32 j) {
             n   = n->next;
             DeleteNoAnimeObjOnlyOne(cur->obj);
             if (cur != 0) {
-                func_0200f8d4(0, -1, cur);
+                OS_FreeToHeap(0, -1, cur);
             }
         } while (n != 0);
     }

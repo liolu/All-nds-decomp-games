@@ -11,10 +11,10 @@ asm void func_01ff83c0(void) {
     ldmia r0, {r4, r5, r6, r7, r8}
     stmfd sp!, {r4, r5, r6, r7, r8}
     ldr ip, [r0, #0x58]
-L_01ff83a4:
+L_01ff83e4:
     stmfd sp!, {ip}
     ldr r11, [r0, #0x54]
-L_01ff83ac:
+L_01ff83ec:
     stmfd sp!, {r11}
     stmia r0, {r4, r5, r6, r7, r8}
     ldr r8, [r0, #0x10]
@@ -72,7 +72,7 @@ L_01ff83ac:
     add r8, r8, #0x4
     ldmfd sp!, {r11}
     subs r11, r11, #0x10
-    bne L_01ff83ac
+    bne L_01ff83ec
     ldr r9, [r0, #0x54]
     add r4, r4, #0x1000
     mov r9, r9, asr #0x4
@@ -87,7 +87,7 @@ L_01ff83ac:
     sub r8, r8, r9, lsl #0x2
     ldmfd sp!, {ip}
     subs ip, ip, #0x10
-    bne L_01ff83a4
+    bne L_01ff83e4
     ldmfd sp!, {r4, r5, r6, r7, r8}
     stmia r0, {r4, r5, r6, r7, r8}
     ldr r2, [r0, #-0x24]

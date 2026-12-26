@@ -1,7 +1,7 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-M2C_UNK func_0200e138(M2C_UNK);                    /* extern */
+M2C_UNK OS_SleepThread(M2C_UNK);                    /* extern */
 extern void *data_ov000_0204d468;
 extern M2C_UNK data_ov003_020a8780;
 
@@ -12,7 +12,7 @@ loop_1:
     temp_r0 = (u32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0x20) << 0x13) >> 0x1F;
     if (temp_r0 == 0) {
         M2C_FIELD(data_ov000_0204d468, s32 *, 0x760) = (s32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0x760) & ~1);
-        func_0200e138(0);
+        OS_SleepThread(0);
         goto loop_1;
     }
     return temp_r0;

@@ -69,7 +69,7 @@ extern s32 func_02023c6c(char *a, char *b, s32 n);
 extern s32 *func_ov123_0207f648(void *a, s32 v);
 extern void *func_ov123_020954c4(s32 n);
 extern void func_ov123_02081f10(void *a, char *s);
-extern void *func_02023c00(void *p, s32 v, s32 n);
+extern void *memset(void *p, s32 v, s32 n);
 extern void func_ov123_02082400(void *d, char *s, s32 n);
 extern s32 func_ov123_0207a478(void *a, Pr p, void *m, void *b, s32 z);
 extern void func_ov123_0207dca8(void *a, void *b);
@@ -224,7 +224,7 @@ s32 func_ov123_0207a958(void *a, Msg *b, char *s) {
                     func_ov123_02081f10(a, data_ov123_020d5d98);
                     return 1;
                 }
-                func_02023c00(m, 0, 0x20);
+                memset(m, 0, 0x20);
                 m[1] = c->w1a0;
                 m[0] = 0;
                 func_ov123_02082400(m + 2, L.buf2, 0x15);

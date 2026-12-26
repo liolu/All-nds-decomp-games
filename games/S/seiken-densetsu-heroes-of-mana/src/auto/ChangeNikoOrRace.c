@@ -18,7 +18,7 @@ typedef struct {
 } G;
 extern G *data_ov000_0204d468;
 void deleteComObjByComno(void *, s32);
-void func_0200f8d4(s32, s32, s32);
+void OS_FreeToHeap(s32, s32, s32);
 void PutNikoCyanIcon(void);
 void PutUnitRaceIcon(void);
 void ResetObjPalMapX(u32, s32, s32);
@@ -33,7 +33,7 @@ void ChangeNikoOrRace(void) {
         if (data_ov000_0204d468->niko != 0) {
             deleteComObjByComno((u8 *) data_ov000_0204d468 + 0x78c, 0xffb1);
             if (data_ov000_0204d468->heap != 0) {
-                func_0200f8d4(0, -1, data_ov000_0204d468->heap);
+                OS_FreeToHeap(0, -1, data_ov000_0204d468->heap);
                 data_ov000_0204d468->heap = 0;
             }
             if (data_ov000_0204d468->pal != 0) {

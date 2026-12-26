@@ -13,7 +13,7 @@ extern B *data_ov000_0204d468;
 extern void PutTouchWaitIcon(s32, s32, s32);
 extern s32 GetTouchPanelStatus(void);
 extern void Ring_SoundEffect(s32);
-extern void func_0200e138(s32);
+extern void OS_SleepThread(s32);
 extern void deleteTouchWaitIcon(void);
 
 void WaitSyncTouchXY(s32 x, s32 y) {
@@ -23,7 +23,7 @@ void WaitSyncTouchXY(s32 x, s32 y) {
             Ring_SoundEffect(0x66);
             for (;;) {
                 data_ov000_0204d468->f760 &= ~1;
-                func_0200e138(0);
+                OS_SleepThread(0);
                 if (GetTouchPanelStatus() != 2) {
                     continue;
                 }
@@ -32,7 +32,7 @@ void WaitSyncTouchXY(s32 x, s32 y) {
             break;
         }
         data_ov000_0204d468->f760 &= ~1;
-        func_0200e138(0);
+        OS_SleepThread(0);
     }
     deleteTouchWaitIcon();
 }

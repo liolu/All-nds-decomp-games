@@ -1,9 +1,9 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
-extern void func_02009d38(s32);
-extern void func_02009cbc(s32);
+extern void GX_SetBankForSubBG(s32);
+extern void GX_SetBankForSubOBJ(s32);
 extern void func_020094cc(s32);
-extern void func_02009c30(s32);
+extern void GX_SetBankForSubBGExtPltt(s32);
 extern void InitOfAreaMap(void);
 extern void AreaMapRoll(void);
 extern void func_0200af18(s32 *, s32, s32, s32, s32);
@@ -11,13 +11,13 @@ extern u8 *data_ov000_0204d468;
 extern u8 *data_ov000_0204d46c;
 
 void BengineScreenSetUp(void) {
-    func_02009d38(4);
-    func_02009cbc(8);
+    GX_SetBankForSubBG(4);
+    GX_SetBankForSubOBJ(8);
     *(volatile s32 *) 0x04001000 = (*(volatile s32 *) 0x04001000 & 0xFFCFFFEF) | 0x200010;
     func_020094cc(3);
     *(u16 *) (data_ov000_0204d46c + 0x604) = 0x1c;
     *(volatile s32 *) 0x04001000 = (*(volatile s32 *) 0x04001000 & ~0x1F00) | (*(u16 *) (data_ov000_0204d46c + 0x604) << 8);
-    func_02009c30(0x80);
+    GX_SetBankForSubBGExtPltt(0x80);
     *(s32 *) (data_ov000_0204d468 + 0x480)            = 0x06204000;
     *(s32 *) (data_ov000_0204d468 + 0x484)            = 0x06210000;
     *(s32 *) (data_ov000_0204d468 + 0x488)            = 0x05000400;

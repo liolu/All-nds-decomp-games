@@ -10,7 +10,7 @@ typedef struct {
 extern Ship *data_ov109_020e54c0;
 void DeleteHelpInShip(void);
 u16 *ReadShipsCompFile(s32, s32, s32 *);
-void func_0200f8d4(s32, s32, void *);
+void OS_FreeToHeap(s32, s32, void *);
 void *getNameString(s32, s32, s32 *);
 void PutStringByObj(void *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 void PutHelpInShip(s32 a, s32 b) {
@@ -38,12 +38,12 @@ void PutHelpInShip(s32 a, s32 b) {
         src++;
     }
     if (base != 0) {
-        func_0200f8d4(0, -1, base);
+        OS_FreeToHeap(0, -1, base);
     }
     name = getNameString(a, b, &len);
     PutStringByObj(name, (s32) name + len, 0, 16, 0x88, 1, 0, 0, 0, 1, 0);
     if (name != 0) {
-        func_0200f8d4(0, -1, name);
+        OS_FreeToHeap(0, -1, name);
     }
     data_ov109_020e54c0->flags0 |= 0x10;
 }

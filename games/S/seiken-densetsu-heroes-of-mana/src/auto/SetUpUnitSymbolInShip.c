@@ -45,15 +45,15 @@ extern T3 *data_02038538;
 extern u8 *data_ov000_0204d468;
 
 void *func_0200f948(s32, s32, s32);
-void func_02010e50(s32, void *, s32);
+void MIi_CpuClear16(s32, void *, s32);
 void *ReadAnaFile(s32, void *, s32 *);
-void func_0200f8d4(s32, s32, void *);
+void OS_FreeToHeap(s32, s32, void *);
 s32 SearchCanUseObjPalNo(s32, s32);
-void func_02010e68(void *, void *, s32);
+void MIi_CpuCopy16(void *, void *, s32);
 void UpDownColor(void *, void *, s32);
-void func_0200efec(void);
-void func_0200c580(void *, s32, s32);
-void func_0200c518(void *, s32, s32);
+void DC_FlushAll(void);
+void GX_LoadOBJPltt(void *, s32, s32);
+void GXS_LoadOBJPltt(void *, s32, s32);
 Icon *SetStatusIcon(s32, s32, s32, s32, s32, s32, s32, void *, void *, s32);
 
 Icon *SetUpUnitSymbolInShip(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g) {
@@ -68,7 +68,7 @@ Icon *SetUpUnitSymbolInShip(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g) {
     Ho *ho;
 
     t = func_0200f948(0, -1, 0x10);
-    func_02010e50(0, t, 0x10);
+    MIi_CpuClear16(0, t, 0x10);
     t->f8 &= ~1;
     t->wc = *(void **) (data_ov000_0204d468 + 0x4D4);
     q.a   = 6;
@@ -84,15 +84,15 @@ Icon *SetUpUnitSymbolInShip(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g) {
     t->w4 = ReadAnaFile(4, &q, &sz);
     if (t->w0 == NULL || t->w4 == NULL) {
         if (t->w0 != NULL) {
-            func_0200f8d4(0, -1, t->w0);
+            OS_FreeToHeap(0, -1, t->w0);
             t->w0 = NULL;
         }
         if (t->w4 != NULL) {
-            func_0200f8d4(0, -1, t->w4);
+            OS_FreeToHeap(0, -1, t->w4);
             t->w4 = NULL;
         }
         if (t != NULL) {
-            func_0200f8d4(0, -1, t);
+            OS_FreeToHeap(0, -1, t);
         }
         return NULL;
     }
@@ -104,13 +104,13 @@ Icon *SetUpUnitSymbolInShip(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g) {
     if (ff != 0) {
         UpDownColor(t->w4, t->w4, g);
     }
-    func_0200efec();
+    DC_FlushAll();
     if (d == 0) {
-        func_0200c580(t->w4, pal * 32, 0x20);
+        GX_LoadOBJPltt(t->w4, pal * 32, 0x20);
     } else {
-        func_0200c518(t->w4, pal * 32, 0x20);
+        GXS_LoadOBJPltt(t->w4, pal * 32, 0x20);
     }
-    func_02010e68(t->w4, data_ov000_0204d46c + 0x368 + off + (pal << 5), 0x20);
+    MIi_CpuCopy16(t->w4, data_ov000_0204d46c + 0x368 + off + (pal << 5), 0x20);
     ic = SetStatusIcon(a, 0, b, c, pal, 0, 0, data_ov109_020e54c0 + 0x3C, t->w0, d);
     ic->w &= ~0x200000;
     *(Tb **) (data_ov000_0204d468 + 0x4D4) = t;

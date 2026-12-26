@@ -20,8 +20,8 @@ extern KindTbl *data_ov000_0204d468;
 extern u8 data_ov003_020a3a4c[];
 
 void *func_0200f948(u32, s32, s32);
-void func_02010e50(s16, void *, s32);
-void func_0200f8d4(u32, s32, void *);
+void MIi_CpuClear16(s16, void *, s32);
+void OS_FreeToHeap(u32, s32, void *);
 s32 GetRnd(void);
 
 s32 DecideMakeUnitType(Maker *arg0, UnitList *arg1) {
@@ -41,7 +41,7 @@ s32 DecideMakeUnitType(Maker *arg0, UnitList *arg1) {
         return 0;
     }
     buf = func_0200f948(0, -1, 0x20);
-    func_02010e50(0, buf, 0x20);
+    MIi_CpuClear16(0, buf, 0x20);
     n = 0;
     for (i = 0; i < arg1->count; i++) {
         id = arg1->ids[i];
@@ -53,7 +53,7 @@ s32 DecideMakeUnitType(Maker *arg0, UnitList *arg1) {
     }
     if (n == 0) {
         if (buf != 0) {
-            func_0200f8d4(0, -1, buf);
+            OS_FreeToHeap(0, -1, buf);
         }
         return 0;
     }
@@ -86,7 +86,7 @@ s32 DecideMakeUnitType(Maker *arg0, UnitList *arg1) {
         pick = last;
     }
     if (buf != 0) {
-        func_0200f8d4(0, -1, buf);
+        OS_FreeToHeap(0, -1, buf);
     }
     return pick;
 }

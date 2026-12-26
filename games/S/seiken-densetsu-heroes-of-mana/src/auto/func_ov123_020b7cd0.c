@@ -1,10 +1,10 @@
 #include "m2c.h"
 
-void func_02010f74(u8 *, s32, s32);
+void MI_CpuFill8(u8 *, s32, s32);
 void func_ov123_020b77e0(u8 *, s32);
 void func_ov123_020b7868(u8 *, s32);
 u8 *func_ov123_020bf244(void);
-void func_02023c00(u8 *, s32, s32);
+void memset(u8 *, s32, s32);
 
 typedef struct {
     u8 lo : 2;
@@ -37,8 +37,8 @@ void func_ov123_020b7cd0(u32 which, s32 arg1) {
             if (((Bits *) (o + 0xE6))->mid == 1) {
                 n = n / 2;
             }
-            func_02010f74(buf, 0, 0x21);
-            func_02023c00(buf, 0x2A, n);
+            MI_CpuFill8(buf, 0, 0x21);
+            memset(buf, 0x2A, n);
             func_ov123_020b7868(buf, arg1);
             return;
         case 3:

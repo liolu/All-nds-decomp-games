@@ -8,7 +8,7 @@ typedef struct {
 
 extern s32 GetTakasaXZ(s32, s32, s32);
 extern void objZahyou2ScreenZahyou(s32 *);
-extern void func_0200b644(s32, s32);
+extern void G3_RotY(s32, s32);
 extern void setMaskShadow(void);
 extern void putBoxArrow(void);
 extern void setShadowPol(s32, u16);
@@ -46,14 +46,14 @@ void PutOneGridPol(s32 x, s32 y, s32 pal, s32 rot, s32 e) {
             case 0:
                 break;
             case 1:
-                func_0200b644(0, -0x1000);
+                G3_RotY(0, -0x1000);
                 break;
             case 2:
-                func_0200b644(-0x1000, 0);
+                G3_RotY(-0x1000, 0);
                 break;
             case 3:
             default:
-                func_0200b644(0x1000, 0);
+                G3_RotY(0x1000, 0);
                 break;
         }
         setMaskShadow();

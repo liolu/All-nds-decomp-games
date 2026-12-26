@@ -3,3 +3,4 @@
 
 u32 data_ov123_020dcc24[1];
 u32 data_ov123_020dcc28[32];
+u32 data_ov123_020dcca8[64];

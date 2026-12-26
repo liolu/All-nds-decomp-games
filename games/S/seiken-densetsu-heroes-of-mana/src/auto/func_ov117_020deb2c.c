@@ -6,8 +6,8 @@ typedef struct {
     u16 valid;
 } TP;
 void func_ov117_020dea80(void);
-void func_0201677c(void);
-s32 func_020166fc(TP *);
+void TP_RequestSamplingAsync(void);
+s32 TP_WaitCalibratedResult(TP *);
 void func_020037e8(s32);
 void func_ov117_020deb2c(s32 wait) {
     TP t;
@@ -15,8 +15,8 @@ void func_ov117_020deb2c(s32 wait) {
     for (;;) {
         func_ov117_020dea80();
         do {
-            func_0201677c();
-        } while (func_020166fc(&t) != 0);
+            TP_RequestSamplingAsync();
+        } while (TP_WaitCalibratedResult(&t) != 0);
         if (t.touch != 1) {
             break;
         }
@@ -29,8 +29,8 @@ void func_ov117_020deb2c(s32 wait) {
     for (;;) {
         func_ov117_020dea80();
         do {
-            func_0201677c();
-        } while (func_020166fc(&t) != 0);
+            TP_RequestSamplingAsync();
+        } while (TP_WaitCalibratedResult(&t) != 0);
         if (t.touch == 1 && t.valid == 0) {
             func_020037e8(0x66);
             return;

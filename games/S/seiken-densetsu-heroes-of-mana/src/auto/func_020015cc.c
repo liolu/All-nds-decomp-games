@@ -84,7 +84,7 @@ typedef struct {
     Sd *sd;
 } G2;
 
-void func_02010e50(s16, void *, s32);
+void MIi_CpuClear16(s16, void *, s32);
 void func_02002304(s32, s32);
 
 extern G2 *data_02038538;
@@ -99,7 +99,7 @@ void func_020015cc(void) {
 
     p = data_02038538->sd + 1;
     for (j = 1; j < 4; j++, p++) {
-        func_02010e50(0, p, 0x2d0);
+        MIi_CpuClear16(0, p, 0x2d0);
         p->f16 = 1;
         p->lo2 = j;
         p->g17 = 0;
@@ -123,7 +123,7 @@ void func_020015cc(void) {
         if (u->f0 != 0) {
             if (u->m != 0 || (data_02038538->w20 <= u->key && u->key != 0x3c)) {
                 func_02002304(u->m, i);
-                func_02010e50(0, &data_02038538->units[i], 0x34);
+                MIi_CpuClear16(0, &data_02038538->units[i], 0x34);
             } else {
                 u->h10 = u->h12;
                 u->c11 = 0;
@@ -134,8 +134,8 @@ void func_020015cc(void) {
                 u->f13 = 0;
                 u->f5  = 1;
                 u->fld = data_02038538->rows[u->key].v;
-                func_02010e50(0, (u8 *) u + 0x1c, 4);
-                func_02010e50(0, (u8 *) u + 0x20, 4);
+                MIi_CpuClear16(0, (u8 *) u + 0x1c, 4);
+                MIi_CpuClear16(0, (u8 *) u + 0x20, 4);
             }
         }
     }
@@ -144,7 +144,7 @@ void func_020015cc(void) {
         p->b7[i].v = 0x7f;
     }
     for (i = 0; i < 9; i++) {
-        func_02010e50(0, &p->rec[i], 8);
+        MIi_CpuClear16(0, &p->rec[i], 8);
         p->rec[i].mode = 0;
     }
     h = p->hh;

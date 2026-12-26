@@ -3,8 +3,8 @@
 
 s32 func_ov123_020724c0(u8 a, u8 b);
 u32 func_ov123_020724d0(u8 *a, s32 b, s32 c);
-void func_02011008(u8 *src, u8 *dst, u32 n);
-void func_02010f74(u8 *dst, u8 v, u32 n);
+void MI_CpuCopy8(u8 *src, u8 *dst, u32 n);
+void MI_CpuFill8(u8 *dst, u8 v, u32 n);
 
 void func_ov123_020723e8(u8 *dst, u8 *src) {
     s32 n;
@@ -26,10 +26,10 @@ void func_ov123_020723e8(u8 *dst, u8 *src) {
     dst[0x30]             = 0;
     src                   = src + ((n + 8) + m);
     if (n2 >= 0x20) {
-        func_02011008(src, dst + 0x34, 0x20);
+        MI_CpuCopy8(src, dst + 0x34, 0x20);
     } else {
-        func_02010f74(dst + 0x34, 0, 0x20 - n2);
-        func_02011008(src, dst + 0x54 - n2, n2);
+        MI_CpuFill8(dst + 0x34, 0, 0x20 - n2);
+        MI_CpuCopy8(src, dst + 0x54 - n2, n2);
     }
     dst[0x455] = 1;
 }

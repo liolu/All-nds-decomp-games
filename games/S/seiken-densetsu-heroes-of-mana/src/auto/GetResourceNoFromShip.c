@@ -33,7 +33,7 @@ extern O data_ov003_020acb90[];
 O *GetShipAooSt(s32);
 s32 checkCanSeeUnitByUser(O *);
 s32 CheckAreaMapMaskForEnemy(s32, s32);
-s32 func_02008fd4(s32);
+s32 FX_Sqrt(s32);
 s32 GetResourceNoFromShip(O *self, s32 t1, s32 t2) {
     O *o = data_ov003_020acb90;
     O *ship;
@@ -55,9 +55,9 @@ s32 GetResourceNoFromShip(O *self, s32 t1, s32 t2) {
                 r = CheckAreaMapMaskForEnemy(((s8 *) o)[0x60], ((s8 *) o)[0x61]);
             }
             if (r == 1) {
-                d = func_02008fd4((((s8 *) o)[0x60] - ((s8 *) ship)[0x60]) * (((s8 *) o)[0x60] - ((s8 *) ship)[0x60]) +
-                                      (((s8 *) o)[0x61] - ((s8 *) ship)[0x61]) * (((s8 *) o)[0x61] - ((s8 *) ship)[0x61])
-                                  << 12);
+                d = FX_Sqrt((((s8 *) o)[0x60] - ((s8 *) ship)[0x60]) * (((s8 *) o)[0x60] - ((s8 *) ship)[0x60]) +
+                                (((s8 *) o)[0x61] - ((s8 *) ship)[0x61]) * (((s8 *) o)[0x61] - ((s8 *) ship)[0x61])
+                            << 12);
                 if ((o->f70 & ship->f6c) == 0) {
                     d += 0x64000;
                 }

@@ -9,7 +9,7 @@ typedef struct MW {
     void *p3c;
 } MW;
 void ClearPolWorkOnMDA(MW *);
-void func_0200f8d4(u32, s32, void *);
+void OS_FreeToHeap(u32, s32, void *);
 void ModelWorkReleaseAllSub(MW **pp) {
     MW *m;
     if (*pp != 0) {
@@ -19,16 +19,16 @@ void ModelWorkReleaseAllSub(MW **pp) {
         m = *pp;
         ClearPolWorkOnMDA(m);
         if (m->p3c != 0) {
-            func_0200f8d4(0, -1, m->p3c);
+            OS_FreeToHeap(0, -1, m->p3c);
             m->p3c = 0;
         }
         if (m->p34 != 0) {
-            func_0200f8d4(0, -1, m->p34);
+            OS_FreeToHeap(0, -1, m->p34);
             m->p34 = 0;
         }
         *pp = m->next;
         if (m != 0) {
-            func_0200f8d4(0, -1, m);
+            OS_FreeToHeap(0, -1, m);
         }
     }
 }

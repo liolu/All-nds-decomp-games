@@ -85,7 +85,7 @@ typedef struct {
 Ship *GetShipAooSt(s32);
 s32 CheckCanTargetting(Ent *);
 s32 CheckEfTakasa(Ent *, Ent *, s32);
-s32 func_02008fd4(s32);
+s32 FX_Sqrt(s32);
 
 extern G *data_ov000_0204d468;
 extern Ent data_ov003_020acb90[];
@@ -188,7 +188,7 @@ s32 is_thereEnemy(Ent *o, s32 flag) {
         }
         dy = ((y1 - y0) << 8) / 0x4000;
         dz = ((e->z - o->z) << 8) / 0x4000;
-        d  = func_02008fd4(dx * dx + dy * dy + dz * dz);
+        d  = FX_Sqrt(dx * dx + dy * dy + dz * dz);
         if (d <= lim) {
             if (bd > d) {
                 bd   = d;

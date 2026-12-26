@@ -13,7 +13,7 @@ typedef struct {
     u32 b : 3;
 } Gs;
 
-extern void func_02010e68(void *, void *, s32);
+extern void MIi_CpuCopy16(void *, void *, s32);
 extern void SetTrsDataForEtc(void *, s32);
 extern void SetTrsObjCommand(s32, s32, s32, s32);
 extern Gs *data_ov000_0204d468;
@@ -25,7 +25,7 @@ void changeParamVS(u32 n) {
 
     if (data_ov000_0204d468->f27 == 0) {
         pk.lo = 9;
-        func_02010e68(&data_ov003_020b11cc, pk.rest, 0x48);
+        MIi_CpuCopy16(&data_ov003_020b11cc, pk.rest, 0x48);
         SetTrsDataForEtc(&pk, 0x4C);
         return;
     }

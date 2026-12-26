@@ -7,16 +7,16 @@ typedef struct N {
     u32 flag : 1;
     struct N *next;
 } N;
-void func_0200f8d4(int, int, void *);
+void OS_FreeToHeap(int, int, void *);
 void ReleaseExtObjPaletteTransSub(N *n) {
     if (n != 0) {
         ReleaseExtObjPaletteTransSub(n->next);
         if (n->flag != 0 && n->mem != 0) {
-            func_0200f8d4(0, -1, n->mem);
+            OS_FreeToHeap(0, -1, n->mem);
             n->mem = 0;
         }
         if (n != 0) {
-            func_0200f8d4(0, -1, n);
+            OS_FreeToHeap(0, -1, n);
         }
     }
 }

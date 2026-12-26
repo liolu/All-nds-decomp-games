@@ -26,7 +26,7 @@ typedef struct A {
     S *s;
 } A;
 
-void func_02011008(void *, void *, s32);
+void MI_CpuCopy8(void *, void *, s32);
 void func_ov123_02068834(u8 *, s32, s32, s32, A *);
 void func_ov123_02071054(void *, s32);
 void func_ov123_020715b8(S *, u8 *, s32);
@@ -73,10 +73,10 @@ u8 func_ov123_02070d68(A *arg0) {
     p[3]   = 0x46;
     p[4]   = 3;
     p[5]   = 0;
-    func_02011008(s->rnd, p + 6, 0x20);
+    MI_CpuCopy8(s->rnd, p + 6, 0x20);
     p[0x26] = 0x20;
     if (s->b30 != 0) {
-        func_02011008(s->sid, p + 0x27, 0x20);
+        MI_CpuCopy8(s->sid, p + 0x27, 0x20);
         s->b31 = 1;
         p      = p + 0x47;
     } else {
@@ -88,7 +88,7 @@ u8 func_ov123_02070d68(A *arg0) {
         e       = p + 0x46;
         p       = p + 0x47;
         *e      = c;
-        func_02011008(p - 0x20, s->sid, 0x20);
+        MI_CpuCopy8(p - 0x20, s->sid, 0x20);
         data_ov123_020dc0cc += 1;
         s->b31 = 0;
     }
@@ -107,7 +107,7 @@ u8 func_ov123_02070d68(A *arg0) {
             *p++ = len >> 16;
             *p++ = len >> 8;
             *p++ = len;
-            func_02011008(blob->data, p, len);
+            MI_CpuCopy8(blob->data, p, len);
             p += len;
         }
         *p++ = 0xE;

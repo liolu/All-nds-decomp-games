@@ -1,7 +1,6 @@
-#include "m2c.h"
-u16 *func_ov120_020e83f0(s32, s32, s32, s32, s32, s32, s32);
-void func_ov120_020e8584(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
-    u16 *p                     = func_ov120_020e83f0(a0, a1, a2, a3, a4, a5, a6);
-    p[0]                       = 0xC395;
-    *(u16 *) ((u8 *) p + 0x40) = 0xC3B5;
+extern unsigned short *func_ov120_020e83f0(int, int, int, int, int, int, int);
+void func_ov120_020e8584(int a, int b, int c, int d, int e, int f, int g) {
+    unsigned short *p = func_ov120_020e83f0(a, b, c, d, e, f, g);
+    p[0]              = 0xC395;
+    p[0x20]           = 0xC3B5;
 }

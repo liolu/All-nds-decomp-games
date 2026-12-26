@@ -3,7 +3,7 @@
 
 s32 func_02010560(void);
 void func_02010574(s32);
-void func_02011008(void *, void *, u32);
+void MI_CpuCopy8(void *, void *, u32);
 extern void *data_ov123_020dfba8;
 
 s32 func_ov123_020c1428(s32 arg0) {
@@ -19,7 +19,7 @@ s32 func_ov123_020c1428(s32 arg0) {
         func_02010574(r5);
         return 0;
     }
-    func_02011008(p, buf, 0xE);
+    MI_CpuCopy8(p, buf, 0xE);
     func_02010574(r5);
     if ((buf[2] & mask) != 0) {
         return 2;

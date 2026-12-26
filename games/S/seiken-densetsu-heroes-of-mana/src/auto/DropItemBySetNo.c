@@ -3,7 +3,7 @@
 
 extern s32 ReadAnaFile(s32, s32 *, s32 *);
 extern void DropItemBySetNoOne(s32, s32);
-extern void func_0200f8d4(s32, s32, s32);
+extern void OS_FreeToHeap(s32, s32, s32);
 extern void func_02010910(void);
 
 void DropItemBySetNo(s32 setno) {
@@ -21,7 +21,7 @@ void DropItemBySetNo(s32 setno) {
     if (r != 0) {
         DropItemBySetNoOne(r, setno);
         if (r != 0) {
-            func_0200f8d4(0, -1, r);
+            OS_FreeToHeap(0, -1, r);
         }
     } else {
         func_02010910();

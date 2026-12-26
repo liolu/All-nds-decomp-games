@@ -16,7 +16,7 @@ struct Obj {
     Obj *next;
 };
 void ResetVramMapX(int, int, int);
-void func_0200f8d4(int, int, void *);
+void OS_FreeToHeap(int, int, void *);
 void DeleteNoAnimeObjOnlyOneSub(Obj **head, Obj *target) {
     Obj *cur = *head;
     if (cur != 0) {
@@ -26,7 +26,7 @@ void DeleteNoAnimeObjOnlyOneSub(Obj **head, Obj *target) {
                 ResetVramMapX(target->x, target->y, target->b0);
             }
             if (target != 0) {
-                func_0200f8d4(0, -1, target);
+                OS_FreeToHeap(0, -1, target);
             }
         } else if (cur->next != 0) {
             DeleteNoAnimeObjOnlyOneSub(&cur->next, target);

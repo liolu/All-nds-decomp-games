@@ -1,5 +1,5 @@
 /* compiler: 2.0/sp1p5 -profile */
-extern void func_0200f8d4(int, int);
+extern void OS_FreeToHeap(int, int);
 extern int deleteComObjByComnoRect(void *, int, int);
 extern unsigned short *ReadShipsCompFile(int, int, unsigned int *);
 extern void *data_ov109_020e54c0;
@@ -30,7 +30,7 @@ int DeleteIconListWinInShip(void) {
             } while (i < (int) sp0 / 2);
         }
         if (base != 0) {
-            func_0200f8d4(0, -1);
+            OS_FreeToHeap(0, -1);
         }
         return deleteComObjByComnoRect((unsigned char *) data_ov109_020e54c0 + 0x3C, 0xFF05, 0xFF31);
     }

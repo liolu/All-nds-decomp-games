@@ -27,7 +27,7 @@ typedef struct A {
 
 s32 func_ov111_020dd3f4(A *, s32, s32, s32);
 void func_01ff8310(s32, s32, s32);
-void func_02010adc(s32);
+void MI_WaitDma(s32);
 
 void func_ov111_020dd518(A *a, s32 idx, s32 arg2) {
     s32 i;
@@ -44,7 +44,7 @@ void func_ov111_020dd518(A *a, s32 idx, s32 arg2) {
             do {
                 if (func_ov111_020dd3f4(a, a->f48[j], arg2, n->f0) == 1) {
                     func_01ff8310(3, a->f30[a->f48[k]].a, a->f30[a->f48[k]].b);
-                    func_02010adc(3);
+                    MI_WaitDma(3);
                 }
                 i++;
                 j += 2;

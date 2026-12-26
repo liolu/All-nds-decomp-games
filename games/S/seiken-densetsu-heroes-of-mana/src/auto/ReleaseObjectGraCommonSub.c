@@ -11,7 +11,7 @@ typedef struct Gra {
 } Gra;
 
 extern void ResetObjPalMapX(s32, s32, s32);
-extern void func_0200f8d4(s32, s32, void *);
+extern void OS_FreeToHeap(s32, s32, void *);
 
 void ReleaseObjectGraCommonSub(Gra *arg0) {
     s32 i;
@@ -27,14 +27,14 @@ void ReleaseObjectGraCommonSub(Gra *arg0) {
         }
     }
     if (arg0->f0 != 0) {
-        func_0200f8d4(0, -1, arg0->f0);
+        OS_FreeToHeap(0, -1, arg0->f0);
         arg0->f0 = 0;
     }
     if (arg0->f4 != 0) {
-        func_0200f8d4(0, -1, arg0->f4);
+        OS_FreeToHeap(0, -1, arg0->f4);
         arg0->f4 = 0;
     }
     if (arg0 != 0) {
-        func_0200f8d4(0, -1, arg0);
+        OS_FreeToHeap(0, -1, arg0);
     }
 }

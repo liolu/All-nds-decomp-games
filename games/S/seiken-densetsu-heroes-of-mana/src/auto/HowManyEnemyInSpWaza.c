@@ -20,7 +20,7 @@ typedef struct U {
 } U;
 extern Tbl *data_02038538;
 void *GetUnitForAttack(U *, s32, s32 *, s32 *, s32, s32);
-void func_0200f8d4(s32, s32, void *);
+void OS_FreeToHeap(s32, s32, void *);
 
 s32 HowManyEnemyInSpWaza(U *u) {
     s32 cnt;
@@ -34,7 +34,7 @@ s32 HowManyEnemyInSpWaza(U *u) {
     }
     r = GetUnitForAttack(u, u->id, &cnt, &other, 1, data_02038538->ents[u->id].cls);
     if (r != 0) {
-        func_0200f8d4(0, -1, r);
+        OS_FreeToHeap(0, -1, r);
     }
     return cnt;
 }

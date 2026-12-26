@@ -9,12 +9,12 @@ typedef struct {
     s32 len;
     u16 nick[10];
 } Out;
-void func_020106b8(void *);
+void OS_GetOwnerInfo(void *);
 void func_ov123_020ce0a0(Out *dst) {
     Out out;
     Info info;
     s32 i;
-    func_020106b8(&info);
+    OS_GetOwnerInfo(&info);
     out.len = info.len;
     for (i = 0; i < out.len; i++) {
         out.nick[i] = info.nick[i];

@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK func_02031a80();
+M2C_UNK func_02031a80();                            /* extern */
 
 s32 func_ov004_020bbdcc(s32 arg0) {
     func_02031a80();

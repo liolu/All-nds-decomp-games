@@ -1,7 +1,7 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-M2C_UNK func_0200f8d4(M2C_UNK, M2C_UNK, void *);            /* extern */
+M2C_UNK OS_FreeToHeap(M2C_UNK, M2C_UNK, void *);            /* extern */
 M2C_UNK ReleaseShipInPara();                      /* extern */
 M2C_UNK deleteObjCharDataInVBlank();                      /* extern */
 M2C_UNK ReleaseObjWork();                      /* extern */
@@ -21,13 +21,13 @@ extern M2C_UNK data_ov003_020a5ff4;
 
 void ReleaseWorkForMapChange(void) {
     if (M2C_FIELD(data_ov000_0204d468, s32 *, 0x784) != 0) {
-        func_0200f8d4(0, -1, M2C_FIELD(data_ov000_0204d468, s32 *, 0x784));
+        OS_FreeToHeap(0, -1, M2C_FIELD(data_ov000_0204d468, s32 *, 0x784));
         M2C_FIELD(data_ov000_0204d468, s32 *, 0x784) = 0;
     }
     ReleaseKaoGraCommon();
     ReleaseObjWork();
     if (M2C_FIELD(data_ov000_0204d468, s32 *, 0x2EC) != 0) {
-        func_0200f8d4(0, -1, M2C_FIELD(data_ov000_0204d468, s32 *, 0x2EC));
+        OS_FreeToHeap(0, -1, M2C_FIELD(data_ov000_0204d468, s32 *, 0x2EC));
         M2C_FIELD(data_ov000_0204d468, s32 *, 0x2EC) = 0;
     }
     ReleaseShipInPara();

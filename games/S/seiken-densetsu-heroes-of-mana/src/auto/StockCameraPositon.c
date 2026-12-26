@@ -1,7 +1,7 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-extern void func_02010e68(void *, void *, s32);
+extern void MIi_CpuCopy16(void *, void *, s32);
 
 typedef struct {
     u32 pad0[5];
@@ -50,6 +50,6 @@ void StockCameraPositon(void) {
     data_ov000_0204d468->w228 = data_ov000_0204d468->w1e0;
     data_ov000_0204d468->w22c = data_ov000_0204d468->w1e4;
     data_ov000_0204d468->w230 = data_ov000_0204d468->w1e8;
-    func_02010e68(data_ov000_0204d468->v1b4, data_ov000_0204d468->v234, 12);
+    MIi_CpuCopy16(data_ov000_0204d468->v1b4, data_ov000_0204d468->v234, 12);
     ((H *) data_ov000_0204d468)->g = ((H *) data_ov000_0204d468)->f;
 }

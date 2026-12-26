@@ -22,7 +22,7 @@ asm void func_01ffbbf4(void) {
     ldmia sp, {r11}
     add r4, r4, r9
     add r5, r5, r9
-L_01ffbc04:
+L_01ffbc44:
     ldrb r9, [r4], #0x100
     ldrb r10, [r4, #-0xff]
     adds r9, r9, r8, lsl #0x1
@@ -48,7 +48,7 @@ L_01ffbc04:
     add r9, r9, r10, lsl #0x18
     str r9, [r5], #0x100
     subs r11, r11, #0x1
-    bne L_01ffbc04
+    bne L_01ffbc44
     ldr r4, [r0, #-0x1c]
     ldr r5, [r0, #-0x4]
     add r4, r4, ip
@@ -57,7 +57,7 @@ L_01ffbc04:
     add r4, r4, r9
     add r5, r5, r9
     mov r11, r11, lsr #0x1
-L_01ffbc8c:
+L_01ffbccc:
     ldrh r8, [r4, #0x0]
     ldrh r10, [r4, #0x2]
     add r4, r4, #0x100
@@ -86,7 +86,7 @@ L_01ffbc8c:
     orr r9, r9, r10, lsl #0x18
     str r9, [r5], #0x100
     subs r11, r11, #0x1
-    bne L_01ffbc8c
+    bne L_01ffbccc
     ldmfd sp!, {r11, ip, pc}
 }
 // clang-format on

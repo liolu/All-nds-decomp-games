@@ -15,14 +15,14 @@ typedef struct {
     u32 f88;
     u32 f8c;
 } S;
-extern S *data_020394c0;
-extern void func_02010e98(void *, void *, s32);
+extern S *sCurrent;
+extern void MIi_CpuCopy32(void *, void *, s32);
 
 void func_0200524c(S *s, u8 *base) {
     u32 i;
     u8 *q;
     u32 v;
-    func_02010e98(base, s, 0x30);
+    MIi_CpuCopy32(base, s, 0x30);
     s->f8c = s->off18 == 0 ? 0 : (u32) (base + s->off18);
     s->t84 = s->off20 == 0 ? 0 : base + s->off20;
     s->f88 = s->off10 == 0 ? 0 : (u32) (base + s->off10);
@@ -41,6 +41,6 @@ void func_0200524c(S *s, u8 *base) {
             o += 16;
         } while (i < *(u32 *) (q + 8));
     }
-    s->f30        = 0;
-    data_020394c0 = s;
+    s->f30   = 0;
+    sCurrent = s;
 }

@@ -4,14 +4,14 @@ s32 func_ov123_02068834(void *, s32, void *, s32, void *);
 void func_ov123_0206b160(void *, s32, void *);
 void func_ov123_0206b2a0(void *, s32, void *);
 s32 func_ov123_02070054(void *, s32, void *, s32, void *);
-extern u8 data_0203a44c[];
+extern u8 OSi_ThreadInfo[];
 extern u8 data_ov123_020da6a4;
 s32 func_ov123_02068748(void *arg0, s32 arg1, void *arg2, s32 arg3) {
     s32 var_r0;
     u8 temp_ip;
     u8 *temp_r4;
 
-    temp_r4 = *(u8 **) (*(u8 **) (data_0203a44c + 4) + 0xA4);
+    temp_r4 = *(u8 **) (*(u8 **) (OSi_ThreadInfo + 4) + 0xA4);
     if (temp_r4 != NULL) {
         temp_ip = temp_r4[8];
         if (temp_ip == 0xA) {

@@ -18,8 +18,8 @@ extern Gt data_ov113_020df944;
 s32 func_02016988(void *);
 void func_02016840(void *);
 void func_ov113_020dd434(void);
-void func_0201677c(void);
-s32 func_020166fc(u16 *);
+void TP_RequestSamplingAsync(void);
+s32 TP_WaitCalibratedResult(u16 *);
 u32 func_ov113_020ddc60(u16, u16, s32, s32, u32, u32);
 void func_020037e8(s32);
 s32 func_ov113_020dd4e0(u32);
@@ -34,8 +34,8 @@ u32 func_ov113_020dd5b8(void) {
     for (;;) {
         func_ov113_020dd434();
         do {
-            func_0201677c();
-        } while (func_020166fc(tp) != 0);
+            TP_RequestSamplingAsync();
+        } while (TP_WaitCalibratedResult(tp) != 0);
         if (data_ov113_020df944.f14 != 0) {
             return 0;
         }

@@ -17,7 +17,7 @@ typedef struct F {
 s32 func_ov123_0206f234(void);
 s32 func_020105c4(void);
 s32 func_0200ee18(void *);
-void func_0200ef44(void *);
+void OS_LockMutex(void *);
 void func_0200eed4(void *);
 s32 func_ov123_0206ded8(F *, s32, s32, s32, s32, s32, s32);
 
@@ -63,7 +63,7 @@ s32 func_ov123_0206df80(F *f, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
             return -6;
         }
     } else {
-        func_0200ef44(r5 + 0xe0);
+        OS_LockMutex(r5 + 0xe0);
     }
     res = func_ov123_0206ded8(f, a1, a2, a3, a4, r4, a5);
     func_0200eed4(r5 + 0xe0);

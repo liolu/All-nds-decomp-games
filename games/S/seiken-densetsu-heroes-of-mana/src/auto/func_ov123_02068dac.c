@@ -9,7 +9,7 @@ typedef struct {
 } Q;
 s32 func_02010560(void);
 void func_02010574(s32);
-void func_0200e138(s32);
+void OS_SleepThread(s32);
 
 s32 func_ov123_02068dac(s32 *out, Q *q) {
     s32 v;
@@ -18,7 +18,7 @@ s32 func_ov123_02068dac(s32 *out, Q *q) {
     if (v == 0) {
         do {
             q->f4 = 3;
-            func_0200e138(0);
+            OS_SleepThread(0);
             v = q->f44;
         } while (v == 0);
     }

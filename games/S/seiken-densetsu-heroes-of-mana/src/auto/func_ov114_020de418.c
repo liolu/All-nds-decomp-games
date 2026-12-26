@@ -1,13 +1,14 @@
+/* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
 void *func_0200ae20(void);
 void func_0200ab60(void);
 void *func_0200ae00(void);
 void func_0200ab40(void);
-void *func_0200ad20(void);
-void *func_0200aa94(void);
-void *func_0200aca0(void);
-void *func_0200aa4c(void);
+void *G2_GetBG2ScrPtr(void);
+void *G2_GetBG2CharPtr(void);
+void *G2S_GetBG2ScrPtr(void);
+void *G2S_GetBG2CharPtr(void);
 
 void func_ov114_020de418(s32 x, s32 y, s32 w, s32 h, s32 fill, s32 flags) {
     s32 v;
@@ -29,11 +30,11 @@ void func_ov114_020de418(s32 x, s32 y, s32 w, s32 h, s32 fill, s32 flags) {
         }
     } else {
         if ((flags & 1) == 0) {
-            base = (u8 *) func_0200ad20();
-            func_0200aa94();
+            base = (u8 *) G2_GetBG2ScrPtr();
+            G2_GetBG2CharPtr();
         } else {
-            base = (u8 *) func_0200aca0();
-            func_0200aa4c();
+            base = (u8 *) G2S_GetBG2ScrPtr();
+            G2S_GetBG2CharPtr();
         }
         if (flags & 4) {
             base += 0x800;

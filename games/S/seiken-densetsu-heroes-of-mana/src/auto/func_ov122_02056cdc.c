@@ -15,12 +15,12 @@ typedef struct {
     u32 a : 25;
     u32 b : 1;
     u32 r : 6;
-} B_data_ov122_02065604;
+} B_data_ov122_02061504;
 typedef struct {
     u8 pad[3548];
-    B_data_ov122_02065604 f;
-} D_data_ov122_02065604;
-extern D_data_ov122_02065604 data_ov122_02061504;
+    B_data_ov122_02061504 f;
+} D_data_ov122_02061504;
+extern D_data_ov122_02061504 data_ov122_02061504;
 
 void func_ov122_02056cdc(void) {
     u32 temp_r2;

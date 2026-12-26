@@ -63,7 +63,7 @@ extern G24 data_ov122_0205ea24;
 extern E8 data_ov122_02061514[];
 extern u8 data_ov122_0205ea48[];
 extern G3dc data_ov122_020622dc;
-void func_02010e68(const void *, void *, u32);
+void MIi_CpuCopy16(const void *, void *, u32);
 
 void func_ov122_020546d0(void) {
     s32 i;
@@ -86,7 +86,7 @@ void func_ov122_020546d0(void) {
     func_ov122_02050d44(0x1C, 0x60, func_ov122_02052a18(0x14) + 0x25, 1);
     func_ov122_02050d44(0xE4, 0x60, func_ov122_02052a18(0x15) + 0x27, 1);
     if (data_ov122_0205ea24.on) {
-        func_02010e68(data_ov122_0205ea48, &data_ov122_02061514[data_ov122_02061504.idx], data_ov122_0205ea24.n * 8);
+        MIi_CpuCopy16(data_ov122_0205ea48, &data_ov122_02061514[data_ov122_02061504.idx], data_ov122_0205ea24.n * 8);
         data_ov122_020622dc.b = data_ov122_020622dc.b + data_ov122_0205ea24.n;
     }
     func_ov122_02050d44(0x80, 0x79, 0x48, 1);

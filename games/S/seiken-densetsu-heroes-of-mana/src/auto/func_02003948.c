@@ -5,7 +5,7 @@ M2C_UNK func_02004580(void *);
 M2C_UNK func_020045f8(void *, M2C_UNK);
 M2C_UNK func_02004d84(M2C_UNK);
 s32 func_02005500(void *, M2C_UNK *, s32, M2C_UNK);
-M2C_UNK func_02005764(s32);
+M2C_UNK NNS_SndHeapDestroy(s32);
 s32 func_0200577c(s32, M2C_UNK);
 M2C_UNK func_020061a0(u16, s32);
 M2C_UNK func_020061d4(u16, s32);
@@ -31,7 +31,7 @@ void func_02003948(s32 arg0, s32 arg1) {
         M2C_FIELD(data_02038588, s32 *, 0xAC) = (s32) (M2C_FIELD(data_02038588, s32 *, 0xAC) & ~0x8000);
     }
     if (((u32) (M2C_FIELD(data_02038588, s32 *, 0xAC) << 0x11) >> 0x1F) != 0) {
-        func_02005764(M2C_FIELD(data_02038588, s32 *, 0x9C));
+        NNS_SndHeapDestroy(M2C_FIELD(data_02038588, s32 *, 0x9C));
         M2C_FIELD(data_02038588, s32 *, 0xAC) = (s32) (M2C_FIELD(data_02038588, s32 *, 0xAC) & ~0x4000);
     }
     M2C_FIELD(data_02038588, s32 *, 0x9C) = func_0200577c(M2C_FIELD(data_02038588, s32 *, 0x98), 0xB0000);

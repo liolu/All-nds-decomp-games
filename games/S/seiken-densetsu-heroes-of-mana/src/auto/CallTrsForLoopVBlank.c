@@ -47,7 +47,7 @@ s32 Send_startTrsTrig(void);
 void GoTrsObjCommand(void);
 void TrsEtcDataWork(void);
 void TrsSetWorkEtc(void);
-void func_02010e68(u8 *, u8 *, s32);
+void MIi_CpuCopy16(u8 *, u8 *, s32);
 void SetTrsDataForEtc(Pkt *, s32);
 
 s32 CallTrsForLoopVBlank(void) {
@@ -80,11 +80,11 @@ s32 CallTrsForLoopVBlank(void) {
                 u32 m = data_ov000_0204d468->fl.mode;
                 if (m == 4) {
                     pa.hdr = 9;
-                    func_02010e68(data_ov003_020b11cc, pa.data, 0x48);
+                    MIi_CpuCopy16(data_ov003_020b11cc, pa.data, 0x48);
                     SetTrsDataForEtc(&pa, 0x4C);
                 } else if (m == 10) {
                     pb.hdr = 9;
-                    func_02010e68(data_ov003_020b11cc, pb.data, 0x48);
+                    MIi_CpuCopy16(data_ov003_020b11cc, pb.data, 0x48);
                     SetTrsDataForEtc(&pb, 0x4C);
                 }
             }

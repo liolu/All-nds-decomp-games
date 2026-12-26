@@ -4,7 +4,7 @@ typedef struct {
     u32 bit0 : 1;
     u32 pad : 31;
 } F0;
-extern void func_02010e50(s32, void *, s32);
+extern void MIi_CpuClear16(s32, void *, s32);
 extern void SetFirstUNITOnOff(void *);
 extern void setOneAooByUD_ST(s8, s32);
 extern void UnitConsiderContinue(s32);
@@ -19,7 +19,7 @@ void Global2Local_ObjPara(void) {
     s8 temp_r0;
     u8 *var_r6;
     s32 var_r4;
-    func_02010e50(0, data_ov003_020acb90, 0x4620);
+    MIi_CpuClear16(0, data_ov003_020acb90, 0x4620);
     var_r4 = 0;
     var_r6 = *(u8 **) (data_02038538 + 0x24);
     do {

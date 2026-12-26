@@ -43,7 +43,7 @@ typedef struct {
 extern Gs *data_ov000_0204d468;
 extern Ent data_ov003_020acb90[];
 s32 GetDisPos(Ent *, s32 *, s32 *);
-void func_0200f8d4(s32, s32, void *);
+void OS_FreeToHeap(s32, s32, void *);
 void *GetKisekiTable(s32, s32, s32, s32, s32, s32);
 void PutKisekiRoadIn3D(void *, s32, s32, s32, s32);
 
@@ -59,7 +59,7 @@ void putKisekiToDistance(void) {
                     if (e->s60 != data_ov000_0204d468->c788 || e->s61 != data_ov000_0204d468->c789 ||
                         a != data_ov000_0204d468->c78a || b != data_ov000_0204d468->c78b) {
                         if (data_ov000_0204d468->kt != NULL) {
-                            func_0200f8d4(0, -1, data_ov000_0204d468->kt);
+                            OS_FreeToHeap(0, -1, data_ov000_0204d468->kt);
                             data_ov000_0204d468->kt = NULL;
                         }
                         data_ov000_0204d468->kt   = GetKisekiTable(e->dir, e->s60, e->s61, a, b, e->w70);

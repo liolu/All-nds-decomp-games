@@ -13,7 +13,7 @@ typedef struct Slot {
 extern u8 data_ov123_020d3ccc[];
 extern Slot *data_ov123_020dfbe0;
 extern u8 func_ov123_020c5250;
-void func_0200aef4(s32, s32, s32);
+void G2x_SetBlendBrightness_(s32, s32, s32);
 s32 func_ov123_020c72a4(s32, void *, void *, s32);
 
 s32 func_ov123_020c5388(s8 arg0, s32 arg1, s32 arg2, s16 arg3) {
@@ -32,9 +32,9 @@ s32 func_ov123_020c5388(s8 arg0, s32 arg1, s32 arg2, s16 arg3) {
         return 0;
     }
     if (arg1 == 1) {
-        func_0200aef4(0x04001050, arg2, (s8) sp[arg0]);
+        G2x_SetBlendBrightness_(0x04001050, arg2, (s8) sp[arg0]);
     } else {
-        func_0200aef4(0x04000050, arg2, (s8) sp[arg0]);
+        G2x_SetBlendBrightness_(0x04000050, arg2, (s8) sp[arg0]);
     }
     p->h  = func_ov123_020c72a4(1, &func_ov123_020c5250, p, 0xC8);
     p->f4 = 0;

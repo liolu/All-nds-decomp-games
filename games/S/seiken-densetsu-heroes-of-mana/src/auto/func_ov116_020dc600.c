@@ -13,7 +13,7 @@ extern G *data_02038538;
 extern void func_ov116_020dc7dc(void);
 extern void func_ov116_020dc8a8(void);
 extern s32 func_ov116_020dd188(void);
-extern void func_02010e68(void *, void *, s32);
+extern void MIi_CpuCopy16(void *, void *, s32);
 extern void func_ov116_020dcfa4(void);
 extern void func_ov116_020dcc30(void);
 extern void func_ov116_020dec10(void);
@@ -22,7 +22,7 @@ extern void func_ov116_020dd2d4(s32, s32);
 extern void func_ov116_020dd4d4(void);
 extern void func_ov116_020dd378(s32, s32);
 extern void func_ov116_020dd234(void);
-extern void func_0200a62c(s32);
+extern void GX_SetBankForBG(s32);
 typedef struct In {
     u8 pad[0x10];
     u32 pad2 : 22;
@@ -38,12 +38,12 @@ void func_ov116_020dc600(In *in) {
     if (func_ov116_020dd188() != 1) {
         return;
     }
-    func_02010e68(in, data_ov116_020e2294, 0x14);
+    MIi_CpuCopy16(in, data_ov116_020e2294, 0x14);
     func_ov116_020dcfa4();
     off  = in->idx * 0x14;
     base = data_02038538->recs;
     r    = (Rec *) (base + off);
-    func_02010e68(data_ov116_020e2294, r, 0x14);
+    MIi_CpuCopy16(data_ov116_020e2294, r, 0x14);
     *(u32 *) (base + off) = (*(u32 *) (base + off) & ~1) | 3;
     r->w10 &= ~0x40000000;
     func_ov116_020dcc30();
@@ -54,5 +54,5 @@ void func_ov116_020dc600(In *in) {
     func_ov116_020dd378(-16, 3);
     func_ov116_020dd234();
     func_ov116_020dc7dc();
-    func_0200a62c(1);
+    GX_SetBankForBG(1);
 }

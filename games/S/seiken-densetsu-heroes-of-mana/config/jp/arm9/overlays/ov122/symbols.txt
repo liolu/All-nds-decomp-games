@@ -210,7 +210,7 @@ data_ov122_0205dbc8 kind:data(any) addr:0x0205dbc8
 data_ov122_0205dbd8 kind:data(any) addr:0x0205dbd8
 data_ov122_0205dbe8 kind:data(any) addr:0x0205dbe8
 data_ov122_0205dc48 kind:data(any) addr:0x0205dc48
-data_ov122_0205dca8 kind:data(any) addr:0x0205dca8
+data_ov122_0205dca8$14 kind:data(any) addr:0x0205dca8 local
 data_ov122_0205dcac kind:data(any) addr:0x0205dcac
 data_ov122_0205de04 kind:data(any) addr:0x0205de04
 data_ov122_0205de05 kind:data(any) addr:0x0205de05
@@ -287,5 +287,6 @@ data_ov122_02062350 kind:bss addr:0x02062350
 data_ov122_02062358 kind:bss addr:0x02062358
 data_ov122_02062364 kind:bss addr:0x02062364
 data_ov122_02062394 kind:bss addr:0x02062394
+data_ov122_02062398 kind:bss addr:0x02062398
 data_ov122_020623a4 kind:bss addr:0x020623a4
 data_ov122_020623b0 kind:bss addr:0x020623b0

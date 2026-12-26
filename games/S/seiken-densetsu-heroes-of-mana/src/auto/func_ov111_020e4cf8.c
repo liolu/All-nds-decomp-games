@@ -2,12 +2,12 @@
 /* near start: 5 diffs with profile "2.0/sp1p5" */
 #include "m2c.h"
 extern s32 func_ov111_020e50cc(s32 a, s32 b, s32 c);
-extern s32 func_0202e638(s32 a);
+extern s32 _dfix(s32 a);
 void func_ov111_020e4cf8(s32 a, s32 b, s32 c, s32 *d) {
     s32 x;
-    d[0] = func_0202e638(func_ov111_020e50cc(a, b, c));
-    x    = func_0202e638(func_ov111_020e50cc(a, b, c + 0x2ac));
+    d[0] = _dfix(func_ov111_020e50cc(a, b, c));
+    x    = _dfix(func_ov111_020e50cc(a, b, c + 0x2ac));
     c    = c + 0x158;
     d[1] = x;
-    d[2] = func_0202e638(func_ov111_020e50cc(a, b, c + 0x400));
+    d[2] = _dfix(func_ov111_020e50cc(a, b, c + 0x400));
 }

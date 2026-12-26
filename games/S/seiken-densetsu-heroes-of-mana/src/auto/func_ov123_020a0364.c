@@ -17,7 +17,7 @@ typedef struct {
 extern O *data_ov123_020dd520;
 extern s8 func_ov123_020a0600(void);
 extern u32 func_ov123_020a09ac(void *);
-extern void func_02011008(void *, void *, s32);
+extern void MI_CpuCopy8(void *, void *, s32);
 void func_ov123_020a0364(s32 arg0, void *arg1, s32 arg2) {
     s32 sp0[3];
     u32 t;
@@ -29,7 +29,7 @@ void func_ov123_020a0364(s32 arg0, void *arg1, s32 arg2) {
             if (arg2 != 8) {
                 return;
             }
-            func_02011008(arg1, sp0, 8);
+            MI_CpuCopy8(arg1, sp0, 8);
             o->f18 = sp0[0];
             o->f10 = 0;
             if (o->f4 != 0 && o->f8 >= o->f18) {

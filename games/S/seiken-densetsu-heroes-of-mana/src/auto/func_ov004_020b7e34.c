@@ -1,22 +1,11 @@
-#include "m2c.h"
-s32 func_ov004_020b7e78(void);
-typedef struct {
-    u16 a;
-    u16 pad;
-    s32 b;
-    s32 c;
-} E;
-typedef struct {
-    s32 x;
-    s32 y;
-    s32 n;
-    E *e;
-} S;
-s32 func_ov004_020b7e34(S *arg0) {
-    s32 i = func_ov004_020b7e78();
-    if (i >= arg0->n) {
+extern int func_ov004_020b7e78(void);
+int func_ov004_020b7e34(char *a) {
+    int i = func_ov004_020b7e78();
+    char *t;
+    if (i >= *(int *) (a + 8)) {
         return 0;
     }
-    arg0->e[i].a += 1;
-    return arg0->e[i].b;
+    t = *(char **) (a + 0xc) + i * 12;
+    *(unsigned short *) t += 1;
+    return *(int *) (*(char **) (a + 0xc) + i * 12 + 4);
 }

@@ -1,8 +1,8 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-M2C_UNK func_02010e68(void *, s32, s32);            /* extern */
-M2C_UNK func_0200f8d4(M2C_UNK, M2C_UNK, void *);    /* extern */
+M2C_UNK MIi_CpuCopy16(void *, s32, s32);            /* extern */
+M2C_UNK OS_FreeToHeap(M2C_UNK, M2C_UNK, void *);    /* extern */
 extern void *data_ov000_0204d468;
 
 void TrsFlyArmWork(void) {
@@ -18,12 +18,12 @@ void TrsFlyArmWork(void) {
                 break;
             }
             temp_r9 = var_r8;
-            func_02010e68(var_r8, var_r10, 0x14);
+            MIi_CpuCopy16(var_r8, var_r10, 0x14);
             var_r10 += 0x14;
             M2C_FIELD(data_ov000_0204d468, u32 *, 0x4D0) = (u32) (M2C_FIELD(data_ov000_0204d468, u32 *, 0x4D0) + 0x14);
             var_r8                                       = M2C_FIELD(var_r8, void **, 0x14);
             if (temp_r9 != NULL) {
-                func_0200f8d4(0, -1, temp_r9);
+                OS_FreeToHeap(0, -1, temp_r9);
             }
         } while (var_r8 != NULL);
     }

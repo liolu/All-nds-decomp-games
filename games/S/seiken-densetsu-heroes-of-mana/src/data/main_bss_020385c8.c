@@ -1,5 +1,4 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-u32 data_020385c8[3];
-u32 data_020385d4[272];
+u32 sPrioList[3];

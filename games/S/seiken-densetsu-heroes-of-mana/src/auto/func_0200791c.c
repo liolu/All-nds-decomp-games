@@ -8,12 +8,12 @@ typedef struct L {
     u16 off;
 } L;
 
-void func_020079ec(L *l, s32 n);
+void NNS_FndAppendListObject(L *l, s32 n);
 void func_02007990(L *l, s32 n);
 
 void func_0200791c(L *l, s32 prev, s32 n) {
     if (prev == 0) {
-        func_020079ec(l, n);
+        NNS_FndAppendListObject(l, n);
         return;
     }
     if (prev == l->head) {

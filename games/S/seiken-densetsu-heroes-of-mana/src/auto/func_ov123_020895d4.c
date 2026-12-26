@@ -27,7 +27,7 @@ Obj *func_ov123_020954c4(s32);
 void func_ov123_02077280(void);
 void func_02026018(void);
 char *func_020274c0(char *, const char *);
-s32 func_02025fe4(void);
+s32 rand(void);
 void func_ov123_02089158(void);
 void func_02025fb8(char *, const char *, const char *);
 s32 func_ov123_020890a4(s8 *, s32, void *, s32);
@@ -72,7 +72,7 @@ s32 func_ov123_020895d4(Obj **arg0, s32 arg1, s32 arg2, const char *arg3, const 
     o->pa8  = 0;
     o->pb4  = 0;
     do {
-        o->rnd[i] = func_02025fe4() % 0xFF;
+        o->rnd[i] = rand() % 0xFF;
         i++;
     } while (i < 4);
     i = 0;

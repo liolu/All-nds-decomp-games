@@ -2,8 +2,8 @@
 #include "m2c.h"
 
 extern s8 *data_ov123_020d7f10;
-void func_02010f74(void *, u8, u32);
-void func_02011008(void *, void *, u32);
+void MI_CpuFill8(void *, u8, u32);
+void MI_CpuCopy8(void *, void *, u32);
 
 s32 func_ov123_02095160(u8 *src, u32 len, s8 *dst, u32 cap) {
     s32 n;
@@ -29,8 +29,8 @@ s32 func_ov123_02095160(u8 *src, u32 len, s8 *dst, u32 cap) {
             if (n >= 3) {
                 n = 3;
             }
-            func_02010f74(buf, 0, 3);
-            func_02011008(src, buf, n);
+            MI_CpuFill8(buf, 0, 3);
+            MI_CpuCopy8(src, buf, n);
             out[0] = data_ov123_020d7f10[buf[0] >> 2];
             if (cnt < 2) {
                 out[1] = 42;

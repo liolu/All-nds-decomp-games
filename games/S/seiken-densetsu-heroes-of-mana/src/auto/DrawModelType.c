@@ -41,8 +41,8 @@ extern Node *data_ov003_020aa920;
 
 void mtx_Scale(Mtx *, s32, s32, s32);
 void mtx_Concat(Mtx *, Mtx *, Mtx *);
-void func_02008d68(Mtx *, Mtx *, s32, s32, s32);
-void func_0200b020(Mtx *);
+void MTX_TransApply43(Mtx *, Mtx *, s32, s32, s32);
+void G3_LoadMtx43(Mtx *);
 void CalcModelMatrix2(Mtx);
 void DrawModel(s32, s32);
 
@@ -69,13 +69,13 @@ void DrawModelType(s32 want, s32 flag) {
             data_ov003_020aa920 = n;
             mtx_Scale(&m3, 0x28000, 0x28000, 0x28000);
             mtx_Concat(&data_ov000_0204d468->cam, &m3, &m2);
-            func_02008d68(&m2, &m1, 0, 0, 0);
+            MTX_TransApply43(&m2, &m1, 0, 0, 0);
             if (isSub == 0 && data_ov003_020aa920->type != 5) {
                 s32 j;
                 for (j = 0; j < data_ov003_020aa924->cnt; j++) {
                     *(volatile s32 *) 0x04000440 = 1;
                     mtx_Concat(&m2, &data_ov003_020aa920->mats[j], &m3);
-                    func_0200b020(&m3);
+                    G3_LoadMtx43(&m3);
                     *(volatile s32 *) 0x0400044C = j;
                 }
             } else {

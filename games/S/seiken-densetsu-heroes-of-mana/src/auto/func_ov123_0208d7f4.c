@@ -9,8 +9,8 @@ typedef struct E {
 typedef struct F {
     u8 d[0xC0];
 } F;
-void func_02010e84(s32, void *, s32);
-void func_02010e98(void *, void *, s32);
+void MIi_CpuClear32(s32, void *, s32);
+void MIi_CpuCopy32(void *, void *, s32);
 
 void func_ov123_0208d7f4(s32 arg0, u8 *arg1) {
     F sp8;
@@ -35,20 +35,20 @@ void func_ov123_0208d7f4(s32 arg0, u8 *arg1) {
             if (tab[r10].b < tab[r9].b) {
                 break;
             }
-            func_02010e98(r7, &sp4, 4);
+            MIi_CpuCopy32(r7, &sp4, 4);
             r11 = &tab[r10];
-            func_02010e98(r11, r7, 4);
-            func_02010e98(&sp4, r11, 4);
-            func_02010e98(r6, &sp8, 0xC0);
+            MIi_CpuCopy32(r11, r7, 4);
+            MIi_CpuCopy32(&sp4, r11, 4);
+            MIi_CpuCopy32(r6, &sp8, 0xC0);
             t11 = &sp0[r10];
-            func_02010e98(t11, r6, 0xC0);
-            func_02010e98(&sp8, t11, 0xC0);
+            MIi_CpuCopy32(t11, r6, 0xC0);
+            MIi_CpuCopy32(&sp8, t11, 0xC0);
             r10 = r9;
             r7--;
             r6--;
             r9--;
         } while (r9 >= 0);
     }
-    func_02010e84(0, &tab[0xA], 4);
-    func_02010e84(0, (u8 *) sp0 + 0x780, 0xC0);
+    MIi_CpuClear32(0, &tab[0xA], 4);
+    MIi_CpuClear32(0, (u8 *) sp0 + 0x780, 0xC0);
 }

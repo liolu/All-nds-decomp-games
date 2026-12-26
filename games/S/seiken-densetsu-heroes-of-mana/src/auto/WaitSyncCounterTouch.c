@@ -20,7 +20,7 @@ extern G *data_ov000_0204d468;
 extern H *data_ov000_0204d46c;
 
 s32 GetTouchPanelStatus(void);
-void func_0200e138(s32);
+void OS_SleepThread(s32);
 void Ring_SoundEffect(s32);
 
 void WaitSyncCounterTouch(u16 n) {
@@ -35,12 +35,12 @@ void WaitSyncCounterTouch(u16 n) {
                     Ring_SoundEffect(0x66);
                     do {
                         data_ov000_0204d468->fl &= ~1;
-                        func_0200e138(0);
+                        OS_SleepThread(0);
                     } while (GetTouchPanelStatus() != 2);
                     break;
                 }
                 data_ov000_0204d468->fl &= ~1;
-                func_0200e138(0);
+                OS_SleepThread(0);
                 d = data_ov000_0204d46c->dec;
                 if ((s32) data_ov000_0204d468->cnt < d) {
                     data_ov000_0204d468->cnt = 0;

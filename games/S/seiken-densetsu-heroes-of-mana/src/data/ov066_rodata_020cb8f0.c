@@ -1,4 +1,4 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-const char data_ov066_020cb8f0[28] = "%";
+const char data_ov066_020cb8f0[24] = "%";

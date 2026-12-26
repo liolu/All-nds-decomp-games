@@ -6,10 +6,10 @@ typedef struct {
 } G;
 extern G *data_ov000_0204d468;
 extern int CheckMoveLookPos(void);
-extern void func_0200e138(int);
+extern void OS_SleepThread(int);
 void WaitSyncCamera(void) {
     while (!CheckMoveLookPos()) {
         data_ov000_0204d468->f = 0;
-        func_0200e138(0);
+        OS_SleepThread(0);
     }
 }

@@ -1,14 +1,12 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
-extern s8 data_ov123_020dfb74;
-extern u8 func_ov123_020bce74[];
-s32 func_ov123_020a9df4(void);
-void func_ov123_020bf32c(s32);
-void func_ov123_020ae09c(void *);
-
+extern s32 func_ov123_020a9df4(void);
+extern void func_ov123_020bf32c(s32 k);
+extern void func_ov123_020ae09c(void *f);
+extern void func_ov123_020bce74(void);
+extern u8 data_ov123_020dfb74;
 void func_ov123_020bce9c(void) {
-    s32 r = func_ov123_020a9df4();
-    switch (r) {
+    switch (func_ov123_020a9df4()) {
         case 0:
             func_ov123_020bf32c(7);
             break;

@@ -6,7 +6,7 @@ typedef struct Blk {
     unsigned int hi : 1;
     struct Blk *next;
 } Blk;
-extern void func_0200f8d4(int, int, void *);
+extern void OS_FreeToHeap(int, int, void *);
 extern void *data_ov000_0204d468;
 
 void ReleaseTexAreaOne(void *key) {
@@ -31,7 +31,7 @@ void ReleaseTexAreaOne(void *key) {
                             q->size = q->size + n->size;
                             q->next = n->next;
                             if (n != 0) {
-                                func_0200f8d4(0, -1, n);
+                                OS_FreeToHeap(0, -1, n);
                             }
                             n = q->next;
                         }

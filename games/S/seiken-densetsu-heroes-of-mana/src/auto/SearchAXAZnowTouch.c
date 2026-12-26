@@ -41,7 +41,7 @@ typedef struct {
 
 extern G *data_ov000_0204d468;
 
-s32 func_02008994(void *, void *);
+s32 MTX_Inverse43(void *, void *);
 void SearchXZinCutModel(s32, s32, s32, s32);
 
 s32 SearchAXAZnowTouch(s32 a, s32 b) {
@@ -55,7 +55,7 @@ s32 SearchAXAZnowTouch(s32 a, s32 b) {
     b                         = (0x60 - b) * 1000 / 96;
     y                         = -data_ov000_0204d468->f49c;
     data_ov000_0204d468->f460 = 0x80000000;
-    if (func_02008994((u8 *) data_ov000_0204d468 + 0x30c, (u8 *) data_ov000_0204d468 + 0x33c) != 0) {
+    if (MTX_Inverse43((u8 *) data_ov000_0204d468 + 0x30c, (u8 *) data_ov000_0204d468 + 0x33c) != 0) {
         return 0;
     }
     i  = 0;

@@ -11,7 +11,7 @@ typedef struct G {
     u8 b56;
 } G;
 extern G data_ov112_020e7afc;
-s32 func_02009024(s32, s32);
+s32 FX_Div(s32, s32);
 void func_ov112_020ded44(s32, s32, s32, s32);
 
 void func_ov112_020e1db0(void) {
@@ -30,7 +30,7 @@ void func_ov112_020e1db0(void) {
     if (data_ov112_020e7afc.b53 <= data_ov112_020e7afc.b56) {
         return;
     }
-    d    = func_02009024(data_ov112_020e7afc.b56, data_ov112_020e7afc.b53);
+    d    = FX_Div(data_ov112_020e7afc.b56, data_ov112_020e7afc.b53);
     t    = (s32) (((s64) d * 64 + 0x800) >> 12);
     v    = (t << 12) >> 12;
     a    = data_ov112_020e7afc.b53;
@@ -39,7 +39,7 @@ void func_ov112_020e1db0(void) {
     rem  = v % 8;
     y    = 0x40 - t;
     base = 0x38;
-    d2   = func_02009024(y << 12, a - b);
+    d2   = FX_Div(y << 12, a - b);
     if (data_ov112_020e7afc.b54 != 0) {
         base += data_ov112_020e7afc.w40;
     } else {

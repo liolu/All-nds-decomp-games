@@ -2,7 +2,7 @@
 /* near start: 2 diffs with profile "2.0/sp1p5 -profile" */
 #include "m2c.h"
 
-M2C_UNK func_02010f74(M2C_UNK *, M2C_UNK, M2C_UNK);   /* extern */
+M2C_UNK MI_CpuFill8(M2C_UNK *, M2C_UNK, M2C_UNK);   /* extern */
 s32 WH_StateInInitialize();                          /* extern */
 extern M2C_UNK data_ov003_020aa7f4;
 typedef enum {
@@ -22,7 +22,7 @@ s32 WH_Initialize(void) {
     M2C_FIELD(&data_ov003_020b22e0, s32 *, 0x20) = 0;
     M2C_FIELD(&data_ov003_020b22e0, s32 *, 0xA0) = 0;
     M2C_FIELD(&data_ov003_020b22e0, s16 *, 0xA4) = 0;
-    func_02010f74(&data_ov003_020b36c0, 0, 0x18);
+    MI_CpuFill8(&data_ov003_020b36c0, 0, 0x18);
     M2C_FIELD(&data_ov003_020b22e0, s32 *, 0x34) = 0;
     if (WH_StateInInitialize() == 0) {
         var_r0 = WB_FALSE;

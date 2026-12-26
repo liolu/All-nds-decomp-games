@@ -4,14 +4,14 @@ typedef struct {
     void *c;
 } S;
 extern void ClsTransTex2VramSub(S *);
-extern void func_0200f8d4(int, int, void *);
+extern void OS_FreeToHeap(int, int, void *);
 void ClsTransTex2VramSub(S *p) {
     if (p) {
         if (p->c) {
             ClsTransTex2VramSub(p->c);
         }
         if (p) {
-            func_0200f8d4(0, -1, p);
+            OS_FreeToHeap(0, -1, p);
         }
     }
 }

@@ -1,15 +1,15 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
-extern u8 data_02038a14[];
-extern void func_02003db4();
-void *func_02005640(void *, s32, void *, s32, s32);
+extern u8 sPlayer[];
+extern void PlayerHeapDisposeCallback();
+void *NNS_SndHeapAlloc(void *, s32, void *, s32, s32);
 u32 func_0200577c(void *, void *);
-void func_020079ec(void *, void *);
+void NNS_FndAppendListObject(void *, void *);
 
 u32 func_02004608(s32 idx, void *heap, void *arg) {
     u32 *blk;
     u32 r;
-    blk = func_02005640(heap, (s32) arg + 0x14, (void *) func_02003db4, 0, 0);
+    blk = NNS_SndHeapAlloc(heap, (s32) arg + 0x14, (void *) PlayerHeapDisposeCallback, 0, 0);
     if (blk == NULL) {
         return 0;
     }
@@ -21,6 +21,6 @@ u32 func_02004608(s32 idx, void *heap, void *arg) {
         return 0;
     }
     blk[2] = r;
-    func_020079ec(data_02038a14 + idx * 0x24 + 0xc, blk);
+    NNS_FndAppendListObject(sPlayer + idx * 0x24 + 0xc, blk);
     return 1;
 }

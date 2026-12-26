@@ -6,14 +6,14 @@ typedef struct G {
     void *mask;
 } G;
 extern G *data_ov000_0204d468;
-void func_0200f8d4(s32, s32, void *);
+void OS_FreeToHeap(s32, s32, void *);
 void *ReadFileAndUncomp(s32, s32 *, s32 *);
 void ReadAreaMapSiteMask(void) {
     s32 sp0;
     s32 st[3];
     void *z = 0;
     if (data_ov000_0204d468->mask != NULL) {
-        func_0200f8d4((s32) z, (s32) z - 1, data_ov000_0204d468->mask);
+        OS_FreeToHeap((s32) z, (s32) z - 1, data_ov000_0204d468->mask);
         data_ov000_0204d468->mask = NULL;
     }
     st[0]                     = 5;

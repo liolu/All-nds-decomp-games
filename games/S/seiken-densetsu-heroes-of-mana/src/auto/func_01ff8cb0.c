@@ -8,7 +8,7 @@ asm void func_01ff8cb0(void) {
     cmp r8, #0x0
     add r9, r9, r8
     moveq r6, #0x80
-    beq L_01ff8ca4
+    beq L_01ff8ce4
     mov r6, #0x0
     mov r7, #0x1
     movs r10, r8, lsl #0x18
@@ -16,7 +16,7 @@ asm void func_01ff8cb0(void) {
     movs r10, r8, lsr #0x8
     blne func_01ff8c58
     mov r6, r6, lsr r7
-L_01ff8ca4:
+L_01ff8ce4:
     orr r6, r6, r6, lsl #0x8
     orr r6, r6, r6, lsl #0x10
     str r6, [r9, #0x0]

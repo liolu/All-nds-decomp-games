@@ -317,7 +317,6 @@ from:0x020e78a0 kind:arm_call to:0x020e77d8 module:overlay(121)
 from:0x020e78a4 kind:arm_call to:0x0201677c module:main
 from:0x020e78ac kind:arm_call to:0x020166fc module:main
 from:0x020e78f8 kind:arm_call to:0x020e5dd8 module:overlay(121)
-from:0x020e791c kind:load to:0x020f1b60 module:overlay(121)
 from:0x020e7950 kind:arm_call to:0x020ec5fc module:overlay(121)
 from:0x020e7970 kind:load to:0x020f0b60 module:overlay(121)
 from:0x020e7974 kind:load to:0x020f1b60 module:overlay(121)

@@ -36,7 +36,7 @@ typedef struct Addr {
     u16 lo;
 } Addr;
 
-extern ThrInfo data_0203a44c;
+extern ThrInfo OSi_ThreadInfo;
 
 Conn *func_ov123_0206a860(Addr *arg0, Hdr *arg1) {
     Conn *c;
@@ -47,7 +47,7 @@ Conn *func_ov123_0206a860(Addr *arg0, Hdr *arg1) {
     u16 q;
     u16 h;
     u16 l;
-    for (t = data_0203a44c.head; t != NULL; t = t->next) {
+    for (t = OSi_ThreadInfo.head; t != NULL; t = t->next) {
         c = t->conn;
         if (c != NULL && c->f0 != 0 && c->state == 1) {
             p = arg1->b;

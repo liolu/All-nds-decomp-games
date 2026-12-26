@@ -7,11 +7,11 @@ typedef struct {
     unsigned d : 1;
     unsigned d1 : 2;
 } Flg;
-extern void func_0200efec(void);
-extern void func_0200c994(void);
-extern void func_0200c7c0(void);
-extern void func_0200c830(void *, int, int);
-extern void func_0200f8d4(int, int, void *);
+extern void DC_FlushAll(void);
+extern void GX_BeginLoadTex(void);
+extern void GX_EndLoadTex(void);
+extern void GX_LoadTex(void *, int, int);
+extern void OS_FreeToHeap(int, int, void *);
 extern void *func_0200f948(int, int, int);
 extern void ReadAnaFileOfsSize(int, void *, int);
 extern void NoAnimeTexToVram(void *);
@@ -47,7 +47,7 @@ void RestoreObjTex(void) {
             ReadAnaFileOfsSize(*(int *) (t + 4) +
                                    (*(int *) (*(int *) (t + 0xC) + *(unsigned short *) (p + 0xFC) * 4 + 4) & 0xFFFFFF),
                                *(void **) (p + 0xAC), *(int *) (p + 0xB0) + 0xC);
-            func_0200c994();
+            GX_BeginLoadTex();
             b                              = *(unsigned char **) (p + 0xAC);
             *(unsigned short *) (p + 0x98) = *(unsigned short *) (b + 0);
             *(unsigned short *) (p + 0x9A) = *(unsigned short *) (b + 2);
@@ -55,13 +55,13 @@ void RestoreObjTex(void) {
             *(unsigned short *) (p + 0x8A) = *(unsigned short *) (b + 6);
             *(unsigned short *) (p + 0x8C) = *(unsigned short *) (b + 8);
             *(unsigned short *) (p + 0x8E) = *(unsigned short *) (b + 0xA);
-            func_0200efec();
-            func_0200c830(b + 0xC, *(int *) (p + 0xB4), (*(unsigned short *) (p + 0x98) * *(unsigned short *) (p + 0x9A)) / 2);
+            DC_FlushAll();
+            GX_LoadTex(b + 0xC, *(int *) (p + 0xB4), (*(unsigned short *) (p + 0x98) * *(unsigned short *) (p + 0x9A)) / 2);
             if (*(void **) (p + 0xAC) != 0) {
-                func_0200f8d4(0, -1, *(void **) (p + 0xAC));
+                OS_FreeToHeap(0, -1, *(void **) (p + 0xAC));
                 *(void **) (p + 0xAC) = 0;
             }
-            func_0200c7c0();
+            GX_EndLoadTex();
         }
     }
     NoAnimeTexToVram(data_ov000_0204d468 + 0x510);

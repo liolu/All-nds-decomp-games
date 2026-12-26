@@ -20,10 +20,10 @@ typedef struct SObj {
 } SObj;
 
 void *func_0200f948(u32, s32, s32);
-void func_02010e50(s16, void *, s32);
+void MIi_CpuClear16(s16, void *, s32);
 int GetOneStringBitData(int, int, int, void *, u8 *);
-void func_02010e68(void *, void *, s32);
-void func_0200f8d4(u32, s32, void *);
+void MIi_CpuCopy16(void *, void *, s32);
+void OS_FreeToHeap(u32, s32, void *);
 
 void setStringToObj(int p0, int p1, int p2, SObj *obj) {
     u8 info[20];
@@ -40,11 +40,11 @@ void setStringToObj(int p0, int p1, int p2, SObj *obj) {
     u8 *dst;
 
     tmp = func_0200f948(0, -1, 0x4000);
-    func_02010e50(0, tmp, 0x4000);
+    MIi_CpuClear16(0, tmp, 0x4000);
     n        = GetOneStringBitData(p0, p1, p2, tmp, info) * 2;
     src      = tmp;
     obj->buf = func_0200f948(0, -1, n);
-    func_02010e50(0, obj->buf, n);
+    MIi_CpuClear16(0, obj->buf, n);
     y        = 0;
     obj->cnt = 0;
     off      = 0;
@@ -85,8 +85,8 @@ void setStringToObj(int p0, int p1, int p2, SObj *obj) {
                     if (k > 0) {
                         s32 o = 0;
                         do {
-                            func_02010e68(src, dst + o, 0x20);
-                            func_02010e68(src + 0x20, dst + o + k * 32, 0x20);
+                            MIi_CpuCopy16(src, dst + o, 0x20);
+                            MIi_CpuCopy16(src + 0x20, dst + o + k * 32, 0x20);
                             src += 0x40;
                             o += 0x20;
                             i++;
@@ -105,7 +105,7 @@ void setStringToObj(int p0, int p1, int p2, SObj *obj) {
         } while (row < (s32) * (u16 *) info);
     }
     if (tmp != NULL) {
-        func_0200f8d4(0, -1, tmp);
+        OS_FreeToHeap(0, -1, tmp);
     }
     obj->size = off << 5;
 }

@@ -8,7 +8,7 @@ typedef struct C {
     u8 buf[0x40];
 } C;
 
-void func_02011008(void *, void *, u32);
+void MI_CpuCopy8(void *, void *, u32);
 void func_ov123_02073e98(C *, void *);
 
 void func_ov123_02073d80(C *c, u8 *data, u32 len) {
@@ -25,7 +25,7 @@ void func_ov123_02073d80(C *c, u8 *data, u32 len) {
     c->hi += len >> 29;
     i = 64 - idx;
     if (len >= i) {
-        func_02011008(data, c->buf + idx, i);
+        MI_CpuCopy8(data, c->buf + idx, i);
         idx = 0;
         func_ov123_02073e98(c, c->buf);
         for (; i + 63 < len; i += 64) {
@@ -34,5 +34,5 @@ void func_ov123_02073d80(C *c, u8 *data, u32 len) {
     } else {
         i = 0;
     }
-    func_02011008(data + i, c->buf + idx, len - i);
+    MI_CpuCopy8(data + i, c->buf + idx, len - i);
 }

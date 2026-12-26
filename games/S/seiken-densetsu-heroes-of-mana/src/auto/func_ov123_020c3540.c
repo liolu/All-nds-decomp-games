@@ -3,7 +3,7 @@
 #include "m2c.h"
 
 extern u8 *data_ov123_020dfbcc;
-extern void func_02011008(u8 *, u8 *, s32);
+extern void MI_CpuCopy8(u8 *, u8 *, s32);
 extern s32 func_ov123_020c29f0(void);
 extern s32 func_ov123_020c2210(u8 *);
 extern s32 func_ov123_020c2a04(void);
@@ -19,7 +19,7 @@ void func_ov123_020c3540(s32 x, s32 y, u8 *z) {
     if (*(u8 *) (r5 + 0xA93) == 1) {
         *(u16 *) (*(u8 **) (data_ov123_020dfbcc + 0xAB0))     = (u16) x;
         *(u16 *) (*(u8 **) (data_ov123_020dfbcc + 0xAB0) + 2) = (u16) y;
-        func_02011008(z, *(u8 **) (data_ov123_020dfbcc + 0xAB0) + 4, 0x40);
+        MI_CpuCopy8(z, *(u8 **) (data_ov123_020dfbcc + 0xAB0) + 4, 0x40);
     } else {
         *(s32 *) (r5 + 0x204)                                = *(s32 *) (r5 + 0x204) + 1;
         *(u16 *) (*(u8 **) (data_ov123_020dfbcc + 0xAB0))    = 0xBC;
@@ -47,7 +47,7 @@ void func_ov123_020c3540(s32 x, s32 y, u8 *z) {
     do {
         src = (u8 *) func_ov123_020c22c0(r7);
         if (src != 0) {
-            func_02011008(src, data_ov123_020dfbcc + 0x100 + r7 * 0x44, 0x44);
+            MI_CpuCopy8(src, data_ov123_020dfbcc + 0x100 + r7 * 0x44, 0x44);
             *(s32 *) (data_ov123_020dfbcc + 0x208 + r7 * 4) = 1;
         } else {
             *(s32 *) (data_ov123_020dfbcc + 0x208 + r7 * 4) = 0;

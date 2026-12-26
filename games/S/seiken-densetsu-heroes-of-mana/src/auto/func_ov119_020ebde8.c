@@ -1,4 +1,3 @@
-/* compiler: 2.0/sp1p5 -O2,p */
 typedef struct {
     unsigned d : 1;
     unsigned c : 1;

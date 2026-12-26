@@ -1,6 +1,6 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
-void func_0200f8d4(s32, s32, void *);
+void OS_FreeToHeap(s32, s32, void *);
 void DeleteNameByNoAnimeObj(s32, s32);
 void deleteComObjByComnoRect(void *, s32, s32);
 u16 *ReadShipsCompFile(s32, s32, s32 *);
@@ -41,7 +41,7 @@ void DeleteConfirmationInShip(void) {
             } while (i < (sp0 / 2));
         }
         if (buf != NULL) {
-            func_0200f8d4(0, -1, buf);
+            OS_FreeToHeap(0, -1, buf);
         }
         DeleteNameByNoAnimeObj(0, 0);
         deleteComObjByComnoRect((u8 *) data_ov109_020e54c0 + 0x3C, 0xFF33, 0xFF36);

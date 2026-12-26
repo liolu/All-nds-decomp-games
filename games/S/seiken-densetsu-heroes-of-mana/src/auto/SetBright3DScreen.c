@@ -16,7 +16,7 @@ typedef struct {
 } BrightState;
 
 extern BrightState *data_ov000_0204d468;
-s32 func_0202fa9c(s32 a, s32 b);
+s32 _s32_div_f(s32 a, s32 b);
 
 void SetBright3DScreen(s32 bright, s32 target, s32 frames) {
     BrightState *b = data_ov000_0204d468;
@@ -24,7 +24,7 @@ void SetBright3DScreen(s32 bright, s32 target, s32 frames) {
     if (b->mode == 2) {
         s32 cur  = b->cur;
         s32 diff = b->target - cur;
-        b->cur   = cur + func_0202fa9c(diff * b->mid11c, b->lo120);
+        b->cur   = cur + _s32_div_f(diff * b->mid11c, b->lo120);
     } else {
         b->cur = bright;
     }

@@ -9,7 +9,7 @@ typedef struct {
 } F44;
 
 extern u8 *data_ov000_0204d470;
-void func_02010e68(void *src, void *dst, s32 n);
+void MIi_CpuCopy16(void *src, void *dst, s32 n);
 
 s32 MesWindowScrollIn(s32 idx) {
     s32 off = idx * 0xd0;
@@ -31,7 +31,7 @@ s32 MesWindowScrollIn(s32 idx) {
         }
         w = data_ov000_0204d470 + off;
         c = *(u16 *) (w + 0xc0);
-        func_02010e68(*(u8 **) (w + 0xbc) + (c << 6), *(void **) (w + 0xc4), (0xa - c) << 6);
+        MIi_CpuCopy16(*(u8 **) (w + 0xbc) + (c << 6), *(void **) (w + 0xc4), (0xa - c) << 6);
         w = data_ov000_0204d470 + off;
         k = ((F44 *) (w + 0x44))->k;
         e = w + k * 0x14;

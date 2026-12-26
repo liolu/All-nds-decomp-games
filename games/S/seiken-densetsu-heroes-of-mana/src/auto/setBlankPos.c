@@ -21,7 +21,7 @@ void SetTableUnitThere(Un *, u8 *);
 s32 SetNowDownId_a(s32, s32, s32);
 s32 SetNowDownId_i(s32, s32, s32);
 void *GetKisekiTable(s32, s32, s32, s32, s32, s32);
-void func_0200f8d4(u32, s32, void *);
+void OS_FreeToHeap(u32, s32, void *);
 
 s32 setBlankPos(Un *u, s32 *px, s32 *py, s32 d, s32 e) {
     s32 x;
@@ -58,12 +58,12 @@ s32 setBlankPos(Un *u, s32 *px, s32 *py, s32 d, s32 e) {
             }
             if (tbl != NULL || d < 0) {
                 if (tbl != NULL) {
-                    func_0200f8d4(0, -1, tbl);
+                    OS_FreeToHeap(0, -1, tbl);
                 }
                 *px = x;
                 *py = y;
                 if (board != NULL) {
-                    func_0200f8d4(0, -1, board);
+                    OS_FreeToHeap(0, -1, board);
                 }
                 return 1;
             }
@@ -114,7 +114,7 @@ s32 setBlankPos(Un *u, s32 *px, s32 *py, s32 d, s32 e) {
         }
     } while (--n > 0);
     if (board != NULL) {
-        func_0200f8d4(0, -1, board);
+        OS_FreeToHeap(0, -1, board);
     }
     return 0;
 }

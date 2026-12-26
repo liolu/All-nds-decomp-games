@@ -5,7 +5,7 @@ typedef struct T {
     u32 p[3];
     struct T *next;
 } T;
-void func_0200f8d4(u32, s32, void *);
+void OS_FreeToHeap(u32, s32, void *);
 void CancelTransTex2VramSub(T **pp, u32 lo) {
     T *n = *pp;
     if (n != 0) {
@@ -17,7 +17,7 @@ void CancelTransTex2VramSub(T **pp, u32 lo) {
             T *nx = n->next;
             *pp   = nx;
             if (n != 0) {
-                func_0200f8d4(0, -1, n);
+                OS_FreeToHeap(0, -1, n);
             }
         }
     }

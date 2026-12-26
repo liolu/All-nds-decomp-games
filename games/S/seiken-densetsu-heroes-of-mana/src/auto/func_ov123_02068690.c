@@ -3,7 +3,7 @@
 
 M2C_UNK func_02023bb4(s32, s32, s32);               /* extern */
 u32 func_ov123_02068748(s32, u32, s32, u32);        /* extern */
-extern M2C_UNK data_0203a44c;
+extern M2C_UNK OSi_ThreadInfo;
 
 u32 func_ov123_02068690(s32 arg0, u32 arg1) {
     s32 temp_r0_2;
@@ -12,7 +12,7 @@ u32 func_ov123_02068690(s32 arg0, u32 arg1) {
     u32 temp_r4;
     void *temp_r5;
 
-    temp_r5 = M2C_FIELD(M2C_FIELD(&data_0203a44c, void **, 4), void **, 0xA4);
+    temp_r5 = M2C_FIELD(M2C_FIELD(&OSi_ThreadInfo, void **, 4), void **, 0xA4);
     if (temp_r5 != NULL) {
         temp_r4 = M2C_FIELD(temp_r5, u32 *, 0x60);
         if (temp_r4 != 0) {

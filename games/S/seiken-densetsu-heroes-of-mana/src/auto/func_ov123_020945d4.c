@@ -16,8 +16,8 @@ extern u8 data_ov123_020d7de8;
 extern G *data_ov123_020dcb70;
 extern s32 data_ov123_020dcb78;
 extern void *data_ov123_020dcb7c;
-void func_02010f74(void *, s32, s32);
-void func_0200efd0(void *);
+void MI_CpuFill8(void *, s32, s32);
+void OS_InitMutex(void *);
 void func_ov123_0209436c(void);
 s32 func_ov123_020945d4(A *a) {
     void *(*f)(void *, s32);
@@ -29,7 +29,7 @@ s32 func_ov123_020945d4(A *a) {
     if (data_ov123_020dcb70 == 0) {
         return 4;
     }
-    func_02010f74(data_ov123_020dcb70, 0, 0x11f4);
+    MI_CpuFill8(data_ov123_020dcb70, 0, 0x11f4);
     data_ov123_020dcb70->key = 0xfffe7961;
     data_ov123_020dcb70->a   = *a;
     if (data_ov123_020dcb7c != 0) {
@@ -40,7 +40,7 @@ s32 func_ov123_020945d4(A *a) {
         return 4;
     }
     data_ov123_020dcb78 = 0;
-    func_0200efd0((u8 *) data_ov123_020dcb70 + 0x11dc);
+    OS_InitMutex((u8 *) data_ov123_020dcb70 + 0x11dc);
     func_ov123_0209436c();
     return 0;
 }

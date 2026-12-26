@@ -6,9 +6,3077 @@
     .data       start:0x020376e0 end:0x02038520 kind:data align:32
     .bss        start:0x02038520 end:0x0203e520 kind:bss align:32
 
-src/data/main_bss_02038520.c:
+src/nitro/init/crt0_2.c:
     complete
-    .bss        start:0x02038520 end:0x02038534
+    .text       start:0x02000950 end:0x02000a74
+
+src/auto/AutoloadCallback.c:
+    complete
+    .text       start:0x02000a74 end:0x02000a78
+
+src/nitro/init/crt0_3.c:
+    complete
+    .text       start:0x02000a78 end:0x02000b60
+
+src/auto/func_02000b64.c:
+    complete
+    .text       start:0x02000b64 end:0x02000b68
+
+src/auto/OSi_ReferSymbol.c:
+    complete
+    .text       start:0x02000b60 end:0x02000b64
+
+src/nitro/init/module_params.cpp:
+    complete
+    .text       start:0x02000b68 end:0x02000b8c
+
+src/nitro/init/version_backup.cpp:
+    complete
+    .text       start:0x02000b8c end:0x02000ba4
+
+src/nitro/init/version_vx.cpp:
+    complete
+    .text       start:0x02000ba4 end:0x02000bb8
+
+src/nitro/init/version_cps.cpp:
+    complete
+    .text       start:0x02000bb8 end:0x02000bd0
+
+src/nitro/init/version_wifi.cpp:
+    complete
+    .text       start:0x02000bd0 end:0x02000bf8
+
+src/nitro/init/version_ssl.cpp:
+    complete
+    .text       start:0x02000bf8 end:0x02000c10
+
+src/nitro/init/version_dwc.cpp:
+    complete
+    .text       start:0x02000c10 end:0x02000c48
+
+src/auto/func_02000ee0.c:
+    complete
+    .text       start:0x02000ee0 end:0x02000f44
+
+src/auto/func_02000f44.c:
+    complete
+    .text       start:0x02000f44 end:0x02000f78
+
+src/auto/func_02000f78.c:
+    complete
+    .text       start:0x02000f78 end:0x02000fa0
+
+src/nitro/os/os_china.c:
+    complete
+    .text       start:0x02000fa0 end:0x02000fbc
+
+src/auto/func_02000fbc.c:
+    complete
+    .text       start:0x02000fbc end:0x0200105c
+
+src/auto/func_0200105c.c:
+    complete
+    .text       start:0x0200105c end:0x0200109c
+
+src/auto/func_020011dc.c:
+    complete
+    .text       start:0x020011dc end:0x020013ac
+
+src/auto/func_020013ac.c:
+    complete
+    .text       start:0x020013ac end:0x02001598
+
+src/auto/func_02001a80.c:
+    complete
+    .text       start:0x02001a80 end:0x02001b1c
+
+src/auto/func_02001b1c.c:
+    complete
+    .text       start:0x02001b1c end:0x02001ba0
+
+src/auto/func_020026c4.c:
+    complete
+    .text       start:0x020026c4 end:0x020026d4
+
+src/auto/func_020026d4.c:
+    complete
+    .text       start:0x020026d4 end:0x02002708
+
+src/auto/func_02002994.c:
+    complete
+    .text       start:0x02002994 end:0x020029dc
+
+src/auto/func_02002d98.c:
+    complete
+    .text       start:0x02002d98 end:0x02002e48
+
+src/auto/func_02002e48.c:
+    complete
+    .text       start:0x02002e48 end:0x02002eb0
+
+src/auto/func_02002fe4.c:
+    complete
+    .text       start:0x02002fe4 end:0x02003040
+
+src/auto/func_02003664.c:
+    complete
+    .text       start:0x02003664 end:0x02003724
+
+src/auto/func_02003724.c:
+    complete
+    .text       start:0x02003724 end:0x02003734
+
+src/auto/func_02003734.c:
+    complete
+    .text       start:0x02003734 end:0x0200378c
+
+src/auto/func_0200378c.c:
+    complete
+    .text       start:0x0200378c end:0x020037e8
+
+src/auto/func_02003914.c:
+    complete
+    .text       start:0x02003914 end:0x02003948
+
+src/auto/func_02003b68.c:
+    complete
+    .text       start:0x02003b68 end:0x02003b7c
+
+src/auto/func_02003b7c.c:
+    complete
+    .text       start:0x02003b7c end:0x02003b88
+
+src/nnsys/snd/main.c:
+    complete
+    .text       start:0x02003b88 end:0x02003bc0
+
+src/nnsys/snd/main_2.c:
+    complete
+    .text       start:0x02003bec end:0x02003c1c
+
+src/nnsys/snd/resource_mgr.c:
+    complete
+    .text       start:0x02003cbc end:0x02003d54
+
+src/nnsys/snd/player.c:
+    complete
+    .text       start:0x02003d54 end:0x02003db4
+
+src/nnsys/snd/player_2.c:
+    complete
+    .text       start:0x02003db4 end:0x02003e04
+
+src/nnsys/snd/player_3.c:
+    complete
+    .text       start:0x02003f04 end:0x02003f3c
+
+src/nnsys/snd/player_4.c:
+    complete
+    .text       start:0x02003ff0 end:0x0200408c
+
+src/nnsys/snd/player_5.c:
+    complete
+    .text       start:0x02004134 end:0x02004140
+
+src/nnsys/snd/player_6.c:
+    complete
+    .text       start:0x02004420 end:0x02004448
+
+src/auto/func_02004448.c:
+    complete
+    .text       start:0x02004448 end:0x02004464
+
+src/nnsys/snd/player_7.c:
+    complete
+    .text       start:0x020044f0 end:0x02004500
+
+src/auto/func_02004500.c:
+    complete
+    .text       start:0x02004500 end:0x02004510
+
+src/auto/func_02004568.c:
+    complete
+    .text       start:0x02004568 end:0x02004580
+
+src/auto/func_02004580.c:
+    complete
+    .text       start:0x02004580 end:0x0200458c
+
+src/auto/func_020045f8.c:
+    complete
+    .text       start:0x020045f8 end:0x02004608
+
+src/nnsys/snd/player_8.c:
+    complete
+    .text       start:0x0200469c end:0x020046d4
+
+src/nnsys/snd/main_3.c:
+    complete
+    .text       start:0x020046d4 end:0x02004744
+
+src/auto/func_02004744.c:
+    complete
+    .text       start:0x02004744 end:0x02004790
+
+src/nnsys/snd/stream.c:
+    complete
+    .text       start:0x02004844 end:0x02004874
+
+src/nnsys/snd/stream_2.c:
+    complete
+    .text       start:0x02004984 end:0x02004a00
+
+src/auto/func_02004a00.c:
+    complete
+    .text       start:0x02004a00 end:0x02004a80
+
+src/nnsys/snd/capture.c:
+    complete
+    .text       start:0x02004d64 end:0x02004d84
+
+src/auto/func_02004d84.c:
+    complete
+    .text       start:0x02004d84 end:0x02004e18
+
+src/auto/func_02004e18.c:
+    complete
+    .text       start:0x02004e18 end:0x02004e24
+
+src/auto/func_02004e24.c:
+    complete
+    .text       start:0x02004e24 end:0x02004e30
+
+src/auto/func_02004e30.c:
+    complete
+    .text       start:0x02004e30 end:0x02004e3c
+
+src/nnsys/snd/sndarc.c:
+    complete
+    .text       start:0x02004e3c end:0x02004ea0
+
+src/auto/func_02004ea0.c:
+    complete
+    .text       start:0x02004ea0 end:0x02004f18
+
+src/nnsys/snd/sndarc_2.c:
+    complete
+    .text       start:0x02004f18 end:0x02004f68
+
+src/auto/func_02005224.c:
+    complete
+    .text       start:0x02005224 end:0x02005234
+
+src/nnsys/snd/sndarc_3.c:
+    complete
+    .text       start:0x02005234 end:0x0200524c
+
+src/nnsys/snd/heap.c:
+    complete
+    .text       start:0x0200558c end:0x020055ac
+
+src/auto/func_02005630.c:
+    complete
+    .text       start:0x02005630 end:0x02005640
+
+src/nnsys/snd/heap_2.c:
+    complete
+    .text       start:0x02005640 end:0x020056a8
+
+src/nnsys/snd/heap_3.c:
+    complete
+    .text       start:0x02005764 end:0x0200577c
+
+src/nnsys/snd/sndarc_loader.c:
+    complete
+    .text       start:0x020059f8 end:0x02005a18
+
+src/auto/func_020065d0.c:
+    complete
+    .text       start:0x020065d0 end:0x020065d4
+
+src/nnsys/snd/sndarc_stream.c:
+    complete
+    .text       start:0x020065d4 end:0x020065f0
+
+src/auto/func_020065f0.c:
+    complete
+    .text       start:0x020065f0 end:0x020065f4
+
+src/auto/func_020065f4.c:
+    complete
+    .text       start:0x020065f4 end:0x02006620
+
+src/nnsys/snd/sndarc_stream_2.c:
+    complete
+    .text       start:0x02006620 end:0x02006678
+
+src/nnsys/snd/sndarc_stream_3.c:
+    complete
+    .text       start:0x02007214 end:0x02007264
+
+src/auto/func_02007378.c:
+    complete
+    .text       start:0x02007378 end:0x020073dc
+
+src/nnsys/snd/sndarc_stream_4.c:
+    complete
+    .text       start:0x02007478 end:0x020074b4
+
+src/auto/func_020077d8.c:
+    complete
+    .text       start:0x020077d8 end:0x020077f0
+
+src/auto/func_020077f0.c:
+    complete
+    .text       start:0x020077f0 end:0x02007808
+
+src/nnsys/snd/fader.c:
+    complete
+    .text       start:0x02007808 end:0x0200783c
+
+src/nnsys/snd/fader_2.c:
+    complete
+    .text       start:0x0200783c end:0x02007888
+
+src/auto/func_0200789c.c:
+    complete
+    .text       start:0x0200789c end:0x020078b4
+
+src/auto/func_02007a78.c:
+    complete
+    .text       start:0x02007a78 end:0x02007a90
+
+src/nnsys/fnd/heapcommon.c:
+    complete
+    .text       start:0x02007a90 end:0x02007aa8
+
+src/auto/func_02007aa8.c:
+    complete
+    .text       start:0x02007aa8 end:0x02007b34
+
+src/nnsys/fnd/heapcommon_2.c:
+    complete
+    .text       start:0x02007b34 end:0x02007b5c
+
+src/auto/func_02007c3c.c:
+    complete
+    .text       start:0x02007c3c end:0x02007c48
+
+src/nnsys/fnd/expheap_3.c:
+    complete
+    .text       start:0x02008130 end:0x02008160
+
+src/nnsys/fnd/expheap_4.c:
+    complete
+    .text       start:0x02008160 end:0x020081b4
+
+src/nnsys/fnd/frameheap.c:
+    complete
+    .text       start:0x0200822c end:0x02008238
+
+src/auto/func_0200949c.c:
+    complete
+    .text       start:0x0200949c end:0x020094a0
+
+src/nitro/gx/gx_4.c:
+    complete
+    .text       start:0x020095a8 end:0x020095f0
+
+src/auto/func_020094cc.c:
+    complete
+    .text       start:0x020094cc end:0x020094e8
+
+src/nitro/gx/gx_6.c:
+    complete
+    .text       start:0x020094a0 end:0x020094cc
+
+src/nitro/gx/gxstate.c:
+    complete
+    .text       start:0x020097d4 end:0x02009854
+
+src/nitro/gx/gx_vramcnt_3.c:
+    complete
+    .text       start:0x02009de4 end:0x02009e04
+
+src/nitro/gx/gx_vramcnt_5.c:
+    complete
+    .text       start:0x02009b6c end:0x02009ba4
+
+src/nitro/gx/gx_vramcnt_6.c:
+    complete
+    .text       start:0x02009b48 end:0x02009b6c
+
+src/nitro/gx/gx_vramcnt_7.c:
+    complete
+    .text       start:0x02009afc end:0x02009b48
+
+src/auto/func_02009ae8.c:
+    complete
+    .text       start:0x02009ae8 end:0x02009afc
+
+src/auto/func_02009ad4.c:
+    complete
+    .text       start:0x02009ad4 end:0x02009ae8
+
+src/nitro/gx/gx_vramcnt_8.c:
+    complete
+    .text       start:0x02009aac end:0x02009ad4
+
+src/auto/func_02009a84.c:
+    complete
+    .text       start:0x02009a84 end:0x02009aac
+
+src/auto/func_0200998c.c:
+    complete
+    .text       start:0x0200998c end:0x020099a0
+
+src/auto/func_02009978.c:
+    complete
+    .text       start:0x02009978 end:0x0200998c
+
+src/auto/func_02009954.c:
+    complete
+    .text       start:0x02009954 end:0x02009978
+
+src/auto/func_02009930.c:
+    complete
+    .text       start:0x02009930 end:0x02009954
+
+src/auto/func_0200991c.c:
+    complete
+    .text       start:0x0200991c end:0x02009930
+
+src/auto/func_02009908.c:
+    complete
+    .text       start:0x02009908 end:0x0200991c
+
+src/auto/func_020098f4.c:
+    complete
+    .text       start:0x020098f4 end:0x02009908
+
+src/auto/func_020098e0.c:
+    complete
+    .text       start:0x020098e0 end:0x020098f4
+
+src/auto/func_020098cc.c:
+    complete
+    .text       start:0x020098cc end:0x020098e0
+
+src/auto/func_020098b8.c:
+    complete
+    .text       start:0x020098b8 end:0x020098cc
+
+src/auto/func_020098a4.c:
+    complete
+    .text       start:0x020098a4 end:0x020098b8
+
+src/auto/func_0200987c.c:
+    complete
+    .text       start:0x0200987c end:0x020098a4
+
+src/auto/func_02009854.c:
+    complete
+    .text       start:0x02009854 end:0x0200987c
+
+src/auto/func_0200ae00.c:
+    complete
+    .text       start:0x0200ae00 end:0x0200ae20
+
+src/auto/func_0200adac.c:
+    complete
+    .text       start:0x0200adac end:0x0200adcc
+
+src/auto/func_0200ab40.c:
+    complete
+    .text       start:0x0200ab40 end:0x0200ab60
+
+src/auto/func_0200aaec.c:
+    complete
+    .text       start:0x0200aaec end:0x0200ab0c
+
+src/auto/func_0200af18.c:
+    complete
+    .text       start:0x0200af18 end:0x0200af34
+
+src/nitro/gx/g3imm.c:
+    complete
+    .text       start:0x0200afe8 end:0x0200b03c
+
+src/nitro/gx/g3x.c:
+    complete
+    .text       start:0x0200b4ac end:0x0200b608
+
+src/nitro/gx/g3x_5.c:
+    complete
+    .text       start:0x0200b228 end:0x0200b240
+
+src/nitro/gx/g3x_6.c:
+    complete
+    .text       start:0x0200b1f8 end:0x0200b228
+
+src/nitro/gx/g3_util_2.c:
+    complete
+    .text       start:0x0200b680 end:0x0200b6bc
+
+src/nitro/gx/g3_util_3.c:
+    complete
+    .text       start:0x0200b644 end:0x0200b680
+
+src/nitro/gx/g3_util_4.c:
+    complete
+    .text       start:0x0200b608 end:0x0200b644
+
+src/nitro/gx/gx_load2d.c:
+    complete
+    .text       start:0x0200c454 end:0x0200c6ac
+
+src/auto/func_0200c32c.c:
+    complete
+    .text       start:0x0200c32c end:0x0200c394
+
+src/auto/func_0200c2c4.c:
+    complete
+    .text       start:0x0200c2c4 end:0x0200c32c
+
+src/auto/func_0200c25c.c:
+    complete
+    .text       start:0x0200c25c end:0x0200c2c4
+
+src/auto/func_0200c1f4.c:
+    complete
+    .text       start:0x0200c1f4 end:0x0200c25c
+
+src/auto/func_0200c18c.c:
+    complete
+    .text       start:0x0200c18c end:0x0200c1f4
+
+src/auto/func_0200c124.c:
+    complete
+    .text       start:0x0200c124 end:0x0200c18c
+
+src/auto/func_0200c0bc.c:
+    complete
+    .text       start:0x0200c0bc end:0x0200c124
+
+src/auto/func_0200c054.c:
+    complete
+    .text       start:0x0200c054 end:0x0200c0bc
+
+src/auto/func_0200bfec.c:
+    complete
+    .text       start:0x0200bfec end:0x0200c054
+
+src/auto/func_0200bf84.c:
+    complete
+    .text       start:0x0200bf84 end:0x0200bfec
+
+src/auto/func_0200bf1c.c:
+    complete
+    .text       start:0x0200bf1c end:0x0200bf84
+
+src/auto/func_0200beb4.c:
+    complete
+    .text       start:0x0200beb4 end:0x0200bf1c
+
+src/auto/func_0200be4c.c:
+    complete
+    .text       start:0x0200be4c end:0x0200beb4
+
+src/nitro/gx/gx_load2d_8.c:
+    complete
+    .text       start:0x0200bb04 end:0x0200bb28
+
+src/nitro/gx/gx_load2d_10.c:
+    complete
+    .text       start:0x0200ba44 end:0x0200ba90
+
+src/auto/func_0200cc00.c:
+    complete
+    .text       start:0x0200cc00 end:0x0200cc04
+
+src/nitro/os/os_irqTable.c:
+    complete
+    .text       start:0x0200cae4 end:0x0200cb64
+
+src/nitro/os/os_interrupt.c:
+    complete
+    .text       start:0x0200ced4 end:0x0200ceec
+
+src/auto/func_0200d180.c:
+    complete
+    .text       start:0x0200d180 end:0x0200d190
+
+src/nitro/os/os_spinLock_2.c:
+    complete
+    .text       start:0x0200d0e0 end:0x0200d0f0
+
+src/nitro/os/os_spinLock_5.c:
+    complete
+    .text       start:0x0200cfb8 end:0x0200d020
+
+src/auto/func_0200cfa0.c:
+    complete
+    .text       start:0x0200cfa0 end:0x0200cfb8
+
+src/nitro/os/os_spinLock_6.c:
+    complete
+    .text       start:0x0200cf88 end:0x0200cfa0
+
+src/auto/func_0200cf80.c:
+    complete
+    .text       start:0x0200cf80 end:0x0200cf88
+
+src/nitro/os/os_printf.c:
+    complete
+    .text       start:0x0200dcdc end:0x0200dd08
+
+src/nitro/os/os_printf_5.c:
+    complete
+    .text       start:0x0200dbcc end:0x0200dbe4
+
+src/nitro/os/os_thread_2.c:
+    complete
+    .text       start:0x0200e934 end:0x0200e968
+
+src/auto/func_0200dd08.c:
+    complete
+    .text       start:0x0200dd08 end:0x0200dd18
+
+src/nitro/os/os_thread_8.c:
+    complete
+    .text       start:0x0200e2b8 end:0x0200e2e8
+
+src/nitro/os/os_thread_10.c:
+    complete
+    .text       start:0x0200e1a0 end:0x0200e208
+
+src/auto/func_0200e18c.c:
+    complete
+    .text       start:0x0200e18c end:0x0200e1a0
+
+src/nitro/os/os_thread_12.c:
+    complete
+    .text       start:0x0200e058 end:0x0200e0b8
+
+src/auto/OS_GetThreadPriority.c:
+    complete
+    .text       start:0x0200dea4 end:0x0200deac
+
+src/nitro/os/os_thread_14.c:
+    complete
+    .text       start:0x0200ddd8 end:0x0200ddf8
+
+src/auto/OS_SetThreadDestructor.c:
+    complete
+    .text       start:0x0200dd18 end:0x0200dd20
+
+src/nitro/os/os_context_2.c:
+    complete
+    .text       start:0x0200ea64 end:0x0200eaf4
+
+src/auto/OS_IsRunOnEmulator.c:
+    complete
+    .text       start:0x0200eb0c end:0x0200eb14
+
+src/nitro/os/os_emulator.c:
+    complete
+    .text       start:0x0200eaf4 end:0x0200eb0c
+
+src/nitro/os/os_mutex_2.c:
+    complete
+    .text       start:0x0200ee8c end:0x0200eed4
+
+src/nitro/os/os_mutex_3.c:
+    complete
+    .text       start:0x0200edd0 end:0x0200ee18
+
+src/nitro/os/os_cache.c:
+    complete
+    .text       start:0x0200efec end:0x0200f0a4
+
+src/nitro/os/os_init_2.c:
+    complete
+    .text       start:0x0200f0a4 end:0x0200f0f4
+
+src/nitro/os/os_arena.c:
+    complete
+    .text       start:0x0200f468 end:0x0200f580
+
+src/nitro/os/os_arena_3.c:
+    complete
+    .text       start:0x0200f17c end:0x0200f1a4
+
+src/nitro/os/os_alloc.c:
+    complete
+    .text       start:0x0200fb3c end:0x0200fb80
+
+src/auto/func_0200f580.c:
+    complete
+    .text       start:0x0200f580 end:0x0200f584
+
+src/auto/func_0200fb80.c:
+    complete
+    .text       start:0x0200fb80 end:0x0200fb94
+
+src/nitro/os/os_timer.c:
+    complete
+    .text       start:0x0200fdcc end:0x0200fde8
+
+src/auto/func_0200ff30.c:
+    complete
+    .text       start:0x0200ff30 end:0x0200ff40
+
+src/nitro/os/os_tick_2.c:
+    complete
+    .text       start:0x0200fde8 end:0x0200fdf8
+
+src/auto/func_020103d8.c:
+    complete
+    .text       start:0x020103d8 end:0x020103e8
+
+src/nitro/os/os_alarm_2.c:
+    complete
+    .text       start:0x020103c8 end:0x020103d8
+
+src/nitro/os/os_system.c:
+    complete
+    .text       start:0x0201054c end:0x02010560
+
+src/auto/func_02010560.c:
+    complete
+    .text       start:0x02010560 end:0x02010574
+
+src/auto/func_02010574.c:
+    complete
+    .text       start:0x02010574 end:0x0201058c
+
+src/nitro/os/os_system_2.c:
+    complete
+    .text       start:0x0201058c end:0x020105b8
+
+src/auto/func_020105c4.c:
+    complete
+    .text       start:0x020105c4 end:0x020105d0
+
+src/auto/__PROFILE_ENTRY.c:
+    complete
+    .text       start:0x02010604 end:0x02010608
+
+src/auto/__PROFILE_EXIT.c:
+    complete
+    .text       start:0x02010608 end:0x0201060c
+
+src/nitro/os/os_reset.c:
+    complete
+    .text       start:0x02010650 end:0x020106b8
+
+src/nitro/os/os_reset_2.c:
+    complete
+    .text       start:0x0201060c end:0x02010650
+
+src/nitro/os/os_ownerInfo.c:
+    complete
+    .text       start:0x02010734 end:0x02010750
+
+src/nitro/mi/mi_wram.c:
+    complete
+    .text       start:0x02010924 end:0x02010934
+
+src/nitro/mi/mi_dma.c:
+    complete
+    .text       start:0x02010b4c end:0x02010bf4
+
+src/auto/MI_SwapWord.c:
+    complete
+    .text       start:0x02011138 end:0x02011140
+
+src/nitro/mi/mi_uncompress.c:
+    complete
+    .text       start:0x02011140 end:0x020111d4
+
+src/nitro/mi/mi_init_2.c:
+    complete
+    .text       start:0x02011260 end:0x02011284
+
+src/nitro/snd/snd_interface.c:
+    complete
+    .text       start:0x020115ec end:0x02011738
+
+src/nitro/snd/snd_interface_2.c:
+    complete
+    .text       start:0x02011538 end:0x0201157c
+
+src/nitro/snd/snd_interface_4.c:
+    complete
+    .text       start:0x020114ac end:0x020114e0
+
+src/nitro/snd/snd_interface_6.c:
+    complete
+    .text       start:0x02011310 end:0x020113d0
+
+src/nitro/snd/snd_interface_7.c:
+    complete
+    .text       start:0x020112dc end:0x02011310
+
+src/nitro/snd/snd_interface_8.c:
+    complete
+    .text       start:0x02011284 end:0x020112dc
+
+src/nitro/snd/snd_main.c:
+    complete
+    .text       start:0x02011738 end:0x020117ac
+
+src/nitro/snd/snd_command.c:
+    complete
+    .text       start:0x02011ce8 end:0x02011d84
+
+src/nitro/snd/snd_command_6.c:
+    complete
+    .text       start:0x020118ec end:0x0201191c
+
+src/nitro/snd/snd_command_7.c:
+    complete
+    .text       start:0x0201184c end:0x020118ec
+
+src/nitro/snd/snd_alarm_2.c:
+    complete
+    .text       start:0x02012060 end:0x02012080
+
+src/nitro/snd/snd_alarm_4.c:
+    complete
+    .text       start:0x02011fd0 end:0x02012030
+
+src/nitro/snd/snd_work.c:
+    complete
+    .text       start:0x02012164 end:0x0201219c
+
+src/nitro/snd/snd_work_2.c:
+    complete
+    .text       start:0x02012130 end:0x02012164
+
+src/nitro/snd/snd_bank.c:
+    complete
+    .text       start:0x02012490 end:0x020124dc
+
+src/auto/func_02012290.c:
+    complete
+    .text       start:0x02012290 end:0x02012298
+
+src/nitro/snd/snd_bank_2.c:
+    complete
+    .text       start:0x02012258 end:0x02012290
+
+src/nitro/pxi/pxi_init_2.c:
+    complete
+    .text       start:0x02012658 end:0x02012664
+
+src/nitro/fs/fs_command_default_2.c:
+    complete
+    .text       start:0x020134a4 end:0x020134d8
+
+src/nitro/fs/fs_command_default_3.c:
+    complete
+    .text       start:0x02012bc4 end:0x02012bec
+
+src/auto/func_02012bbc.c:
+    complete
+    .text       start:0x02012bbc end:0x02012bc4
+
+src/nitro/fs/fs_archive_2.c:
+    complete
+    .text       start:0x02014168 end:0x02014190
+
+src/nitro/fs/fs_archive_3.c:
+    complete
+    .text       start:0x0201413c end:0x02014168
+
+src/nitro/fs/fs_archive_4.c:
+    complete
+    .text       start:0x02014118 end:0x0201413c
+
+src/nitro/fs/fs_archive_5.c:
+    complete
+    .text       start:0x02013e7c end:0x02013f20
+
+src/nitro/fs/fs_archive_6.c:
+    complete
+    .text       start:0x02013e34 end:0x02013e7c
+
+src/nitro/fs/fs_archive_11.c:
+    complete
+    .text       start:0x02013668 end:0x02013688
+
+src/nitro/fs/fs_file.c:
+    complete
+    .text       start:0x020147b8 end:0x020147f4
+
+src/auto/func_020143f0.c:
+    complete
+    .text       start:0x020143f0 end:0x02014438
+
+src/nitro/fs/fs_file_4.c:
+    complete
+    .text       start:0x020142c4 end:0x02014320
+
+src/auto/func_020142b4.c:
+    complete
+    .text       start:0x020142b4 end:0x020142c4
+
+src/nitro/fs/fs_rom.c:
+    complete
+    .text       start:0x02014afc end:0x02014b24
+
+src/auto/FSi_WriteDummyCallback.c:
+    complete
+    .text       start:0x02014a10 end:0x02014a18
+
+src/nitro/fs/fs_rom_2.c:
+    complete
+    .text       start:0x02014a18 end:0x02014aa8
+
+src/auto/FSi_ReadDummyCallback.c:
+    complete
+    .text       start:0x02014aa8 end:0x02014ab0
+
+src/lib/FSi_EmptyArchiveProc_2.c:
+    complete
+    .text       start:0x02014a08 end:0x02014a10
+
+src/nitro/fs/fs_rom_4.c:
+    complete
+    .text       start:0x020147f4 end:0x02014814
+
+src/nitro/fs/fs_overlay_2.c:
+    complete
+    .text       start:0x02015120 end:0x02015164
+
+src/nitro/fs/fs_overlay_4.c:
+    complete
+    .text       start:0x02014b78 end:0x02014b94
+
+src/auto/func_02015720.c:
+    complete
+    .text       start:0x02015720 end:0x02015760
+
+src/lib/DGT_Hash2SetSource_2.c:
+    complete
+    .text       start:0x020159f4 end:0x02015b50
+
+src/lib/DGT_Hash2Reset_2.c:
+    complete
+    .text       start:0x02015b50 end:0x02015ba0
+
+src/nitro/spi/tp_5.c:
+    complete
+    .text       start:0x020166fc end:0x0201671c
+
+src/auto/func_02016478.c:
+    complete
+    .text       start:0x02016478 end:0x02016488
+
+src/lib/PMi_DummyCallback_2.c:
+    complete
+    .text       start:0x02017a2c end:0x02017a34
+
+src/nitro/spi/pm.c:
+    complete
+    .text       start:0x02017648 end:0x02017684
+
+src/nitro/spi/pm_3.c:
+    complete
+    .text       start:0x020175a4 end:0x020175e0
+
+src/nitro/spi/pm_4.c:
+    complete
+    .text       start:0x020174d8 end:0x02017514
+
+src/nitro/spi/pm_5.c:
+    complete
+    .text       start:0x02017428 end:0x020174d8
+
+src/nitro/spi/pm_6.c:
+    complete
+    .text       start:0x020173ec end:0x02017428
+
+src/nitro/spi/pm_8.c:
+    complete
+    .text       start:0x02017344 end:0x02017374
+
+src/nitro/spi/pm_9.c:
+    complete
+    .text       start:0x02016fd8 end:0x02017014
+
+src/auto/func_02016f48.c:
+    complete
+    .text       start:0x02016f48 end:0x02016f84
+
+src/auto/func_02016ebc.c:
+    complete
+    .text       start:0x02016ebc end:0x02016ef8
+
+src/auto/func_02016ea8.c:
+    complete
+    .text       start:0x02016ea8 end:0x02016ebc
+
+src/nitro/spi/pm_10.c:
+    complete
+    .text       start:0x02016e14 end:0x02016ea8
+
+src/nitro/spi/pm_11.c:
+    complete
+    .text       start:0x02016db4 end:0x02016e14
+
+src/auto/func_02016d9c.c:
+    complete
+    .text       start:0x02016d9c end:0x02016db4
+
+src/auto/func_02016d84.c:
+    complete
+    .text       start:0x02016d84 end:0x02016d9c
+
+src/nitro/rtc/external_3.c:
+    complete
+    .text       start:0x02017adc end:0x02017b70
+
+src/nitro/rtc/internal.c:
+    complete
+    .text       start:0x020182f4 end:0x02018358
+
+src/nitro/rtc/convert.c:
+    complete
+    .text       start:0x020184c4 end:0x02018558
+
+src/nitro/rtc/convert_2.c:
+    complete
+    .text       start:0x020184a8 end:0x020184c4
+
+src/nitro/card/card_common.c:
+    complete
+    .text       start:0x02018654 end:0x02018690
+
+src/auto/func_02018644.c:
+    complete
+    .text       start:0x02018644 end:0x02018654
+
+src/nitro/card/card_common_3.c:
+    complete
+    .text       start:0x02018558 end:0x020185cc
+
+src/nitro/card/card_backup.c:
+    complete
+    .text       start:0x02018d88 end:0x02018dc4
+
+src/auto/func_02018c34.c:
+    complete
+    .text       start:0x02018c34 end:0x02018c40
+
+src/nitro/card/card_rom_2.c:
+    complete
+    .text       start:0x020190b4 end:0x020190cc
+
+src/auto/func_02019870.c:
+    complete
+    .text       start:0x02019870 end:0x020199c4
+
+src/nitro/card/card_pullOut_3.c:
+    complete
+    .text       start:0x02019b44 end:0x02019bcc
+
+src/nitro/wm/wm_system_3.c:
+    complete
+    .text       start:0x0201a290 end:0x0201a318
+
+src/nitro/wm/wm_system_4.c:
+    complete
+    .text       start:0x0201a274 end:0x0201a290
+
+src/nitro/wm/wm_sync.c:
+    complete
+    .text       start:0x0201aeb8 end:0x0201af04
+
+src/auto/func_0201ad70.c:
+    complete
+    .text       start:0x0201ad70 end:0x0201add8
+
+src/nitro/wm/wm_sync_2.c:
+    complete
+    .text       start:0x0201acf8 end:0x0201ad70
+
+src/nitro/wm/wm_sync_3.c:
+    complete
+    .text       start:0x0201aae0 end:0x0201ab0c
+
+src/nitro/wm/wm_standard.c:
+    complete
+    .text       start:0x0201b798 end:0x0201b804
+
+src/nitro/wm/wm_standard_2.c:
+    complete
+    .text       start:0x0201b6c0 end:0x0201b798
+
+src/nitro/wm/wm_standard_3.c:
+    complete
+    .text       start:0x0201b658 end:0x0201b6c0
+
+src/nitro/wm/wm_standard_4.c:
+    complete
+    .text       start:0x0201b5d0 end:0x0201b658
+
+src/nitro/wm/wm_standard_5.c:
+    complete
+    .text       start:0x0201b3f8 end:0x0201b4c8
+
+src/nitro/wm/wm_standard_6.c:
+    complete
+    .text       start:0x0201b3b0 end:0x0201b3f8
+
+src/nitro/wm/wm_standard_8.c:
+    complete
+    .text       start:0x0201b0e8 end:0x0201b130
+
+src/nitro/wm/wm_mp_2.c:
+    complete
+    .text       start:0x0201b804 end:0x0201b890
+
+src/nitro/wm/wm_dcf.c:
+    complete
+    .text       start:0x0201bde4 end:0x0201beb0
+
+src/nitro/wm/wm_dcf_2.c:
+    complete
+    .text       start:0x0201bc80 end:0x0201bd08
+
+src/nitro/wm/wm_ds_2.c:
+    complete
+    .text       start:0x0201beb0 end:0x0201beec
+
+src/nitro/wm/wm_ks.c:
+    complete
+    .text       start:0x0201cbec end:0x0201cc18
+
+src/auto/func_0201cbe0.c:
+    complete
+    .text       start:0x0201cbe0 end:0x0201cbec
+
+src/nitro/wm/wm_etc.c:
+    complete
+    .text       start:0x0201cf3c end:0x0201cfc0
+
+src/nitro/wm/wm_etc_2.c:
+    complete
+    .text       start:0x0201ce9c end:0x0201cf3c
+
+src/nitro/wm/wm_etc_3.c:
+    complete
+    .text       start:0x0201cdd4 end:0x0201ce9c
+
+src/nitro/wm/wm_etc_4.c:
+    complete
+    .text       start:0x0201cd64 end:0x0201cdd4
+
+src/nitro/wm/wm_etc_5.c:
+    complete
+    .text       start:0x0201ccf8 end:0x0201cd64
+
+src/nitro/wm/wm_etc_7.c:
+    complete
+    .text       start:0x0201cc18 end:0x0201cc78
+
+src/nitro/mb/mb_parent.c:
+    complete
+    .text       start:0x0201e484 end:0x0201e4b0
+
+src/nitro/mb/mb_parent_2.c:
+    complete
+    .text       start:0x0201e38c end:0x0201e484
+
+src/nitro/mb/mb_parent_3.c:
+    complete
+    .text       start:0x0201e240 end:0x0201e290
+
+src/nitro/mb/mb_parent_4.c:
+    complete
+    .text       start:0x0201e204 end:0x0201e240
+
+src/nitro/mb/mb_parent_5.c:
+    complete
+    .text       start:0x0201d774 end:0x0201d82c
+
+src/nitro/mb/mb_parent_6.c:
+    complete
+    .text       start:0x0201cfc0 end:0x0201d010
+
+src/nitro/mb/mb_fileinfo.c:
+    complete
+    .text       start:0x0201ed38 end:0x0201edcc
+
+src/nitro/mb/mb_common.c:
+    complete
+    .text       start:0x0201f304 end:0x0201f340
+
+src/nitro/mb/mb_gameinfo.c:
+    complete
+    .text       start:0x0201fb28 end:0x0201fc24
+
+src/nitro/mb/mb_wm_base_6.c:
+    complete
+    .text       start:0x0201fe28 end:0x0201fe88
+
+src/nitro/mb/mb_cache.c:
+    complete
+    .text       start:0x02021c9c end:0x02021cb0
+
+src/nitro/mb/mb_task.c:
+    complete
+    .text       start:0x02021e94 end:0x02021edc
+
+src/nitro/mb/mb_task_2.c:
+    complete
+    .text       start:0x02021cb0 end:0x02021d04
+
+src/nitro/ctrdg/ctrdg.c:
+    complete
+    .text       start:0x02022708 end:0x02022744
+
+src/nitro/ctrdg/ctrdg_3.c:
+    complete
+    .text       start:0x0202258c end:0x020225d4
+
+src/nitro/ctrdg/ctrdg_5.c:
+    complete
+    .text       start:0x020224b0 end:0x020224d8
+
+src/nitro/ctrdg/ctrdg_6.c:
+    complete
+    .text       start:0x020223f8 end:0x0202244c
+
+src/nitro/ctrdg/ctrdg_task.c:
+    complete
+    .text       start:0x02022c5c end:0x02022cec
+
+src/nitro/ctrdg/ctrdg_task_2.c:
+    complete
+    .text       start:0x02022c48 end:0x02022c5c
+
+src/nitro/math/math.c:
+    complete
+    .text       start:0x02022cec end:0x02022d30
+
+src/nitro/math/crc.c:
+    complete
+    .text       start:0x02022d30 end:0x02022dd0
+
+src/nitro/std/std_string.c:
+    complete
+    .text       start:0x020232a0 end:0x020232c8
+
+src/msl/abort_exit_arm_eabi.c:
+    complete
+    .text       start:0x02023330 end:0x020233a0
+
+src/msl/math_2.c:
+    complete
+    .text       start:0x020234c8 end:0x020234e0
+
+src/auto/func_020234e0.c:
+    complete
+    .text       start:0x020234e0 end:0x020234f8
+
+src/auto/func_020234f8.c:
+    complete
+    .text       start:0x020234f8 end:0x0202350c
+
+src/auto/func_02023574.c:
+    complete
+    .text       start:0x02023574 end:0x02023580
+
+src/auto/func_02023580.c:
+    complete
+    .text       start:0x02023580 end:0x020235bc
+
+src/auto/__convert_from_newlines.c:
+    complete
+    .text       start:0x020235bc end:0x020235c0
+
+src/msl/buffer_io.c:
+    complete
+    .text       start:0x020235c0 end:0x020235f0
+
+src/msl/mbstring.c:
+    complete
+    .text       start:0x02023a2c end:0x02023a64
+
+src/auto/func_02023a64.c:
+    complete
+    .text       start:0x02023a64 end:0x02023a78
+
+src/msl/mbstring_2.c:
+    complete
+    .text       start:0x02023a78 end:0x02023a94
+
+src/msl/mem.c:
+    complete
+    .text       start:0x02023c00 end:0x02023c14
+
+src/auto/func_02025da0.c:
+    complete
+    .text       start:0x02025da0 end:0x02025dcc
+
+src/msl/printf_2.c:
+    complete
+    .text       start:0x02025dcc end:0x02025e10
+
+src/msl/rand_2.c:
+    complete
+    .text       start:0x02025fe4 end:0x02026018
+
+src/auto/func_02026018.c:
+    complete
+    .text       start:0x02026018 end:0x02026028
+
+src/auto/func_020274a4.c:
+    complete
+    .text       start:0x020274a4 end:0x020274c0
+
+src/auto/func_02028b24.c:
+    complete
+    .text       start:0x02028b24 end:0x02028b34
+
+src/auto/func_020294c8.c:
+    complete
+    .text       start:0x020294c8 end:0x020294dc
+
+src/msl/wmem.c:
+    complete
+    .text       start:0x02029550 end:0x02029560
+
+src/msl/w_pow.c:
+    complete
+    .text       start:0x0202cc0c end:0x0202cc18
+
+src/msl/ansi_fp.c:
+    complete
+    .text       start:0x0202ccd4 end:0x0202cd14
+
+src/auto/func_0202e178.c:
+    complete
+    .text       start:0x0202e178 end:0x0202e190
+
+src/lib/OSi_FreeStackAlloc_2.c:
+    complete
+    .text       start:0x0202e190 end:0x0202e1a8
+
+src/auto/func_0202e210.c:
+    complete
+    .text       start:0x0202e210 end:0x0202e21c
+
+src/auto/func_0202f274.c:
+    complete
+    .text       start:0x0202f274 end:0x0202f27c
+
+src/msl/fp_compare.c:
+    complete
+    .text       start:0x0202f27c end:0x0202f3b8
+
+src/auto/_dls.c:
+    complete
+    .text       start:0x0202f3b8 end:0x0202f454
+
+src/msl/fp_compare_2.c:
+    complete
+    .text       start:0x0202f454 end:0x0202f4e0
+
+src/auto/_dneq.c:
+    complete
+    .text       start:0x0202f4e0 end:0x0202f56c
+
+src/auto/func_020303e8.c:
+    complete
+    .text       start:0x020303e8 end:0x020303ec
+
+src/auto/func_020304a8.c:
+    complete
+    .text       start:0x020304a8 end:0x020304b0
+
+src/auto/func_02031608.c:
+    complete
+    .text       start:0x02031608 end:0x0203160c
+
+src/auto/__end__catch.c:
+    complete
+    .text       start:0x02031990 end:0x020319b8
+
+src/auto/func_020319b8.c:
+    complete
+    .text       start:0x020319b8 end:0x020319cc
+
+src/auto/func_020319cc.c:
+    complete
+    .text       start:0x020319cc end:0x020319d8
+
+src/auto/func_020319d8.c:
+    complete
+    .text       start:0x020319d8 end:0x02031a18
+
+src/auto/func_02031a18.c:
+    complete
+    .text       start:0x02031a18 end:0x02031a1c
+
+src/auto/func_02031a80.c:
+    complete
+    .text       start:0x02031a80 end:0x02031a94
+
+src/auto/func_02031ac0.c:
+    complete
+    .text       start:0x02031ac0 end:0x02031acc
+
+src/auto/func_02031acc.c:
+    complete
+    .text       start:0x02031acc end:0x02031ae0
+
+src/auto/func_02031ae0.c:
+    complete
+    .text       start:0x02031ae0 end:0x02031aec
+
+src/auto/func_02031e0c.c:
+    complete
+    .text       start:0x02031e0c end:0x02031e40
+
+src/auto/func_02031e40.c:
+    complete
+    .text       start:0x02031e40 end:0x02031e44
+
+src/auto/func_02031e44.c:
+    complete
+    .text       start:0x02031e44 end:0x02031e58
+
+src/auto/func_02031e58.c:
+    complete
+    .text       start:0x02031e58 end:0x02031e74
+
+src/auto/func_02031e74.c:
+    complete
+    .text       start:0x02031e74 end:0x02031e88
+
+src/auto/func_02031e88.c:
+    complete
+    .text       start:0x02031e88 end:0x02031e9c
+
+src/auto/func_02031e9c.c:
+    complete
+    .text       start:0x02031e9c end:0x02031eb8
+
+src/auto/func_02031eb8.c:
+    complete
+    .text       start:0x02031eb8 end:0x02031ec4
+
+src/auto/func_02031ec4.c:
+    complete
+    .text       start:0x02031ec4 end:0x02031ed0
+
+src/auto/func_02031ed0.c:
+    complete
+    .text       start:0x02031ed0 end:0x02031ee8
+
+src/auto/func_02031ee8.c:
+    complete
+    .text       start:0x02031ee8 end:0x02031f00
+
+src/msl/__register_global_object_2.c:
+    complete
+    .text       start:0x02031f00 end:0x02031f20
+
+src/auto/func_020321ec.c:
+    complete
+    .text       start:0x020321ec end:0x0203221c
+
+src/msl/__arm_eabi_init.c:
+    complete
+    .text       start:0x020322e0 end:0x020322ec
+
+src/auto/OS_SetProtectionRegion1.c:
+    complete
+    .text       start:0x0200fbc8 end:0x0200fbd0
+
+src/nitro/mi/mi_memory.c:
+    complete
+    .text       start:0x02010e50 end:0x02010e84
+
+src/auto/func_02002708.c:
+    complete
+    .text       start:0x02002708 end:0x0200273c
+
+src/auto/func_02003948.c:
+    complete
+    .text       start:0x02003948 end:0x02003b68
+
+src/nitro/os/os_printf_2.c:
+    complete
+    .text       start:0x0200dc74 end:0x0200dcdc
+
+src/nitro/snd/snd_interface_3.c:
+    complete
+    .text       start:0x020114e0 end:0x02011538
+
+src/nitro/snd/snd_interface_5.c:
+    complete
+    .text       start:0x020113d0 end:0x02011454
+
+src/auto/func_0202b504.c:
+    complete
+    .text       start:0x0202b504 end:0x0202b520
+
+src/auto/func_02030734.c:
+    complete
+    .text       start:0x02030734 end:0x02030750
+
+src/donor/func_020083e0.c:
+    complete
+    .text       start:0x020083e0 end:0x020083f8
+
+src/nitro/os/os_context.c:
+    complete
+    .text       start:0x0200e9f8 end:0x0200ea64
+
+src/nitro/mi/mi_memory_2.c:
+    complete
+    .text       start:0x02010e98 end:0x02011138
+
+src/nitro/ctrdg/ctrdg_4.c:
+    complete
+    .text       start:0x02022558 end:0x0202258c
+
+src/donor/func_02023b94.c:
+    complete
+    .text       start:0x02023b94 end:0x02023bb4
+
+src/donor/func_02023c14.c:
+    complete
+    .text       start:0x02023c14 end:0x02023c40
+
+src/donor/func_02025fb8.c:
+    complete
+    .text       start:0x02025fb8 end:0x02025fe4
+
+src/donor/func_0202771c.c:
+    complete
+    .text       start:0x0202771c end:0x02027750
+
+src/donor/func_0202c6fc.c:
+    complete
+    .text       start:0x0202c6fc end:0x0202c724
+
+src/donor/func_0202c724.c:
+    complete
+    .text       start:0x0202c724 end:0x0202c744
+
+src/donor/func_0202d968.c:
+    complete
+    .text       start:0x0202d968 end:0x0202da10
+
+src/donor/func_0202e14c.c:
+    complete
+    .text       start:0x0202e14c end:0x0202e178
+
+src/donor/_d2f.c:
+    complete
+    .text       start:0x0202e534 end:0x0202e638
+
+src/donor/func_02030474.c:
+    complete
+    .text       start:0x02030474 end:0x020304a8
+
+src/msl/__destroy_global_chain_2.c:
+    complete
+    .text       start:0x02031b18 end:0x02031b5c
+
+src/donor/func_02023c40.c:
+    complete
+    .text       start:0x02023c40 end:0x02023c6c
+
+src/donor/func_0200093c.c:
+    complete
+    .text       start:0x0200093c end:0x02000950
+
+src/donor/func_02004b7c.c:
+    complete
+    .text       start:0x02004b7c end:0x02004bd4
+
+src/donor/NNS_SndArcGetStrmPlayerInfo.c:
+    complete
+    .text       start:0x02004f68 end:0x02004fcc
+
+src/donor/NNS_SndArcGetPlayerInfo.c:
+    complete
+    .text       start:0x02004fcc end:0x02005030
+
+src/donor/NNS_SndArcGetStrmInfo.c:
+    complete
+    .text       start:0x02005030 end:0x02005094
+
+src/donor/NNS_SndArcGetWaveArcInfo.c:
+    complete
+    .text       start:0x02005094 end:0x020050f8
+
+src/donor/NNS_SndArcGetBankInfo.c:
+    complete
+    .text       start:0x020050f8 end:0x0200515c
+
+src/donor/NNS_SndArcGetSeqArcInfo.c:
+    complete
+    .text       start:0x0200515c end:0x020051c0
+
+src/donor/NNS_SndArcGetSeqInfo.c:
+    complete
+    .text       start:0x020051c0 end:0x02005224
+
+src/nnsys/snd/sndarc_player.c:
+    complete
+    .text       start:0x0200623c end:0x02006300
+
+src/donor/StrmThread.c:
+    complete
+    .text       start:0x02006570 end:0x020065d0
+
+src/nnsys/snd/seqdata.c:
+    complete
+    .text       start:0x02007798 end:0x020077d8
+
+src/nnsys/fnd/list.c:
+    complete
+    .text       start:0x02007888 end:0x0200789c
+
+src/nnsys/fnd/list_2.c:
+    complete
+    .text       start:0x02007a4c end:0x02007a78
+
+src/nnsys/fnd/expheap.c:
+    complete
+    .text       start:0x02007c8c end:0x02007d7c
+
+src/nnsys/fnd/expheap_2.c:
+    complete
+    .text       start:0x02008100 end:0x02008130
+
+src/donor/FreeTail.c:
+    complete
+    .text       start:0x0200827c end:0x020082ac
+
+src/donor/func_020082ac.c:
+    complete
+    .text       start:0x020082ac end:0x020082c4
+
+src/nitro/fx/fx_mtx22.c:
+    complete
+    .text       start:0x02008410 end:0x020084c4
+
+src/donor/MTX_Identity33_.c:
+    complete
+    .text       start:0x020084c4 end:0x020084e8
+
+src/nitro/fx/fx_mtx33.c:
+    complete
+    .text       start:0x020085a4 end:0x02008668
+
+src/nitro/fx/fx_mtx33_2.c:
+    complete
+    .text       start:0x02008520 end:0x020085a4
+
+src/nitro/fx/fx_mtx43.c:
+    complete
+    .text       start:0x02008d68 end:0x02008e20
+
+src/nitro/fx/fx_mtx43_2.c:
+    complete
+    .text       start:0x02008d28 end:0x02008d68
+
+src/nitro/fx/fx_mtx43_3.c:
+    complete
+    .text       start:0x020086c0 end:0x02008994
+
+src/nitro/fx/fx_cp_2.c:
+    complete
+    .text       start:0x02008f34 end:0x02008fac
+
+src/nitro/fx/fx_cp_3.c:
+    complete
+    .text       start:0x02008f08 end:0x02008f34
+
+src/donor/func_02008e20.c:
+    complete
+    .text       start:0x02008e20 end:0x02008e78
+
+src/nitro/fx/fx_vec.c:
+    complete
+    .text       start:0x02009040 end:0x020092c8
+
+src/nitro/fx/fx_atanidx.c:
+    complete
+    .text       start:0x020092c8 end:0x0200949c
+
+src/nitro/gx/gx_2.c:
+    complete
+    .text       start:0x02009620 end:0x02009650
+
+src/nitro/gx/gx_3.c:
+    complete
+    .text       start:0x020095f0 end:0x02009620
+
+src/nitro/gx/gx_5.c:
+    complete
+    .text       start:0x020094e8 end:0x020095a8
+
+src/nitro/gx/gx_vramcnt.c:
+    complete
+    .text       start:0x02009ebc end:0x0200a99c
+
+src/nitro/gx/gx_vramcnt_2.c:
+    complete
+    .text       start:0x02009e04 end:0x02009ebc
+
+src/nitro/gx/gx_vramcnt_4.c:
+    complete
+    .text       start:0x02009ba4 end:0x02009de4
+
+src/nitro/gx/gx_vramcnt_9.c:
+    complete
+    .text       start:0x020099a0 end:0x02009a84
+
+src/donor/func_0200ae20.c:
+    complete
+    .text       start:0x0200ae20 end:0x0200ae54
+
+src/nitro/gx/gx_bgcnt.c:
+    complete
+    .text       start:0x0200ab94 end:0x0200adac
+
+src/donor/func_0200ab60.c:
+    complete
+    .text       start:0x0200ab60 end:0x0200ab94
+
+src/nitro/gx/gx_bgcnt_2.c:
+    complete
+    .text       start:0x0200a99c end:0x0200aaec
+
+src/nitro/gx/g2.c:
+    complete
+    .text       start:0x0200af34 end:0x0200afe8
+
+src/nitro/gx/g3x_2.c:
+    complete
+    .text       start:0x0200b424 end:0x0200b4ac
+
+src/donor/G3X_ClearFifo.c:
+    complete
+    .text       start:0x0200b3f0 end:0x0200b424
+
+src/nitro/gx/g3x_3.c:
+    complete
+    .text       start:0x0200b294 end:0x0200b3f0
+
+src/nitro/gx/g3x_4.c:
+    complete
+    .text       start:0x0200b240 end:0x0200b294
+
+src/nitro/gx/g3x_7.c:
+    complete
+    .text       start:0x0200b150 end:0x0200b1f8
+
+src/nitro/gx/g3x_8.c:
+    complete
+    .text       start:0x0200b0d0 end:0x0200b150
+
+src/donor/GXi_NopClearFifo128_.c:
+    complete
+    .text       start:0x0200b03c end:0x0200b0d0
+
+src/nitro/gx/g3_util.c:
+    complete
+    .text       start:0x0200b6bc end:0x0200b854
+
+src/nitro/gx/gx_load2d_2.c:
+    complete
+    .text       start:0x0200c3f4 end:0x0200c454
+
+src/nitro/gx/gx_load2d_3.c:
+    complete
+    .text       start:0x0200c394 end:0x0200c3f4
+
+src/nitro/gx/gx_load2d_9.c:
+    complete
+    .text       start:0x0200ba90 end:0x0200bb04
+
+src/donor/GX_SendFifo48B.c:
+    complete
+    .text       start:0x0200ca14 end:0x0200ca38
+
+src/donor/GX_SendFifo128B.c:
+    complete
+    .text       start:0x0200ca38 end:0x0200ca64
+
+src/nitro/os/os_interrupt_2.c:
+    complete
+    .text       start:0x0200cd6c end:0x0200cdb8
+
+src/nitro/os/os_interrupt_3.c:
+    complete
+    .text       start:0x0200ccec end:0x0200cd20
+
+src/nitro/os/os_interrupt_4.c:
+    complete
+    .text       start:0x0200ccb4 end:0x0200ccec
+
+src/nitro/os/os_interrupt_5.c:
+    complete
+    .text       start:0x0200cc6c end:0x0200ccb4
+
+src/nitro/os/os_interrupt_6.c:
+    complete
+    .text       start:0x0200cc38 end:0x0200cc6c
+
+src/nitro/os/os_spinLock_3.c:
+    complete
+    .text       start:0x0200d060 end:0x0200d0e0
+
+src/donor/func_0200cef8.c:
+    complete
+    .text       start:0x0200cef8 end:0x0200cf50
+
+src/donor/func_0200cf50.c:
+    complete
+    .text       start:0x0200cf50 end:0x0200cf80
+
+src/nitro/os/os_printf_3.c:
+    complete
+    .text       start:0x0200dc14 end:0x0200dc74
+
+src/nitro/os/os_printf_4.c:
+    complete
+    .text       start:0x0200dbe4 end:0x0200dc14
+
+src/donor/func_0200db9c.c:
+    complete
+    .text       start:0x0200db9c end:0x0200dbcc
+
+src/donor/OSi_InsertLinkToQueue.c:
+    complete
+    .text       start:0x0200e968 end:0x0200e9e0
+
+src/donor/func_0200e8e0.c:
+    complete
+    .text       start:0x0200e8e0 end:0x0200e934
+
+src/donor/func_0200df60.c:
+    complete
+    .text       start:0x0200df60 end:0x0200df7c
+
+src/nitro/os/os_thread_15.c:
+    complete
+    .text       start:0x0200dd90 end:0x0200ddd8
+
+src/donor/func_0200ecf8.c:
+    complete
+    .text       start:0x0200ecf8 end:0x0200eda0
+
+src/donor/func_0200ec4c.c:
+    complete
+    .text       start:0x0200ec4c end:0x0200ecf8
+
+src/donor/func_0200eb98.c:
+    complete
+    .text       start:0x0200eb98 end:0x0200ec4c
+
+src/donor/OS_ReadMessage.c:
+    complete
+    .text       start:0x0200eb14 end:0x0200eb98
+
+src/donor/func_0200eed4.c:
+    complete
+    .text       start:0x0200eed4 end:0x0200ef44
+
+src/donor/func_0200ee18.c:
+    complete
+    .text       start:0x0200ee18 end:0x0200ee8c
+
+src/donor/func_0200f0f4.c:
+    complete
+    .text       start:0x0200f0f4 end:0x0200f17c
+
+src/donor/DLInsert.c:
+    complete
+    .text       start:0x0200fa74 end:0x0200fb3c
+
+src/donor/OS_FreeToHeap.c:
+    complete
+    .text       start:0x0200f8d4 end:0x0200f948
+
+src/donor/func_0200f7dc.c:
+    complete
+    .text       start:0x0200f7dc end:0x0200f898
+
+src/donor/func_0200f73c.c:
+    complete
+    .text       start:0x0200f73c end:0x0200f7dc
+
+src/donor/func_0200f584.c:
+    complete
+    .text       start:0x0200f584 end:0x0200f73c
+
+src/donor/func_0200fb94.c:
+    complete
+    .text       start:0x0200fb94 end:0x0200fba4
+
+src/donor/func_0200fba4.c:
+    complete
+    .text       start:0x0200fba4 end:0x0200fbb4
+
+src/nitro/os/os_protectionRegion.c:
+    complete
+    .text       start:0x0200fbb4 end:0x0200fbc8
+
+src/donor/OSi_ExceptionHandler.c:
+    complete
+    .text       start:0x0200fbd8 end:0x0200fc4c
+
+src/nitro/os/os_exception.c:
+    complete
+    .text       start:0x0200fc4c end:0x0200fc60
+
+src/donor/func_0201019c.c:
+    complete
+    .text       start:0x0201019c end:0x02010210
+
+src/nitro/os/os_alarm_4.c:
+    complete
+    .text       start:0x0200ffdc end:0x0200ffec
+
+src/nitro/os/os_system_3.c:
+    complete
+    .text       start:0x020105d0 end:0x020105dc
+
+src/donor/OS_GetOwnerInfo.c:
+    complete
+    .text       start:0x020106b8 end:0x02010734
+
+src/donor/OSi_InitVramExclusive.c:
+    complete
+    .text       start:0x020107e0 end:0x02010814
+
+src/nitro/os/os_vramExclusive.c:
+    complete
+    .text       start:0x02010758 end:0x020107e0
+
+src/donor/func_02010910.c:
+    complete
+    .text       start:0x02010910 end:0x02010924
+
+src/donor/OS_Halt.c:
+    complete
+    .text       start:0x02010904 end:0x02010910
+
+src/nitro/mi/mi_dma_2.c:
+    complete
+    .text       start:0x020109a4 end:0x02010b4c
+
+src/donor/MIi_CpuClear32.c:
+    complete
+    .text       start:0x02010e84 end:0x02010e98
+
+src/donor/SND_StopTimer.c:
+    complete
+    .text       start:0x0201157c end:0x020115ec
+
+src/donor/func_02011454.c:
+    complete
+    .text       start:0x02011454 end:0x020114ac
+
+src/nitro/snd/snd_command_9.c:
+    complete
+    .text       start:0x020117ac end:0x020117f4
+
+src/nitro/snd/snd_alarm.c:
+    complete
+    .text       start:0x02012080 end:0x020120b0
+
+src/nitro/snd/snd_alarm_3.c:
+    complete
+    .text       start:0x02012030 end:0x02012060
+
+src/nitro/snd/snd_work_3.c:
+    complete
+    .text       start:0x020120b0 end:0x02012130
+
+src/nitro/snd/snd_util.c:
+    complete
+    .text       start:0x0201219c end:0x02012210
+
+src/donor/SND_AssignWaveArc.c:
+    complete
+    .text       start:0x0201257c end:0x02012658
+
+src/donor/SND_DestroyBank.c:
+    complete
+    .text       start:0x020124dc end:0x0201257c
+
+src/donor/SND_GetFirstInstDataPos.c:
+    complete
+    .text       start:0x02012470 end:0x02012490
+
+src/donor/SND_GetWaveDataAddress.c:
+    complete
+    .text       start:0x02012210 end:0x02012258
+
+src/donor/PXI_InitFifo.c:
+    complete
+    .text       start:0x020128d0 end:0x020129dc
+
+src/nitro/pxi/pxi_fifo.c:
+    complete
+    .text       start:0x02012864 end:0x020128d0
+
+src/nitro/pxi/pxi_fifo_2.c:
+    complete
+    .text       start:0x0201283c end:0x02012864
+
+src/donor/func_02012788.c:
+    complete
+    .text       start:0x02012788 end:0x0201283c
+
+src/donor/func_02012664.c:
+    complete
+    .text       start:0x02012664 end:0x02012788
+
+src/nitro/fs/fs_command_default.c:
+    complete
+    .text       start:0x02013584 end:0x020135e8
+
+src/donor/FSi_ReadTable.c:
+    complete
+    .text       start:0x020134d8 end:0x02013584
+
+src/donor/FSi_ReadFileCommand.c:
+    complete
+    .text       start:0x0201346c end:0x020134a4
+
+src/donor/FSi_WriteFileCommand.c:
+    complete
+    .text       start:0x02013434 end:0x0201346c
+
+src/donor/FSi_SeekDirCommand.c:
+    complete
+    .text       start:0x02013394 end:0x02013434
+
+src/donor/FSi_ReadDirCommand.c:
+    complete
+    .text       start:0x02013254 end:0x02013394
+
+src/donor/FSi_OpenFileFastCommand.c:
+    complete
+    .text       start:0x02012bec end:0x02012c78
+
+src/nitro/fs/fs_archive.c:
+    complete
+    .text       start:0x02014190 end:0x020141f4
+
+src/donor/FS_FindArchive.c:
+    complete
+    .text       start:0x02013bf0 end:0x02013c40
+
+src/donor/FS_LoadArchive.c:
+    complete
+    .text       start:0x02013a20 end:0x02013a98
+
+src/donor/func_02013958.c:
+    complete
+    .text       start:0x02013958 end:0x02013a20
+
+src/donor/FS_ResumeArchive.c:
+    complete
+    .text       start:0x02013688 end:0x02013704
+
+src/donor/FS_NotifyArchiveAsyncEnd.c:
+    complete
+    .text       start:0x020135e8 end:0x02013668
+
+src/donor/FSi_FindPath.c:
+    complete
+    .text       start:0x02014628 end:0x02014788
+
+src/donor/FSi_ReadFileCore.c:
+    complete
+    .text       start:0x020145a0 end:0x02014628
+
+src/donor/FS_OpenFileFast.c:
+    complete
+    .text       start:0x02014488 end:0x02014504
+
+src/donor/FS_OpenFile.c:
+    complete
+    .text       start:0x02014438 end:0x02014488
+
+src/donor/FS_SeekFile.c:
+    complete
+    .text       start:0x02014248 end:0x020142b4
+
+src/donor/func_020141f4.c:
+    complete
+    .text       start:0x020141f4 end:0x02014248
+
+src/nitro/fs/fs_overlay.c:
+    complete
+    .text       start:0x02015164 end:0x02015180
+
+src/donor/func_020150f8.c:
+    complete
+    .text       start:0x020150f8 end:0x02015120
+
+src/donor/FSi_LoadOverlayInfoCore.c:
+    complete
+    .text       start:0x02014fe8 end:0x020150f8
+
+src/donor/func_02014e3c.c:
+    complete
+    .text       start:0x02014e3c end:0x02014ed4
+
+src/nitro/fs/fs_overlay_3.c:
+    complete
+    .text       start:0x02014b94 end:0x02014c98
+
+src/lib/DGT_Hash2GetDigest_2.c:
+    complete
+    .text       start:0x020157f8 end:0x020159f4
+
+src/donor/func_02016988.c:
+    complete
+    .text       start:0x02016988 end:0x02016a34
+
+src/donor/func_02016208.c:
+    complete
+    .text       start:0x02016208 end:0x02016478
+
+src/donor/PM_SetBackLightAsync.c:
+    complete
+    .text       start:0x02017514 end:0x020175a4
+
+src/nitro/spi/pm_7.c:
+    complete
+    .text       start:0x02017374 end:0x020173ec
+
+src/donor/func_02017ac4.c:
+    complete
+    .text       start:0x02017ac4 end:0x02017adc
+
+src/donor/func_02018358.c:
+    complete
+    .text       start:0x02018358 end:0x02018430
+
+src/donor/CARDi_SetTask.c:
+    complete
+    .text       start:0x020188d0 end:0x02018918
+
+src/donor/CARDi_LockResource.c:
+    complete
+    .text       start:0x02018834 end:0x020188d0
+
+src/donor/CARDi_ReadFromCache.c:
+    complete
+    .text       start:0x020197d8 end:0x02019870
+
+src/nitro/card/card_rom.c:
+    complete
+    .text       start:0x02019738 end:0x020197d8
+
+src/donor/func_020196e0.c:
+    complete
+    .text       start:0x020196e0 end:0x02019738
+
+src/donor/CARDi_ReadRomSyncCore.c:
+    complete
+    .text       start:0x02019278 end:0x02019324
+
+src/donor/CARDi_OnFifoRecv.c:
+    complete
+    .text       start:0x02019a20 end:0x02019a70
+
+src/donor/CARDi_TaskThread.c:
+    complete
+    .text       start:0x020199c4 end:0x02019a20
+
+src/donor/CARDi_CheckPulledOutCore.c:
+    complete
+    .text       start:0x02019ad4 end:0x02019b44
+
+src/donor/WM_SetPortCallback.c:
+    complete
+    .text       start:0x0201add8 end:0x0201aeb8
+
+src/donor/WM_GetMPReceiveBufferSize.c:
+    complete
+    .text       start:0x0201ac10 end:0x0201acf8
+
+src/donor/func_0201ab0c.c:
+    complete
+    .text       start:0x0201ab0c end:0x0201ac10
+
+src/donor/WM_GetLinkLevel.c:
+    complete
+    .text       start:0x0201aa38 end:0x0201aae0
+
+src/nitro/wm/wm_sync_4.c:
+    complete
+    .text       start:0x0201a8f0 end:0x0201aa38
+
+src/donor/func_0201a784.c:
+    complete
+    .text       start:0x0201a784 end:0x0201a8f0
+
+src/nitro/wm/wm_sync_5.c:
+    complete
+    .text       start:0x0201a70c end:0x0201a784
+
+src/donor/WM_SetParentParameter.c:
+    complete
+    .text       start:0x0201b4c8 end:0x0201b5d0
+
+src/nitro/wm/wm_standard_7.c:
+    complete
+    .text       start:0x0201b2b0 end:0x0201b3b0
+
+src/donor/func_0201b130.c:
+    complete
+    .text       start:0x0201b130 end:0x0201b2b0
+
+src/nitro/wm/wm_standard_9.c:
+    complete
+    .text       start:0x0201af04 end:0x0201b0e8
+
+src/donor/func_0201bafc.c:
+    complete
+    .text       start:0x0201bafc end:0x0201bc80
+
+src/donor/func_0201b9ec.c:
+    complete
+    .text       start:0x0201b9ec end:0x0201ba58
+
+src/donor/func_0201bd08.c:
+    complete
+    .text       start:0x0201bd08 end:0x0201bde4
+
+src/donor/WM_StartDataSharing.c:
+    complete
+    .text       start:0x0201c964 end:0x0201cbe0
+
+src/donor/WmDataSharingSetDataCallback.c:
+    complete
+    .text       start:0x0201c47c end:0x0201c590
+
+src/donor/WmDataSharingReceiveCallback_Parent.c:
+    complete
+    .text       start:0x0201c310 end:0x0201c47c
+
+src/nitro/wm/wm_ds.c:
+    complete
+    .text       start:0x0201c1d0 end:0x0201c310
+
+src/donor/WmDataSharingReceiveData.c:
+    complete
+    .text       start:0x0201c0cc end:0x0201c1d0
+
+src/donor/WM_GetSharedDataAddress.c:
+    complete
+    .text       start:0x0201beec end:0x0201bf58
+
+src/nitro/wm/wm_etc_6.c:
+    complete
+    .text       start:0x0201cc78 end:0x0201ccf8
+
+src/donor/func_0201e290.c:
+    complete
+    .text       start:0x0201e290 end:0x0201e38c
+
+src/donor/func_0201dd3c.c:
+    complete
+    .text       start:0x0201dd3c end:0x0201e204
+
+src/donor/func_0201d82c.c:
+    complete
+    .text       start:0x0201d82c end:0x0201dd3c
+
+src/donor/func_0201d730.c:
+    complete
+    .text       start:0x0201d730 end:0x0201d774
+
+src/donor/func_0201d220.c:
+    complete
+    .text       start:0x0201d220 end:0x0201d4e4
+
+src/donor/func_0201d094.c:
+    complete
+    .text       start:0x0201d094 end:0x0201d220
+
+src/donor/func_0201d010.c:
+    complete
+    .text       start:0x0201d010 end:0x0201d094
+
+src/donor/func_0201f238.c:
+    complete
+    .text       start:0x0201f238 end:0x0201f2bc
+
+src/donor/func_0201e9dc.c:
+    complete
+    .text       start:0x0201e9dc end:0x0201ea60
+
+src/donor/func_0201e824.c:
+    complete
+    .text       start:0x0201e824 end:0x0201e9dc
+
+src/donor/func_0201e674.c:
+    complete
+    .text       start:0x0201e674 end:0x0201e748
+
+src/donor/func_0201e5c4.c:
+    complete
+    .text       start:0x0201e5c4 end:0x0201e674
+
+src/donor/func_0201e4b0.c:
+    complete
+    .text       start:0x0201e4b0 end:0x0201e5c4
+
+src/donor/func_0201f2bc.c:
+    complete
+    .text       start:0x0201f2bc end:0x0201f304
+
+src/donor/func_0201fa74.c:
+    complete
+    .text       start:0x0201fa74 end:0x0201fb28
+
+src/donor/func_0201f9f0.c:
+    complete
+    .text       start:0x0201f9f0 end:0x0201fa74
+
+src/donor/mystrlen.c:
+    complete
+    .text       start:0x0201f9c8 end:0x0201f9f0
+
+src/donor/func_02021b08.c:
+    complete
+    .text       start:0x02021b08 end:0x02021b84
+
+src/donor/func_020207c8.c:
+    complete
+    .text       start:0x020207c8 end:0x02020840
+
+src/donor/func_02021c28.c:
+    complete
+    .text       start:0x02021c28 end:0x02021c9c
+
+src/donor/func_02021b84.c:
+    complete
+    .text       start:0x02021b84 end:0x02021c28
+
+src/donor/func_02021f64.c:
+    complete
+    .text       start:0x02021f64 end:0x0202207c
+
+src/donor/func_02021edc.c:
+    complete
+    .text       start:0x02021edc end:0x02021f64
+
+src/donor/func_020222c8.c:
+    complete
+    .text       start:0x020222c8 end:0x02022350
+
+src/nitro/ctrdg/ctrdg_2.c:
+    complete
+    .text       start:0x020226f0 end:0x02022708
+
+src/donor/MATHi_CRC8InitTable.c:
+    complete
+    .text       start:0x02022f28 end:0x02022f6c
+
+src/donor/MATHi_CRC8Update.c:
+    complete
+    .text       start:0x02022ee8 end:0x02022f28
+
+src/donor/MATHi_CRC16InitTableRev.c:
+    complete
+    .text       start:0x02022ea0 end:0x02022ee8
+
+src/donor/MATHi_CRC16UpdateRev.c:
+    complete
+    .text       start:0x02022e58 end:0x02022ea0
+
+src/donor/MATHi_CRC32InitTableRev.c:
+    complete
+    .text       start:0x02022e14 end:0x02022e58
+
+src/donor/MATHi_CRC32UpdateRev.c:
+    complete
+    .text       start:0x02022dd0 end:0x02022e14
+
+src/lib/CTRDGi_IsAgbCartridge_2.c:
+    complete
+    .text       start:0x020231f4 end:0x020232a0
+
+src/donor/func_0202350c.c:
+    complete
+    .text       start:0x0202350c end:0x02023574
+
+src/donor/func_020235f0.c:
+    complete
+    .text       start:0x020235f0 end:0x02023678
+
+src/donor/func_02023928.c:
+    complete
+    .text       start:0x02023928 end:0x02023a10
+
+src/donor/func_02023a10.c:
+    complete
+    .text       start:0x02023a10 end:0x02023a2c
+
+src/lib/acsvhl.c:
+    complete
+    .text       start:0x02023b1c end:0x02023b94
+
+src/donor/func_02023c6c.c:
+    complete
+    .text       start:0x02023c6c end:0x02023cac
+
+src/donor/func_02023cac.c:
+    complete
+    .text       start:0x02023cac end:0x02023d5c
+
+src/donor/func_02023d5c.c:
+    complete
+    .text       start:0x02023d5c end:0x020242ec
+
+src/msl/printf.c:
+    complete
+    .text       start:0x02024cf4 end:0x02024e18
+
+src/donor/func_02025f28.c:
+    complete
+    .text       start:0x02025f28 end:0x02025f90
+
+src/donor/snprintf.c:
+    complete
+    .text       start:0x02025f90 end:0x02025fb8
+
+src/msl/scanf.c:
+    complete
+    .text       start:0x02027274 end:0x020272f8
+
+src/donor/func_020272f8.c:
+    complete
+    .text       start:0x020272f8 end:0x0202734c
+
+src/msl/scanf_2.c:
+    complete
+    .text       start:0x0202734c end:0x02027374
+
+src/donor/func_02027374.c:
+    complete
+    .text       start:0x02027374 end:0x020274a4
+
+src/donor/func_020274c0.c:
+    complete
+    .text       start:0x020274c0 end:0x02027588
+
+src/donor/func_02027588.c:
+    complete
+    .text       start:0x02027588 end:0x020275d8
+
+src/donor/func_020275d8.c:
+    complete
+    .text       start:0x020275d8 end:0x02027608
+
+src/donor/func_02027608.c:
+    complete
+    .text       start:0x02027608 end:0x0202771c
+
+src/donor/func_02027750.c:
+    complete
+    .text       start:0x02027750 end:0x0202778c
+
+src/donor/func_02029368.c:
+    complete
+    .text       start:0x02029368 end:0x02029400
+
+src/donor/func_02029400.c:
+    complete
+    .text       start:0x02029400 end:0x020294c8
+
+src/donor/func_02029560.c:
+    complete
+    .text       start:0x02029560 end:0x02029588
+
+src/donor/func_0202a3cc.c:
+    complete
+    .text       start:0x0202a3cc end:0x0202a4f0
+
+src/donor/func_0202b42c.c:
+    complete
+    .text       start:0x0202b42c end:0x0202b46c
+
+src/donor/func_0202b46c.c:
+    complete
+    .text       start:0x0202b46c end:0x0202b494
+
+src/donor/func_0202b520.c:
+    complete
+    .text       start:0x0202b520 end:0x0202b540
+
+src/donor/func_0202b540.c:
+    complete
+    .text       start:0x0202b540 end:0x0202b574
+
+src/msl/s_frexp.c:
+    complete
+    .text       start:0x0202c904 end:0x0202c9c0
+
+src/donor/func_0202cc18.c:
+    complete
+    .text       start:0x0202cc18 end:0x0202cc84
+
+src/donor/func_0202cde0.c:
+    complete
+    .text       start:0x0202cde0 end:0x0202cf64
+
+src/donor/__str2dec.c:
+    complete
+    .text       start:0x0202cf64 end:0x0202d000
+
+src/donor/func_0202e034.c:
+    complete
+    .text       start:0x0202e034 end:0x0202e0c8
+
+src/donor/func_0202e0c8.c:
+    complete
+    .text       start:0x0202e0c8 end:0x0202e0dc
+
+src/donor/func_0202e0dc.c:
+    complete
+    .text       start:0x0202e0dc end:0x0202e14c
+
+src/donor/_dfix.c:
+    complete
+    .text       start:0x0202e638 end:0x0202e684
+
+src/donor/_dflt.c:
+    complete
+    .text       start:0x0202e710 end:0x0202e750
+
+src/donor/_dfltu.c:
+    complete
+    .text       start:0x0202e750 end:0x0202e78c
+
+src/msl/_dmul_2.c:
+    complete
+    .text       start:0x0202e78c end:0x0202eaf0
+
+src/donor/sqrt.c:
+    complete
+    .text       start:0x0202eaf0 end:0x0202ec8c
+
+src/donor/_f2d.c:
+    complete
+    .text       start:0x0202f56c end:0x0202f5f0
+
+src/donor/func_0202fa7c.c:
+    complete
+    .text       start:0x0202fa7c end:0x0202fa9c
+
+src/donor/_s32_div_f.c:
+    complete
+    .text       start:0x0202fa9c end:0x0202fca8
+
+src/donor/func_020303ec.c:
+    complete
+    .text       start:0x020303ec end:0x02030400
+
+src/donor/func_02030400.c:
+    complete
+    .text       start:0x02030400 end:0x02030414
+
+src/donor/func_02030414.c:
+    complete
+    .text       start:0x02030414 end:0x02030424
+
+src/donor/func_02030424.c:
+    complete
+    .text       start:0x02030424 end:0x02030474
+
+src/donor/func_020304b0.c:
+    complete
+    .text       start:0x020304b0 end:0x0203053c
+
+src/donor/func_0203053c.c:
+    complete
+    .text       start:0x0203053c end:0x020305c8
+
+src/donor/func_020305c8.c:
+    complete
+    .text       start:0x020305c8 end:0x0203062c
+
+src/donor/func_0203062c.c:
+    complete
+    .text       start:0x0203062c end:0x02030734
+
+src/donor/func_02031848.c:
+    complete
+    .text       start:0x02031848 end:0x020318a4
+
+src/donor/func_020320d0.c:
+    complete
+    .text       start:0x020320d0 end:0x0203212c
+
+src/donor/func_0203221c.c:
+    complete
+    .text       start:0x0203221c end:0x0203224c
+
+src/auto/func_02008e78.c:
+    complete
+    .text       start:0x02008e78 end:0x02008ed0
+
+src/auto/OSi_EnterTimerCallback.c:
+    complete
+    .text       start:0x0200cd20 end:0x0200cd6c
+
+src/auto/OsCountZeroBits.c:
+    complete
+    .text       start:0x02010750 end:0x02010758
+
+src/auto/func_0200adcc.c:
+    complete
+    .text       start:0x0200adcc end:0x0200ae00
+
+src/auto/func_0200ab0c.c:
+    complete
+    .text       start:0x0200ab0c end:0x0200ab40
+
+src/auto/CARDi_SendtoPxi.c:
+    complete
+    .text       start:0x02019a70 end:0x02019ad4
+
+src/auto/CTRDGi_SendtoPxi.c:
+    complete
+    .text       start:0x0202244c end:0x020224b0
+
+src/auto/func_0200d190.c:
+    complete
+    .text       start:0x0200d190 end:0x0200d1e4
+
+src/auto/func_020105dc.c:
+    complete
+    .text       start:0x020105dc end:0x02010604
+
+src/auto/func_020035ec.c:
+    complete
+    .text       start:0x020035ec end:0x02003664
+
+src/auto/func_0200229c.c:
+    complete
+    .text       start:0x0200229c end:0x02002304
+
+src/auto/func_0200223c.c:
+    complete
+    .text       start:0x0200223c end:0x0200229c
+
+src/auto/func_02003bc0.c:
+    complete
+    .text       start:0x02003bc0 end:0x02003bec
+
+src/auto/InsertPrioList.c:
+    complete
+    .text       start:0x02003f3c end:0x02003f98
+
+src/auto/InsertPlayerList.c:
+    complete
+    .text       start:0x02003f98 end:0x02003ff0
+
+src/auto/func_02004464.c:
+    complete
+    .text       start:0x02004464 end:0x0200448c
+
+src/auto/NNS_SndPlayerSetChannelPriority.c:
+    complete
+    .text       start:0x0200448c end:0x020044b4
+
+src/auto/func_020044b4.c:
+    complete
+    .text       start:0x020044b4 end:0x020044f0
+
+src/auto/func_02004874.c:
+    complete
+    .text       start:0x02004874 end:0x020048f0
+
+src/auto/func_0200495c.c:
+    complete
+    .text       start:0x0200495c end:0x02004984
+
+src/auto/func_020055ac.c:
+    complete
+    .text       start:0x020055ac end:0x020055f4
+
+src/auto/func_020055f4.c:
+    complete
+    .text       start:0x020055f4 end:0x02005630
+
+src/auto/func_0200577c.c:
+    complete
+    .text       start:0x0200577c end:0x02005804
+
+src/auto/func_020059a8.c:
+    complete
+    .text       start:0x020059a8 end:0x020059f8
+
+src/auto/func_02005a18.c:
+    complete
+    .text       start:0x02005a18 end:0x02005a50
+
+src/auto/func_02005a50.c:
+    complete
+    .text       start:0x02005a50 end:0x02005a88
+
+src/auto/func_02005a88.c:
+    complete
+    .text       start:0x02005a88 end:0x02005ab8
+
+src/auto/func_02005c3c.c:
+    complete
+    .text       start:0x02005c3c end:0x02005cb4
+
+src/auto/func_02005cb4.c:
+    complete
+    .text       start:0x02005cb4 end:0x02005d2c
+
+src/auto/func_02005d2c.c:
+    complete
+    .text       start:0x02005d2c end:0x02005da4
+
+src/auto/func_02005da4.c:
+    complete
+    .text       start:0x02005da4 end:0x02005e1c
+
+src/auto/func_02005e1c.c:
+    complete
+    .text       start:0x02005e1c end:0x02005ebc
+
+src/auto/func_02005ebc.c:
+    complete
+    .text       start:0x02005ebc end:0x02005f58
+
+src/auto/func_020060a0.c:
+    complete
+    .text       start:0x020060a0 end:0x02006104
+
+src/auto/func_02006104.c:
+    complete
+    .text       start:0x02006104 end:0x020061a0
+
+src/auto/func_020061a0.c:
+    complete
+    .text       start:0x020061a0 end:0x020061d4
+
+src/auto/func_020061d4.c:
+    complete
+    .text       start:0x020061d4 end:0x02006208
+
+src/auto/func_02006208.c:
+    complete
+    .text       start:0x02006208 end:0x0200623c
+
+src/auto/func_020063fc.c:
+    complete
+    .text       start:0x020063fc end:0x02006484
+
+src/auto/func_02006484.c:
+    complete
+    .text       start:0x02006484 end:0x020064d0
+
+src/auto/func_020066ec.c:
+    complete
+    .text       start:0x020066ec end:0x0200676c
+
+src/auto/func_02007140.c:
+    complete
+    .text       start:0x02007140 end:0x020071e0
+
+src/auto/FreeCommandBuffer.c:
+    complete
+    .text       start:0x020071e0 end:0x02007214
+
+src/auto/func_020072d4.c:
+    complete
+    .text       start:0x020072d4 end:0x0200733c
+
+src/auto/func_0200733c.c:
+    complete
+    .text       start:0x0200733c end:0x02007378
+
+src/auto/func_020073dc.c:
+    complete
+    .text       start:0x020073dc end:0x02007478
+
+src/auto/func_020081b4.c:
+    complete
+    .text       start:0x020081b4 end:0x020081ec
+
+src/auto/func_02008394.c:
+    complete
+    .text       start:0x02008394 end:0x020083e0
+
+src/auto/DisposeCallback.c:
+    complete
+    .text       start:0x02005ab8 end:0x02005b1c
+
+src/auto/CTRDGi_LockByProcessor.c:
+    complete
+    .text       start:0x020224d8 end:0x02022558
+
+src/auto/func_020078b4.c:
+    complete
+    .text       start:0x020078b4 end:0x0200791c
+
+src/auto/func_02008330.c:
+    complete
+    .text       start:0x02008330 end:0x02008394
+
+src/auto/func_020082c4.c:
+    complete
+    .text       start:0x020082c4 end:0x02008330
+
+src/auto/func_02003e90.c:
+    complete
+    .text       start:0x02003e90 end:0x02003f04
+
+src/auto/func_0202778c.c:
+    complete
+    .text       start:0x0202778c end:0x020277f8
+
+src/auto/ShutdownPlayer.c:
+    complete
+    .text       start:0x02003e04 end:0x02003e90
+
+src/auto/func_02004b00.c:
+    complete
+    .text       start:0x02004b00 end:0x02004b7c
+
+src/auto/func_02004608.c:
+    complete
+    .text       start:0x02004608 end:0x0200469c
+
+src/auto/func_020314dc.c:
+    complete
+    .text       start:0x020314dc end:0x02031560
+
+src/auto/func_02008080.c:
+    complete
+    .text       start:0x02008080 end:0x02008100
+
+src/auto/func_02003c1c.c:
+    complete
+    .text       start:0x02003c1c end:0x02003cbc
+
+src/auto/func_0200436c.c:
+    complete
+    .text       start:0x0200436c end:0x02004420
+
+src/auto/NNSi_SndCaptureMain.c:
+    complete
+    .text       start:0x02004cc8 end:0x02004d64
+
+src/auto/FindContainHeap.c:
+    complete
+    .text       start:0x02007b5c end:0x02007bc4
+
+src/auto/func_02004bd4.c:
+    complete
+    .text       start:0x02004bd4 end:0x02004cc8
+
+src/auto/func_020064d0.c:
+    complete
+    .text       start:0x020064d0 end:0x02006570
+
+src/auto/func_0202d384.c:
+    complete
+    .text       start:0x0202d384 end:0x0202d464
+
+src/auto/func_02007990.c:
+    complete
+    .text       start:0x02007990 end:0x020079ec
+
+src/auto/NNS_FndAppendListObject.c:
+    complete
+    .text       start:0x020079ec end:0x02007a4c
+
+src/auto/func_020038ac.c:
+    complete
+    .text       start:0x020038ac end:0x02003914
+
+src/auto/func_02003864.c:
+    complete
+    .text       start:0x02003864 end:0x020038ac
+
+src/auto/func_02007bc4.c:
+    complete
+    .text       start:0x02007bc4 end:0x02007c00
+
+src/auto/func_02002414.c:
+    complete
+    .text       start:0x02002414 end:0x02002474
+
+src/auto/func_02007264.c:
+    complete
+    .text       start:0x02007264 end:0x020072d4
+
+src/auto/func_02006678.c:
+    complete
+    .text       start:0x02006678 end:0x020066ec
+
+src/auto/func_02023bb4.c:
+    complete
+    .text       start:0x02023bb4 end:0x02023c00
+
+src/auto/OS_SetProtectionRegion2.c:
+    complete
+    .text       start:0x0200fbd0 end:0x0200fbd8
+
+src/auto/func_02002954.c:
+    complete
+    .text       start:0x02002954 end:0x02002994
+
+src/auto/MIi_CardDmaCopy32.c:
+    complete
+    .text       start:0x020111d4 end:0x02011260
+
+src/auto/OS_GetIrqFunction.c:
+    complete
+    .text       start:0x0200cdb8 end:0x0200ce44
+
+src/auto/func_0200769c.c:
+    complete
+    .text       start:0x0200769c end:0x02007798
+
+src/auto/func_0200408c.c:
+    complete
+    .text       start:0x0200408c end:0x020040dc
+
+src/auto/func_02007c00.c:
+    complete
+    .text       start:0x02007c00 end:0x02007c3c
+
+src/auto/func_02004510.c:
+    complete
+    .text       start:0x02004510 end:0x02004568
+
+src/auto/MI_DmaFill32.c:
+    complete
+    .text       start:0x02010dc0 end:0x02010e50
+
+src/auto/MI_DmaCopy16.c:
+    complete
+    .text       start:0x02010ccc end:0x02010d44
+
+src/auto/MI_DmaCopy32.c:
+    complete
+    .text       start:0x02010d44 end:0x02010dc0
+
+src/auto/func_020029dc.c:
+    complete
+    .text       start:0x020029dc end:0x02002a5c
+
+src/auto/NNS_FndAllocFromFrmHeapEx.c:
+    complete
+    .text       start:0x020081ec end:0x0200822c
+
+src/auto/func_0200458c.c:
+    complete
+    .text       start:0x0200458c end:0x020045f8
+
+src/auto/func_02001598.c:
+    complete
+    .text       start:0x02001598 end:0x020015cc
+
+src/auto/OS_GetInitArenaLo.c:
+    complete
+    .text       start:0x0200f1a4 end:0x0200f290
+
+src/auto/MI_DmaFill32Async.c:
+    complete
+    .text       start:0x02010bf4 end:0x02010ccc
+
+src/auto/LZ77UnCompReadNormalWrite8bit.c:
+    complete
+    .text       start:0x020001b8 end:0x020001bc
+
+src/auto/LZ77UnCompReadByCallbackWrite16bit.c:
+    complete
+    .text       start:0x0200041e end:0x02000422
+
+src/auto/BitUnPack.c:
+    complete
+    .text       start:0x02000070 end:0x02000074
+
+src/auto/HuffUnCompReadByCallback.c:
+    complete
+    .text       start:0x020002e4 end:0x020002e8
+
+src/auto/SoftReset.c:
+    complete
+    .text       start:0x020005e2 end:0x020005e6
+
+src/auto/RLUnCompReadNormalWrite8bit.c:
+    complete
+    .text       start:0x02000484 end:0x02000488
+
+src/auto/GetCRC16.c:
+    complete
+    .text       start:0x020006d6 end:0x020006da
+
+src/auto/WaitByLoop.c:
+    complete
+    .text       start:0x0200014e end:0x02000152
+
+src/auto/func_0202c744.c:
+    complete
+    .text       start:0x0202c744 end:0x0202c904
+
+src/auto/func_020018b8.c:
+    complete
+    .text       start:0x020018b8 end:0x02001a80
+
+src/auto/func_02001ba0.c:
+    complete
+    .text       start:0x02001ba0 end:0x02001d60
+
+src/auto/func_02023678.c:
+    complete
+    .text       start:0x02023678 end:0x02023928
+
+src/donor/long2str.c:
+    complete
+    .text       start:0x020242ec end:0x02024538
+
+src/donor/__strtoul.c:
+    complete
+    .text       start:0x02028b34 end:0x02028f1c
+
+src/auto/func_02008404.c:
+    complete
+    .text       start:0x02008404 end:0x02008410
+
+src/auto/func_020084e8.c:
+    complete
+    .text       start:0x020084e8 end:0x02008504
+
+src/auto/func_020048f0.c:
+    complete
+    .text       start:0x020048f0 end:0x0200495c
+
+src/data/main_bss_02038524.c:
+    complete
+    .bss        start:0x02038524 end:0x02038534
 
 src/data/main_bss_02038534.c:
     complete
@@ -56,7 +3124,7 @@ src/data/main_bss_020385b8.c:
 
 src/data/main_bss_020385c8.c:
     complete
-    .bss        start:0x020385c8 end:0x02038a14
+    .bss        start:0x020385c8 end:0x020385d4
 
 src/data/main_bss_02038a14.c:
     complete
@@ -106,109 +3174,9 @@ src/data/main_bss_02039da0.c:
     complete
     .bss        start:0x02039da0 end:0x0203a36c
 
-src/data/main_bss_0203a36c.c:
-    complete
-    .bss        start:0x0203a36c end:0x0203a37c
-
-src/data/main_bss_0203a37c.c:
-    complete
-    .bss        start:0x0203a37c end:0x0203a380
-
-src/data/main_bss_0203a380.c:
-    complete
-    .bss        start:0x0203a380 end:0x0203a384
-
-src/data/main_bss_0203a39c.c:
-    complete
-    .bss        start:0x0203a39c end:0x0203a3a0
-
-src/data/main_bss_0203a3a0.c:
-    complete
-    .bss        start:0x0203a3a0 end:0x0203a3a4
-
-src/data/main_bss_0203a3a4.c:
-    complete
-    .bss        start:0x0203a3a4 end:0x0203a3a8
-
-src/data/main_bss_0203a3a8.c:
-    complete
-    .bss        start:0x0203a3a8 end:0x0203a3ac
-
-src/data/main_bss_0203a3ac.c:
-    complete
-    .bss        start:0x0203a3ac end:0x0203a3b0
-
-src/data/main_bss_0203a3b0.c:
-    complete
-    .bss        start:0x0203a3b0 end:0x0203a3b4
-
-src/data/main_bss_0203a3b4.c:
-    complete
-    .bss        start:0x0203a3b4 end:0x0203a3b8
-
-src/data/main_bss_0203a3b8.c:
-    complete
-    .bss        start:0x0203a3b8 end:0x0203a3bc
-
-src/data/main_bss_0203a3bc.c:
-    complete
-    .bss        start:0x0203a3bc end:0x0203a3c0
-
-src/data/main_bss_0203a3c0.c:
-    complete
-    .bss        start:0x0203a3c0 end:0x0203a3c4
-
-src/data/main_bss_0203a3c4.c:
-    complete
-    .bss        start:0x0203a3c4 end:0x0203a3c8
-
-src/data/main_bss_0203a3c8.c:
-    complete
-    .bss        start:0x0203a3c8 end:0x0203a3cc
-
-src/data/main_bss_0203a3cc.c:
-    complete
-    .bss        start:0x0203a3cc end:0x0203a3d0
-
 src/data/main_bss_0203a3d0.c:
     complete
     .bss        start:0x0203a3d0 end:0x0203a3d4
-
-src/data/main_bss_0203a3d4.c:
-    complete
-    .bss        start:0x0203a3d4 end:0x0203a400
-
-src/data/main_bss_0203a400.c:
-    complete
-    .bss        start:0x0203a400 end:0x0203a404
-
-src/data/main_bss_0203a404.c:
-    complete
-    .bss        start:0x0203a404 end:0x0203a430
-
-src/data/main_bss_0203a430.c:
-    complete
-    .bss        start:0x0203a430 end:0x0203a434
-
-src/data/main_bss_0203a434.c:
-    complete
-    .bss        start:0x0203a434 end:0x0203a438
-
-src/data/main_bss_0203a438.c:
-    complete
-    .bss        start:0x0203a438 end:0x0203a43c
-
-src/data/main_bss_0203a43c.c:
-    complete
-    .bss        start:0x0203a43c end:0x0203a440
-
-src/data/main_bss_0203a440.c:
-    complete
-    .bss        start:0x0203a440 end:0x0203a444
-
-src/data/main_bss_0203a444.c:
-    complete
-    .bss        start:0x0203a444 end:0x0203a448
 
 src/data/main_bss_0203a448.c:
     complete
@@ -218,57 +3186,9 @@ src/data/main_bss_0203a44c.c:
     complete
     .bss        start:0x0203a44c end:0x0203a6a4
 
-src/data/main_bss_0203a6a4.c:
-    complete
-    .bss        start:0x0203a6a4 end:0x0203a6a8
-
-src/data/main_bss_0203a6a8.c:
-    complete
-    .bss        start:0x0203a6a8 end:0x0203a6d0
-
-src/data/main_bss_0203a6d0.c:
-    complete
-    .bss        start:0x0203a6d0 end:0x0203a6d4
-
-src/data/main_bss_0203a6d4.c:
-    complete
-    .bss        start:0x0203a6d4 end:0x0203a6d8
-
 src/data/main_bss_0203a6d8.c:
     complete
     .bss        start:0x0203a6d8 end:0x0203a75c
-
-src/data/main_bss_0203a75c.c:
-    complete
-    .bss        start:0x0203a75c end:0x0203a760
-
-src/data/main_bss_0203a760.c:
-    complete
-    .bss        start:0x0203a760 end:0x0203a764
-
-src/data/main_bss_0203a764.c:
-    complete
-    .bss        start:0x0203a764 end:0x0203a770
-
-src/data/main_bss_0203a770.c:
-    complete
-    .bss        start:0x0203a770 end:0x0203a77c
-
-src/data/main_bss_0203a77c.c:
-    complete
-    .bss        start:0x0203a77c end:0x0203a780
-
-src/data/main_bss_0203a780.c:
-    complete
-    .bss        start:0x0203a780 end:0x0203a784
-
-src/data/main_bss_0203a784.c:
-    complete
-    .bss        start:0x0203a784 end:0x0203a790
-
-src/data/main_bss_0203a790.c:
-    complete
-    .bss        start:0x0203a790 end:0x0203a794
 
 src/data/main_bss_0203a794.c:
     complete
@@ -277,54 +3197,6 @@ src/data/main_bss_0203a794.c:
 src/data/main_bss_0203a798.c:
     complete
     .bss        start:0x0203a798 end:0x0203a7b0
-
-src/data/main_bss_0203a7b0.c:
-    complete
-    .bss        start:0x0203a7b0 end:0x0203a7cc
-
-src/data/main_bss_0203a7cc.c:
-    complete
-    .bss        start:0x0203a7cc end:0x0203a7d0
-
-src/data/main_bss_0203a7d0.c:
-    complete
-    .bss        start:0x0203a7d0 end:0x0203a7d4
-
-src/data/main_bss_0203a7d4.c:
-    complete
-    .bss        start:0x0203a7d4 end:0x0203a7d8
-
-src/data/main_bss_0203a7d8.c:
-    complete
-    .bss        start:0x0203a7d8 end:0x0203a7dc
-
-src/data/main_bss_0203a7dc.c:
-    complete
-    .bss        start:0x0203a7dc end:0x0203a7e0
-
-src/data/main_bss_0203a7e0.c:
-    complete
-    .bss        start:0x0203a7e0 end:0x0203a7e4
-
-src/data/main_bss_0203a7e4.c:
-    complete
-    .bss        start:0x0203a7e4 end:0x0203a7e8
-
-src/data/main_bss_0203a7e8.c:
-    complete
-    .bss        start:0x0203a7e8 end:0x0203a7ec
-
-src/data/main_bss_0203a7ec.c:
-    complete
-    .bss        start:0x0203a7ec end:0x0203baa0
-
-src/data/main_bss_0203baa0.c:
-    complete
-    .bss        start:0x0203baa0 end:0x0203c288
-
-src/data/main_bss_0203c288.c:
-    complete
-    .bss        start:0x0203c288 end:0x0203c300
 
 src/data/main_bss_0203c300.c:
     complete
@@ -338,141 +3210,21 @@ src/data/main_bss_0203c388.c:
     complete
     .bss        start:0x0203c388 end:0x0203c398
 
-src/data/main_bss_0203c398.c:
+src/data/main_bss_0203c3a4.c:
     complete
-    .bss        start:0x0203c398 end:0x0203c39c
+    .bss        start:0x0203c3a4 end:0x0203c3ac
 
-src/data/main_bss_0203c39c.c:
+src/data/main_bss_0203c4b8.c:
     complete
-    .bss        start:0x0203c39c end:0x0203c3a0
-
-src/data/main_bss_0203c3a0.c:
-    complete
-    .bss        start:0x0203c3a0 end:0x0203c3ac
-
-src/data/main_bss_0203c3ac.c:
-    complete
-    .bss        start:0x0203c3ac end:0x0203c410
-
-src/data/main_bss_0203c410.c:
-    complete
-    .bss        start:0x0203c410 end:0x0203c44c
-
-src/data/main_bss_0203c44c.c:
-    complete
-    .bss        start:0x0203c44c end:0x0203c450
-
-src/data/main_bss_0203c450.c:
-    complete
-    .bss        start:0x0203c450 end:0x0203c454
-
-src/data/main_bss_0203c454.c:
-    complete
-    .bss        start:0x0203c454 end:0x0203c458
-
-src/data/main_bss_0203c458.c:
-    complete
-    .bss        start:0x0203c458 end:0x0203c45c
-
-src/data/main_bss_0203c45c.c:
-    complete
-    .bss        start:0x0203c45c end:0x0203c460
-
-src/data/main_bss_0203c460.c:
-    complete
-    .bss        start:0x0203c460 end:0x0203c48c
-
-src/data/main_bss_0203c48c.c:
-    complete
-    .bss        start:0x0203c48c end:0x0203c4b4
-
-src/data/main_bss_0203c4b4.c:
-    complete
-    .bss        start:0x0203c4b4 end:0x0203c4dc
-
-src/data/main_bss_0203c4dc.c:
-    complete
-    .bss        start:0x0203c4dc end:0x0203cb60
+    .bss        start:0x0203c4b8 end:0x0203c4dc
 
 src/data/main_bss_0203cb60.c:
     complete
     .bss        start:0x0203cb60 end:0x0203cda0
 
-src/data/main_bss_0203cda0.c:
-    complete
-    .bss        start:0x0203cda0 end:0x0203cda4
-
-src/data/main_bss_0203cda4.c:
-    complete
-    .bss        start:0x0203cda4 end:0x0203cda8
-
-src/data/main_bss_0203cda8.c:
-    complete
-    .bss        start:0x0203cda8 end:0x0203cdac
-
-src/data/main_bss_0203cdac.c:
-    complete
-    .bss        start:0x0203cdac end:0x0203cdf8
-
-src/data/main_bss_0203cdf8.c:
-    complete
-    .bss        start:0x0203cdf8 end:0x0203ce0c
-
-src/data/main_bss_0203ce0c.c:
-    complete
-    .bss        start:0x0203ce0c end:0x0203d840
-
 src/data/main_bss_0203d840.c:
     complete
     .bss        start:0x0203d840 end:0x0203d8c0
-
-src/data/main_bss_0203d8c0.c:
-    complete
-    .bss        start:0x0203d8c0 end:0x0203d8c4
-
-src/data/main_bss_0203d8c4.c:
-    complete
-    .bss        start:0x0203d8c4 end:0x0203d8c8
-
-src/data/main_bss_0203d8c8.c:
-    complete
-    .bss        start:0x0203d8c8 end:0x0203d8cc
-
-src/data/main_bss_0203d8cc.c:
-    complete
-    .bss        start:0x0203d8cc end:0x0203d900
-
-src/data/main_bss_0203d900.c:
-    complete
-    .bss        start:0x0203d900 end:0x0203d908
-
-src/data/main_bss_0203d908.c:
-    complete
-    .bss        start:0x0203d908 end:0x0203d970
-
-src/data/main_bss_0203d970.c:
-    complete
-    .bss        start:0x0203d970 end:0x0203d974
-
-src/data/main_bss_0203d974.c:
-    complete
-    .bss        start:0x0203d974 end:0x0203d978
-
-src/data/main_bss_0203d978.c:
-    complete
-    .bss        start:0x0203d978 end:0x0203d97c
-
-src/data/main_bss_0203d97c.c:
-    complete
-    .bss        start:0x0203d97c end:0x0203d9a0
-
-src/data/main_bss_0203d9a0.c:
-    complete
-    .bss        start:0x0203d9a0 end:0x0203d9a4
-
-src/data/main_bss_0203d9a4.c:
-    complete
-    .bss        start:0x0203d9a4 end:0x0203d9b4
 
 src/data/main_bss_0203d9b4.c:
     complete
@@ -481,22 +3233,6 @@ src/data/main_bss_0203d9b4.c:
 src/data/main_bss_0203d9b8.c:
     complete
     .bss        start:0x0203d9b8 end:0x0203d9bc
-
-src/data/main_bss_0203d9bc.c:
-    complete
-    .bss        start:0x0203d9bc end:0x0203d9c0
-
-src/data/main_bss_0203d9c0.c:
-    complete
-    .bss        start:0x0203d9c0 end:0x0203d9c4
-
-src/data/main_bss_0203d9c4.c:
-    complete
-    .bss        start:0x0203d9c4 end:0x0203d9c8
-
-src/data/main_bss_0203d9c8.c:
-    complete
-    .bss        start:0x0203d9c8 end:0x0203d9e0
 
 src/data/main_bss_0203d9e0.c:
     complete
@@ -554,10 +3290,6 @@ src/data/main_data_020378e4.c:
     complete
     .data       start:0x020378e4 end:0x020378fc
 
-src/data/main_data_020378fc.c:
-    complete
-    .data       start:0x020378fc end:0x0203790c
-
 src/data/main_data_0203790c.c:
     complete
     .data       start:0x0203790c end:0x02037910
@@ -578,14 +3310,6 @@ src/data/main_data_0203792c.c:
     complete
     .data       start:0x0203792c end:0x02037930
 
-src/data/main_data_02037930.c:
-    complete
-    .data       start:0x02037930 end:0x02037934
-
-src/data/main_data_02037934.c:
-    complete
-    .data       start:0x02037934 end:0x02037938
-
 src/data/main_data_02037938.c:
     complete
     .data       start:0x02037938 end:0x0203793c
@@ -593,14 +3317,6 @@ src/data/main_data_02037938.c:
 src/data/main_data_0203793c.c:
     complete
     .data       start:0x0203793c end:0x02037afc
-
-src/data/main_data_02037afc.c:
-    complete
-    .data       start:0x02037afc end:0x02037b4c
-
-src/data/main_data_02037b4c.c:
-    complete
-    .data       start:0x02037b4c end:0x02037b50
 
 src/data/main_data_02037b50.c:
     complete
@@ -610,37 +3326,9 @@ src/data/main_data_02037b54.c:
     complete
     .data       start:0x02037b54 end:0x02037b58
 
-src/data/main_data_02037b58.c:
+src/data/main_data_02037b8c.c:
     complete
-    .data       start:0x02037b58 end:0x02037b5c
-
-src/data/main_data_02037b5c.c:
-    complete
-    .data       start:0x02037b5c end:0x02037b60
-
-src/data/main_data_02037b60.c:
-    complete
-    .data       start:0x02037b60 end:0x02037b64
-
-src/data/main_data_02037b64.c:
-    complete
-    .data       start:0x02037b64 end:0x02037b68
-
-src/data/main_data_02037b68.c:
-    complete
-    .data       start:0x02037b68 end:0x02037b6c
-
-src/data/main_data_02037b6c.c:
-    complete
-    .data       start:0x02037b6c end:0x02037b70
-
-src/data/main_data_02037b70.c:
-    complete
-    .data       start:0x02037b70 end:0x02037b74
-
-src/data/main_data_02037b74.c:
-    complete
-    .data       start:0x02037b74 end:0x02037c70
+    .data       start:0x02037b8c end:0x02037c70
 
 src/data/main_data_02037c70.c:
     complete
@@ -653,10 +3341,6 @@ src/data/main_data_02037ca8.c:
 src/data/main_data_02037cac.c:
     complete
     .data       start:0x02037cac end:0x02037cb8
-
-src/data/main_data_02037cb8.c:
-    complete
-    .data       start:0x02037cb8 end:0x02037cbc
 
 src/data/main_data_02037cbc.c:
     complete
@@ -714,14 +3398,6 @@ src/data/main_data_02037f08.c:
     complete
     .data       start:0x02037f08 end:0x02037f0c
 
-src/data/main_data_02037f0c.c:
-    complete
-    .data       start:0x02037f0c end:0x02037f10
-
-src/data/main_data_02037f10.c:
-    complete
-    .data       start:0x02037f10 end:0x02037f14
-
 src/data/main_data_02037f14.c:
     complete
     .data       start:0x02037f14 end:0x02037f24
@@ -754,13 +3430,9 @@ src/data/main_data_02037f6c.c:
     complete
     .data       start:0x02037f6c end:0x02037f74
 
-src/data/main_data_02037f74.c:
+src/data/main_data_02037f7c.c:
     complete
-    .data       start:0x02037f74 end:0x02037f78
-
-src/data/main_data_02037f78.c:
-    complete
-    .data       start:0x02037f78 end:0x02037fbc
+    .data       start:0x02037f7c end:0x02037fbc
 
 src/data/main_data_02037fbc.c:
     complete
@@ -852,43 +3524,19 @@ src/data/main_data_02038090.c:
 
 src/data/main_data_020380c0.c:
     complete
-    .data       start:0x020380c0 end:0x020380f8
+    .data       start:0x020380c0 end:0x020380c8
+
+src/data/main_data_020380c8.c:
+    complete
+    .data       start:0x020380c8 end:0x020380d0
+
+src/data/main_data_020380d0.c:
+    complete
+    .data       start:0x020380d0 end:0x020380d8
 
 src/data/main_data_020380f8.c:
     complete
     .data       start:0x020380f8 end:0x0203817c
-
-src/data/main_data_0203817c.c:
-    complete
-    .data       start:0x0203817c end:0x020381cc
-
-src/data/main_data_020381cc.c:
-    complete
-    .data       start:0x020381cc end:0x020381d8
-
-src/data/main_data_020381d8.c:
-    complete
-    .data       start:0x020381d8 end:0x020381e8
-
-src/data/main_data_020381e8.c:
-    complete
-    .data       start:0x020381e8 end:0x02038204
-
-src/data/main_data_02038204.c:
-    complete
-    .data       start:0x02038204 end:0x02038210
-
-src/data/main_data_02038210.c:
-    complete
-    .data       start:0x02038210 end:0x02038250
-
-src/data/main_data_02038250.c:
-    complete
-    .data       start:0x02038250 end:0x0203825c
-
-src/data/main_data_0203825c.c:
-    complete
-    .data       start:0x0203825c end:0x02038268
 
 src/data/main_data_02038268.c:
     complete
@@ -896,11 +3544,7 @@ src/data/main_data_02038268.c:
 
 src/data/main_data_02038274.c:
     complete
-    .data       start:0x02038274 end:0x020382a0
-
-src/data/main_data_020382a0.c:
-    complete
-    .data       start:0x020382a0 end:0x020382ac
+    .data       start:0x02038274 end:0x02038284
 
 src/data/main_data_020382ac.c:
     complete
@@ -964,19 +3608,19 @@ src/data/main_data_020384ac.c:
 
 src/data/main_data_02038504.c:
     complete
-    .data       start:0x02038504 end:0x02038520
+    .data       start:0x02038504 end:0x0203850c
 
 src/data/main_rodata_020328e4.c:
     complete
-    .rodata     start:0x020328e4 end:0x02032ac4
+    .rodata     start:0x020328e4 end:0x02032904
 
 src/data/main_rodata_02032ac4.c:
     complete
-    .rodata     start:0x02032ac4 end:0x02033b88
+    .rodata     start:0x02032ac4 end:0x02032b88
 
 src/data/main_rodata_02033b88.c:
     complete
-    .rodata     start:0x02033b88 end:0x02036b88
+    .rodata     start:0x02033b88 end:0x02034b88
 
 src/data/main_rodata_02036b88.c:
     complete
@@ -986,9 +3630,9 @@ src/data/main_rodata_02036c8c.c:
     complete
     .rodata     start:0x02036c8c end:0x02036c9c
 
-src/data/main_rodata_02036ca0.c:
+src/data/main_rodata_02036dfc.c:
     complete
-    .rodata     start:0x02036ca0 end:0x020370d0
+    .rodata     start:0x02036dfc end:0x020370d0
 
 src/data/main_rodata_020370d0.c:
     complete
@@ -1004,7 +3648,11 @@ src/data/main_rodata_020371d8.c:
 
 src/data/main_rodata_02037358.c:
     complete
-    .rodata     start:0x02037358 end:0x02037690
+    .rodata     start:0x02037358 end:0x02037380
+
+src/data/main_rodata_02037490.c:
+    complete
+    .rodata     start:0x02037490 end:0x02037690
 
 src/data/main_rodata_02037690.c:
     complete
@@ -1018,2362 +3666,1968 @@ src/data/main_rodata_020376b0.c:
     complete
     .rodata     start:0x020376b0 end:0x020376c0
 
-src/data/main_rodata_02036c9c.c:
+src/donor/func_02029b00.c:
     complete
-    .rodata     start:0x02036c9c end:0x02036c9e
-
-src/data/main_rodata_02036c9e.c:
-    complete
-    .rodata     start:0x02036c9e end:0x02036ca0
-
-src/data/main_bss_0203a384.c:
-    complete
-    .bss        start:0x0203a384 end:0x0203a386
-
-src/data/main_bss_0203a386.c:
-    complete
-    .bss        start:0x0203a386 end:0x0203a388
-
-src/data/main_bss_0203a388.c:
-    complete
-    .bss        start:0x0203a388 end:0x0203a38a
-
-src/data/main_bss_0203a38a.c:
-    complete
-    .bss        start:0x0203a38a end:0x0203a38c
-
-src/data/main_bss_0203a38c.c:
-    complete
-    .bss        start:0x0203a38c end:0x0203a38e
-
-src/data/main_bss_0203a38e.c:
-    complete
-    .bss        start:0x0203a38e end:0x0203a390
-
-src/data/main_bss_0203a390.c:
-    complete
-    .bss        start:0x0203a390 end:0x0203a392
-
-src/data/main_bss_0203a392.c:
-    complete
-    .bss        start:0x0203a392 end:0x0203a394
-
-src/data/main_bss_0203a394.c:
-    complete
-    .bss        start:0x0203a394 end:0x0203a396
-
-src/data/main_bss_0203a396.c:
-    complete
-    .bss        start:0x0203a396 end:0x0203a398
-
-src/data/main_bss_0203a398.c:
-    complete
-    .bss        start:0x0203a398 end:0x0203a39a
-
-src/data/main_bss_0203a39a.c:
-    complete
-    .bss        start:0x0203a39a end:0x0203a39c
-
-src/auto/func_0200093c.c:
-    complete
-    .text       start:0x0200093c end:0x02000950
-
-src/auto/func_02000950.c:
-    complete
-    .text       start:0x02000950 end:0x020009fc
-
-src/auto/func_020009fc.c:
-    complete
-    .text       start:0x020009fc end:0x02000a74
-
-src/auto/func_02000ee0.c:
-    complete
-    .text       start:0x02000ee0 end:0x02000f44
-
-src/auto/func_02000f44.c:
-    complete
-    .text       start:0x02000f44 end:0x02000f78
-
-src/auto/func_02000f78.c:
-    complete
-    .text       start:0x02000f78 end:0x02000fa0
-
-src/auto/func_02000fa0.c:
-    complete
-    .text       start:0x02000fa0 end:0x02000fbc
-
-src/auto/func_02000fbc.c:
-    complete
-    .text       start:0x02000fbc end:0x0200105c
-
-src/auto/func_0200105c.c:
-    complete
-    .text       start:0x0200105c end:0x0200109c
+    .text       start:0x02029b00 end:0x02029d50
 
 src/auto/func_0200109c.c:
     complete
     .text       start:0x0200109c end:0x020011dc
 
-src/auto/func_020011dc.c:
+src/auto/NNS_SndHeapClear.c:
     complete
-    .text       start:0x020011dc end:0x020013ac
-
-src/auto/func_020013ac.c:
-    complete
-    .text       start:0x020013ac end:0x02001598
-
-src/auto/func_02001598.c:
-    complete
-    .text       start:0x02001598 end:0x020015cc
-
-src/auto/func_020015cc.c:
-    complete
-    .text       start:0x020015cc end:0x020018b8
-
-src/auto/func_020018b8.c:
-    complete
-    .text       start:0x020018b8 end:0x02001a80
-
-src/auto/func_02001a80.c:
-    complete
-    .text       start:0x02001a80 end:0x02001b1c
-
-src/auto/func_02001b1c.c:
-    complete
-    .text       start:0x02001b1c end:0x02001ba0
-
-src/auto/func_02001ba0.c:
-    complete
-    .text       start:0x02001ba0 end:0x02001d60
-
-src/auto/func_0200223c.c:
-    complete
-    .text       start:0x0200223c end:0x0200229c
-
-src/auto/func_0200229c.c:
-    complete
-    .text       start:0x0200229c end:0x02002304
-
-src/auto/func_020023cc.c:
-    complete
-    .text       start:0x020023cc end:0x02002414
-
-src/auto/func_02002414.c:
-    complete
-    .text       start:0x02002414 end:0x02002474
+    .text       start:0x020056a8 end:0x02005764
 
 src/auto/func_02002650.c:
     complete
     .text       start:0x02002650 end:0x020026c4
 
-src/auto/func_020026c4.c:
+src/auto/func_020294dc.c:
     complete
-    .text       start:0x020026c4 end:0x020026d4
+    .text       start:0x020294dc end:0x02029550
 
-src/auto/func_020026d4.c:
+src/donor/MBi_MakeBlockInfoTable.c:
     complete
-    .text       start:0x020026d4 end:0x02002708
+    .text       start:0x0201e748 end:0x0201e824
 
-src/auto/func_02002708.c:
+src/auto/func_020023cc.c:
     complete
-    .text       start:0x02002708 end:0x0200273c
+    .text       start:0x020023cc end:0x02002414
 
-src/auto/func_02002954.c:
+src/data/main_bss_020385d4.c:
     complete
-    .text       start:0x02002954 end:0x02002994
+    .bss        start:0x020385d4 end:0x02038a14
 
-src/auto/func_02002994.c:
+src/data/main_rodata_02032904.c:
     complete
-    .text       start:0x02002994 end:0x020029dc
+    .rodata     start:0x02032904 end:0x02032ac4
 
-src/auto/func_020029dc.c:
+src/data/main_rodata_02037390.c:
     complete
-    .text       start:0x020029dc end:0x02002a5c
+    .rodata     start:0x02037390 end:0x02037490
 
-src/auto/func_02002a5c.c:
+src/data/main_rodata_02032b88.c:
     complete
-    .text       start:0x02002a5c end:0x02002b6c
+    .rodata     start:0x02032b88 end:0x02033b88
 
-src/auto/func_02002b6c.c:
+src/data/main_rodata_02034b88.c:
     complete
-    .text       start:0x02002b6c end:0x02002c20
+    .rodata     start:0x02034b88 end:0x02036b88
 
-src/auto/func_02002d98.c:
+src/data/main_rodata_02036c9c.c:
     complete
-    .text       start:0x02002d98 end:0x02002e48
-
-src/auto/func_02002e48.c:
-    complete
-    .text       start:0x02002e48 end:0x02002eb0
-
-src/auto/func_02002eb0.c:
-    complete
-    .text       start:0x02002eb0 end:0x02002fe4
-
-src/auto/func_02002fe4.c:
-    complete
-    .text       start:0x02002fe4 end:0x02003040
-
-src/auto/func_02003040.c:
-    complete
-    .text       start:0x02003040 end:0x020035ec
-
-src/auto/func_020035ec.c:
-    complete
-    .text       start:0x020035ec end:0x02003664
-
-src/auto/func_02003664.c:
-    complete
-    .text       start:0x02003664 end:0x02003724
-
-src/auto/func_02003724.c:
-    complete
-    .text       start:0x02003724 end:0x02003734
-
-src/auto/func_02003734.c:
-    complete
-    .text       start:0x02003734 end:0x0200378c
-
-src/auto/func_0200378c.c:
-    complete
-    .text       start:0x0200378c end:0x020037e8
-
-src/auto/func_020037e8.c:
-    complete
-    .text       start:0x020037e8 end:0x02003864
-
-src/auto/func_02003864.c:
-    complete
-    .text       start:0x02003864 end:0x020038ac
-
-src/auto/func_020038ac.c:
-    complete
-    .text       start:0x020038ac end:0x02003914
-
-src/auto/func_02003914.c:
-    complete
-    .text       start:0x02003914 end:0x02003948
-
-src/auto/func_02003948.c:
-    complete
-    .text       start:0x02003948 end:0x02003b68
-
-src/auto/func_02003b68.c:
-    complete
-    .text       start:0x02003b68 end:0x02003b7c
-
-src/auto/func_02003b7c.c:
-    complete
-    .text       start:0x02003b7c end:0x02003b88
-
-src/auto/func_02003b88.c:
-    complete
-    .text       start:0x02003b88 end:0x02003bc0
-
-src/auto/func_02003bc0.c:
-    complete
-    .text       start:0x02003bc0 end:0x02003bec
-
-src/auto/func_02003bec.c:
-    complete
-    .text       start:0x02003bec end:0x02003c1c
-
-src/auto/func_02003c1c.c:
-    complete
-    .text       start:0x02003c1c end:0x02003cbc
-
-src/auto/func_02003cbc.c:
-    complete
-    .text       start:0x02003cbc end:0x02003ce8
-
-src/auto/func_02003ce8.c:
-    complete
-    .text       start:0x02003ce8 end:0x02003d08
-
-src/auto/func_02003d08.c:
-    complete
-    .text       start:0x02003d08 end:0x02003d24
-
-src/auto/func_02003d24.c:
-    complete
-    .text       start:0x02003d24 end:0x02003d54
-
-src/auto/func_02003d54.c:
-    complete
-    .text       start:0x02003d54 end:0x02003db4
-
-src/auto/func_02003db4.c:
-    complete
-    .text       start:0x02003db4 end:0x02003e04
-
-src/auto/func_02003e04.c:
-    complete
-    .text       start:0x02003e04 end:0x02003e90
-
-src/auto/func_02003e90.c:
-    complete
-    .text       start:0x02003e90 end:0x02003f04
-
-src/auto/func_02003f04.c:
-    complete
-    .text       start:0x02003f04 end:0x02003f3c
-
-src/auto/func_02003f3c.c:
-    complete
-    .text       start:0x02003f3c end:0x02003f98
-
-src/auto/func_02003f98.c:
-    complete
-    .text       start:0x02003f98 end:0x02003ff0
-
-src/auto/func_02003ff0.c:
-    complete
-    .text       start:0x02003ff0 end:0x02004038
-
-src/auto/func_02004038.c:
-    complete
-    .text       start:0x02004038 end:0x0200408c
-
-src/auto/func_0200408c.c:
-    complete
-    .text       start:0x0200408c end:0x020040dc
-
-src/auto/func_020040dc.c:
-    complete
-    .text       start:0x020040dc end:0x02004134
-
-src/auto/func_02004134.c:
-    complete
-    .text       start:0x02004134 end:0x02004140
-
-src/auto/func_02004140.c:
-    complete
-    .text       start:0x02004140 end:0x020041ec
-
-src/auto/func_0200436c.c:
-    complete
-    .text       start:0x0200436c end:0x02004420
-
-src/auto/func_02004420.c:
-    complete
-    .text       start:0x02004420 end:0x02004448
-
-src/auto/func_02004448.c:
-    complete
-    .text       start:0x02004448 end:0x02004464
-
-src/auto/func_02004464.c:
-    complete
-    .text       start:0x02004464 end:0x0200448c
-
-src/auto/func_0200448c.c:
-    complete
-    .text       start:0x0200448c end:0x020044b4
-
-src/auto/func_020044b4.c:
-    complete
-    .text       start:0x020044b4 end:0x020044f0
-
-src/auto/func_020044f0.c:
-    complete
-    .text       start:0x020044f0 end:0x02004500
-
-src/auto/func_02004500.c:
-    complete
-    .text       start:0x02004500 end:0x02004510
-
-src/auto/func_02004510.c:
-    complete
-    .text       start:0x02004510 end:0x02004568
-
-src/auto/func_02004568.c:
-    complete
-    .text       start:0x02004568 end:0x02004580
-
-src/auto/func_02004580.c:
-    complete
-    .text       start:0x02004580 end:0x0200458c
-
-src/auto/func_0200458c.c:
-    complete
-    .text       start:0x0200458c end:0x020045f8
-
-src/auto/func_020045f8.c:
-    complete
-    .text       start:0x020045f8 end:0x02004608
-
-src/auto/func_02004608.c:
-    complete
-    .text       start:0x02004608 end:0x0200469c
-
-src/auto/func_0200469c.c:
-    complete
-    .text       start:0x0200469c end:0x020046b4
-
-src/auto/func_020046b4.c:
-    complete
-    .text       start:0x020046b4 end:0x020046d4
-
-src/auto/func_020046d4.c:
-    complete
-    .text       start:0x020046d4 end:0x02004744
-
-src/auto/func_02004744.c:
-    complete
-    .text       start:0x02004744 end:0x02004790
-
-src/auto/func_02004790.c:
-    complete
-    .text       start:0x02004790 end:0x02004844
-
-src/auto/func_02004844.c:
-    complete
-    .text       start:0x02004844 end:0x02004874
-
-src/auto/func_02004874.c:
-    complete
-    .text       start:0x02004874 end:0x020048f0
-
-src/auto/func_020048f0.c:
-    complete
-    .text       start:0x020048f0 end:0x0200495c
-
-src/auto/func_0200495c.c:
-    complete
-    .text       start:0x0200495c end:0x02004984
-
-src/auto/func_02004984.c:
-    complete
-    .text       start:0x02004984 end:0x020049d8
-
-src/auto/func_020049d8.c:
-    complete
-    .text       start:0x020049d8 end:0x02004a00
-
-src/auto/func_02004a00.c:
-    complete
-    .text       start:0x02004a00 end:0x02004a80
-
-src/auto/func_02004a80.c:
-    complete
-    .text       start:0x02004a80 end:0x02004b00
-
-src/auto/func_02004b00.c:
-    complete
-    .text       start:0x02004b00 end:0x02004b7c
-
-src/auto/func_02004b7c.c:
-    complete
-    .text       start:0x02004b7c end:0x02004bd4
-
-src/auto/func_02004bd4.c:
-    complete
-    .text       start:0x02004bd4 end:0x02004cc8
-
-src/auto/func_02004cc8.c:
-    complete
-    .text       start:0x02004cc8 end:0x02004d64
-
-src/auto/func_02004d64.c:
-    complete
-    .text       start:0x02004d64 end:0x02004d84
-
-src/auto/func_02004d84.c:
-    complete
-    .text       start:0x02004d84 end:0x02004e18
-
-src/auto/func_02004e18.c:
-    complete
-    .text       start:0x02004e18 end:0x02004e24
-
-src/auto/func_02004e24.c:
-    complete
-    .text       start:0x02004e24 end:0x02004e30
-
-src/auto/func_02004e30.c:
-    complete
-    .text       start:0x02004e30 end:0x02004e3c
-
-src/auto/func_02004e3c.c:
-    complete
-    .text       start:0x02004e3c end:0x02004e58
-
-src/auto/func_02004e58.c:
-    complete
-    .text       start:0x02004e58 end:0x02004e80
-
-src/auto/func_02004e80.c:
-    complete
-    .text       start:0x02004e80 end:0x02004ea0
-
-src/auto/func_02004ea0.c:
-    complete
-    .text       start:0x02004ea0 end:0x02004f18
-
-src/auto/func_02004f18.c:
-    complete
-    .text       start:0x02004f18 end:0x02004f40
-
-src/auto/func_02004f40.c:
-    complete
-    .text       start:0x02004f40 end:0x02004f68
-
-src/auto/func_02004f68.c:
-    complete
-    .text       start:0x02004f68 end:0x02004fcc
-
-src/auto/func_02004fcc.c:
-    complete
-    .text       start:0x02004fcc end:0x02005030
-
-src/auto/func_02005030.c:
-    complete
-    .text       start:0x02005030 end:0x02005094
-
-src/auto/func_02005094.c:
-    complete
-    .text       start:0x02005094 end:0x020050f8
-
-src/auto/func_020050f8.c:
-    complete
-    .text       start:0x020050f8 end:0x0200515c
-
-src/auto/func_0200515c.c:
-    complete
-    .text       start:0x0200515c end:0x020051c0
-
-src/auto/func_020051c0.c:
-    complete
-    .text       start:0x020051c0 end:0x02005224
-
-src/auto/func_02005224.c:
-    complete
-    .text       start:0x02005224 end:0x02005234
-
-src/auto/func_02005234.c:
-    complete
-    .text       start:0x02005234 end:0x0200524c
-
-src/auto/func_0200524c.c:
-    complete
-    .text       start:0x0200524c end:0x02005314
-
-src/auto/func_02005314.c:
-    complete
-    .text       start:0x02005314 end:0x02005500
-
-src/auto/func_02005500.c:
-    complete
-    .text       start:0x02005500 end:0x0200558c
-
-src/auto/func_0200558c.c:
-    complete
-    .text       start:0x0200558c end:0x020055ac
-
-src/auto/func_020055ac.c:
-    complete
-    .text       start:0x020055ac end:0x020055f4
-
-src/auto/func_020055f4.c:
-    complete
-    .text       start:0x020055f4 end:0x02005630
-
-src/auto/func_02005630.c:
-    complete
-    .text       start:0x02005630 end:0x02005640
-
-src/auto/func_02005640.c:
-    complete
-    .text       start:0x02005640 end:0x020056a8
-
-src/auto/func_020056a8.c:
-    complete
-    .text       start:0x020056a8 end:0x02005764
-
-src/auto/func_02005764.c:
-    complete
-    .text       start:0x02005764 end:0x0200577c
-
-src/auto/func_0200577c.c:
-    complete
-    .text       start:0x0200577c end:0x02005804
-
-src/auto/func_02005804.c:
-    complete
-    .text       start:0x02005804 end:0x020058c8
-
-src/auto/func_020058c8.c:
-    complete
-    .text       start:0x020058c8 end:0x020059a8
-
-src/auto/func_020059a8.c:
-    complete
-    .text       start:0x020059a8 end:0x020059f8
-
-src/auto/func_020059f8.c:
-    complete
-    .text       start:0x020059f8 end:0x02005a18
-
-src/auto/func_02005a18.c:
-    complete
-    .text       start:0x02005a18 end:0x02005a50
-
-src/auto/func_02005a50.c:
-    complete
-    .text       start:0x02005a50 end:0x02005a88
-
-src/auto/func_02005a88.c:
-    complete
-    .text       start:0x02005a88 end:0x02005ab8
-
-src/auto/func_02005ab8.c:
-    complete
-    .text       start:0x02005ab8 end:0x02005b1c
+    .rodata     start:0x02036c9c end:0x02036ca0
 
 src/auto/func_02005b1c.c:
     complete
     .text       start:0x02005b1c end:0x02005c3c
 
-src/auto/func_02005c3c.c:
+src/auto/func_0201562c.c:
     complete
-    .text       start:0x02005c3c end:0x02005cb4
+    .text       start:0x0201562c end:0x02015720
 
-src/auto/func_02005cb4.c:
+src/auto/NNSi_SndPlayerAllocSeqPlayer.c:
     complete
-    .text       start:0x02005cb4 end:0x02005d2c
+    .text       start:0x02004140 end:0x020041ec
 
-src/auto/func_02005d2c.c:
+src/auto/func_02005804.c:
     complete
-    .text       start:0x02005d2c end:0x02005da4
+    .text       start:0x02005804 end:0x020058c8
 
-src/auto/func_02005da4.c:
+src/auto/func_02002b6c.c:
     complete
-    .text       start:0x02005da4 end:0x02005e1c
-
-src/auto/func_02005e1c.c:
-    complete
-    .text       start:0x02005e1c end:0x02005ebc
-
-src/auto/func_02005ebc.c:
-    complete
-    .text       start:0x02005ebc end:0x02005f58
-
-src/auto/func_020060a0.c:
-    complete
-    .text       start:0x020060a0 end:0x02006104
-
-src/auto/func_02006104.c:
-    complete
-    .text       start:0x02006104 end:0x020061a0
-
-src/auto/func_020061a0.c:
-    complete
-    .text       start:0x020061a0 end:0x020061d4
-
-src/auto/func_020061d4.c:
-    complete
-    .text       start:0x020061d4 end:0x02006208
-
-src/auto/func_02006208.c:
-    complete
-    .text       start:0x02006208 end:0x0200623c
-
-src/auto/func_0200623c.c:
-    complete
-    .text       start:0x0200623c end:0x02006300
-
-src/auto/func_02006300.c:
-    complete
-    .text       start:0x02006300 end:0x020063fc
-
-src/auto/func_020063fc.c:
-    complete
-    .text       start:0x020063fc end:0x02006484
-
-src/auto/func_02006484.c:
-    complete
-    .text       start:0x02006484 end:0x020064d0
-
-src/auto/func_020064d0.c:
-    complete
-    .text       start:0x020064d0 end:0x02006570
-
-src/auto/func_02006570.c:
-    complete
-    .text       start:0x02006570 end:0x020065d0
-
-src/auto/func_020065d4.c:
-    complete
-    .text       start:0x020065d4 end:0x020065f0
-
-src/auto/func_020065f4.c:
-    complete
-    .text       start:0x020065f4 end:0x02006620
-
-src/auto/func_02006620.c:
-    complete
-    .text       start:0x02006620 end:0x02006630
-
-src/auto/func_02006630.c:
-    complete
-    .text       start:0x02006630 end:0x02006668
-
-src/auto/func_02006668.c:
-    complete
-    .text       start:0x02006668 end:0x02006678
-
-src/auto/func_02006678.c:
-    complete
-    .text       start:0x02006678 end:0x020066ec
-
-src/auto/func_020066ec.c:
-    complete
-    .text       start:0x020066ec end:0x0200676c
-
-src/auto/func_02007140.c:
-    complete
-    .text       start:0x02007140 end:0x020071e0
-
-src/auto/func_020071e0.c:
-    complete
-    .text       start:0x020071e0 end:0x02007214
-
-src/auto/func_02007214.c:
-    complete
-    .text       start:0x02007214 end:0x02007264
-
-src/auto/func_02007264.c:
-    complete
-    .text       start:0x02007264 end:0x020072d4
-
-src/auto/func_020072d4.c:
-    complete
-    .text       start:0x020072d4 end:0x0200733c
-
-src/auto/func_0200733c.c:
-    complete
-    .text       start:0x0200733c end:0x02007378
-
-src/auto/func_02007378.c:
-    complete
-    .text       start:0x02007378 end:0x020073dc
-
-src/auto/func_020073dc.c:
-    complete
-    .text       start:0x020073dc end:0x02007478
-
-src/auto/func_02007478.c:
-    complete
-    .text       start:0x02007478 end:0x020074b4
-
-src/auto/func_020075c8.c:
-    complete
-    .text       start:0x020075c8 end:0x0200769c
-
-src/auto/func_0200769c.c:
-    complete
-    .text       start:0x0200769c end:0x02007798
-
-src/auto/func_02007798.c:
-    complete
-    .text       start:0x02007798 end:0x020077d8
-
-src/auto/func_020077d8.c:
-    complete
-    .text       start:0x020077d8 end:0x020077f0
-
-src/auto/func_020077f0.c:
-    complete
-    .text       start:0x020077f0 end:0x02007808
-
-src/auto/func_02007808.c:
-    complete
-    .text       start:0x02007808 end:0x0200783c
-
-src/auto/func_0200783c.c:
-    complete
-    .text       start:0x0200783c end:0x02007868
-
-src/auto/func_02007868.c:
-    complete
-    .text       start:0x02007868 end:0x02007888
-
-src/auto/func_02007888.c:
-    complete
-    .text       start:0x02007888 end:0x0200789c
-
-src/auto/func_0200789c.c:
-    complete
-    .text       start:0x0200789c end:0x020078b4
-
-src/auto/func_020078b4.c:
-    complete
-    .text       start:0x020078b4 end:0x0200791c
-
-src/auto/func_02007990.c:
-    complete
-    .text       start:0x02007990 end:0x020079ec
-
-src/auto/func_020079ec.c:
-    complete
-    .text       start:0x020079ec end:0x02007a4c
-
-src/auto/func_02007a4c.c:
-    complete
-    .text       start:0x02007a4c end:0x02007a78
-
-src/auto/func_02007a78.c:
-    complete
-    .text       start:0x02007a78 end:0x02007a90
-
-src/auto/func_02007a90.c:
-    complete
-    .text       start:0x02007a90 end:0x02007aa8
-
-src/auto/func_02007aa8.c:
-    complete
-    .text       start:0x02007aa8 end:0x02007b34
-
-src/auto/func_02007b34.c:
-    complete
-    .text       start:0x02007b34 end:0x02007b5c
-
-src/auto/func_02007b5c.c:
-    complete
-    .text       start:0x02007b5c end:0x02007bc4
-
-src/auto/func_02007bc4.c:
-    complete
-    .text       start:0x02007bc4 end:0x02007c00
-
-src/auto/func_02007c00.c:
-    complete
-    .text       start:0x02007c00 end:0x02007c3c
-
-src/auto/func_02007c3c.c:
-    complete
-    .text       start:0x02007c3c end:0x02007c48
-
-src/auto/func_02007c48.c:
-    complete
-    .text       start:0x02007c48 end:0x02007c8c
-
-src/auto/func_02007c8c.c:
-    complete
-    .text       start:0x02007c8c end:0x02007d7c
-
-src/auto/func_02007d7c.c:
-    complete
-    .text       start:0x02007d7c end:0x02007e38
+    .text       start:0x02002b6c end:0x02002c20
 
 src/auto/func_02007e38.c:
     complete
     .text       start:0x02007e38 end:0x02007ef8
 
-src/auto/func_02008080.c:
+src/auto/func_02002eb0.c:
     complete
-    .text       start:0x02008080 end:0x02008100
-
-src/auto/func_02008100.c:
-    complete
-    .text       start:0x02008100 end:0x02008130
-
-src/auto/func_02008130.c:
-    complete
-    .text       start:0x02008130 end:0x02008160
-
-src/auto/func_02008160.c:
-    complete
-    .text       start:0x02008160 end:0x02008188
-
-src/auto/func_02008188.c:
-    complete
-    .text       start:0x02008188 end:0x020081b4
-
-src/auto/func_020081b4.c:
-    complete
-    .text       start:0x020081b4 end:0x020081ec
-
-src/auto/func_020081ec.c:
-    complete
-    .text       start:0x020081ec end:0x0200822c
-
-src/auto/func_0200822c.c:
-    complete
-    .text       start:0x0200822c end:0x02008238
-
-src/auto/func_02008238.c:
-    complete
-    .text       start:0x02008238 end:0x0200827c
-
-src/auto/func_0200827c.c:
-    complete
-    .text       start:0x0200827c end:0x020082ac
-
-src/auto/func_020082ac.c:
-    complete
-    .text       start:0x020082ac end:0x020082c4
-
-src/auto/func_020082c4.c:
-    complete
-    .text       start:0x020082c4 end:0x02008330
-
-src/auto/func_02008330.c:
-    complete
-    .text       start:0x02008330 end:0x02008394
-
-src/auto/func_02008394.c:
-    complete
-    .text       start:0x02008394 end:0x020083e0
-
-src/auto/func_020083e0.c:
-    complete
-    .text       start:0x020083e0 end:0x020083f8
-
-src/auto/func_020084c4.c:
-    complete
-    .text       start:0x020084c4 end:0x020084e8
-
-src/auto/func_020094cc.c:
-    complete
-    .text       start:0x020094cc end:0x020094e8
-
-src/auto/func_02009854.c:
-    complete
-    .text       start:0x02009854 end:0x0200987c
-
-src/auto/func_0200987c.c:
-    complete
-    .text       start:0x0200987c end:0x020098a4
-
-src/auto/func_020098a4.c:
-    complete
-    .text       start:0x020098a4 end:0x020098b8
-
-src/auto/func_020098b8.c:
-    complete
-    .text       start:0x020098b8 end:0x020098cc
-
-src/auto/func_020098cc.c:
-    complete
-    .text       start:0x020098cc end:0x020098e0
-
-src/auto/func_020098e0.c:
-    complete
-    .text       start:0x020098e0 end:0x020098f4
-
-src/auto/func_020098f4.c:
-    complete
-    .text       start:0x020098f4 end:0x02009908
-
-src/auto/func_02009908.c:
-    complete
-    .text       start:0x02009908 end:0x0200991c
-
-src/auto/func_0200991c.c:
-    complete
-    .text       start:0x0200991c end:0x02009930
-
-src/auto/func_02009930.c:
-    complete
-    .text       start:0x02009930 end:0x02009954
-
-src/auto/func_02009954.c:
-    complete
-    .text       start:0x02009954 end:0x02009978
-
-src/auto/func_02009978.c:
-    complete
-    .text       start:0x02009978 end:0x0200998c
-
-src/auto/func_0200998c.c:
-    complete
-    .text       start:0x0200998c end:0x020099a0
-
-src/auto/func_02009a84.c:
-    complete
-    .text       start:0x02009a84 end:0x02009aac
-
-src/auto/func_02009aac.c:
-    complete
-    .text       start:0x02009aac end:0x02009ad4
-
-src/auto/func_02009ad4.c:
-    complete
-    .text       start:0x02009ad4 end:0x02009ae8
-
-src/auto/func_02009ae8.c:
-    complete
-    .text       start:0x02009ae8 end:0x02009afc
-
-src/auto/func_02009afc.c:
-    complete
-    .text       start:0x02009afc end:0x02009b10
-
-src/auto/func_02009b10.c:
-    complete
-    .text       start:0x02009b10 end:0x02009b24
-
-src/auto/func_02009b24.c:
-    complete
-    .text       start:0x02009b24 end:0x02009b48
-
-src/auto/func_02009b48.c:
-    complete
-    .text       start:0x02009b48 end:0x02009b6c
-
-src/auto/func_02009de4.c:
-    complete
-    .text       start:0x02009de4 end:0x02009e04
-
-src/auto/func_0200aaec.c:
-    complete
-    .text       start:0x0200aaec end:0x0200ab0c
-
-src/auto/func_0200ab0c.c:
-    complete
-    .text       start:0x0200ab0c end:0x0200ab40
-
-src/auto/func_0200ab40.c:
-    complete
-    .text       start:0x0200ab40 end:0x0200ab60
-
-src/auto/func_0200ab60.c:
-    complete
-    .text       start:0x0200ab60 end:0x0200ab94
-
-src/auto/func_0200adac.c:
-    complete
-    .text       start:0x0200adac end:0x0200adcc
-
-src/auto/func_0200adcc.c:
-    complete
-    .text       start:0x0200adcc end:0x0200ae00
-
-src/auto/func_0200ae00.c:
-    complete
-    .text       start:0x0200ae00 end:0x0200ae20
-
-src/auto/func_0200ae20.c:
-    complete
-    .text       start:0x0200ae20 end:0x0200ae54
-
-src/auto/func_0200af18.c:
-    complete
-    .text       start:0x0200af18 end:0x0200af34
-
-src/auto/func_0200afe8.c:
-    complete
-    .text       start:0x0200afe8 end:0x0200b004
-
-src/auto/func_0200b004.c:
-    complete
-    .text       start:0x0200b004 end:0x0200b020
-
-src/auto/func_0200b020.c:
-    complete
-    .text       start:0x0200b020 end:0x0200b03c
-
-src/auto/func_0200b03c.c:
-    complete
-    .text       start:0x0200b03c end:0x0200b0d0
-
-src/auto/func_0200b228.c:
-    complete
-    .text       start:0x0200b228 end:0x0200b240
-
-src/auto/func_0200b608.c:
-    complete
-    .text       start:0x0200b608 end:0x0200b644
-
-src/auto/func_0200b644.c:
-    complete
-    .text       start:0x0200b644 end:0x0200b680
-
-src/auto/func_0200b680.c:
-    complete
-    .text       start:0x0200b680 end:0x0200b6bc
-
-src/auto/func_0200ca14.c:
-    complete
-    .text       start:0x0200ca14 end:0x0200ca38
-
-src/auto/func_0200ca38.c:
-    complete
-    .text       start:0x0200ca38 end:0x0200ca64
-
-src/auto/func_0200cae4.c:
-    complete
-    .text       start:0x0200cae4 end:0x0200caf4
-
-src/auto/func_0200caf4.c:
-    complete
-    .text       start:0x0200caf4 end:0x0200cb04
-
-src/auto/func_0200cb04.c:
-    complete
-    .text       start:0x0200cb04 end:0x0200cb14
-
-src/auto/func_0200cb14.c:
-    complete
-    .text       start:0x0200cb14 end:0x0200cb24
-
-src/auto/func_0200cb24.c:
-    complete
-    .text       start:0x0200cb24 end:0x0200cb34
-
-src/auto/func_0200cb34.c:
-    complete
-    .text       start:0x0200cb34 end:0x0200cb44
-
-src/auto/func_0200cb44.c:
-    complete
-    .text       start:0x0200cb44 end:0x0200cb54
-
-src/auto/func_0200cb54.c:
-    complete
-    .text       start:0x0200cb54 end:0x0200cb64
-
-src/auto/func_0200ced4.c:
-    complete
-    .text       start:0x0200ced4 end:0x0200ceec
-
-src/auto/func_0200ceec.c:
-    complete
-    .text       start:0x0200ceec end:0x0200cef8
-
-src/auto/func_0200cef8.c:
-    complete
-    .text       start:0x0200cef8 end:0x0200cf50
-
-src/auto/func_0200cf50.c:
-    complete
-    .text       start:0x0200cf50 end:0x0200cf80
-
-src/auto/func_0200cf80.c:
-    complete
-    .text       start:0x0200cf80 end:0x0200cf88
-
-src/auto/func_0200cf88.c:
-    complete
-    .text       start:0x0200cf88 end:0x0200cfa0
-
-src/auto/func_0200cfa0.c:
-    complete
-    .text       start:0x0200cfa0 end:0x0200cfb8
-
-src/auto/func_0200cfb8.c:
-    complete
-    .text       start:0x0200cfb8 end:0x0200cfd4
-
-src/auto/func_0200cfd4.c:
-    complete
-    .text       start:0x0200cfd4 end:0x0200cff0
-
-src/auto/func_0200cff0.c:
-    complete
-    .text       start:0x0200cff0 end:0x0200d008
-
-src/auto/func_0200d008.c:
-    complete
-    .text       start:0x0200d008 end:0x0200d020
-
-src/auto/func_0200d020.c:
-    complete
-    .text       start:0x0200d020 end:0x0200d040
-
-src/auto/func_0200d040.c:
-    complete
-    .text       start:0x0200d040 end:0x0200d060
-
-src/auto/func_0200d0e0.c:
-    complete
-    .text       start:0x0200d0e0 end:0x0200d0f0
-
-src/auto/func_0200d180.c:
-    complete
-    .text       start:0x0200d180 end:0x0200d190
-
-src/auto/func_0200dbcc.c:
-    complete
-    .text       start:0x0200dbcc end:0x0200dbe4
-
-src/auto/func_0200dd08.c:
-    complete
-    .text       start:0x0200dd08 end:0x0200dd18
-
-src/auto/func_0200dd18.c:
-    complete
-    .text       start:0x0200dd18 end:0x0200dd20
-
-src/auto/func_0200ddd8.c:
-    complete
-    .text       start:0x0200ddd8 end:0x0200ddf8
-
-src/auto/func_0200dea4.c:
-    complete
-    .text       start:0x0200dea4 end:0x0200deac
-
-src/auto/func_0200df60.c:
-    complete
-    .text       start:0x0200df60 end:0x0200df7c
-
-src/auto/func_0200e18c.c:
-    complete
-    .text       start:0x0200e18c end:0x0200e1a0
-
-src/auto/func_0200e8b0.c:
-    complete
-    .text       start:0x0200e8b0 end:0x0200e8e0
-
-src/auto/func_0200e934.c:
-    complete
-    .text       start:0x0200e934 end:0x0200e968
-
-src/auto/func_0200e968.c:
-    complete
-    .text       start:0x0200e968 end:0x0200e9e0
-
-src/auto/func_0200e9f8.c:
-    complete
-    .text       start:0x0200e9f8 end:0x0200ea64
-
-src/auto/func_0200ea64.c:
-    complete
-    .text       start:0x0200ea64 end:0x0200eab0
-
-src/auto/func_0200eab0.c:
-    complete
-    .text       start:0x0200eab0 end:0x0200eaf4
-
-src/auto/func_0200eaf4.c:
-    complete
-    .text       start:0x0200eaf4 end:0x0200eb0c
-
-src/auto/func_0200eb0c.c:
-    complete
-    .text       start:0x0200eb0c end:0x0200eb14
-
-src/auto/func_0200edd0.c:
-    complete
-    .text       start:0x0200edd0 end:0x0200edf4
-
-src/auto/func_0200edf4.c:
-    complete
-    .text       start:0x0200edf4 end:0x0200ee18
-
-src/auto/func_0200efec.c:
-    complete
-    .text       start:0x0200efec end:0x0200f020
-
-src/auto/func_0200f020.c:
-    complete
-    .text       start:0x0200f020 end:0x0200f03c
-
-src/auto/func_0200f03c.c:
-    complete
-    .text       start:0x0200f03c end:0x0200f058
-
-src/auto/func_0200f058.c:
-    complete
-    .text       start:0x0200f058 end:0x0200f07c
-
-src/auto/func_0200f07c.c:
-    complete
-    .text       start:0x0200f07c end:0x0200f088
-
-src/auto/func_0200f088.c:
-    complete
-    .text       start:0x0200f088 end:0x0200f0a4
-
-src/auto/func_0200f17c.c:
-    complete
-    .text       start:0x0200f17c end:0x0200f190
-
-src/auto/func_0200f190.c:
-    complete
-    .text       start:0x0200f190 end:0x0200f1a4
-
-src/auto/func_0200f3c0.c:
-    complete
-    .text       start:0x0200f3c0 end:0x0200f3d4
-
-src/auto/func_0200f3d4.c:
-    complete
-    .text       start:0x0200f3d4 end:0x0200f3e8
-
-src/auto/func_0200fb3c.c:
-    complete
-    .text       start:0x0200fb3c end:0x0200fb64
-
-src/auto/func_0200fb64.c:
-    complete
-    .text       start:0x0200fb64 end:0x0200fb80
-
-src/auto/func_0200fb80.c:
-    complete
-    .text       start:0x0200fb80 end:0x0200fb94
-
-src/auto/func_0200fb94.c:
-    complete
-    .text       start:0x0200fb94 end:0x0200fba4
-
-src/auto/func_0200fba4.c:
-    complete
-    .text       start:0x0200fba4 end:0x0200fbb4
-
-src/auto/func_0200fbb4.c:
-    complete
-    .text       start:0x0200fbb4 end:0x0200fbc8
-
-src/auto/func_0200fbc8.c:
-    complete
-    .text       start:0x0200fbc8 end:0x0200fbd0
-
-src/auto/func_0200fbd0.c:
-    complete
-    .text       start:0x0200fbd0 end:0x0200fbd8
-
-src/auto/func_0200fbd8.c:
-    complete
-    .text       start:0x0200fbd8 end:0x0200fc4c
-
-src/auto/func_0200fc4c.c:
-    complete
-    .text       start:0x0200fc4c end:0x0200fc60
-
-src/auto/func_0200fc60.c:
-    complete
-    .text       start:0x0200fc60 end:0x0200fcf0
-
-src/auto/func_0200fdcc.c:
-    complete
-    .text       start:0x0200fdcc end:0x0200fde8
-
-src/auto/func_0200fde8.c:
-    complete
-    .text       start:0x0200fde8 end:0x0200fdf8
-
-src/auto/func_0200ff30.c:
-    complete
-    .text       start:0x0200ff30 end:0x0200ff40
-
-src/auto/func_0200ffdc.c:
-    complete
-    .text       start:0x0200ffdc end:0x0200ffec
-
-src/auto/func_020103c8.c:
-    complete
-    .text       start:0x020103c8 end:0x020103d8
-
-src/auto/func_020103d8.c:
-    complete
-    .text       start:0x020103d8 end:0x020103e8
-
-src/auto/func_0201054c.c:
-    complete
-    .text       start:0x0201054c end:0x02010560
-
-src/auto/func_02010560.c:
-    complete
-    .text       start:0x02010560 end:0x02010574
-
-src/auto/func_02010574.c:
-    complete
-    .text       start:0x02010574 end:0x0201058c
-
-src/auto/func_0201058c.c:
-    complete
-    .text       start:0x0201058c end:0x020105a0
-
-src/auto/func_020105a0.c:
-    complete
-    .text       start:0x020105a0 end:0x020105b8
-
-src/auto/func_020105b8.c:
-    complete
-    .text       start:0x020105b8 end:0x020105c4
-
-src/auto/func_020105c4.c:
-    complete
-    .text       start:0x020105c4 end:0x020105d0
-
-src/auto/func_020105d0.c:
-    complete
-    .text       start:0x020105d0 end:0x020105dc
-
-src/auto/func_02010734.c:
-    complete
-    .text       start:0x02010734 end:0x02010750
-
-src/auto/func_02010750.c:
-    complete
-    .text       start:0x02010750 end:0x02010758
-
-src/auto/func_020107e0.c:
-    complete
-    .text       start:0x020107e0 end:0x02010814
-
-src/auto/func_02010904.c:
-    complete
-    .text       start:0x02010904 end:0x02010910
-
-src/auto/func_02010924.c:
-    complete
-    .text       start:0x02010924 end:0x02010934
-
-src/auto/func_02010e50.c:
-    complete
-    .text       start:0x02010e50 end:0x02010e68
-
-src/auto/func_02010e68.c:
-    complete
-    .text       start:0x02010e68 end:0x02010e84
-
-src/auto/func_02010e84.c:
-    complete
-    .text       start:0x02010e84 end:0x02010e98
-
-src/auto/func_02010e98.c:
-    complete
-    .text       start:0x02010e98 end:0x02010eb0
-
-src/auto/func_02010eb0.c:
-    complete
-    .text       start:0x02010eb0 end:0x02010efc
-
-src/auto/func_02010efc.c:
-    complete
-    .text       start:0x02010efc end:0x02010f34
-
-src/auto/func_02010f34.c:
-    complete
-    .text       start:0x02010f34 end:0x02010f50
-
-src/auto/func_02010f50.c:
-    complete
-    .text       start:0x02010f50 end:0x02010f74
-
-src/auto/func_02010f74.c:
-    complete
-    .text       start:0x02010f74 end:0x02011008
-
-src/auto/func_02011008.c:
-    complete
-    .text       start:0x02011008 end:0x02011138
-
-src/auto/func_02011138.c:
-    complete
-    .text       start:0x02011138 end:0x02011140
-
-src/auto/func_02011140.c:
-    complete
-    .text       start:0x02011140 end:0x020111d4
-
-src/auto/func_0201167c.c:
-    complete
-    .text       start:0x0201167c end:0x02011694
-
-src/auto/func_02011694.c:
-    complete
-    .text       start:0x02011694 end:0x020116ac
-
-src/auto/func_02011738.c:
-    complete
-    .text       start:0x02011738 end:0x0201174c
-
-src/auto/func_0201174c.c:
-    complete
-    .text       start:0x0201174c end:0x02011760
-
-src/auto/func_02012060.c:
-    complete
-    .text       start:0x02012060 end:0x02012080
-
-src/auto/func_02012290.c:
-    complete
-    .text       start:0x02012290 end:0x02012298
-
-src/auto/func_02012658.c:
-    complete
-    .text       start:0x02012658 end:0x02012664
-
-src/auto/func_02012bbc.c:
-    complete
-    .text       start:0x02012bbc end:0x02012bc4
-
-src/auto/func_02012bc4.c:
-    complete
-    .text       start:0x02012bc4 end:0x02012bec
-
-src/auto/func_020134a4.c:
-    complete
-    .text       start:0x020134a4 end:0x020134d8
-
-src/auto/func_02013668.c:
-    complete
-    .text       start:0x02013668 end:0x02013688
-
-src/auto/func_02014248.c:
-    complete
-    .text       start:0x02014248 end:0x020142b4
-
-src/auto/func_020142b4.c:
-    complete
-    .text       start:0x020142b4 end:0x020142c4
-
-src/auto/func_020142c4.c:
-    complete
-    .text       start:0x020142c4 end:0x020142d4
-
-src/auto/func_020147f4.c:
-    complete
-    .text       start:0x020147f4 end:0x02014814
-
-src/auto/func_02014a08.c:
-    complete
-    .text       start:0x02014a08 end:0x02014a10
-
-src/auto/func_02014a10.c:
-    complete
-    .text       start:0x02014a10 end:0x02014a18
-
-src/auto/func_02014aa8.c:
-    complete
-    .text       start:0x02014aa8 end:0x02014ab0
-
-src/auto/func_02015180.c:
-    complete
-    .text       start:0x02015180 end:0x02015568
-
-src/auto/func_02015568.c:
-    complete
-    .text       start:0x02015568 end:0x0201562c
-
-src/auto/func_0201562c.c:
-    complete
-    .text       start:0x0201562c end:0x02015720
-
-src/auto/func_02015720.c:
-    complete
-    .text       start:0x02015720 end:0x02015760
-
-src/auto/func_020157f8.c:
-    complete
-    .text       start:0x020157f8 end:0x020159f4
-
-src/auto/func_020159f4.c:
-    complete
-    .text       start:0x020159f4 end:0x02015b50
-
-src/auto/func_02015b50.c:
-    complete
-    .text       start:0x02015b50 end:0x02015ba0
-
-src/auto/func_02016d84.c:
-    complete
-    .text       start:0x02016d84 end:0x02016d9c
-
-src/auto/func_02016d9c.c:
-    complete
-    .text       start:0x02016d9c end:0x02016db4
-
-src/auto/func_02016db4.c:
-    complete
-    .text       start:0x02016db4 end:0x02016dcc
-
-src/auto/func_02016dcc.c:
-    complete
-    .text       start:0x02016dcc end:0x02016de4
-
-src/auto/func_02016ea8.c:
-    complete
-    .text       start:0x02016ea8 end:0x02016ebc
-
-src/auto/func_02016ff4.c:
-    complete
-    .text       start:0x02016ff4 end:0x02017014
-
-src/auto/func_02017a2c.c:
-    complete
-    .text       start:0x02017a2c end:0x02017a34
-
-src/auto/func_02017ac4.c:
-    complete
-    .text       start:0x02017ac4 end:0x02017adc
-
-src/auto/func_02018328.c:
-    complete
-    .text       start:0x02018328 end:0x02018338
-
-src/auto/func_02018338.c:
-    complete
-    .text       start:0x02018338 end:0x02018348
-
-src/auto/func_02018348.c:
-    complete
-    .text       start:0x02018348 end:0x02018358
-
-src/auto/func_02018558.c:
-    complete
-    .text       start:0x02018558 end:0x02018568
-
-src/auto/func_02018568.c:
-    complete
-    .text       start:0x02018568 end:0x02018578
-
-src/auto/func_020185b8.c:
-    complete
-    .text       start:0x020185b8 end:0x020185cc
-
-src/auto/func_02018644.c:
-    complete
-    .text       start:0x02018644 end:0x02018654
-
-src/auto/func_02018680.c:
-    complete
-    .text       start:0x02018680 end:0x02018690
-
-src/auto/func_02018c34.c:
-    complete
-    .text       start:0x02018c34 end:0x02018c40
-
-src/auto/func_02018d88.c:
-    complete
-    .text       start:0x02018d88 end:0x02018d9c
-
-src/auto/func_02018d9c.c:
-    complete
-    .text       start:0x02018d9c end:0x02018db0
-
-src/auto/func_02018db0.c:
-    complete
-    .text       start:0x02018db0 end:0x02018dc4
-
-src/auto/func_020190b4.c:
-    complete
-    .text       start:0x020190b4 end:0x020190c0
-
-src/auto/func_020190c0.c:
-    complete
-    .text       start:0x020190c0 end:0x020190cc
-
-src/auto/func_02019bbc.c:
-    complete
-    .text       start:0x02019bbc end:0x02019bcc
-
-src/auto/func_0201a274.c:
-    complete
-    .text       start:0x0201a274 end:0x0201a290
-
-src/auto/func_0201a290.c:
-    complete
-    .text       start:0x0201a290 end:0x0201a2a0
-
-src/auto/func_0201b3f8.c:
-    complete
-    .text       start:0x0201b3f8 end:0x0201b408
-
-src/auto/func_0201b478.c:
-    complete
-    .text       start:0x0201b478 end:0x0201b4c8
-
-src/auto/func_0201cbe0.c:
-    complete
-    .text       start:0x0201cbe0 end:0x0201cbec
-
-src/auto/func_0201cfe4.c:
-    complete
-    .text       start:0x0201cfe4 end:0x0201d000
-
-src/auto/func_0201d000.c:
-    complete
-    .text       start:0x0201d000 end:0x0201d010
-
-src/auto/func_0201f9c8.c:
-    complete
-    .text       start:0x0201f9c8 end:0x0201f9f0
-
-src/auto/func_0201fd10.c:
-    complete
-    .text       start:0x0201fd10 end:0x0201fd24
-
-src/auto/func_020200fc.c:
-    complete
-    .text       start:0x020200fc end:0x02020108
-
-src/auto/func_02021c9c.c:
-    complete
-    .text       start:0x02021c9c end:0x02021cb0
-
-src/auto/func_02021e94.c:
-    complete
-    .text       start:0x02021e94 end:0x02021eac
-
-src/auto/func_02021eac.c:
-    complete
-    .text       start:0x02021eac end:0x02021ec0
-
-src/auto/func_02021ec0.c:
-    complete
-    .text       start:0x02021ec0 end:0x02021edc
-
-src/auto/func_02022558.c:
-    complete
-    .text       start:0x02022558 end:0x0202258c
-
-src/auto/func_0202258c.c:
-    complete
-    .text       start:0x0202258c end:0x020225d4
-
-src/auto/func_020226f0.c:
-    complete
-    .text       start:0x020226f0 end:0x02022708
-
-src/auto/func_02022c48.c:
-    complete
-    .text       start:0x02022c48 end:0x02022c5c
-
-src/auto/func_02022cec.c:
-    complete
-    .text       start:0x02022cec end:0x02022d30
-
-src/auto/func_020231f4.c:
-    complete
-    .text       start:0x020231f4 end:0x020232a0
-
-src/auto/func_020232a0.c:
-    complete
-    .text       start:0x020232a0 end:0x020232c8
-
-src/auto/func_02023330.c:
-    complete
-    .text       start:0x02023330 end:0x02023354
-
-src/auto/func_02023354.c:
-    complete
-    .text       start:0x02023354 end:0x020233a0
-
-src/auto/func_020233a0.c:
-    complete
-    .text       start:0x020233a0 end:0x020234c8
-
-src/auto/func_020234c8.c:
-    complete
-    .text       start:0x020234c8 end:0x020234e0
-
-src/auto/func_020234e0.c:
-    complete
-    .text       start:0x020234e0 end:0x020234f8
-
-src/auto/func_020234f8.c:
-    complete
-    .text       start:0x020234f8 end:0x0202350c
-
-src/auto/func_0202350c.c:
-    complete
-    .text       start:0x0202350c end:0x02023574
-
-src/auto/func_02023574.c:
-    complete
-    .text       start:0x02023574 end:0x02023580
-
-src/auto/func_02023580.c:
-    complete
-    .text       start:0x02023580 end:0x020235bc
-
-src/auto/func_020235c0.c:
-    complete
-    .text       start:0x020235c0 end:0x020235f0
-
-src/auto/func_020235f0.c:
-    complete
-    .text       start:0x020235f0 end:0x02023678
-
-src/auto/func_02023928.c:
-    complete
-    .text       start:0x02023928 end:0x02023a10
-
-src/auto/func_02023a10.c:
-    complete
-    .text       start:0x02023a10 end:0x02023a2c
-
-src/auto/func_02023a2c.c:
-    complete
-    .text       start:0x02023a2c end:0x02023a64
-
-src/auto/func_02023a64.c:
-    complete
-    .text       start:0x02023a64 end:0x02023a78
-
-src/auto/func_02023a78.c:
-    complete
-    .text       start:0x02023a78 end:0x02023a94
-
-src/auto/func_02023a94.c:
-    complete
-    .text       start:0x02023a94 end:0x02023b1c
-
-src/auto/func_02023b1c.c:
-    complete
-    .text       start:0x02023b1c end:0x02023b94
-
-src/auto/func_02023b94.c:
-    complete
-    .text       start:0x02023b94 end:0x02023bb4
-
-src/auto/func_02023bb4.c:
-    complete
-    .text       start:0x02023bb4 end:0x02023c00
-
-src/auto/func_02023c00.c:
-    complete
-    .text       start:0x02023c00 end:0x02023c14
-
-src/auto/func_02023c14.c:
-    complete
-    .text       start:0x02023c14 end:0x02023c40
-
-src/auto/func_02023c40.c:
-    complete
-    .text       start:0x02023c40 end:0x02023c6c
-
-src/auto/func_02023c6c.c:
-    complete
-    .text       start:0x02023c6c end:0x02023cac
-
-src/auto/func_02023cac.c:
-    complete
-    .text       start:0x02023cac end:0x02023d5c
-
-src/auto/func_02023d5c.c:
-    complete
-    .text       start:0x02023d5c end:0x020242ec
-
-src/auto/func_02024cf4.c:
-    complete
-    .text       start:0x02024cf4 end:0x02024e18
-
-src/auto/func_02025da0.c:
-    complete
-    .text       start:0x02025da0 end:0x02025dcc
-
-src/auto/func_02025dcc.c:
-    complete
-    .text       start:0x02025dcc end:0x02025e10
-
-src/auto/func_02025e10.c:
-    complete
-    .text       start:0x02025e10 end:0x02025f28
-
-src/auto/func_02025f28.c:
-    complete
-    .text       start:0x02025f28 end:0x02025f90
-
-src/auto/func_02025f90.c:
-    complete
-    .text       start:0x02025f90 end:0x02025fb8
-
-src/auto/func_02025fb8.c:
-    complete
-    .text       start:0x02025fb8 end:0x02025fe4
-
-src/auto/func_02025fe4.c:
-    complete
-    .text       start:0x02025fe4 end:0x02026018
-
-src/auto/func_02026018.c:
-    complete
-    .text       start:0x02026018 end:0x02026028
-
-src/auto/func_02026028.c:
-    complete
-    .text       start:0x02026028 end:0x02026520
-
-src/auto/func_02027274.c:
-    complete
-    .text       start:0x02027274 end:0x020272f8
-
-src/auto/func_020272f8.c:
-    complete
-    .text       start:0x020272f8 end:0x0202734c
-
-src/auto/func_0202734c.c:
-    complete
-    .text       start:0x0202734c end:0x02027374
-
-src/auto/func_020274a4.c:
-    complete
-    .text       start:0x020274a4 end:0x020274c0
-
-src/auto/func_020274c0.c:
-    complete
-    .text       start:0x020274c0 end:0x02027588
-
-src/auto/func_02027588.c:
-    complete
-    .text       start:0x02027588 end:0x020275d8
-
-src/auto/func_020275d8.c:
-    complete
-    .text       start:0x020275d8 end:0x02027608
-
-src/auto/func_02027608.c:
-    complete
-    .text       start:0x02027608 end:0x0202771c
-
-src/auto/func_0202771c.c:
-    complete
-    .text       start:0x0202771c end:0x02027750
-
-src/auto/func_02027750.c:
-    complete
-    .text       start:0x02027750 end:0x0202778c
-
-src/auto/func_0202778c.c:
-    complete
-    .text       start:0x0202778c end:0x020277f8
-
-src/auto/func_02028b24.c:
-    complete
-    .text       start:0x02028b24 end:0x02028b34
-
-src/auto/func_02029368.c:
-    complete
-    .text       start:0x02029368 end:0x02029400
-
-src/auto/func_02029400.c:
-    complete
-    .text       start:0x02029400 end:0x020294c8
-
-src/auto/func_020294c8.c:
-    complete
-    .text       start:0x020294c8 end:0x020294dc
-
-src/auto/func_020294dc.c:
-    complete
-    .text       start:0x020294dc end:0x02029550
-
-src/auto/func_02029550.c:
-    complete
-    .text       start:0x02029550 end:0x02029560
-
-src/auto/func_02029560.c:
-    complete
-    .text       start:0x02029560 end:0x02029588
-
-src/auto/func_02029588.c:
-    complete
-    .text       start:0x02029588 end:0x02029b00
-
-src/auto/func_0202a3cc.c:
-    complete
-    .text       start:0x0202a3cc end:0x0202a4f0
-
-src/auto/func_0202b42c.c:
-    complete
-    .text       start:0x0202b42c end:0x0202b46c
-
-src/auto/func_0202b46c.c:
-    complete
-    .text       start:0x0202b46c end:0x0202b494
-
-src/auto/func_0202b494.c:
-    complete
-    .text       start:0x0202b494 end:0x0202b504
-
-src/auto/func_0202b504.c:
-    complete
-    .text       start:0x0202b504 end:0x0202b520
-
-src/auto/func_0202b520.c:
-    complete
-    .text       start:0x0202b520 end:0x0202b540
-
-src/auto/func_0202b540.c:
-    complete
-    .text       start:0x0202b540 end:0x0202b574
-
-src/auto/func_0202c6fc.c:
-    complete
-    .text       start:0x0202c6fc end:0x0202c724
-
-src/auto/func_0202c724.c:
-    complete
-    .text       start:0x0202c724 end:0x0202c744
-
-src/auto/func_0202c904.c:
-    complete
-    .text       start:0x0202c904 end:0x0202c9c0
-
-src/auto/func_0202cc0c.c:
-    complete
-    .text       start:0x0202cc0c end:0x0202cc18
-
-src/auto/func_0202cc18.c:
-    complete
-    .text       start:0x0202cc18 end:0x0202cc84
-
-src/auto/func_0202ccd4.c:
-    complete
-    .text       start:0x0202ccd4 end:0x0202cd14
-
-src/auto/func_0202cf64.c:
-    complete
-    .text       start:0x0202cf64 end:0x0202d000
-
-src/auto/func_0202d000.c:
-    complete
-    .text       start:0x0202d000 end:0x0202d384
-
-src/auto/func_0202d384.c:
-    complete
-    .text       start:0x0202d384 end:0x0202d464
-
-src/auto/func_0202d464.c:
-    complete
-    .text       start:0x0202d464 end:0x0202d544
-
-src/auto/func_0202d544.c:
-    complete
-    .text       start:0x0202d544 end:0x0202d7e8
-
-src/auto/func_0202d968.c:
-    complete
-    .text       start:0x0202d968 end:0x0202da10
-
-src/auto/func_0202e034.c:
-    complete
-    .text       start:0x0202e034 end:0x0202e0c8
-
-src/auto/func_0202e0c8.c:
-    complete
-    .text       start:0x0202e0c8 end:0x0202e0dc
-
-src/auto/func_0202e0dc.c:
-    complete
-    .text       start:0x0202e0dc end:0x0202e14c
-
-src/auto/func_0202e14c.c:
-    complete
-    .text       start:0x0202e14c end:0x0202e178
-
-src/auto/func_0202e178.c:
-    complete
-    .text       start:0x0202e178 end:0x0202e190
-
-src/auto/func_0202e190.c:
-    complete
-    .text       start:0x0202e190 end:0x0202e1a8
-
-src/auto/func_0202e1a8.c:
-    complete
-    .text       start:0x0202e1a8 end:0x0202e210
-
-src/auto/func_0202e210.c:
-    complete
-    .text       start:0x0202e210 end:0x0202e21c
-
-src/auto/func_0202e534.c:
-    complete
-    .text       start:0x0202e534 end:0x0202e638
-
-src/auto/func_0202e638.c:
-    complete
-    .text       start:0x0202e638 end:0x0202e684
-
-src/auto/func_0202e684.c:
-    complete
-    .text       start:0x0202e684 end:0x0202e710
-
-src/auto/func_0202e710.c:
-    complete
-    .text       start:0x0202e710 end:0x0202e750
-
-src/auto/func_0202e750.c:
-    complete
-    .text       start:0x0202e750 end:0x0202e78c
-
-src/auto/func_0202e78c.c:
-    complete
-    .text       start:0x0202e78c end:0x0202eaf0
-
-src/auto/func_0202eaf0.c:
-    complete
-    .text       start:0x0202eaf0 end:0x0202ec8c
-
-src/auto/func_0202f274.c:
-    complete
-    .text       start:0x0202f274 end:0x0202f27c
-
-src/auto/func_0202f27c.c:
-    complete
-    .text       start:0x0202f27c end:0x0202f314
-
-src/auto/func_0202f314.c:
-    complete
-    .text       start:0x0202f314 end:0x0202f3b8
-
-src/auto/func_0202f3b8.c:
-    complete
-    .text       start:0x0202f3b8 end:0x0202f454
-
-src/auto/func_0202f454.c:
-    complete
-    .text       start:0x0202f454 end:0x0202f4e0
-
-src/auto/func_0202f4e0.c:
-    complete
-    .text       start:0x0202f4e0 end:0x0202f56c
-
-src/auto/func_0202f56c.c:
-    complete
-    .text       start:0x0202f56c end:0x0202f5f0
-
-src/auto/func_0202fa7c.c:
-    complete
-    .text       start:0x0202fa7c end:0x0202fa9c
-
-src/auto/func_0202fa9c.c:
-    complete
-    .text       start:0x0202fa9c end:0x0202fca8
-
-src/auto/func_020303ec.c:
-    complete
-    .text       start:0x020303ec end:0x02030400
-
-src/auto/func_02030400.c:
-    complete
-    .text       start:0x02030400 end:0x02030414
-
-src/auto/func_02030414.c:
-    complete
-    .text       start:0x02030414 end:0x02030424
-
-src/auto/func_02030424.c:
-    complete
-    .text       start:0x02030424 end:0x02030474
-
-src/auto/func_02030474.c:
-    complete
-    .text       start:0x02030474 end:0x020304a8
-
-src/auto/func_020304a8.c:
-    complete
-    .text       start:0x020304a8 end:0x020304b0
-
-src/auto/func_020304b0.c:
-    complete
-    .text       start:0x020304b0 end:0x0203053c
-
-src/auto/func_0203053c.c:
-    complete
-    .text       start:0x0203053c end:0x020305c8
-
-src/auto/func_020305c8.c:
-    complete
-    .text       start:0x020305c8 end:0x0203062c
-
-src/auto/func_0203062c.c:
-    complete
-    .text       start:0x0203062c end:0x02030734
-
-src/auto/func_02030734.c:
-    complete
-    .text       start:0x02030734 end:0x02030750
-
-src/auto/func_02030750.cpp:
-    complete
-    .text       start:0x02030750 end:0x02030ad8
+    .text       start:0x02002eb0 end:0x02002fe4
 
 src/auto/func_02031388.c:
     complete
     .text       start:0x02031388 end:0x020314dc
 
-src/auto/func_020314dc.c:
+src/auto/ldexp.c:
     complete
-    .text       start:0x020314dc end:0x02031560
+    .text       start:0x0202c9c0 end:0x0202cc0c
+
+src/auto/NNSi_SndPlayerStartSeq.c:
+    complete
+    .text       start:0x020040dc end:0x02004134
+
+src/auto/func_02005500.c:
+    complete
+    .text       start:0x02005500 end:0x0200558c
+
+src/auto/func_020075c8.c:
+    complete
+    .text       start:0x020075c8 end:0x0200769c
+
+src/auto/func_02004a80.c:
+    complete
+    .text       start:0x02004a80 end:0x02004b00
+
+src/auto/func_020037e8.c:
+    complete
+    .text       start:0x020037e8 end:0x02003864
+
+src/auto/func_02023a94.c:
+    complete
+    .text       start:0x02023a94 end:0x02023b1c
+
+src/auto/OS_SetIrqFunction.c:
+    complete
+    .text       start:0x0200ce44 end:0x0200ced4
+
+src/auto/OSi_ArrangeTimer.c:
+    complete
+    .text       start:0x0200ffec end:0x02010104
+
+src/auto/func_02025e10.c:
+    complete
+    .text       start:0x02025e10 end:0x02025f28
+
+src/auto/func_020058c8.c:
+    complete
+    .text       start:0x020058c8 end:0x020059a8
 
 src/auto/func_0203166c.c:
     complete
     .text       start:0x0203166c end:0x02031848
 
-src/auto/func_02031848.c:
-    complete
-    .text       start:0x02031848 end:0x020318a4
-
 src/auto/func_020318a4.c:
     complete
     .text       start:0x020318a4 end:0x02031990
 
-src/auto/func_02031990.c:
+src/auto/func_02006300.c:
     complete
-    .text       start:0x02031990 end:0x020319b8
+    .text       start:0x02006300 end:0x020063fc
 
-src/auto/func_020319b8.c:
+src/auto/func_02002a5c.c:
     complete
-    .text       start:0x020319b8 end:0x020319cc
+    .text       start:0x02002a5c end:0x02002b6c
 
-src/auto/func_020319cc.c:
+src/auto/func_0202d000.c:
     complete
-    .text       start:0x020319cc end:0x020319d8
+    .text       start:0x0202d000 end:0x0202d384
 
-src/auto/func_020319d8.c:
+src/auto/func_02005314.c:
     complete
-    .text       start:0x020319d8 end:0x02031a18
+    .text       start:0x02005314 end:0x02005500
 
-src/auto/func_02031a80.c:
+src/auto/func_0200524c.c:
     complete
-    .text       start:0x02031a80 end:0x02031a94
+    .text       start:0x0200524c end:0x02005314
 
-src/auto/func_02031ac0.c:
+src/auto/func_020015cc.c:
     complete
-    .text       start:0x02031ac0 end:0x02031acc
+    .text       start:0x020015cc end:0x020018b8
 
-src/auto/func_02031acc.c:
+src/auto/MTX_Inverse43.c:
     complete
-    .text       start:0x02031acc end:0x02031ae0
+    .text       start:0x02008994 end:0x02008d28
 
-src/auto/func_02031ae0.c:
+src/auto/func_0201ba58.c:
     complete
-    .text       start:0x02031ae0 end:0x02031aec
+    .text       start:0x0201ba58 end:0x0201bafc
 
-src/auto/func_02031b18.c:
+src/auto/MBi_CommParentSendDLFileInfo.c:
     complete
-    .text       start:0x02031b18 end:0x02031b5c
-
-src/auto/func_02031e0c.c:
-    complete
-    .text       start:0x02031e0c end:0x02031e40
-
-src/auto/func_02031e44.c:
-    complete
-    .text       start:0x02031e44 end:0x02031e58
-
-src/auto/func_02031e58.c:
-    complete
-    .text       start:0x02031e58 end:0x02031e74
-
-src/auto/func_02031e74.c:
-    complete
-    .text       start:0x02031e74 end:0x02031e88
-
-src/auto/func_02031e88.c:
-    complete
-    .text       start:0x02031e88 end:0x02031e9c
-
-src/auto/func_02031e9c.c:
-    complete
-    .text       start:0x02031e9c end:0x02031eb8
-
-src/auto/func_02031eb8.c:
-    complete
-    .text       start:0x02031eb8 end:0x02031ec4
-
-src/auto/func_02031ec4.c:
-    complete
-    .text       start:0x02031ec4 end:0x02031ed0
-
-src/auto/func_02031ed0.c:
-    complete
-    .text       start:0x02031ed0 end:0x02031ee8
-
-src/auto/func_02031ee8.c:
-    complete
-    .text       start:0x02031ee8 end:0x02031f00
-
-src/auto/func_02031f00.c:
-    complete
-    .text       start:0x02031f00 end:0x02031f20
+    .text       start:0x0201d580 end:0x0201d730
 
 src/auto/func_02031f20.c:
     complete
     .text       start:0x02031f20 end:0x020320d0
 
-src/auto/func_020320d0.c:
-    complete
-    .text       start:0x020320d0 end:0x0203212c
-
 src/auto/func_0203212c.c:
     complete
     .text       start:0x0203212c end:0x020321cc
 
-src/auto/func_020321ec.c:
+src/data/main_data_02037cb8.c:
     complete
-    .text       start:0x020321ec end:0x0203221c
+    .data       start:0x02037cb8 end:0x02037cbc
 
-src/auto/func_0203221c.c:
+src/data/main_data_02037f0c.c:
     complete
-    .text       start:0x0203221c end:0x0203224c
+    .data       start:0x02037f0c end:0x02037f10
 
-src/auto/func_020322e0.c:
+src/data/main_data_02037f10.c:
     complete
-    .text       start:0x020322e0 end:0x020322ec
+    .data       start:0x02037f10 end:0x02037f14
 
-src/auto/AutoloadCallback.c:
+src/data/main_data_02037f74.c:
     complete
-    .text       start:0x02000a74 end:0x02000a78
+    .data       start:0x02037f74 end:0x02037f78
 
-src/auto/func_020065d0.c:
+src/data/main_data_02037f78.c:
     complete
-    .text       start:0x020065d0 end:0x020065d4
+    .data       start:0x02037f78 end:0x02037f7c
 
-src/auto/func_020065f0.c:
+src/auto/__exit.c:
     complete
-    .text       start:0x020065f0 end:0x020065f4
+    .text       start:0x020233a0 end:0x020234c8
 
-src/auto/func_02008404.c:
+src/auto/double2hex.c:
     complete
-    .text       start:0x02008404 end:0x02008410
+    .text       start:0x02024818 end:0x02024cf4
 
-src/auto/__PROFILE_ENTRY.c:
+src/auto/func_0202d464.c:
     complete
-    .text       start:0x02010604 end:0x02010608
+    .text       start:0x0202d464 end:0x0202d544
 
-src/auto/__PROFILE_EXIT.c:
+src/donor/OSi_IrqCallback.c:
     complete
-    .text       start:0x02010608 end:0x0201060c
+    .text       start:0x0200cb64 end:0x0200cc00
 
-src/auto/func_02009024.c:
+src/donor/func_02015180.c:
     complete
-    .text       start:0x02009024 end:0x02009040
+    .text       start:0x02015180 end:0x02015568
 
-src/auto/func_0201681c.c:
+src/donor/func_02015568.c:
     complete
-    .text       start:0x0201681c end:0x02016840
+    .text       start:0x02015568 end:0x0201562c
 
-src/auto/func_02017adc.c:
+src/donor/float2str.c:
     complete
-    .text       start:0x02017adc end:0x02017aec
+    .text       start:0x02024e18 end:0x0202557c
 
-src/auto/func_0201fcfc.c:
+src/donor/parse_format.c:
     complete
-    .text       start:0x0201fcfc end:0x0201fd10
+    .text       start:0x02026028 end:0x02026520
 
-src/auto/func_02022784.c:
+src/donor/func_02028a44.c:
     complete
-    .text       start:0x02022784 end:0x02022798
+    .text       start:0x02028a44 end:0x02028b24
+
+src/donor/func_02029588.c:
+    complete
+    .text       start:0x02029588 end:0x02029b00
+
+src/donor/func_0202b494.c:
+    complete
+    .text       start:0x0202b494 end:0x0202b504
+
+src/donor/func_0202d544.c:
+    complete
+    .text       start:0x0202d544 end:0x0202d7e8
+
+src/donor/func_0202e1a8.c:
+    complete
+    .text       start:0x0202e1a8 end:0x0202e210
+
+src/donor/_ll_ufrom_d.c:
+    complete
+    .text       start:0x0202e684 end:0x0202e710
+
+src/auto/func_0202d7e8.c:
+    complete
+    .text       start:0x0202d7e8 end:0x0202d968
+
+src/auto/StrmCallback.c:
+    complete
+    .text       start:0x02004790 end:0x02004844
+
+src/data/main_bss_02038520.c:
+    complete
+    .bss        start:0x02038520 end:0x02038524
+
+src/data/main_exceptix_02032410.c:
+    complete
+    .exceptix   start:0x02032410 end:0x02032584
+
+src/data/main_exceptix_020327dc.c:
+    complete
+    .exceptix   start:0x020327dc end:0x0203280c
+
+src/data/main_exception_020322ec.c:
+    complete
+    .exception  start:0x020322ec end:0x020322fc
+
+src/donor/OS_VSNPrintf.c:
+    complete
+    .text       start:0x0200d2d4 end:0x0200db9c
+
+src/auto/func_02008238.c:
+    complete
+    .text       start:0x02008238 end:0x0200827c
+
+src/auto/func_02007c48.c:
+    complete
+    .text       start:0x02007c48 end:0x02007c8c
+
+src/auto/func_02003040.c:
+    complete
+    .text       start:0x02003040 end:0x020035ec
+
+src/auto/func_02030750.cpp:
+    complete
+    .text       start:0x02030750 end:0x02030ad8
+
+src/auto/__dec2num.c:
+    complete
+    .text       start:0x0202da10 end:0x0202e034
+
+src/auto/func_0200b854.c:
+    complete
+    .text       start:0x0200b854 end:0x0200ba44
+
+src/auto/func_02007d7c.c:
+    complete
+    .text       start:0x02007d7c end:0x02007e38
+
+src/auto/OS_SetIrqStackChecker.c:
+    complete
+    .text       start:0x0200cc04 end:0x0200cc38
+
+src/donor/__pformatter.c:
+    complete
+    .text       start:0x0202557c end:0x02025da0
+
+src/donor/__sformatter.c:
+    complete
+    .text       start:0x02026520 end:0x02027274
+
+src/donor/__ieee754_pow.c:
+    complete
+    .text       start:0x0202b574 end:0x0202c6fc
+
+src/auto/func_02007ef8.c:
+    complete
+    .text       start:0x02007ef8 end:0x02008080
+
+src/auto/__dorounddecup.c:
+    complete
+    .text       start:0x0202cc84 end:0x0202ccd4
 
 src/auto/func_02002304.c:
     complete
     .text       start:0x02002304 end:0x020023cc
 
+src/auto/func_0200791c.c:
+    complete
+    .text       start:0x0200791c end:0x02007990
+
+src/auto/NNSi_SndArcStrmMain.c:
+    complete
+    .text       start:0x020074b4 end:0x020075c8
+
+src/auto/NNSi_SndArcLoadBank.c:
+    complete
+    .text       start:0x02005f58 end:0x020060a0
+
 src/auto/func_02002c20.c:
     complete
     .text       start:0x02002c20 end:0x02002d98
 
-src/auto/func_0200273c.c:
+src/auto/NNSi_SndPlayerMain.c:
     complete
-    .text       start:0x0200273c end:0x02002954
-
-src/auto/func_0200791c.c:
-    complete
-    .text       start:0x0200791c end:0x02007990
+    .text       start:0x020041ec end:0x0200436c
 
 src/auto/func_02006ff8.c:
     complete
     .text       start:0x02006ff8 end:0x02007140
 
-src/auto/func_02007ef8.c:
+src/auto/func_02031bb8.cpp:
     complete
-    .text       start:0x02007ef8 end:0x02008080
+    .text       start:0x02031bb8 end:0x02031c70
+    .exception  start:0x020323ac end:0x020323c0
+    .exceptix   start:0x02032818 end:0x02032824
+
+src/auto/func_02031c70.cpp:
+    complete
+    .text       start:0x02031c70 end:0x02031d20
+    .exception  start:0x020323c0 end:0x020323d4
+    .exceptix   start:0x02032824 end:0x02032830
+
+src/auto/func_02031b5c.cpp:
+    complete
+    .text       start:0x02031b5c end:0x02031bb8
+    .exception  start:0x02032398 end:0x020323ac
+    .exceptix   start:0x0203280c end:0x02032818
+
+src/auto/func_02031d20.cpp:
+    complete
+    .text       start:0x02031d20 end:0x02031db0
+    .exception  start:0x020323d4 end:0x020323fc
+    .exceptix   start:0x02032830 end:0x0203283c
+
+src/auto/func_02031db0.cpp:
+    complete
+    .text       start:0x02031db0 end:0x02031e0c
+    .exception  start:0x020323fc end:0x02032410
+    .exceptix   start:0x0203283c end:0x02032848
+
+src/auto/func_02031a94.cpp:
+    complete
+    .text       start:0x02031a94 end:0x02031ac0
+    .exception  start:0x02032380 end:0x02032398
+    .exceptix   start:0x020327d0 end:0x020327dc
+    .data       start:0x02038284 end:0x02038298
+
+src/auto/func_0200273c.c:
+    complete
+    .text       start:0x0200273c end:0x02002954
+
+src/auto/func_0202a4f0.c:
+    complete
+    .text       start:0x0202a4f0 end:0x0202ab3c
+
+src/auto/func_0202ab3c.c:
+    complete
+    .text       start:0x0202ab3c end:0x0202b42c
+
+src/auto/func_02029d50.c:
+    complete
+    .text       start:0x02029d50 end:0x0202a034
+
+src/auto/__strtold.c:
+    complete
+    .text       start:0x020277f8 end:0x02028a44
+    .exception  start:0x020322fc end:0x02032304
+    .rodata     start:0x02037380 end:0x02037390
+    .exceptix   start:0x02032584 end:0x02032590
+
+src/auto/func_02024538.c:
+    complete
+    .text       start:0x02024538 end:0x02024818
+
+src/auto/MakeWaveData.c:
+    complete
+    .text       start:0x0200676c end:0x02006ff8
+
+src/auto/__ull2dec.c:
+    complete
+    .text       start:0x0202cd14 end:0x0202cde0
+
+src/auto/OS_GetInitArenaHi.c:
+    complete
+    .text       start:0x0200f290 end:0x0200f3c0
+
+src/auto/OS_InitThread.c:
+    complete
+    .text       start:0x0200e5b8 end:0x0200e714
+
+src/auto/func_02002474.c:
+    complete
+    .text       start:0x02002474 end:0x02002650
+
+src/auto/_dsub.c:
+    complete
+    .text       start:0x0202eca4 end:0x0202f058
+
+src/auto/_fsub.c:
+    complete
+    .text       start:0x0202f5fc end:0x0202f874
+
+src/auto/_ddiv.c:
+    complete
+    .text       start:0x0202fea4 end:0x020303e8
+
+src/auto/_dadd.c:
+    complete
+    .text       start:0x0202e21c end:0x0202e534
+
+src/auto/_fadd.c:
+    complete
+    .text       start:0x0202f058 end:0x0202f274
+
+src/auto/_ll_mod.c:
+    complete
+    .text       start:0x0202f874 end:0x0202fa34
+
+src/auto/_ll_udiv.c:
+    complete
+    .text       start:0x0202fa34 end:0x0202fa7c
+
+src/auto/_u32_div_f.c:
+    complete
+    .text       start:0x0202fca8 end:0x0202fe8c
+
+src/auto/Div.c:
+    complete
+    .text       start:0x02000574 end:0x02000578
+
+src/auto/Mod.c:
+    complete
+    .text       start:0x020000d6 end:0x020000dc
+
+src/auto/Halt.c:
+    complete
+    .text       start:0x02000738 end:0x0200073c
+
+src/auto/SVC_Sqrt.c:
+    complete
+    .text       start:0x02000664 end:0x02000668
+
+src/auto/IntrWait.c:
+    complete
+    .text       start:0x02000218 end:0x0200021c
+
+src/auto/IsDebugger.c:
+    complete
+    .text       start:0x02000280 end:0x02000284
+
+src/auto/CpuSet.c:
+    complete
+    .text       start:0x0200079c end:0x020007a0
+
+src/auto/CpuFastSet.c:
+    complete
+    .text       start:0x020003c6 end:0x020003ca
+
+src/auto/VBlankIntrWait.c:
+    complete
+    .text       start:0x02000362 end:0x02000368
+
+src/auto/RLUnCompReadByCallbackWrite16bit.c:
+    complete
+    .text       start:0x0200050e end:0x02000512
+
+src/auto/func_020083f8.c:
+    complete
+    .text       start:0x020083f8 end:0x02008404
+
+src/auto/func_02008504.c:
+    complete
+    .text       start:0x02008504 end:0x02008520
+
+src/auto/func_02008668.c:
+    complete
+    .text       start:0x02008668 end:0x02008686
+
+src/auto/func_02008688.c:
+    complete
+    .text       start:0x02008688 end:0x020086a2
+
+src/auto/func_020086a4.c:
+    complete
+    .text       start:0x020086a4 end:0x020086be
+
+src/auto/func_0203224c.c:
+    complete
+    .text       start:0x0203224c end:0x02032294
+
+src/auto/__rethrow.c:
+    complete
+    .text       start:0x02032294 end:0x020322e0
+
+src/auto/__FindExceptionTable.c:
+    complete
+    .text       start:0x020321cc end:0x020321ec
+
+src/auto/__call_static_initializers.c:
+    complete
+    .text       start:0x02031aec end:0x02031b18
+
+src/auto/func_02031a1c.cpp:
+    complete
+    .text       start:0x02031a1c end:0x02031a80
+
+src/auto/__strtoull.c:
+    complete
+    .text       start:0x02028f1c end:0x02029368
+
+src/auto/func_0202a034.c:
+    complete
+    .text       start:0x0202a034 end:0x0202a3cc
+
+src/auto/DGTi_Hash2ProcessBlock.c:
+    complete
+    .text       start:0x02015db0 end:0x02016030
+
+src/auto/MBi_ParentCallback.c:
+    complete
+    .text       start:0x020211b4 end:0x02021a2c
+
+src/auto/MBi_ChildCallback.c:
+    complete
+    .text       start:0x02020840 end:0x020210dc
+
+src/auto/CTRDGi_InitModuleInfo.cpp:
+    complete
+    .text       start:0x02022874 end:0x02022a8c
+    .bss        start:0x0203d9bc end:0x0203d9c0
+
+src/auto/func_02001d60.c:
+    complete
+    .text       start:0x02001d60 end:0x0200223c
+
+src/auto/game_main.c:
+    complete
+    .text       start:0x02000c48 end:0x02000ee0
+
+src/auto/func_02030ad8.cpp:
+    complete
+    .text       start:0x02030ad8 end:0x02031388
+
+src/auto/func_0203160c.cpp:
+    complete
+    .text       start:0x0203160c end:0x0203166c
+
+src/auto/__unexpected.cpp:
+    complete
+    .text       start:0x02031560 end:0x02031608
+
+src/auto/OS_InitLock.c:
+    complete
+    .text       start:0x0200d1e4 end:0x0200d2d4
+    .bss        start:0x0203a430 end:0x0203a434
+
+src/auto/func_02020590.c:
+    complete
+    .text       start:0x02020590 end:0x020207c8
+
+src/donor/Entry.c:
+    complete
+    .text       start:0x02000800 end:0x0200093c
+
+src/donor/FX_DivAsync.c:
+    complete
+    .text       start:0x02008ed0 end:0x02008f08
+
+src/donor/FX_GetDivResultFx64c.c:
+    complete
+    .text       start:0x02008fac end:0x02008fd4
+
+src/donor/FX_Sqrt.c:
+    complete
+    .text       start:0x02008fd4 end:0x02009024
+
+src/donor/FX_Div.c:
+    complete
+    .text       start:0x02009024 end:0x02009040
+
+src/donor/GX_Init.c:
+    complete
+    .text       start:0x02009650 end:0x020097d4
+
+src/donor/GX_LoadTex.c:
+    complete
+    .text       start:0x0200c830 end:0x0200c994
+
+src/donor/GX_BeginLoadTex.c:
+    complete
+    .text       start:0x0200c994 end:0x0200ca14
+
+src/donor/OS_WaitIrq.c:
+    complete
+    .text       start:0x0200ca64 end:0x0200cae4
+
+src/donor/OS_UnLockCartridge.c:
+    complete
+    .text       start:0x0200ceec end:0x0200cef8
+
+src/donor/OS_TryLockCartridge.c:
+    complete
+    .text       start:0x0200d020 end:0x0200d040
+
+src/donor/OS_UnlockCartridge_2.c:
+    complete
+    .text       start:0x0200d040 end:0x0200d060
+
+src/donor/OSi_DoUnlockByWord.c:
+    complete
+    .text       start:0x0200d0f0 end:0x0200d180
+
+src/donor/func_0200ddf8.c:
+    complete
+    .text       start:0x0200ddf8 end:0x0200dea4
+
+src/donor/OS_SetThreadPriority.c:
+    complete
+    .text       start:0x0200deac end:0x0200df60
+
+src/donor/OS_YieldThread.c:
+    complete
+    .text       start:0x0200df7c end:0x0200e038
+
+src/donor/OSi_RescheduleThread.c:
+    complete
+    .text       start:0x0200e038 end:0x0200e058
+
+src/donor/OS_WakeupThread.c:
+    complete
+    .text       start:0x0200e0b8 end:0x0200e138
+
+src/donor/OS_SleepThread.c:
+    complete
+    .text       start:0x0200e138 end:0x0200e18c
+
+src/donor/OS_KillThreadWithPriority.c:
+    complete
+    .text       start:0x0200e208 end:0x0200e2b8
+
+src/donor/OS_DestroyThread.c:
+    complete
+    .text       start:0x0200e2e8 end:0x0200e370
+
+src/donor/OSi_ExitThread_Destroy.c:
+    complete
+    .text       start:0x0200e370 end:0x0200e3d0
+
+src/donor/OSi_ExitThread.c:
+    complete
+    .text       start:0x0200e3d0 end:0x0200e414
+
+src/donor/OSi_ExitThread_ArgSpecified.c:
+    complete
+    .text       start:0x0200e414 end:0x0200e484
+
+src/donor/OS_ExitThread.c:
+    complete
+    .text       start:0x0200e484 end:0x0200e4b0
+
+src/donor/OS_CreateThread.c:
+    complete
+    .text       start:0x0200e4b0 end:0x0200e5b8
+
+src/donor/func_0200e714.c:
+    complete
+    .text       start:0x0200e714 end:0x0200e800
+
+src/donor/OSi_RemoveThreadFromList.c:
+    complete
+    .text       start:0x0200e800 end:0x0200e848
+
+src/donor/OSi_InsertThreadToList.c:
+    complete
+    .text       start:0x0200e848 end:0x0200e8b0
+
+src/donor/OSi_RemoveMutexLinkFromQueue.c:
+    complete
+    .text       start:0x0200e8b0 end:0x0200e8e0
+
+src/donor/OS_GetArenaLo.c:
+    complete
+    .text       start:0x0200f3c0 end:0x0200f3d4
+
+src/donor/OS_GetArenaHi.c:
+    complete
+    .text       start:0x0200f3d4 end:0x0200f3e8
+
+src/donor/OS_InitArenaEx.c:
+    complete
+    .text       start:0x0200f3e8 end:0x0200f468
+
+src/donor/OS_SetCurrentHeap.c:
+    complete
+    .text       start:0x0200f898 end:0x0200f8d4
+
+src/donor/func_0200f948.c:
+    complete
+    .text       start:0x0200f948 end:0x0200fa74
+
+src/donor/OSi_SetExContext.c:
+    complete
+    .text       start:0x0200fc60 end:0x0200fcf0
+
+src/donor/OSi_DisplayExContext.c:
+    complete
+    .text       start:0x0200fcf0 end:0x0200fd5c
+
+src/donor/func_0200fdf8.c:
+    complete
+    .text       start:0x0200fdf8 end:0x0200fea8
+
+src/donor/func_0200fea8.c:
+    complete
+    .text       start:0x0200fea8 end:0x0200ff30
+
+src/donor/OS_InitTick.c:
+    complete
+    .text       start:0x0200ff40 end:0x0200ffdc
+
+src/donor/OS_SetAlarm.c:
+    complete
+    .text       start:0x02010210 end:0x02010288
+
+src/donor/OSi_InsertAlarm.c:
+    complete
+    .text       start:0x02010288 end:0x020103c8
+
+src/donor/OS_InitAlarm.c:
+    complete
+    .text       start:0x020103e8 end:0x02010440
+
+src/donor/func_02010440.c:
+    complete
+    .text       start:0x02010440 end:0x020104dc
+
+src/donor/OS_InitVAlarm.c:
+    complete
+    .text       start:0x020104dc end:0x0201054c
+
+src/donor/func_020105b8.c:
+    complete
+    .text       start:0x020105b8 end:0x020105c4
+
+src/donor/func_02010814.c:
+    complete
+    .text       start:0x02010814 end:0x02010904
+
+src/donor/AllocCommand.c:
+    complete
+    .text       start:0x020117f4 end:0x0201184c
+
+src/donor/SND_CountWaitingCommand.c:
+    complete
+    .text       start:0x0201191c end:0x0201193c
+
+src/donor/SND_CountReservedCommand.c:
+    complete
+    .text       start:0x0201193c end:0x0201197c
+
+src/donor/SND_CountFreeCommand.c:
+    complete
+    .text       start:0x0201197c end:0x020119bc
+
+src/donor/SND_IsFinishedCommandTag.c:
+    complete
+    .text       start:0x020119bc end:0x02011a10
+
+src/donor/SND_GetCurrentCommandTag.c:
+    complete
+    .text       start:0x02011a10 end:0x02011a50
+
+src/donor/SND_WaitForCommandProc.c:
+    complete
+    .text       start:0x02011a50 end:0x02011ae0
+
+src/donor/SND_FlushCommand.c:
+    complete
+    .text       start:0x02011ae0 end:0x02011ca0
+
+src/donor/func_02011ca0.c:
+    complete
+    .text       start:0x02011ca0 end:0x02011ce8
+
+src/donor/SND_RecvCommandReply.c:
+    complete
+    .text       start:0x02011d84 end:0x02011eb8
+
+src/donor/SND_GetNextInstData.c:
+    complete
+    .text       start:0x02012298 end:0x02012470
+
+src/donor/FSi_TranslateCommand.c:
+    complete
+    .text       start:0x020129dc end:0x02012b58
+
+src/donor/FSi_GetPathCommand.c:
+    complete
+    .text       start:0x02012c78 end:0x02013038
+
+src/donor/FSi_FindPathCommand.c:
+    complete
+    .text       start:0x02013038 end:0x02013254
+
+src/donor/FS_SuspendArchive.c:
+    complete
+    .text       start:0x02013704 end:0x02013794
+
+src/donor/FS_UnloadArchiveTables.c:
+    complete
+    .text       start:0x02013794 end:0x0201382c
+
+src/donor/FS_LoadArchiveTables.c:
+    complete
+    .text       start:0x0201382c end:0x02013958
+
+src/donor/FS_ReleaseArchiveName.c:
+    complete
+    .text       start:0x02013a98 end:0x02013b30
+
+src/donor/FS_RegisterArchiveName.c:
+    complete
+    .text       start:0x02013b30 end:0x02013bf0
+
+src/donor/FS_InitArchive.c:
+    complete
+    .text       start:0x02013c40 end:0x02013c78
+
+src/donor/FSi_SendCommand.c:
+    complete
+    .text       start:0x02013c78 end:0x02013e34
+
+src/donor/FSi_NextCommand.c:
+    complete
+    .text       start:0x02013f20 end:0x02014118
+
+src/donor/FS_WaitAsync.c:
+    complete
+    .text       start:0x02014320 end:0x020143f0
+
+src/donor/FS_OpenFileDirect.c:
+    complete
+    .text       start:0x02014504 end:0x0201455c
+
+src/donor/FS_ConvertPathToFileID.c:
+    complete
+    .text       start:0x0201455c end:0x020145a0
+
+src/donor/func_02014788.c:
+    complete
+    .text       start:0x02014788 end:0x020147b8
+
+src/donor/FSi_InitRom.c:
+    complete
+    .text       start:0x02014868 end:0x02014a08
+
+src/donor/FS_UnloadOverlay.c:
+    complete
+    .text       start:0x02014b24 end:0x02014b78
+
+src/donor/FS_StartOverlay.c:
+    complete
+    .text       start:0x02014c98 end:0x02014d98
+
+src/donor/func_02014d98.c:
+    complete
+    .text       start:0x02014d98 end:0x02014e3c
+
+src/donor/func_02014ed4.c:
+    complete
+    .text       start:0x02014ed4 end:0x02014fe8
+
+src/donor/DGT_Hash2CalcHmac.c:
+    complete
+    .text       start:0x02015760 end:0x020157f8
+
+src/donor/func_02015ba0.c:
+    complete
+    .text       start:0x02015ba0 end:0x02015d9c
+
+src/donor/CP_SaveContext.c:
+    complete
+    .text       start:0x02016030 end:0x02016070
+
+src/donor/CPi_RestoreContext.c:
+    complete
+    .text       start:0x02016070 end:0x020160ac
+
+src/donor/TP_RequestSetStabilityAsync.c:
+    complete
+    .text       start:0x02016488 end:0x02016544
+
+src/donor/TP_RequestAutoSamplingStopAsync.c:
+    complete
+    .text       start:0x02016544 end:0x020165e8
+
+src/donor/func_020165e8.c:
+    complete
+    .text       start:0x020165e8 end:0x020166fc
+
+src/donor/TP_GetCalibratedResult.c:
+    complete
+    .text       start:0x0201671c end:0x0201677c
+
+src/donor/TP_RequestSamplingAsync.c:
+    complete
+    .text       start:0x0201677c end:0x0201681c
+
+src/donor/TP_SetCallback.c:
+    complete
+    .text       start:0x0201681c end:0x02016840
+
+src/donor/func_02016840.c:
+    complete
+    .text       start:0x02016840 end:0x02016988
+
+src/donor/TPi_TpCallback.c:
+    complete
+    .text       start:0x02016ac4 end:0x02016d84
+
+src/donor/func_02016ef8.c:
+    complete
+    .text       start:0x02016ef8 end:0x02016f48
+
+src/donor/func_02016f84.c:
+    complete
+    .text       start:0x02016f84 end:0x02016fd8
+
+src/donor/PMi_SetLCDPower.c:
+    complete
+    .text       start:0x02017014 end:0x02017104
+
+src/donor/func_02017104.c:
+    complete
+    .text       start:0x02017104 end:0x02017344
+
+src/donor/PMi_SetLEDAsync.c:
+    complete
+    .text       start:0x020175e0 end:0x02017648
+
+src/donor/RtcCommonCallback.c:
+    complete
+    .text       start:0x02017b70 end:0x020180f0
+
+src/donor/RTC_ConvertDateTimeToSecond.c:
+    complete
+    .text       start:0x02018430 end:0x020184a8
+
+src/donor/CARDi_TryWaitAsync.c:
+    complete
+    .text       start:0x020185cc end:0x020185e8
+
+src/donor/CARDi_WaitAsync.c:
+    complete
+    .text       start:0x020185e8 end:0x02018644
+
+src/donor/CARDi_InitCommon.c:
+    complete
+    .text       start:0x02018690 end:0x02018790
+
+src/donor/CARDi_UnlockResource.c:
+    complete
+    .text       start:0x02018790 end:0x02018834
+
+src/donor/CARDi_IdentifyBackupCore.c:
+    complete
+    .text       start:0x02018918 end:0x02018c34
+
+src/donor/CARD_IdentifyBackup.c:
+    complete
+    .text       start:0x02018c40 end:0x02018d88
+
+src/donor/func_02019150.c:
+    complete
+    .text       start:0x02019150 end:0x02019278
+
+src/donor/CARDi_ReadRomIDCore.c:
+    complete
+    .text       start:0x02019324 end:0x0201938c
+
+src/donor/CARDi_ReadCard.c:
+    complete
+    .text       start:0x0201938c end:0x0201948c
+
+src/donor/CARDi_TryReadCardDma.c:
+    complete
+    .text       start:0x0201948c end:0x02019600
+
+src/donor/func_02019600.c:
+    complete
+    .text       start:0x02019600 end:0x020196e0
+
+src/donor/CARDi_PulledOutCallback.c:
+    complete
+    .text       start:0x02019bcc end:0x02019c4c
+
+src/donor/WMi_GetMPReadyAIDs.c:
+    complete
+    .text       start:0x02019c84 end:0x02019cd8
+
+src/donor/WmReceiveFifo.c:
+    complete
+    .text       start:0x02019d8c end:0x0201a170
+
+src/donor/WMi_SendCommand.c:
+    complete
+    .text       start:0x0201a318 end:0x0201a3d0
+
+src/donor/WmDataSharingSendDataSet.c:
+    complete
+    .text       start:0x0201bf58 end:0x0201c0cc
+
+src/donor/WM_StepDataSharing.c:
+    complete
+    .text       start:0x0201c590 end:0x0201c910
+
+src/donor/func_0201c910.c:
+    complete
+    .text       start:0x0201c910 end:0x0201c964
+
+src/donor/MBi_ReloadCache.c:
+    complete
+    .text       start:0x0201d4e4 end:0x0201d580
+
+src/donor/MB_RegisterFile.c:
+    complete
+    .text       start:0x0201ea60 end:0x0201ed38
+
+src/donor/func_0201edcc.c:
+    complete
+    .text       start:0x0201edcc end:0x0201f238
+
+src/donor/MBi_SendVolatBeacon.c:
+    complete
+    .text       start:0x0201f340 end:0x0201f5e4
+
+src/donor/MBi_SendMP.c:
+    complete
+    .text       start:0x0201fd24 end:0x0201fe28
+
+src/donor/MB_DisconnectChild.c:
+    complete
+    .text       start:0x0201fe88 end:0x02020034
+
+src/donor/MB_EndToIdle.c:
+    complete
+    .text       start:0x02020034 end:0x02020074
+
+src/donor/MBi_CommEnd.c:
+    complete
+    .text       start:0x02020074 end:0x020200fc
+
+src/donor/MBi_OnReset.c:
+    complete
+    .text       start:0x020200fc end:0x02020108
+
+src/donor/MBi_CallReset.c:
+    complete
+    .text       start:0x02020108 end:0x02020144
+
+src/donor/MB_StartParentFromIdle.c:
+    complete
+    .text       start:0x02020144 end:0x02020168
+
+src/donor/MBi_StartParentCore.c:
+    complete
+    .text       start:0x02020168 end:0x0202037c
+
+src/donor/MBi_StartCommon.c:
+    complete
+    .text       start:0x0202037c end:0x0202047c
+
+src/donor/MB_SetParentCommParam.c:
+    complete
+    .text       start:0x0202047c end:0x02020520
+
+src/donor/MBi_IsCommSizeValid.c:
+    complete
+    .text       start:0x02020520 end:0x02020590
+
+src/donor/MBi_ChildPortCallback.c:
+    complete
+    .text       start:0x020210dc end:0x020211b4
+
+src/donor/MBi_OnInitializeDone.c:
+    complete
+    .text       start:0x02021a2c end:0x02021aa0
+
+src/donor/MBi_IsSendEnabled.c:
+    complete
+    .text       start:0x02021aa0 end:0x02021b08
+
+src/donor/MBi_SetTask.c:
+    complete
+    .text       start:0x02021d04 end:0x02021e94
+
+src/donor/MBi_SetRecvBufferFromChild.c:
+    complete
+    .text       start:0x0202218c end:0x020222c8
+
+src/donor/func_020225d4.c:
+    complete
+    .text       start:0x020225d4 end:0x020226f0
+
+src/donor/CTRDGi_PulledOutCallback.c:
+    complete
+    .text       start:0x020227b8 end:0x02022838
+
+src/donor/CTRDGi_CallbackForInitModuleInfo.c:
+    complete
+    .text       start:0x02022838 end:0x02022874
+
+src/donor/CTRDGi_TaskThread.c:
+    complete
+    .text       start:0x02022b5c end:0x02022c48
+
+src/donor/func_020232c8.c:
+    complete
+    .text       start:0x020232c8 end:0x02023330
+
+src/data/main_data_020378fc.c:
+    complete
+    .data       start:0x020378fc end:0x0203790c
+
+src/data/main_data_02037afc.c:
+    complete
+    .data       start:0x02037afc end:0x02037b4c
+
+src/data/main_data_02037b4c.c:
+    complete
+    .data       start:0x02037b4c end:0x02037b50
+
+src/data/main_data_02037b58.c:
+    complete
+    .data       start:0x02037b58 end:0x02037b5c
+
+src/data/main_data_02037b5c.c:
+    complete
+    .data       start:0x02037b5c end:0x02037b60
+
+src/data/main_data_02037b60.c:
+    complete
+    .data       start:0x02037b60 end:0x02037b64
+
+src/data/main_data_02037b64.c:
+    complete
+    .data       start:0x02037b64 end:0x02037b68
+
+src/data/main_data_02037b68.c:
+    complete
+    .data       start:0x02037b68 end:0x02037b6c
+
+src/data/main_data_02037b6c.c:
+    complete
+    .data       start:0x02037b6c end:0x02037b70
+
+src/data/main_data_020380d8.c:
+    complete
+    .data       start:0x020380d8 end:0x020380ec
+
+src/data/main_data_020380ec.c:
+    complete
+    .data       start:0x020380ec end:0x020380f8
+
+src/data/main_data_0203817c.c:
+    complete
+    .data       start:0x0203817c end:0x020381cc
+
+src/data/main_data_020381cc.c:
+    complete
+    .data       start:0x020381cc end:0x020381d8
+
+src/data/main_data_020381d8.c:
+    complete
+    .data       start:0x020381d8 end:0x020381e8
+
+src/data/main_data_020381e8.c:
+    complete
+    .data       start:0x020381e8 end:0x02038204
+
+src/data/main_data_02038204.c:
+    complete
+    .data       start:0x02038204 end:0x02038210
+
+src/data/main_data_02038210.c:
+    complete
+    .data       start:0x02038210 end:0x02038250
+
+src/data/main_data_02038250.c:
+    complete
+    .data       start:0x02038250 end:0x0203825c
+
+src/data/main_data_0203825c.c:
+    complete
+    .data       start:0x0203825c end:0x02038268
+
+src/data/main_data_020382a0.c:
+    complete
+    .data       start:0x020382a0 end:0x020382ac
+
+src/data/main_data_0203850c.c:
+    complete
+    .data       start:0x0203850c end:0x02038520
+
+src/data/main_rodata_02036ca0.c:
+    complete
+    .rodata     start:0x02036ca0 end:0x02036dfc
+
+src/data/main_bss_0203a380.c:
+    complete
+    .bss        start:0x0203a380 end:0x0203a384
+
+src/data/main_bss_0203a39c.c:
+    complete
+    .bss        start:0x0203a39c end:0x0203a3a0
+
+src/data/main_bss_0203a3a0.c:
+    complete
+    .bss        start:0x0203a3a0 end:0x0203a3a4
+
+src/data/main_bss_0203a3a4.c:
+    complete
+    .bss        start:0x0203a3a4 end:0x0203a3a8
+
+src/data/main_bss_0203a3a8.c:
+    complete
+    .bss        start:0x0203a3a8 end:0x0203a3ac
+
+src/data/main_bss_0203a3ac.c:
+    complete
+    .bss        start:0x0203a3ac end:0x0203a3b0
+
+src/data/main_bss_0203a3b0.c:
+    complete
+    .bss        start:0x0203a3b0 end:0x0203a3b4
+
+src/data/main_bss_0203a3b4.c:
+    complete
+    .bss        start:0x0203a3b4 end:0x0203a3b8
+
+src/data/main_bss_0203a3b8.c:
+    complete
+    .bss        start:0x0203a3b8 end:0x0203a3bc
+
+src/data/main_bss_0203a3bc.c:
+    complete
+    .bss        start:0x0203a3bc end:0x0203a3c0
+
+src/data/main_bss_0203a3c0.c:
+    complete
+    .bss        start:0x0203a3c0 end:0x0203a3c4
+
+src/data/main_bss_0203a3c4.c:
+    complete
+    .bss        start:0x0203a3c4 end:0x0203a3c8
+
+src/data/main_bss_0203a3c8.c:
+    complete
+    .bss        start:0x0203a3c8 end:0x0203a3cc
+
+src/data/main_bss_0203a3cc.c:
+    complete
+    .bss        start:0x0203a3cc end:0x0203a3d0
+
+src/data/main_bss_0203a3d4.c:
+    complete
+    .bss        start:0x0203a3d4 end:0x0203a400
+
+src/data/main_bss_0203a400.c:
+    complete
+    .bss        start:0x0203a400 end:0x0203a404
+
+src/data/main_bss_0203a404.c:
+    complete
+    .bss        start:0x0203a404 end:0x0203a430
+
+src/data/main_bss_0203a434.c:
+    complete
+    .bss        start:0x0203a434 end:0x0203a438
+
+src/data/main_bss_0203a438.c:
+    complete
+    .bss        start:0x0203a438 end:0x0203a43c
+
+src/data/main_bss_0203a43c.c:
+    complete
+    .bss        start:0x0203a43c end:0x0203a440
+
+src/data/main_bss_0203a440.c:
+    complete
+    .bss        start:0x0203a440 end:0x0203a444
+
+src/data/main_bss_0203a444.c:
+    complete
+    .bss        start:0x0203a444 end:0x0203a448
+
+src/data/main_bss_0203a768.c:
+    complete
+    .bss        start:0x0203a768 end:0x0203a770
+
+src/data/main_bss_0203a770.c:
+    complete
+    .bss        start:0x0203a770 end:0x0203a77c
+
+src/data/main_bss_0203a77c.c:
+    complete
+    .bss        start:0x0203a77c end:0x0203a780
+
+src/data/main_bss_0203a780.c:
+    complete
+    .bss        start:0x0203a780 end:0x0203a784
+
+src/data/main_bss_0203a784.c:
+    complete
+    .bss        start:0x0203a784 end:0x0203a790
+
+src/data/main_bss_0203a790.c:
+    complete
+    .bss        start:0x0203a790 end:0x0203a794
+
+src/data/main_bss_0203a7b0.c:
+    complete
+    .bss        start:0x0203a7b0 end:0x0203a7cc
+
+src/data/main_bss_0203a7cc.c:
+    complete
+    .bss        start:0x0203a7cc end:0x0203a7d0
+
+src/data/main_bss_0203a7d0.c:
+    complete
+    .bss        start:0x0203a7d0 end:0x0203a7d4
+
+src/data/main_bss_0203a7d4.c:
+    complete
+    .bss        start:0x0203a7d4 end:0x0203a7d8
+
+src/data/main_bss_0203a7d8.c:
+    complete
+    .bss        start:0x0203a7d8 end:0x0203a7dc
+
+src/data/main_bss_0203a7dc.c:
+    complete
+    .bss        start:0x0203a7dc end:0x0203a7e0
+
+src/data/main_bss_0203a7e0.c:
+    complete
+    .bss        start:0x0203a7e0 end:0x0203a7e4
+
+src/data/main_bss_0203a7e4.c:
+    complete
+    .bss        start:0x0203a7e4 end:0x0203a7e8
+
+src/data/main_bss_0203a7e8.c:
+    complete
+    .bss        start:0x0203a7e8 end:0x0203a7ec
+
+src/data/main_bss_0203a7ec.c:
+    complete
+    .bss        start:0x0203a7ec end:0x0203baa0
+
+src/data/main_bss_0203baa0.c:
+    complete
+    .bss        start:0x0203baa0 end:0x0203c288
+
+src/data/main_bss_0203c288.c:
+    complete
+    .bss        start:0x0203c288 end:0x0203c300
+
+src/data/main_bss_0203c414.c:
+    complete
+    .bss        start:0x0203c414 end:0x0203c44c
+
+src/data/main_bss_0203c44c.c:
+    complete
+    .bss        start:0x0203c44c end:0x0203c450
+
+src/data/main_bss_0203c450.c:
+    complete
+    .bss        start:0x0203c450 end:0x0203c454
+
+src/data/main_bss_0203c454.c:
+    complete
+    .bss        start:0x0203c454 end:0x0203c458
+
+src/data/main_bss_0203c460.c:
+    complete
+    .bss        start:0x0203c460 end:0x0203c48c
+
+src/data/main_bss_0203c48c.c:
+    complete
+    .bss        start:0x0203c48c end:0x0203c4b4
+
+src/data/main_bss_0203c4b4.c:
+    complete
+    .bss        start:0x0203c4b4 end:0x0203c4b8
+
+src/data/main_bss_0203c4dc.c:
+    complete
+    .bss        start:0x0203c4dc end:0x0203cb60
+
+src/data/main_bss_0203cdac.c:
+    complete
+    .bss        start:0x0203cdac end:0x0203cdf8
+
+src/data/main_bss_0203cdf8.c:
+    complete
+    .bss        start:0x0203cdf8 end:0x0203ce0c
+
+src/data/main_bss_0203ce0c.c:
+    complete
+    .bss        start:0x0203ce0c end:0x0203d840
+
+src/data/main_bss_0203d8c0.c:
+    complete
+    .bss        start:0x0203d8c0 end:0x0203d8c4
+
+src/data/main_bss_0203d8c4.c:
+    complete
+    .bss        start:0x0203d8c4 end:0x0203d8c8
+
+src/data/main_bss_0203d8c8.c:
+    complete
+    .bss        start:0x0203d8c8 end:0x0203d8cc
+
+src/data/main_bss_0203d8cc.c:
+    complete
+    .bss        start:0x0203d8cc end:0x0203d900
+
+src/data/main_bss_0203d900.c:
+    complete
+    .bss        start:0x0203d900 end:0x0203d908
+
+src/data/main_bss_0203d908.c:
+    complete
+    .bss        start:0x0203d908 end:0x0203d970
+
+src/data/main_bss_0203d970.c:
+    complete
+    .bss        start:0x0203d970 end:0x0203d974
+
+src/data/main_bss_0203d974.c:
+    complete
+    .bss        start:0x0203d974 end:0x0203d978
+
+src/data/main_bss_0203d978.c:
+    complete
+    .bss        start:0x0203d978 end:0x0203d97c
+
+src/data/main_bss_0203d97c.c:
+    complete
+    .bss        start:0x0203d97c end:0x0203d9a0
+
+src/data/main_bss_0203d9c0.c:
+    complete
+    .bss        start:0x0203d9c0 end:0x0203d9c4
+
+src/data/main_bss_0203a384.c:
+    complete
+    .bss        start:0x0203a384 end:0x0203a39c
+
+src/data/main_data_02037b70.c:
+    complete
+    .data       start:0x02037b70 end:0x02037b74
+
+src/data/main_data_02037b74.c:
+    complete
+    .data       start:0x02037b74 end:0x02037b8c
+
+src/data/main_data_02038298.c:
+    complete
+    .data       start:0x02038298 end:0x020382a0
+
+src/data/main_exceptix_02032590.c:
+    complete
+    .exceptix   start:0x02032590 end:0x020327d0
+
+src/data/main_exceptix_02032848.c:
+    complete
+    .exceptix   start:0x02032848 end:0x020328e4
+
+src/data/main_data_02037930.c:
+    complete
+    .data       start:0x02037930 end:0x02037934
+
+src/data/main_data_02037934.c:
+    complete
+    .data       start:0x02037934 end:0x02037938
+
+src/data/main_bss_0203a36c.c:
+    complete
+    .bss        start:0x0203a36c end:0x0203a37c
+
+src/data/main_bss_0203a37c.c:
+    complete
+    .bss        start:0x0203a37c end:0x0203a380
+
+src/data/main_bss_0203a6a4.c:
+    complete
+    .bss        start:0x0203a6a4 end:0x0203a6a8
+
+src/data/main_bss_0203a6a8.c:
+    complete
+    .bss        start:0x0203a6a8 end:0x0203a6d0
+
+src/data/main_bss_0203a6d0.c:
+    complete
+    .bss        start:0x0203a6d0 end:0x0203a6d4
+
+src/data/main_bss_0203a6d4.c:
+    complete
+    .bss        start:0x0203a6d4 end:0x0203a6d8
+
+src/data/main_bss_0203a75c.c:
+    complete
+    .bss        start:0x0203a75c end:0x0203a760
+
+src/data/main_bss_0203a760.c:
+    complete
+    .bss        start:0x0203a760 end:0x0203a764
+
+src/data/main_bss_0203a764.c:
+    complete
+    .bss        start:0x0203a764 end:0x0203a768
+
+src/data/main_bss_0203c398.c:
+    complete
+    .bss        start:0x0203c398 end:0x0203c39c
+
+src/data/main_bss_0203c39c.c:
+    complete
+    .bss        start:0x0203c39c end:0x0203c3a0
+
+src/data/main_bss_0203c3a0.c:
+    complete
+    .bss        start:0x0203c3a0 end:0x0203c3a4
+
+src/data/main_bss_0203c3ac.c:
+    complete
+    .bss        start:0x0203c3ac end:0x0203c410
+
+src/data/main_bss_0203c410.c:
+    complete
+    .bss        start:0x0203c410 end:0x0203c414
+
+src/data/main_bss_0203c458.c:
+    complete
+    .bss        start:0x0203c458 end:0x0203c45c
+
+src/data/main_bss_0203c45c.c:
+    complete
+    .bss        start:0x0203c45c end:0x0203c460
+
+src/data/main_bss_0203cda0.c:
+    complete
+    .bss        start:0x0203cda0 end:0x0203cda4
+
+src/data/main_bss_0203cda4.c:
+    complete
+    .bss        start:0x0203cda4 end:0x0203cda8
+
+src/data/main_bss_0203cda8.c:
+    complete
+    .bss        start:0x0203cda8 end:0x0203cdac
+
+src/data/main_bss_0203d9a0.c:
+    complete
+    .bss        start:0x0203d9a0 end:0x0203d9a4
+
+src/data/main_bss_0203d9a4.c:
+    complete
+    .bss        start:0x0203d9a4 end:0x0203d9b4
+
+src/data/main_bss_0203d9c4.c:
+    complete
+    .bss        start:0x0203d9c4 end:0x0203d9c8
+
+src/data/main_bss_0203d9c8.c:
+    complete
+    .bss        start:0x0203d9c8 end:0x0203d9e0
+
+src/data/main_exception_02032304.c:
+    complete
+    .exception  start:0x02032304 end:0x02032380
+
+src/donor/G2x_ChangeBlendBrightness_.c:
+    complete
+    .text       start:0x0200ae54 end:0x0200ae9c
+
+src/donor/G2x_SetBlendBrightnessExt_.c:
+    complete
+    .text       start:0x0200ae9c end:0x0200aef4
+
+src/donor/G2x_SetBlendBrightness_.c:
+    complete
+    .text       start:0x0200aef4 end:0x0200af18
+
+src/donor/GX_EndLoadOBJExtPltt.c:
+    complete
+    .text       start:0x0200bb28 end:0x0200bb80
+
+src/donor/GX_LoadOBJExtPltt.c:
+    complete
+    .text       start:0x0200bb80 end:0x0200bbf4
+
+src/donor/GX_BeginLoadOBJExtPltt.c:
+    complete
+    .text       start:0x0200bbf4 end:0x0200bc64
+
+src/donor/GX_EndLoadBGExtPltt.c:
+    complete
+    .text       start:0x0200bc64 end:0x0200bcc8
+
+src/donor/GX_LoadBGExtPltt.c:
+    complete
+    .text       start:0x0200bcc8 end:0x0200bd48
+
+src/donor/GX_BeginLoadBGExtPltt.c:
+    complete
+    .text       start:0x0200bd48 end:0x0200be4c
+
+src/donor/GX_EndLoadTexPltt.c:
+    complete
+    .text       start:0x0200c6ac end:0x0200c704
+
+src/donor/GX_LoadTexPltt.c:
+    complete
+    .text       start:0x0200c704 end:0x0200c778
+
+src/donor/GX_BeginLoadTexPltt.c:
+    complete
+    .text       start:0x0200c778 end:0x0200c7c0
+
+src/donor/GX_EndLoadTex.c:
+    complete
+    .text       start:0x0200c7c0 end:0x0200c830
+
+src/donor/OS_EnableScheduler.c:
+    complete
+    .text       start:0x0200dd20 end:0x0200dd58
+
+src/donor/func_0200dd58.c:
+    complete
+    .text       start:0x0200dd58 end:0x0200dd90
+
+src/donor/OSi_GetUnusedThreadId.c:
+    complete
+    .text       start:0x0200e9e0 end:0x0200e9f8
+
+src/donor/OS_InitMessageQueue.c:
+    complete
+    .text       start:0x0200eda0 end:0x0200edd0
+
+src/donor/OS_LockMutex.c:
+    complete
+    .text       start:0x0200ef44 end:0x0200efd0
+
+src/donor/OS_InitMutex.c:
+    complete
+    .text       start:0x0200efd0 end:0x0200efec
+
+src/donor/OS_InitException.c:
+    complete
+    .text       start:0x0200fd5c end:0x0200fdcc
+
+src/donor/func_02010104.c:
+    complete
+    .text       start:0x02010104 end:0x0201019c
+
+src/donor/MIi_CheckDma0SourceAddress.c:
+    complete
+    .text       start:0x02010934 end:0x020109a4
+
+src/donor/SND_CommandInit.c:
+    complete
+    .text       start:0x02011eb8 end:0x02011fd0
+
+src/donor/FSi_ReleaseCommand.c:
+    complete
+    .text       start:0x02012b58 end:0x02012bbc
+
+src/donor/FS_SetDefaultDMA.c:
+    complete
+    .text       start:0x02014814 end:0x02014868
+
+src/donor/func_02014ab0.c:
+    complete
+    .text       start:0x02014ab0 end:0x02014afc
+
+src/donor/func_020160ac.c:
+    complete
+    .text       start:0x020160ac end:0x020160c0
+
+src/donor/TP_WaitBusy.c:
+    complete
+    .text       start:0x020160c0 end:0x020160d8
+
+src/donor/func_020160d8.c:
+    complete
+    .text       start:0x020160d8 end:0x02016208
+
+src/donor/TP_Init.c:
+    complete
+    .text       start:0x02016a34 end:0x02016ac4
+
+src/donor/func_02017684.c:
+    complete
+    .text       start:0x02017684 end:0x020176fc
+
+src/donor/PM_SendUtilityCommandAsync.c:
+    complete
+    .text       start:0x020176fc end:0x02017770
+
+src/donor/func_02017770.c:
+    complete
+    .text       start:0x02017770 end:0x02017828
+
+src/donor/func_02017828.c:
+    complete
+    .text       start:0x02017828 end:0x02017914
+
+src/donor/PM_Init.c:
+    complete
+    .text       start:0x02017914 end:0x020179d8
+
+src/donor/func_020179d8.c:
+    complete
+    .text       start:0x020179d8 end:0x02017a2c
+
+src/donor/PMi_WaitBusy.c:
+    complete
+    .text       start:0x02017a34 end:0x02017a74
+
+src/donor/func_02017a74.c:
+    complete
+    .text       start:0x02017a74 end:0x02017ac4
+
+src/donor/RTC_GetTime.c:
+    complete
+    .text       start:0x020180f0 end:0x02018134
+
+src/donor/func_02018134.c:
+    complete
+    .text       start:0x02018134 end:0x020181b0
+
+src/donor/func_020181b0.c:
+    complete
+    .text       start:0x020181b0 end:0x020181f4
+
+src/donor/func_020181f4.c:
+    complete
+    .text       start:0x020181f4 end:0x0201826c
+
+src/donor/RTC_Init.c:
+    complete
+    .text       start:0x0201826c end:0x020182f4
+
+src/donor/CARDi_RequestStreamCommand.c:
+    complete
+    .text       start:0x02018dc4 end:0x02018eb8
+
+src/donor/CARDi_RequestStreamCommandCore.c:
+    complete
+    .text       start:0x02018eb8 end:0x020190b4
+
+src/donor/CARD_Init.c:
+    complete
+    .text       start:0x020190cc end:0x02019150
+
+src/donor/CARD_InitPulledOutCallback.c:
+    complete
+    .text       start:0x02019c4c end:0x02019c84
+
+src/donor/WM_GetConnectedAIDs.c:
+    complete
+    .text       start:0x02019cd8 end:0x02019d0c
+
+src/donor/WM_GetAID.c:
+    complete
+    .text       start:0x02019d0c end:0x02019d40
+
+src/donor/WMi_GetStatusAddress.c:
+    complete
+    .text       start:0x02019d40 end:0x02019d70
+
+src/donor/func_02019d70.c:
+    complete
+    .text       start:0x02019d70 end:0x02019d8c
+
+src/donor/WMi_CheckStateEx.c:
+    complete
+    .text       start:0x0201a170 end:0x0201a218
+
+src/donor/WMi_CheckIdle.c:
+    complete
+    .text       start:0x0201a218 end:0x0201a274
+
+src/donor/WmGetCommandBuffer4Arm7.c:
+    complete
+    .text       start:0x0201a3d0 end:0x0201a444
+
+src/donor/WMi_SetCallbackTable.c:
+    complete
+    .text       start:0x0201a444 end:0x0201a45c
+
+src/donor/func_0201a45c.c:
+    complete
+    .text       start:0x0201a45c end:0x0201a4e0
+
+src/donor/WmInitCore.c:
+    complete
+    .text       start:0x0201a4e0 end:0x0201a6d8
+
+src/donor/WM_Init.c:
+    complete
+    .text       start:0x0201a6d8 end:0x0201a70c
+
+src/donor/WM_SetMPDataToPortEx.c:
+    complete
+    .text       start:0x0201b890 end:0x0201b9ec
+
+src/donor/MBi_InitSendVolatBeacon.c:
+    complete
+    .text       start:0x0201f5e4 end:0x0201f614
+
+src/donor/MBi_SendFixedBeacon.c:
+    complete
+    .text       start:0x0201f614 end:0x0201f78c
+
+src/donor/MBi_InitSendFixedBeacon.c:
+    complete
+    .text       start:0x0201f78c end:0x0201f7d8
+
+src/donor/MB_SendGameInfoBeacon.c:
+    complete
+    .text       start:0x0201f884 end:0x0201f92c
+
+src/donor/MBi_ClearSendStatus.c:
+    complete
+    .text       start:0x0201f92c end:0x0201f950
+
+src/donor/MB_InitSendGameInfoStatus.c:
+    complete
+    .text       start:0x0201f950 end:0x0201f984
+
+src/donor/MB_AddGameInfo.c:
+    complete
+    .text       start:0x0201f984 end:0x0201f9c8
+
+src/donor/MBi_CheckWmErrcode.c:
+    complete
+    .text       start:0x0201fc24 end:0x0201fc7c
+
+src/donor/MBi_IsStarted.c:
+    complete
+    .text       start:0x0201fc7c end:0x0201fc9c
+
+src/donor/MBi_GetAttribute.c:
+    complete
+    .text       start:0x0201fc9c end:0x0201fcfc
+
+src/donor/MBi_GetTgid.c:
+    complete
+    .text       start:0x0201fcfc end:0x0201fd10
+
+src/donor/MBi_GetGgid.c:
+    complete
+    .text       start:0x0201fd10 end:0x0201fd24
+
+src/donor/IsGetAllRequestData.c:
+    complete
+    .text       start:0x0202207c end:0x020220dc
+
+src/donor/MBi_ReceiveRequestDataPiece.c:
+    complete
+    .text       start:0x020220dc end:0x0202218c
+
+src/donor/MBi_ClearParentPieceBuffer.c:
+    complete
+    .text       start:0x02022350 end:0x0202239c
+
+src/donor/MBi_SetParentPieceBuffer.c:
+    complete
+    .text       start:0x0202239c end:0x020223bc
+
+src/donor/MBi_SetChildMPMaxSize.c:
+    complete
+    .text       start:0x020223bc end:0x020223f8
+
+src/donor/CTRDGi_InitCommon.c:
+    complete
+    .text       start:0x02022744 end:0x02022784
+
+src/donor/CTRDGi_CallbackForSetPhi.c:
+    complete
+    .text       start:0x02022784 end:0x02022798
+
+src/donor/CTRDG_TerminateForPulledOut.c:
+    complete
+    .text       start:0x02022798 end:0x020227b8
+
+src/donor/CTRDG_Init.c:
+    complete
+    .text       start:0x02022a8c end:0x02022b5c
+
+src/donor/func_02022f6c.c:
+    complete
+    .text       start:0x02022f6c end:0x020231f4
+
+src/auto/MBi_ReadyBeaconSendStatus.c:
+    complete
+    .text       start:0x0201f7d8 end:0x0201f884

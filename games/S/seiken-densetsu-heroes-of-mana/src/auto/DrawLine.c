@@ -1,7 +1,7 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-s32 func_0202fa9c(s32, s32);
+s32 _s32_div_f(s32, s32);
 void putOnePoint(void *, s16, s16);
 
 void DrawLine(void *ctx, s16 x0, s16 y0, s16 x1, s16 y1) {
@@ -42,7 +42,7 @@ void DrawLine(void *ctx, s16 x0, s16 y0, s16 x1, s16 y1) {
         acc  = 0;
         if (x0 <= x1) {
             for (; x0 <= x1; x0++, acc++) {
-                d = func_0202fa9c(acc * step, n);
+                d = _s32_div_f(acc * step, n);
                 putOnePoint(ctx, x0, y0 + d);
                 putOnePoint(ctx, x0 + 1, y0 + d);
                 putOnePoint(ctx, x0 - 1, y0 + d);
@@ -71,7 +71,7 @@ void DrawLine(void *ctx, s16 x0, s16 y0, s16 x1, s16 y1) {
         acc  = 0;
         if (y0 <= y1) {
             for (; y0 <= y1; y0++, acc++) {
-                d = func_0202fa9c(acc * step, n);
+                d = _s32_div_f(acc * step, n);
                 putOnePoint(ctx, x0 + d, y0);
                 putOnePoint(ctx, x0 + 1 + d, y0);
                 putOnePoint(ctx, x0 - 1 + d, y0);

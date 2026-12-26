@@ -1,7 +1,7 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-void func_0200ef44(void *);
+void OS_LockMutex(void *);
 void func_0200eed4(void *);
 int func_ov123_02068f94(void);
 void func_ov123_020691d8(u16, u16, int);
@@ -32,7 +32,7 @@ int func_ov123_0206d550(A *x) {
     m = *(u8 **) ((u8 *) c + 0x64);
     r = 0;
     r = 0;
-    func_0200ef44(m + 0xe0);
+    OS_LockMutex(m + 0xe0);
     func_ov123_020691d8(x->a, x->b, x->d);
     *(int *) (m + 0xf8) = 0;
     if (x->k == 0 || x->k == 4) {

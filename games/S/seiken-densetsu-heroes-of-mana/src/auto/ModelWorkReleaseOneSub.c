@@ -25,7 +25,7 @@ typedef struct N {
 M *SearchModelTypeSt(u32, u32);
 void DeleteModelType(u32, u32);
 void ClearPolWorkOnMDA(N *);
-void func_0200f8d4(u32, s32, void *);
+void OS_FreeToHeap(u32, s32, void *);
 void ModelWorkReleaseOneSub(N **pp, u32 id) {
     N *n = *pp;
     if (n != 0) {
@@ -40,16 +40,16 @@ void ModelWorkReleaseOneSub(N **pp, u32 id) {
             }
             ClearPolWorkOnMDA(n);
             if (n->p3c != 0) {
-                func_0200f8d4(0, -1, n->p3c);
+                OS_FreeToHeap(0, -1, n->p3c);
                 n->p3c = 0;
             }
             if (n->p34 != 0) {
-                func_0200f8d4(0, -1, n->p34);
+                OS_FreeToHeap(0, -1, n->p34);
                 n->p34 = 0;
             }
             *pp = n->next;
             if (n != 0) {
-                func_0200f8d4(0, -1, n);
+                OS_FreeToHeap(0, -1, n);
             }
         } else if (n->next != 0) {
             ModelWorkReleaseOneSub(&n->next, id);

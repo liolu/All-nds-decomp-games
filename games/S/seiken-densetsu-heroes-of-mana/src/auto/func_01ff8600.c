@@ -1,0 +1,6 @@
+/* Uses instructions the compiler never generates: written in assembly. */
+// clang-format off
+asm void func_01ff8600(void) {
+    ldmfd sp!, {r11, ip, pc}
+}
+// clang-format on

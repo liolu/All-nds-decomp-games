@@ -6,7 +6,7 @@ extern u8 data_ov123_020da710;
 s32 func_ov123_0206c1e4(u8 *, s32);
 void func_ov123_0206b6b0(u8 *, s32, s32, s32, s32, s32);
 s32 func_ov123_0206c0b4(s32);
-void func_02011008(void *, void *, s32);
+void MI_CpuCopy8(void *, void *, s32);
 s32 func_02010560(void);
 void func_02010574(s32);
 void func_ov123_0206bd20(void *, void *, void *, s32, s32, s32);
@@ -28,7 +28,7 @@ void func_ov123_0206b578(u8 *buf, s32 p1, s32 a2, s32 len, s32 ip, s32 x) {
             return;
         }
     }
-    func_02011008(&data_ov123_020d50d8, buf - 0x1C, 8);
+    MI_CpuCopy8(&data_ov123_020d50d8, buf - 0x1C, 8);
     s = func_02010560();
     func_ov123_0206bd20(&data_ov123_020da710, &data_ov123_020da710, buf - 0x1C, p1 + 0x1C, a2, len);
     func_02010574(s);

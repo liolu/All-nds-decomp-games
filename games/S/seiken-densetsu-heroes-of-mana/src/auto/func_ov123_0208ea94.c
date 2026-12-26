@@ -9,7 +9,7 @@ typedef struct {
     u8 q[0x18];
 } E;
 extern u8 func_ov123_0208e884(u8 *);
-extern void func_02011008(void *, void *, s32);
+extern void MI_CpuCopy8(void *, void *, s32);
 extern u8 data_ov123_020d08d0[];
 u8 func_ov123_0208ea94(u8 *o) {
     u8 n;
@@ -19,7 +19,7 @@ u8 func_ov123_0208ea94(u8 *o) {
     e = e + n;
     k = (u32) (*(u8 *) (o + 0xd0c) << 28) >> 28;
     if (k == 0 || k == 6) {
-        func_02011008(data_ov123_020d08d0, e->d, 8);
+        MI_CpuCopy8(data_ov123_020d08d0, e->d, 8);
         e->b = 8;
         e->a = 8;
         n    = n + 1;

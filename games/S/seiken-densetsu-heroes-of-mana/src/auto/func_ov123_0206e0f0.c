@@ -1,7 +1,7 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-M2C_UNK func_02011008(s32, s32, s32);                 /* extern */
+M2C_UNK MI_CpuCopy8(s32, s32, s32);                 /* extern */
 
 s32 func_ov123_0206e0f0(s32 arg0, s32 arg1, void *arg2) {
     s32 temp_r0;
@@ -20,12 +20,12 @@ s32 func_ov123_0206e0f0(s32 arg0, s32 arg1, void *arg2) {
         }
     }
     if (var_r5 > 0) {
-        func_02011008(M2C_FIELD(arg2, s32 *, 0x10), arg0, var_r5);
+        MI_CpuCopy8(M2C_FIELD(arg2, s32 *, 0x10), arg0, var_r5);
         M2C_FIELD(arg2, s32 *, 0x10) = (s32) (M2C_FIELD(arg2, s32 *, 0x10) + var_r5);
         M2C_FIELD(arg2, s32 *, 0x14) = (s32) (M2C_FIELD(arg2, s32 *, 0x14) - var_r5);
     }
     if (var_r4 > 0) {
-        func_02011008(M2C_FIELD(arg2, s32 *, 0x18), arg0 + var_r5, var_r4);
+        MI_CpuCopy8(M2C_FIELD(arg2, s32 *, 0x18), arg0 + var_r5, var_r4);
         M2C_FIELD(arg2, s32 *, 0x18) = (s32) (M2C_FIELD(arg2, s32 *, 0x18) + var_r4);
         M2C_FIELD(arg2, s32 *, 0x1C) = (s32) (M2C_FIELD(arg2, s32 *, 0x1C) - var_r4);
     }

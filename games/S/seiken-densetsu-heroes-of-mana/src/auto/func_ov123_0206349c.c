@@ -3,7 +3,7 @@
 
 extern u8 *data_ov123_020da660;
 extern u8 func_ov123_020623ec[];
-extern s32 func_0201b618(void *);
+extern s32 WM_Reset(void *);
 extern void func_ov123_020635ac(s32);
 extern void func_ov123_020636b0(s32, s32, s32, s32);
 
@@ -14,7 +14,7 @@ void func_ov123_0206349c(void) {
         return;
     }
     p[0x2000 + 0x26b] = 1;
-    if (func_0201b618(func_ov123_020623ec) == 2) {
+    if (WM_Reset(func_ov123_020623ec) == 2) {
         return;
     }
     func_ov123_020635ac(0xB);

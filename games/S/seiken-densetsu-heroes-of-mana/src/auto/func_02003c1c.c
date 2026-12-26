@@ -11,13 +11,13 @@ extern struct {
 } data_020385a4;
 extern s8 data_0203858c;
 extern s32 data_02038590;
-extern void func_02003b88();
+extern void BeginSleep();
 extern void func_02003b7c();
-void func_02011760(void);
-void func_02016dcc(void *);
-void func_02016db4(void *);
-void func_02003cbc(void);
-void func_02004d64(void);
+void SND_Init(void);
+void PM_PrependPreSleepCallback(void *);
+void PM_AppendPostSleepCallback(void *);
+void NNSi_SndInitResourceMgr(void);
+void NNSi_SndCaptureInit(void);
 void func_0200436c(void);
 
 void func_02003c1c(void) {
@@ -25,15 +25,15 @@ void func_02003c1c(void) {
         return;
     }
     data_02038594 = 1;
-    func_02011760();
-    data_02038598.fn   = (void *) func_02003b88;
+    SND_Init();
+    data_02038598.fn   = (void *) BeginSleep;
     data_02038598.prio = 0;
     data_020385a4.fn   = (void *) func_02003b7c;
     data_020385a4.prio = 0;
-    func_02016dcc(&data_02038598);
-    func_02016db4(&data_020385a4);
-    func_02003cbc();
-    func_02004d64();
+    PM_PrependPreSleepCallback(&data_02038598);
+    PM_AppendPostSleepCallback(&data_020385a4);
+    NNSi_SndInitResourceMgr();
+    NNSi_SndCaptureInit();
     func_0200436c();
     data_0203858c = -1;
     data_02038590 = 1;

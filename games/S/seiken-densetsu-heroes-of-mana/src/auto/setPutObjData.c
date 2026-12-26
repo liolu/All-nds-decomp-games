@@ -24,7 +24,7 @@ typedef struct {
 
 extern OamPool data_ov003_020aa93c[];
 
-void func_02010e68(const void *src, void *dst, u32 size);
+void MIi_CpuCopy16(const void *src, void *dst, u32 size);
 
 void setPutObjData(OamNode *src, s32 prio, s32 idx) {
     OamPool *p;
@@ -35,7 +35,7 @@ void setPutObjData(OamNode *src, s32 prio, s32 idx) {
     if (data_ov003_020aa93c[idx].count < 0x80) {
         src->shareAff = 0;
         p             = &data_ov003_020aa93c[idx];
-        func_02010e68(src, &p->nodes[p->count], 0x14);
+        MIi_CpuCopy16(src, &p->nodes[p->count], 0x14);
         data_ov003_020aa93c[idx].nodes[data_ov003_020aa93c[idx].count].next = NULL;
         data_ov003_020aa93c[idx].nodes[data_ov003_020aa93c[idx].count].prio = prio;
         if (data_ov003_020aa93c[idx].count == 0) {

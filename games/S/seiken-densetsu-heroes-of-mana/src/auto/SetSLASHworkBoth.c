@@ -19,7 +19,7 @@ typedef struct {
     s32 z;
 } V;
 void *func_0200f948(s32, s32, s32);
-u16 func_020092c8(s32, s32);
+u16 FX_Atan2Idx(s32, s32);
 void SetFlyArmAOM(void *, O *, s32);
 void SetOneFlyArmWork(V *, u16, s32, s32, s32, s32, void *);
 
@@ -35,7 +35,7 @@ void SetSLASHworkBoth(O *o) {
     v.x = o->x * 0x10;
     v.y = o->y * 0x10;
     v.z = o->z * 0x10;
-    ang = (u32) ((u16) (func_020092c8((s32) (0 - (a * 0x10 - v.x)) >> 0xC, (s32) (b * 0x10 - v.z) >> 0xC) + 0x8000) * 0x4B0) >>
+    ang = (u32) ((u16) (FX_Atan2Idx((s32) (0 - (a * 0x10 - v.x)) >> 0xC, (s32) (b * 0x10 - v.z) >> 0xC) + 0x8000) * 0x4B0) >>
           0x10;
     SetFlyArmAOM(obj, o, o->g);
     SetOneFlyArmWork(&v, ang, 0x12C, 0x400, 1, o->f, obj);

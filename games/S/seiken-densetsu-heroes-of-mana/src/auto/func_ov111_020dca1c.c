@@ -1,7 +1,7 @@
 /* compiler: 2.0/sp1p5 -O2,p */
 #include "m2c.h"
 
-void func_0200f8d4(s32, s32, void *);
+void OS_FreeToHeap(s32, s32, void *);
 void *func_0200f948(s32, s32, s32);
 extern u8 data_ov111_020e72a0[];
 extern u8 data_ov111_020e7774[];
@@ -29,7 +29,7 @@ s32 func_ov111_020dca1c(void) {
         do {
             void *p = ((void **) (data_ov111_020e7774 + var_r7 * 4))[0x414 / 4];
             if (p != 0) {
-                func_0200f8d4(0, -1, p);
+                OS_FreeToHeap(0, -1, p);
             }
             var_r7 += 1;
         } while (var_r7 < 4);

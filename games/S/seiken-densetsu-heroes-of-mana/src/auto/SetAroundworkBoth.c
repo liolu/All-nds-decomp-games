@@ -18,12 +18,12 @@ typedef struct {
     u8 *tbl;
 } G;
 
-s32 func_020092c8(s32, s32);
-void func_02010e68(void *, void *, s32);
+s32 FX_Atan2Idx(s32, s32);
+void MIi_CpuCopy16(void *, void *, s32);
 void SetFlyArmAOM(void *, void *, u32);
 void SetOneFlyArmWork(V3 *, u16, s32, s32, s32, u32, void *);
 void *func_0200f948(s32, s32, s32);
-s32 func_0202fa9c(s32, s32);
+s32 _s32_div_f(s32, s32);
 extern G *data_02038538;
 
 void SetAroundworkBoth(O *arg0) {
@@ -42,10 +42,10 @@ void SetAroundworkBoth(O *arg0) {
     v.x = arg0->x8 * 0x10;
     v.y = arg0->xa * 0x10;
     v.z = arg0->xc * 0x10;
-    ang = (u16) ((u32) ((u16) (func_020092c8((s32) (0 - ((r5 * 0x10) - v.x)) >> 0xC, (s32) ((r4 * 0x10) - v.z) >> 0xC) +
-                               0x8000) *
-                        0x4B0) >>
-                 0x10);
+    ang =
+        (u16) ((u32) ((u16) (FX_Atan2Idx((s32) (0 - ((r5 * 0x10) - v.x)) >> 0xC, (s32) ((r4 * 0x10) - v.z) >> 0xC) + 0x8000) *
+                      0x4B0) >>
+               0x10);
     SetFlyArmAOM(r7, arg0, (u32) (*(s32 *) ((u8 *) arg0 + 4) << 0x17) >> 0x17);
     cnt = ((u32) (*(s32 *) (data_02038538->tbl + ((u32) (*(s32 *) ((u8 *) arg0 + 4) << 0x17) >> 0x17) * 0x14 + 8) << 0x15) >>
            0x1C) +
@@ -53,7 +53,7 @@ void SetAroundworkBoth(O *arg0) {
     if (cnt == 0) {
         cnt += 1;
     }
-    r8 = func_0202fa9c(0x4B0, cnt);
+    r8 = _s32_div_f(0x4B0, cnt);
     if (cnt != 0) {
         do {
             r5b = r7;
@@ -63,7 +63,7 @@ void SetAroundworkBoth(O *arg0) {
                 break;
             }
             r7 = func_0200f948(0, -1, 0xC);
-            func_02010e68(r5b, r7, 0xC);
+            MIi_CpuCopy16(r5b, r7, 0xC);
             ang += r8;
         } while (cnt != 0);
     }

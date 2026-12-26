@@ -6,7 +6,7 @@ typedef struct {
     u32 h;
     u8 fmt;
 } I;
-void func_02010eb0(u32, void *, u32);
+void MIi_CpuClearFast(u32, void *, u32);
 void func_ov123_02066360(I *im, u32 v) {
     s32 fm = im->fmt;
     u32 wh;
@@ -19,5 +19,5 @@ void func_ov123_02066360(I *im, u32 v) {
         v |= v << 16;
     }
     wh = im->w * im->h;
-    func_02010eb0(v, im->dst, wh * ((fm << 6) / 8));
+    MIi_CpuClearFast(v, im->dst, wh * ((fm << 6) / 8));
 }

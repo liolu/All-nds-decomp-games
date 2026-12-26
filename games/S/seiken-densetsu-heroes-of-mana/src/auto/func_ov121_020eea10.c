@@ -8,13 +8,13 @@ typedef struct {
 extern G data_ov121_020f1b60;
 extern u32 data_ov121_020f1408;
 extern void func_ov121_020edae0(void);
-extern void func_020094a0(s16 *, s32);
-extern void func_0200aef4(void *, s32, s32);
+extern void GXx_SetMasterBrightness_(s16 *, s32);
+extern void G2x_SetBlendBrightness_(void *, s32, s32);
 extern void func_0200af18(s32 *, s32, s32, s32, s32);
 extern void func_ov121_020e4b88(s32, s32, s32, s32, s32);
-extern u8 *func_0200ad20(void);
-extern u8 *func_0200aca0(void);
-extern void func_02010e68(void *, void *, s32);
+extern u8 *G2_GetBG2ScrPtr(void);
+extern u8 *G2S_GetBG2ScrPtr(void);
+extern void MIi_CpuCopy16(void *, void *, s32);
 extern void func_ov121_020e7684(s32, s32, s32);
 
 void func_ov121_020eea10(void) {
@@ -41,13 +41,13 @@ void func_ov121_020eea10(void) {
     }
     *(volatile u32 *) 0x04000000 &= ~0xe000;
     func_ov121_020edae0();
-    func_020094a0((s16 *) 0x0400006c, -6);
-    func_0200aef4((void *) 0x04000050, 0x1b, 0);
+    GXx_SetMasterBrightness_((s16 *) 0x0400006c, -6);
+    G2x_SetBlendBrightness_((void *) 0x04000050, 0x1b, 0);
     func_0200af18((s32 *) 0x04000050, 4, 8, 9, 0xe);
     func_ov121_020e4b88(0, 0, 1, 2, 3);
     *(volatile u32 *) 0x04000000 = (*(volatile u32 *) 0x04000000 & ~0x1f00) | 0x1f00;
-    dst                          = func_0200ad20();
-    func_02010e68(func_0200aca0() + 0x800, dst, 0x800);
+    dst                          = G2_GetBG2ScrPtr();
+    MIi_CpuCopy16(G2S_GetBG2ScrPtr() + 0x800, dst, 0x800);
     func_ov121_020e7684(-6, 1, 2);
     data_ov121_020f1b60.f48 &= ~0x80000000;
 }

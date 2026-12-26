@@ -19,7 +19,7 @@ typedef struct {
 extern Gm data_ov121_020f1b60;
 extern void func_ov121_020e5ec8(void);
 extern void func_ov121_020e5f08(s32, s32, s32, s32);
-extern s32 func_ov121_020ee218(s32);
+extern s32 func_ov121_020e91a8(s32);
 extern void func_ov121_020e630c(s32, s32, s32, s32, s32, s32, s32, s32);
 extern void func_ov121_020e5e6c(s32, s32);
 

@@ -1,6 +1,6 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
-u32 func_0201c590(void *, u16 *, void *);
+u32 WM_StepDataSharing(void *, u16 *, void *);
 void func_ov123_020c3354(s32);
 extern u8 *data_ov123_020dfbc8;
 extern void (*data_ov123_020dfbc4)(s32, char *);
@@ -8,7 +8,7 @@ extern char data_ov123_020d9d98[];
 extern char data_ov123_020d9dc8[];
 s32 func_ov123_020c2210(u16 *a) {
     u32 r;
-    r = func_0201c590(data_ov123_020dfbc8 + 0x13e0, a, data_ov123_020dfbc8 + 0x1c00);
+    r = WM_StepDataSharing(data_ov123_020dfbc8 + 0x13e0, a, data_ov123_020dfbc8 + 0x1c00);
     if (r == 7) {
         if (data_ov123_020dfbc4 != 0) {
             data_ov123_020dfbc4(0x8000000, data_ov123_020d9d98);

@@ -1,6 +1,6 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
-void func_0200f8d4(u32, s32, void *);
+void OS_FreeToHeap(u32, s32, void *);
 void convertPlane1bitToVC(s32, void *);
 void UncompressPlane(s32, void *, s32);
 extern void *data_ov000_0204d468;
@@ -18,17 +18,17 @@ void SiteRestoreMaskMap(void) {
     }
     p = M2C_FIELD(data_ov000_0204d468, void **, 0x680);
     if (p != 0) {
-        func_0200f8d4(0, -1, p);
+        OS_FreeToHeap(0, -1, p);
         M2C_FIELD(data_ov000_0204d468, s32 *, 0x680) = 0;
     }
     p = M2C_FIELD(data_ov000_0204d468, void **, 0x684);
     if (p != 0) {
-        func_0200f8d4(0, -1, p);
+        OS_FreeToHeap(0, -1, p);
         M2C_FIELD(data_ov000_0204d468, s32 *, 0x684) = 0;
     }
     p = M2C_FIELD(data_ov000_0204d468, void **, 0x688);
     if (p != 0) {
-        func_0200f8d4(0, -1, p);
+        OS_FreeToHeap(0, -1, p);
         M2C_FIELD(data_ov000_0204d468, s32 *, 0x688) = 0;
     }
 }

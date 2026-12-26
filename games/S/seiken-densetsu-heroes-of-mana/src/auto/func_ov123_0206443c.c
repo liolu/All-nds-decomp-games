@@ -8,7 +8,7 @@ typedef struct {
     s16 sub;
 } Ctx;
 
-s32 func_0201b6c0(void (*)(void));
+s32 WM_PowerOff(void (*)(void));
 s32 func_02010560(void);
 void func_02010574(s32);
 void func_ov123_020635ac(s32);
@@ -32,7 +32,7 @@ s32 func_ov123_0206443c(void) {
             func_02010574(irq);
             return 1;
         case 3:
-            switch (func_0201b6c0(func_ov123_020630dc)) {
+            switch (WM_PowerOff(func_ov123_020630dc)) {
                 case 2:
                     func_ov123_020635ac(4);
                     data_ov123_020da660->sub = 2;

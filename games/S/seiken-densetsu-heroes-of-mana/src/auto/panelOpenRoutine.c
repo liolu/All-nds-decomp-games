@@ -18,7 +18,7 @@ typedef struct D {
     S *s;
 } D;
 extern D data_ov000_0204d464;
-extern int func_02016ff4(int);
+extern int PM_SetLCDPower(int);
 extern void VBlankIntrWaitInGame(void);
 extern void MoveUnitAndAnime(int, int);
 extern void ScenarioScriptMove(void);
@@ -31,10 +31,10 @@ void panelOpenRoutine(void) {
         if (f == 0) {
             data_ov000_0204d464.s->b18 = 1;
         }
-        if (func_02016ff4(0) != 1) {
+        if (PM_SetLCDPower(0) != 1) {
             do {
                 VBlankIntrWaitInGame();
-            } while (func_02016ff4(0) != 1);
+            } while (PM_SetLCDPower(0) != 1);
         }
         for (;;) {
             if (((int) (*(unsigned short *) 0x027FFFA8 & 0x8000) >> 15) == 0) {
@@ -52,10 +52,10 @@ void panelOpenRoutine(void) {
             }
             break;
         }
-        if (func_02016ff4(1) != 1) {
+        if (PM_SetLCDPower(1) != 1) {
             do {
                 VBlankIntrWaitInGame();
-            } while (func_02016ff4(1) != 1);
+            } while (PM_SetLCDPower(1) != 1);
         }
         if (data_ov000_0204d464.s->b29 == 0) {
             data_ov000_0204d464.s->b18 = saved;

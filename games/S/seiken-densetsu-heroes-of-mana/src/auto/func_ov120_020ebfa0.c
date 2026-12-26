@@ -17,8 +17,8 @@ typedef struct D {
     u32 rest : 11;
 } D;
 
-void func_0201677c(void);
-s32 func_020166fc(TP *);
+void TP_RequestSamplingAsync(void);
+s32 TP_WaitCalibratedResult(TP *);
 void func_020037e8(s32);
 s32 func_ov120_020e6068(u16, u16, s32, s32, s32, s32);
 void func_ov120_020e6280(void);
@@ -36,8 +36,8 @@ s32 func_ov120_020ebfa0(void) {
     for (;;) {
         func_ov120_020e6280();
         do {
-            func_0201677c();
-        } while (func_020166fc(&tp) != 0);
+            TP_RequestSamplingAsync();
+        } while (TP_WaitCalibratedResult(&tp) != 0);
         if (tp.touch == 1) {
             if (tp.valid == 0) {
                 if (r5 == 0) {

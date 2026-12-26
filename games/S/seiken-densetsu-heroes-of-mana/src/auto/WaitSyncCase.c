@@ -5,13 +5,13 @@ typedef struct {
     u32 f760;
 } G;
 extern G *data_ov000_0204d468;
-void func_0200e138(s32);
+void OS_SleepThread(s32);
 
 void WaitSyncCase(s32 (*fn)(void)) {
     if (fn != 0) {
         do {
             data_ov000_0204d468->f760 &= ~1;
-            func_0200e138(0);
+            OS_SleepThread(0);
         } while (fn() == 0);
     }
 }

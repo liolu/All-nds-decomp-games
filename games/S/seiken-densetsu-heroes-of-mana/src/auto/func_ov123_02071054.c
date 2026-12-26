@@ -1,0 +1,58 @@
+/* compiler: 1.2/sp2p3 */
+#include "m2c.h"
+
+typedef struct {
+    u64 x;
+    u64 mul;
+    u64 add;
+} RandState;
+
+extern u8 data_ov123_020dc0c8;
+extern RandState data_ov123_020da720;
+extern u8 data_ov123_020dc0d0[];
+extern void func_ov123_02070fe0(u32 *, s32);
+extern void func_ov123_02073e40(u8 *);
+extern s32 func_02010560(void);
+extern void func_ov123_02073d80(u8 *, u8 *, s32);
+extern void func_ov123_02073cd0(u8 *, u8 *);
+extern void func_02010574(s32);
+
+void func_ov123_02071054(u8 *out, s32 len) {
+    u32 tmp;
+    u8 S[0x14];
+    u8 B[0x60];
+    s32 lock;
+    s32 n;
+    s32 idx;
+    s32 k;
+    u32 c;
+    s32 b;
+
+    if (data_ov123_020dc0c8 == 0) {
+        data_ov123_020da720.x = data_ov123_020da720.mul * data_ov123_020da720.x + data_ov123_020da720.add;
+        tmp                   = data_ov123_020da720.x >> 32;
+        func_ov123_02070fe0(&tmp, 4);
+    }
+    n   = 0;
+    idx = 0x14;
+    while (n < len) {
+        if (idx == 0x14) {
+            func_ov123_02073e40(B);
+            lock = func_02010560();
+            func_ov123_02073d80(B, data_ov123_020dc0d0, 0x14);
+            func_ov123_02073cd0(B, S);
+            c = 1;
+            for (k = 0x13; k >= 0; k--) {
+                tmp                    = c + (data_ov123_020dc0d0[k] + S[k]);
+                data_ov123_020dc0d0[k] = tmp;
+                c                      = tmp >> 8;
+            }
+            func_02010574(lock);
+            idx = 0;
+        }
+        b = S[idx++];
+        if (b != 0) {
+            out[n++] = b;
+        }
+    }
+}

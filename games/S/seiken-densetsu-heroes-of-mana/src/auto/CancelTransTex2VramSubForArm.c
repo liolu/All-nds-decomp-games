@@ -2,7 +2,7 @@
 #include "m2c.h"
 
 extern u8 data_ov003_020a43a4;
-void func_0200f8d4(int, int, void *);
+void OS_FreeToHeap(int, int, void *);
 typedef struct N {
     u32 key;
     u8 p[12];
@@ -19,7 +19,7 @@ void CancelTransTex2VramSubForArm(N **pp, u32 lo) {
         if (n->key >= lo && n->key < lo + 0x7c) {
             *pp = n->next;
             if (n != 0) {
-                func_0200f8d4(0, -1, n);
+                OS_FreeToHeap(0, -1, n);
             }
         }
     }

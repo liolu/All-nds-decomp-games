@@ -1,7 +1,7 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-void func_02010e50(int, void *, int);
+void MIi_CpuClear16(int, void *, int);
 int GetNoInCanOut(int, int);
 int SetUpOneObjByFirstPosByCntUnit(int, void *, void *, int, int);
 extern u8 data_ov003_020a460c;
@@ -14,7 +14,7 @@ typedef struct {
 
 int SetUpOneObjByFirstPos(int a, void *b, S *c, int d) {
     int r;
-    func_02010e50(0, b, 0x110);
+    MIi_CpuClear16(0, b, 0x110);
     r = GetNoInCanOut(c->lo, c->mid);
     if (r == -1) {
         return 0;
