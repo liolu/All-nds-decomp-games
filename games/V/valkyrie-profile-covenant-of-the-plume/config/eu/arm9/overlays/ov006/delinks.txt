@@ -1951,3 +1951,11 @@ src/auto/func_ov006_020cb4e0.cpp:
 src/auto/func_ov006_020cf334.cpp:
     complete
     .text       start:0x020cf334 end:0x020cf928
+
+src/auto/func_ov006_020d2748.cpp:
+    complete
+    .text       start:0x020d2748 end:0x020d2e68
+
+src/auto/func_ov006_020ea430.c:
+    complete
+    .text       start:0x020ea430 end:0x020ea52c
