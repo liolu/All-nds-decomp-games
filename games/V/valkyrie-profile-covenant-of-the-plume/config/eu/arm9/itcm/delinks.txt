@@ -24,3 +24,7 @@ src/auto/func_01ff8000.c:
 src/auto/func_01ff8068.c:
     complete
     .text       start:0x01ff8068 end:0x01ff81e4
+
+src/auto/func_01ff8224.c:
+    complete
+    .text       start:0x01ff8224 end:0x01ff8294

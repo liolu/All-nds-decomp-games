@@ -2039,3 +2039,19 @@ src/auto/func_ov006_020e0324.c:
 src/auto/func_ov006_020e383c.c:
     complete
     .text       start:0x020e383c end:0x020e4110
+
+src/auto/func_ov006_020eaca4.c:
+    complete
+    .text       start:0x020eaca4 end:0x020eb14c
+
+src/auto/func_ov006_020c3888.c:
+    complete
+    .text       start:0x020c3888 end:0x020c3aa8
+
+src/auto/func_ov006_020d7d70.c:
+    complete
+    .text       start:0x020d7d70 end:0x020d7ea0
+
+src/auto/func_ov006_020e6998.c:
+    complete
+    .text       start:0x020e6998 end:0x020e6b8c
