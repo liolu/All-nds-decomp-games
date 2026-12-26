@@ -995,3 +995,27 @@ src/auto/func_ov008_020c99f0.cpp:
 src/auto/func_ov008_020cfad8.c:
     complete
     .text       start:0x020cfad8 end:0x020cfc18
+
+src/auto/func_ov008_020c6ad4.cpp:
+    complete
+    .text       start:0x020c6ad4 end:0x020c6d48
+
+src/auto/func_ov008_020c8a7c.cpp:
+    complete
+    .text       start:0x020c8a7c end:0x020c8cc4
+
+src/auto/func_ov008_020cfc18.c:
+    complete
+    .text       start:0x020cfc18 end:0x020cfde0
+
+src/auto/func_ov008_020cfde0.c:
+    complete
+    .text       start:0x020cfde0 end:0x020cfff8
+
+src/auto/func_ov008_020d0be0.c:
+    complete
+    .text       start:0x020d0be0 end:0x020d0dd0
+
+src/auto/func_ov008_020d1cdc.c:
+    complete
+    .text       start:0x020d1cdc end:0x020d1e78
