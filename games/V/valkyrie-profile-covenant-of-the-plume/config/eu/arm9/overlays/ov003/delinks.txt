@@ -1331,3 +1331,23 @@ src/auto/func_ov003_020c7958.c:
 src/auto/func_ov003_020cfb10.c:
     complete
     .text       start:0x020cfb10 end:0x020cfc44
+
+src/auto/func_ov003_020be58c.c:
+    complete
+    .text       start:0x020be58c end:0x020be7c4
+
+src/auto/func_ov003_020bf994.c:
+    complete
+    .text       start:0x020bf994 end:0x020bfb38
+
+src/auto/func_ov003_020c14f8.c:
+    complete
+    .text       start:0x020c14f8 end:0x020c16cc
+
+src/auto/func_ov003_020cef50.c:
+    complete
+    .text       start:0x020cef50 end:0x020cf0dc
+
+src/auto/func_ov003_020d61a4.cpp:
+    complete
+    .text       start:0x020d61a4 end:0x020d63f4
