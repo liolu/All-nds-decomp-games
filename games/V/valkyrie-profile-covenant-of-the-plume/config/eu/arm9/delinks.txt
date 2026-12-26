@@ -15261,3 +15261,15 @@ src/auto/func_0207fecc.cpp:
 src/auto/func_020684a8.c:
     complete
     .text       start:0x020684a8 end:0x020693d4
+
+src/auto/func_0204dc2c.c:
+    complete
+    .text       start:0x0204dc2c end:0x0204e19c
+
+src/auto/func_0204d1ac.c:
+    complete
+    .text       start:0x0204d1ac end:0x0204d31c
+
+src/auto/func_0200e160.c:
+    complete
+    .text       start:0x0200e160 end:0x0200e1b4
