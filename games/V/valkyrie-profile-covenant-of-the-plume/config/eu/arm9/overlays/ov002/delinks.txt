@@ -2294,3 +2294,23 @@ src/auto/func_ov002_020ece74.cpp:
 src/auto/func_ov002_020ef16c.c:
     complete
     .text       start:0x020ef16c end:0x020ef2b0
+
+src/auto/func_ov002_020d9a2c.c:
+    complete
+    .text       start:0x020d9a2c end:0x020d9b80
+
+src/auto/func_ov002_020de9fc.c:
+    complete
+    .text       start:0x020de9fc end:0x020deb2c
+
+src/auto/func_ov002_020ed7ac.c:
+    complete
+    .text       start:0x020ed7ac end:0x020ed964
+
+src/auto/func_ov002_020c1804.c:
+    complete
+    .text       start:0x020c1804 end:0x020c19a4
+
+src/auto/func_ov002_020c1c28.c:
+    complete
+    .text       start:0x020c1c28 end:0x020c1dac
