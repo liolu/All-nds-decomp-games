@@ -2003,3 +2003,19 @@ src/auto/func_ov006_020e597c.c:
 src/auto/func_ov006_020e9604.c:
     complete
     .text       start:0x020e9604 end:0x020e97b8
+
+src/auto/func_ov006_020cdccc.cpp:
+    complete
+    .text       start:0x020cdccc end:0x020ce2f8
+
+src/auto/func_ov006_020dec80.c:
+    complete
+    .text       start:0x020dec80 end:0x020df4d0
+
+src/auto/func_ov006_020d02f4.cpp:
+    complete
+    .text       start:0x020d02f4 end:0x020d03fc
+
+src/auto/func_ov006_020c9460.c:
+    complete
+    .text       start:0x020c9460 end:0x020c9994
