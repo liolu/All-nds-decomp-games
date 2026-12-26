@@ -855,3 +855,15 @@ src/auto/func_ov009_020c4e70.c:
 src/auto/func_ov009_020c3718.cpp:
     complete
     .text       start:0x020c3718 end:0x020c3ae8
+
+src/auto/func_ov009_020c3ae8.cpp:
+    complete
+    .text       start:0x020c3ae8 end:0x020c3e20
+
+src/auto/func_ov009_020c1894.cpp:
+    complete
+    .text       start:0x020c1894 end:0x020c1e14
+
+src/auto/func_ov009_020c3e20.cpp:
+    complete
+    .text       start:0x020c3e20 end:0x020c4258
