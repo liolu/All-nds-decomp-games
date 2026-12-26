@@ -2562,3 +2562,7 @@ src/auto/func_ov002_020bfec8.cpp:
 src/auto/func_ov002_020d6794.cpp:
     complete
     .text       start:0x020d6794 end:0x020d6a44
+
+src/auto/func_ov002_020ca254.c:
+    complete
+    .text       start:0x020ca254 end:0x020ca6c4

@@ -867,3 +867,11 @@ src/auto/func_ov009_020c1894.cpp:
 src/auto/func_ov009_020c3e20.cpp:
     complete
     .text       start:0x020c3e20 end:0x020c4258
+
+src/auto/func_ov009_020c0b98.cpp:
+    complete
+    .text       start:0x020c0b98 end:0x020c1050
+
+src/auto/func_ov009_020c6b80.cpp:
+    complete
+    .text       start:0x020c6b80 end:0x020c704c
