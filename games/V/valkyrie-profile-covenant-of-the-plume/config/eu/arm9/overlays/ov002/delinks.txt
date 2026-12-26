@@ -2566,3 +2566,27 @@ src/auto/func_ov002_020d6794.cpp:
 src/auto/func_ov002_020ca254.c:
     complete
     .text       start:0x020ca254 end:0x020ca6c4
+
+src/auto/func_ov002_020c9bf8.c:
+    complete
+    .text       start:0x020c9bf8 end:0x020ca188
+
+src/auto/func_ov002_020ceee8.cpp:
+    complete
+    .text       start:0x020ceee8 end:0x020cf380
+
+src/auto/func_ov002_020dc1f0.cpp:
+    complete
+    .text       start:0x020dc1f0 end:0x020dc79c
+
+src/auto/func_ov002_020c7e24.cpp:
+    complete
+    .text       start:0x020c7e24 end:0x020c8c10
+
+src/auto/func_ov002_020d0d14.cpp:
+    complete
+    .text       start:0x020d0d14 end:0x020d13d8
+
+src/auto/func_ov002_020e4bf8.cpp:
+    complete
+    .text       start:0x020e4bf8 end:0x020e4ce0
