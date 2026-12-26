@@ -1419,3 +1419,19 @@ src/auto/func_ov003_020d2ad4.c:
 src/auto/func_ov003_020c9b20.c:
     complete
     .text       start:0x020c9b20 end:0x020c9c1c
+
+src/auto/func_ov003_020cbabc.c:
+    complete
+    .text       start:0x020cbabc end:0x020cbe78
+
+src/auto/func_ov003_020cbf00.cpp:
+    complete
+    .text       start:0x020cbf00 end:0x020cc660
+
+src/auto/func_ov003_020ce158.c:
+    complete
+    .text       start:0x020ce158 end:0x020ce27c
+
+src/auto/func_ov003_020d181c.c:
+    complete
+    .text       start:0x020d181c end:0x020d1ee8

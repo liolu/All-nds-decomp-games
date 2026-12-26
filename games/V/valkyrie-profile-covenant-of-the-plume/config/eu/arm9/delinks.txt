@@ -15185,3 +15185,15 @@ src/auto/func_02073af0.cpp:
 src/auto/func_0207a588.c:
     complete
     .text       start:0x0207a588 end:0x0207ac50
+
+src/auto/func_020447e8.c:
+    complete
+    .text       start:0x020447e8 end:0x02044e7c
+
+src/auto/func_0206dde0.cpp:
+    complete
+    .text       start:0x0206dde0 end:0x02070c90
+
+src/auto/func_02071e04.cpp:
+    complete
+    .text       start:0x02071e04 end:0x02073554
