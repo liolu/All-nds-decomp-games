@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK func_0200ee40(M2C_UNK, M2C_UNK, M2C_UNK);  /* extern */
+M2C_UNK OS_FreeToHeap(M2C_UNK, M2C_UNK, M2C_UNK);  /* extern */
 s32 func_02001598(M2C_UNK, s32 *);                  /* extern */
 extern void *data_0203673c;
 
@@ -12,7 +12,7 @@ void func_0200109c(s32 arg0) {
     temp_r2 = M2C_FIELD(data_0203673c, s32 *, 4);
     if (temp_r2 != 0) {
         if (temp_r2 != 0) {
-            func_0200ee40(0, -1, temp_r2);
+            OS_FreeToHeap(0, -1, temp_r2);
             M2C_FIELD(data_0203673c, s32 *, 4) = 0;
         }
         M2C_FIELD(data_0203673c, s32 *, 4) = 0;
@@ -20,7 +20,7 @@ void func_0200109c(s32 arg0) {
     temp_r2_2 = M2C_FIELD(data_0203673c, s32 *, 8);
     if (temp_r2_2 != 0) {
         if (temp_r2_2 != 0) {
-            func_0200ee40(0, -1, temp_r2_2);
+            OS_FreeToHeap(0, -1, temp_r2_2);
             M2C_FIELD(data_0203673c, s32 *, 8) = 0;
         }
         M2C_FIELD(data_0203673c, s32 *, 8) = 0;

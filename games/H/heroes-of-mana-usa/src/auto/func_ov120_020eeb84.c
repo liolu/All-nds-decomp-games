@@ -73,7 +73,7 @@ extern void func_ov120_020ec28c(s32, s32, s32, s32);
 extern s32 func_ov120_020ed68c(s32);
 extern void func_ov120_020ec49c(s32, s32, s32, s32, s32, s32, s32, s32);
 extern void func_ov120_020ec1d4(s32, s32);
-extern void func_02010294(const void *, void *, u32);
+extern void MIi_CpuCopy16(const void *, void *, u32);
 
 static inline void GetPos(const Ent *oam, u32 *x, u32 *y) {
     *x = (oam->w0 & 0x01ff0000) >> 16;
@@ -139,7 +139,7 @@ void func_ov120_020eeb84(void) {
                             0);
     }
     if (data_ov120_020f4208.b26) {
-        func_02010294(data_ov120_020f4224, &data_ov120_020f46cc[(data_ov120_020f46bc.a14 << 24) >> 24],
+        MIi_CpuCopy16(data_ov120_020f4224, &data_ov120_020f46cc[(data_ov120_020f46bc.a14 << 24) >> 24],
                       data_ov120_020f4208.f18 << 3);
         data_ov120_020f50d0.lo += data_ov120_020f4208.f18;
     }

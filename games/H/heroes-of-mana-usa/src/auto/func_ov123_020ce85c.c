@@ -10,7 +10,7 @@ typedef struct {
     u32 pos;
 } S;
 extern S *data_ov123_020e4770;
-void func_020102c4(void *src, void *dst, u32 n);
+void MIi_CpuCopy32(void *src, void *dst, u32 n);
 void func_ov123_020ce85c(s32 a, u32 *msg) {
     S *s = data_ov123_020e4770;
     u32 n;
@@ -30,7 +30,7 @@ void func_ov123_020ce85c(s32 a, u32 *msg) {
         n       = 0;
         s->flag = n;
     }
-    func_020102c4(msg + 4, dst, n * 4);
+    MIi_CpuCopy32(msg + 4, dst, n * 4);
     data_ov123_020e4770->pos += n;
     data_ov123_020e4770->flag = 1;
 }

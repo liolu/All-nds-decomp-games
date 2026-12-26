@@ -8,7 +8,7 @@ extern u8 data_ov123_020dc5ec;
 extern u8 data_ov123_020dc5f8;
 extern u8 data_ov123_020dc600;
 extern u8 data_ov123_020dc610;
-extern s32 data_02042160;
+extern s32 errno;
 
 s32 func_ov123_02096238(void *a, s32 b);
 void func_ov123_02099524(s32 a, s32 b);
@@ -37,7 +37,7 @@ s32 func_ov123_02098b4c(void) {
         return 0;
     }
     r2 = func_02026c4c((void *) ok);
-    if (data_02042160 == 0x22) {
+    if (errno == 0x22) {
         func_ov123_02099524(0x10, 0xFFFF9DF3);
         return 0;
     }
@@ -50,7 +50,7 @@ s32 func_ov123_02098b4c(void) {
         return 0;
     }
     r2 = func_02026c4c(&sp0);
-    if (data_02042160 == 0x22) {
+    if (errno == 0x22) {
         func_ov123_02099524(0x10, 0xFFFF9DF3);
         return 0;
     }

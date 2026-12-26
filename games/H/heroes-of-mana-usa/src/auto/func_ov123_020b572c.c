@@ -9,8 +9,8 @@ s32 func_ov123_020c9820(M2C_UNK);                   /* extern */
 M2C_UNK func_ov123_020c9af4(M2C_UNK);               /* extern */
 M2C_UNK func_ov123_020ca3a4(M2C_UNK, M2C_UNK);      /* extern */
 extern u8 data_ov123_020e4600;
-extern M2C_UNK func_ov123_020b5704;
 extern M2C_UNK func_ov123_020b4e18;
+extern M2C_UNK func_ov123_020b5704;
 
 void func_ov123_020b572c(void) {
     if (func_ov123_020c9820(0) != 0) {

@@ -3,7 +3,7 @@
 extern s32 func_0200fa98();
 extern void func_0200faac(s32);
 extern s32 func_0201b10c(s32, s32);
-extern void func_0201f1c0(s32);
+extern void MB_DisconnectChild(s32);
 extern void *data_ov123_020e46c8;
 void func_ov123_020c5fdc(s32 arg0) {
     u16 m;
@@ -19,7 +19,7 @@ void func_ov123_020c5fdc(s32 arg0) {
         M2C_FIELD(data_ov123_020e46c8, u16 *, 0xA) &= m;
         M2C_FIELD(data_ov123_020e46c8, u16 *, 0xC) &= m;
         func_0200faac(old);
-        func_0201f1c0(arg0);
+        MB_DisconnectChild(arg0);
         return;
     }
     old = func_0200fa98();

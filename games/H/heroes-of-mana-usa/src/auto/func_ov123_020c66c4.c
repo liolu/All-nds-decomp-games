@@ -1,7 +1,7 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-s16 func_02019034();                 /* extern */
+s16 WM_GetDispersionBeaconPeriod();                 /* extern */
 M2C_UNK func_0200fddc();                            /* extern */
 s32 func_ov123_020c76c8();                          /* extern */
 M2C_UNK func_ov123_020c7738(M2C_UNK);               /* extern */
@@ -29,7 +29,7 @@ s32 func_ov123_020c66c4(s32 arg0, s16 arg1, s16 arg2) {
     func_ov123_020c7738(3);
     M2C_FIELD(data_ov123_020e46e8, s16 *, 0xC)  = arg1;
     M2C_FIELD(data_ov123_020e46e8, s16 *, 0x32) = arg2;
-    M2C_FIELD(data_ov123_020e46e8, s16 *, 0x18) = func_02019034();
+    M2C_FIELD(data_ov123_020e46e8, s16 *, 0x18) = WM_GetDispersionBeaconPeriod();
     M2C_FIELD(data_ov123_020e46e8, s16 *, 0x34) = 0xD0;
     M2C_FIELD(data_ov123_020e46e8, s16 *, 0x36) = 0x44;
     var_r4                                      = 1;

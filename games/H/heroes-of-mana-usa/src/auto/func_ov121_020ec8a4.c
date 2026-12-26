@@ -26,8 +26,8 @@ typedef struct {
 extern G121 data_ov121_020f6d40;
 extern G0 *data_ov000_02051548;
 extern void func_ov121_020ec75c(void);
-extern void func_02015278(void);
-extern s32 func_02015358(TpSample *);
+extern void TP_RequestSamplingAsync(void);
+extern s32 TP_WaitCalibratedResult(TpSample *);
 extern s32 func_ov121_020ead58(u16, u16, s32, s32, s32, s32);
 
 s32 func_ov121_020ec8a4(s32 arg0) {
@@ -36,8 +36,8 @@ s32 func_ov121_020ec8a4(s32 arg0) {
     while (1) {
         func_ov121_020ec75c();
         do {
-            func_02015278();
-        } while (func_02015358(&s) != 0);
+            TP_RequestSamplingAsync();
+        } while (TP_WaitCalibratedResult(&s) != 0);
         if (s.touch == 1) {
             if (s.valid == 0) {
                 t = func_ov121_020ead58(s.x, s.y, 0, 0x31, data_ov121_020f6d40.bit, data_ov121_020f6d40.a40);

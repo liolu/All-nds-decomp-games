@@ -1,6 +1,6 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
-void func_020103a0(void *, s32, s32);
+void MI_CpuFill8(void *, s32, s32);
 void func_ov123_020794ac(u16 *, u32, s32, s32);
 s32 func_ov123_02079808(u16 *, s32);
 
@@ -17,7 +17,7 @@ void func_ov123_02079220(u16 *out, u16 *in, s32 n) {
     m  = func_ov123_02079808(in, n);
     m2 = m * 2;
     if (m2 < n) {
-        func_020103a0(out + m2, 0, (n - m2) * 2);
+        MI_CpuFill8(out + m2, 0, (n - m2) * 2);
     }
     k = 0;
     if (m > 0) {

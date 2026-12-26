@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-extern void func_020102b0(u32 value, void *dest, u32 size);
+extern void MIi_CpuClear32(u32 value, void *dest, u32 size);
 typedef void (*UnkWmCallbackFunc)(void *arg);
 extern u32 func_02019b20(UnkWmCallbackFunc callback, u16 *recvBuf, s32 recvBufSize, u16 *sendBuf, u16 sendBufSize,
                          void *tmpParam);
@@ -22,7 +22,7 @@ u32 func_02019c80(UnkWmCallbackFunc callback, u16 *recvBuf, s32 recvBufSize, u16
                   u32 f3, u32 f4, u32 f5, u32 f6) {
     TmpParam tmpParam;
 
-    func_020102b0(0, &tmpParam, sizeof(TmpParam));
+    MIi_CpuClear32(0, &tmpParam, sizeof(TmpParam));
     tmpParam.mask         = 0x1E03;
     tmpParam.minFrequency = f1;
     tmpParam.frequency    = f1;

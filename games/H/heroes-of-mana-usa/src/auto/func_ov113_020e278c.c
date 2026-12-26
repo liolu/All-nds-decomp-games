@@ -1,20 +1,13 @@
 #include "m2c.h"
-typedef struct {
-    s32 a;
-    s16 b;
-    s16 c;
-} E;
-typedef struct {
-    u8 hdr[0x10];
-    E e[0x80];
-    u32 f;
-} G;
-extern G data_ov113_020e4924;
+
+extern s32 data_ov113_020e4924[];
+
 void func_ov113_020e278c(void) {
     s32 i;
+
     for (i = 0; i < 0x80; i++) {
-        data_ov113_020e4924.e[i].a = 0x200;
-        data_ov113_020e4924.e[i].b = 0;
+        data_ov113_020e4924[i * 2 + 4]            = 0x200;
+        ((s16 *) data_ov113_020e4924)[i * 4 + 10] = 0;
     }
-    data_ov113_020e4924.f &= ~0xFF;
+    data_ov113_020e4924[0x104] &= ~0xFF;
 }

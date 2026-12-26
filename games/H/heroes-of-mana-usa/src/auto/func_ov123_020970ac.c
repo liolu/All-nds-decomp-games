@@ -13,7 +13,7 @@ typedef struct T {
     s32 v30;
     s32 v34;
 } T;
-void func_0200e5c0(void *);
+void OS_LockMutex(void *);
 void func_0200e644(void *);
 s32 func_02024c28(void *);
 s8 *func_02024f10(s8 *, void *);
@@ -36,7 +36,7 @@ s32 func_ov123_020970ac(T *arg0) {
         return 0;
     }
     off = (s32) func_02024f10(str, data_ov123_020dc180) + 4;
-    func_0200e5c0(arg0->mtx);
+    OS_LockMutex(arg0->mtx);
     arg0->v34 = s->end - off;
     func_0200e644(arg0->mtx);
     p = func_02024f10(s->str, data_ov123_020dc338);
@@ -47,7 +47,7 @@ s32 func_ov123_020970ac(T *arg0) {
     q     = func_02024f10(p, data_ov123_020dc19c);
     saved = *q;
     *q    = 0;
-    func_0200e5c0(arg0->mtx);
+    OS_LockMutex(arg0->mtx);
     arg0->v30 = func_02026c4c(p);
     func_0200e644(arg0->mtx);
     *q = saved;

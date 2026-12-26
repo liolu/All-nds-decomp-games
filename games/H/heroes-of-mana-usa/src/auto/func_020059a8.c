@@ -1,13 +1,13 @@
-/* compiler: 1.2/sp3 */
+/* compiler: 1.2/sp3  */
 #include "m2c.h"
 
-s32 func_02011714(M2C_UNK, M2C_UNK);       /* extern */
-M2C_UNK func_02010928(s32, s32);           /* extern */
-M2C_UNK func_020116e0(M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+s32 SND_GetWaveDataAddress(M2C_UNK, M2C_UNK);       /* extern */
+M2C_UNK SND_InvalidateWaveData(s32, s32);           /* extern */
+M2C_UNK SND_SetWaveDataAddress(M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 
 void func_020059a8(s32 arg0, s32 arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    if (arg0 == func_02011714(arg2, arg3)) {
-        func_020116e0(arg2, arg3, 0);
+    if (arg0 == SND_GetWaveDataAddress(arg2, arg3)) {
+        SND_SetWaveDataAddress(arg2, arg3, 0);
     }
-    func_02010928(arg0, arg0 + arg1);
+    SND_InvalidateWaveData(arg0, arg0 + arg1);
 }

@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK func_020103a0(u8 *, M2C_UNK, M2C_UNK);        /* extern */
+M2C_UNK MI_CpuFill8(u8 *, M2C_UNK, M2C_UNK);        /* extern */
 M2C_UNK func_ov123_0209d354(M2C_UNK);               /* extern */
 s32 *func_ov123_0209d368();                         /* extern */
 M2C_UNK func_ov123_0209d378();                      /* extern */
@@ -37,7 +37,7 @@ void func_ov123_020a4398(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32
     M2C_FIELD(func_ov123_0209d368(), s32 *, 0x2F8) = arg5;
     M2C_FIELD(func_ov123_0209d368(), s32 *, 0x2FC) = arg6;
     M2C_FIELD(func_ov123_0209d368(), s32 *, 0x300) = arg7;
-    func_020103a0((u8 *) func_ov123_0209d368() + 0x304, 0, 0x40);
+    MI_CpuFill8((u8 *) func_ov123_0209d368() + 0x304, 0, 0x40);
     M2C_FIELD(func_ov123_0209d368(), s32 *, 0x344) = 0;
     M2C_FIELD(func_ov123_0209d368(), s32 *, 0x464) = 0;
     M2C_FIELD(func_ov123_0209d368(), s32 *, 0x468) = 0;

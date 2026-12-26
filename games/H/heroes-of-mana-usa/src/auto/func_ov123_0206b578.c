@@ -9,7 +9,7 @@ s32 func_ov123_0206c770(void);
 void func_ov123_02070830(void);
 u8 *func_ov123_0206ce0c(u32 *);
 u8 *func_ov123_0206b830(u8 *);
-void func_02010434(void *, void *, s32);
+void MI_CpuCopy8(void *, void *, s32);
 void func_ov123_0206cd00(u32);
 
 s32 func_ov123_0206b578(u8 *name, u32 type, s32 id, u8 *out, u32 maxlen) {
@@ -106,7 +106,7 @@ s32 func_ov123_0206b578(u8 *name, u32 type, s32 id, u8 *out, u32 maxlen) {
                                 result = (hi << 16) | lo;
                             } else {
                                 if (rdlen <= maxlen) {
-                                    func_02010434(p + 10, out, rdlen);
+                                    MI_CpuCopy8(p + 10, out, rdlen);
                                     result = 1;
                                 } else {
                                     result = 2;

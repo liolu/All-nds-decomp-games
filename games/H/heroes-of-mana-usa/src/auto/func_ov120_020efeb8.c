@@ -24,10 +24,10 @@ extern Gw data_ov120_020f46bc;
 extern Ent data_ov120_020f4ecc[];
 extern void func_ov120_020ec230(void);
 extern void func_ov120_020ec28c(s32, s32, s32, s32);
-extern void func_ov120_020ec290(s32, s32, s32, s32);
+extern void func_ov120_020ec270(s32, s32, s32, s32);
 extern s32 func_ov120_020ed68c(s32);
 extern void func_ov120_020ec49c(s32, s32, s32, s32, s32, s32, s32, s32);
-extern void func_ov120_020edfc4(void *);
+extern void func_ov120_020edfa4(void *);
 extern void func_ov120_020ec200(s32, s32);
 
 static inline void GetPos(const Ent *oam, u32 *x, u32 *y) {

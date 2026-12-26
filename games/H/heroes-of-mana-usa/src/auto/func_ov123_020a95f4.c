@@ -1,7 +1,7 @@
 /* compiler: 1.2/sp2p3 -thumb */
 #include "m2c.h"
 
-M2C_UNK func_020103a0(u8 *, s32, s32);                /* extern */
+M2C_UNK MI_CpuFill8(u8 *, s32, s32);                /* extern */
 s32 func_0200fa98();                                /* extern */
 M2C_UNK func_0200faac(s32);                         /* extern */
 s32 func_ov123_02068504(u8 *, u8 *, s32);           /* extern */
@@ -45,7 +45,7 @@ s32 func_ov123_020a95f4(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3) {
         } while (var_r2 < 6);
         data_ov123_020e2fd0 = &data_ov123_020e2fe8;
     } else {
-        func_020103a0(&data_ov123_020e2fe8, 0xFF, 6);
+        MI_CpuFill8(&data_ov123_020e2fe8, 0xFF, 6);
         data_ov123_020e2fd0 = &data_ov123_020d4e84;
     }
     if ((var_r4 != NULL) && (arg2 > 0) && (arg2 <= 0x20)) {
@@ -70,7 +70,7 @@ s32 func_ov123_020a95f4(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3) {
         }
         data_ov123_020e2fd4 = &data_ov123_020e2ff0;
     } else {
-        func_020103a0(&data_ov123_020e2ff0, 0xFF, 0x20);
+        MI_CpuFill8(&data_ov123_020e2ff0, 0xFF, 0x20);
         data_ov123_020e2fd4 = &data_ov123_020d4e8c;
     }
     if (data_ov123_020e2fd8 == 3) {

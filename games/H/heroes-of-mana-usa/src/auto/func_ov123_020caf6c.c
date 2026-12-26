@@ -2,7 +2,7 @@
 #include "m2c.h"
 
 s32 func_ov123_020ca510(s32, s32);
-void func_020102dc(s32, void *, s32);
+void MIi_CpuClearFast(s32, void *, s32);
 s32 func_ov123_020c94ec(s32, void *, s32);
 s32 func_ov123_020cb6ac(s32, void *, s32, s32);
 s32 func_ov123_020caf1c(void);
@@ -13,7 +13,7 @@ void func_ov123_020caf6c(void) {
     s32 k;
     s32 off;
     data_ov123_020e4730 = (u8 *) func_ov123_020ca510(0x80C, 4);
-    func_020102dc(0x200, data_ov123_020e4730, 0x800);
+    MIi_CpuClearFast(0x200, data_ov123_020e4730, 0x800);
     k   = 0;
     off = 0;
     do {

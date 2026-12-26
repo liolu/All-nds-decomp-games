@@ -1,6 +1,6 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
-void func_0200dd50(void *);
+void OS_SleepThread(void *);
 unsigned long long func_0200f510(void);
 s32 func_0200fa98(void);
 void func_0200faac(s32);
@@ -23,7 +23,7 @@ s32 func_ov123_0206d164(u8 *arg0) {
         irq = func_0200fa98();
         if (data_ov123_020df200 != 0) {
             *(s32 *) (arg0 + 4) = 1;
-            func_0200dd50(0);
+            OS_SleepThread(0);
         }
         func_0200faac(irq);
         if (*(u8 *) (arg0 + 8) == 4) {

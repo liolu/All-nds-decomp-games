@@ -6,7 +6,7 @@ void func_0200e0a4(s32 a);
 s32 func_ov123_02071ea4(void *s, void *dst, s32 n, s32 a, s32 b);
 void func_ov123_0206cd00(s32 a);
 void func_ov123_02071bc0(void *s);
-void func_02010434(s32 src, void *dst, s32 n);
+void MI_CpuCopy8(s32 src, void *dst, s32 n);
 
 s32 func_ov123_02071c68(u8 *p) {
     s32 buf;
@@ -63,7 +63,7 @@ s32 func_ov123_02071c68(u8 *p) {
         if ((u32) cnt > (u32) buf) {
             cnt = buf;
         }
-        func_02010434(ret, dst, cnt);
+        MI_CpuCopy8(ret, dst, cnt);
         func_ov123_0206cd00(cnt);
         return cnt;
     }

@@ -2,4 +2,4 @@
 #include "m2c.h"
 
 u32 data_0203a4a8[6];
-u32 data_0203a4c0[24];
+u32 sCallbackTable[24];

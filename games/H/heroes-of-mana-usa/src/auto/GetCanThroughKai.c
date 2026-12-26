@@ -10,7 +10,7 @@ typedef struct G {
 } G;
 extern G *data_ov000_02051548;
 extern u8 data_ov003_020abf14;
-s32 func_0202d478(s32, s32);
+s32 _s32_div_f(s32, s32);
 
 s32 GetCanThroughKai(s32 x, s32 y, s32 mask, s32 sx, s32 sy) {
     G *g;
@@ -23,7 +23,7 @@ s32 GetCanThroughKai(s32 x, s32 y, s32 mask, s32 sx, s32 sy) {
     u8 *t;
     u16 off;
     g   = data_ov000_02051548;
-    lim = func_0202d478(0x5000, 0x28 << *g->sh);
+    lim = _s32_div_f(0x5000, 0x28 << *g->sh);
     if (mask != -1) {
         u32 w = *(u32 *) (g->t + *(u16 *) (g->t + (sy * 0x28 + sx) * 2));
         if (w & 1) {

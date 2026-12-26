@@ -13,7 +13,7 @@ typedef struct {
     unsigned short *o1;
     int *o2;
 } O;
-extern void func_0200e5c0(void *);
+extern void OS_LockMutex(void *);
 extern void func_ov123_0206d34c(int, int, int);
 extern int func_ov123_0206d228(void);
 extern int func_ov123_0206d0b4(unsigned short *, int *);
@@ -24,7 +24,7 @@ int func_ov123_020713b4(O *o) {
     unsigned short us;
     int ti;
     int r;
-    func_0200e5c0(c + 0xe0);
+    OS_LockMutex(c + 0xe0);
     func_ov123_0206d34c(o->v, 0, 0);
     func_ov123_0206d228();
     *(int *) (c + 0xf8) = 0;

@@ -1,8 +1,8 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-M2C_UNK func_0200de08(s32);                 /* extern */
-M2C_UNK func_0200df20();                           /* extern */
+M2C_UNK OS_WakeupThreadDirect(s32);                 /* extern */
+M2C_UNK OS_YieldThread();                           /* extern */
 M2C_UNK func_ov123_0206e608(M2C_UNK, void *, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK func_ov123_0206e758(void *, M2C_UNK);       /* extern */
 M2C_UNK func_ov123_0206e818(void *, void *);        /* extern */
@@ -21,7 +21,7 @@ void func_ov123_0206e270(M2C_UNK arg0, void *arg1, M2C_UNK arg2) {
         func_ov123_0206e608(arg0, arg1, arg2, 0);
         return;
     }
-    func_0200df20();
+    OS_YieldThread();
     temp_r2 = M2C_FIELD(arg1, u16 *, 4);
     temp_ip = M2C_FIELD(arg1, u16 *, 6);
     M2C_FIELD(temp_r0, s32 *, 0x24) =
@@ -39,5 +39,5 @@ void func_ov123_0206e270(M2C_UNK arg0, void *arg1, M2C_UNK arg2) {
         return;
     }
     M2C_FIELD(temp_r0, s32 *, 4) = 0;
-    func_0200de08(M2C_FIELD(temp_r0, s32 *, 0));
+    OS_WakeupThreadDirect(M2C_FIELD(temp_r0, s32 *, 0));
 }

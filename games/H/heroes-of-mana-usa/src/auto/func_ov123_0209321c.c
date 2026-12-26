@@ -2,7 +2,7 @@
 #include "m2c.h"
 
 u64 func_0200f510(void);
-u64 func_0202d410(u64, u64);
+u64 _ll_udiv(u64, u64);
 s32 func_ov123_0209302c(void *, s32);
 void func_ov123_02092ec0(void *, void *, s32, s32);
 
@@ -16,7 +16,7 @@ s32 func_ov123_0209321c(u8 *o) {
     u8 *cnt;
 
     d = func_0200f510() - *(u64 *) (o + 0xCB0);
-    q = func_0202d410(d << 6, 0x82EA);
+    q = _ll_udiv(d << 6, 0x82EA);
     if (q < 0x96) {
         i = o[0xD0F];
         if (((u32) (o[0x447 + i * 4] << 24) >> 31) != 1) {

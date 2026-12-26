@@ -9,7 +9,7 @@ typedef struct {
 
 extern s32 data_ov123_020e2088;
 extern s32 data_ov123_020e20a0[];
-extern s32 func_02016600(RtcTm *);
+extern s32 RTC_GetTime(RtcTm *);
 extern void func_ov123_020a68cc(void *, s32, s32);
 
 u16 func_ov123_020a66fc(void) {
@@ -20,7 +20,7 @@ u16 func_ov123_020a66fc(void) {
     if (data_ov123_020e2088 == 0) {
         seed = 0;
         func_ov123_020a68cc(&tm, 0, 12);
-        if (func_02016600(&tm) == 0) {
+        if (RTC_GetTime(&tm) == 0) {
             seed = seed + (tm.a << 10);
             seed = seed + (tm.b << 3);
             seed = seed + tm.c;

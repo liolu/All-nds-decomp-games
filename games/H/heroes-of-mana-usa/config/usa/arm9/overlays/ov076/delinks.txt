@@ -9,8 +9,12 @@ src/data/ov076_rodata_020d07cc.c:
 
 src/data/ov076_rodata_020d07e8.c:
     complete
-    .rodata     start:0x020d07e8 end:0x020d07ec
+    .rodata     start:0x020d07e8 end:0x020d0804
 
-src/data/ov076_rodata_020d07ec.c:
+src/auto/func_ov076_020d0140.c:
     complete
-    .rodata     start:0x020d07ec end:0x020d0804
+    .text       start:0x020d0140 end:0x020d02d8
+
+src/auto/func_ov076_020d02d8.c:
+    complete
+    .text       start:0x020d02d8 end:0x020d07cc

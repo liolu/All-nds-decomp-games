@@ -25,7 +25,7 @@ void DeleteNameByNoAnimeObjByID(s32, s32, s32);
 s32 GetNowUnitKazu(void *);
 void *getNameString(s32, s32, s32 *);
 void PutStringByObj(void *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-void func_0200ee40(u32, s32, void *);
+void OS_FreeToHeap(u32, s32, void *);
 void PutNowCanMakeUnitKazu(void) {
     s32 len;
     void *name;
@@ -38,7 +38,7 @@ void PutNowCanMakeUnitKazu(void) {
     data_ov000_02051550->f   = 1;
     PutStringByObj(name, (s32) name + len, (u16) t, 0xa0, 0, 1, 0, 0, 0, 1, 2);
     if (name != 0) {
-        func_0200ee40(0, -1, name);
+        OS_FreeToHeap(0, -1, name);
     }
     data_ov000_02051550->f = 0;
 }

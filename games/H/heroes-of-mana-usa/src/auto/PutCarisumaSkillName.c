@@ -10,7 +10,7 @@ typedef struct B {
     u16 flag : 1;
     u16 rest : 15;
 } B;
-void func_0200ee40(s32, s32, s32);
+void OS_FreeToHeap(s32, s32, s32);
 void PutStringByObj(s32, s32, u16, s32, s32, s32, s32, s32, s32, s32, s32);
 s32 getNameString(s32, s32, s32 *);
 extern B *data_ov000_02051550;
@@ -27,6 +27,6 @@ void PutCarisumaSkillName(s32 id, s32 idx) {
     PutStringByObj(p, p + len, (u16) n, ((u32) (idx << 31) >> 24) + 0x40, ((idx >> 1) << 5) + 0x22, 1, 1, 0, 1, 1, 1);
     data_ov000_02051550->flag = 0;
     if (p != 0) {
-        func_0200ee40(0, -1, p);
+        OS_FreeToHeap(0, -1, p);
     }
 }

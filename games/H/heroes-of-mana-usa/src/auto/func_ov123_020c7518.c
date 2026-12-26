@@ -1,7 +1,7 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-s32 func_020196a0(M2C_UNK *);                      /* extern */
+s32 WM_StartParent(M2C_UNK *);                      /* extern */
 M2C_UNK func_ov123_020c7718();                      /* extern */
 extern void *data_ov123_020e46e8;
 extern M2C_UNK func_ov123_020c736c;
@@ -10,7 +10,7 @@ s32 func_ov123_020c7518(void) {
     if ((u32) (M2C_FIELD(data_ov123_020e46e8, s32 *, 0x40) - 4) <= 2U) {
         return 1;
     }
-    if (func_020196a0(&func_ov123_020c736c) != 2) {
+    if (WM_StartParent(&func_ov123_020c736c) != 2) {
         func_ov123_020c7718();
         return 0;
     }

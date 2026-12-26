@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-s32 func_02013470(M2C_UNK *, s32);                    /* extern */
-s32 func_0201c92c(s32 *, void *);                 /* extern */
+s32 FS_OpenFile(M2C_UNK *, s32);                    /* extern */
+s32 MB_RegisterFile(s32 *, void *);                 /* extern */
 M2C_UNK func_02013190(M2C_UNK *);                   /* extern */
 M2C_UNK func_020134b8();                            /* extern */
 s32 func_0201c3d8(M2C_UNK *);                       /* extern */
@@ -20,7 +20,7 @@ M2C_UNK *func_ov123_020c616c(s32 *arg0) {
         goto block_5;
     }
     func_02013190((void *) sp0);
-    if (func_02013470((void *) sp0, *arg0) == 0) {
+    if (FS_OpenFile((void *) sp0, *arg0) == 0) {
         return NULL;
     }
     var_r5 = (void *) sp0;
@@ -29,7 +29,7 @@ block_5:
         M2C_FIELD(data_ov123_020e46c8, void **, 0x1B144) = (void *) (data_ov123_020e46c8 + 0x2C);
         temp_r1                                          = M2C_FIELD(data_ov123_020e46c8, void **, 0x1B144);
         if ((temp_r1 != NULL) && (func_0201c458(var_r5, temp_r1, 0x10000) != 0) &&
-            (func_0201c92c(arg0, M2C_FIELD(data_ov123_020e46c8, void **, 0x1B144)) != 0)) {
+            (MB_RegisterFile(arg0, M2C_FIELD(data_ov123_020e46c8, void **, 0x1B144)) != 0)) {
             var_r4 = (M2C_UNK *) 1;
         }
     }

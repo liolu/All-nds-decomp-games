@@ -4,7 +4,7 @@ void func_ov123_0207b3e4(void);
 s32 func_ov123_0208aeec(s32, u32 *, u16 *);
 void *func_ov123_020996d4(s32);
 void func_ov123_020996a0(void *);
-void *func_02021384(void *, s32, u32);
+void *memset(void *, s32, u32);
 s32 func_ov123_0207a7c4(s32, s32, s32, void *, void *, s32);
 s32 func_ov123_0207a27c(s32, s32, void *);
 void func_ov123_0207a748(s32);
@@ -56,7 +56,7 @@ s32 func_ov123_0208abd4(Sock **arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     if (s == NULL) {
         return 1;
     }
-    func_02021384(s, 0, 0x44);
+    memset(s, 0, 0x44);
     s->fd  = -1;
     s->f3c = arg3;
     s->f38 = arg2;

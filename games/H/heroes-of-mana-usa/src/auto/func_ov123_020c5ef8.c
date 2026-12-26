@@ -1,6 +1,6 @@
 /* compiler: 1.2/sp3 -O2 */
 #include "m2c.h"
-extern void func_0201f1c0(s32);
+extern void MB_DisconnectChild(s32);
 extern s32 func_0200fa98(void);
 extern void func_0200faac(s32);
 extern s32 func_0201b10c(s32, s32);
@@ -18,7 +18,7 @@ void func_ov123_020c5ef8(s32 arg0) {
         *(u16 *) (data_ov123_020e46c8 + 0xA) = *(u16 *) (data_ov123_020e46c8 + 0xA) & mask;
         *(u16 *) (data_ov123_020e46c8 + 0xC) = *(u16 *) (data_ov123_020e46c8 + 0xC) & mask;
         func_0200faac(e);
-        func_0201f1c0(arg0);
+        MB_DisconnectChild(arg0);
         return;
     }
     e                                  = func_0200fa98();

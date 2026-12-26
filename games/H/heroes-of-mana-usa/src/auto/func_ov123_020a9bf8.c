@@ -1,8 +1,8 @@
 /* compiler: 1.2/sp2p3 -thumb */
 #include "m2c.h"
 
-M2C_UNK func_0200dd0c(M2C_UNK *);                   /* extern */
-M2C_UNK func_0200de08(M2C_UNK *);           /* extern */
+M2C_UNK OS_JoinThread(M2C_UNK *);                   /* extern */
+M2C_UNK OS_WakeupThreadDirect(M2C_UNK *);           /* extern */
 s32 func_0200dd3c(M2C_UNK *);                       /* extern */
 M2C_UNK func_0200e0a4(s32);                         /* extern */
 M2C_UNK func_ov123_020a9b84();                      /* extern */
@@ -28,8 +28,8 @@ s32 func_ov123_020a9bf8(void) {
         func_0200e0a4(0x1F4);
         if (func_0200dd3c(&data_ov123_020e3148) == 0) {
             do {
-                func_0200de08(&data_ov123_020e3148);
-                func_0200dd0c(&data_ov123_020e3148);
+                OS_WakeupThreadDirect(&data_ov123_020e3148);
+                OS_JoinThread(&data_ov123_020e3148);
             } while (func_0200dd3c(&data_ov123_020e3148) == 0);
         }
         if (data_ov123_020e3040 != 0) {

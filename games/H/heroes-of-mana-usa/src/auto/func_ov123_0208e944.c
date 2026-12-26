@@ -1,7 +1,7 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-extern u8 data_02035414[];
+extern u8 __ctype_mapC[];
 extern u8 data_ov123_020dbd54[];
 
 s32 func_02024d8c(void *, void *);
@@ -25,7 +25,7 @@ s32 func_ov123_0208e944(void *arg0, void *arg1, s32 arg2) {
     if (c < 0 || c >= 0x80) {
         f = 0;
     } else {
-        f = *(u16 *) (data_02035414 + c * 2) & 8;
+        f = *(u16 *) (__ctype_mapC + c * 2) & 8;
     }
     if (f != 0) {
         goto do_call;

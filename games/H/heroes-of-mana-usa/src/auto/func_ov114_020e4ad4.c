@@ -1,8 +1,7 @@
 #include "m2c.h"
 
+M2C_UNK func_ov114_020e43c8();                      /* extern */
 M2C_UNK func_ov114_020e4654();                      /* extern */
-M2C_UNK func_ov114_020e43c8();                      /* extern */
-M2C_UNK func_ov114_020e43c8();                      /* extern */
 extern M2C_UNK data_ov114_020e6128;
 
 void func_ov114_020e4ad4(void) {

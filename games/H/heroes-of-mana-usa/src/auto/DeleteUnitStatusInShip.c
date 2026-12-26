@@ -1,7 +1,7 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 u16 *ReadShipsCompFile(int, int, int *);
-void func_0200ee40(int, int);
+void OS_FreeToHeap(int, int);
 void deleteComObjByComno(void *, int);
 void DeleteNoAnimeObjOnlyOne(int);
 void DeleteNameByNoAnimeObj(int, int);
@@ -29,7 +29,7 @@ void DeleteUnitStatusInShip(void) {
             dst++;
         }
         if (buf != 0) {
-            func_0200ee40(0, -1);
+            OS_FreeToHeap(0, -1);
         }
         DeleteNoAnimeObjOnlyOne(*(int *) (data_ov000_02051548 + 0x1EC));
         *(int *) (data_ov000_02051548 + 0x1EC) = 0;

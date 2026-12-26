@@ -19,12 +19,12 @@ typedef struct Time {
     s32 s;
 } Time;
 extern s32 func_02016554(Date *);
-extern s32 func_02016600(Time *);
+extern s32 RTC_GetTime(Time *);
 void func_ov123_020d284c(Out *out) {
     Out o;
     Date d;
     Time t;
-    if (func_02016554(&d) == 0 && func_02016600(&t) == 0) {
+    if (func_02016554(&d) == 0 && RTC_GetTime(&t) == 0) {
         o.year = d.year + 2000;
         o.mon  = d.mon;
         o.day  = d.day;

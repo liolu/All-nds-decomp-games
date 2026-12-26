@@ -1,8 +1,8 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-M2C_UNK func_02010434(u8 *, void *, M2C_UNK);         /* extern */
-u16 func_020190c4();                   /* extern */
+M2C_UNK MI_CpuCopy8(u8 *, void *, M2C_UNK);         /* extern */
+u16 WM_GetDispersionScanPeriod();                   /* extern */
 s32 func_ov123_02067800(M2C_UNK);                   /* extern */
 M2C_UNK func_ov123_02067bbc(M2C_UNK);               /* extern */
 extern u8 data_ov123_020d4e84;
@@ -22,7 +22,7 @@ void func_ov123_020678c4(u8 *arg0, u8 *arg1, M2C_UNK arg2) {
     M2C_FIELD(data_ov123_020df160, s16 *, 0x228E)   = (s16) ((s32) (1 << func_ov123_02067800(0)) >> 1);
     var_r0                                          = M2C_FIELD(data_ov123_020df160, u16 *, 0x2268);
     if (var_r0 == 0) {
-        var_r0 = func_020190c4();
+        var_r0 = WM_GetDispersionScanPeriod();
     }
     M2C_FIELD(data_ov123_020df160, u16 *, 0x2290) = var_r0;
     if ((M2C_FIELD(data_ov123_020df160, s32 *, 0x2264) & 0x300000) != 0x300000) {
@@ -32,15 +32,15 @@ void func_ov123_020678c4(u8 *arg0, u8 *arg1, M2C_UNK arg2) {
     }
     M2C_FIELD(data_ov123_020df160, s16 *, 0x2298) = var_r2;
     if (arg0 == NULL) {
-        func_02010434(&data_ov123_020d4e84, data_ov123_020df160 + 0x2292, 6);
+        MI_CpuCopy8(&data_ov123_020d4e84, data_ov123_020df160 + 0x2292, 6);
     } else {
-        func_02010434(arg0, data_ov123_020df160 + 0x2292, 6);
+        MI_CpuCopy8(arg0, data_ov123_020df160 + 0x2292, 6);
     }
     if ((var_r4 == NULL) || (var_r4 == &data_ov123_020d4e8c)) {
-        func_02010434(&data_ov123_020d4e8c, data_ov123_020df160 + 0x229C, 0x20);
+        MI_CpuCopy8(&data_ov123_020d4e8c, data_ov123_020df160 + 0x229C, 0x20);
         M2C_FIELD(data_ov123_020df160, s16 *, 0x229A) = 0;
     } else {
-        func_02010434(var_r4, data_ov123_020df160 + 0x229C, 0x20);
+        MI_CpuCopy8(var_r4, data_ov123_020df160 + 0x229C, 0x20);
         var_r1 = 0;
     loop_12:
         if (*var_r4 != 0) {

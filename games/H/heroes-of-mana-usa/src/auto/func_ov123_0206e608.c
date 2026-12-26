@@ -4,14 +4,14 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef int s32;
 typedef short s16;
-extern void func_020103a0(void *, int, int);
+extern void MI_CpuFill8(void *, int, int);
 extern void func_ov123_0206e76c(void *, int, int);
 extern u8 data_ov123_020df338[];
 
 void func_ov123_0206e608(u8 *a, u8 *b, s32 c, s32 d) {
     u8 *p = data_ov123_020df338;
     u16 t, t2;
-    func_020103a0(p, 0, 0x64);
+    MI_CpuFill8(p, 0, 0x64);
     t                   = *(u16 *) (b + 2);
     *(s16 *) (p + 0xA)  = (s16) ((t >> 8) | (t << 8));
     t                   = *(u16 *) (b + 0);

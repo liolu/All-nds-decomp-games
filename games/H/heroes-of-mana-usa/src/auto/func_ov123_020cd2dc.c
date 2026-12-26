@@ -10,8 +10,8 @@ typedef struct G {
     int *buf;
 } G;
 extern G *data_ov123_020e4780;
-extern void func_0200dd50(int);
-extern void func_0200e5c0(void *);
+extern void OS_SleepThread(int);
+extern void OS_LockMutex(void *);
 extern void func_0200e644(void *);
 extern int func_ov123_02073c80(int, void *, int);
 extern void func_ov123_02073bc4(int, int);
@@ -25,7 +25,7 @@ void func_ov123_020cd2dc(void) {
     if (!(fl & 0x100)) {
         for (;;) {
             if (!(fl & 0x20)) {
-                func_0200dd50(0);
+                OS_SleepThread(0);
             }
             fl = data_ov123_020e4780->flags;
             if (fl & 0x100) {
@@ -44,7 +44,7 @@ void func_ov123_020cd2dc(void) {
                     }
                 }
                 r7 = 0;
-                func_0200e5c0(data_ov123_020e4780->mtx);
+                OS_LockMutex(data_ov123_020e4780->mtx);
                 if (data_ov123_020e4780->fd >= 0) {
                     r7 = func_ov123_02073c80(data_ov123_020e4780->fd, r8 + r10, r9 - r10);
                 }
@@ -72,7 +72,7 @@ void func_ov123_020cd2dc(void) {
             }
         }
     }
-    func_0200e5c0(data_ov123_020e4780->mtx);
+    OS_LockMutex(data_ov123_020e4780->mtx);
     if (data_ov123_020e4780->fd >= 0) {
         func_ov123_02073bc4(data_ov123_020e4780->fd, 2);
     }

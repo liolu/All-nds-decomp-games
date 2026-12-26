@@ -1,19 +1,19 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK func_0200980c(s32);                       /* extern */
-M2C_UNK func_02009bec(s32);                /* extern */
-M2C_UNK func_0200a058(s32);               /* extern */
-M2C_UNK func_0200a238(s32);                     /* extern */
-M2C_UNK func_02009a9c(s32);                      /* extern */
-M2C_UNK func_02009cec(s32);               /* extern */
-M2C_UNK func_0200a258(s32);                    /* extern */
-M2C_UNK func_0200a370(s32);             /* extern */
-M2C_UNK func_0200a300(s32);                   /* extern */
-M2C_UNK func_0200a3f0(s32);            /* extern */
-M2C_UNK func_02009d98(s32);                      /* extern */
-M2C_UNK func_02009f70(s32);                  /* extern */
-M2C_UNK func_0201622c(M2C_UNK);                    /* extern */
+M2C_UNK GX_SetBankForBG(s32);                       /* extern */
+M2C_UNK GX_SetBankForBGExtPltt(s32);                /* extern */
+M2C_UNK GX_SetBankForClearImage(s32);               /* extern */
+M2C_UNK GX_SetBankForLCDC(s32);                     /* extern */
+M2C_UNK GX_SetBankForOBJ(s32);                      /* extern */
+M2C_UNK GX_SetBankForOBJExtPltt(s32);               /* extern */
+M2C_UNK GX_SetBankForSubBG(s32);                    /* extern */
+M2C_UNK GX_SetBankForSubBGExtPltt(s32);             /* extern */
+M2C_UNK GX_SetBankForSubOBJ(s32);                   /* extern */
+M2C_UNK GX_SetBankForSubOBJExtPltt(s32);            /* extern */
+M2C_UNK GX_SetBankForTex(s32);                      /* extern */
+M2C_UNK GX_SetBankForTexPltt(s32);                  /* extern */
+M2C_UNK PM_SetLCDPower(M2C_UNK);                    /* extern */
 M2C_UNK func_0200a66c();                            /* extern */
 M2C_UNK func_0200a680();                            /* extern */
 M2C_UNK func_0200a740();                            /* extern */
@@ -27,18 +27,18 @@ void func_ov123_020cb390(void) {
     func_0200a740();
     func_0200a754();
     func_ov123_020cb304();
-    func_0200980c(M2C_FIELD(&data_ov123_020e4738, s32 *, 0));
-    func_02009a9c(M2C_FIELD(&data_ov123_020e4738, s32 *, 4));
-    func_02009bec(M2C_FIELD(&data_ov123_020e4738, s32 *, 8));
-    func_02009cec(M2C_FIELD(&data_ov123_020e4738, s32 *, 0xC));
-    func_02009d98(M2C_FIELD(&data_ov123_020e4738, s32 *, 0x10));
-    func_02009f70(M2C_FIELD(&data_ov123_020e4738, s32 *, 0x14));
-    func_0200a058(M2C_FIELD(&data_ov123_020e4738, s32 *, 0x18));
-    func_0200a258(M2C_FIELD(&data_ov123_020e4738, s32 *, 0x1C));
-    func_0200a300(M2C_FIELD(&data_ov123_020e4738, s32 *, 0x20));
-    func_0200a370(M2C_FIELD(&data_ov123_020e4738, s32 *, 0x24));
-    func_0200a3f0(M2C_FIELD(&data_ov123_020e4738, s32 *, 0x28));
-    func_0200a238(M2C_FIELD(&data_ov123_020e4738, s32 *, 0x30));
+    GX_SetBankForBG(M2C_FIELD(&data_ov123_020e4738, s32 *, 0));
+    GX_SetBankForOBJ(M2C_FIELD(&data_ov123_020e4738, s32 *, 4));
+    GX_SetBankForBGExtPltt(M2C_FIELD(&data_ov123_020e4738, s32 *, 8));
+    GX_SetBankForOBJExtPltt(M2C_FIELD(&data_ov123_020e4738, s32 *, 0xC));
+    GX_SetBankForTex(M2C_FIELD(&data_ov123_020e4738, s32 *, 0x10));
+    GX_SetBankForTexPltt(M2C_FIELD(&data_ov123_020e4738, s32 *, 0x14));
+    GX_SetBankForClearImage(M2C_FIELD(&data_ov123_020e4738, s32 *, 0x18));
+    GX_SetBankForSubBG(M2C_FIELD(&data_ov123_020e4738, s32 *, 0x1C));
+    GX_SetBankForSubOBJ(M2C_FIELD(&data_ov123_020e4738, s32 *, 0x20));
+    GX_SetBankForSubBGExtPltt(M2C_FIELD(&data_ov123_020e4738, s32 *, 0x24));
+    GX_SetBankForSubOBJExtPltt(M2C_FIELD(&data_ov123_020e4738, s32 *, 0x28));
+    GX_SetBankForLCDC(M2C_FIELD(&data_ov123_020e4738, s32 *, 0x30));
     *(volatile s16 *) 0x04000050 = 0;
     *(volatile s16 *) 0x04001050 = 0;
     *(volatile s32 *) 0x04000010 = 0;
@@ -49,5 +49,5 @@ void func_ov123_020cb390(void) {
     *(volatile s32 *) 0x04001014 = 0;
     *(volatile s32 *) 0x04001018 = 0;
     *(volatile s32 *) 0x0400101C = 0;
-    func_0201622c(1);
+    PM_SetLCDPower(1);
 }

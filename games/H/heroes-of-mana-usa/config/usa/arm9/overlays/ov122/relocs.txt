@@ -1795,7 +1795,7 @@ from:0x0205f1f4 kind:arm_call to:0x020d3da8 module:overlay(123)
 from:0x0205f204 kind:arm_call to:0x020d3dec module:overlay(123)
 from:0x0205f24c kind:arm_call to:0x020d3ff4 module:overlay(123)
 from:0x0205f2e4 kind:arm_call to:0x020d401c module:overlay(123)
-from:0x0205f310 kind:arm_call to:0x020d42b8 module:overlays(32,123)
+from:0x0205f310 kind:arm_call to:0x020d42b8 module:overlay(123)
 from:0x0205f374 kind:arm_call to:0x020d4144 module:overlay(123)
 from:0x0205f390 kind:arm_call to:0x02010294 module:main
 from:0x0205f39c kind:arm_call to:0x020d41a4 module:overlay(123)

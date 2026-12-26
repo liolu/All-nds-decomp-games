@@ -1,8 +1,8 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-s32 func_020135fc(s32, M2C_UNK, s32);            /* extern */
-M2C_UNK func_0201361c(s32, s32, M2C_UNK);             /* extern */
+s32 FS_ReadFileAsync(s32, M2C_UNK, s32);            /* extern */
+M2C_UNK FS_SeekFile(s32, s32, M2C_UNK);             /* extern */
 
 s32 func_ov110_020e2634(void *arg0, M2C_UNK arg1, s32 arg2) {
     s32 temp_r1;
@@ -17,8 +17,8 @@ s32 func_ov110_020e2634(void *arg0, M2C_UNK arg1, s32 arg2) {
     if (var_r4 & 0x1FF) {
         var_r4 = (var_r4 & ~0x1FF) + 0x200;
     }
-    func_0201361c(M2C_FIELD(arg0, s32 *, 0xC), temp_r1, 0);
-    if (func_020135fc(M2C_FIELD(arg0, s32 *, 0xC), arg1, var_r4) == -1) {
+    FS_SeekFile(M2C_FIELD(arg0, s32 *, 0xC), temp_r1, 0);
+    if (FS_ReadFileAsync(M2C_FIELD(arg0, s32 *, 0xC), arg1, var_r4) == -1) {
         return 0;
     }
     M2C_FIELD(arg0, s32 *, 8)   = (s32) (M2C_FIELD(arg0, s32 *, 8) + arg2);

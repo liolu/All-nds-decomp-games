@@ -15,7 +15,7 @@ typedef struct H {
     s16 fB0;
 } H;
 
-s32 func_02008e90(s32, s32);
+s32 FX_Div(s32, s32);
 void func_ov116_020e2850(s32, s32, s32, s32);
 extern G data_ov116_020e7188;
 extern H data_ov116_020e7a88;
@@ -31,13 +31,13 @@ void func_ov116_020e3e94(void) {
     s32 temp_r7;
     s32 temp_r8;
 
-    a       = func_02008e90(6, data_ov116_020e7188.f9A4);
+    a       = FX_Div(6, data_ov116_020e7188.f9A4);
     fx      = (s32) (((s64) a * 0x60 + 0x800) >> 12);
     t       = (fx << 12) >> 12;
     temp_r7 = t / 8;
     temp_r8 = t % 8;
     var_r6  = 0x38;
-    b       = func_02008e90((0x60 - fx) << 12, data_ov116_020e7188.f9A4 - 6);
+    b       = FX_Div((0x60 - fx) << 12, data_ov116_020e7188.f9A4 - 6);
     temp_r1 = data_ov116_020e7188.b21;
     if (temp_r1 != 0) {
         var_r6 += data_ov116_020e7a88.fB0;

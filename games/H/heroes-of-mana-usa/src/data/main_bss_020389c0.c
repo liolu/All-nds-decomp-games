@@ -2,8 +2,8 @@
 #include "m2c.h"
 
 u32 data_020389c0[1];
-u32 data_020389c4[7];
-u32 data_020389e0[9];
-u32 data_02038a04[15];
-u32 data_02038a40[160];
-u32 data_02038cc0[840];
+u32 sSndMutex[7];
+u32 sFreeList[9];
+u32 sWaitingCommandListQueue[15];
+u32 sSharedWork[160];
+u32 sCommandArray[840];

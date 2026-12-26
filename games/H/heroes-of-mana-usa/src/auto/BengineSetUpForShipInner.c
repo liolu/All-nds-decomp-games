@@ -22,17 +22,17 @@ typedef struct T {
 } T;
 extern H *data_ov109_020ea320;
 extern T *data_0203673c;
-extern void func_0200a258(s32);
-extern void func_0200a300(s32);
+extern void GX_SetBankForSubBG(s32);
+extern void GX_SetBankForSubOBJ(s32);
 extern void func_020096b0(s32);
 extern void *ReadShipsFile(s32, s32, s32 *);
 extern void *ReadShipsCompFile(s32, s32, s32 *);
-extern void func_0200e798(void);
-extern void func_0200b780(void *, s32, s32);
+extern void DC_FlushAll(void);
+extern void GXS_LoadBGPltt(void *, s32, s32);
 extern void func_0200bce4(void *, s32, s32);
 extern void func_0200bc24(void *, s32, s32);
-extern void func_0200ee40(s32, s32, void *);
-extern void func_02010294(void *, void *, s32);
+extern void OS_FreeToHeap(s32, s32, void *);
+extern void MIi_CpuCopy16(void *, void *, s32);
 
 void BengineSetUpForShipInner(void) {
     s32 spc;
@@ -40,10 +40,10 @@ void BengineSetUpForShipInner(void) {
     s32 sp4;
     s32 sp0;
     void *r4;
-    func_0200a258(0);
-    func_0200a300(0);
-    func_0200a258(4);
-    func_0200a300(8);
+    GX_SetBankForSubBG(0);
+    GX_SetBankForSubOBJ(0);
+    GX_SetBankForSubBG(4);
+    GX_SetBankForSubOBJ(8);
     *(volatile s32 *) 0x04001000 = (*(volatile s32 *) 0x04001000 & 0xFFCFFFEF) | 0x200010;
     func_020096b0(0);
     *(volatile u16 *) 0x04001050 = 0;
@@ -54,10 +54,10 @@ void BengineSetUpForShipInner(void) {
     } else {
         r4 = ReadShipsFile(0, 3, &spc);
     }
-    func_0200e798();
-    func_0200b780(r4, 0, spc);
+    DC_FlushAll();
+    GXS_LoadBGPltt(r4, 0, spc);
     if (r4 != 0) {
-        func_0200ee40(0, -1, r4);
+        OS_FreeToHeap(0, -1, r4);
     }
     *(volatile u16 *) 0x04001008 = (*(volatile u16 *) 0x04001008 & 0x43) | 4;
     *(volatile u16 *) 0x04001008 = *(volatile u16 *) 0x04001008 & ~3;
@@ -66,10 +66,10 @@ void BengineSetUpForShipInner(void) {
     } else {
         r4 = ReadShipsCompFile(1, 2, &sp8);
     }
-    func_0200e798();
+    DC_FlushAll();
     func_0200bce4(r4, 0, sp8);
     if (r4 != 0) {
-        func_0200ee40(0, -1, r4);
+        OS_FreeToHeap(0, -1, r4);
     }
     if (data_0203673c->f28[data_ov109_020ea320->idx].bit) {
         r4 = ReadShipsCompFile(2, 0xb, &sp4);
@@ -77,9 +77,9 @@ void BengineSetUpForShipInner(void) {
         r4 = ReadShipsCompFile(2, 8, &sp4);
     }
     data_ov109_020ea320->f356_0 = 1;
-    func_02010294(r4, data_ov109_020ea320->f358, 0x800);
+    MIi_CpuCopy16(r4, data_ov109_020ea320->f358, 0x800);
     if (r4 != 0) {
-        func_0200ee40(0, -1, r4);
+        OS_FreeToHeap(0, -1, r4);
     }
     *(volatile u16 *) 0x0400100E = (*(volatile u16 *) 0x0400100E & 0x43) | 0x204;
     *(volatile u16 *) 0x0400100E = (*(volatile u16 *) 0x0400100E & ~3) | 3;
@@ -88,10 +88,10 @@ void BengineSetUpForShipInner(void) {
     } else {
         r4 = ReadShipsCompFile(2, 7, &sp0);
     }
-    func_0200e798();
+    DC_FlushAll();
     func_0200bc24(r4, 0, sp0);
     if (r4 != 0) {
-        func_0200ee40(0, -1, r4);
+        OS_FreeToHeap(0, -1, r4);
     }
     *(volatile s32 *) 0x04001000 = (*(volatile s32 *) 0x04001000 & ~0x1F00) | 0x1900;
     *(volatile u16 *) 0x04001050 = 0;

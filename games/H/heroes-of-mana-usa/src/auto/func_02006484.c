@@ -1,13 +1,13 @@
-/* compiler: 1.2/sp3 */
+/* compiler: 1.2/sp3  */
 #include "m2c.h"
 
-void *func_020051c0(s32);                    /* extern */
+void *NNS_SndArcGetSeqInfo(s32);                    /* extern */
 s32 func_02006300(M2C_UNK, u8, u16, u8, void *, s32); /* extern */
 
 s32 func_02006484(M2C_UNK arg0, s32 arg1) {
     void *temp_r0;
 
-    temp_r0 = func_020051c0(arg1);
+    temp_r0 = NNS_SndArcGetSeqInfo(arg1);
     if (temp_r0 == NULL) {
         return 0;
     }

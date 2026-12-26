@@ -27,8 +27,8 @@ extern S1 *data_ov000_02051548;
 extern S2 data_ov121_020f6d40;
 
 void func_ov121_020ec75c(void);
-void func_02015278(void);
-s32 func_02015358(TPData *);
+void TP_RequestSamplingAsync(void);
+s32 TP_WaitCalibratedResult(TPData *);
 s32 func_ov121_020ead58(s32, s32, s32, s32, s32, s32);
 void func_020037e8(s32);
 void func_ov121_020f2bcc(s32, s32, s32, s32, s32, s32, s32);
@@ -50,8 +50,8 @@ s32 func_ov121_020f2c34(s32 arg) {
             }
         }
         do {
-            func_02015278();
-        } while (func_02015358(&tp) != 0);
+            TP_RequestSamplingAsync();
+        } while (TP_WaitCalibratedResult(&tp) != 0);
         if (tp.touch == 1) {
             if (tp.valid == 0) {
                 if (r6 == 0) {

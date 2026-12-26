@@ -1,8 +1,8 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
-extern void func_020103a0(void *, s32, s32);
+extern void MI_CpuFill8(void *, s32, s32);
 void func_ov123_02078938(u16 *arg0, u8 *arg1, s32 arg2, s32 arg3) {
-    func_020103a0(arg0, 0, arg3 * 2);
+    MI_CpuFill8(arg0, 0, arg3 * 2);
     arg1 += arg2 - 1;
     while (arg2 > 1) {
         arg2 -= 2;

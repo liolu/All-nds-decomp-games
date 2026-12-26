@@ -3,12 +3,12 @@
 
 M2C_UNK func_ov123_0206d058(void *);                /* extern */
 M2C_UNK func_ov123_02074144(void *);                /* extern */
-extern M2C_UNK data_02038660;
+extern M2C_UNK OSi_ThreadInfo;
 
 void func_ov123_0206d014(void) {
     void *temp_r4;
 
-    temp_r4 = M2C_FIELD(M2C_FIELD(&data_02038660, void **, 4), void **, 0xA4);
+    temp_r4 = M2C_FIELD(M2C_FIELD(&OSi_ThreadInfo, void **, 4), void **, 0xA4);
     if (temp_r4 == NULL) {
         return;
     }

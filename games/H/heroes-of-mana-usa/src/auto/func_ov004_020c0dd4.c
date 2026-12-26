@@ -21,8 +21,8 @@ typedef struct {
     u32 b : 1;
 } BF;
 void func_0200fb08(void);
-void func_0200c3b8(void);
-void func_0200c458(void);
+void GX_BeginLoadTexPltt(void);
+void GX_EndLoadTexPltt(void);
 Obj *func_0202f3f8(s32);
 Obj *func_ov004_020bbab0(Obj *, s32);
 u8 *func_ov004_020c0ec8(T *, s32);
@@ -42,12 +42,12 @@ void func_ov004_020c0dd4(T *t) {
     if ((s32) * (volatile u16 *) 0x04000006 < 0xBF || (s32) * (volatile u16 *) 0x04000006 > 0xD5) {
         func_0200fb08();
     }
-    func_0200c3b8();
+    GX_BeginLoadTexPltt();
     r0 = func_ov004_020c0ec8(t, 0x20);
     for (i = 0; i < 0x10; i++) {
         t->pal[i] = ((u16 *) (r0 + data_ov003_020b0cf0[t->idx].f))[i];
     }
-    func_0200c458();
+    GX_EndLoadTexPltt();
     o = func_0202f3f8(0x1C);
     if (o != NULL) {
         o = func_ov004_020bbab0(o, -1);

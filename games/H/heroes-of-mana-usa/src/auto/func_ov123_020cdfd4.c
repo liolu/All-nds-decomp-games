@@ -9,7 +9,7 @@ typedef struct G {
     u8 pad[8];
     Q *q;
 } G;
-void func_0200e5c0(void *);
+void OS_LockMutex(void *);
 void func_0200e644(void *);
 extern G data_ov123_020e4784;
 
@@ -19,7 +19,7 @@ void func_ov123_020cdfd4(void *arg) {
     }
     if (arg != 0) {
         void (*f)(void *);
-        func_0200e5c0((u8 *) data_ov123_020e4784.q + 0x12C + 0xC00);
+        OS_LockMutex((u8 *) data_ov123_020e4784.q + 0x12C + 0xC00);
         data_ov123_020e4784.q->f = 0;
         func_0200e644((u8 *) data_ov123_020e4784.q + 0x12C + 0xC00);
         f = data_ov123_020e4784.q->cb;
@@ -28,7 +28,7 @@ void func_ov123_020cdfd4(void *arg) {
             f(arg);
         }
     } else {
-        func_0200e5c0((u8 *) data_ov123_020e4784.q + 0x12C + 0xC00);
+        OS_LockMutex((u8 *) data_ov123_020e4784.q + 0x12C + 0xC00);
         data_ov123_020e4784.q->f = 1;
         func_0200e644((u8 *) data_ov123_020e4784.q + 0x12C + 0xC00);
     }

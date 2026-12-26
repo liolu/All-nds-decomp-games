@@ -11,7 +11,7 @@ typedef struct Bf {
 } Bf;
 extern u8 data_ov123_020d8270[];
 O *func_ov123_020c35d4(void);
-void func_020102c4(void *, void *, s32);
+void MIi_CpuCopy32(void *, void *, s32);
 void func_ov123_020b2398(s32, s32 *);
 s32 func_ov123_02091824(Bf *);
 void func_0200fddc(void);
@@ -23,7 +23,7 @@ void func_ov123_020c06dc(void) {
     s32 mode;
     Bf bf;
     O *o = func_ov123_020c35d4();
-    func_020102c4(data_ov123_020d8270, &bf, 12);
+    MIi_CpuCopy32(data_ov123_020d8270, &bf, 12);
     func_ov123_020b2398(0, &mode);
     if (mode == 2) {
         bf.x = 4;

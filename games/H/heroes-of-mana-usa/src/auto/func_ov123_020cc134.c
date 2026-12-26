@@ -1,3 +1,4 @@
+/* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
 typedef struct G {
@@ -16,8 +17,8 @@ typedef struct H {
     u32 f10;
     u8 data[1];
 } H;
-void func_02010434(s32, void *, u32);
-void func_0200e5c0(void *);
+void MI_CpuCopy8(s32, void *, u32);
+void OS_LockMutex(void *);
 void func_0200e644(void *);
 void func_ov123_020cc51c();
 extern G *data_ov123_020e4770;
@@ -37,7 +38,7 @@ void func_ov123_020cc134(s32 arg0) {
         func_ov123_020cc51c();
         return;
     }
-    func_0200e5c0(data_ov123_020e4770->mutex);
+    OS_LockMutex(data_ov123_020e4770->mutex);
     end = data_ov123_020e4770->end;
     pos = data_ov123_020e4770->pos;
     if (end > pos) {
@@ -59,7 +60,7 @@ void func_ov123_020cc134(s32 arg0) {
         data_ov123_020e4774->fc  = flag;
         data_ov123_020e4774->f10 = n;
         if (base != 0) {
-            func_02010434(base + pos, data_ov123_020e4774->data, n);
+            MI_CpuCopy8(base + pos, data_ov123_020e4774->data, n);
         }
         data_ov123_020e4770->pos = data_ov123_020e4770->pos + n;
         func_ov123_020cc51c();

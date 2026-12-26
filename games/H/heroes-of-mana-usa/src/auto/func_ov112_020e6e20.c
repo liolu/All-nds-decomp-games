@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-M2C_UNK func_020102dc(M2C_UNK, s32, M2C_UNK);    /* extern */
-M2C_UNK func_02010294(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK MIi_CpuClearFast(M2C_UNK, s32, M2C_UNK);    /* extern */
+M2C_UNK MIi_CpuCopy16(s32, s32, M2C_UNK);           /* extern */
 s32 func_0200a7b8();                                /* extern */
 s32 func_0200a80c();                                /* extern */
 M2C_UNK func_ov112_020e72ac(M2C_UNK);               /* extern */
@@ -23,8 +23,8 @@ void func_ov112_020e6e20(void) {
     s32 i;
     u8 *p;
 
-    func_02010294(M2C_FIELD(&data_ov112_020ec568, s32 *, 0x444), func_0200a80c(), 0x800);
-    func_020102dc(0, func_0200a7b8(), 0x800);
+    MIi_CpuCopy16(M2C_FIELD(&data_ov112_020ec568, s32 *, 0x444), func_0200a80c(), 0x800);
+    MIi_CpuClearFast(0, func_0200a7b8(), 0x800);
     data_ov112_020ec568.b = 0;
     data_ov112_020ec568.c = 0;
     data_ov112_020ec568.e = 0;

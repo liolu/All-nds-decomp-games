@@ -123,7 +123,7 @@ void func_ov117_020e54f0(s32, s32, s32, s32);
 void func_ov117_020ecf70(u32, s32, s32, s32, s32, s32, s32);
 s32 func_ov117_020e5d90(s32);
 s32 func_ov117_020e5c68(s32, void *);
-void func_02010294(const void *, void *, u32);
+void MIi_CpuCopy16(const void *, void *, u32);
 void func_ov117_020e53bc(s32, s32, s32, s32, s32, s32, s32, s32);
 void func_ov117_020e4f88(s32, s32);
 
@@ -218,7 +218,7 @@ void func_ov117_020e956c(void) {
         func_ov117_020e4ff8(0x84, 0x30, 0x47, 1);
         for (i = 0; i < 16; i++) {
             if (data_ov117_020f23c0.cn418 != 0) {
-                func_02010294(&data_ov117_020f27d4[i], &data_ov117_020f23d4[data_ov117_020f23c0.lo], 8);
+                MIi_CpuCopy16(&data_ov117_020f27d4[i], &data_ov117_020f23d4[data_ov117_020f23c0.lo], 8);
                 data_ov117_020f2e70.n++;
             }
         }

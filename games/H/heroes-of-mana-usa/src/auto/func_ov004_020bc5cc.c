@@ -5,7 +5,7 @@ typedef struct {
 } W;
 extern void func_ov004_020b90c0(int *, W);
 extern void func_ov004_020b8f30(int *, W);
-extern void func_0200b6b4(int, int);
+extern void G3_RotY(int, int);
 void func_ov004_020bc5cc(int u, W w, ...) {
     int s[4];
     if (w.v == 0) {
@@ -15,5 +15,5 @@ void func_ov004_020bc5cc(int u, W w, ...) {
     s[0] = s[2];
     func_ov004_020b8f30(&s[3], w);
     s[1] = s[3];
-    func_0200b6b4(s[3] >> 4, s[0] >> 4);
+    G3_RotY(s[3] >> 4, s[0] >> 4);
 }

@@ -9,7 +9,7 @@ typedef struct {
     s8 b73;
 } O;
 
-void func_0200e5c0(void *);
+void OS_LockMutex(void *);
 void func_0200e644(void *);
 s32 func_0200e6dc(void *);
 s32 func_ov123_02072758(O *, s32, s32, s32, s32, s32);
@@ -55,7 +55,7 @@ s32 func_ov123_02072870(O *o, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
         }
         ip = 0;
     } else {
-        func_0200e5c0(lk + 0xe0);
+        OS_LockMutex(lk + 0xe0);
         ip = 1;
     }
     r = func_ov123_02072758(o, a1, a2, a3, a4, ip);

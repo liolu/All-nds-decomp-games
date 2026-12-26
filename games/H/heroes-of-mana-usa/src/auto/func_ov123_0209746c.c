@@ -23,7 +23,7 @@ typedef struct {
 
 extern u8 data_ov123_020dc374[];
 extern u8 data_ov123_020dc38c[];
-void func_020103a0(void *, s32, s32);
+void MI_CpuFill8(void *, s32, s32);
 s32 func_ov123_02096644(void *, s32);
 s32 func_ov123_020968ac(void *, void *, s32);
 s32 func_ov123_02096be4(void *);
@@ -32,7 +32,7 @@ s32 func_ov123_0209746c(C *a, S28 *b) {
     s32 (*fn)(void *, s32);
 
     fn = (s32(*)(void *, s32)) b->w[3];
-    func_020103a0(a, 0, 0x1c14);
+    MI_CpuFill8(a, 0, 0x1c14);
     a->m0  = -1;
     a->m1  = -1;
     a->cfg = *b;

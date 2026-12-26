@@ -2,8 +2,8 @@
 
 extern s32 data_ov112_020eed90;
 void func_ov112_020e287c(void);
-void func_02015278(void);
-s32 func_02015358(u16 *);
+void TP_RequestSamplingAsync(void);
+s32 TP_WaitCalibratedResult(u16 *);
 void func_020037e8(s32);
 
 void func_ov112_020e2a2c(s32 arg0) {
@@ -17,8 +17,8 @@ void func_ov112_020e2a2c(s32 arg0) {
             return;
         }
         do {
-            func_02015278();
-        } while (func_02015358(res) != 0);
+            TP_RequestSamplingAsync();
+        } while (TP_WaitCalibratedResult(res) != 0);
         if (res[2] != 1) {
             break;
         }
@@ -34,8 +34,8 @@ void func_ov112_020e2a2c(s32 arg0) {
             return;
         }
         do {
-            func_02015278();
-        } while (func_02015358(res) != 0);
+            TP_RequestSamplingAsync();
+        } while (TP_WaitCalibratedResult(res) != 0);
         if (res[2] == 1 && res[3] == 0) {
             func_020037e8(0x66);
             return;

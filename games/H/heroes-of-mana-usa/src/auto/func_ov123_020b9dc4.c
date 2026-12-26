@@ -11,7 +11,7 @@ typedef struct D {
     u8 idx;
 } D;
 extern D *data_ov123_020e463c;
-void func_02010434(void *, void *, s32);
+void MI_CpuCopy8(void *, void *, s32);
 s32 func_02026c4c(void *);
 
 s32 func_ov123_020b9dc4(s32 a) {
@@ -25,7 +25,7 @@ s32 func_ov123_020b9dc4(s32 a) {
     if (f != 0 && f != 0x20) {
         return 1;
     }
-    func_02010434(e, buf, 3);
+    MI_CpuCopy8(e, buf, 3);
     buf[3] = 0;
     i      = 0;
     q      = buf;

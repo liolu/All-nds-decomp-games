@@ -15,7 +15,7 @@ extern s32 func_ov114_020e2fc0(void);
 extern void func_ov114_020e2f38(void);
 extern void func_ov114_020e1748(void);
 extern void *func_0200a80c(void);
-extern void func_02010294(s32, void *, s32);
+extern void MIi_CpuCopy16(s32, void *, s32);
 extern void func_ov114_020e30f0(s32, s32, s32, s32, s32, s32);
 extern void func_ov114_020e4a88(void);
 extern void func_ov114_020e4ad4(void);
@@ -31,7 +31,7 @@ void func_ov114_020e14e0(s32 a) {
     }
     func_ov114_020e2f38();
     func_ov114_020e1748();
-    func_02010294(data_ov114_020e6128->f530, func_0200a80c(), 0x800);
+    MIi_CpuCopy16(data_ov114_020e6128->f530, func_0200a80c(), 0x800);
     if (a != 0) {
         if (a == 1) {
             v = 0x3d;

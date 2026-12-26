@@ -1,13 +1,8 @@
 #include "m2c.h"
 
-M2C_UNK func_0200a470(M2C_UNK *);
-
-extern M2C_UNK data_02038590;
-
+M2C_UNK resetBankForX_(M2C_UNK *);
 extern M2C_UNK data_02038594;
 
-extern M2C_UNK data_0203858a;
-
 void func_0200a528(void) {
-    func_0200a470(&data_02038594);
+    resetBankForX_(&data_02038594);
 }

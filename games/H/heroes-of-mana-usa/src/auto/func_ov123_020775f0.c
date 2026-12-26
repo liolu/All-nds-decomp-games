@@ -1,7 +1,7 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-void func_02010434(void *, void *, s32);
+void MI_CpuCopy8(void *, void *, s32);
 u64 func_0200f510(void);
 s32 func_0200fa98(void);
 void func_0200faac(s32);
@@ -42,8 +42,8 @@ void func_ov123_020775f0(u8 *arg0, s32 arg1, s32 arg2) {
             }
         }
     }
-    func_02010434(arg0 + 0x74, best, 0x20);
-    func_02010434(arg0, best + 0x20, 0x30);
+    MI_CpuCopy8(arg0 + 0x74, best, 0x20);
+    MI_CpuCopy8(arg0, best + 0x20, 0x30);
     *(u32 *) (best + 0x50) = now;
     best[0x5A]             = 1;
     *(s32 *) (best + 0x54) = arg1;

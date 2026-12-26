@@ -14,7 +14,7 @@ typedef struct D {
 } D;
 extern D data_ov119_020f2238;
 
-void func_02010294(u32, u32, s32);
+void MIi_CpuCopy16(u32, u32, s32);
 u32 func_0200aa50(void);
 void func_ov119_020ea778(s32, s32);
 
@@ -30,7 +30,7 @@ void func_ov119_020f0590(void) {
     }
     r6 = data_ov119_020f2238.v438 >> 3;
     q  = func_0200aa50() + ((u32) (r6 << 27) >> 17);
-    func_02010294(data_ov119_020f2238.base + (u16) (r6 << 10), q, 0x400);
+    MIi_CpuCopy16(data_ov119_020f2238.base + (u16) (r6 << 10), q, 0x400);
     i = 0;
     if (n <= 0) {
         return;

@@ -22,7 +22,7 @@ typedef struct Thr {
     s32 w0;
     s32 w1;
 } Thr;
-extern Thr data_02038660;
+extern Thr OSi_ThreadInfo;
 extern u16 data_ov123_020df1b0;
 s32 func_ov123_0207039c(s32, s32, s32);
 s32 func_ov123_02070380(s32);
@@ -32,7 +32,7 @@ void func_ov123_0206f414(s32 a, s32 b, Obj *o) {
     u16 id;
     s32 x;
     p->h0 = 8;
-    p->h4 = data_02038660.w1;
+    p->h4 = OSi_ThreadInfo.w1;
     p->h2 = 0;
     id    = data_ov123_020df1b0;
     o->ha = id;

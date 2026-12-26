@@ -18,7 +18,7 @@ s32 func_ov123_0207b87c(s32 *a0, s32 a1, u8 *a2) {
         return 2;
     }
     if (obj[0x108 / 4] != 0) {
-        func_02021384(a2, 0, 0x210);
+        memset(a2, 0, 0x210);
         return 0;
     }
     if (a2 == NULL) {

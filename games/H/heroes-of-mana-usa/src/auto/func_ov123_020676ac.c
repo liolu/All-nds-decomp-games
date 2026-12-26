@@ -11,7 +11,7 @@ extern S *data_ov123_020df160;
 extern s32 func_0200fa98(void);
 extern void func_0200faac(s32);
 extern void func_0200f8b4(void *);
-extern void func_0200f7d8(void *, s32, s32, void *, s32);
+extern void OS_SetAlarm(void *, s32, s32, void *, s32);
 extern void func_ov123_02067614(void);
 
 void func_ov123_020676ac(s32 a) {
@@ -23,7 +23,7 @@ void func_ov123_020676ac(s32 a) {
         data_ov123_020df160->st = a;
     }
     if (a == 9) {
-        func_0200f7d8(data_ov123_020df160->alarm, 0x022F5341, 0, func_ov123_02067614, 0);
+        OS_SetAlarm(data_ov123_020df160->alarm, 0x022F5341, 0, func_ov123_02067614, 0);
     }
     func_0200faac(irq);
 }

@@ -1,7 +1,7 @@
 /* compiler: 1.2/sp2p3 -thumb */
 #include "m2c.h"
-void func_0200f69c(void *);
-void func_0200f7d8(void *, s32, s32, void *, s32);
+void OS_CreateAlarm(void *);
+void OS_SetAlarm(void *, s32, s32, void *, s32);
 void func_0200e0a4(s32);
 void func_0200f8b4(void *);
 s32 func_ov123_020736c0(void *);
@@ -32,8 +32,8 @@ s32 func_ov123_020acdac(void) {
     if (func_ov123_020ad250(obj, 0, 0x30000) == 0) {
         return -2;
     }
-    func_0200f69c(alarm);
-    func_0200f7d8(alarm, 0x3FEC42, 0, func_ov123_020ad028, 0x12);
+    OS_CreateAlarm(alarm);
+    OS_SetAlarm(alarm, 0x3FEC42, 0, func_ov123_020ad028, 0x12);
     zero = 0;
     do {
         if (func_ov123_020a9e9c() >= data_ov123_020dd55c) {

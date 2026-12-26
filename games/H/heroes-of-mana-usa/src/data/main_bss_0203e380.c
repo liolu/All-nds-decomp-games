@@ -2,4 +2,3 @@
 #include "m2c.h"
 
 u32 data_0203e380[6];
-u32 data_0203e398[3218];

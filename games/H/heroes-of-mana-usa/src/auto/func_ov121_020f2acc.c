@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK func_02010294(s32, s32, s32);
+M2C_UNK MIi_CpuCopy16(s32, s32, s32);
 s32 func_0200a80c();
 
 void func_ov121_020f2acc(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
@@ -19,7 +19,7 @@ void func_ov121_020f2acc(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 a
         return;
     }
     do {
-        func_02010294(var_r7, var_r8, arg2 * 2);
+        MIi_CpuCopy16(var_r7, var_r8, arg2 * 2);
         var_r6 += 1;
         var_r7 += 0x40;
         var_r8 += 0x40;

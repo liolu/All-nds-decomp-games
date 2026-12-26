@@ -1,4 +1,4 @@
-/* compiler: 1.2/sp2p3 */
+/* compiler: 1.2/sp2p3  */
 #include "m2c.h"
 
 void func_02004448(void **arg0, s16 arg1) {

@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK func_0200ee40(M2C_UNK, M2C_UNK, s32);       /* extern */
+M2C_UNK OS_FreeToHeap(M2C_UNK, M2C_UNK, s32);       /* extern */
 s32 func_0200fa98();                                /* extern */
 M2C_UNK func_0200faac(s32);                         /* extern */
 
@@ -11,6 +11,6 @@ void func_ov123_020d29b8(void *arg0, s32 arg1) {
         return;
     }
     temp_r4 = func_0200fa98();
-    func_0200ee40(0, -1, arg1);
+    OS_FreeToHeap(0, -1, arg1);
     func_0200faac(temp_r4);
 }

@@ -1,7 +1,7 @@
 /* compiler: 1.2/sp3 */
 /* near start: 5 diffs with profile "1.2/sp3" */
 #include "m2c.h"
-s32 func_0201a12c(void *, s32, s32, s32, s32);
+s32 WM_StartDataSharing(void *, s32, s32, s32, s32);
 s32 func_ov123_020c7128(void);
 void func_ov123_020c7718();
 void func_ov123_020c7738(s32);
@@ -42,7 +42,7 @@ void func_ov123_020c7170(u16 *arg0) {
                     return;
                 }
             } else if (st == 4) {
-                if (func_0201a12c(data_ov123_020e46e8 + 0x13E0, 0xD, 7, 0x44, 1) != 0) {
+                if (WM_StartDataSharing(data_ov123_020e46e8 + 0x13E0, 0xD, 7, 0x44, 1) != 0) {
                     func_ov123_020c7718();
                     func_ov123_020c7738(9);
                     return;

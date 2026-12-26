@@ -6,12 +6,12 @@ typedef struct {
     u32 a : 16;
     u32 b : 1;
     u32 r : 15;
-} B_data_ov120_020f46dc;
+} B_data_ov120_020f46bc;
 typedef struct {
     u8 pad[2580];
-    B_data_ov120_020f46dc f;
-} D_data_ov120_020f46dc;
-extern D_data_ov120_020f46dc data_ov120_020f46bc;
+    B_data_ov120_020f46bc f;
+} D_data_ov120_020f46bc;
+extern D_data_ov120_020f46bc data_ov120_020f46bc;
 
 s32 func_ov120_020eb478(void) {
     *(u16 *) 0x04000304           = (u16) ((data_ov120_020f46bc.f.b << 15) | (*(u16 *) 0x04000304 & ~0x8000));

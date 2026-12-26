@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK func_020158c8(M2C_UNK);                       /* extern */
+M2C_UNK TP_WaitBusy(M2C_UNK);                       /* extern */
 M2C_UNK func_0200fddc();                            /* extern */
 s32 func_0201509c(M2C_UNK *);                       /* extern */
 M2C_UNK func_02015130(M2C_UNK *);                   /* extern */
@@ -19,7 +19,7 @@ void func_ov123_020cac00(void) {
     }
     func_02015130(sp0);
     func_02015374(0, 4, data_ov123_020e4714, 5);
-    func_020158c8(2);
+    TP_WaitBusy(2);
     if (func_020158e0(2) != 0) {
         func_0200fddc();
     }

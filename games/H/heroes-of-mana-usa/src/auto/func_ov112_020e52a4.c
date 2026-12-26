@@ -33,11 +33,11 @@ typedef struct S3 {
 s32 func_ov112_020e1c78(void);
 void func_ov112_020e2810(s32, s32, s32);
 void func_ov112_020e520c(void);
-void func_0200acf4(void *, s32, s32);
-void func_020096cc(void *, s32);
-void *func_0200a8e4(void);
-void *func_0200a860(void);
-void func_02010294(void *, void *, s32);
+void G2x_SetBlendBrightness_(void *, s32, s32);
+void GXx_SetMasterBrightness_(void *, s32);
+void *G2S_GetBG2ScrPtr(void);
+void *G2_GetBG2ScrPtr(void);
+void MIi_CpuCopy16(void *, void *, s32);
 void func_ov112_020e17a4(s32, s32, s32, s32, s32);
 void func_ov112_020e4540(s32, s32, s32, s32, s32);
 void func_ov112_020e4418(s32, s32, s32, s32, s32);
@@ -73,10 +73,10 @@ void func_ov112_020e52a4(s32 arg0, u32 arg1) {
     func_ov112_020e2810(-6, 2, 2);
     func_ov112_020e520c();
     *(s16 *) 0x4001050 = 0;
-    func_0200acf4((void *) 0x4001050, 0x1b, -6);
-    func_020096cc((void *) 0x400106c, 0);
+    G2x_SetBlendBrightness_((void *) 0x4001050, 0x1b, -6);
+    GXx_SetMasterBrightness_((void *) 0x400106c, 0);
     *(u32 *) 0x4001000 = (*(u32 *) 0x4001000 & ~0x1f00) | 0x1b00;
-    func_02010294(data_ov112_020ec568.f44c, (u8 *) func_0200a8e4() + 0x800, 0x800);
+    MIi_CpuCopy16(data_ov112_020ec568.f44c, (u8 *) G2S_GetBG2ScrPtr() + 0x800, 0x800);
     func_ov112_020e17a4(1, 1, 1, 0, 3);
     data_ov112_020ec568.f4 = 0x300;
     switch (arg1) {
@@ -109,14 +109,14 @@ void func_ov112_020e52a4(s32 arg0, u32 arg1) {
     *(u32 *) 0x4001000 = (*(u32 *) 0x4001000 & ~0x1f00) | 0x1f00;
     func_ov112_020e2a2c(0);
     func_ov112_020e520c();
-    func_020096cc((void *) 0x400106c, -6);
-    func_0200acf4((void *) 0x4001050, 0x1b, 0);
+    GXx_SetMasterBrightness_((void *) 0x400106c, -6);
+    G2x_SetBlendBrightness_((void *) 0x4001050, 0x1b, 0);
     func_0200acd8((void *) 0x4001050, 4, 8, 9, 0xe);
     func_ov112_020e17a4(1, 0, 1, 2, 3);
     *(u32 *) 0x4001000 = (*(u32 *) 0x4001000 & ~0x1f00) | 0x1f00;
     {
-        u8 *q = func_0200a8e4();
-        func_02010294(func_0200a860(), q + 0x800, 0x800);
+        u8 *q = G2S_GetBG2ScrPtr();
+        MIi_CpuCopy16(G2_GetBG2ScrPtr(), q + 0x800, 0x800);
     }
     func_ov112_020e276c(-6, 2, 2);
     data_ov112_020ec568.b483 = 0xb;

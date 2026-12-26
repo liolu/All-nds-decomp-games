@@ -5,8 +5,8 @@ typedef struct {
     u32 end;
     u8 pad2[0x1C];
 } F;
-s32 func_02013470(F *, s32);
-void func_0201056c(u32 *, u32 *);
+s32 FS_OpenFile(F *, s32);
+void MI_UncompressLZ8(u32 *, u32 *);
 void func_0200fddc(void);
 void func_02013190(F *);
 s32 func_020134b8(F *);
@@ -28,7 +28,7 @@ u32 *func_ov123_020c887c(s32 arg0, u32 *arg1, s32 arg2) {
 
     func_ov123_020c9410(*(s32 *) (data_ov123_020e46f0 + 0x84));
     func_02013190(&sp4);
-    if (func_02013470(&sp4, arg0) == 0) {
+    if (FS_OpenFile(&sp4, arg0) == 0) {
         func_0200fddc();
     }
     r7 = sp4.end - sp4.start;
@@ -51,7 +51,7 @@ u32 *func_ov123_020c887c(s32 arg0, u32 *arg1, s32 arg2) {
         *arg1 = r0b;
     }
     r0 = func_ov123_020ca510(r0b, arg2);
-    func_0201056c(sp0, r0);
+    MI_UncompressLZ8(sp0, r0);
     func_ov123_020ca49c(&sp0);
     return r0;
 }

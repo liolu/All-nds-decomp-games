@@ -43,12 +43,12 @@ void func_ov123_02099778(s32, s32, s32);
 s32 func_ov123_02094630(s32);
 void func_ov123_0209ba14(char *, char *, void *, s32);
 u64 func_0200f510(void);
-u64 func_0202d410(u64, u64);
+u64 _ll_udiv(u64, u64);
 void func_ov123_0209bce0(s32, s32);
 s32 func_ov123_02099d64(u16 *);
 void func_ov123_02095928(Msg *, s32);
-void func_020103a0(void *, s32, s32);
-void func_02010434(void *, void *, s32);
+void MI_CpuFill8(void *, s32, s32);
+void MI_CpuCopy8(void *, void *, s32);
 
 void func_ov123_0209b618(void) {
     if (func_ov123_020956e8() == 0x15) {
@@ -69,7 +69,7 @@ void func_ov123_0209b618(void) {
     if (func_ov123_020956e8() == 0) {
         return;
     }
-    if (func_0202d410((func_0200f510() - data_ov123_020e18b4->t28) << 6, 0x82EA) > 0x2710) {
+    if (_ll_udiv((func_0200f510() - data_ov123_020e18b4->t28) << 6, 0x82EA) > 0x2710) {
         Rec r2;
         func_ov123_02095654(&r2);
         func_ov123_02095778();
@@ -81,8 +81,8 @@ void func_ov123_0209b618(void) {
     {
         Msg m;
         func_ov123_02095778();
-        func_020103a0(&m, 0, 0x48);
-        func_02010434(data_ov123_020e18b4->p10, &m, func_ov123_02099d64(data_ov123_020e18b4->p10) * 2 + 2);
+        MI_CpuFill8(&m, 0, 0x48);
+        MI_CpuCopy8(data_ov123_020e18b4->p10, &m, func_ov123_02099d64(data_ov123_020e18b4->p10) * 2 + 2);
         func_02024c44(m.name, data_ov123_020e18b4->s251);
         m.f0 = func_ov123_020997c4;
         m.f1 = (void (*)(void)) func_ov123_02099778;

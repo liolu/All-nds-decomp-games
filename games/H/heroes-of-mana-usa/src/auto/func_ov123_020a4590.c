@@ -8,7 +8,7 @@ typedef struct G {
     void (*cb)(s32, s32, s32);
     s32 f608;
 } G;
-void func_02010434(void *, s32, s32);
+void MI_CpuCopy8(void *, s32, s32);
 u64 func_0200f510(void);
 void func_ov123_02099524(s32, s32);
 s32 func_ov123_020a492c(s32);
@@ -30,7 +30,7 @@ void func_ov123_020a4590(s32 arg0, void *arg1, s32 arg2) {
             func_ov123_02099524(6, -97620);
             return;
         }
-        func_02010434(arg1, *(s32 *) (e + 4) + off, arg2);
+        MI_CpuCopy8(arg1, *(s32 *) (e + 4) + off, arg2);
     }
     *(s32 *) (e + 0x10) += arg2;
     len = *(s32 *) (e + 0x18);

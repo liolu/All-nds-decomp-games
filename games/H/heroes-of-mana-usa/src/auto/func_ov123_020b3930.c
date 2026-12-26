@@ -6,7 +6,7 @@ typedef struct {
 void func_ov123_020ae580(void *, void *);
 s32 func_ov123_020ae5c8(void *);
 s32 func_ov123_020c887c(s32, s32, s32);
-extern void func_0200b72c(void);
+extern void GX_LoadBGPltt(void);
 extern void func_0200bb64(void);
 extern void func_0200be04(void);
 extern B data_ov123_020d7e1c;
@@ -19,7 +19,7 @@ void func_ov123_020b3930(void) {
     B sp0;
     sp0 = data_ov123_020d7e1c;
     func_ov123_020ae580(&data_ov123_020ddc50, func_0200be04);
-    func_ov123_020ae580(&data_ov123_020ddc68, func_0200b72c);
+    func_ov123_020ae580(&data_ov123_020ddc68, GX_LoadBGPltt);
     func_ov123_020ae580(&data_ov123_020ddc80, func_0200bb64);
     data_ov123_020e45e4 = func_ov123_020c887c(func_ov123_020ae5c8(&sp0), 0, 4);
     *(u16 *) 0x04001008 = (*(u16 *) 0x04001008 & ~3) | 3;

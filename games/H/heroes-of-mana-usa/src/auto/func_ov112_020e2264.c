@@ -15,7 +15,7 @@ extern u8 *data_0203673c;
 extern u8 data_ov112_020ec560[];
 
 void *func_0200ed38(u32 a, s32 b, s32 c);
-void func_0200ee40(u32 a, s32 b, void *p);
+void OS_FreeToHeap(u32 a, s32 b, void *p);
 
 s32 func_ov112_020e2264(void) {
     s32 i;
@@ -33,7 +33,7 @@ s32 func_ov112_020e2264(void) {
     if (n != 0) {
         for (i = 0; i < 0x10; i++) {
             if (data_ov112_020ec568.arr[i] != NULL) {
-                func_0200ee40(0, -1, data_ov112_020ec568.arr[i]);
+                OS_FreeToHeap(0, -1, data_ov112_020ec568.arr[i]);
             }
         }
         return 0;

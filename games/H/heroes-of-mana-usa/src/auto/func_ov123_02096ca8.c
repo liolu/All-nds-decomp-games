@@ -3,7 +3,7 @@
 
 extern void func_ov123_020960bc(void *, void *, s32);
 extern void func_ov123_0209686c(void *, void *);
-extern void func_020103a0(void *, u8, u32);
+extern void MI_CpuFill8(void *, u8, u32);
 extern u8 data_ov123_020dc308;
 extern u8 data_ov123_020dc320;
 
@@ -23,5 +23,5 @@ void func_ov123_02096ca8(u8 *arg0) {
         fn(&data_ov123_020dc320, *(s32 *) (arg0 + 0x19d0), 0);
         *(s32 *) (arg0 + 0x19d0) = 0;
     }
-    func_020103a0(arg0, 0, 0x1c14);
+    MI_CpuFill8(arg0, 0, 0x1c14);
 }

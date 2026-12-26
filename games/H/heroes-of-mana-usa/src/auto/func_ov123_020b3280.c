@@ -14,13 +14,13 @@ extern u8 data_ov123_020ddb98[], data_ov123_020ddbb0[], data_ov123_020ddbc8[], d
 extern u8 data_ov123_020ddbf8[], data_ov123_020ddc10[], data_ov123_020ddc28[], data_ov123_020ddc3c[];
 
 extern void func_0200bda4(void);
-extern void func_0200b780(void);
-extern void func_0200b98c(void);
-extern void func_0200b830(void);
+extern void GXS_LoadBGPltt(void);
+extern void GXS_LoadOBJ(void);
+extern void GXS_LoadOBJPltt(void);
 extern void func_0200be04(void);
-extern void func_0200b72c(void);
-extern void func_0200b934(void);
-extern void func_0200b7d8(void);
+extern void GX_LoadBGPltt(void);
+extern void GX_LoadOBJ(void);
+extern void GX_LoadOBJPltt(void);
 extern void func_0200bb04(void);
 extern void func_ov123_020b323c(void);
 
@@ -54,13 +54,13 @@ void func_ov123_020b3280(void) {
     func_ov123_020c93e0(1, func_ov123_020ae5c8(data_ov123_020ddb48));
     func_ov123_020c93e0(0, func_ov123_020ae5c8(data_ov123_020ddb5c));
     func_ov123_020ae580(data_ov123_020ddb70, func_0200bda4);
-    func_ov123_020ae580(data_ov123_020ddb84, func_0200b780);
-    func_ov123_020ae580(data_ov123_020ddb98, func_0200b98c);
-    func_ov123_020ae580(data_ov123_020ddbb0, func_0200b830);
+    func_ov123_020ae580(data_ov123_020ddb84, GXS_LoadBGPltt);
+    func_ov123_020ae580(data_ov123_020ddb98, GXS_LoadOBJ);
+    func_ov123_020ae580(data_ov123_020ddbb0, GXS_LoadOBJPltt);
     func_ov123_020ae580(data_ov123_020ddbc8, func_0200be04);
-    func_ov123_020ae580(data_ov123_020ddbe0, func_0200b72c);
-    func_ov123_020ae580(data_ov123_020ddbf8, func_0200b934);
-    func_ov123_020ae580(data_ov123_020ddc10, func_0200b7d8);
+    func_ov123_020ae580(data_ov123_020ddbe0, GX_LoadBGPltt);
+    func_ov123_020ae580(data_ov123_020ddbf8, GX_LoadOBJ);
+    func_ov123_020ae580(data_ov123_020ddc10, GX_LoadOBJPltt);
     switch (func_ov123_020b2370()) {
         case 0:
             func_ov123_020ae580(data_ov123_020ddc28, func_0200bb04);

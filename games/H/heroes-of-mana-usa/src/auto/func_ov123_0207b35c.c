@@ -1,3 +1,4 @@
+/* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 extern u8 data_02035314[];
 static inline s32 conv(s32 c) {

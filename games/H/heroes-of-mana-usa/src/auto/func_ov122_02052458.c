@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK func_02010294(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK MIi_CpuCopy16(s32, s32, M2C_UNK);           /* extern */
 extern void *data_0203673c;
 extern M2C_UNK data_ov122_02062b20;
 extern M2C_UNK data_ov122_020647c0;
@@ -24,7 +24,7 @@ void func_ov122_02052458(void) {
             temp_r0   = (temp_r1 * 0x14) + M2C_FIELD(data_0203673c, s32 *, 0x2C);
             temp_r1_2 = (u32) (M2C_FIELD(temp_r0, s32 *, 0x10) * 4) >> 0x18;
             if ((temp_r1_2 >= 0x32U) && (temp_r1_2 <= 0x5CU)) {
-                func_02010294(temp_r0, M2C_FIELD(&data_ov122_02062b20, s32 *, 0) + var_r10, 0x14);
+                MIi_CpuCopy16(temp_r0, M2C_FIELD(&data_ov122_02062b20, s32 *, 0) + var_r10, 0x14);
                 var_r10 += 0x14;
                 var_r8 += 1;
             }

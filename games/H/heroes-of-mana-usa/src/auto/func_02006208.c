@@ -1,4 +1,4 @@
-/* compiler: 1.2/sp3 */
+/* compiler: 1.2/sp3  */
 #include "m2c.h"
 
 s32 func_02006104(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */

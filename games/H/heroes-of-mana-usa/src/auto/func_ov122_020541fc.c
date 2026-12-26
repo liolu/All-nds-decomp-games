@@ -26,13 +26,13 @@ u16 *func_0200a7b8(void);
 u8 *func_0200aa50(void);
 u16 *func_0200a7ec(void);
 u8 *func_0200aa84(void);
-u16 *func_0200a860(void);
-u8 *func_0200aaf8(void);
-u16 *func_0200a8e4(void);
-u8 *func_0200ab48(void);
+u16 *G2_GetBG2ScrPtr(void);
+u8 *G2_GetBG2CharPtr(void);
+u16 *G2S_GetBG2ScrPtr(void);
+u8 *G2S_GetBG2CharPtr(void);
 void func_ov122_02053c0c(u8 *, u8 *, s32, Res *);
-void func_02010294(u8 *, u8 *, s32);
-void func_0200ee40(s32, s32, u8 *);
+void MIi_CpuCopy16(u8 *, u8 *, s32);
+void OS_FreeToHeap(s32, s32, u8 *);
 
 void func_ov122_020541fc(s32 a, s32 b, u8 *str, s32 mode, s32 flags) {
     u8 *p;
@@ -64,11 +64,11 @@ void func_ov122_020541fc(s32 a, s32 b, u8 *str, s32 mode, s32 flags) {
     } else {
         side = flags & 1;
         if (side == 0) {
-            scr = func_0200a860();
-            chr = func_0200aaf8();
+            scr = G2_GetBG2ScrPtr();
+            chr = G2_GetBG2CharPtr();
         } else {
-            scr = func_0200a8e4();
-            chr = func_0200ab48();
+            scr = G2S_GetBG2ScrPtr();
+            chr = G2S_GetBG2CharPtr();
         }
         if (flags & 4) {
             scr += 0x400;
@@ -128,7 +128,7 @@ void func_ov122_020541fc(s32 a, s32 b, u8 *str, s32 mode, s32 flags) {
             res.data[i] |= 0x88;
         }
     }
-    func_02010294(res.data, chr + base * 32, res.n);
+    MIi_CpuCopy16(res.data, chr + base * 32, res.n);
     for (j = 0; j < res.cnt; j++) {
         dst = scr + (res.ent[j].x >> 3) + (res.ent[j].y >> 4) * 0x40 + (a + b * 32);
         ti  = res.ent[j].tn * 4;
@@ -140,5 +140,5 @@ void func_ov122_020541fc(s32 a, s32 b, u8 *str, s32 mode, s32 flags) {
             dst += 0x20;
         }
     }
-    func_0200ee40(0, -1, res.data);
+    OS_FreeToHeap(0, -1, res.data);
 }

@@ -11,7 +11,7 @@ extern Dat112 data_ov112_020ec568;
 extern u8 data_ov112_020ec9fc[];
 
 void *func_0200a80c(void);
-void func_02010294(void *src, void *dst, s32 size);
+void MIi_CpuCopy16(void *src, void *dst, s32 size);
 s32 func_ov112_020e72ac(s32);
 
 void func_ov112_020e6e9c(void) {
@@ -20,7 +20,7 @@ void func_ov112_020e6e9c(void) {
     u8 *p;
 
     dst = func_0200a80c();
-    func_02010294(data_ov112_020ec568.f444, dst, 0x800);
+    MIi_CpuCopy16(data_ov112_020ec568.f444, dst, 0x800);
     i = 0;
     p = data_ov112_020ec9fc;
     do {

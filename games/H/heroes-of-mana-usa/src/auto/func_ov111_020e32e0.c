@@ -36,48 +36,48 @@ typedef struct {
     B *b;
 } A;
 
-void func_0200ee40(s32, s32, void *);
+void OS_FreeToHeap(s32, s32, void *);
 
 void func_ov111_020e32e0(A *a) {
     s32 i;
     if (a->f1) {
         if (a->b->p38) {
-            func_0200ee40(0, -1, (void *) a->b->s3c);
+            OS_FreeToHeap(0, -1, (void *) a->b->s3c);
         }
         if (a->b->p30) {
-            func_0200ee40(0, -1, (void *) a->b->s34);
+            OS_FreeToHeap(0, -1, (void *) a->b->s34);
         }
         if (a->b->p28) {
-            func_0200ee40(0, -1, (void *) a->b->s2c);
+            OS_FreeToHeap(0, -1, (void *) a->b->s2c);
         }
         if (a->b->p20) {
-            func_0200ee40(0, -1, (void *) a->b->s24);
+            OS_FreeToHeap(0, -1, (void *) a->b->s24);
         }
-        func_0200ee40(0, -1, a->b);
+        OS_FreeToHeap(0, -1, a->b);
     }
     if (a->p44) {
-        func_0200ee40(0, -1, (void *) a->s48);
+        OS_FreeToHeap(0, -1, (void *) a->s48);
     }
     if (a->p3c) {
-        func_0200ee40(0, -1, (void *) a->s40);
+        OS_FreeToHeap(0, -1, (void *) a->s40);
     }
     if (a->p34) {
-        func_0200ee40(0, -1, (void *) a->s38);
+        OS_FreeToHeap(0, -1, (void *) a->s38);
     }
     for (i = 0; i < a->cnt; i++) {
-        func_0200ee40(0, -1, a->arr[i].p);
+        OS_FreeToHeap(0, -1, a->arr[i].p);
     }
     if (a->cnt) {
-        func_0200ee40(0, -1, a->arr);
+        OS_FreeToHeap(0, -1, a->arr);
     }
     if (a->p24) {
-        func_0200ee40(0, -1, (void *) a->s28);
+        OS_FreeToHeap(0, -1, (void *) a->s28);
     }
     if (a->p1c) {
-        func_0200ee40(0, -1, (void *) a->s20);
+        OS_FreeToHeap(0, -1, (void *) a->s20);
     }
     if (a->p14) {
-        func_0200ee40(0, -1, (void *) a->s18);
+        OS_FreeToHeap(0, -1, (void *) a->s18);
     }
     a->f0 = 0;
     a->f1 = 0;

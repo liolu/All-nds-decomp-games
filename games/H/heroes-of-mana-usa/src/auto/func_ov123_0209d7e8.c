@@ -8,7 +8,7 @@ typedef struct Hdr {
     int d;
     int e;
 } Hdr;
-extern void func_02010434(void *, void *, unsigned int);
+extern void MI_CpuCopy8(void *, void *, unsigned int);
 extern int func_02024ea0(void *, void *, int);
 extern int func_ov123_0209ab40(void);
 extern unsigned char *func_ov123_0209d368(void);
@@ -31,14 +31,14 @@ void func_ov123_0209d7e8(unsigned char *src, unsigned int size) {
         return;
     }
     while (1) {
-        func_02010434(src, &h, 0x14);
+        MI_CpuCopy8(src, &h, 0x14);
         if (func_02024ea0(&h, data_ov123_020dd3a0, 4) != 0) {
             return;
         }
         if (h.ver != 3) {
             return;
         }
-        func_02010434(src + 0x14, buf, h.len);
+        MI_CpuCopy8(src + 0x14, buf, h.len);
         if (func_ov123_020a09ec(h.a, h.e, h.d, h.c, buf, h.len >> 2) == 0) {
             return;
         }

@@ -1,15 +1,15 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-u8 *func_02004e58();
-void func_02004e3c(s32, u8 *);
-u8 *func_02005640(s32, s32, M2C_UNK *, s32, s32);
-void func_0200e7e8(u8 *, s32);
-void func_02010434(u8 *, u8 *, s32);
-void func_020103a0(u8 *, s32, s32);
+u8 *NNS_SndArcGetFileAddress();
+void NNS_SndArcSetFileAddress(s32, u8 *);
+u8 *NNS_SndHeapAlloc(s32, s32, M2C_UNK *, s32, s32);
+void DC_StoreRange(u8 *, s32);
+void MI_CpuCopy8(u8 *, u8 *, s32);
+void MI_CpuFill8(u8 *, s32, s32);
 s32 func_02004ea0(s32, void *, s32, s32);
 s32 func_02005224();
-extern M2C_UNK func_020059f8;
+extern M2C_UNK WaveArcTableDisposeCallback;
 extern M2C_UNK data_020376c8;
 
 u8 *func_02005b1c(s32 arg0, s32 arg1, s32 arg2) {
@@ -19,7 +19,7 @@ u8 *func_02005b1c(s32 arg0, s32 arg1, s32 arg2) {
     s32 var_r3;
     s32 rd;
     u8 *temp_r0;
-    var_r6 = func_02004e58();
+    var_r6 = NNS_SndArcGetFileAddress();
     if (var_r6 == NULL) {
         if (func_02004ea0(arg0, &data_020376c8, 0x3C, 0) != 0x3C) {
             return NULL;
@@ -34,7 +34,7 @@ u8 *func_02005b1c(s32 arg0, s32 arg1, s32 arg2) {
         } else {
             var_r3 = func_02005224();
         }
-        var_r6 = func_02005640(arg1, temp_r5 + 0x20, &func_020059f8, var_r3, arg0);
+        var_r6 = NNS_SndHeapAlloc(arg1, temp_r5 + 0x20, &WaveArcTableDisposeCallback, var_r3, arg0);
         if (var_r6 == NULL) {
             return NULL;
         }
@@ -43,11 +43,11 @@ u8 *func_02005b1c(s32 arg0, s32 arg1, s32 arg2) {
             return NULL;
         }
         temp_r0 = var_r6 + 0x3C;
-        func_02010434(temp_r0, temp_r0 + (M2C_FIELD(var_r6, s32 *, 0x38) * 4), temp_r4);
-        func_020103a0(var_r6 + 0x3C, 0, temp_r4);
-        func_0200e7e8(var_r6, temp_r5);
+        MI_CpuCopy8(temp_r0, temp_r0 + (M2C_FIELD(var_r6, s32 *, 0x38) * 4), temp_r4);
+        MI_CpuFill8(var_r6 + 0x3C, 0, temp_r4);
+        DC_StoreRange(var_r6, temp_r5);
         if (arg2 != 0) {
-            func_02004e3c(arg0, var_r6);
+            NNS_SndArcSetFileAddress(arg0, var_r6);
         }
     }
     return var_r6;
