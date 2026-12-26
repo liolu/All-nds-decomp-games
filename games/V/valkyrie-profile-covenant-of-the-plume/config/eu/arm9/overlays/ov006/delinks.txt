@@ -1959,3 +1959,7 @@ src/auto/func_ov006_020d2748.cpp:
 src/auto/func_ov006_020ea430.c:
     complete
     .text       start:0x020ea430 end:0x020ea52c
+
+src/auto/func_ov006_020cea34.cpp:
+    complete
+    .text       start:0x020cea34 end:0x020cf334
