@@ -6,7 +6,7 @@ typedef struct Ctx {
     unsigned long long len;
     u8 buf[64];
 } Ctx;
-extern void func_02010434(const void *src, void *dst, u32 size);
+extern void MI_CpuCopy8(const void *src, void *dst, u32 size);
 extern void func_02013f5c(Ctx *c);
 void func_02014408(Ctx *ctx, const u8 *data, u32 len) {
     u32 off;
@@ -20,17 +20,17 @@ void func_02014408(Ctx *ctx, const u8 *data, u32 len) {
         if (len == 0) {
             return;
         }
-        func_02010434(data, ctx->buf + off, len);
+        MI_CpuCopy8(data, ctx->buf + off, len);
         return;
     }
-    func_02010434(data, ctx->buf + off, room);
+    MI_CpuCopy8(data, ctx->buf + off, room);
     func_02013f5c(ctx);
     len -= room;
     n = len >> 6;
     p = data + room;
     if ((int) n > 0) {
         do {
-            func_02010434(p, ctx->buf, 64);
+            MI_CpuCopy8(p, ctx->buf, 64);
             p += 64;
             func_02013f5c(ctx);
             n--;
@@ -39,5 +39,5 @@ void func_02014408(Ctx *ctx, const u8 *data, u32 len) {
     if ((len & 0x3f) == 0) {
         return;
     }
-    func_02010434(p, ctx->buf, len & 0x3f);
+    MI_CpuCopy8(p, ctx->buf, len & 0x3f);
 }

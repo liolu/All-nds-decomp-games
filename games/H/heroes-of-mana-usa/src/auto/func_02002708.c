@@ -1,4 +1,4 @@
-/* compiler: 1.2/sp2p3 */
+/* compiler: 1.2/sp2p3  */
 #include "m2c.h"
 
 extern void *data_0203673c;

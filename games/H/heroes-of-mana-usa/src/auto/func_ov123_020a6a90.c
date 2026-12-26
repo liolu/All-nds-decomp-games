@@ -1,7 +1,7 @@
 /* compiler: 1.2/sp2p3 -thumb */
 #include "m2c.h"
 
-void *func_0202d478(s32, s32);
+void *_s32_div_f(s32, s32);
 s32 func_ov123_020a8cc0(void *);
 void func_ov123_020a8cac(void *);
 void func_ov123_020a6a44(s32, void *, s32, s32, s32);
@@ -13,7 +13,7 @@ s32 func_ov123_020a6a90(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *t;
     s32 i;
 
-    r6 = (void *) func_ov123_020a8cc0(func_0202d478(arg1, 2));
+    r6 = (void *) func_ov123_020a8cc0(_s32_div_f(arg1, 2));
     if (r6 == 0) {
         return ~0;
     }

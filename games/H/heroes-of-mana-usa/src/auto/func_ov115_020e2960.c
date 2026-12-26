@@ -24,16 +24,16 @@ typedef struct {
 } G;
 extern G data_ov115_020e9140;
 void func_ov115_020e28b4(void);
-void func_02015278(void);
-int func_02015358(TP *);
+void TP_RequestSamplingAsync(void);
+int TP_WaitCalibratedResult(TP *);
 int func_ov115_020e3594(int, int, int, int, int, int);
 int func_ov115_020e2960(int a) {
     TP t;
     for (;;) {
         func_ov115_020e28b4();
         do {
-            func_02015278();
-        } while (func_02015358(&t) != 0);
+            TP_RequestSamplingAsync();
+        } while (TP_WaitCalibratedResult(&t) != 0);
         if (t.touch != 1) {
             break;
         }

@@ -8,7 +8,7 @@ extern s32 DeleteShisetuUnitName(void);
 extern void SetStatusIcon(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern s32 getNameString(s32, s32, s32 *);
 extern void PutStringByObj(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-extern void func_0200ee40(s32, s32, void *);
+extern void OS_FreeToHeap(s32, s32, void *);
 extern u8 *data_ov109_020ea320;
 extern u8 *data_ov000_02051550;
 
@@ -24,7 +24,7 @@ void PutShisetuUnitName(s32 a, s32 b) {
     ((B16 *) (data_ov000_02051550 + 0x300 + 0x38))->a = 1;
     PutStringByObj(p, p + off, 0, 0x78, 0x90, 0, 1, 0, 0, 1, 0);
     if (p != 0) {
-        func_0200ee40(0, -1, (void *) p);
+        OS_FreeToHeap(0, -1, (void *) p);
     }
     ((B16 *) (data_ov000_02051550 + 0x300 + 0x38))->a = 0;
 }

@@ -1,7 +1,7 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-M2C_UNK func_0200de08(s32);                 /* extern */
+M2C_UNK OS_WakeupThreadDirect(s32);                 /* extern */
 M2C_UNK func_ov123_0206e608(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK func_ov123_0206e744(void *, M2C_UNK);       /* extern */
 M2C_UNK func_ov123_0206e758(void *, M2C_UNK);       /* extern */
@@ -30,7 +30,7 @@ void func_ov123_0206de48(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2) {
                 return;
             }
             M2C_FIELD(temp_r0, s32 *, 4) = 0;
-            func_0200de08(M2C_FIELD(temp_r0, s32 *, 0));
+            OS_WakeupThreadDirect(M2C_FIELD(temp_r0, s32 *, 0));
             return;
         case 4:
             M2C_FIELD(temp_r0, s32 *, 0x24) = (s32) (M2C_FIELD(temp_r0, s32 *, 0x24) + 1);

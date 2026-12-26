@@ -1,3 +1,4 @@
+/* compiler: 2.0/sp1p5 */
 extern unsigned short data_ov117_020f0fa4[];
 extern unsigned char data_ov117_020f10a4[];
 extern int data_ov117_020f23c0[];

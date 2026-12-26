@@ -3,7 +3,7 @@
 typedef struct {
     u16 f0, f2, f4, f6, f8, fa, fc;
 } M;
-void func_0201f1c0(u16);
+void MB_DisconnectChild(u16);
 s32 func_0200fa98(void);
 void func_0200faac(s32);
 void func_ov123_020c58f4(s32);
@@ -30,7 +30,7 @@ void func_ov123_020c5e0c(void) {
                 data_ov123_020e46c8->fa = (u16) (data_ov123_020e46c8->fa & temp_r0);
                 data_ov123_020e46c8->fc = (u16) (data_ov123_020e46c8->fc & temp_r0);
                 func_0200faac(old);
-                func_0201f1c0(var_r5);
+                MB_DisconnectChild(var_r5);
             } else {
                 func_ov123_020c5ef8(var_r5);
             }

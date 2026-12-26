@@ -39,7 +39,7 @@ Ring_SoundEffect kind:function(arm,size=0x24) addr:0x0204629c
 Stop_SoundEffect kind:function(arm,size=0x24) addr:0x020462c0
 BGM_volume kind:function(arm,size=0x24) addr:0x020462e4
 GameSoftReset kind:function(arm,size=0x2c) addr:0x02046308
-VBlankIntr kind:function(arm,size=0x94) addr:0x02046334
+func_ov000_02046334 kind:function(arm,size=0x94) addr:0x02046334
 HBlankIntr kind:function(arm,size=0x50) addr:0x020463c8
 BGM_Fade kind:function(arm,size=0x90) addr:0x02046418
 VBlankIntrWaitInGame kind:function(arm,size=0x22c) addr:0x020464a8
@@ -125,6 +125,7 @@ GetOneLineDot kind:function(arm,size=0x338) addr:0x0204fea8
 GetOneMojiHaba kind:function(arm,size=0xb0) addr:0x020501e0
 PutSelectIconInMes kind:function(arm,size=0xb0) addr:0x02050290
 ChgNumIPLtoUseFont kind:function(arm,size=0x120) addr:0x02050340
+data_ov000_02050480 kind:data(any) addr:0x02050480
 data_ov000_02050488 kind:data(any) addr:0x02050488
 data_ov000_020504ac kind:data(any) addr:0x020504ac
 data_ov000_020504d8 kind:label(arm) addr:0x020504d8
@@ -258,9 +259,9 @@ data_ov000_020514e4 kind:label(arm) addr:0x020514e4
 data_ov000_020514f4 kind:label(arm) addr:0x020514f4
 data_ov000_02051504 kind:label(arm) addr:0x02051504
 data_ov000_02051518 kind:label(arm) addr:0x02051518
+data_ov000_0205152c kind:data(any) addr:0x0205152c
 data_ov000_02051540 kind:bss addr:0x02051540
 data_ov000_02051544 kind:bss addr:0x02051544
 data_ov000_02051548 kind:bss addr:0x02051548
 data_ov000_0205154c kind:bss addr:0x0205154c
 data_ov000_02051550 kind:bss addr:0x02051550
-data_ov000_02050480 kind:data(any) addr:0x02050480

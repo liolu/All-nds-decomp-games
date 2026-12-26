@@ -12,7 +12,7 @@ typedef struct {
 extern RegA data_0203a6ac[5];
 extern PmSt data_0203a66c;
 s32 func_020158f4(void);
-void func_02015efc(u32 d);
+void PMi_SendPxiData(u32 d);
 u32 func_02015c18(u32 reg, u16 *buffer, void *callback, void *arg) {
     if (!func_020158f4()) {
         return 1;
@@ -21,6 +21,6 @@ u32 func_02015c18(u32 reg, u16 *buffer, void *callback, void *arg) {
     data_0203a66c.arg         = arg;
     data_0203a6ac[reg].done   = 0;
     data_0203a6ac[reg].buffer = buffer;
-    func_02015efc(0x03006500 | (reg & 0xff));
+    PMi_SendPxiData(0x03006500 | (reg & 0xff));
     return 0;
 }

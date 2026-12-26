@@ -1,33 +1,34 @@
-/* compiler: 2.0/sp1p5 -O2,p */
+/* near start: 6 diffs with profile "2.0/sp1p5" */
+/* near start: 8 diffs with profile "2.0/sp1p5" */
 #include "m2c.h"
-typedef struct {
+typedef struct Ent {
     u16 x;
     u16 y;
     u16 w;
     u16 h;
-    u32 flag : 1;
+    u32 kind : 1;
     u32 mask : 16;
     u32 id : 15;
-} E;
-extern E data_ov115_020e7f28[];
-s32 func_ov115_020e3594(s32 x, s32 y, s32 i, s32 end, u32 flag, u32 mask) {
-    if (i < end) {
-        E *e   = &data_ov115_020e7f28[i];
-        E *f   = e;
-        u32 fl = flag;
-        u32 mk = mask;
+} Ent;
+extern Ent data_ov115_020e7f28[];
+s32 func_ov115_020e3594(s32 px, s32 py, s32 start, s32 end, s32 kind, s32 mask) {
+    Ent *e;
+    Ent *f;
+    if (start < end) {
+        e = &data_ov115_020e7f28[start];
+        f = e;
         do {
-            s32 ex = e->x;
-            s32 r  = ex + e->w;
-            s32 ey = e->y;
-            s32 b  = ey + e->h;
-            if (fl == f->flag && (mk & f->mask) != 0 && x > ex && x < r && y > ey && y < b) {
-                return data_ov115_020e7f28[i].id;
+            s32 x0 = e->x;
+            s32 x1 = x0 + e->w;
+            s32 y0 = e->y;
+            s32 y1 = y0 + e->h;
+            if (f->kind == kind && (f->mask & mask) != 0 && px > x0 && px < x1 && py > y0 && py < y1) {
+                return data_ov115_020e7f28[start].id;
             }
-            i++;
             e++;
             f++;
-        } while (i < end);
+            start++;
+        } while (start < end);
     }
     return -1;
 }

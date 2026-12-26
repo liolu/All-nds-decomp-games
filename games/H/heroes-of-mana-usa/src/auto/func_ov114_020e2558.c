@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK func_020096cc(s32, s32);         /* extern */
+M2C_UNK GXx_SetMasterBrightness_(s32, s32);         /* extern */
 M2C_UNK func_0200acd8(s32, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
 M2C_UNK func_ov114_020e2540(M2C_UNK);               /* extern */
 
@@ -14,11 +14,11 @@ void func_ov114_020e2558(s32 arg0, s32 arg1) {
     do {
         func_ov114_020e2540(2);
         if (arg1 & 1) {
-            func_020096cc(0x0400006C, var_r10);
+            GXx_SetMasterBrightness_(0x0400006C, var_r10);
             func_0200acd8(0x04000050, 4, 8, 9, 0xE);
         }
         if (arg1 & 2) {
-            func_020096cc(0x0400106C, var_r10);
+            GXx_SetMasterBrightness_(0x0400106C, var_r10);
             func_0200acd8(0x04001050, 4, 8, 9, 0xE);
         }
         var_r10 += 1;

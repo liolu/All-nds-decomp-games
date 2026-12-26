@@ -6,7 +6,7 @@ typedef struct {
     u16 b : 5;
     u16 x : 1;
 } Col;
-extern s64 func_0202d478(s32, s32);
+extern s64 _s32_div_f(s32, s32);
 
 void UpDownColor(Col *src, Col *dst, s32 x, s32 amt) {
     Col tmp;
@@ -15,8 +15,8 @@ void UpDownColor(Col *src, Col *dst, s32 x, s32 amt) {
     s32 r;
     s32 g;
     s32 b;
-    add = func_0202d478(x, amt < 0 ? -amt : amt) >> 32;
-    if ((s32) func_0202d478(x, amt < 0 ? -amt : amt) & 1) {
+    add = _s32_div_f(x, amt < 0 ? -amt : amt) >> 32;
+    if ((s32) _s32_div_f(x, amt < 0 ? -amt : amt) & 1) {
         add = (amt < 0 ? -amt : amt) - add;
     }
     if (amt < 0) {

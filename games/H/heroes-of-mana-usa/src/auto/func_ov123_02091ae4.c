@@ -6,7 +6,7 @@ typedef struct E {
     u8 lvl;
     u8 b3;
 } E;
-void func_020102c4(void *, void *, s32);
+void MIi_CpuCopy32(void *, void *, s32);
 void func_ov123_02091ae4(s32 i, u16 *src, s32 val, s32 b) {
     u8 *base = (u8 *) b;
     u8 *dst  = base + 0x470 + i * 0xc0;
@@ -21,5 +21,5 @@ void func_ov123_02091ae4(s32 i, u16 *src, s32 val, s32 b) {
         e->lvl = w;
         e->b3  = (e->b3 & ~0x7f) | (val & 0x7f);
     }
-    func_020102c4(src, dst, 0xc0);
+    MIi_CpuCopy32(src, dst, 0xc0);
 }

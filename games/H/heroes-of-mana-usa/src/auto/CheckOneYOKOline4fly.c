@@ -1,4 +1,4 @@
-/* compiler: 2.0/sp1p5 -flag no-opt_loop_invariants -profile */
+/* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
 typedef struct {
@@ -8,12 +8,13 @@ typedef struct {
     u8 h;
     u16 col : 12;
     u16 type : 4;
-    u8 pad[6];
+    u16 unk_6;
+    u32 mask;
 } Line;
 
 typedef struct {
-    u8 pad[0x2d8];
-    s32 *grid;
+    u8 unk_0[0x2d8];
+    u32 *grid;
     u16 count;
 } Field;
 
@@ -21,36 +22,24 @@ extern Field *data_ov000_02051548;
 
 Line *CheckOneYOKOline4fly(u16 type, Line *out, s32 x, s32 y, s32 len, u16 col) {
     s32 i;
-    s32 *row;
-    s32 yo;
-    s32 idx;
 
-    i = 0;
-    if (i < len) {
-        yo = y * 40;
-        do {
-            idx = yo + x;
-            if ((&data_ov000_02051548->grid[idx])[i] == 0) {
-                out->x = x + i;
-                out->y = y;
-                if (i < len) {
-                    row = &data_ov000_02051548->grid[idx];
-                    do {
-                        if (row[i] != 0) {
-                            break;
-                        }
-                        i++;
-                    } while (i < len);
-                }
-                out->w    = x + i - out->x;
-                out->h    = 1;
-                out->type = type;
-                out->col  = col;
-                out++;
-                data_ov000_02051548->count++;
+    for (i = 0; i < len; i++) {
+        if (data_ov000_02051548->grid[y * 40 + (x + i)] != 0) {
+            continue;
+        }
+        out->x = x + i;
+        out->y = y;
+        for (; i < len; i++) {
+            if (data_ov000_02051548->grid[y * 40 + (x + i)] != 0) {
+                break;
             }
-            i++;
-        } while (i < len);
+        }
+        out->w    = x + i - out->x;
+        out->h    = 1;
+        out->type = type;
+        out->col  = col;
+        data_ov000_02051548->count++;
+        out++;
     }
     return out;
 }

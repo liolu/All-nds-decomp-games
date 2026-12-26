@@ -1,7 +1,7 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-extern s32 func_0201622c(s32);
+extern s32 PM_SetLCDPower(s32);
 extern u8 data_ov123_020e470c;
 
 void func_ov123_020ca5c8(void) {
@@ -9,7 +9,7 @@ void func_ov123_020ca5c8(void) {
         if ((s32) (*(u16 *) 0x027FFFA8 & 0x8000) >> 15 != 0) {
             return;
         }
-        if (func_0201622c(1) != 0) {
+        if (PM_SetLCDPower(1) != 0) {
             data_ov123_020e470c = 0;
         }
         return;
@@ -17,7 +17,7 @@ void func_ov123_020ca5c8(void) {
     if ((s32) (*(u16 *) 0x027FFFA8 & 0x8000) >> 15 == 0) {
         return;
     }
-    if (func_0201622c(0) != 0) {
+    if (PM_SetLCDPower(0) != 0) {
         data_ov123_020e470c = 1;
     }
 }

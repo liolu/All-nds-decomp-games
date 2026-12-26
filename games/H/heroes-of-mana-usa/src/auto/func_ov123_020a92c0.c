@@ -1,7 +1,7 @@
 /* compiler: 1.2/sp2p3 -thumb */
 #include "m2c.h"
 
-M2C_UNK func_02010294(void *, void *, s32);         /* extern */
+M2C_UNK MIi_CpuCopy16(void *, void *, s32);         /* extern */
 extern M2C_UNK data_ov123_020dd520;
 
 void func_ov123_020a92c0(void *arg0, void *arg1) {
@@ -12,9 +12,9 @@ void func_ov123_020a92c0(void *arg0, void *arg1) {
     u8 *var_r1;
 
     M2C_FIELD(arg1, s32 *, 0) = (s32) M2C_FIELD(arg0, u16 *, 0xA);
-    func_02010294(arg0 + 0xC, arg1 + 4, 0x20);
+    MIi_CpuCopy16(arg0 + 0xC, arg1 + 4, 0x20);
     M2C_FIELD(arg1, s32 *, 0x24) = (s32) M2C_FIELD(arg0, u16 *, 0x36);
-    func_02010294(arg0 + 4, arg1 + 0x30, 6);
+    MIi_CpuCopy16(arg0 + 4, arg1 + 0x30, 6);
     var_r2 = 0;
     var_r3 = 0;
     var_r1 = (u8 *) (&data_ov123_020dd520);

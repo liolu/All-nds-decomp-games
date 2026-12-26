@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-extern void func_0200980c(s32);
-extern void func_02010294(void *, void *, s32);
+extern void GX_SetBankForBG(s32);
+extern void MIi_CpuCopy16(void *, void *, s32);
 extern void func_ov120_020e9d3c();
 extern void func_ov120_020e9e08();
 extern void func_ov120_020ea614();
@@ -41,7 +41,7 @@ s32 func_ov120_020e9a40(void *arg0, s32 arg1) {
         return -1;
     }
     if (arg0 != NULL) {
-        func_02010294(arg0, data_ov120_020f41e8, 0x14);
+        MIi_CpuCopy16(arg0, data_ov120_020f41e8, 0x14);
         data_ov120_020f41e8->f0  = (data_ov120_020f41e8->f0 & ~1) | 1;
         data_ov120_020f41e8->f0  = data_ov120_020f41e8->f0 | 2;
         data_ov120_020f41e8->b30 = 0;
@@ -61,6 +61,6 @@ s32 func_ov120_020e9a40(void *arg0, s32 arg1) {
     func_ov120_020eb180(-0x10, 3);
     func_ov120_020ea934();
     func_ov120_020e9d3c();
-    func_0200980c(1);
+    GX_SetBankForBG(1);
     return temp_r4;
 }

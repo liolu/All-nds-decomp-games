@@ -1,6 +1,6 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-u32 data_0203bb20[1];
+u32 any_recv_bitmap[1];
 u32 data_0203bb24[7];
-u32 data_0203bb40[16];
+u32 sUnlockFunc[16];

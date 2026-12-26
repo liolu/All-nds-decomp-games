@@ -1,7 +1,7 @@
-/* compiler: 1.2/sp3 */
+/* compiler: 1.2/sp3  */
 #include "m2c.h"
 
-M2C_UNK func_020049d8();                   /* extern */
+M2C_UNK NNS_SndStrmFreeChannel();                   /* extern */
 
 void func_0200733c(void *arg0) {
     s32 temp_r1;
@@ -14,5 +14,5 @@ void func_0200733c(void *arg0) {
     if (M2C_FIELD(arg0, s32 *, 0x120) != 0) {
         return;
     }
-    func_020049d8(arg0);
+    NNS_SndStrmFreeChannel(arg0);
 }

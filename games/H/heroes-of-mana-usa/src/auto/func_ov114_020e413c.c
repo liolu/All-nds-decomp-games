@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-s32 func_02008e90(s32, s32);
+s32 FX_Div(s32, s32);
 void func_ov114_020e2190(s32, s32, s32, s32);
 typedef struct {
     u8 pad0[0x514];
@@ -27,13 +27,13 @@ void func_ov114_020e413c(void) {
     if (data_ov114_020e6128.b51C <= 8) {
         return;
     }
-    q   = func_02008e90(8, data_ov114_020e6128.b51C);
+    q   = FX_Div(8, data_ov114_020e6128.b51C);
     x   = (s32) (((s64) q * 0x58 + 0x800) >> 12);
     n   = (x << 12) >> 12;
     cnt = n / 8;
     rem = n % 8;
     y   = 0x38;
-    q   = func_02008e90((0x58 - x) << 12, data_ov114_020e6128.b51C - 8);
+    q   = FX_Div((0x58 - x) << 12, data_ov114_020e6128.b51C - 8);
     t   = data_ov114_020e6128.f514_b;
     if (t != 0) {
         y += data_ov114_020e6628[0x10];

@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK func_ov123_020d2754();
+M2C_UNK func_ov123_020d2754();                      /* extern */
 
 void func_ov123_020d42fc(void) {
     func_ov123_020d2754();

@@ -1,3 +1,4 @@
+/* compiler: 2.0/sp1p5 */
 /* near: 8 diffs with profile "2.0/sp1p5 -O4,s" */
 #include "m2c.h"
 

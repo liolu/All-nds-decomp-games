@@ -11,7 +11,7 @@ M2C_UNK func_ov123_020c9af4(M2C_UNK);               /* extern */
 M2C_UNK func_ov123_020ca3a4(M2C_UNK, M2C_UNK);      /* extern */
 M2C_UNK func_ov123_020ca49c(void **);               /* extern */
 M2C_UNK func_ov123_020cae80(s32);                   /* extern */
-extern M2C_UNK func_0200b7d8;
+extern M2C_UNK GX_LoadOBJPltt;
 extern M2C_UNK data_ov123_020ddee4;
 extern void *data_ov123_020e463c;
 extern M2C_UNK func_ov123_020bd1bc;
@@ -22,7 +22,7 @@ void func_ov123_020b9c0c(void) {
     func_ov123_020ae260();
     func_ov123_020cae80(M2C_FIELD(data_ov123_020e463c, s32 *, 4));
     func_ov123_020c9af4(0);
-    func_ov123_020ae580(&data_ov123_020ddee4, &func_0200b7d8);
+    func_ov123_020ae580(&data_ov123_020ddee4, &GX_LoadOBJPltt);
     func_ov123_020ca3a4(1, 1);
     func_ov123_020ca3a4(0, 0x15);
     func_ov123_020b2398(&sp0, 0);

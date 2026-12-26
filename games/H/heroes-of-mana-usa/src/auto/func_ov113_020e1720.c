@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-s32 func_0200ee40(s32, s32, void *);
+s32 OS_FreeToHeap(s32, s32, void *);
 s32 func_0200ed38(s32, s32, s32);
 
 typedef struct {
@@ -27,7 +27,7 @@ s32 func_ov113_020e1720(void) {
         for (i = 0; i < 4; i++) {
             void *v = data_ov113_020e4924.arr[i];
             if (v != NULL) {
-                func_0200ee40(0, -1, v);
+                OS_FreeToHeap(0, -1, v);
             }
         }
         return 0;

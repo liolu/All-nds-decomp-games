@@ -9,7 +9,7 @@ typedef struct W {
 } W;
 
 extern W *data_ov123_020e46e8;
-extern void func_0200fbb4(u16 *);
+extern void OS_GetMacAddress(u16 *);
 extern void func_ov123_020c7738(s32);
 extern s32 func_ov123_020c6c38(s32);
 extern void func_ov123_020c7718(s32);
@@ -20,7 +20,7 @@ static inline u32 vb(void) {
 s32 func_ov123_020c6cdc(void) {
     s32 r;
     u16 mac[3];
-    func_0200fbb4(mac);
+    OS_GetMacAddress(mac);
     data_ov123_020e46e8->seed = vb() + mac[0] + mac[1] + mac[2];
     data_ov123_020e46e8->seed = data_ov123_020e46e8->seed * 0x10dcd + 0x3039;
     data_ov123_020e46e8->a    = 0;

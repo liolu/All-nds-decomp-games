@@ -29,7 +29,7 @@ typedef struct {
     s32 f1e0;
 } G;
 extern G *data_ov000_02051548;
-s32 func_0202d478(s32, s32);
+s32 _s32_div_f(s32, s32);
 void getAnimation(void *, u16, s32, s32 *);
 typedef struct Pc {
     W0 w;
@@ -54,7 +54,7 @@ void ChgPalletToDarkByHP(Pc *o) {
     s32 out[3];
     s32 hp  = o->pe8->hp;
     s32 mx  = o->pe8->mx;
-    s32 pct = func_0202d478(hp * 100, mx);
+    s32 pct = _s32_div_f(hp * 100, mx);
     if (hp == 0) {
         o->b39 = 3;
     } else if (pct <= 30) {

@@ -1,7 +1,7 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-M2C_UNK func_020103a0(s32, M2C_UNK, s32);             /* extern */
+M2C_UNK MI_CpuFill8(s32, M2C_UNK, s32);             /* extern */
 extern void *data_ov123_020df160;
 
 void func_ov123_02067a7c(void *arg0, s32 arg1) {
@@ -22,7 +22,7 @@ void func_ov123_02067a7c(void *arg0, s32 arg1) {
             M2C_FIELD(data_ov123_020df160, s32 *, 0x2270) = (s32) ((temp_r3 + 3) & ~3);
             M2C_FIELD(data_ov123_020df160, s32 *, 0x2274) =
                 (s32) (M2C_FIELD(arg0, u32 *, 8) - ((4 - (M2C_FIELD(arg0, s32 *, 4) & 3)) & 3));
-            func_020103a0(M2C_FIELD(data_ov123_020df160, s32 *, 0x2270), 0, M2C_FIELD(data_ov123_020df160, s32 *, 0x2274));
+            MI_CpuFill8(M2C_FIELD(data_ov123_020df160, s32 *, 0x2270), 0, M2C_FIELD(data_ov123_020df160, s32 *, 0x2274));
         }
         M2C_FIELD(data_ov123_020df160, s32 *, 0x2278) = (s32) M2C_FIELD(arg0, s32 *, 0xC);
     }

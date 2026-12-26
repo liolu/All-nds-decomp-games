@@ -5,10 +5,10 @@ extern void func_0200faac(s32);
 extern void func_ov123_020678a4(void);
 extern void func_ov123_020693f0(void);
 extern u16 func_0200f498(void);
-extern void func_0200f420(void);
+extern void OS_InitTick(void);
 extern u16 func_0200f68c(void);
-extern void func_0200f64c(void);
-extern void func_0200f69c(void *);
+extern void OS_InitAlarm(void);
+extern void OS_CreateAlarm(void *);
 extern u8 *data_ov123_020df160;
 
 s32 func_ov123_020688f4(u8 *buf, u32 size) {
@@ -40,12 +40,12 @@ s32 func_ov123_020688f4(u8 *buf, u32 size) {
     func_ov123_020678a4();
     func_ov123_020693f0();
     if (func_0200f498() == 0) {
-        func_0200f420();
+        OS_InitTick();
     }
     if (func_0200f68c() == 0) {
-        func_0200f64c();
+        OS_InitAlarm();
     }
-    func_0200f69c(data_ov123_020df160 + 0x22cc);
+    OS_CreateAlarm(data_ov123_020df160 + 0x22cc);
     func_0200faac(irq);
     return 0;
 }

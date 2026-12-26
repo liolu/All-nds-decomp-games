@@ -30,14 +30,14 @@ typedef struct {
     int p3;
     int v;
 } O;
-extern void func_0200e5c0(void *);
+extern void OS_LockMutex(void *);
 extern void func_ov123_020740d4(int);
 extern void func_0200e644(void *);
 int func_ov123_02073e58(O *o) {
     unsigned char *a = (unsigned char *) o->a;
     unsigned char *b = *(unsigned char **) (a + 0x64);
     C *c             = *(C **) (b + 0xc4);
-    func_0200e5c0(b + 0xe0);
+    OS_LockMutex(b + 0xe0);
     if (o->v != 0) {
         c->v = o->v;
         func_ov123_020740d4(1);

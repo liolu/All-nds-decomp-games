@@ -1,51 +1,48 @@
-typedef struct {
-    unsigned short r : 5;
-    unsigned short g : 5;
-    unsigned short b : 5;
-    unsigned short a : 1;
-} Col;
-
-extern int func_0202d478(int, int);
-
-void func_ov119_020f0e64(Col *a, Col *b, Col *d, int mul, int div, int add) {
-    int r, g, bl;
-    d->a = 0;
-    r    = func_0202d478(b->r * mul, div);
-    g    = func_0202d478(b->g * mul, div);
-    bl   = func_0202d478(b->b * mul, div);
-    if (add == 0) {
-        int t;
-        d->b = 0;
-        d->g = d->b;
-        d->r = d->g;
-        t    = a->r - r;
+#include "m2c.h"
+typedef struct C {
+    u16 r : 5;
+    u16 g : 5;
+    u16 b : 5;
+    u16 a : 1;
+} C;
+s32 _s32_div_f(s32, s32);
+void func_ov119_020f0e64(C *arg0, C *arg1, C *arg2, s32 arg3, s32 arg4, s32 arg5) {
+    s32 dr, dg, db, t;
+    arg2->a = 0;
+    dr      = _s32_div_f(arg1->r * arg3, arg4);
+    dg      = _s32_div_f(arg1->g * arg3, arg4);
+    db      = _s32_div_f(arg1->b * arg3, arg4);
+    if (arg5 == 0) {
+        arg2->b = 0;
+        arg2->g = arg2->b;
+        arg2->r = arg2->g;
+        t       = arg0->r - dr;
         if (t > 0) {
-            d->r = t;
+            arg2->r = t;
         }
-        t = a->g - g;
+        t = arg0->g - dg;
         if (t > 0) {
-            d->g = t;
+            arg2->g = t;
         }
-        t = a->b - bl;
+        t = arg0->b - db;
         if (t > 0) {
-            d->b = t;
+            arg2->b = t;
         }
     } else {
-        int t;
-        d->b = 31;
-        d->g = d->b;
-        d->r = d->g;
-        t    = r + a->r;
-        if (t < 31) {
-            d->r = t;
+        arg2->b = 0x1F;
+        arg2->g = arg2->b;
+        arg2->r = arg2->g;
+        t       = dr + arg0->r;
+        if (t < 0x1F) {
+            arg2->r = t;
         }
-        t = g + a->g;
-        if (t < 31) {
-            d->g = t;
+        t = dg + arg0->g;
+        if (t < 0x1F) {
+            arg2->g = t;
         }
-        t = bl + a->b;
-        if (t < 31) {
-            d->b = t;
+        t = db + arg0->b;
+        if (t < 0x1F) {
+            arg2->b = t;
         }
     }
 }

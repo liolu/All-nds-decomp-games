@@ -1,3 +1,4 @@
+/* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
 typedef struct {
@@ -10,7 +11,7 @@ extern u32 data_ov117_020f0ec0[];
 extern u8 data_ov117_020f1ec0[];
 extern u32 data_ov117_020f23c0[];
 
-void func_0200ee40(s32, s32, u32);
+void OS_FreeToHeap(s32, s32, u32);
 void func_ov117_020e3700(void);
 
 void func_ov117_020e3710(void) {
@@ -21,10 +22,10 @@ void func_ov117_020e3710(void) {
     s32 off3;
     s32 k;
 
-    func_0200ee40(0, -1, data_ov117_020f0ec0[0]);
-    func_0200ee40(0, -1, data_ov117_020f0ec0[1]);
+    OS_FreeToHeap(0, -1, data_ov117_020f0ec0[0]);
+    OS_FreeToHeap(0, -1, data_ov117_020f0ec0[1]);
     for (i = 0; i < 7; i++) {
-        func_0200ee40(0, -1, data_ov117_020f23c0[i + 0x2a5]);
+        OS_FreeToHeap(0, -1, data_ov117_020f23c0[i + 0x2a5]);
     }
     func_ov117_020e3700();
     i   = 0;
@@ -48,5 +49,5 @@ void func_ov117_020e3710(void) {
         *(u16 *) (data_0203673c->tbl + 0x2c8 + 0x800 + off3) &= ~2;
         off3 += 2;
     } while (k < 0xf0);
-    func_0200ee40(0, -1, *(u32 *) (data_ov117_020f1ec0 + 0x510));
+    OS_FreeToHeap(0, -1, *(u32 *) (data_ov117_020f1ec0 + 0x510));
 }

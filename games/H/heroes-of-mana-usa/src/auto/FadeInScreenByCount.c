@@ -12,7 +12,7 @@ typedef struct {
     u32 bgm : 8;
 } G;
 extern G *data_ov000_02051548;
-s32 func_0202d478(s32, s32);
+s32 _s32_div_f(s32, s32);
 void SetBrightnessEng(s32, s32);
 void onceLoopOnAna(s32, s32, s32);
 void VBlankIntrWaitInGame(void);
@@ -26,7 +26,7 @@ void FadeInScreenByCount(s32 a, s32 b, s32 c) {
         i = -b;
         if (i <= 0) {
             do {
-                SetBrightnessEng(a, func_0202d478(i * 16, b));
+                SetBrightnessEng(a, _s32_div_f(i * 16, b));
                 if (c != 0) {
                     onceLoopOnAna(0, 1, 0x1f);
                 } else {

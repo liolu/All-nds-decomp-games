@@ -1,4 +1,4 @@
-extern void func_02010294(void *, void *, int);
+extern void MIi_CpuCopy16(void *, void *, int);
 extern void func_ov117_020e4f88(int, int);
 extern void func_ov117_020e4fb8(void);
 extern void func_ov117_020e4ff8(int, int, int, int);
@@ -31,7 +31,7 @@ void func_ov117_020e92c4(void) {
         func_ov117_020e4ff8(0xF4, 0x2C, func_ov117_020e5784(0x3B) + 0xF, 0);
         func_ov117_020e4ff8(0xF4, 0xB4, func_ov117_020e5784(0x3C) + 0x11, 0);
         func_ov117_020e6ad8(data_ov117_020f0ef8);
-        func_02010294(data_ov117_020f27d4, data_ov117_020f23d4 + ((unsigned int) (data_ov117_020f23c0[0x2AC] << 24) >> 21),
+        MIi_CpuCopy16(data_ov117_020f27d4, data_ov117_020f23d4 + ((unsigned int) (data_ov117_020f23c0[0x2AC] << 24) >> 21),
                       0x80);
         data_ov117_020f2e70.lo += 0x10;
     }

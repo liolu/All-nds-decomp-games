@@ -97,7 +97,7 @@ void deleteHataIcon(void);
 s32 func_ov004_020cadd0(u32, u32, u32, void *, s32, s32, s32);
 s32 func_ov004_020cadac(u32, u32, u32, void *);
 void func_ov004_020cb1dc(s32, u32, s32);
-void func_0200ee40(u32, s32, void *);
+void OS_FreeToHeap(u32, s32, void *);
 void BGM_Change(s32);
 void ResetUnitSelect(void);
 void FadeInScreen(s32);
@@ -174,7 +174,7 @@ void GoAikyoEffect(void) {
                     }
                 }
                 if (buf != 0) {
-                    func_0200ee40(0, -1, buf);
+                    OS_FreeToHeap(0, -1, buf);
                 }
                 if (r6 == 1) {
                     if (data_ov000_02051548->lo != 0) {
@@ -198,12 +198,12 @@ void GoAikyoEffect(void) {
                         }
                     }
                     if (n->p14 != 0) {
-                        func_0200ee40(0, -1, n->p14);
+                        OS_FreeToHeap(0, -1, n->p14);
                         n->p14 = 0;
                     }
                     *pp = n->next;
                     if (n != 0) {
-                        func_0200ee40(0, -1, n);
+                        OS_FreeToHeap(0, -1, n);
                     }
                     break;
                 }

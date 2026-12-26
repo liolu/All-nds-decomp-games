@@ -53,10 +53,10 @@ extern P5 data_ov121_020f5d40;
 
 void func_ov121_020ec6ac(s32, s32, s32);
 void func_ov121_020f2b34(void);
-void func_0200acf4(void *, s32, s32);
-void func_020096cc(void *, s32);
-void *func_0200a860(void);
-void func_02010294(void *, void *, s32);
+void G2x_SetBlendBrightness_(void *, s32, s32);
+void GXx_SetMasterBrightness_(void *, s32);
+void *G2_GetBG2ScrPtr(void);
+void MIi_CpuCopy16(void *, void *, s32);
 void func_ov121_020f2bcc(s32, s32, s32, s32, s32, s32, s32);
 void func_ov121_020e9aa8(s32, s32, s32, s32, s32);
 void func_ov121_020eb584(s32, s32, s32, s32, s32, s32);
@@ -71,8 +71,8 @@ void func_ov121_020f3504(s32 mode, s32 arg) {
     func_ov121_020ec6ac(-6, 1, 2);
     func_ov121_020f2b34();
     *(volatile u16 *) 0x4000050 = 0;
-    func_0200acf4((void *) 0x4000050, 0x1b, -6);
-    func_020096cc((void *) 0x400006c, 0);
+    G2x_SetBlendBrightness_((void *) 0x4000050, 0x1b, -6);
+    GXx_SetMasterBrightness_((void *) 0x400006c, 0);
     ((DispCnt *) 0x4000000)->bg  = 0x1b;
     data_ov121_020f6d40.w0       = 0x280;
     *(volatile u16 *) 0x4000048  = (*(volatile u16 *) 0x4000048 & ~0x3f) | 0x1f;
@@ -83,7 +83,7 @@ void func_ov121_020f3504(s32 mode, s32 arg) {
     data_ov121_020f6d40.a44      = mode;
     switch (mode) {
         case 1:
-            func_02010294(data_ov121_020f6d40.a70, func_0200a860(), 0x800);
+            MIi_CpuCopy16(data_ov121_020f6d40.a70, G2_GetBG2ScrPtr(), 0x800);
             func_ov121_020f2bcc(0x14, 0x18, 0xa, 3, 0xb, 0x13, 0);
             func_ov121_020e9aa8(0, 1, 2, 0, 3);
             func_ov121_020eb584(8, 0xa, 0x42, 1, 2, 0);
@@ -95,7 +95,7 @@ void func_ov121_020f3504(s32 mode, s32 arg) {
         case 2:
             data_ov121_020f6d40.w8 = 0x7d0;
             func_ov121_020ec2a4(0, 0, data_ov121_020f5d9c, 0, 0, data_ov121_020f6cf0, 8);
-            func_02010294(data_ov121_020f6d40.a70, func_0200a860(), 0x800);
+            MIi_CpuCopy16(data_ov121_020f6d40.a70, G2_GetBG2ScrPtr(), 0x800);
             func_ov121_020f2bcc(0, 0x18, 0xa, 3, 5, 0x13, 0);
             func_ov121_020f2bcc(0xa, 0x18, 0xa, 3, 0x11, 0x13, 0);
             func_ov121_020e9aa8(0, 1, 2, 0, 3);
@@ -111,7 +111,7 @@ void func_ov121_020f3504(s32 mode, s32 arg) {
             data_ov121_020f77d8         = 2;
             return;
         case 3:
-            func_02010294(data_ov121_020f6d40.a70, func_0200a860(), 0x800);
+            MIi_CpuCopy16(data_ov121_020f6d40.a70, G2_GetBG2ScrPtr(), 0x800);
             func_ov121_020f2bcc(0x14, 0x18, 0xa, 3, 0xb, 0x13, 0);
             func_ov121_020e9aa8(0, 1, 2, 0, 3);
             func_ov121_020eb584(7, 0xa, 0x44, 1, 2, 0);
@@ -122,9 +122,9 @@ void func_ov121_020f3504(s32 mode, s32 arg) {
             return;
         case 0:
             if ((u32) (arg - 0x68) <= 3) {
-                func_02010294(data_ov121_020f6d40.a78, func_0200a860(), 0x800);
+                MIi_CpuCopy16(data_ov121_020f6d40.a78, G2_GetBG2ScrPtr(), 0x800);
             } else {
-                func_02010294(data_ov121_020f6d40.a70, func_0200a860(), 0x800);
+                MIi_CpuCopy16(data_ov121_020f6d40.a70, G2_GetBG2ScrPtr(), 0x800);
             }
             func_ov121_020f2bcc(0, 0x18, 0xa, 3, 0xb, 0x13, 0);
             func_ov121_020e9aa8(0, 1, 2, 0, 3);

@@ -37,7 +37,7 @@ extern SW *data_ov000_02051548;
 extern u8 data_ov003_020b532c[];
 extern Glb data_ov003_020b54e8;
 
-void func_02010294(void *, void *, s32);
+void MIi_CpuCopy16(void *, void *, s32);
 void SetTrsDataForEtc(void *, s32);
 void func_ov121_020f3274(s32, s32);
 s32 func_ov121_020ece08(void);
@@ -58,7 +58,7 @@ s32 Sample_SetUp2PlayerVS(void) {
 
     if (data_ov000_02051548->net == 0) {
         t.f = 9;
-        func_02010294(data_ov003_020b532c, t.d, 0x48);
+        MIi_CpuCopy16(data_ov003_020b532c, t.d, 0x48);
         SetTrsDataForEtc(&t, 0x4c);
         func_ov121_020f3274(0x20, 0x400);
         z                        = 0;

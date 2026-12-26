@@ -44,10 +44,10 @@ typedef struct {
     u16 h12;
 } Ip;
 
-extern TInfo data_02038660;
+extern TInfo OSi_ThreadInfo;
 
-void func_02010434(void *, s32, u32);
-void func_0200de08(s32);
+void MI_CpuCopy8(void *, s32, u32);
+void OS_WakeupThreadDirect(s32);
 s32 func_0200fa98(void);
 void func_0200faac(s32);
 s32 func_ov123_020702fc(Hdr *, s32, Ip *, s32);
@@ -61,7 +61,7 @@ void func_ov123_0206da90(Ip *ip, Hdr *h, s32 len) {
         return;
     }
     irq = func_0200fa98();
-    for (t = data_02038660.head; t != NULL; t = t->next) {
+    for (t = OSi_ThreadInfo.head; t != NULL; t = t->next) {
         s = t->sock;
         if (s == NULL || s->f0 == 0 || s->f8 != 0xA) {
             continue;
@@ -89,10 +89,10 @@ void func_ov123_0206da90(Ip *ip, Hdr *h, s32 len) {
             } else {
                 s->f44 = n;
             }
-            func_02010434((u8 *) h + 8, s->f40, s->f44);
+            MI_CpuCopy8((u8 *) h + 8, s->f40, s->f44);
             if (s->f4 == 3) {
                 s->f4 = 0;
-                func_0200de08(s->f0);
+                OS_WakeupThreadDirect(s->f0);
             } else if (s->f38 != NULL) {
                 if (s->f38(s->f40, s->f44, s) != 0) {
                     s->f44 = 0;

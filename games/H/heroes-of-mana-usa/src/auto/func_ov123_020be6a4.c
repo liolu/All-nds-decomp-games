@@ -2,7 +2,7 @@
 #include "m2c.h"
 
 M2C_UNK func_ov123_020ae580(M2C_UNK *, M2C_UNK *);  /* extern */
-extern M2C_UNK func_0200b72c;
+extern M2C_UNK GX_LoadBGPltt;
 extern M2C_UNK data_ov123_020de088;
 extern M2C_UNK data_ov123_020de0a0;
 extern M2C_UNK data_ov123_020de0b8;
@@ -11,7 +11,7 @@ extern M2C_UNK func_0200be04;
 
 void func_ov123_020be6a4(void) {
     func_ov123_020ae580(&data_ov123_020de088, &func_0200be04);
-    func_ov123_020ae580(&data_ov123_020de0a0, &func_0200b72c);
+    func_ov123_020ae580(&data_ov123_020de0a0, &GX_LoadBGPltt);
     func_ov123_020ae580(&data_ov123_020de0b8, &func_0200bb64);
     *(volatile u16 *) 0x04001008 = (*(volatile u16 *) 0x04001008 & ~3) | 3;
     *(volatile u16 *) 0x0400100A = (*(volatile u16 *) 0x0400100A & ~3) | 3;

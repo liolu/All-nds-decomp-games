@@ -36,8 +36,8 @@ extern void func_ov123_020c5ef8(s32);
 extern s32 func_0200fa98(void);
 extern void func_0200faac(s32);
 extern void func_0200fddc(void);
-extern void *func_0201b034(s32);
-extern void func_02010434(void *, void *, s32);
+extern void *MB_CommGetChildUser(s32);
+extern void MI_CpuCopy8(void *, void *, s32);
 
 void func_ov123_020c5908(s32 n, s32 st, A *a) {
     G *g;
@@ -85,11 +85,11 @@ void func_ov123_020c5908(s32 n, s32 st, A *a) {
             }
             data_ov123_020e46c8->h4 |= 1 << n;
             func_ov123_020c60c0(n);
-            src = func_0201b034(n);
+            src = MB_CommGetChildUser(n);
             if (src == 0) {
                 return;
             }
-            func_02010434(src, (u8 *) data_ov123_020e46c8 + 0xe + (n - 1) * 0x1e, 0x16);
+            MI_CpuCopy8(src, (u8 *) data_ov123_020e46c8 + 0xe + (n - 1) * 0x1e, 0x16);
             break;
         case 14:
             data_ov123_020e46c8->h4 &= ~(1 << n);

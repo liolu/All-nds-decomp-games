@@ -30,7 +30,7 @@ typedef struct {
 extern G *data_ov109_020ea320;
 
 u16 *ReadShipsCompFile(s32, s32, s32 *);
-void func_0200ee40(s32, s32, void *);
+void OS_FreeToHeap(s32, s32, void *);
 u8 *getNameString(s32, s32, s32 *);
 void PutStringByObj(u8 *, u8 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 Icon *SetStatusIcon(s32, s32, s32, s32, s32, s32, s32, void *, s32, s32);
@@ -58,12 +58,12 @@ void PutConfirmationInShip(s32 a, s32 b, s32 flag) {
         dst++;
     }
     if (orig != NULL) {
-        func_0200ee40(0, -1, orig);
+        OS_FreeToHeap(0, -1, orig);
     }
     name = getNameString(a, b, &len);
     PutStringByObj(name, name + len, 0, 0x80, 0x50, 0, 1, 0, 0, 1, 0);
     if (name != NULL) {
-        func_0200ee40(0, -1, name);
+        OS_FreeToHeap(0, -1, name);
     }
     if (flag == 0) {
         col     = data_ov109_020ea320->c34c;

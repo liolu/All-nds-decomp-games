@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-M2C_UNK func_02003bec();
+M2C_UNK NNS_SndMain();                              /* extern */
 
 void func_ov123_020c364c(void) {
-    func_02003bec();
+    NNS_SndMain();
 }

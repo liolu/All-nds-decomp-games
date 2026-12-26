@@ -14,7 +14,7 @@ extern u8 data_ov123_020d9824;
 extern s32 data_ov123_020df200;
 extern u8 data_ov123_020df210;
 extern Ent data_ov123_020df274[];
-extern u16 data_ov123_020df29e[];
+extern u16 data_ov123_020df27e[];
 u64 func_0200f510(void);
 s32 func_0200fa98(void);
 void func_0200faac(s32);

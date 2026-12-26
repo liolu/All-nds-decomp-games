@@ -29,7 +29,7 @@ extern void func_ov123_020ba284(void);
 G *func_ov123_020ca4ec(s32, s32);
 void func_ov123_020b2398(s32 *, s32);
 s32 func_020213f0(const void *, const void *, s32);
-void func_020103a0(void *, u8, u32);
+void MI_CpuFill8(void *, u8, u32);
 void func_ov123_020ba2e0(void);
 void func_ov123_020ae8d8(s32);
 void func_ov123_020ae2a4(s32, s32, s32);
@@ -54,7 +54,7 @@ void func_ov123_020ba3b8(void) {
     if (func_020213f0(g->s, data_ov123_020ddf58, 3) != 0) {
         g->b14 = 3;
     } else {
-        func_020103a0(g->s, 0, 0xc);
+        MI_CpuFill8(g->s, 0, 0xc);
         data_ov123_020e463c->b14 = 0;
     }
     func_ov123_020ba2e0();

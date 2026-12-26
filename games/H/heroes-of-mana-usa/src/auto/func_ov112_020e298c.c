@@ -16,8 +16,8 @@ typedef struct Tp {
     u16 w;
 } Tp;
 void func_ov112_020e287c(void);
-void func_02015278(void);
-s32 func_02015358(Tp *);
+void TP_RequestSamplingAsync(void);
+s32 TP_WaitCalibratedResult(Tp *);
 u32 func_ov112_020e5154(u16, u16, s32, s32, u32, u32);
 extern G data_ov112_020ec568;
 
@@ -27,8 +27,8 @@ s32 func_ov112_020e298c(u32 arg) {
     while (1) {
         func_ov112_020e287c();
         do {
-            func_02015278();
-        } while (func_02015358(&tp) != 0);
+            TP_RequestSamplingAsync();
+        } while (TP_WaitCalibratedResult(&tp) != 0);
         if (tp.z == 1) {
             if (tp.w == 0) {
                 r = func_ov112_020e5154(tp.x, tp.y, arg, 0x78, data_ov112_020ec568.f.a, data_ov112_020ec568.f.b);

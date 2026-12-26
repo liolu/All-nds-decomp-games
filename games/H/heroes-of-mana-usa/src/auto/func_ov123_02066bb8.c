@@ -13,7 +13,7 @@ extern u8 *data_ov123_020df160;
 extern u8 func_ov123_020669a8;
 void func_ov123_020676ac(s32);
 void func_ov123_0206759c(void);
-s32 func_02019f54(void *, void *, u32);
+s32 WM_StartDCF(void *, void *, u32);
 void func_ov123_020677b0(s32, void *, s32, s32);
 
 void func_ov123_02066bb8(M *m) {
@@ -51,7 +51,7 @@ void func_ov123_02066bb8(M *m) {
                     w = m->val;
                     if (w >= 1 && w <= 0x7D7) {
                         *(u16 *) (data_ov123_020df160 + 0x2282) = w;
-                        r = func_02019f54(&func_ov123_020669a8, data_ov123_020df160 + 0x1500, 0x620);
+                        r = WM_StartDCF(&func_ov123_020669a8, data_ov123_020df160 + 0x1500, 0x620);
                         if (r == 2) {
                             return;
                         }

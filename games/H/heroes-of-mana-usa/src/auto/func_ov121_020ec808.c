@@ -16,8 +16,8 @@ typedef struct D {
 } D;
 extern D data_ov121_020f6d40;
 void func_ov121_020ec75c(void);
-void func_02015278(void);
-s32 func_02015358(Q *);
+void TP_RequestSamplingAsync(void);
+s32 TP_WaitCalibratedResult(Q *);
 s32 func_ov121_020ead58(s32, s32, s32, s32, s32, s32);
 
 s32 func_ov121_020ec808(s32 n) {
@@ -25,8 +25,8 @@ s32 func_ov121_020ec808(s32 n) {
     while (1) {
         func_ov121_020ec75c();
         do {
-            func_02015278();
-        } while (func_02015358(&q) != 0);
+            TP_RequestSamplingAsync();
+        } while (TP_WaitCalibratedResult(&q) != 0);
         if (q.t == 1) {
             if (q.v == 0) {
                 s32 t = func_ov121_020ead58(q.x, q.y, 0, 0x31, data_ov121_020f6d40.f, data_ov121_020f6d40.a);

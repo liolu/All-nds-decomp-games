@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-void func_02010294(void *, void *, s32);
+void MIi_CpuCopy16(void *, void *, s32);
 void func_ov120_020ea1d0(s32, u32);
 extern u8 *data_0203673c;
 extern u8 data_ov120_020f41e0[];
@@ -22,7 +22,7 @@ void func_ov120_020ea530(void) {
         if ((((u32) * (s32 *) (r8 + 0xC)) << 3) >> 31) {
             x = (((u32) * (s32 *) (r8 + 0x10)) << 2) >> 24;
             if ((x >= 0x32) && (x <= 0x5C)) {
-                func_02010294(r8, *(u8 **) (data_ov120_020f41e0 + 4) + r10, 0x14);
+                MIi_CpuCopy16(r8, *(u8 **) (data_ov120_020f41e0 + 4) + r10, 0x14);
                 func_ov120_020ea1d0(cnt, (((u32) * (s32 *) (r8 + 0x10)) << 2) >> 24);
                 r10 += 0x14;
                 cnt += 1;

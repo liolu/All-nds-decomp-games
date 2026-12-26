@@ -2,4 +2,4 @@
 #include "m2c.h"
 
 u32 data_02042180[1];
-u32 data_02042184[7];
+u32 __global_destructor_chain[7];

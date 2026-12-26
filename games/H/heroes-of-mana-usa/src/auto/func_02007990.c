@@ -10,11 +10,11 @@ typedef struct Link {
     void *prev;
     void *next;
 } Link;
-void func_02007a4c();
+void SetFirstObject();
 void func_02007990(List *list, void *obj) {
     Link *l;
     if (list->head == NULL) {
-        func_02007a4c();
+        SetFirstObject();
         return;
     }
     l                                                  = (Link *) ((u32) obj + list->offset);

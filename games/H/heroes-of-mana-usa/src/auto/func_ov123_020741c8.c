@@ -1,7 +1,7 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-M2C_UNK func_02010434(s32, void *, u32);              /* extern */
+M2C_UNK MI_CpuCopy8(s32, void *, u32);              /* extern */
 u32 func_ov123_0206c9a8(void *, u32, s32, s32, void *); /* extern */
 u32 func_ov123_020757dc(s32, void *);               /* extern */
 extern void *(*data_ov123_020df1c4)(s32);
@@ -50,10 +50,10 @@ loop_1:
             var_r4 = (s32) var_r9;
         }
         temp_r11 = var_r5 - var_r4;
-        func_02010434(var_r10, temp_r0 + 5, (u32) var_r4);
+        MI_CpuCopy8(var_r10, temp_r0 + 5, (u32) var_r4);
         var_r10 += var_r4;
         var_r9 -= var_r4;
-        func_02010434(var_r8, temp_r0 + 5 + var_r4, temp_r11);
+        MI_CpuCopy8(var_r8, temp_r0 + 5 + var_r4, temp_r11);
         M2C_FIELD(temp_r0, s8 *, 0) = (s8) spC;
         var_r8 += temp_r11;
         M2C_FIELD(temp_r0, s8 *, 1) = (s8) sp10;

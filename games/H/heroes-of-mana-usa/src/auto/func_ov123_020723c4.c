@@ -22,7 +22,7 @@ typedef struct {
 typedef struct {
     A p0;
 } Dummy;
-void func_0200dda0(void *);
+void OS_WakeupThread(void *);
 s32 func_ov123_0206c804(s32, s32);
 void func_ov123_0206d34c(u16, u16, s32);
 s32 func_ov123_02072264(s32, s32, void *);
@@ -93,6 +93,6 @@ s32 func_ov123_020723c4(u8 *arg0) {
         r = -0x4c;
     }
     *(u16 *) (t + 0x102) = a->f20;
-    func_0200dda0(t + 0x104);
+    OS_WakeupThread(t + 0x104);
     return r;
 }

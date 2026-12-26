@@ -30,7 +30,7 @@ typedef struct {
     unsigned int hi : 24;
 } B8;
 extern B8 data_ov117_020f2e70;
-void func_02010294(void *, void *, unsigned int);
+void MIi_CpuCopy16(void *, void *, unsigned int);
 void func_ov117_020e4f88(int, int);
 void func_ov117_020e4fb8(void);
 void func_ov117_020e4ff8(int, int, int, int);
@@ -56,10 +56,10 @@ void func_ov117_020e8808(void) {
         func_ov117_020e4ff8(0xF4, 0x2C, func_ov117_020e5784(0x2C) + 0xF, 0);
         func_ov117_020e4ff8(0xF4, 0xB4, func_ov117_020e5784(0x2D) + 0x11, 0);
         func_ov117_020e6ad8(&data_ov117_020f10c8);
-        func_02010294(data_ov117_020f27d4, data_ov117_020f23d4 + ((unsigned int) data_ov117_020f23c0.idx << 3), 0x80);
+        MIi_CpuCopy16(data_ov117_020f27d4, data_ov117_020f23d4 + ((unsigned int) data_ov117_020f23c0.idx << 3), 0x80);
         data_ov117_020f2e70.lo = data_ov117_020f2e70.lo + 0x10;
         if (data_ov117_020f10c8.flag != 0) {
-            func_02010294(data_ov117_020f10ec, data_ov117_020f23d4 + ((unsigned int) data_ov117_020f23c0.idx << 3),
+            MIi_CpuCopy16(data_ov117_020f10ec, data_ov117_020f23d4 + ((unsigned int) data_ov117_020f23c0.idx << 3),
                           (unsigned int) data_ov117_020f10c8.cnt << 3);
             data_ov117_020f2e70.lo = data_ov117_020f10c8.cnt + data_ov117_020f2e70.lo;
         }

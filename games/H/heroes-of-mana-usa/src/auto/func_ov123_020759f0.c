@@ -9,7 +9,7 @@ void func_ov123_02077840(void *obj, void *dst);
 void func_ov123_02077fb4(void *obj);
 void func_ov123_02077ef4(void *obj, void *src, s32 size);
 void func_ov123_02077e80(void *obj, void *dst);
-void func_020103a0(void *dst, u8 value, u32 size);
+void MI_CpuFill8(void *dst, u8 value, u32 size);
 s32 func_020213f0(void *a, void *b, s32 size);
 void func_ov123_02075c48(void *obj);
 
@@ -34,7 +34,7 @@ s32 func_ov123_020759f0(void *self, u8 *pkt) {
             pkt[4] = (u8) n;
             func_ov123_02077974(obj);
             func_ov123_020778b4(obj, *(void **) ((u8 *) self + 0x1D4), 0x10);
-            func_020103a0(L.b, 0x36, 0x30);
+            MI_CpuFill8(L.b, 0x36, 0x30);
             func_ov123_020778b4(obj, L.b, 0x30);
             func_ov123_020778b4(obj, (u8 *) self + 0x2E4, 8);
             func_ov123_020778b4(obj, pkt, 1);
@@ -42,7 +42,7 @@ s32 func_ov123_020759f0(void *self, u8 *pkt) {
             func_ov123_02077840(obj, L.a);
             func_ov123_02077974(obj);
             func_ov123_020778b4(obj, *(void **) ((u8 *) self + 0x1D4), 0x10);
-            func_020103a0(L.b, 0x5C, 0x30);
+            MI_CpuFill8(L.b, 0x5C, 0x30);
             func_ov123_020778b4(obj, L.b, 0x30);
             func_ov123_020778b4(obj, L.a, 0x10);
             func_ov123_02077840(obj, L.a);
@@ -55,7 +55,7 @@ s32 func_ov123_020759f0(void *self, u8 *pkt) {
             pkt[4] = (u8) n;
             func_ov123_02077fb4(obj);
             func_ov123_02077ef4(obj, *(void **) ((u8 *) self + 0x1D4), 0x14);
-            func_020103a0(L.b, 0x36, 0x28);
+            MI_CpuFill8(L.b, 0x36, 0x28);
             func_ov123_02077ef4(obj, L.b, 0x28);
             func_ov123_02077ef4(obj, (u8 *) self + 0x2E4, 8);
             func_ov123_02077ef4(obj, pkt, 1);
@@ -63,7 +63,7 @@ s32 func_ov123_020759f0(void *self, u8 *pkt) {
             func_ov123_02077e80(obj, L.a);
             func_ov123_02077fb4(obj);
             func_ov123_02077ef4(obj, *(void **) ((u8 *) self + 0x1D4), 0x14);
-            func_020103a0(L.b, 0x5C, 0x28);
+            MI_CpuFill8(L.b, 0x5C, 0x28);
             func_ov123_02077ef4(obj, L.b, 0x28);
             func_ov123_02077ef4(obj, L.a, 0x14);
             func_ov123_02077e80(obj, L.a);

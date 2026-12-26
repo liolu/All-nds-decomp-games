@@ -14,12 +14,12 @@ extern Gs *data_ov123_020df160;
 s32 func_0200fa98(void);
 void func_0200faac(s32);
 void func_ov123_02067a7c(void *, s32);
-s32 func_02018290(void *, s32);
+s32 WM_Init(void *, s32);
 void func_ov123_020676ac(s32);
-u16 func_02018f84(void);
+u16 WM_GetAllowedChannel(void);
 s32 func_02018490(void);
-s32 func_02018c08(void (*)(void));
-s32 func_02019324(void (*)(void));
+s32 WM_SetIndCallback(void (*)(void));
+s32 WM_Enable(void (*)(void));
 void func_ov123_020674e8(void);
 void func_ov123_020671dc(void);
 
@@ -44,7 +44,7 @@ s32 func_ov123_02068648(void *a, s32 b) {
             func_0200faac(irq);
             return 1;
     }
-    switch (func_02018290(data_ov123_020df160, (u16) data_ov123_020df160->w226c)) {
+    switch (WM_Init(data_ov123_020df160, (u16) data_ov123_020df160->w226c)) {
         case 3:
             func_ov123_020676ac(0xB);
             func_0200faac(irq);
@@ -63,7 +63,7 @@ s32 func_ov123_02068648(void *a, s32 b) {
         case 0:
             break;
     }
-    if (func_02018f84() == 0) {
+    if (WM_GetAllowedChannel() == 0) {
         if (func_02018490() != 0) {
             func_ov123_020676ac(0xB);
             func_0200faac(irq);
@@ -72,12 +72,12 @@ s32 func_ov123_02068648(void *a, s32 b) {
         func_0200faac(irq);
         return 5;
     }
-    if (func_02018c08(func_ov123_020674e8) != 0) {
+    if (WM_SetIndCallback(func_ov123_020674e8) != 0) {
         func_ov123_020676ac(0xB);
         func_0200faac(irq);
         return 7;
     }
-    switch (func_02019324(func_ov123_020671dc)) {
+    switch (WM_Enable(func_ov123_020671dc)) {
         case 2:
             func_ov123_020676ac(2);
             data_ov123_020df160->h2280 = 1;

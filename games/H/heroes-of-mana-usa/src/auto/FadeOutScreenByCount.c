@@ -14,7 +14,7 @@ extern G *data_ov000_02051548;
 s32 CallTrsForLoop(void);
 void SetBrightnessEng(s32, s32);
 void VBlankIntrWaitInGame(void);
-s32 func_0202d478(s32, s32);
+s32 _s32_div_f(s32, s32);
 void onceLoopOnAna(s32, s32, s32);
 
 void FadeOutScreenByCount(s32 screens, s32 count, s32 flag) {
@@ -27,7 +27,7 @@ void FadeOutScreenByCount(s32 screens, s32 count, s32 flag) {
         if (end <= 0) {
             v = 0;
             do {
-                SetBrightnessEng(screens, func_0202d478(v, count));
+                SetBrightnessEng(screens, _s32_div_f(v, count));
                 if (flag != 0) {
                     onceLoopOnAna(0, 1, 0x1F);
                 } else {

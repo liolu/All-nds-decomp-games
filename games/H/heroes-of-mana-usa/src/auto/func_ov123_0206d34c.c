@@ -2,7 +2,7 @@
 #include "m2c.h"
 
 s16 func_ov123_0206d460();                          /* extern */
-extern M2C_UNK data_02038660;
+extern M2C_UNK OSi_ThreadInfo;
 extern s32 data_ov123_020df200;
 
 void func_ov123_0206d34c(s16 arg0, u16 arg1, s32 arg2) {
@@ -10,7 +10,7 @@ void func_ov123_0206d34c(s16 arg0, u16 arg1, s32 arg2) {
     void *temp_r4;
 
     var_r2  = arg2;
-    temp_r4 = M2C_FIELD(M2C_FIELD(&data_02038660, void **, 4), void **, 0xA4);
+    temp_r4 = M2C_FIELD(M2C_FIELD(&OSi_ThreadInfo, void **, 4), void **, 0xA4);
     if (temp_r4 == NULL) {
         return;
     }

@@ -13,14 +13,14 @@ typedef struct Cs {
 } Cs;
 extern int func_02026c60(void *, int);
 extern int func_0200e6dc(void *);
-extern void func_0200e5c0(void *);
+extern void OS_LockMutex(void *);
 extern void func_0200e644(void *);
-extern int func_02022d00(void *, void *, char *, void *);
+extern int __pformatter(void *, void *, char *, void *);
 extern unsigned char data_02035d50[];
 extern unsigned char data_02041dd0[];
-extern TInfo data_02038660;
-extern Cs data_02041d40;
-extern Cs data_02041d64;
+extern TInfo OSi_ThreadInfo;
+extern Cs __cs_id;
+extern Cs __cs_ref;
 extern unsigned char func_02023524;
 
 int func_02023594(char *fmt, ...) {
@@ -29,18 +29,18 @@ int func_02023594(char *fmt, ...) {
         return -1;
     }
     if (func_0200e6dc(data_02041dd0) == 0) {
-        data_02041d40.v = data_02038660.cur->id;
-        data_02041d64.v = 1;
-    } else if (data_02041d40.v == data_02038660.cur->id) {
-        data_02041d64.v = data_02041d64.v + 1;
+        __cs_id.v  = OSi_ThreadInfo.cur->id;
+        __cs_ref.v = 1;
+    } else if (__cs_id.v == OSi_ThreadInfo.cur->id) {
+        __cs_ref.v = __cs_ref.v + 1;
     } else {
-        func_0200e5c0(data_02041dd0);
-        data_02041d40.v = data_02038660.cur->id;
-        data_02041d64.v = 1;
+        OS_LockMutex(data_02041dd0);
+        __cs_id.v  = OSi_ThreadInfo.cur->id;
+        __cs_ref.v = 1;
     }
-    r               = func_02022d00(&func_02023524, data_02035d50, fmt, (void *) ((((unsigned int) &fmt) & ~3) + 4));
-    data_02041d64.v = data_02041d64.v - 1;
-    if (data_02041d64.v == 0) {
+    r          = __pformatter(&func_02023524, data_02035d50, fmt, (void *) ((((unsigned int) &fmt) & ~3) + 4));
+    __cs_ref.v = __cs_ref.v - 1;
+    if (__cs_ref.v == 0) {
         func_0200e644(data_02041dd0);
     }
     return r;

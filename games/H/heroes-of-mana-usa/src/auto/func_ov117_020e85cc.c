@@ -23,7 +23,7 @@ typedef struct {
     u32 hi : 24;
 } Lo8;
 
-void func_02010294(void *, void *, u32);
+void MIi_CpuCopy16(void *, void *, u32);
 void func_ov117_020e4f88(s32, s32);
 void func_ov117_020e4fb8();
 void func_ov117_020e4ff8(s32, s32, s32, s32);
@@ -52,7 +52,7 @@ void func_ov117_020e85cc(void) {
     func_ov117_020e4ff8(0xF4, 0x2C, func_ov117_020e5784(0x13) + 0xF, 0);
     func_ov117_020e4ff8(0xF4, 0xB4, func_ov117_020e5784(0x14) + 0x11, 0);
     func_ov117_020e6ad8(data_ov117_020f0ecc);
-    func_02010294(data_ov117_020f27d4, data_ov117_020f23d4 + data_ov117_020f23c0.fl.idx * 8, 0x80);
+    MIi_CpuCopy16(data_ov117_020f27d4, data_ov117_020f23d4 + data_ov117_020f23c0.fl.idx * 8, 0x80);
     data_ov117_020f2e70.lo = data_ov117_020f2e70.lo + 0x10;
     func_ov117_020e4f88(0, 0x400);
     if (data_ov117_020f23c0.fl.b != 0) {

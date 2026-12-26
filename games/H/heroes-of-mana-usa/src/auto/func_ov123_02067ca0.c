@@ -15,12 +15,12 @@ extern G *data_ov123_020df160;
 u32 func_0200fa98(void);
 void func_0200faac(u32);
 void func_ov123_020676ac(s32);
-u16 *func_02018b3c(void);
-void func_0200e7cc(void *, s32);
+u16 *WMi_GetStatusAddress(void);
+void DC_InvalidateRange(void *, s32);
 s32 func_02018490(void);
-s32 func_02019384(void *);
-s32 func_02019404(void *);
-s32 func_020194a0(void *);
+s32 WM_Disable(void *);
+s32 WM_PowerOff(void *);
+s32 WM_Reset(void *);
 void func_ov123_020671dc(void);
 void func_ov123_020664ec(void);
 
@@ -59,8 +59,8 @@ s32 func_ov123_02067ca0(void) {
                 data_ov123_020df160->h2280 = 9;
                 goto done3;
             }
-            st = func_02018b3c();
-            func_0200e7cc(st, 2);
+            st = WMi_GetStatusAddress();
+            DC_InvalidateRange(st, 2);
             switch (*st) {
                 case 0:
                     r = func_02018490();
@@ -72,14 +72,14 @@ s32 func_ov123_02067ca0(void) {
                     }
                     break;
                 case 1:
-                    r = func_02019384(func_ov123_020671dc);
+                    r = WM_Disable(func_ov123_020671dc);
                     break;
                 case 2:
-                    r = func_02019404(func_ov123_020671dc);
+                    r = WM_PowerOff(func_ov123_020671dc);
                     break;
                 default:
                     data_ov123_020df160->b26b = 1;
-                    r                         = func_020194a0(func_ov123_020664ec);
+                    r                         = WM_Reset(func_ov123_020664ec);
                     break;
             }
             switch (r) {

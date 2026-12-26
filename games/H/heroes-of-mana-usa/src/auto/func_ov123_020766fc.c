@@ -1,7 +1,7 @@
 /* compiler: 1.2/sp2p3 */
 /* near start: 35 diffs with profile "1.2/sp2p3" */
 #include "m2c.h"
-extern void func_02010434(void *, void *, s32);
+extern void MI_CpuCopy8(void *, void *, s32);
 extern s32 func_020213f0(void *, void *, s32);
 extern void func_ov123_02077580(void *);
 
@@ -10,7 +10,7 @@ void func_ov123_020766fc(u8 *a, u8 *b) {
     u8 *q;
     u8 len;
     u8 *p;
-    func_02010434(b + 2, a + 0x54, 0x20);
+    MI_CpuCopy8(b + 2, a + 0x54, 0x20);
     q   = b + 0x22;
     old = a[0x30];
     b   = (u8 *) ((s32) b + 0x23);
@@ -24,7 +24,7 @@ void func_ov123_020766fc(u8 *a, u8 *b) {
         if (len == 0) {
             a[0x30] = 0;
         } else {
-            func_02010434(b, a + 0x74, 0x20);
+            MI_CpuCopy8(b, a + 0x74, 0x20);
             a[0x30] = 1;
         }
         a[0x31] = 0;

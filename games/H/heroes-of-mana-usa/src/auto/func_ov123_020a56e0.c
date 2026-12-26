@@ -1,7 +1,7 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK func_02010434(M2C_UNK, s32 *, M2C_UNK);       /* extern */
+M2C_UNK MI_CpuCopy8(M2C_UNK, s32 *, M2C_UNK);       /* extern */
 s32 func_ov123_020a56b4();                          /* extern */
 
 s32 func_ov123_020a56e0(M2C_UNK arg0, M2C_UNK arg1) {
@@ -11,8 +11,8 @@ s32 func_ov123_020a56e0(M2C_UNK arg0, M2C_UNK arg1) {
     if (func_ov123_020a56b4() == 0) {
         return 0;
     }
-    func_02010434(arg0, &sp0, 4);
-    func_02010434(arg1, &sp4, 4);
+    MI_CpuCopy8(arg0, &sp0, 4);
+    MI_CpuCopy8(arg1, &sp4, 4);
     if ((sp0 | sp4) == -2) {
         return 0;
     }

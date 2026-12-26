@@ -1,32 +1,36 @@
 /* compiler: 2.0/sp1p5 -O2,p */
+/* near start: 10 diffs with profile "2.0/sp1p5 -O2,p" */
+/* near start: 14 diffs with profile "2.0/sp1p5" */
 #include "m2c.h"
-typedef struct {
+typedef struct Rect {
     u16 x;
     u16 y;
     u16 w;
     u16 h;
-    u32 flag : 1;
+    u32 type : 1;
     u32 mask : 16;
     u32 id : 15;
-} E;
-extern E data_ov117_020edc00[];
-s32 func_ov117_020e4eac(s32 x, s32 y, s32 i, s32 end, u32 flag, u32 mask) {
+} Rect;
+extern Rect data_ov117_020edc00[];
+s32 func_ov117_020e4eac(s32 px, s32 py, s32 i, s32 end, u32 type, u32 mask) {
+    Rect *p;
+    Rect *q;
     if (i < end) {
-        E *e   = &data_ov117_020edc00[i];
-        E *f   = e;
-        u32 fl = flag;
-        u32 mk = mask;
+        u32 ty;
+        u32 mk;
+        p  = &data_ov117_020edc00[i];
+        ty = type;
+        mk = mask;
+        q  = p;
         do {
-            s32 ex = e->x;
-            s32 r  = ex + e->w;
-            s32 ey = e->y;
-            s32 b  = ey + e->h;
-            if (fl == f->flag && (mk & f->mask) != 0 && x > ex && x < r && y > ey && y < b) {
+            s32 x  = p->x;
+            s32 x2 = x + p->w;
+            s32 y  = p->y;
+            s32 y2 = y + p->h;
+            if (ty == q->type && (mk & q->mask) && px > x && px < x2 && py > y && py < y2) {
                 return data_ov117_020edc00[i].id;
             }
-            i++;
-            e++;
-            f++;
+            i++, p++, q++;
         } while (i < end);
     }
     return -1;

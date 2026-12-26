@@ -16,7 +16,7 @@ typedef struct D {
 extern D *data_ov123_020e170c;
 extern void func_ov123_02099778(void);
 extern void func_ov123_020997c4(void);
-extern void func_020103a0(void *, s32, s32);
+extern void MI_CpuFill8(void *, s32, s32);
 extern s32 func_ov123_02091824(P *);
 extern void func_ov123_02099524(s32, s32);
 void func_ov123_02099b20(void) {
@@ -25,7 +25,7 @@ void func_ov123_02099b20(void) {
         if (data_ov123_020e170c->state != 1) {
             return;
         }
-        func_020103a0(&p, 0, 12);
+        MI_CpuFill8(&p, 0, 12);
         p.a                        = data_ov123_020e170c->v0;
         p.b                        = data_ov123_020e170c->v1;
         p.f0                       = func_ov123_020997c4;

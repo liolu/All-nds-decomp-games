@@ -8,7 +8,7 @@ typedef struct Ob {
 s32 func_0200fa98(void);
 void func_0200faac(s32);
 s32 func_ov123_020726a0(Ob *);
-void func_0200dd50(void *);
+void OS_SleepThread(void *);
 
 s32 func_ov123_020726c4(Ob *obj, s32 a, s32 b, u32 *out, u32 flags) {
     u8 *base = obj->base;
@@ -34,7 +34,7 @@ s32 func_ov123_020726c4(Ob *obj, s32 a, s32 b, u32 *out, u32 flags) {
             n = 0;
             break;
         }
-        func_0200dd50(base + 0x104);
+        OS_SleepThread(base + 0x104);
     }
     func_0200faac(st);
     return n;

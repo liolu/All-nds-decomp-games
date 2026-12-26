@@ -1,8 +1,8 @@
-/* compiler: 1.2/sp3 */
+/* compiler: 1.2/sp3  */
 #include "m2c.h"
 
-s32 func_02004e58(u32, s32);             /* extern */
-void *func_02005094();                   /* extern */
+s32 NNS_SndArcGetFileAddress(u32, s32);             /* extern */
+void *NNS_SndArcGetWaveArcInfo();                   /* extern */
 s32 func_02005b1c(u32, M2C_UNK, M2C_UNK);           /* extern */
 s32 func_02005c3c(u32, M2C_UNK, M2C_UNK);           /* extern */
 
@@ -11,7 +11,7 @@ s32 func_02005ebc(s32 arg0, s32 arg1, M2C_UNK arg2, M2C_UNK arg3, s32 *arg4) {
     s32 var_r0;
     void *temp_r0;
 
-    temp_r0 = func_02005094();
+    temp_r0 = NNS_SndArcGetWaveArcInfo();
     if (temp_r0 == NULL) {
         return 5;
     }
@@ -27,7 +27,7 @@ s32 func_02005ebc(s32 arg0, s32 arg1, M2C_UNK arg2, M2C_UNK arg3, s32 *arg4) {
         }
         goto block_9;
     }
-    var_r0 = func_02004e58((u32) (M2C_FIELD(temp_r0, s32 *, 0) << 8) >> 8, temp_r1);
+    var_r0 = NNS_SndArcGetFileAddress((u32) (M2C_FIELD(temp_r0, s32 *, 0) << 8) >> 8, temp_r1);
 block_9:
     if (arg4 != NULL) {
         *arg4 = var_r0;

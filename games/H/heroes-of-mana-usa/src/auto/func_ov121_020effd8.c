@@ -73,7 +73,7 @@ extern Cp data_ov121_020f6d50[];
 extern u8 data_ov121_020f5cb0[];
 extern Dd data_ov121_020f7788;
 extern void func_ov121_020ebfd4(s32, s32, s32, s32, s32, s32, s32);
-extern void func_02010294(const void *, void *, u32);
+extern void MIi_CpuCopy16(const void *, void *, u32);
 
 void func_ov121_020effd8(void) {
     s32 i;
@@ -95,7 +95,7 @@ void func_ov121_020effd8(void) {
         func_ov121_020eb28c(data_ov121_020f5c44.f44 + px, py, 0xF, GetCharName(f), GetEffect(f), GetShape(f), 1, 0);
     }
     if (data_ov121_020f5c8c.b19) {
-        func_02010294(data_ov121_020f5cb0, &data_ov121_020f6d50[(data_ov121_020f6d40.a48 << 8) >> 24],
+        MIi_CpuCopy16(data_ov121_020f5cb0, &data_ov121_020f6d50[(data_ov121_020f6d40.a48 << 8) >> 24],
                       data_ov121_020f5c8c.f1c << 3);
         data_ov121_020f7788.b += data_ov121_020f5c8c.f1c;
     }

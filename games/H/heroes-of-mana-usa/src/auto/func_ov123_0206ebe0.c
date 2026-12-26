@@ -34,9 +34,9 @@ typedef struct {
     u16 port2;
     u8 data[1];
 } Pkt;
-extern TInfo data_02038660;
-void func_02010434(void *, void *, u32);
-void func_0200de08(u32);
+extern TInfo OSi_ThreadInfo;
+void MI_CpuCopy8(void *, void *, u32);
+void OS_WakeupThreadDirect(u32);
 s32 func_0200fa98(void);
 void func_0200faac(s32);
 
@@ -45,7 +45,7 @@ void func_ov123_0206ebe0(Hdr *h, Pkt *p, u32 size) {
     Thr *t;
     s32 e;
     e = func_0200fa98();
-    for (t = data_02038660.list; t != NULL; t = t->next) {
+    for (t = OSi_ThreadInfo.list; t != NULL; t = t->next) {
         in = t->info;
         if (in != NULL && in->owner != 0 && in->type == 0xb && (u16) in->owner == p->port && in->port == p->port2 &&
             in->len == 0 && in->addr == (((u16) ((h->a >> 8) | (h->a << 8)) << 16) | (u16) ((h->b >> 8) | (h->b << 8)))) {
@@ -54,10 +54,10 @@ void func_ov123_0206ebe0(Hdr *h, Pkt *p, u32 size) {
             } else {
                 in->len = size - 8;
             }
-            func_02010434(p->data, in->buf, in->len);
+            MI_CpuCopy8(p->data, in->buf, in->len);
             if (in->state == 3) {
                 in->state = 0;
-                func_0200de08(in->owner);
+                OS_WakeupThreadDirect(in->owner);
             }
             break;
         }

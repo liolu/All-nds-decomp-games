@@ -69,16 +69,16 @@ typedef struct SegmentContext {
     u32 len;
 } SegmentContext;
 
-extern void func_0200e804(const void *start, u32 size);
-extern void func_02010434(const void *src, void *dest, u32 size);
-extern FSArchive *func_02012b60(const char *name, s32 name_len);
+extern void DC_FlushRange(const void *start, u32 size);
+extern void MI_CpuCopy8(const void *src, void *dest, u32 size);
+extern FSArchive *FS_FindArchive(const char *name, s32 name_len);
 extern void func_02013190(FSFile *file);
-extern s32 func_020133b8(FSFile *file, FSArchive *arc, u32 top, u32 bottom, u32 id);
+extern s32 FS_OpenFileDirect(FSFile *file, FSArchive *arc, u32 top, u32 bottom, u32 id);
 extern s32 func_020134b8(FSFile *file);
 extern s32 func_0201360c(FSFile *file, void *dst, s32 len);
-extern BOOL func_0201361c(FSFile *file, s32 offset, s32 origin);
-extern void func_0201c8b4(SegmentContext *ctx, u32 start, u32 end, BOOL first);
-extern void func_0201f568(MBiCacheList *pl);
+extern BOOL FS_SeekFile(FSFile *file, s32 offset, s32 origin);
+extern void MBi_ReadSegmentHeader(SegmentContext *ctx, u32 start, u32 end, BOOL first);
+extern void MBi_InitCache(MBiCacheList *pl);
 extern void func_0201f57c(MBiCacheList *pl, u32 src, u32 len, void *ptr, u32 state);
 extern void AutoloadCallback(void);
 extern char data_02035cdc[];
@@ -136,15 +136,15 @@ BOOL func_0201c458(FSFile *file, void *buf, u32 len) {
             }
             is_own_binary = 1;
             func_02013190(&own_file);
-            func_020133b8(&own_file, func_02012b60(data_02035cdc, 3), 0, own_size + 0x88, (u32) -1);
+            FS_OpenFileDirect(&own_file, FS_FindArchive(data_02035cdc, 3), 0, own_size + 0x88, (u32) -1);
             file       = &own_file;
             own_offset = file->pos - file->top;
-            func_02010434((void *) HW_ROM_HEADER_BUF, buf, ROM_HEADER_SIZE);
+            MI_CpuCopy8((void *) HW_ROM_HEADER_BUF, buf, ROM_HEADER_SIZE);
             hdr->rom_ctrl |= 0x406000;
         }
 
         if (rest >= 0x88) {
-            func_0201361c(file, own_offset + own_size, 0);
+            FS_SeekFile(file, own_offset + own_size, 0);
             func_0201360c(file, bufp, 0x88);
             bufp += 0x88;
             rest -= 0x88;
@@ -154,7 +154,7 @@ BOOL func_0201c458(FSFile *file, void *buf, u32 len) {
 
         if (rest >= 0x70) {
             p_cache = (MBiCacheList *) bufp;
-            func_0201f568(p_cache);
+            MBi_InitCache(p_cache);
             bufp += 0x70;
             rest -= 0x70;
             func_0201f57c(p_cache, 0, ROM_HEADER_SIZE, buf, 3);
@@ -163,7 +163,7 @@ BOOL func_0201c458(FSFile *file, void *buf, u32 len) {
                 s32 i;
                 for (i = 0; i < 3 && arc_name[i] != 0; ++i) {
                 }
-                func_02010434(arc_name, p_cache->arc_name, i);
+                MI_CpuCopy8(arc_name, p_cache->arc_name, i);
                 p_cache->arc_name_len = i;
             }
         } else {
@@ -185,30 +185,30 @@ BOOL func_0201c458(FSFile *file, void *buf, u32 len) {
         if (rest >= hdr->main_size + hdr->sub_size) {
             u32 top = file->top;
             u32 main_size;
-            func_0201361c(file, seg->arm9_src - top, 0);
+            FS_SeekFile(file, seg->arm9_src - top, 0);
             func_0201360c(file, bufp, hdr->main_size);
             func_0201f57c(p_cache, seg->arm9_src, hdr->main_size, bufp, 3);
             main_size = hdr->main_size;
-            func_0201361c(file, seg->arm7_src - top, 0);
+            FS_SeekFile(file, seg->arm7_src - top, 0);
             func_0201360c(file, bufp + main_size, hdr->sub_size);
             func_0201f57c(p_cache, seg->arm7_src, hdr->sub_size, bufp + main_size, 3);
             ret = 1;
         } else if (rest >= 3 * CACHE_BLOCK_SIZE) {
             u32 top = file->top;
             u32 src = seg->arm9_src;
-            func_0201361c(file, src - top, 0);
+            FS_SeekFile(file, src - top, 0);
             func_0201360c(file, bufp, CACHE_BLOCK_SIZE);
             func_0201f57c(p_cache, src, CACHE_BLOCK_SIZE, bufp, 3);
-            func_0201361c(file, src + CACHE_BLOCK_SIZE - top, 0);
+            FS_SeekFile(file, src + CACHE_BLOCK_SIZE - top, 0);
             func_0201360c(file, bufp + CACHE_BLOCK_SIZE, CACHE_BLOCK_SIZE);
             func_0201f57c(p_cache, src + CACHE_BLOCK_SIZE, CACHE_BLOCK_SIZE, bufp + CACHE_BLOCK_SIZE, 2);
-            func_0201361c(file, src + 2 * CACHE_BLOCK_SIZE - top, 0);
+            FS_SeekFile(file, src + 2 * CACHE_BLOCK_SIZE - top, 0);
             func_0201360c(file, bufp + 2 * CACHE_BLOCK_SIZE, CACHE_BLOCK_SIZE);
             func_0201f57c(p_cache, src + 2 * CACHE_BLOCK_SIZE, CACHE_BLOCK_SIZE, bufp + 2 * CACHE_BLOCK_SIZE, 2);
             ret = 1;
         }
 
-        func_0201361c(file, own_offset, 0);
+        FS_SeekFile(file, own_offset, 0);
 
         if (is_own_binary) {
             func_020134b8(&own_file);
@@ -220,9 +220,9 @@ BOOL func_0201c458(FSFile *file, void *buf, u32 len) {
                 ctx.ram_delta  = hdr->main_ram_address - hdr->main_rom_offset;
                 ctx.buf_delta  = (u32) p_cache->list[1].ptr - hdr->main_rom_offset;
                 ctx.len        = len;
-                func_0201c8b4(&ctx, 0x4000, 0x8000, 1);
+                MBi_ReadSegmentHeader(&ctx, 0x4000, 0x8000, 1);
                 for (; e[1] != 0; e += 2) {
-                    func_0201c8b4(&ctx, e[0], e[0] + e[1], 0);
+                    MBi_ReadSegmentHeader(&ctx, e[0], e[0] + e[1], 0);
                 }
                 {
                     u32 *p = (u32 *) p_cache->list[1].ptr;
@@ -232,7 +232,7 @@ BOOL func_0201c458(FSFile *file, void *buf, u32 len) {
             }
         }
         if (ret) {
-            func_0200e804(buf, len);
+            DC_FlushRange(buf, len);
         }
     }
     return ret;

@@ -2,7 +2,7 @@
 /* near start: 13 diffs with profile "1.2/sp3" */
 #include "m2c.h"
 
-s32 func_02024ad0(void *, void *, u32 *, s32 *);
+s32 sscanf(void *, void *, u32 *, s32 *);
 extern u8 data_ov123_020db76c;
 
 void func_ov123_0208ce34(u8 *arg0, void *arg1) {
@@ -11,7 +11,7 @@ void func_ov123_0208ce34(u8 *arg0, void *arg1) {
     u32 sw;
     u16 hw;
 
-    func_02024ad0(arg1, &data_ov123_020db76c, &a, &b);
+    sscanf(arg1, &data_ov123_020db76c, &a, &b);
     hw = (u16) b;
     a  = ((a >> 0x18) & 0xFF) | ((a >> 8) & 0xFF00) | ((a << 8) & 0xFF0000) | ((a << 0x18) & 0xFF000000);
     if (a == 0) {

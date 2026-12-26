@@ -1,6 +1,6 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
-s32 func_0201a0c0(void *);
+s32 WM_EndDCF(void *);
 u32 func_0200fa98(void);
 void func_0200faac(u32);
 void func_ov123_020676ac(s32);
@@ -31,7 +31,7 @@ s32 func_ov123_02067efc(void) {
                 *(s16 *) (data_ov123_020df160 + 0x2280) = 6;
                 goto end3;
             }
-            r = func_0201a0c0(func_ov123_02066850);
+            r = WM_EndDCF(func_ov123_02066850);
             switch (r) {
                 case 2:
                     func_ov123_020676ac(0xa);

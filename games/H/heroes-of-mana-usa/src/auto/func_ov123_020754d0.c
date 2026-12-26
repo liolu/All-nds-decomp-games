@@ -23,7 +23,7 @@ void func_ov123_020766fc(P *, u8 *);
 void func_ov123_020767c4(P *, u8 *);
 void func_ov123_02075c6c(P *, u8 *);
 void func_ov123_0207572c(P *, u8 *, s32);
-void func_020103a0(void *, s32, s32);
+void MI_CpuFill8(void *, s32, s32);
 
 void func_ov123_020754d0(P *p, u8 *q) {
     u8 *r;
@@ -47,7 +47,7 @@ void func_ov123_020754d0(P *p, u8 *q) {
             if (p->w1d4 == 0) {
                 p->state = 9;
             } else {
-                func_020103a0(p->buf, 0, 8);
+                MI_CpuFill8(p->buf, 0, 8);
                 p->state = 7;
             }
             break;

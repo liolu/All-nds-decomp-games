@@ -5,12 +5,28 @@
 
 src/data/ov073_rodata_020d082c.c:
     complete
-    .rodata     start:0x020d082c end:0x020d083c
+    .rodata     start:0x020d082c end:0x020d0838
 
-src/data/ov073_rodata_020d083c.c:
+src/data/ov073_rodata_020d0848.c:
     complete
-    .rodata     start:0x020d083c end:0x020d085c
+    .rodata     start:0x020d0848 end:0x020d0858
 
-src/data/ov073_rodata_020d085c.c:
+src/auto/func_ov073_020d02e4.c:
     complete
-    .rodata     start:0x020d085c end:0x020d0864
+    .text       start:0x020d02e4 end:0x020d03cc
+
+src/data/ov073_rodata_020d0838.c:
+    complete
+    .rodata     start:0x020d0838 end:0x020d0848
+
+src/data/ov073_rodata_020d0858.c:
+    complete
+    .rodata     start:0x020d0858 end:0x020d0864
+
+src/auto/func_ov073_020d03cc.c:
+    complete
+    .text       start:0x020d03cc end:0x020d082c
+
+src/auto/func_ov073_020d0140.c:
+    complete
+    .text       start:0x020d0140 end:0x020d02e4

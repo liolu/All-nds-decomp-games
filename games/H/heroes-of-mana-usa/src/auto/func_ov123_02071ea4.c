@@ -1,7 +1,7 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-M2C_UNK func_02010434(s32, M2C_UNK, s32);             /* extern */
+M2C_UNK MI_CpuCopy8(s32, M2C_UNK, s32);             /* extern */
 s32 func_0200fa98();                                /* extern */
 M2C_UNK func_0200faac(s32);                         /* extern */
 s32 func_ov123_02071e14(void *, s32 *, u16 *, u16 *, s32 *); /* extern */
@@ -38,7 +38,7 @@ s32 func_ov123_02071ea4(void *arg0, M2C_UNK arg1, s32 arg2, u16 *arg3, s32 *arg4
             if (var_r2 != 0) {
                 var_r4 = var_r7;
             }
-            func_02010434(temp_r0, arg1, var_r7);
+            MI_CpuCopy8(temp_r0, arg1, var_r7);
             temp_r1_2 = M2C_FIELD(arg0, void **, 0x64);
             if (M2C_FIELD(temp_r1_2, s8 *, 0xFE) == 0) {
                 M2C_FIELD(temp_r1_2, s32 *, 0xF8) = (s32) (M2C_FIELD(temp_r1_2, s32 *, 0xF8) + var_r4);

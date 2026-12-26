@@ -1,17 +1,17 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK func_0200d9a8(void *, M2C_UNK *, void *, void *, s32, s32); /* extern */
-M2C_UNK func_0200e5a8(void *);                       /* extern */
-M2C_UNK func_0200de08(void *);              /* extern */
+M2C_UNK OS_CreateThread(void *, M2C_UNK *, void *, void *, s32, s32); /* extern */
+M2C_UNK OS_InitMutex(void *);                       /* extern */
+M2C_UNK OS_WakeupThreadDirect(void *);              /* extern */
 s32 func_0200dd3c(void *);                          /* extern */
 extern s32 data_ov123_020e1670;
 extern M2C_UNK func_ov123_02096d74;
 
 void func_ov123_02097308(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x1C10) = 0;
-    func_0200e5a8(arg0 + 0x1BF8);
-    func_0200e5a8(arg0 + 0x1A18);
+    OS_InitMutex(arg0 + 0x1BF8);
+    OS_InitMutex(arg0 + 0x1A18);
     if (M2C_FIELD(arg0, s32 *, 0x1018) == 1) {
         data_ov123_020e1670 = 1;
     } else {
@@ -20,6 +20,6 @@ void func_ov123_02097308(void *arg0, s32 arg1) {
     if ((M2C_FIELD(arg0, s32 *, 0x1BA4) != 0) && (func_0200dd3c(arg0 + 0x1B38) == 0)) {
         return;
     }
-    func_0200d9a8(arg0 + 0x1B38, &func_ov123_02096d74, arg0, arg0 + 0x1000, 0x1000, arg1);
-    func_0200de08(arg0 + 0x1B38);
+    OS_CreateThread(arg0 + 0x1B38, &func_ov123_02096d74, arg0, arg0 + 0x1000, 0x1000, arg1);
+    OS_WakeupThreadDirect(arg0 + 0x1B38);
 }

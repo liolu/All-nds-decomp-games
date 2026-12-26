@@ -43,7 +43,7 @@ extern void MoveScriptAlphaChgAll(void);
 extern void MoveActionAllP_Obj(void);
 extern void MakeHouseAndUnitInShip(void);
 extern void ObjConsiderAll(void);
-extern u16 func_02018fa4(void);
+extern u16 WM_GetLinkLevel(void);
 extern s32 CallTrsForMainLoop(void);
 extern void CallOtherPersonProgramOnStandAlone(s32, s32, s32);
 extern void GoAikyoEffect(void);
@@ -67,7 +67,7 @@ void MoveUnitAndAnime(s32 a, s32 b) {
         ObjConsiderAll();
     }
     if (data_ov000_02051548->w10.a != 0) {
-        if (func_02018fa4() == 0) {
+        if (WM_GetLinkLevel() == 0) {
             data_ov000_02051548->w25e = data_ov000_02051548->w25e + 1;
             if (data_ov000_02051548->w25e >= 5) {
                 data_ov000_02051548->w10.c = 1;

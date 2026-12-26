@@ -1,8 +1,8 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-extern void func_02010434(void *, void *, s32);
-extern void func_0200dda0(void *);
+extern void MI_CpuCopy8(void *, void *, s32);
+extern void OS_WakeupThread(void *);
 extern s32 func_0200fa98();
 extern void func_0200faac(s32);
 
@@ -62,7 +62,7 @@ s32 func_ov123_02071950(void *arg0, s16 arg1, Src *arg2) {
             temp_r0->len  = arg1;
             temp_r0->f6   = arg2->f18;
             temp_r0->f8   = arg2->f1c;
-            func_02010434(arg0, temp_r0->data, arg1);
+            MI_CpuCopy8(arg0, temp_r0->data, arg1);
             if (temp_r6->head != NULL) {
                 *temp_r6->head = temp_r0;
             }
@@ -81,7 +81,7 @@ s32 func_ov123_02071950(void *arg0, s16 arg1, Src *arg2) {
     }
     arg2->f18 = arg2->f1a;
     arg2->f1c = arg2->f20;
-    func_0200dda0(temp_r6->thread);
+    OS_WakeupThread(temp_r6->thread);
     func_0200faac(temp_r4);
     return 1;
 }

@@ -1,8 +1,8 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK func_020079ec(M2C_UNK *, M2C_UNK *); /* extern */
-M2C_UNK func_0200e5a8(M2C_UNK *);                    /* extern */
+M2C_UNK NNS_FndAppendListObject(M2C_UNK *, M2C_UNK *); /* extern */
+M2C_UNK OS_InitMutex(M2C_UNK *);                    /* extern */
 M2C_UNK func_02004a00(M2C_UNK *);                   /* extern */
 M2C_UNK func_020072d4(M2C_UNK *, M2C_UNK);          /* extern */
 M2C_UNK func_020075c8(M2C_UNK);                     /* extern */
@@ -32,11 +32,11 @@ void func_0200769c(M2C_UNK arg0, M2C_UNK arg1) {
     var_r7 = (u8 *) &data_02037734;
     var_r8 = 0;
     do {
-        func_020079ec(&data_02037710, (M2C_UNK *) var_r7);
+        NNS_FndAppendListObject(&data_02037710, (M2C_UNK *) var_r7);
         var_r8 += 1;
         var_r7 += 0x30;
     } while (var_r8 < 8);
-    func_0200e5a8(&data_0203771c);
+    OS_InitMutex(&data_0203771c);
     var_r4        = (u8 *) &data_02037fac;
     data_0203770c = (M2C_UNK *) &data_020378c0;
     var_r8_2      = 0;

@@ -1,6 +1,6 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
-void func_020071e0(void *);
+void FreeCommandBuffer(void *);
 void *func_0200789c(void *, void *);
 void func_020078b4(void *, void *);
 s32 func_0200fa98(void);
@@ -16,7 +16,7 @@ void func_02007264(void *list, s32 tag) {
         next = func_0200789c(list, cur);
         if (*(s32 *) ((u8 *) cur + 8) == tag) {
             func_020078b4(list, cur);
-            func_020071e0(cur);
+            FreeCommandBuffer(cur);
         }
         cur = next;
     }

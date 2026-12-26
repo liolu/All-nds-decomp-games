@@ -8,8 +8,8 @@ typedef struct {
     u32 slot[1];
 } St;
 
-u32 func_0200c884(u32);
-u32 func_0200c854(u32);
+u32 OS_DisableIrqMask(u32);
+u32 OS_EnableIrqMask(u32);
 s32 func_02008ff0(s32, s32);
 
 u32 func_ov123_020c9410(St *s) {
@@ -19,13 +19,13 @@ u32 func_ov123_020c9410(St *s) {
     u8 b3;
 
     r   = 0;
-    irq = func_0200c884(1);
+    irq = OS_DisableIrqMask(1);
     b3  = s->p3;
     b2  = s->p2;
     if (b2 != b3) {
         s->p3 = (u8) func_02008ff0(b3 + s->cnt - 1, s->cnt);
         r     = s->slot[s->p3];
     }
-    func_0200c854(irq);
+    OS_EnableIrqMask(irq);
     return r;
 }

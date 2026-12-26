@@ -1,6 +1,6 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
-void func_0200ee40(s32, s32);
+void OS_FreeToHeap(s32, s32);
 u16 *ReadShipsCompFile(s32, s32, u32 *);
 u8 *SetStatusIcon(s32, s32, s32, s32, s32, s32, s32, void *, s32, s32);
 extern u8 *data_ov109_020ea320;
@@ -29,7 +29,7 @@ void PutDeleteWinInShip(void) {
         } while (i < (s32) len / 2);
     }
     if (base != NULL) {
-        func_0200ee40(0, -1);
+        OS_FreeToHeap(0, -1);
     }
     r = SetStatusIcon(0xff01, 0x42, 0x14, 0x14, *(u8 *) (data_ov109_020ea320 + 0x34c), 0, 0, data_ov109_020ea320 + 0x3c,
                       *(s32 *) (data_ov109_020ea320 + 0x18), 0);

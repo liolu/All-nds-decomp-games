@@ -15,7 +15,7 @@ typedef struct {
 } Msg;
 extern u8 data_02037170[];
 extern s32 func_0200e3ec(void *, void **, s32);
-extern void func_0200e7cc(s32, s32);
+extern void DC_InvalidateRange(s32, s32);
 void func_02004a80(void) {
     Msg *m[2];
     Msg *p;
@@ -25,8 +25,8 @@ void func_02004a80(void) {
         if (p == 0) {
             return;
         }
-        func_0200e7cc(p->src, p->size);
-        func_0200e7cc(p->dst, p->size);
+        DC_InvalidateRange(p->src, p->size);
+        DC_InvalidateRange(p->dst, p->size);
         p->vt->fn(p->src, p->dst, p->size, p->vt->a, p->vt->b);
     }
 }

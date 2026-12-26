@@ -2,8 +2,8 @@
 #include "m2c.h"
 extern s32 func_0200fa98();
 extern void func_0200faac(s32);
-extern s32 func_0202d478(s32, s32);
-extern M2C_UNK data_02038660;
+extern s32 _s32_div_f(s32, s32);
+extern M2C_UNK OSi_ThreadInfo;
 extern M2C_UNK data_ov123_020e09f4;
 s32 func_ov123_02072308(s32 arg0) {
     s32 n;
@@ -11,7 +11,7 @@ s32 func_ov123_02072308(s32 arg0) {
     s32 old;
     s32 lim;
     void *p;
-    p   = M2C_FIELD(M2C_FIELD(&data_02038660, void **, 4), void **, 0xA4);
+    p   = M2C_FIELD(M2C_FIELD(&OSi_ThreadInfo, void **, 4), void **, 0xA4);
     old = func_0200fa98();
     if (p != NULL) {
         if ((a = M2C_FIELD(p, u16 *, 0x2E)) != 0 && (b = M2C_FIELD(p, u16 *, 0x2C)) != 0) {
@@ -31,7 +31,7 @@ s32 func_ov123_02072308(s32 arg0) {
     }
     func_0200faac(old);
     if (n > 0) {
-        s32 t = func_0202d478(arg0, n);
+        s32 t = _s32_div_f(arg0, n);
         if (t > 0) {
             return n * t;
         }

@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK func_0200e5c0(void *);                       /* extern */
+M2C_UNK OS_LockMutex(void *);                       /* extern */
 M2C_UNK func_0200e644(void *);                      /* extern */
 s32 func_ov123_020cc4fc();                          /* extern */
 M2C_UNK func_ov123_020cc51c();                      /* extern */
@@ -16,7 +16,7 @@ void func_ov123_020cbb84(s32 *arg0) {
         if (func_ov123_020ce604() == 0) {
             return;
         }
-        func_0200e5c0(data_ov123_020e4770 + 0xE0C);
+        OS_LockMutex(data_ov123_020e4770 + 0xE0C);
         temp_r0 = func_ov123_020ce504(M2C_FIELD(data_ov123_020e4770, s32 *, 0xE2C));
         *arg0   = temp_r0;
         if (temp_r0 != 0) {

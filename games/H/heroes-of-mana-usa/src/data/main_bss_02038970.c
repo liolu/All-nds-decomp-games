@@ -2,4 +2,4 @@
 #include "m2c.h"
 
 u32 data_02038970[1];
-u32 data_02038974[2];
+u32 OSi_UseTick[2];

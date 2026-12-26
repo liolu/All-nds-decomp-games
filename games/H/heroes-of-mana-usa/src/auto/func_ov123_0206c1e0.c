@@ -55,7 +55,7 @@ extern void (*data_ov123_020df1f0)(void *);
 extern void (*data_ov123_020df1ec)(void);
 extern Ent12 data_ov123_020df274[8];
 extern Ent38 data_ov123_020df81c[8];
-extern ThreadInfo data_02038660;
+extern ThreadInfo OSi_ThreadInfo;
 
 typedef struct {
     u8 pad[0x3C];
@@ -66,7 +66,7 @@ typedef struct {
     s32 d;
 } Cfg;
 
-void func_020103a0(void *, s32, s32);
+void MI_CpuFill8(void *, s32, s32);
 void func_ov123_0206d3fc(void);
 u64 func_0200f510(void);
 void func_0200e0a4(s32);
@@ -78,7 +78,7 @@ void func_ov123_0206fb0c(s32);
 void func_ov123_0206b860(void);
 void func_ov123_0206d3e4(void);
 void func_ov123_02073fe4(u32);
-void func_0200de08(s32);
+void OS_WakeupThreadDirect(s32);
 
 void func_ov123_0206c1e0(void) {
     s32 state;
@@ -91,7 +91,7 @@ void func_ov123_0206c1e0(void) {
     Req *r;
 
     data_ov123_020df1f4 = 0;
-    func_020103a0(data_ov123_020df2d4, 0, 0x64);
+    MI_CpuFill8(data_ov123_020df2d4, 0, 0x64);
     ((Cfg *) data_ov123_020df2d4)->a = 0x180;
     ((Cfg *) data_ov123_020df2d4)->b = (s32) data_ov123_020df69c;
     ((Cfg *) data_ov123_020df2d4)->c = 0x180;
@@ -170,7 +170,7 @@ void func_ov123_0206c1e0(void) {
                 timer = 0x69;
             }
         }
-        for (th = data_02038660.first; th != 0; th = th->next) {
+        for (th = OSi_ThreadInfo.first; th != 0; th = th->next) {
             r = th->req;
             if (r != 0 && r->thread != 0) {
                 if (r->kind == 3 && (s32) (now - r->stamp) > 0x27) {
@@ -181,12 +181,12 @@ void func_ov123_0206c1e0(void) {
                     if (r->phase == 1) {
                         r->kind  = 0;
                         r->phase = 0;
-                        func_0200de08(r->thread);
+                        OS_WakeupThreadDirect(r->thread);
                     }
                 } else if (r->kind != 4) {
                     if (r->phase == 2) {
                         r->phase = 0;
-                        func_0200de08(r->thread);
+                        OS_WakeupThreadDirect(r->thread);
                     }
                 }
             }

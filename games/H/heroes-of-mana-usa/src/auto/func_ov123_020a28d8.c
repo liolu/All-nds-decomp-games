@@ -11,7 +11,7 @@ typedef struct G {
     u32 bits;
 } G;
 extern G *func_ov123_0209d368(void);
-extern void func_020103a0(void *, s32, s32);
+extern void MI_CpuFill8(void *, s32, s32);
 extern u8 data_ov123_020e18d0[];
 
 s32 func_ov123_020a28d8(u8 **out) {
@@ -23,7 +23,7 @@ s32 func_ov123_020a28d8(u8 **out) {
     if (func_ov123_0209d368() == NULL) {
         return 0;
     }
-    func_020103a0(data_ov123_020e18d0, 0, 0x20);
+    MI_CpuFill8(data_ov123_020e18d0, 0, 0x20);
     i = 0;
     if ((s32) func_ov123_0209d368()->n >= 0) {
         p = data_ov123_020e18d0;

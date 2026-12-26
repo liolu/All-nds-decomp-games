@@ -7,7 +7,7 @@ extern u8 data_ov123_020d9838[];
 extern volatile u32 data_ov123_020df1d8;
 extern volatile u32 data_ov123_020df1e0;
 
-void func_02010434(void *, void *, u32);
+void MI_CpuCopy8(void *, void *, u32);
 
 void func_ov123_0206fe94(void *a, void *b, u8 *pkt, u32 len, void *extra, u32 elen) {
     u32 total;
@@ -67,11 +67,11 @@ void func_ov123_0206fe94(void *a, void *b, u8 *pkt, u32 len, void *extra, u32 el
         data_ov123_020df1d8 = 0;
     }
     *(u16 *) (data_ov123_020df208 + data_ov123_020df1d8) = n;
-    func_02010434(b, data_ov123_020df208 + data_ov123_020df1d8 + 2, 6);
-    func_02010434(a, data_ov123_020df208 + data_ov123_020df1d8 + 8, 6);
-    func_02010434(pkt + 6, data_ov123_020df208 + data_ov123_020df1d8 + 0xe, len - 6);
+    MI_CpuCopy8(b, data_ov123_020df208 + data_ov123_020df1d8 + 2, 6);
+    MI_CpuCopy8(a, data_ov123_020df208 + data_ov123_020df1d8 + 8, 6);
+    MI_CpuCopy8(pkt + 6, data_ov123_020df208 + data_ov123_020df1d8 + 0xe, len - 6);
     if (extra != 0 && elen != 0) {
-        func_02010434(extra, data_ov123_020df208 + data_ov123_020df1d8 + 8 + len, elen);
+        MI_CpuCopy8(extra, data_ov123_020df208 + data_ov123_020df1d8 + 8 + len, elen);
     }
     data_ov123_020df1d8 = nh;
 }

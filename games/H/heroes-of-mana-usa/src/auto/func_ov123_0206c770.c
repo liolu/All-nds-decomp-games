@@ -6,14 +6,14 @@ typedef struct {
     u32 a;
     u8 *p;
 } T;
-extern T data_02038660;
+extern T OSi_ThreadInfo;
 
 s32 func_ov123_0206c770(void) {
     u8 *r0;
     s32 r1;
     u8 b;
 
-    r0 = *(u8 **) (data_02038660.p + 0xA4);
+    r0 = *(u8 **) (OSi_ThreadInfo.p + 0xA4);
     if (r0 != 0) {
         if (r0[9] != 0) {
             return func_ov123_02074320(r0);

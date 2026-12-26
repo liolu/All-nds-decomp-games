@@ -20,10 +20,10 @@ typedef struct {
 
 extern Ctx *data_ov123_020e4780;
 extern s32 func_ov123_02073624(s32, void *);
-extern void func_0200e5c0(void *);
+extern void OS_LockMutex(void *);
 extern Ent *func_ov123_02073aec(s32);
 extern void func_0200e644(void *);
-extern void func_02010434(void *, void *, s32);
+extern void MI_CpuCopy8(void *, void *, s32);
 
 s32 func_ov123_020cd59c(void) {
     Ent *e;
@@ -31,10 +31,10 @@ s32 func_ov123_020cd59c(void) {
     data_ov123_020e4780->f24 = 8;
     data_ov123_020e4780->f25 = 2;
     if (func_ov123_02073624(data_ov123_020e4780->f1c, data_ov123_020e4780->f28) == 0) {
-        func_0200e5c0(data_ov123_020e4780->mutex);
+        OS_LockMutex(data_ov123_020e4780->mutex);
         e = func_ov123_02073aec(data_ov123_020e4780->f1c);
         if (e != 0) {
-            func_02010434(*e->src, data_ov123_020e4780->f28, e->len);
+            MI_CpuCopy8(*e->src, data_ov123_020e4780->f28, e->len);
         }
         func_0200e644(data_ov123_020e4780->mutex);
         if (e == 0) {

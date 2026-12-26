@@ -46,7 +46,7 @@ void func_ov121_020eae48(void);
 s32 func_ov121_020ee1f8(s32);
 void func_ov121_020eae88(s32, s32, s32, s32);
 void func_ov121_020eb28c(s32, u32, s32, s32, s32, s32, s32, s32);
-void func_02010294(void *, void *, s32);
+void MIi_CpuCopy16(void *, void *, s32);
 void func_ov121_020ebfd4(s32, s32, s32, s32, s32, s32, s32);
 void func_ov121_020eadec(s32, s32);
 
@@ -90,7 +90,7 @@ void func_ov121_020f0508(void) {
         }
     }
     if (data_ov121_020f5c8c.b19) {
-        func_02010294(data_ov121_020f5cb0, data_ov121_020f6d50 + data_ov121_020f6d40.idx * 8, data_ov121_020f5c8c.f1c << 3);
+        MIi_CpuCopy16(data_ov121_020f5cb0, data_ov121_020f6d50 + data_ov121_020f6d40.idx * 8, data_ov121_020f5c8c.f1c << 3);
         data_ov121_020f7788.cnt = data_ov121_020f5c8c.f1c + data_ov121_020f7788.cnt;
     }
     func_ov121_020eae88(0x1c, 0x60, func_ov121_020ee1f8(0xd) + 0x1b, 1);

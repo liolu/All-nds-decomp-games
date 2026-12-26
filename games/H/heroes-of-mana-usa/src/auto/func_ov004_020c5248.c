@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK func_ov004_020c523c();
+M2C_UNK func_ov004_020c523c();                      /* extern */
 
 void func_ov004_020c5248(void) {
     func_ov004_020c523c();

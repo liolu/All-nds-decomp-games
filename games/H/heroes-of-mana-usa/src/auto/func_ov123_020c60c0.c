@@ -7,7 +7,7 @@ extern T *data_ov123_020e46c8;
 s32 func_0201b10c(s32, s32);
 s32 func_0200fa98(void);
 void func_0200faac(s32);
-void func_0201f1c0(s32);
+void MB_DisconnectChild(s32);
 void func_ov123_020c60c0(s32 aid) {
     u16 mask;
     s32 en;
@@ -23,5 +23,5 @@ void func_ov123_020c60c0(s32 aid) {
     data_ov123_020e46c8->a[5] &= mask;
     data_ov123_020e46c8->a[6] &= mask;
     func_0200faac(en);
-    func_0201f1c0(aid);
+    MB_DisconnectChild(aid);
 }

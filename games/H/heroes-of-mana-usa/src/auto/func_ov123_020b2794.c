@@ -1,11 +1,11 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-void func_02013168(s32);
-void func_020095c4();
-void func_02009590(s32);
-void func_02016478(void);
-void func_02015024(void);
+void FS_Init(s32);
+void GX_DispOff();
+void GX_VBlankIntr(s32);
+void RTC_Init(void);
+void TP_Init(void);
 void func_0200940c(void);
 s32 func_0200f498(void);
 s32 func_0200f68c(void);
@@ -26,7 +26,7 @@ void func_ov123_020b2794(void) {
     s32 sp0;
     u16 ime                      = *(volatile u16 *) 0x04000208;
     *(volatile u16 *) 0x04000208 = 0;
-    func_020095c4(0, ime);
+    GX_DispOff(0, ime);
     *(volatile s32 *) 0x04001000 &= ~0x10000;
     if (func_0200f498() == 0) {
         func_0200fddc();
@@ -34,12 +34,12 @@ void func_ov123_020b2794(void) {
     if (func_0200f68c() == 0) {
         func_0200fddc();
     }
-    func_02009590(0);
+    GX_VBlankIntr(0);
     func_0200940c();
-    func_02013168(-1);
-    func_02015024();
-    func_02016478();
-    func_020095c4();
+    FS_Init(-1);
+    TP_Init();
+    RTC_Init();
+    GX_DispOff();
     *(volatile s32 *) 0x04001000 &= ~0x10000;
     func_ov123_020cb4cc();
     func_ov123_020ca588(data_ov123_020e45b4);

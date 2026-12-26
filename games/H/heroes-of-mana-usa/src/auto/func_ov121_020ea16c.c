@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK func_02010294(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
+M2C_UNK MIi_CpuCopy16(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 s32 func_ov121_020f4128(u32);                       /* extern */
 extern M2C_UNK data_ov121_020f5b60;
 
@@ -43,7 +43,7 @@ void func_ov121_020ea16c(void) {
     do {
         if (q->flag) {
             q->field22 = func_ov121_020f4128(q->field26);
-            func_02010294((M2C_UNK *) q, (M2C_UNK *) dst, 0x5C);
+            MIi_CpuCopy16((M2C_UNK *) q, (M2C_UNK *) dst, 0x5C);
             dst += 0x5C;
             n += 1;
         }

@@ -13,7 +13,7 @@ typedef struct P {
     s16 x;
     s16 b;
 } P;
-s32 func_02008e90(s32, s32);
+s32 FX_Div(s32, s32);
 void func_ov120_020ec28c(s32, s32, s32, s32);
 
 void func_ov120_020edfa4(P *p) {
@@ -34,7 +34,7 @@ void func_ov120_020edfa4(P *p) {
         return;
     }
     c    = p->c;
-    d    = func_02008e90(p->b, p->a);
+    d    = FX_Div(p->b, p->a);
     t    = (s32) (((s64) d * c + 0x800) >> 12);
     v    = (t << 12) >> 12;
     y    = p->c - t;
@@ -43,7 +43,7 @@ void func_ov120_020edfa4(P *p) {
     n    = v / 8;
     rem  = v % 8;
     base = p->x;
-    d2   = func_02008e90(y << 12, a - b);
+    d2   = FX_Div(y << 12, a - b);
     if (p->f != 0) {
         base += p->w4;
     } else {

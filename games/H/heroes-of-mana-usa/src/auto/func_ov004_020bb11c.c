@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-M2C_UNK func_0202f45c(s32);
-M2C_UNK func_ov004_020babbc();
+M2C_UNK func_0202f45c(s32);                         /* extern */
+M2C_UNK func_ov004_020babbc();                      /* extern */
 
 s32 func_ov004_020bb11c(s32 arg0) {
     func_ov004_020babbc();

@@ -6,7 +6,7 @@ typedef struct {
     u8 b;
     u8 d;
 } R;
-extern void func_020102c4(void *, void *, s32);
+extern void MIi_CpuCopy32(void *, void *, s32);
 void func_ov123_02091b64(u8 v, u16 *src, s32 f, u8 *base) {
     u8 *d = base + 0xbf0;
     R *r  = (R *) (base + 0x46c);
@@ -22,5 +22,5 @@ void func_ov123_02091b64(u8 v, u16 *src, s32 f, u8 *base) {
     }
     r->b = t;
     r->d = (r->d & ~0x7f) | f;
-    func_020102c4(src, d, 0xc0);
+    MIi_CpuCopy32(src, d, 0xc0);
 }

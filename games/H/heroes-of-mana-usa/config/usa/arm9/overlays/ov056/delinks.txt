@@ -3,6 +3,10 @@
     .ctor       start:0x020d06f8 end:0x020d06f8 kind:rodata align:4
     .bss        start:0x020d0700 end:0x020d0700 kind:bss align:32
 
+src/auto/func_ov056_020d0140.c:
+    complete
+    .text       start:0x020d0140 end:0x020d02c8
+
 src/data/ov056_rodata_020d06c0.c:
     complete
     .rodata     start:0x020d06c0 end:0x020d06dc
@@ -10,3 +14,7 @@ src/data/ov056_rodata_020d06c0.c:
 src/data/ov056_rodata_020d06dc.c:
     complete
     .rodata     start:0x020d06dc end:0x020d06f8
+
+src/auto/func_ov056_020d02c8.c:
+    complete
+    .text       start:0x020d02c8 end:0x020d06c0

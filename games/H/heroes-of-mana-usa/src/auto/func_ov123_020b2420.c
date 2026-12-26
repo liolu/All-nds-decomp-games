@@ -1,7 +1,7 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK func_020095c4();                               /* extern */
+M2C_UNK GX_DispOff();                               /* extern */
 M2C_UNK func_ov123_020c36e0();                      /* extern */
 M2C_UNK func_ov123_020c8a44();                      /* extern */
 M2C_UNK func_ov123_020c918c();                      /* extern */
@@ -16,7 +16,7 @@ M2C_UNK func_ov123_020cb390();                      /* extern */
 M2C_UNK func_ov123_020cb790();                      /* extern */
 
 void func_ov123_020b2420(void) {
-    func_020095c4();
+    GX_DispOff();
     *(s32 *) 0x04001000 &= ~0x10000;
     func_ov123_020cb2b8();
     func_ov123_020cabcc();

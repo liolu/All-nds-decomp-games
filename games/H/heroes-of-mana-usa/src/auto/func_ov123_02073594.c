@@ -2,7 +2,7 @@
 #include "m2c.h"
 
 extern u8 data_ov123_020d9890;
-void func_02010434(void *, void *, s32);
+void MI_CpuCopy8(void *, void *, s32);
 void func_ov123_02073574(u32, u8 *);
 void func_0200cdbc(u8 *, s32, void *, s32, s32, s32, s32);
 
@@ -15,7 +15,7 @@ u8 *func_ov123_02073594(s32 mode, void *src, u8 *dst, u32 len) {
     if (len < 0x10) {
         return 0;
     }
-    func_02010434(src, &w, 4);
+    MI_CpuCopy8(src, &w, 4);
     func_ov123_02073574(w, b);
     func_0200cdbc(dst, 0x10, &data_ov123_020d9890, b[3], b[2], b[1], b[0]);
     return dst;

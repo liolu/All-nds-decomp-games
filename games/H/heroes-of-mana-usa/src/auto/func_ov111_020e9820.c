@@ -9,8 +9,8 @@ typedef struct {
     s32 max;
 } Fade;
 
-void func_020096cc(s32, s32);
-s32 func_0202d478(s32, s32);
+void GXx_SetMasterBrightness_(s32, s32);
+s32 _s32_div_f(s32, s32);
 void func_ov111_020e962c(u8 *);
 extern u8 *data_ov111_020ec184;
 extern Fade data_ov111_020f1388[];
@@ -36,12 +36,12 @@ void func_ov111_020e9820(void) {
     f = data_ov111_020f1388;
     do {
         if (f->act) {
-            v = func_0202d478(f->cur * 0x10, f->max);
+            v = _s32_div_f(f->cur * 0x10, f->max);
             if (!f->dir) {
-                func_020096cc(0x0400006C, v - 0x10);
+                GXx_SetMasterBrightness_(0x0400006C, v - 0x10);
                 *(s16 *) 0x04000050 = 0;
             } else {
-                func_020096cc(0x0400006C, 0 - v);
+                GXx_SetMasterBrightness_(0x0400006C, 0 - v);
             }
             f->cur = f->cur + 1;
             if (f->cur > f->max) {
