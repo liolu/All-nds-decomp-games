@@ -511,3 +511,7 @@ src/auto/func_ov005_020c31c8.cpp:
 src/auto/func_ov005_020c0a0c.c:
     complete
     .text       start:0x020c0a0c end:0x020c0af4
+
+src/auto/func_ov005_020c288c.cpp:
+    complete
+    .text       start:0x020c288c end:0x020c31c8

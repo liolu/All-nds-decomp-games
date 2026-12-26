@@ -1963,3 +1963,19 @@ src/auto/func_ov006_020ea430.c:
 src/auto/func_ov006_020cea34.cpp:
     complete
     .text       start:0x020cea34 end:0x020cf334
+
+src/auto/func_ov006_020d662c.c:
+    complete
+    .text       start:0x020d662c end:0x020d6a28
+
+src/auto/func_ov006_020d03fc.cpp:
+    complete
+    .text       start:0x020d03fc end:0x020d0a64
+
+src/auto/func_ov006_020c5630.c:
+    complete
+    .text       start:0x020c5630 end:0x020c56b4
+
+src/auto/func_ov006_020c56c4.c:
+    complete
+    .text       start:0x020c56c4 end:0x020c5728
