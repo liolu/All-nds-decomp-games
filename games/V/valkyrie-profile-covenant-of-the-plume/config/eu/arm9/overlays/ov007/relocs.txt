@@ -12,6 +12,7 @@ from:0x020be1f8 kind:arm_call to:0x0200180c module:main
 from:0x020be254 kind:arm_call to:0x0205112c module:main
 from:0x020be260 kind:arm_call to:0x02075f74 module:main
 from:0x020be354 kind:arm_call to:0x02002cfc module:main
+from:0x020be360 kind:load to:0x020c1d3c module:overlay(7)
 from:0x020be364 kind:load to:0x020b8b94 module:main
 from:0x020be378 kind:arm_call to:0x02066428 module:main
 from:0x020be380 kind:arm_call to:0x020be1dc module:overlay(7)
