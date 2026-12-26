@@ -1315,3 +1315,11 @@ src/auto/func_ov003_020ced50.cpp:
 src/auto/func_ov003_020c62e4.cpp:
     complete
     .text       start:0x020c62e4 end:0x020c6560
+
+src/auto/func_ov003_020cd51c.c:
+    complete
+    .text       start:0x020cd51c end:0x020cd674
+
+src/auto/func_ov003_020cdab8.c:
+    complete
+    .text       start:0x020cdab8 end:0x020cdc70

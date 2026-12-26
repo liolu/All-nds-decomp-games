@@ -1731,3 +1731,15 @@ src/auto/func_ov006_020e5e0c.c:
 src/auto/func_ov006_020e92f0.cpp:
     complete
     .text       start:0x020e92f0 end:0x020e9468
+
+src/auto/func_ov006_020cbbc8.cpp:
+    complete
+    .text       start:0x020cbbc8 end:0x020cbd18
+
+src/auto/func_ov006_020d4ccc.cpp:
+    complete
+    .text       start:0x020d4ccc end:0x020d4e24
+
+src/auto/func_ov006_020d5af8.c:
+    complete
+    .text       start:0x020d5af8 end:0x020d5d24
