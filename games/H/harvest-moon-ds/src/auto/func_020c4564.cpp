@@ -6,7 +6,7 @@ M2C_UNK func_0202507c(...);
 s32 func_020251fc(...);
 u32 func_020ab578(...);
 s32 func_020ab58c(...);
-M2C_UNK func_0214a92c(...);
+M2C_UNK sprintf(...);
 extern M2C_UNK data_0217cc0c;
 extern M2C_UNK data_02192bf8;
 extern M2C_UNK data_02192c0c;
@@ -38,8 +38,7 @@ void func_020c4564(M2C_UNK arg0) {
         case 8:
         case 9:
             temp_r4_2 = (u8) (M2C_FIELD(data_021c8c5c, u8 *, 0x8E5C));
-            func_0214a92c(arg0, *((M2C_UNK *) ((s8 *) &data_02192c0c + ((temp_r4_2 - 1) * 4))),
-                          func_020251fc(sp0, temp_r4 + 0x196));
+            sprintf(arg0, *((M2C_UNK *) ((s8 *) &data_02192c0c + ((temp_r4_2 - 1) * 4))), func_020251fc(sp0, temp_r4 + 0x196));
             break;
         case 10:
         case 11:
@@ -52,8 +51,7 @@ void func_020c4564(M2C_UNK arg0) {
         case 18:
         case 19:
             temp_r4_3 = (u8) (M2C_FIELD(data_021c8c5c, u8 *, 0x8E5C));
-            func_0214a92c(arg0, *((M2C_UNK *) ((s8 *) &data_02192c20 + ((temp_r4_3 - 1) * 4))),
-                          func_020251fc(sp0, temp_r4 + 0x196));
+            sprintf(arg0, *((M2C_UNK *) ((s8 *) &data_02192c20 + ((temp_r4_3 - 1) * 4))), func_020251fc(sp0, temp_r4 + 0x196));
             break;
         case 20:
         case 21:
@@ -78,8 +76,8 @@ void func_020c4564(M2C_UNK arg0) {
         case 40:
             temp_r7 = (u8) (M2C_FIELD(data_021c8c5c, u8 *, 0x8E5C));
             temp_r6 = (s32) (func_020251fc(sp0, func_020ab58c() + 0x126));
-            func_0214a92c(arg0, *((M2C_UNK *) ((s8 *) &data_02192bf8 + ((temp_r7 - 1) * 4))), temp_r6,
-                          func_020251fc(sp0, temp_r4 + 0x196));
+            sprintf(arg0, *((M2C_UNK *) ((s8 *) &data_02192bf8 + ((temp_r7 - 1) * 4))), temp_r6,
+                    func_020251fc(sp0, temp_r4 + 0x196));
             break;
     }
     (*(s32 **) sp0) = &data_0217cc0c;

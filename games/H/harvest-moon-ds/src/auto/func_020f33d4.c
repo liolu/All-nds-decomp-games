@@ -1,11 +1,10 @@
 #include "m2c.h"
 s32 func_020c9f90(s32, s32);
-extern u16 data_0215de40[];
-extern u16 data_0215de42[];
+extern u16 data_0215de40[][2];
 u16 func_020f33d4(u8 *arg0) {
     u8 i = arg0[5];
     if (i == 0x3B) {
         return 0;
     }
-    return func_020c9f90(data_0215de40[i * 2], data_0215de42[i * 2]);
+    return func_020c9f90(data_0215de40[i][0], data_0215de40[i][1]);
 }

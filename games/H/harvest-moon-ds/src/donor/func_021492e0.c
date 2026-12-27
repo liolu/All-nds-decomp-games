@@ -36,7 +36,7 @@ extern const B6 data_021c7624;
 extern const B5 data_021c762c, data_021c7634, data_021c7644, data_021c764c;
 extern const B4 data_021c763c, data_021c7640, data_021c7654, data_021c7658;
 extern void func_0214b948(DecForm *, double, DecDigits *);
-extern double func_0214ad34(double);
+extern double fabs(double);
 char *func_021492e0(double x, char *end, FmtSpec spec) {
     char *p = end;
     DecForm f;
@@ -54,7 +54,7 @@ char *func_021492e0(double x, char *end, FmtSpec spec) {
     f.mode    = 0;
     f.ndigits = 32;
     func_0214b948(&f, ld, &d);
-    if (0.0 == func_0214ad34(x)) {
+    if (0.0 == fabs(x)) {
         p = end - 6;
         __memcpy(p, &data_021c7624, 6);
         return p;

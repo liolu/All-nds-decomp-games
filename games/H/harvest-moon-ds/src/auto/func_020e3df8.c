@@ -24,8 +24,8 @@ typedef struct S {
 } S;
 extern G *data_021c8c5c;
 extern u8 data_0215cb9c[];
-extern u8 data_0215cb9e[];
-extern u8 data_0215cb9f[];
+#define data_0215cb9e (data_0215cb9c + 0x2)
+#define data_0215cb9f (data_0215cb9c + 0x3)
 extern s8 *func_020f3610(S *);
 extern void func_020f36fc(S *, s32);
 extern void func_020f3728(S *, s32);

@@ -22,10 +22,13 @@ struct R {
     s32 f4;
 };
 extern u16 data_0215d1a0;
-extern s16 data_0215fd0a[];
-extern s16 data_0215fd22[];
-extern s16 data_0215fd3a[];
-extern s16 data_0215fd52[];
+extern struct {
+    u8 pad_0[0x202];
+    s16 unk_202[12];
+    s16 unk_21a[12];
+    s16 unk_232[12];
+    s16 unk_24a[12];
+} data_0215fb08;
 R *func_02121150(s8 *, s32);
 s8 *func_020f3610(A *);
 void func_0212ef6c(s32, s8 *, s32);
@@ -84,21 +87,21 @@ void func_0212be84(A *a, s8 *b, s32 c) {
             break;
         case 0x18: {
             s16 i = func_020c9f74(5) << 1;
-            func_020f3778(a, data_0215fd0a[i], data_0215fd0a[i + 1]);
+            func_020f3778(a, data_0215fb08.unk_202[i], data_0215fb08.unk_202[i + 1]);
             func_020f3c7c(a, 0);
             a->b1d = 0;
             break;
         }
         case 0x16: {
             s16 i = func_020c9f74(5) << 1;
-            func_020f3778(a, data_0215fd22[i], data_0215fd22[i + 1]);
+            func_020f3778(a, data_0215fb08.unk_21a[i], data_0215fb08.unk_21a[i + 1]);
             func_020f3c7c(a, 0);
             a->b1d = 0;
             break;
         }
         case 0x1E: {
             s16 i = func_020c9f74(5) << 1;
-            func_020f3778(a, data_0215fd3a[i], data_0215fd3a[i + 1]);
+            func_020f3778(a, data_0215fb08.unk_232[i], data_0215fb08.unk_232[i + 1]);
             func_020f3c7c(a, 0);
             a->b1d = 0;
             break;
@@ -130,7 +133,7 @@ void func_0212be84(A *a, s8 *b, s32 c) {
             break;
         case 0x17: {
             s16 i = func_020c9f74(5) << 1;
-            func_020f3778(a, data_0215fd52[i], data_0215fd52[i + 1]);
+            func_020f3778(a, data_0215fb08.unk_24a[i], data_0215fb08.unk_24a[i + 1]);
             func_020f3c7c(a, 0x1000);
             a->b1d = 0;
             break;

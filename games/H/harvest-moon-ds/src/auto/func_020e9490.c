@@ -29,7 +29,8 @@ typedef struct Q {
     u16 b;
 } Q;
 extern G *data_021c8c5c;
-extern u16 data_0215d15a[][5];
+extern u8 data_0215d114[];
+#define data_0215d15a ((u16(*)[5])(data_0215d114 + 0x46))
 extern u16 data_0215d1a8[];
 extern s8 *func_020f3610(S *);
 extern s8 *func_020f3630(S *);
