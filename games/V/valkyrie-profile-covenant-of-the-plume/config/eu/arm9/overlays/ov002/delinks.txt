@@ -2794,3 +2794,19 @@ src/auto/func_ov002_020df024.c:
 src/auto/func_ov002_020e657c.c:
     complete
     .text       start:0x020e657c end:0x020e66d8
+
+src/auto/func_ov002_020be864.c:
+    complete
+    .text       start:0x020be864 end:0x020bea18
+
+src/auto/func_ov002_020bfa8c.c:
+    complete
+    .text       start:0x020bfa8c end:0x020bfc04
+
+src/auto/func_ov002_020c0724.c:
+    complete
+    .text       start:0x020c0724 end:0x020c0898
+
+src/auto/func_ov002_020cae58.c:
+    complete
+    .text       start:0x020cae58 end:0x020cb020
