@@ -1,26 +1,49 @@
-/* compiler: 2.0/sp1p5 -flag no-opt_common_subs */
+/* compiler: 2.0/sp2p2 */
 #include "m2c.h"
 
-s32 func_ov002_020c0bc0(void *arg0) {
-    s32 temp_r2;
-    s32 var_r2;
-    s32 var_r3;
-    void *temp_ip;
+typedef struct {
+    u8 unk_00[0xA0];
+    s32 height;
+} Model;
 
-    temp_r2 = M2C_FIELD(arg0, s32 *, 0x94);
-    var_r3  = 0;
-    if (temp_r2 < 0) {
-        M2C_FIELD(arg0, s32 *, 0x94) = 0;
-        var_r3                       = 1;
+typedef struct {
+    u8 unk_00[0x20];
+    Model *model;
+} Unit;
+
+typedef struct {
+    void *vtable;
+    Unit *unit;
+    u8 unk_08[0x8C];
+    s32 speedY;
+} Task;
+
+static inline s32 Unit_GetHeight(const Unit *unit) {
+    return unit->model->height;
+}
+
+static inline void Unit_SetHeight(Unit *unit, s32 height) {
+    unit->model->height = height;
+}
+
+int func_ov002_020c0bc0(Task *self) {
+    int landed = 0;
+
+    if (self->speedY < 0) {
+        self->speedY = 0;
+        landed       = 1;
     } else {
-        temp_ip = M2C_FIELD(arg0, void **, 4);
-        var_r2  = M2C_FIELD(M2C_FIELD(temp_ip, void **, 0x20), s32 *, 0xA0) + temp_r2;
-        if (var_r2 < 0) {
-            var_r2 = 0;
-            var_r3 = 1;
+        Unit *unit = self->unit;
+        s32 height = Unit_GetHeight(unit);
+
+        height += self->speedY;
+
+        if (height < 0) {
+            height = 0;
+            landed = 1;
         }
-        M2C_FIELD(M2C_FIELD(temp_ip, void **, 0x20), s32 *, 0xA0) = var_r2;
-        M2C_FIELD(arg0, s32 *, 0x94)                              = (s32) (M2C_FIELD(arg0, s32 *, 0x94) - 0x400);
+        Unit_SetHeight(unit, height);
+        self->speedY -= 0x400;
     }
-    return var_r3;
+    return landed;
 }

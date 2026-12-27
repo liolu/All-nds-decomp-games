@@ -1,4 +1,4 @@
-/* compiler: 2.0/sp2p2 -flag no-opt_strength_reduction */
+/* compiler: 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto */
 #include "m2c.h"
 
 typedef struct {
@@ -47,7 +47,7 @@ void func_02024eec(int bg, const Palette *palette, const PaletteMap *map) {
         base = 0x05000400;
     }
     if (map != NULL) {
-        int rowSize = Palette_GetRowSize(palette);
+        u32 rowSize = Palette_GetRowSize(palette);
         int count   = map->count;
         int i;
 

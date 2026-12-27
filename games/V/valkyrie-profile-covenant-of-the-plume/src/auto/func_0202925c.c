@@ -1,23 +1,23 @@
-/* compiler: 2.0/sp1p5 -flag no-opt_common_subs */
+/* compiler: 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto */
 #include "m2c.h"
 
-extern M2C_UNK data_020b1700;
+typedef struct {
+    /* 0x00 */ u32 captureLock;
+    /* 0x04 */ u32 alarmLock;
+    /* 0x08 */ u32 channelLock;
+} SoundLocks;
 
-s32 func_0202925c(void) {
-    s32 var_r0;
-    s32 var_r3;
+extern SoundLocks data_020b1700;
 
-    var_r3 = 1;
-    var_r0 = 0;
-loop_1:
-    if (!(M2C_FIELD(&data_020b1700, s32 *, 4) & var_r3)) {
-        M2C_FIELD(&data_020b1700, s32 *, 4) = (s32) (M2C_FIELD(&data_020b1700, s32 *, 4) | var_r3);
-        return var_r0;
+int func_0202925c(void) {
+    int i;
+    u32 mask = 1;
+
+    for (i = 0; i < 8; i++, mask <<= 1) {
+        if ((data_020b1700.alarmLock & mask) == 0) {
+            data_020b1700.alarmLock |= mask;
+            return i;
+        }
     }
-    var_r0 += 1;
-    var_r3 *= 2;
-    if (var_r0 >= 8) {
-        return -1;
-    }
-    goto loop_1;
+    return -1;
 }

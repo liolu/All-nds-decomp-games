@@ -1,4 +1,4 @@
-/* compiler: 2.0/sp2p2 -flag no-opt_common_subs */
+/* compiler: 2.0/sp2p2 -Cpp_exceptions on */
 #include "m2c.h"
 
 struct Texture {
@@ -37,6 +37,10 @@ struct ModelData {
     u16 unk_26;
     u8 unk_28[0x28];
     Chunk unk_50;
+
+    int Count() const {
+        return unk_20;
+    }
 };
 
 struct Mesh {
@@ -166,14 +170,14 @@ int func_02055e70(Model *self, ModelData *data) {
         chunk        = meshes;
 
         mem = (Mesh *) (list + total);
-        for (i = 0; i < data->unk_20; i++, chunk = Next(chunk)) {
+        for (i = 0; i < data->Count(); i++, chunk = Next(chunk)) {
             Mesh *mesh      = NewMesh(mem);
             self->unk_0C[i] = mesh;
             mem++;
             self->unk_0C[i]->unk_34 = chunk;
         }
     }
-    for (n = 0; n < data->unk_20; n++) {
+    for (n = 0; n < data->Count(); n++) {
         Chunk *sub   = meshes + 1;
         Mesh *mesh   = self->unk_0C[n];
         mesh->unk_34 = meshes;
