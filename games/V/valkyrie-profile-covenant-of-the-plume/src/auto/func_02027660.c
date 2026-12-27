@@ -1,4 +1,4 @@
-/* compiler: 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto -flag no-opt_loop_invariants */
+/* compiler: 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto */
 /* func_02069b78 from https://github.com/GoldieLeGenie/DQIV-DECOMP libs/NitroSystem/src/g2d/g2d_charcanvas.c (license: none),
  * reused by tools/donor_match.py */
 typedef unsigned int u32;
@@ -97,16 +97,15 @@ void func_02027660(UnkCharCanvas *cc, int cl, int x, int y, int w, int h) {
     int charSize;
     int cxEnd;
     int ccy;
-    u8 bpp;
+    u32 bpp;
     UnkCharCanvasLayout layout;
 
-    bpp  = cc->unk_0c;
     xEnd = x + w;
     yEnd = y + h;
     {
         u32 pat;
 
-        if (bpp == 4) {
+        if (cc->unk_0c == 4) {
             pat = cl | (cl << 4);
             pat |= pat << 8;
             cl = pat | (pat << 16);
@@ -119,10 +118,11 @@ void func_02027660(UnkCharCanvas *cc, int cl, int x, int y, int w, int h) {
     cxStart  = x & ~7;
     cy       = y & ~7;
     cyEnd    = (yEnd + 7) & ~7;
-    charSize = (8 * 8 * (bpp) / 8);
+    charSize = (8 * 8 * (cc->unk_0c) / 8);
     ccxStart = cxStart / 8;
     ccy      = cy / 8;
     cxEnd    = (xEnd + 7) & ~7;
+    bpp      = cc->unk_0c;
     areaW    = cc->unk_04;
     areaH    = cc->unk_08;
     charBase = cc->unk_00;

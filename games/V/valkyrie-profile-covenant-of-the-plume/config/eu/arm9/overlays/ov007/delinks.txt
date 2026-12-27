@@ -584,10 +584,6 @@ src/auto/func_ov007_020c2544.c:
     complete
     .text       start:0x020c2544 end:0x020c2574
 
-src/auto/func_ov007_020c2574.c:
-    complete
-    .text       start:0x020c2574 end:0x020c25e8
-
 src/auto/func_ov007_020c2604.c:
     complete
     .text       start:0x020c2604 end:0x020c267c
@@ -1643,3 +1639,11 @@ src/auto/func_ov007_020ce1e8.c:
 src/auto/func_ov007_020ce20c.c:
     complete
     .text       start:0x020ce20c end:0x020ce26c
+
+src/auto/func_ov007_020c2574.c:
+    complete
+    .text       start:0x020c2574 end:0x020c25ec
+
+src/auto/func_ov007_020cc1a0.c:
+    complete
+    .text       start:0x020cc1a0 end:0x020cc24c

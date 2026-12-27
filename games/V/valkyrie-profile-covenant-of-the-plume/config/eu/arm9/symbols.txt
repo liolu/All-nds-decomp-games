@@ -7290,8 +7290,9 @@ data_02096e5c kind:data(any) addr:0x02096e5c
 data_02096e84 kind:data(any) addr:0x02096e84
 data_02096e8c kind:data(any) addr:0x02096e8c
 data_02096ea0 kind:data(any) addr:0x02096ea0
-data_02096ea8 kind:data(any) addr:0x02096ea8
-data_02096eb0 kind:data(any) addr:0x02096eb0
+sFirstTransformed kind:data(any) addr:0x02096ea8 local
+sVramHandle kind:data(word) addr:0x02096eac local
+sTranslateMtx kind:data(word[6]) addr:0x02096eb0 local
 data_02096ec8 kind:data(any) addr:0x02096ec8
 data_02096ecc kind:data(any) addr:0x02096ecc
 data_02096ed0 kind:data(any) addr:0x02096ed0
@@ -8471,18 +8472,17 @@ data_020add6c kind:bss addr:0x020add6c
 data_020addac kind:bss addr:0x020addac
 data_020adeac kind:bss addr:0x020adeac
 data_020ae2ac kind:bss addr:0x020ae2ac
-data_020ae2ec kind:bss addr:0x020ae2ec
-data_020ae2fc kind:bss addr:0x020ae2fc
-data_020ae37c kind:bss addr:0x020ae37c
-data_020ae380 kind:bss addr:0x020ae380
-data_020ae47c kind:bss addr:0x020ae47c
-data_020ae48c kind:bss addr:0x020ae48c
-data_020ae490 kind:bss addr:0x020ae490
-data_020ae77c kind:bss addr:0x020ae77c
-data_020aea7c kind:bss addr:0x020aea7c
-data_020aedec kind:bss addr:0x020aedec
-data_020aee7c kind:bss addr:0x020aee7c
-data_020aee80 kind:bss addr:0x020aee80
+sMtxCacheCount kind:bss(size=0x2) addr:0x020ae2ec local
+sNextGroupID kind:bss(size=0x2) addr:0x020ae2ee local
+sTranslateOnly kind:bss(size=0x4) addr:0x020ae2f0 local
+sRenderer kind:bss(size=0x4) addr:0x020ae2f4 local
+sStackPos kind:bss(size=0x4) addr:0x020ae2f8 local
+sDepthStack kind:bss(size=0x80) addr:0x020ae2fc local
+sMtxStates kind:bss(size=0x100) addr:0x020ae37c local
+sMtxStack kind:bss(size=0x300) addr:0x020ae47c local
+sMtxStack2D kind:bss(size=0x300) addr:0x020ae77c local
+sMtxCaches kind:bss(size=0x400) addr:0x020aea7c local
+sMultiCell kind:bss(size=0x408) addr:0x020aee7c local
 data_020af284 kind:bss addr:0x020af284
 data_020af290 kind:bss addr:0x020af290
 data_020af2ac kind:bss addr:0x020af2ac

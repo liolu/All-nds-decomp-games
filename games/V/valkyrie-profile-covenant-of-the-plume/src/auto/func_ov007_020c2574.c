@@ -34,5 +34,6 @@ L_020c25b8:
     add r2, pc, #0xe
     ldrb r0, [r2, r0]
     ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, ip, lr}
+    bx lr
 }
 // clang-format on
