@@ -13,6 +13,12 @@ typedef struct Dir {
     s8 x, y;
 } Dir;
 
+/* size class of a unit: Stat.large, index of the walk flags of a cell */
+typedef enum Size {
+    SIZE_SMALL,
+    SIZE_LARGE
+} Size;
+
 typedef struct Cell {
     /* 0x00 */ int height;
     /* 0x04 */ u8 unk_04[8];
@@ -205,19 +211,12 @@ static inline Cell *Field_GetCell(Field *self, int x, int y) {
     return &self->cells[y * self->width + x];
 }
 
-static inline int Cell_CanWalk(Cell *cell, u32 large) {
-    return cell->walkable[large];
-}
-
-/* volatile: the value is read once and kept in a register, second operand of the add */
-static inline s32 Stat_GetLarge(volatile Stat *stat) {
-    return stat->large;
+static inline int Cell_CanWalk(const Cell *cell, Size size) {
+    return cell->walkable[size];
 }
 
 static inline int Field_CanWalk(Field *self, int x, int y, Stat *stat) {
-    Cell *cell = &self->cells[y * self->width + x];
-    s32 large  = Stat_GetLarge(stat);
-    return cell->walkable[large];
+    return Cell_CanWalk(Field_GetCell(self, x, y), stat->large);
 }
 
 static inline int Field_IsInside(Field *self, int x, int y) {

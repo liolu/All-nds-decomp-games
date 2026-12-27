@@ -15,6 +15,12 @@ typedef struct Config {
     u32 swapped : 1;
 } Config;
 
+/* size class of a unit: Stat.large, index of the walk flags of a cell */
+typedef enum Size {
+    SIZE_SMALL,
+    SIZE_LARGE
+} Size;
+
 typedef struct Cell {
     int height;
     u8 passable[2][4];
@@ -81,16 +87,12 @@ static inline int Field_IsInside(Field *self, int x, int y) {
     return x >= 0 && x < self->width && y >= 0 && y < self->height;
 }
 
-/* volatile: the value is read once, before the cell address is computed (same accessor as func_ov006_020c5338) */
-static inline int Stat_GetLarge(volatile Stat *stat) {
-    return stat->large;
+static inline int Cell_CanPass(const Cell *cell, Size size, int side) {
+    return cell->passable[size][side];
 }
 
 static inline int CanPass(Map *map, int x, int y, Stat *stat, int side) {
-    int large  = Stat_GetLarge(stat);
-    Cell *cell = Map_GetCell(map, x, y);
-
-    return cell->passable[large][side];
+    return Cell_CanPass(Map_GetCell(map, x, y), stat->large, side);
 }
 
 s32 func_ov006_020c23f0(Field *self) {

@@ -47,10 +47,6 @@ typedef struct {
 extern Glob data_020bcc00;
 extern Rule data_ov002_020f2024[];
 extern Flag data_ov002_020f1ff8[];
-/* volatile: the value is read once and kept in a register, second operand of the cmp */
-static inline s32 Sub_GetKind(volatile Sub *sub) {
-    return sub->f10e;
-}
 static inline s32 Has(Unit *u, u8 id) {
     s32 found = 0;
     s32 i;
@@ -62,6 +58,19 @@ static inline s32 Has(Unit *u, u8 id) {
     }
     return found;
 }
+typedef enum {
+    KIND_0,
+    KIND_1,
+    KIND_2,
+    KIND_3,
+    KIND_4,
+    KIND_5,
+    KIND_6
+} Kind;
+static inline int IsSameKind(Kind a, Kind b) {
+    return a == b;
+}
+
 void func_ov002_020e95e0(s32 unused, Actor *a, Ctx *ctx) {
     Out *out;
     s32 i;
@@ -72,9 +81,7 @@ void func_ov002_020e95e0(s32 unused, Actor *a, Ctx *ctx) {
     rate  = 0x64;
     for (i = 0; i < 7; i++) {
         if (Has(a->unit, data_ov002_020f2024[i].id) == 1) {
-            s32 current = Sub_GetKind(ctx->sub);
-            s32 kind    = data_ov002_020f2024[i].kind;
-            if (kind == current) {
+            if (IsSameKind(data_ov002_020f2024[i].kind, ctx->sub->f10e)) {
                 rate  = data_ov002_020f2024[i].rate;
                 bonus = 0x32;
             }
