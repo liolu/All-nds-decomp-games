@@ -12,3 +12,10 @@ src/auto/func_01ff8200.c:
 src/auto/func_01ff8270.c:
     complete
     .text       start:0x01ff8270 end:0x01ff82d4
+src/auto/func_01ff8000.c:
+    complete
+    .text       start:0x01ff8000 end:0x01ff805c
+
+src/auto/func_01ff805c.c:
+    complete
+    .text       start:0x01ff805c end:0x01ff81c0

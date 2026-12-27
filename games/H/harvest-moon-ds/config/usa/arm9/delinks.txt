@@ -40618,6 +40618,10 @@ src/auto/func_0213d968.c:
     complete
     .text       start:0x0213d968 end:0x0213d9a4
 
+src/auto/func_02140da8.c:
+    complete
+    .text       start:0x02140da8 end:0x02140db0
+
 src/auto/func_02145564.c:
     complete
     .text       start:0x02145564 end:0x02145614
@@ -40946,6 +40950,118 @@ src/auto/func_02140bb8.c:
     complete
     .text       start:0x02140bb8 end:0x02140c9c
 
+src/auto/BitUnPack.c:
+    complete
+    .text       start:0x0200048c end:0x02000490
+
+src/auto/CpuFastSet.c:
+    complete
+    .text       start:0x020003c4 end:0x020003c8
+
+src/auto/CpuSet.c:
+    complete
+    .text       start:0x020001b4 end:0x020001b8
+
+src/auto/Div.c:
+    complete
+    .text       start:0x0200055a end:0x0200055e
+
+src/auto/GetCRC16.c:
+    complete
+    .text       start:0x02000724 end:0x02000728
+
+src/auto/Halt.c:
+    complete
+    .text       start:0x02000788 end:0x0200078c
+
+src/auto/HuffUnCompReadByCallback.c:
+    complete
+    .text       start:0x020002fe end:0x02000302
+
+src/auto/IntrWait.c:
+    complete
+    .text       start:0x020000c8 end:0x020000cc
+
+src/auto/IsDebugger.c:
+    complete
+    .text       start:0x020006b6 end:0x020006ba
+
+src/auto/LZ77UnCompReadByCallbackWrite16bit.c:
+    complete
+    .text       start:0x02000362 end:0x02000366
+
+src/auto/LZ77UnCompReadNormalWrite8bit.c:
+    complete
+    .text       start:0x02000142 end:0x02000146
+
+src/auto/Mod.c:
+    complete
+    .text       start:0x0200042e end:0x02000434
+
+src/auto/RLUnCompReadByCallbackWrite16bit.c:
+    complete
+    .text       start:0x02000222 end:0x02000226
+
+src/auto/RLUnCompReadNormalWrite8bit.c:
+    complete
+    .text       start:0x0200007c end:0x02000080
+
+src/auto/SoftReset.c:
+    complete
+    .text       start:0x0200064e end:0x02000652
+
+src/auto/Sqrt.c:
+    complete
+    .text       start:0x020002a4 end:0x020002a8
+
+src/auto/VBlankIntrWait.c:
+    complete
+    .text       start:0x020004f0 end:0x020004f6
+
+src/auto/WaitByLoop.c:
+    complete
+    .text       start:0x020005d8 end:0x020005dc
+
+src/auto/func_021416cc.c:
+    complete
+    .text       start:0x021416cc end:0x021416e8
+
+src/auto/func_021416e8.c:
+    complete
+    .text       start:0x021416e8 end:0x02141708
+
+src/auto/func_02141720.c:
+    complete
+    .text       start:0x02141720 end:0x0214173c
+
+src/auto/func_0214173c.c:
+    complete
+    .text       start:0x0214173c end:0x02141790
+
+src/auto/func_02141a4c.c:
+    complete
+    .text       start:0x02141a4c end:0x02141b30
+
+src/auto/func_02141188.c:
+    complete
+    .text       start:0x02141188 end:0x02141198
+
+src/auto/func_02146594.c:
+    complete
+    .text       start:0x02146594 end:0x021465b0
+
+src/auto/func_0213d524.c:
+    complete
+    .text       start:0x0213d524 end:0x0213d53c
+
+src/auto/func_0213d53c.c:
+    complete
+    .text       start:0x0213d53c end:0x0213d548
+
+src/auto/func_0214f38c.c:
+    complete
+    .text       start:0x0214f38c end:0x0214f3d8
+
 src/auto/func_0200dac0.c:
     complete
     .text       start:0x0200dac0 end:0x0200e0c8
@@ -40997,6 +41113,38 @@ src/auto/func_020ebd54.cpp:
 src/auto/func_02015028.cpp:
     complete
     .text       start:0x02015028 end:0x02015cd0
+
+src/auto/_dadd.c:
+    complete
+    .text       start:0x0214bb08 end:0x0214be20
+
+src/auto/_dsub.c:
+    complete
+    .text       start:0x0214c228 end:0x0214c5dc
+
+src/auto/_fadd.c:
+    complete
+    .text       start:0x0214c5dc end:0x0214c7f8
+
+src/auto/_fsub.c:
+    complete
+    .text       start:0x0214d0a4 end:0x0214d31c
+
+src/auto/_ll_mod.c:
+    complete
+    .text       start:0x0214d31c end:0x0214d3a0
+
+src/auto/_ll_udiv.c:
+    complete
+    .text       start:0x0214d4dc end:0x0214d524
+
+src/auto/_u32_div_f.c:
+    complete
+    .text       start:0x0214d730 end:0x0214d914
+
+src/auto/_ll_div_core.c:
+    complete
+    .text       start:0x0214d3a0 end:0x0214d4dc
 
 src/auto/func_02002340.cpp:
     complete
