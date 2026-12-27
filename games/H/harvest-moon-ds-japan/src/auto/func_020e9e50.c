@@ -1,0 +1,108 @@
+#include "m2c.h"
+
+M2C_UNK func_020f3d24();                      /* extern */
+M2C_UNK func_020f3bc8();                  /* extern */
+M2C_UNK func_020f3abc();            /* extern */
+M2C_UNK func_020f3968();                  /* extern */
+M2C_UNK func_020f36d8();    /* extern */
+M2C_UNK func_020f3664();             /* extern */
+M2C_UNK func_020f3640();                  /* extern */
+M2C_UNK func_020f3604();             /* extern */
+M2C_UNK func_020f35e4();             /* extern */
+M2C_UNK func_021007d8();       /* extern */
+extern u16 data_021616b4;
+extern void *data_021c3f0c;
+
+void func_020e9e50(void *arg0) {
+    s32 sp4;
+    s32 sp0;
+    s8 temp_r0;
+    s8 temp_r4;
+
+    temp_r4 = M2C_FIELD(data_021c3f0c, s8 *, 0xFE0);
+    if ((s32) temp_r4 < 0x3A) {
+        return;
+    }
+    if ((s32) temp_r4 > 0x3F) {
+        return;
+    }
+    M2C_FIELD(arg0, s16 *, 0x7C) = 0;
+    M2C_FIELD(arg0, s16 *, 0x7E) = 0;
+    M2C_FIELD(arg0, s8 *, 0x80)  = 0;
+    M2C_FIELD(arg0, s8 *, 0x81)  = 0;
+    M2C_FIELD(arg0, s16 *, 0x84) = 0;
+    func_020f3968(arg0, *M2C_FIELD(arg0, s8 **, 0x78));
+    func_020f3664(arg0, 3);
+    func_020f3604(arg0, 1);
+    func_020f3d24(arg0);
+    func_020f3640(arg0, (u8) data_021616b4);
+    func_020f36d8(arg0, 0, 0);
+    sp4     = M2C_FIELD(arg0, s32 *, 0x10);
+    sp0     = M2C_FIELD(arg0, s32 *, 0x14);
+    temp_r0 = *M2C_FIELD(arg0, s8 **, 0x78);
+    switch (temp_r0) {
+        default:
+            break;
+        case 0:
+            func_020f3abc(arg0, sp4, sp0);
+            func_020f3bc8(arg0, temp_r4);
+            func_020f35e4(arg0, 0x1000);
+            M2C_FIELD(arg0, s8 *, 0x1D) = 1;
+            break;
+        case 1:
+            func_020f3abc(arg0, sp4, sp0);
+            func_020f3bc8(arg0, temp_r4);
+            func_020f35e4(arg0, 0x1000);
+            M2C_FIELD(arg0, s8 *, 0x1D) = 1;
+            break;
+        case 2:
+            func_021007d8(&sp4, &sp0, 1);
+            func_020f3abc(arg0, sp4, sp0);
+            func_020f3bc8(arg0, temp_r4);
+            func_020f35e4(arg0, 0x1000);
+            M2C_FIELD(arg0, s8 *, 0x1D) = 1;
+            break;
+        case 3:
+            func_020f3abc(arg0, sp4, sp0);
+            func_020f3bc8(arg0, temp_r4);
+            func_020f35e4(arg0, 0x1000);
+            M2C_FIELD(arg0, s8 *, 0x1D) = 1;
+            break;
+        case 4:
+            func_020f3abc(arg0, sp4, sp0);
+            func_020f3bc8(arg0, temp_r4);
+            func_020f35e4(arg0, 0);
+            M2C_FIELD(arg0, s8 *, 0x1D) = 1;
+            break;
+        case 5:
+            func_020f3abc(arg0, sp4, sp0);
+            func_020f3bc8(arg0, temp_r4);
+            func_020f35e4(arg0, 0);
+            M2C_FIELD(arg0, s8 *, 0x1D) = 2;
+            break;
+        case 6:
+            func_020f3abc(arg0, sp4, sp0);
+            func_020f3bc8(arg0, temp_r4);
+            func_020f35e4(arg0, 0);
+            M2C_FIELD(arg0, s8 *, 0x1D) = 2;
+            break;
+        case 7:
+            func_020f3abc(arg0, sp4, sp0);
+            func_020f3bc8(arg0, temp_r4);
+            func_020f35e4(arg0, 0);
+            M2C_FIELD(arg0, s8 *, 0x1D) = 2;
+            break;
+        case 8:
+            func_020f3abc(arg0, sp4, sp0);
+            func_020f3bc8(arg0, temp_r4);
+            func_020f35e4(arg0, 0);
+            M2C_FIELD(arg0, s8 *, 0x1D) = 2;
+            break;
+        case 9:
+            func_020f3abc(arg0, sp4, sp0);
+            func_020f3bc8(arg0, temp_r4);
+            func_020f35e4(arg0, 0);
+            M2C_FIELD(arg0, s8 *, 0x1D) = 2;
+            break;
+    }
+}

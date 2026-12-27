@@ -1,0 +1,19 @@
+/* compiler: 1.2/base */
+#include "m2c.h"
+
+s32 func_020c5dec();                                /* extern */
+M2C_UNK func_020fa81c();       /* extern */
+
+void func_020fabfc(void *arg0) {
+    s32 temp_r0;
+
+    if ((s32) M2C_FIELD(arg0, s32 *, 4) >= 0xA) {
+        return;
+    }
+    temp_r0 = func_020c5dec();
+    if (temp_r0 == 0) {
+        return;
+    }
+    func_020fa81c(arg0 + 0x118, M2C_FIELD(arg0, s32 *, 8), M2C_FIELD(arg0, s32 *, 0xC), temp_r0);
+    M2C_FIELD(arg0, s8 *, 0x114) = 1;
+}

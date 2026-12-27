@@ -1,0 +1,8 @@
+/* compiler: 1.2/base */
+#include "m2c.h"
+
+M2C_UNK func_0201431c();            /* extern */
+
+void func_02014c6c(void *arg0) {
+    func_0201431c(arg0 + 0x30, (s32) M2C_FIELD(arg0, s32 *, 4) >> 8, M2C_FIELD(arg0, s32 *, 0x40));
+}

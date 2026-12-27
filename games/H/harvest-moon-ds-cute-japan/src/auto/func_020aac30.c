@@ -1,0 +1,88 @@
+/* compiler: 1.2/base */
+#include "m2c.h"
+
+M2C_UNK func_0215d7c8(); /* extern */
+extern M2C_UNK data_02189980;
+extern M2C_UNK data_02189aec;
+extern M2C_UNK data_02191e04;
+extern M2C_UNK data_02191e38;
+extern M2C_UNK data_02191e68;
+extern M2C_UNK data_02191e98;
+extern M2C_UNK data_02191ec8;
+extern M2C_UNK data_02191ef8;
+extern M2C_UNK data_02191f28;
+extern M2C_UNK data_02191f58;
+extern M2C_UNK data_02191f88;
+extern M2C_UNK data_02191fb8;
+extern M2C_UNK data_02191fec;
+extern M2C_UNK data_02192010;
+extern M2C_UNK data_02192040;
+extern M2C_UNK data_02192070;
+extern M2C_UNK data_021920a0;
+extern M2C_UNK data_021920d0;
+extern M2C_UNK data_021920f4;
+extern M2C_UNK data_02192118;
+extern M2C_UNK data_0219213c;
+extern M2C_UNK data_02192160;
+extern M2C_UNK data_02192190;
+extern M2C_UNK data_021921c0;
+extern M2C_UNK data_021921f0;
+extern M2C_UNK data_02192214;
+extern M2C_UNK data_02192238;
+extern M2C_UNK data_0219225c;
+extern s32 data_021eeebc;
+extern M2C_UNK func_020aaa18;
+
+void *func_020aac30(void *arg0) {
+    M2C_FIELD(arg0, M2C_UNK **, 0)      = &data_02191e04;
+    M2C_FIELD(arg0, M2C_UNK **, 0x7824) = &data_021921f0;
+    M2C_FIELD(arg0, M2C_UNK **, 0x7824) = &data_0219225c;
+    M2C_FIELD(arg0, M2C_UNK **, 0x77EC) = &data_02192238;
+    M2C_FIELD(arg0, M2C_UNK **, 0x77EC) = &data_0219225c;
+    func_0215d7c8(arg0 + 0x7568, 3, 0xC, &func_020aaa18);
+    M2C_FIELD(arg0, M2C_UNK **, 0x7560) = &data_02191fec;
+    M2C_FIELD(arg0, M2C_UNK **, 0x7560) = &data_0219225c;
+    M2C_FIELD(arg0, M2C_UNK **, 0x741C) = &data_02192214;
+    M2C_FIELD(arg0, M2C_UNK **, 0x741C) = &data_0219225c;
+    M2C_FIELD(arg0, M2C_UNK **, 0x73A4) = &data_02192010;
+    M2C_FIELD(arg0, M2C_UNK **, 0x73A4) = &data_02192040;
+    M2C_FIELD(arg0, M2C_UNK **, 0x7390) = &data_02192070;
+    M2C_FIELD(arg0, M2C_UNK **, 0x7390) = &data_02189980;
+    M2C_FIELD(arg0, M2C_UNK **, 0x7354) = &data_021920a0;
+    M2C_FIELD(arg0, M2C_UNK **, 0x7354) = &data_02189aec;
+    M2C_FIELD(arg0, M2C_UNK **, 0x733C) = &data_021920d0;
+    M2C_FIELD(arg0, M2C_UNK **, 0x733C) = &data_0219225c;
+    M2C_FIELD(arg0, M2C_UNK **, 0x7288) = &data_021920f4;
+    M2C_FIELD(arg0, M2C_UNK **, 0x7288) = &data_0219225c;
+    M2C_FIELD(arg0, M2C_UNK **, 0x70FC) = &data_02192118;
+    M2C_FIELD(arg0, M2C_UNK **, 0x70FC) = &data_0219225c;
+    M2C_FIELD(arg0, M2C_UNK **, 0x674C) = &data_0219213c;
+    M2C_FIELD(arg0, M2C_UNK **, 0x674C) = &data_0219225c;
+    M2C_FIELD(arg0, M2C_UNK **, 0xC08)  = &data_02191e38;
+    M2C_FIELD(arg0, M2C_UNK **, 0xC08)  = &data_02191e68;
+    M2C_FIELD(arg0, M2C_UNK **, 0xC08)  = &data_021921c0;
+    M2C_FIELD(arg0, M2C_UNK **, 0xB8C)  = &data_02191e98;
+    M2C_FIELD(arg0, M2C_UNK **, 0xB8C)  = &data_02191ec8;
+    M2C_FIELD(arg0, M2C_UNK **, 0xB8C)  = &data_021921c0;
+    M2C_FIELD(arg0, M2C_UNK **, 0xB40)  = &data_02191ef8;
+    M2C_FIELD(arg0, M2C_UNK **, 0xB40)  = &data_02191f28;
+    M2C_FIELD(arg0, M2C_UNK **, 0xB40)  = &data_021921c0;
+    M2C_FIELD(arg0, M2C_UNK **, 0x8B4)  = &data_02191f58;
+    M2C_FIELD(arg0, M2C_UNK **, 0x8B4)  = &data_02191f88;
+    M2C_FIELD(arg0, M2C_UNK **, 0x8B4)  = &data_021921c0;
+    M2C_FIELD(arg0, M2C_UNK **, 0x628)  = &data_02191f58;
+    M2C_FIELD(arg0, M2C_UNK **, 0x628)  = &data_02191f88;
+    M2C_FIELD(arg0, M2C_UNK **, 0x628)  = &data_021921c0;
+    M2C_FIELD(arg0, M2C_UNK **, 0x39C)  = &data_02191f58;
+    M2C_FIELD(arg0, M2C_UNK **, 0x39C)  = &data_02191f88;
+    M2C_FIELD(arg0, M2C_UNK **, 0x39C)  = &data_021921c0;
+    M2C_FIELD(arg0, M2C_UNK **, 0x110)  = &data_02191f58;
+    M2C_FIELD(arg0, M2C_UNK **, 0x110)  = &data_02191f88;
+    M2C_FIELD(arg0, M2C_UNK **, 0x110)  = &data_021921c0;
+    M2C_FIELD(arg0, M2C_UNK **, 0x30)   = &data_02192160;
+    M2C_FIELD(arg0, M2C_UNK **, 0x30)   = &data_02192190;
+    M2C_FIELD(arg0, M2C_UNK **, 0x30)   = &data_021921c0;
+    M2C_FIELD(arg0, M2C_UNK **, 0)      = &data_02191fb8;
+    data_021eeebc                       = 0;
+    return arg0;
+}

@@ -1,0 +1,71 @@
+#include "m2c.h"
+typedef struct {
+    s16 a;
+    s16 b;
+    s8 c;
+} R;
+typedef struct {
+    void *vt;
+    u8 p4[6];
+    u8 b0a;
+    u8 p0b;
+    s32 c;
+    s32 x10;
+    s32 x14;
+    u8 p18[0x34];
+    s8 b4c;
+    u8 p4d[0x23];
+    s32 k70;
+    u8 p74[0];
+    s8 b74, b75, b76, b77, b78, b79, p7a, b7b;
+    s16 h7c, h7e;
+    s8 b80, b81, b82, b83;
+} S;
+extern char data_021962d4[], data_02196224[];
+extern void func_020f59e8(S *);
+extern void func_020f5528(S *, s32, s32);
+extern void func_020f5640(S *, s32);
+extern void func_020f561c(S *, s32);
+extern R *func_020f5018(S *);
+extern void func_020f51d4(S *, s32, s32, s32);
+S *func_020d4d14(S *s) {
+    s32 a, b, c;
+    func_020f59e8(s);
+    s->vt  = data_021962d4;
+    s->k70 = 1;
+    s->vt  = data_02196224;
+    s->b74 = 0;
+    s->b75 = 0;
+    s->b76 = 0;
+    s->b77 = 0;
+    s->b78 = 0;
+    s->b79 = 0;
+    s->b7b = 0;
+    s->h7c = 0;
+    s->h7e = 0;
+    s->b80 = 0;
+    s->b81 = 0;
+    s->b82 = 0;
+    s->b83 = 0;
+    func_020f5528(s, 0, 2);
+    func_020f5640(s, 1);
+    func_020f561c(s, 3);
+    s->b4c = 1;
+    if (s->b0a != 0) {
+        c = s->c;
+    } else {
+        c = func_020f5018(s)->c;
+    }
+    if (s->b0a != 0) {
+        b = s->x14 >> 8;
+    } else {
+        b = func_020f5018(s)->b;
+    }
+    if (s->b0a != 0) {
+        a = s->x10 >> 8;
+    } else {
+        a = func_020f5018(s)->a;
+    }
+    func_020f51d4(s, a, b, c);
+    return s;
+}

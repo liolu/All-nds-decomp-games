@@ -1,0 +1,86 @@
+[INFO ] Loading ROM from extract/jp/config.yaml
+[INFO ] Function at 0x021251d0 was adjusted to include pre-code constant pool at 0x02125180
+[INFO ] Function at 0x02125248 was adjusted to include pre-code constant pool at 0x02125180
+[INFO ] Function at 0x02126204 was adjusted to include pre-code constant pool at 0x021261f8
+[INFO ] Function at 0x02126224 was adjusted to include pre-code constant pool at 0x021261f8
+[INFO ] Function at 0x021262c4 was adjusted to include pre-code constant pool at 0x021261f8
+[INFO ] Function at 0x02126310 was adjusted to include pre-code constant pool at 0x021261f8
+[INFO ] Function at 0x02126378 was adjusted to include pre-code constant pool at 0x021261d8
+[INFO ] Function at 0x021273cc was adjusted to include pre-code constant pool at 0x021273c0
+[INFO ] Function at 0x0212743c was adjusted to include pre-code constant pool at 0x021273c8
+[INFO ] Function at 0x02127480 was adjusted to include pre-code constant pool at 0x021273c8
+[INFO ] Function at 0x021274d8 was adjusted to include pre-code constant pool at 0x021273c8
+[INFO ] Function at 0x0212843c was adjusted to include pre-code constant pool at 0x0212842c
+[INFO ] Function at 0x0212845c was adjusted to include pre-code constant pool at 0x0212842c
+[INFO ] Function at 0x02128488 was adjusted to include pre-code constant pool at 0x0212842c
+[INFO ] Function at 0x02128500 was adjusted to include pre-code constant pool at 0x0212842c
+[INFO ] Function at 0x0212854c was adjusted to include pre-code constant pool at 0x0212842c
+[INFO ] Function at 0x02128574 was adjusted to include pre-code constant pool at 0x0212842c
+[INFO ] Function at 0x0212859c was adjusted to include pre-code constant pool at 0x0212842c
+[INFO ] Function at 0x021285c8 was adjusted to include pre-code constant pool at 0x0212842c
+[INFO ] Function at 0x02128608 was adjusted to include pre-code constant pool at 0x02128420
+[INFO ] Function at 0x021297a0 was adjusted to include pre-code constant pool at 0x0212977c
+[INFO ] Function at 0x021297d4 was adjusted to include pre-code constant pool at 0x02129768
+[WARN ] Local function call from 0x0202c7d0 in ARM9 main to 0x021535a0 goes to middle of function 'func_02153524' at 0x02153524, adding an external label symbol
+[WARN ] Local function call from 0x0202c7dc in ARM9 main to 0x021535a0 goes to middle of function 'func_02153524' at 0x02153524, adding an external label symbol
+[WARN ] Local function call from 0x0203156c in ARM9 main to 0x021535a0 goes to middle of function 'func_02153524' at 0x02153524, adding an external label symbol
+[WARN ] Local function call from 0x02034d30 in ARM9 main to 0x021535a0 goes to middle of function 'func_02153524' at 0x02153524, adding an external label symbol
+[WARN ] Local function call from 0x02034d3c in ARM9 main to 0x021535a0 goes to middle of function 'func_02153524' at 0x02153524, adding an external label symbol
+[WARN ] Local function call from 0x0203755c in ARM9 main to 0x021535a0 goes to middle of function 'func_02153524' at 0x02153524, adding an external label symbol
+[WARN ] Local function call from 0x0203759c in ARM9 main to 0x021535a0 goes to middle of function 'func_02153524' at 0x02153524, adding an external label symbol
+[WARN ] Local function call from 0x020377fc in ARM9 main to 0x021535a0 goes to middle of function 'func_02153524' at 0x02153524, adding an external label symbol
+[WARN ] Local function call from 0x0203783c in ARM9 main to 0x021535a0 goes to middle of function 'func_02153524' at 0x02153524, adding an external label symbol
+[WARN ] Local function call from 0x02038ebc in ARM9 main to 0x021535a0 goes to middle of function 'func_02153524' at 0x02153524, adding an external label symbol
+[WARN ] Local function call from 0x02039260 in ARM9 main to 0x021535a0 goes to middle of function 'func_02153524' at 0x02153524, adding an external label symbol
+[WARN ] Local function call from 0x02039404 in ARM9 main to 0x021535a0 goes to middle of function 'func_02153524' at 0x02153524, adding an external label symbol
+[WARN ] Local function call from 0x02039418 in ARM9 main to 0x021535a0 goes to middle of function 'func_02153524' at 0x02153524, adding an external label symbol
+[WARN ] Local function call from 0x02039514 in ARM9 main to 0x021535a0 goes to middle of function 'func_02153524' at 0x02153524, adding an external label symbol
+[WARN ] Local function call from 0x02040d28 in ARM9 main to 0x021535a0 goes to middle of function 'func_02153524' at 0x02153524, adding an external label symbol
+[WARN ] Local function call from 0x02040d34 in ARM9 main to 0x021535a0 goes to middle of function 'func_02153524' at 0x02153524, adding an external label symbol
+[WARN ] Local function call from 0x02040d40 in ARM9 main to 0x021535a0 goes to middle of function 'func_02153524' at 0x02153524, adding an external label symbol
+[WARN ] Local function call from 0x02040d50 in ARM9 main to 0x021535a0 goes to middle of function 'func_02153524' at 0x02153524, adding an external label symbol
+[WARN ] Local function call from 0x02040d94 in ARM9 main to 0x021535a0 goes to middle of function 'func_02153524' at 0x02153524, adding an external label symbol
+[WARN ] Local function call from 0x02040da0 in ARM9 main to 0x021535a0 goes to middle of function 'func_02153524' at 0x02153524, adding an external label symbol
+[WARN ] Local function call from 0x02040dac in ARM9 main to 0x021535a0 goes to middle of function 'func_02153524' at 0x02153524, adding an external label symbol
+[WARN ] Local function call from 0x02040dbc in ARM9 main to 0x021535a0 goes to middle of function 'func_02153524' at 0x02153524, adding an external label symbol
+[WARN ] Local function call from 0x020b8728 in ARM9 main to 0x021535a0 goes to middle of function 'func_02153524' at 0x02153524, adding an external label symbol
+[WARN ] Local function call from 0x020b8738 in ARM9 main to 0x021535a0 goes to middle of function 'func_02153524' at 0x02153524, adding an external label symbol
+[WARN ] Local function call from 0x020b8768 in ARM9 main to 0x021535a0 goes to middle of function 'func_02153524' at 0x02153524, adding an external label symbol
+[WARN ] Local function call from 0x020b8778 in ARM9 main to 0x021535a0 goes to middle of function 'func_02153524' at 0x02153524, adding an external label symbol
+[WARN ] Local function call from 0x020ee2e4 in ARM9 main to 0x021535a0 goes to middle of function 'func_02153524' at 0x02153524, adding an external label symbol
+[WARN ] Local function call from 0x020ee2f4 in ARM9 main to 0x021535a0 goes to middle of function 'func_02153524' at 0x02153524, adding an external label symbol
+[WARN ] Local function call from 0x020ee400 in ARM9 main to 0x021535a0 goes to middle of function 'func_02153524' at 0x02153524, adding an external label symbol
+[WARN ] Local function call from 0x020ee420 in ARM9 main to 0x021535a0 goes to middle of function 'func_02153524' at 0x02153524, adding an external label symbol
+[WARN ] Local function call from 0x020ee538 in ARM9 main to 0x021535a0 goes to middle of function 'func_02153524' at 0x02153524, adding an external label symbol
+[WARN ] Local function call from 0x020ee54c in ARM9 main to 0x021535a0 goes to middle of function 'func_02153524' at 0x02153524, adding an external label symbol
+[WARN ] Local function call from 0x020ee658 in ARM9 main to 0x021535a0 goes to middle of function 'func_02153524' at 0x02153524, adding an external label symbol
+[WARN ] Local function call from 0x020ee678 in ARM9 main to 0x021535a0 goes to middle of function 'func_02153524' at 0x02153524, adding an external label symbol
+[WARN ] Local function call from 0x020ee760 in ARM9 main to 0x021535a0 goes to middle of function 'func_02153524' at 0x02153524, adding an external label symbol
+[WARN ] Local function call from 0x020ee774 in ARM9 main to 0x021535a0 goes to middle of function 'func_02153524' at 0x02153524, adding an external label symbol
+[WARN ] Local function call from 0x020ee940 in ARM9 main to 0x021535a0 goes to middle of function 'func_02153524' at 0x02153524, adding an external label symbol
+[WARN ] Local function call from 0x020ee954 in ARM9 main to 0x021535a0 goes to middle of function 'func_02153524' at 0x02153524, adding an external label symbol
+[WARN ] Local function call from 0x020f6c44 in ARM9 main to 0x021535a0 goes to middle of function 'func_02153524' at 0x02153524, adding an external label symbol
+[WARN ] Local function call from 0x020f6c58 in ARM9 main to 0x021535a0 goes to middle of function 'func_02153524' at 0x02153524, adding an external label symbol
+[WARN ] Local function call from 0x020f6c8c in ARM9 main to 0x021535a0 goes to middle of function 'func_02153524' at 0x02153524, adding an external label symbol
+[WARN ] Local function call from 0x020f6ca0 in ARM9 main to 0x021535a0 goes to middle of function 'func_02153524' at 0x02153524, adding an external label symbol
+[WARN ] Local function call from 0x020f6cd4 in ARM9 main to 0x021535a0 goes to middle of function 'func_02153524' at 0x02153524, adding an external label symbol
+[WARN ] Local function call from 0x020f6ce8 in ARM9 main to 0x021535a0 goes to middle of function 'func_02153524' at 0x02153524, adding an external label symbol
+[WARN ] Local function call from 0x020fbe60 in ARM9 main to 0x021535a0 goes to middle of function 'func_02153524' at 0x02153524, adding an external label symbol
+[WARN ] Local function call from 0x020fbe74 in ARM9 main to 0x021535a0 goes to middle of function 'func_02153524' at 0x02153524, adding an external label symbol
+[WARN ] Local function call from 0x021014ec in ARM9 main to 0x021535a0 goes to middle of function 'func_02153524' at 0x02153524, adding an external label symbol
+[WARN ] Local function call from 0x021014fc in ARM9 main to 0x021535a0 goes to middle of function 'func_02153524' at 0x02153524, adding an external label symbol
+[WARN ] Local function call from 0x0210e760 in ARM9 main to 0x021521e0 goes to middle of function 'func_021520c4' at 0x021520c4, adding an external label symbol
+[WARN ] Local function call from 0x0210e78c in ARM9 main to 0x02152290 goes to middle of function 'func_021520c4' at 0x021520c4, adding an external label symbol
+[WARN ] Local function call from 0x0210e800 in ARM9 main to 0x02152290 goes to middle of function 'func_021520c4' at 0x021520c4, adding an external label symbol
+[WARN ] Local function call from 0x0210e82c in ARM9 main to 0x021521e0 goes to middle of function 'func_021520c4' at 0x021520c4, adding an external label symbol
+[WARN ] Local function call from 0x0210e858 in ARM9 main to 0x02152290 goes to middle of function 'func_021520c4' at 0x021520c4, adding an external label symbol
+[WARN ] Local function call from 0x0210e8a8 in ARM9 main to 0x02152290 goes to middle of function 'func_021520c4' at 0x021520c4, adding an external label symbol
+[WARN ] Local function call from 0x0210e944 in ARM9 main to 0x02152180 goes to middle of function 'func_021520c4' at 0x021520c4, adding an external label symbol
+[WARN ] Local function call from 0x0210e958 in ARM9 main to 0x02152180 goes to middle of function 'func_021520c4' at 0x021520c4, adding an external label symbol
+[WARN ] Local function call from 0x0214df4c in ARM9 main to 0x02152718 goes to middle of function 'func_021520c4' at 0x021520c4, adding an external label symbol
+[WARN ] Local function call from 0x0214e68c in ARM9 main to 0x0215262c goes to middle of function 'func_021520c4' at 0x021520c4, adding an external label symbol
+[WARN ] Local function call from 0x0214eb18 in ARM9 main to 0x02153fac goes to middle of function 'func_02153fa0' at 0x02153fa0, adding an external label symbol
+[WARN ] Local function call from 0x0214fab4 in ARM9 main to 0x0215262c goes to middle of function 'func_021520c4' at 0x021520c4, adding an external label symbol
+[WARN ] Local function call from 0x0214fe0c in ARM9 main to 0x0215262c goes to middle of function 'func_021520c4' at 0x021520c4, adding an external label symbol
+[WARN ] Local function call from 0x021506c8 in ARM9 main to 0x02153fac goes to middle of function 'func_02153fa0' at 0x02153fa0, adding an external label symbol
+[WARN ] Local function call from 0x02153fd0 in ARM9 main to 0x021543bc goes to middle of function 'func_021543b4' at 0x021543b4, adding an external label symbol

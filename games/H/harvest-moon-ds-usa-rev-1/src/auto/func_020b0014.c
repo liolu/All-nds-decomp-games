@@ -1,0 +1,6 @@
+#include "m2c.h"
+extern s32 data_021cba20;
+s32 func_020b0014(s32 arg0) {
+    data_021cba20 = 0;
+    return arg0;
+}
