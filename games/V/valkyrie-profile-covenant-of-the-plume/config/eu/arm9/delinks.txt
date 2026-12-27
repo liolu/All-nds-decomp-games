@@ -15305,3 +15305,7 @@ src/auto/func_02025d38.c:
 src/auto/func_02037788.cpp:
     complete
     .text       start:0x02037788 end:0x02037cbc
+
+src/auto/func_0200eee8.c:
+    complete
+    .text       start:0x0200eee8 end:0x0200f0dc

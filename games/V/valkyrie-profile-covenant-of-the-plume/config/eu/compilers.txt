@@ -2405,3 +2405,5 @@ src/auto/func_02025d38.c 2.0/sp2p2
 src/auto/func_ov002_020df024.c 2.0/sp2p2
 src/auto/func_02037788.cpp 2.0/sp2p2
 src/auto/func_ov006_020e49f0.c 2.0/sp2p2
+src/auto/func_0200eee8.c 2.0/sp2p2 -O2,p -flag no-opt_propagation
+src/auto/func_ov002_020e657c.c 2.0/sp2p2
