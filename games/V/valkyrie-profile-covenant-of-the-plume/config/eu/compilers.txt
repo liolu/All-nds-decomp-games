@@ -2507,3 +2507,21 @@ src/auto/func_ov002_020e7004.c 2.0/sp2p2
 src/auto/func_ov002_020e85f0.c 2.0/sp2p2
 src/auto/func_ov002_020e8bb4.c 2.0/sp2p2
 src/auto/func_ov005_020c1500.c 2.0/sp2p2
+src/auto/func_ov002_020ddc08.c 2.0/sp2p2 -O1,p
+src/auto/func_ov007_020bf474.c 2.0/sp2p2 -O1,p
+src/auto/func_0205a8e0.cpp 2.0/sp2p2 -Cpp_exceptions on -flag use_simple_stdpnew
+src/auto/func_ov002_020c970c.c 2.0/sp2p2
+src/auto/func_ov002_020c9874.c 2.0/sp2p2
+src/auto/func_ov002_020d9d14.c 2.0/sp2p2
+src/auto/func_ov002_020d9d74.c 2.0/sp2p2
+src/auto/func_ov002_020e0df4.cpp 2.0/sp2p2 -Cpp_exceptions on
+src/auto/func_ov002_020e2d20.c 2.0/sp2p2
+src/auto/func_ov002_020e9c88.cpp 2.0/sp2p2 -Cpp_exceptions on
+src/auto/func_ov008_020d0504.c 2.0/sp2p2
+src/auto/func_0204d918.c 2.0/sp2p2
+src/auto/func_ov006_020c23f0.c 2.0/sp2p2
+src/auto/func_02004f44.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/auto/func_02066278.cpp 2.0/sp2p2
+src/auto/func_02066a14.cpp 2.0/sp2p2
+src/auto/func_0207e09c.c 2.0/sp2p2
+src/auto/func_02077818.c 2.0/sp2p2
