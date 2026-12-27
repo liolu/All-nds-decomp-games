@@ -31,3 +31,5 @@ func_ov007_020c3130  audio filter: passes arguments in r1-r10 to its subroutine 
 func_ov007_020c2f54  subroutine of func_ov007_020c3130: reads r3-r10 without setting them, changes r3 / r4 / r9 without saving, returns the moved r3 / r4, mov pc, lr
 func_ov007_020c29a8  audio frame header reader, subroutine of func_ov007_020c3130: overwrites r4-r8 without saving them, table addresses by sub ip, pc, literals before the function, mov pc, lr
 func_ov007_020c1554  YUV to RGB block converter: push / pop {r10} on each turn of the outer loop to keep the counter on the stack, second push {r5-r10} as local storage, ip saved and restored, lr used as a pointer
+func_ov007_020ce39c  video filter: the inner loop counter {r10} is pushed and popped on each turn, the line counter {r3} is pushed again by pushne before the branch back (stack depth changes across the loops), ip saved and restored in a function without any call
+func_ov007_020ce5c8  short form of func_ov007_020ce39c, same code shape: {r10} pushed and popped on each turn, {r3} pushed again by pushne, ip saved and restored in a function without any call
