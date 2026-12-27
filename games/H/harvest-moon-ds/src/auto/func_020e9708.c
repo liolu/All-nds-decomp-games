@@ -33,7 +33,8 @@ typedef struct {
     u16 v[5];
 } T;
 extern u8 *data_021c8c5c;
-extern T data_0215d15a[];
+extern u8 data_0215d114[];
+#define data_0215d15a ((T *) (data_0215d114 + 0x46))
 extern R *func_020f3610(S *);
 extern R *func_020f3630(S *);
 extern s32 func_020be0c8(s32, s32 *, s32 *, s32);

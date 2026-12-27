@@ -61,9 +61,9 @@ void func_0202c20c(s8 *, s8 *, s32, s32, s8 *, s32);
 s32 func_0203679c(W *);
 void func_021486f4(B *, s32, s32);
 s32 func_020c4084(s32);
-s32 func_0214aa88(s32);
-void func_0214ab6c(B *, s32, s32);
-void func_0214aaa4(s8 *, s32);
+s32 strlen(s32);
+void strncpy(B *, s32, s32);
+void strcpy(s8 *, s32);
 void func_02030780(s8 *, s32, s32, s8 *, B *);
 void func_02030070(s8 *, s32, s32, s32, s32);
 void func_02030c3c(s8 *);
@@ -100,18 +100,18 @@ void func_020362b0(s8 *a) {
         func_021486f4(&buf, 0x20, 0x1C);
         buf.z = 0;
         s32 t = func_020c4084(id - 0x30);
-        func_0214ab6c(&buf, t, func_0214aa88(t));
+        strncpy(&buf, t, strlen(t));
         u8 m = data_021c8c5c->mode;
         if (m == 2) {
-            func_0214aaa4(buf.s + 7, data_02184a28[((V *) w.v)->v4()]);
+            strcpy(buf.s + 7, data_02184a28[((V *) w.v)->v4()]);
         } else if (m == 3) {
-            func_0214aaa4(buf.s + 7, data_02184a3c[((V *) w.v)->v4()]);
+            strcpy(buf.s + 7, data_02184a3c[((V *) w.v)->v4()]);
         } else if (m == 4) {
-            func_0214aaa4(buf.s + 7, data_02184a50[((V *) w.v)->v4()]);
+            strcpy(buf.s + 7, data_02184a50[((V *) w.v)->v4()]);
         } else if (m == 5) {
-            func_0214aaa4(buf.s + 7, data_02184a64[((V *) w.v)->v4()]);
+            strcpy(buf.s + 7, data_02184a64[((V *) w.v)->v4()]);
         } else if (m == 1) {
-            func_0214aaa4(buf.s + 7, data_02184a78[((V *) w.v)->v4()]);
+            strcpy(buf.s + 7, data_02184a78[((V *) w.v)->v4()]);
         }
         func_02030780(a, 4, row + 2, data_02184cf0, &buf);
         if (((V *) w.v)->v17()) {

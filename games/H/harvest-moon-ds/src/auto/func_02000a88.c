@@ -2,7 +2,7 @@
 
 /* Uses instructions the compiler never generates: written in assembly. */
 extern char data_027e0000[];
-extern char data_027e0021[];
+extern u8 data_027e0008[];
 // clang-format off
 asm void func_02000a88(void) {
     mrc p15, 0, r0, c1, c0, 0
@@ -17,7 +17,7 @@ asm void func_02000a88(void) {
     mcr p15, 0, r0, c6, c0, 0
     ldr r0, =0x200002d
     mcr p15, 0, r0, c6, c1, 0
-    ldr r0, =data_027e0021
+    ldr r0, =data_027e0008+0x19
     mcr p15, 0, r0, c6, c2, 0
     ldr r0, =0x8000035
     mcr p15, 0, r0, c6, c3, 0

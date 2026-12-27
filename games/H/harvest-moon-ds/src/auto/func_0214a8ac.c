@@ -1,5 +1,5 @@
 /* compiler: 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto */
-/* func_0214a8ac from https://github.com/GoldieLeGenie/DQIV-DECOMP libs/MSL/src/printf.c (license: none), reused by
+/* vsnprintf from https://github.com/GoldieLeGenie/DQIV-DECOMP libs/MSL/src/printf.c (license: none), reused by
  * tools/donor_match.py */
 typedef unsigned long size_t;
 typedef char *va_list;
@@ -10,7 +10,7 @@ typedef struct {
 } __OutStrCtrl;
 int func_0214a044(void *(*WriteProc)(void *, const char *, size_t), void *WriteProcArg, const char *format_str, va_list arg);
 void *func_0214a868(void *wosc, const char *buffer, size_t numchars);
-int func_0214a8ac(char *s, unsigned int n, const char *format, va_list arg) {
+int vsnprintf(char *s, unsigned int n, const char *format, va_list arg) {
     unsigned int end;
     __OutStrCtrl osc;
 

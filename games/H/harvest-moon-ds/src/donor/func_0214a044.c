@@ -11,8 +11,8 @@ typedef unsigned long long int u64;
 typedef signed long long int s64;
 typedef char *va_list;
 typedef __typeof__(sizeof(0)) size_t;
-extern void *func_02148708(const void *arr, int value, size_t size);
-extern unsigned func_0214aa88(const char *str);
+extern void *memchr(const void *arr, int value, size_t size);
+extern unsigned strlen(const char *str);
 typedef struct Format {
     u8 justify;
     u8 sign;
@@ -31,10 +31,10 @@ typedef struct OutputWorkspace {
 typedef u32 (*Writer)(void *context, const char *data, u32 count);
 extern const char data_021c765c[];
 extern const char data_021c7660[];
-extern char *func_0214acd0(const char *, int);
-extern unsigned int func_0214aa88(const char *);
-extern void *func_02148708(const void *, int, u32);
-extern unsigned int func_02148610(char *, const u16 *, unsigned int);
+extern char *strchr(const char *, int);
+extern unsigned int strlen(const char *);
+extern void *memchr(const void *, int, u32);
+extern unsigned int wcstombs(char *, const u16 *, unsigned int);
 extern char *func_02148824(char *start, va_list *args, Format *out);
 extern char *func_02148db4(long num, char *buf, Format f);
 extern char *func_02149000(u64 value, char *end, Format f);
@@ -67,9 +67,9 @@ int func_0214a044(Writer write, void *context, const char *format, va_list ap) {
         goto done;
     }
     do {
-        percent = func_0214acd0(format, '%');
+        percent = strchr(format, '%');
         if (!percent) {
-            length = func_0214aa88(format);
+            length = strlen(format);
             count += length;
             if (length && !write(context, format, length)) {
                 return -1;
@@ -209,7 +209,7 @@ int func_0214a044(Writer write, void *context, const char *format, va_list ap) {
                     if (!value) {
                         value = (const u16 *) data_021c765c;
                     }
-                    if ((s32) func_02148610(workspace.buffer, value, 512) < 0) {
+                    if ((s32) wcstombs(workspace.buffer, value, 512) < 0) {
                         goto invalid;
                     }
                     text = workspace.buffer;
@@ -228,12 +228,12 @@ int func_0214a044(Writer write, void *context, const char *format, va_list ap) {
                 } else if (workspace.info.precisionSet) {
                     const char *end;
                     length = workspace.info.precision;
-                    end    = func_02148708(text, 0, length);
+                    end    = memchr(text, 0, length);
                     if (end) {
                         length = end - text;
                     }
                 } else {
-                    length = func_0214aa88(text);
+                    length = strlen(text);
                 }
                 break;
             case 'n': {
@@ -279,7 +279,7 @@ int func_0214a044(Writer write, void *context, const char *format, va_list ap) {
                 goto invalid;
             default:
             invalid: {
-                int remainder = func_0214aa88(percent);
+                int remainder = strlen(percent);
                 if (remainder && !write(context, percent, remainder)) {
                     return -1;
                 }

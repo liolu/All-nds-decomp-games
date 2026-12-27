@@ -1,8 +1,8 @@
 /* compiler: 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto */
-/* func_0214abbc from https://github.com/GoldieLeGenie/DQIV-DECOMP libs/MSL/src/string.c (license: none), reused by
+/* strcmp from https://github.com/GoldieLeGenie/DQIV-DECOMP libs/MSL/src/string.c (license: none), reused by
  * tools/donor_match.py */
-extern int func_0214abbc(char *str1, char *str2);
-int func_0214abbc(char *str1, char *str2) {
+extern int strcmp(char *str1, char *str2);
+int strcmp(char *str1, char *str2) {
     register unsigned char *left  = (unsigned char *) str1;
     register unsigned char *right = (unsigned char *) str2;
     unsigned int k1, k2, align, l1, r1, x;

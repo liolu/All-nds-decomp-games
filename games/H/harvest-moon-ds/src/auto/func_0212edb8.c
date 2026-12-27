@@ -9,7 +9,10 @@ typedef struct {
     u8 pad[7];
 } T;
 extern u8 data_022c49c8[], data_022c535c[], data_022c5374[];
-extern T data_021601b7[];
+extern struct {
+    u8 pad_0[0x7];
+    T unk_7[1];
+} data_021601b0;
 s32 func_0212d064(void *, s32);
 void func_0212e9f4(S *, s32);
 s32 func_0212cd08(void *, s32);
@@ -28,6 +31,6 @@ void func_0212edb8(s32 id, S *s, s32 sub) {
         s->kind = (id - 0x53) / 12;
     } else if (id < 0xaf) {
         s32 k   = id - 0xa5;
-        s->kind = data_021601b7[k].k;
+        s->kind = data_021601b0.unk_7[k].k;
     }
 }
