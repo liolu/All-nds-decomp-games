@@ -2904,3 +2904,6 @@ src/auto/func_ov002_020d64c8.cpp 2.0/sp2p2 -Cpp_exceptions on
 src/auto/func_ov002_020d72e8.cpp 2.0/sp2p2 -Cpp_exceptions on
 src/auto/func_ov002_020eb10c.c 2.0/sp2p2
 src/auto/func_02067f80.cpp 2.0/sp2p2 -Cpp_exceptions on
+src/auto/func_ov006_020c7570.cpp 2.0/sp2p2 -Cpp_exceptions on
+src/auto/func_ov009_020c54d4.cpp 2.0/sp2p2 -Cpp_exceptions on
+src/auto/func_ov009_020c6298.cpp 2.0/sp2p2 -flag no-opt_propagation -Cpp_exceptions on
