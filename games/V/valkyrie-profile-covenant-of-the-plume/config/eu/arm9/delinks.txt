@@ -2635,26 +2635,6 @@ src/auto/func_0200edec.c:
     complete
     .text       start:0x0200edec end:0x0200ee34
 
-src/auto/func_0200ee34.c:
-    complete
-    .text       start:0x0200ee34 end:0x0200eee8
-
-src/auto/func_0200f0dc.c:
-    complete
-    .text       start:0x0200f0dc end:0x0200f108
-
-src/auto/func_0200f108.c:
-    complete
-    .text       start:0x0200f108 end:0x0200f164
-
-src/auto/func_0200f164.c:
-    complete
-    .text       start:0x0200f164 end:0x0200f178
-
-src/auto/func_0200f178.c:
-    complete
-    .text       start:0x0200f178 end:0x0200f18c
-
 src/auto/func_0200f18c.c:
     complete
     .text       start:0x0200f18c end:0x0200f218
@@ -15302,10 +15282,6 @@ src/auto/func_02037788.cpp:
     complete
     .text       start:0x02037788 end:0x02037cbc
 
-src/auto/func_0200eee8.c:
-    complete
-    .text       start:0x0200eee8 end:0x0200f0dc
-
 src/auto/func_0204c980.cpp:
     complete
     .text       start:0x0204c980 end:0x0204cb08
@@ -15457,10 +15433,6 @@ src/auto/func_0205fb5c.c:
 src/auto/func_0205fc64.c:
     complete
     .text       start:0x0205fc64 end:0x0205fd18
-
-src/auto/func_02061adc.cpp:
-    complete
-    .text       start:0x02061adc end:0x02061ba0
 
 src/auto/func_02077420.c:
     complete
@@ -15695,3 +15667,18 @@ src/auto/func_0200d304.c:
 src/auto/__FindExceptionTable.c:
     complete
     .text       start:0x0201feec end:0x0201ff0c
+
+src/auto/func_0200ee34.c:
+    complete
+    .text       start:0x0200ee34 end:0x0200f18c
+    .bss        start:0x020ac780 end:0x020ac948
+
+
+src/auto/BuildInfo.c:
+    complete
+    .text       start:0x02000ba0 end:0x02000c04
+
+src/auto/func_02061adc.cpp:
+    complete
+    .text       start:0x02061adc end:0x02061ba0
+    .exceptix   start:0x02088494 end:0x020884a0

@@ -4863,7 +4863,7 @@ func_02084318 kind:function(arm,size=0x1c) addr:0x02084318
 @EX@02061550 kind:data(word[3]) addr:0x02088470
 @EX@020618e0 kind:data(word[3]) addr:0x0208847c
 @EX@02061998 kind:data(word[3]) addr:0x02088488
-@EX@02061adc kind:data(word[3]) addr:0x02088494
+@EX@02061adc kind:data(word[3]) addr:0x02088494 local
 @EX@02061ba0 kind:data(word[3]) addr:0x020884a0
 @EX@020623e0 kind:data(word[3]) addr:0x020884ac
 @EX@02062674 kind:data(word[3]) addr:0x020884b8
@@ -8436,10 +8436,12 @@ data_020ac540 kind:bss addr:0x020ac540
 data_020ac760 kind:bss addr:0x020ac760
 data_020ac768 kind:bss addr:0x020ac768
 data_020ac76c kind:bss addr:0x020ac76c
-data_020ac780 kind:bss addr:0x020ac780
-data_020ac7a0 kind:bss addr:0x020ac7a0
-data_020ac7a4 kind:bss addr:0x020ac7a4
-data_020ac860 kind:bss addr:0x020ac860
+checked$75 kind:bss addr:0x020ac780 local
+sBusy kind:bss addr:0x020ac784 local
+sInitialized kind:bss addr:0x020ac788 local
+sState kind:bss(size=0x10) addr:0x020ac78c local
+sHeader kind:bss addr:0x020ac7a0 local
+sTaskWork kind:bss addr:0x020ac860 local
 data_020ac948 kind:bss addr:0x020ac948
 data_020ac94c kind:bss addr:0x020ac94c
 data_020acd70 kind:bss addr:0x020acd70

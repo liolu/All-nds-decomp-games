@@ -1547,7 +1547,7 @@ from:0x0200f0a4 kind:arm_call to:0x02004778 module:main
 from:0x0200f0b0 kind:load to:0x020ac780 module:main
 from:0x0200f0bc kind:load to:0x020ac76c module:main
 from:0x0200f0c4 kind:load to:0x020ac7a0 module:main
-from:0x0200f0d8 kind:load to:0x020ac7a4 module:main
+from:0x0200f0d8 kind:load to:0x020ac7a0 add:0x4 module:main
 from:0x0200f0fc kind:arm_call to:0x02006c24 module:main
 from:0x0200f104 kind:load to:0x020ac76c module:main
 from:0x0200f144 kind:arm_call to:0x0200f164 module:main

@@ -97,9 +97,18 @@ typedef struct Stat {
     /* 0x118 */ u8 unk_118;
 } Stat;
 
+/* 1 to 4, index + 1 in the mask table data_ov006_020ed270 (probably the quarter the camera looks to) */
+typedef enum View {
+    VIEW_NONE,
+    VIEW_1,
+    VIEW_2,
+    VIEW_3,
+    VIEW_4
+} View;
+
 typedef struct Sub {
     u8 unk_00[0x84];
-    int id;
+    View view;
 } Sub;
 typedef struct Field {
     u8 unk_00[0x28];
@@ -180,14 +189,11 @@ extern const u8 data_ov006_020ed270[];
 static inline Cell *Map_GetCell(int x, int y) {
     return &data_ov006_020ee3d4[y * data_ov006_020efcc8 + x];
 }
-static inline int Sub_GetId(volatile Sub *s) {
-    return s->id;
-}
-static inline int Cell_IsWalkable(Cell *c, int id) {
-    return (c->unk_E & data_ov006_020ed270[(u32) (id - 1)]) != 0;
+static inline int Cell_HasView(const Cell *cell, View view) {
+    return (cell->unk_E & data_ov006_020ed270[view - 1]) != 0;
 }
 void func_ov006_020ca6d8(Unit *self) {
-    Model *m            = Unit_GetModel(self);
-    int id              = Sub_GetId(self->field->sub);
-    self->model->unk_FA = Cell_IsWalkable(Map_GetCell(m->pos.x >> 12, m->pos.z >> 12), id);
+    Model *m = Unit_GetModel(self);
+
+    self->model->unk_FA = Cell_HasView(Map_GetCell(m->pos.x >> 12, m->pos.z >> 12), self->field->sub->view);
 }

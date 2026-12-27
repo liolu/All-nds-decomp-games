@@ -65,11 +65,6 @@ extern Cell *data_ov006_020ee3d4;
 extern u8 data_ov006_020ed280[]; /* opposite direction */
 extern Offset data_ov006_020ed288[];
 
-/* volatile: the value is read once and kept in a register, second operand of the cmp */
-static inline int Stat_GetTeam(volatile Stat *stat) {
-    return stat->team;
-}
-
 static inline int Field_GetUnitId(Field *field, int x, int y) {
     u8 *row = field->units + field->width * y;
 
@@ -81,6 +76,15 @@ static inline Unit *Field_GetUnit(Field *field, int id) {
         return NULL;
     }
     return field->unitList[id - 1];
+}
+
+typedef enum {
+    TEAM_NONE,
+    TEAM_PLAYER,
+    TEAM_ENEMY
+} Team;
+static inline int IsSameTeam(Team a, Team b) {
+    return a == b;
 }
 
 void func_ov006_020c8ff8(Unit *self, int x, int y, int cost, int from) {
@@ -199,11 +203,8 @@ void func_ov006_020c8ff8(Unit *self, int x, int y, int cost, int from) {
             if (id == 0) {
                 reach->state = 2;
             } else {
-                int team;
-
                 unit = Field_GetUnit(field, id);
-                team = Stat_GetTeam(self->stat);
-                if (unit->stat->team != team) {
+                if (!IsSameTeam(unit->stat->team, self->stat->team)) {
                     continue;
                 }
                 reach->state = 1;

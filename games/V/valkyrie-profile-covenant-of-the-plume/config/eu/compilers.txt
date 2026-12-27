@@ -2405,7 +2405,6 @@ src/auto/func_02025d38.c 2.0/sp2p2
 src/auto/func_ov002_020df024.c 2.0/sp2p2
 src/auto/func_02037788.cpp 2.0/sp2p2
 src/auto/func_ov006_020e49f0.c 2.0/sp2p2
-src/auto/func_0200eee8.c 2.0/sp2p2 -O2,p -flag no-opt_propagation
 src/auto/func_ov002_020e657c.c 2.0/sp2p2
 src/auto/func_0204c980.cpp 2.0/sp2p2
 src/auto/func_020821e0.c 2.0/sp2p2
@@ -2422,9 +2421,6 @@ src/auto/func_0202187c.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
 src/auto/func_02026398.c 2.0/sp2p2
 src/auto/func_02028620.cpp 2.0/sp2p2
 src/auto/func_02029070.cpp 2.0/sp2p2
-src/auto/func_ov002_020e95e0.c 2.0/sp2p2
-src/auto/func_ov006_020c5338.c 2.0/sp2p2
-src/auto/func_ov006_020c8ff8.c 2.0/sp2p2
 src/auto/func_02021c14.c 2.0/sp2p2
 src/auto/func_0202659c.c 2.0/sp2p2
 src/auto/func_0202a0d0.c 2.0/sp2p2
@@ -2454,7 +2450,6 @@ src/auto/func_0205c95c.c 2.0/sp2p2
 src/auto/func_0205eeb8.c 2.0/sp2p2 -O2,p
 src/auto/func_0205fb5c.c 2.0/sp2p2
 src/auto/func_0205fc64.c 2.0/sp2p2
-src/auto/func_02061adc.cpp 2.0/sp2p2
 src/auto/func_02077420.c 2.0/sp2p2
 src/auto/func_ov002_020dd2d8.cpp 2.0/sp2p2 -Cpp_exceptions on
 src/auto/func_0205042c.c 2.0/sp2p2
@@ -2519,7 +2514,6 @@ src/auto/func_ov002_020e2d20.c 2.0/sp2p2
 src/auto/func_ov002_020e9c88.cpp 2.0/sp2p2 -Cpp_exceptions on
 src/auto/func_ov008_020d0504.c 2.0/sp2p2
 src/auto/func_0204d918.c 2.0/sp2p2
-src/auto/func_ov006_020c23f0.c 2.0/sp2p2
 src/auto/func_02004f44.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
 src/auto/func_02066278.cpp 2.0/sp2p2
 src/auto/func_02066a14.cpp 2.0/sp2p2
@@ -2557,7 +2551,6 @@ src/auto/func_ov006_020c6064.c 2.0/sp2p2
 src/auto/func_ov006_020c61dc.c 2.0/sp2p2
 src/auto/func_ov006_020c63d4.c 2.0/sp2p2
 src/auto/func_ov006_020c83e0.c 2.0/sp2p2
-src/auto/func_ov006_020ca6d8.c 2.0/sp2p2
 src/auto/func_ov006_020cb070.c 2.0/sp2p2
 src/auto/func_ov006_020d43ac.cpp 2.0/sp2p2 -Cpp_exceptions on
 src/auto/func_ov006_020d4648.cpp 2.0/sp2p2 -Cpp_exceptions on
@@ -2904,3 +2897,11 @@ src/auto/func_ov007_020ce198.c 2.0/sp2p2
 src/auto/func_ov007_020ce1ac.c 2.0/sp2p2
 src/auto/func_ov007_020ce1e8.c 2.0/sp2p2
 src/auto/func_ov007_020ce20c.c 2.0/sp2p2
+src/auto/func_0200ee34.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/auto/BuildInfo.c 2.0/sp2p2
+src/auto/func_ov002_020e95e0.c 2.0/sp2p2
+src/auto/func_ov006_020c23f0.c 2.0/sp2p2
+src/auto/func_ov006_020c5338.c 2.0/sp2p2
+src/auto/func_ov006_020c8ff8.c 2.0/sp2p2
+src/auto/func_ov006_020ca6d8.c 2.0/sp2p2
+src/auto/func_02061adc.cpp 2.0/sp2p2 -Cpp_exceptions on
