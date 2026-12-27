@@ -330,3 +330,6 @@ func_ov007_020ce198  Mobiclip video decoder, position-independent module copied 
 func_ov007_020ce1ac  Mobiclip video decoder, position-independent module copied to RAM by func_ov007_020c1b70: overwrites r7 without saving, returns by mov pc, lr
 func_ov007_020ce1e8  Mobiclip video decoder, position-independent module copied to RAM by func_ov007_020c1b70: overwrites r9 without saving, returns by mov pc, lr
 func_ov007_020ce20c  Mobiclip video decoder, position-independent module copied to RAM by func_ov007_020c1b70: overwrites r7 r9 without saving, returns by mov pc, lr
+func_02004a9c  OS_UnLockCartridge of the SDK, old spelling of OS_UnlockCartridge: ldr r1 / bx r1 where the tail calls of the compiler always use ip (5 C forms, 7 compilers); written as asm in the public decomps pokediamond and fossil-fighters-decomp (CC0)
+func_ov007_020c1d64  audio frame decoder: first word of the hand-written module 0x020c1d64-0x020c2723, b to its entry func_ov007_020c2574; its routines are aligned on 16 bytes from this word; same bytes in Luminous Arc 2 and Clone Wars Republic Heroes
+func_ov007_020c2724  audio filter: first word of the hand-written module, b to its entry func_ov007_020c3130; the tables of the module follow at once; same bytes in Luminous Arc 2 and Clone Wars Republic Heroes
