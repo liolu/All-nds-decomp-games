@@ -1,0 +1,12 @@
+/* compiler: 2.0/sp1p5 */
+#include "m2c.h"
+
+extern u8 func_0201f5a8[];
+extern u8 func_0201f65c[];
+extern u8 func_0201f688[];
+extern u8 func_0201ff14[];
+extern u8 func_0201ff44[];
+extern u8 func_020203fc[];
+
+u32 data_0217f818[8] = {(u32) &func_0201ff44, (u32) &func_0201ff14, (u32) &func_0201f688, (u32) &func_0201f65c,
+                        (u32) &func_020203fc, (u32) &func_0201f5a8, 0x00000000,           0x00000000};

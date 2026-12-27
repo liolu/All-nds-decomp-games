@@ -1874,3 +1874,5 @@ src/auto/func_021435b0.c 1.2/b56 -flag no-opt_propagation
 src/auto/func_02145164.c 1.2/b56 -O4,p -lang c99 -inline on,noauto
 src/auto/func_0214c408.c 1.2/b56 -flag no-opt_dead_assignments
 src/auto/func_02154b88.c 1.2/base
+src/donor/func_020010c8.c 2.0/sp1p5
+src/donor/func_020f5580.c 2.0/sp1p5
