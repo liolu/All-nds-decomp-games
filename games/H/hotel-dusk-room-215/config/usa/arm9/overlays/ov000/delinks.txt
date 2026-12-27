@@ -90,3 +90,39 @@ src/data/ov000_data_01ffc4bc.c:
 src/auto/func_ov000_01ffc148.c:
     complete
     .text       start:0x01ffc148 end:0x01ffc170
+
+src/auto/func_ov000_01ffa5a0.c:
+    complete
+    .text       start:0x01ffa5a0 end:0x01ffa680
+
+src/auto/func_ov000_01ffa680.c:
+    complete
+    .text       start:0x01ffa680 end:0x01ffa74c
+
+src/auto/func_ov000_01ffa74c.c:
+    complete
+    .text       start:0x01ffa74c end:0x01ffa7e8
+
+src/auto/func_ov000_01ffa7e8.c:
+    complete
+    .text       start:0x01ffa7e8 end:0x01ffaa24
+
+src/auto/func_ov000_01ffaa24.cpp:
+    complete
+    .text       start:0x01ffaa24 end:0x01ffab08
+
+src/auto/func_ov000_01ffab08.c:
+    complete
+    .text       start:0x01ffab08 end:0x01ffadc4
+
+src/auto/func_ov000_01ffbd84.c:
+    complete
+    .text       start:0x01ffbd84 end:0x01ffc054
+
+src/auto/func_ov000_01ffc068.c:
+    complete
+    .text       start:0x01ffc068 end:0x01ffc0f0
+
+src/auto/func_ov000_01ffc218.c:
+    complete
+    .text       start:0x01ffc218 end:0x01ffc270

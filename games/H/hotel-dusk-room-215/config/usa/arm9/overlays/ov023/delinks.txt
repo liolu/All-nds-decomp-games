@@ -247,3 +247,19 @@ src/auto/func_ov023_022004d0.c:
 src/auto/func_ov023_022008d8.c:
     complete
     .text       start:0x022008d8 end:0x02200aa4
+
+src/auto/func_ov023_021fcc10.c:
+    complete
+    .text       start:0x021fcc10 end:0x021fcf44
+
+src/auto/func_ov023_021fecd4.c:
+    complete
+    .text       start:0x021fecd4 end:0x021fef94
+
+src/auto/func_ov023_02200434.c:
+    complete
+    .text       start:0x02200434 end:0x022004d0
+
+src/auto/func_ov023_022005f4.c:
+    complete
+    .text       start:0x022005f4 end:0x022008d8

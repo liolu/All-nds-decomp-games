@@ -148,3 +148,19 @@ src/auto/func_ov016_021fcf2c.c:
 src/auto/func_ov016_021ff390.c:
     complete
     .text       start:0x021ff390 end:0x021ff430
+
+src/auto/func_ov016_021fcc1c.c:
+    complete
+    .text       start:0x021fcc1c end:0x021fcefc
+
+src/auto/func_ov016_021fd1d8.c:
+    complete
+    .text       start:0x021fd1d8 end:0x021fd42c
+
+src/auto/func_ov016_021ff178.c:
+    complete
+    .text       start:0x021ff178 end:0x021ff390
+
+src/auto/func_ov016_021ff464.c:
+    complete
+    .text       start:0x021ff464 end:0x021ff560

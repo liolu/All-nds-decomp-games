@@ -1,0 +1,90 @@
+#include "m2c.h"
+
+typedef struct {
+    u8 unk_0[0x10];
+    u8 unk_10[0xC];
+    u8 unk_1C[0x10];
+    u8 unk_2C[0x10];
+    u8 unk_3C[0x220];
+    u8 unk_25C[0x110];
+    u8 unk_36C[0x110];
+    u8 unk_47C[0x130];
+    s32 unk_5AC;
+    s32 unk_5B0;
+    u8 unk_5B4[0xC];
+    u8 unk_5C0[8];
+    u8 unk_5C8[0xBC4];
+    u8 unk_118C[0xC];
+    u8 unk_1198[8];
+    s32 text;
+    s32 textSize;
+    s16 lineCount;
+    u8 unk_11AA;
+} Resources;
+
+s32 func_0200853c();
+void func_01ff9880();
+void func_0205b26c();
+s32 func_020b4f50();
+void func_020b5348();
+void func_020b5548();
+void func_020b5574();
+void func_020b55a8();
+s32 func_020b56f0();
+void func_020b5724();
+void func_020b5840();
+void func_020b5874();
+void func_020b58d8();
+void func_020b5940();
+void func_020b5ac4();
+void func_020b5c40();
+void func_020b5d14();
+extern char data_020fc988[];
+extern char data_020fc9a8[];
+extern char data_020fc9c8[];
+extern char data_020fc9e4[];
+extern char data_020fca00[];
+extern char data_020fca1c[];
+extern char data_020fca34[];
+extern char data_020fca4c[];
+extern char data_020fca64[];
+extern char data_020fca7c[];
+extern char data_020fca98[];
+extern char data_020fcab4[];
+extern char data_020fcad0[];
+extern char data_020fcaec[];
+extern char data_020fcb0c[];
+extern char *data_020fc7d0[];
+extern s32 data_020fd6dc;
+extern M2C_UNK data_020fd818;
+
+void func_020b4c28(Resources *self) {
+    s32 size;
+
+    func_020b5348(self->unk_10, data_020fc988);
+    func_020b5548(self->unk_10);
+    func_020b5574(self, data_020fc9a8);
+    func_020b55a8(self);
+    func_020b56f0(self->unk_1C, data_020fc9c8);
+    func_020b5724(self->unk_1C);
+    func_020b5840(self->unk_2C, data_020fc9e4);
+    func_020b5874(self->unk_2C);
+    size          = 0;
+    self->unk_5AC = func_0200853c(&data_020fd818, data_020fca00, &size, 1);
+    func_01ff9880(self->unk_3C, data_020fca1c, data_020fca34);
+    func_01ff9880(self->unk_47C, data_020fca4c, data_020fca64);
+    func_01ff9880(self->unk_25C, data_020fca7c, data_020fca98);
+    func_01ff9880(self->unk_36C, data_020fcab4, data_020fcad0);
+    self->unk_11AA = 0;
+    func_020b4f50(self);
+    self->unk_11AA = 1;
+    self->unk_5B0  = func_0200853c(&data_020fd818, data_020fcaec, 0, 1);
+    func_020b58d8(self->unk_5B4, self->unk_5B0);
+    func_020b5940(self->unk_5C0);
+    func_020b5ac4(self->unk_5C8, data_020fcb0c);
+    func_0205b26c(self->unk_118C);
+    func_020b5c40(self->unk_1198);
+    func_020b5d14(self->unk_1198);
+    self->lineCount = -1;
+    self->text      = func_0200853c(&data_020fd818, data_020fc7d0[data_020fd6dc], &self->textSize, 1);
+}

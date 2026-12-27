@@ -332,3 +332,11 @@ src/auto/func_ov038_021fe538.c:
 src/auto/func_ov038_022001b8.c:
     complete
     .text       start:0x022001b8 end:0x022002a4
+
+src/auto/func_ov038_021fe0a4.c:
+    complete
+    .text       start:0x021fe0a4 end:0x021fe3a4
+
+src/auto/func_ov038_021fe3a4.c:
+    complete
+    .text       start:0x021fe3a4 end:0x021fe538

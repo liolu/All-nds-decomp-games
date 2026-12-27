@@ -199,3 +199,19 @@ src/auto/func_ov031_021fdf44.cpp:
 src/auto/func_ov031_021fde54.c:
     complete
     .text       start:0x021fde54 end:0x021fded0
+
+src/auto/func_ov031_021fd5a8.cpp:
+    complete
+    .text       start:0x021fd5a8 end:0x021fd700
+
+src/auto/func_ov031_021fd780.c:
+    complete
+    .text       start:0x021fd780 end:0x021fd9ac
+
+src/auto/func_ov031_021fd9ac.c:
+    complete
+    .text       start:0x021fd9ac end:0x021fdbc0
+
+src/auto/func_ov031_021fdbc0.c:
+    complete
+    .text       start:0x021fdbc0 end:0x021fde54

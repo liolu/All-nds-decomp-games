@@ -260,3 +260,19 @@ src/auto/func_ov041_021fedd0.cpp:
 src/auto/func_ov041_021feb1c.c:
     complete
     .text       start:0x021feb1c end:0x021fecb4
+
+src/auto/func_ov041_021fdec8.c:
+    complete
+    .text       start:0x021fdec8 end:0x021fe010
+
+src/auto/func_ov041_021fe2f8.c:
+    complete
+    .text       start:0x021fe2f8 end:0x021fe5ac
+
+src/auto/func_ov041_021fe5ac.c:
+    complete
+    .text       start:0x021fe5ac end:0x021fe870
+
+src/auto/func_ov041_021fe870.c:
+    complete
+    .text       start:0x021fe870 end:0x021feb1c

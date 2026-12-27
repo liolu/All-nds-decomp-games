@@ -168,3 +168,39 @@ src/auto/func_ov019_021fcf2c.c:
 src/auto/func_ov019_021fd194.c:
     complete
     .text       start:0x021fd194 end:0x021fd1ec
+
+src/auto/func_ov019_021fcc2c.c:
+    complete
+    .text       start:0x021fcc2c end:0x021fcf2c
+
+src/auto/func_ov019_021fd7e4.c:
+    complete
+    .text       start:0x021fd7e4 end:0x021fdb04
+
+src/auto/func_ov019_021fdb04.c:
+    complete
+    .text       start:0x021fdb04 end:0x021fdd3c
+
+src/auto/func_ov019_021fdd3c.c:
+    complete
+    .text       start:0x021fdd3c end:0x021fddd0
+
+src/auto/func_ov019_021fe5c8.c:
+    complete
+    .text       start:0x021fe5c8 end:0x021fe64c
+
+src/auto/func_ov019_021ff2dc.c:
+    complete
+    .text       start:0x021ff2dc end:0x021ff440
+
+src/auto/func_ov019_021ff440.c:
+    complete
+    .text       start:0x021ff440 end:0x021ff4d0
+
+src/auto/func_ov019_021ff53c.c:
+    complete
+    .text       start:0x021ff53c end:0x021ff5a8
+
+src/auto/func_ov019_021ff5a8.c:
+    complete
+    .text       start:0x021ff5a8 end:0x021ff8d4
