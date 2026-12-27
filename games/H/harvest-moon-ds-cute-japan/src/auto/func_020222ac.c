@@ -1,0 +1,24 @@
+/* compiler: 1.2/base */
+#include "m2c.h"
+
+extern M2C_UNK data_02189c1c;
+extern M2C_UNK data_02189c38;
+extern M2C_UNK data_02189c48;
+extern M2C_UNK data_02189c5c;
+extern M2C_UNK data_02189c70;
+extern M2C_UNK data_02189c84;
+extern M2C_UNK data_0218b674;
+extern M2C_UNK data_0218b694;
+extern M2C_UNK data_0218b7c8;
+
+void func_020222ac(void *arg0) {
+    M2C_FIELD(arg0, M2C_UNK **, 0)      = &data_0218b674;
+    M2C_FIELD(arg0, M2C_UNK **, 0x16B4) = &data_02189c1c;
+    M2C_FIELD(arg0, M2C_UNK **, 0x16E4) = &data_02189c38;
+    M2C_FIELD(arg0, M2C_UNK **, 0x16E4) = &data_02189c84;
+    M2C_FIELD(arg0, M2C_UNK **, 0x16B4) = &data_02189c48;
+    M2C_FIELD(arg0, M2C_UNK **, 0x16B4) = &data_02189c5c;
+    M2C_FIELD(arg0, M2C_UNK **, 0x16B4) = &data_02189c70;
+    M2C_FIELD(arg0, M2C_UNK **, 0)      = &data_0218b694;
+    M2C_FIELD(arg0, M2C_UNK **, 0)      = &data_0218b7c8;
+}

@@ -1,0 +1,53 @@
+/* func_0214b89c from https://github.com/GoldieLeGenie/DQIV-DECOMP libs/MSL/src/mem_funcs.c (license: none), reused by
+ * tools/donor_match.py */
+extern void func_0214b89c(void *dst, int val, unsigned int n);
+void func_0214b89c(void *dst, int val, unsigned int n) {
+    unsigned int v = (unsigned char) val;
+    unsigned int i;
+
+    if (n >= 32) {
+        i = (-(unsigned int) dst) & 3;
+
+        if (i) {
+            n -= i;
+            do {
+                *(((unsigned char *) dst))++ = v;
+            } while (--i);
+        }
+
+        if (v) {
+            v |= v << 24 | v << 16 | v << 8;
+        }
+
+        i = n >> 5;
+
+        if (i) {
+            do {
+                *(((unsigned int *) dst))++ = v;
+                *(((unsigned int *) dst))++ = v;
+                *(((unsigned int *) dst))++ = v;
+                *(((unsigned int *) dst))++ = v;
+                *(((unsigned int *) dst))++ = v;
+                *(((unsigned int *) dst))++ = v;
+                *(((unsigned int *) dst))++ = v;
+                *(((unsigned int *) dst))++ = v;
+            } while (--i);
+        }
+
+        i = (n & 31) >> 2;
+
+        if (i) {
+            do {
+                *(((unsigned int *) dst))++ = v;
+            } while (--i);
+        }
+
+        n &= 3;
+    }
+
+    if (n) {
+        do {
+            *(((unsigned char *) dst))++ = v;
+        } while (--n);
+    }
+}

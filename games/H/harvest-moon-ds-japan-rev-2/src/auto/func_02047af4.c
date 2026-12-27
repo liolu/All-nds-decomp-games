@@ -1,0 +1,44 @@
+/* compiler: 1.2/base */
+#include "m2c.h"
+
+M2C_UNK func_020220ac();                      /* extern */
+M2C_UNK func_0204a3ac();                      /* extern */
+extern M2C_UNK data_0217de80;
+extern M2C_UNK data_0217de90;
+extern M2C_UNK data_0217deac;
+extern M2C_UNK data_0217debc;
+extern M2C_UNK data_0217ded0;
+extern M2C_UNK data_0217dee4;
+extern M2C_UNK data_0217def8;
+extern M2C_UNK data_0217eaf8;
+extern M2C_UNK data_0217eb14;
+extern M2C_UNK data_021851ac;
+
+void *func_02047af4(void *arg0) {
+    M2C_FIELD(arg0, M2C_UNK **, 0)      = &data_021851ac;
+    M2C_FIELD(arg0, M2C_UNK **, 0x1EBC) = &data_0217eaf8;
+    M2C_FIELD(arg0, M2C_UNK **, 0x1EEC) = &data_0217eb14;
+    M2C_FIELD(arg0, M2C_UNK **, 0x1EBC) = &data_0217de90;
+    M2C_FIELD(arg0, M2C_UNK **, 0x1EEC) = &data_0217deac;
+    M2C_FIELD(arg0, M2C_UNK **, 0x1EEC) = &data_0217def8;
+    M2C_FIELD(arg0, M2C_UNK **, 0x1EBC) = &data_0217debc;
+    M2C_FIELD(arg0, M2C_UNK **, 0x1EBC) = &data_0217ded0;
+    M2C_FIELD(arg0, M2C_UNK **, 0x1EBC) = &data_0217dee4;
+    M2C_FIELD(arg0, M2C_UNK **, 0x1E7C) = &data_0217eaf8;
+    M2C_FIELD(arg0, M2C_UNK **, 0x1EAC) = &data_0217eb14;
+    M2C_FIELD(arg0, M2C_UNK **, 0x1E7C) = &data_0217de90;
+    M2C_FIELD(arg0, M2C_UNK **, 0x1EAC) = &data_0217deac;
+    M2C_FIELD(arg0, M2C_UNK **, 0x1EAC) = &data_0217def8;
+    M2C_FIELD(arg0, M2C_UNK **, 0x1E7C) = &data_0217debc;
+    M2C_FIELD(arg0, M2C_UNK **, 0x1E7C) = &data_0217ded0;
+    M2C_FIELD(arg0, M2C_UNK **, 0x1E7C) = &data_0217dee4;
+    M2C_FIELD(arg0, M2C_UNK **, 0x1E70) = &data_0217de80;
+    func_020220ac(arg0 + 0x1E70);
+    M2C_FIELD(arg0, M2C_UNK **, 0x1E40) = &data_0217debc;
+    M2C_FIELD(arg0, M2C_UNK **, 0x1E40) = &data_0217ded0;
+    M2C_FIELD(arg0, M2C_UNK **, 0x1E40) = &data_0217dee4;
+    M2C_FIELD(arg0, M2C_UNK **, 0x1E34) = &data_0217de80;
+    func_020220ac(arg0 + 0x1E34);
+    func_0204a3ac(arg0);
+    return arg0;
+}

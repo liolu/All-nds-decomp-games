@@ -1,0 +1,10 @@
+/* compiler: 1.2/base */
+#include "m2c.h"
+typedef struct {
+    u8 pad[0x71];
+    u8 lo : 4;
+    u8 hi : 4;
+} Obj;
+void func_02101354(Obj *arg0, s32 arg1) {
+    arg0->hi = (u8) arg1;
+}

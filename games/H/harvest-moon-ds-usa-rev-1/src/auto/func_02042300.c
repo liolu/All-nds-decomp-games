@@ -1,0 +1,21 @@
+#include "m2c.h"
+struct E {
+    s16 a;
+    s8 b;
+    s8 c;
+};
+struct G {
+    u8 unk_00[0x4];
+    s32 unk_28;
+};
+extern struct G data_021ca524;
+extern struct E data_021ca534[];
+s32 func_02042300(struct E *dst) {
+    s32 i;
+    for (i = 0; i < data_021ca524.unk_28; i++) {
+        dst[i].a = data_021ca534[i].a;
+        dst[i].b = data_021ca534[i].b;
+        dst[i].c = data_021ca534[i].c;
+    }
+    return data_021ca524.unk_28;
+}

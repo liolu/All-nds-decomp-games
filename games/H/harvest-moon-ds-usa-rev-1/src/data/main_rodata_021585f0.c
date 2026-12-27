@@ -1,0 +1,17 @@
+/* compiler: 2.0/sp1p5 */
+#include "m2c.h"
+
+extern u8 data_021900e8[];
+extern u8 data_02190188[];
+extern u8 data_021901b8[];
+extern u8 data_02190238[];
+extern u8 data_0219027c[];
+extern u8 data_02190290[];
+extern u8 data_021902f4[];
+
+const u32 data_021585f0[36] = {
+    (u32) &data_02190238, 0x00000000, 0x00020000, 0x0000005D, (u32) &data_0219027c, 0x00000001, 0x00040000, 0x0000005B,
+    (u32) &data_02190238, 0x00000002, 0x00000000, 0x0000005E, (u32) &data_02190290, 0x00000003, 0x00050000, 0x0000005A,
+    (u32) &data_02190188, 0x00000005, 0x00030000, 0x0000005C, (u32) &data_021901b8, 0x00000004, 0x00060000, 0x0000005F,
+    (u32) &data_021902f4, 0x00000006, 0x00010000, 0x00000059, (u32) &data_021900e8, 0xFFFFFFFF, 0x00000000, 0xFFFFFFFF,
+    0x00000000,           0xFFFFFFFF, 0x00000000, 0xFFFFFFFF};
