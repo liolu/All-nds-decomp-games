@@ -694,8 +694,7 @@ func_0201a11c kind:function(arm,size=0xc) addr:0x0201a11c
 func_0201a128 kind:function(arm,size=0xc) addr:0x0201a128
 func_0201a134 kind:function(arm,size=0xc) addr:0x0201a134
 func_0201a140 kind:function(arm,size=0x6c) addr:0x0201a140
-func_0201a1ac kind:function(arm,size=0x4c) addr:0x0201a1ac
-func_0201a1f8 kind:function(arm,size=0x4) addr:0x0201a1f8
+func_0201a1ac kind:function(arm,size=0x50) addr:0x0201a1ac
 func_0201a1fc kind:function(arm,size=0x40) addr:0x0201a1fc
 func_0201a23c kind:function(arm,size=0xcc) addr:0x0201a23c
 func_0201a308 kind:function(arm,size=0x184) addr:0x0201a308
@@ -8377,7 +8376,7 @@ data_020a9d24 kind:bss addr:0x020a9d24
 data_020a9d4c kind:bss addr:0x020a9d4c
 data_020a9d50 kind:bss addr:0x020a9d50
 data_020a9d54 kind:bss addr:0x020a9d54
-data_020a9d7c kind:bss addr:0x020a9d7c
+isInitialized$14 kind:bss addr:0x020a9d7c local
 data_020a9d80 kind:bss addr:0x020a9d80
 data_020a9d8c kind:bss addr:0x020a9d8c
 data_020a9da4 kind:bss addr:0x020a9da4
@@ -8744,9 +8743,6 @@ data_020be0ac kind:bss addr:0x020be0ac
 data_020be0b0 kind:bss addr:0x020be0b0
 data_020be0bc kind:bss addr:0x020be0bc
 data_020be0c0 kind:bss addr:0x020be0c0
-data_020be0cc kind:bss addr:0x020be0cc
-data_020be0d8 kind:bss addr:0x020be0d8
-data_020be0e4 kind:bss addr:0x020be0e4
 data_020be0f0 kind:bss addr:0x020be0f0
 data_020be0f4 kind:bss addr:0x020be0f4
 data_020be0f8 kind:bss addr:0x020be0f8

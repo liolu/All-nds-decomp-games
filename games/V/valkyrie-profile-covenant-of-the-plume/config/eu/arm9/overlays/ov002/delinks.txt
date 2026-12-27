@@ -2970,3 +2970,7 @@ src/auto/func_ov002_020ec640.cpp:
 src/auto/func_ov002_020eecc0.c:
     complete
     .text       start:0x020eecc0 end:0x020eed7c
+
+src/auto/func_ov002_020de614.c:
+    complete
+    .text       start:0x020de614 end:0x020de648
