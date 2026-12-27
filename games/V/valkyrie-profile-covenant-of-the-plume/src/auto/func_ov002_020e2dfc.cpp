@@ -196,14 +196,34 @@ static inline Ent *CreateEnt(void *file, u8 flag) {
     return ent;
 }
 
+static inline Part *CreateGridPart(Panel *self, u16 row) {
+    Part *part;
+    u32 page;
+    part = new Part;
+    row  = self->page * 2 + row;
+    func_02076308(&part->shape, 1, 1, 0, 1);
+    part->rect.x      = data_ov002_020f1e10[row].x;
+    part->rect.y      = data_ov002_020f1e10[row].y;
+    part->rect.width  = data_ov002_020f1e10[row].width;
+    part->rect.height = data_ov002_020f1e10[row].height;
+    page              = self->page;
+    part->x           = -0x100000;
+    part->speed       = 0x100000;
+    part->width       = data_ov002_020f1d70[page].x << 12;
+    part->height      = data_ov002_020f1d70[page].y << 12;
+    func_020773e0(&part->node, &self->materials[0]);
+    part->active = 1;
+    part->unk_02 = 0x60;
+    return part;
+}
+
 static inline Part *CreatePart(Panel *self, u32 i) {
     u16 row;
     Part *part;
     u32 page;
     u32 index;
-    row  = i;
-    part = new Part;
-
+    row   = i;
+    part  = new Part;
     index = (u16) (self->page * 2 + row);
     func_02076308(&part->shape, 1, 1, 0, 1);
     part->rect.x      = data_ov002_020f1e10[index].x;
@@ -221,21 +241,14 @@ static inline Part *CreatePart(Panel *self, u32 i) {
     return part;
 }
 
-static inline void InitPart(Panel *self, Part *part, u32 index) {
-    u32 page;
-    func_02076308(&part->shape, 1, 1, 0, 1);
-    part->rect.x      = data_ov002_020f1e10[index].x;
-    part->rect.y      = data_ov002_020f1e10[index].y;
-    part->rect.width  = data_ov002_020f1e10[index].width;
-    part->rect.height = data_ov002_020f1e10[index].height;
-    page              = self->page;
-    part->x           = -0x100000;
-    part->speed       = 0x100000;
-    part->width       = data_ov002_020f1d70[page].x << 12;
-    part->height      = data_ov002_020f1d70[page].y << 12;
-    func_020773e0(&part->node, &self->materials[0]);
-    part->active = 1;
-    part->unk_02 = 0x60;
+static inline s32 GetHandle(s32 width, s32 height) {
+    return func_02064e7c(data_020b8bf0, width, height);
+}
+
+static inline s32 GetHandle2(Texture *texture, s32 *width, s32 *height) {
+    *height = texture->height;
+    *width  = texture->width;
+    return func_02064e7c(data_020b8bf0, *width, *height);
 }
 
 static inline void Rect_Set(Rect *rect, s32 x, s32 y, s32 width, s32 height) {
@@ -274,9 +287,6 @@ void func_ov002_020e2dfc(Panel *self, void *file) {
     s32 height;
     s32 width;
     s32 j3;
-    Part *part;
-    Panel *q;
-    u16 index;
     int i1;
     for (i1 = 0; i1 < 4; i1++) {
         ent1         = CreateEnt(file, 0);
@@ -311,18 +321,9 @@ void func_ov002_020e2dfc(Panel *self, void *file) {
             node->alpha = i2 == 1 ? 0xC00 : 1;
         }
     }
-    q = self;
-    for (i3 = 0; i3 < 2; i3++, q = (Panel *) ((u8 *) q + 12)) {
+    for (i3 = 0; i3 < 2; i3++) {
         for (j3 = 0; j3 < 3; j3++) {
-            index = i3;
-            part  = (Part *) func_0204e330(sizeof(Part));
-            if (part != 0) {
-                func_020761a8(&part->shape);
-                func_020773a0(&part->node);
-            }
-            index = self->page * 2 + index;
-            InitPart(self, part, index);
-            q->parts[0][j3] = part;
+            self->parts[i3][j3] = CreateGridPart(self, i3);
         }
     }
     func_ov002_020e2af0(self, 0, 0, 0);
