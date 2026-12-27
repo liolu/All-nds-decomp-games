@@ -2,7 +2,7 @@
 /* func_02035c84 from battle-of-giants-dinosaurs/src/donor/func_02035c84.c (same code in another game of this workspace),
  * reused by tools/donor_match.py */
 extern int func_0214ba98(double x);
-extern double func_0214ad0c(double x, double y);
+extern double copysign(double x, double y);
 double func_0214ae10(double x, int n) {
     int k, hx, lx;
 
@@ -28,7 +28,7 @@ double func_0214ae10(double x, int n) {
     }
     k = k + n;
     if (k > 0x7FE) {
-        return 1e300 * func_0214ad0c(1e300, x);
+        return 1e300 * copysign(1e300, x);
     }
     if (k > 0) {
         ((int *) (&x))[1] = (hx & 0x800FFFFF) | (k << 20);
@@ -36,9 +36,9 @@ double func_0214ae10(double x, int n) {
     }
     if (k <= -54) {
         if (n > 50000) {
-            return 1e300 * func_0214ad0c(1e300, x);
+            return 1e300 * copysign(1e300, x);
         } else {
-            return 1e-300 * func_0214ad0c(1e-300, x);
+            return 1e-300 * copysign(1e-300, x);
         }
     }
     k += 54;

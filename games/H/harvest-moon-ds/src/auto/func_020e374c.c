@@ -29,8 +29,14 @@ typedef struct {
     s32 f68, f6c;
 } O;
 extern u8 *data_021c8c5c;
-extern T data_0215d15a[];
-extern T data_0215d0ce[];
+extern struct {
+    u8 pad_0[0x46];
+    T unk_46[1];
+} data_0215d114;
+extern struct {
+    u8 pad_0[0x26];
+    T unk_26[1];
+} data_0215d0a8;
 s32 func_020c9fec(s32);
 void func_020e5068(O *);
 void func_020e374c(O *self) {
@@ -62,8 +68,8 @@ void func_020e374c(O *self) {
     }
     func_020e5068(self);
     if (e->kind == 0 || e->kind == 2) {
-        e->v8 = data_0215d15a[e->kind].v[self->f50];
+        e->v8 = data_0215d114.unk_46[e->kind].v[self->f50];
     }
-    e->v6 = data_0215d0ce[e->kind].v[self->f50];
+    e->v6 = data_0215d0a8.unk_26[e->kind].v[self->f50];
     e->b7 = 0;
 }

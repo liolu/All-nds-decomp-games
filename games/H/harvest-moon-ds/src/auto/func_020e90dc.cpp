@@ -54,7 +54,8 @@ extern u8 data_0215d24c[];
 extern u8 data_0215d254[];
 extern u8 data_0215d25c[];
 extern u8 data_0215d264[];
-extern u16 data_0215d15a[][5];
+extern u8 data_0215d114[];
+#define data_0215d15a ((u16(*)[5])(data_0215d114 + 0x46))
 void func_020f3778(A *, s32, s32);
 extern s8 data_0217c7e8[];
 void func_020e5354(A *, s32);

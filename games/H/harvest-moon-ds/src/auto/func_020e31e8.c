@@ -35,7 +35,10 @@ typedef struct {
 } T;
 extern u8 *data_021c8c5c;
 extern u16 data_0215d1a0;
-extern T data_0215d15a[];
+extern struct {
+    u8 pad_0[0x46];
+    T unk_46[1];
+} data_0215d114;
 extern void func_020f3c14(S *, s32);
 extern void func_020f3b20(S *, s32, s32);
 extern void func_020f3630(S *);
@@ -70,5 +73,5 @@ void func_020e31e8(S *s) {
     e->h4  = 0;
     e->h6  = 0;
     e->b0a = 0;
-    e->h8  = data_0215d15a[e->b1].v[s->b50];
+    e->h8  = data_0215d114.unk_46[e->b1].v[s->b50];
 }

@@ -2,7 +2,7 @@
 
 /* Uses instructions the compiler never generates: written in assembly. */
 // clang-format off
-asm void func_0214c998(void) {
+asm void _feq(void) {
     mov r3, #0xff000000
     cmp r3, r0, lsl #0x1
     blo L_0214c9e0

@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-s32 func_0214aa88(s8 *arg0) {
+s32 strlen(s8 *arg0) {
     s32 var_r2;
     s8 *var_r0;
     s8 temp_r1;

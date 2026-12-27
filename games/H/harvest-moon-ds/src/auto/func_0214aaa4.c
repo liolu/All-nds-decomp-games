@@ -1,8 +1,8 @@
 /* compiler: 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto */
-/* func_0214aaa4 from https://github.com/GoldieLeGenie/DQIV-DECOMP libs/MSL/src/string.c (license: none), reused by
+/* strcpy from https://github.com/GoldieLeGenie/DQIV-DECOMP libs/MSL/src/string.c (license: none), reused by
  * tools/donor_match.py */
-extern char *func_0214aaa4(char *dest, const char *src);
-char *func_0214aaa4(char *dest, const char *src) {
+extern char *strcpy(char *dest, const char *src);
+char *strcpy(char *dest, const char *src) {
     register unsigned char *destb, *fromb;
     register unsigned int w, t, align;
     register unsigned int k1, k2;

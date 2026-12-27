@@ -32,7 +32,10 @@ typedef struct {
     u16 v[5];
 } T;
 extern u8 *data_021c8c5c;
-extern T data_0215d15a[];
+extern struct {
+    u8 pad_0[0x46];
+    T unk_46[1];
+} data_0215d114;
 extern R *func_020f3610(S *);
 extern s32 func_020be0c8(s32, s32 *, s32 *, s32);
 extern void func_020be378(s32, s32, s32);
@@ -43,7 +46,7 @@ void func_020e8c10(S *s) {
     E *e = &((E *) (data_021c8c5c + 0x5A54))[s->id - 0x53];
     s32 v;
     if (e->h8 == 0 || s->b4f == 0) {
-        e->h8 = data_0215d15a[e->b1].v[s->b50];
+        e->h8 = data_0215d114.unk_46[e->b1].v[s->b50];
         if (s->b0a != 0) {
             v = s->c;
         } else {

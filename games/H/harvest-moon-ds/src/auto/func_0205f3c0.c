@@ -4738,7 +4738,7 @@ void func_0214a7e8(void);
 void func_0214a80c(void);
 M2C_UNK func_0214a858(void);
 void func_0214a9e0(M2C_UNK, M2C_UNK);
-void func_0214ad0c(void);
+void copysign(void);
 void func_0214afb4(void);
 void func_0214b400(M2C_UNK, M2C_UNK);
 M2C_UNK func_0214b57c(M2C_UNK, M2C_UNK, M2C_UNK);

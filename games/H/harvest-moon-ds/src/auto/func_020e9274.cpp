@@ -24,7 +24,8 @@ s32 func_020e9708(void *, s32, s32, s32);
 void func_020e9848(void *, s32);
 s8 *func_020f3630(void *);
 void func_020f3754(void *, s32);
-extern u16 data_0215d15a[][5];
+extern u8 data_0215d114[];
+#define data_0215d15a ((u16(*)[5])(data_0215d114 + 0x46))
 extern u8 data_0215d294[], data_0215d29c[], data_0215d2a4[], data_0215d2ac[], data_0215d2b4[], data_0215d2bc[];
 extern s8 *data_021c8c5c;
 }

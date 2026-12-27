@@ -54,7 +54,10 @@ extern u8 data_0215d24c[];
 extern u8 data_0215d254[];
 extern u8 data_0215d25c[];
 extern u8 data_0215d264[];
-extern u16 data_0215d15a[][5];
+extern struct {
+    u8 pad_0[0x46];
+    u16 unk_46[1][5];
+} data_0215d114;
 void func_020f3778(A *, s32, s32);
 extern s8 data_0217c7e8[];
 void func_020e5354(A *, s32);
@@ -84,7 +87,7 @@ extern "C" {
 void func_020e82d0(A *a) {
     R *rec = gr(a->f4);
     if (rec->h8 == 0 || a->f4F == 0) {
-        rec->h8 = data_0215d15a[rec->b1][a->f50];
+        rec->h8 = data_0215d114.unk_46[rec->b1][a->f50];
         s32 sx, sy;
         u8 flag;
         a->f64 = func_020be408(st(a), &sx, &sy, 0);
