@@ -200,14 +200,17 @@ extern MtxFx32 data_020ae47c[];
 extern MCMMtxState data_020ae37c[];
 extern fx32 data_020ae2fc[];
 extern MtxFx32 data_020ae77c[];
+static inline int Renderer_GetStackPos(const struct RendererBss *self) {
+    return self->stackPos_;
+}
 static inline void CopySlot(int next) {
     if (data_020ae2ec.bDonotUseSRTransform != 0) {
-        int cur                 = ((volatile struct RendererBss *) &data_020ae2ec)->stackPos_;
+        int cur                 = Renderer_GetStackPos(&data_020ae2ec);
         data_020ae47c[next]._20 = data_020ae47c[cur]._20;
         data_020ae47c[next]._21 = data_020ae47c[cur]._21;
         data_020ae2fc[next]     = data_020ae2fc[cur];
     } else {
-        int cur             = ((volatile struct RendererBss *) &data_020ae2ec)->stackPos_;
+        int cur             = Renderer_GetStackPos(&data_020ae2ec);
         data_020ae47c[next] = data_020ae47c[cur];
         data_020ae77c[next] = data_020ae77c[cur];
         data_020ae2fc[next] = data_020ae2fc[cur];

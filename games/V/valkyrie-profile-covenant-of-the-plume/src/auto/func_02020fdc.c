@@ -5,7 +5,6 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef signed short s16;
-typedef u32 uptr;
 typedef struct HierData {
     u16 animSequenceIdx;
     s16 posX;
@@ -19,40 +18,28 @@ typedef struct MultiCellData {
 } MultiCellData;
 typedef struct MultiCellBank {
     u16 numMultiCell;
-    u16 pad02;
     MultiCellData *pArray;
-    u32 nodeBase;
-    u32 reserved0C;
-    u8 *pAnimBank;
+    HierData *pHierDataArrayBase;
+    u32 *pStringBank;
+    void *pExtendedData;
 } MultiCellBank;
-extern void func_02020fcc(void *animBank);
-extern void func_02020fdc(volatile MultiCellBank *bank);
+
 void func_02020fcc(void *animBank);
-void func_02020fdc(volatile MultiCellBank *bank) {
+
+void func_02020fdc(MultiCellBank *bank) {
     u16 i;
-    u16 n;
     MultiCellData *array;
-    u8 *anim;
-    uptr tmp;
 
-    bank->pArray   = (MultiCellData *) ((uptr) bank->pArray + (uptr) bank);
-    bank->nodeBase = bank->nodeBase + (uptr) bank;
+    bank->pArray             = (MultiCellData *) ((u32) bank->pArray + (u32) bank);
+    bank->pHierDataArrayBase = (HierData *) ((u32) bank->pHierDataArrayBase + (u32) bank);
 
-    i     = 0;
-    n     = bank->numMultiCell;
     array = bank->pArray;
-
-    while (i < n) {
-        tmp                     = (uptr) array[i].pHierDataArray + bank->nodeBase;
-        array[i].pHierDataArray = (HierData *) tmp;
-        n                       = bank->numMultiCell;
-        i++;
+    for (i = 0; i < bank->numMultiCell; i++) {
+        array[i].pHierDataArray = (HierData *) ((u32) array[i].pHierDataArray + (u32) bank->pHierDataArrayBase);
     }
 
-    anim = bank->pAnimBank;
-    if (anim != 0) {
-        anim            = anim + (uptr) bank;
-        bank->pAnimBank = anim;
-        func_02020fcc(anim);
+    if (bank->pExtendedData != 0) {
+        bank->pExtendedData = (void *) ((u32) bank->pExtendedData + (u32) bank);
+        func_02020fcc(bank->pExtendedData);
     }
 }

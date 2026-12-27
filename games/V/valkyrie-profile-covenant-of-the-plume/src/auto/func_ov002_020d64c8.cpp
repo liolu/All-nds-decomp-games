@@ -1,3 +1,5 @@
+/* compiler: 2.0/sp2p2 -Cpp_exceptions on */
+/* thunkobj: keep func_ov002_020d64c8 */
 #include "m2c.h"
 
 typedef struct {
@@ -28,10 +30,15 @@ typedef struct {
     u8 visible;
     u8 unk_7B[9];
     Vec3 pos;
-    u8 unk_90[0x14];
+    s32 unk_90;
+    s32 unk_94;
+    u8 unk_98[8];
+    s32 height;
     s32 direction;
     u8 unk_A8[0xA];
     u16 unk_B2;
+    u8 unk_B4;
+    u8 unk_B5;
 } Model;
 
 typedef struct {
@@ -45,10 +52,30 @@ typedef struct {
     u16 unk_1AC;
 } Unit;
 
-typedef struct {
+typedef unsigned long size_t;
+struct Shot;
+extern "C" {
+extern int data_ov002_020f3cf8[];
+void *func_0204e330(size_t);
+void func_ov002_020eae68(void *);
+}
+
+inline void *operator new(size_t size) {
+    return func_0204e330(size);
+}
+
+struct ActorBase {
     void *vtable;
     u8 unk_04[0x1C];
     Model *model;
+
+    ActorBase() {
+        func_ov002_020eae68(this);
+    }
+    ~ActorBase();
+};
+
+struct Shot : public ActorBase {
     u8 count;
     u8 frame;
     u8 hit;
@@ -82,16 +109,20 @@ typedef struct {
     u8 unk_A3;
     u8 unk_A4;
     u8 unk_A5;
-} Shot;
+    u8 unk_A6[0xA];
+};
 
-typedef struct {
-    void *vtable;
-    u8 unk_04[0x1C];
-    Model *model;
+struct Effect : public ActorBase {
     u8 unk_24;
     u8 unk_25[0x2F];
     Vec3 delta;
-} Effect;
+    s32 unk_60;
+
+    Effect() {
+        vtable = data_ov002_020f3cf8;
+        unk_24 = 0;
+    }
+};
 
 typedef struct {
     u8 unk_00[0x48];
@@ -105,7 +136,17 @@ typedef struct {
     Battle *battle;
 } Global;
 
+extern "C" {
 extern Global data_020bcc00;
+extern s32 data_020b8260;
+extern const s16 data_0208fe10;
+
+s32 func_02001108(Vec3 *);
+void func_0204ffe4(s32, void *);
+void func_ov002_020db528(s32, s32, Vec3 *, Vec3 *, Unit *, Shot *, s32, s32, s32, s32, s32);
+void func_ov002_020dbfa8(Effect *, s32, s32, s32);
+void func_ov002_020dc068(Effect *, s32, s32);
+void func_ov002_020ecc84(Model *, s32, s32, s32);
 
 static inline void Model_SetPos(Model *model, Vec3 *v) {
     model->pos.x = v->x;
@@ -113,38 +154,22 @@ static inline void Model_SetPos(Model *model, Vec3 *v) {
     model->pos.z = v->z;
 }
 
-static inline void Model_SetAngle(Model *model, u16 angle) {
+static inline void Model_SetAngle(Model *model, s32 angle) {
     model->unk_5F &= ~4;
     model->angle = angle;
-}
-
-/* The volatile sources keep the load order of the original. */
-static inline void Vec3_Sub(volatile Vec3 *a, volatile Vec3 *b, Vec3 *out) {
-    out->x = a->x - b->x;
-    out->y = a->y - b->y;
-    out->z = a->z - b->z;
 }
 
 static inline s32 FxMul(s32 a, s32 b) {
     return (s32) (((s64) a * b + 0x800) >> 12);
 }
 
-s32 func_02001108(Vec3 *);
-s32 _fadd(s32, s32);
-s32 _ffix(s32);
-s32 _fflt(s32);
-Effect *func_0204e330(s32);
-void func_0204ffe4(s32, Effect *);
-void func_ov002_020db528(s32, s32, Vec3 *, Vec3 *, Unit *, Shot *, s32, s32, s32, s32, s32);
-void func_ov002_020dbfa8(Effect *, s32, s32, s32);
-void func_ov002_020dc068(Effect *, s32, s32);
-void func_ov002_020eae68(Effect *);
-void func_ov002_020ecc84(Model *, s32, s32, s32);
-extern const s16 data_0208fe10;
-extern s32 data_020b8260;
-extern s32 data_ov002_020f3cf8;
+static inline void Vec3_Sub(const Vec3 *a, const Vec3 *b, Vec3 *out) {
+    out->x = a->x - b->x;
+    out->y = a->y - b->y;
+    out->z = a->z - b->z;
+}
 
-void func_ov002_020d72e8(Shot *shot) {
+void func_ov002_020d64c8(Shot *shot) {
     Vec3 pos;
     u8 id;
     s32 unk;
@@ -154,23 +179,18 @@ void func_ov002_020d72e8(Shot *shot) {
     pos.y = shot->pos.y;
     pos.z = shot->pos.z;
     Model_SetPos(shot->model, &pos);
-    shot->speed = _ffix(_fadd(_fflt(shot->speed), 0x4123D70A));
+    shot->speed += 102.4f;
     pos.y -= FxMul(data_0208fe10, shot->speed);
-    if (pos.y < 0xA00) {
-        func_ov002_020ecc84(shot->model, 2, 4, 0);
-        pos.y       = 0xA00;
+    if (pos.y < 0x900) {
+        func_ov002_020ecc84(shot->model, 2, 3, 0);
+        pos.y       = 0x900;
         shot->timer = 0x10;
         shot->kind  = 4;
     } else {
         if (shot->frame % 4 == 3) {
             unk    = shot->unk_84;
             id     = shot->model->unk_74;
-            effect = func_0204e330(0x64);
-            if (effect != NULL) {
-                func_ov002_020eae68(effect);
-                effect->vtable = &data_ov002_020f3cf8;
-                effect->unk_24 = 0;
-            }
+            effect = new Effect;
             func_ov002_020dbfa8(effect, 0x1D, unk, id);
             func_0204ffe4(data_020b8260, effect);
             func_ov002_020dc068(effect, 0x12, 8);
@@ -188,11 +208,11 @@ void func_ov002_020d72e8(Shot *shot) {
                 effect->delta.z /= 2;
             }
         }
-        if (shot->timer >= 4 && shot->frame % 2 == 0 && shot->unk_A1 == 0) {
+        if (shot->frame % 2 == 0 && shot->unk_A1 == 0) {
             shot->origin.y = shot->pos.y;
-            if (shot->hit == 0) {
+            if (shot->hit == 0 && shot->timer >= 4) {
                 func_ov002_020db528(data_020bcc00.battle->unk_48, shot->owner->unk_18, &pos, &shot->origin, shot->owner, shot,
-                                    0, shot->unk_A5, 1, shot->unk_88, 0);
+                                    0, shot->unk_A5, 0, shot->unk_88, 0);
                 shot->hit = 1;
             }
         }
@@ -201,4 +221,5 @@ void func_ov002_020d72e8(Shot *shot) {
     shot->pos.y = pos.y;
     shot->pos.z = pos.z;
     shot->frame++;
+}
 }

@@ -97,8 +97,12 @@ static inline s32 Lookup(Arc *a, char *name) {
     return e == 0 ? 0 : e->data;
 }
 
+static inline s32 Arc_GetLoaded(const Arc *arc) {
+    return arc->loaded;
+}
+
 static inline void Unload(Arc *arc) {
-    if (((volatile Arc *) arc)->loaded != 0) {
+    if (Arc_GetLoaded(arc) != 0) {
         func_0205a404(arc);
     }
 }

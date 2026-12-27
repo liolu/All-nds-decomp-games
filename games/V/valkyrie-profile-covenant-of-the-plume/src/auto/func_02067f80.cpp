@@ -1,29 +1,74 @@
-/* compiler: 2.0/sp2p2 */
+/* compiler: 2.0/sp2p2 -Cpp_exceptions on */
 #include "m2c.h"
 
-typedef struct {
+struct Vec3 {
     s32 x;
     s32 y;
     s32 z;
-} Vec3;
+};
 
-typedef struct {
-    u8 unk_00[0x20];
+struct Mover {
     Vec3 pos;
     Vec3 target;
     Vec3 dir;
-    u8 unk_44[0x14];
     s32 speed;
     s32 maxSpeed;
     s32 accel;
     s32 brake;
-    u8 unk_68[0x14];
-    s32 state;
-} Mover;
+    u8 unk_34[0xE];
+    u8 state;
 
+    int hasArrived() const {
+        int arrived = 0;
+        s32 heading;
+        s32 dist;
+
+        heading = dir.x;
+        dist    = target.x - pos.x;
+        if (heading < 0) {
+            if (dist >= 0) {
+                arrived = 1;
+            }
+        } else if (heading > 0) {
+            if (dist <= 0) {
+                arrived = 1;
+            }
+        } else {
+            heading = dir.y;
+            dist    = target.y - pos.y;
+            if (heading < 0) {
+                if (dist >= 0) {
+                    arrived = 1;
+                }
+            } else if (heading > 0) {
+                if (dist <= 0) {
+                    arrived = 1;
+                }
+            } else {
+                heading = dir.z;
+                dist    = target.z - pos.z;
+                if (heading < 0) {
+                    if (dist >= 0) {
+                        arrived = 1;
+                    }
+                } else if (heading > 0) {
+                    if (dist <= 0) {
+                        arrived = 1;
+                    }
+                } else {
+                    arrived = 1;
+                }
+            }
+        }
+        return arrived;
+    }
+};
+
+extern "C" {
 extern void func_02001168(Vec3 *src, Vec3 *dst);
 extern int func_02001280(Vec3 *a, Vec3 *b);
 extern u16 data_020b8258;
+}
 
 static inline void Vec3_Sub(Vec3 *a, Vec3 *b, Vec3 *out) {
     out->x = a->x - b->x;
@@ -48,77 +93,31 @@ static inline s32 FxMul(s32 a, s32 b) {
     return (s32) (((s64) a * b + 0x800) >> 12);
 }
 
-// volatile: the position and target are read again by the copy after the test
-static inline int Mover_HasArrived(volatile Mover *self) {
-    int arrived = 0;
-    s32 dir;
-    s32 dist;
-
-    dir  = self->dir.x;
-    dist = self->target.x - self->pos.x;
-    if (dir < 0) {
-        if (dist >= 0) {
-            arrived = 1;
-        }
-    } else if (dir > 0) {
-        if (dist <= 0) {
-            arrived = 1;
-        }
-    } else {
-        dir  = self->dir.y;
-        dist = self->target.y - self->pos.y;
-        if (dir < 0) {
-            if (dist >= 0) {
-                arrived = 1;
-            }
-        } else if (dir > 0) {
-            if (dist <= 0) {
-                arrived = 1;
-            }
-        } else {
-            dir  = self->dir.z;
-            dist = self->target.z - self->pos.z;
-            if (dir < 0) {
-                if (dist >= 0) {
-                    arrived = 1;
-                }
-            } else if (dir > 0) {
-                if (dist <= 0) {
-                    arrived = 1;
-                }
-            } else {
-                arrived = 1;
-            }
-        }
-    }
-    return arrived;
-}
-
-int func_ov006_020c7570(Mover *self) {
+extern "C" int func_02067f80(Mover *self) {
     int i;
     int dist;
     int accel;
     int brake;
     int speed;
 
-    if (self->state == 2) {
-        return 1;
-    }
     if (self->state == 0) {
+        return 0;
+    }
+    if (self->state == 1) {
         Vec3_Sub(&self->target, &self->pos, &self->dir);
         if (self->dir.x == 0 && self->dir.y == 0 && self->dir.z == 0) {
-            self->state = 2;
-            return 1;
+            self->state = 0;
+            return 2;
         }
         func_02001168(&self->dir, &self->dir);
         self->speed = 0;
-        self->state = 1;
+        self->state = 2;
     }
     for (i = 0;; i++) {
-        if (Mover_HasArrived(self)) {
+        if (self->hasArrived()) {
             Vec3_Copy(&self->target, &self->pos);
-            self->state = 2;
-            return 1;
+            self->state = 0;
+            return 2;
         }
         if (i == data_020b8258) {
             break;
@@ -144,5 +143,5 @@ int func_ov006_020c7570(Mover *self) {
         self->pos.y += FxMul(self->dir.y, speed);
         self->pos.z += FxMul(self->dir.z, speed);
     }
-    return 0;
+    return 1;
 }

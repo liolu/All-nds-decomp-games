@@ -119,13 +119,6 @@ static inline void Model_SetAngle(Model *model, u16 angle) {
     model->angle = angle;
 }
 
-/* The volatile sources keep the load order of the original. */
-static inline void Vec3_Sub(volatile Vec3 *a, volatile Vec3 *b, Vec3 *out) {
-    out->x = a->x - b->x;
-    out->y = a->y - b->y;
-    out->z = a->z - b->z;
-}
-
 static inline s32 FxMul(s32 a, s32 b) {
     return (s32) (((s64) a * b + 0x800) >> 12);
 }
