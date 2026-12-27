@@ -2415,3 +2415,13 @@ src/auto/func_ov002_020be864.c 2.0/sp2p2
 src/auto/func_ov002_020bfa8c.c 2.0/sp2p2
 src/auto/func_ov002_020c0724.c 2.0/sp2p2
 src/auto/func_ov002_020cae58.c 2.0/sp2p2
+src/auto/func_02027660.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto -flag no-opt_loop_invariants
+src/auto/func_0207d9f8.c 2.0/sp2p2
+src/auto/func_ov008_020ce424.c 2.0/sp2p2
+src/auto/func_0202187c.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/auto/func_02026398.c 2.0/sp2p2
+src/auto/func_02028620.cpp 2.0/sp2p2
+src/auto/func_02029070.cpp 2.0/sp2p2
+src/auto/func_ov002_020e95e0.c 2.0/sp2p2
+src/auto/func_ov006_020c5338.c 2.0/sp2p2
+src/auto/func_ov006_020c8ff8.c 2.0/sp2p2
