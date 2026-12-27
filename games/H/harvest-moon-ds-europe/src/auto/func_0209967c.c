@@ -1,0 +1,12 @@
+#include "m2c.h"
+extern s32 data_02175280;
+extern u8 *data_021c0e20;
+typedef struct {
+    s32 *vt;
+    u16 v;
+} T;
+void func_0209967c(T *t) {
+    u16 v = *(u16 *) (data_021c0e20 + 0x6220);
+    t->vt = &data_02175280;
+    t->v  = v;
+}

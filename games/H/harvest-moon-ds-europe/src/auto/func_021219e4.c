@@ -1,0 +1,17 @@
+#include "m2c.h"
+extern u8 *data_021c0e20;
+void func_02121b78(void);
+void func_021219e4(void) {
+    u16 *v  = (u16 *) 0x6003542;
+    v[0]    = data_021c0e20[0x8e60] ? 0x31 : 0x2A;
+    v[1]    = (data_021c0e20[0x8e60] ? 0x31 : 0x2A) + 1;
+    v[2]    = (data_021c0e20[0x8e60] ? 0x31 : 0x2A) + 2;
+    v[3]    = (data_021c0e20[0x8e60] ? 0x31 : 0x2A) + 3;
+    v[7]    = data_021c0e20[0x8e60] ? 0x26 : 0x1F;
+    v[0x20] = data_021c0e20[0x8e60] ? 0x36 : 0x2E;
+    v[0x21] = (data_021c0e20[0x8e60] ? 0x36 : 0x2E) + 1;
+    v[0x22] = (data_021c0e20[0x8e60] ? 0x36 : 0x2E) + 2;
+    v[0x23] = (data_021c0e20[0x8e60] ? 0x36 : 0x2E) + 3;
+    v[0x27] = data_021c0e20[0x8e60] ? 0x26 : 0x1F;
+    func_02121b78();
+}

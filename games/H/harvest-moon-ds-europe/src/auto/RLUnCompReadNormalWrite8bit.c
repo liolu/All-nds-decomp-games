@@ -1,0 +1,8 @@
+/* Uses instructions the compiler never generates: written in assembly. */
+// clang-format off
+#pragma thumb on
+asm void RLUnCompReadNormalWrite8bit(void) {
+    swi 0x14
+    bx lr
+}
+// clang-format on
