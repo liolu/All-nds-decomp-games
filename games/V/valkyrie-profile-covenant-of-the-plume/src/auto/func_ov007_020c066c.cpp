@@ -123,7 +123,7 @@ int (*func_ov007_020c1b70(void))(VideoDecoder *video);
 const void *func_ov007_020c1bec(void);
 const void *func_ov007_020c1c5c(void);
 const u8 *func_ov007_020c1ccc(void);
-extern const u8 data_ov007_020c5bd0[];
+extern const u8 data_ov007_020c3ad0[];
 
 /* Opens a "MODS" file and allocates the buffers of the player. */
 int func_ov007_020c066c(Movie *self, Stream *stream, u32 slotCount) {
@@ -159,7 +159,7 @@ int func_ov007_020c066c(Movie *self, Stream *stream, u32 slotCount) {
     func_02007164(0, self->video, sizeof(VideoDecoder));
     self->decode         = func_ov007_020c1b70();
     self->video->tables  = func_ov007_020c1bec();
-    self->video->unk_040 = data_ov007_020c5bd0 - 0x2100;
+    self->video->unk_040 = data_ov007_020c3ad0;
     self->video->unk_044 = func_ov007_020c1ccc() + 0x40;
     self->picture.width  = self->width;
     self->picture.height = self->height;
