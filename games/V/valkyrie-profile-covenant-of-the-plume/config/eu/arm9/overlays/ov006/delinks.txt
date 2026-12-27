@@ -2091,3 +2091,11 @@ src/auto/func_ov006_020da09c.c:
 src/auto/func_ov006_020e49f0.c:
     complete
     .text       start:0x020e49f0 end:0x020e55cc
+
+src/auto/func_ov006_020c5338.c:
+    complete
+    .text       start:0x020c5338 end:0x020c54e8
+
+src/auto/func_ov006_020c8ff8.c:
+    complete
+    .text       start:0x020c8ff8 end:0x020c93c8
