@@ -15683,3 +15683,11 @@ src/auto/__sinit_0208edec.c:
     complete
     .init       start:0x0208edec end:0x0208ee10
     .ctor       start:0x020966e4 end:0x020966e8
+
+src/auto/func_02005ad4.c:
+    complete
+    .text       start:0x02005ad4 end:0x02005af4
+
+src/auto/func_0200d304.c:
+    complete
+    .text       start:0x0200d304 end:0x0200d31c

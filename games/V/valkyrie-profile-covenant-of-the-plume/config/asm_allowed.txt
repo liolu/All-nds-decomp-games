@@ -48,3 +48,22 @@ _dflt  Metrowerks int to double, hand-written assembly kept as such in the publi
 _ffix  Metrowerks float to int, hand-written assembly kept as such in the public decomps (kh-recoded-decomp, MIT), same bytes as in six other games of this repository
 __rethrow  Metrowerks C++ exception runtime, hand-written assembly: sp copied to ip, r4-r11 / sp / lr stored one by one into a context record on the stack, then a plain b (no return, stack never restored) into the handler; same bytes as in Heroes of Mana
 func_02046550  CRI MPA synthesis filter: smlatt on two packed halfwords loaded by one ldr (the compiler never emits smlatt: (x >> 16) * (y >> 16) gives mla in all five compilers of the game), the same samples read again as halfwords further on; kept as assembly in the public bakubrawlers decomp (cri_mpa_dec.c)
+func_ov007_020ce26c  video deblocking filter: tables of bytes after the function reached by add r6, pc, #0xc0 and add r7, pc, #0xdd (unaligned), calls made by blne with r0 set by movne
+func_ov007_020ce4d4  video deblocking filter: subs r2 before the loop, adds r10 and subs r11 set flags that nothing reads, ip saved and restored in a function without any call
+func_ov007_020ce6d0  video deblocking filter, short form of func_ov007_020ce4d4: subs r2 before the loop, adds r10 and subs r11 set flags that nothing reads, ip saved and restored although neither used nor needed (no call)
+func_0200d304  wait loop: ip holds the address although r0-r3 are free; the three compilers of the game never do it outside a tail branch (6 C forms tried, always r0 / r1)
+func_02005ad4  wait for line 0: ip holds the base although r0-r3 are free, and the base address itself is stored as the "interrupts off" value; the three compilers never use ip here (2 C forms tried)
+func_ov007_020c1d74  audio frame decoder: overwrites r6-r11 without saving them, mov pc, lr
+func_ov007_020c1da4  audio frame decoder: reads r3, r4 and r6 without the first arguments, overwrites r7-r11 without saving them, mov pc, lr
+func_ov007_020c1ef4  audio frame decoder: no entry push but returns by pop {r1, pc}: reached by a jump from func_ov007_020c2604 with its stack frame, reads r3, r6-r9
+func_ov007_020c1f44  audio frame decoder: no entry push but returns by pop {r1, pc}: reached by a jump from func_ov007_020c2604 with its stack frame, reads r3, r6, r7
+func_ov007_020c1fd4  audio frame decoder: returns eight values in r5-ip, overwrites r5-r11 without saving them, expects r1 kept by its subroutine
+func_ov007_020c2144  audio frame decoder: adds to r5-ip received from the caller and returns them there, reads r4, mov pc, lr
+func_ov007_020c2194  audio frame decoder: reads r5-ip set by the caller and changes them without saving, uses lr as a pointer
+func_ov007_020c2464  audio frame decoder: eight values received and returned in r5-ip, r2 advanced for the caller, lr used as a value
+func_ov007_020c24d4  audio frame decoder: stm of r5-ip received from the caller, expects r0-r4 kept by its subroutines
+func_ov007_020c2544  audio frame decoder: overwrites r7-r9 without saving them, reads r1 as only argument and keeps it for the caller, mov pc, lr
+func_ov007_020c2574  audio frame decoder: keeps values in r1, r3, r4 across its calls, table reached by add r2, pc, #0xe, calls by bleq / blne on the same flags, pop {.. ip, lr} + bx lr
+func_ov007_020c2604  audio frame decoder: reads r5 set by the caller and leaves results in r6-r9, sub r10, pc, #0x86 to reach a table, jumps into two other routines that pop its frame
+func_ov007_020c2684  audio frame decoder: keeps values in r1-r4 across its calls, stm of r5-ip returned by a subroutine
+func_ov007_020c26c4  audio frame decoder: reads r6, keeps values in r1-r4 across its calls, calls by bleq / blne on the same flags
