@@ -1,4 +1,4 @@
-/* compiler: 2.0/sp2p2 -flag no-opt_common_subs -flag no-opt_propagation */
+/* compiler: 2.0/sp2p2 -flag no-opt_propagation */
 #include "m2c.h"
 
 typedef struct Cell {
@@ -74,9 +74,10 @@ static inline s32 IsOccupied(Field *field, Stat *stat, s32 x, s32 y) {
     return GetCell(field, x, y)->occupied;
 }
 
-static inline s32 GetHeight(Field *field, s32 x, s32 y) {
-    u32 index = y * field->width + x;
+static inline s32 GetHeight(const Field *field, s32 x, s32 y) {
+    s32 index = x;
 
+    index += y * field->width;
     return field->cells[index].height;
 }
 

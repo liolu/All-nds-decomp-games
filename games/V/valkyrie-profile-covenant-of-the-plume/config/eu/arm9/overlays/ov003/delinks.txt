@@ -716,14 +716,6 @@ src/auto/func_ov003_020ca788.c:
     complete
     .text       start:0x020ca788 end:0x020ca7c4
 
-src/auto/func_ov003_020cb434.c:
-    complete
-    .text       start:0x020cb434 end:0x020cb468
-
-src/auto/func_ov003_020cb47c.c:
-    complete
-    .text       start:0x020cb47c end:0x020cb4a8
-
 src/auto/func_ov003_020cca88.c:
     complete
     .text       start:0x020cca88 end:0x020ccab4
@@ -1559,3 +1551,11 @@ src/auto/func_ov003_020cfe98.c:
 src/auto/func_ov003_020d63f4.c:
     complete
     .text       start:0x020d63f4 end:0x020d6504
+
+src/auto/func_ov003_020cb434.c:
+    complete
+    .text       start:0x020cb434 end:0x020cb468
+
+src/auto/func_ov003_020cb47c.c:
+    complete
+    .text       start:0x020cb47c end:0x020cb4a8

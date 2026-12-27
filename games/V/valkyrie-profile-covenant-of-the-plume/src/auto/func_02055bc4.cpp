@@ -1,4 +1,4 @@
-/* compiler: 2.0/sp2p2 -flag no-opt_propagation */
+/* compiler: 2.0/sp2p2 -Cpp_exceptions on */
 #include "m2c.h"
 
 struct Vec {
@@ -28,8 +28,8 @@ struct Mtx43 {
     int m[3][4];
 
     Mtx43(const Mtx44 &src) {
-        const int *s = &src.m[0][0];
-        int *d       = &m[0][0];
+        const int *s = (const int *) &src;
+        int *d       = (int *) this;
         d[0]         = s[0];
         d[1]         = s[1];
         d[2]         = s[2];
@@ -44,8 +44,8 @@ struct Mtx43 {
         d[11]        = s[11];
     }
     void Copy(const Mtx43 &src) {
-        const int *s = &src.m[0][0];
-        int *d       = &m[0][0];
+        const int *s = (const int *) &src;
+        int *d       = (int *) this;
         d[0]         = s[0];
         d[1]         = s[1];
         d[2]         = s[2];

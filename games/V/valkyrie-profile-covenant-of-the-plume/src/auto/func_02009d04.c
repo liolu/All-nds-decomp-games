@@ -1,50 +1,55 @@
-/* compiler: 2.0/sp1p5 -flag no-opt_common_subs */
+/* compiler: 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto */
 #include "m2c.h"
 
-M2C_UNK func_020052d8(void *);                      /* extern */
-s32 func_02006a40();                                /* extern */
-M2C_UNK func_02006a54(s32);                         /* extern */
+typedef int BOOL;
 
-s32 func_02009d04(void *arg0) {
-    s32 temp_r0;
-    s32 temp_r4;
-    s32 var_r0;
-    s32 var_r0_2;
-    s32 var_r0_3;
-    s32 var_r5;
+typedef struct {
+    /* 0x00 */ u8 unk_00[0x14];
+    /* 0x14 */ void *syncQueue[2];
+    /* 0x1C */ u32 flag; /* also changed by the card / DMA interrupts */
+    /* 0x20 */ u8 unk_20[0xC];
+    /* 0x2C */ u32 fat;
+    /* 0x30 */ u32 fatSize;
+    /* 0x34 */ u32 fnt;
+    /* 0x38 */ u32 fntSize;
+    /* 0x3C */ u32 fatBackup;
+    /* 0x40 */ u32 fntBackup;
+    /* 0x44 */ void *tableMemory;
+    /* 0x48 */ void *readFuncBackup;
+    /* 0x4C */ void *unk_4C;
+    /* 0x50 */ void *readFunc;
+} FSArchive;
 
-    temp_r4 = func_02006a40();
-    if (M2C_FIELD(arg0, s32 *, 0x1C) & 8) {
-        var_r0 = 1;
-    } else {
-        var_r0 = 0;
-    }
-    if (var_r0 == 0) {
-        var_r5 = 1;
-    } else {
-        var_r5 = 0;
-    }
-    if (var_r5 != 0) {
-        if (M2C_FIELD(arg0, s32 *, 0x1C) & 0x10) {
-            var_r0_2 = 1;
-        } else {
-            var_r0_2 = 0;
-        }
-        temp_r0 = M2C_FIELD(arg0, s32 *, 0x1C);
-        if (var_r0_2 != 0) {
-            M2C_FIELD(arg0, s32 *, 0x1C) = (s32) (temp_r0 | 0x40);
+static inline BOOL IsSuspended(volatile const FSArchive *arc) {
+    return (arc->flag & 8) ? 1 : 0;
+}
+
+static inline BOOL IsRunning(volatile const FSArchive *arc) {
+    return (arc->flag & 0x10) ? 1 : 0;
+}
+
+static inline BOOL IsSuspending(volatile const FSArchive *arc) {
+    return (arc->flag & 0x40) ? 1 : 0;
+}
+
+s32 func_02006a40(void);       /* disable interrupts */
+s32 func_02006a54(s32 state); /* restore interrupts */
+void func_020052d8(void *queue); /* sleep on a thread queue */
+
+BOOL func_02009d04(FSArchive *arc) {
+    s32 state      = func_02006a40();
+    BOOL wasActive = !IsSuspended(arc);
+
+    if (wasActive) {
+        if (IsRunning(arc)) {
+            arc->flag |= 0x40;
             do {
-                func_020052d8(arg0 + 0x14);
-                if (M2C_FIELD(arg0, s32 *, 0x1C) & 0x40) {
-                    var_r0_3 = 1;
-                } else {
-                    var_r0_3 = 0;
-                }
-            } while (var_r0_3 != 0);
+                func_020052d8(arc->syncQueue);
+            } while (IsSuspending(arc));
         } else {
-            M2C_FIELD(arg0, s32 *, 0x1C) = (s32) (temp_r0 | 8);
+            arc->flag |= 8;
         }
     }
-    func_02006a54(temp_r4);
-    return var_r5;
+    func_02006a54(state);
+    return wasActive;
 }

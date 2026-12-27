@@ -1,4 +1,4 @@
-/* compiler: 2.0/sp2p2 -flag no-opt_arithtransformation */
+/* compiler: 2.0/sp2p2 */
 #include "m2c.h"
 
 /* block map: one byte per 0x20 or 0x200 byte block */
@@ -19,6 +19,11 @@ typedef struct {
     u8 unk_1C[0x18];
     u8 unk_34_0 : 1;
 } VramOwner;
+
+typedef enum {
+    NO,
+    YES
+} Bool;
 
 extern int (*data_02096ed8)(u32 key);
 
@@ -50,7 +55,7 @@ int func_02051d30(VramOwner *self, int type, u32 key, u32 offset, u32 size) {
             if (!self->unk_34_0) {
                 return 0;
             }
-            return data_02096ed8(key) ? 0 : 1;
+            return data_02096ed8(key) != 0 ? NO : YES;
         case 1:
             a = self->unk_08;
             if (a == NULL || (b = self->unk_0C) == NULL) {

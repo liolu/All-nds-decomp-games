@@ -1,12 +1,29 @@
-/* compiler: 2.0/sp1p5 -flag no-opt_common_subs */
+/* compiler: 2.0/sp2p2 */
 #include "m2c.h"
 
-M2C_UNK func_0204e410(void *);                      /* extern */
-extern M2C_UNK data_ov003_020d88a8;
+typedef struct Child Child;
 
-void *func_ov003_020cb434(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &data_ov003_020d88a8;
-    (*(M2C_UNK(**)(void *))(*(u8 **) (*(void **) ((u8 *) arg0 + 4)) + 0x1C))((*(void **) ((u8 *) arg0 + 4)));
-    func_0204e410(arg0);
-    return arg0;
+typedef struct {
+    void *unk_00[7];
+    void (*close)(Child *self);
+} ChildVtable;
+
+struct Child {
+    const ChildVtable *vtable;
+};
+
+typedef struct {
+    const void *vtable;
+    Child *child;
+} Window;
+
+extern const void *const data_ov003_020d88a8[];
+void func_0204e410(void *block);
+
+/* Deleting destructor */
+Window *func_ov003_020cb434(Window *self) {
+    self->vtable = data_ov003_020d88a8;
+    self->child->vtable->close(self->child);
+    func_0204e410(self);
+    return self;
 }
