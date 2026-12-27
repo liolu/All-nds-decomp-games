@@ -348,9 +348,13 @@ struct RealPopup : public PopupBase {
     }
 };
 
-typedef struct {
+struct Effect {
     int unk_00[36];
-} Effect;
+
+    Effect() {
+        func_ov002_020ce6b0(this);
+    }
+};
 
 typedef void (Unit::*UnitFn)(int);
 extern "C" UnitFn data_ov002_020f3848[];
@@ -381,6 +385,12 @@ static inline int Unit_TestEvent(Unit *self, int flag) {
     }
 }
 
+static inline Battle **Battle_GetRef() {
+    Battle **battle = &data_020bd660;
+
+    return battle;
+}
+
 extern "C" void func_ov002_020d0194(Unit *self) {
     if (data_020bcc00.unk_AE4 != 0) {
         return;
@@ -397,7 +407,7 @@ extern "C" void func_ov002_020d0194(Unit *self) {
         if (self->unk_1B2 % 50 == 0) {
             int slot;
             Effect *effect;
-            Battle **battle = &data_020bd660;
+            Battle **battle = Battle_GetRef();
 
             slot = func_ov002_020cb1d4(*battle, 6, 1);
 
@@ -405,10 +415,7 @@ extern "C" void func_ov002_020d0194(Unit *self) {
                 Vec3 pos;
                 Model *model;
 
-                effect = (Effect *) func_0204e330(0x90);
-                if (effect != 0) {
-                    func_ov002_020ce6b0(effect);
-                }
+                effect = new Effect;
                 func_ov002_020cea94(effect, 0xB0, slot);
                 func_ov002_020cb26c(*battle, slot, effect);
                 model = self->model;

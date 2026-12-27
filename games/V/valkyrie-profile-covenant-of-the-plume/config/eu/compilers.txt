@@ -2614,3 +2614,12 @@ src/auto/_s32_div_f.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
 src/auto/func_02004864.c 2.0/sp1p5
 src/auto/func_0201f720.c 2.0/sp1p5
 src/auto/func_02046550.c 2.0/sp1p5
+src/auto/func_020769b0.cpp 2.0/sp2p2
+src/auto/__sinit_ov008_020d29b4.c 2.0/sp2p2
+src/auto/__sinit_ov008_020d2b60.c 2.0/sp2p2
+src/auto/__sinit_ov008_020d2cf4.c 2.0/sp2p2
+src/auto/__sinit_0208ecb0.c 2.0/sp2p2
+src/auto/__sinit_0208ecdc.cpp 2.0/sp2p2
+src/auto/__sinit_0208ed38.c 2.0/sp2p2
+src/auto/__sinit_0208ed5c.cpp 2.0/sp2p2
+src/auto/__sinit_0208edec.c 2.0/sp2p2

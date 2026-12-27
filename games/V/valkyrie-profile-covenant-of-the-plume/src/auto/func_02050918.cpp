@@ -47,6 +47,23 @@ struct Entry {
     }
 };
 
+/* Owned buffer. Destructor: func_02050b48. */
+struct Buffer {
+    /* 0x00 */ void *data;
+
+    Buffer() {
+        data = 0;
+    }
+    ~Buffer();
+    void Release() {
+        if (data != 0) {
+            func_0204e410(data);
+            data = 0;
+        }
+    }
+};
+
+/* Destructor: func_02050b70. */
 struct Sub {
     /* 0x1C */ void *vtable;
     /* 0x20 */ void *unk_04;
@@ -55,7 +72,6 @@ struct Sub {
     /* 0x2C */ int unk_10;
     /* 0x30 */ int unk_14;
     /* 0x34 */ u8 unk_18 : 1;
-    /* 0x38 */ void *unk_1C;
 
     ~Sub();
     Sub() {
@@ -66,7 +82,6 @@ struct Sub {
         unk_10 = 0;
         unk_14 = 0;
         unk_18 = 0;
-        unk_1C = 0;
     }
     void Release() {
         if (unk_18) {
@@ -79,10 +94,6 @@ struct Sub {
                 unk_08 = 0;
             }
             unk_18 = 0;
-        }
-        if (unk_1C != 0) {
-            func_0204e410(unk_1C);
-            unk_1C = 0;
         }
     }
 };
@@ -97,6 +108,7 @@ struct Base {
 struct Self : public Base {
     /* 0x04 */ Entry entries[2];
     /* 0x1C */ Sub sub;
+    /* 0x38 */ Buffer buffer;
     /* 0x3C */ int unk_3C;
     /* 0x40 */ int unk_40;
     /* 0x44 */ u8 unk_44;
@@ -112,6 +124,7 @@ struct Self : public Base {
         entries[0].Release();
         entries[1].Release();
         sub.Release();
+        buffer.Release();
     }
 };
 

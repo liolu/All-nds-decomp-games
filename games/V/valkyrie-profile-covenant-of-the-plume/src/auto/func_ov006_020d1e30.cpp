@@ -36,6 +36,7 @@ struct ObjectVirtual {
     virtual int getType();
 };
 
+/* Doubly linked list node, base of every object. Destructor: func_0204e660. */
 struct Link {
     void *vtable;
     Link *next;
@@ -46,6 +47,7 @@ struct Link {
         next   = 0;
         prev   = 0;
     }
+    ~Link();
 };
 
 struct Object : public Link {

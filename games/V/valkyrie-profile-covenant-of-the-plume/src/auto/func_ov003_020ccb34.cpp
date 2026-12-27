@@ -139,6 +139,10 @@ static inline void Label_SetPos(Label *label, int x, int y) {
     label->unk_30 = y << 12;
 }
 
+static inline int Battle_GetText(const Battle *battle) {
+    return battle->unk_60;
+}
+
 extern "C" void func_ov003_020ccb34(Window *self) {
     Frame *frame;
     IconPos *pos;
@@ -170,12 +174,9 @@ extern "C" void func_ov003_020ccb34(Window *self) {
     func_0207e908(title, *data_020be12c, 0x1A);
     title->unk_1C = 0;
     title->unk_1A = 1;
-    text          = self->battle->unk_60;
+    text          = Battle_GetText(self->battle);
     for (j = 0; j < 4; j++) {
-        label = (Label *) func_0204e330(sizeof(Label));
-        if (label != NULL) {
-            func_0207e82c(label);
-        }
+        label           = new Label;
         self->labels[j] = label;
         func_0207d714(self, label);
         func_0207e908(label, text, 0);

@@ -7,15 +7,15 @@ typedef unsigned long size_t;
 extern "C" {
 extern int data_0209f7fc[];
 extern int data_0209f938[];
-void *func_0204e330(int size);
+void *func_0204e330(size_t size);
 void func_ov008_020d036c(void *self);
 void func_0204ffe4(void *list, void *object);
 extern int data_ov008_020d3b98[];
 extern void *data_020b8260;
 }
 
-inline void *operator new(size_t, void *p) {
-    return p;
+inline void *operator new(size_t size) {
+    return func_0204e330(size);
 }
 
 /* The object seen through its virtual functions. */
@@ -94,7 +94,7 @@ struct Owner {
 };
 
 extern "C" void func_ov008_020c7a94(Owner *owner) {
-    owner->child = new(func_0204e330(0x34)) Self;
+    owner->child = new Self;
     func_ov008_020d036c(owner->child);
     func_0204ffe4(data_020b8260, owner->child);
 }
