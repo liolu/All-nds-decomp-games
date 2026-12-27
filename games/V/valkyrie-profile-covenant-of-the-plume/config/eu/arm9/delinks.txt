@@ -15289,3 +15289,7 @@ src/auto/func_0205b3d8.c:
 src/auto/func_02045d48.c:
     complete
     .text       start:0x02045d48 end:0x0204629c
+
+src/auto/func_0205f194.c:
+    complete
+    .text       start:0x0205f194 end:0x0205f698
