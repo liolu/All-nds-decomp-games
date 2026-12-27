@@ -2814,3 +2814,11 @@ src/auto/func_ov002_020cae58.c:
 src/auto/func_ov002_020e95e0.c:
     complete
     .text       start:0x020e95e0 end:0x020e9798
+
+src/auto/func_ov002_020c2b10.c:
+    complete
+    .text       start:0x020c2b10 end:0x020c2e3c
+
+src/auto/func_ov002_020dd2d8.cpp:
+    complete
+    .text       start:0x020dd2d8 end:0x020dd590
