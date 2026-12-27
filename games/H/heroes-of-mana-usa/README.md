@@ -11,7 +11,7 @@ No game assets in this repository: see `extract/README.md`.
 ## Progress
 
 <!-- progress:start -->
-`████████████████████` **100.00%** of the code matched · data 99.77% · 9283/9283 functions
+`████████████████████` **100.00%** of the code matched · data 100.00% · 9283/9283 functions
 
 | Part of the code | Files | Functions | Share of all code |
 |---|---|---|---|
@@ -21,9 +21,9 @@ No game assets in this repository: see `extract/README.md`.
 | NitroSystem (Nintendo's middleware) | 39 | 52/52 | 0.13% |
 | MSL (C standard library) | 21 | 23/23 | 0.13% |
 | Other libraries | 9 | 9/9 | 0.08% |
-| Game code: `src/data/` | 3463 | 0/0 | 0.00% |
+| Game code: `src/data/` | 3510 | 0/0 | 0.00% |
 
-*Updated 2026-12-26 by `python ../../../tools/match.py progress` ([DS Decomp Studio](https://github.com/liolu/ds-decomp-studio)). A function counts only when it compiles to the exact same bytes and the ROM still rebuilds byte for byte.*
+*Updated 2026-12-27 by `python ../../../tools/match.py progress` ([DS Decomp Studio](https://github.com/liolu/ds-decomp-studio)). A function counts only when it compiles to the exact same bytes and the ROM still rebuilds byte for byte.*
 <!-- progress:end -->
 
 ```shell
