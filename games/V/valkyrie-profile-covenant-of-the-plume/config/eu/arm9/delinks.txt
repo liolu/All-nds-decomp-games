@@ -15606,3 +15606,15 @@ src/auto/func_0207b584.cpp:
     complete
     .text       start:0x0207b584 end:0x0207b5cc
     .exceptix   start:0x02089310 end:0x0208931c
+
+src/auto/func_0201e820.cpp:
+    complete
+    .text       start:0x0201e820 end:0x0201f0d0
+    .exceptix   start:0x02086f10 end:0x02086f1c
+    .exception  start:0x02084374 end:0x02084384
+
+src/auto/func_0201f354.cpp:
+    complete
+    .text       start:0x0201f354 end:0x0201f3b4
+    .exceptix   start:0x02086f40 end:0x02086f4c
+    .exception  start:0x020843a0 end:0x020843a8
