@@ -1,0 +1,19 @@
+#include "m2c.h"
+
+s32 func_02029168();                         /* extern */
+s32 func_0202f154();                                /* extern */
+M2C_UNK func_02044964();                            /* extern */
+extern M2C_UNK data_020c4620;
+
+void *func_02080434(void *arg0) {
+    s32 var_r0;
+
+    func_02044964();
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &data_020c4620;
+    var_r0                         = func_02029168(8);
+    if (var_r0 != 0) {
+        var_r0 = func_0202f154();
+    }
+    M2C_FIELD(arg0, s32 *, 0x10) = var_r0;
+    return arg0;
+}

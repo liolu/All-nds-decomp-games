@@ -1,0 +1,6 @@
+/* compiler: 2.0/sp1p5 */
+#include "m2c.h"
+
+const u32 data_020df78c[4]  = {0x00600080, 0x00600080, 0x00B000F0, 0x00B800E0};
+const u32 data_020df79c[13] = {0x00030608, 0x00000000, 0x1AD91AD7, 0x1AD8FFFF, 0x00030203, 0x00000000, 0x1ADC1ADA,
+                               0x1ADBFFFF, 0x00020202, 0x00000000, 0x00F70000, 0x18000001, 0x00000020};

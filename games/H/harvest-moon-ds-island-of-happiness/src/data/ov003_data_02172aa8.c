@@ -1,0 +1,5 @@
+/* compiler: 2.0/sp1p5 */
+#include "m2c.h"
+
+u32 data_ov003_02172aa8[12] = {0xFFFFFFB8, 0xFFFFFFC8, 0xFFFFFFB4, 0xFFFFFFD0, 0xFFFFFFC0, 0xFFFFFFE8,
+                               0xFFFFFFE8, 0xFFFFFFEB, 0xFFFFFFE8, 0xFFFFFFE8, 0x00000000, 0x00000000};

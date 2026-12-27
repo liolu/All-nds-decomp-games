@@ -1,0 +1,9 @@
+/* compiler: dsi/1.2 */
+#include "m2c.h"
+
+extern M2C_UNK data_ov001_0219c4fc;
+
+void func_ov001_0211cba4(void) {
+    M2C_FIELD(&data_ov001_0219c4fc, s32 *, 0x18) = 0;
+    M2C_FIELD(&data_ov001_0219c4fc, s32 *, 0xC)  = 0;
+}

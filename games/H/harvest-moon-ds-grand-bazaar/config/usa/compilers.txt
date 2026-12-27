@@ -1,0 +1,388 @@
+# Source files built with another compiler than game.toml mwcc_version
+# <source path> <mwccarm version> [extra flags]
+src/auto/func_0200b104.c 2.0/sp1p5 -O4,s
+src/auto/func_02020464.c 2.0/sp1p5 -O1,p
+src/auto/func_0202a000.c 2.0/sp1p5 -O1,p
+src/auto/func_0202be50.c 2.0/sp1p5 -O1,p
+src/auto/func_0202c06c.c 2.0/sp1p5 -O1,p
+src/auto/func_0202dc5c.c 2.0/sp1p5 -O1,p
+src/auto/func_0202dc6c.c 2.0/sp1p5 -O1,p
+src/auto/func_0202de44.c 2.0/sp1p5 -O1,p
+src/auto/func_0202de7c.c 2.0/sp1p5 -O1,p
+src/auto/func_0202de8c.c 2.0/sp1p5 -O1,p
+src/auto/func_0202deb0.c 2.0/sp1p5 -O1,p
+src/auto/func_0202e03c.c 2.0/sp1p5 -O1,p
+src/auto/func_0202e04c.c 2.0/sp1p5 -O1,p
+src/auto/func_02033440.c 2.0/sp1p5 -O4,s
+src/auto/func_020451b0.c 2.0/sp1p5 -O4,s
+src/auto/func_02045aec.c 2.0/sp1p5 -O1,p
+src/auto/func_0204a378.c 2.0/sp1p5 -O1,p
+src/auto/func_0204a6cc.c 2.0/sp1p5 -O1,p
+src/auto/func_0204a6dc.c 2.0/sp1p5 -O1,p
+src/auto/func_0205dde0.c 2.0/sp1p5 -O2,p
+src/auto/func_020823d4.c 2.0/sp1p5 -O4,s
+src/auto/func_02083e0c.c 2.0/sp1p5 -O4,s
+src/auto/func_0208c6cc.c 2.0/sp1p5 -O4,s
+src/auto/func_0208ced0.c 2.0/sp1p5 -O4,s
+src/auto/func_0208d164.c 2.0/sp1p5 -O4,s
+src/auto/func_0208d198.c 2.0/sp1p5 -O4,s
+src/auto/func_0208f8cc.c 2.0/sp1p5 -O4,s
+src/auto/func_0208f9a0.c 2.0/sp1p5 -O2,p
+src/auto/func_0209dd80.c 2.0/sp1p5 -O4,s
+src/auto/func_020b5534.c 2.0/sp1p5 -O4,s
+src/auto/func_020b8778.c 2.0/sp1p5 -O2,p
+src/auto/func_020bd990.c 2.0/sp1p5 -O2,p
+src/auto/func_020bda78.c 2.0/sp1p5 -O2,p
+src/auto/func_020c97b0.c 2.0/sp1p5 -O2,p
+src/auto/func_020d46d8.c 2.0/sp1p5 -O4,s
+src/auto/func_020d8aac.c 2.0/sp1p5 -O1,p
+src/auto/func_020d8ae8.c 2.0/sp1p5 -O1,p
+src/auto/func_020d8b10.c 2.0/sp1p5 -O1,p
+src/auto/func_020d8cc0.c 2.0/sp1p5 -O1,p
+src/auto/func_020d8d44.c 2.0/sp1p5 -O1,p
+src/auto/func_020d8f0c.c 2.0/sp1p5 -O1,p
+src/auto/func_020d8fc4.c 2.0/sp1p5 -O1,p
+src/auto/func_020d8ff8.c 2.0/sp1p5 -O1,p
+src/auto/func_020d9028.c 2.0/sp1p5 -O1,p
+src/auto/func_020d9040.c 2.0/sp1p5 -O1,p
+src/auto/func_020d9068.c 2.0/sp1p5 -O1,p
+src/auto/func_020d9184.c 2.0/sp1p5 -O1,p
+src/auto/func_020d920c.c 2.0/sp1p5 -O1,p
+src/auto/func_020d9240.c 2.0/sp1p5 -O1,p
+src/auto/func_020d926c.c 2.0/sp1p5 -O1,p
+src/auto/func_020d9294.c 2.0/sp1p5 -O1,p
+src/auto/func_020d92a8.c 2.0/sp1p5 -O1,p
+src/auto/func_020d92cc.c 2.0/sp1p5 -O1,p
+src/auto/func_020d92f4.c 2.0/sp1p5 -O1,p
+src/auto/func_020d9314.c 2.0/sp1p5 -O1,p
+src/auto/func_020d9360.c 2.0/sp1p5 -O1,p
+src/auto/func_020d9394.c 2.0/sp1p5 -O1,p
+src/auto/func_020d941c.c 2.0/sp1p5 -O1,p
+src/auto/func_020d9450.c 2.0/sp1p5 -O1,p
+src/auto/func_020d948c.c 2.0/sp1p5 -O1,p
+src/auto/func_020d94b4.c 2.0/sp1p5 -O1,p
+src/auto/func_020d94c8.c 2.0/sp1p5 -O1,p
+src/auto/func_020d94ec.c 2.0/sp1p5 -O1,p
+src/auto/func_020d9514.c 2.0/sp1p5 -O1,p
+src/auto/func_020d9534.c 2.0/sp1p5 -O1,p
+src/auto/func_020d9570.c 2.0/sp1p5 -O1,p
+src/auto/func_020d96dc.c 2.0/sp1p5 -O1,p
+src/auto/func_020d9708.c 2.0/sp1p5 -O1,p
+src/auto/func_020d9730.c 2.0/sp1p5 -O1,p
+src/auto/func_020d9744.c 2.0/sp1p5 -O1,p
+src/auto/func_020d97d0.c 2.0/sp1p5 -O1,p
+src/auto/func_020d99a8.c 2.0/sp1p5 -O1,p
+src/auto/func_020d99dc.c 2.0/sp1p5 -O1,p
+src/auto/func_020d9a0c.c 2.0/sp1p5 -O1,p
+src/auto/func_020d9a5c.c 2.0/sp1p5 -O1,p
+src/auto/func_020d9af4.c 2.0/sp1p5 -O1,p
+src/auto/func_020d9c18.c 2.0/sp1p5 -O1,p
+src/auto/func_020d9c54.c 2.0/sp1p5 -O1,p
+src/auto/func_020d9c88.c 2.0/sp1p5 -O1,p
+src/auto/func_020d9c9c.c 2.0/sp1p5 -O1,p
+src/auto/func_020d9d30.c 2.0/sp1p5 -O1,p
+src/auto/func_020d9fac.c 2.0/sp1p5 -O1,p
+src/auto/func_020d9fe0.c 2.0/sp1p5 -O1,p
+src/auto/func_020da004.c 2.0/sp1p5 -O1,p
+src/auto/func_020db278.c 2.0/sp1p5 -O1,p
+src/auto/func_020db2b4.c 2.0/sp1p5 -O1,p
+src/auto/func_020db2dc.c 2.0/sp1p5 -O1,p
+src/auto/func_020db8c0.c 2.0/sp1p5 -O1,p
+src/auto/func_020dc324.c 2.0/sp1p5 -O1,p
+src/auto/func_020dc350.c 2.0/sp1p5 -O1,p
+src/auto/func_020dc5bc.c 2.0/sp1p5 -O1,p
+src/auto/func_020dc638.c 2.0/sp1p5 -O1,p
+src/auto/func_020dc658.c 2.0/sp1p5 -O1,p
+src/auto/func_020dc82c.c 2.0/sp1p5 -O1,p
+src/auto/func_020dc848.c 2.0/sp1p5 -O1,p
+src/auto/func_020dce48.c 2.0/sp1p5 -O1,p
+src/auto/func_020dd13c.c 2.0/sp1p5 -O1,p
+src/auto/func_020dd1c8.c 2.0/sp1p5 -O1,p
+src/auto/func_020dd1e8.c 2.0/sp1p5 -O1,p
+src/auto/func_020dd5a0.c 2.0/sp1p5 -O1,p
+src/auto/func_020dd5bc.c 2.0/sp1p5 -O1,p
+src/auto/func_020ddb10.c 2.0/sp1p5 -O1,p
+src/auto/func_020ddb80.c 2.0/sp1p5 -O1,p
+src/auto/func_020ddf90.c 2.0/sp1p5 -O1,p
+src/auto/func_020ddfc4.c 2.0/sp1p5 -O1,p
+src/auto/func_020de000.c 2.0/sp1p5 -O1,p
+src/auto/func_020de028.c 2.0/sp1p5 -O1,p
+src/auto/func_020de03c.c 2.0/sp1p5 -O1,p
+src/auto/func_020de060.c 2.0/sp1p5 -O1,p
+src/auto/func_020de088.c 2.0/sp1p5 -O1,p
+src/auto/func_020de65c.c 2.0/sp1p5 -O1,p
+src/auto/func_020de690.c 2.0/sp1p5 -O1,p
+src/auto/func_020dee24.c 2.0/sp1p5 -O1,p
+src/auto/func_020e0628.c 2.0/sp1p5 -O1,p
+src/auto/func_020e0668.c 2.0/sp1p5 -O1,p
+src/auto/func_020e0688.c 2.0/sp1p5 -O1,p
+src/auto/func_020e0698.c 2.0/sp1p5 -O1,p
+src/auto/func_020e07f0.c 2.0/sp1p5 -O1,p
+src/auto/func_020e085c.c 2.0/sp1p5 -O1,p
+src/auto/func_020e0994.c 2.0/sp1p5 -O1,p
+src/auto/func_020e09c8.c 2.0/sp1p5 -O1,p
+src/auto/func_020e09f4.c 2.0/sp1p5 -O1,p
+src/auto/func_020e0a1c.c 2.0/sp1p5 -O1,p
+src/auto/func_020e0a3c.c 2.0/sp1p5 -O1,p
+src/auto/func_020e0a78.c 2.0/sp1p5 -O1,p
+src/auto/func_020e0aa4.c 2.0/sp1p5 -O1,p
+src/auto/func_020e0b38.c 2.0/sp1p5 -O1,p
+src/auto/func_020e0c84.c 2.0/sp1p5 -O1,p
+src/auto/func_020e0cb0.c 2.0/sp1p5 -O1,p
+src/auto/func_020e0dac.c 2.0/sp1p5 -O1,p
+src/auto/func_020e0de0.c 2.0/sp1p5 -O1,p
+src/auto/func_020e0e0c.c 2.0/sp1p5 -O1,p
+src/auto/func_020e0e34.c 2.0/sp1p5 -O1,p
+src/auto/func_020e0e54.c 2.0/sp1p5 -O1,p
+src/auto/func_020e0e90.c 2.0/sp1p5 -O1,p
+src/auto/func_020e0ebc.c 2.0/sp1p5 -O1,p
+src/auto/func_020e0f40.c 2.0/sp1p5 -O1,p
+src/auto/func_020e10d4.c 2.0/sp1p5 -O1,p
+src/auto/func_020e1100.c 2.0/sp1p5 -O1,p
+src/auto/func_020e11dc.c 2.0/sp1p5 -O1,p
+src/auto/func_020e1210.c 2.0/sp1p5 -O1,p
+src/auto/func_020e1234.c 2.0/sp1p5 -O1,p
+src/auto/func_020e1284.c 2.0/sp1p5 -O1,p
+src/auto/func_020e14a0.c 2.0/sp1p5 -O1,p
+src/auto/func_020e14e0.c 2.0/sp1p5 -O1,p
+src/auto/func_020e1508.c 2.0/sp1p5 -O1,p
+src/auto/func_020e1528.c 2.0/sp1p5 -O1,p
+src/auto/func_020e1564.c 2.0/sp1p5 -O1,p
+src/auto/func_020e1590.c 2.0/sp1p5 -O1,p
+src/auto/func_020e1624.c 2.0/sp1p5 -O1,p
+src/auto/func_020e1770.c 2.0/sp1p5 -O1,p
+src/auto/func_020e179c.c 2.0/sp1p5 -O1,p
+src/auto/func_020e1920.c 2.0/sp1p5 -O1,p
+src/auto/func_020e195c.c 2.0/sp1p5 -O1,p
+src/auto/func_020e1984.c 2.0/sp1p5 -O1,p
+src/auto/func_020e1ac4.c 2.0/sp1p5 -O1,p
+src/auto/func_020e1aec.c 2.0/sp1p5 -O1,p
+src/auto/func_020e1b18.c 2.0/sp1p5 -O1,p
+src/auto/func_020e1b88.c 2.0/sp1p5 -O1,p
+src/auto/func_020e1c54.c 2.0/sp1p5 -O1,p
+src/auto/func_020e1c80.c 2.0/sp1p5 -O1,p
+src/auto/func_020e22dc.c 2.0/sp1p5 -O4,s
+src/auto/func_020eb460.c 2.0/sp1p5 -O4,s
+src/auto/func_020eb684.c 2.0/sp1p5 -O4,s
+src/auto/func_020ebaa0.c 2.0/sp1p5 -O4,s
+src/auto/func_020ed0c0.c 2.0/sp1p5 -O4,s
+src/auto/func_020f7cb0.c 2.0/sp1p5 -O4,s
+src/auto/func_020f7d94.c 2.0/sp1p5 -O4,s
+src/auto/func_02104094.c 2.0/sp1p5 -O4,s
+src/auto/func_0211a324.c 2.0/sp1p5 -O2,p
+src/auto/func_0211c7c8.c 2.0/sp1p5 -O4,s
+src/auto/func_0211cf38.c 2.0/sp1p5 -O1,p
+src/auto/func_0211d670.c 2.0/sp1p5 -O1,p
+src/auto/func_0211d678.c 2.0/sp1p5 -O1,p
+src/auto/func_0211d9d4.c 2.0/sp1p5 -O1,p
+src/auto/func_0211dca0.c 2.0/sp1p5 -O1,p
+src/auto/func_0211df9c.c 2.0/sp1p5 -O1,p
+src/auto/func_0211dfc8.c 2.0/sp1p5 -O1,p
+src/auto/func_0211dfe8.c 2.0/sp1p5 -O1,p
+src/auto/func_0211e014.c 2.0/sp1p5 -O1,p
+src/auto/func_0211e01c.c 2.0/sp1p5 -O1,p
+src/auto/func_0211e66c.c 2.0/sp1p5 -O1,p
+src/auto/func_0211e720.c 2.0/sp1p5 -O1,p
+src/auto/func_0211e728.c 2.0/sp1p5 -O1,p
+src/auto/func_0211e734.c 2.0/sp1p5 -O1,p
+src/auto/func_0211ff64.c 2.0/sp1p5 -O4,s
+src/donor/func_020010dc.c 2.0/sp1p5
+src/donor/func_020010f8.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_02001170.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_02001190.c 2.0/sp1p5
+src/donor/func_020011f0.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_0200121c.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_0200125c.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_0200130c.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_0200189c.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_02001de4.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_020022c0.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_020023e4.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_02002b48.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_020033b0.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_02003418.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_0200368c.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_02003754.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_020037d4.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_0200391c.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_02006400.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_02006428.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_02006448.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_02006504.c 2.0/sp1p5
+src/donor/func_0200675c.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_02006818.c 2.0/sp1p5
+src/donor/func_02006924.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_02006aa8.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_02006b44.c 2.0/sp1p5
+src/donor/func_0200732c.c 2.0/sp1p5
+src/donor/func_020074ac.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_02007b78.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_02007c0c.c 2.0/sp1p5
+src/donor/func_02007c20.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_020081fc.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_02008304.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
+src/donor/func_0200967c.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_020096bc.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_02009704.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_02009d90.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_0200ad38.c 2.0/sp1p5
+src/donor/func_02033498.c 2.0/sp1p5
+src/donor/func_020455c0.c 2.0/sp1p5
+src/donor/func_0208c470.c 2.0/sp1p5
+src/donor/func_020b7770.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_020b77ac.c 2.0/sp1p5 -O4,s -lang c99 -ipa file -inline on,noauto
+src/donor/func_020b7830.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_020b7a04.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_020b82ec.c 2.0/sp1p5
+src/donor/func_020b8378.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_020b83d8.c 2.0/sp1p5 -flag no-opt_propagation
+src/donor/func_020b886c.c 2.0/sp1p5 -O2,p
+src/donor/func_020b89e0.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_020b8a64.c 2.0/sp1p5
+src/donor/func_020b8cd4.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_020b8e60.c 2.0/sp1p5
+src/donor/func_020b8fcc.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_020b905c.c 2.0/sp1p5
+src/donor/func_020b9b74.c 2.0/sp1p5
+src/donor/func_020b9bd0.c 2.0/sp1p5
+src/donor/func_020b9d60.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_020b9ea4.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_020b9ed0.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_020ba0c0.c 2.0/sp1p5
+src/donor/func_020ba2a4.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_020ba700.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_020ba7ac.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_020ba9c0.c 2.0/sp1p5
+src/donor/func_020bac68.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_020bade0.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_020baf10.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_020bb1ec.c 2.0/sp1p5 -flag no-opt_propagation
+src/donor/func_020bb270.c 2.0/sp1p5
+src/donor/func_020bb2c0.c 2.0/sp1p5
+src/donor/func_020bb404.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_020bb480.c 2.0/sp1p5
+src/donor/func_020bb508.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_020bb578.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_020bb5fc.c 2.0/sp1p5
+src/donor/func_020bb6bc.c 2.0/sp1p5
+src/donor/func_020bb714.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_020bc148.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_020bc390.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_020bc448.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_020bc6d8.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_020bc828.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_020bc928.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_020bce74.c 2.0/sp1p5
+src/donor/func_020bce94.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_020bcf3c.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_020bcfac.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_020bd02c.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_020bd354.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_020bd3a8.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_020bd3fc.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_020bd480.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_020bd4f4.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_020bd578.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_020bd5ec.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_020bd640.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_020bd694.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_020bd6e4.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_020bd724.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_020bd77c.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_020bd7e0.c 2.0/sp1p5
+src/donor/func_020bdd70.c 2.0/sp1p5
+src/donor/func_020bdecc.c 2.0/sp1p5
+src/donor/func_020bdf20.c 2.0/sp1p5
+src/donor/func_020bdf78.c 2.0/sp1p5 -flag no-opt_propagation
+src/donor/func_020bdfd0.c 2.0/sp1p5 -flag no-opt_propagation
+src/donor/func_020c39f4.c 2.0/sp1p5
+src/donor/func_020c3a74.c 2.0/sp1p5
+src/donor/func_020c3ae4.c 2.0/sp1p5
+src/donor/func_020c3b64.c 2.0/sp1p5
+src/donor/func_020c3d2c.c 2.0/sp1p5
+src/donor/func_020c3d94.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_020c3e38.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_020c43a8.c 2.0/sp1p5
+src/donor/func_020c45cc.c 2.0/sp1p5
+src/donor/func_020c4654.c 2.0/sp1p5
+src/donor/func_020c4728.c 2.0/sp1p5
+src/donor/func_020c4770.c 2.0/sp1p5
+src/donor/func_020c479c.c 2.0/sp1p5
+src/donor/func_020c47cc.c 2.0/sp1p5
+src/donor/func_020c47fc.c 2.0/sp1p5
+src/donor/func_020c49c0.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_020c4a44.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_020c4ad0.c 2.0/sp1p5
+src/donor/func_020c4cd8.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_020c4d84.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_020c50d0.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_020c5404.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_020c574c.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_020c575c.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_020c5790.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_020c5850.c 2.0/sp1p5
+src/donor/func_020c589c.c 2.0/sp1p5
+src/donor/func_020c59bc.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_020c5c14.c 2.0/sp1p5
+src/donor/func_020c5cac.c 2.0/sp1p5
+src/donor/func_020c5e30.c 2.0/sp1p5
+src/donor/func_020c603c.c 2.0/sp1p5
+src/donor/func_020c6050.c 2.0/sp1p5
+src/donor/func_020c61f0.c 2.0/sp1p5
+src/donor/func_020c6204.c 2.0/sp1p5
+src/donor/func_020c6218.c 2.0/sp1p5
+src/donor/func_020c622c.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_020c623c.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_020c6378.c 2.0/sp1p5
+src/donor/func_020c6a94.c 2.0/sp1p5
+src/donor/func_020c6aa8.c 2.0/sp1p5
+src/donor/func_020c6abc.c 2.0/sp1p5
+src/donor/func_020c6ad4.c 2.0/sp1p5
+src/donor/func_020c6ae8.c 2.0/sp1p5
+src/donor/func_020c6b00.c 2.0/sp1p5
+src/donor/func_020c6b0c.c 2.0/sp1p5
+src/donor/func_020c6d58.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_020c6ee4.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_020c6ef4.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_020c6f0c.c 2.0/sp1p5
+src/donor/func_020c700c.c 2.0/sp1p5
+src/donor/func_020c7058.c 2.0/sp1p5 -flag no-opt_propagation
+src/donor/func_020c7104.c 2.0/sp1p5
+src/donor/func_020c7bf0.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_020c7d14.c 2.0/sp1p5
+src/donor/func_020c7dec.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_020c7e90.c 2.0/sp1p5
+src/donor/func_020c7eb0.c 2.0/sp1p5
+src/donor/func_020c7ef8.c 2.0/sp1p5
+src/donor/func_020c7f18.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_020c7f64.c 2.0/sp1p5
+src/donor/func_020c7f84.c 2.0/sp1p5
+src/donor/func_020c7fa4.c 2.0/sp1p5
+src/donor/func_020c8648.c 2.0/sp1p5
+src/donor/func_020c87d0.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_020c8810.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_020c8860.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_020c8890.c 2.0/sp1p5
+src/donor/func_020c8964.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_020c89e0.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_020c8a50.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_020c8b1c.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_020c8bfc.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_020c8c1c.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_020c8e08.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_020c94a0.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_02130d34.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_02130ee0.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_021338d0.c 2.0/sp1p5
+src/donor/func_02134d48.c 2.0/sp1p5
+src/donor/func_02134dac.c 2.0/sp1p5
+src/donor/func_02134e10.c 2.0/sp1p5
+src/donor/func_02134e74.c 2.0/sp1p5
+src/donor/func_02134ed8.c 2.0/sp1p5
+src/donor/func_02134f3c.c 2.0/sp1p5
+src/donor/func_02134fa0.c 2.0/sp1p5
+src/donor/func_02135004.c 2.0/sp1p5
+src/donor/func_02135180.c 2.0/sp1p5
+src/auto/func_020bc114.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/auto/func_020c44ac.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/auto/func_020c46e0.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto

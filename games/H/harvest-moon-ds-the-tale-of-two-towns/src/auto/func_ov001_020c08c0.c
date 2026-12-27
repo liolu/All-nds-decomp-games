@@ -1,0 +1,17 @@
+/* compiler: dsi/1.2 */
+#include "m2c.h"
+
+extern s32 data_0204fcb8;
+extern M2C_UNK data_ov001_0215f848;
+extern M2C_UNK data_ov001_02171738;
+
+void func_ov001_020c08c0(void) {
+    s32 var_r1;
+
+    if ((s32) data_0204fcb8 >= (s32) M2C_FIELD(M2C_FIELD(&data_ov001_02171738, void **, 0x18), u16 *, 2)) {
+        var_r1 = 0x9FD;
+    } else {
+        var_r1 = 0x9FE;
+    }
+    M2C_FIELD(&data_ov001_0215f848, s32 *, 8) = var_r1;
+}

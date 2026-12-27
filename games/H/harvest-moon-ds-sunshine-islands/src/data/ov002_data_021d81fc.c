@@ -1,0 +1,5 @@
+/* compiler: 2.0/sp1p5 */
+#include "m2c.h"
+
+char data_ov002_021d81fc[4] = "sun";
+char data_ov002_021d8200[8] = "kusaC";

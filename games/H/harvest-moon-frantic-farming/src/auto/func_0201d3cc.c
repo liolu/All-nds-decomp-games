@@ -1,0 +1,13 @@
+#include "m2c.h"
+
+M2C_UNK func_0202e29c();                     /* extern */
+M2C_UNK func_0202e458();                         /* extern */
+s32 func_0202e4c4();                                /* extern */
+
+void func_0201d3cc(void) {
+    s32 temp_r4;
+
+    temp_r4 = func_0202e4c4();
+    func_0202e29c(1);
+    func_0202e458(temp_r4);
+}

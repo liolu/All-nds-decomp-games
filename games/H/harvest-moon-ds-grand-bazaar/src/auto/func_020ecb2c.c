@@ -1,0 +1,13 @@
+#include "m2c.h"
+
+extern M2C_UNK data_0227e36c;
+
+s32 func_020ecb2c(s32 arg0) {
+    if (((s32) (*(u16 *) 0x027FFFA8 & 0x8000) >> 0xF) != 0) {
+        return 0;
+    }
+    if (arg0 == (arg0 & M2C_FIELD(M2C_FIELD(&data_0227e36c, void **, 4), u16 *, 0x34))) {
+        return 1;
+    }
+    return 0;
+}

@@ -1,0 +1,4 @@
+/* compiler: 2.0/sp1p5 */
+#include "m2c.h"
+
+char data_ov002_0219f600[40] = "rom/pics/console/bin/equip_circle.NCBR";

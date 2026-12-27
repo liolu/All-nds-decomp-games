@@ -1,0 +1,4 @@
+/* compiler: 2.0/sp1p5 */
+#include "m2c.h"
+
+char data_020d2e54[36] = "rom/console/SubItemDetail_Spa.bin";

@@ -1,0 +1,46 @@
+/* compiler: 2.0/sp1p5  */
+/* func_02143e50 from harvest-moon-ds/src/auto/func_02143e50.c (same code in another game of this workspace), reused by
+ * tools/donor_match.py */
+typedef signed char s8;
+typedef long s32;
+typedef s32 M2C_UNK;
+extern M2C_UNK func_0201a9b0(void *);
+extern s32 func_0201c04c();
+extern M2C_UNK func_0201c060(s32);
+extern s32 func_0201e670(void *, s32);
+extern void *func_0201f24c(s32);
+void func_0201f460(void *arg0) {
+    s32 temp_r4;
+    s32 temp_r5;
+    s32 var_r0;
+    void *var_r6;
+
+    var_r6  = arg0;
+    temp_r4 = (*(volatile s32 *) ((s8 *) (var_r6) + (8)));
+    if (var_r6 == ((void *) 0)) {
+        return;
+    }
+loop_3:
+    temp_r5                                       = func_0201c04c();
+    (*(volatile s32 *) ((s8 *) (var_r6) + (0xC))) = (s32) ((*(volatile s32 *) ((s8 *) (var_r6) + (0xC))) | 0x40);
+    if ((*(volatile s32 *) ((s8 *) (var_r6) + (0xC))) & 4) {
+        var_r0 = 1;
+    } else {
+        var_r0 = 0;
+    }
+    if (var_r0 != 0) {
+        func_0201a9b0(var_r6 + 0x18);
+        func_0201c060(temp_r5);
+        return;
+    }
+    (*(volatile s32 *) ((s8 *) (var_r6) + (0xC))) = (s32) ((*(volatile s32 *) ((s8 *) (var_r6) + (0xC))) | 8);
+    func_0201c060(temp_r5);
+    if (func_0201e670(var_r6, (*(volatile s32 *) ((s8 *) (var_r6) + (0x10)))) == 6) {
+        return;
+    }
+    var_r6 = func_0201f24c(temp_r4);
+    if (var_r6 == ((void *) 0)) {
+        return;
+    }
+    goto loop_3;
+}
