@@ -5012,7 +5012,7 @@ func_02084318 kind:function(arm,size=0x1c) addr:0x02084318
 @EX@02067c68 kind:data(word[3]) addr:0x02088b6c
 @EX@02067cc8 kind:data(word[3]) addr:0x02088b78
 @EX@02067dc8 kind:data(word[3]) addr:0x02088b84
-@EX@02067f80 kind:data(word[3]) addr:0x02088b90
+@EX@02067f80 kind:data(word[3]) addr:0x02088b90 local
 @EX@020681e8 kind:data(word[3]) addr:0x02088b9c
 @EX@02068350 kind:data(word[3]) addr:0x02088ba8
 @EX@0206836c kind:data(word[3]) addr:0x02088bb4

@@ -10688,10 +10688,6 @@ src/auto/func_020658c8.c:
     complete
     .text       start:0x020658c8 end:0x020658e4
 
-src/auto/func_02067f80.c:
-    complete
-    .text       start:0x02067f80 end:0x020681e8
-
 src/auto/func_0207c13c.c:
     complete
     .text       start:0x0207c13c end:0x0207c424
@@ -12728,10 +12724,6 @@ src/auto/func_02020ef4.c:
     complete
     .text       start:0x02020ef4 end:0x02020f90
 
-src/auto/func_02020fdc.c:
-    complete
-    .text       start:0x02020fdc end:0x02021058
-
 src/auto/func_02021188.c:
     complete
     .text       start:0x02021188 end:0x020211d0
@@ -12807,10 +12799,6 @@ src/auto/func_02023b74.c:
 src/auto/func_02023c1c.c:
     complete
     .text       start:0x02023c1c end:0x02023c88
-
-src/auto/func_020240a0.c:
-    complete
-    .text       start:0x020240a0 end:0x020242c4
 
 src/auto/func_02024410.c:
     complete
@@ -15682,3 +15670,16 @@ src/auto/func_02061adc.cpp:
     complete
     .text       start:0x02061adc end:0x02061ba0
     .exceptix   start:0x02088494 end:0x020884a0
+
+src/auto/func_02020fdc.c:
+    complete
+    .text       start:0x02020fdc end:0x02021058
+
+src/auto/func_020240a0.c:
+    complete
+    .text       start:0x020240a0 end:0x020242c4
+
+src/auto/func_02067f80.cpp:
+    complete
+    .text       start:0x02067f80 end:0x020681e8
+    .exceptix   start:0x02088b90 end:0x02088b9c
