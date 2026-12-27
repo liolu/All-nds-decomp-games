@@ -1266,7 +1266,7 @@ __rethrow kind:function(arm,size=0x4c) addr:0x02032294
 _ExitProcess kind:function(arm,size=0xc) addr:0x020322e0
 data_020322ec kind:data(any) addr:0x020322ec
 data_020322f4 kind:data(any) addr:0x020322f4
-data_020322fc kind:data(any) addr:0x020322fc
+data_020322fc kind:data(byte[5]) addr:0x020322fc
 data_02032304 kind:data(any) addr:0x02032304
 data_0203230c kind:data(any) addr:0x0203230c
 data_02032314 kind:data(any) addr:0x02032314
@@ -1278,11 +1278,11 @@ data_02032344 kind:data(any) addr:0x02032344
 data_02032358 kind:data(any) addr:0x02032358
 data_02032360 kind:data(any) addr:0x02032360
 data_02032368 kind:data(any) addr:0x02032368
-data_02032380 kind:data(any) addr:0x02032380
+data_02032380 kind:data(byte[21]) addr:0x02032380
 data_02032398 kind:data(any) addr:0x02032398
 data_020323ac kind:data(any) addr:0x020323ac
 data_020323c0 kind:data(any) addr:0x020323c0
-data_020323d4 kind:data(any) addr:0x020323d4
+data_020323d4 kind:data(byte[37]) addr:0x020323d4
 data_020323fc kind:data(any) addr:0x020323fc
 data_02032410 kind:data(word[3]) addr:0x02032410
 data_0203241c kind:data(word[3]) addr:0x0203241c

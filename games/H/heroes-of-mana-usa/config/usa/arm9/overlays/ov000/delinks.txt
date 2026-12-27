@@ -986,17 +986,17 @@ src/auto/func_ov000_02046334.cpp:
 src/auto/UpDateParamVSByParent.c:
     complete
     .text       start:0x02043e30 end:0x02043fb4
-    .data       start:0x0205052c end:0x02050544
+    .data       start:0x0205052c end:0x02050542
 
 src/auto/DeleteFrameMes.c:
     complete
     .text       start:0x0204ae88 end:0x0204afb4
-    .data       start:0x02051220 end:0x02051230
+    .data       start:0x02051220 end:0x0205122f
 
 src/auto/FaceSetInMessage.c:
     complete
     .text       start:0x0204e870 end:0x0204ec54
-    .data       start:0x02051428 end:0x0205143c
+    .data       start:0x02051428 end:0x02051439
 
 src/auto/GetCompressDataForRetry.c:
     complete
@@ -1011,17 +1011,17 @@ src/auto/GetSaveGameData.c:
 src/auto/GetUncompressDataForRetry.c:
     complete
     .text       start:0x02048edc end:0x02049440
-    .data       start:0x02050a2c end:0x02050a48
+    .data       start:0x02050a2c end:0x02050a46
 
 src/auto/MessageRectChange.c:
     complete
     .text       start:0x0204b878 end:0x0204ba74
-    .data       start:0x02051280 end:0x02051294
+    .data       start:0x02051280 end:0x02051292
 
 src/auto/MessageRectChangeForInShip.c:
     complete
     .text       start:0x0204b67c end:0x0204b878
-    .data       start:0x02051264 end:0x02051280
+    .data       start:0x02051264 end:0x0205127f
 
 src/auto/StringToChrData.c:
     complete
@@ -1031,9 +1031,41 @@ src/auto/StringToChrData.c:
 src/auto/SyncPutMessageOneCharONE.c:
     complete
     .text       start:0x0204bb50 end:0x0204c864
-    .data       start:0x020512ac end:0x020512c8
+    .data       start:0x020512ac end:0x020512c5
 
 src/auto/MessageCodeControl.c:
     complete
     .text       start:0x0204efe4 end:0x0204fc1c
-    .data       start:0x02051498 end:0x020514ac
+    .data       start:0x02051498 end:0x020514ab
+
+src/data/ov000_pad_02050542.c:
+    complete
+    .data       start:0x02050542 end:0x02050544
+
+src/data/ov000_pad_0205122f.c:
+    complete
+    .data       start:0x0205122f end:0x02051230
+
+src/data/ov000_pad_02051439.c:
+    complete
+    .data       start:0x02051439 end:0x0205143c
+
+src/data/ov000_pad_02050a46.c:
+    complete
+    .data       start:0x02050a46 end:0x02050a48
+
+src/data/ov000_pad_02051292.c:
+    complete
+    .data       start:0x02051292 end:0x02051294
+
+src/data/ov000_pad_0205127f.c:
+    complete
+    .data       start:0x0205127f end:0x02051280
+
+src/data/ov000_pad_020512c5.c:
+    complete
+    .data       start:0x020512c5 end:0x020512c8
+
+src/data/ov000_pad_020514ab.c:
+    complete
+    .data       start:0x020514ab end:0x020514ac

@@ -5047,7 +5047,7 @@ src/auto/func_0202f64c.cpp:
 src/auto/func_0202bb24.cpp:
     complete
     .text       start:0x0202bb24 end:0x0202bb64
-    .exception  start:0x0202fd30 end:0x0202fd44
+    .exception  start:0x0202fd30 end:0x0202fd41
     .exceptix   start:0x02030184 end:0x02030190
 
 src/auto/func_0202f538.cpp:
@@ -5059,7 +5059,7 @@ src/auto/func_0202f538.cpp:
 src/auto/func_0202f6fc.cpp:
     complete
     .text       start:0x0202f6fc end:0x0202f78c
-    .exception  start:0x0202fdf4 end:0x0202fe1c
+    .exception  start:0x0202fdf4 end:0x0202fe19
     .exceptix   start:0x020302e0 end:0x020302ec
 
 src/auto/func_0202f78c.cpp:
@@ -5071,9 +5071,9 @@ src/auto/func_0202f78c.cpp:
 src/auto/func_0202f470.cpp:
     complete
     .text       start:0x0202f470 end:0x0202f49c
-    .exception  start:0x0202fda0 end:0x0202fdb8
+    .exception  start:0x0202fda0 end:0x0202fdb5
     .exceptix   start:0x02030280 end:0x0203028c
-    .data       start:0x020364ac end:0x020364c0
+    .data       start:0x020364ac end:0x020364bd
 
 src/auto/func_0200273c.c:
     complete
@@ -5094,7 +5094,7 @@ src/auto/func_020274d4.c:
 src/auto/__strtold.c:
     complete
     .text       start:0x02024f7c end:0x020261c8
-    .exception  start:0x0202fd08 end:0x0202fd10
+    .exception  start:0x0202fd08 end:0x0202fd0d
     .rodata     start:0x0203553c end:0x0203554c
     .exceptix   start:0x0202ffa4 end:0x0202ffb0
 
@@ -5291,3 +5291,23 @@ src/auto/func_0202efe8.cpp:
 src/auto/__unexpected.cpp:
     complete
     .text       start:0x0202ef3c end:0x0202efe4
+
+src/data/main_pad_0202fd41.c:
+    complete
+    .exception  start:0x0202fd41 end:0x0202fd44
+
+src/data/main_pad_0202fe19.c:
+    complete
+    .exception  start:0x0202fe19 end:0x0202fe1c
+
+src/data/main_pad_0202fdb5.c:
+    complete
+    .exception  start:0x0202fdb5 end:0x0202fdb8
+
+src/data/main_pad_020364bd.c:
+    complete
+    .data       start:0x020364bd end:0x020364c0
+
+src/data/main_pad_0202fd0d.c:
+    complete
+    .exception  start:0x0202fd0d end:0x0202fd10

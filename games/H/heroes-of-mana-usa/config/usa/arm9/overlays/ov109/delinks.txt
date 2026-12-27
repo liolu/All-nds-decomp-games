@@ -806,9 +806,17 @@ src/auto/LeaveTouchPanelActionInShip.c:
 src/auto/forShipHPbarMake.c:
     complete
     .text       start:0x020e4b90 end:0x020e4d14
-    .data       start:0x020e9dc0 end:0x020e9dd4
+    .data       start:0x020e9dc0 end:0x020e9dd1
 
 src/auto/PutMakingGage.c:
     complete
     .text       start:0x020e6cbc end:0x020e6fa0
-    .data       start:0x020ea03c end:0x020ea04c
+    .data       start:0x020ea03c end:0x020ea04a
+
+src/data/ov109_pad_020e9dd1.c:
+    complete
+    .data       start:0x020e9dd1 end:0x020e9dd4
+
+src/data/ov109_pad_020ea04a.c:
+    complete
+    .data       start:0x020ea04a end:0x020ea04c

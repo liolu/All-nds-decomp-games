@@ -4051,7 +4051,7 @@ src/auto/func_02031b5c.cpp:
 src/auto/func_02031d20.cpp:
     complete
     .text       start:0x02031d20 end:0x02031db0
-    .exception  start:0x020323d4 end:0x020323fc
+    .exception  start:0x020323d4 end:0x020323f9
     .exceptix   start:0x02032830 end:0x0203283c
 
 src/auto/func_02031db0.cpp:
@@ -4063,9 +4063,9 @@ src/auto/func_02031db0.cpp:
 src/auto/func_02031a94.cpp:
     complete
     .text       start:0x02031a94 end:0x02031ac0
-    .exception  start:0x02032380 end:0x02032398
+    .exception  start:0x02032380 end:0x02032395
     .exceptix   start:0x020327d0 end:0x020327dc
-    .data       start:0x02038284 end:0x02038298
+    .data       start:0x02038284 end:0x02038295
 
 src/auto/func_0200273c.c:
     complete
@@ -4086,7 +4086,7 @@ src/auto/func_02029d50.c:
 src/auto/__strtold.c:
     complete
     .text       start:0x020277f8 end:0x02028a44
-    .exception  start:0x020322fc end:0x02032304
+    .exception  start:0x020322fc end:0x02032301
     .rodata     start:0x02037380 end:0x02037390
     .exceptix   start:0x02032584 end:0x02032590
 
@@ -5631,3 +5631,19 @@ src/donor/func_02022f6c.c:
 src/auto/MBi_ReadyBeaconSendStatus.c:
     complete
     .text       start:0x0201f7d8 end:0x0201f884
+
+src/data/main_pad_020323f9.c:
+    complete
+    .exception  start:0x020323f9 end:0x020323fc
+
+src/data/main_pad_02032395.c:
+    complete
+    .exception  start:0x02032395 end:0x02032398
+
+src/data/main_pad_02038295.c:
+    complete
+    .data       start:0x02038295 end:0x02038298
+
+src/data/main_pad_02032301.c:
+    complete
+    .exception  start:0x02032301 end:0x02032304
