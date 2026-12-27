@@ -1,0 +1,6 @@
+/* compiler: 2.0/sp1p5 */
+#include "m2c.h"
+
+extern u8 data_02167420[];
+
+const u32 data_0216755c[3] = {0x00000006, 0x00000030, (u32) &data_02167420};

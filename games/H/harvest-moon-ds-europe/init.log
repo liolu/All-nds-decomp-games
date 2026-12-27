@@ -1,0 +1,8 @@
+[INFO ] Loading ROM from extract/eu/config.yaml
+[INFO ] Function at 0x0211a5b8 was adjusted to include pre-code constant pool at 0x0211a1b4
+[INFO ] Function at 0x0211b5e4 was adjusted to include pre-code constant pool at 0x0211b568
+[INFO ] Function at 0x0211d790 was adjusted to include pre-code constant pool at 0x0211d784
+[INFO ] Function at 0x0211e294 was adjusted to include pre-code constant pool at 0x0211d788
+[WARN ] Local function call from 0x02141610 in ARM9 main to 0x021459f8 goes to middle of function 'func_021459ec' at 0x021459ec, adding an external label symbol
+[WARN ] Local function call from 0x02143668 in ARM9 main to 0x021459f8 goes to middle of function 'func_021459ec' at 0x021459ec, adding an external label symbol
+[WARN ] Local function call from 0x02145a1c in ARM9 main to 0x02145c48 goes to middle of function 'func_02145c40' at 0x02145c40, adding an external label symbol

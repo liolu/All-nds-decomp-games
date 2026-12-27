@@ -1,0 +1,33 @@
+#include "engine.h"
+#include "m2c.h"
+
+M2C_UNK func_020722c0(M2C_UNK, M2C_UNK);
+u16 func_020722e4(s32, s32);
+s32 func_020a876c(s16 *);
+void func_02125eac(M2C_UNK, M2C_UNK, s32, u32, u8);
+
+s32 func_02071ef4(s32 arg0, s32 arg1) {
+    s16 *temp_r5;
+    s32 temp_r6;
+    s32 var_r1;
+    s32 var_r1_2;
+
+    temp_r5 = arg0 + 0x45A4 + (arg1 * 8);
+    if ((M2C_FIELD(temp_r5, u8 *, 4) != 0) && (func_020a876c(temp_r5) == 0)) {
+        if (M2C_FIELD(temp_r5, u8 *, 6) == 0) {
+            var_r1 = 1;
+        } else {
+            var_r1 = 0;
+        }
+        temp_r6 = func_020722c0(arg1, var_r1);
+        if (M2C_FIELD(temp_r5, u8 *, 6) == 0) {
+            var_r1_2 = 1;
+        } else {
+            var_r1_2 = 0;
+        }
+        func_02125eac((s32) M2C_FIELD(temp_r5, s16 *, 0), (s32) M2C_FIELD(temp_r5, s8 *, 2), temp_r6,
+                      (u32) func_020722e4(arg1, var_r1_2), 0U);
+        return 1;
+    }
+    return 0;
+}

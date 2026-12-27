@@ -1,0 +1,29 @@
+/* compiler: 2.0/sp1p5 */
+#include "m2c.h"
+
+extern u8 data_0215ac40[];
+extern u8 data_0215ac48[];
+extern u8 data_0215ac58[];
+extern u8 data_0215ac60[];
+extern u8 data_0215ac68[];
+extern u8 data_0215ac70[];
+extern u8 data_0215ac78[];
+
+const u32 data_0215ad58[18] = {0x00700510, 0xFFFF0004, 0x007004D0, 0xFFFF0004, 0x008804D0, 0xFFFF0004,
+                               0x00880490, 0xFFFF0004, 0x00A80490, 0xFFFF0004, 0x00A80400, 0xFFFF0004,
+                               0x00C00400, 0xFFFF0004, 0x00C00360, 0xFFFF0004, 0x02600360, 0xFFFF0004};
+const u32 data_0215ada0[21] = {0x00000006, 0x0000002B, (u32) &data_0215ac70, 0x00050009, 0x00000006, (u32) &data_0215ac78,
+                               0xFFFFFFFF, 0x00000008, (u32) &data_0215ac60, 0xFFFFFFFF, 0xFFFFFFFF, (u32) &data_0215ac40,
+                               0x00050012, 0x00000008, (u32) &data_0215ac68, 0xFFFFFFFF, 0x00000006, (u32) &data_0215ac48,
+                               0xFFFFFFFF, 0x0000002B, (u32) &data_0215ac58};
+const u32 data_0215adf4[40] = {0x0000035C, 0xFFFF0004, 0x0038035C, 0xFFFF0004, 0x00380370, 0xFFFF0004, 0x00880370, 0xFFFF0004,
+                               0x00880360, 0xFFFF0004, 0x00A80360, 0xFFFF0004, 0x00A80350, 0xFFFF0004, 0x00B00350, 0xFFFF0004,
+                               0x00B00338, 0xFFFF0004, 0x01280338, 0xFFFF0004, 0x01280348, 0xFFFF0004, 0x01900348, 0xFFFF0004,
+                               0x01900330, 0xFFFF0004, 0x01E80330, 0xFFFF0004, 0x01E80340, 0xFFFF0004, 0x01F00340, 0xFFFF0004,
+                               0x01F003D8, 0xFFFF0004, 0x020003D8, 0xFFFF0004, 0x02000430, 0xFFFF0004, 0x01880430, 0xFFFF0004};
+const u32 data_0215ae94[42] = {0x01880430, 0xFFFF0004, 0x02000430, 0xFFFF0004, 0x020003D8, 0xFFFF0004, 0x01F003D8,
+                               0xFFFF0004, 0x01F00340, 0xFFFF0004, 0x01E80340, 0xFFFF0004, 0x01E80330, 0xFFFF0004,
+                               0x01900330, 0xFFFF0004, 0x01900348, 0xFFFF0004, 0x01280348, 0xFFFF0004, 0x01280338,
+                               0xFFFF0004, 0x00B00338, 0xFFFF0004, 0x00B00350, 0xFFFF0004, 0x00A80350, 0xFFFF0004,
+                               0x00A80360, 0xFFFF0004, 0x00880360, 0xFFFF0004, 0x00880370, 0xFFFF0004, 0x00380370,
+                               0xFFFF0004, 0x00380370, 0xFFFF0004, 0x0038035C, 0xFFFF0004, 0x0000035C, 0xFFFF0004};
