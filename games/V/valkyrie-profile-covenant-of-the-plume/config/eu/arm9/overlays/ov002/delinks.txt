@@ -2778,3 +2778,11 @@ src/auto/func_ov002_020db5fc.c:
 src/auto/func_ov002_020d37a0.cpp:
     complete
     .text       start:0x020d37a0 end:0x020d3e78
+
+src/auto/func_ov002_020ce1fc.c:
+    complete
+    .text       start:0x020ce1fc end:0x020ce518
+
+src/auto/func_ov002_020d1f78.cpp:
+    complete
+    .text       start:0x020d1f78 end:0x020d2108
