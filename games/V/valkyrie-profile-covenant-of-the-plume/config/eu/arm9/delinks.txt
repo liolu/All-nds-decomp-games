@@ -15529,3 +15529,11 @@ src/auto/func_0206b0c0.c:
 src/auto/func_02074d68.cpp:
     complete
     .text       start:0x02074d68 end:0x02074e6c
+
+src/auto/func_020784e8.c:
+    complete
+    .text       start:0x020784e8 end:0x020785e0
+
+src/auto/func_02079fb0.c:
+    complete
+    .text       start:0x02079fb0 end:0x0207a0c8
