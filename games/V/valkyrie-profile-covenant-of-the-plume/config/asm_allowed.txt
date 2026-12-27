@@ -265,6 +265,7 @@ func_ov007_020cbcb4  Mobiclip video decoder, position-independent module copied 
 func_ov007_020cbcdc  Mobiclip video decoder, position-independent module copied to RAM by func_ov007_020c1b70: overwrites r4 r5 r6 r7 r8 r9 r10 r11 without saving
 func_ov007_020cbed4  Mobiclip video decoder, position-independent module copied to RAM by func_ov007_020c1b70: overwrites r4 r5 r6 r7 r8 r9 r10 r11 without saving
 func_ov007_020cc080  Mobiclip video decoder, position-independent module copied to RAM by func_ov007_020c1b70: overwrites r4 r5 r6 r7 r8 r9 r10 r11 without saving
+func_ov007_020cc1a0  Mobiclip video decoder, position-independent module copied to RAM by func_ov007_020c1b70: overwrites r4 r5 r6 r7 r8 r9 without saving, pops r10 r11 ip pushed by another routine
 func_ov007_020cc24c  Mobiclip video decoder, position-independent module copied to RAM by func_ov007_020c1b70: overwrites r4 r5 r6 r7 r8 r9 r10 r11 without saving
 func_ov007_020cc320  Mobiclip video decoder, position-independent module copied to RAM by func_ov007_020c1b70: overwrites r4 r5 r6 r7 r8 r9 r10 r11 without saving
 func_ov007_020cc624  Mobiclip video decoder, position-independent module copied to RAM by func_ov007_020c1b70: receives values in r4, overwrites r4 r5 r6 r7 r8 r9 r10 r11 without saving, returns by mov pc, lr, tables reached from pc

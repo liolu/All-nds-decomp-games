@@ -1,4 +1,4 @@
-/* compiler: 2.0/sp2p2 -flag no-opt_propagation -Cpp_exceptions on */
+/* compiler: 2.0/sp2p2 -Cpp_exceptions on */
 /* thunkobj: keep func_ov009_020c6298 */
 #include "m2c.h"
 
@@ -33,13 +33,12 @@ static inline void Sprite_SetPos(Sprite *self, int x, int y) {
     self->y        = y;
 }
 
-static inline int FxMul(int a, int b) {
-    return (int) (((s64) a * b + 0x800) >> 12);
+static inline s64 FxMul64(s64 a, s64 b) {
+    return (a * b + 0x800) >> 12;
 }
 
 extern "C" void func_ov009_020c6298(Sprite *self) {
-    int rate;
-    int x;
+    int offset;
 
     if (self->isIdle()) {
         return;
@@ -56,9 +55,9 @@ extern "C" void func_ov009_020c6298(Sprite *self) {
             self->state = 3;
         case 3:
             self->timer += data_020b8258;
-            rate = func_02000e44(self->timer << 12, self->duration << 12);
-            x    = FxMul(0x1000 - rate, 0x20000);
-            Sprite_SetPos(self, 0x100000 + x, self->y);
+            offset = func_02000e44(self->timer << 12, self->duration << 12);
+            offset = FxMul64(0x1000 - offset, 0x20000);
+            Sprite_SetPos(self, 0x100000 + offset, self->y);
             if (self->timer >= self->duration) {
                 Sprite_SetPos(self, 0x100000, 0xC0000);
                 self->flags &= ~1;
@@ -73,9 +72,9 @@ extern "C" void func_ov009_020c6298(Sprite *self) {
             self->state = 5;
         case 5:
             self->timer += data_020b8258;
-            rate = func_02000e44(self->timer << 12, self->duration << 12);
-            x    = FxMul(rate, 0x20000);
-            Sprite_SetPos(self, 0x100000 + x, self->y);
+            offset = func_02000e44(self->timer << 12, self->duration << 12);
+            offset = FxMul64(offset, 0x20000);
+            Sprite_SetPos(self, 0x100000 + offset, self->y);
             if (self->timer >= self->duration) {
                 Sprite_SetPos(self, 0x120000, 0xC0000);
                 self->flags |= 1;

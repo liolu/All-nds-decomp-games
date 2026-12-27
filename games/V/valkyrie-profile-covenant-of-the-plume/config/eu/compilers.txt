@@ -68,7 +68,6 @@ src/auto/func_0200332c.c 1.2/sp2p3
 src/auto/func_0200a300.c 2.0/sp1p5 -flag no-opt_common_subs
 src/auto/func_0200f3d4.c dsi/1.1
 src/auto/func_02021154.c 2.0/sp1p5 -flag opt_repositioncode
-src/auto/func_020242c4.c 1.2/sp2p3 -flag no-opt_common_subs
 src/auto/func_02026570.c 1.2/sp2p3
 src/auto/func_02028644.c dsi/1.1
 src/auto/func_020286a4.c dsi/1.1
@@ -92,7 +91,6 @@ src/auto/func_02009e30.c dsi/1.1
 src/auto/func_0200a240.c 2.0/sp1p5 -flag no-opt_common_subs
 src/auto/func_0200c218.c 2.0/sp1p5 -O2,p
 src/auto/func_0201fe4c.c 2.0/sp1p5 -pid
-src/auto/func_02022fb4.c 2.0/sp1p5 -O4,s
 src/auto/func_0203da78.c 2.0/sp1p5 -flag no-opt_arithtransformation
 src/auto/func_02065f2c.c 1.2/sp3
 src/auto/func_02067304.c 1.2/sp3
@@ -516,8 +514,6 @@ src/auto/func_020018c8.c 2.0/sp2p2
 src/auto/func_02002640.c 2.0/sp2p2
 src/auto/func_0201a8ac.c 2.0/sp2p2
 src/auto/func_0201a98c.c 2.0/sp2p2
-src/auto/func_02023978.c 2.0/sp2p2
-src/auto/func_02023fc4.c 2.0/sp2p2
 src/auto/func_02025028.c 2.0/sp2p2
 src/auto/func_020250bc.c 2.0/sp2p2
 src/auto/func_02025138.c 2.0/sp2p2
@@ -672,8 +668,6 @@ src/auto/func_02002b24.c 2.0/sp2p2
 src/auto/func_02002b78.c 2.0/sp2p2
 src/auto/func_0201e1f8.c 2.0/sp2p2
 src/auto/func_0201e284.c 2.0/sp2p2
-src/auto/func_020230c8.c 2.0/sp2p2
-src/auto/func_02023338.c 2.0/sp2p2
 src/auto/func_0202f87c.cpp 2.0/sp2p2
 src/auto/func_02030ebc.c 2.0/sp2p2
 src/auto/func_02030fe4.c 2.0/sp2p2
@@ -808,9 +802,6 @@ src/auto/func_ov008_020d036c.cpp 2.0/sp2p2
 src/auto/func_ov009_020c713c.c 2.0/sp2p2
 src/auto/func_ov009_020c7198.c 2.0/sp2p2
 src/auto/func_ov009_020c745c.c 2.0/sp2p2
-src/auto/func_0202314c.c 2.0/sp2p2
-src/auto/func_0202381c.c 2.0/sp2p2
-src/auto/func_02024314.c 2.0/sp2p2
 src/auto/func_020246a4.c 2.0/sp2p2
 src/auto/func_02024eec.c 2.0/sp2p2 -flag no-opt_strength_reduction
 src/auto/func_02025320.c 2.0/sp2p2
@@ -1131,14 +1122,6 @@ src/auto/func_02022384.c 2.0/sp1p5
 src/auto/func_020224b0.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
 src/auto/func_02022634.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
 src/auto/func_02022b9c.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
-src/auto/func_02022dd0.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
-src/auto/func_02022e70.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
-src/auto/func_020233cc.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
-src/auto/func_02023a4c.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
-src/auto/func_02023b74.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
-src/auto/func_02023c1c.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
-src/auto/func_02024410.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
-src/auto/func_02024564.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
 src/auto/func_02024804.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
 src/auto/func_02024ab0.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
 src/auto/func_02024ffc.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
@@ -2052,7 +2035,6 @@ src/auto/func_ov009_020c1264.c 2.0/sp2p2
 src/auto/func_ov009_020c49ac.c 2.0/sp2p2
 src/auto/func_ov009_020c5ecc.cpp 2.0/sp2p2
 src/auto/func_ov009_020c8ce0.c 2.0/sp2p2
-src/auto/func_02023cf0.c 2.0/sp2p2
 src/auto/func_0202fe0c.cpp 2.0/sp2p2
 src/auto/func_02038930.c 2.0/sp2p2
 src/auto/func_0203ca70.c 2.0/sp2p2
@@ -2405,7 +2387,6 @@ src/auto/func_ov002_020be864.c 2.0/sp2p2
 src/auto/func_ov002_020bfa8c.c 2.0/sp2p2
 src/auto/func_ov002_020c0724.c 2.0/sp2p2
 src/auto/func_ov002_020cae58.c 2.0/sp2p2
-src/auto/func_02027660.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto -flag no-opt_loop_invariants
 src/auto/func_0207d9f8.c 2.0/sp2p2
 src/auto/func_ov008_020ce424.c 2.0/sp2p2
 src/auto/func_0202187c.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
@@ -2620,7 +2601,6 @@ src/auto/func_ov007_020c2194.c 2.0/sp2p2
 src/auto/func_ov007_020c2464.c 2.0/sp2p2
 src/auto/func_ov007_020c24d4.c 2.0/sp2p2
 src/auto/func_ov007_020c2544.c 2.0/sp2p2
-src/auto/func_ov007_020c2574.c 2.0/sp2p2
 src/auto/func_ov007_020c2604.c 2.0/sp2p2
 src/auto/func_ov007_020c2684.c 2.0/sp2p2
 src/auto/func_ov007_020c26c4.c 2.0/sp2p2
@@ -2897,7 +2877,6 @@ src/auto/func_ov006_020c8ff8.c 2.0/sp2p2
 src/auto/func_ov006_020ca6d8.c 2.0/sp2p2
 src/auto/func_02061adc.cpp 2.0/sp2p2 -Cpp_exceptions on
 src/auto/func_02020fdc.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
-src/auto/func_020240a0.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
 src/auto/func_ov002_020d5454.c 2.0/sp2p2
 src/auto/func_ov002_020d5900.c 2.0/sp2p2
 src/auto/func_ov002_020d64c8.cpp 2.0/sp2p2 -Cpp_exceptions on
@@ -2906,4 +2885,8 @@ src/auto/func_ov002_020eb10c.c 2.0/sp2p2
 src/auto/func_02067f80.cpp 2.0/sp2p2 -Cpp_exceptions on
 src/auto/func_ov006_020c7570.cpp 2.0/sp2p2 -Cpp_exceptions on
 src/auto/func_ov009_020c54d4.cpp 2.0/sp2p2 -Cpp_exceptions on
-src/auto/func_ov009_020c6298.cpp 2.0/sp2p2 -flag no-opt_propagation -Cpp_exceptions on
+src/auto/func_02022dd0.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/auto/func_02027660.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/auto/func_ov007_020c2574.c 2.0/sp2p2
+src/auto/func_ov007_020cc1a0.c 2.0/sp2p2
+src/auto/func_ov009_020c6298.cpp 2.0/sp2p2 -Cpp_exceptions on
