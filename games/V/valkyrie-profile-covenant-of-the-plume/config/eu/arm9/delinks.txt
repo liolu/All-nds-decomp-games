@@ -15691,3 +15691,7 @@ src/auto/func_02005ad4.c:
 src/auto/func_0200d304.c:
     complete
     .text       start:0x0200d304 end:0x0200d31c
+
+src/auto/__FindExceptionTable.c:
+    complete
+    .text       start:0x0201feec end:0x0201ff0c
