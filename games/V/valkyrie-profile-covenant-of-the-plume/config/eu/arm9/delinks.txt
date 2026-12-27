@@ -15537,3 +15537,31 @@ src/auto/func_020784e8.c:
 src/auto/func_02079fb0.c:
     complete
     .text       start:0x02079fb0 end:0x0207a0c8
+
+src/auto/func_0205a8e0.cpp:
+    complete
+    .text       start:0x0205a8e0 end:0x0205a9f4
+
+src/auto/func_0204d918.c:
+    complete
+    .text       start:0x0204d918 end:0x0204dad8
+
+src/auto/func_02004f44.c:
+    complete
+    .text       start:0x02004f44 end:0x0200508c
+
+src/auto/func_02066278.cpp:
+    complete
+    .text       start:0x02066278 end:0x02066370
+
+src/auto/func_02066a14.cpp:
+    complete
+    .text       start:0x02066a14 end:0x02066ae4
+
+src/auto/func_0207e09c.c:
+    complete
+    .text       start:0x0207e09c end:0x0207e1bc
+
+src/auto/func_02077818.c:
+    complete
+    .text       start:0x02077818 end:0x02077868
