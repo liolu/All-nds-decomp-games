@@ -126,7 +126,21 @@ func_ov007_020c1bec kind:function(arm,size=0x70) addr:0x020c1bec
 func_ov007_020c1c5c kind:function(arm,size=0x70) addr:0x020c1c5c
 func_ov007_020c1ccc kind:function(arm,size=0x70) addr:0x020c1ccc
 data_ov007_020c1d3c kind:data(any) addr:0x020c1d3c
-func_ov007_020c1d64 kind:function(arm,size=0x38) addr:0x020c1d64
+func_ov007_020c1d64 kind:function(arm,size=0x4) addr:0x020c1d64
+func_ov007_020c1d74 kind:function(arm,size=0x28) addr:0x020c1d74
+func_ov007_020c1da4 kind:function(arm,size=0x148) addr:0x020c1da4
+func_ov007_020c1ef4 kind:function(arm,size=0x48) addr:0x020c1ef4
+func_ov007_020c1f44 kind:function(arm,size=0x8c) addr:0x020c1f44
+func_ov007_020c1fd4 kind:function(arm,size=0x170) addr:0x020c1fd4
+func_ov007_020c2144 kind:function(arm,size=0x44) addr:0x020c2144
+func_ov007_020c2194 kind:function(arm,size=0x2c8) addr:0x020c2194
+func_ov007_020c2464 kind:function(arm,size=0x68) addr:0x020c2464
+func_ov007_020c24d4 kind:function(arm,size=0x70) addr:0x020c24d4
+func_ov007_020c2544 kind:function(arm,size=0x30) addr:0x020c2544
+func_ov007_020c2574 kind:function(arm,size=0x74) addr:0x020c2574
+func_ov007_020c2604 kind:function(arm,size=0x78) addr:0x020c2604
+func_ov007_020c2684 kind:function(arm,size=0x40) addr:0x020c2684
+func_ov007_020c26c4 kind:function(arm,size=0x58) addr:0x020c26c4
 func_ov007_020c2724 kind:function(arm,size=0x4) addr:0x020c2724
 func_ov007_020c29a8 kind:function(arm,size=0x56c) addr:0x020c29a8
 func_ov007_020c2f54 kind:function(arm,size=0x1cc) addr:0x020c2f54
@@ -135,11 +149,9 @@ data_ov007_020c5bd0 kind:data(any) addr:0x020c5bd0
 data_ov007_020c7cd0 kind:data(any) addr:0x020c7cd0
 func_ov007_020ce26c kind:function(arm,size=0xe4) addr:0x020ce26c
 func_ov007_020ce39c kind:function(arm,size=0x138) addr:0x020ce39c
+func_ov007_020ce4d4 kind:function(arm,size=0xf4) addr:0x020ce4d4
 func_ov007_020ce5c8 kind:function(arm,size=0x108) addr:0x020ce5c8
-data_ov007_020ce75c kind:data(any) addr:0x020ce75c ambiguous
-data_ov007_020ce770 kind:data(any) addr:0x020ce770 ambiguous
-data_ov007_020ce78c kind:data(any) addr:0x020ce78c ambiguous
-data_ov007_020ce7a0 kind:data(any) addr:0x020ce7a0 ambiguous
+func_ov007_020ce6d0 kind:function(arm,size=0xd8) addr:0x020ce6d0
 data_ov007_020ce7b8 kind:data(any) addr:0x020ce7b8
 data_ov007_020ce884 kind:data(any) addr:0x020ce884 ambiguous
 data_ov007_020ce8b4 kind:data(any) addr:0x020ce8b4 ambiguous
