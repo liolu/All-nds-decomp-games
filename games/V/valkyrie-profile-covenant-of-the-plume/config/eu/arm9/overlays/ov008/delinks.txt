@@ -1155,3 +1155,17 @@ src/auto/func_ov008_020cd054.c:
 src/auto/func_ov008_020c7bb0.c:
     complete
     .text       start:0x020c7bb0 end:0x020c7cd8
+
+src/auto/__sinit_ov008_020d29b4.c:
+    complete
+    .init       start:0x020d29b4 end:0x020d2b60
+
+src/auto/__sinit_ov008_020d2b60.c:
+    complete
+    .init       start:0x020d2b60 end:0x020d2c9c
+    .ctor       start:0x020d2f18 end:0x020d2f1c
+
+src/auto/__sinit_ov008_020d2cf4.c:
+    complete
+    .init       start:0x020d2cf4 end:0x020d2ebc
+    .ctor       start:0x020d2f24 end:0x020d2f28

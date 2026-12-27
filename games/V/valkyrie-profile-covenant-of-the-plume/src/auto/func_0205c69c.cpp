@@ -39,7 +39,6 @@ struct Model {
     /* 0x20 */ int unk_20[17];
 
     Model() {}
-    ~Model();
 };
 
 extern "C" {

@@ -300,10 +300,12 @@ struct Glyphs {
     }
 };
 
+/* Destructor: func_0207fe54. */
 struct WindowBase : Window {
     WindowBase() {
         func_0207d508(this);
     }
+    ~WindowBase();
 };
 
 struct PortraitStage : WindowBase {

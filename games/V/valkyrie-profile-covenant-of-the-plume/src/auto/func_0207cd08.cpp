@@ -212,7 +212,6 @@ struct Node {
     Node() {
         func_020773a0(this);
     }
-    ~Node();
 };
 
 struct Params {

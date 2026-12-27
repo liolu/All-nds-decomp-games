@@ -57,6 +57,7 @@ struct Shape {
     Shape() {
         func_020761a8(this);
     }
+    ~Shape(); /* func_02076238 */
 };
 
 struct Node {

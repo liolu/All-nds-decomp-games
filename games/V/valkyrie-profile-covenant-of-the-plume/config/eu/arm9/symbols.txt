@@ -7195,10 +7195,10 @@ data_02096680 kind:data(any) addr:0x02096680
 data_020966b8 kind:data(any) addr:0x020966b8
 data_020966cc kind:data(any) addr:0x020966cc
 .p__sinit_0208ecb0 kind:data(word) addr:0x020966d4
-.p__sinit_0208ecdc kind:data(word) addr:0x020966d8
-.p__sinit_0208ed38 kind:data(word) addr:0x020966dc
-.p__sinit_0208ed5c kind:data(word) addr:0x020966e0
-.p__sinit_0208edec kind:data(word) addr:0x020966e4
+__sinit_0208ecdc_ctor kind:data(word) addr:0x020966d8
+__sinit_0208ed38_ctor kind:data(word) addr:0x020966dc
+__sinit_0208ed5c_ctor kind:data(word) addr:0x020966e0
+__sinit_0208edec_ctor kind:data(word) addr:0x020966e4
 data_02096700 kind:data(any) addr:0x02096700
 data_02096704 kind:data(any) addr:0x02096704
 data_02096708 kind:data(any) addr:0x02096708
@@ -8741,8 +8741,8 @@ data_020bd810 kind:bss addr:0x020bd810
 data_020bd818 kind:bss addr:0x020bd818
 data_020be0ac kind:bss addr:0x020be0ac
 data_020be0b0 kind:bss addr:0x020be0b0
-data_020be0bc kind:bss addr:0x020be0bc
-data_020be0c0 kind:bss addr:0x020be0c0
+_ZGVcorners$83 kind:bss addr:0x020be0bc local
+corners$83 kind:bss addr:0x020be0c0 local
 data_020be0f0 kind:bss addr:0x020be0f0
 data_020be0f4 kind:bss addr:0x020be0f4
 data_020be0f8 kind:bss addr:0x020be0f8

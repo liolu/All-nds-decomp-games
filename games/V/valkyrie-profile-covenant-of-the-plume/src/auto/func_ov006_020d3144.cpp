@@ -34,23 +34,12 @@ extern s32 data_ov006_020ee31c[];
 extern s32 data_ov006_020ee360[];
 extern s32 data_ov006_020ee370[];
 
-struct Sprite {
-    Sprite() {
+/* Destructor: func_ov006_020d2f5c. */
+struct SpriteBase {
+    SpriteBase() {
         func_020583fc(this);
-        vtable  = data_020a1560;
-        vtable2 = data_020a15a4;
-        unk_60  = 0;
-        unk_64  = 0;
-        unk_68  = 0;
-        unk_6C  = 0;
-        unk_70  = 0;
-        unk_74  = 0;
-        unk_76  = 0;
-        unk_78  = 0;
-        unk_79  = 1;
-        unk_7A  = 1;
-        func_02067f38(&shape_x);
     }
+    ~SpriteBase();
     void *vtable;
     u8 unk_04[0x14];
     void *vtable2;
@@ -66,6 +55,24 @@ struct Sprite {
     u8 flipX : 1;
     u8 flipY : 1;
     u8 unk_5F_2 : 1;
+};
+
+struct Sprite : SpriteBase {
+    Sprite() {
+        vtable  = data_020a1560;
+        vtable2 = data_020a15a4;
+        unk_60  = 0;
+        unk_64  = 0;
+        unk_68  = 0;
+        unk_6C  = 0;
+        unk_70  = 0;
+        unk_74  = 0;
+        unk_76  = 0;
+        unk_78  = 0;
+        unk_79  = 1;
+        unk_7A  = 1;
+        func_02067f38(&shape_x);
+    }
     s32 unk_60;
     s32 unk_64;
     s32 unk_68;
