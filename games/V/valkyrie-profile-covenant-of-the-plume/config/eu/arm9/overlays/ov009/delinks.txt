@@ -891,3 +891,19 @@ src/auto/func_ov009_020c2e50.cpp:
 src/auto/func_ov009_020c1fe8.cpp:
     complete
     .text       start:0x020c1fe8 end:0x020c2a8c
+
+src/auto/func_ov009_020be534.cpp:
+    complete
+    .text       start:0x020be534 end:0x020be5b0
+
+src/auto/func_ov009_020c1050.cpp:
+    complete
+    .text       start:0x020c1050 end:0x020c116c
+
+src/auto/func_ov009_020c116c.cpp:
+    complete
+    .text       start:0x020c116c end:0x020c1264
+
+src/auto/func_ov009_020c7f04.c:
+    complete
+    .text       start:0x020c7f04 end:0x020c8004
