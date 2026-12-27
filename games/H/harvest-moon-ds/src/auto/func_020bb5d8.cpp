@@ -24,7 +24,10 @@ extern void func_020bbe04(void *, s32, s32, s32);
 extern u8 *func_020bf270(s32, s32, s32);
 extern s32 func_020bf2fc(void);
 extern void func_020fa4cc(void *, s32, s32, s32);
-extern R8 data_0215bf8f[];
+extern struct {
+    u8 pad_0[0x7];
+    R8 unk_7[1];
+} data_0215bf88;
 extern LN *data_021c8c68[2];
 
 s32 func_020bb5d8(s32 arg0, s32 arg1, s32 arg2) {
@@ -56,7 +59,7 @@ s32 func_020bb5d8(s32 arg0, s32 arg1, s32 arg2) {
             break;
         case 3:
             temp_r2 = ((TW *) temp_r0_2)->k;
-            if (data_0215bf8f[temp_r2].b[0] & 1) {
+            if (data_0215bf88.unk_7[temp_r2].b[0] & 1) {
                 var_r5 = 1;
                 if ((u32) (temp_r2 - 0x13) <= 3U) {
                     var_r5 = 2;

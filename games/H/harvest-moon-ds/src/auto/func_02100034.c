@@ -6,7 +6,6 @@ typedef struct {
     u8 a, b;
 } DIM;
 extern DIM data_0215e4e4[];
-extern DIM data_0215e4e5[];
 extern M2C_UNK data_021943f8;
 extern s32 data_021c8c5c;
 extern s32 data_022c3ec0;
@@ -28,7 +27,7 @@ void func_02100034(void *arg0) {
     temp_r5   = M2C_FIELD(arg0, s32 *, 4);
     temp_r4   = temp_r5 - 0x39;
     temp_r4_2 = data_0215e4e4[temp_r4].a + 1;
-    spC       = data_0215e4e5[temp_r4].a + 4;
+    spC       = data_0215e4e4[temp_r4].b + 4;
     var_r5    = data_021c8c5c + 0x4E6C;
     if (temp_r5 == 0x39) {
         var_r5 += 0x366;

@@ -19,7 +19,7 @@ void func_02016140(void *);
 void func_020c418c(s32);
 s32 func_020c8b28(s32);
 void func_020c8b40(s32);
-void func_0214a92c(s32, s8 *, s32);
+void sprintf(s32, s8 *, s32);
 void func_020c4134(s32, s32);
 s32 func_020c27f8(void);
 s32 func_020c4e94(void);
@@ -171,7 +171,7 @@ void func_020b4c08(s32 id, s32 n) {
         case 310:
             if (n > 0) {
                 Buf1 b(0x1E);
-                func_0214a92c(b.p, data_021925c8, n + 1);
+                sprintf(b.p, data_021925c8, n + 1);
                 func_020c4134(0, b.p);
             }
             break;

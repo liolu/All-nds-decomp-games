@@ -13,7 +13,8 @@ typedef struct {
     s32 pad2;
 } Slot_02009c70;
 
-extern Pair_02009c70 data_02150006[];
+extern u8 data_0214fff4[];
+#define data_02150006 ((Pair_02009c70 *) (data_0214fff4 + 0x12))
 
 s32 func_02009c70(s8 *self, s32 b) {
     u16 a = *(u16 *) (self + 0x23B8);
