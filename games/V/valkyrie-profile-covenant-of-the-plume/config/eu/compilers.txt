@@ -2588,3 +2588,29 @@ src/auto/func_ov009_020c116c.cpp 2.0/sp2p2
 src/auto/func_ov009_020c7f04.c 2.0/sp2p2
 src/auto/func_ov007_020ce39c.c 2.0/sp2p2
 src/auto/func_ov007_020ce5c8.c 2.0/sp2p2
+src/auto/func_0201a1ac.c 2.0/sp2p2
+src/auto/func_ov008_020ccf64.c 2.0/sp2p2
+src/auto/func_ov008_020cd054.c 2.0/sp2p2
+src/auto/func_ov008_020c7bb0.c 2.0/sp2p2
+src/auto/func_ov002_020de614.c 2.0/sp2p2
+src/auto/func_02005cd4.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/auto/func_0200aaa0.cpp 2.0/sp1p5
+src/auto/func_0200d68c.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/auto/__rethrow.c 1.2/sp2p3
+src/auto/__unexpected.cpp 2.0/sp1p5 -Cpp_exceptions on
+src/auto/_d2f.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/auto/_ddiv.c 2.0/sp1p5
+src/auto/_dfix.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/auto/_dflt.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/auto/_dmul.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
+src/auto/_dsqrt.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
+src/auto/_fdiv.c 2.0/sp1p5
+src/auto/_ffix.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/auto/_fflt.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/auto/_ffltu.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/auto/_fmul.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/auto/_ll_ufrom_d.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/auto/_s32_div_f.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/auto/func_02004864.c 2.0/sp1p5
+src/auto/func_0201f720.c 2.0/sp1p5
+src/auto/func_02046550.c 2.0/sp1p5

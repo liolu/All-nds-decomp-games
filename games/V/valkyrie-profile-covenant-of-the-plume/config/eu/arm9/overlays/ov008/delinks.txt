@@ -1143,3 +1143,15 @@ src/auto/func_ov008_020ce398.c:
 src/auto/func_ov008_020ce9f4.c:
     complete
     .text       start:0x020ce9f4 end:0x020cea94
+
+src/auto/func_ov008_020ccf64.c:
+    complete
+    .text       start:0x020ccf64 end:0x020ccfd8
+
+src/auto/func_ov008_020cd054.c:
+    complete
+    .text       start:0x020cd054 end:0x020cd0e8
+
+src/auto/func_ov008_020c7bb0.c:
+    complete
+    .text       start:0x020c7bb0 end:0x020c7cd8

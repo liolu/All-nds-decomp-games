@@ -10542,9 +10542,9 @@ from:0x02076a7c kind:arm_call to:0x0204dad8 module:main
 from:0x02076b98 kind:arm_call to:0x0204dad8 module:main
 from:0x02076ea0 kind:load to:0x020be0bc module:main
 from:0x02076ea4 kind:load to:0x020a9030 module:main
-from:0x02076ea8 kind:load to:0x020be0cc module:main
-from:0x02076eac kind:load to:0x020be0d8 module:main
-from:0x02076eb0 kind:load to:0x020be0e4 module:main
+from:0x02076ea8 kind:load to:0x020be0c0 add:0xc module:main
+from:0x02076eac kind:load to:0x020be0c0 add:0x18 module:main
+from:0x02076eb0 kind:load to:0x020be0c0 add:0x24 module:main
 from:0x02076eb4 kind:load to:0x020be0c0 module:main
 from:0x02076ecc kind:arm_call to:0x0207703c module:main
 from:0x02077194 kind:arm_call to:0x02000e90 module:main

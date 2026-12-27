@@ -211,10 +211,6 @@ src/auto/func_0200fef4.c:
     complete
     .text       start:0x0200fef4 end:0x0200fef8
 
-src/auto/func_0201a1f8.c:
-    complete
-    .text       start:0x0201a1f8 end:0x0201a1fc
-
 src/auto/func_0201e130.c:
     complete
     .text       start:0x0201e130 end:0x0201e134
@@ -15569,3 +15565,92 @@ src/auto/func_02077818.c:
 src/auto/func_02079dd0.c:
     complete
     .text       start:0x02079dd0 end:0x02079ecc
+
+src/auto/func_0201a1ac.c:
+    complete
+    .text       start:0x0201a1ac end:0x0201a1fc
+
+src/auto/func_02005cd4.c:
+    complete
+    .text       start:0x02005cd4 end:0x02005db8
+
+src/auto/func_0200aaa0.cpp:
+    complete
+    .text       start:0x0200aaa0 end:0x0200ab94
+
+src/auto/func_0200d68c.c:
+    complete
+    .text       start:0x0200d68c end:0x0200d79c
+
+src/auto/__rethrow.c:
+    complete
+    .text       start:0x0201ffb4 end:0x02020000
+
+src/auto/__unexpected.cpp:
+    complete
+    .text       start:0x0201f2a8 end:0x0201f350
+
+src/auto/_d2f.c:
+    complete
+    .text       start:0x0201b9b8 end:0x0201babc
+
+src/auto/_ddiv.c:
+    complete
+    .text       start:0x0201dbec end:0x0201e130
+
+src/auto/_dfix.c:
+    complete
+    .text       start:0x0201babc end:0x0201bb08
+
+src/auto/_dflt.c:
+    complete
+    .text       start:0x0201bb94 end:0x0201bbd4
+
+src/auto/_dmul.c:
+    complete
+    .text       start:0x0201bc10 end:0x0201bf74
+
+src/auto/_dsqrt.c:
+    complete
+    .text       start:0x0201bf74 end:0x0201c110
+
+src/auto/_fdiv.c:
+    complete
+    .text       start:0x0201cc78 end:0x0201d030
+
+src/auto/_ffix.c:
+    complete
+    .text       start:0x0201d0b4 end:0x0201d0e8
+
+src/auto/_fflt.c:
+    complete
+    .text       start:0x0201d0e8 end:0x0201d130
+
+src/auto/_ffltu.c:
+    complete
+    .text       start:0x0201d130 end:0x0201d178
+
+src/auto/_fmul.c:
+    complete
+    .text       start:0x0201d178 end:0x0201d358
+
+src/auto/_ll_ufrom_d.c:
+    complete
+    .text       start:0x0201bb08 end:0x0201bb94
+
+src/auto/_s32_div_f.c:
+    complete
+    .text       start:0x0201d7e4 end:0x0201d9f0
+
+src/auto/func_02004864.c:
+    complete
+    .text       start:0x02004864 end:0x02004930
+    .bss        start:0x020a9d7c end:0x020a9d80
+
+src/auto/func_0201f720.c:
+    complete
+    .text       start:0x0201f720 end:0x0201f74c
+
+src/auto/func_02046550.c:
+    complete
+    .text       start:0x02046550 end:0x020468d4
