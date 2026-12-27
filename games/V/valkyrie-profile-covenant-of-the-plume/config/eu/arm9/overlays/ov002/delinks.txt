@@ -2822,3 +2822,7 @@ src/auto/func_ov002_020c2b10.c:
 src/auto/func_ov002_020dd2d8.cpp:
     complete
     .text       start:0x020dd2d8 end:0x020dd590
+
+src/auto/func_ov002_020dd72c.c:
+    complete
+    .text       start:0x020dd72c end:0x020dd93c
