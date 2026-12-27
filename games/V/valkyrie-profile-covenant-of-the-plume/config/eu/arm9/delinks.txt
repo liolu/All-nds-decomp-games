@@ -15277,3 +15277,7 @@ src/auto/func_0200e160.c:
 src/auto/func_0200e1b4.c:
     complete
     .text       start:0x0200e1b4 end:0x0200e284
+
+src/auto/func_02061da0.c:
+    complete
+    .text       start:0x02061da0 end:0x020623e0
