@@ -1,0 +1,8 @@
+/* compiler: 2.0/sp1p5 */
+#include "m2c.h"
+
+const u32 data_ov001_0215c6bc[12] = {0x00C900C7, 0x00CD00CB, 0x00D100CF, 0x00D700D5, 0x00DB00D9, 0x00DF00DD,
+                                     0x013D013B, 0x0141013F, 0x01450143, 0x01490147, 0x014D014B, 0x0151014F};
+const u32 data_ov001_0215c6ec[18] = {0xFFFF0002, 0x00010000, 0x0002FFFE, 0xFFFF0000, 0xFFFE0001, 0x00010002,
+                                     0x0000FFFF, 0x0002FFFE, 0x00000001, 0x0002FFFE, 0xFFFF0001, 0xFFFF0000,
+                                     0x0002FFFE, 0x00000001, 0xFFFEFFFF, 0x00010002, 0xFFFF0000, 0x0000FFFE};

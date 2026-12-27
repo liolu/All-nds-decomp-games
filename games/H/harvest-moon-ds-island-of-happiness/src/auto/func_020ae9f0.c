@@ -1,0 +1,7 @@
+#include "m2c.h"
+
+extern M2C_UNK data_020cda84;
+
+s32 func_020ae9f0(s32 arg0, s32 arg1) {
+    return *((M2C_UNK *) ((s8 *) &data_020cda84 + (arg1 * 4)));
+}

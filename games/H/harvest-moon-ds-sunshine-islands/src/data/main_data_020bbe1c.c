@@ -1,0 +1,5 @@
+/* compiler: 2.0/sp1p5 */
+#include "m2c.h"
+
+char data_020bbe1c[36] = "NSt6detail14default_deleteIA0_cEE";
+char data_020bbe40[44] = "NSt3tr16detail25shared_ptr_deleter_commonE";

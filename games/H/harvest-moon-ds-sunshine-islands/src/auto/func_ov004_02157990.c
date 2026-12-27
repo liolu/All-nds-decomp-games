@@ -1,0 +1,11 @@
+#include "m2c.h"
+
+M2C_UNK func_ov004_02157574();                      /* extern */
+extern M2C_UNK data_ov004_0215c960;
+
+void *func_ov004_02157990(void *arg0) {
+    func_ov004_02157574();
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &data_ov004_0215c960;
+    M2C_FIELD(arg0, s32 *, 0x24)   = 0;
+    return arg0;
+}

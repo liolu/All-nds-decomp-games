@@ -1,0 +1,8 @@
+#include "m2c.h"
+
+s32 func_ov004_02157c48();                          /* extern */
+extern M2C_UNK data_ov004_0215bbb0;
+
+s32 func_ov004_02157af0(void) {
+    return (0xC * func_ov004_02157c48()) + (s32) &data_ov004_0215bbb0;
+}

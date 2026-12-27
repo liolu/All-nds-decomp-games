@@ -1,0 +1,5 @@
+/* compiler: 2.0/sp1p5 */
+#include "m2c.h"
+
+const u32 data_020ddc7c[14] = {0x000000D6, 0x000000B7, 0x00000091, 0x0000006A, 0x00000038, 0x0000001B, 0xFFFFFFEE,
+                               0x000000D4, 0x000000AF, 0x0000008D, 0x0000005C, 0x0000003B, 0x00000015, 0xFFFFFFEC};

@@ -1,0 +1,85 @@
+    .text       start:0x0216bd80 end:0x0216c860 kind:code align:32
+    .rodata     start:0x0216c860 end:0x0216c9f4 kind:rodata align:4
+    .ctor       start:0x0216c9f4 end:0x0216c9f4 kind:rodata align:4
+    .data       start:0x0216ca00 end:0x0216cae0 kind:data align:32
+    .bss        start:0x0216cae0 end:0x0216cb00 kind:bss align:32
+
+src/auto/func_ov007_0216bf00.c:
+    complete
+    .text       start:0x0216bf00 end:0x0216bf14
+
+src/auto/func_ov007_0216bf14.c:
+    complete
+    .text       start:0x0216bf14 end:0x0216bf30
+
+src/auto/func_ov007_0216c060.c:
+    complete
+    .text       start:0x0216c060 end:0x0216c098
+
+src/auto/func_ov007_0216c09c.c:
+    complete
+    .text       start:0x0216c09c end:0x0216c108
+
+src/auto/func_ov007_0216c108.c:
+    complete
+    .text       start:0x0216c108 end:0x0216c128
+
+src/auto/func_ov007_0216c128.c:
+    complete
+    .text       start:0x0216c128 end:0x0216c1e8
+
+src/auto/func_ov007_0216c270.c:
+    complete
+    .text       start:0x0216c270 end:0x0216c2cc
+
+src/auto/func_ov007_0216c2cc.c:
+    complete
+    .text       start:0x0216c2cc end:0x0216c2e0
+
+src/auto/func_ov007_0216c2e0.c:
+    complete
+    .text       start:0x0216c2e0 end:0x0216c2fc
+
+src/auto/func_ov007_0216c3d0.c:
+    complete
+    .text       start:0x0216c3d0 end:0x0216c3f0
+
+src/auto/func_ov007_0216c824.c:
+    complete
+    .text       start:0x0216c824 end:0x0216c860
+
+src/data/ov007_bss_0216cae0.c:
+    complete
+    .bss        start:0x0216cae0 end:0x0216cb00
+
+src/data/ov007_data_0216ca08.c:
+    complete
+    .data       start:0x0216ca08 end:0x0216ca1c
+
+src/data/ov007_data_0216ca1c.c:
+    complete
+    .data       start:0x0216ca1c end:0x0216ca64
+
+src/data/ov007_data_0216ca64.c:
+    complete
+    .data       start:0x0216ca64 end:0x0216ca78
+
+src/data/ov007_data_0216ca78.c:
+    complete
+    .data       start:0x0216ca78 end:0x0216cab4
+
+src/data/ov007_data_0216cab4.c:
+    complete
+    .data       start:0x0216cab4 end:0x0216cae0
+
+src/data/ov007_rodata_0216c870.c:
+    complete
+    .rodata     start:0x0216c870 end:0x0216c9f4
+
+src/data/ov007_data_0216ca00.c:
+    complete
+    .data       start:0x0216ca00 end:0x0216ca08
+
+src/data/ov007_rodata_0216c860.c:
+    complete
+    .rodata     start:0x0216c860 end:0x0216c870

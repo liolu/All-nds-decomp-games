@@ -1,0 +1,12 @@
+#include "m2c.h"
+
+void *func_ov008_021b6b70();                 /* extern */
+s8 func_ov008_021b6c28();                           /* extern */
+
+void func_ov008_021b6c3c(s32 arg0) {
+    void *temp_r0;
+
+    temp_r0                        = func_ov008_021b6b70(1);
+    M2C_FIELD(temp_r0, s32 *, 0xC) = arg0;
+    M2C_FIELD(temp_r0, s8 *, 0xA)  = func_ov008_021b6c28();
+}

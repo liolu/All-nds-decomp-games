@@ -1,0 +1,11 @@
+#include "m2c.h"
+
+M2C_UNK func_020d25d8();                     /* extern */
+s32 func_020ecaec();                         /* extern */
+
+void func_020d8258(void) {
+    if (func_020ecaec(1) == 0) {
+        return;
+    }
+    func_020d25d8(0);
+}

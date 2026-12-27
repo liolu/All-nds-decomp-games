@@ -1,0 +1,13 @@
+#include "m2c.h"
+
+M2C_UNK func_ov006_02172ee4();  /* extern */
+extern M2C_UNK data_ov006_0219190c;
+extern M2C_UNK func_02018d20;
+
+void func_ov006_0217ae74(void) {
+    func_ov006_02172ee4(&data_ov006_0219190c, &func_02018d20);
+    M2C_FIELD((void *) 0x04001008, u16 *, 0) = (u16) ((M2C_FIELD((void *) 0x04001008, u16 *, 0) & ~3) | 3);
+    M2C_FIELD((void *) 0x04001008, u16 *, 2) = (u16) ((M2C_FIELD((void *) 0x04001008, u16 *, 2) & ~3) | 3);
+    M2C_FIELD((void *) 0x0400000A, u16 *, 0) = (u16) ((M2C_FIELD((void *) 0x0400000A, u16 *, 0) & ~3) | 3);
+    M2C_FIELD((void *) 0x0400000A, u16 *, 2) = (u16) ((M2C_FIELD((void *) 0x0400000A, u16 *, 2) & ~3) | 3);
+}

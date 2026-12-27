@@ -1,0 +1,26 @@
+#include "m2c.h"
+
+s32 func_0201ce10();                                /* extern */
+s32 func_0201d104();                                /* extern */
+M2C_UNK func_0201d12c();                /* extern */
+s32 func_0201d7e4(); /* extern */
+extern M2C_UNK func_0201dbec;
+
+s32 func_0201d9c8(M2C_UNK arg0, s32 arg1, s32 arg2) {
+    s32 var_r2;
+    s32 var_r4;
+
+    var_r4 = func_0201d104();
+    if (var_r4 == 0) {
+        if (arg2 == 0) {
+            var_r2 = 0;
+        } else {
+            var_r2 = func_0201ce10();
+        }
+        var_r4 = func_0201d7e4(arg0, &func_0201dbec, var_r2, arg0, arg1);
+        if ((arg2 != 0) && (var_r4 != 0)) {
+            func_0201d12c(arg0, var_r4);
+        }
+    }
+    return var_r4;
+}

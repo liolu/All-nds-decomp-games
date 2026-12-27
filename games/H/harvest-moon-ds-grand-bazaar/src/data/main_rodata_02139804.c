@@ -1,0 +1,5 @@
+/* compiler: 2.0/sp1p5 */
+#include "m2c.h"
+
+const u32 data_02139804[4] = {0x000002E4, 0x000002E5, 0x000002E6, 0x000002E3};
+const u32 data_02139814[5] = {0x000002EA, 0x000002EB, 0x000002EC, 0x000002ED, 0x000002EE};

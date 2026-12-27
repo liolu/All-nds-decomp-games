@@ -1,0 +1,10 @@
+/* compiler: 2.0/sp1p5 */
+#include "m2c.h"
+
+extern u8 data_ov002_021a200c[];
+extern u8 data_ov002_021a2024[];
+extern u8 data_ov002_021a205c[];
+extern u8 data_ov002_021a2074[];
+
+u32 data_ov002_021a203c[2] = {(u32) &data_ov002_021a200c, (u32) &data_ov002_021a2024};
+u32 data_ov002_021a2044[4] = {(u32) &data_ov002_021a205c, (u32) &data_ov002_021a2074, 0x00000000, 0x00000000};

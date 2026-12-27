@@ -1,0 +1,19 @@
+    .text       start:0x021dd1e0 end:0x021dd1ec kind:code align:32
+    .ctor       start:0x021dd1ec end:0x021dd1ec kind:rodata align:4
+    .bss        start:0x021dd200 end:0x02229200 kind:bss align:32
+
+src/auto/func_ov009_021dd1e0.c:
+    complete
+    .text       start:0x021dd1e0 end:0x021dd1ec
+
+src/data/ov009_bss_021dd200.c:
+    complete
+    .bss        start:0x021dd200 end:0x02210fdc
+
+src/data/ov009_bss_02210fdc.c:
+    complete
+    .bss        start:0x02210fdc end:0x0221f024
+
+src/data/ov009_bss_0221f024.c:
+    complete
+    .bss        start:0x0221f024 end:0x02229200
