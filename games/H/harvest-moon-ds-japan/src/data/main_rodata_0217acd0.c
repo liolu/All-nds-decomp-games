@@ -1,0 +1,16 @@
+/* compiler: 2.0/sp1p5 */
+#include "m2c.h"
+
+extern u8 data_0217ac5c[];
+extern u8 data_0217adb0[];
+extern u8 data_0217ae04[];
+
+const u32 data_0217acd0[10] = {0x00D80260, 0xFFFF0004, 0x01180260, 0xFFFF0004, 0x01180360,
+                               0xFFFF0004, 0x01C00360, 0xFFFF0004, 0x01C000C0, 0xFFFF0004};
+const u32 data_0217acf8[12] = {(u32) &data_0217adb0, 0xFFFFFF00, 0x00000007, (u32) &data_0217ae04, 0xFFFFFF02, 0x00000007,
+                               (u32) &data_0217ac5c, 0xFFFFFF08, 0x00000001, 0x00000000,           0x00000000, 0x00000000};
+const u32 data_0217ad28[14] = {0x01C000C0, 0xFFFF0004, 0x01C00360, 0xFFFF0004, 0x01180360, 0xFFFF0004, 0x01180260,
+                               0xFFFF0004, 0x01080260, 0xFFFF0004, 0x010801F0, 0xFFFF0004, 0x00D801F0, 0xFFFF0004};
+const u32 data_0217ad60[20] = {0x00700510, 0xFFFF0004, 0x007004D0, 0xFFFF0004, 0x008804D0, 0xFFFF0004, 0x00880490,
+                               0xFFFF0004, 0x00A80490, 0xFFFF0004, 0x00A80400, 0xFFFF0004, 0x00C00400, 0xFFFF0004,
+                               0x00C00360, 0xFFFF0004, 0x01C00360, 0xFFFF0004, 0x01C000C0, 0xFFFF0004};

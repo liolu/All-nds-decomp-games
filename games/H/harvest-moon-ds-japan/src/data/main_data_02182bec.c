@@ -1,0 +1,4 @@
+/* compiler: 2.0/sp1p5 */
+#include "m2c.h"
+
+u32 data_02182bec[3] = {0xAB82C48F, 0xE082A282, 0x00000000};
