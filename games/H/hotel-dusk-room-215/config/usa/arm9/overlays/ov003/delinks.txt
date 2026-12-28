@@ -176,3 +176,7 @@ src/auto/func_ov003_021fd794.c:
 src/auto/func_ov003_021fe50c.cpp:
     complete
     .text       start:0x021fe50c end:0x021fe9d4
+
+src/auto/func_ov003_021fdca4.c:
+    complete
+    .text       start:0x021fdca4 end:0x021fe50c
