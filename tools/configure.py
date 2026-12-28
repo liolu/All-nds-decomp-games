@@ -633,7 +633,8 @@ def add_mwcc_builds(n: ninja_syntax.Writer, project: Project, mwcc_implicit: lis
             cc_flags.append("-lang=c++")
         elif is_c(source_file):
             cc_flags.append(f"-lang={C_LANG}")
-        thunk = is_cpp(source_file) and "thunkobj:" in Path(source_file).read_text(encoding="utf-8", errors="replace")
+        text = Path(source_file).read_text(encoding="utf-8", errors="replace")
+        thunk = (is_cpp(source_file) and "thunkobj:" in text) or "thunkobj: data as code" in text
         n.build(
             inputs=str(source_file),
             implicit=mwcc_implicit + [cc] + ([f"{TOOLS_REL}/thunkobj.py"] if thunk else []),
