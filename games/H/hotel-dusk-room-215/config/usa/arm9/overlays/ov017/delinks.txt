@@ -164,3 +164,11 @@ src/auto/func_ov017_021fd1cc.c:
 src/auto/func_ov017_021fe1cc.c:
     complete
     .text       start:0x021fe1cc end:0x021fe2cc
+
+src/auto/func_ov017_021fd488.c:
+    complete
+    .text       start:0x021fd488 end:0x021fda38
+
+src/auto/func_ov017_021fda38.c:
+    complete
+    .text       start:0x021fda38 end:0x021fe1b4

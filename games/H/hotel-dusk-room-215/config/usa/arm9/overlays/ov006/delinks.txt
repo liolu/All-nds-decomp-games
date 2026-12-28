@@ -212,3 +212,27 @@ src/auto/func_ov006_021ffecc.c:
 src/auto/func_ov006_021fffd0.c:
     complete
     .text       start:0x021fffd0 end:0x022000bc
+
+src/auto/func_ov006_021fdcd8.cpp:
+    complete
+    .text       start:0x021fdcd8 end:0x021fe170
+
+src/auto/func_ov006_021fe170.cpp:
+    complete
+    .text       start:0x021fe170 end:0x021fe658
+
+src/auto/func_ov006_021fe664.cpp:
+    complete
+    .text       start:0x021fe664 end:0x021ff0bc
+
+src/auto/func_ov006_021ff0bc.cpp:
+    complete
+    .text       start:0x021ff0bc end:0x021ff6f4
+
+src/auto/func_ov006_021ff6f4.cpp:
+    complete
+    .text       start:0x021ff6f4 end:0x021ffcdc
+
+src/auto/func_ov006_022000bc.cpp:
+    complete
+    .text       start:0x022000bc end:0x02200cac

@@ -170,3 +170,15 @@ src/auto/func_ov042_021fe610.cpp:
 src/auto/func_ov042_021fcdb0.c:
     complete
     .text       start:0x021fcdb0 end:0x021fced8
+
+src/auto/func_ov042_021fced8.cpp:
+    complete
+    .text       start:0x021fced8 end:0x021fd9c4
+
+src/auto/func_ov042_021fdae4.c:
+    complete
+    .text       start:0x021fdae4 end:0x021fe13c
+
+src/auto/func_ov042_021fe13c.c:
+    complete
+    .text       start:0x021fe13c end:0x021fe54c
