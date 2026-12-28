@@ -4,7 +4,7 @@
 typedef signed char s8;
 typedef long s32;
 extern void *data_021fcb24;
-void func_020dbc68(s32 arg0, s32 arg1, void *arg2) {
+void __register_global_object(s32 arg0, s32 arg1, void *arg2) {
     (*(void **) ((s8 *) (arg2) + (0))) = (void *) data_021fcb24;
     (*(s32 *) ((s8 *) (arg2) + (4)))   = arg1;
     (*(s32 *) ((s8 *) (arg2) + (8)))   = arg0;

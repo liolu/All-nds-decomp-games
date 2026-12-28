@@ -1,3 +1,3 @@
 #include "m2c.h"
 
-void func_ov030_02201218(void) {}
+void _ZN11WindowOv030D1Ev(void) {}
