@@ -36030,3 +36030,7 @@ src/auto/func_020cafd8.c:
 src/auto/func_020cbe00.c:
     complete
     .text       start:0x020cbe00 end:0x020cbf74
+
+src/auto/func_0204e958.cpp:
+    complete
+    .text       start:0x0204e958 end:0x0204f4ac
