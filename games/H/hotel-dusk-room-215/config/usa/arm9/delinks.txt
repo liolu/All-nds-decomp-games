@@ -36116,3 +36116,11 @@ src/auto/func_020dbb00.cpp:
 src/auto/BuildInfo.c:
     complete
     .text       start:0x02004b68 end:0x02004ba4
+
+src/auto/func_02047aa4.cpp:
+    complete
+    .text       start:0x02047aa4 end:0x02048194
+
+src/auto/func_020b49a8.c:
+    complete
+    .text       start:0x020b49a8 end:0x020b4a24

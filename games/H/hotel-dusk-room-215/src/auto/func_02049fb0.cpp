@@ -1,32 +1,32 @@
 #include "m2c.h"
 
 extern "C" {
-struct Item {
+struct Rect {
     s32 x;
     s32 y;
     s32 z;
     s32 w;
-    Item &operator=(const Item &other) {
+    Rect() {}
+    Rect(const Rect &other) {
+        x = other.x;
+        y = other.y;
+        w = other.w;
+        z = other.z;
+    }
+    Rect &operator=(const Rect &other) {
         x = other.x;
         y = other.y;
         w = other.w;
         z = other.z;
         return *this;
     }
+};
+/* Value of a curve key: a rectangle with its own (empty) destructor. */
+struct Item : Rect {
     Item() {}
+    Item(const Rect &other) :
+        Rect(other) {}
     ~Item() {}
-    Item(s32 a, s32 b, s32 c, s32 d) {
-        x = a;
-        y = b;
-        z = c;
-        w = d;
-    }
-    Item(const Item &other) {
-        x = other.x;
-        y = other.y;
-        w = other.w;
-        z = other.z;
-    }
 };
 struct Entry {
     Item value;
@@ -40,12 +40,6 @@ struct List {
 struct Layout {
     s16 x;
     s16 step;
-};
-struct Rect {
-    s32 x;
-    s32 y;
-    s32 right;
-    s32 bottom;
 };
 struct Tables {
     u8 unk_00[0xAC];
@@ -78,7 +72,7 @@ struct Menu {
     s16 texts[18];
     s16 sprites[24];
     u16 icons[35];
-    Item rects[16];
+    Rect rects[16];
     List curves[17];
     u8 unk_494[8];
     void *table;
@@ -129,7 +123,7 @@ static inline void List_Alloc(List *list, s32 capacity) {
     list->capacity = capacity;
 }
 
-static inline void Blend(Item *out, const List *list, Entry *entries, s32 index, const f32 &ratio) {
+static inline void Blend(Rect *out, const List *list, Entry *entries, s32 index, const f32 &ratio) {
     Item base;
     Item next;
     Item delta;
@@ -145,7 +139,11 @@ static inline void Blend(Item *out, const List *list, Entry *entries, s32 index,
 }
 
 static inline void List_Add(List *list, const Rect &value, f32 key) {
-    func_02048198(list, Item(value.x, value.y, value.right, value.bottom), key);
+    func_02048198(list, Item(value), key);
+}
+
+static inline void Rect_Set(Rect *out, const Item &value) {
+    *out = value;
 }
 
 static inline s32 GetX(s16 kind, s32 i) {
@@ -225,19 +223,14 @@ void func_02049fb0(Menu *self) {
                 if (self->waiting > 0) {
                     shift = 1;
                 }
-                total = self->count + 1 > 5 ? 5 : self->count;
-                y     = func_0204b944(self->table, i) == 1 ? 0xC0 : 0x10;
-                Item rect;
-                rect.y           = y;
-                rect.w           = y + 0xA0;
-                self->rects[i].y = rect.y;
-                self->rects[i].w = rect.w;
+                total            = self->count + 1 > 5 ? 5 : self->count;
+                y                = func_0204b944(self->table, i) == 1 ? 0xC0 : 0x10;
+                self->rects[i].y = y;
+                self->rects[i].w = y + 0xA0;
                 total -= shift;
                 x                = data_020f3af4[total].x + slot * data_020f3af4[total].step;
-                rect.x           = x;
-                rect.z           = x + 0x20;
-                self->rects[i].x = rect.x;
-                self->rects[i].z = rect.z;
+                self->rects[i].x = x;
+                self->rects[i].z = x + 0x20;
             }
             self->step                  = 3;
             self->loaded[self->removed] = 1;
@@ -250,22 +243,19 @@ void func_02049fb0(Menu *self) {
                 shown = self->count > 5 ? 4 : self->count - 1;
 
                 List_Alloc(&self->curves[k], 5);
-                rect.x      = self->rects[k].x;
-                rect.y      = self->rects[k].y;
-                rect.bottom = self->rects[k].w;
-                rect.right  = self->rects[k].z;
+                Rect_Set(&rect, self->rects[k]);
                 List_Add(&self->curves[k], rect, 0.0f);
-                rect.x     = (rect.x + GetX(shown, k)) >> 1;
-                rect.right = rect.x + 0x20;
+                rect.x = (rect.x + GetX(shown, k)) >> 1;
+                rect.z = rect.x + 0x20;
                 List_Add(&self->curves[k], rect, 2.0f);
-                rect.x     = (rect.x + GetX(shown, k)) >> 1;
-                rect.right = rect.x + 0x20;
+                rect.x = (rect.x + GetX(shown, k)) >> 1;
+                rect.z = rect.x + 0x20;
                 List_Add(&self->curves[k], rect, 4.0f);
-                rect.x     = (rect.x + GetX(shown, k)) >> 1;
-                rect.right = rect.x + 0x20;
+                rect.x = (rect.x + GetX(shown, k)) >> 1;
+                rect.z = rect.x + 0x20;
                 List_Add(&self->curves[k], rect, 6.0f);
-                rect.x     = GetX(shown, k);
-                rect.right = rect.x + 0x20;
+                rect.x = GetX(shown, k);
+                rect.z = rect.x + 0x20;
                 List_Add(&self->curves[k], rect, 8.0f);
             }
             self->step      = 4;

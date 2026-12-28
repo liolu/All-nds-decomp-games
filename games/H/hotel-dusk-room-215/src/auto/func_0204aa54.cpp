@@ -1,26 +1,32 @@
 #include "m2c.h"
 
 extern "C" {
-struct Item {
+struct Rect {
     s32 x;
     s32 y;
     s32 z;
     s32 w;
-    Item &operator=(const Item &other) {
+    Rect() {}
+    Rect(const Rect &other) {
+        x = other.x;
+        y = other.y;
+        w = other.w;
+        z = other.z;
+    }
+    Rect &operator=(const Rect &other) {
         x = other.x;
         y = other.y;
         w = other.w;
         z = other.z;
         return *this;
     }
+};
+/* Value of a curve key: a rectangle with its own (empty) destructor. */
+struct Item : Rect {
     Item() {}
+    Item(const Rect &other) :
+        Rect(other) {}
     ~Item() {}
-    Item(const Item &other) {
-        x = other.x;
-        y = other.y;
-        w = other.w;
-        z = other.z;
-    }
 };
 struct Entry {
     Item value;
@@ -50,7 +56,7 @@ struct Menu {
     s16 texts[18];
     s16 sprites[24];
     u16 icons[35];
-    Item rects[16];
+    Rect rects[16];
     List curves[17];
     u8 unk_494[8];
     void *table;
@@ -91,7 +97,7 @@ static inline void List_Alloc(List *list, s32 capacity) {
     list->capacity = capacity;
 }
 
-static inline void Blend(Item *out, const List *list, Entry *entries, s32 index, const f32 &ratio) {
+static inline void Blend(Rect *out, const List *list, Entry *entries, s32 index, const f32 &ratio) {
     Item base;
     Item next;
     Item delta;
@@ -106,7 +112,7 @@ static inline void Blend(Item *out, const List *list, Entry *entries, s32 index,
     *out = result;
 }
 
-static inline void List_Add(List *list, const Item &value, f32 key) {
+static inline void List_Add(List *list, const Rect &value, f32 key) {
     func_02048198(list, Item(value), key);
 }
 
