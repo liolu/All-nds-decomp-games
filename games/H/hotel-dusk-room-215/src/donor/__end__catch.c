@@ -4,7 +4,7 @@
 typedef signed char s8;
 typedef long s32;
 typedef s32 M2C_UNK;
-void func_020db814(void *arg0) {
+void __end__catch(void *arg0) {
     M2C_UNK (*temp_r2)(s32, M2C_UNK);
     s32 temp_r1;
 

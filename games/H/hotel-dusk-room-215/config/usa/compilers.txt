@@ -1236,7 +1236,7 @@ src/donor/func_020db40c.c 2.0/sp1p5
 src/donor/func_020db4f0.c 1.2/sp3
 src/donor/func_020db6cc.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
 src/donor/func_020db728.c 2.0/sp1p5
-src/donor/func_020db814.c 2.0/sp1p5
+src/donor/__end__catch.c 2.0/sp1p5
 src/donor/func_020db868.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
 src/donor/func_020dbb5c.c 2.0/sp1p5
 src/donor/func_020dbb94.c 2.0/sp1p5
@@ -1614,3 +1614,11 @@ src/auto/func_020c1d90.c 1.2/sp2p3
 src/auto/func_020cafd8.c 1.2/sp2p3 -O4,p
 src/auto/func_020cbe00.c 1.2/sp2p3 -O4,p
 src/auto/func_ov028_02200548.cpp 2.0/sp1p5 -O4,p -ipa file
+src/auto/func_020daa08.cpp 2.0/sp1p5 -Cpp_exceptions on
+src/auto/func_020db490.cpp 2.0/sp1p5 -Cpp_exceptions on
+src/auto/func_020db8ac.cpp 2.0/sp1p5 -Cpp_exceptions on
+src/auto/func_020db908.cpp 2.0/sp1p5 -Cpp_exceptions on
+src/auto/func_020db9c0.cpp 2.0/sp1p5 -Cpp_exceptions on
+src/auto/func_020dba70.cpp 2.0/sp1p5 -Cpp_exceptions on
+src/auto/func_020dbb00.cpp 2.0/sp1p5 -Cpp_exceptions on
+src/auto/BuildInfo.c 2.0/sp1p5

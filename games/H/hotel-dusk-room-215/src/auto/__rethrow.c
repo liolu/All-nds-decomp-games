@@ -1,7 +1,7 @@
 /* Uses instructions the compiler never generates: written in assembly. */
 extern void func_020db728();
 // clang-format off
-asm void func_020dbfb4(void) {
+asm void __rethrow(void) {
     mov ip, sp
     sub sp, sp, #0x70
     str r4, [sp, #0x2c]

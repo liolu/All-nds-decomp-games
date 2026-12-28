@@ -4951,7 +4951,7 @@ src/donor/func_020db728.c:
     complete
     .text       start:0x020db728 end:0x020db814
 
-src/donor/func_020db814.c:
+src/donor/__end__catch.c:
     complete
     .text       start:0x020db814 end:0x020db83c
 
@@ -35939,7 +35939,7 @@ src/auto/func_020c3b74.c:
     complete
     .text       start:0x020c3b74 end:0x020c3b7c
 
-src/auto/func_020dbfb4.c:
+src/auto/__rethrow.c:
     complete
     .text       start:0x020dbfb4 end:0x020dc000
 
@@ -36034,3 +36034,85 @@ src/auto/func_020cbe00.c:
 src/auto/func_0204e958.cpp:
     complete
     .text       start:0x0204e958 end:0x0204f4ac
+
+src/data/main_exceptix_020dc0e4.c:
+    complete
+    .exceptix   start:0x020dc0e4 end:0x020dc390
+
+src/data/main_exceptix_020dc39c.c:
+    complete
+    .exceptix   start:0x020dc39c end:0x020dc3b4
+
+src/data/main_exceptix_020dc3c0.c:
+    complete
+    .exceptix   start:0x020dc3c0 end:0x020dc3fc
+
+src/data/main_exceptix_020dc438.c:
+    complete
+    .exceptix   start:0x020dc438 end:0x020dc4e0
+
+src/data/main_exception_020dc00c.c:
+    complete
+    .exception  start:0x020dc00c end:0x020dc044
+
+src/data/main_exception_020dc054.c:
+    complete
+    .exception  start:0x020dc054 end:0x020dc05c
+
+src/data/main_exception_020dc064.c:
+    complete
+    .exception  start:0x020dc064 end:0x020dc06c
+
+src/data/main_pad_020dc052.c:
+    complete
+    .exception  start:0x020dc052 end:0x020dc054
+
+src/data/main_pad_020dc0cd.c:
+    complete
+    .exception  start:0x020dc0cd end:0x020dc0d0
+
+src/auto/func_020daa08.cpp:
+    complete
+    .text       start:0x020daa08 end:0x020db2b8
+    .exception  start:0x020dc044 end:0x020dc052
+    .exceptix   start:0x020dc390 end:0x020dc39c
+
+src/auto/func_020db490.cpp:
+    complete
+    .text       start:0x020db490 end:0x020db4f0
+    .exception  start:0x020dc05c end:0x020dc064
+    .exceptix   start:0x020dc3b4 end:0x020dc3c0
+
+src/auto/func_020db8ac.cpp:
+    complete
+    .text       start:0x020db8ac end:0x020db908
+    .exception  start:0x020dc06c end:0x020dc080
+    .exceptix   start:0x020dc3fc end:0x020dc408
+
+src/auto/func_020db908.cpp:
+    complete
+    .text       start:0x020db908 end:0x020db9c0
+    .exception  start:0x020dc080 end:0x020dc094
+    .exceptix   start:0x020dc408 end:0x020dc414
+
+src/auto/func_020db9c0.cpp:
+    complete
+    .text       start:0x020db9c0 end:0x020dba70
+    .exception  start:0x020dc094 end:0x020dc0a8
+    .exceptix   start:0x020dc414 end:0x020dc420
+
+src/auto/func_020dba70.cpp:
+    complete
+    .text       start:0x020dba70 end:0x020dbb00
+    .exception  start:0x020dc0a8 end:0x020dc0cd
+    .exceptix   start:0x020dc420 end:0x020dc42c
+
+src/auto/func_020dbb00.cpp:
+    complete
+    .text       start:0x020dbb00 end:0x020dbb5c
+    .exception  start:0x020dc0d0 end:0x020dc0e4
+    .exceptix   start:0x020dc42c end:0x020dc438
+
+src/auto/BuildInfo.c:
+    complete
+    .text       start:0x02004b68 end:0x02004ba4
