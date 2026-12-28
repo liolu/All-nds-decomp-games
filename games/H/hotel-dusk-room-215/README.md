@@ -9,11 +9,11 @@ From the root of All-nds-decomp-games:
 ## Progress
 
 <!-- progress:start -->
-`███████████████████░` **97.38%** of the code matched · data 99.90% · 6230/6323 functions
+`████████████████████` **97.59%** of the code matched · data 99.90% · 6234/6323 functions
 
 | Part of the code | Files | Functions | Share of all code |
 |---|---|---|---|
-| Auto-matched (raw m2c output, to clean up) | 4973 | 4974/4974 | 89.76% |
+| Auto-matched (raw m2c output, to clean up) | 4977 | 4978/4978 | 89.97% |
 | Reused from other decompilations, not merged into files yet | 1256 | 1256/1256 | 7.62% |
 | Game code: `src/data/` | 5730 | 0/0 | 0.00% |
 

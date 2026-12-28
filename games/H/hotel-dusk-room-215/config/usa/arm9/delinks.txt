@@ -35786,3 +35786,19 @@ src/auto/__sinit_020ddc5c.cpp:
 src/auto/__sinit_020dde88.c:
     complete
     .init       start:0x020dde88 end:0x020dded4
+
+src/auto/func_0208be44.c:
+    complete
+    .text       start:0x0208be44 end:0x0208c188
+
+src/auto/func_0208dd38.cpp:
+    complete
+    .text       start:0x0208dd38 end:0x0208df88
+
+src/auto/func_020a1a5c.cpp:
+    complete
+    .text       start:0x020a1a5c end:0x020a2054
+
+src/auto/func_020a53cc.c:
+    complete
+    .text       start:0x020a53cc end:0x020a54dc
