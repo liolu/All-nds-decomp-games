@@ -67,10 +67,6 @@ src/auto/func_ov000_01ffc0f0.c:
     complete
     .text       start:0x01ffc0f0 end:0x01ffc0f4
 
-src/data/ov000_bss_01ffc4c0.c:
-    complete
-    .bss        start:0x01ffc4c0 end:0x01ffc500
-
 src/data/ov000_data_01ffc4a0.c:
     complete
     .data       start:0x01ffc4a0 end:0x01ffc4ac
@@ -138,3 +134,8 @@ src/auto/func_ov000_01ffb47c.cpp:
 src/auto/func_ov000_01ffb8ec.cpp:
     complete
     .text       start:0x01ffb8ec end:0x01ffbd84
+
+src/auto/func_ov000_01ffc278.cpp:
+    complete
+    .text       start:0x01ffc278 end:0x01ffc484
+    .bss        start:0x01ffc4c0 end:0x01ffc500

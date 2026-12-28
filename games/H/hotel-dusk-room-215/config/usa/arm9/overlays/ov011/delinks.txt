@@ -97,22 +97,6 @@ src/auto/func_ov011_02204a84.c:
     complete
     .text       start:0x02204a84 end:0x02204a88
 
-src/data/ov011_bss_022050c0.c:
-    complete
-    .bss        start:0x022050c0 end:0x022050d0
-
-src/data/ov011_bss_022050d0.c:
-    complete
-    .bss        start:0x022050d0 end:0x02205100
-
-src/data/ov011_data_02204d40.c:
-    complete
-    .data       start:0x02204d40 end:0x02204d7c
-
-src/data/ov011_data_02204d7c.c:
-    complete
-    .data       start:0x02204d7c end:0x02204d94
-
 src/data/ov011_data_02204d94.c:
     complete
     .data       start:0x02204d94 end:0x02204d9c
@@ -257,10 +241,6 @@ src/data/ov011_rodata_02204b78.c:
     complete
     .rodata     start:0x02204b78 end:0x02204bc0
 
-src/data/ov011_ctor_02204d1c.c:
-    complete
-    .ctor       start:0x02204d1c end:0x02204d20
-
 src/auto/func_ov011_021fd8f8.c:
     complete
     .text       start:0x021fd8f8 end:0x021fd93c
@@ -401,10 +381,14 @@ src/auto/func_ov011_0220368c.cpp:
     complete
     .text       start:0x0220368c end:0x02203db8
 
-src/auto/__sinit_ov011_02204bc0.c:
-    complete
-    .init       start:0x02204bc0 end:0x02204d1c
-
 src/auto/func_ov011_02203db8.cpp:
     complete
     .text       start:0x02203db8 end:0x022043c0
+
+src/auto/func_ov011_021ff914.cpp:
+    complete
+    .text       start:0x021ff914 end:0x021ffb68
+    .init       start:0x02204bc0 end:0x02204d1c
+    .ctor       start:0x02204d1c end:0x02204d20
+    .data       start:0x02204d40 end:0x02204d94
+    .bss        start:0x022050c0 end:0x02205100

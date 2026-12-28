@@ -65,10 +65,6 @@ src/data/ov025_bss_021fff34.c:
     complete
     .bss        start:0x021fff34 end:0x021fff60
 
-src/data/ov025_data_021ffd40.c:
-    complete
-    .data       start:0x021ffd40 end:0x021ffd5c
-
 src/data/ov025_data_021ffd5c.c:
     complete
     .data       start:0x021ffd5c end:0x021ffd64
@@ -228,3 +224,8 @@ src/auto/func_ov025_021fe870.cpp:
 src/auto/__sinit_ov025_021ffc70.cpp:
     complete
     .init       start:0x021ffc70 end:0x021ffd34
+
+src/auto/func_ov025_021ff614.cpp:
+    complete
+    .text       start:0x021ff614 end:0x021ffc2c
+    .data       start:0x021ffd40 end:0x021ffd5c

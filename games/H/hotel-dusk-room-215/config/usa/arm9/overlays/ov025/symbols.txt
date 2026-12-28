@@ -34,6 +34,12 @@ data_ov025_021ffc58 kind:data(any) addr:0x021ffc58
 data_ov025_021ffc64 kind:data(any) addr:0x021ffc64
 __sinit_ov025_021ffc70 kind:function(arm,size=0xc4) addr:0x021ffc70
 data_ov025_021ffd40 kind:data(any) addr:0x021ffd40
+data_ov025_021ffd44 kind:data(any) addr:0x021ffd44
+data_ov025_021ffd48 kind:data(any) addr:0x021ffd48
+data_ov025_021ffd4c kind:data(any) addr:0x021ffd4c
+data_ov025_021ffd50 kind:data(any) addr:0x021ffd50
+data_ov025_021ffd54 kind:data(any) addr:0x021ffd54
+data_ov025_021ffd58 kind:data(any) addr:0x021ffd58
 data_ov025_021ffd5c kind:data(any) addr:0x021ffd5c
 data_ov025_021ffd64 kind:data(any) addr:0x021ffd64
 data_ov025_021ffd6c kind:data(any) addr:0x021ffd6c
