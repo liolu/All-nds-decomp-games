@@ -179,3 +179,11 @@ src/auto/func_ov032_021fcfb4.c:
 src/auto/func_ov032_021fcbec.c:
     complete
     .text       start:0x021fcbec end:0x021fcea0
+
+src/auto/func_ov032_021fd8f0.c:
+    complete
+    .text       start:0x021fd8f0 end:0x021fde3c
+
+src/auto/func_ov032_021fde3c.c:
+    complete
+    .text       start:0x021fde3c end:0x021fe3ac

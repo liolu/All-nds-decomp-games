@@ -1,0 +1,154 @@
+#include "m2c.h"
+
+typedef struct {
+    s32 x, y, z;
+} Vec3;
+
+typedef struct {
+    u8 unk_00[0x110];
+} Buffer;
+
+typedef struct {
+    u8 pad_000[0xC];
+    u8 unk_00C[0x2A4];
+    Vec3 eye;
+    Vec3 target;
+    Vec3 side;
+    Vec3 up;
+    u8 camera[0x16C];
+    Buffer file;
+    u8 pad_55C[0x66E - 0x55C];
+    s16 unk_66E;
+    s16 unk_670;
+    s16 timer;
+    s16 y0;
+    s16 y1;
+    s16 x0;
+    s16 x1;
+    s32 unk_67C;
+    s32 unk_680;
+    s16 dx;
+    s16 dy;
+    s16 x;
+    s16 y;
+    s16 down;
+    s16 unk_68E;
+    s16 unk_690;
+    u8 unk_692;
+    u8 pad_693[0xCA0 - 0x693];
+    s16 unk_CA0;
+    s16 unk_CA2;
+    u8 pad_CA4[6];
+    s16 unk_CAA;
+    s16 unk_CAC;
+    s16 unk_CAE;
+} Obj;
+
+extern u8 data_020fd994[];
+extern u8 data_020fda08[];
+extern u8 data_020fe578[];
+extern u8 data_0210bc08[];
+extern u8 data_ov027_022008d0[];
+extern u8 data_ov027_022008ec[];
+extern u8 data_ov027_02200908[];
+extern u8 data_ov027_02200918[];
+extern u8 data_ov027_02200924[];
+extern u8 data_ov027_02200934[];
+extern u8 data_ov027_02200940[];
+extern u8 data_ov027_02200950[];
+extern u8 data_ov027_0220095c[];
+s32 func_01ff9880(Buffer *, void *, void *);
+s32 func_01ff98f8(Buffer *);
+void func_02005f34(void *, s32);
+void func_02005f48(void *, s32);
+void func_02007944(void *);
+void func_02007a5c(void *, s32);
+void func_0202627c(void *);
+void func_02026330(void *, s32, s32, s32);
+void func_02026bdc(void *, s32);
+void func_020270dc(void *, s32, s32);
+void func_02064c2c(Obj *);
+void func_02064da0(Obj *);
+void func_0208115c(void *, s32, s32);
+s32 func_02082f9c(void *, s32, s16, void *, void *, Buffer *);
+s32 func_020834ac(void *, s32);
+s32 func_020834fc(void *, s32, s16, s32, s32);
+void func_02088f64(void *, u8, u8, u8);
+void func_02088fac(void *, s32, s32, s32, s32);
+void func_02088fc4(void *, s32);
+void func_02088fec(void *, s32, f32, f32, f32);
+void func_02089074(void *, f32, f32);
+void func_02089238(void *, Vec3 *);
+void func_02089254(void *, Vec3 *);
+void func_02089270(void *, Vec3 *);
+void func_0208928c(void *, Vec3 *);
+void func_ov027_02200104(Obj *);
+void func_ov027_02200254(Obj *, s16);
+
+static inline void Vec3_Set(Vec3 *v, s32 x, s32 y, s32 z) {
+    v->x = x;
+    v->y = y;
+    v->z = z;
+}
+
+s32 func_ov027_021fcc34(Obj *self) {
+    func_02005f48(data_020fd994, 0);
+    func_02005f34(data_020fd994, 2);
+    func_02005f34(data_020fd994, 1);
+    func_020834ac(data_020fe578, 6);
+    func_020834ac(data_020fe578, 7);
+    func_020834ac(data_020fe578, 8);
+    func_02007944(data_020fda08);
+    func_02007a5c(data_020fda08, 0);
+    func_0208115c(data_0210bc08, 0, 0);
+    func_0208115c(data_0210bc08, 1, 0);
+    func_02064c2c(self);
+    func_02064da0(self);
+    func_02088f64(self->camera, 0, 0, 0);
+    func_02088fac(self->camera, 0, 0, 0xFF, 0xBF);
+    func_02088fec(self->camera, 0x1E, 1.3350785f, 0.1f, 60.0f);
+    func_02088fc4(self->camera, 0);
+    func_02089074(self->camera, 0.1f, 60.0f);
+    Vec3_Set(&self->eye, 0, 0, 0x4000);
+    Vec3_Set(&self->up, 0, 0x1000, 0);
+    Vec3_Set(&self->target, 0, 0, 0);
+    Vec3_Set(&self->side, -0x1000, 0, 0);
+    func_02089254(self->camera, &self->eye);
+    func_02089270(self->camera, &self->side);
+    func_02089238(self->camera, &self->up);
+    func_0208928c(self->camera, &self->target);
+    func_01ff9880(&self->file, data_ov027_022008d0, data_ov027_022008ec);
+    func_02082f9c(data_020fe578, 6, 1, data_ov027_02200908, data_ov027_02200918, &self->file);
+    func_020834fc(data_020fe578, 6, 1, -1, -1);
+    func_02082f9c(data_020fe578, 6, 4, data_ov027_02200924, data_ov027_02200934, &self->file);
+    func_020834fc(data_020fe578, 6, 4, -1, -1);
+    func_02082f9c(data_020fe578, 6, 5, data_ov027_02200940, data_ov027_02200950, &self->file);
+    func_020834fc(data_020fe578, 6, 5, -1, -1);
+    func_02082f9c(data_020fe578, 6, 6, data_ov027_0220095c, data_ov027_02200950, &self->file);
+    func_020834fc(data_020fe578, 6, 6, -1, -1);
+    func_01ff98f8(&self->file);
+    func_ov027_02200104(self);
+    self->unk_692 = 0;
+    self->unk_CA0 = -1;
+    self->unk_CA2 = -2;
+    func_ov027_02200254(self, 4);
+    func_0202627c(self->unk_00C);
+    func_02026330(self->unk_00C, 0x27, 0, 0);
+    func_02026bdc(self->unk_00C, 0x3C);
+    self->unk_66E = 0;
+    self->unk_670 = 0;
+    self->timer   = 0;
+    self->unk_68E = 0;
+    self->unk_690 = -1;
+    self->y0      = 0;
+    self->y1      = 0xC0;
+    self->x0      = 0xE;
+    self->x1      = 0xB9;
+    self->unk_680 = 0;
+    self->unk_67C = 0;
+    self->unk_CAC = 0;
+    self->unk_CAA = 0;
+    self->unk_CAE = 0;
+    func_020270dc(self->unk_00C, 0x64, 0xFFFF);
+    return 1;
+}

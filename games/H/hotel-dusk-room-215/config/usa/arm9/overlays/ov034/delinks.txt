@@ -420,3 +420,19 @@ src/auto/func_ov034_02200d7c.c:
 src/auto/func_ov034_0220323c.c:
     complete
     .text       start:0x0220323c end:0x022032c0
+
+src/auto/func_ov034_021fd470.c:
+    complete
+    .text       start:0x021fd470 end:0x021fdb64
+
+src/auto/func_ov034_021fde80.cpp:
+    complete
+    .text       start:0x021fde80 end:0x021fed64
+
+src/auto/func_ov034_021ff17c.c:
+    complete
+    .text       start:0x021ff17c end:0x021ff5dc
+
+src/auto/func_ov034_021ff5dc.cpp:
+    complete
+    .text       start:0x021ff5dc end:0x0220020c

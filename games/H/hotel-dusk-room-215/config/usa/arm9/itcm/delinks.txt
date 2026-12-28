@@ -354,3 +354,7 @@ src/auto/func_01ff9fb4.c:
 src/auto/func_01ffa078.c:
     complete
     .text       start:0x01ffa078 end:0x01ffa124
+
+src/auto/func_01ff82dc.cpp:
+    complete
+    .text       start:0x01ff82dc end:0x01ff86e4

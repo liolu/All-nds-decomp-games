@@ -272,3 +272,11 @@ src/auto/func_ov029_021ffa8c.c:
 src/auto/func_ov029_021ffe34.c:
     complete
     .text       start:0x021ffe34 end:0x021fff2c
+
+src/auto/func_ov029_021fe7c0.c:
+    complete
+    .text       start:0x021fe7c0 end:0x021fec04
+
+src/auto/func_ov029_021fec04.c:
+    complete
+    .text       start:0x021fec04 end:0x021ff3e8

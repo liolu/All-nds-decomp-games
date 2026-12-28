@@ -256,3 +256,39 @@ src/auto/func_ov027_02200104.c:
 src/auto/func_ov027_02200268.cpp:
     complete
     .text       start:0x02200268 end:0x02200340
+
+src/auto/func_ov027_021fcc34.c:
+    complete
+    .text       start:0x021fcc34 end:0x021fcfd0
+
+src/auto/func_ov027_021fd710.cpp:
+    complete
+    .text       start:0x021fd710 end:0x021fdbfc
+
+src/auto/func_ov027_021fde08.c:
+    complete
+    .text       start:0x021fde08 end:0x021fe46c
+
+src/auto/func_ov027_021fe46c.c:
+    complete
+    .text       start:0x021fe46c end:0x021fe9ac
+
+src/auto/func_ov027_021fe9ac.c:
+    complete
+    .text       start:0x021fe9ac end:0x021fee34
+
+src/auto/func_ov027_021fee34.c:
+    complete
+    .text       start:0x021fee34 end:0x021ff2bc
+
+src/auto/func_ov027_021ff340.c:
+    complete
+    .text       start:0x021ff340 end:0x021ff708
+
+src/auto/func_ov027_021ff708.c:
+    complete
+    .text       start:0x021ff708 end:0x021ffad8
+
+src/auto/func_ov027_021ffad8.cpp:
+    complete
+    .text       start:0x021ffad8 end:0x021fff88

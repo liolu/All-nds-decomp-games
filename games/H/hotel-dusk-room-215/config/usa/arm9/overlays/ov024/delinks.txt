@@ -448,3 +448,11 @@ src/auto/func_ov024_021feffc.c:
 src/auto/func_ov024_021ff5a4.c:
     complete
     .text       start:0x021ff5a4 end:0x02200128
+
+src/auto/func_ov024_02200128.c:
+    complete
+    .text       start:0x02200128 end:0x02200ee8
+
+src/auto/func_ov024_02200ee8.c:
+    complete
+    .text       start:0x02200ee8 end:0x02201d54

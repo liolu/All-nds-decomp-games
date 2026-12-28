@@ -232,3 +232,15 @@ src/auto/func_ov030_02200810.cpp:
 src/auto/func_ov030_02200a04.cpp:
     complete
     .text       start:0x02200a04 end:0x02200b9c
+
+src/auto/func_ov030_021fccc0.c:
+    complete
+    .text       start:0x021fccc0 end:0x021fd3b4
+
+src/auto/func_ov030_021fffc0.cpp:
+    complete
+    .text       start:0x021fffc0 end:0x02200474
+
+src/auto/func_ov030_02200b9c.cpp:
+    complete
+    .text       start:0x02200b9c end:0x02200f90
