@@ -4877,7 +4877,7 @@ src/donor/_fflt.c:
 
 src/donor/_ffltu.c:
     complete
-    .text       start:0x020d91cc end:0x020d9214
+    .text       start:0x020d91cc end:0x020d927c
 
 src/donor/_fmul.c:
     complete
@@ -35998,3 +35998,35 @@ src/auto/func_020c289c.c:
 src/auto/func_020c1d90.c:
     complete
     .text       start:0x020c1d90 end:0x020c1eec
+
+src/auto/func_02055c30.c:
+    complete
+    .text       start:0x02055c30 end:0x02055cf0
+
+src/auto/func_0205cca0.c:
+    complete
+    .text       start:0x0205cca0 end:0x0205d010
+
+src/auto/func_020886c8.c:
+    complete
+    .text       start:0x020886c8 end:0x02088810
+
+src/auto/func_0208a740.cpp:
+    complete
+    .text       start:0x0208a740 end:0x0208ab58
+
+src/auto/func_0208e508.cpp:
+    complete
+    .text       start:0x0208e508 end:0x0208eb38
+
+src/auto/func_02091de8.c:
+    complete
+    .text       start:0x02091de8 end:0x02092bc4
+
+src/auto/func_020cafd8.c:
+    complete
+    .text       start:0x020cafd8 end:0x020cb0d8
+
+src/auto/func_020cbe00.c:
+    complete
+    .text       start:0x020cbe00 end:0x020cbf74

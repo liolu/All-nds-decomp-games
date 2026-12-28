@@ -29612,6 +29612,7 @@ from:0x020d76a0 kind:arm_branch to:0x020d812c module:main
 from:0x020d8100 kind:load to:0x021fcb04 module:main
 from:0x020d8128 kind:arm_branch to:0x020d76a4 module:main
 from:0x020d84d8 kind:arm_branch to:0x020d9558 module:main
+from:0x020d9220 kind:arm_branch to:0x020d91d0 module:main
 from:0x020d953c kind:load to:0x021fcb04 module:main
 from:0x020d9554 kind:arm_branch to:0x020d84dc module:main
 from:0x020d97d0 kind:arm_branch to:0x020d97e4 module:main

@@ -556,3 +556,7 @@ src/auto/func_ov020_021fcd40.cpp:
 src/auto/__sinit_ov020_02201de4.cpp:
     complete
     .init       start:0x02201de4 end:0x02201ee0
+
+src/auto/func_ov020_021fefb4.c:
+    complete
+    .text       start:0x021fefb4 end:0x021ff240

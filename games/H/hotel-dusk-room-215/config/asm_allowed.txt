@@ -30,3 +30,4 @@ func_020bc8bc  matrix setter of the fx library, written in Thumb assembly: one c
 func_020bc8dc  matrix setter of the fx library, written in Thumb assembly: one constant loaded in several registers for stmia with writeback
 func_020bc900  matrix setter of the fx library, written in Thumb assembly: one constant loaded in several registers for stmia with writeback
 func_020bc924  matrix setter of the fx library, written in Thumb assembly: one constant loaded in several registers for stmia with writeback
+func_020d9214  Metrowerks 64-bit integer to float, hand-written: clz, and a branch into the middle of _ffltu
