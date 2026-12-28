@@ -428,3 +428,7 @@ src/auto/func_ov013_02200eac.c:
 src/auto/func_ov013_02200a4c.c:
     complete
     .text       start:0x02200a4c end:0x02200bd0
+
+src/auto/__sinit_ov013_02201a58.c:
+    complete
+    .init       start:0x02201a58 end:0x02201b14

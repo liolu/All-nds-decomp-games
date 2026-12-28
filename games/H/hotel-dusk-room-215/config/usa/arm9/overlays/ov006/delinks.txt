@@ -236,3 +236,7 @@ src/auto/func_ov006_021ff6f4.cpp:
 src/auto/func_ov006_022000bc.cpp:
     complete
     .text       start:0x022000bc end:0x02200cac
+
+src/auto/__sinit_ov006_02200db4.cpp:
+    complete
+    .init       start:0x02200db4 end:0x02200e00

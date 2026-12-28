@@ -232,3 +232,7 @@ src/auto/func_ov022_022016ac.c:
 src/auto/func_ov022_02201714.c:
     complete
     .text       start:0x02201714 end:0x02201d40
+
+src/auto/__sinit_ov022_02201e24.cpp:
+    complete
+    .init       start:0x02201e24 end:0x02201edc

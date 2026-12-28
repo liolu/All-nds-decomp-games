@@ -279,3 +279,7 @@ src/auto/func_ov039_021fcd24.cpp:
 src/auto/func_ov039_021fdf30.c:
     complete
     .text       start:0x021fdf30 end:0x021fe2d4
+
+src/auto/__sinit_ov039_021fe834.cpp:
+    complete
+    .init       start:0x021fe834 end:0x021fe998

@@ -35698,3 +35698,91 @@ src/auto/func_02089ed4.cpp:
 src/auto/func_0208a0a8.cpp:
     complete
     .text       start:0x0208a0a8 end:0x0208a27c
+
+src/auto/__sinit_020dc4e0.cpp:
+    complete
+    .init       start:0x020dc4e0 end:0x020dc89c
+
+src/auto/__sinit_020dc89c.cpp:
+    complete
+    .init       start:0x020dc89c end:0x020dc920
+
+src/auto/__sinit_020dc920.c:
+    complete
+    .init       start:0x020dc920 end:0x020dc9a8
+
+src/auto/__sinit_020dc9a8.cpp:
+    complete
+    .init       start:0x020dc9a8 end:0x020dca30
+
+src/auto/__sinit_020dca30.c:
+    complete
+    .init       start:0x020dca30 end:0x020dcab8
+
+src/auto/__sinit_020dcab8.c:
+    complete
+    .init       start:0x020dcab8 end:0x020dcbc8
+
+src/auto/__sinit_020dcbc8.cpp:
+    complete
+    .init       start:0x020dcbc8 end:0x020dcc8c
+
+src/auto/__sinit_020dcc8c.cpp:
+    complete
+    .init       start:0x020dcc8c end:0x020dcd4c
+
+src/auto/__sinit_020dcd4c.cpp:
+    complete
+    .init       start:0x020dcd4c end:0x020dcea4
+
+src/auto/__sinit_020dcea4.c:
+    complete
+    .init       start:0x020dcea4 end:0x020dcf68
+
+src/auto/__sinit_020dcf68.c:
+    complete
+    .init       start:0x020dcf68 end:0x020dd00c
+
+src/auto/__sinit_020dd00c.cpp:
+    complete
+    .init       start:0x020dd00c end:0x020dd10c
+
+src/auto/__sinit_020dd10c.c:
+    complete
+    .init       start:0x020dd10c end:0x020dd240
+
+src/auto/__sinit_020dd240.c:
+    complete
+    .init       start:0x020dd240 end:0x020dd28c
+
+src/auto/__sinit_020dd28c.cpp:
+    complete
+    .init       start:0x020dd28c end:0x020dd2d8
+
+src/auto/__sinit_020dd2d8.cpp:
+    complete
+    .init       start:0x020dd2d8 end:0x020dd418
+
+src/auto/__sinit_020dd418.c:
+    complete
+    .init       start:0x020dd418 end:0x020dd744
+
+src/auto/__sinit_020dd744.cpp:
+    complete
+    .init       start:0x020dd744 end:0x020dd8b8
+
+src/auto/__sinit_020dd8b8.c:
+    complete
+    .init       start:0x020dd8b8 end:0x020dda6c
+
+src/auto/__sinit_020dda6c.cpp:
+    complete
+    .init       start:0x020dda6c end:0x020ddc5c
+
+src/auto/__sinit_020ddc5c.cpp:
+    complete
+    .init       start:0x020ddc5c end:0x020dde88
+
+src/auto/__sinit_020dde88.c:
+    complete
+    .init       start:0x020dde88 end:0x020dded4

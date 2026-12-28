@@ -377,3 +377,7 @@ src/auto/func_ov028_02201bcc.cpp:
 src/auto/func_ov028_02202404.cpp:
     complete
     .text       start:0x02202404 end:0x02202994
+
+src/auto/__sinit_ov028_02202bc4.cpp:
+    complete
+    .init       start:0x02202bc4 end:0x02202e30

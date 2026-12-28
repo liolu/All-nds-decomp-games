@@ -312,3 +312,7 @@ src/auto/func_ov004_021fd95c.cpp:
 src/auto/func_ov004_021fe968.c:
     complete
     .text       start:0x021fe968 end:0x021fed50
+
+src/auto/__sinit_ov004_02204020.cpp:
+    complete
+    .init       start:0x02204020 end:0x022040bc
