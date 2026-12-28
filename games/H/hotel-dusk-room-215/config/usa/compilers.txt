@@ -1575,3 +1575,39 @@ src/auto/func_01ffa078.c 1.2/sp2p3 -O4,p
 src/auto/func_02079cc8.cpp 2.0/sp1p2 -O4,p
 src/auto/func_020aa4dc.cpp 2.0/sp1p2 -O4,p
 src/auto/func_020cb72c.c 1.2/sp2p3 -O4,p
+src/auto/_ddiv.c 2.0/sp1p5
+src/auto/_fdiv.c 2.0/sp1p5
+src/auto/__FindExceptionTable.c 1.2/sp2p3
+src/auto/Mod.c 2.0/sp1p5 -thumb
+src/auto/VBlankIntrWait.c 2.0/sp1p5 -thumb
+src/auto/LZ77UnCompReadNormalWrite8bit.c 2.0/sp1p5 -thumb
+src/auto/CpuFastSet.c 2.0/sp1p5 -thumb
+src/auto/BitUnPack.c 2.0/sp1p5 -thumb
+src/auto/SoftReset.c 2.0/sp1p5 -thumb
+src/auto/Halt.c 2.0/sp1p5 -thumb
+src/auto/GetCRC16.c 2.0/sp1p5 -thumb
+src/auto/IsDebugger.c 2.0/sp1p5 -thumb
+src/auto/RLUnCompReadNormalWrite8bit.c 2.0/sp1p5 -thumb
+src/auto/LZ77UnCompReadByCallbackWrite16bit.c 2.0/sp1p5 -thumb
+src/auto/HuffUnCompReadByCallback.c 2.0/sp1p5 -thumb
+src/auto/Sqrt.c 2.0/sp1p5 -thumb
+src/auto/CpuSet.c 2.0/sp1p5 -thumb
+src/auto/WaitByLoop.c 2.0/sp1p5 -thumb
+src/auto/Div.c 2.0/sp1p5 -thumb
+src/auto/RLUnCompReadByCallbackWrite16bit.c 2.0/sp1p5 -thumb
+src/auto/IntrWait.c 2.0/sp1p5 -thumb
+src/auto/func_020bbd40.c 2.0/sp1p5 -thumb
+src/auto/func_020bbe60.c 2.0/sp1p5 -thumb
+src/auto/func_020bbd34.c 2.0/sp1p5 -thumb
+src/auto/func_020bbe7c.c 2.0/sp1p5 -thumb
+src/auto/func_020bbe98.c 2.0/sp1p5 -thumb
+src/auto/func_020bc31c.c 2.0/sp1p5 -thumb
+src/auto/func_020bc334.c 2.0/sp1p5 -thumb
+src/auto/func_020bc8dc.c 2.0/sp1p5 -thumb
+src/auto/func_020bc900.c 2.0/sp1p5 -thumb
+src/auto/func_020bc924.c 2.0/sp1p5 -thumb
+src/auto/func_020c8298.c 2.0/sp1p5
+src/auto/func_020bc8bc.c 2.0/sp1p5 -thumb
+src/auto/func_020c27b0.c 1.2/sp2p3
+src/auto/func_020c289c.c 1.2/sp2p3
+src/auto/func_020c1d90.c 1.2/sp2p3

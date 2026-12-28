@@ -35802,3 +35802,199 @@ src/auto/func_020a1a5c.cpp:
 src/auto/func_020a53cc.c:
     complete
     .text       start:0x020a53cc end:0x020a54dc
+
+src/auto/_dadd.c:
+    complete
+    .text       start:0x020d7694 end:0x020d79ac
+
+src/auto/_dsub.c:
+    complete
+    .text       start:0x020d811c end:0x020d84d0
+
+src/auto/_fadd.c:
+    complete
+    .text       start:0x020d84d0 end:0x020d86ec
+
+src/auto/_fsub.c:
+    complete
+    .text       start:0x020d954c end:0x020d97c4
+
+src/auto/_ll_mod.c:
+    complete
+    .text       start:0x020d97c4 end:0x020d9984
+
+src/auto/_ll_udiv.c:
+    complete
+    .text       start:0x020d9984 end:0x020d99cc
+
+src/auto/_u32_div_f.c:
+    complete
+    .text       start:0x020d9bd8 end:0x020d9dbc
+
+src/auto/_ddiv.c:
+    complete
+    .text       start:0x020d9dd4 end:0x020da318
+
+src/auto/_fdiv.c:
+    complete
+    .text       start:0x020d8cd4 end:0x020d908c
+
+src/auto/__FindExceptionTable.c:
+    complete
+    .text       start:0x020dbf34 end:0x020dbf54
+
+src/auto/Mod.c:
+    complete
+    .text       start:0x020042c0 end:0x020042c6
+
+src/auto/VBlankIntrWait.c:
+    complete
+    .text       start:0x02004712 end:0x02004718
+
+src/auto/LZ77UnCompReadNormalWrite8bit.c:
+    complete
+    .text       start:0x0200407a end:0x0200407e
+
+src/auto/CpuFastSet.c:
+    complete
+    .text       start:0x020040da end:0x020040de
+
+src/auto/BitUnPack.c:
+    complete
+    .text       start:0x02004138 end:0x0200413c
+
+src/auto/SoftReset.c:
+    complete
+    .text       start:0x02004198 end:0x0200419c
+
+src/auto/Halt.c:
+    complete
+    .text       start:0x02004202 end:0x02004206
+
+src/auto/GetCRC16.c:
+    complete
+    .text       start:0x02004262 end:0x02004266
+
+src/auto/IsDebugger.c:
+    complete
+    .text       start:0x02004332 end:0x02004336
+
+src/auto/RLUnCompReadNormalWrite8bit.c:
+    complete
+    .text       start:0x02004394 end:0x02004398
+
+src/auto/LZ77UnCompReadByCallbackWrite16bit.c:
+    complete
+    .text       start:0x02004416 end:0x0200441a
+
+src/auto/HuffUnCompReadByCallback.c:
+    complete
+    .text       start:0x0200447a end:0x0200447e
+
+src/auto/Sqrt.c:
+    complete
+    .text       start:0x020044f8 end:0x020044fc
+
+src/auto/CpuSet.c:
+    complete
+    .text       start:0x0200456a end:0x0200456e
+
+src/auto/WaitByLoop.c:
+    complete
+    .text       start:0x020045da end:0x020045de
+
+src/auto/Div.c:
+    complete
+    .text       start:0x0200463a end:0x0200463e
+
+src/auto/RLUnCompReadByCallbackWrite16bit.c:
+    complete
+    .text       start:0x0200468c end:0x02004690
+
+src/auto/IntrWait.c:
+    complete
+    .text       start:0x02004790 end:0x02004794
+
+src/auto/func_020bbd40.c:
+    complete
+    .text       start:0x020bbd40 end:0x020bbd4c
+
+src/auto/func_020bbe60.c:
+    complete
+    .text       start:0x020bbe60 end:0x020bbe7c
+
+src/auto/func_020c2bf4.c:
+    complete
+    .text       start:0x020c2bf4 end:0x020c2bfc
+
+src/auto/func_020c2bfc.c:
+    complete
+    .text       start:0x020c2bfc end:0x020c2c04
+
+src/auto/func_020c327c.c:
+    complete
+    .text       start:0x020c327c end:0x020c3284
+
+src/auto/func_020c3b74.c:
+    complete
+    .text       start:0x020c3b74 end:0x020c3b7c
+
+src/auto/func_020dbfb4.c:
+    complete
+    .text       start:0x020dbfb4 end:0x020dc000
+
+src/auto/func_020bbd34.c:
+    complete
+    .text       start:0x020bbd34 end:0x020bbd40
+
+src/auto/func_020bbe7c.c:
+    complete
+    .text       start:0x020bbe7c end:0x020bbe98
+
+src/auto/func_020bbe98.c:
+    complete
+    .text       start:0x020bbe98 end:0x020bbeb0
+
+src/auto/func_020bc31c.c:
+    complete
+    .text       start:0x020bc31c end:0x020bc332
+
+src/auto/func_020bc334.c:
+    complete
+    .text       start:0x020bc334 end:0x020bc34e
+
+src/auto/func_020bc8dc.c:
+    complete
+    .text       start:0x020bc8dc end:0x020bc900
+
+src/auto/func_020bc900.c:
+    complete
+    .text       start:0x020bc900 end:0x020bc924
+
+src/auto/func_020bc924.c:
+    complete
+    .text       start:0x020bc924 end:0x020bc946
+
+src/auto/func_020c8298.c:
+    complete
+    .text       start:0x020c8298 end:0x020c8518
+
+src/auto/func_020bc8bc.c:
+    complete
+    .text       start:0x020bc8bc end:0x020bc8da
+
+src/auto/func_020c081c.c:
+    complete
+    .text       start:0x020c081c end:0x020c0850
+
+src/auto/func_020c27b0.c:
+    complete
+    .text       start:0x020c27b0 end:0x020c289c
+
+src/auto/func_020c289c.c:
+    complete
+    .text       start:0x020c289c end:0x020c29cc
+
+src/auto/func_020c1d90.c:
+    complete
+    .text       start:0x020c1d90 end:0x020c1eec
