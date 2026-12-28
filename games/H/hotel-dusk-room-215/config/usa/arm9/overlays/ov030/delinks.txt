@@ -239,3 +239,7 @@ src/auto/func_ov030_021fd700.cpp:
     .init       start:0x022016f8 end:0x02201744
     .ctor       start:0x02201744 end:0x02201748
     .bss        start:0x022019a0 end:0x022019e0
+
+src/auto/func_ov030_02200f90.c:
+    complete
+    .text       start:0x02200f90 end:0x02201218

@@ -548,3 +548,7 @@ src/auto/func_ov020_0220063c.c:
 src/auto/func_ov020_02200bec.cpp:
     complete
     .text       start:0x02200bec end:0x0220113c
+
+src/auto/func_ov020_021fcd40.cpp:
+    complete
+    .text       start:0x021fcd40 end:0x021fd13c
