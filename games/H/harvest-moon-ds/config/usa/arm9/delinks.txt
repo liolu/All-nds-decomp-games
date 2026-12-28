@@ -41669,3 +41669,19 @@ src/auto/func_020bf48c.cpp:
 src/auto/func_0212f788.c:
     complete
     .text       start:0x0212f788 end:0x0212f810
+
+src/auto/func_0214eea8.cpp:
+    complete
+    .text       start:0x0214eea8 end:0x0214ef04
+
+src/auto/func_0214ef04.cpp:
+    complete
+    .text       start:0x0214ef04 end:0x0214efb4
+
+src/auto/func_0214efb4.cpp:
+    complete
+    .text       start:0x0214efb4 end:0x0214f010
+
+src/auto/_fdiv.c:
+    complete
+    .text       start:0x0214c9fc end:0x0214cdb4

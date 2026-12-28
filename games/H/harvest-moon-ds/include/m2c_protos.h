@@ -6952,7 +6952,7 @@ void func_0214db58(int, void *);
 u8 func_0214dc60(void *);
 #endif
 #ifndef M2C_SELF_func_0214ee10
-void func_0214ee10(void *);
+void __end__catch(void *);
 #endif
 #ifndef M2C_SELF_func_0214ee64
 void func_0214ee64(void);
