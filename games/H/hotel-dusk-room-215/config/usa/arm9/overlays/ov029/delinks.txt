@@ -280,3 +280,7 @@ src/auto/func_ov029_021fe7c0.c:
 src/auto/func_ov029_021fec04.c:
     complete
     .text       start:0x021fec04 end:0x021ff3e8
+
+src/auto/func_ov029_021fe1d0.c:
+    complete
+    .text       start:0x021fe1d0 end:0x021fe440

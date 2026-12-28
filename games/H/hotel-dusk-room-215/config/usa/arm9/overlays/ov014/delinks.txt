@@ -204,3 +204,7 @@ src/auto/func_ov014_021fcc60.c:
 src/auto/func_ov014_021fd2b4.c:
     complete
     .text       start:0x021fd2b4 end:0x021fd93c
+
+src/auto/func_ov014_021fdd94.c:
+    complete
+    .text       start:0x021fdd94 end:0x021fe014
