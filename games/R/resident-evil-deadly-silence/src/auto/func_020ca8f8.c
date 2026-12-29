@@ -7,7 +7,7 @@ typedef struct {
 } Mid;
 
 typedef struct {
-    u8 pad[0x4C];
+    u8 unk_00[0x4C];
     Mid *mid;
 } Top;
 

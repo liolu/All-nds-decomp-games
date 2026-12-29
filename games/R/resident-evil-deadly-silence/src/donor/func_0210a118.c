@@ -81,9 +81,9 @@ extern struct {
     u16 bufSize;
     TPiCalibrateParam calibrate;
     u16 calibrate_flg;
-    vu16 state;
-    vu16 err_flg;
-    vu16 command_flg;
+    u16 state;
+    u16 err_flg;
+    u16 command_flg;
 } data_0215a828;
 void func_0210a118(const TPCalibrateParam *param) {
     OSIntrMode enabled;

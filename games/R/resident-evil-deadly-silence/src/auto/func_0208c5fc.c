@@ -2,12 +2,20 @@
 #include "engine.h"
 #include "m2c.h"
 
-s32 func_0208c5fc(s32 arg0, s32 arg1) {
-    if (((s32) M2C_FIELD(arg0, s16 *, 0x4C0) < arg1) && ((s32) M2C_FIELD(arg0, s16 *, 0x4C2) < arg1)) {
+typedef struct {
+    u8 unk_00[0x4be];
+    s8 unk_4be;
+    u8 unk_4bf;
+    s16 unk_4c0;
+    s16 unk_4c2;
+} Obj;
+
+s32 func_0208c5fc(Obj *arg0, s32 arg1) {
+    if (((s32) arg0->unk_4c0 < arg1) && ((s32) arg0->unk_4c2 < arg1)) {
         return 0;
     }
-    M2C_FIELD(arg0, s16 *, 0x4C0) = 0;
-    M2C_FIELD(arg0, s16 *, 0x4C2) = 0;
-    M2C_FIELD(arg0, s8 *, 0x4BE)  = (s8) (M2C_FIELD(arg0, s8 *, 0x4BE) + 1);
+    arg0->unk_4c0 = 0;
+    arg0->unk_4c2 = 0;
+    arg0->unk_4be = (s8) (arg0->unk_4be + 1);
     return 1;
 }

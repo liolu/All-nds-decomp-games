@@ -2,9 +2,9 @@
 #include "engine.h"
 #include "m2c.h"
 
-void func_0200d514(M2C_UNK, M2C_UNK, M2C_UNK);
+#include "globals.h"
 
-extern M2C_UNK data_0213aca8;
+void func_0200d514(M2C_UNK, M2C_UNK, M2C_UNK);
 
 void func_020b75c8(s32 arg0, s32 arg1, s32 arg2) {
     func_0200d514((s32) (u16) M2C_FIELD(((arg0 * 0xC) + (s32) &data_0213aca8), s32 *, 4), arg1, (s32) (u16) arg2);

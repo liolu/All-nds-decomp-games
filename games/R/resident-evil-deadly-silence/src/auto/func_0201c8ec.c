@@ -1,28 +1,48 @@
 /* compiler: 1.2/sp2p3 -O4,s */
 #include "m2c.h"
 
+#include "globals.h"
+
+typedef struct {
+    s32 unk_00;
+    s32 unk_04;
+    s32 unk_08;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0xa];
+    u8 unk_0a;
+    u8 unk_0b[0x39];
+    s16 unk_44;
+    u8 unk_46[0x4c];
+    u8 unk_92;
+    u8 unk_93[0x15];
+    s16 unk_a8;
+    u8 unk_aa[0xcc];
+    s16 unk_176;
+    s16 unk_178;
+} Obj;
+
 s32 func_01ffd2c4(M2C_UNK *, M2C_UNK);              /* extern */
 s32 func_020d9650();                                /* extern */
-extern s32 data_027e0018;
-extern M2C_UNK data_027e0054;
 
-void func_0201c8ec(void *arg0) {
-    M2C_FIELD(arg0, s16 *, 0xA8)        = (s16) (M2C_FIELD(arg0, s16 *, 0xA8) + 1);
-    M2C_FIELD(&data_027e0054, s32 *, 0) = (s32) M2C_FIELD(arg0, s16 *, 0x176);
-    M2C_FIELD(&data_027e0054, s32 *, 8) = (s32) M2C_FIELD(arg0, s16 *, 0x178);
-    M2C_FIELD(&data_027e0054, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s16 *, 0x44)        = (s16) (M2C_FIELD(arg0, s16 *, 0x44) + func_01ffd2c4(&data_027e0054, 4));
+void func_0201c8ec(Obj *arg0) {
+    arg0->unk_a8                      = (s16) (arg0->unk_a8 + 1);
+    ((Unk1 *) &data_027e0054)->unk_00 = (s32) arg0->unk_176;
+    ((Unk1 *) &data_027e0054)->unk_08 = (s32) arg0->unk_178;
+    ((Unk1 *) &data_027e0054)->unk_04 = 0;
+    arg0->unk_44                      = (s16) (arg0->unk_44 + func_01ffd2c4(&data_027e0054, 4));
     if ((func_020d9650() & 1) && ((s32) data_027e0018 < 0x2328)) {
-        M2C_FIELD(arg0, u8 *, 0xA) = (u8) (M2C_FIELD(arg0, u8 *, 0xA) - 1);
-        if (M2C_FIELD(arg0, u8 *, 0xA) == 7) {
-            M2C_FIELD(arg0, u8 *, 0xA) = 4U;
+        arg0->unk_0a = (u8) (arg0->unk_0a - 1);
+        if (arg0->unk_0a == 7) {
+            arg0->unk_0a = 4U;
         }
         return;
     }
-    if ((M2C_FIELD(arg0, u8 *, 0x92) != 0) || ((s32) data_027e0018 < 0xBB8)) {
-        M2C_FIELD(arg0, u8 *, 0xA) = (u8) (M2C_FIELD(arg0, u8 *, 0xA) - 1);
-        if (M2C_FIELD(arg0, u8 *, 0xA) == 7) {
-            M2C_FIELD(arg0, u8 *, 0xA) = 4U;
+    if ((arg0->unk_92 != 0) || ((s32) data_027e0018 < 0xBB8)) {
+        arg0->unk_0a = (u8) (arg0->unk_0a - 1);
+        if (arg0->unk_0a == 7) {
+            arg0->unk_0a = 4U;
         }
     }
 }

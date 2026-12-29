@@ -4,10 +4,10 @@
 typedef unsigned short int u16;
 typedef unsigned long u32;
 typedef unsigned long long int u64;
-typedef volatile u16 vu16;
-typedef volatile u32 vu32;
+typedef u16 u16;
+typedef u32 u32;
 typedef u16 REGType16;
-typedef vu16 REGType16v;
+typedef u16 REGType16v;
 typedef struct OSiAlarm OSAlarm;
 typedef enum {
     OS_TIMER_0 = 0,
@@ -41,7 +41,7 @@ extern u32 data_027e0000[];
 typedef u32 OSIrqMask;
 extern OSIrqMask func_021027c8(OSIrqMask mask);
 static inline void OS_SetIrqCheckFlag(OSIrqMask intr) {
-    *(vu32 *) ((((u32) data_027e0000) + 0x00003fc0) + 0x38) |= (u32) intr;
+    *(u32 *) ((((u32) data_027e0000) + 0x00003fc0) + 0x38) |= (u32) intr;
 }
 extern void func_0210538c(OSAlarm *alarm);
 extern void func_021051e4(OSAlarm *alarm, OSTick fire);

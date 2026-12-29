@@ -1,10 +1,15 @@
 #include "engine.h"
 #include "m2c.h"
 
-extern M2C_UNK data_0213bb18;
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x101];
+    u8 unk_101;
+} Obj;
 
 void func_02095900(void) {
-    if (M2C_FIELD(&data_0213bb18, u8 *, 0x101) == 0) {
-        M2C_FIELD(&data_0213bb18, u8 *, 0x101) = 1U;
+    if (((Obj *) &data_0213bb18)->unk_101 == 0) {
+        ((Obj *) &data_0213bb18)->unk_101 = 1U;
     }
 }

@@ -14,9 +14,7 @@ void func_020f6e88(u8 *param_1, s32 param_2, s32 param_3, u32 param_4) {
     u8 *puVar6;
     u32 uVar2;
     s32 cVar7;
-    s32 bVar8;
     u32 local_34[7];
-    u32 fl;
     u32 v3;
     s32 iVar3;
     s32 iVar5;

@@ -2,10 +2,21 @@
 #include "engine.h"
 #include "m2c.h"
 
-void func_0201697c(s32 arg0) {
-    M2C_FIELD(arg0, void **, 0x90) = (void *) M2C_FIELD(arg0, void **, 0x8C);
-    M2C_FIELD(arg0, void **, 0x90) = (void *) (M2C_FIELD(arg0, void **, 0x90) + (M2C_FIELD(arg0, u8 *, 4) * 4));
-    M2C_FIELD(arg0, u8 *, 0x1E)    = (u8) M2C_FIELD(M2C_FIELD(arg0, void **, 0x90), u8 *, 1);
-    M2C_FIELD(arg0, s32 *, 0x98) =
-        (s32) (M2C_FIELD(arg0, s32 *, 0x94) + (M2C_FIELD(M2C_FIELD(arg0, void **, 0x90), u8 *, 0) * 4));
+typedef struct {
+    u8 unk_00[0x4];
+    u8 unk_04;
+    u8 unk_05[0x19];
+    u8 unk_1e;
+    u8 unk_1f[0x6d];
+    void *unk_8c;
+    void *unk_90;
+    s32 unk_94;
+    s32 unk_98;
+} Obj;
+
+void func_0201697c(Obj *arg0) {
+    arg0->unk_90 = (void *) arg0->unk_8c;
+    arg0->unk_90 = (void *) (arg0->unk_90 + (arg0->unk_04 * 4));
+    arg0->unk_1e = (u8) M2C_FIELD(arg0->unk_90, u8 *, 1);
+    arg0->unk_98 = (s32) (arg0->unk_94 + (M2C_FIELD(arg0->unk_90, u8 *, 0) * 4));
 }

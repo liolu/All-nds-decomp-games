@@ -29,7 +29,7 @@ typedef struct {
     u8 revision;
     u8 numEntry;
     u16 sizeDictBlk;
-    u16 dummy_;
+    u16 unk_04;
     u16 ofsEntry;
 } UnkResDict;
 typedef struct {

@@ -1,7 +1,7 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-extern u8 data_0211b970;
+#include "globals.h"
 
 void func_020ff1e8(s32 a);
 

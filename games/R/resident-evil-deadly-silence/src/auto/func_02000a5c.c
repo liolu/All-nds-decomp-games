@@ -1,8 +1,9 @@
 #include "m2c.h"
 
+extern char data_027e0021[];
+
 /* Uses instructions the compiler never generates: written in assembly. */
 extern char data_027e0000[];
-extern char data_027e0021[];
 // clang-format off
 asm void func_02000a5c(void) {
     mrc p15, 0, r0, c1, c0, 0

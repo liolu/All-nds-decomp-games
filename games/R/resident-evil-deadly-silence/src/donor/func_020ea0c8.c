@@ -4,16 +4,16 @@
 typedef struct MpX {
     int i0;
     int state;
-    int pad8[0x1d];
+    int unk_08[0x1d];
     int i7c[2];
-    int pad84;
+    int unk_84;
     int i88;
-    int pad8c;
+    int unk_8c;
     int i90;
     int i94;
-    int pad98[0x7];
+    int unk_98[0x7];
     int h;
-    int padb8;
+    int unk_b8;
     int nstep;
 } MpX;
 extern void func_020ec204(int);

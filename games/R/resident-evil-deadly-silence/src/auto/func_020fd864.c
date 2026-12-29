@@ -217,7 +217,7 @@ typedef struct UnkSndArcStrm {
     BOOL seekDecode : 1;
     BOOL dataEnd : 1;
     BOOL mono : 1;
-    volatile int stopWait;
+    int stopWait;
     BOOL prepared;
     int requestCount;
     int channelLockCount;
@@ -244,7 +244,7 @@ typedef struct UnkSndArcStrm {
     UnkSndArcStrmCloseFunc stopFunc;
 } UnkSndArcStrm;
 typedef struct UnkSndArcStrmHandle {
-    UnkSndArcStrm *volatile strm;
+    UnkSndArcStrm *strm;
 } UnkSndArcStrmHandle;
 typedef struct UnkSndArcStrmRequest {
     UnkLink link;

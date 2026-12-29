@@ -2,6 +2,7 @@
 #include "m2c.h"
 
 extern u32 data_0211fd34[];
+
 extern u32 data_0211fdd4[];
 
 s32 func_0208e068(u32 *arg0) {

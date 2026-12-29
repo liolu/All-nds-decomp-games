@@ -2,7 +2,8 @@
 #include "engine.h"
 #include "m2c.h"
 
-extern M2C_UNK data_0213bc6c;
+extern s32 data_0213bc6c;
+
 extern u16 data_0213bd18;
 
 s32 func_0209563c(s32 arg0) {

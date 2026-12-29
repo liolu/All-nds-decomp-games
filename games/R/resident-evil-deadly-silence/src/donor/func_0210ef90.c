@@ -20,7 +20,7 @@ typedef struct WMPortRecvCallback {
     u16 seqNo;
     void *arg;
     u16 myAid;
-    u8 pad_22[2];
+    u8 unk_22[2];
     u8 ssid[24];
 } WMPortRecvCallback;
 typedef struct WMDataSet {

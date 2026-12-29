@@ -1,9 +1,18 @@
 /* compiler: 1.2/sp2p3 -O4,s */
 #include "m2c.h"
 
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x3eec];
+    u32 unk_3eec;
+    u8 unk_3ef0[0x4];
+    u32 unk_3ef4;
+    u32 unk_3ef8;
+} Obj;
+
 M2C_UNK func_02006f90();                    /* extern */
 s32 _u32_div_f();                    /* extern */
-extern void *data_02137298;
 
 s32 func_02006c20(s32 arg0) {
     M2C_UNK saved_reg_r5;
@@ -11,11 +20,11 @@ s32 func_02006c20(s32 arg0) {
     s32 var_r5;
     u32 temp_r1;
     u32 temp_r3;
-    void *temp_r4;
+    Obj *temp_r4;
 
     var_r5  = saved_reg_r5;
-    temp_r4 = data_02137298;
-    temp_r3 = M2C_FIELD(temp_r4, u32 *, 0x3EF8);
+    temp_r4 = (Obj *) data_02137298;
+    temp_r3 = temp_r4->unk_3ef8;
     switch (temp_r3) {                              /* switch 1; irregular */
         case 0x105D:                                    /* switch 1 */
             var_r0 = _u32_div_f(arg0 * 0x1F40, 0x3E8);
@@ -36,7 +45,7 @@ s32 func_02006c20(s32 arg0) {
             var_r0 = _u32_div_f(temp_r3 * arg0, 0x3E8);
             break;
     }
-    temp_r1 = M2C_FIELD(temp_r4, u32 *, 0x3EEC);
+    temp_r1 = temp_r4->unk_3eec;
     switch (temp_r1) {                              /* switch 2 */
         default:                                        /* switch 2 */
             break;
@@ -51,7 +60,7 @@ s32 func_02006c20(s32 arg0) {
             var_r5 = 2;
             break;
     }
-    if ((u32) (var_r0 * var_r5) > (u32) M2C_FIELD(temp_r4, u32 *, 0x3EF4)) {
+    if ((u32) (var_r0 * var_r5) > (u32) temp_r4->unk_3ef4) {
         return -0xA;
     }
     func_02006f90(var_r0, var_r5);

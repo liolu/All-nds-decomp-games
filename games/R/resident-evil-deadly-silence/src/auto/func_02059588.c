@@ -5,7 +5,7 @@ typedef s32 (*Handler)(void *);
 extern Handler data_0211d250[];
 
 typedef struct {
-    u8 pad[8];
+    u8 unk_00[8];
     u8 *ptr;
 } Obj;
 

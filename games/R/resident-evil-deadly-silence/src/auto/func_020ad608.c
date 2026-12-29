@@ -1,17 +1,29 @@
 /* compiler: 1.2/sp2p3  */
 #include "m2c.h"
 
+#include "globals.h"
+
+typedef struct {
+    s32 unk_00;
+    s32 unk_04;
+    s32 unk_08;
+} Unk2;
+
+typedef struct {
+    u8 unk_00[0x14];
+    s32 unk_14;
+    s32 unk_18;
+    s32 unk_1c;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0xf2c];
+    void *unk_f2c;
+} Obj;
+
 M2C_UNK func_01ff8078(M2C_UNK *, M2C_UNK *, M2C_UNK *); /* extern */
 M2C_UNK func_02018204(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK *, s32); /* extern */
 M2C_UNK func_0209fc40(M2C_UNK, M2C_UNK, M2C_UNK *, M2C_UNK *); /* extern */
-extern M2C_UNK data_02121ff4;
-extern M2C_UNK data_0212200c;
-extern s32 data_0213aaec;
-extern M2C_UNK data_0214ccc0;
-extern M2C_UNK data_027e003c;
-extern M2C_UNK data_027e0054;
-extern M2C_UNK data_027e009c;
-extern M2C_UNK data_027e0148;
 
 void func_020ad608(M2C_UNK arg0) {
     s32 temp_r1;
@@ -20,14 +32,14 @@ void func_020ad608(M2C_UNK arg0) {
     if (!(data_0213aaec & 1)) {
         func_0209fc40(arg0, 1, &data_027e0148, &data_027e003c);
         func_01ff8078(&data_027e0148, &data_027e003c, &data_027e009c);
-        if ((s32) M2C_FIELD(M2C_FIELD(&data_0214ccc0, void **, 0xF2C), s32 *, 0x34) >
-            (s32) (M2C_FIELD(&data_027e009c, s32 *, 0x18) + 0xFFFFFEA2)) {
+        if ((s32) M2C_FIELD(((Obj *) &data_0214ccc0)->unk_f2c, s32 *, 0x34) >
+            (s32) (((Unk1 *) &data_027e009c)->unk_18 + 0xFFFFFEA2)) {
             temp_r5 = (s32) data_0213aaec >> 1;
-            M2C_FIELD(&data_027e0054, s32 *, 0) =
-                (s32) (M2C_FIELD(&data_027e009c, s32 *, 0x14) + *((M2C_UNK *) ((s8 *) &data_02121ff4 + (temp_r5 * 4))));
-            M2C_FIELD(&data_027e0054, s32 *, 4) = (s32) M2C_FIELD(M2C_FIELD(&data_0214ccc0, void **, 0xF2C), s32 *, 0x34);
-            M2C_FIELD(&data_027e0054, s32 *, 8) =
-                (s32) (M2C_FIELD(&data_027e009c, s32 *, 0x1C) + *((M2C_UNK *) ((s8 *) &data_0212200c + (temp_r5 * 4))));
+            ((Unk2 *) &data_027e0054)->unk_00 =
+                (s32) (((Unk1 *) &data_027e009c)->unk_14 + *((M2C_UNK *) ((s8 *) &data_02121ff4 + (temp_r5 * 4))));
+            ((Unk2 *) &data_027e0054)->unk_04 = (s32) M2C_FIELD(((Obj *) &data_0214ccc0)->unk_f2c, s32 *, 0x34);
+            ((Unk2 *) &data_027e0054)->unk_08 =
+                (s32) (((Unk1 *) &data_027e009c)->unk_1c + *((M2C_UNK *) ((s8 *) &data_0212200c + (temp_r5 * 4))));
             func_02018204(0x17, 8, 0, 0, &data_027e0054, 0);
         }
     }

@@ -1,8 +1,9 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
+#include "globals.h"
+
 void func_0200df40(void *);
-extern s32 data_021372ac[];
 
 void func_0200d4ac(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     data_021372ac[1] = arg0;

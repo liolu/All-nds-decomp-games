@@ -1,7 +1,12 @@
 #include "engine.h"
 #include "m2c.h"
 
-extern void *data_02137264;
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0xc];
+    s32 unk_0c;
+} Obj;
 
 s32 func_02005984(void) {
     s32 var_r0;
@@ -10,7 +15,7 @@ s32 func_02005984(void) {
     if (data_02137264 == NULL) {
         return 0;
     }
-    if (M2C_FIELD(data_02137264, s32 *, 0xC) != 1) {
+    if (((Obj *) data_02137264)->unk_0c != 1) {
         var_r0 = 1;
     }
     return var_r0;

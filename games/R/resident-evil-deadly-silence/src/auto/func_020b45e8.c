@@ -3,7 +3,7 @@
 
 typedef struct {
     s32 ptr;
-    u8 pad[0x54];
+    u8 unk_04[0x54];
     s32 pend;
 } Glob;
 

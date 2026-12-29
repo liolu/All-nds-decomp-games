@@ -2,15 +2,21 @@
 #include "engine.h"
 #include "m2c.h"
 
-void func_0210aca0(s32 arg0) {
-    s32 var_r4;
+typedef struct {
+    u8 unk_00[0x4];
+    s32 unk_04;
+    s32 unk_08;
+} Obj;
 
-    var_r4 = arg0;
-    if (var_r4 == 0) {
+void func_0210aca0(s32 arg0) {
+    Obj *var_r4;
+
+    var_r4 = (Obj *) arg0;
+    if ((s32) var_r4 == 0) {
         return;
     }
     do {
-        M2C_FIELD(var_r4, M2C_UNK(**)(s32), 0)(M2C_FIELD(var_r4, s32 *, 4));
-        var_r4 = M2C_FIELD(var_r4, s32 *, 8);
-    } while (var_r4 != 0);
+        M2C_FIELD((s32) var_r4, M2C_UNK(**)(s32), 0)(var_r4->unk_04);
+        var_r4 = (Obj *) (var_r4->unk_08);
+    } while ((s32) var_r4 != 0);
 }

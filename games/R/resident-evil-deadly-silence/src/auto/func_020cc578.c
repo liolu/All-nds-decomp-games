@@ -2,7 +2,7 @@
 #include "m2c.h"
 
 typedef struct Global {
-    u8 pad0[0x4C];
+    u8 unk_00[0x4C];
     u8 *f4c;
 } Global;
 

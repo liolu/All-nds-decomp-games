@@ -2,11 +2,16 @@
 #include "engine.h"
 #include "m2c.h"
 
-s32 func_020e77cc(s32 arg0) {
-    if (arg0 == 0) {
+typedef struct {
+    u8 unk_00;
+    s8 unk_01;
+} Obj;
+
+s32 func_020e77cc(Obj *arg0) {
+    if ((s32) arg0 == 0) {
         return -1;
     }
-    if (M2C_FIELD(arg0, s8 *, 1) & 2) {
+    if (arg0->unk_01 & 2) {
         return 1;
     }
     return 0;

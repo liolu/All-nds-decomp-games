@@ -1,6 +1,13 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
+typedef struct {
+    u8 unk_00[0x10];
+    s32 unk_10;
+    u8 unk_14[0x10];
+    s32 unk_24;
+} Obj;
+
 typedef void (*Fn)(void);
 
 extern u8 data_0213b8e0;
@@ -15,17 +22,17 @@ void func_02106070(s32, void *, s32);
 void func_020c46e8(s32 arg0, s32 arg1) {
     volatile u16 sp0;
     Fn fp;
-    u8 *base;
+    Obj *base;
 
-    base = (u8 *) &data_0213b8e0;
-    fp   = *(Fn *) (base + 0x2C);
+    base = (Obj *) ((u8 *) &data_0213b8e0);
+    fp   = *(Fn *) ((u8 *) base + 0x2C);
     if (fp != NULL) {
         fp();
     }
-    func_020c3b9c(base);
-    func_021061d8(base, 0, 0x34);
-    *(s32 *) (base + 0x24) = arg0;
-    *(s32 *) (base + 0x10) = arg1;
+    func_020c3b9c((u8 *) base);
+    func_021061d8((u8 *) base, 0, 0x34);
+    base->unk_24 = arg0;
+    base->unk_10 = arg1;
     func_021061d8(&data_0213b89c, 0, 0xA);
     sp0 = 0;
     func_02106070(sp0, &data_0213fae8, 0x800);

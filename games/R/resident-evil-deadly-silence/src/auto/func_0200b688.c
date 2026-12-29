@@ -1,7 +1,7 @@
 /* compiler: 1.2/sp2p3 -O4,s */
 #include "m2c.h"
 
-extern s32 data_02137298;
+#include "globals.h"
 
 void *func_0200b688(s32 arg0) {
     u8 *var_r4;

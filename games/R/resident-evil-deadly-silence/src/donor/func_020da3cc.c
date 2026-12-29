@@ -9,7 +9,7 @@ typedef struct CriHooks {
 } CriHooks;
 extern CriHooks data_0214efb8;
 typedef struct CriObj {
-    int pad[0x2d];
+    int unk_00[0x2d];
     int h;
     int v;
     int v96;

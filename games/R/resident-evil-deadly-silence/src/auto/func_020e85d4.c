@@ -1,8 +1,9 @@
 /* compiler: 1.2/sp2p3  */
 #include "m2c.h"
 
+#include "globals.h"
+
 M2C_UNK func_020e8618(s8 *);                        /* extern */
-extern s8 data_02153e00;
 
 void func_020e85d4(void) {
     s32 var_r5;

@@ -1,13 +1,27 @@
 #include "m2c.h"
 
-extern M2C_UNK data_0213bdcc;
-extern M2C_UNK data_02144cc0;
+#include "globals.h"
 
-s32 func_020a2570(void *arg0) {
-    M2C_FIELD(&data_02144cc0, void **, 0xDC) = arg0;
-    if (M2C_FIELD(arg0, u16 *, 2) != 0) {
+typedef struct {
+    u8 unk_00[0x44];
+    s32 unk_44;
+} Unk2;
+
+typedef struct {
+    u8 unk_00[0x2];
+    u16 unk_02;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0xdc];
+    void *unk_dc;
+} Obj;
+
+s32 func_020a2570(Unk1 *arg0) {
+    ((Obj *) &data_02144cc0)->unk_dc = arg0;
+    if (arg0->unk_02 != 0) {
         return 1;
     }
-    M2C_FIELD(&data_0213bdcc, s32 *, 0x44) = (s32) (M2C_FIELD(&data_0213bdcc, s32 *, 0x44) | 0x100);
+    ((Unk2 *) &data_0213bdcc)->unk_44 = (s32) (((Unk2 *) &data_0213bdcc)->unk_44 | 0x100);
     return 0;
 }

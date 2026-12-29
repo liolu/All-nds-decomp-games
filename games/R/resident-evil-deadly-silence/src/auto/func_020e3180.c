@@ -1,9 +1,27 @@
 #include "engine.h"
 #include "m2c.h"
 
-void func_020e3180(s32 arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s16 *, 0x28) = (s16) M2C_FIELD(arg1, s16 *, 0);
-    M2C_FIELD(arg0, s16 *, 0x2A) = (s16) M2C_FIELD(arg2, s16 *, 0);
-    M2C_FIELD(arg0, s16 *, 0x2C) = (s16) M2C_FIELD(arg1, s16 *, 2);
-    M2C_FIELD(arg0, s16 *, 0x2E) = (s16) M2C_FIELD(arg2, s16 *, 2);
+typedef struct {
+    s16 unk_00;
+    s16 unk_02;
+} Unk2;
+
+typedef struct {
+    s16 unk_00;
+    s16 unk_02;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x28];
+    s16 unk_28;
+    s16 unk_2a;
+    s16 unk_2c;
+    s16 unk_2e;
+} Obj;
+
+void func_020e3180(Obj *arg0, Unk1 *arg1, Unk2 *arg2) {
+    arg0->unk_28 = (s16) arg1->unk_00;
+    arg0->unk_2a = (s16) arg2->unk_00;
+    arg0->unk_2c = (s16) arg1->unk_02;
+    arg0->unk_2e = (s16) arg2->unk_02;
 }

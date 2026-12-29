@@ -147,5 +147,4 @@ TRANS_EX: {
 
     *pVal = ((v0 * step) + (((v1 - v0) * remainder) >> 12)) >> step_shift;
 }
-    return;
 }

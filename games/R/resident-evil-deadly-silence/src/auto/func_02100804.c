@@ -5,11 +5,11 @@ typedef unsigned int u32;
 typedef unsigned short u16;
 typedef int s32;
 typedef short s16;
-typedef volatile u32 vu32;
+typedef u32 u32;
 typedef struct {
     s32 _00, _01, _10, _11;
 } UnkMtx22;
-void func_02100804(vu32 *reg, const UnkMtx22 *mtx, s32 centerX, s32 centerY, s32 x1, s32 y1) {
+void func_02100804(u32 *reg, const UnkMtx22 *mtx, s32 centerX, s32 centerY, s32 x1, s32 y1) {
     s32 dx, dy, x, y;
 
     reg[0] = (u16) (s16) (mtx->_00 >> 4) | ((u16) (s16) (mtx->_01 >> 4) << 16);

@@ -5,7 +5,7 @@ typedef unsigned int u32;
 typedef volatile u32 vu32;
 extern void func_021059ac(u32 dmaNo);
 typedef void (*UnkDmaCallback)(void *arg);
-extern void func_01ffdc30(u32 dmaNo, volatile const void *src, void *dest, u32 ctrl);
+extern void func_01ffdc30(u32 dmaNo, const void *src, void *dest, u32 ctrl);
 extern void func_021028c8(u32 dmaNo, UnkDmaCallback callback, void *arg);
 static inline void UnkCallCallback(UnkDmaCallback callback, void *arg) {
     if (callback) {

@@ -1,7 +1,6 @@
 #include "m2c.h"
 
-extern s16 data_02137b8c[];
-extern u8 data_02137b98[];
+#include "globals.h"
 
 u8 *func_0208fe14(u32 arg0) {
     s32 off;

@@ -4,13 +4,12 @@ typedef void (*Handler)(void);
 extern Handler data_021262d8[];
 
 typedef struct {
-    u8 pad[0x21];
+    u8 unk_00[0x21];
     u8 kind;
 } Gst;
 extern Gst data_0213b890;
 
 void func_020d06e8(void) {
-    s32 sp0;
 
     data_021262d8[data_0213b890.kind]();
 }

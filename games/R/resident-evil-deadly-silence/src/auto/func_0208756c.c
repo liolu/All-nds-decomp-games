@@ -1,15 +1,16 @@
 /* compiler: 1.2/b56 */
 #include "m2c.h"
 
+#include "globals.h"
+
 typedef struct {
-    u8 pad0[4];
+    u8 unk_00[4];
     u8 f4;
-    u8 pad5[0x13];
+    u8 unk_05[0x13];
     s16 f18;
-    u8 pad1a[0x16];
+    u8 unk_1a[0x16];
     s16 f30;
 } Obj;
-extern s32 data_02137504;
 extern Obj *data_02137508[];
 s32 func_0208756c(Obj *arg0) {
     s32 temp_ip;

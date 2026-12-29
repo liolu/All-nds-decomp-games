@@ -7,9 +7,9 @@ typedef unsigned short u16;
 
 typedef int s32;
 
-typedef volatile u32 vu32;
+typedef u32 u32;
 
-typedef volatile u16 vu16;
+typedef u16 u16;
 
 typedef s32 BOOL;
 

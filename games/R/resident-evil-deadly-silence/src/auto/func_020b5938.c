@@ -1,8 +1,7 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-extern M2C_UNK data_02122c64;
-extern M2C_UNK data_0213ad98;
+#include "globals.h"
 
 u16 func_020b5938(u8 arg0) {
     u8 *st     = (u8 *) &data_0213ad98;

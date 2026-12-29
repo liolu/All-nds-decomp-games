@@ -2,8 +2,8 @@
 #include "m2c.h"
 
 typedef struct {
-    s16 pad0;
-    s16 pad2;
+    s16 unk_00;
+    s16 unk_02;
     s16 px;
     s16 py;
     s16 cx;

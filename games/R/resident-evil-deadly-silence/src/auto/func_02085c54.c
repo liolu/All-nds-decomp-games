@@ -2,17 +2,22 @@
 #include "engine.h"
 #include "m2c.h"
 
-M2C_UNK _u32_div_f(M2C_UNK, M2C_UNK);
+#include "globals.h"
 
-extern M2C_UNK data_021374cc;
+typedef struct {
+    u8 unk_00[0x1c];
+    u32 unk_1c;
+} Obj;
+
+M2C_UNK _u32_div_f(M2C_UNK, M2C_UNK);
 
 void func_02085c54(s32 arg0) {
     u32 temp_r1;
 
-    temp_r1 = (_u32_div_f(arg0 + 9, 0xA) * 0xA) + M2C_FIELD(&data_021374cc, u32 *, 0x1C);
+    temp_r1 = (_u32_div_f(arg0 + 9, 0xA) * 0xA) + ((Obj *) &data_021374cc)->unk_1c;
     if (temp_r1 > 0x98967FU) {
-        M2C_FIELD(&data_021374cc, u32 *, 0x1C) = 0x98967FU;
+        ((Obj *) &data_021374cc)->unk_1c = 0x98967FU;
         return;
     }
-    M2C_FIELD(&data_021374cc, u32 *, 0x1C) = temp_r1;
+    ((Obj *) &data_021374cc)->unk_1c = temp_r1;
 }

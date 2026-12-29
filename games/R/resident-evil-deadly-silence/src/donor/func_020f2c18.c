@@ -48,7 +48,7 @@ void *func_020f2c18(UnkExpHeap *heap, u32 size, int alignment) {
     if (size == 0) {
         size = 1;
     }
-    size = ((((4) - 1) + (u32) (size)) & ~((4) - 1));
+    size = ((((4) - 1) + (u32) size) & ~((4) - 1));
     if (alignment >= 0) {
         return func_020f2e70(heap, size, alignment);
     } else {

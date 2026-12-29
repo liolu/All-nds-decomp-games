@@ -28,7 +28,7 @@ typedef struct OSThreadInfo {
     u16 isNeedRescheduling;
     u16 maxEntry;
     u16 inIrq;
-    u16 pad_6;
+    u16 unk_06;
     OSThread *current;
     OSThread *list;
     ThreadSwapHook switchCallback;

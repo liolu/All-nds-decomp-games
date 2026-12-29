@@ -2,13 +2,24 @@
 #include "engine.h"
 #include "m2c.h"
 
-extern M2C_UNK data_0213ad98;
-extern M2C_UNK data_0213b890;
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x4c];
+    void *unk_4c;
+    u8 unk_50[0x229];
+    u8 unk_279;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x5];
+    u8 unk_05;
+} Obj;
 
 void func_020ba474(void) {
-    if (M2C_FIELD(&data_0213ad98, u8 *, 5) & 0x80) {
+    if (((Obj *) &data_0213ad98)->unk_05 & 0x80) {
         return;
     }
-    M2C_FIELD(&data_0213b890, u8 *, 0x279)                           = (u8) (M2C_FIELD(&data_0213b890, u8 *, 0x279) | 2);
-    M2C_FIELD(M2C_FIELD(&data_0213b890, void **, 0x4C), s32 *, 0x10) = 0;
+    ((Unk1 *) &data_0213b890)->unk_279                        = (u8) (((Unk1 *) &data_0213b890)->unk_279 | 2);
+    M2C_FIELD(((Unk1 *) &data_0213b890)->unk_4c, s32 *, 0x10) = 0;
 }

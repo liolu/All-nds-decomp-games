@@ -1,7 +1,7 @@
 /* compiler: 1.2/sp2p3 -O4,s */
 #include "m2c.h"
 
-extern s32 data_02137264;
+#include "globals.h"
 
 M2C_UNK func_02005648();
 M2C_UNK func_021060a4();

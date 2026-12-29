@@ -1,17 +1,22 @@
 /* compiler: 1.2/sp2p3 -O4,s */
 #include "m2c.h"
 
+typedef struct {
+    u8 unk_00;
+    u8 unk_01;
+} Obj;
+
 void *func_0208fe14();                              /* extern */
 
 void func_020901c4(s32 arg0, s32 arg1) {
-    void *temp_r0;
+    Obj *temp_r0;
 
-    temp_r0 = func_0208fe14();
+    temp_r0 = (Obj *) func_0208fe14();
     if (temp_r0 != NULL) {
         if (arg1 != 0) {
-            M2C_FIELD(temp_r0, u8 *, 1) = (u8) (M2C_FIELD(temp_r0, u8 *, 1) | 1);
+            temp_r0->unk_01 = (u8) (temp_r0->unk_01 | 1);
             return;
         }
-        M2C_FIELD(temp_r0, u8 *, 1) = (u8) (M2C_FIELD(temp_r0, u8 *, 1) & ~1);
+        temp_r0->unk_01 = (u8) (temp_r0->unk_01 & ~1);
     }
 }

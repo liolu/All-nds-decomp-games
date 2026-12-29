@@ -5,21 +5,21 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef struct {
-    u8 pad0[6];
+    u8 unk_00[6];
     u16 count;
-    u8 pad8[0xc];
+    u8 unk_08[0xc];
     u16 entry_offsets[1];
 } BcaBlock;
 typedef struct {
-    u8 pad0[8];
+    u8 unk_00[8];
     BcaBlock *block;
     void *shared_data;
-    u8 pad10[9];
+    u8 unk_10[9];
     u8 entry_count;
     u16 entries[1];
 } AnimBlock;
 typedef struct {
-    u8 pad0[0x17];
+    u8 unk_00[0x17];
     u8 entry_count;
 } AnimCreateInfo;
 extern void *data_02136914;

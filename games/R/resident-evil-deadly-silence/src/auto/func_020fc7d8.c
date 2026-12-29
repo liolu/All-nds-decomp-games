@@ -49,11 +49,11 @@ void func_020fc7d8(UnkMtxFx44 *m, const UnkMatAnmResult *anm) {
     ss         = anm->scaleS;
     sinR       = anm->sinR;
     st         = anm->scaleT;
-    ssSin      = ((fx32) (((s64) (ss) * (sinR)) >> 12));
-    stCos      = ((fx32) (((s64) (st) * (cosR)) >> 12));
-    m->m[0][0] = ((fx32) (((s64) (ss) * (cosR)) >> 12));
+    ssSin      = ((fx32) (((s64) ss * (sinR)) >> 12));
+    stCos      = ((fx32) (((s64) st * (cosR)) >> 12));
+    m->m[0][0] = ((fx32) (((s64) ss * (cosR)) >> 12));
     m->m[1][1] = stCos;
-    m->m[0][1] = (((fx32) (((s64) (st) * (sinR)) >> 12)) * func_020feb5c()) >> 12;
+    m->m[0][1] = (((fx32) (((s64) st * (sinR)) >> 12)) * func_020feb5c()) >> 12;
     func_020feabc(w, h);
     b          = ((s64) anm->transS * anm->sinR - (s64) anm->transT * anm->cosR) >> 12;
     a          = ((s64) anm->transS * anm->cosR + (s64) anm->transT * anm->sinR) >> 12;

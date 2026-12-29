@@ -1,12 +1,18 @@
 #include "m2c.h"
 
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0xf4e];
+    u8 unk_f4e;
+} Obj;
+
 M2C_UNK func_020adad0(s32);
-extern M2C_UNK data_02143cc0;
 
 void func_020adc50(s32 arg0) {
     s32 var_r0;
 
-    switch (M2C_FIELD(&data_02143cc0, u8 *, 0xF4E)) {
+    switch (((Obj *) &data_02143cc0)->unk_f4e) {
         case 3:
         case 6:
         case 7:

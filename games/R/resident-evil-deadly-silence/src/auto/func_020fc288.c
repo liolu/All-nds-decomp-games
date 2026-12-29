@@ -14,14 +14,12 @@ typedef struct GeBuf4 {
     s32 w[18];
 } GeBuf4;
 extern void func_020f7b18(u32 cmd, void *args, u32 n);
-extern void FX_DivAsync(s32 num, s32 den);
-extern s32 FX_GetDivResult(void);
 extern void (*data_02136b68[8])(s32 *, u32 *);
 static inline s32 FxMul(s32 a, s32 b) {
     return (s32) (((long long) a * b) >> 12);
 }
 typedef struct TexSrt {
-    u8 pad[0x18];
+    u8 unk_00[0x18];
     s32 sx;
     s32 sy;
     s16 sn;

@@ -2,15 +2,15 @@
 #include "engine.h"
 #include "m2c.h"
 
-void func_020df668(M2C_UNK);
+#include "globals.h"
 
-extern s8 data_0214f494;
+void func_020df668(M2C_UNK);
 
 void func_020df3cc(void) {
     s32 var_r5;
     s8 *var_r4;
 
-    var_r4 = &data_0214f494;
+    var_r4 = (s8 *) data_0214f494;
     var_r5 = 0;
     do {
         if (*var_r4 == 1) {

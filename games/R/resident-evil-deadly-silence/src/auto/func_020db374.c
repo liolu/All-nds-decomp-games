@@ -2,10 +2,9 @@
 #include "engine.h"
 #include "m2c.h"
 
-M2C_UNK func_021102f0(M2C_UNK, M2C_UNK, M2C_UNK);
+#include "globals.h"
 
-extern M2C_UNK data_0212fcc4;
-extern M2C_UNK data_0212fccc;
+M2C_UNK func_021102f0(M2C_UNK, M2C_UNK, M2C_UNK);
 
 s32 func_020db374(s32 arg0) {
     if ((func_021102f0(arg0, (s32) &data_0212fcc4, 4) == 0) || (func_021102f0(arg0, (s32) &data_0212fccc, 4) == 0)) {

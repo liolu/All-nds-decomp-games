@@ -1,8 +1,14 @@
 /* compiler: 1.2/sp2p3 -O4,s */
 #include "m2c.h"
 
-u32 func_02059b28(s32);
 extern void *data_0211d558[];
+
+typedef struct {
+    u8 unk_00[0x2];
+    u16 unk_02;
+} Obj;
+
+u32 func_02059b28(s32);
 extern s32 data_027e000c;
 
 s16 func_02059b70(s32 arg0) {
@@ -17,7 +23,7 @@ s16 func_02059b70(s32 arg0) {
     var_r2 = data_0211d558[temp_r0];
     goto check;
 loop:
-    if (*(u16 *) (var_r2 + 2) == arg0) {
+    if (((Obj *) var_r2)->unk_02 == arg0) {
         return var_r0;
     }
     var_r2 += 4;

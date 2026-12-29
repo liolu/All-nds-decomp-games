@@ -1,10 +1,7 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-extern s32 data_027e000c;
-extern s32 data_027e0148;
-extern s32 data_027e003c;
-extern s32 data_027e009c;
+#include "globals.h"
 
 M2C_UNK func_0209fc68();
 M2C_UNK func_01ff8078();

@@ -93,7 +93,7 @@ typedef struct OSThreadInfo {
     void *switchCallback;
 
 } OSThreadInfo;
-typedef volatile struct OSLockWord {
+typedef struct OSLockWord {
     u32 lockFlag;
     u16 ownerID;
     u16 extension;
@@ -120,7 +120,7 @@ struct OSiAlarm {
 typedef struct {
     u8 bootCheckInfo[0x20];
     u32 resetParameter;
-    u8 padding5[0x8];
+    u8 unk_24[0x8];
     u32 romBaseOffset;
     u8 cartridgeModuleInfo[12];
     u32 vblankCount;
@@ -240,7 +240,7 @@ extern struct {
     u16 bufSize;
     TPiCalibrateParam calibrate;
     u16 calibrate_flg;
-    vu16 state;
+    u16 state;
     vu16 err_flg;
     vu16 command_flg;
 } data_0215a828;

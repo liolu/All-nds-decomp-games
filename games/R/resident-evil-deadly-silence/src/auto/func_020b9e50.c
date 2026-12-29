@@ -1,19 +1,29 @@
 /* compiler: 1.2/sp2p3  */
 #include "m2c.h"
 
-extern M2C_UNK data_0211dcfc;
+#include "globals.h"
 
-void func_020b9e50(void *arg0, void *arg1) {
+typedef struct {
+    s8 unk_00;
+    u8 unk_01;
+} Unk1;
+
+typedef struct {
+    u8 unk_00;
+    u8 unk_01;
+} Obj;
+
+void func_020b9e50(Unk1 *arg0, Obj *arg1) {
     u16 temp_r2;
     u8 temp_ip;
 
-    temp_ip = *((u8 *) ((s8 *) &data_0211dcfc + (M2C_FIELD(arg1, u8 *, 0) * 4)));
-    temp_r2 = M2C_FIELD(arg0, u8 *, 1) + M2C_FIELD(arg1, u8 *, 1);
+    temp_ip = *((u8 *) ((s8 *) &data_0211dcfc + (arg1->unk_00 * 4)));
+    temp_r2 = arg0->unk_01 + arg1->unk_01;
     if ((s32) temp_r2 > (s32) temp_ip) {
-        M2C_FIELD(arg1, u8 *, 1) = temp_ip;
-        M2C_FIELD(arg0, u8 *, 1) = (u8) (temp_r2 - temp_ip);
+        arg1->unk_01 = temp_ip;
+        arg0->unk_01 = (u8) (temp_r2 - temp_ip);
         return;
     }
-    M2C_FIELD(arg1, u8 *, 1) = (u8) temp_r2;
-    M2C_FIELD(arg0, s8 *, 0) = 0;
+    arg1->unk_01 = (u8) temp_r2;
+    arg0->unk_00 = 0;
 }

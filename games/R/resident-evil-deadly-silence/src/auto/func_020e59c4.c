@@ -1,7 +1,7 @@
 /* compiler: 2.0/sp1p5 -O4,s */
 #include "m2c.h"
 
-extern M2C_UNK data_02152cc4;
+#include "globals.h"
 
 void *func_020e59c4(void) {
     s32 var_r2;

@@ -2,31 +2,45 @@
 #include "engine.h"
 #include "m2c.h"
 
-extern M2C_UNK data_0213b2b4;
+#include "globals.h"
 
-void func_0206fc08(s32 arg0) {
+typedef struct {
+    u8 unk_00;
+    u8 unk_01;
+} Unk1;
+
+typedef struct {
+    u8 unk_00;
+    u8 unk_01;
+    u8 unk_02;
+    u8 unk_03;
+    u16 unk_04;
+    u16 unk_06;
+} Obj;
+
+void func_0206fc08(Obj *arg0) {
     s32 temp_r2;
     s32 var_r1;
     u8 var_r3;
 
-    if (M2C_FIELD(arg0, u8 *, 0) == 0) {
+    if (arg0->unk_00 == 0) {
         return;
     }
-    temp_r2 = M2C_FIELD(arg0, u16 *, 4) * (M2C_FIELD(&data_0213b2b4, u8 *, 1) + 1);
+    temp_r2 = arg0->unk_04 * (((Unk1 *) &data_0213b2b4)->unk_01 + 1);
     var_r3  = 1;
-    if (M2C_FIELD(arg0, u8 *, 2) == 1) {
-        var_r1 = M2C_FIELD(arg0, u16 *, 6) + temp_r2;
+    if (arg0->unk_02 == 1) {
+        var_r1 = arg0->unk_06 + temp_r2;
         if (var_r1 >= 0x1000) {
             var_r1 = 0x1000;
             var_r3 = 0;
         }
     } else {
-        var_r1 = M2C_FIELD(arg0, u16 *, 6) - temp_r2;
+        var_r1 = arg0->unk_06 - temp_r2;
         if (var_r1 < 0x100) {
             var_r1 = 0;
             var_r3 = 0;
         }
     }
-    M2C_FIELD(arg0, u16 *, 6) = (u16) var_r1;
-    M2C_FIELD(arg0, u8 *, 0)  = var_r3;
+    arg0->unk_06 = (u16) var_r1;
+    arg0->unk_00 = var_r3;
 }

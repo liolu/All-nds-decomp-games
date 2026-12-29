@@ -4,22 +4,22 @@ typedef unsigned int u32;
 typedef unsigned short u16;
 typedef int s32;
 typedef short s16;
-typedef volatile u32 vu32;
-typedef volatile u16 vu16;
-typedef volatile s16 vs16;
+typedef u32 u32;
+typedef u16 u16;
+typedef s16 s16;
 extern void func_021046d4(void *ptr, u32 size);
 typedef struct UnkSndPlayerWork {
     s16 variable[16];
     u32 tickCounter;
 } UnkSndPlayerWork;
 typedef struct UnkSndSharedWork {
-    vu32 finishCommandTag;
-    vu32 playerStatus;
-    vu16 channelStatus;
-    vu16 captureStatus;
-    vu32 unk_0c[5];
+    u32 finishCommandTag;
+    u32 playerStatus;
+    u16 channelStatus;
+    u16 captureStatus;
+    u32 unk_0c[5];
     UnkSndPlayerWork player[16];
-    vs16 globalVariable[16];
+    s16 globalVariable[16];
 } UnkSndSharedWork;
 extern void func_0210743c(UnkSndSharedWork *work);
 

@@ -2,6 +2,8 @@
 #include "engine.h"
 #include "m2c.h"
 
+#include "globals.h"
+
 void func_020038b8(M2C_UNK);
 M2C_UNK func_02005fcc(M2C_UNK);
 void func_0200f6e0(M2C_UNK);
@@ -11,9 +13,6 @@ void func_0200f884(void);
 void func_0200fa98(void);
 void func_0200fae8(void);
 void func_020ff204(M2C_UNK, M2C_UNK, M2C_UNK);
-
-extern M2C_UNK data_02120c1c;
-extern M2C_UNK data_02120c2c;
 
 void func_0209f870(void) {
     func_0200fae8();

@@ -2,10 +2,15 @@
 #include "engine.h"
 #include "m2c.h"
 
-extern M2C_UNK data_02143cc0;
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0xf4d];
+    u8 unk_f4d;
+} Obj;
 
 s32 func_020ad9a8(void) {
-    if ((M2C_FIELD(&data_02143cc0, u8 *, 0xF4D) == 1) || (M2C_FIELD(&data_02143cc0, u8 *, 0xF4D) == 3)) {
+    if ((((Obj *) &data_02143cc0)->unk_f4d == 1) || (((Obj *) &data_02143cc0)->unk_f4d == 3)) {
         return 1;
     }
     return 0;

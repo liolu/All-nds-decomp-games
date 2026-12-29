@@ -2,10 +2,11 @@
 #include "m2c.h"
 
 extern u32 data_0211fce0[];
+
 extern u32 data_0211fdd4[];
 
 typedef struct {
-    u8 pad[22];
+    u8 unk_00[22];
     u16 f22;
 } Obj;
 

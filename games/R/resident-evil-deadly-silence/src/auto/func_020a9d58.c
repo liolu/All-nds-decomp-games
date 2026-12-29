@@ -1,6 +1,11 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
+typedef struct {
+    u8 unk_00[0x53c];
+    u8 *unk_53c;
+} Obj;
+
 extern s32 func_020b39e4(void *a, s32 b);
 extern u8 data_0213be00[];
 extern u8 data_02147cc0[];
@@ -10,7 +15,7 @@ u8 func_020a9d58(void) {
     u8 kind;
     u32 r4;
 
-    obj  = *(u8 **) (data_02147cc0 + 0x53C);
+    obj  = ((Obj *) data_02147cc0)->unk_53c;
     kind = obj[0];
     r4   = obj[1];
     if (kind < 2) {
@@ -26,7 +31,7 @@ u8 func_020a9d58(void) {
         goto done;
     }
     r4     = 4;
-    obj    = *(u8 **) (data_02147cc0 + 0x53C);
+    obj    = ((Obj *) data_02147cc0)->unk_53c;
     obj[1] = r4;
     goto done;
 

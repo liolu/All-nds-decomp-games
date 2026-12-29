@@ -148,6 +148,4 @@ SCALE_EX: {
     s_invs[0] = ((s0 * step) + (((s1 - s0) * remainder) >> 12)) >> step_shift;
     s_invs[1] = ((inv0 * step) + (((inv1 - inv0) * remainder) >> 12)) >> step_shift;
 }
-
-    return;
 }

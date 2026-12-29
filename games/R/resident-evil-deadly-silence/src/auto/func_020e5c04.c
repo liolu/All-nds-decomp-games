@@ -1,7 +1,7 @@
 #include "engine.h"
 #include "m2c.h"
 
-extern M2C_UNK data_02152cb8;
+#include "globals.h"
 
 s32 func_020e5c04(void) {
     return (s32) &data_02152cb8;

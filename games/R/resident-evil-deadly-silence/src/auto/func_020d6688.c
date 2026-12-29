@@ -4,7 +4,7 @@
 void func_020059ac(void);
 void func_020c46b4(s32);
 typedef struct {
-    u8 pad0[0x1f];
+    u8 unk_00[0x1f];
     u8 st;
     u8 pad1[0x53 - 0x20];
     u8 f53;

@@ -2,9 +2,9 @@
 #include "engine.h"
 #include "m2c.h"
 
-void func_020ebdf8(void);
+#include "globals.h"
 
-extern s32 data_0215432c;
+void func_020ebdf8(void);
 
 void func_020ebe7c(void) {
     if (data_0215432c == 0) {

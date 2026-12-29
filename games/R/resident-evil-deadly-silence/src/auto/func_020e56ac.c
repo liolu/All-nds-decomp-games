@@ -4,7 +4,7 @@
 typedef void (*Fn)(void);
 typedef struct {
     Fn *p;
-    u32 pad[3];
+    u32 unk_04[3];
 } Ent;
 extern Ent data_02152e10[];
 

@@ -4,7 +4,7 @@
 typedef unsigned int u32;
 typedef volatile u32 vu32;
 extern void func_02105c90(u32 dmaNo, void *dest, u32 data, u32 size);
-extern void func_01ffdbd0(u32 dmaNo, volatile const void *src, void *dest, u32 ctrl);
+extern void func_01ffdbd0(u32 dmaNo, const void *src, void *dest, u32 ctrl);
 void func_02105c90(u32 dmaNo, void *dest, u32 data, u32 size) {
     vu32 *cnt;
     if (size == 0) {

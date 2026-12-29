@@ -4,7 +4,7 @@
 typedef unsigned int u32;
 typedef unsigned char u8;
 typedef int s32;
-typedef volatile u32 vu32;
+typedef u32 u32;
 typedef s32 BOOL;
 extern u32 func_021054ac(void);
 extern u32 func_021054c0(u32 irq_flag);
@@ -58,15 +58,15 @@ extern OSThreadQueue data_027e0244;
 void func_021025f4(BOOL clear, u32 irqFlags) {
     u32 irq = func_021054ac();
     if (clear) {
-        (*(vu32 *) ((u32) data_027e0000 + 0x3FF8)) &= ~irqFlags;
+        (*(u32 *) ((u32) data_027e0000 + 0x3FF8)) &= ~irqFlags;
     }
     func_021054c0(irq);
 
-    if (irqFlags & (*(vu32 *) ((u32) data_027e0000 + 0x3FF8))) {
+    if (irqFlags & (*(u32 *) ((u32) data_027e0000 + 0x3FF8))) {
         return;
     }
 
     do {
         func_02103b00(&data_027e0244);
-    } while (!(irqFlags & (*(vu32 *) ((u32) data_027e0000 + 0x3FF8))));
+    } while (!(irqFlags & (*(u32 *) ((u32) data_027e0000 + 0x3FF8))));
 }

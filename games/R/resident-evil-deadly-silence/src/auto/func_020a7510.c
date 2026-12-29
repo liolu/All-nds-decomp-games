@@ -10,7 +10,7 @@ typedef struct {
 extern Tbl5 data_0212e898;
 
 typedef struct {
-    u8 pad[146];
+    u8 unk_00[146];
     u8 kind;
 } Obj;
 

@@ -191,7 +191,7 @@ static inline BOOL CallBackCheck_C(NNSG3dRS *rs, u32 cmd, u32 timing) {
     }
     return 0;
 }
-extern void func_021060d0(const void *src, volatile void *dest, u32 size);
+extern void func_021060d0(const void *src, void *dest, u32 size);
 extern void func_020fe05c(const MtxFx43 *src, MtxFx44 *dst);
 extern void func_020fe798(const MtxFx44 *a, const MtxFx44 *b, MtxFx44 *ab);
 extern fx32 func_020feda8(const VecFx32 *v);

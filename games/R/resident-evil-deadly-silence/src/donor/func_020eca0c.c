@@ -7,7 +7,7 @@ typedef struct CriPair {
 } CriPair;
 struct CriVObj;
 typedef struct CriVt {
-    int pad[6];
+    int unk_00[6];
     void (*get)(struct CriVObj *, int, int, CriPair *);
     void (*put)(struct CriVObj *, int, CriPair *);
     void (*commit)(struct CriVObj *, int, CriPair *);
@@ -29,8 +29,6 @@ typedef struct CriBits {
     int avail;
     unsigned char *cur;
 } CriBits;
-extern void *memset(void *, int, int);
-extern const int data_0209e424[];
 extern void func_020eca0c(CriBits *);
 extern void func_020e43d8(CriPair *, int, CriPair *, CriPair *);
 extern int CriBitsRead(CriBits *, int);

@@ -2,9 +2,9 @@
 #include "m2c.h"
 
 typedef struct {
-    u8 pad0[0x1c];
+    u8 unk_00[0x1c];
     u8 f1c;
-    u8 pad1[2];
+    u8 unk_1d[2];
     u8 st;
 } Glob;
 extern Glob data_0213b890;

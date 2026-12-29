@@ -2,6 +2,11 @@
 #include "m2c.h"
 
 typedef struct {
+    u8 unk_00[0x3];
+    u8 unk_03;
+} Obj;
+
+typedef struct {
     s32 a;
     s32 b;
     s32 c;
@@ -11,7 +16,7 @@ void func_0208fdbc(void *arg0) {
     s32 var_r4;
     s32 temp_lr;
 
-    var_r4 = M2C_FIELD(arg0, u8 *, 3) & 0xF;
+    var_r4 = ((Obj *) arg0)->unk_03 & 0xF;
     goto cond;
 loop:
     temp_lr                   = (s32) arg0 + (var_r4 * 0x1C);

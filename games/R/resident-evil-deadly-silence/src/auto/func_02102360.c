@@ -2,12 +2,13 @@
 #include "engine.h"
 #include "m2c.h"
 
+extern s32 data_02158814;
+
 void func_020ffae4(M2C_UNK);
 void func_021059ac(M2C_UNK);
 
 extern s32 data_02136b8c;
 extern s32 data_02158808;
-extern s32 data_02158814;
 extern s32 data_02158818;
 extern s32 data_0215881c;
 

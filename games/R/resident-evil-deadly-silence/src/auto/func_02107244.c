@@ -1,5 +1,9 @@
 #include "m2c.h"
 
+extern char data_02159ec0[];
+extern char data_0215a6a8[];
+extern char data_02158c40[];
+
 extern char data_02158bf8[];
 extern char data_02158bfc[];
 extern char data_02158c00[];
@@ -9,10 +13,7 @@ extern char data_02158c0c[];
 extern char data_02158c10[];
 extern char data_02158c14[];
 extern char data_02158c18[];
-extern char data_02158c40[];
 extern char data_02158ec0[];
-extern char data_02159ec0[];
-extern char data_0215a6a8[];
 extern char data_0215a720[];
 extern void func_02106b7c();
 extern void func_02106e6c();

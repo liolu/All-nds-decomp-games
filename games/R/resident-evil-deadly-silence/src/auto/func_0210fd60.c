@@ -2,9 +2,9 @@
 #include "engine.h"
 #include "m2c.h"
 
-void func_02105528(void);
+#include "globals.h"
 
-extern s16 data_0215bcc0;
+void func_02105528(void);
 
 void func_0210fd60(s32 arg0, s32 arg1) {
     if ((arg1 & 0x3F) == 1) {

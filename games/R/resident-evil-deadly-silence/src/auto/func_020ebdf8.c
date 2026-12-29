@@ -2,10 +2,11 @@
 #include "m2c.h"
 
 extern s32 data_02154328;
-extern s8 *data_02154324;
-extern s8 *data_02154330;
 extern s8 data_02133464[];
 extern s8 data_02131528[];
+
+extern s8 *data_02154324;
+extern s8 *data_02154330;
 
 void func_020ebdf8(void) {
     s32 i;

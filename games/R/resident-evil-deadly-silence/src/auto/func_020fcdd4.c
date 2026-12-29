@@ -44,7 +44,7 @@ typedef struct UnkSndSeqPlayer {
     u8 unk_42[2];
 } UnkSndSeqPlayer;
 typedef struct UnkSndHandle {
-    UnkSndSeqPlayer *volatile player;
+    UnkSndSeqPlayer *player;
 } UnkSndHandle;
 typedef struct {
     UnkFndList playerList;

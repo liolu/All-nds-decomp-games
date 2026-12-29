@@ -2,8 +2,7 @@
 #include "engine.h"
 #include "m2c.h"
 
-extern M2C_UNK data_0213cfe4;
-extern M2C_UNK data_0213d000;
+#include "globals.h"
 
 s32 func_020d8e0c(s32 arg0) {
     if (*((M2C_UNK *) ((s8 *) &data_0213cfe4 + (arg0 * 4))) != 0) {

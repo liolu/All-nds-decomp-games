@@ -1,9 +1,16 @@
 #include "engine.h"
 #include "m2c.h"
 
-void func_02053498(s32 arg0) {
-    M2C_FIELD(arg0, s16 *, 0xA8) = (s16) (M2C_FIELD(arg0, s16 *, 0xA8) - 1);
-    if (M2C_FIELD(arg0, s16 *, 0xA8) == 0) {
-        M2C_FIELD(arg0, s8 *, 0x91) = 0;
+typedef struct {
+    u8 unk_00[0x91];
+    s8 unk_91;
+    u8 unk_92[0x16];
+    s16 unk_a8;
+} Obj;
+
+void func_02053498(Obj *arg0) {
+    arg0->unk_a8 = (s16) (arg0->unk_a8 - 1);
+    if (arg0->unk_a8 == 0) {
+        arg0->unk_91 = 0;
     }
 }

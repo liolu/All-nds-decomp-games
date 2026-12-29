@@ -1,5 +1,10 @@
 #include "m2c.h"
 
-s16 func_020dbf60(void *arg0) {
-    return M2C_FIELD(arg0, s16 *, 0xD4);
+typedef struct {
+    u8 unk_00[0xd4];
+    s16 unk_d4;
+} Obj;
+
+s16 func_020dbf60(Obj *arg0) {
+    return arg0->unk_d4;
 }

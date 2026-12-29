@@ -1,9 +1,9 @@
 #include "engine.h"
 #include "m2c.h"
 
-void func_020ff68c(M2C_UNK);
+#include "globals.h"
 
-extern M2C_UNK data_021587ea;
+void func_020ff68c(M2C_UNK);
 
 void func_020ff640(void) {
     *(s32 *) 0x04000000 &= ~0x40000000;

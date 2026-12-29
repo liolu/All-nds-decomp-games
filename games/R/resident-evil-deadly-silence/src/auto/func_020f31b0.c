@@ -1,21 +1,42 @@
 #include "engine.h"
 #include "m2c.h"
 
-s32 func_020f31b0(s32 arg0, s32 arg1) {
-    void *temp_r1;
-    void *temp_r2;
+typedef struct {
+    u8 unk_00[0x8];
+    void *unk_08;
+} Unk3;
 
-    temp_r2 = M2C_FIELD(arg1, void **, 8);
-    temp_r1 = M2C_FIELD(arg1, void **, 0xC);
+typedef struct {
+    void *unk_00;
+    void *unk_04;
+} Unk2;
+
+typedef struct {
+    u8 unk_00[0xc];
+    void *unk_0c;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x8];
+    void *unk_08;
+    void *unk_0c;
+} Obj;
+
+s32 func_020f31b0(Unk2 *arg0, Obj *arg1) {
+    Unk3 *temp_r1;
+    Unk1 *temp_r2;
+
+    temp_r2 = (Unk1 *) (arg1->unk_08);
+    temp_r1 = (Unk3 *) (arg1->unk_0c);
     if (temp_r2 != NULL) {
-        M2C_FIELD(temp_r2, void **, 0xC) = temp_r1;
+        temp_r2->unk_0c = temp_r1;
     } else {
-        M2C_FIELD(arg0, void **, 0) = temp_r1;
+        arg0->unk_00 = temp_r1;
     }
     if (temp_r1 != NULL) {
-        M2C_FIELD(temp_r1, void **, 8) = temp_r2;
+        temp_r1->unk_08 = temp_r2;
     } else {
-        M2C_FIELD(arg0, void **, 4) = temp_r2;
+        arg0->unk_04 = temp_r2;
     }
     return (s32) temp_r2;
 }

@@ -1,8 +1,7 @@
 /* compiler: 1.2/sp2p3 -O4,s */
 #include "m2c.h"
 
-extern M2C_UNK data_021212c0;
-extern M2C_UNK data_0214bcc0;
+#include "globals.h"
 
 void func_020a1cd0(void) {
     u32 k;
@@ -15,5 +14,4 @@ void func_020a1cd0(void) {
     i = k - 1;
     ((void (**)(void)) &data_021212c0)[i]();
 done:
-    return;
 }

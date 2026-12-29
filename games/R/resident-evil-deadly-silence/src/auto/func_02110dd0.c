@@ -58,7 +58,7 @@ char *func_02110dd0(double x, char *buff_end, print_format format) {
     int alt;
     int digits;
     decimal dec;
-    volatile unsigned char *p;
+    unsigned char *p;
 
     form.style  = 0;
     form.digits = 32;

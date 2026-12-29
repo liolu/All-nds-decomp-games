@@ -2,23 +2,38 @@
 #include "engine.h"
 #include "m2c.h"
 
-extern M2C_UNK data_0213ad48;
-extern M2C_UNK data_0213bb18;
-extern M2C_UNK data_0213caa0;
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x702];
+    s8 unk_702;
+} Unk2;
+
+typedef struct {
+    u8 unk_00[0x1fc];
+    s32 unk_1fc;
+    u8 unk_200[0x22];
+    u8 unk_222;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x4];
+    u8 unk_04;
+} Obj;
 
 void func_02095468(s32 arg0) {
-    if ((arg0 != 0xFF) && (M2C_FIELD(&data_0213ad48, u8 *, 4) != 0)) {
+    if ((arg0 != 0xFF) && (((Obj *) &data_0213ad48)->unk_04 != 0)) {
         if ((u32) arg0 >= 0x80U) {
-            if (M2C_FIELD(&data_0213bb18, u8 *, 0x222) == 0xFF) {
-                M2C_FIELD(&data_0213bb18, u8 *, 0x222)  = (u8) arg0;
-                M2C_FIELD(&data_0213bb18, s32 *, 0x1FC) = (s32) (M2C_FIELD(&data_0213bb18, s32 *, 0x1FC) & ~0xC00);
+            if (((Unk1 *) &data_0213bb18)->unk_222 == 0xFF) {
+                ((Unk1 *) &data_0213bb18)->unk_222 = (u8) arg0;
+                ((Unk1 *) &data_0213bb18)->unk_1fc = (s32) (((Unk1 *) &data_0213bb18)->unk_1fc & ~0xC00);
             } else {
-                M2C_FIELD(&data_0213caa0, s8 *, 0x702) = 1;
+                ((Unk2 *) &data_0213caa0)->unk_702 = 1;
             }
             return;
         }
-        M2C_FIELD(&data_0213bb18, s32 *, 0x1FC) = (s32) ((M2C_FIELD(&data_0213bb18, s32 *, 0x1FC) & ~0xC00) | 0x400);
+        ((Unk1 *) &data_0213bb18)->unk_1fc = (s32) ((((Unk1 *) &data_0213bb18)->unk_1fc & ~0xC00) | 0x400);
         return;
     }
-    M2C_FIELD(&data_0213bb18, s32 *, 0x1FC) = (s32) ((M2C_FIELD(&data_0213bb18, s32 *, 0x1FC) & ~0xC00) | 0x400);
+    ((Unk1 *) &data_0213bb18)->unk_1fc = (s32) ((((Unk1 *) &data_0213bb18)->unk_1fc & ~0xC00) | 0x400);
 }

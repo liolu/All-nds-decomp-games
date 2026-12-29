@@ -3,7 +3,7 @@
 
 typedef void (*Handler)(void);
 typedef struct {
-    u8 pad[0x4c];
+    u8 unk_00[0x4c];
     u8 *p;
 } Holder;
 

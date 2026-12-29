@@ -76,7 +76,7 @@ typedef struct WMPortSendCallback {
     u16 destBitmap;
     u16 restBitmap;
     u16 sentBitmap;
-    u8 pad_12[2];
+    u8 unk_12[2];
     const u16 *data;
     u16 size;
     u16 seqNo;
@@ -84,17 +84,17 @@ typedef struct WMPortSendCallback {
     void *arg;
 } WMPortSendCallback;
 typedef struct RadioChildFrameBuffer {
-    u8 pad_00[6];
+    u8 unk_00[6];
     u16 length;
     u16 unk_08;
     u16 ackTimeStamp;
     u16 timeStamp;
     u8 rate;
     u8 rssi;
-    u8 pad_10[8];
+    u8 unk_10[8];
     u8 destAdrs[6];
     u8 srcAdrs[6];
-    u8 pad_24[0xa];
+    u8 unk_24[0xa];
     u16 pollBitmap;
     u16 wmHeader;
     u16 data[1];
@@ -127,7 +127,7 @@ typedef struct RadioOutboxEntry {
     u16 restBitmap;
     u16 sentBitmap;
     u16 unk_0a;
-    u8 pad_0c[2];
+    u8 unk_0c[2];
     u16 size;
     u16 seqNo;
     u16 retryCount;
@@ -143,7 +143,7 @@ typedef struct WMStatus {
     u16 state;
     u16 busyApiid;
     u32 apiBusy;
-    u8 pad_08[4];
+    u8 unk_08[4];
     u32 mpFlag;
     u32 unk_10;
     u32 unk_14;
@@ -237,7 +237,7 @@ typedef void (*WMCallbackFunc)(void *arg);
 typedef struct WMArm9Buf {
     void *arm7Buf;
     WMStatus *status;
-    u8 pad_08[4];
+    u8 unk_08[4];
     void *requestBuf;
     void *replyBuf;
     u16 dmaNo;

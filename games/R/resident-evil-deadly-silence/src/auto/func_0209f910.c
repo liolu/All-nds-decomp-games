@@ -3,7 +3,7 @@
 
 typedef struct {
     s8 a;
-    u8 pad;
+    u8 unk_01;
     u8 b;
     u8 c;
     s16 d;

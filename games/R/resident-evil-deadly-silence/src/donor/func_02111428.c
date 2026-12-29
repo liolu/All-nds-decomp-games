@@ -10,7 +10,7 @@ typedef struct Decimal {
     s16 exp;
     u8 length;
     u8 digits[32];
-    u8 pad_25;
+    u8 unk_25;
 } Decimal;
 extern void func_02111428(Decimal *dec, int newLength);
 void func_02111428(Decimal *dec, int newLength) {

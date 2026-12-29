@@ -1,16 +1,41 @@
 /* compiler: 1.2/sp2p3  */
 #include "m2c.h"
 
+typedef struct {
+    s16 unk_00;
+    u16 unk_02;
+    s32 unk_04;
+    u16 unk_08;
+    u8 unk_0a;
+    u8 unk_0b;
+    u8 unk_0c;
+    u8 unk_0d;
+    u8 unk_0e;
+    u8 unk_0f;
+} Unk1;
+
+typedef struct {
+    s32 unk_00;
+    u16 unk_04;
+    u16 unk_06;
+    u8 unk_08;
+    u8 unk_09;
+    u8 unk_0a;
+    u8 unk_0b;
+    u8 unk_0c;
+    u8 unk_0d;
+} Obj;
+
 s32 func_0210d814(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 void *func_0210d934();                              /* extern */
 s32 func_0210d944(M2C_UNK, M2C_UNK);                /* extern */
 M2C_UNK func_0210da98(M2C_UNK, M2C_UNK);            /* extern */
 
-s32 func_0210e38c(M2C_UNK arg0, void *arg1) {
+s32 func_0210e38c(M2C_UNK arg0, Obj *arg1) {
     s32 temp_r0;
     s32 var_r0;
     u16 temp_r0_2;
-    void *temp_r3;
+    Unk1 *temp_r3;
 
     temp_r0 = func_0210d814(3, 2, 3, 5);
     if (temp_r0 != 0) {
@@ -19,26 +44,26 @@ s32 func_0210e38c(M2C_UNK arg0, void *arg1) {
     if (arg1 == NULL) {
         return 6;
     }
-    if (M2C_FIELD(arg1, s32 *, 0) == 0) {
+    if (arg1->unk_00 == 0) {
         return 6;
     }
-    temp_r0_2 = M2C_FIELD(arg1, u16 *, 4);
+    temp_r0_2 = arg1->unk_04;
     if (((u32) temp_r0_2 < 1U) || ((u32) temp_r0_2 > 0xEU)) {
         return 6;
     }
     func_0210da98(0xA, arg0);
-    temp_r3                       = M2C_FIELD(func_0210d934(), void **, 0xC);
-    M2C_FIELD(temp_r3, s16 *, 0)  = 0xA;
-    M2C_FIELD(temp_r3, u16 *, 2)  = (u16) M2C_FIELD(arg1, u16 *, 4);
-    M2C_FIELD(temp_r3, s32 *, 4)  = (s32) M2C_FIELD(arg1, s32 *, 0);
-    M2C_FIELD(temp_r3, u16 *, 8)  = (u16) M2C_FIELD(arg1, u16 *, 6);
-    M2C_FIELD(temp_r3, u8 *, 0xA) = (u8) M2C_FIELD(arg1, u8 *, 8);
-    M2C_FIELD(temp_r3, u8 *, 0xB) = (u8) M2C_FIELD(arg1, u8 *, 9);
-    M2C_FIELD(temp_r3, u8 *, 0xC) = (u8) M2C_FIELD(arg1, u8 *, 0xA);
-    M2C_FIELD(temp_r3, u8 *, 0xD) = (u8) M2C_FIELD(arg1, u8 *, 0xB);
-    M2C_FIELD(temp_r3, u8 *, 0xE) = (u8) M2C_FIELD(arg1, u8 *, 0xC);
-    M2C_FIELD(temp_r3, u8 *, 0xF) = (u8) M2C_FIELD(arg1, u8 *, 0xD);
-    var_r0                        = func_0210d944(0xA, 0);
+    temp_r3         = (Unk1 *) (M2C_FIELD(func_0210d934(), void **, 0xC));
+    temp_r3->unk_00 = 0xA;
+    temp_r3->unk_02 = (u16) arg1->unk_04;
+    temp_r3->unk_04 = (s32) arg1->unk_00;
+    temp_r3->unk_08 = (u16) arg1->unk_06;
+    temp_r3->unk_0a = (u8) arg1->unk_08;
+    temp_r3->unk_0b = (u8) arg1->unk_09;
+    temp_r3->unk_0c = (u8) arg1->unk_0a;
+    temp_r3->unk_0d = (u8) arg1->unk_0b;
+    temp_r3->unk_0e = (u8) arg1->unk_0c;
+    temp_r3->unk_0f = (u8) arg1->unk_0d;
+    var_r0          = func_0210d944(0xA, 0);
     if (var_r0 == 0) {
         var_r0 = 2;
     }

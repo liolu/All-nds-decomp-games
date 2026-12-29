@@ -12,7 +12,6 @@ extern void func_020f78b4(u32 *p);
 void func_020f7720(u32 *param_1, u32 *param_2) {
     vu32 zero;
     u32 *q;
-    u32 idx;
 
     zero = 0;
     func_021060e8(zero, param_1, 392);

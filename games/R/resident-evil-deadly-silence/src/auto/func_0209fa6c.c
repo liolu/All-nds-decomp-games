@@ -1,8 +1,7 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-extern M2C_UNK data_02120c10;
-extern M2C_UNK data_0213b2b4;
+#include "globals.h"
 
 void func_0209fa6c(void) {
     void (**tbl)(void) = (void (**)(void)) &data_02120c10;

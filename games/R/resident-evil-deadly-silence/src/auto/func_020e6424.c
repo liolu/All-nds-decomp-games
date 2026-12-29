@@ -10,7 +10,6 @@ extern u32 data_02153054[];
 extern u32 data_0215301c[];
 
 void func_020e6424(void) {
-    volatile s32 sp0;
 
     if (data_02153054[0] == 1) {
         do {

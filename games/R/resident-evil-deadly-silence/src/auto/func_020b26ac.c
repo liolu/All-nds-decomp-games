@@ -1,9 +1,20 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
+extern s32 data_0213dca8;
+
+typedef struct {
+    u8 unk_00[0x4c];
+    s16 unk_4c;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x2];
+    u16 unk_02;
+} Obj;
+
 extern M2C_UNK data_0213adac;
 extern u8 *data_0213daa8;
-extern M2C_UNK data_0213dca8;
 
 s32 func_020b26ac(void) {
     u8 *temp_r2;
@@ -13,12 +24,12 @@ s32 func_020b26ac(void) {
 
     temp_r2                                        = data_0213daa8;
     temp_lr                                        = temp_r2[1];
-    temp_ip                                        = *(u16 *) (temp_r2 + 2);
+    temp_ip                                        = ((Obj *) temp_r2)->unk_02;
     data_0213daa8                                  = temp_r2 + 4;
     temp_r2_idx                                    = temp_lr * 2;
     *(u16 *) ((u8 *) &data_0213adac + temp_r2_idx) = temp_ip;
     if (temp_lr == 4) {
-        M2C_FIELD(&data_0213dca8, s16 *, 0x4C) = 0;
+        ((Unk1 *) &data_0213dca8)->unk_4c = 0;
     }
     return 1;
 }

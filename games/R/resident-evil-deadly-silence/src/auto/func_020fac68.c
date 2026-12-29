@@ -10,10 +10,10 @@ extern u32 data_0213691c;
 extern void func_02106070(int a, void *b, u32 c);
 extern u32 func_020f87a8(int a, int *b);
 typedef struct {
-    u8 pad0[12];
+    u8 unk_00[12];
     u8 sub;
     u8 cnt;
-    u8 pad1[4];
+    u8 unk_0e[4];
     u16 off;
 } P2;
 void func_020fac68(int param_1, P2 *param_2, int param_3) {

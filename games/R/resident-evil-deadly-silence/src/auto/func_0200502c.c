@@ -2,9 +2,14 @@
 #include "engine.h"
 #include "m2c.h"
 
-void func_021060b8(M2C_UNK, M2C_UNK, M2C_UNK);
+#include "globals.h"
 
-extern void *data_02137264;
+typedef struct {
+    u8 unk_00[0x2];
+    s8 unk_02;
+} Obj;
+
+void func_021060b8(M2C_UNK, M2C_UNK, M2C_UNK);
 
 void func_0200502c(s32 arg0, s32 arg1) {
     if (arg0 != 0) {
@@ -13,5 +18,5 @@ void func_0200502c(s32 arg0, s32 arg1) {
     if (arg1 != 0) {
         func_021060b8(arg1, (s32) (data_02137264 + 0x8C164), 0xC000);
     }
-    M2C_FIELD(data_02137264, s8 *, 2) = 1;
+    ((Obj *) data_02137264)->unk_02 = 1;
 }

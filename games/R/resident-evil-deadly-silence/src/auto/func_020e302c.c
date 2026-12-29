@@ -1,8 +1,13 @@
 #include "engine.h"
 #include "m2c.h"
 
-void func_020e302c(s32 arg0) {
-    if (M2C_FIELD(arg0, s32 *, 0xC) == 3) {
-        M2C_FIELD(arg0, s32 *, 0xC) = 0;
+typedef struct {
+    u8 unk_00[0xc];
+    s32 unk_0c;
+} Obj;
+
+void func_020e302c(Obj *arg0) {
+    if (arg0->unk_0c == 3) {
+        arg0->unk_0c = 0;
     }
 }

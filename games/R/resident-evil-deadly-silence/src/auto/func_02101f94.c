@@ -1,5 +1,7 @@
 #include "m2c.h"
 
+#include "globals.h"
+
 /* VRAM block copy: `src` = r0, destination byte offset = r1, byte count = r2.
  *
  * The routine loads the VRAM bank base into `ip` once (`mov ip, #0x6600000`) and then adds
@@ -27,8 +29,6 @@
 extern void func_02105c14();
 
 extern void func_021060b8();
-
-extern s32 data_02136b8c;
 
 // clang-format off
 asm void func_02101f94(void) {

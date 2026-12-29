@@ -1,6 +1,16 @@
 /* compiler: 1.2/sp2p3 -O4,s */
 #include "m2c.h"
 
+typedef struct {
+    u8 unk_00[0x9];
+    u8 unk_09;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x130];
+    void *unk_130;
+} Obj;
+
 extern void *func_02088580(void);
 
 void *func_0208531c(s32 arg0) {
@@ -16,8 +26,8 @@ void *func_0208531c(s32 arg0) {
 body:
     off  = i * 0x1E8;
     cell = base + off;
-    p    = *(void **) (cell + 0x130);
-    if (p != NULL && arg0 == ((u8 *) p)[9]) {
+    p    = ((Obj *) cell)->unk_130;
+    if (p != NULL && arg0 == ((Unk1 *) p)->unk_09) {
         return (base + 0x130) + off;
     }
     i = i + 1;

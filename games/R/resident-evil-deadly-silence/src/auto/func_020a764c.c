@@ -6,7 +6,7 @@ extern Handler data_021219d4[];
 void func_020a81c4(void *);
 
 typedef struct {
-    u8 pad0[0x0A];
+    u8 unk_00[0x0A];
     u8 mode;
     u8 pad1[0x92 - 0x0B];
     u8 kind;

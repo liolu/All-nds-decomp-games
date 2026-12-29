@@ -2,7 +2,7 @@
 #include "engine.h"
 #include "m2c.h"
 
-extern M2C_UNK data_02154424;
+#include "globals.h"
 
 void func_020f4ca4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     *((M2C_UNK *) ((s8 *) &data_02154424 + (arg0 * 4))) =

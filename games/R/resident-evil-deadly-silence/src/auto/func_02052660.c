@@ -2,24 +2,45 @@
 #include "engine.h"
 #include "m2c.h"
 
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x30];
+    s32 unk_30;
+    u8 unk_34[0x4];
+    s32 unk_38;
+    u8 unk_3c[0x55];
+    u8 unk_91;
+    u8 unk_92[0x6];
+    s8 unk_98;
+    u8 unk_99[0x9];
+    s8 unk_a2;
+    s8 unk_a3;
+    u8 unk_a4[0x4];
+    s16 unk_a8;
+    u8 unk_aa[0xd2];
+    s32 unk_17c;
+    u8 unk_180[0x4];
+    s32 unk_184;
+    s32 unk_188;
+    u8 unk_18c[0x4];
+    s32 unk_190;
+} Obj;
+
 void func_020559cc(M2C_UNK, M2C_UNK);
 M2C_UNK func_02075738(M2C_UNK, M2C_UNK);
 
-extern void *data_027e000c;
-
 void func_02052660(void) {
-    M2C_FIELD(data_027e000c, s32 *, 0x188) =
-        (s32) (M2C_FIELD(data_027e000c, s32 *, 0x188) + M2C_FIELD(data_027e000c, s32 *, 0x17C));
-    M2C_FIELD(data_027e000c, s32 *, 0x190) =
-        (s32) (M2C_FIELD(data_027e000c, s32 *, 0x190) + M2C_FIELD(data_027e000c, s32 *, 0x184));
-    M2C_FIELD(data_027e000c, s32 *, 0x30) = (s32) ((s32) M2C_FIELD(data_027e000c, s32 *, 0x188) >> 0x10);
-    M2C_FIELD(data_027e000c, s32 *, 0x38) = (s32) ((s32) M2C_FIELD(data_027e000c, s32 *, 0x190) >> 0x10);
-    M2C_FIELD(data_027e000c, s16 *, 0xA8) = (s16) (M2C_FIELD(data_027e000c, s16 *, 0xA8) - 1);
-    if (M2C_FIELD(data_027e000c, s16 *, 0xA8) == 0) {
-        M2C_FIELD(data_027e000c, u8 *, 0x91) = (u8) (M2C_FIELD(data_027e000c, u8 *, 0x91) + 1);
-        M2C_FIELD(data_027e000c, s8 *, 0xA2) = 0;
-        M2C_FIELD(data_027e000c, s8 *, 0xA3) = 0;
-        M2C_FIELD(data_027e000c, s8 *, 0x98) = 7;
+    ((Obj *) data_027e000c)->unk_188 = (s32) (((Obj *) data_027e000c)->unk_188 + ((Obj *) data_027e000c)->unk_17c);
+    ((Obj *) data_027e000c)->unk_190 = (s32) (((Obj *) data_027e000c)->unk_190 + ((Obj *) data_027e000c)->unk_184);
+    ((Obj *) data_027e000c)->unk_30  = (s32) ((s32) ((Obj *) data_027e000c)->unk_188 >> 0x10);
+    ((Obj *) data_027e000c)->unk_38  = (s32) ((s32) ((Obj *) data_027e000c)->unk_190 >> 0x10);
+    ((Obj *) data_027e000c)->unk_a8  = (s16) (((Obj *) data_027e000c)->unk_a8 - 1);
+    if (((Obj *) data_027e000c)->unk_a8 == 0) {
+        ((Obj *) data_027e000c)->unk_91 = (u8) (((Obj *) data_027e000c)->unk_91 + 1);
+        ((Obj *) data_027e000c)->unk_a2 = 0;
+        ((Obj *) data_027e000c)->unk_a3 = 0;
+        ((Obj *) data_027e000c)->unk_98 = 7;
         func_020559cc((s32) data_027e000c, 6);
     }
     func_02075738(1, 0x200);

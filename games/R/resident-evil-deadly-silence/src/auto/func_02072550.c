@@ -1,6 +1,11 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
+typedef struct {
+    u8 unk_00[0xb4];
+    u8 unk_b4;
+} Obj;
+
 typedef void (*Handler)(void);
 extern Handler data_0211d8c8[];
 extern u8 data_0213b2b4[];
@@ -16,7 +21,7 @@ void func_02072550(void) {
     func_020b6798();
     func_020b6314();
     func_02095a64();
-    data_0211d8c8[M2C_FIELD(data_0213b2b4, u8 *, 0xB4)]();
+    data_0211d8c8[((Obj *) data_0213b2b4)->unk_b4]();
     func_02095990();
     func_020c440c();
     func_02092b2c();

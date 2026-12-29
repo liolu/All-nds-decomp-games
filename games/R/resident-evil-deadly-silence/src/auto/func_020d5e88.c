@@ -1,6 +1,6 @@
 #include "m2c.h"
 typedef struct {
-    u8 pad[0x18];
+    u8 unk_00[0x18];
 } Rec;
 extern Rec data_021268bc[];
 extern u8 data_0213ad48[];

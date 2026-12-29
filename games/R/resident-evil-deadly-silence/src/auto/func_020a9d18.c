@@ -2,14 +2,19 @@
 #include "engine.h"
 #include "m2c.h"
 
-M2C_UNK func_02074ef0(M2C_UNK);
+#include "globals.h"
 
-extern M2C_UNK data_02143cc0;
+typedef struct {
+    u8 unk_00[0xf4e];
+    u8 unk_f4e;
+} Obj;
+
+M2C_UNK func_02074ef0(M2C_UNK);
 
 s32 func_020a9d18(void) {
     u8 var_r0;
 
-    var_r0 = M2C_FIELD(&data_02143cc0, u8 *, 0xF4E);
+    var_r0 = ((Obj *) &data_02143cc0)->unk_f4e;
     if (var_r0 == 4) {
         var_r0 = 2;
     }

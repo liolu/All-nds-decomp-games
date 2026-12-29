@@ -1,8 +1,18 @@
 #include "m2c.h"
 
-extern M2C_UNK data_0214dbec;
+#include "globals.h"
 
-s32 func_020b1ebc(void *arg0, void *arg1) {
-    M2C_FIELD(arg1, s32 *, 4) = (s32) * ((M2C_UNK *) ((s8 *) &data_0214dbec + (M2C_FIELD(arg0, u8 *, 1) * 4)));
+typedef struct {
+    u8 unk_00;
+    u8 unk_01;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x4];
+    s32 unk_04;
+} Obj;
+
+s32 func_020b1ebc(Unk1 *arg0, Obj *arg1) {
+    arg1->unk_04 = (s32) * ((M2C_UNK *) ((s8 *) &data_0214dbec + (arg0->unk_01 * 4)));
     return 0xE;
 }

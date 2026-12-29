@@ -1,10 +1,21 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x47c];
+    u8 unk_47c;
+    u8 unk_47d[0x2];
+    u8 unk_47f;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x47c];
+    u8 unk_47c;
+} Obj;
+
 M2C_UNK func_02053b0c(u8);                          /* extern */
-extern M2C_UNK data_02143cc0;
-extern M2C_UNK data_02147cc0;
-extern M2C_UNK data_0214813e;
 
 void func_02053bec(void) {
     u8 var_r7;
@@ -13,16 +24,16 @@ void func_02053bec(void) {
     void *temp_r0;
     u8 temp_r1;
 
-    var_r6  = M2C_FIELD(&data_02147cc0, u8 *, 0x47C);
+    var_r6  = ((Obj *) &data_02147cc0)->unk_47c;
     var_r7  = 0;
     temp_r5 = ((u8 *) &data_0214813e)[var_r6 * 4];
     goto cond;
 body:
     temp_r0 = (u8 *) &data_02143cc0 + (var_r6 * 4);
     temp_r0 = temp_r0 + 0x4000;
-    temp_r1 = M2C_FIELD(temp_r0, u8 *, 0x47C);
+    temp_r1 = ((Unk1 *) temp_r0)->unk_47c;
     var_r7  = var_r6;
-    var_r6  = M2C_FIELD(temp_r0, u8 *, 0x47F);
+    var_r6  = ((Unk1 *) temp_r0)->unk_47f;
     if (temp_r1 == 2) {
         func_02053b0c(var_r7);
     }

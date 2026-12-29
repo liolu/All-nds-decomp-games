@@ -5,9 +5,9 @@ typedef unsigned short int u16;
 typedef unsigned long u32;
 typedef unsigned long long int u64;
 typedef signed long long int s64;
-typedef volatile u16 vu16;
+typedef u16 u16;
 typedef u16 REGType16;
-typedef vu16 REGType16v;
+typedef u16 REGType16v;
 typedef struct OSiAlarm OSAlarm;
 typedef enum {
     OS_TIMER_PRESCALER_1    = (0UL << 0),

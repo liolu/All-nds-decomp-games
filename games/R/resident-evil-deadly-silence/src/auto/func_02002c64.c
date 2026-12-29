@@ -4,11 +4,11 @@
 typedef struct {
     u32 f0;
     u8 f4;
-    u8 pad5[2];
+    u8 unk_05[2];
     u8 f7;
 } Obj0;
 typedef struct {
-    u8 pad[148];
+    u8 unk_00[148];
     s16 f94;
     u8 f96;
 } Obj1;

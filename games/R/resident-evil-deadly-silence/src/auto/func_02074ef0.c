@@ -1,7 +1,14 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-extern M2C_UNK data_02147cc0;
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x538];
+    u8 *unk_538;
+    u8 unk_53c[0x4];
+    u8 unk_540;
+} Obj;
 
 s32 func_02074ef0(s32 arg0) {
     s32 i;
@@ -11,8 +18,8 @@ s32 func_02074ef0(s32 arg0) {
     if (arg0 == 0) {
         return -1;
     }
-    tbl = M2C_FIELD(&data_02147cc0, u8 **, 0x538);
-    n   = M2C_FIELD(&data_02147cc0, u8 *, 0x540);
+    tbl = ((Obj *) &data_02147cc0)->unk_538;
+    n   = ((Obj *) &data_02147cc0)->unk_540;
     i   = 0;
     goto test;
 body:

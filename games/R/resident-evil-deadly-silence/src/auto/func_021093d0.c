@@ -2,6 +2,13 @@
 #include "engine.h"
 #include "m2c.h"
 
+typedef struct {
+    u8 unk_00[0xc];
+    s32 unk_0c;
+    u8 unk_10[0x4];
+    s32 unk_14;
+} Obj;
+
 void func_02103b00(s32);
 s32 func_02108f84(void *);
 
@@ -13,7 +20,7 @@ s32 func_021093d0(s32 arg0) {
 
     var_r5  = 0;
     temp_r4 = func_021054ac();
-    if (M2C_FIELD(arg0, volatile s32 *, 0xC) & 1) {
+    if (((Obj *) arg0)->unk_0c & 1) {
         var_r0 = 1;
     } else {
         var_r0 = 0;
@@ -28,11 +35,11 @@ s32 func_021093d0(s32 arg0) {
             M2C_FIELD(arg0, volatile s32 *, 0xC) = (s32) (M2C_FIELD(arg0, volatile s32 *, 0xC) | 4);
             do {
                 func_02103b00(arg0 + 0x18);
-            } while (!(M2C_FIELD(arg0, volatile s32 *, 0xC) & 0x40));
+            } while (!(((Obj *) arg0)->unk_0c & 0x40));
         } else {
             do {
                 func_02103b00(arg0 + 0x18);
-                if (M2C_FIELD(arg0, volatile s32 *, 0xC) & 1) {
+                if (((Obj *) arg0)->unk_0c & 1) {
                     var_r0_2 = 1;
                 } else {
                     var_r0_2 = 0;
@@ -44,7 +51,7 @@ s32 func_021093d0(s32 arg0) {
     if (var_r5 != 0) {
         return func_02108f84((void *) arg0);
     }
-    if (M2C_FIELD(arg0, volatile s32 *, 0x14) == 0) {
+    if (((Obj *) arg0)->unk_14 == 0) {
         return 1;
     }
     return 0;

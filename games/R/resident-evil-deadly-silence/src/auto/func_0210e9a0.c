@@ -25,14 +25,14 @@ s32 func_0210e9a0(u32 param_1, u32 param_2, u32 param_3, u32 param_4, u16 param_
     if (iVar2 != 0) {
         return iVar2;
     }
-    func_0210469c((*(u8 **) ((u8 *) (iVar1) + 4)) + 0x184, 2);
-    func_0210469c((*(u8 **) ((u8 *) (iVar1) + 4)) + 0xc2, 2);
-    iVar2 = (s32) (*(u8 **) ((u8 *) (iVar1) + 4));
+    func_0210469c((*(u8 **) ((u8 *) iVar1 + 4)) + 0x184, 2);
+    func_0210469c((*(u8 **) ((u8 *) iVar1 + 4)) + 0xc2, 2);
+    iVar2 = (s32) (*(u8 **) ((u8 *) iVar1 + 4));
     if (*(u16 *) ((u8 *) iVar2 + 0x184) != 0 && *(u16 *) ((u8 *) iVar2 + 0xc2) != 1) {
         return 3;
     }
     func_0210469c((u8 *) iVar2 + 0xc, 4);
-    if (*(s32 *) ((*(u8 **) ((u8 *) (iVar1) + 4)) + 0xc) == 1) {
+    if (*(s32 *) ((*(u8 **) ((u8 *) iVar1 + 4)) + 0xc) == 1) {
         return 3;
     }
     t = func_0210df54();

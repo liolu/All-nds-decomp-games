@@ -1,8 +1,13 @@
 #include "engine.h"
 #include "m2c.h"
 
-void func_020dbd54(s32 arg0) {
-    if (M2C_FIELD(arg0, s32 *, 4) == 0) {
-        M2C_FIELD(arg0, s32 *, 4) = 1;
+typedef struct {
+    u8 unk_00[0x4];
+    s32 unk_04;
+} Obj;
+
+void func_020dbd54(Obj *arg0) {
+    if (arg0->unk_04 == 0) {
+        arg0->unk_04 = 1;
     }
 }

@@ -2,9 +2,9 @@
 #include "m2c.h"
 
 typedef struct G {
-    u8 pad0[0xB4];
+    u8 unk_00[0xB4];
     u8 fB4;
-    u8 pad1[3];
+    u8 unk_b5[3];
     s32 fB8;
 } G;
 

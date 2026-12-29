@@ -1,33 +1,44 @@
 /* compiler: 1.2/sp2p3 -O4,s */
 #include "m2c.h"
 
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0xfd6];
+    u8 unk_fd6;
+    u8 unk_fd7;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x91];
+    s8 unk_91;
+    s8 unk_92;
+    s8 unk_93;
+} Obj;
+
 s32 func_01ffd2c4(M2C_UNK *, M2C_UNK);              /* extern */
-extern M2C_UNK data_02143cc0;
-extern M2C_UNK data_02144c34;
-extern void *data_027e000c;
-extern s32 data_027e0018;
 
 void func_02024db4(void) {
     if ((s32) data_027e0018 < 0xBB8) {
-        M2C_FIELD(data_027e000c, s8 *, 0x91) = 1;
-        M2C_FIELD(data_027e000c, s8 *, 0x92) = 8;
-        M2C_FIELD(data_027e000c, s8 *, 0x93) = 0;
+        ((Obj *) data_027e000c)->unk_91 = 1;
+        ((Obj *) data_027e000c)->unk_92 = 8;
+        ((Obj *) data_027e000c)->unk_93 = 0;
         return;
     }
-    if ((M2C_FIELD(&data_02143cc0, u8 *, 0xFD6) == 0x14) && (M2C_FIELD(&data_02143cc0, u8 *, 0xFD7) == 0)) {
-        M2C_FIELD(data_027e000c, s8 *, 0x91) = 1;
-        M2C_FIELD(data_027e000c, s8 *, 0x92) = 8;
-        M2C_FIELD(data_027e000c, s8 *, 0x93) = 0;
+    if ((((Unk1 *) &data_02143cc0)->unk_fd6 == 0x14) && (((Unk1 *) &data_02143cc0)->unk_fd7 == 0)) {
+        ((Obj *) data_027e000c)->unk_91 = 1;
+        ((Obj *) data_027e000c)->unk_92 = 8;
+        ((Obj *) data_027e000c)->unk_93 = 0;
         return;
     }
     if ((s32) data_027e0018 > 0x1388) {
-        M2C_FIELD(data_027e000c, s8 *, 0x91) = 1;
-        M2C_FIELD(data_027e000c, s8 *, 0x92) = 2;
-        M2C_FIELD(data_027e000c, s8 *, 0x93) = 0;
+        ((Obj *) data_027e000c)->unk_91 = 1;
+        ((Obj *) data_027e000c)->unk_92 = 2;
+        ((Obj *) data_027e000c)->unk_93 = 0;
     }
     if (((s32) data_027e0018 > 0x1388) && (func_01ffd2c4(&data_02144c34, 0x80) == 0)) {
-        M2C_FIELD(data_027e000c, s8 *, 0x91) = 1;
-        M2C_FIELD(data_027e000c, s8 *, 0x92) = 0xB;
-        M2C_FIELD(data_027e000c, s8 *, 0x93) = 0;
+        ((Obj *) data_027e000c)->unk_91 = 1;
+        ((Obj *) data_027e000c)->unk_92 = 0xB;
+        ((Obj *) data_027e000c)->unk_93 = 0;
     }
 }

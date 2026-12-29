@@ -164,7 +164,7 @@ struct _OSThread {
 
     u32 systemErrno;
 };
-typedef volatile struct OSLockWord {
+typedef struct OSLockWord {
     u32 lockFlag;
     u16 ownerID;
     u16 extension;
@@ -172,7 +172,7 @@ typedef volatile struct OSLockWord {
 typedef struct {
     u8 bootCheckInfo[0x20];
     u32 resetParameter;
-    u8 padding5[0x8];
+    u8 unk_24[0x8];
     u32 romBaseOffset;
     u8 cartridgeModuleInfo[12];
     u32 vblankCount;
@@ -190,7 +190,7 @@ typedef struct {
     u16 mic_sampling_data;
     u16 wm_callback_control;
     u16 wm_rssi_pool;
-    u8 padding3[2];
+    u8 unk_39a[2];
     u32 component_param;
     OSThreadInfo *threadinfo_mainp;
     OSThreadInfo *threadinfo_subp;

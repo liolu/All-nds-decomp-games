@@ -1,6 +1,32 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
+typedef struct {
+    u8 unk_00[0x4];
+    s32 unk_04;
+    u8 unk_08[0x4];
+    u32 unk_0c;
+    u8 *unk_10;
+} Unk3;
+
+typedef struct {
+    u8 unk_00[0xc];
+    u32 unk_0c;
+} Unk2;
+
+typedef struct {
+    u8 unk_00[0x4];
+    s32 unk_04;
+    u8 unk_08[0x8];
+    u8 *unk_10;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0xc];
+    u32 unk_0c;
+    s32 unk_10;
+} Obj;
+
 typedef void (*FnCb)(s32 *a, u8 *b, u32 c);
 
 extern void func_021060e8(s32 a, s32 *b, s32 c);
@@ -9,65 +35,62 @@ extern s32 func_020fec4c(s32 a, s32 b);
 extern void func_020fee10(s32 *a, s32 *b, s32 *c);
 extern void func_020fec68(s32 *a, s32 *b);
 
-s32 func_020f4f4c(s32 *param_1, u8 *param_2, s32 param_3) {
-    s32 uVar2;
-    u8 *nd;
+s32 func_020f4f4c(s32 *param_1, Obj *param_2, s32 param_3) {
+    Unk3 *nd;
     s32 idx;
     s32 iVar6;
     s32 tt;
-    u8 *nx;
     s32 vl;
     s32 F[23];
-    u8 *iVar4;
+    Unk1 *iVar4;
     s32 iVar3;
     u16 uVar1;
-    u8 *iVar5;
+    Unk2 *iVar5;
     s32 nxt;
-    u8 *off2;
 
-    nxt = *(s32 *) (param_2 + 0x10);
+    nxt = param_2->unk_10;
     idx = param_3;
     if (nxt == 0) {
-        uVar1 = *(u16 *) (param_2 + idx * 2 + 0x1a);
+        uVar1 = *(u16 *) ((u8 *) param_2 + idx * 2 + 0x1a);
         if ((uVar1 & 0x300) != 0x100) {
             return 0;
         }
-        ((FnCb) (*(u32 *) (param_2 + 0xc)))(param_1, param_2, uVar1 & 0xff);
+        ((FnCb) (param_2->unk_0c))(param_1, (u8 *) param_2, uVar1 & 0xff);
         return 1;
     }
     iVar6 = 0;
     iVar3 = 0;
-    iVar5 = param_2;
-    iVar4 = param_2;
+    iVar5 = (Unk2 *) ((u8 *) param_2);
+    iVar4 = (Unk1 *) ((u8 *) param_2);
     do {
-        tt = ((u16 *) (iVar4 + 0x1a))[idx] & 0x300;
+        tt = ((u16 *) ((u8 *) iVar4 + 0x1a))[idx] & 0x300;
         if (tt == 0x100) {
-            iVar6 = iVar6 + *(s32 *) (iVar4 + 4);
-            iVar5 = iVar4;
+            iVar6 = iVar6 + iVar4->unk_04;
+            iVar5 = (Unk2 *) ((u8 *) iVar4);
             iVar3 = iVar3 + 1;
         }
-        iVar4 = *(u8 **) (iVar4 + 0x10);
-    } while (iVar4 != 0);
+        iVar4 = (Unk1 *) (iVar4->unk_10);
+    } while ((u8 *) iVar4 != 0);
     if (iVar6 == 0) {
         return 0;
     }
     if (iVar3 == 1) {
-        uVar1 = *(u16 *) (iVar5 + idx * 2 + 0x1a);
-        ((FnCb) (*(u32 *) (iVar5 + 0xc)))(param_1, iVar5, uVar1 & 0xff);
+        uVar1 = *(u16 *) ((u8 *) iVar5 + idx * 2 + 0x1a);
+        ((FnCb) (iVar5->unk_0c))(param_1, (u8 *) iVar5, uVar1 & 0xff);
         return 1;
     }
     F[0] = 0;
     func_021060e8(*(volatile s32 *) &F[0], param_1, 0x58);
     *param_1 = -1;
-    nd       = param_2;
+    nd       = (Unk3 *) ((u8 *) param_2);
     do {
-        uVar1 = ((u16 *) (nd + 0x1a))[idx];
-        if (((uVar1 & 0x300) == 0x100) && (0 < *(s32 *) (nd + 4))) {
-            ((FnCb) (*(u32 *) (nd + 0xc)))((s32 *) &F[1], nd, uVar1 & 0xff);
+        uVar1 = ((u16 *) ((u8 *) nd + 0x1a))[idx];
+        if (((uVar1 & 0x300) == 0x100) && (0 < nd->unk_04)) {
+            ((FnCb) (nd->unk_0c))((s32 *) &F[1], (u8 *) nd, uVar1 & 0xff);
             if (iVar6 == 0x1000) {
-                vl = *(s32 *) (nd + 4);
+                vl = nd->unk_04;
             } else {
-                vl = func_020fec4c(*(s32 *) (nd + 4), iVar6);
+                vl = func_020fec4c(nd->unk_04, iVar6);
             }
             func_020f5250(param_1 + 1, &F[2], vl, F[1] & 1);
             func_020f5250(param_1 + 4, &F[5], vl, F[1] & 8);
@@ -90,8 +113,8 @@ s32 func_020f4f4c(s32 *param_1, u8 *param_2, s32 param_3) {
             }
             *param_1 = *param_1 & F[1];
         }
-        nd = *(u8 **) (nd + 0x10);
-    } while (nd != 0);
+        nd = (Unk3 *) (nd->unk_10);
+    } while ((u8 *) nd != 0);
     func_020fee10(param_1 + 10, param_1 + 13, param_1 + 16);
     func_020fec68(param_1 + 10, param_1 + 10);
     func_020fec68(param_1 + 16, param_1 + 16);

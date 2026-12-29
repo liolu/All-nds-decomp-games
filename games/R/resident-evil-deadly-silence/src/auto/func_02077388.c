@@ -4,7 +4,7 @@
 typedef struct {
     u16 key;
     u8 cnt;
-    u8 pad[5];
+    u8 unk_03[5];
 } Ent77;
 
 u32 func_02077388(u8 *arg0, s16 arg1) {

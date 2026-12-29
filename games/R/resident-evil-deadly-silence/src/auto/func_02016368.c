@@ -1,7 +1,8 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-extern u8 data_0211be98[];
+#include "globals.h"
+
 void func_02017bac(void *arg0);
 
 void func_02016368(u8 *arg0) {

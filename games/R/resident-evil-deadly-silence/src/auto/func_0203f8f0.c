@@ -2,35 +2,53 @@
 #include "engine.h"
 #include "m2c.h"
 
-extern M2C_UNK data_02144bc0;
-extern void *data_027e000c;
-extern s32 data_027e0010;
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0xd8];
+    s16 unk_d8;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x91];
+    s8 unk_91;
+    s8 unk_92;
+    s8 unk_93;
+    u8 unk_94[0xe8];
+    s16 unk_17c;
+    s16 unk_17e;
+    u16 unk_180;
+    u8 unk_182[0x4];
+    u16 unk_186;
+    u8 unk_188[0xa];
+    s16 unk_192;
+} Obj;
 
 void func_0203f8f0(void) {
-    if (((u32) M2C_FIELD(data_027e000c, u16 *, 0x180) < 0x2710U) && !(M2C_FIELD(data_027e000c, s16 *, 0x17C) & 1) &&
-        (M2C_FIELD(data_027e000c, s16 *, 0x192) != 0)) {
-        M2C_FIELD(data_027e000c, s8 *, 0x91) = 1;
-        M2C_FIELD(data_027e000c, s8 *, 0x92) = 2;
-        M2C_FIELD(data_027e000c, s8 *, 0x93) = 0;
+    if (((u32) ((Obj *) data_027e000c)->unk_180 < 0x2710U) && !(((Obj *) data_027e000c)->unk_17c & 1) &&
+        (((Obj *) data_027e000c)->unk_192 != 0)) {
+        ((Obj *) data_027e000c)->unk_91 = 1;
+        ((Obj *) data_027e000c)->unk_92 = 2;
+        ((Obj *) data_027e000c)->unk_93 = 0;
     }
-    if ((((u32) M2C_FIELD(data_027e000c, u16 *, 0x180) < 0x7D0U) && (data_027e0010 == 0)) ||
-        (M2C_FIELD(data_027e000c, s16 *, 0x17E) != 0)) {
-        M2C_FIELD(data_027e000c, s8 *, 0x91)   = 1;
-        M2C_FIELD(data_027e000c, s8 *, 0x92)   = 3;
-        M2C_FIELD(data_027e000c, s8 *, 0x93)   = 0;
-        M2C_FIELD(data_027e000c, s16 *, 0x17E) = 0;
+    if ((((u32) ((Obj *) data_027e000c)->unk_180 < 0x7D0U) && (data_027e0010 == 0)) ||
+        (((Obj *) data_027e000c)->unk_17e != 0)) {
+        ((Obj *) data_027e000c)->unk_91  = 1;
+        ((Obj *) data_027e000c)->unk_92  = 3;
+        ((Obj *) data_027e000c)->unk_93  = 0;
+        ((Obj *) data_027e000c)->unk_17e = 0;
         return;
     }
-    if ((u32) M2C_FIELD(data_027e000c, u16 *, 0x186) > 0x3CU) {
-        M2C_FIELD(data_027e000c, s8 *, 0x91)   = 1;
-        M2C_FIELD(data_027e000c, s8 *, 0x92)   = 2;
-        M2C_FIELD(data_027e000c, s8 *, 0x93)   = 0;
-        M2C_FIELD(data_027e000c, u16 *, 0x186) = 0U;
+    if ((u32) ((Obj *) data_027e000c)->unk_186 > 0x3CU) {
+        ((Obj *) data_027e000c)->unk_91  = 1;
+        ((Obj *) data_027e000c)->unk_92  = 2;
+        ((Obj *) data_027e000c)->unk_93  = 0;
+        ((Obj *) data_027e000c)->unk_186 = 0U;
     }
-    if ((s32) M2C_FIELD(&data_02144bc0, s16 *, 0xD8) >= 0) {
+    if ((s32) ((Unk1 *) &data_02144bc0)->unk_d8 >= 0) {
         return;
     }
-    M2C_FIELD(data_027e000c, s8 *, 0x91) = 1;
-    M2C_FIELD(data_027e000c, s8 *, 0x92) = 4;
-    M2C_FIELD(data_027e000c, s8 *, 0x93) = 0;
+    ((Obj *) data_027e000c)->unk_91 = 1;
+    ((Obj *) data_027e000c)->unk_92 = 4;
+    ((Obj *) data_027e000c)->unk_93 = 0;
 }

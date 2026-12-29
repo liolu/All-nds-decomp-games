@@ -1,7 +1,7 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-extern M2C_UNK data_021486e0;
+#include "globals.h"
 
 u8 *func_02014dac(s32 arg0, s32 arg1) {
     u8 *var_ip;

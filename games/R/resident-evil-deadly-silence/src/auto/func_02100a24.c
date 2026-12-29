@@ -9,7 +9,6 @@ extern int data_02136b8c;
 extern void func_02105ac4(int dmaNo, void *dest, u32 data, u32 size, void *callback, void *arg);
 extern void func_02105c90(int dmaNo, void *dest, u32 data, u32 size);
 extern void func_021060a4(u32 data, void *dest, u32 size);
-extern void func_02106a5fc(void);
 void func_02100a24(void) {
     int i;
 

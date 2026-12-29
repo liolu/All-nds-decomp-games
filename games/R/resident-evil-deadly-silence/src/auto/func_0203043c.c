@@ -1,8 +1,14 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-s32 func_020ad9a8(s32); /* extern */
 extern u16 data_0212c9cc[];
+
+typedef struct {
+    u8 unk_00[0x48];
+    s32 unk_48;
+} Obj;
+
+s32 func_020ad9a8(s32); /* extern */
 extern u8 data_0213bdcc[];
 
 s16 func_0203043c(void) {
@@ -20,7 +26,7 @@ s16 func_0203043c(void) {
         *dst++ = *src++;
         n--;
     } while (n != 0);
-    temp_r0 = *(s32 *) (data_0213bdcc + 0x48) & 0x20000;
+    temp_r0 = ((Obj *) data_0213bdcc)->unk_48 & 0x20000;
     if (temp_r0 != 0) {
         var_r4 = 1;
     } else {

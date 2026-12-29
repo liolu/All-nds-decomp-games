@@ -1,17 +1,18 @@
 /* compiler: 1.2/sp2p3 -O4,s */
 #include "m2c.h"
 
+#include "globals.h"
+
 typedef s32 (*Handler)(void);
 
 typedef struct {
     u8 kind;
-    u8 pad[7];
+    u8 unk_01[7];
 } Entry;
 
 s32 func_020b1fbc(s32, Entry *);
 extern Entry data_02122648[];
 extern Handler data_02122834[];
-extern s32 data_0213daa8;
 
 s32 func_020b3a44(s32 arg0) {
     u8 var_r3;

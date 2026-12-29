@@ -1,11 +1,17 @@
 /* compiler: 2.0/sp1p5 -O1 */
 #include "m2c.h"
 
-s32 func_02085acc(void *arg0) {
+typedef struct {
+    u8 unk_00[0xa];
+    u8 unk_0a;
+    u8 unk_0b;
+} Obj;
+
+s32 func_02085acc(Obj *arg0) {
     u8 a;
     u8 b;
 
-    a = M2C_FIELD(arg0, u8 *, 0xA);
-    b = M2C_FIELD(arg0, u8 *, 0xB);
+    a = arg0->unk_0a;
+    b = arg0->unk_0b;
     return b + (a << 2);
 }

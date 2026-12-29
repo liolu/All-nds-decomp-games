@@ -2,12 +2,12 @@
 #include "m2c.h"
 
 typedef struct {
-    u8 pad[24];
+    u8 unk_00[24];
     s32 slot[4];
 } Dst;
 
 typedef struct {
-    u8 pad[24];
+    u8 unk_00[24];
     s32 val;
 } Src;
 

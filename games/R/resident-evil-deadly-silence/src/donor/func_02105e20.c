@@ -8,7 +8,7 @@ typedef s32 BOOL;
 typedef void (*UnkDmaCallback)(void *arg);
 typedef void (*UnkIrqHandler)(void);
 typedef struct {
-    volatile BOOL isBusy;
+    BOOL isBusy;
     u32 dmaNo;
     u32 src;
     u32 size;

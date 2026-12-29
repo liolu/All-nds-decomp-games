@@ -1,7 +1,7 @@
 /* compiler: 1.2/sp3 -O2,p */
 #include "m2c.h"
 
-extern M2C_UNK data_0213abc4;
+#include "globals.h"
 
 u8 func_020b799c(void) {
     u32 i;

@@ -1,8 +1,7 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-extern u8 data_0213d1c0[];
-extern u8 data_0213d634[];
+#include "globals.h"
 
 u16 func_02006514(s32 arg0) {
     s32 t;

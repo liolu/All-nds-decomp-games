@@ -8,14 +8,14 @@ s32 func_020f2a28(s32 arg0) {
     s32 var_r0;
     void *var_r2;
 
-    var_r2 = (*(void **) ((s8 *) (arg0) + (0x24)));
+    var_r2 = (*(void **) ((s8 *) arg0 + (0x24)));
     var_r0 = 0;
     if (var_r2 == ((void *) 0)) {
         return 0;
     }
     do {
-        temp_r1 = (*(s32 *) ((s8 *) (var_r2) + (4)));
-        var_r2  = (*(void **) ((s8 *) (var_r2) + (0xC)));
+        temp_r1 = (*(s32 *) ((s8 *) var_r2 + (4)));
+        var_r2  = (*(void **) ((s8 *) var_r2 + (0xC)));
         var_r0 += temp_r1;
     } while (var_r2 != ((void *) 0));
     return var_r0;

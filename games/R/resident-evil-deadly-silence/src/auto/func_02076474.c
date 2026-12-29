@@ -6,14 +6,14 @@ typedef struct {
     s32 a4;
     s32 a8;
     u8 kind;
-    u8 pad[3];
+    u8 unk_0d[3];
     s32 a10;
 } Entry;
 
 typedef struct {
     u8 count;
     u8 idx;
-    u8 pad[2];
+    u8 unk_02[2];
     Entry ent[16];
 } Table;
 

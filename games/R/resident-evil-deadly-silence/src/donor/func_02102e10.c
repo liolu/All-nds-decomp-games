@@ -80,7 +80,7 @@ s32 func_02102e10(s8 *buffer, s32 bufsz, const s8 *format, void *args) {
                 break;
             }
             if (*s == '*') {
-                ++s, width = *(s32 *) ((u32 *) (args = (void *) ((u32 *) (args) + 1)) - 1);
+                ++s, width = *(s32 *) ((u32 *) (args = (void *) ((u32 *) args + 1)) - 1);
                 if (width < 0) {
                     width = -width, flag |= minus;
                 }
@@ -93,7 +93,7 @@ s32 func_02102e10(s8 *buffer, s32 bufsz, const s8 *format, void *args) {
             if (*s == '.') {
                 ++s, precision = 0;
                 if (*s == '*') {
-                    ++s, precision = *(s32 *) ((u32 *) (args = (void *) ((u32 *) (args) + 1)) - 1);
+                    ++s, precision = *(s32 *) ((u32 *) (args = (void *) ((u32 *) args + 1)) - 1);
                     if (precision < 0) {
                         precision = -1;
                     }
@@ -146,7 +146,7 @@ s32 func_02102e10(s8 *buffer, s32 bufsz, const s8 *format, void *args) {
                         goto put_invalid;
                     }
                     {
-                        s32 v = *(s32 *) ((u32 *) (args = (void *) ((u32 *) (args) + 1)) - 1);
+                        s32 v = *(s32 *) ((u32 *) (args = (void *) ((u32 *) args + 1)) - 1);
                         width -= 1;
                         if (flag & minus) {
                             func_02103818(&str, (s8) v);
@@ -161,7 +161,7 @@ s32 func_02102e10(s8 *buffer, s32 bufsz, const s8 *format, void *args) {
                     break;
                 case 's': {
                     s32 n_bufs       = 0;
-                    const s8 *p_bufs = *(const s8 **) ((u32 *) (args = (void *) ((u32 *) (args) + 1)) - 1);
+                    const s8 *p_bufs = *(const s8 **) ((u32 *) (args = (void *) ((u32 *) args + 1)) - 1);
                     if (precision < 0) {
                         while (p_bufs[n_bufs]) {
                             ++n_bufs;
@@ -186,11 +186,11 @@ s32 func_02102e10(s8 *buffer, s32 bufsz, const s8 *format, void *args) {
                     s32 count = str.stringEnd - str.stringStart;
                     if (!(flag & h2)) {
                         if (flag & h1) {
-                            **(s16 **) ((u32 *) (args = (void *) ((u32 *) (args) + 1)) - 1) = (s16) count;
+                            **(s16 **) ((u32 *) (args = (void *) ((u32 *) args + 1)) - 1) = (s16) count;
                         } else if (flag & l2) {
-                            **(u64 **) ((u32 *) (args = (void *) ((u32 *) (args) + 1)) - 1) = (u64) count;
+                            **(u64 **) ((u32 *) (args = (void *) ((u32 *) args + 1)) - 1) = (u64) count;
                         } else {
-                            **(s32 **) ((u32 *) (args = (void *) ((u32 *) (args) + 1)) - 1) = count;
+                            **(s32 **) ((u32 *) (args = (void *) ((u32 *) args + 1)) - 1) = count;
                         }
                     }
                 }
@@ -226,13 +226,13 @@ s32 func_02102e10(s8 *buffer, s32 bufsz, const s8 *format, void *args) {
                     }
                     if (flag & usigned) {
                         if (flag & h2) {
-                            value = *(u8 *) ((u32 *) (args = (void *) ((u32 *) (args) + 1)) - 1);
+                            value = *(u8 *) ((u32 *) (args = (void *) ((u32 *) args + 1)) - 1);
                         } else if (flag & h1) {
-                            value = *(u16 *) ((u32 *) (args = (void *) ((u32 *) (args) + 1)) - 1);
+                            value = *(u16 *) ((u32 *) (args = (void *) ((u32 *) args + 1)) - 1);
                         } else if (flag & l2) {
-                            value = *((u64 *) (args = (void *) ((u64 *) (args) + 1)) - 1);
+                            value = *((u64 *) (args = (void *) ((u64 *) args + 1)) - 1);
                         } else {
-                            value = *(u32 *) ((u32 *) (args = (void *) ((u32 *) (args) + 1)) - 1);
+                            value = *(u32 *) ((u32 *) (args = (void *) ((u32 *) args + 1)) - 1);
                         }
                         flag &= ~(plus | blank);
                         if (flag & sharp) {
@@ -249,13 +249,13 @@ s32 func_02102e10(s8 *buffer, s32 bufsz, const s8 *format, void *args) {
                         }
                     } else {
                         if (flag & h2) {
-                            value = *(s8 *) ((u32 *) (args = (void *) ((u32 *) (args) + 1)) - 1);
+                            value = *(s8 *) ((u32 *) (args = (void *) ((u32 *) args + 1)) - 1);
                         } else if (flag & h1) {
-                            value = *(s16 *) ((u32 *) (args = (void *) ((u32 *) (args) + 1)) - 1);
+                            value = *(s16 *) ((u32 *) (args = (void *) ((u32 *) args + 1)) - 1);
                         } else if (flag & l2) {
-                            value = *((u64 *) (args = (void *) ((u64 *) (args) + 1)) - 1);
+                            value = *((u64 *) (args = (void *) ((u64 *) args + 1)) - 1);
                         } else {
-                            value = *(s32 *) ((u32 *) (args = (void *) ((u32 *) (args) + 1)) - 1);
+                            value = *(s32 *) ((u32 *) (args = (void *) ((u32 *) args + 1)) - 1);
                         }
 
                         if ((value >> 32) & 0x80000000) {

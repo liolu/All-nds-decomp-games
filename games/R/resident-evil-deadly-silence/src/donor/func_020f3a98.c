@@ -8,7 +8,7 @@ inline u32 NNSi_GfdGetPlttKeyRoundupSize(u32 size) {
     if (size == 0) {
         return (0x1 << 3);
     } else {
-        return (((u32) (size) + ((0x1 << 3) - 1)) & ~((0x1 << 3) - 1));
+        return (((u32) size + ((0x1 << 3) - 1)) & ~((0x1 << 3) - 1));
     }
 }
 inline NNSGfdPlttKey NNS_GfdMakePlttKey(u32 addr, u32 size) {

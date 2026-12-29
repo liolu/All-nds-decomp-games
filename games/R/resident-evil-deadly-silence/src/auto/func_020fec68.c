@@ -5,7 +5,7 @@ typedef unsigned int u32;
 typedef unsigned short u16;
 typedef long long s64;
 typedef int s32;
-typedef volatile u64 vu64;
+typedef u64 vu64;
 typedef volatile u32 vu32;
 typedef volatile u16 vu16;
 typedef struct {

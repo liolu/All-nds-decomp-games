@@ -2,7 +2,7 @@
 #include "engine.h"
 #include "m2c.h"
 
-extern s32 data_02157340;
+#include "globals.h"
 
 s32 func_020fcaa8(void) {
     s32 var_r0;

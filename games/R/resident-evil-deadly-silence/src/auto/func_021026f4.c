@@ -4,7 +4,7 @@
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
-typedef volatile u32 vu32;
+typedef u32 u32;
 typedef struct UnkIrqCallbackInfo {
     void (*func)(void *);
     u32 enable;
@@ -23,7 +23,7 @@ void func_021026f4(int index) {
         func(data_02158820[index].arg);
     }
 
-    (*(vu32 *) ((u32) data_027e0000 + 0x3FF8)) |= mask;
+    (*(u32 *) ((u32) data_027e0000 + 0x3FF8)) |= mask;
 
     if (!data_02158820[index].enable) {
         func_021027c8(mask);

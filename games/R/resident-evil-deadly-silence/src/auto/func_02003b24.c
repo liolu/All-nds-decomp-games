@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-extern u8 data_0211afc0[];
+#include "globals.h"
 
 void func_02003b24(s32 arg0) {
     s32 sel;

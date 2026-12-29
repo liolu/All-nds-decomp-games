@@ -19,7 +19,7 @@ void func_020f2834(UnkFndList *list, void *obj) {
     if (list->unk_00 == 0) {
         func_020f289c(list, obj);
     } else {
-        UnkFndLink *link = ((UnkFndLink *) ((u32) (obj) + (list)->unk_0a));
+        UnkFndLink *link = ((UnkFndLink *) ((u32) obj + (list)->unk_0a));
 
         link->unk_00                                                     = list->unk_04;
         link->unk_04                                                     = 0;

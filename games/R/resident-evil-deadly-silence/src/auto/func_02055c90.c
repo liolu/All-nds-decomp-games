@@ -1,6 +1,8 @@
 /* compiler: 1.2/sp2p3 -O4,s */
 #include "m2c.h"
 
+#include "globals.h"
+
 void *func_02053d1c(void);
 void *func_02053c74(void *p);
 void func_02053bec(void);
@@ -10,7 +12,6 @@ typedef struct Handler {
     u32 extra;
 } Handler;
 extern Handler data_0211d024[];
-extern void *data_027e000c;
 
 void func_02055c90(void) {
     u8 *cur;

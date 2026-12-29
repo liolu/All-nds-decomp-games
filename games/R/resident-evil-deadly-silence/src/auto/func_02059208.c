@@ -1,9 +1,19 @@
 #include "m2c.h"
 
-s32 func_02059208(void *arg0) {
-    void *temp_r2;
+typedef struct {
+    u8 unk_00[0xbc];
+    u8 unk_bc;
+} Unk1;
 
-    temp_r2                        = M2C_FIELD(arg0, void **, 4);
-    M2C_FIELD(temp_r2, u8 *, 0xBC) = (u8) (M2C_FIELD(temp_r2, u8 *, 0xBC) & 0xEF);
+typedef struct {
+    u8 unk_00[0x4];
+    void *unk_04;
+} Obj;
+
+s32 func_02059208(Obj *arg0) {
+    Unk1 *temp_r2;
+
+    temp_r2         = (Unk1 *) (arg0->unk_04);
+    temp_r2->unk_bc = (u8) (temp_r2->unk_bc & 0xEF);
     return 1;
 }

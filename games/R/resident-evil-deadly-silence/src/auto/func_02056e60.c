@@ -2,7 +2,7 @@
 #include "m2c.h"
 
 typedef struct Obj {
-    u8 pad0[4];
+    u8 unk_00[4];
     s32 f4;
     u8 *f8;
 } Obj;
@@ -11,7 +11,7 @@ typedef struct Msg {
     s32 f0;
     s32 f4;
     u8 *f8;
-    u8 pad[48];
+    u8 unk_0c[48];
 } Msg;
 
 typedef void (*Handler)(Msg *);

@@ -5,7 +5,7 @@ typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 typedef int s32;
-typedef volatile u16 vu16;
+typedef u16 u16;
 typedef s32 BOOL;
 typedef struct UnkCtrdgInfo {
     u16 unk_00;
@@ -17,7 +17,7 @@ typedef struct UnkCtrdgInfo {
     u32 unk_08;
 } UnkCtrdgInfo;
 typedef struct UnkCtrdgCommon2 {
-    vu16 unk_00;
+    u16 unk_00;
     u16 unk_02;
 } UnkCtrdgCommon2;
 typedef struct UnkCtrdgLock {

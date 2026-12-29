@@ -4,14 +4,14 @@
 typedef void (*Cb)(void *, s32, s32);
 
 typedef struct {
-    u8 pad0[14];
+    u8 unk_00[14];
     s8 f14;
-    u8 pad1[129];
+    u8 unk_0f[129];
     s32 f144;
     s32 f148;
-    u8 pad2[68];
+    u8 unk_98[68];
     s32 f220;
-    s32 pad3;
+    s32 unk_e0;
     Cb f228;
     void *f232;
 } Ctx;

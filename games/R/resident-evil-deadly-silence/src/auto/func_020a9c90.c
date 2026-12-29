@@ -1,6 +1,12 @@
 /* compiler: 1.2/sp2p3 -O4,s */
 #include "m2c.h"
 
+typedef struct {
+    u8 unk_00[0x538];
+    u8 *unk_538;
+    u8 *unk_53c;
+} Obj;
+
 extern u8 data_02147cc0;
 extern u8 data_0211dcfc;
 
@@ -14,7 +20,7 @@ void func_020a9c90(void) {
     s32 r2;
     u8 *ent;
 
-    r4 = (*(u8 **) ((u8 *) &data_02147cc0 + 0x53c))[0];
+    r4 = (((Obj *) &data_02147cc0)->unk_53c)[0];
     if (r4 == 4) {
         r4 = 2;
     }
@@ -22,18 +28,18 @@ void func_020a9c90(void) {
     if (r0 < 0) {
         return;
     }
-    ip = (*(u8 **) ((u8 *) &data_02147cc0 + 0x53c))[1];
+    ip = (((Obj *) &data_02147cc0)->unk_53c)[1];
     r2 = (&data_0211dcfc)[r4 * 4] - ip;
     if (r2 < 0) {
         return;
     }
-    ent = *(u8 **) ((u8 *) &data_02147cc0 + 0x538) + r0 * 2;
+    ent = ((Obj *) &data_02147cc0)->unk_538 + r0 * 2;
     lr  = ent[1];
     if (r2 > lr) {
         r2 = lr;
     }
-    lr                                            = lr - r2;
-    (*(u8 **) ((u8 *) &data_02147cc0 + 0x53c))[1] = ip + r2;
+    lr                                     = lr - r2;
+    (((Obj *) &data_02147cc0)->unk_53c)[1] = ip + r2;
     if (lr <= 0) {
         ent[0] = 0;
     }

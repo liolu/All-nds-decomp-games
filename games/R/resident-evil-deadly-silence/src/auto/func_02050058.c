@@ -1,0 +1,185 @@
+/* compiler: 1.2/sp2p3 -O4,s */
+#include "m2c.h"
+
+typedef struct Work {
+    s32 distance;
+    s16 unk_04;
+    s16 unk_06;
+    s16 unk_08;
+    s16 unk_0a;
+    s16 unk_0c;
+    s16 unk_0e;
+    s16 unk_10;
+    s16 unk_12;
+    s16 unk_14;
+    u8 unk_16[0xE];
+} Work;
+
+typedef struct Vec {
+    s32 x;
+    s32 y;
+    s32 z;
+    s32 w;
+} Vec;
+
+typedef struct Vec3 {
+    s32 x;
+    s32 y;
+    s32 z;
+} Vec3;
+
+typedef struct Matrix {
+    s16 m[3][3];
+    Vec3 t;
+} Matrix;
+
+typedef struct EntityInfo {
+    s16 unk_00[5];
+    u16 unk_0a;
+} EntityInfo;
+
+typedef struct Body {
+    s32 unk_00[11];
+    u8 unk_2c[2];
+    u8 unk_2e;
+    u8 unk_2f;
+    s32 unk_30[2];
+} Body;
+
+typedef struct Entity {
+    struct Model *model;
+    u8 pad_04[2];
+    u8 unk_06;
+    u8 unk_07;
+    u8 flags;
+    u8 kind;
+    u8 unk_0a;
+    u8 unk_0b;
+    struct EntityInfo *info;
+    s16 *unk_10;
+    s32 unk_14;
+    s32 unk_18;
+    s32 unk_1c[5];
+    Vec3 pos;
+    s16 posX;
+    s16 posY;
+    s16 posZ;
+    s16 rotX;
+    s16 rotY;
+    s16 rotZ;
+    s16 unk_48;
+    s16 unk_4a;
+    s16 unk_4c;
+    s16 unk_4e;
+    u16 unk_50;
+    s16 unk_52;
+    Body body;
+    u8 pad_8c[4];
+    u8 unk_90;
+    u8 mode;
+    u8 action;
+    u8 state;
+    s16 health;
+    u8 unk_96;
+    u8 unk_97;
+    u8 unk_98;
+    u8 unk_99;
+    u8 pad_9a[2];
+    struct Entity *parent;
+    u8 unk_a0;
+    u8 anim;
+    u8 frame;
+    u8 frameTimer;
+    u8 unk_a4;
+    u8 unk_a5;
+    s16 timer;
+    s16 delay;
+    u16 unk_aa;
+    u16 unk_ac;
+    u16 unk_ae;
+    u8 pad_b0[0xF];
+    u8 unk_bf;
+    u8 pad_c0[0xB1];
+    u8 unk_171;
+    u8 pad_172[4];
+    s16 unk_176;
+    s16 unk_178;
+    u8 unk_17a;
+    u8 unk_17b;
+    Work w;
+} Entity;
+
+typedef struct Game {
+    u8 unk_00[0xF43];
+    u8 unk_f43;
+    Entity player;
+} Game;
+
+extern Game data_02143cc0;
+
+typedef struct ModelInfo {
+    u8 unk_00;
+    u8 firstJoint;
+} ModelInfo;
+
+typedef struct Model {
+    u8 unk_00[0x10];
+    s32 *frame;
+    ModelInfo *info;
+} Model;
+
+typedef struct Joint {
+    s32 flags;
+    Vec3 scale;
+    u8 pad_10[0x48];
+} Joint;
+
+typedef struct JointIds {
+    u8 unk_00[8];
+    s8 unk_08;
+    u8 unk_09[6];
+    s8 unk_0f;
+} JointIds;
+
+s16 func_01ff8000(s32 angle);
+s16 func_01ff8010(s32 angle);
+void func_01ffd214(Vec3 *pos, s16 a);
+s32 func_01ffd2c4(Vec3 *pos, s32 a);
+void func_0204f0dc(void);
+void func_0204f154(Entity *self);
+s32 func_020554f8(s32 a);
+void func_020559cc(Entity *self, u8 anim);
+s32 func_02075738(s32 a, s32 b);
+void func_020ad70c(s32 a);
+s32 func_020ad71c(u8 kind, s32 a);
+s32 func_020ad804(void);
+s32 func_020ad9a8(void);
+void func_020b8110(s32 a, s32 b);
+s32 func_020d9818(Entity *a);
+
+void func_02050058(Entity *self) {
+    self->action++;
+    self->flags |= 2;
+    if (func_020d9818(&data_02143cc0.player) == 0) {
+        data_02143cc0.player.anim = 0;
+        data_02143cc0.player.rotY = self->rotY + 0x800;
+    } else {
+        data_02143cc0.player.anim = 1;
+        data_02143cc0.player.rotY = self->rotY;
+    }
+    data_02143cc0.player.unk_98 = 0;
+    data_02143cc0.player.pos.x  = self->pos.x + func_01ff8010(self->rotY << 4) * 5 / 16;
+    data_02143cc0.player.pos.z  = self->pos.z - func_01ff8000(self->rotY << 4) * 5 / 16;
+    if (data_02143cc0.player.anim == 0) {
+        data_02143cc0.player.pos.z -= 0x40;
+    } else {
+        data_02143cc0.player.pos.z += 0x60;
+    }
+    data_02143cc0.player.unk_96 = 1;
+    data_02143cc0.player.unk_90 = 6;
+    data_02143cc0.player.mode   = 15;
+    data_02143cc0.player.action = 0;
+    data_02143cc0.player.state  = 0;
+    data_02143cc0.player.flags |= 2;
+    func_020b8110(0x79, 0);
+}

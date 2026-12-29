@@ -1,34 +1,71 @@
 /* compiler: 1.2/sp2p3  */
 #include "m2c.h"
 
+typedef struct {
+    u8 unk_00[0x2];
+    s16 unk_02;
+    u8 unk_04[0xa];
+    s8 unk_0e;
+    s8 unk_0f;
+    s32 unk_10;
+    u8 unk_14[0x8];
+    s16 unk_1c;
+    u8 unk_1e[0x2];
+    s32 unk_20;
+    s16 unk_24;
+    s16 unk_26;
+    s32 unk_28;
+    s32 unk_2c;
+    s32 unk_30;
+    s32 unk_34;
+    u8 unk_38[0x4];
+    s32 unk_3c;
+    s32 unk_40;
+    s32 unk_44;
+    u8 unk_48[0x8];
+    s32 unk_50;
+    s32 unk_54;
+    s32 unk_58;
+    s32 unk_5c;
+    s32 unk_60;
+    s32 unk_64;
+    u8 unk_68[0x20];
+    s32 unk_88;
+    s32 unk_8c;
+    u8 unk_90[0x8];
+    s16 unk_98;
+    u8 unk_9a[0x2];
+    s16 unk_9c;
+} Obj;
+
 s32 func_020db278(M2C_UNK, M2C_UNK, s16 *, void *, void *, void *, void *, void *, void *, void *, s32 *); /* extern */
 
-s16 func_020db174(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+s16 func_020db174(Obj *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     s32 sp20;
     s16 sp1C;
 
-    M2C_FIELD(arg0, s16 *, 2) = 1;
-    if (func_020db278(arg1, arg2, &sp1C, arg0 + 0xC, arg0 + 0xD, arg0 + 0xF, arg0 + 0xE, arg0 + 0x14, arg0 + 0x18, arg0 + 0x10,
-                      &sp20) < 0) {
+    arg0->unk_02 = 1;
+    if (func_020db278(arg1, arg2, &sp1C, (u8 *) arg0 + 0xC, (u8 *) arg0 + 0xD, (u8 *) arg0 + 0xF, (u8 *) arg0 + 0xE,
+                      (u8 *) arg0 + 0x14, (u8 *) arg0 + 0x18, (u8 *) arg0 + 0x10, &sp20) < 0) {
         return 0;
     }
-    M2C_FIELD(arg0, s16 *, 0x1C) = 0;
-    M2C_FIELD(arg0, s16 *, 0x26) = 0;
-    M2C_FIELD(arg0, s16 *, 0x24) = (s16) M2C_FIELD(arg0, s16 *, 0x26);
-    M2C_FIELD(arg0, s32 *, 0x34) = 0;
-    M2C_FIELD(arg0, s32 *, 0x30) = (s32) M2C_FIELD(arg0, s32 *, 0x34);
-    M2C_FIELD(arg0, s32 *, 0x2C) = (s32) M2C_FIELD(arg0, s32 *, 0x30);
-    M2C_FIELD(arg0, s32 *, 0x28) = (s32) M2C_FIELD(arg0, s32 *, 0x2C);
-    M2C_FIELD(arg0, s32 *, 0x20) = (s32) M2C_FIELD(arg0, s32 *, 0x28);
-    M2C_FIELD(arg0, s32 *, 0x50) = (s32) M2C_FIELD(arg0, s8 *, 0xE);
-    M2C_FIELD(arg0, s32 *, 0x54) = (s32) M2C_FIELD(arg0, s8 *, 0xF);
-    M2C_FIELD(arg0, s32 *, 0x58) = (s32) M2C_FIELD(arg0, s32 *, 0x10);
-    M2C_FIELD(arg0, s32 *, 0x5C) = (s32) M2C_FIELD(arg0, s32 *, 0x3C);
-    M2C_FIELD(arg0, s32 *, 0x60) = (s32) M2C_FIELD(arg0, s32 *, 0x40);
-    M2C_FIELD(arg0, s32 *, 0x64) = (s32) M2C_FIELD(arg0, s32 *, 0x44);
-    M2C_FIELD(arg0, s32 *, 0x8C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x88) = 0;
-    M2C_FIELD(arg0, s16 *, 0x98) = 4;
-    M2C_FIELD(arg0, s16 *, 0x9C) = (s16) sp20;
+    arg0->unk_1c = 0;
+    arg0->unk_26 = 0;
+    arg0->unk_24 = (s16) arg0->unk_26;
+    arg0->unk_34 = 0;
+    arg0->unk_30 = (s32) arg0->unk_34;
+    arg0->unk_2c = (s32) arg0->unk_30;
+    arg0->unk_28 = (s32) arg0->unk_2c;
+    arg0->unk_20 = (s32) arg0->unk_28;
+    arg0->unk_50 = (s32) arg0->unk_0e;
+    arg0->unk_54 = (s32) arg0->unk_0f;
+    arg0->unk_58 = (s32) arg0->unk_10;
+    arg0->unk_5c = (s32) arg0->unk_3c;
+    arg0->unk_60 = (s32) arg0->unk_40;
+    arg0->unk_64 = (s32) arg0->unk_44;
+    arg0->unk_8c = 0;
+    arg0->unk_88 = 0;
+    arg0->unk_98 = 4;
+    arg0->unk_9c = (s16) sp20;
     return sp1C;
 }

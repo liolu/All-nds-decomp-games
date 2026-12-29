@@ -4,7 +4,7 @@
 typedef unsigned short int u16;
 typedef unsigned long u32;
 typedef signed long s32;
-typedef volatile u16 vu16;
+typedef u16 u16;
 typedef enum {
     TP_REQUEST_COMMAND_SAMPLING      = 0x0,
     TP_REQUEST_COMMAND_AUTO_ON       = 0x1,
@@ -52,9 +52,9 @@ extern struct {
     u16 bufSize;
     TPiCalibrateParam calibrate;
     u16 calibrate_flg;
-    vu16 state;
-    vu16 err_flg;
-    vu16 command_flg;
+    u16 state;
+    u16 err_flg;
+    u16 command_flg;
 } data_0215a828;
 u32 func_0210a018(TPData *result) {
     ((void) 0);

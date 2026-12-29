@@ -14,7 +14,7 @@ typedef struct UnkFndList {
     u16 unk_0a;
 } UnkFndList;
 void func_020f289c(UnkFndList *list, void *obj) {
-    UnkFndLink *link = ((UnkFndLink *) ((u32) (obj) + (list)->unk_0a));
+    UnkFndLink *link = ((UnkFndLink *) ((u32) obj + (list)->unk_0a));
 
     link->unk_04 = 0;
     link->unk_00 = 0;

@@ -2,7 +2,12 @@
 #include "engine.h"
 #include "m2c.h"
 
-extern M2C_UNK data_0213b890;
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x4c];
+    void *unk_4c;
+} Obj;
 
 void func_020d23f0(s32 arg0) {
     s32 temp_r2;
@@ -14,7 +19,7 @@ void func_020d23f0(s32 arg0) {
     } else if (arg0 == 0) {
         var_r1 = -0xDA7333;
     } else {
-        temp_r2 = M2C_FIELD(M2C_FIELD(&data_0213b890, void **, 0x4C), s32 *, 0xD4);
+        temp_r2 = M2C_FIELD(((Obj *) &data_0213b890)->unk_4c, s32 *, 0xD4);
         if (temp_r2 < 0x888800) {
             var_r1_2 = 0x15D851;
         } else {
@@ -28,5 +33,5 @@ void func_020d23f0(s32 arg0) {
     if (var_r1 > 0x06666000) {
         var_r1 = 0x06666000;
     }
-    M2C_FIELD(M2C_FIELD(&data_0213b890, void **, 0x4C), s32 *, 0xD4) = var_r1;
+    M2C_FIELD(((Obj *) &data_0213b890)->unk_4c, s32 *, 0xD4) = var_r1;
 }

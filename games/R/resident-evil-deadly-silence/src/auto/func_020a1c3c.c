@@ -1,6 +1,11 @@
 /* compiler: 1.2/sp2p3 -O4,s */
 #include "m2c.h"
 
+typedef struct {
+    u8 unk_00[0x74];
+    u16 unk_74;
+} Obj;
+
 extern M2C_UNK func_020c46d4(s32, s32);
 extern u8 data_0213ad98[];
 extern u8 data_0213daa8[];
@@ -19,5 +24,5 @@ void func_020a1c3c(void) {
         return;
     }
     data_0214bcc0[0x7A8]            = 0;
-    *(u16 *) (data_0213daa8 + 0x74) = *(u16 *) (data_0213daa8 + 0x74) | 0x45;
+    ((Obj *) data_0213daa8)->unk_74 = ((Obj *) data_0213daa8)->unk_74 | 0x45;
 }

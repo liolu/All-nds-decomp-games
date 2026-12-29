@@ -2,15 +2,28 @@
 #include "engine.h"
 #include "m2c.h"
 
-extern M2C_UNK data_0213ad98;
-extern M2C_UNK data_02143cc0;
-extern M2C_UNK data_02143ce8;
-extern M2C_UNK data_02143d0c;
-extern M2C_UNK data_0214bcc0;
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x7ac];
+    s32 unk_7ac;
+} Unk2;
+
+typedef struct {
+    u8 unk_00[0x2];
+    u8 unk_02;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x70];
+    M2C_UNK *unk_70;
+    M2C_UNK *unk_74;
+    s32 unk_78;
+} Obj;
 
 void func_02017c18(void) {
-    M2C_FIELD(&data_02143cc0, s32 *, 0x78) =
-        (s32) M2C_FIELD(((M2C_FIELD(&data_0213ad98, u8 *, 2) * 0x2C) + M2C_FIELD(&data_0214bcc0, s32 *, 0x7AC)), s32 *, 0x90);
-    M2C_FIELD(&data_02143cc0, M2C_UNK **, 0x70) = &data_02143ce8;
-    M2C_FIELD(&data_02143cc0, M2C_UNK **, 0x74) = &data_02143d0c;
+    ((Obj *) &data_02143cc0)->unk_78 =
+        (s32) M2C_FIELD(((((Unk1 *) &data_0213ad98)->unk_02 * 0x2C) + ((Unk2 *) &data_0214bcc0)->unk_7ac), s32 *, 0x90);
+    ((Obj *) &data_02143cc0)->unk_70 = &data_02143ce8;
+    ((Obj *) &data_02143cc0)->unk_74 = &data_02143d0c;
 }

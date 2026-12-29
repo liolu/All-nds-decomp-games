@@ -4,7 +4,7 @@
 typedef struct {
     u8 a;
     u8 b;
-    u8 pad[10];
+    u8 unk_02[10];
 } Ent12;
 
 extern void *data_0213daa8;

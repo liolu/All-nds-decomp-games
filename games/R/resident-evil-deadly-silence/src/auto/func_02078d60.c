@@ -1,6 +1,18 @@
 /* compiler: 1.2/sp2p3 -O4,s */
 #include "m2c.h"
 
+typedef struct {
+    u8 unk_00[0x91];
+    s8 unk_91;
+    u8 unk_92[0x3];
+    s8 unk_95;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0xc8];
+    s32 unk_c8;
+} Obj;
+
 void func_02078de0(u8);
 s8 func_020789d8(s32, s32, s32);
 void func_02078c44(void);
@@ -14,9 +26,9 @@ void func_02078d60(s32 arg0, s32 arg1, s32 arg2) {
 
     func_02078de0((u8) (arg1 & 0xF));
     sp0 = 0;
-    func_021060a4(sp0, *(s32 *) (data_0213b2b4 + 0xC8), 0x5000);
-    *(s8 *) (data_0213b890 + 0x91) = func_020789d8(arg0, arg1, arg2);
-    *(s8 *) (data_0213b890 + 0x95) = 1;
+    func_021060a4(sp0, ((Obj *) data_0213b2b4)->unk_c8, 0x5000);
+    ((Unk1 *) data_0213b890)->unk_91 = func_020789d8(arg0, arg1, arg2);
+    ((Unk1 *) data_0213b890)->unk_95 = 1;
     if (func_020c447c() == 0) {
         func_02078c44();
     }

@@ -9,7 +9,7 @@ typedef struct ResDict {
     u8 revision;
     u8 numEntry;
     u16 sizeDictBlk;
-    u16 dummy_;
+    u16 unk_04;
     u16 ofsEntry;
 } ResDict;
 typedef struct ResDictEntryHeader {
@@ -26,9 +26,9 @@ typedef struct ResDictMatData {
     u32 offset;
 } ResDictMatData;
 typedef struct ResMatData {
-    u8 pad[0x14];
+    u8 unk_00[0x14];
     u32 texImageParam;
-    u32 pad18;
+    u32 unk_18;
     u16 texPlttBase;
     u16 flag;
     u16 origWidth, origHeight;
@@ -44,11 +44,11 @@ typedef struct ResDictTexData {
     u32 extraParam;
 } ResDictTexData;
 typedef struct ResTex {
-    u8 pad0[8];
+    u8 unk_00[8];
     u32 texKey;
-    u8 pad0c[0xc];
+    u8 unk_0c[0xc];
     u32 tex4x4Key;
-    u8 pad1c[0x10];
+    u8 unk_1c[0x10];
     u32 plttKey;
 } ResTex;
 extern s32 func_020fec4c(s32, s32);

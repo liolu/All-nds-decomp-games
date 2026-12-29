@@ -6,7 +6,7 @@ typedef struct CriPair {
     int n;
 } CriPair;
 typedef struct CriVt {
-    int pad[6];
+    int unk_00[6];
     void (*get)(struct CriVObj *, int, int, CriPair *);
     void (*put)(struct CriVObj *, int, CriPair *);
     void (*commit)(struct CriVObj *, int, CriPair *);

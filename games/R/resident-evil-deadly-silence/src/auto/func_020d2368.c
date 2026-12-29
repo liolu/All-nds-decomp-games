@@ -1,7 +1,7 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 typedef struct {
-    u8 pad[0x1c];
+    u8 unk_00[0x1c];
     u8 a;
     u8 b;
 } St;

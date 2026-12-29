@@ -4,7 +4,7 @@ typedef void (*Handler)(void *);
 extern Handler data_0211d9fc[];
 
 typedef struct {
-    u8 pad[1];
+    u8 unk_00[1];
     u8 kind;
 } Obj;
 

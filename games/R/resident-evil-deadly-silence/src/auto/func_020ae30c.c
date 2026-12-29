@@ -1,6 +1,11 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
+typedef struct {
+    u8 unk_00;
+    u8 unk_01;
+} Obj;
+
 extern u8 data_0213b890;
 extern u8 data_0213ad48;
 void func_020c47b8(void);
@@ -14,7 +19,7 @@ void func_020ae30c(void) {
     data_0213b890 = 1;
     func_0206fcf8(4, 2, 1, 0x1000);
     *(volatile u16 *) 0x04000304 = (u16) (*(volatile u16 *) 0x04000304 & ~0x8000);
-    switch (M2C_FIELD(&data_0213ad48, u8 *, 1)) {
+    switch (((Obj *) &data_0213ad48)->unk_01) {
         case 0:
         case 1:
         case 2:

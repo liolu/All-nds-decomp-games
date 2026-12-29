@@ -1,13 +1,14 @@
 /* compiler: 1.2/sp2p3 -O4,s */
 #include "m2c.h"
 
+#include "globals.h"
+
 s32 func_020702c0(void *, s32, s32);
 s32 func_02070324(void *, s32);
 s32 func_020704b0(void);
 M2C_UNK func_020f3224(void *, s32);
 M2C_UNK func_021046d4(s32, s32);
 M2C_UNK func_021094a0(void *);
-extern M2C_UNK data_0213b3ac;
 
 s32 func_020703b8(s32 arg0) {
     u8 sp0[0x44];

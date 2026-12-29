@@ -3,8 +3,6 @@
  * by tools/donor_match.py */
 typedef int i32;
 extern double func_02113418(double x, double y);
-extern const double zero, one, two, two53, huge, tiny, L1, L2, L3, L4, L5, L6, P1, P2, P3, P4, P5, lg2, lg2_h, lg2_l, ovt, cp,
-    cp_h, cp_l, ivln2, ivln2_h, ivln2_l;
 double func_02113418(double x, double y) {
     static const double one = 1.00000000000000000000e+00;
     static const double C1  = 4.16666666666666019037e-02;

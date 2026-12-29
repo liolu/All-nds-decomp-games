@@ -2,16 +2,34 @@
 #include "engine.h"
 #include "m2c.h"
 
-void func_020e0270(s32 arg0) {
-    M2C_FIELD(arg0, s32 *, 0x98) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x30) = 0;
-    M2C_FIELD(arg0, s32 *, 0x34) = 0;
-    M2C_FIELD(arg0, s32 *, 0x38) = 0x7FFFFFFF;
-    M2C_FIELD(arg0, s32 *, 0x3C) = -1;
-    M2C_FIELD(arg0, s32 *, 0x40) = 0;
-    M2C_FIELD(arg0, s32 *, 0x44) = 0;
-    M2C_FIELD(arg0, s8 *, 3)     = 0;
-    M2C_FIELD(arg0, s32 *, 0xA0) = 0;
-    M2C_FIELD(arg0, s32 *, 0xA4) = 0;
+typedef struct {
+    u8 unk_00[0x3];
+    s8 unk_03;
+    u8 unk_04[0x28];
+    s32 unk_2c;
+    s32 unk_30;
+    s32 unk_34;
+    s32 unk_38;
+    s32 unk_3c;
+    s32 unk_40;
+    s32 unk_44;
+    u8 unk_48[0x50];
+    s32 unk_98;
+    u8 unk_9c[0x4];
+    s32 unk_a0;
+    s32 unk_a4;
+} Obj;
+
+void func_020e0270(Obj *arg0) {
+    arg0->unk_98 = 0;
+    arg0->unk_2c = 0;
+    arg0->unk_30 = 0;
+    arg0->unk_34 = 0;
+    arg0->unk_38 = 0x7FFFFFFF;
+    arg0->unk_3c = -1;
+    arg0->unk_40 = 0;
+    arg0->unk_44 = 0;
+    arg0->unk_03 = 0;
+    arg0->unk_a0 = 0;
+    arg0->unk_a4 = 0;
 }

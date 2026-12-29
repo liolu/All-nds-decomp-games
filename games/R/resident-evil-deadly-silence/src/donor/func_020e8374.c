@@ -10,7 +10,7 @@ void func_020e877c(void);
 typedef struct Unk0208539cRecord {
     s8 unk_000;
     s8 unk_001;
-    u8 padding_002[2];
+    u8 unk_02[2];
     s32 unk_004;
     s32 unk_008;
     s32 unk_00c;

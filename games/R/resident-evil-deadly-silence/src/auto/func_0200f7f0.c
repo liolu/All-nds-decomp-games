@@ -1,6 +1,14 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x6];
+    u16 unk_06;
+    u16 unk_08;
+} Obj;
+
 void func_021025f4(s32, s32);
 void func_020ff608(void);
 void func_020ff5f4(void);
@@ -20,7 +28,6 @@ void func_020ffce8(u8);
 void func_020ffdfc(u8);
 void func_020ff924(u16);
 void func_020ff8a8(u16);
-extern u8 data_0211b9d0[];
 
 void func_0200f7f0(s32 arg0) {
     u8 *r4;
@@ -43,6 +50,6 @@ void func_0200f7f0(s32 arg0) {
     func_020fff68(r4[2]);
     func_020ffce8(r4[3]);
     func_020ffdfc(r4[4]);
-    func_020ff924(*(u16 *) (r4 + 6));
-    func_020ff8a8(*(u16 *) (r4 + 8));
+    func_020ff924(((Obj *) r4)->unk_06);
+    func_020ff8a8(((Obj *) r4)->unk_08);
 }

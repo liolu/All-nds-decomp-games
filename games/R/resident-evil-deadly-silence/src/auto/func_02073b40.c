@@ -1,8 +1,9 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-void func_02073d44(void);
 extern u16 data_0211db1c[];
+
+void func_02073d44(void);
 extern u16 data_0213ad30;
 extern u16 data_0213ad3c[];
 extern u8 data_0213ad48[];

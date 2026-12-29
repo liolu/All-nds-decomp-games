@@ -1,10 +1,15 @@
 #include "engine.h"
 #include "m2c.h"
 
-void func_02083d28(s32 arg0) {
-    M2C_FIELD(arg0, volatile u8 *, 0xD) = (u8) (M2C_FIELD(arg0, volatile u8 *, 0xD) & ~1);
-    M2C_FIELD(arg0, volatile u8 *, 0xD) = (u8) (M2C_FIELD(arg0, volatile u8 *, 0xD) & ~2);
-    M2C_FIELD(arg0, volatile u8 *, 0xD) = (u8) (M2C_FIELD(arg0, volatile u8 *, 0xD) & ~0x10);
-    M2C_FIELD(arg0, volatile u8 *, 0xD) = (u8) (M2C_FIELD(arg0, volatile u8 *, 0xD) & ~8);
-    M2C_FIELD(arg0, volatile u8 *, 0xD) = (u8) (M2C_FIELD(arg0, volatile u8 *, 0xD) | 4);
+typedef struct {
+    u8 unk_00[0xd];
+    u8 unk_0d;
+} Obj;
+
+void func_02083d28(Obj *arg0) {
+    arg0->unk_0d = (u8) (arg0->unk_0d & ~1);
+    arg0->unk_0d = (u8) (arg0->unk_0d & ~2);
+    arg0->unk_0d = (u8) (arg0->unk_0d & ~0x10);
+    arg0->unk_0d = (u8) (arg0->unk_0d & ~8);
+    arg0->unk_0d = (u8) (arg0->unk_0d | 4);
 }

@@ -15850,7 +15850,7 @@ from:0x02084a98 kind:arm_call to:0x020fdf70 module:main
 from:0x02084aa8 kind:arm_call to:0x020fdd50 module:main
 from:0x02084af4 kind:load to:0x0212e380 module:main
 from:0x02084b28 kind:arm_call_thumb to:0x02000072 module:main
-from:0x02084b74 kind:load to:0x02000072 module:main
+from:0x02084b74 kind:load to:0x02000072 add:0x1 module:main
 from:0x02084bb0 kind:arm_call to:0x02084c68 module:main
 from:0x02084bd4 kind:arm_call to:0x02084c68 module:main
 from:0x02084be8 kind:arm_call to:0x02084c68 module:main
@@ -31402,11 +31402,19 @@ from:0x02115d08 kind:arm_call to:0x02118320 module:main
 from:0x02115d24 kind:arm_call to:0x02118314 module:main
 from:0x02115dbc kind:arm_call to:0x02115e3c module:main
 from:0x02115ddc kind:arm_call to:0x02115dec module:main
+from:0x02115f34 kind:arm_branch to:0x02116a08 module:main
+from:0x02116a04 kind:arm_branch to:0x02115f38 module:main
+from:0x02116db4 kind:arm_branch to:0x021180a8 module:main
 from:0x02117570 kind:arm_branch to:0x02117504 module:main
 from:0x02117718 kind:arm_branch to:0x02117698 module:main
 from:0x021178c0 kind:arm_branch to:0x02117840 module:main
+from:0x021180a4 kind:arm_branch to:0x02116db8 module:main
+from:0x0211831c kind:arm_branch to:0x02118328 module:main
+from:0x0211833c kind:arm_branch to:0x021183e0 module:main
 from:0x02118344 kind:arm_call to:0x02118730 module:main
+from:0x02118368 kind:arm_branch to:0x0211837c module:main
 from:0x021183a8 kind:arm_call to:0x0211851c module:main
+from:0x021183d4 kind:arm_branch to:0x021183e0 module:main
 from:0x02118ed8 kind:link_time_const(ARM9_CTOR_START)
 from:0x02118edc kind:load to:0x02118ea4 module:main
 from:0x02118ef8 kind:load to:0x02002cec module:main

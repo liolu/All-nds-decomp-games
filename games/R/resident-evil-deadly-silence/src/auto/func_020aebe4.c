@@ -1,6 +1,11 @@
 /* compiler: 1.2/sp2p3 -O4,s */
 #include "m2c.h"
 
+typedef struct {
+    u8 unk_00[0x84c];
+    u8 *unk_84c;
+} Obj;
+
 extern u8 data_02143cc0[];
 extern u8 data_02147cc0[];
 extern u8 data_0214838c[];
@@ -13,5 +18,5 @@ void func_020aebe4(void) {
         *(u8 *) (data_02143cc0 + i * 12 + 0x4000 + 0x6cc) = 0;
         i++;
     } while (i < 32);
-    *(u8 **) (data_02147cc0 + 0x84c) = data_0214838c;
+    ((Obj *) data_02147cc0)->unk_84c = data_0214838c;
 }

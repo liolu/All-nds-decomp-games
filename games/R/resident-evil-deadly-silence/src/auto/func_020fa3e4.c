@@ -15,7 +15,7 @@ typedef struct NNSG3dResDict_ {
     u8 revision;
     u8 numEntry;
     u16 sizeDictBlk;
-    u16 dummy_;
+    u16 unk_04;
     u16 ofsEntry;
     NNSG3dResDictTreeNode node[1];
 } NNSG3dResDict;

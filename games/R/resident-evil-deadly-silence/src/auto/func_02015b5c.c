@@ -1,17 +1,38 @@
 #include "engine.h"
 #include "m2c.h"
 
-void func_02015b5c(s32 arg0) {
-    if ((s32) (M2C_FIELD(arg0, s16 *, 0x22) + M2C_FIELD(arg0, s16 *, 0x12)) < 0) {
+typedef struct {
+    s8 unk_00;
+    s8 unk_01;
+    u8 unk_02[0x6];
+    s16 unk_08;
+    s16 unk_0a;
+    s16 unk_0c;
+    u8 unk_0e[0x2];
+    s16 unk_10;
+    s16 unk_12;
+    s16 unk_14;
+    u8 unk_16[0x4];
+    s16 unk_1a;
+    u8 unk_1c[0x6];
+    s16 unk_22;
+    u8 unk_24[0x6];
+    s16 unk_2a;
+    u8 unk_2c[0x1c];
+    s32 unk_48;
+} Obj;
+
+void func_02015b5c(Obj *arg0) {
+    if ((s32) (arg0->unk_22 + arg0->unk_12) < 0) {
         return;
     }
-    M2C_FIELD(arg0, s8 *, 0)     = 1;
-    M2C_FIELD(arg0, s8 *, 1)     = 0;
-    M2C_FIELD(arg0, s16 *, 8)    = 0;
-    M2C_FIELD(arg0, s16 *, 0xA)  = 0;
-    M2C_FIELD(arg0, s16 *, 0xC)  = 0;
-    M2C_FIELD(arg0, s16 *, 0x10) = 0;
-    M2C_FIELD(arg0, s16 *, 0x12) = 0;
-    M2C_FIELD(arg0, s16 *, 0x14) = 0;
-    M2C_FIELD(arg0, s16 *, 0x1A) = (s16) (0 - (M2C_FIELD(arg0, s16 *, 0x2A) + M2C_FIELD(arg0, s32 *, 0x48)));
+    arg0->unk_00 = 1;
+    arg0->unk_01 = 0;
+    arg0->unk_08 = 0;
+    arg0->unk_0a = 0;
+    arg0->unk_0c = 0;
+    arg0->unk_10 = 0;
+    arg0->unk_12 = 0;
+    arg0->unk_14 = 0;
+    arg0->unk_1a = (s16) (0 - (arg0->unk_2a + arg0->unk_48));
 }

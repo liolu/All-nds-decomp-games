@@ -132,5 +132,4 @@ TRANS_NONINTERP:
     } else {
         *pVal = *((const fx32 *) pArray + idx);
     }
-    return;
 }

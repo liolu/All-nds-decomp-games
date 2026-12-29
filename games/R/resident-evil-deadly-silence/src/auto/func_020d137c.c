@@ -1,10 +1,10 @@
 #include "m2c.h"
 typedef struct {
-    u8 pad[0x45];
+    u8 unk_00[0x45];
     u8 flag;
 } Sub;
 typedef struct {
-    u8 pad[0x4c];
+    u8 unk_00[0x4c];
     Sub *sub;
 } Outer;
 extern Outer data_0213b890;

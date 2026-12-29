@@ -1,7 +1,7 @@
 #include "engine.h"
 #include "m2c.h"
 
-extern u16 data_02158b6c;
+#include "globals.h"
 
 void func_02104e54(s32 arg0) {
     data_02158b6c |= 1 << arg0;

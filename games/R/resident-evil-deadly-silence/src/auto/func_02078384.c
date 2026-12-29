@@ -1,6 +1,13 @@
 /* compiler: 1.2/sp2p3 -O4,s */
 #include "m2c.h"
 
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x9];
+    u8 unk_09;
+} Obj;
+
 M2C_UNK func_02078240();                            /* extern */
 M2C_UNK func_020b80e4();                            /* extern */
 M2C_UNK func_020d9090();                            /* extern */
@@ -8,10 +15,9 @@ M2C_UNK func_020ff278();                            /* extern */
 M2C_UNK func_020ff2c4();                            /* extern */
 s32 func_0210ad94();                         /* extern */
 M2C_UNK func_0210aea4();   /* extern */
-extern M2C_UNK data_0213ad30;
 
 void func_02078384(void) {
-    if (M2C_FIELD(&data_0213ad30, u8 *, 9) != 0) {
+    if (((Obj *) &data_0213ad30)->unk_09 != 0) {
         func_020b80e4();
         func_020d9090();
         func_02078240();

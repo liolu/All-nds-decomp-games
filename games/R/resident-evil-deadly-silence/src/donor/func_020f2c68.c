@@ -46,7 +46,7 @@ UnkExpHeap *func_020f30cc(void *start, void *end, u16 option);
 UnkExpHeap *func_020f2c68(void *start, u32 size, u16 option) {
     void *end = (void *) ((u32) (size + (u32) start) & ~((4) - 1));
 
-    start = (void *) ((((4) - 1) + (u32) (start)) & ~((4) - 1));
+    start = (void *) ((((4) - 1) + (u32) start) & ~((4) - 1));
     if ((u32) start > (u32) end || (u32) end - (u32) start < sizeof(UnkExpHeap) + sizeof(UnkExpMBlock) + 4) {
         return 0;
     }

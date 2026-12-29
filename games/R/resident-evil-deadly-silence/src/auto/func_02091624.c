@@ -2,16 +2,29 @@
 #include "engine.h"
 #include "m2c.h"
 
+typedef struct {
+    u8 unk_00[0x24];
+    s32 unk_24;
+    s32 unk_28;
+    s16 unk_2c;
+    s8 unk_2e;
+    s8 unk_2f;
+    s8 unk_30;
+    u8 unk_31;
+    s16 unk_32;
+    s16 unk_34;
+} Obj;
+
 M2C_UNK _ffix(M2C_UNK);
 M2C_UNK _fmul(M2C_UNK, M2C_UNK);
 
-void func_02091624(s32 arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s8 *, 0x2E)  = 1;
-    M2C_FIELD(arg0, s8 *, 0x30)  = 0;
-    M2C_FIELD(arg0, s8 *, 0x2F)  = 0x14;
-    M2C_FIELD(arg0, s16 *, 0x2C) = 0;
-    M2C_FIELD(arg0, s16 *, 0x32) = 0;
-    M2C_FIELD(arg0, s16 *, 0x34) = 0;
-    M2C_FIELD(arg0, s32 *, 0x24) = _ffix(_fmul(0x45800000, arg1));
-    M2C_FIELD(arg0, s32 *, 0x28) = _ffix(_fmul(0x45800000, arg2));
+void func_02091624(Obj *arg0, s32 arg1, s32 arg2) {
+    arg0->unk_2e = 1;
+    arg0->unk_30 = 0;
+    arg0->unk_2f = 0x14;
+    arg0->unk_2c = 0;
+    arg0->unk_32 = 0;
+    arg0->unk_34 = 0;
+    arg0->unk_24 = _ffix(_fmul(0x45800000, arg1));
+    arg0->unk_28 = _ffix(_fmul(0x45800000, arg2));
 }

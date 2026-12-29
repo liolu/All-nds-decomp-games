@@ -1,5 +1,7 @@
 #include "m2c.h"
 
+#include "globals.h"
+
 /* Uses instructions the compiler never generates: written in assembly. */
 extern void func_02000920();
 extern void func_02000934();
@@ -9,7 +11,6 @@ extern void func_02000b48();
 extern void func_02118e68();
 extern void func_02118ea4();
 extern char BuildInfo[];
-extern char data_027e0000[];
 extern char func_01ffd710[];
 extern char main[];
 // clang-format off

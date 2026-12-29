@@ -2,14 +2,13 @@
 #include "engine.h"
 #include "m2c.h"
 
+#include "globals.h"
+
 void func_020dd470(void);
 void func_020dd47c(void);
 void func_020df3cc(void);
 void func_020e21e0(M2C_UNK);
 void func_020e72fc(void);
-
-extern s8 data_0214f308;
-extern s32 data_0214f78c;
 
 void func_020e14bc(void) {
     s32 var_r5;

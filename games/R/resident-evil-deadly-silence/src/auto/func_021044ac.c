@@ -1,16 +1,33 @@
 #include "engine.h"
 #include "m2c.h"
 
-void func_021044ac(s32 arg0, s32 arg1) {
-    void *temp_r2;
+typedef struct {
+    u8 unk_00[0xc];
+    void *unk_0c;
+    s32 unk_10;
+} Unk2;
 
-    temp_r2 = M2C_FIELD(arg0, void **, 0x80);
+typedef struct {
+    u8 unk_00[0x10];
+    s32 unk_10;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x7c];
+    s32 unk_7c;
+    void *unk_80;
+} Obj;
+
+void func_021044ac(Obj *arg0, Unk2 *arg1) {
+    Unk1 *temp_r2;
+
+    temp_r2 = (Unk1 *) (arg0->unk_80);
     if (temp_r2 == NULL) {
-        M2C_FIELD(arg0, s32 *, 0x7C) = arg1;
+        arg0->unk_7c = (s32) arg1;
     } else {
-        M2C_FIELD(temp_r2, s32 *, 0x10) = arg1;
+        temp_r2->unk_10 = (s32) arg1;
     }
-    M2C_FIELD(arg1, void **, 0xC)  = temp_r2;
-    M2C_FIELD(arg1, s32 *, 0x10)   = 0;
-    M2C_FIELD(arg0, void **, 0x80) = (void *) arg1;
+    arg1->unk_0c = temp_r2;
+    arg1->unk_10 = 0;
+    arg0->unk_80 = (void *) (s32) arg1;
 }

@@ -2,10 +2,10 @@
 /* func_02077a28 from projets/nintendogs-dachshund/src/donor/func_02077a28.c (same code in another game of this workspace),
  * reused by tools/donor_match.py */
 typedef unsigned long u32;
-typedef volatile u32 vu32;
-typedef vu32 REGType32v;
-extern void func_021060d0(const void *srcp, volatile void *destp, u32 size);
-static inline void MI_CpuSend32(const void *src, volatile void *dest, u32 size) {
+typedef u32 u32;
+typedef u32 REGType32v;
+extern void func_021060d0(const void *srcp, void *destp, u32 size);
+static inline void MI_CpuSend32(const void *src, void *dest, u32 size) {
     ((void) 0);
     ((void) 0);
     ((void) 0);
@@ -18,7 +18,7 @@ typedef struct NNSG3dGeBuffer_ {
 } NNSG3dGeBuffer;
 extern void func_020f7cec(void);
 extern void func_020f7d04(void);
-extern volatile int data_02157310;
+extern int data_02157310;
 extern NNSG3dGeBuffer *data_0215730c;
 static inline void sendNB(const void *src, void *dst, u32 szByte) {
     MI_CpuSend32(src, dst, szByte);

@@ -1,13 +1,14 @@
 /* compiler: 1.2/sp3 -O2,p */
 #include "m2c.h"
 
+extern s32 data_0212cab8;
+
 typedef struct {
     s32 a;
     s32 b;
     s32 c;
 } T12;
 
-extern M2C_UNK data_0212cab8;
 extern s32 data_021402e8;
 extern void **data_027e000c;
 

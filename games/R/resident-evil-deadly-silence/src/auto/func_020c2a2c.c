@@ -7,11 +7,11 @@ typedef struct Ctx {
 } Ctx;
 
 typedef struct Global {
-    u8 pad0[8];
+    u8 unk_00[8];
     u8 f8;
-    u8 pad1[0x17];
+    u8 unk_09[0x17];
     u8 f20;
-    u8 pad2[0x2B];
+    u8 unk_21[0x2B];
     Ctx *f4c;
 } Global;
 

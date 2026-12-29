@@ -2,6 +2,10 @@
 #include "engine.h"
 #include "m2c.h"
 
+typedef struct {
+    s32 unk_00;
+} Obj;
+
 void func_020f7580(s32 arg0) {
     M2C_UNK (*temp_r1)(arg0);
 
@@ -9,5 +13,5 @@ void func_020f7580(s32 arg0) {
     if (temp_r1 != NULL) {
         temp_r1(arg0);
     }
-    M2C_FIELD(arg0, s32 *, 0) = (s32) (M2C_FIELD(arg0, s32 *, 0) + 1);
+    ((Obj *) arg0)->unk_00 = (s32) (((Obj *) arg0)->unk_00 + 1);
 }

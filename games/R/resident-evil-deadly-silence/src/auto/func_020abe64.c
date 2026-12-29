@@ -1,15 +1,24 @@
 /* compiler: 1.2/sp2p3  */
 #include "m2c.h"
 
-extern M2C_UNK data_0213ad98;
-extern M2C_UNK data_02144cc0;
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0xd8];
+    void *unk_d8;
+} Unk1;
+
+typedef struct {
+    u8 unk_00;
+    u8 unk_01;
+} Obj;
 
 s32 func_020abe64(void) {
     s32 var_r0;
 
-    switch (M2C_FIELD(&data_0213ad98, u8 *, 1)) {   /* irregular */
+    switch (((Obj *) &data_0213ad98)->unk_01) {   /* irregular */
         case 7:
-            if (M2C_FIELD(M2C_FIELD(&data_02144cc0, void **, 0xD8), u8 *, 9) & 0x40) {
+            if (M2C_FIELD(((Unk1 *) &data_02144cc0)->unk_d8, u8 *, 9) & 0x40) {
                 var_r0 = 0x2E;
             } else {
                 var_r0 = 0x86;

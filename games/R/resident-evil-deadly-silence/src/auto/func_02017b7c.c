@@ -1,13 +1,24 @@
 #include "engine.h"
 #include "m2c.h"
 
-s32 func_02017b7c(s32 arg0) {
-    void *temp_ip;
+typedef struct {
+    u8 unk_00[0x14];
+    s32 unk_14;
+    s32 unk_18;
+    s32 unk_1c;
+} Unk1;
 
-    temp_ip = M2C_FIELD(arg0, void **, 0x84);
-    if ((temp_ip != NULL) &&
-        ((M2C_FIELD(temp_ip, s32 *, 0x1C) + (M2C_FIELD(temp_ip, s32 *, 0x14) + M2C_FIELD(temp_ip, s32 *, 0x18))) != 0)) {
+typedef struct {
+    u8 unk_00[0x84];
+    void *unk_84;
+} Obj;
+
+s32 func_02017b7c(Obj *arg0) {
+    Unk1 *temp_ip;
+
+    temp_ip = (Unk1 *) (arg0->unk_84);
+    if ((temp_ip != NULL) && ((temp_ip->unk_1c + (temp_ip->unk_14 + temp_ip->unk_18)) != 0)) {
         return (s32) temp_ip;
     }
-    return arg0 + 0x64;
+    return (s32) arg0 + 0x64;
 }

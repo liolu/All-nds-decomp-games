@@ -1,14 +1,21 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0xa];
+    u8 unk_0a;
+    u8 unk_0b[0x181];
+    s32 unk_18c;
+} Obj;
+
 typedef void (*Handler)(void);
 extern Handler data_0212ca9c[];
-extern void *data_027e000c;
-extern s32 data_027e0018;
 
 void func_020382e4(void) {
-    void *obj = data_027e000c;
+    Obj *obj = (Obj *) (data_027e000c);
 
-    data_027e0018 = M2C_FIELD(obj, s32 *, 0x18C);
-    data_0212ca9c[M2C_FIELD(obj, u8 *, 0xA) & 7]();
+    data_027e0018 = obj->unk_18c;
+    data_0212ca9c[obj->unk_0a & 7]();
 }

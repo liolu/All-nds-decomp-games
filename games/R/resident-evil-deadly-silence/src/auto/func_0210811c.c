@@ -44,7 +44,7 @@ struct FsArchive {
     FsArchive *previous;
     OsThreadQueue sync_queue;
     OsThreadQueue suspend_queue;
-    volatile u32 flags;
+    u32 flags;
     FsLink commands;
     u32 base;
     u32 fat;
@@ -65,7 +65,7 @@ struct FsFile {
     FsArchive *archive;
     volatile u32 flags;
     int command;
-    volatile int result;
+    int result;
     OsThreadQueue queue;
     u16 padding1a;
     union {

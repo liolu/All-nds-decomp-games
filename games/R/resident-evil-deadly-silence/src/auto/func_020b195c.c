@@ -3,9 +3,9 @@
 
 typedef void (*Handler)(void);
 typedef struct {
-    u8 pad[0x1d];
+    u8 unk_00[0x1d];
     u8 flag;
-    u8 pad2[2];
+    u8 unk_1e[2];
     u8 kind;
 } Obj;
 

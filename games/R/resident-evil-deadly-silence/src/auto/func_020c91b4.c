@@ -3,15 +3,15 @@
 
 typedef void (*Handler)(void);
 typedef struct {
-    u8 pad[2];
+    u8 unk_00[2];
     u8 kind;
 } Sub;
 typedef struct {
-    u8 pad[0x2f8];
+    u8 unk_00[0x2f8];
     Sub *sub;
 } Mid;
 typedef struct {
-    u8 pad[0x4c];
+    u8 unk_00[0x4c];
     Mid *mid;
 } Top;
 

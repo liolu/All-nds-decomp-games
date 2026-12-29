@@ -15,13 +15,8 @@ typedef struct MpTab {
     char *winCopy;
     int ready;
 } MpTab;
-extern MpTab data_02218f20;
-extern char *data_02218f30;
-extern char *data_02218f34;
 extern void (*data_02132614[16])(short *, short *, short *);
 extern void func_020ea3c0(short *, short *, short *);
-extern void memset(void *, int, int);
-extern void func_0204ad00(void);
 extern void func_0204d864(void);
 void func_020ebcd8(MpSyn *s, short *in, int ch, short *out) {
     short *dst;

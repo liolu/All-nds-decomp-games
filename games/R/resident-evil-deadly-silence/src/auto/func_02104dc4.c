@@ -9,7 +9,7 @@ extern void func_02104c40(void);
 extern u32 func_021041b8(void);
 void func_02104dc4(void) {
     u32 userHandler = (*(vu32 *) 0x027ffd9c);
-    vu32 *dtcm      = (vu32 *) 0x27e3000;
+    u32 *dtcm       = (u32 *) 0x27e3000;
 
     if (userHandler >= 0x02600000 && userHandler < 0x02800000) {
         data_02158ae8 = userHandler;

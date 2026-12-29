@@ -4,7 +4,7 @@
 typedef struct {
     u8 used;
     u8 count;
-    u8 pad[2];
+    u8 unk_02[2];
     s32 res;
     u8 rest[12];
 } Slot;

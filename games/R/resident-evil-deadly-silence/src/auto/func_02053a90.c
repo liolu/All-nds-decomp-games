@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-extern M2C_UNK data_02143cc0;
+#include "globals.h"
 
 u32 func_02053a90(void) {
     u32 i;

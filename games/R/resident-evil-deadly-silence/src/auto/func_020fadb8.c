@@ -2,13 +2,26 @@
 #include "engine.h"
 #include "m2c.h"
 
-void func_020fadb8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+typedef struct {
+    s32 unk_00;
+    s32 unk_04;
+    s32 unk_08;
+} Unk1;
+
+typedef struct {
+    s32 unk_00;
+    s32 unk_04;
+    s32 unk_08;
+    s32 unk_0c;
+} Obj;
+
+void func_020fadb8(Obj *arg0, Unk1 *arg1, s32 arg2, s32 arg3) {
     if (arg3 & 4) {
-        M2C_FIELD(arg0, s32 *, 0) = (s32) (M2C_FIELD(arg0, s32 *, 0) | 1);
+        arg0->unk_00 = (s32) (arg0->unk_00 | 1);
     } else {
-        M2C_FIELD(arg0, s32 *, 4)   = (s32) M2C_FIELD(arg1, s32 *, 0);
-        M2C_FIELD(arg0, s32 *, 8)   = (s32) M2C_FIELD(arg1, s32 *, 4);
-        M2C_FIELD(arg0, s32 *, 0xC) = (s32) M2C_FIELD(arg1, s32 *, 8);
+        arg0->unk_04 = (s32) arg1->unk_00;
+        arg0->unk_08 = (s32) arg1->unk_04;
+        arg0->unk_0c = (s32) arg1->unk_08;
     }
-    M2C_FIELD(arg0, s32 *, 0) = (s32) (M2C_FIELD(arg0, s32 *, 0) | 0x18);
+    arg0->unk_00 = (s32) (arg0->unk_00 | 0x18);
 }
