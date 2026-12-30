@@ -1,5 +1,5 @@
 extern void MIi_CpuCopy16(void *, void *, int);
-extern void Memo_CopyOamSub(int, int);
+extern void Memo_CopySubOam(int, int);
 extern void Memo_ClearOam(void);
 extern void Memo_DrawAnimSprite(int, int, int, int);
 extern int Memo_IsButtonActive(int);
@@ -35,7 +35,7 @@ void Memo_DrawTopicDetail(void) {
                       0x80);
         data_ov117_020edf6c.lo += 0x10;
     }
-    Memo_CopyOamSub(0, 0x400);
+    Memo_CopySubOam(0, 0x400);
     if (((unsigned int) (data_ov117_020ed4c0[0x2ab] << 5) >> 31) != 0) {
         data_ov117_020ed4c0[0x2ab] = data_ov117_020ed4c0[0x2ab] & ~0x04000000;
     }

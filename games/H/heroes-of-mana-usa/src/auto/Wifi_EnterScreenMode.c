@@ -17,7 +17,7 @@ M2C_UNK Wifi_BuildRecordList5();                      /* extern */
 M2C_UNK Wifi_BuildRecordList3();                      /* extern */
 M2C_UNK Wifi_BuildRecordList4();                      /* extern */
 M2C_UNK Wifi_LoadPreviewAnim();                   /* extern */
-M2C_UNK Wifi_DrawBgMessage(); /* extern */
+M2C_UNK Wifi_DrawMessage(); /* extern */
 s32 Wifi_DrawSpriteMessage(); /* extern */
 M2C_UNK Wifi_DrawScrolledBgTextByMap(); /* extern */
 M2C_UNK Wifi_DrawScrolledBgTextByIndex(); /* extern */
@@ -157,7 +157,7 @@ void Wifi_EnterScreenMode(void) {
                 default:                                    /* switch 2 */
                     break;
                 case 0:                                     /* switch 2 */
-                    Wifi_DrawBgMessage(2, 6, M2C_FIELD(&data_ov122_02065604, s32 *, 0xE34), 0, 0, 0);
+                    Wifi_DrawMessage(2, 6, M2C_FIELD(&data_ov122_02065604, s32 *, 0xE34), 0, 0, 0);
                     return;
                 case 1:                                     /* switch 2 */
                     Wifi_DrawScrolledBgTextByMap(2, 6, M2C_FIELD(&data_ov122_02065604, s32 *, 0xE34) + 0x32, 0, 0, 0);
@@ -166,20 +166,20 @@ void Wifi_EnterScreenMode(void) {
                     M2C_FIELD(&data_ov122_02065604, s32 *, 0xDE0) =
                         (s32) (M2C_FIELD(&data_ov122_02065604, s32 *, 0xDE0) | 0x20);
                     Wifi_DrawScrolledBgTextByIndex(2, 6, M2C_FIELD(&data_ov122_02065604, s32 *, 0xE34), 0, 0, 0);
-                    Wifi_DrawBgMessage(0xF, 0x10, 0x40, 0, 0, 0);
+                    Wifi_DrawMessage(0xF, 0x10, 0x40, 0, 0, 0);
                     return;
                 case 3:                                     /* switch 2 */
                     Wifi_DrawScrolledBgTextByIndex(2, 6, M2C_FIELD(&data_ov122_02065604, s32 *, 0xE34), 0, 0, 0);
                     return;
                 case 4:                                     /* switch 2 */
                     MIi_CpuCopy16(M2C_FIELD(&data_ov122_02065604, M2C_UNK **, 0xDF8), G2_GetBG1ScrPtr(), 0x800);
-                    Wifi_DrawBgMessage(2, 7, M2C_FIELD(&data_ov122_02065604, s32 *, 0xE34), 0, 0, 0);
+                    Wifi_DrawMessage(2, 7, M2C_FIELD(&data_ov122_02065604, s32 *, 0xE34), 0, 0, 0);
                     M2C_FIELD(&data_ov122_02065604, s32 *, 0xDD0) = Wifi_DrawSpriteMessage(
                         0x44, 0x10, M2C_FIELD(&data_ov122_02065604, s32 *, 0xE38), 0, 0, &data_ov122_02066374);
                     return;
                 case 5:                                     /* switch 2 */
                     MIi_CpuCopy16(M2C_FIELD(&data_ov122_02065604, M2C_UNK **, 0xDF8), G2_GetBG1ScrPtr(), 0x800);
-                    Wifi_DrawBgMessage(2, 7, M2C_FIELD(&data_ov122_02065604, s32 *, 0xE34), 0, 0, 0);
+                    Wifi_DrawMessage(2, 7, M2C_FIELD(&data_ov122_02065604, s32 *, 0xE34), 0, 0, 0);
                     M2C_FIELD(&data_ov122_02065604, s32 *, 0xDD0) = Wifi_DrawSpriteMessage(
                         0x44, 0x10, M2C_FIELD(&data_ov122_02065604, s32 *, 0xE38), 0, 0, &data_ov122_02066374);
                     return;
@@ -201,7 +201,7 @@ void Wifi_EnterScreenMode(void) {
                     MIi_CpuClear16(0, G2S_GetBG1ScrPtr(), 0x800);
                     Wifi_DrawSubScreenByMode();
                     MIi_CpuCopy16(M2C_FIELD(&data_ov122_02065604, M2C_UNK **, 0xDF8), G2_GetBG1ScrPtr(), 0x800);
-                    Wifi_DrawBgMessage(5, 7, M2C_FIELD(&data_ov122_02065604, s32 *, 0xE34), 0, 0, 0);
+                    Wifi_DrawMessage(5, 7, M2C_FIELD(&data_ov122_02065604, s32 *, 0xE34), 0, 0, 0);
                     M2C_FIELD(&data_ov122_02065604, s32 *, 0xDD0) = Wifi_DrawSpriteMessage(
                         0x44, 0x10, M2C_FIELD(&data_ov122_02065604, s32 *, 0xE38), 0, 0, &data_ov122_02066374);
                     return;
@@ -217,7 +217,7 @@ void Wifi_EnterScreenMode(void) {
             MIi_CpuCopy16(M2C_FIELD(&data_ov122_02065604, M2C_UNK **, 0xE00), G2_GetBG1ScrPtr(), 0x800);
             switch (M2C_FIELD(&data_ov122_02065604, u32 *, 0xE30)) { /* switch 3; irregular */
                 case 0:                                     /* switch 3 */
-                    Wifi_DrawBgMessage(2, 6, M2C_FIELD(&data_ov122_02065604, s32 *, 0xE34), 1, 0, 0);
+                    Wifi_DrawMessage(2, 6, M2C_FIELD(&data_ov122_02065604, s32 *, 0xE34), 1, 0, 0);
                     return;
                 case 1:                                     /* switch 3 */
                     Wifi_DrawScrolledBgTextByMap(2, 6, M2C_FIELD(&data_ov122_02065604, s32 *, 0xE34) + 0x32, 1, 0, 0);
@@ -231,12 +231,12 @@ void Wifi_EnterScreenMode(void) {
         case 0x100000:                                  /* switch 1 */
             MIi_CpuClear16(0, G2_GetBG0ScrPtr(), 0x800);
             MIi_CpuCopy16(M2C_FIELD(&data_ov122_02065604, M2C_UNK **, 0xE24), G2_GetBG1ScrPtr(), 0x800);
-            Wifi_DrawBgMessage(2, 6, M2C_FIELD(&data_ov122_02065604, s32 *, 0xE34), 1, 0, 0);
+            Wifi_DrawMessage(2, 6, M2C_FIELD(&data_ov122_02065604, s32 *, 0xE34), 1, 0, 0);
             return;
         case 0x8:                                       /* switch 1 */
             MIi_CpuClear16(0, G2_GetBG0ScrPtr(), 0x800);
             MIi_CpuCopy16(M2C_FIELD(&data_ov122_02065604, M2C_UNK **, 0xDF8), G2_GetBG1ScrPtr(), 0x800);
-            Wifi_DrawBgMessage(2, 7, 0x71, 1, 0, 0);
+            Wifi_DrawMessage(2, 7, 0x71, 1, 0, 0);
             M2C_FIELD(&data_ov122_02065604, s32 *, 0xDD0) =
                 Wifi_DrawSpriteMessage(0x44, 0x10, 0x80, 0, 0, &data_ov122_02066374);
             M2C_FIELD(&data_ov122_02065604, s32 *, 0xD40) =
@@ -258,7 +258,7 @@ void Wifi_EnterScreenMode(void) {
         case 0x10:                                      /* switch 1 */
             MIi_CpuClear16(0, G2_GetBG0ScrPtr(), 0x800);
             MIi_CpuCopy16(M2C_FIELD(&data_ov122_02065604, M2C_UNK **, 0xDF8), G2_GetBG1ScrPtr(), 0x800);
-            Wifi_DrawBgMessage(8, 7, 0x8B, 1, 0, 0);
+            Wifi_DrawMessage(8, 7, 0x8B, 1, 0, 0);
             M2C_FIELD(&data_ov122_02065604, s32 *, 0xDD0) =
                 Wifi_DrawSpriteMessage(0x44, 0x10, 0x80, 0, 0, &data_ov122_02066374);
             return;
@@ -267,7 +267,7 @@ void Wifi_EnterScreenMode(void) {
             MIi_CpuClear16(0, G2S_GetBG0ScrPtr(), 0x800);
             MIi_CpuClear16(0, G2S_GetBG1ScrPtr(), 0x800);
             MIi_CpuCopy16(M2C_FIELD(&data_ov122_02065604, M2C_UNK **, 0xE20), G2_GetBG1ScrPtr(), 0x800);
-            Wifi_DrawBgMessage(3, 7, 0x75, 1, 0, 0);
+            Wifi_DrawMessage(3, 7, 0x75, 1, 0, 0);
             M2C_FIELD(&data_ov122_02065604, s32 *, 0xDD0) =
                 Wifi_DrawSpriteMessage(0x44, 0x10, 0x7A, 0, 0, &data_ov122_02066374);
             return;
@@ -276,10 +276,10 @@ void Wifi_EnterScreenMode(void) {
             MIi_CpuClear16(0, G2S_GetBG0ScrPtr(), 0x800);
             MIi_CpuClear16(0, G2S_GetBG1ScrPtr(), 0x800);
             MIi_CpuCopy16(M2C_FIELD(&data_ov122_02065604, M2C_UNK **, 0xDF8), G2_GetBG1ScrPtr(), 0x800);
-            Wifi_DrawBgMessage(3, 7, 0x83, 1, 0, 0);
+            Wifi_DrawMessage(3, 7, 0x83, 1, 0, 0);
             M2C_FIELD(&data_ov122_02065604, s32 *, 0xD14) = Wifi_DrawSpriteTextGroup24(
                 0x30, 0x50, (u32) M2C_FIELD(&data_ov122_020647c0, u32 *, 8) >> 0x10, 0, 0, &data_ov122_02065a74);
-            Wifi_DrawBgMessage(3, 0xD, 0x84, 1, 0, 0);
+            Wifi_DrawMessage(3, 0xD, 0x84, 1, 0, 0);
             M2C_FIELD(&data_ov122_02065604, s32 *, 0xDD0) =
                 Wifi_DrawSpriteMessage(0x44, 0x10, 0x7A, 0, 0, &data_ov122_02066374);
             return;
@@ -297,10 +297,10 @@ void Wifi_EnterScreenMode(void) {
                     var_r4 = 0x85;
                     break;
             }
-            Wifi_DrawBgMessage(3, 7, var_r4, 1, 0, 0);
+            Wifi_DrawMessage(3, 7, var_r4, 1, 0, 0);
             M2C_FIELD(&data_ov122_02065604, s32 *, 0xD14) = Wifi_DrawSpriteTextGroup8(
                 0x30, 0x50, (u16) M2C_FIELD(&data_ov122_020647c0, u32 *, 0xC), 0, 0, &data_ov122_02065a74);
-            Wifi_DrawBgMessage(3, 0xD, 0x74, 1, 0, 0);
+            Wifi_DrawMessage(3, 0xD, 0x74, 1, 0, 0);
             M2C_FIELD(&data_ov122_02065604, s32 *, 0xDD0) =
                 Wifi_DrawSpriteMessage(0x44, 0x10, 0x7A, 0, 0, &data_ov122_02066374);
             return;
@@ -319,10 +319,10 @@ void Wifi_EnterScreenMode(void) {
                     break;
             }
             temp_r5 = data_ov122_02061dac[(((u32) M2C_FIELD(&data_ov122_020647c0, u32 *, 0xC) >> 0x10) - 0x32)].a.b.lo;
-            Wifi_DrawBgMessage(3, 7, var_r4, 1, 0, 0);
+            Wifi_DrawMessage(3, 7, var_r4, 1, 0, 0);
             M2C_FIELD(&data_ov122_02065604, s32 *, 0xD14) =
                 Wifi_DrawSpriteTextGroup22(0x2E, 0x50, temp_r5, 0, 0, &data_ov122_02065a74);
-            Wifi_DrawBgMessage(3, 0xD, 0x74, 1, 0, 0);
+            Wifi_DrawMessage(3, 0xD, 0x74, 1, 0, 0);
             M2C_FIELD(&data_ov122_02065604, s32 *, 0xDD0) =
                 Wifi_DrawSpriteMessage(0x44, 0x10, 0x7A, 0, 0, &data_ov122_02066374);
             return;
@@ -331,7 +331,7 @@ void Wifi_EnterScreenMode(void) {
             MIi_CpuClear16(0, G2S_GetBG0ScrPtr(), 0x800);
             MIi_CpuClear16(0, G2S_GetBG1ScrPtr(), 0x800);
             MIi_CpuCopy16(M2C_FIELD(&data_ov122_02065604, M2C_UNK **, 0xDF4), G2_GetBG1ScrPtr(), 0x800);
-            Wifi_DrawBgMessage(8, 8, 9, 1, 0, 0);
+            Wifi_DrawMessage(8, 8, 9, 1, 0, 0);
             M2C_FIELD(&data_ov122_02065604, s32 *, 0xDD0) =
                 Wifi_DrawSpriteMessage(0x38, 0x10, 0x81, 0, 0, &data_ov122_02066374);
             return;
@@ -346,9 +346,9 @@ void Wifi_EnterScreenMode(void) {
             MIi_CpuCopy16(M2C_FIELD(&data_ov122_02065604, M2C_UNK **, 0xE14), G2S_GetBG1ScrPtr(), 0x800);
             *(s32 *) 0x04001010 = 0x01FE0000;
             Wifi_DrawBgTextGroup24(4, 3, (u16) M2C_FIELD(&data_ov122_020647c0, s32 *, 0x3C), 4, 1);
-            Wifi_DrawBgMessage(4, 0xA, 0x87, 4, 1, 0);
-            Wifi_DrawBgMessage(4, 0xD, 0x88, 4, 1, 0);
-            Wifi_DrawBgMessage(4, 0x12, 0x89, 4, 1, 0);
+            Wifi_DrawMessage(4, 0xA, 0x87, 4, 1, 0);
+            Wifi_DrawMessage(4, 0xD, 0x88, 4, 1, 0);
+            Wifi_DrawMessage(4, 0x12, 0x89, 4, 1, 0);
             MIi_CpuCopy16(&data_ov122_020647d0, msgA.data, 0x14);
             msgA.unk_18 = M2C_FIELD(&data_ov122_020647c0, u16 *, 0x24);
             Wifi_DrawPlayerName(0x20, 0x33, &msgA, 2, 1, &data_ov122_02065e94, 0xC);

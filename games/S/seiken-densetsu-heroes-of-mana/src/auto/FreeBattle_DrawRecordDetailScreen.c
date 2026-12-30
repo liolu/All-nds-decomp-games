@@ -66,7 +66,7 @@ extern s32 FreeBattle_IsButtonHighlighted(s32);
 extern void FreeBattle_PushOamEntry(s32, s32, s32, s32, s32, s32, s32, s32);
 extern void FreeBattle_DrawSpriteAtTime(s32, s32, s32, s32, s32);
 extern void FreeBattle_DrawSpriteNumber(s32, s32, s32, s32, s32, s32, s32);
-extern void FreeBattle_UploadSubOam(s32, s32);
+extern void FreeBattle_CopySubOam(s32, s32);
 extern void MIi_CpuCopy16(const void *, void *, u32);
 
 static inline void GetPos(const Ent *oam, u32 *x, u32 *y) {
@@ -175,7 +175,7 @@ void FreeBattle_DrawRecordDetailScreen(void) {
     FreeBattle_DrawSpriteAtTime(0x3C, 0x70, data_ov120_020ee22c[q->b7], 1, data_ov120_020ef634.cnt);
     FreeBattle_DrawSpriteNumber(q->ha, 0x44, 0xB0, 4, 1, 1, 0x1C);
     FreeBattle_DrawSprite(0x64, 0xB0, 0x26, 1);
-    FreeBattle_UploadSubOam(0, 0x400);
+    FreeBattle_CopySubOam(0, 0x400);
     if (((data_ov120_020ef63c.a14 << 13) >> 31) != 0) {
         data_ov120_020ef63c.a14 &= ~0x40000;
     }

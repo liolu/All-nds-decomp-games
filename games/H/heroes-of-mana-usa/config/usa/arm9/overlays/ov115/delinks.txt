@@ -48,11 +48,11 @@ src/auto/Option_InitRandom.c:
     complete
     .text       start:0x020e26f8 end:0x020e2724
 
-src/auto/Option_TransferMainOam.c:
+src/auto/Option_CopyMainOam.c:
     complete
     .text       start:0x020e3644 end:0x020e3670
 
-src/auto/Option_TransferSubOam.c:
+src/auto/Option_CopySubOam.c:
     complete
     .text       start:0x020e3670 end:0x020e36a0
 
@@ -60,7 +60,7 @@ src/auto/Option_ScanSaveSlots.c:
     complete
     .text       start:0x020e7884 end:0x020e78b4
 
-src/auto/Option_CheckLidSleep.c:
+src/auto/Option_SleepIfLidClosed.c:
     complete
     .text       start:0x020e26c4 end:0x020e26f8
 
@@ -76,7 +76,7 @@ src/auto/Option_ChecksumSavePayload.c:
     complete
     .text       start:0x020e7510 end:0x020e754c
 
-src/auto/Option_RandomBelow.c:
+src/auto/Option_GetRandom.c:
     complete
     .text       start:0x020e273c end:0x020e278c
 
@@ -104,11 +104,11 @@ src/auto/Option_DrawConfigLabels.c:
     complete
     .text       start:0x020e5104 end:0x020e51a8
 
-src/auto/Option_DrawPlayTime.c:
+src/auto/Option_DrawTimeHms.c:
     complete
     .text       start:0x020e490c end:0x020e49d4
 
-src/auto/Option_ClearVideoMemory.c:
+src/auto/Option_ClearVideo.c:
     complete
     .text       start:0x020e186c end:0x020e1938
 
@@ -248,7 +248,7 @@ src/auto/Option_EncryptSaveData.c:
     complete
     .text       start:0x020e74c0 end:0x020e7510
 
-src/auto/Option_InitScrollbarState.c:
+src/auto/Option_ResetScrollbar.c:
     complete
     .text       start:0x020e214c end:0x020e2194
 
@@ -264,7 +264,7 @@ src/auto/Option_AllocBuffers.c:
     complete
     .text       start:0x020e2490 end:0x020e24d8
 
-src/auto/Option_ResetOamBuffer.c:
+src/auto/Option_ClearOamBuffer.c:
     complete
     .text       start:0x020e36a0 end:0x020e36e0
 
@@ -356,7 +356,7 @@ src/auto/Option_IsButtonPressed.c:
     complete
     .text       start:0x020e3a0c end:0x020e3c80
 
-src/auto/Option_ClearTextTilemapRect.c:
+src/auto/Option_ClearTextArea.c:
     complete
     .text       start:0x020e6a78 end:0x020e6b60
 
@@ -364,7 +364,7 @@ src/auto/Option_Run.c:
     complete
     .text       start:0x020e14e0 end:0x020e17c0
 
-src/auto/Option_DrawSkanaTextToBg.c:
+src/auto/Option_DrawBgText.c:
     complete
     .text       start:0x020e6e98 end:0x020e7144
 
@@ -408,7 +408,7 @@ src/auto/Option_DragScrollbar.c:
     complete
     .text       start:0x020e3eec end:0x020e4388
 
-src/auto/Option_RenderStringTiles.c:
+src/auto/Option_BuildTextTiles.c:
     complete
     .text       start:0x020e6b60 end:0x020e6e98
 
@@ -440,7 +440,7 @@ src/auto/Option_ShowSaveErrorForever.c:
     complete
     .text       start:0x020e6154 end:0x020e623c
 
-src/auto/Option_DrawSkanaTextToObj.c:
+src/auto/Option_DrawObjText.c:
     complete
     .text       start:0x020e7144 end:0x020e7354
 

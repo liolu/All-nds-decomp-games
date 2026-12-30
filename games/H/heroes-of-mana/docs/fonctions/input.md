@@ -83,7 +83,7 @@ Carte du monde, 3 fonctions.
 
 | Fonction | Adresse | Rôle | Fiabilité |
 | --- | --- | --- | --- |
-| `void WorldMap_CheckLidSleep(void)` | `0x020e4878` | Met la console en veille si le capot est fermé (bit 15 de 0x027FFFA8). | sûr |
+| `void WorldMap_SleepIfLidClosed(void)` | `0x020e4878` | Met la console en veille si le capot est fermé (bit 15 de 0x027FFFA8). | sûr |
 | `s32 WorldMap_IsScreenTouched(void)` | `0x020e4c28` | Lit l'écran tactile et renvoie 1 pour un contact valide. | probable |
 | `s32 WorldMap_WaitMessageAdvance(s32 arg0)` | `0x020ea7f8` | Attend le relâchement puis un appui A/B ou un toucher ; joue le son 0x65 et renvoie 1. | sûr |
 
@@ -141,7 +141,7 @@ Résultats, 5 fonctions.
 | `void Result_SleepIfLidClosed(void)` | `0x020e2170` | Met la console en veille (PM_GoSleepMode) quand le bit de couvercle fermé (0x027FFFA8 bit 15) est actif. | sûr |
 | `int Result_WaitButtonRelease(int a)` | `0x020e2330` | Attend le relâchement du stylet ; retourne 1 s'il reste sur le bouton arg0, 0 s'il en sort. | sûr |
 | `s32 Result_TouchLoop(void)` | `0x020e23d4` | Boucle tactile principale : boutons OK, onglets, flèches, barre de défilement, objets et catégories ; retourne quand OK est validé. | sûr |
-| `int Result_HitTestButton(int px, int py, int start, int end, int kind, int mask)` | `0x020e2764` | Cherche dans la table de zones tactiles (index arg2 à arg3, type et masque) celle qui contient le point ; retourne son id ou -1. | sûr |
+| `int Result_HitTestButtons(int px, int py, int start, int end, int kind, int mask)` | `0x020e2764` | Cherche dans la table de zones tactiles (index arg2 à arg3, type et masque) celle qui contient le point ; retourne son id ou -1. | sûr |
 | `void Result_WaitTap(void)` | `0x020e4304` | Attend le relâchement puis un nouveau toucher de l'écran tactile et joue le son 0x66. | sûr |
 
 ### ov117
@@ -154,7 +154,7 @@ Encyclopédie, 5 fonctions.
 | `void Memo_WaitTap(s32 wait)` | `0x020e3a74` | Attend un toucher (son 0x66) ; si arg0 est non nul, abandonne après 300 images. | sûr |
 | `int Memo_WaitButtonRelease(int a)` | `0x020e3b24` | Attend le relâchement du stylet ; retourne 1 s'il est resté sur le bouton arg0, sinon 0. | sûr |
 | `void Memo_TouchLoop(void)` | `0x020e3bc8` | Boucle principale : touche B (bit 3 du pad) ou bouton retour pour quitter, onglets, listes, défilement, tris et fenêtres de détail. | sûr |
-| `s32 Memo_HitTestButton(s32 px, s32 py, s32 i, s32 end, u32 type, u32 mask)` | `0x020e4ecc` | Cherche la zone tactile (table de 101 rectangles, type et masque d'onglet) contenant le point ; retourne l'id ou -1. | sûr |
+| `s32 Memo_HitTestButtons(s32 px, s32 py, s32 i, s32 end, u32 type, u32 mask)` | `0x020e4ecc` | Cherche la zone tactile (table de 101 rectangles, type et masque d'onglet) contenant le point ; retourne l'id ou -1. | sûr |
 
 ### ov118
 
@@ -172,7 +172,7 @@ Scènes de dialogue, 5 fonctions.
 | Fonction | Adresse | Rôle | Fiabilité |
 | --- | --- | --- | --- |
 | `void Event_SleepIfLidClosed(void)` | `0x020eb170` | Met la console en veille quand le couvercle est fermé. | sûr |
-| `s32 Event_IsScreenTapped(void)` | `0x020eba5c` | Retourne 1 si un nouveau contact stylet valide est détecté. | sûr |
+| `s32 Event_IsScreenTouched(void)` | `0x020eba5c` | Retourne 1 si un nouveau contact stylet valide est détecté. | sûr |
 | `s32 Event_WaitPageInput(s32 arg0)` | `0x020ece18` | Attente de page : retourne 1 après un nouvel appui A, B ou stylet (son 0x65). | sûr |
 | `void Event_Cmd31_TouchAreaPrompt(void)` | `0x020efcd0` | Commande 0x31 touches x y largeur hauteur (11 octets) : attend un toucher de la zone ou une touche du masque. | probable |
 | `void Event_Cmd32_WaitInput(void)` | `0x020efe68` | Commande 0x32 état masque (4 octets) : attend stylet ou touches du masque ; état non nul = attend le relâchement. | sûr |

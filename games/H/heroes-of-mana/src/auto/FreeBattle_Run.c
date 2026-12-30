@@ -18,7 +18,7 @@ typedef struct {
 extern P *data_0203673c;
 extern Q data_ov120_020f46dc;
 void GX_SetBankForBG(s32);
-void FreeBattle_ResetVideo(void);
+void FreeBattle_ClearVideo(void);
 void FreeBattle_InitVideo(void);
 s32 FreeBattle_AllocBuffers(void);
 void FreeBattle_LoadGraphics(void);
@@ -35,7 +35,7 @@ s32 FreeBattle_Run(void) {
     s32 i;
     u32 acc;
 
-    FreeBattle_ResetVideo();
+    FreeBattle_ClearVideo();
     FreeBattle_InitVideo();
     if (FreeBattle_AllocBuffers() != 1) {
         return -1;
@@ -60,7 +60,7 @@ s32 FreeBattle_Run(void) {
         FreeBattle_FadeOut(-16, 3);
     }
     FreeBattle_FreeBuffers();
-    FreeBattle_ResetVideo();
+    FreeBattle_ClearVideo();
     GX_SetBankForBG(1);
     return r4;
 }

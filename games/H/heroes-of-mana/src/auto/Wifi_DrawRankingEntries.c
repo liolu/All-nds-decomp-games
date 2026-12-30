@@ -80,7 +80,7 @@ void Wifi_PushOamEntryClippedY(s32, s32, s32, s32, s32, s32, s32, s32);
 void Wifi_DrawSpriteClipped(s32, s32, s32, s32);
 s32 Wifi_MinValue(s32, s32);
 void Wifi_DrawSpriteNumberClipped(s32, s32, s32, s32, s32, s32, s32);
-void Wifi_DrawPlayTimeClipped(s32, s32, s32, s32, s32, s32, s32);
+void Wifi_DrawTimeHmsClipped(s32, s32, s32, s32, s32, s32, s32);
 
 void Wifi_DrawRankingEntries(void) {
     s32 i;
@@ -112,8 +112,8 @@ void Wifi_DrawRankingEntries(void) {
             Wifi_DrawSpriteClipped(0x98, y + 0x60, 0xC, 1);
             Wifi_DrawSpriteNumberClipped(Wifi_MinValue(data_ov122_020647c0.rec[k].a, 999), 0x12, y + 0x60, 3, 1, 1, 1);
             Wifi_DrawSpriteNumberClipped(Wifi_MinValue(data_ov122_020647c0.rec[k].b, 999999), 0x58, y + 0x60, 6, 1, 1, 1);
-            Wifi_DrawPlayTimeClipped(0xA9, y + 0x60, data_ov122_020647c0.rec[k].c0, data_ov122_020647c0.rec[k].c1,
-                                     data_ov122_020647c0.rec[k].c2, 0xF, 1);
+            Wifi_DrawTimeHmsClipped(0xA9, y + 0x60, data_ov122_020647c0.rec[k].c0, data_ov122_020647c0.rec[k].c1,
+                                    data_ov122_020647c0.rec[k].c2, 0xF, 1);
             Wifi_DrawSpriteClipped(0x10, y + 0x98,
                                    data_ov122_020605e4[data_ov122_020630e0.ent[data_ov122_020630e0.s.base + i].idx], 1);
             for (j = 0; j < 12; j++) {

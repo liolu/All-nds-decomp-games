@@ -15,7 +15,7 @@ src/auto/Story_UpdateFrame.c:
     complete
     .text       start:0x020dcd80 end:0x020dcd9c
 
-src/auto/Story_InitTextStyle.c:
+src/auto/Story_MakeTextKey.c:
     complete
     .text       start:0x020dd528 end:0x020dd548
 
@@ -23,7 +23,7 @@ src/auto/Story_InitRandom.c:
     complete
     .text       start:0x020dcc10 end:0x020dcc3c
 
-src/auto/Story_CopyOam.c:
+src/auto/Story_CopyMainOam.c:
     complete
     .text       start:0x020dced0 end:0x020dcefc
 
@@ -159,11 +159,11 @@ src/auto/Story_FillTextArea.c:
     complete
     .text       start:0x020dd5a8 end:0x020dd694
 
-src/auto/Story_BuildTextObjChars.c:
+src/auto/Story_BuildTextTiles.c:
     complete
     .text       start:0x020dd694 end:0x020dd9cc
 
-src/auto/Story_SetupDisplay.c:
+src/auto/Story_InitVideo.c:
     complete
     .text       start:0x020dde0c end:0x020de18c
 

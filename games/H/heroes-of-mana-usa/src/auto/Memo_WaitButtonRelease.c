@@ -20,7 +20,7 @@ extern G data_ov117_020f23c0;
 void Memo_UpdateFrame(void);
 void TP_RequestSamplingAsync(void);
 int TP_WaitCalibratedResult(TP *);
-int Memo_HitTestButton(int, int, int, int, int, int);
+int Memo_HitTestButtons(int, int, int, int, int, int);
 int Memo_WaitButtonRelease(int a) {
     TP t;
     for (;;) {
@@ -35,7 +35,7 @@ int Memo_WaitButtonRelease(int a) {
             continue;
         }
         {
-            int r = Memo_HitTestButton(t.x, t.y, 0, 101, data_ov117_020f23c0.wab0.a, data_ov117_020f23c0.wab0.b);
+            int r = Memo_HitTestButtons(t.x, t.y, 0, 101, data_ov117_020f23c0.wab0.a, data_ov117_020f23c0.wab0.b);
             if (r != a) {
                 return 0;
             }

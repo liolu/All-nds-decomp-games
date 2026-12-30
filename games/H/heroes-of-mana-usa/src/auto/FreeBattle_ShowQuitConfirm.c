@@ -9,7 +9,7 @@ M2C_UNK G2x_SetBlendAlpha_(s32, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
 M2C_UNK FreeBattle_SetBgPriorities(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
 M2C_UNK FreeBattle_FadeIn(M2C_UNK, M2C_UNK);      /* extern */
 M2C_UNK FreeBattle_FadeOut(M2C_UNK, M2C_UNK);      /* extern */
-M2C_UNK FreeBattle_DrawBgMessage(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
+M2C_UNK FreeBattle_DrawMessage(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
 M2C_UNK FreeBattle_SyncScreenRegs();                      /* extern */
 s32 FreeBattle_WaitYesNo();                          /* extern */
 extern M2C_UNK data_ov120_020f46bc;
@@ -33,7 +33,7 @@ s32 FreeBattle_ShowQuitConfirm(void) {
     M2C_FIELD((void *) 0x04000048, s16 *, -8) = 0x10F0;
     M2C_FIELD((void *) 0x04000048, s16 *, -4) = 0x7098;
     *(s32 *) 0x04000000                       = (*(s32 *) 0x04000000 & ~0xE000) | 0x2000;
-    FreeBattle_DrawBgMessage(2, 0xE, 0x2A, 1, 2, 0);
+    FreeBattle_DrawMessage(2, 0xE, 0x2A, 1, 2, 0);
     temp_r4 = FreeBattle_WaitYesNo();
     *(s32 *) 0x04000000 &= ~0xE000;
     M2C_FIELD(&data_ov120_020f46bc, s32 *, 0xA14) = (s32) (M2C_FIELD(&data_ov120_020f46bc, s32 *, 0xA14) & ~0x200000);

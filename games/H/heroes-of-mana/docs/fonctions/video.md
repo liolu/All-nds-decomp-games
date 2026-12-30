@@ -370,7 +370,7 @@ Carte du monde, 2 fonctions.
 
 | Fonction | Adresse | Rôle | Fiabilité |
 | --- | --- | --- | --- |
-| `void WorldMap_ResetScreens(void)` | `0x020eaf64` | Écrans noirs, vide VRAM, OAM et palettes avant et après la carte. | sûr |
+| `void WorldMap_ClearVideo(void)` | `0x020eaf64` | Écrans noirs, vide VRAM, OAM et palettes avant et après la carte. | sûr |
 | `void WorldMap_InitVideo(void)` | `0x020eb030` | Configure 3D, banques VRAM, modes BG, perspective, lumière et couleur de fond de la carte. | sûr |
 
 ### ov112
@@ -379,7 +379,7 @@ Préparation (Sally), 4 fonctions.
 
 | Fonction | Adresse | Rôle | Fiabilité |
 | --- | --- | --- | --- |
-| `void Sally_ClearVideoMemory(void)` | `0x020e1870` | Attend le VBlank, coupe l'affichage, met la luminosité à -16 et efface VRAM, OAM et palettes des deux écrans. | sûr |
+| `void Sally_ClearVideo(void)` | `0x020e1870` | Attend le VBlank, coupe l'affichage, met la luminosité à -16 et efface VRAM, OAM et palettes des deux écrans. | sûr |
 | `void Sally_InitVideo(void)` | `0x020e191c` | Configure les banques VRAM, les modes graphiques, les quatre plans BG, les matrices affines et les défilements de l'écran de sortie. | sûr |
 | `void Sally_ApplyScreenSwap(void)` | `0x020e522c` | Au VBlank, applique le choix d'écran supérieur (POWCNT bit 15) et le défilement vertical des plans BG2 et BG3. | sûr |
 | `void Sally_CaptureScreenToObjVram(s32 a)` | `0x020e6894` | Déclenche une capture d'affichage puis copie l'image et des blocs LCDC en VRAM de sprites ; arg0 choisit la disposition. | probable |
@@ -390,7 +390,7 @@ Titre, 2 fonctions.
 
 | Fonction | Adresse | Rôle | Fiabilité |
 | --- | --- | --- | --- |
-| `void Title_ClearVideoMemory(void)` | `0x020e1d60` | Attend le VBlank, coupe l'affichage et efface VRAM, OAM et palettes des deux écrans. | sûr |
+| `void Title_ClearVideo(void)` | `0x020e1d60` | Attend le VBlank, coupe l'affichage et efface VRAM, OAM et palettes des deux écrans. | sûr |
 | `void Title_InitVideo(void)` | `0x020e1e0c` | Configure les banques VRAM, les modes graphiques, les plans BG et les défilements de l'écran titre. | sûr |
 
 ### ov114
@@ -399,7 +399,7 @@ Choix de la sauvegarde, 2 fonctions.
 
 | Fonction | Adresse | Rôle | Fiabilité |
 | --- | --- | --- | --- |
-| `void SaveSelect_ClearVideoMemory(void)` | `0x020e1c50` | Attend le VBlank, met l'écran au noir et efface VRAM, OAM et palettes. | sûr |
+| `void SaveSelect_ClearVideo(void)` | `0x020e1c50` | Attend le VBlank, met l'écran au noir et efface VRAM, OAM et palettes. | sûr |
 | `void SaveSelect_InitVideo(void)` | `0x020e1d1c` | Configure les banques VRAM, modes graphiques, plans BG et défilements de l'écran de sauvegarde. | sûr |
 
 ### ov115
@@ -408,7 +408,7 @@ Options, 3 fonctions.
 
 | Fonction | Adresse | Rôle | Fiabilité |
 | --- | --- | --- | --- |
-| `void Option_ClearVideoMemory(void)` | `0x020e188c` | Attend le VBlank, met l'écran au noir et efface VRAM, OAM et palettes. | sûr |
+| `void Option_ClearVideo(void)` | `0x020e188c` | Attend le VBlank, met l'écran au noir et efface VRAM, OAM et palettes. | sûr |
 | `void Option_InitVideo(void)` | `0x020e1958` | Configure les banques VRAM, modes graphiques, plans BG et défilements de l'écran système. | sûr |
 | `void Option_CaptureScreenToObjVram(void)` | `0x020e3d08` | Déclenche une capture d'affichage et copie l'image en VRAM de sprites. | probable |
 
@@ -419,7 +419,7 @@ Résultats, 3 fonctions.
 | Fonction | Adresse | Rôle | Fiabilité |
 | --- | --- | --- | --- |
 | `void Result_ClearVideo(void)` | `0x020e16dc` | Écran noir (luminosité -16) sur les deux écrans, efface VRAM, OAM et palettes avant ou après l'écran de résultats. | sûr |
-| `void Result_SetupDisplay(void)` | `0x020e17a8` | Configure banques VRAM, modes graphiques, registres BG et défilements des deux écrans pour l'écran de résultats. | sûr |
+| `void Result_InitVideo(void)` | `0x020e17a8` | Configure banques VRAM, modes graphiques, registres BG et défilements des deux écrans pour l'écran de résultats. | sûr |
 | `void Result_CaptureScreenToObjVram(void)` | `0x020e2cac` | Lance une capture d'écran puis copie les images capturées de la VRAM LCDC vers la VRAM des sprites. | probable |
 
 ### ov117
@@ -429,7 +429,7 @@ Encyclopédie, 4 fonctions.
 | Fonction | Adresse | Rôle | Fiabilité |
 | --- | --- | --- | --- |
 | `void Memo_ClearVideo(void)` | `0x020e16fc` | Noircit les deux écrans puis efface VRAM, OAM et palettes. | sûr |
-| `void Memo_SetupDisplay(void)` | `0x020e17c8` | Configure banques VRAM, modes graphiques, plans BG et défilements pour l'encyclopédie. | sûr |
+| `void Memo_InitVideo(void)` | `0x020e17c8` | Configure banques VRAM, modes graphiques, plans BG et défilements pour l'encyclopédie. | sûr |
 | `void Memo_CaptureScreenToObjVram(void)` | `0x020e5ee0` | Capture l'écran puis copie le résultat de la VRAM LCDC vers la VRAM des sprites principaux. | probable |
 | `void Memo_SyncScreenRegisters(void)` | `0x020eb988` | Attend VBlank puis applique la permutation d'écrans et les décalages BG, sans dessiner. | sûr |
 
@@ -440,7 +440,7 @@ Histoire (chapitres), 2 fonctions.
 | Fonction | Adresse | Rôle | Fiabilité |
 | --- | --- | --- | --- |
 | `void Story_ClearVideo(void)` | `0x020e2c60` | Noircit les écrans puis efface VRAM, OAM et palettes. | sûr |
-| `void Story_SetupDisplay(void)` | `0x020e2d0c` | Configure banques VRAM, modes, plans BG et défilements de l'écran de chapitre. | sûr |
+| `void Story_InitVideo(void)` | `0x020e2d0c` | Configure banques VRAM, modes, plans BG et défilements de l'écran de chapitre. | sûr |
 
 ### ov119
 
@@ -449,7 +449,7 @@ Scènes de dialogue, 2 fonctions.
 | Fonction | Adresse | Rôle | Fiabilité |
 | --- | --- | --- | --- |
 | `void Event_ClearVideo(void)` | `0x020f15d4` | Noircit les écrans puis efface VRAM, OAM et palettes. | sûr |
-| `void Event_SetupDisplay(void)` | `0x020f1680` | Configure VRAM, plans BG (BG3 bitmap 8 bits) et palettes étendues pour les scènes. | sûr |
+| `void Event_InitVideo(void)` | `0x020f1680` | Configure VRAM, plans BG (BG3 bitmap 8 bits) et palettes étendues pour les scènes. | sûr |
 
 ### ov120
 
@@ -457,7 +457,7 @@ Combat libre, 4 fonctions.
 
 | Fonction | Adresse | Rôle | Fiabilité |
 | --- | --- | --- | --- |
-| `void FreeBattle_ResetVideo(void)` | `0x020e9d5c` | Réinitialise l'affichage : vide VRAM, OAM et palettes et met la luminosité à -16 (écran noir) avant d'ouvrir le menu. | probable |
+| `void FreeBattle_ClearVideo(void)` | `0x020e9d5c` | Réinitialise l'affichage : vide VRAM, OAM et palettes et met la luminosité à -16 (écran noir) avant d'ouvrir le menu. | probable |
 | `void FreeBattle_InitVideo(void)` | `0x020e9e28` | Configure les banques VRAM, le mode graphique et les registres des plans des deux écrans pour le menu de combat libre. | sûr |
 | `void FreeBattle_WaitFrames(s32 arg0)` | `0x020eb0e4` | Attend arg0 images en attendant les interruptions de rafraîchissement vertical. | sûr |
 | `void FreeBattle_SyncScreenRegs(void)` | `0x020f0ee0` | Au VBlank, applique l'échange d'écrans et les registres de défilement. | probable |
@@ -468,7 +468,7 @@ Salon sans fil, 5 fonctions.
 
 | Fonction | Adresse | Rôle | Fiabilité |
 | --- | --- | --- | --- |
-| `void Wireless_ResetVideo(void)` | `0x020e9be4` | Réinitialise l'affichage (VRAM, OAM, palettes, luminosité) avant le salon sans fil. | probable |
+| `void Wireless_ClearVideo(void)` | `0x020e9be4` | Réinitialise l'affichage (VRAM, OAM, palettes, luminosité) avant le salon sans fil. | probable |
 | `void Wireless_InitVideo(void)` | `0x020e9cb0` | Configure les banques VRAM et les plans des deux écrans pour le salon de combat sans fil. | sûr |
 | `void Wireless_WaitFrames(s32 arg0)` | `0x020ec610` | Attend le nombre d'images demandé en guettant chaque interruption de rafraîchissement vertical. | sûr |
 | `void Wireless_CaptureScreenToSprites(void)` | `0x020ee5cc` | Capture l'écran dans la VRAM OBJ (DISPCAPCNT 0x80300000) pour le réafficher en sprites. | probable |
@@ -480,7 +480,7 @@ Salon sans fil, 5 fonctions.
 
 | Fonction | Adresse | Rôle | Fiabilité |
 | --- | --- | --- | --- |
-| `void Wifi_ResetVideo(void)` | `0x020529c4` | Réinitialise l'affichage des deux écrans avant l'ouverture des menus Wi-Fi. | probable |
+| `void Wifi_ClearVideo(void)` | `0x020529c4` | Réinitialise l'affichage des deux écrans avant l'ouverture des menus Wi-Fi. | probable |
 | `void Wifi_InitVideo(void)` | `0x02052a90` | Configure les banques VRAM et les plans des deux écrans pour les menus Wi-Fi. | sûr |
 | `void Wifi_WaitFrames(s32 arg0)` | `0x02055684` | Attend le nombre d'images demandé en guettant chaque rafraîchissement vertical. | sûr |
 | `void Wifi_CaptureScreenToSprites(void)` | `0x02056dbc` | Capture l'écran dans la VRAM OBJ pour le réafficher en sprites. | probable |

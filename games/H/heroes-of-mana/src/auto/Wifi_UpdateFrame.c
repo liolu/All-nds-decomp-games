@@ -2,7 +2,7 @@
 
 M2C_UNK VBlankIntrWaitInGame();                      /* extern */
 M2C_UNK Wifi_SleepIfLidClosed();                      /* extern */
-M2C_UNK Wifi_AdvanceRandom();                      /* extern */
+M2C_UNK Wifi_StepRandom();                      /* extern */
 M2C_UNK Wifi_DrawMainScreenByMode();                      /* extern */
 M2C_UNK Wifi_DrawSubScreenByMode();                      /* extern */
 typedef struct {
@@ -23,7 +23,7 @@ void Wifi_UpdateFrame(void) {
     *(u32 *) (0x04000304 - 0x2E8) = 0x01FF0000 & (data_ov122_02065604.f.b << 24);
     *(u32 *) 0x04001018           = 0x01FF0000 & (data_ov122_02065604.f.b << 24);
     *(u32 *) 0x0400101C           = 0x01FF0000 & (data_ov122_02065604.f.b << 24);
-    Wifi_AdvanceRandom();
+    Wifi_StepRandom();
     Wifi_SleepIfLidClosed();
     Wifi_DrawMainScreenByMode();
     Wifi_DrawSubScreenByMode();

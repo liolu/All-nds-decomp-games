@@ -19,7 +19,7 @@ typedef struct {
     Flags fl;
 } Gm;
 
-void Sally_ResetOamBuffer(void);
+void Sally_ClearOamBuffer(void);
 void Sally_DrawLinkLevelIcon(s32);
 void Sally_DrawAnimCell(s32, s32, s32, s32);
 s32 Sally_IsButtonHighlighted(s32, s32);
@@ -27,10 +27,10 @@ s32 Sally_IsScrollArrowPressed(s32, s32);
 void Sally_DrawListEdgeStrip(s32, s32, s32);
 void Sally_DrawItemList(void);
 void Sally_DrawListScrollbar(void);
-void Sally_TransferMainOam(s32, s32);
+void Sally_CopyMainOam(s32, s32);
 void Sally_DrawUiMessage(s32, s32, s32, s32, s32, s32);
 void Sally_DrawItemTextGroup5(s32, s32, s32, s32, s32);
-void Sally_ClearTextTilemapRect(s32, s32, s32, s32, s32, s32);
+void Sally_ClearTextArea(s32, s32, s32, s32, s32, s32);
 void Sally_CaptureScreenToObjVram(s32);
 
 extern u8 data_ov112_020e7664[];
@@ -42,7 +42,7 @@ void Sally_DrawItemTabScreen(void) {
 
     data_ov112_020e7668.w0 = 0x200;
     data_ov112_020e7668.w8 = 0x320;
-    Sally_ResetOamBuffer();
+    Sally_ClearOamBuffer();
     Sally_DrawLinkLevelIcon(0);
     Sally_DrawAnimCell(0x50, 0x10, 0x7C, 1);
     if (data_ov112_020e7668.fl.a == 0) {
@@ -69,18 +69,18 @@ void Sally_DrawItemTabScreen(void) {
     }
     Sally_DrawItemList();
     Sally_DrawListScrollbar();
-    Sally_TransferMainOam(0, 0x400);
+    Sally_CopyMainOam(0, 0x400);
     if (data_ov112_020e7668.fl.b == 0) {
         return;
     }
     data_ov112_020e7668.fl.b = 0;
-    Sally_ClearTextTilemapRect(1, 2, 1, 2, 0, 0);
+    Sally_ClearTextArea(1, 2, 1, 2, 0, 0);
     Sally_DrawUiMessage(2, 2, data_ov112_020e7668.fl.d + 2, 0, 0, 0xA);
     v = *(s32 *) (data_ov112_020e7afc + 0xD48);
     if (v != 0 && v != 0xFFFF) {
         Sally_DrawItemTextGroup5(4, 0x15, v, 0, 0);
     } else {
-        Sally_ClearTextTilemapRect(4, 0x15, 0x1A, 2, 0, 0);
+        Sally_ClearTextArea(4, 0x15, 0x1A, 2, 0, 0);
     }
     Sally_CaptureScreenToObjVram(0);
 }

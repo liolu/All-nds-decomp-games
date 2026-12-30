@@ -10,7 +10,7 @@ M2C_UNK Event_DrawMainSprites();                      /* extern */
 M2C_UNK Event_DrawSubSprites();                      /* extern */
 M2C_UNK Event_UpdateMessageBox(M2C_UNK);               /* extern */
 M2C_UNK Event_UpdateScriptObjects();                      /* extern */
-M2C_UNK Event_UpdateAllPaletteEffects();                      /* extern */
+M2C_UNK Event_UpdateAllPaletteFades();                      /* extern */
 M2C_UNK Event_UpdateShakes();                      /* extern */
 u32 Event_UpdateBgScrolls();                          /* extern */
 extern M2C_UNK data_ov119_020f1e40;
@@ -51,7 +51,7 @@ u32 Event_UpdateFrame(void) {
         Event_UpdateScriptObjects();
         Event_UpdateMessageBox(0);
         Event_UpdateMessageBox(1);
-        Event_UpdateAllPaletteEffects();
+        Event_UpdateAllPaletteFades();
         Event_UpdateShakes();
         temp_r0 = Event_UpdateBgScrolls();
         var_r9 += 1;

@@ -48,7 +48,7 @@ void Wireless_DrawSprite(s32, s32, s32, s32);
 void Wireless_PushOamEntry(s32, u32, s32, s32, s32, s32, s32, s32);
 void MIi_CpuCopy16(void *, void *, s32);
 void Wireless_DrawSpriteNumber(s32, s32, s32, s32, s32, s32, s32);
-void Wireless_UploadMainOam(s32, s32);
+void Wireless_CopyMainOam(s32, s32);
 
 static inline void GetPos(const Ent *oam, u32 *x, s32 *y) {
     *x = (oam->w & 0x01ff0000) >> 16;
@@ -103,7 +103,7 @@ void Wireless_DrawSetupPage1(void) {
     Wireless_DrawSprite(0x40, 0xa9, 0x2a, 1);
     Wireless_DrawSprite(0xc0, 0x79, 0x2a, 1);
     Wireless_DrawSprite(0xc0, 0x91, 0x2a, 1);
-    Wireless_UploadMainOam(0, 0x400);
+    Wireless_CopyMainOam(0, 0x400);
     if (data_ov121_020f6d60.b25) {
         data_ov121_020f6d60.b25 = 0;
     }

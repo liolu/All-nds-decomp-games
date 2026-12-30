@@ -35,7 +35,7 @@ extern u8 *data_02038588;
 u16 Event_GetLabelOffset(s32, s32);
 void Event_RunCommands(s32);
 void Event_StreamCredits(void);
-void Event_UpdateAllPaletteEffects(void);
+void Event_UpdateAllPaletteFades(void);
 void VBlankIntrWaitInGame(void);
 void Event_UploadMainBgExtPalettes(void);
 void Event_StreamScrollingBg(s32, s32, s32);
@@ -73,7 +73,7 @@ void Event_UpdateScriptObjects(void) {
     }
     Event_StreamCredits();
     if (data_ov119_020edb88.flag != 0) {
-        Event_UpdateAllPaletteEffects();
+        Event_UpdateAllPaletteFades();
         VBlankIntrWaitInGame();
         Event_UploadMainBgExtPalettes();
         Event_StreamScrollingBg(0, data_ov119_020ecab8[5] + data_ov119_020eca80[5],

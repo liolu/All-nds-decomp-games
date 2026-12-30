@@ -12,7 +12,7 @@ src/auto/WorldMap_WaitFrames.c:
     complete
     .text       start:0x020e4920 end:0x020e4938
 
-src/auto/WorldMap_InitMessageStyle.c:
+src/auto/WorldMap_MakeTextKeyFlat.c:
     complete
     .text       start:0x020ea0a4 end:0x020ea0c0
 
@@ -24,7 +24,7 @@ src/auto/WorldMap_Op03_Skip3.c:
     complete
     .text       start:0x020e5f4c end:0x020e5f6c
 
-src/auto/WorldMap_InitCaptionStyle.c:
+src/auto/WorldMap_MakeTextKey.c:
     complete
     .text       start:0x020ea084 end:0x020ea0a4
 
@@ -56,15 +56,15 @@ src/auto/WorldMap_Op1E_CameraUnfollow.c:
     complete
     .text       start:0x020e69dc end:0x020e6a04
 
-src/auto/WorldMap_SeedRandom.c:
+src/auto/WorldMap_InitRandom.c:
     complete
     .text       start:0x020e488c end:0x020e48b8
 
-src/auto/WorldMap_FlushMainOam.c:
+src/auto/WorldMap_CopyMainOam.c:
     complete
     .text       start:0x020e525c end:0x020e5288
 
-src/auto/WorldMap_FlushSubOam.c:
+src/auto/WorldMap_CopySubOam.c:
     complete
     .text       start:0x020e5288 end:0x020e52b8
 
@@ -72,7 +72,7 @@ src/auto/WorldMap_Op30_PlaySound.c:
     complete
     .text       start:0x020e6bf4 end:0x020e6c24
 
-src/auto/WorldMap_CheckLidSleep.c:
+src/auto/WorldMap_SleepIfLidClosed.c:
     complete
     .text       start:0x020e4858 end:0x020e488c
 
@@ -112,7 +112,7 @@ src/auto/WorldMap_Op28_SetTextOffset.c:
     complete
     .text       start:0x020e8ea0 end:0x020e8eec
 
-src/auto/WorldMap_RandomRange.c:
+src/auto/WorldMap_GetRandom.c:
     complete
     .text       start:0x020e48d0 end:0x020e4920
 
@@ -204,7 +204,7 @@ src/auto/WorldMap_ResetAllFades.c:
     complete
     .text       start:0x020e978c end:0x020e9820
 
-src/auto/WorldMap_ResetScreens.c:
+src/auto/WorldMap_ClearVideo.c:
     complete
     .text       start:0x020eaf44 end:0x020eb010
 
@@ -780,7 +780,7 @@ src/auto/WorldMap_SetTexImageParam.c:
     complete
     .text       start:0x020e21d0 end:0x020e2284
 
-src/auto/WorldMap_HitTestTouchZones.c:
+src/auto/WorldMap_HitTestButtons.c:
     complete
     .text       start:0x020e56fc end:0x020e5780
 

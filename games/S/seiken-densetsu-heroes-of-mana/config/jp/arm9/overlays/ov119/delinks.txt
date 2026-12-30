@@ -7,7 +7,7 @@ src/auto/Event_StepRandom.c:
     complete
     .text       start:0x020e628c end:0x020e62a4
 
-src/auto/Event_InitTextStylePlain.c:
+src/auto/Event_MakeTextKeyFlat.c:
     complete
     .text       start:0x020e72d8 end:0x020e72f4
 
@@ -15,7 +15,7 @@ src/auto/Event_ResetShake.c:
     complete
     .text       start:0x020ec004 end:0x020ec020
 
-src/auto/Event_InitTextStyle.c:
+src/auto/Event_MakeTextKey.c:
     complete
     .text       start:0x020e72b8 end:0x020e72d8
 
@@ -55,11 +55,11 @@ src/auto/Event_InitRandom.c:
     complete
     .text       start:0x020e6260 end:0x020e628c
 
-src/auto/Event_CopyOamMain.c:
+src/auto/Event_CopyMainOam.c:
     complete
     .text       start:0x020e6bd4 end:0x020e6c00
 
-src/auto/Event_CopyOamSub.c:
+src/auto/Event_CopySubOam.c:
     complete
     .text       start:0x020e6c00 end:0x020e6c30
 
@@ -127,7 +127,7 @@ src/auto/Event_Cmd28_SetTextOffset.c:
     complete
     .text       start:0x020e9c0c end:0x020e9c58
 
-src/auto/Event_RandomBelow.c:
+src/auto/Event_GetRandom.c:
     complete
     .text       start:0x020e62a4 end:0x020e62f4
 
@@ -187,11 +187,11 @@ src/auto/Event_Cmd20_SetBackground.c:
     complete
     .text       start:0x020e9574 end:0x020e95e0
 
-src/auto/Event_ResetAllPaletteEffects.c:
+src/auto/Event_ResetAllPaletteFades.c:
     complete
     .text       start:0x020ebe38 end:0x020ebecc
 
-src/auto/Event_UpdateAllPaletteEffects.c:
+src/auto/Event_UpdateAllPaletteFades.c:
     complete
     .text       start:0x020ebecc end:0x020ebf60
 
@@ -560,7 +560,7 @@ src/auto/Event_AllocBuffers.c:
     complete
     .text       start:0x020e4d28 end:0x020e4e2c
 
-src/auto/Event_AddSubtractColor.c:
+src/auto/Event_AddSubColor555.c:
     complete
     .text       start:0x020ebab0 end:0x020ebcd8
 
@@ -576,7 +576,7 @@ src/auto/Event_ReadOperandValue.c:
     complete
     .text       start:0x020e8bfc end:0x020e8c38
 
-src/auto/Event_IsScreenTapped.c:
+src/auto/Event_IsScreenTouched.c:
     complete
     .text       start:0x020e6b18 end:0x020e6b58
 
@@ -596,7 +596,7 @@ src/auto/Event_Cmd18_SinVar.c:
     complete
     .text       start:0x020e93c0 end:0x020e9418
 
-src/auto/Event_ResetPaletteEffect.c:
+src/auto/Event_ResetPaletteFade.c:
     complete
     .text       start:0x020ebde8 end:0x020ebe38
 
@@ -656,7 +656,7 @@ src/auto/Event_Cmd2D_Music.c:
     complete
     .text       start:0x020ea7d0 end:0x020ea8b0
 
-src/auto/Event_UpdatePaletteEffect.c:
+src/auto/Event_UpdatePaletteFade.c:
     complete
     .text       start:0x020ebcd8 end:0x020ebde8
 
@@ -668,7 +668,7 @@ src/auto/Event_LoadPortrait.c:
     complete
     .text       start:0x020e5da8 end:0x020e6138
 
-src/auto/Event_LoadScriptFile.c:
+src/auto/Event_LoadEventScript.c:
     complete
     .text       start:0x020e6138 end:0x020e622c
 
@@ -680,7 +680,7 @@ src/auto/Event_Cmd4B_PrepareCredits.c:
     complete
     .text       start:0x020eb2c4 end:0x020eb35c
 
-src/auto/Event_LerpColor.c:
+src/auto/Event_LerpColor555.c:
     complete
     .text       start:0x020eb954 end:0x020ebab0
 
@@ -756,7 +756,7 @@ src/auto/Event_InitMessageBox.c:
     complete
     .text       start:0x020e77a8 end:0x020e78f4
 
-src/auto/Event_SetupDisplay.c:
+src/auto/Event_InitVideo.c:
     complete
     .text       start:0x020ec2ac end:0x020ec618
 

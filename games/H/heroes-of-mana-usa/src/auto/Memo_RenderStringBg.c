@@ -30,7 +30,7 @@ u16 *G2_GetBG2ScrPtr(void);
 u8 *G2_GetBG2CharPtr(void);
 u16 *G2S_GetBG2ScrPtr(void);
 u8 *G2S_GetBG2CharPtr(void);
-void Memo_BuildTextObjChars(u8 *, u8 *, s32, Res *);
+void Memo_BuildTextTiles(u8 *, u8 *, s32, Res *);
 u8 *GetFilePosForSkana(s32, s32, s32 *);
 u8 *ReadOneString(u8 *, s32, s32 *);
 void Memo_FillTextArea(s32, s32, s32, s32, s32, s32);
@@ -81,7 +81,7 @@ s32 Memo_RenderStringBg(s32 a, s32 b, s32 c, s32 d, s32 mode, s32 flags, s32 e, 
         chr = (u8 *) scr - 0x8000;
     }
     p = ReadOneString(GetFilePosForSkana(a, e, &sp8), d, &len);
-    Memo_BuildTextObjChars(p, p + len, 2, &res);
+    Memo_BuildTextTiles(p, p + len, 2, &res);
     OS_FreeToHeap(0, -1, p);
     if (side == 0) {
         base                  = data_ov117_020f23c0.a;

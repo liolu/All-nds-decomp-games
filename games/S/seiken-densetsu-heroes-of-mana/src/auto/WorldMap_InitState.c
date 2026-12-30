@@ -102,7 +102,7 @@ extern S data_ov111_020e74f4[];
 void WorldMap_ResetAllFades(void);
 void WorldMap_UpdateCamera(void);
 void MIi_CpuClear16(s32, void *, s32);
-s16 WorldMap_RandomRange(s32);
+s16 WorldMap_GetRandom(s32);
 
 void WorldMap_InitState(void) {
     s32 i;
@@ -162,7 +162,7 @@ void WorldMap_InitState(void) {
     for (i = 0; i < 32; i++) {
         MIi_CpuClear16(0, p, 0x40);
         data_ov111_020e7b98[i].x38 = 0x1000;
-        data_ov111_020e7b98[i].h20 = WorldMap_RandomRange(0x8000);
+        data_ov111_020e7b98[i].h20 = WorldMap_GetRandom(0x8000);
         data_ov111_020e7b98[i].x1c = 0;
         p->x2c.b0                  = 0;
         p++;

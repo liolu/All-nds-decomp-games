@@ -24,7 +24,7 @@ typedef struct {
 } Lo8;
 
 void MIi_CpuCopy16(void *, void *, u32);
-void Memo_CopyOamSub(s32, s32);
+void Memo_CopySubOam(s32, s32);
 void Memo_ClearOam();
 void Memo_DrawAnimSprite(s32, s32, s32, s32);
 s32 Memo_IsButtonActive(s32);
@@ -54,7 +54,7 @@ void Memo_DrawMissionInfoPage(void) {
     Memo_DrawScrollbar(data_ov117_020f0ecc);
     MIi_CpuCopy16(data_ov117_020f27d4, data_ov117_020f23d4 + data_ov117_020f23c0.fl.idx * 8, 0x80);
     data_ov117_020f2e70.lo = data_ov117_020f2e70.lo + 0x10;
-    Memo_CopyOamSub(0, 0x400);
+    Memo_CopySubOam(0, 0x400);
     if (data_ov117_020f23c0.fl.b != 0) {
         data_ov117_020f23c0.fl.b = 0;
     }

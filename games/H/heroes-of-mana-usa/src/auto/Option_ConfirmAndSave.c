@@ -36,7 +36,7 @@ void MIi_CpuCopy16(void *, void *, s32);
 void Option_DrawMessage(s32, s32, s32, s32, s32, s32);
 void Option_SetBgPriorities(s32, s32, s32, s32, s32);
 s32 Option_AskYesNo(void);
-void Option_ClearTextTilemapRect(s32, s32, s32, s32, s32, s32);
+void Option_ClearTextArea(s32, s32, s32, s32, s32, s32);
 s32 Option_WriteSaveSlot(s32);
 void Option_ShowSaveErrorForever(void);
 s32 Option_ScanSaveSlots(void);
@@ -70,7 +70,7 @@ s32 Option_ConfirmAndSave(s32 a0, s32 a1) {
     *(vu32 *) 0x4000000 = (*(vu32 *) 0x4000000 & ~0xe000) | 0x2000;
     ret                 = Option_AskYesNo();
     if (ret != 0) {
-        Option_ClearTextTilemapRect(2, 9, 0x1c, 4, 1, 2);
+        Option_ClearTextArea(2, 9, 0x1c, 4, 1, 2);
         Option_DrawMessage(9, 9, 9, 1, 2, 0);
         if (Option_WriteSaveSlot(a0) == 0) {
             Option_ShowSaveErrorForever();

@@ -31,12 +31,12 @@ typedef struct {
     u32 wc;
 } Card;
 
-void SaveSelect_ResetOamBuffer(void);
+void SaveSelect_ClearOamBuffer(void);
 s32 SaveSelect_IsButtonPressed(s32);
 void SaveSelect_DrawAnimCell(s32, s32, s32, s32);
-void SaveSelect_DrawPlayTime(s32, s32, s32, s32, s32);
+void SaveSelect_DrawTimeHms(s32, s32, s32, s32, s32);
 void SaveSelect_PushOam(s32, s32, s32, s32, s32, s32, s32, s32);
-void SaveSelect_TransferMainOam(s32, s32);
+void SaveSelect_CopyMainOam(s32, s32);
 void SaveSelect_DrawMessage(s32, s32, s32, s32, s32, s32);
 void SaveSelect_DrawScenarioNameBg(s32, s32, s32, s32, s32, s32);
 
@@ -76,7 +76,7 @@ void SaveSelect_DrawSlotList(void) {
 
     data_ov114_020e6148.w0 = 1;
     data_ov114_020e6148.w8 = 1;
-    SaveSelect_ResetOamBuffer();
+    SaveSelect_ClearOamBuffer();
     SaveSelect_DrawAnimCell(0xd3, 0x14, SaveSelect_IsButtonPressed(3) + 0x19, 0);
     if (data_ov114_020e6148.b8 == 0) {
         SaveSelect_DrawAnimCell(0xf0, 0x10, 0x1b, 0);
@@ -95,8 +95,8 @@ void SaveSelect_DrawSlotList(void) {
     }
     for (i = 0; i < 3; i++) {
         if (data_ov114_020e610c[i] != -1) {
-            SaveSelect_DrawPlayTime(0x28, i * 0x30 + 0x40, data_ov114_020e6118[i].c0, data_ov114_020e6118[i].c8,
-                                    data_ov114_020e6118[i].c16);
+            SaveSelect_DrawTimeHms(0x28, i * 0x30 + 0x40, data_ov114_020e6118[i].c0, data_ov114_020e6118[i].c8,
+                                   data_ov114_020e6118[i].c16);
             if (data_ov114_020e6118[i].b27 != 0) {
                 SaveSelect_DrawAnimCell(0xc4, i * 0x30 + 0x36, 0x32, 1);
             }
@@ -112,7 +112,7 @@ void SaveSelect_DrawSlotList(void) {
             }
         }
     }
-    SaveSelect_TransferMainOam(0, 0x400);
+    SaveSelect_CopyMainOam(0, 0x400);
     if (data_ov114_020e6148.b9 != 0) {
         data_ov114_020e6148.b9 = 0;
         SaveSelect_DrawMessage(3, 2, 4, 0, 0, 0x1c);

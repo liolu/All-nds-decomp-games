@@ -69,7 +69,7 @@ extern Ent data_ov121_020f5f78[];
 extern s16 data_ov121_020f5984[];
 extern s16 data_ov121_020f59a4[];
 extern void Wireless_DrawLinkLevelIcon(void);
-extern void Wireless_UploadSubOam(s32, s32);
+extern void Wireless_CopySubOam(s32, s32);
 extern void Wireless_DrawSpriteNumber(s32, s32, s32, s32, s32, s32, s32);
 
 void Wireless_DrawVersusInfoSubScreen(void) {
@@ -171,5 +171,5 @@ void Wireless_DrawVersusInfoSubScreen(void) {
             Wireless_DrawSprite(data_ov121_020f59a4[px], data_ov121_020f59a4[px + 1], 0x2B, 1);
         }
     }
-    Wireless_UploadSubOam(0, 0x400);
+    Wireless_CopySubOam(0, 0x400);
 }

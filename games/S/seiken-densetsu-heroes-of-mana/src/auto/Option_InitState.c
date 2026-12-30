@@ -41,7 +41,7 @@ typedef struct {
     W98 w98;
     W9C w9c;
 } G;
-void Option_InitScrollbarState(void *);
+void Option_ResetScrollbar(void *);
 s32 CheckSavePossible(void);
 s32 Option_DrawMessageSprites(s32, s32, s32, s32, s32, void *);
 void Option_EnterPage(void);
@@ -57,7 +57,7 @@ void Option_InitState(void) {
     u32 t;
     u32 *p;
     u32 v;
-    Option_InitScrollbarState(data_ov115_020e3de8);
+    Option_ResetScrollbar(data_ov115_020e3de8);
     data_ov115_020e3de0.w10.lo  = 0x34;
     data_ov115_020e3de0.w9c.b16 = 0;
     data_ov115_020e3de0.w9c.b17 = 1;

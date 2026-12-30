@@ -1526,7 +1526,7 @@ src/auto/AOSS_NotifyStatus.c 1.2/sp2p3 -thumb
 src/auto/WifiSetup_FormatMacAddress.c 1.2/sp2p3 -thumb
 src/auto/WifiSetupLink_Close.c 1.2/sp2p3 -thumb
 src/auto/NNS_SndHeapClear.c 1.2/sp3
-src/auto/Sally_ResetOamBuffer.c 2.0/sp1p5 -O4,s
+src/auto/Sally_ClearOamBuffer.c 2.0/sp1p5 -O4,s
 src/auto/Event_FreeBuffers.c 2.0/sp1p5 -O4,s
 src/auto/Event_ClearOam.c 2.0/sp1p5 -O4,s
 src/auto/FreeBattle_ClearOamBuffer.c 2.0/sp1p5 -O4,s
@@ -2594,7 +2594,7 @@ src/auto/FadeOutScreenByCount.c 2.0/sp1p5 -profile
 src/auto/Logic_separateForBtl.c 2.0/sp1p5 -profile
 src/auto/Logic_separateForObstacle.c 2.0/sp1p5 -profile
 src/auto/FadeOutScreenByCountWithX2X.c 2.0/sp1p5 -profile
-src/auto/func_02025e10.c 2.0/sp1p5 -O2,p
+src/msl/printf_3.c 2.0/sp1p5 -O2,p
 src/auto/LoadSingleWave.c 1.2/sp3
 src/auto/DGT_Hash2CalcHmac.c 1.2/sp2p3
 src/auto/_Z20FindExceptionHandlerP12ThrowContextP13ExceptionInfoPl.c 1.2/sp3
@@ -2952,7 +2952,7 @@ src/auto/PutOnItem.c 2.0/sp1p5 -profile
 src/auto/SetScreenRGB_AengineChangePower.c 2.0/sp1p5 -profile
 src/auto/WorldMap_Op37_FadeInActor.c 1.2/sp3
 src/auto/WorldMap_AllocBuffers.c 2.0/sp1p5 -O2,p
-src/auto/Memo_HitTestButton.c 2.0/sp1p5 -O2,p
+src/auto/Memo_HitTestButtons.c 2.0/sp1p5 -O2,p
 src/auto/Memo_CaptureScreenToObjVram.c 1.2/sp3 -O1
 src/auto/SOCL_CloseAll.c 1.2/sp2p3
 src/auto/SOCLi_ExecEnableSslCommand.c 1.2/sp2p3
@@ -3105,7 +3105,7 @@ src/auto/WifiSetupMethodMenu_Init.c 2.0/sp1p5
 src/auto/DWCi_MOV_MBP_StartDownloadAll.c 1.2/sp3 -flag no-opt_propagation
 src/auto/WifiSetupRequest_SendNextChunk.c 2.0/sp1p5
 src/auto/rectCutModel.c 2.0/sp1p5 -profile
-src/auto/WorldMap_HitTestTouchZones.c 2.0/sp1p5
+src/auto/WorldMap_HitTestButtons.c 2.0/sp1p5
 src/auto/process_icmp_reply.c 1.2/sp2p3
 src/auto/CPSi_rc4_init.c 1.2/sp2p3
 src/auto/GetNowUnitKazuByUnitType.c 2.0/sp1p5 -profile
@@ -3115,7 +3115,7 @@ src/auto/GetUnitTypeByNo.c 2.0/sp1p5 -profile
 src/auto/AxisSource_ResolveBasis.cpp 2.0/sp1p5
 src/auto/SaveSelect_ReadSlotHeaders.c 2.0/sp1p5
 src/auto/Option_ReadSlotHeaders.c 2.0/sp1p5
-src/auto/Wifi_ScanSaveSlots.c 2.0/sp1p5
+src/auto/Wifi_ReadSlotHeaders.c 2.0/sp1p5
 src/auto/dhcp_setcommon.c 1.2/sp2p3
 src/auto/rcv_certificate.c 1.2/sp3 -O2,p
 src/auto/WifiSetup_MD5Decode.c 1.2/sp3 -thumb
@@ -3150,7 +3150,7 @@ src/auto/Sally_DrawListEdgeStrip.c 2.0/sp1p5 -flag no-opt_strength_reduction
 src/auto/Option_DrawListEdgeStrip.c 2.0/sp1p5 -flag no-opt_strength_reduction
 src/auto/NNS_G2dMapScrToCharText.c 1.2/sp3
 src/auto/DeleteHelpInShip.c 2.0/sp1p5 -profile
-src/auto/SaveSelect_ClearTextTilemapRect.c 2.0/sp1p5
+src/auto/SaveSelect_ClearTextArea.c 2.0/sp1p5
 src/auto/NNSi_G2dFontGetTextRect.c 1.2/sp3
 src/auto/WifiSetupTask_SystemInit.c 1.2/sp3
 src/auto/SetATTACK_RagTime.c 2.0/sp1p5 -profile
@@ -3256,14 +3256,14 @@ src/auto/Sally_ScrollSkillListStep.c 2.0/sp1p5
 src/auto/Sally_BuildHeroSkillList.c 2.0/sp1p5
 src/auto/SaveSelect_DrawDetailScreen.c 2.0/sp1p5
 src/auto/Option_DragScrollbar.c 2.0/sp1p5 -O2,p
-src/auto/Option_RenderStringTiles.c 2.0/sp1p5
+src/auto/Option_BuildTextTiles.c 2.0/sp1p5
 src/auto/Result_ComputeRanksAndRewards.c 2.0/sp1p5
 src/auto/Result_SwitchPage.c 2.0/sp1p5
-src/auto/Result_BuildTextObjChars.c 2.0/sp1p5
+src/auto/Result_BuildTextTiles.c 2.0/sp1p5
 src/auto/Memo_BuildTopicList.c 2.0/sp1p5
-src/auto/Memo_BuildTextObjChars.c 2.0/sp1p5
+src/auto/Memo_BuildTextTiles.c 2.0/sp1p5
 src/auto/Story_FillTextArea.c 2.0/sp1p5 -flag no-opt_rebuildconditionals
-src/auto/Story_BuildTextObjChars.c 2.0/sp1p5
+src/auto/Story_BuildTextTiles.c 2.0/sp1p5
 src/auto/Event_ScrollTextUp.c 2.0/sp1p5
 src/auto/Event_UpdateMessageBox.c 2.0/sp1p5
 src/auto/Event_Cmd2C_ScrollBackground.c 2.0/sp1p5
@@ -3311,9 +3311,9 @@ src/auto/DWCi_MOV_WH_StateInMeasureChannel.c 1.2/sp3
 src/auto/AikyoEffect_IsBlocking.c 1.2/sp4
 src/auto/NNS_FndInsertListObject.c 1.2/sp3
 src/auto/UnitLogicB_Think02_PlayerGatherer.c 2.0/sp1p5
-src/auto/Title_ClearTextTilemapRect.c 2.0/sp1p5
-src/auto/Title_RenderStringTiles.c 2.0/sp1p5
-src/auto/SaveSelect_RenderStringTiles.c 2.0/sp1p5
+src/auto/Title_ClearTextArea.c 2.0/sp1p5
+src/auto/Title_BuildTextTiles.c 2.0/sp1p5
+src/auto/SaveSelect_BuildTextTiles.c 2.0/sp1p5
 src/auto/Wireless_LoadPreviewAnim.c 2.0/sp1p5
 src/auto/DWCi_DeleteHostByIndex.c 1.2/sp3
 src/auto/WLLA_ResumeCommand.c 1.2/base -thumb
@@ -3348,10 +3348,10 @@ src/auto/Sally_FindNationUnitForListSlot.c 2.0/sp1p5
 src/auto/Sally_CalcUnitStat2.c 2.0/sp1p5
 src/auto/Sally_CalcUnitStat4.c 2.0/sp1p5
 src/auto/Title_InitVideo.c 2.0/sp1p5
-src/auto/SaveSelect_DrawSkanaTextToObj.c 2.0/sp1p5
+src/auto/SaveSelect_DrawObjText.c 2.0/sp1p5
 src/auto/SaveSelect_IsButtonPressed.c 2.0/sp1p5
 src/auto/Option_ShowMessagePopup.c 2.0/sp1p5
-src/auto/Result_HitTestButton.c 2.0/sp1p5
+src/auto/Result_HitTestButtons.c 2.0/sp1p5
 src/auto/Memo_AddBarSprites.c 2.0/sp1p5 -flag no-opt_strength_reduction
 src/auto/Event_Cmd2A_ShakePortraits.c 2.0/sp1p5
 src/auto/FreeBattle_RunMenuLoop.c 2.0/sp1p5
@@ -3461,7 +3461,7 @@ src/auto/NoAnimeTexToVram.c 2.0/sp1p5 -profile
 src/auto/NNSi_SndPlayerMain.c 1.2/sp3
 src/auto/GetFilePosForSkana.c 2.0/sp1p5 -profile
 src/auto/Memo_DrawNumberBg.c 2.0/sp1p5
-src/auto/FreeBattle_DrawBgNumber.c 2.0/sp1p5
+src/auto/FreeBattle_DrawNumberBg.c 2.0/sp1p5
 src/auto/DWCi_Base64Decode.c 1.2/sp3
 src/auto/DWCi_QR2Startup.c 1.2/sp3
 src/auto/WifiSetupUsbScan_Init.c 1.2/sp3
@@ -3486,7 +3486,7 @@ src/auto/SetObjsOnOff.c 2.0/sp1p5 -profile
 src/auto/AOSS_DecodePacket.c 1.2/sp2p3 -thumb
 src/auto/AOSS_AstsSetInitRes.c 1.2/sp2p3 -thumb
 src/auto/WorldMap_RenderStringToObj.c 2.0/sp1p5
-src/auto/Sally_DrawSkanaTextToObj.c 2.0/sp1p5
+src/auto/Sally_DrawObjText.c 2.0/sp1p5
 src/auto/Event_RenderStringObj.c 2.0/sp1p5
 src/auto/Wireless_DrawPlayerName.c 2.0/sp1p5
 src/auto/Wifi_DrawList5Row.c 2.0/sp1p5
@@ -3517,13 +3517,13 @@ src/auto/setOneAooByUD_ST.c 2.0/sp1p5 -profile
 src/auto/SaveSelect_DragSummaryScrollbar.c 2.0/sp1p5 -O2,p
 src/auto/Option_InitVideo.c 2.0/sp1p5
 src/auto/Result_DragScrollbar.c 2.0/sp1p5 -O2,p
-src/auto/Memo_SetupDisplay.c 2.0/sp1p5
-src/auto/Story_SetupDisplay.c 2.0/sp1p5
+src/auto/Memo_InitVideo.c 2.0/sp1p5
+src/auto/Story_InitVideo.c 2.0/sp1p5
 src/auto/FreeBattle_InitVideo.c 2.0/sp1p5
 src/auto/AddMap_Objects.c 2.0/sp1p5 -profile
 src/auto/PutNikoCyanIcon.c 2.0/sp1p5 -flag no-opt_strength_reduction -profile
 src/auto/SortieCheckFromShip.c 2.0/sp1p5 -profile
-src/auto/Result_SetupDisplay.c 2.0/sp1p5
+src/auto/Result_InitVideo.c 2.0/sp1p5
 src/auto/Result_TouchLoop.c 2.0/sp1p5
 src/auto/Wifi_CopyRankingPageEntries.c 2.0/sp1p5
 src/auto/WifiSetup_PickSetupAccessPoint.c 1.2/sp2p3 -thumb
@@ -3630,9 +3630,9 @@ src/auto/ChangeDireOneByOne.c 2.0/sp1p5 -profile
 src/auto/Memo_BuildMissionList.c 2.0/sp1p5
 src/auto/checkPoint.c 2.0/sp1p5 -profile
 src/auto/WorldMap_LoadSceneActors.c 2.0/sp1p5
-src/auto/SaveSelect_DrawSkanaTextToBg.c 2.0/sp1p5
+src/auto/SaveSelect_DrawBgText.c 2.0/sp1p5
 src/auto/DWCi_Acc_SetUserId.c 1.2/sp3 -flag no-opt_propagation
-src/auto/Sally_DrawSkanaTextToBg.c 2.0/sp1p5
+src/auto/Sally_DrawBgText.c 2.0/sp1p5
 src/auto/Sally_DragSkillScrollbar.c 2.0/sp1p5
 src/auto/WifiSetup_BuildPacket.c 1.2/sp2p3 -thumb
 src/auto/MoveChangeLookPos.c 2.0/sp1p5 -profile
@@ -3675,7 +3675,7 @@ src/auto/WcmCountLeadingZero.c 2.0/sp1p5
 src/auto/MSL_DestroyArrayRange.cpp 2.0/sp1p5 -Cpp_exceptions on
 src/auto/MSL_DestroyArray.cpp 2.0/sp1p5 -Cpp_exceptions on
 src/auto/__cxa_vec_cleanup.cpp 2.0/sp1p5 -Cpp_exceptions on
-src/auto/Option_DrawSkanaTextToObj.c 2.0/sp1p5
+src/auto/Option_DrawObjText.c 2.0/sp1p5
 src/auto/Result_DrawNumberBg.c 2.0/sp1p5
 src/auto/GetShisetuNoWithGodBeast.c 2.0/sp1p5 -profile
 src/auto/OnStartFly.c 2.0/sp1p5 -flag no-opt_propagation -profile
@@ -3683,7 +3683,7 @@ src/auto/PutSelUnitKazuIcon.c 2.0/sp1p5 -profile
 src/auto/Set3DireWazaworkBoth.c 2.0/sp1p5 -profile
 src/auto/MSL_OperatorNewArray.cpp 2.0/sp1p5 -Cpp_exceptions on
 src/auto/Units_RecalcEquipStats.c 2.0/sp1p5
-src/auto/Event_SetupDisplay.c 2.0/sp1p5 -flag no-opt_dead_assignments
+src/auto/Event_InitVideo.c 2.0/sp1p5 -flag no-opt_dead_assignments
 src/auto/qr_build_partial_query_reply.c 1.2/sp3
 src/auto/QEStartQuery.c 1.2/sp3
 src/auto/AOSS_GetWPAData.c 1.2/base -thumb
@@ -3952,8 +3952,8 @@ src/auto/_fsub.c 2.0/sp1p5
 src/auto/_ll_mod.c 2.0/sp1p5
 src/auto/_ll_udiv.c 2.0/sp1p5
 src/auto/_u32_div_f.c 2.0/sp1p5
-src/auto/Div.c 2.0/sp1p5 -thumb
-src/auto/Mod.c 2.0/sp1p5 -thumb
+src/auto/SVC_Div.c 2.0/sp1p5 -thumb
+src/auto/SVC_Mod.c 2.0/sp1p5 -thumb
 src/auto/Halt.c 2.0/sp1p5 -thumb
 src/auto/SVC_Sqrt.c 2.0/sp1p5 -thumb
 src/auto/IntrWait.c 2.0/sp1p5 -thumb

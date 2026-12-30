@@ -34,7 +34,7 @@ typedef struct {
 extern Ent data_ov119_020ecc48[];
 extern Sys data_ov119_020ece78;
 void Event_StepMessageText(s32);
-s32 Event_IsScreenTapped(void);
+s32 Event_IsScreenTouched(void);
 
 static inline u16 PadTrg(void) {
     return ((*(volatile u16 *) 0x4000130 | *(volatile u16 *) 0x27FFFA8) ^ 0x2FFF) & 0x2FFF;
@@ -55,7 +55,7 @@ void Event_UpdateMessageBox(s32 idx) {
         if (e->f.b1 || e->f.b2 || e->f.b3 || e->f.b5 || e->f.b13) {
             return;
         }
-        if (Event_IsScreenTapped() != 0) {
+        if (Event_IsScreenTouched() != 0) {
             return;
         }
         if (data_ov119_020ece78.f.b18) {

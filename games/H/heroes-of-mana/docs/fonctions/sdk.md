@@ -421,7 +421,7 @@ Module principal, 812 fonctions.
 | `void OS_DisableInterrupts_IrqAndFiq(void)` | `0x0200fac4` | Fonction de bibliothèque : système et fils. | sûr, bibliothèque |
 | `void OS_RestoreInterrupts_IrqAndFiq(void)` | `0x0200fad8` | Fonction de bibliothèque : système et fils. | sûr, bibliothèque |
 | `void OS_GetProcMode(void)` | `0x0200faf0` | Fonction de bibliothèque : système et fils. | sûr, bibliothèque |
-| `inline void OS_SpinWait(u32 param1)` | `0x0200fafc` | Fonction de bibliothèque : système et fils. | sûr, bibliothèque |
+| `void OS_SpinWait(register u32 count)` | `0x0200fafc` | Fonction de bibliothèque : système et fils. | sûr, bibliothèque |
 | `void OS_WaitVBlankIntr(void)` | `0x0200fb08` | Fonction de bibliothèque : système et fils. | sûr, bibliothèque |
 | `void OS_InitReset(void)` | `0x0200fb2c` | Fonction de bibliothèque : système et fils. | sûr, bibliothèque |
 | `void OSi_CommonCallback(s32 arg0, s32 arg1)` | `0x0200fb80` | Fonction de bibliothèque : système et fils. | sûr, bibliothèque |

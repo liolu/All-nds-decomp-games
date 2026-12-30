@@ -37,13 +37,13 @@ typedef struct {
     u32 wc;
 } Card;
 
-void Option_ResetOamBuffer(void);
+void Option_ClearOamBuffer(void);
 void Option_DrawPageHeader(void);
 void Option_DrawAnimCell(s32, s32, s32, s32);
 u32 Option_IsButtonPressed(u32);
-void Option_DrawPlayTime(s32, s32, s32, s32, s32);
+void Option_DrawTimeHms(s32, s32, s32, s32, s32);
 void Option_PushOam(s32, s32, s32, s32, s32, s32, s32, s32);
-void Option_TransferMainOam(s32, s32);
+void Option_CopyMainOam(s32, s32);
 void Option_DrawSaveSlotTexts(s32);
 
 extern D1 data_ov115_020e9160;
@@ -81,7 +81,7 @@ void Option_DrawSaveSlotPage(void) {
     s32 py;
 
     data_ov115_020e9160.w8 = 1;
-    Option_ResetOamBuffer();
+    Option_ClearOamBuffer();
     Option_DrawPageHeader();
     if (data_ov115_020e9160.b16 == 0) {
         Option_DrawAnimCell(0xf0, 0x10, 0x11, 0);
@@ -108,8 +108,8 @@ void Option_DrawSaveSlotPage(void) {
     }
     for (i = 0; i < 3; i++) {
         if (data_ov115_020e99e4[i] != -1) {
-            Option_DrawPlayTime(0x28, i * 0x30 + 0x40, data_ov115_020e9a04[i].c0, data_ov115_020e9a04[i].c8,
-                                data_ov115_020e9a04[i].c16);
+            Option_DrawTimeHms(0x28, i * 0x30 + 0x40, data_ov115_020e9a04[i].c0, data_ov115_020e9a04[i].c8,
+                               data_ov115_020e9a04[i].c16);
             if (data_ov115_020e9a04[i].b27 != 0) {
                 Option_DrawAnimCell(0xc4, i * 0x30 + 0x36, 0x52, 1);
             }
@@ -122,7 +122,7 @@ void Option_DrawSaveSlotPage(void) {
             }
         }
     }
-    Option_TransferMainOam(0, 0x400);
+    Option_CopyMainOam(0, 0x400);
     if (data_ov115_020e9160.b17 != 0) {
         data_ov115_020e9160.b17 = 0;
         Option_DrawSaveSlotTexts(0);

@@ -66,7 +66,7 @@ void Result_AddOamEntry(s32, s32, s32, s32, s32, s32, s32, s32);
 void MIi_CpuCopy16(const void *, void *, u32);
 void Result_DrawAnimSpriteAt(s32, s32, s32, s32, s32);
 void Result_DrawNumberSprites(u32, s32, s32, s32, s32, s32, s32);
-void Result_CopyOamMain(s32, s32);
+void Result_CopyMainOam(s32, s32);
 void Result_DrawRewardTexts(s32);
 
 extern Gm data_ov116_020e7188;
@@ -165,7 +165,7 @@ void Result_DrawRewardPage(void) {
     Result_DrawAnimSpriteAt(0x3c, 0x70, data_ov116_020e6394[data_ov116_020e7168.b7], 1, data_ov116_020e7188.fa0);
     Result_DrawNumberSprites(data_ov116_020e7168.ha, 0x44, 0xb0, 4, 1, 1, 0x19);
     Result_DrawAnimSprite(0x64, 0xb0, 0x23, 1);
-    Result_CopyOamMain(0, 0x400);
+    Result_CopyMainOam(0, 0x400);
     if (data_ov116_020e7188.b17) {
         data_ov116_020e7188.b17 = 0;
         Result_DrawRewardTexts(0);

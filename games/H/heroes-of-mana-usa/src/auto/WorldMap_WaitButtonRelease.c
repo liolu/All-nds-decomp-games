@@ -3,7 +3,7 @@
 extern void WorldMap_FrameStep(void);
 extern void TP_RequestSamplingAsync(void);
 extern s32 TP_WaitCalibratedResult(void *);
-extern void *WorldMap_HitTestTouchZones(u16, u16, s32, s32, u32);
+extern void *WorldMap_HitTestButtons(u16, u16, s32, s32, u32);
 
 typedef struct {
     u8 pad[0x410];
@@ -29,7 +29,7 @@ loop:
         TP_RequestSamplingAsync();
     } while (TP_WaitCalibratedResult(&tp) != 0);
     if (tp.touch == 1) {
-        if (tp.valid == 0 && WorldMap_HitTestTouchZones(tp.x, tp.y, 0, 0x10, data_ov111_020ec654.b) != arg0) {
+        if (tp.valid == 0 && WorldMap_HitTestButtons(tp.x, tp.y, 0, 0x10, data_ov111_020ec654.b) != arg0) {
             return 0;
         }
         goto loop;

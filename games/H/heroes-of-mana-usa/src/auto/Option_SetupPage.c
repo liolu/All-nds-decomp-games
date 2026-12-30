@@ -84,7 +84,7 @@ extern void Option_RedrawEventRowNames(s32, s32, s32);
 extern s32 Option_DrawMessageSprites(s32, s32, s32, s32, s32, void *);
 extern void Option_DrawMainByPage(void);
 extern void Option_DrawSubByPage(void);
-extern void Option_InitScrollbarState(void *);
+extern void Option_ResetScrollbar(void *);
 extern s32 Option_DrawScenarioSummary(s32, s32, s32, s32, s32, s32);
 extern void Option_LoadScenarioPicture(s32);
 extern void Option_DrawScenarioNameSprites(s32, s32, s32, s32, s32);
@@ -127,7 +127,7 @@ void Option_SetupPage(s32 arg0) {
             if (idx == 0x34 || data_ov115_020e99c4[idx] == r4 - 1) {
                 data_ov115_020e8d04.b4 = 0;
             } else {
-                Option_InitScrollbarState(data_ov115_020e8d08);
+                Option_ResetScrollbar(data_ov115_020e8d08);
                 data_ov115_020e8d04.h14 = 0x38;
                 data_ov115_020e8d04.ha  = 0x58;
                 data_ov115_020e8d04.h16 = 8;

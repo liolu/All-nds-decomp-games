@@ -17,7 +17,7 @@ extern void FreeBattle_ClearOamBuffer(void);
 extern void FreeBattle_DrawSprite(s32, s32, s32, s32);
 extern s32 FreeBattle_IsButtonHighlighted(s32);
 extern void FreeBattle_PushOamEntry(s32, s32, s32, s32, s32, s32, s32, s32);
-extern void FreeBattle_UploadSubOam(s32, s32);
+extern void FreeBattle_CopySubOam(s32, s32);
 
 static inline void GetPos(const Ent *oam, u32 *x, u32 *y) {
     *x = (oam->w0 & 0x01ff0000) >> 16;
@@ -54,5 +54,5 @@ void FreeBattle_DrawModeChoiceScreen(void) {
     FreeBattle_DrawSprite(0x80, 0x40, FreeBattle_IsButtonHighlighted(0x20) + 0x4E, 0);
     FreeBattle_DrawSprite(0x80, 0x70, FreeBattle_IsButtonHighlighted(0x21) + 0x50, 0);
     FreeBattle_DrawSprite(0x80, 0xA0, FreeBattle_IsButtonHighlighted(0x22) + 0x52, 0);
-    FreeBattle_UploadSubOam(0, 0x400);
+    FreeBattle_CopySubOam(0, 0x400);
 }

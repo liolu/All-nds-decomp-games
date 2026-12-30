@@ -87,7 +87,7 @@ s32 TP_GetUserInfo(void *);
 void TP_SetCalibrateParam(void *);
 void WorldMap_FrameStep(void);
 s32 WorldMap_WaitButtonRelease(s32);
-s32 WorldMap_HitTestTouchZones(s32, s32, s32, s32, s32);
+s32 WorldMap_HitTestButtons(s32, s32, s32, s32, s32);
 void WorldMap_SetSplinePoint(s32, f64, f64, f64, s32);
 void WorldMap_BuildSpline3D(void *);
 
@@ -128,9 +128,9 @@ s32 WorldMap_TouchInputLoop(void) {
                         held = 0;
                     }
                     if (data_ov111_020e72a8.on) {
-                        sel = WorldMap_HitTestTouchZones(tp.x, tp.y, 4, 0x10, data_ov111_020e7774.b8);
+                        sel = WorldMap_HitTestButtons(tp.x, tp.y, 4, 0x10, data_ov111_020e7774.b8);
                     } else {
-                        sel = WorldMap_HitTestTouchZones(tp.x, tp.y, 0, 0x10, data_ov111_020e7774.b8);
+                        sel = WorldMap_HitTestButtons(tp.x, tp.y, 0, 0x10, data_ov111_020e7774.b8);
                     }
                     switch (sel) {
                         case 0:

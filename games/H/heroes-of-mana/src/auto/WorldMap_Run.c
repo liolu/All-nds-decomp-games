@@ -10,12 +10,12 @@ s32 WorldMap_AllocBuffers();                          /* extern */
 M2C_UNK WorldMap_FreeBuffers();                      /* extern */
 M2C_UNK WorldMap_LoadUiGraphics();                      /* extern */
 M2C_UNK WorldMap_LoadModelFile(M2C_UNK, M2C_UNK *);    /* extern */
-M2C_UNK WorldMap_SeedRandom();                      /* extern */
+M2C_UNK WorldMap_InitRandom();                      /* extern */
 M2C_UNK WorldMap_FadeInFromBlack(M2C_UNK, M2C_UNK);      /* extern */
 M2C_UNK WorldMap_FadeOutToBlack(M2C_UNK, M2C_UNK);      /* extern */
 s32 WorldMap_TouchInputLoop();                          /* extern */
 M2C_UNK WorldMap_LoadSceneActors(M2C_UNK);               /* extern */
-M2C_UNK WorldMap_ResetScreens();                      /* extern */
+M2C_UNK WorldMap_ClearVideo();                      /* extern */
 M2C_UNK WorldMap_InitVideo();                      /* extern */
 extern void *data_0203678c;
 extern M2C_UNK data_ov111_020ec3f4;
@@ -24,9 +24,9 @@ extern M2C_UNK data_ov111_020ec674;
 s32 WorldMap_Run(M2C_UNK arg0, s32 arg1) {
     s32 temp_r4;
 
-    WorldMap_ResetScreens();
+    WorldMap_ClearVideo();
     WorldMap_InitVideo();
-    WorldMap_SeedRandom();
+    WorldMap_InitRandom();
     if (NNS_SndPlayerCountPlayingSeqBySeqNo(M2C_FIELD(data_0203678c, s32 *, 0xA0)) == 0) {
         Sound_LoadSoundSet(M2C_FIELD(data_0203678c, s32 *, 0xA0), 0);
         Sound_PlayBgm(M2C_FIELD(data_0203678c, s32 *, 0xA0));
@@ -45,7 +45,7 @@ s32 WorldMap_Run(M2C_UNK arg0, s32 arg1) {
     temp_r4 = WorldMap_TouchInputLoop();
     WorldMap_FadeOutToBlack(-0x10, 3);
     WorldMap_FreeBuffers();
-    WorldMap_ResetScreens();
+    WorldMap_ClearVideo();
     GX_SetBankForBG(1);
     return temp_r4;
 }

@@ -10,14 +10,14 @@ M2C_UNK Story_FadeIn(M2C_UNK, M2C_UNK);      /* extern */
 M2C_UNK Story_FadeOut(M2C_UNK, M2C_UNK);      /* extern */
 M2C_UNK Story_WaitForInput();                      /* extern */
 M2C_UNK Story_ClearVideo();                      /* extern */
-M2C_UNK Story_SetupDisplay();                      /* extern */
+M2C_UNK Story_InitVideo();                      /* extern */
 extern M2C_UNK data_ov118_020e31c0;
 
 void Story_Run(s32 arg0) {
     M2C_FIELD(&data_ov118_020e31c0, s32 *, 0x14C) =
         (s32) ((M2C_FIELD(&data_ov118_020e31c0, s32 *, 0x14C) & ~0xFF000) | ((u32) (arg0 << 0x18) >> 0xC));
     Story_ClearVideo();
-    Story_SetupDisplay();
+    Story_InitVideo();
     if (Story_AllocStub() != 1) {
         return;
     }

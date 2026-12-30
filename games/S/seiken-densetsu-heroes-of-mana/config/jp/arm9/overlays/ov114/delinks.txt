@@ -36,7 +36,7 @@ src/auto/SaveSelect_MakeTextKey.c:
     complete
     .text       start:0x020de1d4 end:0x020de1f4
 
-src/auto/SaveSelect_TransferMainOam.c:
+src/auto/SaveSelect_CopyMainOam.c:
     complete
     .text       start:0x020dd214 end:0x020dd240
 
@@ -44,7 +44,7 @@ src/auto/SaveSelect_InitRandom.c:
     complete
     .text       start:0x020dd61c end:0x020dd648
 
-src/auto/SaveSelect_TransferSubOam.c:
+src/auto/SaveSelect_CopySubOam.c:
     complete
     .text       start:0x020dd240 end:0x020dd270
 
@@ -52,7 +52,7 @@ src/auto/SaveSelect_ScanSaveSlots.c:
     complete
     .text       start:0x020e02a8 end:0x020e02d8
 
-src/auto/SaveSelect_CheckLidSleep.c:
+src/auto/SaveSelect_SleepIfLidClosed.c:
     complete
     .text       start:0x020dd5e8 end:0x020dd61c
 
@@ -84,7 +84,7 @@ src/auto/SaveSelect_FadeIn.c:
     complete
     .text       start:0x020dd678 end:0x020dd71c
 
-src/auto/SaveSelect_DrawPlayTime.c:
+src/auto/SaveSelect_DrawTimeHms.c:
     complete
     .text       start:0x020df6ac end:0x020df75c
 
@@ -92,7 +92,7 @@ src/auto/SaveSelect_ShowCorruptDataMessage.c:
     complete
     .text       start:0x020dffe4 end:0x020e00a0
 
-src/auto/SaveSelect_ClearVideoMemory.c:
+src/auto/SaveSelect_ClearVideo.c:
     complete
     .text       start:0x020dcd50 end:0x020dce1c
 
@@ -176,7 +176,7 @@ src/auto/SaveSelect_FreeBuffers.c:
     complete
     .text       start:0x020de198 end:0x020de1d4
 
-src/auto/SaveSelect_ResetOamBuffer.c:
+src/auto/SaveSelect_ClearOamBuffer.c:
     complete
     .text       start:0x020dd270 end:0x020dd2b0
 
@@ -264,7 +264,7 @@ src/auto/SaveSelect_ReadSlotHeaders.c:
     complete
     .text       start:0x020e050c end:0x020e0778
 
-src/auto/SaveSelect_ClearTextTilemapRect.c:
+src/auto/SaveSelect_ClearTextArea.c:
     complete
     .text       start:0x020de418 end:0x020de500
 
@@ -272,11 +272,11 @@ src/auto/SaveSelect_DrawDetailScreen.c:
     complete
     .text       start:0x020df4e8 end:0x020df6ac
 
-src/auto/SaveSelect_RenderStringTiles.c:
+src/auto/SaveSelect_BuildTextTiles.c:
     complete
     .text       start:0x020de500 end:0x020de838
 
-src/auto/SaveSelect_DrawSkanaTextToObj.c:
+src/auto/SaveSelect_DrawObjText.c:
     complete
     .text       start:0x020deac8 end:0x020dece8
 
@@ -288,7 +288,7 @@ src/auto/SaveSelect_DragSummaryScrollbar.c:
     complete
     .text       start:0x020deef0 end:0x020df25c
 
-src/auto/SaveSelect_DrawSkanaTextToBg.c:
+src/auto/SaveSelect_DrawBgText.c:
     complete
     .text       start:0x020de838 end:0x020deac8
 

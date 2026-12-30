@@ -16,7 +16,7 @@ typedef struct G {
 } G;
 extern S data_ov112_020e7664;
 extern G *data_02038538;
-extern void Sally_ClearVideoMemory(void);
+extern void Sally_ClearVideo(void);
 extern void Sally_InitVideo(void);
 extern s32 Sally_AllocWorkBuffers(void);
 extern void Sally_InitRandom(void);
@@ -33,7 +33,7 @@ extern void GX_SetBankForBG(s32);
 s32 Sally_RunMain(u16 a, u8 b) {
     s32 r;
     *(u8 *) ((u8 *) &data_ov112_020e7664 + 2) = b;
-    Sally_ClearVideoMemory();
+    Sally_ClearVideo();
     Sally_InitVideo();
     if (Sally_AllocWorkBuffers() != 1) {
         return 1;
@@ -52,7 +52,7 @@ s32 Sally_RunMain(u16 a, u8 b) {
     r = Sally_MainLoop();
     Sally_FadeOut(-16, 3, 2);
     Sally_SaveChoicesAndFree();
-    Sally_ClearVideoMemory();
+    Sally_ClearVideo();
     GX_SetBankForBG(1);
     return r;
 }

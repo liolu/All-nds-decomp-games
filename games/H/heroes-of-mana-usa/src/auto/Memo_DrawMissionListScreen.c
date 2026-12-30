@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK Memo_CopyOamMain(M2C_UNK, M2C_UNK);      /* extern */
+M2C_UNK Memo_CopyMainOam(M2C_UNK, M2C_UNK);      /* extern */
 M2C_UNK Memo_ClearOam();                      /* extern */
 M2C_UNK Memo_DrawAnimSprite(M2C_UNK, M2C_UNK, s32, M2C_UNK); /* extern */
 u32 Memo_AddBarSprites(M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
@@ -39,7 +39,7 @@ void Memo_DrawMissionListScreen(void) {
         var_r0 = Memo_AddBarSprites(0, 0xA0, 0x100);
     }
     Memo_DrawMissionRows(var_r0);
-    Memo_CopyOamMain(0, 0x400);
+    Memo_CopyMainOam(0, 0x400);
     temp_r2 = data_ov117_020f23c0.f.b;
     if (temp_r2 == 0) {
         return;

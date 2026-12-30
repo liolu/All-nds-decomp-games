@@ -46,7 +46,7 @@ typedef struct {
 extern St data_ov122_020647c0;
 extern Ent data_ov122_02065e94[];
 void Wifi_DrawLinkLevelIcon(void);
-void Wifi_UploadSubOam(s32, s32);
+void Wifi_CopySubOam(s32, s32);
 void Wifi_DrawWinLossRecord(s32, s32, s32, s32, s32);
 void Wifi_DrawLoadedSpriteAnim(s32, s32, s32, s32);
 s32 Wifi_MinValue(s32, s32);
@@ -80,5 +80,5 @@ void Wifi_DrawProfileSubScreen(void) {
     }
     Wifi_DrawSprite(0xE8, 0x58, 0xB, 1);
     Wifi_DrawSprite(0xA0, 0x38, data_ov122_020647c0.b27lo + 0x50, 1);
-    Wifi_UploadSubOam(0, 0x400);
+    Wifi_CopySubOam(0, 0x400);
 }

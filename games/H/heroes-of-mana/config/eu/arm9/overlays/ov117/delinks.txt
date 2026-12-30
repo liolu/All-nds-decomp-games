@@ -20,15 +20,15 @@ src/auto/Memo_ClearAllListMarks.c:
     complete
     .text       start:0x020ea04c end:0x020ea064
 
-src/auto/Memo_InitTextStyle4.c:
+src/auto/Memo_MakeTextKeyShort.c:
     complete
     .text       start:0x020ebdbc end:0x020ebdd4
 
-src/auto/Memo_InitTextStyle8Plain.c:
+src/auto/Memo_MakeTextKeyFlat.c:
     complete
     .text       start:0x020ebdf4 end:0x020ebe10
 
-src/auto/Memo_InitTextStyle8.c:
+src/auto/Memo_MakeTextKey.c:
     complete
     .text       start:0x020ebdd4 end:0x020ebdf4
 
@@ -36,11 +36,11 @@ src/auto/Memo_HighlightStatRow.c:
     complete
     .text       start:0x020e74b8 end:0x020e74e0
 
-src/auto/Memo_CopyOamMain.c:
+src/auto/Memo_CopyMainOam.c:
     complete
     .text       start:0x020e4f7c end:0x020e4fa8
 
-src/auto/Memo_CopyOamSub.c:
+src/auto/Memo_CopySubOam.c:
     complete
     .text       start:0x020e4fa8 end:0x020e4fd8
 
@@ -536,7 +536,7 @@ src/auto/Memo_WaitButtonRelease.c:
     complete
     .text       start:0x020e3b24 end:0x020e3bc8
 
-src/auto/Memo_SetTileRowPalette.c:
+src/auto/Memo_SetRowPalette.c:
     complete
     .text       start:0x020e74e0 end:0x020e754c
 
@@ -588,7 +588,7 @@ src/auto/Memo_ComputeMissionRanks.c:
     complete
     .text       start:0x020e2f00 end:0x020e30d8
 
-src/auto/Memo_HitTestButton.c:
+src/auto/Memo_HitTestButtons.c:
     complete
     .text       start:0x020e4ecc end:0x020e4f7c
 
@@ -652,7 +652,7 @@ src/auto/Memo_BuildTopicList.c:
     complete
     .text       start:0x020e2784 end:0x020e2970
 
-src/auto/Memo_BuildTextObjChars.c:
+src/auto/Memo_BuildTextTiles.c:
     complete
     .text       start:0x020ec600 end:0x020ec938
 
@@ -676,7 +676,7 @@ src/auto/Memo_DrawNumberBg.c:
     complete
     .text       start:0x020ecdbc end:0x020ecf50
 
-src/auto/Memo_SetupDisplay.c:
+src/auto/Memo_InitVideo.c:
     complete
     .text       start:0x020e17c8 end:0x020e1b48
 

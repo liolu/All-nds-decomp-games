@@ -35,7 +35,7 @@ void *G2S_GetBG2ScrPtr(void);
 void *G2S_GetBG2CharPtr(void);
 s32 GetFilePosForSkana(s32, s32, s32 *);
 u8 *ReadOneString(s32, s32, s32 *);
-void Story_BuildTextObjChars(u8 *, u8 *, s32, Info *);
+void Story_BuildTextTiles(u8 *, u8 *, s32, Info *);
 void OS_FreeToHeap(u32, s32, void *);
 void MIi_CpuCopy16(void *, void *, s32);
 void Story_FillTextArea(s32, s32, s32, s32, s32, s32);
@@ -89,7 +89,7 @@ s32 Story_RenderStringBg(s32 a0, s32 a1, s32 a2, s32 a3, s32 mode, u32 flags, s3
         chr = (u8 *) scr - 0x8000;
     }
     str = ReadOneString(GetFilePosForSkana(a0, idx, &l8), a3, &lc);
-    Story_BuildTextObjChars(str, str + lc, 2, &info);
+    Story_BuildTextTiles(str, str + lc, 2, &info);
     OS_FreeToHeap(0, -1, str);
     if (sel == 0) {
         base                   = data_ov118_020e31c0.w0;

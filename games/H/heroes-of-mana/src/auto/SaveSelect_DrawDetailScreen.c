@@ -16,8 +16,8 @@ typedef struct {
 } Y;
 
 extern void MIi_CpuCopy16(void *, void *, s32);
-extern void SaveSelect_TransferSubOam(s32, s32);
-extern void SaveSelect_ResetOamBuffer(void);
+extern void SaveSelect_CopySubOam(s32, s32);
+extern void SaveSelect_ClearOamBuffer(void);
 extern void SaveSelect_DrawAnimCell(s32, s32, s32, s32);
 extern s32 SaveSelect_IsButtonPressed(s32);
 extern void SaveSelect_DrawSummaryScrollbar(void);
@@ -43,7 +43,7 @@ void SaveSelect_DrawDetailScreen(void) {
     *(u16 *) 0x4001040                           = 0x10E8;
     *(u16 *) 0x4001044                           = 0x28A8;
     *(u32 *) 0x4001000                           = (*(u32 *) 0x4001000 & ~0xE000) | 0x2000;
-    SaveSelect_ResetOamBuffer();
+    SaveSelect_ClearOamBuffer();
     if (*(u32 *) ((u8 *) &data_ov114_020e6148 + 0x514) << 0x17 >> 0x1F) {
         SaveSelect_DrawAnimCell(0xF0, 0x10, 0x1B, 0);
     }
@@ -59,7 +59,7 @@ void SaveSelect_DrawDetailScreen(void) {
     } else {
         *(u32 *) 0x04001000 = (*(u32 *) 0x04001000 & ~0x1F00) | 0x1C00;
     }
-    SaveSelect_TransferSubOam(0, 0x400);
+    SaveSelect_CopySubOam(0, 0x400);
     if (data_ov114_020e6148.f10) {
         data_ov114_020e6148.f10 = 0;
     }

@@ -3,7 +3,7 @@
 M2C_UNK WorldMap_DrawScene3D();                      /* extern */
 s32 WorldMap_IsButtonSelected(M2C_UNK);                   /* extern */
 M2C_UNK WorldMap_DrawCaptionSprites(M2C_UNK);               /* extern */
-M2C_UNK WorldMap_FlushMainOam(M2C_UNK, M2C_UNK);      /* extern */
+M2C_UNK WorldMap_CopyMainOam(M2C_UNK, M2C_UNK);      /* extern */
 M2C_UNK WorldMap_ClearOamBuffer();                      /* extern */
 M2C_UNK WorldMap_DrawSprite(M2C_UNK, s32, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK WorldMap_DrawSpriteWithMode(M2C_UNK, M2C_UNK, s32, M2C_UNK, s32); /* extern */
@@ -37,5 +37,5 @@ void WorldMap_UpdateMainScreen(void) {
         WorldMap_DrawSpriteWithMode(0xE8, 0xA8, WorldMap_IsButtonSelected(3) + 0x19, 0, var_r4);
     }
     WorldMap_DrawCaptionSprites(0);
-    WorldMap_FlushMainOam(0, 0x400);
+    WorldMap_CopyMainOam(0, 0x400);
 }

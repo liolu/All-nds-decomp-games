@@ -192,7 +192,7 @@ void Wireless_DrawPeerRows(s32, s32);
 s32 Wireless_DrawSpriteMessage(s32, s32, s32, s32, s32, void *);
 s32 Wireless_DrawSpriteTextGroup23(s32, s32, s32, s32, s32, void *);
 s32 Wireless_DrawPlayerName(s32, s32, void *, s32, s32, void *, s32);
-void Wireless_DrawBgMessage(s32, s32, s32, s32, s32, s32);
+void Wireless_DrawMessage(s32, s32, s32, s32, s32, s32);
 void Wireless_DrawPeerListScreen(void);
 void Wireless_LoadPreviewAnim(s32);
 void Wireless_BuildPreviewSprites(s32, s32, s32, s32);
@@ -321,8 +321,8 @@ void Wireless_EnterScreenMode(void) {
                 MI_CpuCopy16(data_ov121_020f6d40.a5c, G2S_GetBG1ScrPtr(), 0x800);
                 MI_CpuCopy32((void *) 0x06815200, (u8 *) GetVramB() + 0xD200, (data_ov121_020f6d40.fc - 0x690) << 5);
                 data_ov121_020f6d40.f4 = 1;
-                Wireless_DrawBgMessage(3, 0xC, 0x33, 2, 1, 0);
-                Wireless_DrawBgMessage(0x14, 0xC, 0x33, 2, 1, 0);
+                Wireless_DrawMessage(3, 0xC, 0x33, 2, 1, 0);
+                Wireless_DrawMessage(0x14, 0xC, 0x33, 2, 1, 0);
                 data_ov121_020f5d40.f2b8.b3 = 0;
             }
             data_ov121_020f6d40.fc = 0x710;
@@ -347,7 +347,7 @@ void Wireless_EnterScreenMode(void) {
             data_ov121_020f6d40.f0 = 0x280;
             MI_CpuCopy32(data_ov121_020f6d40.a54, (void *) 0x06810000, 0x800);
             MI_CpuClear32((void *) 0x06808000, 0x20);
-            Wireless_DrawBgMessage(3, 0xE, data_ov121_020f5d40.f58.n10 + 0x49, 1, 8, 0);
+            Wireless_DrawMessage(3, 0xE, data_ov121_020f5d40.f58.n10 + 0x49, 1, 8, 0);
             VBlankIntrWaitInGame();
             MI_CpuCopy32((void *) 0x06810000, G2_GetBG0ScrPtr(), 0x1000);
             sz = (data_ov121_020f6d40.f0 - 0x280) << 5;
@@ -369,7 +369,7 @@ void Wireless_EnterScreenMode(void) {
             data_ov121_020f6d40.f0 = 0x280;
             MI_CpuCopy32(data_ov121_020f6d40.a54, (void *) 0x06810000, 0x800);
             MI_CpuClear32((void *) 0x06808000, 0x20);
-            Wireless_DrawBgMessage(3, 0xE, data_ov121_020f5d40.f58.n18 + 0x51, 1, 8, 0);
+            Wireless_DrawMessage(3, 0xE, data_ov121_020f5d40.f58.n18 + 0x51, 1, 8, 0);
             VBlankIntrWaitInGame();
             MI_CpuCopy32((void *) 0x06810000, G2_GetBG0ScrPtr(), 0x1000);
             sz = (data_ov121_020f6d40.f0 - 0x280) << 5;
@@ -391,7 +391,7 @@ void Wireless_EnterScreenMode(void) {
             data_ov121_020f6d40.f0 = 0x280;
             MI_CpuCopy32(data_ov121_020f6d40.a54, (void *) 0x06810000, 0x800);
             MI_CpuClear32((void *) 0x06808000, 0x20);
-            Wireless_DrawBgMessage(3, 0xE, data_ov121_020f5d40.f58.b1 + 0x55, 1, 8, 0);
+            Wireless_DrawMessage(3, 0xE, data_ov121_020f5d40.f58.b1 + 0x55, 1, 8, 0);
             VBlankIntrWaitInGame();
             MI_CpuCopy32((void *) 0x06810000, G2_GetBG0ScrPtr(), 0x1000);
             sz = (data_ov121_020f6d40.f0 - 0x280) << 5;
@@ -411,7 +411,7 @@ void Wireless_EnterScreenMode(void) {
             data_ov121_020f6d40.f0    = 0x280;
             MI_CpuCopy32(data_ov121_020f6d40.a54, (void *) 0x06810000, 0x800);
             MI_CpuClear32((void *) 0x06808000, 0x20);
-            Wireless_DrawBgMessage(3, 0xE, 0x57, 1, 8, 0);
+            Wireless_DrawMessage(3, 0xE, 0x57, 1, 8, 0);
             VBlankIntrWaitInGame();
             MI_CpuCopy32((void *) 0x06810000, G2_GetBG0ScrPtr(), 0x1000);
             sz = (data_ov121_020f6d40.f0 - 0x280) << 5;
@@ -434,19 +434,19 @@ void Wireless_EnterScreenMode(void) {
             switch (data_ov121_020f6d40.a40) {
                 case 0x800:
                     MI_CpuCopy32(data_ov121_020f6d40.a60, (void *) 0x06810000, 0x800);
-                    Wireless_DrawBgMessage(6, 0xA, 0x30, 1, 8, 0);
+                    Wireless_DrawMessage(6, 0xA, 0x30, 1, 8, 0);
                     break;
                 case 0x1000:
                     MI_CpuCopy32(data_ov121_020f6d40.a60, (void *) 0x06810000, 0x800);
-                    Wireless_DrawBgMessage(7, 0xA, 0x2E, 1, 8, 0);
+                    Wireless_DrawMessage(7, 0xA, 0x2E, 1, 8, 0);
                     break;
                 case 0x2000:
                     MI_CpuCopy32(data_ov121_020f6d40.a74, (void *) 0x06810000, 0x800);
-                    Wireless_DrawBgMessage(6, 0xA, 0x66, 1, 8, 0);
+                    Wireless_DrawMessage(6, 0xA, 0x66, 1, 8, 0);
                     break;
                 case 0x8000:
                     MI_CpuCopy32(data_ov121_020f6d40.a74, (void *) 0x06810000, 0x800);
-                    Wireless_DrawBgMessage(6, 0xA, 0x30, 1, 8, 0);
+                    Wireless_DrawMessage(6, 0xA, 0x30, 1, 8, 0);
                     break;
             }
             VBlankIntrWaitInGame();
@@ -463,7 +463,7 @@ void Wireless_EnterScreenMode(void) {
             data_ov121_020f6d40.o.a10 = Wireless_DrawSpriteMessage(0x48, 0x10, 0x1F, 0, 0, data_ov121_020f7150);
             data_ov121_020f6d40.f0    = 0x280;
             MI_CpuCopy32(data_ov121_020f6d40.a74, G2_GetBG1ScrPtr(), 0x800);
-            Wireless_DrawBgMessage(9, 8, 9, 1, 0, 0);
+            Wireless_DrawMessage(9, 8, 9, 1, 0, 0);
             return;
         case 0x20000:
         case 0x40000:
@@ -479,8 +479,8 @@ void Wireless_EnterScreenMode(void) {
             MI_CpuClear16(G2S_GetBG1ScrPtr(), 0x800);
             MI_CpuClear16(G2_GetBG0ScrPtr(), 0x800);
             MI_CpuCopy16(data_ov121_020f6d40.a78, G2_GetBG1ScrPtr(), 0x800);
-            Wireless_DrawBgMessage(7, 9, 0x6B, 1, 0, 0);
-            Wireless_DrawBgMessage(7, 0xB, 0x39, 1, 0, 0);
+            Wireless_DrawMessage(7, 9, 0x6B, 1, 0, 0);
+            Wireless_DrawMessage(7, 0xB, 0x39, 1, 0, 0);
             Wireless_CopyBg1MapRect(0, 0x18, 0xA, 3, 0xB, 0x13, 0);
             return;
         case 0x100000:
@@ -488,8 +488,8 @@ void Wireless_EnterScreenMode(void) {
             MI_CpuClear16(G2S_GetBG1ScrPtr(), 0x800);
             MI_CpuClear16(G2_GetBG0ScrPtr(), 0x800);
             MI_CpuCopy16(data_ov121_020f6d40.a78, G2_GetBG1ScrPtr(), 0x800);
-            Wireless_DrawBgMessage(6, 9, 0x68, 1, 0, 0);
-            Wireless_DrawBgMessage(7, 0xB, 0x39, 1, 0, 0);
+            Wireless_DrawMessage(6, 9, 0x68, 1, 0, 0);
+            Wireless_DrawMessage(7, 0xB, 0x39, 1, 0, 0);
             Wireless_CopyBg1MapRect(0, 0x18, 0xA, 3, 0xB, 0x13, 0);
             return;
         case 0x200000:
@@ -497,8 +497,8 @@ void Wireless_EnterScreenMode(void) {
             MI_CpuClear16(G2S_GetBG1ScrPtr(), 0x800);
             MI_CpuClear16(G2_GetBG0ScrPtr(), 0x800);
             MI_CpuCopy16(data_ov121_020f6d40.a78, G2_GetBG1ScrPtr(), 0x800);
-            Wireless_DrawBgMessage(6, 9, 0x69, 1, 0, 0);
-            Wireless_DrawBgMessage(7, 0xB, 0x39, 1, 0, 0);
+            Wireless_DrawMessage(6, 9, 0x69, 1, 0, 0);
+            Wireless_DrawMessage(7, 0xB, 0x39, 1, 0, 0);
             Wireless_CopyBg1MapRect(0, 0x18, 0xA, 3, 0xB, 0x13, 0);
             break;
     }

@@ -19,11 +19,11 @@ All the functions by category, with addresses and mod recipes: [docs/fonctions](
 
 | Part of the code | Files | Functions | Share of all code |
 |---|---|---|---|
-| Auto-matched (raw m2c output, to clean up) | 8451 | 8485/8485 | 94.79% |
+| Auto-matched (raw m2c output, to clean up) | 8450 | 8484/8484 | 94.78% |
 | Reused from other decompilations, not merged into files yet | 250 | 250/250 | 3.01% |
 | NitroSDK (Nintendo's system library) | 309 | 464/464 | 1.86% |
+| MSL (C standard library) | 22 | 24/24 | 0.14% |
 | NitroSystem (Nintendo's middleware) | 39 | 52/52 | 0.13% |
-| MSL (C standard library) | 21 | 23/23 | 0.13% |
 | Other libraries | 9 | 9/9 | 0.08% |
 | Game code: `src/data/` | 3510 | 0/0 | 0.00% |
 

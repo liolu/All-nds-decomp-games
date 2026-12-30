@@ -11,7 +11,7 @@ typedef struct G {
 extern u8 data_ov116_020e7194[];
 extern G *data_0203673c;
 extern void Result_ClearVideo(void);
-extern void Result_SetupDisplay(void);
+extern void Result_InitVideo(void);
 extern s32 Result_AllocScreenBuffers(void);
 extern void MIi_CpuCopy16(void *, void *, s32);
 extern void Result_ComputeRanksAndRewards(void);
@@ -34,7 +34,7 @@ void Result_Run(In *in) {
     Rec *r;
     s32 off;
     Result_ClearVideo();
-    Result_SetupDisplay();
+    Result_InitVideo();
     if (Result_AllocScreenBuffers() != 1) {
         return;
     }

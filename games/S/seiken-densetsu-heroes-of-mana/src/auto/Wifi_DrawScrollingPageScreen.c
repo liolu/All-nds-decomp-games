@@ -33,7 +33,7 @@ void Wifi_DrawHeaderSprites(void);
 s32 Wifi_IsButtonHighlighted(s32);
 void Wifi_DrawSprite(s32, s32, s32, s32);
 void Wifi_PushOamEntry(s32, s32, s32, s32, s32, s32, s32, s32);
-void Wifi_UploadMainOam(s32, s32);
+void Wifi_CopyMainOam(s32, s32);
 typedef struct {
     u8 pad[0xd10];
     s32 xoff[0x32];
@@ -90,5 +90,5 @@ void Wifi_DrawScrollingPageScreen(void) {
         data_ov122_020622dc.b = data_ov122_020622dc.b + data_ov122_0205ea24.n;
     }
     Wifi_DrawSprite(0x80, 0x79, 0x48, 1);
-    Wifi_UploadMainOam(0, 0x400);
+    Wifi_CopyMainOam(0, 0x400);
 }

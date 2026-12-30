@@ -11,8 +11,8 @@ struct S {
 extern struct S data_ov115_020e4220;
 extern short data_ov115_020e4a98[];
 extern short data_ov115_020e4a9c[];
-void Option_TransferMainOam(int, int);
-void Option_ResetOamBuffer(void);
+void Option_CopyMainOam(int, int);
+void Option_ClearOamBuffer(void);
 void Option_DrawAnimCell(int, int, int, int);
 void Option_DrawPageHeader(void);
 void Option_DrawObjectiveTexts(int);
@@ -20,7 +20,7 @@ void Option_DrawObjectivePage(void) {
     int i;
     int y;
     data_ov115_020e4220.x = 1;
-    Option_ResetOamBuffer();
+    Option_ClearOamBuffer();
     Option_DrawPageHeader();
     y = 0x30;
     for (i = 0; i < 2; i++) {
@@ -36,7 +36,7 @@ void Option_DrawObjectivePage(void) {
         }
         y += 0x18;
     }
-    Option_TransferMainOam(0, 0x400);
+    Option_CopyMainOam(0, 0x400);
     if (data_ov115_020e4220.bf.f == 0) {
         return;
     }

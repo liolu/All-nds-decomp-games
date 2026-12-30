@@ -17,7 +17,7 @@ extern void FreeBattle_ClearOamBuffer(void);
 extern void FreeBattle_DrawSprite(s32, s32, s32, s32);
 extern s32 FreeBattle_IsButtonHighlighted(s32);
 extern void FreeBattle_PushOamEntry(s32, s32, s32, s32, s32, s32, s32, s32);
-extern void FreeBattle_UploadSubOam(s32, s32);
+extern void FreeBattle_CopySubOam(s32, s32);
 
 static inline void GetPos(const Ent *oam, u32 *x, u32 *y) {
     *x = (oam->w0 & 0x01ff0000) >> 16;
@@ -59,5 +59,5 @@ void FreeBattle_DrawConfirmScreen(void) {
     } else if (((data_ov120_020f46bc.a14 << 8) >> 31) != 0) {
         FreeBattle_DrawSprite(0x80, 0x80, 0x7C, 0);
     }
-    FreeBattle_UploadSubOam(0, 0x400);
+    FreeBattle_CopySubOam(0, 0x400);
 }

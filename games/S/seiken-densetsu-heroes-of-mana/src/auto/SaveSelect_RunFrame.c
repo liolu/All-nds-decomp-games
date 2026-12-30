@@ -1,7 +1,7 @@
 #include "m2c.h"
 
 M2C_UNK VBlankIntrWaitInGame();                      /* extern */
-M2C_UNK SaveSelect_CheckLidSleep();                      /* extern */
+M2C_UNK SaveSelect_SleepIfLidClosed();                      /* extern */
 M2C_UNK SaveSelect_StepRandom();                      /* extern */
 M2C_UNK SaveSelect_FrameHookStub();                      /* extern */
 M2C_UNK SaveSelect_DrawMainByMode();                      /* extern */
@@ -26,7 +26,7 @@ void SaveSelect_RunFrame(void) {
     *(u32 *) 0x04001018           = 0x01FF0000 & (data_ov114_020e11e8.f.b << 24);
     *(u32 *) 0x0400101C           = 0x01FF0000 & (data_ov114_020e11e8.f.b << 24);
     SaveSelect_StepRandom();
-    SaveSelect_CheckLidSleep();
+    SaveSelect_SleepIfLidClosed();
     SaveSelect_DrawMainByMode();
     SaveSelect_DrawSubByMode();
 }

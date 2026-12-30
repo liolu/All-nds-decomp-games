@@ -16,7 +16,7 @@ void TP_CheckBusy(s32);
 void Wifi_Init(void);
 void Wifi_Shutdown(void);
 void Wifi_SetWhiteScreen(void);
-void Wifi_ResetVideo(void);
+void Wifi_ClearVideo(void);
 void Wifi_FadeIn(s32, s32, s32);
 void Wifi_FadeOut(s32, s32, s32);
 void Wifi_UpdateMenuInput(void);
@@ -58,7 +58,7 @@ void Wifi_RunUtilitySettings(void) {
     }
     BGM_Fade(1);
     Wifi_Shutdown();
-    Wifi_ResetVideo();
+    Wifi_ClearVideo();
     Wifi_SetWhiteScreen();
     Wifi_FadeIn(-0x10, 3, 1);
     TP_RequestAutoSamplingStopAsync();
@@ -78,7 +78,7 @@ void Wifi_RunUtilitySettings(void) {
     *(volatile u32 *) 0x04001000 |= 0x10000;
     *(volatile u16 *) 0x04000304 = (*(volatile u16 *) 0x04000304 & 0xFFFFFDF1) | temp_r4;
     Wifi_FadeOut(-0x10, 3, 1);
-    Wifi_ResetVideo();
+    Wifi_ClearVideo();
     TP_RequestAutoSamplingStartAsync(0, 4, data_ov000_0204d46c, 5);
     TP_WaitBusy(2);
     TP_CheckBusy(2);

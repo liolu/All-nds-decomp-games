@@ -15,7 +15,7 @@ typedef struct {
 
 extern G data_ov120_020ef170;
 Obj *FreeBattle_GetRecord(s32);
-s32 FreeBattle_IsRankCriterionReversed(s32, s32);
+s32 FreeBattle_TestMissionFlag(s32, s32);
 
 s32 FreeBattle_GetClassHelpMessage(s32 a) {
     s32 r;
@@ -42,7 +42,7 @@ s32 FreeBattle_GetClassHelpMessage(s32 a) {
             r = 11;
             break;
     }
-    if (FreeBattle_IsRankCriterionReversed(k, o->v) != 0) {
+    if (FreeBattle_TestMissionFlag(k, o->v) != 0) {
         return r + 0x1E;
     }
     return a + 0x1E;

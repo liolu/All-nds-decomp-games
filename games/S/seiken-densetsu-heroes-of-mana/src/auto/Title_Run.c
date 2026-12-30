@@ -10,7 +10,7 @@ M2C_UNK Title_InitMenuState();                      /* extern */
 s32 Title_AllocBuffers();                          /* extern */
 M2C_UNK Title_FreeBuffers();                      /* extern */
 M2C_UNK Title_LoadAssets();                      /* extern */
-M2C_UNK Title_ClearVideoMemory();                      /* extern */
+M2C_UNK Title_ClearVideo();                      /* extern */
 M2C_UNK Title_InitVideo();                      /* extern */
 M2C_UNK Title_InitRandom();                      /* extern */
 M2C_UNK Title_FadeIn(M2C_UNK, M2C_UNK);      /* extern */
@@ -23,7 +23,7 @@ extern M2C_UNK data_ov113_020df944;
 s32 Title_Run(void) {
     s32 temp_r4;
 
-    Title_ClearVideoMemory();
+    Title_ClearVideo();
     Title_InitVideo();
     if (M2C_FIELD(data_02038588, s32 *, 0xA0) != 3) {
         BGM_Fade(1);
@@ -45,7 +45,7 @@ s32 Title_Run(void) {
     temp_r4 = Title_MenuLoop();
     Title_FadeOut(-0x10, 3);
     Title_FreeBuffers();
-    Title_ClearVideoMemory();
+    Title_ClearVideo();
     GX_SetBankForBG(1);
     return temp_r4;
 }

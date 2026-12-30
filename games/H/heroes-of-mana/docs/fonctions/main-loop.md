@@ -83,7 +83,7 @@ Préparation (Sally), 4 fonctions.
 
 | Fonction | Adresse | Rôle | Fiabilité |
 | --- | --- | --- | --- |
-| `void Sally_CheckLidSleep(void)` | `0x020e26c0` | Si la console est fermée (bit 15 de 0x027FFFA8), met en veille ; en liaison sans fil, change d'abord le mode de transmission. | sûr |
+| `void Sally_SleepIfLidClosed(void)` | `0x020e26c0` | Si la console est fermée (bit 15 de 0x027FFFA8), met en veille ; en liaison sans fil, change d'abord le mode de transmission. | sûr |
 | `void Sally_WaitFrames(s32 arg0)` | `0x020e2774` | Exécute arg0 images complètes de l'écran de sortie (au moins une). | sûr |
 | `void Sally_FrameHookStub(void)` | `0x020e2898` | Fonction vide appelée à chaque image de l'écran de sortie ; point d'accroche libre pour un mod. | sûr |
 | `void Sally_RunFrame(void)` | `0x020e289c` | Une image : VBlank, échange d'écrans, défilements, aléatoire, veille, redessin des deux écrans et communication sans fil. | sûr |
@@ -94,7 +94,7 @@ Titre, 4 fonctions.
 
 | Fonction | Adresse | Rôle | Fiabilité |
 | --- | --- | --- | --- |
-| `void Title_CheckLidSleep(void)` | `0x020e2188` | Met la console en veille si elle est fermée (bit 15 de 0x027FFFA8). | sûr |
+| `void Title_SleepIfLidClosed(void)` | `0x020e2188` | Met la console en veille si elle est fermée (bit 15 de 0x027FFFA8). | sûr |
 | `void Title_WaitFrames(s32 arg0)` | `0x020e2200` | Exécute arg0 images complètes de l'écran titre avant de revenir. | sûr |
 | `void Title_FrameHookStub(void)` | `0x020e2334` | Fonction vide appelée à chaque image de l'écran titre ; point d'accroche libre pour un mod. | sûr |
 | `void Title_RunFrame(void)` | `0x020e2338` | Une image : VBlank, échange d'écrans, défilements, aléatoire, veille et mise à jour des deux écrans selon le mode. | sûr |
@@ -105,7 +105,7 @@ Choix de la sauvegarde, 4 fonctions.
 
 | Fonction | Adresse | Rôle | Fiabilité |
 | --- | --- | --- | --- |
-| `void SaveSelect_CheckLidSleep(void)` | `0x020e24e8` | Met la console en veille si elle est fermée (bit 15 de 0x027FFFA8). | sûr |
+| `void SaveSelect_SleepIfLidClosed(void)` | `0x020e24e8` | Met la console en veille si elle est fermée (bit 15 de 0x027FFFA8). | sûr |
 | `void SaveSelect_WaitFrames(s32 arg0)` | `0x020e2560` | Exécute arg0 images complètes de l'écran de sauvegarde. | sûr |
 | `void SaveSelect_FrameHookStub(void)` | `0x020e2684` | Fonction vide appelée à chaque image de l'écran de sauvegarde ; point d'accroche libre. | sûr |
 | `void SaveSelect_RunFrame(void)` | `0x020e2688` | Une image : VBlank, échange d'écrans, défilements, aléatoire, veille et dessin des deux écrans. | sûr |
@@ -116,7 +116,7 @@ Options, 4 fonctions.
 
 | Fonction | Adresse | Rôle | Fiabilité |
 | --- | --- | --- | --- |
-| `void Option_CheckLidSleep(void)` | `0x020e26e4` | Met la console en veille si elle est fermée (bit 15 de 0x027FFFA8). | sûr |
+| `void Option_SleepIfLidClosed(void)` | `0x020e26e4` | Met la console en veille si elle est fermée (bit 15 de 0x027FFFA8). | sûr |
 | `void Option_WaitFrames(s32 arg0)` | `0x020e27ac` | Exécute arg0 images complètes de l'écran système avant de revenir. | sûr |
 | `void Option_FrameHookStub(void)` | `0x020e28d0` | Fonction vide appelée à chaque image de l'écran système ; point d'accroche libre. | sûr |
 | `void Option_RunFrame(void)` | `0x020e28d4` | Une image : VBlank, échange d'écrans, défilements, aléatoire, veille et dessin des deux écrans. | sûr |

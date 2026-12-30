@@ -2,7 +2,7 @@
 
 extern void GX_SetBankForBG(s32);
 extern void MIi_CpuCopy16(void *, void *, s32);
-extern void FreeBattle_ResetVideo();
+extern void FreeBattle_ClearVideo();
 extern void FreeBattle_InitVideo();
 extern void FreeBattle_InitMenuState();
 extern s32 FreeBattle_AllocBuffers();
@@ -35,7 +35,7 @@ s32 FreeBattle_RunWithPreset(void *arg0, s32 arg1) {
     s32 temp_r4;
     u32 temp_r0;
 
-    FreeBattle_ResetVideo();
+    FreeBattle_ClearVideo();
     FreeBattle_InitVideo();
     if (FreeBattle_AllocBuffers() != 1) {
         return -1;
@@ -60,7 +60,7 @@ s32 FreeBattle_RunWithPreset(void *arg0, s32 arg1) {
     temp_r4 = FreeBattle_RunMenuLoop();
     FreeBattle_FadeOut(-0x10, 3);
     FreeBattle_FreeBuffers();
-    FreeBattle_ResetVideo();
+    FreeBattle_ClearVideo();
     GX_SetBankForBG(1);
     return temp_r4;
 }

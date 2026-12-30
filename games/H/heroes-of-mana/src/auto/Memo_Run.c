@@ -5,7 +5,7 @@ M2C_UNK Sound_PlayBgm(s32);                         /* extern */
 M2C_UNK Sound_LoadSoundSet(s32, M2C_UNK);                /* extern */
 M2C_UNK BGM_Fade(M2C_UNK);               /* extern */
 M2C_UNK Memo_ClearVideo();                      /* extern */
-M2C_UNK Memo_SetupDisplay();                      /* extern */
+M2C_UNK Memo_InitVideo();                      /* extern */
 M2C_UNK Memo_LoadCommonGraphics();                      /* extern */
 M2C_UNK Memo_InitFirstPage();                      /* extern */
 s32 Memo_AllocBuffers();                          /* extern */
@@ -29,7 +29,7 @@ void Memo_Run(void) {
         BGM_Fade(0);
     }
     Memo_ClearVideo();
-    Memo_SetupDisplay();
+    Memo_InitVideo();
     if (Memo_AllocBuffers() != 1) {
         return;
     }

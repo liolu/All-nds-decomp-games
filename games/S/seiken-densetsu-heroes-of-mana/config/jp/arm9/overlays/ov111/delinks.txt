@@ -12,7 +12,7 @@ src/auto/WorldMap_WaitFrames.c:
     complete
     .text       start:0x020dfa40 end:0x020dfa58
 
-src/auto/WorldMap_InitMessageStyle.c:
+src/auto/WorldMap_MakeTextKeyFlat.c:
     complete
     .text       start:0x020e51c4 end:0x020e51e0
 
@@ -24,7 +24,7 @@ src/auto/WorldMap_Op03_Skip3.c:
     complete
     .text       start:0x020e106c end:0x020e108c
 
-src/auto/WorldMap_InitCaptionStyle.c:
+src/auto/WorldMap_MakeTextKey.c:
     complete
     .text       start:0x020e51a4 end:0x020e51c4
 
@@ -56,15 +56,15 @@ src/auto/WorldMap_Op1E_CameraUnfollow.c:
     complete
     .text       start:0x020e1afc end:0x020e1b24
 
-src/auto/WorldMap_SeedRandom.c:
+src/auto/WorldMap_InitRandom.c:
     complete
     .text       start:0x020df9ac end:0x020df9d8
 
-src/auto/WorldMap_FlushMainOam.c:
+src/auto/WorldMap_CopyMainOam.c:
     complete
     .text       start:0x020e037c end:0x020e03a8
 
-src/auto/WorldMap_FlushSubOam.c:
+src/auto/WorldMap_CopySubOam.c:
     complete
     .text       start:0x020e03a8 end:0x020e03d8
 
@@ -72,7 +72,7 @@ src/auto/WorldMap_Op30_PlaySound.c:
     complete
     .text       start:0x020e1d14 end:0x020e1d44
 
-src/auto/WorldMap_CheckLidSleep.c:
+src/auto/WorldMap_SleepIfLidClosed.c:
     complete
     .text       start:0x020df978 end:0x020df9ac
 
@@ -112,7 +112,7 @@ src/auto/WorldMap_Op28_SetTextOffset.c:
     complete
     .text       start:0x020e3fc0 end:0x020e400c
 
-src/auto/WorldMap_RandomRange.c:
+src/auto/WorldMap_GetRandom.c:
     complete
     .text       start:0x020df9f0 end:0x020dfa40
 
@@ -204,7 +204,7 @@ src/auto/WorldMap_ResetAllFades.c:
     complete
     .text       start:0x020e48ac end:0x020e4940
 
-src/auto/WorldMap_ResetScreens.c:
+src/auto/WorldMap_ClearVideo.c:
     complete
     .text       start:0x020e6064 end:0x020e6130
 
@@ -780,7 +780,7 @@ src/auto/WorldMap_SetTexImageParam.c:
     complete
     .text       start:0x020dd2f0 end:0x020dd3a4
 
-src/auto/WorldMap_HitTestTouchZones.c:
+src/auto/WorldMap_HitTestButtons.c:
     complete
     .text       start:0x020e081c end:0x020e08a0
 

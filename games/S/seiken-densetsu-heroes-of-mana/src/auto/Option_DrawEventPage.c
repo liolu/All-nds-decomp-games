@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-M2C_UNK Option_TransferMainOam(M2C_UNK, M2C_UNK);
-M2C_UNK Option_ResetOamBuffer();
+M2C_UNK Option_CopyMainOam(M2C_UNK, M2C_UNK);
+M2C_UNK Option_ClearOamBuffer();
 M2C_UNK Option_DrawAnimCell(M2C_UNK, M2C_UNK, s32, M2C_UNK);
 u32 Option_DrawListEdgeStrip(M2C_UNK, M2C_UNK, M2C_UNK);
 s32 Option_IsButtonPressed(M2C_UNK);
@@ -26,7 +26,7 @@ void Option_DrawEventPage(void) {
     u32 var_r0;
 
     M2C_FIELD(&data_ov115_020e4220, s32 *, 8) = 1;
-    Option_ResetOamBuffer();
+    Option_ClearOamBuffer();
     Option_DrawPageHeader();
     Option_DrawAnimCell(0xF4, 0x2C, Option_IsButtonPressed(0x2B) + 5, 0);
     Option_DrawAnimCell(0xF4, 0xB4, Option_IsButtonPressed(0x2C) + 7, 0);
@@ -37,7 +37,7 @@ void Option_DrawEventPage(void) {
         var_r0 = Option_DrawListEdgeStrip(0, 0xA0, 0x100);
     }
     Option_DrawEventList(var_r0);
-    Option_TransferMainOam(0, 0x400);
+    Option_CopyMainOam(0, 0x400);
     if (data_ov115_020e4220.flag == 0) {
         return;
     }

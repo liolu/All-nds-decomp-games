@@ -21,7 +21,7 @@ extern void Wireless_ClearOamBuffer(void);
 extern void Wireless_DrawSprite(s32, s32, s32, s32);
 extern s32 Wireless_IsButtonHighlighted(s32);
 extern void Wireless_PushOamEntry(s32, s32, s32, s32, s32, s32, s32, s32);
-extern void Wireless_UploadMainOam(s32, s32);
+extern void Wireless_CopyMainOam(s32, s32);
 
 static inline void GetPos(const Ent *oam, u32 *x, u32 *y) {
     *x = (oam->w0 & 0x01ff0000) >> 16;
@@ -62,5 +62,5 @@ void Wireless_DrawFourChoiceScreen(void) {
     Wireless_DrawSprite(0x80, 0x5C, Wireless_IsButtonHighlighted(0x2B) + 0x31, 1);
     Wireless_DrawSprite(0x80, 0x80, Wireless_IsButtonHighlighted(0x2C) + 0x33, 1);
     Wireless_DrawSprite(0x80, 0xA4, Wireless_IsButtonHighlighted(0x2D) + 0x35, 1);
-    Wireless_UploadMainOam(0, 0x400);
+    Wireless_CopyMainOam(0, 0x400);
 }

@@ -107,14 +107,14 @@ void MIi_CpuCopy16(void *src, void *dst, s32 size);
 void *G2S_GetBG0ScrPtr(void);
 void MIi_CpuClear32(s32 v, void *dst, s32 size);
 void *G2S_GetBG1ScrPtr(void);
-void FreeBattle_DrawBgMessage(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f);
+void FreeBattle_DrawMessage(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f);
 void Sys_LoadOverlayByIndex(s32 a);
 void FreeBattle_SaveGame(s32 a);
 void Sys_UnloadOverlayByIndex(s32 a);
 s32 FreeBattle_IsRecordUsed(s32 a);
 s32 FreeBattle_ScrollByArrow(u32 sel);
 void FreeBattle_DragScrollbar(TPData *tp, Menu *m);
-void FreeBattle_HighlightRow(s32 a);
+void FreeBattle_HighlightStatRow(s32 a);
 void FreeBattle_ResetRowPalettes(void);
 void FreeBattle_ShowHelpPopup(s32 a, s32 b);
 u8 *FreeBattle_GetRecord(s32 a);
@@ -206,7 +206,7 @@ s32 FreeBattle_RunMenuLoop(void) {
                             FreeBattle_FadeOut(-16, 3);
                             MIi_CpuClear32(0, G2S_GetBG0ScrPtr(), 0x1000);
                             MIi_CpuCopy16(data_ov120_020f46dc.a40, G2S_GetBG1ScrPtr(), 0x800);
-                            FreeBattle_DrawBgMessage(9, 8, 9, 0, 1, 0);
+                            FreeBattle_DrawMessage(9, 8, 9, 0, 1, 0);
                             data_ov120_020f46dc.mode = 0x100;
                             FreeBattle_FadeIn(-16, 3);
                             for (i = 0; i < 4; i++) {
@@ -365,7 +365,7 @@ s32 FreeBattle_RunMenuLoop(void) {
                         }
                         Sound_PlaySe(0x87);
                         data_ov120_020f4210.sel = (u16) sel;
-                        FreeBattle_HighlightRow(data_ov120_020f4210.f1 + sel - 0x18);
+                        FreeBattle_HighlightStatRow(data_ov120_020f4210.f1 + sel - 0x18);
                         if (FreeBattle_WaitTouchRelease(sel) == 0) {
                             data_ov120_020f4210.sel = 0x23;
                             FreeBattle_ResetRowPalettes();

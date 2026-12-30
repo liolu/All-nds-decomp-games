@@ -40,7 +40,7 @@ src/auto/Sally_StepRandom.c:
     complete
     .text       start:0x020e2754 end:0x020e2774
 
-src/auto/Sally_MakeTextKeyLong.c:
+src/auto/Sally_MakeTextKey.c:
     complete
     .text       start:0x020e4358 end:0x020e4378
 
@@ -48,11 +48,11 @@ src/auto/Sally_InitRandom.c:
     complete
     .text       start:0x020e2728 end:0x020e2754
 
-src/auto/Sally_TransferMainOam.c:
+src/auto/Sally_CopyMainOam.c:
     complete
     .text       start:0x020e3b84 end:0x020e3bb0
 
-src/auto/Sally_TransferSubOam.c:
+src/auto/Sally_CopySubOam.c:
     complete
     .text       start:0x020e3bb0 end:0x020e3be0
 
@@ -60,7 +60,7 @@ src/auto/Sally_IsItemRowMarked.c:
     complete
     .text       start:0x020e7c34 end:0x020e7c68
 
-src/auto/Sally_LoadSlotPalette.c:
+src/auto/Sally_LoadObjExtPalette.c:
     complete
     .text       start:0x020ead84 end:0x020eadbc
 
@@ -92,7 +92,7 @@ src/auto/Sally_IsButtonHighlighted.c:
     complete
     .text       start:0x020e7bd8 end:0x020e7c34
 
-src/auto/Sally_CheckLidSleep.c:
+src/auto/Sally_SleepIfLidClosed.c:
     complete
     .text       start:0x020e26c0 end:0x020e2728
 
@@ -104,7 +104,7 @@ src/auto/Sally_FadeIn.c:
     complete
     .text       start:0x020e278c end:0x020e2830
 
-src/auto/Sally_ClearVideoMemory.c:
+src/auto/Sally_ClearVideo.c:
     complete
     .text       start:0x020e1870 end:0x020e191c
 
@@ -304,7 +304,7 @@ src/auto/Sally_RunScreen.c:
     complete
     .text       start:0x020e15a8 end:0x020e1650
 
-src/auto/Sally_ResetOamBuffer.c:
+src/auto/Sally_ClearOamBuffer.c:
     complete
     .text       start:0x020e3be0 end:0x020e3c28
 
@@ -460,7 +460,7 @@ src/auto/Sally_DrawSkillTabScreen.c:
     complete
     .text       start:0x020e86f4 end:0x020e8a84
 
-src/auto/Sally_ClearTextTilemapRect.c:
+src/auto/Sally_ClearTextArea.c:
     complete
     .text       start:0x020e4a5c end:0x020e4b44
 
@@ -560,7 +560,7 @@ src/auto/Sally_CalcUnitStat4.c:
     complete
     .text       start:0x020e9858 end:0x020e9978
 
-src/auto/Sally_DrawSkanaTextToObj.c:
+src/auto/Sally_DrawObjText.c:
     complete
     .text       start:0x020e4dd8 end:0x020e5010
 
@@ -580,7 +580,7 @@ src/auto/Sally_CalcUnitStat1.c:
     complete
     .text       start:0x020e966c end:0x020e975c
 
-src/auto/Sally_DrawSkanaTextToBg.c:
+src/auto/Sally_DrawBgText.c:
     complete
     .text       start:0x020e4b44 end:0x020e4dd8
 

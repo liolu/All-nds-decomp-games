@@ -1,7 +1,7 @@
 #include "m2c.h"
 
 M2C_UNK VBlankIntrWaitInGame();                      /* extern */
-M2C_UNK Option_CheckLidSleep();                      /* extern */
+M2C_UNK Option_SleepIfLidClosed();                      /* extern */
 M2C_UNK Option_StepRandom();                      /* extern */
 M2C_UNK Option_FrameHookStub();                      /* extern */
 M2C_UNK Option_DrawSubByPage();                      /* extern */
@@ -26,7 +26,7 @@ void Option_RunFrame(void) {
     *(u32 *) 0x04001018           = 0x01FF0000 & (data_ov115_020e4220.f.b << 24);
     *(u32 *) 0x0400101C           = 0x01FF0000 & (data_ov115_020e4220.f.b << 24);
     Option_StepRandom();
-    Option_CheckLidSleep();
+    Option_SleepIfLidClosed();
     Option_DrawMainByPage();
     Option_DrawSubByPage();
 }

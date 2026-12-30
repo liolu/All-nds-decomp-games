@@ -18,7 +18,7 @@ extern s32 data_ov112_020eed90[2];
 void VBlankIntrWaitInGame(void);
 void Sally_FrameHookStub(void);
 void Sally_StepRandom(void);
-void Sally_CheckLidSleep(void);
+void Sally_SleepIfLidClosed(void);
 void Sally_RedrawMainScreen(void);
 void Sally_DrawUnitStatusScreen(void);
 s32 CallTrsForLoop(void);
@@ -31,7 +31,7 @@ void Sally_RunFrame(void) {
     *(volatile u32 *) 0x4001018 = (data_ov112_020ec568.a << 24) & 0x1ff0000;
     *(volatile u32 *) 0x400101c = (data_ov112_020ec568.a << 24) & 0x1ff0000;
     Sally_StepRandom();
-    Sally_CheckLidSleep();
+    Sally_SleepIfLidClosed();
     Sally_RedrawMainScreen();
     Sally_DrawUnitStatusScreen();
     if (data_ov112_020ec568.b != 0) {

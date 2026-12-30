@@ -3,8 +3,8 @@
 #include "ov115_result.h"
 
 void MIi_CpuCopy16(void *, void *, s32);
-void Option_TransferSubOam(s32, s32);
-void Option_ResetOamBuffer(void);
+void Option_CopySubOam(s32, s32);
+void Option_ClearOamBuffer(void);
 void Option_DrawAnimCell(s32, s32, s32, s32);
 s32 Option_IsButtonPressed(s32);
 void Option_DrawScrollbar(void *);
@@ -22,7 +22,7 @@ void Option_DrawSaveDetailScreen(void) {
     *(volatile u16 *) 0x04001040 = 0x10E8;
     *(volatile u16 *) 0x04001044 = 0x28A8;
     *(volatile u32 *) 0x04001000 = (*(volatile u32 *) 0x04001000 & ~0xE000) | 0x2000;
-    Option_ResetOamBuffer();
+    Option_ClearOamBuffer();
     if (data_ov115_020e9140.b16 != 0) {
         Option_DrawAnimCell(0xF0, 0x10, 0x11, 0);
     }
@@ -36,7 +36,7 @@ void Option_DrawSaveDetailScreen(void) {
     } else {
         *(volatile u32 *) 0x04001000 = (*(volatile u32 *) 0x04001000 & ~0x1F00) | 0x1D00;
     }
-    Option_TransferSubOam(0, 0x400);
+    Option_CopySubOam(0, 0x400);
     if (data_ov115_020e9140.b18 != 0) {
         data_ov115_020e9140.b18 = 0;
     }

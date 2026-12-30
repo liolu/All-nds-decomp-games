@@ -116,8 +116,8 @@ Carte du monde, 10 fonctions.
 | Fonction | Adresse | Rôle | Fiabilité |
 | --- | --- | --- | --- |
 | `void WorldMap_LoadUiGraphics(void)` | `0x020e3008` | Charge et décompresse (LZ) les graphismes de /data/wmap.dat : palettes, tuiles BG et OBJ, écrans. | sûr |
-| `void WorldMap_FlushMainOam(s32 arg0, M2C_UNK arg1)` | `0x020e527c` | Copie l'OAM tampon vers l'OAM de l'écran principal. | sûr |
-| `void WorldMap_FlushSubOam(s32 arg0, M2C_UNK arg1)` | `0x020e52a8` | Copie l'OAM tampon vers l'OAM de l'écran secondaire. | sûr |
+| `void WorldMap_CopyMainOam(s32 arg0, M2C_UNK arg1)` | `0x020e527c` | Copie l'OAM tampon vers l'OAM de l'écran principal. | sûr |
+| `void WorldMap_CopySubOam(s32 arg0, M2C_UNK arg1)` | `0x020e52a8` | Copie l'OAM tampon vers l'OAM de l'écran secondaire. | sûr |
 | `void WorldMap_ClearOamBuffer(void)` | `0x020e52d8` | Cache les 128 sprites du tampon OAM et remet le compteur à zéro. | sûr |
 | `void WorldMap_DrawAffineSprite(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5)` | `0x020e5318` | Dessine un sprite composé avec matrice de rotation (affine) ; enveloppe de DrawSpriteAnim. | sûr |
 | `void WorldMap_DrawSpriteAnim(s32 x, s32 y, s32 anim, s32 prio, s32 *mtx, s32 affine, s32 mode)` | `0x020e5344` | Choisit l'image d'une animation selon le compteur VBlank (poids = durées) et ajoute ses cellules à l'OAM, affine facultatif. | sûr |
@@ -133,9 +133,9 @@ Préparation (Sally), 9 fonctions.
 | Fonction | Adresse | Rôle | Fiabilité |
 | --- | --- | --- | --- |
 | `void Sally_SetBgPriorities(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)` | `0x020e17c4` | Règle la priorité des plans BG0 à BG3 (arg1 à arg4) de l'écran principal (arg0 = 0) ou secondaire. | sûr |
-| `void Sally_TransferMainOam(s32 arg0, M2C_UNK arg1)` | `0x020e3b84` | Vide le cache et copie le tampon OAM vers l'OAM principal (0x07000000 + arg0, arg1 octets). | sûr |
-| `void Sally_TransferSubOam(s32 arg0, M2C_UNK arg1)` | `0x020e3bb0` | Vide le cache et copie le tampon OAM vers l'OAM secondaire (0x07000400 + arg0, arg1 octets). | sûr |
-| `void Sally_ResetOamBuffer(void)` | `0x020e3be0` | Désactive les 128 entrées du tampon OAM (attribut 0x200) et remet à zéro le compteur de sprites. | sûr |
+| `void Sally_CopyMainOam(s32 arg0, M2C_UNK arg1)` | `0x020e3b84` | Vide le cache et copie le tampon OAM vers l'OAM principal (0x07000000 + arg0, arg1 octets). | sûr |
+| `void Sally_CopySubOam(s32 arg0, M2C_UNK arg1)` | `0x020e3bb0` | Vide le cache et copie le tampon OAM vers l'OAM secondaire (0x07000400 + arg0, arg1 octets). | sûr |
+| `void Sally_ClearOamBuffer(void)` | `0x020e3be0` | Désactive les 128 entrées du tampon OAM (attribut 0x200) et remet à zéro le compteur de sprites. | sûr |
 | `void Sally_DrawCellClipped(void *arg0, s32 arg1)` | `0x020e3c28` | Dessine la cellule arg2 seulement si son y (arg1) est entre 25 et 160 (zone de liste défilante). | sûr |
 | `void Sally_PushOamClipped(s32 a0, s32 a1, s32 a2, s32 a3, s32 s4, s32 s5, s32 s6, s32 s7)` | `0x020e409c` | Ajoute une entrée OAM seulement si y est entre 25 et 160 ; mêmes arguments que Sally_PushOam. | sûr |
 | `void Sally_PushOam(s32 a0, s32 a1, s32 a2, s32 a3, s32 s4, s32 s5, s32 s6, s32 s7)` | `0x020e40e8` | Ajoute un sprite au tampon OAM : x, y, palette, numéro de tuile, effet, forme, priorité ; ignoré si plein ou tuile 0. | sûr |
@@ -149,9 +149,9 @@ Titre, 5 fonctions.
 | Fonction | Adresse | Rôle | Fiabilité |
 | --- | --- | --- | --- |
 | `void Title_SetBgPriorities(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)` | `0x020e1cb4` | Règle la priorité des plans BG0 à BG3 (arg1 à arg4) de l'écran principal (arg0 = 0) ou secondaire. | sûr |
-| `void Title_TransferMainOam(s32 arg0, M2C_UNK arg1)` | `0x020e2750` | Vide le cache et copie le tampon OAM vers l'OAM principal (arg0 = décalage, arg1 = taille). | sûr |
-| `void Title_TransferSubOam(s32 arg0, M2C_UNK arg1)` | `0x020e277c` | Vide le cache et copie le tampon OAM vers l'OAM secondaire (arg0 = décalage, arg1 = taille). | sûr |
-| `void Title_ResetOamBuffer(void)` | `0x020e27ac` | Désactive les 128 entrées du tampon OAM et remet le compteur de sprites à zéro. | sûr |
+| `void Title_CopyMainOam(s32 arg0, M2C_UNK arg1)` | `0x020e2750` | Vide le cache et copie le tampon OAM vers l'OAM principal (arg0 = décalage, arg1 = taille). | sûr |
+| `void Title_CopySubOam(s32 arg0, M2C_UNK arg1)` | `0x020e277c` | Vide le cache et copie le tampon OAM vers l'OAM secondaire (arg0 = décalage, arg1 = taille). | sûr |
+| `void Title_ClearOamBuffer(void)` | `0x020e27ac` | Désactive les 128 entrées du tampon OAM et remet le compteur de sprites à zéro. | sûr |
 | `void Title_InitBg1ByMode(void)` | `0x020e2ed8` | Selon le mode, efface la tilemap BG1 principale (mode 1) ou y copie le fond préparé (mode 2). | probable |
 
 ### ov114
@@ -161,9 +161,9 @@ Choix de la sauvegarde, 7 fonctions.
 | Fonction | Adresse | Rôle | Fiabilité |
 | --- | --- | --- | --- |
 | `void SaveSelect_SetBgPriorities(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)` | `0x020e1ba4` | Règle la priorité des plans BG0 à BG3 (arg1 à arg4) de l'écran principal (arg0 = 0) ou secondaire. | sûr |
-| `void SaveSelect_TransferMainOam(s32 arg0, M2C_UNK arg1)` | `0x020e2114` | Vide le cache et copie le tampon OAM vers l'OAM principal (arg0 = décalage, arg1 = taille). | sûr |
-| `void SaveSelect_TransferSubOam(s32 arg0, M2C_UNK arg1)` | `0x020e2140` | Vide le cache et copie le tampon OAM vers l'OAM secondaire (arg0 = décalage, arg1 = taille). | sûr |
-| `void SaveSelect_ResetOamBuffer(void)` | `0x020e2170` | Désactive les 128 entrées du tampon OAM et remet le compteur de sprites à zéro. | sûr |
+| `void SaveSelect_CopyMainOam(s32 arg0, M2C_UNK arg1)` | `0x020e2114` | Vide le cache et copie le tampon OAM vers l'OAM principal (arg0 = décalage, arg1 = taille). | sûr |
+| `void SaveSelect_CopySubOam(s32 arg0, M2C_UNK arg1)` | `0x020e2140` | Vide le cache et copie le tampon OAM vers l'OAM secondaire (arg0 = décalage, arg1 = taille). | sûr |
+| `void SaveSelect_ClearOamBuffer(void)` | `0x020e2170` | Désactive les 128 entrées du tampon OAM et remet le compteur de sprites à zéro. | sûr |
 | `void SaveSelect_PushOam(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7)` | `0x020e23a8` | Ajoute une entrée au tampon OAM : x, y, palette, tuile, effet, forme, priorité. | sûr |
 | `void SaveSelect_ClearMainSprites(void)` | `0x020e465c` | Efface les sprites et transfère l'OAM principal vide (mode 4). | probable |
 | `void SaveSelect_ClearSubSprites(void)` | `0x020e4674` | Efface les sprites et transfère l'OAM secondaire vide (mode 4). | probable |
@@ -175,9 +175,9 @@ Options, 5 fonctions.
 | Fonction | Adresse | Rôle | Fiabilité |
 | --- | --- | --- | --- |
 | `void Option_SetBgPriorities(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)` | `0x020e17e0` | Règle la priorité des plans BG0 à BG3 (arg1 à arg4) de l'écran principal (arg0 = 0) ou secondaire. | sûr |
-| `void Option_TransferMainOam(s32 arg0, M2C_UNK arg1)` | `0x020e3664` | Vide le cache et copie le tampon OAM vers l'OAM principal (arg0 = décalage, arg1 = taille). | sûr |
-| `void Option_TransferSubOam(s32 arg0, M2C_UNK arg1)` | `0x020e3690` | Vide le cache et copie le tampon OAM vers l'OAM secondaire (arg0 = décalage, arg1 = taille). | sûr |
-| `void Option_ResetOamBuffer(void)` | `0x020e36c0` | Désactive les 128 entrées du tampon OAM et remet le compteur de sprites à zéro. | sûr |
+| `void Option_CopyMainOam(s32 arg0, M2C_UNK arg1)` | `0x020e3664` | Vide le cache et copie le tampon OAM vers l'OAM principal (arg0 = décalage, arg1 = taille). | sûr |
+| `void Option_CopySubOam(s32 arg0, M2C_UNK arg1)` | `0x020e3690` | Vide le cache et copie le tampon OAM vers l'OAM secondaire (arg0 = décalage, arg1 = taille). | sûr |
+| `void Option_ClearOamBuffer(void)` | `0x020e36c0` | Désactive les 128 entrées du tampon OAM et remet le compteur de sprites à zéro. | sûr |
 | `void Option_PushOam(s32 arg0, u8 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7)` | `0x020e38f8` | Ajoute une entrée OAM (x, y, palette, tuile, effet, forme, priorité), ignorée si la tuile est 0 ou le tampon plein. | sûr |
 
 ### ov116
@@ -187,12 +187,12 @@ Résultats, 7 fonctions.
 | Fonction | Adresse | Rôle | Fiabilité |
 | --- | --- | --- | --- |
 | `void Result_SetBgPriorities(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)` | `0x020e15c0` | Règle la priorité des 4 plans BG (arg0 = écran 0 haut/principal ou 1 secondaire, arg1-arg4 = priorités) et la mémorise. | sûr |
-| `void Result_CopyOamMain(s32 arg0, M2C_UNK arg1)` | `0x020e2804` | Vide le cache puis copie la copie mémoire de l'OAM vers l'OAM principale (arg0 = décalage, arg1 = taille). | sûr |
+| `void Result_CopyMainOam(s32 arg0, M2C_UNK arg1)` | `0x020e2804` | Vide le cache puis copie la copie mémoire de l'OAM vers l'OAM principale (arg0 = décalage, arg1 = taille). | sûr |
 | `void Result_ClearOam(void)` | `0x020e2830` | Réinitialise les 128 entrées de l'OAM en mémoire (sprites cachés) et remet le compteur de sprites à zéro. | sûr |
 | `void Result_AddOamEntry(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7)` | `0x020e2a80` | Ajoute une entrée OAM brute (x, y, palette, tuile, effets, forme, priorité) si moins de 128 sprites. | sûr |
 | `void Result_AddBarSprites(u32 x, u32 a, int y)` | `0x020e2b10` | Ajoute quatre sprites larges côte à côte (pas de 64 pixels) formant une bande à la hauteur donnée. | probable |
 | `void Result_ResetRowPalettes(void)` | `0x020e3258` | Remet les palettes d'origine des lignes de texte du plan BG0, d'après une table de 8 x 3 rectangles. | probable |
-| `void Result_SetTileRowPalette(int x, int y, int n, int pal)` | `0x020e32e8` | Change la palette arg3 de deux lignes de arg2 tuiles du BG0 à partir de la tuile (arg0, arg1). | sûr |
+| `void Result_SetRowPalette(int x, int y, int n, int pal)` | `0x020e32e8` | Change la palette arg3 de deux lignes de arg2 tuiles du BG0 à partir de la tuile (arg0, arg1). | sûr |
 
 ### ov117
 
@@ -202,8 +202,8 @@ Encyclopédie, 14 fonctions.
 | --- | --- | --- | --- |
 | `void Memo_SetBgPriorities(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)` | `0x020e15e0` | Règle la priorité des 4 plans BG (arg0 = écran, arg1-arg4 = priorités) et la mémorise. | sûr |
 | `void Memo_LoadMissionPicture(s32 arg)` | `0x020e1e54` | Charge depuis /data/titleload.dat l'image (27 x 17 tuiles) de la mission arg0 sur BG1 bas ; -1 l'efface. | sûr |
-| `void Memo_CopyOamMain(s32 arg0, M2C_UNK arg1)` | `0x020e4f7c` | Vide le cache puis copie l'OAM en mémoire vers l'OAM principale. | sûr |
-| `void Memo_CopyOamSub(s32 arg0, M2C_UNK arg1)` | `0x020e4fa8` | Vide le cache puis copie l'OAM en mémoire vers l'OAM secondaire. | sûr |
+| `void Memo_CopyMainOam(s32 arg0, M2C_UNK arg1)` | `0x020e4f7c` | Vide le cache puis copie l'OAM en mémoire vers l'OAM principale. | sûr |
+| `void Memo_CopySubOam(s32 arg0, M2C_UNK arg1)` | `0x020e4fa8` | Vide le cache puis copie l'OAM en mémoire vers l'OAM secondaire. | sûr |
 | `void Memo_ClearOam(void)` | `0x020e4fd8` | Cache les 128 sprites de l'OAM en mémoire et remet le compteur à zéro. | sûr |
 | `void Memo_AddOamEntry(s32 arg0, u8 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7)` | `0x020e53dc` | Ajoute une entrée OAM brute (position, palette, tuile, effets, forme) si moins de 128 sprites. | sûr |
 | `void Memo_AddBarSprites(s32 x, s32 pal, s32 tile)` | `0x020e5474` | Ajoute quatre sprites larges côte à côte (pas de 64 pixels) formant une bande horizontale. | probable |
@@ -211,7 +211,7 @@ Encyclopédie, 14 fonctions.
 | `void Memo_ClearSpriteSet16(void)` | `0x020e573c` | Cache seize entrées du tampon OAM de texte à +0x414. | probable |
 | `void Memo_ClearStatOam(s32 arg0)` | `0x020e5770` | Cache les huit sprites de texte du groupe arg0 de la fiche monstre. | probable |
 | `void Memo_ResetRowPalettes(void)` | `0x020e7450` | Remet les palettes d'origine des lignes de statistiques du BG0 bas (table 8 x 3). | probable |
-| `void Memo_SetTileRowPalette(s32 a, s32 b, s32 n, s32 pal)` | `0x020e74e0` | Change la palette arg3 de deux lignes de arg2 tuiles du BG0 bas depuis (arg0, arg1). | sûr |
+| `void Memo_SetRowPalette(s32 a, s32 b, s32 n, s32 pal)` | `0x020e74e0` | Change la palette arg3 de deux lignes de arg2 tuiles du BG0 bas depuis (arg0, arg1). | sûr |
 | `void Memo_ClearStatTextOam(void)` | `0x020e9e90` | Cache les 12 x 8 sprites de texte du tampon à +0x794. | probable |
 | `void Memo_ClearListTextOam(void)` | `0x020e9ee0` | Cache les 12 x 8 sprites de noms de liste du tampon à +0x494. | probable |
 
@@ -222,7 +222,7 @@ Histoire (chapitres), 4 fonctions.
 | Fonction | Adresse | Rôle | Fiabilité |
 | --- | --- | --- | --- |
 | `void Story_DrawFrame(void)` | `0x020e1c9c` | Efface l'OAM, anime la carte puis copie l'OAM. | sûr |
-| `void Story_CopyOam(s32 arg0, M2C_UNK arg1)` | `0x020e1dd0` | Vide le cache puis copie l'OAM en mémoire vers l'OAM principale. | sûr |
+| `void Story_CopyMainOam(s32 arg0, M2C_UNK arg1)` | `0x020e1dd0` | Vide le cache puis copie l'OAM en mémoire vers l'OAM principale. | sûr |
 | `void Story_ClearOam(void)` | `0x020e1dfc` | Cache les 128 sprites de l'OAM en mémoire et remet le compteur à zéro. | sûr |
 | `void Story_SetBgPriorities(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)` | `0x020e2bb4` | Règle la priorité des quatre plans BG de l'écran arg0 avec arg1 à arg4. | sûr |
 
@@ -237,8 +237,8 @@ Scènes de dialogue, 11 fonctions.
 | `void Event_InitCreditsBg(void)` | `0x020ea754` | Remplit la tilemap BG0 avec les tuiles 0 à 1023 et efface les caractères pour le générique défilant. | sûr |
 | `void Event_DrawMainSprites(void)` | `0x020eb9e8` | Construit puis copie l'OAM de l'écran principal (sprites). | sûr |
 | `void Event_DrawSubSprites(void)` | `0x020eba24` | Construit puis copie l'OAM de l'écran secondaire (sprites). | sûr |
-| `void Event_CopyOamMain(s32 arg0, M2C_UNK arg1)` | `0x020ebb18` | Vide le cache et copie l'OAM en mémoire vers l'OAM principale. | sûr |
-| `void Event_CopyOamSub(s32 arg0, M2C_UNK arg1)` | `0x020ebb44` | Vide le cache et copie l'OAM en mémoire vers l'OAM secondaire. | sûr |
+| `void Event_CopyMainOam(s32 arg0, M2C_UNK arg1)` | `0x020ebb18` | Vide le cache et copie l'OAM en mémoire vers l'OAM principale. | sûr |
+| `void Event_CopySubOam(s32 arg0, M2C_UNK arg1)` | `0x020ebb44` | Vide le cache et copie l'OAM en mémoire vers l'OAM secondaire. | sûr |
 | `void Event_ClearOam(void)` | `0x020ebb74` | Cache les 128 sprites en mémoire et remet le compteur à zéro. | sûr |
 | `void Event_AddOamEntry(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7)` | `0x020ebbbc` | Ajoute une entrée OAM brute (position, palette, tuile, effets, forme, priorité, miroir). | sûr |
 | `void Event_Cmd20_SetBackground(void)` | `0x020ee8f0` | Commande 0x20 image1 image2 écran sens (9 octets) : charge le fond (images d'eventchar.dat, -1 = vide). | sûr |
@@ -251,8 +251,8 @@ Combat libre, 9 fonctions.
 | Fonction | Adresse | Rôle | Fiabilité |
 | --- | --- | --- | --- |
 | `void FreeBattle_SetBgPriorities(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)` | `0x020e9c40` | Règle les priorités des plans BG0-BG3 (arg1 à arg4) de l'écran arg0 (0 principal, 1 secondaire) avec mémorisation des valeurs courantes. | sûr |
-| `void FreeBattle_UploadMainOam(s32 arg0, M2C_UNK arg1)` | `0x020ec1f4` | Copie le tampon OAM de travail vers l'OAM de l'écran principal (0x07000000). | sûr |
-| `void FreeBattle_UploadSubOam(s32 arg0, M2C_UNK arg1)` | `0x020ec220` | Copie le tampon OAM de travail vers l'OAM de l'écran secondaire. | sûr |
+| `void FreeBattle_CopyMainOam(s32 arg0, M2C_UNK arg1)` | `0x020ec1f4` | Copie le tampon OAM de travail vers l'OAM de l'écran principal (0x07000000). | sûr |
+| `void FreeBattle_CopySubOam(s32 arg0, M2C_UNK arg1)` | `0x020ec220` | Copie le tampon OAM de travail vers l'OAM de l'écran secondaire. | sûr |
 | `void FreeBattle_ClearOamBuffer(void)` | `0x020ec250` | Vide le tampon OAM de travail (128 sprites) et remet le compteur de sprites à zéro (+0xA14). | sûr |
 | `void FreeBattle_DrawSpriteClippedY(void *arg0, s32 arg1)` | `0x020ec290` | Dessine un sprite animé seulement si sa position y est strictement entre 0x28 et 0xC8 (zone de liste). | sûr |
 | `void FreeBattle_DrawSprite(s32 a0, s32 a1, s32 a2, s32 a3)` | `0x020ec2ac` | Dessine un sprite animé (x, y, animation, priorité) au temps courant tiré du compteur d'images. | probable |
@@ -268,8 +268,8 @@ Salon sans fil, 11 fonctions.
 | --- | --- | --- | --- |
 | `void Wireless_SetBgPriorities(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)` | `0x020e9ac8` | Règle les priorités des plans BG0-BG3 de l'écran arg0 (0 principal, 1 secondaire). | sûr |
 | `void Wireless_ExpandNibblesToHalfwords(u8 *src, s16 *dst)` | `0x020ea694` | Convertit 0x100 octets de demi-octets (4 bits) en valeurs plus larges, pour des tuiles 8 bits. | probable |
-| `void Wireless_UploadMainOam(s32 arg0, M2C_UNK arg1)` | `0x020eae0c` | Copie le tampon de sprites vers l'OAM de l'écran principal. | sûr |
-| `void Wireless_UploadSubOam(s32 arg0, M2C_UNK arg1)` | `0x020eae38` | Copie le tampon de sprites vers l'OAM de l'écran secondaire. | sûr |
+| `void Wireless_CopyMainOam(s32 arg0, M2C_UNK arg1)` | `0x020eae0c` | Copie le tampon de sprites vers l'OAM de l'écran principal. | sûr |
+| `void Wireless_CopySubOam(s32 arg0, M2C_UNK arg1)` | `0x020eae38` | Copie le tampon de sprites vers l'OAM de l'écran secondaire. | sûr |
 | `void Wireless_ClearOamBuffer(void)` | `0x020eae68` | Vide le tampon OAM de travail et remet le compteur de sprites à zéro. | sûr |
 | `void Wireless_DrawSprite(s32 a0, s32 a1, s32 a2, s32 a3)` | `0x020eaea8` | Dessine un sprite animé (x, y, animation, priorité) au temps courant. | probable |
 | `void Wireless_PushOamEntry(s32 arg0, u8 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7)` | `0x020eb2ac` | Ajoute une entrée OAM : position, palette, tuile, effet, forme, priorité et mode. | sûr |
@@ -286,8 +286,8 @@ Salon sans fil, 11 fonctions.
 | --- | --- | --- | --- |
 | `void Wifi_SetBgPriorities(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)` | `0x020528a8` | Règle les priorités des plans BG0-BG3 de l'écran arg0 (0 principal, 1 secondaire). | sûr |
 | `void Wifi_ExpandNibblesToHalfwords(u8 *a, u16 *b)` | `0x02052e94` | Élargit 0x100 octets de demi-octets en valeurs plus grandes, pour des tuiles 8 bits. | probable |
-| `void Wifi_UploadMainOam(s32 arg0, M2C_UNK arg1)` | `0x02054d5c` | Copie le tampon de sprites vers l'OAM de l'écran principal. | sûr |
-| `void Wifi_UploadSubOam(s32 arg0, M2C_UNK arg1)` | `0x02054d88` | Copie le tampon de sprites vers l'OAM de l'écran secondaire. | sûr |
+| `void Wifi_CopyMainOam(s32 arg0, M2C_UNK arg1)` | `0x02054d5c` | Copie le tampon de sprites vers l'OAM de l'écran principal. | sûr |
+| `void Wifi_CopySubOam(s32 arg0, M2C_UNK arg1)` | `0x02054d88` | Copie le tampon de sprites vers l'OAM de l'écran secondaire. | sûr |
 | `void Wifi_ClearOamBuffer(void)` | `0x02054db8` | Vide le tampon OAM de travail avant de redessiner les sprites. | sûr |
 | `void Wifi_DrawSpriteClipped(s32 a0, s32 a1, s32 a2, s32 a3)` | `0x02054df8` | Dessine un sprite seulement s'il est dans la zone verticale visible de la liste. | probable |
 | `void Wifi_DrawSprite(s32 a0, s32 a1, s32 a2, s32 a3)` | `0x02054e24` | Dessine un sprite animé (x, y, animation, priorité) au temps courant. | probable |

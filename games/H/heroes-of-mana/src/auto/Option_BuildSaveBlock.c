@@ -31,7 +31,7 @@ typedef struct {
 void MI_CpuCopy8(void *, void *, s32);
 void OS_FreeToHeap(s32, s32, void *);
 Save *GetSaveGameData(s32 *);
-s32 Option_RandomBelow(s32);
+s32 Option_GetRandom(s32);
 void Option_EncryptSaveData(void *);
 u8 Option_ChecksumSavePayload(void *);
 u8 Option_ChecksumSaveHeader(void *);
@@ -49,7 +49,7 @@ void Option_BuildSaveBlock(Obj *o, s32 arg1) {
     o->vt  = 0x204D6F48;
     o->a   = 2;
     o->b   = 0;
-    o->c   = (u8) Option_RandomBelow(0x100);
+    o->c   = (u8) Option_GetRandom(0x100);
     o->e   = 0;
     o->g   = arg1;
     o->k   = sv->k;

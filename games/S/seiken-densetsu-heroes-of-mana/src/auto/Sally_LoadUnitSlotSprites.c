@@ -68,7 +68,7 @@ void FS_InitFile(FSFile *);
 void FS_CloseFile(FSFile *);
 s32 FS_ReadFile(FSFile *, void *, s32);
 void *ReadAnaFile(s32, Prm *, u32 *);
-void Sally_LoadSlotPalette(void *, s32);
+void Sally_LoadObjExtPalette(void *, s32);
 void Sally_Expand4bppTo8bpp(void *, void *);
 extern G *data_02038538;
 extern Pair data_ov003_020a9608[];
@@ -121,7 +121,7 @@ void Sally_LoadUnitSlotSprites(void) {
             Sally_Expand4bppTo8bpp(buf, (u8 *) (i * 0x800) + (u32) d);
             FS_ReadFile(&file, &len, 4);
             FS_ReadFile(&file, buf, len);
-            Sally_LoadSlotPalette(buf, i);
+            Sally_LoadObjExtPalette(buf, i);
         }
     }
     OS_FreeToHeap(0, -1, buf);
@@ -138,7 +138,7 @@ void Sally_LoadUnitSlotSprites(void) {
                 prm.b = 4;
                 prm.c = data_ov003_020a9608[k].b;
                 buf   = ReadAnaFile(3, &prm, &size);
-                Sally_LoadSlotPalette(buf, i);
+                Sally_LoadObjExtPalette(buf, i);
                 OS_FreeToHeap(0, -1, buf);
             }
         }

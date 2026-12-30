@@ -32,15 +32,15 @@ src/auto/Title_InitRandom.c:
     complete
     .text       start:0x020e219c end:0x020e21c8
 
-src/auto/Title_TransferMainOam.c:
+src/auto/Title_CopyMainOam.c:
     complete
     .text       start:0x020e2730 end:0x020e275c
 
-src/auto/Title_TransferSubOam.c:
+src/auto/Title_CopySubOam.c:
     complete
     .text       start:0x020e275c end:0x020e278c
 
-src/auto/Title_CheckLidSleep.c:
+src/auto/Title_SleepIfLidClosed.c:
     complete
     .text       start:0x020e2168 end:0x020e219c
 
@@ -68,7 +68,7 @@ src/auto/Title_FadeInEx.c:
     complete
     .text       start:0x020e21f8 end:0x020e229c
 
-src/auto/Title_ClearVideoMemory.c:
+src/auto/Title_ClearVideo.c:
     complete
     .text       start:0x020e1d40 end:0x020e1dec
 
@@ -152,7 +152,7 @@ src/auto/Title_AllocBuffers.c:
     complete
     .text       start:0x020e1720 end:0x020e17d8
 
-src/auto/Title_ResetOamBuffer.c:
+src/auto/Title_ClearOamBuffer.c:
     complete
     .text       start:0x020e278c end:0x020e27cc
 
@@ -176,7 +176,7 @@ src/auto/Title_IsButtonPressed.c:
     complete
     .text       start:0x020e2be8 end:0x020e2c70
 
-src/auto/Title_DrawSkanaTextToBg.c:
+src/auto/Title_DrawBgText.c:
     complete
     .text       start:0x020e3bec end:0x020e3ea4
 
@@ -200,11 +200,11 @@ src/auto/Title_CyclePromptPalette.c:
     complete
     .text       start:0x020e1c38 end:0x020e1c94
 
-src/auto/Title_ClearTextTilemapRect.c:
+src/auto/Title_ClearTextArea.c:
     complete
     .text       start:0x020e37cc end:0x020e38b4
 
-src/auto/Title_RenderStringTiles.c:
+src/auto/Title_BuildTextTiles.c:
     complete
     .text       start:0x020e38b4 end:0x020e3bec
 

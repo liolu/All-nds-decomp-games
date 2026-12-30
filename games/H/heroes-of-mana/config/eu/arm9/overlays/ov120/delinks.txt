@@ -4,7 +4,7 @@
     .data       start:0x020f3280 end:0x020f4200 kind:data align:32
     .bss        start:0x020f4200 end:0x020f5160 kind:bss align:32
 
-src/auto/FreeBattle_AdvanceRandom.c:
+src/auto/FreeBattle_StepRandom.c:
     complete
     .text       start:0x020eb0cc end:0x020eb0e4
 
@@ -12,7 +12,7 @@ src/auto/FreeBattle_WaitFrames.c:
     complete
     .text       start:0x020eb0e4 end:0x020eb0fc
 
-src/auto/FreeBattle_SetTextStyleType4.c:
+src/auto/FreeBattle_MakeTextKeyShort.c:
     complete
     .text       start:0x020ec6fc end:0x020ec714
 
@@ -20,23 +20,23 @@ src/auto/FreeBattle_DrawEmptyMainScreen.c:
     complete
     .text       start:0x020eeb8c end:0x020eeba4
 
-src/auto/FreeBattle_SetTextSourceType8.c:
+src/auto/FreeBattle_MakeTextKey.c:
     complete
     .text       start:0x020ec714 end:0x020ec734
 
-src/auto/FreeBattle_GetMapGradeReward.c:
+src/auto/FreeBattle_GetRankReward.c:
     complete
     .text       start:0x020f171c end:0x020f1740
 
-src/auto/FreeBattle_HighlightRow.c:
+src/auto/FreeBattle_HighlightStatRow.c:
     complete
     .text       start:0x020ef0d0 end:0x020ef0f8
 
-src/auto/FreeBattle_UploadMainOam.c:
+src/auto/FreeBattle_CopyMainOam.c:
     complete
     .text       start:0x020ec1f4 end:0x020ec220
 
-src/auto/FreeBattle_UploadSubOam.c:
+src/auto/FreeBattle_CopySubOam.c:
     complete
     .text       start:0x020ec220 end:0x020ec250
 
@@ -60,7 +60,7 @@ src/auto/FreeBattle_ClearRedrawFlags.c:
     complete
     .text       start:0x020f01dc end:0x020f0218
 
-src/auto/FreeBattle_GetGradeFromScore.c:
+src/auto/FreeBattle_GetOverallRank.c:
     complete
     .text       start:0x020f169c end:0x020f16dc
 
@@ -84,7 +84,7 @@ src/auto/FreeBattle_FadeIn.c:
     complete
     .text       start:0x020eb0fc end:0x020eb1a0
 
-src/auto/FreeBattle_ResetVideo.c:
+src/auto/FreeBattle_ClearVideo.c:
     complete
     .text       start:0x020e9d5c end:0x020e9e28
 
@@ -96,7 +96,7 @@ src/auto/FreeBattle_ShowQuitConfirm.c:
     complete
     .text       start:0x020f110c end:0x020f12d8
 
-src/auto/FreeBattle_EmptyFrameHook.c:
+src/auto/FreeBattle_FrameHookStub.c:
     complete
     .text       start:0x020eb208 end:0x020eb20c
 
@@ -104,7 +104,7 @@ src/auto/FreeBattle_DrawSpriteClippedY.c:
     complete
     .text       start:0x020ec290 end:0x020ec2ac
 
-src/auto/FreeBattle_DrawRankValue.c:
+src/auto/FreeBattle_DrawRankDigit.c:
     complete
     .text       start:0x020ee414 end:0x020ee458
 
@@ -120,7 +120,7 @@ src/auto/FreeBattle_UpdateFrame.c:
     complete
     .text       start:0x020eb20c end:0x020eb2b8
 
-src/auto/FreeBattle_DrawBgMessage.c:
+src/auto/FreeBattle_DrawMessage.c:
     complete
     .text       start:0x020ec734 end:0x020ec798
 
@@ -260,15 +260,15 @@ src/auto/FreeBattle_ClearMainTextSprites.c:
     complete
     .text       start:0x020f0268 end:0x020f02b8
 
-src/auto/FreeBattle_LookupGradeByPercent.c:
+src/auto/FreeBattle_ScoreToRankPoints.c:
     complete
     .text       start:0x020f15b4 end:0x020f169c
 
-src/auto/FreeBattle_FindMapRankParams.c:
+src/auto/FreeBattle_FindMissionEntry.c:
     complete
     .text       start:0x020f16dc end:0x020f171c
 
-src/auto/FreeBattle_IsRankCriterionReversed.c:
+src/auto/FreeBattle_TestMissionFlag.c:
     complete
     .text       start:0x020f1740 end:0x020f17c8
 
@@ -280,7 +280,7 @@ src/auto/FreeBattle_ResetRowPalettes.c:
     complete
     .text       start:0x020ef068 end:0x020ef0d0
 
-src/auto/FreeBattle_GradeRecordStat.c:
+src/auto/FreeBattle_ComputeCategoryRank.c:
     complete
     .text       start:0x020f17c8 end:0x020f19cc
 
@@ -304,7 +304,7 @@ src/auto/FreeBattle_IsRecordUsed.c:
     complete
     .text       start:0x020eb600 end:0x020eb63c
 
-src/auto/FreeBattle_DrawBgNumberSuffixed.c:
+src/auto/FreeBattle_DrawNumberWithUnit.c:
     complete
     .text       start:0x020ed530 end:0x020ed570
 
@@ -388,7 +388,7 @@ src/auto/FreeBattle_LoadPreviewAnim.c:
     complete
     .text       start:0x020eade8 end:0x020eaff4
 
-src/auto/FreeBattle_DrawPlayTime.c:
+src/auto/FreeBattle_DrawTimeHms.c:
     complete
     .text       start:0x020ee350 end:0x020ee414
 
@@ -448,7 +448,7 @@ src/auto/FreeBattle_DrawRecordListScreen.c:
     complete
     .text       start:0x020ef4ec end:0x020ef8cc
 
-src/auto/FreeBattle_DrawBgNumber.c:
+src/auto/FreeBattle_DrawNumberBg.c:
     complete
     .text       start:0x020ed39c end:0x020ed530
 

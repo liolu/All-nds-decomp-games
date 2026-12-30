@@ -25,7 +25,7 @@ extern G data_ov112_020e7668;
 extern u8 data_ov112_020e7664[];
 extern u8 data_ov112_020e7afc[];
 
-void Sally_ResetOamBuffer(void);
+void Sally_ClearOamBuffer(void);
 void Sally_DrawLinkLevelIcon(s32);
 void Sally_DrawAnimCell(s32, s32, s32, s32);
 s32 Sally_IsButtonHighlighted(s32, s32);
@@ -33,11 +33,11 @@ s32 Sally_IsScrollArrowPressed(s32, s32);
 void Sally_DrawListEdgeStrip(s32, s32, s32);
 void Sally_DrawSkillList(void);
 void Sally_DrawListScrollbar(void);
-void Sally_TransferMainOam(s32, s32);
+void Sally_CopyMainOam(s32, s32);
 void Sally_DrawUiMessage(s32, s32, s32, s32, s32, s32);
 void Sally_DrawSkillTypeTextGroup8(s32, s32, s32, s32, s32);
 void Sally_DrawSkillDescription(s32, s32, s32, s32, s32);
-void Sally_ClearTextTilemapRect(s32, s32, s32, s32, s32, s32);
+void Sally_ClearTextArea(s32, s32, s32, s32, s32, s32);
 void Sally_CaptureScreenToObjVram(s32);
 
 void Sally_DrawSkillTabScreen(void) {
@@ -47,7 +47,7 @@ void Sally_DrawSkillTabScreen(void) {
     *(u16 *) 0x4000040     = 0x18e8;
     *(u16 *) 0x4000044     = 0x96c0;
     *(u32 *) 0x4000000     = (*(u32 *) 0x4000000 & ~0xe000) | 0x2000;
-    Sally_ResetOamBuffer();
+    Sally_ClearOamBuffer();
     Sally_DrawLinkLevelIcon(0);
     Sally_DrawAnimCell(0x50, 0x10, 0x7c, 1);
     if (data_ov112_020e7668.w.a == 0) {
@@ -71,7 +71,7 @@ void Sally_DrawSkillTabScreen(void) {
     }
     Sally_DrawSkillList();
     Sally_DrawListScrollbar();
-    Sally_TransferMainOam(0, 0x400);
+    Sally_CopyMainOam(0, 0x400);
     if (data_ov112_020e7668.w.b == 0) {
         return;
     }
@@ -82,7 +82,7 @@ void Sally_DrawSkillTabScreen(void) {
     } else if (((H *) data_ov112_020e7afc)->d44 != 0) {
         Sally_DrawSkillDescription(4, 0x15, ((H *) data_ov112_020e7afc)->d44, 0, 0);
     } else {
-        Sally_ClearTextTilemapRect(4, 0x15, 0x1a, 2, 0, 0);
+        Sally_ClearTextArea(4, 0x15, 0x1a, 2, 0, 0);
     }
     Sally_CaptureScreenToObjVram(1);
 }

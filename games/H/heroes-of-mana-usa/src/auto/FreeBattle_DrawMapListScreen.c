@@ -29,7 +29,7 @@ extern void FreeBattle_DrawSpriteClippedY(s32, s32, s32, s32);
 extern s32 FreeBattle_IsButtonHighlighted(s32);
 extern void FreeBattle_PushOamEntry(s32, s32, s32, s32, s32, s32, s32, s32);
 extern void FreeBattle_DrawScrollbar(void *);
-extern void FreeBattle_UploadSubOam(s32, s32);
+extern void FreeBattle_CopySubOam(s32, s32);
 
 static inline void GetPos(const Ent *oam, u32 *x, u32 *y) {
     *x = (oam->w0 & 0x01ff0000) >> 16;
@@ -98,7 +98,7 @@ void FreeBattle_DrawMapListScreen(void) {
     FreeBattle_DrawSprite(0xF4, 0x2C, FreeBattle_IsButtonHighlighted(10) + 0x12, 1);
     FreeBattle_DrawSprite(0xF4, 0xB4, FreeBattle_IsButtonHighlighted(11) + 0x14, 1);
     FreeBattle_DrawScrollbar(&data_ov120_020f5108);
-    FreeBattle_UploadSubOam(0, 0x400);
+    FreeBattle_CopySubOam(0, 0x400);
     if (((data_ov120_020f46bc.a14 << 13) >> 31) != 0) {
         data_ov120_020f46bc.a14 &= ~0x40000;
     }

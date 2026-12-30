@@ -19,7 +19,7 @@ typedef struct {
     Flags fl;
 } Gm;
 
-void Sally_ResetOamBuffer(void);
+void Sally_ClearOamBuffer(void);
 void Sally_DrawLinkLevelIcon(s32);
 void Sally_DrawAnimCell(s32, s32, s32, s32);
 s32 Sally_IsButtonHighlighted(s32, s32);
@@ -27,10 +27,10 @@ s32 Sally_IsScrollArrowPressed(s32, s32);
 void Sally_DrawListEdgeStrip(s32, s32, s32);
 void Sally_DrawItemList(void);
 void Sally_DrawListScrollbar(void);
-void Sally_TransferMainOam(s32, s32);
+void Sally_CopyMainOam(s32, s32);
 void Sally_DrawUiMessage(s32, s32, s32, s32, s32, s32);
 void Sally_DrawItemTextGroup5(s32, s32, s32, s32, s32);
-void Sally_ClearTextTilemapRect(s32, s32, s32, s32, s32, s32);
+void Sally_ClearTextArea(s32, s32, s32, s32, s32, s32);
 void Sally_CaptureScreenToObjVram(s32);
 
 extern u8 data_ov112_020ec564[];
@@ -45,7 +45,7 @@ void Sally_DrawItemTabScreen(void) {
 
     data_ov112_020ec568.w0 = 0x200;
     data_ov112_020ec568.w8 = 0x320;
-    Sally_ResetOamBuffer();
+    Sally_ClearOamBuffer();
     Sally_DrawLinkLevelIcon(0);
     Sally_DrawAnimCell(0x50, 0x10, 0x7C, 1);
     if (data_ov112_020ec568.fl.a == 0) {
@@ -72,7 +72,7 @@ void Sally_DrawItemTabScreen(void) {
     }
     Sally_DrawItemList();
     Sally_DrawListScrollbar();
-    Sally_TransferMainOam(0, 0x400);
+    Sally_CopyMainOam(0, 0x400);
     if (data_ov112_020ec568.fl.b == 0) {
         return;
     }
@@ -95,7 +95,7 @@ void Sally_DrawItemTabScreen(void) {
     if (v != 0 && v != 0x1FF + 0xFE00) {
         Sally_DrawItemTextGroup5(4, 0x15, v, 0, 0);
     } else {
-        Sally_ClearTextTilemapRect(4, 0x15, 0x1C, 2, 0, 0);
+        Sally_ClearTextArea(4, 0x15, 0x1C, 2, 0, 0);
     }
     Sally_CaptureScreenToObjVram(0);
 }

@@ -17,9 +17,9 @@ typedef struct {
     u32 pad10 : 2;
 } Rec;
 
-s32 FreeBattle_DrawBgNumber(u32, s32, s32, s32, s32, s32, s32);
+s32 FreeBattle_DrawNumberBg(u32, s32, s32, s32, s32, s32, s32);
 Rec *FreeBattle_FindRecordByMapId(u32);
-void FreeBattle_DrawPlayTime(s32, s32, u32, u32, u32, s32);
+void FreeBattle_DrawTimeHms(s32, s32, u32, u32, u32, s32);
 extern Rec *data_ov120_020ef168;
 extern s32 data_ov120_020ef63c[];
 
@@ -35,32 +35,32 @@ void FreeBattle_DrawResultVsBest(s32 arg0, s32 arg1) {
     data_ov120_020ef63c[3] = 0x5A0;
     t                      = p->f4;
     m                      = t / 60;
-    FreeBattle_DrawPlayTime(0x14, arg0 + 9, t / 3600 / 60, t / 3600 % 60, m % 60, arg1);
-    FreeBattle_DrawBgNumber(p->a, 0x18, arg0 + 0xF, 3, 1, arg1, 0x380);
-    FreeBattle_DrawBgNumber(p->b, 0x18, arg0 + 0x15, 3, 1, arg1, 0x380);
-    FreeBattle_DrawBgNumber(p->c, 0x18, arg0 + 0x1B, 3, 1, arg1, 0x380);
-    FreeBattle_DrawBgNumber(p->d, 0x17, arg0 + 0x21, 4, 1, arg1, 0x380);
-    FreeBattle_DrawBgNumber(p->e, 0x17, arg0 + 0x27, 4, 1, arg1, 0x380);
-    FreeBattle_DrawBgNumber(p->f, 0x18, arg0 + 0x2D, 3, 1, arg1, 0x380);
-    FreeBattle_DrawBgNumber(p->g, 0x17, arg0 + 0x33, 4, 1, arg1, 0x380);
+    FreeBattle_DrawTimeHms(0x14, arg0 + 9, t / 3600 / 60, t / 3600 % 60, m % 60, arg1);
+    FreeBattle_DrawNumberBg(p->a, 0x18, arg0 + 0xF, 3, 1, arg1, 0x380);
+    FreeBattle_DrawNumberBg(p->b, 0x18, arg0 + 0x15, 3, 1, arg1, 0x380);
+    FreeBattle_DrawNumberBg(p->c, 0x18, arg0 + 0x1B, 3, 1, arg1, 0x380);
+    FreeBattle_DrawNumberBg(p->d, 0x17, arg0 + 0x21, 4, 1, arg1, 0x380);
+    FreeBattle_DrawNumberBg(p->e, 0x17, arg0 + 0x27, 4, 1, arg1, 0x380);
+    FreeBattle_DrawNumberBg(p->f, 0x18, arg0 + 0x2D, 3, 1, arg1, 0x380);
+    FreeBattle_DrawNumberBg(p->g, 0x17, arg0 + 0x33, 4, 1, arg1, 0x380);
     q = FreeBattle_FindRecordByMapId(data_ov120_020ef168->h);
     if (q == NULL) {
-        FreeBattle_DrawPlayTime(4, arg0 + 9, 0, 0, 0, arg1);
-        FreeBattle_DrawBgNumber(0, 8, arg0 + 0xF, 3, 1, arg1, 0x380);
-        FreeBattle_DrawBgNumber(0, 8, arg0 + 0x15, 3, 1, arg1, 0x380);
-        FreeBattle_DrawBgNumber(0, 8, arg0 + 0x1B, 3, 1, arg1, 0x380);
-        FreeBattle_DrawBgNumber(0, 7, arg0 + 0x21, 4, 1, arg1, 0x380);
-        FreeBattle_DrawBgNumber(0, 7, arg0 + 0x27, 4, 1, arg1, 0x380);
-        FreeBattle_DrawBgNumber(0, 8, arg0 + 0x2D, 3, 1, arg1, 0x380);
-        FreeBattle_DrawBgNumber(0, 7, arg0 + 0x33, 4, 1, arg1, 0x380);
+        FreeBattle_DrawTimeHms(4, arg0 + 9, 0, 0, 0, arg1);
+        FreeBattle_DrawNumberBg(0, 8, arg0 + 0xF, 3, 1, arg1, 0x380);
+        FreeBattle_DrawNumberBg(0, 8, arg0 + 0x15, 3, 1, arg1, 0x380);
+        FreeBattle_DrawNumberBg(0, 8, arg0 + 0x1B, 3, 1, arg1, 0x380);
+        FreeBattle_DrawNumberBg(0, 7, arg0 + 0x21, 4, 1, arg1, 0x380);
+        FreeBattle_DrawNumberBg(0, 7, arg0 + 0x27, 4, 1, arg1, 0x380);
+        FreeBattle_DrawNumberBg(0, 8, arg0 + 0x2D, 3, 1, arg1, 0x380);
+        FreeBattle_DrawNumberBg(0, 7, arg0 + 0x33, 4, 1, arg1, 0x380);
         return;
     }
-    FreeBattle_DrawPlayTime(4, arg0 + 9, q->f4 / 3600 / 60, q->f4 / 3600 % 60, q->f4 / 60 % 60, arg1);
-    FreeBattle_DrawBgNumber(q->a, 8, arg0 + 0xF, 3, 1, arg1, 0x380);
-    FreeBattle_DrawBgNumber(q->b, 8, arg0 + 0x15, 3, 1, arg1, 0x380);
-    FreeBattle_DrawBgNumber(q->c, 8, arg0 + 0x1B, 3, 1, arg1, 0x380);
-    FreeBattle_DrawBgNumber(q->d, 7, arg0 + 0x21, 4, 1, arg1, 0x380);
-    FreeBattle_DrawBgNumber(q->e, 7, arg0 + 0x27, 4, 1, arg1, 0x380);
-    FreeBattle_DrawBgNumber(q->f, 8, arg0 + 0x2D, 3, 1, arg1, 0x380);
-    FreeBattle_DrawBgNumber(q->g, 7, arg0 + 0x33, 4, 1, arg1, 0x380);
+    FreeBattle_DrawTimeHms(4, arg0 + 9, q->f4 / 3600 / 60, q->f4 / 3600 % 60, q->f4 / 60 % 60, arg1);
+    FreeBattle_DrawNumberBg(q->a, 8, arg0 + 0xF, 3, 1, arg1, 0x380);
+    FreeBattle_DrawNumberBg(q->b, 8, arg0 + 0x15, 3, 1, arg1, 0x380);
+    FreeBattle_DrawNumberBg(q->c, 8, arg0 + 0x1B, 3, 1, arg1, 0x380);
+    FreeBattle_DrawNumberBg(q->d, 7, arg0 + 0x21, 4, 1, arg1, 0x380);
+    FreeBattle_DrawNumberBg(q->e, 7, arg0 + 0x27, 4, 1, arg1, 0x380);
+    FreeBattle_DrawNumberBg(q->f, 8, arg0 + 0x2D, 3, 1, arg1, 0x380);
+    FreeBattle_DrawNumberBg(q->g, 7, arg0 + 0x33, 4, 1, arg1, 0x380);
 }

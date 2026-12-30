@@ -13,7 +13,7 @@ M2C_UNK Event_InitRandom();                      /* extern */
 M2C_UNK Event_MainLoop();                      /* extern */
 M2C_UNK Event_ParseScript(M2C_UNK);               /* extern */
 M2C_UNK Event_ClearVideo();                      /* extern */
-M2C_UNK Event_SetupDisplay();                      /* extern */
+M2C_UNK Event_InitVideo();                      /* extern */
 
 void Event_Run(M2C_UNK arg0) {
     s32 temp_r4;
@@ -22,7 +22,7 @@ void Event_Run(M2C_UNK arg0) {
     temp_r4 = OS_GetIrqFunction(1);
     ReflectSystemConfig();
     Event_ClearVideo();
-    Event_SetupDisplay();
+    Event_InitVideo();
     if (Event_AllocBuffers() != 1) {
         return;
     }

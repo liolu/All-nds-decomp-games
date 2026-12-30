@@ -21,7 +21,7 @@ extern void Wireless_ClearOamBuffer(void);
 extern void Wireless_DrawSprite(s32, s32, s32, s32);
 extern s32 Wireless_IsButtonHighlighted(s32);
 extern void Wireless_PushOamEntry(s32, s32, s32, s32, s32, s32, s32, s32);
-extern void Wireless_UploadMainOam(s32, s32);
+extern void Wireless_CopyMainOam(s32, s32);
 
 static inline void GetPos(const Ent *oam, u32 *x, u32 *y) {
     *x = (oam->w0 & 0x01ff0000) >> 16;
@@ -104,7 +104,7 @@ void Wireless_DrawSetupPage3(void) {
     Wireless_DrawSpriteNumber(3, 0x94, 0x18, 1, 1, 1, 0x3C);
     Wireless_DrawSprite(0xA0, 0x18, 0x46, 1);
     Wireless_DrawSpriteNumber(5, 0xAC, 0x18, 1, 1, 1, 0x3C);
-    Wireless_UploadMainOam(0, 0x400);
+    Wireless_CopyMainOam(0, 0x400);
     if (((data_ov121_020f1b60.a48 << 6) >> 31) != 0) {
         data_ov121_020f1b60.a48 &= ~0x2000000;
     }

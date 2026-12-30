@@ -17,11 +17,11 @@ Function names and mod recipes with the addresses of this version: [docs/fonctio
 
 | Part of the code | Files | Functions | Share of all code |
 |---|---|---|---|
-| Auto-matched (raw m2c output, to clean up) | 8334 | 8368/8368 | 93.62% |
+| Auto-matched (raw m2c output, to clean up) | 8333 | 8367/8367 | 93.61% |
 | Reused from other decompilations, not merged into files yet | 434 | 434/434 | 4.63% |
 | NitroSDK (Nintendo's system library) | 228 | 345/345 | 1.43% |
+| MSL (C standard library) | 22 | 24/24 | 0.14% |
 | NitroSystem (Nintendo's middleware) | 39 | 52/52 | 0.13% |
-| MSL (C standard library) | 21 | 23/23 | 0.13% |
 | Other libraries | 8 | 8/8 | 0.06% |
 | Game code: `src/data/` | 3571 | 0/0 | 0.00% |
 

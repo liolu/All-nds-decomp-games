@@ -1514,7 +1514,7 @@ Scènes de dialogue, 54 fonctions.
 | --- | --- | --- | --- |
 | `void Event_Run(M2C_UNK arg0)` | `0x020e9a60` | Point d'entrée des scènes : joue l'événement arg0 (entrée de /event/event2.bin, -1 = aucun) puis libère tout. | sûr |
 | `void Event_InitState(void)` | `0x020e9acc` | Mémorise la musique courante et réinitialise boîtes de texte, portraits, défilements, secousses et fondus. | sûr |
-| `void Event_LoadScriptFile(s32 arg0)` | `0x020eb07c` | Lit et décompresse l'entrée arg0 de /event/event2.bin : le script de la scène. | sûr |
+| `void Event_LoadEventScript(s32 arg0)` | `0x020eb07c` | Lit et décompresse l'entrée arg0 de /event/event2.bin : le script de la scène. | sûr |
 | `void Event_ApplyMessageTransition(s32 arg0)` | `0x020ed010` | Applique à la fin d'un message la transition préparée : miroir des portraits, palette et son éventuel. | probable |
 | `void Event_ParseScript(s32 arg)` | `0x020ed9d8` | Découpe le script de l'événement arg0 en objets : étiquettes, constantes et code, puis exécute leur initialisation. | sûr |
 | `u16 Event_GetLabelOffset(s32 arg0, s32 arg1)` | `0x020ede90` | Retourne la position dans le code de l'étiquette arg1 de l'objet arg0. | sûr |
@@ -1580,12 +1580,12 @@ Combat libre, 13 fonctions.
 | `s32 FreeBattle_GetRecord(s32 arg0)` | `0x020ee13c` | Renvoie le pointeur de l'enregistrement d'indice arg0 (0x14 octets) ou l'entrée présélectionnée si le bit 22 est actif. | probable |
 | `s32 FreeBattle_GetRankEntry(s32 arg0)` | `0x020ee178` | Renvoie l'entrée de rang de 12 octets correspondant à l'indice demandé. | probable |
 | `E *FreeBattle_FindRecordByMapId(s32 id)` | `0x020ee1b4` | Cherche l'enregistrement utilisé dont l'identifiant de carte vaut arg0. | sûr |
-| `u8 FreeBattle_LookupGradeByPercent(s32 arg0, s32 arg1, s32 arg2)` | `0x020f15b4` | Convertit un pourcentage en note via data_ov120_020f35dc (ligne arg1, seuils 20/40/60/80, ordre inversable). | sûr |
-| `s32 FreeBattle_GetGradeFromScore(s32 arg0)` | `0x020f169c` | Convertit un score en note de 5 à 0 selon les seuils 50, 60, 70, 80 et 100. | sûr |
-| `void *FreeBattle_FindMapRankParams(s32 arg0)` | `0x020f16dc` | Cherche les paramètres de rang d'une carte dans data_ov120_020f35ec (0x20 octets par entrée, identifiant u16 à +2, fin 0xFF). | sûr |
-| `u16 FreeBattle_GetMapGradeReward(s32 arg0, M2C_UNK arg1)` | `0x020f171c` | Lit la valeur u16 à l'offset 0x14 + note×2 des paramètres de la carte : probablement la récompense liée à la note. | probable |
-| `u32 FreeBattle_IsRankCriterionReversed(u32 arg0, M2C_UNK arg1)` | `0x020f1740` | Lit dans les paramètres de carte (+8 et +0xC, bits 0 et 16) si le critère de rang est inversé. | probable |
-| `s32 FreeBattle_GradeRecordStat(u32 arg0, u32 arg1, void *arg2)` | `0x020f17c8` | Note un critère (0 à 7) d'un enregistrement : pourcentage par rapport à la référence de la carte (critère 0 = temps en secondes). | sûr |
+| `u8 FreeBattle_ScoreToRankPoints(s32 arg0, s32 arg1, s32 arg2)` | `0x020f15b4` | Convertit un pourcentage en note via data_ov120_020f35dc (ligne arg1, seuils 20/40/60/80, ordre inversable). | sûr |
+| `s32 FreeBattle_GetOverallRank(s32 arg0)` | `0x020f169c` | Convertit un score en note de 5 à 0 selon les seuils 50, 60, 70, 80 et 100. | sûr |
+| `void *FreeBattle_FindMissionEntry(s32 arg0)` | `0x020f16dc` | Cherche les paramètres de rang d'une carte dans data_ov120_020f35ec (0x20 octets par entrée, identifiant u16 à +2, fin 0xFF). | sûr |
+| `u16 FreeBattle_GetRankReward(s32 arg0, M2C_UNK arg1)` | `0x020f171c` | Lit la valeur u16 à l'offset 0x14 + note×2 des paramètres de la carte : probablement la récompense liée à la note. | probable |
+| `u32 FreeBattle_TestMissionFlag(u32 arg0, M2C_UNK arg1)` | `0x020f1740` | Lit dans les paramètres de carte (+8 et +0xC, bits 0 et 16) si le critère de rang est inversé. | probable |
+| `s32 FreeBattle_ComputeCategoryRank(u32 arg0, u32 arg1, void *arg2)` | `0x020f17c8` | Note un critère (0 à 7) d'un enregistrement : pourcentage par rapport à la référence de la carte (critère 0 = temps en secondes). | sûr |
 
 ### ov122
 
@@ -1594,6 +1594,6 @@ Combat libre, 13 fonctions.
 | Fonction | Adresse | Rôle | Fiabilité |
 | --- | --- | --- | --- |
 | `s32 Wifi_GetRecordGradeTotal(s32 a)` | `0x020518f4` | Additionne les notes des 8 critères de l'enregistrement arg0 (carte arg0+0x32) ; appelée par la bibliothèque ov123. | probable |
-| `u8 Wifi_LookupGradeByPercent(s32 arg0, s32 arg1, s32 arg2)` | `0x0205fd3c` | Convertit un pourcentage en note via data_ov122_02061f04 (ligne arg1, seuils 20/40/60/80, ordre inversé si arg2). | sûr |
-| `void *Wifi_FindMapRankParams(s32 arg0)` | `0x0205fe24` | Cherche les paramètres de rang d'une carte dans data_ov122_02061f14 (0x20 octets, identifiant à +2, fin 0xFF). | sûr |
-| `s32 Wifi_GradeRecordStat(u32 arg0, u32 arg1, void *arg2)` | `0x0205fe64` | Note un critère (0 à 7) d'un enregistrement en pourcentage de la référence de la carte. | sûr |
+| `u8 Wifi_ScoreToRankPoints(s32 arg0, s32 arg1, s32 arg2)` | `0x0205fd3c` | Convertit un pourcentage en note via data_ov122_02061f04 (ligne arg1, seuils 20/40/60/80, ordre inversé si arg2). | sûr |
+| `void *Wifi_FindMissionEntry(s32 arg0)` | `0x0205fe24` | Cherche les paramètres de rang d'une carte dans data_ov122_02061f14 (0x20 octets, identifiant à +2, fin 0xFF). | sûr |
+| `s32 Wifi_ComputeCategoryRank(u32 arg0, u32 arg1, void *arg2)` | `0x0205fe64` | Note un critère (0 à 7) d'un enregistrement en pourcentage de la référence de la carte. | sûr |

@@ -20,7 +20,7 @@ extern Gm data_ov121_020f6d40;
 extern void Wireless_ClearOamBuffer(void);
 extern void Wireless_DrawSprite(s32, s32, s32, s32);
 extern void Wireless_PushOamEntry(s32, s32, s32, s32, s32, s32, s32, s32);
-extern void Wireless_UploadMainOam(s32, s32);
+extern void Wireless_CopyMainOam(s32, s32);
 
 static inline void GetPos(const Ent *oam, u32 *x, u32 *y) {
     *x = (oam->w0 & 0x01ff0000) >> 16;
@@ -60,5 +60,5 @@ void Wireless_DrawNoticeScreen(void) {
     if (((data_ov121_020f6d40.a48 << 4) >> 31) != 0) {
         Wireless_DrawSprite(0x80, 0x78, 0x70, 0);
     }
-    Wireless_UploadMainOam(0, 0x400);
+    Wireless_CopyMainOam(0, 0x400);
 }

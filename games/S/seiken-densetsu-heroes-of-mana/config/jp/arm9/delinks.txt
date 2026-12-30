@@ -3786,7 +3786,7 @@ src/auto/OSi_ArrangeTimer.c:
     complete
     .text       start:0x0200ffec end:0x02010104
 
-src/auto/func_02025e10.c:
+src/msl/printf_3.c:
     complete
     .text       start:0x02025e10 end:0x02025f28
 
@@ -4146,11 +4146,11 @@ src/auto/_u32_div_f.c:
     complete
     .text       start:0x0202fca8 end:0x0202fe8c
 
-src/auto/Div.c:
+src/auto/SVC_Div.c:
     complete
     .text       start:0x02000574 end:0x02000578
 
-src/auto/Mod.c:
+src/auto/SVC_Mod.c:
     complete
     .text       start:0x020000d6 end:0x020000dc
 

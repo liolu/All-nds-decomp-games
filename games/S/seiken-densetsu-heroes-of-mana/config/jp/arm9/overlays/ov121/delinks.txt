@@ -24,11 +24,11 @@ src/auto/Wireless_DrawSubScreenLinkOnly.c:
     complete
     .text       start:0x020e9f80 end:0x020e9f9c
 
-src/auto/Wireless_SetTextSourceType8.c:
+src/auto/Wireless_MakeTextKey.c:
     complete
     .text       start:0x020e65e4 end:0x020e6604
 
-src/auto/Wireless_AdvanceRandom.c:
+src/auto/Wireless_StepRandom.c:
     complete
     .text       start:0x020e75f4 end:0x020e7614
 
@@ -40,7 +40,7 @@ src/auto/Wireless_Shutdown.c:
     complete
     .text       start:0x020e4b60 end:0x020e4b88
 
-src/auto/Wireless_UploadMainOam.c:
+src/auto/Wireless_CopyMainOam.c:
     complete
     .text       start:0x020e5e6c end:0x020e5e98
 
@@ -52,7 +52,7 @@ src/auto/Wireless_DrawBlankModeMainScreen.c:
     complete
     .text       start:0x020ebf44 end:0x020ebf70
 
-src/auto/Wireless_UploadSubOam.c:
+src/auto/Wireless_CopySubOam.c:
     complete
     .text       start:0x020e5e98 end:0x020e5ec8
 
@@ -136,7 +136,7 @@ src/auto/Wireless_RefreshSettingsIfDirty.c:
     complete
     .text       start:0x020e7978 end:0x020e7a24
 
-src/auto/Wireless_ResetVideo.c:
+src/auto/Wireless_ClearVideo.c:
     complete
     .text       start:0x020e4ca4 end:0x020e4d70
 
@@ -156,7 +156,7 @@ src/auto/Wireless_SaveFrameCallback.c:
     complete
     .text       start:0x020e7a24 end:0x020e7af0
 
-src/auto/Wireless_DrawBgMessage.c:
+src/auto/Wireless_DrawMessage.c:
     complete
     .text       start:0x020e6604 end:0x020e6668
 

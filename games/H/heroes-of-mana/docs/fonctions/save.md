@@ -149,15 +149,15 @@ Salon sans fil, 4 fonctions.
 | `s32 Wifi_SaveCurrentSlot(void)` | `0x02055abc` | Sauvegarde la partie dans l'emplacement de sauvegarde actuellement utilisé. | sûr |
 | `void Wifi_SetSaveWaitCallback(s32 arg0)` | `0x0205cee4` | Enregistre la fonction à appeler pendant les attentes d'écriture de sauvegarde. | probable |
 | `void Wifi_CallSaveWaitCallback(void)` | `0x0205cef4` | Appelle le rappel de sauvegarde enregistré, s'il existe. | probable |
-| `void Wifi_ReleaseBackupLock(void)` | `0x0205cf14` | Déverrouille la mémoire de sauvegarde et libère l'identifiant de verrou. | sûr |
+| `void Wifi_UnlockBackup(void)` | `0x0205cf14` | Déverrouille la mémoire de sauvegarde et libère l'identifiant de verrou. | sûr |
 | `s32 Wifi_InitBackup(void)` | `0x0205cf48` | Initialise la carte, verrouille et identifie la sauvegarde (type 0x1202), mémorise sa taille ; renvoie 1 si tout réussit. | sûr |
 | `s32 Wifi_CheckSaveSlots(void)` | `0x0205d03c` | Initialise la mémoire de sauvegarde et analyse les trois emplacements ; renvoie 0 en cas d'échec. | probable |
-| `void Wifi_ScrambleSaveImage(void *arg0)` | `0x0205d06c` | Brouille les 0x7FF0 octets de la sauvegarde à partir de +0x10 en ajoutant une clé d'en-tête progressive. | probable |
-| `u8 Wifi_ComputeSaveBodyChecksum(s32 arg0)` | `0x0205d0bc` | Somme de contrôle du corps de sauvegarde : somme des octets inversés (XOR 0xFF) sur 0x7FF0 octets après +0x10. | sûr |
-| `u8 Wifi_ComputeSaveHeaderChecksum(u8 *a)` | `0x0205d0f8` | Somme de contrôle des 14 premiers octets d'en-tête (chaque octet XOR 0xFF). | sûr |
+| `void Wifi_EncryptSaveData(void *arg0)` | `0x0205d06c` | Brouille les 0x7FF0 octets de la sauvegarde à partir de +0x10 en ajoutant une clé d'en-tête progressive. | probable |
+| `u8 Wifi_ChecksumSavePayload(s32 arg0)` | `0x0205d0bc` | Somme de contrôle du corps de sauvegarde : somme des octets inversés (XOR 0xFF) sur 0x7FF0 octets après +0x10. | sûr |
+| `u8 Wifi_ChecksumSaveHeader(u8 *a)` | `0x0205d0f8` | Somme de contrôle des 14 premiers octets d'en-tête (chaque octet XOR 0xFF). | sûr |
 | `void Wifi_BuildSaveImage(Obj *o, s32 arg1)` | `0x0205d128` | Construit l'image de 0x8000 octets : magie « HoM » (0x204D6F48), version 2, emplacement, temps de jeu, taille, données, sommes, brouillage. | sûr |
 | `s32 Wifi_WriteSaveSlot(s32 a)` | `0x0205d300` | Écrit l'emplacement arg0 (0 à 2) en 0x8000 octets puis sa copie de secours à +0x18000. | sûr |
-| `s32 Wifi_ScanSaveSlots(void)` | `0x0205d6d8` | Lit les en-têtes des 3 blocs de 0x8000, vérifie magie, version et somme, note les emplacements valides et efface les invalides. | sûr |
+| `s32 Wifi_ReadSlotHeaders(void)` | `0x0205d6d8` | Lit les en-têtes des 3 blocs de 0x8000, vérifie magie, version et somme, note les emplacements valides et efface les invalides. | sûr |
 | `s32 Wifi_StepSaveAfterLogin(void)` | `0x0205dea8` | Si nécessaire, envoie des données, met le bit 31 de base+0x2C+0x108C et sauvegarde la partie. | probable |
 | `void Wifi_StepSaveChanges(void)` | `0x0205ee98` | Si des données ont changé, met à jour les drapeaux des cartes listées et sauvegarde la partie. | probable |
 

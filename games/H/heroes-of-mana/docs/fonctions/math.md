@@ -22,9 +22,9 @@ Module principal, 31 fonctions.
 
 | Fonction | Adresse | Rôle | Fiabilité |
 | --- | --- | --- | --- |
-| `void Sqrt(void)` | `0x020000d0` | Fonction de bibliothèque. | sûr, bibliothèque |
-| `void Div(void)` | `0x020001fe` | Fonction de bibliothèque. | sûr, bibliothèque |
-| `void Mod(void)` | `0x020006a0` | Fonction de bibliothèque. | sûr, bibliothèque |
+| `void SVC_Sqrt(void)` | `0x020000d0` | Fonction de bibliothèque. | sûr, bibliothèque |
+| `void SVC_Div(void)` | `0x020001fe` | Fonction de bibliothèque. | sûr, bibliothèque |
+| `void SVC_Mod(void)` | `0x020006a0` | Fonction de bibliothèque. | sûr, bibliothèque |
 | `void MTX_Concat22(const MtxFx22 *a, const MtxFx22 *b, MtxFx22 *ab)` | `0x02008410` | Fonction de bibliothèque : matrices. | sûr, bibliothèque |
 | `void MTX_Identity33_(register Mtx33* m)` | `0x020084c0` | Fonction de bibliothèque : matrices. | sûr, bibliothèque |
 | `void MTX_ScaleApply33(const Mtx33 *src, Mtx33 *dst, s32 x, s32 y, s32 z)` | `0x020084e4` | Fonction de bibliothèque : matrices. | sûr, bibliothèque |
@@ -116,9 +116,9 @@ Carte du monde, 11 fonctions.
 | `void WorldMap_ShiftMatrixUp(void *arg0, s32 arg1)` | `0x020e1a64` | Décale à gauche les 9 termes de rotation d'une matrice 4x3 de arg1 bits (échelle du modèle). | sûr |
 | `void WorldMap_CopyMatrix43(void *arg0, void *arg1)` | `0x020e1adc` | Copie une matrice 4x3 (48 octets) si source et destination diffèrent. | sûr |
 | `u16 WorldMap_TurnAngleToward(s32 arg0, u16 arg1, s32 arg2)` | `0x020e2670` | Rapproche l'angle arg0 de l'angle cible arg1 d'au plus arg2, par le chemin le plus court. | sûr |
-| `void WorldMap_SeedRandom(void)` | `0x020e48ac` | Initialise le générateur aléatoire local (graine 0, multiplicateur 0x5D588B65, incrément 0x269EC3). | sûr |
+| `void WorldMap_InitRandom(void)` | `0x020e48ac` | Initialise le générateur aléatoire local (graine 0, multiplicateur 0x5D588B65, incrément 0x269EC3). | sûr |
 | `void WorldMap_StepRandom(void)` | `0x020e48d8` | Avance d'un pas le générateur aléatoire congruentiel local de la carte du monde. | sûr |
-| `u16 WorldMap_RandomRange(s32 arg0)` | `0x020e48f0` | Renvoie un nombre aléatoire 16 bits, réduit à l'intervalle 0..arg0-1 si arg0 non nul. | sûr |
+| `u16 WorldMap_GetRandom(s32 arg0)` | `0x020e48f0` | Renvoie un nombre aléatoire 16 bits, réduit à l'intervalle 0..arg0-1 si arg0 non nul. | sûr |
 | `void WorldMap_EvalSpline3D(s32 a, s32 b, s32 c, s32 *d)` | `0x020e9bf8` | Évalue les trois splines (X, Y, Z) au paramètre t et renvoie le point en entiers. | sûr |
 | `void WorldMap_SetSplinePoint(s32 route, f64 a, f64 b, f64 c, s32 idx)` | `0x020e9c50` | Écrit le point (x,y,z) d'indice idx de la route donnée (8 routes, 17 points). | sûr |
 | `void WorldMap_BuildSpline3D(void *arg0)` | `0x020e9cb8` | Calcule les coefficients des trois splines d'une route et la marque prête. | sûr |
@@ -161,7 +161,7 @@ Options, 3 fonctions.
 | --- | --- | --- | --- |
 | `void Option_InitRandom(void)` | `0x020e2718` | Initialise le générateur pseudo-aléatoire de l'écran (multiplicateur 0x5D588B65, incrément 0x269EC3). | sûr |
 | `void Option_StepRandom(void)` | `0x020e2744` | Avance d'un pas le générateur pseudo-aléatoire de l'écran système. | sûr |
-| `u16 Option_RandomBelow(s32 arg0)` | `0x020e275c` | Tire un nombre entre 0 et arg0-1 avec le générateur de l'écran ; renvoie 0 si arg0 = 0. | sûr |
+| `u16 Option_GetRandom(s32 arg0)` | `0x020e275c` | Tire un nombre entre 0 et arg0-1 avec le générateur de l'écran ; renvoie 0 si arg0 = 0. | sûr |
 
 ### ov116
 
@@ -196,7 +196,7 @@ Scènes de dialogue, 5 fonctions.
 | --- | --- | --- | --- |
 | `void Event_InitRandom(void)` | `0x020eb1a4` | Initialise le générateur aléatoire (graine 0, multiplicateur 0x5D588B65, incrément 0x269EC3). | sûr |
 | `void Event_StepRandom(void)` | `0x020eb1d0` | Avance d'un pas le générateur pseudo-aléatoire du module. | sûr |
-| `u16 Event_RandomBelow(s32 arg0)` | `0x020eb1e8` | Retourne un nombre aléatoire entre 0 et arg0 - 1 ; 0 si arg0 vaut 0. | sûr |
+| `u16 Event_GetRandom(s32 arg0)` | `0x020eb1e8` | Retourne un nombre aléatoire entre 0 et arg0 - 1 ; 0 si arg0 vaut 0. | sûr |
 | `void Event_Cmd17_CosVar(void)` | `0x020ee6dc` | Commande 0x17 var angle (5 octets) : var = cosinus en virgule fixe (angle 0 à 65535). | sûr |
 | `void Event_Cmd18_SinVar(void)` | `0x020ee73c` | Commande 0x18 var angle (5 octets) : var = sinus en virgule fixe (angle 0 à 65535). | sûr |
 
@@ -206,7 +206,7 @@ Combat libre, 1 fonction.
 
 | Fonction | Adresse | Rôle | Fiabilité |
 | --- | --- | --- | --- |
-| `void FreeBattle_AdvanceRandom(void)` | `0x020eb0cc` | Fait avancer le générateur pseudo-aléatoire congruentiel linéaire du menu (graine × multiplicateur + incrément). | sûr |
+| `void FreeBattle_StepRandom(void)` | `0x020eb0cc` | Fait avancer le générateur pseudo-aléatoire congruentiel linéaire du menu (graine × multiplicateur + incrément). | sûr |
 
 ### ov121
 
@@ -215,7 +215,7 @@ Salon sans fil, 4 fonctions.
 | Fonction | Adresse | Rôle | Fiabilité |
 | --- | --- | --- | --- |
 | `void Wireless_InitRandom(void)` | `0x020ec56c` | Initialise le générateur aléatoire linéaire (graine 0, multiplicateur 0x5D588B65, incrément 0x269EC3). | sûr |
-| `void Wireless_AdvanceRandom(void)` | `0x020ec598` | Fait avancer d'un pas le générateur pseudo-aléatoire du salon sans fil. | sûr |
+| `void Wireless_StepRandom(void)` | `0x020ec598` | Fait avancer d'un pas le générateur pseudo-aléatoire du salon sans fil. | sûr |
 | `u16 Wireless_GetRandom(s32 arg0)` | `0x020ec5b8` | Renvoie un entier pseudo-aléatoire entre 0 inclus et arg0 exclu. | sûr |
 | `s32 Wireless_MinValue(s32 arg0, s32 arg1)` | `0x020ee670` | Renvoie le plus petit des deux arguments, sert à plafonner des compteurs. | sûr |
 
@@ -226,7 +226,7 @@ Salon sans fil, 4 fonctions.
 | Fonction | Adresse | Rôle | Fiabilité |
 | --- | --- | --- | --- |
 | `void Wifi_InitRandom(void)` | `0x020555f0` | Initialise le générateur pseudo-aléatoire linéaire des menus Wi-Fi. | sûr |
-| `void Wifi_AdvanceRandom(void)` | `0x0205561c` | Fait avancer d'un pas le générateur pseudo-aléatoire des menus Wi-Fi. | sûr |
+| `void Wifi_StepRandom(void)` | `0x0205561c` | Fait avancer d'un pas le générateur pseudo-aléatoire des menus Wi-Fi. | sûr |
 | `u16 Wifi_GetRandom(s32 arg0)` | `0x02055634` | Renvoie un entier pseudo-aléatoire entre 0 et arg0 exclu. | sûr |
 | `s32 Wifi_MinValue(s32 arg0, s32 arg1)` | `0x02056dac` | Renvoie le plus petit des deux arguments, sert à plafonner des valeurs. | sûr |
 | `unsigned Wifi_FramesToHours(unsigned a)` | `0x0205d94c` | Convertit un nombre d'images en heures, plafonnées à 99. | sûr |

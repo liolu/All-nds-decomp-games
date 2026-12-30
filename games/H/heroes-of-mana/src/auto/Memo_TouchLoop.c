@@ -25,7 +25,7 @@ M2C_UNK Memo_MarkTopicRead();                   /* extern */
 M2C_UNK Memo_MarkCharacterRead();                   /* extern */
 M2C_UNK Memo_UpdateFrame();                      /* extern */
 s32 Memo_WaitButtonRelease();                       /* extern */
-u32 Memo_HitTestButton(); /* extern */
+u32 Memo_HitTestButtons(); /* extern */
 M2C_UNK Memo_DragScrollbar();      /* extern */
 M2C_UNK Memo_RedrawCharacterNames(); /* extern */
 M2C_UNK Memo_RedrawMonsterNames(); /* extern */
@@ -232,7 +232,7 @@ void Memo_TouchLoop(void) {
                         var_r6 = 0;
                     }
                     ResetSel();
-                    temp_r0 = Memo_HitTestButton(tp.x, tp.y, 0, 0x65, data_ov117_020f23e0.b24, data_ov117_020f23e0.mode);
+                    temp_r0 = Memo_HitTestButtons(tp.x, tp.y, 0, 0x65, data_ov117_020f23e0.b24, data_ov117_020f23e0.mode);
                     switch (temp_r0) {
                         default:
                         case 0x5:

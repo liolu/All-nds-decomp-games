@@ -43,7 +43,7 @@ s32 Result_IsButtonActive(s32);
 void Result_AddOamEntry(s32, s32, s32, s32, s32, s32, s32, s32);
 void Result_AddBarSprites(s32, s32, s32);
 void Result_DrawScrollbar(void);
-void Result_CopyOamMain(s32, s32);
+void Result_CopyMainOam(s32, s32);
 void Result_DrawStatsTable(s32, s32);
 void Result_CaptureScreenToObjVram(void);
 extern s32 data_ov116_020e7160;
@@ -135,7 +135,7 @@ void Result_DrawStatsPage(void) {
         } while ((u32) j < data_ov116_020e7188.b20 + 6);
     }
     Result_DrawScrollbar();
-    Result_CopyOamMain(0, 0x400);
+    Result_CopyMainOam(0, 0x400);
     if (data_ov116_020e7188.b17) {
         data_ov116_020e7188.b17 = 0;
         Result_DrawStatsTable(0, 8);

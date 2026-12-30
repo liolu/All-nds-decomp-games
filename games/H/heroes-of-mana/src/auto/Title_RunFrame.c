@@ -1,7 +1,7 @@
 #include "m2c.h"
 
 M2C_UNK VBlankIntrWaitInGame();                      /* extern */
-M2C_UNK Title_CheckLidSleep();                      /* extern */
+M2C_UNK Title_SleepIfLidClosed();                      /* extern */
 M2C_UNK Title_StepRandom();                      /* extern */
 M2C_UNK Title_FrameHookStub();                      /* extern */
 M2C_UNK Title_UpdateSubScreenByMode();                      /* extern */
@@ -26,7 +26,7 @@ void Title_RunFrame(void) {
     *(u32 *) 0x04001018           = 0x01FF0000 & (data_ov113_020e4944.f.b << 24);
     *(u32 *) 0x0400101C           = 0x01FF0000 & (data_ov113_020e4944.f.b << 24);
     Title_StepRandom();
-    Title_CheckLidSleep();
+    Title_SleepIfLidClosed();
     Title_UpdateSubScreenByMode();
     Title_DrawMenuByMode();
 }

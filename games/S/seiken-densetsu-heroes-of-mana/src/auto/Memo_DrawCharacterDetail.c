@@ -31,7 +31,7 @@ typedef struct {
 } B8;
 extern B8 data_ov117_020edf6c;
 void MIi_CpuCopy16(void *, void *, unsigned int);
-void Memo_CopyOamSub(int, int);
+void Memo_CopySubOam(int, int);
 void Memo_ClearOam(void);
 void Memo_DrawAnimSprite(int, int, int, int);
 int Memo_IsButtonActive(int);
@@ -64,7 +64,7 @@ void Memo_DrawCharacterDetail(void) {
             data_ov117_020edf6c.lo = data_ov117_020ec1c8.cnt + data_ov117_020edf6c.lo;
         }
     }
-    Memo_CopyOamSub(0, 0x400);
+    Memo_CopySubOam(0, 0x400);
     if (data_ov117_020ed4c0.b26 != 0) {
         data_ov117_020ed4c0.b26 = 0;
     }

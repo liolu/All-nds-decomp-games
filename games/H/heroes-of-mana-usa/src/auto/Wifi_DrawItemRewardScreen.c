@@ -33,7 +33,7 @@ void Wifi_DrawHeaderSprites(void);
 s32 Wifi_IsButtonHighlighted(s32);
 void Wifi_DrawSprite(s32, s32, s32, s32);
 void Wifi_PushOamEntry(s32, s32, s32, s32, s32, s32, s32, s32);
-void Wifi_UploadMainOam(s32, s32);
+void Wifi_CopyMainOam(s32, s32);
 extern Ent data_ov122_02065a74[];
 typedef struct {
     u32 k : 3;
@@ -82,5 +82,5 @@ void Wifi_DrawItemRewardScreen(void) {
             break;
     }
     Wifi_DrawSprite(0x60, 0x56, 0x3F, 0);
-    Wifi_UploadMainOam(0, 0x400);
+    Wifi_CopyMainOam(0, 0x400);
 }

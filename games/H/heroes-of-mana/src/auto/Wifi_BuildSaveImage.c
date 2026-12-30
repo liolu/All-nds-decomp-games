@@ -32,9 +32,9 @@ void MI_CpuCopy8(void *, void *, s32);
 void OS_FreeToHeap(s32, s32, void *);
 Save *GetSaveGameData(s32 *);
 s32 Wifi_GetRandom(s32);
-void Wifi_ScrambleSaveImage(void *);
-u8 Wifi_ComputeSaveBodyChecksum(void *);
-u8 Wifi_ComputeSaveHeaderChecksum(void *);
+void Wifi_EncryptSaveData(void *);
+u8 Wifi_ChecksumSavePayload(void *);
+u8 Wifi_ChecksumSaveHeader(void *);
 
 void Wifi_BuildSaveImage(Obj *o, s32 arg1) {
     s32 sz;
@@ -63,7 +63,7 @@ void Wifi_BuildSaveImage(Obj *o, s32 arg1) {
     if (sv != NULL) {
         OS_FreeToHeap(0, -1, sv);
     }
-    o->b = Wifi_ComputeSaveBodyChecksum(o);
-    o->x = Wifi_ComputeSaveHeaderChecksum(o);
-    Wifi_ScrambleSaveImage(o);
+    o->b = Wifi_ChecksumSavePayload(o);
+    o->x = Wifi_ChecksumSaveHeader(o);
+    Wifi_EncryptSaveData(o);
 }

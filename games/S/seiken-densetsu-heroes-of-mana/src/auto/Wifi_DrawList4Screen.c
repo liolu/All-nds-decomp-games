@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK Wifi_UploadMainOam(M2C_UNK, M2C_UNK);      /* extern */
+M2C_UNK Wifi_CopyMainOam(M2C_UNK, M2C_UNK);      /* extern */
 M2C_UNK Wifi_ClearOamBuffer();                      /* extern */
 M2C_UNK Wifi_DrawSprite(M2C_UNK, M2C_UNK, s32, M2C_UNK); /* extern */
 M2C_UNK Wifi_PushSpriteBand(M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
@@ -35,7 +35,7 @@ void Wifi_DrawList4Screen(void) {
     }
     Wifi_DrawScrollbar(&data_ov122_0205ff0c);
     Wifi_DrawList4Items();
-    Wifi_UploadMainOam(0, 0x400);
+    Wifi_CopyMainOam(0, 0x400);
     temp_r2 = data_ov122_02061504.f.b;
     if (temp_r2 == 0) {
         return;

@@ -50,9 +50,9 @@ extern Entry data_ov122_02062bd8[6];
 extern Ent data_ov122_02065e94[][12];
 
 void Wifi_DrawLinkLevelIcon(void);
-void Wifi_UploadSubOam(s32, s32);
+void Wifi_CopySubOam(s32, s32);
 void Wifi_DrawLoadedSpriteAnim(s32, s32, s32, s32);
-void Wifi_DrawPlayTime(s32, s32, s32, s32, s32, s32, s32);
+void Wifi_DrawTimeHms(s32, s32, s32, s32, s32, s32, s32);
 s32 Wifi_MinValue(s32, s32);
 void Wifi_DrawSpriteNumber(s32, s32, s32, s32, s32, s32, s32);
 
@@ -80,8 +80,8 @@ void Wifi_DrawRankingSubScreen(void) {
                 Wifi_PushOamEntry(px, py + y - 6, GetColorParam(e), GetCharName(e), GetEffect(e), GetShape(e), 0, 0);
             }
             if (data_ov122_02062bd8[j].f18hi == 0) {
-                Wifi_DrawPlayTime(0xBC, y, data_ov122_02062bd8[j].f19, data_ov122_02062bd8[j].f1a, data_ov122_02062bd8[j].f1b,
-                                  0x83, 0);
+                Wifi_DrawTimeHms(0xBC, y, data_ov122_02062bd8[j].f19, data_ov122_02062bd8[j].f1a, data_ov122_02062bd8[j].f1b,
+                                 0x83, 0);
             } else if (data_ov122_02062bd8[j].f17hi) {
                 Wifi_DrawSprite(0xDC, y, 0x9D, 0);
                 Wifi_DrawSprite(0xE4, y, 0x9D, 0);
@@ -105,8 +105,8 @@ void Wifi_DrawRankingSubScreen(void) {
             Wifi_PushOamEntry(px, py + 0xAA, GetColorParam(e), GetCharName(e), GetEffect(e), GetShape(e), 0, 0);
         }
         if (data_ov122_02062bd8[5].f18hi == 0) {
-            Wifi_DrawPlayTime(0xBC, 0xB0, data_ov122_02062bd8[5].f19, data_ov122_02062bd8[5].f1a, data_ov122_02062bd8[5].f1b,
-                              0xF, 0);
+            Wifi_DrawTimeHms(0xBC, 0xB0, data_ov122_02062bd8[5].f19, data_ov122_02062bd8[5].f1a, data_ov122_02062bd8[5].f1b,
+                             0xF, 0);
         } else if (data_ov122_02062bd8[5].f1c == 0) {
             Wifi_DrawSprite(0xDC, 0xB0, 0x9C, 0);
             Wifi_DrawSprite(0xE4, 0xB0, 0x9C, 0);
@@ -116,5 +116,5 @@ void Wifi_DrawRankingSubScreen(void) {
         }
         Wifi_DrawSprite(0x80, 0xB0, 0x4F, 0);
     }
-    Wifi_UploadSubOam(0, 0x400);
+    Wifi_CopySubOam(0, 0x400);
 }

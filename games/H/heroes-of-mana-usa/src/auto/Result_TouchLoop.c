@@ -28,7 +28,7 @@ void TP_SetCalibrateParam(void *);
 void Result_UpdateFrame(void);
 void TP_RequestSamplingAsync(void);
 s32 TP_WaitCalibratedResult(u16 *);
-u32 Result_HitTestButton(u16, u16, s32, s32, u32, u32);
+u32 Result_HitTestButtons(u16, u16, s32, s32, u32, u32);
 void Sound_PlaySe(s32);
 s32 Result_WaitButtonRelease(u32);
 void Result_SwitchPage(void);
@@ -68,7 +68,7 @@ s32 Result_TouchLoop(void) {
                     flag = 0;
                 }
                 data_ov116_020e7188.b1 = 0x10;
-                r = Result_HitTestButton(tp[0], tp[1], 0, 0x10, data_ov116_020e7188.f16, data_ov116_020e7188.sel);
+                r = Result_HitTestButtons(tp[0], tp[1], 0, 0x10, data_ov116_020e7188.f16, data_ov116_020e7188.sel);
                 switch (r) {
                     case 2:
                         data_ov116_020e7188.f19 = 1;

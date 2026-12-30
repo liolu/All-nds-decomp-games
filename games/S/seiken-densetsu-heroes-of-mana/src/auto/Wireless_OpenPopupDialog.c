@@ -44,7 +44,7 @@ void *G2_GetBG2ScrPtr(void);
 void MIi_CpuCopy16(void *, void *, s32);
 void Wireless_CopyBg2MapRect(s32, s32, s32, s32, s32, s32, s32);
 void Wireless_SetBgPriorities(s32, s32, s32, s32, s32);
-void Wireless_DrawBgMessage(s32, s32, s32, s32, s32, s32);
+void Wireless_DrawMessage(s32, s32, s32, s32, s32, s32);
 void Wireless_DrawPlayerName(s32, s32, void *, s32, s32, void *, s32);
 s32 Wireless_GetFirstUsableSpirit(s32);
 
@@ -71,7 +71,7 @@ void Wireless_OpenPopupDialog(s32 mode, s32 arg) {
             MIi_CpuCopy16(data_ov121_020f1b60.a70, G2_GetBG2ScrPtr(), 0x800);
             Wireless_CopyBg2MapRect(0x14, 0x18, 0xa, 3, 0xb, 0x13, 0);
             Wireless_SetBgPriorities(0, 1, 2, 0, 3);
-            Wireless_DrawBgMessage(0xa, 0xa, 0x42, 1, 2, 0);
+            Wireless_DrawMessage(0xa, 0xa, 0x42, 1, 2, 0);
             data_ov121_020f1408 |= 0x10;
             data_ov121_020f1b60.a40     = 2;
             ((DispCnt *) 0x4000000)->bg = 0x1f;
@@ -84,8 +84,8 @@ void Wireless_OpenPopupDialog(s32 mode, s32 arg) {
             Wireless_CopyBg2MapRect(0, 0x18, 0xa, 3, 5, 0x13, 0);
             Wireless_CopyBg2MapRect(0xa, 0x18, 0xa, 3, 0x11, 0x13, 0);
             Wireless_SetBgPriorities(0, 1, 2, 0, 3);
-            Wireless_DrawBgMessage(5, 6, 0x31, 1, 2, 0);
-            Wireless_DrawBgMessage(5, 0xe, 0x32, 1, 2, 0);
+            Wireless_DrawMessage(5, 6, 0x31, 1, 2, 0);
+            Wireless_DrawMessage(5, 0xe, 0x32, 1, 2, 0);
             {
                 s32 t                 = Wireless_GetFirstUsableSpirit(data_ov121_020f0b60.v);
                 data_ov121_020f0b60.w = t;
@@ -99,7 +99,7 @@ void Wireless_OpenPopupDialog(s32 mode, s32 arg) {
             MIi_CpuCopy16(data_ov121_020f1b60.a70, G2_GetBG2ScrPtr(), 0x800);
             Wireless_CopyBg2MapRect(0x14, 0x18, 0xa, 3, 0xb, 0x13, 0);
             Wireless_SetBgPriorities(0, 1, 2, 0, 3);
-            Wireless_DrawBgMessage(9, 0xa, 0x44, 1, 2, 0);
+            Wireless_DrawMessage(9, 0xa, 0x44, 1, 2, 0);
             data_ov121_020f1408 |= 0x40;
             data_ov121_020f1b60.a40     = 8;
             ((DispCnt *) 0x4000000)->bg = 0x1f;
@@ -111,15 +111,15 @@ void Wireless_OpenPopupDialog(s32 mode, s32 arg) {
             Wireless_SetBgPriorities(0, 1, 2, 0, 3);
             if (arg == 0x6b) {
                 z = 0;
-                Wireless_DrawBgMessage(9, 9, 0x6b, 1, 2, z);
-                Wireless_DrawBgMessage(7, 0xb, 0x39, 1, 2, z);
+                Wireless_DrawMessage(9, 9, 0x6b, 1, 2, z);
+                Wireless_DrawMessage(7, 0xb, 0x39, 1, 2, z);
             } else if (arg == 0x68 || arg == 0x69) {
                 z = 0;
-                Wireless_DrawBgMessage(9, 9, arg, 1, 2, z);
-                Wireless_DrawBgMessage(6, 0xb, 0x39, 1, 2, z);
+                Wireless_DrawMessage(9, 9, arg, 1, 2, z);
+                Wireless_DrawMessage(6, 0xb, 0x39, 1, 2, z);
             } else {
                 z = 0;
-                Wireless_DrawBgMessage(9, 0xa, arg, 1, 2, z);
+                Wireless_DrawMessage(9, 0xa, arg, 1, 2, z);
             }
             data_ov121_020f1408 |= 0x40;
             data_ov121_020f1b60.a40     = 0x10;

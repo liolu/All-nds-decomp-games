@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-M2C_UNK Title_TransferMainOam(M2C_UNK, M2C_UNK);      /* extern */
-M2C_UNK Title_ResetOamBuffer();                      /* extern */
+M2C_UNK Title_CopyMainOam(M2C_UNK, M2C_UNK);      /* extern */
+M2C_UNK Title_ClearOamBuffer();                      /* extern */
 M2C_UNK Title_DrawAnimCell(s32, M2C_UNK, s32, M2C_UNK); /* extern */
 s32 Title_IsButtonPressed(M2C_UNK);                   /* extern */
 extern M2C_UNK data_ov113_020df944;
@@ -9,7 +9,7 @@ extern M2C_UNK data_ov113_020df944;
 void Title_DrawMainMenuButtons(void) {
     M2C_FIELD(&data_ov113_020df944, s32 *, 0) = 0x200;
     M2C_FIELD(&data_ov113_020df944, s32 *, 8) = 1;
-    Title_ResetOamBuffer();
+    Title_ClearOamBuffer();
     if ((s32) M2C_FIELD(&data_ov113_020df944, s32 *, 0xA38) < 0x100) {
         Title_DrawAnimCell(M2C_FIELD(&data_ov113_020df944, s32 *, 0xA38) + 0x80, 0x20, Title_IsButtonPressed(0) + 1, 0);
     }
@@ -25,5 +25,5 @@ void Title_DrawMainMenuButtons(void) {
     if ((s32) M2C_FIELD(&data_ov113_020df944, s32 *, 0xA48) < 0x100) {
         Title_DrawAnimCell(M2C_FIELD(&data_ov113_020df944, s32 *, 0xA48) + 0x80, 0xA0, Title_IsButtonPressed(4) + 9, 0);
     }
-    Title_TransferMainOam(0, 0x400);
+    Title_CopyMainOam(0, 0x400);
 }

@@ -82,10 +82,10 @@ typedef struct {
 } Sys;
 
 s32 Sally_IsSelectedUnitValid(void);
-void Sally_ResetOamBuffer(void);
+void Sally_ClearOamBuffer(void);
 void Sally_DrawLinkLevelIcon(s32);
 void Sally_DrawAnimCell(s32, s32, s32, s32);
-void Sally_TransferSubOam(s32, s32);
+void Sally_CopySubOam(s32, s32);
 s32 Sally_DrawUnitNameSprites(s32, s32, s32, s32, s32, void *);
 void Sally_PushOam(s32, s32, s32, s32, s32, s32, s32, s32);
 s32 Sally_IsStatusEntrySelected(s32);
@@ -140,12 +140,12 @@ void Sally_DrawUnitStatusScreen(void) {
     u32 py;
 
     if (Sally_IsSelectedUnitValid() == 0) {
-        Sally_ResetOamBuffer();
+        Sally_ClearOamBuffer();
         Sally_DrawLinkLevelIcon(1);
         if (data_ov112_020ec588.b0 != 0) {
             Sally_DrawAnimCell(0xf0, 0x10, 0xb, 1);
         }
-        Sally_TransferSubOam(0, 0x400);
+        Sally_CopySubOam(0, 0x400);
         *(volatile u32 *) 0x4001000 = (*(volatile u32 *) 0x4001000 & ~0x1f00) | 0x1c00;
         data_ov112_020ec588.b16     = 0;
         return;
@@ -159,7 +159,7 @@ void Sally_DrawUnitStatusScreen(void) {
         data_ov112_020ec588.wc   = 0x342;
         data_ov112_020ec588.x490 = Sally_DrawUnitNameSprites(0xa8, 0x10, q->f1, 0, 1, data_ov112_020ec998);
     }
-    Sally_ResetOamBuffer();
+    Sally_ClearOamBuffer();
     for (n = 0, e = data_ov112_020ec998; n < 6; n++, e++) {
         GetPos(e, &px, &py);
         Sally_PushOam(data_ov112_020ec588.x490 + px, py, 0xf, GetCharName(e), GetEffect(e), GetShape(e), 1, 0);
@@ -254,7 +254,7 @@ void Sally_DrawUnitStatusScreen(void) {
     if (data_ov112_020ec588.b16 != 0) {
         Sally_DrawUnitPortrait(0, 0);
     }
-    Sally_TransferSubOam(0, 0x400);
+    Sally_CopySubOam(0, 0x400);
     if (data_ov112_020ec588.b2 == 0) {
         return;
     }

@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-M2C_UNK Option_TransferMainOam(M2C_UNK, M2C_UNK);      /* extern */
-M2C_UNK Option_ResetOamBuffer();                      /* extern */
+M2C_UNK Option_CopyMainOam(M2C_UNK, M2C_UNK);      /* extern */
+M2C_UNK Option_ClearOamBuffer();                      /* extern */
 M2C_UNK Option_DrawAnimCell(s32, M2C_UNK, s32, s32); /* extern */
 s32 Option_IsButtonPressed(s32);                       /* extern */
 M2C_UNK Option_DrawPageHeader();                      /* extern */
@@ -23,7 +23,7 @@ void Option_DrawConfigPage(void) {
     s32 var_r7_3;
 
     M2C_FIELD(&data_ov115_020e9160, s32 *, 8) = 1;
-    Option_ResetOamBuffer();
+    Option_ClearOamBuffer();
     Option_DrawPageHeader();
     Option_DrawAnimCell(0x74, 0x36, Option_IsButtonPressed(0x10) + 0x1A, 0);
     Option_DrawAnimCell(0xEC, 0x36, Option_IsButtonPressed(0x14) + 0x1C, 0);
@@ -56,7 +56,7 @@ void Option_DrawConfigPage(void) {
     Option_DrawAnimCell(0xEC, 0x96, Option_IsButtonPressed(0x17) + 0x1C, 0);
     Option_DrawAnimCell(0xB0, 0x99, Option_IsButtonPressed(0x27) + 0x20, 0);
     Option_DrawAnimCell(0x80, 0xB0, Option_IsButtonPressed(0x28) + 0x26, 0);
-    Option_TransferMainOam(0, 0x400);
+    Option_CopyMainOam(0, 0x400);
     if (data_ov115_020e9160.bit17 == 0) {
         return;
     }

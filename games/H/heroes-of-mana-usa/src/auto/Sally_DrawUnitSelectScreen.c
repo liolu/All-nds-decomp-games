@@ -47,7 +47,7 @@ extern Ent data_ov112_020ec1f6[];
 extern Gm data_ov112_020ec564;
 extern s32 data_02036738;
 
-extern void Sally_ResetOamBuffer(void);
+extern void Sally_ClearOamBuffer(void);
 extern void Sally_DrawLinkLevelIcon(s32 a);
 extern s32 Sally_IsSlotDeployed(s32 a);
 extern void Sally_DrawUnitSlotSprite(s32 a, s32 b, s32 c, s32 d, s32 e);
@@ -56,7 +56,7 @@ extern void Sally_DrawAnimCell(s32 a, s32 b, s32 c, s32 d);
 extern s32 Sally_GetSlotStateIcon(s32 a);
 extern s32 Sally_CountSelectedUnits(void);
 extern void Sally_DrawNumberSprites(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g);
-extern void Sally_TransferMainOam(s32 a, s32 b);
+extern void Sally_CopyMainOam(s32 a, s32 b);
 extern void Sally_DrawUiMessage(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f);
 
 void Sally_DrawUnitSelectScreen(void) {
@@ -75,7 +75,7 @@ void Sally_DrawUnitSelectScreen(void) {
 
     data_ov112_020ec568.w0 = 0x200;
     data_ov112_020ec568.w8 = 1;
-    Sally_ResetOamBuffer();
+    Sally_ClearOamBuffer();
     Sally_DrawLinkLevelIcon(0);
     p = data_ov112_020ec1f6;
     i = 0;
@@ -147,7 +147,7 @@ void Sally_DrawUnitSelectScreen(void) {
         Sally_DrawNumberSprites(v, d1 + 0x80, 10, 2, 1, 0, 1);
         Sally_DrawNumberSprites(w, d2 + 0xbc, 10, 2, 1, 0, 1);
     }
-    Sally_TransferMainOam(0, 0x400);
+    Sally_CopyMainOam(0, 0x400);
     if (data_ov112_020ec568.f.b1 == 0) {
         return;
     }

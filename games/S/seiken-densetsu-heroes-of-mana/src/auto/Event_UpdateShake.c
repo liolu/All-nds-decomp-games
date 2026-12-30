@@ -1,7 +1,7 @@
 #include "m2c.h"
 
 s32 _s32_div_f(s32, s32);                        /* extern */
-s32 Event_RandomBelow(u16);                       /* extern */
+s32 Event_GetRandom(u16);                       /* extern */
 
 typedef struct {
     u32 bit0 : 1;
@@ -28,8 +28,8 @@ void Event_UpdateShake(Obj *p) {
     } else {
         var = p->fc - p->f10;
     }
-    t1     = _s32_div_f(p->f4 * Event_RandomBelow((u16) var), p->fc);
-    t2     = _s32_div_f(p->f8 * Event_RandomBelow((u16) var), p->fc);
+    t1     = _s32_div_f(p->f4 * Event_GetRandom((u16) var), p->fc);
+    t2     = _s32_div_f(p->f8 * Event_GetRandom((u16) var), p->fc);
     p->f14 = t1;
     p->f18 = t2;
     if (p->f10 < p->fc) {

@@ -122,8 +122,8 @@ Carte du monde, 24 fonctions.
 | `void WorldMap_Op26_NextMessage(void)` | `0x020e8d8c` | Opcode 0x26 du script de scène : affiche le message suivant dans la fenêtre. | sûr |
 | `void WorldMap_Op24_WaitMessage(void)` | `0x020e8e58` | Opcode 0x24 : attend la fermeture des fenêtres de message. | sûr |
 | `void WorldMap_Op28_SetTextOffset(void)` | `0x020e8ec0` | Opcode 0x28 : décalage X et Y appliqué au prochain message. | sûr |
-| `void WorldMap_InitCaptionStyle(void *arg0, s32 arg1)` | `0x020ea0a4` | Remplit un petit bloc de paramètres de texte (valeurs 8, 0, 1, arg1). | probable |
-| `void WorldMap_InitMessageStyle(void *arg0, s32 arg1)` | `0x020ea0c4` | Remplit le bloc de paramètres de message (8, 0, 0, arg1). | probable |
+| `void WorldMap_MakeTextKey(void *arg0, s32 arg1)` | `0x020ea0a4` | Remplit un petit bloc de paramètres de texte (valeurs 8, 0, 1, arg1). | probable |
+| `void WorldMap_MakeTextKeyFlat(void *arg0, s32 arg1)` | `0x020ea0c4` | Remplit le bloc de paramètres de message (8, 0, 0, arg1). | probable |
 | `void WorldMap_CreateCaptionText(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, s32 arg3, s32 arg4, s32 arg5)` | `0x020ea0e0` | Rend une chaîne de l'archive skana en sprites OBJ pour un bandeau. | sûr |
 | `void WorldMap_OpenMessage(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, s32 arg3, s32 arg4, s32 arg5)` | `0x020ea144` | Ouvre la fenêtre de message avec la chaîne demandée et le style arg5. | sûr |
 | `s32 WorldMap_RenderStringToObj(s32 a0, s32 a1, s32 a2, s32 a3, s32 mode, u32 flags, s32 farg, Out *out, s32 maxn)` | `0x020ea1ac` | Lit une chaîne (skana), la dessine en tuiles OBJ, remplit les attributs de sprites et renvoie -largeur/2. | sûr |
@@ -141,7 +141,7 @@ Préparation (Sally), 24 fonctions.
 | Fonction | Adresse | Rôle | Fiabilité |
 | --- | --- | --- | --- |
 | `void Sally_MakeTextKeyShort(void *arg0, s32 arg1)` | `0x020e4340` | Remplit la clé de recherche à 2 niveaux {4, 1, arg1} pour l'archive de textes skana (arg1 = groupe). | probable |
-| `void Sally_MakeTextKeyLong(void *arg0, s32 arg1)` | `0x020e4358` | Remplit la clé de recherche à 3 niveaux {8, 0, 1, arg1} pour l'archive de textes skana (arg1 = groupe). | probable |
+| `void Sally_MakeTextKey(void *arg0, s32 arg1)` | `0x020e4358` | Remplit la clé de recherche à 3 niveaux {8, 0, 1, arg1} pour l'archive de textes skana (arg1 = groupe). | probable |
 | `void Sally_DrawUnitNameSprites(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, s32 arg3, s32 arg4, s32 arg5)` | `0x020e4378` | Écrit en sprites le texte arg2 du groupe court 2 (nom de type d'unité, probable) en (arg0, arg1) ; renvoie le décalage de centrage. | probable |
 | `void Sally_DrawUnitTypeText(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, s32 arg3, s32 arg4)` | `0x020e43d4` | Écrit sur un plan BG le texte arg2 du groupe court 0xB (lié au type d'unité) en (arg0, arg1). | probable |
 | `void Sally_DrawItemName(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, s32 arg3, s32 arg4)` | `0x020e4438` | Écrit sur un plan BG le texte arg2 du groupe court 8, probablement le nom d'objet, en tuiles (arg0, arg1). | probable |
@@ -160,9 +160,9 @@ Préparation (Sally), 24 fonctions.
 | `void Sally_DrawItemNameSprites(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, s32 arg3, s32 arg4, s32 arg5)` | `0x020e4944` | Écrit en sprites le nom d'objet arg2 (groupe court 8) pour une ligne de liste ; sorties OAM dans le tampon fourni. | probable |
 | `void Sally_DrawSkillTypeNameSprites(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, s32 arg3, s32 arg4, s32 arg5)` | `0x020e49a0` | Écrit en sprites le nom de l'élément de compétence arg2 (groupe long 1) pour une ligne de liste. | probable |
 | `void Sally_DrawSkillNameSprites(M2C_UNK arg0, M2C_UNK arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)` | `0x020e49fc` | Écrit en sprites le nom de la compétence arg2 (identifiant moins 0xA3, groupe long 9) pour une ligne de liste. | probable |
-| `void Sally_ClearTextTilemapRect(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)` | `0x020e4a5c` | Remplit un rectangle w×h de la tilemap de texte avec la tuile vide 0 (ou 1) ; arg5 choisit plan et écran. | probable |
-| `void Sally_DrawSkanaTextToBg(s32 a, s32 x, s32 y, s32 s, s32 p4, u32 flags, s32 p6, s32 p7, s32 p8)` | `0x020e4b44` | Lit une chaîne dans l'archive skana, la rend en tuiles, les copie en VRAM et écrit la tilemap en (x, y) ; gère palette et surbrillance. | sûr |
-| `s32 Sally_DrawSkanaTextToObj(s32 a0, s32 a1, s32 a2, s32 a3, s32 mode, u32 flags, s32 farg, Out *out)` | `0x020e4dd8` | Lit une chaîne skana, la rend en tuiles de sprites (6 sprites maximum) et remplit les entrées OAM ; renvoie moins la demi-largeur. | sûr |
+| `void Sally_ClearTextArea(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)` | `0x020e4a5c` | Remplit un rectangle w×h de la tilemap de texte avec la tuile vide 0 (ou 1) ; arg5 choisit plan et écran. | probable |
+| `void Sally_DrawBgText(s32 a, s32 x, s32 y, s32 s, s32 p4, u32 flags, s32 p6, s32 p7, s32 p8)` | `0x020e4b44` | Lit une chaîne dans l'archive skana, la rend en tuiles, les copie en VRAM et écrit la tilemap en (x, y) ; gère palette et surbrillance. | sûr |
+| `s32 Sally_DrawObjText(s32 a0, s32 a1, s32 a2, s32 a3, s32 mode, u32 flags, s32 farg, Out *out)` | `0x020e4dd8` | Lit une chaîne skana, la rend en tuiles de sprites (6 sprites maximum) et remplit les entrées OAM ; renvoie moins la demi-largeur. | sûr |
 | `void Sally_DrawNumberSprites(u32 num, s32 x, s32 c, s32 n, s32 flag, s32 arg5, s32 type)` | `0x020e5010` | Affiche le nombre arg0 en sprites (8 chiffres max, x = arg1, y = arg2, arg3 chiffres), zéros de tête masqués si arg4, style arg6. | sûr |
 
 ### ov113
@@ -173,9 +173,9 @@ Titre, 5 fonctions.
 | --- | --- | --- | --- |
 | `void Title_MakeTextKey(void *arg0, s32 arg1)` | `0x020e3768` | Remplit la clé de recherche {8, 0, 1, arg1} (groupe de textes) pour l'archive skana. | probable |
 | `void Title_DrawMessage(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, s32 arg3, s32 arg4, s32 arg5)` | `0x020e3788` | Écrit le message arg2 (groupe de textes 0xC) sur un plan BG en tuiles (arg0, arg1). | probable |
-| `void Title_ClearTextTilemapRect(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)` | `0x020e37ec` | Remplit un rectangle de la tilemap de texte avec la tuile 0 ou 0x6C avant l'écriture. | probable |
-| `void Title_RenderStringTiles(int p0, int p1, int p2, SObj *obj)` | `0x020e38d4` | Convertit une chaîne en tuiles 4 bits par blocs de 8 à 32 pixels et liste la position et la largeur de chaque bloc. | sûr |
-| `s32 Title_DrawSkanaTextToBg(s32 a, s32 b, s32 c, s32 d, s32 mode, s32 flags, s32 e, s32 g, s32 h)` | `0x020e3c0c` | Lit une chaîne skana, la rend en tuiles et écrit la tilemap en (x, y) ; renvoie le nombre de lignes. | sûr |
+| `void Title_ClearTextArea(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)` | `0x020e37ec` | Remplit un rectangle de la tilemap de texte avec la tuile 0 ou 0x6C avant l'écriture. | probable |
+| `void Title_BuildTextTiles(int p0, int p1, int p2, SObj *obj)` | `0x020e38d4` | Convertit une chaîne en tuiles 4 bits par blocs de 8 à 32 pixels et liste la position et la largeur de chaque bloc. | sûr |
+| `s32 Title_DrawBgText(s32 a, s32 b, s32 c, s32 d, s32 mode, s32 flags, s32 e, s32 g, s32 h)` | `0x020e3c0c` | Lit une chaîne skana, la rend en tuiles et écrit la tilemap en (x, y) ; renvoie le nombre de lignes. | sûr |
 
 ### ov114
 
@@ -190,10 +190,10 @@ Choix de la sauvegarde, 12 fonctions.
 | `void SaveSelect_DrawScenarioNameBg(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, s32 arg3, s32 arg4, s32 arg5)` | `0x020e31d8` | Écrit le texte arg2 du groupe 0xD (nom de scénario probable) sur un plan BG. | probable |
 | `void SaveSelect_DrawScenarioSummary(M2C_UNK arg0, M2C_UNK arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)` | `0x020e323c` | Écrit le résumé du scénario arg2 (moins 200 si 200 ou plus) sur un plan BG ; renvoie le nombre de lignes. | probable |
 | `void SaveSelect_DrawScenarioNameSprites(M2C_UNK arg0, M2C_UNK arg1, s32 arg2, s32 arg3, s32 arg4)` | `0x020e32a8` | Écrit en sprites le texte du groupe 0xD du scénario arg2 (moins 200 si nécessaire). | probable |
-| `void SaveSelect_ClearTextTilemapRect(s32 x, s32 y, s32 w, s32 h, s32 fill, s32 flags)` | `0x020e3318` | Remplit un rectangle de la tilemap de texte avec la tuile 0 ou 0x7A. | probable |
-| `void SaveSelect_RenderStringTiles(int p0, int p1, int p2, SObj *obj)` | `0x020e3400` | Convertit une chaîne en tuiles 4 bits par blocs et liste la position et la largeur de chaque bloc. | sûr |
-| `s32 SaveSelect_DrawSkanaTextToBg(s32 a, s32 x, s32 y, s32 s, s32 p4, u32 flags, s32 p6, s32 p7, s32 p8)` | `0x020e3738` | Lit une chaîne skana, la rend en tuiles et écrit la tilemap en (x, y) ; renvoie le nombre de lignes. | sûr |
-| `s32 SaveSelect_DrawSkanaTextToObj(s32 a0, s32 a1, s32 a2, s32 a3, s32 mode, u32 flags, s32 farg, Out *out, s32 maxn)` | `0x020e39c8` | Lit une chaîne skana, la rend en tuiles de sprites et remplit les entrées OAM (arg8 maximum) ; renvoie moins la demi-largeur. | sûr |
+| `void SaveSelect_ClearTextArea(s32 x, s32 y, s32 w, s32 h, s32 fill, s32 flags)` | `0x020e3318` | Remplit un rectangle de la tilemap de texte avec la tuile 0 ou 0x7A. | probable |
+| `void SaveSelect_BuildTextTiles(int p0, int p1, int p2, SObj *obj)` | `0x020e3400` | Convertit une chaîne en tuiles 4 bits par blocs et liste la position et la largeur de chaque bloc. | sûr |
+| `s32 SaveSelect_DrawBgText(s32 a, s32 x, s32 y, s32 s, s32 p4, u32 flags, s32 p6, s32 p7, s32 p8)` | `0x020e3738` | Lit une chaîne skana, la rend en tuiles et écrit la tilemap en (x, y) ; renvoie le nombre de lignes. | sûr |
+| `s32 SaveSelect_DrawObjText(s32 a0, s32 a1, s32 a2, s32 a3, s32 mode, u32 flags, s32 farg, Out *out, s32 maxn)` | `0x020e39c8` | Lit une chaîne skana, la rend en tuiles de sprites et remplit les entrées OAM (arg8 maximum) ; renvoie moins la demi-largeur. | sûr |
 | `void SaveSelect_DrawNumberSprites(u32 val, s32 x, s32 y, s32 n, s32 blank, s32 arg)` | `0x020e3be8` | Affiche le nombre arg0 en sprites (arg3 chiffres, chiffre 0 = cellule 0x1C, zéros de tête masqués si arg4). | sûr |
 
 ### ov115
@@ -217,10 +217,10 @@ Options, 20 fonctions.
 | `void Option_DrawObjectiveTextC(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, s32 arg3, s32 arg4, s32 arg5)` | `0x020e696c` | Écrit le texte arg2 du groupe court 0xC (première liste de la page 0x18, probablement victoire). | à vérifier |
 | `void Option_DrawObjectiveTextD(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, s32 arg3, s32 arg4, s32 arg5)` | `0x020e69d0` | Écrit le texte arg2 du groupe court 0xD (seconde liste de la page 0x18, probablement défaite). | à vérifier |
 | `void Option_DrawEventNameSprites(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, s32 arg3, s32 arg4, s32 arg5)` | `0x020e6a34` | Écrit en sprites le nom d'événement arg2 (groupe de textes 0xF) pour une ligne de liste. | probable |
-| `void Option_ClearTextTilemapRect(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)` | `0x020e6a98` | Remplit un rectangle de la tilemap de texte avec la tuile 0 ou 0x89. | probable |
-| `void Option_RenderStringTiles(int p0, int p1, int p2, SObj *obj)` | `0x020e6b80` | Convertit une chaîne en tuiles 4 bits par blocs et liste la position et la largeur de chaque bloc. | sûr |
-| `s32 Option_DrawSkanaTextToBg(s32 a, s32 b, s32 c, s32 d, s32 mode, s32 flags, s32 e, s32 g, s32 h)` | `0x020e6eb8` | Lit une chaîne skana, la rend en tuiles et écrit la tilemap en (x, y) ; renvoie le nombre de lignes. | sûr |
-| `s32 Option_DrawSkanaTextToObj(s32 a0, s32 a1, s32 a2, s32 a3, s32 mode, u32 flags, s32 farg, Out *out, s32 maxn)` | `0x020e7164` | Lit une chaîne skana, la rend en tuiles de sprites et remplit les entrées OAM ; renvoie moins la demi-largeur. | sûr |
+| `void Option_ClearTextArea(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)` | `0x020e6a98` | Remplit un rectangle de la tilemap de texte avec la tuile 0 ou 0x89. | probable |
+| `void Option_BuildTextTiles(int p0, int p1, int p2, SObj *obj)` | `0x020e6b80` | Convertit une chaîne en tuiles 4 bits par blocs et liste la position et la largeur de chaque bloc. | sûr |
+| `s32 Option_DrawBgText(s32 a, s32 b, s32 c, s32 d, s32 mode, s32 flags, s32 e, s32 g, s32 h)` | `0x020e6eb8` | Lit une chaîne skana, la rend en tuiles et écrit la tilemap en (x, y) ; renvoie le nombre de lignes. | sûr |
+| `s32 Option_DrawObjText(s32 a0, s32 a1, s32 a2, s32 a3, s32 mode, u32 flags, s32 farg, Out *out, s32 maxn)` | `0x020e7164` | Lit une chaîne skana, la rend en tuiles de sprites et remplit les entrées OAM ; renvoie moins la demi-largeur. | sûr |
 | `void Option_DrawNumberSprites(u32 num, s32 x, s32 y, s32 nd, s32 skip, s32 col, s32 base)` | `0x020e7374` | Affiche le nombre arg0 en sprites (arg3 chiffres, cellule de base arg6, zéros de tête masqués si arg4). | sûr |
 
 ### ov116
@@ -233,8 +233,8 @@ Résultats, 20 fonctions.
 | `void Result_DrawTimeHms(s32 a, s32 b, s32 c, s32 d, s32 e)` | `0x020e3358` | Écrit une durée heures:minutes:secondes (arg2, arg3, arg4) en chiffres sur BG0 à la tuile (arg0, arg1). | sûr |
 | `void Result_DrawRankDigit(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2)` | `0x020e3424` | Écrit une note chiffrée (arg2) à la tuile (arg0, arg1) suivie d'un symbole d'unité. | probable |
 | `s32 Result_GetCategoryHelpTextId(u32 arg0)` | `0x020e4374` | Retourne l'index du texte d'aide de la catégorie arg0 (0x1E + arg0), ou une variante selon les options de la mission. | probable |
-| `void Result_InitTextStyle4(void *arg0, s32 arg1)` | `0x020e4628` | Remplit un descripteur de texte {4, 1, arg1} servant à lire une chaîne dans les archives de texte. | probable |
-| `void Result_InitTextStyle8(void *arg0, s32 arg1)` | `0x020e4640` | Remplit un descripteur de texte {8, 0, 1, arg1} servant à lire une chaîne dans les archives de texte. | probable |
+| `void Result_MakeTextKeyShort(void *arg0, s32 arg1)` | `0x020e4628` | Remplit un descripteur de texte {4, 1, arg1} servant à lire une chaîne dans les archives de texte. | probable |
+| `void Result_MakeTextKey(void *arg0, s32 arg1)` | `0x020e4640` | Remplit un descripteur de texte {8, 0, 1, arg1} servant à lire une chaîne dans les archives de texte. | probable |
 | `void Result_DrawTextBg(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, s32 arg3, s32 arg4, s32 arg5)` | `0x020e4660` | Écrit sur un plan BG la chaîne de la section 0x0C (archive 4) ; arg0, arg1 = tuile, arg2 = numéro de chaîne. | sûr |
 | `void Result_DrawTextObj(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, s32 arg3, s32 arg4, s32 arg5)` | `0x020e46c4` | Écrit en sprites la chaîne de la section 0x0C (archive 4) à la position donnée ; arg2 = numéro de chaîne. | sûr |
 | `void Result_DrawItemNameBg(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, s32 arg3, s32 arg4)` | `0x020e4728` | Écrit sur BG une chaîne de l'archive 3, type 8 (nom de l'objet dans la fenêtre d'information). | probable |
@@ -243,7 +243,7 @@ Résultats, 20 fonctions.
 | `void Result_DrawItemNameObj(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, s32 arg3, s32 arg4, s32 arg5)` | `0x020e4850` | Écrit en sprites le nom d'un objet (archive 3, type 8) ; arg2 = id d'objet, arg5 = entrées OAM de sortie. | probable |
 | `void Result_DrawCategoryHelpBg(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, s32 arg3, s32 arg4)` | `0x020e48b4` | Écrit sur BG le texte d'aide d'une catégorie (section 0x12) ; arg2 = numéro de chaîne. | probable |
 | `void Result_FillTextArea(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)` | `0x020e4914` | Efface (0) ou remplit (tuile 0x1A3) un rectangle de tilemap ; arg5 choisit écran, plan BG et demi-page. | sûr |
-| `void Result_BuildTextObjChars(int p0, int p1, int p2, SObj *obj)` | `0x020e49f4` | Rend une chaîne en bitmap puis la découpe en blocs de sprites 32, 16 ou 8 pixels de large (tuiles et positions). | sûr |
+| `void Result_BuildTextTiles(int p0, int p1, int p2, SObj *obj)` | `0x020e49f4` | Rend une chaîne en bitmap puis la découpe en blocs de sprites 32, 16 ou 8 pixels de large (tuiles et positions). | sûr |
 | `s32 Result_RenderStringBg(s32 a, s32 x, s32 y, s32 s, s32 p4, u32 flags, s32 p6, s32 p7, s32 p8)` | `0x020e4d2c` | Lit une chaîne, copie ses tuiles en VRAM BG et remplit la tilemap ; retourne le nombre de lignes de texte. | sûr |
 | `void Result_RenderStringObj(s32 a0, s32 a1, s32 a2, s32 a3, s32 mode, u32 flags, s32 farg, Out *out, s32 maxn)` | `0x020e4fac` | Lit une chaîne, copie ses tuiles en VRAM sprites et remplit au plus maxn entrées OAM. | sûr |
 | `u16 *Result_DrawNumberBg(u32 val, s32 x, s32 y, s32 n, s32 zero, s32 flags, s32 base)` | `0x020e5158` | Écrit le nombre arg0 sur arg3 chiffres (8 max) sur BG0 ; arg4 masque les zéros de tête ; retourne la case suivante. | sûr |
@@ -268,9 +268,9 @@ Encyclopédie, 40 fonctions.
 | `void Memo_DrawTopicTabTitle(s32 arg0)` | `0x020e7af0` | Écrit le titre de l'onglet des fiches sans image (chaîne 0x25). | probable |
 | `void Memo_DrawMonsterTabTitle(s32 arg0)` | `0x020e7b38` | Écrit le titre de l'onglet des monstres (chaîne 0x26). | probable |
 | `s32 Memo_GetCategoryHelpTextId(u32 n)` | `0x020eba20` | Retourne l'index du texte d'aide de la catégorie de note arg0, avec variante selon les options de la mission. | probable |
-| `void Memo_InitTextStyle4(void *arg0, s32 arg1)` | `0x020ebdbc` | Remplit un descripteur de chaîne {4, 1, arg1}. | probable |
-| `void Memo_InitTextStyle8(void *arg0, s32 arg1)` | `0x020ebdd4` | Remplit un descripteur de chaîne {8, 0, 1, arg1}. | probable |
-| `void Memo_InitTextStyle8Plain(void *arg0, s32 arg1)` | `0x020ebdf4` | Remplit un descripteur de chaîne {8, 0, 0, arg1}. | probable |
+| `void Memo_MakeTextKeyShort(void *arg0, s32 arg1)` | `0x020ebdbc` | Remplit un descripteur de chaîne {4, 1, arg1}. | probable |
+| `void Memo_MakeTextKey(void *arg0, s32 arg1)` | `0x020ebdd4` | Remplit un descripteur de chaîne {8, 0, 1, arg1}. | probable |
+| `void Memo_MakeTextKeyFlat(void *arg0, s32 arg1)` | `0x020ebdf4` | Remplit un descripteur de chaîne {8, 0, 0, arg1}. | probable |
 | `void Memo_DrawTextBg0C(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, s32 arg3, s32 arg4, s32 arg5)` | `0x020ebe10` | Écrit sur BG la chaîne arg2 de la section 0x0C à la tuile (arg0, arg1). | sûr |
 | `void Memo_DrawTextObj0C(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, s32 arg3, s32 arg4, s32 arg5)` | `0x020ebe74` | Écrit en sprites la chaîne arg2 de la section 0x0C. | sûr |
 | `void Memo_DrawItemNameBg(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, s32 arg3, s32 arg4)` | `0x020ebed8` | Écrit sur BG le nom d'un objet (archive 3, type 8). | probable |
@@ -290,7 +290,7 @@ Encyclopédie, 40 fonctions.
 | `void Memo_DrawTextBg13(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, s32 arg3, s32 arg4)` | `0x020ec450` | Écrit sur BG la chaîne arg2 de la section 0x13 (détail d'un monstre dans la fenêtre). | probable |
 | `void Memo_DrawMissionNameObj(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, s32 arg3, s32 arg4, s32 arg5)` | `0x020ec4b0` | Écrit en sprites le nom de la mission arg2 (section 0x14). | sûr |
 | `void Memo_FillTextArea(s32 x, s32 y, s32 w, s32 h, s32 flags, s32 mode)` | `0x020ec514` | Efface ou remplit (tuile 0x18A) un rectangle de tilemap ; arg5 choisit écran, plan et tampon VRAM 0x06810000. | sûr |
-| `void Memo_BuildTextObjChars(int p0, int p1, int p2, SObj *obj)` | `0x020ec600` | Rend une chaîne en bitmap puis la découpe en blocs de sprites de 32, 16 ou 8 pixels. | sûr |
+| `void Memo_BuildTextTiles(int p0, int p1, int p2, SObj *obj)` | `0x020ec600` | Rend une chaîne en bitmap puis la découpe en blocs de sprites de 32, 16 ou 8 pixels. | sûr |
 | `s32 Memo_RenderStringBg(s32 a, s32 b, s32 c, s32 d, s32 mode, s32 flags, s32 e, s32 g, s32 h)` | `0x020ec938` | Lit une chaîne, copie ses tuiles en VRAM et remplit la tilemap ; retourne le nombre de lignes. | sûr |
 | `void Memo_RenderStringObj(s32 arg0, s32 x, s32 y, s32 idx, s32 type, s32 flags, s32 arg6, Oam *out, s32 max)` | `0x020ecbe4` | Lit une chaîne, copie ses tuiles en VRAM sprites et remplit les entrées OAM de sortie. | sûr |
 | `u16 *Memo_DrawNumberBg(u32 val, s32 x, s32 y, s32 n, s32 zero, s32 flags, s32 base)` | `0x020ecdbc` | Écrit un nombre (8 chiffres max) sur BG0 avec chiffre zéro = arg6 ; retourne la case suivante. | sûr |
@@ -304,10 +304,10 @@ Histoire (chapitres), 6 fonctions.
 | Fonction | Adresse | Rôle | Fiabilité |
 | --- | --- | --- | --- |
 | `void Story_DrawChapterTitle(s32 a, s32 b)` | `0x020e1634` | Écrit et centre le titre du chapitre arg0 (arg1 choisit la seconde variante de ligne) via le défilement BG0 bas. | probable |
-| `void Story_InitTextStyle(void *arg0, s32 arg1)` | `0x020e2428` | Remplit un descripteur de chaîne {8, 0, 1, arg1}. | probable |
+| `void Story_MakeTextKey(void *arg0, s32 arg1)` | `0x020e2428` | Remplit un descripteur de chaîne {8, 0, 1, arg1}. | probable |
 | `void Story_DrawCenteredText(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, s32 arg3, s32 arg4)` | `0x020e2448` | Écrit sur BG la chaîne arg2 de la section 0x10 et retourne le décalage de centrage. | probable |
 | `void Story_FillTextArea(s32 x, s32 y, s32 w, s32 h, s32 pal, s32 flags)` | `0x020e24a8` | Efface ou remplit (tuile 0x18A) un rectangle de tilemap du plan choisi par arg5. | sûr |
-| `void Story_BuildTextObjChars(int p0, int p1, int p2, SObj *obj)` | `0x020e2594` | Rend une chaîne en bitmap puis la découpe en blocs de 32, 16 ou 8 pixels. | sûr |
+| `void Story_BuildTextTiles(int p0, int p1, int p2, SObj *obj)` | `0x020e2594` | Rend une chaîne en bitmap puis la découpe en blocs de 32, 16 ou 8 pixels. | sûr |
 | `s32 Story_RenderStringBg(s32 a0, s32 a1, s32 a2, s32 a3, s32 mode, u32 flags, s32 idx, s32 a7, s32 a8)` | `0x020e28cc` | Lit une chaîne, copie les tuiles en VRAM, remplit la tilemap et retourne moins la demi-largeur en pixels. | sûr |
 
 ### ov119
@@ -316,11 +316,11 @@ Scènes de dialogue, 17 fonctions.
 
 | Fonction | Adresse | Rôle | Fiabilité |
 | --- | --- | --- | --- |
-| `void Event_InitTextStyle(void *arg0, s32 arg1)` | `0x020ec1fc` | Remplit un descripteur de chaîne {8, 0, 1, arg1}. | probable |
-| `void Event_InitTextStylePlain(void *arg0, s32 arg1)` | `0x020ec21c` | Remplit un descripteur de chaîne {8, 0, 0, arg1}. | probable |
+| `void Event_MakeTextKey(void *arg0, s32 arg1)` | `0x020ec1fc` | Remplit un descripteur de chaîne {8, 0, 1, arg1}. | probable |
+| `void Event_MakeTextKeyFlat(void *arg0, s32 arg1)` | `0x020ec21c` | Remplit un descripteur de chaîne {8, 0, 0, arg1}. | probable |
 | `void Event_ShowMessage(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, s32 arg3, s32 arg4)` | `0x020ec238` | Ouvre la boîte de dialogue avec la chaîne arg2 de la section 0x03 (archive 4) ; arg4 = écran 0 ou 1. | sûr |
 | `void Event_DrawSpeakerName(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, s32 arg3, s32 arg4, s32 arg5)` | `0x020ec298` | Écrit en sprites le nom du locuteur (section 0x11) et retourne le décalage de centrage. | sûr |
-| `void Event_BuildTextObjChars(int p0, int p1, int p2, SObj *obj)` | `0x020ec2fc` | Rend une chaîne en bitmap puis la découpe en blocs de sprites de 32, 16 ou 8 pixels. | sûr |
+| `void Event_BuildTextTiles(int p0, int p1, int p2, SObj *obj)` | `0x020ec2fc` | Rend une chaîne en bitmap puis la découpe en blocs de sprites de 32, 16 ou 8 pixels. | sûr |
 | `s32 Event_RenderStringObj(s32 a0, s32 a1, s32 a2, s32 a3, s32 mode, u32 flags, s32 farg, Out *out, s32 maxn)` | `0x020ec634` | Copie les tuiles d'une chaîne en VRAM sprites, remplit l'OAM et retourne moins la demi-largeur. | sûr |
 | `s32 Event_MeasureStringOffset(s32 arg0, s32 arg1, s32 arg2)` | `0x020ec860` | Mesure la largeur de la chaîne arg1 et retourne moins sa moitié, pour centrer le texte. | sûr |
 | `s32 Event_OpenMessageBox(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 flags, s32 a6)` | `0x020ec92c` | Prépare la boîte de texte de l'écran voulu : tilemap, couleur, position (centrage optionnel) et chaîne. | sûr |
@@ -340,9 +340,9 @@ Combat libre, 24 fonctions.
 
 | Fonction | Adresse | Rôle | Fiabilité |
 | --- | --- | --- | --- |
-| `void FreeBattle_SetTextStyleType4(void *arg0, s32 arg1)` | `0x020ec6fc` | Remplit un descripteur de source de texte {4, 1, arg1} passé aux fonctions d'affichage de chaînes. | à vérifier |
-| `void FreeBattle_SetTextSourceType8(void *arg0, s32 arg1)` | `0x020ec714` | Remplit un descripteur de source de texte {8, 0, 1, arg1} pour les fonctions d'affichage de chaînes. | à vérifier |
-| `void FreeBattle_DrawBgMessage(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, s32 arg3, s32 arg4, s32 arg5)` | `0x020ec734` | Écrit sur un plan BG le message du groupe 0xC : x, y, numéro, mode, drapeaux d'écran et de plan, largeur. | probable |
+| `void FreeBattle_MakeTextKeyShort(void *arg0, s32 arg1)` | `0x020ec6fc` | Remplit un descripteur de source de texte {4, 1, arg1} passé aux fonctions d'affichage de chaînes. | à vérifier |
+| `void FreeBattle_MakeTextKey(void *arg0, s32 arg1)` | `0x020ec714` | Remplit un descripteur de source de texte {8, 0, 1, arg1} pour les fonctions d'affichage de chaînes. | à vérifier |
+| `void FreeBattle_DrawMessage(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, s32 arg3, s32 arg4, s32 arg5)` | `0x020ec734` | Écrit sur un plan BG le message du groupe 0xC : x, y, numéro, mode, drapeaux d'écran et de plan, largeur. | probable |
 | `void FreeBattle_DrawSpriteMessage(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, s32 arg3, s32 arg4, s32 arg5)` | `0x020ec798` | Affiche en sprites OBJ le message numéro donné du groupe de texte 0xC. | probable |
 | `void FreeBattle_DrawBgTextGroup8(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, s32 arg3, s32 arg4)` | `0x020ec7fc` | Écrit sur un plan BG un texte du groupe 8 (descripteur type 4, largeur 0xE), utilisé pour les fenêtres d'aide. | à vérifier |
 | `void FreeBattle_DrawBgTextGroup4(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, s32 arg3, s32 arg4)` | `0x020ec860` | Écrit sur un plan BG un texte du groupe d'archive 4. | probable |
@@ -355,12 +355,12 @@ Combat libre, 24 fonctions.
 | `void FreeBattle_BuildTextTiles(int p0, int p1, int p2, SObj *obj)` | `0x020ecb98` | Rend une chaîne en bandes de tuiles (GetOneStringBitData) dans une structure {taille, tampon, compteur, entrées}. | probable |
 | `s32 FreeBattle_DrawBgText(s32 a, s32 b, s32 c, s32 d, s32 mode, s32 flags, s32 e, s32 g, s32 h)` | `0x020eced0` | Affiche sur un plan BG la chaîne numéro arg de l'archive de texte (position, mode, largeur, hauteur) et renvoie le nombre de lignes. | sûr |
 | `s32 FreeBattle_DrawSpriteText(s32 a0, s32 a1, s32 a2, s32 a3, s32 mode, u32 flags, s32 farg, Out *out, s32 maxn)` | `0x020ed17c` | Affiche une chaîne de l'archive sous forme de sprites et renvoie moins la moitié de sa largeur, pour centrer. | sûr |
-| `u16 *FreeBattle_DrawBgNumber(u32 val, s32 x, s32 y, s32 n, s32 zero, s32 flags, s32 base)` | `0x020ed39c` | Écrit un nombre en tuiles hautes de 2 sur un plan BG (chiffres, masquage des zéros, tuile de base 0x380) ; renvoie la fin. | sûr |
-| `void FreeBattle_DrawBgNumberSuffixed(int a, int b, int c, int d, int e, int f, int g)` | `0x020ed530` | Écrit un nombre sur un plan BG puis ajoute la tuile de symbole 0xC395 à la suite. | probable |
+| `u16 *FreeBattle_DrawNumberBg(u32 val, s32 x, s32 y, s32 n, s32 zero, s32 flags, s32 base)` | `0x020ed39c` | Écrit un nombre en tuiles hautes de 2 sur un plan BG (chiffres, masquage des zéros, tuile de base 0x380) ; renvoie la fin. | sûr |
+| `void FreeBattle_DrawNumberWithUnit(int a, int b, int c, int d, int e, int f, int g)` | `0x020ed530` | Écrit un nombre sur un plan BG puis ajoute la tuile de symbole 0xC395 à la suite. | probable |
 | `void FreeBattle_DrawSpriteNumber(u32 val, s32 x, s32 y, s32 count, s32 flag, s32 arg, s32 base)` | `0x020ed570` | Affiche un nombre avec des sprites chiffres à la position donnée. | sûr |
 | `void FreeBattle_DrawRecordNames(u8 *o)` | `0x020ee214` | Affiche en sprites les quatre noms de l'enregistrement (octets +8 à +11, groupe 8) avec un titre de section. | probable |
-| `void FreeBattle_DrawPlayTime(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)` | `0x020ee350` | Affiche une durée au format heures:minutes:secondes avec des sprites. | sûr |
-| `void FreeBattle_DrawRankValue(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, void *arg3, s32 arg4)` | `0x020ee414` | Affiche la valeur de rang suivie de son suffixe (tuile de base 0x38B). | probable |
+| `void FreeBattle_DrawTimeHms(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)` | `0x020ee350` | Affiche une durée au format heures:minutes:secondes avec des sprites. | sûr |
+| `void FreeBattle_DrawRankDigit(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, void *arg3, s32 arg4)` | `0x020ee414` | Affiche la valeur de rang suivie de son suffixe (tuile de base 0x38B). | probable |
 | `void FreeBattle_ClearSubTextSprites(void)` | `0x020f0218` | Initialise le tampon de sprites de texte secondaire (+0x710, 12 entrées de 8 octets). | probable |
 | `void FreeBattle_ClearMainTextSprites(void)` | `0x020f0268` | Initialise le tampon de sprites de texte principal (+0x410, 12 entrées de 8 octets). | probable |
 | `s32 FreeBattle_GetClassHelpMessage(s32 a)` | `0x020f12d8` | Renvoie le numéro du message d'aide (arg0 + 0x1E, ou variante selon le titre) ; rôle exact incertain. | à vérifier |
@@ -371,8 +371,8 @@ Salon sans fil, 14 fonctions.
 
 | Fonction | Adresse | Rôle | Fiabilité |
 | --- | --- | --- | --- |
-| `void Wireless_SetTextSourceType8(void *arg0, s32 arg1)` | `0x020eb584` | Remplit un descripteur de source de texte de type 8 pour l'affichage de chaînes. | à vérifier |
-| `void Wireless_DrawBgMessage(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, s32 arg3, s32 arg4, s32 arg5)` | `0x020eb5a4` | Écrit sur un plan BG le message numéro donné du groupe de texte 0xC. | probable |
+| `void Wireless_MakeTextKey(void *arg0, s32 arg1)` | `0x020eb584` | Remplit un descripteur de source de texte de type 8 pour l'affichage de chaînes. | à vérifier |
+| `void Wireless_DrawMessage(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, s32 arg3, s32 arg4, s32 arg5)` | `0x020eb5a4` | Écrit sur un plan BG le message numéro donné du groupe de texte 0xC. | probable |
 | `void Wireless_DrawSpriteMessage(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, s32 arg3, s32 arg4, s32 arg5)` | `0x020eb608` | Affiche en sprites un message du groupe de texte 0xC. | probable |
 | `void Wireless_DrawSpriteTextGroup23(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, s32 arg3, s32 arg4, s32 arg5)` | `0x020eb66c` | Affiche en sprites un texte du groupe d'archive 0x17. | probable |
 | `void Wireless_ClearTextArea(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)` | `0x020eb6d0` | Efface un rectangle de texte d'une carte BG avec la tuile vide 0x6C. | sûr |
@@ -392,10 +392,10 @@ Salon sans fil, 14 fonctions.
 
 | Fonction | Adresse | Rôle | Fiabilité |
 | --- | --- | --- | --- |
-| `void Wifi_SetTextSourceType4(void *arg0, s32 arg1)` | `0x02053674` | Remplit un descripteur de source de texte de type 4. | à vérifier |
-| `void Wifi_SetTextSourceType8(void *arg0, s32 arg1)` | `0x0205368c` | Remplit un descripteur de source de texte de type 8 avec drapeau. | à vérifier |
-| `void Wifi_SetTextSourceType8NoFlag(void *arg0, s32 arg1)` | `0x020536ac` | Remplit un descripteur de source de texte de type 8 sans le drapeau {8,0,0,arg}. | à vérifier |
-| `void Wifi_DrawBgMessage(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, s32 arg3, s32 arg4, s32 arg5)` | `0x020536c8` | Écrit sur un plan BG le message numéro donné du groupe de texte 0xC. | probable |
+| `void Wifi_MakeTextKeyShort(void *arg0, s32 arg1)` | `0x02053674` | Remplit un descripteur de source de texte de type 4. | à vérifier |
+| `void Wifi_MakeTextKey(void *arg0, s32 arg1)` | `0x0205368c` | Remplit un descripteur de source de texte de type 8 avec drapeau. | à vérifier |
+| `void Wifi_MakeTextKeyFlat(void *arg0, s32 arg1)` | `0x020536ac` | Remplit un descripteur de source de texte de type 8 sans le drapeau {8,0,0,arg}. | à vérifier |
+| `void Wifi_DrawMessage(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, s32 arg3, s32 arg4, s32 arg5)` | `0x020536c8` | Écrit sur un plan BG le message numéro donné du groupe de texte 0xC. | probable |
 | `void Wifi_DrawSpriteMessage(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, s32 arg3, s32 arg4, s32 arg5)` | `0x0205372c` | Affiche en sprites un message du groupe 0xC. | probable |
 | `void Wifi_DrawScrolledBgTextByMap(M2C_UNK arg0, M2C_UNK arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)` | `0x02053790` | Écrit un message du groupe 5 avec défilement lu dans data_ov122_02061d48, indexé par numéro moins 0x32. | à vérifier |
 | `void Wifi_DrawScrolledBgTextByIndex(M2C_UNK arg0, M2C_UNK arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)` | `0x02053834` | Écrit un message du groupe 5 avec défilement lu dans la table data_ov122_02061ce8. | à vérifier |
@@ -419,8 +419,8 @@ Salon sans fil, 14 fonctions.
 | `void Wifi_ClearList3RowSprites(s32 arg0)` | `0x02056e88` | Vide les tampons de texte des lignes de la liste de type 3. | à vérifier |
 | `void Wifi_ClearList4RowSprites(s32 arg0)` | `0x02056ecc` | Vide les tampons de texte des lignes de la liste de type 4. | à vérifier |
 | `void Wifi_ClearList5RowSprites(s32 arg0)` | `0x02056f04` | Vide les tampons de texte des lignes de la liste de type 5. | à vérifier |
-| `void Wifi_DrawPlayTime(s32 arg0, M2C_UNK arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6)` | `0x020583c0` | Affiche une durée en trois groupes de deux chiffres, ou des tirets si tout est à zéro. | sûr |
-| `void Wifi_DrawPlayTimeClipped(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g)` | `0x0205852c` | Affiche la durée uniquement si elle se trouve dans la zone verticale visible. | probable |
+| `void Wifi_DrawTimeHms(s32 arg0, M2C_UNK arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6)` | `0x020583c0` | Affiche une durée en trois groupes de deux chiffres, ou des tirets si tout est à zéro. | sûr |
+| `void Wifi_DrawTimeHmsClipped(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g)` | `0x0205852c` | Affiche la durée uniquement si elle se trouve dans la zone verticale visible. | probable |
 | `void Wifi_DrawWinLossRecord(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)` | `0x02058570` | Affiche un bilan (valeur à 4 chiffres et deux autres) avec séparateurs 0x8E, tirets si zéro. | probable |
 | `void Wifi_DrawFooterNumber(void)` | `0x02058978` | Affiche un nombre à 5 chiffres (+0xDEC) si le bit 5 est actif ; rôle exact inconnu. | à vérifier |
 

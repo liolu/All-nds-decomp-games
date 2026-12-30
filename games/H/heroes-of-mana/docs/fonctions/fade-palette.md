@@ -148,7 +148,7 @@ Préparation (Sally), 3 fonctions.
 | --- | --- | --- | --- |
 | `void Sally_FadeIn(s32 arg0, s32 arg1, M2C_UNK arg2)` | `0x020e278c` | Fondu d'entrée : luminosité maîtresse de arg0 (négatif) vers 0 ; arg1 = masque d'écrans, arg2 = images par pas. | sûr |
 | `void Sally_FadeOut(s32 arg0, s32 arg1, M2C_UNK arg2)` | `0x020e2830` | Fondu vers le noir : luminosité maîtresse de 0 vers arg0 (négatif) ; arg1 = masque d'écrans, arg2 = images par pas. | sûr |
-| `void Sally_LoadSlotPalette(M2C_UNK arg0, s32 arg1)` | `0x020ead84` | Copie 16 couleurs (arg0) dans la palette étendue de sprites de l'emplacement arg1 (0x06894000). | sûr |
+| `void Sally_LoadObjExtPalette(M2C_UNK arg0, s32 arg1)` | `0x020ead84` | Copie 16 couleurs (arg0) dans la palette étendue de sprites de l'emplacement arg1 (0x06894000). | sûr |
 
 ### ov113
 
@@ -223,12 +223,12 @@ Scènes de dialogue, 13 fonctions.
 | `void Event_Cmd22_FadeToBlack(void)` | `0x020eeaec` | Commande 0x22 00 v (4 octets) puis 22 01 (2 octets) : fondu au noir, un cran toutes les v images. | sûr |
 | `void Event_Cmd29_PaletteEffect(void)` | `0x020ef11c` | Commande 0x29 (14 octets) : fondu de couleur ; écran, masque des palettes, rouge, vert, bleu, durée ; octet 1 = options. | probable |
 | `void Event_Cmd33_WaitPaletteEffects(void)` | `0x020f009c` | Commande 0x33 (1 octet) : attend la fin des huit effets de palette. | sûr |
-| `void Event_LerpColor(Col *a, Col *b, Col *dst, s32 w, s32 den)` | `0x020f0d28` | Interpole une couleur RGB555 entre arg0 et arg1 à la fraction arg3/arg4, résultat dans arg2. | sûr |
-| `void Event_AddSubtractColor(C *arg0, C *arg1, C *arg2, s32 arg3, s32 arg4, s32 arg5)` | `0x020f0e84` | Ajoute (arg5 non nul) ou soustrait une couleur pondérée par arg3/arg4, avec saturation. | sûr |
-| `void Event_UpdatePaletteEffect(W *w)` | `0x020f10ac` | Avance d'une image l'effet de couleur d'une palette (interpolation ou addition) sur la plage d'indices. | sûr |
-| `void Event_ResetPaletteEffect(unsigned char *p)` | `0x020f11bc` | Efface les drapeaux d'un bloc de palette (modifiée, effet actif). | probable |
-| `void Event_ResetAllPaletteEffects(void)` | `0x020f120c` | Réinitialise les huit blocs de palettes de 0x410 octets. | sûr |
-| `void Event_UpdateAllPaletteEffects(void)` | `0x020f12a0` | Avance d'une image les huit effets de palette. | sûr |
+| `void Event_LerpColor555(Col *a, Col *b, Col *dst, s32 w, s32 den)` | `0x020f0d28` | Interpole une couleur RGB555 entre arg0 et arg1 à la fraction arg3/arg4, résultat dans arg2. | sûr |
+| `void Event_AddSubColor555(C *arg0, C *arg1, C *arg2, s32 arg3, s32 arg4, s32 arg5)` | `0x020f0e84` | Ajoute (arg5 non nul) ou soustrait une couleur pondérée par arg3/arg4, avec saturation. | sûr |
+| `void Event_UpdatePaletteFade(W *w)` | `0x020f10ac` | Avance d'une image l'effet de couleur d'une palette (interpolation ou addition) sur la plage d'indices. | sûr |
+| `void Event_ResetPaletteFade(unsigned char *p)` | `0x020f11bc` | Efface les drapeaux d'un bloc de palette (modifiée, effet actif). | probable |
+| `void Event_ResetAllPaletteFades(void)` | `0x020f120c` | Réinitialise les huit blocs de palettes de 0x410 octets. | sûr |
+| `void Event_UpdateAllPaletteFades(void)` | `0x020f12a0` | Avance d'une image les huit effets de palette. | sûr |
 
 ### ov120
 
@@ -239,7 +239,7 @@ Combat libre, 5 fonctions.
 | `void FreeBattle_FadeIn(s32 arg0, s32 arg1)` | `0x020eb0fc` | Fondu d'entrée de la luminosité depuis arg0 (négatif) jusqu'à 0 ; arg1 : bit 0 écran principal, bit 1 écran secondaire. | sûr |
 | `void FreeBattle_FadeOut(s32 arg0, s32 arg1)` | `0x020eb1a0` | Fondu de sortie de la luminosité depuis 0 jusqu'à la valeur arg0 sur les écrans choisis. | sûr |
 | `void FreeBattle_ResetRowPalettes(void)` | `0x020ef068` | Remet la palette normale sur toutes les lignes de liste (table data_ov120_020f345c). | probable |
-| `void FreeBattle_HighlightRow(s32 arg0)` | `0x020ef0d0` | Surligne la ligne de liste arg0 en lui appliquant la palette 9. | sûr |
+| `void FreeBattle_HighlightStatRow(s32 arg0)` | `0x020ef0d0` | Surligne la ligne de liste arg0 en lui appliquant la palette 9. | sûr |
 | `void FreeBattle_SetRowPalette(s32 x, s32 y, s32 n, s32 pal)` | `0x020ef0f8` | Change la palette d'une bande de deux lignes de tuiles (x, y, longueur, palette) sur BG0 secondaire. | sûr |
 
 ### ov121

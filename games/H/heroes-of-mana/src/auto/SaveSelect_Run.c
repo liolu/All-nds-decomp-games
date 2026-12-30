@@ -8,7 +8,7 @@ void Sound_PlayBgm(s32);
 void Sound_LoadSoundSet(s32, s32);
 void SaveSelect_ShowFatalError(s32);
 void SaveSelect_LoadBackgrounds(void);
-void SaveSelect_ClearVideoMemory(void);
+void SaveSelect_ClearVideo(void);
 void SaveSelect_InitVideo(void);
 void SaveSelect_InitRandom(void);
 void SaveSelect_FadeIn(s32, s32);
@@ -55,7 +55,7 @@ s32 SaveSelect_Run(s32 arg0) {
     }
     Sound_SetBgmVolume(0x7F, 0xA);
     Sound_SetSeVolume(0x7F, 0xA);
-    SaveSelect_ClearVideoMemory();
+    SaveSelect_ClearVideo();
     SaveSelect_InitVideo();
     if (SaveSelect_AllocBuffers() != 1) {
         return 3;
@@ -81,7 +81,7 @@ s32 SaveSelect_Run(s32 arg0) {
     }
     SaveSelect_FadeOut(-0x10, 3);
     SaveSelect_FreeBuffers();
-    SaveSelect_ClearVideoMemory();
+    SaveSelect_ClearVideo();
     GX_SetBankForBG(1);
     if ((data_0203678c->bgm != r6) && (((u32) (data_ov114_020e6148.flags << 9) >> 0x1F) == 0)) {
         BGM_Fade(1);

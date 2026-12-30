@@ -28,7 +28,7 @@ void Wifi_ClearOamBuffer(void);
 void Wifi_DrawLinkLevelIcon(void);
 void Wifi_DrawSprite(s32, s32, s32, s32);
 void Wifi_PushOamEntry(s32, s32, s32, s32, s32, s32, s32, s32);
-void Wifi_UploadSubOam(s32, s32);
+void Wifi_CopySubOam(s32, s32);
 
 void Wifi_DrawListSubScreen(void) {
     s32 i;
@@ -56,5 +56,5 @@ void Wifi_DrawListSubScreen(void) {
             Wifi_DrawSprite(0x80, y, 0x3E, 1);
         }
     }
-    Wifi_UploadSubOam(0, 0x400);
+    Wifi_CopySubOam(0, 0x400);
 }

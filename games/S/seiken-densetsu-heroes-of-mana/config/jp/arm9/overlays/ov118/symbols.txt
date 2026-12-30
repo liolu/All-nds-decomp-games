@@ -15,7 +15,7 @@ Story_FrameHookStub kind:function(arm,size=0x4) addr:0x020dcd7c
 Story_UpdateFrame kind:function(arm,size=0x1c) addr:0x020dcd80
 Story_DrawFrame kind:function(arm,size=0x38) addr:0x020dcd9c
 Story_WaitForInput kind:function(arm,size=0xfc) addr:0x020dcdd4
-Story_CopyOam kind:function(arm,size=0x2c) addr:0x020dced0
+Story_CopyMainOam kind:function(arm,size=0x2c) addr:0x020dced0
 Story_ClearOam kind:function(arm,size=0x4c) addr:0x020dcefc
 Story_DrawAnimSprite kind:function(arm,size=0x214) addr:0x020dcf48
 Story_RotatePaletteColors kind:function(arm,size=0x2c) addr:0x020dd15c
@@ -23,14 +23,14 @@ Story_ScaleColor kind:function(arm,size=0x3c) addr:0x020dd188
 Story_GetChapterMarkerX kind:function(arm,size=0x24) addr:0x020dd1c4
 Story_GetChapterMarkerY kind:function(arm,size=0x24) addr:0x020dd1e8
 Story_AnimateMap kind:function(arm,size=0x31c) addr:0x020dd20c
-Story_InitTextStyle kind:function(arm,size=0x20) addr:0x020dd528
+Story_MakeTextKey kind:function(arm,size=0x20) addr:0x020dd528
 Story_DrawCenteredText kind:function(arm,size=0x60) addr:0x020dd548
 Story_FillTextArea kind:function(arm,size=0xec) addr:0x020dd5a8
-Story_BuildTextObjChars kind:function(arm,size=0x338) addr:0x020dd694
+Story_BuildTextTiles kind:function(arm,size=0x338) addr:0x020dd694
 Story_RenderStringBg kind:function(arm,size=0x2e8) addr:0x020dd9cc
 Story_SetBgPriorities kind:function(arm,size=0xac) addr:0x020ddcb4
 Story_ClearVideo kind:function(arm,size=0xac) addr:0x020ddd60
-Story_SetupDisplay kind:function(arm,size=0x380) addr:0x020dde0c
+Story_InitVideo kind:function(arm,size=0x380) addr:0x020dde0c
 data_ov118_020de1a0 kind:data(any) addr:0x020de1a0
 data_ov118_020de1a8 kind:data(any) addr:0x020de1a8
 data_ov118_020de1b8 kind:data(any) addr:0x020de1b8

@@ -39,7 +39,7 @@ typedef struct {
 void BGM_Fade(s32);
 void Sound_LoadSoundSet(s32, s32);
 void Sound_PlayBgm(s32);
-void Option_ClearVideoMemory(void);
+void Option_ClearVideo(void);
 void Option_InitVideo(void);
 s32 Option_AllocBuffers(void);
 void Option_InitRandom(void);
@@ -101,7 +101,7 @@ s32 Option_Run(u32 a, u16 *p) {
         BGM_Fade(flag);
     }
     while (1) {
-        Option_ClearVideoMemory();
+        Option_ClearVideo();
         Option_InitVideo();
         if (Option_AllocBuffers() != 1) {
             return 1;
@@ -126,7 +126,7 @@ s32 Option_Run(u32 a, u16 *p) {
         r                       = Option_MainLoop();
         Option_FadeOut(-16, 3);
         Option_FreeBuffers();
-        Option_ClearVideoMemory();
+        Option_ClearVideo();
         GX_SetBankForBG(1);
         if (r != 1) {
             break;

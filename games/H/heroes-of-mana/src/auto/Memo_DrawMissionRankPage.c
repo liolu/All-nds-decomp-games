@@ -72,7 +72,7 @@ s32 Memo_IsButtonActive(s32);
 void MIi_CpuCopy16(const void *, void *, u32);
 void Memo_DrawAnimSpriteAt(s32, s32, s32, s32, s32);
 void Memo_DrawNumberSprites(u32, s32, s32, s32, s32, s32, s32);
-void Memo_CopyOamSub(s32, s32);
+void Memo_CopySubOam(s32, s32);
 
 extern D2T data_ov117_020f23e0;
 extern Ent data_ov117_020f2c74[];
@@ -181,7 +181,7 @@ void Memo_DrawMissionRankPage(void) {
                           data_ov117_020f1710.h4);
     Memo_DrawNumberSprites(data_ov117_020f0ee0[data_ov117_020f1310.cur].ha, 0x44, 0xb0, 4, 1, 1, 0x19);
     Memo_DrawAnimSprite(0x64, 0xb0, 0x23, 1);
-    Memo_CopyOamSub(0, 0x400);
+    Memo_CopySubOam(0, 0x400);
     if (data_ov117_020f23e0.pb != 0) {
         data_ov117_020f23e0.pb = 0;
     }

@@ -125,7 +125,7 @@ s32 Memo_GetStatLabelSprite(s32);
 s32 Memo_GetUnitTraitSprite(s32, void *);
 void MIi_CpuCopy16(const void *, void *, u32);
 void Memo_AddOamEntry(s32, s32, s32, s32, s32, s32, s32, s32);
-void Memo_CopyOamSub(s32, s32);
+void Memo_CopySubOam(s32, s32);
 
 extern D2T data_ov117_020f23c0;
 extern Cur data_ov117_020f3d74;
@@ -247,7 +247,7 @@ void Memo_DrawMonsterDetail(void) {
         Memo_DrawAnimSprite(0xa4, 0x48, Memo_GetStatLabelSprite(0x2d), 1);
         Memo_DrawAnimSprite(0xa4, 0x60, Memo_GetStatLabelSprite(0x2e), 1);
     }
-    Memo_CopyOamSub(0, 0x400);
+    Memo_CopySubOam(0, 0x400);
     if (data_ov117_020f23c0.pb != 0) {
         data_ov117_020f23c0.pb = 0;
     }

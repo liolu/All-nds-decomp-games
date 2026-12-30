@@ -112,7 +112,7 @@ static inline V2 Lerp2(const V2 &a, const V2 &b, Fx t) {
     r.y = Fx32_Mul(&t0, a.y) + Fx32_Mul(&t, b.y);
     return r;
 }
-static inline Fx Div(const Fx &x, s32 b) {
+static inline Fx SVC_Div(const Fx &x, s32 b) {
     return Fx32_DivTo(&x, b);
 }
 static inline void TexCoord(Ctx *ctx, Fx s, Fx t) {
@@ -160,7 +160,7 @@ void ObjModel_Draw(Obj *o, Ctx *ctx) {
     V2 *auv                      = a->uv;
     V3 *bpos                     = b->pos;
     V2 *buv                      = b->uv;
-    Fx t                         = Div(o->time << 16, a->len);
+    Fx t                         = SVC_Div(o->time << 16, a->len);
     s32 n                        = count * 3;
     for (i = 0; i < n; i++) {
         V3 p = Lerp3(apos[i], bpos[i], t);

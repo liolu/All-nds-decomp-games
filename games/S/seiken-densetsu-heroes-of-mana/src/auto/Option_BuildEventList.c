@@ -59,7 +59,7 @@ extern St115 data_ov115_020e3de0;
 extern G115 *data_02038538;
 extern u8 data_ov115_020e2fe4[];
 
-void Option_InitScrollbarState(void *);
+void Option_ResetScrollbar(void *);
 
 void Option_BuildEventList(s32 a0) {
     s32 i;
@@ -81,7 +81,7 @@ void Option_BuildEventList(s32 a0) {
     for (i = 0; i < 12; i++) {
         data_ov115_020e3dfc.tail[i] = 0xFF;
     }
-    Option_InitScrollbarState(data_ov115_020e4208);
+    Option_ResetScrollbar(data_ov115_020e4208);
     data_ov115_020e41e0.h38  = 0x38;
     data_ov115_020e41e0.h2e  = 0x60;
     data_ov115_020e41e0.h3a  = 6;

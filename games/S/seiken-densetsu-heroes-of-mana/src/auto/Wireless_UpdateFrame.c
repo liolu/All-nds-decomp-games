@@ -2,7 +2,7 @@
 
 M2C_UNK VBlankIntrWaitInGame();                      /* extern */
 M2C_UNK Wireless_SleepIfLidClosed();                      /* extern */
-M2C_UNK Wireless_AdvanceRandom();                      /* extern */
+M2C_UNK Wireless_StepRandom();                      /* extern */
 M2C_UNK Wireless_CheckSoftResetKeys();                      /* extern */
 M2C_UNK Wireless_DrawMainScreenByMode();                      /* extern */
 M2C_UNK Wireless_DrawSubScreenByMode();                      /* extern */
@@ -25,7 +25,7 @@ void Wireless_UpdateFrame(void) {
     *(u32 *) (0x04000304 - 0x2E8) = 0x01FF0000 & (data_ov121_020f1b60.f.b << 24);
     *(u32 *) 0x04001018           = 0x01FF0000 & (data_ov121_020f1b60.f.b << 24);
     *(u32 *) 0x0400101C           = 0x01FF0000 & (data_ov121_020f1b60.f.b << 24);
-    Wireless_AdvanceRandom();
+    Wireless_StepRandom();
     Wireless_SleepIfLidClosed();
     Wireless_DrawMainScreenByMode();
     Wireless_DrawSubScreenByMode();

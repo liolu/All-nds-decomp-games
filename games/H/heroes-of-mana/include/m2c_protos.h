@@ -10686,17 +10686,17 @@ void WorldMap_LoadUiGraphics(void);
 #ifndef M2C_SELF_WorldMap_FreeModel
 void WorldMap_FreeModel(void *);
 #endif
-#ifndef M2C_SELF_WorldMap_CheckLidSleep
-void WorldMap_CheckLidSleep(void);
+#ifndef M2C_SELF_WorldMap_SleepIfLidClosed
+void WorldMap_SleepIfLidClosed(void);
 #endif
-#ifndef M2C_SELF_WorldMap_SeedRandom
-void WorldMap_SeedRandom(void);
+#ifndef M2C_SELF_WorldMap_InitRandom
+void WorldMap_InitRandom(void);
 #endif
 #ifndef M2C_SELF_WorldMap_StepRandom
 void WorldMap_StepRandom(void);
 #endif
-#ifndef M2C_SELF_WorldMap_RandomRange
-u16 WorldMap_RandomRange(s32);
+#ifndef M2C_SELF_WorldMap_GetRandom
+u16 WorldMap_GetRandom(s32);
 #endif
 #ifndef M2C_SELF_WorldMap_WaitFrames
 void WorldMap_WaitFrames(s32);
@@ -10716,11 +10716,11 @@ s32 WorldMap_IsScreenTouched(void);
 #ifndef M2C_SELF_WorldMap_WaitButtonRelease
 s32 WorldMap_WaitButtonRelease(void *);
 #endif
-#ifndef M2C_SELF_WorldMap_FlushMainOam
-void WorldMap_FlushMainOam(s32, M2C_UNK);
+#ifndef M2C_SELF_WorldMap_CopyMainOam
+void WorldMap_CopyMainOam(s32, M2C_UNK);
 #endif
-#ifndef M2C_SELF_WorldMap_FlushSubOam
-void WorldMap_FlushSubOam(s32, M2C_UNK);
+#ifndef M2C_SELF_WorldMap_CopySubOam
+void WorldMap_CopySubOam(s32, M2C_UNK);
 #endif
 #ifndef M2C_SELF_WorldMap_DrawAffineSprite
 void WorldMap_DrawAffineSprite(s32, s32, s32, s32, s32, s32);
@@ -10959,11 +10959,11 @@ void WorldMap_SolveCubicSpline(s32, void *);
 #ifndef M2C_SELF_WorldMap_EvalCubicSpline
 double WorldMap_EvalCubicSpline(double, void *);
 #endif
-#ifndef M2C_SELF_WorldMap_InitCaptionStyle
-void WorldMap_InitCaptionStyle(void *, s32);
+#ifndef M2C_SELF_WorldMap_MakeTextKey
+void WorldMap_MakeTextKey(void *, s32);
 #endif
-#ifndef M2C_SELF_WorldMap_InitMessageStyle
-void WorldMap_InitMessageStyle(void *, s32);
+#ifndef M2C_SELF_WorldMap_MakeTextKeyFlat
+void WorldMap_MakeTextKeyFlat(void *, s32);
 #endif
 #ifndef M2C_SELF_WorldMap_CreateCaptionText
 void WorldMap_CreateCaptionText(M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32);
@@ -10983,8 +10983,8 @@ void WorldMap_UpdateMessageWindow(s32);
 #ifndef M2C_SELF_WorldMap_SetBgPriorities
 void WorldMap_SetBgPriorities(s32, s32, s32, s32, s32);
 #endif
-#ifndef M2C_SELF_WorldMap_ResetScreens
-void WorldMap_ResetScreens(void);
+#ifndef M2C_SELF_WorldMap_ClearVideo
+void WorldMap_ClearVideo(void);
 #endif
 #ifndef M2C_SELF_Sally_RunScreenReviewMode
 void Sally_RunScreenReviewMode(M2C_UNK);
@@ -11001,8 +11001,8 @@ s32 Sally_RunMain(u16, u8);
 #ifndef M2C_SELF_Sally_SetBgPriorities
 void Sally_SetBgPriorities(s32, s32, s32, s32, s32);
 #endif
-#ifndef M2C_SELF_Sally_ClearVideoMemory
-void Sally_ClearVideoMemory(void);
+#ifndef M2C_SELF_Sally_ClearVideo
+void Sally_ClearVideo(void);
 #endif
 #ifndef M2C_SELF_Sally_MapHeroType60To1
 s32 Sally_MapHeroType60To1(s32);
@@ -11010,8 +11010,8 @@ s32 Sally_MapHeroType60To1(s32);
 #ifndef M2C_SELF_Sally_HasSelectedUnit
 int Sally_HasSelectedUnit(void);
 #endif
-#ifndef M2C_SELF_Sally_CheckLidSleep
-void Sally_CheckLidSleep(void);
+#ifndef M2C_SELF_Sally_SleepIfLidClosed
+void Sally_SleepIfLidClosed(void);
 #endif
 #ifndef M2C_SELF_Sally_InitRandom
 void Sally_InitRandom(void);
@@ -11040,14 +11040,14 @@ void Sally_WaitPopupTap(s32);
 #ifndef M2C_SELF_Sally_ShowIntroMessage
 void Sally_ShowIntroMessage(void);
 #endif
-#ifndef M2C_SELF_Sally_TransferMainOam
-void Sally_TransferMainOam(s32, M2C_UNK);
+#ifndef M2C_SELF_Sally_CopyMainOam
+void Sally_CopyMainOam(s32, M2C_UNK);
 #endif
-#ifndef M2C_SELF_Sally_TransferSubOam
-void Sally_TransferSubOam(s32, M2C_UNK);
+#ifndef M2C_SELF_Sally_CopySubOam
+void Sally_CopySubOam(s32, M2C_UNK);
 #endif
-#ifndef M2C_SELF_Sally_ResetOamBuffer
-void Sally_ResetOamBuffer(void);
+#ifndef M2C_SELF_Sally_ClearOamBuffer
+void Sally_ClearOamBuffer(void);
 #endif
 #ifndef M2C_SELF_Sally_DrawCellClipped
 void Sally_DrawCellClipped(void *, s32);
@@ -11058,8 +11058,8 @@ void Sally_DrawLinkLevelIcon(s32);
 #ifndef M2C_SELF_Sally_MakeTextKeyShort
 void Sally_MakeTextKeyShort(void *, s32);
 #endif
-#ifndef M2C_SELF_Sally_MakeTextKeyLong
-void Sally_MakeTextKeyLong(void *, s32);
+#ifndef M2C_SELF_Sally_MakeTextKey
+void Sally_MakeTextKey(void *, s32);
 #endif
 #ifndef M2C_SELF_Sally_DrawUnitNameSprites
 void Sally_DrawUnitNameSprites(M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32);
@@ -11115,8 +11115,8 @@ void Sally_DrawSkillTypeNameSprites(M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32);
 #ifndef M2C_SELF_Sally_DrawSkillNameSprites
 void Sally_DrawSkillNameSprites(M2C_UNK, M2C_UNK, s32, s32, s32, s32);
 #endif
-#ifndef M2C_SELF_Sally_ClearTextTilemapRect
-void Sally_ClearTextTilemapRect(s32, s32, s32, s32, s32, s32);
+#ifndef M2C_SELF_Sally_ClearTextArea
+void Sally_ClearTextArea(s32, s32, s32, s32, s32, s32);
 #endif
 #ifndef M2C_SELF_Sally_DrawNumberSprites
 void Sally_DrawNumberSprites(u32, s32, s32, s32, s32, s32, s32);
@@ -11247,8 +11247,8 @@ void Sally_ClearSlotPressedBits(void);
 #ifndef M2C_SELF_Sally_LoadUnitPortrait
 void Sally_LoadUnitPortrait(s32);
 #endif
-#ifndef M2C_SELF_Sally_LoadSlotPalette
-void Sally_LoadSlotPalette(M2C_UNK, s32);
+#ifndef M2C_SELF_Sally_LoadObjExtPalette
+void Sally_LoadObjExtPalette(M2C_UNK, s32);
 #endif
 #ifndef M2C_SELF_Sally_Expand4bppTo8bpp
 void Sally_Expand4bppTo8bpp(unsigned char *, short *);
@@ -11274,11 +11274,11 @@ void Title_SetLogoFadeStep(s32);
 #ifndef M2C_SELF_Title_SetBgPriorities
 void Title_SetBgPriorities(s32, s32, s32, s32, s32);
 #endif
-#ifndef M2C_SELF_Title_ClearVideoMemory
-void Title_ClearVideoMemory(void);
+#ifndef M2C_SELF_Title_ClearVideo
+void Title_ClearVideo(void);
 #endif
-#ifndef M2C_SELF_Title_CheckLidSleep
-void Title_CheckLidSleep(void);
+#ifndef M2C_SELF_Title_SleepIfLidClosed
+void Title_SleepIfLidClosed(void);
 #endif
 #ifndef M2C_SELF_Title_InitRandom
 void Title_InitRandom(void);
@@ -11310,14 +11310,14 @@ s32 Title_IsScreenTouched(void);
 #ifndef M2C_SELF_Title_MenuLoop
 u32 Title_MenuLoop(void);
 #endif
-#ifndef M2C_SELF_Title_TransferMainOam
-void Title_TransferMainOam(s32, M2C_UNK);
+#ifndef M2C_SELF_Title_CopyMainOam
+void Title_CopyMainOam(s32, M2C_UNK);
 #endif
-#ifndef M2C_SELF_Title_TransferSubOam
-void Title_TransferSubOam(s32, M2C_UNK);
+#ifndef M2C_SELF_Title_CopySubOam
+void Title_CopySubOam(s32, M2C_UNK);
 #endif
-#ifndef M2C_SELF_Title_ResetOamBuffer
-void Title_ResetOamBuffer(void);
+#ifndef M2C_SELF_Title_ClearOamBuffer
+void Title_ClearOamBuffer(void);
 #endif
 #ifndef M2C_SELF_Title_IsButtonPressed
 s32 Title_IsButtonPressed(u32);
@@ -11349,8 +11349,8 @@ void Title_MakeTextKey(void *, s32);
 #ifndef M2C_SELF_Title_DrawMessage
 void Title_DrawMessage(M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32);
 #endif
-#ifndef M2C_SELF_Title_DrawSkanaTextToBg
-s32 Title_DrawSkanaTextToBg(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+#ifndef M2C_SELF_Title_DrawBgText
+s32 Title_DrawBgText(s32, s32, s32, s32, s32, s32, s32, s32, s32);
 #endif
 #ifndef M2C_SELF_SaveSelect_CheckCardAtBoot
 void SaveSelect_CheckCardAtBoot(void);
@@ -11364,23 +11364,23 @@ void SaveSelect_LoadScenarioPicture(s32);
 #ifndef M2C_SELF_SaveSelect_SetBgPriorities
 void SaveSelect_SetBgPriorities(s32, s32, s32, s32, s32);
 #endif
-#ifndef M2C_SELF_SaveSelect_ClearVideoMemory
-void SaveSelect_ClearVideoMemory(void);
+#ifndef M2C_SELF_SaveSelect_ClearVideo
+void SaveSelect_ClearVideo(void);
 #endif
-#ifndef M2C_SELF_SaveSelect_TransferMainOam
-void SaveSelect_TransferMainOam(s32, M2C_UNK);
+#ifndef M2C_SELF_SaveSelect_CopyMainOam
+void SaveSelect_CopyMainOam(s32, M2C_UNK);
 #endif
-#ifndef M2C_SELF_SaveSelect_TransferSubOam
-void SaveSelect_TransferSubOam(s32, M2C_UNK);
+#ifndef M2C_SELF_SaveSelect_CopySubOam
+void SaveSelect_CopySubOam(s32, M2C_UNK);
 #endif
-#ifndef M2C_SELF_SaveSelect_ResetOamBuffer
-void SaveSelect_ResetOamBuffer(void);
+#ifndef M2C_SELF_SaveSelect_ClearOamBuffer
+void SaveSelect_ClearOamBuffer(void);
 #endif
 #ifndef M2C_SELF_SaveSelect_PushOam
 void SaveSelect_PushOam(s32, s32, s32, s32, s32, s32, s32, s32);
 #endif
-#ifndef M2C_SELF_SaveSelect_CheckLidSleep
-void SaveSelect_CheckLidSleep(void);
+#ifndef M2C_SELF_SaveSelect_SleepIfLidClosed
+void SaveSelect_SleepIfLidClosed(void);
 #endif
 #ifndef M2C_SELF_SaveSelect_InitRandom
 void SaveSelect_InitRandom(void);
@@ -11445,8 +11445,8 @@ void SaveSelect_DrawSummaryScrollbar(void);
 #ifndef M2C_SELF_SaveSelect_ScrollSummaryLine
 s32 SaveSelect_ScrollSummaryLine(s32);
 #endif
-#ifndef M2C_SELF_SaveSelect_DrawPlayTime
-void SaveSelect_DrawPlayTime(s32, M2C_UNK, s32, s32, s32);
+#ifndef M2C_SELF_SaveSelect_DrawTimeHms
+void SaveSelect_DrawTimeHms(s32, M2C_UNK, s32, s32, s32);
 #endif
 #ifndef M2C_SELF_SaveSelect_ClearMainSprites
 void SaveSelect_ClearMainSprites(void);
@@ -11499,8 +11499,8 @@ s32 Option_Run(u32, u16 *);
 #ifndef M2C_SELF_Option_SetBgPriorities
 void Option_SetBgPriorities(s32, s32, s32, s32, s32);
 #endif
-#ifndef M2C_SELF_Option_ClearVideoMemory
-void Option_ClearVideoMemory(void);
+#ifndef M2C_SELF_Option_ClearVideo
+void Option_ClearVideo(void);
 #endif
 #ifndef M2C_SELF_Option_LoadBackgrounds
 void Option_LoadBackgrounds(void);
@@ -11511,8 +11511,8 @@ void Option_LoadScenarioPicture(s32);
 #ifndef M2C_SELF_Option_RedrawDuringSave
 s32 Option_RedrawDuringSave(void);
 #endif
-#ifndef M2C_SELF_Option_InitScrollbarState
-void Option_InitScrollbarState(void *);
+#ifndef M2C_SELF_Option_ResetScrollbar
+void Option_ResetScrollbar(void *);
 #endif
 #ifndef M2C_SELF_Option_InitState
 void Option_InitState(void);
@@ -11532,8 +11532,8 @@ void Option_LoadConfigFromGame(void);
 #ifndef M2C_SELF_Option_StoreConfigToGame
 void Option_StoreConfigToGame(void);
 #endif
-#ifndef M2C_SELF_Option_CheckLidSleep
-void Option_CheckLidSleep(void);
+#ifndef M2C_SELF_Option_SleepIfLidClosed
+void Option_SleepIfLidClosed(void);
 #endif
 #ifndef M2C_SELF_Option_InitRandom
 void Option_InitRandom(void);
@@ -11541,8 +11541,8 @@ void Option_InitRandom(void);
 #ifndef M2C_SELF_Option_StepRandom
 void Option_StepRandom(void);
 #endif
-#ifndef M2C_SELF_Option_RandomBelow
-u16 Option_RandomBelow(s32);
+#ifndef M2C_SELF_Option_GetRandom
+u16 Option_GetRandom(s32);
 #endif
 #ifndef M2C_SELF_Option_WaitFrames
 void Option_WaitFrames(s32);
@@ -11562,14 +11562,14 @@ int Option_WaitButtonRelease(int);
 #ifndef M2C_SELF_Option_PressTabButton
 s32 Option_PressTabButton(u32);
 #endif
-#ifndef M2C_SELF_Option_TransferMainOam
-void Option_TransferMainOam(s32, M2C_UNK);
+#ifndef M2C_SELF_Option_CopyMainOam
+void Option_CopyMainOam(s32, M2C_UNK);
 #endif
-#ifndef M2C_SELF_Option_TransferSubOam
-void Option_TransferSubOam(s32, M2C_UNK);
+#ifndef M2C_SELF_Option_CopySubOam
+void Option_CopySubOam(s32, M2C_UNK);
 #endif
-#ifndef M2C_SELF_Option_ResetOamBuffer
-void Option_ResetOamBuffer(void);
+#ifndef M2C_SELF_Option_ClearOamBuffer
+void Option_ClearOamBuffer(void);
 #endif
 #ifndef M2C_SELF_Option_PushOam
 void Option_PushOam(s32, u8, s32, s32, s32, s32, s32, s32);
@@ -11589,8 +11589,8 @@ void Option_DrawScrollbar(void *);
 #ifndef M2C_SELF_Option_ScrollListLine
 s32 Option_ScrollListLine(s32, void *);
 #endif
-#ifndef M2C_SELF_Option_DrawPlayTime
-void Option_DrawPlayTime(s32, M2C_UNK, s32, s32, s32);
+#ifndef M2C_SELF_Option_DrawTimeHms
+void Option_DrawTimeHms(s32, M2C_UNK, s32, s32, s32);
 #endif
 #ifndef M2C_SELF_Option_ClearSubForObjectives
 void Option_ClearSubForObjectives(void);
@@ -11673,11 +11673,11 @@ void Option_DrawObjectiveTextD(M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32);
 #ifndef M2C_SELF_Option_DrawEventNameSprites
 void Option_DrawEventNameSprites(M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32);
 #endif
-#ifndef M2C_SELF_Option_ClearTextTilemapRect
-void Option_ClearTextTilemapRect(s32, s32, s32, s32, s32, s32);
+#ifndef M2C_SELF_Option_ClearTextArea
+void Option_ClearTextArea(s32, s32, s32, s32, s32, s32);
 #endif
-#ifndef M2C_SELF_Option_DrawSkanaTextToBg
-s32 Option_DrawSkanaTextToBg(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+#ifndef M2C_SELF_Option_DrawBgText
+s32 Option_DrawBgText(s32, s32, s32, s32, s32, s32, s32, s32, s32);
 #endif
 #ifndef M2C_SELF_Option_DrawNumberSprites
 void Option_DrawNumberSprites(u32, s32, s32, s32, s32, s32, s32);
@@ -11745,8 +11745,8 @@ void Result_FadeOut(s32, s32);
 #ifndef M2C_SELF_Result_WaitButtonRelease
 int Result_WaitButtonRelease(int);
 #endif
-#ifndef M2C_SELF_Result_CopyOamMain
-void Result_CopyOamMain(s32, M2C_UNK);
+#ifndef M2C_SELF_Result_CopyMainOam
+void Result_CopyMainOam(s32, M2C_UNK);
 #endif
 #ifndef M2C_SELF_Result_ClearOam
 void Result_ClearOam(void);
@@ -11769,8 +11769,8 @@ void Result_ResetRowPalettes(void);
 #ifndef M2C_SELF_Result_HighlightStatRow
 void Result_HighlightStatRow(s32);
 #endif
-#ifndef M2C_SELF_Result_SetTileRowPalette
-void Result_SetTileRowPalette(int, int, int, int);
+#ifndef M2C_SELF_Result_SetRowPalette
+void Result_SetRowPalette(int, int, int, int);
 #endif
 #ifndef M2C_SELF_Result_DrawTimeHms
 void Result_DrawTimeHms(s32, s32, s32, s32, s32);
@@ -11796,11 +11796,11 @@ void Result_WaitTap(void);
 #ifndef M2C_SELF_Result_ShowDetailPopup
 void Result_ShowDetailPopup(s32, s32);
 #endif
-#ifndef M2C_SELF_Result_InitTextStyle4
-void Result_InitTextStyle4(void *, s32);
+#ifndef M2C_SELF_Result_MakeTextKeyShort
+void Result_MakeTextKeyShort(void *, s32);
 #endif
-#ifndef M2C_SELF_Result_InitTextStyle8
-void Result_InitTextStyle8(void *, s32);
+#ifndef M2C_SELF_Result_MakeTextKey
+void Result_MakeTextKey(void *, s32);
 #endif
 #ifndef M2C_SELF_Result_DrawTextBg
 void Result_DrawTextBg(M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32);
@@ -11925,11 +11925,11 @@ void Memo_WaitTap(s32);
 #ifndef M2C_SELF_Memo_WaitButtonRelease
 int Memo_WaitButtonRelease(int);
 #endif
-#ifndef M2C_SELF_Memo_CopyOamMain
-void Memo_CopyOamMain(s32, M2C_UNK);
+#ifndef M2C_SELF_Memo_CopyMainOam
+void Memo_CopyMainOam(s32, M2C_UNK);
 #endif
-#ifndef M2C_SELF_Memo_CopyOamSub
-void Memo_CopyOamSub(s32, M2C_UNK);
+#ifndef M2C_SELF_Memo_CopySubOam
+void Memo_CopySubOam(s32, M2C_UNK);
 #endif
 #ifndef M2C_SELF_Memo_ClearOam
 void Memo_ClearOam(void);
@@ -11973,8 +11973,8 @@ void Memo_ResetRowPalettes(void);
 #ifndef M2C_SELF_Memo_HighlightStatRow
 void Memo_HighlightStatRow(s32);
 #endif
-#ifndef M2C_SELF_Memo_SetTileRowPalette
-void Memo_SetTileRowPalette(s32, s32, s32, s32);
+#ifndef M2C_SELF_Memo_SetRowPalette
+void Memo_SetRowPalette(s32, s32, s32, s32);
 #endif
 #ifndef M2C_SELF_Memo_DrawRewardNames
 void Memo_DrawRewardNames(s32);
@@ -12048,14 +12048,14 @@ void Memo_SyncScreenRegisters(void);
 #ifndef M2C_SELF_Memo_ShowDetailPopup
 void Memo_ShowDetailPopup(s32, u32);
 #endif
-#ifndef M2C_SELF_Memo_InitTextStyle4
-void Memo_InitTextStyle4(void *, s32);
+#ifndef M2C_SELF_Memo_MakeTextKeyShort
+void Memo_MakeTextKeyShort(void *, s32);
 #endif
-#ifndef M2C_SELF_Memo_InitTextStyle8
-void Memo_InitTextStyle8(void *, s32);
+#ifndef M2C_SELF_Memo_MakeTextKey
+void Memo_MakeTextKey(void *, s32);
 #endif
-#ifndef M2C_SELF_Memo_InitTextStyle8Plain
-void Memo_InitTextStyle8Plain(void *, s32);
+#ifndef M2C_SELF_Memo_MakeTextKeyFlat
+void Memo_MakeTextKeyFlat(void *, s32);
 #endif
 #ifndef M2C_SELF_Memo_DrawTextBg0C
 void Memo_DrawTextBg0C(M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32);
@@ -12180,8 +12180,8 @@ void Story_DrawFrame(void);
 #ifndef M2C_SELF_Story_WaitForInput
 s32 Story_WaitForInput(void);
 #endif
-#ifndef M2C_SELF_Story_CopyOam
-void Story_CopyOam(s32, M2C_UNK);
+#ifndef M2C_SELF_Story_CopyMainOam
+void Story_CopyMainOam(s32, M2C_UNK);
 #endif
 #ifndef M2C_SELF_Story_ClearOam
 void Story_ClearOam(void);
@@ -12198,8 +12198,8 @@ s32 Story_GetChapterMarkerX(void);
 #ifndef M2C_SELF_Story_GetChapterMarkerY
 s32 Story_GetChapterMarkerY(void);
 #endif
-#ifndef M2C_SELF_Story_InitTextStyle
-void Story_InitTextStyle(void *, s32);
+#ifndef M2C_SELF_Story_MakeTextKey
+void Story_MakeTextKey(void *, s32);
 #endif
 #ifndef M2C_SELF_Story_DrawCenteredText
 void Story_DrawCenteredText(M2C_UNK, M2C_UNK, M2C_UNK, s32, s32);
@@ -12243,8 +12243,8 @@ void Event_InitRandom(void);
 #ifndef M2C_SELF_Event_StepRandom
 void Event_StepRandom(void);
 #endif
-#ifndef M2C_SELF_Event_RandomBelow
-u16 Event_RandomBelow(s32);
+#ifndef M2C_SELF_Event_GetRandom
+u16 Event_GetRandom(s32);
 #endif
 #ifndef M2C_SELF_Event_UploadMainBgExtPalettes
 void Event_UploadMainBgExtPalettes(void);
@@ -12264,26 +12264,26 @@ void Event_DrawMainSprites(void);
 #ifndef M2C_SELF_Event_DrawSubSprites
 void Event_DrawSubSprites(void);
 #endif
-#ifndef M2C_SELF_Event_IsScreenTapped
-s32 Event_IsScreenTapped(void);
+#ifndef M2C_SELF_Event_IsScreenTouched
+s32 Event_IsScreenTouched(void);
 #endif
 #ifndef M2C_SELF_Event_MainLoop
 s32 Event_MainLoop(void);
 #endif
-#ifndef M2C_SELF_Event_CopyOamMain
-void Event_CopyOamMain(s32, M2C_UNK);
+#ifndef M2C_SELF_Event_CopyMainOam
+void Event_CopyMainOam(s32, M2C_UNK);
 #endif
-#ifndef M2C_SELF_Event_CopyOamSub
-void Event_CopyOamSub(s32, M2C_UNK);
+#ifndef M2C_SELF_Event_CopySubOam
+void Event_CopySubOam(s32, M2C_UNK);
 #endif
 #ifndef M2C_SELF_Event_ClearOam
 void Event_ClearOam(void);
 #endif
-#ifndef M2C_SELF_Event_InitTextStyle
-void Event_InitTextStyle(void *, s32);
+#ifndef M2C_SELF_Event_MakeTextKey
+void Event_MakeTextKey(void *, s32);
 #endif
-#ifndef M2C_SELF_Event_InitTextStylePlain
-void Event_InitTextStylePlain(void *, s32);
+#ifndef M2C_SELF_Event_MakeTextKeyFlat
+void Event_MakeTextKeyFlat(void *, s32);
 #endif
 #ifndef M2C_SELF_Event_ShowMessage
 void Event_ShowMessage(M2C_UNK, M2C_UNK, M2C_UNK, s32, s32);
@@ -12495,20 +12495,20 @@ void Event_RunObjectInit(void);
 #ifndef M2C_SELF_Event_UpdateScriptObjects
 void Event_UpdateScriptObjects(void);
 #endif
-#ifndef M2C_SELF_Event_AddSubtractColor
-void Event_AddSubtractColor(void *, void *, void *, s32, s32, s32);
+#ifndef M2C_SELF_Event_AddSubColor555
+void Event_AddSubColor555(void *, void *, void *, s32, s32, s32);
 #endif
-#ifndef M2C_SELF_Event_UpdatePaletteEffect
-void Event_UpdatePaletteEffect(void *);
+#ifndef M2C_SELF_Event_UpdatePaletteFade
+void Event_UpdatePaletteFade(void *);
 #endif
-#ifndef M2C_SELF_Event_ResetPaletteEffect
-void Event_ResetPaletteEffect(unsigned char *);
+#ifndef M2C_SELF_Event_ResetPaletteFade
+void Event_ResetPaletteFade(unsigned char *);
 #endif
-#ifndef M2C_SELF_Event_ResetAllPaletteEffects
-void Event_ResetAllPaletteEffects(void);
+#ifndef M2C_SELF_Event_ResetAllPaletteFades
+void Event_ResetAllPaletteFades(void);
 #endif
-#ifndef M2C_SELF_Event_UpdateAllPaletteEffects
-void Event_UpdateAllPaletteEffects(void);
+#ifndef M2C_SELF_Event_UpdateAllPaletteFades
+void Event_UpdateAllPaletteFades(void);
 #endif
 #ifndef M2C_SELF_Event_UpdateShake
 void Event_UpdateShake(void *);
@@ -12537,8 +12537,8 @@ s32 FreeBattle_Run(void);
 #ifndef M2C_SELF_FreeBattle_SetBgPriorities
 void FreeBattle_SetBgPriorities(s32, s32, s32, s32, s32);
 #endif
-#ifndef M2C_SELF_FreeBattle_ResetVideo
-void FreeBattle_ResetVideo(void);
+#ifndef M2C_SELF_FreeBattle_ClearVideo
+void FreeBattle_ClearVideo(void);
 #endif
 #ifndef M2C_SELF_FreeBattle_ResetScrollbar
 void FreeBattle_ResetScrollbar(void *);
@@ -12558,8 +12558,8 @@ u32 FreeBattle_FreePreviewAnim(void);
 #ifndef M2C_SELF_FreeBattle_SleepIfLidClosed
 void FreeBattle_SleepIfLidClosed(void);
 #endif
-#ifndef M2C_SELF_FreeBattle_AdvanceRandom
-void FreeBattle_AdvanceRandom(void);
+#ifndef M2C_SELF_FreeBattle_StepRandom
+void FreeBattle_StepRandom(void);
 #endif
 #ifndef M2C_SELF_FreeBattle_WaitFrames
 void FreeBattle_WaitFrames(s32);
@@ -12591,11 +12591,11 @@ s32 FreeBattle_SaveGame(s32);
 #ifndef M2C_SELF_FreeBattle_IsRecordUsed
 s32 FreeBattle_IsRecordUsed(s32);
 #endif
-#ifndef M2C_SELF_FreeBattle_UploadMainOam
-void FreeBattle_UploadMainOam(s32, M2C_UNK);
+#ifndef M2C_SELF_FreeBattle_CopyMainOam
+void FreeBattle_CopyMainOam(s32, M2C_UNK);
 #endif
-#ifndef M2C_SELF_FreeBattle_UploadSubOam
-void FreeBattle_UploadSubOam(s32, M2C_UNK);
+#ifndef M2C_SELF_FreeBattle_CopySubOam
+void FreeBattle_CopySubOam(s32, M2C_UNK);
 #endif
 #ifndef M2C_SELF_FreeBattle_ClearOamBuffer
 void FreeBattle_ClearOamBuffer(void);
@@ -12609,14 +12609,14 @@ void FreeBattle_DrawSprite(s32, s32, s32, s32);
 #ifndef M2C_SELF_FreeBattle_PushOamEntry
 void FreeBattle_PushOamEntry(s32, u8, s32, s32, s32, s32, s32, s32);
 #endif
-#ifndef M2C_SELF_FreeBattle_SetTextStyleType4
-void FreeBattle_SetTextStyleType4(void *, s32);
+#ifndef M2C_SELF_FreeBattle_MakeTextKeyShort
+void FreeBattle_MakeTextKeyShort(void *, s32);
 #endif
-#ifndef M2C_SELF_FreeBattle_SetTextSourceType8
-void FreeBattle_SetTextSourceType8(void *, s32);
+#ifndef M2C_SELF_FreeBattle_MakeTextKey
+void FreeBattle_MakeTextKey(void *, s32);
 #endif
-#ifndef M2C_SELF_FreeBattle_DrawBgMessage
-void FreeBattle_DrawBgMessage(M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32);
+#ifndef M2C_SELF_FreeBattle_DrawMessage
+void FreeBattle_DrawMessage(M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32);
 #endif
 #ifndef M2C_SELF_FreeBattle_DrawSpriteMessage
 void FreeBattle_DrawSpriteMessage(M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32);
@@ -12651,8 +12651,8 @@ s32 FreeBattle_DrawBgText(s32, s32, s32, s32, s32, s32, s32, s32, s32);
 #ifndef M2C_SELF_FreeBattle_DrawSpriteText
 s32 FreeBattle_DrawSpriteText(s32, s32, s32, s32, s32, u32, s32, void *, s32);
 #endif
-#ifndef M2C_SELF_FreeBattle_DrawBgNumberSuffixed
-void FreeBattle_DrawBgNumberSuffixed(int, int, int, int, int, int, int);
+#ifndef M2C_SELF_FreeBattle_DrawNumberWithUnit
+void FreeBattle_DrawNumberWithUnit(int, int, int, int, int, int, int);
 #endif
 #ifndef M2C_SELF_FreeBattle_DrawSpriteNumber
 void FreeBattle_DrawSpriteNumber(u32, s32, s32, s32, s32, s32, s32);
@@ -12678,8 +12678,8 @@ void *FreeBattle_FindRecordByMapId(s32);
 #ifndef M2C_SELF_FreeBattle_DrawRecordNames
 void FreeBattle_DrawRecordNames(u8 *);
 #endif
-#ifndef M2C_SELF_FreeBattle_DrawRankValue
-void FreeBattle_DrawRankValue(M2C_UNK, M2C_UNK, M2C_UNK, void *, s32);
+#ifndef M2C_SELF_FreeBattle_DrawRankDigit
+void FreeBattle_DrawRankDigit(M2C_UNK, M2C_UNK, M2C_UNK, void *, s32);
 #endif
 #ifndef M2C_SELF_FreeBattle_DrawRecordDetails
 void FreeBattle_DrawRecordDetails(s32, s32);
@@ -12693,8 +12693,8 @@ void FreeBattle_DrawEmptySubScreen(void);
 #ifndef M2C_SELF_FreeBattle_ResetRowPalettes
 void FreeBattle_ResetRowPalettes(void);
 #endif
-#ifndef M2C_SELF_FreeBattle_HighlightRow
-void FreeBattle_HighlightRow(s32);
+#ifndef M2C_SELF_FreeBattle_HighlightStatRow
+void FreeBattle_HighlightStatRow(s32);
 #endif
 #ifndef M2C_SELF_FreeBattle_SetRowPalette
 void FreeBattle_SetRowPalette(s32, s32, s32, s32);
@@ -12726,23 +12726,23 @@ s32 FreeBattle_ShowQuitConfirm(void);
 #ifndef M2C_SELF_FreeBattle_ShowHelpPopup
 void FreeBattle_ShowHelpPopup(s32, s32);
 #endif
-#ifndef M2C_SELF_FreeBattle_LookupGradeByPercent
-u8 FreeBattle_LookupGradeByPercent(s32, s32, s32);
+#ifndef M2C_SELF_FreeBattle_ScoreToRankPoints
+u8 FreeBattle_ScoreToRankPoints(s32, s32, s32);
 #endif
-#ifndef M2C_SELF_FreeBattle_GetGradeFromScore
-s32 FreeBattle_GetGradeFromScore(s32);
+#ifndef M2C_SELF_FreeBattle_GetOverallRank
+s32 FreeBattle_GetOverallRank(s32);
 #endif
-#ifndef M2C_SELF_FreeBattle_FindMapRankParams
-void *FreeBattle_FindMapRankParams(s32);
+#ifndef M2C_SELF_FreeBattle_FindMissionEntry
+void *FreeBattle_FindMissionEntry(s32);
 #endif
-#ifndef M2C_SELF_FreeBattle_GetMapGradeReward
-u16 FreeBattle_GetMapGradeReward(s32, M2C_UNK);
+#ifndef M2C_SELF_FreeBattle_GetRankReward
+u16 FreeBattle_GetRankReward(s32, M2C_UNK);
 #endif
-#ifndef M2C_SELF_FreeBattle_IsRankCriterionReversed
-u32 FreeBattle_IsRankCriterionReversed(u32, M2C_UNK);
+#ifndef M2C_SELF_FreeBattle_TestMissionFlag
+u32 FreeBattle_TestMissionFlag(u32, M2C_UNK);
 #endif
-#ifndef M2C_SELF_FreeBattle_GradeRecordStat
-s32 FreeBattle_GradeRecordStat(u32, u32, void *);
+#ifndef M2C_SELF_FreeBattle_ComputeCategoryRank
+s32 FreeBattle_ComputeCategoryRank(u32, u32, void *);
 #endif
 #ifndef M2C_SELF_Wireless_Init
 s32 Wireless_Init(void);
@@ -12753,8 +12753,8 @@ void Wireless_Shutdown(void);
 #ifndef M2C_SELF_Wireless_SetBgPriorities
 void Wireless_SetBgPriorities(s32, s32, s32, s32, s32);
 #endif
-#ifndef M2C_SELF_Wireless_ResetVideo
-void Wireless_ResetVideo(void);
+#ifndef M2C_SELF_Wireless_ClearVideo
+void Wireless_ClearVideo(void);
 #endif
 #ifndef M2C_SELF_Wireless_ResetScrollbar
 void Wireless_ResetScrollbar(void *);
@@ -12795,11 +12795,11 @@ void Wireless_ExpandNibblesToHalfwords(u8 *, s16 *);
 #ifndef M2C_SELF_Wireless_HitTestButtons
 s32 Wireless_HitTestButtons(s32, s32, s32, s32, s32, s32);
 #endif
-#ifndef M2C_SELF_Wireless_UploadMainOam
-void Wireless_UploadMainOam(s32, M2C_UNK);
+#ifndef M2C_SELF_Wireless_CopyMainOam
+void Wireless_CopyMainOam(s32, M2C_UNK);
 #endif
-#ifndef M2C_SELF_Wireless_UploadSubOam
-void Wireless_UploadSubOam(s32, M2C_UNK);
+#ifndef M2C_SELF_Wireless_CopySubOam
+void Wireless_CopySubOam(s32, M2C_UNK);
 #endif
 #ifndef M2C_SELF_Wireless_ClearOamBuffer
 void Wireless_ClearOamBuffer(void);
@@ -12810,11 +12810,11 @@ void Wireless_DrawSprite(s32, s32, s32, s32);
 #ifndef M2C_SELF_Wireless_PushOamEntry
 void Wireless_PushOamEntry(s32, u8, s32, s32, s32, s32, s32, s32);
 #endif
-#ifndef M2C_SELF_Wireless_SetTextSourceType8
-void Wireless_SetTextSourceType8(void *, s32);
+#ifndef M2C_SELF_Wireless_MakeTextKey
+void Wireless_MakeTextKey(void *, s32);
 #endif
-#ifndef M2C_SELF_Wireless_DrawBgMessage
-void Wireless_DrawBgMessage(M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32);
+#ifndef M2C_SELF_Wireless_DrawMessage
+void Wireless_DrawMessage(M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32);
 #endif
 #ifndef M2C_SELF_Wireless_DrawSpriteMessage
 void Wireless_DrawSpriteMessage(M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32);
@@ -12837,8 +12837,8 @@ u32 Wireless_SleepIfLidClosed(void);
 #ifndef M2C_SELF_Wireless_InitRandom
 void Wireless_InitRandom(void);
 #endif
-#ifndef M2C_SELF_Wireless_AdvanceRandom
-void Wireless_AdvanceRandom(void);
+#ifndef M2C_SELF_Wireless_StepRandom
+void Wireless_StepRandom(void);
 #endif
 #ifndef M2C_SELF_Wireless_GetRandom
 u16 Wireless_GetRandom(s32);
@@ -13023,8 +13023,8 @@ u32 Wifi_FreeCommonSpriteData(void);
 #ifndef M2C_SELF_Wifi_SetBgPriorities
 void Wifi_SetBgPriorities(s32, s32, s32, s32, s32);
 #endif
-#ifndef M2C_SELF_Wifi_ResetVideo
-void Wifi_ResetVideo(void);
+#ifndef M2C_SELF_Wifi_ClearVideo
+void Wifi_ClearVideo(void);
 #endif
 #ifndef M2C_SELF_Wifi_LoadObjExtPalette
 void Wifi_LoadObjExtPalette(M2C_UNK, s32);
@@ -13038,17 +13038,17 @@ void Wifi_ExpandNibblesToHalfwords(u8 *, u16 *);
 #ifndef M2C_SELF_Wifi_HitTestButtons
 s32 Wifi_HitTestButtons(s32, s32, s32, s32, s32, s32);
 #endif
-#ifndef M2C_SELF_Wifi_SetTextSourceType4
-void Wifi_SetTextSourceType4(void *, s32);
+#ifndef M2C_SELF_Wifi_MakeTextKeyShort
+void Wifi_MakeTextKeyShort(void *, s32);
 #endif
-#ifndef M2C_SELF_Wifi_SetTextSourceType8
-void Wifi_SetTextSourceType8(void *, s32);
+#ifndef M2C_SELF_Wifi_MakeTextKey
+void Wifi_MakeTextKey(void *, s32);
 #endif
-#ifndef M2C_SELF_Wifi_SetTextSourceType8NoFlag
-void Wifi_SetTextSourceType8NoFlag(void *, s32);
+#ifndef M2C_SELF_Wifi_MakeTextKeyFlat
+void Wifi_MakeTextKeyFlat(void *, s32);
 #endif
-#ifndef M2C_SELF_Wifi_DrawBgMessage
-void Wifi_DrawBgMessage(M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32);
+#ifndef M2C_SELF_Wifi_DrawMessage
+void Wifi_DrawMessage(M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32);
 #endif
 #ifndef M2C_SELF_Wifi_DrawSpriteMessage
 void Wifi_DrawSpriteMessage(M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32);
@@ -13098,11 +13098,11 @@ void Wifi_DrawLargeSpriteNumber(u32, s32, s32, s32, s32, s32);
 #ifndef M2C_SELF_Wifi_LookupRangeValue
 s32 Wifi_LookupRangeValue(s32);
 #endif
-#ifndef M2C_SELF_Wifi_UploadMainOam
-void Wifi_UploadMainOam(s32, M2C_UNK);
+#ifndef M2C_SELF_Wifi_CopyMainOam
+void Wifi_CopyMainOam(s32, M2C_UNK);
 #endif
-#ifndef M2C_SELF_Wifi_UploadSubOam
-void Wifi_UploadSubOam(s32, M2C_UNK);
+#ifndef M2C_SELF_Wifi_CopySubOam
+void Wifi_CopySubOam(s32, M2C_UNK);
 #endif
 #ifndef M2C_SELF_Wifi_ClearOamBuffer
 void Wifi_ClearOamBuffer(void);
@@ -13122,8 +13122,8 @@ u32 Wifi_SleepIfLidClosed(void);
 #ifndef M2C_SELF_Wifi_InitRandom
 void Wifi_InitRandom(void);
 #endif
-#ifndef M2C_SELF_Wifi_AdvanceRandom
-void Wifi_AdvanceRandom(void);
+#ifndef M2C_SELF_Wifi_StepRandom
+void Wifi_StepRandom(void);
 #endif
 #ifndef M2C_SELF_Wifi_GetRandom
 u16 Wifi_GetRandom(s32);
@@ -13191,11 +13191,11 @@ void Wifi_DrawRewardRows(s32, M2C_UNK);
 #ifndef M2C_SELF_Wifi_DrawScrollbar
 void Wifi_DrawScrollbar(void *);
 #endif
-#ifndef M2C_SELF_Wifi_DrawPlayTime
-void Wifi_DrawPlayTime(s32, M2C_UNK, s32, s32, s32, s32, s32);
+#ifndef M2C_SELF_Wifi_DrawTimeHms
+void Wifi_DrawTimeHms(s32, M2C_UNK, s32, s32, s32, s32, s32);
 #endif
-#ifndef M2C_SELF_Wifi_DrawPlayTimeClipped
-void Wifi_DrawPlayTimeClipped(s32, s32, s32, s32, s32, s32, s32);
+#ifndef M2C_SELF_Wifi_DrawTimeHmsClipped
+void Wifi_DrawTimeHmsClipped(s32, s32, s32, s32, s32, s32, s32);
 #endif
 #ifndef M2C_SELF_Wifi_DrawWinLossRecord
 void Wifi_DrawWinLossRecord(u8 *, s32, s32, s32, s32);
@@ -13308,8 +13308,8 @@ void Wifi_SetSaveWaitCallback(s32);
 #ifndef M2C_SELF_Wifi_CallSaveWaitCallback
 void Wifi_CallSaveWaitCallback(void);
 #endif
-#ifndef M2C_SELF_Wifi_ReleaseBackupLock
-void Wifi_ReleaseBackupLock(void);
+#ifndef M2C_SELF_Wifi_UnlockBackup
+void Wifi_UnlockBackup(void);
 #endif
 #ifndef M2C_SELF_Wifi_InitBackup
 s32 Wifi_InitBackup(void);
@@ -13317,14 +13317,14 @@ s32 Wifi_InitBackup(void);
 #ifndef M2C_SELF_Wifi_CheckSaveSlots
 s32 Wifi_CheckSaveSlots(void);
 #endif
-#ifndef M2C_SELF_Wifi_ScrambleSaveImage
-void Wifi_ScrambleSaveImage(void *);
+#ifndef M2C_SELF_Wifi_EncryptSaveData
+void Wifi_EncryptSaveData(void *);
 #endif
-#ifndef M2C_SELF_Wifi_ComputeSaveBodyChecksum
-u8 Wifi_ComputeSaveBodyChecksum(s32);
+#ifndef M2C_SELF_Wifi_ChecksumSavePayload
+u8 Wifi_ChecksumSavePayload(s32);
 #endif
-#ifndef M2C_SELF_Wifi_ComputeSaveHeaderChecksum
-u8 Wifi_ComputeSaveHeaderChecksum(u8 *);
+#ifndef M2C_SELF_Wifi_ChecksumSaveHeader
+u8 Wifi_ChecksumSaveHeader(u8 *);
 #endif
 #ifndef M2C_SELF_Wifi_BuildSaveImage
 void Wifi_BuildSaveImage(void *, s32);
@@ -13416,14 +13416,14 @@ s32 Wifi_StepMainMenu(void);
 #ifndef M2C_SELF_Wifi_StepUploadAndSave
 s32 Wifi_StepUploadAndSave(void);
 #endif
-#ifndef M2C_SELF_Wifi_LookupGradeByPercent
-u8 Wifi_LookupGradeByPercent(s32, s32, s32);
+#ifndef M2C_SELF_Wifi_ScoreToRankPoints
+u8 Wifi_ScoreToRankPoints(s32, s32, s32);
 #endif
-#ifndef M2C_SELF_Wifi_FindMapRankParams
-void *Wifi_FindMapRankParams(s32);
+#ifndef M2C_SELF_Wifi_FindMissionEntry
+void *Wifi_FindMissionEntry(s32);
 #endif
-#ifndef M2C_SELF_Wifi_GradeRecordStat
-s32 Wifi_GradeRecordStat(u32, u32, void *);
+#ifndef M2C_SELF_Wifi_ComputeCategoryRank
+s32 Wifi_ComputeCategoryRank(u32, u32, void *);
 #endif
 #ifndef M2C_SELF_WcmWmcbEndDCF
 void WcmWmcbEndDCF(void *);
@@ -23271,8 +23271,8 @@ void WorldMap_ClearOamBuffer(void);
 #ifndef M2C_SELF_WorldMap_DrawSpriteAnim
 void WorldMap_DrawSpriteAnim(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 #endif
-#ifndef M2C_SELF_WorldMap_HitTestTouchZones
-void WorldMap_HitTestTouchZones(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+#ifndef M2C_SELF_WorldMap_HitTestButtons
+void WorldMap_HitTestButtons(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_WorldMap_LoadSceneActors
 void WorldMap_LoadSceneActors(M2C_UNK);
@@ -23394,11 +23394,11 @@ void Sally_DrawListEdgeStrip(M2C_UNK, M2C_UNK);
 #ifndef M2C_SELF_Sally_DrawUnitPortrait
 void Sally_DrawUnitPortrait(M2C_UNK, M2C_UNK);
 #endif
-#ifndef M2C_SELF_Sally_DrawSkanaTextToBg
-void Sally_DrawSkanaTextToBg(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+#ifndef M2C_SELF_Sally_DrawBgText
+void Sally_DrawBgText(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 #endif
-#ifndef M2C_SELF_Sally_DrawSkanaTextToObj
-void Sally_DrawSkanaTextToObj(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+#ifndef M2C_SELF_Sally_DrawObjText
+void Sally_DrawObjText(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_Sally_DrawItemList
 void Sally_DrawItemList(void);
@@ -23499,11 +23499,11 @@ void Title_SlideMenuButtons(void);
 #ifndef M2C_SELF_Title_IntroStateMachine
 void Title_IntroStateMachine(void);
 #endif
-#ifndef M2C_SELF_Title_ClearTextTilemapRect
-void Title_ClearTextTilemapRect(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+#ifndef M2C_SELF_Title_ClearTextArea
+void Title_ClearTextArea(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 #endif
-#ifndef M2C_SELF_Title_RenderStringTiles
-void Title_RenderStringTiles(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+#ifndef M2C_SELF_Title_BuildTextTiles
+void Title_BuildTextTiles(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_SaveSelect_ShowFatalError
 void SaveSelect_ShowFatalError(M2C_UNK);
@@ -23523,17 +23523,17 @@ M2C_UNK SaveSelect_HitTestButtons(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 #ifndef M2C_SELF_SaveSelect_MainLoop
 void SaveSelect_MainLoop(void);
 #endif
-#ifndef M2C_SELF_SaveSelect_ClearTextTilemapRect
-void SaveSelect_ClearTextTilemapRect(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+#ifndef M2C_SELF_SaveSelect_ClearTextArea
+void SaveSelect_ClearTextArea(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 #endif
-#ifndef M2C_SELF_SaveSelect_RenderStringTiles
-void SaveSelect_RenderStringTiles(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+#ifndef M2C_SELF_SaveSelect_BuildTextTiles
+void SaveSelect_BuildTextTiles(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 #endif
-#ifndef M2C_SELF_SaveSelect_DrawSkanaTextToBg
-void SaveSelect_DrawSkanaTextToBg(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+#ifndef M2C_SELF_SaveSelect_DrawBgText
+void SaveSelect_DrawBgText(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 #endif
-#ifndef M2C_SELF_SaveSelect_DrawSkanaTextToObj
-void SaveSelect_DrawSkanaTextToObj(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+#ifndef M2C_SELF_SaveSelect_DrawObjText
+void SaveSelect_DrawObjText(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_SaveSelect_IsButtonPressed
 M2C_UNK SaveSelect_IsButtonPressed(M2C_UNK);
@@ -23607,11 +23607,11 @@ void Option_ShowMessagePopup(M2C_UNK);
 #ifndef M2C_SELF_Option_ConfirmAndSave
 M2C_UNK Option_ConfirmAndSave(M2C_UNK, M2C_UNK);
 #endif
-#ifndef M2C_SELF_Option_RenderStringTiles
-void Option_RenderStringTiles(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+#ifndef M2C_SELF_Option_BuildTextTiles
+void Option_BuildTextTiles(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 #endif
-#ifndef M2C_SELF_Option_DrawSkanaTextToObj
-void Option_DrawSkanaTextToObj(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+#ifndef M2C_SELF_Option_DrawObjText
+void Option_DrawObjText(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_Option_WriteSaveSlot
 M2C_UNK Option_WriteSaveSlot(M2C_UNK);
@@ -23619,8 +23619,8 @@ M2C_UNK Option_WriteSaveSlot(M2C_UNK);
 #ifndef M2C_SELF_Option_ReadSlotHeaders
 void Option_ReadSlotHeaders(void);
 #endif
-#ifndef M2C_SELF_Result_SetupDisplay
-void Result_SetupDisplay(void);
+#ifndef M2C_SELF_Result_InitVideo
+void Result_InitVideo(void);
 #endif
 #ifndef M2C_SELF_Result_LoadGraphics
 void Result_LoadGraphics(void);
@@ -23634,8 +23634,8 @@ void Result_UpdateFrame(void);
 #ifndef M2C_SELF_Result_TouchLoop
 void Result_TouchLoop(void);
 #endif
-#ifndef M2C_SELF_Result_HitTestButton
-M2C_UNK Result_HitTestButton(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+#ifndef M2C_SELF_Result_HitTestButtons
+M2C_UNK Result_HitTestButtons(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_Result_DrawAnimSpriteAt
 void Result_DrawAnimSpriteAt(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
@@ -23667,8 +23667,8 @@ void Result_GetCategoryHelpTextId(M2C_UNK);
 #ifndef M2C_SELF_Result_FillTextArea
 void Result_FillTextArea(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 #endif
-#ifndef M2C_SELF_Result_BuildTextObjChars
-void Result_BuildTextObjChars(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+#ifndef M2C_SELF_Result_BuildTextTiles
+void Result_BuildTextTiles(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_Result_RenderStringBg
 void Result_RenderStringBg(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
@@ -23679,8 +23679,8 @@ void Result_RenderStringObj(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 #ifndef M2C_SELF_Result_DrawNumberBg
 void Result_DrawNumberBg(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 #endif
-#ifndef M2C_SELF_Memo_SetupDisplay
-void Memo_SetupDisplay(void);
+#ifndef M2C_SELF_Memo_InitVideo
+void Memo_InitVideo(void);
 #endif
 #ifndef M2C_SELF_Memo_LoadCommonGraphics
 void Memo_LoadCommonGraphics(void);
@@ -23712,8 +23712,8 @@ void Memo_AllocBuffers(void);
 #ifndef M2C_SELF_Memo_TouchLoop
 void Memo_TouchLoop(void);
 #endif
-#ifndef M2C_SELF_Memo_HitTestButton
-M2C_UNK Memo_HitTestButton(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+#ifndef M2C_SELF_Memo_HitTestButtons
+M2C_UNK Memo_HitTestButtons(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_Memo_DrawAnimSpriteAt
 void Memo_DrawAnimSpriteAt(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
@@ -23799,8 +23799,8 @@ void Memo_GetCategoryHelpTextId(M2C_UNK);
 #ifndef M2C_SELF_Memo_FillTextArea
 void Memo_FillTextArea(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 #endif
-#ifndef M2C_SELF_Memo_BuildTextObjChars
-void Memo_BuildTextObjChars(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+#ifndef M2C_SELF_Memo_BuildTextTiles
+void Memo_BuildTextTiles(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_Memo_RenderStringObj
 void Memo_RenderStringObj(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
@@ -23820,14 +23820,14 @@ void Story_AnimateMap(M2C_UNK);
 #ifndef M2C_SELF_Story_FillTextArea
 void Story_FillTextArea(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 #endif
-#ifndef M2C_SELF_Story_BuildTextObjChars
-void Story_BuildTextObjChars(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+#ifndef M2C_SELF_Story_BuildTextTiles
+void Story_BuildTextTiles(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_Story_RenderStringBg
 void Story_RenderStringBg(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 #endif
-#ifndef M2C_SELF_Story_SetupDisplay
-void Story_SetupDisplay(void);
+#ifndef M2C_SELF_Story_InitVideo
+void Story_InitVideo(void);
 #endif
 #ifndef M2C_SELF_Event_StreamScrollingBg
 void Event_StreamScrollingBg(M2C_UNK, M2C_UNK, M2C_UNK);
@@ -23841,8 +23841,8 @@ void Event_LoadBackgroundImage(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 #ifndef M2C_SELF_Event_LoadCommonGraphics
 void Event_LoadCommonGraphics(void);
 #endif
-#ifndef M2C_SELF_Event_LoadScriptFile
-void Event_LoadScriptFile(M2C_UNK);
+#ifndef M2C_SELF_Event_LoadEventScript
+void Event_LoadEventScript(M2C_UNK);
 #endif
 #ifndef M2C_SELF_Event_DrawSpeakerSprites
 void Event_DrawSpeakerSprites(M2C_UNK);
@@ -23859,8 +23859,8 @@ void Event_DrawAnimSprite(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 #ifndef M2C_SELF_Event_DrawPortrait
 void Event_DrawPortrait(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 #endif
-#ifndef M2C_SELF_Event_BuildTextObjChars
-void Event_BuildTextObjChars(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+#ifndef M2C_SELF_Event_BuildTextTiles
+void Event_BuildTextTiles(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_Event_RenderStringObj
 void Event_RenderStringObj(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
@@ -23919,11 +23919,11 @@ void Event_Cmd4C_StartCredits(void);
 #ifndef M2C_SELF_Event_Cmd50_FadeOutPortrait
 void Event_Cmd50_FadeOutPortrait(void);
 #endif
-#ifndef M2C_SELF_Event_LerpColor
-void Event_LerpColor(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+#ifndef M2C_SELF_Event_LerpColor555
+void Event_LerpColor555(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 #endif
-#ifndef M2C_SELF_Event_SetupDisplay
-void Event_SetupDisplay(void);
+#ifndef M2C_SELF_Event_InitVideo
+void Event_InitVideo(void);
 #endif
 #ifndef M2C_SELF_FreeBattle_InitVideo
 void FreeBattle_InitVideo(void);
@@ -23964,14 +23964,14 @@ void FreeBattle_BuildPreviewSprites(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 #ifndef M2C_SELF_FreeBattle_BuildTextTiles
 void FreeBattle_BuildTextTiles(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 #endif
-#ifndef M2C_SELF_FreeBattle_DrawBgNumber
-M2C_UNK FreeBattle_DrawBgNumber(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+#ifndef M2C_SELF_FreeBattle_DrawNumberBg
+M2C_UNK FreeBattle_DrawNumberBg(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_FreeBattle_DragScrollbar
 void FreeBattle_DragScrollbar(M2C_UNK, M2C_UNK);
 #endif
-#ifndef M2C_SELF_FreeBattle_DrawPlayTime
-void FreeBattle_DrawPlayTime(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+#ifndef M2C_SELF_FreeBattle_DrawTimeHms
+void FreeBattle_DrawTimeHms(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 #endif
 #ifndef M2C_SELF_FreeBattle_DrawResultVsBest
 void FreeBattle_DrawResultVsBest(M2C_UNK, M2C_UNK);
@@ -24219,8 +24219,8 @@ void Wifi_EnterScreenMode(void);
 #ifndef M2C_SELF_Wifi_WriteSaveSlot
 void Wifi_WriteSaveSlot(M2C_UNK);
 #endif
-#ifndef M2C_SELF_Wifi_ScanSaveSlots
-void Wifi_ScanSaveSlots(void);
+#ifndef M2C_SELF_Wifi_ReadSlotHeaders
+void Wifi_ReadSlotHeaders(void);
 #endif
 #ifndef M2C_SELF_Wifi_AddRetryInventoryItem
 void Wifi_AddRetryInventoryItem(M2C_UNK, M2C_UNK);

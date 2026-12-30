@@ -9,7 +9,7 @@ typedef struct {
     s32 f530;
 } G;
 extern G data_ov114_020e11e8[];
-extern void SaveSelect_ClearVideoMemory(void);
+extern void SaveSelect_ClearVideo(void);
 extern void SaveSelect_InitVideo(void);
 extern s32 SaveSelect_AllocBuffers(void);
 extern void SaveSelect_InitState(void);
@@ -24,7 +24,7 @@ extern void SaveSelect_RunFrame(void);
 
 void SaveSelect_ShowFatalError(s32 a) {
     s32 v;
-    SaveSelect_ClearVideoMemory();
+    SaveSelect_ClearVideo();
     SaveSelect_InitVideo();
     if (SaveSelect_AllocBuffers() != 1) {
         return;

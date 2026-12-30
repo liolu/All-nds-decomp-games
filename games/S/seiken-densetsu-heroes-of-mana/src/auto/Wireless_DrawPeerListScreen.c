@@ -23,7 +23,7 @@ extern void Wireless_ClearOamBuffer(void);
 extern void Wireless_DrawSprite(s32, s32, s32, s32);
 extern s32 Wireless_IsButtonHighlighted(s32);
 extern void Wireless_PushOamEntry(s32, s32, s32, s32, s32, s32, s32, s32);
-extern void Wireless_UploadMainOam(s32, s32);
+extern void Wireless_CopyMainOam(s32, s32);
 
 static inline void GetPos(const Ent *oam, u32 *x, u32 *y) {
     *x = (oam->w0 & 0x01ff0000) >> 16;
@@ -191,7 +191,7 @@ void Wireless_DrawPeerListScreen(void) {
         }
     }
     Wireless_DrawScrollbar(data_ov121_020f1414);
-    Wireless_UploadMainOam(0, 0x400);
+    Wireless_CopyMainOam(0, 0x400);
     if (((data_ov121_020f1b60.a48 << 6) >> 31) != 0) {
         data_ov121_020f1b60.a48 &= ~0x2000000;
         Wireless_CaptureScreenToSprites();

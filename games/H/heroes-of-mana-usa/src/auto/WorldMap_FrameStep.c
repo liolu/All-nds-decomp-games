@@ -4,7 +4,7 @@ void VBlankIntrWaitInGame(void);
 void WorldMap_EmptyVBlankHook(void);
 void WorldMap_UploadDirtyPalettes(void);
 void WorldMap_StepRandom(void);
-void WorldMap_CheckLidSleep(void);
+void WorldMap_SleepIfLidClosed(void);
 void WorldMap_UpdateMainScreen(void);
 void WorldMap_UpdateSubScreen(void);
 void WorldMap_RunActorScripts(void);
@@ -20,7 +20,7 @@ void WorldMap_FrameStep(void) {
     v  = (*(u32 *) (data_ov111_020ec654 + 0x410) << 23) >> 31;
     *r = (*r & ~0x8000) | (v << 15);
     WorldMap_StepRandom();
-    WorldMap_CheckLidSleep();
+    WorldMap_SleepIfLidClosed();
     WorldMap_UpdateMainScreen();
     WorldMap_UpdateSubScreen();
     WorldMap_RunActorScripts();

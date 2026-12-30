@@ -24,11 +24,11 @@ src/auto/Wifi_SetSaveWaitCallback.c:
     complete
     .text       start:0x0205cee4 end:0x0205cef4
 
-src/auto/Wifi_SetTextSourceType4.c:
+src/auto/Wifi_MakeTextKeyShort.c:
     complete
     .text       start:0x02053674 end:0x0205368c
 
-src/auto/Wifi_AdvanceRandom.c:
+src/auto/Wifi_StepRandom.c:
     complete
     .text       start:0x0205561c end:0x02055634
 
@@ -44,7 +44,7 @@ src/auto/Wifi_FadeOutSlow.c:
     complete
     .text       start:0x0205cecc end:0x0205cee4
 
-src/auto/Wifi_SetTextSourceType8NoFlag.c:
+src/auto/Wifi_MakeTextKeyFlat.c:
     complete
     .text       start:0x020536ac end:0x020536c8
 
@@ -56,7 +56,7 @@ src/auto/Wifi_DrawSubScreenLinkOnly.c:
     complete
     .text       start:0x0205982c end:0x02059848
 
-src/auto/Wifi_SetTextSourceType8.c:
+src/auto/Wifi_MakeTextKey.c:
     complete
     .text       start:0x0205368c end:0x020536ac
 
@@ -76,7 +76,7 @@ src/auto/Wifi_Init.c:
     complete
     .text       start:0x020516cc end:0x020516f4
 
-src/auto/Wifi_UploadMainOam.c:
+src/auto/Wifi_CopyMainOam.c:
     complete
     .text       start:0x02054d5c end:0x02054d88
 
@@ -88,7 +88,7 @@ src/auto/Wifi_DrawDownloadWaitScreen.c:
     complete
     .text       start:0x02058ce8 end:0x02058d14
 
-src/auto/Wifi_UploadSubOam.c:
+src/auto/Wifi_CopySubOam.c:
     complete
     .text       start:0x02054d88 end:0x02054db8
 
@@ -120,7 +120,7 @@ src/auto/Wifi_DrawScreenMode4.c:
     complete
     .text       start:0x02058c9c end:0x02058cd0
 
-src/auto/Wifi_ReleaseBackupLock.c:
+src/auto/Wifi_UnlockBackup.c:
     complete
     .text       start:0x0205cf14 end:0x0205cf48
 
@@ -160,7 +160,7 @@ src/auto/Wifi_DrawList4Rows.c:
     complete
     .text       start:0x020573b8 end:0x020573f4
 
-src/auto/Wifi_ComputeSaveBodyChecksum.c:
+src/auto/Wifi_ChecksumSavePayload.c:
     complete
     .text       start:0x0205d0bc end:0x0205d0f8
 
@@ -272,11 +272,11 @@ src/auto/Wifi_FadeIn.c:
     complete
     .text       start:0x020556bc end:0x02055780
 
-src/auto/Wifi_ResetVideo.c:
+src/auto/Wifi_ClearVideo.c:
     complete
     .text       start:0x020529c4 end:0x02052a90
 
-src/auto/Wifi_DrawPlayTime.c:
+src/auto/Wifi_DrawTimeHms.c:
     complete
     .text       start:0x020583c0 end:0x0205852c
 
@@ -324,7 +324,7 @@ src/auto/Wifi_DrawRewardListScreen.c:
     complete
     .text       start:0x0205a198 end:0x0205a274
 
-src/auto/Wifi_DrawBgMessage.c:
+src/auto/Wifi_DrawMessage.c:
     complete
     .text       start:0x020536c8 end:0x0205372c
 
@@ -592,7 +592,7 @@ src/auto/Wifi_ClearList3RowSprites.c:
     complete
     .text       start:0x02056e88 end:0x02056ecc
 
-src/auto/Wifi_ScrambleSaveImage.c:
+src/auto/Wifi_EncryptSaveData.c:
     complete
     .text       start:0x0205d06c end:0x0205d0bc
 
@@ -624,11 +624,11 @@ src/auto/Wifi_SetBgPriorities.c:
     complete
     .text       start:0x020528a8 end:0x020529c4
 
-src/auto/Wifi_LookupGradeByPercent.c:
+src/auto/Wifi_ScoreToRankPoints.c:
     complete
     .text       start:0x0205fd34 end:0x0205fe1c
 
-src/auto/Wifi_FindMapRankParams.c:
+src/auto/Wifi_FindMissionEntry.c:
     complete
     .text       start:0x0205fe1c end:0x0205fe5c
 
@@ -648,7 +648,7 @@ src/auto/Wifi_PushOamEntry.c:
     complete
     .text       start:0x020552b4 end:0x0205534c
 
-src/auto/Wifi_GradeRecordStat.c:
+src/auto/Wifi_ComputeCategoryRank.c:
     complete
     .text       start:0x0205fe5c end:0x02060060
 
@@ -712,11 +712,11 @@ src/auto/Wifi_DrawSpriteNumberClipped.c:
     complete
     .text       start:0x020546f0 end:0x02054734
 
-src/auto/Wifi_DrawPlayTimeClipped.c:
+src/auto/Wifi_DrawTimeHmsClipped.c:
     complete
     .text       start:0x0205852c end:0x02058570
 
-src/auto/Wifi_ComputeSaveHeaderChecksum.c:
+src/auto/Wifi_ChecksumSaveHeader.c:
     complete
     .text       start:0x0205d0f8 end:0x0205d128
 
@@ -884,7 +884,7 @@ src/auto/Wifi_ScrollByArrow.c:
     complete
     .text       start:0x02057d84 end:0x02058248
 
-src/auto/Wifi_ScanSaveSlots.c:
+src/auto/Wifi_ReadSlotHeaders.c:
     complete
     .text       start:0x0205d6d8 end:0x0205d944
 

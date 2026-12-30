@@ -41,7 +41,7 @@ void Memo_DrawAnimSprite(s32, s32, s32, s32);
 void Memo_AddOamEntry(s32, s32, s32, s32, s32, s32, s32, s32);
 s32 Memo_IsButtonActive(s32);
 void Memo_DrawScrollbar(void *);
-void Memo_CopyOamSub(s32, s32);
+void Memo_CopySubOam(s32, s32);
 
 extern S0 data_ov117_020f0f00;
 extern D2T data_ov117_020f23e0;
@@ -125,7 +125,7 @@ void Memo_DrawMissionStatsPage(void) {
     Memo_DrawAnimSprite(0xf4, 0x2c, Memo_IsButtonActive(0x26) + 0xf, 1);
     Memo_DrawAnimSprite(0xf4, 0xb4, Memo_IsButtonActive(0x27) + 0x11, 1);
     Memo_DrawScrollbar(&data_ov117_020f0f00);
-    Memo_CopyOamSub(0, 0x400);
+    Memo_CopySubOam(0, 0x400);
     if (data_ov117_020f23e0.pb != 0) {
         data_ov117_020f23e0.pb = 0;
     }

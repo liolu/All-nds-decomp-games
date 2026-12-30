@@ -25,7 +25,7 @@ void *G2S_GetBG2ScrPtr(void);
 void *G2S_GetBG2CharPtr(void);
 s32 GetFilePosForSkana(s32, s32, s32 *);
 s32 ReadOneString(s32, s32, s32 *);
-void Result_BuildTextObjChars(s32, s32, s32, H *);
+void Result_BuildTextTiles(s32, s32, s32, H *);
 void OS_FreeToHeap(s32, s32, void *);
 void MIi_CpuCopy16(void *, void *, s32);
 void Result_FillTextArea(s32, s32, s32, s32, s32, s32);
@@ -70,7 +70,7 @@ s32 Result_RenderStringBg(s32 a, s32 x, s32 y, s32 s, s32 p4, u32 flags, s32 p6,
     }
     pos = GetFilePosForSkana(a, p6, &t8);
     str = ReadOneString(pos, s, &tc);
-    Result_BuildTextObjChars(str, str + tc, 2, &h);
+    Result_BuildTextTiles(str, str + tc, 2, &h);
     OS_FreeToHeap(0, -1, (void *) str);
     if (isB == 0) {
         base                   = data_ov116_020e7188[0];

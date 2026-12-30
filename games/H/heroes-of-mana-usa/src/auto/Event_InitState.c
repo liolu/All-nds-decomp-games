@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-void Event_ResetAllPaletteEffects(void);
+void Event_ResetAllPaletteFades(void);
 void Event_ResetShake(u8 *);
 extern u8 *data_0203678c;
 extern u8 data_ov119_020f1e40[];
@@ -143,5 +143,5 @@ void Event_InitState(void) {
     data_ov119_020f1e20.w10.b0        = 0;
     data_ov119_020f1e20.w1F0.b0       = 0;
     data_ov119_020f1e20.w308.b0       = 0;
-    Event_ResetAllPaletteEffects();
+    Event_ResetAllPaletteFades();
 }

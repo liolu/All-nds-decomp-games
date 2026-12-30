@@ -201,7 +201,7 @@ Carte du monde, 5 fonctions.
 | `s32 WorldMap_IsButtonSelected(s32 arg0)` | `0x020e2c00` | Renvoie 1 si le bouton arg0 est le bouton pressé (bits 11-18 de +0x410). | sûr |
 | `s32 WorldMap_WaitButtonRelease(void *arg0)` | `0x020e4c68` | Attend le relâchement du stylet : renvoie 1 si toujours sur le bouton arg0, 0 si le stylet en sort. | sûr |
 | `s32 WorldMap_TouchInputLoop(void)` | `0x020e4cfc` | Boucle principale tactile : boutons 0 à 3, et éditeur de caméra de débogage (zones 4 à 15) ; renvoie le bouton 1 à 3 ou 0 à la fin. | sûr |
-| `s32 WorldMap_HitTestTouchZones(s32 px, s32 py, s32 i, s32 n, s32 type)` | `0x020e571c` | Cherche dans la table de zones tactiles (data 0x020ebf04, 8 octets) celle contenant (x,y) ; renvoie son id ou -1. | sûr |
+| `s32 WorldMap_HitTestButtons(s32 px, s32 py, s32 i, s32 n, s32 type)` | `0x020e571c` | Cherche dans la table de zones tactiles (data 0x020ebf04, 8 octets) celle contenant (x,y) ; renvoie son id ou -1. | sûr |
 | `void WorldMap_Op39_FadeMenuButtons(void)` | `0x020e7634` | Opcode 0x39 : affiche ou masque les boutons tactiles avec fondu alpha (bit 19 de +0x410). | probable |
 
 ### ov112
@@ -282,7 +282,7 @@ Choix de la sauvegarde, 12 fonctions.
 | `void SaveSelect_DrawSummaryScrollbar(void)` | `0x020e415c` | Dessine l'ascenseur du résumé à x = 0xF4, proportionnel au nombre de lignes au-delà de 8. | sûr |
 | `s32 SaveSelect_ScrollSummaryLine(s32 mode)` | `0x020e4300` | Fait défiler le résumé d'une ligne (0 = haut, 1 = bas) avec animation ; renvoie 0 en butée. | sûr |
 | `void SaveSelect_DrawDetailScreen(void)` | `0x020e43e8` | Dessine sur l'écran secondaire le résumé de l'emplacement choisi : fenêtre, flèches, ascenseur et défilement. | sûr |
-| `void SaveSelect_DrawPlayTime(s32 arg0, M2C_UNK arg1, s32 arg2, s32 arg3, s32 arg4)` | `0x020e45ac` | Affiche une durée de jeu heures:minutes:secondes (arg2, arg3, arg4) en (arg0, arg1). | sûr |
+| `void SaveSelect_DrawTimeHms(s32 arg0, M2C_UNK arg1, s32 arg2, s32 arg3, s32 arg4)` | `0x020e45ac` | Affiche une durée de jeu heures:minutes:secondes (arg2, arg3, arg4) en (arg0, arg1). | sûr |
 | `void SaveSelect_DrawChoiceScreen(void)` | `0x020e468c` | Dessine l'écran à deux choix (boutons 12 et 13) proposé pour une sauvegarde au scénario 0x36. | probable |
 | `void SaveSelect_DrawSlotList(void)` | `0x020e4724` | Dessine les 3 emplacements : boutons, temps de jeu, marque 'terminé', cadres vides et libellés. | sûr |
 | `void SaveSelect_DrawMainByMode(void)` | `0x020e4aa8` | Dessine l'écran principal selon le mode : 1 = liste des emplacements, 2 = double choix, 4 = vide. | sûr |
@@ -296,7 +296,7 @@ Options, 31 fonctions.
 | Fonction | Adresse | Rôle | Fiabilité |
 | --- | --- | --- | --- |
 | `s32 Option_Run(u32 a, u16 *p)` | `0x020e1500` | Point d'entrée de l'écran système (musique 0x26) ; arg0 = contexte, arg1 = 6 identifiants de textes ; relance les événements choisis. | sûr |
-| `void Option_InitScrollbarState(Obj216c *arg0)` | `0x020e216c` | Remet à zéro une structure d'ascenseur/liste (compteur, position, défilement) ; état de bouton 0x34 = aucun. | probable |
+| `void Option_ResetScrollbar(Obj216c *arg0)` | `0x020e216c` | Remet à zéro une structure d'ascenseur/liste (compteur, position, défilement) ; état de bouton 0x34 = aucun. | probable |
 | `void Option_BuildEventList(s32 a0)` | `0x020e21b4` | Construit la liste des événements revoyables (table 020e7f20) et marque les nouveaux ; arg0 = conserver les marques. | probable |
 | `void Option_InitState(void)` | `0x020e2358` | Initialise l'état de l'écran : page de départ selon CheckSavePossible, configuration et rappel de sauvegarde. | probable |
 | `s32 Option_MainLoop(void)` | `0x020e2a80` | Boucle tactile : onglets, sauvegarde, réglages, liste d'événements, bouton B ; renvoie 1 pour rejouer un événement. | sûr |
@@ -309,7 +309,7 @@ Options, 31 fonctions.
 | `void Option_DrawScrollbar(P *p)` | `0x020e43a8` | Dessine l'ascenseur d'une liste (arg0 = état) à x = 0xF4, hauteur proportionnelle au nombre de lignes visibles. | sûr |
 | `s32 Option_ScrollListLine(s32 cmd, O *o)` | `0x020e4520` | Fait défiler d'une ligne : 0x2B/0x2C = événements, 0/1 = résumé ; renvoie 0 en butée. | sûr |
 | `void Option_DrawSaveDetailScreen(void)` | `0x020e475c` | Dessine sur l'écran secondaire le détail de l'emplacement choisi : résumé, flèches et ascenseur. | sûr |
-| `void Option_DrawPlayTime(s32 arg0, M2C_UNK arg1, s32 arg2, s32 arg3, s32 arg4)` | `0x020e492c` | Affiche une durée de jeu heures:minutes:secondes (arg2, arg3, arg4) en (arg0, arg1). | sûr |
+| `void Option_DrawTimeHms(s32 arg0, M2C_UNK arg1, s32 arg2, s32 arg3, s32 arg4)` | `0x020e492c` | Affiche une durée de jeu heures:minutes:secondes (arg2, arg3, arg4) en (arg0, arg1). | sûr |
 | `void Option_DrawPageHeader(void)` | `0x020e49f4` | Dessine le titre et les onglets communs aux pages (l'onglet sauvegarde selon CheckSavePossible). | sûr |
 | `void Option_ClearSubForObjectives(void)` | `0x020e4b50` | Vide les sprites de l'écran secondaire pour la page 0x18. | probable |
 | `void Option_DrawObjectivePage(void)` | `0x020e4c64` | Dessine la page 0x18 : en-tête, puces des 2 et 4 entrées (probablement objectifs de mission) et textes. | probable |
@@ -426,7 +426,7 @@ Combat libre, 23 fonctions.
 | --- | --- | --- | --- |
 | `void FreeBattle_ResetScrollbar(S *arg0)` | `0x020ea1a8` | Initialise la structure de barre de défilement : champs à zéro et bouton pressé à la valeur « aucun » (0x23). | probable |
 | `void FreeBattle_InitMenuState(void)` | `0x020ea634` | Initialise le menu : appelle SetMissonFlag pour les cartes 0x32-0x5C selon le déblocage, construit les listes puis dessine le premier écran. | probable |
-| `void FreeBattle_EmptyFrameHook(void)` | `0x020eb208` | Fonction vide appelée à chaque image ; elle ne fait rien. | sûr |
+| `void FreeBattle_FrameHookStub(void)` | `0x020eb208` | Fonction vide appelée à chaque image ; elle ne fait rien. | sûr |
 | `void FreeBattle_RefreshChangedSelection(void)` | `0x020eb40c` | Si rien n'est pressé et que l'enregistrement survolé a changé, redessine la page (mode 2 à +0xA10). | probable |
 | `s32 FreeBattle_RunMenuLoop(void)` | `0x020eb63c` | Boucle principale du menu : stylet et boutons (confirmation, retour, flèches, barre, aide, lignes, choix de mode renvoyant 0 à 2). | probable |
 | `s32 FreeBattle_IsButtonHighlighted(u32 arg0)` | `0x020ed6ac` | Renvoie 1 si le bouton arg0 est pressé ou sélectionné d'après les variables d'état du menu. | probable |

@@ -3,7 +3,7 @@
 
 /* BIOS call stub: written in assembly. */
 // clang-format off
-asm void Sqrt(void) {
+asm void SVC_Sqrt(void) {
     swi 0xd
     bx lr
 }

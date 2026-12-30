@@ -13,7 +13,7 @@ typedef struct {
 } G;
 extern G data_ov121_020f1b60;
 extern R data_ov121_020f1f70[8];
-void Wireless_UploadMainOam(s32, s32);
+void Wireless_CopyMainOam(s32, s32);
 void Wireless_ClearOamBuffer(void);
 void Wireless_DrawSprite(s32, s32, s32, s32);
 void Wireless_PushOamEntry(s32, s32, s32, s32, s32, s32, s32, s32);
@@ -56,5 +56,5 @@ void Wireless_DrawThreeChoiceScreen(void) {
     Wireless_DrawSprite(0x80, 0x40, Wireless_IsButtonHighlighted(0x27) + 0x2f, 1);
     Wireless_DrawSprite(0x80, 0x70, Wireless_IsButtonHighlighted(0x28) + 0x33, 1);
     Wireless_DrawSprite(0x80, 0xa0, Wireless_IsButtonHighlighted(0x29) + 0x35, 1);
-    Wireless_UploadMainOam(0, 0x400);
+    Wireless_CopyMainOam(0, 0x400);
 }

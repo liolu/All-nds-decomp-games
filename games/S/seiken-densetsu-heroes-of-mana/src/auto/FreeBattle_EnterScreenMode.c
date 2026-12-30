@@ -117,7 +117,7 @@ void VBlankIntrWaitInGame(void);
 void FreeBattle_ResetScrollbar(Menu *m);
 void FreeBattle_LoadPreviewAnim(s32 a);
 void FreeBattle_BuildPreviewSprites(s32 a, s32 b, s32 c, s32 d);
-void FreeBattle_DrawBgMessage(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f);
+void FreeBattle_DrawMessage(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f);
 s32 FreeBattle_DrawSpriteMessage(s32 a, s32 b, s32 c, s32 d, s32 e, void *f);
 s32 FreeBattle_DrawSpriteTextGroup22(s32 a, s32 b, s32 c, s32 d, s32 e, void *f);
 s32 FreeBattle_DrawSpriteTextGroup23(s32 a, s32 b, s32 c, s32 d, s32 e, void *f);
@@ -202,10 +202,10 @@ void FreeBattle_EnterScreenMode(void) {
                 data_ov120_020ef63c.f4 = 1;
                 MIi_CpuClear32(0, (void *) 0x06810000, 0x1000);
                 MIi_CpuClear32(0, (void *) 0x06808000, 0x20);
-                FreeBattle_DrawBgMessage(3, 5, 0x12, 4, 9, 0);
-                FreeBattle_DrawBgMessage(3, 0x15, 0x13, 4, 9, 0);
-                FreeBattle_DrawBgMessage(0x13, 6, 0x14, 4, 9, 0);
-                FreeBattle_DrawBgMessage(0x13, 0xC, 0x15, 4, 9, 0);
+                FreeBattle_DrawMessage(3, 5, 0x12, 4, 9, 0);
+                FreeBattle_DrawMessage(3, 0x15, 0x13, 4, 9, 0);
+                FreeBattle_DrawMessage(0x13, 6, 0x14, 4, 9, 0);
+                FreeBattle_DrawMessage(0x13, 0xC, 0x15, 4, 9, 0);
                 FreeBattle_DrawRecordNames(0xA0);
                 (*(volatile u16 *) 0x0400100A) = ((*(volatile u16 *) 0x0400100A) & 0x43) | 0x204;
                 VBlankIntrWaitInGame();
@@ -246,7 +246,7 @@ void FreeBattle_EnterScreenMode(void) {
                 MIi_CpuClear32(0, (void *) 0x06810000, 0x1000);
                 MIi_CpuClear32(0, (void *) 0x06808000, 0x20);
                 for (i = 0, j = 6; i < 8; i++, j += 3) {
-                    FreeBattle_DrawBgMessage(3, j, i + 0x16, 4, 9, 0);
+                    FreeBattle_DrawMessage(3, j, i + 0x16, 4, 9, 0);
                 }
                 FreeBattle_DrawRecordDetails(0, 9);
                 data_ov120_020ef63c.fc = 0x640;
@@ -289,10 +289,10 @@ void FreeBattle_EnterScreenMode(void) {
             MIi_CpuClear32(0, (void *) 0x06810000, 0x1000);
             MIi_CpuClear32(0, (void *) 0x06808000, 0x20);
             for (k = 0, m = 0; k < 8; k++, m += 6) {
-                FreeBattle_DrawBgMessage(4, m + 6, k + 0x16, 4, 9, 0);
+                FreeBattle_DrawMessage(4, m + 6, k + 0x16, 4, 9, 0);
             }
-            FreeBattle_DrawBgMessage(1, 9, 0x2B, 0, 9, 0);
-            FreeBattle_DrawBgMessage(0x11, 9, 0x2C, 0, 9, 0);
+            FreeBattle_DrawMessage(1, 9, 0x2B, 0, 9, 0);
+            FreeBattle_DrawMessage(0x11, 9, 0x2C, 0, 9, 0);
             for (i = 1; i < 8; i++) {
                 MIi_CpuCopy32((void *) 0x06810240, (u16 *) 0x06810000 + (i * 0xC0 + 0x120), 0x80);
             }
@@ -316,7 +316,7 @@ void FreeBattle_EnterScreenMode(void) {
             data_ov120_020ef63c.f4 = 1;
             MIi_CpuClear32(0, (void *) 0x06810000, 0x1000);
             MIi_CpuClear32(0, (void *) 0x06808000, 0x20);
-            FreeBattle_DrawBgMessage(4, 0xE, 0x1E, 0, 9, 0);
+            FreeBattle_DrawMessage(4, 0xE, 0x1E, 0, 9, 0);
             data_ov120_020ef63c.fc = 0x640;
             FreeBattle_DrawSpriteMessage(0x24, 0x10, 0x1F, 0, 1, &data_ov120_020efe4c);
             (*(volatile u16 *) 0x0400100A) = ((*(volatile u16 *) 0x0400100A) & 0x43) | 0x204;

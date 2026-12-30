@@ -12,11 +12,11 @@ src/auto/Result_WaitFrames.c:
     complete
     .text       start:0x020e21bc end:0x020e21d4
 
-src/auto/Result_InitTextStyle4.c:
+src/auto/Result_MakeTextKeyShort.c:
     complete
     .text       start:0x020e4628 end:0x020e4640
 
-src/auto/Result_InitTextStyle8.c:
+src/auto/Result_MakeTextKey.c:
     complete
     .text       start:0x020e4640 end:0x020e4660
 
@@ -28,7 +28,7 @@ src/auto/Result_HighlightStatRow.c:
     complete
     .text       start:0x020e32c0 end:0x020e32e8
 
-src/auto/Result_CopyOamMain.c:
+src/auto/Result_CopyMainOam.c:
     complete
     .text       start:0x020e2804 end:0x020e2830
 
@@ -244,7 +244,7 @@ src/auto/Result_ShowDetailPopup.c:
     complete
     .text       start:0x020e43f8 end:0x020e4628
 
-src/auto/Result_SetTileRowPalette.c:
+src/auto/Result_SetRowPalette.c:
     complete
     .text       start:0x020e32e8 end:0x020e3354
 
@@ -296,7 +296,7 @@ src/auto/Result_SwitchPage.c:
     complete
     .text       start:0x020e4180 end:0x020e4304
 
-src/auto/Result_BuildTextObjChars.c:
+src/auto/Result_BuildTextTiles.c:
     complete
     .text       start:0x020e49f4 end:0x020e4d2c
 
@@ -308,7 +308,7 @@ src/auto/Result_CaptureScreenToObjVram.c:
     complete
     .text       start:0x020e2cac end:0x020e2d0c
 
-src/auto/Result_HitTestButton.c:
+src/auto/Result_HitTestButtons.c:
     complete
     .text       start:0x020e2764 end:0x020e2804
 
@@ -324,7 +324,7 @@ src/auto/Result_DragScrollbar.c:
     complete
     .text       start:0x020e3b4c end:0x020e3eb4
 
-src/auto/Result_SetupDisplay.c:
+src/auto/Result_InitVideo.c:
     complete
     .text       start:0x020e17a8 end:0x020e1b30
 

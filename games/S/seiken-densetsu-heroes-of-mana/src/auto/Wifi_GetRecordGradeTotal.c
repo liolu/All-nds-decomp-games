@@ -16,7 +16,7 @@ typedef struct {
 } G;
 
 extern G *data_02038538;
-s32 Wifi_GradeRecordStat(s32, u32, E *);
+s32 Wifi_ComputeCategoryRank(s32, u32, E *);
 
 s32 Wifi_GetRecordGradeTotal(s32 a) {
     s32 r;
@@ -27,14 +27,14 @@ s32 Wifi_GetRecordGradeTotal(s32 a) {
     e  = (E *) (data_02038538->tbl + (a + 0x32) * 0x14);
     id = e->id;
     if (id >= 0x32 && id <= 0x5c && e->act != 0) {
-        r += Wifi_GradeRecordStat(0, id, e);
-        r += Wifi_GradeRecordStat(1, e->id, e);
-        r += Wifi_GradeRecordStat(2, e->id, e);
-        r += Wifi_GradeRecordStat(3, e->id, e);
-        r += Wifi_GradeRecordStat(4, e->id, e);
-        r += Wifi_GradeRecordStat(5, e->id, e);
-        r += Wifi_GradeRecordStat(6, e->id, e);
-        r += Wifi_GradeRecordStat(7, e->id, e);
+        r += Wifi_ComputeCategoryRank(0, id, e);
+        r += Wifi_ComputeCategoryRank(1, e->id, e);
+        r += Wifi_ComputeCategoryRank(2, e->id, e);
+        r += Wifi_ComputeCategoryRank(3, e->id, e);
+        r += Wifi_ComputeCategoryRank(4, e->id, e);
+        r += Wifi_ComputeCategoryRank(5, e->id, e);
+        r += Wifi_ComputeCategoryRank(6, e->id, e);
+        r += Wifi_ComputeCategoryRank(7, e->id, e);
     }
     return r;
 }

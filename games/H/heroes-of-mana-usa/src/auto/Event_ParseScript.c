@@ -46,7 +46,7 @@ typedef struct {
 
 extern D data_ov119_020f2730;
 
-void Event_LoadScriptFile(s32);
+void Event_LoadEventScript(s32);
 void *OS_AllocFromHeap(s32, s32, s32);
 void MIi_CpuCopy16(void *, void *, s32);
 void OS_FreeToHeap(s32, s32, void *);
@@ -62,7 +62,7 @@ void Event_ParseScript(s32 arg) {
     if (arg == -1) {
         return;
     }
-    Event_LoadScriptFile(arg);
+    Event_LoadEventScript(arg);
     for (i = 0; i < 0x200; i++) {
         data_ov119_020f2730.arr[i] = 0;
     }
