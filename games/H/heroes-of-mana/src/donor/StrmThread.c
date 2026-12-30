@@ -63,7 +63,7 @@ typedef struct OSMutex {
     OSMutexLinkedList list;
 } OSMutex;
 extern void OS_LockMutex(OSMutex *mutex);
-extern void func_0200e644(OSMutex *mutex);
+extern void OS_UnlockMutex(OSMutex *mutex);
 typedef enum {
     FS_RESULT_SUCCESS  = 0,
     FS_RESULT_FAILURE  = 1,
@@ -279,13 +279,13 @@ void StrmThread(void *arg) {
             OS_LockMutex(&thread->mutex);
             request = ReadCommandBuffer(&thread->requestList);
             if (request == 0) {
-                func_0200e644(&thread->mutex);
+                OS_UnlockMutex(&thread->mutex);
                 break;
             }
 
             MakeWaveData(request);
             FreeCommandBuffer(request);
-            func_0200e644(&thread->mutex);
+            OS_UnlockMutex(&thread->mutex);
         }
     }
 }

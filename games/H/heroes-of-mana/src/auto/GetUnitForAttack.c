@@ -54,7 +54,7 @@ typedef struct {
 extern G *data_0203673c;
 extern Unit data_ov003_020b0cf0[];
 extern AtkFn data_ov003_020a7bec[];
-extern void *func_0200ed38(u32, s32, s32);
+extern void *OS_AllocFromHeap(u32, s32, s32);
 extern s32 GetTaisouFlag(Unit *, s32);
 extern s32 CheckAttackTarget(Unit *, s32, u8 *);
 extern s32 CheckEfTakasa(Unit *, Unit *, Ent *);
@@ -95,7 +95,7 @@ u8 *GetUnitForAttack(Unit *u, s32 flag, s32 *count, s32 *dirout, s32 a4, s32 a5)
         return r;
     }
     if (kind == 3) {
-        ids    = func_0200ed38((u32) r, (s32) r - 1, 4);
+        ids    = OS_AllocFromHeap((u32) r, (s32) r - 1, 4);
         *ids   = u->id;
         *count = 1;
         return ids;
@@ -106,7 +106,7 @@ u8 *GetUnitForAttack(Unit *u, s32 flag, s32 *count, s32 *dirout, s32 a4, s32 a5)
             r = (u8 *) 1;
         }
     }
-    ids  = func_0200ed38(0, -1, 0x42);
+    ids  = OS_AllocFromHeap(0, -1, 0x42);
     kind = ((Ent *) ((u8 *) base + off))->kind;
     if (kind == 7) {
         e = data_ov003_020b0cf0;
@@ -133,7 +133,7 @@ u8 *GetUnitForAttack(Unit *u, s32 flag, s32 *count, s32 *dirout, s32 a4, s32 a5)
         }
         return NULL;
     }
-    res  = func_0200ed38(0, -1, 0x108);
+    res  = OS_AllocFromHeap(0, -1, 0x108);
     dirv = u->dir;
     t2   = ((Ent *) ((u8 *) base + off))->t2;
     e2   = data_ov003_020b0cf0;

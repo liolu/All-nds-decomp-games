@@ -4,7 +4,7 @@
 
 #include "m2c.h"
 
-/* from func_ov122_02059678 */
+/* from Wifi_DrawListSubScreenB */
 typedef struct {
     u32 w;
     u16 h;

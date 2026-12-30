@@ -3,51 +3,51 @@
     .ctor       start:0x020d6bf4 end:0x020d6bf4 kind:rodata align:4
     .bss        start:0x020d6c00 end:0x020d6c00 kind:bss align:32
 
-src/auto/func_ov032_020d4418.c:
+src/auto/Scenario27_CameraOnUnitOrUnit11.c:
     complete
     .text       start:0x020d4418 end:0x020d4460
 
-src/auto/func_ov032_020d4190.c:
+src/auto/Scenario27_UnequipAllAndUnlockFree37.c:
     complete
     .text       start:0x020d4190 end:0x020d41fc
 
-src/auto/func_ov032_020d4200.c:
+src/auto/Scenario27_GameOverUnit0Lost.c:
     complete
     .text       start:0x020d4200 end:0x020d426c
 
-src/auto/func_ov032_020d426c.c:
+src/auto/Scenario27_GameOverUnit11Lost.c:
     complete
     .text       start:0x020d426c end:0x020d42d8
 
-src/auto/func_ov032_020d4460.c:
+src/auto/Scenario27_PlayUnitF19SpecialAnim.c:
     complete
     .text       start:0x020d4460 end:0x020d4524
 
-src/auto/func_ov032_020d41fc.c:
+src/auto/Scenario27_EmptyHook.c:
     complete
     .text       start:0x020d41fc end:0x020d4200
 
-src/auto/func_ov032_020d0b7c.c:
+src/auto/Scenario27_WarpGuardToSpot.c:
     complete
     .text       start:0x020d0b7c end:0x020d0e70
 
-src/auto/func_ov032_020d0e70.c:
+src/auto/Scenario27_PlaceGuardAtSpot.c:
     complete
     .text       start:0x020d0e70 end:0x020d1044
 
-src/auto/func_ov032_020d1ccc.c:
+src/auto/Scenario27_UpdateObjectStateByHp.c:
     complete
     .text       start:0x020d1ccc end:0x020d2598
 
-src/auto/func_ov032_020d04f8.c:
+src/auto/Scenario27_GetLevelParam94.c:
     complete
     .text       start:0x020d04f8 end:0x020d0544
 
-src/auto/func_ov032_020d0544.c:
+src/auto/Scenario27_GetLevelParam98.c:
     complete
     .text       start:0x020d0544 end:0x020d0590
 
-src/auto/func_ov032_020d0590.c:
+src/auto/Scenario27_GetLevelParam9C.c:
     complete
     .text       start:0x020d0590 end:0x020d05dc
 
@@ -55,50 +55,50 @@ src/data/ov032_rodata_020d6b9c.c:
     complete
     .rodata     start:0x020d6b9c end:0x020d6bf4
 
-src/auto/func_ov032_020d1044.c:
+src/auto/Scenario27_ReviveGroupsBySpot.c:
     complete
     .text       start:0x020d1044 end:0x020d1ccc
 
-src/auto/func_ov032_020d2598.c:
+src/auto/Scenario27_RespawnUnitsF01ToF03.c:
     complete
     .text       start:0x020d2598 end:0x020d3268
 
-src/auto/func_ov032_020d3d80.c:
+src/auto/Scenario27_CheckUnitsF04ToF06Alive.c:
     complete
     .text       start:0x020d3d80 end:0x020d3e5c
 
-src/auto/func_ov032_020d05dc.c:
+src/auto/Scenario27_ShuffleSpawnSpots.c:
     complete
     .text       start:0x020d05dc end:0x020d067c
 
-src/auto/func_ov032_020d42d8.c:
+src/auto/Scenario27_ShowMessageNearUnit1.c:
     complete
     .text       start:0x020d42d8 end:0x020d4354
 
-src/auto/func_ov032_020d4354.c:
+src/auto/Scenario27_FocusUnitOnMissingF01ToF03.c:
     complete
     .text       start:0x020d4354 end:0x020d4418
 
-src/auto/func_ov032_020d0160.c:
+src/auto/Scenario27_SetupLevelSettings.c:
     complete
     .text       start:0x020d0160 end:0x020d04f8
 
-src/auto/func_ov032_020d3268.c:
+src/auto/Scenario27_RespawnUnitsF04ToF06.c:
     complete
     .text       start:0x020d3268 end:0x020d3708
 
-src/auto/func_ov032_020d067c.c:
+src/auto/Scenario27_MoveBossToCurrentSpot.c:
     complete
     .text       start:0x020d067c end:0x020d0b7c
 
-src/auto/func_ov032_020d3708.c:
+src/auto/Scenario27_CheckPlayerNearUnitF00.c:
     complete
     .text       start:0x020d3708 end:0x020d3d80
 
-src/auto/func_ov032_020d3e5c.c:
+src/auto/Scenario27_GrantKillRewards.c:
     complete
     .text       start:0x020d3e5c end:0x020d4190
 
-src/auto/func_ov032_020d4524.c:
+src/auto/Scenario27_Main.c:
     complete
     .text       start:0x020d4524 end:0x020d6b9c

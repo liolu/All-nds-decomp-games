@@ -1,110 +1,110 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-extern u8 func_ov004_020ba6a0[];
-extern u8 func_ov004_020ba6a8[];
-extern u8 func_ov004_020ba6ac[];
-extern u8 func_ov004_020ba6c0[];
-extern u8 func_ov004_020ba6c8[];
-extern u8 func_ov004_020bcb20[];
-extern u8 func_ov004_020bcb34[];
-extern u8 func_ov004_020bd61c[];
-extern u8 func_ov004_020bd620[];
-extern u8 func_ov004_020bd634[];
-extern u8 func_ov004_020bd658[];
-extern u8 func_ov004_020bd710[];
-extern u8 func_ov004_020bd728[];
-extern u8 func_ov004_020bd730[];
-extern u8 func_ov004_020bd8a4[];
-extern u8 func_ov004_020bd8b0[];
-extern u8 func_ov004_020bd93c[];
-extern u8 func_ov004_020bd988[];
-extern u8 func_ov004_020bdaa8[];
-extern u8 func_ov004_020bdad4[];
-extern u8 func_ov004_020bdad8[];
-extern u8 func_ov004_020bdaec[];
-extern u8 func_ov004_020bdb14[];
-extern u8 func_ov004_020bdb44[];
-extern u8 func_ov004_020bdb78[];
-extern u8 func_ov004_020bdbb0[];
-extern u8 func_ov004_020bdc04[];
+extern u8 SharedPtrCtrl_GetDeleterNull[];
+extern u8 SharedPtrCtrl_DisposeNoop[];
+extern u8 SharedPtrCtrl_BaseDeleteDtor[];
+extern u8 SharedPtrCtrl_GetZero[];
+extern u8 SharedPtrCtrl_BaseDtor[];
+extern u8 SharedPtrCtrl_Data_DeleteDtor[];
+extern u8 SharedPtrCtrl_Data_Dtor[];
+extern u8 KeyingColorCurvePlayer_Destruct[];
+extern u8 KeyingColorCurvePlayer_DeleteDtor[];
+extern u8 KeyingColorCurvePlayer_GetColor[];
+extern u8 KeyingColorCurvePlayer_Reset[];
+extern u8 KeyingColorCurvePlayer_GetFrameCount[];
+extern u8 KeyingColorCurvePlayer_GetFrame[];
+extern u8 KeyingColorCurvePlayer_Update[];
+extern u8 KeyingColorCurveData_TouchStatic[];
+extern u8 KeyingColorCurveData_CreatePlayer[];
+extern u8 KeyingColorCurveData_GetFrameCount[];
+extern u8 KeyingColorCurveData_Load[];
+extern u8 KeyingColorKey_Destruct[];
+extern u8 SharedPtrCtrl_KeyingColorCurve_Dtor[];
+extern u8 SharedPtrCtrl_KeyingColorCurve_DeleteDtor[];
+extern u8 KeyingColorCurveData_Destruct[];
+extern u8 KeyingColorCurveData_DeleteDtor[];
+extern u8 KeyingColorCurveDataClass_CreateInstance[];
+extern u8 KeyingColorCurveDataClass_GetName[];
+extern u8 KeyingColorKey_Load[];
+extern u8 KeyingColorKey_DeleteDtor[];
 
-u32 data_ov004_020cdde8[9]  = {(u32) &func_ov004_020bd61c,
-                               (u32) &func_ov004_020bd620,
-                               (u32) &func_ov004_020bd634,
-                               (u32) &func_ov004_020bd658,
-                               (u32) &func_ov004_020bd710,
-                               (u32) &func_ov004_020bd728,
-                               (u32) &func_ov004_020bd730,
+u32 data_ov004_020cdde8[9]  = {(u32) &KeyingColorCurvePlayer_Destruct,
+                               (u32) &KeyingColorCurvePlayer_DeleteDtor,
+                               (u32) &KeyingColorCurvePlayer_GetColor,
+                               (u32) &KeyingColorCurvePlayer_Reset,
+                               (u32) &KeyingColorCurvePlayer_GetFrameCount,
+                               (u32) &KeyingColorCurvePlayer_GetFrame,
+                               (u32) &KeyingColorCurvePlayer_Update,
                                0x00000000,
                                0x00000000};
-u32 data_ov004_020cde0c[19] = {(u32) &func_ov004_020bdb78,
-                               (u32) &func_ov004_020bdb44,
+u32 data_ov004_020cde0c[19] = {(u32) &KeyingColorCurveDataClass_GetName,
+                               (u32) &KeyingColorCurveDataClass_CreateInstance,
                                0x00000000,
                                0x00000000,
-                               (u32) &func_ov004_020ba6c8,
-                               (u32) &func_ov004_020ba6ac,
-                               (u32) &func_ov004_020ba6c0,
-                               (u32) &func_ov004_020ba6a8,
-                               (u32) &func_ov004_020ba6a0,
+                               (u32) &SharedPtrCtrl_BaseDtor,
+                               (u32) &SharedPtrCtrl_BaseDeleteDtor,
+                               (u32) &SharedPtrCtrl_GetZero,
+                               (u32) &SharedPtrCtrl_DisposeNoop,
+                               (u32) &SharedPtrCtrl_GetDeleterNull,
                                0x00000000,
                                0x00000000,
-                               (u32) &func_ov004_020bcb34,
-                               (u32) &func_ov004_020bcb20,
-                               (u32) &func_ov004_020ba6c0,
-                               (u32) &func_ov004_020ba6a8,
-                               (u32) &func_ov004_020ba6a0,
-                               0x00000000,
-                               0x00000000,
-                               0x00000000};
-u32 data_ov004_020cde58[20] = {(u32) &func_ov004_020bdaec,
-                               (u32) &func_ov004_020bdb14,
-                               (u32) &func_ov004_020bd8a4,
-                               (u32) &func_ov004_020ba6a8,
-                               (u32) &func_ov004_020ba6a0,
-                               (u32) &func_ov004_020bd988,
-                               (u32) &func_ov004_020bd8b0,
-                               (u32) &func_ov004_020bd93c,
-                               0x00000000,
-                               0x00000000,
-                               (u32) &func_ov004_020bdad4,
-                               (u32) &func_ov004_020bdad8,
-                               (u32) &func_ov004_020ba6c0,
-                               (u32) &func_ov004_020ba6a8,
-                               (u32) &func_ov004_020ba6a0,
-                               0x00000000,
-                               0x00000000,
+                               (u32) &SharedPtrCtrl_Data_Dtor,
+                               (u32) &SharedPtrCtrl_Data_DeleteDtor,
+                               (u32) &SharedPtrCtrl_GetZero,
+                               (u32) &SharedPtrCtrl_DisposeNoop,
+                               (u32) &SharedPtrCtrl_GetDeleterNull,
                                0x00000000,
                                0x00000000,
                                0x00000000};
-u32 data_ov004_020cdea8[31] = {(u32) &func_ov004_020bdaa8,
-                               (u32) &func_ov004_020bdc04,
-                               (u32) &func_ov004_020ba6c0,
-                               (u32) &func_ov004_020ba6a8,
-                               (u32) &func_ov004_020ba6a0,
-                               (u32) &func_ov004_020bdbb0,
+u32 data_ov004_020cde58[20] = {(u32) &KeyingColorCurveData_Destruct,
+                               (u32) &KeyingColorCurveData_DeleteDtor,
+                               (u32) &KeyingColorCurveData_TouchStatic,
+                               (u32) &SharedPtrCtrl_DisposeNoop,
+                               (u32) &SharedPtrCtrl_GetDeleterNull,
+                               (u32) &KeyingColorCurveData_Load,
+                               (u32) &KeyingColorCurveData_CreatePlayer,
+                               (u32) &KeyingColorCurveData_GetFrameCount,
                                0x00000000,
                                0x00000000,
-                               (u32) &func_ov004_020ba6c8,
-                               (u32) &func_ov004_020ba6ac,
-                               (u32) &func_ov004_020ba6c0,
-                               (u32) &func_ov004_020ba6a8,
-                               (u32) &func_ov004_020ba6a0,
-                               0x00000000,
-                               0x00000000,
-                               0x00000000,
-                               0x00000000,
-                               0x00000000,
+                               (u32) &SharedPtrCtrl_KeyingColorCurve_Dtor,
+                               (u32) &SharedPtrCtrl_KeyingColorCurve_DeleteDtor,
+                               (u32) &SharedPtrCtrl_GetZero,
+                               (u32) &SharedPtrCtrl_DisposeNoop,
+                               (u32) &SharedPtrCtrl_GetDeleterNull,
                                0x00000000,
                                0x00000000,
                                0x00000000,
                                0x00000000,
+                               0x00000000};
+u32 data_ov004_020cdea8[31] = {(u32) &KeyingColorKey_Destruct,
+                               (u32) &KeyingColorKey_DeleteDtor,
+                               (u32) &SharedPtrCtrl_GetZero,
+                               (u32) &SharedPtrCtrl_DisposeNoop,
+                               (u32) &SharedPtrCtrl_GetDeleterNull,
+                               (u32) &KeyingColorKey_Load,
                                0x00000000,
-                               (u32) &func_ov004_020bcb34,
-                               (u32) &func_ov004_020bcb20,
-                               (u32) &func_ov004_020ba6c0,
-                               (u32) &func_ov004_020ba6a8,
-                               (u32) &func_ov004_020ba6a0,
+                               0x00000000,
+                               (u32) &SharedPtrCtrl_BaseDtor,
+                               (u32) &SharedPtrCtrl_BaseDeleteDtor,
+                               (u32) &SharedPtrCtrl_GetZero,
+                               (u32) &SharedPtrCtrl_DisposeNoop,
+                               (u32) &SharedPtrCtrl_GetDeleterNull,
+                               0x00000000,
+                               0x00000000,
+                               0x00000000,
+                               0x00000000,
+                               0x00000000,
+                               0x00000000,
+                               0x00000000,
+                               0x00000000,
+                               0x00000000,
+                               0x00000000,
+                               (u32) &SharedPtrCtrl_Data_Dtor,
+                               (u32) &SharedPtrCtrl_Data_DeleteDtor,
+                               (u32) &SharedPtrCtrl_GetZero,
+                               (u32) &SharedPtrCtrl_DisposeNoop,
+                               (u32) &SharedPtrCtrl_GetDeleterNull,
                                0x00000000,
                                0x00000000,
                                0x00000000};

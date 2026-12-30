@@ -166,7 +166,7 @@ s32 SetObjsY2(void *);
 void SetUnitIconByAreaMap(void *);
 void SetObjActionToNONE(void *);
 void SetConsiderFromData(void *, s32, s32, s32);
-void *func_0200ed38(s32, s32, void *);
+void *OS_AllocFromHeap(s32, s32, void *);
 void changeAnimationObj(void *, s32, s32);
 void SetTexPaletteData(s32, s32, s32, s32);
 void ChgPalletToDarkByHP(void *);
@@ -258,7 +258,7 @@ s32 SetUpOneMapObjByFirstPos(s32 a, Obj *o, Pos *p, s32 d, s32 idx, s32 val) {
     SetObjActionToNONE(o);
     SetConsiderFromData(o, 0, 0, 0);
     o->wb0 = **(s32 **) (((u8 *) o->p10) + 0x10);
-    o->wac = (s32) func_0200ed38(0, -1, (u8 *) 0 + o->wb0 + 0xC);
+    o->wac = (s32) OS_AllocFromHeap(0, -1, (u8 *) 0 + o->wb0 + 0xC);
     changeAnimationObj(o, 0, o->w0.c);
     SetTexPaletteData(((Pat *) o->p14)->w4, o->wc0, ((Pat *) o->p14)->w8, 0);
     if ((u32) (o->w8.q - 5) <= 1) {

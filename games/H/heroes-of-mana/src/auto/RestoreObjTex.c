@@ -12,7 +12,7 @@ extern void GX_BeginLoadTex(void);
 extern void GX_EndLoadTex(void);
 extern void GX_LoadTex(void *, int, int);
 extern void OS_FreeToHeap(int, int, void *);
-extern void *func_0200ed38(int, int, int);
+extern void *OS_AllocFromHeap(int, int, int);
 extern void ReadAnaFileOfsSize(int, void *, int);
 extern void NoAnimeTexToVram(void *);
 extern unsigned char *data_ov000_02051548;
@@ -42,7 +42,7 @@ void RestoreObjTex(void) {
         if (*(void **) (p + 0x10) != 0) {
             unsigned char *t;
             unsigned char *b;
-            *(void **) (p + 0xAC) = func_0200ed38(0, -1, *(int *) (p + 0xB0) + 0xC);
+            *(void **) (p + 0xAC) = OS_AllocFromHeap(0, -1, *(int *) (p + 0xB0) + 0xC);
             t                     = *(unsigned char **) (p + 0x10);
             ReadAnaFileOfsSize(*(int *) (t + 4) +
                                    (*(int *) (*(int *) (t + 0xC) + *(unsigned short *) (p + 0xFC) * 4 + 4) & 0xFFFFFF),

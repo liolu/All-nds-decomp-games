@@ -1,7 +1,7 @@
 /* compiler: 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto */
 
-extern int func_0200fa98();
-extern void func_0200faac(int mask);
+extern int OS_DisableInterrupts();
+extern void OS_RestoreInterrupts(int mask);
 extern int OSi_SystemCallbackInSwitchThread[];
 typedef unsigned int u32;
 extern u32 OS_EnableInterrupts(void);
@@ -13,10 +13,10 @@ extern void OSi_IdleThreadProc(void *arg);
 int OS_SetSwitchThreadCallback(int arg0) {
     int mask;
     int old;
-    mask                                  = func_0200fa98();
+    mask                                  = OS_DisableInterrupts();
     old                                   = OSi_SystemCallbackInSwitchThread[0xc];
     OSi_SystemCallbackInSwitchThread[0xc] = arg0;
-    func_0200faac(mask);
+    OS_RestoreInterrupts(mask);
     return old;
 }
 

@@ -2,7 +2,7 @@
 #include "m2c.h"
 
 /* Uses instructions the compiler never generates: written in assembly. */
-extern void func_0202f280();
+extern void _Z14__ThrowHandlerP12ThrowContext();
 // clang-format off
 asm void __rethrow(void) {
     mov ip, sp
@@ -23,6 +23,6 @@ asm void __rethrow(void) {
     str ip, [sp, #0x4]
     str ip, [sp, #0x8]
     mov r0, sp
-    b func_0202f280
+    b _Z14__ThrowHandlerP12ThrowContext
 }
 // clang-format on

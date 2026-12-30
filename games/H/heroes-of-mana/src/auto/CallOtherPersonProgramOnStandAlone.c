@@ -1,7 +1,7 @@
 /* compiler: 2.0/sp1p5 -profile */
 typedef unsigned int u32;
 typedef unsigned short u16;
-extern void func_ov004_020cb6f8(void);
+extern void AikyoEffect_HideAll(void);
 extern void SiteStockMaskMap(void);
 extern void AllFaceReleaseInMessage(void);
 extern void FadeOutScreen(int);
@@ -9,7 +9,7 @@ extern void ana_InitVRAM(void);
 extern void GXx_SetMasterBrightness_(void *, int);
 extern void TouchWorkClear(void);
 extern void OverLayControl(int, u32 *);
-extern void func_ov004_020cb734(void);
+extern void AikyoEffect_ShowAll(void);
 extern void MakeScreenAfterOverLay(u32 *);
 extern u32 *data_ov000_02051548;
 extern u16 *data_ov000_02051550;
@@ -35,7 +35,7 @@ static inline void G2S_BlendNone(void) {
 
 int CallOtherPersonProgramOnStandAlone(int a, u32 b, u32 c) {
     u32 sp0;
-    func_ov004_020cb6f8();
+    AikyoEffect_HideAll();
     sp0 = (sp0 & ~3) | 7;
     sp0 = (sp0 & ~8) | ((b << 31) >> 28);
     sp0 = (sp0 & ~0x10) | ((c << 31) >> 27);
@@ -59,7 +59,7 @@ int CallOtherPersonProgramOnStandAlone(int a, u32 b, u32 c) {
     data_ov000_02051548[5] &= ~0x100000;
     TouchWorkClear();
     OverLayControl(a, &sp0);
-    func_ov004_020cb734();
+    AikyoEffect_ShowAll();
     if ((sp0 << 26) >> 31) {
         return 0;
     }

@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK func_0200fddc();
+M2C_UNK OS_Terminate();
 
 extern s16 OSi_IsResetOccurred;
 
@@ -9,5 +9,5 @@ void OSi_CommonCallback(s32 arg0, s32 arg1) {
         OSi_IsResetOccurred = 1;
         return;
     }
-    func_0200fddc();
+    OS_Terminate();
 }

@@ -68,7 +68,7 @@ extern u8 *data_0203678c;
 
 s32 CallTrsForLoopVBlank(void);
 u32 _u32_div_f(u32, u32);
-void func_0200fb08(void);
+void OS_WaitVBlankIntr(void);
 M2C_UNK VBlankIntrWait();
 void NNS_SndMain(void);
 
@@ -113,7 +113,7 @@ void VBlankIntrWaitInGame(void) {
             }
         }
         if (data_ov000_02051544.a->f4.b19) {
-            func_0200fb08();
+            OS_WaitVBlankIntr();
         } else {
             VBlankIntrWait();
         }

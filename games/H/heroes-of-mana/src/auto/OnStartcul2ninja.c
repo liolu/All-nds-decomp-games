@@ -26,7 +26,7 @@ typedef struct {
 } G;
 
 extern G *data_ov000_02051548;
-extern void *func_0200ed38(s32, s32, s32);
+extern void *OS_AllocFromHeap(s32, s32, s32);
 extern void MIi_CpuClear16(s32, void *, s32);
 extern void MIi_CpuCopy16(void *, void *, s32);
 extern void SetObjBitMap(u32 *, s32, s32, s32, s32);
@@ -35,7 +35,7 @@ extern void CheckBoxAroundNinja(Box *, Box *, u16);
 extern void CheckOneLineNinja(Box *, Box *, s32);
 extern void OS_FreeToHeap(s32, s32, void *);
 extern void SetWaterCantEnter(u32 *);
-extern void func_0200fddc(void);
+extern void OS_Terminate(void);
 extern s32 changeKiseki2short(u8 *, s32);
 
 void *OnStartcul2ninja(s32 a0, s32 a1, s32 xx, s32 yy, s32 e) {
@@ -86,9 +86,9 @@ void *OnStartcul2ninja(s32 a0, s32 a1, s32 xx, s32 yy, s32 e) {
             return 0;
         }
     }
-    data_ov000_02051548->A = func_0200ed38(0, -1, 0x3000);
-    data_ov000_02051548->B = func_0200ed38(0, -1, 0x3000);
-    path                   = func_0200ed38(0, -1, 0x400);
+    data_ov000_02051548->A = OS_AllocFromHeap(0, -1, 0x3000);
+    data_ov000_02051548->B = OS_AllocFromHeap(0, -1, 0x3000);
+    path                   = OS_AllocFromHeap(0, -1, 0x400);
     MIi_CpuClear16(0, data_ov000_02051548->bm, 0x1900);
     SetObjBitMap(data_ov000_02051548->bm, a0, a1, x, y);
     SetWaterCantEnter(data_ov000_02051548->bm);
@@ -131,7 +131,7 @@ void *OnStartcul2ninja(s32 a0, s32 a1, s32 xx, s32 yy, s32 e) {
                 MIi_CpuCopy16(&tmp, (u8 *) data_ov000_02051548->B + n * 12, 12);
                 n++;
                 if (n >= 0x400) {
-                    func_0200fddc();
+                    OS_Terminate();
                 }
                 break;
             }
@@ -141,7 +141,7 @@ void *OnStartcul2ninja(s32 a0, s32 a1, s32 xx, s32 yy, s32 e) {
                 n++;
                 off += 12;
                 if (n >= 0x400) {
-                    func_0200fddc();
+                    OS_Terminate();
                 }
                 if (ok == 1) {
                     break;
@@ -243,7 +243,7 @@ void *OnStartcul2ninja(s32 a0, s32 a1, s32 xx, s32 yy, s32 e) {
         data_ov000_02051548->B = 0;
     }
     {
-        void *r = func_0200ed38(0, -1, data_ov000_02051548->cnt2 * 2);
+        void *r = OS_AllocFromHeap(0, -1, data_ov000_02051548->cnt2 * 2);
         MIi_CpuCopy16(path, r, data_ov000_02051548->cnt2 * 2);
         if (path != 0) {
             OS_FreeToHeap(0, -1, path);

@@ -15,13 +15,13 @@ typedef struct {
     u16 mac[3];
 } WHWork;
 
-void func_0200fddc(void);
+void OS_Terminate(void);
 void WH_ChangeSysState(s32 state);
 s32 WH_StateInStartScan(void);
 extern WHWork data_ov003_020b6440;
 
 s32 WH_StartScan(void *callback, const u16 *mac, u16 channel) {
-    (void) (data_ov003_020b6440.sysState == 1 || (func_0200fddc(), 0));
+    (void) (data_ov003_020b6440.sysState == 1 || (OS_Terminate(), 0));
     WH_ChangeSysState(2);
     data_ov003_020b6440.callback = callback;
     data_ov003_020b6440.channel  = channel;

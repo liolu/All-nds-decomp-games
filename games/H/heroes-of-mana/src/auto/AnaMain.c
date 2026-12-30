@@ -20,8 +20,8 @@ typedef struct H {
 } H;
 extern G *data_ov000_02051548;
 extern H *data_ov000_0205154c;
-void func_02001ba0(void);
-void func_02001d60(s32, s32);
+void Kuni_LoadInitialNations(void);
+void Scenario_PlaceInitialUnits(s32, s32);
 void ReadUnitLogic(s32);
 void ChangeGamenMode(void);
 void FadeInScreen(s32);
@@ -47,8 +47,8 @@ void ReleaseSenarioScript(void);
 void AnaMain(s32 a) {
     data_ov000_02051548->f25e = 0;
     if (a != 0) {
-        func_02001ba0();
-        func_02001d60(-1, 0);
+        Kuni_LoadInitialNations();
+        Scenario_PlaceInitialUnits(-1, 0);
         data_ov000_02051548->fc8 &= ~2;
         ReadUnitLogic(0);
         ChangeGamenMode();

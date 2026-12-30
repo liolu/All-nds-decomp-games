@@ -2,9 +2,9 @@
 #include "m2c.h"
 extern u8 data_02036744[];
 s32 FS_SeekFile(void *, s32, s32);
-s32 func_0201360c(void *, void *, s32);
-void func_0200fddc(void);
-u8 *func_0200ed38(u32, s32, s32);
+s32 FS_ReadFile(void *, void *, s32);
+void OS_Terminate(void);
+u8 *OS_AllocFromHeap(u32, s32, s32);
 void OS_FreeToHeap(u32, s32, void *);
 u8 *ReadOneString(u8 *base, s32 idx, s32 *outSize) {
     s32 size;
@@ -12,11 +12,11 @@ u8 *ReadOneString(u8 *base, s32 idx, s32 *outSize) {
     u8 *start;
     u8 *hdr;
     if (FS_SeekFile(data_02036744, (s32) (base + 0xc + idx * 3), 0) == 0) {
-        func_0200fddc();
+        OS_Terminate();
     }
-    hdr = func_0200ed38(0, -1, 6);
-    if (func_0201360c(data_02036744, hdr, 6) == 0) {
-        func_0200fddc();
+    hdr = OS_AllocFromHeap(0, -1, 6);
+    if (FS_ReadFile(data_02036744, hdr, 6) == 0) {
+        OS_Terminate();
     }
     start = base + (hdr[0] | (hdr[1] << 8) | (hdr[2] << 16));
     size  = (base + (hdr[3] | (hdr[4] << 8) | (hdr[5] << 16))) - start;
@@ -26,13 +26,13 @@ u8 *ReadOneString(u8 *base, s32 idx, s32 *outSize) {
     if (size == 0) {
         size = 6;
     }
-    buf      = func_0200ed38(0, -1, size);
+    buf      = OS_AllocFromHeap(0, -1, size);
     *outSize = size;
     if (FS_SeekFile(data_02036744, (s32) start, 0) == 0) {
-        func_0200fddc();
+        OS_Terminate();
     }
-    if (func_0201360c(data_02036744, buf, size) == 0) {
-        func_0200fddc();
+    if (FS_ReadFile(data_02036744, buf, size) == 0) {
+        OS_Terminate();
     }
     return buf;
 }

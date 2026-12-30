@@ -5,10 +5,10 @@ typedef struct {
     u32 b;
 } PmData;
 extern PmData data_0203a66c;
-s32 func_020158f4(void);
+s32 PMi_Lock(void);
 void PMi_SendPxiData(u32 d);
 u32 PM_SendUtilityCommandAsync(u32 p1, u32 p2, u32 p3) {
-    if (func_020158f4() == 0) {
+    if (PMi_Lock() == 0) {
         return 1;
     }
     data_0203a66c.a = p2;

@@ -9,8 +9,8 @@ extern void MIi_CpuClear32(u32 data, void *dest, u32 size);
 extern void G3X_InitTable(void);
 extern void MI_DmaFill32Async(u32 dmaNo, void *dest, u32 data, u32 size, void (*callback)(void *), void *arg);
 
-/* func_02004d84 from projets/blue-dragon-awakened-shadow/src/donor/func_02004d84.c (same code in another game of this
- * workspace), reused by tools/donor_match.py */
+/* NNS_SndCaptureCreateThread from projets/blue-dragon-awakened-shadow/src/donor/NNS_SndCaptureCreateThread.c (same code in
+ * another game of this workspace), reused by tools/donor_match.py */
 void G3X_InitTable(void) {
     s32 i;
 

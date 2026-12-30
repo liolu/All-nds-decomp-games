@@ -1,7 +1,7 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-u32 func_0200273c(void *, M2C_UNK);                 /* extern */
+u32 Units_RecalcEquipStats(void *, M2C_UNK);                 /* extern */
 extern void *data_0203673c;
 extern void *data_ov000_02051548;
 extern M2C_UNK data_ov003_020acf7c;
@@ -44,7 +44,7 @@ void CarisumaUnitParamUpDownByEquip(void) {
         if (var_r5->active && ((((Sys *) data_0203673c)->cnt > var_r5->no) || (var_r5->no == 0x3C))) {
             p = (P4 *) ((u8 *) var_r5 + 4);
             if (p->id == ((D4 *) ((u8 *) data_ov000_02051548 + 0x14))->f) {
-                func_0200273c(var_r5, 1);
+                Units_RecalcEquipStats(var_r5, 1);
             }
         }
         var_r4 += 1;

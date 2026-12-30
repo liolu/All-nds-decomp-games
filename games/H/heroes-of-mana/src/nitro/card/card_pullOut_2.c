@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK func_0200fddc();
+M2C_UNK OS_Terminate();
 
 M2C_UNK CARD_TerminateForPulledOut();
 
@@ -24,5 +24,5 @@ void CARDi_PulledOutCallback(s32 arg0, s32 arg1) {
         CARD_TerminateForPulledOut();
         return;
     }
-    func_0200fddc();
+    OS_Terminate();
 }

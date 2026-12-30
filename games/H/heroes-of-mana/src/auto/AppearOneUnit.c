@@ -144,18 +144,18 @@ extern G *data_0203673c;
 extern GW *data_ov000_02051548;
 extern Obj data_ov003_020b0cf0[];
 
-s32 func_02002414(s32);
-s32 func_02002474(s32, s32, s32);
-s32 func_02002650(void *, s32);
-s32 func_020023cc(s32, s32);
+s32 Units_FindByTagId(s32);
+s32 Units_CreateUnit(s32, s32, s32);
+s32 Kuni_AddUnitToRoster(void *, s32);
+s32 Kuni_FindUnitSlot(s32, s32);
 void ChangeKuniNoForUnit(s32, s32);
-void func_0200273c(Unit *, s32);
+void Units_RecalcEquipStats(Unit *, s32);
 s32 GetEmptyObjWork(void);
 s32 SetUpOneFlyShip(s32, Obj *, FlyPrm *, s32);
 void *SetHikusenMdl(s32);
 void *SetHikusenChainMdl(void);
 void *SetHikusenAnchorMdl(s32);
-void func_0200fddc(void);
+void OS_Terminate(void);
 s32 CheckHookUnderShip(Obj *);
 s32 SetUpOneObjByFirstPosByCntUnit(s32, Obj *, ObjPrm *, s32, s32);
 s32 SetUpOneMapObjByFirstPos(s32, Obj *, ObjPrm *, s32, s32, s32);
@@ -169,17 +169,17 @@ s32 AppearOneUnit(Info *info, s32 charno) {
     Obj *obj;
     u8 v;
 
-    id = func_02002414(charno);
+    id = Units_FindByTagId(charno);
     if (id == -1) {
         if ((info->type < data_0203673c->count || info->type == 0x3c) && info->kuni == 0 &&
             (u32) (data_ov000_02051548->d0.f6 - 1) <= 1) {
             return 0;
         }
-        id = func_02002474(info->type, charno, info->kuni);
+        id = Units_CreateUnit(info->type, charno, info->kuni);
         if (id == 0xffff) {
             return 0;
         }
-        if (info->kuni < 4 && func_02002650(data_0203673c->arr28 + info->kuni * 0x2d0, id) == -1) {
+        if (info->kuni < 4 && Kuni_AddUnitToRoster(data_0203673c->arr28 + info->kuni * 0x2d0, id) == -1) {
             return 0;
         }
     } else {
@@ -217,7 +217,7 @@ s32 AppearOneUnit(Info *info, s32 charno) {
         if (info->f22 != 0) {
             data_0203673c->units[id].s16 = info->f22;
         }
-        func_0200273c(&data_0203673c->units[id], 1);
+        Units_RecalcEquipStats(&data_0203673c->units[id], 1);
     }
     n = GetEmptyObjWork();
     if (n == -1) {
@@ -239,7 +239,7 @@ s32 AppearOneUnit(Info *info, s32 charno) {
         obj->a0 = SetHikusenChainMdl();
         obj->a4 = SetHikusenAnchorMdl(0);
         if (obj->ac == 0 || obj->a0 == 0 || obj->a4 == 0) {
-            func_0200fddc();
+            OS_Terminate();
         }
         if (CheckHookUnderShip(obj) == 1 && obj->h14 != 2) {
             obj->aa = 0x5a;
@@ -269,7 +269,7 @@ s32 AppearOneUnit(Info *info, s32 charno) {
                 op.a   = info->d;
                 op.b   = info->e;
                 op.b12 = 0;
-                if (SetUpOneObjByFirstPosByCntUnit(n, obj, &op, 0, func_020023cc(info->kuni, id)) == 0) {
+                if (SetUpOneObjByFirstPosByCntUnit(n, obj, &op, 0, Kuni_FindUnitSlot(info->kuni, id)) == 0) {
                     return 0;
                 }
                 break;

@@ -2,7 +2,7 @@
 
 M2C_UNK PMi_WaitBusy();
 
-s32 func_02015c18(M2C_UNK, M2C_UNK, M2C_UNK *, s32 *);
+s32 PMi_ReadRegisterAsync(M2C_UNK, M2C_UNK, M2C_UNK *, s32 *);
 
 extern M2C_UNK PMi_DummyCallback;
 
@@ -10,7 +10,7 @@ s32 PMi_ReadRegister(M2C_UNK arg0, M2C_UNK arg1) {
     s32 sp0;
     s32 temp_r0;
 
-    temp_r0 = func_02015c18(arg0, arg1, &PMi_DummyCallback, &sp0);
+    temp_r0 = PMi_ReadRegisterAsync(arg0, arg1, &PMi_DummyCallback, &sp0);
     if (temp_r0 != 0) {
         return temp_r0;
     }

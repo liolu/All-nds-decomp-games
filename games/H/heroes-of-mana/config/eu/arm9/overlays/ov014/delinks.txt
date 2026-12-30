@@ -3,35 +3,35 @@
     .ctor       start:0x020d3618 end:0x020d3618 kind:rodata align:4
     .bss        start:0x020d3620 end:0x020d3620 kind:bss align:32
 
-src/auto/func_ov014_020d0160.c:
+src/auto/Scenario9_RestartTimerIfFlag48.c:
     complete
     .text       start:0x020d0160 end:0x020d018c
 
-src/auto/func_ov014_020d08bc.c:
+src/auto/Scenario9_RemoveEquippedItemF4.c:
     complete
     .text       start:0x020d08bc end:0x020d08e8
 
-src/auto/func_ov014_020d018c.c:
+src/auto/Scenario9_UnlockMemoEntries.c:
     complete
     .text       start:0x020d018c end:0x020d01c8
 
-src/auto/func_ov014_020d082c.c:
+src/auto/Scenario9_SetLevelFields6CTo78.c:
     complete
     .text       start:0x020d082c end:0x020d08bc
 
-src/auto/func_ov014_020d01c8.c:
+src/auto/Scenario9_SetupLevelSettings.c:
     complete
     .text       start:0x020d01c8 end:0x020d0748
 
-src/auto/func_ov014_020d0748.c:
+src/auto/Scenario9_GetEventDelayByLevel.c:
     complete
     .text       start:0x020d0748 end:0x020d0794
 
-src/auto/func_ov014_020d0794.c:
+src/auto/Scenario9_GetLevelParam98.c:
     complete
     .text       start:0x020d0794 end:0x020d07e0
 
-src/auto/func_ov014_020d07e0.c:
+src/auto/Scenario9_GetLevelParam9C.c:
     complete
     .text       start:0x020d07e0 end:0x020d082c
 
@@ -43,6 +43,6 @@ src/data/ov014_rodata_020d35fc.c:
     complete
     .rodata     start:0x020d35fc end:0x020d3618
 
-src/auto/func_ov014_020d08e8.c:
+src/auto/Scenario9_Main.c:
     complete
     .text       start:0x020d08e8 end:0x020d35e0

@@ -1,7 +1,7 @@
 /* compiler: 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto */
 
-extern int func_0200fa98(void);
-extern void func_0200faac(int state);
+extern int OS_DisableInterrupts(void);
+extern void OS_RestoreInterrupts(int state);
 extern void MI_CpuFill8(void *dst, int value, int size);
 extern void OS_SleepThread(void *queue);
 extern void OS_ExitThread(void);
@@ -21,16 +21,16 @@ void CTRDGi_TaskThread(char *ctx) {
     int enabled;
     for (;;) {
         MI_CpuFill8(&job, 0, 0x24);
-        enabled = func_0200fa98();
+        enabled = OS_DisableInterrupts();
         while (*(char *volatile *) (ctx + 0xc0) == 0) {
             OS_SleepThread(0);
         }
         job = *(Ov_CardJob *) *(char *volatile *) (ctx + 0xc0);
-        func_0200faac(enabled);
+        OS_RestoreInterrupts(enabled);
         if (job.run != 0) {
             job.result = job.run(&job);
         }
-        enabled                              = func_0200fa98();
+        enabled                              = OS_DisableInterrupts();
         done                                 = job.done;
         *((char *) &ctrdgi_task_work + 0x26) = 0;
         if (done != 0) {
@@ -38,7 +38,7 @@ void CTRDGi_TaskThread(char *ctx) {
         }
         if (*(int *) &ctrdgi_task_work != 0) {
             *(char *volatile *) (ctx + 0xc0) = 0;
-            func_0200faac(enabled);
+            OS_RestoreInterrupts(enabled);
         } else {
             OS_ExitThread();
             return;

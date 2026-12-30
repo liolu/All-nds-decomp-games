@@ -10,9 +10,9 @@ typedef struct {
     A *list;
 } G;
 extern G *data_ov000_02051548;
-void *func_0200ed38(u32 a, s32 b, s32 c);
+void *OS_AllocFromHeap(u32 a, s32 b, s32 c);
 void AddFlyArm(s32 a, s32 b) {
-    A *n = func_0200ed38(0, -1, 12);
+    A *n = OS_AllocFromHeap(0, -1, 12);
     A **pp;
     A *cur;
     G *g;

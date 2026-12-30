@@ -76,7 +76,7 @@ typedef struct {
 } RTCWork;
 extern RTCWork RTCi_Bss;
 s32 RtcBCD2HEX(u32);
-s32 func_02016d88(RTCDate *);
+s32 RTC_GetDayOfWeek(RTCDate *);
 s32 RTCi_WriteRawStatus2Async(void);
 
 void RtcCommonCallback(s32 tag, u32 data, s32 err) {
@@ -115,7 +115,7 @@ void RtcCommonCallback(s32 tag, u32 data, s32 err) {
                 pDate->year    = RtcBCD2HEX(((RTCRawData *) 0x027FFDE8)->t.date.year);
                 pDate->month   = RtcBCD2HEX(((RTCRawData *) 0x027FFDE8)->t.date.month);
                 pDate->day     = RtcBCD2HEX(((RTCRawData *) 0x027FFDE8)->t.date.day);
-                pDate->week    = func_02016d88(pDate);
+                pDate->week    = RTC_GetDayOfWeek(pDate);
                 break;
             }
             case 1: {
@@ -131,7 +131,7 @@ void RtcCommonCallback(s32 tag, u32 data, s32 err) {
                 pDate->year   = RtcBCD2HEX(*(u32 *) 0x027FFDE8 & 0xFF);
                 pDate->month  = RtcBCD2HEX(((RTCRawData *) 0x027FFDE8)->t.date.month);
                 pDate->day    = RtcBCD2HEX(((RTCRawData *) 0x027FFDE8)->t.date.day);
-                pDate->week   = func_02016d88(pDate);
+                pDate->week   = RTC_GetDayOfWeek(pDate);
                 pTime         = (RTCTime *) RTCi_Bss.buffer2;
                 pTime->hour   = RtcBCD2HEX(((RTCRawData *) 0x027FFDE8)->t.time.hour);
                 pTime->minute = RtcBCD2HEX(((RTCRawData *) 0x027FFDE8)->t.time.minute);

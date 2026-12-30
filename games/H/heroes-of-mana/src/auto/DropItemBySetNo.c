@@ -4,7 +4,7 @@
 extern s32 ReadAnaFile(s32, s32 *, s32 *);
 extern void DropItemBySetNoOne(s32, s32);
 extern void OS_FreeToHeap(s32, s32, s32);
-extern void func_0200fddc(void);
+extern void OS_Terminate(void);
 
 void DropItemBySetNo(s32 setno) {
     struct {
@@ -24,6 +24,6 @@ void DropItemBySetNo(s32 setno) {
             OS_FreeToHeap(0, -1, r);
         }
     } else {
-        func_0200fddc();
+        OS_Terminate();
     }
 }

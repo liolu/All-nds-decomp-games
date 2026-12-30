@@ -52,8 +52,8 @@ typedef struct OSThread {
     s32 error;
 } OSThread;
 extern void OS_SleepThread(OSThreadQueue *queue);
-extern u32 func_0200fa98(void);
-extern u32 func_0200faac(u32 irq_flag);
+extern u32 OS_DisableInterrupts(void);
+extern u32 OS_RestoreInterrupts(u32 irq_flag);
 typedef struct UnkCardCmd {
     u32 unk_00;
     u32 unk_04;
@@ -110,10 +110,10 @@ extern BOOL CARDi_WaitAsync(void);
 #pragma opt_rotateloops off
 BOOL CARDi_WaitAsync(void) {
     UnkCardCommon *const p = &cardi_common;
-    u32 prevIRQState       = func_0200fa98();
+    u32 prevIRQState       = OS_DisableInterrupts();
     while (p->unk_114 & 4) {
         OS_SleepThread(&p->unk_10c);
     }
-    func_0200faac(prevIRQState);
+    OS_RestoreInterrupts(prevIRQState);
     return p->unk_000->unk_00 == 0;
 }

@@ -1,47 +1,47 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-extern u8 func_ov004_020ba6a0[];
-extern u8 func_ov004_020ba6a8[];
-extern u8 func_ov004_020ba6ac[];
-extern u8 func_ov004_020ba6c0[];
-extern u8 func_ov004_020ba6c8[];
-extern u8 func_ov004_020bcb20[];
-extern u8 func_ov004_020bcb34[];
-extern u8 func_ov004_020bf9dc[];
-extern u8 func_ov004_020bff74[];
-extern u8 func_ov004_020bffc0[];
-extern u8 func_ov004_020c001c[];
-extern u8 func_ov004_020c0030[];
-extern u8 func_ov004_020c0034[];
-extern u8 func_ov004_020c0048[];
-extern u8 func_ov004_020c008c[];
+extern u8 SharedPtrCtrl_GetDeleterNull[];
+extern u8 SharedPtrCtrl_DisposeNoop[];
+extern u8 SharedPtrCtrl_BaseDeleteDtor[];
+extern u8 SharedPtrCtrl_GetZero[];
+extern u8 SharedPtrCtrl_BaseDtor[];
+extern u8 SharedPtrCtrl_Data_DeleteDtor[];
+extern u8 SharedPtrCtrl_Data_Dtor[];
+extern u8 SharedPtr_SerialBlob_Dtor[];
+extern u8 NceAnimData_TouchStatic[];
+extern u8 NceAnimData_Load[];
+extern u8 NceAnimData_DeleteDtor[];
+extern u8 NceAnimData_Destruct[];
+extern u8 SerialBlob_DeleteDtor[];
+extern u8 NceAnimDataClass_CreateInstance[];
+extern u8 NceAnimDataClass_GetName[];
 
-u32 data_ov004_020ce41c[4]  = {(u32) &func_ov004_020bf9dc, (u32) &func_ov004_020c0034, 0x00000000, 0x00000000};
-u32 data_ov004_020ce42c[11] = {(u32) &func_ov004_020c008c,
-                               (u32) &func_ov004_020c0048,
+u32 data_ov004_020ce41c[4]  = {(u32) &SharedPtr_SerialBlob_Dtor, (u32) &SerialBlob_DeleteDtor, 0x00000000, 0x00000000};
+u32 data_ov004_020ce42c[11] = {(u32) &NceAnimDataClass_GetName,
+                               (u32) &NceAnimDataClass_CreateInstance,
                                0x00000000,
                                0x00000000,
-                               (u32) &func_ov004_020ba6c8,
-                               (u32) &func_ov004_020ba6ac,
-                               (u32) &func_ov004_020ba6c0,
-                               (u32) &func_ov004_020ba6a8,
-                               (u32) &func_ov004_020ba6a0,
+                               (u32) &SharedPtrCtrl_BaseDtor,
+                               (u32) &SharedPtrCtrl_BaseDeleteDtor,
+                               (u32) &SharedPtrCtrl_GetZero,
+                               (u32) &SharedPtrCtrl_DisposeNoop,
+                               (u32) &SharedPtrCtrl_GetDeleterNull,
                                0x00000000,
                                0x00000000};
-u32 data_ov004_020ce458[16] = {(u32) &func_ov004_020c0030,
-                               (u32) &func_ov004_020c001c,
-                               (u32) &func_ov004_020bff74,
-                               (u32) &func_ov004_020ba6a8,
-                               (u32) &func_ov004_020ba6a0,
-                               (u32) &func_ov004_020bffc0,
+u32 data_ov004_020ce458[16] = {(u32) &NceAnimData_Destruct,
+                               (u32) &NceAnimData_DeleteDtor,
+                               (u32) &NceAnimData_TouchStatic,
+                               (u32) &SharedPtrCtrl_DisposeNoop,
+                               (u32) &SharedPtrCtrl_GetDeleterNull,
+                               (u32) &NceAnimData_Load,
                                0x00000000,
                                0x00000000,
-                               (u32) &func_ov004_020bcb34,
-                               (u32) &func_ov004_020bcb20,
-                               (u32) &func_ov004_020ba6c0,
-                               (u32) &func_ov004_020ba6a8,
-                               (u32) &func_ov004_020ba6a0,
+                               (u32) &SharedPtrCtrl_Data_Dtor,
+                               (u32) &SharedPtrCtrl_Data_DeleteDtor,
+                               (u32) &SharedPtrCtrl_GetZero,
+                               (u32) &SharedPtrCtrl_DisposeNoop,
+                               (u32) &SharedPtrCtrl_GetDeleterNull,
                                0x00000000,
                                0x00000000,
                                0x00000000};

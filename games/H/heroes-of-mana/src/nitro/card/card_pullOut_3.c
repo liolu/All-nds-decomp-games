@@ -3,7 +3,7 @@
 extern s32 CARDi_IsPulledOutFlag;
 M2C_UNK OS_SpinWait(s32);
 
-M2C_UNK func_0200fddc();
+M2C_UNK OS_Terminate();
 
 s32 PM_ForceToPowerOff();
 
@@ -33,5 +33,5 @@ void CARD_TerminateForPulledOut(void) {
     if (var_r5 != 0) {
         CARDi_SendtoPxi(1, 1);
     }
-    func_0200fddc();
+    OS_Terminate();
 }

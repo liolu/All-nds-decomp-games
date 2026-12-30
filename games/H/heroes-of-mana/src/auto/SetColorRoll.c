@@ -14,13 +14,13 @@ typedef struct {
     void *f10;
 } RollObj;
 
-void *func_0200ed38(M2C_UNK, M2C_UNK, M2C_UNK);     /* extern */
+void *OS_AllocFromHeap(M2C_UNK, M2C_UNK, M2C_UNK);     /* extern */
 extern void *data_ov000_02051548;
 
 void SetColorRoll(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
     RollObj *p;
 
-    p                                              = (RollObj *) func_0200ed38(0, -1, 0x14);
+    p                                              = (RollObj *) OS_AllocFromHeap(0, -1, 0x14);
     p->f0                                          = arg0;
     p->f4                                          = arg1;
     p->lo                                          = arg2;

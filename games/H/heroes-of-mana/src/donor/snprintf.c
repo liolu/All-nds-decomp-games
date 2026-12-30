@@ -5,9 +5,9 @@ typedef unsigned long u32;
 typedef signed char s8;
 typedef signed long s32;
 extern s32 snprintf(s8 *buffer, s32 bufsz, const s8 *format, ...);
-extern s32 func_020236ac(s8 *buffer, s32 bufsz, const s8 *format, void *args);
+extern s32 vsnprintf(s8 *buffer, s32 bufsz, const s8 *format, void *args);
 s32 snprintf(s8 *buffer, s32 bufsz, const s8 *format, ...) {
     void *args = (void *) ((u32 *) ((u32) &format & ~0x3) + 1);
-    return func_020236ac(buffer, bufsz, format, args);
+    return vsnprintf(buffer, bufsz, format, args);
 }
-s32 func_020236ac(s8 *buffer, s32 bufsz, const s8 *format, void *args);
+s32 vsnprintf(s8 *buffer, s32 bufsz, const s8 *format, void *args);

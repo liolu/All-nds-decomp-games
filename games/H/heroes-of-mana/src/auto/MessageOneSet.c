@@ -3,7 +3,7 @@
 
 void MIi_CpuClear16(s32, void *, s32);
 void OS_FreeToHeap(s32, s32, void *);
-void *func_0200ed38(s32, s32, s32);
+void *OS_AllocFromHeap(s32, s32, s32);
 
 typedef struct {
     u32 pad0 : 3;
@@ -41,7 +41,7 @@ void MessageOneSet(void *a, void *b, s32 c, s32 idx) {
     data_ov000_02051550->h342                                 = 0;
     data_ov000_02051550->h33E                                 = 0;
     data_ov000_02051550->h340                                 = data_ov000_02051550->h33E;
-    *(void **) ((u8 *) data_ov000_02051550 + off + 0xB8)      = func_0200ed38(0, -1, 0x900);
+    *(void **) ((u8 *) data_ov000_02051550 + off + 0xB8)      = OS_AllocFromHeap(0, -1, 0x900);
     MIi_CpuClear16(0, *(void **) ((u8 *) data_ov000_02051550 + off + 0xB8), 0x900);
     *(u8 **) ((u8 *) data_ov000_02051550 + data_ov000_02051550->h342 * 16 + 0x34C) = (u8 *) data_ov000_02051550 + 0x22C;
     p = (u8 *) data_ov000_02051550 + data_ov000_02051550->h342 * 16;

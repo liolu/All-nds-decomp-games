@@ -3,8 +3,8 @@
  * by tools/donor_match.py */
 typedef unsigned int u32;
 typedef int s32;
-extern u32 func_0200fa98(void);
-extern u32 func_0200faac(u32 irq_flag);
+extern u32 OS_DisableInterrupts(void);
+extern u32 OS_RestoreInterrupts(u32 irq_flag);
 typedef struct OSContext {
     u32 cpsr;
     u32 r[13];
@@ -64,7 +64,7 @@ extern void OSi_RescheduleThread(void);
 OSThread *OSi_RemoveLinkFromQueue(OSThreadQueue *queue);
 void OSi_RescheduleThread(void);
 void OS_WakeupThread(OSThreadQueue *queue) {
-    u32 prev = func_0200fa98();
+    u32 prev = OS_DisableInterrupts();
 
     if (queue->head != 0) {
         while (queue->head != 0) {
@@ -80,5 +80,5 @@ void OS_WakeupThread(OSThreadQueue *queue) {
         OSi_RescheduleThread();
     }
 
-    func_0200faac(prev);
+    OS_RestoreInterrupts(prev);
 }

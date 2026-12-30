@@ -54,7 +54,7 @@ typedef struct {
 } BeaconState;
 extern BeaconState sUnlockFunc;
 extern u8 bsendBuff[];
-extern u16 func_0201d0d8(void *buf, u32 len);
+extern u16 MBi_calc_cksum(void *buf, u32 len);
 extern void MBi_InitSendVolatBeacon(void);
 extern int WM_SetGameInfo(void *callback, void *buf, u16 size, u16 a, u32 b, u8 c);
 extern void MBi_SendVolatBeacon(u16 a, u32 b, u32 c);
@@ -100,7 +100,7 @@ void MBi_SendVolatBeacon(u16 a, u32 b, u32 c) {
         bsendBuff[0x10 + n * 0x16] &= ~0xf0;
     }
     sUnlockFunc.sum = 0;
-    sUnlockFunc.sum = func_0201d0d8(bsendBuff + 8, 0x68);
+    sUnlockFunc.sum = MBi_calc_cksum(bsendBuff + 8, 0x68);
     if (sUnlockFunc.gameInfo->f4b0 == sUnlockFunc.gameInfo->f35a) {
         sUnlockFunc.state = 1;
     }

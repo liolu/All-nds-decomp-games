@@ -40,9 +40,9 @@ extern u16 data_020360d0[];
 extern u16 data_020360dc[];
 extern u16 data_020360e4[];
 
-void func_0202b0ec(const DecimalFormat *format, double x, Decimal *decimal); /* __num2dec */
-double func_02029ea8(double x);                                             /* fabs */
-u16 *func_02028ca4(u16 *dst, const u16 *src);                               /* wcscpy */
-u16 *func_02027284(long num, u16 *buf, Format f);                           /* long2str__wide */
+void __num2dec(const DecimalFormat *format, double x, Decimal *decimal); /* __num2dec */
+double fabs(double x);                                             /* fabs */
+u16 *wcscpy(u16 *dst, const u16 *src);                               /* wcscpy */
+u16 *long2str__wide(long num, u16 *buf, Format f);                           /* long2str__wide */
 
 #endif

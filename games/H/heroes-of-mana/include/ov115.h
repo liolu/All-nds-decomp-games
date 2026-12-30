@@ -4,7 +4,7 @@
 
 #include "m2c.h"
 
-/* from func_ov115_020e3700 */
+/* from Option_DrawAnimCell */
 typedef struct Ov115Rng {
     u16 start;
     u16 count;

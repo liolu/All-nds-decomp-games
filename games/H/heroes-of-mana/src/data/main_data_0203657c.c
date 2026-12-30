@@ -2,7 +2,7 @@
 #include "m2c.h"
 
 extern u8 data_02036558[];
-extern u8 func_0202f894[];
-extern u8 func_0202f8a8[];
+extern u8 MSL_ExceptionDtorB[];
+extern u8 MSL_ExceptionDeletingDtorB[];
 
-u32 data_0203657c[4] = {(u32) &func_0202f894, (u32) &func_0202f8a8, 0x00000000, (u32) &data_02036558};
+u32 data_0203657c[4] = {(u32) &MSL_ExceptionDtorB, (u32) &MSL_ExceptionDeletingDtorB, 0x00000000, (u32) &data_02036558};

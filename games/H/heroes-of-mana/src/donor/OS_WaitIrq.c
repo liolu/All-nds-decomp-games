@@ -6,20 +6,20 @@ typedef long s32;
 typedef unsigned long u32;
 extern char SDK_AUTOLOAD_DTCM_START[];
 extern u8 OSi_IrqThreadQueue[];
-extern s32 func_0200fa98(void);
-extern void func_0200faac(s32 state);
+extern s32 OS_DisableInterrupts(void);
+extern void OS_RestoreInterrupts(s32 state);
 extern void OS_SleepThread(void *queue);
 void OS_WaitIrq(s32 clear, u32 mask) {
     s32 state;
     u32 *flags;
     u8 *base;
 
-    state = func_0200fa98();
+    state = OS_DisableInterrupts();
     if (clear != 0) {
         base = SDK_AUTOLOAD_DTCM_START;
         *(u32 *) (base + 0x3ff8) &= ~mask;
     }
-    func_0200faac(state);
+    OS_RestoreInterrupts(state);
     base = SDK_AUTOLOAD_DTCM_START;
     if ((mask & *(u32 *) (base + 0x3ff8)) == 0) {
         flags = (u32 *) (base + 0x3ff8);

@@ -170,7 +170,7 @@ void SetUseWaza(Obj *, s32, s32);
 void changeAnimationObj(Obj *, s32, s32);
 void objSetDistance(Obj *, s32, s32);
 void releaseUnitIconWorkOne(Obj *);
-void func_02002304(s32, s32);
+void Units_RemoveUnit(s32, s32);
 void checkUnitKazuInShip(s32);
 
 extern Obj data_ov003_020b0cf0[];
@@ -351,7 +351,7 @@ void ObjSet(s32 charno, s32 cmd, s32 p1, s32 p2) {
                             if (data_ov000_02051548->b29 && !data_ov000_02051548->b28) {
                                 un->f25 = 15;
                             }
-                            func_02002304(o->kuni, o->unitno);
+                            Units_RemoveUnit(o->kuni, o->unitno);
                             checkUnitKazuInShip(o->kuni);
                         }
                     } else {

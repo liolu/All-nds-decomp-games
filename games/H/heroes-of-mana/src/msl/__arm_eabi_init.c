@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-M2C_UNK func_0202ddf0();
+M2C_UNK MSL_SemihostingExit();
 
 void _ExitProcess(void) {
-    func_0202ddf0();
+    MSL_SemihostingExit();
 }

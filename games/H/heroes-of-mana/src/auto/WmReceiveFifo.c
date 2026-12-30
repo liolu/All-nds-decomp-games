@@ -2,9 +2,9 @@
 
 extern void DC_InvalidateRange(void *addr, u32 size);
 extern void DC_StoreRange(void *addr, u32 size);
-extern void func_02018b20(void);
-extern s32 func_02018490(void);
-extern void func_0200fddc(void);
+extern void WmClearFifoRecvFlag(void);
+extern s32 WM_Finish(void);
+extern void OS_Terminate(void);
 extern void MI_CpuFill8(void *dst, u8 value, u32 size);
 extern void MI_CpuCopy8(const void *src, void *dst, u32 size);
 extern void MIi_CpuCopy16(const void *src, void *dst, u32 size);
@@ -120,7 +120,7 @@ void WmReceiveFifo(void *chan, void *buf, s32 flag) {
     if (msg->type >= 0x2c) {
         if (msg->type == 0x80) {
             if (msg->field02 == 0x13) {
-                func_0200fddc();
+                OS_Terminate();
             }
             if (wm->indCallback) {
                 wm->indCallback(buf);
@@ -146,7 +146,7 @@ void WmReceiveFifo(void *chan, void *buf, s32 flag) {
         }
         if (msg->type == 2 && msg->field02 == 0) {
             WMCallbackFunc cb = wm->callbackTable[msg->type];
-            func_02018490();
+            WM_Finish();
             if (cb) {
                 cb(buf);
             }
@@ -217,7 +217,7 @@ void WmReceiveFifo(void *chan, void *buf, s32 flag) {
     }
 
     DC_InvalidateRange(wm->fifo7to9, 0x100);
-    func_02018b20();
+    WmClearFifoRecvFlag();
     if (buf != wm->fifo7to9) {
         msg->type |= 0x8000;
         DC_StoreRange(buf, 0x100);

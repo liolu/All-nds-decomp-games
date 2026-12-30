@@ -52,15 +52,15 @@ extern char data_ov123_020dd3f8[4]; /* "VER": matching version */
 extern char data_ov123_020dd3fc[4]; /* "FME": number of entries */
 extern char data_ov123_020dd400[4]; /* "MDF": distant friend */
 
-OSTick func_0200f510(void);                                    /* OS_GetTick */
-u32 func_02026aec(const char *s, char **end, int base);        /* strtoul */
-DWCMatchControl *func_ov123_0209d368(void);                    /* DWCi_GetMatchCnt */
-void *func_ov123_0209bd34(void);                               /* DWCi_GetUserData */
-int func_ov123_020943cc(const void *userdata, const DWCAccFriendData *frienddata); /* DWC_GetGsProfileId */
-BOOL func_ov123_02094604(const DWCAccFriendData *frienddata);  /* DWCi_Acc_IsValidFriendData */
-int func_ov123_0207b7fc(void **connection, int profile, int *index);         /* gpGetBuddyIndex */
-int func_ov123_0207b87c(void **connection, int index, GPBuddyStatus *status); /* gpGetBuddyStatus */
-int func_ov123_02099ebc(const char *key, char *value, const char *string, char separator); /* DWC_GetCommonValueString */
-int func_ov123_020a02f4(int profileID, BOOL delay);            /* DWCi_SendResvCommand */
+OSTick OS_GetTick(void);                                    /* OS_GetTick */
+u32 strtoul(const char *s, char **end, int base);        /* strtoul */
+DWCMatchControl *DWCi_GetMatchWork(void);                    /* DWCi_GetMatchCnt */
+void *DWCi_GetUserData(void);                               /* DWCi_GetUserData */
+int DWC_GetGsProfileId(const void *userdata, const DWCAccFriendData *frienddata); /* DWC_GetGsProfileId */
+BOOL DWCi_Acc_IsValidFriendData(const DWCAccFriendData *frienddata);  /* DWCi_Acc_IsValidFriendData */
+int gpGetBuddyIndex(void **connection, int profile, int *index);         /* gpGetBuddyIndex */
+int gpGetBuddyStatus(void **connection, int index, GPBuddyStatus *status); /* gpGetBuddyStatus */
+int DWC_GetCommonValueString(const char *key, char *value, const char *string, char separator); /* DWC_GetCommonValueString */
+int DWCi_SendReservationRequest(int profileID, BOOL delay); /* DWCi_SendResvCommand */
 
 #endif

@@ -10,7 +10,7 @@ typedef struct Effect {
 
 extern u8 *data_ov000_02051548;
 void OS_FreeToHeap(u32, s32, void *);
-void func_ov004_020cb340(s32);
+void AikyoEffect_Stop(s32);
 
 void StopAllAikyoEffect(void) {
     Effect *e;
@@ -22,7 +22,7 @@ void StopAllAikyoEffect(void) {
     while (e != NULL) {
         if (e->active != 0) {
             next = e->next;
-            func_ov004_020cb340(e->active);
+            AikyoEffect_Stop(e->active);
             *link = next;
         } else {
             if (e->buf != NULL) {

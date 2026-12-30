@@ -19,7 +19,7 @@ typedef struct {
 extern u32 SDK_AUTOLOAD_DTCM_START;
 extern AlarmList OSi_UseAlarm;
 extern u32 OS_DisableIrqMask(u32);
-extern u64 func_0200f510(void);
+extern u64 OS_GetTick(void);
 extern void OSi_SetTimer(Alarm *);
 extern void OSi_InsertAlarm(Alarm *, u32, u32);
 
@@ -34,7 +34,7 @@ void OSi_ArrangeTimer(void) {
     OS_DisableIrqMask(0x10);
     d = (u8 *) &SDK_AUTOLOAD_DTCM_START;
     *(u32 *) (d + 0x3ff8) |= 0x10;
-    now = func_0200f510();
+    now = OS_GetTick();
     a   = OSi_UseAlarm.head;
     if (a == NULL) {
         return;

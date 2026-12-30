@@ -4,155 +4,155 @@
     .data       start:0x020e8ce0 end:0x020e8d20 kind:data align:32
     .bss        start:0x020e8d20 end:0x020e9a60 kind:bss align:32
 
-src/auto/func_ov115_020e58fc.c:
+src/auto/Option_EnterPage.c:
     complete
     .text       start:0x020e58fc end:0x020e590c
 
-src/auto/func_ov115_020e590c.c:
+src/auto/Option_ReenterPage.c:
     complete
     .text       start:0x020e590c end:0x020e591c
 
-src/auto/func_ov115_020e74b0.c:
+src/auto/Option_SetSaveWaitCallback.c:
     complete
     .text       start:0x020e74b0 end:0x020e74c0
 
-src/auto/func_ov115_020e4d54.c:
+src/auto/Option_SetTextTileBase0x100.c:
     complete
     .text       start:0x020e4d54 end:0x020e4d68
 
-src/auto/func_ov115_020e2744.c:
+src/auto/Option_StepRandom.c:
     complete
     .text       start:0x020e2744 end:0x020e275c
 
-src/auto/func_ov115_020e27ac.c:
+src/auto/Option_WaitFrames.c:
     complete
     .text       start:0x020e27ac end:0x020e27c4
 
-src/auto/func_ov115_020e6708.c:
+src/auto/Option_MakeTextKeyShort.c:
     complete
     .text       start:0x020e6708 end:0x020e6720
 
-src/auto/func_ov115_020e6740.c:
+src/auto/Option_MakeTextKeyFlat.c:
     complete
     .text       start:0x020e6740 end:0x020e675c
 
-src/auto/func_ov115_020e6720.c:
+src/auto/Option_MakeTextKey.c:
     complete
     .text       start:0x020e6720 end:0x020e6740
 
-src/auto/func_ov115_020e74c0.c:
+src/auto/Option_CallSaveWaitCallback.c:
     complete
     .text       start:0x020e74c0 end:0x020e74e0
 
-src/auto/func_ov115_020e2718.c:
+src/auto/Option_InitRandom.c:
     complete
     .text       start:0x020e2718 end:0x020e2744
 
-src/auto/func_ov115_020e3664.c:
+src/auto/Option_TransferMainOam.c:
     complete
     .text       start:0x020e3664 end:0x020e3690
 
-src/auto/func_ov115_020e3690.c:
+src/auto/Option_TransferSubOam.c:
     complete
     .text       start:0x020e3690 end:0x020e36c0
 
-src/auto/func_ov115_020e78a4.c:
+src/auto/Option_ScanSaveSlots.c:
     complete
     .text       start:0x020e78a4 end:0x020e78d4
 
-src/auto/func_ov115_020e26e4.c:
+src/auto/Option_CheckLidSleep.c:
     complete
     .text       start:0x020e26e4 end:0x020e2718
 
-src/auto/func_ov115_020e7774.c:
+src/auto/Option_UnlockBackup.c:
     complete
     .text       start:0x020e7774 end:0x020e77a8
 
-src/auto/func_ov115_020e3db0.c:
+src/auto/Option_RedrawEventRowNames.c:
     complete
     .text       start:0x020e3db0 end:0x020e3dec
 
-src/auto/func_ov115_020e7530.c:
+src/auto/Option_ChecksumSavePayload.c:
     complete
     .text       start:0x020e7530 end:0x020e756c
 
-src/auto/func_ov115_020e275c.c:
+src/auto/Option_RandomBelow.c:
     complete
     .text       start:0x020e275c end:0x020e27ac
 
-src/auto/func_ov115_020e2868.c:
+src/auto/Option_FadeOut.c:
     complete
     .text       start:0x020e2868 end:0x020e28d0
 
-src/auto/func_ov115_020e3ca0.c:
+src/auto/Option_IsPageTabActive.c:
     complete
     .text       start:0x020e3ca0 end:0x020e3d08
 
-src/auto/func_ov115_020e57e4.c:
+src/auto/Option_DrawSubByPage.c:
     complete
     .text       start:0x020e57e4 end:0x020e5870
 
-src/auto/func_ov115_020e5870.c:
+src/auto/Option_DrawMainByPage.c:
     complete
     .text       start:0x020e5870 end:0x020e58fc
 
-src/auto/func_ov115_020e27c4.c:
+src/auto/Option_FadeIn.c:
     complete
     .text       start:0x020e27c4 end:0x020e2868
 
-src/auto/func_ov115_020e5124.c:
+src/auto/Option_DrawConfigLabels.c:
     complete
     .text       start:0x020e5124 end:0x020e51c8
 
-src/auto/func_ov115_020e492c.c:
+src/auto/Option_DrawPlayTime.c:
     complete
     .text       start:0x020e492c end:0x020e49f4
 
-src/auto/func_ov115_020e188c.c:
+src/auto/Option_ClearVideoMemory.c:
     complete
     .text       start:0x020e188c end:0x020e1958
 
-src/auto/func_ov115_020e28d0.c:
+src/auto/Option_FrameHookStub.c:
     complete
     .text       start:0x020e28d0 end:0x020e28d4
 
-src/auto/func_ov115_020e28d4.c:
+src/auto/Option_RunFrame.c:
     complete
     .text       start:0x020e28d4 end:0x020e2980
 
-src/auto/func_ov115_020e17e0.c:
+src/auto/Option_SetBgPriorities.c:
     complete
     .text       start:0x020e17e0 end:0x020e188c
 
-src/auto/func_ov115_020e675c.c:
+src/auto/Option_DrawMessage.c:
     complete
     .text       start:0x020e675c end:0x020e67c0
 
-src/auto/func_ov115_020e67c0.c:
+src/auto/Option_DrawMessageSprites.c:
     complete
     .text       start:0x020e67c0 end:0x020e6824
 
-src/auto/func_ov115_020e6824.c:
+src/auto/Option_DrawScenarioNameBg.c:
     complete
     .text       start:0x020e6824 end:0x020e6890
 
-src/auto/func_ov115_020e6890.c:
+src/auto/Option_DrawScenarioSummary.c:
     complete
     .text       start:0x020e6890 end:0x020e68fc
 
-src/auto/func_ov115_020e68fc.c:
+src/auto/Option_DrawScenarioNameSprites.c:
     complete
     .text       start:0x020e68fc end:0x020e696c
 
-src/auto/func_ov115_020e696c.c:
+src/auto/Option_DrawObjectiveTextC.c:
     complete
     .text       start:0x020e696c end:0x020e69d0
 
-src/auto/func_ov115_020e69d0.c:
+src/auto/Option_DrawObjectiveTextD.c:
     complete
     .text       start:0x020e69d0 end:0x020e6a34
 
-src/auto/func_ov115_020e6a34.c:
+src/auto/Option_DrawEventNameSprites.c:
     complete
     .text       start:0x020e6a34 end:0x020e6a98
 
@@ -224,55 +224,55 @@ src/data/ov115_rodata_020e84a0.c:
     complete
     .rodata     start:0x020e84a0 end:0x020e8cd8
 
-src/auto/func_ov115_020e53f0.c:
+src/auto/Option_DrawSaveSlotTexts.c:
     complete
     .text       start:0x020e53f0 end:0x020e54ac
 
-src/auto/func_ov115_020e4b50.c:
+src/auto/Option_ClearSubForObjectives.c:
     complete
     .text       start:0x020e4b50 end:0x020e4b98
 
-src/auto/func_ov115_020e4fc0.c:
+src/auto/Option_ClearSubForEvents.c:
     complete
     .text       start:0x020e4fc0 end:0x020e5008
 
-src/auto/func_ov115_020e5008.c:
+src/auto/Option_DrawEventPage.c:
     complete
     .text       start:0x020e5008 end:0x020e50dc
 
-src/auto/func_ov115_020e50dc.c:
+src/auto/Option_ClearSubForConfig.c:
     complete
     .text       start:0x020e50dc end:0x020e5124
 
-src/auto/func_ov115_020e74e0.c:
+src/auto/Option_EncryptSaveData.c:
     complete
     .text       start:0x020e74e0 end:0x020e7530
 
-src/auto/func_ov115_020e216c.c:
+src/auto/Option_InitScrollbarState.c:
     complete
     .text       start:0x020e216c end:0x020e21b4
 
-src/auto/func_ov115_020e24f8.c:
+src/auto/Option_FreeBuffers.c:
     complete
     .text       start:0x020e24f8 end:0x020e2534
 
-src/auto/func_ov115_020e51c8.c:
+src/auto/Option_DrawConfigPage.c:
     complete
     .text       start:0x020e51c8 end:0x020e53f0
 
-src/auto/func_ov115_020e24b0.c:
+src/auto/Option_AllocBuffers.c:
     complete
     .text       start:0x020e24b0 end:0x020e24f8
 
-src/auto/func_ov115_020e36c0.c:
+src/auto/Option_ResetOamBuffer.c:
     complete
     .text       start:0x020e36c0 end:0x020e3700
 
-src/auto/func_ov115_020e4b98.c:
+src/auto/Option_DrawObjectiveTexts.c:
     complete
     .text       start:0x020e4b98 end:0x020e4c64
 
-src/auto/func_ov115_020e38f8.c:
+src/auto/Option_PushOam.c:
     complete
     .text       start:0x020e38f8 end:0x020e3990
 
@@ -280,178 +280,178 @@ src/data/ov115_rodata_020e81c0.c:
     complete
     .rodata     start:0x020e81c0 end:0x020e84a0
 
-src/auto/func_ov115_020e4c64.c:
+src/auto/Option_DrawObjectivePage.c:
     complete
     .text       start:0x020e4c64 end:0x020e4d54
 
-src/auto/func_ov115_020e213c.c:
+src/auto/Option_RedrawDuringSave.c:
     complete
     .text       start:0x020e213c end:0x020e216c
 
-src/auto/func_ov115_020e2534.c:
+src/auto/Option_SetDefaultConfig.c:
     complete
     .text       start:0x020e2534 end:0x020e2568
 
-src/auto/func_ov115_020e625c.c:
+src/auto/Option_WaitTouch.c:
     complete
     .text       start:0x020e625c end:0x020e629c
 
-src/auto/func_ov115_020e756c.c:
+src/auto/Option_ChecksumSaveHeader.c:
     complete
     .text       start:0x020e756c end:0x020e759c
 
-src/auto/func_ov115_020e2568.c:
+src/auto/Option_LoadConfigFromGame.c:
     complete
     .text       start:0x020e2568 end:0x020e2620
 
-src/auto/func_ov115_020e2620.c:
+src/auto/Option_StoreConfigToGame.c:
     complete
     .text       start:0x020e2620 end:0x020e26e4
 
-src/auto/func_ov115_020e7374.c:
+src/auto/Option_DrawNumberSprites.c:
     complete
     .text       start:0x020e7374 end:0x020e74b0
 
-src/auto/func_ov115_020e4520.c:
+src/auto/Option_ScrollListLine.c:
     complete
     .text       start:0x020e4520 end:0x020e475c
 
-src/auto/func_ov115_020e2358.c:
+src/auto/Option_InitState.c:
     complete
     .text       start:0x020e2358 end:0x020e24b0
 
-src/auto/func_ov115_020e2980.c:
+src/auto/Option_WaitButtonRelease.c:
     complete
     .text       start:0x020e2980 end:0x020e2a24
 
-src/auto/func_ov115_020e1f6c.c:
+src/auto/Option_LoadScenarioPicture.c:
     complete
     .text       start:0x020e1f6c end:0x020e213c
 
-src/auto/func_ov115_020e43a8.c:
+src/auto/Option_DrawScrollbar.c:
     complete
     .text       start:0x020e43a8 end:0x020e4520
 
-src/auto/func_ov115_020e6004.c:
+src/auto/Option_AskYesNo.c:
     complete
     .text       start:0x020e6004 end:0x020e6174
 
-src/auto/func_ov115_020e759c.c:
+src/auto/Option_BuildSaveBlock.c:
     complete
     .text       start:0x020e759c end:0x020e7774
 
-src/auto/func_ov115_020e77a8.c:
+src/auto/Option_LockBackup.c:
     complete
     .text       start:0x020e77a8 end:0x020e78a4
 
-src/auto/func_ov115_020e1cd8.c:
+src/auto/Option_LoadBackgrounds.c:
     complete
     .text       start:0x020e1cd8 end:0x020e1f6c
 
-src/auto/func_ov115_020e2a24.c:
+src/auto/Option_PressTabButton.c:
     complete
     .text       start:0x020e2a24 end:0x020e2a80
 
-src/auto/func_ov115_020e3a2c.c:
+src/auto/Option_IsButtonPressed.c:
     complete
     .text       start:0x020e3a2c end:0x020e3ca0
 
-src/auto/func_ov115_020e6a98.c:
+src/auto/Option_ClearTextTilemapRect.c:
     complete
     .text       start:0x020e6a98 end:0x020e6b80
 
-src/auto/func_ov115_020e1500.c:
+src/auto/Option_Run.c:
     complete
     .text       start:0x020e1500 end:0x020e17e0
 
-src/auto/func_ov115_020e6eb8.c:
+src/auto/Option_DrawSkanaTextToBg.c:
     complete
     .text       start:0x020e6eb8 end:0x020e7164
 
-src/auto/func_ov115_020e78d4.c:
+src/auto/Option_WriteSaveSlot.c:
     complete
     .text       start:0x020e78d4 end:0x020e7cac
 
-src/auto/func_ov115_020e3d78.c:
+src/auto/Option_HideEventRowSprites.c:
     complete
     .text       start:0x020e3d78 end:0x020e3db0
 
-src/auto/func_ov115_020e35b4.c:
+src/auto/Option_HitTestButtons.c:
     complete
     .text       start:0x020e35b4 end:0x020e3664
 
-src/auto/func_ov115_020e591c.c:
+src/auto/Option_SetupPage.c:
     complete
     .text       start:0x020e591c end:0x020e6004
 
-src/auto/func_ov115_020e49f4.c:
+src/auto/Option_DrawPageHeader.c:
     complete
     .text       start:0x020e49f4 end:0x020e4b50
 
-src/auto/func_ov115_020e4d68.c:
+src/auto/Option_DrawEventList.c:
     complete
     .text       start:0x020e4d68 end:0x020e4fc0
 
-src/auto/func_ov115_020e54ac.c:
+src/auto/Option_DrawSaveSlotPage.c:
     complete
     .text       start:0x020e54ac end:0x020e57e4
 
-src/auto/func_ov115_020e7cac.c:
+src/auto/Option_ReadSlotHeaders.c:
     complete
     .text       start:0x020e7cac end:0x020e7f20
 
-src/auto/func_ov115_020e3990.c:
+src/auto/Option_DrawListEdgeStrip.c:
     complete
     .text       start:0x020e3990 end:0x020e3a2c
 
-src/auto/func_ov115_020e3f0c.c:
+src/auto/Option_DragScrollbar.c:
     complete
     .text       start:0x020e3f0c end:0x020e43a8
 
-src/auto/func_ov115_020e6b80.c:
+src/auto/Option_RenderStringTiles.c:
     complete
     .text       start:0x020e6b80 end:0x020e6eb8
 
-src/auto/func_ov115_020e3d08.c:
+src/auto/Option_CaptureScreenToObjVram.c:
     complete
     .text       start:0x020e3d08 end:0x020e3d78
 
-src/auto/func_ov115_020e629c.c:
+src/auto/Option_ShowMessagePopup.c:
     complete
     .text       start:0x020e629c end:0x020e6460
 
-src/auto/func_ov115_020e6460.c:
+src/auto/Option_ConfirmAndSave.c:
     complete
     .text       start:0x020e6460 end:0x020e6708
 
-src/auto/func_ov115_020e1958.c:
+src/auto/Option_InitVideo.c:
     complete
     .text       start:0x020e1958 end:0x020e1cd8
 
-src/auto/func_ov115_020e3dec.c:
+src/auto/Option_RenderEventRowName.c:
     complete
     .text       start:0x020e3dec end:0x020e3f0c
 
-src/auto/func_ov115_020e21b4.c:
+src/auto/Option_BuildEventList.c:
     complete
     .text       start:0x020e21b4 end:0x020e2358
 
-src/auto/func_ov115_020e6174.c:
+src/auto/Option_ShowSaveErrorForever.c:
     complete
     .text       start:0x020e6174 end:0x020e625c
 
-src/auto/func_ov115_020e7164.c:
+src/auto/Option_DrawSkanaTextToObj.c:
     complete
     .text       start:0x020e7164 end:0x020e7374
 
-src/auto/func_ov115_020e2a80.c:
+src/auto/Option_MainLoop.c:
     complete
     .text       start:0x020e2a80 end:0x020e35b4
 
-src/auto/func_ov115_020e3700.c:
+src/auto/Option_DrawAnimCell.c:
     complete
     .text       start:0x020e3700 end:0x020e38f8
 
-src/auto/func_ov115_020e475c.c:
+src/auto/Option_DrawSaveDetailScreen.c:
     complete
     .text       start:0x020e475c end:0x020e492c

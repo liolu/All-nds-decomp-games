@@ -4,9 +4,9 @@ M2C_UNK OS_SleepThread(void *);
 
 M2C_UNK OSi_EnqueueTail(void *, void *);
 
-s32 func_0200fa98();
+s32 OS_DisableInterrupts();
 
-M2C_UNK func_0200faac(s32);
+M2C_UNK OS_RestoreInterrupts(s32);
 
 extern M2C_UNK OSi_ThreadInfo;
 
@@ -22,7 +22,7 @@ void OS_LockMutex(void *arg0) {
     void *temp_r0;
     void *temp_r7;
 
-    temp_r4 = func_0200fa98();
+    temp_r4 = OS_DisableInterrupts();
     temp_r7 = M2C_FIELD(&OSi_ThreadInfo, void **, 4);
 loop_1:
     temp_r0 = M2C_FIELD(arg0, void **, 8);
@@ -38,5 +38,5 @@ loop_1:
         M2C_FIELD(temp_r7, void **, 0x84) = NULL;
         goto loop_1;
     }
-    func_0200faac(temp_r4);
+    OS_RestoreInterrupts(temp_r4);
 }

@@ -1,32 +1,32 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-extern u8 func_ov004_020ba6a0[];
-extern u8 func_ov004_020ba6a8[];
-extern u8 func_ov004_020ba6ac[];
-extern u8 func_ov004_020ba6c0[];
-extern u8 func_ov004_020ba6c8[];
-extern u8 func_ov004_020bcb20[];
-extern u8 func_ov004_020bcb34[];
-extern u8 func_ov004_020c512c[];
-extern u8 func_ov004_020c5230[];
+extern u8 SharedPtrCtrl_GetDeleterNull[];
+extern u8 SharedPtrCtrl_DisposeNoop[];
+extern u8 SharedPtrCtrl_BaseDeleteDtor[];
+extern u8 SharedPtrCtrl_GetZero[];
+extern u8 SharedPtrCtrl_BaseDtor[];
+extern u8 SharedPtrCtrl_Data_DeleteDtor[];
+extern u8 SharedPtrCtrl_Data_Dtor[];
+extern u8 ObjMotionEventDataClass_CreateInstance[];
+extern u8 ObjMotionEventDataClass_GetName[];
 
-u32 data_ov004_020ce950[19] = {(u32) &func_ov004_020c5230,
-                               (u32) &func_ov004_020c512c,
+u32 data_ov004_020ce950[19] = {(u32) &ObjMotionEventDataClass_GetName,
+                               (u32) &ObjMotionEventDataClass_CreateInstance,
                                0x00000000,
                                0x00000000,
-                               (u32) &func_ov004_020ba6c8,
-                               (u32) &func_ov004_020ba6ac,
-                               (u32) &func_ov004_020ba6c0,
-                               (u32) &func_ov004_020ba6a8,
-                               (u32) &func_ov004_020ba6a0,
+                               (u32) &SharedPtrCtrl_BaseDtor,
+                               (u32) &SharedPtrCtrl_BaseDeleteDtor,
+                               (u32) &SharedPtrCtrl_GetZero,
+                               (u32) &SharedPtrCtrl_DisposeNoop,
+                               (u32) &SharedPtrCtrl_GetDeleterNull,
                                0x00000000,
                                0x00000000,
-                               (u32) &func_ov004_020bcb34,
-                               (u32) &func_ov004_020bcb20,
-                               (u32) &func_ov004_020ba6c0,
-                               (u32) &func_ov004_020ba6a8,
-                               (u32) &func_ov004_020ba6a0,
+                               (u32) &SharedPtrCtrl_Data_Dtor,
+                               (u32) &SharedPtrCtrl_Data_DeleteDtor,
+                               (u32) &SharedPtrCtrl_GetZero,
+                               (u32) &SharedPtrCtrl_DisposeNoop,
+                               (u32) &SharedPtrCtrl_GetDeleterNull,
                                0x00000000,
                                0x00000000,
                                0x00000000};

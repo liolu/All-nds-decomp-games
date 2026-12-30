@@ -19,9 +19,9 @@ typedef struct {
     u32 k : 4;
     u32 b : 20;
 } G4;
-extern s32 func_02002414(s32);
-extern s32 func_020023cc(s32, s32);
-extern s32 func_02002650(void *, s32);
+extern s32 Units_FindByTagId(s32);
+extern s32 Kuni_FindUnitSlot(s32, s32);
+extern s32 Kuni_AddUnitToRoster(void *, s32);
 extern u8 *Get_aONEOBJadrsByCharno(s32);
 extern u8 *data_0203673c;
 extern u8 *data_ov000_02051548;
@@ -33,7 +33,7 @@ void ChangeKuniNoForUnit(s32 charno, s32 kuni) {
     if (kuni >= 4) {
         return;
     }
-    idx = func_02002414(charno);
+    idx = Units_FindByTagId(charno);
     if (idx == -1) {
         return;
     }
@@ -42,8 +42,8 @@ void ChangeKuniNoForUnit(s32 charno, s32 kuni) {
         return;
     }
     ((N4 *) (e + 4))->lo = kuni;
-    if (func_020023cc(kuni, idx) == -1) {
-        func_02002650(*(u8 **) (data_0203673c + 0x28) + kuni * 0x2d0, idx);
+    if (Kuni_FindUnitSlot(kuni, idx) == -1) {
+        Kuni_AddUnitToRoster(*(u8 **) (data_0203673c + 0x28) + kuni * 0x2d0, idx);
     }
     obj = Get_aONEOBJadrsByCharno(charno);
     if (obj == 0) {

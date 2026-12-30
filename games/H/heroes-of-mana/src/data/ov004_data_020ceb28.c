@@ -1,91 +1,91 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-extern u8 func_ov004_020ba6a0[];
-extern u8 func_ov004_020ba6a8[];
-extern u8 func_ov004_020ba6ac[];
-extern u8 func_ov004_020ba6c0[];
-extern u8 func_ov004_020ba6c8[];
-extern u8 func_ov004_020bcb20[];
-extern u8 func_ov004_020bcb34[];
-extern u8 func_ov004_020bfd70[];
-extern u8 func_ov004_020bfd78[];
-extern u8 func_ov004_020bfe30[];
-extern u8 func_ov004_020c50bc[];
-extern u8 func_ov004_020c50c0[];
-extern u8 func_ov004_020c50e8[];
-extern u8 func_ov004_020c5e6c[];
-extern u8 func_ov004_020c5e70[];
-extern u8 func_ov004_020c5e74[];
-extern u8 func_ov004_020c5e7c[];
-extern u8 func_ov004_020c5e84[];
-extern u8 func_ov004_020c5e90[];
-extern u8 func_ov004_020c5e94[];
-extern u8 func_ov004_020c5e9c[];
-extern u8 func_ov004_020c5ea0[];
-extern u8 func_ov004_020c5ec4[];
-extern u8 func_ov004_020c5ec8[];
-extern u8 func_ov004_020c5ee8[];
-extern u8 func_ov004_020c5eec[];
-extern u8 func_ov004_020c5f0c[];
-extern u8 func_ov004_020c5f10[];
-extern u8 func_ov004_020c5f28[];
-extern u8 func_ov004_020c5f2c[];
-extern u8 func_ov004_020c5f34[];
-extern u8 func_ov004_020c5f38[];
-extern u8 func_ov004_020c5f4c[];
-extern u8 func_ov004_020c6188[];
-extern u8 func_ov004_020c6294[];
+extern u8 SharedPtrCtrl_GetDeleterNull[];
+extern u8 SharedPtrCtrl_DisposeNoop[];
+extern u8 SharedPtrCtrl_BaseDeleteDtor[];
+extern u8 SharedPtrCtrl_GetZero[];
+extern u8 SharedPtrCtrl_BaseDtor[];
+extern u8 SharedPtrCtrl_Data_DeleteDtor[];
+extern u8 SharedPtrCtrl_Data_Dtor[];
+extern u8 SpriteModel_SetTranslucent[];
+extern u8 SpriteModel_IsTranslucent[];
+extern u8 SpriteModel_ResetAnim[];
+extern u8 AxisSource_Destruct[];
+extern u8 AxisSource_Load[];
+extern u8 AxisSource_DeleteDtor[];
+extern u8 NullSpriteModel_Draw[];
+extern u8 NullSpriteModel_Update[];
+extern u8 NullSpriteModel_GetAnimFrame[];
+extern u8 NullSpriteModel_GetAnimFrameCount[];
+extern u8 NullSpriteModel_GetOrientationMtx[];
+extern u8 NullSpriteModel_SetOrientationMtx[];
+extern u8 NullSpriteModel_IsBillboard[];
+extern u8 NullSpriteModel_SetBillboard[];
+extern u8 NullSpriteModel_GetScale[];
+extern u8 NullSpriteModel_SetScale[];
+extern u8 NullSpriteModel_GetRotation[];
+extern u8 NullSpriteModel_SetRotation[];
+extern u8 NullSpriteModel_GetPosition[];
+extern u8 NullSpriteModel_SetPosition[];
+extern u8 NullSpriteModel_GetColor[];
+extern u8 NullSpriteModel_SetColor[];
+extern u8 NullSpriteModel_IsTranslucent[];
+extern u8 NullSpriteModel_SetTranslucent[];
+extern u8 NullSpriteModel_Destruct[];
+extern u8 NullSpriteModel_DeleteDtor[];
+extern u8 NceMotionEventDataClass_CreateInstance[];
+extern u8 NceMotionEventDataClass_GetName[];
 
-u32 data_ov004_020ceb28[25] = {(u32) &func_ov004_020c5f38,
-                               (u32) &func_ov004_020c5f4c,
-                               (u32) &func_ov004_020c5f34,
-                               (u32) &func_ov004_020c5f2c,
-                               (u32) &func_ov004_020c5f28,
-                               (u32) &func_ov004_020c5f10,
-                               (u32) &func_ov004_020c5f0c,
-                               (u32) &func_ov004_020c5eec,
-                               (u32) &func_ov004_020c5ee8,
-                               (u32) &func_ov004_020c5ec8,
-                               (u32) &func_ov004_020c5ec4,
-                               (u32) &func_ov004_020c5ea0,
-                               (u32) &func_ov004_020bfd70,
-                               (u32) &func_ov004_020bfd78,
-                               (u32) &func_ov004_020c5e9c,
-                               (u32) &func_ov004_020c5e94,
-                               (u32) &func_ov004_020c5e90,
-                               (u32) &func_ov004_020c5e84,
-                               (u32) &func_ov004_020bfe30,
-                               (u32) &func_ov004_020c5e7c,
-                               (u32) &func_ov004_020c5e74,
-                               (u32) &func_ov004_020c5e70,
-                               (u32) &func_ov004_020c5e6c,
+u32 data_ov004_020ceb28[25] = {(u32) &NullSpriteModel_Destruct,
+                               (u32) &NullSpriteModel_DeleteDtor,
+                               (u32) &NullSpriteModel_SetTranslucent,
+                               (u32) &NullSpriteModel_IsTranslucent,
+                               (u32) &NullSpriteModel_SetColor,
+                               (u32) &NullSpriteModel_GetColor,
+                               (u32) &NullSpriteModel_SetPosition,
+                               (u32) &NullSpriteModel_GetPosition,
+                               (u32) &NullSpriteModel_SetRotation,
+                               (u32) &NullSpriteModel_GetRotation,
+                               (u32) &NullSpriteModel_SetScale,
+                               (u32) &NullSpriteModel_GetScale,
+                               (u32) &SpriteModel_SetTranslucent,
+                               (u32) &SpriteModel_IsTranslucent,
+                               (u32) &NullSpriteModel_SetBillboard,
+                               (u32) &NullSpriteModel_IsBillboard,
+                               (u32) &NullSpriteModel_SetOrientationMtx,
+                               (u32) &NullSpriteModel_GetOrientationMtx,
+                               (u32) &SpriteModel_ResetAnim,
+                               (u32) &NullSpriteModel_GetAnimFrameCount,
+                               (u32) &NullSpriteModel_GetAnimFrame,
+                               (u32) &NullSpriteModel_Update,
+                               (u32) &NullSpriteModel_Draw,
                                0x00000000,
                                0x00000000};
-u32 data_ov004_020ceb8c[27] = {(u32) &func_ov004_020c6294,
-                               (u32) &func_ov004_020c6188,
+u32 data_ov004_020ceb8c[27] = {(u32) &NceMotionEventDataClass_GetName,
+                               (u32) &NceMotionEventDataClass_CreateInstance,
                                0x00000000,
                                0x00000000,
-                               (u32) &func_ov004_020ba6c8,
-                               (u32) &func_ov004_020ba6ac,
-                               (u32) &func_ov004_020ba6c0,
-                               (u32) &func_ov004_020ba6a8,
-                               (u32) &func_ov004_020ba6a0,
+                               (u32) &SharedPtrCtrl_BaseDtor,
+                               (u32) &SharedPtrCtrl_BaseDeleteDtor,
+                               (u32) &SharedPtrCtrl_GetZero,
+                               (u32) &SharedPtrCtrl_DisposeNoop,
+                               (u32) &SharedPtrCtrl_GetDeleterNull,
                                0x00000000,
                                0x00000000,
-                               (u32) &func_ov004_020bcb34,
-                               (u32) &func_ov004_020bcb20,
-                               (u32) &func_ov004_020ba6c0,
-                               (u32) &func_ov004_020ba6a8,
-                               (u32) &func_ov004_020ba6a0,
+                               (u32) &SharedPtrCtrl_Data_Dtor,
+                               (u32) &SharedPtrCtrl_Data_DeleteDtor,
+                               (u32) &SharedPtrCtrl_GetZero,
+                               (u32) &SharedPtrCtrl_DisposeNoop,
+                               (u32) &SharedPtrCtrl_GetDeleterNull,
                                0x00000000,
                                0x00000000,
                                0x00000000,
-                               (u32) &func_ov004_020c50bc,
-                               (u32) &func_ov004_020c50e8,
-                               (u32) &func_ov004_020ba6c0,
-                               (u32) &func_ov004_020ba6a8,
-                               (u32) &func_ov004_020ba6a0,
-                               (u32) &func_ov004_020c50c0,
+                               (u32) &AxisSource_Destruct,
+                               (u32) &AxisSource_DeleteDtor,
+                               (u32) &SharedPtrCtrl_GetZero,
+                               (u32) &SharedPtrCtrl_DisposeNoop,
+                               (u32) &SharedPtrCtrl_GetDeleterNull,
+                               (u32) &AxisSource_Load,
                                0x00000000,
                                0x00000000};

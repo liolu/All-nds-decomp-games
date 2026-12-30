@@ -3,8 +3,8 @@
  * tools/donor_match.py */
 typedef unsigned int u32;
 typedef int s32;
-extern u32 func_0200fa98(void);
-extern u32 func_0200faac(u32 irq_flag);
+extern u32 OS_DisableInterrupts(void);
+extern u32 OS_RestoreInterrupts(u32 irq_flag);
 typedef struct UnkHeapCell UnkHeapCell;
 struct UnkHeapCell {
     UnkHeapCell *prev;
@@ -30,7 +30,7 @@ void OS_FreeToHeap(u32 id, s32 heap, void *ptr) {
     UnkHeapInfo *heapInfo;
     UnkHeapDesc *hd;
     UnkHeapCell *cell;
-    u32 prev = func_0200fa98();
+    u32 prev = OS_DisableInterrupts();
 
     heapInfo = OSiHeapInfo[id];
     if (heap < 0) {
@@ -42,5 +42,5 @@ void OS_FreeToHeap(u32 id, s32 heap, void *ptr) {
     hd->allocated = DLExtract(hd->allocated, cell);
     hd->free      = DLInsert(hd->free, cell);
 
-    func_0200faac(prev);
+    OS_RestoreInterrupts(prev);
 }

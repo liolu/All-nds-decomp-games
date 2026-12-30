@@ -3,51 +3,51 @@
     .ctor       start:0x020d3444 end:0x020d3444 kind:rodata align:4
     .bss        start:0x020d3460 end:0x020d3460 kind:bss align:32
 
-src/auto/func_ov010_020d04c4.c:
+src/auto/Scenario5_SetEnemyGroupAiMode.c:
     complete
     .text       start:0x020d04c4 end:0x020d0514
 
-src/auto/func_ov010_020d05f8.c:
+src/auto/Scenario5_GameOverUnit0Lost.c:
     complete
     .text       start:0x020d05f8 end:0x020d0660
 
-src/auto/func_ov010_020d0660.c:
+src/auto/Scenario5_GameOverUnit11Lost.c:
     complete
     .text       start:0x020d0660 end:0x020d06c8
 
-src/auto/func_ov010_020d06c8.c:
+src/auto/Scenario5_TalkUnit2Alert.c:
     complete
     .text       start:0x020d06c8 end:0x020d0734
 
-src/auto/func_ov010_020d0734.c:
+src/auto/Scenario5_GameOverUnit9Lost.c:
     complete
     .text       start:0x020d0734 end:0x020d07a4
 
-src/auto/func_ov010_020d07a4.c:
+src/auto/Scenario5_GameOverUnit13Lost.c:
     complete
     .text       start:0x020d07a4 end:0x020d0814
 
-src/auto/func_ov010_020d0814.c:
+src/auto/Scenario5_TalkUnit9Alert.c:
     complete
     .text       start:0x020d0814 end:0x020d08c0
 
-src/auto/func_ov010_020d08c0.c:
+src/auto/Scenario5_TalkUnit13Alert.c:
     complete
     .text       start:0x020d08c0 end:0x020d096c
 
-src/auto/func_ov010_020d0160.c:
+src/auto/Scenario5_SetupLevelSettings.c:
     complete
     .text       start:0x020d0160 end:0x020d04c4
 
-src/auto/func_ov010_020d0514.c:
+src/auto/Scenario5_GetLevelParam94.c:
     complete
     .text       start:0x020d0514 end:0x020d0560
 
-src/auto/func_ov010_020d0560.c:
+src/auto/Scenario5_GetLevelParam98.c:
     complete
     .text       start:0x020d0560 end:0x020d05ac
 
-src/auto/func_ov010_020d05ac.c:
+src/auto/Scenario5_GetLevelParam9C.c:
     complete
     .text       start:0x020d05ac end:0x020d05f8
 
@@ -63,6 +63,6 @@ src/data/ov010_rodata_020d3414.c:
     complete
     .rodata     start:0x020d3414 end:0x020d3444
 
-src/auto/func_ov010_020d096c.c:
+src/auto/Scenario5_Main.c:
     complete
     .text       start:0x020d096c end:0x020d33c8

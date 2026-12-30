@@ -52,7 +52,7 @@ extern BeaconSrc *data_ov000_02051548;
 void WH_SetGgid(u32);
 void MIi_CpuClear16(u16, void *, u32);
 void OS_GetOwnerInfo(OwnerInfo *);
-s32 func_02002954(s32);
+s32 Kuni_CountFacilities(s32);
 void WH_SetUserGameInfo(void *, u32);
 
 void MakeDataForParentBeacon(void) {
@@ -74,7 +74,7 @@ void MakeDataForParentBeacon(void) {
     b->mapX = data_ov000_02051548->x;
     b->mapZ = data_ov000_02051548->z;
     b->mapY = data_ov000_02051548->y;
-    mode    = func_02002954(0);
+    mode    = Kuni_CountFacilities(0);
     if (data_ov000_02051548->unk_38 == 0x18) {
         mode = 8;
     }

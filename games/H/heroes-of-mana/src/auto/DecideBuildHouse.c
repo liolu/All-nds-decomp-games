@@ -19,7 +19,7 @@ typedef struct {
 
 extern G *data_ov000_02051548;
 
-s32 *func_0200ed38(s32, s32, s32);
+s32 *OS_AllocFromHeap(s32, s32, s32);
 void MIi_CpuClear16(s32, void *, s32);
 void OS_FreeToHeap(s32, s32, void *);
 s32 GetRnd(void);
@@ -37,7 +37,7 @@ s32 DecideBuildHouse(A *a, L *l) {
     if (l->n == 0) {
         return 9;
     }
-    buf = func_0200ed38(0, -1, 0x18);
+    buf = OS_AllocFromHeap(0, -1, 0x18);
     MIi_CpuClear16(0, buf, 0x18);
     cnt = 0;
     for (i = 0; i < l->n; i++) {

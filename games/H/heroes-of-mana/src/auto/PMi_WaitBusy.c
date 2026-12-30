@@ -1,6 +1,6 @@
 #include "m2c.h"
-s32 func_0200faf0();
-void func_02011954();
+s32 OS_GetProcMode();
+void PXIi_HandlerRecvFifoNotEmpty();
 extern struct {
     u32 pad[6];
     s32 busy;
@@ -13,8 +13,8 @@ void PMi_WaitBusy(void) {
         return;
     }
     do {
-        if (func_0200faf0() == 0x12) {
-            func_02011954();
+        if (OS_GetProcMode() == 0x12) {
+            PXIi_HandlerRecvFifoNotEmpty();
         }
     } while (*p != 0);
 }

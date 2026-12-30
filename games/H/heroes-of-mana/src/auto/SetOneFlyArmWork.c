@@ -79,7 +79,7 @@ typedef struct {
 extern FlyGlobal *data_ov000_02051548;
 extern UnitTbl data_ov003_020b0cf0[];
 
-void *func_0200ed38(u32 a, s32 b, s32 c);
+void *OS_AllocFromHeap(u32 a, s32 b, s32 c);
 void MIi_CpuClear16(s32 v, void *dst, s32 n);
 void SetFlyAnimation(void *o, s32 a, s32 b);
 void ReadAnaFileOfsSize(s32 ofs, void *dst, s32 size);
@@ -94,7 +94,7 @@ void SetOneFlyArmWork(V3 *pos, u16 ang, s32 b, s32 d, s32 e, s32 f, FlyArg *c) {
     s32 r;
 
     arms = data_ov000_02051548->arms;
-    o    = func_0200ed38(0, -1, 0x7C);
+    o    = OS_AllocFromHeap(0, -1, 0x7C);
     MIi_CpuClear16(0, o, 0x7C);
     idx = c->arm;
     if (idx >= data_ov000_02051548->count) {
@@ -162,7 +162,7 @@ void SetOneFlyArmWork(V3 *pos, u16 ang, s32 b, s32 d, s32 e, s32 f, FlyArg *c) {
     if (o->wc[1] == 0) {
         o->w54 = o->wc[2] + (((s32 *) o->wc[3])[1] & ~0xFF000000);
     } else {
-        o->w54 = (s32) func_0200ed38(0, -1, o->w14 + 0xC);
+        o->w54 = (s32) OS_AllocFromHeap(0, -1, o->w14 + 0xC);
         ReadAnaFileOfsSize(o->wc[1] + (((s32 *) o->wc[3])[1] & ~0xFF000000), (void *) o->w54, o->w14 + 0xC);
     }
     o->w58 = o->w5c = -1;

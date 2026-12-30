@@ -3,39 +3,39 @@
     .ctor       start:0x020d35e4 end:0x020d35e4 kind:rodata align:4
     .bss        start:0x020d3600 end:0x020d3600 kind:bss align:32
 
-src/auto/func_ov026_020d0934.c:
+src/auto/Scenario21_GameOverUnit12Lost.c:
     complete
     .text       start:0x020d0934 end:0x020d09a0
 
-src/auto/func_ov026_020d09a0.c:
+src/auto/Scenario21_GameOverWithUnit0Speech.c:
     complete
     .text       start:0x020d09a0 end:0x020d0a10
 
-src/auto/func_ov026_020d0800.c:
+src/auto/Scenario21_UnlockMemoEntries.c:
     complete
     .text       start:0x020d0800 end:0x020d0878
 
-src/auto/func_ov026_020d0774.c:
+src/auto/Scenario21_SetLevelFields6CTo78.c:
     complete
     .text       start:0x020d0774 end:0x020d0800
 
-src/auto/func_ov026_020d0878.c:
+src/auto/Scenario21_GameOverUnit0Lost.c:
     complete
     .text       start:0x020d0878 end:0x020d0934
 
-src/auto/func_ov026_020d0160.c:
+src/auto/Scenario21_SetupLevelSettings.c:
     complete
     .text       start:0x020d0160 end:0x020d0690
 
-src/auto/func_ov026_020d0690.c:
+src/auto/Scenario21_GetLevelParam94.c:
     complete
     .text       start:0x020d0690 end:0x020d06dc
 
-src/auto/func_ov026_020d06dc.c:
+src/auto/Scenario21_GetLevelParam98.c:
     complete
     .text       start:0x020d06dc end:0x020d0728
 
-src/auto/func_ov026_020d0728.c:
+src/auto/Scenario21_GetLevelParam9C.c:
     complete
     .text       start:0x020d0728 end:0x020d0774
 
@@ -43,14 +43,14 @@ src/data/ov026_rodata_020d35bc.c:
     complete
     .rodata     start:0x020d35bc end:0x020d35e4
 
-src/auto/func_ov026_020d0a10.c:
+src/auto/Scenario21_SummonUnitCutscene.c:
     complete
     .text       start:0x020d0a10 end:0x020d0b9c
 
-src/auto/func_ov026_020d0fa0.c:
+src/auto/Scenario21_Main.c:
     complete
     .text       start:0x020d0fa0 end:0x020d35bc
 
-src/auto/func_ov026_020d0b9c.c:
+src/auto/Scenario21_BossPhaseCutscene.c:
     complete
     .text       start:0x020d0b9c end:0x020d0fa0

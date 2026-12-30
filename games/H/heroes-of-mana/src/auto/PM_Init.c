@@ -8,7 +8,7 @@ typedef struct {
 } E8;
 extern E8 data_0203a6ac[5];
 extern u8 data_0203a694;
-void func_02015a5c(void);
+void PMi_CommonCallback(void);
 void PXI_Init(void);
 s32 PXI_IsCallbackReady(s32 a, s32 b);
 void PXI_SetFifoRecvCallback(s32 a, void *cb);
@@ -25,7 +25,7 @@ void PM_Init(void) {
     PXI_Init();
     while (!PXI_IsCallbackReady(8, 1)) {
     }
-    PXI_SetFifoRecvCallback(8, func_02015a5c);
+    PXI_SetFifoRecvCallback(8, PMi_CommonCallback);
     for (i = 0; i < 5; i++) {
         data_0203a6ac[i].a = 0;
     }

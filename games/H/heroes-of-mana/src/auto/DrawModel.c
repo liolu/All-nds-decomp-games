@@ -66,7 +66,7 @@ extern D data_ov003_020aea80;
 extern K *data_ov000_02051548;
 s32 SetMaterial(s16, s32, s32);
 void MI_WaitDma(u32);
-void func_01ff82ec(s32, u32, u32);
+void MI_SendGXCommand(s32, u32, u32);
 void DrawModel(s32, s32);
 
 void DrawModel(s32 idx, s32 arg) {
@@ -113,7 +113,7 @@ void DrawModel(s32 idx, s32 arg) {
                         Dl *dl;
                         MI_WaitDma(3);
                         dl = &data_ov003_020aea80.m->x18[list[1]];
-                        func_01ff82ec(3, dl->w0, dl->w4);
+                        MI_SendGXCommand(3, dl->w0, dl->w4);
                     }
                 }
             }

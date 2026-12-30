@@ -19,7 +19,7 @@ typedef struct SObj {
     SEnt e[1];
 } SObj;
 
-void *func_0200ed38(u32, s32, s32);
+void *OS_AllocFromHeap(u32, s32, s32);
 void MIi_CpuClear16(s16, void *, s32);
 int GetOneStringBitData(int, int, int, void *, u8 *);
 void MIi_CpuCopy16(void *, void *, s32);
@@ -39,11 +39,11 @@ void setStringToObj(int p0, int p1, int p2, SObj *obj) {
     u8 *src;
     u8 *dst;
 
-    tmp = func_0200ed38(0, -1, 0x4000);
+    tmp = OS_AllocFromHeap(0, -1, 0x4000);
     MIi_CpuClear16(0, tmp, 0x4000);
     n        = GetOneStringBitData(p0, p1, p2, tmp, info) * 2;
     src      = tmp;
-    obj->buf = func_0200ed38(0, -1, n);
+    obj->buf = OS_AllocFromHeap(0, -1, n);
     MIi_CpuClear16(0, obj->buf, n);
     y        = 0;
     obj->cnt = 0;

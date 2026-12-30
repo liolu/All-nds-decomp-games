@@ -163,7 +163,7 @@ typedef struct {
 extern G1 *data_0203673c;
 extern G2 *data_ov000_02051548;
 
-void *func_0200ed38(s32, s32, s32);
+void *OS_AllocFromHeap(s32, s32, s32);
 void MIi_CpuClear16(u32, void *, u32);
 void MIi_CpuCopy16(void *, void *, u32);
 
@@ -196,7 +196,7 @@ Out *GetCompressDataForRetry(u32 *outSize) {
     }
     sz       = (cnt * 16 + 3) & ~3;
     *outSize = sz + 0x3D4 + 0x400;
-    out      = func_0200ed38(0, -1, *outSize);
+    out      = OS_AllocFromHeap(0, -1, *outSize);
     MIi_CpuClear16(0, out, *outSize);
     out->w0     = data_ov000_02051548->w1A0;
     out->w1.cnt = cnt;

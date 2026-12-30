@@ -6,7 +6,7 @@ typedef unsigned char u8;
 typedef int s32;
 typedef volatile u16 vu16;
 typedef s32 BOOL;
-extern void func_0200fddc(void);
+extern void OS_Terminate(void);
 typedef void (*UnkTpCallback)(u32 command, u8 result, u16 index);
 typedef struct UnkTpData {
     u16 x;
@@ -129,5 +129,5 @@ void TPi_TpCallback(u32 tag, u32 data, BOOL err) {
     return;
 
 terminate:
-    func_0200fddc();
+    OS_Terminate();
 }

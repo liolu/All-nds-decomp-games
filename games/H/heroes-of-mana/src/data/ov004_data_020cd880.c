@@ -1,22 +1,22 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-extern u8 func_ov004_020ba6a0[];
-extern u8 func_ov004_020ba6a8[];
-extern u8 func_ov004_020bb4b4[];
-extern u8 func_ov004_020bb4e0[];
-extern u8 func_ov004_020bb4f8[];
-extern u8 func_ov004_020bb518[];
-extern u8 func_ov004_020bb6ac[];
-extern u8 func_ov004_020bb764[];
+extern u8 SharedPtrCtrl_GetDeleterNull[];
+extern u8 SharedPtrCtrl_DisposeNoop[];
+extern u8 TextureImagePool_TouchStatic[];
+extern u8 TextureImagePool_Destruct[];
+extern u8 TextureImagePool_DeleteDtor[];
+extern u8 TextureImagePool_Insert[];
+extern u8 TextureImagePool_Acquire[];
+extern u8 TextureImagePool_ReleaseImage[];
 
-u32 data_ov004_020cd880[10] = {(u32) &func_ov004_020bb4e0,
-                               (u32) &func_ov004_020bb4f8,
-                               (u32) &func_ov004_020bb4b4,
-                               (u32) &func_ov004_020ba6a8,
-                               (u32) &func_ov004_020ba6a0,
-                               (u32) &func_ov004_020bb518,
-                               (u32) &func_ov004_020bb6ac,
-                               (u32) &func_ov004_020bb764,
+u32 data_ov004_020cd880[10] = {(u32) &TextureImagePool_Destruct,
+                               (u32) &TextureImagePool_DeleteDtor,
+                               (u32) &TextureImagePool_TouchStatic,
+                               (u32) &SharedPtrCtrl_DisposeNoop,
+                               (u32) &SharedPtrCtrl_GetDeleterNull,
+                               (u32) &TextureImagePool_Insert,
+                               (u32) &TextureImagePool_Acquire,
+                               (u32) &TextureImagePool_ReleaseImage,
                                0x00000000,
                                0x00000000};

@@ -23,7 +23,7 @@ void InitPXI(void);
 SNDCommand *SND_AllocCommand(s32 flags);
 void SND_FlushCommand(s32 flags);
 void SNDi_InitSharedWork(void *work);
-void func_02010d10(SNDCommand *cmd);
+void SND_PushCommand(SNDCommand *cmd);
 extern void *SNDi_SharedWork;
 extern SNDCommand data_020399e0[0x74];
 extern SNDCommand data_0203a4a8;
@@ -57,6 +57,6 @@ void SND_CommandInit(void) {
     }
     cmd->id     = 0x1D;
     cmd->arg[0] = (s32) SNDi_SharedWork;
-    func_02010d10(cmd);
+    SND_PushCommand(cmd);
     SND_FlushCommand(1);
 }

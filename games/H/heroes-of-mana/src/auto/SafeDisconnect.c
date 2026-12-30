@@ -6,7 +6,7 @@ typedef struct Gl {
 } Gl;
 extern void WH_Finalize(void);
 extern int WH_GetSystemState(void);
-extern void func_0200fb08(void);
+extern void OS_WaitVBlankIntr(void);
 extern int WH_GetLastError(void);
 extern int WH_End(void);
 extern Gl *data_ov000_02051548;
@@ -16,7 +16,7 @@ void SafeDisconnect(void) {
     WH_Finalize();
     if (WH_GetSystemState() != 1) {
         do {
-            func_0200fb08();
+            OS_WaitVBlankIntr();
             if (data_ov000_02051548->f != 0) {
                 if (WH_GetSystemState() == 3) {
                     n++;

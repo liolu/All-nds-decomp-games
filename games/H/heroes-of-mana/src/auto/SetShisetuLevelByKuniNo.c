@@ -23,8 +23,8 @@ typedef struct Gs {
     Sh *arr;
 } Gs;
 extern Gs *data_0203673c;
-void func_02002994(Sh *, s32);
-void func_020029dc(Sh *, s32);
+void Kuni_AddFacilityType(Sh *, s32);
+void Kuni_RemoveFacilityType(Sh *, s32);
 
 void SetShisetuLevelByKuniNo(s32 kind, s32 val, s32 idx) {
     Sh *s;
@@ -78,12 +78,12 @@ void SetShisetuLevelByKuniNo(s32 kind, s32 val, s32 idx) {
                 if (kind != 9) {
                     s->u.w |= 1 << (kind - 8);
                 }
-                func_02002994(data_0203673c->arr, kind - 8);
+                Kuni_AddFacilityType(data_0203673c->arr, kind - 8);
             } else {
                 if (kind != 9) {
                     s->u.w &= ~(1 << (kind - 8));
                 }
-                func_020029dc(data_0203673c->arr, kind - 8);
+                Kuni_RemoveFacilityType(data_0203673c->arr, kind - 8);
             }
             break;
         case 4:

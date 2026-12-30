@@ -30,14 +30,14 @@ typedef struct {
     VT *vt;
 } OBJ;
 
-void func_ov121_020f3294(s32, s32);
-s32 func_ov121_020ecc38(void);
-void func_ov121_020f34dc(s32);
+void Wireless_OpenScreen(s32, s32);
+s32 Wireless_SaveCurrentSlot(void);
+void Wireless_CloseScreen(s32);
 s32 PM_GetLCDPower(void);
 s32 PM_SetLCDPower(s32);
-s32 func_ov121_020ece28(void);
+s32 Wireless_UpdateLobbyInput(void);
 void SetTrsObjCommand(s32, s32, s32, s32);
-void func_ov121_020ec77c(void);
+void Wireless_UpdateFrame(void);
 s32 CallTrsForLoop(void);
 
 extern G *data_ov000_02051548;
@@ -48,17 +48,17 @@ s32 Sample_SeparateOfAfterBattle(void) {
     s32 r;
 
     data_ov000_02051548->b0 = 1;
-    func_ov121_020f3294(0x10000, 0x40000000);
-    func_ov121_020ecc38();
-    func_ov121_020f34dc(0x10000);
+    Wireless_OpenScreen(0x10000, 0x40000000);
+    Wireless_SaveCurrentSlot();
+    Wireless_CloseScreen(0x10000);
     if (((s32) (*(volatile u16 *) 0x27fffa8 & 0x8000) >> 15) == 0 && PM_GetLCDPower() == 0) {
         do {
         } while (PM_SetLCDPower(1) != 1);
     }
     if (data_ov000_02051548->f28 == 0) {
-        func_ov121_020f3294(0x20000, 0x40000000);
+        Wireless_OpenScreen(0x20000, 0x40000000);
     } else {
-        func_ov121_020f3294(0x40000, 0x40000000);
+        Wireless_OpenScreen(0x40000, 0x40000000);
     }
     data_ov000_02051548->cnt = 0;
     data_ov000_02051548->f1  = 0;
@@ -66,7 +66,7 @@ s32 Sample_SeparateOfAfterBattle(void) {
     while (1) {
         if (data_ov000_02051548->c3 == 0) {
             s = 0;
-            switch (func_ov121_020ece28()) {
+            switch (Wireless_UpdateLobbyInput()) {
                 case 9:
                     s = 1;
                     break;
@@ -89,7 +89,7 @@ s32 Sample_SeparateOfAfterBattle(void) {
                 SetTrsObjCommand(10, 12, s, 0);
             }
         } else {
-            func_ov121_020ec77c();
+            Wireless_UpdateFrame();
         }
         if (data_ov000_02051548->f0 != 0) {
             data_ov003_020b54e8.vt->fn();
@@ -112,6 +112,6 @@ s32 Sample_SeparateOfAfterBattle(void) {
             data_ov000_02051548->cnt = r - 1;
         }
     }
-    func_ov121_020f34dc(0x20000);
+    Wireless_CloseScreen(0x20000);
     return 1;
 }

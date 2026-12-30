@@ -3,23 +3,23 @@
     .ctor       start:0x020d2e10 end:0x020d2e10 kind:rodata align:4
     .bss        start:0x020d2e20 end:0x020d2e20 kind:bss align:32
 
-src/auto/func_ov021_020d0160.c:
+src/auto/Scenario16_UnlockMemoEntries.c:
     complete
     .text       start:0x020d0160 end:0x020d01b4
 
-src/auto/func_ov021_020d0828.c:
+src/auto/Scenario16_SetLevelFields6CTo78.c:
     complete
     .text       start:0x020d0828 end:0x020d08b8
 
-src/auto/func_ov021_020d0744.c:
+src/auto/Scenario16_GetLevelParam94.c:
     complete
     .text       start:0x020d0744 end:0x020d0790
 
-src/auto/func_ov021_020d0790.c:
+src/auto/Scenario16_GetLevelParam98.c:
     complete
     .text       start:0x020d0790 end:0x020d07dc
 
-src/auto/func_ov021_020d07dc.c:
+src/auto/Scenario16_GetLevelParam9C.c:
     complete
     .text       start:0x020d07dc end:0x020d0828
 
@@ -31,10 +31,10 @@ src/data/ov021_rodata_020d2df4.c:
     complete
     .rodata     start:0x020d2df4 end:0x020d2e10
 
-src/auto/func_ov021_020d01b4.c:
+src/auto/Scenario16_SetupLevelSettings.c:
     complete
     .text       start:0x020d01b4 end:0x020d0744
 
-src/auto/func_ov021_020d08b8.c:
+src/auto/Scenario16_Main.c:
     complete
     .text       start:0x020d08b8 end:0x020d2dd8

@@ -1,22 +1,22 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-extern u8 func_ov123_020cf80c[];
-extern u8 func_ov123_020cf814[];
-extern u8 func_ov123_020cf81c[];
-extern u8 func_ov123_020cf820[];
-extern u8 func_ov123_020cf840[];
-extern u8 func_ov123_020cf854[];
-extern u8 func_ov123_020cf868[];
+extern u8 WifiSetupStream_EmptyHookA[];
+extern u8 WifiSetupStream_ReturnZeroA[];
+extern u8 WifiSetupStream_EmptyHookC[];
+extern u8 WifiSetupStream_ReturnZeroB[];
+extern u8 WifiSetupStream_DeletingDtorB[];
+extern u8 WifiSetupStream_DeletingDtorC[];
+extern u8 WifiSetupStream_EmptyHookE[];
 
-u32 data_ov123_020de8d8[11] = {(u32) &func_ov123_020cf80c,
-                               (u32) &func_ov123_020cf840,
+u32 data_ov123_020de8d8[11] = {(u32) &WifiSetupStream_EmptyHookA,
+                               (u32) &WifiSetupStream_DeletingDtorB,
                                0x00000000,
                                0x00000000,
-                               (u32) &func_ov123_020cf868,
-                               (u32) &func_ov123_020cf854,
-                               (u32) &func_ov123_020cf820,
-                               (u32) &func_ov123_020cf81c,
-                               (u32) &func_ov123_020cf814,
+                               (u32) &WifiSetupStream_EmptyHookE,
+                               (u32) &WifiSetupStream_DeletingDtorC,
+                               (u32) &WifiSetupStream_ReturnZeroB,
+                               (u32) &WifiSetupStream_EmptyHookC,
+                               (u32) &WifiSetupStream_ReturnZeroA,
                                0x00000000,
                                0x00000000};

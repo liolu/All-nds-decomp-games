@@ -39,7 +39,7 @@ typedef struct {
 } BeaconState;
 extern BeaconState sUnlockFunc;
 extern u8 bsendBuff[];
-extern u16 func_0201d0d8(void *buf, u32 len);
+extern u16 MBi_calc_cksum(void *buf, u32 len);
 extern int WM_SetGameInfo(void *callback, void *buf, u16 size, u16 a, u32 b, u8 c);
 extern void MBi_SendFixedBeacon(u16 a, u32 b, u32 c);
 #pragma push
@@ -68,7 +68,7 @@ void MBi_SendFixedBeacon(u16 a, u32 b, u32 c) {
     sUnlockFunc.hi  = sUnlockFunc.gameInfo->f4b5;
     sUnlockFunc.f47 = sUnlockFunc.counter++;
     sUnlockFunc.sum = 0;
-    sUnlockFunc.sum = func_0201d0d8(bsendBuff + 8, 0x68);
+    sUnlockFunc.sum = MBi_calc_cksum(bsendBuff + 8, 0x68);
     if (++sUnlockFunc.seqNo < sUnlockFunc.seqMax) {
         sUnlockFunc.src += 0x62;
     } else {

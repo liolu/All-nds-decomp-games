@@ -9,7 +9,7 @@ typedef struct {
 extern u8 *data_ov000_02051548;
 extern u8 data_ov003_020a9fd0[];
 
-void *func_0200ed38(u32 a, s32 b, s32 c);
+void *OS_AllocFromHeap(u32 a, s32 b, s32 c);
 void MIi_CpuClear16(u16 v, void *dst, u32 n);
 s32 GetFreeScenarioOnOff(s32 v);
 
@@ -20,7 +20,7 @@ u8 *GetCanSelMapInVS(void) {
     s32 k;
     u32 m;
 
-    buf = (u8 *) func_0200ed38(0, -1, 8);
+    buf = (u8 *) OS_AllocFromHeap(0, -1, 8);
     MIi_CpuClear16(0, buf, 8);
     n = *(s32 *) (data_ov000_02051548 + 0x90);
     if (n >= 0x28) {

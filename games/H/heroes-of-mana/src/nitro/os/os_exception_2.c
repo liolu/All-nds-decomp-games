@@ -4,8 +4,8 @@
 extern char OSi_ExContext[];
 // clang-format on
 /* Uses instructions the compiler never generates: written in assembly. */
-extern void func_0200f1d4();
-extern void func_0200f1e4();
+extern void OS_EnableProtectionUnit();
+extern void OS_DisableProtectionUnit();
 extern void r2();
 extern char OSi_UserExceptionHandler[];
 
@@ -59,13 +59,13 @@ asm void OSi_DisplayExContext(void) {
     ldr r1, =0x9f
     msr cpsr_fsxc, r1
     mov sp, r0
-    bl func_0200f1d4
+    bl OS_EnableProtectionUnit
     ldr r1, =OSi_UserExceptionHandler
     ldr r0, =OSi_UserExceptionHandler
     ldr r1, [r1, #0x4]
     ldr r2, [r0, #0x0]
     ldr r0, =OSi_ExContext
     blx r2
-    bl func_0200f1e4
+    bl OS_DisableProtectionUnit
     ldmfd sp!, {r3, pc}
 }

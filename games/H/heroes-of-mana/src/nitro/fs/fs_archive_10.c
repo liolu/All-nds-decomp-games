@@ -5,9 +5,9 @@ s32 FS_SuspendArchive(void *);
 M2C_UNK FS_ResumeArchive(void *);
 M2C_UNK OS_SleepThread(void *);
 
-s32 func_0200fa98();
+s32 OS_DisableInterrupts();
 
-M2C_UNK func_0200faac(s32);
+M2C_UNK OS_RestoreInterrupts(s32);
 
 s32 FS_UnloadArchiveTables(void *arg0) {
     s32 temp_r0;
@@ -51,7 +51,7 @@ s32 FS_SuspendArchive(void *arg0) {
     s32 var_r0_3;
     s32 var_r5;
 
-    temp_r4 = func_0200fa98();
+    temp_r4 = OS_DisableInterrupts();
     if (M2C_FIELD(arg0, volatile s32 *, 0x1C) & 8) {
         var_r0 = 1;
     } else {
@@ -83,6 +83,6 @@ s32 FS_SuspendArchive(void *arg0) {
             M2C_FIELD(arg0, volatile s32 *, 0x1C) = (s32) (temp_r0 | 8);
         }
     }
-    func_0200faac(temp_r4);
+    OS_RestoreInterrupts(temp_r4);
     return var_r5;
 }

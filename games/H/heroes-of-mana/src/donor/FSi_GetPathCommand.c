@@ -95,7 +95,7 @@ typedef struct FSFile {
         } findpath;
     } arg;
 } FSFile;
-extern void func_02013190(FSFile *p_file);
+extern void FS_InitFile(FSFile *p_file);
 extern void FSi_SeekDirDirect(FSFile *p_dir, u32 id);
 extern FSResult FSi_TranslateCommand(FSFile *p_file, u32 command);
 extern void MI_CpuCopy8(const void *src, void *dest, u32 size);
@@ -119,7 +119,7 @@ FSResult FSi_GetPathCommand(FSFile *p_file) {
     u32 num_dir;
     u32 dir_id;
 
-    func_02013190(&tmp);
+    FS_InitFile(&tmp);
     tmp.arc = p_file->arc;
 
     if ((p_file->stat & FS_FILE_STATUS_IS_DIR) ? TRUE : FALSE) {

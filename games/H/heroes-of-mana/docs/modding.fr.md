@@ -1,8 +1,8 @@
 # Heroes of Mana (DS) : guide de modding
 
-*[English](modding.md) · Français · à jour au 2026-12-21*
+*[English](modding.md) · Français · à jour au 2026-12-30*
 
-Heroes of Mana (DS, 2007) est décompilé à 93,12 % (version EU) et se joue en natif sur PC dans
+Heroes of Mana (DS, 2007) est décompilé à 100 % (versions EU, USA et JP) et se joue en natif sur PC dans
 [Nds Game Studio](https://github.com/liolu/nds-game-studio) : ce guide réunit ce qu'il faut savoir pour le modifier, par
 le code C, par les assets ou par des mods du runtime natif.
 
@@ -11,27 +11,31 @@ Il s'adresse à des moddeurs à l'aise avec le C et la ligne de commande. Les ch
 contraire. Chaque point incertain porte la mention **(non vérifié)** ; tout le reste vient des fichiers du dépôt ou des
 journaux de travail du projet, à la date ci-dessus.
 
+**Vous cherchez une fonction ?** Les [fiches par catégorie](fonctions/README.md) (combat, unités, objets, caméra...) donnent les
+9276 fonctions du jeu avec leur nom, leur adresse, leur rôle et des recettes de mods.
+
 Aucun asset du jeu n'est fourni : il faut sa propre ROM décryptée.
 
 ## Versions et état de la décompilation
 
-La version EU est la référence : c'est elle qui est la plus avancée et que les deux autres copient (portage des fichiers
-EU identiques, symboles renommés par relocations).
+La version EU est la référence : les deux autres ont été portées à partir d'elle. Les vrais noms de fonctions ne sont pour
+l'instant que dans la version EU ; USA et JP gardent leurs noms `func_...`.
 
 | Version | Code jeu | Dossier | ROM attendue (`extract/`) | SHA1 | Code matché | Data | Fonctions |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Europe | `AHEP` | `games/H/heroes-of-mana` | `baserom_heroes_of_mana_eu.nds` | `1cd64ce27274a74b9e807412bcb6b514e4aade59` | 93,12 % | 99,94 % | 9039 / 9259 |
-| USA | `AHEE` | `games/H/heroes-of-mana-usa` | `baserom_heroes_of_mana_usa_usa.nds` | `71d040ac7c41b58c24c5022db75abd3e3c5111cc` | 43,91 % | 99,57 % | 7209 / 9266 |
-| Japon (*Seiken Densetsu: Heroes of Mana*) | `AHEJ` | `games/S/seiken-densetsu-heroes-of-mana` | `baserom_seiken_densetsu_heroes_of_mana_jp.nds` | `507101df17a610bec2bb5c9743be479d1ff7d2d0` | 40,57 % | 99,58 % | 6304 / 9211 |
+| Europe | `AHEP` | `games/H/heroes-of-mana` | `baserom_heroes_of_mana_eu.nds` | `1cd64ce27274a74b9e807412bcb6b514e4aade59` | 100 % | 100 % | 9283 / 9283 |
+| USA | `AHEE` | `games/H/heroes-of-mana-usa` | `baserom_heroes_of_mana_usa_usa.nds` | `71d040ac7c41b58c24c5022db75abd3e3c5111cc` | 100 % | 100 % | 9283 / 9283 |
+| Japon (*Seiken Densetsu: Heroes of Mana*) | `AHEJ` | `games/S/seiken-densetsu-heroes-of-mana` | `baserom_seiken_densetsu_heroes_of_mana_jp.nds` | `507101df17a610bec2bb5c9743be479d1ff7d2d0` | 100 % | 100 % | 9230 / 9230 |
 
-Chiffres tirés des `README.md` de chaque dossier (EU mis à jour le 2026-12-17 par `match.py progress`). Une fonction
+Chiffres tirés des `README.md` de chaque dossier. Une fonction
 compte seulement si elle compile aux mêmes octets **et** si la ROM se reconstruit à l'octet près. La progression publique
 est sur [ByteMatch](https://bytematch.dev/liolu/heroes-of-mana-decomp) ; USA et JP y sont des « versions » du projet EU.
 
-Ce que « 93 % » veut dire pour un moddeur :
+Ce que « 100 % » veut dire pour un moddeur :
 
-- **87,94 % du code est de la sortie m2c brute** (`src/auto/`) : elle recompile à l'identique mais les noms sont encore
-  `func_ov003_0209a964`, `data_ov000_02051548`, etc. C'est du C juste, pas encore du C lisible.
+- **Environ 95 % du code est de la sortie m2c peu retouchée** (`src/auto/`) : elle recompile à l'identique et toutes les
+  fonctions ont un nom, mais les variables sont encore `data_ov000_02051548`, `arg0`, `temp_r4`... C'est du C juste, pas
+  encore du C agréable à lire.
 - Les bibliothèques sont séparées : NitroSDK (`src/nitro/`, 462 fonctions), NitroSystem (`src/nnsys/`), MSL
   (`src/msl/`), plus 250 fonctions reprises d'autres décompilations (`src/donor/`).
 - `src/data/` (3511 fichiers) tient les données initialisées et la `.bss`, générées octet par octet.
@@ -49,33 +53,38 @@ pour les overlays).
 
 ### Noms de fonctions
 
-Le jeu a été compilé avec `-profile` : beaucoup de fonctions gardent leur vrai nom dans la ROM, et les fichiers de
-`src/auto/` portent ce nom (`AddDiscoveryItemToBag.c`, `ReadUnitLogic.c`, `SetUpSenarioScript.c`...). Les autres restent
-`func_<adresse>` ou `func_ovNNN_<adresse>`. Pour trouver une fonction : `config/eu/arm9/symbols.txt` (main) ou
+Le jeu a été compilé avec `-profile` : 1423 fonctions gardent dans la ROM le nom donné par les développeurs
+(`AddDiscoveryItemToBag`, `ReadUnitLogic`, `SetUpSenarioScript`...). Les fonctions de bibliothèque ont leur nom connu
+(`OS_...`, `NNS_...`, `DWC_...`). Les autres ont reçu un nom qui décrit ce que fait le code (`Units_CreateUnit`,
+`Scenario2_Main`) : l'origine de chaque nom est dans les [fiches](fonctions/README.md#légende), et les anciens `func_...`
+dans [fonctions.tsv](fonctions/fonctions.tsv). Pour trouver une fonction : `config/eu/arm9/symbols.txt` (main) ou
 `config/eu/arm9/overlays/ovNNN/symbols.txt`, puis le fichier du même nom dans `src/auto/`.
 
 ### Rôle des overlays
 
-Le chargement passe par `func_02000f44(slot)` et la table `data_02035880` (main). Rôles repérés par lecture du C et par
+Le chargement passe par `Sys_LoadOverlayByIndex(slot)` (0x02000f44) et la table `data_02035880` (main). Rôles repérés par lecture du C et par
 le runtime natif :
 
 | Overlay | Rôle | Chargé par | Vu à l'écran |
 | --- | --- | --- | --- |
 | `ov000` | état principal du jeu, boucle des écrans (`OverLayControl` 0x020421dc, `CallMenuRoutine`, `AnaGameLoadAndWorkInit`, `PlayMovieRoutine`) | toujours | oui |
 | `ov003` | carte de bataille, matériaux 3D, unités ; `SetUpSenarioScript` (0x02098ec8) | `AnaGameLoadAndWorkInit` | oui |
-| `ov004` | partie du jeu en cours (contient du C++) | `AnaGameLoadAndWorkInit` | oui |
+| `ov004` | moteur 3D, effets et scènes animées (C++) | `AnaGameLoadAndWorkInit` | oui |
 | `ov005`-`ov106` | scripts de scénario : scénario *n* = overlay `ov005 + n` (102 scénarios, 0 à 101) ; `ov105` = fin de bataille VS | `SetUpSenarioScript(n)` | 88 / 102 vus |
-| `ov107`, `ov108` | logique des unités | `ReadUnitLogic` | ov107 oui |
+| `ov107`, `ov108` | logique des unités : histoire (`ov107`), combats libres et événements 50 et plus (`ov108`) | `ReadUnitLogic` | ov107 oui |
 | `ov109` | intérieur du vaisseau | `IntoShipInner` | non vérifié |
 | `ov110` | vidéos | `PlayMovieRoutine` | non vérifié |
 | `ov111` | carte du monde | `OverLayControl` | oui |
-| `ov112` | non identifié | `OverLayControl` | - |
+| `ov112` | préparation avant une mission (« Sally » : choix des unités, équipement) | `OverLayControl` | oui |
 | `ov113` | menu titre | `OverLayControl` | oui |
 | `ov114` | choix de la sauvegarde | `CallMenuRoutine`, `OverLayControl` | oui |
-| `ov115`-`ov117`, `ov120` | menus / écrans à sprites (rôle exact non vérifié) | `OverLayControl` | - |
-| `ov118` | mission | `OverLayControl` | oui |
-| `ov119` | tutoriel | `OverLayControl` | oui |
-| `ov121` | jeu en liaison sans fil / VS (d'après `GetVSErrorByError_Link`, non vérifié) | `OverLayControl` | - |
+| `ov115` | options | `OverLayControl` | - |
+| `ov116` | résultats de mission (rang, récompenses) | `OverLayControl` | - |
+| `ov117` | encyclopédie | `OverLayControl` | - |
+| `ov118` | histoire : chapitres | `OverLayControl` | oui |
+| `ov119` | scènes de dialogue et tutoriels (`event2.bin`) | `OverLayControl` | oui |
+| `ov120` | combat libre : choix de la carte | `OverLayControl` | - |
+| `ov121` | salon de la partie sans fil | `OverLayControl` | - |
 | `ov122`, `ov123` | réseau : `ov123` = pile Wi-Fi/DWC (TCP, sockets, voir `ov123_network.h`, `ov123_wireless.h`), chargé par `ov122` | `ov122` | - |
 
 Exemple connu : scénario 10 = château de Valsena, `ov015`. Un script local (melonDS + GDB, point d'arrêt sur
@@ -114,11 +123,11 @@ deux structures de 28 octets copiées sur la pile, puis `for (;;) switch (work->
 
 - `work` = `data_ov000_02051548` ; `step` = champ de 16 bits à +0xD4 ; autres champs lus : un bit à +0xD0, un champ de
   4 bits à +0xD0 (masque `0x1E000`), un bit à +0x760, un `s16` à +0x3A.
-- `func_ov003_0209a964(X)` change d'étape et « tombe » dans le `case X` : l'ordre des `case` dans le C suit donc
+- `EventDurringTitle(X)` (0x0209a964) change d'étape et « tombe » dans le `case X` : l'ordre des `case` dans le C suit donc
   l'enchaînement du script, pas l'ordre numérique.
-- `func_ov003_0209a0ec` (7 arguments) = déplacement de caméra avec attente (`CameraMoveAndWait`).
-- Exemples déjà matchés et lisibles : `func_ov028_020d0b80` (4000 octets), `ov012_020d0620`, `ov008_020d0630`, `ov025`,
-  deux scripts de 3 Ko dans `ov032`.
+- `CameraMoveAndWait` (0x0209a0ec, 7 arguments) = déplacement de caméra avec attente.
+- Exemples lisibles : `Scenario23_Main` (4000 octets), `Scenario7_Main`, `Scenario3_Main`. Voir la
+  [fiche des scénarios](fonctions/scenario.md).
 
 Modifier un scénario revient donc à modifier le `switch` de son overlay : ajouter un `case`, changer un appel de caméra
 ou de dialogue. La taille de l'overlay change alors : voir la section suivante.
@@ -172,7 +181,7 @@ python ../../../tools/match.py status    # état de la décomp
 
 Limites : un overlay qui grossit au point de chevaucher la zone mémoire d'un autre overlay chargé en même temps n'est pas
 géré automatiquement **(non vérifié sur HoM)**. Les fonctions en `-profile` appellent `__PROFILE_ENTRY` /
-`__PROFILE_EXIT` (ex-`func_0200fb24` / `func_0200fb28`) et gardent leur nom dans `.data` : conserver ces appels en
+`__PROFILE_EXIT` et gardent leur nom dans `.data` : conserver ces appels en
 recompilant avec le même profil (`config/eu/compilers.txt`).
 
 ## Formats de fichiers et assets
@@ -186,7 +195,7 @@ de jeu commence par `AHE` (EU, USA et JP).
 
 | Fichier | Taille | Contenu |
 | --- | --- | --- |
-| `data/skana.dat` | 74,1 Mo | archive des vidéos (décodeur vidéo du jeu en ITCM, 0x01ff8380-0x01ffd6dc) |
+| `data/skana.dat` | 74,1 Mo | archive principale : textes, cartes, tables, graphismes et vidéos (`ReadAnaFile` ; film *n* = `11/(n*2)`, décodeur en ITCM) |
 | `data/sound_data.sdat` | 20,9 Mo | SDAT Nitro standard : séquences SSEQ, SSAR, banques SBNK, ondes |
 | `data/eventchar.dat` | 4,4 Mo | table de morceaux : personnages des scènes |
 | `data/titleload.dat`, `title.dat` | 890 Ko, 55 Ko | écran titre / chargement |
@@ -221,7 +230,8 @@ Hors sprites, modèles, sons, vidéos et archive `sar` (lus par F6), les rôles 
   puis par texture : taille u32, format u16 - 1 = 4 bpp, 2 = 8 bpp -, u16, largeur et hauteur u16), leurs pixels, puis
   une palette par texture. **La géométrie qui suit n'est pas décodée.**
 - **Archive `sar `** : blocs `cmp ` à partir de 0x18, chacun contenant un bloc `lz7 ` dont le flux LZ77 commence à +0x18.
-- **Scripts d'événements** : affichés en mots de 32 bits, huit par ligne ; le jeu de commandes n'est **pas décodé**.
+- **Scripts d'événements** : affichés en mots de 32 bits, huit par ligne. Les commandes sont identifiées dans le code (0x52 pour la
+  carte du monde, `WorldMap_OpXX_...` ; 0x53 pour les scènes, `Event_CmdXX_...`), mais aucun outil ne les affiche encore.
 
 Côté code, le même format d'OBJ apparaît dans `include/sprite_choice.h` (`SpritePart` : x, y, tuile, drapeaux
 pal/hf/vf/shape/sz) et `include/ov120_sprite.h` : c'est le pont entre les fichiers et les fonctions qui les affichent.
@@ -281,11 +291,54 @@ sans compilateur).
 
 Pour HoM, les adresses viennent de la décomp : `config/eu/arm9/symbols.txt` et `overlays/ovNNN/symbols.txt`, avec les
 noms `-profile`. Pistes d'accroche : `data_ov000_02051548` (état de jeu, étape de scène à +0xD4),
-`func_ov003_0209a964` (changement d'étape de scène), `SetUpSenarioScript` (0x02098ec8, choix du scénario),
+`EventDurringTitle` (0x0209a964, changement d'étape de scène), `calcDamage` (0x020975b4), `SetUpSenarioScript` (0x02098ec8, choix du scénario),
 `OverLayControl` (0x020421dc). Dans `"games"`, listez le SHA1 EU (`1cd64ce2...`) : les adresses USA et JP diffèrent.
 
-**Non vérifié sur HoM** : `api->hook` sur une fonction d'overlay quand plusieurs overlays occupent la même adresse
-(`overlays: multi`) - l'accroche vise-t-elle le bon overlay ? Aucun mod HoM n'a encore été écrit.
+#### Exemples essayés sur HoM
+
+Lancer la mission 3 au lieu de la première, en Luau :
+
+```lua
+nds.hook(0x02098ec8, function(numero, r1, r2, r3, original)  -- SetUpSenarioScript
+	if numero == 1 then numero = 3 end  -- la mission 3 remplace la 1
+	return original(numero, r1, r2, r3)
+end)
+```
+
+Doubler les dégâts du joueur, en C :
+
+```c
+#include "nds_mod.h"
+#include "nds_util.h"
+
+static const nds_api *api;
+static nds_fn original;
+
+/* calcDamage(attaquant, cible, attaque, resultat, ...) : 0x020975b4 */
+static nds_u64 degats(nds_u32 r0, nds_u32 r1, nds_u32 r2, nds_u32 r3, nds_u32 a0, nds_u32 a1, nds_u32 a2, nds_u32 a3,
+                      nds_u32 a4, nds_u32 a5, nds_u32 a6, nds_u32 a7, nds_u32 a8, nds_u32 a9) {
+    nds_u64 r = original(r0, r1, r2, r3, a0, a1, a2, a3, a4, a5, a6, a7, a8, a9);
+    if ((api->read32(r0 + 4) & 15) == 0) {              /* nation 0 : le joueur */
+        nds_u32 w = api->read32(r3), d = (w >> 4 & 0x3FFF) * 2;
+        if (d > 999) d = 999;
+        api->write32(r3, (w & ~0x3FFF0u) | d << 4);     /* bits 4 a 17 : degats */
+    }
+    return r;
+}
+
+NDS_MOD_EXPORT int nds_mod_load(const nds_api *a, nds_mod *mod) {
+    api = a;
+    return a->hook(mod, 0x020975b4, (void *) degats, (void **) &original);
+}
+```
+
+Ces deux mods, et les autres recettes des [fiches](fonctions/README.md) (ressources, objets, caméra, brouillard, PV), ont
+été essayés le 2026-12-30 sur le runtime natif, dans une bataille : accrocher une fonction d'`ov000` ou d'`ov003` marche avec
+`overlays: multi`.
+
+**Non vérifié** : une accroche sur un overlay dont l'adresse sert aussi à un autre (scénarios, IA, écrans `ov109` et plus).
+L'accroche vise une adresse : contrôlez que le bon overlay est chargé, comme expliqué dans
+[Adresses et overlays](fonctions/README.md#adresses-et-overlays).
 
 ### Mods de base : état pour HoM
 
@@ -296,7 +349,7 @@ Le dépôt [liolu/nds-game-studio-mods](https://github.com/liolu/nds-game-studio
 | Mod | Comment il marche | Ce qu'il faudrait pour HoM |
 | --- | --- | --- |
 | 60 images/s | demande la fonction `interpolate` du runtime (`AL7E/native.json` : `{"features": ["interpolate"]}`) : une image 3D intermédiaire entre deux images du jeu, vitesse inchangée | ajouter un dossier `AHEP/native.json` identique et `AHEP` dans `games` ; le résultat sur les batailles 3D de HoM n'a **jamais été essayé** |
-| Caméra libre (2.0, natif) | accroche la fonction qui calcule la vue (Lego : `0x020ace50`, caméra en `0x02109cd4`) ; C détache, V gèle la scène en sautant la mise à jour du niveau | trouver la caméra de la carte de bataille (`ov003`) et la fonction de mise à jour de la bataille : **non identifiées** |
+| Caméra libre (2.0, natif) | accroche la fonction qui calcule la vue (Lego : `0x020ace50`, caméra en `0x02109cd4`) ; C détache, V gèle la scène en sautant la mise à jour du niveau | caméra identifiée (`SetCameraPoint` 0x02073fb0, angles et distance à +0x1E0 de l'état de bataille, [fiche caméra](fonctions/camera.md)), une image de bataille = `onceLoopOnAna` 0x02098318 : le mod reste à écrire |
 | 1re personne (2.0, natif) | place la caméra aux yeux du héros, souris = regard, bras visibles | HoM est un jeu de stratégie en vue de dessus sans héros contrôlé directement : intérêt limité, rien de fait |
 | Passer l'intro | saute logos et texte d'ouverture | la vidéo d'intro est déjà sautée par le runtime (`nds_gate_skip`) ; les logos restent |
 
@@ -375,16 +428,14 @@ Ce qui suit n'a pas été essayé ou reste inconnu ; c'est aussi la liste des co
 | --- | --- |
 | Runtime natif USA / JP | plante au démarrage (saut vers l'adresse 0) |
 | Mods de base sur HoM | aucun ne déclare `AHEP` ; 60 images/s via `interpolate` jamais essayé sur HoM |
-| Caméra de la carte de bataille | adresse et fonction de calcul de la vue non identifiées |
-| `api->hook` sur un overlay partageant ses adresses (`overlays: multi`) | comportement non vérifié |
+| `api->hook` sur un overlay partageant ses adresses (scénarios, IA, écrans) | comportement non vérifié ; `ov000` et `ov003` : essayé, marche |
 | Vidéo d'intro | sautée par le runtime ; le décodeur (mode `shared_regs`) lit encore hors du flux |
-| Rôle de `ov112`, `ov115`-`ov117`, `ov120`, `ov121` | déduit des appelants seulement |
-| Scénarios 28, 29, 33, 35-39, 93-98 | retombent sur l'écran titre quand on les force : overlay jamais vu à l'écran |
-| Géométrie de `model0x.bin`, commandes de `event/*.bin`, données de `Archive.sar` | non décodées |
+| Noms descriptifs des fonctions | viennent de la lecture du code ; la [fiabilité](fonctions/README.md#légende) de chacun est indiquée |
+| Scénarios 28, 29, 33, 35-39, 93-98 | vides : leur script ne fait rien et le jeu revient au titre |
+| Géométrie de `model0x.bin`, données de `Archive.sar` | non décodées ; commandes de `event/*.bin` nommées dans le code, sans outil |
 | Fonds de `story`, `title`, `wifi`, `wireless` | tuiles lues, carte de tuiles non trouvée |
 | Réimport des sprites « shap », textures, vidéos de HoM | pas de recette (sprites, textures) ou jamais essayé (vidéos) |
 | Rebuild avec des fichiers d'`extract/eu/files/` modifiés ou un overlay agrandi | non essayé |
-| 220 fonctions EU non matchées (6,9 % du code) | encore en assembleur dans le build : modifiables seulement en asm |
 
 ### Sources
 

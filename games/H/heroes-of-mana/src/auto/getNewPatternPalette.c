@@ -20,7 +20,7 @@ typedef struct G {
 } G;
 extern G *data_ov000_02051548;
 Pal *SearchObjPal(u32, u32);
-void *func_0200ed38(u32, s32, s32);
+void *OS_AllocFromHeap(u32, s32, s32);
 void MIi_CpuClear16(s16, void *, s32);
 void *ReadAnaFile(s32, Q *, u32 *);
 
@@ -30,7 +30,7 @@ Pal *getNewPatternPalette(u32 id, u32 mode) {
     Q q;
     p = SearchObjPal(id, mode);
     if (p == 0) {
-        p = func_0200ed38(0, -1, 0x10);
+        p = OS_AllocFromHeap(0, -1, 0x10);
         MIi_CpuClear16(0, p, 0x10);
         p->id   = id;
         p->cnt  = 1;

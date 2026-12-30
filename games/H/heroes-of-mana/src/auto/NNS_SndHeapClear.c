@@ -17,9 +17,9 @@ typedef struct {
 
 M2C_UNK EraseSync();                                /* extern */
 void *NNS_FndGetPrevListObject(void *, void *);     /* extern */
-M2C_UNK func_020055ac(Heap *);                      /* extern */
-M2C_UNK func_020078b4(void *, void *);              /* extern */
-M2C_UNK func_020081b4(s32, M2C_UNK);                /* extern */
+M2C_UNK SndHeap_NewSection(Heap *);                      /* extern */
+M2C_UNK NNS_FndRemoveListObject(void *, void *);              /* extern */
+M2C_UNK NNS_FndFreeToFrmHeap(s32, M2C_UNK);                /* extern */
 
 void NNS_SndHeapClear(Heap *heap) {
     Node *node;
@@ -40,13 +40,13 @@ void NNS_SndHeapClear(Heap *heap) {
                 }
                 q = NNS_FndGetPrevListObject(p, q);
             }
-            func_020078b4(&heap->list, p);
+            NNS_FndRemoveListObject(&heap->list, p);
             p = NNS_FndGetPrevListObject(&heap->list, NULL);
         } while (p != NULL);
     }
-    func_020081b4(heap->size, 3);
+    NNS_FndFreeToFrmHeap(heap->size, 3);
     if (flag != 0) {
         EraseSync();
     }
-    func_020055ac(heap);
+    SndHeap_NewSection(heap);
 }

@@ -10,6 +10,8 @@ No game assets in this repository: see `extract/README.md`.
 
 Modding guide: [docs/modding.md](docs/modding.md) (English) · [docs/modding.fr.md](docs/modding.fr.md) (français).
 
+All the functions by category, with addresses and mod recipes: [docs/fonctions](docs/fonctions/README.md) (français).
+
 ## Progress
 
 <!-- progress:start -->
@@ -25,7 +27,7 @@ Modding guide: [docs/modding.md](docs/modding.md) (English) · [docs/modding.fr.
 | Other libraries | 9 | 9/9 | 0.08% |
 | Game code: `src/data/` | 3510 | 0/0 | 0.00% |
 
-*Updated 2026-12-27 by `python ../../../tools/match.py progress` ([DS Decomp Studio](https://github.com/liolu/ds-decomp-studio)). A function counts only when it compiles to the exact same bytes and the ROM still rebuilds byte for byte.*
+*Updated 2026-12-30 by `python ../../../tools/match.py progress` ([DS Decomp Studio](https://github.com/liolu/ds-decomp-studio)). A function counts only when it compiles to the exact same bytes and the ROM still rebuilds byte for byte.*
 <!-- progress:end -->
 
 ```shell

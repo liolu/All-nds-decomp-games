@@ -3,9 +3,9 @@
 extern u8 data_02036744;
 s32 GetFilePosForSkana(void);
 s32 FS_SeekFile(void *, s32, s32);
-void func_0200fddc(void);
-void *func_0200ed38(u32, s32, s32);
-void func_0201360c(void *, void *, s32);
+void OS_Terminate(void);
+void *OS_AllocFromHeap(u32, s32, s32);
+void FS_ReadFile(void *, void *, s32);
 void *ReadAnaFile(s32 a, s32 b, s32 *size) {
     s32 pos = GetFilePosForSkana();
     void *buf;
@@ -13,9 +13,9 @@ void *ReadAnaFile(s32 a, s32 b, s32 *size) {
         return 0;
     }
     if (FS_SeekFile(&data_02036744, pos, 0) == 0) {
-        func_0200fddc();
+        OS_Terminate();
     }
-    buf = func_0200ed38(0, -1, *size);
-    func_0201360c(&data_02036744, buf, *size);
+    buf = OS_AllocFromHeap(0, -1, *size);
+    FS_ReadFile(&data_02036744, buf, *size);
     return buf;
 }

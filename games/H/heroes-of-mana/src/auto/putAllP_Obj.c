@@ -118,8 +118,8 @@ void putOneP_ObjsKage(s32, s32, s32, s32, s32, s32, s32);
 void SetGXGYforModel(Obj *);
 s32 searchHookSamePosObj(s32, s32);
 void putOneP_Obj(Obj *);
-void func_020085a4(Mtx33 *, s32, s32);
-void func_020085c0(Mtx33 *, s32, s32);
+void MTX_RotX33_(Mtx33 *, s32, s32);
+void MTX_RotY33_(Mtx33 *, s32, s32);
 void MTX_MultVec33(Vec *, Mtx33 *, Vec *);
 void PutNoneAnimeTex(void *, s32, s32, s32, s32, s32);
 s32 CheckCanTargetting(Obj *);
@@ -209,12 +209,11 @@ void putAllP_Obj(void) {
                                 in.x = 0;
                                 in.y = 0x5dc0;
                                 in.z = obj->h9e * 0x2aa - 0x800;
-                                func_020085a4(&mtx, data_02030644[((u16) ((-g->w1e4 << 16) / 1200) >> 4) * 2],
-                                              data_02030644[((u16) ((-g->w1e4 << 16) / 1200) >> 4) * 2 + 1]);
+                                MTX_RotX33_(&mtx, data_02030644[((u16) ((-g->w1e4 << 16) / 1200) >> 4) * 2],
+                                            data_02030644[((u16) ((-g->w1e4 << 16) / 1200) >> 4) * 2 + 1]);
                                 MTX_MultVec33(&in, &mtx, &out);
-                                func_020085c0(&mtx,
-                                              data_02030644[((u16) ((-data_ov000_02051548->w1e0 << 16) / 1200) >> 4) * 2],
-                                              data_02030644[((u16) ((-data_ov000_02051548->w1e0 << 16) / 1200) >> 4) * 2 + 1]);
+                                MTX_RotY33_(&mtx, data_02030644[((u16) ((-data_ov000_02051548->w1e0 << 16) / 1200) >> 4) * 2],
+                                            data_02030644[((u16) ((-data_ov000_02051548->w1e0 << 16) / 1200) >> 4) * 2 + 1]);
                                 MTX_MultVec33(&out, &mtx, &in);
                                 PutNoneAnimeTex((u8 *) data_ov000_02051548 + 0x528, tex, obj->x40 + in.x,
                                                 in.y + (obj->y44 + obj->w4c), obj->z48 + in.z, obj->f3);
@@ -245,12 +244,11 @@ void putAllP_Obj(void) {
                                 in.x = 0;
                                 in.y = 0x4e20;
                                 in.z = obj->h9e * 0x2aa + 0x800;
-                                func_020085a4(&mtx, data_02030644[((u16) ((-g->w1e4 << 16) / 1200) >> 4) * 2],
-                                              data_02030644[((u16) ((-g->w1e4 << 16) / 1200) >> 4) * 2 + 1]);
+                                MTX_RotX33_(&mtx, data_02030644[((u16) ((-g->w1e4 << 16) / 1200) >> 4) * 2],
+                                            data_02030644[((u16) ((-g->w1e4 << 16) / 1200) >> 4) * 2 + 1]);
                                 MTX_MultVec33(&in, &mtx, &out);
-                                func_020085c0(&mtx,
-                                              data_02030644[((u16) ((-data_ov000_02051548->w1e0 << 16) / 1200) >> 4) * 2],
-                                              data_02030644[((u16) ((-data_ov000_02051548->w1e0 << 16) / 1200) >> 4) * 2 + 1]);
+                                MTX_RotY33_(&mtx, data_02030644[((u16) ((-data_ov000_02051548->w1e0 << 16) / 1200) >> 4) * 2],
+                                            data_02030644[((u16) ((-data_ov000_02051548->w1e0 << 16) / 1200) >> 4) * 2 + 1]);
                                 MTX_MultVec33(&out, &mtx, &in);
                                 PutNoneAnimeTex((u8 *) data_ov000_02051548 + 0x510, tex, obj->x40 + in.x,
                                                 in.y + (obj->y44 + obj->w4c), obj->z48 + in.z, obj->f3);

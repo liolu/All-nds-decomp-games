@@ -22,7 +22,7 @@ s32 FX_Atan2Idx(s32, s32);
 void MIi_CpuCopy16(void *, void *, s32);
 void SetFlyArmAOM(void *, void *, u32);
 void SetOneFlyArmWork(V3 *, u16, s32, s32, s32, u32, void *);
-void *func_0200ed38(s32, s32, s32);
+void *OS_AllocFromHeap(s32, s32, s32);
 s32 _s32_div_f(s32, s32);
 extern G *data_0203673c;
 
@@ -38,7 +38,7 @@ void SetAroundworkBoth(O *arg0) {
 
     r5  = arg0->xe;
     r4  = arg0->x12;
-    r7  = func_0200ed38(0, -1, 0xC);
+    r7  = OS_AllocFromHeap(0, -1, 0xC);
     v.x = arg0->x8 * 0x10;
     v.y = arg0->xa * 0x10;
     v.z = arg0->xc * 0x10;
@@ -62,7 +62,7 @@ void SetAroundworkBoth(O *arg0) {
             if (cnt == 0) {
                 break;
             }
-            r7 = func_0200ed38(0, -1, 0xC);
+            r7 = OS_AllocFromHeap(0, -1, 0xC);
             MIi_CpuCopy16(r5b, r7, 0xC);
             ang += r8;
         } while (cnt != 0);

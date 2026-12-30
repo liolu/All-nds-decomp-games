@@ -1,42 +1,42 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-extern u8 func_ov004_020bb9b0[];
-extern u8 func_ov004_020bb9dc[];
-extern u8 func_ov004_020bba3c[];
-extern u8 func_ov004_020bba44[];
-extern u8 func_ov004_020bba4c[];
-extern u8 func_ov004_020bba54[];
-extern u8 func_ov004_020bba5c[];
-extern u8 func_ov004_020bba84[];
-extern u8 func_ov004_020bbad8[];
-extern u8 func_ov004_020bbaec[];
-extern u8 func_ov004_020bbb08[];
-extern u8 func_ov004_020bbb60[];
-extern u8 func_ov004_020bbba8[];
-extern u8 func_ov004_020bbbbc[];
+extern u8 TexturePalette_Destruct[];
+extern u8 TexturePalette_DeleteDtor[];
+extern u8 TexturePalette_GetFormat[];
+extern u8 TexturePalette_GetColorCount[];
+extern u8 TexturePalette_GetVramAddr[];
+extern u8 TexturePalette_GetByteSize[];
+extern u8 TexturePalette_QueueUpload[];
+extern u8 TexturePalette_ApplyPlttBase[];
+extern u8 Palette16_Destruct[];
+extern u8 Palette16_DeleteDtor[];
+extern u8 Palette16_UploadColors[];
+extern u8 Palette16_SetColor[];
+extern u8 Palette16_EndEdit[];
+extern u8 Palette16_GetColor[];
 
-u32 data_ov004_020cd8a8[10] = {(u32) &func_ov004_020bb9b0,
-                               (u32) &func_ov004_020bb9dc,
-                               (u32) &func_ov004_020bba3c,
-                               (u32) &func_ov004_020bba44,
-                               (u32) &func_ov004_020bba4c,
-                               (u32) &func_ov004_020bba54,
-                               (u32) &func_ov004_020bba5c,
-                               (u32) &func_ov004_020bba84,
+u32 data_ov004_020cd8a8[10] = {(u32) &TexturePalette_Destruct,
+                               (u32) &TexturePalette_DeleteDtor,
+                               (u32) &TexturePalette_GetFormat,
+                               (u32) &TexturePalette_GetColorCount,
+                               (u32) &TexturePalette_GetVramAddr,
+                               (u32) &TexturePalette_GetByteSize,
+                               (u32) &TexturePalette_QueueUpload,
+                               (u32) &TexturePalette_ApplyPlttBase,
                                0x00000000,
                                0x00000000};
-u32 data_ov004_020cd8d0[14] = {(u32) &func_ov004_020bbad8,
-                               (u32) &func_ov004_020bbaec,
-                               (u32) &func_ov004_020bba3c,
-                               (u32) &func_ov004_020bba44,
-                               (u32) &func_ov004_020bba4c,
-                               (u32) &func_ov004_020bba54,
-                               (u32) &func_ov004_020bba5c,
-                               (u32) &func_ov004_020bba84,
-                               (u32) &func_ov004_020bbb08,
-                               (u32) &func_ov004_020bbb60,
-                               (u32) &func_ov004_020bbba8,
-                               (u32) &func_ov004_020bbbbc,
+u32 data_ov004_020cd8d0[14] = {(u32) &Palette16_Destruct,
+                               (u32) &Palette16_DeleteDtor,
+                               (u32) &TexturePalette_GetFormat,
+                               (u32) &TexturePalette_GetColorCount,
+                               (u32) &TexturePalette_GetVramAddr,
+                               (u32) &TexturePalette_GetByteSize,
+                               (u32) &TexturePalette_QueueUpload,
+                               (u32) &TexturePalette_ApplyPlttBase,
+                               (u32) &Palette16_UploadColors,
+                               (u32) &Palette16_SetColor,
+                               (u32) &Palette16_EndEdit,
+                               (u32) &Palette16_GetColor,
                                0x00000000,
                                0x00000000};

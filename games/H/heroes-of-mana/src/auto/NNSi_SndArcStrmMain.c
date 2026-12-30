@@ -20,12 +20,12 @@ typedef struct {
 extern StrmPlayer data_02037fac[4];
 extern s16 data_020348b8[];
 
-void func_020073dc(StrmPlayer *p);
+void SndArcStrm_ForceStopStrm(StrmPlayer *p);
 s32 NNS_SndStrmStart(StrmPlayer *p);
-void func_020077f0(void *f);
+void NNSi_SndFaderUpdate(void *f);
 s32 NNSi_SndFaderGet(void *f);
-void func_020048f0(StrmPlayer *p, s32 v);
-s32 func_020077d8(void *f);
+void NNS_SndStrmSetVolume(StrmPlayer *p, s32 v);
+s32 NNSi_SndFaderIsFinished(void *f);
 
 void NNSi_SndArcStrmMain(void) {
     s32 i;
@@ -38,7 +38,7 @@ void NNSi_SndArcStrmMain(void) {
             continue;
         }
         if (p->f114 == 0) {
-            func_020073dc(p);
+            SndArcStrm_ForceStopStrm(p);
             continue;
         }
         if (p->start && p->f118 != 0) {
@@ -49,16 +49,16 @@ void NNSi_SndArcStrmMain(void) {
         if (!p->playing) {
             continue;
         }
-        func_020077f0(p->fader);
+        NNSi_SndFaderUpdate(p->fader);
         v0  = data_020348b8[p->vol];
         v1  = data_020348b8[NNSi_SndFaderGet(p->fader) >> 8];
         vol = v1 + v0;
         if (vol != p->curVol) {
-            func_020048f0(p, vol);
+            NNS_SndStrmSetVolume(p, vol);
             p->curVol = vol;
         }
-        if (p->autoStop && func_020077d8(p->fader) != 0) {
-            func_020073dc(p);
+        if (p->autoStop && NNSi_SndFaderIsFinished(p->fader) != 0) {
+            SndArcStrm_ForceStopStrm(p);
         }
     }
 }

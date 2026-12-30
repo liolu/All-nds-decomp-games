@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK func_02021318(s32, M2C_UNK, s32);
+M2C_UNK memcpy(s32, M2C_UNK, s32);
 
 s32 __StringWrite(void *arg0, M2C_UNK arg1, s32 arg2) {
     s32 temp_r3;
@@ -13,7 +13,7 @@ s32 __StringWrite(void *arg0, M2C_UNK arg1, s32 arg2) {
     if ((u32) (temp_r3 + var_r5) > temp_r2) {
         var_r5 = temp_r2 - temp_r3;
     }
-    func_02021318(M2C_FIELD(arg0, s32 *, 0) + temp_r3, arg1, var_r5);
+    memcpy(M2C_FIELD(arg0, s32 *, 0) + temp_r3, arg1, var_r5);
     M2C_FIELD(arg0, s32 *, 8) = (s32) (M2C_FIELD(arg0, s32 *, 8) + var_r5);
     return 1;
 }

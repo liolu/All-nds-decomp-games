@@ -18,7 +18,7 @@ extern s32 WH_EndScan(void);
 extern void WH_Reset(void);
 extern void WH_ChangeSysState(s32);
 extern s32 WH_StateInEndChildKeyShare(void);
-extern s32 func_0201a380(void *);
+extern s32 WM_EndDataSharing(void *);
 extern s32 WH_StateInEndChildMP(void);
 extern s32 WH_StateInEndParentKeyShare(void);
 extern s32 WH_StateInEndParentMP(void);
@@ -52,7 +52,7 @@ void WH_Finalize(void) {
             }
             break;
         case 5:
-            if (func_0201a380(data_ov003_020b7000)) {
+            if (WM_EndDataSharing(data_ov003_020b7000)) {
                 WH_Reset();
                 break;
             }
@@ -67,7 +67,7 @@ void WH_Finalize(void) {
             }
             break;
         case 4:
-            if (func_0201a380(data_ov003_020b7000)) {
+            if (WM_EndDataSharing(data_ov003_020b7000)) {
                 WH_Reset();
                 break;
             }

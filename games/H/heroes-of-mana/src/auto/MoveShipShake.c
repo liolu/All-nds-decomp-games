@@ -11,7 +11,7 @@ typedef struct Mt {
     s32 a[4];
 } Mt;
 void G2x_SetBGyAffine_(u32, void *, s32, s32, s32, s32);
-void func_020083e0(void *);
+void MTX_Identity22_(void *);
 extern s8 data_ov109_020e9ab0[];
 extern Gm *data_ov109_020ea340;
 
@@ -21,7 +21,7 @@ void MoveShipShake(void) {
     if (data_ov109_020ea340->cnt != 0) {
         data_ov109_020ea340->cnt     = data_ov109_020ea340->cnt - 1;
         *(volatile s32 *) 0x04000010 = data_ov109_020e9ab0[data_ov109_020ea340->cnt] & 0x1FF;
-        func_020083e0(&m);
+        MTX_Identity22_(&m);
         G2x_SetBGyAffine_(0x04000020, &m, data_ov109_020e9ab0[data_ov109_020ea340->cnt], 0, 0, 0);
         G2x_SetBGyAffine_(0x04000030, &m, data_ov109_020e9ab0[data_ov109_020ea340->cnt], 0, 0, 0);
     }

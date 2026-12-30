@@ -18,7 +18,7 @@ typedef struct {
     u16 h154;
 } Ctl;
 
-void func_020083e0(void *);
+void MTX_Identity22_(void *);
 void G3X_Init(void);
 void G3X_InitMtxStack(void);
 void GX_SetBankForBG(s32);
@@ -35,17 +35,17 @@ void GX_BeginLoadBGExtPltt(void);
 void DC_FlushAll(void);
 void GX_LoadBGExtPltt(void *, u32, u32);
 void GX_EndLoadBGExtPltt(void);
-void *func_0200ed38(u32, s32, s32);
+void *OS_AllocFromHeap(u32, s32, s32);
 void MIi_CpuCopy16(void *, void *, s32);
 void OS_FreeToHeap(u32, s32, void *);
 void GX_LoadBGPltt(void *, s32, s32);
-void func_0200bc84(void *, s32, s32);
-void func_0200b9e4(void *, s32, s32);
-void func_0200be04(void *, s32, s32);
-void func_0200bb64(void *, s32, s32);
-void func_0200bbc4(void *, s32, s32);
+void GX_LoadBG0Char(void *, s32, s32);
+void GX_LoadBG0Scr(void *, s32, s32);
+void GX_LoadBG2Char(void *, s32, s32);
+void GX_LoadBG2Scr(void *, s32, s32);
+void GX_LoadBG3Scr(void *, s32, s32);
 void G2x_SetBGyAffine_(volatile u16 *, void *, s32, s32, s32, s32);
-void func_0200acd8(volatile u32 *, s32, s32, s32, s32);
+void G2x_SetBlendAlpha_(volatile u32 *, s32, s32, s32, s32);
 
 extern u8 *data_ov109_020ea340;
 extern Ctl *data_ov000_0205154c;
@@ -63,7 +63,7 @@ void AengineSetUpForShipInner(void) {
     volatile u32 *disp = (volatile u32 *) 0x04000000;
     volatile u16 *bg;
 
-    func_020083e0(mtx);
+    MTX_Identity22_(mtx);
     G3X_Init();
     G3X_InitMtxStack();
     *disp = (*disp & 0xFFCFFFEF) | 0x10 | 0x200000;
@@ -87,7 +87,7 @@ void AengineSetUpForShipInner(void) {
     GX_LoadBGExtPltt(buf, 0x4000, s20);
     GX_LoadBGExtPltt(buf, 0x6000, s20);
     GX_EndLoadBGExtPltt();
-    ((Ship *) data_ov109_020ea340)->w35c = func_0200ed38(0, -1, 0x20);
+    ((Ship *) data_ov109_020ea340)->w35c = OS_AllocFromHeap(0, -1, 0x20);
     MIi_CpuCopy16((u8 *) buf + 0x80, ((Ship *) data_ov109_020ea340)->w35c, 0x20);
     if (buf != 0) {
         OS_FreeToHeap(0, -1, buf);
@@ -108,13 +108,13 @@ void AengineSetUpForShipInner(void) {
     buf                                 = ReadShipsCompFile(1, 1, &s18);
     ((ShipH *) data_ov109_020ea340)->h8 = s18 / 32;
     DC_FlushAll();
-    func_0200bc84(buf, 0, s18);
+    GX_LoadBG0Char(buf, 0, s18);
     if (buf != 0) {
         OS_FreeToHeap(0, -1, buf);
     }
     buf = ReadShipsCompFile(2, 2, &s14);
     DC_FlushAll();
-    func_0200b9e4(buf, 0, s14);
+    GX_LoadBG0Scr(buf, 0, s14);
     if (buf != 0) {
         OS_FreeToHeap(0, -1, buf);
     }
@@ -126,13 +126,13 @@ void AengineSetUpForShipInner(void) {
     G2x_SetBGyAffine_(bg + 11, mtx, 0, 0, 0, 0);
     buf = ReadShipsCompFile(1, 0, &s10);
     DC_FlushAll();
-    func_0200be04(buf, 0, s10);
+    GX_LoadBG2Char(buf, 0, s10);
     if (buf != 0) {
         OS_FreeToHeap(0, -1, buf);
     }
     buf = ReadShipsCompFile(2, 1, &sc);
     DC_FlushAll();
-    func_0200bb64(buf, 0, sc);
+    GX_LoadBG2Scr(buf, 0, sc);
     if (buf != 0) {
         OS_FreeToHeap(0, -1, buf);
     }
@@ -142,11 +142,11 @@ void AengineSetUpForShipInner(void) {
     G2x_SetBGyAffine_(bg + 17, mtx, 0, 0, 0, 0);
     buf = ReadShipsCompFile(2, 0, &s8);
     DC_FlushAll();
-    func_0200bbc4(buf, 0, s8);
+    GX_LoadBG3Scr(buf, 0, s8);
     if (buf != 0) {
         OS_FreeToHeap(0, -1, buf);
     }
     *disp = (*disp & ~0x1F00) | 0x1D00;
-    func_0200acd8((volatile u32 *) 0x04000050, 1, 12, 12, 5);
+    G2x_SetBlendAlpha_((volatile u32 *) 0x04000050, 1, 12, 12, 5);
     data_ov000_0205154c->h154 = 0x1D;
 }

@@ -39,9 +39,9 @@ extern Glb data_ov003_020b54e8;
 
 void MIi_CpuCopy16(void *, void *, s32);
 void SetTrsDataForEtc(void *, s32);
-void func_ov121_020f3294(s32, s32);
-s32 func_ov121_020ece28(void);
-void func_ov121_020f34dc(s32);
+void Wireless_OpenScreen(s32, s32);
+s32 Wireless_UpdateLobbyInput(void);
+void Wireless_CloseScreen(s32);
 void VBlankIntrWait(void);
 s32 CallTrsForLoop(void);
 void SetTrsObjCommand(s32, s32, s32, s32);
@@ -60,15 +60,15 @@ s32 Sample_SetUp2PlayerVS(void) {
         t.f = 9;
         MIi_CpuCopy16(data_ov003_020b532c, t.d, 0x48);
         SetTrsDataForEtc(&t, 0x4c);
-        func_ov121_020f3294(0x20, 0x400);
+        Wireless_OpenScreen(0x20, 0x400);
         z                        = 0;
         data_ov000_02051548->cnt = 0;
         for (;;) {
             if (data_ov000_02051548->cnt == 0) {
-                s32 r = func_ov121_020ece28();
+                s32 r = Wireless_UpdateLobbyInput();
                 switch (r) {
                     case 4:
-                        func_ov121_020f34dc(0x20);
+                        Wireless_CloseScreen(0x20);
                         {
                             ret = 4;
                             goto end;
@@ -101,24 +101,24 @@ s32 Sample_SetUp2PlayerVS(void) {
                 data_ov000_02051548->cnt--;
             }
             if (data_ov000_02051548->st == 0xb) {
-                func_ov121_020f34dc(0x20);
+                Wireless_CloseScreen(0x20);
                 {
                     ret = 0xd;
                     goto end;
                 }
             }
         }
-        func_ov121_020f34dc(0x20);
-        func_ov121_020f3294(0x2000, 0x40000000);
+        Wireless_CloseScreen(0x20);
+        Wireless_OpenScreen(0x2000, 0x40000000);
         for (;;) {
             if (data_ov000_02051548->st == 6) {
                 break;
             }
             {
-                s32 r = func_ov121_020ece28();
+                s32 r = Wireless_UpdateLobbyInput();
                 switch (r) {
                     case 4:
-                        func_ov121_020f34dc(0x2000);
+                        Wireless_CloseScreen(0x2000);
                         {
                             ret = 4;
                             goto end;
@@ -139,14 +139,14 @@ s32 Sample_SetUp2PlayerVS(void) {
                 }
             }
             if (data_ov000_02051548->st == 0xb) {
-                func_ov121_020f34dc(0x2000);
+                Wireless_CloseScreen(0x2000);
                 {
                     ret = 0xd;
                     goto end;
                 }
             }
         }
-        func_ov121_020f34dc(0x2000);
+        Wireless_CloseScreen(0x2000);
         data_ov000_02051548->cnt = 0;
         ReleaseTrsData();
         ana_InitDisplay3D();
@@ -154,7 +154,7 @@ s32 Sample_SetUp2PlayerVS(void) {
         data_ov000_02051548->w1cc = 1;
         data_ov000_02051548->h258 = data_ov003_020b532c[0];
     } else {
-        func_ov121_020f3294(0x200, 0x400);
+        Wireless_OpenScreen(0x200, 0x400);
         z                        = 0;
         data_ov000_02051548->cnt = 0;
         for (;;) {
@@ -166,10 +166,10 @@ s32 Sample_SetUp2PlayerVS(void) {
                 }
             }
             if (data_ov000_02051548->cnt == 0) {
-                s32 r = func_ov121_020ece28();
+                s32 r = Wireless_UpdateLobbyInput();
                 switch (r) {
                     case 4:
-                        func_ov121_020f34dc(0x20);
+                        Wireless_CloseScreen(0x20);
                         {
                             ret = 4;
                             goto end;
@@ -202,25 +202,25 @@ s32 Sample_SetUp2PlayerVS(void) {
                 data_ov000_02051548->cnt--;
             }
             if (data_ov000_02051548->st == 0xb) {
-                func_ov121_020f34dc(0x20);
+                Wireless_CloseScreen(0x20);
                 {
                     ret = 0xd;
                     goto end;
                 }
             }
         }
-        func_ov121_020f34dc(0x20);
-        func_ov121_020f3294(0x2000, 0x40000000);
+        Wireless_CloseScreen(0x20);
+        Wireless_OpenScreen(0x2000, 0x40000000);
         data_ov000_02051548->cnt = 0;
         for (;;) {
             if (data_ov000_02051548->st == 6) {
                 break;
             }
             {
-                s32 r = func_ov121_020ece28();
+                s32 r = Wireless_UpdateLobbyInput();
                 switch (r) {
                     case 4:
-                        func_ov121_020f34dc(0x2000);
+                        Wireless_CloseScreen(0x2000);
                         {
                             ret = 4;
                             goto end;
@@ -241,14 +241,14 @@ s32 Sample_SetUp2PlayerVS(void) {
                 }
             }
             if (data_ov000_02051548->st == 0xb) {
-                func_ov121_020f34dc(0x2000);
+                Wireless_CloseScreen(0x2000);
                 {
                     ret = 0xd;
                     goto end;
                 }
             }
         }
-        func_ov121_020f34dc(0x2000);
+        Wireless_CloseScreen(0x2000);
     }
     ret = 5;
 end:

@@ -9,12 +9,12 @@ typedef struct {
     u16 flags;
 } TpWork;
 extern TpWork data_0203a630;
-void func_020157a4(Cal *a, Cal *b);
+void TP_GetCalibratedPoint(Cal *a, Cal *b);
 s32 TP_GetCalibratedResult(Cal *out) {
     if (data_0203a630.flags & 1) {
         return 1;
     }
     *out = data_0203a630.cal;
-    func_020157a4(out, out);
+    TP_GetCalibratedPoint(out, out);
     return 0;
 }

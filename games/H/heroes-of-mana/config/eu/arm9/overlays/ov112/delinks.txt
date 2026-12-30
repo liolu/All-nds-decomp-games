@@ -4,203 +4,203 @@
     .data       start:0x020ec460 end:0x020ec580 kind:data align:32
     .bss        start:0x020ec580 end:0x020eede0 kind:bss align:32
 
-src/auto/func_ov112_020e1ce8.c:
+src/auto/Sally_MapHeroType60To1.c:
     complete
     .text       start:0x020e1ce8 end:0x020e1cf4
 
-src/auto/func_ov112_020e7bc8.c:
+src/auto/Sally_IsNotEqual.c:
     complete
     .text       start:0x020e7bc8 end:0x020e7bd8
 
-src/auto/func_ov112_020e2b28.c:
+src/auto/Sally_ShowIntroMessage.c:
     complete
     .text       start:0x020e2b28 end:0x020e2b3c
 
-src/auto/func_ov112_020e2774.c:
+src/auto/Sally_WaitFrames.c:
     complete
     .text       start:0x020e2774 end:0x020e278c
 
-src/auto/func_ov112_020e4340.c:
+src/auto/Sally_MakeTextKeyShort.c:
     complete
     .text       start:0x020e4340 end:0x020e4358
 
-src/auto/func_ov112_020e9b54.c:
+src/auto/Sally_IsStatusEntrySelected.c:
     complete
     .text       start:0x020e9b54 end:0x020e9b70
 
-src/auto/func_ov112_020e9b70.c:
+src/auto/Sally_IsStatusButtonPressed.c:
     complete
     .text       start:0x020e9b70 end:0x020e9b8c
 
-src/auto/func_ov112_020e9b8c.c:
+src/auto/Sally_GetStatusTextStyle.c:
     complete
     .text       start:0x020e9b8c end:0x020e9ba8
 
-src/auto/func_ov112_020e2754.c:
+src/auto/Sally_StepRandom.c:
     complete
     .text       start:0x020e2754 end:0x020e2774
 
-src/auto/func_ov112_020e4358.c:
+src/auto/Sally_MakeTextKeyLong.c:
     complete
     .text       start:0x020e4358 end:0x020e4378
 
-src/auto/func_ov112_020e2728.c:
+src/auto/Sally_InitRandom.c:
     complete
     .text       start:0x020e2728 end:0x020e2754
 
-src/auto/func_ov112_020e3b84.c:
+src/auto/Sally_TransferMainOam.c:
     complete
     .text       start:0x020e3b84 end:0x020e3bb0
 
-src/auto/func_ov112_020e3bb0.c:
+src/auto/Sally_TransferSubOam.c:
     complete
     .text       start:0x020e3bb0 end:0x020e3be0
 
-src/auto/func_ov112_020e7c34.c:
+src/auto/Sally_IsItemRowMarked.c:
     complete
     .text       start:0x020e7c34 end:0x020e7c68
 
-src/auto/func_ov112_020ead84.c:
+src/auto/Sally_LoadSlotPalette.c:
     complete
     .text       start:0x020ead84 end:0x020eadbc
 
-src/auto/func_ov112_020e5980.c:
+src/auto/Sally_RedrawItemRowNames.c:
     complete
     .text       start:0x020e5980 end:0x020e59bc
 
-src/auto/func_ov112_020e7204.c:
+src/auto/Sally_CompareRowsById.c:
     complete
     .text       start:0x020e7204 end:0x020e7240
 
-src/auto/func_ov112_020e7240.c:
+src/auto/Sally_CompareSkillRowsById.c:
     complete
     .text       start:0x020e7240 end:0x020e727c
 
-src/auto/func_ov112_020e7ce4.c:
+src/auto/Sally_RedrawSkillRowNames.c:
     complete
     .text       start:0x020e7ce4 end:0x020e7d20
 
-src/auto/func_ov112_020e42f0.c:
+src/auto/Sally_DrawLinkLevelIcon.c:
     complete
     .text       start:0x020e42f0 end:0x020e4340
 
-src/auto/func_ov112_020e8e24.c:
+src/auto/Sally_UnequipSkill.c:
     complete
     .text       start:0x020e8e24 end:0x020e8e7c
 
-src/auto/func_ov112_020e7bd8.c:
+src/auto/Sally_IsButtonHighlighted.c:
     complete
     .text       start:0x020e7bd8 end:0x020e7c34
 
-src/auto/func_ov112_020e26c0.c:
+src/auto/Sally_CheckLidSleep.c:
     complete
     .text       start:0x020e26c0 end:0x020e2728
 
-src/auto/func_ov112_020e2830.c:
+src/auto/Sally_FadeOut.c:
     complete
     .text       start:0x020e2830 end:0x020e2898
 
-src/auto/func_ov112_020e278c.c:
+src/auto/Sally_FadeIn.c:
     complete
     .text       start:0x020e278c end:0x020e2830
 
-src/auto/func_ov112_020e1870.c:
+src/auto/Sally_ClearVideoMemory.c:
     complete
     .text       start:0x020e1870 end:0x020e191c
 
-src/auto/func_ov112_020e2898.c:
+src/auto/Sally_FrameHookStub.c:
     complete
     .text       start:0x020e2898 end:0x020e289c
 
-src/auto/func_ov112_020e3c28.c:
+src/auto/Sally_DrawCellClipped.c:
     complete
     .text       start:0x020e3c28 end:0x020e3c44
 
-src/auto/func_ov112_020e727c.c:
+src/auto/Sally_CompareRowsByOrderTable.c:
     complete
     .text       start:0x020e727c end:0x020e72cc
 
-src/auto/func_ov112_020e8cc0.c:
+src/auto/Sally_IsSkillRowMarked.c:
     complete
     .text       start:0x020e8cc0 end:0x020e8d34
 
-src/auto/func_ov112_020e522c.c:
+src/auto/Sally_ApplyScreenSwap.c:
     complete
     .text       start:0x020e522c end:0x020e52c4
 
-src/auto/func_ov112_020e17c4.c:
+src/auto/Sally_SetBgPriorities.c:
     complete
     .text       start:0x020e17c4 end:0x020e1870
 
-src/auto/func_ov112_020e4378.c:
+src/auto/Sally_DrawUnitNameSprites.c:
     complete
     .text       start:0x020e4378 end:0x020e43d4
 
-src/auto/func_ov112_020e43d4.c:
+src/auto/Sally_DrawUnitTypeText.c:
     complete
     .text       start:0x020e43d4 end:0x020e4438
 
-src/auto/func_ov112_020e4438.c:
+src/auto/Sally_DrawItemName.c:
     complete
     .text       start:0x020e4438 end:0x020e449c
 
-src/auto/func_ov112_020e449c.c:
+src/auto/Sally_DrawItemTextGroup4.c:
     complete
     .text       start:0x020e449c end:0x020e44fc
 
-src/auto/func_ov112_020e44fc.c:
+src/auto/Sally_DrawItemTextGroup5.c:
     complete
     .text       start:0x020e44fc end:0x020e4560
 
-src/auto/func_ov112_020e4560.c:
+src/auto/Sally_DrawHelpText.c:
     complete
     .text       start:0x020e4560 end:0x020e45c0
 
-src/auto/func_ov112_020e45c0.c:
+src/auto/Sally_DrawTraitName.c:
     complete
     .text       start:0x020e45c0 end:0x020e4624
 
-src/auto/func_ov112_020e4624.c:
+src/auto/Sally_DrawTraitDescription.c:
     complete
     .text       start:0x020e4624 end:0x020e4684
 
-src/auto/func_ov112_020e4684.c:
+src/auto/Sally_DrawSkillTypeName.c:
     complete
     .text       start:0x020e4684 end:0x020e46e8
 
-src/auto/func_ov112_020e46e8.c:
+src/auto/Sally_DrawSkillTypeTextGroup7.c:
     complete
     .text       start:0x020e46e8 end:0x020e4748
 
-src/auto/func_ov112_020e4748.c:
+src/auto/Sally_DrawSkillTypeTextGroup8.c:
     complete
     .text       start:0x020e4748 end:0x020e47ac
 
-src/auto/func_ov112_020e47ac.c:
+src/auto/Sally_DrawSkillName.c:
     complete
     .text       start:0x020e47ac end:0x020e4814
 
-src/auto/func_ov112_020e4814.c:
+src/auto/Sally_DrawSkillTextGroupA.c:
     complete
     .text       start:0x020e4814 end:0x020e4878
 
-src/auto/func_ov112_020e4878.c:
+src/auto/Sally_DrawSkillDescription.c:
     complete
     .text       start:0x020e4878 end:0x020e48e0
 
-src/auto/func_ov112_020e48e0.c:
+src/auto/Sally_DrawUiMessage.c:
     complete
     .text       start:0x020e48e0 end:0x020e4944
 
-src/auto/func_ov112_020e4944.c:
+src/auto/Sally_DrawItemNameSprites.c:
     complete
     .text       start:0x020e4944 end:0x020e49a0
 
-src/auto/func_ov112_020e49a0.c:
+src/auto/Sally_DrawSkillTypeNameSprites.c:
     complete
     .text       start:0x020e49a0 end:0x020e49fc
 
-src/auto/func_ov112_020e49fc.c:
+src/auto/Sally_DrawSkillNameSprites.c:
     complete
     .text       start:0x020e49fc end:0x020e4a5c
 
@@ -276,43 +276,43 @@ src/data/ov112_rodata_020ec258.c:
     complete
     .rodata     start:0x020ec258 end:0x020ec458
 
-src/auto/func_ov112_020ea5fc.c:
+src/auto/Sally_ClearSlotPressedBits.c:
     complete
     .text       start:0x020ea5fc end:0x020ea638
 
-src/auto/func_ov112_020e7c68.c:
+src/auto/Sally_IsScrollArrowPressed.c:
     complete
     .text       start:0x020e7c68 end:0x020e7c9c
 
-src/auto/func_ov112_020e8de0.c:
+src/auto/Sally_HasEquippedSkill.c:
     complete
     .text       start:0x020e8de0 end:0x020e8e24
 
-src/auto/func_ov112_020e919c.c:
+src/auto/Sally_GetSlotStateIcon.c:
     complete
     .text       start:0x020e919c end:0x020e91f8
 
-src/auto/func_ov112_020e91f8.c:
+src/auto/Sally_IsSlotDeployed.c:
     complete
     .text       start:0x020e91f8 end:0x020e924c
 
-src/auto/func_ov112_020e1500.c:
+src/auto/Sally_RunScreenReviewMode.c:
     complete
     .text       start:0x020e1500 end:0x020e15a8
 
-src/auto/func_ov112_020e15a8.c:
+src/auto/Sally_RunScreen.c:
     complete
     .text       start:0x020e15a8 end:0x020e1650
 
-src/auto/func_ov112_020e3be0.c:
+src/auto/Sally_ResetOamBuffer.c:
     complete
     .text       start:0x020e3be0 end:0x020e3c28
 
-src/auto/func_ov112_020e6e40.c:
+src/auto/Sally_OpenItemListView.c:
     complete
     .text       start:0x020e6e40 end:0x020e6ebc
 
-src/auto/func_ov112_020ea514.c:
+src/auto/Sally_OpenUnitSelectView.c:
     complete
     .text       start:0x020ea514 end:0x020ea5fc
 
@@ -348,282 +348,282 @@ src/data/ov112_data_020ec4f8.c:
     complete
     .data       start:0x020ec4f8 end:0x020ec524
 
-src/auto/func_ov112_020e7c9c.c:
+src/auto/Sally_HideSkillRowSprites.c:
     complete
     .text       start:0x020e7c9c end:0x020e7ce4
 
-src/auto/func_ov112_020ea958.c:
+src/auto/Sally_LoadUnitPortrait.c:
     complete
     .text       start:0x020ea958 end:0x020eaa90
 
-src/auto/func_ov112_020e59bc.c:
+src/auto/Sally_RenderItemRowName.c:
     complete
     .text       start:0x020e59bc end:0x020e5aa4
 
-src/auto/func_ov112_020eadbc.c:
+src/auto/Sally_Expand4bppTo8bpp.c:
     complete
     .text       start:0x020eadbc end:0x020eade8
 
-src/auto/func_ov112_020e1708.c:
+src/auto/Sally_RunMain.c:
     complete
     .text       start:0x020e1708 end:0x020e17c4
 
-src/auto/func_ov112_020e5174.c:
+src/auto/Sally_HitTestButtons.c:
     complete
     .text       start:0x020e5174 end:0x020e522c
 
-src/auto/func_ov112_020e6274.c:
+src/auto/Sally_IsItemEquippedOnUnit.c:
     complete
     .text       start:0x020e6274 end:0x020e6328
 
-src/auto/func_ov112_020e1650.c:
+src/auto/Sally_RunScreenLinked.c:
     complete
     .text       start:0x020e1650 end:0x020e1708
 
-src/auto/func_ov112_020e8d34.c:
+src/auto/Sally_IsElementUsedByOtherHero.c:
     complete
     .text       start:0x020e8d34 end:0x020e8de0
 
-src/auto/func_ov112_020e5aa4.c:
+src/auto/Sally_ScrollItemListStep.c:
     complete
     .text       start:0x020e5aa4 end:0x020e5be0
 
-src/auto/func_ov112_020e264c.c:
+src/auto/Sally_HasSelectedUnit.c:
     complete
     .text       start:0x020e264c end:0x020e26c0
 
-src/auto/func_ov112_020e29ac.c:
+src/auto/Sally_WaitButtonRelease.c:
     complete
     .text       start:0x020e29ac end:0x020e2a4c
 
-src/auto/func_ov112_020e614c.c:
+src/auto/Sally_HasItemInCurrentSlot.c:
     complete
     .text       start:0x020e614c end:0x020e61d4
 
-src/auto/func_ov112_020e61d4.c:
+src/auto/Sally_UnequipCurrentSlot.c:
     complete
     .text       start:0x020e61d4 end:0x020e6274
 
-src/auto/func_ov112_020e6f1c.c:
+src/auto/Sally_CompareItemsByStat1.c:
     complete
     .text       start:0x020e6f1c end:0x020e6fe0
 
-src/auto/func_ov112_020e6fe0.c:
+src/auto/Sally_CompareItemsByStat2.c:
     complete
     .text       start:0x020e6fe0 end:0x020e70a4
 
-src/auto/func_ov112_020e70a4.c:
+src/auto/Sally_CompareItemsByStat3.c:
     complete
     .text       start:0x020e70a4 end:0x020e7168
 
-src/auto/func_ov112_020e7168.c:
+src/auto/Sally_CompareItemsByStat4.c:
     complete
     .text       start:0x020e7168 end:0x020e7204
 
-src/auto/func_ov112_020e924c.c:
+src/auto/Sally_CountSelectedUnits.c:
     complete
     .text       start:0x020e924c end:0x020e92ac
 
-src/auto/func_ov112_020e9600.c:
+src/auto/Sally_GetItemStatBonus.c:
     complete
     .text       start:0x020e9600 end:0x020e966c
 
-src/auto/func_ov112_020e9abc.c:
+src/auto/Sally_RedrawMainScreen.c:
     complete
     .text       start:0x020e9abc end:0x020e9b54
 
-src/auto/func_ov112_020e289c.c:
+src/auto/Sally_RunFrame.c:
     complete
     .text       start:0x020e289c end:0x020e29ac
 
-src/auto/func_ov112_020e6cc8.c:
+src/auto/Sally_DrawListScrollbar.c:
     complete
     .text       start:0x020e6cc8 end:0x020e6e40
 
-src/auto/func_ov112_020e9094.c:
+src/auto/Sally_ToggleSkillInfo.c:
     complete
     .text       start:0x020e9094 end:0x020e919c
 
-src/auto/func_ov112_020e5010.c:
+src/auto/Sally_DrawNumberSprites.c:
     complete
     .text       start:0x020e5010 end:0x020e5174
 
-src/auto/func_ov112_020e52c4.c:
+src/auto/Sally_ShowInfoPopupSub.c:
     complete
     .text       start:0x020e52c4 end:0x020e55e4
 
-src/auto/func_ov112_020e55e4.c:
+src/auto/Sally_ShowInfoPopupMain.c:
     complete
     .text       start:0x020e55e4 end:0x020e5980
 
-src/auto/func_ov112_020e86f4.c:
+src/auto/Sally_DrawSkillTabScreen.c:
     complete
     .text       start:0x020e86f4 end:0x020e8a84
 
-src/auto/func_ov112_020e4a5c.c:
+src/auto/Sally_ClearTextTilemapRect.c:
     complete
     .text       start:0x020e4a5c end:0x020e4b44
 
-src/auto/func_ov112_020e2a4c.c:
+src/auto/Sally_WaitPopupTap.c:
     complete
     .text       start:0x020e2a4c end:0x020e2b28
 
-src/auto/func_ov112_020e409c.c:
+src/auto/Sally_PushOamClipped.c:
     complete
     .text       start:0x020e409c end:0x020e40e8
 
-src/auto/func_ov112_020e2284.c:
+src/auto/Sally_AllocWorkBuffers.c:
     complete
     .text       start:0x020e2284 end:0x020e2370
 
-src/auto/func_ov112_020e1c98.c:
+src/auto/Sally_IsSelectedUnitValid.c:
     complete
     .text       start:0x020e1c98 end:0x020e1ce8
 
-src/auto/func_ov112_020e6ebc.c:
+src/auto/Sally_ReloadItemListView.c:
     complete
     .text       start:0x020e6ebc end:0x020e6f1c
 
-src/auto/func_ov112_020e64bc.c:
+src/auto/Sally_DrawItemTabScreen.c:
     complete
     .text       start:0x020e64bc end:0x020e6894
 
-src/auto/func_ov112_020e8f9c.c:
+src/auto/Sally_ToggleSkillTypeInfo.c:
     complete
     .text       start:0x020e8f9c end:0x020e9094
 
-src/auto/func_ov112_020e5be0.c:
+src/auto/Sally_DrawItemList.c:
     complete
     .text       start:0x020e5be0 end:0x020e6004
 
-src/auto/func_ov112_020e9ba8.c:
+src/auto/Sally_DrawUnitStatusScreen.c:
     complete
     .text       start:0x020e9ba8 end:0x020ea514
 
-src/auto/func_ov112_020e40e8.c:
+src/auto/Sally_PushOam.c:
     complete
     .text       start:0x020e40e8 end:0x020e4188
 
-src/auto/func_ov112_020e7b40.c:
+src/auto/Sally_ToggleItemInfo.c:
     complete
     .text       start:0x020e7b40 end:0x020e7bc8
 
-src/auto/func_ov112_020e4188.c:
+src/auto/Sally_DrawListEdgeStrip.c:
     complete
     .text       start:0x020e4188 end:0x020e422c
 
-src/auto/func_ov112_020e6894.c:
+src/auto/Sally_CaptureScreenToObjVram.c:
     complete
     .text       start:0x020e6894 end:0x020e6940
 
-src/auto/func_ov112_020e92ac.c:
+src/auto/Sally_DrawUnitSelectScreen.c:
     complete
     .text       start:0x020e92ac end:0x020e9600
 
-src/auto/func_ov112_020e6004.c:
+src/auto/Sally_AddItemToInventory.c:
     complete
     .text       start:0x020e6004 end:0x020e60cc
 
-src/auto/func_ov112_020e6328.c:
+src/auto/Sally_EquipItemFromRow.c:
     complete
     .text       start:0x020e6328 end:0x020e64bc
 
-src/auto/func_ov112_020e81a4.c:
+src/auto/Sally_ScrollSkillListStep.c:
     complete
     .text       start:0x020e81a4 end:0x020e8330
 
-src/auto/func_ov112_020e8a84.c:
+src/auto/Sally_BuildHeroSkillList.c:
     complete
     .text       start:0x020e8a84 end:0x020e8cc0
 
-src/auto/func_ov112_020e422c.c:
+src/auto/Sally_DrawUnitPortrait.c:
     complete
     .text       start:0x020e422c end:0x020e42f0
 
-src/auto/func_ov112_020e60cc.c:
+src/auto/Sally_RemoveItemFromInventory.c:
     complete
     .text       start:0x020e60cc end:0x020e614c
 
-src/auto/func_ov112_020e191c.c:
+src/auto/Sally_InitVideo.c:
     complete
     .text       start:0x020e191c end:0x020e1c98
 
-src/auto/func_ov112_020e1cf4.c:
+src/auto/Sally_FindNationUnitForListSlot.c:
     complete
     .text       start:0x020e1cf4 end:0x020e1d9c
 
-src/auto/func_ov112_020e975c.c:
+src/auto/Sally_CalcUnitStat2.c:
     complete
     .text       start:0x020e975c end:0x020e9858
 
-src/auto/func_ov112_020e9858.c:
+src/auto/Sally_CalcUnitStat4.c:
     complete
     .text       start:0x020e9858 end:0x020e9978
 
-src/auto/func_ov112_020e4dd8.c:
+src/auto/Sally_DrawSkanaTextToObj.c:
     complete
     .text       start:0x020e4dd8 end:0x020e5010
 
-src/auto/func_ov112_020e2370.c:
+src/auto/Sally_SaveChoicesAndFree.c:
     complete
     .text       start:0x020e2370 end:0x020e264c
 
-src/auto/func_ov112_020e8e7c.c:
+src/auto/Sally_EquipSkillFromRow.c:
     complete
     .text       start:0x020e8e7c end:0x020e8f9c
 
-src/auto/func_ov112_020e2b3c.c:
+src/auto/Sally_MainLoop.c:
     complete
     .text       start:0x020e2b3c end:0x020e3b84
 
-src/auto/func_ov112_020e966c.c:
+src/auto/Sally_CalcUnitStat1.c:
     complete
     .text       start:0x020e966c end:0x020e975c
 
-src/auto/func_ov112_020e4b44.c:
+src/auto/Sally_DrawSkanaTextToBg.c:
     complete
     .text       start:0x020e4b44 end:0x020e4dd8
 
-src/auto/func_ov112_020e7ecc.c:
+src/auto/Sally_DragSkillScrollbar.c:
     complete
     .text       start:0x020e7ecc end:0x020e81a4
 
-src/auto/func_ov112_020ea638.c:
+src/auto/Sally_LoadBackgrounds.c:
     complete
     .text       start:0x020ea638 end:0x020ea958
 
-src/auto/func_ov112_020eaa90.c:
+src/auto/Sally_LoadUnitSlotSprites.c:
     complete
     .text       start:0x020eaa90 end:0x020ead84
 
-src/auto/func_ov112_020e72cc.c:
+src/auto/Sally_RebuildItemList.c:
     complete
     .text       start:0x020e72cc end:0x020e7b40
 
-src/auto/i.c:
+src/auto/Sally_CalcUnitStat3.c:
     complete
     .text       start:0x020e9978 end:0x020e9abc
 
-src/auto/func_ov112_020e6940.c:
+src/auto/Sally_DragItemScrollbar.c:
     complete
     .text       start:0x020e6940 end:0x020e6cc8
 
-src/auto/func_ov112_020e1d9c.c:
+src/auto/Sally_InitUnitAndItemLists.c:
     complete
     .text       start:0x020e1d9c end:0x020e2284
 
-src/auto/func_ov112_020e3c44.c:
+src/auto/Sally_DrawAnimCell.c:
     complete
     .text       start:0x020e3c44 end:0x020e3e44
 
-src/auto/func_ov112_020e7d20.c:
+src/auto/Sally_RenderSkillRowNames.c:
     complete
     .text       start:0x020e7d20 end:0x020e7ecc
 
-src/auto/func_ov112_020e8330.c:
+src/auto/Sally_DrawSkillList.c:
     complete
     .text       start:0x020e8330 end:0x020e86f4
 
-src/auto/func_ov112_020e3e44.c:
+src/auto/Sally_DrawUnitSlotSprite.c:
     complete
     .text       start:0x020e3e44 end:0x020e409c

@@ -49,11 +49,11 @@ extern int PXI_Init();
 extern int PXI_IsCallbackReady(int, int);
 extern void DC_InvalidateRange(void *, u32);
 extern void MI_DmaFill32(int, void *, int, u32);
-extern void func_02018b20();
+extern void WmClearFifoRecvFlag();
 extern void WM_SetPortCallback(u16, int, int);
 extern void OS_InitMessageQueue(void *, void *, int);
 extern void DC_StoreRange(void *, int);
-extern void func_0200e358(void *, void *, int);
+extern void OS_SendMessage(void *, void *, int);
 extern void PXI_SetFifoRecvCallback(int, void *);
 extern M2C_UNK bufMsgQ;
 extern M2C_UNK data_0203b028;
@@ -95,7 +95,7 @@ s32 WmInitCore(void *wmSysBuf, u16 dmaNo, u32 bufSize) {
     wm9buf->fifo9to7 = (u32 *) ((u32) (wm9buf->status) + WM_STATUS_BUF_SIZE);
     wm9buf->fifo7to9 = (u32 *) ((u32) (wm9buf->fifo9to7) + WM_FIFO_BUF_SIZE);
 
-    func_02018b20();
+    WmClearFifoRecvFlag();
 
     wm9buf->dmaNo              = dmaNo;
     wm9buf->connectedAidBitmap = 0;
@@ -116,7 +116,7 @@ s32 WmInitCore(void *wmSysBuf, u16 dmaNo, u32 bufSize) {
         for (i = 0; i < WM_BUF_MSG_NUM; i++) {
             *((u16 *) (data_0203b0a0[i])) = WM_API_REQUEST_ACCEPTED;
             DC_StoreRange(data_0203b0a0[i], 2);
-            func_0200e358(&bufMsgQ, data_0203b0a0[i], 1);
+            OS_SendMessage(&bufMsgQ, data_0203b0a0[i], 1);
         }
     }
 

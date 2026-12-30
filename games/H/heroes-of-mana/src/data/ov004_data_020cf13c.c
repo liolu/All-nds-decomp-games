@@ -1,83 +1,83 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-extern u8 func_ov004_020ba6a0[];
-extern u8 func_ov004_020ba6a8[];
-extern u8 func_ov004_020ba6ac[];
-extern u8 func_ov004_020ba6c0[];
-extern u8 func_ov004_020ba6c8[];
-extern u8 func_ov004_020bcb20[];
-extern u8 func_ov004_020bcb34[];
-extern u8 func_ov004_020c293c[];
-extern u8 func_ov004_020c2944[];
-extern u8 func_ov004_020c294c[];
-extern u8 func_ov004_020c2954[];
-extern u8 func_ov004_020c78f4[];
-extern u8 func_ov004_020c7900[];
-extern u8 func_ov004_020c794c[];
-extern u8 func_ov004_020c7984[];
-extern u8 func_ov004_020c7998[];
-extern u8 func_ov004_020c7a04[];
-extern u8 func_ov004_020c7aa8[];
-extern u8 func_ov004_020c7abc[];
-extern u8 func_ov004_020c7ad8[];
-extern u8 func_ov004_020c7ae0[];
-extern u8 func_ov004_020c7ae4[];
-extern u8 func_ov004_020c7ae8[];
-extern u8 func_ov004_020c7b08[];
-extern u8 func_ov004_020c7be0[];
-extern u8 func_ov004_020c7c18[];
+extern u8 SharedPtrCtrl_GetDeleterNull[];
+extern u8 SharedPtrCtrl_DisposeNoop[];
+extern u8 SharedPtrCtrl_BaseDeleteDtor[];
+extern u8 SharedPtrCtrl_GetZero[];
+extern u8 SharedPtrCtrl_BaseDtor[];
+extern u8 SharedPtrCtrl_Data_DeleteDtor[];
+extern u8 SharedPtrCtrl_Data_Dtor[];
+extern u8 SceneEvent_GetType[];
+extern u8 SceneEvent_GetId[];
+extern u8 SceneEvent_GetFlag[];
+extern u8 SceneEvent_GetArg[];
+extern u8 UnitShadowData_TouchStatic[];
+extern u8 UnitShadowData_CreateEvent[];
+extern u8 UnitShadowData_Load[];
+extern u8 UnitShadowData_Destruct[];
+extern u8 UnitShadowData_DeleteDtor[];
+extern u8 UnitAnimChangeEvent_TouchStatic[];
+extern u8 UnitAnimChangeEvent_Destruct[];
+extern u8 UnitAnimChangeEvent_DeleteDtor[];
+extern u8 UnitAnimChangeEvent_IsFinished[];
+extern u8 UnitAnimChangeEvent_Update[];
+extern u8 UnitAnimChangeEvent_Draw[];
+extern u8 UnitAnimChangeClass_CreateInstance[];
+extern u8 UnitAnimChangeClass_GetName[];
+extern u8 UnitAnimDataClass_CreateInstance[];
+extern u8 UnitAnimDataClass_GetName[];
 
-u32 data_ov004_020cf13c[9]  = {(u32) &func_ov004_020c7984,
-                               (u32) &func_ov004_020c7998,
-                               (u32) &func_ov004_020c78f4,
-                               (u32) &func_ov004_020ba6a8,
-                               (u32) &func_ov004_020ba6a0,
-                               (u32) &func_ov004_020c794c,
-                               (u32) &func_ov004_020c7900,
+u32 data_ov004_020cf13c[9]  = {(u32) &UnitShadowData_Destruct,
+                               (u32) &UnitShadowData_DeleteDtor,
+                               (u32) &UnitShadowData_TouchStatic,
+                               (u32) &SharedPtrCtrl_DisposeNoop,
+                               (u32) &SharedPtrCtrl_GetDeleterNull,
+                               (u32) &UnitShadowData_Load,
+                               (u32) &UnitShadowData_CreateEvent,
                                0x00000000,
                                0x00000000};
-u32 data_ov004_020cf160[11] = {(u32) &func_ov004_020c7b08,
-                               (u32) &func_ov004_020c7ae8,
+u32 data_ov004_020cf160[11] = {(u32) &UnitAnimChangeClass_GetName,
+                               (u32) &UnitAnimChangeClass_CreateInstance,
                                0x00000000,
                                0x00000000,
-                               (u32) &func_ov004_020ba6c8,
-                               (u32) &func_ov004_020ba6ac,
-                               (u32) &func_ov004_020ba6c0,
-                               (u32) &func_ov004_020ba6a8,
-                               (u32) &func_ov004_020ba6a0,
-                               0x00000000,
-                               0x00000000};
-u32 data_ov004_020cf18c[14] = {(u32) &func_ov004_020c7aa8,
-                               (u32) &func_ov004_020c7abc,
-                               (u32) &func_ov004_020c7a04,
-                               (u32) &func_ov004_020ba6a8,
-                               (u32) &func_ov004_020ba6a0,
-                               (u32) &func_ov004_020c293c,
-                               (u32) &func_ov004_020c2944,
-                               (u32) &func_ov004_020c294c,
-                               (u32) &func_ov004_020c2954,
-                               (u32) &func_ov004_020c7ad8,
-                               (u32) &func_ov004_020c7ae0,
-                               (u32) &func_ov004_020c7ae4,
+                               (u32) &SharedPtrCtrl_BaseDtor,
+                               (u32) &SharedPtrCtrl_BaseDeleteDtor,
+                               (u32) &SharedPtrCtrl_GetZero,
+                               (u32) &SharedPtrCtrl_DisposeNoop,
+                               (u32) &SharedPtrCtrl_GetDeleterNull,
                                0x00000000,
                                0x00000000};
-u32 data_ov004_020cf1c4[19] = {(u32) &func_ov004_020c7c18,
-                               (u32) &func_ov004_020c7be0,
+u32 data_ov004_020cf18c[14] = {(u32) &UnitAnimChangeEvent_Destruct,
+                               (u32) &UnitAnimChangeEvent_DeleteDtor,
+                               (u32) &UnitAnimChangeEvent_TouchStatic,
+                               (u32) &SharedPtrCtrl_DisposeNoop,
+                               (u32) &SharedPtrCtrl_GetDeleterNull,
+                               (u32) &SceneEvent_GetType,
+                               (u32) &SceneEvent_GetId,
+                               (u32) &SceneEvent_GetFlag,
+                               (u32) &SceneEvent_GetArg,
+                               (u32) &UnitAnimChangeEvent_IsFinished,
+                               (u32) &UnitAnimChangeEvent_Update,
+                               (u32) &UnitAnimChangeEvent_Draw,
+                               0x00000000,
+                               0x00000000};
+u32 data_ov004_020cf1c4[19] = {(u32) &UnitAnimDataClass_GetName,
+                               (u32) &UnitAnimDataClass_CreateInstance,
                                0x00000000,
                                0x00000000,
-                               (u32) &func_ov004_020ba6c8,
-                               (u32) &func_ov004_020ba6ac,
-                               (u32) &func_ov004_020ba6c0,
-                               (u32) &func_ov004_020ba6a8,
-                               (u32) &func_ov004_020ba6a0,
+                               (u32) &SharedPtrCtrl_BaseDtor,
+                               (u32) &SharedPtrCtrl_BaseDeleteDtor,
+                               (u32) &SharedPtrCtrl_GetZero,
+                               (u32) &SharedPtrCtrl_DisposeNoop,
+                               (u32) &SharedPtrCtrl_GetDeleterNull,
                                0x00000000,
                                0x00000000,
-                               (u32) &func_ov004_020bcb34,
-                               (u32) &func_ov004_020bcb20,
-                               (u32) &func_ov004_020ba6c0,
-                               (u32) &func_ov004_020ba6a8,
-                               (u32) &func_ov004_020ba6a0,
+                               (u32) &SharedPtrCtrl_Data_Dtor,
+                               (u32) &SharedPtrCtrl_Data_DeleteDtor,
+                               (u32) &SharedPtrCtrl_GetZero,
+                               (u32) &SharedPtrCtrl_DisposeNoop,
+                               (u32) &SharedPtrCtrl_GetDeleterNull,
                                0x00000000,
                                0x00000000,
                                0x00000000};

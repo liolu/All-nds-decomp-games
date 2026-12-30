@@ -8,23 +8,23 @@ typedef struct {
 } Vt;
 extern St *data_ov000_02051548;
 extern unsigned char data_ov003_020b54e8[];
-void func_ov121_020f3524(int, int);
-int func_ov121_020f3c60(void);
-void func_ov121_020f3af8(void);
+void Wireless_OpenPopupDialog(int, int);
+int Wireless_UpdatePopupDialog(void);
+void Wireless_ClosePopupDialog(void);
 int CallTrsForLoop(void);
 int SubWindowMessageSet(int a0, int a1, int a2, int a3) {
     int skip;
     int r;
-    func_ov121_020f3524(a0, a1);
+    Wireless_OpenPopupDialog(a0, a1);
     skip = (a2 == 0);
     while (1) {
         if (!skip && a2 == ((data_ov000_02051548->bits << 26) >> 28)) {
             r = 5;
             break;
         }
-        r = func_ov121_020f3c60();
+        r = Wireless_UpdatePopupDialog();
         if (r == 14) {
-            func_ov121_020f3af8();
+            Wireless_ClosePopupDialog();
             return 14;
         }
         if (CallTrsForLoop() == 0 && a3 != 1) {
@@ -42,6 +42,6 @@ int SubWindowMessageSet(int a0, int a1, int a2, int a3) {
         }
         break;
     }
-    func_ov121_020f3af8();
+    Wireless_ClosePopupDialog();
     return r;
 }

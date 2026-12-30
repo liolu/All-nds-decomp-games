@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK func_02016348(M2C_UNK *, M2C_UNK);
+M2C_UNK PMi_PrependList(M2C_UNK *, M2C_UNK);
 
 extern M2C_UNK data_0203a678;
 M2C_UNK PMi_AppendList(M2C_UNK *, M2C_UNK);
@@ -21,7 +21,7 @@ void PMi_ExecuteList(void *arg0) {
 }
 
 void PM_PrependPreSleepCallback(M2C_UNK arg0) {
-    func_02016348(&data_0203a678, arg0);
+    PMi_PrependList(&data_0203a678, arg0);
 }
 
 void PM_AppendPostSleepCallback(M2C_UNK arg0) {

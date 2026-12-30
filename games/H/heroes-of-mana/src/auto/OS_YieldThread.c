@@ -15,8 +15,8 @@ typedef struct Sys {
 
 extern Sys OSi_SystemCallbackInSwitchThread;
 void OSi_RescheduleThread(void);
-s32 func_0200fa98(void);
-void func_0200faac(s32 irq);
+s32 OS_DisableInterrupts(void);
+void OS_RestoreInterrupts(s32 irq);
 
 void OS_YieldThread(void) {
     Thr *before = NULL;
@@ -28,7 +28,7 @@ void OS_YieldThread(void) {
     Thr *it;
 
     cur  = OSi_SystemCallbackInSwitchThread.cur;
-    irq  = func_0200fa98();
+    irq  = OS_DisableInterrupts();
     it   = OSi_SystemCallbackInSwitchThread.head;
     prev = NULL;
     if (it != NULL) {
@@ -46,7 +46,7 @@ void OS_YieldThread(void) {
         } while (it != NULL);
     }
     if (count <= 1 || last == cur) {
-        func_0200faac(irq);
+        OS_RestoreInterrupts(irq);
         return;
     }
     if (before == NULL) {
@@ -57,5 +57,5 @@ void OS_YieldThread(void) {
     cur->next  = last->next;
     last->next = cur;
     OSi_RescheduleThread();
-    func_0200faac(irq);
+    OS_RestoreInterrupts(irq);
 }

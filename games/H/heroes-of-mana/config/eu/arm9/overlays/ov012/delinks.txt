@@ -3,27 +3,27 @@
     .ctor       start:0x020d16dc end:0x020d16dc kind:rodata align:4
     .bss        start:0x020d16e0 end:0x020d16e0 kind:bss align:32
 
-src/auto/func_ov012_020d0160.c:
+src/auto/Scenario7_ResumeTimerIfFlag44.c:
     complete
     .text       start:0x020d0160 end:0x020d0184
 
-src/auto/func_ov012_020d0184.c:
+src/auto/Scenario7_UnlockMemoEntries.c:
     complete
     .text       start:0x020d0184 end:0x020d01d4
 
-src/auto/func_ov012_020d01d4.c:
+src/auto/Scenario7_SetupLevelSettings.c:
     complete
     .text       start:0x020d01d4 end:0x020d053c
 
-src/auto/func_ov012_020d053c.c:
+src/auto/Scenario7_GetLevelParam94.c:
     complete
     .text       start:0x020d053c end:0x020d0588
 
-src/auto/func_ov012_020d0588.c:
+src/auto/Scenario7_GetLevelParam98.c:
     complete
     .text       start:0x020d0588 end:0x020d05d4
 
-src/auto/func_ov012_020d05d4.c:
+src/auto/Scenario7_GetLevelParam9C.c:
     complete
     .text       start:0x020d05d4 end:0x020d0620
 
@@ -35,6 +35,6 @@ src/data/ov012_rodata_020d16c0.c:
     complete
     .rodata     start:0x020d16c0 end:0x020d16dc
 
-src/auto/func_ov012_020d0620.c:
+src/auto/Scenario7_Main.c:
     complete
     .text       start:0x020d0620 end:0x020d16a4

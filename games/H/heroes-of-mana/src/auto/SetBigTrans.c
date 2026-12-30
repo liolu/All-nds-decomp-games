@@ -10,8 +10,8 @@ typedef struct Node {
 } Node;
 
 extern void MIi_CpuCopy16(const void *, void *, u32);
-extern void func_0200fddc(void);
-extern void *func_0200ed38(s32, s32, u32);
+extern void OS_Terminate(void);
+extern void *OS_AllocFromHeap(s32, s32, u32);
 extern Node *data_ov003_020b551c;
 
 void SetBigTrans(void *src, u32 size, u32 id, u32 flag) {
@@ -19,10 +19,10 @@ void SetBigTrans(void *src, u32 size, u32 id, u32 flag) {
     Node *n;
 
     if (size & 3) {
-        func_0200fddc();
+        OS_Terminate();
     }
     if ((u32) src & 3) {
-        func_0200fddc();
+        OS_Terminate();
     }
     pp = &data_ov003_020b551c;
     n  = data_ov003_020b551c;
@@ -32,8 +32,8 @@ void SetBigTrans(void *src, u32 size, u32 id, u32 flag) {
             n  = n->next;
         } while (n != NULL);
     }
-    n       = (Node *) func_0200ed38(0, -1, sizeof(Node));
-    n->data = func_0200ed38(0, -1, size);
+    n       = (Node *) OS_AllocFromHeap(0, -1, sizeof(Node));
+    n->data = OS_AllocFromHeap(0, -1, size);
     MIi_CpuCopy16(src, n->data, size);
     n->size = size;
     n->id   = (u8) id;

@@ -19,7 +19,7 @@ typedef struct {
 } G;
 
 extern G *data_ov000_0205154c;
-void func_020157a4(void *, void *);
+void TP_GetCalibratedPoint(void *, void *);
 
 void Ana_TPRecvCallback(s32 a0, s32 a1, s32 a2) {
     G *g;
@@ -41,7 +41,7 @@ void Ana_TPRecvCallback(s32 a0, s32 a1, s32 a2) {
             data_ov000_0205154c->st = 0;
         }
     } else if (*(u16 *) ((u8 *) g + a2 * 8 + 6) == 0) {
-        func_020157a4((u8 *) g + 0x30 + i * 8, (u8 *) g + a2 * 8);
+        TP_GetCalibratedPoint((u8 *) g + 0x30 + i * 8, (u8 *) g + a2 * 8);
         data_ov000_0205154c->idx++;
         data_ov000_0205154c->st  = 1;
         data_ov000_0205154c->cnt = 2;

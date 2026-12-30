@@ -2,10 +2,10 @@
 #include "m2c.h"
 
 extern u8 sPlayer[];
-void func_02004568(u32 *);
-u8 *func_0200789c(u8 *, s32);
+void NNS_SndHandleReleaseSeq(u32 *);
+u8 *NNS_FndGetNextListObject(u8 *, s32);
 void ForceStopSeq(u8 *);
-u32 *func_02003e90(s32);
+u32 *AllocSeqPlayer(s32);
 void InsertPlayerList(u8 *, u32 *);
 
 u32 *NNSi_SndPlayerAllocSeqPlayer(u32 *p, s32 idx, s32 prio) {
@@ -13,10 +13,10 @@ u32 *NNSi_SndPlayerAllocSeqPlayer(u32 *p, s32 idx, s32 prio) {
     u32 *r = (u32 *) *p;
     u8 *o;
     if (r != 0) {
-        func_02004568(p);
+        NNS_SndHandleReleaseSeq(p);
     }
     if (*(u16 *) (pl + 8) >= *(u32 *) (pl + 0x18)) {
-        o = func_0200789c(pl, 0);
+        o = NNS_FndGetNextListObject(pl, 0);
         if (o == 0) {
             return 0;
         }
@@ -25,7 +25,7 @@ u32 *NNSi_SndPlayerAllocSeqPlayer(u32 *p, s32 idx, s32 prio) {
         }
         ForceStopSeq(o);
     }
-    r = func_02003e90(prio);
+    r = AllocSeqPlayer(prio);
     if (r == 0) {
         return 0;
     }

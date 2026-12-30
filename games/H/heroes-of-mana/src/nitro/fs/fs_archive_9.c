@@ -1,8 +1,8 @@
 #include "engine.h"
 #include "m2c.h"
 
-M2C_UNK func_0200fa98(void);
-void func_0200faac(M2C_UNK);
+M2C_UNK OS_DisableInterrupts(void);
+void OS_RestoreInterrupts(M2C_UNK);
 extern M2C_UNK arc_list;
 
 void FS_ReleaseArchiveName(s32 arg0) {
@@ -13,7 +13,7 @@ void FS_ReleaseArchiveName(s32 arg0) {
     if (M2C_FIELD(arg0, s32 *, 0) == 0) {
         return;
     }
-    temp_r0 = func_0200fa98();
+    temp_r0 = OS_DisableInterrupts();
     temp_r2 = M2C_FIELD(arg0, void **, 4);
     if (temp_r2 != NULL) {
         M2C_FIELD(temp_r2, void **, 8) = (void *) M2C_FIELD(arg0, void **, 8);
@@ -32,5 +32,5 @@ void FS_ReleaseArchiveName(s32 arg0) {
         M2C_FIELD(&arc_list, s16 *, 0xA) = 0;
         M2C_FIELD(&arc_list, s16 *, 8)   = 0;
     }
-    func_0200faac(temp_r0);
+    OS_RestoreInterrupts(temp_r0);
 }

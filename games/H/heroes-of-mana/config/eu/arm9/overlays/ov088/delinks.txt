@@ -3,11 +3,11 @@
     .ctor       start:0x020d18b0 end:0x020d18b0 kind:rodata align:4
     .bss        start:0x020d18c0 end:0x020d18c0 kind:bss align:32
 
-src/auto/func_ov088_020d0278.c:
+src/auto/Scenario83_SetBossAiOrder.c:
     complete
     .text       start:0x020d0278 end:0x020d02a8
 
-src/auto/func_ov088_020d0160.c:
+src/auto/Scenario83_SetupBattle.c:
     complete
     .text       start:0x020d0160 end:0x020d0278
 
@@ -23,14 +23,14 @@ src/data/ov088_rodata_020d1890.c:
     complete
     .rodata     start:0x020d1890 end:0x020d18b0
 
-src/auto/func_ov088_020d02a8.c:
+src/auto/Scenario83_ShuffleCheckpoints.c:
     complete
     .text       start:0x020d02a8 end:0x020d0540
 
-src/auto/func_ov088_020d0540.c:
+src/auto/Scenario83_GiveThreeRandomRewards.c:
     complete
     .text       start:0x020d0540 end:0x020d060c
 
-src/auto/func_ov088_020d060c.c:
+src/auto/Scenario83_Main.c:
     complete
     .text       start:0x020d060c end:0x020d1828

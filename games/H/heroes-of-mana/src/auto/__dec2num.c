@@ -14,15 +14,15 @@ typedef union {
     u64 bits;
 } Bits;
 
-extern double func_02029e80(double, double);
+extern double copysign(double, double);
 extern double pow(double, double);
 extern double ldexp(double, int);
 extern void __str2dec(Dec *, const char *, s16);
-extern void func_0202af6c(Dec *, double);
-extern void func_0202acc8(Dec *, const Dec *, const Dec *);
-extern int func_0202ab08(const Dec *, const Dec *);
-extern int func_0202abe8(const Dec *, const Dec *);
-extern int func_0202b860(double);
+extern void __num2dec_internal(Dec *, double);
+extern void __minus_dec(Dec *, const Dec *, const Dec *);
+extern int __equals_dec(const Dec *, const Dec *);
+extern int __less_dec(const Dec *, const Dec *);
+extern int __fpclassifyd(double);
 extern const char data_02036208[];
 extern const double data_020360f4[];
 extern float __float_huge;
@@ -42,13 +42,13 @@ double __dec2num(const Dec *dec) {
 
     int exponent, j, up, down;
     if (dec->length == 0) {
-        return func_02029e80(0.0, dec->sign == 0 ? 1.0 : -1.0);
+        return copysign(0.0, dec->sign == 0 ? 1.0 : -1.0);
     }
     switch (dec->digits[0]) {
         case '0':
-            return func_02029e80(0.0, dec->sign == 0 ? 1.0 : -1.0);
+            return copysign(0.0, dec->sign == 0 ? 1.0 : -1.0);
         case 'I':
-            return func_02029e80((double) __float_huge, dec->sign == 0 ? 1.0 : -1.0);
+            return copysign((double) __float_huge, dec->sign == 0 ? 1.0 : -1.0);
         case 'N': {
             u64 *bits  = &nan.bits;
             u32 *words = (u32 *) bits;
@@ -71,8 +71,8 @@ double __dec2num(const Dec *dec) {
     input.exponent += input.length - 1;
     exponent = input.exponent;
     __str2dec(&limit, data_02036208, 308);
-    if (func_0202abe8(&limit, &input)) {
-        return func_02029e80((double) __float_huge, dec->sign == 0 ? 1.0 : -1.0);
+    if (__less_dec(&limit, &input)) {
+        return copysign((double) __float_huge, dec->sign == 0 ? 1.0 : -1.0);
     }
     next   = input.digits;
     approx = (u32) *next++;
@@ -101,14 +101,14 @@ double __dec2num(const Dec *dec) {
         approx *= pow(5.0, exponent);
     }
     approx = ldexp(approx, exponent);
-    if (func_0202b860(approx) == 2) {
+    if (__fpclassifyd(approx) == 2) {
         (*(u64 *) &approx) = 0x7fefffffffffffffULL;
     }
     step = &adjacent.bits;
     up   = 0;
-    func_0202af6c(&low, approx);
-    if (!func_0202ab08(&low, &input)) {
-        if (func_0202abe8(&low, &input)) {
+    __num2dec_internal(&low, approx);
+    if (!__equals_dec(&low, &input)) {
+        if (__less_dec(&low, &input)) {
             up = 1;
         }
         adjacent.d = approx;
@@ -116,17 +116,17 @@ double __dec2num(const Dec *dec) {
         for (;;) {
             if (!down) {
                 (*step)++;
-                if (func_0202b860(adjacent.d) == 2) {
+                if (__fpclassifyd(adjacent.d) == 2) {
                     goto done;
                 }
             } else {
                 (*step)--;
             }
-            func_0202af6c(&high, adjacent.d);
-            if (up && !func_0202abe8(&high, &input)) {
+            __num2dec_internal(&high, adjacent.d);
+            if (up && !__less_dec(&high, &input)) {
                 break;
             }
-            if (!up && !func_0202abe8(&input, &high)) {
+            if (!up && !__less_dec(&input, &high)) {
                 double swap;
                 temp       = low;
                 low        = high;
@@ -139,13 +139,13 @@ double __dec2num(const Dec *dec) {
             low    = high;
             approx = adjacent.d;
         }
-        func_0202acc8(&temp, &input, &low);
-        func_0202acc8(&delta, &high, &input);
-        if (func_0202ab08(&temp, &delta)) {
+        __minus_dec(&temp, &input, &low);
+        __minus_dec(&delta, &high, &input);
+        if (__equals_dec(&temp, &delta)) {
             if ((*(u64 *) &approx) & 1) {
                 approx = adjacent.d;
             }
-        } else if (!func_0202abe8(&temp, &delta)) {
+        } else if (!__less_dec(&temp, &delta)) {
             approx = adjacent.d;
         }
     }
