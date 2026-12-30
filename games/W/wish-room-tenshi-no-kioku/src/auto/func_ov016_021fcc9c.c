@@ -1,0 +1,127 @@
+#include "m2c.h"
+
+typedef struct {
+    s32 x;
+    s32 y;
+    s32 z;
+} Vec3;
+
+typedef struct {
+    u8 pad[0xC];
+    u8 ctx[0x29C];
+    s16 state;
+    Vec3 pos;
+    Vec3 unk_2B8;
+    Vec3 unk_2C4;
+    Vec3 unk_2D0;
+    u8 cam[0x162];
+    s16 unk_43E;
+    s16 unk_440;
+    s16 unk_442;
+    s32 unk_444;
+    s16 unk_448;
+    s16 unk_44A;
+    u8 pad_44C[0x4C];
+    s16 unk_498;
+    s16 unk_49A;
+    u8 pad_49C[0x78];
+    s16 unk_514;
+    s16 unk_516;
+    s16 unk_518;
+    u8 pad_51A[0x11E];
+    u8 file[4];
+} Obj;
+
+s32 func_020815ac(void *, s32, s32);
+void func_0200792c();
+void func_020650e0(void *);
+void func_02065254(void *);
+void func_02026cbc(void *, s32);
+s32 func_01ff9880(void *, void *, void *);
+void func_01ff98f8();
+void func_020833ec();
+s32 func_0208394c(void *, s32, s16, s32, s32);
+s32 func_0202635c(void *);
+void func_02026410(void *, s32, s32, s32);
+s32 func_020271bc(void *, s32, s32);
+s32 func_020819a0();
+void func_020893b4(void *, s32, s32, s32);
+s32 func_020893fc(void *, s32, s32, s32, s32);
+void func_02089414();
+void func_0208943c(void *, s32, f32, f32, f32);
+void func_020896a4();
+s32 func_020896c0(void *, Vec3 *);
+void func_02089688();
+s32 func_020896dc(void *, Vec3 *);
+s32 func_0202782c(void *);
+void func_ov016_021ff410(void *, s32);
+extern u8 data_020fdf08[];
+extern u8 data_020fea78[];
+extern u8 data_0210bc88[];
+extern u8 data_ov016_021ff7e4[];
+extern u8 data_ov016_021ff7fc[];
+extern u8 data_ov016_021ff814[];
+extern u8 data_ov016_021ff820[];
+extern u8 data_ov016_021ff828[];
+extern u8 data_ov016_021ff838[];
+extern u8 data_ov016_021ff844[];
+extern u8 data_ov016_021ff850[];
+
+s32 func_ov016_021fcc9c(Obj *self) {
+    if (func_020819a0(data_0210bc88, 0) == 0) {
+        return 0;
+    }
+    func_0200792c(data_020fdf08);
+    func_020815ac(data_0210bc88, 0, 0);
+    func_020650e0(self);
+    func_02065254(self);
+    func_01ff9880(self->file, data_ov016_021ff7e4, data_ov016_021ff7fc);
+    func_020833ec(data_020fea78, 6, 0, data_ov016_021ff814, data_ov016_021ff820, self->file);
+    func_0208394c(data_020fea78, 6, 0, -1, -1);
+    func_020833ec(data_020fea78, 6, 1, data_ov016_021ff828, data_ov016_021ff838, self->file);
+    func_0208394c(data_020fea78, 6, 1, -1, -1);
+    func_020833ec(data_020fea78, 6, 3, data_ov016_021ff844, data_ov016_021ff850, self->file);
+    func_0208394c(data_020fea78, 6, 3, -1, -1);
+    func_01ff98f8(self->file);
+    func_ov016_021ff410(self, 1);
+    func_0202635c(self->ctx);
+    func_02026410(self->ctx, 0x27, 5, 0);
+    func_020893b4(self->cam, 0, 0, 0);
+    func_020893fc(self->cam, 0, 0, 0xFF, 0xBF);
+    func_02089414(self->cam, 1);
+    func_0208943c(self->cam, 0x1E, 1.3350785f, 6.5f, 7.5f);
+    self->pos.x     = 0;
+    self->pos.y     = 0;
+    self->pos.z     = 0x7000;
+    self->unk_2D0.x = 0;
+    self->unk_2D0.y = 0x1000;
+    self->unk_2D0.z = 0;
+    self->unk_2B8.x = 0;
+    self->unk_2B8.y = 0;
+    self->unk_2B8.z = 0;
+    self->unk_2C4.x = -0x1000;
+    self->unk_2C4.y = 0;
+    self->unk_2C4.z = 0;
+    func_020896a4(self->cam, &self->pos);
+    func_020896c0(self->cam, &self->unk_2C4);
+    func_02089688(self->cam, &self->unk_2D0);
+    func_020896dc(self->cam, &self->unk_2B8);
+    self->unk_440 = 0x51;
+    self->unk_442 = 0;
+    self->unk_444 = 0;
+    self->unk_448 = 0;
+    self->unk_44A = 0;
+    self->state   = 0;
+    self->unk_498 = 0;
+    self->unk_49A = 0;
+    self->unk_514 = 0;
+    self->unk_518 = 0;
+    self->unk_444 = 0;
+    self->unk_440 = 0x28;
+    self->unk_442 = 0x3C;
+    func_02026cbc(self->ctx, 0x3C);
+    func_0202782c(self->ctx);
+    self->unk_43E = 0x400;
+    func_020271bc(self->ctx, 0x64, 0xFFFF);
+    return 1;
+}

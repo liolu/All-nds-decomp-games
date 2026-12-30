@@ -1,0 +1,26 @@
+/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
+/* func_02006880 from atama-de-do-kotencotenco/src/donor/func_02006880.c (same code in another game of this workspace), reused
+ * by tools/donor_match.py */
+extern int func_020c3358(void);
+extern void func_020c336c(int state);
+extern void func_020c1dcc(void *queue);
+extern void func_020c1d4c(void *queue);
+extern long long _s32_div_f(int a, int b);
+int func_020c25d8(char *q, void **out, int flags) {
+    int enabled = func_020c3358();
+    while (*(int *) (q + 0x1c) == 0) {
+        if ((flags & 1) == 0) {
+            func_020c336c(enabled);
+            return 0;
+        }
+        func_020c1dcc(q + 8);
+    }
+    if (out != 0) {
+        *out = (*(void ***) (q + 0x10))[*(int *) (q + 0x18)];
+    }
+    *(int *) (q + 0x18) = (int) (_s32_div_f(*(int *) (q + 0x18) + 1, *(int *) (q + 0x14)) >> 32);
+    *(int *) (q + 0x1c) = *(int *) (q + 0x1c) - 1;
+    func_020c1d4c(q);
+    func_020c336c(enabled);
+    return 1;
+}

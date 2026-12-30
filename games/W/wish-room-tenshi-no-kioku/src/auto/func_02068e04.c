@@ -1,0 +1,55 @@
+#include "m2c.h"
+
+typedef struct ColorStep {
+    f32 r;
+    f32 g;
+    f32 b;
+    u16 color;
+} ColorStep;
+
+typedef struct Picture {
+    u8 pad_0[4];
+    u16 width;
+    u8 pad_6[4];
+    u16 size;
+} Picture;
+
+typedef struct Fader {
+    u8 pad_0[4];
+    u16 *dst;
+    u16 *src;
+    Picture *picture;
+    u8 pad_10[4];
+    union {
+        u16 *map;
+        struct {
+            s16 unk_14;
+            s16 count;
+        } n;
+    } u;
+    s16 level;
+    u8 pad_1A[0xA];
+    ColorStep *steps;
+} Fader;
+
+void func_020c3b78();
+
+void func_02068e04(Fader *self) {
+    s32 limit;
+    u16 *dst;
+    u16 *src;
+    s32 i;
+    limit = 0x1F - self->level;
+    dst   = self->dst;
+    src   = self->src;
+
+    func_020c3b78(0x7FFF, dst, self->u.n.count * 2);
+    for (i = 0; i < self->u.n.count; i++, dst++, src++) {
+        u16 color = *src;
+        s32 r     = (color & 0x1F) > limit ? (color & 0x1F) : limit;
+        s32 g     = (color & 0x3E0) >> 5 > limit ? (color & 0x3E0) >> 5 : limit;
+        s32 b     = (color & 0x7C00) >> 10 > limit ? (color & 0x7C00) >> 10 : limit;
+
+        *dst = r | (g << 5) | (b << 10);
+    }
+}

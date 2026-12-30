@@ -1,0 +1,69 @@
+#include "m2c.h"
+
+typedef struct {
+    s32 x, y, z;
+} Vec3;
+
+typedef struct {
+    u8 pad_000[0x2A4];
+    Vec3 eye;
+    Vec3 target;
+    Vec3 unk_18;
+    Vec3 unk_24;
+    Vec3 unk_30;
+} Obj;
+
+s32 func_01ff89dc(f32);
+s32 func_01ff8a7c(f32);
+void func_01ff88d4(Vec3 *, Vec3 *, Vec3 *);
+void func_01ff8920(Vec3 *, Vec3 *, Vec3 *);
+void func_01ff896c(Vec3 *, Vec3 *, s32);
+s32 func_020bd2bc(s32, s32);
+void func_020bd360(Vec3 *, Vec3 *);
+void func_020bd508(Vec3 *, Vec3 *, Vec3 *);
+
+s32 func_ov003_021fea54(Obj *self, Vec3 *out, s32 px, s32 py) {
+    Vec3 dir;
+    Vec3 right;
+    Vec3 up;
+    Vec3 tmp;
+    Vec3 v3;
+    Vec3 v2;
+    Vec3 v0;
+    Vec3 v1;
+    f32 height;
+    f32 width;
+    f32 halfH;
+    f32 halfW;
+    f32 aspect;
+    f32 x;
+    f32 y;
+    f32 angle;
+    s32 tan;
+
+    func_01ff8920(&tmp, &self->target, &self->eye);
+    dir = tmp;
+    func_020bd508(&dir, &self->unk_30, &right);
+    func_020bd508(&dir, &self->unk_24, &up);
+    func_020bd360(&dir, &dir);
+    func_020bd360(&right, &right);
+    func_020bd360(&up, &up);
+    height = 192.0f;
+    width  = 192.0f;
+    halfH  = height * 0.5f;
+    halfW  = width * 0.5f;
+    aspect = height / width;
+    x      = aspect * ((f32) px - halfH) / halfH;
+    y      = (0.0f - ((f32) (py - 0x20) - halfW)) / halfW;
+    angle  = 0.5235988f;
+    tan    = func_020bd2bc(func_01ff89dc(angle), func_01ff8a7c(angle));
+    func_01ff896c(&v0, &right, (s32) (x * (f32) tan));
+    func_01ff896c(&v1, &up, (s32) (y * (f32) tan));
+    func_01ff88d4(&v2, &v0, &v1);
+    func_01ff88d4(&v3, &v2, &dir);
+    out->x = v3.x;
+    out->y = v3.y;
+    out->z = v3.z;
+    func_020bd360(out, out);
+    return 1;
+}
