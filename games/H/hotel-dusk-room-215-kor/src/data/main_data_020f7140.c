@@ -1,0 +1,5 @@
+/* compiler: 2.0/sp2p2 */
+#include "m2c.h"
+
+u32 data_020f7140[4] = {0xBA896E92, 0x6182BA8E, 0xFC93C982, 0x0000E982};
+u32 data_020f7150[5] = {0x50825082, 0x868D5082, 0x6082BA8E, 0x6E8E4A8A, 0x00000000};

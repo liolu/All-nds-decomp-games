@@ -1,0 +1,4 @@
+/* compiler: 2.0/sp2p2 */
+#include "m2c.h"
+
+char data_020e9888[8] = "\203e\203\214\203r2";

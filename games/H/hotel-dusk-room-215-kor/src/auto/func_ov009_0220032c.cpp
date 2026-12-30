@@ -1,0 +1,61 @@
+#include "m2c.h"
+
+struct Vec3 {
+    s32 x;
+    s32 y;
+    s32 z;
+};
+
+typedef struct {
+    u8 pad_000[0x2C0];
+    Vec3 eye;
+    Vec3 target;
+    u8 pad_2D8[0xC];
+    Vec3 up;
+    Vec3 right;
+} Scene;
+
+extern "C" {
+Vec3 func_01ff8920(const Vec3 *a, const Vec3 *b);
+Vec3 func_01ff88d4(const Vec3 *a, const Vec3 *b);
+Vec3 func_01ff896c(const Vec3 *a, s32 k);
+void func_020be3ec(const Vec3 *a, const Vec3 *b, Vec3 *out);
+void func_020be4d0(const Vec3 *a, Vec3 *out);
+s32 func_01ff89dc(f32 a);
+s32 func_01ff8a7c(f32 a);
+s32 func_020be224(s32 a, s32 b);
+
+s32 func_ov009_0220032c(Scene *self, Vec3 *out, s32 x, s32 y) {
+    Vec3 dir = func_01ff8920(&self->target, &self->eye);
+    Vec3 u;
+    Vec3 v;
+    f32 w;
+    f32 h;
+    f32 hw;
+    f32 hh;
+    f32 aspect;
+    f32 nx;
+    f32 ny;
+    f32 angle;
+    s32 t;
+
+    func_020be3ec(&dir, &self->right, &u);
+    func_020be3ec(&dir, &self->up, &v);
+    func_020be4d0(&dir, &dir);
+    func_020be4d0(&u, &u);
+    func_020be4d0(&v, &v);
+    w      = 192.0f;
+    h      = 192.0f;
+    hw     = 0.5f * w;
+    hh     = 0.5f * h;
+    aspect = w / h;
+    nx     = aspect * ((f32) x - hw) / hw;
+    ny     = (0.0f - ((f32) (y - 0x20) - hh)) / hh;
+    angle  = 0.52359879f;
+    t      = func_020be224(func_01ff89dc(angle), func_01ff8a7c(angle));
+    *out   = func_01ff88d4(&func_01ff88d4(&func_01ff896c(&u, (s32) (nx * (f32) t)), &func_01ff896c(&v, (s32) (ny * (f32) t))),
+                           &dir);
+    func_020be4d0(out, out);
+    return 1;
+}
+}

@@ -1,0 +1,96 @@
+    .text       start:0x021fd640 end:0x021fde04 kind:code align:32
+    .ctor       start:0x021fde04 end:0x021fde04 kind:rodata align:4
+    .data       start:0x021fde20 end:0x021fdee0 kind:data align:32
+    .bss        start:0x021fdee0 end:0x021fdee0 kind:bss align:32
+
+src/auto/func_ov036_021fd640.c:
+    complete
+    .text       start:0x021fd640 end:0x021fd688
+
+src/auto/func_ov036_021fd688.c:
+    complete
+    .text       start:0x021fd688 end:0x021fd6d0
+
+src/auto/func_ov036_021fd6d0.c:
+    complete
+    .text       start:0x021fd6d0 end:0x021fd6f8
+
+src/auto/func_ov036_021fd6f8.c:
+    complete
+    .text       start:0x021fd6f8 end:0x021fd728
+
+src/auto/func_ov036_021fda7c.c:
+    complete
+    .text       start:0x021fda7c end:0x021fdb74
+
+src/auto/func_ov036_021fdcd8.c:
+    complete
+    .text       start:0x021fdcd8 end:0x021fdce0
+
+src/auto/func_ov036_021fdce0.c:
+    complete
+    .text       start:0x021fdce0 end:0x021fdcec
+
+src/auto/func_ov036_021fdd18.c:
+    complete
+    .text       start:0x021fdd18 end:0x021fdd7c
+
+src/auto/func_ov036_021fdd7c.c:
+    complete
+    .text       start:0x021fdd7c end:0x021fdde4
+
+src/auto/func_ov036_021fdcd4.c:
+    complete
+    .text       start:0x021fdcd4 end:0x021fdcd8
+
+src/data/ov036_data_021fde80.c:
+    complete
+    .data       start:0x021fde80 end:0x021fde8c
+
+src/data/ov036_data_021fdeac.c:
+    complete
+    .data       start:0x021fdeac end:0x021fdec4
+
+src/data/ov036_data_021fdec4.c:
+    complete
+    .data       start:0x021fdec4 end:0x021fded0
+
+src/auto/func_ov036_021fdcec.c:
+    complete
+    .text       start:0x021fdcec end:0x021fdd18
+
+src/auto/func_ov036_021fdde4.cpp:
+    complete
+    .text       start:0x021fdde4 end:0x021fddf4
+
+src/auto/func_ov036_021fddf4.cpp:
+    complete
+    .text       start:0x021fddf4 end:0x021fde04
+
+src/auto/func_ov036_021fdb74.c:
+    complete
+    .text       start:0x021fdb74 end:0x021fdcd4
+
+src/auto/func_ov036_021fd728.c:
+    complete
+    .text       start:0x021fd728 end:0x021fd9a0
+
+src/auto/func_ov036_021fd9a0.c:
+    complete
+    .text       start:0x021fd9a0 end:0x021fda7c
+
+src/data/ov036_data_021fde20.c:
+    complete
+    .data       start:0x021fde20 end:0x021fde28
+
+src/data/ov036_data_021fde28.c:
+    complete
+    .data       start:0x021fde28 end:0x021fde80
+
+src/data/ov036_data_021fde8c.c:
+    complete
+    .data       start:0x021fde8c end:0x021fdeac
+
+src/data/ov036_data_021fded0.c:
+    complete
+    .data       start:0x021fded0 end:0x021fdee0

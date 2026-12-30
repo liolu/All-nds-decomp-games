@@ -1,0 +1,130 @@
+#include "m2c.h"
+
+struct Vec3 {
+    s32 x;
+    s32 y;
+    s32 z;
+};
+
+struct Matrix {
+    s32 m[4][4];
+};
+
+struct Camera {
+    u8 pad_00[0x18C];
+};
+
+struct Archive {
+    u8 pad_00[0x110];
+};
+
+struct Body {
+    Vec3 position;
+    Vec3 unk_0C;
+    f32 rotation[3];
+    u8 enabled;
+    s32 unk_28;
+    s32 unk_2C;
+};
+
+struct Image {
+    s32 unk_00[8];
+};
+
+struct Game {
+    u8 pad_000[0xC];
+    u8 fader[0x29C];
+    s16 step;
+    s16 state;
+    s16 scene;
+    s16 pad_2AE;
+    s32 timer;
+    Vec3 eye;
+    Vec3 unk_2C0;
+    u8 pad_2CC[0xC];
+    Vec3 forward;
+    Vec3 up;
+    Vec3 velocity;
+    Vec3 velocity2;
+    Archive archive;
+    u8 pad_418[0xC];
+    u8 unk_424;
+    u8 pad_425[3];
+    f32 unk_428;
+    f32 unk_42C;
+    f32 unk_430;
+    f32 scale;
+    f32 scale2;
+    f32 scale3;
+    f32 unk_440;
+    s32 projection[12];
+    Body body0;
+    Body body1;
+    Body body2;
+    Body body3;
+    Image image;
+    Camera camera;
+    s16 pad_6E0[2];
+    s16 alpha;
+};
+
+extern "C" {
+void func_02027698(void *, s32);
+s32 func_0200a038(void *, s32, s32);
+void func_02083cbc(void *, s32, s32, const char *, const char *, Archive *);
+void func_0208421c(void *, s32, s32, s32, s32);
+s32 func_020839b0(void *, s32);
+void func_02089d0c(Camera *, s32, f32, f32, f32);
+void func_0209bb68(const char *, ...);
+void func_020b145c(Game *);
+void func_020b2588(Game *, f32);
+void func_020b2a4c(Game *, f32);
+extern u8 data_020fe0a0[];
+extern u8 data_020fe9bc[];
+extern u8 data_0210c074[];
+extern const char data_020fc7e0[];
+extern const char data_020fc7ec[];
+
+s32 func_020b35a4(Game *self) {
+    switch (self->state) {
+        case 0:
+            func_02083cbc(data_020fe9bc, 7, 7, data_020fc7e0, 0, &self->archive);
+            func_0208421c(data_020fe9bc, 7, 7, -1, -1);
+            func_02083cbc(data_020fe9bc, 7, 8, data_020fc7ec, 0, &self->archive);
+            func_0208421c(data_020fe9bc, 7, 8, -1, -1);
+            self->body2.position.x  = 0x138CD;
+            self->body2.position.y  = 0x8829;
+            self->body2.position.z  = -0x1f91f;
+            self->body2.rotation[0] = -0.08f;
+            self->body2.rotation[1] = 0.19f;
+            self->body2.rotation[2] = 0.02f;
+            self->body3.position.x  = 0x29D48;
+            self->body3.position.y  = 0x507B;
+            self->body3.position.z  = -0xe571;
+            self->body3.rotation[0] = -0.07f;
+            self->body3.rotation[1] = 0.38f;
+            self->body3.rotation[2] = 0.03f;
+            func_020b2588(self, 0.2f);
+            func_020b2a4c(self, 0.2f);
+            self->timer = 0x15E;
+            self->state++;
+            break;
+        case 1:
+            self->body2.position.x += self->velocity.x;
+            self->body2.position.y += self->velocity.y;
+            self->body2.position.z += self->velocity.z;
+            self->body3.position.x += self->velocity2.x;
+            self->body3.position.y += self->velocity2.y;
+            self->body3.position.z += self->velocity2.z;
+            if (self->timer-- < 0) {
+                self->state++;
+            }
+            break;
+        default:
+            self->timer = 0;
+            self->state = 0;
+            return 1;
+    }
+    return 0;
+}
+}

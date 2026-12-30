@@ -1,0 +1,13 @@
+/* compiler: 1.2/sp3 */
+#include "m2c.h"
+
+M2C_UNK func_02025d78();                         /* extern */
+M2C_UNK func_0203016c();                         /* extern */
+M2C_UNK func_02089c14();                         /* extern */
+
+s32 func_020b7654(s32 arg0) {
+    func_02089c14(arg0 + 0x620);
+    func_0203016c(arg0 + 0x2A0);
+    func_02025d78(arg0 + 4);
+    return arg0;
+}

@@ -1,0 +1,8 @@
+#include "m2c.h"
+
+M2C_UNK func_02085000(); /* extern */
+extern M2C_UNK data_020fe9bc;
+
+void func_0201d674(void *arg0) {
+    func_02085000(&data_020fe9bc, 6, 2, 0xE66, (s32) M2C_FIELD(arg0, s16 *, 0x170), 2, 0x7FFF, 0);
+}

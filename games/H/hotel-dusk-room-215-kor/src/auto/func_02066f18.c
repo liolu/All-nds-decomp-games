@@ -1,0 +1,10 @@
+#include "m2c.h"
+
+M2C_UNK func_020c31b4();                            /* extern */
+
+s32 func_02066f18(s32 arg0, s32 arg1) {
+    if ((arg1 < 0) || (arg1 >= 3)) {
+        func_020c31b4();
+    }
+    return 1;
+}

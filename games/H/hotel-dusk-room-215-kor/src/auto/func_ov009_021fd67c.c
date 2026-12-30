@@ -1,0 +1,12 @@
+#include "m2c.h"
+
+M2C_UNK func_02025d78();                         /* extern */
+M2C_UNK func_0206558c();                         /* extern */
+M2C_UNK func_02089c14();                         /* extern */
+
+s32 func_ov009_021fd67c(s32 arg0) {
+    func_02089c14(arg0 + 0x840);
+    func_02025d78(arg0 + 0xC);
+    func_0206558c(arg0);
+    return arg0;
+}

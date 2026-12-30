@@ -1,0 +1,4 @@
+/* compiler: 2.0/sp2p2 */
+#include "m2c.h"
+
+u32 data_020ea384[8] = {0xCC94A98E, 0x6981408B, 0x43835283, 0xF0829383, 0xEA82FC93, 0xC682BD82, 0x6A81AB82, 0x00000000};

@@ -1,0 +1,157 @@
+#include "m2c.h"
+
+typedef struct {
+    s16 chapter;
+} Game;
+
+typedef struct {
+    s32 unk_00[2];
+    s32 unk_08;
+    s32 unk_0C;
+    s32 unk_10;
+    f32 unk_14;
+} Status;
+
+void func_02098a60(void *, s16, s32);
+Status *func_020991cc(Game *);
+void func_02099268(Game *, s32);
+void func_02099378(Game *, s32);
+void func_0209944c(Game *);
+void func_020996c4(Game *, s32, s16);
+void func_02099790(Game *, s32, s16, s8, s16);
+void func_020997f4(Game *, s32);
+void func_02099840(Game *, s32);
+void func_020998d0(Game *, s32, s8);
+void func_020998f8(Game *, s32, s8);
+void func_0209a080(Game *, s32);
+void func_0209a0f0(Game *, u32);
+void func_0209a274(Game *, s32);
+void func_0209a2a8(Game *);
+void func_0209a310(Game *, const char *);
+s16 func_020b6d48(void *);
+extern Game data_021105f8;
+extern const char data_020ed2a4[];
+extern u8 data_02100dec[];
+extern u8 data_02104afc[];
+
+void func_0201daa4(void) {
+    Status *status;
+    s32 items;
+    s32 i;
+
+    data_021105f8.chapter = 1;
+    func_02098a60(data_02104afc, 0x1F, 0x1F);
+    status         = func_020991cc(&data_021105f8);
+    status->unk_08 = 0x1C7B;
+    status->unk_0C = 0x3000;
+    status->unk_10 = 0x40F6;
+    status->unk_14 = 0.394107014f;
+    func_02099268(&data_021105f8, 0);
+    func_02099268(&data_021105f8, 3);
+    func_02099268(&data_021105f8, 5);
+    func_02099268(&data_021105f8, 0xA);
+    func_02099268(&data_021105f8, 0x10);
+    func_02099268(&data_021105f8, 0x11);
+    func_02099268(&data_021105f8, 0x1B);
+    func_02099268(&data_021105f8, 0x23);
+    func_0209944c(&data_021105f8);
+    func_02099378(&data_021105f8, 0x1D);
+    func_02099378(&data_021105f8, 0x16);
+    func_02099378(&data_021105f8, 1);
+    func_02099378(&data_021105f8, 2);
+    func_02099378(&data_021105f8, 9);
+    func_02099378(&data_021105f8, 6);
+    func_02099378(&data_021105f8, 0x31);
+    items = (int) data_02100dec;
+    for (i = 0; i < func_020b6d48((void *) items); i++) {
+        func_020996c4(&data_021105f8, i, 1);
+    }
+    func_020996c4(&data_021105f8, 0, 0);
+    func_020996c4(&data_021105f8, 0x13, 0);
+    func_020996c4(&data_021105f8, 0x20, 0);
+    func_0209a080(&data_021105f8, 0);
+    func_0209a080(&data_021105f8, 1);
+    func_0209a080(&data_021105f8, 2);
+    func_0209a080(&data_021105f8, 4);
+    func_0209a080(&data_021105f8, 5);
+    func_0209a080(&data_021105f8, 0xD);
+    func_0209a080(&data_021105f8, 0x20);
+    func_0209a080(&data_021105f8, 0x3F);
+    func_02099790(&data_021105f8, 3, 0x27, 3, 1);
+    for (i = 0; i < 0x100; i++) {
+        func_02099840(&data_021105f8, i);
+    }
+    func_020997f4(&data_021105f8, 1);
+    func_020997f4(&data_021105f8, 2);
+    func_020997f4(&data_021105f8, 3);
+    func_020997f4(&data_021105f8, 6);
+    func_020997f4(&data_021105f8, 7);
+    func_020997f4(&data_021105f8, 9);
+    func_020997f4(&data_021105f8, 0xA);
+    func_020997f4(&data_021105f8, 0xD);
+    func_020997f4(&data_021105f8, 0xE);
+    func_020997f4(&data_021105f8, 0xF);
+    func_020997f4(&data_021105f8, 0x12);
+    func_020997f4(&data_021105f8, 0x13);
+    func_020997f4(&data_021105f8, 0x15);
+    func_020997f4(&data_021105f8, 0x17);
+    func_020997f4(&data_021105f8, 0x19);
+    func_020997f4(&data_021105f8, 0x1B);
+    func_020997f4(&data_021105f8, 0x1D);
+    func_020997f4(&data_021105f8, 0x1E);
+    func_020997f4(&data_021105f8, 0x20);
+    func_020997f4(&data_021105f8, 0x22);
+    func_020997f4(&data_021105f8, 0x24);
+    func_020997f4(&data_021105f8, 0x25);
+    func_020997f4(&data_021105f8, 0x2B);
+    func_020997f4(&data_021105f8, 0x2F);
+    func_020997f4(&data_021105f8, 0x32);
+    func_020997f4(&data_021105f8, 0x35);
+    func_020997f4(&data_021105f8, 0x37);
+    func_020997f4(&data_021105f8, 0x38);
+    func_020997f4(&data_021105f8, 0x39);
+    func_020997f4(&data_021105f8, 0x3A);
+    func_020997f4(&data_021105f8, 0x3B);
+    func_020997f4(&data_021105f8, 0x3D);
+    func_020997f4(&data_021105f8, 0x3E);
+    func_020997f4(&data_021105f8, 0x40);
+    func_020997f4(&data_021105f8, 0x41);
+    func_020997f4(&data_021105f8, 0x44);
+    func_020997f4(&data_021105f8, 0x45);
+    func_020997f4(&data_021105f8, 0x47);
+    func_020997f4(&data_021105f8, 0x49);
+    func_020997f4(&data_021105f8, 0x4A);
+    func_020997f4(&data_021105f8, 0x4B);
+    func_020997f4(&data_021105f8, 0x4D);
+    func_020997f4(&data_021105f8, 0x4E);
+    func_020997f4(&data_021105f8, 0x4F);
+    func_020997f4(&data_021105f8, 0x52);
+    func_020998d0(&data_021105f8, 2, 2);
+    func_020998d0(&data_021105f8, 3, 2);
+    func_020998d0(&data_021105f8, 4, 2);
+    func_020998d0(&data_021105f8, 5, 2);
+    func_020998d0(&data_021105f8, 6, 2);
+    func_020998d0(&data_021105f8, 7, 1);
+    func_020998d0(&data_021105f8, 8, 2);
+    func_020998d0(&data_021105f8, 9, 2);
+    func_020998d0(&data_021105f8, 0xA, 1);
+    func_020998d0(&data_021105f8, 0xB, 2);
+    func_020998d0(&data_021105f8, 0xE, 2);
+    func_020998d0(&data_021105f8, 0xF, 2);
+    func_020998d0(&data_021105f8, 0x10, 2);
+    func_020998f8(&data_021105f8, 1, 1);
+    func_020998f8(&data_021105f8, 2, 1);
+    func_020998f8(&data_021105f8, 3, 1);
+    func_020998f8(&data_021105f8, 5, 1);
+    func_020998f8(&data_021105f8, 6, 1);
+    func_020998f8(&data_021105f8, 8, 1);
+    func_020998f8(&data_021105f8, 9, 1);
+    func_020998f8(&data_021105f8, 0x15, 1);
+    func_020998f8(&data_021105f8, 0x16, 1);
+    func_020998f8(&data_021105f8, 0x1D, 1);
+    func_020998f8(&data_021105f8, 0x31, 1);
+    func_0209a0f0(&data_021105f8, 0);
+    func_0209a2a8(&data_021105f8);
+    func_0209a310(&data_021105f8, data_020ed2a4);
+    func_0209a274(&data_021105f8, 0);
+}

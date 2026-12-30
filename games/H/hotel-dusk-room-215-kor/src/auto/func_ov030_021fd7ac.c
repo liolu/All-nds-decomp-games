@@ -1,0 +1,212 @@
+#include "m2c.h"
+
+typedef struct {
+    s32 x, y, z;
+} Vec3;
+
+typedef struct {
+    u8 unk_00[0x110];
+} Buffer;
+
+typedef struct {
+    s16 a, b, c, d, e, f;
+} Info;
+
+typedef struct {
+    u8 pad_000[0xC];
+    u8 unk_00C[0x2A0];
+    Vec3 pos;
+    Vec3 target;
+    Vec3 dir;
+    Vec3 up;
+    u8 cam[0x162];
+    s16 unk_43E;
+    u8 pad_440[8];
+    s32 unk_448[26 * 3];
+    s32 unk_580[26 * 3];
+    u8 pad_6B8[0x18];
+    s32 unk_6D0[26];
+    s16 unk_738;
+    s16 unk_73A;
+    Info unk_73C[4];
+    s16 unk_76C;
+    s16 unk_76E;
+    s16 unk_770;
+    s16 unk_772;
+    s16 unk_774;
+    s16 unk_776;
+    u8 unk_778[0x20];
+} Obj;
+
+void func_01ff9878(Buffer *);
+void func_01ff987c(Buffer *);
+s32 func_01ff9880(Buffer *, void *, void *);
+s32 func_01ff98f8(Buffer *);
+s32 func_02083cbc(void *, s32, s16, void *, void *, Buffer *);
+s32 func_0208421c(void *, s32, s16, s32, s32);
+void func_0200791c(void *);
+void func_02007a34(void *, s32);
+void func_02026c24(void *);
+void func_02026cd8();
+void func_02027654(void *, s32);
+void func_020657f4(Obj *);
+void func_02065968(Obj *);
+void func_02081e7c(void *, s32, s32);
+extern u8 data_020fde48[];
+extern u8 data_020fe9bc[];
+extern u8 data_0210c074[];
+void func_02083478(void *, s32, s32);
+void func_0208667c(void *);
+void func_02089c84(void *, s32, s32, s32);
+s32 func_02089ccc(void *, s32, s32, s32, s32);
+void func_02089ce4(void *, s32);
+void func_02089d0c(void *, s32, f32, f32, f32);
+void func_02089f58(void *, Vec3 *);
+void func_02089f74(void *, Vec3 *);
+s32 func_02089f90(void *, Vec3 *);
+s32 func_02089fac(void *, Vec3 *);
+s32 func_0208cd48(void *, void *, s32, Buffer *);
+void func_020d0698(s32);
+extern s32 data_ov030_02201e58[];
+extern u8 data_ov030_02202194[];
+extern u8 data_ov030_022021b0[];
+extern u8 data_ov030_022021cc[];
+extern u8 data_ov030_022021d4[];
+extern u8 data_ov030_022021d8[];
+extern u8 data_ov030_022021e4[];
+extern u8 data_ov030_022021ec[];
+extern u8 data_ov030_022021f8[];
+extern u8 data_ov030_02202200[];
+extern u8 data_ov030_0220220c[];
+extern u8 data_ov030_02202214[];
+extern u8 data_ov030_02202220[];
+extern u8 data_ov030_02202228[];
+extern u8 data_ov030_02202234[];
+extern u8 data_ov030_0220223c[];
+extern u8 data_ov030_02202248[];
+extern u8 data_ov030_02202250[];
+extern u8 data_ov030_0220225c[];
+extern u8 data_ov030_02202260[];
+extern u8 data_ov030_0220226c[];
+extern u8 data_ov030_02202274[];
+extern u8 data_ov030_02202280[];
+extern u8 data_ov030_02202288[];
+extern u8 data_ov030_02202294[];
+extern u8 data_ov030_0220229c[];
+extern u8 data_ov030_022022a8[];
+extern u8 data_ov030_022022b0[];
+extern u8 data_ov030_022022bc[];
+extern u8 data_ov030_022022c4[];
+extern u8 data_ov030_022022d0[];
+extern u8 data_ov030_022022d8[];
+extern u8 data_ov030_022022e4[];
+extern u8 data_ov030_022022ec[];
+
+s32 func_ov030_021fd7ac(Obj *self) {
+    Buffer file;
+    s16 i;
+    s32 j;
+    s32 k;
+
+    func_02083478(data_0210c074, 0, 0xC);
+    func_02083478(data_0210c074, 1, 0xC);
+    func_0200791c(data_020fde48);
+    func_02081e7c(data_0210c074, 0, 0);
+    func_02007a34(data_020fde48, 0);
+    func_02089c84(self->cam, 0, 0, 0);
+    func_02089ccc(self->cam, 0, 0, 0xFF, 0xBF);
+    func_02089ce4(self->cam, 1);
+    func_02089d0c(self->cam, 0x14, 1.3350785f, 0.1f, 60.0f);
+    self->pos.x    = 0x5000;
+    self->pos.y    = 0x1800;
+    self->pos.z    = 0x7000;
+    self->up.x     = 0;
+    self->up.y     = 0x1000;
+    self->up.z     = 0;
+    self->target.x = 0x1000;
+    self->target.y = 0x1800;
+    self->target.z = 0;
+    self->dir.x    = -0x1000;
+    self->dir.y    = 0;
+    self->dir.z    = 0;
+    func_02089f74(self->cam, &self->pos);
+    func_02089f90(self->cam, &self->dir);
+    func_02089f58(self->cam, &self->up);
+    func_02089fac(self->cam, &self->target);
+    func_020657f4(self);
+    func_02026c24(self->unk_00C);
+    func_02026cd8(self->unk_00C, 0x27, 5, 0, -1);
+    func_0208667c(data_020fe9bc);
+    func_01ff9878(&file);
+    func_01ff9880(&file, data_ov030_02202194, data_ov030_022021b0);
+    func_02083cbc(data_020fe9bc, 6, 0, data_ov030_022021cc, data_ov030_022021d4, &file);
+    func_0208421c(data_020fe9bc, 6, 0, -1, -1);
+    func_02083cbc(data_020fe9bc, 6, 1, data_ov030_022021d8, data_ov030_022021e4, &file);
+    func_0208421c(data_020fe9bc, 6, 1, -1, -1);
+    func_02083cbc(data_020fe9bc, 6, 2, data_ov030_022021ec, data_ov030_022021f8, &file);
+    func_0208421c(data_020fe9bc, 6, 2, -1, -1);
+    func_02083cbc(data_020fe9bc, 6, 3, data_ov030_02202200, data_ov030_0220220c, &file);
+    func_0208421c(data_020fe9bc, 6, 3, -1, -1);
+    func_02083cbc(data_020fe9bc, 6, 4, data_ov030_02202214, data_ov030_02202220, &file);
+    func_0208421c(data_020fe9bc, 6, 4, -1, -1);
+    func_02083cbc(data_020fe9bc, 6, 5, data_ov030_02202228, data_ov030_02202234, &file);
+    func_0208421c(data_020fe9bc, 6, 5, -1, -1);
+    func_02083cbc(data_020fe9bc, 6, 6, data_ov030_0220223c, data_ov030_02202248, &file);
+    func_0208421c(data_020fe9bc, 6, 6, -1, -1);
+    func_02083cbc(data_020fe9bc, 6, 7, data_ov030_02202250, data_ov030_0220225c, &file);
+    func_0208421c(data_020fe9bc, 6, 7, -1, -1);
+    func_02083cbc(data_020fe9bc, 6, 8, data_ov030_02202260, data_ov030_0220226c, &file);
+    func_0208421c(data_020fe9bc, 6, 8, -1, -1);
+    func_02083cbc(data_020fe9bc, 6, 9, data_ov030_02202274, data_ov030_02202280, &file);
+    func_0208421c(data_020fe9bc, 6, 9, -1, -1);
+    func_02083cbc(data_020fe9bc, 6, 10, data_ov030_02202288, data_ov030_02202294, &file);
+    func_0208421c(data_020fe9bc, 6, 10, -1, -1);
+    func_02083cbc(data_020fe9bc, 6, 11, data_ov030_0220229c, data_ov030_022022a8, &file);
+    func_0208421c(data_020fe9bc, 6, 11, -1, -1);
+    func_02083cbc(data_020fe9bc, 6, 12, data_ov030_022022b0, data_ov030_022022bc, &file);
+    func_0208421c(data_020fe9bc, 6, 12, -1, -1);
+    func_02083cbc(data_020fe9bc, 6, 13, data_ov030_022022c4, data_ov030_022022d0, &file);
+    func_0208421c(data_020fe9bc, 6, 13, -1, -1);
+    func_02083cbc(data_020fe9bc, 6, 14, data_ov030_022022d8, data_ov030_022022e4, &file);
+    func_0208421c(data_020fe9bc, 6, 14, -1, -1);
+    func_0208cd48(self->unk_778, data_ov030_022022ec, 6, &file);
+    func_01ff98f8(&file);
+    func_01ff987c(&file);
+    func_02027654(self->unk_00C, 0x3C);
+    func_02065968(self);
+    for (i = 0; i < 26; i++) {
+        self->unk_448[i * 3]     = data_ov030_02201e58[i * 6];
+        self->unk_448[i * 3 + 1] = data_ov030_02201e58[i * 6 + 1];
+        self->unk_448[i * 3 + 2] = data_ov030_02201e58[i * 6 + 2];
+        self->unk_580[i * 3]     = data_ov030_02201e58[i * 6 + 3];
+        self->unk_580[i * 3 + 1] = data_ov030_02201e58[i * 6 + 4];
+        self->unk_580[i * 3 + 2] = data_ov030_02201e58[i * 6 + 5];
+    }
+    self->unk_738 = 0;
+    func_020d0698(1);
+    self->unk_43E = 0x1F;
+    for (j = 0; j < 26; j++) {
+        self->unk_6D0[j] = 0;
+    }
+    for (k = 0; k < 4; k++) {
+        self->unk_73C[k].a = 2;
+        self->unk_73C[k].b = 0;
+        self->unk_73C[k].c = 1;
+        self->unk_73C[k].e = 2;
+    }
+    self->unk_73A      = 4;
+    self->unk_73C[0].d = 2;
+    self->unk_73C[0].f = 5;
+    self->unk_73C[1].d = 2;
+    self->unk_73C[1].f = 3;
+    self->unk_73C[2].d = 2;
+    self->unk_73C[2].f = 6;
+    self->unk_73C[3].d = 2;
+    self->unk_73C[3].f = 10;
+    self->unk_76C      = 9;
+    self->unk_76E      = 7;
+    self->unk_770      = 8;
+    self->unk_772      = 9;
+    self->unk_774      = 9;
+    return 1;
+}

@@ -1,0 +1,9 @@
+#include "m2c.h"
+
+s32 func_02054b20(void *arg0) {
+    s32 temp_r2;
+
+    temp_r2                   = M2C_FIELD(arg0, s32 *, 4);
+    M2C_FIELD(arg0, s32 *, 4) = 0x94;
+    return temp_r2;
+}

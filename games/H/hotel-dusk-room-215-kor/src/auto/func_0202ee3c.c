@@ -1,0 +1,100 @@
+#include "m2c.h"
+
+typedef struct {
+    s32 x;
+    s32 y;
+    s32 z;
+} Vec3;
+
+typedef struct {
+    u8 pad_00000[4];
+    u8 view[0x164];
+    u8 actor[0x54];
+    u8 map[0x184];
+    s32 result;
+    s32 state;
+    u8 pad_00348[0x18];
+    s32 roomId;
+    u8 pad_00364[0xC];
+    u8 chars[0x14288];
+    s32 unk_145F8;
+    u8 pad_145FC[8];
+    s32 unk_14604;
+    s32 unk_14608;
+    s32 unk_1460C;
+    s32 unk_14610;
+    u8 pad_14614[0x20];
+    s16 unk_14634;
+    s16 unk_14636;
+    s16 unk_14638;
+    s16 unk_1463A;
+    void *script;
+    u8 pad_14640[4];
+    u8 unk_14644[0xED0];
+    Vec3 pos0;
+    Vec3 pos1;
+    Vec3 pos2;
+    void *unk_15538;
+    u8 pad_1553C[0xC];
+    s32 unk_15548;
+    s32 unk_1554C;
+    s32 unk_15550;
+    u8 pad_15554[6];
+    s16 unk_1555A;
+    s16 unk_1555C;
+    u8 pad_1555E[0x7B];
+    s8 unk_155D9;
+    u8 pad_155DA[0xD4];
+    s16 unk_156AE;
+} Scene;
+
+typedef struct {
+    s16 unk_00;
+    s16 unk_02;
+    s16 unk_04;
+    s16 unk_06;
+    u8 pad_08[0x2E];
+    s8 unk_36;
+} Work;
+
+typedef struct {
+    s16 room;
+    s8 slot;
+} Place;
+
+typedef struct {
+    u8 pad_00[0xE];
+    s16 item;
+} Info;
+
+s32 func_02099230();
+s32 func_020b6bc0();
+Place *func_020997e4();
+Info *func_020b71c4();
+extern u8 data_02100dec[];
+extern u8 data_02101390[];
+extern u8 data_021105f8[];
+
+s32 func_0202ee3c(Scene *self, s32 arg1) {
+    s16 item;
+    s32 infos;
+    s32 i;
+    Place *place;
+    Info *info;
+
+    if (arg1 == 0x29 && func_02099230(data_021105f8, 0x20) == 0) {
+        return 0;
+    }
+    item  = func_020b6bc0(data_02100dec, self->roomId, arg1);
+    infos = (int) data_02101390;
+    for (i = 0; i < 0x12; i++) {
+        place = func_020997e4(data_021105f8, i);
+        if (place->room == self->roomId) {
+            info = func_020b71c4(infos, (s16) self->roomId, place->slot);
+            if (info != 0 && info->item == item) {
+                return 0;
+            }
+        }
+    }
+    return 1;
+}

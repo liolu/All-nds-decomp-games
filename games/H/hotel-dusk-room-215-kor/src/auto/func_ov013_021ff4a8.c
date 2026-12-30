@@ -1,0 +1,90 @@
+#include "m2c.h"
+
+typedef struct {
+    s16 x;
+    s16 y;
+    s16 z;
+} Vec3s;
+
+typedef struct {
+    s32 s;
+    s32 t;
+} TexCoord;
+
+typedef struct {
+    u8 pad_00[0x14];
+    u16 width;
+    u16 height;
+} Texture;
+
+typedef struct {
+    u8 pad_00[0xC];
+    u8 unk_0C[4];
+} Self;
+
+extern M2C_UNK data_020fe9bc;
+void func_02027a50(void *, TexCoord *uv, s32 width, s32 height);
+s32 func_020849f0(void *, s16, s16, s32, s32, s32);
+Texture *func_02084fcc(void *, s16, s16);
+
+static inline void SetTexCoord(s32 s, s32 t) {
+    *(volatile u32 *) 0x04000488 = (u32) (u16) (s16) (s >> 8) | ((u32) (u16) (s16) (t >> 8) << 16);
+}
+
+static inline void SetVertex(s16 x, s16 y, s16 z) {
+    *(volatile u32 *) 0x0400048C = (u32) (u16) x | ((u32) (u16) y << 16);
+    *(volatile u32 *) 0x0400048C = (u32) (u16) z;
+}
+
+static inline void DiffAmb(u16 diffuse, u16 ambient, s32 vertexColor) {
+    *(volatile u32 *) 0x040004C0 = diffuse | (vertexColor << 15) | (ambient << 16);
+}
+
+static inline void SpecEmi(u16 specular, u16 emission, s32 shininess) {
+    *(volatile u32 *) 0x040004C4 = specular | (shininess << 15) | (emission << 16);
+}
+
+static inline void PolygonAttr(s32 light, s32 mode, s32 cull, s32 id, s32 alpha, s32 misc) {
+    *(volatile u32 *) 0x040004A4 = light | (mode << 4) | (cull << 6) | misc | (id << 24) | (alpha << 16);
+}
+
+static inline void Begin(u32 primitive) {
+    *(volatile u32 *) 0x04000500 = primitive;
+}
+
+void func_ov013_021ff4a8(Self *self, s16 top, s16 bottom, s16 left, s16 right, s16 z, s16 file, s16 image, s32 id) {
+    Vec3s vertices[4];
+    TexCoord uv[4];
+    Texture *texture;
+    f32 aspect;
+    s32 i;
+
+    texture       = func_02084fcc(&data_020fe9bc, file, image);
+    aspect        = 0.75f * ((f32) texture->height / (f32) texture->width);
+    vertices[0].x = left;
+    vertices[0].y = (f32) top * aspect;
+    vertices[0].z = z;
+    vertices[1].x = left;
+    vertices[1].y = (f32) bottom * aspect;
+    vertices[1].z = z;
+    vertices[2].x = right;
+    vertices[2].y = (f32) bottom * aspect;
+    vertices[2].z = z;
+    vertices[3].x = right;
+    vertices[3].y = (f32) top * aspect;
+    vertices[3].z = z;
+    func_02027a50(self->unk_0C, uv, texture->width, texture->height);
+    *(volatile u32 *) 0x040004C0 = 0x7FFF;
+    *(volatile u32 *) 0x040004C4 = 0x4210;
+    *(volatile u16 *) 0x04000060 &= 0xCFFB;
+    *(volatile u16 *) 0x04000060 = (*(volatile u16 *) 0x04000060 & ~0x3000) | 8;
+    PolygonAttr(0, 0, 3, id, 0x1F, 0);
+    *(volatile u32 *) 0x04000500 = 1;
+    func_020849f0(&data_020fe9bc, file, image, 0, 0, -1);
+    for (i = 0; i < 4; i++) {
+        SetTexCoord(uv[i].s, uv[i].t);
+        *(volatile u32 *) 0x04000480 = 0x7FFF;
+        SetVertex(vertices[i].x, vertices[i].y, vertices[i].z);
+    }
+    *(volatile u32 *) 0x04000504 = 0;
+}

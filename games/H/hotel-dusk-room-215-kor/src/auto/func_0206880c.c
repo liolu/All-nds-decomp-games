@@ -1,0 +1,80 @@
+#include "m2c.h"
+
+s32 _fflt();
+s32 _fdiv();
+s32 _fmul();
+s32 _ffix();
+void func_020689a0();
+void func_0207fc4c();
+void func_0207fae8();
+s32 func_020c249c();
+s32 func_0207fa00();
+s32 func_0207fb8c();
+extern M2C_UNK data_020f6530;
+
+s32 func_0206880c(void *arg0, s32 arg1) {
+    s32 temp_r0;
+    s32 temp_r1;
+    s32 temp_r4;
+    s32 var_r5;
+    s32 temp_r6;
+    void *var_r6;
+    s32 var_r7;
+    void *temp_r8;
+    s32 var_r9;
+
+    if (arg1 > (s32) M2C_FIELD(arg0, s32 *, 0x394)) {
+        return -1;
+    }
+    M2C_FIELD(arg0, s32 *, 0x39C) = (s32) M2C_FIELD(arg0, s32 *, 0x398);
+    temp_r4                       = _fflt(arg1);
+    temp_r0                       = _ffix(_fmul(0x43000000, _fdiv(temp_r4, _fflt(M2C_FIELD(arg0, s32 *, 0x394)))));
+    M2C_FIELD(arg0, s32 *, 0x398) = temp_r0;
+    var_r5                        = M2C_FIELD(arg0, s32 *, 0x39C);
+    if ((s32) (temp_r0 - var_r5) > 1) {
+        temp_r6 = temp_r0 - 1;
+        if (var_r5 < temp_r6) {
+            do {
+                func_020689a0(arg0, var_r5, 0xA);
+                var_r5 += 1;
+            } while (var_r5 < temp_r6);
+        }
+    }
+    temp_r1 = M2C_FIELD(arg0, s32 *, 0x398) - 1;
+    if (temp_r1 >= 0) {
+        func_020689a0(arg0, temp_r1, 0xA);
+    }
+    func_020689a0(arg0, M2C_FIELD(arg0, s32 *, 0x398), 0xB);
+    func_020689a0(arg0, M2C_FIELD(arg0, s32 *, 0x398) + 1, 9);
+    var_r9 = 0;
+    var_r7 = 0;
+    var_r6 = arg0 + 0x44;
+    do {
+        temp_r8 = arg0 + var_r9;
+        if (M2C_FIELD(temp_r8, u8 *, 0x384) != 0) {
+            func_0207fc4c(var_r6, 0);
+            func_0207fae8(var_r6);
+            func_020c249c(((struct {
+                              u8 p[4];
+                              s32 v[1];
+                          } *) (arg0))
+                                  ->v[var_r9] +
+                              0x1E,
+                          0x80);
+            func_0207fa00(var_r6, (s32) M2C_FIELD(arg0, u8 *, 0x38C),
+                          ((struct {
+                              u8 p[4];
+                              s32 v[1];
+                          } *) (arg0))
+                              ->v[var_r9],
+                          &data_020f6530, 0);
+            func_0207fb8c(var_r6, (s32) M2C_FIELD(arg0, u8 *, 0x38C), 0x40000000, M2C_FIELD(arg0, s16 *, 0x38E) + var_r7,
+                          (s32) M2C_FIELD(arg0, s16 *, 0x390), 0, 0, 0);
+        }
+        var_r9 += 1;
+        M2C_FIELD(temp_r8, u8 *, 0x384) = 0U;
+        var_r6 += 0x68;
+        var_r7 += 0x10;
+    } while (var_r9 < 8);
+    return M2C_FIELD(arg0, s32 *, 0x39C);
+}

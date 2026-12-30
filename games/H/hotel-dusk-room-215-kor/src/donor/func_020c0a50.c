@@ -1,0 +1,20 @@
+/* compiler: 1.2/sp2p3  */
+/* func_02003c6c from atama-de-do-kotencotenco/src/donor/func_02003c6c.c (same code in another game of this workspace), reused
+ * by tools/donor_match.py */
+typedef long s32;
+typedef unsigned long u32;
+typedef s32 M2C_UNK;
+extern s32 func_020bfbe0();
+extern M2C_UNK func_020c3260(s32, M2C_UNK, s32, u32);
+extern M2C_UNK func_020c36cc(M2C_UNK, s32, u32);
+extern s32 data_020fd29c;
+void func_020c0a50(M2C_UNK arg0, s32 arg1, u32 arg2) {
+    s32 temp_ip;
+
+    temp_ip = func_020bfbe0();
+    if ((data_020fd29c != -1) && (arg2 > 0x30U)) {
+        func_020c3260(data_020fd29c, arg0, temp_ip + arg1, arg2);
+        return;
+    }
+    func_020c36cc(arg0, temp_ip + arg1, arg2);
+}

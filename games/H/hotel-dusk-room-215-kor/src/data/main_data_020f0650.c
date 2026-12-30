@@ -1,0 +1,4 @@
+/* compiler: 2.0/sp2p2 */
+#include "m2c.h"
+
+char data_020f0650[20] = "data/map/R105/s03/";

@@ -1,0 +1,130 @@
+#include "m2c.h"
+
+typedef struct System {
+    u8 pad0[0x37C];
+    s32 step;
+} System;
+
+extern System data_020fdb1c;
+extern u8 data_020fde48[];
+extern u8 data_020fe9bc[];
+extern u8 data_020fdecc[];
+extern u8 data_020ff08c[];
+extern u8 data_020fdcd8[];
+extern u8 data_02101f88[];
+extern u8 data_020fe69c[];
+extern u8 data_02100ddc[];
+extern u8 data_021105f8[];
+extern u8 data_02104afc[];
+extern u8 data_020fdd80[];
+extern u8 data_020fdcb8[];
+extern u8 data_020fdd78[];
+extern u8 data_020fdc80[];
+extern u8 data_0210c074[];
+extern u8 data_020fdc9a[];
+extern u8 data_020fdc58[];
+extern u8 data_020fe0a0[];
+extern u8 data_020fdc6c[];
+extern u8 data_020fdd18[];
+
+void func_02004dc8(void);
+s32 func_02004da8(void);
+void func_02004e28(void);
+void func_02004e80(void);
+void func_02005294(void *);
+void func_02004e44(void);
+void func_0200791c(void *);
+void func_02007a10(void *);
+void func_02009bbc(void *);
+void func_0200939c(void);
+void func_0201a6b8(void *);
+s32 func_02009524(void *, s32);
+void func_02009688(void *);
+void func_02009bcc(void *);
+s32 func_0200a718(void *);
+void func_02009678(void *);
+void func_0200c7a0(void *);
+void func_02004d90(void);
+void func_0200ad08(void *, s32);
+s32 func_0200ad90(void *, s32);
+void func_0200b128(void *);
+s32 func_0200c75c(void *);
+s32 func_0200c890(void *);
+void func_020093d8(void *);
+void func_0201a1c0(void *);
+s32 func_0200b010(void *);
+void func_02052b2c(void *);
+void func_02052b34(void *);
+s32 func_0207f354(void *);
+void func_02080bd4(void *, s16);
+void func_02008b30(void *);
+s32 func_0200610c(void *);
+void func_0208667c(void *);
+void func_02086de0(void *, s16);
+s32 func_0208a65c(void *, s32, s32, s32);
+s32 func_02098fa8(void *);
+void func_0209222c(void);
+void func_0201a6ac(void *);
+void func_0209896c(void *);
+void func_0209bb90(void);
+void func_020b63b4(void *);
+void func_020c2ec4(void);
+
+void func_02083a90();
+void func_0200cbb8();
+void func_0200a9f0();
+void func_02081498();
+int main(void) {
+    s32 heap;
+
+    func_02004e44();
+    func_0200610c(data_020fde48);
+    func_02083a90(data_020fe9bc);
+    func_02086de0(data_020fe9bc, 0);
+    func_0200791c(data_020fde48);
+    func_0200c75c(data_020fdecc);
+    func_0200a718(data_020ff08c);
+    func_0207f354(data_020fdcd8);
+    func_0208a65c(data_02101f88, 0x100, 0x80, 0);
+    func_02080bd4(data_020fe69c, 0);
+    func_0208667c(data_020fe9bc);
+    func_020b63b4(data_02100ddc);
+    func_02007a10(data_020fde48);
+    func_02098fa8(data_021105f8);
+    func_0209896c(data_02104afc);
+    func_0201a6ac(data_020fdd80);
+    func_02005294(data_020fdcb8);
+    func_02052b2c(&heap);
+    func_02052b34(&heap);
+    while (1) {
+        func_02004e28();
+        func_02004da8();
+        data_020fdb1c.step = 2000;
+        func_0209bb90();
+        func_0200939c();
+        func_0209222c();
+        data_020fdb1c.step = 0;
+        func_0200c7a0(data_020fdecc);
+        data_020fdb1c.step = 2001;
+        func_02004d90();
+        func_020c2ec4();
+        // Checkpoint numbers of steps that are empty in this build
+        data_020fdb1c.step = 2002;
+        data_020fdb1c.step = 2003;
+        data_020fdb1c.step = 2004;
+        data_020fdb1c.step = 0;
+        func_0200cbb8(data_020fdecc);
+        func_0200a9f0(data_020ff08c);
+        data_020fdb1c.step = 2005;
+        func_02081498(data_0210c074);
+        func_020093d8(data_020fdc80);
+        func_02009678(data_020fdc9a);
+        data_020fdb1c.step = 2006;
+        func_02008b30(data_020fdc58);
+        func_0201a6b8(data_020fdd80);
+        data_020fdb1c.step = 2007;
+        func_02009bbc(data_020fe0a0);
+        func_0200b010(data_020fdc6c);
+        data_020fdb1c.step = 0;
+    }
+}
