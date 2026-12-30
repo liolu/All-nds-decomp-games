@@ -33,10 +33,6 @@ typedef struct {
     u8 pad[0xaf4];
     s32 delta;
 } Tm;
-typedef struct {
-    u8 pad[0x22];
-    u16 c22;
-} Pal;
 
 extern St *data_ov000_0204d468;
 extern Tm *data_ov000_0204d46c;

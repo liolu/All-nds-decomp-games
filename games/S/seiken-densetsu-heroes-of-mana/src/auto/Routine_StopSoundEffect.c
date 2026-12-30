@@ -2,7 +2,6 @@
 #include "m2c.h"
 
 M2C_UNK Stop_SoundEffect(s32);                   /* extern */
-extern M2C_UNK data_ov003_020a847c;
 
 void Routine_StopSoundEffect(s32 arg0) {
     Stop_SoundEffect(arg0);

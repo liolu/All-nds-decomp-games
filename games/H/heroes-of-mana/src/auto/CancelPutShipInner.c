@@ -3,7 +3,6 @@
 
 u32 OS_SleepThread(M2C_UNK);                        /* extern */
 extern void *data_ov000_02051548;
-extern M2C_UNK data_ov003_020ac8ac;
 extern void *data_ov109_020ea340;
 
 s32 CancelPutShipInner(void) {

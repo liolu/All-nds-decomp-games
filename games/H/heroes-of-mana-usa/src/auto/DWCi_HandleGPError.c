@@ -2,10 +2,6 @@
 #include "m2c.h"
 
 typedef struct {
-    s32 x;
-    s32 y;
-} Pt;
-typedef struct {
     u8 pad[0x24];
     s32 mode;
     u8 pad2[0x9c - 0x28];

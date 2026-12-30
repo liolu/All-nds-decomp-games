@@ -14,7 +14,6 @@ extern u8 data_ov123_020d9844;
 extern s32 data_ov123_020df220;
 extern u8 data_ov123_020df230;
 extern Ent data_ov123_020df294[];
-extern u16 data_ov123_020df29e[];
 u64 OS_GetTick(void);
 s32 OS_DisableInterrupts(void);
 void OS_RestoreInterrupts(s32);

@@ -2,12 +2,6 @@
 #include "m2c.h"
 extern u8 *data_ov000_02051548;
 void ClearPolWorkOnMDA(void *);
-typedef struct PW {
-    u32 a;
-    u16 b;
-    u16 c;
-    struct PW *n;
-} PW;
 typedef struct PW2 {
     u32 a0 : 4;
     u32 kind : 2;

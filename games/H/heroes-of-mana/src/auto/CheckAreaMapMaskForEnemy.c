@@ -2,7 +2,6 @@
 /* near start: 3 diffs with profile "2.0/sp1p5 -profile" */
 #include "m2c.h"
 
-extern M2C_UNK data_ov003_020aa3e0;
 typedef struct {
     u8 pad[0x20];
     u32 r0 : 7;

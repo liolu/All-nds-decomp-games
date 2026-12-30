@@ -2,7 +2,6 @@
 #include "m2c.h"
 
 M2C_UNK WH_StateInSetMPData(s32);                   /* extern */
-extern M2C_UNK data_ov003_020aa8ac;
 
 void WH_SendData(s32 arg0) {
     WH_StateInSetMPData(arg0);

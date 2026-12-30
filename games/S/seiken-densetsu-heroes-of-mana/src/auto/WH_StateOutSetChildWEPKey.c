@@ -5,7 +5,6 @@ M2C_UNK WH_ChangeSysState(M2C_UNK);               /* extern */
 M2C_UNK WH_SetError();                      /* extern */
 s32 WH_StateInStartChild();                          /* extern */
 extern M2C_UNK data_ov003_020aa404;
-extern M2C_UNK data_ov003_020aa434;
 extern M2C_UNK data_ov003_020b22e0;
 
 void WH_StateOutSetChildWEPKey(M2C_UNK arg0) {

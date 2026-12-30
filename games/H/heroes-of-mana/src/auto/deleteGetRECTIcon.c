@@ -3,7 +3,6 @@
 
 M2C_UNK deleteComObjByComno(s32, s32);              /* extern */
 extern s32 data_ov000_02051548;
-extern M2C_UNK data_ov003_020ab190;
 
 void deleteGetRECTIcon(void) {
     deleteComObjByComno(data_ov000_02051548 + 0x78C, 0xFFB4);

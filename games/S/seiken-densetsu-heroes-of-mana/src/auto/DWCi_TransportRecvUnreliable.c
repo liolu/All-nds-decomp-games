@@ -8,9 +8,6 @@ typedef struct Ent {
     s64 time;
     s32 flag;
 } Ent;
-typedef struct Root {
-    Ent ents[1];
-} Root;
 typedef struct Root2 {
     u8 pad[0x604];
     void (*cb)(s32, void *, s32);

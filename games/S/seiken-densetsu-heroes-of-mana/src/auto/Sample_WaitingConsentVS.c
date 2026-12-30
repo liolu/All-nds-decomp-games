@@ -8,7 +8,6 @@ s32 checkConnectParent();                          /* extern */
 M2C_UNK Wireless_OpenPopupDialog(M2C_UNK, M2C_UNK);      /* extern */
 M2C_UNK Wireless_ClosePopupDialog();                      /* extern */
 s32 Wireless_UpdatePopupDialog();                          /* extern */
-extern M2C_UNK data_ov000_0204c5b8;
 extern void *data_ov000_0204d468;
 extern M2C_UNK data_ov003_020b1388;
 

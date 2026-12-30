@@ -19,7 +19,6 @@ typedef struct {
 extern Gm data_ov121_020f1b60;
 extern void Wireless_ClearOamBuffer(void);
 extern void Wireless_DrawSprite(s32, s32, s32, s32);
-extern s32 Wireless_IsButtonHighlighted(s32);
 extern void Wireless_PushOamEntry(s32, s32, s32, s32, s32, s32, s32, s32);
 extern void Wireless_UploadMainOam(s32, s32);
 

@@ -1,10 +1,6 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-typedef struct S {
-    u8 pad[0x18];
-    s32 f18;
-} S;
 extern u8 *data_ov109_020e54c0;
 
 void SetStatusIcon(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);

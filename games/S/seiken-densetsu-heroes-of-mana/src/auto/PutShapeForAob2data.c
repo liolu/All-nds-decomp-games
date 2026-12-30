@@ -49,13 +49,6 @@ typedef struct {
     void (*call)(void *, int *, void *);
 } Aob2Work;
 
-typedef struct {
-    u16 chrOfs;
-    u16 tableOfs;
-    u16 num;
-    u16 ofs[1];
-} Aob2Header;
-
 typedef struct ObjNode {
     s16 z;
     u16 rot;

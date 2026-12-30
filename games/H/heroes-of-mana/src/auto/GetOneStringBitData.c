@@ -2,7 +2,6 @@
 #include "m2c.h"
 
 void StringToChrData(int, int, int, int, s16 *, int);
-extern u8 data_ov000_020512dc;
 typedef struct {
     u8 p0[0x22c];
     u8 base[0x110];

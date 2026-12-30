@@ -3,7 +3,6 @@
 
 s32 WM_EndScan(M2C_UNK *);                          /* extern */
 M2C_UNK WH_SetError();                      /* extern */
-extern M2C_UNK data_ov003_020aa398;
 extern M2C_UNK WH_StateOutEndScan;
 
 s32 WH_StateInEndScan(void) {

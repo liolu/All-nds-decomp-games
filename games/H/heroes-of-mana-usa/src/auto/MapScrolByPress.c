@@ -12,11 +12,6 @@ typedef struct {
 } Mtx33;
 
 typedef struct {
-    u32 f : 24;
-    u32 r : 8;
-} Cell;
-
-typedef struct {
     u8 p0[0x14];
     u32 r14_0 : 1;
     u32 mode : 2;

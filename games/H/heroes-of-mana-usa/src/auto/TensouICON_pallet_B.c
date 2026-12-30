@@ -3,7 +3,6 @@
 
 M2C_UNK MIi_CpuCopy16(void *, void *, M2C_UNK);     /* extern */
 extern void *data_ov000_0205154c;
-extern M2C_UNK data_ov003_020a997c;
 
 typedef struct {
     u8 pad0[0x368];

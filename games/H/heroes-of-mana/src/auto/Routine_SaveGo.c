@@ -3,7 +3,6 @@
 
 M2C_UNK OS_SleepThread(M2C_UNK);                    /* extern */
 extern void *data_ov000_02051548;
-extern M2C_UNK data_ov003_020ac524;
 
 void Routine_SaveGo(void) {
     M2C_FIELD(data_ov000_02051548, s32 *, 0xD0)  = (s32) ((M2C_FIELD(data_ov000_02051548, s32 *, 0xD0) & ~0x1F) | 2);

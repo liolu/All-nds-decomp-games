@@ -1,7 +1,6 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-extern M2C_UNK data_ov003_020a4d74;
 extern M2C_UNK data_ov003_020acb90;
 
 s32 GetHookObjNo(void *arg0, void *arg1) {

@@ -1,7 +1,6 @@
 typedef unsigned char u8;
 typedef signed char s8;
 typedef short s16;
-typedef int s32;
 typedef struct I {
     u8 a[7];
     u8 b;

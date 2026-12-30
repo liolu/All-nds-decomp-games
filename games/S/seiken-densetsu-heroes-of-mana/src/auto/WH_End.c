@@ -4,7 +4,6 @@
 s32 WM_End(M2C_UNK *);                              /* extern */
 M2C_UNK OS_Terminate();                            /* extern */
 M2C_UNK WH_ChangeSysState(M2C_UNK);               /* extern */
-extern M2C_UNK data_ov003_020aa908;
 extern M2C_UNK data_ov003_020b22e0;
 extern M2C_UNK WH_StateOutEnd;
 

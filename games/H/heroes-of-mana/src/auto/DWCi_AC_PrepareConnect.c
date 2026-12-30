@@ -13,11 +13,6 @@ typedef struct E {
     u16 f2c;
     u8 c[0xC0 - 0x2E];
 } E;
-typedef struct S {
-    u8 pad0[0x444];
-    u8 st[0x2c];
-    E arr[1];
-} S;
 
 s32 DWCi_AC_PrepareConnect(u8 *p) {
     E *q     = (E *) (p + 0x470) + p[0xD13];

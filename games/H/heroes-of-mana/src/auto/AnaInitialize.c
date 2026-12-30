@@ -7,7 +7,6 @@ M2C_UNK MIi_CpuClear16(M2C_UNK, s32, M2C_UNK);      /* extern */
 M2C_UNK VBlankIntrWait();                           /* extern */
 M2C_UNK ResetTexPalMap();                      /* extern */
 extern void *data_ov000_02051548;
-extern M2C_UNK data_ov003_020a6220;
 
 void AnaInitialize(void) {
     s32 var_ip;

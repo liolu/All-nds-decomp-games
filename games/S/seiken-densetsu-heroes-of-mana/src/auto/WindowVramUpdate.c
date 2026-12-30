@@ -2,7 +2,6 @@
 #include "m2c.h"
 
 void MIi_CpuCopy16(int, int, int);
-extern u8 data_ov000_0204d1f0;
 typedef struct {
     u8 p0[0x4c];
     u32 lo : 12;

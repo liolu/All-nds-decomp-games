@@ -3,7 +3,6 @@
 
 M2C_UNK OS_SleepThread(M2C_UNK);                    /* extern */
 extern void *data_ov000_0204d468;
-extern M2C_UNK data_ov003_020a84c0;
 
 void Routine_DownLCD_Is3DMap(void) {
     M2C_FIELD(data_ov000_0204d468, s16 *, 0x7AC) = 1;

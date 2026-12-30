@@ -4,7 +4,6 @@
 s32 GetCanBuildHouseDetail(s32, void *);               /* extern */
 M2C_UNK putOneShisetuIcon(u32, s32);              /* extern */
 extern void *data_0203673c;
-extern M2C_UNK data_ov109_020e9d20;
 extern void *data_ov109_020ea340;
 
 void PutShisetuIcon(s32 arg5) {

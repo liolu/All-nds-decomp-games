@@ -5,7 +5,6 @@ M2C_UNK WH_SetError();                      /* extern */
 s32 WH_StateInEndParent();                          /* extern */
 M2C_UNK WH_Reset();                      /* extern */
 extern M2C_UNK data_ov003_020aa234;
-extern M2C_UNK data_ov003_020aa250;
 extern M2C_UNK data_ov003_020b22e0;
 
 void WH_StateOutEndParentMP(M2C_UNK arg0) {

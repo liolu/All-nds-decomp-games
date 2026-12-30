@@ -5,7 +5,6 @@ M2C_UNK DeleteNoAnimeObjOnlyOne();                      /* extern */
 M2C_UNK ReleaseWirelessIconPal(s32);                   /* extern */
 M2C_UNK ResetWirelessIconBit(s32);                   /* extern */
 extern s32 data_ov000_02051548;
-extern M2C_UNK data_ov003_020a9b2c;
 
 void DeleteWirelessIcon(s32 arg6) {
     s32 var_r4;

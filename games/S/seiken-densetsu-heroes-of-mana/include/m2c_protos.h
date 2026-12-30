@@ -4554,9 +4554,6 @@ void changePatBySync(void *);
 #ifndef M2C_SELF_changePosByPos
 void changePosByPos(s32 *);
 #endif
-#ifndef M2C_SELF_changePosNoForOverSea
-s32 *changePosNoForOverSea(s32 *, s32 *, s32 *);
-#endif
 #ifndef M2C_SELF_changePutModeP_Obj
 void changePutModeP_Obj(void *, u32);
 #endif
@@ -7229,9 +7226,6 @@ void NullMotionPlayer_GetScale(void *);
 #endif
 #ifndef M2C_SELF_NullMotionPlayer_GetRotation
 void NullMotionPlayer_GetRotation(void *);
-#endif
-#ifndef M2C_SELF_NullMotionPlayer_GetPosition
-void NullMotionPlayer_GetPosition(void *);
 #endif
 #ifndef M2C_SELF_ObjMotionParam_DeleteDtor
 s32 ObjMotionParam_DeleteDtor(s32);
@@ -19988,9 +19982,6 @@ void WifiSetupSystem_GetProfileField24(void *);
 #endif
 #ifndef M2C_SELF_WifiSetupSystem_IsOwnerBirthday
 s32 WifiSetupSystem_IsOwnerBirthday(void);
-#endif
-#ifndef M2C_SELF_WifiSetupSystem_GetAccessCount
-void WifiSetupSystem_GetAccessCount(void *);
 #endif
 #ifndef M2C_SELF_WifiSetupSystem_GetDateB
 void WifiSetupSystem_GetDateB(void *);

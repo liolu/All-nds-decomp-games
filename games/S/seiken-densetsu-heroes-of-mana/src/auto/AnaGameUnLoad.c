@@ -3,7 +3,6 @@
 
 M2C_UNK Sys_UnloadOverlayByIndex(M2C_UNK);                     /* extern */
 M2C_UNK release_AnaGlobalWork();                      /* extern */
-extern M2C_UNK data_ov000_0204c560;
 extern void *data_ov000_0204d468;
 
 void AnaGameUnLoad(void) {

@@ -21,15 +21,6 @@ typedef struct {
     u32 p0a : 2;
     u32 idx : 9;
     u32 p0b : 21;
-    u32 f4a : 30;
-    u32 f4b : 1;
-    u32 f4c : 1;
-} _Unused;
-
-typedef struct {
-    u32 p0a : 2;
-    u32 idx : 9;
-    u32 p0b : 21;
     u32 w4_lo : 5;
     u32 bit5 : 1;
     u32 w4_mid : 24;

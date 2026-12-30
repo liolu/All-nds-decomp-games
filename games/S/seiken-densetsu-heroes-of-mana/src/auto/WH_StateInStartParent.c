@@ -3,7 +3,6 @@
 
 s32 WM_StartParent(M2C_UNK *);                      /* extern */
 M2C_UNK WH_SetError();                      /* extern */
-extern M2C_UNK data_ov003_020aa078;
 extern M2C_UNK data_ov003_020b22e0;
 extern M2C_UNK WH_StateOutStartParent;
 

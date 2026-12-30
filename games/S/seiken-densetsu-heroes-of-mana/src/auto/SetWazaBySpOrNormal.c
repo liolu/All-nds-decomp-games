@@ -2,7 +2,6 @@
 #include "m2c.h"
 
 M2C_UNK SetUseWaza(void *, s32, u16);      /* extern */
-extern M2C_UNK data_ov003_020a798c;
 
 void SetWazaBySpOrNormal(void *arg0, void *arg1) {
     s32 temp_r1;

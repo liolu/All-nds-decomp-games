@@ -4,7 +4,6 @@
 s32 WM_Initialize(M2C_UNK *, M2C_UNK *, M2C_UNK);   /* extern */
 M2C_UNK WH_ChangeSysState(M2C_UNK);               /* extern */
 M2C_UNK WH_SetError();                      /* extern */
-extern M2C_UNK data_ov003_020aa818;
 extern M2C_UNK data_ov003_020b3d60;
 extern M2C_UNK WH_StateOutInitialize;
 

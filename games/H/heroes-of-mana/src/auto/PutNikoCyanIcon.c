@@ -41,7 +41,6 @@ typedef struct {
 
 extern u8 *data_ov000_02051548;
 extern u8 *data_0203673c;
-extern u8 data_ov003_020ab270;
 void *GetNikoCyanIconNo(u16, s32 *);
 u8 *SetStatusIcon(s32, s32, s32, s32, s32, s32, s32, void *, s32, s32);
 

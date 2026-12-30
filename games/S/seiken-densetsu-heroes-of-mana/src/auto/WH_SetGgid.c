@@ -1,7 +1,6 @@
 /* compiler: 1.2/sp2p3 -profile */
 #include "m2c.h"
 
-extern M2C_UNK data_ov003_020aa6d0;
 extern M2C_UNK data_ov003_020b22e0;
 
 void WH_SetGgid(M2C_UNK arg0) {

@@ -11,34 +11,9 @@ typedef struct {
     u64 total;
     u8 buffer[64];
 } MD5Context;
-typedef struct {
-    u32 h[5];
-    u32 totalLo;
-    u32 totalHi;
-    s32 blockLen;
-    u8 block[64];
-    u32 reserved[2];
-} SHA1Context;
-typedef void (*SHA1Compress)(SHA1Context *ctx, const void *data, u32 len);
 extern u32 data_02035b9c[64];
 extern u32 data_02035adc[48];
-extern u8 data_0213c004[1];
-extern SHA1Compress data_0213c1c8;
-extern void MIi_CpuClear32(u32 data, void *dest, u32 size);
-extern void MI_CpuFill8(void *dest, u32 data, u32 size);
-extern void MI_CpuCopy8(const void *src, void *dest, u32 size);
-extern void DGT_Hash2Reset(SHA1Context *ctx);
-extern void DGT_Hash2SetSource(SHA1Context *ctx, const void *data, u32 len);
-extern void DGT_Hash2GetDigest(SHA1Context *ctx, u8 *hash, ...);
-extern void DGT_Hash2CalcHmac(u8 *out, const u8 *data, u32 dataLen, const u8 *key, s32 keyLen);
-extern void DGT_Hash1Reset(MD5Context *ctx);
-extern void DGT_Hash1SetSource(MD5Context *ctx, const void *data, u32 len);
-extern void DGT_Hash1GetDigest_R(u8 *out, MD5Context *ctx);
 extern void DGT_Hash1ProcessBlock(MD5Context *ctx);
-static inline void MI_CpuClear8(void *dest, u32 size) {
-    MI_CpuFill8(dest, 0, size);
-}
-void DGT_Hash1GetDigest_R(u8 *out, MD5Context *ctx);
 static inline u32 RotL(u32 x, int n) {
     return (x << n) | (x >> (32 - n));
 }
@@ -99,6 +74,5 @@ void DGT_Hash1ProcessBlock(MD5Context *ctx) {
     ctx->c += c;
     ctx->d += d;
 }
-extern u8 data_0213c004[1];
 extern u32 data_02035adc[48];
 extern u32 data_02035b9c[64];

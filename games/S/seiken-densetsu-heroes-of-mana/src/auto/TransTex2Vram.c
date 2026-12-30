@@ -6,7 +6,6 @@ M2C_UNK GX_BeginLoadTex();                          /* extern */
 M2C_UNK GX_EndLoadTex();                            /* extern */
 M2C_UNK TransTex2VramSub(s32);                   /* extern */
 extern s32 data_ov000_0204d468;
-extern M2C_UNK data_ov003_020a4338;
 extern s32 data_ov003_020ac74c;
 
 void TransTex2Vram(void) {

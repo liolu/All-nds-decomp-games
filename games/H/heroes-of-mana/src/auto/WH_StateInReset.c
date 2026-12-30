@@ -4,7 +4,6 @@
 s32 WM_Reset(M2C_UNK *);                            /* extern */
 M2C_UNK WH_ChangeSysState(M2C_UNK);               /* extern */
 M2C_UNK WH_SetError();                      /* extern */
-extern M2C_UNK data_ov003_020ae794;
 extern M2C_UNK WH_StateOutReset;
 
 s32 WH_StateInReset(void) {

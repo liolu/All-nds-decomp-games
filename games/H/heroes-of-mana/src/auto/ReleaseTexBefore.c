@@ -11,7 +11,6 @@ typedef struct {
 } G;
 N *OS_AllocFromHeap(s32, s32, s32);
 extern G *data_ov000_02051548;
-extern M2C_UNK data_ov003_020a8430;
 
 void ReleaseTexBefore(s32 v) {
     if (v != -1) {

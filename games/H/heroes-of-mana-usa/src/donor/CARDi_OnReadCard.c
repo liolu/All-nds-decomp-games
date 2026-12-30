@@ -5,43 +5,9 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned long u32;
 typedef unsigned long long u64;
-typedef signed char s8;
-typedef short s16;
 typedef signed long s32;
-typedef long long s64;
-typedef volatile u8 vu8;
-typedef volatile u16 vu16;
-typedef volatile u32 vu32;
-typedef volatile u64 vu64;
-typedef volatile s8 vs8;
-typedef volatile s16 vs16;
-typedef volatile s32 vs32;
-typedef volatile s64 vs64;
-typedef float f32;
 typedef int BOOL;
-typedef volatile u8 REGType8v;
-typedef volatile u16 REGType16v;
-typedef volatile u32 REGType32v;
-typedef int OSIntrMode;
 typedef u64 OSTick;
-typedef struct OSBirthday {
-    u8 month;
-    u8 day;
-} OSBirthday;
-typedef struct OSOwnerInfo {
-    u8 language;
-    u8 favoriteColor;
-    OSBirthday birthday;
-    u16 nickName[10 + 1];
-    u16 nickNameLength;
-    u16 comment[26 + 1];
-    u16 commentLength;
-} OSOwnerInfo;
-enum {
-    HW_ITCM      = 0x01ff8000,
-    HW_ITCM_SIZE = 0x8000,
-    HW_DTCM_SIZE = 0x4000
-};
 struct CPContext;
 typedef struct CPContext {
     u64 div_numer;
@@ -50,18 +16,10 @@ typedef struct CPContext {
     u16 div_mode;
     u16 sqrt_mode;
 } CPContext;
-struct HeapDesc;
 struct OSContext;
-struct OSLockWord;
-struct OSMessageQueue;
 struct OSMutex;
 struct OSThread;
-struct OSThreadInfo;
 struct OSiAlarm;
-struct OSiAlarmQueue;
-struct OSiExContext;
-struct OSiExceptionStatics;
-struct OSiThreadInfoPrefix;
 struct _OSMutexLink;
 struct _OSMutexQueue;
 struct _OSThread;
@@ -69,11 +27,6 @@ struct _OSThreadLink;
 struct _OSThreadQueue;
 enum {
     OS_IE_CARD_DATA = 1 << 19
-};
-typedef void *OSMessage;
-struct OSiThreadInfoPrefix {
-    u32 initialized;
-    void *current_thread;
 };
 typedef struct OSContext {
     u32 cpsr;
@@ -152,47 +105,6 @@ struct OSiAlarm {
     OSTick period;
     OSTick start;
 };
-typedef u32 OSIrqMask;
-typedef void (*OSIrqFunction)(void *arg);
-typedef unsigned int OSIntrMode_Irq;
-typedef unsigned int OSProcMode;
-typedef struct OSiExContext {
-    OSContext context;
-    u32 cp15;
-    u32 spsr;
-    u32 exinfo;
-    u32 debug[4];
-} OSiExContext;
-typedef struct OSiExContext OSiExContext;
-typedef void (*OSExceptionHandler)(void *context, void *arg);
-typedef struct OSiExceptionStatics {
-    void *debuggerHandler;
-    void *userExceptionHandlerArg;
-    OSExceptionHandler userExceptionHandler;
-} OSiExceptionStatics;
-typedef int OSHeapHandle;
-typedef struct HeapDesc HeapDesc;
-typedef struct {
-    volatile OSHeapHandle currentHeap;
-    int numHeaps;
-    void *arenaStart;
-    void *arenaEnd;
-    HeapDesc *heapArray;
-} OSHeapInfo;
-typedef void (*OSThreadFunc)(void *pArg);
-typedef struct OSThreadInfo {
-    u16 isNeedRescheduling;
-    u16 irqDepth;
-    OSThread *current;
-    OSThread *list;
-    void *switchCallback;
-} OSThreadInfo;
-typedef enum {
-    OS_TIMER_0 = 0,
-    OS_TIMER_1 = 1,
-    OS_TIMER_2 = 2,
-    OS_TIMER_3 = 3
-} OSTimer;
 struct OSThread {
     u8 context[0x64];
     OSThreadState state;
@@ -213,82 +125,6 @@ struct OSThread {
     void (*destructor)(void *);
     void *userParameter;
     int systemErrno;
-};
-typedef struct {
-    OSIrqFunction pfnHandler;
-    unsigned int bKeepEnabled;
-    void *pArg;
-} OSiIrqSlot;
-typedef struct {
-    u8 bootCheckInfo[0x20];
-    u32 resetParameter;
-    u8 padding5[0x8];
-    u32 romBaseOffset;
-    u8 cartridgeModuleInfo[12];
-    u32 vblankCount;
-    u8 wmBootBuf[0x40];
-    u8 nvramUserInfo[0x100];
-    u8 isd_reserved1[0x20];
-    u8 arenaInfo[0x48];
-    u8 real_time_clock[8];
-    u32 dmaClearBuf[4];
-    u8 rom_header[0x160];
-    u8 isd_reserved2[32];
-    u32 pxiSignalParam[2];
-    u32 pxiHandleChecker[2];
-    u32 mic_last_address;
-    u16 mic_sampling_data;
-    u16 wm_callback_control;
-    u16 wm_rssi_pool;
-    u8 ctrdg_SetModuleInfoFlag;
-    u8 ctrdg_IsExisting;
-    u32 component_param;
-    void *threadinfo_mainp;
-    void *threadinfo_subp;
-    u16 button_XY;
-    u8 touch_panel[4];
-    u16 autoloadSync;
-} OSSystemWork;
-typedef struct OSLockWord {
-    u16 lockFlag;
-    u16 extension;
-} OSLockWord;
-typedef void (*OSLockCallback)(void);
-struct OSiAlarmQueue {
-    OSAlarm *head;
-    OSAlarm *tail;
-};
-typedef struct {
-    u8 reserved[0x3fc0];
-    u8 sysrv[0x38];
-    vu32 intr_check;
-} OSDtcm;
-typedef void (*OSSwitchThreadCallback)(void *from, void *to);
-typedef struct OSMessageQueue OSMessageQueue;
-typedef enum {
-    OS_ARENA_MAIN         = 0,
-    OS_ARENA_MAIN_SUBPRIV = 1,
-    OS_ARENA_MAINEX       = 2,
-    OS_ARENA_ITCM         = 3,
-    OS_ARENA_DTCM         = 4,
-    OS_ARENA_SHARED       = 5,
-    OS_ARENA_WRAM_MAIN    = 6,
-    OS_ARENA_WRAM_SUB     = 7,
-    OS_ARENA_WRAM_SUBPRIV = 8,
-    OS_ARENA_MAX          = 9
-} OSArenaId;
-typedef struct {
-    void (*func)(void *);
-    u32 enable;
-    void *arg;
-} OSIrqCallbackInfo;
-struct OSMessageQueue {
-    OSThreadQueue queueSend;
-    OSThreadQueue queueReceive;
-    OSMessage *msgArray;
-    s32 msgCount;
-    s32 firstIndex;
-    s32 usedCount;
 };
 enum {
     CARD_RESULT_SUCCESS = 0,

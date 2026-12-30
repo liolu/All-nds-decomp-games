@@ -13,7 +13,6 @@ typedef struct {
 } G;
 void CameraMoveAndWait(s32, s32, s32, s32, s32, s32, s32);
 extern G *data_ov000_0204d468;
-extern M2C_UNK data_ov003_020a8134;
 
 void RestoreCameraPositon(s32 a) {
     G *g = data_ov000_0204d468;

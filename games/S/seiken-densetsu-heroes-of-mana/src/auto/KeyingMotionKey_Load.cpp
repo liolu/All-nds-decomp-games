@@ -1,6 +1,5 @@
 /* compiler: 2.0/sp1p5 -flag no-opt_dead_assignments */
 typedef int s32;
-typedef unsigned char u8;
 struct P3 {
     s32 x, y, z;
 };

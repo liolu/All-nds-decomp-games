@@ -5,7 +5,6 @@ M2C_UNK CountingTimeInShip(M2C_UNK *, M2C_UNK *);
 M2C_UNK Logic_createHouseAndUnitInShip(void *);
 extern u8 *data_0203673c;
 extern u8 *data_ov000_02051548;
-extern M2C_UNK data_ov003_020abb70;
 extern M2C_UNK FinishMakeUnit;
 extern M2C_UNK FinishMakeUnitBefore;
 void MakeHouseAndUnitInShip(void) {

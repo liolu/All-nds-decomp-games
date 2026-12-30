@@ -3,7 +3,6 @@
 
 M2C_UNK SetBigTrans(u32 *, s32, M2C_UNK, M2C_UNK); /* extern */
 extern void *data_ov000_02051548;
-extern M2C_UNK data_ov003_020aa7ac;
 
 void GoTrsObjCommand(void) {
     u32 temp_r3;

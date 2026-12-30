@@ -4,7 +4,6 @@
 s32 WM_StartKeySharing(M2C_UNK *, M2C_UNK);         /* extern */
 M2C_UNK WH_ChangeSysState(M2C_UNK);               /* extern */
 M2C_UNK WH_SetError();                      /* extern */
-extern M2C_UNK data_ov003_020aa5a0;
 extern M2C_UNK data_ov003_020b22e0;
 extern M2C_UNK data_ov003_020b2680;
 

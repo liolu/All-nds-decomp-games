@@ -2,11 +2,6 @@
 #include "m2c.h"
 
 typedef struct {
-    u8 pad0[0x8];
-    u8 *e18;
-} M;
-
-typedef struct {
     u8 pad0[0xa];
     u16 n;
     u8 pad1[0x18 - 0xc];
@@ -14,20 +9,9 @@ typedef struct {
 } Mo;
 
 typedef struct {
-    u8 pad[0x2c];
-    s32 f2c;
-} Q;
-
-typedef struct {
     u8 pad[0x3c];
     u8 *q3c;
 } R;
-
-typedef struct {
-    u8 pad0[0x30c];
-    u8 m1[0x30];
-    u8 m2[0x124 - 0x30 + 0x30 - 0x30];
-} Dummy;
 
 typedef struct {
     u8 pad0[0x290];

@@ -2,7 +2,6 @@
 #include "m2c.h"
 
 extern void *data_ov000_0204d468;
-extern M2C_UNK data_ov003_020a2120;
 
 void ModelWorkInit(void) {
     M2C_FIELD(data_ov000_0204d468, s16 *, 0x2D6) = 0;

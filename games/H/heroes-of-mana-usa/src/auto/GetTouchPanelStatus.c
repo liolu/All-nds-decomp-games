@@ -1,7 +1,6 @@
 /* compiler: 1.2/sp3 -profile */
 #include "m2c.h"
 
-extern M2C_UNK data_ov000_020507a4;
 extern M2C_UNK data_ov000_02051544;
 
 s32 GetTouchPanelStatus(void) {

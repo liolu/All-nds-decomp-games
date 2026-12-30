@@ -4,7 +4,6 @@
 M2C_UNK _s32_div_f(s32, s32);                    /* extern */
 s32 GetUnitKazuInBoard(M2C_UNK);                   /* extern */
 extern void *data_02038538;
-extern M2C_UNK data_ov003_020a62bc;
 
 void GetSenkyou(s32 arg4) {
     s32 temp_r4;

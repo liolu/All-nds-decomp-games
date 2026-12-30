@@ -1,7 +1,6 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-extern M2C_UNK data_ov003_020aa6dc;
 extern M2C_UNK data_ov003_020b22e0;
 
 void WH_SetUserGameInfo(void *arg0, void *arg1) {

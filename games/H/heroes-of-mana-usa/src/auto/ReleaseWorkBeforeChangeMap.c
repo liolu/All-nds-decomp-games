@@ -17,7 +17,6 @@ M2C_UNK StopAllAikyoEffect(s32);                   /* extern */
 M2C_UNK CloseNowInputScMode();                      /* extern */
 extern s32 data_02036724;
 extern void *data_ov000_02051548;
-extern M2C_UNK data_ov003_020aa458;
 
 void ReleaseWorkBeforeChangeMap(M2C_UNK arg0) {
     s32 var_r3;

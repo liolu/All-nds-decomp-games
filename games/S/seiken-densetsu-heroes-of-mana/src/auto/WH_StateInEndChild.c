@@ -5,7 +5,6 @@ s32 WM_Disconnect(M2C_UNK *, M2C_UNK);              /* extern */
 M2C_UNK WH_ChangeSysState(M2C_UNK);               /* extern */
 M2C_UNK WH_SetError();                      /* extern */
 M2C_UNK WH_Reset();                      /* extern */
-extern M2C_UNK data_ov003_020aa60c;
 extern M2C_UNK WH_StateOutEndChild;
 
 s32 WH_StateInEndChild(void) {

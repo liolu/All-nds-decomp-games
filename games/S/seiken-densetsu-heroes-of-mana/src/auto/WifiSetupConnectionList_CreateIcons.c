@@ -2,10 +2,6 @@
 #include "m2c.h"
 
 typedef struct {
-    u16 x;
-    u16 y;
-} Pos;
-typedef struct {
     s32 pad;
     s32 a[3];
     s32 b[3];

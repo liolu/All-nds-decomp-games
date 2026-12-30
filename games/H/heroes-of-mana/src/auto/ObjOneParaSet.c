@@ -230,11 +230,6 @@ typedef struct {
     u8 *buf;
 } Msg;
 
-/* packet headers */
-typedef struct {
-    u8 type : 5;
-    u8 r5 : 3;
-} PType;
 typedef struct {
     u32 type : 5;
     u32 size : 11;

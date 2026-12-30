@@ -7,12 +7,6 @@ typedef struct {
     u16 extension;
 } OSLockWord;
 
-typedef struct {
-    u32 lockIdFlag[2];
-    u32 pad[2];
-    u32 sharedLock[10];
-} OSLockArea;
-
 extern void OS_LockByWord(int lockID, OSLockWord *lockp, void (*ctrl)(void));
 extern void OS_UnlockByWord(int lockID, OSLockWord *lockp, void (*ctrl)(void));
 extern void MIi_CpuClear32(u32 data, void *dest, u32 size);

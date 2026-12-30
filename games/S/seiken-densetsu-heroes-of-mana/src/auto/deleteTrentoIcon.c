@@ -4,7 +4,6 @@
 M2C_UNK DeleteNoAnimeObjOnlyOne();                      /* extern */
 M2C_UNK deleteComObjByComno(void *, s32);           /* extern */
 extern void *data_ov000_0204d468;
-extern M2C_UNK data_ov003_020a6f8c;
 
 void deleteTrentoIcon(void) {
     deleteComObjByComno(data_ov000_0204d468 + 0x78C, 0xFFB9);

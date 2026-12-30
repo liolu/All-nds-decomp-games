@@ -3,7 +3,6 @@
 
 s32 FS_ReadFile(M2C_UNK *, s32, s32);             /* extern */
 extern M2C_UNK data_02036744;
-extern M2C_UNK data_ov000_020508a0;
 
 s32 ReadAnaFileNowSeekPos(void *arg0, void *arg1) {
     M2C_UNK var_r0;

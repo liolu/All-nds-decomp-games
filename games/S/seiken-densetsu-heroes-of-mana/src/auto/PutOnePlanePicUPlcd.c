@@ -16,11 +16,6 @@ typedef struct Q {
     s32 c;
     s32 d;
 } Q;
-typedef struct R {
-    u32 p : 8;
-    u32 f : 5;
-    u32 q : 19;
-} R;
 extern A *data_ov000_0204d46c;
 extern B *data_ov000_0204d468;
 void *ReadFileAndUncomp(s32, Q *, u32 *);

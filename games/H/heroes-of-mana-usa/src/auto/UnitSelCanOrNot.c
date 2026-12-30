@@ -2,7 +2,6 @@
 #include "m2c.h"
 
 void *Get_aONEOBJadrsByCharno(s32);                     /* extern */
-extern M2C_UNK data_ov003_020ac498;
 
 void UnitSelCanOrNot(void *arg0, void *arg1) {
     s32 temp_r4;

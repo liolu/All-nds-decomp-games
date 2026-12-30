@@ -1,8 +1,5 @@
 #include "m2c.h"
 
-typedef struct H2 {
-    u8 a, b;
-} H2;
 typedef struct Blk {
     s32 w[16];
 } Blk;

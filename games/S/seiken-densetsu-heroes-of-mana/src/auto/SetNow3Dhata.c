@@ -18,11 +18,6 @@ typedef struct {
     u32 b17 : 1;
     u32 pad2 : 14;
 } TF;
-typedef struct {
-    u32 pad0 : 13;
-    u32 id : 8;
-    u32 pad1 : 11;
-} UF;
 
 typedef struct {
     u8 pad0[0x10];

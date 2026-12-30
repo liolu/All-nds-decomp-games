@@ -3,7 +3,6 @@
 
 M2C_UNK CountingMapObj(u32, M2C_UNK);          /* extern */
 extern void *data_ov000_0204d468;
-extern M2C_UNK data_ov003_020a8348;
 
 void CountTrentFind(void) {
     CountingMapObj((u32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0x14) << 0x14) >> 0x1C, 6);

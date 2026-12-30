@@ -3,16 +3,8 @@
 void *__memcpy(void *, const void *, u32);
 
 typedef struct {
-    u8 b[4];
-} B4;
-
-typedef struct {
     u8 b[2];
 } B2;
-
-typedef struct {
-    u8 b;
-} B1;
 
 typedef struct {
     char *key;

@@ -55,11 +55,6 @@ typedef struct {
     u32 b4 : 1;
     u32 rest : 27;
 } Fl;
-typedef struct {
-    u32 pad0 : 15;
-    u32 b15 : 1;
-    u32 rest : 16;
-} W4b;
 
 typedef struct {
     u8 p0[4];
@@ -86,14 +81,6 @@ typedef struct {
     u16 f7AC;
 } G;
 
-typedef struct {
-    u8 p[8];
-    struct {
-        u32 pad : 17;
-        u32 b17 : 1;
-        u32 rest : 14;
-    } w8;
-} Ent;
 typedef struct {
     u8 b[8];
     u32 w8;

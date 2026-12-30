@@ -41,11 +41,6 @@ typedef struct {
     u32 af4;
 } W4c;
 
-typedef struct {
-    s32 x;
-    s32 y;
-} Pos;
-
 extern S *data_ov109_020ea340;
 extern W4c *data_ov000_0205154c;
 extern s32 data_ov109_020ea1d4[];

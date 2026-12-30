@@ -4,7 +4,6 @@
 
 M2C_UNK MI_CpuFill8(M2C_UNK *, M2C_UNK, M2C_UNK);   /* extern */
 s32 WH_StateInInitialize();                          /* extern */
-extern M2C_UNK data_ov003_020aa7f4;
 typedef enum {
     WB_FALSE = 0,
     WB_TRUE  = 1

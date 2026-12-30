@@ -4,7 +4,6 @@
 M2C_UNK UseObjectSetUp(s32, M2C_UNK *);        /* extern */
 M2C_UNK MakeKYOTEN_SET_GND_ByKyotenNo(u16, M2C_UNK *);        /* extern */
 extern void *data_ov000_0204d468;
-extern M2C_UNK data_ov003_020a603c;
 
 void SetUnitPos4VS(void) {
     u8 sp0[8];

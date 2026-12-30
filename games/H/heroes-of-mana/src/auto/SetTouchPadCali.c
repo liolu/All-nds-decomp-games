@@ -5,7 +5,6 @@ s32 TP_GetUserInfo(M2C_UNK *);                       /* extern */
 M2C_UNK TP_SetCalibrateParam(M2C_UNK *);                   /* extern */
 M2C_UNK GetKeyAndTouch();                      /* extern */
 M2C_UNK TouchWorkClear();                      /* extern */
-extern M2C_UNK data_ov000_02050784;
 
 void SetTouchPadCali(void) {
     u8 sp0[8];

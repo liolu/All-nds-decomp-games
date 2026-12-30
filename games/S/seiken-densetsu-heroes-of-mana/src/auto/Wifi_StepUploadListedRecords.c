@@ -5,9 +5,6 @@ typedef struct {
     u32 b31 : 1;
 } B31;
 typedef struct {
-    B31 e[1];
-} Ent;
-typedef struct {
     u8 pad[0x2c];
     u8 *p2c;
 } G;

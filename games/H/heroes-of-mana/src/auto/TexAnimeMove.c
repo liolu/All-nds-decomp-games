@@ -1,21 +1,6 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-typedef struct E {
-    u16 img;
-    u16 pal;
-} E;
-
-typedef struct H {
-    u32 count;
-    u32 n;
-} H;
-
-typedef struct T {
-    H h;
-    u32 data[1];
-} T;
-
 typedef struct S20 {
     u8 pad[0x20];
     u32 pad2 : 18;

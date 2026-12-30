@@ -2,7 +2,6 @@
 #include "m2c.h"
 
 u32 SetObjsOnOff(s32 *);                     /* extern */
-extern M2C_UNK data_ov003_020a3f14;
 extern s32 data_ov003_020acb90;
 
 s32 changePutObjByRect(s32 arg4) {

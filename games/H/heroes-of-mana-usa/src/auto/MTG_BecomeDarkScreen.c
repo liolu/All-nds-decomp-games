@@ -5,7 +5,6 @@ M2C_UNK WaitSyncCounter(M2C_UNK);               /* extern */
 M2C_UNK Routine_ScreenRGB_ON(s32);                   /* extern */
 M2C_UNK Routine_ScreenRGB_rgb(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK Routine_ScreenRGB_alpha(M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-extern M2C_UNK data_ov003_020ad3e8;
 
 void MTG_BecomeDarkScreen(M2C_UNK arg0) {
     Routine_ScreenRGB_ON(arg0);

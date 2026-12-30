@@ -25,7 +25,6 @@ u16 getComIcon(s32, s16, s16);                      /* extern */
 extern void *data_ov000_0204d468;
 extern void *data_ov000_0204d46c;
 extern M2C_UNK data_ov003_020b22d0;
-extern M2C_UNK data_ov109_020e53f0;
 extern void *data_ov109_020e54c0;
 
 s32 KeepTouchPanelActionInShip(s32 arg7) {

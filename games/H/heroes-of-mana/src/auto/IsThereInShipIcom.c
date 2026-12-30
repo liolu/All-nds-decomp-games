@@ -3,7 +3,6 @@
 
 s32 IsThereIconByComno(s32, s32);                  /* extern */
 extern void *data_ov000_02051548;
-extern M2C_UNK data_ov003_020ab314;
 
 s32 IsThereInShipIcom(void) {
     M2C_UNK var_r0;

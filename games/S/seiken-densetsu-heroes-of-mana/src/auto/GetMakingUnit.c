@@ -2,7 +2,6 @@
 #include "m2c.h"
 
 extern void *data_02038538;
-extern M2C_UNK data_ov109_020e4c94;
 
 typedef struct {
     u32 active : 1;

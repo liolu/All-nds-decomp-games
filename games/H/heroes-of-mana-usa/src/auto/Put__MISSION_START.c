@@ -2,7 +2,6 @@
 #include "m2c.h"
 
 M2C_UNK Put_MissionStartCompleteWinLose(M2C_UNK);               /* extern */
-extern M2C_UNK data_ov003_020acacc;
 
 void Put__MISSION_START(void) {
     Put_MissionStartCompleteWinLose(0);

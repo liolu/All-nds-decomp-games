@@ -46,11 +46,6 @@ struct Base {
     virtual void Reset();
 };
 
-static inline void SetV(VecF *d, VecF p) {
-    d->x.v = p.x.v;
-    d->y.v = p.y.v;
-    d->z.v = p.z.v;
-}
 static inline void SetR(VecF *d, const VecF &p) {
     d->x.v = p.x.v;
     d->y.v = p.y.v;

@@ -4,7 +4,6 @@
 M2C_UNK GX_SetBankForLCDC(s32);                     /* extern */
 M2C_UNK MIi_CpuClearFast(M2C_UNK, s32, M2C_UNK);    /* extern */
 M2C_UNK GX_DisableBankForLCDC();                            /* extern */
-extern M2C_UNK data_ov003_020a5ee0;
 
 void ana_InitVRAM(void) {
     GX_SetBankForLCDC(0x1FF);

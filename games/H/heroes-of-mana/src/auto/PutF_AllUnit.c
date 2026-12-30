@@ -18,7 +18,6 @@ M2C_UNK DeleteUnitStatusParam();                      /* extern */
 M2C_UNK PutUnitRaceIcon();                      /* extern */
 extern void *data_0203673c;
 extern void *data_ov000_02051548;
-extern M2C_UNK data_ov003_020ab22c;
 
 void PutF_AllUnit(M2C_UNK arg0) {
     M2C_UNK var_r0;

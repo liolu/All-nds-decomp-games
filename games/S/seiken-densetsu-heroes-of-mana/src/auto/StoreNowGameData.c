@@ -3,7 +3,6 @@
 
 M2C_UNK RestoreLoadGameData(s32, s32);              /* extern */
 extern void *data_ov000_0204d468;
-extern M2C_UNK data_ov003_020a649c;
 
 void StoreNowGameData(void) {
     s32 temp_r0;

@@ -1,7 +1,6 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-extern M2C_UNK data_ov003_020a3f60;
 extern M2C_UNK data_ov003_020acb90;
 
 s32 putMode2NormalP_Obj(void) {

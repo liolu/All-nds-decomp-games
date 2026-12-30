@@ -5,7 +5,6 @@ M2C_UNK PutShipIcon(M2C_UNK, u16, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK deleteShipIcon(s32);                   /* extern */
 extern void *data_0203673c;
 extern void *data_ov000_02051548;
-extern M2C_UNK data_ov003_020ab24c;
 
 void RedrawShipIcon(M2C_UNK arg0) {
     deleteShipIcon(arg0);

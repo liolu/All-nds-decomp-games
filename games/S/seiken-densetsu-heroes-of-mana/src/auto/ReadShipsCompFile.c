@@ -1,8 +1,6 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-extern u8 *data_ov109_020e4d8c;
-
 typedef struct {
     s32 cnt;
     s32 size;

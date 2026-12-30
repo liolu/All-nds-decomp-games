@@ -5,10 +5,6 @@ typedef struct {
     unsigned int b : 9;
 } W;
 typedef struct {
-    unsigned char pad[8];
-    W w[1];
-} Tb;
-typedef struct {
     unsigned int a : 11;
     unsigned int id : 8;
     unsigned int b : 13;

@@ -1,7 +1,6 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-extern M2C_UNK data_ov003_020a5608;
 extern u8 data_ov003_020acb90[];
 
 s32 DoSameRaceChoice(void) {

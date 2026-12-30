@@ -1,7 +1,6 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-extern M2C_UNK data_ov003_020aa8f0;
 extern void *data_ov003_020b5328;
 extern M2C_UNK ObjParaSetFirst;
 

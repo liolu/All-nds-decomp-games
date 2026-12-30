@@ -21,15 +21,12 @@ M2C_UNK SelectOneRace();                         /* extern */
 M2C_UNK SelectUnitInAreaMap();                      /* extern */
 M2C_UNK SetCameraObject();           /* extern */
 M2C_UNK SetNow3Dhata();                          /* extern */
-M2C_UNK __PROFILE_ENTRY();                 /* extern */
-M2C_UNK __PROFILE_EXIT();                    /* extern */
 M2C_UNK changeAreaCenterPos();              /* extern */
 M2C_UNK changeToModeOfGetSomeUNIT();                /* extern */
 s32 getComIcon();                      /* extern */
 u16 getComIconRect(void *p, s32 x, s32 y, u32 lo, u32 hi);
 extern void *data_ov000_02051548;
 extern void *data_ov000_0205154c;
-extern M2C_UNK data_ov003_020aae9c;
 extern u8 data_ov003_020b0cf0[];
 extern u8 data_ov003_020b0dd8[];
 extern M2C_UNK data_ov003_020b6430;

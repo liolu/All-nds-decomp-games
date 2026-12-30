@@ -6,11 +6,6 @@ typedef struct T {
     u16 b;
 } T;
 
-typedef struct G {
-    s32 pad[3];
-    s32 f0c;
-} G;
-
 void WifiSetupOam_GetPosition(s32, s32, s32 *, s32 *);
 void WifiSetupOamBlock_SetPosition(s32, s32, s32, s32);
 void WifiSetupTask_SetFunc(s32, void *);

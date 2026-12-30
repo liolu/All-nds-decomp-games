@@ -2,7 +2,6 @@
 #include "m2c.h"
 
 M2C_UNK OS_FreeToHeap(M2C_UNK, M2C_UNK, s32);       /* extern */
-extern M2C_UNK data_ov110_020dedc0;
 
 void VX_Free(void *arg0) {
 

@@ -1,6 +1,5 @@
 /* compiler: 1.2/sp3 */
 typedef unsigned char u8;
-typedef unsigned int u32;
 typedef int s32;
 typedef struct Obj {
     u8 p[0x1BC];

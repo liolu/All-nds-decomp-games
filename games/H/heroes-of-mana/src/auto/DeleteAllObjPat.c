@@ -2,7 +2,6 @@
 #include "m2c.h"
 
 M2C_UNK OS_FreeToHeap(M2C_UNK, M2C_UNK, void *);    /* extern */
-extern M2C_UNK data_ov003_020a86fc;
 
 void DeleteAllObjPat(void *arg0) {
 

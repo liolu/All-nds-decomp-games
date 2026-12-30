@@ -78,9 +78,6 @@ void Scenario11_GameOverUnit7Lost(void);
 void Scenario11_GameOverUnit14Lost(void);
 void Scenario11_VanishUnitWithEffect(s32);
 typedef struct {
-    s32 w[7];
-} Copy7;
-typedef struct {
     s32 w[3];
 } S3;
 typedef struct {
@@ -95,19 +92,6 @@ typedef struct {
 typedef struct {
     s32 w[10];
 } S10;
-typedef struct {
-    u32 lo : 14;
-    u32 rest : 18;
-} Val14;
-typedef struct {
-    u8 pad[0x210];
-    Val14 v;
-    u8 tail[0x2D0 - 0x214];
-} UEnt;
-typedef struct {
-    u8 pad[0x28];
-    UEnt *ents;
-} UTab;
 typedef struct {
     u8 pad0[0x14];
     u32 g0 : 8;

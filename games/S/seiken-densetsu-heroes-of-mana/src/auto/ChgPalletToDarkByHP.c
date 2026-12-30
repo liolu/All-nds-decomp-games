@@ -11,19 +11,6 @@ typedef struct {
     u32 b : 1;
     u32 v : 3;
 } W0;
-typedef struct Q {
-    void *p0;
-    u8 pad[0xC];
-} Q;
-typedef struct Obj {
-    W0 w;
-    struct {
-        u8 pad[0x10];
-        void *p10;
-    } *p4;
-    u8 pad1[0x2C];
-    u8 p39_[0];
-} Obj;
 typedef struct {
     u8 pad[0x1E0];
     s32 f1e0;

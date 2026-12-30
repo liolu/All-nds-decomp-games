@@ -19,7 +19,6 @@ typedef struct {
     s8 b125;
 } S;
 extern S *data_ov000_0204d468;
-extern volatile u16 REG_BLDCNT_EXT;
 
 void SetScreenRGB_AengineChangePower(s32 a, s32 b, s32 c) {
     if (data_ov000_0204d468->mode != 0) {

@@ -3,7 +3,6 @@
 
 extern void *data_02038538;
 extern void *data_ov000_0204d468;
-extern M2C_UNK data_ov003_020a86c8;
 
 typedef struct {
     u32 f : 4;

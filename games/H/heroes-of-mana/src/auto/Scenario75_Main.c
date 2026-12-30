@@ -24,7 +24,6 @@ void Routine_FadeInAll(void);
 void KuniNameSet(s32, s32);
 void MTG_BattleStart(s32, s32);
 s32 GetUnitStatus(s32);
-s32 CheckAllDeathStatusRect(s32, s32);
 void MTG_CarisumaPosArrange(void *, void *);
 void SetPlanTimer(s32);
 void SetGameTimeMax(s32);

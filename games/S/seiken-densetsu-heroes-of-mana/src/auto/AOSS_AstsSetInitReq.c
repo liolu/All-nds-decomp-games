@@ -16,10 +16,6 @@ typedef struct T {
     s16 b;
     s16 c;
 } T;
-typedef struct M {
-    s16 hdr;
-    u8 mac[8];
-} M;
 extern u8 data_ov123_020d8da0[];
 extern u8 *data_ov123_020dd574;
 extern u8 data_ov123_020dd578[];

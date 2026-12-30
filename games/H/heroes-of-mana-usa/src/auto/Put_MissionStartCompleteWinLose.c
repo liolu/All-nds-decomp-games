@@ -4,10 +4,6 @@ typedef struct Tbl {
     int pal;
     unsigned char idx;
 } Tbl;
-typedef struct Icon {
-    unsigned char pad[0xC];
-    unsigned int f;
-} Icon;
 extern Tbl *LoadNclNceNcg2Table(int *, int, int);
 extern void SetColorRoll(int, int, int, int, int, int, int);
 extern unsigned char *SetStatusIcon(int, int, int, int, int, int, int, int, int, int);

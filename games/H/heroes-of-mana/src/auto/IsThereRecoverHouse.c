@@ -2,7 +2,6 @@
 #include "m2c.h"
 
 extern void *data_0203673c;
-extern M2C_UNK data_ov003_020a9054;
 
 s32 IsThereRecoverHouse(s32 arg0) {
     M2C_UNK var_r0;

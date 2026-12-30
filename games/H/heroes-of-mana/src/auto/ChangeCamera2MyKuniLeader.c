@@ -3,7 +3,6 @@
 
 void *searchGundanLeaderObj(u32);                     /* extern */
 extern void *data_ov000_02051548;
-extern M2C_UNK data_ov003_020a88ec;
 
 void ChangeCamera2MyKuniLeader(void) {
     void *temp_r0;

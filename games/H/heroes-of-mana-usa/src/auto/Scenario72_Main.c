@@ -30,7 +30,6 @@ void MTG_BattleStart(s32, s32);
 s32 GetUnitStatus(s32);
 s32 GetClearTimer(void);
 void Scenario72_SetBossAiOrder(s32);
-s32 checkRectPosUnit(s32, s32, s32, s32, s32);
 void MTG_StartEvent(void);
 void MTG_BecomeDarkScreen(void);
 void MTG_ReturnDarkScreen(void);

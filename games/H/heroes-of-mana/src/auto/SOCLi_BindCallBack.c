@@ -6,10 +6,6 @@ void OS_UnlockMutex(void *);
 int CPS_TcpConnect(void);
 void CPS_SocBind(u16, u16, int);
 typedef struct {
-    u8 p[0x64];
-    u8 *q;
-} B;
-typedef struct {
     u8 p[0x70];
     s16 f;
 } C;

@@ -4,17 +4,6 @@
 typedef struct {
     u8 p0[0x24];
     s32 f24;
-    u8 p1[0x2D - 0x28];
-    u8 f2d;
-    u8 p2[0x448 - 0x2E];
-    s32 f448[0x40];
-    u8 p3[0x624 - 0x548];
-    u8 f624[0x20];
-    s32 f644;
-} Dummy;
-typedef struct {
-    u8 p0[0x24];
-    s32 f24;
     u8 p1[5];
     u8 f2d;
     u8 p2[0x90 - 0x2E];

@@ -6,11 +6,6 @@ typedef struct {
     u32 pad1 : 23;
 } SubB;
 typedef struct {
-    u32 a;
-    u32 b;
-    SubB *s;
-} Dummy;
-typedef struct {
     u32 f0 : 1;
     u32 pad : 13;
     u32 act : 8;

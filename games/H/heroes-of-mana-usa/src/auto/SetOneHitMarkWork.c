@@ -8,13 +8,6 @@ typedef struct Cnt {
     u16 c : 14;
     u16 top : 2;
 } Cntt;
-typedef struct Res {
-    u32 p0;
-    s32 f4;
-    s32 f8;
-    s32 *fc;
-    u32 p10;
-} Res;
 typedef struct Rr {
     s32 a, b, c;
 } Rr;
@@ -36,9 +29,6 @@ typedef struct Oh {
     u32 wc;
     u8 *r10;
 } Oh;
-typedef struct Dummy {
-    int x;
-} Dummy;
 extern u8 *data_ov000_02051548;
 void *OS_AllocFromHeap(u32, s32, s32);
 void MIi_CpuClear16(s32, void *, s32);

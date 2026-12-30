@@ -3,7 +3,6 @@
 
 M2C_UNK SearchXYforObjSub(s32, s32, s32);         /* extern */
 extern void *data_ov000_0204d468;
-extern M2C_UNK data_ov003_020a40ac;
 
 void SearchXYforObj(void *arg0, void *arg1) {
 

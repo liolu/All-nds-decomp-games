@@ -1,10 +1,6 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-typedef struct R {
-    s32 a;
-    s32 b;
-} R;
 void DWCi_Acc_LoginIdToUserName(s32, s32, u8 *);
 void DWC_FriendKeyToString(u8 *, s32, s32);
 void DWC_IsBuddyFriendData(s32);

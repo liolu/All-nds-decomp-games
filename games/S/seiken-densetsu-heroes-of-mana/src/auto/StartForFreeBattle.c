@@ -4,7 +4,6 @@
 M2C_UNK ReadUnitLogic(u32);                   /* extern */
 M2C_UNK SetUpSenarioScript(s16);                   /* extern */
 extern void *data_ov000_0204d468;
-extern M2C_UNK data_ov003_020a64e4;
 
 void StartForFreeBattle(void) {
     M2C_FIELD(data_ov000_0204d468, s32 *, 0xD8) = (s32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0xD8) & ~0x180000);

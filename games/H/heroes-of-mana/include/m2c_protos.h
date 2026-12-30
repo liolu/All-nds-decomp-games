@@ -22539,26 +22539,11 @@ void __wpformatter(M2C_UNK, M2C_UNK, M2C_UNK);
 #ifndef M2C_SELF_MSL_SharedPtrDtor
 void MSL_SharedPtrDtor(M2C_UNK);
 #endif
-#ifndef M2C_SELF_func_0202bb50
-void func_0202bb50(void);
-#endif
-#ifndef M2C_SELF_func_0202bb5c
-void func_0202bb5c(void);
-#endif
-#ifndef M2C_SELF_func_0202ca34
-void func_0202ca34(M2C_UNK, M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_0202d250
-void func_0202d250(M2C_UNK, M2C_UNK);
-#endif
 #ifndef M2C_SELF__Z10NextActionP14ActionIterator
 void _Z10NextActionP14ActionIterator(M2C_UNK);
 #endif
 #ifndef M2C_SELF__Z11UnwindStackP12ThrowContextP13ExceptionInfoPc
 void _Z11UnwindStackP12ThrowContextP13ExceptionInfoPc(M2C_UNK, M2C_UNK, M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_0202ed5c
-void func_0202ed5c(void);
 #endif
 #ifndef M2C_SELF___unexpected
 void __unexpected(M2C_UNK);
@@ -22572,17 +22557,8 @@ M2C_UNK MSL_OperatorNew(M2C_UNK);
 #ifndef M2C_SELF_MSL_OperatorNewArray
 M2C_UNK MSL_OperatorNewArray(void);
 #endif
-#ifndef M2C_SELF_func_0202f488
-void func_0202f488(void);
-#endif
-#ifndef M2C_SELF_func_0202f494
-void func_0202f494(void);
-#endif
 #ifndef M2C_SELF_MSL_DestroyArrayRange
 void MSL_DestroyArrayRange(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_0202f580
-void func_0202f580(void);
 #endif
 #ifndef M2C_SELF_MSL_ConstructNewArray
 M2C_UNK MSL_ConstructNewArray(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
@@ -22593,14 +22569,8 @@ void __cxa_vec_ctor(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 #ifndef M2C_SELF_MSL_DestroyArray
 void MSL_DestroyArray(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 #endif
-#ifndef M2C_SELF_func_0202f744
-void func_0202f744(void);
-#endif
 #ifndef M2C_SELF___cxa_vec_cleanup
 void __cxa_vec_cleanup(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_0202f7d4
-void func_0202f7d4(void);
 #endif
 #ifndef M2C_SELF___throw
 void __throw(M2C_UNK, M2C_UNK, M2C_UNK);
@@ -23405,9 +23375,6 @@ void Sally_SaveChoicesAndFree(void);
 #endif
 #ifndef M2C_SELF_Sally_MainLoop
 void Sally_MainLoop(void);
-#endif
-#ifndef M2C_SELF_func_ov112_020e3b7c
-void func_ov112_020e3b7c(void);
 #endif
 #ifndef M2C_SELF_Sally_DrawAnimCell
 void Sally_DrawAnimCell(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
@@ -24492,9 +24459,6 @@ void CPSi_SslConsume(M2C_UNK, M2C_UNK);
 #ifndef M2C_SELF_CPSi_SslListen
 void CPSi_SslListen(M2C_UNK);
 #endif
-#ifndef M2C_SELF_func_ov123_02074834
-void func_ov123_02074834(void);
-#endif
 #ifndef M2C_SELF_send_client_key_exchange
 void send_client_key_exchange(M2C_UNK);
 #endif
@@ -24527,9 +24491,6 @@ void rcv_certificate(M2C_UNK);
 #endif
 #ifndef M2C_SELF_compare_fqdn
 M2C_UNK compare_fqdn(M2C_UNK, M2C_UNK);
-#endif
-#ifndef M2C_SELF_func_ov123_02076a74
-void func_ov123_02076a74(void);
 #endif
 #ifndef M2C_SELF_validate_signature
 void validate_signature(M2C_UNK, M2C_UNK);

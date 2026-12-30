@@ -2,7 +2,6 @@
 #include "m2c.h"
 
 extern void *data_ov000_0204d468;
-extern M2C_UNK data_ov003_020a6a48;
 extern M2C_UNK data_ov003_020b1220;
 extern M2C_UNK data_ov003_020b141c;
 

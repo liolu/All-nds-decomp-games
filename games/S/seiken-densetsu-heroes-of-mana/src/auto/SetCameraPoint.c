@@ -14,12 +14,6 @@ typedef struct Cam {
     s32 p[3];
 } Cam;
 
-typedef struct Fl {
-    u32 lo : 18;
-    u32 b : 1;
-    u32 hi : 13;
-} Fl;
-
 extern Cam *data_ov000_0204d468;
 extern u8 data_02032b88[];
 extern s32 FX_Atan2Idx(s32, s32);

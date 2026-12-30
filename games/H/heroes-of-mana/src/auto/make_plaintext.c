@@ -1,7 +1,6 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-void *func_ov123_02075c2c_dummy(void);
 s32 decrypt(void *obj, u8 *data, s32 size);
 void CPSi_md5_init(void *obj);
 void CPSi_md5_calc(void *obj, void *src, s32 size);

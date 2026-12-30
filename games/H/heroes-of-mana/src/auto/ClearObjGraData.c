@@ -8,7 +8,6 @@ M2C_UNK CancelTransTex2Vram(void *);                /* extern */
 M2C_UNK DeleteObjPatOne(u16, u32);              /* extern */
 M2C_UNK DeleteObjPalOne(u16, u32);              /* extern */
 M2C_UNK ModelWorkReleaseOne(u32);                   /* extern */
-extern M2C_UNK data_ov003_020a7ea8;
 
 void ClearObjGraData(void *arg0) {
     s32 *temp_r0_6;

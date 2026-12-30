@@ -2,7 +2,6 @@
 #include "m2c.h"
 
 void *SearchComObjByComno(void *);                  /* extern */
-extern M2C_UNK data_ov109_020ea2b8;
 extern void *data_ov109_020ea340;
 
 void PutOffButton(void) {

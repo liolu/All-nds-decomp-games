@@ -4,7 +4,6 @@
 M2C_UNK Routine_FadeOutAll();                      /* extern */
 M2C_UNK Routine_PutEventTitle(s32, M2C_UNK);          /* extern */
 M2C_UNK MTG_BGM_FadeOutAndChange(M2C_UNK);               /* extern */
-extern M2C_UNK data_ov003_020a90e4;
 
 void TG_eventTitle(void *arg0) {
 

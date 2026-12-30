@@ -2,7 +2,6 @@
 #include "m2c.h"
 
 M2C_UNK ReleaseUnitListGraDataOne(s32);                   /* extern */
-extern M2C_UNK data_ov109_020e9fe0;
 
 void ReleaseUnitListGraData(void) {
     s32 var_r4;

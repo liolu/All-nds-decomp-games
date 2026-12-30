@@ -33,11 +33,6 @@ typedef struct {
 
 typedef struct {
     s32 w0;
-    u8 rest[4];
-} N1;
-
-typedef struct {
-    s32 w0;
     u8 rest[0x200];
 } N2;
 
@@ -46,10 +41,6 @@ typedef struct {
     u8 rest[8];
     s32 wc;
 } N3;
-
-typedef struct {
-    s32 w0;
-} N4;
 
 extern u8 data_ov123_020daae8[];
 extern u8 data_ov123_020daaec[];

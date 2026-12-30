@@ -1,7 +1,6 @@
 /* compiler: 1.2/sp3 -profile */
 #include "m2c.h"
 
-extern M2C_UNK data_ov003_020a68e8;
 extern M2C_UNK data_ov003_020b1220;
 
 s32 EndGiveDataCheck(void) {

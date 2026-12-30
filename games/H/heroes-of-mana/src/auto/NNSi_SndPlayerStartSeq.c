@@ -7,13 +7,6 @@ typedef struct {
 typedef struct {
     u8 pad[4];
     Q *q;
-    u8 pad2[0x28];
-    u8 trk;
-    u8 pad3[0];
-} Dummy;
-typedef struct {
-    u8 pad[4];
-    Q *q;
     u8 pad2[0x24];
     u8 b2c;
     u8 pad4[2];

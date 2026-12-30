@@ -4,7 +4,6 @@
 u32 Units_RecalcEquipStats(void *, M2C_UNK);                 /* extern */
 extern void *data_0203673c;
 extern void *data_ov000_02051548;
-extern M2C_UNK data_ov003_020acf7c;
 
 typedef struct {
     u32 active : 1;

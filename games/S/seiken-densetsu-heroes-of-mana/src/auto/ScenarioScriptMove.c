@@ -44,7 +44,6 @@ extern s32 data_02038534;
 void OS_WakeupThreadDirect(void *);
 void DummyCallScript(void);
 s32 CallOtherPersonProgramOnStandAlone(s32, s32, s32);
-void CarisumaUnitParamUpDownByEquip(void);
 void ReleaseSenarioScript(void);
 void ReadUnitLogic(s32);
 void ReleaseWorkBeforeChangeMap(void);

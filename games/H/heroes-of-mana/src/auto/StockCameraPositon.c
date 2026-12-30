@@ -4,14 +4,6 @@
 extern void MIi_CpuCopy16(void *, void *, s32);
 
 typedef struct {
-    u32 pad0[5];
-    u32 lo : 18;
-    u32 f : 1;
-    u32 hi : 13;
-    u32 pad1[0x1b0 / 4 - 6 - 0];
-} A;
-
-typedef struct {
     u8 pad0[0x14];
     u32 w14;
     u8 pad1[8];

@@ -1,11 +1,6 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-typedef struct {
-    u8 scen;
-    u8 map;
-} MapPair;
-
 extern u8 *data_ov000_0204d468;
 extern u8 data_ov003_020a5e90[];
 

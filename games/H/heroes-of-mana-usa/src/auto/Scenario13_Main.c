@@ -3,7 +3,6 @@
 #include "m2c.h"
 
 void OS_SleepThread(s32);                    /* extern */
-void ReleaseRetryData(void);                      /* extern */
 void InitializeKuniAndUnit(void);                      /* extern */
 void InitializeOtherKuniAndUnit(void);                      /* extern */
 void Routine_FadeOutAll(void);                      /* extern */

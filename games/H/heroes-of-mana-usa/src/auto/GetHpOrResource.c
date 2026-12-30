@@ -3,7 +3,6 @@
 
 s32 Units_FindByTagId(s32);                             /* extern */
 extern void *data_0203673c;
-extern M2C_UNK data_ov003_020ac6b0;
 
 s32 GetHpOrResource(s32 arg0) {
     s32 temp_r0;

@@ -26,7 +26,6 @@ void ObjSet(s32, s32, s32, s32);                         /* extern */
 void ObjSet_allclear(void);                                /* extern */
 void PutAreaMapUP_LCD(void);                               /* extern */
 void PutOnePlanePicUP_LCD(s32);                          /* extern */
-void ReleaseRetryData(void);                               /* extern */
 void Routine_CameraFree(void);                             /* extern */
 s32 Routine_DeleteEvPos();                           /* extern */
 void Routine_FadeInAll(void);                              /* extern */

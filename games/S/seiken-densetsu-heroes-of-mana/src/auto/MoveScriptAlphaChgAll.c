@@ -2,7 +2,6 @@
 #include "m2c.h"
 
 u32 MoveScriptAlphaChg(s32 *);                     /* extern */
-extern M2C_UNK data_ov003_020a3e5c;
 extern s32 data_ov003_020acb90;
 
 s32 MoveScriptAlphaChgAll(s32 arg4) {

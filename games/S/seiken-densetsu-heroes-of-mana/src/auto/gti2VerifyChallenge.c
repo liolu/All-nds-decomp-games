@@ -1,7 +1,6 @@
 /* compiler: 1.2/sp3 -O3,p */
 typedef unsigned char u8;
 typedef int s32;
-typedef unsigned int u32;
 s32 gti2VerifyChallenge(u8 *buf) {
     s32 par;
     s32 i;

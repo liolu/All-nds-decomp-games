@@ -10,11 +10,6 @@ typedef struct {
     A w;
 } G;
 typedef struct {
-    u32 w0 : 2;
-    u32 f29 : 1;
-    u32 w1 : 29;
-} W8;
-typedef struct {
     u8 pad[8];
     u32 p : 29;
     u32 f : 1;

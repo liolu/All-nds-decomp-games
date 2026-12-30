@@ -3,7 +3,6 @@
 
 M2C_UNK deleteComObj(void *);                /* extern */
 extern void *data_ov000_0204d468;
-extern M2C_UNK data_ov003_020a60b8;
 
 void deleteTouchPosIcon(void) {
     if (M2C_FIELD(data_ov000_0204d468, s32 *, 0x790) != 0) {

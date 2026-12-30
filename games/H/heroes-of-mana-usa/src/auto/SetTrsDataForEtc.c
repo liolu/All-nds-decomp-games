@@ -4,7 +4,6 @@
 M2C_UNK MIi_CpuCopy16(s32, void *, s32);            /* extern */
 void **OS_AllocFromHeap(M2C_UNK, M2C_UNK, s32);        /* extern */
 extern void *data_ov000_02051548;
-extern M2C_UNK data_ov003_020a8660;
 
 void SetTrsDataForEtc(void *arg0, void *arg1, s32 arg5) {
     s32 temp_r5;

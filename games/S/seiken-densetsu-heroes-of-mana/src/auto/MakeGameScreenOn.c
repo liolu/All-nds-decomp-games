@@ -13,7 +13,6 @@ M2C_UNK MakeIconSetScreenOnVBlank();                      /* extern */
 M2C_UNK AikyoEffect_FlushVram(M2C_UNK);               /* extern */
 M2C_UNK AikyoEffect_DrawAndUpdateAll(M2C_UNK);               /* extern */
 extern void *data_ov000_0204d468;
-extern M2C_UNK data_ov003_020a60e4;
 
 s32 MakeGameScreenOn(M2C_UNK arg0) {
     u32 var_r0;

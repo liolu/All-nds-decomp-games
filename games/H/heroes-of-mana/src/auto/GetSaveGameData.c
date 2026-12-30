@@ -193,11 +193,6 @@ typedef struct {
     u8 *buf30;
 } Data;
 
-typedef struct {
-    u8 p0[0xa0];
-    s32 wa0;
-} Data8c;
-
 extern Game *data_ov000_02051548;
 extern Data *data_0203673c;
 extern u8 data_02035a9c[];

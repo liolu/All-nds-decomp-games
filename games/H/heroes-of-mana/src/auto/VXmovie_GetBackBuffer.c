@@ -8,7 +8,6 @@ typedef struct VXS {
     u32 f3 : 1;
     u32 f4 : 1;
 } VXS;
-extern M2C_UNK data_ov110_020e3d2c;
 extern VXS *data_ov110_020e3dc0;
 void *G2S_GetBG2ScrPtr(void);
 u32 VXmovie_GetBackBuffer(void) {

@@ -65,11 +65,6 @@ typedef struct {
     u8 pad3[0xC];
 } Bank;
 
-typedef struct {
-    u8 pad[0x570];
-    u16 def;
-} Gfx;
-
 extern u8 *data_ov000_0204d46c;
 extern Bank *data_ov000_0204d470;
 extern void setStringToObj(s32, s32, s32, Str *);

@@ -14,7 +14,6 @@ M2C_UNK DeleteUnitStatusParam();                      /* extern */
 M2C_UNK ReleaseKaoGraCommonSub(s32);                   /* extern */
 M2C_UNK DeleteUnitRaceIcon();                      /* extern */
 extern void *data_ov000_02051548;
-extern M2C_UNK data_ov003_020ab3e4;
 
 s32 CloseNowInputScMode(void) {
     u32 temp_r0;

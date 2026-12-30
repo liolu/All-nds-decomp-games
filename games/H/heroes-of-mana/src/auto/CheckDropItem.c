@@ -2,7 +2,6 @@
 #include "m2c.h"
 
 void PickUpItem(int);
-extern u8 data_ov003_020a9628;
 extern u8 *data_ov000_02051548;
 
 typedef struct {

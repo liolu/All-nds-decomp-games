@@ -1,7 +1,6 @@
 #include "m2c.h"
 
 M2C_UNK OS_SleepThread(M2C_UNK);                    /* extern */
-M2C_UNK ReleaseRetryData();                      /* extern */
 M2C_UNK InitializeKuniAndUnit();                      /* extern */
 M2C_UNK Routine_FadeOutAll();                      /* extern */
 M2C_UNK Routine_FadeInAll();                      /* extern */

@@ -2,7 +2,6 @@
 #include "m2c.h"
 
 M2C_UNK ChangeComObjOneByFunc(s32);                   /* extern */
-extern M2C_UNK data_ov003_020a6bdc;
 
 void ChangeComObjByFunc(M2C_UNK arg0) {
     ChangeComObjOneByFunc(arg0);

@@ -1,7 +1,6 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-extern M2C_UNK data_ov003_020a967c;
 void ReadAnaFileOfsSize(s32, void *, s32);
 
 typedef struct {

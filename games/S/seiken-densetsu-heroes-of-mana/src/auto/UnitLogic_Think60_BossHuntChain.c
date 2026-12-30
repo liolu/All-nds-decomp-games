@@ -13,16 +13,7 @@ typedef struct Gl {
     u8 p[0x8c];
     u32 w8c;
 } Gl;
-typedef struct Tb {
-    u8 p[0x10];
-    u16 h10;
-} Tb;
 extern Gl *data_ov000_0204d468;
-typedef struct Row {
-    Tb *p;
-    u8 pad[0x10c];
-} Row;
-extern Row data_ov003_020acc78[];
 extern void SearchGoddessOrHookWithShipFunc(void);
 s32 _s32_div_f(s32, s32);
 s32 GetUnitOfFunc(Ob *, s32, s32, void *);
@@ -30,7 +21,6 @@ s32 distanceForRecover(s32, Ob *);
 void changeOcc(s32, Ob *, s32, s32);
 s32 GetEnemyInOneUnitSite(Ob *);
 s32 GetAooNoFromCharNo(s32);
-void SetDestination(Ob *, s32, s32);
 void ReadySetUpWaza(Ob *);
 s32 distanceForBattle(s32, Ob *);
 

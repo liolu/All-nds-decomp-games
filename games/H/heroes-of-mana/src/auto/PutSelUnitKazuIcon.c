@@ -36,15 +36,6 @@ typedef struct {
 } Unit;
 
 typedef struct {
-    u8 pad[0x2C0];
-    struct {
-        u16 a : 9;
-        u16 lim : 5;
-        u16 b : 2;
-    } h[8];
-} Tb;
-
-typedef struct {
     u8 pad[0x28];
     u8 *tbl;
 } Gl;

@@ -2,7 +2,6 @@
 #include "m2c.h"
 
 M2C_UNK Ring_SoundEffect(s32);                   /* extern */
-extern M2C_UNK data_ov003_020a8468;
 
 void Routine_SoundEffect(s32 arg0) {
     Ring_SoundEffect(arg0);

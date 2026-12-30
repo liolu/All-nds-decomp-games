@@ -2,7 +2,6 @@
 #include "m2c.h"
 
 M2C_UNK WM_SetEntry(M2C_UNK *, M2C_UNK);            /* extern */
-extern M2C_UNK data_ov003_020a6968;
 extern M2C_UNK getErrForSetEntry;
 
 void SetEntryflagBeacon(M2C_UNK arg0) {

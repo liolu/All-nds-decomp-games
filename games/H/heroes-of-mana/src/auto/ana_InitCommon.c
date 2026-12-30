@@ -12,7 +12,6 @@ M2C_UNK OS_Terminate();                            /* extern */
 M2C_UNK TP_RequestAutoSamplingStartAsync(M2C_UNK, M2C_UNK, s32, M2C_UNK); /* extern */
 s32 TP_CheckBusy(M2C_UNK);                         /* extern */
 M2C_UNK ana_ReadKey(M2C_UNK, u16);          /* extern */
-extern M2C_UNK data_ov000_02050728;
 extern M2C_UNK data_ov000_02051544;
 extern M2C_UNK Sys_VBlankInterrupt;
 extern M2C_UNK HBlankIntr;

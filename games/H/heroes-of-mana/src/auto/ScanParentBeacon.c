@@ -5,7 +5,6 @@ M2C_UNK OS_Terminate();                            /* extern */
 M2C_UNK ScanParentLifeDec();                      /* extern */
 s32 WH_StartScan(M2C_UNK *, s32 *, M2C_UNK); /* extern */
 s32 WH_GetSystemState();                          /* extern */
-extern M2C_UNK data_ov003_020aaacc;
 extern M2C_UNK ScanParentCallback;
 
 void ScanParentBeacon(void) {

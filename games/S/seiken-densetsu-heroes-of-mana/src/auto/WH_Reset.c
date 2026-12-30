@@ -5,7 +5,6 @@ s32 WM_EndDataSharing(M2C_UNK *);                       /* extern */
 M2C_UNK WH_ChangeSysState(M2C_UNK);               /* extern */
 M2C_UNK WH_SetError();                      /* extern */
 s32 WH_StateInReset();                          /* extern */
-extern M2C_UNK data_ov003_020aa8b8;
 extern M2C_UNK data_ov003_020b22e0;
 extern M2C_UNK data_ov003_020b2ea0;
 

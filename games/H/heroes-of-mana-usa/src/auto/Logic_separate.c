@@ -3,7 +3,6 @@
 
 s32 GetLogicNo();                          /* extern */
 extern void *data_ov000_02051548;
-extern M2C_UNK data_ov003_020abaf8;
 extern s32 data_ov107_020e0dc4;
 extern u8 data_ov107_020e0dd0[];
 extern s32 data_ov108_020da3c4;

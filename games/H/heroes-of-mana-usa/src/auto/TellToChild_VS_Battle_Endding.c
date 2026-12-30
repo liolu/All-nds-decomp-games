@@ -4,7 +4,6 @@
 u32 OS_SleepThread(M2C_UNK);                        /* extern */
 M2C_UNK SetTrsObjCommand(M2C_UNK, M2C_UNK, u32, M2C_UNK); /* extern */
 extern void *data_ov000_02051548;
-extern M2C_UNK data_ov003_020ace28;
 
 s32 TellToChild_VS_Battle_Endding(s32 arg8) {
     s32 var_r7;

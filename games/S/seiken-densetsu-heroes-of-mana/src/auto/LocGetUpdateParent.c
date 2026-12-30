@@ -2,7 +2,6 @@
 #include "m2c.h"
 
 s32 Wireless_OnParentFound(s32);                       /* extern */
-extern M2C_UNK data_ov000_0204c4fc;
 extern s32 data_ov000_0204d460;
 
 s32 LocGetUpdateParent(void *arg0) {

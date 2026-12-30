@@ -1,12 +1,6 @@
 /* compiler: 2.0/sp1p5 -profile -flag no-opt_addtogetherconstantpartsoftreeexpressions */
 #include "m2c.h"
 
-typedef struct Ent {
-    u8 pad[0x3C];
-    u8 pad2[0x10];
-    s32 f4c;
-    s32 f50;
-} Ent;
 typedef struct Icon {
     u8 pad[8];
     s8 b8;

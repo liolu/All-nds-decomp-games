@@ -3,7 +3,6 @@
 
 M2C_UNK OS_SleepThread(M2C_UNK);                    /* extern */
 extern void *data_ov000_02051548;
-extern M2C_UNK data_ov003_020ac91c;
 
 s32 WaitSyncTouchOrder(s32 arg4) {
     u32 temp_r0;

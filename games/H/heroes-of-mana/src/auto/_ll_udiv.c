@@ -2,9 +2,7 @@
  * CC0-1.0).
  * ASM: Metrowerks runtime, hand-written assembly in the original (GoldieLeGenie/DQIV-DECOMP
  * libs/Runtime/src/ll_div.s, pret/pokediamond arm9/asm/RUNTIME_*.s have the same instructions). */
-typedef signed int s32;
 typedef unsigned int u32;
-typedef long long s64;
 typedef unsigned long long u64;
 u32 _u32_div_not_0_f(u32 dividend, u32 divisor);
 asm void _ll_udiv_common(void);

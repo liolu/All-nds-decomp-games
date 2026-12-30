@@ -4,7 +4,6 @@
 s32 WM_SetPortCallback(M2C_UNK, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK WH_ChangeSysState(M2C_UNK);               /* extern */
 extern M2C_UNK data_ov003_020ae9e8;
-extern M2C_UNK data_ov003_020ae9fc;
 extern M2C_UNK data_ov003_020b6440;
 extern M2C_UNK WH_PortReceiveCallback;
 

@@ -2,7 +2,6 @@
 #include "m2c.h"
 
 u8 *SearchComObjByComno(u8 *, s32);
-extern M2C_UNK data_ov109_020e5130;
 extern u8 *data_ov109_020e54c0;
 
 void ChangeObjAnimeInShipAeng(s32 no, s32 add) {

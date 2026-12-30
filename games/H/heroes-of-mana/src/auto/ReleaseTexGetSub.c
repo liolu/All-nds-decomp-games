@@ -2,7 +2,6 @@
 #include "m2c.h"
 
 void OS_FreeToHeap(s32, s32, void *);
-extern M2C_UNK data_ov003_020a83f4;
 
 void ReleaseTexGetSub(u8 *p) {
     if (p != 0) {

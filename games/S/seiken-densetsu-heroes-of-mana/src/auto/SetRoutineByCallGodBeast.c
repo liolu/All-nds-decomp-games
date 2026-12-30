@@ -2,7 +2,6 @@
 #include "m2c.h"
 
 extern void *data_ov000_0204d468;
-extern M2C_UNK data_ov003_020a8d30;
 
 void SetRoutineByCallGodBeast(M2C_UNK arg0) {
     M2C_FIELD(data_ov000_0204d468, s32 *, 0xFC) = arg0;

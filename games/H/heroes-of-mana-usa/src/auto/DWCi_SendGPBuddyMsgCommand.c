@@ -1,4 +1,3 @@
-typedef unsigned char u8;
 extern char data_ov123_020dd3e4[];
 extern char data_ov123_020dd3ec[];
 extern char data_ov123_020dd3f4[];

@@ -4,7 +4,6 @@
 M2C_UNK OS_SleepThread(M2C_UNK);                    /* extern */
 s32 IsThereAikyoEffect(s32, s32);                  /* extern */
 extern void *data_ov000_02051548;
-extern M2C_UNK data_ov003_020ac1c4;
 
 void WaitSyncAikyoEffect(void *arg0, void *arg1, s32 arg6) {
     s32 temp_r6;

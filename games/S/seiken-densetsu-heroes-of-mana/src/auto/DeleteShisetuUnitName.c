@@ -3,7 +3,6 @@
 
 M2C_UNK DeleteNameByNoAnimeObj(M2C_UNK, M2C_UNK);      /* extern */
 M2C_UNK deleteComObjByComno(u32 *, s32);            /* extern */
-extern M2C_UNK data_ov109_020e50c8;
 extern u32 *data_ov109_020e54c0;
 
 s32 DeleteShisetuUnitName(void) {

@@ -1,11 +1,6 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-typedef struct W10 {
-    u32 a : 6;
-    u32 mode : 4;
-    u32 b : 22;
-} W10;
 typedef struct W24 {
     u32 a : 8;
     u32 flag : 1;

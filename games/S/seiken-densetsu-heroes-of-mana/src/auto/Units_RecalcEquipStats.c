@@ -23,23 +23,6 @@ typedef struct {
 } Row;
 
 typedef struct {
-    u32 w0 : 9;
-    u32 w1 : 9;
-    u32 nx : 9;
-    u32 w2 : 5;
-} Next;
-
-typedef struct {
-    u8 pad[0xc];
-    u16 h0c;
-    u16 pad2;
-    u32 cls;
-    u16 h10;
-    u16 pad3;
-    u32 nx;
-} Row2;
-
-typedef struct {
     u8 pad[4];
     Row *rows;
     u8 *nodes;

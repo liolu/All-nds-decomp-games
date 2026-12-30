@@ -2,7 +2,6 @@
 #include "m2c.h"
 
 M2C_UNK WH_ChangeSysState(M2C_UNK);               /* extern */
-extern M2C_UNK data_ov003_020aa6c0;
 
 void WH_StateOutEnd(M2C_UNK arg0) {
     if (M2C_FIELD(arg0, u16 *, 2) != 0) {

@@ -1,48 +1,9 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
 /* func_0200e32c from atama-de-do-kotencotenco/src/donor/func_0200e32c.c (same code in another game of this workspace), reused
  * by tools/donor_match.py */
-typedef unsigned char u8;
-typedef unsigned short u16;
 typedef unsigned long u32;
-typedef unsigned long long u64;
-typedef signed char s8;
-typedef short s16;
 typedef signed long s32;
-typedef long long s64;
-typedef volatile u8 vu8;
-typedef volatile u16 vu16;
-typedef volatile u32 vu32;
-typedef volatile u64 vu64;
-typedef volatile s8 vs8;
-typedef volatile s16 vs16;
-typedef volatile s32 vs32;
-typedef volatile s64 vs64;
-typedef float f32;
-typedef int BOOL;
-typedef volatile u8 REGType8v;
-typedef volatile u16 REGType16v;
-typedef volatile u32 REGType32v;
 typedef int OSIntrMode;
-typedef u64 OSTick;
-typedef struct OSBirthday {
-    u8 month;
-    u8 day;
-} OSBirthday;
-typedef struct OSOwnerInfo {
-    u8 language;
-    u8 favoriteColor;
-    OSBirthday birthday;
-    u16 nickName[10 + 1];
-    u16 nickNameLength;
-    u16 comment[26 + 1];
-    u16 commentLength;
-} OSOwnerInfo;
-enum {
-    HW_ITCM      = 0x01ff8000,
-    HW_ITCM_SIZE = 0x8000,
-    HW_DTCM_SIZE = 0x4000
-};
-typedef void *OSMessage;
 typedef s32 CARDiOwner;
 typedef enum {
     CARD_TARGET_NONE,
@@ -73,22 +34,10 @@ typedef struct CARDiCommon {
     u32 len;
     u32 dma;
 } CARDiCommon;
-typedef struct CARDRomStat {
-    void (*read_func)(struct CARDRomStat *);
-    u32 ctrl;
-    u8 *cache_page;
-    u32 dummy[5];
-    u8 cache_buf[512];
-} CARDRomStat;
-extern u32 data_020423e8;
 extern OSIntrMode OS_DisableInterrupts(void);
 extern OSIntrMode OS_RestoreInterrupts(OSIntrMode state);
-extern void OS_SleepThread(OSThreadQueue *queue);
 extern void OS_WakeupThread(OSThreadQueue *queue);
 extern void OS_Terminate(void);
-extern void MI_CpuCopy8(const void *src, void *dst, u32 size);
-extern void MIi_CardDmaCopy32(u32 dmaNo, const void *src, void *dest, u32 size);
-extern void CARDi_SetRomOp(u32 cmd1, u32 cmd2);
 extern CARDiCommon cardi_common __attribute__((aligned(32)));
 void CARDi_UnlockResource(CARDiOwner owner, CARDTargetMode target) {
     CARDiCommon *p     = &cardi_common;

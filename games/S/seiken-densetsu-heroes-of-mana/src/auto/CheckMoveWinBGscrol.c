@@ -2,7 +2,6 @@
 #include "m2c.h"
 
 M2C_UNK SetWinBGscrolOut(u32);                   /* extern */
-extern M2C_UNK data_ov000_0204d04c;
 extern void *data_ov000_0204d470;
 
 s32 CheckMoveWinBGscrol(void) {

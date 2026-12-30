@@ -32,11 +32,6 @@ typedef struct {
 } UnitHdr;
 
 typedef struct {
-    u8 pad[0x38];
-    u8 f38;
-} Unit;
-
-typedef struct {
     u32 pad0 : 28;
     u32 f28 : 1;
     u32 f29 : 1;

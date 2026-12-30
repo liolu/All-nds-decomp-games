@@ -8,8 +8,6 @@ typedef struct {
     u32 n;
 } Rc4State;
 
-u32 _u32_div_f(u32, u32);
-
 void AOSS_RC4Init(Rc4State *st, u8 *key, u32 keylen, u32 n) {
     struct {
         Rc4State *st;

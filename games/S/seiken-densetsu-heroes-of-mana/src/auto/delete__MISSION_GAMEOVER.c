@@ -3,7 +3,6 @@
 
 M2C_UNK Delete_MissionGameOver(s32);                   /* extern */
 M2C_UNK WaitSyncCounter(M2C_UNK);               /* extern */
-extern M2C_UNK data_ov003_020a8a70;
 
 void delete__MISSION_GAMEOVER(M2C_UNK arg0) {
     Delete_MissionGameOver(arg0);

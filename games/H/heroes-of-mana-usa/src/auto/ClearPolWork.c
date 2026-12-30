@@ -3,7 +3,6 @@
 
 M2C_UNK ClearPolWorkOnMDA(void *);                /* extern */
 extern void *data_ov000_02051548;
-extern M2C_UNK data_ov003_020a9c78;
 
 void ClearPolWork(void) {
     void *var_r4;

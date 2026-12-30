@@ -2,7 +2,6 @@
 #include "m2c.h"
 
 M2C_UNK FadeInScreen(M2C_UNK);               /* extern */
-extern M2C_UNK data_ov003_020a7f8c;
 
 void Routine_FadeInAll(void) {
     FadeInScreen(3);

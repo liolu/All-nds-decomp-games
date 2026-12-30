@@ -7,7 +7,6 @@ M2C_UNK deleteHataIcon(s32);                   /* extern */
 M2C_UNK DeleteUnitStatusParam();                      /* extern */
 M2C_UNK ChgRaceIconOff();                      /* extern */
 extern void *data_ov000_02051548;
-extern M2C_UNK data_ov003_020ab030;
 
 void ResetUnitSelect(s32 arg0) {
     deleteHataIcon(arg0);

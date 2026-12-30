@@ -5,10 +5,6 @@ extern s32 current_time();
 extern void NN_SendPacket(s32, s32, u16, void *, s32);
 extern u8 data_ov123_020db58c[];
 
-typedef struct B6 {
-    u8 b[6];
-} B6;
-
 typedef struct P2 {
     u8 a;
     u8 b;

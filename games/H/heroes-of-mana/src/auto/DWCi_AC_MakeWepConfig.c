@@ -3,15 +3,6 @@
 typedef struct {
     u8 v : 2;
 } BF;
-typedef struct {
-    u8 b[0xC0];
-} D;
-typedef struct {
-    u8 pad[0x47C];
-    D d[10];
-    u8 pad2[0xD13 - 0x47C - 0xC0 * 10];
-    u8 idx;
-} S;
 void MI_CpuCopy8(u8 *, u8 *, s32);
 void DWCi_AC_GetUsbApWepKey(u8 *, u8 *);
 void DWCi_AC_GetShopWepKey(u8 *, u8 *);

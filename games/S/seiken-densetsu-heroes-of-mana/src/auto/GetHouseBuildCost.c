@@ -2,7 +2,6 @@
 #include "m2c.h"
 
 extern u8 *data_02038538;
-extern M2C_UNK data_ov003_020a5588;
 
 typedef struct {
     u32 pad : 3;

@@ -2,17 +2,6 @@
 #include "m2c.h"
 
 typedef struct {
-    u8 pad[0xC];
-    u8 on;
-    u8 p1[0x1F];
-    u16 h2c_dummy;
-} Dummy;
-typedef struct {
-    u8 pad[4];
-    u8 mac[6];
-    u8 name[0x20];
-} Pad_;
-typedef struct {
     u8 pad0[0xC];
     u8 on;
     u8 pad1[0x1F];

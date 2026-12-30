@@ -3,7 +3,6 @@
 
 M2C_UNK OS_SleepThread(M2C_UNK);                    /* extern */
 extern void *data_ov000_0204d468;
-extern M2C_UNK data_ov003_020a87f0;
 
 s32 WaitShipInnerToBtlField(s32 arg4) {
     u32 temp_r0;

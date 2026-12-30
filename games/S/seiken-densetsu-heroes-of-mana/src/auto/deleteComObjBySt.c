@@ -2,7 +2,6 @@
 #include "m2c.h"
 
 M2C_UNK deleteComObjOneBySt(s32);                   /* extern */
-extern M2C_UNK data_ov003_020a6c70;
 
 void deleteComObjBySt(M2C_UNK arg0) {
     deleteComObjOneBySt(arg0);

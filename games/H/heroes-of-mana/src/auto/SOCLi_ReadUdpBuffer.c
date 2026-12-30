@@ -34,9 +34,6 @@ void OS_RestoreInterrupts(s32);
 void OS_SleepThread(void *);
 s32 SOCL_SocketIsInvalid(Obj *);
 void MI_CpuCopy8(void *, void *, s32);
-static inline s32 IsOk(Obj *o) {
-    return o != 0 && (o->st & 1);
-}
 s32 SOCLi_ReadUdpBuffer(Obj *obj, u8 *buf, s32 size, u16 *out16, s32 *out32, u32 flags) {
     Q *q;
     Msg *m;

@@ -5,7 +5,6 @@ s32 OS_AllocFromHeap(M2C_UNK, M2C_UNK, M2C_UNK);       /* extern */
 M2C_UNK trsCommandNeedInit();                      /* extern */
 M2C_UNK ReleaseTrsCommand();                      /* extern */
 extern void *data_ov000_02051548;
-extern M2C_UNK data_ov003_020aa740;
 
 void InitTrsCommand(void) {
     if (M2C_FIELD(data_ov000_02051548, s32 *, 0x268) != 0) {

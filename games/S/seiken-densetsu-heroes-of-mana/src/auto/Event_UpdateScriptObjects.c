@@ -25,18 +25,11 @@ typedef struct G2 {
     u8 pad[0xc];
     s32 flag;
 } G2;
-typedef struct W {
-    u8 pad[0x34];
-    u32 lo : 19;
-    u32 b19 : 1;
-    u32 rest : 12;
-} W;
 
 extern A data_ov119_020ed370;
 extern G2 data_ov119_020edb88;
 extern s32 data_ov119_020ecab8[];
 extern s32 data_ov119_020eca80[];
-extern W data_ov119_020ece78;
 extern u8 *data_02038588;
 
 u16 Event_GetLabelOffset(s32, s32);

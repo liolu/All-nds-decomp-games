@@ -150,9 +150,6 @@ typedef struct {
 extern Gs *data_ov000_02051548;
 extern Hs *data_0203673c;
 
-static inline Body *Fwd(Body *p) {
-    return p + 1;
-}
 void GetUncompressDataForRetry(Src *src) {
     P *p;
     Wr *w;

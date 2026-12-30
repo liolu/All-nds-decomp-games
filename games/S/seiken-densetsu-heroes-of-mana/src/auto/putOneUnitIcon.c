@@ -28,14 +28,6 @@ typedef struct {
     u8 pad[0x72 - 0x10];
     s16 h72;
 } Ic;
-typedef struct {
-    u8 pad[0x2ec];
-    struct {
-        void *a;
-        void *b;
-        u32 c;
-    } e[1];
-} A0;
 
 extern void *ReadAnaFile(s32, Q *, s32 *);
 extern void UpDownColor(void *, void *, s32, s32);

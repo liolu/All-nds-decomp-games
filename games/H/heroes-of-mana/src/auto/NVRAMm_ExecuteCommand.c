@@ -5,7 +5,6 @@ extern s32 PXI_SendWordByFifo(s32, u32, u32);
 extern u64 OS_GetTick(void);
 extern void DC_InvalidateRange(void *, s32);
 extern void WaitByLoop(s32);
-extern u64 _ll_udiv(u64, u64);
 
 extern u8 data_ov123_020e2080[];
 extern s32 data_ov123_020e2050;

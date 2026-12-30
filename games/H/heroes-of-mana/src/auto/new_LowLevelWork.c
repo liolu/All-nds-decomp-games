@@ -3,7 +3,6 @@
 
 M2C_UNK MIi_CpuClear16(M2C_UNK, void *, s32);       /* extern */
 void *OS_AllocFromHeap(M2C_UNK, M2C_UNK, s32);         /* extern */
-extern M2C_UNK data_ov000_02050744;
 extern M2C_UNK data_ov000_02051544;
 
 void new_LowLevelWork(void) {

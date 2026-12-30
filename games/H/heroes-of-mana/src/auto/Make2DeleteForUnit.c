@@ -1,12 +1,6 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 typedef struct {
-    u32 w;
-    u32 w2 : 25;
-    u32 f : 5;
-    u32 r : 2;
-} X;
-typedef struct {
     u32 flag : 1;
     u32 pad : 1;
     u32 idx : 9;

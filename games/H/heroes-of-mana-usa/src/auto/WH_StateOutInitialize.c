@@ -4,7 +4,6 @@
 s32 WM_SetIndCallback(M2C_UNK *);                   /* extern */
 M2C_UNK WH_ChangeSysState(M2C_UNK);               /* extern */
 M2C_UNK WH_SetError();                      /* extern */
-extern M2C_UNK data_ov003_020ae990;
 extern M2C_UNK WH_IndicateHandler;
 
 void WH_StateOutInitialize(M2C_UNK arg0) {

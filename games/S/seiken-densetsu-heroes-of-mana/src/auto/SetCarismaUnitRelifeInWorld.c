@@ -4,7 +4,6 @@
 M2C_UNK RelifeCarisumaOne(s32, s32);              /* extern */
 s32 GetShisetuNo(s32);                       /* extern */
 extern void *data_02038538;
-extern M2C_UNK data_ov109_020e522c;
 extern s32 *data_ov109_020e54c0;
 
 void SetCarismaUnitRelifeInWorld(void *arg0, void *arg1) {

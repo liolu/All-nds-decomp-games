@@ -2,14 +2,6 @@
 #include "m2c.h"
 void NNSi_FndInitHeapHead(void *, s32, void *, s32, u16);
 void *InitMBlock(void *, u16);
-typedef struct Obj {
-    u8 pad[0x18];
-    u32 s0;
-    u32 s1;
-    u32 pad2;
-    void *h0;
-    u16 pad3[2];
-} Obj;
 
 void *InitExpHeap(u8 *o, s32 b, u16 c) {
     u8 *p = o + 0x24;

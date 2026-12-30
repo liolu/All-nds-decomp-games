@@ -2,7 +2,6 @@
 #include "m2c.h"
 
 M2C_UNK Put_MissionStartCompleteWinLose(M2C_UNK);               /* extern */
-extern M2C_UNK data_ov003_020a89e0;
 
 typedef struct {
     u8 pad[0xC];

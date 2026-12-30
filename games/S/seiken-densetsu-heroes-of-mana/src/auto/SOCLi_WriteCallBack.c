@@ -19,9 +19,6 @@ typedef struct {
     u8 p72;
     s8 f73;
 } B;
-typedef struct {
-    A p0;
-} Dummy;
 void OS_WakeupThread(void *);
 s32 CPS_SocWrite(s32, s32);
 void CPS_SocBind(u16, u16, s32);

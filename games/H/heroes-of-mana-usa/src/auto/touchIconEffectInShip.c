@@ -3,7 +3,6 @@
 
 s32 touchIconEffectInShipCom(s32);                       /* extern */
 extern void *data_ov000_02051548;
-extern M2C_UNK data_ov109_020ea1fc;
 
 void touchIconEffectInShip(M2C_UNK arg0) {
     if (touchIconEffectInShipCom(arg0) == 1) {

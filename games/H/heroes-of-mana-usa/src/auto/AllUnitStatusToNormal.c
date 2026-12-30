@@ -2,7 +2,6 @@
 #include "m2c.h"
 
 u32 Status2Normal(M2C_UNK *);                 /* extern */
-extern M2C_UNK data_ov003_020a85d4;
 extern M2C_UNK data_ov003_020b0cf0;
 
 s32 AllUnitStatusToNormal(s32 arg4) {

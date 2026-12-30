@@ -4,9 +4,6 @@
 #include "m2c.h"
 
 typedef struct {
-    u8 b[2];
-} B2;
-typedef struct {
     u8 pad[0x7C];
     u8 *data;
     s32 len;

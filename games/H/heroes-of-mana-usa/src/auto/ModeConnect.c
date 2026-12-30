@@ -2,7 +2,6 @@
 #include "m2c.h"
 
 M2C_UNK WH_ChildConnect(M2C_UNK, s32);          /* extern */
-extern M2C_UNK data_ov003_020aa8bc;
 extern M2C_UNK data_ov003_020b54e8;
 extern M2C_UNK data_ov003_020b552c;
 

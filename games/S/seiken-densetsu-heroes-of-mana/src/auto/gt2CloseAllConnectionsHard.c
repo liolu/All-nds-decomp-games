@@ -2,7 +2,6 @@
 #include "m2c.h"
 
 M2C_UNK TableMapSafe(s32, M2C_UNK *, M2C_UNK); /* extern */
-extern s32 data_ov123_020e12ac;
 extern M2C_UNK gti2CloseAllConnectionsHardMap;
 
 void gt2CloseAllConnectionsHard(void *arg0) {

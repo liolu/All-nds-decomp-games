@@ -8,12 +8,6 @@ typedef struct {
 } E0;
 
 typedef struct {
-    u32 pad : 8;
-    u32 b23 : 1;
-    u32 rest : 23;
-} Info8;
-
-typedef struct {
     u8 pad[8];
     u32 p : 23;
     u32 b23 : 1;

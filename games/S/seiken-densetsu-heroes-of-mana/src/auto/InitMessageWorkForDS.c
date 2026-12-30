@@ -5,7 +5,6 @@ M2C_UNK MIi_CpuClear16(M2C_UNK, void *, s32);       /* extern */
 void *OS_AllocFromHeap(M2C_UNK, M2C_UNK, s32);         /* extern */
 M2C_UNK ReadFontheaderAndHaba(M2C_UNK, void *);       /* extern */
 M2C_UNK SetUpStringReadHeaderPos();                      /* extern */
-extern M2C_UNK data_ov000_0204cfc8;
 extern void *data_ov000_0204d470;
 
 void InitMessageWorkForDS(void) {

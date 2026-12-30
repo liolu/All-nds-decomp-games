@@ -3,7 +3,6 @@
 
 M2C_UNK ModelWorkReleaseOneSub(s32, s32);              /* extern */
 extern s32 data_ov000_0204d468;
-extern M2C_UNK data_ov003_020a5d9c;
 
 void ModelWorkReleaseOne(s32 arg0) {
     ModelWorkReleaseOneSub(data_ov000_0204d468 + 0x2CC, arg0);

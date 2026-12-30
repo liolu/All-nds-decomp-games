@@ -12,7 +12,6 @@ s32 GetNumberChoicePos();                          /* extern */
 M2C_UNK Goto_EventNoAndTitleNo(s32, s32);              /* extern */
 M2C_UNK SetBright3DScreen(M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK MTG_BGM_FadeOutAndChange(M2C_UNK);               /* extern */
-extern M2C_UNK data_ov003_020ad45c;
 
 void MTG_GameOver(void *arg0, void *arg1, s32 arg4) {
     s32 temp_r0;

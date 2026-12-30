@@ -1,7 +1,6 @@
 /* compiler: 1.2/sp2p3 -profile */
 #include "m2c.h"
 
-extern M2C_UNK data_ov003_020aab78;
 extern M2C_UNK data_ov003_020b5380;
 
 void SetBssDescNo(M2C_UNK arg0) {

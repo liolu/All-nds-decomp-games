@@ -1,8 +1,6 @@
 /* compiler: 2.0/sp1p5 -O2 */
 #include "m2c.h"
 
-s32 WifiSetup_GetOwnerNickname();                          /* extern */
-
 s32 WifiSetupTextPage_CountLines(s32 arg0) {
     s32 temp_r3;
     s32 var_r0;

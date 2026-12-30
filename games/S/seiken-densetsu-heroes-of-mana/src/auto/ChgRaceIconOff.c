@@ -3,7 +3,6 @@
 
 M2C_UNK ChangeComObjByFuncAndNo(s32, s32, M2C_UNK *);   /* extern */
 extern s32 data_ov000_0204d468;
-extern M2C_UNK data_ov003_020a7468;
 extern M2C_UNK ChgRaceIconOffOne;
 
 void ChgRaceIconOff(void) {

@@ -7,14 +7,6 @@ typedef struct {
     s32 c;
 } AnaReq;
 typedef struct {
-    s32 f0;
-    s32 tex;
-    s32 texArea;
-    s32 pal;
-    s32 palCnt;
-    s32 *p14;
-} TexObj;
-typedef struct {
     s32 pad[2];
     s32 x8;
 } Sub1;

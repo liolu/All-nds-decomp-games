@@ -2,7 +2,6 @@
 #include "m2c.h"
 
 M2C_UNK GetUnitNoFromConsider(s32, s32);              /* extern */
-extern M2C_UNK data_ov003_020a4ed4;
 
 void GetUnitNoFromOrder(void *arg0) {
 

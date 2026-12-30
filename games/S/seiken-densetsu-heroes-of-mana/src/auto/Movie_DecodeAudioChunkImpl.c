@@ -1,8 +1,5 @@
 /* compiler: 1.2/sp3 */
 typedef unsigned char u8;
-typedef struct S {
-    int a;
-} S;
 typedef struct E {
     int x;
     int y;

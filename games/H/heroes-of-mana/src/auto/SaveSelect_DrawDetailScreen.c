@@ -2,19 +2,6 @@
 #include "m2c.h"
 
 typedef struct {
-    u32 pad1 : 8;
-    u32 f8 : 5;
-    u32 f13 : 3;
-    u32 pad2 : 16;
-} Dc;
-typedef struct {
-    u32 w;
-    u32 a;
-    u32 b;
-    u32 c;
-    u32 d;
-} Z;
-typedef struct {
     u8 pad[0x514];
     u32 lo : 8;
     u32 f8 : 1;

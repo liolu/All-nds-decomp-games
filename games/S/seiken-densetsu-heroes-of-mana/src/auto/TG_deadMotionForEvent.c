@@ -4,7 +4,6 @@
 M2C_UNK WaitSyncCounter(M2C_UNK);               /* extern */
 M2C_UNK ObjSet(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK Routine_SoundEffect(M2C_UNK);               /* extern */
-extern M2C_UNK data_ov003_020a91a4;
 
 void TG_deadMotionForEvent(void *arg0) {
 

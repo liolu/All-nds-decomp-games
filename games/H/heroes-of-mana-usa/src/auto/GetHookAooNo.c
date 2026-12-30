@@ -43,12 +43,6 @@ typedef struct {
     u8 pad2[0x110 - 0x62];
 } Oth;
 
-static inline s32 Abs(s32 x) {
-    if (x < 0) {
-        x = -x;
-    }
-    return x;
-}
 s32 GetHookObjNo(s32, s32);
 void SetHookCondSt(Obj *);
 

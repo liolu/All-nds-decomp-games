@@ -1,7 +1,6 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-extern M2C_UNK data_ov003_020a69c8;
 extern M2C_UNK data_ov003_020b1220;
 
 void DisconnectOneParent(void *arg0) {

@@ -26,16 +26,6 @@ typedef struct {
     u32 lo : 8;
     u32 rest : 24;
 } Dd;
-typedef struct {
-    u32 w0;
-    u8 pad[0x2C];
-    u16 h30;
-    u16 pad2;
-    u16 h34;
-    u16 pad3;
-    u16 h38;
-    u16 h3a;
-} Rg;
 extern Sw data_ov120_020f4210;
 extern Gw data_ov120_020f46dc;
 extern Ent data_ov120_020f4eec[];

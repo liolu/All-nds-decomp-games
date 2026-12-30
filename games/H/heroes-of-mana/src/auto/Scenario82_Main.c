@@ -14,9 +14,6 @@ typedef struct {
     u32 flag : 1;
     u32 rest : 31;
 } G;
-typedef struct {
-    G *g;
-} GP;
 
 extern G *data_ov000_02051548;
 extern T10 data_ov087_020d0888;

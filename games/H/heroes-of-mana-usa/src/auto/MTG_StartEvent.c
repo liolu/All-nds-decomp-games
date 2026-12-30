@@ -12,7 +12,6 @@ M2C_UNK WaitShipInnerToBtlField();                      /* extern */
 M2C_UNK HpBar_Status_IconOFF();                      /* extern */
 M2C_UNK StopClearTimer();                      /* extern */
 M2C_UNK StopPlanTimer();                      /* extern */
-extern M2C_UNK data_ov003_020ad418;
 
 void MTG_StartEvent(M2C_UNK arg0) {
     StopMovingGame(arg0);

@@ -3,7 +3,6 @@
 
 M2C_UNK MIi_CpuClear16(M2C_UNK, void *, M2C_UNK);   /* extern */
 void *OS_AllocFromHeap(M2C_UNK, M2C_UNK, M2C_UNK);     /* extern */
-extern M2C_UNK data_ov003_020a8880;
 
 typedef struct {
     u32 big : 31;

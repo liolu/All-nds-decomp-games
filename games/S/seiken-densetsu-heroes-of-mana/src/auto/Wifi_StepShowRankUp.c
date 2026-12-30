@@ -17,11 +17,6 @@ typedef struct {
     u8 pad[8];
     u32 lo8 : 16;
     u32 hi8 : 16;
-} X;
-typedef struct {
-    u8 pad[8];
-    u32 lo8 : 16;
-    u32 hi8 : 16;
     u32 loc : 16;
     u32 hic : 16;
 } P;

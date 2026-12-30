@@ -8,7 +8,6 @@ M2C_UNK ReleaseAllColorRoll();                      /* extern */
 M2C_UNK ReleaseStock_VSMotoData();                      /* extern */
 M2C_UNK ReleaseSeireiKazu_ShisetuLevTable();                      /* extern */
 M2C_UNK ReleaseNowGameData();                      /* extern */
-extern M2C_UNK data_ov000_02050608;
 extern void *data_ov000_02051548;
 
 void AnaGameLoadAndWorkInit(void) {

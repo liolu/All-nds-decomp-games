@@ -34,7 +34,6 @@ void PutBtlResultForFreeWithoutSave(void);           /* extern */
 void PutOnOffTimer(s32);                     /* extern */
 void PutOnePlanePicUP_LCD(s32);              /* extern */
 void RecoverHpOrResourceByPer(s32, s32);     /* extern */
-void ReleaseRetryData(void);                         /* extern */
 void Routine_BGMvolChange(s32, s32);     /* extern */
 void Routine_FadeInAll(void);                        /* extern */
 void Routine_FadeInAllWithMoveByCount(s32);  /* extern */

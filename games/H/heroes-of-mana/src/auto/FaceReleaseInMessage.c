@@ -10,16 +10,6 @@ typedef struct Face {
     u8 pad10[4];
 } Face;
 
-typedef struct Slot {
-    u8 pad[0x8c];
-    Face face[(0xd0 - 0x8c) / 0x14];
-    u8 tail[0xd0 - 0x8c - 3 * 0x14];
-} Slot;
-
-typedef struct Msg {
-    Slot slot[1];
-} Msg;
-
 typedef struct MsgFlags {
     u8 pad[0x338];
     u16 b0 : 2;

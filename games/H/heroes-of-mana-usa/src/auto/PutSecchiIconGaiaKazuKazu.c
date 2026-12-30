@@ -13,12 +13,6 @@ typedef struct {
 } Gaia;
 
 typedef struct {
-    u32 pad0 : 17;
-    u32 idx : 4;
-    u32 rest : 11;
-} Flags0;
-
-typedef struct {
     u8 pad[4];
     u8 *tbl;
     u8 pad8[0x28 - 8];
@@ -26,7 +20,6 @@ typedef struct {
 } Game;
 
 extern Game *data_0203673c;
-extern u8 data_ov109_020e9f40;
 extern Gaia *data_ov109_020ea320;
 
 s32 DeleteSecchiIconGaiaKazuKazu(void);

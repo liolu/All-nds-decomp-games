@@ -1,12 +1,6 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 typedef struct {
-    u8 pad[0xc];
-    s32 f;
-    u8 pad2[1];
-    u8 fl;
-} O;
-typedef struct {
     void *first;
     u8 pad[60];
 } E;

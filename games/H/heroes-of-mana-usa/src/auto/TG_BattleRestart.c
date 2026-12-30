@@ -15,7 +15,6 @@ M2C_UNK PutHaibokuJouken();                      /* extern */
 M2C_UNK PutSyouriJouken();                      /* extern */
 M2C_UNK delete_SyouriHaibokuJouken();                      /* extern */
 M2C_UNK SetBright3DScreen(M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-extern M2C_UNK data_ov003_020ad254;
 
 void TG_BattleRestart(void *arg0, void *arg1, s32 arg4) {
     s32 temp_r4;

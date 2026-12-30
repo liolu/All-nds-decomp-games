@@ -5,8 +5,6 @@ extern unsigned int *OS_AllocFromHeap(int, int, int);
 extern void OS_Terminate(void);
 extern void FS_ReadFile(void *, unsigned int *, int);
 extern unsigned int *changePosNoForOverSea(int, int *, int *);
-extern int __PROFILE_ENTRY;
-extern int data_ov000_020508cc;
 extern int data_02036744;
 
 unsigned int CountFileKazu(int arg16, unsigned int *p, ...) {

@@ -3,7 +3,6 @@
 
 M2C_UNK MesFrameChrLoad(s32);                   /* extern */
 M2C_UNK putOneSomeFrame(s32, s32, M2C_UNK, s32, s32); /* extern */
-extern M2C_UNK data_ov000_0204d010;
 extern s32 data_ov000_0204d470;
 
 void MessageFramePut(void *arg0, void *arg1, s32 arg5) {

@@ -47,11 +47,6 @@ typedef struct {
 } GageWork;
 
 typedef struct {
-    s32 x;
-    s32 y;
-} GagePos;
-
-typedef struct {
     u8 unk_00[0x5d];
     u8 unk_5d;
     u8 unk_5e[2];

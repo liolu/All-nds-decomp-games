@@ -5,33 +5,14 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef signed long long s64 __attribute__((aligned(4)));
 typedef unsigned long long u64 __attribute__((aligned(4)));
-typedef signed int s32;
 typedef struct {
     u32 a, b, c, d;
     u64 total;
     u8 buffer[64];
 } MD5Context;
-typedef struct {
-    u32 h[5];
-    u32 totalLo;
-    u32 totalHi;
-    s32 blockLen;
-    u8 block[64];
-    u32 reserved[2];
-} SHA1Context;
-typedef void (*SHA1Compress)(SHA1Context *ctx, const void *data, u32 len);
-extern u32 data_0213c0c8[64];
-extern u32 data_0213c008[48];
 extern u8 data_02037938[1];
-extern SHA1Compress data_0213c1c8;
-extern void MIi_CpuClear32(u32 data, void *dest, u32 size);
 extern void MI_CpuFill8(void *dest, u32 data, u32 size);
 extern void MI_CpuCopy8(const void *src, void *dest, u32 size);
-extern void DGT_Hash2Reset(SHA1Context *ctx);
-extern void DGT_Hash2SetSource(SHA1Context *ctx, const void *data, u32 len);
-extern void DGT_Hash2GetDigest(SHA1Context *ctx, u8 *hash, ...);
-extern void DGT_Hash2CalcHmac(u8 *out, const u8 *data, u32 dataLen, const u8 *key, s32 keyLen);
-extern void DGT_Hash1Reset(MD5Context *ctx);
 extern void DGT_Hash1SetSource(MD5Context *ctx, const void *data, u32 len);
 extern void DGT_Hash1GetDigest_R(u8 *out, MD5Context *ctx);
 extern void DGT_Hash1ProcessBlock(MD5Context *ctx);
@@ -60,26 +41,5 @@ void DGT_Hash1GetDigest_R(u8 *out, MD5Context *ctx) {
     MI_CpuCopy8(ctx, out, 16);
     MI_CpuClear8(ctx, 88);
 }
-static inline u32 RotL(u32 x, int n) {
-    return (x << n) | (x >> (32 - n));
-}
-static inline u32 FF(u32 a, u32 b, u32 c, u32 d, u32 x, u32 t, int s) {
-    a = a + ((b & c) | (~b & d)) + x + t;
-    return b + RotL(a, s);
-}
-static inline u32 GG(u32 a, u32 b, u32 c, u32 d, u32 x, u32 t, int s) {
-    a = a + ((b & d) | (c & ~d)) + x + t;
-    return b + RotL(a, s);
-}
-static inline u32 HH(u32 a, u32 b, u32 c, u32 d, u32 x, u32 t, int s) {
-    a = a + (b ^ c ^ d) + x + t;
-    return b + RotL(a, s);
-}
-static inline u32 II(u32 a, u32 b, u32 c, u32 d, u32 x, u32 t, int s) {
-    a = a + (c ^ (b | ~d)) + x + t;
-    return b + RotL(a, s);
-}
 void DGT_Hash1ProcessBlock(MD5Context *ctx);
 extern u8 data_02037938[1];
-extern u32 data_0213c008[48];
-extern u32 data_0213c0c8[64];

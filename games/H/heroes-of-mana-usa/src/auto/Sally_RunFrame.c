@@ -8,10 +8,6 @@ typedef struct {
     u32 b1 : 14;
 } D;
 typedef struct {
-    u16 p : 15;
-    u16 on : 1;
-} R;
-typedef struct {
     u8 pad[0x10];
     u32 f : 1;
     u32 f1 : 31;

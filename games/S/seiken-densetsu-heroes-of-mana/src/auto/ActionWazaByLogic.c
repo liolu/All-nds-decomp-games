@@ -26,30 +26,6 @@ typedef struct {
     u32 f23 : 1;
     u32 p3 : 7;
     u32 b31 : 1;
-    u8 pad4[0x2e - 4];
-    s16 w2e;
-    u8 pad1[0x3a - 0x30];
-    s8 b3a;
-    u8 pad2;
-    s32 w3c;
-    u8 pad3[0x22 - 0x20 + 0x20 - 0x20];
-} Dummy;
-
-typedef struct {
-    u32 w0;
-    u8 pad[0x1e];
-} Unused;
-
-typedef struct {
-    u32 act : 1;
-    u32 p0 : 7;
-    u32 dir : 3;
-    u32 p1 : 3;
-    u32 id : 8;
-    u32 p2 : 1;
-    u32 f23 : 1;
-    u32 p3 : 7;
-    u32 b31 : 1;
     u8 pad4[0x1e];
     u16 w22;
     u8 pad5[0x2e - 0x24];

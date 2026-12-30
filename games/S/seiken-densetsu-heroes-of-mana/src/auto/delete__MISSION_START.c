@@ -6,7 +6,6 @@ void *SearchComObjByComno(void *, s32);             /* extern */
 M2C_UNK Delete_MissionStartCompleteWinLose();                      /* extern */
 M2C_UNK MoveOut_MissionStartAndComplete(s32);                   /* extern */
 extern void *data_ov000_0204d468;
-extern M2C_UNK data_ov003_020a8a08;
 
 void delete__MISSION_START(M2C_UNK arg0, s32 arg5) {
     void *temp_r0;

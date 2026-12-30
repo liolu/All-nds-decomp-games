@@ -1,11 +1,6 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-typedef struct P {
-    s32 pad0[3];
-    s32 pad1;
-    s32 pad2;
-} P;
 typedef struct Q {
     u8 pad[0xC];
     s32 c;

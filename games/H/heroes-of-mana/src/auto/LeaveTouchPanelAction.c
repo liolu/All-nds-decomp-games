@@ -30,15 +30,12 @@ M2C_UNK SetCameraObject();           /* extern */
 M2C_UNK SetHataXYfor3D();                           /* extern */
 M2C_UNK SetTrsObjCommand(); /* extern */
 M2C_UNK SetUseWaza();           /* extern */
-M2C_UNK __PROFILE_ENTRY();                 /* extern */
-M2C_UNK __PROFILE_EXIT();                    /* extern */
 M2C_UNK changeOcc();    /* extern */
 M2C_UNK objSetDistanceForOrderForSelObj();  /* extern */
 M2C_UNK setHataPat3D();                /* extern */
 extern void *data_0203673c;
 extern void *data_ov000_02051548;
 extern void *data_ov000_0205154c;
-extern M2C_UNK data_ov003_020aaecc;
 typedef struct {
     u8 p[0x110];
 } Obj110;

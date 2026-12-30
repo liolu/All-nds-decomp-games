@@ -3,7 +3,6 @@
 
 s32 GetNowUnitKazu(s32);                       /* extern */
 extern void *data_02038538;
-extern M2C_UNK data_ov109_020e4f0c;
 extern s32 *data_ov109_020e54c0;
 
 s32 checkMakeUnitKazu(void) {

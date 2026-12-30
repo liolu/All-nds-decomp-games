@@ -11,15 +11,8 @@ typedef struct decimal {
         unsigned char unused;
     } sig;
 } decimal;
-typedef struct decform {
-    char style;
-    char unused;
-    short digits;
-} decform;
-void __num2dec(const decform *f, double x, decimal *d);
 double __dec2num(const decimal *d);
 extern const unsigned short __ctype_mapC[128];
-extern const unsigned char __lower_mapC[128];
 extern const unsigned char __upper_mapC[128];
 static inline int isalpha(int c) {
     return ((c < 0) || (c >= 128)) ? 0 : (int) (__ctype_mapC[c] & 0x001);
@@ -30,174 +23,21 @@ static inline int isdigit(int c) {
 static inline int isspace(int c) {
     return ((c < 0) || (c >= 128)) ? 0 : (int) (__ctype_mapC[c] & 0x100);
 }
-static inline int isupper(int c) {
-    return ((c < 0) || (c >= 128)) ? 0 : (int) (__ctype_mapC[c] & 0x200);
-}
 static inline int isxdigit(int c) {
     return ((c < 0) || (c >= 128)) ? 0 : (int) (__ctype_mapC[c] & 0x400);
 }
 static inline int toupper(int c) {
     return ((c < 0) || (c >= 128)) ? c : (int) (__upper_mapC[c]);
 }
-extern int errno;
-double __ieee754_acos(double);
-double __ieee754_fmod(double, double);
-double __ieee754_log(double);
-double __ieee754_log10(double);
-double __ieee754_pow(double, double);
-double __ieee754_sqrt(double);
-double __ieee754_atan2(double, double);
-double __ieee754_asin(double);
-double __ieee754_exp(double);
-int __ieee754_rem_pio2(double, double *);
-double __kernel_sin(double, double, int);
-double __kernel_cos(double, double);
-double __kernel_tan(double, double, int);
 double nan(const char *arg);
-double atan(double x);
-double ceil(double x);
-double copysign(double x, double y);
-double cos(double x);
-double floor(double x);
-double frexp(double x, int *eptr);
-double ldexp(double value, int exp);
-double modf(double x, double *iptr);
-double sin(double x);
-double tan(double x);
-double acos(double x);
-double asin(double x);
-double atan2(double y, double x);
-double fmod(double x, double y);
-double pow(double x, double y);
-double sqrt(double x);
-double log(double x);
-float log10f(float x);
-float sin__Ff(float x);
-float cos__Ff(float x);
-double scalbn(double x, int n);
-double fabs__Fd(double x);
-float fabsf__Ff(float x);
-extern int __float_nan[];
 extern int __float_huge[];
 extern int __double_huge[];
-int __fpclassifyd(double x);
-int __signbitd(double x);
-double fabs(double x);
 double nan(const char *x);
-double sqrt(double __x);
-static inline long double fabsl(long double x) {
-    return (long double) fabs((double) x);
-}
-typedef signed long intptr_t;
-typedef unsigned long uintptr_t;
-typedef intptr_t ptrdiff_t;
-typedef unsigned int size_t;
-typedef unsigned short wchar_t;
-typedef unsigned long __file_handle;
-typedef unsigned long fpos_t;
-typedef struct _FILE _FILE, *P_FILE;
-enum __file_kinds {
-    __closed_file,
-    __disk_file,
-    __console_file,
-    __unavailable_file
-};
-enum __open_modes {
-    __must_exist,
-    __create_if_necessary,
-    __create_or_truncate
-};
-enum __file_orientation {
-    __unoriented,
-    __char_oriented,
-    __wide_oriented
-};
-enum __io_modes {
-    __read       = 1,
-    __write      = 2,
-    __read_write = 3,
-    __append     = 4
-};
-typedef struct __file_modes {
-    unsigned int open_mode : 2;
-    unsigned int io_mode : 3;
-    unsigned int buffer_mode : 2;
-    unsigned int file_kind : 3;
-    unsigned int file_orientation : 2;
-    unsigned int binary_io : 1;
-} __file_modes;
-enum __io_states {
-    __neutral,
-    __writing,
-    __reading,
-    __rereading
-};
-typedef struct __file_state {
-    unsigned int io_state : 3;
-    unsigned int free_buffer : 1;
-    unsigned char eof;
-    unsigned char error;
-} __file_state;
-typedef void *__ref_con;
-typedef void (*__idle_proc)(void);
-typedef int (*__pos_proc)(unsigned int file, unsigned int *position, int mode, void *ref);
-typedef int (*__io_proc)(__file_handle handle, unsigned char *buffer, int *count, void *ref);
-typedef int (*__close_proc)(unsigned int file);
-struct _FILE {
-    __file_handle handle;
-    __file_modes mode;
-    __file_state state;
-    unsigned char char_buffer;
-    unsigned char char_buffer_overflow;
-    unsigned char ungetc_buffer[2];
-    wchar_t ungetwc_buffer[2];
-    unsigned int position;
-    unsigned char *buffer;
-    unsigned int buffer_size;
-    unsigned char *buffer_ptr;
-    unsigned int buffer_len;
-    unsigned int buffer_alignment;
-    unsigned int saved_buffer_len;
-    unsigned int buffer_pos;
-    __pos_proc position_proc;
-    __io_proc read_proc;
-    __io_proc write_proc;
-    __close_proc close_proc;
-    __ref_con ref_con;
-};
-typedef struct _FILE FILE;
-extern FILE __files[];
-int fwide(FILE *stream, int mode);
 enum __ReadProcActions {
     __GetAChar,
     __UngetAChar,
     __TestForError
 };
-enum __WReadProcActions {
-    __GetAwChar,
-    __UngetAwChar,
-    __TestForwcsError
-};
-typedef struct {
-    char *CharStr;
-    size_t MaxCharCount;
-    size_t CharsWritten;
-} __OutStrCtrl;
-typedef struct {
-    char *NextChar;
-    int NullCharDetected;
-} __InStrCtrl;
-typedef struct {
-    wchar_t *wCharStr;
-    size_t MaxCharCount;
-    size_t CharsWritten;
-} __wOutStrCtrl;
-typedef struct {
-    wchar_t *wNextChar;
-    int wNullCharDetected;
-} __wInStrCtrl;
-size_t __fwrite(const void *pPtr, size_t memb_size, size_t num_memb, FILE *file);
-int __StringRead(void *, int, int);
 long double __strtold(int max_width, int (*ReadProc)(void *, int, int), void *ReadProcArg, int *chars_scanned, int *overflow);
 enum scan_states {
     start              = 0x0001,

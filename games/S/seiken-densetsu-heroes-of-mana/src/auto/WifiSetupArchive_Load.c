@@ -11,12 +11,6 @@ typedef struct {
     u8 rest[0x48 - 0x28];
 } File;
 
-typedef struct {
-    u8 pad0[0x4];
-    u8 pad1[0x80];
-    u8 arc[1];
-} Dummy;
-
 extern u8 *WifiSetupHeap_Alloc(s32, s32);
 extern void FS_InitFile(File *);
 extern s32 FS_OpenFile(File *, void *);

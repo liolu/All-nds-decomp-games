@@ -3,7 +3,6 @@
 
 s32 Get_aONEOBJadrsByCharno(s32);                       /* extern */
 s32 checkCanSeeUnitByUser();                          /* extern */
-extern M2C_UNK data_ov003_020a8528;
 
 s32 checkCanSeeUnit(s32 arg0) {
     s32 var_r0;

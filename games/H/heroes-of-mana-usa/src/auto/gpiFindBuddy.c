@@ -1,4 +1,3 @@
-typedef unsigned char u8;
 typedef int s32;
 extern void gpiProfileMap(s32, void *, s32 *);
 extern void gpiCheckForBuddy(void);

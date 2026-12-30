@@ -7,7 +7,6 @@ M2C_UNK WifiSetupApp_SetStateFunc(M2C_UNK *);             /* extern */
 void *WifiSetupTransfer_GetChildUser();                        /* extern */
 M2C_UNK WifiSetupTransfer_SetCallback(M2C_UNK *);             /* extern */
 M2C_UNK WifiSetupTransferConfirm_LoadGraphics();                      /* extern */
-M2C_UNK WifiSetupDialog_Open(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
 M2C_UNK WifiSetupFont_MarkDirty(s32);                   /* extern */
 M2C_UNK DWCi_FNTlDraw(s32, u16, u16, s32, s32, s32, s32, M2C_UNK *); /* extern */
 s32 DWCi_FNTlFormBgEx(M2C_UNK, M2C_UNK);          /* extern */

@@ -22,7 +22,6 @@ void Routine_SetEvPosFadeIn(void);
 void StockDataForRetry(void);
 void EventDurringTitle(s32);
 void InitializeSiteOfAreaMap(void);
-void Scenario89_SetupBattle(void);
 void SG_setParty(void);
 void SetUpSallyForCharNo(s32, s32);
 void SelectCarisumaChar(void);
@@ -31,75 +30,26 @@ void PutAreaMapUP_LCD(void);
 s32 GetUnitStatus(s32);
 void MessagePut(s32);
 void WaitSyncMessageEnd(void);
-s32 CountEnemyUnit(void);
-void PutBtlResultForFreeWithoutSave(void);
 void Routine_FadeInAll(void);
 void SetPlanTimer(s32);
 void MoveOnPlanTimer(void);
 void MTG_BattleStart(s32, s32);
 void GetHpOrResourceAndMax(s32, s32 *, s32 *);
 s32 GetPlanTimer(void);
-void Scenario89_GameOverUnit1Lost(void);
-void Scenario89_GameOverUnit11Lost(void);
 void OS_SleepThread(s32);
 void MTG_StartEvent(void);
 void RecoverHpOrResourceByPer(s32, s32);
 void MTG_EndEvent(void);
-void MTG_FreeBattleEnd1(void);
 void Routine_FadeOutAllByCount(s32);
-void MTG_FreeBattleEnd2(s32);
 void SiteSwitching(s32);
 void Routine_CameraFree(void);
 void cameraTargetIconON(void);
 void HpBar_Status_IconON(void);
 void EndScriptRoutine(void);
 
-typedef struct {
-    s32 w[10];
-} Copy10;
-void InitializeKuniAndUnit(void);
 void CameraMove(s32, s32, s32, s32, s32, s32, s32);
-void PutOnOffTimer(s32);
-void SetGameTimeMax(s32);
-s32 checkRectPosCamp(s32, s32, s32, s32, s32);
-void Routine_ShakeScreen(s32, s32);
 void TG_setObjDirection_withRelay(s32, s32);
-void SetUpCarisumaSally(void);
-void MTG_CarisumaPosArrange(void *, void *);
-s32 GetClearTimer(void);
-s32 MTG_Check_Live_No(s32, s32);
-void GetXZOfUnit(s32, s32 *, s32 *);
-void Routine_SoundEffect(s32);
-void Routine_ScreenRGB_ON(void);
-void Routine_ScreenRGB_OFF(void);
-void Routine_ScreenRGB_rgb(s32, s32, s32, s32);
-void Routine_ScreenRGB_alpha(s32, s32, s32);
-s32 GetDireOfUnit(s32);
-void MTG_FreeBattleEnd1(void);
-void StopMovingGame(void);
-void Routine_FadeInAllWithMoveByCount(s32);
-void Routine_FadeOutAllWithMoveByCount(s32);
 void WaitSyncUnit(s32);
-void MTG_BecomeDarkScreen(void);
-void MTG_ReturnDarkScreen(void);
-void Routine_MessageRect(s32, s32, s32, s32);
-typedef struct {
-    s32 w[7];
-} Copy7;
-typedef struct {
-    u32 pad : 14;
-    u32 val : 14;
-    u32 rest : 4;
-} Val14;
-typedef struct {
-    u8 pad[0x210];
-    Val14 v;
-    u8 tail[0x2D0 - 0x214];
-} UEnt;
-typedef struct {
-    u8 pad[0x28];
-    UEnt *ents;
-} UTab;
 typedef struct {
     u8 pad0[0x14];
     u32 g0 : 8;
@@ -138,32 +88,17 @@ typedef struct {
 extern SceneWork *data_ov000_02051548;
 typedef struct {
     s32 w[10];
-} Copy10x;
-typedef struct {
-    s32 a;
-    s32 b;
-} Pair;
-typedef struct {
-    s32 w[10];
 } W10;
 void Routine_WorldMap2(s32);
 void SetTitleNameNo(s32);
 void TG_eventTitle(s32);
 void StartPictureEvent(s32);
-void InitResultData(void);
 void CameraMove(s32, s32, s32, s32, s32, s32, s32);
 void MTG_SaveParaReset(void);
-s32 GetMapSitePer(void);
 void SG_judgeAdvantage(s32);
 void MTG_StartLastEvent(s32);
-void Routine_BGMvolChange(s32, s32);
-void Routine_StopSoundEffect(s32, s32);
-void SetAikyoEffectWithXYZ(s32, s32, s32, s32, s32, s32, s32);
-void WaitSyncAikyoEffect(s32, s32);
-void TG_BattleRestart(s32, s32);
 void WaitSyncCamera(void);
 void Routine_SaveGo(void);
-void TG_setElementsBeforeWorldmap(s32);
 void TG_partyLookObj(s32);
 void TG_setPartyDirection_withRelay(s32);
 s32 GetHpOrResource(s32);

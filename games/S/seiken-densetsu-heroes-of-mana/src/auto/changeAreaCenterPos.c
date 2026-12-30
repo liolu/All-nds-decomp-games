@@ -7,7 +7,6 @@ M2C_UNK SetCheckMtx();                      /* extern */
 M2C_UNK CutAndMakePolygonType(M2C_UNK);               /* extern */
 M2C_UNK SetCameraPoint();                      /* extern */
 extern void *data_ov000_0204d468;
-extern M2C_UNK data_ov003_020a6da4;
 
 void changeAreaCenterPos(void *arg0, void *arg1) {
     s16 temp_r3;

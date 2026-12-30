@@ -3,7 +3,6 @@
 
 M2C_UNK putAllMap_ObjectSub(s32);                   /* extern */
 extern void *data_ov000_0204d468;
-extern M2C_UNK data_ov003_020a5768;
 
 void putAllMap_Object(void) {
     putAllMap_ObjectSub(M2C_FIELD(data_ov000_0204d468, s32 *, 0x2F0));

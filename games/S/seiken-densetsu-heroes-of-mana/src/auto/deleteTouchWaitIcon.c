@@ -4,7 +4,6 @@
 M2C_UNK deleteComObjByComno(void *, s32);           /* extern */
 M2C_UNK deleteTouchWaitIconInShip(u32);                   /* extern */
 extern void *data_ov000_0204d468;
-extern M2C_UNK data_ov003_020a6fe4;
 
 void deleteTouchWaitIcon(void) {
     u32 temp_r0;

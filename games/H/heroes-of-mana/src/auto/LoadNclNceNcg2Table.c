@@ -27,12 +27,6 @@ typedef struct {
     u16 h602;
 } Ent;
 
-typedef struct {
-    u8 pad[0x600];
-    u16 pad600;
-    u16 h602;
-} Ho;
-
 extern Gs *data_ov000_02051548;
 extern u8 *data_ov000_0205154c;
 void *OS_AllocFromHeap(s32, s32, s32);

@@ -4,7 +4,6 @@
 void *covertVCtoPlane1bit(s32);                     /* extern */
 s32 compressPlane(void *, M2C_UNK, M2C_UNK *); /* extern */
 extern void *data_ov000_02051548;
-extern M2C_UNK data_ov003_020aa294;
 
 void SiteStockMaskMap(void) {
     M2C_UNK sp0;

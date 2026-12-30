@@ -2,7 +2,6 @@
 #include "m2c.h"
 
 extern void *data_ov000_0204d46c;
-extern M2C_UNK data_ov003_020a38c8;
 
 s32 GetRnd(void) {
     u32 temp_r3;

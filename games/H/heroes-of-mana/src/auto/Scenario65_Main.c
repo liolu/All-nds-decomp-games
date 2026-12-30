@@ -33,8 +33,6 @@ void Routine_FadeInAll(void);
 void KuniNameSet(s32, s32);
 void MTG_BattleStart(s32, s32);
 s32 GetUnitStatus(s32);
-s32 GetClearTimer(void);
-s32 checkRectPosUnit(s32, s32, s32, s32, s32);
 void MTG_StartEvent(void);
 void MTG_BecomeDarkScreen(void);
 void Routine_MessageRect(s32, s32, s32, s32);

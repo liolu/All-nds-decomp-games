@@ -2,7 +2,6 @@
 #include "m2c.h"
 
 u32 SetCarisumaMap(s8, s8, s32, M2C_UNK, u32); /* extern */
-extern M2C_UNK data_ov003_020a8db4;
 extern M2C_UNK data_ov003_020b0cf0;
 
 s32 SetCarisumaMapAllObj(s32 argA) {

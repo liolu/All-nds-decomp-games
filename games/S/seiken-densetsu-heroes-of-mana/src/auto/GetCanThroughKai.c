@@ -9,7 +9,6 @@ typedef struct G {
     u8 *t;
 } G;
 extern G *data_ov000_0204d468;
-extern u8 data_ov003_020a7dd4;
 s32 _s32_div_f(s32, s32);
 
 s32 GetCanThroughKai(s32 x, s32 y, s32 mask, s32 sx, s32 sy) {

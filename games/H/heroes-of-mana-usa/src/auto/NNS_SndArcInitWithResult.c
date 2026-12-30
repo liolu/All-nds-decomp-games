@@ -12,10 +12,6 @@ typedef struct {
     s32 f88;
     s32 f8c;
 } O;
-typedef struct {
-    s32 a;
-    s32 b;
-} P;
 extern void *sCurrent;
 s32 FS_ConvertPathToFileID(void *p, s32 path);
 void FS_InitFile(void *p);

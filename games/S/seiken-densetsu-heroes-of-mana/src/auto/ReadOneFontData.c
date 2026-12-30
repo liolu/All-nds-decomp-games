@@ -6,7 +6,6 @@ s32 OS_AllocFromHeap(M2C_UNK, M2C_UNK, M2C_UNK);       /* extern */
 M2C_UNK OS_Terminate();                            /* extern */
 s32 FS_ReadFile(M2C_UNK *, s32, M2C_UNK);         /* extern */
 extern M2C_UNK data_02038540;
-extern M2C_UNK data_ov000_0204d310;
 
 s32 ReadOneFontData(void *arg0, void *arg1, s32 arg5) {
     s32 temp_r4;

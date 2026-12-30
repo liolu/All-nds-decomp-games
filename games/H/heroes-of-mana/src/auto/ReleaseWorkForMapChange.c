@@ -17,7 +17,6 @@ M2C_UNK DeleteNoAnimeObj();                      /* extern */
 M2C_UNK ModelWorkReleaseAll();                      /* extern */
 M2C_UNK ReleaseKaoGraCommon();                      /* extern */
 extern void *data_ov000_02051548;
-extern M2C_UNK data_ov003_020aa134;
 
 void ReleaseWorkForMapChange(void) {
     if (M2C_FIELD(data_ov000_02051548, s32 *, 0x784) != 0) {

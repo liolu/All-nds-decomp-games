@@ -19,7 +19,6 @@ typedef struct S {
 
 S *DWCi_GetMatchWork(void);
 u64 OS_GetTick(void);
-u64 _ll_udiv(u64, u64);
 s32 DWCi_SendCloseMessage(void *, s32);
 s32 DWCi_CloseShutdownClientSC(u32);
 void DWCi_RestartMatching(s32);

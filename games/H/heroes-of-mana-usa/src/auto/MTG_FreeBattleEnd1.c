@@ -17,7 +17,6 @@ M2C_UNK SetResultMapReferenceRate();                      /* extern */
 M2C_UNK Put__MISSION_COMPLETE();                      /* extern */
 M2C_UNK delete__MISSION_COMPLETE();                      /* extern */
 M2C_UNK MTG_BGM_FadeOutAndChange(M2C_UNK);               /* extern */
-extern M2C_UNK data_ov003_020ad480;
 
 void MTG_FreeBattleEnd1(M2C_UNK arg0) {
     StopMovingGame(arg0);

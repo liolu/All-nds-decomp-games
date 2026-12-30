@@ -77,16 +77,6 @@ typedef struct {
 } D1;
 
 typedef struct {
-    u8 x[3];
-    u8 y[3];
-} Tail;
-
-typedef struct {
-    u8 pad[0x50];
-    s16 sy;
-} D2;
-
-typedef struct {
     u32 t : 3;
     u32 r : 29;
     u32 w4;
@@ -122,11 +112,6 @@ extern G data_ov112_020e7668;
 extern D1 data_ov112_020e7afc;
 extern Sys *data_02038538;
 extern void *data_ov112_020e9ea4;
-
-static inline void CopyVram(s32 from, s32 to) {
-    data_ov112_020e7668.w8 = to;
-    MIi_CpuCopy32((void *) (0x6800000 + 0x8000 + from * 32), (void *) (0x6400000 + from * 32), (to - from) * 32);
-}
 
 void Sally_RebuildItemList(s32 arg) {
     s32 i;

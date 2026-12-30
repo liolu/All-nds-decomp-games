@@ -1,10 +1,5 @@
 /* compiler: 2.0/sp1p5 -profile */
 typedef unsigned int u32;
-typedef struct Ent {
-    int pad[15];
-    int p3c;
-    int pad2[4];
-} Ent;
 typedef struct G {
     int a0;
     u32 lo : 19;

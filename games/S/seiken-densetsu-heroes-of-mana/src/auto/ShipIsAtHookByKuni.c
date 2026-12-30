@@ -3,7 +3,6 @@
 
 void *GetShipAooSt(s32);                     /* extern */
 s32 GetHookObjNo(u32, u32);                  /* extern */
-extern M2C_UNK data_ov003_020a4d60;
 
 s32 ShipIsAtHookByKuni(M2C_UNK arg0) {
     s32 var_r0;

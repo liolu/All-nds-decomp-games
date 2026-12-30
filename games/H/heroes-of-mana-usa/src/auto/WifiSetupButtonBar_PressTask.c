@@ -11,10 +11,6 @@ typedef struct {
 } G;
 
 typedef struct {
-    s32 v;
-} W;
-
-typedef struct {
     u16 a;
     u16 b;
 } Pr;

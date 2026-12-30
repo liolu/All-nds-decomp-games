@@ -8,7 +8,6 @@ typedef struct {
 
 extern G *data_02038538;
 extern u32 data_ov117_020ebfc0[];
-extern u8 data_ov117_020ecfc0[];
 extern u32 data_ov117_020ed4c0[];
 
 void OS_FreeToHeap(s32, s32, u32);

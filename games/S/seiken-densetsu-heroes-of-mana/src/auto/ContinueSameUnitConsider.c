@@ -2,7 +2,6 @@
 #include "m2c.h"
 
 u32 ReOrderOrderUnit(M2C_UNK *);                 /* extern */
-extern M2C_UNK data_ov003_020a8294;
 extern M2C_UNK data_ov003_020acb90;
 
 s32 ContinueSameUnitConsider(s32 arg4) {

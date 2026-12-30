@@ -4,7 +4,6 @@
 s32 OS_AllocFromHeap(M2C_UNK, M2C_UNK, M2C_UNK);       /* extern */
 M2C_UNK SetExtObjPaletteData(s32, s32, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK UpDownColor(s32, s32, s32, M2C_UNK); /* extern */
-extern M2C_UNK data_ov109_020e51c8;
 extern void *data_ov109_020e54c0;
 
 void UpDownColorUnitList(void) {

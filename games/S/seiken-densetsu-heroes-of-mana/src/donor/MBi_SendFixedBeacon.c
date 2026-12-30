@@ -32,12 +32,6 @@ typedef struct {
     unsigned char fragmentMaxNum;
     unsigned char beaconNo;
 } MbSendStatus;
-extern void *sSendVolatCallback;
-extern void *sSendVolatCallbackTiming;
-extern void *mbrsp;
-extern void *brecvBuffp;
-extern void (*sLockFunc)(void);
-extern void (*sUnlockFunc)(void);
 extern MbSendStatus data_0203d8d0;
 extern MbBeacon data_0203d900 __attribute__((aligned(32)));
 extern void MIi_CpuClear16(unsigned short data, void *destp, unsigned long size);

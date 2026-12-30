@@ -2,7 +2,6 @@
 #include "m2c.h"
 
 s32 GetConditionShisetu(s32);                       /* extern */
-extern M2C_UNK data_ov003_020a8bac;
 
 s32 checkMakeEndShisetu(s32 arg0) {
     M2C_UNK var_r0;

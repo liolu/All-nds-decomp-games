@@ -3,7 +3,6 @@
 
 extern void *data_02038538;
 extern void *data_ov000_0204d468;
-extern M2C_UNK data_ov003_020a8834;
 
 void InitResultData(s32 arg4) {
     s32 *temp_ip;

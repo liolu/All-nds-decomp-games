@@ -4,7 +4,6 @@
 M2C_UNK deleteComObj(void *);                /* extern */
 M2C_UNK deleteComObjByComno(s32, s32);              /* extern */
 extern void *data_ov000_02051548;
-extern M2C_UNK data_ov003_020ac8e0;
 extern s32 data_ov109_020ea340;
 
 void DeleteTutorialIcon(void) {

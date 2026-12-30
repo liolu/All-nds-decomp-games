@@ -6,23 +6,9 @@ typedef struct {
     u16 h4;
     u16 pad;
 } Ent;
-typedef struct {
-    s32 f0;
-    s32 f4;
-    s32 f8;
-    u8 pc[0xa04];
-    s32 a10;
-    u8 pa14[0x2c];
-    s32 a40;
-    s32 a44;
-    u32 a48;
-} Gm;
-extern Gm data_ov121_020f6d60;
 extern void Wireless_ClearOamBuffer(void);
 extern void Wireless_DrawSprite(s32, s32, s32, s32);
-extern s32 Wireless_IsButtonHighlighted(s32);
 extern void Wireless_PushOamEntry(s32, s32, s32, s32, s32, s32, s32, s32);
-extern void Wireless_UploadMainOam(s32, s32);
 
 static inline void GetPos(const Ent *oam, u32 *x, u32 *y) {
     *x = (oam->w0 & 0x01ff0000) >> 16;
@@ -41,9 +27,6 @@ static inline s32 GetShape(const Ent *oam) {
 }
 static inline s32 GetCharName(const Ent *oam) {
     return oam->h4 & 0x03ff;
-}
-static inline s32 GetCParam(const Ent *oam) {
-    return (oam->h4 & 0xf000) >> 12;
 }
 typedef struct {
     u32 lo : 16;

@@ -1,7 +1,6 @@
 /* compiler: 1.2/sp3 */
 typedef unsigned long long u64;
 typedef unsigned int u32;
-typedef unsigned char u8;
 typedef struct {
     u64 s;
     u64 m;

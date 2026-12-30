@@ -38,7 +38,6 @@ M2C_UNK ReleaseTrsCommand();
 M2C_UNK ReleaseObjTrsDataOneWork();
 M2C_UNK ReleaseWmWorks();
 M2C_UNK deleteComObj(void *);
-extern M2C_UNK data_ov000_0204c62c;
 extern AnaWork *data_ov000_0204d468;
 void release_AnaGlobalWork(void) {
     u32 temp_r0;

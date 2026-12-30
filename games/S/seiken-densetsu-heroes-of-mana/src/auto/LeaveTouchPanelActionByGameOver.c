@@ -2,7 +2,6 @@
 #include "m2c.h"
 
 extern void *data_ov000_0204d468;
-extern M2C_UNK data_ov003_020a6d3c;
 
 s32 LeaveTouchPanelActionByGameOver(void) {
     M2C_UNK var_r0;

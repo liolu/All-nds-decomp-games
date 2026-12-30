@@ -5,7 +5,6 @@ M2C_UNK OS_Terminate();                            /* extern */
 M2C_UNK WH_ChangeSysState(M2C_UNK);               /* extern */
 u16 SelectChannel(u16);                       /* extern */
 extern M2C_UNK data_ov003_020ae914;
-extern M2C_UNK data_ov003_020ae92c;
 extern M2C_UNK data_ov003_020b6440;
 
 s32 WH_GetMeasureChannel(void) {

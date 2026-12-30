@@ -3,50 +3,7 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned long u32;
-typedef unsigned long long u64;
-typedef signed char s8;
-typedef short s16;
-typedef signed long s32;
-typedef long long s64;
-typedef volatile u8 vu8;
-typedef volatile u16 vu16;
-typedef volatile u32 vu32;
-typedef volatile u64 vu64;
-typedef volatile s8 vs8;
-typedef volatile s16 vs16;
-typedef volatile s32 vs32;
-typedef volatile s64 vs64;
-typedef float f32;
 typedef int BOOL;
-typedef volatile u8 REGType8v;
-typedef volatile u16 REGType16v;
-typedef volatile u32 REGType32v;
-typedef int OSIntrMode;
-typedef u64 OSTick;
-typedef struct OSBirthday {
-    u8 month;
-    u8 day;
-} OSBirthday;
-typedef struct OSOwnerInfo {
-    u8 language;
-    u8 favoriteColor;
-    OSBirthday birthday;
-    u16 nickName[10 + 1];
-    u16 nickNameLength;
-    u16 comment[26 + 1];
-    u16 commentLength;
-} OSOwnerInfo;
-enum {
-    HW_ITCM      = 0x01ff8000,
-    HW_ITCM_SIZE = 0x8000,
-    HW_DTCM_SIZE = 0x4000
-};
-typedef void *OSMessage;
-typedef enum {
-    FS_SEEK_SET,
-    FS_SEEK_CUR,
-    FS_SEEK_END
-} FSSeekFileMode;
 typedef enum {
     FS_COMMAND_ASYNC_BEGIN = 0,
     FS_COMMAND_READFILE    = FS_COMMAND_ASYNC_BEGIN,
@@ -93,15 +50,6 @@ typedef struct OSThreadQueue {
     struct OSThread *head;
     struct OSThread *tail;
 } OSThreadQueue;
-typedef struct FSArchiveFAT {
-    u32 top;
-    u32 bottom;
-} FSArchiveFAT;
-typedef struct FSArchiveFNT {
-    u32 start;
-    u16 index;
-    u16 parent;
-} FSArchiveFNT;
 typedef struct FSArchive {
     union {
         char ptr[3 + 1];
@@ -220,10 +168,6 @@ typedef struct FSFile {
         FSCloseFileInfo closefile;
     } arg;
 } FSFile;
-extern OSIntrMode OS_DisableInterrupts(void);
-extern OSIntrMode OS_RestoreInterrupts(OSIntrMode state);
-extern void OS_SleepThread(OSThreadQueue *queue);
-extern void OS_WakeupThread(OSThreadQueue *queue);
 typedef struct {
     u32 offset;
     u32 length;
@@ -251,95 +195,6 @@ extern FSResult FSi_ReadDummyCallback(FSArchive *p_arc, void *dst, u32 src, u32 
 
 /* func_0200afb8 from https://github.com/Yokimitsuro/khdays-decomp libs/nitro/fs/calls/func_0200afb8.c (license: CC0-1.0),
  * reused by tools/donor_match.py */
-static inline BOOL FS_IsBusy(volatile const FSFile *p_file) {
-    return (p_file->stat & 0x00000001) ? 1 : 0;
-}
-
-static inline BOOL FS_IsCanceling(volatile const FSFile *p_file) {
-    return (p_file->stat & 0x00000002) ? 1 : 0;
-}
-
-static inline BOOL FS_IsSucceeded(volatile const FSFile *p_file) {
-    return (p_file->error == FS_RESULT_SUCCESS) ? 1 : 0;
-}
-
-static inline BOOL FS_IsFile(volatile const FSFile *p_file) {
-    return (p_file->stat & 0x00000010) ? 1 : 0;
-}
-
-static inline BOOL FS_IsDir(volatile const FSFile *p_file) {
-    return (p_file->stat & 0x00000020) ? 1 : 0;
-}
-
-static inline BOOL FS_IsFileSyncMode(const volatile FSFile *p) {
-    return (p->stat & 0x00000004) ? 1 : 0;
-}
-
-static inline BOOL FS_IsArchiveLoaded(volatile const FSArchive *p_arc) {
-    return (p_arc->flag & 0x00000002) ? 1 : 0;
-}
-
-static inline BOOL FS_IsArchiveTableLoaded(volatile const FSArchive *p_arc) {
-    return (p_arc->flag & 0x00000004) ? 1 : 0;
-}
-
-static inline BOOL FS_IsArchiveSuspended(volatile const FSArchive *p_arc) {
-    return (p_arc->flag & 0x00000008) ? 1 : 0;
-}
-
-static inline void FSi_CutFromListCore(FSFileLink *trg) {
-    FSFile *const nx = trg->next;
-    FSFile *const pr = trg->prev;
-    if (pr) {
-        pr->link.next = nx;
-    }
-    if (nx) {
-        nx->link.prev = pr;
-    }
-}
-
-static inline void FSi_CutFromList(FSFile *elem) {
-    FSFileLink *const trg = &elem->link;
-    FSi_CutFromListCore(trg);
-    trg->next = trg->prev = ((void *) 0);
-}
-
-static inline void FSi_AppendToList(FSFile *elem, FSFile *list) {
-    FSFileLink *const trg = &elem->link;
-    FSi_CutFromListCore(trg);
-    {
-        while (list->link.next) {
-            list = list->link.next;
-        }
-        list->link.next = elem;
-        trg->prev       = list;
-        trg->next       = ((void *) 0);
-    }
-}
-
-static inline BOOL FSi_IsSlash(u32 c) {
-    return (c == '/') || (c == '\\');
-}
-
-static inline BOOL FSi_IsArchiveRunning(const volatile FSArchive *p_arc) {
-    return ((p_arc->flag & 0x00000010) != 0);
-}
-
-static inline BOOL FSi_IsArchiveCanceling(const volatile FSArchive *p_arc) {
-    return ((p_arc->flag & 0x00000020) != 0);
-}
-
-static inline BOOL FSi_IsArchiveSuspending(const volatile FSArchive *p_arc) {
-    return ((p_arc->flag & 0x00000040) != 0);
-}
-
-static inline BOOL FSi_IsArchiveAsync(const volatile FSArchive *p_arc) {
-    return ((p_arc->flag & 0x00000100) != 0);
-}
-
-static inline BOOL FSi_IsArchiveSync(const volatile FSArchive *p_arc) {
-    return ((p_arc->flag & 0x00000200) != 0);
-}
 
 static inline BOOL MB_IsMultiBootChild(void) {
     return *(const u16 *) 0x027ffc40 == 2;

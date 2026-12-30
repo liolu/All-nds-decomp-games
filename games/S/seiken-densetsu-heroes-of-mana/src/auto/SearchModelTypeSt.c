@@ -3,7 +3,6 @@
 
 M2C_UNK SearchModelTypeStSub(s32, s32, s32);         /* extern */
 extern void *data_ov000_0204d468;
-extern M2C_UNK data_ov003_020a5d20;
 
 void SearchModelTypeSt(void *arg0, void *arg1) {
 

@@ -1,8 +1,6 @@
 /* compiler: 1.2/sp2p3 -profile */
 #include "m2c.h"
 
-extern M2C_UNK data_ov003_020a3de4;
-
 s32 ChangeScriptAlphaChg(M2C_UNK arg0) {
     M2C_UNK var_r0;
     s32 temp_r2;

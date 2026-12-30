@@ -1,7 +1,6 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-extern u8 data_ov003_020aac64;
 typedef struct O {
     u8 p0[0xc];
     u32 lo : 4;

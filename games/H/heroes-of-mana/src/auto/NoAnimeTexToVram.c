@@ -13,11 +13,6 @@ typedef struct TexRec {
     u16 u12;
 } TexRec;
 
-typedef struct AnaEnt {
-    u32 f0;
-    u32 ofs;
-} AnaEnt;
-
 typedef struct AnaFile {
     u32 pad0;
     u32 base;

@@ -2,7 +2,6 @@
 #include "m2c.h"
 
 extern void *data_ov000_0205154c;
-extern M2C_UNK data_ov003_020aaf2c;
 
 s32 ScrollCheckScreenEdge(void) {
     M2C_UNK var_r0;

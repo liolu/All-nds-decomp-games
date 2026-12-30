@@ -3,7 +3,6 @@
 
 M2C_UNK DeleteItemKuni(s32, s32, u32);         /* extern */
 extern void *data_ov000_02051548;
-extern M2C_UNK data_ov003_020ac790;
 
 void DeleteItemOne(void *arg0, void *arg1) {
 

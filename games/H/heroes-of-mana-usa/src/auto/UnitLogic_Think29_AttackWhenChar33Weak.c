@@ -5,9 +5,6 @@ typedef struct G {
     u32 f : 1;
     u32 rest : 13;
 } G;
-typedef struct T {
-    u8 *p[68];
-} T;
 typedef struct E {
     u16 pad[8];
     u16 v;

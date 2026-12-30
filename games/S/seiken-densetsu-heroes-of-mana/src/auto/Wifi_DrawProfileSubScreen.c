@@ -29,12 +29,8 @@ static inline s32 GetColorParam(const Ent *oam) {
 }
 
 void Wifi_ClearOamBuffer(void);
-void Wifi_DrawHeaderSprites(void);
-s32 Wifi_IsButtonHighlighted(s32);
 void Wifi_DrawSprite(s32, s32, s32, s32);
 void Wifi_PushOamEntry(s32, s32, s32, s32, s32, s32, s32, s32);
-void Wifi_UploadMainOam(s32, s32);
-extern Ent data_ov122_02061974[];
 typedef struct {
     u8 pad0[0x26];
     u8 b26;

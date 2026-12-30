@@ -26,7 +26,6 @@ typedef struct {
     u8 slots[1];
 } G;
 extern G *data_ov000_02051550;
-extern u8 data_ov000_02051244;
 
 void MessageOneSet(void *a, void *b, s32 c, s32 idx) {
     u8 *g;

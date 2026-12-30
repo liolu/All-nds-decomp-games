@@ -5,7 +5,6 @@ M2C_UNK InitMessageScreenForDS(M2C_UNK);               /* extern */
 M2C_UNK EndMessageScreenForDS(M2C_UNK);               /* extern */
 M2C_UNK ChangeCamera2MyKuniLeader();                      /* extern */
 extern void *data_ov000_02051548;
-extern M2C_UNK data_ov003_020aa18c;
 extern s32 data_ov003_020ad4a8;
 
 void ChangeKyotenNo(M2C_UNK arg0) {

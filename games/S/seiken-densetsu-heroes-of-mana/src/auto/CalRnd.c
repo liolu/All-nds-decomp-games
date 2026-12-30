@@ -2,7 +2,6 @@
 #include "m2c.h"
 
 M2C_UNK GetRnd(s32);                   /* extern */
-extern M2C_UNK data_ov003_020a85fc;
 
 void CalRnd(M2C_UNK arg0) {
     GetRnd(arg0);

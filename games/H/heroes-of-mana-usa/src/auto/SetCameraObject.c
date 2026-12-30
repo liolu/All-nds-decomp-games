@@ -3,7 +3,6 @@
 #include "m2c.h"
 
 void CameraPosToObj(int);
-extern u8 data_ov003_020aa1b4;
 typedef struct {
     u8 p0[0x1c];
     u32 lo : 30;

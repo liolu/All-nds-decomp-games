@@ -4,7 +4,6 @@
 M2C_UNK UpDownColor(void *, s32, s32, M2C_UNK); /* extern */
 extern void *data_ov000_02051548;
 extern void *data_ov000_0205154c;
-extern M2C_UNK data_ov003_020a95a0;
 
 void chgUpDownIconBrightBengine(s32 arg6) {
     s32 temp_lr;

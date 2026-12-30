@@ -2,7 +2,6 @@
 #include "m2c.h"
 
 M2C_UNK WH_ParentConnect(M2C_UNK, u16, u16);     /* extern */
-extern M2C_UNK data_ov003_020aa8a8;
 extern M2C_UNK data_ov003_020b54e8;
 
 void ParentModeConnect(void) {

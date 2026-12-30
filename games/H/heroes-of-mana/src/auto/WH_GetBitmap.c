@@ -1,7 +1,6 @@
 /* compiler: 1.2/sp3 -profile */
 #include "m2c.h"
 
-extern M2C_UNK data_ov003_020ae860;
 extern M2C_UNK data_ov003_020b6440;
 
 s32 WH_GetBitmap(void) {

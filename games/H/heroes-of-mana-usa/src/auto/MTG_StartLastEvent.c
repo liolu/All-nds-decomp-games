@@ -24,7 +24,6 @@ s32 GetGameLevelMode();                          /* extern */
 M2C_UNK SetFreeScenarioOnOff(s32, M2C_UNK);          /* extern */
 M2C_UNK MTG_BGM_FadeOutAndChange(M2C_UNK);               /* extern */
 extern void *data_ov000_02051548;
-extern M2C_UNK data_ov003_020ad428;
 
 void MTG_StartLastEvent(void *arg0, s32 arg5) {
     s32 var_r6;

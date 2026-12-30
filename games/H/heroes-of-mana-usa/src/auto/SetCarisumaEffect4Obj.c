@@ -2,7 +2,6 @@
 #include "m2c.h"
 
 s32 GetCarisumaMap(s8, s8, u32);               /* extern */
-extern M2C_UNK data_ov003_020a8ddc;
 extern M2C_UNK data_ov003_020b0cf0;
 
 s32 SetCarisumaEffect4Obj(s32 arg9) {

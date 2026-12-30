@@ -4,7 +4,6 @@
 s32 WM_SetWEPKey(M2C_UNK *, s32, M2C_UNK *);        /* extern */
 M2C_UNK WH_ChangeSysState(M2C_UNK);               /* extern */
 M2C_UNK WH_SetError();                      /* extern */
-extern M2C_UNK data_ov003_020ae548;
 extern M2C_UNK data_ov003_020b6440;
 extern M2C_UNK data_ov003_020b64a0;
 extern M2C_UNK data_ov003_020b6520;

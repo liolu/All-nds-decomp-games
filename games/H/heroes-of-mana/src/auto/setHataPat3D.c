@@ -24,9 +24,6 @@ typedef struct G {
 } G;
 
 extern G *data_ov000_02051548;
-typedef struct S16 {
-    u32 w[4];
-} S16;
 extern Obj data_ov003_020b0cf0[];
 extern PRec data_ov003_020b0ddc[];
 extern u8 data_ov003_020abf40[][8];

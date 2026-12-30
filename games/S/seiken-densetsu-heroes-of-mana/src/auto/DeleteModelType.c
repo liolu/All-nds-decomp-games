@@ -3,7 +3,6 @@
 
 M2C_UNK DeleteModelTypeSub(s32, s32, s32);         /* extern */
 extern s32 data_ov000_0204d468;
-extern M2C_UNK data_ov003_020a5d4c;
 
 void DeleteModelType(void *arg0, void *arg1) {
 

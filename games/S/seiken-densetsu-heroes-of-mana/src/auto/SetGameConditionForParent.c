@@ -3,7 +3,6 @@
 
 s32 SetTrsDataFirstForParent(s32 *);                     /* extern */
 M2C_UNK SetBigTrans(s32, s32, M2C_UNK, M2C_UNK); /* extern */
-extern M2C_UNK data_ov003_020a2288;
 extern s32 data_ov003_020aa928[];
 
 void SetGameConditionForParent(void) {

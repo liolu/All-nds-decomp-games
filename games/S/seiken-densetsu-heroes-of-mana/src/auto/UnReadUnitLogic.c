@@ -3,7 +3,6 @@
 
 M2C_UNK Sys_UnloadOverlayByIndex(M2C_UNK);                     /* extern */
 extern void *data_ov000_0204d468;
-extern M2C_UNK data_ov003_020a601c;
 
 void UnReadUnitLogic(void) {
     if (((u32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0x20) << 5) >> 0x1F) != 0) {

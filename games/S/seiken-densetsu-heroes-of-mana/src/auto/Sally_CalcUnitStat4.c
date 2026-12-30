@@ -33,11 +33,6 @@ typedef struct {
 
 typedef struct {
     u8 hdr[8];
-    Ent20 e[1];
-} Tbl20;
-
-typedef struct {
-    u8 hdr[8];
     Ent08 e[1];
 } Tbl08;
 

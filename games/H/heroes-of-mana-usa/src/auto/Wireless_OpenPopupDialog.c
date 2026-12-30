@@ -7,17 +7,6 @@ typedef struct {
     u32 pad16 : 16;
 } DispCnt;
 typedef struct {
-    u32 pad : 4;
-    u32 f4 : 4;
-    u32 f8 : 8;
-    u32 rest : 16;
-} Dummy;
-typedef struct {
-    u8 pad0[0xa40];
-    s32 w0;
-    s32 mode;
-} Dummy2;
-typedef struct {
     s32 w0;
     u8 pad4[4];
     s32 w8;
@@ -39,10 +28,6 @@ typedef struct {
     u32 w : 4;
     u32 hi : 6;
 } P5;
-typedef struct {
-    u8 pad[8];
-    s32 w8;
-} A;
 
 extern G data_ov121_020f6d40;
 extern u32 data_ov121_020f65e8;

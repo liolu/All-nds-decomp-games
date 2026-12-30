@@ -18,17 +18,6 @@ typedef struct {
 } U0;
 
 typedef struct {
-    u32 w0;
-    u32 w4;
-} T4;
-
-typedef struct {
-    u32 w4a;
-    u32 b0 : 1;
-    u32 r1 : 31;
-} Dummy0;
-
-typedef struct {
     u32 live : 1;
     u32 r0 : 31;
     u32 pad4;

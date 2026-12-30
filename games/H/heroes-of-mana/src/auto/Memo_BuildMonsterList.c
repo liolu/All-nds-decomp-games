@@ -30,12 +30,6 @@ typedef struct {
 } Tb;
 
 typedef struct {
-    u8 pad[0x84];
-    s16 a;
-    s16 b;
-} Rec;
-
-typedef struct {
     u8 pad[0xc6];
     u16 c6;
     u8 pad2[4];

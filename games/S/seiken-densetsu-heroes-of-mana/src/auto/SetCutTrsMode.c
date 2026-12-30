@@ -2,7 +2,6 @@
 #include "m2c.h"
 
 M2C_UNK SetTrsDataForEtc(s32 *, M2C_UNK);        /* extern */
-extern M2C_UNK data_ov000_0204c538;
 
 void SetCutTrsMode(void) {
     s32 sp0;

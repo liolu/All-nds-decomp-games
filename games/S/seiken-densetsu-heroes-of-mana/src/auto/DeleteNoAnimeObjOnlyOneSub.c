@@ -1,6 +1,5 @@
 /* compiler: 2.0/sp1p5 -profile */
 typedef unsigned char u8;
-typedef unsigned int u32;
 typedef short s16;
 typedef struct Obj Obj;
 struct Obj {

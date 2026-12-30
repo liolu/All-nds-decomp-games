@@ -3,7 +3,6 @@
 
 M2C_UNK ReflectSystemConfig();                      /* extern */
 M2C_UNK GetUncompressDataForRetry();                      /* extern */
-extern M2C_UNK data_ov000_020509d8;
 extern void *data_ov000_02051548;
 
 void RestoreRetryData(void) {

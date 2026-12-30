@@ -3,9 +3,6 @@
 typedef struct {
     u8 a, b;
 } U2;
-typedef struct {
-    u8 a, b, c, d;
-} U4;
 void SBSendMessageToServer(s32, s32, s32, u8 *, s32);
 void SBSendNatNegotiateCookieToServer(s32 a, s32 b, s32 c, u32 ip, ...) {
     u8 buf[10];

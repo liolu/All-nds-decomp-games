@@ -4,7 +4,6 @@
 M2C_UNK OS_FreeToHeap(M2C_UNK, M2C_UNK, M2C_UNK);            /* extern */
 s32 OS_AllocFromHeap(M2C_UNK, M2C_UNK, s32);           /* extern */
 extern void *data_ov000_02051548;
-extern M2C_UNK data_ov003_020aa7cc;
 
 void MakeObjTrsDataOneWork(void) {
     s32 temp_r2;

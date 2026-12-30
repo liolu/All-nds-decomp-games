@@ -1,13 +1,6 @@
 /* compiler: 1.2/base -thumb */
 #include "m2c.h"
 
-typedef struct {
-    u32 w[8];
-} K32;
-typedef struct {
-    u32 w[18];
-} K72;
-
 extern u32 data_ov123_020e33f0[];
 extern u8 data_ov123_020e32f0[];
 extern u8 data_ov123_020e3454[];

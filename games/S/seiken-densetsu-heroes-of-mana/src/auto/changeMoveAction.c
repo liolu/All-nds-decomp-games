@@ -2,12 +2,6 @@
 #include "m2c.h"
 
 typedef struct {
-    u32 w4pre : 5;
-    u32 f5 : 1;
-    u32 w4post : 26;
-} P4;
-
-typedef struct {
     u8 pad0[4];
     u32 w4pre : 5;
     u32 f5 : 1;
@@ -15,17 +9,6 @@ typedef struct {
     u8 pad8[0xe];
     u16 h16;
 } Pd;
-
-typedef struct {
-    u32 a : 14;
-    u32 act : 8;
-    u32 d : 1;
-    u32 fB : 1;
-    u32 e : 1;
-    u32 fA : 1;
-    u32 f26 : 3;
-    u32 r29 : 3;
-} W0;
 
 typedef struct {
     u32 a0 : 8;

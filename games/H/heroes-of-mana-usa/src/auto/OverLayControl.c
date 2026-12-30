@@ -47,7 +47,6 @@ M2C_UNK StockNowGameData();                         /* extern */
 M2C_UNK StoreNowGameDataWithoutResult();            /* extern */
 s32 SubWindowMessageSet(); /* extern */
 M2C_UNK TrsModeSet();             /* extern */
-u32 __PROFILE_ENTRY();                     /* extern */
 M2C_UNK choiceUnitDataForVS();                      /* extern */
 M2C_UNK Sys_LoadOverlayByIndex();                     /* extern */
 u32 Sys_UnloadOverlayByIndex();                         /* extern */
@@ -88,7 +87,6 @@ extern void *data_0203673c;
 extern void *data_0203678c;
 extern M2C_UNK data_ov000_02050488;
 extern u8 data_ov000_020504ac[];
-extern M2C_UNK data_ov000_020504f0;
 typedef struct {
     u32 lo : 18;
     u32 b18 : 1;

@@ -6,7 +6,6 @@ M2C_UNK AllUnitStatusToNormal(s32);                   /* extern */
 M2C_UNK SetGameTimeMax(M2C_UNK);               /* extern */
 M2C_UNK PutOnOffTimer(M2C_UNK);               /* extern */
 extern void *data_ov000_0204d468;
-extern M2C_UNK data_ov003_020a886c;
 
 void PutBtlResultForFree(s32 arg0) {
     AllUnitStatusToNormal(arg0);

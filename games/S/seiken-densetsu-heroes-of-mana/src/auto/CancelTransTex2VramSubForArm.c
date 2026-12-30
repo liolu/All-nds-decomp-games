@@ -1,7 +1,6 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-extern u8 data_ov003_020a43a4;
 void OS_FreeToHeap(int, int, void *);
 typedef struct N {
     u32 key;

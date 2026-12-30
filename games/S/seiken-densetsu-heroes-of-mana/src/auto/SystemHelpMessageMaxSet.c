@@ -2,7 +2,6 @@
 #include "m2c.h"
 
 extern void *data_02038538;
-extern M2C_UNK data_ov003_020a8ef8;
 
 void SystemHelpMessageMaxSet(s32 arg0) {
     void *temp_r0;

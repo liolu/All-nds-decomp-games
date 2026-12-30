@@ -6,7 +6,6 @@ M2C_UNK Sys_UnloadOverlayByIndex(s32);                         /* extern */
 M2C_UNK ReleaseRetryData();                      /* extern */
 M2C_UNK SetCarisumaSkillInShip();                      /* extern */
 M2C_UNK scscstParameterInit();                      /* extern */
-extern M2C_UNK data_ov000_0204c600;
 extern void *data_ov000_0204d468;
 
 void ReleaseSenarioScript(void) {

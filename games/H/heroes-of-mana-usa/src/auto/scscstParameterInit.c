@@ -2,7 +2,6 @@
 #include "m2c.h"
 
 extern void *data_ov000_02051548;
-extern M2C_UNK data_ov003_020ac038;
 
 void scscstParameterInit(void) {
     M2C_FIELD(data_ov000_02051548, s16 *, 0x38)  = -1;

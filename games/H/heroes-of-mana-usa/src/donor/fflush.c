@@ -4,7 +4,6 @@
 typedef unsigned long size_t;
 typedef unsigned short wchar_t;
 typedef unsigned long __file_handle;
-typedef struct _FILE _FILE, *P_FILE;
 enum __file_kinds {
     __closed_file,
     __disk_file,

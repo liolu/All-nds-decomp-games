@@ -1,13 +1,5 @@
 /* compiler: 1.2/sp2p3 */
 typedef unsigned int u32;
-typedef struct Cfg {
-    int a0;
-    char pad[0x14];
-    int a18, a1c;
-    int pad20;
-    int a24, a28, a2c, a30;
-    u32 a34;
-} Cfg0;
 typedef struct Cf {
     int a0;
     char pad[0x14];

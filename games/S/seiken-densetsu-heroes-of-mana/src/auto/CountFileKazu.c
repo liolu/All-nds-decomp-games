@@ -4,8 +4,6 @@ extern void OS_FreeToHeap(int, int, void *);
 extern unsigned int *OS_AllocFromHeap(int, int, int);
 extern void OS_Terminate(void);
 extern void FS_ReadFile(void *, unsigned int *, int);
-extern int __PROFILE_ENTRY;
-extern int data_ov000_0204c80c;
 extern int data_02038540;
 
 unsigned int CountFileKazu(int count, unsigned int *p) {

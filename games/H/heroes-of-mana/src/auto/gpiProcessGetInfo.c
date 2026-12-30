@@ -75,7 +75,6 @@ typedef struct Info {
     s32 nEC;
 } Info;
 
-void memset(void *, s32, s32);
 void __msl_assertion_failed(const char *, const char *, s32, s32);
 s32 strncmp(const char *, const char *, s32);
 f64 atof(const char *);

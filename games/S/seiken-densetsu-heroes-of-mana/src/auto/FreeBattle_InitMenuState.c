@@ -4,11 +4,6 @@ typedef unsigned int u32;
 typedef signed int s32;
 typedef unsigned char u8;
 typedef struct {
-    u32 id : 8;
-    u32 b8 : 14;
-    u32 z : 10;
-} X;
-typedef struct {
     u32 lo : 16;
     u32 rest : 16;
 } Lo;

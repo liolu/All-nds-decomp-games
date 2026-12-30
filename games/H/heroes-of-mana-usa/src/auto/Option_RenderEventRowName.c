@@ -15,12 +15,6 @@ typedef struct {
     u8 cur;
 } Tbl;
 
-typedef struct {
-    u32 a0;
-    u32 a4;
-    u32 off;
-} Pos;
-
 extern Tbl data_ov115_020e8d1c;
 extern u32 data_ov115_020e9140[];
 extern u8 data_ov115_020e9650[][0x40];

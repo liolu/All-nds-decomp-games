@@ -2,7 +2,6 @@
 #include "m2c.h"
 
 M2C_UNK deleteUseStringStOne(void *, s32);           /* extern */
-extern M2C_UNK data_ov000_0205135c;
 extern void *data_ov000_02051550;
 
 void deleteUseStringSt(M2C_UNK arg0) {

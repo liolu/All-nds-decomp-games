@@ -1,7 +1,6 @@
 /* compiler: 1.2/sp3 -profile */
 #include "m2c.h"
 
-extern M2C_UNK data_ov000_0204c928;
 extern void *data_ov000_0204d468;
 
 s32 GetItemAdrsForRetry(void) {

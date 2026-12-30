@@ -6,10 +6,6 @@ typedef struct {
 typedef struct {
     char p[0x2c];
     char *q;
-} Q;
-typedef struct {
-    char p[0x2c];
-    char *q;
 } G;
 extern G *data_0203673c;
 U *GetBlank_UNIT_INFO(void) {

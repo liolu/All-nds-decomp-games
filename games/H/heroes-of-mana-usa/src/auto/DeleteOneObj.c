@@ -4,7 +4,6 @@
 void DeleteAob2Data(void *);
 void DeletePalDataFromVram(void *);
 void OS_FreeToHeap(int, int, void *);
-extern u8 data_ov003_020aad0c;
 
 typedef struct O {
     u8 p0[0xc];

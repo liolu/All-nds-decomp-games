@@ -68,19 +68,6 @@ typedef struct {
     s32 w[7];
 } Copy7;
 typedef struct {
-    u32 lo : 14;
-    u32 rest : 18;
-} Val14;
-typedef struct {
-    u8 pad[0x210];
-    Val14 v;
-    u8 tail[0x2D0 - 0x214];
-} UEnt;
-typedef struct {
-    u8 pad[0x28];
-    UEnt *ents;
-} UTab;
-typedef struct {
     u8 pad0[0x14];
     u32 g0 : 8;
     u32 side : 4;

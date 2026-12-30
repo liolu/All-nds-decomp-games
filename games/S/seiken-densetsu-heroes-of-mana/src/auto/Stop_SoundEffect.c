@@ -2,7 +2,6 @@
 #include "m2c.h"
 
 M2C_UNK Sound_StopSe(s32);                         /* extern */
-extern M2C_UNK data_ov000_0204c718;
 
 void Stop_SoundEffect(M2C_UNK arg0) {
     Sound_StopSe(arg0);

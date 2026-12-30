@@ -2,7 +2,6 @@
 #include "m2c.h"
 
 extern void *data_0203673c;
-extern M2C_UNK data_ov003_020ac984;
 
 void SetScenarioNoForResult(M2C_UNK arg0) {
     void *temp_r2;

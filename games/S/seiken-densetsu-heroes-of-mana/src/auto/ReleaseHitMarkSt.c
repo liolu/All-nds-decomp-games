@@ -3,7 +3,6 @@
 
 M2C_UNK OS_FreeToHeap(M2C_UNK, M2C_UNK, M2C_UNK);            /* extern */
 extern void *data_ov000_0204d468;
-extern M2C_UNK data_ov003_020a7898;
 
 void ReleaseHitMarkSt(void) {
     s32 temp_r2;

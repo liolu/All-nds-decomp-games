@@ -22,10 +22,6 @@ typedef struct P8 {
     u16 h6;
     T t;
 } P8;
-typedef struct A {
-    s32 pad;
-    s32 pad2;
-} A;
 typedef struct Obj {
     s32 pad[2];
     u32 pad2 : 19;

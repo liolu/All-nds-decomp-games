@@ -43,9 +43,6 @@ static inline s32 GetShape(const Ent *oam) {
 static inline s32 GetCharName(const Ent *oam) {
     return oam->h4 & 0x03ff;
 }
-static inline s32 GetCParam(const Ent *oam) {
-    return (oam->h4 & 0xf000) >> 12;
-}
 typedef struct {
     u32 lo : 16;
     u32 hi : 16;

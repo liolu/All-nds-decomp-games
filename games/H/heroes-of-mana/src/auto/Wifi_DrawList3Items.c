@@ -24,9 +24,6 @@ static inline s32 GetShape(const Ent *oam) {
 static inline s32 GetCharName(const Ent *oam) {
     return oam->h & 0x03ff;
 }
-static inline s32 GetColorParam(const Ent *oam) {
-    return (oam->h & 0xf000) >> 12;
-}
 
 typedef struct {
     u32 act : 1;

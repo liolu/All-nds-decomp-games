@@ -3,7 +3,6 @@
 
 M2C_UNK MIi_CpuClear16(M2C_UNK, s32, M2C_UNK);      /* extern */
 extern s32 data_ov000_0204d46c;
-extern M2C_UNK data_ov003_020a38d0;
 
 void ResetTexPalMap(void) {
     MIi_CpuClear16(0, data_ov000_0204d46c + 0xAB4, 0x40);

@@ -18,11 +18,6 @@ s32 ServerListConnect(void *p);
 s32 DWCi_GsMalloc(s32 n);
 
 typedef struct {
-    u8 a;
-    u8 b;
-} U2;
-
-typedef struct {
     u16 s0;
     u8 pad2[2];
     s32 s4;

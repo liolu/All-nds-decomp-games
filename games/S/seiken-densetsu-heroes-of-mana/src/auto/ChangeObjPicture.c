@@ -9,22 +9,12 @@ typedef struct {
     s32 *p10;
 } Pat;
 typedef struct {
-    u32 w0;
-    s32 w4;
-    s32 w8;
-} Pal;
-typedef struct {
     u16 a;
     u16 pad : 14;
     u16 b : 2;
     s32 w4;
     u32 w8;
 } PalH;
-typedef struct {
-    u32 w0;
-    u32 w4;
-    u32 w8;
-} Dummy;
 typedef struct {
     u32 w0;
     u32 w4;
@@ -37,9 +27,6 @@ typedef struct {
     u32 pad2 : 29;
     u32 flag : 1;
 } Glob10;
-typedef struct {
-    Glob10 *g;
-} G;
 typedef struct {
     u16 a;
     u16 b;

@@ -4,7 +4,6 @@
 M2C_UNK ModelWorkReleaseAllSub(void *);                /* extern */
 M2C_UNK ModelTypeReleaseAllSub(s32);                   /* extern */
 extern void *data_ov000_02051548;
-extern M2C_UNK data_ov003_020a9eb0;
 
 void ModelWorkReleaseAll(void) {
     ModelWorkReleaseAllSub(data_ov000_02051548 + 0x2CC);

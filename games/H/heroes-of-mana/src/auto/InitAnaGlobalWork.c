@@ -9,7 +9,6 @@ M2C_UNK OS_EnableIrqMask(s32);                      /* extern */
 void *OS_AllocFromHeap(M2C_UNK, M2C_UNK, M2C_UNK);     /* extern */
 s32 getIconObjAnimeData(M2C_UNK);                   /* extern */
 M2C_UNK ReadAreaMapSiteMask();                      /* extern */
-extern M2C_UNK data_ov000_020506d8;
 extern void *data_ov000_02051548;
 
 void InitAnaGlobalWork(void) {

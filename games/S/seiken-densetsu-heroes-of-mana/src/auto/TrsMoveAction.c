@@ -27,9 +27,6 @@ typedef struct {
     } b;
     u8 pad2[0x110 - 0xab];
 } T;
-typedef struct {
-    u32 w;
-} Wd;
 void TrsEtcDataWork(void);
 s32 checkConnect(void);
 s32 EndGiveDataCheck(void);

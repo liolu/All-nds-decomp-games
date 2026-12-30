@@ -4,22 +4,6 @@ typedef struct {
     int v;
 } C;
 typedef struct {
-    unsigned char pad[0x64];
-    struct {
-        unsigned char pad[0xc4];
-        C *c;
-        unsigned char p2[0];
-    } *x;
-} Dummy;
-typedef struct {
-    unsigned char pad[0xc4];
-    C *c;
-} B;
-typedef struct {
-    unsigned char pad[0x64];
-    B *b;
-} A2;
-typedef struct {
     unsigned char pad[0x73];
     unsigned char st;
 } A;

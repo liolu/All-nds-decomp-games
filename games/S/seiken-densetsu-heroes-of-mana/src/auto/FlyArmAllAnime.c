@@ -3,7 +3,6 @@
 
 M2C_UNK FlyArmOneAnime(s32);                   /* extern */
 extern s32 data_ov000_0204d468;
-extern M2C_UNK data_ov003_020a7574;
 
 void FlyArmAllAnime(void) {
     FlyArmOneAnime(data_ov000_0204d468 + 0x250);

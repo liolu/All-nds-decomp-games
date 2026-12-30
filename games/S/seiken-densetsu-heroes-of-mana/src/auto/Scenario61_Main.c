@@ -12,7 +12,6 @@ void InitializeSiteOfAreaMap(void);
 void PutAreaMapUP_LCD(void);
 void MTG_BGM_FadeOutAndChange(s32);
 void SetUpCarisumaSally(void);
-void SetUpSallyForCharNo(s32, s32);
 void Routine_SetEvPosMode(s32);
 void SelectCarisumaChar(void);
 void Routine_SetEvPos(s32);

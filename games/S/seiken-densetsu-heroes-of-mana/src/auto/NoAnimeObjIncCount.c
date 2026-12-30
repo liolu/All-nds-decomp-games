@@ -5,7 +5,6 @@ M2C_UNK OS_FreeToHeap(M2C_UNK, M2C_UNK, void *);    /* extern */
 M2C_UNK ResetVramMapX(s16, s16, u32);         /* extern */
 extern void *data_ov000_0204d468;
 extern void *data_ov000_0204d46c;
-extern M2C_UNK data_ov003_020a58e4;
 
 void NoAnimeObjIncCount(s32 arg8) {
     s16 temp_r1;

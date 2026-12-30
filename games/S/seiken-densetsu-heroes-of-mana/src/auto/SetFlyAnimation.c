@@ -19,7 +19,6 @@ typedef struct {
     s16 r2;
 } F;
 void getAnimation(void *, int, int, R *);
-extern u8 data_ov003_020a7564;
 
 void SetFlyAnimation(F *f, int a, int b) {
     R r;

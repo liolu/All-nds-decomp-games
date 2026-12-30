@@ -6,7 +6,6 @@ M2C_UNK GX_BeginLoadBGExtPltt();                    /* extern */
 M2C_UNK GX_EndLoadBGExtPltt();                      /* extern */
 M2C_UNK ExtBGPaletteTransSub(s32);                   /* extern */
 extern void *data_ov000_0204d468;
-extern M2C_UNK data_ov003_020a52a4;
 
 void ExtBGPaletteTrans(void) {
     if (M2C_FIELD(data_ov000_0204d468, s32 *, 0x4B8) != 0) {

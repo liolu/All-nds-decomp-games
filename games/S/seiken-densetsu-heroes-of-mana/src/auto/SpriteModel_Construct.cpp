@@ -58,13 +58,6 @@ Obj *SpriteModel_Construct(Obj *o, int arg1);
 static inline Obj *self(Obj *p) {
     return p;
 }
-static inline int set8(Obj *p) {
-    p->a8 = 0;
-    return 0;
-}
-static inline V3 &asg(V3 &d, const V3 &s) {
-    return d = s;
-}
 Obj *SpriteModel_Construct(Obj *o, int arg1) {
     void *r6;
     o->vt    = &data_ov004_020c9b48;

@@ -30,15 +30,6 @@ typedef struct {
 } Tbl;
 
 typedef struct {
-    u8 pad0[8];
-    u16 cnt;
-    u8 pad2[0x14];
-    s32 *ids;
-    Node *nodes;
-    u8 pad3[0x30 - 0x1c - 4 + 0];
-} G0;
-
-typedef struct {
     u8 pad0[0x8];
     u16 cnt;
     u8 padA[0x1c - 0xa];

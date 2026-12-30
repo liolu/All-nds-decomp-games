@@ -75,7 +75,6 @@ typedef struct {
 extern u8 *data_0203673c;
 extern u8 *data_ov000_02051548;
 extern u8 *data_ov000_0205154c;
-extern u8 data_ov003_020a92b8;
 extern Obj data_ov003_020b0cf0[];
 
 s8 GetEmptyObjWork(void);

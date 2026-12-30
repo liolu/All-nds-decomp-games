@@ -1,15 +1,6 @@
 #include "m2c.h"
 
 typedef struct {
-    u8 p0;
-    u8 b1;
-    s16 h2;
-    u8 pad[4];
-    u32 lo : 8;
-    u32 f : 1;
-    u32 rest : 23;
-} Sw;
-typedef struct {
     u8 pad[0xA10];
     u32 st : 16;
     u32 sthi : 16;
@@ -26,7 +17,6 @@ extern void FreeBattle_ClearOamBuffer(void);
 extern void FreeBattle_DrawSprite(s32, s32, s32, s32);
 extern s32 FreeBattle_IsButtonHighlighted(s32);
 extern void FreeBattle_PushOamEntry(s32, s32, s32, s32, s32, s32, s32, s32);
-extern void FreeBattle_DrawScrollbar(void *);
 extern void FreeBattle_UploadSubOam(s32, s32);
 
 static inline void GetPos(const Ent *oam, u32 *x, u32 *y) {

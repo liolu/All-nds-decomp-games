@@ -9,7 +9,6 @@ M2C_UNK deleteComObjByComnoRect(void *, s32, M2C_UNK);  /* extern */
 M2C_UNK ReleaseObjectGraCommon();                      /* extern */
 extern void *data_ov000_0204d468;
 extern void *data_ov000_0204d46c;
-extern M2C_UNK data_ov003_020a7344;
 
 void Delete_MissionGameOver(void) {
     M2C_FIELD(data_ov000_0204d468, s32 *, 0x20) = (s32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0x20) & ~0x20000);

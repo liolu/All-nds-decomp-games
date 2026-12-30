@@ -2,7 +2,6 @@
 #include "m2c.h"
 
 M2C_UNK InitOfAreaMap(s32);                   /* extern */
-extern M2C_UNK data_ov003_020a8c1c;
 
 void InitializeSiteOfAreaMap(s32 arg0) {
     InitOfAreaMap(arg0);

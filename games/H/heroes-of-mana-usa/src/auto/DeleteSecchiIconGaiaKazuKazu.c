@@ -3,7 +3,6 @@
 
 M2C_UNK DeleteNoAnimeObjOnlyOne();                      /* extern */
 M2C_UNK deleteComObjByComno(void *, s32);           /* extern */
-extern M2C_UNK data_ov109_020e9f70;
 extern void *data_ov109_020ea320;
 
 s32 DeleteSecchiIconGaiaKazuKazu(void) {

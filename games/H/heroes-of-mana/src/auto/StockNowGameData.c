@@ -4,7 +4,6 @@
 M2C_UNK OS_FreeToHeap(M2C_UNK, M2C_UNK, M2C_UNK);            /* extern */
 s32 GetSaveGameData(void *);                    /* extern */
 extern void *data_ov000_02051548;
-extern M2C_UNK data_ov003_020aa5c8;
 
 void StockNowGameData(void) {
     s32 temp_r2;

@@ -85,7 +85,6 @@ s32 TP_WaitCalibratedResult(TPData *tp);
 void Sound_PlaySe(s32);
 s32 TP_GetUserInfo(void *);
 void TP_SetCalibrateParam(void *);
-s32 _dfix(f64);
 void WorldMap_FrameStep(void);
 s32 WorldMap_WaitButtonRelease(s32);
 s32 WorldMap_HitTestTouchZones(s32, s32, s32, s32, s32);

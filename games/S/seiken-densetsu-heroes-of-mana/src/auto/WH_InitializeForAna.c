@@ -10,7 +10,6 @@ s32 WH_GetSystemState();                          /* extern */
 M2C_UNK WH_Initialize();                      /* extern */
 M2C_UNK WH_Finalize();                      /* extern */
 extern void *data_ov000_0204d468;
-extern M2C_UNK data_ov003_020a6754;
 extern s32 data_ov003_020b11c8;
 
 s32 WH_InitializeForAna(s32 arg8) {

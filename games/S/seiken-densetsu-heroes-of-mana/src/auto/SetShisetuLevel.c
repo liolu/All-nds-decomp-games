@@ -3,7 +3,6 @@
 
 M2C_UNK SetShisetuLevelByKuniNo(s32, s32, u32);         /* extern */
 extern void *data_ov000_0204d468;
-extern M2C_UNK data_ov003_020a838c;
 
 void SetShisetuLevel(void *arg0, void *arg1) {
 

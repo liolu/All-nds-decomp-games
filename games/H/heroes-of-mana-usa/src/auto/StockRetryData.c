@@ -3,7 +3,6 @@
 
 M2C_UNK ReleaseRetryData(s32);                   /* extern */
 s32 GetCompressDataForRetry(void *);                    /* extern */
-extern M2C_UNK data_ov000_020509c8;
 extern void *data_ov000_02051548;
 
 void StockRetryData(M2C_UNK arg0) {

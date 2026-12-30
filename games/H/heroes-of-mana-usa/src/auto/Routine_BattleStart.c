@@ -5,7 +5,6 @@ M2C_UNK ChangeCamera2MyKuniLeader();                      /* extern */
 M2C_UNK SetCarisumaSkillInShip();                      /* extern */
 M2C_UNK PutIconInit(M2C_UNK, M2C_UNK);      /* extern */
 extern void *data_ov000_02051548;
-extern M2C_UNK data_ov003_020ac3a0;
 
 void Routine_BattleStart(void) {
     M2C_UNK var_r0;

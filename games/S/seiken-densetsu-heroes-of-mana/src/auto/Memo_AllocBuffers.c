@@ -12,7 +12,6 @@ typedef struct {
 
 extern S1 data_ov117_020ed4c0;
 extern S2 data_ov117_020ebfc0;
-extern u8 data_ov117_020ecfc0[];
 
 void *OS_AllocFromHeap(u32 a, s32 b, s32 c);
 void OS_FreeToHeap(u32 a, s32 b, void *p);

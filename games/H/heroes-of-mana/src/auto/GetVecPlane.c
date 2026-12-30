@@ -14,7 +14,6 @@ typedef struct G {
 extern G *data_ov000_02051548;
 
 void VEC_Normalize(V *, V *);
-s32 _s32_div_f(s32, s32);
 
 void GetVecPlane(V *a, V *n, V *out) {
     s32 dx;

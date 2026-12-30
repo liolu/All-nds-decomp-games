@@ -6,7 +6,6 @@ M2C_UNK OS_FreeToHeap(M2C_UNK, M2C_UNK, s32);       /* extern */
 s32 OS_AllocFromHeap(M2C_UNK, M2C_UNK, M2C_UNK);       /* extern */
 M2C_UNK RestoreLoadGameData(s32, s32);              /* extern */
 extern void *data_02038538;
-extern M2C_UNK data_ov000_0204c87c;
 
 void RestoreLoadGameDataWithoutResult(void *arg0, void *arg1, s32 arg6) {
     s32 temp_r0;

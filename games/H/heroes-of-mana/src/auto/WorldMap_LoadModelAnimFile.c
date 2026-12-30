@@ -2,11 +2,6 @@
 
 typedef struct {
     u32 w0;
-    u16 h[27];
-} Src;
-
-typedef struct {
-    u32 w0;
     u16 h4;
     u16 h6;
     u16 h8;

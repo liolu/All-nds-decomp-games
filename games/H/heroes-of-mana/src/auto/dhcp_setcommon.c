@@ -1,6 +1,5 @@
 /* compiler: 1.2/sp2p3 */
 typedef unsigned int u32;
-typedef int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 typedef signed char s8;

@@ -1,20 +1,5 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
-typedef struct {
-    u32 pad : 8;
-    u32 f : 1;
-    u32 pad2 : 23;
-} F8;
-typedef struct {
-    u32 pad : 10;
-    u32 id : 8;
-    u32 pad2 : 14;
-} F0;
-typedef struct {
-    F0 *w0;
-    u8 pad[0xe4];
-    u32 *x;
-} U;
 void *Get_aONEOBJadrsByCharno(void);
 s32 GetUnitStatus(s32 n) {
     u32 *o = (u32 *) Get_aONEOBJadrsByCharno();

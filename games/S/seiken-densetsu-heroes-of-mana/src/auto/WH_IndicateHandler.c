@@ -3,7 +3,6 @@
 
 M2C_UNK OS_Terminate();                            /* extern */
 M2C_UNK WH_ChangeSysState(M2C_UNK);               /* extern */
-extern M2C_UNK data_ov003_020aa804;
 
 void WH_IndicateHandler(M2C_UNK arg0) {
     if (M2C_FIELD(arg0, u16 *, 2) == 8) {

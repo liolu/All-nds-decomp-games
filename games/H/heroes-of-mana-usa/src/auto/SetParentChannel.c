@@ -2,7 +2,6 @@
 #include "m2c.h"
 
 s32 GetChannelMain(s32);                       /* extern */
-extern M2C_UNK data_ov003_020aaa68;
 extern M2C_UNK data_ov003_020b5380;
 
 void SetParentChannel(M2C_UNK arg0) {

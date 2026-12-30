@@ -5,7 +5,6 @@ s32 CanMakeUnitDetail(s32, s32, void *);          /* extern */
 M2C_UNK putOneUnitIcon(u32, s32);              /* extern */
 M2C_UNK ReleaseUnitListGraData();                      /* extern */
 extern void *data_0203673c;
-extern M2C_UNK data_ov109_020e9fac;
 extern void *data_ov109_020ea320;
 
 void PutListUnitIcon(M2C_UNK arg0, s32 arg5) {

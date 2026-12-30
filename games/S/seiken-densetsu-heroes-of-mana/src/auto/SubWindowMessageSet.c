@@ -3,9 +3,6 @@ typedef struct {
     int pad[4];
     unsigned int bits;
 } St;
-typedef struct {
-    void (*fn[5])(void);
-} Vt;
 extern St *data_ov000_0204d468;
 extern unsigned char data_ov003_020b1388[];
 void Wireless_OpenPopupDialog(int, int);

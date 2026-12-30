@@ -12,7 +12,6 @@ M2C_UNK DeleteWin_HookTakeOff();                      /* extern */
 M2C_UNK CloseNowInputScMode();                      /* extern */
 M2C_UNK ReleaseFlyArmWork();                      /* extern */
 extern void *data_ov000_02051548;
-extern M2C_UNK data_ov003_020ac3b4;
 
 void StopMovingGame(void) {
     s32 temp_r1;

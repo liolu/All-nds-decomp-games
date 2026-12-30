@@ -2,7 +2,6 @@
 #include "m2c.h"
 
 int Units_FindByTagId(int);
-extern u8 data_ov003_020a8580;
 typedef struct {
     u8 p[0x10];
     u16 hp;

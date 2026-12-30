@@ -4,7 +4,6 @@
 s32 WM_SetParentParameter(M2C_UNK *, M2C_UNK *);    /* extern */
 M2C_UNK WH_ChangeSysState(M2C_UNK);               /* extern */
 M2C_UNK WH_SetError();                      /* extern */
-extern M2C_UNK data_ov003_020ae168;
 extern M2C_UNK data_ov003_020b64e0;
 extern M2C_UNK WH_StateOutSetParentParam;
 

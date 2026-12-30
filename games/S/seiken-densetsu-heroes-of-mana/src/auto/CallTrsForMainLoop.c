@@ -4,7 +4,6 @@
 s32 CallTrsForLoop(s32);                       /* extern */
 M2C_UNK PutWirelessLevel(u32);                   /* extern */
 extern void *data_ov000_0204d468;
-extern M2C_UNK data_ov003_020a6704;
 
 s32 CallTrsForMainLoop(M2C_UNK arg0) {
     s32 temp_r4;

@@ -8,7 +8,6 @@ M2C_UNK IconPalTrans();                      /* extern */
 M2C_UNK MesPalTransToObjPal();                      /* extern */
 M2C_UNK DeleteNoAnimeObj(s32);                   /* extern */
 extern void *data_ov000_0205154c;
-extern M2C_UNK data_ov003_020a9938;
 
 void InitObjectETC(M2C_UNK arg0) {
     DeleteNoAnimeObj(arg0);

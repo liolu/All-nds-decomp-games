@@ -2,15 +2,6 @@
 #include "m2c.h"
 
 typedef struct {
-    u32 b0 : 1;
-    u32 b1 : 1;
-    u32 b2 : 8;
-    u32 b10 : 4;
-    u32 b14 : 4;
-    u32 b18 : 4;
-    u32 rest : 10;
-} VSBits;
-typedef struct {
     u8 pad[0xb4];
     u32 flags;
 } VSParam;

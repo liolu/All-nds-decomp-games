@@ -2,7 +2,6 @@
 #include "m2c.h"
 
 M2C_UNK WH_ChangeSysState(M2C_UNK);               /* extern */
-extern M2C_UNK data_ov003_020aa38c;
 extern M2C_UNK data_ov003_020b22e0;
 
 s32 WH_EndScan(void) {

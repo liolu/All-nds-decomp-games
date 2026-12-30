@@ -2,7 +2,6 @@
 #include "m2c.h"
 
 M2C_UNK OS_FreeToHeap(M2C_UNK, M2C_UNK, M2C_UNK);            /* extern */
-extern M2C_UNK data_ov000_0204c914;
 extern void *data_ov000_0204d468;
 
 void ReleaseRetryData(void) {

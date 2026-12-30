@@ -1,11 +1,5 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
-typedef struct {
-    u8 pad[0x1F8];
-    s32 f1f8;
-    u8 pad2[4];
-    s32 f204;
-} GG;
 extern u8 *data_ov000_0204d46c;
 extern u8 *data_ov000_0204d468;
 typedef struct {

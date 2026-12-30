@@ -2,7 +2,6 @@
 #include "m2c.h"
 
 M2C_UNK FaceReleaseInMessage(s32, s32);              /* extern */
-extern M2C_UNK data_ov000_02051454;
 
 void AllFaceReleaseInMessage(s32 arg5) {
     s32 var_r5;

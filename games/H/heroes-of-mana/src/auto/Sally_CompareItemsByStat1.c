@@ -11,9 +11,6 @@ typedef struct {
     u8 pad[0xc];
     Ent *tab;
 } Tbl;
-typedef struct {
-    Tbl *t;
-} Hold;
 extern Tbl *data_0203673c;
 
 s32 Sally_CompareItemsByStat1(u32 *p, u32 *q) {

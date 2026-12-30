@@ -14,10 +14,6 @@ typedef struct {
     volatile u8 base;
 } Gs;
 typedef struct {
-    u8 pad[8];
-    s32 v;
-} Out;
-typedef struct {
     u8 b[0x60];
 } Big;
 extern Gs data_ov122_02062cb0;
