@@ -33,7 +33,7 @@ enum {
     space_holder = 2
 };
 extern void func_0211534c(decform *f, double x, decimal *d);
-extern int func_02117574(double a, double b);
+extern int _dls(double a, double b);
 extern char *func_02112754(char *dst, const char *src);
 extern void func_02111428(decimal *d, int digits);
 extern unsigned short data_0212c1e0[];
@@ -83,7 +83,7 @@ char *func_02110dd0(double x, char *buff_end, print_format format) {
             break;
 
         case 'I':
-            if (func_02117574(x, 0.0)) {
+            if (_dls(x, 0.0)) {
                 p = (unsigned char *) buff_end - 5;
                 if ((((code) < 0 || (code) >= 0x80) ? 0 : (data_0212c1e0[code] & 0x200))) {
                     func_02112754((char *) p, data_02136d84);

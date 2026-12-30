@@ -1,0 +1,26 @@
+# Functions of this game written by hand in assembly (compiler runtime, OS interrupt code): proof on each line.
+# workbench.judge skips the fake-match check for these names only.
+_dsqrt         soft-float square root of the compiler runtime: 64-bit remainder in r1:r3 shifted with lsls / adc r1,r1,r1, asrs + bhs on the carry, never emitted for C
+func_02116fd0  runtime float compare: cmp r3, r0, lsl #1 with r3 = 0xff000000, bicmi / rsbmi pairs, same block as _fls / _fgr
+func_02117018  same as func_02116fd0 with cmphs chaining the two NaN tests
+func_021170d0  runtime float compare that returns its result in the CPU flags (movs r2,#1; bx lr / cmp r0,r1; bx lr)
+func_02117180  same, unordered result made in the flags by adds r2, r2, #0x10000000
+func_021174f0  runtime double compare that returns its result in the CPU flags, bls / blo back into its middle
+func_02117684  same, unordered result made in the flags by adds ip, ip, #0x10000000
+func_0211782c  same, unordered result made in the flags by adds ip, ip, #0
+_fdiv          soft-float division of the compiler runtime, 256-byte table inside the code, same block as _ddiv
+func_01ffd710  interrupt handler: loads lr with a code address then bx r0, push {lr} never popped on that path
+func_01ffd8bc  writes r4-r11 without saving them, never returns (bx ip to the program loaded in RAM)
+func_01ffd96c  word clear loop with stmlt r1!, {r0}, a conditional store-multiple the compiler never emits
+func_01ffd768  thread switch of the interrupt handler: msr cpsr_c mode switches, mrs / msr spsr, stm / ldm with ^ (user bank registers)
+func_0200e344  Thumb loop on the flags of subs (subs / bmi, no cmp): the game compiler (1.2/sp2p3 -thumb) always emits cmp after subs, in every loop shape tried
+func_0200e35c  same as func_0200e344 (subs r2, #4 / bmi, no cmp)
+func_0200e374  same as func_0200e344 (subs r2, #4 / bmi, no cmp)
+func_01ff9d88  Thumb: bcc on the carry of lsrs (the bit shifted out), a flag the compiler never reads from a shift; loop on subs / bne without cmp
+func_01ff9db8  Thumb loop on subs / bne without cmp, same proof as func_0200e344
+func_020fdc10  Thumb matrix helper with a one-register stmia r0!, {r1} and two registers zeroed for one stmia, never emitted for C; same block as func_020fdd1c
+func_020fdd1c  same instructions as the asm rotation helper func_02061c88 of the public GoldieLeGenie/DQIV-DECOMP (fx_mtx33.c)
+func_020fdd38  same instructions as the asm rotation helper func_02061ca4 of the public GoldieLeGenie/DQIV-DECOMP (fx_mtx33.c)
+func_0210639c  same instructions as the asm MI_CpuClear24 of the public GoldieLeGenie/DQIV-DECOMP (cpumem.c)
+func_01ff8000  sine lookup, Thumb. Probable, NOT proved: accepted by the project owner on 2026-12-30. No natural C gives index r0 / table r1 (about 1.5 million forms, 25 compilers), and the other game Thumb routines are assembly
+func_01ff8010  cosine lookup, same case as func_01ff8000

@@ -53,13 +53,13 @@ extern u8 data_0213bae8[];
 void func_020bd45c(void *a);
 void func_020c3764(void *a);
 f64 _dflt(s32 value);
-s32 func_02117574(f64 a, f64 b);
+s32 _dls(f64 a, f64 b);
 
 void func_020be27c(void) {
     func_020bd45c(data_0213b890.menu);
     if (data_0213b890.model != 0) {
         if (data_0213b890.zoom_step == 1) {
-            if (func_02117574(_dflt(data_0213b890.zoom), 144.0)) {
+            if (_dls(_dflt(data_0213b890.zoom), 144.0)) {
                 data_0213b890.zoom      = 0;
                 data_0213b890.zoom_step = 2;
             } else {

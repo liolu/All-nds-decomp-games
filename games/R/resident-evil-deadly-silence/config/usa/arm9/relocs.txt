@@ -31405,9 +31405,6 @@ from:0x02115ddc kind:arm_call to:0x02115dec module:main
 from:0x02115f34 kind:arm_branch to:0x02116a08 module:main
 from:0x02116a04 kind:arm_branch to:0x02115f38 module:main
 from:0x02116db4 kind:arm_branch to:0x021180a8 module:main
-from:0x02117570 kind:arm_branch to:0x02117504 module:main
-from:0x02117718 kind:arm_branch to:0x02117698 module:main
-from:0x021178c0 kind:arm_branch to:0x02117840 module:main
 from:0x021180a4 kind:arm_branch to:0x02116db8 module:main
 from:0x0211831c kind:arm_branch to:0x02118328 module:main
 from:0x0211833c kind:arm_branch to:0x021183e0 module:main

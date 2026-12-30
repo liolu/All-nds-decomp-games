@@ -51,7 +51,7 @@ extern Work data_0213b890;
 extern View data_0213ba90;
 void func_020b8324(s32 a);
 f64 _dflt(s32 value);
-s32 func_021175fc(f64 a, f64 b);
+s32 _dleq(f64 a, f64 b);
 void func_020be084(u16 a);
 
 static inline void SetRotation(View *view, s32 y, s32 x) {
@@ -73,7 +73,7 @@ void func_020be5e8(void) {
         zoom                = _dflt(data_0213b890.zoom);
         zoom += 144.0;
         data_0213b890.zoom = zoom;
-        if (func_021175fc(4896.0, _dflt(data_0213b890.zoom))) {
+        if (_dleq(4896.0, _dflt(data_0213b890.zoom))) {
             data_0213b890.zoom   = 0x1320;
             data_0213b890.step   = 2;
             data_0213b890.step2  = 0;

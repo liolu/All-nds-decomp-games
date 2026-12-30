@@ -1,7 +1,7 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-int func_0211771c(f64 a, f64 b);
+int _dgr(f64 a, f64 b);
 
 f64 func_02114dd0(f64 x) {
     int i0;
@@ -15,7 +15,7 @@ f64 func_02114dd0(f64 x) {
     j0 = ((i0 >> 20) & 0x7FF) - 0x3FF;
     if (j0 < 20) {
         if (j0 < 0) {
-            if (func_0211771c(1.0e300 + x, 0.0)) {
+            if (_dgr(1.0e300 + x, 0.0)) {
                 if (i0 >= 0) {
                     i0 = i1 = 0;
                 } else if (((i0 & 0x7FFFFFFF) | i1) != 0) {
@@ -28,7 +28,7 @@ f64 func_02114dd0(f64 x) {
             if (((i0 & i) | i1) == 0) {
                 return x;
             }
-            if (func_0211771c(1.0e300 + x, 0.0)) {
+            if (_dgr(1.0e300 + x, 0.0)) {
                 if (i0 < 0) {
                     i0 += 0x00100000 >> j0;
                 }
@@ -47,7 +47,7 @@ f64 func_02114dd0(f64 x) {
         if ((i1 & i) == 0) {
             return x;
         }
-        if (func_0211771c(1.0e300 + x, 0.0)) {
+        if (_dgr(1.0e300 + x, 0.0)) {
             if (i0 < 0) {
                 if (j0 == 20) {
                     i0 += 1;

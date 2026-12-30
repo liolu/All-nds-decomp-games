@@ -27,7 +27,7 @@ void func_0206fcf8(s32, s32, s32, s32);
 void func_020b8310(s32);
 f64 _dflt(s32);
 s32 _fgr(f32, f32);
-s32 func_02117574(f64, f64);
+s32 _dls(f64, f64);
 
 static inline s32 FxMul(s32 a, s32 b) {
     return (s32) (((s64) a * b + 0x800) >> 12);
