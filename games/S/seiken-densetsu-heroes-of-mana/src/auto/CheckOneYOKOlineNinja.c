@@ -1,82 +1,64 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
-
-typedef struct Out {
-    u8 a;
-    u8 b;
-    u8 c;
-    u8 d;
-    u16 lo : 12;
-    u16 hi : 4;
-    u16 unk_06;
-    u32 w8;
-} Out;
-typedef struct G {
-    u8 unk_00[0x2d8];
-    u32 *t2d8;
-    u16 cnt;
-    u8 unk_2de[2];
-    u8 *t2e0;
-} G;
-
-extern G *data_ov000_0204d468;
 
 s32 SetNowDownId_a(s32, s32, s32);
 s32 SetNowDownId_i(s32, s32, s32);
 s32 GetCanThroughKai(s32, s32, s32, s32, s32);
 
-Out *CheckOneYOKOlineNinja(u16 a0, Out *out, s32 x, s32 y, s32 dx, s32 dy, s32 n, u16 v5, u32 mask) {
+PathNode *CheckOneYOKOlineNinja(u16 direction, PathNode *node, s32 x, s32 y, s32 dx, s32 dy, s32 length, u16 parentNo,
+                                u32 mask) {
     s32 i;
-    G *g;
-    u32 w;
-    u32 v;
+    BattleState *battle;
+    u32 cellFlags;
+    u32 downId;
 
-    for (i = 0; i < n; i++) {
+    for (i = 0; i < length; i++) {
         if (x + i >= 0x28) {
             break;
         }
-        g = data_ov000_0204d468;
-        if (mask & g->t2d8[y * 0x28 + (x + i)]) {
+        battle = gBattle;
+        if (mask & battle->moveGrid[y * 0x28 + (x + i)]) {
             continue;
         }
-        if (*(u32 *) (g->t2e0 + ((u16 *) g->t2e0)[y * 0x28 + (x + i)]) & 1) {
+        if (*(u32 *) (battle->terrainGrid + ((u16 *) battle->terrainGrid)[y * 0x28 + (x + i)]) & 1) {
             continue;
         }
         if (i == 0 && dx == -1) {
-            v = SetNowDownId_a(x, y, mask);
-            w = SetNowDownId_i(x, y, v);
+            downId    = SetNowDownId_a(x, y, mask);
+            cellFlags = SetNowDownId_i(x, y, downId);
         } else {
-            v = GetCanThroughKai(dx + (x + i), y + dy, mask, (x + i), y);
-            w = SetNowDownId_i((x + i), y, v);
+            downId    = GetCanThroughKai(dx + (x + i), y + dy, mask, (x + i), y);
+            cellFlags = SetNowDownId_i((x + i), y, downId);
         }
-        if (w == 0) {
+        if (cellFlags == 0) {
             continue;
         }
-        if (w & data_ov000_0204d468->t2d8[y * 0x28 + (x + i)]) {
+        if (cellFlags & gBattle->moveGrid[y * 0x28 + (x + i)]) {
             continue;
         }
-        out->a  = (x + i);
-        out->b  = y;
-        out->w8 = w;
-        g       = data_ov000_0204d468;
-        v       = *(u32 *) (g->t2e0 + ((u16 *) g->t2e0)[y * 0x28 + (x + i)]);
-        for (i++; i < n; i++) {
+        node->x     = x + i;
+        node->y     = y;
+        node->unk_8 = cellFlags;
+        battle      = gBattle;
+        downId      = *(u32 *) (battle->terrainGrid + ((u16 *) battle->terrainGrid)[y * 0x28 + (x + i)]);
+        for (i++; i < length; i++) {
             if (x + i >= 0x28) {
                 break;
             }
-            if (w & g->t2d8[y * 0x28 + (x + i)]) {
+            if (cellFlags & battle->moveGrid[y * 0x28 + (x + i)]) {
                 break;
             }
-            if (v != *(u32 *) (g->t2e0 + ((u16 *) g->t2e0)[y * 0x28 + (x + i)])) {
+            if (downId != *(u32 *) (battle->terrainGrid + ((u16 *) battle->terrainGrid)[y * 0x28 + (x + i)])) {
                 break;
             }
         }
-        out->c  = x + i - out->a;
-        out->d  = 1;
-        out->hi = a0;
-        out->lo = v5;
-        data_ov000_0204d468->cnt++;
-        out++;
+        node->width       = x + i - node->x;
+        node->height      = 1;
+        node->direction   = direction;
+        node->parentIndex = parentNo;
+        gBattle->pathNodeCount++;
+        node++;
     }
-    return out;
+    return node;
 }

@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-M2C_UNK StringHash(s32);                   /* extern */
+s32 StringHash(s32);
 
-void KeyValHashKey(s32 *arg0) {
-    StringHash(*arg0);
+void KeyValHashKey(s32 *elem) {
+    StringHash(*elem);
 }

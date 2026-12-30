@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK DWCi_Acc_IsDirty();                      /* extern */
+s32 DWCi_Acc_IsDirty();
 
 void DWC_CheckDirtyFlag(void) {
     DWCi_Acc_IsDirty();

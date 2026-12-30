@@ -5,13 +5,13 @@ void WifiSetupButtonBar_Lock(void);
 void WifiSetupTask_Destroy(s32, s32);
 s32 WifiSetupFade_StartWait(s16);
 void WifiSetupApp_SetStateFunc(void *);
-extern s32 data_ov123_020dfb04;
+extern s32 sAossInputTask;
 extern void WifiSetupAoss_WaitFadeOut(void);
 
 void WifiSetupAoss_Exit(void) {
     s32 v;
     WifiSetupButtonBar_Lock();
-    v = data_ov123_020dfb04;
+    v = sAossInputTask;
     if (v != 0) {
         WifiSetupTask_Destroy(1, v);
     }

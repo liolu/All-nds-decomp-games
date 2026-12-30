@@ -1,10 +1,10 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-M2C_UNK PutOrderingDelete(s32);                   /* extern */
-extern void *data_ov000_02051548;
+s32 PutOrderingDelete(s32);
 
 void PutOrderingInitialize(void) {
-    PutOrderingDelete(M2C_FIELD(data_ov000_02051548, s32 *, 0x4AC));
-    M2C_FIELD(data_ov000_02051548, s32 *, 0x4AC) = 0;
+    PutOrderingDelete(gBattle->drawOrder);
+    gBattle->drawOrder = 0;
 }

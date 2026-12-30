@@ -59,9 +59,9 @@ typedef struct {
     u8 pad[0x110 - 0xc];
 } Obj;
 
-extern G *data_ov000_0204d468;
-extern Obj data_ov003_020acb90[];
-extern UA data_ov003_020acc78[];
+extern G *gBattle;
+extern Obj gUnits[];
+extern UA gUnitStatusPtrs[];
 
 void SetCameraObject(Obj *, s32);
 void Sys_LoadOverlayByIndex(s32);
@@ -77,37 +77,37 @@ s32 IntoShipInner(void) {
     UW *unit;
     u32 mode;
 
-    data_ov000_0204d468->w4.b15 = 1;
-    idx                         = data_ov000_0204d468->w10.idx;
+    gBattle->w4.b15 = 1;
+    idx             = gBattle->w10.idx;
     if (idx < 0x42) {
-        o = &data_ov003_020acb90[idx];
+        o = &gUnits[idx];
         if (o->f0) {
             SetCameraObject(o, 1);
-            data_ov000_0204d468->s1b4 = data_ov000_0204d468->s1c0;
-            data_ov000_0204d468->s1b8 = data_ov000_0204d468->s1c4;
-            data_ov000_0204d468->s1bc = data_ov000_0204d468->s1c8;
+            gBattle->s1b4 = gBattle->s1c0;
+            gBattle->s1b8 = gBattle->s1c4;
+            gBattle->s1bc = gBattle->s1c8;
         }
     }
-    if (data_ov000_0204d468->w4.mode == 0) {
+    if (gBattle->w4.mode == 0) {
         Sys_LoadOverlayByIndex(0x14);
-        InShipRoutine(data_ov000_0204d468->w14.x);
+        InShipRoutine(gBattle->w14.x);
         Sys_UnloadOverlayByIndex(0x14);
     }
-    g = data_ov000_0204d468;
+    g = gBattle;
     if (g->w4.kind == 0x19) {
         return 0;
     }
     idx = g->w10.idx;
-    o   = &data_ov003_020acb90[idx];
-    if (o->f0 && o->b29 && (unit = data_ov003_020acc78[idx].unit) != NULL && !unit->b23 && (mode = g->w4.mode) != 0) {
+    o   = &gUnits[idx];
+    if (o->f0 && o->b29 && (unit = gUnitStatusPtrs[idx].unit) != NULL && !unit->b23 && (mode = g->w4.mode) != 0) {
         if (g->w10.b29 && g->w10.b28) {
             SetTrsObjCommand(8, idx, mode, 0);
-            data_ov000_0204d468->w4.mode = 0;
+            gBattle->w4.mode = 0;
         } else {
-            if (g->w10.b29 && !data_ov000_0204d468->w10.b28) {
+            if (g->w10.b29 && !gBattle->w10.b28) {
                 TrsGodbeastCallToChild(idx, mode);
             }
-            data_ov000_0204d468->w8.low = data_ov000_0204d468->w10.idx;
+            gBattle->w8.low = gBattle->w10.idx;
             return 1;
         }
     }

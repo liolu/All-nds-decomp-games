@@ -1,5 +1,5 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-u32 data_ov123_020e454c[1];
-u32 data_ov123_020e4550[16];
+u32 sTitleMessageShown[1];
+u32 sLocalizedPathBuf[16];

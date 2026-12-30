@@ -1,22 +1,7 @@
+#include "game_state.h"
 #include "m2c.h"
+#include "ov120_state.h"
 
-typedef struct {
-    u8 pad[0x1090];
-    u32 a[2];
-} W;
-
-typedef struct {
-    u8 pad[0x2c];
-    W *p;
-} P;
-
-typedef struct {
-    u8 pad[0xa14];
-    u32 f;
-} Q;
-
-extern P *data_0203673c;
-extern Q data_ov120_020f46dc;
 void GX_SetBankForBG(s32);
 void FreeBattle_ClearVideo(void);
 void FreeBattle_InitVideo(void);
@@ -41,13 +26,13 @@ s32 FreeBattle_Run(void) {
         return -1;
     }
     FreeBattle_LoadGraphics();
-    data_ov120_020f46dc.f &= ~0x1000000;
-    data_ov120_020f46dc.f &= ~0x400000;
+    sFreeBattleWork.inputFlags &= ~0x1000000;
+    sFreeBattleWork.unk_A14_22 = 0;
     FreeBattle_InitMenuState();
     i   = 0;
     acc = 0;
     do {
-        acc |= data_0203673c->p->a[i];
+        acc |= gGameData->save->freeBattleBits[i];
         i++;
     } while (i < 2);
     if (acc == 0) {

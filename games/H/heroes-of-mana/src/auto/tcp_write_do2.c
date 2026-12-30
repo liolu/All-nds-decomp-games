@@ -1,14 +1,14 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-s32 tcp_write_do(M2C_UNK, s32, s32, s32);    /* extern */
+s32 tcp_write_do(s32, s32, s32, s32);
 
-void tcp_write_do2(M2C_UNK arg0, s32 arg1, M2C_UNK arg2, s32 arg3, s32 arg4, s32 arg5) {
-    if (tcp_write_do(arg0, arg1, arg4, arg5) == 0) {
+void tcp_write_do2(s32 data, s32 length, s32 data2, s32 length2, s32 socket, s32 flags) {
+    if (tcp_write_do(data, length, socket, flags) == 0) {
         return;
     }
-    if (arg3 == 0) {
+    if (length2 == 0) {
         return;
     }
-    tcp_write_do(arg2, arg3, arg4, 0);
+    tcp_write_do(data2, length2, socket, 0);
 }

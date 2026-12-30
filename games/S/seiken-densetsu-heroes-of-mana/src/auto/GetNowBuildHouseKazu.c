@@ -1,22 +1,18 @@
 /* compiler: 1.2/sp3 -profile */
-typedef struct {
-    unsigned f : 4;
-    unsigned g : 28;
-    unsigned h;
-} E;
-int GetNowBuildHouseKazu(unsigned char *p) {
-    E *q;
-    int n;
+#include "game_state.h"
+int GetNowBuildHouseKazu(Nation *nation) {
+    FacilitySlot *slot;
+    int count;
     int i;
-    n = 0;
-    i = 0;
-    q = (E *) (p + 0x21C);
+    count = 0;
+    i     = 0;
+    slot  = nation->facilities;
     do {
         i++;
-        if (q->f) {
-            n++;
+        if (slot->state) {
+            count++;
         }
-        q++;
+        slot++;
     } while (i < 9);
-    return n;
+    return count;
 }

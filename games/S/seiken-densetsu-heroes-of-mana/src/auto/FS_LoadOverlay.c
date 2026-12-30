@@ -1,23 +1,23 @@
 #include "m2c.h"
 
-M2C_UNK FS_InitFile(M2C_UNK *);
-M2C_UNK FS_CloseFile(M2C_UNK *);
-M2C_UNK FS_WaitAsync(M2C_UNK *);
-s32 FS_LoadOverlayInfo(M2C_UNK *, M2C_UNK, M2C_UNK);
-M2C_UNK FS_LoadOverlayImageAsync(M2C_UNK *, M2C_UNK *);
-M2C_UNK FS_StartOverlay(M2C_UNK *);
+s32 FS_InitFile(s32 *);
+s32 FS_CloseFile(s32 *);
+s32 FS_WaitAsync(s32 *);
+s32 FS_LoadOverlayInfo(s32 *, s32, s32);
+s32 FS_LoadOverlayImageAsync(s32 *, s32 *);
+s32 FS_StartOverlay(s32 *);
 
-s32 FS_LoadOverlay(M2C_UNK arg0, M2C_UNK arg1) {
-    u8 sp2C[72];
-    u8 sp0[44];
+s32 FS_LoadOverlay(s32 target, s32 overlayId) {
+    u8 digestBuf[72];
+    u8 overlayInfo[44];
 
-    if (FS_LoadOverlayInfo(sp0, arg0, arg1) == 0) {
+    if (FS_LoadOverlayInfo(overlayInfo, target, overlayId) == 0) {
         return 0;
     }
-    FS_InitFile(sp2C);
-    FS_LoadOverlayImageAsync(sp0, sp2C);
-    FS_WaitAsync(sp2C);
-    FS_CloseFile(sp2C);
-    FS_StartOverlay(sp0);
+    FS_InitFile(digestBuf);
+    FS_LoadOverlayImageAsync(overlayInfo, digestBuf);
+    FS_WaitAsync(digestBuf);
+    FS_CloseFile(digestBuf);
+    FS_StartOverlay(overlayInfo);
     return 1;
 }

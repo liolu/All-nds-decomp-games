@@ -46,11 +46,11 @@ typedef struct {
     u8 pad[0xa0];
     u32 a0;
 } Cfg;
-extern Game *data_ov000_0204d468;
-extern SlotA data_ov003_020acb90[];
-extern SlotB data_ov003_020acc78[];
-extern Cfg *data_02038588;
-extern u8 data_ov003_020a5aa4[];
+extern Game *gBattle;
+extern SlotA gUnits[];
+extern SlotB gUnitStatusPtrs[];
+extern Cfg *gSoundWork;
+extern u8 sArrowVtxTable[];
 void VBlankIntrWaitInGame(void);
 void TrsGodbeastCallToChild(u32, u32);
 s32 CallTrsForMainLoop(void);
@@ -58,28 +58,27 @@ void BGM_Change(s32);
 
 s32 CallGodBeast(void) {
     s32 i;
-    u32 idx = data_ov000_0204d468->f8_0;
+    u32 idx = gBattle->f8_0;
     Beast *b;
 
-    if (data_ov003_020acb90[idx].b0 && (b = data_ov003_020acc78[idx].p) != 0 && !b->fl.b23 &&
-        data_ov000_0204d468->f4_27 != 0) {
-        if (data_ov000_0204d468->f10_29 && !data_ov000_0204d468->f10_28) {
+    if (gUnits[idx].b0 && (b = gUnitStatusPtrs[idx].p) != 0 && !b->fl.b23 && gBattle->f4_27 != 0) {
+        if (gBattle->f10_29 && !gBattle->f10_28) {
             VBlankIntrWaitInGame();
-            TrsGodbeastCallToChild(data_ov000_0204d468->f10_18, data_ov000_0204d468->f4_27);
+            TrsGodbeastCallToChild(gBattle->f10_18, gBattle->f4_27);
             for (i = 0; i < 0x3c; i++) {
                 VBlankIntrWaitInGame();
                 if (CallTrsForMainLoop() == 0) {
-                    data_ov000_0204d468->f10_0 = 1;
+                    gBattle->f10_0 = 1;
                 }
             }
         }
-        data_ov000_0204d468->f24 = (data_ov000_0204d468->f24 & ~0xff) | (data_02038588->a0 & 0xff);
+        gBattle->f24 = (gBattle->f24 & ~0xff) | (gSoundWork->a0 & 0xff);
         BGM_Change(0);
-        data_ov000_0204d468->f28 = (data_ov003_020a5aa4 + 0x3d3)[data_ov000_0204d468->f4_27];
-        data_ov000_0204d468->f2c = 1;
+        gBattle->f28 = (sArrowVtxTable + 0x3d3)[gBattle->f4_27];
+        gBattle->f2c = 1;
         return 1;
     }
-    data_ov000_0204d468->f4_17 = 0;
-    data_ov000_0204d468->f4_27 = 0;
+    gBattle->f4_17 = 0;
+    gBattle->f4_27 = 0;
     return 0;
 }

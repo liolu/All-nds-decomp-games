@@ -6,10 +6,10 @@ typedef int s32;
 typedef short s16;
 extern void MI_CpuFill8(void *, int, int);
 extern void tcp_send_handshake(void *, int, int);
-extern u8 data_ov123_020da838[];
+extern u8 sTcpRstSocket[];
 
 void tcp_send_rst(u8 *a, u8 *b, s32 c, s32 d) {
-    u8 *p = data_ov123_020da838;
+    u8 *p = sTcpRstSocket;
     u16 t, t2;
     MI_CpuFill8(p, 0, 0x64);
     t                   = *(u16 *) (b + 2);
@@ -31,7 +31,7 @@ void tcp_send_rst(u8 *a, u8 *b, s32 c, s32 d) {
     t2                  = *(u16 *) (b + 6);
     *(u32 *) (p + 0x24) = c + (((u16) ((t >> 8) | (t << 8)) << 16) | (u16) ((t2 >> 8) | (t2 << 8)));
     if (b[0xD] & 3) {
-        *(u32 *) (p + 0x24) = *(u32 *) (p + 0x24) + 1;
+        *(u32 *) (p + 0x24) += 1;
     }
     tcp_send_handshake(p, 0x14, d);
 }

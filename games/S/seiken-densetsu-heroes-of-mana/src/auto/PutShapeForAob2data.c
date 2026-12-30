@@ -1,4 +1,5 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
 typedef struct {
@@ -6,7 +7,7 @@ typedef struct {
     s16 y0;
     s16 x1;
     s16 y1;
-} Rect;
+} Bounds16;
 
 typedef struct {
     u16 vram[2][2];
@@ -49,48 +50,11 @@ typedef struct {
     void (*call)(void *, int *, void *);
 } Aob2Work;
 
-typedef struct ObjNode {
-    s16 z;
-    u16 rot;
-    s16 sx;
-    s16 sy;
-    u16 attr0;
-    u16 attr1;
-    u16 attr2;
-    u8 pri;
-    u8 same;
-    struct ObjNode *next;
-} ObjNode;
-
-typedef struct {
-    u16 n;
-    u16 pad;
-    ObjNode *head;
-    ObjNode nodes[192];
-} ObjList;
-
-typedef struct {
-    u8 unk_0[0x14];
-    u32 f14_0 : 1;
-    u32 f14_1 : 31;
-} Sys;
-
-typedef struct {
-    u8 unk_0[0x15c];
-    struct {
-        u8 *chr;
-        u8 unk_4[0x420];
-        u8 map[0x8c];
-    } eng[2];
-} Gfx;
-
-extern ObjList data_ov003_020aa93c[];
-extern Sys *data_ov000_0204d468;
-extern Gfx *data_ov000_0204d46c;
-extern u8 data_ov003_020a3994[][4];
-extern u8 data_ov003_020a3984[][4];
-extern s16 data_ov003_020a258c[];
-extern s16 data_ov003_020a238c[];
+extern DisplayWork *gDisplay;
+extern u8 sOamWidthTable[][4];
+extern u8 sOamHeightTable[][4];
+extern s16 sSpriteSinTable[];
+extern s16 sSpriteCosTable[];
 
 void ResetVramMapX(int, int, int);
 u16 SearchCanUseVramNo(int, int);
@@ -98,62 +62,62 @@ void MIi_CpuCopy16(void *, void *, int);
 void setPutObjData2(u16, int);
 
 /* copies 256-colour cells and moves the used pixels to the given palette row */
-static inline void CopyChr256(u8 *chr, int no, u32 *dst, int size, int pal) {
-    u8 *p;
+static inline void CopyChr256(u8 *chars, int no, u32 *dst, int size, int paletteNo) {
+    u8 *node;
     u32 v;
     s32 j;
     s32 i;
-    s32 c;
-    p = chr + no * 64;
+    s32 cosValue;
+    node = chars + no * 64;
     for (i = 0; i < size >> 2; i++) {
         v = 0;
-        for (j = 0; j < 4; j++, p++) {
-            c = *p;
-            if (c != 0) {
-                v |= (c | pal) << (j * 8);
+        for (j = 0; j < 4; j++, node++) {
+            cosValue = *node;
+            if (cosValue != 0) {
+                v |= (cosValue | paletteNo) << (j * 8);
             }
         }
         *dst++ = v;
     }
 }
 
-void PutShapeForAob2data(Aob2Work *o, s16 x, s16 y, s16 z, u16 *d, Rect *rc, Rect *base, u16 idx) {
-    s32 s;
-    u16 a1;
-    int palOfs;
-    u8 *chr;
-    ObjNode *p;
+void PutShapeForAob2data(Aob2Work *sprite, s16 x, s16 y, s16 z, u16 *data, Bounds16 *bounds, Bounds16 *pivot, u16 screen) {
+    s32 sinValue;
+    u16 oamAttr1;
+    int paletteOffset;
+    u8 *chars;
+    PutObjNode *node;
     u16 k;
-    int c;
-    s32 ox;
-    u16 num;
+    int cosValue;
+    s32 offsetX;
+    u16 oamCount;
     u16 tiles;
     u16 i;
-    u16 cnt;
-    int a2;
+    u16 nodeCount;
+    int oamAttr2;
     s16 rot;
     s16 sx;
     s16 sy;
     s16 lastSx;
     s16 lastSy;
     int change;
-    int pal;
-    int a0;
-    u16 vr;
-    s32 oy;
-    int px;
-    u16 v0;
-    int py;
-    u16 ry;
-    u16 h;
-    u16 w;
-    u16 rx;
+    int paletteNo;
+    int oamAttr0;
+    u16 vramNo;
+    s32 offsetY;
+    int rotX;
+    u16 newVramNo;
+    int rotY;
+    u16 halfH;
+    u16 tileH;
+    u16 tileW;
+    u16 halfW;
     int full;
-    cnt    = data_ov003_020aa93c[idx].n;
+    nodeCount = gPutObjLists[screen].count;
     lastSy = lastSx = 0x7FFF;
-    if (data_ov000_0204d468->f14_0) {
+    if (gBattle->unk_14_0) {
         change = 1;
-    } else if (o->cell != o->last[idx]) {
+    } else if (sprite->cell != sprite->last[screen]) {
         change = 1;
     } else {
         change = 0;
@@ -161,206 +125,210 @@ void PutShapeForAob2data(Aob2Work *o, s16 x, s16 y, s16 z, u16 *d, Rect *rc, Rec
     if (x > 0x140 || x < -0x40 || y > 0xE0 || y < -0x40) {
         return;
     }
-    chr = (u8 *) d + d[0];
-    if (o->cell >= d[2]) {
+    chars = (u8 *) data + data[0];
+    if (sprite->cell >= data[2]) {
         return;
     }
-    if (d[2] & 0x8000) {
+    if (data[2] & 0x8000) {
         full = 1;
     } else {
         full = 0;
     }
     if (change) {
-        o->side[idx] ^= 1;
-        o->state = -1;
-        if (o->vram[idx][o->side[idx]] != 0xFFFF) {
-            ResetVramMapX(o->vram[idx][o->side[idx]], o->size[idx][o->side[idx]], idx);
-            o->vram[idx][o->side[idx]] = 0xFFFF;
+        sprite->side[screen] ^= 1;
+        sprite->state = -1;
+        if (sprite->vram[screen][sprite->side[screen]] != 0xFFFF) {
+            ResetVramMapX(sprite->vram[screen][sprite->side[screen]], sprite->size[screen][sprite->side[screen]], screen);
+            sprite->vram[screen][sprite->side[screen]] = 0xFFFF;
         }
-        v0                         = SearchCanUseVramNo(o->size[idx][o->side[idx]], idx);
-        o->vram[idx][o->side[idx]] = v0;
-        for (k = 0; k < o->size[idx][o->side[idx]]; k++) {
-            data_ov000_0204d46c->eng[idx].map[(v0 + k) / 8] |= 1 << ((v0 + k) & 7);
+        newVramNo                                  = SearchCanUseVramNo(sprite->size[screen][sprite->side[screen]], screen);
+        sprite->vram[screen][sprite->side[screen]] = newVramNo;
+        for (k = 0; k < sprite->size[screen][sprite->side[screen]]; k++) {
+            gDisplay->eng[screen].map[(newVramNo + k) / 8] |= 1 << ((newVramNo + k) & 7);
         }
     } else {
-        if (o->vram[idx][o->side[idx] ^ 1] != 0xFFFF) {
-            ResetVramMapX(o->vram[idx][o->side[idx] ^ 1], o->size[idx][o->side[idx] ^ 1], idx);
-            o->vram[idx][o->side[idx] ^ 1] = 0xFFFF;
+        if (sprite->vram[screen][sprite->side[screen] ^ 1] != 0xFFFF) {
+            ResetVramMapX(sprite->vram[screen][sprite->side[screen] ^ 1], sprite->size[screen][sprite->side[screen] ^ 1],
+                          screen);
+            sprite->vram[screen][sprite->side[screen] ^ 1] = 0xFFFF;
         }
     }
-    vr     = o->vram[idx][o->side[idx]];
-    p      = &data_ov003_020aa93c[idx].nodes[data_ov003_020aa93c[idx].n];
-    d      = (u16 *) ((u8 *) d + (d + 3)[o->cell]);
-    palOfs = o->pal[idx];
-    pal    = palOfs;
-    num    = *d;
-    d++;
+    vramNo        = sprite->vram[screen][sprite->side[screen]];
+    node          = &gPutObjLists[screen].nodes[gPutObjLists[screen].count];
+    data          = (u16 *) ((u8 *) data + (data + 3)[sprite->cell]);
+    paletteOffset = sprite->pal[screen];
+    paletteNo     = paletteOffset;
+    oamCount      = *data;
+    data++;
     if (full) {
-        pal = palOfs >> 4;
+        paletteNo = paletteOffset >> 4;
     }
-    palOfs = (palOfs & 0xF) << 4;
-    if (base != 0 && o->affine) {
-        x += (base->x1 + base->x0) / 2;
-        y += (base->y1 + base->y0) / 2;
+    paletteOffset = (paletteOffset & 0xF) << 4;
+    if (pivot != 0 && sprite->affine) {
+        x += (pivot->x1 + pivot->x0) / 2;
+        y += (pivot->y1 + pivot->y0) / 2;
     }
-    for (i = 0; i < num; i++) {
-        a0 = d[0];
-        a1 = d[1];
-        a2 = d[2];
-        d += 3;
-        ox = a1 & 0x1FF;
-        if (ox > 0xFF) {
-            ox -= 0x200;
+    for (i = 0; i < oamCount; i++) {
+        oamAttr0 = data[0];
+        oamAttr1 = data[1];
+        oamAttr2 = data[2];
+        data += 3;
+        offsetX = oamAttr1 & 0x1FF;
+        if (offsetX > 0xFF) {
+            offsetX -= 0x200;
         }
-        oy = a0 & 0xFF;
-        if (oy > 0x7F) {
-            oy -= 0x100;
+        offsetY = oamAttr0 & 0xFF;
+        if (offsetY > 0x7F) {
+            offsetY -= 0x100;
         }
-        if (o->flipX) {
-            ox = -(ox + ((u8 *) data_ov003_020a3994[a0 >> 14])[a1 >> 14] * 8);
-            a1 ^= 0x1000;
+        if (sprite->flipX) {
+            offsetX = -(offsetX + ((u8 *) sOamWidthTable[oamAttr0 >> 14])[oamAttr1 >> 14] * 8);
+            oamAttr1 ^= 0x1000;
         }
-        h     = ((u8 *) data_ov003_020a3984[a0 >> 14])[a1 >> 14];
-        w     = ((u8 *) data_ov003_020a3994[a0 >> 14])[a1 >> 14];
-        tiles = w * h;
+        tileH = ((u8 *) sOamHeightTable[oamAttr0 >> 14])[oamAttr1 >> 14];
+        tileW = ((u8 *) sOamWidthTable[oamAttr0 >> 14])[oamAttr1 >> 14];
+        tiles = tileW * tileH;
         if (full) {
             tiles *= 2;
         }
-        if (oy + y < -0x40) {
+        if (offsetY + y < -0x40) {
             if (change) {
                 if (full == 0) {
-                    MIi_CpuCopy16(chr + (a2 & 0x3FF) * 32, data_ov000_0204d46c->eng[idx].chr + vr * 128, tiles * 32);
+                    MIi_CpuCopy16(chars + (oamAttr2 & 0x3FF) * 32, gDisplay->eng[screen].chr + vramNo * 128, tiles * 32);
                 } else {
-                    CopyChr256(chr, a2 & 0x3FF, (u32 *) (data_ov000_0204d46c->eng[idx].chr + vr * 128), tiles * 32, palOfs);
+                    CopyChr256(chars, oamAttr2 & 0x3FF, (u32 *) (gDisplay->eng[screen].chr + vramNo * 128), tiles * 32,
+                               paletteOffset);
                 }
             }
-            vr = vr + (tiles + 3) / 4;
+            vramNo += (tiles + 3) / 4;
             continue;
         }
-        if (o->affine) {
-            rx  = w * 4;
-            rot = o->rot & 0xFF;
-            ry  = h * 4;
-            sx  = o->sx;
-            sy  = o->sy;
-            if (base != 0) {
-                ox -= (base->x1 + base->x0) / 2;
-                oy -= (base->y1 + base->y0) / 2;
+        if (sprite->affine) {
+            halfW = tileW * 4;
+            rot   = sprite->rot & 0xFF;
+            halfH = tileH * 4;
+            sx    = sprite->sx;
+            sy    = sprite->sy;
+            if (pivot != 0) {
+                offsetX -= (pivot->x1 + pivot->x0) / 2;
+                offsetY -= (pivot->y1 + pivot->y0) / 2;
             }
-            if (o->fit) {
-                px = sx * (ox + rx) / 290;
-                py = sy * (oy + ry) / 290;
+            if (sprite->fit) {
+                rotX = sx * (offsetX + halfW) / 290;
+                rotY = sy * (offsetY + halfH) / 290;
             } else {
-                px = sx * (ox + rx) >> 8;
-                py = sy * (oy + ry) >> 8;
+                rotX = sx * (offsetX + halfW) >> 8;
+                rotY = sy * (offsetY + halfH) >> 8;
             }
-            s  = data_ov003_020a258c[rot];
-            c  = data_ov003_020a238c[rot];
-            oy = (s16) ((py * c - px * s) >> 8) - ry;
-            ox = (s16) ((px * c + py * s) >> 8) - rx;
-            if (o->twice) {
-                oy -= ry;
-                ox -= rx;
-                rx *= 2;
-                ry *= 2;
+            sinValue = sSpriteSinTable[rot];
+            cosValue = sSpriteCosTable[rot];
+            offsetY  = (s16) ((rotY * cosValue - rotX * sinValue) >> 8) - halfH;
+            offsetX  = (s16) ((rotX * cosValue + rotY * sinValue) >> 8) - halfW;
+            if (sprite->twice) {
+                offsetY -= halfH;
+                offsetX -= halfW;
+                halfW *= 2;
+                halfH *= 2;
             }
-            if (rc != 0) {
-                if (rc->y0 > oy) {
-                    rc->y0 = oy;
+            if (bounds != 0) {
+                if (bounds->y0 > offsetY) {
+                    bounds->y0 = offsetY;
                 }
-                if (rc->y1 < oy + (u16) (ry * 2)) {
-                    rc->y1 = oy + (u16) (ry * 2);
+                if (bounds->y1 < offsetY + (u16) (halfH * 2)) {
+                    bounds->y1 = offsetY + (u16) (halfH * 2);
                 }
-                if (rc->x0 > ox) {
-                    rc->x0 = ox;
+                if (bounds->x0 > offsetX) {
+                    bounds->x0 = offsetX;
                 }
-                if (rc->x1 < ox + (u16) (rx * 2)) {
-                    rc->x1 = ox + (u16) (rx * 2);
+                if (bounds->x1 < offsetX + (u16) (halfW * 2)) {
+                    bounds->x1 = offsetX + (u16) (halfW * 2);
                 }
             }
-            ox += x;
-            oy += y;
-            p->attr0 = (a0 & 0xDF00) | (oy & 0xFF) | 0x100 | (o->twice << 9);
-            p->attr1 = (a1 & 0xFE00) | (ox & 0x1FF);
-            if (o->ownPal) {
-                p->attr2 = vr | (pal << 12) | (o->pri << 10);
+            offsetX += x;
+            offsetY += y;
+            node->attr0 = (oamAttr0 & 0xDF00) | (offsetY & 0xFF) | 0x100 | (sprite->twice << 9);
+            node->attr1 = (oamAttr1 & 0xFE00) | (offsetX & 0x1FF);
+            if (sprite->ownPal) {
+                node->attr2 = vramNo | (paletteNo << 12) | (sprite->pri << 10);
             } else {
-                p->attr2 = vr | ((a2 & 0xF000) + (pal << 12)) | (o->pri << 10);
+                node->attr2 = vramNo | ((oamAttr2 & 0xF000) + (paletteNo << 12)) | (sprite->pri << 10);
             }
-            p->rot = rot;
-            if (a1 & 0x1000) {
-                p->sx = -sx;
+            node->rot = rot;
+            if (oamAttr1 & 0x1000) {
+                node->offsetX = -sx;
             } else {
-                p->sx = sx;
+                node->offsetX = sx;
             }
-            if (a1 & 0x2000) {
-                p->sy = -sy;
+            if (oamAttr1 & 0x2000) {
+                node->offsetY = -sy;
             } else {
-                p->sy = sy;
+                node->offsetY = sy;
             }
         } else {
-            if (rc != 0) {
-                if (rc->y0 > oy) {
-                    rc->y0 = oy;
+            if (bounds != 0) {
+                if (bounds->y0 > offsetY) {
+                    bounds->y0 = offsetY;
                 }
-                if (rc->y1 < oy + ((u8 *) data_ov003_020a3984[a0 >> 14])[a1 >> 14] * 8) {
-                    rc->y1 = oy + ((u8 *) data_ov003_020a3984[a0 >> 14])[a1 >> 14] * 8;
+                if (bounds->y1 < offsetY + ((u8 *) sOamHeightTable[oamAttr0 >> 14])[oamAttr1 >> 14] * 8) {
+                    bounds->y1 = offsetY + ((u8 *) sOamHeightTable[oamAttr0 >> 14])[oamAttr1 >> 14] * 8;
                 }
-                if (rc->x0 > ox) {
-                    rc->x0 = ox;
+                if (bounds->x0 > offsetX) {
+                    bounds->x0 = offsetX;
                 }
-                if (rc->x1 < ox + ((u8 *) data_ov003_020a3994[a0 >> 14])[a1 >> 14] * 8) {
-                    rc->x1 = ox + ((u8 *) data_ov003_020a3994[a0 >> 14])[a1 >> 14] * 8;
+                if (bounds->x1 < offsetX + ((u8 *) sOamWidthTable[oamAttr0 >> 14])[oamAttr1 >> 14] * 8) {
+                    bounds->x1 = offsetX + ((u8 *) sOamWidthTable[oamAttr0 >> 14])[oamAttr1 >> 14] * 8;
                 }
             }
-            ox += x;
-            oy += y;
-            p->attr0 = (oy & 0xFF) | (a0 & 0xDF00);
-            p->attr1 = (ox & 0x1FF) | (a1 & 0xFE00);
-            if (o->ownPal) {
-                p->attr2 = vr | (pal << 12) | (o->pri << 10);
+            offsetX += x;
+            offsetY += y;
+            node->attr0 = (offsetY & 0xFF) | (oamAttr0 & 0xDF00);
+            node->attr1 = (offsetX & 0x1FF) | (oamAttr1 & 0xFE00);
+            if (sprite->ownPal) {
+                node->attr2 = vramNo | (paletteNo << 12) | (sprite->pri << 10);
             } else {
-                p->attr2 = vr | ((a2 & 0xF000) + (pal << 12)) | (o->pri << 10);
+                node->attr2 = vramNo | ((oamAttr2 & 0xF000) + (paletteNo << 12)) | (sprite->pri << 10);
             }
         }
-        if (o->semi) {
-            p->attr0 |= 0x400;
+        if (sprite->semi) {
+            node->attr0 |= 0x400;
         }
-        if (o->window) {
-            p->attr0 |= 0x800;
+        if (sprite->window) {
+            node->attr0 |= 0x800;
         }
-        if (o->mosaic) {
-            p->attr0 |= 0x1000;
+        if (sprite->mosaic) {
+            node->attr0 |= 0x1000;
         }
-        p->attr0 |= full << 13;
-        if (oy < 0xC0 && ox < 0x100) {
-            p->z    = z + o->z;
-            p->pri  = o->pri;
-            p->next = 0;
-            if (p->sx == lastSx && p->sy == lastSy) {
-                p->same = 1;
+        node->attr0 |= full << 13;
+        if (offsetY < 0xC0 && offsetX < 0x100) {
+            node->depth = z + sprite->z;
+            node->pri   = sprite->pri;
+            node->next  = 0;
+            if (node->offsetX == lastSx && node->offsetY == lastSy) {
+                node->same = 1;
             } else {
-                p->same = 0;
-                lastSx  = p->sx;
-                lastSy  = p->sy;
+                node->same = 0;
+                lastSx     = node->offsetX;
+                lastSy     = node->offsetY;
             }
-            cnt++;
-            p++;
+            nodeCount++;
+            node++;
         }
         if (change) {
             if (full == 0) {
-                MIi_CpuCopy16(chr + (a2 & 0x3FF) * 32, data_ov000_0204d46c->eng[idx].chr + vr * 128, tiles * 32);
+                MIi_CpuCopy16(chars + (oamAttr2 & 0x3FF) * 32, gDisplay->eng[screen].chr + vramNo * 128, tiles * 32);
             } else {
-                CopyChr256(chr, a2 & 0x3FF, (u32 *) (data_ov000_0204d46c->eng[idx].chr + vr * 128), tiles * 32, palOfs);
+                CopyChr256(chars, oamAttr2 & 0x3FF, (u32 *) (gDisplay->eng[screen].chr + vramNo * 128), tiles * 32,
+                           paletteOffset);
             }
         }
-        vr = vr + (tiles + 3) / 4;
+        vramNo += (tiles + 3) / 4;
     }
-    if (o->useCall) {
-        o->call(o->arg, &o->state, data_ov000_0204d46c->eng[idx].chr + o->vram[idx][o->side[idx]] * 128);
+    if (sprite->useCall) {
+        sprite->call(sprite->arg, &sprite->state,
+                     gDisplay->eng[screen].chr + sprite->vram[screen][sprite->side[screen]] * 128);
     }
-    if (cnt - data_ov003_020aa93c[idx].n != 0) {
-        setPutObjData2(cnt - data_ov003_020aa93c[idx].n, idx);
+    if (nodeCount - gPutObjLists[screen].count != 0) {
+        setPutObjData2(nodeCount - gPutObjLists[screen].count, screen);
     }
-    o->last[idx] = o->cell;
+    sprite->last[screen] = sprite->cell;
 }

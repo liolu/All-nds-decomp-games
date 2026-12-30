@@ -1,71 +1,64 @@
+#include "game_state.h"
 #include "m2c.h"
 
-s32 _s32_div_f(s32, u16);                        /* extern */
-s32 distanceForRecover(s32, void *);               /* extern */
-s32 GetAooNoFromCharNo(M2C_UNK);                   /* extern */
-M2C_UNK changeOcc(M2C_UNK, void *, s32, M2C_UNK); /* extern */
-s32 distanceForBattle(s32, void *);               /* extern */
-M2C_UNK ReadySetUpWaza(void *);                /* extern */
-s32 GetEnemyInOneUnitSite(void *);                    /* extern */
-s32 GetUnitOfFunc(void *, M2C_UNK, M2C_UNK, M2C_UNK *); /* extern */
-extern void *data_ov000_0204d468;
-extern M2C_UNK SearchGoddessOrHookWithShipFunc;
+s32 distanceForRecover(s32, Unit *);
+s32 GetAooNoFromCharNo(s32);
+s32 changeOcc(s32, Unit *, s32, s32);
+s32 distanceForBattle(s32, Unit *);
+s32 ReadySetUpWaza(Unit *);
+s32 GetEnemyInOneUnitSite(Unit *);
+s32 GetUnitOfFunc(Unit *, s32, s32, void *);
+extern void SearchGoddessOrHookWithShipFunc(void);
 
-void UnitLogic_Think47_BossRetreatHunt7(void *arg0) {
-    s32 temp_r0;
-    s32 temp_r0_2;
-    s32 temp_r0_3;
-    s32 temp_r0_4;
-    void *temp_r1;
-    void *temp_r1_2;
-    void *temp_r1_3;
-    void *temp_r1_4;
+void UnitLogic_Think47_BossRetreatHunt7(Unit *aoo) {
+    s32 healerNo;
+    s32 enemyNo;
+    s32 healerNo2;
+    s32 charNo;
+    UnitStatus *status;
 
-    temp_r1 = M2C_FIELD(arg0, void **, 0xE8);
-    if (_s32_div_f(M2C_FIELD(temp_r1, u16 *, 0x10) * 0x64, M2C_FIELD(temp_r1, u16 *, 0x12)) < 0x1E) {
-        M2C_FIELD(data_ov000_0204d468, s32 *, 0x8C) = (s32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0x8C) | 0x1000);
-        temp_r1_2                                   = M2C_FIELD(arg0, void **, 0xE8);
-        if (_s32_div_f(M2C_FIELD(temp_r1_2, u16 *, 0x10) * 0x64, M2C_FIELD(temp_r1_2, u16 *, 0x12)) > 0x50) {
-            M2C_FIELD(data_ov000_0204d468, s32 *, 0x8C) = (s32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0x8C) ^ 0x1000);
+    status = aoo->status;
+    if (status->hp * 100 / status->maxHp < 0x1E) {
+        gBattle->scriptFlags |= 0x1000;
+        status = aoo->status;
+        if (status->hp * 100 / status->maxHp > 0x50) {
+            gBattle->scriptFlags ^= 0x1000;
         }
-        temp_r0 = GetUnitOfFunc(arg0, 0, 1, &SearchGoddessOrHookWithShipFunc);
-        if (temp_r0 != -1) {
-            if (distanceForRecover(temp_r0, arg0) == 1) {
-                changeOcc(0, arg0, temp_r0, 0);
+        healerNo = GetUnitOfFunc(aoo, 0, 1, SearchGoddessOrHookWithShipFunc);
+        if (healerNo != -1) {
+            if (distanceForRecover(healerNo, aoo) == 1) {
+                changeOcc(0, aoo, healerNo, 0);
                 return;
             }
-            changeOcc(6, arg0, temp_r0, 0);
+            changeOcc(6, aoo, healerNo, 0);
             return;
         }
-        goto block_7;
     }
-block_7:
-    temp_r0_2 = GetEnemyInOneUnitSite(arg0);
-    if (temp_r0_2 == -1) {
-        temp_r0_3 = GetUnitOfFunc(arg0, 0, 1, &SearchGoddessOrHookWithShipFunc);
-        if ((temp_r0_3 != -1) && (distanceForRecover(temp_r0_3, arg0) == 1)) {
-            temp_r1_3 = M2C_FIELD(arg0, void **, 0xE8);
-            if (_s32_div_f(M2C_FIELD(temp_r1_3, u16 *, 0x10) * 0x64, M2C_FIELD(temp_r1_3, u16 *, 0x12)) < 0x64) {
-                changeOcc(0, arg0, temp_r0_3, 0);
+    enemyNo = GetEnemyInOneUnitSite(aoo);
+    if (enemyNo == -1) {
+        healerNo2 = GetUnitOfFunc(aoo, 0, 1, SearchGoddessOrHookWithShipFunc);
+        if ((healerNo2 != -1) && (distanceForRecover(healerNo2, aoo) == 1)) {
+            status = aoo->status;
+            if (status->hp * 100 / status->maxHp < 0x64) {
+                changeOcc(0, aoo, healerNo2, 0);
                 return;
             }
         }
-        temp_r0_4 = GetAooNoFromCharNo(7);
-        if (temp_r0_4 == -1) {
+        charNo = GetAooNoFromCharNo(7);
+        if (charNo == -1) {
             return;
         }
-        changeOcc(2, arg0, temp_r0_4, 0);
+        changeOcc(2, aoo, charNo, 0);
         return;
     }
-    ReadySetUpWaza(arg0);
-    if (distanceForBattle(temp_r0_2, arg0) == 1) {
-        changeOcc(3, arg0, temp_r0_2, 0);
+    ReadySetUpWaza(aoo);
+    if (distanceForBattle(enemyNo, aoo) == 1) {
+        changeOcc(3, aoo, enemyNo, 0);
         return;
     }
-    temp_r1_4 = M2C_FIELD(arg0, void **, 0xE8);
-    if (_s32_div_f(M2C_FIELD(temp_r1_4, u16 *, 0x10) * 0x64, M2C_FIELD(temp_r1_4, u16 *, 0x12)) > 0x46) {
-        changeOcc(2, arg0, temp_r0_2, 0);
+    if (aoo->status->hp * 100 / aoo->status->maxHp > 0x46) {
+        changeOcc(2, aoo, enemyNo, 0);
         return;
     }
-    changeOcc(0, arg0, 0, 0);
+    changeOcc(0, aoo, 0, 0);
 }

@@ -4,21 +4,21 @@
 typedef struct {
     u8 x;
     u8 y;
-} Pt;
+} RoutePoint;
 
-static inline s32 sgn(s32 v) {
-    if (v == 0) {
+static inline s32 sgn(s32 value) {
+    if (value == 0) {
         return 0;
     }
-    if (v < 0) {
+    if (value < 0) {
         return -1;
     }
     return 1;
 }
 
-s32 changeKiseki2short(Pt *pts, s32 n) {
-    Pt *src;
-    Pt *dst;
+s32 changeKiseki2short(RoutePoint *points, s32 count) {
+    RoutePoint *src;
+    RoutePoint *dst;
     s32 dx;
     s32 dy;
     s32 ndx;
@@ -26,19 +26,19 @@ s32 changeKiseki2short(Pt *pts, s32 n) {
     u8 x;
     u8 y;
 
-    if (n < 3) {
-        return n;
+    if (count < 3) {
+        return count;
     }
-    src = pts;
-    dst = pts;
+    src = points;
+    dst = points;
     dx  = sgn(src[0].x - src[1].x);
     dy  = sgn(src[0].y - src[1].y);
     dst++;
-    n -= 2;
+    count -= 2;
     src += 2;
-    x = pts[1].x;
-    y = pts[1].y;
-    while (n != 0) {
+    x = points[1].x;
+    y = points[1].y;
+    while (count != 0) {
         ndx = sgn(x - src->x);
         ndy = sgn(y - src->y);
         if (!(dx == 0 && ndx == 0 && dy == ndy) && !(dy == 0 && ndy == 0 && dx == ndx) && !(dy == 0 && dx == 0)) {
@@ -48,12 +48,12 @@ s32 changeKiseki2short(Pt *pts, s32 n) {
         }
         dx = ndx;
         dy = ndy;
-        n--;
+        count--;
         x = src->x;
         y = src->y;
         src++;
     }
     dst->x = x;
     dst->y = y;
-    return ((u8 *) (dst + 1) - (u8 *) pts) >> 1;
+    return ((u8 *) (dst + 1) - (u8 *) points) >> 1;
 }

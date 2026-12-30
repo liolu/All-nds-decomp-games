@@ -1,23 +1,17 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
+#include "ov123_state.h"
 
 extern u64 OS_GetTick(void);
 extern s32 gpProcess(void *);
-typedef struct {
-    u32 a;
-    void *p;
-    s32 cnt;
-    u64 t;
-} S;
-extern S *data_ov123_020e18dc;
 
 s32 DWCi_GPProcess(void) {
-    s32 r = 0;
-    S *s  = data_ov123_020e18dc;
-    if (((OS_GetTick() - s->t) << 6) / 0x82EA >= 0x12C) {
+    s32 r            = 0;
+    FriendControl *s = stpFriendCnt;
+    if (((OS_GetTick() - s->lastTick_u64) << 6) / 0x82EA >= 0x12C) {
         s->cnt++;
-        r                      = gpProcess(data_ov123_020e18dc->p);
-        data_ov123_020e18dc->t = OS_GetTick();
+        r                          = gpProcess(((void *) stpFriendCnt->gpObj));
+        stpFriendCnt->lastTick_u64 = OS_GetTick();
     }
     return r;
 }

@@ -1,24 +1,38 @@
 #include "m2c.h"
 
-s32 NNS_FndGetPrevListObject(void *, M2C_UNK);
+typedef struct SndHeapBlock {
+    u8 link[0x8];
+    s32 size;
+    s32 callback;
+    s32 data1;
+    s32 data2;
+    u8 pad_18[0x8];
+} SndHeapBlock;
 
-M2C_UNK NNS_FndAppendListObject(s32, void *);
+typedef struct SndHeap {
+    s32 handle;
+    u8 sectionList[0xC];
+} SndHeap;
 
-void *NNS_FndAllocFromFrmHeapEx(s32, s32, M2C_UNK);
+s32 NNS_FndGetPrevListObject(void *, s32);
 
-void *NNS_SndHeapAlloc(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    s32 temp_r0_2;
-    void *temp_r0;
+s32 NNS_FndAppendListObject(s32, void *);
 
-    temp_r0 = NNS_FndAllocFromFrmHeapEx(*arg0, ((arg1 + 0x1F) & ~0x1F) + 0x20, 0x20);
-    if (temp_r0 == NULL) {
+void *NNS_FndAllocFromFrmHeapEx(s32, s32, s32);
+
+void *NNS_SndHeapAlloc(SndHeap *heap, s32 size, s32 callback, s32 data1, s32 data2) {
+    s32 section;
+    SndHeapBlock *block;
+
+    block = NNS_FndAllocFromFrmHeapEx(heap->handle, ((size + 0x1F) & ~0x1F) + sizeof(SndHeapBlock), 0x20);
+    if (block == NULL) {
         return NULL;
     }
-    temp_r0_2                       = NNS_FndGetPrevListObject(((s8 *) arg0 + 4), 0);
-    M2C_FIELD(temp_r0, s32 *, 8)    = arg1;
-    M2C_FIELD(temp_r0, s32 *, 0xC)  = arg2;
-    M2C_FIELD(temp_r0, s32 *, 0x10) = arg3;
-    M2C_FIELD(temp_r0, s32 *, 0x14) = arg4;
-    NNS_FndAppendListObject(temp_r0_2, temp_r0);
-    return temp_r0 + 0x20;
+    section         = NNS_FndGetPrevListObject(heap->sectionList, 0);
+    block->size     = size;
+    block->callback = callback;
+    block->data1    = data1;
+    block->data2    = data2;
+    NNS_FndAppendListObject(section, block);
+    return block + 1;
 }

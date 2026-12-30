@@ -30,7 +30,7 @@ typedef struct {
     OamEntry objs[16];
 } MapLayer;
 
-extern MapLayer data_ov111_020e73d4[];
+extern MapLayer sWorldMapCaptions[];
 void WorldMap_AddOamEntry(s32 x, s32 y, s32 prio, s32 tile, s32 mode, s32 attrBits, s32 count, s32 flip);
 
 /* ov111 (world map): one coordinate axis of a route, a list of doubles (4-aligned: 0x2AC bytes) */
@@ -48,7 +48,7 @@ typedef struct {
     s32 unk_810[4];
 } Ov111Route;
 
-extern Ov111Route data_ov111_020e8398[];
+extern Ov111Route sWorldMapPaths[];
 void WorldMap_SetSplinePoint(s32 route, f64 a, f64 b, f64 c, s32 idx);
 
 /* from ap1 */
@@ -56,6 +56,6 @@ typedef volatile u32 Ov111vu32;
 
 typedef volatile u16 Ov111vu16;
 
-extern s16 data_02032b88[];
+extern s16 FX_SinCosTable_[];
 
 #endif

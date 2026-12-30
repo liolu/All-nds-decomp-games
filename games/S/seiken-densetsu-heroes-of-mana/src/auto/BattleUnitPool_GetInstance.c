@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-extern s32 data_ov004_020caa68;
+extern s32 gBattleUnitPoolHolder;
 
 s32 BattleUnitPool_GetInstance(void) {
-    return data_ov004_020caa68;
+    return gBattleUnitPoolHolder;
 }

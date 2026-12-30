@@ -13,7 +13,7 @@ void DWCi_Acc_CreateTempLoginId(void *obj) {
     u32 i;
     OS_GetLowEntropyData(a);
     for (i = 1; i < 8; i++) {
-        a[i] = a[i] ^ a[i - 1];
+        a[i] ^= a[i - 1];
     }
     seed = a[7];
     DWC_Auth_GetId(b);

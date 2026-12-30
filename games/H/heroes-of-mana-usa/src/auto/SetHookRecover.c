@@ -17,10 +17,10 @@ typedef struct {
     u16 top : 2;
 } ShipObj;
 
-void *GetShipAooSt(s32);                     /* extern */
-u32 SetCarisumaMap(u32, u32, u32, u32, u32); /* extern */
-s32 GetHookObjNo(void *, void *);            /* extern */
-u32 IsThereRecoverHouse(s32);                /* extern */
+void *GetShipAooSt(s32);
+u32 SetCarisumaMap(u32, u32, u32, u32, u32);
+s32 GetHookObjNo(void *, void *);
+u32 IsThereRecoverHouse(s32);
 
 void SetHookRecover(void) {
     s32 i;
@@ -29,7 +29,7 @@ void SetHookRecover(void) {
     for (i = 0; i < 4; i++) {
         p = (ShipObj *) GetShipAooSt(i);
         if (p != NULL) {
-            if (((u32) (p->f8 << 2) >> 31) != 0) {
+            if (GET_BITS(p->f8, 29, 1) != 0) {
                 if (p->top == 2) {
                     if (IsThereRecoverHouse(i) == 1) {
                         if (GetHookObjNo((void *) p->lo, (void *) p->hi) != -1) {

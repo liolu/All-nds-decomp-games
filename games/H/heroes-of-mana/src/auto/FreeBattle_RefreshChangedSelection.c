@@ -1,35 +1,20 @@
 #include "m2c.h"
+#include "ov120_state.h"
 
 void FreeBattle_EnterScreenMode(void);
-typedef struct {
-    s16 x;
-    s16 pad;
-    u32 a : 16;
-    u32 b : 8;
-    u32 c : 3;
-    u32 f : 1;
-    u32 d : 4;
-} S;
-typedef struct {
-    u8 p[0xa10];
-    u32 lo : 16;
-    u32 hi : 16;
-} T;
-extern S data_ov120_020f4228;
-extern s16 data_ov120_020f42d4;
-extern T data_ov120_020f46dc;
+extern s16 sFreeBattleDetail;
 
 void FreeBattle_RefreshChangedSelection(void) {
-    if (data_ov120_020f4228.a == 0x23 && data_ov120_020f4228.b == 0x23) {
-        if (data_ov120_020f4228.f == 0) {
+    if (sFreeBattleMapSelect.pressedButton == 0x23 && sFreeBattleMapSelect.unk_4_16 == 0x23) {
+        if (sFreeBattleMapSelect.unk_4_27 == 0) {
             return;
         }
-        if (data_ov120_020f42d4 == data_ov120_020f4228.x) {
+        if (sFreeBattleDetail == sFreeBattleMapSelect.selectedRecord) {
             return;
         }
-        data_ov120_020f46dc.lo = 2;
-        data_ov120_020f42d4    = data_ov120_020f4228.x;
+        sFreeBattleWork.mode = 2;
+        sFreeBattleDetail    = sFreeBattleMapSelect.selectedRecord;
         FreeBattle_EnterScreenMode();
-        data_ov120_020f4228.f = 0;
+        sFreeBattleMapSelect.unk_4_27 = 0;
     }
 }

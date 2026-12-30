@@ -15,185 +15,185 @@ struct Fx {
         return Fx(-v);
     }
 };
-struct V3 {
-    Fx x;
+struct Vec3fx {
+    Fx scene;
     Fx y;
     Fx z;
-    V3() {}
-    V3(Fx a, Fx b, Fx c) :
-        x(a),
+    Vec3fx() {}
+    Vec3fx(Fx a, Fx b, Fx c) :
+        scene(a),
         y(b),
         z(c) {}
-    V3(const V3 &o) :
-        x(o.x),
-        y(o.y),
-        z(o.z) {}
-    V3 operator+(V3 b) const {
-        return V3(x + b.x, y + b.y, z + b.z);
+    Vec3fx(const Vec3fx &motion) :
+        scene(motion.scene),
+        y(motion.y),
+        z(motion.z) {}
+    Vec3fx operator+(Vec3fx b) const {
+        return Vec3fx(scene + b.scene, y + b.y, z + b.z);
     }
 };
 
-struct M {
-    V3 a[3];
+struct Matrix33 {
+    Vec3fx a[3];
 };
 
-struct PP {
-    void *in;
+struct PointSourceRef {
+    void *data;
 };
 
-struct VB {
-    virtual V3 f0();
-    virtual V3 f1();
-    virtual V3 f2();
-    virtual s32 f3();
+struct MotionPlayer {
+    virtual Vec3fx GetPosition();
+    virtual Vec3fx GetRotation();
+    virtual Vec3fx GetScale();
+    virtual s32 GetFrameCount();
     virtual void f4();
     virtual void f5();
-    virtual VB *f6();
+    virtual MotionPlayer *CreatePlayer();
 };
 
-struct Desc {
+struct ObjMotionParam {
     u8 unk_00[4];
-    s32 in1;
+    s32 pointSource1;
     u8 unk_08[0x10 - 0x8];
-    V3 dir1;
-    V3 sc1;
+    Vec3fx offset1;
+    Vec3fx range1;
     u8 unk_28[4];
-    s32 in2;
+    s32 pointSource2;
     u8 unk_30[0x38 - 0x30];
-    V3 dir2;
-    V3 sc2;
-    s32 x50;
-    VB *x54;
-    u8 b58;
-    u8 b59;
-    u8 b5a;
-    u8 b5b;
+    Vec3fx offset2;
+    Vec3fx range2;
+    s32 duration;
+    MotionPlayer *motionData;
+    u8 useX;
+    u8 useY;
+    u8 useZ;
+    u8 fitDuration;
 };
 
-struct Obj {
+struct ObjMotion {
     void *vt;
-    Desc *d;
-    M m;
-    V3 v2c;
-    V3 v38;
-    VB *x44;
-    Fx x48;
-    Fx x4c;
-    V3 v50;
-    V3 v5c;
-    V3 v68;
-    s32 x74;
+    ObjMotionParam *param;
+    Matrix33 basis;
+    Vec3fx start;
+    Vec3fx end;
+    MotionPlayer *player;
+    Fx speed;
+    Fx time;
+    Vec3fx position;
+    Vec3fx rotation;
+    Vec3fx scale;
+    s32 frame;
 };
 
-struct NB {
+struct NullMotionPlayerObj {
     void *vt;
-    s32 x4;
+    s32 unk_4;
 };
 
 extern "C" {
-extern u8 data_ov004_020c9d74[];
-extern u8 data_ov004_020c9d90[];
+extern u8 gObjMotionVtable[];
+extern u8 gNullMotionPlayerVtable[];
 void *MSL_OperatorNew(s32);
-M *Mtx33_Identity(M *);
-void PointSource_Set(PP *, s32 *);
+Matrix33 *Mtx33_Identity(Matrix33 *);
+void PointSource_Set(PointSourceRef *, s32 *);
 s32 BattleScene_GetCamera(void *);
 s32 BattleScene_GetMainUnit(void *);
 s32 BattleScene_GetUnitList(void *);
-V3 BattleScene_GetOrigin(void *);
-V3 PointSource_ResolvePosition(PP *pp, s32 o1, s32 o2, s32 lst, const V3 &v);
-V3 ObjMotion_ComputeEndpoint(Obj *o, V3 *src, V3 dir, V3 scale, M *m);
-void Mtx33_TransformVec3(V3 *out, M *m, const V3 &v);
+Vec3fx BattleScene_GetOrigin(void *);
+Vec3fx PointSource_ResolvePosition(PointSourceRef *source, s32 o1, s32 o2, s32 lst, const Vec3fx &v);
+Vec3fx ObjMotion_ComputeEndpoint(ObjMotion *motion, Vec3fx *src, Vec3fx dir, Vec3fx scale, Matrix33 *basis);
+void Mtx33_TransformVec3(Vec3fx *out, Matrix33 *basis, const Vec3fx &v);
 Fx Fx32_DivTo(const Fx &a, s32 b);
 }
 
-extern "C" Obj *ObjMotion_Construct(Obj *o, Desc *d, M *m, void *x) {
-    V3 b;
-    o->vt = data_ov004_020c9d74;
-    Mtx33_Identity(&o->m);
-    o->v2c.x.v = 0;
-    o->v2c.y.v = 0;
-    o->v2c.z.v = 0;
-    o->v2c.x.v = 0;
-    o->v2c.y.v = 0;
-    o->v2c.z.v = 0;
-    o->v38.x.v = 0;
-    o->v38.y.v = 0;
-    o->v38.z.v = 0;
-    o->v38.x.v = 0;
-    o->v38.y.v = 0;
-    o->v38.z.v = 0;
-    o->x48.v   = 0;
-    o->x4c.v   = 0;
-    o->v50.x.v = 0;
-    o->v50.y.v = 0;
-    o->v50.z.v = 0;
-    o->v50.x.v = 0;
-    o->v50.y.v = 0;
-    o->v50.z.v = 0;
-    o->v5c.x.v = 0;
-    o->v5c.y.v = 0;
-    o->v5c.z.v = 0;
-    o->v5c.x.v = 0;
-    o->v5c.y.v = 0;
-    o->v5c.z.v = 0;
-    o->v68.x.v = 0;
-    o->v68.y.v = 0;
-    o->v68.z.v = 0;
-    o->v68.x.v = 0;
-    o->v68.y.v = 0;
-    o->v68.z.v = 0;
-    o->d       = d;
-    o->m.a[0]  = m->a[0];
-    o->m.a[1]  = m->a[1];
-    o->m.a[2]  = m->a[2];
+extern "C" ObjMotion *ObjMotion_Construct(ObjMotion *motion, ObjMotionParam *param, Matrix33 *basis, void *scene) {
+    Vec3fx delta;
+    motion->vt = gObjMotionVtable;
+    Mtx33_Identity(&motion->basis);
+    motion->start.scene.v    = 0;
+    motion->start.y.v        = 0;
+    motion->start.z.v        = 0;
+    motion->start.scene.v    = 0;
+    motion->start.y.v        = 0;
+    motion->start.z.v        = 0;
+    motion->end.scene.v      = 0;
+    motion->end.y.v          = 0;
+    motion->end.z.v          = 0;
+    motion->end.scene.v      = 0;
+    motion->end.y.v          = 0;
+    motion->end.z.v          = 0;
+    motion->speed.v          = 0;
+    motion->time.v           = 0;
+    motion->position.scene.v = 0;
+    motion->position.y.v     = 0;
+    motion->position.z.v     = 0;
+    motion->position.scene.v = 0;
+    motion->position.y.v     = 0;
+    motion->position.z.v     = 0;
+    motion->rotation.scene.v = 0;
+    motion->rotation.y.v     = 0;
+    motion->rotation.z.v     = 0;
+    motion->rotation.scene.v = 0;
+    motion->rotation.y.v     = 0;
+    motion->rotation.z.v     = 0;
+    motion->scale.scene.v    = 0;
+    motion->scale.y.v        = 0;
+    motion->scale.z.v        = 0;
+    motion->scale.scene.v    = 0;
+    motion->scale.y.v        = 0;
+    motion->scale.z.v        = 0;
+    motion->param            = param;
+    motion->basis.a[0]       = basis->a[0];
+    motion->basis.a[1]       = basis->a[1];
+    motion->basis.a[2]       = basis->a[2];
     {
-        PP pp;
-        PointSource_Set(&pp, &d->in1);
-        s32 a  = BattleScene_GetCamera(x);
-        s32 b  = BattleScene_GetMainUnit(x);
-        s32 c  = BattleScene_GetUnitList(x);
-        o->v2c = PointSource_ResolvePosition(&pp, a, b, c, BattleScene_GetOrigin(x));
-        o->v2c = ObjMotion_ComputeEndpoint(o, &o->v2c, d->dir1, d->sc1, m);
+        PointSourceRef source;
+        PointSource_Set(&source, &param->pointSource1);
+        s32 camera    = BattleScene_GetCamera(scene);
+        s32 mainUnit  = BattleScene_GetMainUnit(scene);
+        s32 unitList  = BattleScene_GetUnitList(scene);
+        motion->start = PointSource_ResolvePosition(&source, camera, mainUnit, unitList, BattleScene_GetOrigin(scene));
+        motion->start = ObjMotion_ComputeEndpoint(motion, &motion->start, param->offset1, param->range1, basis);
     }
     {
-        PP pp;
-        PointSource_Set(&pp, &d->in2);
-        s32 a  = BattleScene_GetCamera(x);
-        s32 b  = BattleScene_GetMainUnit(x);
-        s32 c  = BattleScene_GetUnitList(x);
-        o->v38 = PointSource_ResolvePosition(&pp, a, b, c, BattleScene_GetOrigin(x));
-        o->v38 = ObjMotion_ComputeEndpoint(o, &o->v38, d->dir2, d->sc2, m);
+        PointSourceRef source;
+        PointSource_Set(&source, &param->pointSource2);
+        s32 camera   = BattleScene_GetCamera(scene);
+        s32 mainUnit = BattleScene_GetMainUnit(scene);
+        s32 unitList = BattleScene_GetUnitList(scene);
+        motion->end  = PointSource_ResolvePosition(&source, camera, mainUnit, unitList, BattleScene_GetOrigin(scene));
+        motion->end  = ObjMotion_ComputeEndpoint(motion, &motion->end, param->offset2, param->range2, basis);
     }
-    if (d->x54 != 0) {
-        o->x44 = d->x54->f6();
+    if (param->motionData != 0) {
+        motion->player = param->motionData->CreatePlayer();
     } else {
-        NB *p = (NB *) MSL_OperatorNew(8);
-        if (p != 0) {
-            p->vt = data_ov004_020c9d90;
-            p->x4 = 0;
+        NullMotionPlayerObj *player = (NullMotionPlayerObj *) MSL_OperatorNew(8);
+        if (player != 0) {
+            player->vt    = gNullMotionPlayerVtable;
+            player->unk_4 = 0;
         }
-        o->x44 = (VB *) p;
+        motion->player = (MotionPlayer *) player;
     }
-    Mtx33_TransformVec3(&b, m, o->x44->f0());
-    if (d->b58 == 0) {
-        b.x = 0;
+    Mtx33_TransformVec3(&delta, basis, motion->player->GetPosition());
+    if (param->useX == 0) {
+        delta.scene = 0;
     }
-    if (d->b59 == 0) {
-        b.y = 0;
+    if (param->useY == 0) {
+        delta.y = 0;
     }
-    if (d->b5a == 0) {
-        b.z = 0;
+    if (param->useZ == 0) {
+        delta.z = 0;
     }
-    o->x4c = -Fx(0x10000);
-    if (d->b5b == 0) {
-        o->x48 = 0x10000;
+    motion->time = -Fx(0x10000);
+    if (param->fitDuration == 0) {
+        motion->speed = 0x10000;
     } else {
-        s32 k  = d->x50;
-        o->x48 = Fx32_DivTo(Fx(o->x44->f3() << 16), k);
+        s32 duration  = param->duration;
+        motion->speed = Fx32_DivTo(Fx(motion->player->GetFrameCount() << 16), duration);
     }
-    o->v50 = o->v2c + b;
-    o->v5c = o->x44->f1();
-    o->v68 = o->x44->f2();
-    o->x74 = 0;
-    return o;
+    motion->position = motion->start + delta;
+    motion->rotation = motion->player->GetRotation();
+    motion->scale    = motion->player->GetScale();
+    motion->frame    = 0;
+    return motion;
 }

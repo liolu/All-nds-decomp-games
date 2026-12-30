@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK UnitShadowChangeEvent_GetStaticClassSlot();                      /* extern */
+s32 UnitShadowChangeEvent_GetStaticClassSlot();
 
 void UnitShadowChangeEvent_TouchStatic(void) {
     UnitShadowChangeEvent_GetStaticClassSlot();

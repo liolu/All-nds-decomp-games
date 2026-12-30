@@ -1,22 +1,8 @@
 #include "m2c.h"
+#include "ov114_state.h"
 
-typedef struct {
-    u8 p0[4];
-    s32 f4;
-    s32 f8;
-    s32 fC;
-    u8 p1[0x510 - 0x10];
-    s32 f510;
-    u32 f514;
-    u32 f518;
-    u8 f51C;
-    u8 p2[0x528 - 0x51D];
-    void *f528;
-} G;
-extern G data_ov114_020e6128;
-extern u8 data_ov114_020e60f8[];
-extern s32 data_ov114_020e60ec[];
-extern u8 data_ov114_020e65b8[];
+extern s32 sSaveSelectSlotBlocks[];
+extern u8 gSaveSelectNameOamLayout[];
 
 void *G2_GetBG1ScrPtr(void);
 void *G2S_GetBG1ScrPtr(void);
@@ -44,25 +30,25 @@ void SaveSelect_EnterMode(void) {
     s32 r5;
     s32 k;
 
-    st = ((data_ov114_020e6128.f514) << 0xB) >> 0x18;
+    st = (sSaveSelectWork.bits_514 << 0xB) >> 0x18;
     switch (st) {
         case 1:
-            MIi_CpuCopy16(data_ov114_020e6128.f528, G2_GetBG1ScrPtr(), 0x800);
-            data_ov114_020e6128.f4 = 1;
+            MIi_CpuCopy16(sSaveSelectWork.screenBuffers_ptr, G2_GetBG1ScrPtr(), 0x800);
+            sSaveSelectWork.bgTileSub = 1;
             MIi_CpuClear32(0, (void *) 0x06810000, 0x1000);
             MIi_CpuClear32(0, (void *) 0x06808000, 0x20);
             r4  = 0;
-            idx = (data_ov114_020e6128.f518) >> 0x18;
-            if (idx == 0xF || data_ov114_020e60ec[idx] == -1) {
+            idx = sSaveSelectWork.bits_518 >> 0x18;
+            if (idx == 0xF || sSaveSelectSlotBlocks[idx] == -1) {
                 MIi_CpuClear16(0, G2S_GetBG1ScrPtr(), 0x800);
-                data_ov114_020e6128.f51C = 0;
+                sSaveSelectWork.summaryLineCount = 0;
             } else {
-                data_ov114_020e6128.f51C =
-                    SaveSelect_DrawScenarioSummary(2, 5, (*(u32 *) (data_ov114_020e60f8 + idx * 0x10 + 4)) >> 0x18, 2, 9, 0);
+                sSaveSelectWork.summaryLineCount = SaveSelect_DrawScenarioSummary(
+                    2, 5, (*(u32 *) (((u8 *) sSaveSelectSlotHeaders) + idx * 0x10 + 4)) >> 0x18, 2, 9, 0);
                 SaveSelect_LoadScenarioPicture(
-                    (*(u32 *) (data_ov114_020e60f8 + ((data_ov114_020e6128.f518) >> 0x18) * 0x10 + 4)) >> 0x18);
-                data_ov114_020e6128.fC = 0x240;
-                r4 = (*(u32 *) (data_ov114_020e60f8 + ((data_ov114_020e6128.f518) >> 0x18) * 0x10 + 4)) >> 0x18;
+                    (*(u32 *) (((u8 *) sSaveSelectSlotHeaders) + (sSaveSelectWork.bits_518 >> 0x18) * 0x10 + 4)) >> 0x18);
+                sSaveSelectWork.objTileSub = 0x240;
+                r4 = (*(u32 *) (((u8 *) sSaveSelectSlotHeaders) + (sSaveSelectWork.bits_518 >> 0x18) * 0x10 + 4)) >> 0x18;
                 if (!(r4 & 1)) {
                     if (r4 != 0) {
                         r4 -= 1;
@@ -70,30 +56,30 @@ void SaveSelect_EnterMode(void) {
                 }
                 SaveSelect_DrawScenarioNameSprites(0x10, 0x10, r4, 0, 1);
             }
-            data_ov114_020e6128.f8   = 0x280;
-            data_ov114_020e6128.f510 = SaveSelect_DrawMessageSprites(0x84, 0, 7, 0, 0, data_ov114_020e65b8);
+            sSaveSelectWork.objTileMain  = 0x280;
+            sSaveSelectWork.labelCenterX = SaveSelect_DrawMessageSprites(0x84, 0, 7, 0, 0, gSaveSelectNameOamLayout);
             VBlankIntrWaitInGame();
             MIi_CpuCopy32((void *) 0x06810000, G2S_GetBG0ScrPtr(), 0x1000);
-            r5 = data_ov114_020e6128.f4 << 5;
+            r5 = sSaveSelectWork.bgTileSub << 5;
             MIi_CpuCopy32((void *) 0x06808000, G2S_GetBG0CharPtr(), r5);
-            r5 = data_ov114_020e6128.f4;
+            r5 = sSaveSelectWork.bgTileSub;
             SaveSelect_DrawMainByMode();
             SaveSelect_DrawSubByMode();
-            data_ov114_020e6128.f4 = r5;
-            idx                    = (data_ov114_020e6128.f518) >> 0x18;
-            if (idx != 0xF && data_ov114_020e60ec[idx] != -1) {
-                data_ov114_020e6128.fC = 0x200;
+            sSaveSelectWork.bgTileSub = r5;
+            idx                       = sSaveSelectWork.bits_518 >> 0x18;
+            if (idx != 0xF && sSaveSelectSlotBlocks[idx] != -1) {
+                sSaveSelectWork.objTileSub = 0x200;
                 SaveSelect_DrawScenarioNameSprites(0x10, 0x10, r4, 0, 1);
             }
-            data_ov114_020e6128.f514 = data_ov114_020e6128.f514 | 0x200;
+            sSaveSelectWork.mainDirty = 1;
             return;
         case 2:
-            data_ov114_020e6128.f518 = (data_ov114_020e6128.f518 & ~0xFF000000) | 0x0F000000;
+            sSaveSelectWork.bits_518 = (sSaveSelectWork.bits_518 & ~0xFF000000) | 0x0F000000;
             MIi_CpuClear32(0, G2_GetBG0ScrPtr(), 0x800);
             MIi_CpuClear32(0, G2_GetBG1ScrPtr(), 0x800);
             MIi_CpuClear32(0, G2S_GetBG0ScrPtr(), 0x800);
             MIi_CpuClear32(0, G2S_GetBG1ScrPtr(), 0x800);
-            MIi_CpuCopy16(data_ov114_020e6128.f528, G2_GetBG1ScrPtr(), 0x140);
+            MIi_CpuCopy16(sSaveSelectWork.screenBuffers_ptr, G2_GetBG1ScrPtr(), 0x140);
             SaveSelect_DrawMessage(4, 2, 0x6E, 0, 0, 0x1C);
             return;
         default:

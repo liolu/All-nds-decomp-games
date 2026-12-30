@@ -1,10 +1,16 @@
 #include "m2c.h"
 
-void TrailPoint_Construct(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+typedef struct {
+    s32 unk_0;
+    s32 unk_4;
+    s32 unk_8;
+} TrailPoint;
+
+void TrailPoint_Construct(TrailPoint *self) {
+    self->unk_0 = 0;
+    self->unk_4 = 0;
+    self->unk_8 = 0;
+    self->unk_0 = 0;
+    self->unk_4 = 0;
+    self->unk_8 = 0;
 }

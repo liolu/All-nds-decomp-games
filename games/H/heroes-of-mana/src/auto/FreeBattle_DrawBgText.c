@@ -1,27 +1,22 @@
 #include "m2c.h"
+#include "ov120_state.h"
 
-typedef struct Ent {
+typedef struct {
     s16 x;
     s16 y;
-    u16 tn : 10;
-    u16 tr : 6;
-    u16 w : 3;
-    u16 wr : 13;
-} Ent;
+    u16 tileNo : 10;
+    u16 unk_4_10 : 6;
+    u16 width : 3;
+    u16 unk_6_3 : 13;
+} TextChunk;
 
-typedef struct Res {
-    s32 n;
+typedef struct {
+    s32 size;
     u8 *data;
-    u16 cnt;
-    Ent ent[128];
-} Res;
+    u16 count;
+    TextChunk chunks[128];
+} TextTileData;
 
-typedef struct Glob {
-    s32 a;
-    s32 b;
-} Glob;
-
-extern Glob data_ov120_020f46dc;
 u16 *G2_GetBG0ScrPtr(void);
 u8 *G2_GetBG0CharPtr(void);
 u16 *G2S_GetBG0ScrPtr(void);
@@ -30,65 +25,65 @@ u16 *G2_GetBG2ScrPtr(void);
 u8 *G2_GetBG2CharPtr(void);
 u16 *G2S_GetBG2ScrPtr(void);
 u8 *G2S_GetBG2CharPtr(void);
-void FreeBattle_BuildTextTiles(u8 *, u8 *, s32, Res *);
+void FreeBattle_BuildTextTiles(u8 *, u8 *, s32, TextTileData *);
 u8 *GetFilePosForSkana(s32, s32, s32 *);
 u8 *ReadOneString(u8 *, s32, s32 *);
 void FreeBattle_ClearTextArea(s32, s32, s32, s32, s32, s32);
 void MIi_CpuCopy16(u8 *, u8 *, s32);
 void OS_FreeToHeap(s32, s32, u8 *);
 
-s32 FreeBattle_DrawBgText(s32 a, s32 b, s32 c, s32 d, s32 mode, s32 flags, s32 e, s32 g, s32 h) {
+s32 FreeBattle_DrawBgText(s32 textGroup, s32 x, s32 y, s32 stringNo, s32 mode, s32 flags, s32 groupArg, s32 width,
+                          s32 height) {
     s32 i;
-    Res res;
-    s32 base;
-    s32 len;
-    u16 *dst;
-    u8 *chr;
+    TextTileData text;
+    s32 tileBase;
+    s32 length;
+    u16 *screen;
+    u8 *charBase;
     s32 k;
-    u16 *scr;
+    u16 *screenBase;
     s32 attr;
-    s32 side;
-    s32 sp8;
+    s32 subScreen;
+    s32 filePos;
     s32 j;
-    s32 ti;
-    u8 *str;
-    u8 *p;
+    s32 tile;
+    u8 *string;
 
     if (!(flags & 2)) {
-        side = flags & 1;
-        if (side == 0) {
-            scr = G2_GetBG0ScrPtr();
-            chr = G2_GetBG0CharPtr();
+        subScreen = flags & 1;
+        if (subScreen == 0) {
+            screenBase = G2_GetBG0ScrPtr();
+            charBase   = G2_GetBG0CharPtr();
         } else {
-            scr = G2S_GetBG0ScrPtr();
-            chr = G2S_GetBG0CharPtr();
+            screenBase = G2S_GetBG0ScrPtr();
+            charBase   = G2S_GetBG0CharPtr();
         }
     } else {
-        side = flags & 1;
-        if (side == 0) {
-            scr = G2_GetBG2ScrPtr();
-            chr = G2_GetBG2CharPtr();
+        subScreen = flags & 1;
+        if (subScreen == 0) {
+            screenBase = G2_GetBG2ScrPtr();
+            charBase   = G2_GetBG2CharPtr();
         } else {
-            scr = G2S_GetBG2ScrPtr();
-            chr = G2S_GetBG2CharPtr();
+            screenBase = G2S_GetBG2ScrPtr();
+            charBase   = G2S_GetBG2CharPtr();
         }
         if (flags & 4) {
-            scr += 0x400;
+            screenBase += 0x400;
         }
     }
     if (flags & 8) {
-        scr = (u16 *) 0x6810000;
-        chr = (u8 *) scr - 0x8000;
+        screenBase = (u16 *) 0x6810000;
+        charBase   = (u8 *) screenBase - 0x8000;
     }
-    p = ReadOneString(GetFilePosForSkana(a, e, &sp8), d, &len);
-    FreeBattle_BuildTextTiles(p, p + len, 2, &res);
-    OS_FreeToHeap(0, -1, p);
-    if (side == 0) {
-        base                  = data_ov120_020f46dc.a;
-        data_ov120_020f46dc.a = base + res.n / 32;
+    string = ReadOneString(GetFilePosForSkana(textGroup, groupArg, &filePos), stringNo, &length);
+    FreeBattle_BuildTextTiles(string, string + length, 2, &text);
+    OS_FreeToHeap(0, -1, string);
+    if (subScreen == 0) {
+        tileBase                   = sFreeBattleWork.bgTileMain;
+        sFreeBattleWork.bgTileMain = tileBase + text.size / 32;
     } else {
-        base                  = data_ov120_020f46dc.b;
-        data_ov120_020f46dc.b = base + res.n / 32;
+        tileBase                  = sFreeBattleWork.bgTileSub;
+        sFreeBattleWork.bgTileSub = tileBase + text.size / 32;
     }
     switch (mode) {
         case 2:
@@ -102,25 +97,25 @@ s32 FreeBattle_DrawBgText(s32 a, s32 b, s32 c, s32 d, s32 mode, s32 flags, s32 e
             break;
     }
     if (mode & 1) {
-        for (i = 0; i < res.n; i++) {
-            res.data[i] |= 0x88;
+        for (i = 0; i < text.size; i++) {
+            text.data[i] |= 0x88;
         }
     }
-    MIi_CpuCopy16(res.data, chr + base * 32, res.n);
-    FreeBattle_ClearTextArea(b, c, g, h, mode, flags);
-    for (j = 0; j < res.cnt; j++) {
-        dst = scr + (res.ent[j].x >> 3) + (res.ent[j].y >> 4) * 0x40 + (b + c * 32);
-        ti  = res.ent[j].tn * 4;
+    MIi_CpuCopy16(text.data, charBase + tileBase * 32, text.size);
+    FreeBattle_ClearTextArea(x, y, width, height, mode, flags);
+    for (j = 0; j < text.count; j++) {
+        screen = screenBase + (text.chunks[j].x >> 3) + (text.chunks[j].y >> 4) * 0x40 + (x + y * 32);
+        tile   = text.chunks[j].tileNo * 4;
         for (i = 0; i < 2; i++) {
-            for (k = 0; k < res.ent[j].w; k++) {
-                dst[k] = attr | (base + ti);
-                ti++;
+            for (k = 0; k < text.chunks[j].width; k++) {
+                screen[k] = attr | (tileBase + tile);
+                tile++;
             }
-            dst += 0x20;
+            screen += 0x20;
         }
     }
     k = j - 1;
-    i = res.ent[k].y / 16;
-    OS_FreeToHeap(0, -1, res.data);
+    i = text.chunks[k].y / 16;
+    OS_FreeToHeap(0, -1, text.data);
     return i + 1;
 }

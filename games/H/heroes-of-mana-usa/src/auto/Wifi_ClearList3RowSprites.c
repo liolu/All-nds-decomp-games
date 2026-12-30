@@ -1,14 +1,14 @@
 /* compiler: 2.0/sp1p5 -O4,s */
 #include "m2c.h"
 
-extern M2C_UNK data_ov122_02064020;
+extern u8 sWifiList3[];
 
-void Wifi_ClearList3RowSprites(s32 arg0) {
+void Wifi_ClearList3RowSprites(s32 row) {
     s32 i;
     u8 *base;
     u8 *p;
 
-    base = (u8 *) &data_ov122_02064020 + arg0 * 0x60;
+    base = sWifiList3 + row * 0x60;
     for (i = 0; i < 0xC; i++) {
         p                    = base + i * 8;
         *(s32 *) (p + 0x68)  = 0x200;

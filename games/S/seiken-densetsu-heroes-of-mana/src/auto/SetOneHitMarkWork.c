@@ -1,26 +1,27 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
-typedef struct V3 {
+typedef struct Vec32i {
     s32 x, y, z;
-} V3;
-typedef struct Cnt {
+} Vec32i;
+typedef struct PatternRef {
     u16 pad;
-    u16 c : 14;
+    u16 flags : 14;
     u16 top : 2;
-} Cntt;
-typedef struct Rr {
-    s32 a, b, c;
-} Rr;
-typedef struct Oh {
+} PatternRef;
+typedef struct AnimOut {
+    s32 timer, frame, flags;
+} AnimOut;
+typedef struct HitMarkBits {
     u32 p0 : 14;
-    u32 f14 : 8;
+    u32 action : 8;
     u32 p22 : 8;
-    u32 b30 : 1;
-    u32 b31 : 1;
+    u32 animEnded : 1;
+    u32 animOnce : 1;
     struct {
         u32 p0 : 10;
-        u32 f10 : 5;
-        u32 f15 : 5;
+        u32 alpha : 5;
+        u32 fadeAlpha : 5;
         u32 p20 : 12;
     } w4;
     u32 w8lo : 27;
@@ -28,99 +29,99 @@ typedef struct Oh {
     u32 w8hi : 3;
     u32 wc;
     u8 *r10;
-} Oh;
-extern u8 *data_ov000_0204d468;
+} HitMarkBits;
 void *OS_AllocFromHeap(u32, s32, s32);
 void MIi_CpuClear16(s32, void *, s32);
 s32 GetRnd(void);
-void getAnimation(void *, s32, s32, Rr *);
+void getAnimation(void *, s32, s32, AnimOut *);
 void ReadAnaFileOfsSize(s32, void *, s32);
 
-typedef struct Obj {
+typedef struct HitMarkObj {
     u32 w0;
     u32 w4;
     u32 w8;
     u32 wc;
-    u8 *p10;
+    u8 *pattern;
     u32 w14;
     u8 pad18[0x40 - 0x18];
-    V3 pos;
+    Vec32i pos;
     u8 pad4c[0x94 - 0x4c];
-    s32 w94;
+    s32 scale;
     u8 pad98[0xAC - 0x98];
-    u8 *wac;
-    s32 wb0;
-    s32 wb4;
-    s32 wb8;
-    s32 wbc;
-    s32 wc0;
+    u8 *texData;
+    s32 patternSize;
+    s32 unk_B4;
+    s32 tex;
+    s32 paletteAddr;
+    s32 ownPaletteAddr;
     u8 padc4[0xCC - 0xC4];
-    u16 hcc;
-    u16 hce;
+    u16 kind;
+    u16 unitNo;
     u8 padd0[0xF0 - 0xD0];
-    struct Obj *wf0;
-    u16 hf4;
-    u16 hf6;
-    u16 hf8;
-    u16 hfa;
-    u16 hfc;
+    struct HitMarkObj *next;
+    u16 animNo;
+    u16 animVariant;
+    u16 frameNo;
+    u16 frameTimer;
+    u16 frameFlags;
     u16 hfe;
     u8 pad100[0x110 - 0x100];
-} Obj;
+} HitMarkObj;
 
-Obj *SetOneHitMarkWork(s32 a, V3 *b, s32 c) {
-    Obj *src;
-    Obj *o;
-    Rr r;
+HitMarkObj *SetOneHitMarkWork(s32 markNo, Vec32i *position, s32 unitNo) {
+    HitMarkObj *model;
+    HitMarkObj *mark;
+    AnimOut anim;
     s32 rnd;
-    src = *(Obj **) (data_ov000_0204d468 + 0x24C);
-    o   = OS_AllocFromHeap(0, -1, 0x110);
-    MIi_CpuClear16(0, o, 0x110);
-    o->hcc          = 4;
-    o->hce          = c;
-    o->pos.x        = b->x;
-    o->pos.y        = b->y;
-    o->pos.z        = b->z;
-    ((Oh *) o)->f14 = 0xB;
-    o->wc |= 0x1000000;
-    *(u16 *) ((u8 *) o + 0x2C) = 0;
-    *(u16 *) ((u8 *) o + 0x5C) = 0;
-    ((Oh *) o)->w4.f10         = 0x14;
-    ((Oh *) o)->w4.f15         = 0x1F;
-    *(u16 *) ((u8 *) o + 0xCA) = *(u16 *) ((u8 *) src + 0xCA);
-    *(u16 *) ((u8 *) o + 0x1A) = *(u16 *) ((u8 *) src + 0x1A);
-    *(u16 *) ((u8 *) o + 0x1C) = *(u16 *) ((u8 *) src + 0x1C);
-    o->p10                     = src->p10;
-    ((Cntt *) o->p10)->c       = ((Cntt *) o->p10)->c + 1;
-    o->w14                     = 0;
-    o->wb0                     = src->wb0;
-    o->wbc = o->wc0 = src->wbc;
-    o->hf4          = a;
-    if (a == 0x14) {
-        rnd    = GetRnd() % 75;
-        o->w94 = ((rnd << 12) / 100) + 0x1000;
+    model = (HitMarkObj *) gBattle->hitMarkModel;
+    mark  = OS_AllocFromHeap(0, -1, 0x110);
+    MIi_CpuClear16(0, mark, 0x110);
+    mark->kind                     = 4;
+    mark->unitNo                   = unitNo;
+    mark->pos.x                    = position->x;
+    mark->pos.y                    = position->y;
+    mark->pos.z                    = position->z;
+    ((HitMarkBits *) mark)->action = 0xB;
+    mark->wc |= 0x1000000;
+    *(u16 *) ((u8 *) mark + 0x2C)        = 0;
+    *(u16 *) ((u8 *) mark + 0x5C)        = 0;
+    ((HitMarkBits *) mark)->w4.alpha     = 0x14;
+    ((HitMarkBits *) mark)->w4.fadeAlpha = 0x1F;
+    *(u16 *) ((u8 *) mark + 0xCA)        = *(u16 *) ((u8 *) model + 0xCA);
+    *(u16 *) ((u8 *) mark + 0x1A)        = *(u16 *) ((u8 *) model + 0x1A);
+    *(u16 *) ((u8 *) mark + 0x1C)        = *(u16 *) ((u8 *) model + 0x1C);
+    mark->pattern                        = model->pattern;
+    ((PatternRef *) mark->pattern)->flags += 1;
+    mark->w14         = 0;
+    mark->patternSize = model->patternSize;
+    mark->paletteAddr = mark->ownPaletteAddr = model->paletteAddr;
+    mark->animNo                             = markNo;
+    if (markNo == 0x14) {
+        rnd         = GetRnd() % 75;
+        mark->scale = ((rnd << 12) / 100) + 0x1000;
     }
-    o->hf6          = 0;
-    ((Oh *) o)->f27 = 1;
-    getAnimation(*(void **) (o->p10 + 0x10), o->hf4, o->hf6, &r);
-    o->hf8          = r.b;
-    o->hfa          = r.a;
-    o->hfc          = r.c;
-    ((Oh *) o)->b31 = 1;
-    ((Oh *) o)->b30 = 0;
-    o->w0           = o->w0 | 0x80;
-    o->w0           = o->w0 | 0x40;
-    o->w94          = 0x1000;
-    o->w4 |= 0x200;
-    if (*(s32 *) (o->p10 + 4) == 0) {
-        o->wac = (u8 *) (*(s32 *) (o->p10 + 8) + (*(s32 *) (*(u8 **) (o->p10 + 0xC) + 4) & 0xFFFFFF));
+    mark->animVariant           = 0;
+    ((HitMarkBits *) mark)->f27 = 1;
+    getAnimation(*(void **) (mark->pattern + 0x10), mark->animNo, mark->animVariant, &anim);
+    mark->frameNo                     = anim.frame;
+    mark->frameTimer                  = anim.timer;
+    mark->frameFlags                  = anim.flags;
+    ((HitMarkBits *) mark)->animOnce  = 1;
+    ((HitMarkBits *) mark)->animEnded = 0;
+    mark->w0 |= 0x80;
+    mark->w0 |= 0x40;
+    mark->scale = 0x1000;
+    mark->w4 |= 0x200;
+    if (*(s32 *) (mark->pattern + 4) == 0) {
+        mark->texData = (u8 *) (*(s32 *) (mark->pattern + 8) + (*(s32 *) (*(u8 **) (mark->pattern + 0xC) + 4) & 0xFFFFFF));
     } else {
-        o->wac = OS_AllocFromHeap(0, -1, o->wb0 + 0xC);
-        ReadAnaFileOfsSize(*(s32 *) (o->p10 + 4) + (*(s32 *) (*(u8 **) (o->p10 + 0xC) + 4) & 0xFFFFFF), o->wac, o->wb0 + 0xC);
+        mark->texData = OS_AllocFromHeap(0, -1, mark->patternSize + 0xC);
+        ReadAnaFileOfsSize(*(s32 *) (mark->pattern + 4) + (*(s32 *) (*(u8 **) (mark->pattern + 0xC) + 4) & 0xFFFFFF),
+                           mark->texData, mark->patternSize + 0xC);
     }
-    o->wb8                                  = -1;
-    o->wb4                                  = -1;
-    o->wf0                                  = *(Obj **) (data_ov000_0204d468 + 0x2F0);
-    *(Obj **) (data_ov000_0204d468 + 0x2F0) = o;
-    return o;
+    mark->tex           = -1;
+    mark->unk_B4        = -1;
+    mark->next          = (HitMarkObj *) gBattle->mapObjects;
+    gBattle->mapObjects = (KageObj *) mark;
+    return mark;
 }

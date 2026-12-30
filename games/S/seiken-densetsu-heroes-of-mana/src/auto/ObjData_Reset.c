@@ -1,12 +1,13 @@
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-void ObjData_Reset(void *arg0) {
-    M2C_FIELD(arg0, s16 *, 4)    = 0;
-    M2C_FIELD(arg0, s32 *, 8)    = 0;
-    M2C_FIELD(arg0, s32 *, 0xC)  = 0;
-    M2C_FIELD(arg0, s16 *, 0x10) = 0;
-    M2C_FIELD(arg0, s32 *, 0x14) = 0;
-    M2C_FIELD(arg0, s32 *, 0x18) = 0;
-    M2C_FIELD(arg0, s16 *, 0x1C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x20) = 0;
+void ObjData_Reset(ObjData *self) {
+    self->shapeCount = 0;
+    self->unk_8      = 0;
+    self->unk_C      = 0;
+    self->animCount  = 0;
+    self->unk_14     = 0;
+    self->unk_18     = 0;
+    self->chrCount   = 0;
+    self->chrData    = 0;
 }

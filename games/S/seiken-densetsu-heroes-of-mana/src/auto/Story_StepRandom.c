@@ -1,9 +1,8 @@
 #include "m2c.h"
+#include "ov118_state.h"
 
-extern M2C_UNK data_ov118_020de830;
+extern StoryRandom sStoryRandom;
 
 void Story_StepRandom(void) {
-    M2C_FIELD(&data_ov118_020de830, s32 *, 0) =
-        (s32) ((M2C_FIELD(&data_ov118_020de830, s32 *, 4) * M2C_FIELD(&data_ov118_020de830, s32 *, 0)) +
-               M2C_FIELD(&data_ov118_020de830, s32 *, 8));
+    sStoryRandom.value = (sStoryRandom.multiplier * sStoryRandom.value) + sStoryRandom.increment;
 }

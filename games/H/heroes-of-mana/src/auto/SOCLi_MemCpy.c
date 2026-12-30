@@ -1,33 +1,33 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-M2C_UNK MI_CpuCopy8(s32, s32, s32);                 /* extern */
+s32 MI_CpuCopy8(s32, s32, s32);
 
-s32 SOCLi_MemCpy(s32 arg0, s32 arg1, void *arg2) {
-    s32 temp_r0;
-    s32 var_r5;
-    s32 var_r4;
+s32 SOCLi_MemCpy(s32 dst, s32 len, void *command) {
+    s32 remain;
+    s32 len1;
+    s32 len2;
 
-    var_r5 = M2C_FIELD(arg2, s32 *, 0x14);
-    var_r4 = M2C_FIELD(arg2, s32 *, 0x1C);
-    if (var_r5 > arg1) {
-        var_r5 = arg1;
-        var_r4 = 0;
+    len1 = M2C_FIELD(command, s32 *, 0x14);
+    len2 = M2C_FIELD(command, s32 *, 0x1C);
+    if (len1 > len) {
+        len1 = len;
+        len2 = 0;
     } else {
-        temp_r0 = arg1 - var_r5;
-        if (var_r4 > temp_r0) {
-            var_r4 = temp_r0;
+        remain = len - len1;
+        if (len2 > remain) {
+            len2 = remain;
         }
     }
-    if (var_r5 > 0) {
-        MI_CpuCopy8(M2C_FIELD(arg2, s32 *, 0x10), arg0, var_r5);
-        M2C_FIELD(arg2, s32 *, 0x10) = (s32) (M2C_FIELD(arg2, s32 *, 0x10) + var_r5);
-        M2C_FIELD(arg2, s32 *, 0x14) = (s32) (M2C_FIELD(arg2, s32 *, 0x14) - var_r5);
+    if (len1 > 0) {
+        MI_CpuCopy8(M2C_FIELD(command, s32 *, 0x10), dst, len1);
+        M2C_FIELD(command, s32 *, 0x10) += len1;
+        M2C_FIELD(command, s32 *, 0x14) -= len1;
     }
-    if (var_r4 > 0) {
-        MI_CpuCopy8(M2C_FIELD(arg2, s32 *, 0x18), arg0 + var_r5, var_r4);
-        M2C_FIELD(arg2, s32 *, 0x18) = (s32) (M2C_FIELD(arg2, s32 *, 0x18) + var_r4);
-        M2C_FIELD(arg2, s32 *, 0x1C) = (s32) (M2C_FIELD(arg2, s32 *, 0x1C) - var_r4);
+    if (len2 > 0) {
+        MI_CpuCopy8(M2C_FIELD(command, s32 *, 0x18), dst + len1, len2);
+        M2C_FIELD(command, s32 *, 0x18) += len2;
+        M2C_FIELD(command, s32 *, 0x1C) -= len2;
     }
-    return var_r5 + var_r4;
+    return len1 + len2;
 }

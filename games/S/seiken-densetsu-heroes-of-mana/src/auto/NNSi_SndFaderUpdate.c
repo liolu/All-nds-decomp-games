@@ -1,10 +1,14 @@
 #include "m2c.h"
 
-void NNSi_SndFaderUpdate(void *arg0) {
-    s32 temp_r2;
+typedef struct NNSSndFader {
+    s32 origin;
+    s32 target;
+    s32 counter;
+    s32 frame;
+} NNSSndFader;
 
-    temp_r2 = M2C_FIELD(arg0, s32 *, 8);
-    if (temp_r2 < (s32) M2C_FIELD(arg0, s32 *, 0xC)) {
-        M2C_FIELD(arg0, s32 *, 8) = (s32) (temp_r2 + 1);
+void NNSi_SndFaderUpdate(NNSSndFader *fader) {
+    if (fader->counter < fader->frame) {
+        fader->counter++;
     }
 }

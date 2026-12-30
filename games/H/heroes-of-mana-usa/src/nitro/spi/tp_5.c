@@ -1,10 +1,10 @@
 #include "m2c.h"
 
-M2C_UNK TP_GetCalibratedResult(M2C_UNK);
+s32 TP_GetCalibratedResult(s32);
 
-M2C_UNK TP_WaitBusy(M2C_UNK);
+s32 TP_WaitBusy(s32);
 
-void TP_WaitCalibratedResult(M2C_UNK arg0) {
+void TP_WaitCalibratedResult(s32 result) {
     TP_WaitBusy(1);
-    TP_GetCalibratedResult(arg0);
+    TP_GetCalibratedResult(result);
 }

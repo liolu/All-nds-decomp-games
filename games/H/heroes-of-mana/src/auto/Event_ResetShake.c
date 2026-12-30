@@ -1,7 +1,8 @@
 #include "m2c.h"
+#include "ov119_state.h"
 
-void Event_ResetShake(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0)    = (s32) (M2C_FIELD(arg0, s32 *, 0) & ~1);
-    M2C_FIELD(arg0, s32 *, 0x18) = 0;
-    M2C_FIELD(arg0, s32 *, 0x14) = 0;
+void Event_ResetShake(EventBgShakeState *shake) {
+    shake->unk_0_0 = 0;
+    shake->unk_18  = 0;
+    shake->unk_14  = 0;
 }

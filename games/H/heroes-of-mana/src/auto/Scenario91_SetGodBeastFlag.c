@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-extern s32 data_ov096_020d1880;
+extern s32 gScenario91GodBeastCalled;
 
 void Scenario91_SetGodBeastFlag(void) {
-    data_ov096_020d1880 = 1;
+    gScenario91GodBeastCalled = 1;
 }

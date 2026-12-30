@@ -1,46 +1,46 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK DWCi_AC_UpdateFoundAp(s32, void *, M2C_UNK, void *); /* extern */
-M2C_UNK DWCi_AC_StoreFoundAp(u8, void *, M2C_UNK, void *); /* extern */
+s32 DWCi_AC_UpdateFoundAp(s32, void *, s32, void *);
+s32 DWCi_AC_StoreFoundAp(u8, void *, s32, void *);
 
-s32 DWCi_AC_AddFoundAp(s8 arg0, void *arg1, M2C_UNK arg2, void *arg3) {
-    s32 var_r5;
-    s32 var_r4;
-    u8 temp_r0;
-    u8 temp_r3;
-    void *var_lr;
+s32 DWCi_AC_AddFoundAp(s8 apType, void *bssDesc, s32 value, void *work) {
+    s32 i;
+    s32 index;
+    u8 apCount;
+    u8 count;
+    void *entry;
 
-    temp_r3 = M2C_FIELD(arg3, u8 *, 0xD12);
-    var_r4  = -1;
-    var_r5  = 0;
-    if ((s32) temp_r3 > 0) {
-        var_lr = arg3 + 0x474;
+    count = M2C_FIELD(work, u8 *, 0xD12);
+    index = -1;
+    i     = 0;
+    if ((s32) count > 0) {
+        entry = work + 0x474;
     loop_2:
-        if ((M2C_FIELD(arg1, u8 *, 4) == M2C_FIELD(var_lr, u8 *, 0)) &&
-            (M2C_FIELD(arg1, u8 *, 5) == M2C_FIELD(var_lr, u8 *, 1)) &&
-            (M2C_FIELD(arg1, u8 *, 6) == M2C_FIELD(var_lr, u8 *, 2)) &&
-            (M2C_FIELD(arg1, u8 *, 7) == M2C_FIELD(var_lr, u8 *, 3)) &&
-            (M2C_FIELD(arg1, u8 *, 8) == M2C_FIELD(var_lr, u8 *, 4)) &&
-            (M2C_FIELD(arg1, u8 *, 9) == M2C_FIELD(var_lr, u8 *, 5))) {
-            var_r4 = var_r5;
+        if ((M2C_FIELD(bssDesc, u8 *, 4) == M2C_FIELD(entry, u8 *, 0)) &&
+            (M2C_FIELD(bssDesc, u8 *, 5) == M2C_FIELD(entry, u8 *, 1)) &&
+            (M2C_FIELD(bssDesc, u8 *, 6) == M2C_FIELD(entry, u8 *, 2)) &&
+            (M2C_FIELD(bssDesc, u8 *, 7) == M2C_FIELD(entry, u8 *, 3)) &&
+            (M2C_FIELD(bssDesc, u8 *, 8) == M2C_FIELD(entry, u8 *, 4)) &&
+            (M2C_FIELD(bssDesc, u8 *, 9) == M2C_FIELD(entry, u8 *, 5))) {
+            index = i;
         } else {
-            var_r5 += 1;
-            var_lr += 0xC0;
-            if (var_r5 < (s32) temp_r3) {
+            i += 1;
+            entry += 0xC0;
+            if (i < (s32) count) {
                 goto loop_2;
             }
         }
     }
-    if (var_r4 == -1) {
-        DWCi_AC_StoreFoundAp(arg0, arg1, arg2, arg3);
-        temp_r0 = M2C_FIELD(arg3, u8 *, 0xD12);
-        var_r4  = 0xA;
-        if ((u32) temp_r0 < 0xAU) {
-            M2C_FIELD(arg3, u8 *, 0xD12) = (u8) (temp_r0 + 1);
+    if (index == -1) {
+        DWCi_AC_StoreFoundAp(apType, bssDesc, value, work);
+        apCount = M2C_FIELD(work, u8 *, 0xD12);
+        index   = 0xA;
+        if ((u32) apCount < 0xAU) {
+            M2C_FIELD(work, u8 *, 0xD12) = (u8) (apCount + 1);
         }
     } else {
-        DWCi_AC_UpdateFoundAp(var_r4, arg1, arg2, arg3);
+        DWCi_AC_UpdateFoundAp(index, bssDesc, value, work);
     }
-    return var_r4;
+    return index;
 }

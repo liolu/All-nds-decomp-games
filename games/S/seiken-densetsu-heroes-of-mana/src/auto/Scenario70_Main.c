@@ -1,3 +1,4 @@
+#include "game_state.h"
 #include "m2c.h"
 
 void OS_SleepThread(s32);
@@ -43,40 +44,23 @@ void EndScriptRoutine(void);
 typedef struct {
     s32 w[7];
 } Copy7;
-typedef struct {
-    u8 pad0[0x8C];
-    s32 w8C;
-    s32 w90;
-    u8 pad94[0x3C];
-    u32 f0 : 5;
-    u32 f5 : 1;
-    u32 f6 : 7;
-    u32 f13 : 4;
-    u32 f17 : 15;
-    u32 step : 16;
-    u32 stepHi : 16;
-    u8 padD8[0x688];
-    u32 b0 : 1;
-    u32 brest : 31;
-} SceneWork;
-extern SceneWork *data_ov000_0204d468;
-extern Copy7 data_ov075_020cb9a4;
-extern Copy7 data_ov075_020cb9c0;
+extern Copy7 gScenario70PartyXTable;
+extern Copy7 gScenario70PartyZTable;
 
 void Scenario70_Main(void) {
-    Copy7 sp5C;
-    Copy7 sp40;
+    Copy7 posTable;
+    Copy7 posTable2;
     s32 flag = 0;
 
-    sp5C = data_ov075_020cb9a4;
-    sp40 = data_ov075_020cb9c0;
+    posTable  = gScenario70PartyXTable;
+    posTable2 = gScenario70PartyZTable;
     for (;;) {
-        switch (data_ov000_0204d468->step) {
+        switch (gBattle->step) {
             default:
                 InitializeOtherKuniAndUnit();
-                if (data_ov000_0204d468->f5 != 0) {
+                if (gBattle->flag_D0_5 != 0) {
                     InitializeKuniAndUnit();
-                    data_ov000_0204d468->w90 = 0x1A;
+                    gBattle->storyProgress = 0x1A;
                     SG_setParty();
                 }
                 Routine_FadeOutAll();
@@ -92,14 +76,14 @@ void Scenario70_Main(void) {
                 MTG_BGM_FadeOutAndChange(0x28);
                 ObjSet_allclear();
                 SetUpCarisumaSally();
-                data_ov000_0204d468->f13 = 1;
+                gBattle->mode_D0_13 = 1;
                 SetUpSallyForCharNo(1, 2);
                 Routine_SetEvPosMode(2);
                 SelectCarisumaChar();
                 Routine_SetEvPos(0);
                 WaitSyncCounter(0xA);
                 ObjSet(0, 5, 0, 0);
-                MTG_CarisumaPosArrange(&sp5C, &sp40);
+                MTG_CarisumaPosArrange(&posTable, &posTable2);
                 WaitSyncCounter(0xA);
                 ObjSet(1, 0x14, 0, 0);
                 ObjSet(0x16, 0x14, 0, 0);
@@ -115,24 +99,24 @@ void Scenario70_Main(void) {
                 EventDurringTitle(0x1B59);
             case 0x1B59:
                 if (GetUnitStatus(0xB) == 0) {
-                    data_ov000_0204d468->step = 0x1BB4;
+                    gBattle->step = 0x1BB4;
                     continue;
                 }
                 if (GetUnitStatus(1) == 1 || GetUnitStatus(0x16) == 1 || GetUnitStatus(0x21) == 1) {
-                    data_ov000_0204d468->step = 0x1BB2;
+                    gBattle->step = 0x1BB2;
                     continue;
                 }
                 if (CountEnemyUnit() == 0) {
-                    data_ov000_0204d468->step = 0x1BBA;
+                    gBattle->step = 0x1BBA;
                     continue;
                 }
                 if (MTG_Check_Live_No(0xF0A, 0xF1D) <= 10 && flag == 0) {
                     flag = 1;
                     Scenario70_SetEnemyAiOrder(3);
                 }
-                data_ov000_0204d468->b0 = 0;
+                gBattle->scriptAwake = 0;
                 OS_SleepThread(0);
-                data_ov000_0204d468->step = 0x1B59;
+                gBattle->step = 0x1B59;
                 continue;
             case 0x1BB4:
                 MTG_StartEvent();

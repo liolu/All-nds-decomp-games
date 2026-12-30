@@ -1,49 +1,43 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 typedef struct {
-    u32 pad : 28;
-    u32 b28 : 1;
-    u32 b29 : 1;
-} G;
-typedef struct {
-    u32 a : 5;
-    u32 b : 3;
-    u32 c : 8;
-    u32 d : 8;
-} S;
+    u32 type : 5;
+    u32 subType : 3;
+    u32 value : 8;
+    u32 valueHigh : 8;
+} EtcPacket;
 typedef struct {
     u32 pad : 13;
     u32 t : 2;
-} T;
+} AttackRangeBits;
 typedef struct {
     u32 pad : 9;
     u32 f : 10;
-} U;
+} AttackSoundBits;
 typedef struct {
     u8 pad[4];
-    T t;
+    AttackRangeBits t;
     u8 pad2[8];
-    U u;
-} E;
+    AttackSoundBits u;
+} AttackSoundView;
 void SetTrsDataForEtc(void *, s32);
 void Ring_SoundEffect(void);
-extern u8 *data_ov000_0204d468;
-extern u8 *data_02038538;
 
-void WazaRingSound(s32 x) {
-    S sp;
-    E *e;
-    if (x != 0) {
-        if (((G *) (data_ov000_0204d468 + 0x10))->b29 != 0 && ((G *) (data_ov000_0204d468 + 0x10))->b28 == 0) {
-            sp.a = 8;
-            sp.b = 2;
-            sp.c = x;
-            sp.d = x / 256;
-            SetTrsDataForEtc(&sp, 4);
+void WazaRingSound(s32 attackNo) {
+    EtcPacket packet;
+    AttackSoundView *entry;
+    if (attackNo != 0) {
+        if (gBattle->isMultiplayer != 0 && gBattle->isChild == 0) {
+            packet.type      = 8;
+            packet.subType   = 2;
+            packet.value     = attackNo;
+            packet.valueHigh = attackNo / 256;
+            SetTrsDataForEtc(&packet, 4);
         }
-        e = (E *) (*(u8 **) (data_02038538 + 8) + 8 + x * 0x14);
-        if (e->t.t != 0 && e->t.t != 1) {
-        } else if (e->u.f != 0) {
+        entry = (AttackSoundView *) ((u8 *) gGameData->attackParams + 8 + attackNo * 0x14);
+        if (entry->t.t != 0 && entry->t.t != 1) {
+        } else if (entry->u.f != 0) {
             Ring_SoundEffect();
         }
     }

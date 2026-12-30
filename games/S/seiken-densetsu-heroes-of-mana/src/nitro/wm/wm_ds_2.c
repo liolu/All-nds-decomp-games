@@ -2,6 +2,6 @@
 
 s32 MATH_CountPopulation(s32);
 
-s32 WmGetSharedDataAddress(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    return (M2C_FIELD(arg0, u16 *, 0x810) * MATH_CountPopulation(arg1 & ((1 << arg3) - 1))) + arg2;
+s32 WmGetSharedDataAddress(void *dsInfo, s32 aidBitmap, s32 base, s32 aid) {
+    return (M2C_FIELD(dsInfo, u16 *, 0x810) * MATH_CountPopulation(aidBitmap & ((1 << aid) - 1))) + base;
 }

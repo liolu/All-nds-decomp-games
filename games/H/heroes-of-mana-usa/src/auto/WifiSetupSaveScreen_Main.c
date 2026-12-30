@@ -1,11 +1,11 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK WifiSetupApp_SetStateFunc(M2C_UNK *);             /* extern */
-M2C_UNK WifiSetupSaveScreen_Update();                      /* extern */
-M2C_UNK WifiSetupSaveScreen_HandleInput();                      /* extern */
-s32 WifiSetupDialog_IsOpen();                          /* extern */
-extern M2C_UNK WifiSetupSaveScreen_FadeOut;
+s32 WifiSetupApp_SetStateFunc(s32 *);
+s32 WifiSetupSaveScreen_Update();
+s32 WifiSetupSaveScreen_HandleInput();
+s32 WifiSetupDialog_IsOpen();
+extern s32 WifiSetupSaveScreen_FadeOut;
 
 void WifiSetupSaveScreen_Main(void) {
     WifiSetupSaveScreen_HandleInput();

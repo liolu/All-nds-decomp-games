@@ -1,11 +1,11 @@
 typedef signed char s8;
 typedef int s32;
-extern s8 *data_ov123_020d6bec;
+extern s8 *sStatsXorKey;
 void xcode_buf(s8 *buf, s32 n) {
     s8 *k;
     s32 i;
     i = 0;
-    k = data_ov123_020d6bec;
+    k = sStatsXorKey;
     if (n <= 0) {
         return;
     }
@@ -14,7 +14,7 @@ void xcode_buf(s8 *buf, s32 n) {
         k++;
         i++;
         if (*k == 0) {
-            k = data_ov123_020d6bec;
+            k = sStatsXorKey;
         }
     } while (i < n);
 }

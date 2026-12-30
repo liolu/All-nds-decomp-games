@@ -1,82 +1,12 @@
 /* compiler: 2.0/sp1p5 */
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef signed short s16;
-typedef signed int s32;
-typedef signed char s8;
+#include "hwregs.h"
+#include "m2c.h"
+#include "ov119_state.h"
 
-typedef struct {
-    u32 b0 : 1;
-    u32 sel : 1;
-    u32 b2 : 1;
-    u32 idx : 1;
-    u32 b4 : 1;
-    u32 val : 12;
-    u32 b17 : 1;
-    u32 rest : 14;
-} SubFlags;
+extern EventMessageBox sEventMessageBoxes[2];
 
-typedef struct {
-    u8 unk_0[0x10];
-    u8 obj[0x40];
-    SubFlags fl;
-    s32 x54;
-    s32 x58;
-    s32 x5c;
-    s32 x60;
-    s32 x64;
-    s16 x68;
-    s16 x6a;
-} Sub;
-
-typedef struct {
-    u32 active : 1;
-    u32 b1 : 8;
-    u32 b9 : 1;
-    u32 state : 3;
-    u32 rest : 19;
-} HBits;
-
-typedef struct {
-    void *vram;
-    u16 *map;
-    union {
-        u32 flags;
-        HBits hb;
-    };
-    s32 x0c;
-    s32 x10;
-    s32 x14;
-    s32 x18;
-    Sub sub[2];
-    u8 unk_f4[4];
-    u8 *xf8;
-    void *xfc;
-    void *x100;
-    u8 *x104;
-    u8 *x108;
-    u16 x10c;
-    u16 x10e;
-    u16 x110;
-    u16 x112;
-    u16 x114;
-    u16 x116;
-} Blk;
-
-extern Blk data_ov119_020f2028[2];
-
-typedef struct {
-    u32 b0 : 1;
-    u32 rest : 31;
-    s32 cnt;
-    s32 tot;
-} Fade;
-
-extern Fade data_ov119_020f1e50;
 extern void *data_ov119_020f1b1c[];
-extern s32 data_ov119_020f2258[];
-extern u16 data_ov000_02050a60[];
+extern u16 gFaceNoTable[];
 
 void Event_ApplyMessageTransition(s32);
 void G2x_SetBlendAlpha_(u32, s32, s32, s32, s32);
@@ -95,245 +25,247 @@ s16 Event_DrawSpeakerName(s32, s32, void *, s32, s32, void *);
 s32 setOneMojiChr(u16, u16, void *, u16);
 void Ring_SoundEffect(s32);
 
-void Event_StepMessageText(s32 idx) {
-    s32 sz;
-    u8 *buf;
-    u16 *dst;
+void Event_StepMessageText(s32 boxNo) {
+    s32 size;
+    u8 *pixels;
+    u16 *screen;
     s8 end;
     int i;
-    Blk *b2;
-    u32 c;
-    u8 *p;
+    EventMessageBox *spoken;
+    u32 pixel;
+    u8 *cursor;
     s32 tile;
     u32 lo;
-    s32 off;
-    u16 cnt;
-    s32 n;
+    s32 boxOffset;
+    u16 width;
+    s32 columns;
     u32 hi;
-    s8 drew;
-    Blk *h;
-    u32 col;
+    s8 drawn;
+    EventMessageBox *box;
+    u32 background;
 
-    off  = idx * 0x118;
-    end  = 0;
-    h    = &data_ov119_020f2028[idx];
-    drew = 0;
-    if (h->hb.active == 0) {
+    boxOffset = boxNo * 0x118;
+    end       = 0;
+    box       = &sEventMessageBoxes[boxNo];
+    drawn     = 0;
+    if (box->active == 0) {
         return;
     }
-    p = data_ov119_020f2028[idx].x104;
-    n = 0;
-    if (p >= data_ov119_020f2028[idx].x108 || *p == 0xFF) {
+    cursor  = sEventMessageBoxes[boxNo].textCursor;
+    columns = 0;
+    if (cursor >= sEventMessageBoxes[boxNo].textEnd || *cursor == 0xFF) {
         end = 1;
     }
     if (end) {
-        if (h->hb.state == 0) {
-            h->flags = (h->flags & ~0x1C00) | 0x400;
+        if (box->state == 0) {
+            box->bits_8 = (box->bits_8 & ~0x1C00) | 0x400;
         } else {
-            switch (h->hb.state) {
+            switch (box->state) {
                 case 1:
-                    if (data_ov119_020f1e50.b0) {
-                        Blk *b;
-                        Event_ApplyMessageTransition(idx);
-                        b        = (Blk *) ((u8 *) data_ov119_020f2028 + off);
-                        b->flags = (((b->flags & ~0x1C00) | 0x800) & ~0x200);
-                        if (idx == 0) {
-                            G2x_SetBlendAlpha_(0x04000050, 0, 0x1F, 0x10, 0);
+                    if (sEventTransition.active) {
+                        EventMessageBox *boxView;
+                        Event_ApplyMessageTransition(boxNo);
+                        boxView         = (EventMessageBox *) ((u8 *) sEventMessageBoxes + boxOffset);
+                        boxView->bits_8 = ((boxView->bits_8 & ~0x1C00) | 0x800) & ~0x200;
+                        if (boxNo == 0) {
+                            G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, 0, 0x1F, 0x10, 0);
                         } else {
-                            G2x_SetBlendAlpha_(0x04001050, 0, 0x1F, 0x10, 0);
+                            G2x_SetBlendAlpha_(REG_DB_BLDCNT_ADDR, 0, 0x1F, 0x10, 0);
                         }
                     } else {
-                        h->flags = (h->flags & ~0x1C00) | 0xC00;
+                        box->bits_8 = (box->bits_8 & ~0x1C00) | 0xC00;
                     }
-                    data_ov119_020f1e50.b0 = 0;
+                    sEventTransition.active = 0;
                     break;
                 case 2: {
-                    s32 t = data_ov119_020f1e50.cnt * 16 / data_ov119_020f1e50.tot;
-                    if (idx == 0) {
-                        *(volatile u16 *) 0x04000052 = (16 - t) | (t << 8);
+                    s32 blend = sEventTransition.cnt * 16 / sEventTransition.tot;
+                    if (boxNo == 0) {
+                        *(volatile u16 *) REG_BLDALPHA_ADDR = (16 - blend) | (blend << 8);
                     } else {
-                        *(volatile u16 *) 0x04001052 = (16 - t) | (t << 8);
+                        *(volatile u16 *) REG_DB_BLDALPHA_ADDR = (16 - blend) | (blend << 8);
                     }
-                    if (++data_ov119_020f1e50.cnt >= data_ov119_020f1e50.tot) {
-                        h->flags = (h->flags & ~0x1C00) | 0xC00;
+                    if (++sEventTransition.cnt >= sEventTransition.tot) {
+                        box->bits_8 = (box->bits_8 & ~0x1C00) | 0xC00;
                     }
-                    h->flags |= 0x2000;
+                    box->bits_8 |= 0x2000;
                     break;
                 }
                 case 3: {
-                    Blk *b;
-                    if (h->hb.b9 == 0) {
-                        b = (Blk *) ((u8 *) data_ov119_020f2028 + off);
-                        Event_FreePortrait((u8 *) b + 0x1C);
-                        Event_FreePortrait((u8 *) b + 0x88);
+                    EventMessageBox *boxView;
+                    if (box->keepText == 0) {
+                        boxView = (EventMessageBox *) ((u8 *) sEventMessageBoxes + boxOffset);
+                        Event_FreePortrait((u8 *) boxView + 0x1C);
+                        Event_FreePortrait((u8 *) boxView + 0x88);
                     }
-                    b = (Blk *) ((u8 *) data_ov119_020f2028 + off);
-                    b->flags |= 0x2000;
-                    b->flags = (b->flags & ~0x1C00) | 0x1000;
+                    boxView = (EventMessageBox *) ((u8 *) sEventMessageBoxes + boxOffset);
+                    boxView->bits_8 |= 0x2000;
+                    boxView->bits_8 = (boxView->bits_8 & ~0x1C00) | 0x1000;
                     break;
                 }
                 case 4:
-                    MIi_CpuClearFast(0, data_ov119_020f2028[idx].map, 0x800);
-                    OS_FreeToHeap(0, -1, data_ov119_020f2028[idx].x100);
-                    OS_FreeToHeap(0, -1, data_ov119_020f2028[idx].xfc);
-                    h->flags &= ~1;
-                    if (idx == 0) {
-                        *(volatile u16 *) 0x04000050 = 0;
+                    MIi_CpuClearFast(0, sEventMessageBoxes[boxNo].map, 0x800);
+                    OS_FreeToHeap(0, -1, sEventMessageBoxes[boxNo].textData);
+                    OS_FreeToHeap(0, -1, sEventMessageBoxes[boxNo].tileBuffer);
+                    box->bits_8 &= ~1;
+                    if (boxNo == 0) {
+                        *(volatile u16 *) REG_BLDCNT_ADDR = 0;
                     } else {
-                        *(volatile u16 *) 0x04001050 = 0;
+                        *(volatile u16 *) REG_DB_BLDCNT_ADDR = 0;
                     }
                     break;
             }
         }
-    } else if (*p >= 0xE0) {
-        switch (*p - 0xE0) {
+    } else if (*cursor >= 0xE0) {
+        switch (*cursor - 0xE0) {
             case 0:
-                data_ov119_020f2028[idx].x10e = data_ov119_020f2028[idx].x10c;
-                p++;
-                MIi_CpuClear16(0, data_ov119_020f2028[idx].xfc, 0x900);
-                data_ov119_020f2028[idx].xf8  = data_ov119_020f2028[idx].xfc;
-                data_ov119_020f2028[idx].x110 = 0;
-                if (data_ov119_020f2028[idx].x112 >= 4 && ((h->flags << 25) >> 31) == 0) {
-                    h->flags |= 0x20;
-                    data_ov119_020f2028[idx].x116 = 2;
+                sEventMessageBoxes[boxNo].penXSigned_u16 = sEventMessageBoxes[boxNo].startXSigned_u16;
+                cursor++;
+                MIi_CpuClear16(0, sEventMessageBoxes[boxNo].tileBuffer, 0x900);
+                sEventMessageBoxes[boxNo].drawPtr             = sEventMessageBoxes[boxNo].tileBuffer;
+                sEventMessageBoxes[boxNo].penColumnSigned_u16 = 0;
+                if (sEventMessageBoxes[boxNo].penLineSigned_u16 >= 4 && ((box->bits_8 << 25) >> 31) == 0) {
+                    box->bits_8 |= 0x20;
+                    sEventMessageBoxes[boxNo].scrollRows = 2;
                 } else {
-                    data_ov119_020f2028[idx].x112 += 2;
+                    sEventMessageBoxes[boxNo].penLineSigned_u16 += 2;
                 }
                 break;
             case 1:
             case 3:
             case 4:
-                p++;
+                cursor++;
                 break;
             case 2:
-                if (Event_WaitPageInput(idx) != 0) {
-                    p++;
+                if (Event_WaitPageInput(boxNo) != 0) {
+                    cursor++;
                 }
                 break;
             case 5:
-                p++;
+                cursor++;
                 break;
             case 8:
-                p += 2;
+                cursor += 2;
                 break;
             case 13: {
-                Blk *b;
-                if (p[1] == data_ov119_020f2028[idx].sub[(h->flags << 24) >> 31].x6a) {
-                    p += 2;
+                EventMessageBox *boxView;
+                if (cursor[1] == sEventMessageBoxes[boxNo].speakers[(box->bits_8 << 24) >> 31].offsetY) {
+                    cursor += 2;
                 } else {
-                    b                                                        = (Blk *) ((u8 *) data_ov119_020f2028 + off);
-                    data_ov119_020f2028[idx].sub[(h->flags << 24) >> 31].x5c = -0x80;
-                    data_ov119_020f2028[idx].sub[(b->flags << 24) >> 31].x60 = 1;
-                    data_ov119_020f2028[idx].sub[(b->flags << 24) >> 31].x54 = 0x30;
-                    data_ov119_020f2028[idx].sub[(b->flags << 24) >> 31].x58 = 0x60;
-                    data_ov119_020f2028[idx].sub[(b->flags << 24) >> 31].x64 = 1;
-                    b->sub[(b->flags << 24) >> 31].fl.idx                    = idx;
-                    b->sub[(b->flags << 24) >> 31].fl.b2                     = 1;
-                    b->sub[(b->flags << 24) >> 31].fl.b17                    = 0;
-                    b->sub[(b->flags << 24) >> 31].fl.sel                    = (b->flags << 24) >> 31;
+                    boxView = (EventMessageBox *) ((u8 *) sEventMessageBoxes + boxOffset);
+                    sEventMessageBoxes[boxNo].speakers[(box->bits_8 << 24) >> 31].x          = -0x80;
+                    sEventMessageBoxes[boxNo].speakers[(boxView->bits_8 << 24) >> 31].y      = 1;
+                    sEventMessageBoxes[boxNo].speakers[(boxView->bits_8 << 24) >> 31].unk_54 = 0x30;
+                    sEventMessageBoxes[boxNo].speakers[(boxView->bits_8 << 24) >> 31].unk_58 = 0x60;
+                    sEventMessageBoxes[boxNo].speakers[(boxView->bits_8 << 24) >> 31].unk_64 = 1;
+                    boxView->speakers[(boxView->bits_8 << 24) >> 31].idx                     = boxNo;
+                    boxView->speakers[(boxView->bits_8 << 24) >> 31].unk_50_2                = 1;
+                    boxView->speakers[(boxView->bits_8 << 24) >> 31].flipped                 = 0;
+                    boxView->speakers[(boxView->bits_8 << 24) >> 31].sel                     = (boxView->bits_8 << 24) >> 31;
                     VBlankIntrWaitInGame();
-                    Event_LoadPortrait(data_ov119_020f1b1c[p[1]], &b->sub[(b->flags << 24) >> 31]);
-                    data_ov119_020f2028[idx].sub[(b->flags << 24) >> 31].x6a = p[1];
+                    Event_LoadPortrait(data_ov119_020f1b1c[cursor[1]], &boxView->speakers[(boxView->bits_8 << 24) >> 31]);
+                    sEventMessageBoxes[boxNo].speakers[(boxView->bits_8 << 24) >> 31].offsetY = cursor[1];
                     Event_DrawMainSprites();
-                    p += 2;
+                    cursor += 2;
                 }
                 break;
             }
             case 14: {
                 u32 sel;
-                s32 v;
-                Blk *b;
-                if (idx == 0) {
-                    sel                    = (h->flags << 24) >> 31;
-                    data_ov119_020f2258[2] = (sel << 5) + 0x440;
-                    v                      = 0;
+                s32 screenNo;
+                EventMessageBox *boxView;
+                if (boxNo == 0) {
+                    sel                    = (box->bits_8 << 24) >> 31;
+                    sEventWork.objTileMain = (sel << 5) + 0x440;
+                    screenNo               = 0;
                 } else {
-                    sel                    = (h->flags << 24) >> 31;
-                    data_ov119_020f2258[3] = (sel << 5) + 0x440;
-                    v                      = 1;
+                    sel                   = (box->bits_8 << 24) >> 31;
+                    sEventWork.objTileSub = (sel << 5) + 0x440;
+                    screenNo              = 1;
                 }
-                b                 = (Blk *) ((u8 *) data_ov119_020f2028 + off);
-                b->sub[sel].fl.b4 = 1;
-                data_ov119_020f2028[idx].sub[(b->flags << 24) >> 31].x68 =
-                    Event_DrawSpeakerName(0, 0, data_ov119_020f1b1c[p[1]], 0, v, b->sub[(b->flags << 24) >> 31].obj);
-                b->sub[(b->flags << 24) >> 31].fl.val = data_ov000_02050a60[p[1]];
-                p += 2;
+                boxView                         = (EventMessageBox *) ((u8 *) sEventMessageBoxes + boxOffset);
+                boxView->speakers[sel].unk_50_4 = 1;
+                sEventMessageBoxes[boxNo].speakers[(boxView->bits_8 << 24) >> 31].offsetX =
+                    Event_DrawSpeakerName(0, 0, data_ov119_020f1b1c[cursor[1]], 0, screenNo,
+                                          boxView->speakers[(boxView->bits_8 << 24) >> 31].sprBytes_arr);
+                boxView->speakers[(boxView->bits_8 << 24) >> 31].portraitId = gFaceNoTable[cursor[1]];
+                cursor += 2;
                 break;
             }
             case 11:
-                p++;
-                h->flags |= 0x80;
+                cursor++;
+                box->bits_8 |= 0x80;
                 break;
             case 12:
-                p++;
-                h->flags |= 0x40;
+                cursor++;
+                box->bits_8 |= 0x40;
                 break;
             case 18:
-                p++;
-                h->flags |= 0x200;
+                cursor++;
+                box->bits_8 |= 0x200;
                 break;
             default:
-                p++;
+                cursor++;
                 break;
         }
     } else {
-        s32 t;
-        if (Event_DrawMessageFrame(idx) == 0) {
-            h->flags |= 0x2000;
+        s32 advance;
+        if (Event_DrawMessageFrame(boxNo) == 0) {
+            box->bits_8 |= 0x2000;
             return;
         }
-        if (Event_ScrollTextUp(idx) == 0) {
-            h->flags |= 0x2000;
+        if (Event_ScrollTextUp(boxNo) == 0) {
+            box->bits_8 |= 0x2000;
             return;
         }
-        t = (u16) setOneMojiChr((u16) ((p[0] << 8) | p[1]), data_ov119_020f2028[idx].x114, data_ov119_020f2028[idx].xf8,
-                                data_ov119_020f2028[idx].x10e);
-        p += 2;
-        t                             = data_ov119_020f2028[idx].x10e + t;
-        data_ov119_020f2028[idx].x10e = t & 7;
-        n += t >> 3;
-        drew = 1;
+        advance = (u16) setOneMojiChr((u16) ((cursor[0] << 8) | cursor[1]), sEventMessageBoxes[boxNo].colorSigned_u16,
+                                      sEventMessageBoxes[boxNo].drawPtr, sEventMessageBoxes[boxNo].penXSigned_u16);
+        cursor += 2;
+        advance                                  = sEventMessageBoxes[boxNo].penXSigned_u16 + advance;
+        sEventMessageBoxes[boxNo].penXSigned_u16 = advance & 7;
+        columns += advance >> 3;
+        drawn = 1;
     }
-    data_ov119_020f2028[idx].x104 = p;
-    if (drew == 0) {
+    sEventMessageBoxes[boxNo].textCursor = cursor;
+    if (drawn == 0) {
         return;
     }
-    if (((h->flags << 25) >> 31) == 0) {
-        col = 0x88;
+    if (((box->bits_8 << 25) >> 31) == 0) {
+        background = 0x88;
     } else {
-        data_ov119_020f2028[idx].x18 = 0xE000;
-        col                          = 0;
+        sEventMessageBoxes[boxNo].screenAttr = 0xE000;
+        background                           = 0;
     }
-    if (data_ov119_020f2028[idx].x10e & 7) {
-        cnt = n + 1;
+    if (sEventMessageBoxes[boxNo].penXSigned_u16 & 7) {
+        width = columns + 1;
     } else {
-        cnt = n;
+        width = columns;
     }
-    sz  = cnt << 6;
-    buf = data_ov119_020f2028[idx].xf8;
-    for (i = 0; i < sz; i++) {
-        c      = buf[i];
-        hi     = c & 0xF0;
-        hi     = hi == 0 ? col << 4 : hi;
-        lo     = c & 0xF;
-        lo     = lo == 0 ? col : lo;
-        buf[i] = lo | hi;
+    size   = width << 6;
+    pixels = sEventMessageBoxes[boxNo].drawPtr;
+    for (i = 0; i < size; i++) {
+        pixel     = pixels[i];
+        hi        = pixel & 0xF0;
+        hi        = hi == 0 ? background << 4 : hi;
+        lo        = pixel & 0xF;
+        lo        = lo == 0 ? background : lo;
+        pixels[i] = lo | hi;
     }
-    MIi_CpuCopy16(data_ov119_020f2028[idx].xf8, (u8 *) h->vram + (data_ov119_020f2028[idx].x14 << 5), sz);
-    dst  = &data_ov119_020f2028[idx].map[data_ov119_020f2028[idx].x0c + data_ov119_020f2028[idx].x10 * 32 +
-                                        data_ov119_020f2028[idx].x110 + data_ov119_020f2028[idx].x112 * 32];
-    tile = data_ov119_020f2028[idx].x14 + data_ov119_020f2028[idx].x18;
-    for (i = 0; i < cnt; i++) {
-        dst[0]    = tile;
-        dst[0x20] = tile + 1;
+    MIi_CpuCopy16(sEventMessageBoxes[boxNo].drawPtr, (u8 *) box->vram + (sEventMessageBoxes[boxNo].tileIndex << 5), size);
+    screen = &((u16 *) sEventMessageBoxes[boxNo]
+                   .map)[sEventMessageBoxes[boxNo].col + sEventMessageBoxes[boxNo].row * 32 +
+                         sEventMessageBoxes[boxNo].penColumnSigned_u16 + sEventMessageBoxes[boxNo].penLineSigned_u16 * 32];
+    tile   = sEventMessageBoxes[boxNo].tileIndex + sEventMessageBoxes[boxNo].screenAttr;
+    for (i = 0; i < width; i++) {
+        screen[0]    = tile;
+        screen[0x20] = tile + 1;
         tile += 2;
-        dst++;
+        screen++;
     }
-    b2 = (Blk *) ((u8 *) data_ov119_020f2028 + off);
-    if (b2->sub[(b2->flags << 24) >> 31].fl.val != 0x3FF) {
-        Ring_SoundEffect(b2->sub[(b2->flags << 24) >> 31].fl.val);
+    spoken = (EventMessageBox *) ((u8 *) sEventMessageBoxes + boxOffset);
+    if (spoken->speakers[(spoken->bits_8 << 24) >> 31].portraitId != 0x3FF) {
+        Ring_SoundEffect(spoken->speakers[(spoken->bits_8 << 24) >> 31].portraitId);
     }
-    data_ov119_020f2028[idx].x14 += sz / 32;
-    data_ov119_020f2028[idx].xf8 += n * 64;
-    data_ov119_020f2028[idx].x110 += n;
+    sEventMessageBoxes[boxNo].tileIndex += size / 32;
+    sEventMessageBoxes[boxNo].drawPtr += columns * 64;
+    sEventMessageBoxes[boxNo].penColumnSigned_u16 += columns;
 }

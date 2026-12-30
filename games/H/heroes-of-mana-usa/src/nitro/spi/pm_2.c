@@ -2,24 +2,24 @@
 
 s32 PM_SendUtilityCommandAsync();
 
-s32 PMi_SetLEDAsync(s32 arg0) {
-    s32 var_r0;
+s32 PMi_SetLEDAsync(s32 status) {
+    s32 command;
 
-    switch (arg0) {
+    switch (status) {
         case 1:
-            var_r0 = 1;
+            command = 1;
             break;
         case 3:
-            var_r0 = 2;
+            command = 2;
             break;
         case 2:
-            var_r0 = 3;
+            command = 3;
             break;
         default:
-            var_r0 = 0;
+            command = 0;
             break;
     }
-    if (var_r0 == 0) {
+    if (command == 0) {
         return 0xFFFF;
     }
     return PM_SendUtilityCommandAsync();

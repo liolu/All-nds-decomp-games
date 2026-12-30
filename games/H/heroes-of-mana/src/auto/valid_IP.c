@@ -1,8 +1,8 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-s32 valid_IP(s32 arg0, s32 arg1) {
-    if ((arg0 != 0) && (arg0 != -1) && (arg1 != 0) && (arg1 != -1)) {
+s32 valid_IP(s32 srcIp, s32 dstIp) {
+    if ((srcIp != 0) && (srcIp != -1) && (dstIp != 0) && (dstIp != -1)) {
         return 1;
     }
     return 0;

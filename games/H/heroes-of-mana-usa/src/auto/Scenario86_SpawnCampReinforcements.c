@@ -1,12 +1,12 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-typedef struct Q6 {
+typedef struct CampValueList {
     s32 v[6];
-} Q6;
+} CampValueList;
 
-extern Q6 data_ov091_020d165c;
-extern Q6 data_ov091_020d16a4;
+extern CampValueList gScenario86CampUnitCountTable;
+extern CampValueList gScenario86CampUnitOffsetTable;
 
 s32 GetUnitStatus(s32);
 void Routine_SetEvPosFadeIn(void);
@@ -14,67 +14,67 @@ void Routine_SetEvPos(s32);
 void Routine_DeleteEvPos(s32);
 void RecoverHpOrResourceByPer(s32, s32);
 
-s32 Scenario86_SpawnCampReinforcements(s32 arg0) {
-    Q6 cnt = data_ov091_020d165c;
-    Q6 off = data_ov091_020d16a4;
-    s32 *pc;
+s32 Scenario86_SpawnCampReinforcements(s32 stage) {
+    CampValueList counts  = gScenario86CampUnitCountTable;
+    CampValueList offsets = gScenario86CampUnitOffsetTable;
+    s32 *countList;
     s32 i;
     s32 j;
-    s32 t;
-    s32 p;
-    s32 k;
-    s32 m;
-    s32 flag;
-    s32 ret;
+    s32 spawner;
+    s32 unitRef;
+    s32 bonusRefA;
+    s32 bonusRefB;
+    s32 respawned;
+    s32 aliveCount;
 
-    ret  = 0;
-    flag = 0;
+    aliveCount = 0;
+    respawned  = 0;
 
     for (i = 0; i < 6; i++) {
-        t = i + 0xF04;
-        if (GetUnitStatus(t) == 2 || GetUnitStatus(t) == 3) {
-            pc = cnt.v;
-            for (j = 0; j < pc[i]; j++) {
-                if (GetUnitStatus(off.v[i] + 0xF0E + j) == 0) {
-                    flag = 1;
+        spawner = i + 0xF04;
+        if (GetUnitStatus(spawner) == 2 || GetUnitStatus(spawner) == 3) {
+            countList = counts.v;
+            for (j = 0; j < countList[i]; j++) {
+                if (GetUnitStatus(offsets.v[i] + 0xF0E + j) == 0) {
+                    respawned = 1;
                     Routine_SetEvPosFadeIn();
-                    Routine_SetEvPos(off.v[i] + 3 + j);
-                    RecoverHpOrResourceByPer((u32) off.v[i] + 0xF0E + j, 100);
+                    Routine_SetEvPos(offsets.v[i] + 3 + j);
+                    RecoverHpOrResourceByPer((u32) offsets.v[i] + 0xF0E + j, 100);
                 }
-                if (i == 4 && flag == 0 && GetUnitStatus(j + 0xF19) == 0) {
+                if (i == 4 && respawned == 0 && GetUnitStatus(j + 0xF19) == 0) {
                     Routine_SetEvPosFadeIn();
                     Routine_SetEvPos(j + 0xE);
                     RecoverHpOrResourceByPer(j + 0xF19, 100);
                 }
-                if (i == 5 && flag == 0 && GetUnitStatus(j + 0xF1E) == 0) {
+                if (i == 5 && respawned == 0 && GetUnitStatus(j + 0xF1E) == 0) {
                     Routine_SetEvPosFadeIn();
                     Routine_SetEvPos(j + 0x13);
                     RecoverHpOrResourceByPer(j + 0xF1E, 100);
                 }
             }
         } else {
-            if (i < 4 && arg0 == 0) {
-                ret++;
+            if (i < 4 && stage == 0) {
+                aliveCount++;
             }
-            if (arg0 > 0) {
-                ret++;
+            if (stage > 0) {
+                aliveCount++;
             }
-            pc = cnt.v;
-            for (j = 0; j < pc[i]; j++) {
-                p = off.v[i] + 0xF0E + j;
-                k = j + 0xF19;
-                m = j + 0xF1E;
-                if (GetUnitStatus(p) == 2 || GetUnitStatus(p) == 3) {
-                    Routine_DeleteEvPos(off.v[i] + 3 + j);
+            countList = counts.v;
+            for (j = 0; j < countList[i]; j++) {
+                unitRef   = offsets.v[i] + 0xF0E + j;
+                bonusRefA = j + 0xF19;
+                bonusRefB = j + 0xF1E;
+                if (GetUnitStatus(unitRef) == 2 || GetUnitStatus(unitRef) == 3) {
+                    Routine_DeleteEvPos(offsets.v[i] + 3 + j);
                 }
-                if ((i == 4 && GetUnitStatus(k) == 2) || GetUnitStatus(k) == 3) {
+                if ((i == 4 && GetUnitStatus(bonusRefA) == 2) || GetUnitStatus(bonusRefA) == 3) {
                     Routine_DeleteEvPos(j + 0xE);
                 }
-                if ((i == 5 && GetUnitStatus(m) == 2) || GetUnitStatus(m) == 3) {
+                if ((i == 5 && GetUnitStatus(bonusRefB) == 2) || GetUnitStatus(bonusRefB) == 3) {
                     Routine_DeleteEvPos(j + 0x13);
                 }
             }
         }
     }
-    return ret;
+    return aliveCount;
 }

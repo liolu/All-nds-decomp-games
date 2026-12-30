@@ -1,10 +1,10 @@
 #include "m2c.h"
+#include "ov123_state.h"
 
-M2C_UNK WifiSetupTask_SetFunc(s32, M2C_UNK *);        /* extern */
-extern void *data_ov123_020dfa28;
-extern M2C_UNK WifiSetupButtonBar_SlideOutTask;
+s32 WifiSetupTask_SetFunc(s32, s32 *);
+extern s32 WifiSetupButtonBar_SlideOutTask;
 
 void WifiSetupButtonBar_Close(void) {
-    M2C_FIELD(data_ov123_020dfa28, s8 *, 0x19) = 1;
-    WifiSetupTask_SetFunc(M2C_FIELD(data_ov123_020dfa28, s32 *, 0xC), &WifiSetupButtonBar_SlideOutTask);
+    M2C_FIELD(sButtonBar, s8 *, 0x19) = 1;
+    WifiSetupTask_SetFunc(sButtonBar->unk_C, &WifiSetupButtonBar_SlideOutTask);
 }

@@ -27,36 +27,36 @@ extern u8 data_ov123_020da2a8[];
 extern u8 data_ov123_020da2bc[];
 extern u8 data_ov123_020da2d4[];
 
-void gpiCallErrorCallback(R **arg0, s32 arg1, s32 arg2) {
-    S sp8;
-    Q *temp_r0;
-    R *temp_r5;
+void gpiCallErrorCallback(R **connection, s32 result, s32 fatal) {
+    S callback;
+    Q *arg;
+    R *iconnection;
 
-    temp_r5 = *arg0;
-    if (temp_r5 == NULL) {
+    iconnection = *connection;
+    if (iconnection == NULL) {
         __msl_assertion_failed(data_ov123_020da2a8, data_ov123_020da274, 0, 0x23);
     }
-    if (arg1 == 0) {
+    if (result == 0) {
         __msl_assertion_failed(data_ov123_020da2bc, data_ov123_020da274, 0, 0x24);
     }
-    if (arg2 != 1) {
-        if (arg2 != 0) {
+    if (fatal != 1) {
+        if (fatal != 0) {
             __msl_assertion_failed(data_ov123_020da2d4, data_ov123_020da274, 0, 0x25);
         }
     }
-    if (arg2 == 1) {
-        temp_r5->f41c = 1;
+    if (fatal == 1) {
+        iconnection->f41c = 1;
     }
-    sp8 = temp_r5->s;
-    if (sp8.a == 0) {
+    callback = iconnection->s;
+    if (callback.a == 0) {
         return;
     }
-    temp_r0 = DWCi_GsMalloc(0x10);
-    if (temp_r0 != NULL) {
-        temp_r0->f0 = arg1;
-        temp_r0->fc = arg2;
-        temp_r0->f4 = temp_r5->f418;
-        temp_r0->f8 = (s32) temp_r5;
+    arg = DWCi_GsMalloc(0x10);
+    if (arg != NULL) {
+        arg->f0 = result;
+        arg->fc = fatal;
+        arg->f4 = iconnection->f418;
+        arg->f8 = (s32) iconnection;
     }
-    gpiAddCallback(arg0, sp8, temp_r0, 0, 1);
+    gpiAddCallback(connection, callback, arg, 0, 1);
 }

@@ -1,18 +1,10 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
-typedef struct N {
-    u8 pad[0x10];
-    struct N *next;
-} N;
-typedef struct G {
-    u8 pad[0x7a4];
-    N *list;
-} G;
-extern G *data_ov000_0204d468;
-void OS_FreeToHeap(int, int, N *);
+void OS_FreeToHeap(int, int, ColorRoll *);
 void ReleaseAllColorRoll(void) {
-    N *p = data_ov000_0204d468->list;
-    N *cur;
+    ColorRoll *p = gBattle->colorRolls;
+    ColorRoll *cur;
     if (p != 0) {
         do {
             cur = p;
@@ -22,5 +14,5 @@ void ReleaseAllColorRoll(void) {
             }
         } while (p != 0);
     }
-    data_ov000_0204d468->list = 0;
+    gBattle->colorRolls = 0;
 }

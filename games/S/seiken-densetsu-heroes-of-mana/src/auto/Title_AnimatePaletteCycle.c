@@ -1,23 +1,19 @@
 #include "m2c.h"
-typedef struct {
-    u32 f0;
-    s32 idx;
-    s32 cnt;
-} St2;
-extern St2 data_ov113_020e039c;
-extern u32 data_ov113_020df8d4[];
+#include "ov113_state.h"
+extern TitlePaletteAnim sTitlePaletteAnim;
+extern u32 gTitlePaletteCycleTable[];
 void Title_AnimatePaletteCycle(void) {
     s32 i;
     s32 t;
     u32 v;
-    if (data_ov113_020e039c.cnt == 0) {
-        t = data_ov113_020e039c.idx << 1;
-        MIi_CpuCopy16((void *) ((data_ov113_020df8d4[t] << 5) + 0x5000600), (void *) 0x5000740, 0x20);
-        i                       = data_ov113_020e039c.idx;
-        t                       = (i << 1) + 1;
-        v                       = data_ov113_020df8d4[t];
-        data_ov113_020e039c.cnt = v;
-        data_ov113_020e039c.idx = i + 1;
+    if (sTitlePaletteAnim.paletteTimer == 0) {
+        t = sTitlePaletteAnim.paletteIndex << 1;
+        MIi_CpuCopy16((void *) ((gTitlePaletteCycleTable[t] << 5) + 0x5000600), (void *) 0x5000740, 0x20);
+        i                              = sTitlePaletteAnim.paletteIndex;
+        t                              = (i << 1) + 1;
+        v                              = gTitlePaletteCycleTable[t];
+        sTitlePaletteAnim.paletteTimer = v;
+        sTitlePaletteAnim.paletteIndex = i + 1;
     }
-    data_ov113_020e039c.cnt -= 1;
+    sTitlePaletteAnim.paletteTimer -= 1;
 }

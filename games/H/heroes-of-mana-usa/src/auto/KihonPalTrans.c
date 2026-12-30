@@ -2,43 +2,43 @@
 #include "m2c.h"
 
 typedef struct {
-    u32 b0 : 1;
+    u32 useVram : 1;
     u32 rest : 31;
-} Bf;
+} ScreenPaletteFlag;
 typedef struct {
-    Bf f0;
-    u8 pad4[4];
-    u8 *f8;
-    u8 padC[0x210 - 0xC];
-    u8 buf[0x412 - 0x210];
-    s16 pal;
-    u8 pad414[0x4AA - 0x414];
-    u16 mask;
-    u8 pad4AC[4];
-} E;
+    ScreenPaletteFlag flag;
+    u8 unk_004[4];
+    u8 *vramPalette;
+    u8 unk_00C[0x210 - 0xC];
+    u8 palette[0x412 - 0x210];
+    s16 paletteNo;
+    u8 unk_414[0x4AA - 0x414];
+    u16 usedMask;
+    u8 unk_4AC[4];
+} ScreenPalette;
 typedef struct {
-    u8 head[0x158];
-    E e[2];
-} G;
+    u8 unk_000[0x158];
+    ScreenPalette screens[2];
+} DisplayPalettes;
 extern void MIi_CpuCopy16(void *, void *, s32);
 extern s16 SearchCanUseObjPalNo(s32, u16);
 extern u8 data_020303a0[];
-extern G *data_ov000_0205154c;
+extern DisplayPalettes *gDisplay;
 
 void KihonPalTrans(void) {
     s32 i;
-    s32 off;
-    s16 pal;
+    s32 screenOfs;
+    s16 paletteNo;
 
     for (i = 0; i < 2; i++) {
-        off                           = i * 0x4B0;
-        pal                           = SearchCanUseObjPalNo(1, i);
-        data_ov000_0205154c->e[i].pal = pal;
-        *(u16 *) ((u8 *) (off + (s32) data_ov000_0205154c) + 0x602) |= 1 << pal;
-        if (data_ov000_0205154c->e[i].f0.b0 == 1) {
-            MIi_CpuCopy16(data_020303a0, data_ov000_0205154c->e[i].f8 + (pal << 5), 0x20);
+        screenOfs                      = i * 0x4B0;
+        paletteNo                      = SearchCanUseObjPalNo(1, i);
+        gDisplay->screens[i].paletteNo = paletteNo;
+        *(u16 *) ((u8 *) (screenOfs + (s32) gDisplay) + 0x602) |= 1 << paletteNo;
+        if (gDisplay->screens[i].flag.useVram == 1) {
+            MIi_CpuCopy16(data_020303a0, gDisplay->screens[i].vramPalette + (paletteNo << 5), 0x20);
         } else {
-            MIi_CpuCopy16(data_020303a0, data_ov000_0205154c->e[i].buf + (pal << 5), 0x20);
+            MIi_CpuCopy16(data_020303a0, gDisplay->screens[i].palette + (paletteNo << 5), 0x20);
         }
     }
 }

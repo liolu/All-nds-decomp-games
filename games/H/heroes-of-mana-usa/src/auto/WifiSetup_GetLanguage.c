@@ -1,9 +1,9 @@
 #include "m2c.h"
 
-extern u32 data_02036734;
+extern u32 gLanguage;
 
 s32 WifiSetup_GetLanguage(void) {
-    switch (data_02036734) {
+    switch (gLanguage) {
         case 0:
             return 0;
         case 1:

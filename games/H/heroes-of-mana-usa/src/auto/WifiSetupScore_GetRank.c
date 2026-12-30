@@ -1,5 +1,5 @@
 #include "m2c.h"
 
-s32 WifiSetupScore_GetRank(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0xC);
+s32 WifiSetupScore_GetRank(void *score) {
+    return M2C_FIELD(score, s32 *, 0xC);
 }

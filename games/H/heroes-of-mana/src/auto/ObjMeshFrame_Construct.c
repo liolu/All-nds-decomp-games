@@ -1,12 +1,21 @@
 #include "m2c.h"
 
-extern M2C_UNK data_ov004_020ce398;
+typedef struct {
+    void *vtable;
+    s32 unk_4;
+    s32 unk_8;
+    s32 unk_C;
+    s32 unk_10;
+    s32 unk_14;
+} ObjMeshFrame;
 
-void ObjMeshFrame_Construct(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &data_ov004_020ce398;
-    M2C_FIELD(arg0, s32 *, 4)      = 0;
-    M2C_FIELD(arg0, s32 *, 8)      = 0;
-    M2C_FIELD(arg0, s32 *, 0xC)    = 0;
-    M2C_FIELD(arg0, s32 *, 0x10)   = 0;
-    M2C_FIELD(arg0, s32 *, 0x14)   = 0;
+extern M2C_UNK gObjMeshFrameVtable;
+
+void ObjMeshFrame_Construct(ObjMeshFrame *self) {
+    self->vtable = &gObjMeshFrameVtable;
+    self->unk_4  = 0;
+    self->unk_8  = 0;
+    self->unk_C  = 0;
+    self->unk_10 = 0;
+    self->unk_14 = 0;
 }

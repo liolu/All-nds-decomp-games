@@ -1,13 +1,14 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-M2C_UNK SetUseWaza(void *, s32, u16);      /* extern */
+s32 SetUseWaza(void *, s32, u16);
 
-void SetWazaBySpOrNormal(void *arg0, void *arg1) {
-    s32 temp_r1;
-    void *temp_r0;
+void SetWazaBySpOrNormal(void *unitPtr, void *wazaSlot) {
+    s32 slot;
+    Unit *unit;
 
-    temp_r0 = arg0;
-    temp_r1 = arg1;
-    SetUseWaza(temp_r0, temp_r1, M2C_FIELD((M2C_FIELD(temp_r0, s32 *, 0xE8) + (temp_r1 * 2)), u16 *, 0x14));
+    unit = unitPtr;
+    slot = wazaSlot;
+    SetUseWaza(unit, slot, M2C_FIELD((((s32) unit->status) + (slot * 2)), u16 *, 0x14));
 }

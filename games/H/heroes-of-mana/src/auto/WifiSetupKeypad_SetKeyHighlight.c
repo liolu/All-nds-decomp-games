@@ -16,7 +16,7 @@ typedef struct G {
     void *t2[4];
 } G;
 
-extern G *data_ov123_020e45c0;
+extern G *sKeypad;
 extern u8 data_ov123_020d7ce4[];
 extern u8 data_ov123_020d7cd8[];
 extern void WifiSetupOam_SetModePalette(void *, s32, s32, s32);
@@ -28,15 +28,15 @@ void WifiSetupKeypad_SetKeyHighlight(s32 i, s32 j) {
         return;
     }
     if (i < 0xa) {
-        o                       = ((O **) ((u8 *) data_ov123_020e45c0 + 0x10))[i];
+        o                       = ((O **) ((u8 *) sKeypad + 0x10))[i];
         o->b                    = 0;
         *(u16 *) ((u8 *) o + 4) = (*(u16 *) ((u8 *) o + 4) & ~0xf000) | (data_ov123_020d7ce4[j] << 12);
     } else if ((k = i - 0xa) < 2) {
-        o                       = data_ov123_020e45c0->t1[k];
+        o                       = sKeypad->t1[k];
         o->b                    = 0;
         *(u16 *) ((u8 *) o + 4) = (*(u16 *) ((u8 *) o + 4) & ~0xf000) | (data_ov123_020d7ce4[j] << 12);
     } else {
         k = i - 0xc;
-        WifiSetupOam_SetModePalette(data_ov123_020e45c0->t2[k], -1, 0, data_ov123_020d7cd8[j]);
+        WifiSetupOam_SetModePalette(sKeypad->t2[k], -1, 0, data_ov123_020d7cd8[j]);
     }
 }

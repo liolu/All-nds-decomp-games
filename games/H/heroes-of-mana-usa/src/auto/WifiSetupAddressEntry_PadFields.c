@@ -2,38 +2,38 @@
 #include "m2c.h"
 
 void WifiSetupAddressEntry_DrawDigits(void);
-extern s32 data_ov123_020e463c;
+extern s32 sAddressEntry;
 
 void WifiSetupAddressEntry_PadFields(void) {
-    s32 temp_r7;
-    s32 var_r6;
-    s32 var_r5;
-    s32 var_r4;
-    s8 *temp_lr;
-    s8 var_r3;
-    u8 temp_r3;
+    s32 field;
+    s32 i;
+    s32 j;
+    s32 offset;
+    s8 *dst;
+    s8 padChar;
+    u8 ch;
 
-    var_r6 = 0;
-    var_r4 = 0;
+    i      = 0;
+    offset = 0;
     do {
-        var_r5  = 0;
-        temp_r7 = data_ov123_020e463c + 8 + var_r4;
+        j     = 0;
+        field = sAddressEntry + 8 + offset;
         do {
-            temp_r3 = *(u8 *) (temp_r7 + var_r5);
-            temp_lr = (s8 *) (temp_r7 + var_r5);
-            if (temp_r3 != 0x30 && temp_r3 != 0x20 && temp_r3 != 0) {
+            ch  = *(u8 *) (field + j);
+            dst = (s8 *) (field + j);
+            if (ch != 0x30 && ch != 0x20 && ch != 0) {
                 break;
             }
-            if (var_r5 == 2) {
-                var_r3 = 0x30;
+            if (j == 2) {
+                padChar = 0x30;
             } else {
-                var_r3 = 0x20;
+                padChar = 0x20;
             }
-            var_r5 += 1;
-            *temp_lr = var_r3;
-        } while (var_r5 < 3);
-        var_r6 += 1;
-        var_r4 += 3;
-    } while (var_r6 < 4);
+            j += 1;
+            *dst = padChar;
+        } while (j < 3);
+        i += 1;
+        offset += 3;
+    } while (i < 4);
     WifiSetupAddressEntry_DrawDigits();
 }

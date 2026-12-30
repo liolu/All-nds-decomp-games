@@ -12,18 +12,18 @@ Ent *find_socket(void *, s32, s32);
 void dt_syn_LISTEN(void *, s32, Ent *);
 void tcp_send_rst(void *, s32, s32, s32);
 
-s32 find_specific_socket(void *arg0, s32 arg1, s32 arg2) {
-    Ent *p;
+s32 find_specific_socket(void *ipHeader, s32 tcpHeader, s32 length) {
+    Ent *socket;
 
-    p = find_socket(arg0, arg1, arg2);
-    if (p != NULL) {
-        if (p->type == 1) {
-            dt_syn_LISTEN(arg0, arg1, p);
-        } else if (p->type == 3 || p->type == 4) {
-            p->count--;
-            dt_syn_LISTEN(arg0, arg1, p);
+    socket = find_socket(ipHeader, tcpHeader, length);
+    if (socket != NULL) {
+        if (socket->type == 1) {
+            dt_syn_LISTEN(ipHeader, tcpHeader, socket);
+        } else if (socket->type == 3 || socket->type == 4) {
+            socket->count--;
+            dt_syn_LISTEN(ipHeader, tcpHeader, socket);
         } else {
-            tcp_send_rst(arg0, arg1, arg2, 0);
+            tcp_send_rst(ipHeader, tcpHeader, length, 0);
         }
         return 1;
     }

@@ -1,31 +1,31 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK MIi_CpuClear32(M2C_UNK, void *, M2C_UNK);   /* extern */
-void *DWCi_AC_GetWork(M2C_UNK);                 /* extern */
-s8 DWCi_AC_GetFirstApToRecheck(void *);                     /* extern */
-u8 DWCi_AC_CountApsToRecheck();                           /* extern */
-u8 DWCi_AC_MakeProbeSsidList(void *);                     /* extern */
-u8 DWCi_AC_MakeScanSsidList(void *);                     /* extern */
+s32 MIi_CpuClear32(s32, void *, s32);
+void *DWCi_AC_GetWork(s32);
+s8 DWCi_AC_GetFirstApToRecheck(void *);
+u8 DWCi_AC_CountApsToRecheck();
+u8 DWCi_AC_MakeProbeSsidList(void *);
+u8 DWCi_AC_MakeScanSsidList(void *);
 
-u8 DWCi_AC_MakeSsidList(s32 arg0) {
-    void *temp_r4;
+u8 DWCi_AC_MakeSsidList(s32 mode) {
+    void *work;
 
-    temp_r4 = DWCi_AC_GetWork(0x10);
-    switch (arg0) {                                 /* irregular */
+    work = DWCi_AC_GetWork(0x10);
+    switch (mode) {                                 /* irregular */
         case 0:
-            MIi_CpuClear32(0, temp_r4 + 0x300, 0x144);
-            M2C_FIELD(temp_r4, u8 *, 0xD10) = DWCi_AC_MakeScanSsidList(temp_r4);
+            MIi_CpuClear32(0, work + 0x300, 0x144);
+            M2C_FIELD(work, u8 *, 0xD10) = DWCi_AC_MakeScanSsidList(work);
             break;
         case 1:
-            M2C_FIELD(temp_r4, u8 *, 0xD10) = DWCi_AC_CountApsToRecheck();
-            M2C_FIELD(temp_r4, s8 *, 0xD0F) = DWCi_AC_GetFirstApToRecheck(temp_r4);
+            M2C_FIELD(work, u8 *, 0xD10) = DWCi_AC_CountApsToRecheck();
+            M2C_FIELD(work, s8 *, 0xD0F) = DWCi_AC_GetFirstApToRecheck(work);
             break;
         case 2:
-            MIi_CpuClear32(0, temp_r4 + 0x300, 0x144);
-            M2C_FIELD(temp_r4, s8 *, 0xD0F) = 0;
-            M2C_FIELD(temp_r4, u8 *, 0xD10) = DWCi_AC_MakeProbeSsidList(temp_r4);
+            MIi_CpuClear32(0, work + 0x300, 0x144);
+            M2C_FIELD(work, s8 *, 0xD0F) = 0;
+            M2C_FIELD(work, u8 *, 0xD10) = DWCi_AC_MakeProbeSsidList(work);
             break;
     }
-    return M2C_FIELD(temp_r4, u8 *, 0xD10);
+    return M2C_FIELD(work, u8 *, 0xD10);
 }

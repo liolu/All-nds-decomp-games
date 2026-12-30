@@ -1,32 +1,25 @@
+#include "hwregs.h"
 #include "m2c.h"
+#include "ov121_state.h"
 
-s32 PM_GetLCDPower(s32);                            /* extern */
-M2C_UNK PM_SetLCDPower(M2C_UNK);                    /* extern */
-M2C_UNK Wireless_DrawMainScreenByMode();                      /* extern */
-M2C_UNK Wireless_DrawSubScreenByMode();                      /* extern */
-typedef struct {
-    u32 a : 24;
-    u32 b : 1;
-    u32 r : 7;
-} B_data_ov121_020f1b60;
-typedef struct {
-    u8 pad[2632];
-    B_data_ov121_020f1b60 f;
-} D_data_ov121_020f1b60;
-extern D_data_ov121_020f1b60 data_ov121_020f1b60;
+s32 PM_GetLCDPower(s32);
+s32 PM_SetLCDPower(s32);
+s32 Wireless_DrawMainScreenByMode();
+s32 Wireless_DrawSubScreenByMode();
+extern St_ov121_020f6d60 sWirelessWork;
 
 s32 Wireless_SaveFrameCallback(void) {
-    s32 temp_r0;
+    s32 isLidClosed;
 
-    *(u16 *) 0x04000304           = (u16) ((data_ov121_020f1b60.f.b << 15) | (*(u16 *) 0x04000304 & ~0x8000));
-    *(u32 *) (0x04000304 - 0x2EC) = 0x01FF0000 & (data_ov121_020f1b60.f.b << 24);
-    *(u32 *) (0x04000304 - 0x2E8) = 0x01FF0000 & (data_ov121_020f1b60.f.b << 24);
-    *(u32 *) 0x04001018           = 0x01FF0000 & (data_ov121_020f1b60.f.b << 24);
-    *(u32 *) 0x0400101C           = 0x01FF0000 & (data_ov121_020f1b60.f.b << 24);
+    *(u16 *) REG_POWCNT_ADDR      = (u16) ((sWirelessWork.popupOpen << 15) | (*(u16 *) REG_POWCNT_ADDR & ~0x8000));
+    *(u32 *) (0x04000304 - 0x2EC) = 0x01FF0000 & (sWirelessWork.popupOpen << 24);
+    *(u32 *) (0x04000304 - 0x2E8) = 0x01FF0000 & (sWirelessWork.popupOpen << 24);
+    *(u32 *) REG_DB_BG2OFS_ADDR   = 0x01FF0000 & (sWirelessWork.popupOpen << 24);
+    *(u32 *) REG_DB_BG3OFS_ADDR   = 0x01FF0000 & (sWirelessWork.popupOpen << 24);
     Wireless_DrawMainScreenByMode();
     Wireless_DrawSubScreenByMode();
-    temp_r0 = (s32) (*(u16 *) 0x027FFFA8 & 0x8000) >> 0xF;
-    if ((temp_r0 == 0) && (PM_GetLCDPower(temp_r0) == 0)) {
+    isLidClosed = (*(u16 *) HW_BUTTON_XY_BUF & 0x8000) >> 0xF;
+    if ((isLidClosed == 0) && (PM_GetLCDPower(isLidClosed) == 0)) {
         PM_SetLCDPower(1);
     }
     return 1;

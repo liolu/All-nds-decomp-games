@@ -1,23 +1,23 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-s32 WifiSetupButtonBar_IsNotClosing();                          /* extern */
-M2C_UNK WifiSetupMessage_Hide();                      /* extern */
-M2C_UNK WifiSetupCursor_Hide();                      /* extern */
-M2C_UNK WifiSetupApp_SetTransition(M2C_UNK, M2C_UNK);      /* extern */
-M2C_UNK WifiSetupApp_SetStateFunc(M2C_UNK *);             /* extern */
-M2C_UNK DWCi_ARClRelease(s32);                   /* extern */
-s32 WifiSetupFade_IsBusy(M2C_UNK);                   /* extern */
-M2C_UNK DWCi_GXlInvisible(M2C_UNK, M2C_UNK);      /* extern */
-M2C_UNK DWCi_OBJlDelete(s32);                   /* extern */
-extern u8 data_ov123_020e45ec;
-extern u8 data_ov123_020e45f0;
-extern s32 data_ov123_020e45f4;
+s32 WifiSetupButtonBar_IsNotClosing();
+s32 WifiSetupMessage_Hide();
+s32 WifiSetupCursor_Hide();
+s32 WifiSetupApp_SetTransition(s32, s32);
+s32 WifiSetupApp_SetStateFunc(s32 *);
+s32 DWCi_ARClRelease(s32);
+s32 WifiSetupFade_IsBusy(s32);
+s32 DWCi_GXlInvisible(s32, s32);
+s32 DWCi_OBJlDelete(s32);
+extern u8 sOptionsCursor;
+extern u8 sOptionsExitFlag;
+extern s32 sOptionsGfxData;
 extern s32 data_ov123_020e45f8;
-extern M2C_UNK WifiSetupTopMenu_Init;
-extern M2C_UNK WifiSetupEraseConfirm_Init;
-extern M2C_UNK WifiSetupSystemInfo_Init;
-extern M2C_UNK WifiSetupTransferIntro_Init;
+extern s32 WifiSetupTopMenu_Init;
+extern s32 WifiSetupEraseConfirm_Init;
+extern s32 WifiSetupSystemInfo_Init;
+extern s32 WifiSetupTransferIntro_Init;
 
 void WifiSetupOptions_End(void) {
     if (WifiSetupFade_IsBusy(1) != 0) {
@@ -32,15 +32,15 @@ void WifiSetupOptions_End(void) {
     DWCi_OBJlDelete(data_ov123_020e45f8);
     WifiSetupCursor_Hide();
     WifiSetupMessage_Hide();
-    DWCi_ARClRelease(data_ov123_020e45f4);
+    DWCi_ARClRelease(sOptionsGfxData);
     DWCi_GXlInvisible(1, 1);
     DWCi_GXlInvisible(0, 0x14);
-    if (data_ov123_020e45f0 == 0) {
+    if (sOptionsExitFlag == 0) {
         WifiSetupApp_SetTransition(0, 0);
         WifiSetupApp_SetStateFunc(&WifiSetupTopMenu_Init);
         return;
     }
-    switch (data_ov123_020e45ec) {                  /* irregular */
+    switch (sOptionsCursor) {                  /* irregular */
         case 0:
             WifiSetupApp_SetTransition(0, 1);
             WifiSetupApp_SetStateFunc(&WifiSetupSystemInfo_Init);

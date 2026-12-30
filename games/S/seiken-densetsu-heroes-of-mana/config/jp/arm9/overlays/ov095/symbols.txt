@@ -6,5 +6,5 @@ Scenario90_GameOverUnit11Lost kind:function(arm,size=0x80) addr:0x020cb4c4
 Scenario90_SetGodBeastFlag kind:function(arm,size=0x14) addr:0x020cb544
 Scenario90_FlashAndShakeScreen kind:function(arm,size=0x80) addr:0x020cb558
 Scenario90_Main kind:function(arm,size=0x139c) addr:0x020cb5d8
-data_ov095_020cc974 kind:data(any) addr:0x020cc974
-data_ov095_020cc9a0 kind:bss addr:0x020cc9a0
+gScenario90MemberPosTable kind:data(any) addr:0x020cc974
+gScenario90GodBeastCalled kind:bss addr:0x020cc9a0

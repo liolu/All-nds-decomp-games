@@ -4,35 +4,35 @@
 extern "C" s32 DataStream_ReadS32(void *);
 extern "C" s32 DataStream_ReadBytes(void *, s32);
 
-struct Span {
-    s32 p;
-    s32 n;
-    s32 c;
-    Span() {}
-    Span(s32 a, s32 b) :
-        p(a),
-        n(b) {}
+struct Blob {
+    s32 data;
+    s32 size;
+    s32 unk_08;
+    Blob() {}
+    Blob(s32 start, s32 length) :
+        data(start),
+        size(length) {}
 };
 
-struct O {
-    s32 p0;
-    s32 p4;
-    Span a;
-    Span b;
+struct NceAnimData {
+    s32 unk_00;
+    s32 unk_04;
+    Blob animFile;
+    Blob cellFile;
 };
 
-static inline void SetS(Span *d, const Span &s) {
-    d->p = s.p;
-    d->n = s.n;
+static inline void SetBlob(Blob *dst, const Blob &src) {
+    dst->data = src.data;
+    dst->size = src.size;
 }
 
-extern "C" void NceAnimData_Load(O *o, void *w) {
-    s32 n0 = DataStream_ReadS32(w);
-    s32 n1 = DataStream_ReadS32(w);
-    s32 p0 = DataStream_ReadBytes(w, n0);
-    s32 p1 = DataStream_ReadBytes(w, n1);
-    Span t0(p0, n0);
-    Span t1(p1, n1);
-    SetS(&o->a, t0);
-    SetS(&o->b, t1);
+extern "C" void NceAnimData_Load(NceAnimData *self, void *stream) {
+    s32 animSize = DataStream_ReadS32(stream);
+    s32 cellSize = DataStream_ReadS32(stream);
+    s32 animData = DataStream_ReadBytes(stream, animSize);
+    s32 cellData = DataStream_ReadBytes(stream, cellSize);
+    Blob animBlob(animData, animSize);
+    Blob cellBlob(cellData, cellSize);
+    SetBlob(&self->animFile, animBlob);
+    SetBlob(&self->cellFile, cellBlob);
 }

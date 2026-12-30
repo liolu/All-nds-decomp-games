@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK ReOrderOrderUnit();                      /* extern */
+s32 ReOrderOrderUnit();
 
 void UnitLogic_OnHit_ResumeOrder(void) {
     ReOrderOrderUnit();

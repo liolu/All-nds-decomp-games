@@ -1,16 +1,17 @@
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-s32 DataStream_ReadS16(M2C_UNK);                   /* extern */
-M2C_UNK DataStream_ReadFx32(s32 *, M2C_UNK);        /* extern */
+s32 DataStream_ReadS16(s32);
+s32 DataStream_ReadFx32(s32 *, s32);
 
-void SinFCurveData_Load(void *arg0, M2C_UNK arg1) {
-    s32 sp4;
-    s32 sp0;
+void SinFCurveData_Load(SinFCurveData *self, s32 stream) {
+    s32 value0;
+    s32 value1;
 
-    M2C_FIELD(arg0, s32 *, 4) = DataStream_ReadS16(arg1);
-    M2C_FIELD(arg0, s32 *, 8) = DataStream_ReadS16(arg1);
-    DataStream_ReadFx32(&sp4, arg1);
-    M2C_FIELD(arg0, s32 *, 0xC) = sp4;
-    DataStream_ReadFx32(&sp0, arg1);
-    M2C_FIELD(arg0, s32 *, 0x10) = sp0;
+    self->frameCount = DataStream_ReadS16(stream);
+    self->unk_8      = DataStream_ReadS16(stream);
+    DataStream_ReadFx32(&value0, stream);
+    self->unk_C = value0;
+    DataStream_ReadFx32(&value1, stream);
+    self->unk_10 = value1;
 }

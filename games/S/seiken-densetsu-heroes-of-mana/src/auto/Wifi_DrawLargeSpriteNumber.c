@@ -2,55 +2,55 @@
 
 void Wifi_DrawSprite(s32, s32, u16, s32);
 
-void Wifi_DrawLargeSpriteNumber(u32 val, s32 pos, s32 b, s32 digits, s32 strip, s32 e) {
+void Wifi_DrawLargeSpriteNumber(u32 val, s32 x, s32 y, s32 numDigits, s32 blankZeros, s32 prio) {
     u16 buf[10];
-    u32 div;
-    s32 n;
+    u32 divisor;
+    s32 exponent;
     s32 i;
-    s32 m;
-    if (digits > 8) {
-        digits = 8;
+    s32 lastDigit;
+    if (numDigits > 8) {
+        numDigits = 8;
     }
-    n   = digits - 1;
-    div = 1;
-    i   = 0;
-    if (n > 0) {
+    exponent = numDigits - 1;
+    divisor  = 1;
+    i        = 0;
+    if (exponent > 0) {
         do {
             i++;
-            div *= 10;
-        } while (i < n);
+            divisor *= 10;
+        } while (i < exponent);
     }
     i = 0;
-    if (digits > 0) {
+    if (numDigits > 0) {
         do {
-            buf[i] = val / div + 0x68;
-            val    = val % div;
+            buf[i] = val / divisor + 0x68;
+            val    = val % divisor;
             i++;
-            div = div / 10;
-        } while (i < digits);
+            divisor = divisor / 10;
+        } while (i < numDigits);
     }
-    if (strip != 0) {
-        m = digits - 1;
-        i = 0;
-        if (m > 0) {
+    if (blankZeros != 0) {
+        lastDigit = numDigits - 1;
+        i         = 0;
+        if (lastDigit > 0) {
             do {
                 if (buf[i] != 0x68) {
                     break;
                 }
                 buf[i] = 0;
                 i++;
-            } while (i < m);
+            } while (i < lastDigit);
         }
     }
     i = 0;
-    if (digits <= 0) {
+    if (numDigits <= 0) {
         return;
     }
     do {
         if (buf[i] != 0) {
-            Wifi_DrawSprite(pos, b, buf[i], e);
+            Wifi_DrawSprite(x, y, buf[i], prio);
         }
         i++;
-        pos += 0x20;
-    } while (i < digits);
+        x += 0x20;
+    } while (i < numDigits);
 }

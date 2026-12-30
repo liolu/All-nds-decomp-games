@@ -1,27 +1,23 @@
 #include "m2c.h"
+#include "ov122_state.h"
 
-typedef struct Ent {
+typedef struct {
     s16 x;
     s16 y;
-    u16 tn : 10;
-    u16 tr : 6;
-    u16 w : 3;
-    u16 wr : 13;
-} Ent;
+    u16 tileNo : 10;
+    u16 unk_4_10 : 6;
+    u16 width : 3;
+    u16 unk_6_3 : 13;
+} TextChunk;
 
-typedef struct Res {
-    s32 n;
+typedef struct {
+    s32 size;
     u8 *data;
-    u16 cnt;
-    Ent ent[128];
-} Res;
+    u16 count;
+    TextChunk chunks[128];
+} TextTileData;
 
-typedef struct Glob {
-    s32 a;
-    s32 b;
-} Glob;
-
-extern Glob data_ov122_02065604;
+extern WifiWork sWifiWork;
 u16 *G2_GetBG0ScrPtr(void);
 u8 *G2_GetBG0CharPtr(void);
 u16 *G2S_GetBG0ScrPtr(void);
@@ -30,87 +26,85 @@ u16 *G2_GetBG2ScrPtr(void);
 u8 *G2_GetBG2CharPtr(void);
 u16 *G2S_GetBG2ScrPtr(void);
 u8 *G2S_GetBG2CharPtr(void);
-void Wifi_BuildTextTiles(u8 *, u8 *, s32, Res *);
+void Wifi_BuildTextTiles(u8 *, u8 *, s32, TextTileData *);
 void MIi_CpuCopy16(u8 *, u8 *, s32);
 void OS_FreeToHeap(s32, s32, u8 *);
 
-void Wifi_DrawBgString(s32 a, s32 b, u8 *str, s32 mode, s32 flags) {
-    u8 *p;
-    s32 len;
-    Res res;
+void Wifi_DrawBgString(s32 x, s32 y, u8 *str, s32 mode, s32 flags) {
+    u8 *cursor;
+    s32 length;
+    TextTileData text;
     s32 attr;
-    u16 *dst;
+    u16 *screen;
     s32 k;
-    s32 cont;
-    s32 side;
+    s32 reading;
+    s32 subScreen;
     s32 i;
-    u8 *q;
     s32 j;
-    u16 *scr;
-    s32 ti;
-    s32 off;
-    s32 base;
-    u8 *chr;
+    u16 *screenBase;
+    s32 tile;
+    s32 tileBase;
+    u8 *charBase;
 
     if (!(flags & 2)) {
-        side = flags & 1;
-        if (side == 0) {
-            scr = G2_GetBG0ScrPtr();
-            chr = G2_GetBG0CharPtr();
+        subScreen = flags & 1;
+        if (subScreen == 0) {
+            screenBase = G2_GetBG0ScrPtr();
+            charBase   = G2_GetBG0CharPtr();
         } else {
-            scr = G2S_GetBG0ScrPtr();
-            chr = G2S_GetBG0CharPtr();
+            screenBase = G2S_GetBG0ScrPtr();
+            charBase   = G2S_GetBG0CharPtr();
         }
     } else {
-        side = flags & 1;
-        if (side == 0) {
-            scr = G2_GetBG2ScrPtr();
-            chr = G2_GetBG2CharPtr();
+        subScreen = flags & 1;
+        if (subScreen == 0) {
+            screenBase = G2_GetBG2ScrPtr();
+            charBase   = G2_GetBG2CharPtr();
         } else {
-            scr = G2S_GetBG2ScrPtr();
-            chr = G2S_GetBG2CharPtr();
+            screenBase = G2S_GetBG2ScrPtr();
+            charBase   = G2S_GetBG2CharPtr();
         }
         if (flags & 4) {
-            scr += 0x400;
+            screenBase += 0x400;
         }
     }
     if (flags & 8) {
-        scr = (u16 *) 0x6810000;
-        chr = (u8 *) scr - 0x8000;
+        screenBase = (u16 *) 0x6810000;
+        charBase   = (u8 *) screenBase - 0x8000;
     }
     if (flags & 0x10) {
-        scr = (u16 *) 0x6810000;
-        chr = (u8 *) scr + 0x8000;
+        screenBase = (u16 *) 0x6810000;
+        charBase   = (u8 *) screenBase + 0x8000;
     }
     if (str == 0 || *(u16 *) str == 0) {
         return;
     }
-    len  = 0;
-    p    = str;
-    cont = 1;
+    length  = 0;
+    cursor  = str;
+    reading = 1;
     do {
-        switch (*p) {
+        switch (*cursor) {
             case 0xe0:
-                len++;
-                p++;
+                length++;
+                cursor++;
                 break;
             case 0xff:
-                cont = 0;
-                len++;
+                reading = 0;
+                length++;
                 break;
             default:
-                p += 2;
-                len += 2;
+                cursor += 2;
+                length += 2;
                 break;
         }
-    } while (cont != 0);
-    Wifi_BuildTextTiles(str, str + len, 2, &res);
-    if (side == 0) {
-        base                  = data_ov122_02065604.a;
-        data_ov122_02065604.a = base + res.n / 32;
+    } while (reading != 0);
+    Wifi_BuildTextTiles(str, str + length, 2, &text);
+    if (subScreen == 0) {
+        tileBase             = sWifiWork.bgTileMain;
+        sWifiWork.bgTileMain = tileBase + text.size / 32;
     } else {
-        base                  = data_ov122_02065604.b;
-        data_ov122_02065604.b = base + res.n / 32;
+        tileBase            = sWifiWork.bgTileSub;
+        sWifiWork.bgTileSub = tileBase + text.size / 32;
     }
     switch (mode) {
         case 2:
@@ -124,21 +118,21 @@ void Wifi_DrawBgString(s32 a, s32 b, u8 *str, s32 mode, s32 flags) {
             break;
     }
     if (mode & 1) {
-        for (i = 0; i < res.n; i++) {
-            res.data[i] |= 0x88;
+        for (i = 0; i < text.size; i++) {
+            text.data[i] |= 0x88;
         }
     }
-    MIi_CpuCopy16(res.data, chr + base * 32, res.n);
-    for (j = 0; j < res.cnt; j++) {
-        dst = scr + (res.ent[j].x >> 3) + (res.ent[j].y >> 4) * 0x40 + (a + b * 32);
-        ti  = res.ent[j].tn * 4;
+    MIi_CpuCopy16(text.data, charBase + tileBase * 32, text.size);
+    for (j = 0; j < text.count; j++) {
+        screen = screenBase + (text.chunks[j].x >> 3) + (text.chunks[j].y >> 4) * 0x40 + (x + y * 32);
+        tile   = text.chunks[j].tileNo * 4;
         for (i = 0; i < 2; i++) {
-            for (k = 0; k < res.ent[j].w; k++) {
-                dst[k] = attr | (base + ti);
-                ti++;
+            for (k = 0; k < text.chunks[j].width; k++) {
+                screen[k] = attr | (tileBase + tile);
+                tile++;
             }
-            dst += 0x20;
+            screen += 0x20;
         }
     }
-    OS_FreeToHeap(0, -1, res.data);
+    OS_FreeToHeap(0, -1, text.data);
 }

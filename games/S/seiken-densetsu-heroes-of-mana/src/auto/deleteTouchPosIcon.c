@@ -1,12 +1,12 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-M2C_UNK deleteComObj(void *);                /* extern */
-extern void *data_ov000_0204d468;
+s32 deleteComObj(void *);
 
 void deleteTouchPosIcon(void) {
-    if (M2C_FIELD(data_ov000_0204d468, s32 *, 0x790) != 0) {
-        deleteComObj(data_ov000_0204d468 + 0x790);
-        M2C_FIELD(data_ov000_0204d468, s32 *, 0x790) = 0;
+    if (gBattle->touchIcon != 0) {
+        deleteComObj(((u8 *) gBattle) + 0x790);
+        gBattle->touchIcon = 0;
     }
 }

@@ -1,9 +1,9 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-M2C_UNK MIi_CpuClear16(M2C_UNK, s32, M2C_UNK);      /* extern */
-extern s32 data_ov000_0204d46c;
+s32 MIi_CpuClear16(s32, s32, s32);
+extern s32 gDisplay;
 
 void ResetTexPalMap(void) {
-    MIi_CpuClear16(0, data_ov000_0204d46c + 0xAB4, 0x40);
+    MIi_CpuClear16(0, gDisplay + 0xAB4, 0x40);
 }

@@ -1,10 +1,10 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK WifiSetupApp_SetStateFunc(M2C_UNK *);             /* extern */
-M2C_UNK WifiSetupScrollBar_Disable();                      /* extern */
-M2C_UNK WifiSetupFade_StartWait(M2C_UNK);               /* extern */
-extern M2C_UNK WifiSetupSettings_FadeOut;
+s32 WifiSetupApp_SetStateFunc(s32 *);
+s32 WifiSetupScrollBar_Disable();
+s32 WifiSetupFade_StartWait(s32);
+extern s32 WifiSetupSettings_FadeOut;
 
 void WifiSetupSettings_StartClose(void) {
     WifiSetupScrollBar_Disable();

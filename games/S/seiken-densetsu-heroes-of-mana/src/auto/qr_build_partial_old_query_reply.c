@@ -24,8 +24,8 @@ typedef struct {
 
 void sprintf(char *dst, const char *fmt, ...);
 void qr2_buffer_addA(StrBuf *buf, const char *str);
-extern const char *data_ov123_020d71bc[];
-extern const char data_ov123_020d6ff8[];
+extern const char *sQr2RegisteredKeyList[];
+extern const char kQr2Unknown[];
 extern const char data_ov123_020d7000[];
 extern const char data_ov123_020d7004[];
 
@@ -54,9 +54,9 @@ void qr_build_partial_old_query_reply(Obj *obj, StrBuf *buf, s32 type) {
     p     = list.ids;
     start = 0;
     do {
-        name = data_ov123_020d71bc[*p];
+        name = sQr2RegisteredKeyList[*p];
         if (name == NULL) {
-            name = data_ov123_020d6ff8;
+            name = kQr2Unknown;
         }
         if (type == 0) {
             qr2_buffer_addA(buf, name);

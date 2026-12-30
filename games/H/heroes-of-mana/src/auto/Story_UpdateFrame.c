@@ -1,10 +1,10 @@
 #include "m2c.h"
 
-M2C_UNK VBlankIntrWaitInGame();                      /* extern */
-M2C_UNK Story_SleepIfLidClosed();                      /* extern */
-M2C_UNK Story_StepRandom();                      /* extern */
-M2C_UNK Story_FrameHookStub();                      /* extern */
-M2C_UNK Story_DrawFrame();                      /* extern */
+s32 VBlankIntrWaitInGame();
+s32 Story_SleepIfLidClosed();
+s32 Story_StepRandom();
+s32 Story_FrameHookStub();
+s32 Story_DrawFrame();
 
 void Story_UpdateFrame(void) {
     VBlankIntrWaitInGame();

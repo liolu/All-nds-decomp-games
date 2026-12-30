@@ -1,37 +1,27 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-typedef struct {
-    u8 pad[0x338];
-    u16 : 5;
-    u16 flag : 1;
-} BaseA;
+s32 GetOneLineDot(s32, s32, s32);
+extern MessageSystem *gMessage;
 
-typedef struct {
-    u8 pad[0x4C];
-    u32 : 11;
-    u32 sel : 1;
-} ElemA;
-
-s32 GetOneLineDot(s32, s32, s32);                   /* extern */
-extern void *data_ov000_02051550;
-
-void SetCenteringStr(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+void SetCenteringStr(s32 font, s32 str, s32 end, s32 screen) {
     void *base;
-    s32 dot;
+    s32 lineWidth;
     s32 bit;
-    s32 idx;
-    s32 x;
-    s32 v;
+    s32 window;
+    s32 columns;
+    s32 startX;
 
-    base = data_ov000_02051550;
-    if (((BaseA *) base)->flag) {
-        idx = arg3 * 0xD0;
-        dot = GetOneLineDot(arg1, arg2, arg0);
-        idx = (s32) ((u8 *) base + idx);
-        x   = (s32) M2C_FIELD(idx + ((ElemA *) idx)->sel * 0x1C, s16 *, 0x6C) - (s32) M2C_FIELD(base, u16 *, 0x344);
-        v   = (x * 8) / 2 - dot / 2;
-        M2C_FIELD(base, u16 *, 0x344)                = (u16) (v / 8);
-        M2C_FIELD(data_ov000_02051550, u16 *, 0x340) = (u16) (v & 7);
+    base = (u8 *) gMessage;
+    if (((MessageSystem *) base)->centering) {
+        window    = screen * 0xD0;
+        lineWidth = GetOneLineDot(str, end, font);
+        window    = (u8 *) base + window;
+        columns   = M2C_FIELD(window + ((MessageWindow *) window)->paneNo * sizeof(MessagePane), s16 *, 0x6C) -
+                  (s32) M2C_FIELD(base, u16 *, 0x344);
+        startX                        = (columns * 8) / 2 - lineWidth / 2;
+        M2C_FIELD(base, u16 *, 0x344) = (u16) (startX / 8);
+        gMessage->lineOffsetX         = (u16) (startX & 7);
     }
 }

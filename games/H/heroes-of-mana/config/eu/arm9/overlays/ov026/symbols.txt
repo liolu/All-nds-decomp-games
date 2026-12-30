@@ -10,4 +10,4 @@ Scenario21_GameOverWithUnit0Speech kind:function(arm,size=0x70) addr:0x020d09a0
 Scenario21_SummonUnitCutscene kind:function(arm,size=0x18c) addr:0x020d0a10
 Scenario21_BossPhaseCutscene kind:function(arm,size=0x404) addr:0x020d0b9c
 Scenario21_Main kind:function(arm,size=0x261c) addr:0x020d0fa0
-data_ov026_020d35bc kind:data(any) addr:0x020d35bc
+gScenario21MemberPosTable kind:data(any) addr:0x020d35bc

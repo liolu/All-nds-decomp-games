@@ -1,9 +1,9 @@
 #include "m2c.h"
 
-M2C_UNK ServerBrowserHalt();                      /* extern */
-M2C_UNK SBServerListClear(s32);                   /* extern */
+s32 ServerBrowserHalt();
+s32 SBServerListClear(s32);
 
-void ServerBrowserClear(s32 arg0) {
+void ServerBrowserClear(s32 sb) {
     ServerBrowserHalt();
-    SBServerListClear(arg0 + 0x4C);
+    SBServerListClear(sb + 0x4C);
 }

@@ -1,7 +1,12 @@
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-void ObjModel_GetScale(void *arg0, void *arg1) {
-    M2C_FIELD(arg0, s32 *, 0) = (s32) M2C_FIELD(arg1, s32 *, 0x38);
-    M2C_FIELD(arg0, s32 *, 4) = (s32) M2C_FIELD(arg1, s32 *, 0x3C);
-    M2C_FIELD(arg0, s32 *, 8) = (s32) M2C_FIELD(arg1, s32 *, 0x40);
+typedef struct {
+    s32 x, y, z;
+} Vec3;
+
+void ObjModel_GetScale(Vec3 *outScale, ObjModel *self) {
+    outScale->x = self->unk_38;
+    outScale->y = self->unk_3C;
+    outScale->z = self->unk_40;
 }

@@ -1,50 +1,42 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
-
-typedef struct {
-    u8 x;
-    u8 y;
-    u8 z;
-    u8 w;
-    u16 lo : 12;
-    u16 kind : 4;
-} Rect;
 
 void CheckOneTATEline4fly(s32, s32, s32, s32, s32, s32);
 void CheckOneYOKOline4fly(s32, s32, s32, s32, s32, s32);
 
-void CheckOneLine4fly(Rect *r, s32 a, s32 b) {
+void CheckOneLine4fly(PathNode *node, s32 outNode, s32 parentNo) {
     s32 x;
     s32 y;
-    u32 k = r->kind;
-    switch (k) {
+    u32 direction = node->direction;
+    switch (direction) {
         case 0:
-            x = r->x;
-            y = r->y - r->w + 1;
+            x = node->x;
+            y = node->y - node->height + 1;
             break;
         case 6:
-            x = r->x - r->z + 1;
-            y = r->y;
+            x = node->x - node->width + 1;
+            y = node->y;
             break;
         case 4:
-            y = r->y;
-            x = r->x;
+            y = node->y;
+            x = node->x;
             break;
         case 2:
-            y = r->y;
-            x = r->x;
+            y = node->y;
+            x = node->x;
             break;
         default:
             break;
     }
-    switch (k) {
+    switch (direction) {
         case 0:
         case 4:
-            CheckOneTATEline4fly(2, a, x, y, r->w, b);
+            CheckOneTATEline4fly(2, outNode, x, y, node->height, parentNo);
             break;
         case 2:
         case 6:
-            CheckOneYOKOline4fly(4, a, x, y, r->z, b);
+            CheckOneYOKOline4fly(4, outNode, x, y, node->width, parentNo);
             break;
         default:
             break;

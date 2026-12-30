@@ -1,38 +1,38 @@
 /* compiler: 2.0/sp1p5 */
-#include "m2c.h"
+#include "game_state.h"
+#include "hwregs.h"
 
-typedef struct W {
-    u32 a : 8;
-    u32 b : 2;
-    u32 c : 2;
-    u32 d : 2;
+typedef struct LogoParam {
+    u32 unk_0 : 8;
+    u32 unk_8 : 2;
+    u32 unk_10 : 2;
+    u32 unk_12 : 2;
     u32 unk_14 : 18;
-} W;
+} LogoParam;
 
-typedef struct W2 {
-    u32 e : 1;
-    u32 f : 12;
+typedef struct LogoTiming {
+    u32 unk_0 : 1;
+    u32 frames : 12;
     u32 unk_13 : 19;
-} W2;
+} LogoTiming;
 
-typedef struct Cfg {
-    W w0;
-    W w1;
-    W2 w2;
-} Cfg;
+typedef struct LogoConfig {
+    LogoParam first;
+    LogoParam second;
+    LogoTiming timing;
+} LogoConfig;
 
-typedef struct Ov {
-    u32 a : 2;
-    u32 b : 1;
-    u32 c : 1;
-    u32 d : 1;
-    u32 e : 1;
-    u32 f : 1;
+typedef struct OverlayArgs {
+    u32 unk_0 : 2;
+    u32 unk_2 : 1;
+    u32 unk_3 : 1;
+    u32 unk_4 : 1;
+    u32 unk_5 : 1;
+    u32 unk_6 : 1;
     u32 unk_7 : 25;
-} Ov;
+} OverlayArgs;
 
-extern u32 data_ov000_0204d468;
-extern u32 data_02038524[];
+extern u32 gMainHeap[];
 extern u8 VBlankIntr[];
 
 void OS_Init(void);
@@ -52,29 +52,29 @@ void Sys_CheckHeapStub(s32, u32);
 void Sound_InitSystem(void);
 void File_OpenSkanaArchive(void);
 void Sys_InitGameDatabase(void);
-void Gfx_ShowLogoScreens(Cfg *);
+void Gfx_ShowLogoScreens(LogoConfig *);
 void Sys_LoadOverlayByIndex(s32);
 void Ds_initBeforeOverLay(void);
-void OverLayControl(s32, Ov *);
-void MakeScreenAfterOverLay(Ov *);
+void OverLayControl(s32, OverlayArgs *);
+void MakeScreenAfterOverLay(OverlayArgs *);
 void AnaGameLoadAndWorkInit(void);
 void AnaInitialize(void);
 void AnaMain(s32);
 void AnaGameUnLoad(void);
 
 static inline u16 OS_EnableIrq(void) {
-    u16 prev = *(volatile u16 *) 0x4000208;
+    u16 prev = *(volatile u16 *) REG_IME_ADDR;
 
-    *(volatile u16 *) 0x4000208 = 1;
+    *(volatile u16 *) REG_IME_ADDR = 1;
     return prev;
 }
 
 void main(void) {
-    Ov ov1;
-    Ov ov0;
-    s32 t;
-    Cfg cfg;
-    u8 flag;
+    OverlayArgs introArgs;
+    OverlayArgs titleArgs;
+    s32 tableSize;
+    LogoConfig logo;
+    u8 loadGame;
 
     OS_Init();
     Sys_BootEmptyHook();
@@ -82,72 +82,72 @@ void main(void) {
     GX_Init();
     TP_Init();
     GX_DispOff();
-    *(u32 *) 0x4001000 &= ~0x10000;
+    *(u32 *) REG_DB_DISPCNT_ADDR &= ~0x10000;
     Sys_InitMainHeap();
     OS_SetIrqFunction(1, VBlankIntr);
     OS_EnableIrqMask(1);
     OS_EnableIrqMask(0x40000);
     OS_EnableIrq();
     FS_Init(3);
-    t = FS_TryLoadTable(0, 0);
-    FS_TryLoadTable(OS_AllocFromHeap(0, -1, t), t);
+    tableSize = FS_TryLoadTable(0, 0);
+    FS_TryLoadTable(OS_AllocFromHeap(0, -1, tableSize), tableSize);
     GX_VBlankIntr(1);
-    data_ov000_0204d468 = 0;
-    Sys_CheckHeapStub(0, data_02038524[0]);
+    gBattle = NULL;
+    Sys_CheckHeapStub(0, gMainHeap[0]);
     Sound_InitSystem();
-    Sys_CheckHeapStub(0, data_02038524[0]);
+    Sys_CheckHeapStub(0, gMainHeap[0]);
     File_OpenSkanaArchive();
-    Sys_CheckHeapStub(0, data_02038524[0]);
+    Sys_CheckHeapStub(0, gMainHeap[0]);
     Sys_InitGameDatabase();
-    cfg.w1.a = 3;
-    cfg.w1.b = 1;
-    cfg.w1.c = 2;
-    cfg.w1.d = 2;
-    cfg.w0.a = 2;
-    cfg.w0.b = 1;
-    cfg.w0.c = 2;
-    cfg.w0.d = 2;
-    cfg.w2.e = 1;
-    cfg.w2.f = 0x5a;
-    Gfx_ShowLogoScreens(&cfg);
-    cfg.w1.a = 1;
-    cfg.w1.b = 1;
-    cfg.w1.c = 2;
-    cfg.w1.d = 1;
-    cfg.w0.a = 0;
-    cfg.w0.b = 0;
-    cfg.w0.c = 2;
-    cfg.w0.d = 1;
-    cfg.w2.e = 0;
-    cfg.w2.f = 0x46;
-    Gfx_ShowLogoScreens(&cfg);
+    logo.second.unk_0  = 3;
+    logo.second.unk_8  = 1;
+    logo.second.unk_10 = 2;
+    logo.second.unk_12 = 2;
+    logo.first.unk_0   = 2;
+    logo.first.unk_8   = 1;
+    logo.first.unk_10  = 2;
+    logo.first.unk_12  = 2;
+    logo.timing.unk_0  = 1;
+    logo.timing.frames = 0x5a;
+    Gfx_ShowLogoScreens(&logo);
+    logo.second.unk_0  = 1;
+    logo.second.unk_8  = 1;
+    logo.second.unk_10 = 2;
+    logo.second.unk_12 = 1;
+    logo.first.unk_0   = 0;
+    logo.first.unk_8   = 0;
+    logo.first.unk_10  = 2;
+    logo.first.unk_12  = 1;
+    logo.timing.unk_0  = 0;
+    logo.timing.frames = 0x46;
+    Gfx_ShowLogoScreens(&logo);
     Sys_LoadOverlayByIndex(2);
     Ds_initBeforeOverLay();
-    ov1.a = 3;
-    ov1.b = 1;
-    ov1.c = 0;
-    ov1.d = 0;
-    ov1.e = 0;
-    ov1.f = 0;
-    flag  = 0;
-    OverLayControl(0x1b, &ov1);
+    introArgs.unk_0 = 3;
+    introArgs.unk_2 = 1;
+    introArgs.unk_3 = 0;
+    introArgs.unk_4 = 0;
+    introArgs.unk_5 = 0;
+    introArgs.unk_6 = 0;
+    loadGame        = 0;
+    OverLayControl(0x1b, &introArgs);
     while (1) {
-        Sys_CheckHeapStub(0, data_02038524[0]);
-        if (flag == 0) {
-            ov0.a = 3;
-            ov0.b = 1;
-            ov0.c = 0;
-            ov0.d = 0;
-            ov0.e = 0;
-            ov0.f = 0;
-            OverLayControl(8, &ov0);
-            MakeScreenAfterOverLay(&ov0);
+        Sys_CheckHeapStub(0, gMainHeap[0]);
+        if (loadGame == 0) {
+            titleArgs.unk_0 = 3;
+            titleArgs.unk_2 = 1;
+            titleArgs.unk_3 = 0;
+            titleArgs.unk_4 = 0;
+            titleArgs.unk_5 = 0;
+            titleArgs.unk_6 = 0;
+            OverLayControl(8, &titleArgs);
+            MakeScreenAfterOverLay(&titleArgs);
         } else {
             AnaGameLoadAndWorkInit();
             AnaInitialize();
         }
-        AnaMain(flag);
+        AnaMain(loadGame);
         AnaGameUnLoad();
-        Sys_CheckHeapStub(flag = 0, data_02038524[0]);
+        Sys_CheckHeapStub(loadGame = 0, gMainHeap[0]);
     }
 }

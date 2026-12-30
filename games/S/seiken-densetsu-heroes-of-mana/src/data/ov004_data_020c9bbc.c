@@ -10,12 +10,13 @@ extern u8 NceAnimData_Destruct[];
 extern u8 NceAnimDataClass_CreateInstance[];
 extern u8 NceAnimDataClass_GetName[];
 
-u32 data_ov004_020c9bbc[4] = {(u32) &NceAnimDataClass_GetName, (u32) &NceAnimDataClass_CreateInstance, 0x00000000, 0x00000000};
-u32 data_ov004_020c9bcc[8] = {(u32) &NceAnimData_Destruct,
-                              (u32) &NceAnimData_DeleteDtor,
-                              (u32) &NceAnimData_TouchStatic,
-                              (u32) &SharedPtrCtrl_DisposeNoop,
-                              (u32) &SharedPtrCtrl_GetDeleterNull,
-                              (u32) &NceAnimData_Load,
-                              0x00000000,
-                              0x00000000};
+u32 gNceAnimDataClassVtable[4] = {(u32) &NceAnimDataClass_GetName, (u32) &NceAnimDataClass_CreateInstance, 0x00000000,
+                                  0x00000000};
+u32 gNceAnimDataVtable[8]      = {(u32) &NceAnimData_Destruct,
+                                  (u32) &NceAnimData_DeleteDtor,
+                                  (u32) &NceAnimData_TouchStatic,
+                                  (u32) &SharedPtrCtrl_DisposeNoop,
+                                  (u32) &SharedPtrCtrl_GetDeleterNull,
+                                  (u32) &NceAnimData_Load,
+                                  0x00000000,
+                                  0x00000000};

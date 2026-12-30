@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-extern M2C_UNK data_ov004_020c855c;
+extern M2C_UNK sGEngineClassName;
 
-M2C_UNK *GEngineClass_GetName(void) {
-    return &data_ov004_020c855c;
+s32 *GEngineClass_GetName(void) {
+    return &sGEngineClassName;
 }

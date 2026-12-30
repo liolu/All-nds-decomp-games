@@ -16,19 +16,19 @@ extern u8 CameraFCurveEvent_Draw[];
 extern u8 CameraFCurveEventClass_CreateInstance[];
 extern u8 CameraFCurveEventClass_GetName[];
 
-u32 data_ov004_020ca114[4]  = {(u32) &CameraFCurveEventClass_GetName, (u32) &CameraFCurveEventClass_CreateInstance, 0x00000000,
-                               0x00000000};
-u32 data_ov004_020ca124[14] = {(u32) &CameraFCurveEvent_Destruct,
-                               (u32) &CameraFCurveEvent_DeleteDtor,
-                               (u32) &CameraFCurveEvent_TouchStatic,
-                               (u32) &SharedPtrCtrl_DisposeNoop,
-                               (u32) &SharedPtrCtrl_GetDeleterNull,
-                               (u32) &SceneEvent_GetType,
-                               (u32) &SceneEvent_GetId,
-                               (u32) &SceneEvent_GetFlag,
-                               (u32) &SceneEvent_GetArg,
-                               (u32) &CameraFCurveEvent_IsFinished,
-                               (u32) &CameraFCurveEvent_Update,
-                               (u32) &CameraFCurveEvent_Draw,
-                               0x00000000,
-                               0x00000000};
+u32 gCameraFCurveEventClassVtable[4] = {(u32) &CameraFCurveEventClass_GetName, (u32) &CameraFCurveEventClass_CreateInstance,
+                                        0x00000000, 0x00000000};
+u32 gCameraFCurveEventVtable[14]     = {(u32) &CameraFCurveEvent_Destruct,
+                                        (u32) &CameraFCurveEvent_DeleteDtor,
+                                        (u32) &CameraFCurveEvent_TouchStatic,
+                                        (u32) &SharedPtrCtrl_DisposeNoop,
+                                        (u32) &SharedPtrCtrl_GetDeleterNull,
+                                        (u32) &SceneEvent_GetType,
+                                        (u32) &SceneEvent_GetId,
+                                        (u32) &SceneEvent_GetFlag,
+                                        (u32) &SceneEvent_GetArg,
+                                        (u32) &CameraFCurveEvent_IsFinished,
+                                        (u32) &CameraFCurveEvent_Update,
+                                        (u32) &CameraFCurveEvent_Draw,
+                                        0x00000000,
+                                        0x00000000};

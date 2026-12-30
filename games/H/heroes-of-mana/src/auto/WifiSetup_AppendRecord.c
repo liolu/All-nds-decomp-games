@@ -1,5 +1,4 @@
 /* compiler: 1.2/sp2p3 -thumb */
-/* near start: 10 diffs with profile "1.2/sp2p3 -thumb" */
 #include "m2c.h"
 
 extern void memset(void *, s32, u32);

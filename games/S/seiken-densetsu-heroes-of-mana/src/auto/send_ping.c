@@ -23,7 +23,7 @@ typedef struct Thr {
     s32 w1;
 } Thr;
 extern Thr OSi_ThreadInfo;
-extern u16 data_ov123_020da6b0;
+extern u16 sPingId;
 s32 calc_checksum_do(s32, s32, s32);
 s32 invert_checksum(s32);
 void send_ip(void *, s32, s32, s32, s32, s32);
@@ -34,9 +34,9 @@ void send_ping(s32 a, s32 b, Obj *o) {
     p->h0 = 8;
     p->h4 = OSi_ThreadInfo.w1;
     p->h2 = 0;
-    id    = data_ov123_020da6b0;
+    id    = sPingId;
     o->ha = id;
-    data_ov123_020da6b0++;
+    sPingId++;
     p->h6 = id;
     x     = invert_checksum((u16) calc_checksum_do(a, b, calc_checksum_do((s32) p, 8, 0)));
     p->h2 = (x >> 8) | (x << 8);

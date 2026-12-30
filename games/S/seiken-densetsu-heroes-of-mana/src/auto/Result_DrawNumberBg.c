@@ -4,58 +4,58 @@
 u16 *G2_GetBG0ScrPtr(void);
 u16 *G2S_GetBG0ScrPtr(void);
 
-u16 *Result_DrawNumberBg(u32 val, s32 x, s32 y, s32 n, s32 zero, s32 flags, s32 base) {
-    u16 *scr;
-    u32 div;
+u16 *Result_DrawNumberBg(u32 value, s32 x, s32 y, s32 digits, s32 blankZeros, s32 flags, s32 baseTile) {
+    u16 *screen;
+    u32 divisor;
     s32 i;
-    s32 attr;
-    u16 buf[10];
-    u16 c;
-    u16 *d;
+    s32 palette;
+    u16 tiles[10];
+    u16 tile;
+    u16 *dst;
 
-    if (base == 0x1c0) {
-        attr = 0;
+    if (baseTile == 0x1c0) {
+        palette = 0;
     } else {
-        attr = 0xC000;
+        palette = 0xC000;
     }
     if ((flags & 1) == 0) {
-        scr = G2_GetBG0ScrPtr();
+        screen = G2_GetBG0ScrPtr();
     } else {
-        scr = G2S_GetBG0ScrPtr();
+        screen = G2S_GetBG0ScrPtr();
     }
-    if (n > 8) {
-        n = 8;
+    if (digits > 8) {
+        digits = 8;
     }
-    div = 1;
-    for (i = 0; i < n - 1; i++) {
-        div *= 10;
+    divisor = 1;
+    for (i = 0; i < digits - 1; i++) {
+        divisor *= 10;
     }
-    for (i = 0; i < n; i++) {
+    for (i = 0; i < digits; i++) {
         {
-            u32 q  = val / div;
-            buf[i] = q + base;
+            u32 digit = value / divisor;
+            tiles[i]  = digit + baseTile;
         }
-        val = val % div;
-        div = div / 10;
+        value   = value % divisor;
+        divisor = divisor / 10;
     }
-    if (zero != 0) {
-        for (i = 0; i < n - 1; i++) {
-            if (base != buf[i]) {
+    if (blankZeros != 0) {
+        for (i = 0; i < digits - 1; i++) {
+            if (baseTile != tiles[i]) {
                 break;
             }
-            buf[i] = 0;
+            tiles[i] = 0;
         }
     }
-    d = scr + x + y * 32;
-    for (i = 0; i < n; i++) {
-        c    = buf[i];
-        d[0] = attr | c;
-        if (c == 0) {
-            d[0x20] = 0;
+    dst = screen + x + y * 32;
+    for (i = 0; i < digits; i++) {
+        tile   = tiles[i];
+        dst[0] = palette | tile;
+        if (tile == 0) {
+            dst[0x20] = 0;
         } else {
-            d[0x20] = attr | (c + 0x20);
+            dst[0x20] = palette | (tile + 0x20);
         }
-        d++;
+        dst++;
     }
-    return d;
+    return dst;
 }

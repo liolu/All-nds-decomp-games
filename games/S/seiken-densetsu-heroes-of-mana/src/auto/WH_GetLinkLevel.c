@@ -1,8 +1,8 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-M2C_UNK WM_GetLinkLevel(s32);                       /* extern */
+s32 WM_GetLinkLevel(s32);
 
-void WH_GetLinkLevel(s32 arg0) {
-    WM_GetLinkLevel(arg0);
+void WH_GetLinkLevel(s32 unused) {
+    WM_GetLinkLevel(unused);
 }

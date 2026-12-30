@@ -1,8 +1,8 @@
 #include "m2c.h"
 
-void Wireless_MakeTextKey(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0)   = 8;
-    M2C_FIELD(arg0, s32 *, 4)   = 0;
-    M2C_FIELD(arg0, s32 *, 8)   = 1;
-    M2C_FIELD(arg0, s32 *, 0xC) = arg1;
+void Wireless_MakeTextKey(s32 *key, s32 groupNo) {
+    key[0] = 8;
+    key[1] = 0;
+    key[2] = 1;
+    key[3] = groupNo;
 }

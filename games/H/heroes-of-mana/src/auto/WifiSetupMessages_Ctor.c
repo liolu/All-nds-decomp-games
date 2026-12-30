@@ -24,11 +24,11 @@ typedef struct {
     s32 w2;
 } Obj;
 
-extern u8 data_ov123_020de924[];
+extern u8 sMessagesVtable[];
 
 Obj *WifiSetupMessages_Ctor(Obj *p) {
     s32 i;
-    p->vt = data_ov123_020de924;
+    p->vt = sMessagesVtable;
     p->w0 = 0;
     p->w1 = 0;
     p->w2 = 0;

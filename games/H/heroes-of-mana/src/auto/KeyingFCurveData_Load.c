@@ -1,60 +1,61 @@
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-void *MSL_ConstructNewArray(s32, M2C_UNK, M2C_UNK, M2C_UNK *, M2C_UNK *); /* extern */
-M2C_UNK MSL_DeleteArray(void *, M2C_UNK, M2C_UNK, M2C_UNK *); /* extern */
-M2C_UNK DataStream_LoadInto(M2C_UNK, void *);       /* extern */
-s32 DataStream_ReadS16(M2C_UNK);                   /* extern */
-M2C_UNK DataStream_Skip(M2C_UNK, M2C_UNK);      /* extern */
-extern M2C_UNK KeyingFCurveKey_Destruct;
-extern M2C_UNK KeyingFCurveKey_Construct;
+void *MSL_ConstructNewArray(s32, s32, s32, s32 *, s32 *);
+s32 MSL_DeleteArray(void *, s32, s32, s32 *);
+s32 DataStream_LoadInto(s32, void *);
+s32 DataStream_ReadS16(s32);
+s32 DataStream_Skip(s32, s32);
+extern s32 KeyingFCurveKey_Destruct;
+extern s32 KeyingFCurveKey_Construct;
 
-void KeyingFCurveData_Load(void *arg0, M2C_UNK arg1) {
-    s32 temp_r0;
-    s32 temp_r1;
-    s32 temp_r1_2;
-    s32 var_r2;
-    s32 var_r4;
-    s32 var_r5;
-    void *temp_r0_2;
-    s32 var_r6;
-    void *var_r3;
-    void *var_ip;
+void KeyingFCurveData_Load(KeyingFCurveData *self, s32 stream) {
+    s32 newCount;
+    s32 capacity;
+    s32 oldCount;
+    s32 i;
+    s32 j;
+    s32 byteOffset;
+    void *newItems;
+    s32 newCapacity;
+    KeyingFCurveKey *src;
+    KeyingFCurveKey *dst;
 
-    temp_r0 = DataStream_ReadS16(arg1);
-    temp_r1 = M2C_FIELD(arg0, s32 *, 4);
-    if (temp_r1 < temp_r0) {
-        var_r6 = temp_r1 + (temp_r1 >> 1);
-        if (var_r6 <= temp_r0) {
-            var_r6 = temp_r0;
+    newCount = DataStream_ReadS16(stream);
+    capacity = self->unk_4;
+    if (capacity < newCount) {
+        newCapacity = capacity + (capacity >> 1);
+        if (newCapacity <= newCount) {
+            newCapacity = newCount;
         }
-        temp_r0_2 = MSL_ConstructNewArray(var_r6, 0xC, 8, &KeyingFCurveKey_Construct, &KeyingFCurveKey_Destruct);
-        temp_r1_2 = M2C_FIELD(arg0, s32 *, 8);
-        var_ip    = temp_r0_2;
-        var_r3    = M2C_FIELD(arg0, void **, 0xC);
-        var_r2    = 0;
-        if (temp_r1_2 > 0) {
+        newItems = MSL_ConstructNewArray(newCapacity, 0xC, 8, &KeyingFCurveKey_Construct, &KeyingFCurveKey_Destruct);
+        oldCount = self->unk_8;
+        dst      = newItems;
+        src      = (KeyingFCurveKey *) self->unk_C;
+        i        = 0;
+        if (oldCount > 0) {
             do {
-                var_r2 += 1;
-                M2C_FIELD(var_ip, s32 *, 4) = (s32) M2C_FIELD(var_r3, s32 *, 4);
-                M2C_FIELD(var_ip, s32 *, 8) = (s32) M2C_FIELD(var_r3, s32 *, 8);
-                var_r3 += 0xC;
-                var_ip += 0xC;
-            } while (var_r2 < temp_r1_2);
+                i += 1;
+                dst->duration = src->duration;
+                dst->unk_8    = src->unk_8;
+                src++;
+                dst++;
+            } while (i < oldCount);
         }
-        MSL_DeleteArray(M2C_FIELD(arg0, void **, 0xC), 0xC, 8, &KeyingFCurveKey_Destruct);
-        M2C_FIELD(arg0, s32 *, 4)     = var_r6;
-        M2C_FIELD(arg0, void **, 0xC) = temp_r0_2;
+        MSL_DeleteArray((void *) self->unk_C, 0xC, 8, &KeyingFCurveKey_Destruct);
+        self->unk_4 = newCapacity;
+        self->unk_C = newItems;
     }
-    M2C_FIELD(arg0, s32 *, 8) = temp_r0;
-    DataStream_Skip(arg1, 2);
-    var_r4 = 0;
-    if ((s32) M2C_FIELD(arg0, s32 *, 8) <= 0) {
+    self->unk_8 = newCount;
+    DataStream_Skip(stream, 2);
+    j = 0;
+    if (self->unk_8 <= 0) {
         return;
     }
-    var_r5 = 0;
+    byteOffset = 0;
     do {
-        DataStream_LoadInto(arg1, M2C_FIELD(arg0, void **, 0xC) + var_r5);
-        var_r4 += 1;
-        var_r5 += 0xC;
-    } while (var_r4 < (s32) M2C_FIELD(arg0, s32 *, 8));
+        DataStream_LoadInto(stream, (u8 *) self->unk_C + byteOffset);
+        j += 1;
+        byteOffset += 0xC;
+    } while (j < self->unk_8);
 }

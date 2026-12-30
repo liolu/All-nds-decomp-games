@@ -1,104 +1,96 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
+#include "ov117_state.h"
 
-typedef struct {
-    u16 tile : 10;
-    u16 shape : 2;
-    u16 size : 2;
-    u16 rest : 2;
-} ObjAttr;
-
-typedef struct {
+/* one block of glyph tiles of a rendered string */
+typedef struct TextCell {
     s16 x;
     s16 y;
-    ObjAttr attr;
-    u16 pad;
-} ObjEnt;
+    u16 tileNo : 10;
+    u16 shape : 2;
+    u16 size : 2;
+    u16 unk_4_14 : 2;
+    u16 widthTiles : 3;
+    u16 unk_6_3 : 13;
+} TextCell;
 
-typedef struct {
+typedef struct TextCellList {
     s32 size;
-    void *chr;
+    u8 *tiles;
     u16 count;
-    ObjEnt e[0x80];
-} ObjInfo;
+    TextCell cells[0x80];
+} TextCellList;
 
-typedef struct {
-    u32 w0;
-    u16 a2;
+typedef struct TextOam {
+    u32 attr01;
+    u16 attr2;
     u16 pad;
-} Oam;
+} TextOam;
 
-typedef struct {
-    u32 f0;
-    u32 f4;
-    s32 mainBase;
-    s32 subBase;
-} ChrSt;
-
-s32 GetFilePosForSkana(s32 a, s32 b, s32 *pos);
-void *ReadOneString(s32 h, s32 idx, s32 *len);
-void setStringToObj(void *start, void *end, s32 mode, ObjInfo *info);
+s32 GetFilePosForSkana(s32 a, s32 b, s32 *filePos);
+void *ReadOneString(s32 h, s32 stringId, s32 *len);
+void setStringToObj(void *start, void *end, s32 mode, TextCellList *info);
 void OS_FreeToHeap(s32 arena, s32 heap, void *p);
-void MIi_CpuCopy16(void *src, void *dst, u32 size);
-extern ChrSt data_ov117_020f23c0;
+void MIi_CpuCopy16(void *src, void *vramAddr, u32 size);
+extern MemoWork sMemoWork;
 
-void Memo_RenderStringObj(s32 arg0, s32 x, s32 y, s32 idx, s32 type, s32 flags, s32 arg6, Oam *out, s32 max) {
+void Memo_RenderStringObj(s32 archive, s32 x, s32 y, s32 stringId, s32 mode, s32 flags, s32 textKey, TextOam *oam,
+                          s32 maxCells) {
     s32 len;
-    s32 pos;
-    ObjInfo info;
-    void *buf;
-    s32 pal;
-    s32 base;
-    u32 dst;
+    s32 filePos;
+    TextCellList text;
+    void *str;
+    s32 palette;
+    s32 tileBase;
+    u32 vramAddr;
     s32 i;
-    s32 t;
-    u32 w0;
-    u16 a2;
+    s32 tile;
+    u32 attr;
 
-    buf = ReadOneString(GetFilePosForSkana(arg0, arg6, &pos), idx, &len);
-    setStringToObj(buf, (u8 *) buf + len, 2, &info);
-    OS_FreeToHeap(0, -1, buf);
-    switch (type) {
+    str = ReadOneString(GetFilePosForSkana(archive, textKey, &filePos), stringId, &len);
+    setStringToObj(str, (u8 *) str + len, 2, &text);
+    OS_FreeToHeap(0, -1, str);
+    switch (mode) {
         case 4:
-            pal = 0xD;
+            palette = 0xD;
             break;
         case 2:
-            pal = 0xE;
+            palette = 0xE;
             break;
         default:
-            pal = 0xF;
+            palette = 0xF;
             break;
     }
     if (!(flags & 1)) {
-        base                         = data_ov117_020f23c0.mainBase;
-        data_ov117_020f23c0.mainBase = base + info.size / 32;
-        dst                          = 0x6400000;
+        tileBase              = sMemoWork.objTileMain;
+        sMemoWork.objTileMain = tileBase + text.size / 32;
+        vramAddr              = 0x6400000;
     } else {
-        base                        = data_ov117_020f23c0.subBase;
-        data_ov117_020f23c0.subBase = base + info.size / 32;
-        dst                         = 0x6600000;
+        tileBase             = sMemoWork.objTileSub;
+        sMemoWork.objTileSub = tileBase + text.size / 32;
+        vramAddr             = 0x6600000;
     }
     if (flags & 8) {
-        dst = 0x6808000;
+        vramAddr = 0x6808000;
     }
-    MIi_CpuCopy16(info.chr, (void *) (dst + base * 32), info.size);
-    for (i = 0; i < info.count; i++) {
-        if (i >= max) {
+    MIi_CpuCopy16(text.tiles, (void *) (vramAddr + tileBase * 32), text.size);
+    for (i = 0; i < text.count; i++) {
+        if (i >= maxCells) {
             return;
         }
-        t  = info.e[i].attr.tile;
-        w0 = (info.e[i].attr.shape << 14) | (info.e[i].attr.size << 30);
+        tile = text.cells[i].tileNo;
+        attr = (text.cells[i].shape << 14) | (text.cells[i].size << 30);
         {
-            s32 ty = y + info.e[i].y;
-            s32 tx = x + info.e[i].x;
-            w0     = w0 | (ty & 0xff) | ((tx & 0x1ff) << 16);
+            s32 oamY = y + text.cells[i].y;
+            s32 oamX = x + text.cells[i].x;
+            attr     = attr | (oamY & 0xff) | ((oamX & 0x1ff) << 16);
         }
-        out[i].w0 = w0;
-        out[i].a2 = ((base + t * 4) / 2) | 0x400 | (pal << 12);
+        oam[i].attr01 = attr;
+        oam[i].attr2  = ((tileBase + tile * 4) / 2) | 0x400 | (palette << 12);
     }
-    for (; i < max; i++) {
-        out[i].w0 = 0x200;
-        out[i].a2 = 0;
+    for (; i < maxCells; i++) {
+        oam[i].attr01 = 0x200;
+        oam[i].attr2  = 0;
     }
-    OS_FreeToHeap(0, -1, info.chr);
+    OS_FreeToHeap(0, -1, text.tiles);
 }

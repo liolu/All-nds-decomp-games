@@ -1,101 +1,78 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
 typedef struct {
-    u32 lo : 5;
-    u32 f5 : 9;
-    u32 idx : 6;
-    u32 hi : 12;
-    u32 id : 9;
-    u32 rest : 23;
+    u32 type : 5;
+    u32 armNo : 9;
+    u32 attackerNo : 6;
+    u32 unk_0_20 : 12;
+    u32 attackId : 9;
+    u32 unk_4 : 23;
     s16 x;
     s16 y;
     s16 z;
-} Obj;
-
-typedef struct {
-    u32 w0;
-    u32 w4;
-    u32 pad0 : 7;
-    u32 cnt : 4;
-    u32 pad1 : 21;
-    u32 w0c;
-    u32 w10;
-} Ent;
-
-typedef struct {
-    u32 pad0[2];
-    Ent *tbl;
-} Gl;
-
-typedef struct {
-    u32 pad0 : 8;
-    u32 dir : 3;
-    u32 pad1 : 21;
-    u8 rest[0x10C];
-} Row;
+} TrsFlyArm;
 
 typedef struct {
     s32 x;
     s32 y;
     s32 z;
-} Vec;
+} Vec32i;
 
-extern Gl *data_0203673c;
-extern Row data_ov003_020b0cf0[];
-extern s32 data_ov003_020ab624[];
-extern s32 data_ov003_020ab604[];
+extern s32 gDirShotOffsetXTable[];
+extern s32 gDirShotOffsetZTable[];
 void *OS_AllocFromHeap(s32, s32, s32);
 u16 FX_Atan2Idx(s32, s32);
-void SetFlyArmAOM(void *, Obj *, s32);
-void SetOneFlyArmWork(Vec *, u16, s32, s32, s32, s32, void *);
+void SetFlyArmAOM(void *, TrsFlyArm *, s32);
+void SetOneFlyArmWork(Vec32i *, u16, s32, s32, s32, s32, void *);
 
-void SetKAKUTOUworkBoth(Obj *o) {
-    Vec v;
+void SetKAKUTOUworkBoth(TrsFlyArm *trs) {
+    Vec32i position;
     s32 heap;
-    s32 cnt;
-    s32 j;
-    s32 i;
-    s32 ex;
-    s32 ez;
-    s32 dir;
-    s32 k;
-    u16 ang;
-    void *buf;
+    s32 ringCount;
+    s32 side;
+    s32 ring;
+    s32 aimX;
+    s32 aimZ;
+    s32 direction;
+    s32 delay;
+    u16 angle;
+    void *aom;
 
-    i   = 1;
-    cnt = data_0203673c->tbl[o->id].cnt;
-    if (cnt != 0) {
-        cnt--;
+    ring      = 1;
+    ringCount = gGameData->attackParams[trs->attackId].hitCount;
+    if (ringCount != 0) {
+        ringCount--;
     }
     do {
-        j    = 0;
-        dir  = data_ov003_020b0cf0[o->idx].dir & 7;
-        k    = 0;
-        heap = -1;
+        side      = 0;
+        direction = gUnits[trs->attackerNo].dir & 7;
+        delay     = 0;
+        heap      = -1;
         do {
-            v.x = o->x << 4;
-            v.y = o->y << 4;
-            v.z = o->z << 4;
-            v.x = i * data_ov003_020ab624[dir] + v.x;
-            ex  = v.x + data_ov003_020ab624[dir];
-            v.z = i * data_ov003_020ab604[dir] + v.z;
-            ez  = v.z + data_ov003_020ab604[dir];
-            buf = OS_AllocFromHeap(0, heap, 0xC);
-            ang = (u16) (FX_Atan2Idx(-(ex - v.x) >> 12, (ez - v.z) >> 12) + 0x8000);
-            ang = (u16) (((u32) ang * 0x4B0) >> 16);
-            SetFlyArmAOM(buf, o, o->id);
-            SetOneFlyArmWork(&v, ang, 0x12C, 0x400, 1, k + o->f5 + (i - 1) * 10, buf);
-            if (cnt == 0) {
+            position.x = trs->x << 4;
+            position.y = trs->y << 4;
+            position.z = trs->z << 4;
+            position.x = ring * gDirShotOffsetXTable[direction] + position.x;
+            aimX       = position.x + gDirShotOffsetXTable[direction];
+            position.z = ring * gDirShotOffsetZTable[direction] + position.z;
+            aimZ       = position.z + gDirShotOffsetZTable[direction];
+            aom        = OS_AllocFromHeap(0, heap, 0xC);
+            angle      = (u16) (FX_Atan2Idx(-(aimX - position.x) >> 12, (aimZ - position.z) >> 12) + 0x8000);
+            angle      = (u16) (((u32) angle * 0x4B0) >> 16);
+            SetFlyArmAOM(aom, trs, trs->attackId);
+            SetOneFlyArmWork(&position, angle, 0x12C, 0x400, 1, delay + trs->armNo + (ring - 1) * 10, aom);
+            if (ringCount == 0) {
                 break;
             }
-            dir = (dir + 2) & 7;
-            k += 0x1E;
-            j++;
-        } while (j < 4);
-        i++;
-        if (cnt != 0) {
-            cnt--;
+            direction = (direction + 2) & 7;
+            delay += 0x1E;
+            side++;
+        } while (side < 4);
+        ring++;
+        if (ringCount != 0) {
+            ringCount--;
         }
-    } while (cnt != 0);
+    } while (ringCount != 0);
 }

@@ -1,11 +1,11 @@
 #include "m2c.h"
 
-M2C_UNK DataStream_LoadInto(M2C_UNK, s32);          /* extern */
-M2C_UNK SceneEventData_LoadTrigger();                      /* extern */
+s32 DataStream_LoadInto(s32, s32);
+s32 SceneEventData_LoadTrigger();
 
-void UnitMotionData_Load(s32 arg0, M2C_UNK arg1) {
+void UnitMotionData_Load(s32 self, s32 stream) {
     SceneEventData_LoadTrigger();
-    DataStream_LoadInto(arg1, arg0 + 0x10);
-    DataStream_LoadInto(arg1, arg0 + 0x1C);
-    DataStream_LoadInto(arg1, arg0 + 0x28);
+    DataStream_LoadInto(stream, self + 0x10);
+    DataStream_LoadInto(stream, self + 0x1C);
+    DataStream_LoadInto(stream, self + 0x28);
 }

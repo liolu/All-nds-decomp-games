@@ -1,30 +1,30 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
-typedef struct Ana {
-    s32 a;
+typedef struct DropItemFile {
+    s32 unk_0;
     s32 count;
-    u8 items[1];
-} Ana;
-Ana *ReadAnaFile(s32, s32 *, s32 *);
+    u8 entries[1];
+} DropItemFile;
+DropItemFile *ReadAnaFile(s32, s32 *, s32 *);
 void SetDropItemByData(void *);
 void OS_Terminate(void);
 void OS_FreeToHeap(u32, s32, void *);
-void DropItemByNO(s32 no) {
-    s32 args[4];
-    s32 out;
-    Ana *a;
-    args[0] = 5;
-    args[1] = 2;
-    args[2] = 9;
-    a       = ReadAnaFile(3, args, &out);
-    if (a != 0) {
-        if (no < a->count) {
-            SetDropItemByData(a->items + no * 12);
+void DropItemByNO(s32 entryNo) {
+    s32 fileReq[4];
+    s32 fileSize;
+    DropItemFile *file;
+    fileReq[0] = 5;
+    fileReq[1] = 2;
+    fileReq[2] = 9;
+    file       = ReadAnaFile(3, fileReq, &fileSize);
+    if (file != 0) {
+        if (entryNo < file->count) {
+            SetDropItemByData(file->entries + entryNo * 12);
         } else {
             OS_Terminate();
         }
-        if (a != 0) {
-            OS_FreeToHeap(0, -1, a);
+        if (file != 0) {
+            OS_FreeToHeap(0, -1, file);
         }
     } else {
         OS_Terminate();

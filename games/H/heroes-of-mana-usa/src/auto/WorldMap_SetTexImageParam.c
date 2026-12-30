@@ -1,26 +1,26 @@
 /* compiler: 2.0/sp1p5 -flag no-opt_arithtransformation */
-/* near start: 2 diffs with profile "2.0/sp1p5" */
+#include "hwregs.h"
 #include "m2c.h"
 
 typedef struct {
-    s16 s0, s2, s4, s6;
-    u32 pad8;
-    u32 c;
-} A;
+    s16 format, width, height, useColor0;
+    u32 size;
+    u32 vramAddr;
+} ModelTexture;
 
 typedef struct {
     u8 pad[6];
-    s8 b6;
-    s8 b7;
-    u8 pad2[9];
-} B;
+    s8 wrapS;
+    s8 wrapT;
+    u8 pad_8[9];
+} ModelMaterial;
 
 typedef struct {
     u8 pad[0x20];
-    A *a;
-    u8 pad2[0x38 - 0x24];
-    B *b;
-} G;
+    ModelTexture *textures;
+    u8 pad_24[0x38 - 0x24];
+    ModelMaterial *materials;
+} Model;
 
 s32 WorldMap_TexFormatToGx(s16);
 s32 WorldMap_TexSizeSToGx(s16);
@@ -28,29 +28,30 @@ s32 WorldMap_TexSizeTToGx(s16);
 s32 WorldMap_TexRepeatBits(s8, s8);
 s32 WorldMap_TexFlipBits(s8, s8);
 
-void WorldMap_SetTexImageParam(G *g, s32 i, s32 j) {
-    A *a;
-    B *b;
-    s32 r4, r5, r6, r7;
-    s32 r10;
-    u32 r9;
+void WorldMap_SetTexImageParam(Model *model, s32 texNo, s32 materialNo) {
+    ModelTexture *texture;
+    ModelMaterial *material;
+    s32 sizeS, sizeT, repeatBits, flipBits;
+    s32 color0Transparent;
+    u32 vramAddr;
 
-    if (i == -1) {
-        *(volatile u32 *) 0x040004A8 = 0;
+    if (texNo == -1) {
+        *(volatile u32 *) REG_TEXIMAGE_PARAM_ADDR = 0;
         return;
     }
-    a = g->a + i;
-    b = g->b + j;
-    if (a->s6 != 0) {
-        r10 = 0;
+    texture  = model->textures + texNo;
+    material = model->materials + materialNo;
+    if (texture->useColor0 != 0) {
+        color0Transparent = 0;
     } else {
-        r10 = 1;
+        color0Transparent = 1;
     }
-    r9                           = a->c;
-    r7                           = WorldMap_TexFlipBits(b->b6, b->b7);
-    r6                           = WorldMap_TexRepeatBits(b->b6, b->b7);
-    r5                           = WorldMap_TexSizeTToGx(a->s4);
-    r4                           = WorldMap_TexSizeSToGx(a->s2);
-    *(volatile u32 *) 0x040004A8 = (WorldMap_TexFormatToGx(a->s0) << 0x1A) | (r9 >> 3) | (r4 << 0x14) | (r5 << 0x17) |
-                                   (r6 << 0x10) | (r7 << 0x12) | (r10 << 0x1D);
+    vramAddr                                  = texture->vramAddr;
+    flipBits                                  = WorldMap_TexFlipBits(material->wrapS, material->wrapT);
+    repeatBits                                = WorldMap_TexRepeatBits(material->wrapS, material->wrapT);
+    sizeT                                     = WorldMap_TexSizeTToGx(texture->height);
+    sizeS                                     = WorldMap_TexSizeSToGx(texture->width);
+    *(volatile u32 *) REG_TEXIMAGE_PARAM_ADDR = (WorldMap_TexFormatToGx(texture->format) << 0x1A) | (vramAddr >> 3) |
+                                                (sizeS << 0x14) | (sizeT << 0x17) | (repeatBits << 0x10) | (flipBits << 0x12) |
+                                                (color0Transparent << 0x1D);
 }

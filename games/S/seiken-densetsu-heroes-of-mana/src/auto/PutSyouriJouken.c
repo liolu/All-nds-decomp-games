@@ -1,8 +1,8 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-M2C_UNK PutAll_SyouriJouken(s32);                   /* extern */
+s32 PutAll_SyouriJouken(s32);
 
-void PutSyouriJouken(s32 arg0) {
-    PutAll_SyouriJouken(arg0);
+void PutSyouriJouken(s32 missionNo) {
+    PutAll_SyouriJouken(missionNo);
 }

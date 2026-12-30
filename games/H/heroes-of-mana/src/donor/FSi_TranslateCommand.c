@@ -251,7 +251,7 @@ void FSi_ReleaseCommand(FS_File *file, FS_CommandResult result);
 FS_CommandResult FSi_TranslateCommand(FS_File *file, u32 command) {
     FS_CommandResult ret;
     FS_Record *const record = file->record;
-    const int bit           = (1 << command);
+    const int bit           = 1 << command;
 
     if (FS_IsFileSynchronous(file)) {
         record->flags |= FS_RECORD_FLAG_SYNC;

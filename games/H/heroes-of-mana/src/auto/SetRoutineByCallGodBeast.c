@@ -1,8 +1,7 @@
 /* compiler: 1.2/sp2p3 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-extern void *data_ov000_02051548;
-
-void SetRoutineByCallGodBeast(M2C_UNK arg0) {
-    M2C_FIELD(data_ov000_02051548, s32 *, 0xFC) = arg0;
+void SetRoutineByCallGodBeast(s32 routine) {
+    gBattle->godBeastCallback = (void *) routine;
 }

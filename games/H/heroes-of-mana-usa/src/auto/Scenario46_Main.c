@@ -34,8 +34,8 @@ typedef struct {
         u32 r : 16;
     } wD4;
 } G;
-extern G *data_ov000_02051548;
-extern T *data_0203673c;
+extern G *gBattle;
+extern T *gGameData;
 
 void InitializeKuniAndUnit(void);
 void KuniNameSet(s32, s32);
@@ -71,7 +71,7 @@ void Scenario46_Main(void) {
     u32 st;
 
     for (;;) {
-        st = data_ov000_02051548->wD4.st;
+        st = gBattle->wD4.st;
         if (st == 1) {
             goto L1;
         }
@@ -120,11 +120,11 @@ void Scenario46_Main(void) {
         SetUpSallyForCharNo(3, 2);
         Routine_SetEvPosMode(2);
         SelectCarisumaChar();
-        if (data_ov000_02051548->wD0.f) {
-            data_0203673c->units[data_ov000_02051548->w14.idx].w210.a     = 7;
-            data_0203673c->units[data_ov000_02051548->w14.idx].w210.b     = 8;
-            data_0203673c->units[data_ov000_02051548->w14.idx ^ 1].w210.a = 7;
-            data_0203673c->units[data_ov000_02051548->w14.idx ^ 1].w210.b = 8;
+        if (gBattle->wD0.f) {
+            gGameData->units[gBattle->w14.idx].w210.a     = 7;
+            gGameData->units[gBattle->w14.idx].w210.b     = 8;
+            gGameData->units[gBattle->w14.idx ^ 1].w210.a = 7;
+            gGameData->units[gBattle->w14.idx ^ 1].w210.b = 8;
         }
         Routine_KyotenChange(0x1A);
         ObjSet_allclear();

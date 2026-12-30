@@ -10,33 +10,33 @@ typedef struct {
     u8 result;
 } MbWork;
 
-extern MbWork *data_ov123_020dfbcc;
+extern MbWork *sMoveWork;
 
 void MB_EndToIdle(void);
 
 s32 WifiSetupShare_Cancel(void) {
-    u8 s = data_ov123_020dfbcc->state;
+    u8 s = sMoveWork->state;
 
     if (s == 1 || s == 20 || s == 23 || s == 26 || s == 29) {
-        data_ov123_020dfbcc->state  = 0x22;
-        data_ov123_020dfbcc->result = 0;
+        sMoveWork->state  = 0x22;
+        sMoveWork->result = 0;
         return 1;
     }
     if (s == 4 || s == 5 || s == 6 || s == 13) {
-        if (s == 4 && data_ov123_020dfbcc->wait < 6) {
+        if (s == 4 && sMoveWork->wait < 6) {
             return 0;
         }
         MB_EndToIdle();
-        data_ov123_020dfbcc->state  = 0x10;
-        data_ov123_020dfbcc->result = 2;
+        sMoveWork->state  = 0x10;
+        sMoveWork->result = 2;
         return 1;
     }
     if (s == 9 || s == 10) {
-        data_ov123_020dfbcc->state = 0x20;
+        sMoveWork->state = 0x20;
         return 1;
     }
     if (s == 12) {
-        data_ov123_020dfbcc->state = 0x22;
+        sMoveWork->state = 0x22;
         return 1;
     }
     if (s != 2) {

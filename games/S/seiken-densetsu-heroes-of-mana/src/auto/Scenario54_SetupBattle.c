@@ -1,12 +1,11 @@
+#include "game_state.h"
 #include "m2c.h"
 
-M2C_UNK UnitSelCanOrNot(M2C_UNK, M2C_UNK);      /* extern */
-M2C_UNK ShipUnitSelCanOrNot(M2C_UNK);               /* extern */
-M2C_UNK SetLogicNoForShipIn(M2C_UNK, M2C_UNK);      /* extern */
-M2C_UNK SetDropItemBySetNo(M2C_UNK);               /* extern */
-M2C_UNK SG_setSisetuFree();                      /* extern */
-extern void *data_02038538;
-extern void *data_ov000_0204d468;
+s32 UnitSelCanOrNot(s32, s32);
+s32 ShipUnitSelCanOrNot(s32);
+s32 SetLogicNoForShipIn(s32, s32);
+s32 SetDropItemBySetNo(s32);
+s32 SG_setSisetuFree();
 
 typedef struct {
     u8 pad0[0x6C];
@@ -22,35 +21,31 @@ typedef struct {
 } Scene;
 
 void Scenario54_SetupBattle(void) {
-    s32 temp_r2;
-    s32 temp_r3;
-    s32 temp_r5;
-    s32 temp_r5_2;
+    Nation *nation4;
+    Nation *nation;
+    Nation *nation2;
+    Nation *nation3;
 
-    temp_r3 = (((u32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0x14) << 0x14) >> 0x1C) * 0x2D0) +
-              M2C_FIELD(data_02038538, s32 *, 0x28);
-    M2C_FIELD(temp_r3, s32 *, 0x210) = (s32) ((M2C_FIELD(temp_r3, s32 *, 0x210) & ~0x3FFF) | 1);
-    temp_r5                          = (((u32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0x14) << 0x14) >> 0x1C) * 0x2D0) +
-              M2C_FIELD(data_02038538, s32 *, 0x28);
-    M2C_FIELD(temp_r5, s32 *, 0x210) = (s32) ((M2C_FIELD(temp_r5, s32 *, 0x210) & 0xF0003FFF) | 0x8000);
-    temp_r5_2                        = ((((u32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0x14) << 0x14) >> 0x1C) ^ 1) * 0x2D0) +
-                M2C_FIELD(data_02038538, s32 *, 0x28);
-    M2C_FIELD(temp_r5_2, s32 *, 0x210) = (s32) (M2C_FIELD(temp_r5_2, s32 *, 0x210) & ~0x3FFF);
-    temp_r2 = ((((u32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0x14) << 0x14) >> 0x1C) ^ 1) * 0x2D0) +
-              M2C_FIELD(data_02038538, s32 *, 0x28);
-    M2C_FIELD(temp_r2, s32 *, 0x210) = (s32) (M2C_FIELD(temp_r2, s32 *, 0x210) & 0xF0003FFF);
+    nation            = &gGameData->nations[gBattle->myNation];
+    nation->bits_210  = (nation->bits_210 & ~0x3FFF) | 1;
+    nation2           = &gGameData->nations[gBattle->myNation];
+    nation2->bits_210 = (nation2->bits_210 & 0xF0003FFF) | 0x8000;
+    nation3           = &gGameData->nations[(gBattle->myNation ^ 1)];
+    nation3->bits_210 = nation3->bits_210 & ~0x3FFF;
+    nation4           = &gGameData->nations[(gBattle->myNation ^ 1)];
+    nation4->bits_210 = nation4->bits_210 & 0xF0003FFF;
     SetDropItemBySetNo(0x3A);
     SG_setSisetuFree();
     SetLogicNoForShipIn(1, 0);
     ShipUnitSelCanOrNot(0);
     UnitSelCanOrNot(0xB, 0);
-    ((Scene *) data_ov000_0204d468)->f7C = 0;
-    ((Scene *) data_ov000_0204d468)->f80 = 0x27;
-    ((Scene *) data_ov000_0204d468)->f84 = 5;
-    ((Scene *) data_ov000_0204d468)->f88 = 0x1D;
-    ((Scene *) data_ov000_0204d468)->f6C = 3;
-    ((Scene *) data_ov000_0204d468)->f70 = 0x19;
-    ((Scene *) data_ov000_0204d468)->f74 = 5;
-    ((Scene *) data_ov000_0204d468)->f78 = 0xE;
-    ((Scene *) data_ov000_0204d468)->f8C &= 0xFFF0F3;
+    ((Scene *) ((u8 *) gBattle))->f7C = 0;
+    ((Scene *) ((u8 *) gBattle))->f80 = 0x27;
+    ((Scene *) ((u8 *) gBattle))->f84 = 5;
+    ((Scene *) ((u8 *) gBattle))->f88 = 0x1D;
+    ((Scene *) ((u8 *) gBattle))->f6C = 3;
+    ((Scene *) ((u8 *) gBattle))->f70 = 0x19;
+    ((Scene *) ((u8 *) gBattle))->f74 = 5;
+    ((Scene *) ((u8 *) gBattle))->f78 = 0xE;
+    ((Scene *) ((u8 *) gBattle))->f8C &= 0xFFF0F3;
 }

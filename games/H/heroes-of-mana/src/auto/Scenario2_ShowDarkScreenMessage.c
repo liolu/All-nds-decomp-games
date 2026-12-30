@@ -1,15 +1,15 @@
 #include "m2c.h"
 
-M2C_UNK WaitSyncCounter(M2C_UNK);               /* extern */
-M2C_UNK Routine_MessageRect(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK MessagePutAndWait(M2C_UNK);               /* extern */
-M2C_UNK MTG_BecomeDarkScreen();                      /* extern */
-M2C_UNK MTG_ReturnDarkScreen();                      /* extern */
+s32 WaitSyncCounter(s32);
+s32 Routine_MessageRect(s32, s32, s32, s32);
+s32 MessagePutAndWait(s32);
+s32 MTG_BecomeDarkScreen();
+s32 MTG_ReturnDarkScreen();
 
-void Scenario2_ShowDarkScreenMessage(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2) {
+void Scenario2_ShowDarkScreenMessage(s32 messageNo, s32 x, s32 y) {
     WaitSyncCounter(0xA);
-    Routine_MessageRect(arg1, arg2, 0x1C, 8);
+    Routine_MessageRect(x, y, 0x1C, 8);
     MTG_BecomeDarkScreen();
-    MessagePutAndWait(arg0);
+    MessagePutAndWait(messageNo);
     MTG_ReturnDarkScreen();
 }

@@ -1,13 +1,13 @@
 /* compiler: 2.0/sp1p5 -flag no-opt_propagation */
 #include "m2c.h"
 
-struct H {
+struct Rgb555 {
     u16 v;
 };
 
 extern "C" u16 Color_Rgb888ToRgb555(s32);
 
-struct VX {
+struct Palette {
     virtual void f0();
     virtual void f1();
     virtual void f2();
@@ -17,20 +17,20 @@ struct VX {
     virtual void f6();
     virtual void f7();
     virtual void f8();
-    virtual void f9(s32, H);
+    virtual void SetColor(s32, Rgb555);
 };
 
-struct Own {
+struct PaletteSet {
     u8 unk_0[0x18];
-    VX **tbl;
+    Palette **palettes;
 };
 
-extern "C" void SpritePaletteSet_SetColor(Own *arg0, s32 arg1, s32 arg2) {
-    H h;
-    s32 idx;
-    VX **tbl;
-    tbl = arg0->tbl;
-    idx = arg1 / 16;
-    h.v = Color_Rgb888ToRgb555(arg2);
-    tbl[idx]->f9(arg1 % 16, h);
+extern "C" void SpritePaletteSet_SetColor(PaletteSet *set, s32 colorIndex, s32 rgb) {
+    Rgb555 color;
+    s32 paletteNo;
+    Palette **palettes;
+    palettes  = set->palettes;
+    paletteNo = colorIndex / 16;
+    color.v   = Color_Rgb888ToRgb555(rgb);
+    palettes[paletteNo]->SetColor(colorIndex % 16, color);
 }

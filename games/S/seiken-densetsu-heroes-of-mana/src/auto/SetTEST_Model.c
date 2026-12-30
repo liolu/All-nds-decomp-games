@@ -1,4 +1,5 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
 typedef struct {
@@ -11,7 +12,7 @@ typedef struct {
     s16 x;
     s16 y;
     s16 z;
-} SVec;
+} Rot16;
 
 typedef struct {
     u16 id;
@@ -25,47 +26,30 @@ typedef struct {
     s16 rx;
     s16 ry;
     s16 rz;
-} MdlEnt;
+} MapModelEntry;
 
 typedef struct {
-    u8 *objs;
-    u32 nobj : 16;
-    u32 r4 : 16;
-    MdlEnt *mdl;
-    u32 nmdl : 8;
+    u8 *objects;
+    u32 objectCount : 16;
+    u32 unk_4_16 : 16;
+    MapModelEntry *models;
+    u32 modelCount : 8;
     u32 light : 8;
-    u32 rc : 16;
+    u32 unk_C : 16;
 } MapDef;
 
 typedef struct {
-    MdlEnt *mdl;
+    MapModelEntry *models;
     u32 w4;
     u8 *next;
     u32 wc;
 } MapMdl;
 
-typedef struct {
-    u8 pad0[0x20];
-    u32 f0 : 18;
-    u32 light : 8;
-    u32 f26 : 6;
-    u8 pad24[0x258 - 0x24];
-    u16 map;
-    u8 pad25a[0x290 - 0x25A];
-    s32 *p290;
-    u8 pad294[0x2E0 - 0x294];
-    void *src;
-    u32 size;
-    u8 pad2e8[4];
-    void *buf;
-} Sys;
+extern s32 gMapCount;
+extern MapDef gMapTable[];
+extern MapMdl gMapModelTable[];
 
-extern Sys *data_ov000_0204d468;
-extern s32 data_ov003_020a9348;
-extern MapDef data_ov003_020a9364[];
-extern MapMdl data_ov003_020a936c[];
-
-void AddModel(u16 id, s32 flag, VecFx32 *scale, VecFx32 *pos, SVec *rot, s32 a, s32 b, s32 c);
+void AddModel(u16 id, s32 flag, VecFx32 *scale, VecFx32 *pos, Rot16 *rot, s32 a, s32 b, s32 c);
 void OS_FreeToHeap(s32 a, s32 b, void *p);
 void *OS_AllocFromHeap(s32 a, s32 b, u32 size);
 void MIi_CpuCopy16(const void *src, void *dst, u32 size);
@@ -75,13 +59,13 @@ void AddMap_Objects(void *obj, s32 a, s32 b);
 void SetTEST_Model(void) {
     VecFx32 scale;
     VecFx32 pos;
-    SVec rot;
-    MdlEnt *e;
-    u8 *o;
+    Rot16 rot;
+    MapModelEntry *entry;
+    u8 *object;
     u32 i;
 
-    if (data_ov000_0204d468->map >= data_ov003_020a9348) {
-        data_ov000_0204d468->map = 0;
+    if (gBattle->mapNo_u16 >= gMapCount) {
+        gBattle->mapNo_u16 = 0;
     }
     scale.x = 0x1000;
     scale.y = 0x1000;
@@ -92,35 +76,35 @@ void SetTEST_Model(void) {
     rot.x   = 0;
     rot.y   = 0;
     rot.z   = 0;
-    AddModel(data_ov000_0204d468->map, 1, &scale, &pos, &rot, 0, 0, 0);
-    if (data_ov000_0204d468->buf != NULL) {
-        OS_FreeToHeap(0, -1, data_ov000_0204d468->buf);
-        data_ov000_0204d468->buf = NULL;
+    AddModel(gBattle->mapNo_u16, 1, &scale, &pos, &rot, 0, 0, 0);
+    if (gBattle->baseTerrainGrid != NULL) {
+        OS_FreeToHeap(0, -1, gBattle->baseTerrainGrid);
+        gBattle->baseTerrainGrid = NULL;
     }
-    data_ov000_0204d468->buf = OS_AllocFromHeap(0, -1, data_ov000_0204d468->size);
-    MIi_CpuCopy16(data_ov000_0204d468->src, data_ov000_0204d468->buf, data_ov000_0204d468->size);
-    e = data_ov003_020a936c[data_ov000_0204d468->map].mdl;
-    for (i = 0; i < data_ov003_020a9364[data_ov000_0204d468->map].nmdl; i++) {
-        scale.x = e->sx * 0x199 / 256;
-        scale.y = e->sy * 0x199 / 256;
-        scale.z = e->sz * 0x199 / 256;
-        pos.x   = ((e->x - 20000) << 12) / 1000;
-        pos.z   = ((e->z - 20000) << 12) / 1000;
-        if (e->y == 0x7FFF) {
-            pos.y = ((0x28 << *data_ov000_0204d468->p290) * GetHighPlace(e->x / 1000, e->z / 1000)) / 4;
+    gBattle->baseTerrainGrid = OS_AllocFromHeap(0, -1, gBattle->terrainGridSize);
+    MIi_CpuCopy16(((void *) gBattle->terrainGrid), gBattle->baseTerrainGrid, gBattle->terrainGridSize);
+    entry = gMapModelTable[gBattle->mapNo_u16].models;
+    for (i = 0; i < gMapTable[gBattle->mapNo_u16].modelCount; i++) {
+        scale.x = entry->sx * 0x199 / 256;
+        scale.y = entry->sy * 0x199 / 256;
+        scale.z = entry->sz * 0x199 / 256;
+        pos.x   = ((entry->x - 20000) << 12) / 1000;
+        pos.z   = ((entry->z - 20000) << 12) / 1000;
+        if (entry->y == 0x7FFF) {
+            pos.y = ((0x28 << *((s32 *) gBattle->terrainModel)) * GetHighPlace(entry->x / 1000, entry->z / 1000)) / 4;
         } else {
-            pos.y = (s16) ((e->y << 12) / 1000);
+            pos.y = (s16) ((entry->y << 12) / 1000);
         }
-        rot.x = e->rx;
-        rot.y = e->ry;
-        rot.z = e->rz;
-        AddModel(e->id, 0, &scale, &pos, &rot, 0, 0, 0);
-        e++;
+        rot.x = entry->rx;
+        rot.y = entry->ry;
+        rot.z = entry->rz;
+        AddModel(entry->id, 0, &scale, &pos, &rot, 0, 0, 0);
+        entry++;
     }
-    o = data_ov003_020a9364[data_ov000_0204d468->map].objs;
-    for (i = 0; i < data_ov003_020a9364[data_ov000_0204d468->map].nobj; i++) {
-        AddMap_Objects(o, 0, 0);
-        o += 0xC;
+    object = gMapTable[gBattle->mapNo_u16].objects;
+    for (i = 0; i < gMapTable[gBattle->mapNo_u16].objectCount; i++) {
+        AddMap_Objects(object, 0, 0);
+        object += 0xC;
     }
-    data_ov000_0204d468->light = data_ov003_020a9364[data_ov000_0204d468->map].light;
+    gBattle->texAnimSpeed = gMapTable[gBattle->mapNo_u16].light;
 }

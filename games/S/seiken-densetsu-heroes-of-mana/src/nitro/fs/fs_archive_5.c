@@ -1,46 +1,46 @@
 #include "m2c.h"
 
-M2C_UNK OS_WakeupThread(void *);
+s32 OS_WakeupThread(void *);
 
 s32 OS_DisableInterrupts();
 
-M2C_UNK OS_RestoreInterrupts(s32);
+s32 OS_RestoreInterrupts(s32);
 
 s32 FSi_TranslateCommand(void *, s32);
 
 void *FSi_NextCommand(s32);
 
-void FSi_ExecuteAsyncCommand(void *arg0) {
-    s32 temp_r4;
-    s32 temp_r5;
-    s32 var_r0;
-    void *var_r6;
+void FSi_ExecuteAsyncCommand(void *file) {
+    s32 archive;
+    s32 irqState;
+    s32 isCanceled;
+    void *cur;
 
-    var_r6  = arg0;
-    temp_r4 = M2C_FIELD(var_r6, volatile s32 *, 8);
-    if (var_r6 == NULL) {
+    cur     = file;
+    archive = M2C_FIELD(cur, volatile s32 *, 8);
+    if (cur == NULL) {
         return;
     }
 loop_3:
-    temp_r5                                = OS_DisableInterrupts();
-    M2C_FIELD(var_r6, volatile s32 *, 0xC) = (s32) (M2C_FIELD(var_r6, volatile s32 *, 0xC) | 0x40);
-    if (M2C_FIELD(var_r6, volatile s32 *, 0xC) & 4) {
-        var_r0 = 1;
+    irqState = OS_DisableInterrupts();
+    M2C_FIELD(cur, volatile s32 *, 0xC) |= 0x40;
+    if (M2C_FIELD(cur, volatile s32 *, 0xC) & 4) {
+        isCanceled = 1;
     } else {
-        var_r0 = 0;
+        isCanceled = 0;
     }
-    if (var_r0 != 0) {
-        OS_WakeupThread(var_r6 + 0x18);
-        OS_RestoreInterrupts(temp_r5);
+    if (isCanceled != 0) {
+        OS_WakeupThread(cur + 0x18);
+        OS_RestoreInterrupts(irqState);
         return;
     }
-    M2C_FIELD(var_r6, volatile s32 *, 0xC) = (s32) (M2C_FIELD(var_r6, volatile s32 *, 0xC) | 8);
-    OS_RestoreInterrupts(temp_r5);
-    if (FSi_TranslateCommand(var_r6, M2C_FIELD(var_r6, volatile s32 *, 0x10)) == 6) {
+    M2C_FIELD(cur, volatile s32 *, 0xC) |= 8;
+    OS_RestoreInterrupts(irqState);
+    if (FSi_TranslateCommand(cur, M2C_FIELD(cur, volatile s32 *, 0x10)) == 6) {
         return;
     }
-    var_r6 = FSi_NextCommand(temp_r4);
-    if (var_r6 == NULL) {
+    cur = FSi_NextCommand(archive);
+    if (cur == NULL) {
         return;
     }
     goto loop_3;

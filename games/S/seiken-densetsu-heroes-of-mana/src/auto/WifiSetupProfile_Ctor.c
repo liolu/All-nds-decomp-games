@@ -1,50 +1,51 @@
 #include "m2c.h"
+#include "ov123_class_state.h"
 
-M2C_UNK __cxa_vec_ctor(void *, M2C_UNK, M2C_UNK, M2C_UNK *, M2C_UNK *); /* extern */
-extern M2C_UNK data_ov123_020da118;
-extern M2C_UNK data_ov123_020da308;
-extern M2C_UNK data_ov123_020da480;
-extern M2C_UNK data_ov123_020da52c;
-extern M2C_UNK WifiSetupRankEntry_Ctor;
-extern M2C_UNK WifiSetupRankEntry_Dtor;
-extern M2C_UNK WifiSetupRecord_Ctor;
-extern M2C_UNK WifiSetupRecord_Dtor;
+s32 __cxa_vec_ctor(void *, s32, s32, s32 *, s32 *);
+extern M2C_UNK sDataBaseVtable2;
+extern M2C_UNK sDataBaseVtable;
+extern M2C_UNK sProfileVtable;
+extern M2C_UNK sProfileVtable2;
+extern s32 WifiSetupRankEntry_Ctor;
+extern s32 WifiSetupRankEntry_Dtor;
+extern s32 WifiSetupRecord_Ctor;
+extern s32 WifiSetupRecord_Dtor;
 
-void *WifiSetupProfile_Ctor(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &data_ov123_020da308;
-    M2C_FIELD(arg0, M2C_UNK **, 4) = &data_ov123_020da118;
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &data_ov123_020da480;
-    M2C_FIELD(arg0, M2C_UNK **, 4) = &data_ov123_020da52c;
-    __cxa_vec_ctor(arg0 + 0x40, 5, 0x4C, &WifiSetupRankEntry_Ctor, &WifiSetupRankEntry_Dtor);
-    __cxa_vec_ctor(arg0 + 0x1BC, 5, 0x60, &WifiSetupRecord_Ctor, &WifiSetupRecord_Dtor);
-    __cxa_vec_ctor(arg0 + 0x39C, 5, 0x60, &WifiSetupRecord_Ctor, &WifiSetupRecord_Dtor);
-    M2C_FIELD(arg0, s32 *, 0x580) = 0;
-    M2C_FIELD(arg0, s32 *, 0x584) = 0;
-    M2C_FIELD(arg0, s32 *, 0x588) = 0;
-    M2C_FIELD(arg0, s32 *, 8)     = 0;
-    M2C_FIELD(arg0, s16 *, 0xC)   = 0;
-    M2C_FIELD(arg0, s32 *, 0x20)  = 0;
-    M2C_FIELD(arg0, s32 *, 0x24)  = 0;
-    M2C_FIELD(arg0, s32 *, 0x28)  = 0;
-    M2C_FIELD(arg0, s16 *, 0x2C)  = 0;
-    M2C_FIELD(arg0, s8 *, 0x2E)   = 0;
-    M2C_FIELD(arg0, s8 *, 0x2F)   = 0;
-    M2C_FIELD(arg0, s16 *, 0x30)  = 0;
-    M2C_FIELD(arg0, s8 *, 0x32)   = 0;
-    M2C_FIELD(arg0, s8 *, 0x33)   = 0;
-    M2C_FIELD(arg0, s16 *, 0x34)  = 0;
-    M2C_FIELD(arg0, s8 *, 0x36)   = 0;
-    M2C_FIELD(arg0, s8 *, 0x37)   = 0;
-    M2C_FIELD(arg0, s16 *, 0x38)  = 0;
-    M2C_FIELD(arg0, s8 *, 0x3A)   = 0;
-    M2C_FIELD(arg0, s8 *, 0x3B)   = 0;
-    M2C_FIELD(arg0, s32 *, 0x3C)  = 0;
-    M2C_FIELD(arg0, s16 *, 0x58C) = 0;
-    M2C_FIELD(arg0, s8 *, 0x58E)  = 0;
-    M2C_FIELD(arg0, s8 *, 0x58F)  = 0;
-    M2C_FIELD(arg0, s16 *, 0x590) = 0;
-    M2C_FIELD(arg0, s8 *, 0x592)  = 0;
-    M2C_FIELD(arg0, s8 *, 0x593)  = 0;
-    M2C_FIELD(arg0, s8 *, 0x57C)  = 0;
-    return arg0;
+void *WifiSetupProfile_Ctor(WifiSetupProfile *self) {
+    self->unk_0 = &sDataBaseVtable;
+    self->unk_4 = &sDataBaseVtable2;
+    self->unk_0 = &sProfileVtable;
+    self->unk_4 = &sProfileVtable2;
+    __cxa_vec_ctor(((u8 *) self) + 0x40, 5, 0x4C, &WifiSetupRankEntry_Ctor, &WifiSetupRankEntry_Dtor);
+    __cxa_vec_ctor(((u8 *) self) + 0x1BC, 5, 0x60, &WifiSetupRecord_Ctor, &WifiSetupRecord_Dtor);
+    __cxa_vec_ctor(((u8 *) self) + 0x39C, 5, 0x60, &WifiSetupRecord_Ctor, &WifiSetupRecord_Dtor);
+    self->unk_580                = 0;
+    self->unk_584                = 0;
+    self->unk_588                = 0;
+    self->unk_8                  = 0;
+    self->unk_C                  = 0;
+    self->language               = 0;
+    self->field24                = 0;
+    self->accessCount            = 0;
+    M2C_FIELD(self, s16 *, 0x2C) = 0;
+    M2C_FIELD(self, s8 *, 0x2E)  = 0;
+    M2C_FIELD(self, s8 *, 0x2F)  = 0;
+    self->unk_30                 = 0;
+    self->unk_32                 = 0;
+    self->unk_33                 = 0;
+    self->unk_34                 = 0;
+    self->unk_36                 = 0;
+    self->unk_37                 = 0;
+    self->unk_38                 = 0;
+    self->unk_3A                 = 0;
+    self->unk_3B                 = 0;
+    self->unk_3C                 = 0;
+    self->unk_58C                = 0;
+    self->unk_58E                = 0;
+    self->unk_58F                = 0;
+    self->unk_590                = 0;
+    self->unk_592                = 0;
+    self->unk_593                = 0;
+    self->unk_57C                = 0;
+    return self;
 }

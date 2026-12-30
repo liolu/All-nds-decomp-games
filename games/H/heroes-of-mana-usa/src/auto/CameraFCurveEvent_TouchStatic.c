@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK CameraFCurveEvent_GetStaticClassSlot();                      /* extern */
+s32 CameraFCurveEvent_GetStaticClassSlot();
 
 void CameraFCurveEvent_TouchStatic(void) {
     CameraFCurveEvent_GetStaticClassSlot();

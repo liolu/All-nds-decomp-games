@@ -1,8 +1,9 @@
+#include "hwregs.h"
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-void TextureImage_ApplyTexParam(void *arg0) {
-    *(s32 *) 0x040004A8 = ((u32) M2C_FIELD(arg0, u32 *, 0x1C) >> 3) | (M2C_FIELD(arg0, s32 *, 0x24) << 0x1A) | 0x40000000 |
-                          (M2C_FIELD(arg0, s32 *, 0x28) << 0x14) | (M2C_FIELD(arg0, s32 *, 0x2C) << 0x17) |
-                          (M2C_FIELD(arg0, s32 *, 0x30) << 0x10) | (M2C_FIELD(arg0, s32 *, 0x34) << 0x12) |
-                          (M2C_FIELD(arg0, s32 *, 0x38) << 0x1D);
+void TextureImage_ApplyTexParam(TextureImage *self) {
+    *(s32 *) REG_TEXIMAGE_PARAM_ADDR = ((u32) ((u32) self->vramAddr) >> 3) | (self->unk_24 << 0x1A) | 0x40000000 |
+                                       (self->unk_28 << 0x14) | (self->unk_2C << 0x17) | (self->unk_30 << 0x10) |
+                                       (self->unk_34 << 0x12) | (self->unk_38 << 0x1D);
 }

@@ -1,14 +1,9 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
-typedef struct {
-    u32 flags;
-    s32 a;
-    s32 b;
-    s16 x;
-} Eff;
-Eff *StockAikyoEffect(s32 a, s32 b, s32 c, s32 d, s32 e);
-void StockAikyoEffectWithAttackID(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
-    Eff *p = StockAikyoEffect(a, b, c, d, e);
-    p->flags |= 0x04000000;
-    p->x = f;
+EffectRequest *StockAikyoEffect(s32 actionNo, s32 effectNo, s32 unitNo, s32 targetCount, s32 targets);
+void StockAikyoEffectWithAttackID(s32 actionNo, s32 effectNo, s32 unitNo, s32 targetCount, s32 targets, s32 attackId) {
+    EffectRequest *request = StockAikyoEffect(actionNo, effectNo, unitNo, targetCount, targets);
+    request->hasAttackId   = 1;
+    request->attackId      = attackId;
 }

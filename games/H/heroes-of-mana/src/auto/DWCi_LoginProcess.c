@@ -12,33 +12,33 @@ extern void gpProcess(int *);
 extern int DWCi_IsError(void);
 extern void DWCi_RemoteLoginProcess(void);
 extern void DWCi_StopLogin(int, int);
-extern St *data_ov123_020e18d4;
+extern St *stpLoginCnt;
 
 void DWCi_LoginProcess(void) {
     unsigned long long t;
-    if (data_ov123_020e18d4 == 0) {
+    if (stpLoginCnt == 0) {
         return;
     }
     if (DWCi_IsError() != 0) {
         return;
     }
-    switch (data_ov123_020e18d4->mode) {
+    switch (stpLoginCnt->mode) {
         case 1:
             DWCi_RemoteLoginProcess();
             return;
         case 2:
         case 3:
         case 4:
-            if (data_ov123_020e18d4->p0 != 0 && *data_ov123_020e18d4->p0 != 0) {
-                gpProcess(data_ov123_020e18d4->p0);
+            if (stpLoginCnt->p0 != 0 && *stpLoginCnt->p0 != 0) {
+                gpProcess(stpLoginCnt->p0);
             }
-            if (data_ov123_020e18d4->w30 == 0) {
+            if (stpLoginCnt->w30 == 0) {
                 return;
             }
-            t = OS_GetTick() - *(unsigned long long *) ((unsigned char *) data_ov123_020e18d4 + 0x34);
+            t = OS_GetTick() - *(unsigned long long *) ((unsigned char *) stpLoginCnt + 0x34);
             if ((t * 64) / 0x82EA > 0xEA60) {
                 DWCi_StopLogin(6, 0xFFFF1172);
-                data_ov123_020e18d4->w30 = 0;
+                stpLoginCnt->w30 = 0;
             }
             return;
         case 0:

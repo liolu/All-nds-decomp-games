@@ -1,80 +1,62 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-typedef struct {
-    u8 x;
-    u8 y;
-    u8 w;
-    u8 h;
-    u16 unk_4 : 12;
-    u16 dir : 4;
-    u16 unk_6;
-    u32 mask;
-} Box;
-
-typedef struct {
-    u8 pad[0x2d8];
-    u32 *masks;
-    u32 unk_2;
-    u16 *ids;
-} Map;
-
-extern Map *data_ov000_0204d468;
-
-s32 GetBoxSize(Box *b, s32 px, s32 py) {
-    u8 w;
+s32 GetBoxSize(PathNode *node, s32 px, s32 py) {
+    u8 width;
     u8 i;
-    u32 v0;
-    u8 h;
+    u32 cellUp;
+    u8 height;
     u8 j;
     u8 k;
     u8 x;
     u8 y;
-    u32 *q;
+    u32 *occupied;
     u32 mask;
     u8 m;
-    u32 v4;
-    u32 *p;
-    u32 key;
-    u32 v2;
-    u32 v6;
+    u32 cellDown;
+    u32 *visit;
+    u32 startCell;
+    u32 cellRight;
+    u32 cellLeft;
     u8 n;
 
-    x    = b->x;
-    y    = b->y;
-    w    = b->w;
-    h    = b->h;
-    key  = *(u32 *) ((u8 *) data_ov000_0204d468->ids + data_ov000_0204d468->ids[b->y * 40 + b->x]);
-    mask = b->mask;
-    k    = 0;
-    switch (b->dir) {
+    x         = node->x;
+    y         = node->y;
+    width     = node->width;
+    height    = node->height;
+    startCell = *(u32 *) ((u8 *) ((u16 *) gBattle->terrainGrid) + ((u16 *) gBattle->terrainGrid)[node->y * 40 + node->x]);
+    mask      = node->unk_8;
+    k         = 0;
+    switch (node->direction) {
         case 4:
             for (;;) {
                 if (y + k == 40) {
                     break;
                 }
-                q = &data_ov000_0204d468->masks[x + (y + k) * 40];
-                for (i = 0; i < w; i++, q++) {
-                    v4 = *(u32 *) ((u8 *) data_ov000_0204d468->ids + data_ov000_0204d468->ids[x + (y + k) * 40 + i]);
-                    if ((*q & mask) || v4 != key) {
+                occupied = &gBattle->moveGrid[x + (y + k) * 40];
+                for (i = 0; i < width; i++, occupied++) {
+                    cellDown = *(u32 *) ((u8 *) ((u16 *) gBattle->terrainGrid) +
+                                         ((u16 *) gBattle->terrainGrid)[x + (y + k) * 40 + i]);
+                    if ((*occupied & mask) || cellDown != startCell) {
                         break;
                     }
                 }
-                if (i != w) {
+                if (i != width) {
                     break;
                 }
-                p = data_ov000_0204d468->masks + ((y + k) * 40 + x);
-                i = 0;
-                if (i < w) {
-                    for (; i < w; i++) {
-                        *p |= mask;
-                        p++;
+                visit = gBattle->moveGrid + ((y + k) * 40 + x);
+                i     = 0;
+                if (i < width) {
+                    for (; i < width; i++) {
+                        *visit |= mask;
+                        visit++;
                     }
                 }
                 k++;
             }
-            b->h = k;
-            if (x <= px && px < x + w && y <= py && py < y + k) {
+            node->height = k;
+            if (x <= px && px < x + width && y <= py && py < y + k) {
                 return 1;
             }
             break;
@@ -83,27 +65,28 @@ s32 GetBoxSize(Box *b, s32 px, s32 py) {
                 if (y - k == -1) {
                     break;
                 }
-                p = &data_ov000_0204d468->masks[(y - k) * 40 + x];
-                for (i = 0; i < w; i++, p++) {
-                    v0 = *(u32 *) ((u8 *) data_ov000_0204d468->ids + data_ov000_0204d468->ids[x + (y - k) * 40 + i]);
-                    if ((*p & mask) || v0 != key) {
+                visit = &gBattle->moveGrid[(y - k) * 40 + x];
+                for (i = 0; i < width; i++, visit++) {
+                    cellUp = *(u32 *) ((u8 *) ((u16 *) gBattle->terrainGrid) +
+                                       ((u16 *) gBattle->terrainGrid)[x + (y - k) * 40 + i]);
+                    if ((*visit & mask) || cellUp != startCell) {
                         break;
                     }
                 }
-                if (i != w) {
+                if (i != width) {
                     break;
                 }
-                p = data_ov000_0204d468->masks + (x + (y - k) * 40);
-                j = 0;
-                if (j < w) {
-                    for (; j < w; j++, p++) {
-                        *p |= mask;
+                visit = gBattle->moveGrid + (x + (y - k) * 40);
+                j     = 0;
+                if (j < width) {
+                    for (; j < width; j++, visit++) {
+                        *visit |= mask;
                     }
                 }
                 k++;
             }
-            b->h = k;
-            if (x <= px && px < x + w && y - k + 1 <= py && py <= y) {
+            node->height = k;
+            if (x <= px && px < x + width && y - k + 1 <= py && py <= y) {
                 return 1;
             }
             break;
@@ -112,25 +95,26 @@ s32 GetBoxSize(Box *b, s32 px, s32 py) {
                 if (x + k == 40) {
                     break;
                 }
-                for (i = 0; i < h; i++) {
-                    if (mask & data_ov000_0204d468->masks[(y + i) * 40 + (x + k)]) {
+                for (i = 0; i < height; i++) {
+                    if (mask & gBattle->moveGrid[(y + i) * 40 + (x + k)]) {
                         break;
                     }
-                    v2 = *(u32 *) ((u8 *) data_ov000_0204d468->ids + data_ov000_0204d468->ids[(y + i) * 40 + (x + k)]);
-                    if (v2 != key) {
+                    cellRight = *(u32 *) ((u8 *) ((u16 *) gBattle->terrainGrid) +
+                                          ((u16 *) gBattle->terrainGrid)[(y + i) * 40 + (x + k)]);
+                    if (cellRight != startCell) {
                         break;
                     }
                 }
-                if (i != h) {
+                if (i != height) {
                     break;
                 }
-                for (n = 0; n < h; n++) {
-                    data_ov000_0204d468->masks[x + k + (y + n) * 40] |= mask;
+                for (n = 0; n < height; n++) {
+                    gBattle->moveGrid[x + k + (y + n) * 40] |= mask;
                 }
                 k++;
             }
-            b->w = k;
-            if (x <= px && px < x + k && y <= py && py < y + h) {
+            node->width = k;
+            if (x <= px && px < x + k && y <= py && py < y + height) {
                 return 1;
             }
             break;
@@ -139,25 +123,26 @@ s32 GetBoxSize(Box *b, s32 px, s32 py) {
                 if (x - k == -1) {
                     break;
                 }
-                for (j = 0; j < h; j++) {
-                    if (mask & data_ov000_0204d468->masks[(y + j) * 40 + (x - k)]) {
+                for (j = 0; j < height; j++) {
+                    if (mask & gBattle->moveGrid[(y + j) * 40 + (x - k)]) {
                         break;
                     }
-                    v6 = *(u32 *) ((u8 *) data_ov000_0204d468->ids + data_ov000_0204d468->ids[(y + j) * 40 + (x - k)]);
-                    if (v6 != key) {
+                    cellLeft = *(u32 *) ((u8 *) ((u16 *) gBattle->terrainGrid) +
+                                         ((u16 *) gBattle->terrainGrid)[(y + j) * 40 + (x - k)]);
+                    if (cellLeft != startCell) {
                         break;
                     }
                 }
-                if (j != h) {
+                if (j != height) {
                     break;
                 }
-                for (m = 0; m < h; m++) {
-                    data_ov000_0204d468->masks[(y + m) * 40 + (x - k)] |= mask;
+                for (m = 0; m < height; m++) {
+                    gBattle->moveGrid[(y + m) * 40 + (x - k)] |= mask;
                 }
                 k++;
             }
-            b->w = k;
-            if (x - k + 1 <= px && px <= x && y <= py && py < y + h) {
+            node->width = k;
+            if (x - k + 1 <= px && px <= x && y <= py && py < y + height) {
                 return 1;
             }
             break;

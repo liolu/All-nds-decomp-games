@@ -151,17 +151,17 @@ s32 WifiSetupSequencer_Step(O *o);
 }
 s32 WifiSetupSequencer_Step(O *o) {
     u32 r = 1;
-    u32 sp0[6];
+    u32 buffer[6];
     u32 *dst;
     u32 *src;
     s32 i, n;
-    u32 sel;
-    s32 c = o->cnt;
-    if (c <= 0) {
+    u32 command;
+    s32 count = o->cnt;
+    if (count <= 0) {
         return r;
     }
-    sel = *o->arr;
-    switch (sel) {
+    command = *o->arr;
+    switch (command) {
         case 0:
             r = ((V0 *) o->p4)->f2();
             break;
@@ -169,8 +169,8 @@ s32 WifiSetupSequencer_Step(O *o) {
             r = ((V0 *) o->p4)->f3();
             break;
         case 3:
-            WifiSetup_GetOwnerNickname(sp0);
-            r = ((V2 *) o->p8)->f2(sp0, (void *) ((V0 *) o->p10)->f10());
+            WifiSetup_GetOwnerNickname(buffer);
+            r = ((V2 *) o->p8)->f2(buffer, (void *) ((V0 *) o->p10)->f10());
             break;
         case 4:
             r = ((V0 *) o->p8)->f3();
@@ -311,7 +311,7 @@ s32 WifiSetupSequencer_Step(O *o) {
                     i++;
                 } while (i < n);
             }
-            o->cnt = o->cnt - 1;
+            o->cnt -= 1;
         }
     }
     switch (r) {

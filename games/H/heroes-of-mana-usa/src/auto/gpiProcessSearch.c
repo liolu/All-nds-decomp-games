@@ -134,7 +134,7 @@ void memset(void *, s32, s32);
 
 extern u8 data_ov123_020dae14[];
 extern char data_ov123_020dae44[];
-extern u8 data_ov123_020dae50[];
+extern u8 kGpSearchTag[];
 extern u8 data_ov123_020dae54[];
 extern char data_ov123_020dae80[];
 extern char data_ov123_020dae8c[];
@@ -159,38 +159,38 @@ extern char data_ov123_020daf50[];
 extern char data_ov123_020daf58[];
 extern char data_ov123_020daf64[];
 extern char data_ov123_020daf74[];
-extern char data_ov123_020daf84[];
+extern char kGpZero2[];
 extern char data_ov123_020daf88[];
-extern char data_ov123_020daf94[];
+extern char kGpKeyFinal3[];
 extern u8 data_ov123_020daf9c[];
-extern char data_ov123_020dafc8[];
-extern char data_ov123_020dafd0[];
-extern char data_ov123_020dafd8[];
-extern char data_ov123_020dafdc[];
-extern char data_ov123_020dafe4[];
-extern char data_ov123_020daff0[];
-extern char data_ov123_020daffc[];
-extern char data_ov123_020db008[];
+extern char kGpBsrdone[];
+extern char kGpMore[];
+extern char kGpBsr[];
+extern char kGpNick[];
+extern char kGpUniquenick[];
+extern char kGpFirstname[];
+extern char kGpLastname[];
+extern char kGpEmail[];
 extern u8 data_ov123_020db010[];
-extern char data_ov123_020db038[];
-extern char data_ov123_020db03c[];
-extern char data_ov123_020db040[];
-extern char data_ov123_020db048[];
-extern char data_ov123_020db050[];
-extern char data_ov123_020db054[];
-extern char data_ov123_020db05c[];
-extern char data_ov123_020db068[];
-extern char data_ov123_020db06c[];
-extern char data_ov123_020db074[];
-extern char data_ov123_020db078[];
-extern char data_ov123_020db080[];
-extern char data_ov123_020db088[];
-extern char data_ov123_020db08c[];
-extern char data_ov123_020db094[];
-extern char data_ov123_020db09c[];
-extern char data_ov123_020db0a0[];
+extern char kGpVr[];
+extern char kGpNr[];
+extern char kGpNdone[];
+extern char kGpPsrdone[];
+extern char kGpPsr[];
+extern char kGpStatus[];
+extern char kGpStatuscode[];
+extern char kGpCur[];
+extern char kGpKeyPid3[];
+extern char kGpNur[];
+extern char kGpOthers[];
+extern char kGpOdone[];
+extern char kGpO[];
+extern char kGpFirst[];
+extern char kGpLast[];
+extern char kGpUs[];
+extern char kGpUsdone[];
 extern char data_ov123_020db0a8[];
-extern char data_ov123_020e0d98[];
+extern char sNatNegGameName[];
 
 s32 gpiProcessSearch(Ctx **a0, Req *a1) {
     char key[0x200];
@@ -223,7 +223,7 @@ s32 gpiProcessSearch(Ctx **a0, Req *a1) {
         again = 0;
     }
     do {
-        r = gpiSendFromBuffer(a0, job->f4, job->out, &bufA0, 1, data_ov123_020dae50);
+        r = gpiSendFromBuffer(a0, job->f4, job->out, &bufA0, 1, kGpSearchTag);
         if (r != 0) {
             return r;
         }
@@ -335,15 +335,15 @@ s32 gpiProcessSearch(Ctx **a0, Req *a1) {
                     gpiAppendStringToBuffer(a0, job->out, data_ov123_020daea4);
                     gpiAppendIntToBuffer(a0, job->out, ctx->f470);
                 } else {
-                    __msl_assertion_failed(data_ov123_020daf84, data_ov123_020dae44, 0, 0x275);
+                    __msl_assertion_failed(kGpZero2, data_ov123_020dae44, 0, 0x275);
                 }
                 gpiAppendStringToBuffer(a0, job->out, data_ov123_020daf88);
-                gpiAppendStringToBuffer(a0, job->out, data_ov123_020e0d98);
-                gpiAppendStringToBuffer(a0, job->out, data_ov123_020daf94);
+                gpiAppendStringToBuffer(a0, job->out, sNatNegGameName);
+                gpiAppendStringToBuffer(a0, job->out, kGpKeyFinal3);
                 a1->state = 4;
             }
         } else if (a1->state == 4) {
-            r = gpiRecvToBuffer(a0, job->f4, &job->f8, &out9c, &bufA0, data_ov123_020dae50);
+            r = gpiRecvToBuffer(a0, job->f4, &job->f8, &out9c, &bufA0, kGpSearchTag);
             if (r != 0) {
                 if (r != 3) {
                     return r;
@@ -352,7 +352,7 @@ s32 gpiProcessSearch(Ctx **a0, Req *a1) {
                 gpiCallErrorCallback(a0, 3, 0);
                 return 3;
             }
-            if (strstr(job->f8, data_ov123_020daf94) != NULL) {
+            if (strstr(job->f8, kGpKeyFinal3) != NULL) {
                 pos       = 0;
                 a1->state = 5;
                 if (gpiCheckForError(a0, job->f8, 1) != 0) {
@@ -377,16 +377,16 @@ s32 gpiProcessSearch(Ctx **a0, Req *a1) {
                         if (r != 0) {
                             return r;
                         }
-                        if (strcmp(key, data_ov123_020dafc8) == 0) {
+                        if (strcmp(key, kGpBsrdone) == 0) {
                             r = gpiReadKeyAndValue(a0, job->f8, &pos, key, val);
                             if (r != 0) {
                                 return r;
                             }
-                            if (strcmp(key, data_ov123_020dafd0) == 0 && strcmp(val, data_ov123_020daf84) != 0) {
+                            if (strcmp(key, kGpMore) == 0 && strcmp(val, kGpZero2) != 0) {
                                 rec.type = 0x600;
                             }
                             done = 1;
-                        } else if (strcmp(key, data_ov123_020dafd8) == 0) {
+                        } else if (strcmp(key, kGpBsr) == 0) {
                             {
                                 items = rec.items = DWCi_GsRealloc(rec.items, ++rec.count * 0xac);
                                 if (items == NULL) {
@@ -405,17 +405,17 @@ s32 gpiProcessSearch(Ctx **a0, Req *a1) {
                                 if (r != 0) {
                                     return r;
                                 }
-                                if (strcmp(key, data_ov123_020dafdc) == 0) {
+                                if (strcmp(key, kGpNick) == 0) {
                                     strzcpy(item->s4, val, 0x1f);
-                                } else if (strcmp(key, data_ov123_020dafe4) == 0) {
+                                } else if (strcmp(key, kGpUniquenick) == 0) {
                                     strzcpy(item->s23, val, 0x15);
-                                } else if (strcmp(key, data_ov123_020daff0) == 0) {
+                                } else if (strcmp(key, kGpFirstname) == 0) {
                                     strzcpy(item->s38, val, 0x1f);
-                                } else if (strcmp(key, data_ov123_020daffc) == 0) {
+                                } else if (strcmp(key, kGpLastname) == 0) {
                                     strzcpy(item->s57, val, 0x1f);
-                                } else if (strcmp(key, data_ov123_020db008) == 0) {
+                                } else if (strcmp(key, kGpEmail) == 0) {
                                     strzcpy(item->s76, val, 0x33);
-                                } else if (strcmp(key, data_ov123_020dafd8) == 0 || strcmp(key, data_ov123_020dafc8) == 0) {
+                                } else if (strcmp(key, kGpBsr) == 0 || strcmp(key, kGpBsrdone) == 0) {
                                     inner = 1;
                                     pos   = save;
                                 }
@@ -449,7 +449,7 @@ s32 gpiProcessSearch(Ctx **a0, Req *a1) {
                         if (r != 0) {
                             return r;
                         }
-                        if (strcmp(key, data_ov123_020db038) != 0) {
+                        if (strcmp(key, kGpVr) != 0) {
                             gpiSetError(a0, 1, data_ov123_020db010);
                             gpiCallErrorCallback(a0, 3, 1);
                             return 3;
@@ -491,7 +491,7 @@ s32 gpiProcessSearch(Ctx **a0, Req *a1) {
                         if (r != 0) {
                             return r;
                         }
-                        if (strcmp(key, data_ov123_020db03c) != 0) {
+                        if (strcmp(key, kGpNr) != 0) {
                             gpiSetError(a0, 1, data_ov123_020db010);
                             gpiCallErrorCallback(a0, 3, 1);
                             return 3;
@@ -502,7 +502,7 @@ s32 gpiProcessSearch(Ctx **a0, Req *a1) {
                             if (r != 0) {
                                 return r;
                             }
-                            if (strcmp(key, data_ov123_020dafdc) == 0) {
+                            if (strcmp(key, kGpNick) == 0) {
                                 t = DWCi_GsRealloc(p->a, (p->count + 1) << 2);
                                 if (t == NULL) {
                                     gpiSetErrorString(a0, data_ov123_020dae14);
@@ -517,7 +517,7 @@ s32 gpiProcessSearch(Ctx **a0, Req *a1) {
                                 p->a[p->count] = t;
                                 strzcpy(p->a[p->count], val, 0x1f);
                                 p->count++;
-                            } else if (strcmp(key, data_ov123_020dafe4) == 0) {
+                            } else if (strcmp(key, kGpUniquenick) == 0) {
                                 if (p->count > 0) {
                                     t = DWCi_GsRealloc(p->b, p->count << 2);
                                     if (t == NULL) {
@@ -533,7 +533,7 @@ s32 gpiProcessSearch(Ctx **a0, Req *a1) {
                                     p->b[(u32) (p->count - 1)] = t;
                                     strzcpy(p->b[(u32) (p->count - 1)], val, 0x15);
                                 }
-                            } else if (strcmp(key, data_ov123_020db040) == 0) {
+                            } else if (strcmp(key, kGpNdone) == 0) {
                                 done = 1;
                             } else {
                                 gpiSetError(a0, 1, data_ov123_020db010);
@@ -570,9 +570,9 @@ s32 gpiProcessSearch(Ctx **a0, Req *a1) {
                             if (r != 0) {
                                 return r;
                             }
-                            if (strcmp(key, data_ov123_020db048) == 0) {
+                            if (strcmp(key, kGpPsrdone) == 0) {
                                 done = 1;
-                            } else if (strcmp(key, data_ov123_020db050) == 0) {
+                            } else if (strcmp(key, kGpPsr) == 0) {
                                 q->count++;
                                 q->ents = DWCi_GsRealloc(q->ents, q->count * 0x128);
                                 ents    = q->ents;
@@ -592,15 +592,14 @@ s32 gpiProcessSearch(Ctx **a0, Req *a1) {
                                     if (r != 0) {
                                         return r;
                                     }
-                                    if (strcmp(key, data_ov123_020db054) == 0) {
+                                    if (strcmp(key, kGpStatus) == 0) {
                                         strzcpy(e->s28, val, 0x100);
-                                    } else if (strcmp(key, data_ov123_020dafdc) == 0) {
+                                    } else if (strcmp(key, kGpNick) == 0) {
                                         strzcpy(e->s4, val, 0x1f);
                                     }
-                                    if (strcmp(key, data_ov123_020db05c) == 0) {
+                                    if (strcmp(key, kGpStatuscode) == 0) {
                                         e->f24 = atol(val);
-                                    } else if (strcmp(key, data_ov123_020db050) == 0 ||
-                                               strcmp(key, data_ov123_020db048) == 0) {
+                                    } else if (strcmp(key, kGpPsr) == 0 || strcmp(key, kGpPsrdone) == 0) {
                                         pos   = save;
                                         inner = 1;
                                     }
@@ -627,7 +626,7 @@ s32 gpiProcessSearch(Ctx **a0, Req *a1) {
                         if (r != 0) {
                             return r;
                         }
-                        if (strcmp(key, data_ov123_020db068) != 0) {
+                        if (strcmp(key, kGpCur) != 0) {
                             gpiSetError(a0, 1, data_ov123_020db010);
                             gpiCallErrorCallback(a0, 3, 1);
                             return 3;
@@ -637,7 +636,7 @@ s32 gpiProcessSearch(Ctx **a0, Req *a1) {
                             ctx->f418 = a;
                             b         = 0;
                         } else {
-                            if (gpiValueForKey(job->f8, data_ov123_020db06c, val, 0x200) == 0) {
+                            if (gpiValueForKey(job->f8, kGpKeyPid3, val, 0x200) == 0) {
                                 gpiSetError(a0, 1, data_ov123_020db010);
                                 gpiCallErrorCallback(a0, 3, 1);
                                 return 3;
@@ -667,7 +666,7 @@ s32 gpiProcessSearch(Ctx **a0, Req *a1) {
                         if (r != 0) {
                             return r;
                         }
-                        if (strcmp(key, data_ov123_020db074) != 0) {
+                        if (strcmp(key, kGpNur) != 0) {
                             gpiSetError(a0, 1, data_ov123_020db010);
                             gpiCallErrorCallback(a0, 3, 1);
                             return 3;
@@ -676,7 +675,7 @@ s32 gpiProcessSearch(Ctx **a0, Req *a1) {
                         if (a != 0) {
                             ctx->f418 = a;
                         }
-                        if (gpiValueForKey(job->f8, data_ov123_020db06c, val, 0x200) == 0) {
+                        if (gpiValueForKey(job->f8, kGpKeyPid3, val, 0x200) == 0) {
                             if (a == 0) {
                                 gpiSetError(a0, 1, data_ov123_020db010);
                                 gpiCallErrorCallback(a0, 3, 1);
@@ -719,7 +718,7 @@ s32 gpiProcessSearch(Ctx **a0, Req *a1) {
                         if (r != 0) {
                             return r;
                         }
-                        if (strcmp(key, data_ov123_020db078) != 0) {
+                        if (strcmp(key, kGpOthers) != 0) {
                             gpiSetError(a0, 1, data_ov123_020db010);
                             gpiCallErrorCallback(a0, 3, 1);
                             return 3;
@@ -730,9 +729,9 @@ s32 gpiProcessSearch(Ctx **a0, Req *a1) {
                             if (r != 0) {
                                 return r;
                             }
-                            if (strcmp(key, data_ov123_020db080) == 0) {
+                            if (strcmp(key, kGpOdone) == 0) {
                                 done = 1;
-                            } else if (strcmp(key, data_ov123_020db088) == 0) {
+                            } else if (strcmp(key, kGpO) == 0) {
                                 items = DWCi_GsRealloc(p->items, (p->count + 1) * 0xac);
                                 if (items == NULL) {
                                     gpiSetErrorString(a0, data_ov123_020dae14);
@@ -752,18 +751,17 @@ s32 gpiProcessSearch(Ctx **a0, Req *a1) {
                                     if (r != 0) {
                                         return r;
                                     }
-                                    if (strcmp(key, data_ov123_020dafdc) == 0) {
+                                    if (strcmp(key, kGpNick) == 0) {
                                         strzcpy(item->s4, val, 0x1f);
-                                    } else if (strcmp(key, data_ov123_020dafe4) == 0) {
+                                    } else if (strcmp(key, kGpUniquenick) == 0) {
                                         strzcpy(item->s23, val, 0x15);
-                                    } else if (strcmp(key, data_ov123_020db08c) == 0) {
+                                    } else if (strcmp(key, kGpFirst) == 0) {
                                         strzcpy(item->s38, val, 0x1f);
-                                    } else if (strcmp(key, data_ov123_020db094) == 0) {
+                                    } else if (strcmp(key, kGpLast) == 0) {
                                         strzcpy(item->s57, val, 0x1f);
-                                    } else if (strcmp(key, data_ov123_020db008) == 0) {
+                                    } else if (strcmp(key, kGpEmail) == 0) {
                                         strzcpy(item->s76, val, 0x33);
-                                    } else if (strcmp(key, data_ov123_020db088) == 0 ||
-                                               strcmp(key, data_ov123_020db080) == 0) {
+                                    } else if (strcmp(key, kGpO) == 0 || strcmp(key, kGpOdone) == 0) {
                                         inner = 1;
                                         pos   = save;
                                     }
@@ -798,7 +796,7 @@ s32 gpiProcessSearch(Ctx **a0, Req *a1) {
                         if (r != 0) {
                             return r;
                         }
-                        if (strcmp(key, data_ov123_020db09c) != 0) {
+                        if (strcmp(key, kGpUs) != 0) {
                             gpiSetError(a0, 1, data_ov123_020db010);
                             gpiCallErrorCallback(a0, 3, 1);
                             return 3;
@@ -815,7 +813,7 @@ s32 gpiProcessSearch(Ctx **a0, Req *a1) {
                             if (r != 0) {
                                 return r;
                             }
-                            if (strcmp(key, data_ov123_020dafdc) == 0) {
+                            if (strcmp(key, kGpNick) == 0) {
                                 p->a[i] = DWCi_GsMalloc(0x15);
                                 if (p->a[i] == NULL) {
                                     gpiSetErrorString(a0, data_ov123_020dae14);
@@ -823,7 +821,7 @@ s32 gpiProcessSearch(Ctx **a0, Req *a1) {
                                 }
                                 strzcpy(p->a[i], val, 0x15);
                                 i++;
-                            } else if (strcmp(key, data_ov123_020db0a0) == 0) {
+                            } else if (strcmp(key, kGpUsdone) == 0) {
                                 if (i != p->count) {
                                     __msl_assertion_failed(data_ov123_020db0a8, data_ov123_020dae44, 0, 0x515);
                                 }
@@ -841,7 +839,7 @@ s32 gpiProcessSearch(Ctx **a0, Req *a1) {
                         }
                     }
                 } else {
-                    __msl_assertion_failed(data_ov123_020daf84, data_ov123_020dae44, 0, 0x52a);
+                    __msl_assertion_failed(kGpZero2, data_ov123_020dae44, 0, 0x52a);
                 }
                 job->f140 = 1;
                 again     = 0;

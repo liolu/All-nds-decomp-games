@@ -1,8 +1,10 @@
+#include "game_state.h"
 #include "m2c.h"
+#include "ov122_state.h"
 typedef struct {
-    u32 lo : 16;
-    u32 hi : 16;
-} H;
+    u32 rewardTitleId : 16;
+    u32 mapId : 16;
+} OnlineRewardWord;
 extern s32 WifiSetupSystem_IsOwnerBirthday(void);
 extern s32 WifiSetup_ReturnConstant21(void);
 extern void Wifi_FadeOutForScreenChange(s32);
@@ -13,39 +15,24 @@ extern void Wifi_HandleNetworkError(s32);
 extern s32 Wifi_UpdateMenuInput(void);
 typedef struct {
     u8 pad[0xc];
-    H h;
-} W;
-extern W data_ov122_020606c0;
-extern u8 *data_02038538;
-typedef struct {
-    u8 pad[0xc];
-    s32 v;
-} X;
-extern X data_ov122_020623b0;
-typedef struct {
-    u32 a : 8;
-    u32 f : 2;
-    u32 b : 22;
-} Y;
-typedef struct {
-    u8 pad[0xde0];
-    Y y;
-} Z;
-extern Z data_ov122_02061504;
-extern H data_ov122_020606cc;
+    OnlineRewardWord reward;
+} OnlineDataView;
+extern OnlineDataView sWifiOnlineData;
+extern WifiWork sWifiWork;
+extern OnlineRewardWord sWifiOnlineRewardWord;
 
 s32 Wifi_StepUnlockBonusMap(void) {
-    u32 k;
-    u32 hi;
+    u32 mapIndex;
+    u32 mapId;
     if (WifiSetupSystem_IsOwnerBirthday() != 0) {
-        data_ov122_020606c0.h.hi = WifiSetup_ReturnConstant21() + 0x32;
-        hi                       = data_ov122_020606c0.h.hi;
-        if (hi >= 0x32 && hi <= 0x5c) {
-            k = hi - 0x32;
-            if ((*(u32 *) (*(u8 **) (data_02038538 + 0x2c) + (k >> 5) * 4 + 0x1000 + 0x90) >> (k & 0x1f) & 1) == 0) {
+        sWifiOnlineData.reward.mapId = WifiSetup_ReturnConstant21() + 0x32;
+        mapId                        = sWifiOnlineData.reward.mapId;
+        if (mapId >= 0x32 && mapId <= 0x5c) {
+            mapIndex = mapId - 0x32;
+            if ((gGameData->save->freeBattleBits[mapIndex >> 5] >> (mapIndex & 0x1f) & 1) == 0) {
                 Wifi_FadeOutForScreenChange(0x80000000);
-                data_ov122_020623b0.v   = 1;
-                data_ov122_02061504.y.f = 1;
+                sWifiSession.flag   = 1;
+                sWifiWork.unk_DE0_8 = 1;
                 Wifi_ChangeScreenAfterFadeOut(0x100, 0x80000000);
                 Sound_PlaySe(0x86);
                 for (;;) {
@@ -57,10 +44,10 @@ s32 Wifi_StepUnlockBonusMap(void) {
                         break;
                     }
                 }
-                data_ov122_020606cc.hi = data_ov122_020606cc.hi - 0x32;
-                k                      = data_ov122_020606c0.h.hi;
-                if (k < 0x32) {
-                    *(u32 *) (*(u8 **) (data_02038538 + 0x2c) + 0x1090 + (k >> 5) * 4) |= 1 << (k & 0x1f);
+                sWifiOnlineRewardWord.mapId -= 0x32;
+                mapIndex = sWifiOnlineData.reward.mapId;
+                if (mapIndex < 0x32) {
+                    gGameData->save->freeBattleBits[mapIndex >> 5] |= 1 << (mapIndex & 0x1f);
                 }
             }
         }

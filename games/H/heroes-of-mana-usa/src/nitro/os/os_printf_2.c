@@ -1,20 +1,20 @@
 #include "m2c.h"
 
-void string_fill_char(void *arg0, s8 arg1, s32 arg2) {
-    u32 var_ip;
-    u32 var_lr;
+void string_fill_char(void *stream, s8 c, s32 count) {
+    u32 i;
+    u32 len;
 
-    if (arg2 <= 0) {
+    if (count <= 0) {
         return;
     }
-    var_lr = M2C_FIELD(arg0, u32 *, 0);
-    var_ip = 0;
-    if (var_lr > (u32) arg2) {
-        var_lr = (u32) arg2;
+    len = M2C_FIELD(stream, u32 *, 0);
+    i   = 0;
+    if (len > (u32) count) {
+        len = count;
     }
-    for (; var_ip < var_lr; var_ip += 1) {
-        *(s8 *) (M2C_FIELD(arg0, s32 *, 4) + var_ip) = arg1;
+    for (; i < len; i += 1) {
+        *(s8 *) (M2C_FIELD(stream, s32 *, 4) + i) = c;
     }
-    M2C_FIELD(arg0, u32 *, 0) = (u32) (M2C_FIELD(arg0, u32 *, 0) - var_lr);
-    M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) + arg2);
+    M2C_FIELD(stream, u32 *, 0) -= len;
+    M2C_FIELD(stream, s32 *, 4) += count;
 }

@@ -1,4 +1,5 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
 typedef struct {
@@ -10,11 +11,6 @@ typedef struct {
     u16 x;
     u16 y;
 } WmCb;
-typedef struct {
-    u8 pad[0x3c];
-    void (*cb)(u16, s32, u16);
-} WhWork;
-extern WhWork data_ov003_020b6440;
 void WH_SetError(u16);
 
 void WH_PortReceiveCallback(WmCb *arg) {
@@ -22,7 +18,7 @@ void WH_PortReceiveCallback(WmCb *arg) {
     if (arg->state != 0) {
         WH_SetError(arg->state);
     } else {
-        cb = data_ov003_020b6440.cb;
+        cb = gWhWork.receiverFunc;
         if (cb != 0) {
             if (arg->type == 0x15) {
                 cb(arg->y, arg->w, arg->x);

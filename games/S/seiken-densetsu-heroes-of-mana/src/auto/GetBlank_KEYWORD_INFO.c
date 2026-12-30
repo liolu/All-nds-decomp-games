@@ -1,16 +1,16 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
-typedef struct {
+typedef struct KeywordInfo {
     u16 used : 1;
     u16 rest : 15;
-} K;
-extern u8 *data_02038538;
-K *GetBlank_KEYWORD_INFO(void) {
+} KeywordInfo;
+KeywordInfo *GetBlank_KEYWORD_INFO(void) {
     s32 i;
-    K *k = (K *) (*(u8 **) (data_02038538 + 0x2C) + 0xA00);
-    for (i = 0; i < 100; i++, k++) {
-        if (k->used == 0) {
-            return k;
+    KeywordInfo *info = (KeywordInfo *) ((u8 *) gGameData->save + 0xA00);
+    for (i = 0; i < 100; i++, info++) {
+        if (info->used == 0) {
+            return info;
         }
     }
     return 0;

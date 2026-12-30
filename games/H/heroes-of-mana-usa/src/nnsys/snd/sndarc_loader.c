@@ -1,10 +1,10 @@
 #include "m2c.h"
 
-M2C_UNK DisposeCallback(M2C_UNK, M2C_UNK, M2C_UNK);
+s32 DisposeCallback(s32, s32, s32);
 
-M2C_UNK SND_DestroyWaveArc(M2C_UNK);
+s32 SND_DestroyWaveArc(s32);
 
-void WaveArcTableDisposeCallback(M2C_UNK arg0, s32 arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    DisposeCallback(arg0, arg2, arg3);
-    SND_DestroyWaveArc(arg0);
+void WaveArcTableDisposeCallback(s32 data, s32 size, s32 arc, s32 fileId) {
+    DisposeCallback(data, arc, fileId);
+    SND_DestroyWaveArc(data);
 }

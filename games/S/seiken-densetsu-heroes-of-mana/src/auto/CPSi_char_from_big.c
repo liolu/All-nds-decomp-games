@@ -7,7 +7,7 @@ void CPSi_char_from_big(u8 *dst, u16 *src, s32 n) {
     s32 off;
 
     off = n - 1;
-    dst = dst + off;
+    dst += off;
     if (n > 1) {
         do {
             v = *src;

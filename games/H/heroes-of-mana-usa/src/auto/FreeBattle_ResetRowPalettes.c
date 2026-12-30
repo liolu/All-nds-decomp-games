@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK FreeBattle_SetRowPalette(s32, s32, s32, s32);    /* extern */
+s32 FreeBattle_SetRowPalette(s32, s32, s32, s32);
 extern s32 data_ov120_020f343c[];
 
 void FreeBattle_ResetRowPalettes(void) {

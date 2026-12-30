@@ -12,7 +12,7 @@ void ProcessConnectPacket(s32, void *, s32);
 s32 CheckMagic(void);
 s32 FindNegotiatorForCookie(u32);
 
-void NNProcessData(u8 *p, s32 len, s32 arg2) {
+void NNProcessData(u8 *p, s32 len, s32 fromAddr) {
     T20 a;
     T21 b;
     u32 w;
@@ -35,10 +35,10 @@ void NNProcessData(u8 *p, s32 len, s32 arg2) {
             return;
         }
         if (t == 5) {
-            ProcessConnectPacket(r, &a, arg2);
+            ProcessConnectPacket(r, &a, fromAddr);
             return;
         }
-        ProcessPingPacket(r, &a, arg2);
+        ProcessPingPacket(r, &a, fromAddr);
         return;
     }
     if (len < 0x15) {
@@ -51,5 +51,5 @@ void NNProcessData(u8 *p, s32 len, s32 arg2) {
     if (r == 0) {
         return;
     }
-    ProcessInitPacket(r, &b, arg2);
+    ProcessInitPacket(r, &b, fromAddr);
 }

@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK PivotMotionEventData_GetStaticClassSlot();                      /* extern */
+s32 PivotMotionEventData_GetStaticClassSlot();
 
 void PivotMotionEventData_TouchStatic(void) {
     PivotMotionEventData_GetStaticClassSlot();

@@ -1,80 +1,65 @@
+#include "game_state.h"
 #include "m2c.h"
+#include "ov112_state.h"
 
-typedef struct {
-    u32 f0 : 1;
-    u32 p : 7;
-    u32 id : 8;
-    u32 rest : 16;
-} W;
-
-typedef struct {
-    W w[0x351];
-    u32 cur;
-    u32 pad;
-    s32 z;
-} TblA;
-
-typedef struct {
-    u32 a : 2;
-    u32 idx : 9;
-    u32 b : 21;
-} Rec;
-
-typedef struct {
-    u32 a : 1;
-    u32 idx : 9;
-    u32 b : 22;
-    u8 pad[0x1c];
-} Rec2;
-
-typedef struct {
-    u8 pad[4];
-    u8 *r;
-    u8 pad2[0x1c];
-    u8 *t;
-} Game;
-
-typedef struct {
-    u8 pad[0x80];
-    u16 sel;
-} Sel;
-
-typedef struct {
-    u8 pad[0x488];
+typedef struct SkillRow {
+    u32 isNew : 1;
+    u32 unk_0_1 : 7;
+    u32 skillIndex : 8;
+    u32 id : 16;
+} SkillRow;
+typedef struct SkillList {
+    SkillRow rows[0x351];
+    u32 openSkillId;
+    u32 unk_D48;
+    s32 openSkillTypeId;
+} SkillList;
+typedef struct UnitStatusHead {
+    u32 unk_0_0 : 2;
+    u32 unitId : 9;
+    u32 unk_0_11 : 21;
+} UnitStatusHead;
+typedef struct UnitTypeEntry {
+    u32 unk_0 : 1;
+    u32 heroType : 9;
+    u32 unk_0_10 : 22;
+    u8 unk_4[0x1c];
+} UnitTypeEntry;
+typedef struct SallyFlagsView {
+    u8 unk_0[0x488];
     u32 flags;
-} Fl;
+} SallyFlagsView;
 
-extern Game *data_0203673c;
-extern u8 *data_ov112_020ec580;
-extern Fl data_ov112_020ec588;
-extern Sel data_ov112_020ec988;
-extern TblA data_ov112_020eca1c;
-extern W data_ov112_020ed22c[];
+extern u8 *sSallySkillNewMarks;
+extern SallyFlagsView sSallyWork;
+extern SallySelection sSallySelection;
+extern SkillList sSallyList;
+extern SkillRow sSallySkillRows[];
 s32 Sally_MapHeroType60To1(u32);
 
-void Sally_ToggleSkillInfo(s32 n) {
+void Sally_ToggleSkillInfo(s32 row) {
     s32 i;
-    W *p;
-    Rec2 *base;
-    u32 k;
-    if (data_ov112_020eca1c.cur == data_ov112_020eca1c.w[n].id) {
-        data_ov112_020eca1c.cur = 0;
+    SkillRow *skillRow;
+    UnitTypeEntry *types;
+    u32 unitId;
+    if (sSallyList.openSkillId == sSallyList.rows[row].skillIndex) {
+        sSallyList.openSkillId = 0;
     } else {
-        data_ov112_020eca1c.cur = data_ov112_020eca1c.w[n].id;
-        data_ov112_020eca1c.z   = 0;
+        sSallyList.openSkillId     = sSallyList.rows[row].skillIndex;
+        sSallyList.openSkillTypeId = 0;
     }
-    data_ov112_020eca1c.w[n].f0 = 0;
-    i                           = 0;
-    p                           = data_ov112_020ed22c;
-    base                        = (Rec2 *) (data_0203673c->r + 8);
-    k                           = ((Rec *) (data_0203673c->t + data_ov112_020ec988.sel * 0x34))->idx;
+    sSallyList.rows[row].isNew = 0;
+    i                          = 0;
+    skillRow                   = sSallySkillRows;
+    types                      = (UnitTypeEntry *) (((u8 *) gGameData->unitParams) + 8);
+    unitId = ((UnitStatusHead *) (((u8 *) gGameData->units) + sSallySelection.selectedUnit * 0x34))->unitId;
     do {
-        if (p->id == data_ov112_020eca1c.w[n].id) {
-            p->f0                                                                                   = 0;
-            *(u8 *) (i + (Sally_MapHeroType60To1(base[k].idx) * 0x108 + (s32) data_ov112_020ec580)) = 0;
+        if (skillRow->skillIndex == sSallyList.rows[row].skillIndex) {
+            skillRow->isNew                                                                                    = 0;
+            *(u8 *) (i + (Sally_MapHeroType60To1(types[unitId].heroType) * 0x108 + (s32) sSallySkillNewMarks)) = 0;
         }
         i++;
-        p++;
+        skillRow++;
     } while (i < 0x102);
-    data_ov112_020ec588.flags |= 6;
+    sSallyWork.flags |= 6;
 }

@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-M2C_UNK gti2CloseConnection(M2C_UNK, M2C_UNK);      /* extern */
+s32 gti2CloseConnection(s32, s32);
 
-void gt2CloseConnectionHard(M2C_UNK arg0) {
-    gti2CloseConnection(arg0, 1);
+void gt2CloseConnectionHard(s32 connection) {
+    gti2CloseConnection(connection, 1);
 }

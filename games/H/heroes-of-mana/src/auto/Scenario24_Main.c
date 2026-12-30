@@ -1,3 +1,4 @@
+#include "game_state.h"
 #include "m2c.h"
 
 void ReleaseRetryData(void);
@@ -53,44 +54,11 @@ void Routine_ScreenRGB_rgb(s32, s32, s32, s32);
 void Routine_ScreenRGB_alpha(s32, s32, s32);
 void WaitSyncUnit(s32);
 typedef struct {
-    u8 pad0[0x14];
-    u32 g0 : 8;
-    u32 side : 4;
-    u32 g12 : 20;
-    u8 pad18[0x22];
-    u16 h3a;
-    u8 pad3c[8];
-    s32 w44;
-    s32 w48;
-    s32 w4c;
-    s32 w50;
-    u8 pad54[0x14];
-    s32 w68;
-    u8 pad6c[0x20];
-    s32 w8c;
-    s32 w90;
-    s32 w94;
-    s32 w98;
-    s32 w9c;
-    u8 pada0[0x30];
-    u32 f0 : 5;
-    u32 f5 : 1;
-    u32 f6 : 7;
-    u32 f13 : 4;
-    u32 f17 : 15;
-    u32 step : 16;
-    u32 stepHi : 16;
-    u8 padD8[0x688];
-    u32 b0 : 1;
-    u32 brest : 31;
-} SceneWork;
-extern SceneWork *data_ov000_02051548;
-typedef struct {
     s32 w[10];
-} W10;
+} MemberPosList;
 typedef struct {
     s32 w[11];
-} W11;
+} PictureList;
 void Routine_WorldMap2(s32);
 void SetTitleNameNo(s32);
 void TG_eventTitle(s32);
@@ -114,21 +82,21 @@ void Scenario24_BossBeginCharge(void);
 void Scenario24_BossReleaseSkill(void);
 void Scenario24_FlashAndShake(void);
 void Scenario24_UnlockMemoEntries(void);
-extern W10 data_ov029_020d1e7c;
-extern W11 data_ov029_020d1ea4;
+extern MemberPosList gScenario24MemberPosTable;
+extern PictureList gScenario24PictureTable;
 
 void Scenario24_Main(void) {
-    W10 C;
-    W11 E;
-    W10 A1;
-    W11 A2;
+    MemberPosList posCopy;
+    PictureList pictureCopy;
+    MemberPosList memberPos;
+    PictureList pictures;
     s32 i;
     s32 j;
 
-    A1 = data_ov029_020d1e7c;
-    A2 = data_ov029_020d1ea4;
+    memberPos = gScenario24MemberPosTable;
+    pictures  = gScenario24PictureTable;
     for (;;) {
-        switch (data_ov000_02051548->step) {
+        switch (gBattle->step) {
             default:
                 ReleaseRetryData();
                 InitializeOtherKuniAndUnit();
@@ -256,11 +224,11 @@ void Scenario24_Main(void) {
                 MTG_SaveParaReset();
                 ObjSet(0x2C, 0x1B, 0, 0);
                 ObjSet_allclear();
-                data_ov000_02051548->w94 = Scenario24_GetLevelParam94();
-                data_ov000_02051548->w98 = Scenario24_GetLevelParam98();
-                data_ov000_02051548->w9c = Scenario24_GetLevelParam9C();
+                gBattle->scriptTime0 = Scenario24_GetLevelParam94();
+                gBattle->scriptTime1 = Scenario24_GetLevelParam98();
+                gBattle->scriptTime2 = Scenario24_GetLevelParam9C();
                 SG_setParty();
-                data_ov000_02051548->f13 = 5;
+                gBattle->mode_D0_13 = 5;
                 SetUpSallyForCharNo(0, 2);
                 Routine_SetEvPosMode(2);
                 SelectCarisumaChar();
@@ -271,12 +239,12 @@ void Scenario24_Main(void) {
                 KuniNameSet(1, 8);
                 WaitSyncCounter(0xA);
                 PutAreaMapUP_LCD();
-                C = A1;
-                i = 0;
-                j = 0;
+                posCopy = memberPos;
+                i       = 0;
+                j       = 0;
                 for (; i < 0xB; i++) {
                     if (GetUnitStatus(i) == 2) {
-                        ObjSet(i, 7, C.w[j], C.w[j + 1]);
+                        ObjSet(i, 7, posCopy.w[j], posCopy.w[j + 1]);
                         j += 2;
                     }
                 }
@@ -289,14 +257,14 @@ void Scenario24_Main(void) {
                 Routine_FadeInAll();
                 SetPlanTimer(0);
                 MoveOnPlanTimer();
-                data_ov000_02051548->w68 = 0;
-                data_ov000_02051548->w4c = 0;
-                data_ov000_02051548->w50 = 0;
+                gBattle->scriptVar10 = 0;
+                gBattle->scriptVar3  = 0;
+                gBattle->scriptVar4  = 0;
                 MTG_BattleStart(0x2D, 0x18);
                 EventDurringTitle(0x96A);
             case 0x96A:
                 if (GetUnitStatus(0x2C) == 1) {
-                    data_ov000_02051548->step = 0x992;
+                    gBattle->step = 0x992;
                     continue;
                 }
                 if (GetUnitStatus(0) == 1 || GetUnitStatus(0) == 0) {
@@ -304,23 +272,23 @@ void Scenario24_Main(void) {
                 } else if (GetUnitStatus(0xB) == 1 || GetUnitStatus(0xB) == 0) {
                     Scenario24_GameOverUnit11Lost();
                 } else {
-                    if (checkCanSeeUnit(0x2C) != 0 && data_ov000_02051548->w44 == 0) {
-                        data_ov000_02051548->step = 0x974;
+                    if (checkCanSeeUnit(0x2C) != 0 && gBattle->scriptVar1 == 0) {
+                        gBattle->step = 0x974;
                         continue;
                     }
-                    if (data_ov000_02051548->w68 >= 8 && data_ov000_02051548->w48 == 0) {
-                        data_ov000_02051548->step = 0x97E;
+                    if (gBattle->scriptVar10 >= 8 && gBattle->scriptVar2 == 0) {
+                        gBattle->step = 0x97E;
                         continue;
                     }
-                    if (GetPlanTimer() >= data_ov000_02051548->w94 && data_ov000_02051548->w48 == 1) {
-                        data_ov000_02051548->step = 0x988;
+                    if (GetPlanTimer() >= gBattle->scriptTime0 && gBattle->scriptVar2 == 1) {
+                        gBattle->step = 0x988;
                         continue;
                     }
                 }
                 SG_judgeAdvantage(0x1B);
-                data_ov000_02051548->b0 = 0;
+                gBattle->scriptAwake = 0;
                 OS_SleepThread(0);
-                data_ov000_02051548->step = 0x96A;
+                gBattle->step = 0x96A;
                 continue;
             case 0x974:
                 MTG_StartEvent();
@@ -347,16 +315,16 @@ void Scenario24_Main(void) {
                 for (i = 0; i < 0x13; i++) {
                     ObjSet(i + 0xF0B, 0x21, 2, 0);
                 }
-                data_ov000_02051548->w44 = 1;
+                gBattle->scriptVar1 = 1;
                 MoveOnPlanTimer();
                 MTG_EndEvent();
-                data_ov000_02051548->b0 = 0;
+                gBattle->scriptAwake = 0;
                 OS_SleepThread(0);
-                data_ov000_02051548->step = 0x96A;
+                gBattle->step = 0x96A;
                 continue;
             case 0x97E:
                 Scenario24_BossBeginCharge();
-                if (data_ov000_02051548->w4c == 0) {
+                if (gBattle->scriptVar3 == 0) {
                     MTG_StartEvent();
                     CameraMoveAndWait(0x60, 1, 0x2C, 0, 0x384, -1, 0xF0);
                     WaitSyncCounter(0x20);
@@ -366,25 +334,25 @@ void Scenario24_Main(void) {
                     WaitSyncCounter(0x20);
                     MessagePutAndWait(-1);
                     WaitSyncCounter(0x20);
-                    data_ov000_02051548->w4c = 1;
-                    data_ov000_02051548->w48 = 1;
+                    gBattle->scriptVar3 = 1;
+                    gBattle->scriptVar2 = 1;
                     SetPlanTimer(0);
                     MoveOnPlanTimer();
                     MTG_EndEvent();
                 } else {
-                    data_ov000_02051548->w48 = 1;
+                    gBattle->scriptVar2 = 1;
                     SetPlanTimer(0);
                     MoveOnPlanTimer();
                 }
-                data_ov000_02051548->b0 = 0;
+                gBattle->scriptAwake = 0;
                 OS_SleepThread(0);
-                data_ov000_02051548->step = 0x96A;
+                gBattle->step = 0x96A;
                 continue;
             case 0x988:
                 ObjSet(0x2C, 0xE, 0xF, 0);
                 ObjSet(0x2C, 0x1B, 1, 0);
                 Scenario24_BossReleaseSkill();
-                if (data_ov000_02051548->w50 == 0) {
+                if (gBattle->scriptVar4 == 0) {
                     MTG_StartEvent();
                     ObjSet(0x2C, 0xE, 0xF, 0);
                     WaitSyncUnit(0x2C);
@@ -398,17 +366,17 @@ void Scenario24_Main(void) {
                     WaitSyncCounter(0x20);
                     MessagePutAndWait(-1);
                     WaitSyncCounter(0x20);
-                    data_ov000_02051548->w50 = 1;
-                    data_ov000_02051548->w48 = 0;
+                    gBattle->scriptVar4 = 1;
+                    gBattle->scriptVar2 = 0;
                     MoveOnPlanTimer();
                     MTG_EndEvent();
                 } else {
-                    data_ov000_02051548->w48 = 0;
+                    gBattle->scriptVar2 = 0;
                     MoveOnPlanTimer();
                 }
-                data_ov000_02051548->b0 = 0;
+                gBattle->scriptAwake = 0;
                 OS_SleepThread(0);
-                data_ov000_02051548->step = 0x96A;
+                gBattle->step = 0x96A;
                 continue;
             case 0x992:
                 MTG_StartEvent();
@@ -459,9 +427,9 @@ void Scenario24_Main(void) {
                 Routine_ShakeScreen(1, 0);
                 Routine_SoundEffect(0x290);
                 WaitSyncCounter(0x10);
-                E = A2;
+                pictureCopy = pictures;
                 for (i = 0; i < 0xB; i++) {
-                    ObjSet(i, 6, E.w[i], 0);
+                    ObjSet(i, 6, pictureCopy.w[i], 0);
                 }
                 ObjSet(0x2C, 6, 1, 0);
                 WaitSyncCounter(0x10);
@@ -585,8 +553,8 @@ void Scenario24_Main(void) {
                 Routine_CameraFree();
                 cameraTargetIconON();
                 HpBar_Status_IconON();
-                data_ov000_02051548->h3a = 0x19;
-                data_ov000_02051548->b0  = 0;
+                gBattle->nextScenarioNo_u16 = 0x19;
+                gBattle->scriptAwake        = 0;
                 OS_SleepThread(0);
                 EndScriptRoutine();
                 continue;

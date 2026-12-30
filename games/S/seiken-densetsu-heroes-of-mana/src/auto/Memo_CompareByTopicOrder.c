@@ -2,20 +2,20 @@
 
 extern M2C_UNK data_ov117_020ead58;
 
-s32 Memo_CompareByTopicOrder(s32 *arg0, s32 *arg1) {
-    u32 temp_r2;
-    u32 temp_r3;
+s32 Memo_CompareByTopicOrder(s32 *rowA, s32 *rowB) {
+    u32 idB;
+    u32 idA;
 
-    temp_r3 = (u32) (*arg0 << 0x14) >> 0x17;
-    if ((temp_r3 == 0) && (((u32) (*arg1 << 0x14) >> 0x17) == 0)) {
+    idA = GET_BITS(*rowA, 3, 9);
+    if ((idA == 0) && (GET_BITS(*rowB, 3, 9) == 0)) {
         return 0;
     }
-    if (temp_r3 == 0) {
+    if (idA == 0) {
         return 1;
     }
-    temp_r2 = (u32) (*arg1 << 0x14) >> 0x17;
-    if (temp_r2 == 0) {
+    idB = GET_BITS(*rowB, 3, 9);
+    if (idB == 0) {
         return -1;
     }
-    return *(s32 *) ((u8 *) &data_ov117_020ead58 + (temp_r3 * 4)) - *(s32 *) ((u8 *) &data_ov117_020ead58 + (temp_r2 * 4));
+    return *(s32 *) ((u8 *) &data_ov117_020ead58 + (idA * 4)) - *(s32 *) ((u8 *) &data_ov117_020ead58 + (idB * 4));
 }

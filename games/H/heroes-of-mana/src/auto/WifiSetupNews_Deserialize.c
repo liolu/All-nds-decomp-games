@@ -1,7 +1,8 @@
 #include "m2c.h"
+#include "ov123_class_state.h"
 
-s32 WifiSetupStream_ReadU32(M2C_UNK);                   /* extern */
+s32 WifiSetupStream_ReadU32(s32);
 
-void WifiSetupNews_Deserialize(void *arg0, M2C_UNK arg1) {
-    M2C_FIELD(arg0, s32 *, 8) = WifiSetupStream_ReadU32(arg1);
+void WifiSetupNews_Deserialize(WifiSetupNews *self, s32 stream) {
+    self->value = WifiSetupStream_ReadU32(stream);
 }

@@ -2,20 +2,20 @@
 
 extern M2C_UNK data_ov112_020ec458;
 
-s32 Sally_CompareRowsByOrderTable(u32 *arg0, u32 *arg1) {
-    u32 temp_r2;
-    u32 temp_r3;
+s32 Sally_CompareRowsByOrderTable(u32 *rowA, u32 *rowB) {
+    u32 idB;
+    u32 idA;
 
-    temp_r3 = (u32) *arg0 >> 0x10;
-    if ((temp_r3 == 0) && (((u32) *arg1 >> 0x10) == 0)) {
+    idA = *rowA >> 0x10;
+    if ((idA == 0) && (((u32) *rowB >> 0x10) == 0)) {
         return 0;
     }
-    if (temp_r3 == 0) {
+    if (idA == 0) {
         return 1;
     }
-    temp_r2 = (u32) *arg1 >> 0x10;
-    if (temp_r2 == 0) {
+    idB = *rowB >> 0x10;
+    if (idB == 0) {
         return -1;
     }
-    return *(s32 *) ((u8 *) &data_ov112_020ec458 + (temp_r3 * 4)) - *(s32 *) ((u8 *) &data_ov112_020ec458 + (temp_r2 * 4));
+    return *(s32 *) ((u8 *) &data_ov112_020ec458 + (idA * 4)) - *(s32 *) ((u8 *) &data_ov112_020ec458 + (idB * 4));
 }

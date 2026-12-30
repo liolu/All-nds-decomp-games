@@ -1,8 +1,8 @@
 #include "m2c.h"
 
-M2C_UNK MSL_OperatorDeleteArray(s32);                         /* extern */
+s32 MSL_OperatorDeleteArray(s32);
 
-void *WifiSetupSequencer_Dtor(void *arg0) {
-    MSL_OperatorDeleteArray(M2C_FIELD(arg0, s32 *, 0x30));
-    return arg0;
+void *WifiSetupSequencer_Dtor(void *sequencer) {
+    MSL_OperatorDeleteArray(M2C_FIELD(sequencer, s32 *, 0x30));
+    return sequencer;
 }

@@ -472,7 +472,7 @@ typedef enum MBCommUserReq {
     MB_COMM_USER_REQ_BOOT
 } MBCommUserReq;
 typedef struct {
-    u32 data_buf[15][((29) + 1) / sizeof(u32) + 1];
+    u32 data_buf[15][(29 + 1) / sizeof(u32) + 1];
     u32 data_bmp[15];
 } MbRequestPieceBuf;
 extern void MBi_ClearParentPieceBuffer(u16 child_aid);
@@ -492,13 +492,13 @@ typedef struct MbSegmentInfo {
 } MbSegmentInfo;
 typedef struct {
     MbDownloadFileInfoHeader header;
-    MbSegmentInfo seg[(3)];
-    u32 auth_code[(136) / sizeof(u32)];
+    MbSegmentInfo seg[3];
+    u32 auth_code[136 / sizeof(u32)];
     u32 reserved[32 / sizeof(u32)];
 } MBDownloadFileInfo;
 typedef struct {
-    u32 seg_src_offset[(3)];
-    u16 seg_head_blockno[(3)];
+    u32 seg_src_offset[3];
+    u16 seg_head_blockno[3];
     u16 block_num;
 } MB_BlockInfoTable;
 typedef struct {
@@ -528,8 +528,8 @@ typedef struct MBiTaskInfo_tag {
     u32 param[4];
 } MBiTaskInfo;
 typedef struct MB_CommCommonWork {
-    u32 sendbuf[(0x400) / sizeof(u32)] __attribute__((aligned(32)));
-    u32 recvbuf[(0x80) * 15 * 2 / sizeof(u32)] __attribute__((aligned(32)));
+    u32 sendbuf[0x400 / sizeof(u32)] __attribute__((aligned(32)));
+    u32 recvbuf[0x80 * 15 * 2 / sizeof(u32)] __attribute__((aligned(32)));
     MBUserInfo user;
     u16 isMbInitialized;
     int block_size_max;
@@ -567,7 +567,7 @@ typedef struct MB_CommPWork {
         u8 update;
         MBiCacheList *cache_list;
         u32 *card_mapping;
-    } fileinfo[(16)];
+    } fileinfo[16];
     BOOL useWvrFlag;
     u8 padding2[20];
     u8 task_work[2 * 1024];
@@ -630,17 +630,17 @@ void MBi_CommParentCallback(u16 type, void *arg) {
                 u16 nowChildFlag = ((MB_CommPWork *) mbc)->fileinfo[fileID].gameinfo_child_bmp;
                 u16 child        = sparg->aid;
 
-                ((MB_CommPWork *) mbc)->fileinfo[fileID].gameinfo_child_bmp &= ~((1 << (child)));
-                ((MB_CommPWork *) mbc)->fileinfo[fileID].gameinfo_changed_bmp |= (1 << (child));
+                ((MB_CommPWork *) mbc)->fileinfo[fileID].gameinfo_child_bmp &= ~(1 << child);
+                ((MB_CommPWork *) mbc)->fileinfo[fileID].gameinfo_changed_bmp |= 1 << child;
                 ((MB_CommPWork *) mbc)->fileid_of_child[child - 1] = -1;
-                ((MB_CommPWork *) mbc)->fileinfo[fileID].pollbmp &= ~(0x0001 << (child));
+                ((MB_CommPWork *) mbc)->fileinfo[fileID].pollbmp &= ~(0x0001 << child);
 
                 ((void) 0);
             }
 
-            if (((MB_CommPWork *) mbc)->child_entry_bmp & (0x0001 << (sparg->aid))) {
+            if (((MB_CommPWork *) mbc)->child_entry_bmp & (0x0001 << sparg->aid)) {
                 ((MB_CommPWork *) mbc)->child_num--;
-                ((MB_CommPWork *) mbc)->child_entry_bmp &= ~(0x0001 << (sparg->aid));
+                ((MB_CommPWork *) mbc)->child_entry_bmp &= ~(0x0001 << sparg->aid);
             }
 
             if (((MB_CommPWork *) mbc)->p_comm_state[sparg->aid - 1] == MB_COMM_PSTATE_BOOT_REQUEST) {
@@ -659,7 +659,7 @@ void MBi_CommParentCallback(u16 type, void *arg) {
         case 28: {
             u8 i;
 
-            for (i = 0; i < (16); i++) {
+            for (i = 0; i < 16; i++) {
                 if (((MB_CommPWork *) mbc)->fileinfo[i].active && ((MB_CommPWork *) mbc)->fileinfo[i].gameinfo_changed_bmp) {
                     MB_UpdateGameInfoMember(&((MB_CommPWork *) mbc)->fileinfo[i].game_info,
                                             &((MB_CommPWork *) mbc)->childUser[0],
@@ -732,7 +732,7 @@ void MBi_CommParentCallback(u16 type, void *arg) {
         MBCommPStateCallback tmpCb = ((MB_CommPWork *) mbc)->parent_callback;
 
         MI_CpuClearFast(((MB_CommPWork *) mbc), sizeof(MB_CommPWork));
-        ((MB_CommPWork *) mbc) = ((void *) 0);
+        ((MB_CommPWork *) mbc) = (void *) 0;
         if (tmpCb) {
             (*tmpCb)(0, MB_COMM_PSTATE_END, ((void *) 0));
         }

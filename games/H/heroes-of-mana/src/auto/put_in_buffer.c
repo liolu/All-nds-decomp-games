@@ -1,11 +1,11 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-extern u8 *data_ov123_020df228;
-extern volatile u32 data_ov123_020df22c;
-extern u8 data_ov123_020d9858[];
-extern volatile u32 data_ov123_020df1f8;
-extern volatile u32 data_ov123_020df200;
+extern u8 *sRecvBuf;
+extern volatile u32 sRecvBufSize;
+extern u8 kLlcSnapHeader[];
+extern volatile u32 sRecvBufWritePos;
+extern volatile u32 sRecvBufReadPos;
 
 void MI_CpuCopy8(void *, void *, u32);
 
@@ -14,10 +14,10 @@ void put_in_buffer(void *a, void *b, u8 *pkt, u32 len, void *extra, u32 elen) {
     u32 n;
     u32 nh;
 
-    if (data_ov123_020df228 == 0) {
+    if (sRecvBuf == 0) {
         return;
     }
-    if (data_ov123_020df22c == 0) {
+    if (sRecvBufSize == 0) {
         return;
     }
     total = len + elen;
@@ -27,13 +27,13 @@ void put_in_buffer(void *a, void *b, u8 *pkt, u32 len, void *extra, u32 elen) {
     if (total > 0x5e4) {
         return;
     }
-    if (pkt[0] != data_ov123_020d9858[0]) {
+    if (pkt[0] != kLlcSnapHeader[0]) {
         return;
     }
-    if (pkt[1] != data_ov123_020d9858[1]) {
+    if (pkt[1] != kLlcSnapHeader[1]) {
         return;
     }
-    if (pkt[2] != data_ov123_020d9858[2]) {
+    if (pkt[2] != kLlcSnapHeader[2]) {
         return;
     }
     if (pkt[6] != 8) {
@@ -43,35 +43,35 @@ void put_in_buffer(void *a, void *b, u8 *pkt, u32 len, void *extra, u32 elen) {
         return;
     }
     n  = (u16) ((total + 9) & ~1);
-    nh = data_ov123_020df1f8 + n;
-    if (data_ov123_020df1f8 < data_ov123_020df200) {
-        if (data_ov123_020df200 <= nh) {
+    nh = sRecvBufWritePos + n;
+    if (sRecvBufWritePos < sRecvBufReadPos) {
+        if (sRecvBufReadPos <= nh) {
             return;
         }
     }
-    if (nh == data_ov123_020df22c) {
+    if (nh == sRecvBufSize) {
         nh = 0;
-        if (data_ov123_020df200 == 0) {
+        if (sRecvBufReadPos == 0) {
             return;
         }
-    } else if (nh > data_ov123_020df22c) {
+    } else if (nh > sRecvBufSize) {
         nh = n;
-        if (data_ov123_020df200 <= n) {
+        if (sRecvBufReadPos <= n) {
             return;
         }
     }
-    if (data_ov123_020df1f8 + n > data_ov123_020df22c) {
-        if (data_ov123_020df22c - data_ov123_020df1f8 >= 2) {
-            *(u16 *) (data_ov123_020df228 + data_ov123_020df1f8) = 0;
+    if (sRecvBufWritePos + n > sRecvBufSize) {
+        if (sRecvBufSize - sRecvBufWritePos >= 2) {
+            *(u16 *) (sRecvBuf + sRecvBufWritePos) = 0;
         }
-        data_ov123_020df1f8 = 0;
+        sRecvBufWritePos = 0;
     }
-    *(u16 *) (data_ov123_020df228 + data_ov123_020df1f8) = n;
-    MI_CpuCopy8(b, data_ov123_020df228 + data_ov123_020df1f8 + 2, 6);
-    MI_CpuCopy8(a, data_ov123_020df228 + data_ov123_020df1f8 + 8, 6);
-    MI_CpuCopy8(pkt + 6, data_ov123_020df228 + data_ov123_020df1f8 + 0xe, len - 6);
+    *(u16 *) (sRecvBuf + sRecvBufWritePos) = n;
+    MI_CpuCopy8(b, sRecvBuf + sRecvBufWritePos + 2, 6);
+    MI_CpuCopy8(a, sRecvBuf + sRecvBufWritePos + 8, 6);
+    MI_CpuCopy8(pkt + 6, sRecvBuf + sRecvBufWritePos + 0xe, len - 6);
     if (extra != 0 && elen != 0) {
-        MI_CpuCopy8(extra, data_ov123_020df228 + data_ov123_020df1f8 + 8 + len, elen);
+        MI_CpuCopy8(extra, sRecvBuf + sRecvBufWritePos + 8 + len, elen);
     }
-    data_ov123_020df1f8 = nh;
+    sRecvBufWritePos = nh;
 }

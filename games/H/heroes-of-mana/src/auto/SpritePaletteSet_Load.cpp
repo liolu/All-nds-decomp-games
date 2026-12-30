@@ -1,79 +1,79 @@
 #include "m2c.h"
 
-struct Obj {
+struct PaletteSet {
     virtual void f0();
     virtual void f1();
     virtual void f2();
     virtual void f3();
     virtual void f4();
-    virtual s32 f5();
+    virtual s32 GetPaletteCount();
     virtual void f6();
-    virtual s32 f7(s32);
+    virtual s32 GetPalette(s32);
     u8 pad[0xC];
-    s32 cap;
-    s32 cnt;
-    s32 *arr;
+    s32 capacity;
+    s32 count;
+    s32 *palettes;
 };
 
 extern "C" {
 s32 *MSL_OperatorNewArray(s32);
 void MSL_OperatorDeleteArray(s32 *);
 void CclPaletteView_Construct();
-s32 SpritePaletteSet_FetchPalette(Obj *, s32);
-extern s32 data_ov004_020cf6f0[];
-Obj *SpritePaletteSet_Load(Obj *me);
+s32 SpritePaletteSet_FetchPalette(PaletteSet *, s32);
+extern s32 gSpritePaletteSetVtable[];
+PaletteSet *SpritePaletteSet_Load(PaletteSet *set);
 }
 
-Obj *SpritePaletteSet_Load(Obj *me) {
-    s32 *n;
+PaletteSet *SpritePaletteSet_Load(PaletteSet *set) {
+    s32 *grown;
     s32 v;
-    s32 cnt;
+    s32 count;
     s32 j;
     s32 *dst;
-    s32 want;
+    s32 needed;
     s32 i;
-    s32 e;
-    s32 newcap;
-    s32 old;
+    s32 palette;
+    s32 newCapacity;
+    s32 oldCapacity;
     s32 *src;
 
     CclPaletteView_Construct();
-    i            = 0;
-    *(s32 **) me = data_ov004_020cf6f0;
-    me->cap      = 0;
-    me->cnt      = 0;
-    me->arr      = 0;
-    if (me->f5() > 0) {
+    i             = 0;
+    *(s32 **) set = gSpritePaletteSetVtable;
+    set->capacity = 0;
+    set->count    = 0;
+    set->palettes = 0;
+    if (set->GetPaletteCount() > 0) {
         do {
-            e    = SpritePaletteSet_FetchPalette(me, me->f7(i));
-            want = me->cnt + 1;
-            old  = me->cap;
-            if (old < want) {
-                newcap = old + (old >> 1);
-                if (newcap <= want) {
-                    newcap = want;
+            palette     = SpritePaletteSet_FetchPalette(set, set->GetPalette(i));
+            needed      = set->count + 1;
+            oldCapacity = set->capacity;
+            if (oldCapacity < needed) {
+                newCapacity = oldCapacity + (oldCapacity >> 1);
+                if (newCapacity <= needed) {
+                    newCapacity = needed;
                 }
-                n   = MSL_OperatorNewArray(newcap * 4);
-                cnt = me->cnt;
-                dst = n;
-                src = me->arr;
-                j   = 0;
-                if (cnt > 0) {
+                grown = MSL_OperatorNewArray(newCapacity * 4);
+                count = set->count;
+                dst   = grown;
+                src   = set->palettes;
+                j     = 0;
+                if (count > 0) {
                     do {
                         v = *src++;
                         j += 1;
                         *dst++ = v;
-                    } while (j < cnt);
+                    } while (j < count);
                 }
-                MSL_OperatorDeleteArray(me->arr);
-                me->cap = newcap;
-                me->arr = n;
+                MSL_OperatorDeleteArray(set->palettes);
+                set->capacity = newCapacity;
+                set->palettes = grown;
             }
-            v       = me->cnt;
-            me->cnt = v + 1;
+            v          = set->count;
+            set->count = v + 1;
             i += 1;
-            me->arr[v] = e;
-        } while (i < me->f5());
+            set->palettes[v] = palette;
+        } while (i < set->GetPaletteCount());
     }
-    return me;
+    return set;
 }

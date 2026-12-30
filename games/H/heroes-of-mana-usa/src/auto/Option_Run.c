@@ -1,40 +1,14 @@
+#include "game_state.h"
 #include "m2c.h"
+#include "ov115_state.h"
+#include "system_state.h"
 
-typedef struct {
-    u8 pad[0xa0];
-    s32 song;
-} G;
-
-typedef struct {
-    u8 pad[0x22];
-    u16 f0 : 1;
-    u16 f1 : 1;
-    u16 f2 : 14;
-} H;
-
-typedef struct {
-    u8 pad[0x858];
-    u32 a0 : 8;
-    u32 a1 : 8;
-    u32 a2 : 16;
-    u32 b0 : 17;
-    u32 f17 : 1;
-    u32 b18 : 4;
-    u32 b22 : 2;
-    u32 b24 : 8;
-} K;
-
-typedef struct {
-    u8 pad[0x2c];
-    u8 *p2c;
-} M0;
-
-typedef struct {
-    u32 a : 13;
-    u32 b : 8;
-    u32 c : 8;
-    u32 d : 3;
-} Mw;
+typedef struct SaveEventCounts {
+    u32 unk_0_0 : 13;
+    u32 helpMessageMax : 8;
+    u32 lim : 8;
+    u32 unk_0_29 : 3;
+} SaveEventCounts;
 
 void BGM_Fade(s32);
 void Sound_LoadSoundSet(s32, s32);
@@ -60,45 +34,42 @@ void Sys_LoadOverlayByIndex(s32);
 void Event_Run(s32);
 void Sys_UnloadOverlayByIndex(s32);
 
-extern G *data_0203678c;
-extern H data_ov115_020e911c;
-extern u16 data_ov115_020e99b8[2];
-extern u16 data_ov115_020e99bc[4];
+extern u16 sOptionObjectiveMsgsMain[2];
+extern u16 sOptionObjectiveMsgsSub[4];
 extern u8 data_ov115_020e99d0[];
-extern u8 data_ov115_020e9128[];
-extern K data_ov115_020e9140;
-extern s32 data_ov115_020e99b4;
-extern M0 *data_0203673c;
+extern u8 sOptionEventScrollbar[];
+extern OptionWork sOptionWork;
+extern s32 sOptionSelectedEventId;
 
-s32 Option_Run(u32 a, u16 *p) {
-    s32 song;
+s32 Option_Run(u32 openType, u16 *objectiveMsgs) {
+    s32 previousBgm;
     s32 i;
-    s32 flag;
-    s32 r;
-    Mw *m;
+    s32 replayed;
+    s32 result;
+    SaveEventCounts *counts;
 
-    song                   = data_0203678c->song;
-    data_ov115_020e911c.f1 = 0;
+    previousBgm                     = gSoundWork->bgm;
+    sOptionEventScrollBase.unk_22_1 = 0;
     for (i = 0; i < 2; i++) {
-        data_ov115_020e99b8[i] = 0;
+        sOptionObjectiveMsgsMain[i] = 0;
     }
     for (i = 0; i < 4; i++) {
-        data_ov115_020e99bc[i] = 0;
+        sOptionObjectiveMsgsSub[i] = 0;
     }
-    if (p != 0) {
+    if (objectiveMsgs != 0) {
         for (i = 0; i < 2; i++) {
-            data_ov115_020e99b8[i] = p[i];
+            sOptionObjectiveMsgsMain[i] = objectiveMsgs[i];
         }
         for (i = 0; i < 4; i++) {
-            data_ov115_020e99bc[i] = p[i + 2];
+            sOptionObjectiveMsgsSub[i] = objectiveMsgs[i + 2];
         }
     }
-    flag = 0;
-    if (data_0203678c->song != 0x26) {
+    replayed = 0;
+    if (gSoundWork->bgm != 0x26) {
         BGM_Fade(1);
-        Sound_LoadSoundSet(0x26, flag);
+        Sound_LoadSoundSet(0x26, replayed);
         Sound_PlayBgm(0x26);
-        BGM_Fade(flag);
+        BGM_Fade(replayed);
     }
     while (1) {
         Option_ClearVideo();
@@ -106,7 +77,7 @@ s32 Option_Run(u32 a, u16 *p) {
         if (Option_AllocBuffers() != 1) {
             return 1;
         }
-        data_ov115_020e9140.b22 = a;
+        sOptionWork.openType = openType;
         Option_InitRandom();
         Option_LoadBackgrounds();
         Option_InitState();
@@ -115,43 +86,43 @@ s32 Option_Run(u32 a, u16 *p) {
         }
         Option_DrawMainByPage();
         Option_DrawSubByPage();
-        if (flag != 0) {
-            data_ov115_020e9140.a1 = 0x40;
+        if (replayed != 0) {
+            sOptionWork.mode = 0x40;
             Option_ReenterPage();
-            MIi_CpuCopy16(data_ov115_020e99d0, data_ov115_020e9128, 0x14);
+            MIi_CpuCopy16(data_ov115_020e99d0, sOptionEventScrollbar, 0x14);
             Option_RedrawEventRowNames(1, 0, 0);
         }
         Option_FadeIn(-16, 3);
-        data_ov115_020e9140.f17 = 1;
-        r                       = Option_MainLoop();
+        sOptionWork.flag = 1;
+        result           = Option_MainLoop();
         Option_FadeOut(-16, 3);
         Option_FreeBuffers();
         Option_ClearVideo();
         GX_SetBankForBG(1);
-        if (r != 1) {
+        if (result != 1) {
             break;
         }
-        MIi_CpuCopy16(data_ov115_020e9128, data_ov115_020e99d0, 0x14);
+        MIi_CpuCopy16(sOptionEventScrollbar, data_ov115_020e99d0, 0x14);
         Sys_LoadOverlayByIndex(0xe);
-        Event_Run(data_ov115_020e99b4);
+        Event_Run(sOptionSelectedEventId);
         Sys_UnloadOverlayByIndex(0xe);
-        flag = 1;
-        if (data_0203678c->song != 0x26) {
+        replayed = 1;
+        if (gSoundWork->bgm != 0x26) {
             BGM_Fade(1);
             Sound_LoadSoundSet(0x26, 0);
             Sound_PlayBgm(0x26);
             BGM_Fade(0);
         }
     }
-    if (data_0203678c->song != song) {
+    if (gSoundWork->bgm != previousBgm) {
         BGM_Fade(1);
-        Sound_LoadSoundSet(song, 0);
-        Sound_PlayBgm(song);
+        Sound_LoadSoundSet(previousBgm, 0);
+        Sound_PlayBgm(previousBgm);
         BGM_Fade(0);
     }
-    if (data_ov115_020e911c.f1 != 0) {
-        m    = (Mw *) (data_0203673c->p2c + 0x1000 + 0x8c);
-        m->c = m->b;
+    if (sOptionEventScrollBase.unk_22_1 != 0) {
+        counts      = (SaveEventCounts *) (((u8 *) gGameData->save) + 0x1000 + 0x8c);
+        counts->lim = counts->helpMessageMax;
     }
     return 0;
 }

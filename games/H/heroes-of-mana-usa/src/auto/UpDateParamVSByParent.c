@@ -3,27 +3,27 @@
 #include "ov000_vs.h"
 
 void UpDateParamVSByParent(void) {
-    if (data_ov000_02051540 != 0) {
-        if (data_ov121_020f5c8c.unk_0 != data_ov003_020b532c[0]) {
-            data_ov121_020f5c8c.unk_0 = data_ov003_020b532c[0];
-            data_ov121_020f5c8c.changed |= 1;
+    if (gWirelessActive != 0) {
+        if (sWirelessSettings.unk_0 != gVsSettings[0]) {
+            sWirelessSettings.unk_0 = gVsSettings[0];
+            sWirelessSettings.changed |= 1;
         }
-        if (data_ov121_020f5d40.unk_58_10 != data_ov003_020b532c[1]) {
-            data_ov121_020f5d40.unk_58_10 = data_ov003_020b532c[1];
-            data_ov121_020f5c8c.changed |= 0x2;
+        if (sWirelessPlayers.unk_58_10 != gVsSettings[1]) {
+            sWirelessPlayers.unk_58_10 = gVsSettings[1];
+            sWirelessSettings.changed |= 0x2;
         }
-        if (data_ov121_020f5d40.unk_58_18 != data_ov003_020b532c[2]) {
-            data_ov121_020f5d40.unk_58_18 = data_ov003_020b532c[2];
-            data_ov121_020f5c8c.changed |= 0x4;
+        if (sWirelessPlayers.unk_58_18 != gVsSettings[2]) {
+            sWirelessPlayers.unk_58_18 = gVsSettings[2];
+            sWirelessSettings.changed |= 0x4;
         }
-        if (data_ov121_020f5d40.unk_58_1 != data_ov003_020b532c[10]) {
-            data_ov121_020f5d40.unk_58_1 = data_ov003_020b532c[10];
-            data_ov121_020f5c8c.changed |= 0x8;
+        if (sWirelessPlayers.unk_58_1 != gVsSettings[10]) {
+            sWirelessPlayers.unk_58_1 = gVsSettings[10];
+            sWirelessSettings.changed |= 0x8;
         }
-        if (data_ov121_020f5d40.unk_58_14 != data_ov003_020b532c[8]) {
-            data_ov121_020f5d40.unk_58_14 = data_ov003_020b532c[8];
-            data_ov121_020f5c8c.changed |= 0x10;
+        if (sWirelessPlayers.unk_58_14 != gVsSettings[8]) {
+            sWirelessPlayers.unk_58_14 = gVsSettings[8];
+            sWirelessSettings.changed |= 0x10;
         }
-        data_ov121_020f5d40.unk_58_22 = 0;
+        sWirelessPlayers.unk_58_22 = 0;
     }
 }

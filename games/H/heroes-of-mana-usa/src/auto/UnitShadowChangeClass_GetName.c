@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-extern M2C_UNK data_ov004_020cc9f4;
+extern M2C_UNK sUnitShadowChangeClassName;
 
-M2C_UNK *UnitShadowChangeClass_GetName(void) {
-    return &data_ov004_020cc9f4;
+s32 *UnitShadowChangeClass_GetName(void) {
+    return &sUnitShadowChangeClassName;
 }

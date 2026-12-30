@@ -1,10 +1,14 @@
 #include "m2c.h"
 
-void NullSpriteModel_GetScale(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-    M2C_FIELD(arg0, s32 *, 0) = 0x10000;
-    M2C_FIELD(arg0, s32 *, 4) = 0x10000;
-    M2C_FIELD(arg0, s32 *, 8) = 0x10000;
+typedef struct {
+    s32 x, y, z;
+} Vec3;
+
+void NullSpriteModel_GetScale(Vec3 *outScale) {
+    outScale->x = 0;
+    outScale->y = 0;
+    outScale->z = 0;
+    outScale->x = 0x10000;
+    outScale->y = 0x10000;
+    outScale->z = 0x10000;
 }

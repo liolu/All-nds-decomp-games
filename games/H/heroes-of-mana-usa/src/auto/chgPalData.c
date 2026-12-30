@@ -6,12 +6,12 @@ typedef struct {
     u16 g : 5;
     u16 b : 5;
     u16 x : 1;
-} Col;
+} Color;
 
 s32 _s32_div_f(s32, s32);
 
-void chgPalData(Col *src, Col *dst, s32 mul, s32 div) {
-    Col c;
+void chgPalData(Color *src, Color *dst, s32 mul, s32 div) {
+    Color color;
     s32 i;
     s32 r;
     s32 g;
@@ -23,10 +23,10 @@ void chgPalData(Col *src, Col *dst, s32 mul, s32 div) {
         b = _s32_div_f(src->b * mul, div);
         r = _s32_div_f(src->r * mul, div);
         src++;
-        c.r  = r;
-        c.g  = g;
-        c.b  = b;
-        *dst = c;
+        color.r = r;
+        color.g = g;
+        color.b = b;
+        *dst    = color;
         dst++;
     }
 }

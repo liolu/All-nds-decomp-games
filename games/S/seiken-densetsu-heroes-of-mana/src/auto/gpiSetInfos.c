@@ -11,14 +11,14 @@ typedef struct {
     u8 b[2];
 } S2;
 
-s32 strlen(s8 *);                            /* extern */
-s32 atol(s8 *);                            /* extern */
-M2C_UNK _strlwr(s8 *);                  /* extern */
-s32 gpiSetInfoi(s32 *, s32, s32);           /* extern */
-s32 gpiSendUserInfo(s32 *, M2C_UNK *, s8 *);    /* extern */
-s32 gpiSendLocalInfo(s32 *, M2C_UNK *, s8 *);    /* extern */
-M2C_UNK gpiSetErrorString(s32 *, M2C_UNK *);      /* extern */
-M2C_UNK strzcpy(s8 *, s8 *, M2C_UNK);   /* extern */
+s32 strlen(s8 *);
+s32 atol(s8 *);
+s32 _strlwr(s8 *);
+s32 gpiSetInfoi(s32 *, s32, s32);
+s32 gpiSendUserInfo(s32 *, s32 *, s8 *);
+s32 gpiSendLocalInfo(s32 *, s32 *, s8 *);
+s32 gpiSetErrorString(s32 *, s32 *);
+s32 strzcpy(s8 *, s8 *, s32);
 extern u8 __upper_mapC[];
 static inline s32 toupper_(s32 c) {
     return (c < 0 || c >= 0x80) ? c : __upper_mapC[c];
@@ -26,303 +26,303 @@ static inline s32 toupper_(s32 c) {
 
 extern M2C_UNK data_ov123_020d605c;
 extern M2C_UNK data_ov123_020d6078;
-extern M2C_UNK data_ov123_020d6088;
-extern M2C_UNK data_ov123_020d6090;
-extern M2C_UNK data_ov123_020d60a0;
-extern M2C_UNK data_ov123_020d60a8;
-extern M2C_UNK data_ov123_020d60b4;
-extern M2C_UNK data_ov123_020d60c0;
-extern M2C_UNK data_ov123_020d60cc;
-extern M2C_UNK data_ov123_020d60d8;
+extern M2C_UNK kGpKeyNick;
+extern M2C_UNK kGpKeyUniquenick2;
+extern M2C_UNK kGpKeyEmail;
+extern M2C_UNK kGpKeyPassword;
+extern M2C_UNK kGpKeyFirstname;
+extern M2C_UNK kGpKeyLastname;
+extern M2C_UNK kGpKeyHomepage;
+extern M2C_UNK kGpKeyZipcode;
 extern M2C_UNK data_ov123_020d60e4;
-extern M2C_UNK data_ov123_020d60fc;
-extern S2 data_ov123_020d610c;
-extern S2 data_ov123_020d6110;
-extern S2 data_ov123_020d6114;
-extern M2C_UNK data_ov123_020d6118;
-extern M2C_UNK data_ov123_020d6120;
-extern M2C_UNK data_ov123_020d612c;
-extern M2C_UNK data_ov123_020d6140;
-extern M2C_UNK data_ov123_020d6154;
-extern M2C_UNK data_ov123_020d6160;
-extern M2C_UNK data_ov123_020d6168;
-extern M2C_UNK data_ov123_020d6170;
-extern M2C_UNK data_ov123_020d6178;
-extern M2C_UNK data_ov123_020d6180;
-extern M2C_UNK data_ov123_020d6188;
-extern M2C_UNK data_ov123_020d6190;
-extern M2C_UNK data_ov123_020d6198;
+extern M2C_UNK kGpKeyCountrycode;
+extern S2 kGpZero;
+extern S2 kGpOne;
+extern S2 kGpTwo;
+extern M2C_UNK kGpKeySex;
+extern M2C_UNK kGpKeyIcquin;
+extern M2C_UNK kGpKeyVideocard1string;
+extern M2C_UNK kGpKeyVideocard2string;
+extern M2C_UNK kGpKeyOsstring;
+extern M2C_UNK kGpKeyAim;
+extern M2C_UNK kGpKeyPic;
+extern M2C_UNK kGpKeyOcc;
+extern M2C_UNK kGpKeyInd;
+extern M2C_UNK kGpKeyInc;
+extern M2C_UNK kGpKeyMar;
+extern M2C_UNK kGpKeyChc;
+extern M2C_UNK kGpKeyI1;
 
-s32 gpiSetInfos(s32 *arg0, s32 arg1, s8 *arg2) {
-    s8 sp0[256];
-    s32 temp_r0;
-    s32 temp_r0_10;
-    s32 temp_r0_11;
-    s32 temp_r0_12;
-    s32 temp_r0_13;
-    s32 temp_r0_14;
-    s32 temp_r0_15;
-    s32 temp_r0_16;
-    s32 temp_r0_17;
-    s32 temp_r0_18;
-    s32 temp_r0_19;
-    s32 temp_r0_20;
-    s32 temp_r0_21;
-    s32 temp_r0_22;
-    s32 temp_r0_23;
-    s32 temp_r0_24;
-    s32 temp_r0_25;
-    s32 temp_r0_26;
-    s32 temp_r0_27;
-    s32 temp_r0_28;
-    s32 temp_r0_2;
-    s32 temp_r0_3;
-    s32 temp_r0_4;
-    s32 temp_r0_5;
-    s32 temp_r0_6;
-    s32 temp_r0_7;
-    s32 temp_r0_8;
-    s32 temp_r0_9;
-    R *temp_r4;
-    s8 temp_r0_29;
-    s32 var_r1;
-    u32 temp_r1;
+s32 gpiSetInfos(s32 *connection, s32 info, s8 *value) {
+    s8 buffer[256];
+    s32 result;
+    s32 result10;
+    s32 result11;
+    s32 result12;
+    s32 result13;
+    s32 result14;
+    s32 result15;
+    s32 result16;
+    s32 result17;
+    s32 result18;
+    s32 result19;
+    s32 result20;
+    s32 result21;
+    s32 result22;
+    s32 result23;
+    s32 result24;
+    s32 result25;
+    s32 result26;
+    s32 result27;
+    s32 result28;
+    s32 result2;
+    s32 result3;
+    s32 result4;
+    s32 result5;
+    s32 result6;
+    s32 result7;
+    s32 result8;
+    s32 result9;
+    R *iconnection;
+    s8 sexChar;
+    s32 upper;
+    u32 infoIndex;
 
-    temp_r4 = (R *) *arg0;
-    if (arg2 == NULL) {
-        gpiSetErrorString(arg0, &data_ov123_020d6078);
+    iconnection = (R *) *connection;
+    if (value == NULL) {
+        gpiSetErrorString(connection, &data_ov123_020d6078);
         return 2;
     }
-    temp_r1 = arg1 - 0x700;
-    switch (temp_r1) {
+    infoIndex = info - 0x700;
+    switch (infoIndex) {
         case 0:
-            if (*arg2 == 0) {
-                gpiSetErrorString(arg0, &data_ov123_020d6078);
+            if (*value == 0) {
+                gpiSetErrorString(connection, &data_ov123_020d6078);
                 return 2;
             }
-            strzcpy(sp0, arg2, 0x1F);
-            strzcpy(temp_r4->a, sp0, 0x1F);
-            temp_r0 = gpiSendLocalInfo(arg0, &data_ov123_020d6088, sp0);
-            if (temp_r0 != 0) {
-                return temp_r0;
+            strzcpy(buffer, value, 0x1F);
+            strzcpy(iconnection->a, buffer, 0x1F);
+            result = gpiSendLocalInfo(connection, &kGpKeyNick, buffer);
+            if (result != 0) {
+                return result;
             }
             break;
         case 1:
-            if (*arg2 == 0) {
-                gpiSetErrorString(arg0, &data_ov123_020d6078);
+            if (*value == 0) {
+                gpiSetErrorString(connection, &data_ov123_020d6078);
                 return 2;
             }
-            strzcpy(sp0, arg2, 0x15);
-            strzcpy(temp_r4->b, sp0, 0x15);
-            temp_r0_2 = gpiSendLocalInfo(arg0, &data_ov123_020d6090, sp0);
-            if (temp_r0_2 != 0) {
-                return temp_r0_2;
+            strzcpy(buffer, value, 0x15);
+            strzcpy(iconnection->b, buffer, 0x15);
+            result2 = gpiSendLocalInfo(connection, &kGpKeyUniquenick2, buffer);
+            if (result2 != 0) {
+                return result2;
             }
             break;
         case 2:
-            if (*arg2 == 0) {
-                gpiSetErrorString(arg0, &data_ov123_020d6078);
+            if (*value == 0) {
+                gpiSetErrorString(connection, &data_ov123_020d6078);
                 return 2;
             }
-            strzcpy(sp0, arg2, 0x33);
-            _strlwr(sp0);
-            strzcpy(temp_r4->c, sp0, 0x33);
-            temp_r0_3 = gpiSendUserInfo(arg0, &data_ov123_020d60a0, sp0);
-            if (temp_r0_3 != 0) {
-                return temp_r0_3;
+            strzcpy(buffer, value, 0x33);
+            _strlwr(buffer);
+            strzcpy(iconnection->c, buffer, 0x33);
+            result3 = gpiSendUserInfo(connection, &kGpKeyEmail, buffer);
+            if (result3 != 0) {
+                return result3;
             }
             break;
         case 3:
-            if (*arg2 == 0) {
-                gpiSetErrorString(arg0, &data_ov123_020d6078);
+            if (*value == 0) {
+                gpiSetErrorString(connection, &data_ov123_020d6078);
                 return 2;
             }
-            strzcpy(sp0, arg2, 0x1F);
-            strzcpy(temp_r4->d, sp0, 0x1F);
-            temp_r0_4 = gpiSendUserInfo(arg0, &data_ov123_020d60a8, sp0);
-            if (temp_r0_4 != 0) {
-                return temp_r0_4;
+            strzcpy(buffer, value, 0x1F);
+            strzcpy(iconnection->d, buffer, 0x1F);
+            result4 = gpiSendUserInfo(connection, &kGpKeyPassword, buffer);
+            if (result4 != 0) {
+                return result4;
             }
             break;
         case 4:
-            strzcpy(sp0, arg2, 0x1F);
-            temp_r0_5 = gpiSendLocalInfo(arg0, &data_ov123_020d60b4, sp0);
-            if (temp_r0_5 != 0) {
-                return temp_r0_5;
+            strzcpy(buffer, value, 0x1F);
+            result5 = gpiSendLocalInfo(connection, &kGpKeyFirstname, buffer);
+            if (result5 != 0) {
+                return result5;
             }
             break;
         case 5:
-            strzcpy(sp0, arg2, 0x1F);
-            temp_r0_6 = gpiSendLocalInfo(arg0, &data_ov123_020d60c0, sp0);
-            if (temp_r0_6 != 0) {
-                return temp_r0_6;
+            strzcpy(buffer, value, 0x1F);
+            result6 = gpiSendLocalInfo(connection, &kGpKeyLastname, buffer);
+            if (result6 != 0) {
+                return result6;
             }
             break;
         case 7:
-            strzcpy(sp0, arg2, 0x4C);
-            temp_r0_7 = gpiSendLocalInfo(arg0, &data_ov123_020d60cc, sp0);
-            if (temp_r0_7 != 0) {
-                return temp_r0_7;
+            strzcpy(buffer, value, 0x4C);
+            result7 = gpiSendLocalInfo(connection, &kGpKeyHomepage, buffer);
+            if (result7 != 0) {
+                return result7;
             }
             break;
         case 8:
-            strzcpy(sp0, arg2, 0xB);
-            temp_r0_8 = gpiSendLocalInfo(arg0, &data_ov123_020d60d8, sp0);
-            if (temp_r0_8 != 0) {
-                return temp_r0_8;
+            strzcpy(buffer, value, 0xB);
+            result8 = gpiSendLocalInfo(connection, &kGpKeyZipcode, buffer);
+            if (result8 != 0) {
+                return result8;
             }
             break;
         case 9:
-            if (strlen(arg2) != 2) {
-                gpiSetErrorString(arg0, &data_ov123_020d60e4);
+            if (strlen(value) != 2) {
+                gpiSetErrorString(connection, &data_ov123_020d60e4);
                 return 2;
             }
-            strzcpy(sp0, arg2, 3);
-            temp_r0_9 = gpiSendLocalInfo(arg0, &data_ov123_020d60fc, sp0);
-            if (temp_r0_9 != 0) {
-                return temp_r0_9;
+            strzcpy(buffer, value, 3);
+            result9 = gpiSendLocalInfo(connection, &kGpKeyCountrycode, buffer);
+            if (result9 != 0) {
+                return result9;
             }
             break;
         case 11:
-            var_r1     = toupper_(*arg2);
-            temp_r0_29 = var_r1;
-            if (temp_r0_29 == 0x4D) {
-                __memcpy(sp0, &data_ov123_020d610c, 2);
-            } else if (temp_r0_29 == 0x46) {
-                __memcpy(sp0, &data_ov123_020d6110, 2);
+            upper   = toupper_(*value);
+            sexChar = upper;
+            if (sexChar == 0x4D) {
+                __memcpy(buffer, &kGpZero, 2);
+            } else if (sexChar == 0x46) {
+                __memcpy(buffer, &kGpOne, 2);
             } else {
-                __memcpy(sp0, &data_ov123_020d6114, 2);
+                __memcpy(buffer, &kGpTwo, 2);
             }
-            temp_r0_10 = gpiSendLocalInfo(arg0, &data_ov123_020d6118, sp0);
-            if (temp_r0_10 != 0) {
-                return temp_r0_10;
+            result10 = gpiSendLocalInfo(connection, &kGpKeySex, buffer);
+            if (result10 != 0) {
+                return result10;
             }
             break;
         case 6:
-            strzcpy(sp0, arg2, 0x100);
-            temp_r0_11 = gpiSendLocalInfo(arg0, &data_ov123_020d6120, sp0);
-            if (temp_r0_11 != 0) {
-                return temp_r0_11;
+            strzcpy(buffer, value, 0x100);
+            result11 = gpiSendLocalInfo(connection, &kGpKeyIcquin, buffer);
+            if (result11 != 0) {
+                return result11;
             }
             break;
         case 13:
-            temp_r0_12 = gpiSetInfoi(arg0, 0x70D, atol(arg2));
-            if (temp_r0_12 != 0) {
-                return temp_r0_12;
+            result12 = gpiSetInfoi(connection, 0x70D, atol(value));
+            if (result12 != 0) {
+                return result12;
             }
             break;
         case 14:
-            temp_r0_13 = gpiSetInfoi(arg0, 0x70E, atol(arg2));
-            if (temp_r0_13 != 0) {
-                return temp_r0_13;
+            result13 = gpiSetInfoi(connection, 0x70E, atol(value));
+            if (result13 != 0) {
+                return result13;
             }
             break;
         case 15:
-            strzcpy(sp0, arg2, 0x100);
-            temp_r0_14 = gpiSendLocalInfo(arg0, &data_ov123_020d612c, sp0);
-            if (temp_r0_14 != 0) {
-                return temp_r0_14;
+            strzcpy(buffer, value, 0x100);
+            result14 = gpiSendLocalInfo(connection, &kGpKeyVideocard1string, buffer);
+            if (result14 != 0) {
+                return result14;
             }
             break;
         case 16:
-            temp_r0_15 = gpiSetInfoi(arg0, 0x710, atol(arg2));
-            if (temp_r0_15 != 0) {
-                return temp_r0_15;
+            result15 = gpiSetInfoi(connection, 0x710, atol(value));
+            if (result15 != 0) {
+                return result15;
             }
             break;
         case 17:
-            strzcpy(sp0, arg2, 0x100);
-            temp_r0_16 = gpiSendLocalInfo(arg0, &data_ov123_020d6140, sp0);
-            if (temp_r0_16 != 0) {
-                return temp_r0_16;
+            strzcpy(buffer, value, 0x100);
+            result16 = gpiSendLocalInfo(connection, &kGpKeyVideocard2string, buffer);
+            if (result16 != 0) {
+                return result16;
             }
             break;
         case 18:
-            temp_r0_17 = gpiSetInfoi(arg0, 0x712, atol(arg2));
-            if (temp_r0_17 != 0) {
-                return temp_r0_17;
+            result17 = gpiSetInfoi(connection, 0x712, atol(value));
+            if (result17 != 0) {
+                return result17;
             }
             break;
         case 20:
-            temp_r0_18 = gpiSetInfoi(arg0, 0x714, atol(arg2));
-            if (temp_r0_18 != 0) {
-                return temp_r0_18;
+            result18 = gpiSetInfoi(connection, 0x714, atol(value));
+            if (result18 != 0) {
+                return result18;
             }
             break;
         case 21:
-            temp_r0_19 = gpiSetInfoi(arg0, 0x715, atol(arg2));
-            if (temp_r0_19 != 0) {
-                return temp_r0_19;
+            result19 = gpiSetInfoi(connection, 0x715, atol(value));
+            if (result19 != 0) {
+                return result19;
             }
             break;
         case 22:
-            strzcpy(sp0, arg2, 0x100);
-            temp_r0_20 = gpiSendLocalInfo(arg0, &data_ov123_020d6154, sp0);
-            if (temp_r0_20 != 0) {
-                return temp_r0_20;
+            strzcpy(buffer, value, 0x100);
+            result20 = gpiSendLocalInfo(connection, &kGpKeyOsstring, buffer);
+            if (result20 != 0) {
+                return result20;
             }
             break;
         case 23:
-            strzcpy(sp0, arg2, 0x33);
-            temp_r0_21 = gpiSendLocalInfo(arg0, &data_ov123_020d6160, sp0);
-            if (temp_r0_21 != 0) {
-                return temp_r0_21;
+            strzcpy(buffer, value, 0x33);
+            result21 = gpiSendLocalInfo(connection, &kGpKeyAim, buffer);
+            if (result21 != 0) {
+                return result21;
             }
             break;
         case 24:
-            strzcpy(sp0, arg2, 0x100);
-            temp_r0_22 = gpiSendLocalInfo(arg0, &data_ov123_020d6168, sp0);
-            if (temp_r0_22 != 0) {
-                return temp_r0_22;
+            strzcpy(buffer, value, 0x100);
+            result22 = gpiSendLocalInfo(connection, &kGpKeyPic, buffer);
+            if (result22 != 0) {
+                return result22;
             }
             break;
         case 25:
-            strzcpy(sp0, arg2, 0x100);
-            temp_r0_23 = gpiSendLocalInfo(arg0, &data_ov123_020d6170, sp0);
-            if (temp_r0_23 != 0) {
-                return temp_r0_23;
+            strzcpy(buffer, value, 0x100);
+            result23 = gpiSendLocalInfo(connection, &kGpKeyOcc, buffer);
+            if (result23 != 0) {
+                return result23;
             }
             break;
         case 26:
-            strzcpy(sp0, arg2, 0x100);
-            temp_r0_24 = gpiSendLocalInfo(arg0, &data_ov123_020d6178, sp0);
-            if (temp_r0_24 != 0) {
-                return temp_r0_24;
+            strzcpy(buffer, value, 0x100);
+            result24 = gpiSendLocalInfo(connection, &kGpKeyInd, buffer);
+            if (result24 != 0) {
+                return result24;
             }
             break;
         case 27:
-            strzcpy(sp0, arg2, 0x100);
-            temp_r0_25 = gpiSendLocalInfo(arg0, &data_ov123_020d6180, sp0);
-            if (temp_r0_25 != 0) {
-                return temp_r0_25;
+            strzcpy(buffer, value, 0x100);
+            result25 = gpiSendLocalInfo(connection, &kGpKeyInc, buffer);
+            if (result25 != 0) {
+                return result25;
             }
             break;
         case 28:
-            strzcpy(sp0, arg2, 0x100);
-            temp_r0_26 = gpiSendLocalInfo(arg0, &data_ov123_020d6188, sp0);
-            if (temp_r0_26 != 0) {
-                return temp_r0_26;
+            strzcpy(buffer, value, 0x100);
+            result26 = gpiSendLocalInfo(connection, &kGpKeyMar, buffer);
+            if (result26 != 0) {
+                return result26;
             }
             break;
         case 29:
-            strzcpy(sp0, arg2, 0x100);
-            temp_r0_27 = gpiSendLocalInfo(arg0, &data_ov123_020d6190, sp0);
-            if (temp_r0_27 != 0) {
-                return temp_r0_27;
+            strzcpy(buffer, value, 0x100);
+            result27 = gpiSendLocalInfo(connection, &kGpKeyChc, buffer);
+            if (result27 != 0) {
+                return result27;
             }
             break;
         case 30:
-            strzcpy(sp0, arg2, 0x100);
-            temp_r0_28 = gpiSendLocalInfo(arg0, &data_ov123_020d6198, sp0);
-            if (temp_r0_28 != 0) {
-                return temp_r0_28;
+            strzcpy(buffer, value, 0x100);
+            result28 = gpiSendLocalInfo(connection, &kGpKeyI1, buffer);
+            if (result28 != 0) {
+                return result28;
             }
             break;
         case 10:
         case 12:
         case 19:
         default:
-            gpiSetErrorString(arg0, &data_ov123_020d605c);
+            gpiSetErrorString(connection, &data_ov123_020d605c);
             return 2;
     }
     return 0;

@@ -1,5 +1,5 @@
 #include "m2c.h"
 
-void SBSetLastListErrorPtr(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x4AC) = arg1;
+void SBSetLastListErrorPtr(void *slist, s32 errorStr) {
+    M2C_FIELD(slist, s32 *, 0x4AC) = errorStr;
 }

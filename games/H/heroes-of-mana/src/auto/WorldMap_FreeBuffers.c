@@ -1,32 +1,33 @@
 /* compiler: 2.0/sp1p5 -O4,s */
 #include "m2c.h"
+#include "ov111_state.h"
 
-M2C_UNK OS_FreeToHeap(s32, M2C_UNK, s32);           /* extern */
-M2C_UNK WorldMap_FreeModel(s32 *);                 /* extern */
-M2C_UNK WorldMap_FreeSceneActors();                      /* extern */
-extern M2C_UNK data_ov111_020ec1a0;
-extern u8 data_ov111_020ec3f4[];
-extern u8 data_ov111_020ec674[];
+s32 OS_FreeToHeap(s32, s32, s32);
+s32 WorldMap_FreeModel(s32 *);
+s32 WorldMap_FreeSceneActors();
+extern WorldMapState sWorldMapState;
+extern u8 sWorldMapModels[];
+extern u8 sWorldMapWork[];
 
 void WorldMap_FreeBuffers(void) {
-    s32 var_r4;
-    u8 *var_r5;
-    s32 var_r7;
+    s32 i;
+    u8 *model;
+    s32 j;
 
-    OS_FreeToHeap(0, -1, M2C_FIELD(&data_ov111_020ec1a0, s32 *, 4));
+    OS_FreeToHeap(0, -1, sWorldMapState.unk_4);
     WorldMap_FreeSceneActors();
-    var_r5 = data_ov111_020ec3f4;
-    var_r4 = 0;
+    model = sWorldMapModels;
+    i     = 0;
     do {
-        if (((u32) (M2C_FIELD(var_r5, s32 *, 0) << 0x1F) >> 0x1F) != 0) {
-            WorldMap_FreeModel((s32 *) var_r5);
+        if (GET_BITS(M2C_FIELD(model, s32 *, 0), 0, 1) != 0) {
+            WorldMap_FreeModel((s32 *) model);
         }
-        var_r4 += 1;
-        var_r5 += 0x50;
-    } while (var_r4 < 8);
-    var_r7 = 0;
+        i += 1;
+        model += 0x50;
+    } while (i < 8);
+    j = 0;
     do {
-        OS_FreeToHeap(0, -1, M2C_FIELD((data_ov111_020ec674 + (var_r7 * 4)), s32 *, 0x414));
-        var_r7 += 1;
-    } while (var_r7 < 4);
+        OS_FreeToHeap(0, -1, M2C_FIELD((sWorldMapWork + (j * 4)), s32 *, 0x414));
+        j += 1;
+    } while (j < 4);
 }

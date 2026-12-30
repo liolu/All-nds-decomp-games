@@ -8,5 +8,5 @@ Scenario12_UnlockMemoEntries kind:function(arm,size=0x54) addr:0x020cb978
 Scenario12_GameOverUnit0Lost kind:function(arm,size=0x68) addr:0x020cb9cc
 Scenario12_GameOverUnit11Lost kind:function(arm,size=0x68) addr:0x020cba34
 Scenario12_Main kind:function(arm,size=0x1604) addr:0x020cba9c
-data_ov017_020cd0a0 kind:data(any) addr:0x020cd0a0
-data_ov017_020cd0c8 kind:data(any) addr:0x020cd0c8
+gScenario12MemberPosTable kind:data(any) addr:0x020cd0a0
+gScenario12TalkTable kind:data(any) addr:0x020cd0c8

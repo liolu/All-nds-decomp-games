@@ -1,17 +1,17 @@
 #include "m2c.h"
 
-s32 WorldMap_TexFlipBits(s32 arg0, s32 arg1) {
-    s32 var_r0;
+s32 WorldMap_TexFlipBits(s32 modeS, s32 modeT) {
+    s32 bits;
 
-    if (arg0 == 2) {
-        if (arg1 == 2) {
-            var_r0 = 3;
+    if (modeS == 2) {
+        if (modeT == 2) {
+            bits = 3;
         } else {
-            var_r0 = 1;
+            bits = 1;
         }
-        return var_r0;
+        return bits;
     }
-    if (arg1 == 2) {
+    if (modeT == 2) {
         return 2;
     }
     return 0;

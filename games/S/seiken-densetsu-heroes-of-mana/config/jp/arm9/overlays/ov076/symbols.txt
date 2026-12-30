@@ -1,4 +1,4 @@
 Scenario71_SetupBattle kind:function(arm,size=0x198) addr:0x020cb260
 Scenario71_Main kind:function(arm,size=0x4f4) addr:0x020cb3f8
-data_ov076_020cb8ec kind:data(any) addr:0x020cb8ec
-data_ov076_020cb908 kind:data(any) addr:0x020cb908
+gScenario71PartyXTable kind:data(any) addr:0x020cb8ec
+gScenario71PartyZTable kind:data(any) addr:0x020cb908

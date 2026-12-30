@@ -1,11 +1,11 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-extern u8 *data_ov109_020e54c0;
+extern u8 *gShipScreen;
 
 void SetStatusIcon(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
-void PutTouchWaitIconInShip(s32 arg0, s32 arg1, s32 arg2) {
-    u8 *p = data_ov109_020e54c0;
-    SetStatusIcon(0xFF03, 0x4F, arg1, arg2, p[arg0 * 8 + 0x34C], 0, 0, (s32) (p + 0x3C), *(s32 *) (p + 0x18), arg0);
+void PutTouchWaitIconInShip(s32 screen, s32 x, s32 y) {
+    u8 *ship = gShipScreen;
+    SetStatusIcon(0xFF03, 0x4F, x, y, ship[screen * 8 + 0x34C], 0, 0, (s32) (ship + 0x3C), *(s32 *) (ship + 0x18), screen);
 }

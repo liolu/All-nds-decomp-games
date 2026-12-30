@@ -1,42 +1,54 @@
 #include "m2c.h"
 
-struct VA {
-    virtual void f0();
-    virtual void f1();
-    virtual void f2();
-    virtual void f3();
-    virtual void f4();
-    virtual void f5();
-    virtual void f6();
-    virtual void f7();
-    virtual void f8();
+struct VPlayer {
+    virtual void vfunc_00();
+    virtual void vfunc_04();
+    virtual void vfunc_08();
+    virtual void vfunc_0C();
+    virtual void vfunc_10();
+    virtual void vfunc_14();
+    virtual void vfunc_18();
+    virtual void vfunc_1C();
+    virtual void Reset();
+};
+
+struct Vec3 {
+    s32 x, y, z;
+};
+struct MotionPlayer {
+    void *vtable;
+    s32 data;
+    u8 unk_08[0x10];
+    Vec3 position;
+    Vec3 rotation;
+    Vec3 scale;
 };
 
 extern "C" {
-extern u8 data_ov004_020c9900[];
+extern u8 gKeyingMotionPlayerVtable[];
 
-void *KeyingMotionPlayer_Construct(u8 *arg0, s32 arg1) {
-    *(void **) (arg0 + 0)  = (void *) data_ov004_020c9900;
-    *(s32 *) (arg0 + 0x18) = 0;
-    *(s32 *) (arg0 + 0x1C) = 0;
-    *(s32 *) (arg0 + 0x20) = 0;
-    *(s32 *) (arg0 + 0x18) = 0;
-    *(s32 *) (arg0 + 0x1C) = 0;
-    *(s32 *) (arg0 + 0x20) = 0;
-    *(s32 *) (arg0 + 0x24) = 0;
-    *(s32 *) (arg0 + 0x28) = 0;
-    *(s32 *) (arg0 + 0x2C) = 0;
-    *(s32 *) (arg0 + 0x24) = 0;
-    *(s32 *) (arg0 + 0x28) = 0;
-    *(s32 *) (arg0 + 0x2C) = 0;
-    *(s32 *) (arg0 + 0x30) = 0;
-    *(s32 *) (arg0 + 0x34) = 0;
-    *(s32 *) (arg0 + 0x38) = 0;
-    *(s32 *) (arg0 + 0x30) = 0;
-    *(s32 *) (arg0 + 0x34) = 0;
-    *(s32 *) (arg0 + 0x38) = 0;
-    *(s32 *) (arg0 + 4)    = arg1;
-    ((VA *) arg0)->f8();
-    return arg0;
+void *KeyingMotionPlayer_Construct(MotionPlayer *self, s32 data) {
+    self->vtable     = gKeyingMotionPlayerVtable;
+    self->position.x = 0;
+    self->position.y = 0;
+    self->position.z = 0;
+    self->position.x = 0;
+    self->position.y = 0;
+    self->position.z = 0;
+    self->rotation.x = 0;
+    self->rotation.y = 0;
+    self->rotation.z = 0;
+    self->rotation.x = 0;
+    self->rotation.y = 0;
+    self->rotation.z = 0;
+    self->scale.x    = 0;
+    self->scale.y    = 0;
+    self->scale.z    = 0;
+    self->scale.x    = 0;
+    self->scale.y    = 0;
+    self->scale.z    = 0;
+    self->data       = data;
+    ((VPlayer *) self)->Reset();
+    return self;
 }
 }

@@ -1,14 +1,14 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-extern M2C_UNK OSi_ThreadInfo;
+extern s32 OSi_ThreadInfo;
 
 void CPS_SocDatagramMode(void) {
-    void *temp_r1;
+    void *soc;
 
-    temp_r1 = M2C_FIELD(M2C_FIELD(&OSi_ThreadInfo, void **, 4), void **, 0xA4);
-    if (temp_r1 != NULL) {
-        M2C_FIELD(temp_r1, s8 *, 8)     = 0xA;
-        M2C_FIELD(temp_r1, s32 *, 0x44) = 0;
+    soc = M2C_FIELD(M2C_FIELD(&OSi_ThreadInfo, void **, 4), void **, 0xA4);
+    if (soc != NULL) {
+        M2C_FIELD(soc, s8 *, 8)     = 0xA;
+        M2C_FIELD(soc, s32 *, 0x44) = 0;
     }
 }

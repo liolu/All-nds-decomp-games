@@ -1,16 +1,16 @@
 #include "m2c.h"
 
-M2C_UNK MI_CpuFill8(s32 *, M2C_UNK, M2C_UNK);       /* extern */
+s32 MI_CpuFill8(s32 *, s32, s32);
 extern M2C_UNK data_ov123_020d7af0;
 
-void DWCi_Http_FreeBuffer(void *arg0, s32 *arg1) {
-    s32 temp_r1;
-    M2C_UNK (*temp_r3)(M2C_UNK *, s32, M2C_UNK);
+void DWCi_Http_FreeBuffer(void *http, s32 *buf) {
+    s32 ptr;
+    s32 (*freeFunc)(s32 *, s32, s32);
 
-    temp_r1 = *arg1;
-    temp_r3 = M2C_FIELD((u8 *) arg0 + 0x1000, M2C_UNK(**)(M2C_UNK *, s32, M2C_UNK), 0x14);
-    if (temp_r1 != 0) {
-        temp_r3(&data_ov123_020d7af0, temp_r1, 0);
+    ptr      = *buf;
+    freeFunc = M2C_FIELD((u8 *) http + 0x1000, s32(**)(s32 *, s32, s32), 0x14);
+    if (ptr != 0) {
+        freeFunc(&data_ov123_020d7af0, ptr, 0);
     }
-    MI_CpuFill8(arg1, 0, 0x10);
+    MI_CpuFill8(buf, 0, 0x10);
 }

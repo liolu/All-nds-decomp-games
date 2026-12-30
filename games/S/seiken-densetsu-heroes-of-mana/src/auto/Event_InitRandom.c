@@ -1,9 +1,8 @@
 #include "m2c.h"
-
-extern M2C_UNK data_ov119_020edb7c;
+#include "ov119_state.h"
 
 void Event_InitRandom(void) {
-    M2C_FIELD(&data_ov119_020edb7c, s32 *, 0) = 0;
-    M2C_FIELD(&data_ov119_020edb7c, s32 *, 4) = 0x5D588B65;
-    M2C_FIELD(&data_ov119_020edb7c, s32 *, 8) = 0x269EC3;
+    sEventRandom.value      = 0;
+    sEventRandom.multiplier = 0x5D588B65;
+    sEventRandom.increment  = 0x269EC3;
 }

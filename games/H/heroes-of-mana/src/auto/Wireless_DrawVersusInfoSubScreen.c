@@ -1,71 +1,38 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
+#include "ov121_state.h"
 
-typedef struct {
-    u32 w0;
-    u16 h4;
-    u16 pad;
-} Ent;
 extern void Wireless_ClearOamBuffer(void);
 extern void Wireless_DrawSprite(s32, s32, s32, s32);
 extern void Wireless_PushOamEntry(s32, s32, s32, s32, s32, s32, s32, s32);
 
-static inline void GetPos(const Ent *oam, u32 *x, u32 *y) {
-    *x = (oam->w0 & 0x01ff0000) >> 16;
-    *y = oam->w0 & 0x000000ff;
+static inline void GetPos(const WirelessTextSprite *oam, u32 *x, u32 *y) {
+    *x = (oam->attr01 & 0x01ff0000) >> 16;
+    *y = oam->attr01 & 0x000000ff;
 }
-static inline s32 GetEffect(const Ent *oam) {
+static inline s32 GetEffect(const WirelessTextSprite *oam) {
     s32 effect;
-    effect = oam->w0 & 0x00000300;
+    effect = oam->attr01 & 0x00000300;
     if (effect == 0x100 || effect == 0x300) {
         return effect;
     }
-    return effect | (oam->w0 & 0x30000000);
+    return effect | (oam->attr01 & 0x30000000);
 }
-static inline s32 GetShape(const Ent *oam) {
-    return oam->w0 & (0x0000c000 | 0xc0000000);
+static inline s32 GetShape(const WirelessTextSprite *oam) {
+    return oam->attr01 & (0x0000c000 | 0xc0000000);
 }
-static inline s32 GetCharName(const Ent *oam) {
-    return oam->h4 & 0x03ff;
+static inline s32 GetCharName(const WirelessTextSprite *oam) {
+    return oam->attr2 & 0x03ff;
 }
-typedef struct {
-    u32 lo : 16;
-    u32 hi : 16;
-} Hl;
-typedef struct {
-    u32 pa : 1;
-    u32 b1 : 1;
-    u32 pb : 12;
-    u32 n : 4;
-    u32 pc : 14;
-} Fl;
-typedef struct {
-    u8 p0[0x50];
-    Hl s50;
-    Hl s54;
-    Fl s58;
-    u8 p5c[0x50];
-    Hl sac;
-    Hl sb0;
-    Fl sb4;
-    u8 pb8[0x204];
-    s32 f2bc;
-    s32 f2c0;
-    s32 f2c4;
-    s32 f2c8;
-    s32 f2cc;
-    s32 f2d0;
-    s32 f2d4;
-} Md;
-extern Md data_ov121_020f5d60;
-extern Ent data_ov121_020f5e18[];
-extern Ent data_ov121_020f5e58[];
-extern Ent data_ov121_020f5e98[];
-extern Ent data_ov121_020f5ed8[];
-extern Ent data_ov121_020f5fd8[];
-extern Ent data_ov121_020f5f18[];
-extern Ent data_ov121_020f5f58[];
-extern Ent data_ov121_020f5f98[];
+extern WirelessPlayers sWirelessPlayers;
+extern WirelessTextSprite sWirelessVsTextSprites1[];
+extern WirelessTextSprite sWirelessVsTextSprites2[];
+extern WirelessTextSprite sWirelessVsTextSprites3[];
+extern WirelessTextSprite sWirelessVsTextSprites4[];
+extern WirelessTextSprite sWirelessVsTextSprites5[];
+extern WirelessTextSprite sWirelessVsTextSprites6[];
+extern WirelessTextSprite sWirelessVsTextSprites7[];
+extern WirelessTextSprite sWirelessVsTextSprites10[];
 extern s16 data_ov121_020f59a4[];
 extern s16 data_ov121_020f59c4[];
 extern void Wireless_DrawLinkLevelIcon(void);
@@ -75,97 +42,101 @@ extern void Wireless_DrawSpriteNumber(s32, s32, s32, s32, s32, s32, s32);
 void Wireless_DrawVersusInfoSubScreen(void) {
     s32 i;
     s32 j;
-    Ent *p1;
-    Ent *p2;
-    Ent *p3;
-    Ent *p4;
-    Ent *p5;
-    Ent *p6;
-    Ent *p7;
-    Ent *p8;
-    Ent *p9;
-    Ent *p10;
-    Ent *p11;
+    WirelessTextSprite *sprite1;
+    WirelessTextSprite *sprite2;
+    WirelessTextSprite *sprite3;
+    WirelessTextSprite *sprite4;
+    WirelessTextSprite *sprite5;
+    WirelessTextSprite *sprite6;
+    WirelessTextSprite *sprite7;
+    WirelessTextSprite *sprite8;
+    WirelessTextSprite *sprite9;
+    WirelessTextSprite *sprite10;
+    WirelessTextSprite *sprite11;
     u32 px;
     u32 py;
     Wireless_ClearOamBuffer();
     Wireless_DrawLinkLevelIcon();
-    for (i = 0, p1 = data_ov121_020f5e18; i < 8; i++, p1++) {
-        GetPos(p1, &px, &py);
-        Wireless_PushOamEntry(data_ov121_020f5d60.f2c0 + px, py, 0xF, GetCharName(p1), GetEffect(p1), GetShape(p1), 1, 0);
+    for (i = 0, sprite1 = sWirelessVsTextSprites1; i < 8; i++, sprite1++) {
+        GetPos(sprite1, &px, &py);
+        Wireless_PushOamEntry(sWirelessPlayers.textTile1 + px, py, 0xF, GetCharName(sprite1), GetEffect(sprite1),
+                              GetShape(sprite1), 1, 0);
     }
-    for (i = 0, p2 = data_ov121_020f5e58; i < 8; i++, p2++) {
-        GetPos(p2, &px, &py);
-        Wireless_PushOamEntry(data_ov121_020f5d60.f2c4 + px, py, 0xF, GetCharName(p2), GetEffect(p2), GetShape(p2), 1, 0);
+    for (i = 0, sprite2 = sWirelessVsTextSprites2; i < 8; i++, sprite2++) {
+        GetPos(sprite2, &px, &py);
+        Wireless_PushOamEntry(sWirelessPlayers.textTile2 + px, py, 0xF, GetCharName(sprite2), GetEffect(sprite2),
+                              GetShape(sprite2), 1, 0);
     }
-    for (i = 0, p3 = data_ov121_020f5e98; i < 8; i++, p3++) {
-        GetPos(p3, &px, &py);
-        Wireless_PushOamEntry(data_ov121_020f5d60.f2bc + px, py, 0xF, GetCharName(p3), GetEffect(p3), GetShape(p3), 1, 0);
+    for (i = 0, sprite3 = sWirelessVsTextSprites3; i < 8; i++, sprite3++) {
+        GetPos(sprite3, &px, &py);
+        Wireless_PushOamEntry(sWirelessPlayers.textTile3 + px, py, 0xF, GetCharName(sprite3), GetEffect(sprite3),
+                              GetShape(sprite3), 1, 0);
     }
-    for (i = 0, p4 = data_ov121_020f5ed8; i < 8; i++, p4++) {
-        GetPos(p4, &px, &py);
-        Wireless_PushOamEntry(px, py, 0xD, GetCharName(p4), GetEffect(p4), GetShape(p4), 1, 0);
+    for (i = 0, sprite4 = sWirelessVsTextSprites4; i < 8; i++, sprite4++) {
+        GetPos(sprite4, &px, &py);
+        Wireless_PushOamEntry(px, py, 0xD, GetCharName(sprite4), GetEffect(sprite4), GetShape(sprite4), 1, 0);
     }
-    for (i = 0, p5 = data_ov121_020f5fd8; i < 8; i++, p5++) {
-        GetPos(p5, &px, &py);
-        Wireless_PushOamEntry(data_ov121_020f5d60.f2c8 + px, py, 0xF, GetCharName(p5), GetEffect(p5), GetShape(p5), 1, 0);
+    for (i = 0, sprite5 = sWirelessVsTextSprites5; i < 8; i++, sprite5++) {
+        GetPos(sprite5, &px, &py);
+        Wireless_PushOamEntry(sWirelessPlayers.textTile5 + px, py, 0xF, GetCharName(sprite5), GetEffect(sprite5),
+                              GetShape(sprite5), 1, 0);
     }
-    if (!data_ov121_020f5d60.s58.b1) {
-        for (i = 0, p6 = data_ov121_020f5f18; i < 8; i++, p6++) {
-            GetPos(p6, &px, &py);
-            Wireless_PushOamEntry(data_ov121_020f5d60.f2cc + px + 0x3C, py, 0xF, GetCharName(p6), GetEffect(p6), GetShape(p6),
-                                  1, 0);
+    if (!sWirelessPlayers.unk_58_1) {
+        for (i = 0, sprite6 = sWirelessVsTextSprites6; i < 8; i++, sprite6++) {
+            GetPos(sprite6, &px, &py);
+            Wireless_PushOamEntry(sWirelessPlayers.textTile6 + px + 0x3C, py, 0xF, GetCharName(sprite6), GetEffect(sprite6),
+                                  GetShape(sprite6), 1, 0);
         }
     } else {
-        for (i = 0, p7 = data_ov121_020f5f58; i < 8; i++, p7++) {
-            GetPos(p7, &px, &py);
-            Wireless_PushOamEntry(data_ov121_020f5d60.f2d0 + px + 0x3C, py, 0xF, GetCharName(p7), GetEffect(p7), GetShape(p7),
-                                  1, 0);
+        for (i = 0, sprite7 = sWirelessVsTextSprites7; i < 8; i++, sprite7++) {
+            GetPos(sprite7, &px, &py);
+            Wireless_PushOamEntry(sWirelessPlayers.textTile7 + px + 0x3C, py, 0xF, GetCharName(sprite7), GetEffect(sprite7),
+                                  GetShape(sprite7), 1, 0);
         }
     }
-    if (!data_ov121_020f5d60.sb4.b1) {
-        for (i = 0, p8 = data_ov121_020f5f18; i < 8; i++, p8++) {
-            GetPos(p8, &px, &py);
-            Wireless_PushOamEntry(data_ov121_020f5d60.f2cc + px + 0xC4, py, 0xF, GetCharName(p8), GetEffect(p8), GetShape(p8),
-                                  1, 0);
+    if (!sWirelessPlayers.unk_B4_1) {
+        for (i = 0, sprite8 = sWirelessVsTextSprites6; i < 8; i++, sprite8++) {
+            GetPos(sprite8, &px, &py);
+            Wireless_PushOamEntry(sWirelessPlayers.textTile6 + px + 0xC4, py, 0xF, GetCharName(sprite8), GetEffect(sprite8),
+                                  GetShape(sprite8), 1, 0);
         }
     } else {
-        for (i = 0, p9 = data_ov121_020f5f58; i < 8; i++, p9++) {
-            GetPos(p9, &px, &py);
-            Wireless_PushOamEntry(data_ov121_020f5d60.f2d0 + px + 0xC4, py, 0xF, GetCharName(p9), GetEffect(p9), GetShape(p9),
-                                  1, 0);
+        for (i = 0, sprite9 = sWirelessVsTextSprites7; i < 8; i++, sprite9++) {
+            GetPos(sprite9, &px, &py);
+            Wireless_PushOamEntry(sWirelessPlayers.textTile7 + px + 0xC4, py, 0xF, GetCharName(sprite9), GetEffect(sprite9),
+                                  GetShape(sprite9), 1, 0);
         }
     }
-    for (i = 0, p10 = data_ov121_020f5f98; i < 8; i++, p10++) {
-        GetPos(p10, &px, &py);
-        Wireless_PushOamEntry(data_ov121_020f5d60.f2d4 + px + 0x3C, py, 0xE, GetCharName(p10), GetEffect(p10), GetShape(p10),
-                              1, 0);
+    for (i = 0, sprite10 = sWirelessVsTextSprites10; i < 8; i++, sprite10++) {
+        GetPos(sprite10, &px, &py);
+        Wireless_PushOamEntry(sWirelessPlayers.textTile10 + px + 0x3C, py, 0xE, GetCharName(sprite10), GetEffect(sprite10),
+                              GetShape(sprite10), 1, 0);
     }
-    for (i = 0, p11 = data_ov121_020f5f98; i < 8; i++, p11++) {
-        GetPos(p11, &px, &py);
-        Wireless_PushOamEntry(data_ov121_020f5d60.f2d4 + px + 0xC4, py, 0xE, GetCharName(p11), GetEffect(p11), GetShape(p11),
-                              1, 0);
+    for (i = 0, sprite11 = sWirelessVsTextSprites10; i < 8; i++, sprite11++) {
+        GetPos(sprite11, &px, &py);
+        Wireless_PushOamEntry(sWirelessPlayers.textTile10 + px + 0xC4, py, 0xE, GetCharName(sprite11), GetEffect(sprite11),
+                              GetShape(sprite11), 1, 0);
     }
     Wireless_DrawSprite(0x20, 0x10, 0x2D, 1);
     Wireless_DrawSprite(0xC0, 0xD, 0x2E, 1);
     Wireless_DrawSprite(0xD8, 0x10, 0x28, 1);
     Wireless_DrawSprite(0x64, 0x10, 0x27, 1);
     Wireless_DrawSprite(0x80, 0x28, 0x29, 1);
-    Wireless_DrawSpriteNumber(data_ov121_020f5d60.s50.hi, 0xC, 0x4B, 3, 1, 1, 0xB);
-    Wireless_DrawSpriteNumber(data_ov121_020f5d60.s54.lo, 0x44, 0x4B, 3, 1, 1, 0xB);
+    Wireless_DrawSpriteNumber(sWirelessPlayers.hostWins, 0xC, 0x4B, 3, 1, 1, 0xB);
+    Wireless_DrawSpriteNumber(sWirelessPlayers.hostLosses, 0x44, 0x4B, 3, 1, 1, 0xB);
     Wireless_DrawSprite(0x30, 0x50, 0x3A, 1);
     Wireless_DrawSprite(0x68, 0x50, 0x3B, 1);
-    Wireless_DrawSpriteNumber(data_ov121_020f5d60.sac.hi, 0x94, 0x4B, 3, 1, 1, 0xB);
-    Wireless_DrawSpriteNumber(data_ov121_020f5d60.sb0.lo, 0xCC, 0x4B, 3, 1, 1, 0xB);
+    Wireless_DrawSpriteNumber(sWirelessPlayers.guestWins, 0x94, 0x4B, 3, 1, 1, 0xB);
+    Wireless_DrawSpriteNumber(sWirelessPlayers.guestLosses, 0xCC, 0x4B, 3, 1, 1, 0xB);
     Wireless_DrawSprite(0xB8, 0x50, 0x3A, 1);
     Wireless_DrawSprite(0xF0, 0x50, 0x3B, 1);
     for (i = 0, px = 0; i < 8; i++, px += 2) {
-        if (i < data_ov121_020f5d60.s58.n) {
+        if (i < sWirelessPlayers.unk_58_14) {
             Wireless_DrawSprite(data_ov121_020f59a4[px], data_ov121_020f59a4[px + 1], 0x2C, 1);
         } else {
             Wireless_DrawSprite(data_ov121_020f59a4[px], data_ov121_020f59a4[px + 1], 0x2B, 1);
         }
-        if (i < data_ov121_020f5d60.sb4.n) {
+        if (i < sWirelessPlayers.unk_B4_14) {
             Wireless_DrawSprite(data_ov121_020f59c4[px], data_ov121_020f59c4[px + 1], 0x2C, 1);
         } else {
             Wireless_DrawSprite(data_ov121_020f59c4[px], data_ov121_020f59c4[px + 1], 0x2B, 1);

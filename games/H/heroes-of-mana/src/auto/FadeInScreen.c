@@ -1,8 +1,8 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-M2C_UNK FadeInScreenByCount(s32, M2C_UNK, M2C_UNK); /* extern */
+s32 FadeInScreenByCount(s32, s32, s32);
 
-void FadeInScreen(M2C_UNK arg0) {
-    FadeInScreenByCount(arg0, 0x20, 0);
+void FadeInScreen(s32 screenMask) {
+    FadeInScreenByCount(screenMask, 0x20, 0);
 }

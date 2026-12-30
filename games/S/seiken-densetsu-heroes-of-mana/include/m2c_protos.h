@@ -5931,14 +5931,14 @@ s32 TextureImage_GetFormat(void *);
 #ifndef M2C_SELF_TextureImage_GetWidth
 s32 TextureImage_GetWidth(void *);
 #endif
+#ifndef M2C_SELF_TextureImage_GetWidthLog2
+s32 TextureImage_GetWidthLog2(void *);
+#endif
 #ifndef M2C_SELF_TextureImage_GetHeight
 s32 TextureImage_GetHeight(void *);
 #endif
-#ifndef M2C_SELF_TextureImage_GetTexWidth
-s32 TextureImage_GetTexWidth(void *);
-#endif
-#ifndef M2C_SELF_TextureImage_GetTexHeight
-s32 TextureImage_GetTexHeight(void *);
+#ifndef M2C_SELF_TextureImage_GetHeightLog2
+s32 TextureImage_GetHeightLog2(void *);
 #endif
 #ifndef M2C_SELF_TextureImage_GetVramAddr
 s32 TextureImage_GetVramAddr(void *);
@@ -6963,11 +6963,11 @@ void BattleUnit_ReleasePaletteThunk(void);
 #ifndef M2C_SELF_BattleUnit_GetUnitIndex
 s32 BattleUnit_GetUnitIndex(void *);
 #endif
-#ifndef M2C_SELF_BattleUnit_SetSide
-void BattleUnit_SetSide(void *, s8);
+#ifndef M2C_SELF_BattleUnit_SetShadowEnabled
+void BattleUnit_SetShadowEnabled(void *, s8);
 #endif
-#ifndef M2C_SELF_BattleUnit_GetSide
-u8 BattleUnit_GetSide(void *);
+#ifndef M2C_SELF_BattleUnit_GetShadowEnabled
+u8 BattleUnit_GetShadowEnabled(void *);
 #endif
 #ifndef M2C_SELF_BattleUnit_SetAnim
 void BattleUnit_SetAnim(void *, s32);
@@ -8409,11 +8409,11 @@ s32 SpriteSeqList_DeleteDtor(s32);
 #ifndef M2C_SELF_SpriteSeqList_SetData
 s32 SpriteSeqList_SetData(void *, s32);
 #endif
-#ifndef M2C_SELF_SpriteSeqList_GetCount
-u16 SpriteSeqList_GetCount(void *);
+#ifndef M2C_SELF_SpriteSeqList_GetFrameCount
+u16 SpriteSeqList_GetFrameCount(void *);
 #endif
-#ifndef M2C_SELF_SpriteSeqList_GetDuration
-u16 SpriteSeqList_GetDuration(void *);
+#ifndef M2C_SELF_SpriteSeqList_GetStepCount
+u16 SpriteSeqList_GetStepCount(void *);
 #endif
 #ifndef M2C_SELF_SpriteAnim_Destruct
 void *SpriteAnim_Destruct(void *);
@@ -8421,8 +8421,8 @@ void *SpriteAnim_Destruct(void *);
 #ifndef M2C_SELF_SpriteAnim_DeleteDtor
 void *SpriteAnim_DeleteDtor(void *);
 #endif
-#ifndef M2C_SELF_SpriteAnim_SetLoop
-void SpriteAnim_SetLoop(void *, s32);
+#ifndef M2C_SELF_SpriteAnim_SetVisible
+void SpriteAnim_SetVisible(void *, s32);
 #endif
 #ifndef M2C_SELF_SpriteAnim_SetFlagBit1
 void SpriteAnim_SetFlagBit1(void *, s32);
@@ -8442,8 +8442,8 @@ void SpriteAnim_SetColor(void *, void *);
 #ifndef M2C_SELF_SpriteAnim_SetDrawParam
 void SpriteAnim_SetDrawParam(void *, s32);
 #endif
-#ifndef M2C_SELF_SpriteAnim_IsLooping
-s32 SpriteAnim_IsLooping(void *);
+#ifndef M2C_SELF_SpriteAnim_IsVisible
+s32 SpriteAnim_IsVisible(void *);
 #endif
 #ifndef M2C_SELF_SpriteAnim_GetAnimNo
 s32 SpriteAnim_GetAnimNo(void *);

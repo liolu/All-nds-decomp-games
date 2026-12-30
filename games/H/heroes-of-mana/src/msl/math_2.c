@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK _f2d(s32);
+s32 _f2d(s32);
 
 extern s32 __float_nan;
 

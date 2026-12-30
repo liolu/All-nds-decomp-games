@@ -1,7 +1,7 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-extern s8 data_ov123_020db40c[];
+extern s8 kGt2ResponseKey[];
 
 s32 strlen(s8 *);
 s32 gti2VerifyChallenge(u8 *);
@@ -16,7 +16,7 @@ u8 *gti2GetResponse(u8 *out, u8 *in) {
     s32 sel;
     u8 v;
 
-    base = strlen(data_ov123_020db40c);
+    base = strlen(kGt2ResponseKey);
     sel  = gti2VerifyChallenge(in);
     for (i = 0, acc = 0; i < 0x20; i++) {
         if (sel == 0 || i == 0 || i == 0xD) {
@@ -29,8 +29,7 @@ u8 *gti2GetResponse(u8 *out, u8 *in) {
             }
             v = in[i];
             out[i] =
-                MSL_Abs(in[(i * v + data_ov123_020db40c[(i + v) % base]) % 32] ^ data_ov123_020db40c[(c * acc) % base]) % 93 +
-                0x21;
+                MSL_Abs(in[(i * v + kGt2ResponseKey[(i + v) % base]) % 32] ^ kGt2ResponseKey[(c * acc) % base]) % 93 + 0x21;
         }
         acc += 0x4647;
     }

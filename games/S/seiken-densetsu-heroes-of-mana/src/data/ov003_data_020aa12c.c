@@ -1,4 +1,4 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-char data_ov003_020aa12c[32] = "unknown indicate, state = %d\n";
+char sMsgUnknownIndicate[32] = "unknown indicate, state = %d\n";

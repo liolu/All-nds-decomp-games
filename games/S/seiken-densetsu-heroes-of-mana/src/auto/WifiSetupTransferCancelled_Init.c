@@ -1,14 +1,14 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK WifiSetup_PrintMessage(M2C_UNK);               /* extern */
-M2C_UNK WifiSetupApp_SetStateFunc(M2C_UNK *);             /* extern */
-M2C_UNK WifiSetupTransferCancelled_LoadGraphics();                      /* extern */
-extern s8 data_ov123_020dfae4;
-extern M2C_UNK WifiSetupTransferCancelled_FadeIn;
+s32 WifiSetup_PrintMessage(s32);
+s32 WifiSetupApp_SetStateFunc(s32 *);
+s32 WifiSetupTransferCancelled_LoadGraphics();
+extern s8 sTransferCancelledTimer;
+extern s32 WifiSetupTransferCancelled_FadeIn;
 
 void WifiSetupTransferCancelled_Init(void) {
-    data_ov123_020dfae4 = 0;
+    sTransferCancelledTimer = 0;
     WifiSetupTransferCancelled_LoadGraphics();
     WifiSetup_PrintMessage(0x21);
     WifiSetupApp_SetStateFunc(&WifiSetupTransferCancelled_FadeIn);

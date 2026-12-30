@@ -1,8 +1,13 @@
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-void BattleUnit_SetPosition(void *arg0, void *arg1) {
-    M2C_FIELD(arg0, s32 *, 0x90) = (s32) M2C_FIELD(arg1, s32 *, 0);
-    M2C_FIELD(arg0, s32 *, 0x94) = (s32) M2C_FIELD(arg1, s32 *, 4);
-    M2C_FIELD(arg0, s32 *, 0x98) = (s32) M2C_FIELD(arg1, s32 *, 8);
-    M2C_FIELD(arg0, u16 *, 0xB8) = (u16) (M2C_FIELD(arg0, u16 *, 0xB8) | 8);
+typedef struct {
+    s32 x, y, z;
+} Vec3;
+
+void BattleUnit_SetPosition(BattleUnit *self, Vec3 *position) {
+    self->unk_90 = position->x;
+    self->unk_94 = position->y;
+    self->unk_98 = position->z;
+    self->unk_B8 |= 8;
 }

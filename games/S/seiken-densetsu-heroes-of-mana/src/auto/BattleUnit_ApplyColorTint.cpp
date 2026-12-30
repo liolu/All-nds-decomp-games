@@ -1,78 +1,71 @@
+#include "game_state.h"
 #include "m2c.h"
 typedef struct {
     u16 r : 5;
     u16 g : 5;
     u16 b : 5;
-    u16 x : 1;
-} Col;
-typedef struct {
-    u32 a;
-    u32 p0 : 10;
-    u32 alpha : 5;
-    u32 p1 : 17;
-    u8 pad[0x108];
-} Elem;
-struct Sink {
-    virtual void f0();
-    virtual void f1();
-    virtual void f2();
-    virtual void f3();
-    virtual void f4();
-    virtual void f5();
-    virtual void f6();
-    virtual void f7();
-    virtual void set(s32, Col *);
+    u16 unk : 1;
+} Rgb555;
+struct Palette16 {
+    virtual void vfunc_00();
+    virtual void vfunc_04();
+    virtual void vfunc_08();
+    virtual void vfunc_0C();
+    virtual void vfunc_10();
+    virtual void vfunc_14();
+    virtual void vfunc_18();
+    virtual void vfunc_1C();
+    virtual void SetColors(s32, Rgb555 *);
 };
-struct Obj {
-    virtual void f0();
-    virtual void f1();
-    virtual void f2();
-    virtual void f3();
-    virtual void f4();
-    virtual void f5();
-    virtual void f6();
-    virtual void f7();
-    virtual void f8();
-    virtual void f9();
-    virtual s32 test();
-    s32 idx;
-    u8 p0[8];
-    u8 cr;
-    u8 cg;
-    u8 cb;
-    u8 ca;
-    u8 p1[8];
-    Col src[16];
-    Col dst[16];
-    Sink *sink;
+struct BattleUnit {
+    virtual void vfunc_00();
+    virtual void vfunc_04();
+    virtual void vfunc_08();
+    virtual void vfunc_0C();
+    virtual void vfunc_10();
+    virtual void vfunc_14();
+    virtual void vfunc_18();
+    virtual void vfunc_1C();
+    virtual void vfunc_20();
+    virtual void vfunc_24();
+    virtual s32 vfunc_28();
+    s32 unitNo;
+    u8 unk_08[8];
+    u8 red;
+    u8 green;
+    u8 blue;
+    u8 alpha;
+    u8 unk_14[8];
+    Rgb555 baseColors[16];
+    Rgb555 tintedColors[16];
+    Palette16 *palette;
 };
 extern "C" {
-extern Elem data_ov003_020acb90[];
 extern s32 Fx32_Div(s32, s32);
-extern void ScriptAlphaToDis(Elem *, s32, s32);
-void BattleUnit_ApplyColorTint(Obj *o);
+extern void ScriptAlphaToDis(Unit *, s32, s32);
+void BattleUnit_ApplyColorTint(BattleUnit *self);
 }
 
-void BattleUnit_ApplyColorTint(Obj *o) {
+void BattleUnit_ApplyColorTint(BattleUnit *self) {
     u32 r;
     u32 g;
     u32 b;
     s32 i;
-    if (o->sink == 0) {
+    if (self->palette == 0) {
         return;
     }
-    r = (u32) o->cr >> 3;
-    g = (u32) o->cg >> 3;
-    b = (u32) o->cb >> 3;
+    r = (u32) self->red >> 3;
+    g = (u32) self->green >> 3;
+    b = (u32) self->blue >> 3;
     for (i = 0; i < 16; i++) {
-        o->dst[i].r = (u16) Fx32_Div(r * o->src[i].r, 0x1f);
-        o->dst[i].g = (u16) Fx32_Div(g * o->src[i].g, 0x1f);
-        o->dst[i].b = (u16) Fx32_Div(b * o->src[i].b, 0x1f);
+        self->tintedColors[i].r = (u16) Fx32_Div(r * self->baseColors[i].r, 0x1f);
+        self->tintedColors[i].g = (u16) Fx32_Div(g * self->baseColors[i].g, 0x1f);
+        self->tintedColors[i].b = (u16) Fx32_Div(b * self->baseColors[i].b, 0x1f);
     }
-    o->sink->set(0x10, o->dst);
-    if (o->test() != 0) {
-        ScriptAlphaToDis(&data_ov003_020acb90[o->idx], (u32) o->ca >> 3, 1);
+    self->palette->SetColors(0x10, self->tintedColors);
+    if (self->vfunc_28() != 0) {
+        ScriptAlphaToDis(&gUnits[self->unitNo], (u32) self->alpha >> 3, 1);
         return;
     }
-    data_ov003_020acb90[o->idx].alpha = (u32) o->ca >> 3;
+    gUnits[self->unitNo].alpha = (u32) self->alpha >> 3;
 }

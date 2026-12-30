@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-extern M2C_UNK data_ov004_020cc8ec;
+extern M2C_UNK sCameraMotionEventClassName;
 
-M2C_UNK *CameraMotionEventClass_GetName(void) {
-    return &data_ov004_020cc8ec;
+s32 *CameraMotionEventClass_GetName(void) {
+    return &sCameraMotionEventClassName;
 }

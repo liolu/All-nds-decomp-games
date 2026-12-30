@@ -2,4 +2,4 @@
 #include "m2c.h"
 
 char data_ov123_020d8df4[4] = "@";
-char data_ov123_020d8df8[8] = "******";
+char sSetupApSsidMark[8]    = "******";

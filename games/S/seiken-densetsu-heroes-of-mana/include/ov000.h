@@ -16,7 +16,7 @@ typedef struct Ov000Area {
     Ov000Slope *slope;
 } Ov000Area;
 
-/* ov000: the game state that data_ov000_0204d468 points to */
+/* ov000: the game state that gBattle points to */
 typedef struct {
     u8 unk_000[4];
     u32 unk_004_0 : 1;
@@ -75,7 +75,7 @@ typedef struct {
     u16 unk_6;
 } Ov000Cmd;
 
-/* ov000: the state that data_ov000_0204d46c points to */
+/* ov000: the state that gDisplay points to */
 typedef struct {
     u8 unk_0[0x28];
     Ov000Cmd cur;
@@ -116,10 +116,10 @@ typedef struct {
     u32 intrCheck;
 } Ov000Dtcm;
 
-extern Ov000Frame data_ov000_0204d464;
-extern Ov000Game *data_ov000_0204d468;
-extern Ov000State *data_ov000_0204d46c;
-extern Ov000G50 *data_ov000_0204d470;
+extern Ov000Frame gLowLevelWork;
+extern Ov000Game *gBattle;
+extern Ov000State *gDisplay;
+extern Ov000G50 *gMessage;
 extern u8 SDK_AUTOLOAD_DTCM_START[];
 
 #endif

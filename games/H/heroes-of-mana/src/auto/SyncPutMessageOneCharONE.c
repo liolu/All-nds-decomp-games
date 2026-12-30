@@ -1,123 +1,88 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
 typedef struct {
     s16 x;
     s16 y;
-    s16 w;
-    s16 h;
-} Rect;
+    s16 width;
+    s16 height;
+} PaneRect;
 
 typedef struct {
     u32 mode : 2;
-    u32 rest : 30;
-    u16 vram[7];
-    u16 n;
-    Rect r;
-} Sub1c;
+    u32 unk_0_2 : 30;
+    u16 lineTiles[7];
+    u16 lineTileCount;
+    PaneRect rect;
+} PaneView;
 
 typedef struct {
     u8 unk_0[8];
-    u32 bits[14];
-    u32 w40;
-    u32 c012 : 3;
-    u32 b3 : 1;
-    u32 b4 : 1;
-    u32 b5 : 1;
-    u32 p6 : 3;
+    u32 usedTiles[14];
+    u32 firstTile;
+    u32 scrollSteps : 3;
+    u32 printing : 1;
+    u32 waitingKey : 1;
+    u32 waitingChoice : 1;
+    u32 unk_44_6 : 3;
     u32 wait : 8;
-    u32 p17 : 15;
+    u32 unk_44_17 : 15;
     u8 unk_48[4];
-    u32 b012 : 3;
-    u32 pal : 4;
-    u32 p7 : 4;
-    u32 b11 : 1;
-    u32 p12 : 1;
-    u32 face : 10;
-    u32 p23 : 9;
+    u32 linesToScroll : 3;
+    u32 textPalette : 4;
+    u32 framePalette : 4;
+    u32 paneNo : 1;
+    u32 unk_4C_12 : 1;
+    u32 voiceNo : 10;
+    u32 unk_4C_23 : 9;
     u8 unk_50[4];
-    Sub1c s54[2];
+    PaneView panes[2];
     u8 unk_8c[0xb4 - 0x8c];
-    u16 hb4;
-    u16 unk_b6;
-    u8 *pb8;
-    u8 unk_bc[8];
-    u16 *map;
-    u8 *chr;
-    u8 unk_cc[4];
-} Win;
+    u16 lineNo;
+    u16 unk_B6;
+    u8 *textBuffer;
+    u8 unk_BC[8];
+    u16 *screenVram;
+    u8 *charVram;
+    u8 unk_CC[4];
+} WindowView;
 
 typedef struct {
-    void *ctx;
-    u8 *buf;
+    void *context;
+    u8 *base;
     u8 *cur;
     u8 *end;
-} Slot;
+} StackEntry;
 
 typedef struct {
-    u16 f0 : 1;
-    u16 f1 : 1;
-    u16 f2 : 1;
-    u16 f3 : 1;
-    u16 f4 : 1;
-    u16 rest : 11;
-} Flags338;
+    u16 unk_0 : 1;
+    u16 ownerName : 1;
+    u16 unk_2 : 1;
+    u16 unk_3 : 1;
+    u16 useFontC : 1;
+    u16 unk_0_5 : 11;
+} MessageFlags;
 
 typedef struct {
-    Win win[2];
+    WindowView win[2];
     u8 unk_1a0[0x338 - 0x1a0];
-    Flags338 h338;
+    MessageFlags flags;
     u16 unk_33a;
-    u16 h33c;
-    u16 h33e;
-    u16 h340;
-    u16 h342;
-    u16 h344;
-    u16 h346;
-    u8 *w348;
-    Slot slot[16];
+    u16 textColor;
+    u16 unk_33E;
+    u16 lineOffsetX;
+    u16 stringDepth;
+    u16 cursorColumn;
+    u16 choiceCount;
+    u8 *writePos;
+    StackEntry stack[16];
     u8 unk_44c[0x458 - 0x44c];
-    u8 b458;
-} MesG;
+    u8 chosenAnswer;
+} MessageView;
 
-typedef struct {
-    u8 unk_0[0x28];
-    s16 x28;
-    s16 y2a;
-    u8 unk_2c[0x146 - 0x2c];
-    u16 h146;
-    u16 h148;
-    u8 unk_14a[0xaf4 - 0x14a];
-    s32 waf4;
-} G54c;
-
-typedef struct {
-    u8 unk_0[0x20];
-    u32 p0 : 13;
-    u32 b13 : 1;
-    u32 p14 : 18;
-    u8 unk_24[0x78c - 0x24];
-    s32 o78c;
-} G548;
-
-typedef struct {
-    u8 unk_0[0x2a];
-    u16 h2a;
-    s16 h2c;
-    s16 h2e;
-    u8 unk_30[6];
-    u16 a36[3];
-} ComObj;
-
-typedef struct {
-    u8 unk_0[8];
-    ComObj *p8;
-} G6430;
-
-extern MesG *data_ov000_02051550;
-extern G54c *data_ov000_0205154c;
-extern G548 *data_ov000_02051548;
-extern G6430 data_ov003_020b6430;
+extern MessageView *gMessage;
+extern DisplayWork *gDisplay;
 
 s32 GetTouchPanelStatus(void);
 u16 getComIconRect(s32 a, s16 x, s16 y, int lo, int hi);
@@ -129,285 +94,276 @@ void DeleteMessageNextIcon(void);
 void OS_FreeToHeap(int a, s32 b, void *p);
 void PutMessageNextIcon(s32 win);
 u8 *MessageCodeControl(u8 *p, u8 *end, void *ctx, s32 *flag, s32 *lines, s32 win);
-s32 SetNormalMessageFrame(s32 win, s32 b11);
-s32 setOneMojiChr(u16 c, u16 a, u8 *buf, u16 x);
-u16 SearchCanUseBtlBgVramNo(u16 n, u16 win);
+s32 SetNormalMessageFrame(s32 win, s32 pane);
+s32 setOneMojiChr(u16 code, u16 color, u8 *buf, u16 x);
+u16 SearchCanUseBtlBgVramNo(u16 count, u16 win);
 void MIi_CpuCopy16(void *src, void *dst, s32 size);
 
 static inline s32 GetMesHalf(u32 win) {
-    s32 h;
-    if (data_ov000_02051550->h338.f4) {
-        h = data_ov000_02051550->win[win].s54[data_ov000_02051550->win[win].b11].r.h / 2;
+    s32 lines;
+    if (gMessage->flags.useFontC) {
+        lines = gMessage->win[win].panes[gMessage->win[win].paneNo].rect.height / 2;
     } else {
-        h = (data_ov000_02051550->win[win].s54[data_ov000_02051550->win[win].b11].r.h - 1) / 2;
+        lines = (gMessage->win[win].panes[gMessage->win[win].paneNo].rect.height - 1) / 2;
     }
-    return h;
+    return lines;
 }
 
 void SyncPutMessageOneCharONE(s32 win) {
-    u16 k2;
+    u16 tileNo;
     int flag;
     u8 *buf;
     int size;
     s32 x;
-    s32 r;
+    s32 button;
     void *ctx;
-    u16 fill;
+    u16 fillTile;
     u16 *map;
-    Win *w;
-    u16 v;
+    WindowView *window;
+    u16 freedTile;
     int j;
-    u32 c;
+    u32 pixel;
     int i;
     u16 *dst;
     u16 k;
     u8 *p;
-    u16 wd;
+    u16 charWidth;
     s32 tile;
-    u32 pal;
+    u32 framePalette;
     int done;
-    s32 h;
+    s32 columns;
     u8 *end;
-    Rect *rc;
+    PaneRect *frame;
     s32 y;
-    int lo;
-    u16 n;
-    s32 col;
-    u32 hi;
-    u32 b11;
+    int lowNibble;
+    u16 columnCount;
+    s32 color;
+    u32 highNibble;
+    u32 pane;
 
-    done = 0;
-    flag = 0;
-    w    = &data_ov000_02051550->win[win];
-    b11  = w->b11;
-    if (w->b3) {
-        p   = data_ov000_02051550->slot[data_ov000_02051550->h342].cur;
-        end = data_ov000_02051550->slot[data_ov000_02051550->h342].end;
-        ctx = data_ov000_02051550->slot[data_ov000_02051550->h342].ctx;
-        if (w->b5) {
+    done   = 0;
+    flag   = 0;
+    window = &gMessage->win[win];
+    pane   = window->paneNo;
+    if (window->printing) {
+        p   = gMessage->stack[gMessage->stringDepth].cur;
+        end = gMessage->stack[gMessage->stringDepth].end;
+        ctx = gMessage->stack[gMessage->stringDepth].context;
+        if (window->waitingChoice) {
             if (GetTouchPanelStatus() == 3) {
-                r = getComIconRect(data_ov000_02051548->o78c, data_ov000_0205154c->x28, data_ov000_0205154c->y2a, 0xffab,
-                                   0xffaf);
-                if (r != 0xffff) {
-                    data_ov000_02051550->win[(u32) win].b5   = 0;
-                    data_ov000_02051550->win[(u32) win].wait = 0x3c;
-                    data_ov000_02051550->b458                = r - 0xffab;
-                    if (data_ov003_020b6430.p8->h2a == 0x21) {
+                button = getComIconRect(gBattle->icons, gDisplay->touchX, gDisplay->touchY, 0xffab, 0xffaf);
+                if (button != 0xffff) {
+                    gMessage->win[(u32) win].waitingChoice = 0;
+                    gMessage->win[(u32) win].wait          = 0x3c;
+                    gMessage->chosenAnswer                 = button - 0xffab;
+                    if (gComIconHit.cur->animNo == 0x21) {
                         s32 rno;
                         for (rno = 0xffab; rno <= 0xffaf; rno++) {
-                            if (rno != r) {
-                                deleteComObjByComno(&data_ov000_02051548->o78c, rno);
+                            if (rno != button) {
+                                deleteComObjByComno(&gBattle->icons, rno);
                             }
                         }
-                        data_ov003_020b6430.p8->h2e      = 0;
-                        data_ov003_020b6430.p8->h2a      = 0x20;
-                        data_ov003_020b6430.p8->a36[win] = 0x8000;
+                        gComIconHit.cur->animFrame      = 0;
+                        gComIconHit.cur->animNo         = 0x20;
+                        gComIconHit.cur->loadFlags[win] = 0x8000;
                     } else {
                         s32 rno;
                         for (rno = 0xffab; rno <= 0xffaf; rno++) {
-                            if (rno == r) {
-                                data_ov003_020b6430.p8->h2e = 0;
-                                data_ov003_020b6430.p8->h2a += 2;
-                                data_ov003_020b6430.p8->a36[win] = 0x8000;
+                            if (rno == button) {
+                                gComIconHit.cur->animFrame = 0;
+                                gComIconHit.cur->animNo += 2;
+                                gComIconHit.cur->loadFlags[win] = 0x8000;
                                 break;
                             }
                         }
                     }
                 }
             }
-        } else if (w->wait != 0) {
-            w->wait -= data_ov000_0205154c->waf4;
-            if (data_ov000_02051550->win[win].wait == 0 && (p >= end || *p == 0xff)) {
+        } else if (window->wait != 0) {
+            window->wait -= gDisplay->frameStep;
+            if (gMessage->win[win].wait == 0 && (p >= end || *p == 0xff)) {
                 PutMessageEnd(win);
                 EndMessageScreenForDS(win);
             }
-        } else if (w->b4) {
-            if (data_ov000_02051548 != NULL && data_ov000_02051548->b13) {
+        } else if (window->waitingKey) {
+            if (gBattle != NULL && gBattle->tutorialMode) {
                 return;
             }
-            if ((data_ov000_0205154c->h146 & 1) || GetTouchPanelStatus() == 3 || (data_ov000_0205154c->h148 & 2)) {
-                if ((data_ov000_0205154c->h146 & 1) || (data_ov000_0205154c->h148 & 2)) {
+            if ((gDisplay->keysPressed & 1) || GetTouchPanelStatus() == 3 || (gDisplay->keysHeld & 2)) {
+                if ((gDisplay->keysPressed & 1) || (gDisplay->keysHeld & 2)) {
                     Ring_SoundEffect(0x65);
                 }
-                data_ov000_02051550->win[win].b4         = 0;
-                data_ov000_02051550->win[(u32) win].b012 = GetMesHalf(win);
+                gMessage->win[win].waitingKey          = 0;
+                gMessage->win[(u32) win].linesToScroll = GetMesHalf(win);
                 DeleteMessageNextIcon();
                 if (p >= end || *p == 0xff) {
-                    if (data_ov000_02051550->slot[data_ov000_02051550->h342].buf != NULL) {
-                        OS_FreeToHeap(0, -1, data_ov000_02051550->slot[data_ov000_02051550->h342].buf);
-                        data_ov000_02051550->slot[data_ov000_02051550->h342].buf = NULL;
+                    if (gMessage->stack[gMessage->stringDepth].base != NULL) {
+                        OS_FreeToHeap(0, -1, gMessage->stack[gMessage->stringDepth].base);
+                        gMessage->stack[gMessage->stringDepth].base = NULL;
                     }
                     PutMessageEnd(win);
                     EndMessageScreenForDS(win);
                 }
             }
-        } else if (w->c012 != 0) {
-            rc  = &w->s54[(s32) b11].r;
-            pal = w->p7;
-            switch (w->s54[b11].mode) {
+        } else if (window->scrollSteps != 0) {
+            frame        = &window->panes[(s32) pane].rect;
+            framePalette = window->framePalette;
+            switch (window->panes[pane].mode) {
                 case 0:
-                    fill = 0;
+                    fillTile = 0;
                     break;
                 case 1:
-                    fill = (u16) w->w40 + 7 + (pal << 12);
+                    fillTile = (u16) window->firstTile + 7 + (framePalette << 12);
                     break;
             }
-            map = data_ov000_02051550->win[win].map;
-            for (i = rc->y + 1; i < rc->y + rc->h - 1; i++) {
-                for (j = rc->x + 1; j < rc->x + rc->w; j++) {
+            map = gMessage->win[win].screenVram;
+            for (i = frame->y + 1; i < frame->y + frame->height - 1; i++) {
+                for (j = frame->x + 1; j < frame->x + frame->width; j++) {
                     map[i * 32 + j] = map[(i + 1) * 32 + j];
                 }
             }
-            for (j = rc->x + 1; j < rc->x + rc->w; j++) {
-                *(map + j + (rc->y + rc->h - 1) * 32) = fill;
+            for (j = frame->x + 1; j < frame->x + frame->width; j++) {
+                *(map + j + (frame->y + frame->height - 1) * 32) = fillTile;
             }
-            data_ov000_02051550->win[win].c012--;
-            if (data_ov000_02051550->win[win].c012 == 0) {
-                v = data_ov000_02051550->win[(u32) win].s54[(s32) b11].vram[0];
-                data_ov000_02051550->win[(u32) win].hb4--;
+            gMessage->win[win].scrollSteps--;
+            if (gMessage->win[win].scrollSteps == 0) {
+                freedTile = gMessage->win[(u32) win].panes[(s32) pane].lineTiles[0];
+                gMessage->win[(u32) win].lineNo--;
                 for (i = 0; i < GetMesHalf(win); i++) {
-                    data_ov000_02051550->win[(u32) win].s54[(s32) b11].vram[i] =
-                        data_ov000_02051550->win[(u32) win].s54[(s32) b11].vram[i + 1];
+                    gMessage->win[(u32) win].panes[(s32) pane].lineTiles[i] =
+                        gMessage->win[(u32) win].panes[(s32) pane].lineTiles[i + 1];
                 }
-                for (k = 0; k < data_ov000_02051550->win[win].s54[(s32) b11].n; k++) {
-                    data_ov000_02051550->win[win].bits[(v + k) >> 5] &= ~(1 << ((v + k) & 0x1f));
+                for (k = 0; k < gMessage->win[win].panes[(s32) pane].lineTileCount; k++) {
+                    gMessage->win[win].usedTiles[(freedTile + k) >> 5] &= ~(1 << ((freedTile + k) & 0x1f));
                 }
             }
         } else {
-            h = 0;
+            columns = 0;
             while (p >= end || *p == 0xff) {
-                if (data_ov000_02051550->slot[data_ov000_02051550->h342].buf != NULL) {
-                    OS_FreeToHeap(0, -1, data_ov000_02051550->slot[data_ov000_02051550->h342].buf);
-                    data_ov000_02051550->slot[data_ov000_02051550->h342].buf = NULL;
+                if (gMessage->stack[gMessage->stringDepth].base != NULL) {
+                    OS_FreeToHeap(0, -1, gMessage->stack[gMessage->stringDepth].base);
+                    gMessage->stack[gMessage->stringDepth].base = NULL;
                 }
-                data_ov000_02051550->h338.f1 = 0;
-                if (data_ov000_02051550->h342 == 0) {
+                gMessage->flags.ownerName = 0;
+                if (gMessage->stringDepth == 0) {
                     done = 1;
                     break;
                 }
-                data_ov000_02051550->h342--;
-                p   = data_ov000_02051550->slot[data_ov000_02051550->h342].cur;
-                end = data_ov000_02051550->slot[data_ov000_02051550->h342].end;
-                ctx = data_ov000_02051550->slot[data_ov000_02051550->h342].ctx;
+                gMessage->stringDepth--;
+                p   = gMessage->stack[gMessage->stringDepth].cur;
+                end = gMessage->stack[gMessage->stringDepth].end;
+                ctx = gMessage->stack[gMessage->stringDepth].context;
             }
             if (done) {
-                data_ov000_02051550->win[win].b4 = 1;
+                gMessage->win[win].waitingKey = 1;
                 PutMessageNextIcon(win);
             } else if (*p >= 0xe0) {
-                p = MessageCodeControl(p, end, ctx, &flag, &h, win);
+                p = MessageCodeControl(p, end, ctx, &flag, &columns, win);
                 if (p == NULL) {
                     return;
                 }
             } else {
-                if (SetNormalMessageFrame(win, b11) == 0) {
+                if (SetNormalMessageFrame(win, pane) == 0) {
                     return;
                 }
-                wd = setOneMojiChr((p[0] << 8) | p[1], data_ov000_02051550->h33c, data_ov000_02051550->w348,
-                                   data_ov000_02051550->h340);
+                charWidth = setOneMojiChr((p[0] << 8) | p[1], gMessage->textColor, gMessage->writePos, gMessage->lineOffsetX);
                 p += 2;
-                h += (data_ov000_02051550->h340 + wd) >> 3;
-                data_ov000_02051550->h340 = (data_ov000_02051550->h340 + wd) & 7;
-                flag                      = 1;
+                columns += (gMessage->lineOffsetX + charWidth) >> 3;
+                gMessage->lineOffsetX = (gMessage->lineOffsetX + charWidth) & 7;
+                flag                  = 1;
             }
-            data_ov000_02051550->slot[data_ov000_02051550->h342].cur = p;
+            gMessage->stack[gMessage->stringDepth].cur = p;
             if (flag) {
-                switch (data_ov000_02051550->win[win].s54[(s32) b11].mode) {
+                switch (gMessage->win[win].panes[(s32) pane].mode) {
                     case 0:
-                        col = 0;
+                        color = 0;
                         break;
                     case 1:
-                        col = 9;
+                        color = 9;
                         break;
                 }
-                if (data_ov000_02051550->h340 & 7) {
-                    n = h + 1;
+                if (gMessage->lineOffsetX & 7) {
+                    columnCount = columns + 1;
                 } else {
-                    n = h;
+                    columnCount = columns;
                 }
-                size = n << 6;
-                buf  = data_ov000_02051550->w348;
+                size = columnCount << 6;
+                buf  = gMessage->writePos;
                 for (x = 0; x < size; x++) {
-                    c      = buf[x];
-                    hi     = (c & 0xf0) ? (c & 0xf0) : (col << 4);
-                    lo     = (c & 0xf) ? (c & 0xf) : col;
-                    buf[x] = lo | hi;
+                    pixel      = buf[x];
+                    highNibble = (pixel & 0xf0) ? (pixel & 0xf0) : (color << 4);
+                    lowNibble  = (pixel & 0xf) ? (pixel & 0xf) : color;
+                    buf[x]     = lowNibble | highNibble;
                 }
-                if (data_ov000_02051550->win[win].s54[(s32) b11].n >= (data_ov000_02051550->h344 + n) * 2) {
-                    if (data_ov000_02051550->win[(u32) win].s54[(s32) b11].vram[data_ov000_02051550->win[(u32) win].hb4] ==
-                        0) {
-                        data_ov000_02051550->win[(u32) win].s54[b11].vram[data_ov000_02051550->win[(u32) win].hb4] =
-                            SearchCanUseBtlBgVramNo(data_ov000_02051550->win[win].s54[(s32) b11].n, win);
-                        k2 = 0;
-                        if (k2 < data_ov000_02051550->win[(u32) win].s54[b11].n) {
+                if (gMessage->win[win].panes[(s32) pane].lineTileCount >= (gMessage->cursorColumn + columnCount) * 2) {
+                    if (gMessage->win[(u32) win].panes[(s32) pane].lineTiles[gMessage->win[(u32) win].lineNo] == 0) {
+                        gMessage->win[(u32) win].panes[pane].lineTiles[gMessage->win[(u32) win].lineNo] =
+                            SearchCanUseBtlBgVramNo(gMessage->win[win].panes[(s32) pane].lineTileCount, win);
+                        tileNo = 0;
+                        if (tileNo < gMessage->win[(u32) win].panes[pane].lineTileCount) {
                             do {
-                                data_ov000_02051550->win[win].bits[(k2 + data_ov000_02051550->win[win]
-                                                                             .s54[(s32) b11]
-                                                                             .vram[data_ov000_02051550->win[win].hb4]) >>
-                                                                   5] |=
-                                    1 << ((k2 + data_ov000_02051550->win[win]
-                                                    .s54[(s32) b11]
-                                                    .vram[data_ov000_02051550->win[win].hb4]) &
+                                gMessage->win[win]
+                                    .usedTiles[(tileNo +
+                                                gMessage->win[win].panes[(s32) pane].lineTiles[gMessage->win[win].lineNo]) >>
+                                               5] |=
+                                    1 << ((tileNo +
+                                           gMessage->win[win].panes[(s32) pane].lineTiles[gMessage->win[win].lineNo]) &
                                           0x1f);
-                            } while (++k2 < data_ov000_02051550->win[win].s54[(s32) b11].n);
+                            } while (++tileNo < gMessage->win[win].panes[(s32) pane].lineTileCount);
                         }
                     }
-                    MIi_CpuCopy16(data_ov000_02051550->w348,
-                                  data_ov000_02051550->win[(u32) win].chr +
-                                      ((data_ov000_02051550->win[(u32) win]
-                                            .s54[(s32) b11]
-                                            .vram[data_ov000_02051550->win[(u32) win].hb4] +
-                                        data_ov000_02051550->h344 * 2)
+                    MIi_CpuCopy16(gMessage->writePos,
+                                  gMessage->win[(u32) win].charVram +
+                                      ((gMessage->win[(u32) win].panes[(s32) pane].lineTiles[gMessage->win[(u32) win].lineNo] +
+                                        gMessage->cursorColumn * 2)
                                        << 5),
                                   size);
-                    if (data_ov000_02051550->h338.f4) {
-                        x   = data_ov000_02051550->h344 + data_ov000_02051550->win[(u32) win].s54[b11].r.x;
-                        y   = data_ov000_02051550->win[(u32) win].s54[b11].r.y;
-                        dst = data_ov000_02051550->win[(u32) win].map + x +
-                              ((y + data_ov000_02051550->win[(u32) win].hb4 * 2) << 5);
+                    if (gMessage->flags.useFontC) {
+                        x   = gMessage->cursorColumn + gMessage->win[(u32) win].panes[pane].rect.x;
+                        y   = gMessage->win[(u32) win].panes[pane].rect.y;
+                        dst = gMessage->win[(u32) win].screenVram + x + ((y + gMessage->win[(u32) win].lineNo * 2) << 5);
                     } else {
-                        y   = data_ov000_02051550->win[(u32) win].s54[b11].r.y + 1;
-                        x   = data_ov000_02051550->h344 + data_ov000_02051550->win[(u32) win].s54[b11].r.x + 1;
-                        dst = data_ov000_02051550->win[(u32) win].map + x +
-                              ((y + data_ov000_02051550->win[(u32) win].hb4 * 2) << 5);
+                        y   = gMessage->win[(u32) win].panes[pane].rect.y + 1;
+                        x   = gMessage->cursorColumn + gMessage->win[(u32) win].panes[pane].rect.x + 1;
+                        dst = gMessage->win[(u32) win].screenVram + x + ((y + gMessage->win[(u32) win].lineNo * 2) << 5);
                     }
-                    tile = (data_ov000_02051550->win[(u32) win].s54[(s32) b11].vram[data_ov000_02051550->win[(u32) win].hb4] +
-                            data_ov000_02051550->h344 * 2) |
-                           (data_ov000_02051550->win[(u32) win].p7 << 12);
-                    for (i = 0; i < n; i++) {
+                    tile = (gMessage->win[(u32) win].panes[(s32) pane].lineTiles[gMessage->win[(u32) win].lineNo] +
+                            gMessage->cursorColumn * 2) |
+                           (gMessage->win[(u32) win].framePalette << 12);
+                    for (i = 0; i < columnCount; i++) {
                         dst[0]  = tile;
                         dst[32] = tile + 1;
                         tile += 2;
                         dst++;
                     }
-                    if (data_ov000_02051550->win[win].face != 0x3ff) {
-                        Ring_SoundEffect(data_ov000_02051550->win[win].face);
+                    if (gMessage->win[win].voiceNo != 0x3ff) {
+                        Ring_SoundEffect(gMessage->win[win].voiceNo);
                     }
                 }
-                data_ov000_02051550->w348 += h << 6;
-                data_ov000_02051550->h344 += h;
-                if (data_ov000_02051550->h344 >= 0x20) {
-                    data_ov000_02051550->w348 = data_ov000_02051550->win[win].pb8;
+                gMessage->writePos += columns << 6;
+                gMessage->cursorColumn += columns;
+                if (gMessage->cursorColumn >= 0x20) {
+                    gMessage->writePos = gMessage->win[win].textBuffer;
                 }
             }
-            if (data_ov000_02051550->win[win].hb4 >= GetMesHalf(win)) {
-                if (data_ov000_02051550->win[(u32) win].b012 != 0) {
-                    data_ov000_02051550->win[(u32) win].b012--;
+            if (gMessage->win[win].lineNo >= GetMesHalf(win)) {
+                if (gMessage->win[(u32) win].linesToScroll != 0) {
+                    gMessage->win[(u32) win].linesToScroll--;
                 }
-                if (data_ov000_02051550->win[win].b012 == 0) {
-                    if (data_ov000_02051550->slot[data_ov000_02051550->h342].cur <
-                        data_ov000_02051550->slot[data_ov000_02051550->h342].end) {
-                        if (*data_ov000_02051550->slot[data_ov000_02051550->h342].cur == 0xe2) {
-                            data_ov000_02051550->slot[data_ov000_02051550->h342].cur++;
-                        } else if (*data_ov000_02051550->slot[data_ov000_02051550->h342].cur == 0xf2) {
-                            data_ov000_02051550->slot[data_ov000_02051550->h342].cur++;
-                            data_ov000_02051550->h338.f2 = 1;
+                if (gMessage->win[win].linesToScroll == 0) {
+                    if (gMessage->stack[gMessage->stringDepth].cur < gMessage->stack[gMessage->stringDepth].end) {
+                        if (*gMessage->stack[gMessage->stringDepth].cur == 0xe2) {
+                            gMessage->stack[gMessage->stringDepth].cur++;
+                        } else if (*gMessage->stack[gMessage->stringDepth].cur == 0xf2) {
+                            gMessage->stack[gMessage->stringDepth].cur++;
+                            gMessage->flags.unk_2 = 1;
                         }
                     }
-                    data_ov000_02051550->win[win].b4 = 1;
+                    gMessage->win[win].waitingKey = 1;
                     PutMessageNextIcon(win);
                 }
-                if (*data_ov000_02051550->slot[data_ov000_02051550->h342].cur < 0xe0) {
-                    data_ov000_02051550->win[win].c012 = 2;
+                if (*gMessage->stack[gMessage->stringDepth].cur < 0xe0) {
+                    gMessage->win[win].scrollSteps = 2;
                 }
             }
         }

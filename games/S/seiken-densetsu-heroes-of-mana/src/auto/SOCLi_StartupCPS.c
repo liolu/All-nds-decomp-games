@@ -1,5 +1,6 @@
 /* compiler: 1.2/sp2p3 */
-typedef unsigned int u32;
+#include "m2c.h"
+#include "ov123_state.h"
 typedef struct Cf {
     int a0;
     char pad[0x14];
@@ -8,21 +9,14 @@ typedef struct Cf {
     int a24, a28, a2c, a30;
     u32 a34;
 } Cf;
-typedef struct Out {
-    int a0, a4, a8;
-    void *ac;
-    void *a10;
-    int a14, a18, a1c, a20, a24, a28, a2c;
-} Out;
 typedef struct Hd {
     char pad[0x18];
     int (*f18)(int);
 } Hd;
-extern Hd *data_ov123_020dbee0;
-extern char data_ov123_020d5100[];
-extern int data_ov123_020da700;
-extern int data_ov123_020dbee4, data_ov123_020dbee8, data_ov123_020dbeec;
-extern Out data_ov123_020dbef4;
+extern Hd *sSoclConfig;
+extern char sSoclTcpSocketParam[];
+extern int sMyIp;
+extern int data_ov123_020dbee4, sSoclMyIp, sSoclDhcpFlags;
 extern char CPSi_RecvCallbackFunc, SOCL_LinkIsOn, SOCLi_DhcpTimeout, SOCLi_SetMyIP, SOCLi_TrashSocket;
 extern void MI_CpuFill8(void *, int, int);
 extern void CPS_SetThreadPriority(int);
@@ -31,28 +25,28 @@ extern void CPS_SetScavengerCallback(void *);
 extern void CPS_Startup(void *);
 
 void SOCLi_StartupCPS(void) {
-    Out *o = &data_ov123_020dbef4;
-    Cf *c  = (Cf *) data_ov123_020dbee0;
+    CpsConfig *o = &sCpsConfig;
+    Cf *c        = (Cf *) sSoclConfig;
     int r0, r2;
     u32 ip;
     MI_CpuFill8(o, 0, 0x30);
-    o->a4  = c->a18;
-    o->a8  = c->a1c;
-    o->a10 = &SOCL_LinkIsOn;
-    o->a14 = 0;
-    o->a18 = 0;
-    o->a2c = data_ov123_020dbee4;
-    r0     = c->a24;
+    o->alloc     = c->a18;
+    o->free      = c->a1c;
+    o->linkIsOn  = &SOCL_LinkIsOn;
+    o->unk_14    = 0;
+    o->unk_18    = 0;
+    o->yieldWait = data_ov123_020dbee4;
+    r0           = c->a24;
     if (r0 != 0) {
-        o->a20 = r0;
+        o->unk_20 = r0;
     } else {
-        o->a20 = 0x4000;
+        o->unk_20 = 0x4000;
     }
     r0 = c->a28;
     if (r0 != 0) {
-        o->a1c = r0;
+        o->unk_1C = r0;
     } else {
-        o->a1c = data_ov123_020dbee0->f18(o->a20);
+        o->unk_1C = sSoclConfig->f18(o->unk_20);
     }
     r0 = c->a30;
     ip = c->a34;
@@ -62,19 +56,19 @@ void SOCLi_StartupCPS(void) {
     if (ip == 0) {
         ip = 0x10c0;
     }
-    o->a24                               = r0 - 0x28;
-    *(short *) (data_ov123_020d5100 + 2) = ip;
-    *(short *) (data_ov123_020d5100 + 4) = (int) ip / 2;
-    data_ov123_020da700                  = 0;
+    o->myMss                             = r0 - 0x28;
+    *(short *) (sSoclTcpSocketParam + 2) = ip;
+    *(short *) (sSoclTcpSocketParam + 4) = (int) ip / 2;
+    sMyIp                                = 0;
     if (c->a0 != 0) {
-        data_ov123_020dbeec = 1;
-        o->a0               = 0;
-        o->ac               = &SOCLi_DhcpTimeout;
-        o->a28              = data_ov123_020dbee8;
+        sSoclDhcpFlags  = 1;
+        o->mode         = 0;
+        o->dhcpCallback = &SOCLi_DhcpTimeout;
+        o->requestedIp  = sSoclMyIp;
     } else {
-        data_ov123_020dbeec = 0;
-        o->a0               = 1;
-        o->ac               = &SOCLi_SetMyIP;
+        sSoclDhcpFlags  = 0;
+        o->mode         = 1;
+        o->dhcpCallback = &SOCLi_SetMyIP;
     }
     r2 = c->a2c;
     if (r2 == 0) {

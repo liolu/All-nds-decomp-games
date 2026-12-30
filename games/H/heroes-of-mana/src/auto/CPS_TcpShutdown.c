@@ -1,19 +1,19 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-M2C_UNK CPSi_TcpShutdownRaw(void *);                /* extern */
-M2C_UNK CPSi_SslShutdown(void *);                /* extern */
-extern M2C_UNK OSi_ThreadInfo;
+s32 CPSi_TcpShutdownRaw(void *);
+s32 CPSi_SslShutdown(void *);
+extern s32 OSi_ThreadInfo;
 
 void CPS_TcpShutdown(void) {
-    void *temp_r4;
+    void *soc;
 
-    temp_r4 = M2C_FIELD(M2C_FIELD(&OSi_ThreadInfo, void **, 4), void **, 0xA4);
-    if (temp_r4 == NULL) {
+    soc = M2C_FIELD(M2C_FIELD(&OSi_ThreadInfo, void **, 4), void **, 0xA4);
+    if (soc == NULL) {
         return;
     }
-    if (M2C_FIELD(temp_r4, u8 *, 9) != 0) {
-        CPSi_SslShutdown(temp_r4);
+    if (M2C_FIELD(soc, u8 *, 9) != 0) {
+        CPSi_SslShutdown(soc);
     }
-    CPSi_TcpShutdownRaw(temp_r4);
+    CPSi_TcpShutdownRaw(soc);
 }

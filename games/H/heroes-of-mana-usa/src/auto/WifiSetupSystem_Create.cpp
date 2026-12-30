@@ -10,7 +10,7 @@ struct VA {
 };
 
 extern "C" {
-extern void *data_ov123_020e47c8;
+extern void *sWifiSystem;
 void *MSL_OperatorNew(s32);
 void *WifiSetupPlatform_Acquire(void);
 void *WifiSetupSystem_Ctor(void);
@@ -24,7 +24,7 @@ s32 WifiSetupSystem_Create(void) {
     if (r0 != 0) {
         r0 = WifiSetupSystem_Ctor();
     }
-    data_ov123_020e47c8 = r0;
+    sWifiSystem = r0;
     if (((VA *) ((u8 *) r0 + 0xEFC))->f3() == 0) {
         return 4;
     }

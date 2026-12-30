@@ -22,7 +22,7 @@ typedef struct D {
 } D;
 extern D cardi_common;
 
-s32 CARDi_TryReadCardDma(u32 *arg0) {
+s32 CARDi_TryReadCardDma(u32 *romStat) {
     s32 r4;
     s32 sv;
     s32 r1b;
@@ -68,7 +68,7 @@ s32 CARDi_TryReadCardDma(u32 *arg0) {
     if (r6 != 0 && r4 != 0) {
         r5 = 1;
     }
-    arg0[1] = (*(u32 *) 0x027FFE60 & ~0x07000000) | 0xA1000000;
+    romStat[1] = (*(u32 *) 0x027FFE60 & ~0x07000000) | 0xA1000000;
     if (r5 != 0) {
         sv = OS_DisableInterrupts();
         IC_InvalidateRange(r8, r4);

@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-extern M2C_UNK data_ov004_020cfa10;
+extern M2C_UNK gCameraColorEventClass;
 
-M2C_UNK *CameraColorEvent_GetStaticClassSlot(void) {
-    return &data_ov004_020cfa10;
+s32 *CameraColorEvent_GetStaticClassSlot(void) {
+    return &gCameraColorEventClass;
 }

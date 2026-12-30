@@ -472,7 +472,7 @@ WMMpRecvData *WM_ReadMPData(const WMMpRecvHeader *header, u16 aid) {
         return ((void *) 0);
     }
 
-    DC_InvalidateRange(&(p->status->child_bitmap), 2);
+    DC_InvalidateRange(&p->status->child_bitmap, 2);
 
     if (0 == (p->status->child_bitmap & (0x0001 << aid))) {
         return ((void *) 0);

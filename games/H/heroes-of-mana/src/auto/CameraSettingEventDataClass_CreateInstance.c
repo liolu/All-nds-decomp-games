@@ -1,19 +1,27 @@
 #include "m2c.h"
 
-void *MSL_OperatorNew(M2C_UNK);                       /* extern */
-M2C_UNK SceneEventData_Construct();                      /* extern */
-extern M2C_UNK data_ov004_020cee00;
+typedef struct {
+    void *vtable;
+    u8 pad_4[0xC];
+    s32 unk_10;
+    s32 unk_14;
+    s32 unk_18;
+} CameraSettingEventData;
+
+void *MSL_OperatorNew(s32);
+s32 SceneEventData_Construct();
+extern M2C_UNK gCameraSettingEventDataVtable;
 
 void *CameraSettingEventDataClass_CreateInstance(void) {
-    void *temp_r0;
+    CameraSettingEventData *obj;
 
-    temp_r0 = MSL_OperatorNew(0x1C);
-    if (temp_r0 != NULL) {
+    obj = MSL_OperatorNew(0x1C);
+    if (obj != NULL) {
         SceneEventData_Construct();
-        M2C_FIELD(temp_r0, M2C_UNK **, 0) = &data_ov004_020cee00;
-        M2C_FIELD(temp_r0, s32 *, 0x10)   = 0;
-        M2C_FIELD(temp_r0, s32 *, 0x14)   = 0;
-        M2C_FIELD(temp_r0, s32 *, 0x18)   = 0;
+        obj->vtable = &gCameraSettingEventDataVtable;
+        obj->unk_10 = 0;
+        obj->unk_14 = 0;
+        obj->unk_18 = 0;
     }
-    return temp_r0;
+    return obj;
 }

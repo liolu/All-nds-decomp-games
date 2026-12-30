@@ -1,16 +1,16 @@
 #include "m2c.h"
 
-M2C_UNK MD5Final(M2C_UNK *, M2C_UNK *);  /* extern */
-M2C_UNK MD5Update(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK MD5Init(M2C_UNK *);             /* extern */
-M2C_UNK MD5Print(M2C_UNK *, M2C_UNK);    /* extern */
+s32 MD5Final(s32 *, s32 *);
+s32 MD5Update(s32 *, s32, s32);
+s32 MD5Init(s32 *);
+s32 MD5Print(s32 *, s32);
 
-void MD5Digest(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2) {
-    u8 sp0[0x10];
-    u8 sp10[0x58];
+void MD5Digest(s32 input, s32 len, s32 output) {
+    u8 digest[0x10];
+    u8 context[0x58];
 
-    MD5Init(sp10);
-    MD5Update(sp10, arg0, arg1);
-    MD5Final(sp0, sp10);
-    MD5Print(sp0, arg2);
+    MD5Init(context);
+    MD5Update(context, input, len);
+    MD5Final(digest, context);
+    MD5Print(digest, output);
 }

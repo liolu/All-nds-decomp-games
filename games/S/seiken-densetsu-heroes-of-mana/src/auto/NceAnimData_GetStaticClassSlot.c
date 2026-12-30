@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-extern M2C_UNK data_ov004_020caa5c;
+extern M2C_UNK gNceAnimDataClass;
 
-M2C_UNK *NceAnimData_GetStaticClassSlot(void) {
-    return &data_ov004_020caa5c;
+s32 *NceAnimData_GetStaticClassSlot(void) {
+    return &gNceAnimDataClass;
 }

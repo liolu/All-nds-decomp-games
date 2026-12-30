@@ -1,12 +1,12 @@
 #include "m2c.h"
 
-M2C_UNK Sally_DrawAnimCell();                      /* extern */
+s32 Sally_DrawAnimCell();
 
-void Sally_DrawCellClipped(void *arg0, s32 arg1) {
-    if (arg1 <= 0x18) {
+void Sally_DrawCellClipped(void *cell, s32 y) {
+    if (y <= 0x18) {
         return;
     }
-    if (arg1 > 0xA0) {
+    if (y > 0xA0) {
         return;
     }
     Sally_DrawAnimCell();

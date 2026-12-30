@@ -1,16 +1,16 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK PMi_SendLEDPatternCommand(M2C_UNK);                     /* extern */
-s32 PM_GetLEDPattern(s32 *);                           /* extern */
+s32 PMi_SendLEDPatternCommand(s32);
+s32 PM_GetLEDPattern(s32 *);
 
 void WifiSetup_KeepLedBlink(void) {
-    s32 sp0;
+    s32 pattern;
 
-    if (PM_GetLEDPattern(&sp0) != 0) {
+    if (PM_GetLEDPattern(&pattern) != 0) {
         return;
     }
-    if (sp0 == 0xF) {
+    if (pattern == 0xF) {
         return;
     }
     PMi_SendLEDPatternCommand(0xF);

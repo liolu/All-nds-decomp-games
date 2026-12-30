@@ -22,7 +22,7 @@ s32 WifiSetup_FindSetupAccessPoint(void) {
     prev   = NULL;
     result = -1;
     sel    = 0;
-    size   = data_ov123_020e3080 * sizeof(Ent) + 0x34;
+    size   = sLinkMaxAps * sizeof(Ent) + 0x34;
     list   = (EntList *) WifiSetup_Calloc(1, size);
     if (list == NULL) {
         goto end;
@@ -31,8 +31,8 @@ s32 WifiSetup_FindSetupAccessPoint(void) {
     if (prev == NULL) {
         goto end;
     }
-    for (attempt = 0; attempt < 30 && data_ov123_020e3020 == 0; attempt++) {
-        if (WifiSetup_GetTimeMs() >= data_ov123_020dd55c) {
+    for (attempt = 0; attempt < 30 && sSimpleStartCancel == 0; attempt++) {
+        if (WifiSetup_GetTimeMs() >= sSimpleStartDeadline) {
             break;
         }
         if (WifiSetupLink_StartSearch(0, 0, 0, 0x30BFFE) == 0) {
@@ -45,7 +45,7 @@ s32 WifiSetup_FindSetupAccessPoint(void) {
         maxEntries = 0;
         do {
             OS_Sleep(10);
-            if (WifiSetup_GetTimeMs() >= data_ov123_020dd55c || data_ov123_020e3020 != 0) {
+            if (WifiSetup_GetTimeMs() >= sSimpleStartDeadline || sSimpleStartCancel != 0) {
                 break;
             }
             while ((eventCode = WifiSetupLink_PopEvent()) != 0) {
@@ -54,7 +54,7 @@ s32 WifiSetup_FindSetupAccessPoint(void) {
                         loop = 0;
                         break;
                     case 5:
-                        found = WifiSetupLink_CopyApList(data_ov123_020e306c, data_ov123_020e3080);
+                        found = WifiSetupLink_CopyApList(sLinkApList, sLinkMaxAps);
                         if (found > maxEntries) {
                             maxEntries = found;
                             OS_CancelAlarm(alarm);
@@ -81,15 +81,15 @@ s32 WifiSetup_FindSetupAccessPoint(void) {
         OS_CancelAlarm(alarm);
         while (WifiSetupLink_PopEvent() != 0) {
         }
-        if (data_ov123_020e3020 != 0) {
+        if (sSimpleStartCancel != 0) {
             break;
         }
         entryIndex = 0;
-        if (maxEntries >= data_ov123_020e3080) {
+        if (maxEntries >= sLinkMaxAps) {
             result = -6;
             goto end;
         }
-        for (i = 0, bss = data_ov123_020e306c; i < maxEntries; i++, bss++) {
+        for (i = 0, bss = sLinkApList; i < maxEntries; i++, bss++) {
             memcpy(list->e[entryIndex].ssid, bss->ssid, 0x20);
             list->e[entryIndex].len                = bss->ssidLen;
             list->e[entryIndex].ssid[bss->ssidLen] = 0;
@@ -98,21 +98,21 @@ s32 WifiSetup_FindSetupAccessPoint(void) {
             entryIndex++;
         }
         list->count = maxEntries;
-        if (data_ov123_020e3048 != 1 && WifiSetup_PickSetupAccessPoint(list, prev, &sel) != 0) {
-            e                   = &list->e[sel];
-            data_ov123_020e3028 = sel;
+        if (sSimpleStartStatus != 1 && WifiSetup_PickSetupAccessPoint(list, prev, &sel) != 0) {
+            e             = &list->e[sel];
+            sSetupApIndex = sel;
             strcpy(data_ov123_020e3124, (char *) e->ssid);
             __memcpy(data_ov123_020e309c, e->bssid, 6);
             WifiSetup_FormatMacAddress(mac, data_ov123_020e309c);
             break;
         }
         memcpy(prev, list, size);
-        data_ov123_020e3048 = 2;
+        sSimpleStartStatus = 2;
         WifiSetup_NotifyState();
     }
-    if (attempt >= 30 || WifiSetup_GetTimeMs() > data_ov123_020dd55c) {
+    if (attempt >= 30 || WifiSetup_GetTimeMs() > sSimpleStartDeadline) {
         result = -3;
-    } else if (data_ov123_020e3020 != 0) {
+    } else if (sSimpleStartCancel != 0) {
         result = -8;
     } else {
         result = 1;

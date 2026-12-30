@@ -1,39 +1,39 @@
 /* compiler: 1.2/sp2p3 -thumb */
 #include "m2c.h"
 
-M2C_UNK MI_CpuCopy8(s32, s32, s32);                 /* extern */
-M2C_UNK MI_CpuFill8(s32, s32, s32);                 /* extern */
-M2C_UNK MIi_CpuCopy32(s32, s32, s32);               /* extern */
-s32 OS_DisableInterrupts();                                /* extern */
-M2C_UNK OS_RestoreInterrupts(s32);                         /* extern */
-s32 WCM_ConnectAsync(s32, s32, s32);             /* extern */
-s32 WLLA_ResumeCommand();                          /* extern */
-extern s32 data_ov123_020e2fcc;
-extern s32 data_ov123_020e2fd8;
-extern s32 data_ov123_020e2fe0;
-extern s32 data_ov123_020e2fe4;
+s32 MI_CpuCopy8(s32, s32, s32);
+s32 MI_CpuFill8(s32, s32, s32);
+s32 MIi_CpuCopy32(s32, s32, s32);
+s32 OS_DisableInterrupts();
+s32 OS_RestoreInterrupts(s32);
+s32 WCM_ConnectAsync(s32, s32, s32);
+s32 WLLA_ResumeCommand();
+extern s32 sWllaConnectOption;
+extern s32 sWllaState;
+extern s32 sWllaConnectBss;
+extern s32 sWllaConnectWep;
 
-s32 WLLA_ConnectAsync(s32 arg0, s32 arg1, s32 arg2) {
-    s32 temp_r4;
+s32 WLLA_ConnectAsync(s32 bssDesc, s32 wepDesc, s32 option) {
+    s32 irqState;
 
-    temp_r4             = OS_DisableInterrupts();
-    data_ov123_020e2fcc = arg2;
-    if (arg1 != 0) {
-        MI_CpuCopy8(arg1, data_ov123_020e2fe4, 0x50);
+    irqState           = OS_DisableInterrupts();
+    sWllaConnectOption = option;
+    if (wepDesc != 0) {
+        MI_CpuCopy8(wepDesc, sWllaConnectWep, 0x50);
     } else {
-        MI_CpuFill8(data_ov123_020e2fe4, 0, 0x50);
+        MI_CpuFill8(sWllaConnectWep, 0, 0x50);
     }
-    MIi_CpuCopy32(arg0, data_ov123_020e2fe0, 0xC0);
+    MIi_CpuCopy32(bssDesc, sWllaConnectBss, 0xC0);
     if (WLLA_ResumeCommand() == 1) {
-        data_ov123_020e2fd8 = 8;
-        OS_RestoreInterrupts(temp_r4);
+        sWllaState = 8;
+        OS_RestoreInterrupts(irqState);
         return 1;
     }
-    if ((data_ov123_020e2fd8 == 3) && (WCM_ConnectAsync(data_ov123_020e2fe0, data_ov123_020e2fe4, data_ov123_020e2fcc) == 3)) {
-        data_ov123_020e2fd8 = 8;
-        OS_RestoreInterrupts(temp_r4);
+    if ((sWllaState == 3) && (WCM_ConnectAsync(sWllaConnectBss, sWllaConnectWep, sWllaConnectOption) == 3)) {
+        sWllaState = 8;
+        OS_RestoreInterrupts(irqState);
         return 1;
     }
-    OS_RestoreInterrupts(temp_r4);
+    OS_RestoreInterrupts(irqState);
     return 0;
 }

@@ -5,145 +5,146 @@ typedef struct {
     s32 x;
     s32 y;
     s32 z;
-} V3;
+} Vec3;
 
-struct Obj {
-    virtual void f0();
-    virtual void f1();
-    virtual void f2();
-    virtual void f3();
-    virtual void f4();
-    virtual void f5();
-    virtual void f6();
-    virtual void f7();
-    virtual void f8();
-    virtual void f9();
-    virtual void f10();
-    virtual void f11();
-    virtual void f12();
-    virtual void f13();
-    virtual void f14();
-    virtual void f15();
-    virtual void f16();
-    virtual V3 f17();
-    virtual V3 f18();
-    virtual V3 f19();
+struct UnitObject {
+    virtual void vfunc_00();
+    virtual void vfunc_04();
+    virtual void vfunc_08();
+    virtual void vfunc_0C();
+    virtual void vfunc_10();
+    virtual void vfunc_14();
+    virtual void vfunc_18();
+    virtual void vfunc_1C();
+    virtual void vfunc_20();
+    virtual void vfunc_24();
+    virtual void vfunc_28();
+    virtual void vfunc_2C();
+    virtual void vfunc_30();
+    virtual void vfunc_34();
+    virtual void vfunc_38();
+    virtual void vfunc_3C();
+    virtual void vfunc_40();
+    virtual Vec3 GetAxisRight();
+    virtual Vec3 GetAxisUp();
+    virtual Vec3 GetAxisForward();
 };
 
 typedef struct {
-    u8 pad[4];
-    s32 kind;
-    s32 idx;
-} Inner;
+    u8 unk_00[4];
+    s32 type;
+    s32 unitNo;
+} AxisSourceDesc;
 
 typedef struct {
-    Inner *in;
-} PP;
+    AxisSourceDesc *desc;
+} AxisSource;
 
 typedef struct {
-    u8 pad[4];
-    s32 n;
-    Obj **arr;
-} Lst;
+    u8 unk_00[4];
+    s32 count;
+    UnitObject **units;
+} UnitList;
 
 extern "C" {
-V3 SceneCamera_GetRight(void *);
-V3 SceneCamera_GetUp(void *);
-V3 SceneCamera_GetForward(void *);
-V3 SceneCamera_GetYawRight(void *);
-V3 SceneCamera_GetYawUp(void *);
-V3 SceneCamera_GetYawForward(void *);
+Vec3 SceneCamera_GetRight(void *);
+Vec3 SceneCamera_GetUp(void *);
+Vec3 SceneCamera_GetForward(void *);
+Vec3 SceneCamera_GetYawRight(void *);
+Vec3 SceneCamera_GetYawUp(void *);
+Vec3 SceneCamera_GetYawForward(void *);
 void Mtx33_Identity(void *);
-void Mtx33_SetColumn(void *, s32, V3 *);
-void AxisSource_ResolveBasis(void *a, PP *pp, void *o1, Obj *o2, Lst *lst);
+void Mtx33_SetColumn(void *, s32, Vec3 *);
+void AxisSource_ResolveBasis(void *outMtx, AxisSource *source, void *camera, UnitObject *mainUnit, UnitList *units);
 }
 
-void AxisSource_ResolveBasis(void *a, PP *pp, void *o1, Obj *o2, Lst *lst) {
-    V3 A;
-    V3 B;
-    V3 C;
-    V3 t0, t1, t2, t3, t4, t5, t6, t7, t8, t9, t10, t11;
+void AxisSource_ResolveBasis(void *outMtx, AxisSource *source, void *camera, UnitObject *mainUnit, UnitList *units) {
+    Vec3 right;
+    Vec3 up;
+    Vec3 forward;
+    Vec3 camRight, camUp, camForward, yawRight, yawUp, yawForward, mainRight, mainUp, mainForward, unitRight, unitUp,
+        unitForward;
 
-    A.x = 0;
-    A.x = 0x10000;
-    A.y = 0;
-    A.z = 0;
-    B.x = 0;
-    B.y = 0x10000;
-    B.z = 0;
-    C.x = 0;
-    C.y = 0;
-    C.z = 0x10000;
-    switch (pp->in->kind) {
+    right.x   = 0;
+    right.x   = 0x10000;
+    right.y   = 0;
+    right.z   = 0;
+    up.x      = 0;
+    up.y      = 0x10000;
+    up.z      = 0;
+    forward.x = 0;
+    forward.y = 0;
+    forward.z = 0x10000;
+    switch (source->desc->type) {
         case 0:
-            if (o1 != 0) {
-                t0  = SceneCamera_GetRight(o1);
-                A.x = t0.x;
-                A.y = t0.y;
-                A.z = t0.z;
-                t1  = SceneCamera_GetUp(o1);
-                B.x = t1.x;
-                B.y = t1.y;
-                B.z = t1.z;
-                t2  = SceneCamera_GetForward(o1);
-                C.x = t2.x;
-                C.y = t2.y;
-                C.z = t2.z;
+            if (camera != 0) {
+                camRight   = SceneCamera_GetRight(camera);
+                right.x    = camRight.x;
+                right.y    = camRight.y;
+                right.z    = camRight.z;
+                camUp      = SceneCamera_GetUp(camera);
+                up.x       = camUp.x;
+                up.y       = camUp.y;
+                up.z       = camUp.z;
+                camForward = SceneCamera_GetForward(camera);
+                forward.x  = camForward.x;
+                forward.y  = camForward.y;
+                forward.z  = camForward.z;
             }
             break;
         case 1:
-            if (o1 != 0) {
-                t3  = SceneCamera_GetYawRight(o1);
-                A.x = t3.x;
-                A.y = t3.y;
-                A.z = t3.z;
-                t4  = SceneCamera_GetYawUp(o1);
-                B.x = t4.x;
-                B.y = t4.y;
-                B.z = t4.z;
-                t5  = SceneCamera_GetYawForward(o1);
-                C.x = t5.x;
-                C.y = t5.y;
-                C.z = t5.z;
+            if (camera != 0) {
+                yawRight   = SceneCamera_GetYawRight(camera);
+                right.x    = yawRight.x;
+                right.y    = yawRight.y;
+                right.z    = yawRight.z;
+                yawUp      = SceneCamera_GetYawUp(camera);
+                up.x       = yawUp.x;
+                up.y       = yawUp.y;
+                up.z       = yawUp.z;
+                yawForward = SceneCamera_GetYawForward(camera);
+                forward.x  = yawForward.x;
+                forward.y  = yawForward.y;
+                forward.z  = yawForward.z;
             }
             break;
         case 2:
-            if (o2 != 0) {
-                t6  = o2->f17();
-                A.x = t6.x;
-                A.y = t6.y;
-                A.z = t6.z;
-                t7  = o2->f18();
-                B.x = t7.x;
-                B.y = t7.y;
-                B.z = t7.z;
-                t8  = o2->f19();
-                C.x = t8.x;
-                C.y = t8.y;
-                C.z = t8.z;
+            if (mainUnit != 0) {
+                mainRight   = mainUnit->GetAxisRight();
+                right.x     = mainRight.x;
+                right.y     = mainRight.y;
+                right.z     = mainRight.z;
+                mainUp      = mainUnit->GetAxisUp();
+                up.x        = mainUp.x;
+                up.y        = mainUp.y;
+                up.z        = mainUp.z;
+                mainForward = mainUnit->GetAxisForward();
+                forward.x   = mainForward.x;
+                forward.y   = mainForward.y;
+                forward.z   = mainForward.z;
             }
             break;
         case 3:
-            if (pp->in->idx < lst->n) {
-                t9  = lst->arr[pp->in->idx]->f17();
-                A.x = t9.x;
-                A.y = t9.y;
-                A.z = t9.z;
-                t10 = lst->arr[pp->in->idx]->f18();
-                B.x = t10.x;
-                B.y = t10.y;
-                B.z = t10.z;
-                t11 = lst->arr[pp->in->idx]->f19();
-                C.x = t11.x;
-                C.y = t11.y;
-                C.z = t11.z;
+            if (source->desc->unitNo < units->count) {
+                unitRight   = units->units[source->desc->unitNo]->GetAxisRight();
+                right.x     = unitRight.x;
+                right.y     = unitRight.y;
+                right.z     = unitRight.z;
+                unitUp      = units->units[source->desc->unitNo]->GetAxisUp();
+                up.x        = unitUp.x;
+                up.y        = unitUp.y;
+                up.z        = unitUp.z;
+                unitForward = units->units[source->desc->unitNo]->GetAxisForward();
+                forward.x   = unitForward.x;
+                forward.y   = unitForward.y;
+                forward.z   = unitForward.z;
             }
             break;
         case 4:
             break;
     }
-    Mtx33_Identity(a);
-    Mtx33_SetColumn(a, 0, &A);
-    Mtx33_SetColumn(a, 1, &B);
-    Mtx33_SetColumn(a, 2, &C);
+    Mtx33_Identity(outMtx);
+    Mtx33_SetColumn(outMtx, 0, &right);
+    Mtx33_SetColumn(outMtx, 1, &up);
+    Mtx33_SetColumn(outMtx, 2, &forward);
 }

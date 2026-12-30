@@ -1,7 +1,8 @@
+#include "hwregs.h"
 #include "m2c.h"
 
-void Wireless_DrawSpriteAtTime();                         /* extern */
+void Wireless_DrawSpriteAtTime();
 
-void Wireless_DrawSprite(s32 a0, s32 a1, s32 a2, s32 a3) {
-    Wireless_DrawSpriteAtTime(a0, a1, a2, a3, *(volatile s32 *) 0x027FFC3C);
+void Wireless_DrawSprite(s32 x, s32 y, s32 anim, s32 prio) {
+    Wireless_DrawSpriteAtTime(x, y, anim, prio, *(volatile s32 *) HW_VBLANK_COUNT_BUF);
 }

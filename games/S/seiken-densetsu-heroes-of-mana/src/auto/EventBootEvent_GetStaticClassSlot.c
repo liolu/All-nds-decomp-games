@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-extern M2C_UNK data_ov004_020cabd8;
+extern M2C_UNK gEventBootEventClass;
 
-M2C_UNK *EventBootEvent_GetStaticClassSlot(void) {
-    return &data_ov004_020cabd8;
+s32 *EventBootEvent_GetStaticClassSlot(void) {
+    return &gEventBootEventClass;
 }

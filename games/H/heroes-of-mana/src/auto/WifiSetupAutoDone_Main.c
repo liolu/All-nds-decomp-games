@@ -1,8 +1,8 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK WifiSetupAutoDone_UpdateTimer();                      /* extern */
-M2C_UNK WifiSetupAutoDone_Update();                      /* extern */
+s32 WifiSetupAutoDone_UpdateTimer();
+s32 WifiSetupAutoDone_Update();
 
 void WifiSetupAutoDone_Main(void) {
     WifiSetupAutoDone_UpdateTimer();

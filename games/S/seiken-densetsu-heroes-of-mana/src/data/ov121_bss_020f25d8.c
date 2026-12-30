@@ -2,4 +2,4 @@
 #include "m2c.h"
 
 u32 data_ov121_020f25d8[2];
-u32 data_ov121_020f25e0[5];
+u32 sWirelessRandom[5];

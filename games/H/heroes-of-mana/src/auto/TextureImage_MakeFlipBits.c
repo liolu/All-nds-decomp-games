@@ -1,17 +1,17 @@
 #include "m2c.h"
 
-s32 TextureImage_MakeFlipBits(void *arg0, s32 arg1, s32 arg2) {
-    s32 var_r0;
+s32 TextureImage_MakeFlipBits(void *self, s32 flipS, s32 flipT) {
+    s32 bits;
 
-    if (arg1 == 1) {
-        if (arg2 == 1) {
-            var_r0 = 3;
+    if (flipS == 1) {
+        if (flipT == 1) {
+            bits = 3;
         } else {
-            var_r0 = 1;
+            bits = 1;
         }
-        return var_r0;
+        return bits;
     }
-    if (arg2 == 1) {
+    if (flipT == 1) {
         return 2;
     }
     return 0;

@@ -93,9 +93,9 @@ GetShisetuBoardPos kind:function(arm,size=0xa4) addr:0x020e98b0
 DeleteShisetuInShip kind:function(arm,size=0x54) addr:0x020e9954
 TouchSoundByShisetu kind:function(arm,size=0xd4) addr:0x020e99a8
 data_ov109_020e9a80 kind:data(any) addr:0x020e9a80
-data_ov109_020e9a88 kind:data(any) addr:0x020e9a88
-data_ov109_020e9a90 kind:data(any) addr:0x020e9a90
-data_ov109_020e9a9c kind:data(any) addr:0x020e9a9c
+gShipUnitTypeIconTable kind:data(any) addr:0x020e9a88
+gShipShakeTable kind:data(any) addr:0x020e9a90
+gFacilityIconXTable kind:data(any) addr:0x020e9a9c
 data_ov109_020e9aac kind:label(arm) addr:0x020e9aac
 data_ov109_020e9abc kind:label(arm) addr:0x020e9abc
 data_ov109_020e9acc kind:label(arm) addr:0x020e9acc
@@ -179,7 +179,7 @@ data_ov109_020ea168 kind:label(arm) addr:0x020ea168
 data_ov109_020ea178 kind:label(arm) addr:0x020ea178
 data_ov109_020ea190 kind:label(arm) addr:0x020ea190
 data_ov109_020ea1ac kind:data(any) addr:0x020ea1ac
-data_ov109_020ea1b4 kind:data(any) addr:0x020ea1b4
+gFacilityBoardPosTable kind:data(any) addr:0x020ea1b4
 data_ov109_020ea1fc kind:label(arm) addr:0x020ea1fc
 data_ov109_020ea214 kind:label(arm) addr:0x020ea214
 data_ov109_020ea230 kind:label(arm) addr:0x020ea230
@@ -193,4 +193,4 @@ data_ov109_020ea2d8 kind:label(arm) addr:0x020ea2d8
 data_ov109_020ea2ec kind:label(arm) addr:0x020ea2ec
 data_ov109_020ea300 kind:label(arm) addr:0x020ea300
 data_ov109_020ea314 kind:data(any) addr:0x020ea314
-data_ov109_020ea320 kind:bss addr:0x020ea320
+gShipScreen kind:bss addr:0x020ea320

@@ -1,18 +1,18 @@
 /* compiler: 1.2/sp2p3 -thumb */
 #include "m2c.h"
 
-s32 WifiSetup_GetTimeMs();                          /* extern */
-extern s32 data_ov123_020dd55c;
-extern s32 data_ov123_020e3048;
-extern s32 data_ov123_020e3088;
+s32 WifiSetup_GetTimeMs();
+extern s32 sSimpleStartDeadline;
+extern s32 sSimpleStartStatus;
+extern s32 sSimpleStartResult;
 
-s32 WifiSetup_FillStatus(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = (s32) data_ov123_020e3048;
-    if (data_ov123_020dd55c == -1) {
-        M2C_FIELD(arg0, s32 *, 4) = -1;
+s32 WifiSetup_FillStatus(void *status) {
+    M2C_FIELD(status, s32 *, 0) = sSimpleStartStatus;
+    if (sSimpleStartDeadline == -1) {
+        M2C_FIELD(status, s32 *, 4) = -1;
     } else {
-        M2C_FIELD(arg0, s32 *, 4) = (s32) (data_ov123_020dd55c - WifiSetup_GetTimeMs());
+        M2C_FIELD(status, s32 *, 4) = sSimpleStartDeadline - WifiSetup_GetTimeMs();
     }
-    M2C_FIELD(arg0, s32 *, 8) = (s32) data_ov123_020e3088;
+    M2C_FIELD(status, s32 *, 8) = sSimpleStartResult;
     return 1;
 }

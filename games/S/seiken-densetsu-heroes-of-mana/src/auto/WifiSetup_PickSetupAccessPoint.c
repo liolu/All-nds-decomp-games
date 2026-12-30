@@ -14,7 +14,7 @@ typedef struct {
     Ent e[1];
 } EntList;
 
-extern char data_ov123_020d8df8[];
+extern char sSetupApSsidMark[];
 
 void memcpy(char *, char *, s32);
 s32 memcmp(char *, char *, s32);
@@ -75,7 +75,7 @@ s32 WifiSetup_PickSetupAccessPoint(EntList *a, EntList *b, u32 *out) {
         for (j = 0; j < b->count; j++) {
             memcpy(buf2, (char *) eb->name, 0x20);
             buf2[eb->len] = 0;
-            if (memcmp(buf2, data_ov123_020d8df8, strlen(data_ov123_020d8df8)) == 0 && eb->flag == 0) {
+            if (memcmp(buf2, sSetupApSsidMark, strlen(sSetupApSsidMark)) == 0 && eb->flag == 0) {
                 f2 = 1;
                 break;
             }
@@ -84,8 +84,8 @@ s32 WifiSetup_PickSetupAccessPoint(EntList *a, EntList *b, u32 *out) {
         for (i = 0; i < a->count; i++) {
             memcpy(buf2, (char *) ea->name, 0x20);
             buf2[ea->len] = 0;
-            if (strlen(buf2) == strlen(data_ov123_020d8df8) &&
-                memcmp(buf2, data_ov123_020d8df8, strlen(data_ov123_020d8df8)) == 0 && ea->flag == 0) {
+            if (strlen(buf2) == strlen(sSetupApSsidMark) && memcmp(buf2, sSetupApSsidMark, strlen(sSetupApSsidMark)) == 0 &&
+                ea->flag == 0) {
                 f1 = 1;
                 break;
             }

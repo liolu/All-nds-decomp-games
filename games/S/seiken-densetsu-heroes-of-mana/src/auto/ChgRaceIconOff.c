@@ -1,10 +1,10 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-M2C_UNK ChangeComObjByFuncAndNo(s32, s32, M2C_UNK *);   /* extern */
-extern s32 data_ov000_0204d468;
-extern M2C_UNK ChgRaceIconOffOne;
+s32 ChangeComObjByFuncAndNo(s32 *, s32, s32 *);
+extern s32 ChgRaceIconOffOne;
 
 void ChgRaceIconOff(void) {
-    ChangeComObjByFuncAndNo(data_ov000_0204d468 + 0x78C, 0xFFA4, &ChgRaceIconOffOne);
+    ChangeComObjByFuncAndNo(&gBattle->icons, 0xFFA4, &ChgRaceIconOffOne);
 }

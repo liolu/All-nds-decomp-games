@@ -1,5 +1,6 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
+#include "ov123_state.h"
 
 typedef struct Ctx {
     u8 pad[0xf00];
@@ -9,14 +10,8 @@ typedef struct Ctx {
     u8 busy;
 } Ctx;
 
-typedef struct Res {
-    u8 pad[0x24];
-    s32 result;
-} Res;
-
-extern u8 data_ov123_020df170[];
+extern u8 sWcmNullPacketMutex[];
 extern u8 data_ov123_020df168[];
-extern Res data_ov123_020df164;
 
 s32 OS_DisableInterrupts(void);
 void OS_RestoreInterrupts(s32 e);
@@ -37,15 +32,15 @@ s32 WCM_SendDCFData(s32 a0, const void *src, s32 size) {
         OS_RestoreInterrupts(e);
         return -1;
     }
-    OS_LockMutex(data_ov123_020df170);
+    OS_LockMutex(sWcmNullPacketMutex);
     ctx = WCMi_GetSystemWork();
     if (ctx == NULL) {
-        OS_UnlockMutex(data_ov123_020df170);
+        OS_UnlockMutex(sWcmNullPacketMutex);
         OS_RestoreInterrupts(e);
         return -1;
     }
     if (ctx->state != 9 || ctx->busy == 1) {
-        OS_UnlockMutex(data_ov123_020df170);
+        OS_UnlockMutex(sWcmNullPacketMutex);
         OS_RestoreInterrupts(e);
         return -4;
     }
@@ -62,19 +57,19 @@ s32 WCM_SendDCFData(s32 a0, const void *src, s32 size) {
         case 7:
         case 8:
         default:
-            OS_UnlockMutex(data_ov123_020df170);
+            OS_UnlockMutex(sWcmNullPacketMutex);
             OS_RestoreInterrupts(e);
             return -5;
     }
     OS_SleepThread(data_ov123_020df168);
-    switch (data_ov123_020df164.result) {
+    switch (wcmCpsifWork.result) {
         case 1:
         default:
-            OS_UnlockMutex(data_ov123_020df170);
+            OS_UnlockMutex(sWcmNullPacketMutex);
             OS_RestoreInterrupts(e);
             return -5;
         case 0:
-            OS_UnlockMutex(data_ov123_020df170);
+            OS_UnlockMutex(sWcmNullPacketMutex);
             OS_RestoreInterrupts(e);
             return size;
     }

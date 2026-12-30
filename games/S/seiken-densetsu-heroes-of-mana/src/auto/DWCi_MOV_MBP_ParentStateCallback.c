@@ -1,5 +1,4 @@
 /* compiler: 1.2/sp3 */
-/* near start: 29 diffs with profile "1.2/sp3" */
 #include "m2c.h"
 typedef struct Ent {
     u8 b[6];
@@ -25,7 +24,7 @@ typedef struct A {
     u8 pad[8];
     u8 b[6];
 } A;
-extern G *data_ov123_020dfba8;
+extern G *sMbpState;
 extern s32 DWCi_MOV_MBP_GetState(void);
 extern s32 DWCi_MOV_MBP_GetChildState(void);
 extern void DWCi_MOV_MBP_ChangeState(s32);
@@ -50,18 +49,18 @@ void DWCi_MOV_MBP_ParentStateCallback(s32 n, s32 st, A *a) {
             if (DWCi_MOV_MBP_GetState() != 2) {
                 return;
             }
-            g  = data_ov123_020dfba8;
+            g  = sMbpState;
             ie = OS_DisableInterrupts();
             g->h2 |= 1 << n;
             OS_RestoreInterrupts(ie);
-            e                                                             = data_ov123_020dfba8->ent + (n - 1);
-            e->b[0]                                                       = a->b[0];
-            e->b[1]                                                       = a->b[1];
-            e->b[2]                                                       = a->b[2];
-            e->b[3]                                                       = a->b[3];
-            e->b[4]                                                       = a->b[4];
-            e->b[5]                                                       = a->b[5];
-            *(u16 *) ((u8 *) data_ov123_020dfba8 + (n - 1) * 0x1e + 0x2a) = n;
+            e                                                   = sMbpState->ent + (n - 1);
+            e->b[0]                                             = a->b[0];
+            e->b[1]                                             = a->b[1];
+            e->b[2]                                             = a->b[2];
+            e->b[3]                                             = a->b[3];
+            e->b[4]                                             = a->b[4];
+            e->b[5]                                             = a->b[5];
+            *(u16 *) ((u8 *) sMbpState + (n - 1) * 0x1e + 0x2a) = n;
             break;
         case 3:
             if (DWCi_MOV_MBP_GetChildState() == 6) {
@@ -69,12 +68,12 @@ void DWCi_MOV_MBP_ParentStateCallback(s32 n, s32 st, A *a) {
             }
             m  = ~(1 << n);
             ie = OS_DisableInterrupts();
-            data_ov123_020dfba8->h2 &= m;
-            data_ov123_020dfba8->h4 &= m;
-            data_ov123_020dfba8->h6 &= m;
-            data_ov123_020dfba8->h8 &= m;
-            data_ov123_020dfba8->ha &= m;
-            data_ov123_020dfba8->hc &= m;
+            sMbpState->h2 &= m;
+            sMbpState->h4 &= m;
+            sMbpState->h6 &= m;
+            sMbpState->h8 &= m;
+            sMbpState->ha &= m;
+            sMbpState->hc &= m;
             OS_RestoreInterrupts(ie);
             break;
         case 10:
@@ -82,30 +81,30 @@ void DWCi_MOV_MBP_ParentStateCallback(s32 n, s32 st, A *a) {
                 DWCi_MOV_MBP_KickChild(n);
                 return;
             }
-            data_ov123_020dfba8->h4 |= 1 << n;
+            sMbpState->h4 |= 1 << n;
             DWCi_MOV_MBP_AcceptChild(n);
             src = MB_CommGetChildUser(n);
             if (src == 0) {
                 return;
             }
-            MI_CpuCopy8(src, (u8 *) data_ov123_020dfba8 + 0xe + (n - 1) * 0x1e, 0x16);
+            MI_CpuCopy8(src, (u8 *) sMbpState + 0xe + (n - 1) * 0x1e, 0x16);
             break;
         case 14:
-            data_ov123_020dfba8->h4 &= ~(1 << n);
-            data_ov123_020dfba8->h6 |= 1 << n;
+            sMbpState->h4 &= ~(1 << n);
+            sMbpState->h6 |= 1 << n;
             if (DWCi_MOV_MBP_GetState() != 3) {
                 return;
             }
             DWCi_MOV_MBP_StartDownload(n);
             break;
         case 7:
-            data_ov123_020dfba8->h8 &= ~(1 << n);
-            data_ov123_020dfba8->ha |= 1 << n;
+            sMbpState->h8 &= ~(1 << n);
+            sMbpState->ha |= 1 << n;
             break;
         case 9:
-            data_ov123_020dfba8->ha &= ~(1 << n);
-            data_ov123_020dfba8->hc |= 1 << n;
-            if (data_ov123_020dfba8->h2 != data_ov123_020dfba8->hc) {
+            sMbpState->ha &= ~(1 << n);
+            sMbpState->hc |= 1 << n;
+            if (sMbpState->h2 != sMbpState->hc) {
                 return;
             }
             MB_EndToIdle();
@@ -116,11 +115,11 @@ void DWCi_MOV_MBP_ParentStateCallback(s32 n, s32 st, A *a) {
             } else {
                 DWCi_MOV_MBP_ChangeState(0);
             }
-            if (data_ov123_020dfba8->f1b144 != 0) {
-                data_ov123_020dfba8->f1b144 = 0;
+            if (sMbpState->f1b144 != 0) {
+                sMbpState->f1b144 = 0;
             }
-            if (data_ov123_020dfba8->f1b140 != 0) {
-                data_ov123_020dfba8->f1b140 = 0;
+            if (sMbpState->f1b140 != 0) {
+                sMbpState->f1b140 = 0;
             }
             break;
         case 13:

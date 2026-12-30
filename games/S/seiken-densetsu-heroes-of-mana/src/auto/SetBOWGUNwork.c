@@ -1,97 +1,74 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
 typedef struct {
-    u32 a : 5;
-    u32 b : 9;
-    u32 d : 6;
-    u32 e : 6;
-    u32 r0 : 6;
-    u32 c : 9;
-    u32 r1 : 23;
-    s16 p[3];
-    s16 q[3];
-} S;
+    u32 type : 5;
+    u32 armNo : 9;
+    u32 attackerNo : 6;
+    u32 targetNo : 6;
+    u32 unk_0_26 : 6;
+    u32 attackId : 9;
+    u32 unk_4 : 23;
+    s16 position[3];
+    s16 targetPosition[3];
+} TrsFlyArm;
 
 typedef struct {
     s32 x;
     s32 y;
     s32 z;
-} Vec;
+} Vec32i;
 
 typedef struct {
     u32 pad0 : 19;
-    u32 kind : 3;
+    u32 aimKind : 3;
     u32 pad1 : 10;
     u8 pad2[8];
     u32 m0 : 16;
-    u32 mid : 8;
-    u32 hi : 8;
+    u32 pointNo : 8;
+    u32 targetPointNo : 8;
     u8 pad3[4];
-} Ent;
+} AttackAim;
 
-typedef struct {
-    u8 pad0[0x38];
-    u8 b38;
-    u8 pad1[0x44 - 0x39];
-    s32 w44;
-    u8 pad2[0xD6 - 0x48];
-    u16 d6;
-} Unit;
+extern s32 GetArmOutByUnitType(Unit *, Vec32i *);
+extern void GetArmOutInPos(Unit *, u32, Vec32i *);
+extern void GetDisPosByDire(Unit *, AttackAim *, Vec32i *);
+extern void SetTrsFlyArm(TrsFlyArm *);
+extern void SetBOWGUNworkBoth(TrsFlyArm *);
 
-typedef struct {
-    u8 pad0[8];
-    u8 *tbl;
-} G3;
+void SetBOWGUNwork(Unit *attacker, Unit *target, s32 armNo) {
+    TrsFlyArm trs;
+    Vec32i position;
+    AttackAim *aim;
 
-typedef struct {
-    u8 pad0[0x10];
-    u32 lo : 28;
-    u32 b : 1;
-    u32 a : 1;
-    u32 hi : 2;
-} G1;
-
-extern s32 GetArmOutByUnitType(Unit *, Vec *);
-extern void GetArmOutInPos(Unit *, u32, Vec *);
-extern void GetDisPosByDire(Unit *, Ent *, Vec *);
-extern void SetTrsFlyArm(S *);
-extern void SetBOWGUNworkBoth(S *);
-extern G3 *data_02038538;
-extern G1 *data_ov000_0204d468;
-
-void SetBOWGUNwork(Unit *u, Unit *t, s32 val) {
-    S s;
-    Vec v;
-    Ent *e;
-
-    e   = (Ent *) (data_02038538->tbl + 8 + u->d6 * 0x14);
-    s.a = 1;
-    s.b = val;
-    s.c = u->d6;
-    s.d = u->b38;
-    s.e = t->b38;
-    if (GetArmOutByUnitType(u, &v) == 1) {
-        s.p[0] = v.x;
-        s.p[1] = v.y;
-        s.p[2] = v.z;
+    aim            = (AttackAim *) (((u8 *) gGameData->attackParams) + 8 + attacker->attackId * 0x14);
+    trs.type       = 1;
+    trs.armNo      = armNo;
+    trs.attackId   = attacker->attackId;
+    trs.attackerNo = attacker->unitNo;
+    trs.targetNo   = target->unitNo;
+    if (GetArmOutByUnitType(attacker, &position) == 1) {
+        trs.position[0] = position.x;
+        trs.position[1] = position.y;
+        trs.position[2] = position.z;
     } else {
-        GetArmOutInPos(u, e->mid, &v);
-        s.p[0] = v.x;
-        s.p[1] = v.y;
-        s.p[2] = v.z;
+        GetArmOutInPos(attacker, aim->pointNo, &position);
+        trs.position[0] = position.x;
+        trs.position[1] = position.y;
+        trs.position[2] = position.z;
     }
-    if (e->kind == 1) {
-        GetArmOutInPos(t, e->hi, &v);
+    if (aim->aimKind == 1) {
+        GetArmOutInPos(target, aim->targetPointNo, &position);
     } else {
-        GetDisPosByDire(u, e, &v);
-        v.y = t->w44 >> 4;
+        GetDisPosByDire(attacker, aim, &position);
+        position.y = target->posY >> 4;
     }
-    s.q[0] = v.x;
-    s.q[1] = v.y;
-    s.q[2] = v.z;
-    if (data_ov000_0204d468->a != 0 && data_ov000_0204d468->b == 0) {
-        SetTrsFlyArm(&s);
+    trs.targetPosition[0] = position.x;
+    trs.targetPosition[1] = position.y;
+    trs.targetPosition[2] = position.z;
+    if (gBattle->isMultiplayer != 0 && gBattle->isChild == 0) {
+        SetTrsFlyArm(&trs);
     }
-    SetBOWGUNworkBoth(&s);
+    SetBOWGUNworkBoth(&trs);
 }

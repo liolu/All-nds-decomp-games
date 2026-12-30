@@ -2,17 +2,17 @@
 #include "m2c.h"
 
 extern "C" {
-extern u8 data_ov004_020ce9bc[];
-extern u8 data_ov004_020ce99c[];
-extern u8 data_ov004_020ce758[];
-extern u8 data_ov004_020ce6dc[];
-extern u8 data_ov004_020ce778[];
-extern u8 data_ov004_020ce798[];
+extern u8 gObjMotionEventDataVtable[];
+extern u8 gAxisSourceVtable[];
+extern u8 gObjMotionParamVtable[];
+extern u8 gPointSourceVtable[];
+extern u8 gGlowEffectParamVtable[];
+extern u8 gTrailEffectParamVtable[];
 void *MSL_OperatorNew(int size);
 void *SceneEventData_Construct(void *);
 }
 
-struct V3 {
+struct Vec3 {
     s32 x, y, z;
     void Zero() {
         x = 0;
@@ -21,73 +21,73 @@ struct V3 {
     }
 };
 
-struct Col {
-    u8 r, g, b, a;
+struct Color4 {
+    u8 r, g, offset, position;
     void Init() {
-        r = 0;
-        g = 0;
-        b = 0;
-        a = 0xff;
+        r        = 0;
+        g        = 0;
+        offset   = 0;
+        position = 0xff;
     }
 };
 
-struct Part {
-    void *vt;
+struct PointSource {
+    void *vtable;
     u8 unk_04[8];
-    V3 a;
-    V3 b;
+    Vec3 position;
+    Vec3 offset;
     void Init() {
-        vt = data_ov004_020ce6dc;
-        a.Zero();
-        a.Zero();
-        b.Zero();
-        b.Zero();
+        vtable = gPointSourceVtable;
+        position.Zero();
+        position.Zero();
+        offset.Zero();
+        offset.Zero();
     }
 };
 
-struct Obj {
-    void *vt;
+struct ObjMotionEventData {
+    void *vtable;
     u8 unk_04[0xc];
-    void *vt10;
+    void *axisSource;
     u8 unk_14[0x18];
-    void *vt2c;
-    Part part30;
+    void *motionParam;
+    PointSource startPoint;
     u8 unk_54[4];
-    Part part58;
+    PointSource endPoint;
     u8 unk_7c[0x10];
-    void *vt8c;
+    void *glowParam;
     u8 unk_90[4];
     s32 unk_94;
     s32 unk_98;
-    Col col9c;
-    void *vta0;
+    Color4 glowColor;
+    void *trailParam;
     u8 unk_a4[4];
     s32 unk_a8;
     s32 unk_ac;
     u8 unk_b0[4];
-    Col colb4;
+    Color4 trailColor;
 };
 
-static inline Obj *Init(Obj *o) {
-    SceneEventData_Construct(o);
-    o->vt   = data_ov004_020ce9bc;
-    o->vt10 = data_ov004_020ce99c;
-    o->vt2c = data_ov004_020ce758;
-    o->part30.Init();
-    o->part58.Init();
-    o->vt8c   = data_ov004_020ce778;
-    o->unk_94 = 0;
-    o->unk_98 = 0;
-    o->col9c.Init();
-    o->vta0   = data_ov004_020ce798;
-    o->unk_a8 = 0;
-    o->unk_ac = 0;
-    o->colb4.Init();
-    return o;
+static inline ObjMotionEventData *Init(ObjMotionEventData *self) {
+    SceneEventData_Construct(self);
+    self->vtable      = gObjMotionEventDataVtable;
+    self->axisSource  = gAxisSourceVtable;
+    self->motionParam = gObjMotionParamVtable;
+    self->startPoint.Init();
+    self->endPoint.Init();
+    self->glowParam = gGlowEffectParamVtable;
+    self->unk_94    = 0;
+    self->unk_98    = 0;
+    self->glowColor.Init();
+    self->trailParam = gTrailEffectParamVtable;
+    self->unk_a8     = 0;
+    self->unk_ac     = 0;
+    self->trailColor.Init();
+    return self;
 }
 
 /* new Obj */
-extern "C" Obj *ObjMotionEventDataClass_CreateInstance(void) {
-    void *m = MSL_OperatorNew(0xb8);
-    return m != 0 ? Init((Obj *) m) : (Obj *) m;
+extern "C" ObjMotionEventData *ObjMotionEventDataClass_CreateInstance(void) {
+    void *memory = MSL_OperatorNew(0xb8);
+    return memory != 0 ? Init((ObjMotionEventData *) memory) : (ObjMotionEventData *) memory;
 }

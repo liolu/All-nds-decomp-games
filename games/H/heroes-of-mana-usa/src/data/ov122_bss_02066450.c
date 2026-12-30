@@ -2,5 +2,5 @@
 #include "m2c.h"
 
 u32 data_ov122_02066450[2];
-u32 data_ov122_02066458[3];
-u32 data_ov122_02066464[12];
+u32 sWifiSaveSlotBlocks[3];
+u32 sWifiSaveHeaders[12];

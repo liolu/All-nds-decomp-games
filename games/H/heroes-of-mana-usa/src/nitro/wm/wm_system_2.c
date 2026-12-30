@@ -1,28 +1,28 @@
 #include "m2c.h"
 
-extern M2C_UNK wmInitialized;
-s32 OS_ReceiveMessage(M2C_UNK *, u16 **, M2C_UNK);
+extern s32 wmInitialized;
+s32 OS_ReceiveMessage(s32 *, u16 **, s32);
 
-M2C_UNK OS_JamMessage(M2C_UNK *, u16 *, M2C_UNK);
+s32 OS_JamMessage(s32 *, u16 *, s32);
 
-M2C_UNK DC_InvalidateRange(u16 *, M2C_UNK);
+s32 DC_InvalidateRange(u16 *, s32);
 
-extern M2C_UNK bufMsgQ;
+extern s32 bufMsgQ;
 
-void WMi_SetCallbackTable(s32 arg0, s32 arg1) {
-    M2C_FIELD((M2C_FIELD(&wmInitialized, s32 *, 4) + (arg0 * 4)), s32 *, 0x18) = arg1;
+void WMi_SetCallbackTable(s32 apiId, s32 callback) {
+    M2C_FIELD((M2C_FIELD(&wmInitialized, s32 *, 4) + (apiId * 4)), s32 *, 0x18) = callback;
 }
 
 u16 *WmGetCommandBuffer4Arm7(void) {
-    u16 *sp0;
+    u16 *command;
 
-    if (OS_ReceiveMessage(&bufMsgQ, &sp0, 0) == 0) {
+    if (OS_ReceiveMessage(&bufMsgQ, &command, 0) == 0) {
         return NULL;
     }
-    DC_InvalidateRange(sp0, 2);
-    if (*sp0 & 0x8000) {
-        return sp0;
+    DC_InvalidateRange(command, 2);
+    if (*command & 0x8000) {
+        return command;
     }
-    OS_JamMessage(&bufMsgQ, sp0, 1);
+    OS_JamMessage(&bufMsgQ, command, 1);
     return NULL;
 }

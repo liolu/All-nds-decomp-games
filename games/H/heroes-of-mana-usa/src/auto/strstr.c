@@ -1,28 +1,28 @@
 #include "m2c.h"
-u8 *strstr(u8 *s, u8 *t) {
-    u8 c, d, e;
-    u8 *p, *q, *r;
-    if (t == NULL || (c = *t) == 0) {
-        return s;
+u8 *strstr(u8 *str, u8 *sub) {
+    u8 first, cur, subChar;
+    u8 *next, *subPtr, *strPtr;
+    if (sub == NULL || (first = *sub) == 0) {
+        return str;
     }
-    d = *s;
-    p = s + 1;
-    while (d != 0) {
-        if (d == c) {
-            q = t + 1;
-            r = p;
+    cur  = *str;
+    next = str + 1;
+    while (cur != 0) {
+        if (cur == first) {
+            subPtr = sub + 1;
+            strPtr = next;
             do {
-                e = *q++;
-                d = *r++;
-                if (d != e) {
+                subChar = *subPtr++;
+                cur     = *strPtr++;
+                if (cur != subChar) {
                     break;
                 }
-            } while (d != 0);
-            if (e == 0) {
-                return p - 1;
+            } while (cur != 0);
+            if (subChar == 0) {
+                return next - 1;
             }
         }
-        d = *p++;
+        cur = *next++;
     }
     return NULL;
 }

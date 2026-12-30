@@ -32,23 +32,23 @@ typedef struct {
     s32 state;
 } Msg;
 
-extern char data_ov123_020da3d4[];
-extern char data_ov123_020da3dc[];
-extern char data_ov123_020da3e4[];
+extern char kGpKeyPid[];
+extern char kGpKeyFat[];
+extern char kGpKeyLc[];
 extern char data_ov123_020da3ec[];
-extern char data_ov123_020da41c[];
-extern char data_ov123_020da428[];
-extern char data_ov123_020da430[];
+extern char kGpKeyChallenge[];
+extern char kGpKeyNur[];
+extern char kGpKeyUserid[];
 extern char data_ov123_020da43c[];
-extern char data_ov123_020da46c[];
-extern char data_ov123_020da478[];
-extern char data_ov123_020da480[];
-extern char data_ov123_020da48c[];
-extern char data_ov123_020da49c[];
+extern char kGpKeyProfileid[];
+extern char kGpKeyLc2[];
+extern char kGpKeySesskey[];
+extern char kGpKeyUniquenick[];
+extern char kGpKeyLt[];
 extern char data_ov123_020da4a4[];
 extern char data_ov123_020da4ac[];
 extern char data_ov123_020da4bc[];
-extern char data_ov123_020da4f0[];
+extern char kGpKeyProof[];
 extern char data_ov123_020da4f8[];
 extern char data_ov123_020da518[];
 
@@ -91,11 +91,11 @@ s32 gpiProcessConnect(void *a, Msg *b, char *s) {
             c->w19c = 0;
             c->w1a0 = 0;
         } else if (c->w418 == 0x201) {
-            if (gpiValueForKey(s, data_ov123_020da3d4, L.buf, 0x200)) {
+            if (gpiValueForKey(s, kGpKeyPid, L.buf, 0x200)) {
                 c->w1a0 = atol(L.buf);
             }
         }
-        if (strstr(s, data_ov123_020da3dc)) {
+        if (strstr(s, kGpKeyFat)) {
             gpiSetError(a, c->w418, c);
             gpiCallErrorCallback(a, 4, 1);
             return 4;
@@ -107,12 +107,12 @@ s32 gpiProcessConnect(void *a, Msg *b, char *s) {
     r4 = b->p4;
     switch (b->state) {
         case 1:
-            if (strncmp(s, data_ov123_020da3e4, 5)) {
+            if (strncmp(s, kGpKeyLc, 5)) {
                 gpiSetError(a, 1, data_ov123_020da3ec);
                 gpiCallErrorCallback(a, 3, 1);
                 return 3;
             }
-            if (gpiValueForKey(s, data_ov123_020da41c, r4, 0x80) == 0) {
+            if (gpiValueForKey(s, kGpKeyChallenge, r4, 0x80) == 0) {
                 gpiSetError(a, 1, data_ov123_020da3ec);
                 gpiCallErrorCallback(a, 3, 1);
                 return 3;
@@ -132,18 +132,18 @@ s32 gpiProcessConnect(void *a, Msg *b, char *s) {
             }
             break;
         case 3:
-            if (strncmp(s, data_ov123_020da428, 5)) {
+            if (strncmp(s, kGpKeyNur, 5)) {
                 gpiSetError(a, 1, data_ov123_020da3ec);
                 gpiCallErrorCallback(a, 3, 1);
                 return 3;
             }
-            if (gpiValueForKey(s, data_ov123_020da430, L.buf, 0x200) == 0) {
+            if (gpiValueForKey(s, kGpKeyUserid, L.buf, 0x200) == 0) {
                 gpiSetError(a, 1, data_ov123_020da43c);
                 gpiCallErrorCallback(a, 3, 1);
                 return 3;
             }
             c->w19c = atol(L.buf);
-            if (gpiValueForKey(s, data_ov123_020da46c, L.buf, 0x200) == 0) {
+            if (gpiValueForKey(s, kGpKeyProfileid, L.buf, 0x200) == 0) {
                 gpiSetError(a, 1, data_ov123_020da43c);
                 gpiCallErrorCallback(a, 3, 1);
                 return 3;
@@ -156,33 +156,33 @@ s32 gpiProcessConnect(void *a, Msg *b, char *s) {
             b->state = 2;
             break;
         case 2:
-            if (strncmp(s, data_ov123_020da478, 5)) {
+            if (strncmp(s, kGpKeyLc2, 5)) {
                 gpiSetError(a, 1, data_ov123_020da3ec);
                 gpiCallErrorCallback(a, 3, 1);
                 return 3;
             }
-            if (gpiValueForKey(s, data_ov123_020da480, L.buf, 0x200) == 0) {
+            if (gpiValueForKey(s, kGpKeySesskey, L.buf, 0x200) == 0) {
                 gpiSetError(a, 1, data_ov123_020da43c);
                 gpiCallErrorCallback(a, 3, 1);
                 return 3;
             }
             c->w198 = atol(L.buf);
-            if (gpiValueForKey(s, data_ov123_020da430, L.buf, 0x200) == 0) {
+            if (gpiValueForKey(s, kGpKeyUserid, L.buf, 0x200) == 0) {
                 gpiSetError(a, 1, data_ov123_020da43c);
                 gpiCallErrorCallback(a, 3, 1);
                 return 3;
             }
             c->w19c = atol(L.buf);
-            if (gpiValueForKey(s, data_ov123_020da46c, L.buf, 0x200) == 0) {
+            if (gpiValueForKey(s, kGpKeyProfileid, L.buf, 0x200) == 0) {
                 gpiSetError(a, 1, data_ov123_020da43c);
                 gpiCallErrorCallback(a, 3, 1);
                 return 3;
             }
             c->w1a0 = atol(L.buf);
-            if (gpiValueForKey(s, data_ov123_020da48c, L.buf2, 0x15) == 0) {
+            if (gpiValueForKey(s, kGpKeyUniquenick, L.buf2, 0x15) == 0) {
                 L.buf2[0] = 0;
             }
-            if (gpiValueForKey(s, data_ov123_020da49c, &c->b474, 0x19) == 0) {
+            if (gpiValueForKey(s, kGpKeyLt, &c->b474, 0x19) == 0) {
                 c->b474 = 0;
             }
             {
@@ -201,7 +201,7 @@ s32 gpiProcessConnect(void *a, Msg *b, char *s) {
             }
             r = strlen(L.buf);
             MD5Digest(L.buf, r, L.buf3);
-            if (gpiValueForKey(s, data_ov123_020da4f0, L.buf, 0x200) == 0) {
+            if (gpiValueForKey(s, kGpKeyProof, L.buf, 0x200) == 0) {
                 gpiSetError(a, 1, data_ov123_020da43c);
                 gpiCallErrorCallback(a, 3, 1);
                 return 3;

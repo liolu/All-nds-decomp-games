@@ -1,7 +1,7 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-u8 DWCi_BACKUPlConvMaskCidr(u8 *arg0) {
+u8 DWCi_BACKUPlConvMaskCidr(u8 *mask) {
     s32 cnt;
     s32 i;
     s32 j;
@@ -10,7 +10,7 @@ u8 DWCi_BACKUPlConvMaskCidr(u8 *arg0) {
     i   = 0;
     cnt = i;
     for (; i < 4; i++) {
-        v = arg0[i];
+        v = mask[i];
         for (j = 0; j < 8; j++) {
             if ((s32) v >> j & 1) {
                 cnt++;

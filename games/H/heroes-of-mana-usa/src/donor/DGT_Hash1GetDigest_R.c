@@ -24,7 +24,7 @@ void DGT_Hash1GetDigest_R(u8 *out, MD5Context *ctx) {
     u32 idx;
     u32 room;
     DGT_Hash1SetSource(ctx, data_02035ad8, 1);
-    idx  = (u32) (ctx->total & 63);
+    idx  = ctx->total & 63;
     room = 64 - idx;
     if (room < 8) {
         MI_CpuClear8(ctx->buffer + idx, room);
@@ -35,8 +35,8 @@ void DGT_Hash1GetDigest_R(u8 *out, MD5Context *ctx) {
     if (room > 8) {
         MI_CpuClear8(ctx->buffer + idx, room - 8);
     }
-    *(u32 *) (ctx->buffer + 56) = (u32) t;
-    *(u32 *) (ctx->buffer + 60) = (u32) (t >> 32);
+    *(u32 *) (ctx->buffer + 56) = t;
+    *(u32 *) (ctx->buffer + 60) = t >> 32;
     DGT_Hash1ProcessBlock(ctx);
     MI_CpuCopy8(ctx, out, 16);
     MI_CpuClear8(ctx, 88);

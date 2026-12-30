@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-extern M2C_UNK data_ov004_020cc99c;
+extern M2C_UNK sPivotMotionEventClassName;
 
-M2C_UNK *PivotMotionEventClass_GetName(void) {
-    return &data_ov004_020cc99c;
+s32 *PivotMotionEventClass_GetName(void) {
+    return &sPivotMotionEventClassName;
 }

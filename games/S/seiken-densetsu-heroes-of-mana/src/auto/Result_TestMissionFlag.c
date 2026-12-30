@@ -1,23 +1,23 @@
 #include "m2c.h"
 
-void *Result_FindMissionEntry(M2C_UNK);                 /* extern */
+void *Result_FindMissionEntry(s32);
 
-u32 Result_TestMissionFlag(u32 arg0, M2C_UNK arg1) {
-    void *temp_r0;
+u32 Result_TestMissionFlag(u32 flagKind, s32 missionId) {
+    s32 *entry;
 
-    temp_r0 = Result_FindMissionEntry(arg1);
-    if (temp_r0 == NULL) {
+    entry = Result_FindMissionEntry(missionId);
+    if (entry == NULL) {
         return 0U;
     }
-    switch (arg0) {
+    switch (flagKind) {
         case 4:
-            return (u32) (M2C_FIELD(temp_r0, s32 *, 8) << 0x1F) >> 0x1F;
+            return GET_BITS(entry[2], 0, 1);
         case 5:
-            return (u32) (M2C_FIELD(temp_r0, s32 *, 0xC) << 0x1F) >> 0x1F;
+            return GET_BITS(entry[3], 0, 1);
         case 2:
-            return (u32) (M2C_FIELD(temp_r0, s32 *, 0xC) << 0xF) >> 0x1F;
+            return GET_BITS(entry[3], 16, 1);
         case 1:
-            return (u32) (M2C_FIELD(temp_r0, s32 *, 8) << 0xF) >> 0x1F;
+            return GET_BITS(entry[2], 16, 1);
         case 0:
         case 3:
         default:

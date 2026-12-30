@@ -1,16 +1,17 @@
 #include "m2c.h"
+#include "ov115_state.h"
 
-M2C_UNK Option_DrawObjectivePage();                      /* extern */
-M2C_UNK Option_DrawEventPage();                      /* extern */
-M2C_UNK Option_DrawConfigPage();                      /* extern */
-M2C_UNK Option_DrawSaveSlotPage();                      /* extern */
-extern M2C_UNK data_ov115_020e4220;
+s32 Option_DrawObjectivePage();
+s32 Option_DrawEventPage();
+s32 Option_DrawConfigPage();
+s32 Option_DrawSaveSlotPage();
+extern OptionWork sOptionWork;
 
 void Option_DrawMainByPage(void) {
-    u32 temp_r0;
+    u32 page;
 
-    temp_r0 = (u32) (M2C_FIELD(&data_ov115_020e4220, s32 *, 0x858) << 0x10) >> 0x18;
-    switch (temp_r0) {                              /* irregular */
+    page = sOptionWork.mode;
+    switch (page) {                              /* irregular */
         case 0x1:
         case 0x2:
         /* fallthrough */

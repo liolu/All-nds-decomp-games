@@ -1,53 +1,53 @@
 #include "m2c.h"
 
-M2C_UNK OS_SleepThread(void *);
+s32 OS_SleepThread(void *);
 
 s32 OS_DisableInterrupts();
 
-M2C_UNK OS_RestoreInterrupts(s32);
+s32 OS_RestoreInterrupts(s32);
 
 s32 FSi_ExecuteSyncCommand(void *);
 
-s32 FS_WaitAsync(void *arg0) {
-    s32 temp_r4;
-    s32 var_r0;
-    s32 var_r0_2;
-    s32 var_r5;
+s32 FS_WaitAsync(void *file) {
+    s32 irqState;
+    s32 isBusy;
+    s32 stillBusy;
+    s32 isSync;
 
-    var_r5  = 0;
-    temp_r4 = OS_DisableInterrupts();
-    if (M2C_FIELD(arg0, volatile s32 *, 0xC) & 1) {
-        var_r0 = 1;
+    isSync   = 0;
+    irqState = OS_DisableInterrupts();
+    if (M2C_FIELD(file, volatile s32 *, 0xC) & 1) {
+        isBusy = 1;
     } else {
-        var_r0 = 0;
+        isBusy = 0;
     }
-    if (var_r0 != 0) {
-        if (!(M2C_FIELD(arg0, volatile s32 *, 0xC) & 0x44)) {
-            var_r5 = 1;
+    if (isBusy != 0) {
+        if (!(M2C_FIELD(file, volatile s32 *, 0xC) & 0x44)) {
+            isSync = 1;
         } else {
-            var_r5 = 0;
+            isSync = 0;
         }
-        if (var_r5 != 0) {
-            M2C_FIELD(arg0, volatile s32 *, 0xC) = (s32) (M2C_FIELD(arg0, volatile s32 *, 0xC) | 4);
+        if (isSync != 0) {
+            M2C_FIELD(file, volatile s32 *, 0xC) |= 4;
             do {
-                OS_SleepThread(arg0 + 0x18);
-            } while (!(M2C_FIELD(arg0, volatile s32 *, 0xC) & 0x40));
+                OS_SleepThread(file + 0x18);
+            } while (!(M2C_FIELD(file, volatile s32 *, 0xC) & 0x40));
         } else {
             do {
-                OS_SleepThread(arg0 + 0x18);
-                if (M2C_FIELD(arg0, volatile s32 *, 0xC) & 1) {
-                    var_r0_2 = 1;
+                OS_SleepThread(file + 0x18);
+                if (M2C_FIELD(file, volatile s32 *, 0xC) & 1) {
+                    stillBusy = 1;
                 } else {
-                    var_r0_2 = 0;
+                    stillBusy = 0;
                 }
-            } while (var_r0_2 != 0);
+            } while (stillBusy != 0);
         }
     }
-    OS_RestoreInterrupts(temp_r4);
-    if (var_r5 != 0) {
-        return FSi_ExecuteSyncCommand(arg0);
+    OS_RestoreInterrupts(irqState);
+    if (isSync != 0) {
+        return FSi_ExecuteSyncCommand(file);
     }
-    if (M2C_FIELD(arg0, volatile s32 *, 0x14) == 0) {
+    if (M2C_FIELD(file, volatile s32 *, 0x14) == 0) {
         return 1;
     }
     return 0;

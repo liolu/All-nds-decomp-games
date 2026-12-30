@@ -1,23 +1,23 @@
 #include "m2c.h"
 
-extern u8 data_ov004_020c9bac[];
+extern u8 gSerialBlobVtable[];
 
 typedef struct {
-    void *p;
-    s32 b;
-    s32 c;
-} Ov004Dst;
+    void *vtable;
+    s32 size;
+    s32 data;
+} SerialBlob;
 
 typedef struct {
-    u8 pad[0x1c];
-    s32 f1c;
-    s32 f20;
-} Ov004Src;
+    u8 unk_00[0x1c];
+    s32 data;
+    s32 size;
+} EffectImage;
 
-void EffectImage_GetBlob(Ov004Dst *d, Ov004Src *s) {
-    s32 t3 = s->f1c;
-    s32 t2 = s->f20;
-    d->p   = data_ov004_020c9bac;
-    d->b   = t2;
-    d->c   = t3;
+void EffectImage_GetBlob(SerialBlob *blob, EffectImage *image) {
+    s32 data     = image->data;
+    s32 size     = image->size;
+    blob->vtable = gSerialBlobVtable;
+    blob->size   = size;
+    blob->data   = data;
 }

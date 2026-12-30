@@ -18,7 +18,7 @@ extern Ctx *DWCi_GetMatchWork(void);
 extern void qr2_parse_queryA(void *, u8 *, void *, Buf *);
 extern void NNProcessData(u8 *, void *, Buf *);
 extern s32 memcmp(u8 *, const void *, s32);
-extern u8 data_ov123_020db58c[];
+extern u8 kNatNegMagicData[];
 static inline s32 Chk2(u8 c) {
     s32 ok;
     if (c == 0xFE) {
@@ -45,7 +45,7 @@ s32 DWCi_GT2UnrecognizedMessageCallback(s32 unused, s32 addr, s32 port, u8 *str,
         if (DWCi_GetMatchWork()->f10 != NULL) {
             qr2_parse_queryA(DWCi_GetMatchWork()->f10, str, cb, &b);
         }
-    } else if (memcmp(str, data_ov123_020db58c, 6) == 0) {
+    } else if (memcmp(str, kNatNegMagicData, 6) == 0) {
         NNProcessData(str, cb, &b);
     } else {
         return (c == 0xFE) ? Chk2(c) : 0;

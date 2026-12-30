@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK DGT_Hash1Reset();                            /* extern */
+s32 DGT_Hash1Reset();
 
 void MD5Init(void) {
     DGT_Hash1Reset();

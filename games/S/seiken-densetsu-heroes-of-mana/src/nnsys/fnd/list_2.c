@@ -16,7 +16,7 @@ typedef struct UnkFndList {
 /* func_020ae1f0 from projets/dragon-ball-origins/src/donor/func_020ae1f0.c (same code in another game of this workspace),
  * reused by tools/donor_match.py */
 void SetFirstObject(UnkFndList *list, void *obj) {
-    UnkFndLink *link = ((UnkFndLink *) ((u32) (obj) + (list)->unk_0a));
+    UnkFndLink *link = (UnkFndLink *) ((u32) (obj) + list->unk_0a);
 
     link->unk_04 = 0;
     link->unk_00 = 0;

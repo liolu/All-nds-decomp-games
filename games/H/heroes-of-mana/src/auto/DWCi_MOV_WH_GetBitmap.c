@@ -1,7 +1,6 @@
 #include "m2c.h"
-
-extern void *data_ov123_020e4708;
+#include "ov123_state.h"
 
 u16 DWCi_MOV_WH_GetBitmap(void) {
-    return M2C_FIELD(data_ov123_020e4708, u16 *, 0x52);
+    return sWhWork->connectBitmap;
 }

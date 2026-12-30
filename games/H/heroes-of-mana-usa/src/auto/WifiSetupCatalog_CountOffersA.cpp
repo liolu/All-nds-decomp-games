@@ -18,17 +18,17 @@ struct VA {
     virtual s32 f15();
 };
 extern "C" {
-s32 WifiSetupCatalog_CountOffersA(void *arg0) {
+s32 WifiSetupCatalog_CountOffersA(void *self) {
     s32 i;
     u8 *p;
-    p = (u8 *) arg0 + 4;
+    p = (u8 *) self + 4;
     i = 0;
     do {
         if (((VA *) p)->f7() == 0x7f) {
             return i;
         }
         i++;
-        p = p + 0x1b8;
+        p += 0x1b8;
     } while (i < 5);
     return 5;
 }

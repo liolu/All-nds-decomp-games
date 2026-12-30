@@ -1,35 +1,32 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-extern u8 data_ov003_020acb90[];
+s32 checkRectPosCamp(s32 kuniNo, s32 left, s32 top, s32 right, s32 bottom) {
+    Unit *unit;
+    UnitStatus *status;
+    s8 tileX;
+    s8 tileZ;
+    s32 i;
+    s32 count;
 
-s32 checkRectPosCamp(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    u8 *var_ip;
-    void *temp_r6;
-    s8 temp_r6_2;
-    s8 temp_r6_3;
-    s32 var_lr;
-    s32 var_r4;
-
-    var_r4 = 0;
-    var_ip = data_ov003_020acb90;
-    var_lr = 0;
+    count = 0;
+    unit  = gUnits;
+    i     = 0;
     do {
-        if ((((u32) (M2C_FIELD(var_ip, s32 *, 0) << 0x1F) >> 0x1F) != 0) &&
-            (temp_r6 = M2C_FIELD(var_ip, void **, 0xE8), (temp_r6 != NULL))) {
-            if ((((u32) (M2C_FIELD(temp_r6, s32 *, 8) << 8) >> 0x1F) == 0) &&
-                (arg0 == ((u32) (M2C_FIELD(var_ip, s32 *, 8) << 5) >> 0x1C))) {
-                temp_r6_2 = M2C_FIELD(var_ip, s8 *, 0x60);
-                if ((temp_r6_2 >= arg1) && (temp_r6_2 <= arg3)) {
-                    temp_r6_3 = M2C_FIELD(var_ip, s8 *, 0x61);
-                    if ((temp_r6_3 >= arg2) && (temp_r6_3 <= arg4)) {
-                        var_r4 += 1;
+        if (unit->active && (status = unit->status, status != NULL)) {
+            if (!status->dead && kuniNo == unit->nation) {
+                tileX = unit->cellX;
+                if ((tileX >= left) && (tileX <= right)) {
+                    tileZ = unit->cellY;
+                    if ((tileZ >= top) && (tileZ <= bottom)) {
+                        count += 1;
                     }
                 }
             }
         }
-        var_lr += 1;
-        var_ip += 0x110;
-    } while (var_lr < 0x42);
-    return var_r4;
+        i += 1;
+        unit++;
+    } while (i < 0x42);
+    return count;
 }

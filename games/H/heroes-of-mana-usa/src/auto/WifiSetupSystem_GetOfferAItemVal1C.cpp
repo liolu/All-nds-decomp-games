@@ -44,15 +44,15 @@ struct VD {
     virtual void f7();
 };
 extern "C" {
-extern u8 *data_ov123_020e47c8;
-void WifiSetupSystem_GetOfferAItemVal1C(s32 arg0, s32 arg1);
+extern u8 *sWifiSystem;
+void WifiSetupSystem_GetOfferAItemVal1C(s32 offerIndex, s32 itemIndex);
 }
-extern "C" void WifiSetupSystem_GetOfferAItemVal1C(s32 arg0, s32 arg1) {
-    void *x;
-    void *y;
-    void *z;
-    x = ((VA *) (data_ov123_020e47c8 + 0x3bc + 0x2400))->f7(arg0);
-    y = ((VB *) x)->f10();
-    z = ((VC *) y)->f8(arg1);
-    ((VD *) z)->f7();
+extern "C" void WifiSetupSystem_GetOfferAItemVal1C(s32 offerIndex, s32 itemIndex) {
+    void *offer;
+    void *list;
+    void *item;
+    offer = ((VA *) (sWifiSystem + 0x3bc + 0x2400))->f7(offerIndex);
+    list  = ((VB *) offer)->f10();
+    item  = ((VC *) list)->f8(itemIndex);
+    ((VD *) item)->f7();
 }

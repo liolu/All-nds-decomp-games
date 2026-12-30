@@ -7,10 +7,10 @@ typedef struct {
     s32 d;
     s32 e;
 } M;
-extern u8 *data_ov123_020df180;
+extern u8 *wcmWork2;
 void WcmNotifyEx(s16 a, s16 b, s32 c, s32 d, s32 e) {
     M m;
-    u8 *g = data_ov123_020df180;
+    u8 *g = wcmWork2;
     g += 0x2000;
     if (*(void **) (g + 0x27c) == 0) {
         return;

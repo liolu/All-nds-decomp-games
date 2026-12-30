@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-M2C_UNK TableRemove(s32);                   /* extern */
+s32 TableRemove(s32);
 
-void gpiRemoveProfile(void **arg0) {
-    TableRemove(M2C_FIELD(*arg0, s32 *, 0x428));
+void gpiRemoveProfile(void **connection) {
+    TableRemove(M2C_FIELD(*connection, s32 *, 0x428));
 }

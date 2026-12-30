@@ -1,109 +1,50 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
-
-typedef struct {
-    u16 a;
-    u16 pad : 14;
-    u16 b : 2;
-    u8 pad4[0xc];
-    s32 *p10;
-} Pat;
-typedef struct {
-    u16 a;
-    u16 pad : 14;
-    u16 b : 2;
-    s32 w4;
-    u32 w8;
-} PalH;
-typedef struct {
-    u32 w0;
-    u32 w4;
-    u32 pad : 4;
-    u32 idx : 9;
-    u32 w8 : 19;
-} Bits8;
-typedef struct {
-    u8 pad[0x10];
-    u32 pad2 : 29;
-    u32 flag : 1;
-} Glob10;
-typedef struct {
-    u16 a;
-    u16 b;
-} Pair;
-
-typedef struct {
-    u32 flags;
-    u32 flags4;
-    u8 pad8[8];
-    Pat *pat;
-    PalH *pal;
-    u8 pad18[2];
-    u16 v1a;
-    u16 v1c;
-    u8 pad1e[0xe];
-    u16 w2c : 1;
-    u16 w2cp : 15;
-    u8 pad2e[0x7e];
-    void *buf;
-    s32 sz;
-    u8 padb4[8];
-    s32 pi;
-    s32 pj;
-    u8 padc4[6];
-    u16 pic;
-    u8 padcc[0x1c];
-    Bits8 *ex;
-    u8 padec[8];
-    u16 vf4;
-} Obj;
-
-extern Pair data_ov003_020ad768[];
-extern Glob10 *data_ov000_02051548;
 
 void DeleteObjPatOne(u16, s32);
 void DeleteTexPalMap(s32, s32);
 void DeleteObjPalOne(u16, s32);
-Pat *getNewPattern(u16, s32);
-PalH *getNewPatternPalette(u16, s32);
+PatternData *getNewPattern(u16, s32);
+PatternData *getNewPatternPalette(u16, s32);
 void OS_FreeToHeap(s32, s32, void *);
 void *OS_AllocFromHeap(s32, s32, s32);
-void SetUnitsGraYofs(Obj *);
+void SetUnitsGraYofs(Unit *);
 s32 SearchTexPalMap(s32);
 void SetTexPaletteData(s32, s32, s32, s32);
-void OnceDrawObj(Obj *);
+void OnceDrawObj(Unit *);
 
-void ChangeObjPicture(Obj *o, s32 pic) {
+void ChangeObjPicture(Unit *unit, s32 pictureNo) {
     s32 t;
-    if (o->pat != 0) {
-        DeleteObjPatOne(o->pat->a, o->pat->b);
+    if (unit->pattern != 0) {
+        DeleteObjPatOne(unit->pattern->patternNo, unit->pattern->archiveType);
     }
-    if (o->pal != 0) {
-        DeleteTexPalMap(o->pj, o->pal->w8 >> 5);
-        DeleteObjPalOne(o->v1c, o->pal->b);
+    if (unit->patternPalette != 0) {
+        DeleteTexPalMap(unit->ownPaletteAddr, unit->patternPalette->size >> 5);
+        DeleteObjPalOne(unit->paletteNo, unit->patternPalette->archiveType);
     }
-    o->pic = pic;
-    if (o->ex != 0) {
-        o->ex->idx = pic;
+    unit->pictureNo = pictureNo;
+    if (unit->status != 0) {
+        unit->status->pictureNo = pictureNo;
     }
-    o->v1a = data_ov003_020ad768[o->pic].a;
-    o->v1c = data_ov003_020ad768[o->pic].b;
-    o->pat = getNewPattern(o->v1a, 0);
-    if (data_ov000_02051548->flag != 0 && o->w2c != 0) {
-        o->pal = getNewPatternPalette(o->v1c, 3);
+    unit->patternNo = gUnitPictureTable[unit->pictureNo].ship;
+    unit->paletteNo = gUnitPictureTable[unit->pictureNo].ana;
+    unit->pattern   = getNewPattern(unit->patternNo, 0);
+    if (gBattle->isMultiplayer != 0 && unit->isEnemy != 0) {
+        unit->patternPalette = getNewPatternPalette(unit->paletteNo, 3);
     } else {
-        o->pal = getNewPatternPalette(o->v1c, 0);
+        unit->patternPalette = getNewPatternPalette(unit->paletteNo, 0);
     }
-    o->sz = *o->pat->p10;
-    if (o->buf != 0) {
-        OS_FreeToHeap(0, -1, o->buf);
-        o->buf = 0;
+    unit->gfxBufferSize = *unit->pattern->animData;
+    if (unit->gfxBuffer != 0) {
+        OS_FreeToHeap(0, -1, unit->gfxBuffer);
+        unit->gfxBuffer = 0;
     }
-    o->buf = OS_AllocFromHeap(0, -1, o->sz + 0xc);
-    SetUnitsGraYofs(o);
-    o->pj = o->pi = SearchTexPalMap(o->pal->w8 >> 5);
-    SetTexPaletteData(o->pal->w4, o->pj, o->pal->w8, 0);
-    o->vf4 = 0xffff;
-    OnceDrawObj(o);
-    o->flags |= 0x80;
+    unit->gfxBuffer = OS_AllocFromHeap(0, -1, unit->gfxBufferSize + 0xc);
+    SetUnitsGraYofs(unit);
+    unit->ownPaletteAddr = unit->paletteAddr = SearchTexPalMap(unit->patternPalette->size >> 5);
+    SetTexPaletteData(unit->patternPalette->data, unit->ownPaletteAddr, unit->patternPalette->size, 0);
+    unit->animPattern = 0xffff;
+    OnceDrawObj(unit);
+    unit->bits_0 |= 0x80;
 }

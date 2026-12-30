@@ -1,18 +1,18 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
+#include "ov123_state.h"
 
-M2C_UNK WifiSetupKeyboard_SetPage(M2C_UNK);               /* extern */
-M2C_UNK WifiSetupSound_Play(M2C_UNK);               /* extern */
-extern void *data_ov123_020e45bc;
+s32 WifiSetupKeyboard_SetPage(s32);
+s32 WifiSetupSound_Play(s32);
 
 void WifiSetupKeyboard_ToggleAltPage(void) {
-    M2C_UNK var_r0;
+    s32 page2;
 
-    if (M2C_FIELD(data_ov123_020e45bc, u8 *, 0x11D) == 2) {
-        var_r0 = 0;
+    if (sKeyboard->page == 2) {
+        page2 = 0;
     } else {
-        var_r0 = 2;
+        page2 = 2;
     }
-    WifiSetupKeyboard_SetPage(var_r0);
+    WifiSetupKeyboard_SetPage(page2);
     WifiSetupSound_Play(1);
 }

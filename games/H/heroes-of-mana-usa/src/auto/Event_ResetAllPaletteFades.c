@@ -1,15 +1,15 @@
 #include "m2c.h"
 
-M2C_UNK Event_ResetPaletteFade(s32);                   /* extern */
-extern s32 data_ov119_020f1e20;
+s32 Event_ResetPaletteFade(s32);
+extern s32 sEventBuffers;
 
 void Event_ResetAllPaletteFades(void) {
-    Event_ResetPaletteFade(data_ov119_020f1e20);
-    Event_ResetPaletteFade(data_ov119_020f1e20 + 0x410);
-    Event_ResetPaletteFade(data_ov119_020f1e20 + 0x820);
-    Event_ResetPaletteFade(data_ov119_020f1e20 + 0xC30);
-    Event_ResetPaletteFade(data_ov119_020f1e20 + 0x1040);
-    Event_ResetPaletteFade(data_ov119_020f1e20 + 0x1450);
-    Event_ResetPaletteFade(data_ov119_020f1e20 + 0x1860);
-    Event_ResetPaletteFade(data_ov119_020f1e20 + 0x1C70);
+    Event_ResetPaletteFade(sEventBuffers);
+    Event_ResetPaletteFade(sEventBuffers + 0x410);
+    Event_ResetPaletteFade(sEventBuffers + 0x820);
+    Event_ResetPaletteFade(sEventBuffers + 0xC30);
+    Event_ResetPaletteFade(sEventBuffers + 0x1040);
+    Event_ResetPaletteFade(sEventBuffers + 0x1450);
+    Event_ResetPaletteFade(sEventBuffers + 0x1860);
+    Event_ResetPaletteFade(sEventBuffers + 0x1C70);
 }

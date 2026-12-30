@@ -5,10 +5,10 @@ void *value_for_key_safe(void *, void *);
 s32 atol(void *);
 s32 FindRequest(s32, s32, s32);
 void CallReqCallback(s32, s32, s32, s32, s32);
-extern u8 data_ov123_020db3a0;
-extern u8 data_ov123_020db3a8;
-extern u8 data_ov123_020db3ac;
-extern u8 data_ov123_020db3b0;
+extern u8 kStatsSetpdr;
+extern u8 kStatsPid;
+extern u8 kStatsLid;
+extern u8 kStatsMod;
 
 void ProcessSetData(void *a) {
     s32 s1;
@@ -16,10 +16,10 @@ void ProcessSetData(void *a) {
     s32 s3;
     s32 s4;
     s32 r;
-    s1 = atol(value_for_key_safe(a, &data_ov123_020db3a0));
-    s2 = atol(value_for_key_safe(a, &data_ov123_020db3a8));
-    s3 = atol(value_for_key_safe(a, &data_ov123_020db3ac));
-    s4 = atol(value_for_key_safe(a, &data_ov123_020db3b0));
+    s1 = atol(value_for_key_safe(a, &kStatsSetpdr));
+    s2 = atol(value_for_key_safe(a, &kStatsPid));
+    s3 = atol(value_for_key_safe(a, &kStatsLid));
+    s4 = atol(value_for_key_safe(a, &kStatsMod));
     r  = FindRequest(2, s3, s2);
     if (r == -1) {
         return;

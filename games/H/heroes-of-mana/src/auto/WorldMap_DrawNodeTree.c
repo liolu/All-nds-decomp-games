@@ -1,62 +1,61 @@
 #include "m2c.h"
 
-typedef struct N {
-    s8 f0;
-    s8 pad1;
-    s8 f2;
-    s8 f3;
-    s8 f4;
-    s8 f5;
-    s8 f6;
-    u8 pad[0x28 - 7];
-} N;
+typedef struct ModelNode {
+    s8 id;
+    s8 pad_1;
+    s8 childNo;
+    s8 siblingNo;
+    s8 hasMesh;
+    s8 meshCount;
+    s8 meshStart;
+    u8 pad_7[0x28 - 7];
+} ModelNode;
 
-typedef struct P {
-    s32 a;
-    s32 b;
-} P;
+typedef struct DisplayList {
+    s32 data;
+    s32 size;
+} DisplayList;
 
-typedef struct A {
-    u8 pad[0x30];
-    P *f30;
-    u8 pad2[0xc];
-    N *f40;
-    u8 pad3[4];
-    s32 *f48;
-} A;
+typedef struct Model {
+    u8 pad_0[0x30];
+    DisplayList *displayLists;
+    u8 pad_34[0xc];
+    ModelNode *nodes;
+    u8 pad_44[4];
+    s32 *meshIndices;
+} Model;
 
-s32 WorldMap_ApplyMaterial(A *, s32, s32, s32);
+s32 WorldMap_ApplyMaterial(Model *, s32, s32, s32);
 void MI_SendGXCommand(s32, s32, s32);
 void MI_WaitDma(s32);
 
-void WorldMap_DrawNodeTree(A *a, s32 idx, s32 arg2) {
+void WorldMap_DrawNodeTree(Model *model, s32 nodeNo, s32 actorModel) {
     s32 i;
-    N *n = &a->f40[idx];
-    s32 j;
-    s32 k;
-    P *e;
-    P *t;
-    if (n->f5 > 0 && n->f4 == 1) {
-        j = n->f6;
-        i = 0;
-        k = j + 1;
-        if (n->f5 > 0) {
+    ModelNode *node = &model->nodes[nodeNo];
+    s32 materialIdx;
+    s32 listIdx;
+    if (node->meshCount > 0 && node->hasMesh == 1) {
+        materialIdx = node->meshStart;
+        i           = 0;
+        listIdx     = materialIdx + 1;
+        if (node->meshCount > 0) {
             do {
-                if (WorldMap_ApplyMaterial(a, a->f48[j], arg2, n->f0) == 1) {
-                    MI_SendGXCommand(3, a->f30[a->f48[k]].a, a->f30[a->f48[k]].b);
+                if (WorldMap_ApplyMaterial(model, model->meshIndices[materialIdx], actorModel, node->id) == 1) {
+                    MI_SendGXCommand(3, model->displayLists[model->meshIndices[listIdx]].data,
+                                     model->displayLists[model->meshIndices[listIdx]].size);
                     MI_WaitDma(3);
                 }
                 i++;
-                j += 2;
-                k += 2;
-            } while (i < n->f5);
+                materialIdx += 2;
+                listIdx += 2;
+            } while (i < node->meshCount);
         }
     }
-    if (n->f2 != -1) {
-        WorldMap_DrawNodeTree(a, n->f2, arg2);
+    if (node->childNo != -1) {
+        WorldMap_DrawNodeTree(model, node->childNo, actorModel);
     }
-    if (n->f3 == -1) {
+    if (node->siblingNo == -1) {
         return;
     }
-    WorldMap_DrawNodeTree(a, n->f3, arg2);
+    WorldMap_DrawNodeTree(model, node->siblingNo, actorModel);
 }

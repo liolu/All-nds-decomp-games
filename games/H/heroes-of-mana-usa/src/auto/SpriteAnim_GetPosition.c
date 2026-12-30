@@ -1,7 +1,12 @@
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-void SpriteAnim_GetPosition(void *arg0, void *arg1) {
-    M2C_FIELD(arg0, s32 *, 0) = (s32) M2C_FIELD(arg1, s32 *, 0x44);
-    M2C_FIELD(arg0, s32 *, 4) = (s32) M2C_FIELD(arg1, s32 *, 0x48);
-    M2C_FIELD(arg0, s32 *, 8) = (s32) M2C_FIELD(arg1, s32 *, 0x4C);
+typedef struct {
+    s32 x, y, z;
+} Vec3;
+
+void SpriteAnim_GetPosition(Vec3 *outPosition, SpriteAnim *self) {
+    outPosition->x = self->unk_44;
+    outPosition->y = self->unk_48;
+    outPosition->z = self->unk_4C;
 }

@@ -73,12 +73,12 @@ typedef struct {
     u16 h56a;
 } W4c;
 
-extern S *data_ov109_020e54c0;
-extern G *data_02038538;
-extern GW *data_ov000_0204d468;
-extern W4c *data_ov000_0204d46c;
-extern W50 *data_ov000_0204d470;
-extern u8 data_ov109_020e4c28[];
+extern S *gShipScreen;
+extern G *gGameData;
+extern GW *gBattle;
+extern W4c *gDisplay;
+extern W50 *gMessage;
+extern u8 gShipUnitTypeIconTable[];
 extern u8 data_ov109_020e4c20[];
 
 void DeleteUnitStatusInShip(void);
@@ -108,9 +108,9 @@ void PutUnitStatusInShip(s32 unit, s32 flag) {
     Unit2 *u2;
 
     DeleteUnitStatusInShip();
-    src = buf                 = ReadShipsCompFile(2, 5, &size);
-    data_ov109_020e54c0->b34e = 1;
-    dst                       = data_ov109_020e54c0->w350;
+    src = buf         = ReadShipsCompFile(2, 5, &size);
+    gShipScreen->b34e = 1;
+    dst               = gShipScreen->w350;
     for (i = 0; i < size / 2; i++) {
         if (*src & 0x3ff) {
             *dst |= *src;
@@ -121,39 +121,39 @@ void PutUnitStatusInShip(s32 unit, s32 flag) {
     if (buf != 0) {
         OS_FreeToHeap(0, -1, buf);
     }
-    pal                     = data_ov109_020e54c0->pal;
-    str                     = getNameString(2, unit, &len);
-    data_ov000_0204d470->b0 = 1;
+    pal          = gShipScreen->pal;
+    str          = getNameString(2, unit, &len);
+    gMessage->b0 = 1;
     PutStringByObj(str, str + len, 0, 0xdc, 3, 0, 1, 0, 0, 1, 0);
-    data_ov000_0204d470->b0 = 0;
+    gMessage->b0 = 0;
     if (str != 0) {
         OS_FreeToHeap(0, -1, str);
     }
-    if (data_ov109_020e4c28[data_02038538->units[unit].f10] != 0) {
-        SetStatusIcon(0xff00, data_ov109_020e4c28[data_02038538->units[unit].f10], 0xc8, 0x19, pal, 0, 0,
-                      data_ov109_020e54c0->d3c, data_ov109_020e54c0->w28, 0);
+    if (gShipUnitTypeIconTable[gGameData->units[unit].f10] != 0) {
+        SetStatusIcon(0xff00, gShipUnitTypeIconTable[gGameData->units[unit].f10], 0xc8, 0x19, pal, 0, 0, gShipScreen->d3c,
+                      gShipScreen->w28, 0);
     }
-    SetStatusIcon(0xff00, data_ov109_020e4c20[data_02038538->units[unit].f21], 0xc8, 0x29, pal, 0, 0, data_ov109_020e54c0->d3c,
-                  data_ov109_020e54c0->w28, 0);
-    SetStatusIcon(0xff00, 1, 0xc0, 0x38, pal, 0, 0, data_ov109_020e54c0->d3c, data_ov109_020e54c0->w28, 0);
-    SetStatusIcon(0xff00, 2, 0xc0, 0x48, pal, 0, 0, data_ov109_020e54c0->d3c, data_ov109_020e54c0->w28, 0);
+    SetStatusIcon(0xff00, data_ov109_020e4c20[gGameData->units[unit].f21], 0xc8, 0x29, pal, 0, 0, gShipScreen->d3c,
+                  gShipScreen->w28, 0);
+    SetStatusIcon(0xff00, 1, 0xc0, 0x38, pal, 0, 0, gShipScreen->d3c, gShipScreen->w28, 0);
+    SetStatusIcon(0xff00, 2, 0xc0, 0x48, pal, 0, 0, gShipScreen->d3c, gShipScreen->w28, 0);
     ReleaseKaoGraCommon();
     SetUpUnitSymbolInShip(0xff00, 0xe8, 0x34, 0, unit, 0, 0);
-    DeleteNoAnimeObjOnlyOne(data_ov000_0204d468->k1);
-    data_ov000_0204d468->k1 = 0;
-    DeleteNoAnimeObjOnlyOne(data_ov000_0204d468->k2);
-    data_ov000_0204d468->k2 = 0;
-    a                       = data_02038538->units[unit].h0c;
-    b                       = data_02038538->cls[data_02038538->units[unit].cls].f23;
+    DeleteNoAnimeObjOnlyOne(gBattle->k1);
+    gBattle->k1 = 0;
+    DeleteNoAnimeObjOnlyOne(gBattle->k2);
+    gBattle->k2 = 0;
+    a           = gGameData->units[unit].h0c;
+    b           = gGameData->cls[gGameData->units[unit].cls].f23;
     if (flag != 0) {
-        n = GetUnitNoByBaseNo(data_ov000_0204d468->f8, unit);
+        n = GetUnitNoByBaseNo(gBattle->f8, unit);
         if (n != -1) {
-            u2 = &data_02038538->u2[n];
+            u2 = &gGameData->u2[n];
             a  = u2->h12;
-            b  = u2->sf + data_02038538->cls[data_02038538->units[unit].cls].f23;
+            b  = u2->sf + gGameData->cls[gGameData->units[unit].cls].f23;
         }
     }
-    data_ov000_0204d468->k1 = SetKazuByObj(a, 0xe8, 0x3a, data_ov000_0204d46c->h56a, 0, 0, 0, 0);
-    data_ov000_0204d468->k2 = SetKazuByObj(b, 0xf0, 0x4a, data_ov000_0204d46c->h56a, 0, 0, 0, 0);
-    data_ov109_020e54c0->b0 = 1;
+    gBattle->k1     = SetKazuByObj(a, 0xe8, 0x3a, gDisplay->h56a, 0, 0, 0, 0);
+    gBattle->k2     = SetKazuByObj(b, 0xf0, 0x4a, gDisplay->h56a, 0, 0, 0, 0);
+    gShipScreen->b0 = 1;
 }

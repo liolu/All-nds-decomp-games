@@ -1,8 +1,8 @@
 #include "m2c.h"
 
-M2C_UNK Wifi_CopySubOam(M2C_UNK, M2C_UNK);      /* extern */
-M2C_UNK Wifi_ClearOamBuffer();                      /* extern */
-M2C_UNK Wifi_DrawLinkLevelIcon();                      /* extern */
+s32 Wifi_CopySubOam(s32, s32);
+s32 Wifi_ClearOamBuffer();
+s32 Wifi_DrawLinkLevelIcon();
 
 void Wifi_DrawSubScreenLinkOnly(void) {
     Wifi_ClearOamBuffer();

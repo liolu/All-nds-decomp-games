@@ -154,9 +154,9 @@ extern BOOL FSi_SendCommand(FS_File *file, u32 command);
 extern s32 FSi_ReadFileCore(FS_File *file, void *dest, s32 size, BOOL async);
 extern BOOL FS_WaitAsync(FS_File *file);
 s32 FSi_ReadFileCore(FS_File *file, void *dest, s32 size, BOOL async) {
-    s32 currentPos    = (s32) file->currentPosition;
+    s32 currentPos    = file->currentPosition;
     s32 remainingSize = file->endPosition - currentPos;
-    u32 sizeExpected  = (u32) size;
+    u32 sizeExpected  = size;
 
     if (size > remainingSize) {
         size = remainingSize;

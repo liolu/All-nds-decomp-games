@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-M2C_UNK Movie_SeekKeyframe(M2C_UNK, M2C_UNK);      /* extern */
+s32 Movie_SeekKeyframe(s32, s32);
 
-void Movie_Rewind(M2C_UNK arg0) {
-    Movie_SeekKeyframe(arg0, 0);
+void Movie_Rewind(s32 decoder) {
+    Movie_SeekKeyframe(decoder, 0);
 }

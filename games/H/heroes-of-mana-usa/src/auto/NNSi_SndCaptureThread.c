@@ -13,14 +13,14 @@ typedef struct {
     s32 src;
     s32 dst;
 } Msg;
-extern u8 data_02037170[];
+extern u8 sCaptureMsgQueue[];
 extern s32 OS_ReceiveMessage(void *, void **, s32);
 extern void DC_InvalidateRange(s32, s32);
 void NNSi_SndCaptureThread(void) {
     Msg *m[2];
     Msg *p;
     while (1) {
-        OS_ReceiveMessage(data_02037170, (void **) m, 1);
+        OS_ReceiveMessage(sCaptureMsgQueue, (void **) m, 1);
         p = m[0];
         if (p == 0) {
             return;

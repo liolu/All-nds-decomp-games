@@ -1,26 +1,26 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
+#include "ov123_state.h"
 
-s32 DWC_AC_Destroy();                          /* extern */
-extern void *data_ov123_020dcc04;
+s32 DWC_AC_Destroy();
 
 s32 DWC_CleanupInetAsync(void) {
-    u16 temp_r1;
+    u16 state;
 
-    if (data_ov123_020dcc04 == NULL) {
+    if (((u8 *) stConnCtrl) == NULL) {
         return 1;
     }
-    temp_r1 = M2C_FIELD(data_ov123_020dcc04, u16 *, 4);
-    if (temp_r1 == 8) {
+    state = stConnCtrl->state_u16;
+    if (state == 8) {
         return 0;
     }
-    if (temp_r1 == 1) {
-        data_ov123_020dcc04 = NULL;
+    if (state == 1) {
+        stConnCtrl = NULL;
         return 1;
     }
-    M2C_FIELD(data_ov123_020dcc04, u16 *, 4) = 5U;
+    stConnCtrl->state_u16 = 5U;
     if (DWC_AC_Destroy() != 0) {
-        data_ov123_020dcc04 = NULL;
+        stConnCtrl = NULL;
         return 1;
     }
     return 0;

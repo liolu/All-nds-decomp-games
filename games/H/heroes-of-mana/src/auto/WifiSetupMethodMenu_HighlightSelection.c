@@ -5,11 +5,11 @@ typedef struct {
     u8 b[4];
 } B4;
 void WifiSetupBgPalette_CopyRow(s32, s32, s32);
-extern B4 data_ov123_020d81b0;
-extern s8 data_ov123_020e469c;
-extern s32 data_ov123_020e46a4;
+extern B4 sMethodMenuPaletteTable;
+extern s8 sMethodMenuCursor;
+extern s32 sMethodMenuGfxData;
 
 void WifiSetupMethodMenu_HighlightSelection(void) {
-    B4 buf = data_ov123_020d81b0;
-    WifiSetupBgPalette_CopyRow(data_ov123_020e46a4, buf.b[data_ov123_020e469c], buf.b[data_ov123_020e469c]);
+    B4 buf = sMethodMenuPaletteTable;
+    WifiSetupBgPalette_CopyRow(sMethodMenuGfxData, buf.b[sMethodMenuCursor], buf.b[sMethodMenuCursor]);
 }

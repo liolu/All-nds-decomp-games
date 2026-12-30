@@ -1,40 +1,39 @@
+#include "game_state.h"
 #include "m2c.h"
 
-s32 _s32_div_f(s32, u16);                        /* extern */
-s32 GetNowUnitKazu(s32);                       /* extern */
-M2C_UNK changeOccWithKihon(M2C_UNK, void *, s32, M2C_UNK); /* extern */
-s32 GetHookAooNo(void *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK researchHookObj(void *);                /* extern */
-s32 checkHookStatus(s32);                          /* extern */
-extern void *data_02038538;
-extern void *data_ov000_0204d468;
+s32 _s32_div_f(s32, u16);
+s32 GetNowUnitKazu(s32);
+s32 changeOccWithKihon(s32, void *, s32, s32);
+s32 GetHookAooNo(void *, s32, s32, s32);
+s32 researchHookObj(void *);
+s32 checkHookStatus(s32);
 
-void UnitLogic_OnHit_ShipMoveAnchor(void *arg0) {
-    s32 temp_r0;
-    s32 temp_r4;
-    void *temp_r3;
+void UnitLogic_OnHit_ShipMoveAnchor(Unit *ship) {
+    s32 hookNo;
+    s32 nations2;
+    UnitStatus *status2;
 
-    temp_r4 = M2C_FIELD(data_02038538, s32 *, 0x28);
-    temp_r3 = M2C_FIELD(arg0, void **, 0xE8);
-    if (_s32_div_f(M2C_FIELD(temp_r3, u16 *, 0x10) * 0x64, M2C_FIELD(temp_r3, u16 *, 0x12)) >= 0x32) {
+    nations2 = gGameData->nations;
+    status2  = (void *) ship->status;
+    if (_s32_div_f(status2->hp * 0x64, status2->maxHp) >= 0x32) {
         return;
     }
-    if (GetNowUnitKazu(temp_r4 + 0x2D0) < 7) {
-        M2C_FIELD(data_ov000_0204d468, s32 *, 0x8C) = (s32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0x8C) | 1);
+    if (GetNowUnitKazu(nations2 + 0x2D0) < 7) {
+        gBattle->scriptFlags |= 1;
     }
-    if (((u32) (M2C_FIELD(arg0, u16 *, 0xA8) << 0x10) >> 0x1E) != 2) {
+    if (ship->anchorState != 2) {
         return;
     }
-    if (GetNowUnitKazu(temp_r4 + 0x2D0) < 5) {
+    if (GetNowUnitKazu(nations2 + 0x2D0) < 5) {
         return;
     }
-    researchHookObj(arg0);
-    temp_r0 = GetHookAooNo(arg0, 2, 0, 1);
-    if (temp_r0 == -1) {
+    researchHookObj(ship);
+    hookNo = GetHookAooNo(ship, 2, 0, 1);
+    if (hookNo == -1) {
         return;
     }
-    if (checkHookStatus(temp_r0) != -1) {
+    if (checkHookStatus(hookNo) != -1) {
         return;
     }
-    changeOccWithKihon(2, arg0, temp_r0, 0);
+    changeOccWithKihon(2, ship, hookNo, 0);
 }

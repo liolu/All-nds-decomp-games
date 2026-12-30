@@ -1,21 +1,20 @@
 /* compiler: 2.0/sp1p5 -profile */
-/* near start: 1 diffs with profile "2.0/sp1p5 -profile" */
+#include "game_state.h"
 #include "m2c.h"
-extern u8 *data_ov000_0205154c;
-extern u8 *data_ov000_02051548;
+extern DisplayWork *gDisplay;
 void deleteHataIcon(void);
-u8 *SetStatusIcon(s32, s32, s32, s32, s32, s32, s32, void *, s32, s32);
-void PutHataIconFor3D(s32 a, s32 b) {
-    u8 *r;
-    void *vp = (void *) 0x10;
+u8 *SetStatusIcon(s32, s32, s32, s32, s32, s32, s32, s32 *, s32, s32);
+void PutHataIconFor3D(s32 x, s32 y) {
+    u8 *icon;
+    void *size = (void *) 0x10;
     deleteHataIcon();
-    r = SetStatusIcon(0xFFA2, 0x20, a, b, *(u16 *) (data_ov000_0205154c + 0x56C), 1, 0, data_ov000_02051548 + 0x78C,
-                      *(s32 *) (data_ov000_02051548 + 0x12C), 0);
-    *(u8 **) (data_ov000_02051548 + 0x260)                   = r;
-    *(u8 **) (*(u8 **) (data_ov000_02051548 + 0x260) + 0x78) = data_ov000_02051548 + 0x260;
-    r                                                        = *(u8 **) (data_ov000_02051548 + 0x260);
-    r[8]                                                     = (s32) vp;
-    r[9]                                                     = (s32) vp;
-    r[0xB]                                                   = (s32) vp - 0x20;
-    r[0xA]                                                   = 8;
+    icon              = SetStatusIcon(0xFFA2, 0x20, x, y, *(u16 *) (((u8 *) gDisplay) + 0x56C), 1, 0, &gBattle->icons,
+                                      gBattle->iconObjData0, 0);
+    gBattle->flagIcon = (FlagIconSprite *) icon;
+    *(u8 **) ((u8 *) gBattle->flagIcon + 0x78) = (u8 *) &gBattle->flagIcon;
+    icon                                       = (u8 *) gBattle->flagIcon;
+    icon[8]                                    = size;
+    icon[9]                                    = size;
+    icon[0xB]                                  = size - 0x20;
+    icon[0xA]                                  = 8;
 }

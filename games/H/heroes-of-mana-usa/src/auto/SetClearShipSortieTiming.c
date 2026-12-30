@@ -1,19 +1,18 @@
 /* compiler: 1.2/sp3 -profile */
+#include "game_state.h"
 #include "m2c.h"
-
-extern u8 *data_0203673c;
 
 void SetClearShipSortieTiming(void) {
     s32 n;
-    s32 *p;
+    Nation *p;
 
     n = 0;
-    p = *(s32 **) (data_0203673c + 0x28);
+    p = gGameData->nations;
     do {
         n += 1;
-        if (((u32) (*p << 15) >> 31) != 0) {
-            *p = *p & ~0x400000;
+        if (p->used) {
+            p->shipDoorBusy = 0;
         }
-        p = (s32 *) ((u8 *) p + 0x2D0);
+        p++;
     } while (n < 4);
 }

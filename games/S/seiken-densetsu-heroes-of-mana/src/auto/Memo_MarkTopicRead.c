@@ -1,59 +1,46 @@
+#include "game_state.h"
 #include "m2c.h"
+#include "ov117_state.h"
 
-typedef struct A {
-    u32 on : 1;
-    u32 act : 1;
-    u32 x : 1;
-    u32 id : 9;
-    u32 rest : 20;
-    u32 w1;
-} A;
-
-typedef struct B {
-    u16 act : 1;
-    u16 on : 1;
+typedef struct TopicSaveEntry {
+    u16 isValid : 1;
+    u16 isNew : 1;
     u16 id : 8;
-    u16 hi : 6;
-} B;
+    u16 unk_0_10 : 6;
+} TopicSaveEntry;
 
-typedef struct H {
-    u8 pad[0x2c];
-    u8 *tbl;
-} H;
+extern MemoTopicSourceRow sMemoTopicListSource[100];
+extern MemoTopicSourceRow sMemoTopicList[100];
 
-extern A data_ov117_020ecb18[100];
-extern A data_ov117_020ec7f8[100];
-extern H *data_02038538;
-
-void Memo_MarkTopicRead(u32 key) {
+void Memo_MarkTopicRead(u32 topicId) {
     s32 i;
-    A *p;
-    s32 off;
+    MemoTopicSourceRow *source;
+    s32 offset;
     s32 k;
-    A *q;
+    MemoTopicSourceRow *row;
     s32 j;
-    p = data_ov117_020ecb18;
-    for (i = 0; i < 100; i++, p++) {
-        if (p->act) {
-            if (key == p->id) {
-                p->on = 0;
+    source = sMemoTopicListSource;
+    for (i = 0; i < 100; i++, source++) {
+        if (source->isValid) {
+            if (topicId == source->id) {
+                source->isNew = 0;
             }
         }
     }
-    q = data_ov117_020ec7f8;
-    for (j = 0; j < 100; j++, q++) {
-        if (q->act) {
-            if (key == q->id) {
-                q->on = 0;
+    row = sMemoTopicList;
+    for (j = 0; j < 100; j++, row++) {
+        if (row->isValid) {
+            if (topicId == row->id) {
+                row->isNew = 0;
             }
         }
     }
-    off = k = 0;
-    for (; k < 100; k++, off += 2) {
-        B *b = (B *) (data_02038538->tbl + 0xa00 + off);
-        if (b->act) {
-            if ((b->hi & 1) == 0 && key == b->id) {
-                b->on = 0;
+    offset = k = 0;
+    for (; k < 100; k++, offset += 2) {
+        TopicSaveEntry *entry = (TopicSaveEntry *) (((u8 *) gGameData->save) + 0xa00 + offset);
+        if (entry->isValid) {
+            if ((entry->unk_0_10 & 1) == 0 && topicId == entry->id) {
+                entry->isNew = 0;
             }
         }
     }

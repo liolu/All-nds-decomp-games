@@ -1,7 +1,7 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-M2C_UNK FadeInScreen(M2C_UNK);               /* extern */
+s32 FadeInScreen(s32);
 
 void Routine_FadeInAll(void) {
     FadeInScreen(3);

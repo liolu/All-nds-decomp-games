@@ -14,9 +14,9 @@ typedef struct {
     u16 h1a;
 } Pkt;
 
-extern u8 data_ov123_020da710[];
-extern u32 data_ov123_020da700;
-extern u8 data_ov123_020da6a8;
+extern u8 sMyMac[];
+extern u32 sMyIp;
+extern u8 sIpConflict;
 s32 maccmp(void *, void *);
 void CPSi_UpdateArp(void *, u32, s32);
 void CPSi_ReplyArp(Pkt *);
@@ -30,10 +30,10 @@ void CPSi_ReceiveArp(Pkt *p, u32 len) {
     if (len < 0x1c) {
         return;
     }
-    if (maccmp(p->mac, data_ov123_020da710) == 0) {
+    if (maccmp(p->mac, sMyMac) == 0) {
         return;
     }
-    if (*(s32 *) &data_ov123_020da700 == 0) {
+    if (*(s32 *) &sMyIp == 0) {
         return;
     }
     if (p->h0 != 0x100) {
@@ -50,9 +50,9 @@ void CPSi_ReceiveArp(Pkt *p, u32 len) {
         return;
     }
     ip1 = ((u16) ((p->he >> 8) | (p->he << 8)) << 16) | (u16) ((p->h10 >> 8) | (p->h10 << 8));
-    r5  = (ip1 == data_ov123_020da700) ? 1 : 0;
+    r5  = (ip1 == sMyIp) ? 1 : 0;
     ip2 = ((u16) ((p->h18 >> 8) | (p->h18 << 8)) << 16) | (u16) ((p->h1a >> 8) | (p->h1a << 8));
-    r7  = (data_ov123_020da700 == ip2) ? 1 : 0;
+    r7  = (sMyIp == ip2) ? 1 : 0;
     if (r5 == 0) {
         CPSi_UpdateArp(p->mac, ip1, r7);
     }
@@ -67,6 +67,6 @@ void CPSi_ReceiveArp(Pkt *p, u32 len) {
         return;
     }
     if (r5 != 0) {
-        data_ov123_020da6a8 = 1;
+        sIpConflict = 1;
     }
 }

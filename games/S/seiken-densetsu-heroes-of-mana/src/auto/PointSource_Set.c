@@ -1,5 +1,5 @@
 #include "m2c.h"
 
-void PointSource_Set(s32 *arg0, s32 arg1) {
-    *arg0 = arg1;
+void PointSource_Set(s32 *outRef, s32 source) {
+    *outRef = source;
 }

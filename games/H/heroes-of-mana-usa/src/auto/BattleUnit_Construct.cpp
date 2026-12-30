@@ -1,4 +1,5 @@
 /* compiler: 2.0/sp1p5 -ipa file */
+#include "game_state.h"
 #include "m2c.h"
 
 struct Fx {
@@ -45,57 +46,36 @@ struct Color {
     }
 };
 
-typedef struct {
-    u32 unk_00_0 : 11;
-    u32 kind : 3;
-    u32 unk_00_14 : 18;
-    u32 unk_04_0 : 6;
-    u32 sub : 3;
-    u32 unk_04_9 : 23;
-    u8 unk_08[0x39 - 0x8];
-    u8 b39;
-    u8 unk_3A[0x110 - 0x3A];
-} Unit;
-
-typedef struct {
-    s32 v;
-    u8 unk_04[0x10C];
-} UnitS32;
-
-struct Obj {
+struct BattleUnit {
     void *vtbl;
-    s32 id;
-    u8 flag;
+    s32 unitNo;
+    u8 shadowEnabled;
     u8 unk_09[3];
-    s32 b39;
-    Color col;
-    u8 b14;
+    s32 anim;
+    Color color;
+    u8 visibleFlag;
     u8 unk_15[0x60 - 0x15];
-    s32 kind;
-    Fx f64;
-    Fx f68;
-    V3 v6c;
-    V3 v78;
-    V3 v84;
+    s32 direction;
+    Fx yaw;
+    Fx viewYaw;
+    V3 axisRight;
+    V3 axisUp;
+    V3 axisForward;
     V3 pos;
-    V3 pos0;
-    Fx fa8;
+    V3 originPos;
+    Fx rotation;
     V3 scale;
-    s16 hb8;
+    s16 flags;
     u8 unk_BA[2];
-    s32 arg;
+    s32 camera;
 };
 
 extern "C" {
-extern u8 data_ov004_020ce490[];
-extern Unit data_ov003_020b0cf0[];
-extern UnitS32 data_ov003_020b0d30[];
-extern UnitS32 data_ov003_020b0d34[];
-extern UnitS32 data_ov003_020b0d38[];
-void BattleUnit_LoadPaletteThunk(Obj *);
-void BattleUnit_UpdateDirectionVectors(Obj *);
-void BattleUnit_ApplyColorTint(Obj *);
-Obj *BattleUnit_Construct(Obj *o, s32 id, s32 arg);
+extern u8 gBattleUnitVtable[];
+void BattleUnit_LoadPaletteThunk(BattleUnit *);
+void BattleUnit_UpdateDirectionVectors(BattleUnit *);
+void BattleUnit_ApplyColorTint(BattleUnit *);
+BattleUnit *BattleUnit_Construct(BattleUnit *self, s32 unitNo, s32 camera);
 }
 
 static inline void CtColor(Color *c) {
@@ -122,33 +102,33 @@ static inline V3 MkV3(s32 a, s32 b, s32 c) {
     return V3(Fx(a), Fx(b), Fx(c));
 }
 
-Obj *BattleUnit_Construct(Obj *o, s32 id, s32 arg) {
-    o->vtbl = data_ov004_020ce490;
-    CtColor(&o->col);
-    CtFx(&o->f64);
-    CtFx(&o->f68);
-    CtV3(&o->v6c);
-    CtV3(&o->v78);
-    CtV3(&o->v84);
-    CtV3(&o->pos);
-    CtV3(&o->pos0);
-    CtFx(&o->fa8);
-    CtV3(&o->scale);
-    Unit *u  = &data_ov003_020b0cf0[id];
-    o->id    = id;
-    o->flag  = u->sub != 0 ? 1 : 0;
-    o->b39   = data_ov003_020b0cf0[id].b39;
-    o->col   = Color(0xFF, 0xFF, 0xFF, 0xFF);
-    o->b14   = 0;
-    o->kind  = u->kind;
-    o->pos   = MkV3(data_ov003_020b0d30[id].v << 7, data_ov003_020b0d34[id].v << 7, data_ov003_020b0d38[id].v << 7);
-    o->pos0  = o->pos;
-    o->fa8   = 0;
-    o->scale = V3(0x10000, 0x10000, 0x10000);
-    o->hb8   = 0;
-    o->arg   = arg;
-    BattleUnit_LoadPaletteThunk(o);
-    BattleUnit_UpdateDirectionVectors(o);
-    BattleUnit_ApplyColorTint(o);
-    return o;
+BattleUnit *BattleUnit_Construct(BattleUnit *self, s32 unitNo, s32 camera) {
+    self->vtbl = gBattleUnitVtable;
+    CtColor(&self->color);
+    CtFx(&self->yaw);
+    CtFx(&self->viewYaw);
+    CtV3(&self->axisRight);
+    CtV3(&self->axisUp);
+    CtV3(&self->axisForward);
+    CtV3(&self->pos);
+    CtV3(&self->originPos);
+    CtFx(&self->rotation);
+    CtV3(&self->scale);
+    Unit *unit          = &gUnits[unitNo];
+    self->unitNo        = unitNo;
+    self->shadowEnabled = unit->shadowType != 0 ? 1 : 0;
+    self->anim          = gUnits[unitNo].animNo;
+    self->color         = Color(0xFF, 0xFF, 0xFF, 0xFF);
+    self->visibleFlag   = 0;
+    self->direction     = unit->drawDir;
+    self->pos           = MkV3(gUnitPosX[unitNo].pos << 7, gUnitPosY[unitNo].pos << 7, gUnitPosZ[unitNo].pos << 7);
+    self->originPos     = self->pos;
+    self->rotation      = 0;
+    self->scale         = V3(0x10000, 0x10000, 0x10000);
+    self->flags         = 0;
+    self->camera        = camera;
+    BattleUnit_LoadPaletteThunk(self);
+    BattleUnit_UpdateDirectionVectors(self);
+    BattleUnit_ApplyColorTint(self);
+    return self;
 }

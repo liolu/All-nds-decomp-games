@@ -1,63 +1,63 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-void *WCMi_GetSystemWork();                        /* extern */
+void *WCMi_GetSystemWork();
 
-void WcmAppendApList(void *arg0) {
-    void *temp_r0;
-    void *temp_r0_2;
-    void *temp_r1;
-    void *temp_r1_2;
-    void *temp_r2;
-    void *temp_r2_2;
-    void *var_r3;
+void WcmAppendApList(void *entry) {
+    void *work;
+    void *list;
+    void *workHi;
+    void *prevTail;
+    void *prev;
+    void *next;
+    void *node;
 
-    temp_r0   = WCMi_GetSystemWork();
-    temp_r1   = temp_r0 + 0x2000;
-    temp_r0_2 = M2C_FIELD(temp_r0, void **, 0x2270);
-    if (arg0 == NULL) {
+    work   = WCMi_GetSystemWork();
+    workHi = work + 0x2000;
+    list   = M2C_FIELD(work, void **, 0x2270);
+    if (entry == NULL) {
         return;
     }
-    if (temp_r0_2 == NULL) {
+    if (list == NULL) {
         return;
     }
-    if ((u32) M2C_FIELD(temp_r1, u32 *, 0x274) <= 0xCU) {
+    if ((u32) M2C_FIELD(workHi, u32 *, 0x274) <= 0xCU) {
         return;
     }
-    var_r3 = M2C_FIELD(temp_r0_2, void **, 4);
-    if (var_r3 != NULL) {
+    node = M2C_FIELD(list, void **, 4);
+    if (node != NULL) {
     loop_7:
-        if (var_r3 == arg0) {
-            temp_r2 = M2C_FIELD(var_r3, void **, 8);
-            if (temp_r2 != NULL) {
-                M2C_FIELD(temp_r2, void **, 0xC) = (void *) M2C_FIELD(var_r3, void **, 0xC);
+        if (node == entry) {
+            prev = M2C_FIELD(node, void **, 8);
+            if (prev != NULL) {
+                M2C_FIELD(prev, void **, 0xC) = (void *) M2C_FIELD(node, void **, 0xC);
             } else {
-                M2C_FIELD(temp_r0_2, void **, 4) = (void *) M2C_FIELD(var_r3, void **, 0xC);
+                M2C_FIELD(list, void **, 4) = (void *) M2C_FIELD(node, void **, 0xC);
             }
-            temp_r2_2 = M2C_FIELD(var_r3, void **, 0xC);
-            if (temp_r2_2 != NULL) {
-                M2C_FIELD(temp_r2_2, void **, 8) = (void *) M2C_FIELD(var_r3, void **, 8);
+            next = M2C_FIELD(node, void **, 0xC);
+            if (next != NULL) {
+                M2C_FIELD(next, void **, 8) = (void *) M2C_FIELD(node, void **, 8);
             } else {
-                M2C_FIELD(temp_r0_2, void **, 8) = (void *) M2C_FIELD(var_r3, void **, 8);
+                M2C_FIELD(list, void **, 8) = (void *) M2C_FIELD(node, void **, 8);
             }
         } else {
-            var_r3 = M2C_FIELD(var_r3, void **, 0xC);
-            if (var_r3 != NULL) {
+            node = M2C_FIELD(node, void **, 0xC);
+            if (node != NULL) {
                 goto loop_7;
             }
         }
     }
-    M2C_FIELD(arg0, s32 *, 0xC)      = 0;
-    M2C_FIELD(arg0, void **, 8)      = (void *) M2C_FIELD(temp_r0_2, void **, 8);
-    M2C_FIELD(temp_r0_2, void **, 8) = arg0;
-    temp_r1_2                        = M2C_FIELD(arg0, void **, 8);
-    if (temp_r1_2 != NULL) {
-        M2C_FIELD(temp_r1_2, void **, 0xC) = arg0;
+    M2C_FIELD(entry, s32 *, 0xC) = 0;
+    M2C_FIELD(entry, void **, 8) = (void *) M2C_FIELD(list, void **, 8);
+    M2C_FIELD(list, void **, 8)  = entry;
+    prevTail                     = M2C_FIELD(entry, void **, 8);
+    if (prevTail != NULL) {
+        M2C_FIELD(prevTail, void **, 0xC) = entry;
     } else {
-        M2C_FIELD(temp_r0_2, void **, 4) = arg0;
+        M2C_FIELD(list, void **, 4) = entry;
     }
-    if (var_r3 == NULL) {
-        M2C_FIELD(arg0, s32 *, 4)      = (s32) M2C_FIELD(temp_r0_2, s32 *, 0);
-        M2C_FIELD(temp_r0_2, s32 *, 0) = (s32) (M2C_FIELD(temp_r0_2, s32 *, 0) + 1);
+    if (node == NULL) {
+        M2C_FIELD(entry, s32 *, 4) = M2C_FIELD(list, s32 *, 0);
+        M2C_FIELD(list, s32 *, 0) += 1;
     }
 }

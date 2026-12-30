@@ -1,74 +1,71 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
+#include "ov123_state.h"
 
-M2C_UNK MI_CpuFill8(M2C_UNK *, M2C_UNK, M2C_UNK);   /* extern */
-M2C_UNK OS_WakeupThreadDirect(s32);                 /* extern */
-M2C_UNK CPSi_SslCleanup();                      /* extern */
-extern M2C_UNK OSi_ThreadInfo;
-extern s32 data_ov123_020df1bc;
-extern s32 data_ov123_020df1cc;
-extern s32 data_ov123_020df1dc;
-extern s32 data_ov123_020df1d0;
-extern M2C_UNK (*data_ov123_020df1f0)(s32);
-extern s32 data_ov123_020df200;
-typedef struct {
-    s32 a;
-    s32 b;
-} P2;
-extern P2 data_ov123_020df218;
-extern M2C_UNK data_ov123_020df274;
-extern M2C_UNK data_ov123_020df81c;
+s32 MI_CpuFill8(s32 *, s32, s32);
+s32 OS_WakeupThreadDirect(s32);
+s32 CPSi_SslCleanup();
+extern s32 OSi_ThreadInfo;
+extern s32 sCpsScavengerState;
+extern s32 sNetMask;
+extern s32 sGatewayIp;
+extern s32 sDhcpServerId;
+extern s32 (*sCpsFree)(s32);
+extern s32 sMyIp;
+extern DnsServers sDnsServers;
+extern M2C_UNK sArpCache;
+extern M2C_UNK sIpFragTable;
 
-void reset_network_vars(s32 arg0) {
-    u8 temp_r0;
-    s32 var_r7;
-    void *temp_r1;
-    s32 var_r6;
-    void *var_r5;
-    u8 *var_r6_2;
+void reset_network_vars(s32 hostIp) {
+    u8 state;
+    s32 i;
+    void *socket;
+    s32 wasUp;
+    void *thread;
+    u8 *entry;
 
-    if (data_ov123_020df200 != 0) {
-        var_r6 = 1;
+    if (sMyIp != 0) {
+        wasUp = 1;
     } else {
-        var_r6 = 0;
+        wasUp = 0;
     }
-    data_ov123_020df1bc   = arg0;
-    data_ov123_020df200   = 0;
-    data_ov123_020df1cc   = 0;
-    data_ov123_020df1dc   = 0;
-    data_ov123_020df218.a = 0;
-    data_ov123_020df218.b = 0;
-    data_ov123_020df1d0   = 0;
-    if (var_r6 == 0) {
+    sCpsScavengerState = hostIp;
+    sMyIp              = 0;
+    sNetMask           = 0;
+    sGatewayIp         = 0;
+    sDnsServers.dns1   = 0;
+    sDnsServers.dns2   = 0;
+    sDhcpServerId      = 0;
+    if (wasUp == 0) {
         return;
     }
-    MI_CpuFill8(&data_ov123_020df274, 0, 0x60);
-    var_r5 = M2C_FIELD(&OSi_ThreadInfo, void **, 8);
-    if (var_r5 != NULL) {
+    MI_CpuFill8(&sArpCache, 0, 0x60);
+    thread = M2C_FIELD(&OSi_ThreadInfo, void **, 8);
+    if (thread != NULL) {
         do {
-            temp_r1 = M2C_FIELD(var_r5, void **, 0xA4);
-            if ((temp_r1 != NULL) && (M2C_FIELD(temp_r1, s32 *, 0) != 0)) {
-                temp_r0 = M2C_FIELD(temp_r1, u8 *, 8);
-                if ((temp_r0 != 0xA) && (temp_r0 != 0xB)) {
-                    M2C_FIELD(temp_r1, u8 *, 8) = 0U;
+            socket = M2C_FIELD(thread, void **, 0xA4);
+            if ((socket != NULL) && (M2C_FIELD(socket, s32 *, 0) != 0)) {
+                state = M2C_FIELD(socket, u8 *, 8);
+                if ((state != 0xA) && (state != 0xB)) {
+                    M2C_FIELD(socket, u8 *, 8) = 0U;
                 }
-                if (M2C_FIELD(temp_r1, s32 *, 4) != 0) {
-                    M2C_FIELD(temp_r1, s32 *, 4) = 0;
-                    OS_WakeupThreadDirect(M2C_FIELD(temp_r1, s32 *, 0));
+                if (M2C_FIELD(socket, s32 *, 4) != 0) {
+                    M2C_FIELD(socket, s32 *, 4) = 0;
+                    OS_WakeupThreadDirect(M2C_FIELD(socket, s32 *, 0));
                 }
             }
-            var_r5 = M2C_FIELD(var_r5, void **, 0x68);
-        } while (var_r5 != NULL);
+            thread = M2C_FIELD(thread, void **, 0x68);
+        } while (thread != NULL);
     }
-    var_r6_2 = (u8 *) (&data_ov123_020df81c);
-    var_r7   = 0;
+    entry = (u8 *) (&sIpFragTable);
+    i     = 0;
     do {
-        if (M2C_FIELD(var_r6_2, u16 *, 4) != 0) {
-            data_ov123_020df1f0(M2C_FIELD(var_r6_2, s32 *, 0x34));
-            M2C_FIELD(var_r6_2, u16 *, 4) = 0U;
+        if (M2C_FIELD(entry, u16 *, 4) != 0) {
+            sCpsFree(M2C_FIELD(entry, s32 *, 0x34));
+            M2C_FIELD(entry, u16 *, 4) = 0U;
         }
-        var_r7 += 1;
-        var_r6_2 += 0x38;
-    } while (var_r7 < 8);
+        i += 1;
+        entry += 0x38;
+    } while (i < 8);
     CPSi_SslCleanup();
 }

@@ -1,38 +1,5 @@
+#include "game_state.h"
 #include "m2c.h"
-
-typedef struct {
-    u8 pad[0x210];
-    u32 lo : 14;
-    u32 mid : 14;
-    u32 hi : 4;
-    u8 pad2[0x2D0 - 0x214];
-} Ent;
-
-typedef struct {
-    u8 pad[0x28];
-    Ent *ents;
-} W;
-
-typedef struct {
-    u8 pad0[0x14];
-    u32 p0 : 8;
-    u32 sel : 4;
-    u32 p1 : 20;
-    u8 pad1[0x6C - 0x18];
-    s32 f6c;
-    s32 f70;
-    s32 f74;
-    s32 f78;
-    u8 pad2[0x90 - 0x7C];
-    s32 f90;
-    u8 pad3[0xD0 - 0x94];
-    u32 q0 : 5;
-    u32 b5 : 1;
-    u32 q1 : 26;
-} G;
-
-extern G *data_ov000_0204d468;
-extern W *data_02038538;
 
 void SetDropItemBySetNo(s32);
 void SG_setSisetuFree(void);
@@ -44,11 +11,11 @@ void ShipUnitSelCanOrNot(s32);
 void UnitSelCanOrNot(s32, s32);
 
 void Scenario89_SetupBattle(void) {
-    if (data_ov000_0204d468->b5 != 0) {
-        data_ov000_0204d468->f90 = 0x1A;
+    if (gBattle->flag_D0_5 != 0) {
+        gBattle->storyProgress = 0x1A;
     }
-    data_02038538->ents[data_ov000_0204d468->sel].lo  = 1;
-    data_02038538->ents[data_ov000_0204d468->sel].mid = 0xB;
+    gGameData->nations[gBattle->myNation].gaia  = 1;
+    gGameData->nations[gBattle->myNation].trent = 0xB;
     SetDropItemBySetNo(0x5D);
     SG_setSisetuFree();
     AddCarisumaToParty(3, 2);
@@ -80,8 +47,8 @@ void Scenario89_SetupBattle(void) {
     }
     ShipUnitSelCanOrNot(0);
     UnitSelCanOrNot(0xB, 0);
-    data_ov000_0204d468->f6c = 3;
-    data_ov000_0204d468->f70 = 0x19;
-    data_ov000_0204d468->f74 = 5;
-    data_ov000_0204d468->f78 = 0xE;
+    gBattle->aiMinSameTypeUnits = 3;
+    gBattle->aiMinUnitsForType5 = 0x19;
+    gBattle->aiMaxUnitsForType6 = 5;
+    gBattle->aiMinTotalUnits    = 0xE;
 }

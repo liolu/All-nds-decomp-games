@@ -1,4 +1,4 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-u32 data_ov114_020e65d8[28];
+u32 gSaveSelectNameOamLayout[28];

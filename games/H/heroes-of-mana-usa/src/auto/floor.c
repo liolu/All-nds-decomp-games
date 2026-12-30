@@ -5,8 +5,8 @@ static const double huge = 1.0e300;
 double floor(double x) {
     int i0, i1, j0;
     unsigned i, j;
-    i0 = (*(1 + (int *) &x));
-    i1 = (*(int *) &x);
+    i0 = *(1 + (int *) &x);
+    i1 = *(int *) &x;
     j0 = ((i0 >> 20) & 0x7ff) - 0x3ff;
     if (j0 < 20) {
         if (j0 < 0) {
@@ -19,15 +19,15 @@ double floor(double x) {
                 }
             }
         } else {
-            i = (0x000fffff) >> j0;
+            i = 0x000fffff >> j0;
             if (((i0 & i) | i1) == 0) {
                 return x;
             }
             if (huge + x > 0.0) {
                 if (i0 < 0) {
-                    i0 += (0x00100000) >> j0;
+                    i0 += 0x00100000 >> j0;
                 }
-                i0 &= (~i);
+                i0 &= ~i;
                 i1 = 0;
             }
         }
@@ -54,7 +54,7 @@ double floor(double x) {
                     i1 = j;
                 }
             }
-            i1 &= (~i);
+            i1 &= ~i;
         }
     }
     (*(1 + (int *) &x)) = i0;

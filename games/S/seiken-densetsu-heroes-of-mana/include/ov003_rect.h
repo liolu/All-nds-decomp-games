@@ -35,6 +35,6 @@ typedef struct {
     s32 f49c;
 } Ov003RectWork;
 
-extern Ov003RectWork *data_ov000_0204d468;
+extern Ov003RectWork *gBattle;
 
 #endif

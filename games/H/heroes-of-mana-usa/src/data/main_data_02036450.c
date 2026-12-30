@@ -10,7 +10,7 @@ extern u8 MSL_DeletingDtorB[];
 extern u8 MSL_ExceptionWhat[];
 extern u8 MSL_EmptyVirtualB[];
 
-u32 data_02036450[3]  = {0x00000001, (u32) &data_0203658c, (u32) &data_020362f0};
-u32 data_0203645c[10] = {(u32) &data_0203657c, (u32) &data_0203649c,     (u32) &data_02036238,     0x00000000,
-                         (u32) &data_02036238, (u32) &MSL_EmptyVirtualB, (u32) &MSL_DeletingDtorB, (u32) &MSL_ExceptionWhat,
-                         0x00000000,           (u32) &data_0203645c};
+u32 sNewHandlerFlags[3] = {0x00000001, (u32) &data_0203658c, (u32) &data_020362f0};
+u32 data_0203645c[10]   = {(u32) &data_0203657c, (u32) &data_0203649c,     (u32) &data_02036238,     0x00000000,
+                           (u32) &data_02036238, (u32) &MSL_EmptyVirtualB, (u32) &MSL_DeletingDtorB, (u32) &MSL_ExceptionWhat,
+                           0x00000000,           (u32) &data_0203645c};

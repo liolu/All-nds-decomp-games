@@ -1,18 +1,18 @@
 #include "m2c.h"
+#include "ov123_state.h"
 
-u32 DWCi_AC_GetState();                          /* extern */
-extern void *data_ov123_020dcb48;
+u32 DWCi_AC_GetState();
 
 u8 DWC_AC_GetApType(void) {
-    u32 temp_r0;
-    u8 var_r4;
+    u32 state;
+    u8 apType2;
 
-    var_r4 = 0xFF;
-    if (data_ov123_020dcb48 == NULL) {
+    apType2 = 0xFF;
+    if (((u8 *) sAcParam) == NULL) {
     }
-    temp_r0 = DWCi_AC_GetState();
-    if ((temp_r0 >= 0xAU) && (temp_r0 <= 0x10U)) {
-        var_r4 = M2C_FIELD(data_ov123_020dcb48, u8 *, 0x17);
+    state = DWCi_AC_GetState();
+    if ((state >= 0xAU) && (state <= 0x10U)) {
+        apType2 = sAcParam->apType;
     }
-    return var_r4;
+    return apType2;
 }

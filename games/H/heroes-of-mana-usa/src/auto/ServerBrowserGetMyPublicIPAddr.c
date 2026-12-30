@@ -1,5 +1,5 @@
 #include "m2c.h"
 
-s32 ServerBrowserGetMyPublicIPAddr(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x4EC);
+s32 ServerBrowserGetMyPublicIPAddr(void *sb) {
+    return M2C_FIELD(sb, s32 *, 0x4EC);
 }

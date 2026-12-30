@@ -21,10 +21,10 @@ void DWCi_ProcessOptMinComp(void) {
     u8 n;
     s32 i;
 
-    if (data_ov123_020e18e0 == NULL) {
+    if (sOptMinComp == NULL) {
         return;
     }
-    if (data_ov123_020e18e0->on == 0) {
+    if (sOptMinComp->on == 0) {
         return;
     }
     if (DWCi_GetMatchWork()->f15 == 2) {
@@ -35,7 +35,7 @@ void DWCi_ProcessOptMinComp(void) {
     }
     if (DWCi_GetMatchWork()->f1a0 == 0x13) {
         mask = DWCi_GetPeerAidBitmap(0);
-        t    = data_ov123_020e18e0;
+        t    = sOptMinComp;
         if (t->w8 == mask) {
             if (t->wc == mask) {
                 DWCi_GetMatchWork()->f16  = DWCi_GetMatchWork()->d;
@@ -66,7 +66,7 @@ void DWCi_ProcessOptMinComp(void) {
             return;
         }
         for (i = 1; i <= DWCi_GetMatchWork()->d; i++) {
-            if ((data_ov123_020e18e0->w8 & (1 << DWCi_GetMatchWork()->f2d0[(u32) i])) == 0) {
+            if ((sOptMinComp->w8 & (1 << DWCi_GetMatchWork()->f2d0[(u32) i])) == 0) {
                 if (DWCi_HandleMatchCommandError(DWCi_SendMatchCommand(0x11, DWCi_GetMatchWork()->ff4[i],
                                                                        DWCi_GetMatchWork()->f24[i],
                                                                        DWCi_GetMatchWork()->fa4[i], 0, 0)) != 0) {
@@ -74,18 +74,18 @@ void DWCi_ProcessOptMinComp(void) {
                 }
             }
         }
-        data_ov123_020e18e0->b2++;
+        sOptMinComp->b2++;
         return;
     }
     if (DWCi_GetMatchWork()->f1a0 != 4 && DWCi_GetMatchWork()->f1a0 != 3) {
         return;
     }
-    t = data_ov123_020e18e0;
+    t = sOptMinComp;
     if (DWCi_GetMatchWork()->d < t->b1 - 1) {
         return;
     }
-    if ((t->b2 == 0 && (t = data_ov123_020e18e0, (u64) ((OS_GetTick() - t->t10) * 64) / 0x82EA >= t->w4)) ||
-        (t->b2 != 0 && (t = data_ov123_020e18e0, (u64) ((OS_GetTick() - t->t18) * 64) / 0x82EA >= t->w4 >> 2))) {
+    if ((t->b2 == 0 && (t = sOptMinComp, (u64) ((OS_GetTick() - t->t10) * 64) / 0x82EA >= t->w4)) ||
+        (t->b2 != 0 && (t = sOptMinComp, (u64) ((OS_GetTick() - t->t18) * 64) / 0x82EA >= t->w4 >> 2))) {
         if (DWCi_GetMatchWork()->f204 != 0) {
             if (DWCi_HandleMatchCommandError(DWCi_CancelReservation(DWCi_GetMatchWork()->f204)) != 0) {
                 return;
@@ -98,7 +98,7 @@ void DWCi_ProcessOptMinComp(void) {
                 return;
             }
         }
-        t      = data_ov123_020e18e0;
+        t      = sOptMinComp;
         t->t18 = OS_GetTick();
         t->b2  = 1;
     }

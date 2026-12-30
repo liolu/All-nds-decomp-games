@@ -43,10 +43,10 @@ s32 Memo_IsButtonActive(s32);
 void Memo_DrawScrollbar(void *);
 void Memo_CopySubOam(s32, s32);
 
-extern S0 data_ov117_020ebfe0;
-extern D2T data_ov117_020ed4c0;
-extern Ent data_ov117_020edd50[];
-extern D3T data_ov117_020eee94;
+extern S0 sMemoRankPage;
+extern D2T sMemoWork;
+extern Ent gMemoStatsOamLayout[];
+extern D3T sMemoBgPriorities;
 
 static inline void GetPos(const Ent *oam, u32 *x, u32 *y) {
     *x = (oam->w0 & 0x01ff0000) >> 16;
@@ -82,30 +82,30 @@ void Memo_DrawMissionStatsPage(void) {
     u32 px;
     u32 py;
 
-    *(volatile u32 *) 0x4001010 = ((-3 - (data_ov117_020ebfe0.s2 - data_ov117_020ebfe0.b1 * 0x18)) << 16) & 0x1ff0000;
+    *(volatile u32 *) 0x4001010 = ((-3 - (sMemoRankPage.s2 - sMemoRankPage.b1 * 0x18)) << 16) & 0x1ff0000;
     *(volatile u16 *) 0x4001048 = (*(volatile u16 *) 0x4001048 & ~0x3f) | 0x3f;
     *(volatile u16 *) 0x400104a = (*(volatile u16 *) 0x400104a & ~0x3f) | 0x3e;
     *(volatile u16 *) 0x4001040 = 0xff;
     *(volatile u16 *) 0x4001044 = 0x30b8;
     *(volatile u32 *) 0x4001000 = (*(volatile u32 *) 0x4001000 & ~0xe000) | 0x2000;
-    data_ov117_020ed4c0.w4      = 1;
-    data_ov117_020ed4c0.wc      = 1;
+    sMemoWork.w4                = 1;
+    sMemoWork.wc                = 1;
     Memo_ClearOam();
-    if (data_ov117_020ed4c0.fa != 0) {
+    if (sMemoWork.fa != 0) {
         Memo_DrawAnimSprite(0xf0, 0x10, 9, 1);
     }
-    e = data_ov117_020edd50;
+    e = gMemoStatsOamLayout;
     for (i = 0; i < 8; i++) {
         GetPos(e, &px, &py);
         Memo_AddOamEntry(px, py, c, GetCharName(e), GetEffect(e), GetShape(e), 1, 0);
         e++;
     }
-    if (data_ov117_020ebfe0.f8 != 0) {
+    if (sMemoRankPage.f8 != 0) {
         Memo_DrawAnimSprite(0, 0x20, 0x7f, 1);
         Memo_DrawAnimSprite(0, 0xb8, 0x80, 1);
     }
-    for (n = 0; n < data_ov117_020ebfe0.f8 + 6; n++) {
-        y = data_ov117_020ebfe0.s2 + (n * 0x18 + 0x33);
+    for (n = 0; n < sMemoRankPage.f8 + 6; n++) {
+        y = sMemoRankPage.s2 + (n * 0x18 + 0x33);
         if ((u32) y > 0x21) {
             if (Memo_IsButtonActive(n + 0x5f) != 0) {
                 x   = 0xde;
@@ -114,19 +114,19 @@ void Memo_DrawMissionStatsPage(void) {
                 x   = 0xb7;
                 col = 0x2f;
             }
-            Memo_DrawAnimSprite(0x10, y + 6, x + (n + data_ov117_020ebfe0.b1), 1);
-            if (n + data_ov117_020ebfe0.b1 == 0) {
-                Memo_DrawAnimSprite(0x75, y + 6, col, data_ov117_020eee94.w4 + 1);
+            Memo_DrawAnimSprite(0x10, y + 6, x + (n + sMemoRankPage.b1), 1);
+            if (n + sMemoRankPage.b1 == 0) {
+                Memo_DrawAnimSprite(0x75, y + 6, col, sMemoBgPriorities.w4 + 1);
             } else {
-                Memo_DrawAnimSprite(0x75, y + 6, col + 1, data_ov117_020eee94.w4 + 1);
+                Memo_DrawAnimSprite(0x75, y + 6, col + 1, sMemoBgPriorities.w4 + 1);
             }
         }
     }
     Memo_DrawAnimSprite(0xf4, 0x2c, Memo_IsButtonActive(0x26) + 0xf, 1);
     Memo_DrawAnimSprite(0xf4, 0xb4, Memo_IsButtonActive(0x27) + 0x11, 1);
-    Memo_DrawScrollbar(&data_ov117_020ebfe0);
+    Memo_DrawScrollbar(&sMemoRankPage);
     Memo_CopySubOam(0, 0x400);
-    if (data_ov117_020ed4c0.pb != 0) {
-        data_ov117_020ed4c0.pb = 0;
+    if (sMemoWork.pb != 0) {
+        sMemoWork.pb = 0;
     }
 }

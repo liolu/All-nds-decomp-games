@@ -6,52 +6,52 @@ void *MSL_OperatorNewArray(s32);
 void MSL_OperatorDeleteArray(void *);
 }
 
-struct Obj {
-    virtual void v0();
-    virtual void v4();
-    virtual void v8();
-    virtual void vc();
-    virtual void v10();
-    virtual void v14();
-    virtual void v18();
-    virtual void v1c();
-    virtual void v20();
-    virtual s32 v24();
-    virtual void v28();
+struct SceneEvent {
+    virtual void vfunc_00();
+    virtual void DeleteDtor();
+    virtual void vfunc_08();
+    virtual void vfunc_0C();
+    virtual void vfunc_10();
+    virtual void vfunc_14();
+    virtual void vfunc_18();
+    virtual void vfunc_1C();
+    virtual void vfunc_20();
+    virtual s32 IsFinished();
+    virtual void Update();
 };
 
-struct Big {
-    virtual void v0();
-    virtual void v4();
-    virtual void v8();
-    virtual void vc();
-    virtual void v10();
-    virtual void v14();
-    virtual void v18();
-    virtual void v1c();
-    virtual void v20();
-    virtual void v24();
-    virtual void v28();
-    virtual void v2c();
-    virtual void v30();
-    virtual void v34();
-    virtual void v38();
-    virtual void v3c();
-    virtual void v40();
-    virtual void v44();
-    virtual void v48();
-    virtual void v4c();
-    virtual void v50();
-    virtual void v54();
-    virtual void v58();
-    virtual void v5c();
-    virtual void v60();
+struct SceneObject {
+    virtual void vfunc_00();
+    virtual void vfunc_04();
+    virtual void vfunc_08();
+    virtual void vfunc_0C();
+    virtual void vfunc_10();
+    virtual void vfunc_14();
+    virtual void vfunc_18();
+    virtual void vfunc_1C();
+    virtual void vfunc_20();
+    virtual void vfunc_24();
+    virtual void vfunc_28();
+    virtual void vfunc_2C();
+    virtual void vfunc_30();
+    virtual void vfunc_34();
+    virtual void vfunc_38();
+    virtual void vfunc_3C();
+    virtual void vfunc_40();
+    virtual void vfunc_44();
+    virtual void vfunc_48();
+    virtual void vfunc_4C();
+    virtual void vfunc_50();
+    virtual void vfunc_54();
+    virtual void vfunc_58();
+    virtual void vfunc_5C();
+    virtual void vfunc_60();
 };
 
 struct PVec {
     s32 cap;
     s32 size;
-    Obj **data;
+    SceneEvent **data;
 
     PVec() :
         cap(0),
@@ -60,30 +60,30 @@ struct PVec {
     ~PVec() {
         MSL_OperatorDeleteArray(data);
     }
-    void push_back(Obj *o) {
+    void push_back(SceneEvent *o) {
         if (cap < size + 1) {
-            Obj **p;
-            s32 newcap = cap + (cap >> 1);
-            if (newcap <= size + 1) {
-                newcap = size + 1;
+            SceneEvent **p;
+            s32 newCapacity = cap + (cap >> 1);
+            if (newCapacity <= size + 1) {
+                newCapacity = size + 1;
             }
-            p         = (Obj **) MSL_OperatorNewArray(newcap * 4);
-            Obj **dst = p;
-            Obj **src = data;
+            p                = (SceneEvent **) MSL_OperatorNewArray(newCapacity * 4);
+            SceneEvent **dst = p;
+            SceneEvent **src = data;
             for (s32 j = 0; j < size; j++) {
                 *dst++ = *src++;
             }
             MSL_OperatorDeleteArray(data);
-            cap  = newcap;
+            cap  = newCapacity;
             data = p;
         }
         data[size++] = o;
     }
     void erase(s32 i) {
         if (i >= 0 && i < size) {
-            s32 n     = size - 1 - i;
-            Obj **dst = data + i;
-            Obj **src = data + (i + 1);
+            s32 n            = size - 1 - i;
+            SceneEvent **dst = data + i;
+            SceneEvent **src = data + (i + 1);
             for (s32 j = 0; j < n; j++) {
                 *dst++ = *src++;
             }
@@ -92,110 +92,104 @@ struct PVec {
     }
 };
 
-struct Ent {
-    s32 w0;
-    u8 b4;
-    s32 w8;
+struct PendingStart {
+    s32 event;
+    u8 flag;
+    s32 arg;
 };
 
-struct EVec {
+struct PendingStartArray {
     s32 cap;
     s32 size;
-    Ent *data;
+    PendingStart *data;
 };
 
-struct BVec {
+struct UnitArray {
     s32 cap;
     s32 size;
-    Big **data;
+    SceneObject **data;
 };
 
-struct Mgr {
-    u8 pad0[0x14];
-    Big *p14;
-    Big *p18;
-    BVec v1c;
-    u8 pad28[0x10];
-    s32 c38;
-    s32 c3c;
-    s32 c40;
-    PVec v44;
-    EVec v50;
-
-    void f20c20c8();
-    void f20c2378(s32);
-    void f20c2494(Obj *);
-    void f20c2538(s32, u8, s32);
-    s32 f20c1ff0();
-    s32 f20c2608();
+struct BattleScene {
+    u8 unk_00[0x14];
+    SceneObject *camera;
+    SceneObject *mainUnit;
+    UnitArray units;
+    u8 unk_28[0x10];
+    s32 loopCount;
+    s32 loopIndex;
+    s32 frame;
+    PVec activeEvents;
+    PendingStartArray pendingStarts;
 };
 
 extern "C" {
-void BattleScene_StartEventsAtFrame(Mgr *, s32);
-void BattleScene_StartEventsOnEnd(Mgr *, Obj *);
-void BattleScene_StartEvent(Mgr *, s32, u8, s32);
-s32 BattleScene_IsLoopEnabled(Mgr *);
-s32 BattleScene_AllEventsDone(Mgr *);
-void BattleScene_Update(Mgr *m);
+void BattleScene_StartEventsAtFrame(BattleScene *, s32);
+void BattleScene_StartEventsOnEnd(BattleScene *, SceneEvent *);
+void BattleScene_StartEvent(BattleScene *, s32, u8, s32);
+s32 BattleScene_IsLoopEnabled(BattleScene *);
+s32 BattleScene_AllEventsDone(BattleScene *);
+void BattleScene_Update(BattleScene *scene);
 }
 
-void BattleScene_Update(Mgr *m) {
+void BattleScene_Update(BattleScene *scene) {
     s32 k;
-    Obj *o;
+    SceneEvent *o;
     s32 i;
-    Obj **p;
-    m->c40++;
-    BattleScene_StartEventsAtFrame(m, m->c40);
+    SceneEvent **p;
+    scene->frame++;
+    BattleScene_StartEventsAtFrame(scene, scene->frame);
     PVec v;
-    for (i = 0; i < m->v44.size; i++) {
-        o = m->v44.data[i];
-        if (o->v24() != 0) {
+    for (i = 0; i < scene->activeEvents.size; i++) {
+        o = scene->activeEvents.data[i];
+        if (o->IsFinished() != 0) {
             if (v.cap < v.size + 1) {
-                s32 newcap = v.cap + (v.cap >> 1);
-                if (newcap <= v.size + 1) {
-                    newcap = v.size + 1;
+                s32 newCapacity = v.cap + (v.cap >> 1);
+                if (newCapacity <= v.size + 1) {
+                    newCapacity = v.size + 1;
                 }
-                p         = (Obj **) MSL_OperatorNewArray(newcap * 4);
-                Obj **dst = p;
-                Obj **src = v.data;
+                p                = (SceneEvent **) MSL_OperatorNewArray(newCapacity * 4);
+                SceneEvent **dst = p;
+                SceneEvent **src = v.data;
                 for (s32 j = 0; j < v.size; j++) {
                     *dst++ = *src++;
                 }
                 MSL_OperatorDeleteArray(v.data);
-                v.cap  = newcap;
+                v.cap  = newCapacity;
                 v.data = p;
             }
             v.data[v.size++] = o;
-            m->v44.erase(i);
+            scene->activeEvents.erase(i);
             i--;
         }
     }
     for (i = 0; i < v.size; i++) {
-        BattleScene_StartEventsOnEnd(m, v.data[i]);
+        BattleScene_StartEventsOnEnd(scene, v.data[i]);
         if (v.data[i] != 0) {
-            v.data[i]->v4();
+            v.data[i]->DeleteDtor();
         }
     }
     v.size = 0;
-    for (k = 0; k < m->v50.size; k++) {
-        BattleScene_StartEvent(m, m->v50.data[k].w0, m->v50.data[k].b4, m->v50.data[k].w8);
+    for (k = 0; k < scene->pendingStarts.size; k++) {
+        BattleScene_StartEvent(scene, scene->pendingStarts.data[k].event, scene->pendingStarts.data[k].flag,
+                               scene->pendingStarts.data[k].arg);
     }
-    m->v50.size = 0;
-    for (i = 0; i < m->v44.size; i++) {
-        m->v44.data[i]->v28();
+    scene->pendingStarts.size = 0;
+    for (i = 0; i < scene->activeEvents.size; i++) {
+        scene->activeEvents.data[i]->Update();
     }
-    if (m->p18 != 0) {
-        m->p18->v60();
+    if (scene->mainUnit != 0) {
+        scene->mainUnit->vfunc_60();
     }
-    for (i = 0; i < m->v1c.size; i++) {
-        m->v1c.data[i]->v60();
+    for (i = 0; i < scene->units.size; i++) {
+        scene->units.data[i]->vfunc_60();
     }
-    m->p14->v8();
-    if (BattleScene_IsLoopEnabled(m) != 0 && BattleScene_AllEventsDone(m) != 0) {
-        m->c3c++;
-        if (m->c3c >= m->c38) {
-            m->c3c = -1;
-            m->c40 = -1;
+    scene->camera->vfunc_08();
+    if (BattleScene_IsLoopEnabled(scene) != 0 && BattleScene_AllEventsDone(scene) != 0) {
+        scene->loopIndex++;
+        if (scene->loopIndex >= scene->loopCount) {
+            scene->loopIndex = -1;
+            scene->frame     = -1;
         }
     }
 }

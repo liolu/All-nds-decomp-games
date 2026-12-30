@@ -1,9 +1,9 @@
 #include "m2c.h"
 
-M2C_UNK Title_CopyMainOam(M2C_UNK, M2C_UNK);      /* extern */
-M2C_UNK Title_ClearOamBuffer();                      /* extern */
-M2C_UNK Title_DrawAnimCell(M2C_UNK, M2C_UNK, s32, M2C_UNK); /* extern */
-s32 Title_IsButtonPressed(M2C_UNK);                   /* extern */
+s32 Title_CopyMainOam(s32, s32);
+s32 Title_ClearOamBuffer();
+s32 Title_DrawAnimCell(s32, s32, s32, s32);
+s32 Title_IsButtonPressed(s32);
 
 void Title_DrawSecondMenuButtons(void) {
     Title_ClearOamBuffer();

@@ -1,10 +1,11 @@
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-extern M2C_UNK data_ov004_020c9b04;
+extern M2C_UNK gWavefrontObjDataVtable;
 
-void WavefrontObjData_ConstructLocal(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &data_ov004_020c9b04;
-    M2C_FIELD(arg0, s32 *, 4)      = 0;
-    M2C_FIELD(arg0, s32 *, 8)      = 0;
-    M2C_FIELD(arg0, s32 *, 0xC)    = 0;
+void WavefrontObjData_ConstructLocal(WavefrontObjData *self) {
+    self->unk_0 = &gWavefrontObjDataVtable;
+    self->unk_4 = 0;
+    self->unk_8 = 0;
+    self->unk_C = 0;
 }

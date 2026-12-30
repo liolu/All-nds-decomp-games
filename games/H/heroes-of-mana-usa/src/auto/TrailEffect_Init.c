@@ -1,10 +1,19 @@
 #include "m2c.h"
 
-void TrailEffect_Init(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s32 *, 0xC)  = 0;
-    M2C_FIELD(arg0, s32 *, 0x10) = 0;
-    M2C_FIELD(arg0, s32 *, 0x14) = 0;
-    M2C_FIELD(arg0, s32 *, 0)    = arg1;
-    M2C_FIELD(arg0, s32 *, 4)    = arg2;
-    M2C_FIELD(arg0, s32 *, 8)    = -1;
+typedef struct {
+    s32 unk_0;
+    s32 unk_4;
+    s32 unk_8;
+    s32 unk_C;
+    s32 unk_10;
+    s32 unk_14;
+} TrailEffect;
+
+void TrailEffect_Init(TrailEffect *self, s32 param, s32 model) {
+    self->unk_C  = 0;
+    self->unk_10 = 0;
+    self->unk_14 = 0;
+    self->unk_0  = param;
+    self->unk_4  = model;
+    self->unk_8  = -1;
 }

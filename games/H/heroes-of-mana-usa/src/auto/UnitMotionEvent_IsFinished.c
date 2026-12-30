@@ -1,10 +1,10 @@
 #include "m2c.h"
 
-s32 UnitMotionEvent_IsFinished(void *arg0) {
-    s32 temp_r4;
+s32 UnitMotionEvent_IsFinished(void *self) {
+    s32 frame;
 
-    temp_r4 = (*(s32(**)(void *))(*(u8 **) (*(void **) ((u8 *) arg0 + 0x3C)) + 0xC))((*(void **) ((u8 *) arg0 + 0x3C)));
-    if (temp_r4 >= (*(s32(**)(void *))(*(u8 **) (*(void **) ((u8 *) arg0 + 0x3C)) + 8))((*(void **) ((u8 *) arg0 + 0x3C)))) {
+    frame = (*(s32(**)(void *))(*(u8 **) (*(void **) ((u8 *) self + 0x3C)) + 0xC))((*(void **) ((u8 *) self + 0x3C)));
+    if (frame >= (*(s32(**)(void *))(*(u8 **) (*(void **) ((u8 *) self + 0x3C)) + 8))((*(void **) ((u8 *) self + 0x3C)))) {
         return 1;
     }
     return 0;

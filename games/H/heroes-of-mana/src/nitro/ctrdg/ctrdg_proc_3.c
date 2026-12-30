@@ -1,9 +1,9 @@
 #include "m2c.h"
+#include "system_state.h"
 
-M2C_UNK OS_Terminate();
+s32 OS_Terminate();
 
-M2C_UNK CTRDGi_SendtoPxi(M2C_UNK);
-extern M2C_UNK data_02041640;
+s32 CTRDGi_SendtoPxi(s32);
 
 void CTRDG_TerminateForPulledOut(void) {
     CTRDGi_SendtoPxi(2);
@@ -11,5 +11,5 @@ void CTRDG_TerminateForPulledOut(void) {
 }
 
 void CTRDGi_CallbackForSetPhi(void) {
-    M2C_FIELD(&data_02041640, s32 *, 4) = 0;
+    CTRDGi_PulledOutWork.unk_4 = 0;
 }

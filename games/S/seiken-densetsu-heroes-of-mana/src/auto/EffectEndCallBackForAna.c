@@ -47,28 +47,28 @@ void PutIconInit(s32 a, s32 b);
 void SetDamageAfterEffectWithAttackID(s32 id, s32 a, s32 b, void *buf, s32 c, s32 atk);
 void SetDamageAfterEffect(s32 id, s32 a, s32 b, void *buf, s32 c);
 void OS_FreeToHeap(u32 arena, s32 heap, void *p);
-extern Game *data_ov000_0204d468;
+extern Game *gBattle;
 
 void EffectEndCallBackForAna(s32 key) {
     EffNode **prev;
     EffNode *node;
 
-    node = data_ov000_0204d468->head;
-    prev = &data_ov000_0204d468->head;
+    node = gBattle->head;
+    prev = &gBattle->head;
     while (node != NULL) {
         if (node->key != 0 && node->key == key) {
-            if (data_ov000_0204d468->bgm != 0) {
-                BGM_Change(data_ov000_0204d468->bgm);
-                data_ov000_0204d468->bgm = 0;
+            if (gBattle->bgm != 0) {
+                BGM_Change(gBattle->bgm);
+                gBattle->bgm = 0;
             }
             if (node->id >= 0xbc && node->id <= 0xc2) {
-                data_ov000_0204d468->f4_17 = 0;
+                gBattle->f4_17 = 0;
                 ResetUnitSelect();
                 FadeInScreen(2);
-                data_ov000_0204d468->f10_6 = 0;
-                PutIconInit(data_ov000_0204d468->f7ac != 0, 0);
-                data_ov000_0204d468->f14_15 = 2;
-                data_ov000_0204d468->f4_27  = 0;
+                gBattle->f10_6 = 0;
+                PutIconInit(gBattle->f7ac != 0, 0);
+                gBattle->f14_15 = 2;
+                gBattle->f4_27  = 0;
             }
             if (node->id != 0) {
                 if (node->hasAtk) {

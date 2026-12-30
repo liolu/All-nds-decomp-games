@@ -1,16 +1,17 @@
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-M2C_UNK SceneEvent_NoopHook(void *);                /* extern */
-extern M2C_UNK data_ov004_020ceec8;
+s32 SceneEvent_NoopHook(void *);
+extern M2C_UNK gPivotMotionEventVtable;
 
-void *PivotMotionEvent_Destruct(void *arg0) {
-    void **temp_r0;
+void *PivotMotionEvent_Destruct(PivotMotionEvent *self) {
+    void **motion;
 
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &data_ov004_020ceec8;
-    temp_r0                        = M2C_FIELD(arg0, void ***, 0x3C);
-    if (temp_r0 != NULL) {
-        (*(void (**)(void *))(*(u8 **) temp_r0 + 4))(temp_r0);
+    self->unk_0 = &gPivotMotionEventVtable;
+    motion      = ((void *) self->unk_3C);
+    if (motion != NULL) {
+        (*(void (**)(void *))(*(u8 **) motion + 4))(motion);
     }
-    SceneEvent_NoopHook(arg0);
-    return arg0;
+    SceneEvent_NoopHook(self);
+    return self;
 }

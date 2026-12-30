@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-M2C_UNK DWC_GetFriendStatusSC(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+s32 DWC_GetFriendStatusSC(s32, s32, s32, s32);
 
-void DWC_GetFriendStatus(M2C_UNK arg0, M2C_UNK arg1) {
-    DWC_GetFriendStatusSC(arg0, 0, 0, arg1);
+void DWC_GetFriendStatus(s32 friendData, s32 statusString) {
+    DWC_GetFriendStatusSC(friendData, 0, 0, statusString);
 }

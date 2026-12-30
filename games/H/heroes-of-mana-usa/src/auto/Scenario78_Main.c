@@ -1,4 +1,4 @@
-#include "m2c.h"
+#include "game_state.h"
 
 void OS_SleepThread(s32);
 void InitializeKuniAndUnit(void);
@@ -40,41 +40,25 @@ void EndScriptRoutine(void);
 
 typedef struct {
     s32 w[7];
-} Copy7;
-typedef struct {
-    u8 pad0[0x8C];
-    u32 w8C;
-    s32 w90;
-    u8 pad94[0x3C];
-    u32 f0 : 5;
-    u32 f5 : 1;
-    u32 f6 : 7;
-    u32 f13 : 4;
-    u32 f17 : 15;
-    u32 step : 16;
-    u32 stepHi : 16;
-    u8 padD8[0x688];
-    u32 w760;
-} SceneWork;
-extern SceneWork *data_ov000_02051548;
-extern Copy7 data_ov083_020d080c;
-extern Copy7 data_ov083_020d0828;
+} PartyPosList;
+extern PartyPosList gScenario78PartyXTable;
+extern PartyPosList gScenario78PartyZTable;
 
 void Scenario78_Main(void) {
-    Copy7 sp64 = data_ov083_020d080c;
-    Copy7 sp48 = data_ov083_020d0828;
-    s32 a      = 0;
-    s32 b      = 0;
-    s32 t      = 0;
-    s32 c      = 0;
+    PartyPosList partyX = gScenario78PartyXTable;
+    PartyPosList partyZ = gScenario78PartyZTable;
+    s32 aiOrdered       = 0;
+    s32 triggerSeen     = 0;
+    s32 triggerTime     = 0;
+    s32 triggerArmed    = 0;
 
     for (;;) {
-        switch (data_ov000_02051548->step) {
+        switch (gBattle->step) {
             default:
                 InitializeOtherKuniAndUnit();
-                if (data_ov000_02051548->f5 != 0) {
+                if (gBattle->flag_D0_5) {
                     InitializeKuniAndUnit();
-                    data_ov000_02051548->w90 = 0x1A;
+                    gBattle->storyProgress = 0x1A;
                     SG_setParty();
                 }
                 Routine_FadeOutAll();
@@ -90,13 +74,13 @@ void Scenario78_Main(void) {
                 MTG_BGM_FadeOutAndChange(0x28);
                 ObjSet_allclear();
                 SetUpCarisumaSally();
-                data_ov000_02051548->f13 = 5;
+                gBattle->mode_D0_13 = 5;
                 Routine_SetEvPosMode(2);
                 SelectCarisumaChar();
                 Routine_SetEvPos(0);
                 WaitSyncCounter(0xA);
                 ObjSet(0, 5, 0, 0);
-                MTG_CarisumaPosArrange(&sp64, &sp48);
+                MTG_CarisumaPosArrange(&partyX, &partyZ);
                 WaitSyncCounter(0xA);
                 CameraMoveAndWait(1, 0, 8, 0x1F, 0x3E8, 0x1C2, 0xBE);
                 WaitSyncCounter(0xA);
@@ -108,26 +92,26 @@ void Scenario78_Main(void) {
                 EventDurringTitle(0x1E79);
             case 0x1E79:
                 if (GetUnitStatus(0xB) == 0) {
-                    data_ov000_02051548->step = 0x1ED4;
+                    gBattle->step = 0x1ED4;
                     continue;
                 }
                 if (GetUnitStatus(0xF) == 1) {
-                    data_ov000_02051548->step = 0x1EDA;
+                    gBattle->step = 0x1EDA;
                     continue;
                 }
-                if (GetClearTimer() > 0x5DC && a == 0) {
-                    a = 1;
+                if (GetClearTimer() > 0x5DC && aiOrdered == 0) {
+                    aiOrdered = 1;
                     Scenario78_SetEnemyAiOrder(3);
                 }
-                if ((data_ov000_02051548->w8C & 4) == 4 && b == 0) {
-                    b = 1;
-                    t = GetClearTimer();
+                if ((gBattle->scriptFlags & 4) == 4 && triggerSeen == 0) {
+                    triggerSeen = 1;
+                    triggerTime = GetClearTimer();
                 }
-                if (GetClearTimer() - t > 0x1E && c == 0 && b == 1) {
-                    c = 1;
-                    data_ov000_02051548->w8C |= 8;
+                if (GetClearTimer() - triggerTime > 0x1E && triggerArmed == 0 && triggerSeen == 1) {
+                    triggerArmed = 1;
+                    gBattle->scriptFlags |= 8;
                 }
-                if (checkRectPosUnit(0xF, 5, 0x22, 0x22, 0x22) != 0 && c == 1) {
+                if (checkRectPosUnit(0xF, 5, 0x22, 0x22, 0x22) != 0 && triggerArmed == 1) {
                     MTG_StartEvent();
                     WaitSyncCounter(0x1E);
                     CameraMoveAndWait(0x3C, 1, 0xF, 0, -1, -1, -1);
@@ -137,12 +121,12 @@ void Scenario78_Main(void) {
                     MessagePutAndWait(0x138B);
                     WaitSyncCounter(0x3C);
                     MTG_ReturnDarkScreen();
-                    data_ov000_02051548->step = 0x1EDA;
+                    gBattle->step = 0x1EDA;
                     continue;
                 }
-                data_ov000_02051548->w760 &= ~1;
+                gBattle->scriptAwake = 0;
                 OS_SleepThread(0);
-                data_ov000_02051548->step = 0x1E79;
+                gBattle->step = 0x1E79;
                 continue;
             case 0x1ED4:
                 MTG_StartEvent();

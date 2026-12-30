@@ -2,48 +2,48 @@
 #include "m2c.h"
 
 typedef struct {
-    u16 a;
-    u16 b;
+    u16 picture;
+    u16 wait;
 } AnimeFrame;
 
 typedef struct {
-    u16 f0;
-    u16 f2;
-    u16 num;
+    u16 flags;
+    u16 unk_2;
+    u16 count;
     AnimeFrame frames[1];
 } AnimeEntry;
 
 typedef struct {
-    u16 num;
-    u16 offs[1];
+    u16 count;
+    u16 offsets[1];
 } AnimeTable;
 
 typedef struct {
-    u16 f0;
+    u16 flags;
     u16 tableOfs;
 } Aob2Header;
 
-u32 GetAnimeParasAob2Data(void *h, u32 id, u32 frame) {
-    u32 b;
-    AnimeFrame *g;
-    int num;
-    AnimeEntry *e;
-    s32 a;
-    u16 f0;
-    AnimeTable *t;
-    t = (AnimeTable *) ((u8 *) h + ((Aob2Header *) h)->tableOfs);
-    if (t->num <= id) {
+u32 GetAnimeParasAob2Data(void *data, u32 animeNo, u32 frameNo) {
+    u32 wait;
+    AnimeFrame *frameData;
+    int count;
+    AnimeEntry *anime;
+    s32 picture;
+    u16 flags;
+    AnimeTable *table;
+    table = (AnimeTable *) ((u8 *) data + ((Aob2Header *) data)->tableOfs);
+    if (table->count <= animeNo) {
         return 0;
     }
-    e   = (AnimeEntry *) ((u8 *) t + t->offs[id]);
-    f0  = e->f0;
-    num = e->num;
-    h   = e->frames;
-    if (num <= frame) {
-        frame = 0;
+    anime = (AnimeEntry *) ((u8 *) table + table->offsets[animeNo]);
+    flags = anime->flags;
+    count = anime->count;
+    data  = anime->frames;
+    if (count <= frameNo) {
+        frameNo = 0;
     }
-    g = (AnimeFrame *) h + frame;
-    b = g->b;
-    a = g->a;
-    return a | ((f0 << 24) | (num << 16) | (b << 8));
+    frameData = (AnimeFrame *) data + frameNo;
+    wait      = frameData->wait;
+    picture   = frameData->picture;
+    return picture | ((flags << 24) | (count << 16) | (wait << 8));
 }

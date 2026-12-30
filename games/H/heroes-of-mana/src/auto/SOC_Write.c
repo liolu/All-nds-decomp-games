@@ -3,6 +3,6 @@
 
 s32 SOCL_WriteTo(s32, s32, s32, s32, s32, s32);
 
-s32 SOC_Write(s32 arg0, s32 arg1, s32 arg2) {
-    return SOCL_WriteTo(arg0, arg1, arg2, 0, 0, 0);
+s32 SOC_Write(s32 socket, s32 buffer, s32 len) {
+    return SOCL_WriteTo(socket, buffer, len, 0, 0, 0);
 }

@@ -1,10 +1,10 @@
 #include "m2c.h"
 
 typedef struct {
-    s32 v;
+    s32 yaw;
 } Fx;
 
-extern "C" void SceneCamera_SetYaw(u8 *arg0, Fx v) {
-    *(s32 *) (arg0 + 0xb0) = v.v;
-    *(u8 *) (arg0 + 0x34)  = 1;
+extern "C" void SceneCamera_SetYaw(u8 *camera, Fx yaw) {
+    *(s32 *) (camera + 0xb0) = yaw.yaw;
+    *(u8 *) (camera + 0x34)  = 1;
 }

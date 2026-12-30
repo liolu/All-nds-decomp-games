@@ -1,16 +1,17 @@
 #include "m2c.h"
+#include "ov122_state.h"
 
-s32 Wifi_UpdateMenuInput();                          /* extern */
-M2C_UNK Wifi_ChangeScreenWithFade(M2C_UNK, M2C_UNK);      /* extern */
-M2C_UNK WifiSetupSystem_ProcessNetwork();                      /* extern */
-extern M2C_UNK data_ov122_02065604;
+s32 Wifi_UpdateMenuInput();
+s32 Wifi_ChangeScreenWithFade(s32, s32);
+s32 WifiSetupSystem_ProcessNetwork();
+extern WifiWork sWifiWork;
 
-void Wifi_RunMessageBox(void *arg0, u32 arg1) {
-    s32 temp_r0;
-    s32 var_r5;
+void Wifi_RunMessageBox(void *value, u32 boxType) {
+    s32 input;
+    s32 keepGoing;
 
-    M2C_FIELD(&data_ov122_02065604, s32 *, 0xDE0) = (s32) (M2C_FIELD(&data_ov122_02065604, s32 *, 0xDE0) & ~0x80);
-    switch (arg1) {
+    sWifiWork.unk_DE0_7 = 0;
+    switch (boxType) {
         default:
             break;
         case 0:
@@ -29,14 +30,14 @@ void Wifi_RunMessageBox(void *arg0, u32 arg1) {
             Wifi_ChangeScreenWithFade(2, 0x80000000);
             break;
     }
-    var_r5 = 1;
+    keepGoing = 1;
     do {
         WifiSetupSystem_ProcessNetwork();
-        temp_r0 = Wifi_UpdateMenuInput();
-        if ((temp_r0 != 1) && (temp_r0 != 2)) {
+        input = Wifi_UpdateMenuInput();
+        if ((input != 1) && (input != 2)) {
 
         } else {
-            var_r5 = 0;
+            keepGoing = 0;
         }
-    } while (var_r5 != 0);
+    } while (keepGoing != 0);
 }

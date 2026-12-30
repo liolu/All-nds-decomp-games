@@ -1,8 +1,8 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK WifiSetupConnectionOk_UpdateTimer();                      /* extern */
-M2C_UNK WifiSetupConnectionOk_Update();                      /* extern */
+s32 WifiSetupConnectionOk_UpdateTimer();
+s32 WifiSetupConnectionOk_Update();
 
 void WifiSetupConnectionOk_Main(void) {
     WifiSetupConnectionOk_UpdateTimer();

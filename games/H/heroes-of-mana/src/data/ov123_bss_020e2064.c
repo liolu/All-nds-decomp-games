@@ -2,4 +2,4 @@
 #include "m2c.h"
 
 u32 data_ov123_020e2064[7];
-u32 data_ov123_020e2080[8];
+u32 sNvramCommandBuf[8];

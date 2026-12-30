@@ -1,35 +1,35 @@
 #include "m2c.h"
 
-struct VZ {
-    virtual void f0();
-    virtual void f1();
-    virtual void f2();
-    virtual void f3();
-    virtual void f4();
-    virtual void f5();
-    virtual s32 f6();
+struct BlockFile {
+    virtual void vfunc_00();
+    virtual void vfunc_04();
+    virtual void vfunc_08();
+    virtual void vfunc_0C();
+    virtual void vfunc_10();
+    virtual void vfunc_14();
+    virtual s32 GetSectionCount();
 };
 
-extern "C" u8 *BlockFile_FindSection(VZ *arg0, s8 *arg1) {
-    u8 *e;
+extern "C" u8 *BlockFile_FindSection(BlockFile *self, s8 *tag) {
+    u8 *section;
     s32 i;
-    s32 n;
+    s32 count;
 
-    e = *(u8 **) ((u8 *) arg0 + 4);
-    if (e == 0) {
+    section = *(u8 **) ((u8 *) self + 4);
+    if (section == 0) {
         return 0;
     }
-    e = e + 0xC;
-    i = 0;
-    n = arg0->f6();
-    if (n > 0) {
+    section += 0xC;
+    i     = 0;
+    count = self->GetSectionCount();
+    if (count > 0) {
         do {
-            if ((e[0] == arg1[0]) && (e[1] == arg1[1]) && (e[2] == arg1[2]) && (e[3] == arg1[3])) {
-                return e + 8;
+            if ((section[0] == tag[0]) && (section[1] == tag[1]) && (section[2] == tag[2]) && (section[3] == tag[3])) {
+                return section + 8;
             }
             i += 1;
-            e = e + *(s32 *) (e + 4);
-        } while (i < arg0->f6());
+            section += *(s32 *) (section + 4);
+        } while (i < self->GetSectionCount());
     }
     return 0;
 }

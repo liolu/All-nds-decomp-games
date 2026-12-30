@@ -1,13 +1,13 @@
 #include "m2c.h"
-typedef struct {
-    s32 a;
-    u16 b;
-} Ent8;
-extern Ent8 data_ov117_020ec010[][8];
-void Memo_ClearStatOam(s32 arg0) {
+typedef struct OamSlot {
+    s32 attr01;
+    u16 attr2;
+} OamSlot;
+extern OamSlot sMemoMonsterView[][8];
+void Memo_ClearStatOam(s32 group) {
     s32 i;
     for (i = 0; i < 8; i++) {
-        data_ov117_020ec010[arg0][i].a = 0x200;
-        data_ov117_020ec010[arg0][i].b = 0;
+        sMemoMonsterView[group][i].attr01 = 0x200;
+        sMemoMonsterView[group][i].attr2  = 0;
     }
 }

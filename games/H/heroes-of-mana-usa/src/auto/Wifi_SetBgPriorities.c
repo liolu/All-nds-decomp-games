@@ -1,36 +1,37 @@
+#include "hwregs.h"
 #include "m2c.h"
 
 typedef struct {
-    u32 b0 : 8;
-    u32 b1 : 8;
-    u32 b2 : 8;
-    u32 b3 : 8;
-} Prio;
+    u32 bg0 : 8;
+    u32 bg1 : 8;
+    u32 bg2 : 8;
+    u32 bg3 : 8;
+} BgPriorities;
 
-extern Prio data_ov122_02066450[2];
+extern BgPriorities data_ov122_02066450[2];
 
-void Wifi_SetBgPriorities(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    volatile u16 *p;
+void Wifi_SetBgPriorities(s32 screenNo, s32 priority0, s32 priority1, s32 priority2, s32 priority3) {
+    volatile u16 *bgControl;
 
-    if (arg0 == 0) {
-        p                         = (volatile u16 *) 0x04000008;
-        p[0]                      = (p[0] & ~3) | arg1;
-        p[1]                      = (p[1] & ~3) | arg2;
-        p[2]                      = (p[2] & ~3) | arg3;
-        p[3]                      = (p[3] & ~3) | arg4;
-        data_ov122_02066450[0].b0 = arg1;
-        data_ov122_02066450[0].b1 = arg2;
-        data_ov122_02066450[0].b2 = arg3;
-        data_ov122_02066450[0].b3 = arg4;
+    if (screenNo == 0) {
+        bgControl                  = (volatile u16 *) REG_BG0CNT_ADDR;
+        bgControl[0]               = (bgControl[0] & ~3) | priority0;
+        bgControl[1]               = (bgControl[1] & ~3) | priority1;
+        bgControl[2]               = (bgControl[2] & ~3) | priority2;
+        bgControl[3]               = (bgControl[3] & ~3) | priority3;
+        data_ov122_02066450[0].bg0 = priority0;
+        data_ov122_02066450[0].bg1 = priority1;
+        data_ov122_02066450[0].bg2 = priority2;
+        data_ov122_02066450[0].bg3 = priority3;
     } else {
-        p                         = (volatile u16 *) 0x04001008;
-        p[0]                      = (p[0] & ~3) | arg1;
-        p[1]                      = (p[1] & ~3) | arg2;
-        p[2]                      = (p[2] & ~3) | arg3;
-        p[3]                      = (p[3] & ~3) | arg4;
-        data_ov122_02066450[1].b0 = arg1;
-        data_ov122_02066450[1].b1 = arg2;
-        data_ov122_02066450[1].b2 = arg3;
-        data_ov122_02066450[1].b3 = arg4;
+        bgControl                  = (volatile u16 *) REG_DB_BG0CNT_ADDR;
+        bgControl[0]               = (bgControl[0] & ~3) | priority0;
+        bgControl[1]               = (bgControl[1] & ~3) | priority1;
+        bgControl[2]               = (bgControl[2] & ~3) | priority2;
+        bgControl[3]               = (bgControl[3] & ~3) | priority3;
+        data_ov122_02066450[1].bg0 = priority0;
+        data_ov122_02066450[1].bg1 = priority1;
+        data_ov122_02066450[1].bg2 = priority2;
+        data_ov122_02066450[1].bg3 = priority3;
     }
 }

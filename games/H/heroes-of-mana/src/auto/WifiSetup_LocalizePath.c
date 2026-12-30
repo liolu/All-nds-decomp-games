@@ -1,21 +1,21 @@
 #include "m2c.h"
 
-M2C_UNK strncpy(M2C_UNK *, void *, M2C_UNK);  /* extern */
-s32 WifiSetupApp_GetLanguage();                          /* extern */
+s32 strncpy(s32 *, void *, s32);
+s32 WifiSetupApp_GetLanguage();
 extern M2C_UNK data_ov123_020d79b8;
-extern M2C_UNK data_ov123_020e4570;
+extern M2C_UNK sLocalizedPathBuf;
 
-M2C_UNK *WifiSetup_LocalizePath(void *arg0) {
-    s32 temp_r0;
+s32 *WifiSetup_LocalizePath(void *path) {
+    s32 language;
 
-    strncpy(&data_ov123_020e4570, arg0, 0x3F);
-    if (M2C_FIELD(arg0, u8 *, 5) == 0x78) {
-        return &data_ov123_020e4570;
+    strncpy(&sLocalizedPathBuf, path, 0x3F);
+    if (M2C_FIELD(path, u8 *, 5) == 0x78) {
+        return &sLocalizedPathBuf;
     }
-    temp_r0 = WifiSetupApp_GetLanguage();
-    if ((M2C_FIELD(arg0, u8 *, 5) == 0x79) && (temp_r0 != 0)) {
-        return &data_ov123_020e4570;
+    language = WifiSetupApp_GetLanguage();
+    if ((M2C_FIELD(path, u8 *, 5) == 0x79) && (language != 0)) {
+        return &sLocalizedPathBuf;
     }
-    M2C_FIELD(&data_ov123_020e4570, u8 *, 5) = (u8) * ((u8 *) &data_ov123_020d79b8 + temp_r0);
-    return &data_ov123_020e4570;
+    M2C_FIELD(&sLocalizedPathBuf, u8 *, 5) = (u8) * ((u8 *) &data_ov123_020d79b8 + language);
+    return &sLocalizedPathBuf;
 }

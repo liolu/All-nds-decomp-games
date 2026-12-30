@@ -4,10 +4,10 @@
 extern M2C_UNK data_02038a30;
 extern M2C_UNK data_02038a2c;
 
-void NNS_SndPlayerSetAllocatableChannel(s32 arg0, s32 arg1) {
-    *((M2C_UNK *) ((s8 *) &data_02038a30 + (arg0 * 0x24))) = arg1;
+void NNS_SndPlayerSetAllocatableChannel(s32 playerNo, s32 value) {
+    *((s32 *) ((s8 *) &data_02038a30 + (playerNo * 0x24))) = value;
 }
 
-void NNS_SndPlayerSetPlayableSeqCount(s32 arg0, s32 arg1) {
-    *((M2C_UNK *) ((s8 *) &data_02038a2c + (arg0 * 0x24))) = (s32) (u16) arg1;
+void NNS_SndPlayerSetPlayableSeqCount(s32 playerNo, s32 value) {
+    *((s32 *) ((s8 *) &data_02038a2c + (playerNo * 0x24))) = (u16) value;
 }

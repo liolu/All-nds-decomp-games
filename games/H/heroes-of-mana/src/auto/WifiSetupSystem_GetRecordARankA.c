@@ -9,13 +9,13 @@ struct Obj {
     void **vt;
 };
 
-extern Obj *data_ov123_020e47e8;
+extern Obj *sWifiSystem;
 
-void WifiSetupSystem_GetRecordARankA(s32 arg0) {
-    Obj *o = (Obj *) ((u8 *) data_ov123_020e47e8 + 0x530);
+void WifiSetupSystem_GetRecordARankA(s32 recordIndex) {
+    Obj *object = (Obj *) ((u8 *) sWifiSystem + 0x530);
 
-    o = (Obj *) ((u8 *) o + 0x7000);
-    o = ((M2) o->vt[0x5c / 4])(o, arg0);
-    o = ((M1) o->vt[0x18 / 4])(o);
-    ((M0) o->vt[0x14 / 4])(o);
+    object = (Obj *) ((u8 *) object + 0x7000);
+    object = ((M2) object->vt[0x5c / 4])(object, recordIndex);
+    object = ((M1) object->vt[0x18 / 4])(object);
+    ((M0) object->vt[0x14 / 4])(object);
 }

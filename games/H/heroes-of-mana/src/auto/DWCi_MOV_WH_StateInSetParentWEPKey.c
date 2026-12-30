@@ -10,12 +10,12 @@ typedef struct {
     u8 pad2[0x10];
     u8 buf[4];
 } W;
-extern W *data_ov123_020e4708;
+extern W *sWhWork;
 s32 DWCi_MOV_WH_StateInSetParentWEPKey(void) {
     s32 r;
     DWCi_MOV_WH_ChangeSysState(3);
-    r = (*data_ov123_020e4708->fn)(data_ov123_020e4708->buf, data_ov123_020e4708);
-    if (WM_SetWEPKey((void *) DWCi_MOV_WH_StateOutSetParentWEPKey, r, data_ov123_020e4708->buf) == 2) {
+    r = (*sWhWork->fn)(sWhWork->buf, sWhWork);
+    if (WM_SetWEPKey((void *) DWCi_MOV_WH_StateOutSetParentWEPKey, r, sWhWork->buf) == 2) {
         return 1;
     }
     DWCi_MOV_WH_SetError();

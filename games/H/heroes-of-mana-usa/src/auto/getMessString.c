@@ -1,14 +1,13 @@
 /* compiler: 2.0/sp1p5 -profile */
-/* near start: 10 diffs with profile "2.0/sp1p5 -profile" */
 #include "m2c.h"
-extern u8 *data_ov000_02051550;
-extern void *ReadOneString(void *p, s32 i, s32 z);
-void *getMessString(s32 k, s32 i, s32 z) {
-    u8 *g   = data_ov000_02051550;
-    u8 *e   = g + k * 12 + 0x200;
-    s32 lim = *(u16 *) (e + 0x34) + *(u16 *) (e + 0x36);
-    if (i >= lim) {
-        i = 0;
+extern u8 *gMessage;
+extern void *ReadOneString(void *file, s32 messageNo, s32 outLen);
+void *getMessString(s32 fileNo, s32 messageNo, s32 outLen) {
+    u8 *message = gMessage;
+    u8 *entry   = message + fileNo * 12 + 0x200;
+    s32 count   = *(u16 *) (entry + 0x34) + *(u16 *) (entry + 0x36);
+    if (messageNo >= count) {
+        messageNo = 0;
     }
-    return ReadOneString(*(void **) (g + k * 4 + 0x228), i, z);
+    return ReadOneString(*(void **) (message + fileNo * 4 + 0x228), messageNo, outLen);
 }

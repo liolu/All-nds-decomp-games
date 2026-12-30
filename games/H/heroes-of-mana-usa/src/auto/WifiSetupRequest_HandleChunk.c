@@ -1,38 +1,38 @@
 #include "m2c.h"
+#include "ov123_state.h"
 
-M2C_UNK MI_CpuCopy8(void *, s32, s32);              /* extern */
-extern void *data_ov123_020e4770;
+s32 MI_CpuCopy8(void *, s32, s32);
 
-void WifiSetupRequest_HandleChunk(void *arg0) {
-    s32 var_r5;
-    s32 temp_r3;
-    u32 temp_r1;
-    s32 temp_ip;
+void WifiSetupRequest_HandleChunk(void *packet) {
+    s32 chunkLen;
+    s32 buffer2;
+    u32 endPos;
+    s32 curPos;
 
-    if (M2C_FIELD(data_ov123_020e4770, s32 *, 0xE08) != 4) {
+    if (sServer->requestState != 4) {
         return;
     }
-    if ((arg0 != NULL) && (M2C_FIELD(arg0, s32 *, 8) == 0xCF)) {
-        var_r5  = M2C_FIELD(arg0, s32 *, 0x10);
-        temp_ip = M2C_FIELD(data_ov123_020e4770, s32 *, 0xE40);
-        temp_r1 = M2C_FIELD(data_ov123_020e4770, u32 *, 0xE3C);
-        temp_r3 = M2C_FIELD(data_ov123_020e4770, s32 *, 0xE38);
-        if (temp_r1 < (u32) (temp_ip + var_r5)) {
-            var_r5 = temp_r1 - temp_ip;
+    if ((packet != NULL) && (M2C_FIELD(packet, s32 *, 8) == 0xCF)) {
+        chunkLen = M2C_FIELD(packet, s32 *, 0x10);
+        curPos   = sServer->pos;
+        endPos   = sServer->bufferSize;
+        buffer2  = sServer->buffer;
+        if (endPos < (u32) (curPos + chunkLen)) {
+            chunkLen = endPos - curPos;
         }
-        if (temp_r3 != 0) {
-            MI_CpuCopy8(arg0 + 0x14, temp_r3 + temp_ip, var_r5);
+        if (buffer2 != 0) {
+            MI_CpuCopy8(packet + 0x14, buffer2 + curPos, chunkLen);
         }
-        M2C_FIELD(data_ov123_020e4770, s32 *, 0xE40) = (s32) (M2C_FIELD(data_ov123_020e4770, s32 *, 0xE40) + var_r5);
-        if (M2C_FIELD(arg0, s32 *, 0xC) != 0) {
+        sServer->pos += chunkLen;
+        if (M2C_FIELD(packet, s32 *, 0xC) != 0) {
             return;
         }
-        M2C_FIELD(data_ov123_020e4770, s32 *, 0xE24) = 1;
-        M2C_FIELD(data_ov123_020e4770, s32 *, 0xE28) = 1;
-        M2C_FIELD(data_ov123_020e4770, s32 *, 0xE2C) = (s32) M2C_FIELD(data_ov123_020e4770, s32 *, 0xE40);
+        sServer->unk_E24      = 1;
+        sServer->unk_E28      = 1;
+        sServer->receivedSize = sServer->pos;
         return;
     }
-    M2C_FIELD(data_ov123_020e4770, s32 *, 0xE24) = 1;
-    M2C_FIELD(data_ov123_020e4770, s32 *, 0xE28) = 0;
-    M2C_FIELD(data_ov123_020e4770, s32 *, 0xE2C) = 0;
+    sServer->unk_E24      = 1;
+    sServer->unk_E28      = 0;
+    sServer->receivedSize = 0;
 }

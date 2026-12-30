@@ -1,9 +1,9 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK OS_SNPrintf(M2C_UNK, M2C_UNK, M2C_UNK *, M2C_UNK, s32); /* extern */
+s32 OS_SNPrintf(s32, s32, s32 *, s32, s32);
 extern M2C_UNK data_ov123_020dbf04;
 
-void DWC_FriendKeyToString(M2C_UNK arg0, M2C_UNK arg1, s32 arg2) {
-    OS_SNPrintf(arg0, 0xD, &data_ov123_020dbf04, arg1, arg2);
+void DWC_FriendKeyToString(s32 str, s32 friendKeyLo, s32 friendKeyHi) {
+    OS_SNPrintf(str, 0xD, &data_ov123_020dbf04, friendKeyLo, friendKeyHi);
 }

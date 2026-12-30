@@ -1,24 +1,25 @@
+#include "hwregs.h"
 #include "m2c.h"
 
 typedef struct {
-    u32 id : 8;
-    u32 m : 2;
-    u32 a : 2;
-    u32 b : 2;
-    u32 rest : 18;
-} Ent;
+    u32 fileNo : 8;
+    u32 mode : 2;
+    u32 fadeIn : 2;
+    u32 fadeOut : 2;
+    u32 unk_0_14 : 18;
+} LogoScreen;
 typedef struct {
-    Ent e[2];
-    u32 flag : 1;
-    u32 cnt : 12;
-    u32 rest : 19;
-} Arg;
+    LogoScreen screens[2];
+    u32 turnDisplayOn : 1;
+    u32 waitFrames : 12;
+    u32 unk_8_13 : 19;
+} LogoScreens;
 typedef struct {
+    s32 group;
     s32 kind;
-    s32 idx;
-    s32 id;
-    s32 pad;
-} Req;
+    s32 fileNo;
+    s32 unk_C;
+} SkanaRequest;
 
 extern void GX_SetBankForBG(s32);
 extern void GX_SetGraphicsMode(s32, s32, s32);
@@ -26,8 +27,8 @@ extern void GX_SetBankForBGExtPltt(s32);
 extern void GX_SetBankForSubBG(s32);
 extern void GXS_SetGraphicsMode(s32);
 extern void GX_SetBankForSubBGExtPltt(s32);
-extern void *File_LoadSkanaEntryLz(s32, Req *, s32 *);
-extern void *File_LoadSkanaEntry(s32, Req *, s32 *);
+extern void *File_LoadSkanaEntryLz(s32, SkanaRequest *, s32 *);
+extern void *File_LoadSkanaEntry(s32, SkanaRequest *, s32 *);
 extern void MIi_CpuCopy16(void *, void *, s32);
 extern void OS_FreeToHeap(s32, s32, void *);
 extern void GXx_SetMasterBrightness_(s32, s32);
@@ -35,77 +36,77 @@ extern void GX_DispOn(void);
 extern void Sys_WaitLidOpen(void);
 extern void VBlankIntrWait(void);
 
-void Gfx_ShowLogoScreens(Arg *p) {
-    s32 sp10;
-    s32 spc;
-    s32 sp8;
-    s32 sp4;
-    s32 sp0;
-    Req r54;
-    Req r44;
-    Req r34;
-    Req r24;
-    Req r14;
-    u16 *r4;
-    u16 *r5;
-    u16 *r6;
-    u16 *q;
-    void *buf;
+void Gfx_ShowLogoScreens(LogoScreens *config) {
+    s32 imageSize;
+    s32 paletteSize;
+    s32 charSize;
+    s32 screenSize;
+    s32 paletteSize2;
+    SkanaRequest charReq;
+    SkanaRequest paletteReq;
+    SkanaRequest bmpCharReq;
+    SkanaRequest bmpScreenReq;
+    SkanaRequest bmpPaletteReq;
+    u16 *charVram;
+    u16 *paletteVram;
+    u16 *screenVram;
+    u16 *screenEntry;
+    void *file;
     s32 i;
-    s32 j;
-    s32 id;
-    s32 v;
+    s32 brightness;
+    s32 fileNo;
+    s32 level;
     s32 m;
 
-    *(volatile u16 *) 0x4000304 = *(volatile u16 *) 0x4000304 & ~0x8000;
+    *(volatile u16 *) REG_POWCNT_ADDR &= ~0x8000;
     for (i = 0; i < 2; i++) {
-        id = p->e[i].id;
-        if (id == 0xFF) {
+        fileNo = config->screens[i].fileNo;
+        if (fileNo == 0xFF) {
             continue;
         }
-        switch (p->e[i].m) {
+        switch (config->screens[i].mode) {
             case 0:
                 switch (i) {
                     case 0:
                         GX_SetBankForBG(1);
                         GX_SetGraphicsMode(1, 3, 0);
-                        *(volatile u16 *) 0x400000E = (*(volatile u16 *) 0x400000E & 0x43) | 0x810 | 0x4000;
+                        *(volatile u16 *) REG_BG3CNT_ADDR = (*(volatile u16 *) REG_BG3CNT_ADDR & 0x43) | 0x810 | 0x4000;
                         GX_SetBankForBGExtPltt(0);
-                        *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1F00) | 0x800;
-                        r4                          = (u16 *) 0x6010000;
-                        r6                          = (u16 *) 0x6004000;
-                        r5                          = (u16 *) 0x5000000;
+                        *(volatile s32 *) REG_DISPCNT_ADDR = (*(volatile s32 *) REG_DISPCNT_ADDR & ~0x1F00) | 0x800;
+                        charVram                           = (u16 *) 0x6010000;
+                        screenVram                         = (u16 *) 0x6004000;
+                        paletteVram                        = (u16 *) HW_BG_PLTT;
                         break;
                     case 1:
                         GX_SetBankForSubBG(4);
                         GXS_SetGraphicsMode(3);
-                        *(volatile u16 *) 0x400100E = (*(volatile u16 *) 0x400100E & 0x43) | 0x810 | 0x4000;
+                        *(volatile u16 *) REG_DB_BG3CNT_ADDR = (*(volatile u16 *) REG_DB_BG3CNT_ADDR & 0x43) | 0x810 | 0x4000;
                         GX_SetBankForSubBGExtPltt(0);
-                        *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1F00) | 0x800;
-                        r4                          = (u16 *) 0x6210000;
-                        r5                          = (u16 *) 0x5000400;
-                        r6                          = (u16 *) 0x6204000;
+                        *(volatile s32 *) REG_DB_DISPCNT_ADDR = (*(volatile s32 *) REG_DB_DISPCNT_ADDR & ~0x1F00) | 0x800;
+                        charVram                              = (u16 *) 0x6210000;
+                        paletteVram                           = (u16 *) HW_DB_BG_PLTT;
+                        screenVram                            = (u16 *) 0x6204000;
                 }
-                q = r6;
-                for (v = 0; v < 0x400; v++) {
-                    *q++ = v;
+                screenEntry = screenVram;
+                for (level = 0; level < 0x400; level++) {
+                    *screenEntry++ = level;
                 }
-                r54.kind = 13;
-                r54.idx  = 0;
-                r54.id   = id;
-                buf      = File_LoadSkanaEntryLz(3, &r54, &sp10);
-                MIi_CpuCopy16(buf, r5, 0x200);
-                if (buf != 0) {
-                    OS_FreeToHeap(0, -1, buf);
+                charReq.group  = 13;
+                charReq.kind   = 0;
+                charReq.fileNo = fileNo;
+                file           = File_LoadSkanaEntryLz(3, &charReq, &imageSize);
+                MIi_CpuCopy16(file, paletteVram, 0x200);
+                if (file != 0) {
+                    OS_FreeToHeap(0, -1, file);
                 }
-                *r5      = 0;
-                r44.kind = 13;
-                r44.idx  = 1;
-                r44.id   = id;
-                buf      = File_LoadSkanaEntryLz(3, &r44, &spc);
-                MIi_CpuCopy16(buf, r4, 0x10000);
-                if (buf != 0) {
-                    OS_FreeToHeap(0, -1, buf);
+                *paletteVram      = 0;
+                paletteReq.group  = 13;
+                paletteReq.kind   = 1;
+                paletteReq.fileNo = fileNo;
+                file              = File_LoadSkanaEntryLz(3, &paletteReq, &paletteSize);
+                MIi_CpuCopy16(file, charVram, 0x10000);
+                if (file != 0) {
+                    OS_FreeToHeap(0, -1, file);
                 }
                 break;
             case 1:
@@ -113,110 +114,110 @@ void Gfx_ShowLogoScreens(Arg *p) {
                     case 0:
                         GX_SetBankForBG(1);
                         GX_SetGraphicsMode(1, 0, 0);
-                        *(volatile u16 *) 0x4000008 = (*(volatile u16 *) 0x4000008 & 0x43) | 0x810;
+                        *(volatile u16 *) REG_BG0CNT_ADDR = (*(volatile u16 *) REG_BG0CNT_ADDR & 0x43) | 0x810;
                         GX_SetBankForBGExtPltt(0);
-                        *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1F00) | 0x100;
-                        r4                          = (u16 *) 0x6010000;
-                        r6                          = (u16 *) 0x6004000;
-                        r5                          = (u16 *) 0x5000000;
+                        *(volatile s32 *) REG_DISPCNT_ADDR = (*(volatile s32 *) REG_DISPCNT_ADDR & ~0x1F00) | 0x100;
+                        charVram                           = (u16 *) 0x6010000;
+                        screenVram                         = (u16 *) 0x6004000;
+                        paletteVram                        = (u16 *) HW_BG_PLTT;
                         break;
                     case 1:
                         GX_SetBankForSubBG(4);
                         GXS_SetGraphicsMode(0);
-                        *(volatile u16 *) 0x4001008 = (*(volatile u16 *) 0x4001008 & 0x43) | 0x810;
+                        *(volatile u16 *) REG_DB_BG0CNT_ADDR = (*(volatile u16 *) REG_DB_BG0CNT_ADDR & 0x43) | 0x810;
                         GX_SetBankForSubBGExtPltt(0);
-                        *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1F00) | 0x100;
-                        r4                          = (u16 *) 0x6210000;
-                        r5                          = (u16 *) 0x5000400;
-                        r6                          = (u16 *) 0x6204000;
+                        *(volatile s32 *) REG_DB_DISPCNT_ADDR = (*(volatile s32 *) REG_DB_DISPCNT_ADDR & ~0x1F00) | 0x100;
+                        charVram                              = (u16 *) 0x6210000;
+                        paletteVram                           = (u16 *) HW_DB_BG_PLTT;
+                        screenVram                            = (u16 *) 0x6204000;
                 }
-                r34.kind = 13;
-                r34.idx  = 2;
-                r34.id   = id;
-                buf      = File_LoadSkanaEntry(3, &r34, &sp8);
-                MIi_CpuCopy16(buf, r5, 0x200);
-                if (buf != 0) {
-                    OS_FreeToHeap(0, -1, buf);
+                bmpCharReq.group  = 13;
+                bmpCharReq.kind   = 2;
+                bmpCharReq.fileNo = fileNo;
+                file              = File_LoadSkanaEntry(3, &bmpCharReq, &charSize);
+                MIi_CpuCopy16(file, paletteVram, 0x200);
+                if (file != 0) {
+                    OS_FreeToHeap(0, -1, file);
                 }
-                *r5      = 0;
-                r24.kind = 13;
-                r24.idx  = 4;
-                r24.id   = id;
-                buf      = File_LoadSkanaEntryLz(3, &r24, &sp4);
-                MIi_CpuCopy16(buf, r6, 0x800);
-                if (buf != 0) {
-                    OS_FreeToHeap(0, -1, buf);
+                *paletteVram        = 0;
+                bmpScreenReq.group  = 13;
+                bmpScreenReq.kind   = 4;
+                bmpScreenReq.fileNo = fileNo;
+                file                = File_LoadSkanaEntryLz(3, &bmpScreenReq, &screenSize);
+                MIi_CpuCopy16(file, screenVram, 0x800);
+                if (file != 0) {
+                    OS_FreeToHeap(0, -1, file);
                 }
-                r14.kind = 13;
-                r14.idx  = 3;
-                r14.id   = id;
-                buf      = File_LoadSkanaEntryLz(3, &r14, &sp0);
-                MIi_CpuCopy16(buf, r4, 0x8000);
-                if (buf != 0) {
-                    OS_FreeToHeap(0, -1, buf);
+                bmpPaletteReq.group  = 13;
+                bmpPaletteReq.kind   = 3;
+                bmpPaletteReq.fileNo = fileNo;
+                file                 = File_LoadSkanaEntryLz(3, &bmpPaletteReq, &paletteSize2);
+                MIi_CpuCopy16(file, charVram, 0x8000);
+                if (file != 0) {
+                    OS_FreeToHeap(0, -1, file);
                 }
         }
     }
-    if (p->flag) {
-        GXx_SetMasterBrightness_(0x400006C, 0x10);
-        GXx_SetMasterBrightness_(0x400106C, 0x10);
+    if (config->turnDisplayOn) {
+        GXx_SetMasterBrightness_(REG_MASTER_BRIGHT_ADDR, 0x10);
+        GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT_ADDR, 0x10);
         GX_DispOn();
-        *(volatile s32 *) 0x4001000 = *(volatile s32 *) 0x4001000 | 0x10000;
+        *(volatile s32 *) REG_DB_DISPCNT_ADDR |= 0x10000;
     }
-    for (j = 0x10; j >= 0; j--) {
+    for (brightness = 0x10; brightness >= 0; brightness--) {
         for (i = 0; i < 2; i++) {
-            switch (p->e[i].a) {
+            switch (config->screens[i].fadeIn) {
                 case 0:
                     break;
                 case 1:
                     if (i == 0) {
-                        GXx_SetMasterBrightness_(0x400006C, -j);
+                        GXx_SetMasterBrightness_(REG_MASTER_BRIGHT_ADDR, -brightness);
                     } else {
-                        GXx_SetMasterBrightness_(0x400106C, -j);
+                        GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT_ADDR, -brightness);
                     }
                     break;
                 case 2:
                     if (i == 0) {
-                        GXx_SetMasterBrightness_(0x400006C, j);
+                        GXx_SetMasterBrightness_(REG_MASTER_BRIGHT_ADDR, brightness);
                     } else {
-                        GXx_SetMasterBrightness_(0x400106C, j);
+                        GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT_ADDR, brightness);
                     }
                     break;
             }
         }
-        if (((s32) (*(volatile u16 *) 0x27FFFA8 & 0x8000) >> 15) == 1) {
+        if (((s32) (*(volatile u16 *) HW_BUTTON_XY_BUF & 0x8000) >> 15) == 1) {
             Sys_WaitLidOpen();
         }
         VBlankIntrWait();
     }
-    for (i = 0; (u32) i <= p->cnt; i++) {
-        if (((s32) (*(volatile u16 *) 0x27FFFA8 & 0x8000) >> 15) == 1) {
+    for (i = 0; (u32) i <= config->waitFrames; i++) {
+        if (((s32) (*(volatile u16 *) HW_BUTTON_XY_BUF & 0x8000) >> 15) == 1) {
             Sys_WaitLidOpen();
         }
         VBlankIntrWait();
     }
-    for (v = 0; v <= 0x10; v++) {
+    for (level = 0; level <= 0x10; level++) {
         for (i = 0; i < 2; i++) {
-            switch (p->e[i].b) {
+            switch (config->screens[i].fadeOut) {
                 case 0:
                     break;
                 case 1:
                     if (i == 0) {
-                        GXx_SetMasterBrightness_(0x400006C, -v);
+                        GXx_SetMasterBrightness_(REG_MASTER_BRIGHT_ADDR, -level);
                     } else {
-                        GXx_SetMasterBrightness_(0x400106C, -v);
+                        GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT_ADDR, -level);
                     }
                     break;
                 case 2:
                     if (i == 0) {
-                        GXx_SetMasterBrightness_(0x400006C, v);
+                        GXx_SetMasterBrightness_(REG_MASTER_BRIGHT_ADDR, level);
                     } else {
-                        GXx_SetMasterBrightness_(0x400106C, v);
+                        GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT_ADDR, level);
                     }
                     break;
             }
         }
-        if (((s32) (*(volatile u16 *) 0x27FFFA8 & 0x8000) >> 15) == 1) {
+        if (((s32) (*(volatile u16 *) HW_BUTTON_XY_BUF & 0x8000) >> 15) == 1) {
             Sys_WaitLidOpen();
         }
         VBlankIntrWait();

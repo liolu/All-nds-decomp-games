@@ -1,17 +1,17 @@
 #include "m2c.h"
 
-s32 gti2SocketErrorCallback(void *);                    /* extern */
-M2C_UNK gt2CloseAllConnectionsHard();                      /* extern */
-M2C_UNK gti2CloseSocket(void *);                /* extern */
+s32 gti2SocketErrorCallback(void *);
+s32 gt2CloseAllConnectionsHard();
+s32 gti2CloseSocket(void *);
 
-void gti2SocketError(void *arg0) {
-    if (M2C_FIELD(arg0, s32 *, 0x18) != 0) {
+void gti2SocketError(void *socket) {
+    if (M2C_FIELD(socket, s32 *, 0x18) != 0) {
         return;
     }
-    M2C_FIELD(arg0, s32 *, 0x18) = 1;
-    gt2CloseAllConnectionsHard(arg0);
-    if (gti2SocketErrorCallback(arg0) == 0) {
+    M2C_FIELD(socket, s32 *, 0x18) = 1;
+    gt2CloseAllConnectionsHard(socket);
+    if (gti2SocketErrorCallback(socket) == 0) {
         return;
     }
-    gti2CloseSocket(arg0);
+    gti2CloseSocket(socket);
 }

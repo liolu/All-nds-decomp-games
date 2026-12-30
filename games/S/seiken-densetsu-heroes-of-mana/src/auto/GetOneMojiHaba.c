@@ -13,10 +13,10 @@ typedef struct {
     u16 b : 1;
 } S;
 
-extern S *data_ov000_0204d470;
+extern S *gMessage;
 
 s32 GetOneMojiHaba(u32 c) {
-    S *p = data_ov000_0204d470;
+    S *p = gMessage;
     if (p->b) {
         return ((s32) p->t2[c >> 1] >> ((c << 31) >> 29)) & 0xf;
     } else if (p->a && c < 0x100) {

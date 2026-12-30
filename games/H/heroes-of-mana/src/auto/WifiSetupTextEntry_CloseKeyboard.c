@@ -1,11 +1,11 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK WifiSetupKeyboard_Close();                      /* extern */
-M2C_UNK WifiSetupApp_SetStateFunc(M2C_UNK *);             /* extern */
-M2C_UNK WifiSetupSound_Play(M2C_UNK);               /* extern */
-s32 WifiSetupFade_IsBusy(M2C_UNK);                   /* extern */
-extern M2C_UNK WifiSetupTextEntry_WaitKeyboardClosed;
+s32 WifiSetupKeyboard_Close();
+s32 WifiSetupApp_SetStateFunc(s32 *);
+s32 WifiSetupSound_Play(s32);
+s32 WifiSetupFade_IsBusy(s32);
+extern s32 WifiSetupTextEntry_WaitKeyboardClosed;
 
 void WifiSetupTextEntry_CloseKeyboard(void) {
     if (WifiSetupFade_IsBusy(1) != 0) {

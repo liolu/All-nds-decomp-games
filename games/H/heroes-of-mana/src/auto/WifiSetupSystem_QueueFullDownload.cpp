@@ -47,46 +47,46 @@ struct VC1 {
     virtual s32 f22();
 };
 
-extern "C" M2C_UNK WifiSetupSequencer_Push(s32, M2C_UNK);          /* extern */
-extern "C" M2C_UNK WifiSetupSequencer_Clear(s32);                   /* extern */
-extern "C" void *data_ov123_020e47e8;
+extern "C" s32 WifiSetupSequencer_Push(s32, s32);
+extern "C" s32 WifiSetupSequencer_Clear(s32);
+extern "C" void *sWifiSystem;
 
 extern "C" s32 WifiSetupSystem_QueueFullDownload(void) {
-    WifiSetupSequencer_Clear(M2C_FIELD(data_ov123_020e47e8, s32 *, 0x7AC4));
-    WifiSetupSequencer_Push(M2C_FIELD(data_ov123_020e47e8, s32 *, 0x7AC4), 0xF);
-    WifiSetupSequencer_Push(M2C_FIELD(data_ov123_020e47e8, s32 *, 0x7AC4), 0x10);
-    WifiSetupSequencer_Push(M2C_FIELD(data_ov123_020e47e8, s32 *, 0x7AC4), 0x11);
-    WifiSetupSequencer_Push(M2C_FIELD(data_ov123_020e47e8, s32 *, 0x7AC4), 0x12);
-    WifiSetupSequencer_Push(M2C_FIELD(data_ov123_020e47e8, s32 *, 0x7AC4), 0x13);
-    WifiSetupSequencer_Push(M2C_FIELD(data_ov123_020e47e8, s32 *, 0x7AC4), 0x14);
-    if (((VC0 *) ((u8 *) data_ov123_020e47e8 + 0xEFC))->f19() == 0) {
-        WifiSetupSequencer_Push(M2C_FIELD(data_ov123_020e47e8, s32 *, 0x7AC4), 0x1C);
-        WifiSetupSequencer_Push(M2C_FIELD(data_ov123_020e47e8, s32 *, 0x7AC4), 0x1D);
-        WifiSetupSequencer_Push(M2C_FIELD(data_ov123_020e47e8, s32 *, 0x7AC4), 0x1E);
+    WifiSetupSequencer_Clear(M2C_FIELD(sWifiSystem, s32 *, 0x7AC4));
+    WifiSetupSequencer_Push(M2C_FIELD(sWifiSystem, s32 *, 0x7AC4), 0xF);
+    WifiSetupSequencer_Push(M2C_FIELD(sWifiSystem, s32 *, 0x7AC4), 0x10);
+    WifiSetupSequencer_Push(M2C_FIELD(sWifiSystem, s32 *, 0x7AC4), 0x11);
+    WifiSetupSequencer_Push(M2C_FIELD(sWifiSystem, s32 *, 0x7AC4), 0x12);
+    WifiSetupSequencer_Push(M2C_FIELD(sWifiSystem, s32 *, 0x7AC4), 0x13);
+    WifiSetupSequencer_Push(M2C_FIELD(sWifiSystem, s32 *, 0x7AC4), 0x14);
+    if (((VC0 *) ((u8 *) sWifiSystem + 0xEFC))->f19() == 0) {
+        WifiSetupSequencer_Push(M2C_FIELD(sWifiSystem, s32 *, 0x7AC4), 0x1C);
+        WifiSetupSequencer_Push(M2C_FIELD(sWifiSystem, s32 *, 0x7AC4), 0x1D);
+        WifiSetupSequencer_Push(M2C_FIELD(sWifiSystem, s32 *, 0x7AC4), 0x1E);
     }
-    if (((VC1 *) ((u8 *) data_ov123_020e47e8 + 0xEFC))->f22() == 0) {
-        WifiSetupSequencer_Push(M2C_FIELD(data_ov123_020e47e8, s32 *, 0x7AC4), 0x28);
-        WifiSetupSequencer_Push(M2C_FIELD(data_ov123_020e47e8, s32 *, 0x7AC4), 0x25);
-        WifiSetupSequencer_Push(M2C_FIELD(data_ov123_020e47e8, s32 *, 0x7AC4), 0x26);
-        WifiSetupSequencer_Push(M2C_FIELD(data_ov123_020e47e8, s32 *, 0x7AC4), 0x27);
+    if (((VC1 *) ((u8 *) sWifiSystem + 0xEFC))->f22() == 0) {
+        WifiSetupSequencer_Push(M2C_FIELD(sWifiSystem, s32 *, 0x7AC4), 0x28);
+        WifiSetupSequencer_Push(M2C_FIELD(sWifiSystem, s32 *, 0x7AC4), 0x25);
+        WifiSetupSequencer_Push(M2C_FIELD(sWifiSystem, s32 *, 0x7AC4), 0x26);
+        WifiSetupSequencer_Push(M2C_FIELD(sWifiSystem, s32 *, 0x7AC4), 0x27);
     }
-    WifiSetupSequencer_Push(M2C_FIELD(data_ov123_020e47e8, s32 *, 0x7AC4), 0x16);
-    WifiSetupSequencer_Push(M2C_FIELD(data_ov123_020e47e8, s32 *, 0x7AC4), 0x17);
-    WifiSetupSequencer_Push(M2C_FIELD(data_ov123_020e47e8, s32 *, 0x7AC4), 0x18);
-    WifiSetupSequencer_Push(M2C_FIELD(data_ov123_020e47e8, s32 *, 0x7AC4), 0x19);
-    WifiSetupSequencer_Push(M2C_FIELD(data_ov123_020e47e8, s32 *, 0x7AC4), 0x1A);
-    WifiSetupSequencer_Push(M2C_FIELD(data_ov123_020e47e8, s32 *, 0x7AC4), 0x1B);
-    WifiSetupSequencer_Push(M2C_FIELD(data_ov123_020e47e8, s32 *, 0x7AC4), 0x1F);
-    WifiSetupSequencer_Push(M2C_FIELD(data_ov123_020e47e8, s32 *, 0x7AC4), 0x20);
-    WifiSetupSequencer_Push(M2C_FIELD(data_ov123_020e47e8, s32 *, 0x7AC4), 0x21);
-    WifiSetupSequencer_Push(M2C_FIELD(data_ov123_020e47e8, s32 *, 0x7AC4), 0x22);
-    WifiSetupSequencer_Push(M2C_FIELD(data_ov123_020e47e8, s32 *, 0x7AC4), 0x23);
-    WifiSetupSequencer_Push(M2C_FIELD(data_ov123_020e47e8, s32 *, 0x7AC4), 0x24);
-    WifiSetupSequencer_Push(M2C_FIELD(data_ov123_020e47e8, s32 *, 0x7AC4), 0x28);
-    WifiSetupSequencer_Push(M2C_FIELD(data_ov123_020e47e8, s32 *, 0x7AC4), 0x2B);
-    WifiSetupSequencer_Push(M2C_FIELD(data_ov123_020e47e8, s32 *, 0x7AC4), 0x25);
-    WifiSetupSequencer_Push(M2C_FIELD(data_ov123_020e47e8, s32 *, 0x7AC4), 0x26);
-    WifiSetupSequencer_Push(M2C_FIELD(data_ov123_020e47e8, s32 *, 0x7AC4), 0x27);
-    WifiSetupSequencer_Push(M2C_FIELD(data_ov123_020e47e8, s32 *, 0x7AC4), 0x15);
+    WifiSetupSequencer_Push(M2C_FIELD(sWifiSystem, s32 *, 0x7AC4), 0x16);
+    WifiSetupSequencer_Push(M2C_FIELD(sWifiSystem, s32 *, 0x7AC4), 0x17);
+    WifiSetupSequencer_Push(M2C_FIELD(sWifiSystem, s32 *, 0x7AC4), 0x18);
+    WifiSetupSequencer_Push(M2C_FIELD(sWifiSystem, s32 *, 0x7AC4), 0x19);
+    WifiSetupSequencer_Push(M2C_FIELD(sWifiSystem, s32 *, 0x7AC4), 0x1A);
+    WifiSetupSequencer_Push(M2C_FIELD(sWifiSystem, s32 *, 0x7AC4), 0x1B);
+    WifiSetupSequencer_Push(M2C_FIELD(sWifiSystem, s32 *, 0x7AC4), 0x1F);
+    WifiSetupSequencer_Push(M2C_FIELD(sWifiSystem, s32 *, 0x7AC4), 0x20);
+    WifiSetupSequencer_Push(M2C_FIELD(sWifiSystem, s32 *, 0x7AC4), 0x21);
+    WifiSetupSequencer_Push(M2C_FIELD(sWifiSystem, s32 *, 0x7AC4), 0x22);
+    WifiSetupSequencer_Push(M2C_FIELD(sWifiSystem, s32 *, 0x7AC4), 0x23);
+    WifiSetupSequencer_Push(M2C_FIELD(sWifiSystem, s32 *, 0x7AC4), 0x24);
+    WifiSetupSequencer_Push(M2C_FIELD(sWifiSystem, s32 *, 0x7AC4), 0x28);
+    WifiSetupSequencer_Push(M2C_FIELD(sWifiSystem, s32 *, 0x7AC4), 0x2B);
+    WifiSetupSequencer_Push(M2C_FIELD(sWifiSystem, s32 *, 0x7AC4), 0x25);
+    WifiSetupSequencer_Push(M2C_FIELD(sWifiSystem, s32 *, 0x7AC4), 0x26);
+    WifiSetupSequencer_Push(M2C_FIELD(sWifiSystem, s32 *, 0x7AC4), 0x27);
+    WifiSetupSequencer_Push(M2C_FIELD(sWifiSystem, s32 *, 0x7AC4), 0x15);
     return 1;
 }

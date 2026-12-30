@@ -1,18 +1,14 @@
 /* compiler: 2.0/sp1p5 -flag opt_repositioncode */
 #include "m2c.h"
+#include "ov117_state.h"
 
-typedef struct {
-    u32 f : 1;
-    u32 r : 31;
-    u32 w2;
-} Ent;
-extern Ent data_ov117_020ece5c[];
-extern Ent data_ov117_020ed17c[];
-extern Ent data_ov117_020ec7f8[];
-extern Ent data_ov117_020ecb18[];
-extern Ent data_ov117_020edf70[];
-extern Ent data_ov117_020ee6f0[];
-extern void *data_ov117_020eeea8;
+extern MemoCharacterRowRaw sMemoCharacterList[];
+extern MemoCharacterRowRaw sMemoCharacterListSource[];
+extern MemoCharacterRowRaw sMemoTopicList[];
+extern MemoCharacterRowRaw sMemoTopicListSource[];
+extern MemoCharacterRowRaw sMemoMonsterList[];
+extern MemoCharacterRowRaw sMemoMonsterListSource[];
+extern void *sMemoSortBuffer;
 
 void MIi_CpuCopy16(void *, void *, s32);
 void *OS_AllocFromHeap(u32, s32, s32);
@@ -50,104 +46,104 @@ void Memo_SortList(s32 mode) {
         case 0:
             i = n = 0;
             for (; i < 100; i++) {
-                if (data_ov117_020ed17c[i].f) {
-                    MIi_CpuCopy16(&data_ov117_020ed17c[i], &data_ov117_020ece5c[n], 8);
+                if (sMemoCharacterListSource[i].isNew) {
+                    MIi_CpuCopy16(&sMemoCharacterListSource[i], &sMemoCharacterList[n], 8);
                     n++;
                 }
             }
             cnt = n;
             for (i = 0; i < 100; i++) {
-                if (!data_ov117_020ed17c[i].f) {
-                    MIi_CpuCopy16(&data_ov117_020ed17c[i], &data_ov117_020ece5c[n], 8);
+                if (!sMemoCharacterListSource[i].isNew) {
+                    MIi_CpuCopy16(&sMemoCharacterListSource[i], &sMemoCharacterList[n], 8);
                     n++;
                 }
             }
-            data_ov117_020eeea8 = OS_AllocFromHeap(0, -1, QStack(100));
+            sMemoSortBuffer = OS_AllocFromHeap(0, -1, QStack(100));
             break;
         case 1:
         case 2:
-            MIi_CpuCopy16(data_ov117_020ed17c, data_ov117_020ece5c, 0x320);
-            data_ov117_020eeea8 = OS_AllocFromHeap(0, -1, QStack(100));
+            MIi_CpuCopy16(sMemoCharacterListSource, sMemoCharacterList, 0x320);
+            sMemoSortBuffer = OS_AllocFromHeap(0, -1, QStack(100));
             break;
         case 3:
             i = n = 0;
             for (; i < 100; i++) {
-                if (data_ov117_020ecb18[i].f) {
-                    MIi_CpuCopy16(&data_ov117_020ecb18[i], &data_ov117_020ec7f8[n], 8);
+                if (sMemoTopicListSource[i].isNew) {
+                    MIi_CpuCopy16(&sMemoTopicListSource[i], &sMemoTopicList[n], 8);
                     n++;
                 }
             }
             cnt = n;
             for (i = 0; i < 100; i++) {
-                if (!data_ov117_020ecb18[i].f) {
-                    MIi_CpuCopy16(&data_ov117_020ecb18[i], &data_ov117_020ec7f8[n], 8);
+                if (!sMemoTopicListSource[i].isNew) {
+                    MIi_CpuCopy16(&sMemoTopicListSource[i], &sMemoTopicList[n], 8);
                     n++;
                 }
             }
-            data_ov117_020eeea8 = OS_AllocFromHeap(0, -1, QStack(100));
+            sMemoSortBuffer = OS_AllocFromHeap(0, -1, QStack(100));
             break;
         case 4:
         case 5:
-            MIi_CpuCopy16(data_ov117_020ecb18, data_ov117_020ec7f8, 0x320);
-            data_ov117_020eeea8 = OS_AllocFromHeap(0, -1, QStack(100));
+            MIi_CpuCopy16(sMemoTopicListSource, sMemoTopicList, 0x320);
+            sMemoSortBuffer = OS_AllocFromHeap(0, -1, QStack(100));
             break;
         case 6:
             i = n = 0;
             for (; i < 240; i++) {
-                if (data_ov117_020ee6f0[i].f) {
-                    MIi_CpuCopy16(&data_ov117_020ee6f0[i], &data_ov117_020edf70[n], 8);
+                if (sMemoMonsterListSource[i].isNew) {
+                    MIi_CpuCopy16(&sMemoMonsterListSource[i], &sMemoMonsterList[n], 8);
                     n++;
                 }
             }
             cnt = n;
             for (i = 0; i < 240; i++) {
-                if (!data_ov117_020ee6f0[i].f) {
-                    MIi_CpuCopy16(&data_ov117_020ee6f0[i], &data_ov117_020edf70[n], 8);
+                if (!sMemoMonsterListSource[i].isNew) {
+                    MIi_CpuCopy16(&sMemoMonsterListSource[i], &sMemoMonsterList[n], 8);
                     n++;
                 }
             }
-            data_ov117_020eeea8 = OS_AllocFromHeap(0, -1, QStack(240));
+            sMemoSortBuffer = OS_AllocFromHeap(0, -1, QStack(240));
             break;
         case 7:
         case 8:
-            MIi_CpuCopy16(data_ov117_020ee6f0, data_ov117_020edf70, 0x780);
-            data_ov117_020eeea8 = OS_AllocFromHeap(0, -1, QStack(240));
+            MIi_CpuCopy16(sMemoMonsterListSource, sMemoMonsterList, 0x780);
+            sMemoSortBuffer = OS_AllocFromHeap(0, -1, QStack(240));
             break;
     }
     switch (mode) {
         case 0:
             if (cnt > 1) {
-                MATH_QSort(data_ov117_020ece5c, cnt, 8, Memo_CompareById, data_ov117_020eeea8);
+                MATH_QSort(sMemoCharacterList, cnt, 8, Memo_CompareById, sMemoSortBuffer);
             }
             break;
         case 1:
-            MATH_QSort(data_ov117_020ece5c, 100, 8, Memo_CompareById, data_ov117_020eeea8);
+            MATH_QSort(sMemoCharacterList, 100, 8, Memo_CompareById, sMemoSortBuffer);
             break;
         case 2:
-            MATH_QSort(data_ov117_020ece5c, 100, 8, Memo_CompareByCharacterOrder, data_ov117_020eeea8);
+            MATH_QSort(sMemoCharacterList, 100, 8, Memo_CompareByCharacterOrder, sMemoSortBuffer);
             break;
         case 3:
             if (cnt > 1) {
-                MATH_QSort(data_ov117_020ec7f8, cnt, 8, Memo_CompareById, data_ov117_020eeea8);
+                MATH_QSort(sMemoTopicList, cnt, 8, Memo_CompareById, sMemoSortBuffer);
             }
             break;
         case 4:
-            MATH_QSort(data_ov117_020ec7f8, 100, 8, Memo_CompareById, data_ov117_020eeea8);
+            MATH_QSort(sMemoTopicList, 100, 8, Memo_CompareById, sMemoSortBuffer);
             break;
         case 5:
-            MATH_QSort(data_ov117_020ec7f8, 100, 8, Memo_CompareByTopicOrder, data_ov117_020eeea8);
+            MATH_QSort(sMemoTopicList, 100, 8, Memo_CompareByTopicOrder, sMemoSortBuffer);
             break;
         case 6:
             if (cnt > 1) {
-                MATH_QSort(data_ov117_020edf70, cnt, 8, Memo_CompareById, data_ov117_020eeea8);
+                MATH_QSort(sMemoMonsterList, cnt, 8, Memo_CompareById, sMemoSortBuffer);
             }
             break;
         case 7:
-            MATH_QSort(data_ov117_020edf70, 240, 8, Memo_CompareById, data_ov117_020eeea8);
+            MATH_QSort(sMemoMonsterList, 240, 8, Memo_CompareById, sMemoSortBuffer);
             break;
         case 8:
-            MATH_QSort(data_ov117_020edf70, 240, 8, Memo_CompareByCharacterOrder, data_ov117_020eeea8);
+            MATH_QSort(sMemoMonsterList, 240, 8, Memo_CompareByCharacterOrder, sMemoSortBuffer);
             break;
     }
-    OS_FreeToHeap(0, -1, data_ov117_020eeea8);
+    OS_FreeToHeap(0, -1, sMemoSortBuffer);
 }

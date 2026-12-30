@@ -1,12 +1,12 @@
 void ClassRegistry_Register(void *o);
-extern char data_ov004_020cda40[];
-extern void *data_ov004_020cf8b8[3];
-extern void *data_ov004_020cf8c4;
+extern char gKeyingFCurveDataClassVtable[];
+extern void *gGEngineClass[3];
+extern void *gKeyingFCurveDataClass;
 
 #pragma define_section INIT ".init" \
                             ".init"
 
 __declspec(INIT) void __sinit_ov004_020cceb8(void) {
-    ClassRegistry_Register(&data_ov004_020cf8b8[3]);
-    data_ov004_020cf8c4 = data_ov004_020cda40;
+    ClassRegistry_Register(&gGEngineClass[3]);
+    gKeyingFCurveDataClass = gKeyingFCurveDataClassVtable;
 }

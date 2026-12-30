@@ -1,20 +1,5 @@
+#include "game_state.h"
 #include "m2c.h"
-typedef struct G {
-    u8 pad[0xd8];
-    u32 pad2 : 18;
-    u32 f : 1;
-    u32 rest : 13;
-} G;
-typedef struct E {
-    u16 pad[8];
-    u16 v;
-} E;
-typedef struct Row {
-    E *e;
-    u8 pad[0x10 * 17 - 4];
-} Row;
-extern G *data_ov000_02051548;
-extern Row data_ov003_020b0dd8[];
 extern void ReadySetUpWaza(s32);
 extern s32 GetEnemyInOneUnitSite(s32);
 extern s32 GetAooNoFromCharNo(s32);
@@ -30,12 +15,12 @@ void UnitLogic_Think29_AttackWhenChar33Weak(s32 a) {
         if (t == -1) {
             return;
         }
-        if (data_ov000_02051548->f != 0) {
+        if (gBattle->isAlternateDifficulty != 0) {
             lim = 0x6e0;
         } else {
             lim = 0x3c0;
         }
-        if (((E *) ((u32 *) data_ov003_020b0dd8)[t * 17 * 4])->v >= lim) {
+        if (((UnitStatus *) ((u32 *) gUnitStatusPtrs)[t * 17 * 4])->hp >= lim) {
             return;
         }
         t = GetAooNoFromCharNo(0xe);

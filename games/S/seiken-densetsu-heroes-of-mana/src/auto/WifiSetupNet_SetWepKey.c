@@ -1,18 +1,12 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
-
-typedef struct {
-    u8 pad[0x480];
-    u8 key[0x66];
-    u8 mode : 2;
-    u8 kind : 6;
-} G;
+#include "ov123_state.h"
 
 extern void MI_CpuCopy8(const void *src, void *dst, u32 size);
 extern void MI_CpuFill8(void *dst, u8 val, u32 size);
 extern s32 WifiSetup_HexCharToNibble(s32 c);
 extern s32 WifiSetup_StrLenBounded(const u8 *s, s32 max);
-extern G *data_ov123_020dfb90;
+extern NetData *sNetData;
 
 void WifiSetupNet_SetWepKey(const u8 *s) {
     s32 i;
@@ -20,40 +14,40 @@ void WifiSetupNet_SetWepKey(const u8 *s) {
     s32 hi;
     u8 *dst;
 
-    MI_CpuFill8(data_ov123_020dfb90->key, 0, 0x10);
+    MI_CpuFill8(sNetData->wepKey, 0, 0x10);
     len = WifiSetup_StrLenBounded(s, 0x20);
     switch (len) {
         case 0:
         case 10:
         case 26:
         case 32:
-            i                         = 0;
-            data_ov123_020dfb90->kind = 0;
-            dst                       = data_ov123_020dfb90->key;
+            i              = 0;
+            sNetData->kind = 0;
+            dst            = sNetData->wepKey;
             for (; i < len; i += 2, dst++) {
                 hi   = WifiSetup_HexCharToNibble(s[i]);
                 *dst = WifiSetup_HexCharToNibble(*(const u8 *) ((s32) s + (i + 1))) + (hi << 4);
             }
             break;
         default:
-            data_ov123_020dfb90->kind = 1;
-            MI_CpuCopy8(s, data_ov123_020dfb90->key, 0x10);
+            sNetData->kind = 1;
+            MI_CpuCopy8(s, sNetData->wepKey, 0x10);
             break;
     }
     switch (len) {
         case 0:
-            data_ov123_020dfb90->mode = 0;
+            sNetData->mode = 0;
             break;
         case 5:
         case 10:
-            data_ov123_020dfb90->mode = 1;
+            sNetData->mode = 1;
             break;
         case 13:
         case 26:
-            data_ov123_020dfb90->mode = 2;
+            sNetData->mode = 2;
             break;
         default:
-            data_ov123_020dfb90->mode = 3;
+            sNetData->mode = 3;
             break;
     }
 }

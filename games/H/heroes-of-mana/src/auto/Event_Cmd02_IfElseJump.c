@@ -1,11 +1,6 @@
 #include "m2c.h"
-typedef struct {
-    u8 pad[0x14];
-    u8 *code;
-    u8 pad2[0x4f8 - 0x18];
-    u16 pc;
-} G;
-extern G *data_ov119_020f2f68;
+#include "ov119_state.h"
+extern EventRunningObject *sEventRunState;
 u16 Event_ReadOperandU16(s32);
 s32 Event_ReadOperandValue(s32);
 void Event_Cmd02_IfElseJump(void) {
@@ -15,7 +10,7 @@ void Event_Cmd02_IfElseJump(void) {
     a = Event_ReadOperandValue(1);
     b = Event_ReadOperandValue(3);
     r = 0;
-    switch (data_ov119_020f2f68->code[data_ov119_020f2f68->pc + 5] & 0xf) {
+    switch (sEventRunState->code[sEventRunState->pc_u16 + 5] & 0xf) {
         case 0:
             if (a == b) {
                 r++;
@@ -63,8 +58,8 @@ void Event_Cmd02_IfElseJump(void) {
             break;
     }
     if (r == 1) {
-        data_ov119_020f2f68->pc += 8;
+        sEventRunState->pc_u16 += 8;
         return;
     }
-    data_ov119_020f2f68->pc = Event_ReadOperandU16(6);
+    sEventRunState->pc_u16 = Event_ReadOperandU16(6);
 }

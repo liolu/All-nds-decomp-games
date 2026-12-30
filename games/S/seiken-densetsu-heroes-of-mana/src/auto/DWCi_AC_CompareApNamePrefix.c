@@ -1,7 +1,7 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 extern s32 strncmp(void *, void *, u16);
-extern u8 *data_ov123_020dcb38;
+extern u8 *sAcWork;
 s32 DWCi_AC_CompareApNamePrefix(void) {
     u8 *b;
     u8 *me;
@@ -9,7 +9,7 @@ s32 DWCi_AC_CompareApNamePrefix(void) {
     u32 cur;
     u32 n;
     u8 *base;
-    b    = data_ov123_020dcb38;
+    b    = sAcWork;
     cur  = b[0xD13];
     base = b + 0x474;
     me   = base + cur * 0xC0;

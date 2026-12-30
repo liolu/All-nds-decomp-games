@@ -1,5 +1,6 @@
 #include "m2c.h"
+#include "ov123_class_state.h"
 
-s32 WifiSetupProfile_GetField24(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x24);
+s32 WifiSetupProfile_GetField24(WifiSetupProfile *self) {
+    return self->field24;
 }

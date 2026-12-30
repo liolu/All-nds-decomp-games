@@ -1,7 +1,7 @@
 /* compiler: 1.2/sp4 */
 #include "m2c.h"
 
-extern u8 *data_ov123_020e1728;
+extern u8 *stpDwcCnt;
 extern u8 data_ov123_020e0e8c[];
 extern u8 data_ov123_020e0f8c[];
 
@@ -19,67 +19,68 @@ void DWCi_GT2ReceivedCallback(void);
 void DWCi_LoginCallback(void);
 void DWCi_GT2ConnectedCallback(void);
 
-void DWC_InitFriendsMatch(void *arg0, void *arg1, s32 arg2, void *arg3, void *arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8) {
+void DWC_InitFriendsMatch(void *control, void *userData, s32 productId, void *secretKey, void *gameName, s32 sendBufSize,
+                          s32 recvBufSize, s32 friendList, s32 friendListLen) {
     u32 n1;
     u32 n2;
     s32 v5;
     s32 v6;
 
-    data_ov123_020e1728 = arg0;
+    stpDwcCnt = control;
     DWC_ClearError();
-    *(s32 *) (data_ov123_020e1728 + 0x00) = 0;
-    *(s32 *) (data_ov123_020e1728 + 0x04) = (s32) DWCi_GT2ConnectedCallback;
-    *(s32 *) (data_ov123_020e1728 + 0x08) = (s32) DWCi_GT2ReceivedCallback;
-    *(s32 *) (data_ov123_020e1728 + 0x0C) = (s32) DWCi_GT2ClosedCallback;
-    *(s32 *) (data_ov123_020e1728 + 0x10) = (s32) DWCi_GT2PingCallback;
-    v5                                    = arg5;
+    *(s32 *) (stpDwcCnt + 0x00) = 0;
+    *(s32 *) (stpDwcCnt + 0x04) = (s32) DWCi_GT2ConnectedCallback;
+    *(s32 *) (stpDwcCnt + 0x08) = (s32) DWCi_GT2ReceivedCallback;
+    *(s32 *) (stpDwcCnt + 0x0C) = (s32) DWCi_GT2ClosedCallback;
+    *(s32 *) (stpDwcCnt + 0x10) = (s32) DWCi_GT2PingCallback;
+    v5                          = sendBufSize;
     if (v5 == 0) {
         v5 = 0x2000;
     }
-    *(s32 *) (data_ov123_020e1728 + 0x14) = arg5 ? arg5 : 0x2000;
-    v6                                    = arg6;
+    *(s32 *) (stpDwcCnt + 0x14) = sendBufSize ? sendBufSize : 0x2000;
+    v6                          = recvBufSize;
     if (v6 == 0) {
         v6 = 0x2000;
     }
-    *(s32 *) (data_ov123_020e1728 + 0x18)   = arg6 ? arg6 : 0x2000;
-    *(s32 *) (data_ov123_020e1728 + 0x1C)   = 0;
-    *(void **) (data_ov123_020e1728 + 0x20) = arg1;
-    *(s32 *) (data_ov123_020e1728 + 0x24)   = 0;
-    *(s32 *) (data_ov123_020e1728 + 0x28)   = 0;
-    *(u8 *) (data_ov123_020e1728 + 0x2C)    = 0;
-    *(u8 *) (data_ov123_020e1728 + 0x2D)    = 0;
-    *(s32 *) (data_ov123_020e1728 + 0x64)   = 0;
-    *(void **) (data_ov123_020e1728 + 0x68) = data_ov123_020e0e8c;
-    *(void **) (data_ov123_020e1728 + 0x6C) = data_ov123_020e0f8c;
-    *(s32 *) (data_ov123_020e1728 + 0x70)   = 0;
-    *(s32 *) (data_ov123_020e1728 + 0x74)   = 0;
-    *(s32 *) (data_ov123_020e1728 + 0x78)   = 0;
-    *(s32 *) (data_ov123_020e1728 + 0x7C)   = 0;
-    *(s32 *) (data_ov123_020e1728 + 0x80)   = 0;
-    *(s32 *) (data_ov123_020e1728 + 0x84)   = 0;
-    *(s32 *) (data_ov123_020e1728 + 0x88)   = 0;
-    *(s32 *) (data_ov123_020e1728 + 0x8C)   = 0;
-    *(s32 *) (data_ov123_020e1728 + 0x90)   = 0;
-    *(s32 *) (data_ov123_020e1728 + 0x94)   = 0;
+    *(s32 *) (stpDwcCnt + 0x18)   = recvBufSize ? recvBufSize : 0x2000;
+    *(s32 *) (stpDwcCnt + 0x1C)   = 0;
+    *(void **) (stpDwcCnt + 0x20) = userData;
+    *(s32 *) (stpDwcCnt + 0x24)   = 0;
+    *(s32 *) (stpDwcCnt + 0x28)   = 0;
+    *(u8 *) (stpDwcCnt + 0x2C)    = 0;
+    *(u8 *) (stpDwcCnt + 0x2D)    = 0;
+    *(s32 *) (stpDwcCnt + 0x64)   = 0;
+    *(void **) (stpDwcCnt + 0x68) = data_ov123_020e0e8c;
+    *(void **) (stpDwcCnt + 0x6C) = data_ov123_020e0f8c;
+    *(s32 *) (stpDwcCnt + 0x70)   = 0;
+    *(s32 *) (stpDwcCnt + 0x74)   = 0;
+    *(s32 *) (stpDwcCnt + 0x78)   = 0;
+    *(s32 *) (stpDwcCnt + 0x7C)   = 0;
+    *(s32 *) (stpDwcCnt + 0x80)   = 0;
+    *(s32 *) (stpDwcCnt + 0x84)   = 0;
+    *(s32 *) (stpDwcCnt + 0x88)   = 0;
+    *(s32 *) (stpDwcCnt + 0x8C)   = 0;
+    *(s32 *) (stpDwcCnt + 0x90)   = 0;
+    *(s32 *) (stpDwcCnt + 0x94)   = 0;
     DWCi_ClearGT2ConnectionList();
-    DWCi_LoginInit(data_ov123_020e1728 + 0x98, arg1, data_ov123_020e1728 + 0x1C, arg2, *(s32 *) ((u8 *) arg1 + 0x24),
-                   data_ov123_020e1728 + 0x2E, (void *) DWCi_LoginCallback, 0);
-    DWCi_FriendInit(data_ov123_020e1728 + 0x2F8, data_ov123_020e1728 + 0x1C, data_ov123_020e1728 + 0x2E, arg7, arg8);
-    DWCi_MatchInit(data_ov123_020e1728 + 0x354, data_ov123_020e1728 + 0x1C, data_ov123_020e1728, data_ov123_020e1728 + 4,
-                   data_ov123_020e0e8c, data_ov123_020e0f8c, arg7, arg8);
-    DWCi_InitTransport(data_ov123_020e1728 + 0x7D8);
-    if (strlen(arg3) >= 0x100U) {
+    DWCi_LoginInit(stpDwcCnt + 0x98, userData, stpDwcCnt + 0x1C, productId, *(s32 *) ((u8 *) userData + 0x24),
+                   stpDwcCnt + 0x2E, (void *) DWCi_LoginCallback, 0);
+    DWCi_FriendInit(stpDwcCnt + 0x2F8, stpDwcCnt + 0x1C, stpDwcCnt + 0x2E, friendList, friendListLen);
+    DWCi_MatchInit(stpDwcCnt + 0x354, stpDwcCnt + 0x1C, stpDwcCnt, stpDwcCnt + 4, data_ov123_020e0e8c, data_ov123_020e0f8c,
+                   friendList, friendListLen);
+    DWCi_InitTransport(stpDwcCnt + 0x7D8);
+    if (strlen(secretKey) >= 0x100U) {
         n1 = 0xFF;
     } else {
-        n1 = strlen(arg3);
+        n1 = strlen(secretKey);
     }
-    MI_CpuCopy8(arg3, data_ov123_020e0e8c, n1);
+    MI_CpuCopy8(secretKey, data_ov123_020e0e8c, n1);
     data_ov123_020e0e8c[n1] = 0;
-    if (strlen(arg4) >= 0x100U) {
+    if (strlen(gameName) >= 0x100U) {
         n2 = 0xFF;
     } else {
-        n2 = strlen(arg4);
+        n2 = strlen(gameName);
     }
-    MI_CpuCopy8(arg4, data_ov123_020e0f8c, n2);
+    MI_CpuCopy8(gameName, data_ov123_020e0f8c, n2);
     data_ov123_020e0f8c[n2] = 0;
 }

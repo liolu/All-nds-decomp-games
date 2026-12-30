@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK DC_InvalidateRange(void *, M2C_UNK);
+s32 DC_InvalidateRange(void *, s32);
 
 extern void *SNDi_SharedWork;
 

@@ -8,11 +8,11 @@ extern u8 WifiSetupProfile_DeletingDtorThunk[];
 extern u8 WifiSetupProfile_DeserializeThunk[];
 extern u8 WifiSetupProfile_DtorThunk[];
 
-u32 data_ov123_020da52c[8] = {(u32) &WifiSetupProfile_DtorThunk,
-                              (u32) &WifiSetupProfile_DeletingDtorThunk,
-                              (u32) &WifiSetupStream_ReturnZeroB,
-                              (u32) &WifiSetupStream_EmptyHookC,
-                              (u32) &WifiSetupStream_ReturnZeroA,
-                              (u32) &WifiSetupProfile_DeserializeThunk,
-                              0x00000000,
-                              0x00000000};
+u32 sProfileVtable2[8] = {(u32) &WifiSetupProfile_DtorThunk,
+                          (u32) &WifiSetupProfile_DeletingDtorThunk,
+                          (u32) &WifiSetupStream_ReturnZeroB,
+                          (u32) &WifiSetupStream_EmptyHookC,
+                          (u32) &WifiSetupStream_ReturnZeroA,
+                          (u32) &WifiSetupProfile_DeserializeThunk,
+                          0x00000000,
+                          0x00000000};

@@ -3,87 +3,87 @@
 
 typedef struct {
     s32 v;
-} F;
+} Fx32;
 
 typedef struct {
-    u8 unk_0[4];
-    s32 s4;
-    s32 s8;
-    s32 sc;
-    s32 s10;
-    s32 s14;
-    s32 s18;
-    s32 s1c;
-    s32 s20;
-    s32 s24;
-} Seg;
+    u8 unk_00[4];
+    s32 value0;
+    s32 frame1;
+    s32 value1;
+    s32 frame2;
+    s32 value2;
+    s32 frame3;
+    s32 value3;
+    s32 frame4;
+    s32 value4;
+} EnvelopeData;
 
 typedef struct {
-    u8 unk_0[4];
-    Seg *seg;
-    s32 idx;
-    s32 res;
-} Obj;
+    u8 unk_00[4];
+    EnvelopeData *data;
+    s32 frame;
+    s32 value;
+} EnvelopePlayer;
 
-void Fx32_DivTo(F *, F *, s32);
-void Fx32_Lerp(F *, F, F, F);
+void Fx32_DivTo(Fx32 *, Fx32 *, s32);
+void Fx32_Lerp(Fx32 *, Fx32, Fx32, Fx32);
 
-void EnvelopeFCurvePlayer_Update(Obj *o) {
-    Seg *sg;
-    s32 i;
-    s32 e0;
-    s32 e1;
-    s32 e2;
-    i  = ++o->idx;
-    sg = o->seg;
-    if (i < (e0 = sg->s8)) {
-        F r;
-        F b;
-        F a;
-        F c;
-        F t;
-        t.v = i << 16;
-        a.v = o->seg->sc;
-        b.v = o->seg->s4;
-        Fx32_DivTo(&c, &t, e0);
-        Fx32_Lerp(&r, b, a, c);
-        o->res = r.v;
-    } else if (i < (e1 = sg->s10)) {
-        F r;
-        F b;
-        F a;
-        F c;
-        F t;
-        t.v = (i - e0) << 16;
-        a.v = o->seg->s14;
-        b.v = o->seg->sc;
-        Fx32_DivTo(&c, &t, e1 - e0);
-        Fx32_Lerp(&r, b, a, c);
-        o->res = r.v;
-    } else if (i < (e2 = sg->s18)) {
-        F r;
-        F b;
-        F a;
-        F c;
-        F t;
-        t.v = (i - e1) << 16;
-        a.v = o->seg->s1c;
-        b.v = o->seg->s14;
-        Fx32_DivTo(&c, &t, e2 - e1);
-        Fx32_Lerp(&r, b, a, c);
-        o->res = r.v;
+void EnvelopeFCurvePlayer_Update(EnvelopePlayer *player) {
+    EnvelopeData *envelope;
+    s32 frame;
+    s32 end1;
+    s32 end2;
+    s32 end3;
+    frame    = ++player->frame;
+    envelope = player->data;
+    if (frame < (end1 = envelope->frame1)) {
+        Fx32 result;
+        Fx32 from;
+        Fx32 to;
+        Fx32 ratio;
+        Fx32 elapsed;
+        elapsed.v = frame << 16;
+        to.v      = player->data->value1;
+        from.v    = player->data->value0;
+        Fx32_DivTo(&ratio, &elapsed, end1);
+        Fx32_Lerp(&result, from, to, ratio);
+        player->value = result.v;
+    } else if (frame < (end2 = envelope->frame2)) {
+        Fx32 result;
+        Fx32 from;
+        Fx32 to;
+        Fx32 ratio;
+        Fx32 elapsed;
+        elapsed.v = (frame - end1) << 16;
+        to.v      = player->data->value2;
+        from.v    = player->data->value1;
+        Fx32_DivTo(&ratio, &elapsed, end2 - end1);
+        Fx32_Lerp(&result, from, to, ratio);
+        player->value = result.v;
+    } else if (frame < (end3 = envelope->frame3)) {
+        Fx32 result;
+        Fx32 from;
+        Fx32 to;
+        Fx32 ratio;
+        Fx32 elapsed;
+        elapsed.v = (frame - end2) << 16;
+        to.v      = player->data->value3;
+        from.v    = player->data->value2;
+        Fx32_DivTo(&ratio, &elapsed, end3 - end2);
+        Fx32_Lerp(&result, from, to, ratio);
+        player->value = result.v;
     } else {
-        F r;
-        F b;
-        F a;
-        F c;
-        F t;
-        s32 e3 = sg->s20;
-        t.v    = (i - e2) << 16;
-        a.v    = o->seg->s24;
-        b.v    = o->seg->s1c;
-        Fx32_DivTo(&c, &t, e3 - e2);
-        Fx32_Lerp(&r, b, a, c);
-        o->res = r.v;
+        Fx32 result;
+        Fx32 from;
+        Fx32 to;
+        Fx32 ratio;
+        Fx32 elapsed;
+        s32 end4  = envelope->frame4;
+        elapsed.v = (frame - end3) << 16;
+        to.v      = player->data->value4;
+        from.v    = player->data->value3;
+        Fx32_DivTo(&ratio, &elapsed, end4 - end3);
+        Fx32_Lerp(&result, from, to, ratio);
+        player->value = result.v;
     }
 }

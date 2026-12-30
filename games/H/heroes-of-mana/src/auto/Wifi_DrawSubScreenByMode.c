@@ -1,23 +1,15 @@
 #include "m2c.h"
-
-typedef struct {
-    u8 pad[0xDD4];
-    u32 v;
-    u8 pad2[0xDE0 - 0xDD8];
-    u32 x : 11;
-    u32 f11 : 1;
-    u32 y : 20;
-} G;
+#include "ov122_state.h"
 
 extern void Wifi_DrawSubScreenLinkOnly(void);
 extern void Wifi_DrawListSubScreenB(void);
 extern void Wifi_DrawProfileSubScreen(void);
 extern void Wifi_DrawListSubScreen(void);
 extern void Wifi_DrawRankingSubScreen(void);
-extern G data_ov122_02065604;
+extern WifiWork sWifiWork;
 
 void Wifi_DrawSubScreenByMode(void) {
-    switch (data_ov122_02065604.v) {
+    switch (sWifiWork.screenMode) {
         case 1:
         case 2:
         case 4:
@@ -52,7 +44,7 @@ void Wifi_DrawSubScreenByMode(void) {
         case 0x2000000:
         case 0x4000000:
         case 0x8000000:
-            if (data_ov122_02065604.f11 != 0) {
+            if (sWifiWork.flag != 0) {
                 Wifi_DrawSubScreenLinkOnly();
             } else {
                 Wifi_DrawProfileSubScreen();

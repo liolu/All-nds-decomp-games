@@ -11,39 +11,39 @@ s32 gpiProcessPeer(u8 *, s32 *);
 s32 time(s32);
 void gpiRemovePeer(u8 *, s32 *);
 
-s32 gpiProcessPeers(u8 *arg0) {
-    s32 *nx;
-    u8 *r7;
-    s32 *r5;
-    s32 *r6;
-    s32 h;
-    s32 v;
+s32 gpiProcessPeers(u8 *connection) {
+    s32 *next;
+    u8 *iconnection;
+    s32 *newPeer;
+    s32 *peer;
+    s32 socket;
+    s32 result;
 
-    r7 = *(u8 **) arg0;
-    if (*(s32 *) (r7 + 0x204) != -1) {
-        if (CanReceiveOnSocket(*(s32 *) (r7 + 0x204)) != 0) {
-            h = accept(*(s32 *) (r7 + 0x204), 0, 0);
-            if (h != -1) {
-                r5 = gpiAddPeer(arg0, -1, 0);
-                if (r5 != NULL) {
-                    r5[0] = 0x68;
-                    r5[2] = h;
-                    SetSockBlocking(h, 0);
-                    gpiSetPeerSocketBuffers(r5[2]);
+    iconnection = *(u8 **) connection;
+    if (*(s32 *) (iconnection + 0x204) != -1) {
+        if (CanReceiveOnSocket(*(s32 *) (iconnection + 0x204)) != 0) {
+            socket = accept(*(s32 *) (iconnection + 0x204), 0, 0);
+            if (socket != -1) {
+                newPeer = gpiAddPeer(connection, -1, 0);
+                if (newPeer != NULL) {
+                    newPeer[0] = 0x68;
+                    newPeer[2] = socket;
+                    SetSockBlocking(socket, 0);
+                    gpiSetPeerSocketBuffers(newPeer[2]);
                 } else {
-                    closesocket(h);
+                    closesocket(socket);
                 }
             }
         }
     }
-    r6 = *(s32 **) (r7 + 0x434);
-    while (r6 != NULL) {
-        nx = *(s32 **) (r6 + 0xF);
-        v  = gpiProcessPeer(arg0, r6);
-        if (r6[0] == 0x6A || v != 0 || time(0) > r6[4]) {
-            gpiRemovePeer(arg0, r6);
+    peer = *(s32 **) (iconnection + 0x434);
+    while (peer != NULL) {
+        next   = *(s32 **) (peer + 0xF);
+        result = gpiProcessPeer(connection, peer);
+        if (peer[0] == 0x6A || result != 0 || time(0) > peer[4]) {
+            gpiRemovePeer(connection, peer);
         }
-        r6 = nx;
+        peer = next;
     }
     return 0;
 }

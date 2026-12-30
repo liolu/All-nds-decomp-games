@@ -171,9 +171,9 @@ typedef struct {
     u16 b;
 } PatId;
 
-extern G *data_02038538;
-extern GW *data_ov000_0204d468;
-extern PatId data_ov003_020a9608[];
+extern G *gGameData;
+extern GW *gBattle;
+extern PatId gUnitPictureTable[];
 
 Pat *getNewPattern(u16, s32);
 Pal *getNewPatternPalette(u16, s32);
@@ -210,7 +210,7 @@ s32 SetUpOneObjByFirstPosByCntUnit(u8 n, Obj *obj, ObjPrm *op, s32 flag, s32 cnt
 
     kuni        = op->f0;
     obj->kuni   = kuni;
-    id          = data_02038538->kuni[kuni].ids[cnt];
+    id          = gGameData->kuni[kuni].ids[cnt];
     obj->unitno = id;
     if (id == 0xffff) {
         return 0;
@@ -219,7 +219,7 @@ s32 SetUpOneObjByFirstPosByCntUnit(u8 n, Obj *obj, ObjPrm *op, s32 flag, s32 cnt
     obj->b0        = 1;
     obj->w94       = 0x1000;
     obj->hb0       = (kuni & 1) ? 1 : 0;
-    obj->hb1       = (kuni == data_ov000_0204d468->f8) ? 1 : 0;
+    obj->hb1       = (kuni == gBattle->f8) ? 1 : 0;
     obj->c38       = n;
     obj->f3        = 0;
     obj->f8        = op->f9;
@@ -228,9 +228,9 @@ s32 SetUpOneObjByFirstPosByCntUnit(u8 n, Obj *obj, ObjPrm *op, s32 flag, s32 cnt
     obj->f10       = 0x1f;
     obj->f15       = 0x1f;
     obj->hc8       = 0;
-    obj->unit      = &data_02038538->units[obj->unitno];
+    obj->unit      = &gGameData->units[obj->unitno];
     obj->h1e       = obj->unit->f19;
-    obj->tb        = &((Tbl *) ((u8 *) data_02038538->tbl + 8))[obj->unit->idx].t0;
+    obj->tb        = &((Tbl *) ((u8 *) gGameData->tbl + 8))[obj->unit->idx].t0;
     obj->f6        = obj->tb->c7;
     obj->unit->c29 = n;
     obj->unit->b5  = 0;
@@ -240,10 +240,10 @@ s32 SetUpOneObjByFirstPosByCntUnit(u8 n, Obj *obj, ObjPrm *op, s32 flag, s32 cnt
         obj->h9c = 25;
     }
     obj->f26 = obj->tb->f21;
-    obj->h1a = data_ov003_020a9608[obj->hca].a;
-    obj->h1c = data_ov003_020a9608[obj->hca].b;
+    obj->h1a = gUnitPictureTable[obj->hca].a;
+    obj->h1c = gUnitPictureTable[obj->hca].b;
     obj->pat = getNewPattern(obj->h1a, 0);
-    if (data_ov000_0204d468->b29 && obj->hb0) {
+    if (gBattle->b29 && obj->hb0) {
         obj->pal = getNewPatternPalette(obj->h1c, 3);
     } else {
         obj->pal = getNewPatternPalette(obj->h1c, 0);

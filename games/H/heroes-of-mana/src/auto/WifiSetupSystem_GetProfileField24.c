@@ -3,11 +3,11 @@ typedef struct VT {
     void (*fn)(void *);
 } VT;
 
-extern void *data_ov123_020e47e8;
+extern void *sWifiSystem;
 
-void WifiSetupSystem_GetProfileField24(void *arg0) {
-    unsigned char *p = (unsigned char *) ((unsigned int) data_ov123_020e47e8 + 0x530) + 0x7000;
-    VT *vt           = *(VT **) p;
+void WifiSetupSystem_GetProfileField24(void *unused) {
+    unsigned char *profile = (unsigned char *) ((unsigned int) sWifiSystem + 0x530) + 0x7000;
+    VT *vtable             = *(VT **) profile;
 
-    vt->fn(p);
+    vtable->fn(profile);
 }

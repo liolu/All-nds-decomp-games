@@ -1,10 +1,11 @@
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-extern M2C_UNK data_ov004_020cd96c;
+extern M2C_UNK gTexturePltPoolVtable;
 
-void TexturePltPool_Construct(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &data_ov004_020cd96c;
-    M2C_FIELD(arg0, s32 *, 4)      = 0;
-    M2C_FIELD(arg0, s32 *, 8)      = 0;
-    M2C_FIELD(arg0, s32 *, 0xC)    = 0;
+void TexturePltPool_Construct(TexturePltPool *self) {
+    self->unk_0 = &gTexturePltPoolVtable;
+    self->unk_4 = 0;
+    self->unk_8 = 0;
+    self->unk_C = 0;
 }

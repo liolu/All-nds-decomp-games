@@ -32,7 +32,7 @@ void FS_EndOverlay(UnkOverlayInfo *info) {
     while (1) {
         UnkDestructorChain *head = 0;
         UnkDestructorChain *tail = 0;
-        u32 start                = (u32) info->addr;
+        u32 start                = info->addr;
         u32 end                  = start + (info->ramSize + info->bssSize);
         u32 irq;
         UnkDestructorChain *prev;
@@ -46,8 +46,8 @@ void FS_EndOverlay(UnkOverlayInfo *info) {
 
         while (cur != 0) {
             UnkDestructorChain *next = cur->next;
-            u32 dtor                 = (u32) cur->dtor;
-            u32 object               = (u32) cur->object;
+            u32 dtor                 = cur->dtor;
+            u32 object               = cur->object;
 
             if ((object == 0 && dtor >= start && dtor < end) || (object >= start && object < end)) {
                 if (tail != 0) {

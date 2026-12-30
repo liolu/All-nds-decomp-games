@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-M2C_UNK MI_CpuFill8(M2C_UNK, M2C_UNK, M2C_UNK);
+s32 MI_CpuFill8(s32, s32, s32);
 
-void CTRDGi_InitTaskInfo(M2C_UNK arg0) {
-    MI_CpuFill8(arg0, 0, 0x24);
+void CTRDGi_InitTaskInfo(s32 taskInfo) {
+    MI_CpuFill8(taskInfo, 0, 0x24);
 }

@@ -1,13 +1,13 @@
 #include "m2c.h"
 
-M2C_UNK DC_FlushRange(M2C_UNK, s32);
+s32 DC_FlushRange(s32, s32);
 
-M2C_UNK DC_WaitWriteBufferEmpty();
+s32 DC_WaitWriteBufferEmpty();
 
-M2C_UNK MBi_SendMP(M2C_UNK, s32, M2C_UNK);
+s32 MBi_SendMP(s32, s32, s32);
 
-void MBi_BlockHeaderEnd(s32 arg0, M2C_UNK arg1, M2C_UNK arg2) {
-    DC_FlushRange(arg2, (arg0 + 0x1F) & ~0x1F);
+void MBi_BlockHeaderEnd(s32 header, s32 body, s32 sendSize) {
+    DC_FlushRange(sendSize, (header + 0x1F) & ~0x1F);
     DC_WaitWriteBufferEmpty();
-    MBi_SendMP(arg2, arg0, arg1);
+    MBi_SendMP(sendSize, header, body);
 }

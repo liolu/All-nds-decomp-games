@@ -1,15 +1,15 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-s32 WifiSetupApp_GetKind();                          /* extern */
-M2C_UNK WifiSetupApp_SetTransition(M2C_UNK, M2C_UNK);      /* extern */
-M2C_UNK WifiSetupApp_SetStateFunc(M2C_UNK *);             /* extern */
-s32 WifiSetupFade_IsBusy(M2C_UNK);                   /* extern */
-extern M2C_UNK WifiSetupTopMenu_Init;
-extern M2C_UNK WifiSetupConnectionList_Init;
+s32 WifiSetupApp_GetKind();
+s32 WifiSetupApp_SetTransition(s32, s32);
+s32 WifiSetupApp_SetStateFunc(s32 *);
+s32 WifiSetupFade_IsBusy(s32);
+extern s32 WifiSetupTopMenu_Init;
+extern s32 WifiSetupConnectionList_Init;
 
 void WifiSetupScreens_WaitFadeIn(void) {
-    s32 temp_r0;
+    s32 appKind;
 
     if (WifiSetupFade_IsBusy(1) != 0) {
         return;
@@ -17,8 +17,8 @@ void WifiSetupScreens_WaitFadeIn(void) {
     if (WifiSetupFade_IsBusy(0) != 0) {
         return;
     }
-    temp_r0 = WifiSetupApp_GetKind();
-    switch (temp_r0) {                              /* irregular */
+    appKind = WifiSetupApp_GetKind();
+    switch (appKind) {                              /* irregular */
         case 0:
             WifiSetupApp_SetTransition(0, 1);
             WifiSetupApp_SetStateFunc(&WifiSetupTopMenu_Init);

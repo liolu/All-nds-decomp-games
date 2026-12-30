@@ -1,17 +1,17 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-M2C_UNK OS_Terminate();                            /* extern */
-M2C_UNK ScanParentLifeDec();                      /* extern */
-s32 WH_StartScan(M2C_UNK *, s32 *, M2C_UNK); /* extern */
-s32 WH_GetSystemState();                          /* extern */
-extern M2C_UNK ScanParentCallback;
+s32 OS_Terminate();
+s32 ScanParentLifeDec();
+s32 WH_StartScan(s32 *, s32 *, s32);
+s32 WH_GetSystemState();
+extern s32 ScanParentCallback;
 
 void ScanParentBeacon(void) {
-    s32 sp0;
+    s32 macAddress;
 
-    sp0 = 0xFFFFFF;
-    if ((WH_GetSystemState() == 1) && (WH_StartScan(&ScanParentCallback, &sp0, 0) == 0)) {
+    macAddress = 0xFFFFFF;
+    if ((WH_GetSystemState() == 1) && (WH_StartScan(&ScanParentCallback, &macAddress, 0) == 0)) {
         OS_Terminate();
     }
     ScanParentLifeDec();

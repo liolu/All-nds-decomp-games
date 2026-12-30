@@ -1,18 +1,17 @@
+#include "game_state.h"
 #include "m2c.h"
 
-extern void *data_0203673c;
-
-s32 Kuni_AddUnitToRoster(void *arg0, u16 arg1) {
+s32 Kuni_AddUnitToRoster(void *nation, u16 unitIndex) {
     s32 i;
 
-    if (((u32) M2C_FIELD(M2C_FIELD(data_0203673c, s32 *, 0x24) + (arg1 * 0x34), s32 *, 0) >> 0x1F) != 0) {
-        M2C_FIELD((u8 *) arg0 + 0x200, u16 *, 0xAE) = arg1;
+    if (((u32) M2C_FIELD(((s32) gGameData->units) + (unitIndex * 0x34), s32 *, 0) >> 0x1F) != 0) {
+        M2C_FIELD((u8 *) nation + 0x200, u16 *, 0xAE) = unitIndex;
         return 0x25;
     }
     i = 0;
     do {
-        if (((u16 *) ((u8 *) arg0 + 0x200))[i + 0x32] == 0xFFFF) {
-            ((u16 *) ((u8 *) arg0 + 0x200))[i + 0x32] = arg1;
+        if (((u16 *) ((u8 *) nation + 0x200))[i + 0x32] == 0xFFFF) {
+            ((u16 *) ((u8 *) nation + 0x200))[i + 0x32] = unitIndex;
             return i;
         }
         i += 1;

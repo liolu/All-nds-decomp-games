@@ -1,10 +1,8 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
-
-extern void *data_ov123_020dcdb4;
+#include "ov123_state.h"
 
 void DWCi_EndUpdateServers(void) {
-    M2C_FIELD(data_ov123_020dcdb4, M2C_UNK(**)(M2C_UNK, u8, s32), 0x2C)(0, M2C_FIELD(data_ov123_020dcdb4, u8 *, 0x1D),
-                                                                        M2C_FIELD(data_ov123_020dcdb4, s32 *, 0x30));
-    M2C_FIELD(data_ov123_020dcdb4, s32 *, 0) = 2;
+    M2C_FIELD(stpFriendCnt, s32(**)(s32, u8, s32), 0x2C)(0, stpFriendCnt->changed, stpFriendCnt->unk_30);
+    stpFriendCnt->state = 2;
 }

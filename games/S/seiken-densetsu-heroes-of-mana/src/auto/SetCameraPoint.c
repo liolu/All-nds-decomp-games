@@ -1,21 +1,8 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-typedef struct Cam {
-    u8 pad0[0x14];
-    u32 fl;
-    u8 pad1[0x1b4 - 0x18];
-    s32 t[3];
-    u8 pad2[0x1e0 - 0x1c0];
-    u32 ang;
-    s32 pitch;
-    s32 dist;
-    u8 pad3[0x2f8 - 0x1ec];
-    s32 p[3];
-} Cam;
-
-extern Cam *data_ov000_0204d468;
-extern u8 data_02032b88[];
+extern u8 FX_SinCosTable_[];
 extern s32 FX_Atan2Idx(s32, s32);
 extern s32 FX_Sqrt(s32);
 extern void MTX_MultVec33(void *, void *, void *);
@@ -23,44 +10,44 @@ extern void MTX_RotX33_(void *, s32, s32);
 extern void MTX_RotY33_(void *, s32, s32);
 
 void SetCameraPoint(void) {
-    s32 v[3];
-    s32 m[9];
-    s32 o[3];
-    Cam *c = data_ov000_0204d468;
-    if ((c->fl << 18) >> 31) {
+    s32 offset[3];
+    s32 mtx[9];
+    s32 rotated[3];
+    BattleState *battle = gBattle;
+    if (battle->cameraLocked) {
         s32 dx;
-        s32 t;
+        s32 pitch;
         s32 dy;
         s32 dz;
-        s32 a;
-        s32 z2;
-        s32 x2;
+        s32 yaw;
+        s32 zSq;
+        s32 xSq;
         s32 r;
-        dx                         = c->p[0] - c->t[0];
-        dz                         = c->p[2] - c->t[2];
-        dy                         = c->p[1] - c->t[1];
-        a                          = FX_Atan2Idx(dx, -dz) * 0x4b0;
-        z2                         = dz * (dz >> 12);
-        x2                         = dx * (dx >> 12);
-        data_ov000_0204d468->ang   = (u32) a >> 16;
-        t                          = FX_Atan2Idx(FX_Sqrt(x2 + z2), dy) * 0x4b0;
-        data_ov000_0204d468->pitch = t / 0x10000;
-        data_ov000_0204d468->dist  = (FX_Sqrt(z2 + (dy * (dy >> 12) + x2)) * 1000) / 540672;
+        dx                      = battle->cameraPosX_arr_[0] - battle->cameraTargetX_arr[0];
+        dz                      = battle->cameraPosX_arr_[2] - battle->cameraTargetX_arr[2];
+        dy                      = battle->cameraPosX_arr_[1] - battle->cameraTargetX_arr[1];
+        yaw                     = FX_Atan2Idx(dx, -dz) * 0x4b0;
+        zSq                     = dz * (dz >> 12);
+        xSq                     = dx * (dx >> 12);
+        gBattle->cameraYaw      = (u32) yaw >> 16;
+        pitch                   = FX_Atan2Idx(FX_Sqrt(xSq + zSq), dy) * 0x4b0;
+        gBattle->cameraPitch    = pitch / 0x10000;
+        gBattle->cameraDistance = (FX_Sqrt(zSq + (dy * (dy >> 12) + xSq)) * 1000) / 540672;
     } else {
-        s32 q = -c->pitch;
-        s32 i;
-        i = ((u16) ((q << 16) / 1200) >> 4) * 2;
-        MTX_RotX33_(m, *(s16 *) (data_02032b88 + i * 2), *(s16 *) (data_02032b88 + (i + 1) * 2));
-        v[0] = 0;
-        v[1] = (data_ov000_0204d468->dist * 0x84000) / 1000;
-        v[2] = 0;
-        MTX_MultVec33(v, m, o);
-        q = -data_ov000_0204d468->ang;
-        i = ((u16) ((q << 16) / 1200) >> 4) * 2;
-        MTX_RotY33_(m, *(s16 *) (data_02032b88 + i * 2), *(s16 *) (data_02032b88 + (i + 1) * 2));
-        MTX_MultVec33(o, m, data_ov000_0204d468->p);
-        data_ov000_0204d468->p[0] += data_ov000_0204d468->t[0];
-        data_ov000_0204d468->p[1] += data_ov000_0204d468->t[1];
-        data_ov000_0204d468->p[2] += data_ov000_0204d468->t[2];
+        s32 angle = -battle->cameraPitch;
+        s32 index;
+        index = ((u16) ((angle << 16) / 1200) >> 4) * 2;
+        MTX_RotX33_(mtx, *(s16 *) (FX_SinCosTable_ + index * 2), *(s16 *) (FX_SinCosTable_ + (index + 1) * 2));
+        offset[0] = 0;
+        offset[1] = (gBattle->cameraDistance * 0x84000) / 1000;
+        offset[2] = 0;
+        MTX_MultVec33(offset, mtx, rotated);
+        angle = -(u32) gBattle->cameraYaw;
+        index = ((u16) ((angle << 16) / 1200) >> 4) * 2;
+        MTX_RotY33_(mtx, *(s16 *) (FX_SinCosTable_ + index * 2), *(s16 *) (FX_SinCosTable_ + (index + 1) * 2));
+        MTX_MultVec33(rotated, mtx, gBattle->cameraPosX_arr_);
+        gBattle->cameraPosX_arr_[0] += gBattle->cameraTargetX_arr[0];
+        gBattle->cameraPosX_arr_[1] += gBattle->cameraTargetX_arr[1];
+        gBattle->cameraPosX_arr_[2] += gBattle->cameraTargetX_arr[2];
     }
 }

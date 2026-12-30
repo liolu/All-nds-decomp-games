@@ -11,6 +11,6 @@ extern u8 ObjData_GetAnim[];
 extern u8 ObjData_GetChrCount[];
 extern u8 ObjData_GetChrData[];
 
-u32 data_ov004_020ca7b0[9] = {(u32) &ObjData_Destruct,      (u32) &ObjData_DeleteDtor,  (u32) &ObjData_Load,
-                              (u32) &ObjData_GetShapeCount, (u32) &ObjData_GetShape,    (u32) &ObjData_GetAnimCount,
-                              (u32) &ObjData_GetAnim,       (u32) &ObjData_GetChrCount, (u32) &ObjData_GetChrData};
+u32 gObjDataVtable[9] = {(u32) &ObjData_Destruct,      (u32) &ObjData_DeleteDtor,  (u32) &ObjData_Load,
+                         (u32) &ObjData_GetShapeCount, (u32) &ObjData_GetShape,    (u32) &ObjData_GetAnimCount,
+                         (u32) &ObjData_GetAnim,       (u32) &ObjData_GetChrCount, (u32) &ObjData_GetChrData};

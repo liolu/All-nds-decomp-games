@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK DGT_Hash1GetDigest_R();                            /* extern */
+s32 DGT_Hash1GetDigest_R();
 
 void MD5Final(void) {
     DGT_Hash1GetDigest_R();

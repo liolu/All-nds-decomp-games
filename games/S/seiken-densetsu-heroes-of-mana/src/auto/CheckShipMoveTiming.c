@@ -1,34 +1,15 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-typedef struct AA {
-    u32 w0;
-    u32 w1;
-    u32 p0 : 23;
-    u32 team : 4;
-    u32 p1 : 2;
-    u32 on : 1;
-    u32 p2 : 2;
-} AA;
-typedef struct B {
-    u32 p0 : 24;
-    u32 cnt : 2;
-    u32 p1 : 6;
-} B;
-typedef struct G {
-    u8 pad[0x28];
-    u8 *tbl;
-} G;
-extern G *data_02038538;
-
-s32 CheckShipMoveTiming(AA *arg0) {
-    s32 r = 1;
-    if (arg0->on) {
-        B *b = (B *) (data_02038538->tbl + arg0->team * 0x2D0);
-        if (b->cnt != 0) {
-            b->cnt = b->cnt - 1;
-            r      = 0;
+s32 CheckShipMoveTiming(Unit *ship) {
+    s32 canMove = 1;
+    if (ship->isShip) {
+        Nation *nation = (Nation *) (((u8 *) gGameData->nations) + ship->nation * 0x2D0);
+        if (nation->shipDoorState != 0) {
+            nation->shipDoorState -= 1;
+            canMove = 0;
         }
     }
-    return r;
+    return canMove;
 }

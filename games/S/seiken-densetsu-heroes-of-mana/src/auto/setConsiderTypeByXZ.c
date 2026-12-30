@@ -1,35 +1,26 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
 s8 searchSamePosObj(void *, s8, s8);
 void SetOrderUnit(void *);
-extern s8 data_ov003_020acbf0[];
-extern s8 data_ov003_020acbf1[];
+void setConsiderTypeByXZ(Unit *unit, s8 x, s8 z) {
+    s8 target;
 
-typedef struct {
-    u32 lo : 24;
-    u32 a : 1;
-    u32 b : 1;
-    u32 hi : 6;
-} FLAGS;
-
-void setConsiderTypeByXZ(void *arg0, s8 arg1, s8 arg2) {
-    s8 ret;
-
-    if (!((FLAGS *) arg0)->a && !((FLAGS *) arg0)->b) {
-        ret = searchSamePosObj(arg0, arg1, arg2);
+    if (!unit->ignoreCollision && !unit->forcedMove) {
+        target = searchSamePosObj(unit, x, z);
     } else {
-        ret = -1;
+        target = -1;
     }
-    if (ret == -1) {
-        M2C_FIELD(arg0, s8 *, 0xCC) = 1;
-        M2C_FIELD(arg0, s8 *, 0xCE) = arg1;
-        M2C_FIELD(arg0, s8 *, 0xCF) = arg2;
+    if (target == -1) {
+        unit->considerType_s8 = 1;
+        unit->considerX_s8    = x;
+        unit->considerY       = z;
     } else {
-        M2C_FIELD(arg0, s8 *, 0xCC) = 2;
-        M2C_FIELD(arg0, s8 *, 0xCD) = ret;
-        M2C_FIELD(arg0, s8 *, 0xCE) = data_ov003_020acbf0[ret * 0x110];
-        M2C_FIELD(arg0, s8 *, 0xCF) = data_ov003_020acbf1[ret * 0x110];
+        unit->considerType_s8 = 2;
+        unit->considerTarget  = target;
+        unit->considerX_s8    = gUnitTileX[target].tile;
+        unit->considerY       = gUnitTileZ[target].tile;
     }
-    SetOrderUnit(arg0);
+    SetOrderUnit(unit);
 }

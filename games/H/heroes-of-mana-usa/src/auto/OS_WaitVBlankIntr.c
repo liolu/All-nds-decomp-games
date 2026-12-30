@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-M2C_UNK OS_WaitIrq(M2C_UNK, M2C_UNK);               /* extern */
-M2C_UNK WaitByLoop(M2C_UNK);                        /* extern */
+s32 OS_WaitIrq(s32, s32);
+s32 WaitByLoop(s32);
 
 void OS_WaitVBlankIntr(void) {
     WaitByLoop(1);

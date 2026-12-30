@@ -1,38 +1,38 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-M2C_UNK Sys_LoadOverlayByIndex(M2C_UNK);                     /* extern */
-M2C_UNK Sound_SetStereoDefault();                            /* extern */
-M2C_UNK InitAnaGlobalWork();                      /* extern */
-M2C_UNK ReleaseAllColorRoll();                      /* extern */
-M2C_UNK ReleaseStock_VSMotoData();                      /* extern */
-M2C_UNK ReleaseSeireiKazu_ShisetuLevTable();                      /* extern */
-M2C_UNK ReleaseNowGameData();                      /* extern */
-extern void *data_ov000_02051548;
+s32 Sys_LoadOverlayByIndex(s32);
+s32 Sound_SetStereoDefault();
+s32 InitAnaGlobalWork();
+s32 ReleaseAllColorRoll();
+s32 ReleaseStock_VSMotoData();
+s32 ReleaseSeireiKazu_ShisetuLevTable();
+s32 ReleaseNowGameData();
 
 void AnaGameLoadAndWorkInit(void) {
     Sys_LoadOverlayByIndex(3);
     InitAnaGlobalWork();
-    M2C_FIELD(data_ov000_02051548, s32 *, 4) = (s32) (M2C_FIELD(data_ov000_02051548, s32 *, 4) | 4);
+    gBattle->workLoaded = 1;
     Sys_LoadOverlayByIndex(0x12);
-    M2C_FIELD(data_ov000_02051548, s32 *, 4) = (s32) (M2C_FIELD(data_ov000_02051548, s32 *, 4) | 2);
+    gBattle->bits_4 |= 2;
     Sound_SetStereoDefault();
     ReleaseAllColorRoll();
     ReleaseSeireiKazu_ShisetuLevTable();
-    M2C_FIELD(data_ov000_02051548, s32 *, 0x14) = (s32) (M2C_FIELD(data_ov000_02051548, s32 *, 0x14) & ~0xF00);
-    M2C_FIELD(data_ov000_02051548, s32 *, 4)    = (s32) (M2C_FIELD(data_ov000_02051548, s32 *, 4) & ~0x20000);
-    M2C_FIELD(data_ov000_02051548, s32 *, 0x10) = (s32) (M2C_FIELD(data_ov000_02051548, s32 *, 0x10) & ~0x3C);
-    M2C_FIELD(data_ov000_02051548, s32 *, 0x10) = (s32) (M2C_FIELD(data_ov000_02051548, s32 *, 0x10) & ~1);
-    M2C_FIELD(data_ov000_02051548, s32 *, 0x10) = (s32) (M2C_FIELD(data_ov000_02051548, s32 *, 0x10) & ~0x10000000);
-    M2C_FIELD(data_ov000_02051548, s16 *, 0x38) = -1;
-    M2C_FIELD(data_ov000_02051548, s32 *, 0xC8) = (s32) (M2C_FIELD(data_ov000_02051548, s32 *, 0xC8) & ~1);
-    M2C_FIELD(data_ov000_02051548, s16 *, 0x3A) = -1;
-    M2C_FIELD(data_ov000_02051548, s16 *, 0x3C) = 0;
-    M2C_FIELD(data_ov000_02051548, s16 *, 0xC0) = 0;
-    M2C_FIELD(data_ov000_02051548, s16 *, 0xC4) = 0;
-    M2C_FIELD(data_ov000_02051548, s16 *, 0xC2) = 0;
-    M2C_FIELD(data_ov000_02051548, s32 *, 0xD0) = (s32) ((M2C_FIELD(data_ov000_02051548, s32 *, 0xD0) & ~0x1E000) | 0xA000);
-    M2C_FIELD(data_ov000_02051548, s32 *, 0xFC) = 0;
+    gBattle->myNation         = 0;
+    gBattle->godBeastCalling  = 0;
+    gBattle->vsPhase          = 0;
+    gBattle->linkError        = 0;
+    gBattle->isChild          = 0;
+    gBattle->scenarioNo       = -1;
+    gBattle->scriptEnded      = 0;
+    gBattle->nextScenarioNo   = -1;
+    gBattle->eventTimer       = 0;
+    gBattle->deathCheckNo     = 0;
+    gBattle->deathCount       = 0;
+    gBattle->deathCharNo      = 0;
+    gBattle->mode_D0_13       = 5;
+    gBattle->godBeastCallback = 0;
     ReleaseNowGameData();
     ReleaseStock_VSMotoData();
 }

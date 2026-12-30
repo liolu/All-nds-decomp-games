@@ -47,7 +47,7 @@ extern void MBi_SendFixedBeacon(u16 a, u32 b, u32 c);
 #pragma opt_common_subs off
 void MBi_SendFixedBeacon(u16 a, u32 b, u32 c) {
     u32 end = (u32) sUnlockFunc.gameInfo + 0x358;
-    u32 len = (u32) sUnlockFunc.src + 0x62;
+    u32 len = sUnlockFunc.src + 0x62;
     if (len <= end) {
         sUnlockFunc.len = 0x62;
     } else {

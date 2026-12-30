@@ -1,4 +1,5 @@
 /* compiler: 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto */
+#include "hwregs.h"
 #include "m2c.h"
 typedef struct {
     s32 m[16];
@@ -8,8 +9,8 @@ s32 FX_GetDivResult(void);
 s64 FX_GetDivResultFx64c(void);
 
 static inline void FX_DivAsync(s32 numer, s32 denom) {
-    *(s64 *) 0x4000290 = (s64) numer << 32;
-    *(u64 *) 0x4000298 = (u32) denom;
+    *(s64 *) REG_DIV_NUMER_ADDR = (s64) numer << 32;
+    *(u64 *) REG_DIV_DENOM_ADDR = (u32) denom;
 }
 
 void G3i_PerspectiveW_(s32 fovySin, s32 fovyCos, s32 aspect, s32 n, s32 f, s32 scaleW, s32 draw, MtxFx44 *mtx) {
@@ -23,8 +24,8 @@ void G3i_PerspectiveW_(s32 fovySin, s32 fovyCos, s32 aspect, s32 n, s32 f, s32 s
     }
     FX_DivAsync(one_tan, aspect);
     if (draw) {
-        *(volatile u32 *) 0x4000440 = 0;
-        p                           = (volatile u32 *) 0x4000458;
+        *(volatile u32 *) REG_MTX_MODE_ADDR = 0;
+        p                                   = (volatile u32 *) REG_MTX_LOAD_4x4_ADDR;
     }
     if (mtx) {
         mtx->m[1]  = 0;
@@ -63,8 +64,8 @@ void G3i_PerspectiveW_(s32 fovySin, s32 fovyCos, s32 aspect, s32 n, s32 f, s32 s
         t2 = (t2 * scaleW) / 0x1000;
     }
     {
-        s32 a = (s32) ((t2 * (f + n) + 0x80000000LL) >> 32);
-        s32 b = (s32) ((t2 * (s32) (((s64) (n << 1) * f + 0x800) >> 12) + 0x80000000LL) >> 32);
+        s32 a = (t2 * (f + n) + 0x80000000LL) >> 32;
+        s32 b = (t2 * (s32) (((s64) (n << 1) * f + 0x800) >> 12) + 0x80000000LL) >> 32;
         if (draw) {
             *p = a;
             *p = -scaleW;

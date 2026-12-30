@@ -9,9 +9,9 @@ typedef enum MbSegmentType {
     MB_SEG_ARM7STATIC,
     MB_SEG_ROMHEADER
 } MbSegmentType;
-extern const MbSegmentType MBi_defaultLoadSegList[(3)];
+extern const MbSegmentType MBi_defaultLoadSegList[3];
 extern BOOL MBi_IsAbleToRecv(u8 segment_no, u32 address, u32 size);
-extern const MbSegmentType MBi_defaultLoadSegList[(3)];
+extern const MbSegmentType MBi_defaultLoadSegList[3];
 extern BOOL IsAbleToLoad(u8 segment_no, u32 address, u32 size);
 BOOL MBi_IsAbleToRecv(u8 segment_no, u32 address, u32 size);
 BOOL IsAbleToLoad(u8 segment_no, u32 address, u32 size) {
@@ -26,7 +26,7 @@ BOOL IsAbleToLoad(u8 segment_no, u32 address, u32 size) {
         case MB_SEG_ARM9STATIC:
             return MBi_IsAbleToRecv(segment_no, address, size);
         case MB_SEG_ARM7STATIC:
-            if (address >= (0x02000000) && address < (0x02000000 + 0x003fe800)) {
+            if (address >= 0x02000000 && address < (0x02000000 + 0x003fe800)) {
                 u32 end_adr = address + size;
 
                 if ((0x02000000 + 0x00300000) > address && (0x02000000 + 0x00300000) < end_adr) {

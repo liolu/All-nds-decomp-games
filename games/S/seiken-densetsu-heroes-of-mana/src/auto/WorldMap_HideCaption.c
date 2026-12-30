@@ -1,21 +1,22 @@
 #include "m2c.h"
+#include "ov111_state.h"
 
-s32 G2_GetBG2ScrPtr();                              /* extern */
-M2C_UNK MIi_CpuClearFast(M2C_UNK, s32, M2C_UNK);    /* extern */
-s32 G2S_GetBG1ScrPtr();                                /* extern */
-extern M2C_UNK data_ov111_020e73d4;
-extern void *data_ov111_020eccd8;
+s32 G2_GetBG2ScrPtr();
+s32 MIi_CpuClearFast(s32, s32, s32);
+s32 G2S_GetBG1ScrPtr();
+extern M2C_UNK sWorldMapCaptions;
+extern WorldMapScriptActor *sWorldMapScript;
 
-void WorldMap_HideCaption(s32 arg0) {
-    s32 temp_r3;
+void WorldMap_HideCaption(s32 screenNo) {
+    s32 offset;
 
-    if (arg0 == 0) {
+    if (screenNo == 0) {
         MIi_CpuClearFast(0, G2_GetBG2ScrPtr(), 0x800);
     } else {
         MIi_CpuClearFast(0, G2S_GetBG1ScrPtr(), 0x800);
     }
-    temp_r3                                          = arg0 * 0x90;
-    *(s32 *) ((u8 *) &data_ov111_020e73d4 + temp_r3) = *(s32 *) ((u8 *) &data_ov111_020e73d4 + temp_r3) & ~0x800;
-    M2C_FIELD(data_ov111_020eccd8, u16 *, 0x50C)     = (u16) (M2C_FIELD(data_ov111_020eccd8, u16 *, 0x50C) + 2);
-    M2C_FIELD(data_ov111_020eccd8, u16 *, 0x50E)     = (u16) ((M2C_FIELD(data_ov111_020eccd8, u16 *, 0x50E) & ~1) | 1);
+    offset = screenNo * 0x90;
+    *(s32 *) ((u8 *) &sWorldMapCaptions + offset) &= ~0x800;
+    sWorldMapScript->posSigned  = (u16) (sWorldMapScript->posSigned + 2);
+    sWorldMapScript->stateFlags = (u16) ((sWorldMapScript->stateFlags & ~1) | 1);
 }

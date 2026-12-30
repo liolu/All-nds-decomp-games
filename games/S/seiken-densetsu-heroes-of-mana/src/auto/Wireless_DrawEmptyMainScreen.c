@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-M2C_UNK Wireless_CopyMainOam(M2C_UNK, M2C_UNK);      /* extern */
-M2C_UNK Wireless_ClearOamBuffer();                      /* extern */
+s32 Wireless_CopyMainOam(s32, s32);
+s32 Wireless_ClearOamBuffer();
 
 void Wireless_DrawEmptyMainScreen(void) {
     Wireless_ClearOamBuffer();

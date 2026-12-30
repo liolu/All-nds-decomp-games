@@ -1,19 +1,19 @@
 #include "m2c.h"
 
-typedef struct {
-    s32 a;
-    u16 b;
-} Ent8;
-typedef struct {
-    u8 pad[0x510];
-    Ent8 ent[1][8];
-} Blk;
-extern Blk data_ov115_020e9140;
+typedef struct OamSlot {
+    s32 attr01;
+    u16 attr2;
+} OamSlot;
+typedef struct OptionRowSpriteView {
+    u8 unk_0[0x510];
+    OamSlot rows[1][8];
+} OptionRowSpriteView;
+extern OptionRowSpriteView sOptionWork;
 
-void Option_HideEventRowSprites(s32 arg0) {
+void Option_HideEventRowSprites(s32 row) {
     s32 i;
     for (i = 0; i < 8; i++) {
-        data_ov115_020e9140.ent[arg0][i].a = 0x200;
-        data_ov115_020e9140.ent[arg0][i].b = 0;
+        sOptionWork.rows[row][i].attr01 = 0x200;
+        sOptionWork.rows[row][i].attr2  = 0;
     }
 }

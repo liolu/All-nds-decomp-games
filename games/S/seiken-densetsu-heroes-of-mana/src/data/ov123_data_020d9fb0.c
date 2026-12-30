@@ -3,4 +3,4 @@
 
 extern u8 data_ov123_020d9fc0[];
 
-u32 data_ov123_020d9fb0[1] = {(u32) &data_ov123_020d9fc0};
+u32 sSslRootCaList[1] = {(u32) &data_ov123_020d9fc0};

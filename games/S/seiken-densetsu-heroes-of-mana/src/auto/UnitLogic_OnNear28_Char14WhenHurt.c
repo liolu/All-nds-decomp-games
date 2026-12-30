@@ -1,32 +1,30 @@
+#include "game_state.h"
 #include "m2c.h"
 
-s32 _s32_div_f(s32, u16);                        /* extern */
-s32 GetAooNoFromCharNo(M2C_UNK);                   /* extern */
-M2C_UNK changeOcc(M2C_UNK, void *, s32, M2C_UNK); /* extern */
-s32 distanceForBattle(s32, void *);               /* extern */
+s32 GetAooNoFromCharNo(s32);
+s32 changeOcc(s32, Unit *, s32, s32);
+s32 distanceForBattle(s32, Unit *);
 
-s32 UnitLogic_OnNear28_Char14WhenHurt(void *arg0, s32 arg1) {
-    s32 temp_r0;
-    s32 var_r4;
-    void *temp_r3;
+s32 UnitLogic_OnNear28_Char14WhenHurt(Unit *aoo, s32 enemyNo) {
+    s32 charNo;
+    s32 targetNo;
+    UnitStatus *status;
 
-    temp_r3 = M2C_FIELD(arg0, void **, 0xE8);
-    var_r4  = arg1;
-    if (_s32_div_f(M2C_FIELD(temp_r3, u16 *, 0x10) * 0x64, M2C_FIELD(temp_r3, u16 *, 0x12)) < 0x50) {
-        temp_r0 = GetAooNoFromCharNo(0xE);
-        var_r4  = temp_r0;
-        if (var_r4 == -1) {
+    status   = aoo->status;
+    targetNo = enemyNo;
+    if (status->hp * 100 / status->maxHp < 0x50) {
+        charNo   = GetAooNoFromCharNo(0xE);
+        targetNo = charNo;
+        if (targetNo == -1) {
             return 0;
         }
-        if (distanceForBattle(temp_r0, arg0) == 0) {
+        if (distanceForBattle(charNo, aoo) == 0) {
             return 0;
         }
-        goto block_5;
     }
-block_5:
-    if (distanceForBattle(var_r4, arg0) != 1) {
+    if (distanceForBattle(targetNo, aoo) != 1) {
         return 0;
     }
-    changeOcc(3, arg0, var_r4, 0);
+    changeOcc(3, aoo, targetNo, 0);
     return 1;
 }

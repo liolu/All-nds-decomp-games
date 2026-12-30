@@ -4,7 +4,7 @@
 typedef struct Buf {
     s32 w[16];
 } Buf;
-extern void *data_ov123_020e12f0;
+extern void *sNegotiateList;
 void *ArrayNew(s32, s32, void *);
 void ArrayAppend(void *, Buf *);
 s32 ArrayLength(void *);
@@ -13,9 +13,9 @@ void NNNegotiatorFree(void);
 
 void AddNegotiator(void) {
     Buf b = {0};
-    if (data_ov123_020e12f0 == 0) {
-        data_ov123_020e12f0 = ArrayNew(0x40, 4, NNNegotiatorFree);
+    if (sNegotiateList == 0) {
+        sNegotiateList = ArrayNew(0x40, 4, NNNegotiatorFree);
     }
-    ArrayAppend(data_ov123_020e12f0, &b);
-    ArrayNth(data_ov123_020e12f0, ArrayLength(data_ov123_020e12f0) - 1);
+    ArrayAppend(sNegotiateList, &b);
+    ArrayNth(sNegotiateList, ArrayLength(sNegotiateList) - 1);
 }

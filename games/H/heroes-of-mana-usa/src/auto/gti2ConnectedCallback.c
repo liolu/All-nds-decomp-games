@@ -23,31 +23,31 @@ typedef struct Obj {
     void (*f28)(void *, s32, s32, s32);
 } Obj;
 
-s32 gti2ConnectedCallback(Obj *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    Sub *s;
+s32 gti2ConnectedCallback(Obj *connection, s32 result, s32 message, s32 length) {
+    Sub *socket;
 
-    if (arg0 == NULL) {
+    if (connection == NULL) {
         __msl_assertion_failed(data_ov123_020db4e8, data_ov123_020db4d8, 0, 0x69);
     }
-    if (arg0 == NULL) {
+    if (connection == NULL) {
         return 1;
     }
-    arg0->f18 = arg1;
-    if (arg0->f28 == NULL) {
+    connection->f18 = result;
+    if (connection->f28 == NULL) {
         return 1;
     }
-    if (arg3 == 0 || arg2 == 0) {
-        arg2 = 0;
-        arg3 = 0;
+    if (length == 0 || message == 0) {
+        message = 0;
+        length  = 0;
     }
-    arg0->f24 += 1;
-    arg0->sub->f1c += 1;
-    arg0->f28(arg0, arg1, arg2, arg3);
-    arg0->f24 -= 1;
-    s = arg0->sub;
-    s->f1c -= 1;
-    if (arg0->sub->f14 != 0 && arg0->sub->f1c == 0) {
-        gti2CloseSocket(arg0->sub);
+    connection->f24 += 1;
+    connection->sub->f1c += 1;
+    connection->f28(connection, result, message, length);
+    connection->f24 -= 1;
+    socket = connection->sub;
+    socket->f1c -= 1;
+    if (connection->sub->f14 != 0 && connection->sub->f1c == 0) {
+        gti2CloseSocket(connection->sub);
         return 0;
     }
     return 1;

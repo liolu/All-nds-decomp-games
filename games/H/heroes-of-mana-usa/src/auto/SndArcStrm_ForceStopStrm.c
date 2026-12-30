@@ -1,28 +1,40 @@
 /* compiler: 1.2/sp3  */
 #include "m2c.h"
 
-M2C_UNK OS_LockMutex();                    /* extern */
-M2C_UNK NNS_SndStrmStop();                      /* extern */
-M2C_UNK SndArcStrm_ShutdownPlayer();                      /* extern */
-M2C_UNK OS_UnlockMutex();                   /* extern */
-extern s32 data_02037708;
+typedef struct StrmPlayer {
+    u8 pad_0[0x110];
+    s32 flags;
+    u8 pad_114[0x58];
+    void (*cancelFunc)(struct StrmPlayer *);
+} StrmPlayer;
+
+typedef struct StrmThreadWork {
+    u8 pad_0[0x4C8];
+    u8 mutex[0x18];
+} StrmThreadWork;
+
+s32 OS_LockMutex();
+s32 NNS_SndStrmStop();
+s32 SndArcStrm_ShutdownPlayer();
+s32 OS_UnlockMutex();
+extern StrmThreadWork *sArcStrmThreadActive;
 extern M2C_UNK data_02037f88;
 
-void SndArcStrm_ForceStopStrm(void *arg0) {
+void SndArcStrm_ForceStopStrm(StrmPlayer *player) {
     OS_LockMutex(&data_02037f88);
-    if (data_02037708 != 0) {
-        OS_LockMutex(data_02037708 + 0x4C8);
+    if (sArcStrmThreadActive != NULL) {
+        OS_LockMutex(sArcStrmThreadActive->mutex);
     }
-    if (((s32) (M2C_FIELD(arg0, s32 *, 0x110) << 0x1E) >> 0x1F) != 0) {
-        NNS_SndStrmStop(arg0);
+    if (GET_SBITS(player->flags, 1, 1) != 0) {
+        NNS_SndStrmStop(player);
     }
-    if (((s32) (M2C_FIELD(arg0, s32 *, 0x110) << 0x1F) >> 0x1F) != 0) {
-        M2C_FIELD(arg0, M2C_UNK(**)(void *), 0x16C)(arg0);
+    if (GET_SBITS(player->flags, 0, 1) != 0) {
+        player->cancelFunc(player);
     }
-    SndArcStrm_ShutdownPlayer(arg0);
+    SndArcStrm_ShutdownPlayer(player);
     OS_UnlockMutex(&data_02037f88);
-    if (data_02037708 == 0) {
+    if (sArcStrmThreadActive == NULL) {
         return;
     }
-    OS_UnlockMutex(data_02037708 + 0x4C8);
+    OS_UnlockMutex(sArcStrmThreadActive->mutex);
 }

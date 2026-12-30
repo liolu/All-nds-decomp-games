@@ -20,7 +20,7 @@ typedef struct Ent {
     u8 p3[7];
 } Ent;
 
-extern u8 data_ov123_020dfc4c[];
+extern u8 sTaskLists[];
 s32 WifiSetupPool_Pop(s32 v);
 void WifiSetupTask_FreeNow(s32 idx, u8 *p);
 
@@ -30,7 +30,7 @@ void DWCi_TSKlDo(s32 idx) {
     s32 i;
     s32 r;
 
-    e = *(Ent **) data_ov123_020dfc4c + idx;
+    e = *(Ent **) sTaskLists + idx;
     if (e->flag == 0) {
         return;
     }
@@ -39,17 +39,17 @@ void DWCi_TSKlDo(s32 idx) {
         do {
             n->fn(n, n->arg);
             n = n->next;
-        } while ((u8 *) n != (u8 *) (*(Ent **) data_ov123_020dfc4c + idx) + 0x20);
+        } while ((u8 *) n != (u8 *) (*(Ent **) sTaskLists + idx) + 0x20);
     }
     i = 0;
-    if ((*(Ent **) data_ov123_020dfc4c + idx)->count > 0) {
+    if ((*(Ent **) sTaskLists + idx)->count > 0) {
         do {
-            r = WifiSetupPool_Pop((*(Ent **) data_ov123_020dfc4c + idx)->f4);
+            r = WifiSetupPool_Pop((*(Ent **) sTaskLists + idx)->f4);
             if (r == 0) {
                 return;
             }
             WifiSetupTask_FreeNow(idx, (u8 *) r);
             i++;
-        } while (i < (*(Ent **) data_ov123_020dfc4c + idx)->count);
+        } while (i < (*(Ent **) sTaskLists + idx)->count);
     }
 }

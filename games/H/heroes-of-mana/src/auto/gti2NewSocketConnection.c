@@ -1,48 +1,48 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK ArrayFree();                      /* extern */
-s32 ArrayNew(M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK TableEnter(s32, void **);          /* extern */
-s32 current_time();                          /* extern */
-s32 gti2AllocateBuffer(void *, s32);               /* extern */
-void *gti2CreateConnectionObject();                        /* extern */
-s32 gti2SocketFindConnection(void *, s32, s16);          /* extern */
-M2C_UNK DWCi_GsFree(void *);                /* extern */
-M2C_UNK memset(void *, M2C_UNK, M2C_UNK);           /* extern */
+s32 ArrayFree();
+s32 ArrayNew(s32, s32, s32);
+s32 TableEnter(s32, void **);
+s32 current_time();
+s32 gti2AllocateBuffer(void *, s32);
+void *gti2CreateConnectionObject();
+s32 gti2SocketFindConnection(void *, s32, s16);
+s32 DWCi_GsFree(void *);
+s32 memset(void *, s32, s32);
 
-s32 gti2NewSocketConnection(void *arg0, s32 *arg1, s32 arg2, s16 arg3) {
-    void *sp0;
-    void *temp_r0;
+s32 gti2NewSocketConnection(void *socket, s32 *outConnection, s32 ip, s16 port) {
+    void *connection;
+    void *newConnection;
 
-    sp0 = NULL;
-    if (gti2SocketFindConnection(arg0, arg2, arg3) != 0) {
+    connection = NULL;
+    if (gti2SocketFindConnection(socket, ip, port) != 0) {
         return 5;
     }
-    temp_r0 = gti2CreateConnectionObject();
-    sp0     = temp_r0;
-    if (temp_r0 != NULL) {
-        memset(temp_r0, 0, 0xA0);
-        M2C_FIELD(sp0, s32 *, 0)    = arg2;
-        M2C_FIELD(sp0, s16 *, 4)    = arg3;
-        M2C_FIELD(sp0, void **, 8)  = arg0;
-        M2C_FIELD(sp0, s32 *, 0x1C) = current_time();
-        M2C_FIELD(sp0, s32 *, 0x88) = (s32) M2C_FIELD(sp0, s32 *, 0x1C);
-        M2C_FIELD(sp0, s16 *, 0x64) = 0;
-        M2C_FIELD(sp0, s16 *, 0x66) = 0;
-        if ((gti2AllocateBuffer(sp0 + 0x44, M2C_FIELD(arg0, s32 *, 0x3C)) != 0) &&
-            (gti2AllocateBuffer(sp0 + 0x50, M2C_FIELD(arg0, s32 *, 0x38)) != 0)) {
-            M2C_FIELD(sp0, s32 *, 0x5C) = ArrayNew(0x10, 0x40, 0);
-            if (M2C_FIELD(sp0, s32 *, 0x5C) != 0) {
-                M2C_FIELD(sp0, s32 *, 0x60) = ArrayNew(0x10, 0x40, 0);
-                if (M2C_FIELD(sp0, s32 *, 0x60) != 0) {
-                    M2C_FIELD(sp0, s32 *, 0x98) = ArrayNew(4, 2, 0);
-                    if (M2C_FIELD(sp0, s32 *, 0x98) != 0) {
-                        M2C_FIELD(sp0, s32 *, 0x9C) = ArrayNew(4, 2, 0);
-                        if (M2C_FIELD(sp0, s32 *, 0x9C) != 0) {
-                            TableEnter(M2C_FIELD(arg0, s32 *, 0xC), &sp0);
-                            *arg1 = gti2SocketFindConnection(arg0, arg2, arg3);
-                            if (*arg1 != 0) {
+    newConnection = gti2CreateConnectionObject();
+    connection    = newConnection;
+    if (newConnection != NULL) {
+        memset(newConnection, 0, 0xA0);
+        M2C_FIELD(connection, s32 *, 0)    = ip;
+        M2C_FIELD(connection, s16 *, 4)    = port;
+        M2C_FIELD(connection, void **, 8)  = socket;
+        M2C_FIELD(connection, s32 *, 0x1C) = current_time();
+        M2C_FIELD(connection, s32 *, 0x88) = M2C_FIELD(connection, s32 *, 0x1C);
+        M2C_FIELD(connection, s16 *, 0x64) = 0;
+        M2C_FIELD(connection, s16 *, 0x66) = 0;
+        if ((gti2AllocateBuffer(connection + 0x44, M2C_FIELD(socket, s32 *, 0x3C)) != 0) &&
+            (gti2AllocateBuffer(connection + 0x50, M2C_FIELD(socket, s32 *, 0x38)) != 0)) {
+            M2C_FIELD(connection, s32 *, 0x5C) = ArrayNew(0x10, 0x40, 0);
+            if (M2C_FIELD(connection, s32 *, 0x5C) != 0) {
+                M2C_FIELD(connection, s32 *, 0x60) = ArrayNew(0x10, 0x40, 0);
+                if (M2C_FIELD(connection, s32 *, 0x60) != 0) {
+                    M2C_FIELD(connection, s32 *, 0x98) = ArrayNew(4, 2, 0);
+                    if (M2C_FIELD(connection, s32 *, 0x98) != 0) {
+                        M2C_FIELD(connection, s32 *, 0x9C) = ArrayNew(4, 2, 0);
+                        if (M2C_FIELD(connection, s32 *, 0x9C) != 0) {
+                            TableEnter(M2C_FIELD(socket, s32 *, 0xC), &connection);
+                            *outConnection = gti2SocketFindConnection(socket, ip, port);
+                            if (*outConnection != 0) {
                                 return 0;
                             }
                         }
@@ -51,22 +51,22 @@ s32 gti2NewSocketConnection(void *arg0, s32 *arg1, s32 arg2, s16 arg3) {
             }
         }
     }
-    if (sp0 != NULL) {
-        DWCi_GsFree(M2C_FIELD(sp0, void **, 0x44));
-        DWCi_GsFree(M2C_FIELD(sp0, void **, 0x50));
-        if (M2C_FIELD(sp0, s32 *, 0x5C) != 0) {
+    if (connection != NULL) {
+        DWCi_GsFree(M2C_FIELD(connection, void **, 0x44));
+        DWCi_GsFree(M2C_FIELD(connection, void **, 0x50));
+        if (M2C_FIELD(connection, s32 *, 0x5C) != 0) {
             ArrayFree();
         }
-        if (M2C_FIELD(sp0, s32 *, 0x60) != 0) {
+        if (M2C_FIELD(connection, s32 *, 0x60) != 0) {
             ArrayFree();
         }
-        if (M2C_FIELD(sp0, s32 *, 0x98) != 0) {
+        if (M2C_FIELD(connection, s32 *, 0x98) != 0) {
             ArrayFree();
         }
-        if (M2C_FIELD(sp0, s32 *, 0x9C) != 0) {
+        if (M2C_FIELD(connection, s32 *, 0x9C) != 0) {
             ArrayFree();
         }
-        DWCi_GsFree(sp0);
+        DWCi_GsFree(connection);
     }
     return 1;
 }

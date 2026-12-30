@@ -1,6 +1,6 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-u32 data_ov112_020ec564[1];
-u32 data_ov112_020ec568[4];
+u32 sSallyParams[1];
+u32 sSallyWork[4];
 u32 data_ov112_020ec578[250];

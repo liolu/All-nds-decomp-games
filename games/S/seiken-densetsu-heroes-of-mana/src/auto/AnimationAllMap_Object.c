@@ -1,9 +1,9 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-M2C_UNK AnimationAllMap_ObjectSub(s32, s32);              /* extern */
-extern s32 data_ov000_0204d468;
+s32 AnimationAllMap_ObjectSub(KageObj **, s32);
 
-void AnimationAllMap_Object(M2C_UNK arg0) {
-    AnimationAllMap_ObjectSub(data_ov000_0204d468 + 0x2F0, arg0);
+void AnimationAllMap_Object(s32 animParam) {
+    AnimationAllMap_ObjectSub(&gBattle->mapObjects, animParam);
 }

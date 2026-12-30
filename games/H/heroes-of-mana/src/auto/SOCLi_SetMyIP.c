@@ -1,18 +1,19 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
+#include "ov123_state.h"
 
-extern s32 data_ov123_020df1ec;
-extern s32 data_ov123_020df1fc;
-extern s32 data_ov123_020df220;
-extern M2C_UNK data_ov123_020df238;
-extern void *data_ov123_020e0a00;
-extern s32 data_ov123_020e0a0c;
+extern s32 sNetMask;
+extern s32 sGatewayIp;
+extern s32 sMyIp;
+extern DnsServers sDnsServers;
+extern SoclConfig *sSoclConfig;
+extern s32 sSoclDhcpFlags;
 
 void SOCLi_SetMyIP(void) {
-    data_ov123_020df220                       = M2C_FIELD(data_ov123_020e0a00, s32 *, 4);
-    data_ov123_020df1ec                       = M2C_FIELD(data_ov123_020e0a00, s32 *, 8);
-    data_ov123_020df1fc                       = M2C_FIELD(data_ov123_020e0a00, s32 *, 0xC);
-    M2C_FIELD(&data_ov123_020df238, s32 *, 0) = (s32) M2C_FIELD(data_ov123_020e0a00, s32 *, 0x10);
-    M2C_FIELD(&data_ov123_020df238, s32 *, 4) = (s32) M2C_FIELD(data_ov123_020e0a00, s32 *, 0x14);
-    data_ov123_020e0a0c |= 2;
+    sMyIp            = sSoclConfig->ipAddr;
+    sNetMask         = sSoclConfig->netmask;
+    sGatewayIp       = sSoclConfig->gateway;
+    sDnsServers.dns1 = sSoclConfig->dns1;
+    sDnsServers.dns2 = sSoclConfig->dns2;
+    sSoclDhcpFlags |= 2;
 }

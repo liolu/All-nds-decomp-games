@@ -1,24 +1,24 @@
 #include "m2c.h"
 
-void *dns_skipname(u8 *arg0) {
-    u8 *temp_r0;
-    u8 var_r2;
-    void *var_r0;
+void *dns_skipname(u8 *name) {
+    u8 *next;
+    u8 labelLength;
+    void *ptr;
 
-    var_r2 = *arg0;
-    var_r0 = arg0 + 1;
-    if (var_r2 == 0) {
-        return var_r0;
+    labelLength = *name;
+    ptr         = name + 1;
+    if (labelLength == 0) {
+        return ptr;
     }
 loop_2:
-    if ((var_r2 & 0xC0) == 0xC0) {
-        return var_r0 + 1;
+    if ((labelLength & 0xC0) == 0xC0) {
+        return ptr + 1;
     }
-    temp_r0 = var_r0 + var_r2;
-    var_r0  = temp_r0 + 1;
-    var_r2  = *temp_r0;
-    if (var_r2 == 0) {
-        return var_r0;
+    next        = ptr + labelLength;
+    ptr         = next + 1;
+    labelLength = *next;
+    if (labelLength == 0) {
+        return ptr;
     }
     goto loop_2;
 }

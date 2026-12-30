@@ -1,24 +1,25 @@
 #include "m2c.h"
+#include "ov121_state.h"
 
-M2C_UNK Wireless_EnterScreenMode();                      /* extern */
-extern M2C_UNK data_ov121_020f5d60;
-extern M2C_UNK data_ov121_020f6d60;
+s32 Wireless_EnterScreenMode();
+extern WirelessPlayers sWirelessPlayers;
+extern St_ov121_020f6d60 sWirelessWork;
 
 u32 Wireless_RefreshPeerListIfDirty(void) {
-    s32 temp_r4;
-    u32 temp_r0;
+    s32 prevMode;
+    u32 isDirty;
 
-    temp_r0 = (u32) (M2C_FIELD(&data_ov121_020f5d60, s32 *, 0x2B8) << 0x1D) >> 0x1F;
-    if (temp_r0 == 0) {
-        return temp_r0;
+    isDirty = sWirelessPlayers.peerListDirty;
+    if (isDirty == 0) {
+        return isDirty;
     }
-    temp_r4 = M2C_FIELD(&data_ov121_020f6d60, s32 *, 0xA40);
-    if (temp_r4 != 1) {
-        return (u32) &data_ov121_020f6d60;
+    prevMode = sWirelessWork.mode;
+    if (prevMode != 1) {
+        return (u32) &sWirelessWork;
     }
-    M2C_FIELD(&data_ov121_020f6d60, s32 *, 0xA40) = 1;
+    sWirelessWork.mode = 1;
     Wireless_EnterScreenMode();
-    M2C_FIELD(&data_ov121_020f6d60, s32 *, 0xA40) = temp_r4;
-    M2C_FIELD(&data_ov121_020f5d60, s32 *, 0x2B8) = (s32) (M2C_FIELD(&data_ov121_020f5d60, s32 *, 0x2B8) & ~4);
-    return (u32) &data_ov121_020f5d60;
+    sWirelessWork.mode             = prevMode;
+    sWirelessPlayers.peerListDirty = 0;
+    return (u32) &sWirelessPlayers;
 }

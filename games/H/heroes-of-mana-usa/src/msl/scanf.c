@@ -21,7 +21,7 @@ int __StringRead(CharCursor *s, int c, int cmd) {
         }
         case 1:
             if (s->eof == 0) {
-                s->pos = s->pos - 1;
+                s->pos -= 1;
             } else {
                 s->eof = 0;
             }

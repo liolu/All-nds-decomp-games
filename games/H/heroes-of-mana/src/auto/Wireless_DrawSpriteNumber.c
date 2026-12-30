@@ -2,58 +2,58 @@
 
 void Wireless_DrawSprite(s32, s32, u16, s32);
 
-void Wireless_DrawSpriteNumber(u32 val, s32 pos, s32 b, s32 digits, s32 strip, s32 e, u32 base) {
+void Wireless_DrawSpriteNumber(u32 val, s32 x, s32 y, s32 numDigits, s32 blankZeros, s32 prio, u32 digitAnim) {
     u16 buf[10];
-    u32 div;
-    s32 n;
+    u32 divisor;
+    s32 exponent;
     s32 i;
-    s32 m;
-    if (digits > 8) {
-        digits = 8;
+    s32 lastDigit;
+    if (numDigits > 8) {
+        numDigits = 8;
     }
-    n   = digits - 1;
-    div = 1;
-    i   = 0;
-    if (n > 0) {
+    exponent = numDigits - 1;
+    divisor  = 1;
+    i        = 0;
+    if (exponent > 0) {
         do {
             i++;
-            div *= 10;
-        } while (i < n);
+            divisor *= 10;
+        } while (i < exponent);
     }
     i = 0;
-    if (digits > 0) {
+    if (numDigits > 0) {
         do {
             {
-                u32 q  = val / div;
-                buf[i] = q + base;
+                u32 digit = val / divisor;
+                buf[i]    = digit + digitAnim;
             }
-            val = val % div;
-            div = div / 10;
+            val     = val % divisor;
+            divisor = divisor / 10;
             i++;
-        } while (i < digits);
+        } while (i < numDigits);
     }
-    if (strip != 0) {
-        m = digits - 1;
-        i = 0;
-        if (m > 0) {
+    if (blankZeros != 0) {
+        lastDigit = numDigits - 1;
+        i         = 0;
+        if (lastDigit > 0) {
             do {
-                if (base != buf[i]) {
+                if (digitAnim != buf[i]) {
                     break;
                 }
                 buf[i] = 0;
                 i++;
-            } while (i < m);
+            } while (i < lastDigit);
         }
     }
     i = 0;
-    if (digits <= 0) {
+    if (numDigits <= 0) {
         return;
     }
     do {
         if (buf[i] != 0) {
-            Wireless_DrawSprite(pos, b, buf[i], e);
+            Wireless_DrawSprite(x, y, buf[i], prio);
         }
         i++;
-        pos += 8;
-    } while (i < digits);
+        x += 8;
+    } while (i < numDigits);
 }

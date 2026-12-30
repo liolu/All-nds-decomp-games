@@ -4,7 +4,7 @@
 struct Fx {
     s32 v;
 };
-struct VA {
+struct SpriteAnimView {
     virtual void f0();
     virtual void f1();
     virtual void f2();
@@ -19,17 +19,17 @@ struct VA {
     virtual void f11();
     virtual void f12();
     virtual void f13();
-    virtual s32 f14(s32);
+    virtual s32 GetFrame(s32);
 };
-extern "C" void SpriteAnim_SetFrameClamped(VA *, Fx);
-extern "C" void SpriteAnim_RefreshCell(VA *);
+extern "C" void SpriteAnim_SetFrameClamped(SpriteAnimView *, Fx);
+extern "C" void SpriteAnim_RefreshCell(SpriteAnimView *);
 
-extern "C" void SpriteAnim_SetFrame(VA *o, s32 a) {
-    Fx t;
-    if (a == o->f14(a)) {
+extern "C" void SpriteAnim_SetFrame(SpriteAnimView *anim, s32 frame) {
+    Fx fixedFrame;
+    if (frame == anim->GetFrame(frame)) {
         return;
     }
-    t.v = a << 16;
-    SpriteAnim_SetFrameClamped(o, t);
-    SpriteAnim_RefreshCell(o);
+    fixedFrame.v = frame << 16;
+    SpriteAnim_SetFrameClamped(anim, fixedFrame);
+    SpriteAnim_RefreshCell(anim);
 }

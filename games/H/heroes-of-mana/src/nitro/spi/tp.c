@@ -40,7 +40,7 @@ typedef struct UnkTpWork {
     u16 errorFlags;
     u16 busyFlags;
 } UnkTpWork;
-extern UnkTpWork data_0203a630;
+extern UnkTpWork TPi_Work;
 
 /* func_0207b488 from https://github.com/GoldieLeGenie/DQIV-DECOMP libs/NitroSDK/src/spi/tp.c (license: none), reused by
  * tools/donor_match.py */
@@ -50,9 +50,9 @@ void TPi_TpCallback(u32 tag, u32 data, BOOL err) {
     u16 command = (u16) ((result & 0x7f00) >> 8);
 
     if (err) {
-        data_0203a630.errorFlags |= 1 << command;
-        if (data_0203a630.callback) {
-            data_0203a630.callback(command, 4, 0);
+        TPi_Work.errorFlags |= 1 << command;
+        if (TPi_Work.callback) {
+            TPi_Work.callback(command, 4, 0);
         }
         return;
     }
@@ -61,19 +61,19 @@ void TPi_TpCallback(u32 tag, u32 data, BOOL err) {
         UnkTpRawData raw;
         UnkTpData *buf;
 
-        data_0203a630.index++;
-        if (data_0203a630.index >= data_0203a630.bufSize) {
-            data_0203a630.index = 0;
+        TPi_Work.index++;
+        if (TPi_Work.index >= TPi_Work.bufSize) {
+            TPi_Work.index = 0;
         }
         raw.half[0]   = ((vu16 *) 0x027fffaa)[0];
         raw.half[1]   = ((vu16 *) 0x027fffaa)[1];
-        buf           = &data_0203a630.samplingBufs[data_0203a630.index];
+        buf           = &TPi_Work.samplingBufs[TPi_Work.index];
         buf->x        = raw.e.x;
         buf->y        = raw.e.y;
         buf->touch    = (u8) raw.e.touch;
         buf->validity = (u8) raw.e.validity;
-        if (data_0203a630.callback) {
-            data_0203a630.callback(command, 0, (u8) data_0203a630.index);
+        if (TPi_Work.callback) {
+            TPi_Work.callback(command, 0, (u8) TPi_Work.index);
         }
         return;
     }
@@ -87,25 +87,25 @@ void TPi_TpCallback(u32 tag, u32 data, BOOL err) {
             switch (command) {
                 case 0: {
                     UnkTpRawData raw;
-                    raw.half[0]                   = ((vu16 *) 0x027fffaa)[0];
-                    raw.half[1]                   = ((vu16 *) 0x027fffaa)[1];
-                    data_0203a630.sample.x        = raw.e.x;
-                    data_0203a630.sample.y        = raw.e.y;
-                    data_0203a630.sample.touch    = (u8) raw.e.touch;
-                    data_0203a630.sample.validity = (u8) raw.e.validity;
-                    data_0203a630.state           = 0;
+                    raw.half[0]              = ((vu16 *) 0x027fffaa)[0];
+                    raw.half[1]              = ((vu16 *) 0x027fffaa)[1];
+                    TPi_Work.sample.x        = raw.e.x;
+                    TPi_Work.sample.y        = raw.e.y;
+                    TPi_Work.sample.touch    = (u8) raw.e.touch;
+                    TPi_Work.sample.validity = (u8) raw.e.validity;
+                    TPi_Work.state           = 0;
                     break;
                 }
                 case 1:
-                    data_0203a630.state = 2;
+                    TPi_Work.state = 2;
                     break;
                 case 2:
-                    data_0203a630.state = 0;
+                    TPi_Work.state = 0;
                     break;
             }
-            data_0203a630.busyFlags &= ~(1 << command);
-            if (data_0203a630.callback) {
-                data_0203a630.callback(command, 0, 0);
+            TPi_Work.busyFlags &= ~(1 << command);
+            if (TPi_Work.callback) {
+                TPi_Work.callback(command, 0, 0);
             }
             return;
         case 4:
@@ -121,10 +121,10 @@ void TPi_TpCallback(u32 tag, u32 data, BOOL err) {
             goto terminate;
     }
 
-    data_0203a630.errorFlags |= 1 << command;
-    data_0203a630.busyFlags &= ~(1 << command);
-    if (data_0203a630.callback) {
-        data_0203a630.callback(command, (u8) tpResult, 0);
+    TPi_Work.errorFlags |= 1 << command;
+    TPi_Work.busyFlags &= ~(1 << command);
+    if (TPi_Work.callback) {
+        TPi_Work.callback(command, (u8) tpResult, 0);
     }
     return;
 

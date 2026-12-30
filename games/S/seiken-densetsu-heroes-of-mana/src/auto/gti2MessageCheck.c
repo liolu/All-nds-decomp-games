@@ -1,20 +1,20 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-s32 strlen(M2C_UNK *);                       /* extern */
-extern M2C_UNK data_ov123_020d6de8;
+s32 strlen(s32 *);
+extern M2C_UNK kGt2EmptyMessage;
 
-void gti2MessageCheck(M2C_UNK **arg0, s32 *arg1) {
-    M2C_UNK *temp_r2;
+void gti2MessageCheck(s32 **message, s32 *length) {
+    s32 *str;
 
-    temp_r2 = *arg0;
-    if (temp_r2 == NULL) {
-        *arg0 = &data_ov123_020d6de8;
-        *arg1 = 0;
+    str = *message;
+    if (str == NULL) {
+        *message = &kGt2EmptyMessage;
+        *length  = 0;
         return;
     }
-    if (*arg1 != -1) {
+    if (*length != -1) {
         return;
     }
-    *arg1 = strlen(temp_r2) + 1;
+    *length = strlen(str) + 1;
 }

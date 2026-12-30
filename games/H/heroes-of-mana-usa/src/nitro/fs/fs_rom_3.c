@@ -222,9 +222,9 @@ void FSi_InitRom(u32 default_dma_no) {
     (void) FS_RegisterArchiveName(&fsi_arc_rom, data_02035acc, 3);
 
     if (MB_IsMultiBootChild()) {
-        fsi_card_lock_id.ovt9.offset = (u32) ~0;
+        fsi_card_lock_id.ovt9.offset = ~0;
         fsi_card_lock_id.ovt9.length = 0;
-        fsi_card_lock_id.ovt7.offset = (u32) ~0;
+        fsi_card_lock_id.ovt7.offset = ~0;
         fsi_card_lock_id.ovt7.length = 0;
 
         FS_SetArchiveProc(&fsi_arc_rom, FSi_EmptyArchiveProc, (u32) (~0));

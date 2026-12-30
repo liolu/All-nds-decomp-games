@@ -1,12 +1,11 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-extern M2C_UNK data_ov003_020b22e0;
+void WH_SetUserGameInfo(void *userGameInfo2, void *length) {
+    s32 len;
 
-void WH_SetUserGameInfo(void *arg0, void *arg1) {
-    s32 temp_r1;
-
-    temp_r1                                      = arg1;
-    M2C_FIELD(&data_ov003_020b22e0, s32 *, 0xA0) = arg0;
-    M2C_FIELD(&data_ov003_020b22e0, s16 *, 0xA4) = (s16) temp_r1;
+    len                        = length;
+    gWhWork.userGameInfo       = userGameInfo2;
+    gWhWork.userGameInfoLength = (s16) len;
 }

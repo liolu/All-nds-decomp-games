@@ -1,37 +1,7 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
+#include "hwregs.h"
 #include "m2c.h"
-
-typedef struct {
-    u32 pad0 : 3;
-    u32 y : 1;
-    u32 pad1 : 16;
-    u32 x : 7;
-    u32 pad2 : 5;
-} W4;
-
-typedef struct {
-    u32 c : 1;
-    u32 pad0 : 27;
-    u32 b : 1;
-    u32 a : 1;
-    u32 pad1 : 2;
-} W10;
-
-typedef struct {
-    u32 lo : 2;
-    u32 pad : 30;
-} W18;
-
-typedef struct {
-    u8 pad0[4];
-    W4 w4;
-    u8 pad1[8];
-    W10 w10;
-    u8 pad2[4];
-    W18 w18;
-    u8 pad3[0x25E - 0x1C];
-    u16 w25e;
-} G;
 
 extern void panelOpenRoutine(void);
 extern void SetClearShipSortieTiming(void);
@@ -49,10 +19,9 @@ extern void CallOtherPersonProgramOnStandAlone(s32, s32, s32);
 extern void GoAikyoEffect(void);
 extern void AikyoEffect_DrawAndUpdateAll(s32);
 extern void AikyoEffect_FlushVram(s32);
-extern G *data_ov000_02051548;
 
 void MoveUnitAndAnime(s32 a, s32 b) {
-    if (a != 0 && ((s32) (*(volatile u16 *) 0x27FFFA8 & 0x8000) >> 15) == 1) {
+    if (a != 0 && ((s32) (*(volatile u16 *) HW_BUTTON_XY_BUF & 0x8000) >> 15) == 1) {
         panelOpenRoutine();
     }
     SetClearShipSortieTiming();
@@ -63,25 +32,25 @@ void MoveUnitAndAnime(s32 a, s32 b) {
     MoveScriptAlphaChgAll();
     MoveActionAllP_Obj();
     MakeHouseAndUnitInShip();
-    if (data_ov000_02051548->w10.a == 0 || data_ov000_02051548->w10.b == 0) {
+    if (gBattle->isMultiplayer == 0 || gBattle->isChild == 0) {
         ObjConsiderAll();
     }
-    if (data_ov000_02051548->w10.a != 0) {
+    if (gBattle->isMultiplayer != 0) {
         if (WM_GetLinkLevel() == 0) {
-            data_ov000_02051548->w25e = data_ov000_02051548->w25e + 1;
-            if (data_ov000_02051548->w25e >= 5) {
-                data_ov000_02051548->w10.c = 1;
+            gBattle->linkLostFrames += 1;
+            if (gBattle->linkLostFrames >= 5) {
+                gBattle->linkError = 1;
             }
         } else {
-            data_ov000_02051548->w25e = 0;
+            gBattle->linkLostFrames = 0;
         }
     }
     if (CallTrsForMainLoop() == 0) {
-        data_ov000_02051548->w10.c = 1;
+        gBattle->linkError = 1;
     }
-    if (data_ov000_02051548->w4.x != 0 && data_ov000_02051548->w4.y == 0) {
-        CallOtherPersonProgramOnStandAlone(data_ov000_02051548->w4.x, data_ov000_02051548->w18.lo, 1);
-        data_ov000_02051548->w4.x = 0;
+    if (gBattle->requestedScreen != 0 && gBattle->unk_4_3 == 0) {
+        CallOtherPersonProgramOnStandAlone(gBattle->requestedScreen, gBattle->fadedInScreens, 1);
+        gBattle->requestedScreen = 0;
     }
     GoAikyoEffect();
     AikyoEffect_DrawAndUpdateAll(b);

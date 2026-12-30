@@ -1,9 +1,9 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-M2C_UNK MIi_CpuCopy16(s32, s32, M2C_UNK);           /* extern */
+s32 MIi_CpuCopy16(s32, s32, s32);
 
-void SetOrderUnit(void *arg0) {
+void SetOrderUnit(void *unit) {
 
-    MIi_CpuCopy16(arg0 + 0xCC, arg0 + 0xD0, 4);
+    MIi_CpuCopy16(unit + 0xCC, unit + 0xD0, 4);
 }

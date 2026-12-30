@@ -1,24 +1,24 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK MIi_CpuClear32(M2C_UNK, M2C_UNK *, s32);    /* extern */
-M2C_UNK DWC_Free(M2C_UNK, s32, M2C_UNK); /* extern */
-extern M2C_UNK data_ov123_020e18f0;
+s32 MIi_CpuClear32(s32, s32 *, s32);
+s32 DWC_Free(s32, s32, s32);
+extern M2C_UNK sGameMatchKeys;
 
 void DWCi_ClearGameMatchKeys(void) {
-    s32 var_r7;
-    u8 *var_r6;
-    s32 temp_r1;
+    s32 i;
+    u8 *key;
+    s32 value;
 
-    var_r6 = (u8 *) &data_ov123_020e18f0;
-    var_r7 = 0;
+    key = (u8 *) &sGameMatchKeys;
+    i   = 0;
     do {
-        temp_r1 = *(s32 *) (var_r6 + 4);
-        if (temp_r1 != 0) {
-            DWC_Free(4, temp_r1, 0);
+        value = *(s32 *) (key + 4);
+        if (value != 0) {
+            DWC_Free(4, value, 0);
         }
-        var_r7 += 1;
-        var_r6 += 12;
-    } while (var_r7 < 0x9A);
-    MIi_CpuClear32(0, &data_ov123_020e18f0, 0x738);
+        i += 1;
+        key += 12;
+    } while (i < 0x9A);
+    MIi_CpuClear32(0, &sGameMatchKeys, 0x738);
 }

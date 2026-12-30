@@ -1,9 +1,9 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK WifiSetupUsbConnectorIntro_CheckButtons();                      /* extern */
-M2C_UNK WifiSetupUsbConnectorIntro_Update();                      /* extern */
-M2C_UNK WifiSetupUsbConnectorIntro_HandleInput();                      /* extern */
+s32 WifiSetupUsbConnectorIntro_CheckButtons();
+s32 WifiSetupUsbConnectorIntro_Update();
+s32 WifiSetupUsbConnectorIntro_HandleInput();
 
 void WifiSetupUsbConnectorIntro_Main(void) {
     WifiSetupUsbConnectorIntro_HandleInput();

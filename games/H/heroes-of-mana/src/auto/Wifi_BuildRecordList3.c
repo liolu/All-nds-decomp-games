@@ -1,68 +1,49 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
+#include "ov122_state.h"
 
 typedef struct {
-    u8 pad[0x88];
-    s16 h88;
-    u8 pad8a[8];
-    s16 h92;
-    u8 pad94[4];
-    s16 h98;
-    s16 h9a;
-    s16 h9c;
-    s16 h9e;
-} W;
-
-typedef struct {
-    u32 a : 1;
-    u32 b : 1;
-    u32 c : 1;
-    u32 y : 8;
-    u32 x : 8;
-    u32 rest : 13;
-    u32 w2;
-} E;
-typedef struct {
-    u32 on : 1;
-    u32 x : 8;
-    u32 y : 8;
-    u32 rest : 15;
-    u8 pad[0x1B0];
-} Src;
-extern E data_ov122_02064020[];
-extern u8 data_ov122_02063b20[];
-extern u8 data_ov122_020647ac[];
-extern W data_ov122_02064720;
-extern Src data_ov122_02064934[];
-void Wifi_ResetScrollbar(void *p);
+    u32 used : 1;
+    u32 selected : 1;
+    u32 unk_0_2 : 1;
+    u32 listBHeader : 8;
+    u32 mapId : 8;
+    u32 unk_0_19 : 13;
+    u32 unk_4;
+} List3RowEntry;
+extern List3RowEntry sWifiList3[];
+extern u8 sWifiList4InitBase[];
+extern u8 sWifiList3Scrollbar[];
+extern WifiOfferA sWifiOfferA[];
+void Wifi_ResetScrollbar(void *scrollbar);
 
 void Wifi_BuildRecordList3(void) {
     s32 i;
-    s32 cnt;
+    s32 count;
 
     for (i = 0; i < 12; i++) {
-        data_ov122_02064020[i].a = 0;
-        data_ov122_02064020[i].b = 0;
-        data_ov122_02064020[i].c = 0;
+        sWifiList3[i].used     = 0;
+        sWifiList3[i].selected = 0;
+        sWifiList3[i].unk_0_2  = 0;
     }
     for (i = 0; i < 6; i++) {
-        ((u8 *) data_ov122_02064020)[0x60 + i] = 0xFF;
+        ((u8 *) sWifiList3)[0x60 + i] = 0xFF;
     }
-    Wifi_ResetScrollbar(data_ov122_020647ac);
-    data_ov122_02064720.h9c                = 0x38;
-    data_ov122_02064720.h92                = 0x60;
-    data_ov122_02064720.h9e                = 2;
-    data_ov122_02064720.h98                = 4;
-    data_ov122_02064720.h9a                = -0x48;
-    *(u32 *) (data_ov122_02063b20 + 0xC94) = (*(u32 *) (data_ov122_02063b20 + 0xC94) & ~0x3FC00) | 0xC00;
-    for (i = 0, cnt = 0; i < 5; i++) {
-        if (data_ov122_02064934[i].on) {
-            data_ov122_02064020[cnt].a = 1;
-            data_ov122_02064020[cnt].x = data_ov122_02064934[i].x;
-            data_ov122_02064020[cnt].y = data_ov122_02064934[i].y;
-            cnt++;
+    Wifi_ResetScrollbar(sWifiList3Scrollbar);
+    sWifiList3Tail.trackY                 = 0x38;
+    sWifiList3Tail.trackLength            = 0x60;
+    sWifiList3Tail.visibleRows            = 2;
+    sWifiList3Tail.scrollStep             = 4;
+    sWifiList3Tail.rowOffset              = -0x48;
+    *(u32 *) (sWifiList4InitBase + 0xC94) = (*(u32 *) (sWifiList4InitBase + 0xC94) & ~0x3FC00) | 0xC00;
+    for (i = 0, count = 0; i < 5; i++) {
+        if (sWifiOfferA[i].valid) {
+            sWifiList3[count].used        = 1;
+            sWifiList3[count].mapId       = sWifiOfferA[i].mapIndex;
+            sWifiList3[count].listBHeader = sWifiOfferA[i].listBHeader;
+            count++;
         }
     }
-    data_ov122_02063b20[0xC8C] = cnt;
-    data_ov122_02064720.h88    = 0;
+    sWifiList4InitBase[0xC8C]    = count;
+    sWifiList3Tail.selectedEntry = 0;
 }

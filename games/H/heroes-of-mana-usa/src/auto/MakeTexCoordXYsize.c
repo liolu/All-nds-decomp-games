@@ -1,4 +1,5 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "hwregs.h"
 #include "m2c.h"
 void MakeTexCoordXYsize(s32 mode, s32 a, s32 b) {
     u32 v;
@@ -9,7 +10,7 @@ void MakeTexCoordXYsize(s32 mode, s32 a, s32 b) {
             v = 0;
             break;
         case 1:
-            v = (u32) (u16) (s16) (b << 4) << 16;
+            v = (u16) (s16) (b << 4) << 16;
             break;
         case 2:
             y = b << 4;
@@ -21,5 +22,5 @@ void MakeTexCoordXYsize(s32 mode, s32 a, s32 b) {
             v = (u16) (s16) (a << 4);
             break;
     }
-    *(volatile u32 *) 0x4000488 = v;
+    *(volatile u32 *) REG_TEXCOORD_ADDR = v;
 }

@@ -2,41 +2,44 @@
 #include "m2c.h"
 typedef struct {
     u32 pad : 5;
-    u32 f : 9;
+    u32 armNo : 9;
     u32 pad1 : 18;
-    u32 g : 9;
+    u32 attackId : 9;
     u32 pad2 : 23;
     s16 x;
     s16 y;
     s16 z;
-    s16 x2;
-    s16 pad3;
-    s16 z2;
-} O;
+    s16 targetX;
+    s16 targetY;
+    s16 targetZ;
+} TrsFlyArm;
 typedef struct {
     s32 x;
     s32 y;
     s32 z;
-} V;
+} Vec32i;
 void *OS_AllocFromHeap(s32, s32, s32);
 u16 FX_Atan2Idx(s32, s32);
-void SetFlyArmAOM(void *, O *, s32);
-void SetOneFlyArmWork(V *, u16, s32, s32, s32, s32, void *);
+void SetFlyArmAOM(void *, TrsFlyArm *, s32);
+void SetOneFlyArmWork(Vec32i *, u16, s32, s32, s32, s32, void *);
 
-void SetSLASHworkBoth(O *o) {
-    V v;
-    s16 a;
-    s16 b;
-    void *obj;
-    u16 ang;
-    a   = o->x2;
-    b   = o->z2;
-    obj = OS_AllocFromHeap(0, -1, 0xC);
-    v.x = o->x * 0x10;
-    v.y = o->y * 0x10;
-    v.z = o->z * 0x10;
-    ang = (u32) ((u16) (FX_Atan2Idx((s32) (0 - (a * 0x10 - v.x)) >> 0xC, (s32) (b * 0x10 - v.z) >> 0xC) + 0x8000) * 0x4B0) >>
-          0x10;
-    SetFlyArmAOM(obj, o, o->g);
-    SetOneFlyArmWork(&v, ang, 0x12C, 0x400, 1, o->f, obj);
+void SetSLASHworkBoth(TrsFlyArm *trs) {
+    Vec32i position;
+    s16 targetX;
+    s16 targetZ;
+    void *aom;
+    u16 angle;
+    targetX    = trs->targetX;
+    targetZ    = trs->targetZ;
+    aom        = OS_AllocFromHeap(0, -1, 0xC);
+    position.x = trs->x * 0x10;
+    position.y = trs->y * 0x10;
+    position.z = trs->z * 0x10;
+    angle      = (u32) ((u16) (FX_Atan2Idx((s32) (0 - (targetX * 0x10 - position.x)) >> 0xC,
+                                           (s32) (targetZ * 0x10 - position.z) >> 0xC) +
+                          0x8000) *
+                   0x4B0) >>
+            0x10;
+    SetFlyArmAOM(aom, trs, trs->attackId);
+    SetOneFlyArmWork(&position, angle, 0x12C, 0x400, 1, trs->armNo, aom);
 }

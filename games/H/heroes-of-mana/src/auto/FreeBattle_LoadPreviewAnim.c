@@ -1,87 +1,88 @@
+#include "hwregs.h"
 #include "m2c.h"
+#include "ov120_state.h"
 
-M2C_UNK DC_FlushRange(u32 *, u32);                  /* extern */
-M2C_UNK FS_OpenFile(M2C_UNK *, s32);                /* extern */
-M2C_UNK FS_SeekFile(M2C_UNK *, u32, M2C_UNK);       /* extern */
-M2C_UNK MI_UncompressLZ8(u32 *, u32 *);             /* extern */
-M2C_UNK MIi_CpuCopy16(u32 *, u32 *, u32);           /* extern */
-M2C_UNK OS_FreeToHeap(M2C_UNK, M2C_UNK, u32 *);     /* extern */
-u32 *OS_AllocFromHeap(M2C_UNK, M2C_UNK, u32);          /* extern */
-M2C_UNK FS_InitFile(M2C_UNK *);                   /* extern */
-M2C_UNK FS_CloseFile(M2C_UNK *);                   /* extern */
-M2C_UNK FS_ReadFile(M2C_UNK *, u32 *, M2C_UNK);   /* extern */
-M2C_UNK VBlankIntrWaitInGame();                      /* extern */
-M2C_UNK FreeBattle_FreePreviewAnim();                      /* extern */
-extern M2C_UNK data_ov120_020f3280;
-extern M2C_UNK data_ov120_020f4228;
+s32 DC_FlushRange(u32 *, u32);
+s32 FS_OpenFile(s32 *, s32);
+s32 FS_SeekFile(s32 *, u32, s32);
+s32 MI_UncompressLZ8(u32 *, u32 *);
+s32 MIi_CpuCopy16(u32 *, u32 *, u32);
+s32 OS_FreeToHeap(s32, s32, u32 *);
+u32 *OS_AllocFromHeap(s32, s32, u32);
+s32 FS_InitFile(s32 *);
+s32 FS_CloseFile(s32 *);
+s32 FS_ReadFile(s32 *, u32 *, s32);
+s32 VBlankIntrWaitInGame();
+s32 FreeBattle_FreePreviewAnim();
+extern s32 gFreeBattleFilePathTable[];
 
-void FreeBattle_LoadPreviewAnim(s32 arg0) {
-    u8 sp4[0x48];
-    u32 sp0;
-    s32 temp_r4;
-    u32 *temp_r0;
-    u32 *temp_r0_2;
-    u32 *temp_r0_3;
-    u32 *temp_r0_4;
-    u32 *temp_r0_5;
-    u32 *temp_r0_6;
-    u8 *temp_r6_2;
-    u8 *temp_r6_3;
-    u8 *temp_r6_4;
-    u8 *temp_r6_5;
-    u8 *temp_r6_6;
-    u32 temp_r6;
-    u32 temp_r7;
-    u32 temp_r7_2;
-    u32 temp_r7_3;
-    u32 temp_r7_4;
-    u32 temp_r7_5;
+void FreeBattle_LoadPreviewAnim(s32 animNo) {
+    u8 file[0x48];
+    u32 fileOffset;
+    s32 path;
+    u32 *packed;
+    u32 *data;
+    u32 *buffer1;
+    u32 *buffer2;
+    u32 *buffer3;
+    u32 *buffer4;
+    u8 *src1;
+    u8 *src2;
+    u8 *src3;
+    u8 *src4;
+    u8 *src5;
+    u32 dataSize;
+    u32 size1;
+    u32 size2;
+    u32 size3;
+    u32 size4;
+    u32 size5;
 
-    temp_r4 = M2C_FIELD(&data_ov120_020f3280, s32 *, 4);
+    path = gFreeBattleFilePathTable[1];
     FreeBattle_FreePreviewAnim();
-    FS_InitFile((M2C_UNK *) sp4);
-    FS_OpenFile((M2C_UNK *) sp4, temp_r4);
-    temp_r0 = OS_AllocFromHeap(0, -1, 0x4000U);
-    if (temp_r0 != NULL) {
-        FS_SeekFile((M2C_UNK *) sp4, arg0 * 4, 0);
-        FS_ReadFile((M2C_UNK *) sp4, &sp0, 4);
-        FS_SeekFile((M2C_UNK *) sp4, sp0, 0);
-        FS_ReadFile((M2C_UNK *) sp4, temp_r0, 0x4000);
-        temp_r6   = (u32) *temp_r0 >> 8;
-        temp_r0_2 = OS_AllocFromHeap(0, -1, temp_r6);
-        if (temp_r0_2 != NULL) {
-            MI_UncompressLZ8(temp_r0, temp_r0_2);
-            DC_FlushRange(temp_r0_2, temp_r6);
+    FS_InitFile((s32 *) file);
+    FS_OpenFile((s32 *) file, path);
+    packed = OS_AllocFromHeap(0, -1, 0x4000U);
+    if (packed != NULL) {
+        FS_SeekFile((s32 *) file, animNo * 4, 0);
+        FS_ReadFile((s32 *) file, &fileOffset, 4);
+        FS_SeekFile((s32 *) file, fileOffset, 0);
+        FS_ReadFile((s32 *) file, packed, 0x4000);
+        dataSize = *packed >> 8;
+        data     = OS_AllocFromHeap(0, -1, dataSize);
+        if (data != NULL) {
+            MI_UncompressLZ8(packed, data);
+            DC_FlushRange(data, dataSize);
             VBlankIntrWaitInGame();
-            temp_r7                                       = *temp_r0_2;
-            temp_r6_2                                     = (u8 *) temp_r0_2 + 4;
-            temp_r0_3                                     = OS_AllocFromHeap(0, -1, temp_r7);
-            M2C_FIELD(&data_ov120_020f4228, u32 **, 0xA4) = temp_r0_3;
-            MIi_CpuCopy16((u32 *) temp_r6_2, temp_r0_3, temp_r7);
-            temp_r7_2                                     = *(u32 *) (temp_r6_2 + temp_r7);
-            temp_r6_3                                     = temp_r6_2 + temp_r7 + 4;
-            temp_r0_4                                     = OS_AllocFromHeap(0, -1, temp_r7_2);
-            M2C_FIELD(&data_ov120_020f4228, u32 **, 0xA8) = temp_r0_4;
-            MIi_CpuCopy16((u32 *) temp_r6_3, temp_r0_4, temp_r7_2);
-            temp_r7_3                                     = *(u32 *) (temp_r6_3 + temp_r7_2);
-            temp_r6_4                                     = temp_r6_3 + temp_r7_2 + 4;
-            temp_r0_5                                     = OS_AllocFromHeap(0, -1, temp_r7_3);
-            M2C_FIELD(&data_ov120_020f4228, u32 **, 0x9C) = temp_r0_5;
-            MIi_CpuCopy16((u32 *) temp_r6_4, temp_r0_5, temp_r7_3);
-            temp_r7_4                                     = *(u32 *) (temp_r6_4 + temp_r7_3);
-            temp_r6_5                                     = temp_r6_4 + temp_r7_3 + 4;
-            temp_r0_6                                     = OS_AllocFromHeap(0, -1, temp_r7_4);
-            M2C_FIELD(&data_ov120_020f4228, u32 **, 0xA0) = temp_r0_6;
-            MIi_CpuCopy16((u32 *) temp_r6_5, temp_r0_6, temp_r7_4);
-            temp_r7_5 = *(u32 *) (temp_r6_5 + temp_r7_4);
-            temp_r6_6 = temp_r6_5 + temp_r7_4 + 4;
-            temp_r0_6 = (u32 *) 0x6400000;
-            MIi_CpuCopy16((u32 *) temp_r6_6, (u32 *) ((u8 *) temp_r0_6 + 0x9F00), temp_r7_5);
-            MIi_CpuCopy16((u32 *) (temp_r6_6 + temp_r7_5 + 4), (u32 *) 0x05000340, *(u32 *) (temp_r6_6 + temp_r7_5));
-            M2C_FIELD(&data_ov120_020f4228, s32 *, 4) = (s32) (M2C_FIELD(&data_ov120_020f4228, s32 *, 4) | 0x04000000);
-            OS_FreeToHeap(0, -1, temp_r0_2);
+            size1                             = *data;
+            src1                              = (u8 *) data + 4;
+            buffer1                           = OS_AllocFromHeap(0, -1, size1);
+            sFreeBattleMapSelect.previewAnims = buffer1;
+            MIi_CpuCopy16((u32 *) src1, buffer1, size1);
+            size2                              = *(u32 *) (src1 + size1);
+            src2                               = src1 + size1 + 4;
+            buffer2                            = OS_AllocFromHeap(0, -1, size2);
+            sFreeBattleMapSelect.previewFrames = buffer2;
+            MIi_CpuCopy16((u32 *) src2, buffer2, size2);
+            size3                             = *(u32 *) (src2 + size2);
+            src3                              = src2 + size2 + 4;
+            buffer3                           = OS_AllocFromHeap(0, -1, size3);
+            sFreeBattleMapSelect.previewCells = buffer3;
+            MIi_CpuCopy16((u32 *) src3, buffer3, size3);
+            size4                             = *(u32 *) (src3 + size3);
+            src4                              = src3 + size3 + 4;
+            buffer4                           = OS_AllocFromHeap(0, -1, size4);
+            sFreeBattleMapSelect.previewParts = buffer4;
+            MIi_CpuCopy16((u32 *) src4, buffer4, size4);
+            size5   = *(u32 *) (src4 + size4);
+            src5    = src4 + size4 + 4;
+            buffer4 = (u32 *) HW_OBJ_VRAM;
+            MIi_CpuCopy16((u32 *) src5, (u32 *) ((u8 *) buffer4 + 0x9F00), size5);
+            MIi_CpuCopy16((u32 *) (src5 + size5 + 4), (u32 *) 0x05000340, *(u32 *) (src5 + size5));
+            sFreeBattleMapSelect.previewLoaded = 1;
+            OS_FreeToHeap(0, -1, data);
         }
-        OS_FreeToHeap(0, -1, temp_r0);
+        OS_FreeToHeap(0, -1, packed);
     }
-    FS_CloseFile((M2C_UNK *) sp4);
+    FS_CloseFile((s32 *) file);
 }

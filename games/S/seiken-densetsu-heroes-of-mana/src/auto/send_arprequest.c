@@ -1,8 +1,8 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-extern u32 data_ov123_020da700;
-extern u8 data_ov123_020da710;
+extern u32 sMyIp;
+extern u8 sMyMac;
 
 void MI_CpuFill8(void *, s32, s32);
 void MI_CpuCopy8(void *, void *, s32);
@@ -18,14 +18,14 @@ void send_arprequest(u32 x) {
 
     MI_CpuFill8(buf, 0, 0x2a);
     MI_CpuFill8(buf, 0xff, 6);
-    MI_CpuCopy8(&data_ov123_020da710, buf + 6, 6);
+    MI_CpuCopy8(&sMyMac, buf + 6, 6);
     *(u16 *) (buf + 0xc)  = 0x608;
     buf[0xf]              = 1;
     buf[0x15]             = 1;
     buf[0x10]             = 8;
     *(u16 *) (buf + 0x12) = 0x406;
-    MI_CpuCopy8(&data_ov123_020da710, buf + 0x16, 6);
-    d                     = data_ov123_020da700;
+    MI_CpuCopy8(&sMyMac, buf + 0x16, 6);
+    d                     = sMyIp;
     dhi                   = (u16) (d >> 16);
     dlo                   = (u16) d;
     hi                    = (u16) (x >> 16);

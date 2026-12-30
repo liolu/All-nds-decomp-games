@@ -1,5 +1,5 @@
 #include "m2c.h"
 
-s32 OS_GetThreadPriority(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x70);
+s32 OS_GetThreadPriority(void *thread) {
+    return M2C_FIELD(thread, s32 *, 0x70);
 }

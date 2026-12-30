@@ -466,11 +466,11 @@ WMErrCode WM_SetDCFData(WMCallbackFunc callback, const u8 *destAdr, const u16 *s
     u32 wMac[2];
 
     result = WMi_CheckState(WM_STATE_DCF_CHILD);
-    if ((result) != WM_ERRCODE_SUCCESS) {
-        return (result);
+    if (result != WM_ERRCODE_SUCCESS) {
+        return result;
     };
 
-    DC_InvalidateRange(&(p->status->dcf_flag), 4);
+    DC_InvalidateRange(&p->status->dcf_flag, 4);
     if (p->status->dcf_flag == 0) {
         ((void) 0);
         return WM_ERRCODE_ILLEGAL_STATE;
@@ -491,8 +491,8 @@ WMErrCode WM_SetDCFData(WMCallbackFunc callback, const u8 *destAdr, const u16 *s
     MI_CpuCopy8(destAdr, wMac, 6);
 
     result = WMi_SendCommand(WM_APIID_SET_DCF_DATA, 4, (u32) wMac[0], (u32) wMac[1], (u32) sendData, (u32) sendDataSize);
-    if ((result) != WM_ERRCODE_SUCCESS) {
-        return (result);
+    if (result != WM_ERRCODE_SUCCESS) {
+        return result;
     };
 
     return WM_ERRCODE_OPERATING;

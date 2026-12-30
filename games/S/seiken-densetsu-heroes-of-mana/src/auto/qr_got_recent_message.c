@@ -1,5 +1,4 @@
 /* compiler: 1.2/sp3 */
-/* r30 a2: struct with real offsets (arr at 0xD8, idx at 0x100) from target asm */
 typedef int s32;
 typedef unsigned int u32;
 

@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-extern s8 data_ov123_020dfa90;
+extern s8 sAppExit;
 
 void WifiSetupApp_Exit(void) {
-    data_ov123_020dfa90 = 1;
+    sAppExit = 1;
 }

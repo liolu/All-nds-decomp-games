@@ -1,15 +1,24 @@
 #include "m2c.h"
 
-M2C_UNK TextureMemory_AddRef();                      /* extern */
-extern M2C_UNK data_ov004_020cd9a4;
+typedef struct {
+    void *vtable;
+    s32 unk_4;
+    s32 unk_8;
+    s16 unk_C;
+    s16 unk_E;
+    s8 unk_10;
+} GEngine;
 
-void *GEngine_Construct(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &data_ov004_020cd9a4;
-    M2C_FIELD(arg0, s32 *, 4)      = 0;
-    M2C_FIELD(arg0, s32 *, 8)      = 2;
-    M2C_FIELD(arg0, s16 *, 0xC)    = 0;
-    M2C_FIELD(arg0, s16 *, 0xE)    = 0;
-    M2C_FIELD(arg0, s8 *, 0x10)    = 0;
+s32 TextureMemory_AddRef();
+extern M2C_UNK gGEngineVtable;
+
+void *GEngine_Construct(GEngine *self) {
+    self->vtable = &gGEngineVtable;
+    self->unk_4  = 0;
+    self->unk_8  = 2;
+    self->unk_C  = 0;
+    self->unk_E  = 0;
+    self->unk_10 = 0;
     TextureMemory_AddRef();
-    return arg0;
+    return self;
 }

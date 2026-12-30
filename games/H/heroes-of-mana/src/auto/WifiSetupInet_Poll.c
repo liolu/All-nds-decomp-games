@@ -1,18 +1,19 @@
 #include "m2c.h"
+#include "ov123_class_state.h"
 
-s32 WifiSetup_DWC_CheckInet();                          /* extern */
-M2C_UNK WifiSetup_DWC_ProcessInet();                      /* extern */
-s32 WifiSetup_DWC_GetInetStatus();                          /* extern */
+s32 WifiSetup_DWC_CheckInet();
+s32 WifiSetup_DWC_ProcessInet();
+s32 WifiSetup_DWC_GetInetStatus();
 
-s32 WifiSetupInet_Poll(void *arg0) {
-    s32 temp_r0;
+s32 WifiSetupInet_Poll(WifiSetupInet *self) {
+    s32 status;
 
     WifiSetup_DWC_ProcessInet();
     if (WifiSetup_DWC_CheckInet() != 0) {
-        temp_r0 = WifiSetup_DWC_GetInetStatus();
-        switch (temp_r0) {                          /* irregular */
+        status = WifiSetup_DWC_GetInetStatus();
+        switch (status) {                          /* irregular */
             case 4:
-                M2C_FIELD(arg0, s8 *, 0x10) = 1;
+                self->connected = 1;
                 return 1;
             case 7:
                 return 3;

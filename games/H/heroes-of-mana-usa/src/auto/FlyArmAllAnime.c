@@ -1,9 +1,9 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-M2C_UNK FlyArmOneAnime(s32);                   /* extern */
-extern s32 data_ov000_02051548;
+s32 FlyArmOneAnime(struct FlyArmNode **);
 
 void FlyArmAllAnime(void) {
-    FlyArmOneAnime(data_ov000_02051548 + 0x250);
+    FlyArmOneAnime(&gBattle->flyArms);
 }

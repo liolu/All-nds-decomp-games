@@ -1,52 +1,51 @@
-/* near start: 1 diffs with profile "2.0/sp1p5" */
 #include "m2c.h"
 extern void Sally_DrawAnimCell(s32, s32, s32, s32);
 
-void Sally_DrawNumberSprites(u32 num, s32 x, s32 c, s32 n, s32 flag, s32 arg5, s32 type) {
-    u16 buf[10];
-    s32 base;
-    u32 d;
+void Sally_DrawNumberSprites(u32 number, s32 x, s32 y, s32 digitCount, s32 hideZeros, s32 screen, s32 style) {
+    u16 digitCells[10];
+    s32 zeroCell;
+    u32 divisor;
     s32 e;
     s32 i;
-    switch (type) {
+    switch (style) {
         case 0:
-            base = 0x67;
+            zeroCell = 0x67;
             break;
         case 1:
-            base = 0x4b;
+            zeroCell = 0x4b;
             break;
         case 2:
-            base = 0x72;
+            zeroCell = 0x72;
             break;
     }
-    if (n > 8) {
-        n = 8;
+    if (digitCount > 8) {
+        digitCount = 8;
     }
-    e = n - 1;
-    d = 1;
+    e       = digitCount - 1;
+    divisor = 1;
     for (i = 0; i < e; i++) {
-        d *= 10;
+        divisor *= 10;
     }
-    for (i = 0; i < n; i++) {
+    for (i = 0; i < digitCount; i++) {
         {
-            u32 q  = num / d;
-            buf[i] = q + base;
+            u32 q         = number / divisor;
+            digitCells[i] = q + zeroCell;
         }
-        num = num % d;
-        d   = d / 10;
+        number  = number % divisor;
+        divisor = divisor / 10;
     }
-    if (flag != 0) {
-        e = n - 1;
+    if (hideZeros != 0) {
+        e = digitCount - 1;
         for (i = 0; i < e; i++) {
-            if (base != buf[i]) {
+            if (zeroCell != digitCells[i]) {
                 break;
             }
-            buf[i] = 0;
+            digitCells[i] = 0;
         }
     }
-    for (i = 0; i < n; i++) {
-        if (buf[i] != 0) {
-            Sally_DrawAnimCell(x, c, buf[i], arg5);
+    for (i = 0; i < digitCount; i++) {
+        if (digitCells[i] != 0) {
+            Sally_DrawAnimCell(x, y, digitCells[i], screen);
         }
         x += 8;
     }

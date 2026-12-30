@@ -1,11 +1,11 @@
 #include "m2c.h"
 
-M2C_UNK SBEngineCleanup(s32);                   /* extern */
-M2C_UNK SBServerListCleanup(s32);                   /* extern */
-M2C_UNK DWCi_GsFree(s32);                   /* extern */
+s32 SBEngineCleanup(s32);
+s32 SBServerListCleanup(s32);
+s32 DWCi_GsFree(s32);
 
-void ServerBrowserFree(s32 arg0) {
-    SBServerListCleanup(arg0 + 0x4C);
-    SBEngineCleanup(arg0);
-    DWCi_GsFree(arg0);
+void ServerBrowserFree(s32 sb) {
+    SBServerListCleanup(sb + 0x4C);
+    SBEngineCleanup(sb);
+    DWCi_GsFree(sb);
 }

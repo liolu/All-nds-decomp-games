@@ -1,15 +1,15 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK WifiSetupButtonBar_Create(M2C_UNK);               /* extern */
-M2C_UNK WifiSetupApp_GetTransition(M2C_UNK, s32 *);        /* extern */
+s32 WifiSetupButtonBar_Create(s32);
+s32 WifiSetupApp_GetTransition(s32, s32 *);
 
-void WifiSetupButtonBar_Show(M2C_UNK arg0) {
-    s32 sp0;
+void WifiSetupButtonBar_Show(s32 type) {
+    s32 transition;
 
-    WifiSetupApp_GetTransition(0, &sp0);
-    if (sp0 != 1) {
+    WifiSetupApp_GetTransition(0, &transition);
+    if (transition != 1) {
         return;
     }
-    WifiSetupButtonBar_Create(arg0);
+    WifiSetupButtonBar_Create(type);
 }

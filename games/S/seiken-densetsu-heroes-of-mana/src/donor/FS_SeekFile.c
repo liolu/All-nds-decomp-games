@@ -293,14 +293,14 @@ BOOL FS_SeekFile(FSFile *p_file, s32 offset, FSSeekFileMode origin) {
         }
 
         if (offset < (s32) p_file->prop.file.top) {
-            offset = (s32) p_file->prop.file.top;
+            offset = p_file->prop.file.top;
         }
 
         if (offset > (s32) p_file->prop.file.bottom) {
-            offset = (s32) p_file->prop.file.bottom;
+            offset = p_file->prop.file.bottom;
         }
 
-        p_file->prop.file.pos = (u32) offset;
+        p_file->prop.file.pos = offset;
     }
 
     return 1;

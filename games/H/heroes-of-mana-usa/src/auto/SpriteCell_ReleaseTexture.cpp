@@ -1,13 +1,13 @@
 #include "m2c.h"
-struct VA {
+struct PooledObject {
     virtual s32 f0();
-    virtual s32 f1();
+    virtual s32 Delete();
     virtual s32 f2();
     virtual s32 f3();
     virtual s32 f4();
     virtual s32 f5();
     virtual s32 f6();
-    virtual s32 f7(void *a);
+    virtual s32 ReleaseImage(void *a);
     virtual s32 f8();
     virtual s32 f9();
     virtual s32 f10();
@@ -18,18 +18,18 @@ struct VA {
     virtual s32 f15();
 };
 extern "C" {
-void *TextureImagePool_GetInstance(void *arg0);
-void SpriteCell_ReleaseTexture(void *arg0, void *arg1) {
-    void *p;
-    s32 r;
-    p = TextureImagePool_GetInstance(arg0);
-    r = ((VA *) p)->f7(arg1);
-    if (r != 1) {
+void *TextureImagePool_GetInstance(void *cell);
+void SpriteCell_ReleaseTexture(void *cell, void *texture) {
+    void *pool;
+    s32 released;
+    pool     = TextureImagePool_GetInstance(cell);
+    released = ((PooledObject *) pool)->ReleaseImage(texture);
+    if (released != 1) {
         return;
     }
-    if (arg1 == 0) {
+    if (texture == 0) {
         return;
     }
-    ((VA *) arg1)->f1();
+    ((PooledObject *) texture)->Delete();
 }
 }

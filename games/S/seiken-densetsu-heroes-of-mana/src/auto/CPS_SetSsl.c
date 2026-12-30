@@ -1,15 +1,15 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-M2C_UNK OSi_ReferSymbol(s32);                       /* extern */
-extern M2C_UNK OSi_ThreadInfo;
+s32 OSi_ReferSymbol(s32);
+extern s32 OSi_ThreadInfo;
 
-void CPS_SetSsl(s8 arg0) {
-    void *temp_r0;
+void CPS_SetSsl(s8 useSsl) {
+    void *soc;
 
     OSi_ReferSymbol(0x02000BF8);
-    temp_r0 = M2C_FIELD(M2C_FIELD(&OSi_ThreadInfo, void **, 4), void **, 0xA4);
-    if (temp_r0 != NULL) {
-        M2C_FIELD(temp_r0, s8 *, 9) = arg0;
+    soc = M2C_FIELD(M2C_FIELD(&OSi_ThreadInfo, void **, 4), void **, 0xA4);
+    if (soc != NULL) {
+        M2C_FIELD(soc, s8 *, 9) = useSsl;
     }
 }

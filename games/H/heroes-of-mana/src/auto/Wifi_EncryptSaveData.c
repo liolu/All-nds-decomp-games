@@ -1,21 +1,21 @@
 #include "m2c.h"
 
-void Wifi_EncryptSaveData(void *arg0) {
-    s32 var_lr;
-    u32 temp_r1;
-    u32 temp_r3;
-    u32 var_r4;
-    void *temp_ip;
+void Wifi_EncryptSaveData(void *block) {
+    s32 i;
+    u32 key;
+    u32 value;
+    u32 runningKey;
+    void *ptr;
 
-    var_lr  = 0;
-    temp_r1 = (u32) (M2C_FIELD(arg0, s32 *, 4) << 8) >> 0x18;
-    var_r4  = 0;
+    i          = 0;
+    key        = GET_BITS(((s32 *) block)[1], 16, 8);
+    runningKey = 0;
     do {
-        temp_ip = arg0 + var_lr;
-        temp_r3 = M2C_FIELD(temp_ip, u8 *, 0x10);
-        var_lr += 1;
-        temp_r3                        = (u8) temp_r1 + (u8) temp_r3;
-        M2C_FIELD(temp_ip, u8 *, 0x10) = (u8) (temp_r3 + (u8) var_r4);
-        var_r4 += (u8) temp_r1;
-    } while (var_lr < 0x7FF0);
+        ptr   = block + i;
+        value = ((u8 *) ptr)[0x10];
+        i += 1;
+        value              = (u8) key + (u8) value;
+        ((u8 *) ptr)[0x10] = (u8) (value + (u8) runningKey);
+        runningKey += (u8) key;
+    } while (i < 0x7FF0);
 }

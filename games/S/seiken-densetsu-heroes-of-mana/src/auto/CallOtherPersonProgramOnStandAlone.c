@@ -11,8 +11,8 @@ extern void TouchWorkClear(void);
 extern void OverLayControl(int, u32 *);
 extern void AikyoEffect_ShowAll(void);
 extern void MakeScreenAfterOverLay(u32 *);
-extern u32 *data_ov000_0204d468;
-extern u16 *data_ov000_0204d470;
+extern u32 *gBattle;
+extern u16 *gMessage;
 
 static inline void GX_SetVisiblePlane(int p) {
     *(volatile u32 *) 0x04000000 = (*(volatile u32 *) 0x04000000 & ~0xE000) | (p << 13);
@@ -33,18 +33,18 @@ static inline void G2S_BlendNone(void) {
     *(volatile u16 *) 0x04001050 = 0;
 }
 
-int CallOtherPersonProgramOnStandAlone(int a, u32 b, u32 c) {
-    u32 sp0;
+int CallOtherPersonProgramOnStandAlone(int programNo, u32 option1, u32 option2) {
+    u32 request;
     AikyoEffect_HideAll();
-    sp0 = (sp0 & ~3) | 7;
-    sp0 = (sp0 & ~8) | ((b << 31) >> 28);
-    sp0 = (sp0 & ~0x10) | ((c << 31) >> 27);
-    sp0 = (sp0 & ~0x20) | 0x40;
-    data_ov000_0204d468[1] |= 8;
+    request = (request & ~3) | 7;
+    request = (request & ~8) | ((option1 << 31) >> 28);
+    request = (request & ~0x10) | ((option2 << 31) >> 27);
+    request = (request & ~0x20) | 0x40;
+    gBattle[1] |= 8;
     SiteStockMaskMap();
-    *(u16 *) ((char *) data_ov000_0204d470 + 0x358) &= ~4;
+    *(u16 *) ((char *) gMessage + 0x358) &= ~4;
     AllFaceReleaseInMessage();
-    if ((sp0 << 28) >> 31) {
+    if ((request << 28) >> 31) {
         FadeOutScreen(3);
     }
     ana_InitVRAM();
@@ -56,13 +56,13 @@ int CallOtherPersonProgramOnStandAlone(int a, u32 b, u32 c) {
     G2S_BlendNone();
     GXx_SetMasterBrightness_((void *) 0x0400006c, 0);
     GXx_SetMasterBrightness_((void *) 0x0400106c, 0);
-    data_ov000_0204d468[5] &= ~0x100000;
+    gBattle[5] &= ~0x100000;
     TouchWorkClear();
-    OverLayControl(a, &sp0);
+    OverLayControl(programNo, &request);
     AikyoEffect_ShowAll();
-    if ((sp0 << 26) >> 31) {
+    if ((request << 26) >> 31) {
         return 0;
     }
-    MakeScreenAfterOverLay(&sp0);
+    MakeScreenAfterOverLay(&request);
     return 1;
 }

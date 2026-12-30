@@ -1,11 +1,11 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-M2C_UNK OS_Terminate();                            /* extern */
-M2C_UNK WH_ChangeSysState(M2C_UNK);               /* extern */
+s32 OS_Terminate();
+s32 WH_ChangeSysState(s32);
 
-void WH_IndicateHandler(M2C_UNK arg0) {
-    if (M2C_FIELD(arg0, u16 *, 2) == 8) {
+void WH_IndicateHandler(s32 callback) {
+    if (M2C_FIELD(callback, u16 *, 2) == 8) {
         WH_ChangeSysState(9);
         OS_Terminate();
     }

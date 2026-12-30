@@ -1,5 +1,5 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-char data_ov123_020d6c50[4] = "mod";
-char data_ov123_020d6c54[8] = "getpdr";
+char kStatsMod[4]    = "mod";
+char kStatsGetpdr[8] = "getpdr";

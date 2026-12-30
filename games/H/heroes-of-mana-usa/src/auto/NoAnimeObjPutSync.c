@@ -1,131 +1,118 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
 typedef struct {
-    s32 x, y, z;
-} Vec;
+    s32 x, y, charNo;
+} VecXYZ;
 
-typedef struct Obj {
+typedef struct FixedSprite {
     s16 x;
     s16 y;
-    s16 z;
-    u8 p6[2];
-    u8 c8;
-    u8 c9;
-    u8 cA;
+    s16 charNo;
+    u8 charCount[2];
+    u8 oamShape;
+    u8 oamSize;
+    u8 palette;
     u8 screen : 1;
-    u8 fb1 : 1;
+    u8 unk_B_1 : 1;
     u8 type : 2;
-    u8 fb4 : 1;
-    u8 shape : 2;
-    u8 adj : 1;
-    u32 pC;
+    u8 unk_B_4 : 1;
+    u8 priority : 2;
+    u8 scrolls : 1;
+    u32 unk_C;
     u32 hflip : 1;
-    u32 tidx : 8;
-    u32 dbl : 1;
-    u32 ox : 5;
-    u32 oy : 5;
-    u32 r20 : 12;
-    Vec pos;
-    struct Obj *next;
-} Obj;
+    u32 tileIndex : 8;
+    u32 doubleSize : 1;
+    u32 offsetX : 5;
+    u32 offsetY : 5;
+    u32 unk_10_20 : 12;
+    VecXYZ pos;
+    struct FixedSprite *next;
+} FixedSprite;
 
 typedef struct {
-    s16 a0;
-    u8 p2[6];
-    u16 a8;
-    u16 aA;
-    u16 aC;
-    u8 bE;
-    u8 pF;
-    s32 l10;
-} Ent;
+    s16 attr;
+    u8 unk_2[6];
+    u16 attr0;
+    u16 attr1;
+    u16 attr2;
+    u8 priority;
+    u8 unk_F;
+    s32 unk_10;
+} OamEntry;
 
 typedef struct {
-    u8 p0[0x30];
-    s32 flags;
-    u8 p34[0x79c - 0x34];
-    Obj *head;
-} Work;
-
-typedef struct {
-    u8 p0[0x455];
-    s8 shift;
-} Work2;
-
-typedef struct {
-    u8 p0[8];
+    u8 unk_0[8];
     u16 count;
-} Cnt1;
+} OamCount;
 
-void CopyVecFx32(Vec *, Vec *);
-s32 objZahyou2ScreenZahyou(Vec *);
+void CopyVecFx32(VecXYZ *, VecXYZ *);
+s32 objZahyou2ScreenZahyou(VecXYZ *);
 void setPutObjData2(u16, s32);
-extern Work *data_ov000_02051548;
-extern Work2 *data_ov000_02051550;
-extern u8 data_ov003_020a9914[];
-extern u16 data_ov003_020aea9c;
-extern Ent data_ov003_020aeaa4[];
-extern Cnt1 data_ov003_020af99c;
-extern Ent data_ov003_020af9ac[];
+extern MessageSystem *gMessage;
+extern u8 sNoAnimeObjYOffsetTable[];
+extern OamEntry sNoAnimeOamMain[];
+extern OamCount sNoAnimeOamCountSub;
+extern OamEntry sNoAnimeOamSub[];
 
 void NoAnimeObjPutSync(void) {
-    Ent *ent[2];
-    s32 cnt[2];
-    Vec v;
-    Obj *obj;
-    s32 d;
+    OamEntry *oam[2];
+    s32 count[2];
+    VecXYZ screenPos;
+    FixedSprite *sprite;
+    s32 added;
 
-    obj = data_ov000_02051548->head;
-    if (obj == NULL) {
+    sprite = (FixedSprite *) gBattle->staticSprites;
+    if (sprite == NULL) {
         return;
     }
-    cnt[0] = data_ov003_020aea9c;
-    ent[0] = &data_ov003_020aeaa4[data_ov003_020aea9c];
-    cnt[1] = data_ov003_020af99c.count;
-    ent[1] = &data_ov003_020af9ac[data_ov003_020af99c.count];
-    while (obj != NULL) {
-        if (cnt[obj->screen] == 0x80) {
-            obj = obj->next;
+    count[0] = (*(u16 *) &gPutObjLists);
+    oam[0]   = &sNoAnimeOamMain[(*(u16 *) &gPutObjLists)];
+    count[1] = sNoAnimeOamCountSub.count;
+    oam[1]   = &sNoAnimeOamSub[sNoAnimeOamCountSub.count];
+    while (sprite != NULL) {
+        if (count[sprite->screen] == 0x80) {
+            sprite = sprite->next;
             continue;
         }
-        if (obj->adj) {
-            obj->x -= data_ov000_02051550->shift;
+        if (sprite->scrolls) {
+            sprite->x -= gMessage->scrollStep;
         }
-        if ((obj->screen == 0 && (data_ov000_02051548->flags & 0x10)) ||
-            (obj->screen == 1 && (data_ov000_02051548->flags & 0x20000))) {
-            ent[obj->screen]->a0 = -0x7FFF;
-            if (obj->type == 2) {
-                CopyVecFx32(&obj->pos, &v);
-                if (objZahyou2ScreenZahyou(&v) == 1) {
-                    obj->x = v.x - obj->ox;
-                    obj->y = v.y - obj->oy;
+        if ((sprite->screen == 0 && (gBattle->flags & 0x10)) || (sprite->screen == 1 && (gBattle->flags & 0x20000))) {
+            oam[sprite->screen]->attr = -0x7FFF;
+            if (sprite->type == 2) {
+                CopyVecFx32(&sprite->pos, &screenPos);
+                if (objZahyou2ScreenZahyou(&screenPos) == 1) {
+                    sprite->x = screenPos.x - sprite->offsetX;
+                    sprite->y = screenPos.y - sprite->offsetY;
                 } else {
-                    obj = obj->next;
+                    sprite = sprite->next;
                     continue;
                 }
             }
-            if (obj->type == 1) {
-                ent[obj->screen]->a8 = (obj->y - data_ov003_020a9914[obj->tidx]) | (obj->c8 << 14) | (obj->dbl << 13);
+            if (sprite->type == 1) {
+                oam[sprite->screen]->attr0 = (sprite->y - sNoAnimeObjYOffsetTable[sprite->tileIndex]) |
+                                             (sprite->oamShape << 14) | (sprite->doubleSize << 13);
             } else {
-                ent[obj->screen]->a8 = obj->y | (obj->c8 << 14) | (obj->dbl << 13);
+                oam[sprite->screen]->attr0 = sprite->y | (sprite->oamShape << 14) | (sprite->doubleSize << 13);
             }
-            ent[obj->screen]->a8 |= obj->hflip << 10;
-            ent[obj->screen]->aA  = (obj->x & 0x1FF) | (obj->c9 << 14);
-            ent[obj->screen]->aC  = obj->z | (obj->cA << 12) | (obj->shape << 10);
-            ent[obj->screen]->bE  = obj->shape;
-            ent[obj->screen]->l10 = 0;
-            ent[obj->screen]++;
-            cnt[obj->screen]++;
+            oam[sprite->screen]->attr0 |= sprite->hflip << 10;
+            oam[sprite->screen]->attr1    = (sprite->x & 0x1FF) | (sprite->oamSize << 14);
+            oam[sprite->screen]->attr2    = sprite->charNo | (sprite->palette << 12) | (sprite->priority << 10);
+            oam[sprite->screen]->priority = sprite->priority;
+            oam[sprite->screen]->unk_10   = 0;
+            oam[sprite->screen]++;
+            count[sprite->screen]++;
         }
-        obj = obj->next;
+        sprite = sprite->next;
     }
-    d = cnt[0] - data_ov003_020aea9c;
-    if (d != 0) {
-        setPutObjData2(d, 0);
+    added = count[0] - (*(u16 *) &gPutObjLists);
+    if (added != 0) {
+        setPutObjData2(added, 0);
     }
-    d = cnt[1] - data_ov003_020af99c.count;
-    if (d != 0) {
-        setPutObjData2(d, 1);
+    added = count[1] - sNoAnimeOamCountSub.count;
+    if (added != 0) {
+        setPutObjData2(added, 1);
     }
 }

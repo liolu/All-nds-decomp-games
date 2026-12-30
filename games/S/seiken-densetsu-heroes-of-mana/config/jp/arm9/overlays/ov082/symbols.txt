@@ -1,7 +1,7 @@
 Scenario77_SetupBattle kind:function(arm,size=0x1a4) addr:0x020cb260
 Scenario77_SetEnemyAiOrder kind:function(arm,size=0x50) addr:0x020cb404
 Scenario77_Main kind:function(arm,size=0x4d4) addr:0x020cb454
-data_ov082_020cb928 kind:data(any) addr:0x020cb928
+gScenario77PartyXTable kind:data(any) addr:0x020cb928
 data_ov082_020cb93c kind:data(any) addr:0x020cb93c ambiguous
-data_ov082_020cb944 kind:data(any) addr:0x020cb944
+gScenario77PartyZTable kind:data(any) addr:0x020cb944
 data_ov082_020cb958 kind:data(any) addr:0x020cb958 ambiguous

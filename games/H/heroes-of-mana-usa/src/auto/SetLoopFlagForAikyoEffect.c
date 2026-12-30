@@ -1,17 +1,15 @@
 /* compiler: 2.0/sp1p5 -profile */
-typedef struct {
-    char p[0x38];
-    unsigned char id;
-} O;
-extern O *Get_aONEOBJadrsByCharno(int);
+#include "game_state.h"
+
+extern Unit *Get_aONEOBJadrsByCharno(int);
 extern void SetLoopFlagAikyoEffect(int, int, int, int);
-void SetLoopFlagForAikyoEffect(int a, int ch, int c, int d) {
-    int id = -1;
-    if (ch != -1) {
-        O *o = Get_aONEOBJadrsByCharno(ch);
-        if (o) {
-            id = o->id;
+void SetLoopFlagForAikyoEffect(int effectNo, int charNo, int loop, int loopArg) {
+    int unitNo = -1;
+    if (charNo != -1) {
+        Unit *unit = Get_aONEOBJadrsByCharno(charNo);
+        if (unit) {
+            unitNo = unit->unitNo;
         }
     }
-    SetLoopFlagAikyoEffect(a, id, c, d);
+    SetLoopFlagAikyoEffect(effectNo, unitNo, loop, loopArg);
 }

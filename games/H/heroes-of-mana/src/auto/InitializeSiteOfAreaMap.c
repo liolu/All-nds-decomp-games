@@ -1,8 +1,8 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-M2C_UNK InitOfAreaMap(s32);                   /* extern */
+s32 InitOfAreaMap(s32);
 
-void InitializeSiteOfAreaMap(s32 arg0) {
-    InitOfAreaMap(arg0);
+void InitializeSiteOfAreaMap(s32 areaMap) {
+    InitOfAreaMap(areaMap);
 }

@@ -1,18 +1,19 @@
 /* compiler: 1.2/sp3  */
 #include "m2c.h"
 
-M2C_UNK NNS_SndStrmFreeChannel();                   /* extern */
+typedef struct StrmPlayer {
+    u8 pad_0[0x120];
+    s32 allocCount;
+} StrmPlayer;
 
-void SndArcStrm_FreeChannel(void *arg0) {
-    s32 temp_r1;
+s32 NNS_SndStrmFreeChannel();
 
-    temp_r1 = M2C_FIELD(arg0, s32 *, 0x120);
-    if (temp_r1 == 0) {
+void SndArcStrm_FreeChannel(StrmPlayer *player) {
+    if (player->allocCount == 0) {
         return;
     }
-    M2C_FIELD(arg0, s32 *, 0x120) = (s32) (temp_r1 - 1);
-    if (M2C_FIELD(arg0, s32 *, 0x120) != 0) {
+    if (--player->allocCount != 0) {
         return;
     }
-    NNS_SndStrmFreeChannel(arg0);
+    NNS_SndStrmFreeChannel(player);
 }

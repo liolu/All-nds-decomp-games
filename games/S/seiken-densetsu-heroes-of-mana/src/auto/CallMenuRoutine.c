@@ -24,22 +24,22 @@ void MIi_CpuClear16(s32, void *, s32);
 void ReflectSystemConfig(void);
 void Sys_LoadOverlayByIndex(s32);
 void Sys_UnloadOverlayByIndex(s32);
-extern Gm *data_ov000_0204d468;
+extern Gm *gBattle;
 
 void CallMenuRoutine(void) {
     s32 r;
     u32 t;
     Sys_LoadOverlayByIndex(0xA);
-    if (data_ov000_0204d468->f38 == -1 || data_ov000_0204d468->f24.flag != 0) {
-        MIi_CpuClear16(0, data_ov000_0204d468->fF0, 0xC);
+    if (gBattle->f38 == -1 || gBattle->f24.flag != 0) {
+        MIi_CpuClear16(0, gBattle->fF0, 0xC);
     }
-    t = data_ov000_0204d468->f10;
+    t = gBattle->f10;
     if (((t << 0xf0) >> 0x1C) - 3 <= 1U) {
-        data_ov000_0204d468->f10 = t & ~0x3C0;
+        gBattle->f10 = t & ~0x3C0;
     }
-    data_ov000_0204d468->f4 |= 0x40000;
-    r = InShipRoutine(0, data_ov000_0204d468->fF0);
-    data_ov000_0204d468->f4 &= ~0x40000;
+    gBattle->f4 |= 0x40000;
+    r = InShipRoutine(0, gBattle->fF0);
+    gBattle->f4 &= ~0x40000;
     Sys_UnloadOverlayByIndex(0xA);
     if (r == 1) {
         Sys_LoadOverlayByIndex(9);

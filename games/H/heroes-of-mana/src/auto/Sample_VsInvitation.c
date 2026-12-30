@@ -1,11 +1,12 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 void VBlankIntrWait(void);
 void InformationCuttingTrs(void);
 u32 SubWindowMessageSet(s32, s32, s32, s32);
 s32 CallTrsForLoop(u32);
-extern u8 data_ov003_020b54e8[];
-extern u8 data_ov121_020f5d60[];
+extern TrsRequestWork gTrsRequests;
+extern u8 sWirelessPlayers[];
 s32 Sample_VsInvitation(void) {
     s32 ret;
     u32 r;
@@ -19,18 +20,18 @@ s32 Sample_VsInvitation(void) {
             ret = 0xF;
             break;
         case 14:
-            (*(void (**)(void))(*(u8 **) (data_ov003_020b54e8 + 0xF44) + 0x10))();
+            ((void (*)(void)) gTrsRequests.callbacks->unk_10)();
             ret = 0xE;
             break;
         default:
             while (1) {
                 VBlankIntrWait();
-                f = (u32) (*(s32 *) (data_ov121_020f5d60 + 0x2B8) << 0x1E) >> 0x1F;
+                f = GET_BITS(*(s32 *) (sWirelessPlayers + 0x2B8), 1, 1);
                 if (f != 0) {
                     break;
                 }
                 if (CallTrsForLoop(f) == 0) {
-                    (*(void (**)(void))(*(u8 **) (data_ov003_020b54e8 + 0xF44) + 0x10))();
+                    ((void (*)(void)) gTrsRequests.callbacks->unk_10)();
                     return 0xF;
                 }
             }
@@ -50,7 +51,7 @@ s32 Sample_VsInvitation(void) {
                     ret = 0xD;
                     break;
                 case 14:
-                    (*(void (**)(void))(*(u8 **) (data_ov003_020b54e8 + 0xF44) + 0x10))();
+                    ((void (*)(void)) gTrsRequests.callbacks->unk_10)();
                     ret = 0xE;
                     break;
                 default:

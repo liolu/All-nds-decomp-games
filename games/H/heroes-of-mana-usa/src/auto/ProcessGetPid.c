@@ -1,32 +1,32 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-s32 atol();                                /* extern */
-void *ArrayNth(s32, s32);                /* extern */
-M2C_UNK CallReqCallback(s32, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
-s32 FindRequest(M2C_UNK, s32, M2C_UNK);     /* extern */
-M2C_UNK value_for_key_safe(M2C_UNK, M2C_UNK *);    /* extern */
-extern M2C_UNK data_ov123_020db3ac;
+s32 atol();
+void *ArrayNth(s32, s32);
+s32 CallReqCallback(s32, s32, s32, s32, s32);
+s32 FindRequest(s32, s32, s32);
+s32 value_for_key_safe(s32, s32 *);
+extern M2C_UNK kStatsLid;
 extern M2C_UNK data_ov123_020db3d0;
-extern s32 data_ov123_020e0e7c;
+extern s32 sStatsRequests;
 
-void ProcessGetPid(M2C_UNK arg0) {
-    M2C_UNK var_r1;
-    s32 temp_r0;
-    s32 temp_r4;
+void ProcessGetPid(s32 msg) {
+    s32 success;
+    s32 index;
+    s32 profileId;
 
-    value_for_key_safe(arg0, &data_ov123_020db3d0);
-    temp_r4 = atol();
-    value_for_key_safe(arg0, &data_ov123_020db3ac);
-    temp_r0 = FindRequest(3, atol(), 0);
-    if (temp_r0 == -1) {
+    value_for_key_safe(msg, &data_ov123_020db3d0);
+    profileId = atol();
+    value_for_key_safe(msg, &kStatsLid);
+    index = FindRequest(3, atol(), 0);
+    if (index == -1) {
         return;
     }
-    M2C_FIELD(ArrayNth(data_ov123_020e0e7c, temp_r0), s32 *, 8) = temp_r4;
-    if (temp_r4 > 0) {
-        var_r1 = 1;
+    M2C_FIELD(ArrayNth(sStatsRequests, index), s32 *, 8) = profileId;
+    if (profileId > 0) {
+        success = 1;
     } else {
-        var_r1 = 0;
+        success = 0;
     }
-    CallReqCallback(temp_r0, var_r1, 0, 0, 0);
+    CallReqCallback(index, success, 0, 0, 0);
 }

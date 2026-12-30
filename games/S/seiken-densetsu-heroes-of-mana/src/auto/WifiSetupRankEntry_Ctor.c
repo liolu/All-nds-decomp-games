@@ -1,27 +1,27 @@
 #include "m2c.h"
 
-M2C_UNK WifiSetupScore_Ctor(void *);                /* extern */
-extern M2C_UNK data_ov123_020da118;
-extern M2C_UNK data_ov123_020da308;
-extern M2C_UNK data_ov123_020da3e0;
-extern M2C_UNK data_ov123_020da414;
+s32 WifiSetupScore_Ctor(void *);
+extern M2C_UNK sDataBaseVtable2;
+extern M2C_UNK sDataBaseVtable;
+extern M2C_UNK sRankEntryVtable;
+extern M2C_UNK sRankEntryVtable2;
 
-void *WifiSetupRankEntry_Ctor(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &data_ov123_020da308;
-    M2C_FIELD(arg0, M2C_UNK **, 4) = &data_ov123_020da118;
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &data_ov123_020da3e0;
-    M2C_FIELD(arg0, M2C_UNK **, 4) = &data_ov123_020da414;
-    WifiSetupScore_Ctor(arg0 + 0x1C);
-    WifiSetupScore_Ctor(arg0 + 0x34);
-    M2C_FIELD(arg0, s16 *, 8)    = 0x7F;
-    M2C_FIELD(arg0, s16 *, 0xA)  = 0;
-    M2C_FIELD(arg0, s32 *, 0xC)  = 0;
-    M2C_FIELD(arg0, s32 *, 0x10) = 0;
-    M2C_FIELD(arg0, s16 *, 0x14) = 0;
-    M2C_FIELD(arg0, s8 *, 0x16)  = 0;
-    M2C_FIELD(arg0, s8 *, 0x17)  = 0;
-    M2C_FIELD(arg0, s16 *, 0x18) = 0;
-    M2C_FIELD(arg0, s8 *, 0x1A)  = 0;
-    M2C_FIELD(arg0, s8 *, 0x1B)  = 0;
-    return arg0;
+void *WifiSetupRankEntry_Ctor(void *entry) {
+    M2C_FIELD(entry, s32 **, 0) = &sDataBaseVtable;
+    M2C_FIELD(entry, s32 **, 4) = &sDataBaseVtable2;
+    M2C_FIELD(entry, s32 **, 0) = &sRankEntryVtable;
+    M2C_FIELD(entry, s32 **, 4) = &sRankEntryVtable2;
+    WifiSetupScore_Ctor(entry + 0x1C);
+    WifiSetupScore_Ctor(entry + 0x34);
+    M2C_FIELD(entry, s16 *, 8)    = 0x7F;
+    M2C_FIELD(entry, s16 *, 0xA)  = 0;
+    M2C_FIELD(entry, s32 *, 0xC)  = 0;
+    M2C_FIELD(entry, s32 *, 0x10) = 0;
+    M2C_FIELD(entry, s16 *, 0x14) = 0;
+    M2C_FIELD(entry, s8 *, 0x16)  = 0;
+    M2C_FIELD(entry, s8 *, 0x17)  = 0;
+    M2C_FIELD(entry, s16 *, 0x18) = 0;
+    M2C_FIELD(entry, s8 *, 0x1A)  = 0;
+    M2C_FIELD(entry, s8 *, 0x1B)  = 0;
+    return entry;
 }

@@ -1,9 +1,9 @@
 #include "m2c.h"
 
-extern M2C_UNK fsi_card_lock_id;
-extern M2C_UNK fsi_arc_rom;
+extern s32 fsi_card_lock_id;
+extern s32 fsi_arc_rom;
 
-M2C_UNK OS_DisableInterrupts();
+s32 OS_DisableInterrupts();
 void OS_RestoreInterrupts(s32 arg0);
 s32 FS_SuspendArchive(void *arc);
 void FS_ResumeArchive(void *arc);

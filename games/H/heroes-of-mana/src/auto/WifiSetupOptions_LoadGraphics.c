@@ -1,4 +1,5 @@
 /* compiler: 1.2/sp3 */
+#include "hwregs.h"
 #include "m2c.h"
 
 typedef struct {
@@ -19,11 +20,11 @@ typedef struct {
 typedef struct {
     u8 b[23];
 } S23;
-extern S22 data_ov123_020d7e50;
-extern S23 data_ov123_020d7e68;
+extern S22 sOptionsPalettePath;
+extern S23 sOptionsPushPalettePath;
 extern u8 data_ov123_020ddd7c;
 extern u8 data_ov123_020ddd94;
-extern u8 *data_ov123_020e4614;
+extern u8 *sOptionsGfxData;
 extern u8 GX_LoadBG2Scr;
 extern u8 GX_LoadBG2Char;
 
@@ -36,12 +37,12 @@ void WifiSetupOptions_LoadGraphics(void) {
     s32 i;
     u8 *pal;
 
-    a = data_ov123_020d7e50;
-    b = data_ov123_020d7e68;
+    a = sOptionsPalettePath;
+    b = sOptionsPushPalettePath;
     WifiSetup_LoadGraphics(&data_ov123_020ddd7c, &GX_LoadBG2Char);
     WifiSetup_LoadGraphics(&data_ov123_020ddd94, &GX_LoadBG2Scr);
-    data_ov123_020e4614 = WifiSetupFile_Load(WifiSetup_LocalizePath(&b), 0, 4);
-    pal                 = WifiSetupFile_Load(WifiSetup_LocalizePath(&a), 0, 4);
+    sOptionsGfxData = WifiSetupFile_Load(WifiSetup_LocalizePath(&b), 0, 4);
+    pal             = WifiSetupFile_Load(WifiSetup_LocalizePath(&a), 0, 4);
     DWCi_BM_GetWiFiInfo(&v);
     i = 0;
     if (v.x == 0) {
@@ -56,8 +57,8 @@ void WifiSetupOptions_LoadGraphics(void) {
     DC_FlushRange(pal, 0x200);
     GX_LoadBGPltt(pal, 0, 0x200);
     DWCi_ARClRelease(pal);
-    *(volatile u16 *) 0x04001008 = (*(volatile u16 *) 0x04001008 & ~3) | 3;
-    *(volatile u16 *) 0x0400100A = (*(volatile u16 *) 0x0400100A & ~3) | 3;
-    *(volatile u16 *) 0x0400000A = (*(volatile u16 *) 0x0400000A & ~3) | 3;
-    *(volatile u16 *) 0x0400000C = (*(volatile u16 *) 0x0400000C & ~3) | 3;
+    *(volatile u16 *) REG_DB_BG0CNT_ADDR = (*(volatile u16 *) REG_DB_BG0CNT_ADDR & ~3) | 3;
+    *(volatile u16 *) REG_DB_BG1CNT_ADDR = (*(volatile u16 *) REG_DB_BG1CNT_ADDR & ~3) | 3;
+    *(volatile u16 *) REG_BG1CNT_ADDR    = (*(volatile u16 *) REG_BG1CNT_ADDR & ~3) | 3;
+    *(volatile u16 *) REG_BG2CNT_ADDR    = (*(volatile u16 *) REG_BG2CNT_ADDR & ~3) | 3;
 }

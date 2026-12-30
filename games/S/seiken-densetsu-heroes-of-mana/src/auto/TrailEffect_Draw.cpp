@@ -7,55 +7,55 @@ struct Fx {
     Fx(s32 a) {
         v = a;
     }
-    Fx operator*(Fx o) const;
-    Fx operator/(int o) const;
-    Fx &operator+=(Fx o) {
-        v += o.v;
+    Fx operator*(Fx trail) const;
+    Fx operator/(int trail) const;
+    Fx &operator+=(Fx trail) {
+        v += trail.v;
         return *this;
     }
 };
 
-struct V3 {
+struct Vec3fx {
     Fx x, y, z;
-    V3() {}
-    V3(Fx a, Fx b, Fx c) :
+    Vec3fx() {}
+    Vec3fx(Fx a, Fx b, Fx base) :
         x(a),
         y(b),
-        z(c) {}
+        z(base) {}
 };
-inline V3 operator*(const V3 &v, Fx s) {
-    return V3(v.x * s, v.y * s, v.z * s);
+inline Vec3fx operator*(const Vec3fx &v, Fx s) {
+    return Vec3fx(v.x * s, v.y * s, v.z * s);
 }
-struct Col {
-    u8 r, g, b, a;
-    Col() {}
-    Col(u8 a0, u8 b0, u8 c0, u8 d0) {
-        r = a0;
-        g = b0;
-        b = c0;
-        a = d0;
+struct Color4 {
+    u8 model, g, b, a;
+    Color4() {}
+    Color4(u8 a0, u8 b0, u8 c0, u8 d0) {
+        model = a0;
+        g     = b0;
+        b     = c0;
+        a     = d0;
     }
-    Col(const Col &o) {
-        r = o.r;
-        g = o.g;
-        b = o.b;
-        a = o.a;
+    Color4(const Color4 &trail) {
+        model = trail.model;
+        g     = trail.g;
+        b     = trail.b;
+        a     = trail.a;
     }
 };
 
-struct R {
+struct Model {
     virtual void f0();
     virtual void f1();
-    virtual void setColor(const Col &);
-    virtual Col getColor();
-    virtual void f4();
+    virtual void SetColor(const Color4 &);
+    virtual Color4 GetColor();
+    virtual void length();
     virtual void f5();
-    virtual void setPos(const V3 &);
-    virtual V3 getPos();
-    virtual void f8();
+    virtual void SetPosition(const Vec3fx &);
+    virtual Vec3fx GetPosition();
+    virtual void scaleStep();
     virtual void f9();
-    virtual void setScale(const V3 &);
-    virtual V3 getScale();
+    virtual void SetScale(const Vec3fx &);
+    virtual Vec3fx GetScale();
     virtual void f12();
     virtual void f13();
     virtual void f14();
@@ -65,65 +65,65 @@ struct R {
     virtual void f18();
     virtual void f19();
     virtual void f20();
-    virtual void draw(s32);
+    virtual void Draw(s32);
 };
 
-struct Par {
+struct TrailEffectParam {
     u8 unk_00[4];
-    int f4;
-    s32 f8;
+    int length;
+    s32 scaleStep;
     u8 unk_0c[8];
-    Col col;
+    Color4 color;
 };
 
-struct Obj {
-    Par *p;
-    R *r;
+struct TrailEffect {
+    TrailEffectParam *param;
+    Model *model;
     u8 unk_08[8];
     s32 count;
-    V3 *pts;
+    Vec3fx *points;
 };
 
 extern "C" Fx Fx32_Mul(const Fx &a, Fx b);
-inline Fx Fx::operator*(Fx o) const {
-    return Fx32_Mul(*this, o);
+inline Fx Fx::operator*(Fx trail) const {
+    return Fx32_Mul(*this, trail);
 }
 extern "C" Fx Fx32_DivTo(const Fx &a, int b);
-inline Fx Fx::operator/(int o) const {
-    return Fx32_DivTo(*this, o);
+inline Fx Fx::operator/(int trail) const {
+    return Fx32_DivTo(*this, trail);
 }
 
 extern "C" {
-s32 Math_LerpInt(s32 a, s32 b, Fx c);
+s32 Math_LerpInt(s32 a, s32 b, Fx base);
 
-void TrailEffect_Draw(Obj *o, s32 arg1) {
-    Col c    = o->r->getColor();
-    s32 r    = o->p->col.r;
-    s32 g    = o->p->col.g;
-    s32 b    = o->p->col.b;
-    s32 a    = o->p->col.a;
-    V3 pos   = o->r->getPos();
-    V3 scale = o->r->getScale();
-    Fx t(0x10000);
+void TrailEffect_Draw(TrailEffect *trail, s32 engine) {
+    Color4 base  = trail->model->GetColor();
+    s32 red      = trail->param->color.model;
+    s32 green    = trail->param->color.g;
+    s32 blue     = trail->param->color.b;
+    s32 alpha    = trail->param->color.a;
+    Vec3fx pos   = trail->model->GetPosition();
+    Vec3fx scale = trail->model->GetScale();
+    Fx stretch(0x10000);
     s32 i;
-    for (i = 0; i < o->count; i++) {
-        V3 pt  = o->pts[i];
-        Par *p = o->p;
-        t += p->f8;
-        Fx u   = Fx((i + 1) << 16) / p->f4;
-        s32 nr = Math_LerpInt(c.r, r, u);
-        s32 ng = Math_LerpInt(c.g, g, u);
-        s32 nb = Math_LerpInt(c.b, b, u);
-        s32 na = Math_LerpInt(c.a, a, u);
-        if (na > 0) {
-            o->r->setColor(Col(nr, ng, nb, na));
-            o->r->setPos(pt);
-            o->r->setScale(scale * t);
-            o->r->draw(arg1);
+    for (i = 0; i < trail->count; i++) {
+        Vec3fx point            = trail->points[i];
+        TrailEffectParam *param = trail->param;
+        stretch += param->scaleStep;
+        Fx rate      = Fx((i + 1) << 16) / param->length;
+        s32 newRed   = Math_LerpInt(base.model, red, rate);
+        s32 newGreen = Math_LerpInt(base.g, green, rate);
+        s32 newBlue  = Math_LerpInt(base.b, blue, rate);
+        s32 newAlpha = Math_LerpInt(base.a, alpha, rate);
+        if (newAlpha > 0) {
+            trail->model->SetColor(Color4(newRed, newGreen, newBlue, newAlpha));
+            trail->model->SetPosition(point);
+            trail->model->SetScale(scale * stretch);
+            trail->model->Draw(engine);
         }
     }
-    o->r->setPos(pos);
-    o->r->setScale(scale);
-    o->r->setColor(c);
+    trail->model->SetPosition(pos);
+    trail->model->SetScale(scale);
+    trail->model->SetColor(base);
 }
 }

@@ -32,14 +32,14 @@ int printf(char *fmt, ...) {
         __cs_id.v  = OSi_ThreadInfo.cur->id;
         __cs_ref.v = 1;
     } else if (__cs_id.v == OSi_ThreadInfo.cur->id) {
-        __cs_ref.v = __cs_ref.v + 1;
+        __cs_ref.v += 1;
     } else {
         OS_LockMutex(data_0203e150);
         __cs_id.v  = OSi_ThreadInfo.cur->id;
         __cs_ref.v = 1;
     }
-    r          = __pformatter(&__FileWrite, data_02037bd8, fmt, (void *) ((((unsigned int) &fmt) & ~3) + 4));
-    __cs_ref.v = __cs_ref.v - 1;
+    r = __pformatter(&__FileWrite, data_02037bd8, fmt, (void *) ((((unsigned int) &fmt) & ~3) + 4));
+    __cs_ref.v -= 1;
     if (__cs_ref.v == 0) {
         OS_UnlockMutex(data_0203e150);
     }

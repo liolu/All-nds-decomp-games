@@ -1,11 +1,11 @@
 #include "m2c.h"
 
-M2C_UNK OS_Terminate();
-s32 FS_UnloadOverlay(M2C_UNK, s32);
-extern M2C_UNK data_020376e0;
+s32 OS_Terminate();
+s32 FS_UnloadOverlay(s32, s32);
+extern M2C_UNK gOverlayIdTable;
 
-void Sys_UnloadOverlayByIndex(s32 arg0) {
-    if (FS_UnloadOverlay(0, *((M2C_UNK *) ((s8 *) &data_020376e0 + (arg0 * 4)))) != 0) {
+void Sys_UnloadOverlayByIndex(s32 index) {
+    if (FS_UnloadOverlay(0, *((s32 *) ((s8 *) &gOverlayIdTable + (index * 4)))) != 0) {
         return;
     }
     OS_Terminate();

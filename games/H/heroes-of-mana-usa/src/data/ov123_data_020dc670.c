@@ -3,4 +3,4 @@
 
 extern u8 data_ov123_020dc674[];
 
-u32 data_ov123_020dc670[1] = {(u32) &data_ov123_020dc674};
+u32 sDwcBase64Table[1] = {(u32) &data_ov123_020dc674};

@@ -1,11 +1,11 @@
 #include "m2c.h"
 
-s32 FX_DivS32(u16, M2C_UNK);                    /* extern */
-extern u16 data_ov123_020e4670;
+s32 FX_DivS32(u16, s32);
+extern u16 sSettingsScroll;
 
-s32 WifiSetupSettings_GetRowItem(s32 arg0) {
+s32 WifiSetupSettings_GetRowItem(s32 row) {
     {
-        s32 hunt_t = FX_DivS32(data_ov123_020e4670, 0x1D);
-        return hunt_t + arg0;
+        s32 topItem = FX_DivS32(sSettingsScroll, 0x1D);
+        return topItem + row;
     }
 }

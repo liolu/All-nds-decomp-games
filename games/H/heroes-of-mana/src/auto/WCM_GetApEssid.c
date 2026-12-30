@@ -4,7 +4,7 @@ extern s32 OS_DisableInterrupts(void);
 extern void OS_RestoreInterrupts(s32 e);
 extern u8 *WCMi_GetSystemWork(void);
 
-u8 *WCM_GetApEssid(u16 *arg0) {
+u8 *WCM_GetApEssid(u16 *length) {
     u8 *ret;
     u16 val;
     u8 *w;
@@ -19,8 +19,8 @@ u8 *WCM_GetApEssid(u16 *arg0) {
         val = *(u16 *) (w + 0x214A);
     }
     OS_RestoreInterrupts(e);
-    if (arg0 != NULL) {
-        *arg0 = val;
+    if (length != NULL) {
+        *length = val;
     }
     return ret;
 }

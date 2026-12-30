@@ -1,24 +1,24 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
-typedef struct L {
+typedef struct LoopNode {
     u32 pad : 25;
-    u32 flag : 1;
+    u32 loop : 1;
     u32 rest : 6;
     u32 p4;
     u32 p8;
     u32 pc;
-    s32 f10;
+    s32 loopArg;
     u32 p14;
-    void *f18;
-} L;
+    void *effect;
+} LoopNode;
 void AikyoEffect_SetLoop(void *);
 
-void SetAndGoLoopFlag(L *l, u32 flag, s32 v) {
-    void *t = l->f18;
-    if (t != NULL) {
-        AikyoEffect_SetLoop(t);
+void SetAndGoLoopFlag(LoopNode *node, u32 loop, s32 arg) {
+    void *effect = node->effect;
+    if (effect != NULL) {
+        AikyoEffect_SetLoop(effect);
     } else {
-        l->flag = flag;
-        l->f10  = v;
+        node->loop    = loop;
+        node->loopArg = arg;
     }
 }

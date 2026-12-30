@@ -1,17 +1,17 @@
 #include "m2c.h"
 
-M2C_UNK DC_InvalidateRange(u16 *, M2C_UNK);
+s32 DC_InvalidateRange(u16 *, s32);
 
 s32 WMi_CheckInitialized();
 
-extern M2C_UNK wmInitialized;
+extern s32 wmInitialized;
 
 s32 WMi_CheckIdle(void) {
-    s32 temp_r0;
+    s32 result;
 
-    temp_r0 = WMi_CheckInitialized();
-    if (temp_r0 != 0) {
-        return temp_r0;
+    result = WMi_CheckInitialized();
+    if (result != 0) {
+        return result;
     }
     DC_InvalidateRange(M2C_FIELD(M2C_FIELD(&wmInitialized, void **, 4), u16 **, 4), 2);
     if ((u32) *M2C_FIELD(M2C_FIELD(&wmInitialized, void **, 4), u16 **, 4) <= 1U) {

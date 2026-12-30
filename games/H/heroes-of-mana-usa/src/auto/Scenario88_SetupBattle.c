@@ -1,34 +1,29 @@
+#include "game_state.h"
 #include "m2c.h"
 
-M2C_UNK SetLogicNoForShipIn(M2C_UNK, M2C_UNK);      /* extern */
-M2C_UNK SetLogicParaNoForShipIn(M2C_UNK, M2C_UNK);      /* extern */
-M2C_UNK AddCarisumaToParty(M2C_UNK, M2C_UNK);      /* extern */
-M2C_UNK SetDropItemBySetNo(M2C_UNK);               /* extern */
-M2C_UNK SG_setSisetuFree();                      /* extern */
-extern void *data_0203673c;
-extern void *data_ov000_02051548;
+s32 SetLogicNoForShipIn(s32, s32);
+s32 SetLogicParaNoForShipIn(s32, s32);
+s32 AddCarisumaToParty(s32, s32);
+s32 SetDropItemBySetNo(s32);
+s32 SG_setSisetuFree();
 
 void Scenario88_SetupBattle(void) {
-    s32 temp_r2;
-    s32 temp_r3;
-    s32 temp_r5;
-    s32 temp_r5_2;
+    Nation *enemy2;
+    Nation *nation;
+    Nation *nation2;
+    Nation *enemy;
 
-    if (((u32) (M2C_FIELD(data_ov000_02051548, s32 *, 0xD0) << 0x1A) >> 0x1F) != 0) {
-        M2C_FIELD(data_ov000_02051548, s32 *, 0x90) = 0x1A;
+    if (gBattle->flag_D0_5 != 0) {
+        gBattle->storyProgress = 0x1A;
     }
-    temp_r3 = (((u32) (M2C_FIELD(data_ov000_02051548, s32 *, 0x14) << 0x14) >> 0x1C) * 0x2D0) +
-              M2C_FIELD(data_0203673c, s32 *, 0x28);
-    M2C_FIELD(temp_r3, s32 *, 0x210) = (s32) ((M2C_FIELD(temp_r3, s32 *, 0x210) & ~0x3FFF) | 1);
-    temp_r5                          = (((u32) (M2C_FIELD(data_ov000_02051548, s32 *, 0x14) << 0x14) >> 0x1C) * 0x2D0) +
-              M2C_FIELD(data_0203673c, s32 *, 0x28);
-    M2C_FIELD(temp_r5, s32 *, 0x210) = (s32) ((M2C_FIELD(temp_r5, s32 *, 0x210) & 0xF0003FFF) | 0x2C000);
-    temp_r5_2                        = ((((u32) (M2C_FIELD(data_ov000_02051548, s32 *, 0x14) << 0x14) >> 0x1C) ^ 1) * 0x2D0) +
-                M2C_FIELD(data_0203673c, s32 *, 0x28);
-    M2C_FIELD(temp_r5_2, s32 *, 0x210) = (s32) ((M2C_FIELD(temp_r5_2, s32 *, 0x210) & ~0x3FFF) | 0x13);
-    temp_r2 = ((((u32) (M2C_FIELD(data_ov000_02051548, s32 *, 0x14) << 0x14) >> 0x1C) ^ 1) * 0x2D0) +
-              M2C_FIELD(data_0203673c, s32 *, 0x28);
-    M2C_FIELD(temp_r2, s32 *, 0x210) = (s32) ((M2C_FIELD(temp_r2, s32 *, 0x210) & 0xF0003FFF) | 0x38000);
+    nation         = &gGameData->nations[gBattle->myNation];
+    nation->gaia   = 1;
+    nation2        = &gGameData->nations[gBattle->myNation];
+    nation2->trent = 0xB;
+    enemy          = &gGameData->nations[(gBattle->myNation ^ 1)];
+    enemy->gaia    = 0x13;
+    enemy2         = &gGameData->nations[(gBattle->myNation ^ 1)];
+    enemy2->trent  = 0xE;
     SetDropItemBySetNo(0x5C);
     SG_setSisetuFree();
     AddCarisumaToParty(3, 2);
@@ -42,8 +37,8 @@ void Scenario88_SetupBattle(void) {
     AddCarisumaToParty(0xB, 0xA);
     SetLogicNoForShipIn(1, 1);
     SetLogicParaNoForShipIn(1, 0x3C);
-    M2C_FIELD(data_ov000_02051548, s32 *, 0x6C) = 3;
-    M2C_FIELD(data_ov000_02051548, s32 *, 0x70) = 0x19;
-    M2C_FIELD(data_ov000_02051548, s32 *, 0x74) = 5;
-    M2C_FIELD(data_ov000_02051548, s32 *, 0x78) = 0xE;
+    gBattle->aiMinSameTypeUnits = 3;
+    gBattle->aiMinUnitsForType5 = 0x19;
+    gBattle->aiMaxUnitsForType6 = 5;
+    gBattle->aiMinTotalUnits    = 0xE;
 }

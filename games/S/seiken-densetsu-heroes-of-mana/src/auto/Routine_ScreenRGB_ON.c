@@ -1,8 +1,8 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-M2C_UNK SetScreenRGB_AengineOn(s32);                   /* extern */
+s32 SetScreenRGB_AengineOn(s32);
 
-void Routine_ScreenRGB_ON(M2C_UNK arg0) {
-    SetScreenRGB_AengineOn(arg0);
+void Routine_ScreenRGB_ON(s32 unused) {
+    SetScreenRGB_AengineOn(unused);
 }

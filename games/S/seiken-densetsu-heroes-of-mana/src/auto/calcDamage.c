@@ -1,267 +1,218 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-typedef struct {
-    u32 r0 : 2;
-    u32 id : 9;
-    u32 job : 8;
-    u32 r19 : 13;
-    u8 p04[0xf - 0x4];
-    s8 pow;
-    u16 hp;
-    u8 p12[0x2e - 0x12];
-    u16 guard;
-    u32 buff;
-} St;
-
-typedef struct {
+/* one of the two results of an attack: [0] for the defender, [1] for the attacker */
+typedef struct DamageResult {
     u32 type : 3;
-    u32 b3 : 1;
-    u32 dmg : 14;
+    u32 hasStatus : 1;
+    u32 damage : 14;
     u32 status : 8;
-    u32 r26 : 6;
-} Res;
+    u32 : 6;
+} DamageResult;
 
-typedef struct {
-    u32 kind : 3;
-    u32 r3 : 19;
-    u32 fix : 1;
-    u32 r23 : 9;
-    u32 sel : 6;
-    u32 rate : 7;
-    u32 r13 : 10;
-    u32 pow : 9;
-    u32 mark;
-    u8 tail[8];
-} Atk;
+enum {
+    RESULT_NONE,
+    RESULT_DAMAGE,
+    RESULT_HEAL,
+    RESULT_DAMAGE_ADVANTAGE,
+    RESULT_STATUS_ONLY
+};
 
-typedef struct {
-    u8 p0[8];
-    Atk e[1];
-} AtkTab;
-
-typedef struct {
-    u32 r0 : 10;
-    u32 elem : 4;
-    u32 r14 : 18;
-    u8 p4[0x1c];
-} Unit;
-
-typedef struct {
-    u8 p0[8];
-    Unit e[1];
-} UnitTab;
-
-typedef struct {
-    u32 r0 : 18;
-    u32 cls : 5;
-    u32 r23 : 9;
-} Job;
-
-typedef struct {
-    u8 p0[8];
-    Job e[1];
-} JobTab;
-
-typedef struct {
-    u8 p0[4];
-    UnitTab *unit;
-    AtkTab *atk;
-    u8 p0c[4];
-    JobTab *job;
-} G;
-
-extern G *data_02038538;
-extern u8 data_ov003_020a7e00[][8];
+extern u8 gElementAffinityTable[][8];
 
 s32 GetRnd(void);
 void MIi_CpuClear16(s32, void *, s32);
 
-s32 calcDamage(St *att, St *def, s32 idx, Res *res, s32 ea, s32 eb) {
-    Atk *a;
-    s32 flagB;
-    s32 flagA;
-    Atk *atks;
-    s32 di;
-    s32 ai;
-    Unit *units;
-    s32 dmg;
-    s32 r;
-    s32 m;
+/* Fills result[] for one attack: power + attacker bonus, random 75-124%, condition effects, type affinity,
+   active
+ * attack/defense effects (bit n = effect n + 1), the attack's own effect, element modifiers, max 999. */
+s32 calcDamage(UnitStatus *attacker, UnitStatus *defender, s32 attackNo, DamageResult *result, s32 attackerEffects,
+               s32 defenderEffects) {
+    AttackParamEntry *attack;
+    s32 drainsHp;
+    s32 halvesHp;
+    AttackParamEntry *attackTable;
+    s32 defenderId;
+    s32 attackerId;
+    UnitParamEntry *unitTable;
+    s32 damage;
+    s32 roll;
+    s32 effectBit;
     s32 i;
-    u32 v;
-    s32 n;
+    u32 value;
+    s32 defenderCount;
     s32 j;
-    s32 sh;
-    u32 bf;
-    u32 sel;
-    s32 n2;
-    s32 j2;
-    s32 sh2;
-    u32 bf2;
+    s32 defenderShift;
+    u32 defenderModifiers;
+    u32 effect;
+    s32 attackerCount;
+    s32 k;
+    s32 attackerShift;
+    u32 attackerModifiers;
 
-    flagB = 0;
-    atks  = data_02038538->atk->e;
-    units = data_02038538->unit->e;
-    ai    = att->id;
-    di    = def->id;
-    a     = &atks[idx];
-    flagA = flagB;
-    MIi_CpuClear16(0, res, 8);
-    dmg       = a->pow + att->pow;
-    dmg       = dmg * (GetRnd() % 50 + 75) / 100;
-    res->type = 1;
-    if (a->kind == 2) {
-        res->type = 4;
+    drainsHp    = 0;
+    attackTable = (AttackParamEntry *) ((u8 *) gGameData->attackParams + 8);
+    unitTable   = (UnitParamEntry *) ((u8 *) gGameData->unitParams + 8);
+    attackerId  = attacker->unitId;
+    defenderId  = defender->unitId;
+    attack      = &attackTable[attackNo];
+    halvesHp    = drainsHp;
+    MIi_CpuClear16(0, result, 8);
+    damage       = attack->power + attacker->attackBonus;
+    damage       = damage * (GetRnd() % 50 + 75) / 100;
+    result->type = RESULT_DAMAGE;
+    if (attack->targetSide == 2) {
+        result->type = RESULT_STATUS_ONLY;
     }
-    r = GetRnd() % 100;
-    switch (data_02038538->job->e[att->job].cls) {
+    roll = GetRnd() % 100;
+    switch (gGameData->conditions->entries[attacker->condition].effectClass) {
         case 8:
-            if (!(def->guard & 2) && units[di].elem != 6 && r <= 10) {
-                res->b3     = 1;
-                res->status = 3;
+            if (!(defender->conditionGuards & 2) && unitTable[defenderId].type != 6 && roll <= 10) {
+                result->hasStatus = 1;
+                result->status    = 3;
             }
-            dmg += 5;
+            damage += 5;
             break;
         case 9:
-            if (!(def->guard & 4) && units[di].elem != 6 && r <= 10) {
-                res->b3     = 1;
-                res->status = 4;
+            if (!(defender->conditionGuards & 4) && unitTable[defenderId].type != 6 && roll <= 10) {
+                result->hasStatus = 1;
+                result->status    = 4;
             }
-            dmg += 5;
+            damage += 5;
             break;
         case 10:
-            if (!(def->guard & 1) && units[di].elem != 6 && r <= 10) {
-                res->b3     = 1;
-                res->status = 2;
+            if (!(defender->conditionGuards & 1) && unitTable[defenderId].type != 6 && roll <= 10) {
+                result->hasStatus = 1;
+                result->status    = 2;
             }
-            dmg += 5;
+            damage += 5;
             break;
         case 11:
-            if (!(def->guard & 8) && units[di].elem != 6 && r <= 20) {
-                res->b3     = 1;
-                res->status = 5;
+            if (!(defender->conditionGuards & 8) && unitTable[defenderId].type != 6 && roll <= 20) {
+                result->hasStatus = 1;
+                result->status    = 5;
             }
-            dmg += 5;
+            damage += 5;
             break;
         case 12:
-            if (!(def->guard & 0x10) && units[di].elem != 6 && r <= 30) {
-                res->b3     = 1;
-                res->status = 6;
+            if (!(defender->conditionGuards & 0x10) && unitTable[defenderId].type != 6 && roll <= 30) {
+                result->hasStatus = 1;
+                result->status    = 6;
             }
-            dmg += 5;
+            damage += 5;
             break;
         case 13:
-            dmg = def->hp / 2;
+            damage = defender->hp / 2;
             break;
         case 14:
-            if (r <= 20) {
-                v = units[di].elem;
-                if ((v == 6 && units[ai].elem == 6) || v != 6) {
-                    flagB = 1;
+            if (roll <= 20) {
+                value = unitTable[defenderId].type;
+                if ((value == 6 && unitTable[attackerId].type == 6) || value != 6) {
+                    drainsHp = 1;
                 }
             }
-            dmg += 5;
+            damage += 5;
             break;
         case 15:
-            if (!(def->guard & 0x40) && units[di].elem != 6 && r <= 10) {
-                res->b3     = 1;
-                res->status = 8;
+            if (!(defender->conditionGuards & 0x40) && unitTable[defenderId].type != 6 && roll <= 10) {
+                result->hasStatus = 1;
+                result->status    = 8;
             }
-            dmg += 5;
+            damage += 5;
             break;
         case 16:
-            if (!(def->guard & 0x80) && units[di].elem != 6 && r <= 10) {
-                res->b3     = 1;
-                res->status = 9;
+            if (!(defender->conditionGuards & 0x80) && unitTable[defenderId].type != 6 && roll <= 10) {
+                result->hasStatus = 1;
+                result->status    = 9;
             }
-            dmg += 5;
+            damage += 5;
             break;
     }
-    v = data_ov003_020a7e00[units[di].elem][units[ai].elem];
-    switch (v) {
+    value = gElementAffinityTable[unitTable[defenderId].type][unitTable[attackerId].type];
+    switch (value) {
         case 1:
-            dmg *= 2;
-            res->type = 3;
+            damage *= 2;
+            result->type = RESULT_DAMAGE_ADVANTAGE;
             break;
         case 2:
-            dmg >>= 1;
+            damage >>= 1;
             break;
     }
-    for (i = m = 1; i <= 15; i++, m <<= 1) {
-        if (ea & m) {
+    for (i = effectBit = 1; i <= 15; i++, effectBit <<= 1) {
+        if (attackerEffects & effectBit) {
             switch (i) {
                 case 1:
-                    dmg = dmg * 120 / 100;
+                    damage = damage * 120 / 100;
                     break;
                 case 3:
-                    dmg = dmg * 150 / 100;
+                    damage = damage * 150 / 100;
                     break;
                 case 6:
-                    if (units[ai].elem == 2) {
-                        dmg = dmg * 130 / 100;
+                    if (unitTable[attackerId].type == 2) {
+                        damage = damage * 130 / 100;
                     }
                     break;
                 case 13:
-                    if (units[ai].elem == 2) {
-                        dmg = dmg * 150 / 100;
+                    if (unitTable[attackerId].type == 2) {
+                        damage = damage * 150 / 100;
                     }
                     break;
                 case 7:
-                    if (units[ai].elem == 1) {
-                        dmg = dmg * 130 / 100;
+                    if (unitTable[attackerId].type == 1) {
+                        damage = damage * 130 / 100;
                     }
                     break;
                 case 12:
-                    if (units[ai].elem == 1) {
-                        dmg = dmg * 150 / 100;
+                    if (unitTable[attackerId].type == 1) {
+                        damage = damage * 150 / 100;
                     }
                     break;
                 case 10:
-                    if (units[ai].elem == 3) {
-                        dmg = dmg * 130 / 100;
+                    if (unitTable[attackerId].type == 3) {
+                        damage = damage * 130 / 100;
                     }
                     break;
                 case 15:
-                    if (units[ai].elem == 3) {
-                        dmg = dmg * 150 / 100;
+                    if (unitTable[attackerId].type == 3) {
+                        damage = damage * 150 / 100;
                     }
                     break;
                 case 11:
-                    if (units[ai].elem == 4) {
-                        dmg = dmg * 130 / 100;
+                    if (unitTable[attackerId].type == 4) {
+                        damage = damage * 130 / 100;
                     }
                     break;
                 case 14:
-                    if (units[ai].elem == 4) {
-                        dmg = dmg * 150 / 100;
+                    if (unitTable[attackerId].type == 4) {
+                        damage = damage * 150 / 100;
                     }
                     break;
             }
         }
-        if (eb & m) {
+        if (defenderEffects & effectBit) {
             switch (i) {
                 case 1:
-                    dmg = dmg * 80 / 100;
+                    damage = damage * 80 / 100;
                     break;
                 case 8:
-                    dmg = dmg * 70 / 100;
+                    damage = damage * 70 / 100;
                     break;
             }
         }
     }
-    if (data_02038538->job->e[def->job].cls == 2) {
+    if (gGameData->conditions->entries[defender->condition].effectClass == 2) {
         if (GetRnd() % 100 < 50) {
-            res->b3     = 1;
-            res->status = 0;
+            result->hasStatus = 1;
+            result->status    = 0;
         }
     }
-    if ((u32) (GetRnd() % 100) < a->rate) {
-        switch (a->sel) {
+    if ((u32) (GetRnd() % 100) < attack->rate) {
+        switch (attack->effectType) {
             case 18:
-                if (units[di].elem != 6) {
-                    flagA = 1;
-                    dmg   = (def->hp + 1) / 2;
+                if (unitTable[defenderId].type != 6) {
+                    halvesHp = 1;
+                    damage   = (defender->hp + 1) / 2;
                 }
                 break;
             case 2:
@@ -282,86 +233,86 @@ s32 calcDamage(St *att, St *def, s32 idx, Res *res, s32 ea, s32 eb) {
             case 19:
             case 20:
             case 23:
-                if (units[di].elem != 6) {
-                    sel = a->sel;
-                    if (sel >= 2 && sel <= 12 && (def->guard & (1 << (sel - 2)))) {
+                if (unitTable[defenderId].type != 6) {
+                    effect = attack->effectType;
+                    if (effect >= 2 && effect <= 12 && (defender->conditionGuards & (1 << (effect - 2)))) {
                         break;
                     }
-                    res->b3     = 1;
-                    res->status = a->sel;
+                    result->hasStatus = 1;
+                    result->status    = attack->effectType;
                 }
                 break;
             case 10:
-                res[1].type = 1;
-                res[1].dmg  = att->hp;
+                result[1].type   = RESULT_DAMAGE;
+                result[1].damage = attacker->hp;
                 break;
             case 21:
-                dmg *= 3;
-                res->type = 2;
-                res->b3   = 0;
-                flagB     = 0;
+                damage *= 3;
+                result->type      = RESULT_HEAL;
+                result->hasStatus = 0;
+                drainsHp          = 0;
                 break;
             case 22:
-                if (units[di].elem != 6) {
-                    res->b3     = 1;
-                    res->status = 0;
-                    res->type   = 4;
+                if (unitTable[defenderId].type != 6) {
+                    result->hasStatus = 1;
+                    result->status    = 0;
+                    result->type      = RESULT_STATUS_ONLY;
                 }
                 break;
             case 24:
-                v = units[di].elem;
-                if ((v == 6 && units[ai].elem == 6) || v != 6) {
-                    flagB = 1;
+                value = unitTable[defenderId].type;
+                if ((value == 6 && unitTable[attackerId].type == 6) || value != 6) {
+                    drainsHp = 1;
                 }
                 break;
         }
     }
-    if (res->type != 2 && res->type != 4 && flagA != 1) {
-        v = units[ai].elem;
-        if (v != 0 && v <= 4) {
-            sh = (v - 1) * 4;
-            bf = def->buff;
-            n  = (bf >> sh) & 3;
-            for (j = 0; j < n; j++) {
-                dmg <<= 1;
+    if (result->type != RESULT_HEAL && result->type != RESULT_STATUS_ONLY && halvesHp != 1) {
+        value = unitTable[attackerId].type;
+        if (value != 0 && value <= 4) {
+            defenderShift     = (value - 1) * 4;
+            defenderModifiers = defender->elementModifiers;
+            defenderCount     = (defenderModifiers >> defenderShift) & 3;
+            for (j = 0; j < defenderCount; j++) {
+                damage <<= 1;
             }
-            n = (bf >> (sh + 2)) & 3;
-            for (j = 0; j < n; j++) {
-                dmg >>= 2;
-            }
-        }
-        v = units[di].elem;
-        if (v != 0 && v <= 4) {
-            sh2 = (v - 1) * 4;
-            bf2 = att->buff;
-            n2  = (bf2 >> (sh2 + 18)) & 3;
-            for (j2 = 0; j2 < n2; j2++) {
-                dmg <<= 1;
-            }
-            n2 = (bf2 >> (sh2 + 16)) & 3;
-            for (j2 = 0; j2 < n2; j2++) {
-                dmg >>= 1;
+            defenderCount = (defenderModifiers >> (defenderShift + 2)) & 3;
+            for (j = 0; j < defenderCount; j++) {
+                damage >>= 2;
             }
         }
-    }
-    if (dmg <= 0) {
-        dmg = 0;
-    } else if (dmg > 999) {
-        dmg = 999;
-    }
-    if (a->fix) {
-        if (def->job == 3) {
-            dmg = 0;
+        value = unitTable[defenderId].type;
+        if (value != 0 && value <= 4) {
+            attackerShift     = (value - 1) * 4;
+            attackerModifiers = attacker->elementModifiers;
+            attackerCount     = (attackerModifiers >> (attackerShift + 18)) & 3;
+            for (k = 0; k < attackerCount; k++) {
+                damage <<= 1;
+            }
+            attackerCount = (attackerModifiers >> (attackerShift + 16)) & 3;
+            for (k = 0; k < attackerCount; k++) {
+                damage >>= 1;
+            }
         }
     }
-    res->dmg = dmg;
-    if (flagB == 1) {
-        res[1].type = 2;
-        res[1].dmg  = dmg;
+    if (damage <= 0) {
+        damage = 0;
+    } else if (damage > 999) {
+        damage = 999;
     }
-    if (att == def) {
-        if (a->sel == 10) {
-            res->type = 0;
+    if (attack->fix) {
+        if (defender->condition == 3) {
+            damage = 0;
+        }
+    }
+    result->damage = damage;
+    if (drainsHp == 1) {
+        result[1].type   = RESULT_HEAL;
+        result[1].damage = damage;
+    }
+    if (attacker == defender) {
+        if (attack->effectType == 10) {
+            result->type = RESULT_NONE;
         }
     }
     return 1;

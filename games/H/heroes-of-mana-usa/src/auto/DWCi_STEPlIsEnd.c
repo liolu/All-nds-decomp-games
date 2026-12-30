@@ -1,12 +1,13 @@
 #include "m2c.h"
+#include "ov123_state.h"
 
-extern void *data_ov123_020e46bc;
+extern StepBannerWork *sStepBanner;
 
 s32 DWCi_STEPlIsEnd(void) {
-    if (data_ov123_020e46bc == NULL) {
+    if (((u8 *) sStepBanner) == NULL) {
         return 1;
     }
-    if (M2C_FIELD(data_ov123_020e46bc, u8 *, 0x18) == 0) {
+    if (sStepBanner->slideOut == 0) {
         return 1;
     }
     return 0;

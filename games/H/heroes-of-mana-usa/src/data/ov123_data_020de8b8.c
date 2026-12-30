@@ -9,7 +9,7 @@ extern u8 WifiSetupStream_DeletingDtorB[];
 extern u8 WifiSetupStream_DeletingDtorC[];
 extern u8 WifiSetupStream_EmptyHookE[];
 
-u32 data_ov123_020de8b8[11] = {(u32) &WifiSetupStream_EmptyHookA,
+u32 sStreamReaderVtable[11] = {(u32) &WifiSetupStream_EmptyHookA,
                                (u32) &WifiSetupStream_DeletingDtorB,
                                0x00000000,
                                0x00000000,

@@ -1,18 +1,20 @@
 /* compiler: 2.0/sp1p5 -profile */
-typedef struct S {
-    int a;
-    struct S *b;
-} S;
+
+typedef struct TexNode {
+    int tex;
+    struct TexNode *next;
+} TexNode;
+
 extern void ReleaseTexAreaOne(int);
 extern void OS_FreeToHeap(int, int, void *);
-void deleteTexByBeforeSub(S *p) {
-    if (p) {
-        if (p->b) {
-            deleteTexByBeforeSub(p->b);
+void deleteTexByBeforeSub(TexNode *node) {
+    if (node) {
+        if (node->next) {
+            deleteTexByBeforeSub(node->next);
         }
-        ReleaseTexAreaOne(p->a);
-        if (p) {
-            OS_FreeToHeap(0, -1, p);
+        ReleaseTexAreaOne(node->tex);
+        if (node) {
+            OS_FreeToHeap(0, -1, node);
         }
     }
 }

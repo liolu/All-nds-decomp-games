@@ -1,17 +1,17 @@
 #include "m2c.h"
 
-M2C_UNK PMi_WaitBusy();
-s32 PMi_SendLEDPatternCommandAsync(M2C_UNK, M2C_UNK *, s32 *);
-extern M2C_UNK PMi_DummyCallback;
+s32 PMi_WaitBusy();
+s32 PMi_SendLEDPatternCommandAsync(s32, s32 *, s32 *);
+extern s32 PMi_DummyCallback;
 
-s32 PMi_SendLEDPatternCommand(M2C_UNK arg0) {
-    s32 sp0;
-    s32 temp_r0;
+s32 PMi_SendLEDPatternCommand(s32 pattern) {
+    s32 result;
+    s32 status;
 
-    temp_r0 = PMi_SendLEDPatternCommandAsync(arg0, &PMi_DummyCallback, &sp0);
-    if (temp_r0 != 0) {
-        return temp_r0;
+    status = PMi_SendLEDPatternCommandAsync(pattern, &PMi_DummyCallback, &result);
+    if (status != 0) {
+        return status;
     }
     PMi_WaitBusy();
-    return sp0;
+    return result;
 }

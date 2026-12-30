@@ -1,48 +1,48 @@
 /* compiler: 1.2/sp2p3 -thumb */
 #include "m2c.h"
 
-s32 AOSS_Strlen(M2C_UNK *);                 /* extern */
-s32 AOSS_Memcmp(void *, M2C_UNK *, s32);    /* extern */
-extern M2C_UNK data_ov123_020dd514;
+s32 AOSS_Strlen(s32 *);
+s32 AOSS_Memcmp(void *, s32 *, s32);
+extern M2C_UNK kAossEssid;
 
-s32 AOSS_CheckAp(u32 *arg0) {
-    u32 sp0;
-    s32 sp4;
-    s32 var_r4;
-    s32 var_r7;
-    u32 *var_r5;
-    u32 temp_r0;
-    void *var_r6;
+s32 AOSS_CheckAp(u32 *apList) {
+    u32 apCount;
+    s32 result;
+    s32 matchCount;
+    s32 i;
+    u32 *entry;
+    u32 count;
+    void *ssid;
 
-    var_r5  = arg0;
-    sp4     = 0;
-    var_r4  = 0;
-    temp_r0 = *var_r5;
-    sp0     = temp_r0;
-    if (temp_r0 == 0) {
+    entry      = apList;
+    result     = 0;
+    matchCount = 0;
+    count      = *entry;
+    apCount    = count;
+    if (count == 0) {
         return 5;
     }
-    if (temp_r0 > 0x40U) {
-        sp0 = 0x40;
+    if (count > 0x40U) {
+        apCount = 0x40;
     }
-    var_r7 = 0;
-    if ((s32) sp0 > 0) {
-        var_r6 = var_r5 + 2;
+    i = 0;
+    if ((s32) apCount > 0) {
+        ssid = entry + 2;
         do {
-            if ((M2C_FIELD(var_r5, s32 *, 0x54) & 1) && (M2C_FIELD(var_r5, s32 *, 4) == AOSS_Strlen(&data_ov123_020dd514)) &&
-                (AOSS_Memcmp(var_r6, &data_ov123_020dd514, AOSS_Strlen(&data_ov123_020dd514)) == 0)) {
-                var_r4 += 1;
+            if ((M2C_FIELD(entry, s32 *, 0x54) & 1) && (M2C_FIELD(entry, s32 *, 4) == AOSS_Strlen(&kAossEssid)) &&
+                (AOSS_Memcmp(ssid, &kAossEssid, AOSS_Strlen(&kAossEssid)) == 0)) {
+                matchCount += 1;
             }
-            var_r5 = (void *) ((u8 *) (u8 *) var_r5 + 0x54);
-            var_r6 = (void *) ((u8 *) (u8 *) var_r6 + 0x54);
-            var_r7 += 1;
-        } while (var_r7 < (s32) sp0);
+            entry = (void *) ((u8 *) (u8 *) entry + 0x54);
+            ssid  = (void *) ((u8 *) (u8 *) ssid + 0x54);
+            i += 1;
+        } while (i < (s32) apCount);
     }
-    if (var_r4 > 1) {
-        sp4 = 4;
+    if (matchCount > 1) {
+        result = 4;
     }
-    if (var_r4 == 0) {
-        sp4 = 5;
+    if (matchCount == 0) {
+        result = 5;
     }
-    return sp4;
+    return result;
 }

@@ -1,18 +1,7 @@
 /* compiler: 1.2/sp3 */
+#include "hwregs.h"
 #include "m2c.h"
-
-typedef struct {
-    void *unk_0;
-    u8 unk_4[4];
-    void *unk_8;
-    void *unk_c[2];
-    u8 unk_14[4];
-    void *unk_18[7];
-    void *unk_34;
-    u8 unk_38[4];
-    void *unk_3c;
-    u8 unk_40;
-} Scene;
+#include "ov123_state.h"
 
 typedef struct {
     u8 unk_0[0xc0];
@@ -44,7 +33,7 @@ void WifiSetupApp_SetStateFunc(void *);
 Save *WifiSetupConnections_GetEdit(void);
 u8 DWCi_BACKUPlConvMaskCidr(u8 *);
 void WifiSetupNet_LoadEdit(u8);
-void DWCi_HEAPlFree_(Scene **);
+void DWCi_HEAPlFree_(SettingsWork **);
 void MI_CpuFill8(void *, u8, u32);
 void GX_LoadOBJPltt(void *, u32, u32);
 void WifiSetupTextEntry_Init(void);
@@ -53,9 +42,8 @@ void WifiSetupConnectionTest_Init(void);
 void WifiSetupSaveScreen_Init(void);
 void WifiSetupConnectionList_Init(void);
 void WifiSetupMethodMenu_Init(void);
-extern Scene *data_ov123_020e4674;
 extern u8 data_ov123_020ddfb8[];
-extern u8 data_ov123_020e4668;
+extern u8 sSettingsFromMenu;
 
 void WifiSetupSettings_Exit(void) {
     s32 i;
@@ -69,32 +57,32 @@ void WifiSetupSettings_Exit(void) {
     if (WifiSetupFade_IsBusy(0) != 0) {
         return;
     }
-    WifiSetupTask_Destroy(0, data_ov123_020e4674->unk_0);
-    WifiSetupTask_Destroy(1, data_ov123_020e4674->unk_3c);
+    WifiSetupTask_Destroy(0, sSettings->task);
+    WifiSetupTask_Destroy(1, sSettings->unk_3C);
     for (i = 0; i < 7; i++) {
-        DWCi_OBJlDelete(data_ov123_020e4674->unk_18[i]);
+        DWCi_OBJlDelete(sSettings->unk_18[i]);
     }
-    if (data_ov123_020e4674->unk_34 != NULL) {
-        DWCi_OBJlDelete(data_ov123_020e4674->unk_34);
+    if (sSettings->unk_34 != NULL) {
+        DWCi_OBJlDelete(sSettings->unk_34);
     }
     WifiSetupScrollBar_Destroy();
     DWCi_FNTlDeleteBgLcd(0);
     WifiSetupCursor_Hide();
-    if (data_ov123_020e4674->unk_40 != 12) {
+    if (sSettings->cursorItem != 12) {
         WifiSetupMessage_Hide();
     }
     WifiSetupScreenMap_Free();
-    DWCi_ARClRelease(data_ov123_020e4674->unk_8);
+    DWCi_ARClRelease(((void *) sSettings->archive));
     for (i = 0; i < 2; i++) {
-        DWCi_ARClRelease(data_ov123_020e4674->unk_c[i]);
+        DWCi_ARClRelease(sSettings->unk_C_arr[i]);
     }
     WifiSetup_LoadGraphics(data_ov123_020ddfb8, GX_LoadOBJPltt);
     DWCi_GXlInvisible(1, 1);
     DWCi_GXlInvisible(0, 0x1d);
-    *(volatile u32 *) 0x4000010 = 0;
-    *(volatile u32 *) 0x4000018 = 0;
-    *(volatile u16 *) 0x400000c = (*(volatile u16 *) 0x400000c & 0x43) | 0xe10;
-    st                          = data_ov123_020e4674->unk_40;
+    *(volatile u32 *) REG_BG0OFS_ADDR = 0;
+    *(volatile u32 *) REG_BG2OFS_ADDR = 0;
+    *(volatile u16 *) REG_BG2CNT_ADDR = (*(volatile u16 *) REG_BG2CNT_ADDR & 0x43) | 0xe10;
+    st                                = sSettings->cursorItem;
     switch (st) {
         case 0:
         case 1:
@@ -136,7 +124,7 @@ void WifiSetupSettings_Exit(void) {
             WifiSetupApp_SetStateFunc(WifiSetupSaveScreen_Init);
             break;
         case 13:
-            if (data_ov123_020e4668 == 0) {
+            if (sSettingsFromMenu == 0) {
                 WifiSetupApp_SetTransition(2, 1);
                 WifiSetupApp_SetStateFunc(WifiSetupConnectionList_Init);
             } else {
@@ -146,5 +134,5 @@ void WifiSetupSettings_Exit(void) {
             }
             break;
     }
-    DWCi_HEAPlFree_(&data_ov123_020e4674);
+    DWCi_HEAPlFree_(&sSettings);
 }

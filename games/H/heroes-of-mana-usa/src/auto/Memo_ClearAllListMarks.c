@@ -1,9 +1,9 @@
 #include "m2c.h"
 
-M2C_UNK Memo_ClearMissionMarks();                      /* extern */
-M2C_UNK Memo_ClearCharacterMarks();                      /* extern */
-M2C_UNK Memo_ClearTopicMarks();                      /* extern */
-M2C_UNK Memo_ClearMonsterMarks();                      /* extern */
+s32 Memo_ClearMissionMarks();
+s32 Memo_ClearCharacterMarks();
+s32 Memo_ClearTopicMarks();
+s32 Memo_ClearMonsterMarks();
 
 void Memo_ClearAllListMarks(void) {
     Memo_ClearMissionMarks();

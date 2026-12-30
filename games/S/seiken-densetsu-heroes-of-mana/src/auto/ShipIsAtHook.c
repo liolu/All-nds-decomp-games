@@ -1,8 +1,9 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-M2C_UNK ShipIsAtHookByKuni(u32);                   /* extern */
+s32 ShipIsAtHookByKuni(u32);
 
-void ShipIsAtHook(M2C_UNK arg0) {
-    ShipIsAtHookByKuni((u32) (M2C_FIELD(arg0, s32 *, 8) << 5) >> 0x1C);
+void ShipIsAtHook(Unit *unit) {
+    ShipIsAtHookByKuni(unit->nation);
 }

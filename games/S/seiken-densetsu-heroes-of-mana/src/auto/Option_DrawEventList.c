@@ -1,96 +1,65 @@
 #include "m2c.h"
-
-typedef struct {
-    u32 w0;
-    u16 h4;
-    u16 h6;
-} Ent;
-
-typedef struct {
-    u32 b0 : 1;
-    u32 b1 : 1;
-    u32 b2 : 1;
-    u32 f3 : 9;
-    u32 v : 9;
-    u32 r21 : 11;
-} Row;
-
-typedef struct {
-    Row rows[259];
-    u8 p40c;
-    u8 first;
-    u8 pad40e[6];
-    u32 c0 : 8;
-    u32 more : 1;
-    u32 c9 : 23;
-} D1;
-
-typedef struct {
-    u8 pad[0xe];
-    s16 sy;
-} D2;
+#include "ov115_state.h"
 
 void Option_DrawAnimCell(s32, s32, s32, s32);
 void Option_DrawNumberSprites(u32, s32, s32, s32, s32, s32, s32);
 void Option_PushOam(s32, s32, s32, s32, s32, s32, s32, s32);
 
-extern D1 data_ov115_020e3dfc;
-extern D2 data_ov115_020e41fc;
-extern Ent data_ov115_020e4730[12][8];
+extern OptionOamEntry sOptionEventNameSprites[12][8];
 
-static inline void GetPos(const Ent *oam, u32 *x, s32 *y) {
-    *x = (oam->w0 & 0x01ff0000) >> 16;
-    *y = oam->w0 & 0x000000ff;
+static inline void GetPos(const OptionOamEntry *sprite, u32 *x, s32 *y) {
+    *x = (sprite->attr01 & 0x01ff0000) >> 16;
+    *y = sprite->attr01 & 0x000000ff;
 }
-static inline s32 GetEffect(const Ent *oam) {
+static inline s32 GetEffect(const OptionOamEntry *sprite) {
     s32 effect;
-    effect = oam->w0 & 0x00000300;
+    effect = sprite->attr01 & 0x00000300;
     if (effect == 0x100 || effect == 0x300) {
         return effect;
     }
-    return effect | (oam->w0 & 0x30000000);
+    return effect | (sprite->attr01 & 0x30000000);
 }
-static inline s32 GetShape(const Ent *oam) {
-    return oam->w0 & (0x0000c000 | 0xc0000000);
+static inline s32 GetShape(const OptionOamEntry *sprite) {
+    return sprite->attr01 & (0x0000c000 | 0xc0000000);
 }
-static inline s32 GetCharName(const Ent *oam) {
-    return oam->h4 & 0x03ff;
+static inline s32 GetCharName(const OptionOamEntry *sprite) {
+    return sprite->attr2 & 0x03ff;
 }
 
 void Option_DrawEventList(void) {
     u32 i;
     s32 j;
     s32 y;
-    s32 c;
+    s32 palette;
     u32 px;
     s32 py;
-    Ent *e;
+    OptionOamEntry *sprite;
 
-    for (i = 0; i < data_ov115_020e3dfc.more + 6; i++) {
-        if (data_ov115_020e3dfc.rows[data_ov115_020e3dfc.first + i].b1 == 0) {
+    for (i = 0; i < sOptionEventList.isScrolling + 6; i++) {
+        if (sOptionEventList.cells[sOptionEventList.topRow + i].shown == 0) {
             continue;
         }
-        y = data_ov115_020e41fc.sy + 0x30 + i * 0x18;
-        if (data_ov115_020e3dfc.rows[data_ov115_020e3dfc.first + i].b0 != 0) {
+        y = sOptionEventScrollBase.scrollOffset + 0x30 + i * 0x18;
+        if (sOptionEventList.cells[sOptionEventList.topRow + i].isNew != 0) {
             Option_DrawAnimCell(0x12, y + 10, 0x53, 1);
         }
-        if (data_ov115_020e3dfc.rows[data_ov115_020e3dfc.first + i].v < 100) {
-            Option_DrawNumberSprites(data_ov115_020e3dfc.rows[data_ov115_020e3dfc.first + i].v, 0xe, y + 2, 2, 0, 1,
-                                     data_ov115_020e3dfc.rows[data_ov115_020e3dfc.first + i].b2 * 10 + 0x30);
+        if (sOptionEventList.cells[sOptionEventList.topRow + i].eventNumber < 100) {
+            Option_DrawNumberSprites(sOptionEventList.cells[sOptionEventList.topRow + i].eventNumber, 0xe, y + 2, 2, 0, 1,
+                                     sOptionEventList.cells[sOptionEventList.topRow + i].sel * 10 + 0x30);
         } else {
-            Option_DrawNumberSprites(data_ov115_020e3dfc.rows[data_ov115_020e3dfc.first + i].v, 10, y + 2, 3, 0, 1,
-                                     data_ov115_020e3dfc.rows[data_ov115_020e3dfc.first + i].b2 * 10 + 0x30);
+            Option_DrawNumberSprites(sOptionEventList.cells[sOptionEventList.topRow + i].eventNumber, 10, y + 2, 3, 0, 1,
+                                     sOptionEventList.cells[sOptionEventList.topRow + i].sel * 10 + 0x30);
         }
-        if (data_ov115_020e3dfc.rows[data_ov115_020e3dfc.first + i].b2 != 0) {
-            c = 0xd;
+        if (sOptionEventList.cells[sOptionEventList.topRow + i].sel != 0) {
+            palette = 0xd;
         } else {
-            c = 0xf;
+            palette = 0xf;
         }
         for (j = 0; j < 6; j++) {
-            e = &data_ov115_020e4730[(s32) (data_ov115_020e3dfc.first + i) % 12][j];
-            GetPos(e, &px, &py);
-            Option_PushOam(px + 0x20, py + y - 4, c, GetCharName(e), GetEffect(e), GetShape(e), 1, 0);
+            sprite = &sOptionEventNameSprites[(s32) (sOptionEventList.topRow + i) % 12][j];
+            GetPos(sprite, &px, &py);
+            Option_PushOam(px + 0x20, py + y - 4, palette, GetCharName(sprite), GetEffect(sprite), GetShape(sprite), 1, 0);
         }
-        Option_DrawAnimCell(0x76, y + 2, data_ov115_020e3dfc.rows[data_ov115_020e3dfc.first + i].b2 + 0x2e, 1);
+        Option_DrawAnimCell(0x76, y + 2, sOptionEventList.cells[sOptionEventList.topRow + i].sel + 0x2e, 1);
     }
 }

@@ -15,7 +15,7 @@ void DWCi_LoginAsync();
 void DWCi_FriendProcess();
 void DWCi_MatchProcess(s32);
 void DWCi_TransportProcess();
-extern u8 *data_ov123_020e1748;
+extern u8 *stpDwcCnt;
 extern u8 DWCi_GPRecvBuddyMessageCallback;
 extern u8 DWCi_GPErrorCallback;
 extern u8 DWCi_GPRecvBuddyStatusCallback;
@@ -25,36 +25,36 @@ void DWC_ProcessFriendsMatch(void) {
     if (DWC_UpdateConnection() != 0) {
         DWCs_ForceShutdown();
     }
-    if (data_ov123_020e1748 == NULL) {
+    if (stpDwcCnt == NULL) {
         return;
     }
-    if (*(u32 *) (data_ov123_020e1748 + 0x24) == 0) {
+    if (*(u32 *) (stpDwcCnt + 0x24) == 0) {
         return;
     }
     if (DWCi_IsError() != 0) {
         return;
     }
-    switch (*(u32 *) (data_ov123_020e1748 + 0x24)) {
+    switch (*(u32 *) (stpDwcCnt + 0x24)) {
         case 1:
             switch (GSIAvailableCheckThink()) {
                 case 1:
-                    gpInitialize(data_ov123_020e1748 + 0x1C, *(s32 *) (data_ov123_020e1748 + 0xA0), 0);
+                    gpInitialize(stpDwcCnt + 0x1C, *(s32 *) (stpDwcCnt + 0xA0), 0);
                     if (DWCi_HandleGPError() != 0) {
                         return;
                     }
-                    gpSetCallback(data_ov123_020e1748 + 0x1C, 0, &DWCi_GPErrorCallback, 0);
+                    gpSetCallback(stpDwcCnt + 0x1C, 0, &DWCi_GPErrorCallback, 0);
                     if (DWCi_HandleGPError() != 0) {
                         return;
                     }
-                    gpSetCallback(data_ov123_020e1748 + 0x1C, 3, &DWCi_GPRecvBuddyMessageCallback, 0);
+                    gpSetCallback(stpDwcCnt + 0x1C, 3, &DWCi_GPRecvBuddyMessageCallback, 0);
                     if (DWCi_HandleGPError() != 0) {
                         return;
                     }
-                    gpSetCallback(data_ov123_020e1748 + 0x1C, 1, &DWCi_GPRecvBuddyRequestCallback, 0);
+                    gpSetCallback(stpDwcCnt + 0x1C, 1, &DWCi_GPRecvBuddyRequestCallback, 0);
                     if (DWCi_HandleGPError() != 0) {
                         return;
                     }
-                    gpSetCallback(data_ov123_020e1748 + 0x1C, 2, &DWCi_GPRecvBuddyStatusCallback, 0);
+                    gpSetCallback(stpDwcCnt + 0x1C, 2, &DWCi_GPRecvBuddyStatusCallback, 0);
                     if (DWCi_HandleGPError() != 0) {
                         return;
                     }
@@ -84,19 +84,19 @@ void DWC_ProcessFriendsMatch(void) {
         case 6:
             DWCi_TransportProcess();
             DWCi_FriendProcess();
-            if (*(volatile u8 *) (data_ov123_020e1748 + 0x369) == 2 || *(volatile u8 *) (data_ov123_020e1748 + 0x369) == 3) {
+            if (*(volatile u8 *) (stpDwcCnt + 0x369) == 2 || *(volatile u8 *) (stpDwcCnt + 0x369) == 3) {
                 DWCi_MatchProcess(1);
-            } else if (*(s32 *) data_ov123_020e1748 != 0) {
+            } else if (*(s32 *) stpDwcCnt != 0) {
                 DWCi_MatchProcess(0);
             }
             break;
     }
-    if (data_ov123_020e1748[0x36C] != 1) {
+    if (stpDwcCnt[0x36C] != 1) {
         return;
     }
-    if (*(s32 *) (data_ov123_020e1748 + 0x364) != 0) {
+    if (*(s32 *) (stpDwcCnt + 0x364) != 0) {
         qr2_shutdown();
-        *(s32 *) (data_ov123_020e1748 + 0x364) = 0;
+        *(s32 *) (stpDwcCnt + 0x364) = 0;
     }
-    data_ov123_020e1748[0x36C] = 0;
+    stpDwcCnt[0x36C] = 0;
 }

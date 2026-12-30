@@ -1,37 +1,37 @@
 #include "m2c.h"
 
-M2C_UNK OSi_RemoveSpecifiedLinkFromQueue(s32, void *);
+s32 OSi_RemoveSpecifiedLinkFromQueue(s32, void *);
 
-M2C_UNK OSi_RemoveThreadFromList(void *);
+s32 OSi_RemoveThreadFromList(void *);
 
-M2C_UNK OS_WakeupThread(void *);
+s32 OS_WakeupThread(void *);
 
-M2C_UNK OSi_RescheduleThread();
+s32 OSi_RescheduleThread();
 
-M2C_UNK OS_DisableScheduler();
+s32 OS_DisableScheduler();
 
-M2C_UNK OS_EnableScheduler();
+s32 OS_EnableScheduler();
 
-M2C_UNK OSi_UnlockAllMutex(void *);
+s32 OSi_UnlockAllMutex(void *);
 
-M2C_UNK OS_Terminate();
+s32 OS_Terminate();
 
-extern M2C_UNK OSi_SystemCallbackInSwitchThread;
+extern s32 OSi_SystemCallbackInSwitchThread;
 
 void OSi_ExitThread_Destroy(void) {
-    s32 temp_r0;
-    void *temp_r4;
+    s32 queue;
+    void *thread;
 
-    temp_r4 = *M2C_FIELD(&OSi_SystemCallbackInSwitchThread, void ***, 8);
+    thread = *M2C_FIELD(&OSi_SystemCallbackInSwitchThread, void ***, 8);
     OS_DisableScheduler();
-    OSi_UnlockAllMutex(temp_r4);
-    temp_r0 = M2C_FIELD(temp_r4, s32 *, 0x78);
-    if (temp_r0 != 0) {
-        OSi_RemoveSpecifiedLinkFromQueue(temp_r0, temp_r4);
+    OSi_UnlockAllMutex(thread);
+    queue = M2C_FIELD(thread, s32 *, 0x78);
+    if (queue != 0) {
+        OSi_RemoveSpecifiedLinkFromQueue(queue, thread);
     }
-    OSi_RemoveThreadFromList(temp_r4);
-    M2C_FIELD(temp_r4, s32 *, 0x64) = 2;
-    OS_WakeupThread(temp_r4 + 0x9C);
+    OSi_RemoveThreadFromList(thread);
+    M2C_FIELD(thread, s32 *, 0x64) = 2;
+    OS_WakeupThread(thread + 0x9C);
     OS_EnableScheduler();
     OSi_RescheduleThread();
     OS_Terminate();

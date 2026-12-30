@@ -1,59 +1,43 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-typedef struct ObjNode {
-    s16 a;
-    u8 pad2[0xc];
-    u8 pri;
-    u8 padf;
-    struct ObjNode *next;
-} ObjNode;
-
-typedef struct ObjList {
-    u16 n;
-    u16 pad;
-    ObjNode *head;
-    ObjNode nodes[192];
-} ObjList;
-
-extern ObjList data_ov003_020aea9c[];
-
 void setPutObjData2(u16 cnt, s32 idx) {
-    ObjNode *p;
-    ObjNode **pp;
+    PutObjNode *p;
+    PutObjNode **pp;
     s16 a;
     s32 pri;
     u16 i;
 
-    if (cnt + ((ObjList *) ((u8 *) data_ov003_020aea9c + idx * sizeof(ObjList)))->n >= 0x80) {
-        cnt = 0x80 - ((ObjList *) ((u8 *) data_ov003_020aea9c + idx * sizeof(ObjList)))->n;
+    if (cnt + ((PutObjList *) ((u8 *) gPutObjLists + idx * sizeof(PutObjList)))->count >= 0x80) {
+        cnt = 0x80 - ((PutObjList *) ((u8 *) gPutObjLists + idx * sizeof(PutObjList)))->count;
     }
     for (i = 0; i < cnt - 1; i++) {
-        ((ObjList *) ((u8 *) data_ov003_020aea9c + idx * sizeof(ObjList)))
-            ->nodes[i + ((ObjList *) ((u8 *) data_ov003_020aea9c + idx * sizeof(ObjList)))->n]
-            .next = &((ObjList *) ((u8 *) data_ov003_020aea9c + idx * sizeof(ObjList)))
-                         ->nodes[i + ((ObjList *) ((u8 *) data_ov003_020aea9c + idx * sizeof(ObjList)))->n + 1];
+        ((PutObjList *) ((u8 *) gPutObjLists + idx * sizeof(PutObjList)))
+            ->nodes[i + ((PutObjList *) ((u8 *) gPutObjLists + idx * sizeof(PutObjList)))->count]
+            .next = &((PutObjList *) ((u8 *) gPutObjLists + idx * sizeof(PutObjList)))
+                         ->nodes[i + ((PutObjList *) ((u8 *) gPutObjLists + idx * sizeof(PutObjList)))->count + 1];
     }
-    data_ov003_020aea9c[idx].nodes[cnt + data_ov003_020aea9c[idx].n - 1].next = 0;
-    if (data_ov003_020aea9c[idx].n == 0) {
-        data_ov003_020aea9c[idx].head = &data_ov003_020aea9c[idx].nodes[data_ov003_020aea9c[idx].n];
+    gPutObjLists[idx].nodes[cnt + gPutObjLists[idx].count - 1].next = 0;
+    if (gPutObjLists[idx].count == 0) {
+        gPutObjLists[idx].nextNode = &gPutObjLists[idx].nodes[gPutObjLists[idx].count];
     } else {
-        a   = data_ov003_020aea9c[idx].nodes[data_ov003_020aea9c[idx].n].a;
-        p   = data_ov003_020aea9c[idx].head;
-        pri = data_ov003_020aea9c[idx].nodes[data_ov003_020aea9c[idx].n].pri;
-        pp  = &data_ov003_020aea9c[idx].head;
+        a   = gPutObjLists[idx].nodes[gPutObjLists[idx].count].depth;
+        p   = gPutObjLists[idx].nextNode;
+        pri = gPutObjLists[idx].nodes[gPutObjLists[idx].count].pri;
+        pp  = &gPutObjLists[idx].nextNode;
         do {
             if (pri < p->pri) {
                 break;
             }
-            if (pri == p->pri && a <= p->a) {
+            if (pri == p->pri && a <= p->depth) {
                 break;
             }
             pp = &p->next;
             p  = p->next;
         } while (p != 0);
-        data_ov003_020aea9c[idx].nodes[cnt + data_ov003_020aea9c[idx].n - 1].next = p;
-        *pp = &data_ov003_020aea9c[idx].nodes[data_ov003_020aea9c[idx].n];
+        gPutObjLists[idx].nodes[cnt + gPutObjLists[idx].count - 1].next = p;
+        *pp                                                             = &gPutObjLists[idx].nodes[gPutObjLists[idx].count];
     }
-    ((ObjList *) ((u8 *) data_ov003_020aea9c + idx * sizeof(ObjList)))->n += cnt;
+    ((PutObjList *) ((u8 *) gPutObjLists + idx * sizeof(PutObjList)))->count += cnt;
 }

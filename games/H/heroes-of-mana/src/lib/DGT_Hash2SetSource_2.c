@@ -2,66 +2,74 @@
 #include "engine.h"
 #include "m2c.h"
 
-void MI_CpuCopy8(M2C_UNK, M2C_UNK, M2C_UNK);
-extern M2C_UNK (*data_02035c9c)(s32, s32, s32);
+typedef struct DGTHash2Context {
+    u32 state[5];
+    u32 bitsLo;
+    s32 bitsHi;
+    s32 bufferedSize;
+    u8 buffer[0x40];
+} DGTHash2Context;
 
-void DGT_Hash2SetSource(s32 arg0, s32 arg1, s32 arg2) {
-    s32 temp_r1_2;
-    s32 temp_r4;
-    s32 temp_r5;
-    s32 var_r4;
-    s32 var_r6;
-    s32 var_r7;
-    u32 temp_r0;
-    u32 temp_r1;
+void MI_CpuCopy8(s32, s32, s32);
+extern s32 (*sDayOfYearTable)(s32, s32, s32);
 
-    var_r6  = arg2;
-    var_r7  = arg1;
-    temp_r5 = arg0 + 0x20;
-    if (var_r6 == 0) {
+void DGT_Hash2SetSource(s32 context, s32 src, s32 len) {
+    s32 used;
+    s32 fill;
+    s32 block;
+    s32 bulkLen;
+    s32 remaining;
+    s32 data;
+    u32 oldBits;
+    u32 newBits;
+
+    remaining = len;
+    data      = src;
+    block     = context + 0x20;
+    if (remaining == 0) {
         return;
     }
-    temp_r0 = M2C_FIELD(arg0, u32 *, 0x14);
-    temp_r1 = temp_r0 + (var_r6 * 8);
-    if (temp_r1 < temp_r0) {
-        M2C_FIELD(arg0, s32 *, 0x18) = (s32) (M2C_FIELD(arg0, s32 *, 0x18) + 1);
+    oldBits = ((DGTHash2Context *) context)->bitsLo;
+    newBits = oldBits + (remaining * 8);
+    if (newBits < oldBits) {
+        ((DGTHash2Context *) context)->bitsHi += 1;
     }
-    M2C_FIELD(arg0, s32 *, 0x18) = (s32) (M2C_FIELD(arg0, s32 *, 0x18) + ((u32) var_r6 >> 0x1D));
-    M2C_FIELD(arg0, u32 *, 0x14) = temp_r1;
-    temp_r1_2                    = M2C_FIELD(arg0, s32 *, 0x1C);
-    if (temp_r1_2 != 0) {
-        if ((u32) (temp_r1_2 + var_r6) >= 0x40U) {
-            temp_r4 = 0x40 - temp_r1_2;
-            MI_CpuCopy8(var_r7, temp_r5 + temp_r1_2, temp_r4);
-            var_r6 -= temp_r4;
-            var_r7 += temp_r4;
-            data_02035c9c(arg0, temp_r5, 0x40);
-            M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+    ((DGTHash2Context *) context)->bitsHi += (u32) remaining >> 0x1D;
+    ((DGTHash2Context *) context)->bitsLo = newBits;
+    used                                  = ((DGTHash2Context *) context)->bufferedSize;
+    if (used != 0) {
+        if ((u32) (used + remaining) >= 0x40U) {
+            fill = 0x40 - used;
+            MI_CpuCopy8(data, block + used, fill);
+            remaining -= fill;
+            data += fill;
+            sDayOfYearTable(context, block, 0x40);
+            ((DGTHash2Context *) context)->bufferedSize = 0;
             goto block_8;
         }
-        MI_CpuCopy8(var_r7, temp_r5 + temp_r1_2, var_r6);
-        M2C_FIELD(arg0, s32 *, 0x1C) = (s32) (M2C_FIELD(arg0, s32 *, 0x1C) + var_r6);
+        MI_CpuCopy8(data, block + used, remaining);
+        ((DGTHash2Context *) context)->bufferedSize += remaining;
         return;
     }
 block_8:
-    if ((u32) var_r6 >= 0x40U) {
-        var_r4 = var_r6 & ~0x3F;
-        var_r6 -= var_r4;
-        if (!(var_r7 & 3)) {
-            data_02035c9c(arg0, var_r7, var_r4);
-            var_r7 += var_r4;
+    if ((u32) remaining >= 0x40U) {
+        bulkLen = remaining & ~0x3F;
+        remaining -= bulkLen;
+        if (!(data & 3)) {
+            sDayOfYearTable(context, data, bulkLen);
+            data += bulkLen;
         } else {
             do {
-                MI_CpuCopy8(var_r7, temp_r5, 0x40);
-                var_r7 += 0x40;
-                data_02035c9c(arg0, temp_r5, 0x40);
-                var_r4 -= 0x40;
-            } while (var_r4 > 0);
+                MI_CpuCopy8(data, block, 0x40);
+                data += 0x40;
+                sDayOfYearTable(context, block, 0x40);
+                bulkLen -= 0x40;
+            } while (bulkLen > 0);
         }
     }
-    M2C_FIELD(arg0, s32 *, 0x1C) = var_r6;
-    if (var_r6 == 0) {
+    ((DGTHash2Context *) context)->bufferedSize = remaining;
+    if (remaining == 0) {
         return;
     }
-    MI_CpuCopy8(var_r7, temp_r5, var_r6);
+    MI_CpuCopy8(data, block, remaining);
 }

@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK NNSi_SndCaptureEndSleep();
+s32 NNSi_SndCaptureEndSleep();
 
 void SndMain_EndSleep(void) {
     NNSi_SndCaptureEndSleep();

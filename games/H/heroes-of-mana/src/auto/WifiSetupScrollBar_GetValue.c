@@ -1,7 +1,6 @@
 #include "m2c.h"
-
-extern void *data_ov123_020e46c8;
+#include "ov123_state.h"
 
 u8 WifiSetupScrollBar_GetValue(void) {
-    return M2C_FIELD(data_ov123_020e46c8, u8 *, 0x1A);
+    return sScrollBar->thumbPos;
 }

@@ -1,4 +1,5 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
 typedef struct AnaReq {
@@ -7,34 +8,10 @@ typedef struct AnaReq {
     s32 attr;
 } AnaReq;
 
-typedef struct TexInfo {
-    u8 unk_0[4];
-    u16 tex;
-    u16 pltt;
-    u8 unk_8[8];
-    u32 *plttAddr;
-} TexInfo;
-
-typedef struct Model {
-    u32 type : 2;
-    u32 attr : 10;
-    u32 rest : 20;
-    u8 unk_4[4];
-    u32 texAddr;
-    u8 unk_c[8];
-    TexInfo *info;
-    struct Model *next;
-} Model;
-
-typedef struct Cur {
+typedef struct CurrentModel {
     u32 unk_0;
-    TexInfo *info;
-} Cur;
-
-typedef struct World {
-    u8 unk_0[0x2D0];
-    Model *models;
-} World;
+    ModelTexInfo *info;
+} CurrentModel;
 
 void *ReadAnaFile(s32, AnaReq *, s32 *);
 void VBlankIntrWaitInGame(void);
@@ -47,56 +24,55 @@ void GX_LoadTexPltt(const void *, u32, u32);
 void GX_EndLoadTexPltt(void);
 void OS_FreeToHeap(u32, s32, void *);
 
-extern World *data_ov000_0204d468;
-extern Cur data_ov003_020aa920;
+extern CurrentModel gCurModel;
 
 void RestoreModelTextureAndPalette(void) {
-    s32 sz;
-    AnaReq req;
-    Model *m;
-    void *buf;
+    s32 size;
+    AnaReq request;
+    ModelType *model;
+    void *data;
 
-    m = data_ov000_0204d468->models;
-    if (m == NULL) {
+    model = gBattle->modelTypes;
+    if (model == NULL) {
         return;
     }
     do {
-        data_ov003_020aa920.info = m->info;
-        switch (m->type) {
+        gCurModel.info = model->info;
+        switch (model->type) {
             case 1:
-                req.mode = 2;
+                request.mode = 2;
                 break;
             case 0:
             default:
-                req.mode = 1;
+                request.mode = 1;
                 break;
         }
-        if (data_ov003_020aa920.info->tex != 0) {
-            req.pal  = 0;
-            req.attr = m->attr;
-            buf      = ReadAnaFile(3, &req, &sz);
+        if (gCurModel.info->texOffset != 0) {
+            request.pal  = 0;
+            request.attr = model->attr;
+            data         = ReadAnaFile(3, &request, &size);
             VBlankIntrWaitInGame();
             DC_FlushAll();
             GX_BeginLoadTex();
-            GX_LoadTex(buf, m->texAddr, sz);
+            GX_LoadTex(data, model->texAddr, size);
             GX_EndLoadTex();
-            if (buf != NULL) {
-                OS_FreeToHeap(0, -1, buf);
+            if (data != NULL) {
+                OS_FreeToHeap(0, -1, data);
             }
         }
-        if (data_ov003_020aa920.info->pltt != 0) {
-            req.pal  = 1;
-            req.attr = m->attr;
-            buf      = ReadAnaFile(3, &req, &sz);
+        if (gCurModel.info->paletteOffset != 0) {
+            request.pal  = 1;
+            request.attr = model->attr;
+            data         = ReadAnaFile(3, &request, &size);
             VBlankIntrWaitInGame();
             DC_FlushAll();
             GX_BeginLoadTexPltt();
-            GX_LoadTexPltt(buf, *data_ov003_020aa920.info->plttAddr, sz);
+            GX_LoadTexPltt(data, *gCurModel.info->paletteAddr, size);
             GX_EndLoadTexPltt();
-            if (buf != NULL) {
-                OS_FreeToHeap(0, -1, buf);
+            if (data != NULL) {
+                OS_FreeToHeap(0, -1, data);
             }
         }
-        m = m->next;
-    } while (m != NULL);
+        model = model->next;
+    } while (model != NULL);
 }

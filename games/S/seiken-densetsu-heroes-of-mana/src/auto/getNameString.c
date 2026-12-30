@@ -10,12 +10,12 @@ typedef struct {
     u8 *names[18];
     E tab[1];
 } X;
-extern X *data_ov000_0204d470;
+extern X *gMessage;
 u8 *ReadOneString(u8 *, s32, s32 *);
 
 u8 *getNameString(s32 i, s32 j, s32 *len) {
-    if (j >= data_ov000_0204d470->tab[i].n) {
+    if (j >= gMessage->tab[i].n) {
         j = 0;
     }
-    return ReadOneString(data_ov000_0204d470->names[i], j, len);
+    return ReadOneString(gMessage->names[i], j, len);
 }

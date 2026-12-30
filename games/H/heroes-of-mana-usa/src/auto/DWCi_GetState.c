@@ -1,10 +1,9 @@
 #include "m2c.h"
-
-extern void *data_ov123_020e1728;
+#include "ov123_state.h"
 
 s32 DWCi_GetState(void) {
-    if (data_ov123_020e1728 != NULL) {
-        return M2C_FIELD(data_ov123_020e1728, s32 *, 0x24);
+    if (((u8 *) stpDwcCnt) != NULL) {
+        return stpDwcCnt->state;
     }
     return 0;
 }

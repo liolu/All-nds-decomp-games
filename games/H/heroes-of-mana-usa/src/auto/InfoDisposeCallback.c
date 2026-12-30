@@ -1,5 +1,5 @@
 #include "m2c.h"
 
-void InfoDisposeCallback(s32 arg0, s32 arg1, void *arg2) {
-    M2C_FIELD(arg2, s32 *, 0x8C) = 0;
+void InfoDisposeCallback(s32 unused, s32 unused2, void *arc) {
+    M2C_FIELD(arc, s32 *, 0x8C) = 0;
 }

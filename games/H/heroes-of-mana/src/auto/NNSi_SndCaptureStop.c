@@ -13,8 +13,8 @@ extern struct SndCtx {
     u32 t0;
     u32 t1;
     s32 sh;
-} data_020371b0;
-extern u8 data_02037170[];
+} sCaptureContext;
+extern u8 sCaptureMsgQueue[];
 void SND_StopTimer(u32, u32, u32, u32);
 s32 SND_GetCurrentCommandTag(void);
 void SND_FlushCommand(s32);
@@ -26,7 +26,7 @@ void NNS_SndFreeAlarm(s32);
 void SND_SetOutputSelector(s32, s32, s32, s32);
 
 void NNSi_SndCaptureStop(void) {
-    struct SndCtx *c = &data_020371b0;
+    struct SndCtx *c = &sCaptureContext;
     s32 tag;
     s32 hasAlarm;
     if (c->a == 0) {
@@ -38,7 +38,7 @@ void NNSi_SndCaptureStop(void) {
         tag = SND_GetCurrentCommandTag();
         SND_FlushCommand(1);
         SND_WaitForCommandProc(tag);
-        while (OS_ReceiveMessage(data_02037170, NULL, 0) != 0) {
+        while (OS_ReceiveMessage(sCaptureMsgQueue, NULL, 0) != 0) {
         }
     }
     if (c->t1 != 0) {

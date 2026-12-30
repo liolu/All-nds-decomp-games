@@ -1,48 +1,46 @@
+#include "hwregs.h"
 #include "m2c.h"
 
 void WorldMap_SetTexImageParam(u8 *, s32, s32);
 void WorldMap_SetTexPaletteBase(u8 *, s32, s32);
 
-s32 WorldMap_ApplyMaterial(u8 *o, s32 idx, u8 *q, s32 r3) {
-    u8 *e;
-    u16 hi;
-    u16 lo;
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 ip;
-    s32 r2;
-    s32 r0;
+s32 WorldMap_ApplyMaterial(u8 *model, s32 materialNo, u8 *actorModel, s32 polygonId) {
+    u8 *material;
+    s32 specularEmission;
+    s32 cullMode;
+    s32 value;
+    s32 cullType;
 
-    e = *(u8 **) (o + 0x38) + idx * 17;
-    if (*(u16 *) (q + 0x2a) == 0) {
+    material = *(u8 **) (model + 0x38) + materialNo * 17;
+    if (*(u16 *) (actorModel + 0x2a) == 0) {
         return 0;
     }
-    *(u32 *) 0x40004c0 = (u16) ((s8) e[8] | ((s8) e[9] << 5) | ((s8) e[0xa] << 10)) |
-                         ((u32) (u16) ((s8) e[0xb] | ((s8) e[0xc] << 5) | ((s8) e[0xd] << 10)) << 16) | 0x8000;
-    v3                 = (s8) e[0xe] | ((s8) e[0xf] << 5) | ((s8) e[0x10] << 10);
-    *(u32 *) 0x40004c4 = (u16) v3;
-    r0                 = (s8) e[1];
-    switch (r0) {
+    *(u32 *) REG_DIF_AMB_ADDR =
+        (u16) ((s8) material[8] | ((s8) material[9] << 5) | ((s8) material[0xa] << 10)) |
+        ((u32) (u16) ((s8) material[0xb] | ((s8) material[0xc] << 5) | ((s8) material[0xd] << 10)) << 16) | 0x8000;
+    specularEmission          = (s8) material[0xe] | ((s8) material[0xf] << 5) | ((s8) material[0x10] << 10);
+    *(u32 *) REG_SPE_EMI_ADDR = (u16) specularEmission;
+    cullType                  = (s8) material[1];
+    switch (cullType) {
         case 0:
-            ip = 3;
+            cullMode = 3;
             break;
         case 1:
-            ip = 1;
+            cullMode = 1;
             break;
         case 2:
-            ip = 2;
+            cullMode = 2;
             break;
     }
-    r2 = (s8) * (u16 *) (q + 0x2a);
-    if (r2 == 0x1f) {
-        r3 = 0;
+    value = (s8) * (u16 *) (actorModel + 0x2a);
+    if (value == 0x1f) {
+        polygonId = 0;
     }
-    *(u32 *) 0x40004a4 = 0x8801 | (ip << 6) | (r3 << 0x18) | (r2 << 0x10);
-    WorldMap_SetTexImageParam(o, (s8) e[5], idx);
-    r2 = (s8) e[4];
-    if (r2 >= 0) {
-        WorldMap_SetTexPaletteBase(o, (s8) e[5], r2);
+    *(u32 *) REG_POLYGON_ATTR_ADDR = 0x8801 | (cullMode << 6) | (polygonId << 0x18) | (value << 0x10);
+    WorldMap_SetTexImageParam(model, (s8) material[5], materialNo);
+    value = (s8) material[4];
+    if (value >= 0) {
+        WorldMap_SetTexPaletteBase(model, (s8) material[5], value);
     }
     return 1;
 }

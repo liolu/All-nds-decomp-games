@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-M2C_UNK RestoreLoadGameData(void *, u16);           /* extern */
+s32 RestoreLoadGameData(void *, u16);
 
-void SaveSelect_RestoreSaveData(void *arg0) {
-    RestoreLoadGameData(arg0 + 0x10, (u16) M2C_FIELD(arg0, s32 *, 0xC));
+void SaveSelect_RestoreSaveData(void *saveData) {
+    RestoreLoadGameData(saveData + 0x10, (u16) M2C_FIELD(saveData, s32 *, 0xC));
 }

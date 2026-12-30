@@ -1,5 +1,5 @@
 #include "m2c.h"
 
-s32 NceMotionEventData_GetTrailParam(s32 arg0) {
-    return arg0 + 0xA8;
+s32 NceMotionEventData_GetTrailParam(s32 self) {
+    return self + 0xA8;
 }

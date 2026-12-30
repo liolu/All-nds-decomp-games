@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-extern s32 data_ov113_020e4944[];
+extern s32 sTitleWork[];
 
 void Title_SlideMenuButtons(void) {
     s32 i;
@@ -8,9 +8,9 @@ void Title_SlideMenuButtons(void) {
 
     i = 0;
     do {
-        v = data_ov113_020e4944[i + 0x28E];
+        v = sTitleWork[i + 0x28E];
         if (v != 0) {
-            data_ov113_020e4944[i + 0x28E] = v - 0x10;
+            sTitleWork[i + 0x28E] = v - 0x10;
         }
         i += 1;
     } while (i < 5);

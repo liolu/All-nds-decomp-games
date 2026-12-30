@@ -1,20 +1,9 @@
+#include "game_state.h"
+#include "hwregs.h"
 #include "m2c.h"
-typedef struct {
-    u8 pad[0x488];
-    u32 a : 1;
-    u32 a1 : 31;
-    u32 b0 : 17;
-    u32 b : 1;
-    u32 b1 : 14;
-} D;
-typedef struct {
-    u8 pad[0x10];
-    u32 f : 1;
-    u32 f1 : 31;
-} G;
-extern D data_ov112_020e7668;
-extern G *data_ov000_0204d468;
-extern s32 data_ov112_020e9e90[2];
+#include "ov112_state.h"
+extern SallyWork sSallyWork;
+extern s32 sSallyRandom[2];
 void VBlankIntrWaitInGame(void);
 void Sally_FrameHookStub(void);
 void Sally_StepRandom(void);
@@ -25,24 +14,24 @@ s32 CallTrsForLoop(void);
 void Sally_RunFrame(void) {
     VBlankIntrWaitInGame();
     Sally_FrameHookStub();
-    *(volatile u16 *) 0x4000304 = (data_ov112_020e7668.a << 15) | (*(volatile u16 *) 0x4000304 & ~0x8000);
-    *(volatile u32 *) 0x4000018 = (data_ov112_020e7668.a << 24) & 0x1ff0000;
-    *(volatile u32 *) 0x400001c = (data_ov112_020e7668.a << 24) & 0x1ff0000;
-    *(volatile u32 *) 0x4001018 = (data_ov112_020e7668.a << 24) & 0x1ff0000;
-    *(volatile u32 *) 0x400101c = (data_ov112_020e7668.a << 24) & 0x1ff0000;
+    *(volatile u16 *) REG_POWCNT_ADDR    = (sSallyWork.screensSwapped << 15) | (*(volatile u16 *) REG_POWCNT_ADDR & ~0x8000);
+    *(volatile u32 *) REG_BG2OFS_ADDR    = (sSallyWork.screensSwapped << 24) & 0x1ff0000;
+    *(volatile u32 *) REG_BG3OFS_ADDR    = (sSallyWork.screensSwapped << 24) & 0x1ff0000;
+    *(volatile u32 *) REG_DB_BG2OFS_ADDR = (sSallyWork.screensSwapped << 24) & 0x1ff0000;
+    *(volatile u32 *) REG_DB_BG3OFS_ADDR = (sSallyWork.screensSwapped << 24) & 0x1ff0000;
     Sally_StepRandom();
     Sally_SleepIfLidClosed();
     Sally_RedrawMainScreen();
     Sally_DrawUnitStatusScreen();
-    if (data_ov112_020e7668.b != 0) {
-        if (data_ov112_020e9e90[1] != 0) {
-            data_ov112_020e9e90[0] = 1;
+    if (sSallyWork.linkActive != 0) {
+        if (sSallyRandom[1] != 0) {
+            sSallyRandom[0] = 1;
         }
-        if (data_ov000_0204d468->f != 0) {
-            data_ov112_020e9e90[0] = 1;
+        if (gBattle->linkError != 0) {
+            sSallyRandom[0] = 1;
         }
         if (CallTrsForLoop() == 0) {
-            data_ov112_020e9e90[0] = 1;
+            sSallyRandom[0] = 1;
         }
     }
 }

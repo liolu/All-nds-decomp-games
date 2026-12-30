@@ -100,20 +100,20 @@ typedef struct {
     Tm *p8;
 } Gt;
 
-extern Glob *data_ov000_0204d468;
-extern H *data_ov000_0204d470;
-extern u8 *data_ov000_0204d46c;
-extern Gt *data_02038538;
-extern Ent data_ov003_020acb90[];
-extern EntU data_ov003_020acc78[];
+extern Glob *gBattle;
+extern H *gMessage;
+extern u8 *gDisplay;
+extern Gt *gGameData;
+extern Ent gUnits[];
+extern EntU gUnitStatusPtrs[];
 typedef struct {
     u32 w;
     u8 pad[0x110 - 4];
 } EntW;
-extern EntW data_ov003_020acc70[];
-extern u8 data_ov003_020a6f08[];
+extern EntW gUnitCariStBits[];
+extern u8 gRaceIconTable[];
 extern u8 data_ov003_020a6f00[];
-extern u8 data_ov003_020a6f2c[];
+extern u8 gCariStIconTable[];
 
 extern void DeleteUnitStatusParam(s32 p);
 extern void EndMessageScreenForDS(s32 p);
@@ -159,37 +159,37 @@ void PutK_UNITstatus(s32 p) {
     *(volatile u16 *) 0x400004a = (*(volatile u16 *) 0x400004a & ~0x3f) | 0x3f;
     InitMessageScreenForDS(p);
     MessageFramePutWriteSub(4, p);
-    if (data_ov000_0204d468->b15) {
-        data_ov000_0204d468->b15 = 0;
+    if (gBattle->b15) {
+        gBattle->b15 = 0;
     } else {
-        SetCameraObject(&data_ov003_020acb90[data_ov000_0204d468->sel], 1);
+        SetCameraObject(&gUnits[gBattle->sel], 1);
     }
-    changePutModeP_Obj(&data_ov003_020acb90[data_ov000_0204d468->sel], 1);
+    changePutModeP_Obj(&gUnits[gBattle->sel], 1);
     SelectUnitInAreaMap();
     ChangeSelObjIcon();
-    deleteComObjByComno((u8 *) data_ov000_0204d468 + 0x38c + 0x400, 0xffb6);
-    deleteComObjByComno((u8 *) data_ov000_0204d468 + 0x38c + 0x400, 0xffb7);
-    deleteComObjByComno((u8 *) data_ov000_0204d468 + 0x38c + 0x400, 0xffb8);
-    ReleaseKaoGraCommonSub(data_ov000_0204d468->p4d4);
-    data_ov000_0204d468->p4d4 = 0;
-    ret                       = getNameString(2, data_ov003_020acc78[data_ov000_0204d468->sel].u->nameid, &outv);
-    data_ov000_0204d470->b0   = 1;
+    deleteComObjByComno((u8 *) gBattle + 0x38c + 0x400, 0xffb6);
+    deleteComObjByComno((u8 *) gBattle + 0x38c + 0x400, 0xffb7);
+    deleteComObjByComno((u8 *) gBattle + 0x38c + 0x400, 0xffb8);
+    ReleaseKaoGraCommonSub(gBattle->p4d4);
+    gBattle->p4d4 = 0;
+    ret           = getNameString(2, gUnitStatusPtrs[gBattle->sel].u->nameid, &outv);
+    gMessage->b0  = 1;
     PutStringByObj(ret, ret + outv, 0, 0x11c, 3, p, 1, 0, 0, 1, 0);
-    data_ov000_0204d470->b0 = 0;
+    gMessage->b0 = 0;
     if (ret != 0) {
         OS_FreeToHeap(0, -1, ret);
     }
     {
-        u8 *q = *(u8 **) &data_ov000_0204d46c + p * 0x4b0 + 0x500;
+        u8 *q = *(u8 **) &gDisplay + p * 0x4b0 + 0x500;
         hp    = *(u16 *) (q + 0x6c);
-        if (CanPutMagicIcon(&data_ov003_020acb90[data_ov000_0204d468->sel], q) == 1) {
+        if (CanPutMagicIcon(&gUnits[gBattle->sel], q) == 1) {
             o = MagicIcomPut();
             o->w0c |= 0x1000000;
             o->w0 += 0x40;
         }
     }
     {
-        Ent *e = &data_ov003_020acb90[data_ov000_0204d468->sel];
+        Ent *e = &gUnits[gBattle->sel];
         if (e->b29 && e->h2c1 && e->ha8f == 2) {
             o = InShipIcomPut();
             o->w0c |= 0x1000000;
@@ -197,56 +197,52 @@ void PutK_UNITstatus(s32 p) {
         }
     }
     {
-        u8 v = data_ov003_020a6f08[data_02038538->p4[data_ov003_020acc78[data_ov000_0204d468->sel].u->nameid].f10];
+        u8 v = gRaceIconTable[gGameData->p4[gUnitStatusPtrs[gBattle->sel].u->nameid].f10];
         if (v != 0) {
-            o = SetStatusIcon(0xffb8, v, 0x106, 0x19, hp, 0, 0, (u8 *) data_ov000_0204d468 + 0x38c + 0x400,
-                              data_ov000_0204d468->w12c, p);
+            o = SetStatusIcon(0xffb8, v, 0x106, 0x19, hp, 0, 0, (u8 *) gBattle + 0x38c + 0x400, gBattle->w12c, p);
             o->w0c |= 0x1000000;
             o->b3e |= 0x80;
         }
     }
-    o = SetStatusIcon(0xffb8,
-                      data_ov003_020a6f00[data_02038538->p4[data_ov003_020acc78[data_ov000_0204d468->sel].u->nameid].f21],
-                      0x106, 0x29, hp, 0, 0, (u8 *) data_ov000_0204d468 + 0x38c + 0x400, data_ov000_0204d468->w12c, p);
+    o = SetStatusIcon(0xffb8, data_ov003_020a6f00[gGameData->p4[gUnitStatusPtrs[gBattle->sel].u->nameid].f21], 0x106, 0x29, hp,
+                      0, 0, (u8 *) gBattle + 0x38c + 0x400, gBattle->w12c, p);
     o->w0c |= 0x1000000;
     o->b3e |= 0x80;
-    if (data_ov003_020acc70[data_ov000_0204d468->sel].w & 0x7fff) {
+    if (gUnitCariStBits[gBattle->sel].w & 0x7fff) {
         Glob *g;
-        s32 n = GetHowManyCariSt(data_ov003_020acc70[data_ov000_0204d468->sel].w & 0xffff);
+        s32 n = GetHowManyCariSt(gUnitCariStBits[gBattle->sel].w & 0xffff);
         s32 rem;
-        g   = data_ov000_0204d468;
+        g   = gBattle;
         rem = (g->w1a4 >> 5) % n;
-        ret = GetNoCariStByJunban(data_ov003_020acc70[g->sel].w & 0xffff, rem);
-        o = SetStatusIcon(0xffb8, data_ov003_020a6f2c[ret], 0x128, 0x14, hp, 0, 0, (u8 *) data_ov000_0204d468 + 0x38c + 0x400,
-                          data_ov000_0204d468->w12c, p);
+        ret = GetNoCariStByJunban(gUnitCariStBits[g->sel].w & 0xffff, rem);
+        o = SetStatusIcon(0xffb8, gCariStIconTable[ret], 0x128, 0x14, hp, 0, 0, (u8 *) gBattle + 0x38c + 0x400, gBattle->w12c,
+                          p);
         o->w0c = (o->w0c & ~0x3e0) | 0x1e0;
         o->w6c = (void *) changePatBySync;
-        o->s72 = data_ov000_0204d468->sel;
+        o->s72 = gBattle->sel;
         o->w0c |= 0x1000000;
         o->b3e |= 0x80;
     }
-    o = SetStatusIcon(0xffb8, 0, 0x100, 0x38, hp, 0, 0, (u8 *) data_ov000_0204d468 + 0x38c + 0x400, data_ov000_0204d468->w12c,
-                      p);
+    o = SetStatusIcon(0xffb8, 0, 0x100, 0x38, hp, 0, 0, (u8 *) gBattle + 0x38c + 0x400, gBattle->w12c, p);
     o->w0c |= 0x1000000;
     o->b3e |= 0x80;
-    o = SetStatusIcon(0xffb8, 1, 0x100, 0x48, hp, 0, 0, (u8 *) data_ov000_0204d468 + 0x38c + 0x400, data_ov000_0204d468->w12c,
-                      p);
+    o = SetStatusIcon(0xffb8, 1, 0x100, 0x48, hp, 0, 0, (u8 *) gBattle + 0x38c + 0x400, gBattle->w12c, p);
     o->w0c |= 0x1000000;
     o->b3e |= 0x80;
-    SetUpUnitSymbol(0xffb8, 0x129, 0x32, p, data_ov003_020acc78[data_ov000_0204d468->sel].u->nameid, 0, 0);
-    SetUnitConditionHpKazu(data_ov003_020acc78[data_ov000_0204d468->sel].u->h10);
+    SetUpUnitSymbol(0xffb8, 0x129, 0x32, p, gUnitStatusPtrs[gBattle->sel].u->nameid, 0, 0);
+    SetUnitConditionHpKazu(gUnitStatusPtrs[gBattle->sel].u->h10);
     {
-        Unit *u = data_ov003_020acc78[data_ov000_0204d468->sel].u;
-        o       = SetKazuByObj(u->s0f + (data_02038538->p8[u->h14].w0c >> 23), 0x130, 0x4a, 0, 0, 0, p, 0);
+        Unit *u = gUnitStatusPtrs[gBattle->sel].u;
+        o       = SetKazuByObj(u->s0f + (gGameData->p8[u->h14].w0c >> 23), 0x130, 0x4a, 0, 0, 0, p, 0);
     }
     o->b0b |= 0x80;
-    data_ov000_0204d468->w1f0 = o;
-    g2                        = data_ov000_0204d468;
-    t                         = g2->sel;
-    if (data_ov003_020acb90[t].b29 == 0 || g2->b17 == 0) {
+    gBattle->w1f0 = o;
+    g2            = gBattle;
+    t             = g2->sel;
+    if (gUnits[t].b29 == 0 || g2->b17 == 0) {
         SetNow3Dhata(t);
     } else {
         deleteHataIcon();
-        data_ov000_0204d468->w434 &= ~3;
+        gBattle->w434 &= ~3;
     }
 }

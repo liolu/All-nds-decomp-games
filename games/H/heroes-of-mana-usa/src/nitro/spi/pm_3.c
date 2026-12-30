@@ -1,19 +1,19 @@
 #include "m2c.h"
 
-M2C_UNK PMi_WaitBusy();
+s32 PMi_WaitBusy();
 
-s32 PMi_SetLEDAsync(M2C_UNK, M2C_UNK *, s32 *);
+s32 PMi_SetLEDAsync(s32, s32 *, s32 *);
 
-extern M2C_UNK PMi_DummyCallback;
+extern s32 PMi_DummyCallback;
 
-s32 PMi_SetLED(M2C_UNK arg0) {
-    s32 sp0;
-    s32 temp_r0;
+s32 PMi_SetLED(s32 status) {
+    s32 result;
+    s32 status2;
 
-    temp_r0 = PMi_SetLEDAsync(arg0, &PMi_DummyCallback, &sp0);
-    if (temp_r0 != 0) {
-        return temp_r0;
+    status2 = PMi_SetLEDAsync(status, &PMi_DummyCallback, &result);
+    if (status2 != 0) {
+        return status2;
     }
     PMi_WaitBusy();
-    return sp0;
+    return result;
 }

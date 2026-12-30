@@ -1,15 +1,15 @@
-struct S {
-    int a, b, c;
-    unsigned char *p;
+struct DataStream {
+    int unk_00, unk_04, unk_08;
+    unsigned char *cursor;
 };
-void DataStream_ReadColor4(unsigned char *d, struct S *s) {
-    unsigned char a, b, c, e;
-    a    = *s->p++;
-    b    = *s->p++;
-    c    = *s->p++;
-    e    = *s->p++;
-    d[0] = a;
-    d[1] = b;
-    d[2] = c;
-    d[3] = e;
+void DataStream_ReadColor4(unsigned char *color, struct DataStream *stream) {
+    unsigned char r, g, b, a;
+    r        = *stream->cursor++;
+    g        = *stream->cursor++;
+    b        = *stream->cursor++;
+    a        = *stream->cursor++;
+    color[0] = r;
+    color[1] = g;
+    color[2] = b;
+    color[3] = a;
 }

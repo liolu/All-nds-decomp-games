@@ -25,7 +25,7 @@ typedef struct SndPlayer {
 } SndPlayer;
 
 extern u8 sPrioList[];
-extern s16 data_020348b8[];
+extern s16 sDecibelSquareTable[];
 
 u32 SND_GetPlayerStatus(void);
 SndPlayer *NNS_FndGetNextListObject(void *, SndPlayer *);
@@ -60,10 +60,10 @@ void NNSi_SndPlayerMain(void) {
             continue;
         }
         NNSi_SndFaderUpdate(p->fader);
-        a   = data_020348b8[p->vol41];
-        b   = data_020348b8[p->vol40];
-        c   = data_020348b8[p->seq->volume];
-        vol = data_020348b8[NNSi_SndFaderGet(p->fader) >> 8];
+        a   = sDecibelSquareTable[p->vol41];
+        b   = sDecibelSquareTable[p->vol40];
+        c   = sDecibelSquareTable[p->seq->volume];
+        vol = sDecibelSquareTable[NNSi_SndFaderGet(p->fader) >> 8];
         vol += c + (b + a);
         if (vol < -0x8000) {
             vol = -0x8000;

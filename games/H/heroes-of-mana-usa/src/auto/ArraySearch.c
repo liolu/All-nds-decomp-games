@@ -1,27 +1,27 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-s32 _s32_div_f(s32, s32);                        /* extern */
-s32 mybsearch(M2C_UNK, s32, s32, s32, s32, s32 *); /* extern */
-s32 mylsearch(M2C_UNK, s32, s32, s32, s32); /* extern */
-s32 ArrayNth(void *, s32);               /* extern */
+s32 _s32_div_f(s32, s32);
+s32 mybsearch(s32, s32, s32, s32, s32, s32 *);
+s32 mylsearch(s32, s32, s32, s32, s32);
+s32 ArrayNth(void *, s32);
 
-s32 ArraySearch(void *arg0, M2C_UNK arg1, s32 arg2, s32 arg3, s32 arg4) {
-    s32 sp8;
-    s32 temp_r8;
-    s32 var_r0;
+s32 ArraySearch(void *array, s32 key, s32 compare, s32 fromIndex, s32 isSorted) {
+    s32 found;
+    s32 count;
+    s32 match;
 
-    sp8 = 1;
-    if ((arg0 == NULL) || (temp_r8 = M2C_FIELD(arg0, s32 *, 0), (temp_r8 == 0))) {
+    found = 1;
+    if ((array == NULL) || (count = M2C_FIELD(array, s32 *, 0), (count == 0))) {
         return -1;
     }
-    if (arg4 != 0) {
-        var_r0 = mybsearch(arg1, ArrayNth(arg0, arg3), temp_r8 - arg3, M2C_FIELD(arg0, s32 *, 8), arg2, &sp8);
+    if (isSorted != 0) {
+        match = mybsearch(key, ArrayNth(array, fromIndex), count - fromIndex, M2C_FIELD(array, s32 *, 8), compare, &found);
     } else {
-        var_r0 = mylsearch(arg1, ArrayNth(arg0, arg3), temp_r8 - arg3, M2C_FIELD(arg0, s32 *, 8), arg2);
+        match = mylsearch(key, ArrayNth(array, fromIndex), count - fromIndex, M2C_FIELD(array, s32 *, 8), compare);
     }
-    if ((var_r0 != 0) && (sp8 != 0)) {
-        return _s32_div_f(var_r0 - M2C_FIELD(arg0, s32 *, 0x14), M2C_FIELD(arg0, s32 *, 8));
+    if ((match != 0) && (found != 0)) {
+        return _s32_div_f(match - M2C_FIELD(array, s32 *, 0x14), M2C_FIELD(array, s32 *, 8));
     }
     return -1;
 }

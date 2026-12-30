@@ -1,9 +1,9 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK OS_SpinWait(M2C_UNK);                       /* extern */
-M2C_UNK PM_ForceToPowerOff();                       /* extern */
-s32 WifiSetupFade_IsBusy(M2C_UNK);                   /* extern */
+s32 OS_SpinWait(s32);
+s32 PM_ForceToPowerOff();
+s32 WifiSetupFade_IsBusy(s32);
 
 void WifiSetupEraseDone_PowerOff(void) {
     if (WifiSetupFade_IsBusy(1) != 0) {

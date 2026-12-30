@@ -18,8 +18,8 @@ Aucun asset du jeu n'est fourni : il faut sa propre ROM décryptée.
 
 ## Versions et état de la décompilation
 
-La version EU est la référence : les deux autres ont été portées à partir d'elle. Les vrais noms de fonctions ne sont pour
-l'instant que dans la version EU ; USA et JP gardent leurs noms `func_...`.
+La version EU est la référence : les deux autres ont été portées à partir d'elle. Les trois portent les mêmes
+noms de fonctions, de variables et de structures ; seules les adresses changent.
 
 | Version | Code jeu | Dossier | ROM attendue (`extract/`) | SHA1 | Code matché | Data | Fonctions |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -33,9 +33,10 @@ est sur [ByteMatch](https://bytematch.dev/liolu/heroes-of-mana-decomp) ; USA et 
 
 Ce que « 100 % » veut dire pour un moddeur :
 
-- **Environ 95 % du code est de la sortie m2c peu retouchée** (`src/auto/`) : elle recompile à l'identique et toutes les
-  fonctions ont un nom, mais les variables sont encore `data_ov000_02051548`, `arg0`, `temp_r4`... C'est du C juste, pas
-  encore du C agréable à lire.
+- **Le code a des noms** : fonctions, variables, structures partagées (`gBattle->myNation`, `unit->status->dead`). Les noms
+  viennent de l'usage dans le code, pas des auteurs du jeu. Ce qui reste brut : les champs `unk_XX` (rôle inconnu), les
+  accès `M2C_FIELD(ptr, type, décalage)`, surtout dans le Wi-Fi (overlay 123), et environ 150 fichiers avec des `goto`
+  que le compilateur impose.
 - Les bibliothèques sont séparées : NitroSDK (`src/nitro/`, 462 fonctions), NitroSystem (`src/nnsys/`), MSL
   (`src/msl/`), plus 250 fonctions reprises d'autres décompilations (`src/donor/`).
 - `src/data/` (3511 fichiers) tient les données initialisées et la `.bss`, générées octet par octet.
@@ -62,7 +63,7 @@ dans [fonctions.tsv](fonctions/fonctions.tsv). Pour trouver une fonction : `conf
 
 ### Rôle des overlays
 
-Le chargement passe par `Sys_LoadOverlayByIndex(slot)` (0x02000f44) et la table `data_02035880` (main). Rôles repérés par lecture du C et par
+Le chargement passe par `Sys_LoadOverlayByIndex(slot)` (0x02000f44) et la table `gOverlayIdTable` (main). Rôles repérés par lecture du C et par
 le runtime natif :
 
 | Overlay | Rôle | Chargé par | Vu à l'écran |
@@ -92,7 +93,20 @@ Exemple connu : scénario 10 = château de Valsena, `ov015`. Un script local (me
 
 ### Headers partagés (`include/`)
 
-Les types découverts vivent dans un header par overlay, préfixé `OvNNN` :
+Les structures communes sont dans les fichiers `*_state.h` ; la fiche [Structures du jeu](fonctions/structures.md) donne
+le décalage de chaque champ :
+
+| Fichier | Contenu |
+| --- | --- |
+| `game_state.h` | partie, unités, armées, objets, messages : `BattleState`, `Unit`, `UnitStatus`, `Nation`, `GameData`, `MessageSystem` |
+| `system_state.h` | son, écran tactile, fichiers |
+| `ov109_state.h` ... `ov122_state.h` | un fichier par écran (vaisseau, sortie, mémo, options, carte du monde, Wi-Fi...) |
+| `ov004_class_state.h`, `ov123_class_state.h` | les objets des combats 3D et des écrans Wi-Fi, une structure par classe |
+| `hwregs.h` | registres de la console (`REG_DISPCNT_ADDR`...) |
+
+`GET_BITS(mot, premier, nombre)` (dans `m2c.h`) lit un champ de bits.
+
+D'autres headers, plus anciens, gardent des types propres à un overlay :
 
 | Fichier | Contenu utile |
 | --- | --- |
@@ -108,20 +122,21 @@ Les types découverts vivent dans un header par overlay, préfixé `OvNNN` :
 
 | Symbole | Type | Sens |
 | --- | --- | --- |
-| `data_ov000_02051544` | `Ov000Frame` | compteur d'images + pointeur vers l'état de jeu |
-| `data_ov000_02051548` | `Ov000Game *` | état de jeu courant ; aussi le « work » des machines de scène |
-| `data_ov000_0205154c` | `Ov000State *` | file de commandes |
-| `data_ov003_020b0cf0` | `Ov003Unit[]` | unités de la carte de bataille |
-| `data_0203673c` | `Ov003NikoGlobal *` | tables des unités (types, PV) |
-| `data_ov003_020aea84` | `Ov003MaterialSet *` | matériaux de la scène 3D |
-| `data_ov111_020ec2d4`, `data_ov111_020ed298` | `MapLayer[]`, `Ov111Route[]` | carte du monde |
+| `gLowLevelWork` | `LowLevelWorkPtrs` | compteur d'images + pointeur vers l'état de jeu |
+| `gBattle` | `BattleState *` | état de la partie ; aussi le « work » des machines de scène |
+| `gDisplay` | `DisplayWork *` | file de commandes |
+| `gUnits` | `Unit[0x42]` | unités de la carte de bataille |
+| `gGameData` | `GameData *` | armées (`nations`), fiches des unités et tables |
+| `gMessage` | `MessageSystem *` | fenêtres de texte |
+| `gCurModelData` | `ModelData *` | matériaux de la scène 3D |
+| `sWorldMapCaptions`, `sWorldMapPaths` | `MapLayer[]`, `Ov111Route[]` | carte du monde |
 
 ### Machines d'état de scène
 
 Chaque overlay de scénario contient une ou plusieurs grosses fonctions (1 à 12 Ko, vers 0x020d0xxx) de la même forme :
 deux structures de 28 octets copiées sur la pile, puis `for (;;) switch (work->step)`.
 
-- `work` = `data_ov000_02051548` ; `step` = champ de 16 bits à +0xD4 ; autres champs lus : un bit à +0xD0, un champ de
+- `work` = `gBattle` ; `step` = champ de 16 bits à +0xD4 ; autres champs lus : un bit à +0xD0, un champ de
   4 bits à +0xD0 (masque `0x1E000`), un bit à +0x760, un `s16` à +0x3A.
 - `EventDurringTitle(X)` (0x0209a964) change d'étape et « tombe » dans le `case X` : l'ordre des `case` dans le C suit donc
   l'enchaînement du script, pas l'ordre numérique.
@@ -290,7 +305,7 @@ et lire `native/sdk/docs/fr/` (`demarrer.md`, `trouver-une-adresse.md`, `essayer
 sans compilateur).
 
 Pour HoM, les adresses viennent de la décomp : `config/eu/arm9/symbols.txt` et `overlays/ovNNN/symbols.txt`, avec les
-noms `-profile`. Pistes d'accroche : `data_ov000_02051548` (état de jeu, étape de scène à +0xD4),
+noms `-profile`. Pistes d'accroche : `gBattle` (état de jeu, étape de scène à +0xD4),
 `EventDurringTitle` (0x0209a964, changement d'étape de scène), `calcDamage` (0x020975b4), `SetUpSenarioScript` (0x02098ec8, choix du scénario),
 `OverLayControl` (0x020421dc). Dans `"games"`, listez le SHA1 EU (`1cd64ce2...`) : les adresses USA et JP diffèrent.
 

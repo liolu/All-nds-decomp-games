@@ -1,5 +1,7 @@
 /* compiler: 2.0/sp1p5 */
+#include "hwregs.h"
 #include "m2c.h"
+#include "ov121_state.h"
 
 typedef struct {
     u8 unk_0[0x24];
@@ -7,15 +9,6 @@ typedef struct {
     u32 bottom;
     u8 unk_2c[0x48 - 0x2C];
 } FSFile;
-
-typedef struct {
-    u32 flags;
-    u8 unk_4[0x748 - 4];
-    void *p748;
-    void *p74c;
-    void *p750;
-    void *p754;
-} Obj6608;
 
 typedef struct {
     u8 unk_0[0xA50];
@@ -46,9 +39,9 @@ s32 Wireless_ExpandNibblesToHalfwords(void *, void *);
 void OS_FreeToHeap(s32, s32, void *);
 void FS_CloseFile(FSFile *);
 
-extern s32 data_ov121_020f0760;
-extern Obj6608 data_ov121_020f1408;
-extern Obj6d60 data_ov121_020f1b60;
+extern s32 gWirelessFilePathTable;
+extern WirelessPeerList sWirelessPeerList;
+extern St_ov121_020f6d60 sWirelessWork;
 
 void Wireless_LoadGraphics(void) {
     FSFile file;
@@ -65,7 +58,7 @@ void Wireless_LoadGraphics(void) {
     u32 n;
     u32 bytes;
 
-    id = data_ov121_020f0760;
+    id = gWirelessFilePathTable;
     Wireless_FreeCommonSpriteData();
     FS_InitFile(&file);
     if (FS_OpenFile(&file, id) == 0) {
@@ -78,14 +71,14 @@ void Wireless_LoadGraphics(void) {
         usize = *comp >> 8;
         buf   = OS_AllocFromHeap(0, -1, usize);
         if (buf != NULL) {
-            va = (u8 *) 0x06400000;
-            vb = (u8 *) 0x06600000;
+            va = (u8 *) HW_OBJ_VRAM;
+            vb = (u8 *) HW_DB_OBJ_VRAM;
             MI_UncompressLZ8(comp, buf);
             DC_FlushRange(buf, usize);
-            MI_CpuCopy16(buf, (void *) 0x05000000, 0x200);
-            MI_CpuCopy16(buf, (void *) 0x05000400, 0x200);
-            MI_CpuCopy16(buf + 0x200, (void *) 0x05000200, 0x200);
-            MI_CpuCopy16(buf + 0x200, (void *) 0x05000600, 0x200);
+            MI_CpuCopy16(buf, (void *) HW_BG_PLTT, 0x200);
+            MI_CpuCopy16(buf, (void *) HW_DB_BG_PLTT, 0x200);
+            MI_CpuCopy16(buf + 0x200, (void *) HW_OBJ_PLTT, 0x200);
+            MI_CpuCopy16(buf + 0x200, (void *) HW_DB_OBJ_PLTT, 0x200);
             MI_CpuCopy16(buf + 0x400, G2_GetBG1CharPtr(), 0x8000);
             MI_CpuCopy16(buf + 0x400, G2S_GetBG0CharPtr(), 0x8000);
             MI_CpuCopy16(buf + 0x400, G2S_GetBG1CharPtr(), 0x8000);
@@ -101,40 +94,40 @@ void Wireless_LoadGraphics(void) {
             MI_CpuCopy16(buf + 0x15000, G2_GetBG3ScrPtr(), 0x800);
             MI_CpuCopy16(buf + 0x16000, (u8 *) G2S_GetBG2ScrPtr() + 0x800, 0x800);
             MI_CpuCopy16(buf + 0x15000, (u8 *) G2S_GetBG3ScrPtr() + 0x800, 0x800);
-            MI_CpuCopy16(buf + 0x17000, data_ov121_020f1b60.bg[0], 0x800);
-            MI_CpuCopy16(buf + 0x17800, data_ov121_020f1b60.bg[1], 0x800);
-            MI_CpuCopy16(buf + 0x18000, data_ov121_020f1b60.bg[2], 0x800);
-            MI_CpuCopy16(buf + 0x18800, data_ov121_020f1b60.bg[3], 0x800);
-            MI_CpuCopy16(buf + 0x19000, data_ov121_020f1b60.bg[4], 0x800);
-            MI_CpuCopy16(buf + 0x19800, data_ov121_020f1b60.bg[5], 0x800);
-            MI_CpuCopy16(buf + 0x1A000, data_ov121_020f1b60.bg[6], 0x800);
-            MI_CpuCopy16(buf + 0x1A800, data_ov121_020f1b60.bg[7], 0x800);
-            MI_CpuCopy16(buf + 0x1B000, data_ov121_020f1b60.bg[8], 0x800);
-            MI_CpuCopy16(buf + 0x1B800, data_ov121_020f1b60.bg[9], 0x800);
+            MI_CpuCopy16(buf + 0x17000, (*(Obj6d60 *) &sWirelessWork).bg[0], 0x800);
+            MI_CpuCopy16(buf + 0x17800, (*(Obj6d60 *) &sWirelessWork).bg[1], 0x800);
+            MI_CpuCopy16(buf + 0x18000, (*(Obj6d60 *) &sWirelessWork).bg[2], 0x800);
+            MI_CpuCopy16(buf + 0x18800, (*(Obj6d60 *) &sWirelessWork).bg[3], 0x800);
+            MI_CpuCopy16(buf + 0x19000, (*(Obj6d60 *) &sWirelessWork).bg[4], 0x800);
+            MI_CpuCopy16(buf + 0x19800, (*(Obj6d60 *) &sWirelessWork).bg[5], 0x800);
+            MI_CpuCopy16(buf + 0x1A000, (*(Obj6d60 *) &sWirelessWork).bg[6], 0x800);
+            MI_CpuCopy16(buf + 0x1A800, (*(Obj6d60 *) &sWirelessWork).bg[7], 0x800);
+            MI_CpuCopy16(buf + 0x1B000, (*(Obj6d60 *) &sWirelessWork).bg[8], 0x800);
+            MI_CpuCopy16(buf + 0x1B800, (*(Obj6d60 *) &sWirelessWork).bg[9], 0x800);
             for (i = 0, off = 0; i < 16; i++, off += 0x20) {
                 Wireless_LoadObjExtPalette(buf + 0x1c000 + off, i);
             }
             Wireless_ExpandNibblesToHalfwords(buf + 0x1c200, va + 0xFE00);
-            p                        = (u32 *) (buf + 0x1c280);
-            n                        = *p++;
-            bytes                    = n * 4;
-            data_ov121_020f1408.p748 = OS_AllocFromHeap(0, -1, bytes);
-            MI_CpuCopy16(p, data_ov121_020f1408.p748, bytes);
+            p                     = (u32 *) (buf + 0x1c280);
+            n                     = *p++;
+            bytes                 = n * 4;
+            sWirelessPeerList.sn2 = OS_AllocFromHeap(0, -1, bytes);
+            MI_CpuCopy16(p, ((void *) sWirelessPeerList.sn2), bytes);
             p += n * 4 / sizeof(u32);
-            n                        = *p++;
-            bytes                    = n * 8;
-            data_ov121_020f1408.p74c = OS_AllocFromHeap(0, -1, bytes);
-            MI_CpuCopy16(p, data_ov121_020f1408.p74c, bytes);
+            n                       = *p++;
+            bytes                   = n * 8;
+            sWirelessPeerList.parts = OS_AllocFromHeap(0, -1, bytes);
+            MI_CpuCopy16(p, ((void *) sWirelessPeerList.parts), bytes);
             p += n * 8 / sizeof(u32);
-            n                        = *p++;
-            bytes                    = n * 4;
-            data_ov121_020f1408.p750 = OS_AllocFromHeap(0, -1, bytes);
-            MI_CpuCopy16(p, data_ov121_020f1408.p750, bytes);
+            n                     = *p++;
+            bytes                 = n * 4;
+            sWirelessPeerList.snk = OS_AllocFromHeap(0, -1, bytes);
+            MI_CpuCopy16(p, ((void *) sWirelessPeerList.snk), bytes);
             p += n * 4 / sizeof(u32);
             n                        = *p * 4;
-            data_ov121_020f1408.p754 = OS_AllocFromHeap(0, -1, n);
-            MI_CpuCopy16(p + 1, data_ov121_020f1408.p754, n);
-            data_ov121_020f1408.flags |= 2;
+            sWirelessPeerList.frames = OS_AllocFromHeap(0, -1, n);
+            MI_CpuCopy16(p + 1, ((void *) sWirelessPeerList.frames), n);
+            sWirelessPeerList.bits_0 |= 2;
             OS_FreeToHeap(0, -1, buf);
         }
         OS_FreeToHeap(0, -1, comp);

@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK gti2Listen();                      /* extern */
+s32 gti2Listen();
 
 void gt2Listen(void) {
     gti2Listen();

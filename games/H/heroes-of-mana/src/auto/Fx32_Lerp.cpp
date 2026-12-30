@@ -1,41 +1,41 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
-struct Fx {
+struct Fx32 {
     s32 v;
-    Fx() {}
-    Fx(s32 a) {
+    Fx32() {}
+    Fx32(s32 a) {
         v = a;
     }
-    Fx operator+(Fx o) const {
-        return Fx(v + o.v);
+    Fx32 operator+(Fx32 o) const {
+        return Fx32(v + o.v);
     }
-    Fx operator-(Fx o) const {
-        return Fx(v - o.v);
+    Fx32 operator-(Fx32 o) const {
+        return Fx32(v - o.v);
     }
 };
-extern "C" Fx Fx32_Mul(const Fx *self, Fx o);
-extern "C" Fx Fx32_Lerp(Fx a, Fx b, Fx t) {
-    Fx inv = Fx(0x10000) - t;
-    Fx r   = Fx32_Mul(&inv, a) + Fx32_Mul(&t, b);
-    s32 lo = a.v, hi = b.v;
+extern "C" Fx32 Fx32_Mul(const Fx32 *self, Fx32 o);
+extern "C" Fx32 Fx32_Lerp(Fx32 from, Fx32 to, Fx32 t) {
+    Fx32 inv    = Fx32(0x10000) - t;
+    Fx32 result = Fx32_Mul(&inv, from) + Fx32_Mul(&t, to);
+    s32 lo = from.v, hi = to.v;
     if (lo < hi) {
-        if (r.v >= lo) {
-            if (r.v > hi) {
+        if (result.v >= lo) {
+            if (result.v > hi) {
                 lo = hi;
             } else {
-                lo = r.v;
+                lo = result.v;
             }
         }
-        r.v = lo;
+        result.v = lo;
     } else {
-        if (r.v >= hi) {
-            if (r.v > lo) {
+        if (result.v >= hi) {
+            if (result.v > lo) {
                 hi = lo;
             } else {
-                hi = r.v;
+                hi = result.v;
             }
         }
-        r.v = hi;
+        result.v = hi;
     }
-    return r;
+    return result;
 }

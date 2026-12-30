@@ -1,19 +1,41 @@
 #include "m2c.h"
 
-M2C_UNK SceneCamera_SetFadeColor(s32, M2C_UNK *);        /* extern */
-s32 CameraColorEventData_GetRepeatCount(s32);                       /* extern */
+s32 SceneCamera_SetFadeColor(s32, s32 *);
+s32 CameraColorEventData_GetRepeatCount(s32);
 
-void CameraColorEvent_Update(void *arg0) {
-    M2C_UNK sp0;
-    s32 temp_r5;
+struct Curve;
+typedef struct {
+    u8 pad_0[0x8];
+    void (*unk_8)(s32 *color, struct Curve *curve);
+    void (*unk_C)(struct Curve *curve);
+    s32 (*unk_10)(struct Curve *curve);
+    s32 (*unk_14)(struct Curve *curve);
+    void (*unk_18)(struct Curve *curve);
+} CurveVtable;
 
-    M2C_FIELD(*M2C_FIELD(arg0, void ***, 0x1C), M2C_UNK(**)(void *), 0x18)(M2C_FIELD(arg0, void ***, 0x1C));
-    temp_r5 = M2C_FIELD(*M2C_FIELD(arg0, void ***, 0x1C), s32(**)(void *), 0x14)(M2C_FIELD(arg0, void ***, 0x1C));
-    if ((temp_r5 >= M2C_FIELD(*M2C_FIELD(arg0, void ***, 0x1C), s32(**)(void *), 0x10)(M2C_FIELD(arg0, void ***, 0x1C))) &&
-        ((s32) M2C_FIELD(arg0, s32 *, 0x20) < CameraColorEventData_GetRepeatCount(M2C_FIELD(arg0, s32 *, 0x14)))) {
-        M2C_FIELD(*M2C_FIELD(arg0, void ***, 0x1C), M2C_UNK(**)(void *), 0xC)(M2C_FIELD(arg0, void ***, 0x1C));
-        M2C_FIELD(arg0, s32 *, 0x20) = (s32) (M2C_FIELD(arg0, s32 *, 0x20) + 1);
+typedef struct Curve {
+    CurveVtable *vtable;
+} Curve;
+
+typedef struct {
+    u8 pad_0[0x14];
+    s32 data;
+    s32 camera;
+    Curve *curve;
+    s32 repeat;
+} CameraColorEvent;
+
+void CameraColorEvent_Update(CameraColorEvent *self) {
+    s32 color;
+    s32 frame;
+
+    self->curve->vtable->unk_18(self->curve);
+    frame = self->curve->vtable->unk_14(self->curve);
+    if ((frame >= self->curve->vtable->unk_10(self->curve)) &&
+        (self->repeat < CameraColorEventData_GetRepeatCount(self->data))) {
+        self->curve->vtable->unk_C(self->curve);
+        self->repeat += 1;
     }
-    M2C_FIELD(*M2C_FIELD(arg0, void ***, 0x1C), M2C_UNK(**)(M2C_UNK *, void *), 8)(&sp0, M2C_FIELD(arg0, void ***, 0x1C));
-    SceneCamera_SetFadeColor(M2C_FIELD(arg0, s32 *, 0x18), &sp0);
+    self->curve->vtable->unk_8(&color, self->curve);
+    SceneCamera_SetFadeColor(self->camera, &color);
 }

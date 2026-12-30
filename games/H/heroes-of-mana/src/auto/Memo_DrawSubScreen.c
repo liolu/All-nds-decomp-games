@@ -1,22 +1,22 @@
 #include "m2c.h"
+#include "ov117_state.h"
 
-M2C_UNK Memo_DrawEmptySubScreen();                      /* extern */
-M2C_UNK Memo_DrawMissionStatsPage();                      /* extern */
-M2C_UNK Memo_DrawMissionRankPage();                      /* extern */
-M2C_UNK Memo_DrawMissionInfoPage();                      /* extern */
-M2C_UNK Memo_DrawCharacterDetail();                      /* extern */
-M2C_UNK Memo_DrawTopicDetail();                      /* extern */
-M2C_UNK Memo_DrawMonsterDetail();                      /* extern */
-extern M2C_UNK data_ov117_020f1d18;
-extern M2C_UNK data_ov117_020f237c;
-extern M2C_UNK data_ov117_020f23e0;
-extern M2C_UNK data_ov117_020f3d94;
+s32 Memo_DrawEmptySubScreen();
+s32 Memo_DrawMissionStatsPage();
+s32 Memo_DrawMissionRankPage();
+s32 Memo_DrawMissionInfoPage();
+s32 Memo_DrawCharacterDetail();
+s32 Memo_DrawTopicDetail();
+s32 Memo_DrawMonsterDetail();
+extern MemoCharacterPage sMemoCharacterPage;
+extern MemoWork sMemoWork;
+extern MemoMonsterPage sMemoMonsterPage;
 
 void Memo_DrawSubScreen(void) {
-    u32 temp_r0;
+    u32 tabMode;
 
-    temp_r0 = (u32) (M2C_FIELD(&data_ov117_020f23e0, s32 *, 0xAB0) << 8) >> 0x10;
-    switch (temp_r0) {                              /* irregular */
+    tabMode = sMemoWork.mode;
+    switch (tabMode) {                              /* irregular */
         case 0x7:
             Memo_DrawEmptySubScreen();
             return;
@@ -31,7 +31,7 @@ void Memo_DrawSubScreen(void) {
             return;
         case 0x10:
         case 0x8:
-            if (M2C_FIELD(&data_ov117_020f237c, s16 *, 0x60) == -1) {
+            if (sMemoCharacterPage.currentIndex == -1) {
                 Memo_DrawEmptySubScreen();
                 return;
             }
@@ -39,7 +39,7 @@ void Memo_DrawSubScreen(void) {
             return;
         case 0x40:
         case 0x20:
-            if (M2C_FIELD(&data_ov117_020f1d18, s16 *, 0x60) == -1) {
+            if (sMemoTopicPage.currentIndex == -1) {
                 Memo_DrawEmptySubScreen();
                 return;
             }
@@ -47,7 +47,7 @@ void Memo_DrawSubScreen(void) {
             return;
         case 0x100:
         case 0x80:
-            if (M2C_FIELD(&data_ov117_020f3d94, s16 *, 0x20) == -1) {
+            if (sMemoMonsterPage.currentIndex == -1) {
                 Memo_DrawEmptySubScreen();
                 return;
             }

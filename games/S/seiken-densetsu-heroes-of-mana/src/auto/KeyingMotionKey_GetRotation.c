@@ -1,7 +1,12 @@
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-void KeyingMotionKey_GetRotation(void *arg0, void *arg1) {
-    M2C_FIELD(arg0, s32 *, 0) = (s32) M2C_FIELD(arg1, s32 *, 0x14);
-    M2C_FIELD(arg0, s32 *, 4) = (s32) M2C_FIELD(arg1, s32 *, 0x18);
-    M2C_FIELD(arg0, s32 *, 8) = (s32) M2C_FIELD(arg1, s32 *, 0x1C);
+typedef struct {
+    s32 x, y, z;
+} Vec3;
+
+void KeyingMotionKey_GetRotation(Vec3 *outRotation, KeyingMotionKey *self) {
+    outRotation->x = self->unk_14;
+    outRotation->y = self->unk_18;
+    outRotation->z = self->unk_1C;
 }

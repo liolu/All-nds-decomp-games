@@ -1,18 +1,19 @@
 #include "m2c.h"
+#include "ov121_state.h"
 
-extern s32 data_ov121_020f5bb4;
-extern M2C_UNK data_ov121_020f5d40;
-extern s32 data_ov121_020f65e8;
+extern s32 sWirelessSetupPage2;
+extern WirelessPlayers sWirelessPlayers;
+extern s32 sWirelessPeerList;
 
-void Wireless_ClearRedrawFlags(s32 arg0) {
-    if (!(arg0 & 1)) {
-        data_ov121_020f65e8 &= ~1;
+void Wireless_ClearRedrawFlags(s32 mode) {
+    if (!(mode & 1)) {
+        sWirelessPeerList &= ~1;
     }
-    if (!(arg0 & 0x40)) {
-        data_ov121_020f5bb4 &= ~0x10000;
+    if (!(mode & 0x40)) {
+        sWirelessSetupPage2 &= ~0x10000;
     }
-    if (arg0 & 0x400) {
+    if (mode & 0x400) {
         return;
     }
-    M2C_FIELD(&data_ov121_020f5d40, s32 *, 0x2B8) = (s32) (M2C_FIELD(&data_ov121_020f5d40, s32 *, 0x2B8) & ~8);
+    sWirelessPlayers.unk_2B8_3 = 0;
 }

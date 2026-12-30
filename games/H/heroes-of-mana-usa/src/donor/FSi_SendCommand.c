@@ -279,7 +279,7 @@ void FSi_ExecuteAsyncCommand(FS_File *file);
 BOOL FSi_ExecuteSyncCommand(FS_File *file);
 BOOL FSi_SendCommand(FS_File *file, u32 command) {
     FS_Record *const record = file->record;
-    const int bit           = (1 << command);
+    const int bit           = 1 << command;
     u32 prevIRQState;
 
     file->unk_10 = command;

@@ -1,20 +1,16 @@
-typedef struct {
-    unsigned char pad[0x200];
-    unsigned short id;
-    unsigned short f : 2;
-    unsigned short g : 14;
-} E;
-extern unsigned char data_ov112_020ec580[];
-extern E data_ov112_020ed784[];
+#include "m2c.h"
+#include "ov112_state.h"
+extern unsigned char sSallySkillNewMarks[];
+extern SallyUnitSlot sSallyUnitSlots[];
 int Sally_HasSelectedUnit(void) {
     int i;
-    if (data_ov112_020ec580[6] != 0) {
+    if (sSallySkillNewMarks[6] != 0) {
         return 1;
     }
     for (i = 0; i < 11; i++) {
-        E *e = &data_ov112_020ed784[i];
-        if (e->id != 0xFFFF) {
-            switch (e->f) {
+        SallyUnitSlot *e = &sSallyUnitSlots[i];
+        if (e->unitIndex != 0xFFFF) {
+            switch (e->deployState) {
                 case 1:
                 case 2:
                     return 1;

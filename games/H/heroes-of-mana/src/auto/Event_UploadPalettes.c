@@ -1,29 +1,30 @@
+#include "hwregs.h"
 #include "m2c.h"
 typedef struct {
-    u32 f : 1;
-} B1;
+    u32 dirty : 1;
+} PaletteDirtyFlag;
 void MIi_CpuCopy32(void *, s32, s32);
 void Event_UploadMainBgExtPalettes(void);
 void Event_UploadSubBgExtPalettes(void);
-extern u8 *data_ov119_020f1e40;
+extern u8 *sEventBuffers;
 
 void Event_UploadPalettes(void) {
     Event_UploadMainBgExtPalettes();
     Event_UploadSubBgExtPalettes();
-    if (((B1 *) (data_ov119_020f1e40 + 0x1444))->f != 0) {
-        MIi_CpuCopy32(data_ov119_020f1e40 + 0x1240, 0x05000200, 0x200);
-        ((B1 *) (data_ov119_020f1e40 + 0x1444))->f = 0;
+    if (((PaletteDirtyFlag *) (sEventBuffers + 0x1444))->dirty != 0) {
+        MIi_CpuCopy32(sEventBuffers + 0x1240, HW_OBJ_PLTT, 0x200);
+        ((PaletteDirtyFlag *) (sEventBuffers + 0x1444))->dirty = 0;
     }
-    if (((B1 *) (data_ov119_020f1e40 + 0x1854))->f != 0) {
-        MIi_CpuCopy32(data_ov119_020f1e40 + 0x1650, 0x05000600, 0x200);
-        ((B1 *) (data_ov119_020f1e40 + 0x1854))->f = 0;
+    if (((PaletteDirtyFlag *) (sEventBuffers + 0x1854))->dirty != 0) {
+        MIi_CpuCopy32(sEventBuffers + 0x1650, HW_DB_OBJ_PLTT, 0x200);
+        ((PaletteDirtyFlag *) (sEventBuffers + 0x1854))->dirty = 0;
     }
-    if (((B1 *) (data_ov119_020f1e40 + 0x1c64))->f != 0) {
-        MIi_CpuCopy32(data_ov119_020f1e40 + 0x1a60, 0x05000000, 0x200);
-        ((B1 *) (data_ov119_020f1e40 + 0x1c64))->f = 0;
+    if (((PaletteDirtyFlag *) (sEventBuffers + 0x1c64))->dirty != 0) {
+        MIi_CpuCopy32(sEventBuffers + 0x1a60, 0x05000000, 0x200);
+        ((PaletteDirtyFlag *) (sEventBuffers + 0x1c64))->dirty = 0;
     }
-    if (((B1 *) (data_ov119_020f1e40 + 0x2074))->f != 0) {
-        MIi_CpuCopy32(data_ov119_020f1e40 + 0x1e70, 0x05000400, 0x200);
-        ((B1 *) (data_ov119_020f1e40 + 0x2074))->f = 0;
+    if (((PaletteDirtyFlag *) (sEventBuffers + 0x2074))->dirty != 0) {
+        MIi_CpuCopy32(sEventBuffers + 0x1e70, HW_DB_BG_PLTT, 0x200);
+        ((PaletteDirtyFlag *) (sEventBuffers + 0x2074))->dirty = 0;
     }
 }

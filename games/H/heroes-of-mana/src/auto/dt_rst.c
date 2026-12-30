@@ -1,22 +1,22 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-M2C_UNK OS_WakeupThreadDirect(s32);                 /* extern */
-M2C_UNK OS_YieldThread();                           /* extern */
-void *find_socket();                        /* extern */
+s32 OS_WakeupThreadDirect(s32);
+s32 OS_YieldThread();
+void *find_socket();
 
 void dt_rst(void) {
-    void *temp_r0;
+    void *socket;
 
-    temp_r0 = find_socket();
-    if (temp_r0 == NULL) {
+    socket = find_socket();
+    if (socket == NULL) {
         return;
     }
     OS_YieldThread();
-    M2C_FIELD(temp_r0, s8 *, 8) = 0;
-    if ((u32) (M2C_FIELD(temp_r0, s32 *, 4) - 1) > 1U) {
+    M2C_FIELD(socket, s8 *, 8) = 0;
+    if ((u32) (M2C_FIELD(socket, s32 *, 4) - 1) > 1U) {
         return;
     }
-    M2C_FIELD(temp_r0, s32 *, 4) = 0;
-    OS_WakeupThreadDirect(M2C_FIELD(temp_r0, s32 *, 0));
+    M2C_FIELD(socket, s32 *, 4) = 0;
+    OS_WakeupThreadDirect(M2C_FIELD(socket, s32 *, 0));
 }

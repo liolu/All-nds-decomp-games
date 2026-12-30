@@ -2,21 +2,40 @@
  * Names and types are inferred from the binary.
  */
 #include "m2c.h"
-extern M2C_UNK WM_DMA_NO;
-void MBi_ChildPortCallback(void *arg0) {
-    u16 temp_r0;
-    if (M2C_FIELD(arg0, u16 *, 2) != 0) {
+
+typedef struct PortRecvArg {
+    u16 apiid;
+    u16 errcode;
+    u16 state;
+} PortRecvArg;
+
+typedef struct MBiChild {
+    u8 pad_0[0x51C];
+    void (*callback)(s32, PortRecvArg *);
+} MBiChild;
+
+typedef struct MBiChildWork {
+    u8 pad_0[0x8];
+    MBiChild *child;
+} MBiChildWork;
+
+extern MBiChildWork WM_DMA_NO;
+
+void MBi_ChildPortCallback(PortRecvArg *arg) {
+    u16 state;
+
+    if (arg->errcode != 0) {
         return;
     }
-    temp_r0 = M2C_FIELD(arg0, u16 *, 4);
-    switch (temp_r0) {
+    state = arg->state;
+    switch (state) {
         case 7:
         case 9:
         case 25:
         case 26:
             return;
         case 21:
-            M2C_FIELD(M2C_FIELD(&WM_DMA_NO, void **, 8), M2C_UNK(**)(M2C_UNK, M2C_UNK), 0x51C)(9, arg0);
+            WM_DMA_NO.child->callback(9, arg);
             return;
     }
 }

@@ -1,5 +1,5 @@
 #include "m2c.h"
 
-s32 SpriteCell_GetTextureCount(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x34);
+s32 SpriteCell_GetTextureCount(void *self) {
+    return M2C_FIELD(self, s32 *, 0x34);
 }

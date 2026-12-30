@@ -1,3 +1,4 @@
+#include "game_state.h"
 #include "m2c.h"
 
 void InitializeOtherKuniAndUnit(void);
@@ -41,41 +42,25 @@ void EndScriptRoutine(void);
 typedef struct {
     s32 w[7];
 } Copy7;
-typedef struct {
-    u8 pad0[0x90];
-    s32 w90;
-    u8 pad94[0xd0 - 0x94];
-    u32 f0 : 5;
-    u32 f5 : 1;
-    u32 f6 : 7;
-    u32 f13 : 4;
-    u32 f17 : 15;
-    u32 step : 16;
-    u32 stepHi : 16;
-    u8 padD8[0x688];
-    u32 b0 : 1;
-    u32 brest : 31;
-} SceneWork;
-extern SceneWork *data_ov000_02051548;
 s32 CheckAllDeathStatusRect(s32, s32);
 s32 GetUnitStatus(s32);
 void Scenario61_SetupBattle(void);
-extern Copy7 data_ov066_020d07b4;
-extern Copy7 data_ov066_020d07d0;
+extern Copy7 gScenario61PartyXTable;
+extern Copy7 gScenario61PartyZTable;
 
 void Scenario61_Main(void) {
-    Copy7 spA;
-    Copy7 spB;
+    Copy7 partyX;
+    Copy7 partyZ;
 
-    spA = data_ov066_020d07b4;
-    spB = data_ov066_020d07d0;
+    partyX = gScenario61PartyXTable;
+    partyZ = gScenario61PartyZTable;
     for (;;) {
-        switch (data_ov000_02051548->step) {
+        switch (gBattle->step) {
             default:
                 InitializeOtherKuniAndUnit();
-                if (data_ov000_02051548->f5 != 0) {
+                if (gBattle->flag_D0_5 != 0) {
                     InitializeKuniAndUnit();
-                    data_ov000_02051548->w90 = 0x1A;
+                    gBattle->storyProgress = 0x1A;
                     SG_setParty();
                 }
                 Routine_FadeOutAll();
@@ -91,13 +76,13 @@ void Scenario61_Main(void) {
                 MTG_BGM_FadeOutAndChange(0x28);
                 ObjSet_allclear();
                 SetUpCarisumaSally();
-                data_ov000_02051548->f13 = 1;
+                gBattle->mode_D0_13 = 1;
                 Routine_SetEvPosMode(2);
                 SelectCarisumaChar();
                 Routine_SetEvPos(0);
                 WaitSyncCounter(0xA);
                 ObjSet(0, 5, 0, 0);
-                MTG_CarisumaPosArrange(&spA, &spB);
+                MTG_CarisumaPosArrange(&partyX, &partyZ);
                 WaitSyncCounter(0xA);
                 CameraMoveAndWait(1, 0, 0x11, 0x25, 0x3E8, 0x96, 0xBE);
                 SetPlanTimer(0x258);
@@ -113,17 +98,17 @@ void Scenario61_Main(void) {
                 EventDurringTitle(0x17d5);
             case 0x17d5:
                 if (GetUnitStatus(0xB) == 0) {
-                    data_ov000_02051548->step = 0x1830;
+                    gBattle->step = 0x1830;
                 } else if (CheckAllDeathStatusRect(0, 0xA) != 0) {
-                    data_ov000_02051548->step = 0x1832;
+                    gBattle->step = 0x1832;
                 } else if (GetPlanTimer() > 0x258) {
-                    data_ov000_02051548->step = 0x1834;
+                    gBattle->step = 0x1834;
                 } else if (CheckAllDeathStatusRect(0xF0B, 0xF12) != 0) {
-                    data_ov000_02051548->step = 0x1836;
+                    gBattle->step = 0x1836;
                 } else {
-                    data_ov000_02051548->b0 = 0;
+                    gBattle->scriptAwake = 0;
                     OS_SleepThread(0);
-                    data_ov000_02051548->step = 0x17d5;
+                    gBattle->step = 0x17d5;
                 }
                 break;
             case 0x1830:

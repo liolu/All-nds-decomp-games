@@ -12,7 +12,7 @@ void __fill_mem(void *dst, int val, unsigned int n) {
         if (i) {
             n -= i;
             do {
-                *(((unsigned char *) dst))++ = v;
+                *((unsigned char *) dst)++ = v;
             } while (--i);
         }
 
@@ -24,14 +24,14 @@ void __fill_mem(void *dst, int val, unsigned int n) {
 
         if (i) {
             do {
-                *(((unsigned int *) dst))++ = v;
-                *(((unsigned int *) dst))++ = v;
-                *(((unsigned int *) dst))++ = v;
-                *(((unsigned int *) dst))++ = v;
-                *(((unsigned int *) dst))++ = v;
-                *(((unsigned int *) dst))++ = v;
-                *(((unsigned int *) dst))++ = v;
-                *(((unsigned int *) dst))++ = v;
+                *((unsigned int *) dst)++ = v;
+                *((unsigned int *) dst)++ = v;
+                *((unsigned int *) dst)++ = v;
+                *((unsigned int *) dst)++ = v;
+                *((unsigned int *) dst)++ = v;
+                *((unsigned int *) dst)++ = v;
+                *((unsigned int *) dst)++ = v;
+                *((unsigned int *) dst)++ = v;
             } while (--i);
         }
 
@@ -39,7 +39,7 @@ void __fill_mem(void *dst, int val, unsigned int n) {
 
         if (i) {
             do {
-                *(((unsigned int *) dst))++ = v;
+                *((unsigned int *) dst)++ = v;
             } while (--i);
         }
 
@@ -48,7 +48,7 @@ void __fill_mem(void *dst, int val, unsigned int n) {
 
     if (n) {
         do {
-            *(((unsigned char *) dst))++ = v;
+            *((unsigned char *) dst)++ = v;
         } while (--n);
     }
 }

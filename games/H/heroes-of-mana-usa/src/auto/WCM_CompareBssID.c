@@ -1,8 +1,8 @@
 #include "m2c.h"
-s32 WCM_CompareBssID(u8 *arg0, u8 *arg1) {
+s32 WCM_CompareBssID(u8 *bssId1, u8 *bssId2) {
     s32 i;
     for (i = 0; i < 6; i++) {
-        if (arg0[i] != arg1[i]) {
+        if (bssId1[i] != bssId2[i]) {
             return 0;
         }
     }

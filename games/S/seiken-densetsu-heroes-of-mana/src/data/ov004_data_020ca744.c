@@ -1,5 +1,5 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-char data_ov004_020ca744[8]  = "cmp ";
-char data_ov004_020ca74c[16] = "lz7 ";
+char sCmpFileMagic[8]       = "cmp ";
+char sCmpDataSectionTag[16] = "lz7 ";

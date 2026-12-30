@@ -8,28 +8,28 @@ void AOSS_MakeKey(s32, void *, s32, s32, s32);
 void AOSS_AddKey(void *, void *, s32);
 void AOSS_Rotate(void *, s32, void *);
 
-s32 AOSS_CryptSeqNo(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    void *r6;
-    void *t;
+s32 AOSS_CryptSeqNo(void *seqNo, s32 len, s32 key, s32 keyLen) {
+    void *halfBuf;
+    void *buf;
     s32 i;
 
-    r6 = (void *) AOSS_Malloc(_s32_div_f(arg1, 2));
-    if (r6 == 0) {
+    halfBuf = (void *) AOSS_Malloc(_s32_div_f(len, 2));
+    if (halfBuf == 0) {
         return ~0;
     }
-    t = (void *) AOSS_Malloc((void *) arg1);
-    if (t == 0) {
-        AOSS_Free(r6);
+    buf = (void *) AOSS_Malloc((void *) len);
+    if (buf == 0) {
+        AOSS_Free(halfBuf);
         return ~0;
     }
     i = 0;
     do {
-        AOSS_MakeKey(i, r6, arg1, arg2, arg3);
-        AOSS_AddKey(r6, arg0, arg1);
-        AOSS_Rotate(arg0, arg1, t);
+        AOSS_MakeKey(i, halfBuf, len, key, keyLen);
+        AOSS_AddKey(halfBuf, seqNo, len);
+        AOSS_Rotate(seqNo, len, buf);
         i++;
     } while (i < 2);
-    AOSS_Free(r6);
-    AOSS_Free(t);
+    AOSS_Free(halfBuf);
+    AOSS_Free(buf);
     return 0;
 }

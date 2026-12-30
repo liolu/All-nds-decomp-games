@@ -1,33 +1,33 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
+#include "ov109_state.h"
 
-s32 GetCanBuildHouseDetail(s32, void *);               /* extern */
-M2C_UNK putOneShisetuIcon(u32, s32);              /* extern */
-extern void *data_0203673c;
-extern void *data_ov109_020ea340;
+s32 GetCanBuildHouseDetail(s32, void *);
+s32 putOneShisetuIcon(u32, s32);
 
-void PutShisetuIcon(s32 arg5) {
-    s32 var_r4;
-    s32 var_r5;
-    u32 temp_r0;
+void PutShisetuIcon(s32 unused) {
+    s32 i;
+    s32 x;
+    u32 listIndex;
 
-    if (GetCanBuildHouseDetail((((u32) (M2C_FIELD(data_ov109_020ea340, s32 *, 0) << 0xF) >> 0x1C) * 0x2D0) +
-                                   M2C_FIELD(data_0203673c, s32 *, 0x28),
-                               data_ov109_020ea340 + 0x364) != 0) {
-        var_r4                                     = 0;
-        M2C_FIELD(data_ov109_020ea340, s32 *, 0)   = (s32) ((M2C_FIELD(data_ov109_020ea340, s32 *, 0) & ~0xF8000000) |
-                                                          (M2C_FIELD(data_ov109_020ea340, u32 *, 0x364) << 0x1B));
-        var_r5                                     = 0x54;
-        M2C_FIELD(data_ov109_020ea340, u8 *, 0x31) = 0xFF;
-    loop_2:
-        temp_r0 = var_r4 + ((u32) (M2C_FIELD(data_ov109_020ea340, s32 *, 0) << 5) >> 0x1B);
-        if (temp_r0 < (u32) M2C_FIELD(data_ov109_020ea340, u32 *, 0x364)) {
-            putOneShisetuIcon(temp_r0, var_r5);
-            var_r4 += 1;
-            var_r5 += 0x18;
-            if (var_r4 < 6) {
-                goto loop_2;
+    if (GetCanBuildHouseDetail(&gGameData->nations[gShipScreen->nation], gShipScreen->entryCount_arr) != 0) {
+        i                             = 0;
+        gShipScreen->listCount        = gShipScreen->entryCount;
+        x                             = 0x54;
+        gShipScreen->selectedFacility = 0xFF;
+        do {
+            listIndex = i + gShipScreen->listScroll;
+            if (listIndex < (u32) gShipScreen->entryCount) {
+                putOneShisetuIcon(listIndex, x);
+                i += 1;
+                x += 0x18;
+                if (i >= 6) {
+                    break;
+                }
+            } else {
+                break;
             }
-        }
+        } while (1);
     }
 }

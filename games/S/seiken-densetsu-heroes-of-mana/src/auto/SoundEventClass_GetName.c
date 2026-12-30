@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-extern M2C_UNK data_ov004_020c8868;
+extern M2C_UNK sSoundEventClassName;
 
-M2C_UNK *SoundEventClass_GetName(void) {
-    return &data_ov004_020c8868;
+s32 *SoundEventClass_GetName(void) {
+    return &sSoundEventClassName;
 }

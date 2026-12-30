@@ -1,36 +1,28 @@
+#include "game_state.h"
 #include "m2c.h"
+#include "ov122_state.h"
 
-typedef struct {
-    u8 pad[0xC];
-    s32 flag;
-} G;
 typedef struct {
     u8 pad[0x10];
-    u32 w;
-} E;
-typedef struct {
-    u8 pad[0x2c];
-    u8 *tbl;
-} H;
+    u32 flags;
+} SavedRecordView;
 
 extern s32 Wifi_IsMapListed(s32);
-extern H *data_0203673c;
-extern G data_ov122_020664b0;
 
 void Wifi_UpdateListedMapFlags(void) {
-    s32 i = 0x32;
-    E *e;
-    s32 off = 0x3E8;
-    for (; i <= 0x5C; i++, off += 0x14) {
-        e = (E *) (data_0203673c->tbl + off);
-        if (e->w >> 31) {
-            if (Wifi_IsMapListed(i) == 0) {
-                data_ov122_020664b0.flag = 1;
-                e->w                     = e->w & ~0x80000000;
+    s32 mapId = 0x32;
+    SavedRecordView *record;
+    s32 offset = 0x3E8;
+    for (; mapId <= 0x5C; mapId++, offset += 0x14) {
+        record = (SavedRecordView *) (((u8 *) gGameData->save) + offset);
+        if (record->flags >> 31) {
+            if (Wifi_IsMapListed(mapId) == 0) {
+                sWifiSession.flag = 1;
+                record->flags &= ~0x80000000;
             }
-        } else if (Wifi_IsMapListed(i) != 0) {
-            data_ov122_020664b0.flag = 1;
-            e->w                     = (e->w & ~0x80000000) | 0x80000000;
+        } else if (Wifi_IsMapListed(mapId) != 0) {
+            sWifiSession.flag = 1;
+            record->flags     = (record->flags & ~0x80000000) | 0x80000000;
         }
     }
 }

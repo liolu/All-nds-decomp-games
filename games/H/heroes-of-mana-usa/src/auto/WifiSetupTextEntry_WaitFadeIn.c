@@ -1,14 +1,14 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
+#include "ov123_state.h"
 
-M2C_UNK WifiSetupKeyboard_SetCanType(M2C_UNK);               /* extern */
-M2C_UNK WifiSetupKeyboard_SetCanDelete(M2C_UNK);               /* extern */
-M2C_UNK WifiSetupKeyboard_Create();                      /* extern */
-M2C_UNK WifiSetupApp_SetStateFunc(M2C_UNK *);             /* extern */
-M2C_UNK WifiSetupSound_Play(M2C_UNK);               /* extern */
-s32 WifiSetupFade_IsBusy(M2C_UNK);                   /* extern */
-extern void *data_ov123_020e4638;
-extern M2C_UNK WifiSetupTextEntry_WaitKeyboard;
+s32 WifiSetupKeyboard_SetCanType(s32);
+s32 WifiSetupKeyboard_SetCanDelete(s32);
+s32 WifiSetupKeyboard_Create();
+s32 WifiSetupApp_SetStateFunc(s32 *);
+s32 WifiSetupSound_Play(s32);
+s32 WifiSetupFade_IsBusy(s32);
+extern s32 WifiSetupTextEntry_WaitKeyboard;
 
 void WifiSetupTextEntry_WaitFadeIn(void) {
     if (WifiSetupFade_IsBusy(1) != 0) {
@@ -19,10 +19,10 @@ void WifiSetupTextEntry_WaitFadeIn(void) {
     }
     WifiSetupKeyboard_Create();
     WifiSetupSound_Play(0x14);
-    if (M2C_FIELD(data_ov123_020e4638, u8 *, 0x29) == 0) {
+    if (sTextEntry->textLen == 0) {
         WifiSetupKeyboard_SetCanDelete(0);
     }
-    if (M2C_FIELD(data_ov123_020e4638, u8 *, 0x29) == 0x20) {
+    if (sTextEntry->textLen == 0x20) {
         WifiSetupKeyboard_SetCanType(0);
     }
     WifiSetupApp_SetStateFunc(&WifiSetupTextEntry_WaitKeyboard);

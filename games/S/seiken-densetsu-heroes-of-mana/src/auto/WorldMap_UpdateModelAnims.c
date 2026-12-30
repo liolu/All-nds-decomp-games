@@ -1,37 +1,48 @@
 #include "m2c.h"
 
-M2C_UNK WorldMap_SampleAnimTrack(s32, void *, M2C_UNK);  /* extern */
-extern M2C_UNK data_ov111_020e74f4;
+/* node of a model animation */
+typedef struct ModelNode {
+    u8 pad_0[0x28];
+    u8 track0[0xC];
+    u8 track1[0xC];
+    u8 track2[0xC];
+    u8 pad_4C[0x24];
+} ModelNode;
+
+typedef struct ModelAnim {
+    u8 pad_0[0x38];
+    s32 nodeCount;
+    ModelNode *nodes;
+} ModelAnim;
+
+typedef struct Model {
+    u32 : 1;
+    u32 animated : 1;
+    u32 : 30;
+    u8 pad_4[0x48];
+    ModelAnim *anim;
+} Model;
+
+s32 WorldMap_SampleAnimTrack(s32, void *, s32);
+extern Model sWorldMapModels[];
 
 void WorldMap_UpdateModelAnims(void) {
-    s32 temp_r0;
-    s32 var_r7;
-    void *temp_r8;
-    s32 temp_r9;
-    s32 var_r10;
-    s32 sp0;
-    M2C_UNK *var_r11;
+    s32 i;
+    s32 j;
+    ModelAnim *anim;
+    Model *model;
+    ModelNode *node;
 
-    var_r11 = &data_ov111_020e74f4;
-    sp0     = 0;
-    do {
-        if (((u32) (M2C_FIELD(var_r11, s32 *, 0) << 0x1E) >> 0x1F) != 0) {
-            temp_r8 = M2C_FIELD(var_r11, void **, 0x4C);
-            var_r7  = 0;
-            if ((s32) M2C_FIELD(temp_r8, s32 *, 0x38) > 0) {
-                var_r10 = 0;
-                do {
-                    temp_r9 = M2C_FIELD(temp_r8, s32 *, 0x3C) + var_r10;
-                    WorldMap_SampleAnimTrack(temp_r9 + 0x28, temp_r8, 1);
-                    WorldMap_SampleAnimTrack(temp_r9 + 0x34, temp_r8, 1);
-                    WorldMap_SampleAnimTrack(temp_r9 + 0x40, temp_r8, 1);
-                    var_r10 += 0x70;
-                    var_r7 += 1;
-                } while (var_r7 < (s32) M2C_FIELD(temp_r8, s32 *, 0x38));
+    model = sWorldMapModels;
+    for (i = 0; i < 8; i++, model++) {
+        if (model->animated) {
+            anim = model->anim;
+            for (j = 0; j < anim->nodeCount; j++) {
+                node = &anim->nodes[j];
+                WorldMap_SampleAnimTrack((s32) node->track0, anim, 1);
+                WorldMap_SampleAnimTrack((s32) node->track1, anim, 1);
+                WorldMap_SampleAnimTrack((s32) node->track2, anim, 1);
             }
         }
-        var_r11 = (void *) ((u8 *) (u8 *) var_r11 + 0x50);
-        temp_r0 = sp0 + 1;
-        sp0     = temp_r0;
-    } while (temp_r0 < 8);
+    }
 }

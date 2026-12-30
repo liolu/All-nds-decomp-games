@@ -1,15 +1,14 @@
 #include "m2c.h"
+#include "ov123_state.h"
 
-extern void *data_ov123_020dfb88;
+void WifiSetupScrollBar_PressArrow(s8 arrow) {
+    s8 frames;
 
-void WifiSetupScrollBar_PressArrow(s8 arg0) {
-    s8 var_r1;
-
-    M2C_FIELD(data_ov123_020dfb88, s8 *, 0x1C) = arg0;
-    if (arg0 == 2) {
-        var_r1 = 4;
+    sScrollBar->state_1C = arrow;
+    if (arrow == 2) {
+        frames = 4;
     } else {
-        var_r1 = 6;
+        frames = 6;
     }
-    M2C_FIELD(data_ov123_020dfb88, s8 *, 0x1D) = var_r1;
+    sScrollBar->event_s8 = frames;
 }

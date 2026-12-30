@@ -1,8 +1,8 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-extern s32 data_ov123_020e45d4;
+extern s32 sTransferWork;
 
 s32 WifiSetupTransfer_GetChildUser(void) {
-    return data_ov123_020e45d4 + 0x1E280;
+    return sTransferWork + 0x1E280;
 }

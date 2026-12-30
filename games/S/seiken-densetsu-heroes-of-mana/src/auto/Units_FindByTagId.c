@@ -1,29 +1,19 @@
+#include "game_state.h"
 #include "m2c.h"
-extern struct {
-    u8 pad[0x24];
-    u8 *ents;
-} *data_02038538;
-typedef struct Ent {
-    u32 used : 1;
-    u32 pad : 18;
-    u32 id : 12;
-    u32 top : 1;
-    u32 rest[12];
-} Ent;
 
-s32 Units_FindByTagId(s32 arg) {
+s32 Units_FindByTagId(s32 tagId) {
     s32 i;
-    Ent *p;
-    s32 off;
-    i   = 0;
-    off = 0;
-    p   = (Ent *) data_02038538->ents;
+    UnitStatus *unit;
+    s32 offset;
+    i      = 0;
+    offset = 0;
+    unit   = gGameData->units;
     for (; i < 0x58; i++) {
-        if (p->used != 0 && ((Ent *) (data_02038538->ents + off))->id == arg) {
+        if (unit->used != 0 && ((UnitStatus *) ((u8 *) gGameData->units + offset))->charNo == tagId) {
             return i;
         }
-        p++;
-        off += 0x34;
+        unit++;
+        offset += 0x34;
     }
     return -1;
 }

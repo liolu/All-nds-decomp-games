@@ -1,19 +1,19 @@
 #include "m2c.h"
+#include "ov121_state.h"
 
-M2C_UNK OS_FreeToHeap(M2C_UNK, M2C_UNK, s32);       /* extern */
-extern M2C_UNK data_ov121_020f0980;
+s32 OS_FreeToHeap(s32, s32, s32);
 
 u32 Wireless_FreePreviewAnim(void) {
-    u32 temp_r0;
+    u32 isLoaded;
 
-    temp_r0 = (u32) (M2C_FIELD(&data_ov121_020f0980, s32 *, 0x130) << 0xC) >> 0x1F;
-    if (temp_r0 == 0) {
-        return temp_r0;
+    isLoaded = sWirelessState.previewLoaded;
+    if (isLoaded == 0) {
+        return isLoaded;
     }
-    OS_FreeToHeap(0, -1, M2C_FIELD(&data_ov121_020f0980, s32 *, 0x1D0));
-    OS_FreeToHeap(0, -1, M2C_FIELD(&data_ov121_020f0980, s32 *, 0x1D4));
-    OS_FreeToHeap(0, -1, M2C_FIELD(&data_ov121_020f0980, s32 *, 0x1D8));
-    OS_FreeToHeap(0, -1, M2C_FIELD(&data_ov121_020f0980, s32 *, 0x1DC));
-    M2C_FIELD(&data_ov121_020f0980, s32 *, 0x130) = (s32) (M2C_FIELD(&data_ov121_020f0980, s32 *, 0x130) & ~0x80000);
-    return (u32) &data_ov121_020f0980;
+    OS_FreeToHeap(0, -1, sWirelessState.previewCells);
+    OS_FreeToHeap(0, -1, sWirelessState.previewParts);
+    OS_FreeToHeap(0, -1, sWirelessState.previewAnims);
+    OS_FreeToHeap(0, -1, sWirelessState.previewFrames);
+    sWirelessState.previewLoaded = 0;
+    return (u32) &sWirelessState;
 }

@@ -1,15 +1,15 @@
 #include "m2c.h"
+#include "ov114_state.h"
 
-M2C_UNK SaveSelect_ClearMainSprites();                      /* extern */
-M2C_UNK SaveSelect_DrawChoiceScreen();                      /* extern */
-M2C_UNK SaveSelect_DrawSlotList();                      /* extern */
-extern M2C_UNK data_ov114_020e6148;
+s32 SaveSelect_ClearMainSprites();
+s32 SaveSelect_DrawChoiceScreen();
+s32 SaveSelect_DrawSlotList();
 
 void SaveSelect_DrawMainByMode(void) {
-    u32 temp_r0;
+    u32 menuMode;
 
-    temp_r0 = (u32) (M2C_FIELD(&data_ov114_020e6148, s32 *, 0x514) << 0xB) >> 0x18;
-    switch (temp_r0) {                              /* irregular */
+    menuMode = sSaveSelectWork.mode;
+    switch (menuMode) {                              /* irregular */
         case 1:
             SaveSelect_DrawSlotList();
             return;

@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-extern s32 data_02038648;
+extern s32 OSi_IsThreadInitialized;
 
 s32 OS_IsThreadAvailable(void) {
-    return data_02038648;
+    return OSi_IsThreadInitialized;
 }

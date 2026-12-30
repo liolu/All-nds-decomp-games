@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-s32 MSL_OperatorNew(M2C_UNK);                         /* extern */
-M2C_UNK BattleEffectData_Construct();                      /* extern */
+s32 MSL_OperatorNew(s32);
+s32 BattleEffectData_Construct();
 
 void BattleEffectDataClass_CreateInstance(void) {
     if (MSL_OperatorNew(0x10) == 0) {

@@ -1,24 +1,24 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-typedef struct V3 {
+typedef struct Vec32i {
     s32 x, y, z;
-} V3;
-typedef struct R3 {
+} Vec32i;
+typedef struct Rot16 {
     s16 x, y, z;
-} R3;
-typedef struct TP {
-    u8 a;
-    u8 b;
-} TP;
-extern TP data_ov003_020a934c[];
-void SetHikusenScale(V3 *);
-void AddModel(s32, s32, V3 *, V3 *, R3 *, s32, s32, s32);
+} Rot16;
+typedef struct ShipModelEntry {
+    u8 modelNo;
+    u8 variant;
+} ShipModelEntry;
+extern ShipModelEntry data_ov003_020a934c[];
+void SetHikusenScale(Vec32i *);
+void AddModel(s32, s32, Vec32i *, Vec32i *, Rot16 *, s32, s32, s32);
 
-void SetHikusenMdl(s32 idx) {
-    V3 scale;
-    V3 pos;
-    R3 rot;
+void SetHikusenMdl(s32 shipNo) {
+    Vec32i scale;
+    Vec32i pos;
+    Rot16 rot;
     SetHikusenScale(&scale);
     pos.x = 0;
     pos.y = 0;
@@ -26,5 +26,5 @@ void SetHikusenMdl(s32 idx) {
     rot.x = 0;
     rot.y = 0;
     rot.z = 0;
-    AddModel(data_ov003_020a934c[idx].a, 0, &scale, &pos, &rot, 0, data_ov003_020a934c[idx].b, 0);
+    AddModel(data_ov003_020a934c[shipNo].modelNo, 0, &scale, &pos, &rot, 0, data_ov003_020a934c[shipNo].variant, 0);
 }

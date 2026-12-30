@@ -1,11 +1,11 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK MIi_CpuClear32(M2C_UNK, M2C_UNK *, M2C_UNK); /* extern */
-extern M2C_UNK data_ov123_020e1750;
-extern M2C_UNK data_ov123_020e17d0;
+s32 MIi_CpuClear32(s32, s32 *, s32);
+extern M2C_UNK sGt2Connections;
+extern M2C_UNK sConnectionInfos;
 
 void DWCi_ClearGT2ConnectionList(void) {
-    MIi_CpuClear32(0, &data_ov123_020e1750, 0x80);
-    MIi_CpuClear32(0, &data_ov123_020e17d0, 0x100);
+    MIi_CpuClear32(0, &sGt2Connections, 0x80);
+    MIi_CpuClear32(0, &sConnectionInfos, 0x100);
 }

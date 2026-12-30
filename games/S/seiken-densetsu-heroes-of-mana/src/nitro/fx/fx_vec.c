@@ -27,9 +27,9 @@ s32 VEC_DotProduct(const Vec *a, const Vec *b) {
 /* func_02002c60 from projets/blue-dragon-awakened-shadow/src/donor/func_02002c60.c (same code in another game of this
  * workspace), reused by tools/donor_match.py */
 void VEC_CrossProduct(const Vec *a, const Vec *b, Vec *axb) {
-    s32 x = (s32) (((s64) a->y * b->z - (s64) a->z * b->y + (1 << 11)) >> 12);
-    s32 y = (s32) (((s64) a->z * b->x - (s64) a->x * b->z + (1 << 11)) >> 12);
-    s32 z = (s32) (((s64) a->x * b->y - (s64) a->y * b->x + (1 << 11)) >> 12);
+    s32 x = ((s64) a->y * b->z - (s64) a->z * b->y + (1 << 11)) >> 12;
+    s32 y = ((s64) a->z * b->x - (s64) a->x * b->z + (1 << 11)) >> 12;
+    s32 z = ((s64) a->x * b->y - (s64) a->y * b->x + (1 << 11)) >> 12;
 
     axb->x = x;
     axb->y = y;
@@ -71,7 +71,7 @@ void VEC_Normalize(const Vec *src, Vec *dst) {
 
     while ((*(vu16 *) 0x040002B0) & 0x8000) {
     }
-    sqrt = (s32) (*(vu32 *) 0x040002B4);
+    sqrt = *(vu32 *) 0x040002B4;
 
     while ((*(vu16 *) 0x04000280) & 0x8000) {
     }
@@ -79,7 +79,7 @@ void VEC_Normalize(const Vec *src, Vec *dst) {
 
     div *= sqrt;
 
-    dst->x = (s32) ((div * src->x + (1LL << 44)) >> 45);
-    dst->y = (s32) ((div * src->y + (1LL << 44)) >> 45);
-    dst->z = (s32) ((div * src->z + (1LL << 44)) >> 45);
+    dst->x = (div * src->x + (1LL << 44)) >> 45;
+    dst->y = (div * src->y + (1LL << 44)) >> 45;
+    dst->z = (div * src->z + (1LL << 44)) >> 45;
 }

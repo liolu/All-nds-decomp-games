@@ -1,3 +1,4 @@
+#include "game_state.h"
 #include "m2c.h"
 
 void Routine_FadeOutAll(void);
@@ -57,23 +58,9 @@ void EndScriptRoutine(void);
 typedef struct {
     s32 w[10];
 } Copy10;
-typedef struct {
-    u8 pad0[0xD0];
-    u32 f0 : 5;
-    u32 f5 : 1;
-    u32 f6 : 7;
-    u32 f13 : 4;
-    u32 f17 : 15;
-    u32 step : 16;
-    u32 stepHi : 16;
-    u8 padD8[0x688];
-    u32 b0 : 1;
-    u32 brest : 31;
-} SceneWork;
-extern SceneWork *data_ov000_0204d468;
-extern SceneWork *data_ov000_0204d468;
-extern Copy10 data_ov095_020cc974;
-extern s32 data_ov095_020cc9a0;
+extern BattleState *gBattle;
+extern Copy10 gScenario90MemberPosTable;
+extern s32 gScenario90GodBeastCalled;
 void Scenario90_SetupBattle(void);
 void Scenario90_HealGroupF0B(void);
 void Scenario90_HealGroupF0E(void);
@@ -82,24 +69,24 @@ void Scenario90_GameOverUnit11Lost(void);
 
 void Scenario90_Main(void) {
     Copy10 loc;
-    Copy10 spA;
-    s32 var_a = 0;
+    Copy10 posTable;
+    s32 phase = 0;
     s32 x10;
     s32 x0c;
-    s32 var_b;
-    s32 var_c;
-    s32 var_d;
+    s32 lastTime;
+    s32 fallenId;
+    s32 specialDone;
     s32 i;
     s32 j;
 
-    spA   = data_ov095_020cc974;
-    x10   = 0;
-    x0c   = 0;
-    var_b = 0;
-    var_c = 0;
-    var_d = 0;
+    posTable    = gScenario90MemberPosTable;
+    x10         = 0;
+    x0c         = 0;
+    lastTime    = 0;
+    fallenId    = 0;
+    specialDone = 0;
     for (;;) {
-        switch (data_ov000_0204d468->step) {
+        switch (gBattle->step) {
             default:
                 Routine_FadeOutAll();
                 InitializeOtherKuniAndUnit();
@@ -232,7 +219,7 @@ void Scenario90_Main(void) {
                 InitializeOtherKuniAndUnit();
                 SG_setParty();
                 Scenario90_SetupBattle();
-                data_ov000_0204d468->f13 = 5;
+                gBattle->mode_D0_13 = 5;
                 SetUpSallyForCharNo(0, 2);
                 Routine_SetEvPosMode(2);
                 SelectCarisumaChar();
@@ -241,7 +228,7 @@ void Scenario90_Main(void) {
                 KuniNameSet(1, 8);
                 WaitSyncCounter(0xA);
                 PutAreaMapUP_LCD();
-                loc = spA;
+                loc = posTable;
                 i   = 0;
                 j   = 0;
                 for (; i < 0xB; i++) {
@@ -256,111 +243,111 @@ void Scenario90_Main(void) {
                     ObjSet(j, 0x14, 0, 0);
                 }
                 SetRoutineByCallGodBeast(Scenario90_SetGodBeastFlag);
-                data_ov095_020cc9a0 = 0;
+                gScenario90GodBeastCalled = 0;
                 CameraMoveAndWait(1, 1, 0, 0, 0x3E8, 0x1C2, 0xBE);
                 WaitSyncCounter(0xA);
                 MTG_BGM_FadeOutAndChange(0x18);
                 Routine_FadeInAll();
                 SetPlanTimer(0);
                 MoveOnPlanTimer();
-                var_a = 0;
+                phase = 0;
                 MTG_BattleStart(0x5C, 0x46);
                 EventDurringTitle(0x2332);
             case 0x2332:
                 if (GetUnitStatus(0xF0A) == 1) {
-                    data_ov000_0204d468->step = 0x236E;
+                    gBattle->step = 0x236E;
                     continue;
                 }
-                if (GetPlanTimer() >= 0x3C && var_b != GetPlanTimer() && var_a == 0) {
-                    var_a                     = 1;
-                    var_b                     = GetPlanTimer();
-                    data_ov000_0204d468->step = 0x233C;
+                if (GetPlanTimer() >= 0x3C && lastTime != GetPlanTimer() && phase == 0) {
+                    phase         = 1;
+                    lastTime      = GetPlanTimer();
+                    gBattle->step = 0x233C;
                     continue;
                 }
-                if (GetPlanTimer() >= 0x78 && var_b != GetPlanTimer() && var_a == 1) {
-                    var_a                     = 2;
-                    var_b                     = GetPlanTimer();
-                    data_ov000_0204d468->step = 0x2346;
+                if (GetPlanTimer() >= 0x78 && lastTime != GetPlanTimer() && phase == 1) {
+                    phase         = 2;
+                    lastTime      = GetPlanTimer();
+                    gBattle->step = 0x2346;
                     continue;
                 }
-                if (GetPlanTimer() >= 0xB4 && var_b != GetPlanTimer() && var_a == 2) {
-                    var_a = 0;
-                    var_b = GetPlanTimer();
+                if (GetPlanTimer() >= 0xB4 && lastTime != GetPlanTimer() && phase == 2) {
+                    phase    = 0;
+                    lastTime = GetPlanTimer();
                     SetPlanTimer(0);
-                    data_ov000_0204d468->step = 0x2350;
+                    gBattle->step = 0x2350;
                     continue;
                 }
-                if (data_ov095_020cc9a0 == 1 && var_d == 0) {
-                    var_d                     = 1;
-                    data_ov000_0204d468->step = 0x235A;
+                if (gScenario90GodBeastCalled == 1 && specialDone == 0) {
+                    specialDone   = 1;
+                    gBattle->step = 0x235A;
                     continue;
                 }
-                var_c = 0;
-                if (GetUnitStatus(var_c) == 1) {
-                    var_c                     = 0;
-                    data_ov000_0204d468->step = 0x2364;
+                fallenId = 0;
+                if (GetUnitStatus(fallenId) == 1) {
+                    fallenId      = 0;
+                    gBattle->step = 0x2364;
                     continue;
                 }
                 if (GetUnitStatus(1) == 1) {
-                    var_c                     = 1;
-                    data_ov000_0204d468->step = 0x2364;
+                    fallenId      = 1;
+                    gBattle->step = 0x2364;
                     continue;
                 }
                 if (GetUnitStatus(2) == 1) {
-                    var_c                     = 2;
-                    data_ov000_0204d468->step = 0x2364;
+                    fallenId      = 2;
+                    gBattle->step = 0x2364;
                     continue;
                 }
                 if (GetUnitStatus(3) == 1) {
-                    var_c                     = 3;
-                    data_ov000_0204d468->step = 0x2364;
+                    fallenId      = 3;
+                    gBattle->step = 0x2364;
                     continue;
                 }
                 if (GetUnitStatus(4) == 1) {
-                    var_c                     = 4;
-                    data_ov000_0204d468->step = 0x2364;
+                    fallenId      = 4;
+                    gBattle->step = 0x2364;
                     continue;
                 }
                 if (GetUnitStatus(5) == 1) {
-                    var_c                     = 5;
-                    data_ov000_0204d468->step = 0x2364;
+                    fallenId      = 5;
+                    gBattle->step = 0x2364;
                     continue;
                 }
                 if (GetUnitStatus(6) == 1) {
-                    var_c                     = 6;
-                    data_ov000_0204d468->step = 0x2364;
+                    fallenId      = 6;
+                    gBattle->step = 0x2364;
                     continue;
                 }
                 if (GetUnitStatus(7) == 1) {
-                    var_c                     = 7;
-                    data_ov000_0204d468->step = 0x2364;
+                    fallenId      = 7;
+                    gBattle->step = 0x2364;
                     continue;
                 }
                 if (GetUnitStatus(8) == 1) {
-                    var_c                     = 8;
-                    data_ov000_0204d468->step = 0x2364;
+                    fallenId      = 8;
+                    gBattle->step = 0x2364;
                     continue;
                 }
                 if (GetUnitStatus(9) == 1) {
-                    var_c                     = 9;
-                    data_ov000_0204d468->step = 0x2364;
+                    fallenId      = 9;
+                    gBattle->step = 0x2364;
                     continue;
                 }
                 if (GetUnitStatus(0xA) == 1) {
-                    var_c                     = 0xA;
-                    data_ov000_0204d468->step = 0x2364;
+                    fallenId      = 0xA;
+                    gBattle->step = 0x2364;
                     continue;
                 }
                 if (GetUnitStatus(0xB) == 1) {
                     Scenario90_GameOverUnit11Lost();
                 }
-                data_ov000_0204d468->b0 = 0;
+                gBattle->scriptAwake = 0;
                 OS_SleepThread(0);
-                data_ov000_0204d468->step = 0x2332;
+                gBattle->step = 0x2332;
                 continue;
             case 0x233C:
                 Scenario90_HealGroupF0B();
-                if (var_d == 0) {
+                if (specialDone == 0) {
                     MTG_StartEvent();
                     ObjSet(0xF0A, 0x21, 1, 0);
                     for (i = 0; i < 3; i++) {
@@ -381,9 +368,9 @@ void Scenario90_Main(void) {
                 } else {
                     MoveOnPlanTimer();
                 }
-                data_ov000_0204d468->b0 = 0;
+                gBattle->scriptAwake = 0;
                 OS_SleepThread(0);
-                data_ov000_0204d468->step = 0x2332;
+                gBattle->step = 0x2332;
                 continue;
             case 0x2346:
                 Scenario90_HealGroupF0E();
@@ -408,9 +395,9 @@ void Scenario90_Main(void) {
                     MoveOnPlanTimer();
                     x10 = 1;
                 }
-                data_ov000_0204d468->b0 = 0;
+                gBattle->scriptAwake = 0;
                 OS_SleepThread(0);
-                data_ov000_0204d468->step = 0x2332;
+                gBattle->step = 0x2332;
                 continue;
             case 0x2350:
                 Scenario90_HealGroupF19();
@@ -437,16 +424,16 @@ void Scenario90_Main(void) {
                     MoveOnPlanTimer();
                     x0c = 1;
                 }
-                data_ov000_0204d468->b0 = 0;
+                gBattle->scriptAwake = 0;
                 OS_SleepThread(0);
-                data_ov000_0204d468->step = 0x2332;
+                gBattle->step = 0x2332;
                 continue;
             case 0x2364:
                 MTG_StartEvent();
                 WaitSyncCounter(0x1E);
-                CameraMoveAndWait(0x3C, 1, var_c, 0, -1, -1, -1);
+                CameraMoveAndWait(0x3C, 1, fallenId, 0, -1, -1, -1);
                 WaitSyncCounter(0x3C);
-                MessagePutAndWait(var_c + 0x237D);
+                MessagePutAndWait(fallenId + 0x237D);
                 WaitSyncCounter(0x3C);
                 cameraTargetIconOFF();
                 MTG_BGM_FadeOutAndChange(6);
@@ -467,9 +454,9 @@ void Scenario90_Main(void) {
                 ObjSet(0xF0A, 0x1C, 0, 0xC);
                 MoveOnPlanTimer();
                 MTG_EndEvent();
-                data_ov000_0204d468->b0 = 0;
+                gBattle->scriptAwake = 0;
                 OS_SleepThread(0);
-                data_ov000_0204d468->step = 0x2332;
+                gBattle->step = 0x2332;
                 continue;
             case 0x236E:
                 MTG_FreeBattleEnd1();

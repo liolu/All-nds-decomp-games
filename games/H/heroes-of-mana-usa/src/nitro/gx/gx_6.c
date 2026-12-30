@@ -1,13 +1,13 @@
 #include "m2c.h"
 
-void GXx_SetMasterBrightness_(s16 *arg0, s32 arg1) {
-    if (arg1 == 0) {
-        *arg0 = 0;
+void GXx_SetMasterBrightness_(s16 *reg, s32 brightness) {
+    if (brightness == 0) {
+        *reg = 0;
         return;
     }
-    if (arg1 > 0) {
-        *arg0 = arg1 | 0x4000;
+    if (brightness > 0) {
+        *reg = brightness | 0x4000;
         return;
     }
-    *arg0 = (0 - arg1) | 0x8000;
+    *reg = (0 - brightness) | 0x8000;
 }

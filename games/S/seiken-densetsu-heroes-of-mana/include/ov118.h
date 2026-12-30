@@ -49,6 +49,6 @@ typedef struct {
     Ov118OB oam[128];
 } Ov118Tb;
 
-extern Ov118Tb data_ov118_020de2e0;
+extern Ov118Tb sStoryWork;
 
 #endif

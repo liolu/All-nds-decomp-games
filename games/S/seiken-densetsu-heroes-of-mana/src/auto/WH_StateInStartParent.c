@@ -1,23 +1,23 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-s32 WM_StartParent(M2C_UNK *);                      /* extern */
-M2C_UNK WH_SetError();                      /* extern */
-extern M2C_UNK data_ov003_020b22e0;
-extern M2C_UNK WH_StateOutStartParent;
+s32 WM_StartParent(s32 *);
+s32 WH_SetError();
+extern s32 WH_StateOutStartParent;
 
 s32 WH_StateInStartParent(void) {
-    M2C_UNK var_r0;
+    s32 accepted;
 
-    if ((u32) (M2C_FIELD(&data_ov003_020b22e0, s32 *, 0x10) - 4) <= 2U) {
-        var_r0 = 1;
+    if ((u32) (gWhWork.state - 4) <= 2U) {
+        accepted = 1;
     } else if (WM_StartParent(&WH_StateOutStartParent) != 2) {
         WH_SetError();
-        var_r0 = 0;
+        accepted = 0;
     } else {
-        M2C_FIELD(&data_ov003_020b22e0, s16 *, 0xA) = 0;
-        var_r0                                      = 1;
-        M2C_FIELD(&data_ov003_020b22e0, s16 *, 6)   = 1;
+        gWhWork.myAid    = 0;
+        accepted         = 1;
+        gWhWork.bitmap_6 = 1;
     }
-    return var_r0;
+    return accepted;
 }

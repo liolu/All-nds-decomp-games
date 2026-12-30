@@ -1,13 +1,13 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-s32 SOC_InetAtoN(M2C_UNK, s32 *);            /* extern */
+s32 SOC_InetAtoN(s32, s32 *);
 
-s32 inet_addr(M2C_UNK arg0) {
-    s32 sp0;
+s32 inet_addr(s32 text) {
+    s32 address;
 
-    if (SOC_InetAtoN(arg0, &sp0) == 0) {
+    if (SOC_InetAtoN(text, &address) == 0) {
         return -1;
     }
-    return sp0;
+    return address;
 }

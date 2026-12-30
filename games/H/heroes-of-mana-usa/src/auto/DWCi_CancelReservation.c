@@ -1,16 +1,16 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-void *DWCi_GetMatchWork();                        /* extern */
-s32 DWCi_SendMatchCommand(M2C_UNK, M2C_UNK, s32, u16, s32, s32); /* extern */
+void *DWCi_GetMatchWork();
+s32 DWCi_SendMatchCommand(s32, s32, s32, u16, s32, s32);
 
-s32 DWCi_CancelReservation(M2C_UNK arg0) {
-    s32 temp_r4;
-    void *temp_r4_2;
+s32 DWCi_CancelReservation(s32 profileId) {
+    s32 result;
+    void *work;
 
-    temp_r4_2 = DWCi_GetMatchWork();
-    temp_r4 =
-        DWCi_SendMatchCommand(5, arg0, M2C_FIELD(temp_r4_2, s32 *, 0x24), M2C_FIELD(DWCi_GetMatchWork(), u16 *, 0xA4), 0, 0);
+    work = DWCi_GetMatchWork();
+    result =
+        DWCi_SendMatchCommand(5, profileId, M2C_FIELD(work, s32 *, 0x24), M2C_FIELD(DWCi_GetMatchWork(), u16 *, 0xA4), 0, 0);
     M2C_FIELD(DWCi_GetMatchWork(), s32 *, 0x204) = 0;
-    return temp_r4;
+    return result;
 }

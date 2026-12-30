@@ -1,24 +1,19 @@
 #include "m2c.h"
 
-u32 GetCanUseSeireiByKazu();                          /* extern */
+u32 GetCanUseSeireiByKazu();
 
 s32 Wireless_GetFirstUsableSpirit(void) {
-    s32 var_r2;
-    u32 var_r0;
+    s32 spiritNo;
+    u32 usableMask;
 
-    var_r0 = GetCanUseSeireiByKazu();
-    if (var_r0 == 0) {
+    usableMask = GetCanUseSeireiByKazu();
+    if (usableMask == 0) {
         return 8;
     }
-    var_r2 = 0;
-loop_3:
-    if ((var_r0 & 1) == 1) {
-        return var_r2;
+    for (spiritNo = 0; spiritNo < 8; spiritNo++, usableMask >>= 1) {
+        if ((usableMask & 1) == 1) {
+            return spiritNo;
+        }
     }
-    var_r2 += 1;
-    var_r0 = var_r0 >> 1;
-    if (var_r2 >= 8) {
-        return 8;
-    }
-    goto loop_3;
+    return 8;
 }

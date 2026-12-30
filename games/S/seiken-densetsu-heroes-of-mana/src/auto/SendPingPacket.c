@@ -3,7 +3,7 @@
 
 extern s32 current_time();
 extern void NN_SendPacket(s32, s32, u16, void *, s32);
-extern u8 data_ov123_020d6e2c[];
+extern u8 kNatNegMagicData[];
 
 typedef struct P2 {
     u8 a;
@@ -36,41 +36,41 @@ typedef struct Ob {
     u8 f33;
 } Ob;
 
-void SendPingPacket(Ob *arg0) {
+void SendPingPacket(Ob *negotiator) {
     Pk pk;
     u8 *p = pk.b;
-    u8 *q = data_ov123_020d6e2c;
-    s32 var_r0_2;
-    s8 var_r0;
-    u16 temp_r0;
-    u32 temp_r3;
+    u8 *q = kNatNegMagicData;
+    s32 sock;
+    s8 isFirst;
+    u16 port;
+    u32 cookie;
 
     ((P2 *) p)[0] = ((P2 *) q)[0];
     ((P2 *) p)[1] = ((P2 *) q)[1];
     ((P2 *) p)[2] = ((P2 *) q)[2];
     pk.fa         = 2;
     pk.fb         = 7;
-    temp_r3       = arg0->f8;
-    pk.fc         = ((temp_r3 << 0x18) & 0xFF000000) |
-            (((temp_r3 << 8) & 0xFF0000) | ((u8) (temp_r3 >> 0x18) | ((temp_r3 >> 8) & 0xFF00)));
-    pk.f10  = arg0->f2c;
-    temp_r0 = arg0->f30;
-    pk.f14  = (u8) ((s32) temp_r0 >> 8) | ((temp_r0 << 8) & 0xFF00);
-    pk.f16  = arg0->f32;
-    if (arg0->f10 != 2) {
-        var_r0 = 1;
+    cookie        = negotiator->f8;
+    pk.fc =
+        ((cookie << 0x18) & 0xFF000000) | (((cookie << 8) & 0xFF0000) | ((u8) (cookie >> 0x18) | ((cookie >> 8) & 0xFF00)));
+    pk.f10 = negotiator->f2c;
+    port   = negotiator->f30;
+    pk.f14 = (u8) ((s32) port >> 8) | ((port << 8) & 0xFF00);
+    pk.f16 = negotiator->f32;
+    if (negotiator->f10 != 2) {
+        isFirst = 1;
     } else {
-        var_r0 = 0;
+        isFirst = 0;
     }
-    pk.f17   = var_r0;
-    var_r0_2 = arg0->f4;
-    if (var_r0_2 == -1) {
-        var_r0_2 = arg0->f0;
+    pk.f17 = isFirst;
+    sock   = negotiator->f4;
+    if (sock == -1) {
+        sock = negotiator->f0;
     }
-    NN_SendPacket(var_r0_2, arg0->f2c, arg0->f30, &pk, 0x14);
-    arg0->f28 = current_time() + 0x2BC;
-    arg0->f24 = 0xC;
-    if (arg0->f32 != 0) {
-        arg0->f33 = 1;
+    NN_SendPacket(sock, negotiator->f2c, negotiator->f30, &pk, 0x14);
+    negotiator->f28 = current_time() + 0x2BC;
+    negotiator->f24 = 0xC;
+    if (negotiator->f32 != 0) {
+        negotiator->f33 = 1;
     }
 }

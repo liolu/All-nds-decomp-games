@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK NNS_SndSetMonoFlag(M2C_UNK);
+s32 NNS_SndSetMonoFlag(s32);
 
 void Sound_SetStereoDefault(void) {
     NNS_SndSetMonoFlag(0);

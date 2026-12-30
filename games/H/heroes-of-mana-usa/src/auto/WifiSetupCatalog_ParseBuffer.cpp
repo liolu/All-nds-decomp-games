@@ -19,7 +19,7 @@ typedef struct {
     s32 d;
 } O;
 extern "C" {
-extern u8 data_ov123_020de8b8[];
+extern u8 sStreamReaderVtable[];
 void WifiSetupStream_InitReader(O *, S *);
 void MSL_OperatorDeleteArray(s32);
 s32 WifiSetupCatalog_ParseBuffer(u8 *obj0);
@@ -29,7 +29,7 @@ s32 WifiSetupCatalog_ParseBuffer(u8 *obj0) {
     S s;
     s32 c = *(s32 *) (obj0 + 0x4d44);
     s32 b = *(s32 *) (obj0 + 0x4d48);
-    s.a   = data_ov123_020de8b8;
+    s.a   = sStreamReaderVtable;
     s.b   = b;
     s.c   = c;
     WifiSetupStream_InitReader(&o, &s);

@@ -1,15 +1,15 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
-extern s32 data_02038594;
+extern s32 sSndInitialized;
 extern struct {
     void *fn;
     s32 prio;
-} data_02038598;
+} sPreSleepCallbackInfo;
 extern struct {
     void *fn;
     s32 prio;
-} data_020385a4;
-extern s8 data_0203858c;
+} sPostSleepCallbackInfo;
+extern s8 sSndSleepState;
 extern s32 data_02038590;
 extern void BeginSleep();
 extern void SndMain_EndSleep();
@@ -21,20 +21,20 @@ void NNSi_SndCaptureInit(void);
 void NNSi_SndPlayerInit(void);
 
 void NNS_SndInit(void) {
-    if (data_02038594 != 0) {
+    if (sSndInitialized != 0) {
         return;
     }
-    data_02038594 = 1;
+    sSndInitialized = 1;
     SND_Init();
-    data_02038598.fn   = (void *) BeginSleep;
-    data_02038598.prio = 0;
-    data_020385a4.fn   = (void *) SndMain_EndSleep;
-    data_020385a4.prio = 0;
-    PM_PrependPreSleepCallback(&data_02038598);
-    PM_AppendPostSleepCallback(&data_020385a4);
+    sPreSleepCallbackInfo.fn    = (void *) BeginSleep;
+    sPreSleepCallbackInfo.prio  = 0;
+    sPostSleepCallbackInfo.fn   = (void *) SndMain_EndSleep;
+    sPostSleepCallbackInfo.prio = 0;
+    PM_PrependPreSleepCallback(&sPreSleepCallbackInfo);
+    PM_AppendPostSleepCallback(&sPostSleepCallbackInfo);
     NNSi_SndInitResourceMgr();
     NNSi_SndCaptureInit();
     NNSi_SndPlayerInit();
-    data_0203858c = -1;
-    data_02038590 = 1;
+    sSndSleepState = -1;
+    data_02038590  = 1;
 }

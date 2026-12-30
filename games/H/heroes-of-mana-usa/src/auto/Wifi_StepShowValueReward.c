@@ -1,21 +1,6 @@
+#include "game_state.h"
 #include "m2c.h"
-
-typedef struct {
-    u8 p0[0xc];
-    s32 w;
-} X;
-typedef struct {
-    u8 p0[0xc];
-    s32 fc;
-} A;
-typedef struct {
-    u8 p0[0xde0];
-    u32 flags;
-} B;
-typedef struct {
-    u8 p0[0x2c];
-    u8 *f2c;
-} D;
+#include "ov122_state.h"
 
 extern void Sound_PlaySe(s32);
 extern s32 Wifi_UpdateMenuInput(void);
@@ -25,23 +10,21 @@ extern void Wifi_AddInventoryItem(u16, s32);
 extern s32 WifiSetupSystem_ProcessNetwork(void);
 extern s32 WifiSetupSystem_GetAccessCount(void);
 extern s32 WifiSetupScore_GetStreakMessageId(s32);
-extern D *data_0203673c;
-extern X data_ov122_020647c0;
-extern B data_ov122_02065604;
-extern A data_ov122_020664b0;
+extern WifiOnlineData sWifiOnlineData;
+extern WifiWork sWifiWork;
 
 s32 Wifi_StepShowValueReward(void) {
-    s32 temp_r0;
-    s32 temp_r1;
+    s32 accessCount;
+    s32 rewardBits;
 
-    temp_r0 = WifiSetupSystem_GetAccessCount();
-    if ((*(s32 *) (data_0203673c->f2c + 0x1098) & ~0x80000000) != temp_r0) {
-        data_ov122_020664b0.fc                 = 1;
-        *(s32 *) (data_0203673c->f2c + 0x1098) = temp_r0 | 0x80000000;
-        temp_r1               = (data_ov122_020647c0.w & ~0xFFFF) | (u16) WifiSetupScore_GetStreakMessageId(temp_r0);
-        data_ov122_020647c0.w = temp_r1;
-        if ((u16) temp_r1 != 0) {
-            data_ov122_02065604.flags = (data_ov122_02065604.flags & ~0x300) | 0x100;
+    accessCount = WifiSetupSystem_GetAccessCount();
+    if ((*(s32 *) (((u8 *) gGameData->save) + 0x1098) & ~0x80000000) != accessCount) {
+        sWifiSession.flag                            = 1;
+        *(s32 *) (((u8 *) gGameData->save) + 0x1098) = accessCount | 0x80000000;
+        rewardBits = (sWifiOnlineData.titleWord & ~0xFFFF) | (u16) WifiSetupScore_GetStreakMessageId(accessCount);
+        sWifiOnlineData.titleWord = rewardBits;
+        if ((u16) rewardBits != 0) {
+            sWifiWork.unk_DE0_8 = 1;
             Wifi_ChangeScreenWithFade(0x80, 0x80000000);
             Sound_PlaySe(0x86);
             while (1) {
@@ -50,7 +33,7 @@ s32 Wifi_StepShowValueReward(void) {
                     return 0;
                 }
                 if (Wifi_UpdateMenuInput() == 4) {
-                    Wifi_AddInventoryItem((u16) data_ov122_020647c0.w, 1);
+                    Wifi_AddInventoryItem((u16) sWifiOnlineData.titleWord, 1);
                     break;
                 }
             }

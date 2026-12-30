@@ -1,7 +1,16 @@
 #include "m2c.h"
 
-void BattleScene_GetOrigin(void *arg0, void *arg1) {
-    M2C_FIELD(arg0, s32 *, 0) = (s32) M2C_FIELD(arg1, s32 *, 0x28);
-    M2C_FIELD(arg0, s32 *, 4) = (s32) M2C_FIELD(arg1, s32 *, 0x2C);
-    M2C_FIELD(arg0, s32 *, 8) = (s32) M2C_FIELD(arg1, s32 *, 0x30);
+typedef struct {
+    s32 x, y, z;
+} Vec3;
+
+typedef struct {
+    u8 pad_0[0x28];
+    Vec3 origin;
+} BattleSceneView;
+
+void BattleScene_GetOrigin(Vec3 *outOrigin, BattleSceneView *self) {
+    outOrigin->x = self->origin.x;
+    outOrigin->y = self->origin.y;
+    outOrigin->z = self->origin.z;
 }

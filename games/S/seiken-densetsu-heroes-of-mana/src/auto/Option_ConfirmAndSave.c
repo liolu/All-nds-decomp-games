@@ -25,7 +25,7 @@ typedef struct D115 {
     void *f868;
 } D115;
 
-extern D115 data_ov115_020e4220;
+extern D115 sOptionWork;
 
 void Option_FadeOut(s32, s32);
 void G2x_SetBlendBrightness_(void *, s32, s32);
@@ -56,10 +56,10 @@ s32 Option_ConfirmAndSave(s32 a0, s32 a1) {
     scr = G2_GetBG2ScrPtr();
     MIi_CpuCopy16(scr, p + 0x800, 0x800);
     scr = G2_GetBG2ScrPtr();
-    MIi_CpuCopy16(data_ov115_020e4220.f868, scr, 0x800);
-    data_ov115_020e4220.f0 = 0x200;
+    MIi_CpuCopy16(sOptionWork.f868, scr, 0x800);
+    sOptionWork.f0 = 0x200;
     Option_DrawMessage(2, 9, a1, 1, 2, 0);
-    data_ov115_020e4220.f858.f8 = 0x20;
+    sOptionWork.f858.f8 = 0x20;
     Option_SetBgPriorities(0, 1, 2, 0, 3);
     *(vu16 *) 0x4000048 = (*(vu16 *) 0x4000048 & ~0x3f) | 0x1f;
     *(vu16 *) 0x400004a = (*(vu16 *) 0x400004a & ~0x3f) | 0x3f;
@@ -76,9 +76,9 @@ s32 Option_ConfirmAndSave(s32 a0, s32 a1) {
             Option_ShowSaveErrorForever();
         }
     }
-    data_ov115_020e4220.f85c.f24 = 0;
-    data_ov115_020e4220.f85c.b21 = 0;
-    *(vu32 *) 0x4000000          = (*(vu32 *) 0x4000000 & ~0xe000);
+    sOptionWork.f85c.f24 = 0;
+    sOptionWork.f85c.b21 = 0;
+    *(vu32 *) 0x4000000  = (*(vu32 *) 0x4000000 & ~0xe000);
     GXx_SetMasterBrightness_((void *) 0x400006c, -6);
     G2x_SetBlendBrightness_((void *) 0x4000050, 0x1b, 0);
     G2x_SetBlendAlpha_((void *) 0x4000050, 4, 8, 9, 0xe);
@@ -86,7 +86,7 @@ s32 Option_ConfirmAndSave(s32 a0, s32 a1) {
     *(vu32 *) 0x4000000 = (*(vu32 *) 0x4000000 & ~0x1f00) | 0x1f00;
     scr                 = G2_GetBG2ScrPtr();
     MIi_CpuCopy16(G2_GetBG0ScrPtr() + 0x800, scr, 0x800);
-    data_ov115_020e4220.f858.f8 = 1;
+    sOptionWork.f858.f8 = 1;
     Option_FadeIn(-6, 1);
     return ret;
 }

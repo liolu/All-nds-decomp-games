@@ -1,31 +1,31 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
+#include "ov123_state.h"
 
-M2C_UNK WifiSetupSettings_DrawRows();                      /* extern */
-M2C_UNK WifiSetupNet_SetAutoDns(M2C_UNK);               /* extern */
-M2C_UNK WifiSetupNet_SetAutoIp(s32);                   /* extern */
-void *WifiSetupConnections_GetEdit();                        /* extern */
-extern void *data_ov123_020e4654;
+s32 WifiSetupSettings_DrawRows();
+s32 WifiSetupNet_SetAutoDns(s32);
+s32 WifiSetupNet_SetAutoIp(s32);
+void *WifiSetupConnections_GetEdit();
 
-void WifiSetupSettings_SetAutoAddress(s32 arg0) {
-    M2C_UNK var_r5;
-    void *temp_r0;
+void WifiSetupSettings_SetAutoAddress(s32 isAuto) {
+    s32 dnsAuto;
+    void *edit;
 
-    temp_r0 = WifiSetupConnections_GetEdit();
-    if (M2C_FIELD(temp_r0, u8 *, 0xF5) == arg0) {
+    edit = WifiSetupConnections_GetEdit();
+    if (M2C_FIELD(edit, u8 *, 0xF5) == isAuto) {
         return;
     }
-    if (arg0 != 0) {
-        if (M2C_FIELD(data_ov123_020e4654, u8 *, 0x43) != 0) {
-            var_r5 = 1;
+    if (isAuto != 0) {
+        if (sSettings->unk_43 != 0) {
+            dnsAuto = 1;
         } else {
-            var_r5 = 0;
+            dnsAuto = 0;
         }
     } else {
-        var_r5                                     = 0;
-        M2C_FIELD(data_ov123_020e4654, u8 *, 0x43) = (u8) M2C_FIELD(temp_r0, u8 *, 0xF6);
+        dnsAuto           = 0;
+        sSettings->unk_43 = (u8) M2C_FIELD(edit, u8 *, 0xF6);
     }
-    WifiSetupNet_SetAutoIp(arg0);
-    WifiSetupNet_SetAutoDns(var_r5);
+    WifiSetupNet_SetAutoIp(isAuto);
+    WifiSetupNet_SetAutoDns(dnsAuto);
     WifiSetupSettings_DrawRows();
 }

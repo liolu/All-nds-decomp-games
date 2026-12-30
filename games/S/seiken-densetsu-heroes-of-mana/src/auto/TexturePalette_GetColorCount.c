@@ -1,5 +1,6 @@
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-s32 TexturePalette_GetColorCount(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0xC);
+s32 TexturePalette_GetColorCount(TexturePalette *self) {
+    return self->colorCount;
 }

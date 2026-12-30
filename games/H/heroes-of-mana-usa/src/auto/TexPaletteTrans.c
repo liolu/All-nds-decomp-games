@@ -1,18 +1,18 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-M2C_UNK DC_FlushAll();                              /* extern */
-M2C_UNK GX_BeginLoadTexPltt();                      /* extern */
-M2C_UNK GX_EndLoadTexPltt();                        /* extern */
-M2C_UNK TexPaletteTransSub(s32);                   /* extern */
-extern void *data_ov000_02051548;
+s32 DC_FlushAll();
+s32 GX_BeginLoadTexPltt();
+s32 GX_EndLoadTexPltt();
+s32 TexPaletteTransSub(s32);
 
 void TexPaletteTrans(void) {
-    if (M2C_FIELD(data_ov000_02051548, s32 *, 0x4B0) != 0) {
+    if (gBattle->texPaletteTransfers != 0) {
         GX_BeginLoadTexPltt();
         DC_FlushAll();
-        TexPaletteTransSub(M2C_FIELD(data_ov000_02051548, s32 *, 0x4B0));
+        TexPaletteTransSub(gBattle->texPaletteTransfers);
         GX_EndLoadTexPltt();
-        M2C_FIELD(data_ov000_02051548, s32 *, 0x4B0) = 0;
+        gBattle->texPaletteTransfers = 0;
     }
 }

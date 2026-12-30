@@ -11,8 +11,8 @@ Scenario11_GameOverUnit7Lost kind:function(arm,size=0x74) addr:0x020d0944
 Scenario11_GameOverUnit14Lost kind:function(arm,size=0x74) addr:0x020d09b8
 Scenario11_VanishUnitWithEffect kind:function(arm,size=0xb0) addr:0x020d0a2c
 Scenario11_Main kind:function(arm,size=0x1878) addr:0x020d0adc
-data_ov016_020d2354 kind:data(any) addr:0x020d2354
-data_ov016_020d2360 kind:data(any) addr:0x020d2360
-data_ov016_020d2370 kind:data(any) addr:0x020d2370
-data_ov016_020d2384 kind:data(any) addr:0x020d2384
-data_ov016_020d239c kind:data(any) addr:0x020d239c
+gScenario11LookUnitTable kind:data(any) addr:0x020d2354
+gScenario11SpriteMode1UnitTable kind:data(any) addr:0x020d2360
+gScenario11SpriteMode2UnitTable kind:data(any) addr:0x020d2370
+gScenario11MemberPosTable kind:data(any) addr:0x020d2384
+gScenario11MovePosTable kind:data(any) addr:0x020d239c

@@ -1,5 +1,5 @@
 #include "m2c.h"
 
-void SinFCurvePlayer_EvaluateStub(s32 *arg0) {
-    *arg0 = 0;
+void SinFCurvePlayer_EvaluateStub(s32 *outValue) {
+    *outValue = 0;
 }

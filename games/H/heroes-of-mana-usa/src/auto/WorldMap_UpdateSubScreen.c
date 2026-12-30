@@ -1,9 +1,9 @@
 #include "m2c.h"
 
-M2C_UNK WorldMap_DrawCaptionSprites(M2C_UNK);               /* extern */
-M2C_UNK WorldMap_DrawMinimapMarkers();                      /* extern */
-M2C_UNK WorldMap_CopySubOam(M2C_UNK, M2C_UNK);      /* extern */
-M2C_UNK WorldMap_ClearOamBuffer();                      /* extern */
+s32 WorldMap_DrawCaptionSprites(s32);
+s32 WorldMap_DrawMinimapMarkers();
+s32 WorldMap_CopySubOam(s32, s32);
+s32 WorldMap_ClearOamBuffer();
 
 void WorldMap_UpdateSubScreen(void) {
     WorldMap_ClearOamBuffer();

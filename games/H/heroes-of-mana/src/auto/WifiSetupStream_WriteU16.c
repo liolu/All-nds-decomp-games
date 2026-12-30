@@ -6,65 +6,65 @@ typedef struct {
 } V;
 extern u8 *MSL_OperatorNewArray(s32);
 extern void MSL_OperatorDeleteArray(u8 *);
-void WifiSetupStream_WriteU16(V **arg0, s32 arg1) {
-    s32 need;
+void WifiSetupStream_WriteU16(V **writer, s32 value) {
+    s32 needed;
     u8 lo;
     u8 *dst;
     u8 hi;
     u8 *src;
-    u8 *nd;
-    V *a;
+    u8 *newData;
+    V *buffer;
     s32 n;
     V *b;
-    s32 ncap;
+    s32 newCapacity;
     s32 i;
-    s32 need2;
-    s32 ncap2;
+    s32 needed2;
+    s32 newCapacity2;
     s32 n2;
     s32 i2;
-    u8 *nd2;
+    u8 *newData2;
     u8 *dst2;
     u8 *src2;
-    lo   = arg1;
-    a    = *arg0;
-    need = a->size + 1;
-    if (a->cap < need) {
-        ncap = a->cap + (a->cap >> 1);
-        if (ncap <= need) {
-            ncap = need;
+    lo     = value;
+    buffer = *writer;
+    needed = buffer->size + 1;
+    if (buffer->cap < needed) {
+        newCapacity = buffer->cap + (buffer->cap >> 1);
+        if (newCapacity <= needed) {
+            newCapacity = needed;
         }
-        nd  = MSL_OperatorNewArray(ncap);
-        dst = nd;
-        n   = a->size;
-        src = a->data;
+        newData = MSL_OperatorNewArray(newCapacity);
+        dst     = newData;
+        n       = buffer->size;
+        src     = buffer->data;
         for (i = 0; i < n; i++) {
             *dst++ = *src++;
         }
-        MSL_OperatorDeleteArray(a->data);
-        a->cap  = ncap;
-        a->data = nd;
+        MSL_OperatorDeleteArray(buffer->data);
+        buffer->cap  = newCapacity;
+        buffer->data = newData;
     }
-    n          = a->size;
-    a->size    = n + 1;
-    a->data[n] = lo;
-    hi         = arg1 >> 8;
-    b          = *arg0;
-    need2      = b->size + 1;
-    if (b->cap < need2) {
-        ncap2 = b->cap + (b->cap >> 1);
-        if (ncap2 <= need2) {
-            ncap2 = need2;
+    n               = buffer->size;
+    buffer->size    = n + 1;
+    buffer->data[n] = lo;
+    hi              = value >> 8;
+    b               = *writer;
+    needed2         = b->size + 1;
+    if (b->cap < needed2) {
+        newCapacity2 = b->cap + (b->cap >> 1);
+        if (newCapacity2 <= needed2) {
+            newCapacity2 = needed2;
         }
-        nd2  = MSL_OperatorNewArray(ncap2);
-        dst2 = nd2;
-        n2   = b->size;
-        src2 = b->data;
+        newData2 = MSL_OperatorNewArray(newCapacity2);
+        dst2     = newData2;
+        n2       = b->size;
+        src2     = b->data;
         for (i2 = 0; i2 < n2; i2++) {
             *dst2++ = *src2++;
         }
         MSL_OperatorDeleteArray(b->data);
-        b->cap  = ncap2;
-        b->data = nd2;
+        b->cap  = newCapacity2;
+        b->data = newData2;
     }
     n2          = b->size;
     b->size     = n2 + 1;

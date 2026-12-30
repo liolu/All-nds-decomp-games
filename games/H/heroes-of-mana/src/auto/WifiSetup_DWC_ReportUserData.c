@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK DWC_ReportUserData();                      /* extern */
+s32 DWC_ReportUserData();
 
 void WifiSetup_DWC_ReportUserData(void) {
     DWC_ReportUserData();

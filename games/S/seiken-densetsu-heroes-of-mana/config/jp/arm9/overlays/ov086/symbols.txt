@@ -4,5 +4,5 @@ Scenario81_EnrageUnitF0F kind:function(arm,size=0x3c) addr:0x020cb4f0
 Scenario81_EnrageUnitF10 kind:function(arm,size=0x38) addr:0x020cb52c
 Scenario81_EnrageUnitF1B kind:function(arm,size=0x3c) addr:0x020cb564
 Scenario81_Main kind:function(arm,size=0x14c0) addr:0x020cb5a0
-data_ov086_020cca60 kind:data(any) addr:0x020cca60
-data_ov086_020cca7c kind:data(any) addr:0x020cca7c
+gScenario81PartyXTable kind:data(any) addr:0x020cca60
+gScenario81PartyZTable kind:data(any) addr:0x020cca7c

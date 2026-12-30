@@ -1,12 +1,14 @@
+#include "hwregs.h"
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-void TexturePalette_ApplyPlttBase(void *arg0) {
-    s32 var_r2;
+void TexturePalette_ApplyPlttBase(TexturePalette *self) {
+    s32 isFormat2;
 
-    if (M2C_FIELD(arg0, s32 *, 0x18) == 2) {
-        var_r2 = 1;
+    if (self->unk_18 == 2) {
+        isFormat2 = 1;
     } else {
-        var_r2 = 0;
+        isFormat2 = 0;
     }
-    *(u32 *) 0x040004AC = (u32) M2C_FIELD(arg0, u32 *, 0x10) >> (4 - var_r2);
+    *(u32 *) REG_TEXPLTT_BASE_ADDR = ((u32) self->vramAddr) >> (4 - isFormat2);
 }

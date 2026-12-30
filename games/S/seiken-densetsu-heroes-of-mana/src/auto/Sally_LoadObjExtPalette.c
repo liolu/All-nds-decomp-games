@@ -1,13 +1,13 @@
 #include "m2c.h"
 
-s32 GX_ResetBankForOBJExtPltt();                    /* extern */
-M2C_UNK GX_SetBankForOBJExtPltt(s32);               /* extern */
-M2C_UNK MIi_CpuCopy16(M2C_UNK, s32, M2C_UNK);       /* extern */
+s32 GX_ResetBankForOBJExtPltt();
+s32 GX_SetBankForOBJExtPltt(s32);
+s32 MIi_CpuCopy16(s32, s32, s32);
 
-void Sally_LoadObjExtPalette(M2C_UNK arg0, s32 arg1) {
-    s32 temp_r4;
+void Sally_LoadObjExtPalette(s32 colors, s32 paletteSlot) {
+    s32 prevBank;
 
-    temp_r4 = GX_ResetBankForOBJExtPltt();
-    MIi_CpuCopy16(arg0, (arg1 << 9) + 0x06894000, 0x20);
-    GX_SetBankForOBJExtPltt(temp_r4);
+    prevBank = GX_ResetBankForOBJExtPltt();
+    MIi_CpuCopy16(colors, (paletteSlot << 9) + 0x06894000, 0x20);
+    GX_SetBankForOBJExtPltt(prevBank);
 }

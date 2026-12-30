@@ -1,5 +1,5 @@
 #include "m2c.h"
-struct VX {
+struct TextureImage {
     virtual void f0();
     virtual void f1();
     virtual void f2();
@@ -14,23 +14,23 @@ struct VX {
     virtual void f11();
     virtual void f12();
     virtual void f13();
-    virtual s32 f14();
-    virtual s32 f15();
+    virtual s32 IsRepeatS();
+    virtual s32 IsRepeatT();
 };
 extern "C" {
 s32 TextureImage_MakeRepeatBits(void *, s32, s32);
-void TextureImage_SetRepeatS(void *arg0, s32 arg1);
+void TextureImage_SetRepeatS(void *image, s32 enabled);
 }
-extern "C" void TextureImage_SetRepeatS(void *arg0, s32 arg1) {
-    u8 *p = (u8 *) arg0;
-    s32 r5;
-    s32 r2;
-    if (arg1 == 1) {
-        p[0x18] |= 1;
+extern "C" void TextureImage_SetRepeatS(void *image, s32 enabled) {
+    u8 *bytes = (u8 *) image;
+    s32 s;
+    s32 t;
+    if (enabled == 1) {
+        bytes[0x18] |= 1;
     } else {
-        p[0x18] &= ~1;
+        bytes[0x18] &= ~1;
     }
-    r5                  = ((VX *) arg0)->f14();
-    r2                  = ((VX *) arg0)->f15();
-    *(s32 *) (p + 0x30) = TextureImage_MakeRepeatBits(arg0, r5, r2);
+    s                       = ((TextureImage *) image)->IsRepeatS();
+    t                       = ((TextureImage *) image)->IsRepeatT();
+    *(s32 *) (bytes + 0x30) = TextureImage_MakeRepeatBits(image, s, t);
 }

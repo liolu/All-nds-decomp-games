@@ -9,9 +9,9 @@ s8 *strchr(s8 *, s32);
 s32 strncmp(s8 *, void *, s32);
 s32 atol(void *);
 s32 gpiValueForKey(s8 *, void *, void *, s32);
-extern u8 data_ov123_020da0b8[];
-extern u8 data_ov123_020da0c0[];
-extern u8 data_ov123_020da0c4[];
+extern u8 kGpKeyMsg2[];
+extern u8 kGpKeyM[];
+extern u8 kGpKeyLen[];
 
 s32 gpiReadMessageFromBuffer(s32 unused, Ctx *ctx, s8 **out, s32 *p3, s32 *p4) {
     s32 sp[5];
@@ -24,15 +24,15 @@ s32 gpiReadMessageFromBuffer(s32 unused, Ctx *ctx, s8 **out, s32 *p3, s32 *p4) {
     }
     q = strchr(ctx->buf, 10);
     if (q != NULL) {
-        if (strncmp(q - 5, data_ov123_020da0b8, 5) != 0) {
+        if (strncmp(q - 5, kGpKeyMsg2, 5) != 0) {
             return 3;
         }
         *q = 0;
-        if (gpiValueForKey(ctx->buf, data_ov123_020da0c0, sp, 16) == 0) {
+        if (gpiValueForKey(ctx->buf, kGpKeyM, sp, 16) == 0) {
             return 3;
         }
         *p3 = atol(sp);
-        if (gpiValueForKey(ctx->buf, data_ov123_020da0c4, sp, 16) == 0) {
+        if (gpiValueForKey(ctx->buf, kGpKeyLen, sp, 16) == 0) {
             return 3;
         }
         n = atol(sp);

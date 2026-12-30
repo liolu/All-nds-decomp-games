@@ -11,7 +11,7 @@ L_2009724:
 L_2009726:
     r1 = (unsigned int) (*(unsigned short *) ((unsigned char *) r0 + 0));
 L_2009728:
-    r0    = (r0 + 0x2u);
+    r0 += 0x2u;
     cmp_a = r0;
     cmp_b = 0;
 L_200972a:
@@ -22,13 +22,13 @@ L_200972c:
         goto L_2009738;
     }
 L_200972e:
-    r2    = (r2 + 0x1u);
+    r2 += 0x1u;
     cmp_a = r2;
     cmp_b = 0;
 L_2009730:
     r1 = (unsigned int) (*(unsigned short *) ((unsigned char *) r0 + 0));
 L_2009732:
-    r0    = (r0 + 0x2u);
+    r0 += 0x2u;
     cmp_a = r0;
     cmp_b = 0;
 L_2009734:
@@ -39,7 +39,7 @@ L_2009736:
         goto L_200972e;
     }
 L_2009738:
-    r0    = (r2 + 0x0u);
+    r0    = r2 + 0x0u;
     cmp_a = r0;
     cmp_b = 0;
 L_200973a:

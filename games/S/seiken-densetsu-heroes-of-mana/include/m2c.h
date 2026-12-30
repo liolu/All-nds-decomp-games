@@ -22,4 +22,8 @@ typedef s32 M2C_UNK;
 /* Access to a struct field whose type is not reconstructed yet. */
 #define M2C_FIELD(base, type, offset) (*(type) ((s8 *) (base) + (offset)))
 
+/* Value of the `count` bits that start at bit `first` of a 32-bit word (GET_SBITS: signed). */
+#define GET_BITS(word, first, count) ((u32) ((word) << (32 - (first) - (count))) >> (32 - (count)))
+#define GET_SBITS(word, first, count) ((s32) ((word) << (32 - (first) - (count))) >> (32 - (count)))
+
 #endif

@@ -1,20 +1,20 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-M2C_UNK StockCameraPositon();                      /* extern */
-M2C_UNK WaitSyncCamera();                      /* extern */
-M2C_UNK StopMovingGame(s32);                   /* extern */
-M2C_UNK ObjSet(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK Routine_DownLCD_Is3DMap();                      /* extern */
-M2C_UNK cameraTargetIconOFF();                      /* extern */
-M2C_UNK CancelPutShipInner();                      /* extern */
-M2C_UNK WaitShipInnerToBtlField();                      /* extern */
-M2C_UNK HpBar_Status_IconOFF();                      /* extern */
-M2C_UNK StopClearTimer();                      /* extern */
-M2C_UNK StopPlanTimer();                      /* extern */
+s32 StockCameraPositon();
+s32 WaitSyncCamera();
+s32 StopMovingGame(s32);
+s32 ObjSet(s32, s32, s32, s32);
+s32 Routine_DownLCD_Is3DMap();
+s32 cameraTargetIconOFF();
+s32 CancelPutShipInner();
+s32 WaitShipInnerToBtlField();
+s32 HpBar_Status_IconOFF();
+s32 StopClearTimer();
+s32 StopPlanTimer();
 
-void MTG_StartEvent(M2C_UNK arg0) {
-    StopMovingGame(arg0);
+void MTG_StartEvent(s32 unused) {
+    StopMovingGame(unused);
     CancelPutShipInner();
     WaitShipInnerToBtlField();
     WaitSyncCamera();

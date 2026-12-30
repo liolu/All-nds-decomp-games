@@ -51,11 +51,11 @@ extern void WifiSetupSettings_ScrollTask(void);
 extern void WifiSetupSettings_ButtonTask(void);
 extern void WifiSetupSettings_FadeIn(void);
 
-extern u8 data_ov123_020e4648;
-extern u16 data_ov123_020e4650;
+extern u8 sSettingsFromMenu;
+extern u16 sSettingsScroll;
 extern s8 data_ov123_020d7ff0[];
-extern u8 data_ov123_020d8044[];
-extern Hd *data_ov123_020e4654;
+extern u8 sSettingsButtonOamTable[];
+extern Hd *sSettings;
 
 void WifiSetupSettings_Init(void) {
     Cfg *c;
@@ -63,40 +63,40 @@ void WifiSetupSettings_Init(void) {
     s32 n;
     u8 t8;
 
-    c                        = WifiSetupConnections_GetEdit();
-    data_ov123_020e4654      = WifiSetupHeap_Alloc(0x48, 4);
-    data_ov123_020e4654->v43 = c->f6;
-    data_ov123_020e4654->v42 = 0xc;
+    c              = WifiSetupConnections_GetEdit();
+    sSettings      = WifiSetupHeap_Alloc(0x48, 4);
+    sSettings->v43 = c->f6;
+    sSettings->v42 = 0xc;
     WifiSetupSettings_ResetPosition();
     WifiSetupSettings_LoadGraphics();
-    if (data_ov123_020e4648 == 0) {
+    if (sSettingsFromMenu == 0) {
         WifiSetupMessage_Show(0x30, data_ov123_020d7ff0[WifiSetupApp_GetLanguage()], c->f4 + 1);
     } else {
         WifiSetupMessage_Show(0x45, -1, 0);
     }
     WifiSetupBanner_Show(1);
     WifiSetupBackground_LoadSlotListHeader();
-    n = data_ov123_020e4650 * 0x37;
+    n = sSettingsScroll * 0x37;
     WifiSetupScrollBar_Create(2, 0x55, 0xf1, 0x41, n / 145);
-    data_ov123_020e4654->v14 = DWCi_FNTlFormBgEx(0, 1);
-    i                        = 0;
-    t8                       = data_ov123_020d8044[1];
+    sSettings->v14 = DWCi_FNTlFormBgEx(0, 1);
+    i              = 0;
+    t8             = sSettingsButtonOamTable[1];
     do {
-        data_ov123_020e4654->v18[i] = WifiSetupOamTemplate_AllocOam(0, t8);
+        sSettings->v18[i] = WifiSetupOamTemplate_AllocOam(0, t8);
         i++;
     } while (i < 7);
     switch (c->mode) {
         case 1:
-            data_ov123_020e4654->v34              = WifiSetupOamTemplate_AllocOam(0, 0x50);
-            ((Spr *) data_ov123_020e4654->v34)->m = 3;
+            sSettings->v34              = WifiSetupOamTemplate_AllocOam(0, 0x50);
+            ((Spr *) sSettings->v34)->m = 3;
             break;
         case 2:
-            data_ov123_020e4654->v34              = WifiSetupOamTemplate_AllocOam(0, 0x51);
-            ((Spr *) data_ov123_020e4654->v34)->m = 3;
+            sSettings->v34              = WifiSetupOamTemplate_AllocOam(0, 0x51);
+            ((Spr *) sSettings->v34)->m = 3;
             break;
     }
-    data_ov123_020e4654->v3c = WifiSetupTask_Create(1, WifiSetupSettings_ScrollTask, 0, 0x6e);
-    data_ov123_020e4654->a0  = WifiSetupTask_Create(0, WifiSetupSettings_ButtonTask, 0, 0x78);
+    sSettings->v3c = WifiSetupTask_Create(1, WifiSetupSettings_ScrollTask, 0, 0x6e);
+    sSettings->a0  = WifiSetupTask_Create(0, WifiSetupSettings_ButtonTask, 0, 0x78);
     WifiSetupSettings_DrawRows();
     WifiSetupSettings_ShowCursor();
     WifiSetupApp_SetStateFunc(WifiSetupSettings_FadeIn);

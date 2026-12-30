@@ -36,68 +36,68 @@ typedef struct SockAddr {
 extern u8 gti2ConnectionFree;
 extern u8 gti2ConnectionCompare;
 extern u8 gti2ConnectionHash;
-s32 gti2CreateSocket(Sock **arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    SockAddr sa;
+s32 gti2CreateSocket(Sock **outSocket, s32 localAddress, s32 outgoingBufferSize, s32 incomingBufferSize, s32 errorCallback) {
+    SockAddr address;
     u32 ip;
     s32 len;
     u16 port;
-    Sock *s;
+    Sock *newSocket;
     SocketStartUp();
-    if (arg3 == 0) {
-        arg3 = 0x10000;
+    if (incomingBufferSize == 0) {
+        incomingBufferSize = 0x10000;
     }
-    if (arg2 == 0) {
-        arg2 = 0x10000;
+    if (outgoingBufferSize == 0) {
+        outgoingBufferSize = 0x10000;
     }
-    if (gt2StringToAddress(arg1, &ip, &port) == 0) {
+    if (gt2StringToAddress(localAddress, &ip, &port) == 0) {
         return 4;
     }
-    s = DWCi_GsMalloc(0x44);
-    if (s == NULL) {
+    newSocket = DWCi_GsMalloc(0x44);
+    if (newSocket == NULL) {
         return 1;
     }
-    memset(s, 0, 0x44);
-    s->fd  = -1;
-    s->f3c = arg3;
-    s->f38 = arg2;
-    s->f24 = arg4;
-    s->f0c = TableNew2(4, 0x20, 2, &gti2ConnectionHash, &gti2ConnectionCompare, 0);
-    if (s->f0c == 0) {
-        DWCi_GsFree(s);
+    memset(newSocket, 0, 0x44);
+    newSocket->fd  = -1;
+    newSocket->f3c = incomingBufferSize;
+    newSocket->f38 = outgoingBufferSize;
+    newSocket->f24 = errorCallback;
+    newSocket->f0c = TableNew2(4, 0x20, 2, &gti2ConnectionHash, &gti2ConnectionCompare, 0);
+    if (newSocket->f0c == 0) {
+        DWCi_GsFree(newSocket);
         return 1;
     }
-    s->f10 = ArrayNew(4, 4, &gti2ConnectionFree);
-    if (s->f10 == 0) {
-        TableFree(s->f0c);
-        DWCi_GsFree(s);
+    newSocket->f10 = ArrayNew(4, 4, &gti2ConnectionFree);
+    if (newSocket->f10 == 0) {
+        TableFree(newSocket->f0c);
+        DWCi_GsFree(newSocket);
         return 1;
     }
-    s->fd = socket(2, 2, 0);
-    if (s->fd == -1) {
-        TableFree(s->f0c);
-        ArrayFree(s->f10);
-        DWCi_GsFree(s);
+    newSocket->fd = socket(2, 2, 0);
+    if (newSocket->fd == -1) {
+        TableFree(newSocket->f0c);
+        ArrayFree(newSocket->f10);
+        DWCi_GsFree(newSocket);
         return 3;
     }
     {
-        s32 *z = (s32 *) &sa;
-        z[0]   = 0;
-        z[1]   = 0;
+        s32 *words = (s32 *) &address;
+        words[0]   = 0;
+        words[1]   = 0;
     }
-    sa.family = 2;
-    sa.addr   = ip;
-    sa.port   = (u16) (((port >> 8) & 0xFF) | ((port << 8) & 0xFF00));
-    if (bind(s->fd, &sa, 8) == -1) {
-        closesocket(s->fd);
-        TableFree(s->f0c);
-        ArrayFree(s->f10);
-        DWCi_GsFree(s);
+    address.family = 2;
+    address.addr   = ip;
+    address.port   = (u16) (((port >> 8) & 0xFF) | ((port << 8) & 0xFF00));
+    if (bind(newSocket->fd, &address, 8) == -1) {
+        closesocket(newSocket->fd);
+        TableFree(newSocket->f0c);
+        ArrayFree(newSocket->f10);
+        DWCi_GsFree(newSocket);
         return 3;
     }
     len = 8;
-    getsockname(s->fd, &sa, &len);
-    s->addr = sa.addr;
-    s->port = (u16) (((sa.port >> 8) & 0xFF) | ((sa.port << 8) & 0xFF00));
-    *arg0   = s;
+    getsockname(newSocket->fd, &address, &len);
+    newSocket->addr = address.addr;
+    newSocket->port = (u16) (((address.port >> 8) & 0xFF) | ((address.port << 8) & 0xFF00));
+    *outSocket      = newSocket;
     return 0;
 }

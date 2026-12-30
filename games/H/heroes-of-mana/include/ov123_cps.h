@@ -38,26 +38,26 @@ typedef struct OSThread {
 } OSThread;
 
 extern u8 _SDK_UbiquitousCps[];
-extern MATHRandContext32 data_ov123_020df240; /* CPSiRand32ctx */
-extern CPSAllocFunc data_ov123_020df1e4;      /* CPSiAlloc */
-extern CPSFreeFunc data_ov123_020df210;       /* CPSiFree */
-extern u32 data_ov123_020df1e0;               /* mode */
-extern u16 data_ov123_020df1cc;               /* mymss */
-extern u32 data_ov123_020df204;               /* offered_myip */
-extern u32 data_ov123_020df1f4;               /* yield_wait */
-extern CPSDHCPCallback data_ov123_020df1e8;   /* dhcp_callback */
-extern CPSLinkIsOnFunc data_ov123_020df218;   /* link_is_on */
-extern u8 *data_ov123_020df228;               /* wlan_buf */
-extern volatile u32 data_ov123_020df22c;               /* wlan_buflen */
-extern volatile u32 data_ov123_020df200;               /* wlan_getpnt */
-extern volatile u32 data_ov123_020df1f8;               /* wlan_putpnt */
-extern u16 data_ov123_020df1d8;               /* eport */
-extern u8 data_ov123_020df230[6];             /* CPSMyMac */
-extern u8 data_ov123_020df1c8;                /* ip_conflict */
-extern u32 data_ov123_020d9840;               /* helper_threads_priority */
-extern OSThread data_ov123_020df47c;          /* tcpip_thread */
-extern u8 data_ov123_020e0a00[];              /* end of tcpip_stack */
-extern OSThread data_ov123_020df3bc;          /* scavenger_thread */
+extern MATHRandContext32 sCpsRandContext; /* CPSiRand32ctx */
+extern CPSAllocFunc sCpsAlloc;      /* CPSiAlloc */
+extern CPSFreeFunc sCpsFree;       /* CPSiFree */
+extern u32 sCpsMode;               /* mode */
+extern u16 sCpsMss;               /* mymss */
+extern u32 sRequestedIp;               /* offered_myip */
+extern u32 sYieldWait;               /* yield_wait */
+extern CPSDHCPCallback sDhcpCallback;   /* dhcp_callback */
+extern CPSLinkIsOnFunc sLinkIsOn;   /* link_is_on */
+extern u8 *sRecvBuf;               /* wlan_buf */
+extern volatile u32 sRecvBufSize;               /* wlan_buflen */
+extern volatile u32 sRecvBufReadPos;               /* wlan_getpnt */
+extern volatile u32 sRecvBufWritePos;               /* wlan_putpnt */
+extern u16 sEphemeralPort;               /* eport */
+extern u8 sMyMac[6];             /* CPSMyMac */
+extern u8 sIpConflict;                /* ip_conflict */
+extern u32 sCpsThreadPriority;               /* helper_threads_priority */
+extern OSThread sCpsRecvThread;          /* tcpip_thread */
+extern u8 sSoclConfig[];              /* end of tcpip_stack */
+extern OSThread sScavengerThread;          /* scavenger_thread */
 extern u8 data_ov123_020e0200[];              /* end of scavenger_stack */
 
 void OSi_ReferSymbol(void *symbol);

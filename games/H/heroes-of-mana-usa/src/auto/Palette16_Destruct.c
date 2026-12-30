@@ -1,8 +1,8 @@
 #include "m2c.h"
 
-M2C_UNK TexturePalette_DestructBase();                      /* extern */
+s32 TexturePalette_DestructBase();
 
-s32 Palette16_Destruct(s32 arg0) {
+s32 Palette16_Destruct(s32 self) {
     TexturePalette_DestructBase();
-    return arg0;
+    return self;
 }

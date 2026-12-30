@@ -7,20 +7,20 @@ typedef struct {
     u8 pcb8[0xd11 - 0xcb8];
     s8 c;
 } T;
-extern char data_ov123_020d0714[];
-extern char data_ov123_020d071c[];
+extern char kWcmBssidAny[];
+extern char kWcmEssidAny[];
 u64 OS_GetTick(void);
 int DWCi_AC_NextSearchState(T *, int);
 void DWCi_AC_SearchAsync(char *, char *, int, int);
 int DWCi_AC_ScanChannels(T *self) {
     u64 d = ((OS_GetTick() - self->t) * 64) / 0x82ea;
     if (d >= 300) {
-        self->c = self->c + 2;
+        self->c += 2;
         if (self->c >= 13) {
             return DWCi_AC_NextSearchState(self, 3);
         }
         self->t = OS_GetTick();
-        DWCi_AC_SearchAsync(data_ov123_020d0714, data_ov123_020d071c, self->c, 0x200000);
+        DWCi_AC_SearchAsync(kWcmBssidAny, kWcmEssidAny, self->c, 0x200000);
     }
     return 3;
 }

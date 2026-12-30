@@ -1,32 +1,33 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-extern void *data_ov000_0204d46c;
+extern DisplayWork *gDisplay;
 
 s32 ScrollCheckScreenEdge(void) {
-    M2C_UNK var_r0;
-    u16 temp_r0;
-    u16 temp_r0_2;
+    s32 nearEdge;
+    u16 touchX;
+    u16 touchY;
 
-    temp_r0 = M2C_FIELD(data_ov000_0204d46c, u16 *, 0x28);
-    if (((u32) temp_r0 < 0x14U) || ((u32) temp_r0 > 0xECU) ||
-        (temp_r0_2 = M2C_FIELD(data_ov000_0204d46c, u16 *, 0x2A), ((u32) temp_r0_2 < 0x14U)) || ((u32) temp_r0_2 > 0xACU)) {
-        M2C_FIELD(data_ov000_0204d46c, u16 *, 0x148) = 0U;
-        if ((u32) M2C_FIELD(data_ov000_0204d46c, u16 *, 0x28) < 0x14U) {
-            M2C_FIELD(data_ov000_0204d46c, u16 *, 0x148) = (u16) (M2C_FIELD(data_ov000_0204d46c, u16 *, 0x148) | 0x20);
+    touchX = gDisplay->touchX_u16;
+    if (((u32) touchX < 0x14U) || ((u32) touchX > 0xECU) || (touchY = gDisplay->touchY_u16, ((u32) touchY < 0x14U)) ||
+        ((u32) touchY > 0xACU)) {
+        gDisplay->keysHeld = 0U;
+        if ((u32) gDisplay->touchX_u16 < 0x14U) {
+            gDisplay->keysHeld = (u16) (gDisplay->keysHeld | 0x20);
         }
-        if ((u32) M2C_FIELD(data_ov000_0204d46c, u16 *, 0x28) > 0xECU) {
-            M2C_FIELD(data_ov000_0204d46c, u16 *, 0x148) = (u16) (M2C_FIELD(data_ov000_0204d46c, u16 *, 0x148) | 0x10);
+        if ((u32) gDisplay->touchX_u16 > 0xECU) {
+            gDisplay->keysHeld = (u16) (gDisplay->keysHeld | 0x10);
         }
-        if ((u32) M2C_FIELD(data_ov000_0204d46c, u16 *, 0x2A) < 0x14U) {
-            M2C_FIELD(data_ov000_0204d46c, u16 *, 0x148) = (u16) (M2C_FIELD(data_ov000_0204d46c, u16 *, 0x148) | 0x40);
+        if ((u32) gDisplay->touchY_u16 < 0x14U) {
+            gDisplay->keysHeld = (u16) (gDisplay->keysHeld | 0x40);
         }
-        if ((u32) M2C_FIELD(data_ov000_0204d46c, u16 *, 0x2A) > 0xACU) {
-            M2C_FIELD(data_ov000_0204d46c, u16 *, 0x148) = (u16) (M2C_FIELD(data_ov000_0204d46c, u16 *, 0x148) | 0x80);
+        if ((u32) gDisplay->touchY_u16 > 0xACU) {
+            gDisplay->keysHeld = (u16) (gDisplay->keysHeld | 0x80);
         }
-        var_r0 = 1;
+        nearEdge = 1;
     } else {
-        var_r0 = 0;
+        nearEdge = 0;
     }
-    return var_r0;
+    return nearEdge;
 }

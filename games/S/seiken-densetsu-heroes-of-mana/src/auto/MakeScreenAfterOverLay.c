@@ -1,94 +1,15 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
+#include "hwregs.h"
 #include "m2c.h"
 
 typedef struct {
-    u32 pad0 : 3;
-    u32 b3 : 1;
-    u32 f4 : 10;
-    u32 pad1 : 1;
-    u32 b15 : 1;
-    u32 rest : 16;
-} W4;
-typedef struct {
-    u32 pad : 18;
-    u32 sel : 8;
-    u32 pad2 : 3;
-    u32 b29 : 1;
-    u32 rest : 2;
-} W10;
-typedef struct {
-    u32 pad : 15;
-    u32 f15 : 5;
-    u32 b20 : 1;
-    u32 rest : 11;
-} W14;
-typedef struct {
-    u32 pad : 20;
-    u32 b20 : 1;
-    u32 f21 : 8;
-    u32 rest : 3;
-} W1C;
-typedef struct {
-    u32 pad : 8;
-    u32 b8 : 1;
-    u32 rest : 23;
-} W24;
-typedef struct {
-    u32 pad : 1;
-    u32 b1 : 1;
-    u32 rest : 30;
-} WC8;
-typedef struct {
-    u32 pad : 17;
-    u32 b17 : 1;
-    u32 rest : 14;
-} WD4;
-typedef struct {
-    u32 pad : 19;
-    u32 sel : 2;
-    u32 rest : 11;
-} WD8;
-typedef struct {
-    u32 m : 2;
-    u32 b2 : 1;
-    u32 b3 : 1;
-    u32 b4 : 1;
-    u32 rest : 27;
-} Fl;
-
-typedef struct {
-    u8 p0[4];
-    W4 f4;
-    u8 p1[8];
-    W10 f10;
-    W14 f14;
-    u8 p2[4];
-    W1C f1C;
-    u8 p3[4];
-    W24 f24;
-    u8 p4[0x38 - 0x28];
-    s16 f38;
-    u8 p5[0xC8 - 0x3A];
-    WC8 fC8;
-    u8 p6[0xD4 - 0xCC];
-    WD4 fD4;
-    WD8 fD8;
-    u8 p7[0x680 - 0xDC];
-    void *f680;
-    u8 p8[4];
-    void *f688;
-    u8 p9[0x7AC - 0x68C];
-    u16 f7AC;
-} G;
-
-typedef struct {
-    u8 b[8];
-    u32 w8;
-    u8 pad[0x110 - 0xC];
-} Ent110;
-
-extern G *data_ov000_0204d468;
-extern Ent110 data_ov003_020acb90[];
+    u32 fadeScreens : 2;
+    u32 putIcons : 1;
+    u32 fadeIn : 1;
+    u32 fullRestore : 1;
+    u32 unk_0_5 : 27;
+} ScreenRestoreFlags;
 
 void ReadUnitLogic(u32);
 s32 MakeOnePlane1bit(void);
@@ -110,59 +31,58 @@ void EndMessageScreenForDS(s32);
 void InitMessageScreenForDS(s32);
 void TouchWorkClear(void);
 
-void MakeScreenAfterOverLay(Fl *flags) {
-    u32 t;
+void MakeScreenAfterOverLay(ScreenRestoreFlags *flags) {
+    u32 saved;
     s32 i;
-    s32 u;
-    G *g;
-    u8 *e;
+    s32 selected;
+    BattleState *battle;
+    Unit *unit;
 
-    if (data_ov000_0204d468->f14.b20) {
-        ReadUnitLogic(data_ov000_0204d468->fC8.b1);
-        if (data_ov000_0204d468->f680 != 0) {
-            if (data_ov000_0204d468->f688 == 0) {
-                data_ov000_0204d468->f688 = (void *) MakeOnePlane1bit();
+    if (gBattle->unk_14_20) {
+        ReadUnitLogic(gBattle->isFreeBattle);
+        if (gBattle->fogMapData != 0) {
+            if (gBattle->fogMask == 0) {
+                gBattle->fogMask = (void *) MakeOnePlane1bit();
             }
-            UncompressPlane(data_ov000_0204d468->f680, data_ov000_0204d468->f688, 0x1800);
+            UncompressPlane(gBattle->fogMapData, gBattle->fogMask, 0x1800);
         }
-        GXx_SetMasterBrightness_(0x0400006C, -0x10);
-        GXx_SetMasterBrightness_(0x0400106C, -0x10);
-        t = data_ov000_0204d468->fD8.sel;
-        if (data_ov000_0204d468->f10.b29) {
+        GXx_SetMasterBrightness_(REG_MASTER_BRIGHT_ADDR, -0x10);
+        GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT_ADDR, -0x10);
+        saved = gBattle->sel;
+        if (gBattle->isMultiplayer) {
             SiteRestoreMaskMap();
         }
         ChangeGamenMode();
-        SiteSwitching(t);
-        if (data_ov000_0204d468->f24.b8 == 0) {
-            data_ov000_0204d468->f1C.b20 = 1;
-            *(u32 *) &data_ov000_0204d468->f1C =
-                (*(u32 *) &data_ov000_0204d468->f1C & 0xE01FFFFF) | ((u32) (data_ov000_0204d468->f4.f4 << 0x18) >> 3);
+        SiteSwitching(saved);
+        if (!gBattle->eventRunning) {
+            gBattle->bgmPending = 1;
+            gBattle->pendingBgm = gBattle->unk_4_4;
         }
-        flags->b3 = data_ov000_0204d468->f24.b8 ^ 1;
-        flags->b4 = 1;
-        if (data_ov000_0204d468->f38 != -1) {
-            t = data_ov000_0204d468->f24.b8;
-            SetUpSenarioScript(data_ov000_0204d468->f38);
-            data_ov000_0204d468->f24.b8 = t;
+        flags->fadeIn      = gBattle->eventRunning ^ 1;
+        flags->fullRestore = 1;
+        if (gBattle->scenarioNo != -1) {
+            saved = gBattle->eventRunning;
+            SetUpSenarioScript(gBattle->scenarioNo);
+            gBattle->eventRunning = saved;
         }
     }
-    *(u16 *) 0x04000304 = (*(u16 *) 0x04000304 & ~0x8000) | ((data_ov000_0204d468->f7AC != 0) << 0xF);
+    *(u16 *) REG_POWCNT_ADDR = (*(u16 *) REG_POWCNT_ADDR & ~0x8000) | ((gBattle->mapOnBottomScreen != 0) << 0xF);
     ana_InitVRAM();
-    GXx_SetMasterBrightness_(0x0400006C, -0x10);
-    GXx_SetMasterBrightness_(0x0400106C, -0x10);
-    if (flags->b4) {
+    GXx_SetMasterBrightness_(REG_MASTER_BRIGHT_ADDR, -0x10);
+    GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT_ADDR, -0x10);
+    if (flags->fullRestore) {
         MakeGameScreenOn();
         SelectUnitInAreaMap();
-        SiteSwitching(data_ov000_0204d468->fD8.sel);
-        u = getOneSelUnit();
-        if (u != -1) {
-            data_ov000_0204d468->f10.sel = u;
-            g                            = data_ov000_0204d468;
-            if (g->f24.b8 == 0) {
-                t = g->f10.sel;
-                e = (u8 *) data_ov003_020acb90 + t * 0x110;
-                if (((*(u32 *) (e + 8) << 2) >> 31) == 0 || g->fD4.b17 == 0) {
-                    SetNow3Dhata(t);
+        SiteSwitching(gBattle->sel);
+        selected = getOneSelUnit();
+        if (selected != -1) {
+            gBattle->selectedUnit = selected;
+            battle                = gBattle;
+            if (!battle->eventRunning) {
+                saved = battle->selectedUnit;
+                unit  = &gUnits[saved];
+                if (!unit->isShip || !battle->shipSelectDisabled) {
+                    SetNow3Dhata(saved);
                 }
             }
         }
@@ -172,12 +92,12 @@ void MakeScreenAfterOverLay(Fl *flags) {
             OneSyncUpDate();
             i += 1;
         } while (i < 0xA);
-        if (flags->b3) {
-            FadeInScreen(flags->m);
+        if (flags->fadeIn) {
+            FadeInScreen(flags->fadeScreens);
         }
-        if (flags->b2 == 1) {
-            PutIconInit(data_ov000_0204d468->f7AC != 0, 0);
-            data_ov000_0204d468->f14.f15 = 2;
+        if (flags->putIcons == 1) {
+            PutIconInit(gBattle->mapOnBottomScreen != 0, 0);
+            gBattle->uiRebuildRequest = 2;
         }
     } else {
         SiteRestoreMaskMap();
@@ -186,7 +106,7 @@ void MakeScreenAfterOverLay(Fl *flags) {
     EndMessageScreenForDS(1);
     InitMessageScreenForDS(0);
     InitMessageScreenForDS(1);
-    data_ov000_0204d468->f4.b15 = 0;
-    data_ov000_0204d468->f4.b3  = 0;
+    gBattle->enteringShip = 0;
+    gBattle->unk_4_3      = 0;
     TouchWorkClear();
 }

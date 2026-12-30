@@ -1,34 +1,34 @@
 #include "m2c.h"
 
-extern u8 data_ov122_02061f04[][5];
+extern u8 gWifiRankScoreTable[][5];
 
-u8 Wifi_ScoreToRankPoints(s32 arg0, s32 arg1, s32 arg2) {
-    if (arg2 != 0) {
-        if (arg0 <= 0x14) {
-            return data_ov122_02061f04[arg1][4];
+u8 Wifi_ScoreToRankPoints(s32 percent, s32 tableRow, s32 isReversed) {
+    if (isReversed != 0) {
+        if (percent <= 0x14) {
+            return gWifiRankScoreTable[tableRow][4];
         }
-        if (arg0 <= 0x28) {
-            return data_ov122_02061f04[arg1][3];
+        if (percent <= 0x28) {
+            return gWifiRankScoreTable[tableRow][3];
         }
-        if (arg0 <= 0x3C) {
-            return data_ov122_02061f04[arg1][2];
+        if (percent <= 0x3C) {
+            return gWifiRankScoreTable[tableRow][2];
         }
-        if (arg0 <= 0x50) {
-            return data_ov122_02061f04[arg1][1];
+        if (percent <= 0x50) {
+            return gWifiRankScoreTable[tableRow][1];
         }
-        return data_ov122_02061f04[arg1][0];
+        return gWifiRankScoreTable[tableRow][0];
     }
-    if (arg0 <= 0x14) {
-        return data_ov122_02061f04[arg1][0];
+    if (percent <= 0x14) {
+        return gWifiRankScoreTable[tableRow][0];
     }
-    if (arg0 <= 0x28) {
-        return data_ov122_02061f04[arg1][1];
+    if (percent <= 0x28) {
+        return gWifiRankScoreTable[tableRow][1];
     }
-    if (arg0 <= 0x3C) {
-        return data_ov122_02061f04[arg1][2];
+    if (percent <= 0x3C) {
+        return gWifiRankScoreTable[tableRow][2];
     }
-    if (arg0 <= 0x50) {
-        return data_ov122_02061f04[arg1][3];
+    if (percent <= 0x50) {
+        return gWifiRankScoreTable[tableRow][3];
     }
-    return data_ov122_02061f04[arg1][4];
+    return gWifiRankScoreTable[tableRow][4];
 }

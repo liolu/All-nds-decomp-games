@@ -1,35 +1,35 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
+#include "ov123_state.h"
 
-M2C_UNK OS_Sleep(M2C_UNK);                     /* extern */
-M2C_UNK CPS_Cleanup();                      /* extern */
-M2C_UNK CPS_SetScavengerCallback(M2C_UNK);               /* extern */
-s32 SOCLi_CleanupCommandPacketQueue();                          /* extern */
-s32 SOCL_CalmDown();                          /* extern */
-extern s32 data_ov123_020da700;
-extern void *data_ov123_020dbee0;
-extern s32 data_ov123_020dbee8;
-extern M2C_UNK data_ov123_020dbef4;
+s32 OS_Sleep(s32);
+s32 CPS_Cleanup();
+s32 CPS_SetScavengerCallback(s32);
+s32 SOCLi_CleanupCommandPacketQueue();
+s32 SOCL_CalmDown();
+extern s32 sMyIp;
+extern void *sSoclConfig;
+extern s32 sSoclMyIp;
 
 s32 SOCL_Cleanup(void) {
-    s32 temp_r0;
+    s32 result;
 
-    if (data_ov123_020dbee8 == 0) {
-        data_ov123_020dbee8 = data_ov123_020da700;
+    if (sSoclMyIp == 0) {
+        sSoclMyIp = sMyIp;
     }
     if (SOCL_CalmDown() == -0x1A) {
         do {
             OS_Sleep(0x64);
         } while (SOCL_CalmDown() == -0x1A);
     }
-    temp_r0 = SOCLi_CleanupCommandPacketQueue();
-    if (temp_r0 >= 0) {
+    result = SOCLi_CleanupCommandPacketQueue();
+    if (result >= 0) {
         CPS_Cleanup();
         CPS_SetScavengerCallback(0);
-        if (M2C_FIELD(data_ov123_020dbee0, s32 *, 0x28) == 0) {
-            M2C_FIELD(data_ov123_020dbee0, M2C_UNK(**)(s32), 0x1C)(M2C_FIELD(&data_ov123_020dbef4, s32 *, 0x1C));
+        if (M2C_FIELD(sSoclConfig, s32 *, 0x28) == 0) {
+            M2C_FIELD(sSoclConfig, s32(**)(s32), 0x1C)(sCpsConfig.unk_1C);
         }
-        data_ov123_020dbee0 = NULL;
+        sSoclConfig = NULL;
     }
-    return temp_r0;
+    return result;
 }

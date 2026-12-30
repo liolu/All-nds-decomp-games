@@ -1,14 +1,14 @@
 #include "m2c.h"
+#include "ov113_state.h"
 
-M2C_UNK Title_DrawMainMenuButtons();                      /* extern */
-M2C_UNK Title_DrawSecondMenuButtons();                      /* extern */
-extern M2C_UNK data_ov113_020e4944;
+s32 Title_DrawMainMenuButtons();
+s32 Title_DrawSecondMenuButtons();
 
 void Title_DrawMenuByMode(void) {
-    u32 temp_r0;
+    u32 menuMode;
 
-    temp_r0 = (u32) M2C_FIELD(&data_ov113_020e4944, u32 *, 0x410) >> 0x10;
-    switch (temp_r0) {                              /* irregular */
+    menuMode = ((u32) sTitleWork.bits_410) >> 0x10;
+    switch (menuMode) {                              /* irregular */
         case 1:
             Title_DrawMainMenuButtons();
             return;

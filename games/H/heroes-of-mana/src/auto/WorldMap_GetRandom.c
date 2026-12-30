@@ -1,18 +1,16 @@
 #include "m2c.h"
+#include "ov111_state.h"
 
-extern M2C_UNK data_ov111_020f1bcc;
+u16 WorldMap_GetRandom(s32 range) {
+    u32 nextSeed;
 
-u16 WorldMap_GetRandom(s32 arg0) {
-    u32 temp_r2;
-
-    if (arg0 == 0) {
+    if (range == 0) {
         return 0U;
     }
-    temp_r2 = (M2C_FIELD(&data_ov111_020f1bcc, s32 *, 4) * M2C_FIELD(&data_ov111_020f1bcc, u32 *, 0)) +
-              M2C_FIELD(&data_ov111_020f1bcc, s32 *, 8);
-    M2C_FIELD(&data_ov111_020f1bcc, u32 *, 0) = temp_r2;
-    if (arg0 == 0) {
-        return (u16) (temp_r2 >> 0x10);
+    nextSeed              = (sWorldMapRandom.multiplier * sWorldMapRandom.value) + sWorldMapRandom.increment;
+    sWorldMapRandom.value = nextSeed;
+    if (range == 0) {
+        return (u16) (nextSeed >> 0x10);
     }
-    return (u16) ((u32) ((temp_r2 >> 0x10) * arg0) >> 0x10);
+    return (u16) ((u32) ((nextSeed >> 0x10) * range) >> 0x10);
 }

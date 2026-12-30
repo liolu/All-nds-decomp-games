@@ -1,8 +1,8 @@
 #include "m2c.h"
 
-M2C_UNK gt2Send(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-s32 DWCi_GetGT2Connection();                          /* extern */
+s32 gt2Send(s32, s32, s32, s32);
+s32 DWCi_GetGT2Connection();
 
-void DWCi_TransportSend(void *arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    gt2Send(DWCi_GetGT2Connection(), arg1, arg2, arg3);
+void DWCi_TransportSend(void *connection, s32 data, s32 size, s32 reliable) {
+    gt2Send(DWCi_GetGT2Connection(), data, size, reliable);
 }

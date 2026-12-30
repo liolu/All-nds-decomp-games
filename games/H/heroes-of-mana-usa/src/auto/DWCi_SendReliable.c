@@ -1,4 +1,5 @@
 #include "m2c.h"
+#include "ov123_state.h"
 
 extern s32 DWCi_GetSendBufferFreeSpace(s32);
 extern void DWCi_TransportSend(s32, void *, s32, s32);
@@ -6,13 +7,7 @@ extern void *DWCi_GetTransportChannel(s32);
 extern void DWCi_WriteTransportHeader(void *, s32, s32);
 extern s32 DWCi_IsSendable(s32, s32);
 
-typedef struct G {
-    u8 p0[0x600];
-    void (*f600)(s32, s32);
-    u8 p604[0xc];
-    u16 f610;
-} G;
-extern G *data_ov123_020e2028;
+extern TransportInfo *sTransportInfo;
 
 typedef struct T {
     void *f0;
@@ -24,41 +19,41 @@ typedef struct T {
     s8 f1c;
 } T;
 
-s32 DWCi_SendReliable(s32 arg0, s32 arg1, void *arg2, s32 arg3) {
-    s32 sp0[3];
-    void (*temp_r2)(s32, s32);
-    s32 temp_r0;
-    s32 var_r9;
-    T *temp_r4;
+s32 DWCi_SendReliable(s32 sendType, s32 aid, void *data, s32 size) {
+    s32 header[3];
+    void (*callback)(s32, s32);
+    s32 total;
+    s32 sendSize;
+    T *channel;
 
-    temp_r4 = DWCi_GetTransportChannel(arg1);
-    if (DWCi_IsSendable(arg1, arg0) == 0) {
+    channel = DWCi_GetTransportChannel(aid);
+    if (DWCi_IsSendable(aid, sendType) == 0) {
         return 0;
     }
-    temp_r4->f1c = 1;
-    temp_r4->f0  = arg2;
-    temp_r4->fc  = 0;
-    temp_r4->f14 = arg3;
-    DWCi_WriteTransportHeader(sp0, arg0, arg3);
-    DWCi_TransportSend(arg1, sp0, 8, 1);
-    var_r9 = data_ov123_020e2028->f610;
-    if (arg3 <= (s32) var_r9) {
-        var_r9 = arg3;
+    channel->f1c = 1;
+    channel->f0  = data;
+    channel->fc  = 0;
+    channel->f14 = size;
+    DWCi_WriteTransportHeader(header, sendType, size);
+    DWCi_TransportSend(aid, header, 8, 1);
+    sendSize = sTransportInfo->sendSplitMax_u16;
+    if (size <= sendSize) {
+        sendSize = size;
     }
-    if ((s32) var_r9 > DWCi_GetSendBufferFreeSpace(arg1)) {
+    if ((s32) sendSize > DWCi_GetSendBufferFreeSpace(aid)) {
         return 1;
     }
-    DWCi_TransportSend(arg1, arg2, (s32) var_r9, 1);
-    temp_r4->fc = temp_r4->fc + var_r9;
-    temp_r0     = temp_r4->f14;
-    if (temp_r4->fc == temp_r0) {
-        temp_r4->f1c = 0;
-        temp_r4->f0  = NULL;
-        temp_r4->fc  = 0;
-        temp_r4->f14 = 0;
-        temp_r2      = data_ov123_020e2028->f600;
-        if ((temp_r2 != NULL) && (arg0 == 1)) {
-            temp_r2(temp_r0, arg1);
+    DWCi_TransportSend(aid, data, (s32) sendSize, 1);
+    channel->fc += sendSize;
+    total = channel->f14;
+    if (channel->fc == total) {
+        channel->f1c = 0;
+        channel->f0  = NULL;
+        channel->fc  = 0;
+        channel->f14 = 0;
+        callback     = sTransportInfo->sendCallback;
+        if ((callback != NULL) && (sendType == 1)) {
+            callback(total, aid);
         }
     }
     return 1;

@@ -1,24 +1,24 @@
 #include "m2c.h"
+#include "ov123_state.h"
 
-M2C_UNK WifiSetup_DwcFree(M2C_UNK, s32, s32);     /* extern */
-extern void *data_ov123_020dfc50;
+s32 WifiSetup_DwcFree(s32, s32, s32);
 
 void WifiSetupFriendData_Free(void) {
-    s32 temp_r1;
-    s32 temp_r1_2;
+    s32 oldKeys;
+    s32 oldVals;
 
-    if (data_ov123_020dfc50 == NULL) {
+    if (((u8 *) sServer) == NULL) {
         return;
     }
-    temp_r1 = M2C_FIELD(data_ov123_020dfc50, s32 *, 0xE54);
-    if (temp_r1 != 0) {
-        WifiSetup_DwcFree(0, temp_r1, M2C_FIELD(data_ov123_020dfc50, s32 *, 0xE4C) * 4);
-        M2C_FIELD(data_ov123_020dfc50, s32 *, 0xE54) = 0;
+    oldKeys = sServer->friendIds;
+    if (oldKeys != 0) {
+        WifiSetup_DwcFree(0, oldKeys, sServer->friendCount * 4);
+        sServer->friendIds = 0;
     }
-    temp_r1_2 = M2C_FIELD(data_ov123_020dfc50, s32 *, 0xE50);
-    if (temp_r1_2 == 0) {
+    oldVals = sServer->friendValues;
+    if (oldVals == 0) {
         return;
     }
-    WifiSetup_DwcFree(0, temp_r1_2, M2C_FIELD(data_ov123_020dfc50, s32 *, 0xE4C) * 4);
-    M2C_FIELD(data_ov123_020dfc50, s32 *, 0xE50) = 0;
+    WifiSetup_DwcFree(0, oldVals, sServer->friendCount * 4);
+    sServer->friendValues = 0;
 }

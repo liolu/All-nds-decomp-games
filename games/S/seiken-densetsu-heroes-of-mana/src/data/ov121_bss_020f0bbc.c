@@ -2,4 +2,4 @@
 #include "m2c.h"
 
 u32 data_ov121_020f0bbc[1];
-u32 data_ov121_020f0bc0[22];
+u32 sWirelessGuestName[22];

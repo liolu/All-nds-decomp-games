@@ -24,7 +24,7 @@ void client_hello_v2(u8 *dst, u8 *src) {
     m                     = (src[4] << 8) + src[5];
     n2                    = (src[6] << 8) + src[7];
     dst[0x30]             = 0;
-    src                   = src + ((n + 8) + m);
+    src += (n + 8) + m;
     if (n2 >= 0x20) {
         MI_CpuCopy8(src, dst + 0x34, 0x20);
     } else {

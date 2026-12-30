@@ -2,4 +2,4 @@
 #include "m2c.h"
 
 u32 data_ov116_020e26b8[48];
-u32 data_ov116_020e2778[51];
+u32 gResultStatsOamLayout[51];

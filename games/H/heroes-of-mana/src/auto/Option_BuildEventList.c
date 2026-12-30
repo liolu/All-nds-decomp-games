@@ -1,34 +1,21 @@
 /* compiler: 2.0/sp1p5 */
-/* r56a11: MATCH (separate pointer q for the 2nd loop + declperm) */
+#include "game_state.h"
 #include "m2c.h"
-
-typedef struct {
-    u32 on : 1;
-    u32 shown : 1;
-    u32 sel : 1;
-    u32 idx_a : 9;
-    u32 idx_b : 9;
-    u32 unk_b21 : 11;
-} Ent115;
-
-typedef struct {
-    Ent115 e[256];
-    u8 tail[12];
-} EntTab115;
+#include "ov115_state.h"
 
 typedef struct {
     u8 unk_0[0x2E];
-    u16 h2e;
+    u16 trackLength;
     u8 unk_30[4];
-    s16 h34;
-    s16 h36;
-    u16 h38;
-    u16 h3a;
-    s16 h3c;
-    u16 unk_b0 : 1;
-    u16 lock : 1;
-    u16 unk_b2 : 14;
-} Ui115;
+    s16 scrollStep;
+    s16 rowScrollY;
+    u16 trackY;
+    u16 visibleRows;
+    s16 unk_3C;
+    u16 unk_3E_0 : 1;
+    u16 keepNewMarks : 1;
+    u16 unk_3E_2 : 14;
+} EventListUi;
 
 typedef struct {
     u8 unk_0[0x428];
@@ -37,77 +24,62 @@ typedef struct {
     u32 unk_b0 : 10;
     u32 mode : 8;
     u32 unk_b18 : 14;
-} St115;
+} EventListConfig;
 
-typedef struct {
-    u8 unk_0[0x108C];
-    u32 unk_b0 : 13;
-    u32 max : 8;
-    u32 lim : 8;
-    u32 unk_b29 : 3;
-} Party115;
-
-typedef struct {
-    u8 unk_0[0x2C];
-    Party115 *party;
-} G115;
-
-extern EntTab115 data_ov115_020e8d3c;
-extern Ui115 data_ov115_020e9120;
-extern u8 data_ov115_020e9148[];
-extern St115 data_ov115_020e8d20;
-extern G115 *data_0203673c;
-extern u8 data_ov115_020e7f20[];
+extern EventListUi sOptionEventListInitBase;
+extern u8 sOptionEventScrollbar[];
+extern EventListConfig sOptionConfig;
+extern u8 gOptionEventFlagTable[];
 
 void Option_ResetScrollbar(void *);
 
-void Option_BuildEventList(s32 a0) {
+void Option_BuildEventList(s32 keepMarks) {
     s32 i;
-    s32 n;
-    u8 *pl;
-    Ent115 *q;
-    G115 *g;
-    Ent115 *p;
+    s32 count;
+    u8 *flag;
+    OptionEventEntry *entry;
+    GameData *gameData;
+    OptionEventEntry *clearEntry;
 
-    p = data_ov115_020e8d3c.e;
+    clearEntry = sOptionEventList.cells;
     for (i = 0; i < 0x100; i++) {
-        if (a0 == 0 && !data_ov115_020e9120.lock) {
-            p->on = 0;
+        if (keepMarks == 0 && !sOptionEventListInitBase.keepNewMarks) {
+            clearEntry->isNew = 0;
         }
-        p->shown = 0;
-        p->sel   = 0;
-        p++;
+        clearEntry->shown = 0;
+        clearEntry->sel   = 0;
+        clearEntry++;
     }
     for (i = 0; i < 12; i++) {
-        data_ov115_020e8d3c.tail[i] = 0xFF;
+        sOptionEventList.rowEventIds[i] = 0xFF;
     }
-    Option_ResetScrollbar(data_ov115_020e9148);
-    data_ov115_020e9120.h38  = 0x38;
-    data_ov115_020e9120.h2e  = 0x60;
-    data_ov115_020e9120.h3a  = 6;
-    data_ov115_020e9120.h34  = 2;
-    data_ov115_020e9120.h36  = -24;
-    data_ov115_020e8d20.mode = 2;
-    g                        = data_0203673c;
-    pl                       = data_ov115_020e7f20;
-    q                        = data_ov115_020e8d3c.e;
-    for (n = i = 0; i < 0x100; i++) {
-        if (*pl == 0xFF) {
+    Option_ResetScrollbar(sOptionEventScrollbar);
+    sOptionEventListInitBase.trackY      = 0x38;
+    sOptionEventListInitBase.trackLength = 0x60;
+    sOptionEventListInitBase.visibleRows = 6;
+    sOptionEventListInitBase.scrollStep  = 2;
+    sOptionEventListInitBase.rowScrollY  = -24;
+    sOptionConfig.mode                   = 2;
+    gameData                             = gGameData;
+    flag                                 = gOptionEventFlagTable;
+    entry                                = sOptionEventList.cells;
+    for (count = i = 0; i < 0x100; i++) {
+        if (*flag == 0xFF) {
             break;
         }
-        if (i >= g->party->max) {
+        if (i >= gameData->save->helpMessageMax) {
             break;
         }
-        if (a0 == 0 && !data_ov115_020e9120.lock && i >= g->party->lim) {
-            q->on = 1;
+        if (keepMarks == 0 && !sOptionEventListInitBase.keepNewMarks && i >= gameData->save->lim) {
+            entry->isNew = 1;
         }
-        q->shown = 1;
-        q->idx_a = i + 1;
-        q->idx_b = i + 1;
-        q++;
-        n++;
-        pl++;
+        entry->shown       = 1;
+        entry->nameIndex   = i + 1;
+        entry->eventNumber = i + 1;
+        entry++;
+        count++;
+        flag++;
     }
-    data_ov115_020e8d20.count = n;
-    data_ov115_020e9120.h3c   = -1;
+    sOptionConfig.count             = count;
+    sOptionEventListInitBase.unk_3C = -1;
 }

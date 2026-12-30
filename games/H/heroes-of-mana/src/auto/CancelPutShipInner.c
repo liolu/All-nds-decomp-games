@@ -1,22 +1,22 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
+#include "ov109_state.h"
 
-u32 OS_SleepThread(M2C_UNK);                        /* extern */
-extern void *data_ov000_02051548;
-extern void *data_ov109_020ea340;
+u32 OS_SleepThread(s32);
 
 s32 CancelPutShipInner(void) {
-    u32 var_r0;
+    u32 result;
 
-    var_r0 = (u32) (M2C_FIELD(data_ov000_02051548, s32 *, 0x20) << 0x13) >> 0x1F;
-    if (var_r0 != 0) {
-        M2C_FIELD(data_ov109_020ea340, s32 *, 4)     = (s32) ((M2C_FIELD(data_ov109_020ea340, s32 *, 4) & ~0x1F) | 1);
-        M2C_FIELD(data_ov000_02051548, s32 *, 0x760) = (s32) (M2C_FIELD(data_ov000_02051548, s32 *, 0x760) & ~1);
+    result = gBattle->inShip;
+    if (result != 0) {
+        gShipScreen->state   = 1;
+        gBattle->scriptAwake = 0;
         OS_SleepThread(0);
-        M2C_FIELD(data_ov000_02051548, s32 *, 0x760) = (s32) (M2C_FIELD(data_ov000_02051548, s32 *, 0x760) & ~1);
+        gBattle->scriptAwake = 0;
         OS_SleepThread(0);
-        M2C_FIELD(data_ov000_02051548, s32 *, 0x760) = (s32) (M2C_FIELD(data_ov000_02051548, s32 *, 0x760) & ~1);
-        var_r0                                       = OS_SleepThread(0);
+        gBattle->scriptAwake = 0;
+        result               = OS_SleepThread(0);
     }
-    return var_r0;
+    return result;
 }

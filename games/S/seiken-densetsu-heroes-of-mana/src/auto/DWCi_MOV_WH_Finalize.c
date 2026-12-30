@@ -1,24 +1,24 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
+#include "ov123_state.h"
 
-M2C_UNK DWCi_MOV_WH_Reset();                      /* extern */
-s32 DWCi_MOV_WH_StateInEndChildMP();                          /* extern */
-s32 DWCi_MOV_WH_StateInEndChildKeyShare();                          /* extern */
-s32 DWCi_MOV_WH_StateInEndParentMP();                          /* extern */
-s32 DWCi_MOV_WH_StateInEndParentKeyShare();                          /* extern */
-M2C_UNK DWCi_MOV_WH_ChangeSysState(M2C_UNK);               /* extern */
+s32 DWCi_MOV_WH_Reset();
+s32 DWCi_MOV_WH_StateInEndChildMP();
+s32 DWCi_MOV_WH_StateInEndChildKeyShare();
+s32 DWCi_MOV_WH_StateInEndParentMP();
+s32 DWCi_MOV_WH_StateInEndParentKeyShare();
+s32 DWCi_MOV_WH_ChangeSysState(s32);
 extern M2C_UNK data_ov123_020d9d50;
 extern M2C_UNK data_ov123_020d9d74;
 typedef void (*Cb2)(s32, void *);
 typedef void (*Cb3)(s32, void *, s32);
 extern Cb3 data_ov123_020dfbc4;
-extern void *data_ov123_020dfbc8;
 
 void DWCi_MOV_WH_Finalize(void) {
-    s32 temp_r0;
-    u32 temp_r0_2;
+    s32 sysState2;
+    u32 connectMode;
 
-    s32 st = M2C_FIELD(data_ov123_020dfbc8, s32 *, 0x40);
+    s32 st = sWhWork->sysState;
     if (st == 1) {
         if (data_ov123_020dfbc4 == NULL) {
             return;
@@ -29,15 +29,15 @@ void DWCi_MOV_WH_Finalize(void) {
     if (data_ov123_020dfbc4 != NULL) {
         data_ov123_020dfbc4(0x08000000, &data_ov123_020d9d74, st);
     }
-    temp_r0 = M2C_FIELD(data_ov123_020dfbc8, s32 *, 0x40);
-    if ((temp_r0 != 6) && (temp_r0 != 5) && (temp_r0 != 4)) {
+    sysState2 = sWhWork->sysState;
+    if ((sysState2 != 6) && (sysState2 != 5) && (sysState2 != 4)) {
         DWCi_MOV_WH_ChangeSysState(3);
         DWCi_MOV_WH_Reset();
         return;
     }
     DWCi_MOV_WH_ChangeSysState(3);
-    temp_r0_2 = M2C_FIELD(data_ov123_020dfbc8, u32 *, 0x44);
-    switch (temp_r0_2) {
+    connectMode = sWhWork->unk_44;
+    switch (connectMode) {
         case 3:
             if (DWCi_MOV_WH_StateInEndChildKeyShare() != 0) {
                 return;

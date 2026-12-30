@@ -1,17 +1,17 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-extern s32 *(*data_ov123_020e0a80)(M2C_UNK, s32);
+extern s32 *(*sSocAlloc)(s32, s32);
 
-s32 *AllocFunc_SOCL(s32 arg0) {
-    s32 *var_r0;
-    s32 temp_r4;
+s32 *AllocFunc_SOCL(s32 size) {
+    s32 *ptr;
+    s32 totalSize;
 
-    temp_r4 = arg0 + 4;
-    var_r0  = data_ov123_020e0a80(0, temp_r4);
-    if (var_r0 != NULL) {
-        *var_r0 = temp_r4;
-        var_r0  = (void *) ((u8 *) (u8 *) var_r0 + 4);
+    totalSize = size + 4;
+    ptr       = sSocAlloc(0, totalSize);
+    if (ptr != NULL) {
+        *ptr = totalSize;
+        ptr  = (void *) ((u8 *) (u8 *) ptr + 4);
     }
-    return var_r0;
+    return ptr;
 }

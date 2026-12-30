@@ -1,14 +1,14 @@
 #include "m2c.h"
 
-typedef struct Obj9cd8 {
-    u8 pad[0xc];
-    u8 *p;
-} Obj9cd8;
+typedef struct DataStream {
+    u8 unk_00[0xc];
+    u8 *cursor;
+} DataStream;
 
-s32 DataStream_ReadBool(Obj9cd8 *o) {
-    u8 *p = o->p;
-    u8 c  = *p;
+s32 DataStream_ReadBool(DataStream *stream) {
+    u8 *ptr  = stream->cursor;
+    u8 value = *ptr;
 
-    o->p = p + 1;
-    return c != 0;
+    stream->cursor = ptr + 1;
+    return value != 0;
 }

@@ -74,10 +74,10 @@ typedef struct {
     u8 p256[0x4b0 - 0x256];
 } W4c;
 
-extern Msg *data_ov000_0204d470;
-extern GW *data_ov000_0204d468;
-extern S109 *data_ov109_020e54c0;
-extern W4c *data_ov000_0204d46c;
+extern Msg *gMessage;
+extern GW *gBattle;
+extern S109 *gShipScreen;
+extern W4c *gDisplay;
 
 void deleteUseStringSt(s32);
 void ClearBtlBgVramMap(s32);
@@ -92,94 +92,93 @@ void InitMessageScreenForDS(u16 idx) {
     u16 k;
     s32 b;
 
-    if (data_ov000_0204d470->scr[idx].b0) {
+    if (gMessage->scr[idx].b0) {
         goto end;
     }
-    data_ov000_0204d470->h346           = 0;
-    data_ov000_0204d470->scr[idx].b44_7 = 0;
-    data_ov000_0204d470->scr[idx].b0    = 1;
-    data_ov000_0204d470->scr[idx].b11   = 0;
+    gMessage->h346           = 0;
+    gMessage->scr[idx].b44_7 = 0;
+    gMessage->scr[idx].b0    = 1;
+    gMessage->scr[idx].b11   = 0;
     for (i = 0; i < 2; i++) {
-        data_ov000_0204d470->scr[idx].sub[i].r0  = 0;
-        data_ov000_0204d470->scr[idx].sub[i].h68 = 0;
-        data_ov000_0204d470->scr[idx].sub[i].h6a = 10;
-        data_ov000_0204d470->scr[idx].sub[i].h6c = 31;
-        data_ov000_0204d470->scr[idx].sub[i].h6e = 7;
-        for (j = 0;
-             j < (data_ov000_0204d470->b4 ? data_ov000_0204d470->scr[idx].sub[data_ov000_0204d470->scr[idx].b11].h6e
-                                          : data_ov000_0204d470->scr[idx].sub[data_ov000_0204d470->scr[idx].b11].h6e - 1) /
-                         2 +
-                     1;
+        gMessage->scr[idx].sub[i].r0  = 0;
+        gMessage->scr[idx].sub[i].h68 = 0;
+        gMessage->scr[idx].sub[i].h6a = 10;
+        gMessage->scr[idx].sub[i].h6c = 31;
+        gMessage->scr[idx].sub[i].h6e = 7;
+        for (j = 0; j < (gMessage->b4 ? gMessage->scr[idx].sub[gMessage->scr[idx].b11].h6e
+                                      : gMessage->scr[idx].sub[gMessage->scr[idx].b11].h6e - 1) /
+                                2 +
+                            1;
              j++) {
-            data_ov000_0204d470->scr[idx].sub[i].arr[j] = 0;
+            gMessage->scr[idx].sub[i].arr[j] = 0;
         }
     }
     deleteUseStringSt(idx);
     ClearBtlBgVramMap(idx);
-    data_ov000_0204d470->scr[idx].b4_0 = 0;
-    data_ov000_0204d470->b5            = 0;
+    gMessage->scr[idx].b4_0 = 0;
+    gMessage->b5            = 0;
     if (idx == 0) {
-        if (data_ov000_0204d468 == NULL || !data_ov000_0204d468->b12) {
-            *(volatile u16 *) 0x400000a        = (*(volatile u16 *) 0x400000a & 0x43) | 0x700;
-            data_ov000_0204d470->scr[idx].scrn = (u16 *) 0x6003800;
-            data_ov000_0204d470->scr[idx].chr  = (u16 *) 0x6000000;
-            data_ov000_0204d470->scr[idx].pltt = (u8 *) 0x5000000;
-            p                                  = data_ov000_0204d470->scr[idx].chr;
+        if (gBattle == NULL || !gBattle->b12) {
+            *(volatile u16 *) 0x400000a = (*(volatile u16 *) 0x400000a & 0x43) | 0x700;
+            gMessage->scr[idx].scrn     = (u16 *) 0x6003800;
+            gMessage->scr[idx].chr      = (u16 *) 0x6000000;
+            gMessage->scr[idx].pltt     = (u8 *) 0x5000000;
+            p                           = gMessage->scr[idx].chr;
             for (i = 0; i < 16; i++) {
                 *p++ = 0;
             }
-            data_ov000_0204d470->scr[idx].bits[0] |= 1;
-            data_ov000_0204d470->scr[idx].pal3 = 0;
-            data_ov000_0204d470->scr[idx].pal7 = 0;
+            gMessage->scr[idx].bits[0] |= 1;
+            gMessage->scr[idx].pal3 = 0;
+            gMessage->scr[idx].pal7 = 0;
         } else {
-            *(volatile u16 *) 0x400000a        = (*(volatile u16 *) 0x400000a & 0x43) | 0x704;
-            data_ov000_0204d470->scr[idx].scrn = (u16 *) 0x6003800;
-            data_ov000_0204d470->scr[idx].chr  = (u16 *) 0x6004000;
-            data_ov000_0204d470->scr[idx].pltt = (u8 *) 0x5000000;
-            for (k = 0; k < data_ov109_020e54c0->h8; k++) {
-                data_ov000_0204d470->scr[idx].bits[k >> 5] |= 1 << (k & 0x1f);
+            *(volatile u16 *) 0x400000a = (*(volatile u16 *) 0x400000a & 0x43) | 0x704;
+            gMessage->scr[idx].scrn     = (u16 *) 0x6003800;
+            gMessage->scr[idx].chr      = (u16 *) 0x6004000;
+            gMessage->scr[idx].pltt     = (u8 *) 0x5000000;
+            for (k = 0; k < gShipScreen->h8; k++) {
+                gMessage->scr[idx].bits[k >> 5] |= 1 << (k & 0x1f);
             }
-            data_ov000_0204d470->scr[idx].pal3 = data_ov109_020e54c0->ha;
-            data_ov000_0204d470->scr[idx].pal7 = data_ov109_020e54c0->ha;
+            gMessage->scr[idx].pal3 = gShipScreen->ha;
+            gMessage->scr[idx].pal7 = gShipScreen->ha;
         }
         *(volatile u16 *) 0x400000a &= ~3;
         *(volatile u16 *) 0x400000a &= ~0x40;
     } else {
-        *(volatile u16 *) 0x400100a        = (*(volatile u16 *) 0x400100a & 0x43) | 0x700;
-        data_ov000_0204d470->scr[idx].scrn = (u16 *) 0x6203800;
-        data_ov000_0204d470->scr[idx].chr  = (u16 *) 0x6200000;
-        data_ov000_0204d470->scr[idx].pltt = (u8 *) 0x5000400;
+        *(volatile u16 *) 0x400100a = (*(volatile u16 *) 0x400100a & 0x43) | 0x700;
+        gMessage->scr[idx].scrn     = (u16 *) 0x6203800;
+        gMessage->scr[idx].chr      = (u16 *) 0x6200000;
+        gMessage->scr[idx].pltt     = (u8 *) 0x5000400;
         *(volatile u16 *) 0x400100a &= ~3;
         *(volatile u16 *) 0x400000a &= ~0x40;
-        data_ov000_0204d470->scr[idx].pal3 = 1;
-        data_ov000_0204d470->scr[idx].pal7 = 1;
-        p                                  = data_ov000_0204d470->scr[idx].chr;
+        gMessage->scr[idx].pal3 = 1;
+        gMessage->scr[idx].pal7 = 1;
+        p                       = gMessage->scr[idx].chr;
         for (i = 0; i < 16; i++) {
             *p++ = 0;
         }
-        data_ov000_0204d470->scr[idx].bits[0] |= 1;
+        gMessage->scr[idx].bits[0] |= 1;
     }
-    SetWindowPaletteDataToVram(data_ov000_0204d470->scr[idx].pltt + data_ov000_0204d470->scr[idx].pal7 * 32);
-    SetPaletteDataToVram(data_ov000_0204d470->scr[idx].pltt + data_ov000_0204d470->scr[idx].pal3 * 32, 0);
-    if (!data_ov000_0204d470->b2) {
-        MIi_CpuClear16(0, data_ov000_0204d470->scr[idx].scrn, 0x800);
+    SetWindowPaletteDataToVram(gMessage->scr[idx].pltt + gMessage->scr[idx].pal7 * 32);
+    SetPaletteDataToVram(gMessage->scr[idx].pltt + gMessage->scr[idx].pal3 * 32, 0);
+    if (!gMessage->b2) {
+        MIi_CpuClear16(0, gMessage->scr[idx].scrn, 0x800);
     }
     if (idx == 0) {
-        data_ov000_0204d46c[idx].h154 |= 2;
-        *(volatile u32 *) 0x4000000 = (*(volatile u32 *) 0x4000000 & ~0x1f00) | (data_ov000_0204d46c[idx].h154 << 8);
+        gDisplay[idx].h154 |= 2;
+        *(volatile u32 *) 0x4000000 = (*(volatile u32 *) 0x4000000 & ~0x1f00) | (gDisplay[idx].h154 << 8);
     } else {
-        data_ov000_0204d46c[idx].h154 |= 2;
-        *(volatile u32 *) 0x4001000 = (*(volatile u32 *) 0x4001000 & ~0x1f00) | (data_ov000_0204d46c[idx].h154 << 8);
+        gDisplay[idx].h154 |= 2;
+        *(volatile u32 *) 0x4001000 = (*(volatile u32 *) 0x4001000 & ~0x1f00) | (gDisplay[idx].h154 << 8);
         *(volatile u16 *) 0x400104a = (*(volatile u16 *) 0x400104a & ~0x3f) | 0x36;
         *(volatile u16 *) 0x400104a = (*(volatile u16 *) 0x400104a & ~0x3f00) | 0x1a00;
     }
-    if (data_ov000_0204d468 != NULL && idx == 0 && data_ov000_0204d468->f118) {
+    if (gBattle != NULL && idx == 0 && gBattle->f118) {
         for (k = 0; k < 0x41; k++) {
             b = k + 0x17f;
-            data_ov000_0204d470->scr[0].bits[b >> 5] |= 1 << (b & 0x1f);
+            gMessage->scr[0].bits[b >> 5] |= 1 << (b & 0x1f);
         }
     }
 end:
-    data_ov000_0204d470->b2           = 0;
-    data_ov000_0204d470->scr[idx].f13 = 0x3ff;
+    gMessage->b2           = 0;
+    gMessage->scr[idx].f13 = 0x3ff;
 }

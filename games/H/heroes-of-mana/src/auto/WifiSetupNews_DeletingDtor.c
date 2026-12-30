@@ -1,10 +1,11 @@
 #include "m2c.h"
+#include "ov123_class_state.h"
 
-M2C_UNK MSL_OperatorDelete(void *);                      /* extern */
-M2C_UNK MSL_OperatorDeleteArray(s32);                         /* extern */
+s32 MSL_OperatorDelete(void *);
+s32 MSL_OperatorDeleteArray(s32);
 
-void *WifiSetupNews_DeletingDtor(void *arg0) {
-    MSL_OperatorDeleteArray(M2C_FIELD(arg0, s32 *, 0x18));
-    MSL_OperatorDelete(arg0);
-    return arg0;
+void *WifiSetupNews_DeletingDtor(WifiSetupNews *self) {
+    MSL_OperatorDeleteArray(self->unk_18);
+    MSL_OperatorDelete(self);
+    return self;
 }

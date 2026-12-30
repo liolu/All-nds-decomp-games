@@ -1,16 +1,16 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-M2C_UNK DeleteNoAnimeObjOnlyOne();                      /* extern */
-extern void *data_ov000_0204d468;
+s32 DeleteNoAnimeObjOnlyOne();
 
 void DeleteUnitStatusParam(void) {
-    if (M2C_FIELD(data_ov000_0204d468, s32 *, 0x1EC) != 0) {
+    if (gBattle->hpNumber != 0) {
         DeleteNoAnimeObjOnlyOne();
-        M2C_FIELD(data_ov000_0204d468, s32 *, 0x1EC) = 0;
+        gBattle->hpNumber = 0;
     }
-    if (M2C_FIELD(data_ov000_0204d468, s32 *, 0x1F0) != 0) {
+    if (gBattle->unitInfoNumber != 0) {
         DeleteNoAnimeObjOnlyOne();
-        M2C_FIELD(data_ov000_0204d468, s32 *, 0x1F0) = 0;
+        gBattle->unitInfoNumber = 0;
     }
 }

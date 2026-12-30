@@ -1,24 +1,24 @@
 #include "m2c.h"
 
-M2C_UNK TP_WaitBusy(M2C_UNK);                       /* extern */
-M2C_UNK OS_Terminate();                            /* extern */
-s32 TP_GetUserInfo(M2C_UNK *);                       /* extern */
-M2C_UNK TP_SetCalibrateParam(M2C_UNK *);                   /* extern */
-M2C_UNK TP_RequestAutoSamplingStartAsync(M2C_UNK, M2C_UNK, s32, M2C_UNK); /* extern */
-s32 TP_CheckBusy(M2C_UNK);                         /* extern */
-s32 WifiSetupHeap_Alloc(M2C_UNK, M2C_UNK);          /* extern */
-M2C_UNK DWCi_IPTlUpdate();                      /* extern */
-extern s32 data_ov123_020e4714;
+s32 TP_WaitBusy(s32);
+s32 OS_Terminate();
+s32 TP_GetUserInfo(s32 *);
+s32 TP_SetCalibrateParam(s32 *);
+s32 TP_RequestAutoSamplingStartAsync(s32, s32, s32, s32);
+s32 TP_CheckBusy(s32);
+s32 WifiSetupHeap_Alloc(s32, s32);
+s32 DWCi_IPTlUpdate();
+extern s32 sInput;
 
 void DWCi_IPTlInit(void) {
-    u8 sp0[12];
+    u8 calibration[12];
 
-    data_ov123_020e4714 = WifiSetupHeap_Alloc(0x3A, 4);
-    if (TP_GetUserInfo(sp0) == 0) {
+    sInput = WifiSetupHeap_Alloc(0x3A, 4);
+    if (TP_GetUserInfo(calibration) == 0) {
         OS_Terminate();
     }
-    TP_SetCalibrateParam(sp0);
-    TP_RequestAutoSamplingStartAsync(0, 4, data_ov123_020e4714, 5);
+    TP_SetCalibrateParam(calibration);
+    TP_RequestAutoSamplingStartAsync(0, 4, sInput, 5);
     TP_WaitBusy(2);
     if (TP_CheckBusy(2) != 0) {
         OS_Terminate();

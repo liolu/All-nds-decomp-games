@@ -1,22 +1,22 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
 extern void ChangeXYtoAreaMapScreenXY2(s32 *, s32 *);
-extern u8 *data_ov000_02051548;
 
-void changePosByPos(s32 *obj) {
+void changePosByPos(ComIcon *icon) {
     s32 x;
     s32 y;
     s32 v;
-    x = *(s32 *) (data_ov000_02051548 + 0x1b4);
-    y = *(s32 *) (data_ov000_02051548 + 0x1bc);
+    x = gBattle->cameraTargetX;
+    y = gBattle->cameraTargetZ;
     ChangeXYtoAreaMapScreenXY2(&x, &y);
-    obj[0] = x;
-    obj[1] = y;
-    v      = ((((u16) ((*(s32 *) (data_ov000_02051548 + 0x1e0) - 675 << 16) / 1200)) >> 14) + 2 & 3) + 0x3b;
-    if (*(u16 *) ((u8 *) obj + 0x2a) != v) {
-        *(s16 *) ((u8 *) obj + 0x2e) = 0;
-        *(u16 *) ((u8 *) obj + 0x2a) = v;
-        *(u16 *) ((u8 *) obj + 0x38) = 0x8000;
+    icon->x = x;
+    icon->y = y;
+    v       = ((((u16) ((gBattle->cameraYaw - 675 << 16) / 1200)) >> 14) + 2 & 3) + 0x3b;
+    if (icon->animNo != v) {
+        icon->animFrame    = 0;
+        icon->animNo       = v;
+        icon->loadFlags[1] = 0x8000;
     }
 }

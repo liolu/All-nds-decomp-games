@@ -164,7 +164,7 @@ WMErrCode WMi_SendCommand(WMApiid id, u16 paramNum, ...) {
 
     ((vlist) = (char *) (((int) &(paramNum) & ~3) + 4));
     for (i = 0; i < paramNum; i++) {
-        tmpAddr[i + 1] = (*(u32 *) (((vlist) += 4) - 4));
+        tmpAddr[i + 1] = *(u32 *) (((vlist) += 4) - 4);
     }
     ((void) 0);
 

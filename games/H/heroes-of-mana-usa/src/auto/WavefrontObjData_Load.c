@@ -1,65 +1,75 @@
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-void *MSL_ConstructNewArray(s32, M2C_UNK, M2C_UNK, M2C_UNK *, M2C_UNK *); /* extern */
-M2C_UNK MSL_DeleteArray(void *, M2C_UNK, M2C_UNK, M2C_UNK *); /* extern */
-M2C_UNK DataStream_LoadInto(M2C_UNK, void *);       /* extern */
-s32 DataStream_ReadS16(M2C_UNK);                   /* extern */
-M2C_UNK DataStream_Skip(M2C_UNK, M2C_UNK);      /* extern */
-extern M2C_UNK ObjMeshFrame_Construct;
-extern M2C_UNK ObjMeshFrame_Destruct;
+void *MSL_ConstructNewArray(s32, s32, s32, s32 *, s32 *);
+s32 MSL_DeleteArray(void *, s32, s32, s32 *);
+s32 DataStream_LoadInto(s32, void *);
+s32 DataStream_ReadS16(s32);
+s32 DataStream_Skip(s32, s32);
+typedef struct {
+    void *unk_0;
+    s32 unk_4;
+    s32 unk_8;
+    s32 unk_C;
+    s32 unk_10;
+    s32 unk_14;
+} ObjMeshFrame;
 
-void WavefrontObjData_Load(void *arg0, M2C_UNK arg1) {
-    s32 temp_ip;
-    s32 temp_r0;
-    s32 temp_r1;
-    s32 temp_r1_2;
-    s32 var_r0;
-    u32 var_r4;
-    s32 var_r4_2;
-    s32 var_r7;
-    void *temp_r0_2;
-    void *var_r2;
-    void *var_r3;
+extern s32 ObjMeshFrame_Construct;
+extern s32 ObjMeshFrame_Destruct;
 
-    temp_r0 = DataStream_ReadS16(arg1);
-    temp_r1 = M2C_FIELD(arg0, s32 *, 4);
-    if (temp_r1 < temp_r0) {
-        var_r4 = temp_r1 + (temp_r1 >> 1);
-        if ((s32) var_r4 <= temp_r0) {
-            var_r4 = temp_r0;
+void WavefrontObjData_Load(WavefrontObjData *self, s32 stream) {
+    s32 value;
+    s32 newCount;
+    s32 capacity;
+    s32 oldCount;
+    s32 i;
+    u32 newCapacity;
+    s32 j;
+    s32 byteOffset;
+    void *newItems;
+    ObjMeshFrame *src;
+    ObjMeshFrame *dst;
+
+    newCount = DataStream_ReadS16(stream);
+    capacity = self->unk_4;
+    if (capacity < newCount) {
+        newCapacity = capacity + (capacity >> 1);
+        if ((s32) newCapacity <= newCount) {
+            newCapacity = newCount;
         }
-        temp_r0_2 = MSL_ConstructNewArray(var_r4, 0x18, 8, &ObjMeshFrame_Construct, &ObjMeshFrame_Destruct);
-        temp_r1_2 = M2C_FIELD(arg0, s32 *, 8);
-        var_r3    = temp_r0_2;
-        var_r2    = M2C_FIELD(arg0, void **, 0xC);
-        var_r0    = 0;
-        if (temp_r1_2 > 0) {
+        newItems = MSL_ConstructNewArray(newCapacity, 0x18, 8, &ObjMeshFrame_Construct, &ObjMeshFrame_Destruct);
+        oldCount = self->unk_8;
+        dst      = newItems;
+        src      = (ObjMeshFrame *) self->unk_C;
+        i        = 0;
+        if (oldCount > 0) {
             do {
-                var_r0 += 1;
-                M2C_FIELD(var_r3, s32 *, 4)    = (s32) M2C_FIELD(var_r2, s32 *, 4);
-                M2C_FIELD(var_r3, s32 *, 8)    = (s32) M2C_FIELD(var_r2, s32 *, 8);
-                M2C_FIELD(var_r3, s32 *, 0xC)  = (s32) M2C_FIELD(var_r2, s32 *, 0xC);
-                M2C_FIELD(var_r3, s32 *, 0x10) = (s32) M2C_FIELD(var_r2, s32 *, 0x10);
-                temp_ip                        = M2C_FIELD(var_r2, s32 *, 0x14);
-                var_r2 += 0x18;
-                M2C_FIELD(var_r3, s32 *, 0x14) = temp_ip;
-                var_r3 += 0x18;
-            } while (var_r0 < temp_r1_2);
+                i += 1;
+                dst->unk_4  = src->unk_4;
+                dst->unk_8  = src->unk_8;
+                dst->unk_C  = src->unk_C;
+                dst->unk_10 = src->unk_10;
+                value       = src->unk_14;
+                src++;
+                dst->unk_14 = value;
+                dst++;
+            } while (i < oldCount);
         }
-        MSL_DeleteArray(M2C_FIELD(arg0, void **, 0xC), 0x18, 8, &ObjMeshFrame_Destruct);
-        M2C_FIELD(arg0, s32 *, 4)     = var_r4;
-        M2C_FIELD(arg0, void **, 0xC) = temp_r0_2;
+        MSL_DeleteArray((void *) self->unk_C, 0x18, 8, &ObjMeshFrame_Destruct);
+        self->unk_4 = newCapacity;
+        self->unk_C = (s32) newItems;
     }
-    M2C_FIELD(arg0, s32 *, 8) = temp_r0;
-    DataStream_Skip(arg1, 2);
-    var_r4_2 = 0;
-    if ((s32) M2C_FIELD(arg0, s32 *, 8) <= 0) {
+    self->unk_8 = newCount;
+    DataStream_Skip(stream, 2);
+    j = 0;
+    if (self->unk_8 <= 0) {
         return;
     }
-    var_r7 = 0;
+    byteOffset = 0;
     do {
-        DataStream_LoadInto(arg1, M2C_FIELD(arg0, void **, 0xC) + var_r7);
-        var_r4_2 += 1;
-        var_r7 += 0x18;
-    } while (var_r4_2 < (s32) M2C_FIELD(arg0, s32 *, 8));
+        DataStream_LoadInto(stream, (u8 *) self->unk_C + byteOffset);
+        j += 1;
+        byteOffset += 0x18;
+    } while (j < self->unk_8);
 }

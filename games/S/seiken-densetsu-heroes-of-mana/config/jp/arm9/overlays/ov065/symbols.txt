@@ -1,7 +1,7 @@
 Scenario60_SetupBattle kind:function(arm,size=0x1a8) addr:0x020cb260
 Scenario60_SetEnemyAiOrder kind:function(arm,size=0x50) addr:0x020cb408
 Scenario60_Main kind:function(arm,size=0x4d8) addr:0x020cb458
-data_ov065_020cb930 kind:data(any) addr:0x020cb930
+gScenario60PartyXTable kind:data(any) addr:0x020cb930
 data_ov065_020cb93c kind:data(any) addr:0x020cb93c ambiguous
-data_ov065_020cb94c kind:data(any) addr:0x020cb94c
+gScenario60PartyZTable kind:data(any) addr:0x020cb94c
 data_ov065_020cb958 kind:data(any) addr:0x020cb958 ambiguous

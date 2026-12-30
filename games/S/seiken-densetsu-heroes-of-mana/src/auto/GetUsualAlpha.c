@@ -1,14 +1,15 @@
 /* compiler: 1.2/sp2p3 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-s32 GetUsualAlpha(M2C_UNK arg0) {
-    s32 temp_r1;
-    u32 var_r0;
+s32 GetUsualAlpha(Unit *object) {
+    s32 alphaBits;
+    u32 alpha;
 
-    temp_r1 = M2C_FIELD(arg0, s32 *, 4);
-    var_r0  = (u32) (temp_r1 << 0xC) >> 0x1B;
-    if (var_r0 == 0x1F) {
-        var_r0 = (u32) (temp_r1 << 0x11) >> 0x1B;
+    alphaBits = object->bits_4;
+    alpha     = GET_BITS(alphaBits, 15, 5);
+    if (alpha == 0x1F) {
+        alpha = GET_BITS(alphaBits, 10, 5);
     }
-    return var_r0;
+    return alpha;
 }

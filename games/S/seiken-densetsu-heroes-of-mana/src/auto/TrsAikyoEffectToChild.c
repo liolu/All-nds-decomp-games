@@ -1,46 +1,38 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
 typedef struct {
-    u32 a : 5;
-    u32 b : 10;
-    u32 c : 8;
-    u32 d : 8;
-    u32 e : 1;
-    u32 len : 8;
-    u32 rest : 24;
-} Hd;
+    u32 type : 5;
+    u32 unk_0_5 : 10;
+    u32 unk_0_15 : 8;
+    u32 unk_0_23 : 8;
+    u32 unk_0_31 : 1;
+    u32 dataSize : 8;
+    u32 unk_4_8 : 24;
+} AikyoEffectPacket;
 
-typedef struct {
-    u8 p[0x4C4];
-    u8 *base;
-    u8 p2[8];
-    s32 off;
-} G;
-
-extern G *data_ov000_0204d468;
-
-void TrsAikyoEffectToChild(u32 a0, u32 a1, u32 a2, s32 a3, u8 *src) {
-    s32 i    = 0;
-    u8 *base = data_ov000_0204d468->base;
-    s32 off  = data_ov000_0204d468->off;
-    Hd *h    = (Hd *) (base + off);
-    s32 al   = 0;
-    if (a3 != 0) {
-        u8 *d;
-        al = (a3 + 3) & ~3;
-        if (a3 > 0) {
-            d = (u8 *) h + 8;
+void TrsAikyoEffectToChild(u32 p1, u32 p2, u32 p3, s32 size, u8 *data) {
+    s32 i                     = 0;
+    u8 *buffer                = gBattle->trsData;
+    s32 offset                = gBattle->trsOffset;
+    AikyoEffectPacket *packet = (AikyoEffectPacket *) (buffer + offset);
+    s32 aligned               = 0;
+    if (size != 0) {
+        u8 *dst;
+        aligned = (size + 3) & ~3;
+        if (size > 0) {
+            dst = (u8 *) packet + 8;
             do {
-                *d++ = src[i];
+                *dst++ = data[i];
                 i++;
-            } while (i < a3);
+            } while (i < size);
         }
     }
-    h->a                     = 10;
-    h->b                     = a0;
-    h->c                     = a1;
-    h->d                     = a2;
-    h->len                   = a3;
-    data_ov000_0204d468->off = data_ov000_0204d468->off + (al + 8);
+    packet->type     = 10;
+    packet->unk_0_5  = p1;
+    packet->unk_0_15 = p2;
+    packet->unk_0_23 = p3;
+    packet->dataSize = size;
+    gBattle->trsOffset += aligned + 8;
 }

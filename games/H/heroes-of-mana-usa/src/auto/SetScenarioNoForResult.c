@@ -1,11 +1,10 @@
 /* compiler: 1.2/sp2p3 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-extern void *data_0203673c;
+void SetScenarioNoForResult(s32 scenarioNo) {
+    void *result2;
 
-void SetScenarioNoForResult(M2C_UNK arg0) {
-    void *temp_r2;
-
-    temp_r2                         = M2C_FIELD(data_0203673c, void **, 0x30);
-    M2C_FIELD(temp_r2, s32 *, 0x10) = (s32) ((M2C_FIELD(temp_r2, s32 *, 0x10) & ~0x3FC00000) | ((u32) (arg0 << 0x18) >> 2));
+    result2                         = (void *) gGameData->result;
+    M2C_FIELD(result2, s32 *, 0x10) = ((M2C_FIELD(result2, s32 *, 0x10) & ~0x3FC00000) | ((u32) (scenarioNo << 0x18) >> 2));
 }

@@ -1,14 +1,14 @@
 #include "m2c.h"
 
-s32 MSL_OperatorNew(M2C_UNK);                         /* extern */
-M2C_UNK SinFCurvePlayer_Construct(s32, M2C_UNK);          /* extern */
+s32 MSL_OperatorNew(s32);
+s32 SinFCurvePlayer_Construct(s32, s32);
 
-void SinFCurveData_CreatePlayer(M2C_UNK arg0) {
-    s32 temp_r0;
+void SinFCurveData_CreatePlayer(s32 self) {
+    s32 player;
 
-    temp_r0 = MSL_OperatorNew(0x10);
-    if (temp_r0 == 0) {
+    player = MSL_OperatorNew(0x10);
+    if (player == 0) {
         return;
     }
-    SinFCurvePlayer_Construct(temp_r0, arg0);
+    SinFCurvePlayer_Construct(player, self);
 }

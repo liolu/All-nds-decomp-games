@@ -1,64 +1,53 @@
+#include "game_state.h"
 #include "m2c.h"
-typedef struct {
-    u8 pad[0x10];
-    u16 v;
-} Rec;
-typedef struct {
-    Rec *rec;
-    u8 pad[0x110 - 4];
-} Ent;
-typedef struct {
-    u8 pad[0xe8];
-    u8 *q;
-} U;
-extern Ent data_ov003_020acc78[];
-void ReadySetUpWaza(U *);
-s32 GetEnemyInOneUnitSite(U *);
+
+void ReadySetUpWaza(Unit *);
+s32 GetEnemyInOneUnitSite(Unit *);
 s32 GetAooNoFromCharNo(s32);
 s32 _s32_div_f(s32, s32);
-s32 distanceForBattle(s32, U *);
-void changeOcc(s32, U *, s32, s32);
-void UnitLogic_Think46_StrikeWhenPostsDown(U *u) {
-    u8 f;
-    s32 r6;
-    s32 a;
-    f = 0;
-    ReadySetUpWaza(u);
-    r6 = GetEnemyInOneUnitSite(u);
-    if (r6 == -1) {
-        a = GetAooNoFromCharNo(0xf0d);
-        if (a == -1) {
-            f = 1;
-        } else if (data_ov003_020acc78[a].rec->v < 0x32) {
-            f = 1;
+s32 distanceForBattle(s32, Unit *);
+void changeOcc(s32, Unit *, s32, s32);
+void UnitLogic_Think46_StrikeWhenPostsDown(Unit *unit) {
+    u8 downMask;
+    s32 target;
+    s32 post;
+    downMask = 0;
+    ReadySetUpWaza(unit);
+    target = GetEnemyInOneUnitSite(unit);
+    if (target == -1) {
+        post = GetAooNoFromCharNo(0xf0d);
+        if (post == -1) {
+            downMask = 1;
+        } else if (gUnitStatusPtrs[post].status->hp < 0x32) {
+            downMask = 1;
         }
-        a = GetAooNoFromCharNo(0xf0e);
-        if (a == -1) {
-            f |= 2;
-        } else if (data_ov003_020acc78[a].rec->v < 0x32) {
-            f |= 2;
+        post = GetAooNoFromCharNo(0xf0e);
+        if (post == -1) {
+            downMask |= 2;
+        } else if (gUnitStatusPtrs[post].status->hp < 0x32) {
+            downMask |= 2;
         }
-        a = GetAooNoFromCharNo(0xf0f);
-        if (a == -1) {
-            f |= 4;
-        } else if (data_ov003_020acc78[a].rec->v < 0x32) {
-            f |= 4;
+        post = GetAooNoFromCharNo(0xf0f);
+        if (post == -1) {
+            downMask |= 4;
+        } else if (gUnitStatusPtrs[post].status->hp < 0x32) {
+            downMask |= 4;
         }
-        f &= 7;
-        if (_s32_div_f(*(u16 *) (u->q + 0x10) * 100, *(u16 *) (u->q + 0x12)) < 0x32) {
-            f = 7;
+        downMask &= 7;
+        if (_s32_div_f(unit->status->hp * 100, unit->status->maxHp) < 0x32) {
+            downMask = 7;
         }
-        if (f != 7) {
+        if (downMask != 7) {
             return;
         }
-        r6 = GetAooNoFromCharNo(7);
-        if (r6 == -1) {
+        target = GetAooNoFromCharNo(7);
+        if (target == -1) {
             return;
         }
     }
-    if (distanceForBattle(r6, u) == 1) {
-        changeOcc(3, u, r6, 0);
+    if (distanceForBattle(target, unit) == 1) {
+        changeOcc(3, unit, target, 0);
     } else {
-        changeOcc(2, u, r6, 0);
+        changeOcc(2, unit, target, 0);
     }
 }

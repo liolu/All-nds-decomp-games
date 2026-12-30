@@ -1,10 +1,10 @@
 #include "m2c.h"
 
-M2C_UNK gpiSendTransferReply(M2C_UNK, M2C_UNK *, M2C_UNK, M2C_UNK, s32); /* extern */
-s32 gpiValueForKey(M2C_UNK, M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
-s32 sscanf(M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK *); /* extern */
-extern M2C_UNK data_ov123_020db1b0;
-extern M2C_UNK data_ov123_020db1b8;
+s32 gpiSendTransferReply(s32, s32 *, s32, s32, s32);
+s32 gpiValueForKey(s32, s32 *, s32 *, s32);
+s32 sscanf(s32 *, s32 *, s32 *, s32 *, s32 *);
+extern M2C_UNK kGpKeyXfer;
+extern M2C_UNK kXferIdFormat;
 
 typedef struct {
     u8 buf[0x40];
@@ -14,14 +14,14 @@ typedef struct {
     s32 pad;
 } S;
 
-void gpiRejectPeerTransfer(M2C_UNK arg0, M2C_UNK arg1, void *arg2, M2C_UNK arg3) {
-    S s;
+void gpiRejectPeerTransfer(s32 connection, s32 peer, void *unused, s32 message) {
+    S fields;
 
-    if (gpiValueForKey(arg3, &data_ov123_020db1b0, s.buf, 0x40) == 0) {
+    if (gpiValueForKey(message, &kGpKeyXfer, fields.buf, 0x40) == 0) {
         return;
     }
-    if (sscanf(s.buf, &data_ov123_020db1b8, &s.a, &s.b, &s.c) != 3) {
+    if (sscanf(fields.buf, &kXferIdFormat, &fields.a, &fields.b, &fields.c) != 3) {
         return;
     }
-    gpiSendTransferReply(arg0, &s.a, arg1, 2, 0);
+    gpiSendTransferReply(connection, &fields.a, peer, 2, 0);
 }

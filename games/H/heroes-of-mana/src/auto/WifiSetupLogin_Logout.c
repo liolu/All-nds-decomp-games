@@ -1,9 +1,10 @@
 #include "m2c.h"
+#include "ov123_class_state.h"
 
-M2C_UNK WifiSetupServer_ShutdownThunk();                      /* extern */
+s32 WifiSetupServer_ShutdownThunk();
 
-s32 WifiSetupLogin_Logout(void *arg0) {
+s32 WifiSetupLogin_Logout(WifiSetupLogin *self) {
     WifiSetupServer_ShutdownThunk();
-    M2C_FIELD(arg0, s8 *, 0xEB0) = 0;
+    self->unk_EB0 = 0;
     return 1;
 }

@@ -23,46 +23,46 @@ void gpiSetError(void *, s32, void *);
 s32 gpiValueForKey(void *, void *, void *, s32);
 s32 gpiCheckForError(void *, void *, s32);
 Node *DWCi_GsMalloc(s32);
-extern u8 data_ov123_020dada0;
+extern u8 kGpKeyNpr;
 extern u8 data_ov123_020dada8;
-extern u8 data_ov123_020dadd8;
+extern u8 kGpKeyProfileid3;
 extern u8 data_ov123_020dade4;
 
-s32 gpiProcessNewProfile(void *arg0, Arg *arg1, void *arg2) {
-    u8 sp10[16];
-    P p;
-    s32 r6;
-    Node *n;
-    s32 r;
+s32 gpiProcessNewProfile(void *connection, Arg *operation, void *input) {
+    u8 text[16];
+    P callback;
+    s32 profileId;
+    Node *arg;
+    s32 result;
 
-    if (gpiCheckForError(arg0, arg2, 1) != 0) {
+    if (gpiCheckForError(connection, input, 1) != 0) {
         return 4;
     }
-    if (strncmp(arg2, &data_ov123_020dada0, 5) != 0) {
-        gpiSetError(arg0, 1, &data_ov123_020dada8);
-        gpiCallErrorCallback(arg0, 3, 1);
+    if (strncmp(input, &kGpKeyNpr, 5) != 0) {
+        gpiSetError(connection, 1, &data_ov123_020dada8);
+        gpiCallErrorCallback(connection, 3, 1);
         return 3;
     }
-    if (gpiValueForKey(arg2, &data_ov123_020dadd8, sp10, 0x10) == 0) {
-        gpiSetError(arg0, 1, &data_ov123_020dada8);
-        gpiCallErrorCallback(arg0, 3, 1);
+    if (gpiValueForKey(input, &kGpKeyProfileid3, text, 0x10) == 0) {
+        gpiSetError(connection, 1, &data_ov123_020dada8);
+        gpiCallErrorCallback(connection, 3, 1);
         return 3;
     }
-    r6 = atol(sp10);
-    p  = *(P *) &arg1->f0c;
-    if (p.a != 0) {
-        n = DWCi_GsMalloc(8);
-        if (n == NULL) {
-            gpiSetErrorString(arg0, &data_ov123_020dade4);
+    profileId = atol(text);
+    callback  = *(P *) &operation->f0c;
+    if (callback.a != 0) {
+        arg = DWCi_GsMalloc(8);
+        if (arg == NULL) {
+            gpiSetErrorString(connection, &data_ov123_020dade4);
             return 1;
         }
-        n->y = r6;
-        n->x = 0;
-        r    = gpiAddCallback(arg0, p, n, arg1, 0);
-        if (r != 0) {
-            return r;
+        arg->y = profileId;
+        arg->x = 0;
+        result = gpiAddCallback(connection, callback, arg, operation, 0);
+        if (result != 0) {
+            return result;
         }
     }
-    gpiRemoveOperation(arg0, arg1);
+    gpiRemoveOperation(connection, operation);
     return 0;
 }

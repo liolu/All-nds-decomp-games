@@ -1,9 +1,9 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK WifiSetupErrorScreen_HandleButton();                      /* extern */
-M2C_UNK WifiSetupErrorScreen_Update();                      /* extern */
-M2C_UNK WifiSetupErrorScreen_HandleKeys();                      /* extern */
+s32 WifiSetupErrorScreen_HandleButton();
+s32 WifiSetupErrorScreen_Update();
+s32 WifiSetupErrorScreen_HandleKeys();
 
 void WifiSetupErrorScreen_Main(void) {
     WifiSetupErrorScreen_HandleKeys();

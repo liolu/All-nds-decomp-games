@@ -1,78 +1,78 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
+#include "ov123_state.h"
 
-M2C_UNK WifiSetupButtonBar_SelectIfNone(M2C_UNK);               /* extern */
-M2C_UNK WifiSetupListScreen_StartScrollDown();                      /* extern */
-M2C_UNK WifiSetupListScreen_StartScrollUp();                      /* extern */
-M2C_UNK WifiSetupListScreen_MoveCursor(M2C_UNK);               /* extern */
-M2C_UNK WifiSetupListScreen_ShowCursor();                      /* extern */
-M2C_UNK WifiSetupScrollBar_Disable();                      /* extern */
-M2C_UNK WifiSetupSound_Play(M2C_UNK);               /* extern */
-s32 DWCi_TPlCheckRelease(M2C_UNK *);                 /* extern */
-s32 DWCi_TPlCheckTrigger(M2C_UNK *);                 /* extern */
-s32 DWCi_IPTlCheckRelease(M2C_UNK);                   /* extern */
-s32 DWCi_IPTlCheckRepeat(M2C_UNK);                   /* extern */
-s32 DWCi_IPTlCheckTrigger(M2C_UNK);                   /* extern */
-extern M2C_UNK data_ov123_020d7ef4;
-extern M2C_UNK data_ov123_020d8458;
-extern s8 data_ov123_020e462c;
-extern void *data_ov123_020e4634;
+s32 WifiSetupButtonBar_SelectIfNone(s32);
+s32 WifiSetupListScreen_StartScrollDown();
+s32 WifiSetupListScreen_StartScrollUp();
+s32 WifiSetupListScreen_MoveCursor(s32);
+s32 WifiSetupListScreen_ShowCursor();
+s32 WifiSetupScrollBar_Disable();
+s32 WifiSetupSound_Play(s32);
+s32 DWCi_TPlCheckRelease(s32 *);
+s32 DWCi_TPlCheckTrigger(s32 *);
+s32 DWCi_IPTlCheckRelease(s32);
+s32 DWCi_IPTlCheckRepeat(s32);
+s32 DWCi_IPTlCheckTrigger(s32);
+extern M2C_UNK sApListTouchRects;
+extern M2C_UNK kFullScreenRect;
+extern s8 sApListCursor;
 
 void WifiSetupListScreen_HandleInput(void) {
-    M2C_UNK *var_r5_2;
-    s32 var_r5;
-    s32 var_r4_2;
-    M2C_UNK *var_r4;
+    s32 *releaseRect;
+    s32 i;
+    s32 j;
+    s32 *rect;
 
-    if (M2C_FIELD(data_ov123_020e4634, s32 *, 0x38) != 0) {
+    if (sApList->isScrolling != 0) {
         return;
     }
-    if (M2C_FIELD(data_ov123_020e4634, u8 *, 0x57) != 0) {
+    if (sApList->unk_57 != 0) {
         return;
     }
-    if (DWCi_TPlCheckTrigger(&data_ov123_020d8458) != 0) {
-        M2C_FIELD(data_ov123_020e4634, s8 *, 0x50) = -1;
-        var_r4                                     = &data_ov123_020d7ef4;
-        var_r5                                     = 0;
+    if (DWCi_TPlCheckTrigger(&kFullScreenRect) != 0) {
+        sApList->unk_50 = -1;
+        rect            = &sApListTouchRects;
+        i               = 0;
     loop_6:
-        if (DWCi_TPlCheckTrigger(var_r4) != 0) {
-            if (var_r5 < 4) {
-                M2C_FIELD(data_ov123_020e4634, s8 *, 0x50) = (s8) var_r5;
+        if (DWCi_TPlCheckTrigger(rect) != 0) {
+            if (i < 4) {
+                sApList->unk_50 = (s8) i;
                 goto block_11;
             }
             WifiSetupButtonBar_SelectIfNone(1);
-            data_ov123_020e462c = (s8) var_r5;
+            sApListCursor = (s8) i;
             WifiSetupListScreen_ShowCursor();
             return;
         }
-        var_r5 += 1;
-        var_r4 = (void *) ((u8 *) (u8 *) var_r4 + 8);
-        if ((u32) var_r5 >= 5U) {
+        i += 1;
+        rect = (void *) ((u8 *) (u8 *) rect + 8);
+        if ((u32) i >= 5U) {
             goto block_11;
         }
         goto loop_6;
     }
 block_11:
-    if (DWCi_TPlCheckRelease(&data_ov123_020d8458) != 0) {
-        var_r5_2 = &data_ov123_020d7ef4;
-        var_r4_2 = 0;
+    if (DWCi_TPlCheckRelease(&kFullScreenRect) != 0) {
+        releaseRect = &sApListTouchRects;
+        j           = 0;
     loop_13:
-        if (DWCi_TPlCheckRelease(var_r5_2) != 0) {
-            if (M2C_FIELD(data_ov123_020e4634, s8 *, 0x50) == var_r4_2) {
-                if (var_r4_2 >= (s32) M2C_FIELD(data_ov123_020e4634, u8 *, 0x51)) {
+        if (DWCi_TPlCheckRelease(releaseRect) != 0) {
+            if (sApList->unk_50 == j) {
+                if (j >= sApList->apCount) {
                     WifiSetupSound_Play(9);
                     goto block_19;
                 }
                 WifiSetupButtonBar_SelectIfNone(1);
-                data_ov123_020e462c = (s8) var_r4_2;
+                sApListCursor = (s8) j;
                 WifiSetupListScreen_ShowCursor();
                 return;
             }
             goto block_19;
         }
-        var_r4_2 += 1;
-        var_r5_2 = (void *) ((u8 *) (u8 *) var_r5_2 + 8);
-        if (var_r4_2 >= 4) {
+        j += 1;
+        releaseRect = (void *) ((u8 *) (u8 *) releaseRect + 8);
+        if (j >= 4) {
             goto block_19;
         }
         goto loop_13;
@@ -92,7 +92,7 @@ block_19:
         return;
     }
     if (DWCi_IPTlCheckRelease(0x200) != 0) {
-        M2C_FIELD(data_ov123_020e4634, s8 *, 0x59) = 0;
+        sApList->unk_59 = 0;
         return;
     }
     if (DWCi_IPTlCheckRepeat(0x100) != 0) {
@@ -100,7 +100,7 @@ block_19:
         return;
     }
     if (DWCi_IPTlCheckRelease(0x100) != 0) {
-        M2C_FIELD(data_ov123_020e4634, s8 *, 0x59) = 0;
+        sApList->unk_59 = 0;
         return;
     }
     if (DWCi_IPTlCheckRepeat(0x40) != 0) {
@@ -108,7 +108,7 @@ block_19:
         return;
     }
     if (DWCi_IPTlCheckRelease(0x40) != 0) {
-        M2C_FIELD(data_ov123_020e4634, s8 *, 0x59) = 0;
+        sApList->unk_59 = 0;
         return;
     }
     if (DWCi_IPTlCheckRepeat(0x80) != 0) {
@@ -116,6 +116,6 @@ block_19:
         return;
     }
     if (DWCi_IPTlCheckRelease(0x80) != 0) {
-        M2C_FIELD(data_ov123_020e4634, s8 *, 0x59) = 0;
+        sApList->unk_59 = 0;
     }
 }

@@ -1,41 +1,41 @@
 #include "m2c.h"
 
-u32 CalRnd();                          /* extern */
-extern M2C_UNK data_ov096_020d181c;
+u32 CalRnd();
+extern M2C_UNK gScenario91SpotOrderTable;
 
-void Scenario91_PickRandomSpot(s32 *arg0, s32 *arg1) {
-    u8 sp[3];
+void Scenario91_PickRandomSpot(s32 *outX, s32 *outZ) {
+    u8 order[3];
     s32 i;
-    s32 r;
-    s8 t;
-    s8 v;
+    s32 other;
+    s8 tmp;
+    s8 swapped;
 
-    sp[0] = M2C_FIELD(&data_ov096_020d181c, u8 *, 0);
-    sp[1] = M2C_FIELD(&data_ov096_020d181c, u8 *, 1);
-    sp[2] = M2C_FIELD(&data_ov096_020d181c, u8 *, 2);
+    order[0] = M2C_FIELD(&gScenario91SpotOrderTable, u8 *, 0);
+    order[1] = M2C_FIELD(&gScenario91SpotOrderTable, u8 *, 1);
+    order[2] = M2C_FIELD(&gScenario91SpotOrderTable, u8 *, 2);
     for (i = 0; i < 3; i++) {
-        r     = (s32) CalRnd() % 3;
-        t     = (s8) sp[i];
-        v     = *(s8 *) (sp + r);
-        sp[i] = (u8) v;
-        sp[r] = (u8) t;
+        other        = (s32) CalRnd() % 3;
+        tmp          = (s8) order[i];
+        swapped      = *(s8 *) (order + other);
+        order[i]     = (u8) swapped;
+        order[other] = (u8) tmp;
     }
-    switch ((s8) sp[0]) {
+    switch ((s8) order[0]) {
         case 0:
-            *arg0 = 0x20;
-            *arg1 = 9;
+            *outX = 0x20;
+            *outZ = 9;
             break;
         case 1:
-            *arg0 = 0x13;
-            *arg1 = 0x15;
+            *outX = 0x13;
+            *outZ = 0x15;
             break;
         case 2:
-            *arg0 = 0xE;
-            *arg1 = 0x1F;
+            *outX = 0xE;
+            *outZ = 0x1F;
             break;
         default:
-            *arg0 = 0x20;
-            *arg1 = 9;
+            *outX = 0x20;
+            *outZ = 9;
             break;
     }
 }

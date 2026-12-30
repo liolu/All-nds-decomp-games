@@ -9,7 +9,7 @@ typedef struct Ov123Pkt {
     u8 *buf;
 } Ov123Pkt;
 
-extern u8 *data_ov123_020da660;
+extern u8 *wcmWork2;
 void WcmSetPhase(s32);
 void WcmWmReset(void);
 void WcmNotify(s32, u8 *, s32, s32);
@@ -22,13 +22,13 @@ void WcmWmcbStartDCF(Ov123Pkt *p) {
         case 0:
             switch (p->code) {
                 case 0xe:
-                    if (*(s32 *) (data_ov123_020da660 + 0x2260) == 0xc) {
+                    if (*(s32 *) (wcmWork2 + 0x2260) == 0xc) {
                         WcmSetPhase(8);
                         WcmWmReset();
                         return;
                     }
                     WcmSetPhase(9);
-                    WcmNotify(0, data_ov123_020da660 + 0x2140, 0, 0x872);
+                    WcmNotify(0, wcmWork2 + 0x2140, 0, 0x872);
                     return;
                 case 0xf:
                     WCMi_ShelterRssi((*(u16 *) (p->buf + 0xe) >> 8) & 0xff);
@@ -37,13 +37,13 @@ void WcmWmcbStartDCF(Ov123Pkt *p) {
                     return;
                 default:
                     WcmSetPhase(0xb);
-                    WcmNotify(7, data_ov123_020da660 + 0x2140, p->code, 0x881);
+                    WcmNotify(7, wcmWork2 + 0x2140, p->code, 0x881);
                     return;
             }
         case 4:
         default:
             WcmSetPhase(0xb);
-            WcmNotify(7, data_ov123_020da660 + 0x2140, 0, 0x88c);
+            WcmNotify(7, wcmWork2 + 0x2140, 0, 0x88c);
             return;
     }
 }

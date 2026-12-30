@@ -1,42 +1,6 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef struct Info {
-    u32 a : 11;
-    u32 type : 8;
-    u32 b : 13;
-    u8 pad[12];
-    u16 h10;
-    u16 h12;
-    u16 h14;
-    u16 h16;
-} Info;
-typedef struct Unit {
-    u8 pad[0xe8];
-    Info *info;
-    u8 *ec;
-} Unit;
-typedef struct Ent {
-    u8 pad[0xc];
-    u32 lo : 6;
-    u32 hi : 26;
-    u32 x;
-} Ent;
-typedef struct Gl {
-    u8 pad[8];
-    Ent *tbl;
-    u8 pad2[0x1c];
-    void *g28;
-} Gl;
-typedef struct Cnt {
-    u8 pad[0x6c];
-    int c6c;
-    int c70;
-    int c74;
-    int c78;
-} Cnt;
-extern Gl *data_0203673c;
-extern Cnt *data_ov000_02051548;
+#include "game_state.h"
+#include "m2c.h"
+
 extern int SearchGoddessOrHookWithShipFunc;
 extern int _s32_div_f(int, u16);
 extern int GetUnitType(Unit *);
@@ -52,94 +16,94 @@ extern int GetEnemyInSite(Unit *);
 extern void ReadySetUpWaza(Unit *);
 extern int distanceForBattle(int, Unit *);
 extern int GetRnd(void);
-void UnitLogic_Think06_WaitAdvantageThenAttack(Unit *arg0) {
-    int r5;
-    int r4;
-    int f;
-    void *g;
-    r5 = 0;
-    if (_s32_div_f(arg0->info->h10 * 100, arg0->info->h12) < 40 && GetUnitType(arg0) == 5) {
-        r4 = GetUnitOfFunc(arg0, r5, 1, &SearchGoddessOrHookWithShipFunc);
-        if (r4 != -1) {
-            if (distanceForRecover(r4, arg0) == 1) {
-                changeOcc(r5, arg0, r4, r5);
+void UnitLogic_Think06_WaitAdvantageThenAttack(Unit *unit) {
+    int shouldCharge;
+    int targetNo;
+    int isHealer;
+    void *nations;
+    shouldCharge = 0;
+    if (_s32_div_f(unit->status->hp * 100, unit->status->maxHp) < 40 && GetUnitType(unit) == 5) {
+        targetNo = GetUnitOfFunc(unit, shouldCharge, 1, &SearchGoddessOrHookWithShipFunc);
+        if (targetNo != -1) {
+            if (distanceForRecover(targetNo, unit) == 1) {
+                changeOcc(shouldCharge, unit, targetNo, shouldCharge);
                 return;
             }
-            changeOcc(6, arg0, r4, r5);
+            changeOcc(6, unit, targetNo, shouldCharge);
             return;
         }
     }
-    if (arg0->info->type == 7) {
-        f = 0;
-    } else if (data_0203673c->tbl[arg0->info->h16].lo == 0x15) {
-        f = 1;
+    if (unit->status->condition == 7) {
+        isHealer = 0;
+    } else if (gGameData->attackParams[unit->status->specialAttackId_u16].effectType == 0x15) {
+        isHealer = 1;
     } else {
-        f = 0;
+        isHealer = 0;
     }
-    if (f == 1) {
-        r4 = GetFriendOfHalfHP(arg0);
-        if (r4 == -1) {
-            r4 = GetEnemyInOneUnitSite(arg0);
-            SetWazaBySpOrNormal(arg0, 0);
+    if (isHealer == 1) {
+        targetNo = GetFriendOfHalfHP(unit);
+        if (targetNo == -1) {
+            targetNo = GetEnemyInOneUnitSite(unit);
+            SetWazaBySpOrNormal(unit, 0);
         } else {
-            SetWazaBySpOrNormal(arg0, 1);
+            SetWazaBySpOrNormal(unit, 1);
         }
     } else {
-        r4 = GetEnemyInOneUnitSite(arg0);
+        targetNo = GetEnemyInOneUnitSite(unit);
     }
-    if (r4 == -1) {
-        g = data_0203673c->g28;
-        switch (GetUnitType(arg0)) {
+    if (targetNo == -1) {
+        nations = (void *) gGameData->nations;
+        switch (GetUnitType(unit)) {
             case 1:
-                if (GetNowUnitKazuByUnitType((u8 *) g + 0x2d0, 1) >= data_ov000_02051548->c6c) {
-                    r5 = 1;
+                if (GetNowUnitKazuByUnitType((u8 *) nations + 0x2d0, 1) >= gBattle->aiMinSameTypeUnits) {
+                    shouldCharge = 1;
                 }
                 break;
             case 2:
-                if (GetNowUnitKazuByUnitType((u8 *) g + 0x2d0, 2) >= data_ov000_02051548->c6c) {
-                    r5 = 1;
+                if (GetNowUnitKazuByUnitType((u8 *) nations + 0x2d0, 2) >= gBattle->aiMinSameTypeUnits) {
+                    shouldCharge = 1;
                 }
                 break;
             case 3:
-                if (GetNowUnitKazuByUnitType((u8 *) g + 0x2d0, 3) >= data_ov000_02051548->c6c) {
-                    r5 = 1;
+                if (GetNowUnitKazuByUnitType((u8 *) nations + 0x2d0, 3) >= gBattle->aiMinSameTypeUnits) {
+                    shouldCharge = 1;
                 }
                 break;
             case 4:
-                if (GetNowUnitKazuByUnitType((u8 *) g + 0x2d0, 4) >= data_ov000_02051548->c6c) {
-                    r5 = 1;
+                if (GetNowUnitKazuByUnitType((u8 *) nations + 0x2d0, 4) >= gBattle->aiMinSameTypeUnits) {
+                    shouldCharge = 1;
                 }
                 break;
             case 5:
-                if (GetNowUnitKazu((u8 *) g + 0x2d0) < data_ov000_02051548->c70) {
-                    r5 = 0;
+                if (GetNowUnitKazu((u8 *) nations + 0x2d0) < gBattle->aiMinUnitsForType5) {
+                    shouldCharge = 0;
                 } else {
-                    r5 = 1;
+                    shouldCharge = 1;
                 }
                 break;
             case 6:
-                r5 = GetNowUnitKazu((u8 *) g + 0x2d0) < data_ov000_02051548->c74;
+                shouldCharge = GetNowUnitKazu((u8 *) nations + 0x2d0) < gBattle->aiMaxUnitsForType6;
                 break;
         }
-        if (GetNowUnitKazu((u8 *) g + 0x2d0) > data_ov000_02051548->c78) {
-            if (GetUnitType(arg0) != 5) {
-                r5 = 1;
+        if (GetNowUnitKazu((u8 *) nations + 0x2d0) > gBattle->aiMinTotalUnits) {
+            if (GetUnitType(unit) != 5) {
+                shouldCharge = 1;
             }
         }
-        if (r5 <= 0) {
+        if (shouldCharge <= 0) {
             return;
         }
-        r4 = GetEnemyInSite(arg0);
-        if (r4 == -1) {
+        targetNo = GetEnemyInSite(unit);
+        if (targetNo == -1) {
             return;
         }
     }
-    ReadySetUpWaza(arg0);
-    if (distanceForBattle(r4, arg0) == 1) {
-        changeOcc(3, arg0, r4, 0);
+    ReadySetUpWaza(unit);
+    if (distanceForBattle(targetNo, unit) == 1) {
+        changeOcc(3, unit, targetNo, 0);
         return;
     }
-    if (GetRnd() % 100 < arg0->ec[6]) {
-        changeOcc(2, arg0, r4, 0);
+    if (GetRnd() % 100 < unit->param->reactionChance) {
+        changeOcc(2, unit, targetNo, 0);
     }
 }

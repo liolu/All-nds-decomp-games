@@ -22,7 +22,7 @@ void qr2_parse_queryA(Ov123Qr2 *qrec, s8 *query, s32 len, void *sender) {
 
     buffer.len = 0;
     if (qrec == NULL) {
-        qrec = data_ov123_020db5f4;
+        qrec = sCurrentQr2Record;
     }
     if (query[0] == 0x3B) {
         if (qrec->unk_D4 != NULL) {

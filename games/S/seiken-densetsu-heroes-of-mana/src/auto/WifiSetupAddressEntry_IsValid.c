@@ -1,17 +1,12 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
+#include "ov123_state.h"
 
 typedef struct Ver {
     u8 v[4];
 } Ver;
 
-typedef struct Sav {
-    u8 pad[8];
-    u8 ver[12];
-} Sav;
-
-extern Ver data_ov123_020d37f8;
-extern Sav *data_ov123_020dfb1c;
+extern Ver kMaxOctetStr;
 
 void WifiSetup_ParseIpDigits(u8 *src, u8 *dst);
 void WifiSetupApp_GetScreenArgs(s32 *out, s32 a);
@@ -26,12 +21,12 @@ s32 WifiSetupAddressEntry_IsValid(void) {
     s32 off;
     s32 j;
     s32 found;
-    Sav *sav;
+    AddressEntryWork *sav;
 
-    ver = data_ov123_020d37f8;
-    sav = data_ov123_020dfb1c;
+    ver = kMaxOctetStr;
+    sav = sAddressEntry;
     for (i = 0, off = 0; i < 4; i++, off += 3) {
-        row = &sav->ver[off];
+        row = &sav->digits[off];
         if (row[0] == 0x20) {
             continue;
         }
@@ -44,7 +39,7 @@ s32 WifiSetupAddressEntry_IsValid(void) {
             }
         }
     }
-    WifiSetup_ParseIpDigits(sav->ver, bits);
+    WifiSetup_ParseIpDigits(sav->digits, bits);
     WifiSetupApp_GetScreenArgs(&mode, 0);
     if (mode == 1) {
         found = 0;

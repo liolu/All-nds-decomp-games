@@ -1,28 +1,28 @@
 #include "m2c.h"
 
-M2C_UNK OS_SetDPermissionsForProtectionRegion(M2C_UNK, M2C_UNK);
+s32 OS_SetDPermissionsForProtectionRegion(s32, s32);
 
 s32 OS_DisableInterrupts();
 
-M2C_UNK OS_RestoreInterrupts(s32);
+s32 OS_RestoreInterrupts(s32);
 
 s32 CTRDG_IsOptionCartridge();
 
 extern s32 CTRDGi_EnableFlag;
 
-void CTRDG_Enable(s32 arg0) {
-    M2C_UNK var_r1;
-    s32 temp_r4;
+void CTRDG_Enable(s32 enable) {
+    s32 accessMode;
+    s32 irqState;
 
-    temp_r4           = OS_DisableInterrupts();
-    CTRDGi_EnableFlag = arg0;
+    irqState          = OS_DisableInterrupts();
+    CTRDGi_EnableFlag = enable;
     if (CTRDG_IsOptionCartridge() == 0) {
-        if (arg0 != 0) {
-            var_r1 = 0x1000;
+        if (enable != 0) {
+            accessMode = 0x1000;
         } else {
-            var_r1 = 0x5000;
+            accessMode = 0x5000;
         }
-        OS_SetDPermissionsForProtectionRegion(0xF000, var_r1);
+        OS_SetDPermissionsForProtectionRegion(0xF000, accessMode);
     }
-    OS_RestoreInterrupts(temp_r4);
+    OS_RestoreInterrupts(irqState);
 }

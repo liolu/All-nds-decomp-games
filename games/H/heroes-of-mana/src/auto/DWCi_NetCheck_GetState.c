@@ -1,15 +1,15 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
+#include "ov123_state.h"
 
-M2C_UNK OS_LockMutex(void *);                       /* extern */
-M2C_UNK OS_UnlockMutex(void *);                      /* extern */
-extern void *data_ov123_020e1694;
+s32 OS_LockMutex(void *);
+s32 OS_UnlockMutex(void *);
 
 s32 DWCi_NetCheck_GetState(void) {
-    s32 temp_r4;
+    s32 state2;
 
-    OS_LockMutex(data_ov123_020e1694 + 0x11DC);
-    temp_r4 = M2C_FIELD(data_ov123_020e1694, s32 *, 0x1000);
-    OS_UnlockMutex(data_ov123_020e1694 + 0x11DC);
-    return temp_r4;
+    OS_LockMutex(((u8 *) sNetCheckWork) + 0x11DC);
+    state2 = sNetCheckWork->state;
+    OS_UnlockMutex(((u8 *) sNetCheckWork) + 0x11DC);
+    return state2;
 }

@@ -1,9 +1,9 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-M2C_UNK CountingMapObj(u32, M2C_UNK);          /* extern */
-extern void *data_ov000_02051548;
+s32 CountingMapObj(u32, s32);
 
 void CountTrentFind(void) {
-    CountingMapObj((u32) (M2C_FIELD(data_ov000_02051548, s32 *, 0x14) << 0x14) >> 0x1C, 6);
+    CountingMapObj(gBattle->myNation, 6);
 }

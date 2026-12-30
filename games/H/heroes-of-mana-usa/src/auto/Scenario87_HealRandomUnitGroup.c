@@ -6,14 +6,14 @@ void Routine_SetEvPos(s32);
 s32 GetUnitStatus(s32);
 void RecoverHpOrResourceByPer(s32, s32);
 
-void Scenario87_HealRandomUnitGroup(u32 *arg0) {
+void Scenario87_HealRandomUnitGroup(u32 *groupMask) {
     s32 i;
     s32 r = CalRnd();
     if (r % 10 >= 5) {
         Routine_SetEvPosFadeIn();
         Routine_SetEvPos(1);
         for (i = 0; i < 6; i++) {
-            *arg0 |= 1 << i;
+            *groupMask |= 1 << i;
             if (GetUnitStatus(i + 0xF0C) != 0) {
                 RecoverHpOrResourceByPer(i + 0xF0C, 100);
             }
@@ -22,7 +22,7 @@ void Scenario87_HealRandomUnitGroup(u32 *arg0) {
         Routine_SetEvPosFadeIn();
         Routine_SetEvPos(2);
         for (i = 0; i < 6; i++) {
-            *arg0 |= 1 << (i + 6);
+            *groupMask |= 1 << (i + 6);
             if (GetUnitStatus(i + 0xF0C) != 0) {
                 RecoverHpOrResourceByPer(i + 0xF12, 100);
             }

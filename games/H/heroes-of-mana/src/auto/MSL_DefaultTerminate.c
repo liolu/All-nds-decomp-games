@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK abort();
+s32 abort();
 
 void MSL_DefaultTerminate(void) {
     abort();

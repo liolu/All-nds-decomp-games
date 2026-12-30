@@ -1,18 +1,13 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-s32 *OS_AllocFromHeap(M2C_UNK, M2C_UNK, M2C_UNK);      /* extern */
-extern void *data_ov000_02051548;
+TexBlock *OS_AllocFromHeap(s32, s32, s32);
 
 void ObjTexGetInit(void) {
-    s32 *temp_r2;
-    s32 *temp_r2_2;
-
-    M2C_FIELD(data_ov000_02051548, s32 **, 0x270)  = OS_AllocFromHeap(0, -1, 0xC);
-    temp_r2                                        = M2C_FIELD(data_ov000_02051548, s32 **, 0x270);
-    M2C_FIELD(temp_r2, s32 *, 4)                   = (s32) (M2C_FIELD(temp_r2, s32 *, 4) & ~0x40000000);
-    *M2C_FIELD(data_ov000_02051548, s32 **, 0x270) = 0;
-    temp_r2_2                                      = M2C_FIELD(data_ov000_02051548, s32 **, 0x270);
-    M2C_FIELD(temp_r2_2, s32 *, 4)                 = (s32) ((M2C_FIELD(temp_r2_2, s32 *, 4) & 0xC0000000) | 0x40000);
-    M2C_FIELD(M2C_FIELD(data_ov000_02051548, s32 **, 0x270), s32 *, 8) = 0;
+    gBattle->texBlocks       = OS_AllocFromHeap(0, -1, 0xC);
+    gBattle->texBlocks->used = 0;
+    gBattle->texBlocks->addr = 0;
+    gBattle->texBlocks->size = 0x40000;
+    gBattle->texBlocks->next = 0;
 }

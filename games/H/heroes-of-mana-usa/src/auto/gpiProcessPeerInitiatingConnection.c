@@ -20,120 +20,120 @@ extern s32 gpiSendFromBuffer(void **, s32, void *, s32 *, s32, void *);
 extern u8 data_ov123_020dab58[];
 extern u8 data_ov123_020dabbc[];
 extern u8 data_ov123_020dac5c[];
-extern u8 data_ov123_020dacac[];
-extern u8 data_ov123_020dace4[];
-extern u8 data_ov123_020dacec[];
-extern u8 data_ov123_020dacf4[];
-extern u8 data_ov123_020dacfc[];
-extern u8 data_ov123_020dad04[];
-extern u8 data_ov123_020dad14[];
-extern u8 data_ov123_020dad1c[];
+extern u8 kGpPeerTag[];
+extern u8 kGpKeyFinal2[];
+extern u8 kGpKeyAuth[];
+extern u8 kGpKeyPid2[];
+extern u8 kGpKeyNick2[];
+extern u8 kGpKeySig2[];
+extern u8 kGpKeyAnack[];
+extern u8 kGpKeyAack[];
 extern u8 data_ov123_020dad24[];
 extern u8 data_ov123_020dad48[];
 
-s32 gpiProcessPeerInitiatingConnection(void **ctx, u8 *obj) {
-    u8 *r5;
-    u8 *p3;
-    void *p;
-    void *p4;
-    s32 sp8;
-    s32 spC;
-    s32 sp10;
-    void *sp14;
-    s32 st;
-    s32 t;
-    s32 r4;
+s32 gpiProcessPeerInitiatingConnection(void **connection, u8 *peer) {
+    u8 *iconnection;
+    u8 *other;
+    void *terminator;
+    void *data;
+    s32 socketState;
+    s32 bytesRead;
+    s32 connClosed;
+    void *profile;
+    s32 state;
+    s32 result;
+    s32 canFree;
 
-    r5 = (u8 *) ctx[0];
-    st = *(s32 *) obj;
-    switch ((u32) (st - 0x65)) {
+    iconnection = (u8 *) connection[0];
+    state       = *(s32 *) peer;
+    switch ((u32) (state - 0x65)) {
         case 0:
             break;
         case 1:
-            t = gpiPeerStartConnect(ctx, obj);
-            if (t != 0) {
-                return t;
+            result = gpiPeerStartConnect(connection, peer);
+            if (result != 0) {
+                return result;
             }
             break;
         case 2:
-            t = gpiCheckSocketConnect(ctx, *(s32 *) (obj + 8), &sp8);
-            if (t != 0) {
-                return t;
+            result = gpiCheckSocketConnect(connection, *(s32 *) (peer + 8), &socketState);
+            if (result != 0) {
+                return result;
             }
-            if (sp8 == 4) {
-                gpiSetErrorString(ctx, data_ov123_020dabbc);
+            if (socketState == 4) {
+                gpiSetErrorString(connection, data_ov123_020dabbc);
                 return 3;
             }
-            if (sp8 != 3) {
+            if (socketState != 3) {
                 break;
             }
-            r4 = 1;
-            if (gpiGetProfile(ctx, *(s32 *) (obj + 0xc), &sp14) == 0) {
-                gpiSetErrorString(ctx, data_ov123_020dabbc);
+            canFree = 1;
+            if (gpiGetProfile(connection, *(s32 *) (peer + 0xc), &profile) == 0) {
+                gpiSetErrorString(connection, data_ov123_020dabbc);
                 return 3;
             }
-            gpiAppendStringToBuffer(ctx, obj + 0x28, data_ov123_020dacec);
-            gpiAppendStringToBuffer(ctx, obj + 0x28, data_ov123_020dacf4);
-            gpiAppendIntToBuffer(ctx, obj + 0x28, *(s32 *) (r5 + 0x1a0));
-            gpiAppendStringToBuffer(ctx, obj + 0x28, data_ov123_020dacfc);
-            gpiAppendStringToBuffer(ctx, obj + 0x28, r5 + 0x110);
-            gpiAppendStringToBuffer(ctx, obj + 0x28, data_ov123_020dad04);
-            gpiAppendStringToBuffer(ctx, obj + 0x28, *(void **) ((u8 *) sp14 + 0x18));
-            gpiAppendStringToBuffer(ctx, obj + 0x28, data_ov123_020dace4);
-            p3 = *(u8 **) (r5 + 0x434);
-            if (p3 != 0) {
+            gpiAppendStringToBuffer(connection, peer + 0x28, kGpKeyAuth);
+            gpiAppendStringToBuffer(connection, peer + 0x28, kGpKeyPid2);
+            gpiAppendIntToBuffer(connection, peer + 0x28, *(s32 *) (iconnection + 0x1a0));
+            gpiAppendStringToBuffer(connection, peer + 0x28, kGpKeyNick2);
+            gpiAppendStringToBuffer(connection, peer + 0x28, iconnection + 0x110);
+            gpiAppendStringToBuffer(connection, peer + 0x28, kGpKeySig2);
+            gpiAppendStringToBuffer(connection, peer + 0x28, *(void **) ((u8 *) profile + 0x18));
+            gpiAppendStringToBuffer(connection, peer + 0x28, kGpKeyFinal2);
+            other = *(u8 **) (iconnection + 0x434);
+            if (other != 0) {
                 do {
-                    if (*(s32 *) (p3 + 0xc) == *(s32 *) (obj + 0xc) && p3 != obj && *(s32 *) p3 <= 0x67) {
-                        r4 = 0;
+                    if (*(s32 *) (other + 0xc) == *(s32 *) (peer + 0xc) && other != peer && *(s32 *) other <= 0x67) {
+                        canFree = 0;
                     }
-                    p3 = *(u8 **) (p3 + 0x3c);
-                } while (p3 != 0);
+                    other = *(u8 **) (other + 0x3c);
+                } while (other != 0);
             }
-            if (r4 != 0) {
-                DWCi_GsFree(*(void **) ((u8 *) sp14 + 0x18));
-                *(void **) ((u8 *) sp14 + 0x18) = 0;
-                if (gpiCanFreeProfile(sp14) != 0) {
-                    gpiRemoveProfile(ctx, sp14);
+            if (canFree != 0) {
+                DWCi_GsFree(*(void **) ((u8 *) profile + 0x18));
+                *(void **) ((u8 *) profile + 0x18) = 0;
+                if (gpiCanFreeProfile(profile) != 0) {
+                    gpiRemoveProfile(connection, profile);
                 }
             }
-            *(s32 *) obj = 0x68;
+            *(s32 *) peer = 0x68;
             break;
         case 3:
-            t = gpiRecvToBuffer(ctx, *(s32 *) (obj + 8), obj + 0x18, &spC, &sp10, data_ov123_020dacac);
-            if (t != 0) {
-                return t;
+            result = gpiRecvToBuffer(connection, *(s32 *) (peer + 8), peer + 0x18, &bytesRead, &connClosed, kGpPeerTag);
+            if (result != 0) {
+                return result;
             }
-            p = strstr(*(void **) (obj + 0x18), data_ov123_020dace4);
-            if (p == 0) {
+            terminator = strstr(*(void **) (peer + 0x18), kGpKeyFinal2);
+            if (terminator == 0) {
                 break;
             }
-            *(u8 *) p = 0;
-            p4        = *(void **) (obj + 0x18);
-            if (strncmp(p4, data_ov123_020dad14, 7) == 0) {
-                *(s32 *) (obj + 0x14) = *(s32 *) (obj + 0x14) + 1;
-                if (*(s32 *) (obj + 0x14) > 1) {
-                    gpiSetErrorString(ctx, data_ov123_020dad24);
+            *(u8 *) terminator = 0;
+            data               = *(void **) (peer + 0x18);
+            if (strncmp(data, kGpKeyAnack, 7) == 0) {
+                *(s32 *) (peer + 0x14) += 1;
+                if (*(s32 *) (peer + 0x14) > 1) {
+                    gpiSetErrorString(connection, data_ov123_020dad24);
                     return 3;
                 }
-                t = gpiPeerGetSig(ctx, obj);
-                if (t != 0) {
-                    return t;
+                result = gpiPeerGetSig(connection, peer);
+                if (result != 0) {
+                    return result;
                 }
-            } else if (strncmp(p4, data_ov123_020dad1c, 6) != 0) {
-                gpiSetErrorString(ctx, data_ov123_020dad48);
+            } else if (strncmp(data, kGpKeyAack, 6) != 0) {
+                gpiSetErrorString(connection, data_ov123_020dad48);
                 return 3;
             }
-            *(s32 *) obj          = 0x69;
-            *(s32 *) (obj + 0x20) = 0;
+            *(s32 *) peer          = 0x69;
+            *(s32 *) (peer + 0x20) = 0;
             break;
         default:
             __msl_assertion_failed(data_ov123_020dac5c, data_ov123_020dab58, 0, 0x9f);
             break;
     }
-    if (*(s32 *) (obj + 0x30) > 0) {
-        t = gpiSendFromBuffer(ctx, *(s32 *) (obj + 8), obj + 0x28, &sp10, 1, data_ov123_020dacac);
-        if (sp10 != 0 || t != 0) {
-            *(s32 *) obj = 0x6a;
+    if (*(s32 *) (peer + 0x30) > 0) {
+        result = gpiSendFromBuffer(connection, *(s32 *) (peer + 8), peer + 0x28, &connClosed, 1, kGpPeerTag);
+        if (connClosed != 0 || result != 0) {
+            *(s32 *) peer = 0x6a;
         }
     }
     return 0;

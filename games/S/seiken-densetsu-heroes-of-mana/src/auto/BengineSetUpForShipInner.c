@@ -1,27 +1,8 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
+#include "hwregs.h"
 #include "m2c.h"
-typedef struct H {
-    u32 pad : 13;
-    u32 idx : 4;
-    u32 pad1 : 15;
-    u8 pad2[0x352];
-    u8 f356_0 : 1;
-    u8 pad3 : 7;
-    u8 pad4;
-    void *f358;
-} H;
-typedef struct P {
-    u32 pad : 23;
-    u32 bit : 1;
-    u32 pad1 : 8;
-    u8 pad2[0x2cc];
-} P;
-typedef struct T {
-    u8 pad[0x28];
-    P *f28;
-} T;
-extern H *data_ov109_020e54c0;
-extern T *data_02038538;
+#include "ov109_state.h"
 extern void GX_SetBankForSubBG(s32);
 extern void GX_SetBankForSubOBJ(s32);
 extern void GXS_SetGraphicsMode(s32);
@@ -35,64 +16,64 @@ extern void OS_FreeToHeap(s32, s32, void *);
 extern void MIi_CpuCopy16(void *, void *, s32);
 
 void BengineSetUpForShipInner(void) {
-    s32 spc;
-    s32 sp8;
-    s32 sp4;
-    s32 sp0;
-    void *r4;
+    s32 paletteSize;
+    s32 charSize;
+    s32 frameMapSize;
+    s32 boardMapSize;
+    void *data;
     GX_SetBankForSubBG(0);
     GX_SetBankForSubOBJ(0);
     GX_SetBankForSubBG(4);
     GX_SetBankForSubOBJ(8);
-    *(volatile s32 *) 0x04001000 = (*(volatile s32 *) 0x04001000 & 0xFFCFFFEF) | 0x200010;
+    *(volatile s32 *) REG_DB_DISPCNT_ADDR = (*(volatile s32 *) REG_DB_DISPCNT_ADDR & 0xFFCFFFEF) | 0x200010;
     GXS_SetGraphicsMode(0);
-    *(volatile u16 *) 0x04001050 = 0;
-    *(volatile s32 *) 0x04001010 = 0;
-    *(volatile s32 *) 0x04001014 = 0;
-    if (data_02038538->f28[data_ov109_020e54c0->idx].bit) {
-        r4 = ReadShipsFile(0, 7, &spc);
+    *(volatile u16 *) REG_DB_BLDCNT_ADDR = 0;
+    *(volatile s32 *) REG_DB_BG0OFS_ADDR = 0;
+    *(volatile s32 *) REG_DB_BG1OFS_ADDR = 0;
+    if (gGameData->nations[gShipScreen->nation].useAltShip) {
+        data = ReadShipsFile(0, 7, &paletteSize);
     } else {
-        r4 = ReadShipsFile(0, 3, &spc);
+        data = ReadShipsFile(0, 3, &paletteSize);
     }
     DC_FlushAll();
-    GXS_LoadBGPltt(r4, 0, spc);
-    if (r4 != 0) {
-        OS_FreeToHeap(0, -1, r4);
+    GXS_LoadBGPltt(data, 0, paletteSize);
+    if (data != 0) {
+        OS_FreeToHeap(0, -1, data);
     }
-    *(volatile u16 *) 0x04001008 = (*(volatile u16 *) 0x04001008 & 0x43) | 4;
-    *(volatile u16 *) 0x04001008 = *(volatile u16 *) 0x04001008 & ~3;
-    if (data_02038538->f28[data_ov109_020e54c0->idx].bit) {
-        r4 = ReadShipsCompFile(1, 3, &sp8);
+    *(volatile u16 *) REG_DB_BG0CNT_ADDR = (*(volatile u16 *) REG_DB_BG0CNT_ADDR & 0x43) | 4;
+    *(volatile u16 *) REG_DB_BG0CNT_ADDR &= ~3;
+    if (gGameData->nations[gShipScreen->nation].useAltShip) {
+        data = ReadShipsCompFile(1, 3, &charSize);
     } else {
-        r4 = ReadShipsCompFile(1, 2, &sp8);
+        data = ReadShipsCompFile(1, 2, &charSize);
     }
     DC_FlushAll();
-    GXS_LoadBG0Char(r4, 0, sp8);
-    if (r4 != 0) {
-        OS_FreeToHeap(0, -1, r4);
+    GXS_LoadBG0Char(data, 0, charSize);
+    if (data != 0) {
+        OS_FreeToHeap(0, -1, data);
     }
-    if (data_02038538->f28[data_ov109_020e54c0->idx].bit) {
-        r4 = ReadShipsCompFile(2, 0xb, &sp4);
+    if (gGameData->nations[gShipScreen->nation].useAltShip) {
+        data = ReadShipsCompFile(2, 0xb, &frameMapSize);
     } else {
-        r4 = ReadShipsCompFile(2, 8, &sp4);
+        data = ReadShipsCompFile(2, 8, &frameMapSize);
     }
-    data_ov109_020e54c0->f356_0 = 1;
-    MIi_CpuCopy16(r4, data_ov109_020e54c0->f358, 0x800);
-    if (r4 != 0) {
-        OS_FreeToHeap(0, -1, r4);
+    gShipScreen->mapDirtyB = 1;
+    MIi_CpuCopy16(data, gShipScreen->mapBufferB, 0x800);
+    if (data != 0) {
+        OS_FreeToHeap(0, -1, data);
     }
-    *(volatile u16 *) 0x0400100E = (*(volatile u16 *) 0x0400100E & 0x43) | 0x204;
-    *(volatile u16 *) 0x0400100E = (*(volatile u16 *) 0x0400100E & ~3) | 3;
-    if (data_02038538->f28[data_ov109_020e54c0->idx].bit) {
-        r4 = ReadShipsCompFile(2, 0xa, &sp0);
+    *(volatile u16 *) REG_DB_BG3CNT_ADDR = (*(volatile u16 *) REG_DB_BG3CNT_ADDR & 0x43) | 0x204;
+    *(volatile u16 *) REG_DB_BG3CNT_ADDR = (*(volatile u16 *) REG_DB_BG3CNT_ADDR & ~3) | 3;
+    if (gGameData->nations[gShipScreen->nation].useAltShip) {
+        data = ReadShipsCompFile(2, 0xa, &boardMapSize);
     } else {
-        r4 = ReadShipsCompFile(2, 7, &sp0);
+        data = ReadShipsCompFile(2, 7, &boardMapSize);
     }
     DC_FlushAll();
-    GXS_LoadBG3Scr(r4, 0, sp0);
-    if (r4 != 0) {
-        OS_FreeToHeap(0, -1, r4);
+    GXS_LoadBG3Scr(data, 0, boardMapSize);
+    if (data != 0) {
+        OS_FreeToHeap(0, -1, data);
     }
-    *(volatile s32 *) 0x04001000 = (*(volatile s32 *) 0x04001000 & ~0x1F00) | 0x1900;
-    *(volatile u16 *) 0x04001050 = 0;
+    *(volatile s32 *) REG_DB_DISPCNT_ADDR = (*(volatile s32 *) REG_DB_DISPCNT_ADDR & ~0x1F00) | 0x1900;
+    *(volatile u16 *) REG_DB_BLDCNT_ADDR  = 0;
 }

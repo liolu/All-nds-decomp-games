@@ -1,26 +1,25 @@
 #include "m2c.h"
+#include "ov120_state.h"
 
-s32 FreeBattle_IsRecordUsed(s16);                       /* extern */
-M2C_UNK FreeBattle_DrawEmptySubScreen();                      /* extern */
-M2C_UNK FreeBattle_DrawMapListScreen();                      /* extern */
-M2C_UNK FreeBattle_DrawRecordListScreen();                      /* extern */
-M2C_UNK FreeBattle_DrawRecordDetailScreen();                      /* extern */
-M2C_UNK FreeBattle_DrawModeChoiceScreen();                      /* extern */
-M2C_UNK FreeBattle_DrawConfirmScreen();                      /* extern */
-extern M2C_UNK data_ov120_020f4210;
-extern s16 data_ov120_020f42d4;
-extern M2C_UNK data_ov120_020f46dc;
+s32 FreeBattle_IsRecordUsed(s16);
+s32 FreeBattle_DrawEmptySubScreen();
+s32 FreeBattle_DrawMapListScreen();
+s32 FreeBattle_DrawRecordListScreen();
+s32 FreeBattle_DrawRecordDetailScreen();
+s32 FreeBattle_DrawModeChoiceScreen();
+s32 FreeBattle_DrawConfirmScreen();
+extern s16 sFreeBattleDetail;
 
 void FreeBattle_DrawSubScreenByMode(void) {
-    u16 temp_r0;
+    u16 mode;
 
-    temp_r0 = (u16) M2C_FIELD(&data_ov120_020f46dc, s32 *, 0xA10);
-    switch ((u32) temp_r0) {                        /* irregular */
+    mode = (u16) sFreeBattleWork.modeWord;
+    switch ((u32) mode) {                        /* irregular */
         case 0x1:
             FreeBattle_DrawEmptySubScreen();
             return;
         case 0x2:
-            if (FreeBattle_IsRecordUsed(data_ov120_020f42d4) != 0) {
+            if (FreeBattle_IsRecordUsed(sFreeBattleDetail) != 0) {
                 FreeBattle_DrawRecordDetailScreen();
                 return;
             }
@@ -30,7 +29,7 @@ void FreeBattle_DrawSubScreenByMode(void) {
             FreeBattle_DrawRecordDetailScreen();
             return;
         case 0x4:
-            if (FreeBattle_IsRecordUsed(M2C_FIELD(&data_ov120_020f4210, s16 *, 0x16)) != 0) {
+            if (FreeBattle_IsRecordUsed(sFreeBattleRecordScrollbar.selectedRecord) != 0) {
                 FreeBattle_DrawRecordListScreen();
                 return;
             }

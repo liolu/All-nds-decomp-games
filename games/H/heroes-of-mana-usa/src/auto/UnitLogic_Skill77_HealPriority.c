@@ -1,26 +1,26 @@
 #include "m2c.h"
 
-s32 GetAooNoFromCharNo(M2C_UNK);                   /* extern */
-s32 distanceForBattle(s32, M2C_UNK);              /* extern */
-M2C_UNK SetWazaBySpOrNormal(M2C_UNK, M2C_UNK);      /* extern */
-s32 GetFriendOfHalfHP(M2C_UNK);                   /* extern */
+s32 GetAooNoFromCharNo(s32);
+s32 distanceForBattle(s32, s32);
+s32 SetWazaBySpOrNormal(s32, s32);
+s32 GetFriendOfHalfHP(s32);
 
-s32 UnitLogic_Skill77_HealPriority(M2C_UNK arg0) {
-    s32 temp_r0;
-    s32 temp_r0_2;
-    s32 temp_r0_3;
+s32 UnitLogic_Skill77_HealPriority(s32 unit) {
+    s32 charNo;
+    s32 charNo2;
+    s32 allyNo;
 
-    SetWazaBySpOrNormal(arg0, 1);
-    temp_r0 = GetAooNoFromCharNo(0x2C);
-    if ((temp_r0 != -1) && (distanceForBattle(temp_r0, arg0) == 1)) {
+    SetWazaBySpOrNormal(unit, 1);
+    charNo = GetAooNoFromCharNo(0x2C);
+    if ((charNo != -1) && (distanceForBattle(charNo, unit) == 1)) {
         return 1;
     }
-    temp_r0_2 = GetAooNoFromCharNo(0x16);
-    if ((temp_r0_2 != -1) && (distanceForBattle(temp_r0_2, arg0) == 1)) {
+    charNo2 = GetAooNoFromCharNo(0x16);
+    if ((charNo2 != -1) && (distanceForBattle(charNo2, unit) == 1)) {
         return 1;
     }
-    temp_r0_3 = GetFriendOfHalfHP(arg0);
-    if ((temp_r0_3 != -1) && (distanceForBattle(temp_r0_3, arg0) == 1)) {
+    allyNo = GetFriendOfHalfHP(unit);
+    if ((allyNo != -1) && (distanceForBattle(allyNo, unit) == 1)) {
         return 1;
     }
     return 0;

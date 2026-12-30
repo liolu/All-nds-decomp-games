@@ -1,13 +1,13 @@
 #include "m2c.h"
+#include "ov123_state.h"
 
-M2C_UNK WifiSetupKeypad_SetKeyHighlight(s8, M2C_UNK);           /* extern */
-extern void *data_ov123_020dfa80;
+s32 WifiSetupKeypad_SetKeyHighlight(s8, s32);
 
-void WifiSetupKeypad_SetHoveredKey(s8 arg0) {
-    if (arg0 == M2C_FIELD(data_ov123_020dfa80, s8 *, 0x62)) {
+void WifiSetupKeypad_SetHoveredKey(s8 key) {
+    if (key == sKeypad->hoveredKey) {
         return;
     }
-    WifiSetupKeypad_SetKeyHighlight(arg0, 1);
-    WifiSetupKeypad_SetKeyHighlight(M2C_FIELD(data_ov123_020dfa80, s8 *, 0x62), 0);
-    M2C_FIELD(data_ov123_020dfa80, s8 *, 0x62) = arg0;
+    WifiSetupKeypad_SetKeyHighlight(key, 1);
+    WifiSetupKeypad_SetKeyHighlight(sKeypad->hoveredKey, 0);
+    sKeypad->hoveredKey = key;
 }

@@ -1,28 +1,8 @@
+#include "game_state.h"
 #include "m2c.h"
+#include "ov122_state.h"
 
-typedef struct {
-    u8 pad[0x1098];
-    u32 f;
-} Q;
-
-typedef struct {
-    u8 pad[0x2c];
-    Q *q;
-} P;
-
-typedef struct {
-    u8 pad[0xe30];
-    s32 a, b, c;
-} R;
-
-typedef struct {
-    u8 pad[0xc];
-    s32 flag;
-} B;
-
-extern P *data_02038538;
-extern R data_ov122_02061504;
-extern B data_ov122_020623b0;
+extern WifiWork sWifiWork;
 s32 Wifi_UpdateMenuInput(void);
 void Wifi_ChangeScreenWithFade(u32, u32);
 void Wifi_HandleNetworkError(s32);
@@ -32,15 +12,15 @@ s32 Wifi_StepFirstTimeNotice(void) {
     s32 r5;
     s32 r4;
 
-    if (!(data_02038538->q->f & 0x80000000)) {
-        data_ov122_020623b0.flag = 1;
-        data_ov122_02061504.a    = 5;
-        data_ov122_02061504.b    = 0x190;
-        data_ov122_02061504.c    = 0x3a;
+    if (!(gGameData->save->unk_1098 & 0x80000000)) {
+        sWifiSession.flag         = 1;
+        sWifiWork.messageBoxType  = 5;
+        sWifiWork.mode            = 0x190;
+        sWifiWork.noticeMessageId = 0x3a;
         Wifi_ChangeScreenWithFade(0x40000000, 0x80000000);
-        data_02038538->q->f = 0x80000000;
-        r5                  = 1;
-        r4                  = 0;
+        gGameData->save->unk_1098 = 0x80000000;
+        r5                        = 1;
+        r4                        = 0;
         do {
             if (WifiSetupSystem_ProcessNetwork() == 0) {
                 Wifi_HandleNetworkError(3);

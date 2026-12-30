@@ -25,46 +25,46 @@ typedef struct {
     u8 pad[0xAF4];
     s32 v;
 } T;
-extern S *data_ov000_0204d470;
-extern T *data_ov000_0204d46c;
+extern S *gMessage;
+extern T *gDisplay;
 
 void winBGscrolControl(void) {
     s8 a;
     s32 m;
     s8 r;
-    a = data_ov000_0204d470->s454;
+    a = gMessage->s454;
     if (a != 0) {
-        if (data_ov000_0204d470->f338.b6 == 0) {
-            m = data_ov000_0204d46c->v * 6;
+        if (gMessage->f338.b6 == 0) {
+            m = gDisplay->v * 6;
             if (a > m) {
-                data_ov000_0204d470->s454 = a - m;
-                data_ov000_0204d470->s455 = data_ov000_0204d46c->v * 6;
+                gMessage->s454 = a - m;
+                gMessage->s455 = gDisplay->v * 6;
             } else {
-                data_ov000_0204d470->s455 = a;
-                data_ov000_0204d470->s454 = 0;
+                gMessage->s455 = a;
+                gMessage->s454 = 0;
             }
         } else {
-            s32 t = data_ov000_0204d46c->v;
+            s32 t = gDisplay->v;
             if (t * 6 + a < 0x40) {
-                data_ov000_0204d470->s454 = a + t * 8;
-                data_ov000_0204d470->s455 = (0 - data_ov000_0204d46c->v) * 8;
+                gMessage->s454 = a + t * 8;
+                gMessage->s455 = (0 - gDisplay->v) * 8;
             } else {
-                data_ov000_0204d470->s455 = 0 - (data_ov000_0204d470->s456 + 0x40);
-                data_ov000_0204d470->s454 = 0;
+                gMessage->s455 = 0 - (gMessage->s456 + 0x40);
+                gMessage->s454 = 0;
             }
         }
-        data_ov000_0204d470->s456 = data_ov000_0204d470->s456 + data_ov000_0204d470->s455;
-        r                         = data_ov000_0204d470->s456;
+        gMessage->s456 = gMessage->s456 + gMessage->s455;
+        r              = gMessage->s456;
         if (r < -0x40) {
             r = -0x40;
         }
-        if (data_ov000_0204d470->f0.b0 != 0) {
+        if (gMessage->f0.b0 != 0) {
             *(s32 *) 0x04000014 = r & 0x1FF;
         }
-        if (data_ov000_0204d470->fD0.b0 != 0) {
+        if (gMessage->fD0.b0 != 0) {
             *(s32 *) 0x04001014 = r & 0x1FF;
         }
     } else {
-        data_ov000_0204d470->s455 = 0;
+        gMessage->s455 = 0;
     }
 }

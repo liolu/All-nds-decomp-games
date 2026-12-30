@@ -1,15 +1,15 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-s32 GetConditionShisetu(s32);                       /* extern */
+s32 GetConditionShisetu(s32);
 
-s32 checkMakeEndShisetu(s32 arg0) {
-    M2C_UNK var_r0;
+s32 checkMakeEndShisetu(s32 shisetuNo) {
+    s32 isDone;
 
-    if (GetConditionShisetu(arg0) == 2) {
-        var_r0 = 1;
+    if (GetConditionShisetu(shisetuNo) == 2) {
+        isDone = 1;
     } else {
-        var_r0 = 0;
+        isDone = 0;
     }
-    return var_r0;
+    return isDone;
 }

@@ -11,7 +11,7 @@ typedef struct Flags {
 extern struct {
     u8 pad[0xac];
     Flags flags;
-} *data_0203678c;
+} *gSoundWork;
 
 void Sound_PlayBgm(s32 arg) {
     u32 a;
@@ -19,16 +19,16 @@ void Sound_PlayBgm(s32 arg) {
     if (arg == -1) {
         return;
     }
-    a = data_0203678c->flags.a;
+    a = gSoundWork->flags.a;
     if (a != 0) {
         return;
     }
-    if (data_0203678c == NULL) {
+    if (gSoundWork == NULL) {
         return;
     }
-    b = data_0203678c->flags.b;
+    b = gSoundWork->flags.b;
     if (b != 0) {
-        NNS_SndArcPlayerStartSeq(data_0203678c, arg, b, a);
+        NNS_SndArcPlayerStartSeq(gSoundWork, arg, b, a);
     }
-    Sound_SetBgmVolume(data_0203678c->flags.low, 1);
+    Sound_SetBgmVolume(gSoundWork->flags.low, 1);
 }

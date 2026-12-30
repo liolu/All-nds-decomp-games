@@ -3,28 +3,29 @@
 
 void VX_Free(void *);
 
-void Movie_FreeFrameBuffers(u32 n, void **a, void **b, void *c, void *d, void *e) {
+void Movie_FreeFrameBuffers(u32 bufferCount, void **lumaBuffers, void **chromaBuffers, void *context4, void *context8,
+                            void *context16) {
     u32 i;
 
-    if (a != 0 && b != 0) {
-        for (i = 0; i < n; i++) {
-            if (a[i] != 0) {
-                VX_Free(a[i]);
+    if (lumaBuffers != 0 && chromaBuffers != 0) {
+        for (i = 0; i < bufferCount; i++) {
+            if (lumaBuffers[i] != 0) {
+                VX_Free(lumaBuffers[i]);
             }
-            if (b[i] != 0) {
-                VX_Free(b[i]);
+            if (chromaBuffers[i] != 0) {
+                VX_Free(chromaBuffers[i]);
             }
         }
-        VX_Free(a);
-        VX_Free(b);
+        VX_Free(lumaBuffers);
+        VX_Free(chromaBuffers);
     }
-    if (c != 0) {
-        VX_Free(c);
+    if (context4 != 0) {
+        VX_Free(context4);
     }
-    if (d != 0) {
-        VX_Free(d);
+    if (context8 != 0) {
+        VX_Free(context8);
     }
-    if (e != 0) {
-        VX_Free(e);
+    if (context16 != 0) {
+        VX_Free(context16);
     }
 }

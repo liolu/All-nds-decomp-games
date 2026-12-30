@@ -1,11 +1,12 @@
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-s32 BlockFile_GetHeaderWord8(void *arg0) {
-    void *temp_r0;
+s32 BlockFile_GetHeaderWord8(BlockFile *self) {
+    void *header;
 
-    temp_r0 = M2C_FIELD(arg0, void **, 4);
-    if (temp_r0 != NULL) {
-        return M2C_FIELD(temp_r0, s32 *, 8);
+    header = ((void *) self->unk_4);
+    if (header != NULL) {
+        return M2C_FIELD(header, s32 *, 8);
     }
     return 0;
 }

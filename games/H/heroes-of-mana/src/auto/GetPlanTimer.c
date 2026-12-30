@@ -1,6 +1,6 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
-extern u8 *data_ov000_02051548;
 u32 GetPlanTimer(void) {
-    return *(u32 *) (data_ov000_02051548 + 0xDC) / 60;
+    return (u32) gBattle->scenarioTimer / 60;
 }

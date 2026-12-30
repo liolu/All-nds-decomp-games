@@ -49,21 +49,21 @@ void MB_DisconnectChild(u16 aid) {
     if (aid == 0 || aid >= 16) {
         return;
     }
-    (WM_DMA_NO.parent)->state[aid - 1] = 0;
-    MI_CpuFill8(&(WM_DMA_NO.parent)->four[aid - 1], 0, 4);
-    MI_CpuFill8(&(WM_DMA_NO.parent)->piece[aid - 1], 0, sizeof(ChildPiece));
+    WM_DMA_NO.parent->state[aid - 1] = 0;
+    MI_CpuFill8(&WM_DMA_NO.parent->four[aid - 1], 0, 4);
+    MI_CpuFill8(&WM_DMA_NO.parent->piece[aid - 1], 0, sizeof(ChildPiece));
     MBi_ClearParentPieceBuffer(aid);
-    (WM_DMA_NO.parent)->status[aid - 1] = 0;
-    if ((WM_DMA_NO.parent)->game[aid - 1] != -1) {
-        u8 slot = (WM_DMA_NO.parent)->game[aid - 1];
-        ((GameSlot *) ((u8 *) (WM_DMA_NO.parent) + (slot) * 0x5d4))->f4e &= ~(1 << aid);
-        ((GameSlot *) ((u8 *) (WM_DMA_NO.parent) + (slot) * 0x5d4))->f50 |= 1 << aid;
-        (WM_DMA_NO.parent)->game[aid - 1] = -1;
-        ((GameSlot *) ((u8 *) (WM_DMA_NO.parent) + (slot) * 0x5d4))->f4c &= ~(1 << aid);
+    WM_DMA_NO.parent->status[aid - 1] = 0;
+    if (WM_DMA_NO.parent->game[aid - 1] != -1) {
+        u8 slot = WM_DMA_NO.parent->game[aid - 1];
+        ((GameSlot *) ((u8 *) (WM_DMA_NO.parent) + slot * 0x5d4))->f4e &= ~(1 << aid);
+        ((GameSlot *) ((u8 *) (WM_DMA_NO.parent) + slot * 0x5d4))->f50 |= 1 << aid;
+        WM_DMA_NO.parent->game[aid - 1] = -1;
+        ((GameSlot *) ((u8 *) (WM_DMA_NO.parent) + slot * 0x5d4))->f4c &= ~(1 << aid);
     }
-    if ((WM_DMA_NO.parent)->connected & (1 << aid)) {
-        (WM_DMA_NO.parent)->connectedCount--;
-        (WM_DMA_NO.parent)->connected &= ~(1 << aid);
+    if (WM_DMA_NO.parent->connected & (1 << aid)) {
+        WM_DMA_NO.parent->connectedCount--;
+        WM_DMA_NO.parent->connected &= ~(1 << aid);
     }
-    (WM_DMA_NO.parent)->request[aid - 1] = 0;
+    WM_DMA_NO.parent->request[aid - 1] = 0;
 }

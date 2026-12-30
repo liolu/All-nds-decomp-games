@@ -2,17 +2,17 @@
 #include "m2c.h"
 typedef struct {
     s32 used;
-    s32 a, b, c;
-} U;
+    s32 unk_4, unk_8, unk_C;
+} UnitWork;
 typedef struct {
     u8 pad[0xEC];
-    U u[4][8];
-} W;
-extern W *data_ov109_020ea340;
+    UnitWork works[4][8];
+} ShipUnitWorks;
+extern ShipUnitWorks *gShipScreen;
 s32 GetEmptyUnitWorkInShipWithPos(s32 pos) {
     s32 i;
     for (i = 0; i < 4; i++) {
-        if (data_ov109_020ea340->u[i][pos].used == 0) {
+        if (gShipScreen->works[i][pos].used == 0) {
             return i;
         }
     }

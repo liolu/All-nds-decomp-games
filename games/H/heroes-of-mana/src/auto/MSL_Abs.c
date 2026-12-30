@@ -1,11 +1,11 @@
 #include "m2c.h"
 
-s32 MSL_Abs(s32 arg0) {
-    s32 var_r0;
+s32 MSL_Abs(s32 value) {
+    s32 result;
 
-    var_r0 = arg0;
-    if (var_r0 < 0) {
-        var_r0 = 0 - var_r0;
+    result = value;
+    if (result < 0) {
+        result = 0 - result;
     }
-    return var_r0;
+    return result;
 }

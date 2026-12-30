@@ -1,16 +1,16 @@
 #include "m2c.h"
 
-M2C_UNK ObjSet(s32, M2C_UNK, M2C_UNK, s32); /* extern */
-s32 GetUnitStatus(s32);                       /* extern */
+s32 ObjSet(s32, s32, s32, s32);
+s32 GetUnitStatus(s32);
 
-void Scenario12_SetEnemyGroupAiMode(M2C_UNK arg0) {
-    s32 var_r6;
+void Scenario12_SetEnemyGroupAiMode(s32 aiMode) {
+    s32 i;
 
-    var_r6 = 0;
+    i = 0;
     do {
-        if (GetUnitStatus(var_r6 + 0xF0B) != 0) {
-            ObjSet(var_r6 + 0xF0B, 0x19, arg0, 0);
+        if (GetUnitStatus(i + 0xF0B) != 0) {
+            ObjSet(i + 0xF0B, 0x19, aiMode, 0);
         }
-        var_r6 += 1;
-    } while (var_r6 < 0x15);
+        i += 1;
+    } while (i < 0x15);
 }

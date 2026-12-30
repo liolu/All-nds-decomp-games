@@ -5,5 +5,5 @@ Scenario14_GetLevelParam94 kind:function(arm,size=0x4c) addr:0x020d0528
 Scenario14_GetLevelParam98 kind:function(arm,size=0x4c) addr:0x020d0574
 Scenario14_GetLevelParam9C kind:function(arm,size=0x4c) addr:0x020d05c0
 Scenario14_Main kind:function(arm,size=0x220c) addr:0x020d060c
-data_ov019_020d2818 kind:data(any) addr:0x020d2818
-data_ov019_020d2834 kind:data(any) addr:0x020d2834
+gScenario14PartyXTable kind:data(any) addr:0x020d2818
+gScenario14PartyZTable kind:data(any) addr:0x020d2834

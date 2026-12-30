@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-extern M2C_UNK data_ov004_020cc82c;
+extern M2C_UNK sLightWaveMotionDataClassName;
 
-M2C_UNK *LightWaveMotionDataClass_GetName(void) {
-    return &data_ov004_020cc82c;
+s32 *LightWaveMotionDataClass_GetName(void) {
+    return &sLightWaveMotionDataClassName;
 }

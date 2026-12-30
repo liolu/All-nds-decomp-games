@@ -1,4 +1,4 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-char data_ov123_020d7d5c[8] = "parse";
+char kDwcParse[8] = "parse";

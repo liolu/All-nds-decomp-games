@@ -1,8 +1,8 @@
 #include "m2c.h"
 
-s32 GetFreeScenarioOnOff(M2C_UNK);                   /* extern */
-M2C_UNK MemoPersonChange(M2C_UNK, M2C_UNK);      /* extern */
-M2C_UNK MemoKeywordChange(M2C_UNK, M2C_UNK);      /* extern */
+s32 GetFreeScenarioOnOff(s32);
+s32 MemoPersonChange(s32, s32);
+s32 MemoKeywordChange(s32, s32);
 
 void Scenario19_UnlockMemoEntries(void) {
     if (GetFreeScenarioOnOff(0x19) != 0) {

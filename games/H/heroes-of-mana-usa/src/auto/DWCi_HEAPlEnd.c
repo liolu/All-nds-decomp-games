@@ -1,10 +1,10 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK NNS_FndDestroyExpHeap(s32);                         /* extern */
-extern s32 data_ov123_020e4708;
+s32 NNS_FndDestroyExpHeap(s32);
+extern s32 sHeap;
 
 void DWCi_HEAPlEnd(void) {
-    NNS_FndDestroyExpHeap(data_ov123_020e4708);
-    data_ov123_020e4708 = 0;
+    NNS_FndDestroyExpHeap(sHeap);
+    sHeap = 0;
 }

@@ -1,15 +1,15 @@
 typedef struct {
-    unsigned d : 1;
-    unsigned c : 1;
+    unsigned unk_0 : 1;
+    unsigned unk_1 : 1;
     unsigned pad : 27;
-    unsigned b : 1;
-    unsigned a : 1;
-    unsigned x : 1;
-} F;
-void Event_ResetPaletteFade(unsigned char *p) {
-    F *s = (F *) (p + 0x404);
-    s->a = 0;
-    s->b = s->a;
-    s->c = s->b;
-    s->d = s->c;
+    unsigned unk_29 : 1;
+    unsigned unk_30 : 1;
+    unsigned unk_31 : 1;
+} PaletteFadeBits;
+void Event_ResetPaletteFade(unsigned char *fadeBytes) {
+    PaletteFadeBits *bits = (PaletteFadeBits *) (fadeBytes + 0x404);
+    bits->unk_30          = 0;
+    bits->unk_29          = bits->unk_30;
+    bits->unk_1           = bits->unk_29;
+    bits->unk_0           = bits->unk_1;
 }

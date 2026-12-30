@@ -1,31 +1,31 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-M2C_UNK MIi_CpuCopy16(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK OS_FreeToHeap(M2C_UNK, M2C_UNK, s32);       /* extern */
-s32 OS_AllocFromHeap(M2C_UNK, M2C_UNK, M2C_UNK);       /* extern */
-M2C_UNK RestoreLoadGameData(s32, s32);              /* extern */
-extern void *data_0203673c;
+s32 MIi_CpuCopy16(s32, s32, s32);
+s32 OS_FreeToHeap(s32, s32, s32);
+s32 OS_AllocFromHeap(s32, s32, s32);
+s32 RestoreLoadGameData(s32, s32);
 
-void RestoreLoadGameDataWithoutResult(void *arg0, void *arg1, s32 arg6) {
-    s32 temp_r0;
-    s32 temp_r0_2;
-    s32 temp_r6;
-    s32 temp_r7;
+void RestoreLoadGameDataWithoutResult(void *saveDataArg, void *sizeArg, s32 unused) {
+    s32 savedConfig;
+    s32 savedItems;
+    s32 loadArg;
+    s32 saveData;
 
-    temp_r7 = arg0;
-    temp_r6 = arg1;
-    temp_r0 = OS_AllocFromHeap(0, -1, 0xA00);
-    MIi_CpuCopy16(M2C_FIELD(data_0203673c, s32 *, 0x2C), temp_r0, 0xA00);
-    temp_r0_2 = OS_AllocFromHeap(0, -1, 0x200);
-    MIi_CpuCopy16(M2C_FIELD(data_0203673c, s32 *, 0x28) + 0x10, temp_r0_2, 0x200);
-    RestoreLoadGameData(temp_r7, temp_r6);
-    MIi_CpuCopy16(temp_r0, M2C_FIELD(data_0203673c, s32 *, 0x2C), 0xA00);
-    if (temp_r0 != 0) {
-        OS_FreeToHeap(0, -1, temp_r0);
+    saveData    = saveDataArg;
+    loadArg     = sizeArg;
+    savedConfig = OS_AllocFromHeap(0, -1, 0xA00);
+    MIi_CpuCopy16(gGameData->save, savedConfig, 0xA00);
+    savedItems = OS_AllocFromHeap(0, -1, 0x200);
+    MIi_CpuCopy16(((s32) gGameData->nations) + 0x10, savedItems, 0x200);
+    RestoreLoadGameData(saveData, loadArg);
+    MIi_CpuCopy16(savedConfig, gGameData->save, 0xA00);
+    if (savedConfig != 0) {
+        OS_FreeToHeap(0, -1, savedConfig);
     }
-    MIi_CpuCopy16(temp_r0_2, M2C_FIELD(data_0203673c, s32 *, 0x28) + 0x10, 0x200);
-    if (temp_r0_2 != 0) {
-        OS_FreeToHeap(0, -1, temp_r0_2);
+    MIi_CpuCopy16(savedItems, ((s32) gGameData->nations) + 0x10, 0x200);
+    if (savedItems != 0) {
+        OS_FreeToHeap(0, -1, savedItems);
     }
 }

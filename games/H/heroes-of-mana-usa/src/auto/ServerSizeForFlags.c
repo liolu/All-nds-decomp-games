@@ -1,21 +1,21 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-s32 ServerSizeForFlags(s32 arg0) {
-    s32 var_r2;
+s32 ServerSizeForFlags(s32 flags) {
+    s32 size;
 
-    var_r2 = 5;
-    if (arg0 & 2) {
-        var_r2 += 4;
+    size = 5;
+    if (flags & 2) {
+        size += 4;
     }
-    if (arg0 & 8) {
-        var_r2 += 4;
+    if (flags & 8) {
+        size += 4;
     }
-    if (arg0 & 0x10) {
-        var_r2 += 2;
+    if (flags & 0x10) {
+        size += 2;
     }
-    if (arg0 & 0x20) {
-        var_r2 += 2;
+    if (flags & 0x20) {
+        size += 2;
     }
-    return var_r2;
+    return size;
 }

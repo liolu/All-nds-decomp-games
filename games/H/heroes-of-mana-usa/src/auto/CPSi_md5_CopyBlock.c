@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-M2C_UNK MI_CpuCopy8(M2C_UNK, M2C_UNK, M2C_UNK);
+s32 MI_CpuCopy8(s32, s32, s32);
 
-void CPSi_md5_CopyBlock(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2) {
-    MI_CpuCopy8(arg1, arg0, arg2);
+void CPSi_md5_CopyBlock(s32 dst, s32 src, s32 len) {
+    MI_CpuCopy8(src, dst, len);
 }

@@ -6,23 +6,23 @@ extern s32 WifiSetupStream_ReadU32(void *);
 extern u8 *WifiSetupStream_TakeBytes(void *, s32);
 extern s16 WifiSetupText_ConvertChar(u16);
 
-void WifiSetupMessages_Deserialize(u8 *arg0, void *arg1) {
+void WifiSetupMessages_Deserialize(u8 *self, void *stream) {
     s32 i;
-    u8 *temp_r0;
+    u8 *header;
 
-    temp_r0               = WifiSetupStream_TakeBytes(arg1, 8);
-    *(u16 *) (arg0 + 4)   = *(u16 *) (temp_r0 + 0);
-    arg0[6]               = temp_r0[2];
-    arg0[7]               = temp_r0[3];
-    *(u16 *) (arg0 + 8)   = *(u16 *) (temp_r0 + 4);
-    arg0[0xA]             = temp_r0[6];
-    arg0[0xB]             = temp_r0[7];
-    *(s32 *) (arg0 + 0xC) = WifiSetupStream_ReadU32(arg1);
+    header                = WifiSetupStream_TakeBytes(stream, 8);
+    *(u16 *) (self + 4)   = *(u16 *) (header + 0);
+    self[6]               = header[2];
+    self[7]               = header[3];
+    *(u16 *) (self + 8)   = *(u16 *) (header + 4);
+    self[0xA]             = header[6];
+    self[0xB]             = header[7];
+    *(s32 *) (self + 0xC) = WifiSetupStream_ReadU32(stream);
     for (i = 0; i < 0x100; i++) {
-        ((s16 *) (arg0 + 0x10))[i] = WifiSetupText_ConvertChar((u16) WifiSetupStream_ReadU16(arg1));
+        ((s16 *) (self + 0x10))[i] = WifiSetupText_ConvertChar((u16) WifiSetupStream_ReadU16(stream));
     }
-    *(s32 *) (arg0 + 0x210) = WifiSetupStream_ReadU32(arg1);
+    *(s32 *) (self + 0x210) = WifiSetupStream_ReadU32(stream);
     for (i = 0; i < 0x100; i++) {
-        ((s16 *) (arg0 + 0x214))[i] = WifiSetupText_ConvertChar((u16) WifiSetupStream_ReadU16(arg1));
+        ((s16 *) (self + 0x214))[i] = WifiSetupText_ConvertChar((u16) WifiSetupStream_ReadU16(stream));
     }
 }

@@ -18,10 +18,10 @@ struct VA {
     virtual s32 f15();
 };
 extern "C" {
-s32 WifiSetupCatalog_CheckAvailable(void *arg0, void *arg1) {
+s32 WifiSetupCatalog_CheckAvailable(void *self, void *stream) {
     s32 r;
-    r                              = ((VA *) arg1)->f14();
-    *(u8 *) ((u8 *) arg0 + 0x1b3c) = (r > 0);
+    r                              = ((VA *) stream)->f14();
+    *(u8 *) ((u8 *) self + 0x1b3c) = r > 0;
     return 1;
 }
 }

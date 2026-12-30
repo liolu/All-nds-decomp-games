@@ -1,61 +1,42 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
 typedef struct {
-    u32 pad0 : 1;
-    u32 f1 : 1;
-    u32 rest : 30;
-    u8 pad[0x34];
-    u8 id;
-} Actor;
-
-typedef struct {
-    u8 pad0[0x24];
-    u32 g0 : 8;
-    u32 g8 : 1;
-    u32 grest : 23;
-    u8 pad1[0xc8 - 0x28];
-    u32 h0 : 1;
-    u32 h1 : 1;
-    u32 hrest : 30;
-} Glob;
-
-typedef struct {
-    void (*fn)(Actor *, s32);
+    void (*fn)(Unit *, s32);
     u8 pad[0x10];
-} Ent;
+} LogicEntry;
 
-extern Glob *data_ov000_02051548;
-extern s32 data_ov108_020da3c4;
-extern Ent data_ov108_020da3d4[];
-extern s32 data_ov107_020e0dc4;
-extern Ent data_ov107_020e0dd4[];
+extern s32 gFreeBattleUnitLogicCount;
+extern LogicEntry gFreeBattleLogicHitTable[];
+extern s32 gUnitLogicCount;
+extern LogicEntry gUnitLogicDamageTable[];
 s32 GetLogicNo();
 
-void Logic_separateForBtl(Actor *a, s32 b) {
-    s32 no = GetLogicNo();
-    if (no == 0) {
+void Logic_separateForBtl(Unit *unit, s32 attackerNo) {
+    s32 logicNo = GetLogicNo();
+    if (logicNo == 0) {
         return;
     }
-    if (a->f1) {
+    if (unit->unk_0_1) {
         return;
     }
-    if (data_ov000_02051548->g8) {
+    if (gBattle->eventRunning) {
         return;
     }
-    if (a->id == b) {
+    if (unit->unitNo == attackerNo) {
         return;
     }
-    if (data_ov000_02051548->h1) {
-        if (no < data_ov108_020da3c4) {
-            if (data_ov108_020da3d4[no].fn != NULL) {
-                data_ov108_020da3d4[no].fn(a, b);
+    if (gBattle->isFreeBattle) {
+        if (logicNo < gFreeBattleUnitLogicCount) {
+            if (gFreeBattleLogicHitTable[logicNo].fn != NULL) {
+                gFreeBattleLogicHitTable[logicNo].fn(unit, attackerNo);
             }
         }
     } else {
-        if (no < data_ov107_020e0dc4) {
-            if (data_ov107_020e0dd4[no].fn != NULL) {
-                data_ov107_020e0dd4[no].fn(a, b);
+        if (logicNo < gUnitLogicCount) {
+            if (gUnitLogicDamageTable[logicNo].fn != NULL) {
+                gUnitLogicDamageTable[logicNo].fn(unit, attackerNo);
             }
         }
     }

@@ -243,7 +243,7 @@ extern struct {
     vu16 state;
     vu16 err_flg;
     vu16 command_flg;
-} data_0203c414;
+} TPi_Work;
 static inline void TPi_CopyTpFromSystemWork(TPData *result) {
     SPITpData spi_tp;
 
@@ -256,10 +256,10 @@ static inline void TPi_CopyTpFromSystemWork(TPData *result) {
     result->validity = (u8) spi_tp.e.validity;
 }
 static inline void TPi_ErrorAtPxi(TPRequestCommand command) {
-    data_0203c414.err_flg |= (1 << command);
+    TPi_Work.err_flg |= (1 << command);
 
-    if (data_0203c414.callback) {
-        (data_0203c414.callback)(command, TP_RESULT_PXI_BUSY, 0);
+    if (TPi_Work.callback) {
+        (TPi_Work.callback)(command, TP_RESULT_PXI_BUSY, 0);
     }
 }
 void TPi_TpCallback(PXIFifoTag tag, u32 data, BOOL err) {
@@ -278,16 +278,16 @@ void TPi_TpCallback(PXIFifoTag tag, u32 data, BOOL err) {
     }
 
     if (command == 0x0010) {
-        data_0203c414.index++;
+        TPi_Work.index++;
 
-        if (data_0203c414.index >= data_0203c414.bufSize) {
-            data_0203c414.index = 0;
+        if (TPi_Work.index >= TPi_Work.bufSize) {
+            TPi_Work.index = 0;
         }
 
-        TPi_CopyTpFromSystemWork(&data_0203c414.samplingBufs[data_0203c414.index]);
+        TPi_CopyTpFromSystemWork(&TPi_Work.samplingBufs[TPi_Work.index]);
 
-        if (data_0203c414.callback) {
-            (data_0203c414.callback)((TPRequestCommand) command, TP_RESULT_SUCCESS, (u8) data_0203c414.index);
+        if (TPi_Work.callback) {
+            (TPi_Work.callback)((TPRequestCommand) command, TP_RESULT_SUCCESS, (u8) TPi_Work.index);
         }
 
         return;
@@ -303,21 +303,21 @@ void TPi_TpCallback(PXIFifoTag tag, u32 data, BOOL err) {
         case 0x0000:
             switch (command) {
                 case 0x0000:
-                    TPi_CopyTpFromSystemWork(&data_0203c414.buf);
-                    data_0203c414.state = TP_STATE_READY;
+                    TPi_CopyTpFromSystemWork(&TPi_Work.buf);
+                    TPi_Work.state = TP_STATE_READY;
                     break;
                 case 0x0001:
-                    data_0203c414.state = TP_STATE_AUTO_SAMPLING;
+                    TPi_Work.state = TP_STATE_AUTO_SAMPLING;
                     break;
                 case 0x0002:
-                    data_0203c414.state = TP_STATE_READY;
+                    TPi_Work.state = TP_STATE_READY;
                     break;
             }
 
-            data_0203c414.command_flg &= ~(1 << command);
+            TPi_Work.command_flg &= ~(1 << command);
 
-            if (data_0203c414.callback) {
-                (data_0203c414.callback)((TPRequestCommand) command, TP_RESULT_SUCCESS, 0);
+            if (TPi_Work.callback) {
+                (TPi_Work.callback)((TPRequestCommand) command, TP_RESULT_SUCCESS, 0);
             }
 
             break;
@@ -330,11 +330,11 @@ void TPi_TpCallback(PXIFifoTag tag, u32 data, BOOL err) {
         case 0x0003:
             result = TP_RESULT_ILLEGAL_STATUS;
         common:
-            data_0203c414.err_flg |= (1 << command);
-            data_0203c414.command_flg &= ~(1 << command);
+            TPi_Work.err_flg |= (1 << command);
+            TPi_Work.command_flg &= ~(1 << command);
 
-            if (data_0203c414.callback) {
-                (data_0203c414.callback)((TPRequestCommand) command, (TPRequestResult) (result & 0xff), 0);
+            if (TPi_Work.callback) {
+                (TPi_Work.callback)((TPRequestCommand) command, (TPRequestResult) (result & 0xff), 0);
             }
             break;
 

@@ -1,5 +1,6 @@
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-s32 UnitAnimData_GetAnimNo(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x1C);
+s32 UnitAnimData_GetAnimNo(UnitAnimData *self) {
+    return self->animNo;
 }

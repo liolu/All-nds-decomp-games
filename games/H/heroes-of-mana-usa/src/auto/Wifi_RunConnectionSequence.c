@@ -1,26 +1,26 @@
 #include "m2c.h"
 
-M2C_UNK Wifi_ResetSessionState();                      /* extern */
-s32 Wifi_StepCheckUserData();                          /* extern */
-s32 Wifi_StepConnect();                          /* extern */
-s32 Wifi_StepLogin();                          /* extern */
-s32 Wifi_StepSaveAfterLogin();                          /* extern */
-s32 Wifi_StepShowServerNotice();                          /* extern */
-s32 Wifi_StepShowNotice86();                          /* extern */
-s32 Wifi_StepShowNotice38();                          /* extern */
-s32 Wifi_StepFirstTimeNotice();                          /* extern */
-s32 Wifi_StepDownloadMapList();                          /* extern */
-M2C_UNK Wifi_UpdateListedMapFlags();                      /* extern */
-s32 Wifi_StepUploadListedRecords();                          /* extern */
-s32 Wifi_StepShowPointsGained();                          /* extern */
-s32 Wifi_StepShowRankUp();                          /* extern */
-s32 Wifi_StepShowValueReward();                          /* extern */
-s32 Wifi_StepUnlockBonusMap();                          /* extern */
-s32 Wifi_StepUnlockListedMaps();                          /* extern */
-M2C_UNK Wifi_StepSaveChanges();                      /* extern */
-M2C_UNK Wifi_DownloadOnlineData();                      /* extern */
-s32 Wifi_StepMainMenu();                          /* extern */
-s32 Wifi_StepUploadAndSave();                      /* extern */
+s32 Wifi_ResetSessionState();
+s32 Wifi_StepCheckUserData();
+s32 Wifi_StepConnect();
+s32 Wifi_StepLogin();
+s32 Wifi_StepSaveAfterLogin();
+s32 Wifi_StepShowServerNotice();
+s32 Wifi_StepShowNotice86();
+s32 Wifi_StepShowNotice38();
+s32 Wifi_StepFirstTimeNotice();
+s32 Wifi_StepDownloadMapList();
+s32 Wifi_UpdateListedMapFlags();
+s32 Wifi_StepUploadListedRecords();
+s32 Wifi_StepShowPointsGained();
+s32 Wifi_StepShowRankUp();
+s32 Wifi_StepShowValueReward();
+s32 Wifi_StepUnlockBonusMap();
+s32 Wifi_StepUnlockListedMaps();
+s32 Wifi_StepSaveChanges();
+s32 Wifi_DownloadOnlineData();
+s32 Wifi_StepMainMenu();
+s32 Wifi_StepUploadAndSave();
 
 void Wifi_RunConnectionSequence(void) {
     Wifi_ResetSessionState();

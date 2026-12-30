@@ -38,8 +38,8 @@ typedef struct Sys {
     u16 flags;
 } Sys;
 
-extern G data_ov122_02061504;
-extern Sys *data_ov000_0204d470;
+extern G sWifiWork;
+extern Sys *gMessage;
 
 u8 *ChgNumIPLtoUseFont(u16 *, u16 *, s32 *);
 void setStringToObj(void *, void *, s32, Obj *);
@@ -71,9 +71,9 @@ s32 Wifi_DrawPlayerName(s32 a0, s32 a1, Str *str, s32 mode, u32 flags, Out *out,
     } else {
         buf = ChgNumIPLtoUseFont(def.c, def.c + def.len, &len);
     }
-    data_ov000_0204d470->flags |= 2;
+    gMessage->flags |= 2;
     setStringToObj(buf, buf + len, 2, &obj);
-    data_ov000_0204d470->flags &= ~2;
+    gMessage->flags &= ~2;
     OS_FreeToHeap(0, -1, buf);
     if (mode == 2) {
         pal = 0xd;
@@ -81,13 +81,13 @@ s32 Wifi_DrawPlayerName(s32 a0, s32 a1, Str *str, s32 mode, u32 flags, Out *out,
         pal = 0xf;
     }
     if (!(flags & 1)) {
-        idx                    = data_ov122_02061504.f8;
-        data_ov122_02061504.f8 = idx + obj.size / 32;
-        dst                    = 0x6400000;
+        idx          = sWifiWork.f8;
+        sWifiWork.f8 = idx + obj.size / 32;
+        dst          = 0x6400000;
     } else {
-        idx                    = data_ov122_02061504.fc;
-        data_ov122_02061504.fc = idx + obj.size / 32;
-        dst                    = 0x6600000;
+        idx          = sWifiWork.fc;
+        sWifiWork.fc = idx + obj.size / 32;
+        dst          = 0x6600000;
     }
     if (flags & 8) {
         dst = 0x6808000;

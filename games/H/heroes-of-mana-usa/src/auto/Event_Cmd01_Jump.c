@@ -1,8 +1,9 @@
 #include "m2c.h"
+#include "ov119_state.h"
 
-s16 Event_ReadOperandU16(M2C_UNK);                   /* extern */
-extern void *data_ov119_020f2f48;
+s16 Event_ReadOperandU16(s32);
+extern EventRunningObject *sEventRunState;
 
 void Event_Cmd01_Jump(void) {
-    M2C_FIELD(data_ov119_020f2f48, s16 *, 0x4F8) = Event_ReadOperandU16(1);
+    sEventRunState->pc = Event_ReadOperandU16(1);
 }

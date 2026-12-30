@@ -16,7 +16,7 @@ void DWCi_SendMatchSynPacket(s32 a, s32 kind) {
     switch (kind) {
         case 2:
             p  = DWCi_GetMatchWork();
-            r6 = (u32) p;
+            r6 = p;
             q  = DWCi_GetMatchWork();
             if (a == *(u8 *) (r6 + q[0xd] + 0x2d0)) {
                 buf[0] = 1;
@@ -48,6 +48,6 @@ void DWCi_SendMatchSynPacket(s32 a, s32 kind) {
     DWCi_SendReliable(kind, a, buf, 4);
     p                    = DWCi_GetMatchWork();
     v                    = OS_GetTick();
-    *(u32 *) (p + 0x1e0) = (u32) v;
-    *(u32 *) (p + 0x1e4) = (u32) (v >> 32);
+    *(u32 *) (p + 0x1e0) = v;
+    *(u32 *) (p + 0x1e4) = v >> 32;
 }

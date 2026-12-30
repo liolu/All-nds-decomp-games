@@ -28,7 +28,7 @@ typedef struct {
     u8 pad[0x1c];
     void (*freeFn)(void *);
 } Ops;
-extern Ops *data_ov123_020e09e0;
+extern Ops *sSoclConfig;
 s32 OS_DisableInterrupts(Msg *);
 void OS_RestoreInterrupts(s32);
 void OS_SleepThread(void *);
@@ -74,7 +74,7 @@ s32 SOCLi_ReadUdpBuffer(Obj *obj, u8 *buf, s32 size, u16 *out16, s32 *out32, u32
             if (m->next == 0) {
                 q->tail = 0;
             }
-            data_ov123_020e09e0->freeFn(m);
+            sSoclConfig->freeFn(m);
             q->total -= ret;
         }
     }

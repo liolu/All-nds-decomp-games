@@ -49,14 +49,14 @@ typedef struct Ov115G {
     Ov115Cn c;
 } Ov115G;
 
-extern Ov115G data_ov115_020e9160;
+extern Ov115G sOptionWork;
 
-extern const Ov115Rng data_ov115_020e81c0[];
+extern const Ov115Rng gOptionAnimTable[];
 
-extern const Ov115Rng data_ov115_020e830c[];
+extern const Ov115Rng gOptionCellTable[];
 
-extern const Ov115Frm data_ov115_020e84a0[];
+extern const Ov115Frm gOptionAnimFrameTable[];
 
-extern const Ov115Src data_ov115_020e8638[];
+extern const Ov115Src gOptionCellPartTable[];
 
 #endif

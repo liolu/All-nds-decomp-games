@@ -1,31 +1,31 @@
+#include "game_state.h"
 #include "m2c.h"
+#include "ov121_state.h"
 
-M2C_UNK MIi_CpuCopy16(void *, s32, M2C_UNK);        /* extern */
-extern void *data_02038538;
-extern M2C_UNK data_ov121_020f0980;
+s32 MIi_CpuCopy16(void *, s32, s32);
 
 void Wireless_BuildOwnMapList(void) {
-    s32 var_r4;
-    s32 var_r5;
-    s32 var_r6;
-    s32 var_r7;
-    u32 temp_r1;
-    void *temp_r0;
+    s32 mapId;
+    s32 count;
+    s32 saveOffset;
+    s32 offset;
+    u32 recordMapId;
+    void *record;
 
-    var_r5 = 0;
-    var_r7 = 0;
-    var_r4 = 0x32;
-    var_r6 = 0x3E8;
+    count      = 0;
+    offset     = 0;
+    mapId      = 0x32;
+    saveOffset = 0x3E8;
     do {
-        temp_r0 = M2C_FIELD(data_02038538, s32 *, 0x2C) + var_r6;
-        temp_r1 = (u32) (M2C_FIELD(temp_r0, s32 *, 0x10) * 4) >> 0x18;
-        if ((temp_r1 >= 0x32U) && (temp_r1 <= 0x5CU)) {
-            MIi_CpuCopy16(temp_r0, M2C_FIELD(&data_ov121_020f0980, s32 *, 4) + var_r7, 0x14);
-            var_r7 += 0x14;
-            var_r5 += 1;
+        record      = ((s32) gGameData->save) + saveOffset;
+        recordMapId = (u32) (M2C_FIELD(record, s32 *, 0x10) * 4) >> 0x18;
+        if ((recordMapId >= 0x32U) && (recordMapId <= 0x5CU)) {
+            MIi_CpuCopy16(record, sWirelessState.unk_4 + offset, 0x14);
+            offset += 0x14;
+            count += 1;
         }
-        var_r4 += 1;
-        var_r6 += 0x14;
-    } while (var_r4 <= 0x5C);
-    M2C_FIELD(&data_ov121_020f0980, s32 *, 0x138) = var_r5;
+        mapId += 1;
+        saveOffset += 0x14;
+    } while (mapId <= 0x5C);
+    sWirelessState.ownMapCount = count;
 }

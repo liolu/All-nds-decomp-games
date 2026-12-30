@@ -1,11 +1,11 @@
 /* compiler: 1.2/sp2p3 -thumb */
 #include "m2c.h"
 
-extern const u32 data_ov123_020d25ec[256];
-extern const u32 data_ov123_020d29ec[256];
-extern const u32 data_ov123_020d2dec[256];
-extern const u32 data_ov123_020d09ec[256];
-extern const u32 data_ov123_020d0dec[256];
+extern const u32 kAesTe4[256];
+extern const u32 kAesTd0[256];
+extern const u32 kAesTd1[256];
+extern const u32 kAesTd2[256];
+extern const u32 kAesTd3[256];
 
 s32 WifiSetup_AesKeySetupEnc(u32 *rk, const u8 *key, s32 bits);
 
@@ -41,22 +41,14 @@ s32 WifiSetup_AesKeySetupDec(u32 *rk, const u8 *key, s32 bits) {
     }
     for (i = 1; i < Nr; i++) {
         rk += 4;
-        rk[0] = data_ov123_020d29ec[data_ov123_020d25ec[(rk[0] >> 24)] & 0xff] ^
-                data_ov123_020d2dec[data_ov123_020d25ec[(rk[0] >> 16) & 0xff] & 0xff] ^
-                data_ov123_020d09ec[data_ov123_020d25ec[(rk[0] >> 8) & 0xff] & 0xff] ^
-                data_ov123_020d0dec[data_ov123_020d25ec[(rk[0]) & 0xff] & 0xff];
-        rk[1] = data_ov123_020d29ec[data_ov123_020d25ec[(rk[1] >> 24)] & 0xff] ^
-                data_ov123_020d2dec[data_ov123_020d25ec[(rk[1] >> 16) & 0xff] & 0xff] ^
-                data_ov123_020d09ec[data_ov123_020d25ec[(rk[1] >> 8) & 0xff] & 0xff] ^
-                data_ov123_020d0dec[data_ov123_020d25ec[(rk[1]) & 0xff] & 0xff];
-        rk[2] = data_ov123_020d29ec[data_ov123_020d25ec[(rk[2] >> 24)] & 0xff] ^
-                data_ov123_020d2dec[data_ov123_020d25ec[(rk[2] >> 16) & 0xff] & 0xff] ^
-                data_ov123_020d09ec[data_ov123_020d25ec[(rk[2] >> 8) & 0xff] & 0xff] ^
-                data_ov123_020d0dec[data_ov123_020d25ec[(rk[2]) & 0xff] & 0xff];
-        rk[3] = data_ov123_020d29ec[data_ov123_020d25ec[(rk[3] >> 24)] & 0xff] ^
-                data_ov123_020d2dec[data_ov123_020d25ec[(rk[3] >> 16) & 0xff] & 0xff] ^
-                data_ov123_020d09ec[data_ov123_020d25ec[(rk[3] >> 8) & 0xff] & 0xff] ^
-                data_ov123_020d0dec[data_ov123_020d25ec[(rk[3]) & 0xff] & 0xff];
+        rk[0] = kAesTd0[kAesTe4[(rk[0] >> 24)] & 0xff] ^ kAesTd1[kAesTe4[(rk[0] >> 16) & 0xff] & 0xff] ^
+                kAesTd2[kAesTe4[(rk[0] >> 8) & 0xff] & 0xff] ^ kAesTd3[kAesTe4[rk[0] & 0xff] & 0xff];
+        rk[1] = kAesTd0[kAesTe4[(rk[1] >> 24)] & 0xff] ^ kAesTd1[kAesTe4[(rk[1] >> 16) & 0xff] & 0xff] ^
+                kAesTd2[kAesTe4[(rk[1] >> 8) & 0xff] & 0xff] ^ kAesTd3[kAesTe4[rk[1] & 0xff] & 0xff];
+        rk[2] = kAesTd0[kAesTe4[(rk[2] >> 24)] & 0xff] ^ kAesTd1[kAesTe4[(rk[2] >> 16) & 0xff] & 0xff] ^
+                kAesTd2[kAesTe4[(rk[2] >> 8) & 0xff] & 0xff] ^ kAesTd3[kAesTe4[rk[2] & 0xff] & 0xff];
+        rk[3] = kAesTd0[kAesTe4[(rk[3] >> 24)] & 0xff] ^ kAesTd1[kAesTe4[(rk[3] >> 16) & 0xff] & 0xff] ^
+                kAesTd2[kAesTe4[(rk[3] >> 8) & 0xff] & 0xff] ^ kAesTd3[kAesTe4[rk[3] & 0xff] & 0xff];
     }
     return Nr;
 }

@@ -1,9 +1,10 @@
 #include "m2c.h"
+#include "ov111_state.h"
 
-extern M2C_UNK data_ov111_020ec654;
+extern WorldMapWork sWorldMapWork;
 
-s32 WorldMap_IsButtonSelected(s32 arg0) {
-    if (arg0 == ((u32) (M2C_FIELD(&data_ov111_020ec654, s32 *, 0x410) << 0xD) >> 0x18)) {
+s32 WorldMap_IsButtonSelected(s32 buttonId) {
+    if (buttonId == sWorldMapWork.sel) {
         return 1;
     }
     return 0;

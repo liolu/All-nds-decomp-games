@@ -1,6 +1,6 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
-M2C_UNK current_time(void);
+s32 current_time(void);
 s32 ArrayLength(s32 *);
 void ArrayAppend(s32 *, void *);
 typedef struct {
@@ -15,7 +15,7 @@ s32 gti2StoreOutgoingReliableMessageInfo(u8 *o, s16 h, s32 v) {
     t.a           = *(s32 *) (o + 0x58);
     t.b           = v;
     *(s16 *) &t.c = h;
-    t.d           = (s32) current_time();
+    t.d           = current_time();
     n             = ArrayLength(*(s32 **) (o + 0x60));
     ArrayAppend(*(s32 **) (o + 0x60), &t);
     return n + 1 == ArrayLength(*(s32 **) (o + 0x60));

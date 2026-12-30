@@ -1,16 +1,15 @@
 #include "m2c.h"
+#include "ov111_state.h"
 
-s32 WorldMap_ReadScriptOperand(M2C_UNK);                   /* extern */
-extern M2C_UNK data_ov111_020eb398;
-extern M2C_UNK data_ov111_020ec398;
-extern void *data_ov111_020eccd8;
+s32 WorldMap_ReadScriptOperand(s32);
+extern WorldMapScriptActor *sWorldMapScript;
 
 void WorldMap_Op40_StartCameraPath(void) {
-    M2C_FIELD(&data_ov111_020eb398, s32 *, 0x8DC) = 0;
-    M2C_FIELD(&data_ov111_020eb398, s32 *, 0x8D8) = WorldMap_ReadScriptOperand(1);
-    M2C_FIELD(&data_ov111_020eb398, s32 *, 0x8CC) = (s32) ((M2C_FIELD(&data_ov111_020eb398, s32 *, 0x8CC) & ~1) | 3);
-    M2C_FIELD(&data_ov111_020ec398, s32 *, 0xFC)  = 0;
-    M2C_FIELD(&data_ov111_020ec398, s32 *, 0xF8)  = WorldMap_ReadScriptOperand(1);
-    M2C_FIELD(&data_ov111_020ec398, s32 *, 0xEC)  = (s32) ((M2C_FIELD(&data_ov111_020ec398, s32 *, 0xEC) & ~1) | 3);
-    M2C_FIELD(data_ov111_020eccd8, u16 *, 0x50C)  = (u16) (M2C_FIELD(data_ov111_020eccd8, u16 *, 0x50C) + 3);
+    sWorldMapCameraTargetPath.actorIndex = 0;
+    sWorldMapCameraTargetPath.duration   = WorldMap_ReadScriptOperand(1);
+    sWorldMapCameraTargetPath.pathFlags  = (sWorldMapCameraTargetPath.pathFlags & ~1) | 3;
+    sWorldMapCameraPosPath.actorIndex    = 0;
+    sWorldMapCameraPosPath.duration      = WorldMap_ReadScriptOperand(1);
+    sWorldMapCameraPosPath.pathFlags     = (sWorldMapCameraPosPath.pathFlags & ~1) | 3;
+    sWorldMapScript->posSigned           = (u16) (sWorldMapScript->posSigned + 3);
 }

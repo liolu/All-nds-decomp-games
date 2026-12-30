@@ -1,5 +1,5 @@
 /* compiler: 2.0/sp1p5 */
-/* thunkobj: rename inputLock = data_ov122_02062394 */
+/* thunkobj: rename inputLock = sWifiRandom */
 #include "m2c.h"
 
 extern "C" {
@@ -95,18 +95,18 @@ typedef struct {
     u32 pushed : 8;
     u32 unk_794_hi : 24;
 } Panel;
-extern T_data_ov122_0205ea24 data_ov122_0205ea24;
-extern T_data_ov122_0205ebb0 data_ov122_0205ebb0;
-extern M2C_UNK data_ov122_0205efcc;
-extern T_data_ov122_0205efe0 data_ov122_0205efe0;
-extern M2C_UNK data_ov122_0205f76c;
-extern Panel data_ov122_0205f780;
-extern T_data_ov122_0205fe80 data_ov122_0205fe80;
-extern M2C_UNK data_ov122_0205ff0c;
-extern Panel data_ov122_0205ff20;
-extern T_data_ov122_02060620 data_ov122_02060620;
-extern M2C_UNK data_ov122_020606ac;
-extern T_data_ov122_02061504 data_ov122_02061504;
+extern T_data_ov122_0205ea24 sWifiPreview;
+extern T_data_ov122_0205ebb0 sWifiRewardList;
+extern M2C_UNK sWifiRewardScrollbar;
+extern T_data_ov122_0205efe0 sWifiRankingList;
+extern M2C_UNK sWifiRankingScrollbar;
+extern Panel sWifiList4;
+extern T_data_ov122_0205fe80 sWifiList4Tail;
+extern M2C_UNK sWifiList4Scrollbar;
+extern Panel sWifiList3;
+extern T_data_ov122_02060620 sWifiList3Tail;
+extern M2C_UNK sWifiList3Scrollbar;
+extern T_data_ov122_02061504 sWifiWork;
 
 s32 Wifi_UpdateMenuInput(void) {
     /* own .bss / .data of this function: input lock and repeat delay */
@@ -132,43 +132,43 @@ s32 Wifi_UpdateMenuInput(void) {
                     data_ov122_0205dca8 -= 1;
                     inputLock = 1;
                 }
-                data_ov122_0205ea24.pushed = 0x34;
-                data_ov122_0205ebb0.pushed = 0x34;
-                data_ov122_0205ff20.pushed = 0x34;
-                data_ov122_0205f780.pushed = 0x34;
-                data_ov122_0205efe0.pushed = 0x34;
-                hit = Wifi_HitTestButtons(tp.x, tp.y, 0, 0x34, data_ov122_02061504.unk_DDF_0, data_ov122_02061504.unk_DD4);
+                sWifiPreview.pushed     = 0x34;
+                sWifiRewardList.pushed  = 0x34;
+                sWifiList3.pushed       = 0x34;
+                sWifiList4.pushed       = 0x34;
+                sWifiRankingList.pushed = 0x34;
+                hit                     = Wifi_HitTestButtons(tp.x, tp.y, 0, 0x34, sWifiWork.unk_DDF_0, sWifiWork.unk_DD4);
                 switch (hit) {
                     default:
                         break;
                     case 0x2F:
                         Sound_PlaySe(0x66);
-                        data_ov122_02061504.pushedTab = hit;
+                        sWifiWork.pushedTab = hit;
                         if (Wifi_WaitTouchRelease(hit) == 0) {
-                            data_ov122_02061504.pushedTab = 0x34;
+                            sWifiWork.pushedTab = 0x34;
                         } else {
-                            result                        = 6;
-                            data_ov122_02061504.pushedTab = 0x34;
+                            result              = 6;
+                            sWifiWork.pushedTab = 0x34;
                         }
                         break;
                     case 0x30:
                         Sound_PlaySe(0x66);
-                        data_ov122_02061504.pushedTab = hit;
+                        sWifiWork.pushedTab = hit;
                         if (Wifi_WaitTouchRelease(hit) == 0) {
-                            data_ov122_02061504.pushedTab = 0x34;
+                            sWifiWork.pushedTab = 0x34;
                         } else {
-                            result                        = 7;
-                            data_ov122_02061504.pushedTab = 0x34;
+                            result              = 7;
+                            sWifiWork.pushedTab = 0x34;
                         }
                         break;
                     case 0x31:
                         Sound_PlaySe(0x66);
-                        data_ov122_02061504.pushedTab = hit;
+                        sWifiWork.pushedTab = hit;
                         if (Wifi_WaitTouchRelease(hit) == 0) {
-                            data_ov122_02061504.pushedTab = 0x34;
+                            sWifiWork.pushedTab = 0x34;
                         } else {
-                            result                        = 5;
-                            data_ov122_02061504.pushedTab = 0x34;
+                            result              = 5;
+                            sWifiWork.pushedTab = 0x34;
                         }
                         break;
                     case 0x0:
@@ -177,23 +177,23 @@ s32 Wifi_UpdateMenuInput(void) {
                     case 0x6:
                     case 0x33:
                         Sound_PlaySe(0x66);
-                        data_ov122_02061504.pushedTab = hit;
+                        sWifiWork.pushedTab = hit;
                         if (Wifi_WaitTouchRelease(hit) == 0) {
-                            data_ov122_02061504.pushedTab = 0x34;
+                            sWifiWork.pushedTab = 0x34;
                         } else {
-                            result                        = 1;
-                            data_ov122_02061504.pushedTab = 0x34;
+                            result              = 1;
+                            sWifiWork.pushedTab = 0x34;
                         }
                         break;
                     case 0x32:
                         Sound_PlaySe(0x66);
-                        data_ov122_02061504.pushedTab = hit;
+                        sWifiWork.pushedTab = hit;
                         if (Wifi_WaitTouchRelease(hit) == 0) {
-                            data_ov122_02061504.pushedTab = 0x34;
+                            sWifiWork.pushedTab = 0x34;
                         } else {
-                            data_ov122_02061504.pushedTab = 0x34;
+                            sWifiWork.pushedTab = 0x34;
                             Wifi_FadeOut(-0x10, 1, 1);
-                            data_ov122_02061504.unk_DD4 = 0x400;
+                            sWifiWork.unk_DD4 = 0x400;
                             Wifi_EnterScreenMode();
                             Wifi_FadeIn(-0x10, 1, 1);
                         }
@@ -201,23 +201,23 @@ s32 Wifi_UpdateMenuInput(void) {
                     case 0x1:
                     case 0x7:
                         Sound_PlaySe(0x66);
-                        data_ov122_02061504.pushedTab = hit;
+                        sWifiWork.pushedTab = hit;
                         if (Wifi_WaitTouchRelease(hit) == 0) {
-                            data_ov122_02061504.pushedTab = 0x34;
+                            sWifiWork.pushedTab = 0x34;
                         } else {
-                            result                        = 2;
-                            data_ov122_02061504.pushedTab = 0x34;
+                            result              = 2;
+                            sWifiWork.pushedTab = 0x34;
                         }
                         break;
                     case 0x4:
                     case 0x5:
                         Sound_PlaySe(0x66);
-                        data_ov122_02061504.unk_DDF_5 = 1;
+                        sWifiWork.unk_DDF_5 = 1;
                         if (Wifi_WaitTouchRelease(hit) == 0) {
-                            data_ov122_02061504.unk_DDF_5 = 0;
+                            sWifiWork.unk_DDF_5 = 0;
                         } else {
-                            result                        = 3;
-                            data_ov122_02061504.unk_DDF_5 = 0;
+                            result              = 3;
+                            sWifiWork.unk_DDF_5 = 0;
                         }
                         break;
                     case 0x8:
@@ -225,45 +225,45 @@ s32 Wifi_UpdateMenuInput(void) {
                     case 0xA:
                     case 0xB:
                         Sound_PlaySe(0x66);
-                        data_ov122_02061504.unk_DDF_6 = 1;
+                        sWifiWork.unk_DDF_6 = 1;
                         if (Wifi_WaitTouchRelease(hit) == 0) {
-                            data_ov122_02061504.unk_DDF_6 = 0;
+                            sWifiWork.unk_DDF_6 = 0;
                         } else {
-                            result                        = 4;
-                            data_ov122_02061504.unk_DDF_6 = 0;
+                            result              = 4;
+                            sWifiWork.unk_DDF_6 = 0;
                         }
                         break;
                     case 0xC:
                         Sound_PlaySe(0x66);
-                        data_ov122_02061504.pushedButton = hit;
+                        sWifiWork.pushedButton = hit;
                         if (Wifi_WaitTouchRelease(hit) == 0) {
-                            data_ov122_02061504.pushedButton = 0x34;
+                            sWifiWork.pushedButton = 0x34;
                         } else {
-                            data_ov122_02061504.pushedButton = 0x34;
-                            data_ov122_02061504.page         = 0;
+                            sWifiWork.pushedButton = 0x34;
+                            sWifiWork.page         = 0;
                             Wifi_FadeOut(-0x10, 1, 1);
-                            data_ov122_02061504.unk_DD4 = 0x1000;
+                            sWifiWork.unk_DD4 = 0x1000;
                             Wifi_EnterScreenMode();
                             Wifi_FadeIn(-0x10, 1, 1);
                         }
                         break;
                     case 0xD:
                         Sound_PlaySe(0x66);
-                        data_ov122_02061504.pushedButton = hit;
+                        sWifiWork.pushedButton = hit;
                         if (Wifi_WaitTouchRelease(hit) == 0) {
-                            data_ov122_02061504.pushedButton = 0x34;
+                            sWifiWork.pushedButton = 0x34;
                         } else {
-                            data_ov122_02061504.pushedButton = 0x34;
-                            if (data_ov122_0205ea24.unk_C == 0) {
-                                data_ov122_02061504.unk_E30 = 0;
-                                data_ov122_02061504.unk_E34 = 0x78;
+                            sWifiWork.pushedButton = 0x34;
+                            if (sWifiPreview.unk_C == 0) {
+                                sWifiWork.unk_E30 = 0;
+                                sWifiWork.unk_E34 = 0x78;
                                 Wifi_FadeOut(-0x10, 1, 1);
-                                data_ov122_02061504.unk_DD4 = 0x20000000;
+                                sWifiWork.unk_DD4 = 0x20000000;
                                 Wifi_EnterScreenMode();
                                 Wifi_FadeIn(-0x10, 1, 1);
                             } else {
                                 Wifi_FadeOut(-0x10, 3, 1);
-                                data_ov122_02061504.unk_DD4 = 0x2000;
+                                sWifiWork.unk_DD4 = 0x2000;
                                 Wifi_EnterScreenMode();
                                 Wifi_FadeIn(-0x10, 3, 1);
                             }
@@ -271,40 +271,40 @@ s32 Wifi_UpdateMenuInput(void) {
                         break;
                     case 0xE:
                         Sound_PlaySe(0x66);
-                        data_ov122_02061504.pushedButton = hit;
+                        sWifiWork.pushedButton = hit;
                         if (Wifi_WaitTouchRelease(hit) == 0) {
-                            data_ov122_02061504.pushedButton = 0x34;
+                            sWifiWork.pushedButton = 0x34;
                         } else {
-                            data_ov122_02061504.pushedButton = 0x34;
+                            sWifiWork.pushedButton = 0x34;
                             Wifi_FadeOut(-0x10, 3, 1);
-                            data_ov122_02061504.unk_DD4 = 0x8000;
+                            sWifiWork.unk_DD4 = 0x8000;
                             Wifi_EnterScreenMode();
                             Wifi_FadeIn(-0x10, 3, 1);
                         }
                         break;
                     case 0xF:
                         Sound_PlaySe(0x66);
-                        data_ov122_02061504.pushedButton = hit;
+                        sWifiWork.pushedButton = hit;
                         if (Wifi_WaitTouchRelease(hit) == 0) {
-                            data_ov122_02061504.pushedButton = 0x34;
+                            sWifiWork.pushedButton = 0x34;
                         } else {
-                            data_ov122_02061504.pushedButton = 0x34;
+                            sWifiWork.pushedButton = 0x34;
                             Wifi_FadeOut(-0x10, 1, 1);
-                            data_ov122_02061504.unk_DD4 = 0x4000;
+                            sWifiWork.unk_DD4 = 0x4000;
                             Wifi_EnterScreenMode();
                             Wifi_FadeIn(-0x10, 1, 1);
-                            data_ov122_02061504.unk_DDF_1 = 1;
+                            sWifiWork.unk_DDF_1 = 1;
                         }
                         break;
                     case 0x10:
                         Sound_PlaySe(0x66);
-                        data_ov122_02061504.unk_DDF_7 = 1;
+                        sWifiWork.unk_DDF_7 = 1;
                         if (Wifi_WaitTouchRelease(hit) == 0) {
-                            data_ov122_02061504.unk_DDF_7 = 0;
+                            sWifiWork.unk_DDF_7 = 0;
                         } else {
-                            data_ov122_02061504.unk_DDF_7 = 0;
+                            sWifiWork.unk_DDF_7 = 0;
                             Wifi_FadeOut(-0x10, 1, 1);
-                            data_ov122_02061504.unk_DD4 = 0x02000000;
+                            sWifiWork.unk_DD4 = 0x02000000;
                             Wifi_EnterScreenMode();
                             Wifi_FadeIn(-0x10, 1, 1);
                         }
@@ -312,13 +312,13 @@ s32 Wifi_UpdateMenuInput(void) {
                     case 0x11:
                     case 0x1A:
                         Sound_PlaySe(0x66);
-                        data_ov122_02061504.unk_DE8 = 1;
+                        sWifiWork.unk_DE8 = 1;
                         if (Wifi_WaitTouchRelease(hit) == 0) {
-                            data_ov122_02061504.unk_DE8 = 0;
+                            sWifiWork.unk_DE8 = 0;
                         } else {
-                            data_ov122_02061504.unk_DE8 = 0;
+                            sWifiWork.unk_DE8 = 0;
                             Wifi_FadeOut(-0x10, 1, 1);
-                            data_ov122_02061504.unk_DD4 = 0x400;
+                            sWifiWork.unk_DD4 = 0x400;
                             Wifi_EnterScreenMode();
                             Wifi_FadeIn(-0x10, 1, 1);
                         }
@@ -326,46 +326,46 @@ s32 Wifi_UpdateMenuInput(void) {
                     case 0x16:
                     case 0x1B:
                         Sound_PlaySe(0x66);
-                        data_ov122_02061504.unk_DE8 = 1;
+                        sWifiWork.unk_DE8 = 1;
                         if (Wifi_WaitTouchRelease(hit) == 0) {
-                            data_ov122_02061504.unk_DE8 = 0;
+                            sWifiWork.unk_DE8 = 0;
                         } else {
-                            data_ov122_02061504.unk_DE8 = 0;
+                            sWifiWork.unk_DE8 = 0;
                             Wifi_FadeOut(-0x10, 3, 1);
-                            data_ov122_02061504.unk_DD4 = 0x800;
+                            sWifiWork.unk_DD4 = 0x800;
                             Wifi_EnterScreenMode();
-                            data_ov122_02061504.unk_DD4 = 0x400;
+                            sWifiWork.unk_DD4 = 0x400;
                             Wifi_EnterScreenMode();
                             Wifi_FadeIn(-0x10, 3, 1);
                         }
                         break;
                     case 0x12:
-                        if (data_ov122_02061504.page != 0) {
+                        if (sWifiWork.page != 0) {
                             Sound_PlaySe(0x66);
-                            data_ov122_02061504.unk_DE0_4 = 1;
+                            sWifiWork.unk_DE0_4 = 1;
                             if (Wifi_WaitTouchRelease(hit) == 0) {
-                                data_ov122_02061504.unk_DE0_4 = 0;
+                                sWifiWork.unk_DE0_4 = 0;
                             } else {
-                                data_ov122_02061504.unk_DE0_4 = 0;
+                                sWifiWork.unk_DE0_4 = 0;
                                 Wifi_FadeOut(-0x10, 1, 1);
-                                data_ov122_02061504.page--;
-                                data_ov122_02061504.unk_DD4 = 0x1000;
+                                sWifiWork.page--;
+                                sWifiWork.unk_DD4 = 0x1000;
                                 Wifi_EnterScreenMode();
                                 Wifi_FadeIn(-0x10, 1, 1);
                             }
                         }
                         break;
                     case 0x13:
-                        if (data_ov122_02061504.page < data_ov122_02061504.pageCount - 1) {
+                        if (sWifiWork.page < sWifiWork.pageCount - 1) {
                             Sound_PlaySe(0x66);
-                            data_ov122_02061504.unk_DE4 = 1;
+                            sWifiWork.unk_DE4 = 1;
                             if (Wifi_WaitTouchRelease(hit) == 0) {
-                                data_ov122_02061504.unk_DE4 = 0;
+                                sWifiWork.unk_DE4 = 0;
                             } else {
-                                data_ov122_02061504.unk_DE4 = 0;
+                                sWifiWork.unk_DE4 = 0;
                                 Wifi_FadeOut(-0x10, 1, 1);
-                                data_ov122_02061504.page++;
-                                data_ov122_02061504.unk_DD4 = 0x1000;
+                                sWifiWork.page++;
+                                sWifiWork.unk_DD4 = 0x1000;
                                 Wifi_EnterScreenMode();
                                 Wifi_FadeIn(-0x10, 1, 1);
                             }
@@ -373,137 +373,137 @@ s32 Wifi_UpdateMenuInput(void) {
                         break;
                     case 0x14:
                         Sound_PlaySe(0x66);
-                        data_ov122_0205ea24.pushed = hit;
-                        if (data_ov122_0205ea24.unk_0 == 0) {
-                            data_ov122_0205ea24.unk_0 = data_ov122_0205ea24.unk_C - 1;
+                        sWifiPreview.pushed = hit;
+                        if (sWifiPreview.unk_0 == 0) {
+                            sWifiPreview.unk_0 = sWifiPreview.unk_C - 1;
                         } else {
-                            data_ov122_0205ea24.unk_0 = data_ov122_0205ea24.unk_0 - 1;
+                            sWifiPreview.unk_0 -= 1;
                         }
-                        data_ov122_02061504.unk_DD4 = 0x2000;
+                        sWifiWork.unk_DD4 = 0x2000;
                         Wifi_EnterScreenMode();
                         break;
                     case 0x15:
                         Sound_PlaySe(0x66);
-                        data_ov122_0205ea24.pushed = hit;
-                        if (data_ov122_0205ea24.unk_0 >= data_ov122_0205ea24.unk_C - 1) {
-                            data_ov122_0205ea24.unk_0 = 0;
+                        sWifiPreview.pushed = hit;
+                        if (sWifiPreview.unk_0 >= sWifiPreview.unk_C - 1) {
+                            sWifiPreview.unk_0 = 0;
                         } else {
-                            data_ov122_0205ea24.unk_0 = data_ov122_0205ea24.unk_0 + 1;
+                            sWifiPreview.unk_0 += 1;
                         }
-                        data_ov122_02061504.unk_DD4 = 0x2000;
+                        sWifiWork.unk_DD4 = 0x2000;
                         Wifi_EnterScreenMode();
                         break;
                     case 0x17:
                     case 0x18:
                         Sound_PlaySe(0x88);
-                        data_ov122_0205ebb0.pushed = hit;
-                        if (Wifi_ScrollByArrow(hit, &data_ov122_0205efcc) == 0) {
+                        sWifiRewardList.pushed = hit;
+                        if (Wifi_ScrollByArrow(hit, &sWifiRewardScrollbar) == 0) {
                             data_ov122_0205dca8 = 0xFFFF;
                         }
                         break;
                     case 0x19:
                         data_ov122_0205dca8 = 0xFFFF;
-                        Wifi_DragScrollbar(&tp, &data_ov122_0205efcc);
+                        Wifi_DragScrollbar(&tp, &sWifiRewardScrollbar);
                         break;
                     case 0x1C:
                         data_ov122_0205dca8 = 0xFFFF;
                         Sound_PlaySe(0x81);
-                        data_ov122_02061504.unk_DD4 = 0x8000;
+                        sWifiWork.unk_DD4 = 0x8000;
                         Wifi_EnterScreenMode();
                         break;
                     case 0x1D:
                         data_ov122_0205dca8 = 0xFFFF;
                         Sound_PlaySe(0x81);
-                        data_ov122_02061504.unk_DD4 = 0x10000;
+                        sWifiWork.unk_DD4 = 0x10000;
                         Wifi_EnterScreenMode();
                         break;
                     case 0x1E:
                         data_ov122_0205dca8 = 0xFFFF;
                         Sound_PlaySe(0x81);
-                        data_ov122_02061504.unk_DD4 = 0x40000;
+                        sWifiWork.unk_DD4 = 0x40000;
                         Wifi_EnterScreenMode();
                         break;
                     case 0x1F:
                     case 0x20:
                         Sound_PlaySe(0x88);
-                        data_ov122_0205ff20.pushed = hit;
-                        if (Wifi_ScrollByArrow(hit, &data_ov122_020606ac) == 0) {
+                        sWifiList3.pushed = hit;
+                        if (Wifi_ScrollByArrow(hit, &sWifiList3Scrollbar) == 0) {
                             data_ov122_0205dca8 = 0xFFFF;
                         }
                         break;
                     case 0x21:
                         data_ov122_0205dca8 = 0xFFFF;
-                        Wifi_DragScrollbar(&tp, &data_ov122_020606ac);
+                        Wifi_DragScrollbar(&tp, &sWifiList3Scrollbar);
                         break;
                     case 0x22:
                     case 0x23:
                         data_ov122_0205dca8 = 0xFFFF;
-                        enabled             = data_ov122_0205ff20.slots[data_ov122_0205ff20.scroll + hit - 0x22].b0;
+                        enabled             = sWifiList3.slots[sWifiList3.scroll + hit - 0x22].b0;
                         if (enabled != 0) {
                             Wifi_ClearSelectionListA();
-                            slot                               = data_ov122_0205ff20.scroll + hit - 0x22;
-                            data_ov122_0205ff20.slots[slot].b1 = 1;
-                            data_ov122_02060620.unk_88         = (s16) data_ov122_0205ff20.scroll + hit - 0x22;
+                            slot                      = sWifiList3.scroll + hit - 0x22;
+                            sWifiList3.slots[slot].b1 = 1;
+                            sWifiList3Tail.unk_88     = (s16) sWifiList3.scroll + hit - 0x22;
                             Sound_PlaySe(0x66);
-                            data_ov122_02060620.kind    = 0;
-                            data_ov122_02061504.unk_DD4 = 0x20000;
+                            sWifiList3Tail.kind = 0;
+                            sWifiWork.unk_DD4   = 0x20000;
                             Wifi_EnterScreenMode();
                         }
                         break;
                     case 0x24:
                     case 0x25:
                         data_ov122_0205dca8 = 0xFFFF;
-                        enabled             = data_ov122_0205ff20.slots[data_ov122_0205ff20.scroll + hit - 0x24].b0;
+                        enabled             = sWifiList3.slots[sWifiList3.scroll + hit - 0x24].b0;
                         if (enabled != 0) {
                             Wifi_ClearSelectionListA();
-                            slot                               = data_ov122_0205ff20.scroll + hit - 0x24;
-                            data_ov122_0205ff20.slots[slot].b2 = 1;
-                            data_ov122_02060620.unk_88         = (s16) data_ov122_0205ff20.scroll + hit - 0x24;
+                            slot                      = sWifiList3.scroll + hit - 0x24;
+                            sWifiList3.slots[slot].b2 = 1;
+                            sWifiList3Tail.unk_88     = (s16) sWifiList3.scroll + hit - 0x24;
                             Sound_PlaySe(0x66);
-                            data_ov122_02060620.kind    = 1;
-                            data_ov122_02061504.unk_DD4 = 0x20000;
+                            sWifiList3Tail.kind = 1;
+                            sWifiWork.unk_DD4   = 0x20000;
                             Wifi_EnterScreenMode();
                         }
                         break;
                     case 0x26:
                     case 0x27:
                         Sound_PlaySe(0x88);
-                        data_ov122_0205f780.pushed = hit;
-                        if (Wifi_ScrollByArrow(hit, &data_ov122_0205ff0c) == 0) {
+                        sWifiList4.pushed = hit;
+                        if (Wifi_ScrollByArrow(hit, &sWifiList4Scrollbar) == 0) {
                             data_ov122_0205dca8 = 0xFFFF;
                         }
                         break;
                     case 0x28:
                         data_ov122_0205dca8 = 0xFFFF;
-                        Wifi_DragScrollbar(&tp, &data_ov122_0205ff0c);
+                        Wifi_DragScrollbar(&tp, &sWifiList4Scrollbar);
                         break;
                     case 0x29:
                     case 0x2A:
                     case 0x2B:
                         data_ov122_0205dca8 = 0xFFFF;
-                        enabled             = data_ov122_0205f780.slots[data_ov122_0205f780.scroll + hit - 0x29].b0;
+                        enabled             = sWifiList4.slots[sWifiList4.scroll + hit - 0x29].b0;
                         if (enabled != 0) {
                             Wifi_ClearSelectionListB();
-                            slot                               = data_ov122_0205f780.scroll + hit - 0x29;
-                            data_ov122_0205f780.slots[slot].b1 = 1;
-                            data_ov122_0205fe80.unk_88         = (s16) data_ov122_0205f780.scroll + hit - 0x29;
+                            slot                      = sWifiList4.scroll + hit - 0x29;
+                            sWifiList4.slots[slot].b1 = 1;
+                            sWifiList4Tail.unk_88     = (s16) sWifiList4.scroll + hit - 0x29;
                             Sound_PlaySe(0x66);
-                            data_ov122_0205fe80.kind    = 2;
-                            data_ov122_02061504.unk_DD4 = 0x80000;
+                            sWifiList4Tail.kind = 2;
+                            sWifiWork.unk_DD4   = 0x80000;
                             Wifi_EnterScreenMode();
                         }
                         break;
                     case 0x2C:
                     case 0x2D:
                         Sound_PlaySe(0x88);
-                        data_ov122_0205efe0.pushed = hit;
-                        if (Wifi_ScrollByArrow(hit, &data_ov122_0205f76c) == 0) {
+                        sWifiRankingList.pushed = hit;
+                        if (Wifi_ScrollByArrow(hit, &sWifiRankingScrollbar) == 0) {
                             data_ov122_0205dca8 = 0xFFFF;
                         }
                         break;
                     case 0x2E:
                         data_ov122_0205dca8 = 0xFFFF;
-                        Wifi_DragScrollbar(&tp, &data_ov122_0205f76c);
+                        Wifi_DragScrollbar(&tp, &sWifiRankingScrollbar);
                         break;
                 }
                 if (data_ov122_0205dca8 == 0xFFFF) {
@@ -517,15 +517,15 @@ s32 Wifi_UpdateMenuInput(void) {
             }
         }
     } else {
-        data_ov122_0205dca8        = 0x20;
-        inputLock                  = 0;
-        data_ov122_0205ea24.pushed = 0x34;
-        data_ov122_0205ebb0.pushed = 0x34;
-        data_ov122_0205ff20.pushed = 0x34;
-        data_ov122_0205f780.pushed = 0x34;
-        data_ov122_0205efe0.pushed = 0x34;
+        data_ov122_0205dca8     = 0x20;
+        inputLock               = 0;
+        sWifiPreview.pushed     = 0x34;
+        sWifiRewardList.pushed  = 0x34;
+        sWifiList3.pushed       = 0x34;
+        sWifiList4.pushed       = 0x34;
+        sWifiRankingList.pushed = 0x34;
     }
-    data_ov122_02061504.unk_E2C = result;
+    sWifiWork.unk_E2C = result;
     return result;
 }
 }

@@ -1,23 +1,23 @@
+#include "game_state.h"
 #include "m2c.h"
 
-s32 GetRnd();                          /* extern */
-s32 SetObjGo(M2C_UNK);                   /* extern */
-M2C_UNK SetObjWaitAndGo(M2C_UNK, s32);          /* extern */
-s32 GetTargetObj();                          /* extern */
-M2C_UNK changeOcc(M2C_UNK, M2C_UNK, s32, M2C_UNK); /* extern */
-extern M2C_UNK data_ov003_020b0cf0;
+s32 GetRnd();
+s32 SetObjGo(Unit *);
+s32 SetObjWaitAndGo(Unit *, s32);
+s32 GetTargetObj();
+s32 changeOcc(s32, Unit *, s32, s32);
 
-void UnitLogicB_OnBlocked_TargetOrWait(M2C_UNK arg0, s32 arg1) {
-    if (arg1 == GetTargetObj()) {
-        if (((u32) (M2C_FIELD(((u8 *) &data_ov003_020b0cf0 + (arg1 * 0x110)), s32 *, 8) << 5) >> 0x1C) == 7) {
-            changeOcc(0, arg0, 0, 0);
+void UnitLogicB_OnBlocked_TargetOrWait(Unit *self, s32 obstacle) {
+    if (obstacle == GetTargetObj()) {
+        if (gUnits[obstacle].nation == 7) {
+            changeOcc(0, self, 0, 0);
             return;
         }
-        changeOcc(3, arg0, arg1, 0);
+        changeOcc(3, self, obstacle, 0);
         return;
     }
-    if (SetObjGo(arg0) != 0) {
+    if (SetObjGo(self) != 0) {
         return;
     }
-    SetObjWaitAndGo(arg0, (GetRnd() & 0x1F) + 0x1E);
+    SetObjWaitAndGo(self, (GetRnd() & 0x1F) + 0x1E);
 }

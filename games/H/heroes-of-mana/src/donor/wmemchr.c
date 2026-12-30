@@ -21,9 +21,9 @@ L_213c9d0:
         return r0;
     }
 L_213c9d4:
-    r0 = (r0 + 0x2u);
+    r0 += 0x2u;
 L_213c9d8:
-    r2    = (r2 - 0x1u);
+    r2 -= 0x1u;
     cmp_a = r2;
     cmp_b = 0;
 L_213c9dc:

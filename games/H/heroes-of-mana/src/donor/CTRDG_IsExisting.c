@@ -76,8 +76,8 @@ BOOL CTRDG_IsExisting(void) {
     BOOL retval = 1;
     CTRDGLockByProc lockInfo;
 
-    CTRDGHeader *chp     = ((CTRDGHeader *) 0x08000000);
-    CTRDGModuleInfo *cip = ((CTRDGModuleInfo *) (0x02000000 + 0x007ffc30));
+    CTRDGHeader *chp     = (CTRDGHeader *) 0x08000000;
+    CTRDGModuleInfo *cip = (CTRDGModuleInfo *) (0x02000000 + 0x007ffc30);
 
     if (cip->moduleID.raw == 0xffff) {
         return 0;

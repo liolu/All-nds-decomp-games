@@ -1,29 +1,29 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
-typedef struct E {
-    u32 w0;
-    u32 pad0 : 23;
-    u32 sel : 4;
-    u32 pad1 : 5;
-    u8 pad[0x2dc];
+typedef struct UnitListScreen {
+    u32 unk_0;
+    u32 unk_4_0 : 23;
+    u32 selectedListUnit : 4;
+    u32 unk_4_27 : 5;
+    u8 unk_8[0x2dc];
     struct {
         s32 pal;
-        s32 b;
-        s32 c;
-    } ent[16];
-} E;
+        s32 unk_4;
+        s32 unk_8;
+    } palettes[16];
+} UnitListScreen;
 void SetExtObjPaletteData(s32, s32, s32, s32);
-extern E *data_ov109_020ea320;
-void changeUnitListSel(s32 n) {
-    s32 s;
-    s = data_ov109_020ea320->sel;
-    if (s != 0) {
-        if (data_ov109_020ea320->ent[s].pal != 0) {
-            SetExtObjPaletteData(data_ov109_020ea320->ent[s].pal, (s + 0x2f) << 5, 0x20, 0);
+extern UnitListScreen *gShipScreen;
+void changeUnitListSel(s32 unitNo) {
+    s32 oldSel;
+    oldSel = gShipScreen->selectedListUnit;
+    if (oldSel != 0) {
+        if (gShipScreen->palettes[oldSel].pal != 0) {
+            SetExtObjPaletteData(gShipScreen->palettes[oldSel].pal, (oldSel + 0x2f) << 5, 0x20, 0);
         }
-        data_ov109_020ea320->sel = 0;
+        gShipScreen->selectedListUnit = 0;
     }
-    if (n != 0) {
-        data_ov109_020ea320->sel = n;
+    if (unitNo != 0) {
+        gShipScreen->selectedListUnit = unitNo;
     }
 }

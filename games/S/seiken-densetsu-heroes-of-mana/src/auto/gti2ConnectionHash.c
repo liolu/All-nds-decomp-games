@@ -1,9 +1,9 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-u32 gti2ConnectionHash(void **arg0, u32 arg1) {
-    void *temp_r2;
+u32 gti2ConnectionHash(void **element, u32 numBuckets) {
+    void *connection;
 
-    temp_r2 = *arg0;
-    return (u32) (M2C_FIELD(temp_r2, s32 *, 0) * M2C_FIELD(temp_r2, u16 *, 4)) % arg1;
+    connection = *element;
+    return (u32) (M2C_FIELD(connection, s32 *, 0) * M2C_FIELD(connection, u16 *, 4)) % numBuckets;
 }

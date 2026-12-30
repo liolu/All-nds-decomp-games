@@ -1,15 +1,11 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
-typedef struct {
-    u32 f : 1;
-    u8 pad[0x10c];
-} Obj;
-extern Obj data_ov003_020acb90[];
 s32 GetEmptyObjWork(void) {
     s32 i;
-    Obj *p = data_ov003_020acb90;
+    Unit *p = gUnits;
     for (i = 0; i < 0x42; i++, p++) {
-        if (!p->f) {
+        if (!p->active) {
             return i;
         }
     }

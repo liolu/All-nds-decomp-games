@@ -1,8 +1,8 @@
 #include "m2c.h"
 
-void DWCi_InputRect(s16 arg0, s16 arg1, s16 arg2, s16 arg3, void *arg4) {
-    M2C_FIELD(arg4, s16 *, 0) = arg0;
-    M2C_FIELD(arg4, s16 *, 2) = arg1;
-    M2C_FIELD(arg4, s16 *, 4) = arg2;
-    M2C_FIELD(arg4, s16 *, 6) = arg3;
+void DWCi_InputRect(s16 left, s16 top, s16 right, s16 bottom, void *rect) {
+    M2C_FIELD(rect, s16 *, 0) = left;
+    M2C_FIELD(rect, s16 *, 2) = top;
+    M2C_FIELD(rect, s16 *, 4) = right;
+    M2C_FIELD(rect, s16 *, 6) = bottom;
 }

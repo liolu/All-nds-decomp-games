@@ -1,47 +1,43 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-typedef struct E {
-    u32 f : 5;
-    u32 q : 3;
-    u32 g : 1;
-    u32 h : 23;
-    u8 b4;
-    u8 b5;
+typedef struct EventUnitEntry {
+    u32 groupNo : 5;
+    u32 unk_0_5 : 3;
+    u32 isExtra : 1;
+    u32 unk_0_9 : 23;
+    u8 unk_4;
+    u8 charNo;
     u8 pad[10];
-} E;
-typedef struct T {
+} EventUnitEntry;
+typedef struct EventUnitList {
     u32 pad;
-    s32 n;
-    E e[1];
-} T;
-typedef struct R {
-    u8 pad[0x20];
-    u32 f;
-} R;
-extern R *data_ov000_02051548;
+    s32 count;
+    EventUnitEntry entries[1];
+} EventUnitList;
 s32 Get_aONEOBJadrsByCharno(s32);
-void AppearOneUnit(E *, s32);
+void AppearOneUnit(EventUnitEntry *, s32);
 
-void SetEventObjPosOne(T *t, u32 no) {
-    E *p  = t->e;
-    s32 n = t->n;
-    s32 id;
-    if (n != 0) {
+void SetEventObjPosOne(EventUnitList *list, u32 groupNo) {
+    EventUnitEntry *entry = list->entries;
+    s32 count             = list->count;
+    s32 charNo;
+    if (count != 0) {
         do {
-            if (no == (p->f)) {
-                if (p->g) {
-                    id = p->b5 + 0xF00;
+            if (groupNo == entry->groupNo) {
+                if (entry->isExtra) {
+                    charNo = entry->charNo + 0xF00;
                 } else {
-                    id = p->b5;
+                    charNo = entry->charNo;
                 }
-                if (Get_aONEOBJadrsByCharno(id) == 0) {
-                    AppearOneUnit(p, id);
+                if (Get_aONEOBJadrsByCharno(charNo) == 0) {
+                    AppearOneUnit(entry, charNo);
                 }
             }
-            p++;
-            n--;
-        } while (n != 0);
+            entry++;
+            count--;
+        } while (count != 0);
     }
-    data_ov000_02051548->f &= ~0x10000;
+    gBattle->eventUnitsFadeIn = 0;
 }

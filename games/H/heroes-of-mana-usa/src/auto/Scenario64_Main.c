@@ -1,25 +1,11 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef int s32;
+#include "game_state.h"
 
 typedef struct {
     s32 w[7];
-} Pos7;
-typedef struct {
-    u8 pad00[0x8c];
-    u32 f8c;
-    s32 f90;
-    u8 pad1[0xd0 - 0x94];
-    u32 fd0;
-    u32 fd4;
-    u8 pad2[0x760 - 0xd8];
-    u32 f760;
-} Glob;
+} PartyPosList;
 
-extern Glob *data_ov000_02051548;
-extern Pos7 data_ov069_020d07e4;
-extern Pos7 data_ov069_020d0800;
+extern PartyPosList gScenario64PartyXTable;
+extern PartyPosList gScenario64PartyZTable;
 
 void InitializeOtherKuniAndUnit(void);
 void InitializeKuniAndUnit(void);
@@ -39,7 +25,7 @@ void SelectCarisumaChar(void);
 void Routine_SetEvPos(s32);
 void WaitSyncCounter(s32);
 void ObjSet(s32, s32, s32, s32);
-void MTG_CarisumaPosArrange(Pos7 *, Pos7 *);
+void MTG_CarisumaPosArrange(PartyPosList *, PartyPosList *);
 void CameraMoveAndWait(s32, s32, s32, s32, s32, s32, s32);
 void Routine_FadeInAll(void);
 void KuniNameSet(s32, s32);
@@ -60,20 +46,20 @@ void MTG_FreeBattleEnd2(s32);
 void EndScriptRoutine(void);
 
 void Scenario64_Main(void) {
-    Pos7 a = data_ov069_020d07e4;
-    Pos7 b = data_ov069_020d0800;
-    s32 f1 = 0;
-    s32 f2 = 0;
-    s32 t  = 0;
-    s32 f3 = 0;
+    PartyPosList partyX = gScenario64PartyXTable;
+    PartyPosList partyZ = gScenario64PartyZTable;
+    s32 aiOrdered       = 0;
+    s32 triggerSeen     = 0;
+    s32 triggerTime     = 0;
+    s32 triggerArmed    = 0;
 
     for (;;) {
-        switch ((u32) (u16) data_ov000_02051548->fd4) {
+        switch (gBattle->step) {
             default:
                 InitializeOtherKuniAndUnit();
-                if ((data_ov000_02051548->fd0 << 26) >> 31) {
+                if (gBattle->flag_D0_5) {
                     InitializeKuniAndUnit();
-                    data_ov000_02051548->f90 = 0x1a;
+                    gBattle->storyProgress = 0x1a;
                     SG_setParty();
                 }
                 Routine_FadeOutAll();
@@ -89,13 +75,13 @@ void Scenario64_Main(void) {
                 MTG_BGM_FadeOutAndChange(0x28);
                 ObjSet_allclear();
                 SetUpCarisumaSally();
-                data_ov000_02051548->fd0 = (data_ov000_02051548->fd0 & ~0x1e000) | 0x6000;
+                gBattle->mode_D0_13 = 3;
                 Routine_SetEvPosMode(2);
                 SelectCarisumaChar();
                 Routine_SetEvPos(0);
                 WaitSyncCounter(10);
                 ObjSet(0, 5, 0, 0);
-                MTG_CarisumaPosArrange(&a, &b);
+                MTG_CarisumaPosArrange(&partyX, &partyZ);
                 WaitSyncCounter(10);
                 CameraMoveAndWait(1, 0, 0x16, 0x20, 0x3e8, 0x41a, 0xbe);
                 WaitSyncCounter(10);
@@ -107,23 +93,23 @@ void Scenario64_Main(void) {
                 EventDurringTitle(0x1901);
             case 0x1901:
                 if (GetUnitStatus(0xb) == 0) {
-                    data_ov000_02051548->fd4 = (data_ov000_02051548->fd4 & 0xffff0000) | 0x195c;
+                    gBattle->step = 0x195c;
                 } else if (GetUnitStatus(0x10) == 1) {
-                    data_ov000_02051548->fd4 = (data_ov000_02051548->fd4 & 0xffff0000) | 0x1962;
+                    gBattle->step = 0x1962;
                 } else {
-                    if (GetClearTimer() > 0x1e0 && f1 == 0) {
-                        f1 = 1;
+                    if (GetClearTimer() > 0x1e0 && aiOrdered == 0) {
+                        aiOrdered = 1;
                         Scenario64_SetEnemyAiOrder(3);
                     }
-                    if ((data_ov000_02051548->f8c & 4) == 4 && f2 == 0) {
-                        f2 = 1;
-                        t  = GetClearTimer();
+                    if ((gBattle->scriptFlags & 4) == 4 && triggerSeen == 0) {
+                        triggerSeen = 1;
+                        triggerTime = GetClearTimer();
                     }
-                    if (GetClearTimer() - t > 30 && f3 == 0 && f2 == 1) {
-                        f3 = 1;
-                        data_ov000_02051548->f8c |= 8;
+                    if (GetClearTimer() - triggerTime > 30 && triggerArmed == 0 && triggerSeen == 1) {
+                        triggerArmed = 1;
+                        gBattle->scriptFlags |= 8;
                     }
-                    if (checkRectPosUnit(0x10, 0x21, 0, 0x22, 6) != 0 && f3 == 1) {
+                    if (checkRectPosUnit(0x10, 0x21, 0, 0x22, 6) != 0 && triggerArmed == 1) {
                         MTG_StartEvent();
                         WaitSyncCounter(0x1e);
                         CameraMoveAndWait(0x3c, 1, 0x10, 0, -1, -1, -1);
@@ -133,11 +119,11 @@ void Scenario64_Main(void) {
                         MessagePutAndWait(0x138b);
                         WaitSyncCounter(0x3c);
                         MTG_ReturnDarkScreen();
-                        data_ov000_02051548->fd4 = (data_ov000_02051548->fd4 & 0xffff0000) | 0x1962;
+                        gBattle->step = 0x1962;
                     } else {
-                        data_ov000_02051548->f760 &= ~1;
+                        gBattle->scriptAwake = 0;
                         OS_SleepThread(0);
-                        data_ov000_02051548->fd4 = (data_ov000_02051548->fd4 & 0xffff0000) | 0x1901;
+                        gBattle->step = 0x1901;
                     }
                 }
                 continue;

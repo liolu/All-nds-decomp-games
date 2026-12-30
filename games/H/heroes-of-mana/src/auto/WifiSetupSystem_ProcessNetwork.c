@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-M2C_UNK WifiSetupServer_Process();                      /* extern */
-s32 WifiSetupDwcError_GetType(M2C_UNK, M2C_UNK);          /* extern */
+s32 WifiSetupServer_Process();
+s32 WifiSetupDwcError_GetType(s32, s32);
 
 s32 WifiSetupSystem_ProcessNetwork(void) {
     WifiSetupServer_Process();

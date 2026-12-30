@@ -1,25 +1,14 @@
 #include "m2c.h"
+#include "ov118_state.h"
 
-typedef struct {
-    s32 a;
-    s16 b;
-    s16 pad;
-} Item;
-
-typedef struct {
-    u8 pad[0x14C];
-    s32 flags;
-    Item items[0x80];
-} Data;
-
-extern Data data_ov118_020e31c0;
+extern StoryWork sStoryWork;
 
 void Story_ClearOam(void) {
-    s32 var_ip;
+    s32 i;
 
-    for (var_ip = 0; var_ip < 0x80; var_ip++) {
-        data_ov118_020e31c0.items[var_ip].a = 0x200;
-        data_ov118_020e31c0.items[var_ip].b = 0;
+    for (i = 0; i < 0x80; i++) {
+        sStoryWork.oam[i].attr01 = 0x200;
+        sStoryWork.oam[i].attr2  = 0;
     }
-    data_ov118_020e31c0.flags &= 0xFFFFF807;
+    sStoryWork.bits_14C &= 0xFFFFF807;
 }

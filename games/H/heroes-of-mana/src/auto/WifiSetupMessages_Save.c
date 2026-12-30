@@ -1,5 +1,5 @@
 #include "m2c.h"
 
-void WifiSetupMessages_Save(void *arg0, void **arg1) {
-    M2C_FIELD(*arg1, M2C_UNK(**)(void **, M2C_UNK), 0x20)(arg1, 1);
+void WifiSetupMessages_Save(void *self, void **client) {
+    M2C_FIELD(*client, s32(**)(void **, s32), 0x20)(client, 1);
 }

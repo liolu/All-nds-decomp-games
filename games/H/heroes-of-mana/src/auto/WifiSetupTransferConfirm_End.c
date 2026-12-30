@@ -1,34 +1,34 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK WifiSetupMessage_Hide();                      /* extern */
-M2C_UNK WifiSetupApp_SetTransition(M2C_UNK, M2C_UNK);      /* extern */
-M2C_UNK WifiSetupApp_SetStateFunc(M2C_UNK *);             /* extern */
-s32 WifiSetupTransfer_IsFinished();                          /* extern */
-M2C_UNK DWCi_FNTlDeleteBgLcd(M2C_UNK);               /* extern */
-M2C_UNK DWCi_GXlInvisible(M2C_UNK, M2C_UNK);      /* extern */
-extern u8 data_ov123_020e4630;
-extern u8 data_ov123_020e4634;
-extern M2C_UNK WifiSetupOptions_Init;
-extern M2C_UNK WifiSetupTransferring_Init;
-extern M2C_UNK WifiSetupTransferFailed_Init;
+s32 WifiSetupMessage_Hide();
+s32 WifiSetupApp_SetTransition(s32, s32);
+s32 WifiSetupApp_SetStateFunc(s32 *);
+s32 WifiSetupTransfer_IsFinished();
+s32 DWCi_FNTlDeleteBgLcd(s32);
+s32 DWCi_GXlInvisible(s32, s32);
+extern u8 sTransferConfirmEvent;
+extern u8 sTransferConfirmChoice;
+extern s32 WifiSetupOptions_Init;
+extern s32 WifiSetupTransferring_Init;
+extern s32 WifiSetupTransferFailed_Init;
 
 void WifiSetupTransferConfirm_End(void) {
-    if (((data_ov123_020e4630 != 0) || (data_ov123_020e4634 == 0)) && (WifiSetupTransfer_IsFinished() == 0)) {
+    if (((sTransferConfirmEvent != 0) || (sTransferConfirmChoice == 0)) && (WifiSetupTransfer_IsFinished() == 0)) {
         return;
     }
     DWCi_FNTlDeleteBgLcd(0);
     DWCi_GXlInvisible(0, 0x15);
-    if (data_ov123_020e4634 == 0) {
+    if (sTransferConfirmChoice == 0) {
         WifiSetupMessage_Hide();
         DWCi_GXlInvisible(1, 1);
     }
     WifiSetupApp_SetTransition(0, 1);
-    if (data_ov123_020e4630 != 0) {
+    if (sTransferConfirmEvent != 0) {
         WifiSetupApp_SetStateFunc(&WifiSetupTransferFailed_Init);
         return;
     }
-    if (data_ov123_020e4634 == 0) {
+    if (sTransferConfirmChoice == 0) {
         DWCi_GXlInvisible(1, 1);
         WifiSetupApp_SetStateFunc(&WifiSetupOptions_Init);
         return;

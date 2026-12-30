@@ -1,17 +1,17 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-extern s32 data_ov117_020ec7f8;
+extern s32 sMemoTopicList;
 
 void Memo_ClearTopicMarks(void) {
-    s32 *var_r2;
-    s32 var_r1;
+    s32 *flags;
+    s32 i;
 
-    var_r2 = &data_ov117_020ec7f8;
-    var_r1 = 0;
+    flags = &sMemoTopicList;
+    i     = 0;
     do {
-        var_r1 += 1;
-        *var_r2 &= ~4;
-        var_r2 = (void *) ((u8 *) (u8 *) var_r2 + 8);
-    } while (var_r1 < 0x64);
+        i += 1;
+        *flags &= ~4;
+        flags = (void *) ((u8 *) (u8 *) flags + 8);
+    } while (i < 0x64);
 }

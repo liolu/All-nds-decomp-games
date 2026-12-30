@@ -1,50 +1,37 @@
 /* compiler: 1.2/sp3 -O2,p */
 #include "m2c.h"
-
-typedef struct {
-    u8 p0[0x100];
-    u8 ent[0x100];
-    u16 f200;
-    u16 f202;
-    u8 p1[4];
-    s32 tbl[16];
-    u8 p2[0xa93 - 0x248];
-    u8 fa93;
-    s32 fa94;
-} G;
-
-extern G *data_ov123_020e46ec;
+#include "ov123_state.h"
 
 void WifiSetupMove_ReceiveProgress(void) {
-    s32 temp_r7;
-    s32 var_ip;
+    s32 packet;
+    s32 i;
 
-    var_ip = 0;
+    i = 0;
     do {
-        if (data_ov123_020e46ec->tbl[var_ip] != 0) {
-            temp_r7 = (var_ip * 0x44) + (s32) (data_ov123_020e46ec->ent);
-            if (var_ip == 1) {
-                if (data_ov123_020e46ec->fa93 == 1) {
-                    if (*(u16 *) temp_r7 != 0x10) {
+        if (sMoveWork->unk_208[i] != 0) {
+            packet = (i * 0x44) + (s32) (sMoveWork->unk_100);
+            if (i == 1) {
+                if (sMoveWork->unk_A93_u8 == 1) {
+                    if (*(u16 *) packet != 0x10) {
                         return;
                     }
-                    data_ov123_020e46ec->fa94 = data_ov123_020e46ec->fa94 + 1;
-                    if (!(data_ov123_020e46ec->fa94 & 1)) {
-                        data_ov123_020e46ec->f200 = data_ov123_020e46ec->f200 + 1;
-                        if (data_ov123_020e46ec->f200 >= 0x24) {
-                            data_ov123_020e46ec->f200 = 0;
+                    sMoveWork->recvCount += 1;
+                    if (!(sMoveWork->recvCount & 1)) {
+                        sMoveWork->unk_200 += 1;
+                        if (sMoveWork->unk_200 >= 0x24) {
+                            sMoveWork->unk_200 = 0;
                         }
                     }
                 } else {
-                    data_ov123_020e46ec->f202 = 0xBC;
-                    if (*(u16 *) temp_r7 == 0xBD) {
-                        data_ov123_020e46ec->fa93 = 1;
-                        data_ov123_020e46ec->f200 = 0;
-                        data_ov123_020e46ec->fa94 = 0;
+                    sMoveWork->unk_202 = 0xBC;
+                    if (*(u16 *) packet == 0xBD) {
+                        sMoveWork->unk_A93_u8 = 1;
+                        sMoveWork->unk_200    = 0;
+                        sMoveWork->recvCount  = 0;
                     }
                 }
             }
         }
-        var_ip += 1;
-    } while (var_ip < 0x10);
+        i += 1;
+    } while (i < 0x10);
 }

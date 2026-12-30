@@ -1,24 +1,24 @@
+#include "game_state.h"
 #include "m2c.h"
 
-s32 GetGameLevelMode();                          /* extern */
-extern void *data_ov000_0204d468;
+s32 GetGameLevelMode();
 
 void Scenario19_SetLevelFields6CTo78(void) {
-    s32 temp_r0;
+    s32 levelMode;
 
-    temp_r0 = GetGameLevelMode();
-    switch (temp_r0) {                              /* irregular */
+    levelMode = GetGameLevelMode();
+    switch (levelMode) {                              /* irregular */
         case 0:
-            M2C_FIELD(data_ov000_0204d468, s32 *, 0x6C) = 3;
-            M2C_FIELD(data_ov000_0204d468, s32 *, 0x70) = 0x19;
-            M2C_FIELD(data_ov000_0204d468, s32 *, 0x74) = 5;
-            M2C_FIELD(data_ov000_0204d468, s32 *, 0x78) = 0xE;
+            gBattle->aiMinSameTypeUnits = 3;
+            gBattle->aiMinUnitsForType5 = 0x19;
+            gBattle->aiMaxUnitsForType6 = 5;
+            gBattle->aiMinTotalUnits    = 0xE;
             return;
         case 1:
-            M2C_FIELD(data_ov000_0204d468, s32 *, 0x6C) = 3;
-            M2C_FIELD(data_ov000_0204d468, s32 *, 0x70) = 0x19;
-            M2C_FIELD(data_ov000_0204d468, s32 *, 0x74) = 5;
-            M2C_FIELD(data_ov000_0204d468, s32 *, 0x78) = 0xE;
+            gBattle->aiMinSameTypeUnits = 3;
+            gBattle->aiMinUnitsForType5 = 0x19;
+            gBattle->aiMaxUnitsForType6 = 5;
+            gBattle->aiMinTotalUnits    = 0xE;
             return;
     }
 }

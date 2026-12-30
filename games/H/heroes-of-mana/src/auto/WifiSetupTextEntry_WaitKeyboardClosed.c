@@ -1,10 +1,7 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
+#include "ov123_state.h"
 
-typedef struct L {
-    u8 pad[0x2A];
-    u8 b;
-} L;
 typedef struct F {
     s32 a[2];
     s32 idx;
@@ -13,8 +10,7 @@ s32 WifiSetupKeyboard_Exists(void);
 void WifiSetupApp_GetScreenArgs(s32, s32 *);
 void WifiSetupApp_SetStateFunc(void *);
 void WifiSetupDialog_Open(s32, s32, s32, s32, s32);
-extern s32 data_ov123_020d7f54[];
-extern L *data_ov123_020e4658;
+extern s32 sTextEntryMessageIds[];
 extern u8 WifiSetupTextEntry_WaitErrorDialog[];
 extern u8 WifiSetupTextEntry_WaitConfirmDialog[];
 extern u8 WifiSetupTextEntry_End[];
@@ -22,12 +18,12 @@ extern u8 WifiSetupTextEntry_End[];
 void WifiSetupTextEntry_WaitKeyboardClosed(void) {
     F f;
     u8 t;
-    f.a[0] = data_ov123_020d7f54[0];
-    f.a[1] = data_ov123_020d7f54[1];
+    f.a[0] = sTextEntryMessageIds[0];
+    f.a[1] = sTextEntryMessageIds[1];
     if (WifiSetupKeyboard_Exists() != 0) {
         return;
     }
-    t = data_ov123_020e4658->b;
+    t = sTextEntry->dialogResult;
     if (t == 0) {
         WifiSetupApp_SetStateFunc(WifiSetupTextEntry_End);
         return;

@@ -1,8 +1,8 @@
 #include "m2c.h"
 
 typedef struct {
-    s32 a, b;
-} P;
-void EventBootData_GetCountRange(P *a, P *b) {
-    *a = *(P *) ((u8 *) b + 0x14);
+    s32 min, max;
+} IntRange;
+void EventBootData_GetCountRange(IntRange *outRange, IntRange *data) {
+    *outRange = *(IntRange *) ((u8 *) data + 0x14);
 }

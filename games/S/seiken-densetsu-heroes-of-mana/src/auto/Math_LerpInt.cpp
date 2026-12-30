@@ -1,16 +1,16 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
-struct Fx {
+struct Fx32 {
     s32 v;
-    Fx() {}
-    Fx(s32 a) {
+    Fx32() {}
+    Fx32(s32 a) {
         v = a;
     }
-    s32 deg() const {
+    s32 ToInt() const {
         return v >> 16;
     }
 };
-extern "C" Fx Fx32_Lerp(Fx a, Fx b, Fx t);
-extern "C" s32 Math_LerpInt(s32 a, s32 b, Fx c) {
-    return Fx32_Lerp(Fx(a << 16), Fx(b << 16), c).deg();
+extern "C" Fx32 Fx32_Lerp(Fx32 a, Fx32 b, Fx32 t);
+extern "C" s32 Math_LerpInt(s32 from, s32 to, Fx32 t) {
+    return Fx32_Lerp(Fx32(from << 16), Fx32(to << 16), t).ToInt();
 }

@@ -1,17 +1,17 @@
 #include "m2c.h"
 
-s32 GetUnitTypeByNo(M2C_UNK);                   /* extern */
-M2C_UNK changeOcc(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-s32 distanceForBattle(M2C_UNK, M2C_UNK);          /* extern */
+s32 GetUnitTypeByNo(s32);
+s32 changeOcc(s32, s32, s32, s32);
+s32 distanceForBattle(s32, s32);
 
-s32 UnitLogicB_OnNear23_IgnoreType3(M2C_UNK arg0, M2C_UNK arg1) {
-    if ((distanceForBattle(arg1, arg0) == 1) && (GetUnitTypeByNo(arg1) != 3)) {
-        changeOcc(3, arg0, arg1, 0);
+s32 UnitLogicB_OnNear23_IgnoreType3(s32 self, s32 target) {
+    if ((distanceForBattle(target, self) == 1) && (GetUnitTypeByNo(target) != 3)) {
+        changeOcc(3, self, target, 0);
         return 1;
     }
-    if (GetUnitTypeByNo(arg1) == 3) {
+    if (GetUnitTypeByNo(target) == 3) {
         return 0;
     }
-    changeOcc(2, arg0, arg1, 0);
+    changeOcc(2, self, target, 0);
     return 1;
 }

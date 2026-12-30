@@ -1,21 +1,21 @@
 #include "m2c.h"
 
-M2C_UNK EquipItem(s32, M2C_UNK);          /* extern */
-M2C_UNK EquipSeirei(s32, M2C_UNK);          /* extern */
-s32 GetGameLevelMode();                          /* extern */
-M2C_UNK SetFreeScenarioOnOff(M2C_UNK, M2C_UNK);      /* extern */
+s32 EquipItem(s32, s32);
+s32 EquipSeirei(s32, s32);
+s32 GetGameLevelMode();
+s32 SetFreeScenarioOnOff(s32, s32);
 
 void Scenario27_UnequipAllAndUnlockFree37(void) {
-    s32 var_r7;
+    s32 charNo;
 
-    var_r7 = 0;
+    charNo = 0;
     do {
-        EquipItem(var_r7, -1);
-        EquipItem(var_r7, -2);
-        EquipItem(var_r7, -3);
-        EquipSeirei(var_r7, -1);
-        var_r7 += 1;
-    } while (var_r7 < 0xB);
+        EquipItem(charNo, -1);
+        EquipItem(charNo, -2);
+        EquipItem(charNo, -3);
+        EquipSeirei(charNo, -1);
+        charNo += 1;
+    } while (charNo < 0xB);
     if (GetGameLevelMode() != 1) {
         return;
     }

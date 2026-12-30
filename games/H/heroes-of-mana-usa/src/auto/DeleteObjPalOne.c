@@ -1,8 +1,8 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-M2C_UNK DeleteObjPalOneSub(s32);                   /* extern */
+s32 DeleteObjPalOneSub(s32);
 
-void DeleteObjPalOne(s32 arg0) {
-    DeleteObjPalOneSub(arg0);
+void DeleteObjPalOne(s32 paletteNo) {
+    DeleteObjPalOneSub(paletteNo);
 }

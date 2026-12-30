@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-s32 WifiSetup_GetSaveOption();                          /* extern */
+s32 WifiSetup_GetSaveOption();
 
-void WifiSetupProfile_SetField24(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x24) = WifiSetup_GetSaveOption();
+void WifiSetupProfile_SetField24(void *profile) {
+    M2C_FIELD(profile, s32 *, 0x24) = WifiSetup_GetSaveOption();
 }

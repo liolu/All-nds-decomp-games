@@ -9,5 +9,5 @@ Scenario24_GameOverUnit0Lost kind:function(arm,size=0x68) addr:0x020d0708
 Scenario24_GameOverUnit11Lost kind:function(arm,size=0x64) addr:0x020d0770
 Scenario24_FlashAndShake kind:function(arm,size=0x88) addr:0x020d07d4
 Scenario24_Main kind:function(arm,size=0x1620) addr:0x020d085c
-data_ov029_020d1e7c kind:data(any) addr:0x020d1e7c
-data_ov029_020d1ea4 kind:data(any) addr:0x020d1ea4
+gScenario24MemberPosTable kind:data(any) addr:0x020d1e7c
+gScenario24PictureTable kind:data(any) addr:0x020d1ea4

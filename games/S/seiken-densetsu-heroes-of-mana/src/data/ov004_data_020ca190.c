@@ -16,19 +16,19 @@ extern u8 CameraSettingEvent_Draw[];
 extern u8 CameraSettingEventClass_CreateInstance[];
 extern u8 CameraSettingEventClass_GetName[];
 
-u32 data_ov004_020ca190[4]  = {(u32) &CameraSettingEventClass_GetName, (u32) &CameraSettingEventClass_CreateInstance,
-                               0x00000000, 0x00000000};
-u32 data_ov004_020ca1a0[14] = {(u32) &CameraSettingEvent_Destruct,
-                               (u32) &CameraSettingEvent_DeleteDtor,
-                               (u32) &CameraSettingEvent_TouchStatic,
-                               (u32) &SharedPtrCtrl_DisposeNoop,
-                               (u32) &SharedPtrCtrl_GetDeleterNull,
-                               (u32) &SceneEvent_GetType,
-                               (u32) &SceneEvent_GetId,
-                               (u32) &SceneEvent_GetFlag,
-                               (u32) &SceneEvent_GetArg,
-                               (u32) &CameraSettingEvent_IsFinished,
-                               (u32) &CameraSettingEvent_Update,
-                               (u32) &CameraSettingEvent_Draw,
-                               0x00000000,
-                               0x00000000};
+u32 gCameraSettingEventClassVtable[4] = {(u32) &CameraSettingEventClass_GetName, (u32) &CameraSettingEventClass_CreateInstance,
+                                         0x00000000, 0x00000000};
+u32 gCameraSettingEventVtable[14]     = {(u32) &CameraSettingEvent_Destruct,
+                                         (u32) &CameraSettingEvent_DeleteDtor,
+                                         (u32) &CameraSettingEvent_TouchStatic,
+                                         (u32) &SharedPtrCtrl_DisposeNoop,
+                                         (u32) &SharedPtrCtrl_GetDeleterNull,
+                                         (u32) &SceneEvent_GetType,
+                                         (u32) &SceneEvent_GetId,
+                                         (u32) &SceneEvent_GetFlag,
+                                         (u32) &SceneEvent_GetArg,
+                                         (u32) &CameraSettingEvent_IsFinished,
+                                         (u32) &CameraSettingEvent_Update,
+                                         (u32) &CameraSettingEvent_Draw,
+                                         0x00000000,
+                                         0x00000000};

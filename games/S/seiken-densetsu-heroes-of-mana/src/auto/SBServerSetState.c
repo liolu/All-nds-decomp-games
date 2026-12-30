@@ -1,5 +1,5 @@
 #include "m2c.h"
 
-void SBServerSetState(void *arg0, s8 arg1) {
-    M2C_FIELD(arg0, s8 *, 0x14) = arg1;
+void SBServerSetState(void *server, s8 state) {
+    M2C_FIELD(server, s8 *, 0x14) = state;
 }

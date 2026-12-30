@@ -1,47 +1,44 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
+#include "ov117_state.h"
 
-typedef struct E {
-    u8 pad[0x10];
-    u32 a : 22;
-    u32 v : 8;
-    u32 b : 2;
-} E;
-typedef struct P {
-    u8 pad[0x14];
-    s16 idx;
-} P;
-extern P data_ov117_020ebfe0;
-extern u8 *data_ov117_020ebfc4;
+typedef struct MissionRecordView {
+    u8 unk_0[0x10];
+    u32 unk_10_0 : 22;
+    u32 missionId : 8;
+    u32 unk_10_30 : 2;
+} MissionRecordView;
+extern u8 *sMemoMissionRecords;
 s32 Memo_TestMissionFlag(s32, s32);
 
-s32 Memo_GetCategoryHelpTextId(u32 n) {
-    s32 r4;
-    s32 r0 = 8;
-    switch (n) {
+s32 Memo_GetCategoryHelpTextId(u32 category) {
+    s32 textId;
+    s32 flagNo = 8;
+    switch (category) {
         case 0:
         case 3:
         default:
             break;
         case 1:
-            r0 = 4;
-            r4 = 8;
+            flagNo = 4;
+            textId = 8;
             break;
         case 2:
-            r0 = 1;
-            r4 = 9;
+            flagNo = 1;
+            textId = 9;
             break;
         case 4:
-            r0 = 5;
-            r4 = 10;
+            flagNo = 5;
+            textId = 10;
             break;
         case 5:
-            r0 = 2;
-            r4 = 11;
+            flagNo = 2;
+            textId = 11;
             break;
     }
-    if (Memo_TestMissionFlag(r0, ((E *) (data_ov117_020ebfc4 + data_ov117_020ebfe0.idx * 0x14))->v) != 0) {
-        return r4 + 0x1e;
+    if (Memo_TestMissionFlag(
+            flagNo, ((MissionRecordView *) (sMemoMissionRecords + sMemoRankPage.missionIndex * 0x14))->missionId) != 0) {
+        return textId + 0x1e;
     }
-    return n + 0x1e;
+    return category + 0x1e;
 }

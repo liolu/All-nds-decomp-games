@@ -1,3 +1,4 @@
+#include "game_state.h"
 #include "m2c.h"
 
 void Routine_FadeOutAll(void);
@@ -42,23 +43,9 @@ void EndScriptRoutine(void);
 typedef struct {
     s32 w[10];
 } Copy10;
-typedef struct {
-    u8 pad0[0xD0];
-    u32 f0 : 5;
-    u32 f5 : 1;
-    u32 f6 : 7;
-    u32 f13 : 4;
-    u32 f17 : 15;
-    u32 step : 16;
-    u32 stepHi : 16;
-    u8 padD8[0x688];
-    u32 b0 : 1;
-    u32 brest : 31;
-} SceneWork;
-extern SceneWork *data_ov000_02051548;
-extern SceneWork *data_ov000_02051548;
-extern Copy10 data_ov089_020d0fc0;
-extern Copy10 data_ov089_020d0fe8;
+extern BattleState *gBattle;
+extern Copy10 gScenario84MemberPosTable;
+extern Copy10 gScenario84Army2PosTable;
 void Scenario84_SetupBattle(void);
 void Scenario84_FocusFallenUnit(s32);
 void TG_setObjDirection_withRelay(s32, s32);
@@ -67,22 +54,22 @@ void TG_setPartyDirection(s32);
 void Scenario84_Main(void) {
     Copy10 loc1;
     Copy10 loc2;
-    Copy10 spA;
-    Copy10 spB;
-    s32 var_a = 0;
-    s32 var_b = 0;
-    s32 var_c = 0;
-    s32 var_d = 0;
+    Copy10 posTable;
+    Copy10 posTable2;
+    s32 eventDone1 = 0;
+    s32 eventDone2 = 0;
+    s32 eventDone3 = 0;
+    s32 eventDone4 = 0;
     s32 cnt1;
     s32 cnt2;
     s32 j;
     s32 i;
     s32 k;
 
-    spA = data_ov089_020d0fc0;
-    spB = data_ov089_020d0fe8;
+    posTable  = gScenario84MemberPosTable;
+    posTable2 = gScenario84Army2PosTable;
     for (;;) {
-        switch (data_ov000_02051548->step) {
+        switch (gBattle->step) {
             default:
                 Routine_FadeOutAll();
                 InitializeOtherKuniAndUnit();
@@ -172,7 +159,7 @@ void Scenario84_Main(void) {
                 InitializeOtherKuniAndUnit();
                 Scenario84_SetupBattle();
                 SG_setParty();
-                data_ov000_02051548->f13 = 5;
+                gBattle->mode_D0_13 = 5;
                 Routine_SetEvPosMode(2);
                 SelectCarisumaChar();
                 Routine_SetEvPos(0);
@@ -180,7 +167,7 @@ void Scenario84_Main(void) {
                 KuniNameSet(1, 8);
                 WaitSyncCounter(0xA);
                 PutAreaMapUP_LCD();
-                loc1 = spA;
+                loc1 = posTable;
                 i    = 0;
                 j    = 0;
                 for (; i < 0xB; i++) {
@@ -193,7 +180,7 @@ void Scenario84_Main(void) {
                 for (i = 0; i < 0x28; i++) {
                     ObjSet(i + 0xF10, 6, 0x3B, 0);
                 }
-                loc2 = spB;
+                loc2 = posTable2;
                 for (k = 0; k < 0xB; k++) {
                     if (GetUnitStatus(k) == 0) {
                         ObjSet(k + 0xF05, 0x15, 0, 0);
@@ -237,36 +224,36 @@ void Scenario84_Main(void) {
                     }
                 }
                 if (cnt2 == 0) {
-                    data_ov000_02051548->step = 0x2116;
+                    gBattle->step = 0x2116;
                     continue;
                 }
-                if (cnt1 <= 10 && var_a == 0) {
-                    var_a                     = 1;
-                    data_ov000_02051548->step = 0x20EE;
+                if (cnt1 <= 10 && eventDone1 == 0) {
+                    eventDone1    = 1;
+                    gBattle->step = 0x20EE;
                     continue;
                 }
-                if (cnt2 <= 10 && var_b == 0) {
-                    var_b                     = 1;
-                    data_ov000_02051548->step = 0x20F8;
+                if (cnt2 <= 10 && eventDone2 == 0) {
+                    eventDone2    = 1;
+                    gBattle->step = 0x20F8;
                     continue;
                 }
-                if (cnt1 <= 5 && var_c == 0) {
-                    var_c                     = 1;
-                    data_ov000_02051548->step = 0x2102;
+                if (cnt1 <= 5 && eventDone3 == 0) {
+                    eventDone3    = 1;
+                    gBattle->step = 0x2102;
                     continue;
                 }
-                if (cnt2 <= 5 && var_d == 0) {
-                    var_d                     = 1;
-                    data_ov000_02051548->step = 0x210C;
+                if (cnt2 <= 5 && eventDone4 == 0) {
+                    eventDone4    = 1;
+                    gBattle->step = 0x210C;
                     continue;
                 }
                 if (cnt1 == 0) {
-                    data_ov000_02051548->step = 0x20E4;
+                    gBattle->step = 0x20E4;
                     continue;
                 }
-                data_ov000_02051548->b0 = 0;
+                gBattle->scriptAwake = 0;
                 OS_SleepThread(0);
-                data_ov000_02051548->step = 0x20DA;
+                gBattle->step = 0x20DA;
                 continue;
             case 0x20E4:
                 MTG_StartEvent();
@@ -293,9 +280,9 @@ void Scenario84_Main(void) {
                 WaitSyncCounter(0x20);
                 MTG_EndEvent();
                 MoveOnPlanTimer();
-                data_ov000_02051548->b0 = 0;
+                gBattle->scriptAwake = 0;
                 OS_SleepThread(0);
-                data_ov000_02051548->step = 0x20DA;
+                gBattle->step = 0x20DA;
                 continue;
             case 0x20F8:
                 MTG_StartEvent();
@@ -307,9 +294,9 @@ void Scenario84_Main(void) {
                 WaitSyncCounter(0x20);
                 MTG_EndEvent();
                 MoveOnPlanTimer();
-                data_ov000_02051548->b0 = 0;
+                gBattle->scriptAwake = 0;
                 OS_SleepThread(0);
-                data_ov000_02051548->step = 0x20DA;
+                gBattle->step = 0x20DA;
                 continue;
             case 0x2102:
                 MTG_StartEvent();
@@ -323,9 +310,9 @@ void Scenario84_Main(void) {
                 WaitSyncCounter(0x20);
                 MTG_EndEvent();
                 MoveOnPlanTimer();
-                data_ov000_02051548->b0 = 0;
+                gBattle->scriptAwake = 0;
                 OS_SleepThread(0);
-                data_ov000_02051548->step = 0x20DA;
+                gBattle->step = 0x20DA;
                 continue;
             case 0x210C:
                 MTG_StartEvent();
@@ -337,9 +324,9 @@ void Scenario84_Main(void) {
                 WaitSyncCounter(0x20);
                 MTG_EndEvent();
                 MoveOnPlanTimer();
-                data_ov000_02051548->b0 = 0;
+                gBattle->scriptAwake = 0;
                 OS_SleepThread(0);
-                data_ov000_02051548->step = 0x20DA;
+                gBattle->step = 0x20DA;
                 continue;
             case 0x2116:
                 MTG_FreeBattleEnd1();

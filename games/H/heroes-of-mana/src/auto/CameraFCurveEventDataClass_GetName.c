@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-extern M2C_UNK data_ov004_020cc94c;
+extern M2C_UNK sCameraFCurveEventDataClassName;
 
-M2C_UNK *CameraFCurveEventDataClass_GetName(void) {
-    return &data_ov004_020cc94c;
+s32 *CameraFCurveEventDataClass_GetName(void) {
+    return &sCameraFCurveEventDataClassName;
 }

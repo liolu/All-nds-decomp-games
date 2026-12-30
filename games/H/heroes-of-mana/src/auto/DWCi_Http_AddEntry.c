@@ -16,8 +16,8 @@ typedef struct {
 } Heap;
 s32 strlen(u8 *);
 void strcpy(u8 *, u8 *);
-extern u8 data_ov123_020dc1cc;
-extern u8 data_ov123_020dc1ec;
+extern u8 kDwcAllocResultEntryILabel;
+extern u8 kDwcAllocResultEntryIValue;
 extern u8 data_ov123_020dc20c;
 extern u8 data_ov123_020dc228;
 
@@ -30,13 +30,13 @@ s32 DWCi_Http_AddEntry(Heap *h, List *l, u8 *s1, u8 *s2) {
     if (l->n > l->cap) {
         return 0;
     }
-    l->items[l->n].a = al(&data_ov123_020dc1cc, strlen(s1) + 1);
+    l->items[l->n].a = al(&kDwcAllocResultEntryILabel, strlen(s1) + 1);
     if (l->items[l->n].a != 0) {
-        l->items[l->n].b = al(&data_ov123_020dc1ec, strlen(s2) + 1);
+        l->items[l->n].b = al(&kDwcAllocResultEntryIValue, strlen(s2) + 1);
         if (l->items[l->n].b != 0) {
             strcpy(l->items[l->n].a, s1);
             strcpy(l->items[l->n].b, s2);
-            l->n = l->n + 1;
+            l->n += 1;
             return 1;
         }
     }

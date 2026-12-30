@@ -31,23 +31,23 @@ static inline s32 IsValid(Obj *o) {
     return r;
 }
 
-s32 SOCL_Shutdown(Obj *arg0) {
+s32 SOCL_Shutdown(Obj *socket) {
     s32 ok;
     Inner *in;
     if (SOCL_SocketIsInvalid() != 0) {
         return -0x1C;
     }
-    if (IsValid(arg0) == 0) {
+    if (IsValid(socket) == 0) {
         return -0x27;
     }
-    if (!(arg0->flags & 4) || (arg0->flags & 8)) {
+    if (!(socket->flags & 4) || (socket->flags & 8)) {
         return -0x38;
     }
-    arg0->flags = arg0->flags | 8;
-    in          = arg0->in;
+    socket->flags |= 8;
+    in = socket->in;
     if (in != NULL) {
         if (in->f10C != 0) {
-            ok = SOCLi_CreateCommandPacket(&SOCLi_ShutdownCallBack, in->f10C, arg0->f72);
+            ok = SOCLi_CreateCommandPacket(&SOCLi_ShutdownCallBack, in->f10C, socket->f72);
             if (ok == 0) {
                 return -0x21;
             }

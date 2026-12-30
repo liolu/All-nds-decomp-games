@@ -4,50 +4,50 @@
 extern "C" void *MSL_OperatorNewArray(s32 size);
 extern "C" void MSL_OperatorDeleteArray(void *p);
 
-struct E3 {
-    s32 a;
-    s32 b;
-    s32 c;
+struct Transfer {
+    s32 src;
+    s32 vramAddr;
+    s32 byteSize;
 };
 
-struct Arr {
+struct TextureMemory {
     u8 unk_0[0x28];
-    s32 cap;
+    s32 capacity;
     s32 count;
-    E3 *arr;
+    Transfer *loads;
 };
 
-extern "C" void TextureMemory_QueuePaletteLoad(Arr *v, s32 a, s32 b, s32 c) {
-    E3 *na;
-    s32 need;
-    E3 *s;
-    E3 *d;
-    s32 n;
+extern "C" void TextureMemory_QueuePaletteLoad(TextureMemory *memory, s32 src, s32 vramAddr, s32 byteSize) {
+    Transfer *grown;
+    s32 needed;
+    Transfer *from;
+    Transfer *to;
+    s32 oldCount;
     s32 i;
-    s32 nc;
+    s32 newCapacity;
 
-    need = v->count + 1;
-    if (v->cap < need) {
-        nc = v->cap + (v->cap >> 1);
-        if (nc <= need) {
-            nc = need;
+    needed = memory->count + 1;
+    if (memory->capacity < needed) {
+        newCapacity = memory->capacity + (memory->capacity >> 1);
+        if (newCapacity <= needed) {
+            newCapacity = needed;
         }
-        na = (E3 *) MSL_OperatorNewArray(nc * sizeof(E3));
-        n  = v->count;
-        d  = na;
-        s  = v->arr;
-        for (i = 0; i < n; i++) {
-            *d++ = *s++;
+        grown    = (Transfer *) MSL_OperatorNewArray(newCapacity * sizeof(Transfer));
+        oldCount = memory->count;
+        to       = grown;
+        from     = memory->loads;
+        for (i = 0; i < oldCount; i++) {
+            *to++ = *from++;
         }
-        MSL_OperatorDeleteArray(v->arr);
-        v->cap = nc;
-        v->arr = na;
+        MSL_OperatorDeleteArray(memory->loads);
+        memory->capacity = newCapacity;
+        memory->loads    = grown;
     }
     {
-        s32 m = v->count++;
-        E3 *e = &v->arr[m];
-        e->a  = a;
-        e->b  = b;
-        e->c  = c;
+        s32 index       = memory->count++;
+        Transfer *entry = &memory->loads[index];
+        entry->src      = src;
+        entry->vramAddr = vramAddr;
+        entry->byteSize = byteSize;
     }
 }

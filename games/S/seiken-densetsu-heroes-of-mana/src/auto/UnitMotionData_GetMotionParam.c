@@ -1,5 +1,5 @@
 #include "m2c.h"
 
-s32 UnitMotionData_GetMotionParam(s32 arg0) {
-    return arg0 + 0x28;
+s32 UnitMotionData_GetMotionParam(s32 self) {
+    return self + 0x28;
 }

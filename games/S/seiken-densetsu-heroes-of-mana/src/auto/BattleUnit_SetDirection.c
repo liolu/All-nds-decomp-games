@@ -1,9 +1,10 @@
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-M2C_UNK BattleUnit_UpdateDirectionVectors();                      /* extern */
+s32 BattleUnit_UpdateDirectionVectors();
 
-void BattleUnit_SetDirection(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x60) = arg1;
-    M2C_FIELD(arg0, u16 *, 0xB8) = (u16) (M2C_FIELD(arg0, u16 *, 0xB8) | 4);
+void BattleUnit_SetDirection(BattleUnit *self, s32 direction) {
+    self->direction = direction;
+    self->unk_B8    = (u16) (self->unk_B8 | 4);
     BattleUnit_UpdateDirectionVectors();
 }

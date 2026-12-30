@@ -1,13 +1,8 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
+#include "ov123_state.h"
 
-typedef struct E {
-    u16 x;
-    u16 y;
-} E;
-
-extern void **data_ov123_020dfb9c;
-extern E data_ov123_020d3b88[];
+extern void **sStepBanner;
 extern void WifiSetupOam_GetPosition(void *, s32, s32 *, s32 *);
 extern void WifiSetupOamBlock_SetPosition(void *, s32, s32, u16);
 extern void WifiSetupTask_SetFunc(void *, void *);
@@ -18,17 +13,17 @@ void WifiSetupStepBanner_SlideOutPhase4(void *arg) {
     s32 b;
     s32 i;
     s32 j;
-    WifiSetupOam_GetPosition(data_ov123_020dfb9c[1], 0, &a, &b);
+    WifiSetupOam_GetPosition(sStepBanner[1], 0, &a, &b);
     a -= 8;
-    if (a > data_ov123_020d3b88[0].x) {
+    if (a > sStepBannerPosTable[0].x) {
         for (i = 1; i < 5; i++) {
-            WifiSetupOamBlock_SetPosition(data_ov123_020dfb9c[i], -1, a, data_ov123_020d3b88[i].y);
+            WifiSetupOamBlock_SetPosition(sStepBanner[i], -1, a, sStepBannerPosTable[i].y);
         }
         return;
     }
-    a = data_ov123_020d3b88[0].x;
+    a = sStepBannerPosTable[0].x;
     for (j = 1; j < 5; j++) {
-        WifiSetupOamBlock_SetPosition(data_ov123_020dfb9c[j], -1, a, data_ov123_020d3b88[j].y);
+        WifiSetupOamBlock_SetPosition(sStepBanner[j], -1, a, sStepBannerPosTable[j].y);
     }
     WifiSetupTask_SetFunc(arg, WifiSetupStepBanner_SlideOutAll);
 }

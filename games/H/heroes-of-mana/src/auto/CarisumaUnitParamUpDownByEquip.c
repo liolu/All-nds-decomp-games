@@ -1,52 +1,22 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-u32 Units_RecalcEquipStats(void *, M2C_UNK);                 /* extern */
-extern void *data_0203673c;
-extern void *data_ov000_02051548;
-
-typedef struct {
-    u32 active : 1;
-    u32 b1 : 1;
-    u32 no : 9;
-    u32 rest : 21;
-} Unit;
-
-typedef struct {
-    u32 id : 4;
-    u32 b4 : 1;
-    u32 t1 : 1;
-    u32 t2 : 2;
-    u32 rest : 24;
-} P4;
-
-typedef struct {
-    u32 lo : 8;
-    u32 f : 4;
-    u32 hi : 20;
-} D4;
-
-typedef struct {
-    u8 pad[0x20];
-    u32 cnt;
-    Unit *units;
-} Sys;
+u32 Units_RecalcEquipStats(UnitStatus *, s32);
 
 void CarisumaUnitParamUpDownByEquip(void) {
-    s32 var_r4;
-    Unit *var_r5;
-    P4 *p;
+    s32 i;
+    UnitStatus *status;
 
-    var_r4 = 0;
-    var_r5 = ((Sys *) data_0203673c)->units;
+    i      = 0;
+    status = gGameData->units;
     do {
-        if (var_r5->active && ((((Sys *) data_0203673c)->cnt > var_r5->no) || (var_r5->no == 0x3C))) {
-            p = (P4 *) ((u8 *) var_r5 + 4);
-            if (p->id == ((D4 *) ((u8 *) data_ov000_02051548 + 0x14))->f) {
-                Units_RecalcEquipStats(var_r5, 1);
+        if (status->used && (gGameData->heroIdLimit > status->unitId || status->unitId == 0x3C)) {
+            if (status->nation == gBattle->myNation) {
+                Units_RecalcEquipStats(status, 1);
             }
         }
-        var_r4 += 1;
-        var_r5 = (Unit *) ((u8 *) var_r5 + 0x34);
-    } while (var_r4 < 0x58);
+        i += 1;
+        status++;
+    } while (i < 0x58);
 }

@@ -1,4 +1,5 @@
 /* compiler: 2.0/sp1p5 -flag no-opt_propagation */
+#include "hwregs.h"
 #include "m2c.h"
 
 void MIi_CpuCopy16(const void *src, void *dst, u32 size);
@@ -16,7 +17,7 @@ void Wireless_WriteNumberToObjTiles(u32 val, s32 n, s32 zero, s32 base) {
     if (n > 8) {
         n = 8;
     }
-    vram = (u8 *) 0x06400000;
+    vram = (u8 *) HW_OBJ_VRAM;
     src  = vram + 0x6F80;
     dst  = vram + (base << 8) + 0xBEC0;
     div  = 1;

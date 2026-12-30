@@ -1,7 +1,12 @@
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-void SceneCamera_GetTarget(void *arg0, void *arg1) {
-    M2C_FIELD(arg0, s32 *, 0) = (s32) M2C_FIELD(arg1, s32 *, 0x74);
-    M2C_FIELD(arg0, s32 *, 4) = (s32) M2C_FIELD(arg1, s32 *, 0x78);
-    M2C_FIELD(arg0, s32 *, 8) = (s32) M2C_FIELD(arg1, s32 *, 0x7C);
+typedef struct {
+    s32 x, y, z;
+} Vec3;
+
+void SceneCamera_GetTarget(Vec3 *outTarget, SceneCamera *self) {
+    outTarget->x = self->unk_74;
+    outTarget->y = self->unk_78;
+    outTarget->z = self->unk_7C;
 }

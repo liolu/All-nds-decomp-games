@@ -15,65 +15,66 @@ extern s8 data_ov123_020d9c9c[];
 extern s8 data_ov123_020d9ca8[];
 extern s8 data_ov123_020d9cb8[];
 
-s32 gpSetStatusA(void **arg0, s32 arg1, s8 *arg2, s8 *arg3) {
+s32 gpSetStatusA(void **connection, s32 status, s8 *statusString, s8 *locationString) {
     struct {
         s8 a[256];
         s8 b[256];
         s32 pad;
     } L;
-    u8 *obj;
-    s8 *p;
+    u8 *iconnection;
+    s8 *ch;
 
-    if (arg0 == NULL || (obj = (u8 *) *arg0) == NULL) {
+    if (connection == NULL || (iconnection = (u8 *) *connection) == NULL) {
         return 2;
     }
-    if (*(s32 *) (obj + 0x108) != 0) {
+    if (*(s32 *) (iconnection + 0x108) != 0) {
         return 0;
     }
-    if (*(s32 *) (obj + 0x1D8) == 4) {
-        gpiSetErrorString(arg0, data_ov123_020d9c04);
+    if (*(s32 *) (iconnection + 0x1D8) == 4) {
+        gpiSetErrorString(connection, data_ov123_020d9c04);
         return 2;
     }
-    if (arg2 == NULL) {
-        gpiSetErrorString(arg0, data_ov123_020d9c6c);
+    if (statusString == NULL) {
+        gpiSetErrorString(connection, data_ov123_020d9c6c);
         return 2;
     }
-    if (arg3 == NULL) {
-        gpiSetErrorString(arg0, data_ov123_020d9c84);
+    if (locationString == NULL) {
+        gpiSetErrorString(connection, data_ov123_020d9c84);
         return 2;
     }
-    strzcpy(L.a, arg2, 0x100);
+    strzcpy(L.a, statusString, 0x100);
     if (L.a[0] != 0) {
-        p = L.a;
+        ch = L.a;
         do {
-            if (*p == 0x5C) {
-                *p = 0x2F;
+            if (*ch == 0x5C) {
+                *ch = 0x2F;
             }
-        } while (*++p != 0);
+        } while (*++ch != 0);
     }
-    strzcpy(L.b, arg3, 0x100);
+    strzcpy(L.b, locationString, 0x100);
     if (L.b[0] != 0) {
-        p = L.b;
+        ch = L.b;
         do {
-            if (*p == 0x5C) {
-                *p = 0x2F;
+            if (*ch == 0x5C) {
+                *ch = 0x2F;
             }
-        } while (*++p != 0);
+        } while (*++ch != 0);
     }
-    if (arg1 == *(s32 *) (obj + 0x214) && strcmp(L.a, (s8 *) (obj + 0x218)) == 0 && strcmp(L.b, (s8 *) (obj + 0x318)) == 0) {
+    if (status == *(s32 *) (iconnection + 0x214) && strcmp(L.a, (s8 *) (iconnection + 0x218)) == 0 &&
+        strcmp(L.b, (s8 *) (iconnection + 0x318)) == 0) {
         return 0;
     }
-    *(s32 *) (obj + 0x214) = arg1;
-    strzcpy((s8 *) (obj + 0x218), L.a, 0x100);
-    strzcpy((s8 *) (obj + 0x318), L.b, 0x100);
-    gpiAppendStringToBuffer(arg0, obj + 0x1F4, data_ov123_020d9c9c);
-    gpiAppendIntToBuffer(arg0, obj + 0x1F4, arg1);
-    gpiAppendStringToBuffer(arg0, obj + 0x1F4, data_ov123_020d9c34);
-    gpiAppendIntToBuffer(arg0, obj + 0x1F4, *(s32 *) (obj + 0x198));
-    gpiAppendStringToBuffer(arg0, obj + 0x1F4, data_ov123_020d9ca8);
-    gpiAppendStringToBuffer(arg0, obj + 0x1F4, L.a);
-    gpiAppendStringToBuffer(arg0, obj + 0x1F4, data_ov123_020d9cb8);
-    gpiAppendStringToBuffer(arg0, obj + 0x1F4, L.b);
-    gpiAppendStringToBuffer(arg0, obj + 0x1F4, data_ov123_020d9c40);
+    *(s32 *) (iconnection + 0x214) = status;
+    strzcpy((s8 *) (iconnection + 0x218), L.a, 0x100);
+    strzcpy((s8 *) (iconnection + 0x318), L.b, 0x100);
+    gpiAppendStringToBuffer(connection, iconnection + 0x1F4, data_ov123_020d9c9c);
+    gpiAppendIntToBuffer(connection, iconnection + 0x1F4, status);
+    gpiAppendStringToBuffer(connection, iconnection + 0x1F4, data_ov123_020d9c34);
+    gpiAppendIntToBuffer(connection, iconnection + 0x1F4, *(s32 *) (iconnection + 0x198));
+    gpiAppendStringToBuffer(connection, iconnection + 0x1F4, data_ov123_020d9ca8);
+    gpiAppendStringToBuffer(connection, iconnection + 0x1F4, L.a);
+    gpiAppendStringToBuffer(connection, iconnection + 0x1F4, data_ov123_020d9cb8);
+    gpiAppendStringToBuffer(connection, iconnection + 0x1F4, L.b);
+    gpiAppendStringToBuffer(connection, iconnection + 0x1F4, data_ov123_020d9c40);
     return 0;
 }

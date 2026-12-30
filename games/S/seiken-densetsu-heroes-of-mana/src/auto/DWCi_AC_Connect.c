@@ -33,8 +33,8 @@ s32 DWCi_AC_Connect(P *p) {
     i = p->d13;
     e = ((B192 *) ((u8 *) p + 0x470)) + i;
     if (s == 3) {
-        a      = DWCi_AC_GetPowerOption(p);
-        p->d15 = p->d15 + 1;
+        a = DWCi_AC_GetPowerOption(p);
+        p->d15 += 1;
         if (p->d15 > 3) {
             p->d15         = 0;
             p->w[p->d13].v = 1;

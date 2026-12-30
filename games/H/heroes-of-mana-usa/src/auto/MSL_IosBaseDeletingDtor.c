@@ -1,29 +1,44 @@
 #include "m2c.h"
 
+typedef struct IosCallback {
+    void (*fn)(s32, void *, u32);
+    u32 index;
+} IosCallback;
+
+typedef struct IosBase {
+    void *vtable;
+    IosCallback *callbacks;
+    s32 callbackCount;
+    u8 pad_C[0x4];
+    void *unk_10;
+    u8 pad_14[0x4];
+    void *unk_18;
+} IosBase;
+
 extern M2C_UNK data_02036278;
 
 void MSL_Free(void *arg0);
 void MSL_OperatorDelete(void *arg0);
 
-void *MSL_IosBaseDeletingDtor(u8 *param_1) {
+void *MSL_IosBaseDeletingDtor(IosBase *self) {
     s32 n;
     u32 off;
-    u8 *arr;
+    u8 *entries;
 
-    *(u32 *) param_1 = (u32) &data_02036278;
-    n                = *(s32 *) (param_1 + 0x8);
+    self->vtable = &data_02036278;
+    n            = self->callbackCount;
     if (n != 0) {
-        off = n * 8;
+        off = n * sizeof(IosCallback);
         do {
-            arr = *(u8 **) (param_1 + 0x4);
-            off = off - 8;
-            n   = n - 1;
-            ((void (*)(s32, void *, u32))(*(u32 *) (arr + off)))(0, param_1, *(u32 *) (arr + off + 4));
+            entries = (u8 *) self->callbacks;
+            off -= sizeof(IosCallback);
+            n -= 1;
+            ((IosCallback *) (entries + off))->fn(0, self, ((IosCallback *) (entries + off))->index);
         } while (n != 0);
     }
-    MSL_Free(*(void **) (param_1 + 0x18));
-    MSL_Free(*(void **) (param_1 + 0x10));
-    MSL_Free(*(void **) (param_1 + 0x4));
-    MSL_OperatorDelete(param_1);
-    return param_1;
+    MSL_Free(self->unk_18);
+    MSL_Free(self->unk_10);
+    MSL_Free(self->callbacks);
+    MSL_OperatorDelete(self);
+    return self;
 }

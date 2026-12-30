@@ -1,198 +1,126 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
 typedef struct {
-    u32 pad0 : 28;
-    u32 f28 : 1;
-    u32 f29 : 1;
-    u32 pad1 : 2;
-} W10;
+    u32 command : 5;
+    u32 kind : 3;
+    u32 nationNo : 8;
+    u32 arg0 : 8;
+    u32 arg1 : 8;
+} ShipPacketHeader;
 
 typedef struct {
-    u32 pad0 : 12;
-    u32 f12 : 1;
-    u32 pad1 : 19;
-} W20;
+    ShipPacketHeader header;
+    s32 madeUnit;
+} ShipUnitPacket;
 
-typedef struct {
-    u32 pad0 : 8;
-    u32 f8 : 1;
-    u32 pad1 : 23;
-} W24;
-
-typedef struct {
-    u8 pad0[0x10];
-    W10 w10;
-    u8 pad1[0x20 - 0x14];
-    W20 w20;
-    W24 w24;
-    u8 pad2[0x25C - 0x28];
-    u16 cnt;
-    u8 pad3[0x4A6 - 0x25E];
-    u16 tick;
-} GS;
-
-typedef struct {
-    u8 pad[0xAF4];
-    s32 rate;
-} HS;
-
-typedef struct {
-    u32 type : 4;
-    u32 f4 : 4;
-    u32 pad : 13;
-    u32 f21 : 1;
-    u32 rest : 10;
-    u16 cur;
-    u16 max;
-} Ent;
-
-typedef struct {
-    u32 pad0 : 16;
-    u32 f16 : 1;
-    u32 pad1 : 15;
-    u8 pad2[0x21C - 4];
-    Ent ents[9];
-    u8 pad3[0x2AE - 0x264];
-    u16 idx;
-    u8 pad4[0x2D0 - 0x2B0];
-} Ship;
-
-typedef struct {
-    u8 pad[0x24];
-    u8 *units;
-    Ship *ships;
-} PS;
-
-typedef struct {
-    u32 a : 5;
-    u32 b : 3;
-    u32 c : 8;
-    u32 d : 8;
-    u32 e : 8;
-} TW;
-
-typedef struct {
-    TW w;
-    s32 aux;
-} TS;
-
-typedef struct {
-    u8 pad[0xA8];
-    struct {
-        u16 lo : 14;
-        u16 hi : 2;
-    } bits;
-    u8 pad2[0x110 - 0xAA];
-} UTab;
-
-extern GS *data_ov000_0204d468;
-extern HS *data_ov000_0204d46c;
-extern PS *data_02038538;
-extern u8 data_ov003_020a78c0[];
-extern UTab data_ov003_020acb90[];
+extern DisplayWork *gDisplay;
+extern u8 gMakeUnitTable[];
 
 s32 GetKazeSortieWaitFromShip(s32 a);
 s32 Make2WaitCondForUnit(s32 a, s32 b, s32 *c);
-void SetKUNI_paras(Ent *a, s32 b);
+void SetKUNI_paras(FacilitySlot *a, s32 b);
 void SetTrsDataForEtc(void *a, s32 b);
 
-void CountingTimeInShip(void (*cb0)(s32, s32, s32), void (*cb1)(s32, s32)) {
-    GS *g;
-    Ent *ents;
-    Ship *ship;
-    TW s1;
+void CountingTimeInShip(void (*onUnitMade)(s32, s32, s32), void (*onBuildDone)(s32, s32)) {
+    BattleState *battle;
+    FacilitySlot *slots;
+    Nation *ship;
+    ShipPacketHeader buildPacket;
     s32 i;
     s32 j;
-    s32 t;
-    Ent *ent;
-    s32 k;
-    TS s2;
+    s32 timer;
+    FacilitySlot *slot;
+    s32 slotNo;
+    ShipUnitPacket unitPacket;
 
-    g = data_ov000_0204d468;
-    t = g->cnt;
-    if (g->w24.f8 == 0 || g->w20.f12 != 0) {
-        if (g->w10.f29 == 0 || g->w10.f28 == 0) {
-            t = t - data_ov000_0204d46c->rate * 100;
-            if (t > 0) {
-                g->cnt = t;
+    battle = gBattle;
+    timer  = battle->shipTimer;
+    if (battle->eventRunning == 0 || battle->inShip != 0) {
+        if (battle->isMultiplayer == 0 || battle->isChild == 0) {
+            timer -= gDisplay->frameStep * 100;
+            if (timer > 0) {
+                battle->shipTimer = timer;
                 return;
             }
-            data_ov000_0204d468->cnt = 0x1770;
-            ship                     = data_02038538->ships;
-            data_ov000_0204d468->tick++;
+            gBattle->shipTimer = 0x1770;
+            ship               = gGameData->nations;
+            gBattle->shipTick++;
             for (i = 0; i < 4; i++, ship++) {
-                if (ship->f16 == 0 || ship->idx == 0xFFFF) {
+                if (ship->used == 0 || ship->leaderUnitNo == 0xFFFF) {
                     continue;
                 }
-                if (data_ov003_020acb90[((s8) data_02038538->units[ship->idx * 0x34 + 0x29])].bits.hi != 2) {
+                if (gUnits[gGameData->units[ship->leaderUnitNo].unitObjNo].anchorState != 2) {
                     continue;
                 }
                 for (j = 0; j < 9; j++) {
-                    ents = (Ent *) ((u8 *) ship + 0x21c);
-                    k    = (j + data_ov000_0204d468->tick) % 9;
-                    ent  = &ents[k];
-                    switch (ent->type) {
+                    slots  = (FacilitySlot *) ((u8 *) ship + 0x21c);
+                    slotNo = (j + gBattle->shipTick) % 9;
+                    slot   = &slots[slotNo];
+                    switch (slot->state) {
                         case 1:
-                            if (ship->ents[k].cur < ship->ents[k].max) {
-                                ship->ents[k].cur++;
+                            if (ship->facilities[slotNo].progress < ship->facilities[slotNo].duration) {
+                                ship->facilities[slotNo].progress++;
                             } else {
-                                ent->type = 2;
-                                ent->f21  = 1;
+                                slot->state   = 2;
+                                slot->changed = 1;
                             }
-                            if (data_ov000_0204d468->w10.f29 != 0) {
-                                SetKUNI_paras(ent, 8);
+                            if (gBattle->isMultiplayer != 0) {
+                                SetKUNI_paras(slot, 8);
                             }
                             break;
                         case 3:
-                            if (GetKazeSortieWaitFromShip(i) >= 3 && ship->ents[k].cur < ship->ents[k].max) {
+                            if (GetKazeSortieWaitFromShip(i) >= 3 &&
+                                ship->facilities[slotNo].progress < ship->facilities[slotNo].duration) {
                                 break;
                             }
-                            if (ship->ents[k].cur < ship->ents[k].max) {
-                                ship->ents[k].cur++;
-                                if (ship->ents[k].cur < ship->ents[k].max) {
+                            if (ship->facilities[slotNo].progress < ship->facilities[slotNo].duration) {
+                                ship->facilities[slotNo].progress++;
+                                if (ship->facilities[slotNo].progress < ship->facilities[slotNo].duration) {
                                     goto common;
                                 }
-                                if (data_ov000_0204d468->w10.f29 != 0) {
-                                    s1.a = 8;
-                                    s1.b = 0;
-                                    s1.c = i;
-                                    s1.d = ent->f4;
-                                    SetTrsDataForEtc(&s1, 4);
+                                if (gBattle->isMultiplayer != 0) {
+                                    buildPacket.command  = 8;
+                                    buildPacket.kind     = 0;
+                                    buildPacket.nationNo = i;
+                                    buildPacket.arg0     = slot->position;
+                                    SetTrsDataForEtc(&buildPacket, 4);
                                 }
-                                if (cb1 != 0) {
-                                    cb1(i, ent->f4);
+                                if (onBuildDone != 0) {
+                                    onBuildDone(i, slot->position);
                                 }
                             } else {
-                                ship->ents[k].type = 2;
-                                ship->ents[k].f21  = 1;
-                                if (data_ov003_020a78c0[k] != 0) {
-                                    if (cb0 != 0) {
-                                        cb0(i, data_ov003_020a78c0[k], ent->f4);
+                                ship->facilities[slotNo].state   = 2;
+                                ship->facilities[slotNo].changed = 1;
+                                if (gMakeUnitTable[slotNo] != 0) {
+                                    if (onUnitMade != 0) {
+                                        onUnitMade(i, gMakeUnitTable[slotNo], slot->position);
                                     }
-                                    if (Make2WaitCondForUnit(i, data_ov003_020a78c0[k], &s2.aux) == 1 && k != 6) {
-                                        ent->type         = 3;
-                                        ship->ents[k].cur = 0;
+                                    if (Make2WaitCondForUnit(i, gMakeUnitTable[slotNo], &unitPacket.madeUnit) == 1 &&
+                                        slotNo != 6) {
+                                        slot->state                       = 3;
+                                        ship->facilities[slotNo].progress = 0;
                                     }
-                                    if (data_ov000_0204d468->w10.f29 != 0) {
-                                        s2.w.a = 8;
-                                        s2.w.b = 1;
-                                        s2.w.c = i;
-                                        s2.w.d = s2.aux;
-                                        s2.w.e = ent->f4;
-                                        SetTrsDataForEtc(&s2, 4);
+                                    if (gBattle->isMultiplayer != 0) {
+                                        unitPacket.header.command  = 8;
+                                        unitPacket.header.kind     = 1;
+                                        unitPacket.header.nationNo = i;
+                                        unitPacket.header.arg0     = unitPacket.madeUnit;
+                                        unitPacket.header.arg1     = slot->position;
+                                        SetTrsDataForEtc(&unitPacket, 4);
                                     }
                                 }
                             }
                         common:
-                            if (data_ov000_0204d468->w10.f29 != 0) {
-                                SetKUNI_paras(ent, 8);
+                            if (gBattle->isMultiplayer != 0) {
+                                SetKUNI_paras(slot, 8);
                             }
                             break;
                         default:
-                            if (data_ov000_0204d468->w10.f29 != 0 && ent->f21 != 0) {
-                                ent->f21 = 0;
-                                SetKUNI_paras(ent, 4);
+                            if (gBattle->isMultiplayer != 0 && slot->changed != 0) {
+                                slot->changed = 0;
+                                SetKUNI_paras(slot, 4);
                             }
                             break;
                     }

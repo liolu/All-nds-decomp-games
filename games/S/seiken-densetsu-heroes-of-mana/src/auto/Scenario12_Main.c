@@ -1,3 +1,4 @@
+#include "game_state.h"
 #include "m2c.h"
 
 void Routine_FadeOutAll(void);
@@ -47,32 +48,6 @@ void TG_setObjDirection_withRelay(s32, s32);
 void Routine_SoundEffect(s32);
 void WaitSyncUnit(s32);
 typedef struct {
-    u8 pad0[0x14];
-    u32 g0 : 8;
-    u32 side : 4;
-    u32 g12 : 20;
-    u8 pad18[0x22];
-    u16 h3a;
-    u8 pad3c[0x50];
-    s32 w8c;
-    s32 w90;
-    s32 w94;
-    s32 w98;
-    s32 w9c;
-    u8 pada0[0x30];
-    u32 f0 : 5;
-    u32 f5 : 1;
-    u32 f6 : 7;
-    u32 f13 : 4;
-    u32 f17 : 15;
-    u32 step : 16;
-    u32 stepHi : 16;
-    u8 padD8[0x688];
-    u32 b0 : 1;
-    u32 brest : 31;
-} SceneWork;
-extern SceneWork *data_ov000_0204d468;
-typedef struct {
     s32 w[10];
 } PairArr5;
 typedef struct {
@@ -105,8 +80,8 @@ void Scenario12_GameOverUnit11Lost(void);
 void Scenario12_SetLevelFields6CTo78(void);
 void Scenario12_SetEnemyGroupAiMode(s32);
 void Scenario12_UnlockMemoEntries(void);
-extern PairArr5 data_ov017_020cd0a0;
-extern PairArr10 data_ov017_020cd0c8;
+extern PairArr5 gScenario12MemberPosTable;
+extern PairArr10 gScenario12TalkTable;
 
 void Scenario12_Main(void) {
     PairArr10 D;
@@ -119,15 +94,15 @@ void Scenario12_Main(void) {
     s32 k;
     s32 m;
 
-    A = data_ov017_020cd0a0;
-    B = data_ov017_020cd0c8;
+    A = gScenario12MemberPosTable;
+    B = gScenario12TalkTable;
     for (;;) {
-        switch (data_ov000_0204d468->step) {
+        switch (gBattle->step) {
             default:
                 InitializeOtherKuniAndUnit();
                 Routine_FadeOutAll();
                 MTG_BGM_FadeOutAndChange(0x2C);
-                data_ov000_0204d468->w8c |= 0x800000;
+                gBattle->unk_8C_23 = 1;
                 Routine_WorldMap2(0xD);
                 SetTitleNameNo(0x17);
                 TG_eventTitle(0xC);
@@ -192,13 +167,13 @@ void Scenario12_Main(void) {
                 InitializeSiteOfAreaMap();
                 MTG_SaveParaReset();
                 ObjSet_allclear();
-                data_ov000_0204d468->w94 = Scenario12_GetLevelParam94();
-                data_ov000_0204d468->w98 = Scenario12_GetSitePercentGoal();
-                data_ov000_0204d468->w9c = Scenario12_GetLevelParam9C();
+                gBattle->scriptTime0 = Scenario12_GetLevelParam94();
+                gBattle->scriptTime1 = Scenario12_GetSitePercentGoal();
+                gBattle->scriptTime2 = Scenario12_GetLevelParam9C();
                 InitializeOtherKuniAndUnit();
                 Scenario12_SetupLevelSettings();
                 SG_setParty();
-                data_ov000_0204d468->f13 = 5;
+                gBattle->mode_D0_13 = 5;
                 SetUpSallyForCharNo(0, 2);
                 Routine_SetEvPosMode(2);
                 SelectCarisumaChar();
@@ -225,8 +200,8 @@ void Scenario12_Main(void) {
                 MTG_BattleStart(0x18, 0xC);
                 EventDurringTitle(0x4BA);
             case 0x4BA:
-                if (GetMapSitePer() >= data_ov000_0204d468->w98) {
-                    data_ov000_0204d468->step = 0x4C4;
+                if (GetMapSitePer() >= gBattle->scriptTime1) {
+                    gBattle->step = 0x4C4;
                     continue;
                 }
                 if (GetUnitStatus(0) == 1 || GetUnitStatus(0) == 0) {
@@ -236,9 +211,9 @@ void Scenario12_Main(void) {
                 } else {
                     SG_judgeAdvantage(0x21);
                     Scenario12_SetLevelFields6CTo78();
-                    data_ov000_0204d468->b0 = 0;
+                    gBattle->scriptAwake = 0;
                     OS_SleepThread(0);
-                    data_ov000_0204d468->step = 0x4BA;
+                    gBattle->step = 0x4BA;
                     continue;
                 }
                 EventDurringTitle(0x4C4);
@@ -340,25 +315,25 @@ void Scenario12_Main(void) {
                 EventDurringTitle(0x4CE);
             case 0x4CE:
                 if (GetUnitStatus(0x23) == 1 || GetUnitStatus(0x23) == 0) {
-                    data_ov000_0204d468->step = 0x4D8;
+                    gBattle->step = 0x4D8;
                     continue;
                 }
                 if (GetUnitStatus(0) == 1 || GetUnitStatus(0) == 0) {
                     Scenario12_GameOverUnit0Lost();
                 } else if (GetUnitStatus(0xB) == 1 || GetUnitStatus(0xB) == 0) {
                     Scenario12_GameOverUnit11Lost();
-                } else if (GetPlanTimer() >= data_ov000_0204d468->w94) {
+                } else if (GetPlanTimer() >= gBattle->scriptTime0) {
                     Scenario12_SetEnemyGroupAiMode(3);
-                    data_ov000_0204d468->b0 = 0;
+                    gBattle->scriptAwake = 0;
                     OS_SleepThread(0);
-                    data_ov000_0204d468->step = 0x4CE;
+                    gBattle->step = 0x4CE;
                     continue;
                 }
                 SG_judgeAdvantage(0x16);
                 Scenario12_SetLevelFields6CTo78();
-                data_ov000_0204d468->b0 = 0;
+                gBattle->scriptAwake = 0;
                 OS_SleepThread(0);
-                data_ov000_0204d468->step = 0x4CE;
+                gBattle->step = 0x4CE;
                 continue;
             case 0x4D8:
                 MTG_StartEvent();
@@ -554,8 +529,8 @@ void Scenario12_Main(void) {
                 Routine_CameraFree();
                 cameraTargetIconON();
                 HpBar_Status_IconON();
-                data_ov000_0204d468->h3a = 0xD;
-                data_ov000_0204d468->b0  = 0;
+                gBattle->nextScenarioNo_u16 = 0xD;
+                gBattle->scriptAwake        = 0;
                 OS_SleepThread(0);
                 EndScriptRoutine();
                 continue;

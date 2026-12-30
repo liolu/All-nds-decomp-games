@@ -11,7 +11,7 @@ typedef struct Q {
 extern void MI_CpuCopy8(void *, void *, int);
 extern void MI_CpuFill8(void *, int, int);
 extern void WifiSetupNet_CommitEdit(void);
-extern unsigned char *data_ov123_020e46d0;
+extern unsigned char *sNetData;
 
 void WifiSetupNet_StoreAutoResult(unsigned char *a) {
     Q *q;
@@ -19,7 +19,7 @@ void WifiSetupNet_StoreAutoResult(unsigned char *a) {
     int i;
     unsigned char *d;
     unsigned char *s;
-    q = (Q *) (data_ov123_020e46d0 + 0x400);
+    q = (Q *) (sNetData + 0x400);
     MI_CpuFill8(q, 0, 0xEF);
     MI_CpuCopy8(a, q->b + 0x40, 0x20);
     switch (*(int *) (a + 0x20)) {

@@ -1,19 +1,19 @@
 #include "m2c.h"
 
-M2C_UNK WifiSetupApp_SetStateFunc(M2C_UNK *);             /* extern */
-M2C_UNK WifiSetupTransfer_SetCallback(M2C_UNK);               /* extern */
-M2C_UNK WifiSetupSound_Stop();                      /* extern */
-M2C_UNK WifiSetupSound_Play(M2C_UNK);               /* extern */
-extern s8 data_ov123_020dfaf8;
-extern M2C_UNK WifiSetupTransferWait_Exit;
+s32 WifiSetupApp_SetStateFunc(s32 *);
+s32 WifiSetupTransfer_SetCallback(s32);
+s32 WifiSetupSound_Stop();
+s32 WifiSetupSound_Play(s32);
+extern s8 sTransferWaitEvent;
+extern s32 WifiSetupTransferWait_Exit;
 
-void WifiSetupTransferWait_OnTransferEvent(s32 arg0) {
+void WifiSetupTransferWait_OnTransferEvent(s32 event) {
     WifiSetupSound_Stop();
-    if (arg0 == 0) {
-        data_ov123_020dfaf8 = 1;
+    if (event == 0) {
+        sTransferWaitEvent = 1;
         WifiSetupSound_Play(0x10);
     } else {
-        data_ov123_020dfaf8 = 2;
+        sTransferWaitEvent = 2;
         WifiSetupSound_Play(0x12);
     }
     WifiSetupTransfer_SetCallback(0);

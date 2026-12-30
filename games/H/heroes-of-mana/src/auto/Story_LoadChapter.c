@@ -1,14 +1,7 @@
 /* compiler: 2.0/sp1p5 */
+#include "hwregs.h"
 #include "m2c.h"
-
-typedef struct {
-    u8 pad[0x10];
-    void *p[4];
-    u8 unk_2[0x12c];
-    u32 f0 : 11;
-    u32 f11 : 1;
-    u32 f12 : 20;
-} W;
+#include "ov118_state.h"
 
 void Story_DrawChapterTitle();
 void FS_InitFile();
@@ -30,10 +23,10 @@ void OS_FreeToHeap();
 s32 FS_CloseFile();
 void Story_LoadWorldMap();
 
-extern s32 data_ov118_020e30a0;
+extern s32 gStoryFilePathTable;
 extern u8 data_ov118_020e3300[];
 extern u8 data_ov118_020e3200[];
-extern W data_ov118_020e31e0;
+extern StoryWork sStoryWork;
 
 static inline void *Alloc(u32 size) {
     return OS_AllocFromHeap(0, -1, size);
@@ -41,76 +34,76 @@ static inline void *Alloc(u32 size) {
 static inline void Copy(const void *src, void *dst, u32 size) {
     MIi_CpuCopy16(src, dst, size);
 }
-void Story_LoadChapter(s32 a, s32 b) {
+void Story_LoadChapter(s32 chapterNo, s32 mapNo) {
     u8 file[0x48];
-    s32 name = data_ov118_020e30a0;
-    u32 n3;
-    u32 n1;
-    u32 n2;
+    s32 path = gStoryFilePathTable;
+    u32 frameCount;
+    u32 partCount;
+    u32 animCount;
     u32 size;
-    u8 *dec;
-    void *buf;
-    u32 *p;
-    u32 hdr;
-    u32 n0;
-    Story_DrawChapterTitle(a, b);
-    if (a != 0) {
-        a--;
+    u8 *data;
+    void *packed;
+    u32 *chunk;
+    u32 fileOfs;
+    u32 cellCount;
+    Story_DrawChapterTitle(chapterNo, mapNo);
+    if (chapterNo != 0) {
+        chapterNo--;
     }
     FS_InitFile(file);
-    FS_OpenFile(file, name);
-    buf = OS_AllocFromHeap(0, -1, 0x10000);
-    if (buf != 0) {
-        FS_SeekFile(file, a * 4, 0);
-        FS_ReadFile(file, &hdr, 4);
-        FS_SeekFile(file, hdr, 0);
-        FS_ReadFile(file, buf, 0x10000);
-        size = *(u32 *) buf >> 8;
-        dec  = Alloc(size);
-        if (dec != 0) {
-            MI_UncompressLZ8(buf, dec);
-            DC_FlushRange(dec, size);
+    FS_OpenFile(file, path);
+    packed = OS_AllocFromHeap(0, -1, 0x10000);
+    if (packed != 0) {
+        FS_SeekFile(file, chapterNo * 4, 0);
+        FS_ReadFile(file, &fileOfs, 4);
+        FS_SeekFile(file, fileOfs, 0);
+        FS_ReadFile(file, packed, 0x10000);
+        size = *(u32 *) packed >> 8;
+        data = Alloc(size);
+        if (data != 0) {
+            MI_UncompressLZ8(packed, data);
+            DC_FlushRange(data, size);
             VBlankIntrWaitInGame();
-            Copy(dec, (void *) 0x5000000, 0x200);
-            Copy(dec + 0x60, data_ov118_020e3300, 0x20);
+            Copy(data, (void *) HW_BG_PLTT, 0x200);
+            Copy(data + 0x60, data_ov118_020e3300, 0x20);
             MIi_CpuClear16(0, (void *) 0x5000060, 0x20);
-            Copy(dec + 0x200, data_ov118_020e3200, 0x100);
-            Copy(dec + 0x400, (void *) 0x5000200, 0x200);
-            Copy(dec + 0x600, G2_GetBG1CharPtr(), 0x4000);
-            Copy(dec + 0x4600, (void *) 0x6400000, 0x4400);
-            Copy(dec + 0x8a00, G2_GetBG0ScrPtr(), 0x800);
-            Copy(dec + 0x9200, G2_GetBG1ScrPtr(), 0x1000);
-            Copy(dec + 0xa200, G2_GetBG2ScrPtr(), 0x800);
-            Copy(dec + 0xaa00, G2_GetBG3ScrPtr(), 0x800);
-            p    = (u32 *) (dec + 0xb200);
-            n0   = *p++;
-            size = n0;
+            Copy(data + 0x200, data_ov118_020e3200, 0x100);
+            Copy(data + 0x400, (void *) HW_OBJ_PLTT, 0x200);
+            Copy(data + 0x600, G2_GetBG1CharPtr(), 0x4000);
+            Copy(data + 0x4600, (void *) HW_OBJ_VRAM, 0x4400);
+            Copy(data + 0x8a00, G2_GetBG0ScrPtr(), 0x800);
+            Copy(data + 0x9200, G2_GetBG1ScrPtr(), 0x1000);
+            Copy(data + 0xa200, G2_GetBG2ScrPtr(), 0x800);
+            Copy(data + 0xaa00, G2_GetBG3ScrPtr(), 0x800);
+            chunk     = (u32 *) (data + 0xb200);
+            cellCount = *chunk++;
+            size      = cellCount;
             size *= 4;
-            data_ov118_020e31e0.p[0] = Alloc(size);
-            Copy(p, data_ov118_020e31e0.p[0], size);
-            p += n0;
-            n1   = *p++;
-            size = n1;
+            sStoryWork.cells_arr[0] = Alloc(size);
+            Copy(chunk, sStoryWork.cells_arr[0], size);
+            chunk += cellCount;
+            partCount = *chunk++;
+            size      = partCount;
             size *= 8;
-            data_ov118_020e31e0.p[1] = Alloc(size);
-            Copy(p, data_ov118_020e31e0.p[1], size);
-            p += size / 4;
-            n2   = *p++;
-            size = n2;
+            sStoryWork.cells_arr[1] = Alloc(size);
+            Copy(chunk, sStoryWork.cells_arr[1], size);
+            chunk += size / 4;
+            animCount = *chunk++;
+            size      = animCount;
             size *= 4;
-            data_ov118_020e31e0.p[2] = Alloc(size);
-            Copy(p, data_ov118_020e31e0.p[2], size);
-            p += n2 * 4 / 4;
-            n3   = *p++;
-            size = n3;
+            sStoryWork.cells_arr[2] = Alloc(size);
+            Copy(chunk, sStoryWork.cells_arr[2], size);
+            chunk += animCount * 4 / 4;
+            frameCount = *chunk++;
+            size       = frameCount;
             size *= 4;
-            data_ov118_020e31e0.p[3] = Alloc(size);
-            Copy(p, data_ov118_020e31e0.p[3], size);
-            data_ov118_020e31e0.f11 = 1;
-            OS_FreeToHeap(0, -1, dec);
+            sStoryWork.cells_arr[3] = Alloc(size);
+            Copy(chunk, sStoryWork.cells_arr[3], size);
+            sStoryWork.animDataLoaded = 1;
+            OS_FreeToHeap(0, -1, data);
         }
-        OS_FreeToHeap(0, -1, buf);
+        OS_FreeToHeap(0, -1, packed);
     }
     FS_CloseFile(file);
-    Story_LoadWorldMap(b);
+    Story_LoadWorldMap(mapNo);
 }

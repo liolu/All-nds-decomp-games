@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-M2C_UNK NNS_FndInitList(M2C_UNK, M2C_UNK);
+s32 NNS_FndInitList(s32, s32);
 
-void SndHeap_InitSection(M2C_UNK arg0) {
-    NNS_FndInitList(arg0, 0);
+void SndHeap_InitSection(s32 section) {
+    NNS_FndInitList(section, 0);
 }

@@ -2,6 +2,6 @@
 #include "m2c.h"
 
 u32 data_ov112_020ec960[2];
-u32 data_ov112_020ec968[4];
-u32 data_ov112_020ec978[12];
+u32 sSallySelection[4];
+u32 gSallyUnitNameOamLayout[12];
 u32 data_ov112_020ec9a8[18];

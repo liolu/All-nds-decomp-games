@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-s32 Sally_IsNotEqual(s32 arg0, s32 arg1) {
-    if (arg0 != arg1) {
+s32 Sally_IsNotEqual(s32 value, s32 other) {
+    if (value != other) {
         return 1;
     }
     return 0;

@@ -16,10 +16,10 @@ typedef struct {
     s32 unk_d40;
 } Ov122St604;
 
-extern u8 data_ov122_020647c0[];
+extern u8 sWifiOnlineData[];
 
-extern Ov122St604 data_ov122_02065604;
+extern Ov122St604 sWifiWork;
 
-extern Ov122Ent data_ov122_02065e94[6][12];
+extern Ov122Ent sWifiSubTextSprites[6][12];
 
 #endif

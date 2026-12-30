@@ -1,31 +1,31 @@
 #include "m2c.h"
 
-s32 OS_GetArenaHi(M2C_UNK);
-s32 OS_GetArenaLo(M2C_UNK);
-M2C_UNK OS_SetArenaLo(M2C_UNK, s32);
-s32 OS_AllocFromArenaLo(M2C_UNK, s32, M2C_UNK);
-M2C_UNK OS_SetCurrentHeap(M2C_UNK, s32);
-s32 OS_InitAlloc(M2C_UNK, s32, s32, M2C_UNK);
-s32 OS_CreateHeap(M2C_UNK, s32, s32);
-M2C_UNK OS_Terminate();
-extern s32 data_02036724;
+s32 OS_GetArenaHi(s32);
+s32 OS_GetArenaLo(s32);
+s32 OS_SetArenaLo(s32, s32);
+s32 OS_AllocFromArenaLo(s32, s32, s32);
+s32 OS_SetCurrentHeap(s32, s32);
+s32 OS_InitAlloc(s32, s32, s32, s32);
+s32 OS_CreateHeap(s32, s32, s32);
+s32 OS_Terminate();
+extern s32 gMainHeap;
 
 void Sys_InitMainHeap(void) {
-    s32 temp_r0;
-    s32 temp_r0_2;
-    s32 temp_r4;
-    s32 temp_r4_2;
-    s32 temp_r4_3;
+    s32 heapStart;
+    s32 heapHandle;
+    s32 arenaHi;
+    s32 arenaLo;
+    s32 heapSize;
 
-    temp_r4 = OS_GetArenaHi(0);
-    OS_SetArenaLo(0, OS_InitAlloc(0, OS_GetArenaLo(0), temp_r4, 1));
-    temp_r4_2     = OS_GetArenaLo(0);
-    temp_r4_3     = (OS_GetArenaHi(0) - temp_r4_2) - 0x10000;
-    temp_r0       = OS_AllocFromArenaLo(0, temp_r4_3, 4);
-    temp_r0_2     = OS_CreateHeap(0, temp_r0, temp_r0 + temp_r4_3);
-    data_02036724 = temp_r0_2;
-    if (temp_r0_2 < 0) {
+    arenaHi = OS_GetArenaHi(0);
+    OS_SetArenaLo(0, OS_InitAlloc(0, OS_GetArenaLo(0), arenaHi, 1));
+    arenaLo    = OS_GetArenaLo(0);
+    heapSize   = (OS_GetArenaHi(0) - arenaLo) - 0x10000;
+    heapStart  = OS_AllocFromArenaLo(0, heapSize, 4);
+    heapHandle = OS_CreateHeap(0, heapStart, heapStart + heapSize);
+    gMainHeap  = heapHandle;
+    if (heapHandle < 0) {
         OS_Terminate();
     }
-    OS_SetCurrentHeap(0, data_02036724);
+    OS_SetCurrentHeap(0, gMainHeap);
 }

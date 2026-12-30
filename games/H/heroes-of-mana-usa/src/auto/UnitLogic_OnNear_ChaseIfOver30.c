@@ -2,16 +2,16 @@ typedef struct {
     char p[0x10];
     unsigned short a;
     unsigned short b;
-} S;
+} UnitStatus;
 typedef struct {
     char p[0xe8];
-    S *s;
+    UnitStatus *s;
 } O;
 extern int _s32_div_f(int, int);
 extern int distanceForBattle(void *, void *);
 extern void changeOcc(int, void *, void *, int);
 int UnitLogic_OnNear_ChaseIfOver30(O *o, void *p) {
-    S *s = o->s;
+    UnitStatus *s = o->s;
     if (_s32_div_f(s->a * 100, s->b) < 30) {
         return 0;
     }

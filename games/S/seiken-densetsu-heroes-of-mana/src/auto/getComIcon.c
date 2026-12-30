@@ -1,59 +1,27 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-typedef struct N {
-    s32 x;
-    s32 y;
-    u8 w;
-    u8 h;
-    s8 ox;
-    s8 oy;
-    u32 f : 1;
-    u32 f1 : 1;
-    u32 f2 : 2;
-    u32 f4 : 1;
-    u32 f5 : 15;
-    u32 f20 : 1;
-    u32 f21 : 11;
-    u8 p10[0x60];
-    u16 icon;
-    u8 p72[10];
-    struct N *next;
-} N;
-
-typedef struct {
-    u8 p[0x7AC];
-    u16 v;
-} G;
-
-typedef struct {
-    u8 p[8];
-    N *cur;
-} R;
-
-extern G *data_ov000_0204d468;
-extern R data_ov003_020b22d0;
-
-u16 getComIcon(N *n, s32 a1, s32 a2) {
-    if (n != 0) {
-        G *g = data_ov000_0204d468;
+u16 getComIcon(ComIcon *icon, s32 x, s32 y) {
+    if (icon != 0) {
+        BattleState *battle = gBattle;
         do {
-            if (n->icon != 0xFFFF) {
-                if (n->f4 == g->v && n->f20 == 0 && n->f1 != 0) {
-                    s32 xx = n->x + n->ox;
-                    s32 w  = n->w;
-                    if (xx - w < a1 && w + xx > a1) {
-                        s32 yy = n->y + n->oy;
-                        s32 h  = n->h;
-                        if (yy - h < a2 && h + yy > a2) {
-                            data_ov003_020b22d0.cur = n;
-                            return n->icon;
+            if (icon->comNo != 0xFFFF) {
+                if (icon->screen == battle->mapOnBottomScreen && icon->hidden == 0 && icon->enabled != 0) {
+                    s32 centerX   = icon->x + icon->offsetX;
+                    s32 halfWidth = icon->halfWidth;
+                    if (centerX - halfWidth < x && halfWidth + centerX > x) {
+                        s32 centerY    = icon->y + icon->offsetY;
+                        s32 halfHeight = icon->halfHeight;
+                        if (centerY - halfHeight < y && halfHeight + centerY > y) {
+                            gComIconHit.cur = icon;
+                            return icon->comNo;
                         }
                     }
                 }
             }
-            n = n->next;
-        } while (n != 0);
+            icon = icon->next;
+        } while (icon != 0);
     }
     return 0xFFFF;
 }

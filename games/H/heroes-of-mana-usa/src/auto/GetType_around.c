@@ -1,76 +1,71 @@
 /* compiler: 1.2/sp3 -profile */
+#include "game_state.h"
 #include "m2c.h"
-typedef struct {
-    u8 p[0x60];
-    s8 x;
-    s8 y;
-} U;
-
-s32 GetType_around(U *a, U *b, s32 r, s32 dir) {
-    s32 d;
-    s32 e;
-    s32 n;
-    s32 n2;
-    s32 d2;
+s32 GetType_around(Unit *attacker, Unit *target, s32 range, s32 dir) {
+    s32 depth;
+    s32 side;
+    s32 depthBack;
+    s32 depthLeft;
+    s32 diffX;
     switch (dir) {
         case 0:
-            d = b->y - a->y;
-            if (d >= 0 && d <= r) {
-                e = b->x - a->x;
-                if (e < 0) {
-                    e = -e;
+            depth = target->cellY - attacker->cellY;
+            if (depth >= 0 && depth <= range) {
+                side = target->cellX - attacker->cellX;
+                if (side < 0) {
+                    side = -side;
                 }
-                if (d < 0) {
-                    d = -d;
+                if (depth < 0) {
+                    depth = -depth;
                 }
-                if (d >= e) {
+                if (depth >= side) {
                     goto yes;
                 }
             }
             return 0;
         case 4:
-            d = b->y - a->y;
-            n = -d;
-            if (n >= 0 && n <= r) {
-                e = b->x - a->x;
-                if (e < 0) {
-                    e = -e;
+            depth     = target->cellY - attacker->cellY;
+            depthBack = -depth;
+            if (depthBack >= 0 && depthBack <= range) {
+                side = target->cellX - attacker->cellX;
+                if (side < 0) {
+                    side = -side;
                 }
-                if (d >= 0) {
-                    n = d;
+                if (depth >= 0) {
+                    depthBack = depth;
                 }
-                if (n >= e) {
+                if (depthBack >= side) {
                     goto yes;
                 }
             }
             return 0;
         case 6:
-            d = b->x - a->x;
-            if (d >= 0 && d <= r) {
-                e = b->y - a->y;
-                if (e < 0) {
-                    e = -e;
+            depth = target->cellX - attacker->cellX;
+            if (depth >= 0 && depth <= range) {
+                side = target->cellY - attacker->cellY;
+                if (side < 0) {
+                    side = -side;
                 }
-                if (d < 0) {
-                    d = -d;
+                if (depth < 0) {
+                    depth = -depth;
                 }
-                if (d >= e) {
+                if (depth >= side) {
                     goto yes;
                 }
             }
             return 0;
         case 2:
-            d2 = b->x - a->x;
-            n2 = -d2;
-            if (n2 >= 0 && n2 <= r) {
-                e = b->y - a->y;
-                if (e < 0) {
-                    e = -e;
+            diffX     = target->cellX - attacker->cellX;
+            depthLeft = -diffX;
+            if (depthLeft >= 0 && depthLeft <= range) {
+                side = target->cellY - attacker->cellY;
+                if (side < 0) {
+                    side = -side;
                 }
-                if (d2 >= 0) {
-                    n2 = d2;
+                if (diffX >= 0) {
+                    depthLeft = diffX;
                 }
-                if (n2 >= e) {
+                if (depthLeft >= side) {
                     goto yes;
                 }
             }

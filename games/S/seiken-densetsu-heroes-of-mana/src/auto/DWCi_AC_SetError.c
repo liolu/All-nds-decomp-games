@@ -1,13 +1,13 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-s8 DWCi_AC_GetState();                           /* extern */
-void *DWCi_AC_GetWork(M2C_UNK);                 /* extern */
+s8 DWCi_AC_GetState();
+void *DWCi_AC_GetWork(s32);
 
-void DWCi_AC_SetError(s32 arg0) {
-    void *temp_r0;
+void DWCi_AC_SetError(s32 error) {
+    void *work;
 
-    temp_r0                        = DWCi_AC_GetWork(1);
-    M2C_FIELD(temp_r0, s32 *, 0xC) = arg0;
-    M2C_FIELD(temp_r0, s8 *, 0xA)  = DWCi_AC_GetState();
+    work                        = DWCi_AC_GetWork(1);
+    M2C_FIELD(work, s32 *, 0xC) = error;
+    M2C_FIELD(work, s8 *, 0xA)  = DWCi_AC_GetState();
 }

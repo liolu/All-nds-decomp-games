@@ -1,10 +1,5 @@
-typedef struct G {
-    unsigned char pad[0x54];
-    int w54;
-    int w58;
-    int w5c;
-    int w60;
-} G;
+#include "game_state.h"
+#include "m2c.h"
 extern void ObjSet(int, int, int, int);
 extern void MTG_StartEvent(void);
 extern void TG_partyLookObj_withRelay(int);
@@ -16,14 +11,12 @@ extern void Scenario22_TransformUnitF0F(void);
 extern void Scenario22_TransformUnitF10(void);
 extern void Scenario22_TransformUnitF11(void);
 extern void Scenario22_TransformUnitF12(void);
-extern G *data_ov000_02051548;
 
 void Scenario22_TriggerUnitTransform(int a) {
     int f;
     f = 0;
     ObjSet(a, 0x27, 0, 0);
-    if (data_ov000_02051548->w54 == 0 && data_ov000_02051548->w58 == 0 && data_ov000_02051548->w5c == 0 &&
-        data_ov000_02051548->w60 == 0) {
+    if (gBattle->scriptVar5 == 0 && gBattle->scriptVar6 == 0 && gBattle->scriptVar7 == 0 && gBattle->scriptVar8 == 0) {
         f = 1;
     }
     if (f == 1) {

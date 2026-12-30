@@ -1,37 +1,27 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
-typedef struct A0 {
-    u32 pad : 13;
-    u32 sel : 4;
-    u32 rest : 15;
-    u8 pad3[0x50 - 4];
-    void *pal;
-} A0;
-typedef struct En {
-    u8 pad[0x21c];
-    u32 pad2 : 4;
-    u32 k : 4;
-    u32 rest : 24;
-    u16 h0;
-    u16 h1;
-} En;
-typedef struct G {
-    u8 pad[0x28];
-    u8 *base;
-} G;
-extern A0 *data_ov109_020ea320;
-extern G *data_0203673c;
+#include "ov109_state.h"
+typedef struct FacilityView {
+    u8 unk_0[0x21c];
+    u32 unk_21C_0 : 4;
+    u32 position : 4;
+    u32 unk_21C_8 : 24;
+    u16 progress;
+    u16 duration;
+} FacilityView;
 extern void chgPalData(void *, void *, u16, u16);
 extern void *OS_AllocFromHeap(u32, s32, s32);
 void *ChgColorShisetu(s32 idx) {
-    u8 *base = data_0203673c->base + data_ov109_020ea320->sel * 0x2d0;
-    En *e;
-    void *buf;
+    u8 *nation = ((u8 *) gGameData->nations) + gShipScreen->nation * 0x2d0;
+    FacilityView *facility;
+    void *palette;
     if (idx >= 8) {
         idx = 8;
     }
-    buf = OS_AllocFromHeap(0, -1, 0x20);
-    e   = (En *) (base + idx * 8);
-    chgPalData(*(void **) ((u8 *) data_ov109_020ea320 + e->k * 0x14 + 0x50), buf, e->h0, e->h1);
-    return buf;
+    palette  = OS_AllocFromHeap(0, -1, 0x20);
+    facility = (FacilityView *) (nation + idx * 8);
+    chgPalData(*(void **) ((u8 *) gShipScreen + facility->position * 0x14 + 0x50), palette, facility->progress,
+               facility->duration);
+    return palette;
 }

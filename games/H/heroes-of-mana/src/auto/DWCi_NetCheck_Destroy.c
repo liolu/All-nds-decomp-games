@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-extern u8 *data_ov123_020e1694;
-extern u8 *data_ov123_020e16a4;
+extern u8 *sNetCheckWork;
+extern u8 *sNetCheckHttp;
 extern u8 data_ov123_020dc530[];
 extern u8 data_ov123_020dc408[];
 extern u8 data_ov123_020dc4bc[];
@@ -16,26 +16,26 @@ void DWCi_NetCheck_Destroy(void) {
     CbFn fn;
     s32 v;
 
-    fn = *(CbFn *) (data_ov123_020e1694 + 0x1000 + 0x10C);
-    if (data_ov123_020e16a4 != NULL) {
-        DWCi_Http_Destroy(data_ov123_020e16a4);
-        fn(data_ov123_020dc530, (s32) data_ov123_020e16a4, 0);
-        data_ov123_020e16a4 = NULL;
+    fn = *(CbFn *) (sNetCheckWork + 0x1000 + 0x10C);
+    if (sNetCheckHttp != NULL) {
+        DWCi_Http_Destroy(sNetCheckHttp);
+        fn(data_ov123_020dc530, (s32) sNetCheckHttp, 0);
+        sNetCheckHttp = NULL;
     }
     DWCi_Auth_Destroy();
-    if (data_ov123_020e1694 == NULL) {
+    if (sNetCheckWork == NULL) {
         return;
     }
-    v = *(s32 *) (data_ov123_020e1694 + 0x1000 + 0x114);
+    v = *(s32 *) (sNetCheckWork + 0x1000 + 0x114);
     if (v != 0) {
         fn(data_ov123_020dc408, v, 0);
-        *(s32 *) (data_ov123_020e1694 + 0x1000 + 0x114) = 0;
+        *(s32 *) (sNetCheckWork + 0x1000 + 0x114) = 0;
     }
-    v = *(s32 *) (data_ov123_020e1694 + 0x1000 + 0x118);
+    v = *(s32 *) (sNetCheckWork + 0x1000 + 0x118);
     if (v != 0) {
         fn(data_ov123_020dc4bc, v, 0);
-        *(s32 *) (data_ov123_020e1694 + 0x1000 + 0x118) = 0;
+        *(s32 *) (sNetCheckWork + 0x1000 + 0x118) = 0;
     }
-    fn(data_ov123_020dc540, (s32) data_ov123_020e1694, 0);
-    data_ov123_020e1694 = NULL;
+    fn(data_ov123_020dc540, (s32) sNetCheckWork, 0);
+    sNetCheckWork = NULL;
 }

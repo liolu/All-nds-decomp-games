@@ -1,23 +1,23 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-s32 OS_SendMessage(M2C_UNK, void *, M2C_UNK);        /* extern */
-M2C_UNK SOCLi_FreeCommandPacket(void *);                /* extern */
+s32 OS_SendMessage(s32, void *, s32);
+s32 SOCLi_FreeCommandPacket(void *);
 
-s32 SOCLi_SendCommandPacket(M2C_UNK arg0, void *arg1) {
-    M2C_UNK var_r2;
-    s32 temp_r0;
+s32 SOCLi_SendCommandPacket(s32 pipe, void *packet) {
+    s32 blockFlag;
+    s32 sent;
 
-    if ((arg1 == NULL) || (M2C_FIELD(arg1, s8 *, 0xD) & 1)) {
-        var_r2 = 1;
+    if ((packet == NULL) || (M2C_FIELD(packet, s8 *, 0xD) & 1)) {
+        blockFlag = 1;
     } else {
-        var_r2 = 0;
+        blockFlag = 0;
     }
-    temp_r0 = OS_SendMessage(arg0, arg1, var_r2);
-    if (temp_r0 == 0) {
-        SOCLi_FreeCommandPacket(arg1);
+    sent = OS_SendMessage(pipe, packet, blockFlag);
+    if (sent == 0) {
+        SOCLi_FreeCommandPacket(packet);
     }
-    if (temp_r0 != 0) {
+    if (sent != 0) {
         return 0;
     }
     return -0x2A;

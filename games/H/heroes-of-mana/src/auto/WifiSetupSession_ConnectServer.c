@@ -1,46 +1,46 @@
 #include "m2c.h"
+#include "ov123_state.h"
 
-s32 WifiSetupDwcError_IsSet();                          /* extern */
-M2C_UNK WifiSetupDwcError_Set(M2C_UNK, M2C_UNK);      /* extern */
-s32 WifiSetupSsl_IsIdle();                          /* extern */
-M2C_UNK WifiSetupSsl_Connect(M2C_UNK *, u16, M2C_UNK *); /* extern */
-s32 WifiSetupSession_IsValidHostname(s32);                       /* extern */
-extern M2C_UNK data_ov123_020de830;
-extern M2C_UNK data_ov123_020de838;
-extern M2C_UNK data_ov123_020e47a4;
-extern M2C_UNK WifiSetupSession_SendLogin;
+s32 WifiSetupDwcError_IsSet();
+s32 WifiSetupDwcError_Set(s32, s32);
+s32 WifiSetupSsl_IsIdle();
+s32 WifiSetupSsl_Connect(s32 *, u16, s32 *);
+s32 WifiSetupSession_IsValidHostname(s32);
+extern ServerPortConfig data_ov123_020de830;
+extern M2C_UNK kSquareEnixHost;
+extern s32 WifiSetupSession_SendLogin;
 
 void WifiSetupSession_ConnectServer(void) {
-    M2C_UNK *var_r4;
-    u16 var_r5;
+    s32 *hostname;
+    u16 port;
 
-    var_r4 = &data_ov123_020de838;
-    var_r5 = 0xD68F;
-    if (M2C_FIELD(&data_ov123_020e47a4, s32 *, 4) == 0) {
+    hostname = &kSquareEnixHost;
+    port     = 0xD68F;
+    if (M2C_FIELD(&sSession, s32 *, 4) == 0) {
         WifiSetupDwcError_Set(9, -2);
         return;
     }
-    if (M2C_FIELD(&data_ov123_020e47a4, s32 *, 0xC) == 2) {
-        if (M2C_FIELD(&data_ov123_020de830, M2C_UNK **, 4) != NULL) {
+    if (M2C_FIELD(&sSession, s32 *, 0xC) == 2) {
+        if (((void *) data_ov123_020de830.unk_4) != NULL) {
             WifiSetupDwcError_Set(9, -2);
             return;
         }
-        if (WifiSetupSession_IsValidHostname(M2C_FIELD(&data_ov123_020e47a4, s32 **, 8) + 3) != 0) {
-            var_r4 = M2C_FIELD(&data_ov123_020e47a4, s32 **, 8) + 3;
+        if (WifiSetupSession_IsValidHostname(M2C_FIELD(&sSession, s32 **, 8) + 3) != 0) {
+            hostname = M2C_FIELD(&sSession, s32 **, 8) + 3;
         }
-        if (M2C_FIELD(&data_ov123_020e47a4, u16 *, 0) != 0) {
+        if (M2C_FIELD(&sSession, u16 *, 0) != 0) {
             WifiSetupDwcError_Set(9, -2);
             return;
         }
         goto block_13;
     }
-    var_r4 = M2C_FIELD(&data_ov123_020de830, M2C_UNK **, 4);
-    if (var_r4 == NULL) {
+    hostname = (void *) data_ov123_020de830.unk_4;
+    if (hostname == NULL) {
         WifiSetupDwcError_Set(9, -2);
         return;
     }
-    var_r5 = M2C_FIELD(&data_ov123_020e47a4, u16 *, 0);
-    if (var_r5 == 0) {
+    port = M2C_FIELD(&sSession, u16 *, 0);
+    if (port == 0) {
         WifiSetupDwcError_Set(9, -2);
         return;
     }
@@ -51,6 +51,6 @@ block_13:
     if (WifiSetupSsl_IsIdle() == 0) {
         return;
     }
-    *M2C_FIELD(&data_ov123_020e47a4, s32 **, 8) = 2;
-    WifiSetupSsl_Connect(var_r4, var_r5, &WifiSetupSession_SendLogin);
+    *M2C_FIELD(&sSession, s32 **, 8) = 2;
+    WifiSetupSsl_Connect(hostname, port, &WifiSetupSession_SendLogin);
 }

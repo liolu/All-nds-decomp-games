@@ -3,29 +3,29 @@
 
 u32 strtol10(u8 *, u8 **);
 
-s32 rawip(u8 *arg0, u32 *arg1) {
+s32 rawip(u8 *text, u32 *outAddress) {
     u8 *end;
-    u32 acc;
+    u32 address;
     s32 i;
-    u32 v;
+    u32 octet;
     u8 *p;
 
-    acc = 0;
-    p   = arg0;
-    i   = acc;
+    address = 0;
+    p       = text;
+    i       = address;
     do {
-        acc <<= 8;
-        v = strtol10(p, &end);
+        address <<= 8;
+        octet = strtol10(p, &end);
         if (p == end) {
             return 0;
         }
         p = end;
-        if (v > 0xff || (i != 3 && (p = end + 1, *end != '.')) || (i == 3 && *p != 0)) {
+        if (octet > 0xff || (i != 3 && (p = end + 1, *end != '.')) || (i == 3 && *p != 0)) {
             return 0;
         }
         i++;
-        acc |= v;
+        address |= octet;
     } while (i < 4);
-    *arg1 = acc;
+    *outAddress = address;
     return 1;
 }

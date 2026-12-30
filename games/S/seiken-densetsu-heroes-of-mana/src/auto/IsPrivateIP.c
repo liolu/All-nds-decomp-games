@@ -1,8 +1,8 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-s32 IsPrivateIP(u32 *arg0) {
-    u32 x = *arg0;
+s32 IsPrivateIP(u32 *addr) {
+    u32 x = *addr;
     s32 a;
     s32 b;
     x = ((x >> 24) & 0xFF) | ((x >> 8) & 0xFF00) | ((x << 8) & 0xFF0000) | ((x << 24) & 0xFF000000);

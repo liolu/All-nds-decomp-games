@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-extern M2C_UNK data_ov004_020ca9d8;
+extern M2C_UNK gGEngineClass;
 
-M2C_UNK *GEngine_GetStaticClassSlot(void) {
-    return &data_ov004_020ca9d8;
+s32 *GEngine_GetStaticClassSlot(void) {
+    return &gGEngineClass;
 }

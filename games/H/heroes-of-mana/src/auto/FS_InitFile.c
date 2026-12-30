@@ -1,11 +1,22 @@
 #include "m2c.h"
 
-void FS_InitFile(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0)    = 0;
-    M2C_FIELD(arg0, s32 *, 4)    = 0;
-    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x18) = 0;
-    M2C_FIELD(arg0, s32 *, 8)    = 0;
-    M2C_FIELD(arg0, s32 *, 0x10) = 0xE;
-    M2C_FIELD(arg0, s32 *, 0xC)  = 0;
+typedef struct FSFile {
+    void *linkPrev;
+    void *linkNext;
+    void *arc;
+    u32 stat;
+    u32 command;
+    u32 error;
+    void *queueHead;
+    void *queueTail;
+} FSFile;
+
+void FS_InitFile(FSFile *file) {
+    file->linkPrev  = NULL;
+    file->linkNext  = NULL;
+    file->queueTail = NULL;
+    file->queueHead = NULL;
+    file->arc       = NULL;
+    file->command   = 0xE;
+    file->stat      = 0;
 }

@@ -1,31 +1,8 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-typedef struct {
-    s16 x0;
-    s16 y0;
-    u32 st : 2;
-} Rc;
-
-typedef struct {
-    u8 pad0[0x46c];
-    void *p46c;
-    u8 pad1[0x4fc - 0x470];
-    s16 x1;
-    s16 y1;
-    Rc rc;
-    u8 pad2[0x78c - 0x508];
-    void *p78c;
-} G;
-
-typedef struct {
-    u8 pad[0x28];
-    u16 x;
-    u16 y;
-} T;
-
-extern G *data_ov000_0204d468;
-extern T *data_ov000_0204d46c;
+extern DisplayWork *gDisplay;
 s32 GetTouchPanelStatus(void);
 s32 getComIcon(void *, s32, s32);
 void DrawLine(void *, s32, s32, s32, s32);
@@ -34,29 +11,28 @@ void PaintScreenOutRect(void);
 s32 SelectUnitByDrawRect(void) {
     switch (GetTouchPanelStatus()) {
         case 3:
-            if (getComIcon(data_ov000_0204d468->p78c, (s16) data_ov000_0204d46c->x, (s16) data_ov000_0204d46c->y) == 0xffb4) {
+            if (getComIcon(((void *) gBattle->icons), (s16) gDisplay->touchX_u16, (s16) gDisplay->touchY_u16) == 0xffb4) {
                 return 1;
             }
-            data_ov000_0204d468->rc.st = 1;
-            data_ov000_0204d468->rc.x0 = data_ov000_0204d46c->x;
-            data_ov000_0204d468->x1    = data_ov000_0204d468->rc.x0;
-            data_ov000_0204d468->rc.y0 = data_ov000_0204d46c->y;
-            data_ov000_0204d468->y1    = data_ov000_0204d468->rc.y0;
+            gBattle->rectState  = 1;
+            gBattle->rectEndX   = gDisplay->touchX_u16;
+            gBattle->rectStartX = gBattle->rectEndX;
+            gBattle->rectEndY   = gDisplay->touchY_u16;
+            gBattle->rectStartY = gBattle->rectEndY;
             return 0;
         case 1:
-            DrawLine(data_ov000_0204d468->p46c, data_ov000_0204d468->rc.x0, data_ov000_0204d468->rc.y0,
-                     (s16) data_ov000_0204d46c->x, (s16) data_ov000_0204d46c->y);
-            data_ov000_0204d468->rc.x0 = data_ov000_0204d46c->x;
-            data_ov000_0204d468->rc.y0 = data_ov000_0204d46c->y;
+            DrawLine(gBattle->rectCanvas, gBattle->rectEndX, gBattle->rectEndY, (s16) gDisplay->touchX_u16,
+                     (s16) gDisplay->touchY_u16);
+            gBattle->rectEndX = gDisplay->touchX_u16;
+            gBattle->rectEndY = gDisplay->touchY_u16;
             return 0;
         case 0:
         case 2:
         default:
-            if (data_ov000_0204d468->rc.st == 1) {
-                DrawLine(data_ov000_0204d468->p46c, data_ov000_0204d468->rc.x0, data_ov000_0204d468->rc.y0,
-                         data_ov000_0204d468->x1, data_ov000_0204d468->y1);
+            if (gBattle->rectState == 1) {
+                DrawLine(gBattle->rectCanvas, gBattle->rectEndX, gBattle->rectEndY, gBattle->rectStartX, gBattle->rectStartY);
                 PaintScreenOutRect();
-                data_ov000_0204d468->rc.st = 2;
+                gBattle->rectState = 2;
             }
             return 0;
     }

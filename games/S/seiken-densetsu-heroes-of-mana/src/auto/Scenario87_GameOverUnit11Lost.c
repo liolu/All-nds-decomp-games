@@ -1,13 +1,13 @@
 #include "m2c.h"
 
-M2C_UNK WaitSyncCounter(M2C_UNK);               /* extern */
-M2C_UNK CameraMoveAndWait(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32); /* extern */
-M2C_UNK MessagePutAndWait(s32);                   /* extern */
-M2C_UNK EventDurringTitle(s32);                   /* extern */
-M2C_UNK cameraTargetIconOFF();                      /* extern */
-M2C_UNK PutBtlResultForFreeWithoutSave();                      /* extern */
-M2C_UNK MTG_BGM_FadeOutAndChange(M2C_UNK);               /* extern */
-M2C_UNK MTG_StartEvent();                      /* extern */
+s32 WaitSyncCounter(s32);
+s32 CameraMoveAndWait(s32, s32, s32, s32, s32, s32, s32);
+s32 MessagePutAndWait(s32);
+s32 EventDurringTitle(s32);
+s32 cameraTargetIconOFF();
+s32 PutBtlResultForFreeWithoutSave();
+s32 MTG_BGM_FadeOutAndChange(s32);
+s32 MTG_StartEvent();
 
 void Scenario87_GameOverUnit11Lost(void) {
     MTG_StartEvent();

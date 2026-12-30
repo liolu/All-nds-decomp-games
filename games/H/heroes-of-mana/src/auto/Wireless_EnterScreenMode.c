@@ -1,177 +1,96 @@
 /* compiler: 2.0/sp1p5 */
+#include "game_state.h"
+#include "hwregs.h"
 #include "m2c.h"
+#include "ov121_state.h"
 
 typedef struct {
-    s32 a10;
-    s32 a14;
-    s32 a18;
-    s32 a1c;
-    s32 a20;
-    s32 a24;
-    s32 a28;
-    s32 a2c;
-    s32 a30;
-    s32 a34;
-    s32 a38;
-    s32 a3c;
-} Objs;
+    s32 bgTileMain;
+    s32 bgTileSub;
+    s32 objTileMain;
+    s32 objTileSub;
+    u8 pad_10[0xa10 - 0x10];
+    struct {
+        s32 textTile;
+        s32 textTile1;
+        s32 textTile2;
+        s32 textTile3;
+        s32 textTile4;
+        s32 textTile5;
+        s32 textTile6;
+        s32 textTile7;
+        s32 textTile8;
+        s32 textTile9;
+        s32 textTile10;
+        s32 textTile11;
+    } tiles;
+    u32 mode;
+    s32 popupReturnMode;
+    u32 previousMode : 16;
+    u32 cnt : 8;
+    u32 popupOpen : 1;
+    u32 unk_A48_25 : 1;
+    u32 unk_A48_26 : 6;
+    s32 unk_A4C;
+    void *screenMapA50;
+    void *screenMapA54;
+    void *screenMapA58;
+    void *screenMapA5C;
+    void *screenMapA60;
+    void *screenMapA64;
+    void *screenMapA68;
+    s32 unk_A6C;
+    s32 unk_A70;
+    void *screenMapA74;
+    void *screenMapA78;
+} WirelessScreenWork;
 
 typedef struct {
-    s32 f0;
-    s32 f4;
-    s32 f8;
-    s32 fc;
-    u8 pad10[0xa10 - 0x10];
-    Objs o;
-    u32 a40;
-    s32 a44;
-    u32 lo : 16;
-    u32 m : 8;
-    u32 f24 : 1;
-    u32 f25 : 1;
-    u32 f26 : 6;
-    s32 a4c;
-    void *a50;
-    void *a54;
-    void *a58;
-    void *a5c;
-    void *a60;
-    void *a64;
-    void *a68;
-    s32 a6c;
-    s32 a70;
-    void *a74;
-    void *a78;
-} S6d60;
+    u32 unk_0_0 : 8;
+    u32 titleMessage : 8;
+    u32 unk_0_16 : 4;
+    u32 previewAnim : 8;
+    u32 row1LeftMessage : 4;
+    u32 row1RightMessage : 4;
+    u32 row2LeftMessage : 4;
+    u32 row2RightMessage : 4;
+    u32 row3LeftMessage : 4;
+    u32 unk_4_16 : 16;
+} WirelessScreenInfo;
 
-typedef struct {
-    u32 b0 : 1;
-    u32 r1 : 31;
-    s32 w4;
-    s32 f8;
-    u8 cnt;
-    u8 pos;
-    s16 scroll;
-    s16 thumb;
-    s16 h12;
-    u32 lo : 8;
-    u32 f100 : 1;
-    u32 f200 : 1;
-    u32 mode : 8;
-    u32 hi : 14;
-    s16 h18;
-    s16 h1a;
-    s16 h1c;
-    s16 h1e;
-} S6608;
-
-typedef struct {
-    u32 sel : 16;
-    u32 b16 : 1;
-    u32 b17 : 1;
-    u32 b18 : 1;
-    u32 rest : 13;
-} Btn;
-
-typedef struct {
-    s16 v0;
-    u16 pad2;
-    Btn btn;
-    u8 pad8[0x18];
-    s32 f20;
-} S5cac;
-
-typedef struct {
-    u32 r0 : 1;
-    u32 b1 : 1;
-    u32 r2 : 8;
-    u32 n10 : 4;
-    u32 n14 : 4;
-    u32 n18 : 4;
-    u32 r22 : 10;
-} F5d60;
-
-typedef struct {
-    u32 r0 : 3;
-    u32 b3 : 1;
-    u32 r4 : 28;
-} F2b8;
-
-typedef struct {
-    u8 pad[0x58];
-    F5d60 f58;
-    u8 pad2[0xb4 - 0x5c];
-    F5d60 fb4;
-    u8 pad3[0x2b8 - 0xb8];
-    F2b8 f2b8;
-    s32 f2bc;
-    s32 f2c0;
-    s32 f2c4;
-    s32 f2c8;
-    s32 f2cc;
-    s32 f2d0;
-    s32 f2d4;
-} S5d60;
-
-typedef struct {
-    u32 r0 : 8;
-    u32 b8 : 8;
-    u32 r16 : 4;
-    u32 b20 : 8;
-    u32 b28 : 4;
-    u32 n0 : 4;
-    u32 n4 : 4;
-    u32 n8 : 4;
-    u32 n12 : 4;
-    u32 r16b : 16;
-} E5a14;
-
-typedef struct {
-    u32 w0;
-    u8 pad[0x40];
-    s32 f44;
-} Pan;
-
-extern S6d60 data_ov121_020f6d60;
-extern S6608 data_ov121_020f6608;
-extern u8 data_ov121_020f6614[];
-extern S5cac data_ov121_020f5cac;
-extern S5d60 data_ov121_020f5d60;
-extern E5a14 data_ov121_020f5a14[];
-typedef struct {
-    u8 pad0[0xA];
-    u8 fa;
-    u8 padb[0x2A - 0xB];
-    u8 f2a;
-} S532c;
-extern S532c data_ov003_020b532c;
-extern Pan data_ov121_020f5bd4;
-extern Pan data_ov121_020f5c64;
-extern Pan data_ov121_020f5b8c;
-extern u8 data_ov121_020f5bd8[];
-extern u8 data_ov121_020f5c68[];
-extern u8 data_ov121_020f5b90[];
+extern WirelessScreenWork sWirelessWork;
+extern WirelessPeerList sWirelessPeerList;
+extern u8 sWirelessPeerScrollbar[];
+extern WirelessSettings sWirelessSettings;
+extern WirelessPlayers sWirelessPlayers;
+extern WirelessScreenInfo gWirelessScreenInfoTable[];
+extern VsSettings gVsSettings;
+extern WirelessSetupPage2 sWirelessSetupPage2;
+extern WirelessSetupPage2 sWirelessSetupPage4;
+extern WirelessSetupPage2 sWirelessSetupPage1;
+extern u8 sWirelessSetupPage2TextSprites[];
+extern u8 sWirelessSetupPage3TextSprites[];
+extern u8 sWirelessSetupPage4TextSprites[];
 extern u8 data_ov121_020f5dbc[];
-extern u8 data_ov121_020f7170[];
 extern u8 data_ov121_020f71b0[];
-extern u8 data_ov121_020f71f0[];
-extern u8 data_ov121_020f7230[];
-extern u8 data_ov121_020f7270[];
-extern u8 data_ov121_020f72b0[];
-extern u8 data_ov121_020f72f0[];
+extern u8 sWirelessSettingTextSprites1[];
+extern u8 sWirelessSettingTextSprites2[];
+extern u8 sWirelessSettingTextSprites3[];
+extern u8 sWirelessSettingTextSprites4[];
+extern u8 sWirelessSettingTextSprites5[];
 extern u8 data_ov121_020f7330[];
-extern u8 data_ov121_020f7370[];
-extern u8 data_ov121_020f73b0[];
-extern u8 data_ov121_020f73f0[];
-extern u8 data_ov121_020f7430[];
-extern u8 data_ov121_020f5e18[];
-extern u8 data_ov121_020f5e58[];
-extern u8 data_ov121_020f5e98[];
-extern u8 data_ov121_020f5ed8[];
-extern u8 data_ov121_020f5f18[];
-extern u8 data_ov121_020f5f58[];
-extern u8 data_ov121_020f5f98[];
-extern u8 data_ov121_020f5fd8[];
+extern u8 sWirelessSettingTextSprites7[];
+extern u8 sWirelessSettingTextSprites8[];
+extern u8 sWirelessSettingTextSprites9[];
+extern u8 sWirelessSettingTextSprites10[];
+extern u8 sWirelessVsTextSprites1[];
+extern u8 sWirelessVsTextSprites2[];
+extern u8 sWirelessVsTextSprites3[];
+extern u8 sWirelessVsTextSprites4[];
+extern u8 sWirelessVsTextSprites6[];
+extern u8 sWirelessVsTextSprites7[];
+extern u8 sWirelessVsTextSprites10[];
+extern u8 sWirelessVsTextSprites5[];
 
 void Wireless_ClearRedrawFlags(void);
 void Wireless_ClearMainTextSprites(void);
@@ -206,11 +125,11 @@ void Wireless_DrawWaitingScreen(void);
 void Wireless_CopyBg1MapRect(s32, s32, s32, s32, s32, s32, s32);
 
 static inline void *GetVramA(void) {
-    return (void *) 0x06400000;
+    return (void *) HW_OBJ_VRAM;
 }
 
 static inline void *GetVramB(void) {
-    return (void *) 0x06600000;
+    return (void *) HW_DB_OBJ_VRAM;
 }
 
 static inline void MI_CpuCopy16(const void *src, void *dest, u32 size) {
@@ -230,195 +149,204 @@ static inline void MI_CpuClear32(void *dest, u32 size) {
 }
 
 void Wireless_EnterScreenMode(void) {
-    s32 n;
-    s32 sz;
-    E5a14 *e;
+    s32 screenNo;
+    s32 copySize;
+    WirelessScreenInfo *info;
 
-    data_ov121_020f6d60.f0       = 0x280;
-    data_ov121_020f6d60.f8       = 0x690;
-    *(volatile u32 *) 0x04000010 = 0;
-    switch (data_ov121_020f6d60.a40) {
+    sWirelessWork.bgTileMain          = 0x280;
+    sWirelessWork.objTileMain         = 0x690;
+    *(volatile u32 *) REG_BG0OFS_ADDR = 0;
+    switch (sWirelessWork.mode) {
         case 0x1:
             Wireless_ClearRedrawFlags();
             Wireless_ClearMainTextSprites();
             VBlankIntrWaitInGame();
             Wireless_SnapshotPeerList();
-            Wireless_ResetScrollbar(data_ov121_020f6614);
-            data_ov121_020f6608.h1c  = 0x38;
-            data_ov121_020f6608.h12  = 0x60;
-            data_ov121_020f6608.h1e  = 3;
-            data_ov121_020f6608.h18  = 2;
-            data_ov121_020f6608.h1a  = -0x30;
-            data_ov121_020f6608.mode = 1;
-            data_ov121_020f6608.cnt  = data_ov121_020f6608.w4;
-            if (data_ov121_020f6608.b0 == 0) {
-                MI_CpuCopy16(data_ov121_020f6d60.a68, G2_GetBG1ScrPtr(), 0x800);
+            Wireless_ResetScrollbar(sWirelessPeerScrollbar);
+            sWirelessPeerList.trackY      = 0x38;
+            sWirelessPeerList.trackLength = 0x60;
+            sWirelessPeerList.visibleRows = 3;
+            sWirelessPeerList.scrollStep  = 2;
+            sWirelessPeerList.rowOffset   = -0x30;
+            sWirelessPeerList.mode        = 1;
+            sWirelessPeerList.cnt         = sWirelessPeerList.totalPeers;
+            if (sWirelessPeerList.unk_0_0 == 0) {
+                MI_CpuCopy16(sWirelessWork.screenMapA68, G2_GetBG1ScrPtr(), 0x800);
                 MI_CpuClear16(G2S_GetBG0ScrPtr(), 0x800);
                 MI_CpuClear16(G2S_GetBG1ScrPtr(), 0x800);
-                data_ov121_020f6608.b0 = 1;
+                sWirelessPeerList.unk_0_0 = 1;
             }
             Wireless_DrawPeerRows(0, 0);
-            data_ov121_020f6d60.f8 = 0x6B0;
-            data_ov121_020f6608.f8 = Wireless_DrawSpriteMessage(0, 0, 0x43, 0, 0, data_ov121_020f7170);
+            sWirelessWork.objTileMain  = 0x6B0;
+            sWirelessPeerList.textTile = Wireless_DrawSpriteMessage(0, 0, 0x43, 0, 0, sWirelessTextSprites);
             Wireless_DrawPeerListScreen();
-            data_ov121_020f6d60.f8  = 0x690;
-            data_ov121_020f6608.f8  = Wireless_DrawSpriteMessage(0, 0, 0x43, 0, 0, data_ov121_020f7170);
-            data_ov121_020f6d60.f25 = 1;
+            sWirelessWork.objTileMain  = 0x690;
+            sWirelessPeerList.textTile = Wireless_DrawSpriteMessage(0, 0, 0x43, 0, 0, sWirelessTextSprites);
+            sWirelessWork.unk_A48_25   = 1;
             return;
         case 0x20:
             Wireless_ClearRedrawFlags();
             VBlankIntrWaitInGame();
-            n = data_ov121_020f5cac.v0 - 1;
+            screenNo = sWirelessSettings.unk_0 - 1;
             MI_CpuClear32((void *) 0x06808000, 0x20);
-            if (data_ov121_020f5cac.btn.b18 == 0) {
-                MI_CpuCopy16(data_ov121_020f6d60.a50, G2_GetBG1ScrPtr(), 0x800);
+            if (sWirelessSettings.unk_4_18 == 0) {
+                MI_CpuCopy16(sWirelessWork.screenMapA50, G2_GetBG1ScrPtr(), 0x800);
                 MI_CpuClear16(G2_GetBG0ScrPtr(), 0x800);
-                data_ov121_020f6d60.f8    = 0x6F0;
-                data_ov121_020f6d60.o.a10 = Wireless_DrawSpriteMessage(0x44, 0x10, 0x5C, 0, 8, data_ov121_020f7170);
-                data_ov121_020f6d60.o.a18 = Wireless_DrawSpriteMessage(0x23, 0x73, 0x61, 2, 8, data_ov121_020f71f0);
-                data_ov121_020f6d60.o.a1c = Wireless_DrawSpriteMessage(0x23, 0x8B, 0x62, 2, 8, data_ov121_020f7230);
-                data_ov121_020f6d60.o.a20 = Wireless_DrawSpriteMessage(0x23, 0xA3, 0x63, 2, 8, data_ov121_020f7270);
-                data_ov121_020f6d60.o.a24 = Wireless_DrawSpriteMessage(0xA4, 0x73, 0x64, 2, 8, data_ov121_020f72b0);
-                data_ov121_020f6d60.o.a28 = Wireless_DrawSpriteMessage(0xA4, 0x8B, 0x65, 2, 8, data_ov121_020f72f0);
-                data_ov121_020f5cac.f20   = data_ov121_020f6d60.f8;
-                MI_CpuCopy32((void *) 0x06815E00, (u8 *) GetVramA() + 0xDE00, (data_ov121_020f6d60.f8 - 0x630) << 5);
-                data_ov121_020f5cac.btn.b18 = 1;
-                data_ov121_020f5d60.f2b8.b3 = 1;
+                sWirelessWork.objTileMain    = 0x6F0;
+                sWirelessWork.tiles.textTile = Wireless_DrawSpriteMessage(0x44, 0x10, 0x5C, 0, 8, sWirelessTextSprites);
+                sWirelessWork.tiles.textTile2 =
+                    Wireless_DrawSpriteMessage(0x23, 0x73, 0x61, 2, 8, sWirelessSettingTextSprites1);
+                sWirelessWork.tiles.textTile3 =
+                    Wireless_DrawSpriteMessage(0x23, 0x8B, 0x62, 2, 8, sWirelessSettingTextSprites2);
+                sWirelessWork.tiles.textTile4 =
+                    Wireless_DrawSpriteMessage(0x23, 0xA3, 0x63, 2, 8, sWirelessSettingTextSprites3);
+                sWirelessWork.tiles.textTile5 =
+                    Wireless_DrawSpriteMessage(0xA4, 0x73, 0x64, 2, 8, sWirelessSettingTextSprites4);
+                sWirelessWork.tiles.textTile6 =
+                    Wireless_DrawSpriteMessage(0xA4, 0x8B, 0x65, 2, 8, sWirelessSettingTextSprites5);
+                sWirelessSettings.textTile = sWirelessWork.objTileMain;
+                MI_CpuCopy32((void *) 0x06815E00, (u8 *) GetVramA() + 0xDE00, (sWirelessWork.objTileMain - 0x630) << 5);
+                sWirelessSettings.unk_4_18 = 1;
+                sWirelessPlayers.unk_2B8_3 = 1;
             }
-            data_ov121_020f6d60.f8 = data_ov121_020f5cac.f20;
-            e                      = &data_ov121_020f5a14[n];
-            data_ov121_020f6d60.o.a14 =
-                Wireless_DrawSpriteTextGroup23(0x80, 0x5B, data_ov121_020f5a14[n].b8, 0, 8, data_ov121_020f71b0);
-            data_ov121_020f6d60.o.a2c =
-                Wireless_DrawSpriteMessage(0x58, 0x73, data_ov121_020f5a14[n].b28 + 0xC8, 0, 8, data_ov121_020f7330);
-            data_ov121_020f6d60.o.a30 = Wireless_DrawSpriteMessage(0x58, 0x8B, e->n4 + 0xE0, 0, 8, data_ov121_020f7370);
-            data_ov121_020f6d60.o.a34 = Wireless_DrawSpriteMessage(0x58, 0xA3, e->n12 + 0xF0, 0, 8, data_ov121_020f73b0);
-            data_ov121_020f6d60.o.a38 = Wireless_DrawSpriteMessage(0xD8, 0x73, e->n0 + 0xD8, 0, 8, data_ov121_020f73f0);
-            data_ov121_020f6d60.o.a3c = Wireless_DrawSpriteMessage(0xD8, 0x8B, e->n8 + 0xE8, 0, 8, data_ov121_020f7430);
+            sWirelessWork.objTileMain     = sWirelessSettings.textTile;
+            info                          = &gWirelessScreenInfoTable[screenNo];
+            sWirelessWork.tiles.textTile1 = Wireless_DrawSpriteTextGroup23(
+                0x80, 0x5B, gWirelessScreenInfoTable[screenNo].titleMessage, 0, 8, data_ov121_020f71b0);
+            sWirelessWork.tiles.textTile7 = Wireless_DrawSpriteMessage(
+                0x58, 0x73, gWirelessScreenInfoTable[screenNo].row1LeftMessage + 0xC8, 0, 8, data_ov121_020f7330);
+            sWirelessWork.tiles.textTile8 =
+                Wireless_DrawSpriteMessage(0x58, 0x8B, info->row2LeftMessage + 0xE0, 0, 8, sWirelessSettingTextSprites7);
+            sWirelessWork.tiles.textTile9 =
+                Wireless_DrawSpriteMessage(0x58, 0xA3, info->row3LeftMessage + 0xF0, 0, 8, sWirelessSettingTextSprites8);
+            sWirelessWork.tiles.textTile10 =
+                Wireless_DrawSpriteMessage(0xD8, 0x73, info->row1RightMessage + 0xD8, 0, 8, sWirelessSettingTextSprites9);
+            sWirelessWork.tiles.textTile11 =
+                Wireless_DrawSpriteMessage(0xD8, 0x8B, info->row2RightMessage + 0xE8, 0, 8, sWirelessSettingTextSprites10);
             VBlankIntrWaitInGame();
-            Wireless_LoadPreviewAnim(e->b20);
+            Wireless_LoadPreviewAnim(info->previewAnim);
             Wireless_BuildPreviewSprites(0x7F, 0x40, 1, 1);
-            MI_CpuCopy32((void *) (0x06808000 + (data_ov121_020f5cac.f20 << 5)),
-                         (void *) (0x06400000 + (data_ov121_020f5cac.f20 << 5)),
-                         (data_ov121_020f6d60.f8 - data_ov121_020f5cac.f20) << 5);
+            MI_CpuCopy32((void *) (0x06808000 + (sWirelessSettings.textTile << 5)),
+                         (void *) (0x06400000 + (sWirelessSettings.textTile << 5)),
+                         (sWirelessWork.objTileMain - sWirelessSettings.textTile) << 5);
             Wireless_DrawSetupPage1();
             return;
         case 0x400:
             Wireless_ClearRedrawFlags();
-            n = data_ov121_020f5cac.v0 - 1;
+            screenNo = sWirelessSettings.unk_0 - 1;
             VBlankIntrWaitInGame();
-            data_ov003_020b532c.f2a    = (data_ov003_020b532c.fa + 1) & 1;
-            data_ov121_020f5d60.fb4.b1 = data_ov003_020b532c.f2a;
-            if (data_ov121_020f5d60.f2b8.b3) {
-                data_ov121_020f6d60.fc = 0x690;
-                data_ov121_020f5d60.f2c0 =
-                    Wireless_DrawPlayerName(0x3C, 0x3B, &data_ov121_020f5d60, 0, 9, data_ov121_020f5e18, 8);
-                data_ov121_020f5d60.f2c4 =
-                    Wireless_DrawPlayerName(0xC4, 0x3B, data_ov121_020f5dbc, 0, 9, data_ov121_020f5e58, 8);
-                data_ov121_020f5d60.f2cc = Wireless_DrawSpriteMessage(0, 0x72, 0x3E, 0, 9, data_ov121_020f5f18);
-                data_ov121_020f5d60.f2d0 = Wireless_DrawSpriteMessage(0, 0x72, 0x3F, 0, 9, data_ov121_020f5f58);
-                data_ov121_020f5d60.f2d4 = Wireless_DrawSpriteMessage(0, 0x8A, 0x41, 0, 9, data_ov121_020f5f98);
-                MI_CpuCopy16(data_ov121_020f6d60.a5c, G2S_GetBG1ScrPtr(), 0x800);
-                MI_CpuCopy32((void *) 0x06815200, (u8 *) GetVramB() + 0xD200, (data_ov121_020f6d60.fc - 0x690) << 5);
-                data_ov121_020f6d60.f4 = 1;
+            gVsSettings.leaderChoice2 = (gVsSettings.leaderChoice + 1) & 1;
+            sWirelessPlayers.unk_B4_1 = gVsSettings.leaderChoice2;
+            if (sWirelessPlayers.unk_2B8_3) {
+                sWirelessWork.objTileSub = 0x690;
+                sWirelessPlayers.textTile1 =
+                    Wireless_DrawPlayerName(0x3C, 0x3B, &sWirelessPlayers, 0, 9, sWirelessVsTextSprites1, 8);
+                sWirelessPlayers.textTile2 =
+                    Wireless_DrawPlayerName(0xC4, 0x3B, data_ov121_020f5dbc, 0, 9, sWirelessVsTextSprites2, 8);
+                sWirelessPlayers.textTile6  = Wireless_DrawSpriteMessage(0, 0x72, 0x3E, 0, 9, sWirelessVsTextSprites6);
+                sWirelessPlayers.textTile7  = Wireless_DrawSpriteMessage(0, 0x72, 0x3F, 0, 9, sWirelessVsTextSprites7);
+                sWirelessPlayers.textTile10 = Wireless_DrawSpriteMessage(0, 0x8A, 0x41, 0, 9, sWirelessVsTextSprites10);
+                MI_CpuCopy16(sWirelessWork.screenMapA5C, G2S_GetBG1ScrPtr(), 0x800);
+                MI_CpuCopy32((void *) 0x06815200, (u8 *) GetVramB() + 0xD200, (sWirelessWork.objTileSub - 0x690) << 5);
+                sWirelessWork.bgTileSub = 1;
                 Wireless_DrawMessage(3, 0xC, 0x33, 2, 1, 0);
                 Wireless_DrawMessage(0x14, 0xC, 0x33, 2, 1, 0);
-                data_ov121_020f5d60.f2b8.b3 = 0;
+                sWirelessPlayers.unk_2B8_3 = 0;
             }
-            data_ov121_020f6d60.fc = 0x710;
-            data_ov121_020f5d60.f2bc =
-                Wireless_DrawSpriteTextGroup23(0x6C, 0xB, data_ov121_020f5a14[n].b8, 0, 9, data_ov121_020f5e98);
-            Wireless_DrawSpriteMessage(0x60, 0x22, data_ov121_020f5d60.f58.n18 + 0x4D, 2, 9, data_ov121_020f5ed8);
-            data_ov121_020f5d60.f2c8 =
-                Wireless_DrawSpriteMessage(0xE4, 9, data_ov121_020f5d60.f58.n10 + 0x58, 0, 9, data_ov121_020f5fd8);
+            sWirelessWork.objTileSub   = 0x710;
+            sWirelessPlayers.textTile3 = Wireless_DrawSpriteTextGroup23(
+                0x6C, 0xB, gWirelessScreenInfoTable[screenNo].titleMessage, 0, 9, sWirelessVsTextSprites3);
+            Wireless_DrawSpriteMessage(0x60, 0x22, sWirelessPlayers.unk_58_18 + 0x4D, 2, 9, sWirelessVsTextSprites4);
+            sWirelessPlayers.textTile5 =
+                Wireless_DrawSpriteMessage(0xE4, 9, sWirelessPlayers.unk_58_10 + 0x58, 0, 9, sWirelessVsTextSprites5);
             VBlankIntrWaitInGame();
-            *(volatile u32 *) 0x04001010 = 0x01FE0000;
-            MI_CpuCopy32((void *) 0x06816200, (u8 *) GetVramB() + 0xE200, (data_ov121_020f6d60.fc - 0x710) << 5);
+            *(volatile u32 *) REG_DB_BG0OFS_ADDR = 0x01FE0000;
+            MI_CpuCopy32((void *) 0x06816200, (u8 *) GetVramB() + 0xE200, (sWirelessWork.objTileSub - 0x710) << 5);
             Wireless_DrawVersusInfoSubScreen();
             return;
         case 0x40:
             Wireless_ClearRedrawFlags();
             VBlankIntrWaitInGame();
-            MI_CpuCopy16(data_ov121_020f6d60.a50, G2_GetBG1ScrPtr(), 0x800);
-            data_ov121_020f6d60.f8    = 0x730;
-            data_ov121_020f6d60.o.a10 = Wireless_DrawSpriteMessage(0x44, 0x10, 0x5D, 0, 0, data_ov121_020f7170);
-            data_ov121_020f5bd4.f44 =
-                Wireless_DrawSpriteMessage(0x80, 0x5B, data_ov121_020f5d60.f58.n10 + 0x58, 0, 0, data_ov121_020f5bd8);
-            data_ov121_020f6d60.f0 = 0x280;
-            MI_CpuCopy32(data_ov121_020f6d60.a54, (void *) 0x06810000, 0x800);
+            MI_CpuCopy16(sWirelessWork.screenMapA50, G2_GetBG1ScrPtr(), 0x800);
+            sWirelessWork.objTileMain    = 0x730;
+            sWirelessWork.tiles.textTile = Wireless_DrawSpriteMessage(0x44, 0x10, 0x5D, 0, 0, sWirelessTextSprites);
+            sWirelessSetupPage2.textTile = Wireless_DrawSpriteMessage(0x80, 0x5B, sWirelessPlayers.unk_58_10 + 0x58, 0, 0,
+                                                                      sWirelessSetupPage2TextSprites);
+            sWirelessWork.bgTileMain     = 0x280;
+            MI_CpuCopy32(sWirelessWork.screenMapA54, (void *) 0x06810000, 0x800);
             MI_CpuClear32((void *) 0x06808000, 0x20);
-            Wireless_DrawMessage(3, 0xE, data_ov121_020f5d60.f58.n10 + 0x49, 1, 8, 0);
+            Wireless_DrawMessage(3, 0xE, sWirelessPlayers.unk_58_10 + 0x49, 1, 8, 0);
             VBlankIntrWaitInGame();
             MI_CpuCopy32((void *) 0x06810000, G2_GetBG0ScrPtr(), 0x1000);
-            sz = (data_ov121_020f6d60.f0 - 0x280) << 5;
-            MI_CpuCopy32((void *) 0x0680D000, (void *) (G2_GetBG0CharPtr() + 0x5000), sz);
+            copySize = (sWirelessWork.bgTileMain - 0x280) << 5;
+            MI_CpuCopy32((void *) 0x0680D000, (void *) (G2_GetBG0CharPtr() + 0x5000), copySize);
             Wireless_DrawSetupPage2();
-            data_ov121_020f6d60.f8    = 0x6F0;
-            data_ov121_020f6d60.o.a10 = Wireless_DrawSpriteMessage(0x44, 0x10, 0x5D, 0, 0, data_ov121_020f7170);
-            data_ov121_020f5bd4.f44 =
-                Wireless_DrawSpriteMessage(0x80, 0x5B, data_ov121_020f5d60.f58.n10 + 0x58, 0, 0, data_ov121_020f5bd8);
+            sWirelessWork.objTileMain    = 0x6F0;
+            sWirelessWork.tiles.textTile = Wireless_DrawSpriteMessage(0x44, 0x10, 0x5D, 0, 0, sWirelessTextSprites);
+            sWirelessSetupPage2.textTile = Wireless_DrawSpriteMessage(0x80, 0x5B, sWirelessPlayers.unk_58_10 + 0x58, 0, 0,
+                                                                      sWirelessSetupPage2TextSprites);
             return;
         case 0x80:
             Wireless_ClearRedrawFlags();
             VBlankIntrWaitInGame();
-            MI_CpuCopy16(data_ov121_020f6d60.a50, G2_GetBG1ScrPtr(), 0x800);
-            data_ov121_020f6d60.f8    = 0x730;
-            data_ov121_020f6d60.o.a10 = Wireless_DrawSpriteMessage(0x44, 0x10, 0x5E, 0, 0, data_ov121_020f7170);
-            data_ov121_020f5c64.f44 =
-                Wireless_DrawSpriteMessage(0x80, 0x5B, data_ov121_020f5d60.f58.n18 + 0x4D, 0, 0, data_ov121_020f5c68);
-            data_ov121_020f6d60.f0 = 0x280;
-            MI_CpuCopy32(data_ov121_020f6d60.a54, (void *) 0x06810000, 0x800);
+            MI_CpuCopy16(sWirelessWork.screenMapA50, G2_GetBG1ScrPtr(), 0x800);
+            sWirelessWork.objTileMain    = 0x730;
+            sWirelessWork.tiles.textTile = Wireless_DrawSpriteMessage(0x44, 0x10, 0x5E, 0, 0, sWirelessTextSprites);
+            sWirelessSetupPage4.textTile = Wireless_DrawSpriteMessage(0x80, 0x5B, sWirelessPlayers.unk_58_18 + 0x4D, 0, 0,
+                                                                      sWirelessSetupPage3TextSprites);
+            sWirelessWork.bgTileMain     = 0x280;
+            MI_CpuCopy32(sWirelessWork.screenMapA54, (void *) 0x06810000, 0x800);
             MI_CpuClear32((void *) 0x06808000, 0x20);
-            Wireless_DrawMessage(3, 0xE, data_ov121_020f5d60.f58.n18 + 0x51, 1, 8, 0);
+            Wireless_DrawMessage(3, 0xE, sWirelessPlayers.unk_58_18 + 0x51, 1, 8, 0);
             VBlankIntrWaitInGame();
             MI_CpuCopy32((void *) 0x06810000, G2_GetBG0ScrPtr(), 0x1000);
-            sz = (data_ov121_020f6d60.f0 - 0x280) << 5;
-            MI_CpuCopy32((void *) 0x0680D000, (void *) (G2_GetBG0CharPtr() + 0x5000), sz);
+            copySize = (sWirelessWork.bgTileMain - 0x280) << 5;
+            MI_CpuCopy32((void *) 0x0680D000, (void *) (G2_GetBG0CharPtr() + 0x5000), copySize);
             Wireless_DrawSetupPage3();
-            data_ov121_020f6d60.f8    = 0x6F0;
-            data_ov121_020f6d60.o.a10 = Wireless_DrawSpriteMessage(0x44, 0x10, 0x5E, 0, 0, data_ov121_020f7170);
-            data_ov121_020f5c64.f44 =
-                Wireless_DrawSpriteMessage(0x80, 0x5B, data_ov121_020f5d60.f58.n18 + 0x4D, 0, 0, data_ov121_020f5c68);
+            sWirelessWork.objTileMain    = 0x6F0;
+            sWirelessWork.tiles.textTile = Wireless_DrawSpriteMessage(0x44, 0x10, 0x5E, 0, 0, sWirelessTextSprites);
+            sWirelessSetupPage4.textTile = Wireless_DrawSpriteMessage(0x80, 0x5B, sWirelessPlayers.unk_58_18 + 0x4D, 0, 0,
+                                                                      sWirelessSetupPage3TextSprites);
             return;
         case 0x100:
             Wireless_ClearRedrawFlags();
             VBlankIntrWaitInGame();
-            MI_CpuCopy16(data_ov121_020f6d60.a50, G2_GetBG1ScrPtr(), 0x800);
-            data_ov121_020f6d60.f8    = 0x730;
-            data_ov121_020f6d60.o.a10 = Wireless_DrawSpriteMessage(0x44, 0x10, 0x5F, 0, 0, data_ov121_020f7170);
-            data_ov121_020f5b8c.f44 =
-                Wireless_DrawSpriteMessage(0x80, 0x5B, data_ov121_020f5d60.f58.b1 + 0x3E, 0, 0, data_ov121_020f5b90);
-            data_ov121_020f6d60.f0 = 0x280;
-            MI_CpuCopy32(data_ov121_020f6d60.a54, (void *) 0x06810000, 0x800);
+            MI_CpuCopy16(sWirelessWork.screenMapA50, G2_GetBG1ScrPtr(), 0x800);
+            sWirelessWork.objTileMain    = 0x730;
+            sWirelessWork.tiles.textTile = Wireless_DrawSpriteMessage(0x44, 0x10, 0x5F, 0, 0, sWirelessTextSprites);
+            sWirelessSetupPage1.textTile =
+                Wireless_DrawSpriteMessage(0x80, 0x5B, sWirelessPlayers.unk_58_1 + 0x3E, 0, 0, sWirelessSetupPage4TextSprites);
+            sWirelessWork.bgTileMain = 0x280;
+            MI_CpuCopy32(sWirelessWork.screenMapA54, (void *) 0x06810000, 0x800);
             MI_CpuClear32((void *) 0x06808000, 0x20);
-            Wireless_DrawMessage(3, 0xE, data_ov121_020f5d60.f58.b1 + 0x55, 1, 8, 0);
+            Wireless_DrawMessage(3, 0xE, sWirelessPlayers.unk_58_1 + 0x55, 1, 8, 0);
             VBlankIntrWaitInGame();
             MI_CpuCopy32((void *) 0x06810000, G2_GetBG0ScrPtr(), 0x1000);
-            sz = (data_ov121_020f6d60.f0 - 0x280) << 5;
-            MI_CpuCopy32((void *) 0x0680D000, (void *) (G2_GetBG0CharPtr() + 0x5000), sz);
+            copySize = (sWirelessWork.bgTileMain - 0x280) << 5;
+            MI_CpuCopy32((void *) 0x0680D000, (void *) (G2_GetBG0CharPtr() + 0x5000), copySize);
             Wireless_DrawSetupPage4();
-            data_ov121_020f6d60.f8    = 0x6F0;
-            data_ov121_020f6d60.o.a10 = Wireless_DrawSpriteMessage(0x44, 0x10, 0x5F, 0, 0, data_ov121_020f7170);
-            data_ov121_020f5b8c.f44 =
-                Wireless_DrawSpriteMessage(0x80, 0x5B, data_ov121_020f5d60.f58.b1 + 0x3E, 0, 0, data_ov121_020f5b90);
+            sWirelessWork.objTileMain    = 0x6F0;
+            sWirelessWork.tiles.textTile = Wireless_DrawSpriteMessage(0x44, 0x10, 0x5F, 0, 0, sWirelessTextSprites);
+            sWirelessSetupPage1.textTile =
+                Wireless_DrawSpriteMessage(0x80, 0x5B, sWirelessPlayers.unk_58_1 + 0x3E, 0, 0, sWirelessSetupPage4TextSprites);
             return;
         case 0x200:
             Wireless_ClearRedrawFlags();
             VBlankIntrWaitInGame();
-            MI_CpuCopy16(data_ov121_020f6d60.a58, G2_GetBG1ScrPtr(), 0x800);
-            data_ov121_020f6d60.f8    = 0x730;
-            data_ov121_020f6d60.o.a10 = Wireless_DrawSpriteMessage(0x44, 0x10, 0x60, 0, 0, data_ov121_020f7170);
-            data_ov121_020f6d60.f0    = 0x280;
-            MI_CpuCopy32(data_ov121_020f6d60.a54, (void *) 0x06810000, 0x800);
+            MI_CpuCopy16(sWirelessWork.screenMapA58, G2_GetBG1ScrPtr(), 0x800);
+            sWirelessWork.objTileMain    = 0x730;
+            sWirelessWork.tiles.textTile = Wireless_DrawSpriteMessage(0x44, 0x10, 0x60, 0, 0, sWirelessTextSprites);
+            sWirelessWork.bgTileMain     = 0x280;
+            MI_CpuCopy32(sWirelessWork.screenMapA54, (void *) 0x06810000, 0x800);
             MI_CpuClear32((void *) 0x06808000, 0x20);
             Wireless_DrawMessage(3, 0xE, 0x57, 1, 8, 0);
             VBlankIntrWaitInGame();
             MI_CpuCopy32((void *) 0x06810000, G2_GetBG0ScrPtr(), 0x1000);
-            sz = (data_ov121_020f6d60.f0 - 0x280) << 5;
-            MI_CpuCopy32((void *) 0x0680D000, (void *) (G2_GetBG0CharPtr() + 0x5000), sz);
+            copySize = (sWirelessWork.bgTileMain - 0x280) << 5;
+            MI_CpuCopy32((void *) 0x0680D000, (void *) (G2_GetBG0CharPtr() + 0x5000), copySize);
             Wireless_DrawSettingsSummary();
-            data_ov121_020f6d60.f8    = 0x6F0;
-            data_ov121_020f6d60.o.a10 = Wireless_DrawSpriteMessage(0x44, 0x10, 0x60, 0, 0, data_ov121_020f7170);
+            sWirelessWork.objTileMain    = 0x6F0;
+            sWirelessWork.tiles.textTile = Wireless_DrawSpriteMessage(0x44, 0x10, 0x60, 0, 0, sWirelessTextSprites);
             return;
         case 0x800:
         case 0x1000:
@@ -426,59 +354,59 @@ void Wireless_EnterScreenMode(void) {
         case 0x8000:
             Wireless_ClearRedrawFlags();
             VBlankIntrWaitInGame();
-            data_ov121_020f6d60.f8    = 0x730;
-            data_ov121_020f6d60.o.a10 = Wireless_DrawSpriteMessage(0x44, 0x10, 0x2F, 0, 0, data_ov121_020f7170);
-            data_ov121_020f6d60.f0    = 0x280;
+            sWirelessWork.objTileMain    = 0x730;
+            sWirelessWork.tiles.textTile = Wireless_DrawSpriteMessage(0x44, 0x10, 0x2F, 0, 0, sWirelessTextSprites);
+            sWirelessWork.bgTileMain     = 0x280;
             MI_CpuClear32((void *) 0x06808000, 0x20);
             MI_CpuClear16(G2_GetBG0ScrPtr(), 0x800);
-            switch (data_ov121_020f6d60.a40) {
+            switch (sWirelessWork.mode) {
                 case 0x800:
-                    MI_CpuCopy32(data_ov121_020f6d60.a60, (void *) 0x06810000, 0x800);
+                    MI_CpuCopy32(sWirelessWork.screenMapA60, (void *) 0x06810000, 0x800);
                     Wireless_DrawMessage(6, 0xA, 0x30, 1, 8, 0);
                     break;
                 case 0x1000:
-                    MI_CpuCopy32(data_ov121_020f6d60.a60, (void *) 0x06810000, 0x800);
+                    MI_CpuCopy32(sWirelessWork.screenMapA60, (void *) 0x06810000, 0x800);
                     Wireless_DrawMessage(7, 0xA, 0x2E, 1, 8, 0);
                     break;
                 case 0x2000:
-                    MI_CpuCopy32(data_ov121_020f6d60.a74, (void *) 0x06810000, 0x800);
+                    MI_CpuCopy32(sWirelessWork.screenMapA74, (void *) 0x06810000, 0x800);
                     Wireless_DrawMessage(6, 0xA, 0x66, 1, 8, 0);
                     break;
                 case 0x8000:
-                    MI_CpuCopy32(data_ov121_020f6d60.a74, (void *) 0x06810000, 0x800);
+                    MI_CpuCopy32(sWirelessWork.screenMapA74, (void *) 0x06810000, 0x800);
                     Wireless_DrawMessage(6, 0xA, 0x30, 1, 8, 0);
                     break;
             }
             VBlankIntrWaitInGame();
             MI_CpuCopy32((void *) 0x06810000, G2_GetBG1ScrPtr(), 0x1000);
-            sz = (data_ov121_020f6d60.f0 - 0x280) << 5;
-            MI_CpuCopy32((void *) 0x0680D000, (void *) (G2_GetBG1CharPtr() + 0x5000), sz);
+            copySize = (sWirelessWork.bgTileMain - 0x280) << 5;
+            MI_CpuCopy32((void *) 0x0680D000, (void *) (G2_GetBG1CharPtr() + 0x5000), copySize);
             Wireless_DrawWaitingScreen();
-            data_ov121_020f6d60.f8    = 0x6F0;
-            data_ov121_020f6d60.o.a10 = Wireless_DrawSpriteMessage(0x44, 0x10, 0x2F, 0, 0, data_ov121_020f7170);
+            sWirelessWork.objTileMain    = 0x6F0;
+            sWirelessWork.tiles.textTile = Wireless_DrawSpriteMessage(0x44, 0x10, 0x2F, 0, 0, sWirelessTextSprites);
             return;
         case 0x10000:
             VBlankIntrWaitInGame();
-            data_ov121_020f6d60.f8    = 0x6F0;
-            data_ov121_020f6d60.o.a10 = Wireless_DrawSpriteMessage(0x48, 0x10, 0x1F, 0, 0, data_ov121_020f7170);
-            data_ov121_020f6d60.f0    = 0x280;
-            MI_CpuCopy32(data_ov121_020f6d60.a74, G2_GetBG1ScrPtr(), 0x800);
+            sWirelessWork.objTileMain    = 0x6F0;
+            sWirelessWork.tiles.textTile = Wireless_DrawSpriteMessage(0x48, 0x10, 0x1F, 0, 0, sWirelessTextSprites);
+            sWirelessWork.bgTileMain     = 0x280;
+            MI_CpuCopy32(sWirelessWork.screenMapA74, G2_GetBG1ScrPtr(), 0x800);
             Wireless_DrawMessage(9, 8, 9, 1, 0, 0);
             return;
         case 0x20000:
         case 0x40000:
             MI_CpuClear16(G2_GetBG0ScrPtr(), 0x800);
             VBlankIntrWaitInGame();
-            data_ov121_020f6d60.f8    = 0x6F0;
-            data_ov121_020f6d60.o.a10 = Wireless_DrawSpriteMessage(0x48, 0x10, 0x29, 0, 0, data_ov121_020f7170);
-            data_ov121_020f6d60.f0    = 0x280;
-            MI_CpuCopy32(data_ov121_020f6d60.a64, G2_GetBG1ScrPtr(), 0x800);
+            sWirelessWork.objTileMain    = 0x6F0;
+            sWirelessWork.tiles.textTile = Wireless_DrawSpriteMessage(0x48, 0x10, 0x29, 0, 0, sWirelessTextSprites);
+            sWirelessWork.bgTileMain     = 0x280;
+            MI_CpuCopy32(sWirelessWork.screenMapA64, G2_GetBG1ScrPtr(), 0x800);
             return;
         case 0x80000:
             MI_CpuClear16(G2S_GetBG0ScrPtr(), 0x800);
             MI_CpuClear16(G2S_GetBG1ScrPtr(), 0x800);
             MI_CpuClear16(G2_GetBG0ScrPtr(), 0x800);
-            MI_CpuCopy16(data_ov121_020f6d60.a78, G2_GetBG1ScrPtr(), 0x800);
+            MI_CpuCopy16(sWirelessWork.screenMapA78, G2_GetBG1ScrPtr(), 0x800);
             Wireless_DrawMessage(7, 9, 0x6B, 1, 0, 0);
             Wireless_DrawMessage(7, 0xB, 0x39, 1, 0, 0);
             Wireless_CopyBg1MapRect(0, 0x18, 0xA, 3, 0xB, 0x13, 0);
@@ -487,7 +415,7 @@ void Wireless_EnterScreenMode(void) {
             MI_CpuClear16(G2S_GetBG0ScrPtr(), 0x800);
             MI_CpuClear16(G2S_GetBG1ScrPtr(), 0x800);
             MI_CpuClear16(G2_GetBG0ScrPtr(), 0x800);
-            MI_CpuCopy16(data_ov121_020f6d60.a78, G2_GetBG1ScrPtr(), 0x800);
+            MI_CpuCopy16(sWirelessWork.screenMapA78, G2_GetBG1ScrPtr(), 0x800);
             Wireless_DrawMessage(6, 9, 0x68, 1, 0, 0);
             Wireless_DrawMessage(7, 0xB, 0x39, 1, 0, 0);
             Wireless_CopyBg1MapRect(0, 0x18, 0xA, 3, 0xB, 0x13, 0);
@@ -496,7 +424,7 @@ void Wireless_EnterScreenMode(void) {
             MI_CpuClear16(G2S_GetBG0ScrPtr(), 0x800);
             MI_CpuClear16(G2S_GetBG1ScrPtr(), 0x800);
             MI_CpuClear16(G2_GetBG0ScrPtr(), 0x800);
-            MI_CpuCopy16(data_ov121_020f6d60.a78, G2_GetBG1ScrPtr(), 0x800);
+            MI_CpuCopy16(sWirelessWork.screenMapA78, G2_GetBG1ScrPtr(), 0x800);
             Wireless_DrawMessage(6, 9, 0x69, 1, 0, 0);
             Wireless_DrawMessage(7, 0xB, 0x39, 1, 0, 0);
             Wireless_CopyBg1MapRect(0, 0x18, 0xA, 3, 0xB, 0x13, 0);

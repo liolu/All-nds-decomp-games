@@ -1,32 +1,32 @@
 #include "m2c.h"
+#include "ov113_state.h"
+#include "system_state.h"
 
-M2C_UNK GX_SetBankForBG(M2C_UNK);                   /* extern */
-M2C_UNK Sound_SetBgmVolume(M2C_UNK, M2C_UNK);            /* extern */
-M2C_UNK Sound_SetSeVolume(M2C_UNK, M2C_UNK);            /* extern */
-M2C_UNK Sound_PlayBgm(M2C_UNK);                     /* extern */
-M2C_UNK Sound_LoadSoundSet(M2C_UNK, M2C_UNK);            /* extern */
-M2C_UNK BGM_Fade(M2C_UNK);               /* extern */
-M2C_UNK Title_InitMenuState();                      /* extern */
-s32 Title_AllocBuffers();                          /* extern */
-M2C_UNK Title_FreeBuffers();                      /* extern */
-M2C_UNK Title_LoadAssets();                      /* extern */
-M2C_UNK Title_ClearVideo();                      /* extern */
-M2C_UNK Title_InitVideo();                      /* extern */
-M2C_UNK Title_InitRandom();                      /* extern */
-M2C_UNK Title_FadeIn(M2C_UNK, M2C_UNK);      /* extern */
-M2C_UNK Title_FadeOut(M2C_UNK, M2C_UNK);      /* extern */
-s32 Title_MenuLoop();                          /* extern */
-M2C_UNK Title_InitBg1ByMode();                      /* extern */
-extern void *data_0203678c;
-extern s32 data_ov113_020e4940;
-extern M2C_UNK data_ov113_020e4944;
+s32 GX_SetBankForBG(s32);
+s32 Sound_SetBgmVolume(s32, s32);
+s32 Sound_SetSeVolume(s32, s32);
+s32 Sound_PlayBgm(s32);
+s32 Sound_LoadSoundSet(s32, s32);
+s32 BGM_Fade(s32);
+s32 Title_InitMenuState();
+s32 Title_AllocBuffers();
+s32 Title_FreeBuffers();
+s32 Title_LoadAssets();
+s32 Title_ClearVideo();
+s32 Title_InitVideo();
+s32 Title_InitRandom();
+s32 Title_FadeIn(s32, s32);
+s32 Title_FadeOut(s32, s32);
+s32 Title_MenuLoop();
+s32 Title_InitBg1ByMode();
+extern s32 sTitleState;
 
 s32 Title_RunSecondMenu(void) {
-    s32 temp_r4;
+    s32 choice;
 
     Title_ClearVideo();
     Title_InitVideo();
-    if (M2C_FIELD(data_0203678c, s32 *, 0xA0) != 3) {
+    if (gSoundWork->bgm != 3) {
         BGM_Fade(1);
         Sound_LoadSoundSet(3, 0);
         Sound_PlayBgm(3);
@@ -36,18 +36,18 @@ s32 Title_RunSecondMenu(void) {
     if (Title_AllocBuffers() != 1) {
         return -1;
     }
-    M2C_FIELD(&data_ov113_020e4944, s32 *, 0x410) = (s32) (M2C_FIELD(&data_ov113_020e4944, s32 *, 0x410) & ~0x2000);
+    sTitleWork.unk_410_13 = 0;
     Title_InitMenuState();
     Title_InitRandom();
-    data_ov113_020e4940 = 0x17;
+    sTitleState = 0x17;
     Title_LoadAssets();
-    M2C_FIELD(&data_ov113_020e4944, s32 *, 0x410) = (s32) ((u16) M2C_FIELD(&data_ov113_020e4944, s32 *, 0x410) | 0x20000);
+    sTitleWork.bits_410 = (u16) sTitleWork.bits_410 | 0x20000;
     Title_InitBg1ByMode();
     Title_FadeIn(-0x10, 3);
-    temp_r4 = Title_MenuLoop();
+    choice = Title_MenuLoop();
     Title_FadeOut(-0x10, 3);
     Title_FreeBuffers();
     Title_ClearVideo();
     GX_SetBankForBG(1);
-    return temp_r4;
+    return choice;
 }

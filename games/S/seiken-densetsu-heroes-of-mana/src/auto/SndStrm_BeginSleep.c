@@ -1,18 +1,26 @@
 #include "m2c.h"
 
-M2C_UNK SND_StopTimer(s32, M2C_UNK, s32, M2C_UNK);
-M2C_UNK SND_FlushCommand(M2C_UNK);
-M2C_UNK SND_WaitForCommandProc(s32);
+typedef struct NNSSndStrm {
+    u8 pad_0[0x24];
+    s32 flags;
+    u8 pad_28[0x18];
+    s32 alarmNo;
+    u32 channelMask;
+} NNSSndStrm;
+
+s32 SND_StopTimer(s32, s32, s32, s32);
+s32 SND_FlushCommand(s32);
+s32 SND_WaitForCommandProc(s32);
 s32 SND_GetCurrentCommandTag();
 
-void SndStrm_BeginSleep(void *arg0) {
-    s32 temp_r4;
+void SndStrm_BeginSleep(NNSSndStrm *stream) {
+    s32 commandTag;
 
-    if (((s32) (M2C_FIELD(arg0, s32 *, 0x24) << 0x1E) >> 0x1F) == 0) {
+    if (GET_SBITS(stream->flags, 1, 1) == 0) {
         return;
     }
-    SND_StopTimer(M2C_FIELD(arg0, s32 *, 0x44), 0, 1 << M2C_FIELD(arg0, s32 *, 0x40), 0);
-    temp_r4 = SND_GetCurrentCommandTag();
+    SND_StopTimer(stream->channelMask, 0, 1 << stream->alarmNo, 0);
+    commandTag = SND_GetCurrentCommandTag();
     SND_FlushCommand(1);
-    SND_WaitForCommandProc(temp_r4);
+    SND_WaitForCommandProc(commandTag);
 }

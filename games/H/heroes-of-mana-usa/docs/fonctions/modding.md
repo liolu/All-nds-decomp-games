@@ -41,7 +41,7 @@ Presque toutes les données sont dans `data/skana.dat`, une archive en arboresce
 **Pour un mod**
 
 - **Remplacer un fichier au vol** : accrochez `ReadAnaFile` (`0x02046984`) (premier argument = profondeur, deuxième = adresse du tableau d'indices u32) et, pour vos indices, modifiez le tampon rendu. Autre voie : `nds.on_rom_read`.
-- **Langue** : `changePosNoForOverSea` (`0x02047008`) redirige certains chemins selon la langue (`data_02036734`) ; c'est là que se branche une traduction.
+- **Langue** : `changePosNoForOverSea` (`0x02047008`) redirige certains chemins selon la langue (`gLanguage`) ; c'est là que se branche une traduction.
 - Les fichiers `/data/*.dat` des menus passent par les fonctions `File_...` et `ReadFileStream`.
 
 ## Sauvegarde
@@ -238,7 +238,7 @@ Une icône de bataille porte un numéro (0xFF01 et plus) : `SearchComObjByComno`
 
 ## Carte de bataille
 
-La carte fait 40 × 40 cases. `case = (position + 0x50000) >> 14` et, dans l'autre sens, `position = (case << 14) - 0x4E000` (`ObjAZtoAreaAZ` (`0x0205aa5c`), `AreaAZtoObjAZ` (`0x0205aab8`)). Le terrain est à +0x2E0 de l'état de bataille (bit 24 = eau, bit 26 = bloqué), le brouillard à +0x540, le numéro de carte à +0x258. La table des cartes est `data_ov003_020ad4c4`.
+La carte fait 40 × 40 cases. `case = (position + 0x50000) >> 14` et, dans l'autre sens, `position = (case << 14) - 0x4E000` (`ObjAZtoAreaAZ` (`0x0205aa5c`), `AreaAZtoObjAZ` (`0x0205aab8`)). Le terrain est à +0x2E0 de l'état de bataille (bit 24 = eau, bit 26 = bloqué), le brouillard à +0x540, le numéro de carte à +0x258. La table des cartes est `gMapTable`.
 
 **Pour un mod**
 
@@ -317,7 +317,7 @@ Un ordre du joueur passe par `objSetDistanceForOrder` (`0x0205ada8`), qui l'envo
 
 ## Combat
 
-`ActionWazaByLogic` (`0x0206c43c`) lance une attaque ; `calcHitRate` (`0x02097570`) donne la réussite, `calcDamage` (`0x020975b4`) les dégâts, `SetDamagePutWithID` les applique, `ObjToDeath` (`0x0205e90c`) fait mourir l'unité. Dégâts = (puissance de l'attaque + de l'attaquant) × 75 à 124 %, puis bonus de métier, éléments (table `data_ov003_020abf40`), altérations ; maximum 999.
+`ActionWazaByLogic` (`0x0206c43c`) lance une attaque ; `calcHitRate` (`0x02097570`) donne la réussite, `calcDamage` (`0x020975b4`) les dégâts, `SetDamagePutWithID` les applique, `ObjToDeath` (`0x0205e90c`) fait mourir l'unité. Dégâts = (puissance de l'attaque + de l'attaquant) × 75 à 124 %, puis bonus de métier, éléments (table `gElementAffinityTable`), altérations ; maximum 999.
 
 **Pour un mod**
 
@@ -401,7 +401,7 @@ Le vaisseau est à la fois une unité de la carte (ancre, grappin, dégâts) et 
 
 **Pour un mod**
 
-- **À l'ouverture de l'intérieur** : `SetUpDataInShip` (`0x020e2c14`) alloue la zone de travail (`data_ov109_020ea320`).
+- **À l'ouverture de l'intérieur** : `SetUpDataInShip` (`0x020e2c14`) alloue la zone de travail (`gShipScreen`).
 - **Temps de fabrication** : `CountingTimeInShip` (`0x02091250`) fait avancer les 9 emplacements de chaque vaisseau.
 - **Ancre** : `SetShipAnchor` (`0x02063cb4`), `IsThereHookCondition` (`0x020631b4`).
 - Le vaisseau d'une nation est l'unité dont le numéro est à +0x2AE de la nation.

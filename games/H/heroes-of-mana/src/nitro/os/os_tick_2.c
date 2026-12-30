@@ -1,5 +1,6 @@
+#include "hwregs.h"
 #include "m2c.h"
 
 u16 OS_GetTickLo(void) {
-    return *(u16 *) 0x04000100;
+    return *(u16 *) REG_TM0CNT_L_ADDR;
 }

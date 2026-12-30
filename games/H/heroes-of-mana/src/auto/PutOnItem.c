@@ -1,20 +1,19 @@
 /* compiler: 2.0/sp1p5 -profile */
-/* near start: 8 diffs with profile "2.0/sp1p5 -profile" */
+#include "game_state.h"
 #include "m2c.h"
 
-M2C_UNK PutOffItem(s32, s32);
-M2C_UNK DeleteItemOne(s32, M2C_UNK);
-M2C_UNK Units_RecalcEquipStats(s32, M2C_UNK);
-extern s32 *data_0203673c;
+s32 PutOffItem(s32, s32);
+s32 DeleteItemOne(s32, s32);
+s32 Units_RecalcEquipStats(s32, s32);
 
-void PutOnItem(s32 arg0, s32 arg1) {
-    s32 temp_r6;
+void PutOnItem(s32 status, s32 itemNo) {
+    s32 slot;
 
-    temp_r6 = (u32) (M2C_FIELD((M2C_FIELD(data_0203673c, s32 *, 0xC) + (arg1 * 8)), s32 *, 8) << 0x1D) >> 0x1D;
-    if (temp_r6 != 0) {
-        PutOffItem(arg0, temp_r6 - 1);
-        DeleteItemOne(arg1, 1);
-        M2C_FIELD((arg0 + (temp_r6 - 1)), s8 *, 0xC) = (s8) arg1;
-        Units_RecalcEquipStats(arg0, 1);
+    slot = GET_BITS(M2C_FIELD((((s32) gGameData->items) + (itemNo * 8)), s32 *, 8), 0, 3);
+    if (slot != 0) {
+        PutOffItem(status, slot - 1);
+        DeleteItemOne(itemNo, 1);
+        M2C_FIELD((status + (slot - 1)), s8 *, 0xC) = (s8) itemNo;
+        Units_RecalcEquipStats(status, 1);
     }
 }

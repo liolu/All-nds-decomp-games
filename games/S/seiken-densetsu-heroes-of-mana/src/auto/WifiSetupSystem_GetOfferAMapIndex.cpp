@@ -36,12 +36,12 @@ struct VA {
     virtual s32 f15();
 };
 extern "C" {
-extern s32 data_ov123_020dfca8[];
-u16 WifiSetupSystem_GetOfferAMapIndex(void *arg0) {
-    void *o;
-    s32 v;
-    o = ((VP *) ((u8 *) *(void **) data_ov123_020dfca8 + 0x3b4 + 0x1000))->f7(arg0);
-    v = ((VA *) o)->f7();
-    return (u16) (v - 0x32);
+extern s32 sWifiSystem[];
+u16 WifiSetupSystem_GetOfferAMapIndex(void *offerIndex) {
+    void *offer;
+    s32 mapIndex;
+    offer    = ((VP *) ((u8 *) *(void **) sWifiSystem + 0x3b4 + 0x1000))->f7(offerIndex);
+    mapIndex = ((VA *) offer)->f7();
+    return (u16) (mapIndex - 0x32);
 }
 }

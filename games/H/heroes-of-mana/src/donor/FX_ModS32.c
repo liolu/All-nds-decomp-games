@@ -17,7 +17,7 @@ extern fx32 FX_ModS32(fx32 num, fx32 mod);
 #pragma thumb off
 fx32 FX_ModS32(fx32 num, fx32 mod) {
     (*(REGType16v *) 0x4000280)                  = 0x0;
-    *(REGType32v *) &(*(REGType64v *) 0x4000290) = (u32) num;
+    *(REGType32v *) &(*(REGType64v *) 0x4000290) = num;
     (*(REGType64v *) 0x4000298)                  = (u32) mod;
     while ((*(REGType16v *) 0x4000280) & 0x8000) {
     }

@@ -2,75 +2,75 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 typedef struct {
-    u16 t;
-    s32 a;
-    s32 b;
-} E;
+    u16 refCount;
+    s32 image;
+    s32 key;
+} PoolEntry;
 typedef struct {
-    s32 p0;
-    s32 cap;
-    s32 n;
-    E *d;
-} V;
-s32 TextureImagePool_LowerBound(V *, s32);
-E *MSL_OperatorNewArray(s32);
-void MSL_OperatorDeleteArray(E *);
-void TextureImagePool_Insert(V *v, s32 a, s32 b) {
-    s32 idx;
-    E *nd;
-    s32 cnt;
-    E *s, *d;
-    s32 n, i, j;
-    E *d2, *s2;
-    idx = TextureImagePool_LowerBound(v, b);
-    if (idx < 0) {
+    s32 unk_00;
+    s32 capacity;
+    s32 count;
+    PoolEntry *entries;
+} Pool;
+s32 TextureImagePool_LowerBound(Pool *, s32);
+PoolEntry *MSL_OperatorNewArray(s32);
+void MSL_OperatorDeleteArray(PoolEntry *);
+void TextureImagePool_Insert(Pool *pool, s32 image, s32 key) {
+    s32 index;
+    PoolEntry *grown;
+    s32 moved;
+    PoolEntry *from, *to;
+    s32 oldCount, i, j;
+    PoolEntry *dstEnd, *srcEnd;
+    index = TextureImagePool_LowerBound(pool, key);
+    if (index < 0) {
         return;
     }
-    if (idx > v->n) {
+    if (index > pool->count) {
         return;
     }
-    if (v->cap < v->n + 1) {
-        s32 nc = v->cap + (v->cap >> 1);
-        if (nc <= v->n + 1) {
-            nc = v->n + 1;
+    if (pool->capacity < pool->count + 1) {
+        s32 newCapacity = pool->capacity + (pool->capacity >> 1);
+        if (newCapacity <= pool->count + 1) {
+            newCapacity = pool->count + 1;
         }
-        nd = MSL_OperatorNewArray(nc * 12);
-        n  = v->n;
-        s  = v->d;
-        d  = nd;
-        for (i = 0; i < n; i++) {
-            E *sp = s++;
-            E *dp = d++;
-            dp->t = sp->t;
-            dp->a = sp->a;
-            dp->b = sp->b;
+        grown    = MSL_OperatorNewArray(newCapacity * 12);
+        oldCount = pool->count;
+        from     = pool->entries;
+        to       = grown;
+        for (i = 0; i < oldCount; i++) {
+            PoolEntry *src = from++;
+            PoolEntry *dst = to++;
+            dst->refCount  = src->refCount;
+            dst->image     = src->image;
+            dst->key       = src->key;
         }
-        MSL_OperatorDeleteArray(v->d);
-        v->cap = nc;
-        v->d   = nd;
+        MSL_OperatorDeleteArray(pool->entries);
+        pool->capacity = newCapacity;
+        pool->entries  = grown;
     }
-    cnt = v->n - idx;
+    moved = pool->count - index;
     {
-        s32 cm = cnt - 1;
-        s32 ip = idx + 1;
-        nd     = v->d;
-        d2     = nd + ip;
-        s2     = nd + idx;
-        s2     = s2 + cm;
-        d2     = d2 + cm;
+        s32 last = moved - 1;
+        s32 next = index + 1;
+        grown    = pool->entries;
+        dstEnd   = grown + next;
+        srcEnd   = grown + index;
+        srcEnd += last;
+        dstEnd += last;
     }
-    for (j = 0; j < cnt; j++) {
-        E *sp = s2--;
-        E *dp = d2--;
-        dp->t = sp->t;
-        dp->a = sp->a;
-        dp->b = sp->b;
+    for (j = 0; j < moved; j++) {
+        PoolEntry *src = srcEnd--;
+        PoolEntry *dst = dstEnd--;
+        dst->refCount  = src->refCount;
+        dst->image     = src->image;
+        dst->key       = src->key;
     }
     {
-        E *e = &v->d[idx];
-        e->t = 1;
-        e->a = a;
-        e->b = b;
+        PoolEntry *entry = &pool->entries[index];
+        entry->refCount  = 1;
+        entry->image     = image;
+        entry->key       = key;
     }
-    v->n = v->n + 1;
+    pool->count += 1;
 }

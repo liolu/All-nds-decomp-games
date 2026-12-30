@@ -1,12 +1,12 @@
 #include "m2c.h"
 
-s32 OS_GetInitArenaHi(M2C_UNK);
+s32 OS_GetInitArenaHi(s32);
 
-s32 OS_GetInitArenaLo(M2C_UNK);
+s32 OS_GetInitArenaLo(s32);
 
-M2C_UNK OS_SetArenaHi(M2C_UNK, s32);
+s32 OS_SetArenaHi(s32, s32);
 
-M2C_UNK OS_SetArenaLo(M2C_UNK, s32);
+s32 OS_SetArenaLo(s32, s32);
 
 extern s32 OSi_Initialized;
 

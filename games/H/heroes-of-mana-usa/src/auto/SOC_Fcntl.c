@@ -1,25 +1,25 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-s32 SOC_Fcntl(void *arg0, s32 arg1, s32 arg2) {
-    s32 var_r0;
+s32 SOC_Fcntl(void *socket, s32 cmd, s32 flags) {
+    s32 result;
 
-    if (arg0 == NULL) {
+    if (socket == NULL) {
         return -1;
     }
-    switch (arg1) {                                 /* irregular */
+    switch (cmd) {                                 /* irregular */
         case 3:
-            if (M2C_FIELD(arg0, s8 *, 0x72) == 1) {
-                var_r0 = 0;
+            if (M2C_FIELD(socket, s8 *, 0x72) == 1) {
+                result = 0;
             } else {
-                var_r0 = 4;
+                result = 4;
             }
-            return var_r0;
+            return result;
         case 4:
-            if (arg2 & 4) {
-                M2C_FIELD(arg0, s8 *, 0x72) = 0;
+            if (flags & 4) {
+                M2C_FIELD(socket, s8 *, 0x72) = 0;
             } else {
-                M2C_FIELD(arg0, s8 *, 0x72) = 1;
+                M2C_FIELD(socket, s8 *, 0x72) = 1;
             }
         /* fallthrough */
         default:

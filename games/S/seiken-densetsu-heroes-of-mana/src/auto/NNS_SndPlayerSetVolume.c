@@ -1,10 +1,10 @@
 #include "m2c.h"
 
-void NNS_SndPlayerSetVolume(void **arg0, s8 arg1) {
-    void *temp_r0;
+void NNS_SndPlayerSetVolume(void **handle, s8 volume) {
+    void *seqPlayer;
 
-    temp_r0 = *arg0;
-    if (temp_r0 != NULL) {
-        M2C_FIELD(temp_r0, s8 *, 0x41) = arg1;
+    seqPlayer = *handle;
+    if (seqPlayer != NULL) {
+        M2C_FIELD(seqPlayer, s8 *, 0x41) = volume;
     }
 }

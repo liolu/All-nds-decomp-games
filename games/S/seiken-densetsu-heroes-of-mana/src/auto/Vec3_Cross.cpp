@@ -4,27 +4,27 @@
 struct Fx {
     s32 v;
     Fx() {}
-    s32 operator-(Fx b) const {
-        return v - b.v;
+    s32 operator-(Fx rhs) const {
+        return v - rhs.v;
     }
 };
 
-struct V {
+struct Vec3fx {
     Fx x;
     Fx y;
     Fx z;
 };
 
-extern "C" Fx Fx32_Mul(const Fx *a, Fx b);
+extern "C" Fx Fx32_Mul(const Fx *lhs, Fx rhs);
 
-extern "C" void Vec3_Cross(V *out, V *a, V *b) {
+extern "C" void Vec3_Cross(Vec3fx *out, Vec3fx *lhs, Vec3fx *rhs) {
     out->x.v = 0;
     out->y.v = 0;
     out->z.v = 0;
     out->x.v = 0;
     out->y.v = 0;
     out->z.v = 0;
-    out->x.v = Fx32_Mul(&a->y, b->z) - Fx32_Mul(&a->z, b->y);
-    out->y.v = Fx32_Mul(&a->z, b->x) - Fx32_Mul(&a->x, b->z);
-    out->z.v = Fx32_Mul(&a->x, b->y) - Fx32_Mul(&a->y, b->x);
+    out->x.v = Fx32_Mul(&lhs->y, rhs->z) - Fx32_Mul(&lhs->z, rhs->y);
+    out->y.v = Fx32_Mul(&lhs->z, rhs->x) - Fx32_Mul(&lhs->x, rhs->z);
+    out->z.v = Fx32_Mul(&lhs->x, rhs->y) - Fx32_Mul(&lhs->y, rhs->x);
 }

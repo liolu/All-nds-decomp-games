@@ -1,22 +1,22 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
+#include "ov123_state.h"
 
-s32 MB_CommIsBootable(u16);                         /* extern */
-extern void *data_ov123_020dfba8;
+s32 MB_CommIsBootable(u16);
 
 s32 DWCi_MOV_MBP_IsBootableAll(void) {
-    u16 var_r6;
+    u16 childAid;
 
-    if (M2C_FIELD(data_ov123_020dfba8, u16 *, 2) == 0) {
+    if (sMbpState->connectChildBmp == 0) {
         return 0;
     }
-    var_r6 = 1;
+    childAid = 1;
 loop_3:
-    if ((M2C_FIELD(data_ov123_020dfba8, u16 *, 2) & (1 << var_r6)) && (MB_CommIsBootable(var_r6) == 0)) {
+    if ((sMbpState->connectChildBmp & (1 << childAid)) && (MB_CommIsBootable(childAid) == 0)) {
         return 0;
     }
-    var_r6 += 1;
-    if ((u32) var_r6 >= 0x10U) {
+    childAid += 1;
+    if ((u32) childAid >= 0x10U) {
         return 1;
     }
     goto loop_3;

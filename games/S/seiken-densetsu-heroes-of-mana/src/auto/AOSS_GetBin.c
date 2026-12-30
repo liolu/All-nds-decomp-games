@@ -1,7 +1,7 @@
 /* compiler: 1.2/sp2p3 -thumb */
 #include "m2c.h"
 
-s32 AOSS_GetBin(u8 *arg0, s32 arg1) {
+s32 AOSS_GetBin(u8 *data, s32 len) {
     u32 acc;
     s32 i;
     u32 t;
@@ -9,15 +9,15 @@ s32 AOSS_GetBin(u8 *arg0, s32 arg1) {
     u8 *p;
 
     acc = 0;
-    p   = arg0 + (arg1 - 1);
+    p   = data + (len - 1);
     i   = acc;
-    if (arg1 > 0) {
+    if (len > 0) {
         do {
             t   = acc << 8;
             b   = *p--;
             acc = t + b;
             i++;
-        } while (i < arg1);
+        } while (i < len);
     }
     return acc;
 }

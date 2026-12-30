@@ -1,21 +1,21 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-M2C_UNK OS_CreateThread(s32, M2C_UNK *, s32, s32, s32, s32); /* extern */
-M2C_UNK OS_InitMessageQueue(s32, s32, u8);          /* extern */
-M2C_UNK OS_InitMutex(s32);                          /* extern */
-M2C_UNK OS_WakeupThreadDirect(s32);                 /* extern */
-s32 SOCLi_GetSizeCommandPipe(void *);                    /* extern */
-extern M2C_UNK SOCLi_CommandPacketHandler;
+s32 OS_CreateThread(s32, s32 *, s32, s32, s32, s32);
+s32 OS_InitMessageQueue(s32, s32, u8);
+s32 OS_InitMutex(s32);
+s32 OS_WakeupThreadDirect(s32);
+s32 SOCLi_GetSizeCommandPipe(void *);
+extern s32 SOCLi_CommandPacketHandler;
 
-s32 SOCLi_InitCommandPipe(s32 arg0, s32 arg1, void *arg2) {
-    s32 temp_r4;
+s32 SOCLi_InitCommandPipe(s32 addr, s32 pipe, void *config) {
+    s32 endAddr;
 
-    temp_r4 = arg0 + SOCLi_GetSizeCommandPipe(arg2);
-    OS_InitMessageQueue(arg1, arg0, M2C_FIELD(arg2, u8 *, 3));
-    OS_InitMutex(arg1 + 0xE0);
-    OS_CreateThread(arg1 + 0x20, &SOCLi_CommandPacketHandler, arg1, temp_r4, (s32) M2C_FIELD(arg2, u16 *, 0),
-                    (s32) M2C_FIELD(arg2, u8 *, 2));
-    OS_WakeupThreadDirect(arg1 + 0x20);
-    return temp_r4;
+    endAddr = addr + SOCLi_GetSizeCommandPipe(config);
+    OS_InitMessageQueue(pipe, addr, M2C_FIELD(config, u8 *, 3));
+    OS_InitMutex(pipe + 0xE0);
+    OS_CreateThread(pipe + 0x20, &SOCLi_CommandPacketHandler, pipe, endAddr, (s32) M2C_FIELD(config, u16 *, 0),
+                    (s32) M2C_FIELD(config, u8 *, 2));
+    OS_WakeupThreadDirect(pipe + 0x20);
+    return endAddr;
 }

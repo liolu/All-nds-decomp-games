@@ -25,16 +25,16 @@ typedef struct {
     u8 p[3];
     Tag tags[16];
 } TagList;
-extern u8 *data_ov123_020e46cc;
-extern u8 data_ov123_020d8298[];
-extern u8 data_ov123_020d8294[];
+extern u8 *sApScan;
+extern u8 kZeroMacAddr[];
+extern u8 kWpaOui[];
 extern void DC_InvalidateRange(void *, s32);
 extern s32 memcmp(void *, void *, s32);
 extern void MI_CpuCopy8(void *, void *, s32);
 extern void WM_GetOtherElements(void *, void *);
 
 void WifiSetupApScan_AddResults(Top *t) {
-    u8 *base = data_ov123_020e46cc;
+    u8 *base = sApScan;
     u8 *list;
     s32 i;
     list = base + 0x1300;
@@ -56,7 +56,7 @@ void WifiSetupApScan_AddResults(Top *t) {
                 j = 0;
                 p = list;
                 for (; j < 20; p += 0x2a, j++) {
-                    if (memcmp(p + 0x20, data_ov123_020d8298, 6) == 0) {
+                    if (memcmp(p + 0x20, kZeroMacAddr, 6) == 0) {
                         break;
                     }
                 }
@@ -82,7 +82,7 @@ void WifiSetupApScan_AddResults(Top *t) {
                         break;
                     }
                     if (L.tags[k].kind == 0xDD && L.tags[k].len >= 4) {
-                        if (memcmp(L.tags[k].ptr, data_ov123_020d8294, 4) == 0) {
+                        if (memcmp(L.tags[k].ptr, kWpaOui, 4) == 0) {
                             e[0x28] = 2;
                             break;
                         }

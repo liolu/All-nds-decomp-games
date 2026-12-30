@@ -1,9 +1,9 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-M2C_UNK GetUnitNoFromConsider(s32, s32);              /* extern */
+s32 GetUnitNoFromConsider(s32, s32);
 
-void GetUnitNoFromOrder(void *arg0) {
+void GetUnitNoFromOrder(void *order) {
 
-    GetUnitNoFromConsider(arg0, arg0 + 0xD0);
+    GetUnitNoFromConsider(order, order + 0xD0);
 }

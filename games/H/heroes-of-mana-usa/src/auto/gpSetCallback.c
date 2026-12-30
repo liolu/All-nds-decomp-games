@@ -4,19 +4,19 @@
 extern void *data_ov123_020d9d34;
 void gpiSetErrorString(s32 *a, void *b);
 
-s32 gpSetCallback(s32 *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s32 *ip;
-    u8 *base;
+s32 gpSetCallback(s32 *connection, s32 type, s32 callback, s32 param) {
+    s32 *iconnection;
+    u8 *slot;
 
-    if (arg0 == NULL || (ip = (s32 *) *arg0) == NULL) {
+    if (connection == NULL || (iconnection = (s32 *) *connection) == NULL) {
         return 2;
     }
-    if (arg1 < 0 || arg1 >= 6) {
-        gpiSetErrorString(arg0, &data_ov123_020d9d34);
+    if (type < 0 || type >= 6) {
+        gpiSetErrorString(connection, &data_ov123_020d9d34);
         return 2;
     }
-    base                    = (u8 *) ip + (arg1 * 8);
-    *(s32 *) (base + 0x1A4) = arg2;
-    *(s32 *) (base + 0x1A8) = arg3;
+    slot                    = (u8 *) iconnection + (type * 8);
+    *(s32 *) (slot + 0x1A4) = callback;
+    *(s32 *) (slot + 0x1A8) = param;
     return 0;
 }

@@ -1,13 +1,8 @@
 /* compiler: 1.2/sp3 */
+#include "hwregs.h"
 #include "m2c.h"
+#include "ov123_state.h"
 
-typedef struct B {
-    u8 pad[4];
-    s16 cnt;
-    u16 max;
-    u8 idx;
-    u8 flag;
-} B;
 typedef struct T4 {
     u8 v[4];
 } T4;
@@ -24,36 +19,36 @@ s32 FX_DivS32(s32, s32);
 void DWCi_TSKlDelete(s32, s32);
 extern u8 data_ov123_020d3cc4[];
 extern u8 data_ov123_020d3cc8[];
-extern B *data_ov123_020dfbe0;
+extern FadeWork *sFade;
 
-void WifiSetupFade_BrightnessTask(s32 a, B *b) {
+void WifiSetupFade_BrightnessTask(s32 a, FadeWork *b) {
     T8 sp;
     s32 r;
     s32 t;
-    sp.a   = *(T4 *) data_ov123_020d3cc8;
-    sp.b   = *(T4s *) data_ov123_020d3cc4;
-    b->cnt = b->cnt + 1;
-    r      = FX_DivS32(b->cnt * 16, b->max);
-    t      = sp.a.v[b->idx];
+    sp.a = *(T4 *) data_ov123_020d3cc8;
+    sp.b = *(T4s *) data_ov123_020d3cc4;
+    b->frame += 1;
+    r = FX_DivS32(b->frame * 16, b->duration);
+    t = sp.a.v[b->fadeType];
     if (t & 1) {
         r = 16 - r;
     }
     if (t & 0x10) {
         r = -r;
     }
-    if (b == data_ov123_020dfbe0) {
-        G2x_ChangeBlendBrightness_(0x04001050, r);
+    if (b == sFade) {
+        G2x_ChangeBlendBrightness_(REG_DB_BLDCNT_ADDR, r);
     } else {
-        G2x_ChangeBlendBrightness_(0x04000050, r);
+        G2x_ChangeBlendBrightness_(REG_BLDCNT_ADDR, r);
     }
-    if (b->cnt < b->max) {
+    if (b->frame < b->duration) {
         return;
     }
-    if (b == data_ov123_020dfbe0) {
-        G2x_ChangeBlendBrightness_(0x04001050, sp.b.v[b->idx]);
+    if (b == sFade) {
+        G2x_ChangeBlendBrightness_(REG_DB_BLDCNT_ADDR, sp.b.v[b->fadeType]);
     } else {
-        G2x_ChangeBlendBrightness_(0x04000050, sp.b.v[b->idx]);
+        G2x_ChangeBlendBrightness_(REG_BLDCNT_ADDR, sp.b.v[b->fadeType]);
     }
-    b->flag = 0;
+    b->active = 0;
     DWCi_TSKlDelete(1, a);
 }

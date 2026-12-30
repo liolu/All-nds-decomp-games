@@ -1,10 +1,10 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK WifiSetupButtonBar_Unlock();                      /* extern */
-s32 WifiSetupButtonBar_GetSelected();                          /* extern */
-M2C_UNK WifiSetupApp_SetStateFunc(M2C_UNK *);             /* extern */
-extern M2C_UNK WifiSetupUsbConnectorIntro_Main;
+s32 WifiSetupButtonBar_Unlock();
+s32 WifiSetupButtonBar_GetSelected();
+s32 WifiSetupApp_SetStateFunc(s32 *);
+extern s32 WifiSetupUsbConnectorIntro_Main;
 
 void WifiSetupUsbConnectorIntro_WaitButtonBar(void) {
     if (WifiSetupButtonBar_GetSelected() == -2) {

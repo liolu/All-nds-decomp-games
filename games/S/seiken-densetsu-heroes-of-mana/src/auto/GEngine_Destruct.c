@@ -1,10 +1,10 @@
 #include "m2c.h"
 
-M2C_UNK TextureMemory_Release();                      /* extern */
-extern M2C_UNK data_ov004_020c96d0;
+s32 TextureMemory_Release();
+extern M2C_UNK gGEngineVtable;
 
-M2C_UNK **GEngine_Destruct(M2C_UNK **arg0) {
-    *arg0 = &data_ov004_020c96d0;
+s32 **GEngine_Destruct(s32 **self) {
+    *self = &gGEngineVtable;
     TextureMemory_Release();
-    return arg0;
+    return self;
 }

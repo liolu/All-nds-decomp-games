@@ -1,21 +1,15 @@
 /* compiler: 2.0/sp1p5 -profile */
-typedef unsigned char u8;
-typedef unsigned short u16;
-void OS_FreeToHeap(int, int, void *);
-void ClearPolWorkOnMDA(u8 *obj) {
-    int i = 0;
-    int off;
-    if (i < *(u16 *) (obj + 6)) {
-        off = 0;
-        do {
-            if (*(void **) (*(u8 **) (obj + 0x3c) + off) != 0) {
-                OS_FreeToHeap(0, -1, *(void **) (*(u8 **) (obj + 0x3c) + off));
-                *(int *) (*(u8 **) (obj + 0x3c) + off) = 0;
-            }
-            i++;
-            *(int *) (*(u8 **) (obj + 0x3c) + off)        = 0;
-            *(int *) (*(u8 **) (obj + 0x3c) + off + 0x2c) = 0;
-            off += 0x34;
-        } while (i < *(u16 *) (obj + 6));
+#include "game_state.h"
+#include "m2c.h"
+void OS_FreeToHeap(s32, s32, void *);
+void ClearPolWorkOnMDA(ModelInstance *model) {
+    s32 i;
+    for (i = 0; i < model->cnt; i++) {
+        if (((ModelObjMaterial *) model->unk_3C)[i].unk_0 != 0) {
+            OS_FreeToHeap(0, -1, ((ModelObjMaterial *) model->unk_3C)[i].unk_0);
+            ((ModelObjMaterial *) model->unk_3C)[i].unk_0 = 0;
+        }
+        ((ModelObjMaterial *) model->unk_3C)[i].unk_0  = 0;
+        ((ModelObjMaterial *) model->unk_3C)[i].unk_2C = 0;
     }
 }

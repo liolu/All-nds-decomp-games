@@ -1,8 +1,8 @@
 #include "m2c.h"
 
-M2C_UNK MSL_OperatorDelete();                            /* extern */
+s32 MSL_OperatorDelete();
 
-s32 WifiSetupStream_DeletingDtorC(s32 arg0) {
+s32 WifiSetupStream_DeletingDtorC(s32 stream) {
     MSL_OperatorDelete();
-    return arg0;
+    return stream;
 }

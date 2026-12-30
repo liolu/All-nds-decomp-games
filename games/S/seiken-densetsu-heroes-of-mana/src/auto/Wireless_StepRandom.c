@@ -1,9 +1,6 @@
 #include "m2c.h"
-
-extern M2C_UNK data_ov121_020f25e0;
+#include "ov121_state.h"
 
 void Wireless_StepRandom(void) {
-    M2C_FIELD(&data_ov121_020f25e0, s32 *, 8) =
-        (s32) ((M2C_FIELD(&data_ov121_020f25e0, s32 *, 0xC) * M2C_FIELD(&data_ov121_020f25e0, s32 *, 8)) +
-               M2C_FIELD(&data_ov121_020f25e0, s32 *, 0x10));
+    sWirelessRandom.value = (sWirelessRandom.multiplier * sWirelessRandom.value) + sWirelessRandom.increment;
 }

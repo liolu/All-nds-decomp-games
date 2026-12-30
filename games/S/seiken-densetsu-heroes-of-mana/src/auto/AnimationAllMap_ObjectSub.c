@@ -1,5 +1,5 @@
 /* compiler: 2.0/sp1p5 -profile */
-/* near start: 5 diffs with profile "2.0/sp1p5 -profile" */
+#include "game_state.h"
 #include "m2c.h"
 
 typedef struct Obj2 Obj2;
@@ -33,20 +33,7 @@ struct Obj2 {
     Obj2 *next;
 };
 
-typedef struct G1 {
-    u8 pad[0x2e0];
-    s32 f2e0;
-    u8 pad2[8];
-    s32 f2ec;
-} G1;
-
-typedef struct G2 {
-    u8 pad[0xaf4];
-    s32 spd;
-} G2;
-
-extern G1 *data_ov000_0204d468;
-extern G2 *data_ov000_0204d46c;
+extern DisplayWork *gDisplay;
 void ReleaseObjWorkOne(Obj2 *);
 void OS_FreeToHeap(s32, s32, void *);
 void MoveActionsObj(Obj2 *);
@@ -78,7 +65,7 @@ void AnimationAllMap_ObjectSub(Obj2 **pp, s32 arg) {
         }
         return;
     }
-    data_ov000_0204d468->f2e0 = data_ov000_0204d468->f2ec;
+    gBattle->terrainGrid = gBattle->baseTerrainGrid;
     if (!o->noMove) {
         MoveActionsObj(o);
     }
@@ -98,16 +85,16 @@ void AnimationAllMap_ObjectSub(Obj2 **pp, s32 arg) {
             }
             break;
         case 0xc:
-            spd = data_ov000_0204d46c->spd;
+            spd = gDisplay->frameStep;
             a98 = o->s2e;
             if (a98 - spd <= 1) {
                 o->s2e = 0;
                 o->f4c = o->s30;
                 SetObjActionToNONE(o);
             } else {
-                a30    = o->s30;
-                o->f4c = o->f4c + _s32_div_f(spd * (a30 - o->f4c), a98, a30, spd);
-                o->s2e = o->s2e - data_ov000_0204d46c->spd;
+                a30 = o->s30;
+                o->f4c += _s32_div_f(spd * (a30 - o->f4c), a98, a30, spd);
+                o->s2e -= gDisplay->frameStep;
             }
             break;
         case 0xd:
@@ -117,17 +104,17 @@ void AnimationAllMap_ObjectSub(Obj2 **pp, s32 arg) {
             if ((d < 0 ? -d : d) > 0x400) {
                 d      = _s32_div_f(d < 0 ? -d : d, o->s32);
                 o->s98 = ShitaToShita(a30, a98, (u16) d);
-                o->s32 = o->s32 - 1;
+                o->s32 -= 1;
             } else {
                 SetObjActionToNONE(o);
             }
             break;
         case 0xb:
             if (o->s2c != 0) {
-                if (o->s2c <= data_ov000_0204d46c->spd) {
+                if (o->s2c <= gDisplay->frameStep) {
                     o->s2c = 0;
                 } else {
-                    o->s2c = o->s2c - data_ov000_0204d46c->spd;
+                    o->s2c -= gDisplay->frameStep;
                     return;
                 }
             }

@@ -1,8 +1,8 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-M2C_UNK Logic_separateForSelWaza(s32);                   /* extern */
+s32 Logic_separateForSelWaza(s32);
 
-void ReadySetUpWaza(M2C_UNK arg0) {
-    Logic_separateForSelWaza(arg0);
+void ReadySetUpWaza(s32 unit) {
+    Logic_separateForSelWaza(unit);
 }

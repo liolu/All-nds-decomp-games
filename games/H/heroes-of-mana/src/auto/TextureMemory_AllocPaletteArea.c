@@ -1,35 +1,36 @@
 /* compiler: 1.2/sp3 */
+#include "game_state.h"
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-s32 SearchTexPalMap(u32);                       /* extern */
-u32 countNoUseTexPal();                          /* extern */
-extern void *data_ov000_02051548;
+s32 SearchTexPalMap(u32);
+u32 countNoUseTexPal();
 
-s32 TextureMemory_AllocPaletteArea(void *arg0, s32 arg1) {
-    s32 temp_r0;
-    s32 temp_r0_2;
-    s32 var_r4;
+s32 TextureMemory_AllocPaletteArea(TextureMemory *self, s32 size) {
+    s32 vramAddr;
+    s32 remainder;
+    s32 alignedSize;
     u32 n;
 
-    var_r4 = arg1;
-    if (((u32) (M2C_FIELD(data_ov000_02051548, s32 *, 0x20) << 0x13) >> 0x1F) != 0) {
+    alignedSize = size;
+    if (gBattle->inShip != 0) {
         return 0xF0000000;
     }
-    temp_r0_2 = var_r4 & 0x1F;
-    if (temp_r0_2 != 0) {
-        var_r4 += 0x20 - temp_r0_2;
+    remainder = alignedSize & 0x1F;
+    if (remainder != 0) {
+        alignedSize += 0x20 - remainder;
     }
-    if (var_r4 <= 0x20) {
-        var_r4 = 0x20;
+    if (alignedSize <= 0x20) {
+        alignedSize = 0x20;
     }
-    n = (u32) var_r4 >> 5;
-    if (countNoUseTexPal() < (u32) var_r4 / 32) {
+    n = (u32) alignedSize >> 5;
+    if (countNoUseTexPal() < (u32) alignedSize / 32) {
         return 0xF0000000;
     }
-    temp_r0 = SearchTexPalMap(n);
-    if (temp_r0 != 0) {
-        M2C_FIELD(arg0, s32 *, 0x24) = (s32) (M2C_FIELD(arg0, s32 *, 0x24) + var_r4);
-        return temp_r0;
+    vramAddr = SearchTexPalMap(n);
+    if (vramAddr != 0) {
+        self->unk_24 += alignedSize;
+        return vramAddr;
     }
     return 0xF0000000;
 }

@@ -1,5 +1,4 @@
 /* compiler: 1.2/sp3 */
-/* near start: 2 diffs with profile "1.2/sp3" */
 #include "m2c.h"
 
 typedef union {
@@ -30,12 +29,12 @@ void ClearArea1D(Hdr *h, s32 fill, s32 x, s32 y, s32 w, s32 hh) {
     xend = x + w;
     yend = y + hh;
     if (mode == 4) {
-        fill = fill | (fill << 4);
-        fill = fill | (fill << 8);
-        fill = fill | (fill << 16);
+        fill |= fill << 4;
+        fill |= fill << 8;
+        fill |= fill << 16;
     } else {
-        fill = fill | (fill << 8);
-        fill = fill | (fill << 16);
+        fill |= fill << 8;
+        fill |= fill << 16;
     }
     x1    = x & ~7;
     pal   = h->pal;

@@ -1,23 +1,22 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-extern u8 *data_0203673c;
-
-typedef struct {
+typedef struct BuildCost {
     u32 pad : 3;
     u32 cost : 10;
     u32 rest : 19;
-} CostW;
+} BuildCost;
 
-s32 GetHouseBuildCost(u8 *p, s32 idx) {
-    CostW *e = (CostW *) (*(u8 **) (data_0203673c + 0x18) + idx * 4);
-    u32 fl   = *(u16 *) (p + 0x2B0);
-    s32 r    = e[2].cost;
-    if (fl & 1) {
-        r -= 1;
-        if (r < 0) {
-            r = 0;
+s32 GetHouseBuildCost(Nation *nation, s32 idx) {
+    BuildCost *entry = (BuildCost *) (gGameData->facilityParams + idx * 4);
+    u32 skills       = nation->skillFlags;
+    s32 cost         = entry[2].cost;
+    if (skills & 1) {
+        cost -= 1;
+        if (cost < 0) {
+            cost = 0;
         }
     }
-    return r;
+    return cost;
 }

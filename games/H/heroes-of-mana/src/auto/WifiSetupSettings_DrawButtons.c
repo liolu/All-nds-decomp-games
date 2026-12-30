@@ -1,90 +1,90 @@
 #include "m2c.h"
+#include "ov123_state.h"
 
-M2C_UNK WifiSetupSettings_SetButtonOam(M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-s32 WifiSetupSettings_IsItemEnabled(M2C_UNK);                   /* extern */
-void *WifiSetupConnections_GetEdit();                        /* extern */
-extern void *data_ov123_020e4674;
+s32 WifiSetupSettings_SetButtonOam(s32, s32, s32);
+s32 WifiSetupSettings_IsItemEnabled(s32);
+void *WifiSetupConnections_GetEdit();
 
-void WifiSetupSettings_DrawButtons(u32 arg0, M2C_UNK arg1) {
-    M2C_UNK var_r0;
-    M2C_UNK var_r0_2;
-    M2C_UNK var_r1;
-    M2C_UNK var_r1_2;
-    M2C_UNK var_r4;
-    M2C_UNK var_r5;
-    void *temp_r0;
+void WifiSetupSettings_DrawButtons(u32 item, s32 row) {
+    s32 autoImage;
+    s32 dnsImage;
+    s32 autoPressed;
+    s32 manualPressed;
+    s32 manualState;
+    s32 buttonKind;
+    void *edit;
 
-    temp_r0 = WifiSetupConnections_GetEdit();
-    switch (arg0) {
+    edit = WifiSetupConnections_GetEdit();
+    switch (item) {
         case 0:
         case 1:
-            var_r5 = 0;
-            var_r4 = 0;
+            buttonKind  = 0;
+            manualState = 0;
             if (WifiSetupSettings_IsItemEnabled(0) == 0) {
-                var_r4 = 2;
+                manualState = 2;
             }
             break;
         case 2:
-            var_r4 = var_r1 = 0;
-            if (M2C_FIELD(temp_r0, u8 *, 0xF5) != 0) {
-                var_r5 = 1;
-                var_r0 = 4;
+            manualState = autoPressed = 0;
+            if (M2C_FIELD(edit, u8 *, 0xF5) != 0) {
+                buttonKind = 1;
+                autoImage  = 4;
             } else {
-                var_r5 = 2;
-                var_r0 = 3;
+                buttonKind = 2;
+                autoImage  = 3;
             }
-            if (M2C_FIELD(data_ov123_020e4674, u8 *, 4) != 0) {
-                var_r4 = 1;
+            if (sSettings->pressTimers != 0) {
+                manualState = 1;
             }
-            if (M2C_FIELD(data_ov123_020e4674, u8 *, 5) != 0) {
-                var_r1 = 1;
+            if (sSettings->unk_5 != 0) {
+                autoPressed = 1;
             }
-            WifiSetupSettings_SetButtonOam(var_r0, var_r1, arg1);
+            WifiSetupSettings_SetButtonOam(autoImage, autoPressed, row);
             break;
         case 3:
         case 4:
         case 5:
-            var_r5 = 0;
-            if (M2C_FIELD(temp_r0, u8 *, 0xF5) != 0) {
-                var_r4 = 2;
+            buttonKind = 0;
+            if (M2C_FIELD(edit, u8 *, 0xF5) != 0) {
+                manualState = 2;
             } else {
-                var_r4 = 0;
+                manualState = 0;
             }
             break;
         case 6:
-            var_r1_2 = 0;
-            var_r4   = 0;
-            if (M2C_FIELD(temp_r0, u8 *, 0xF6) != 0) {
-                var_r5   = 1;
-                var_r0_2 = 4;
+            manualPressed = 0;
+            manualState   = 0;
+            if (M2C_FIELD(edit, u8 *, 0xF6) != 0) {
+                buttonKind = 1;
+                dnsImage   = 4;
             } else {
-                if (M2C_FIELD(temp_r0, u8 *, 0xF5) == 0) {
-                    var_r4 = 2;
+                if (M2C_FIELD(edit, u8 *, 0xF5) == 0) {
+                    manualState = 2;
                 }
-                var_r5   = 2;
-                var_r0_2 = 3;
+                buttonKind = 2;
+                dnsImage   = 3;
             }
-            if (M2C_FIELD(data_ov123_020e4674, u8 *, 6) != 0) {
-                var_r4 = 1;
+            if (sSettings->unk_6 != 0) {
+                manualState = 1;
             }
-            if (M2C_FIELD(data_ov123_020e4674, u8 *, 7) != 0) {
-                var_r1_2 = 1;
+            if (sSettings->unk_7 != 0) {
+                manualPressed = 1;
             }
-            WifiSetupSettings_SetButtonOam(var_r0_2, var_r1_2, arg1);
+            WifiSetupSettings_SetButtonOam(dnsImage, manualPressed, row);
             break;
         case 7:
         case 8:
-            var_r5 = 0;
-            if (M2C_FIELD(temp_r0, u8 *, 0xF6) != 0) {
-                var_r4 = 2;
+            buttonKind = 0;
+            if (M2C_FIELD(edit, u8 *, 0xF6) != 0) {
+                manualState = 2;
             } else {
-                var_r4 = 0;
+                manualState = 0;
             }
             break;
         default:
-            var_r5 = 0;
-            var_r4 = 2;
+            buttonKind  = 0;
+            manualState = 2;
             break;
     }
-    WifiSetupSettings_SetButtonOam(var_r5, var_r4, arg1);
+    WifiSetupSettings_SetButtonOam(buttonKind, manualState, row);
 }

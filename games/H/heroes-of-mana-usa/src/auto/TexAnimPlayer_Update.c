@@ -1,24 +1,25 @@
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-M2C_UNK TexAnimPlayer_LoadFrameTexture(void *);                /* extern */
-M2C_UNK TexAnimPlayer_ReleaseTexture(void *);                /* extern */
-s32 TexAnimData_GetNextFrame(s32, s32);                  /* extern */
-s32 TexAnimFrame_GetDuration();                          /* extern */
+s32 TexAnimPlayer_LoadFrameTexture(void *);
+s32 TexAnimPlayer_ReleaseTexture(void *);
+s32 TexAnimData_GetNextFrame(s32, s32);
+s32 TexAnimFrame_GetDuration();
 
-void TexAnimPlayer_Update(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 8)    = (s32) (M2C_FIELD(arg0, s32 *, 8) + 1);
-    M2C_FIELD(arg0, s32 *, 0x10) = (s32) (M2C_FIELD(arg0, s32 *, 0x10) + 1);
-    if (M2C_FIELD(arg0, s32 *, 0xC) == 0) {
+void TexAnimPlayer_Update(TexAnimPlayer *self) {
+    self->frame += 1;
+    self->unk_10 += 1;
+    if (self->unk_C == 0) {
         return;
     }
-    if ((s32) M2C_FIELD(arg0, s32 *, 0x10) < TexAnimFrame_GetDuration()) {
+    if ((s32) self->unk_10 < TexAnimFrame_GetDuration()) {
         return;
     }
-    M2C_FIELD(arg0, s32 *, 0xC)  = TexAnimData_GetNextFrame(M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, s32 *, 0xC));
-    M2C_FIELD(arg0, s32 *, 0x10) = 0;
-    if (M2C_FIELD(arg0, s32 *, 0xC) == 0) {
+    self->unk_C  = TexAnimData_GetNextFrame(self->frameCount, self->unk_C);
+    self->unk_10 = 0;
+    if (self->unk_C == 0) {
         return;
     }
-    TexAnimPlayer_ReleaseTexture(arg0);
-    TexAnimPlayer_LoadFrameTexture(arg0);
+    TexAnimPlayer_ReleaseTexture(self);
+    TexAnimPlayer_LoadFrameTexture(self);
 }

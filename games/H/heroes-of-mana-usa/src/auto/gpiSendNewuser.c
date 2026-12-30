@@ -1,8 +1,8 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 extern u8 data_ov123_020da508[], data_ov123_020da514[], data_ov123_020da51c[], data_ov123_020da524[];
-extern u8 data_ov123_020da534[], data_ov123_020da540[], data_ov123_020e0d98[], data_ov123_020da54c[];
-extern u8 data_ov123_020da46c[], data_ov123_020da55c[], data_ov123_020da568[], data_ov123_020da358[];
+extern u8 data_ov123_020da534[], data_ov123_020da540[], sNatNegGameName[], data_ov123_020da54c[];
+extern u8 kGpKeyUniquenick[], data_ov123_020da55c[], data_ov123_020da568[], data_ov123_020da358[];
 s32 strlen(s8 *);
 void Util_RandSeed(s32);
 s32 Util_RandInt(s32, s32);
@@ -45,10 +45,10 @@ s32 gpiSendNewuser(u8 **a, u8 *b) {
     gpiAppendStringToBuffer(a, base + 0x1F4, data_ov123_020da534);
     gpiAppendIntToBuffer(a, base + 0x1F4, *(s32 *) (base + 0x46C));
     gpiAppendStringToBuffer(a, base + 0x1F4, data_ov123_020da540);
-    gpiAppendStringToBuffer(a, base + 0x1F4, data_ov123_020e0d98);
+    gpiAppendStringToBuffer(a, base + 0x1F4, sNatNegGameName);
     gpiAppendStringToBuffer(a, base + 0x1F4, data_ov123_020da54c);
     gpiAppendIntToBuffer(a, base + 0x1F4, *(s32 *) (base + 0x470));
-    gpiAppendStringToBuffer(a, base + 0x1F4, data_ov123_020da46c);
+    gpiAppendStringToBuffer(a, base + 0x1F4, kGpKeyUniquenick);
     gpiAppendStringToBuffer(a, base + 0x1F4, base + 0x12F);
     if (*(s8 *) (b + 0x2C2) != 0) {
         n2 = strlen((s8 *) (b + 0x2C2));

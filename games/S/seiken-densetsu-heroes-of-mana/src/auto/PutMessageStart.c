@@ -16,8 +16,8 @@ typedef struct {
     u8 p4[0x16];
     u8 *pcc;
 } X;
-extern u8 *data_ov000_0204d468;
-extern X *data_ov000_0204d470;
+extern u8 *gBattle;
+extern X *gMessage;
 extern void deleteComObjByComnoOther(u8 *, s32, s32);
 extern void SetPaletteDataToVram(u8 *, s32);
 extern void CloseNowInputScMode(void);
@@ -28,22 +28,20 @@ extern void MessageOneSet(s32, s32, s32, s32);
 void PutMessageStart(s32 idx, s32 b, s32 c) {
     s32 len;
     s32 r;
-    deleteComObjByComnoOther(data_ov000_0204d468 + 0x78c, 0xffb0, idx);
-    SetPaletteDataToVram(((X *) ((u8 *) data_ov000_0204d470 + idx * 0xd0))->pcc +
-                             ((X *) ((u8 *) data_ov000_0204d470 + idx * 0xd0))->pal * 0x20,
-                         0);
+    deleteComObjByComnoOther(gBattle + 0x78c, 0xffb0, idx);
+    SetPaletteDataToVram(((X *) ((u8 *) gMessage + idx * 0xd0))->pcc + ((X *) ((u8 *) gMessage + idx * 0xd0))->pal * 0x20, 0);
     CloseNowInputScMode();
     InitMessageScreenForDS(idx);
-    if (((X *) ((u8 *) data_ov000_0204d470 + idx * 0xd0))->w48 != 0) {
-        ((X *) ((u8 *) data_ov000_0204d470 + idx * 0xd0))->w54 &= ~3;
-        ((X *) ((u8 *) data_ov000_0204d470 + idx * 0xd0))->w70 &= ~3;
-        ((X *) ((u8 *) data_ov000_0204d470 + idx * 0xd0))->w48 = 0;
+    if (((X *) ((u8 *) gMessage + idx * 0xd0))->w48 != 0) {
+        ((X *) ((u8 *) gMessage + idx * 0xd0))->w54 &= ~3;
+        ((X *) ((u8 *) gMessage + idx * 0xd0))->w70 &= ~3;
+        ((X *) ((u8 *) gMessage + idx * 0xd0))->w48 = 0;
     }
-    ((X *) ((u8 *) data_ov000_0204d470 + idx * 0xd0))->hb4 = 0;
-    ((X *) ((u8 *) data_ov000_0204d470 + idx * 0xd0))->w44 &= ~7;
-    ((X *) ((u8 *) data_ov000_0204d470 + idx * 0xd0))->w44 &= ~0x100;
-    *(s16 *) ((u8 *) data_ov000_0204d470 + 0x364) = 0;
-    *(u16 *) ((u8 *) data_ov000_0204d470 + 0x358) &= ~8;
+    ((X *) ((u8 *) gMessage + idx * 0xd0))->hb4 = 0;
+    ((X *) ((u8 *) gMessage + idx * 0xd0))->w44 &= ~7;
+    ((X *) ((u8 *) gMessage + idx * 0xd0))->w44 &= ~0x100;
+    *(s16 *) ((u8 *) gMessage + 0x364) = 0;
+    *(u16 *) ((u8 *) gMessage + 0x358) &= ~8;
     r = getMessString(b, c, &len);
     MessageOneSet(r, r + len, 1, idx);
 }

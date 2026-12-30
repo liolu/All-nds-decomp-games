@@ -1,43 +1,43 @@
 #include "m2c.h"
 
-struct Src {
+struct ObjData {
     virtual void f0();
     virtual void f1();
     virtual void f2();
-    virtual void f3();
-    virtual s32 f4(s32);
-    u16 h4;
+    virtual void GetShapeCount();
+    virtual s32 GetShape(s32);
+    u16 unk_04;
     u16 pad6;
-    s32 w8, wc;
-    u16 h10;
+    s32 unk_08, unk_0C;
+    u16 unk_10;
     u16 pad12;
-    s32 w14, w18;
-    u16 h1c;
+    s32 unk_14, unk_18;
+    u16 unk_1C;
     u16 pad1e;
-    s32 w20;
+    s32 unk_20;
 };
-struct Sub {
+struct PartList {
     virtual void f0();
     virtual void f1();
-    virtual void f2(s32);
-    virtual s32 f3();
-    virtual s32 f4(s32);
+    virtual void SetData(s32);
+    virtual s32 GetCount();
+    virtual s32 GetPart(s32);
 };
-struct Dst {
+struct Cell {
     virtual void f0();
     u8 pad4[4];
-    u16 h8;
+    u16 unk_08b;
     u16 pad_a;
-    s32 wc, w10;
-    u16 h14;
+    s32 unk_0C, unk_10b;
+    u16 unk_14b;
     u16 pad16;
-    s32 w18, w1c;
-    u16 h20;
+    s32 unk_18, unk_1Cb;
+    u16 unk_20b;
     u16 pad22;
-    s32 w24;
+    s32 unk_24;
     u8 pad28[8];
-    s32 cap, cnt;
-    s32 *arr;
+    s32 capacity, count;
+    s32 *textures;
 };
 
 extern "C" {
@@ -45,72 +45,72 @@ s32 *MSL_OperatorNewArray(s32);
 void MSL_OperatorDeleteArray(s32 *);
 void ObjData_Construct(void *);
 void SpritePartList_Construct(void *);
-s32 SpriteCell_FetchTexture(Dst *, Src *, s32);
-extern u8 data_ov004_020cf74c[];
-Dst *SpriteCell_Construct(Dst *a, Src *b, s32 c);
+s32 SpriteCell_FetchTexture(Cell *, ObjData *, s32);
+extern u8 gSpriteCellVtable[];
+Cell *SpriteCell_Construct(Cell *cell, ObjData *objData, s32 shapeNo);
 }
 
-Dst *SpriteCell_Construct(Dst *a, Src *b, s32 c) {
-    s32 *n;
+Cell *SpriteCell_Construct(Cell *cell, ObjData *objData, s32 shapeNo) {
+    s32 *grown;
     s32 v;
-    s32 cnt;
+    s32 count;
     s32 j;
     s32 *dst;
-    s32 want;
+    s32 needed;
     s32 i;
-    s32 e;
-    s32 newcap;
-    s32 old;
+    s32 texture;
+    s32 newCapacity;
+    s32 oldCapacity;
     s32 *src;
 
-    *(u8 **) a = data_ov004_020cf74c;
-    ObjData_Construct((u8 *) a + 4);
-    SpritePartList_Construct((u8 *) a + 0x28);
-    a->cap = 0;
-    a->cnt = 0;
-    a->arr = 0;
-    a->h8  = b->h4;
-    a->wc  = b->w8;
-    a->w10 = b->wc;
-    a->h14 = b->h10;
-    a->w18 = b->w14;
-    a->w1c = b->w18;
-    a->h20 = b->h1c;
-    a->w24 = b->w20;
-    b->f3();
-    ((Sub *) ((u8 *) a + 0x28))->f2(b->f4(c));
+    *(u8 **) cell = gSpriteCellVtable;
+    ObjData_Construct((u8 *) cell + 4);
+    SpritePartList_Construct((u8 *) cell + 0x28);
+    cell->capacity = 0;
+    cell->count    = 0;
+    cell->textures = 0;
+    cell->unk_08b  = objData->unk_04;
+    cell->unk_0C   = objData->unk_08;
+    cell->unk_10b  = objData->unk_0C;
+    cell->unk_14b  = objData->unk_10;
+    cell->unk_18   = objData->unk_14;
+    cell->unk_1Cb  = objData->unk_18;
+    cell->unk_20b  = objData->unk_1C;
+    cell->unk_24   = objData->unk_20;
+    objData->GetShapeCount();
+    ((PartList *) ((u8 *) cell + 0x28))->SetData(objData->GetShape(shapeNo));
     i = 0;
-    if (((Sub *) ((u8 *) a + 0x28))->f3() > 0) {
+    if (((PartList *) ((u8 *) cell + 0x28))->GetCount() > 0) {
         do {
-            e    = SpriteCell_FetchTexture(a, b, ((Sub *) ((u8 *) a + 0x28))->f4(i));
-            want = a->cnt + 1;
-            old  = a->cap;
-            if (old < want) {
-                newcap = old + (old >> 1);
-                if (newcap <= want) {
-                    newcap = want;
+            texture     = SpriteCell_FetchTexture(cell, objData, ((PartList *) ((u8 *) cell + 0x28))->GetPart(i));
+            needed      = cell->count + 1;
+            oldCapacity = cell->capacity;
+            if (oldCapacity < needed) {
+                newCapacity = oldCapacity + (oldCapacity >> 1);
+                if (newCapacity <= needed) {
+                    newCapacity = needed;
                 }
-                n   = MSL_OperatorNewArray(newcap * 4);
-                cnt = a->cnt;
-                dst = n;
-                src = a->arr;
-                j   = 0;
-                if (cnt > 0) {
+                grown = MSL_OperatorNewArray(newCapacity * 4);
+                count = cell->count;
+                dst   = grown;
+                src   = cell->textures;
+                j     = 0;
+                if (count > 0) {
                     do {
                         v = *src++;
                         j += 1;
                         *dst++ = v;
-                    } while (j < cnt);
+                    } while (j < count);
                 }
-                MSL_OperatorDeleteArray(a->arr);
-                a->cap = newcap;
-                a->arr = n;
+                MSL_OperatorDeleteArray(cell->textures);
+                cell->capacity = newCapacity;
+                cell->textures = grown;
             }
-            v      = a->cnt;
-            a->cnt = v + 1;
+            v           = cell->count;
+            cell->count = v + 1;
             i += 1;
-            a->arr[v] = e;
-        } while (i < ((Sub *) ((u8 *) a + 0x28))->f3());
+            cell->textures[v] = texture;
+        } while (i < ((PartList *) ((u8 *) cell + 0x28))->GetCount());
     }
-    return a;
+    return cell;
 }

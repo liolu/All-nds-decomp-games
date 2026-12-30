@@ -6,7 +6,7 @@ void DWCi_TSKlDelete(s32, s32);
 void WifiSetupButtonBar_Lock(void);
 void WifiSetupApp_SetStateFunc(s32);
 void WifiSetupAoss_Cancel(void);
-extern s32 data_ov123_020dfb04;
+extern s32 sAossInputTask;
 
 void WifiSetupAoss_CheckButtons(void) {
     s32 v;
@@ -14,12 +14,12 @@ void WifiSetupAoss_CheckButtons(void) {
     if (WifiSetupButtonBar_GetSelected() != 0) {
         return;
     }
-    v = data_ov123_020dfb04;
+    v = sAossInputTask;
     if (v == 0) {
         return;
     }
     DWCi_TSKlDelete(1, v);
-    data_ov123_020dfb04 = 0;
+    sAossInputTask = 0;
     WifiSetupButtonBar_Lock();
     WifiSetupApp_SetStateFunc((s32) WifiSetupAoss_Cancel);
 }

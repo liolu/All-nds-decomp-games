@@ -1,8 +1,9 @@
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-extern M2C_UNK data_ov004_020cf80c;
+extern M2C_UNK gArchiveResVtable;
 
-void ArchiveRes_Construct(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &data_ov004_020cf80c;
-    M2C_FIELD(arg0, s32 *, 4)      = 0;
+void ArchiveRes_Construct(ArchiveRes *self) {
+    self->unk_0 = &gArchiveResVtable;
+    self->index = 0;
 }

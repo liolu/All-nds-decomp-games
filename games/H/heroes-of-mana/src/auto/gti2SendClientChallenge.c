@@ -1,21 +1,21 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK gti2BufferWriteData(s32, M2C_UNK, M2C_UNK); /* extern */
-s32 gti2EndReliableMessage(s32);                       /* extern */
-s32 gti2BeginReliableMessage(s32, M2C_UNK, M2C_UNK, s32 *); /* extern */
+s32 gti2BufferWriteData(s32, s32, s32);
+s32 gti2EndReliableMessage(s32);
+s32 gti2BeginReliableMessage(s32, s32, s32, s32 *);
 
-s32 gti2SendClientChallenge(s32 arg0, M2C_UNK arg1) {
-    s32 sp0;
+s32 gti2SendClientChallenge(s32 connection, s32 challenge) {
+    s32 overflow;
 
-    if (gti2BeginReliableMessage(arg0, 1, 0x27, &sp0) == 0) {
+    if (gti2BeginReliableMessage(connection, 1, 0x27, &overflow) == 0) {
         return 0;
     }
-    if (sp0 != 0) {
+    if (overflow != 0) {
         return 1;
     }
-    gti2BufferWriteData(arg0 + 0x50, arg1, 0x20);
-    if (gti2EndReliableMessage(arg0) != 0) {
+    gti2BufferWriteData(connection + 0x50, challenge, 0x20);
+    if (gti2EndReliableMessage(connection) != 0) {
         return 1;
     }
     return 0;

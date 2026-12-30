@@ -1,34 +1,34 @@
 #include "m2c.h"
 
-extern u8 data_ov116_020e6550[][5];
+extern u8 gResultRankPointTable[][5];
 
-u8 Result_ScoreToRankPoints(s32 arg0, s32 arg1, s32 arg2) {
-    if (arg2 != 0) {
-        if (arg0 <= 0x14) {
-            return data_ov116_020e6550[arg1][4];
+u8 Result_ScoreToRankPoints(s32 percent, s32 category, s32 inverted) {
+    if (inverted != 0) {
+        if (percent <= 0x14) {
+            return gResultRankPointTable[category][4];
         }
-        if (arg0 <= 0x28) {
-            return data_ov116_020e6550[arg1][3];
+        if (percent <= 0x28) {
+            return gResultRankPointTable[category][3];
         }
-        if (arg0 <= 0x3C) {
-            return data_ov116_020e6550[arg1][2];
+        if (percent <= 0x3C) {
+            return gResultRankPointTable[category][2];
         }
-        if (arg0 <= 0x50) {
-            return data_ov116_020e6550[arg1][1];
+        if (percent <= 0x50) {
+            return gResultRankPointTable[category][1];
         }
-        return data_ov116_020e6550[arg1][0];
+        return gResultRankPointTable[category][0];
     }
-    if (arg0 <= 0x14) {
-        return data_ov116_020e6550[arg1][0];
+    if (percent <= 0x14) {
+        return gResultRankPointTable[category][0];
     }
-    if (arg0 <= 0x28) {
-        return data_ov116_020e6550[arg1][1];
+    if (percent <= 0x28) {
+        return gResultRankPointTable[category][1];
     }
-    if (arg0 <= 0x3C) {
-        return data_ov116_020e6550[arg1][2];
+    if (percent <= 0x3C) {
+        return gResultRankPointTable[category][2];
     }
-    if (arg0 <= 0x50) {
-        return data_ov116_020e6550[arg1][3];
+    if (percent <= 0x50) {
+        return gResultRankPointTable[category][3];
     }
-    return data_ov116_020e6550[arg1][4];
+    return gResultRankPointTable[category][4];
 }

@@ -7,16 +7,16 @@ typedef struct {
 } P;
 s32 SOC_Poll(P *, s32, s32, s32);
 
-s32 GSISocketSelect(s32 arg0, s32 *arg1, s32 *arg2, s32 *arg3) {
+s32 GSISocketSelect(s32 sock, s32 *readFlag, s32 *writeFlag, s32 *exceptFlag) {
     P p;
     s32 r;
 
     p.ev = 0;
-    p.fd = arg0;
-    if (arg1 != NULL) {
+    p.fd = sock;
+    if (readFlag != NULL) {
         p.ev |= 1;
     }
-    if (arg2 != NULL) {
+    if (writeFlag != NULL) {
         p.ev |= 8;
     }
     p.rev = 0;
@@ -24,27 +24,27 @@ s32 GSISocketSelect(s32 arg0, s32 *arg1, s32 *arg2, s32 *arg3) {
     if (r < 0) {
         return -1;
     }
-    if (arg1 != NULL) {
+    if (readFlag != NULL) {
         if (r > 0 && (p.rev & 0x41)) {
-            *arg1 = 1;
+            *readFlag = 1;
         } else {
-            *arg1 = 0;
+            *readFlag = 0;
         }
     }
-    if (arg2 != NULL) {
+    if (writeFlag != NULL) {
         if (r > 0 && (p.rev & 8)) {
-            *arg2 = 1;
+            *writeFlag = 1;
         } else {
-            *arg2 = 0;
+            *writeFlag = 0;
         }
     }
-    if (arg3 == NULL) {
+    if (exceptFlag == NULL) {
         return r;
     }
     if (r > 0 && (p.rev & 0x20)) {
-        *arg3 = 1;
+        *exceptFlag = 1;
         return r;
     }
-    *arg3 = 0;
+    *exceptFlag = 0;
     return r;
 }

@@ -1,18 +1,25 @@
 #include "engine.h"
 #include "m2c.h"
 
-M2C_UNK _s32_div_f(M2C_UNK, M2C_UNK);
+typedef struct NNSSndFader {
+    s32 origin;
+    s32 target;
+    s32 counter;
+    s32 frame;
+} NNSSndFader;
 
-s32 NNSi_SndFaderGet(s32 arg0) {
-    s32 temp_r1;
-    s32 temp_r2;
-    s32 temp_r4;
+s32 _s32_div_f(s32, s32);
 
-    temp_r1 = M2C_FIELD(arg0, s32 *, 0xC);
-    temp_r2 = M2C_FIELD(arg0, s32 *, 8);
-    if (temp_r2 >= temp_r1) {
-        return M2C_FIELD(arg0, s32 *, 4);
+s32 NNSi_SndFaderGet(NNSSndFader *fader) {
+    s32 frame;
+    s32 counter;
+    s32 origin;
+
+    frame   = fader->frame;
+    counter = fader->counter;
+    if (counter >= frame) {
+        return fader->target;
     }
-    temp_r4 = M2C_FIELD(arg0, s32 *, 0);
-    return temp_r4 + _s32_div_f(temp_r2 * (M2C_FIELD(arg0, s32 *, 4) - temp_r4), temp_r1);
+    origin = fader->origin;
+    return origin + _s32_div_f(counter * (fader->target - origin), frame);
 }

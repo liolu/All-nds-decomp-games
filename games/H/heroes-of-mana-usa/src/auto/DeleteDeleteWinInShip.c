@@ -3,20 +3,20 @@
 u16 *ReadShipsCompFile(int, int, int *);
 void OS_FreeToHeap(int, int);
 void deleteComObjByComno(void *, int);
-extern u8 *data_ov109_020ea320;
+extern u8 *gShipScreen;
 void DeleteDeleteWinInShip(void) {
     int sz;
     int i;
     u16 *src;
     u16 *buf;
     s16 *dst;
-    u8 *d = data_ov109_020ea320;
-    if (((u32) (*(s32 *) d << 0x1E) >> 0x1F) != 0) {
+    u8 *d = gShipScreen;
+    if (GET_BITS(*(s32 *) d, 1, 1) != 0) {
         *(s32 *) d &= ~2;
-        src                        = ReadShipsCompFile(2, 4, &sz);
-        buf                        = src;
-        data_ov109_020ea320[0x34E] = (data_ov109_020ea320[0x34E] & ~1) | 1;
-        dst                        = *(s16 **) (data_ov109_020ea320 + 0x350);
+        src                = ReadShipsCompFile(2, 4, &sz);
+        buf                = src;
+        gShipScreen[0x34E] = (gShipScreen[0x34E] & ~1) | 1;
+        dst                = *(s16 **) (gShipScreen + 0x350);
 
         for (i = 0; i < sz / 2; i++) {
             if (*src & 0x3FF) {
@@ -28,6 +28,6 @@ void DeleteDeleteWinInShip(void) {
         if (buf != 0) {
             OS_FreeToHeap(0, -1);
         }
-        deleteComObjByComno(data_ov109_020ea320 + 0x3C, 0xFF01);
+        deleteComObjByComno(gShipScreen + 0x3C, 0xFF01);
     }
 }

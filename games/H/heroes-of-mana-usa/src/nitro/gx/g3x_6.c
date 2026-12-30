@@ -1,12 +1,13 @@
+#include "hwregs.h"
 #include "m2c.h"
 
-void G3X_SetClearColor(s32 arg0, s32 arg1, s16 arg2, s32 arg3, s32 arg4) {
-    s32 var_r1;
+void G3X_SetClearColor(s32 rgb, s32 alpha, s16 depth, s32 polygonId, s32 fog) {
+    s32 value;
 
-    var_r1 = arg0 | (arg1 << 0x10) | (arg3 << 0x18);
-    if (arg4 != 0) {
-        var_r1 |= 0x8000;
+    value = rgb | (alpha << 0x10) | (polygonId << 0x18);
+    if (fog != 0) {
+        value |= 0x8000;
     }
-    M2C_FIELD((void *) 0x04000350, s32 *, 0) = var_r1;
-    M2C_FIELD((void *) 0x04000350, s16 *, 4) = arg2;
+    M2C_FIELD((void *) REG_CLEAR_COLOR_ADDR, s32 *, 0) = value;
+    M2C_FIELD((void *) REG_CLEAR_COLOR_ADDR, s16 *, 4) = depth;
 }

@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-M2C_UNK Save_ClearUnitTempFlags();
-M2C_UNK Save_ClearKuniRosterDirty();
+s32 Save_ClearUnitTempFlags();
+s32 Save_ClearKuniRosterDirty();
 
 void Save_ClearTransientFlags(void) {
     Save_ClearUnitTempFlags();

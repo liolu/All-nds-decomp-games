@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-struct A {
+struct Texture {
     virtual void a0();
     virtual void a1();
     virtual void a2();
@@ -24,18 +24,18 @@ struct A {
     virtual void a20();
     virtual void a21();
     virtual void a22();
-    virtual void a23(s32, s32, s32, s32, s32, s32);
+    virtual void UploadRect(s32, s32, s32, s32, s32, s32);
 };
-struct M {
+struct ImagePool {
     virtual void m0();
     virtual void m1();
     virtual void m2();
     virtual void m3();
     virtual void m4();
-    virtual void m5(A *, s32);
-    virtual A *m6(s32);
+    virtual void Insert(Texture *, s32);
+    virtual Texture *Acquire(s32);
 };
-struct Src {
+struct ObjData {
     virtual void s0();
     virtual void s1();
     virtual void s2();
@@ -44,48 +44,48 @@ struct Src {
     virtual void s5();
     virtual void s6();
     virtual void s7();
-    virtual s32 s8();
+    virtual s32 GetChrData();
 };
 
 extern "C" {
-A *MSL_OperatorNew(s32);
-A *Texture4bpp_Construct(A *, u8, u8);
-M *TextureImagePool_GetInstance(void);
-A *SpriteCell_FetchTexture(void *unused, Src *arg1, u8 *arg2);
+Texture *MSL_OperatorNew(s32);
+Texture *Texture4bpp_Construct(Texture *, u8, u8);
+ImagePool *TextureImagePool_GetInstance(void);
+Texture *SpriteCell_FetchTexture(void *unused, ObjData *objData, u8 *part);
 }
 
-A *SpriteCell_FetchTexture(void *unused, Src *arg1, u8 *arg2) {
-    s32 spC;
-    s32 var_r6;
-    s32 var_r7;
-    s32 var_r8;
-    A *r;
-    A *var_r9;
+Texture *SpriteCell_FetchTexture(void *unused, ObjData *objData, u8 *part) {
+    s32 cacheKey;
+    s32 charOffset;
+    s32 y;
+    s32 x;
+    Texture *cached;
+    Texture *texture;
 
-    spC = arg1->s8() + (*(u16 *) (arg2 + 8) << 5);
-    r   = TextureImagePool_GetInstance()->m6(spC);
-    if (r != 0) {
-        return r;
+    cacheKey = objData->GetChrData() + (*(u16 *) (part + 8) << 5);
+    cached   = TextureImagePool_GetInstance()->Acquire(cacheKey);
+    if (cached != 0) {
+        return cached;
     }
-    var_r9 = MSL_OperatorNew(0x40);
-    if (var_r9 != 0) {
-        var_r9 = Texture4bpp_Construct(var_r9, arg2[5], arg2[6]);
+    texture = MSL_OperatorNew(0x40);
+    if (texture != 0) {
+        texture = Texture4bpp_Construct(texture, part[5], part[6]);
     }
-    var_r6 = arg1->s8() + (*(u16 *) (arg2 + 8) << 5);
-    var_r7 = 0;
-    if ((s32) arg2[6] > 0) {
+    charOffset = objData->GetChrData() + (*(u16 *) (part + 8) << 5);
+    y          = 0;
+    if ((s32) part[6] > 0) {
         do {
-            var_r8 = 0;
-            if ((s32) arg2[5] > 0) {
+            x = 0;
+            if ((s32) part[5] > 0) {
                 do {
-                    var_r9->a23(var_r8, var_r7, 8, 8, var_r6, 4);
-                    var_r8 += 8;
-                    var_r6 += 0x20;
-                } while (var_r8 < (s32) arg2[5]);
+                    texture->UploadRect(x, y, 8, 8, charOffset, 4);
+                    x += 8;
+                    charOffset += 0x20;
+                } while (x < (s32) part[5]);
             }
-            var_r7 += 8;
-        } while (var_r7 < (s32) arg2[6]);
+            y += 8;
+        } while (y < (s32) part[6]);
     }
-    TextureImagePool_GetInstance()->m5(var_r9, spC);
-    return var_r9;
+    TextureImagePool_GetInstance()->Insert(texture, cacheKey);
+    return texture;
 }

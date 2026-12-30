@@ -1,12 +1,12 @@
 #include "m2c.h"
 
-u32 WifiSetup_DWC_GetLinkLevel();                          /* extern */
+u32 WifiSetup_DWC_GetLinkLevel();
 
 s32 WifiSetupPlatform_GetLinkLevel(void) {
-    u32 temp_r0;
+    u32 level;
 
-    temp_r0 = WifiSetup_DWC_GetLinkLevel();
-    switch (temp_r0) {
+    level = WifiSetup_DWC_GetLinkLevel();
+    switch (level) {
         case 0:
             return 0;
         case 1:

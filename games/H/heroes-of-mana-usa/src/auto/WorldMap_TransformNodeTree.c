@@ -1,57 +1,58 @@
 /* compiler: 2.0/sp1p5 */
+#include "hwregs.h"
 #include "m2c.h"
 
 typedef struct Mtx {
     s32 m[12];
 } Mtx;
 
-typedef struct Node {
-    u8 pad0[2];
-    s8 c1;
-    s8 c2;
-    u8 pad4[4];
-    u16 rx;
-    u16 ry;
-    u16 rz;
-    u8 pad_e[2];
-    s32 sx;
-    s32 sy;
-    s32 sz;
-    s32 tx;
-    s32 ty;
-    s32 tz;
-} Node;
+typedef struct ModelNode {
+    u8 pad_0[2];
+    s8 childNo;
+    s8 siblingNo;
+    u8 pad_4[4];
+    u16 rotX;
+    u16 rotY;
+    u16 rotZ;
+    u8 pad_E[2];
+    s32 scaleX;
+    s32 scaleY;
+    s32 scaleZ;
+    s32 transX;
+    s32 transY;
+    s32 transZ;
+} ModelNode;
 
-typedef struct N2 {
-    u8 pad[0x30];
-    u32 rx;
-    u8 pad2[8];
-    u32 ry;
-    u8 pad3[8];
-    u32 rz;
-    u8 pad4[0x24];
-} N2;
+typedef struct AnimNode {
+    u8 pad_0[0x30];
+    u32 rotX;
+    u8 pad_34[8];
+    u32 rotY;
+    u8 pad_40[8];
+    u32 rotZ;
+    u8 pad_4C[0x24];
+} AnimNode;
 
-typedef struct Mid {
-    u8 pad[0x3c];
-    N2 *n2;
-} Mid;
+typedef struct ModelAnim {
+    u8 pad_0[0x3c];
+    AnimNode *nodes;
+} ModelAnim;
 
-typedef struct Ctx {
-    u32 f0b0 : 1;
-    u32 f0b1 : 1;
-    u32 rest : 30;
-    s32 f4;
-    u8 pad8[0xc];
-    s32 count;
-    s32 *arr;
-    u8 pad1c[0x24];
-    Node *nodes;
-    u8 pad44[8];
-    Mid *mid;
-} Ctx;
+typedef struct Model {
+    u32 loaded : 1;
+    u32 animated : 1;
+    u32 : 30;
+    s32 matrixShift;
+    u8 pad_8[0xc];
+    s32 matrixCount;
+    s32 *matrixNodeIds;
+    u8 pad_1C[0x24];
+    ModelNode *nodes;
+    u8 pad_44[8];
+    ModelAnim *anim;
+} Model;
 
-extern s16 data_02030644[];
+extern s16 FX_SinCosTable_[];
 
 extern void WorldMap_CopyMatrix43(Mtx *, Mtx *);
 extern void WorldMap_ShiftMatrixUp(Mtx *, s32);
@@ -63,94 +64,94 @@ extern void MTX_RotY43_(Mtx *, s32, s32);
 extern void MTX_RotX43_(Mtx *, s32, s32);
 extern void G3_LoadMtx43(Mtx *);
 
-void WorldMap_TransformNodeTree(Ctx *c, s32 idx, Mtx a, Mtx b, s32 x) {
-    Mtx t;
-    Mtx s1;
-    Mtx s2;
-    Node *n;
-    N2 *m;
+void WorldMap_TransformNodeTree(Model *model, s32 nodeNo, Mtx posMtx, Mtx dirMtx, s32 scale) {
+    Mtx rotMtx;
+    Mtx parentPos;
+    Mtx parentDir;
+    ModelNode *node;
+    AnimNode *animNode;
     s32 i;
-    s32 k;
-    s32 j;
-    s32 j1;
-    s32 ch;
+    s32 angle;
+    s32 sinIdx;
+    s32 cosIdx;
+    s32 linkNo;
 
-    n = c->nodes + idx;
-    WorldMap_CopyMatrix43(&a, &s1);
-    WorldMap_CopyMatrix43(&b, &s2);
-    if (n->tx == 0 && n->ty == 0 && n->tz == 0) {
+    node = model->nodes + nodeNo;
+    WorldMap_CopyMatrix43(&posMtx, &parentPos);
+    WorldMap_CopyMatrix43(&dirMtx, &parentDir);
+    if (node->transX == 0 && node->transY == 0 && node->transZ == 0) {
     } else {
-        MTX_TransApply43(&a, &a, n->tx, n->ty, n->tz);
+        MTX_TransApply43(&posMtx, &posMtx, node->transX, node->transY, node->transZ);
     }
-    if (n->rz != 0) {
-        k  = (s32) n->rz >> 4;
-        j  = k * 2;
-        j1 = j + 1;
-        MTX_RotZ43_(&t, data_02030644[j], data_02030644[j1]);
-        MTX_Concat43(&t, &a, &a);
-        MTX_Concat43(&t, &b, &b);
+    if (node->rotZ != 0) {
+        angle  = node->rotZ >> 4;
+        sinIdx = angle * 2;
+        cosIdx = sinIdx + 1;
+        MTX_RotZ43_(&rotMtx, FX_SinCosTable_[sinIdx], FX_SinCosTable_[cosIdx]);
+        MTX_Concat43(&rotMtx, &posMtx, &posMtx);
+        MTX_Concat43(&rotMtx, &dirMtx, &dirMtx);
     }
-    if (n->ry != 0) {
-        k  = (s32) n->ry >> 4;
-        j  = k * 2;
-        j1 = j + 1;
-        MTX_RotY43_(&t, data_02030644[j], data_02030644[j1]);
-        MTX_Concat43(&t, &a, &a);
-        MTX_Concat43(&t, &b, &b);
+    if (node->rotY != 0) {
+        angle  = node->rotY >> 4;
+        sinIdx = angle * 2;
+        cosIdx = sinIdx + 1;
+        MTX_RotY43_(&rotMtx, FX_SinCosTable_[sinIdx], FX_SinCosTable_[cosIdx]);
+        MTX_Concat43(&rotMtx, &posMtx, &posMtx);
+        MTX_Concat43(&rotMtx, &dirMtx, &dirMtx);
     }
-    if (n->rx != 0) {
-        k  = (s32) n->rx >> 4;
-        j  = k * 2;
-        j1 = j + 1;
-        MTX_RotX43_(&t, data_02030644[j], data_02030644[j1]);
-        MTX_Concat43(&t, &a, &a);
-        MTX_Concat43(&t, &b, &b);
+    if (node->rotX != 0) {
+        angle  = node->rotX >> 4;
+        sinIdx = angle * 2;
+        cosIdx = sinIdx + 1;
+        MTX_RotX43_(&rotMtx, FX_SinCosTable_[sinIdx], FX_SinCosTable_[cosIdx]);
+        MTX_Concat43(&rotMtx, &posMtx, &posMtx);
+        MTX_Concat43(&rotMtx, &dirMtx, &dirMtx);
     }
-    if (n->sx == 0x1000 && n->sy == 0x1000 && n->sz == 0x1000) {
+    if (node->scaleX == 0x1000 && node->scaleY == 0x1000 && node->scaleZ == 0x1000) {
     } else {
-        MTX_ScaleApply43(&a, &a, n->sx, n->sy, n->sz);
+        MTX_ScaleApply43(&posMtx, &posMtx, node->scaleX, node->scaleY, node->scaleZ);
     }
-    if (!(c->f0b1 == 0 || idx == -1)) {
-        m = c->mid->n2 + idx;
-        if ((u16) m->rz != 0) {
-            k  = (s32) (u16) m->rz >> 4;
-            j  = k * 2;
-            j1 = j + 1;
-            MTX_RotZ43_(&t, data_02030644[j], data_02030644[j1]);
-            MTX_Concat43(&t, &a, &a);
+    if (!(model->animated == 0 || nodeNo == -1)) {
+        animNode = model->anim->nodes + nodeNo;
+        if ((u16) animNode->rotZ != 0) {
+            angle  = (u16) animNode->rotZ >> 4;
+            sinIdx = angle * 2;
+            cosIdx = sinIdx + 1;
+            MTX_RotZ43_(&rotMtx, FX_SinCosTable_[sinIdx], FX_SinCosTable_[cosIdx]);
+            MTX_Concat43(&rotMtx, &posMtx, &posMtx);
         }
-        if ((u16) m->ry != 0) {
-            k  = (s32) (u16) m->ry >> 4;
-            j  = k * 2;
-            j1 = j + 1;
-            MTX_RotY43_(&t, data_02030644[j], data_02030644[j1]);
-            MTX_Concat43(&t, &a, &a);
+        if ((u16) animNode->rotY != 0) {
+            angle  = (u16) animNode->rotY >> 4;
+            sinIdx = angle * 2;
+            cosIdx = sinIdx + 1;
+            MTX_RotY43_(&rotMtx, FX_SinCosTable_[sinIdx], FX_SinCosTable_[cosIdx]);
+            MTX_Concat43(&rotMtx, &posMtx, &posMtx);
         }
-        if ((u16) m->rx != 0) {
-            k  = (s32) (u16) m->rx >> 4;
-            j  = k * 2;
-            j1 = j + 1;
-            MTX_RotX43_(&t, data_02030644[j], data_02030644[j1]);
-            MTX_Concat43(&t, &a, &a);
+        if ((u16) animNode->rotX != 0) {
+            angle  = (u16) animNode->rotX >> 4;
+            sinIdx = angle * 2;
+            cosIdx = sinIdx + 1;
+            MTX_RotX43_(&rotMtx, FX_SinCosTable_[sinIdx], FX_SinCosTable_[cosIdx]);
+            MTX_Concat43(&rotMtx, &posMtx, &posMtx);
         }
     }
-    ch = n->c1;
-    if (ch != -1) {
-        WorldMap_TransformNodeTree(c, ch, a, b, x);
+    linkNo = node->childNo;
+    if (linkNo != -1) {
+        WorldMap_TransformNodeTree(model, linkNo, posMtx, dirMtx, scale);
     }
-    for (i = 0; i < c->count; i++) {
-        if (idx == c->arr[i]) {
-            *(volatile s32 *) 0x4000440 = 2;
-            G3_LoadMtx43(&b);
-            *(volatile s32 *) 0x4000440 = 1;
-            WorldMap_ShiftMatrixUp(&a, c->f4);
-            G3_LoadMtx43(&a);
-            *(volatile s32 *) 0x400044c = i;
+    for (i = 0; i < model->matrixCount; i++) {
+        if (nodeNo == model->matrixNodeIds[i]) {
+            *(volatile s32 *) REG_MTX_MODE_ADDR = 2;
+            G3_LoadMtx43(&dirMtx);
+            *(volatile s32 *) REG_MTX_MODE_ADDR = 1;
+            WorldMap_ShiftMatrixUp(&posMtx, model->matrixShift);
+            G3_LoadMtx43(&posMtx);
+            *(volatile s32 *) REG_MTX_STORE_ADDR = i;
             break;
         }
     }
-    ch = n->c2;
-    if (ch != -1) {
-        WorldMap_TransformNodeTree(c, ch, s1, s2, x);
+    linkNo = node->siblingNo;
+    if (linkNo != -1) {
+        WorldMap_TransformNodeTree(model, linkNo, parentPos, parentDir, scale);
     }
 }

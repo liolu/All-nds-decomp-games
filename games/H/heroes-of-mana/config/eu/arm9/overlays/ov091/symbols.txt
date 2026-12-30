@@ -3,9 +3,9 @@ Scenario86_UnequipHero8 kind:function(arm,size=0x44) addr:0x020d0218
 Scenario86_SpawnCampReinforcements kind:function(arm,size=0x278) addr:0x020d025c
 Scenario86_RemoveDeadCampSpawns kind:function(arm,size=0xe4) addr:0x020d04d4
 Scenario86_Main kind:function(arm,size=0x10c8) addr:0x020d05b8
-data_ov091_020d1680 kind:data(any) addr:0x020d1680
-data_ov091_020d1698 kind:data(any) addr:0x020d1698
-data_ov091_020d16b0 kind:data(any) addr:0x020d16b0
-data_ov091_020d16c8 kind:data(any) addr:0x020d16c8
-data_ov091_020d16e0 kind:data(any) addr:0x020d16e0
-data_ov091_020d16fc kind:data(any) addr:0x020d16fc
+gScenario86CampUnitCountTable kind:data(any) addr:0x020d1680
+gScenario86CampUnitOffsetTable2 kind:data(any) addr:0x020d1698
+gScenario86CampUnitCountTable2 kind:data(any) addr:0x020d16b0
+gScenario86CampUnitOffsetTable kind:data(any) addr:0x020d16c8
+gScenario86PartyXTable kind:data(any) addr:0x020d16e0
+gScenario86PartyZTable kind:data(any) addr:0x020d16fc

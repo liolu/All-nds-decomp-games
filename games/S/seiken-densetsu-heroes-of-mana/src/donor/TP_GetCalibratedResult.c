@@ -55,15 +55,15 @@ extern struct {
     vu16 state;
     vu16 err_flg;
     vu16 command_flg;
-} data_0203c414;
+} TPi_Work;
 u32 TP_GetCalibratedResult(TPData *result) {
     ((void) 0);
 
-    if (data_0203c414.err_flg & TP_REQUEST_COMMAND_FLAG_SAMPLING) {
+    if (TPi_Work.err_flg & TP_REQUEST_COMMAND_FLAG_SAMPLING) {
         return 1;
     }
 
-    *result = data_0203c414.buf;
+    *result = TPi_Work.buf;
     TP_GetCalibratedPoint(result, result);
     return 0;
 }

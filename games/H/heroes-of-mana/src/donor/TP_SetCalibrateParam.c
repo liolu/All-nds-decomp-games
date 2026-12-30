@@ -48,7 +48,7 @@ extern struct {
     vu16 state;
     vu16 err_flg;
     vu16 command_flg;
-} data_0203a630;
+} TPi_Work;
 extern OSIntrMode OS_DisableInterrupts(void);
 extern OSIntrMode OS_RestoreInterrupts(OSIntrMode state);
 static inline void CP_SetDivImm32_32_NS_(u32 numer, u32 denom) {
@@ -77,7 +77,7 @@ void TP_SetCalibrateParam(const TPCalibrateParam *param) {
     OSIntrMode enabled;
 
     if (param == ((void *) 0)) {
-        data_0203a630.calibrate_flg = 0;
+        TPi_Work.calibrate_flg = 0;
         return;
     }
 
@@ -86,28 +86,28 @@ void TP_SetCalibrateParam(const TPCalibrateParam *param) {
     if (param->xDotSize != 0) {
         CP_SetDiv32_32(0x10000000, (u32) param->xDotSize);
 
-        data_0203a630.calibrate.x0          = param->x0;
-        data_0203a630.calibrate.xDotSize    = param->xDotSize;
-        data_0203a630.calibrate.xDotSizeInv = (s32) CP_GetDivResult32();
+        TPi_Work.calibrate.x0          = param->x0;
+        TPi_Work.calibrate.xDotSize    = param->xDotSize;
+        TPi_Work.calibrate.xDotSizeInv = CP_GetDivResult32();
     } else {
-        data_0203a630.calibrate.x0          = 0;
-        data_0203a630.calibrate.xDotSize    = 0;
-        data_0203a630.calibrate.xDotSizeInv = 0;
+        TPi_Work.calibrate.x0          = 0;
+        TPi_Work.calibrate.xDotSize    = 0;
+        TPi_Work.calibrate.xDotSizeInv = 0;
     }
 
     if (param->yDotSize != 0) {
         CP_SetDiv32_32(0x10000000, (u32) param->yDotSize);
 
-        data_0203a630.calibrate.y0          = param->y0;
-        data_0203a630.calibrate.yDotSize    = param->yDotSize;
-        data_0203a630.calibrate.yDotSizeInv = (s32) CP_GetDivResult32();
+        TPi_Work.calibrate.y0          = param->y0;
+        TPi_Work.calibrate.yDotSize    = param->yDotSize;
+        TPi_Work.calibrate.yDotSizeInv = CP_GetDivResult32();
     } else {
-        data_0203a630.calibrate.y0          = 0;
-        data_0203a630.calibrate.yDotSize    = 0;
-        data_0203a630.calibrate.yDotSizeInv = 0;
+        TPi_Work.calibrate.y0          = 0;
+        TPi_Work.calibrate.yDotSize    = 0;
+        TPi_Work.calibrate.yDotSizeInv = 0;
     }
 
     (void) OS_RestoreInterrupts(enabled);
 
-    data_0203a630.calibrate_flg = 1;
+    TPi_Work.calibrate_flg = 1;
 }

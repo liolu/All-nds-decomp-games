@@ -1,82 +1,75 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
 typedef struct {
     s32 v[12];
-} Mtx;
-typedef struct Node {
-    u32 a : 4;
+} Mtx43;
+typedef struct ModelDrawEntry {
+    u32 unk_0_0 : 4;
     u32 kind : 2;
-    u32 rest : 26;
-    u16 f4 : 1;
-    u16 fn : 7;
-    u16 f4r : 8;
+    u32 unk_0_6 : 26;
+    u16 active : 1;
+    u16 funcNo : 7;
+    u16 : 8;
     u8 pad6[6];
-    struct Node *next;
-    s32 w10;
-    s32 sx, sy, sz;
-    s32 tx, ty, tz;
-    s16 rx, ry, rz;
-} Node;
-typedef struct {
-    u8 pad[0x14];
-    u32 flags;
-    u8 pad2[0x2b4];
-    Node *head;
-} Glob;
+    struct ModelDrawEntry *next;
+    s32 modelData;
+    s32 scaleX, scaleY, scaleZ;
+    s32 transX, transY, transZ;
+    s16 rotX, rotY, rotZ;
+} ModelDrawEntry;
+extern void (*sCutPolygonFuncs[])(ModelDrawEntry *);
+extern s32 gCurModelData;
+extern ModelDrawEntry *gCurModel;
 
-extern Glob *data_ov000_02051548;
-extern void (*data_ov003_020a9b44[])(Node *);
-extern s32 data_ov003_020aea84;
-extern Node *data_ov003_020aea80;
-
-void mtx_Scale(Mtx *, s32, s32, s32);
-void mtx_RotateZ(Mtx *, u16);
-void mtx_RotateY(Mtx *, u16);
-void mtx_RotateX(Mtx *, u16);
-void mtx_Concat(Mtx *, Mtx *, Mtx *);
-void CutAndMakePolygon(s32, Mtx *);
+void mtx_Scale(Mtx43 *, s32, s32, s32);
+void mtx_RotateZ(Mtx43 *, u16);
+void mtx_RotateY(Mtx43 *, u16);
+void mtx_RotateX(Mtx43 *, u16);
+void mtx_Concat(Mtx43 *, Mtx43 *, Mtx43 *);
+void CutAndMakePolygon(s32, Mtx43 *);
 
 void CutAndMakePolygonType(s32 type) {
-    Mtx r;
-    Mtx m;
-    Node *n;
-    s32 k;
-    n = data_ov000_02051548->head;
+    Mtx43 rot;
+    Mtx43 mtx;
+    ModelDrawEntry *model;
+    s32 category;
+    model = (ModelDrawEntry *) gBattle->modelList;
     for (;;) {
-        if (n == 0) {
+        if (model == 0) {
             break;
         }
-        k = n->kind != 0;
-        if (n->f4 != 0 && k == type) {
-            data_ov003_020aea84 = n->w10;
-            data_ov003_020aea80 = n;
-            if (n->fn != 0) {
-                data_ov003_020a9b44[n->fn](n);
+        category = model->kind != 0;
+        if (model->active != 0 && category == type) {
+            gCurModelData = model->modelData;
+            gCurModel     = model;
+            if (model->funcNo != 0) {
+                sCutPolygonFuncs[model->funcNo](model);
             }
-            mtx_Scale(&m, n->sx, n->sy, n->sz);
-            m.v[9]  = n->tx / 10;
-            m.v[10] = n->ty / 10;
-            m.v[11] = n->tz / 10;
-            if (n->rz != 0) {
-                mtx_RotateZ(&r, n->rz);
-                mtx_Concat(&m, &r, &m);
+            mtx_Scale(&mtx, model->scaleX, model->scaleY, model->scaleZ);
+            mtx.v[9]  = model->transX / 10;
+            mtx.v[10] = model->transY / 10;
+            mtx.v[11] = model->transZ / 10;
+            if (model->rotZ != 0) {
+                mtx_RotateZ(&rot, model->rotZ);
+                mtx_Concat(&mtx, &rot, &mtx);
             }
-            if (n->ry != 0) {
-                mtx_RotateY(&r, n->ry);
-                mtx_Concat(&m, &r, &m);
+            if (model->rotY != 0) {
+                mtx_RotateY(&rot, model->rotY);
+                mtx_Concat(&mtx, &rot, &mtx);
             }
-            if (n->rx != 0) {
-                mtx_RotateX(&r, n->rx);
-                mtx_Concat(&m, &r, &m);
+            if (model->rotX != 0) {
+                mtx_RotateX(&rot, model->rotX);
+                mtx_Concat(&mtx, &rot, &mtx);
             }
-            if (n->a != 0) {
-                data_ov000_02051548->flags |= 0x10;
+            if (model->unk_0_0 != 0) {
+                gBattle->unk_14_4 = 1;
             } else {
-                data_ov000_02051548->flags &= ~0x10;
+                gBattle->unk_14_4 = 0;
             }
-            CutAndMakePolygon(n->kind, &m);
+            CutAndMakePolygon(model->kind, &mtx);
         }
-        n = n->next;
+        model = model->next;
     }
 }

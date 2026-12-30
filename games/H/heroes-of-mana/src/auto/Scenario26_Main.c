@@ -1,4 +1,5 @@
 /* compiler: 2.0/sp1p5 */
+#include "game_state.h"
 #include "m2c.h"
 
 void CameraMoveAndWait(s32, s32, s32, s32, s32, s32, s32);
@@ -69,45 +70,8 @@ s32 Scenario26_RespawnFromSpawners(void);
 typedef struct {
     s32 w[7];
 } Copy7;
-typedef struct {
-    u8 pad0[0x14];
-    u32 g0 : 8;
-    u32 side : 4;
-    u32 g12 : 20;
-    u8 pad18[0x22];
-    u16 h3a;
-    u8 pad3c[4];
-    s32 w40;
-    s32 w44;
-    s32 w48;
-    s32 w4c;
-    s32 w50;
-    s32 w54;
-    s32 w58;
-    s32 w5c;
-    s32 w60;
-    s32 w64;
-    s32 w68;
-    u8 pad6c[0x24];
-    s32 w90;
-    s32 w94;
-    s32 w98;
-    s32 w9c;
-    u8 pada0[0x30];
-    u32 f0 : 5;
-    u32 f5 : 1;
-    u32 f6 : 7;
-    u32 f13 : 4;
-    u32 f17 : 15;
-    u32 step : 16;
-    u32 stepHi : 16;
-    u8 padD8[0x688];
-    u32 b0 : 1;
-    u32 brest : 31;
-} SceneWork;
-extern SceneWork *data_ov000_02051548;
-extern Copy7 data_ov031_020d209c;
-extern Copy7 data_ov031_020d20b8;
+extern Copy7 gScenario26PartyXTable;
+extern Copy7 gScenario26PartyZTable;
 
 void Scenario26_Main(void) {
     Copy7 A;
@@ -115,20 +79,20 @@ void Scenario26_Main(void) {
     s32 i;
     s32 found;
     s32 k;
-    SceneWork *w;
+    BattleState *w;
 
-    A     = data_ov031_020d209c;
-    B     = data_ov031_020d20b8;
+    A     = gScenario26PartyXTable;
+    B     = gScenario26PartyZTable;
     found = 0;
     k     = found;
     for (;;) {
-        switch (data_ov000_02051548->step) {
+        switch (gBattle->step) {
             default:  /* L_020d0e94 */
                 ReleaseRetryData();
                 InitializeOtherKuniAndUnit();
-                if (data_ov000_02051548->f5) {
+                if (gBattle->flag_D0_5) {
                     InitializeKuniAndUnit();
-                    data_ov000_02051548->w90 = 0x19;
+                    gBattle->storyProgress = 0x19;
                 }
                 Routine_FadeOutAll();
                 MTG_BGM_FadeOutAndChange(7);
@@ -214,15 +178,15 @@ void Scenario26_Main(void) {
                 MTG_SaveParaReset();
                 SetTitleNameNo(0x33);
                 InitializeSiteOfAreaMap();
-                data_ov000_02051548->w94 = Scenario26_GetLevelParam94();
-                data_ov000_02051548->w98 = Scenario26_GetTimerSeconds();
-                data_ov000_02051548->w9c = Scenario26_GetLevelParam9C();
+                gBattle->scriptTime0 = Scenario26_GetLevelParam94();
+                gBattle->scriptTime1 = Scenario26_GetTimerSeconds();
+                gBattle->scriptTime2 = Scenario26_GetLevelParam9C();
                 Routine_FadeOutAll();
                 PutAreaMapUP_LCD();
                 MTG_BGM_FadeOutAndChange(0x28);
                 ObjSet_allclear();
                 SG_setParty();
-                data_ov000_02051548->f13 = 5;
+                gBattle->mode_D0_13 = 5;
                 SetUpSallyForCharNo(0, 2);
                 Routine_SetEvPosMode(2);
                 SelectCarisumaChar();
@@ -249,19 +213,19 @@ void Scenario26_Main(void) {
                 KuniNameSet(1, 8);
                 MTG_BattleStart(0x30, 0x1a);
                 MoveOnPlanTimer();
-                SetPlanTimer(data_ov000_02051548->w98);
+                SetPlanTimer(gBattle->scriptTime1);
                 EventDurringTitle(0xa29);
             case 0xa29:  /* L_020d1470 */
                 if (GetUnitStatus(0) == 0x1) {
-                    data_ov000_02051548->step = 0xa86;
+                    gBattle->step = 0xa86;
                     continue;
                 }
                 if (GetUnitStatus(0xb) == 0x0) {
-                    data_ov000_02051548->step = 0xa88;
+                    gBattle->step = 0xa88;
                     continue;
                 }
                 if (GetUnitStatus(0x2c) == 0x1) {
-                    data_ov000_02051548->step = 0xa8a;
+                    gBattle->step = 0xa8a;
                     continue;
                 }
                 for (i = 0; i < 4; i++) {
@@ -269,39 +233,39 @@ void Scenario26_Main(void) {
                         found = i + 1;
                     }
                 }
-                if (found > 0 && data_ov000_02051548->w40 == 0) {
-                    data_ov000_02051548->w40  = 1;
-                    data_ov000_02051548->step = 0xa2a;
+                if (found > 0 && gBattle->scriptVar0 == 0) {
+                    gBattle->scriptVar0 = 1;
+                    gBattle->step       = 0xa2a;
                     continue;
                 }
-                if (data_ov000_02051548->w68 >= 0x10 && data_ov000_02051548->w4c == 0) {
-                    data_ov000_02051548->w4c = 1;
-                    data_ov000_02051548->w50 = GetClearTimer();
+                if (gBattle->scriptVar10 >= 0x10 && gBattle->scriptVar3 == 0) {
+                    gBattle->scriptVar3 = 1;
+                    gBattle->scriptVar4 = GetClearTimer();
                     Scenario26_BossBeginCharge();
                 }
-                w = data_ov000_02051548;
-                if (GetClearTimer() - w->w50 > w->w9c && w->w4c == 1) {
-                    w->w4c = 0;
+                w = gBattle;
+                if (GetClearTimer() - w->scriptVar4 > w->scriptTime2 && w->scriptVar3 == 1) {
+                    w->scriptVar3 = 0;
                     Scenario26_BossReleaseSkill();
                 }
-                if (GetUnitStatus(0x16) == 0x1 && data_ov000_02051548->w44 == 0) {
-                    data_ov000_02051548->w44  = 1;
-                    data_ov000_02051548->step = 0xa30;
+                if (GetUnitStatus(0x16) == 0x1 && gBattle->scriptVar1 == 0) {
+                    gBattle->scriptVar1 = 1;
+                    gBattle->step       = 0xa30;
                     continue;
                 }
-                if (GetUnitStatus(0x23) == 0x1 && data_ov000_02051548->w48 == 0) {
-                    data_ov000_02051548->w48  = 1;
-                    data_ov000_02051548->step = 0xa32;
+                if (GetUnitStatus(0x23) == 0x1 && gBattle->scriptVar2 == 0) {
+                    gBattle->scriptVar2 = 1;
+                    gBattle->step       = 0xa32;
                     continue;
                 }
-                if (GetPlanTimer() > data_ov000_02051548->w94 - k * 10) {
+                if (GetPlanTimer() > gBattle->scriptTime0 - k * 10) {
                     k = Scenario26_RespawnFromSpawners();
                     SetPlanTimer(0);
                 }
                 SG_judgeAdvantage(0x1c);
-                data_ov000_02051548->b0 = 0;
+                gBattle->scriptAwake = 0;
                 OS_SleepThread(0);
-                data_ov000_02051548->step = 0xa29;
+                gBattle->step = 0xa29;
                 continue;
             case 0xa2a:  /* L_020d1714 */
                 MTG_StartEvent();
@@ -336,7 +300,7 @@ void Scenario26_Main(void) {
                 EventDurringTitle(0xa2b);
             case 0xa2b:  /* L_020d18c8 */
                 MTG_EndEvent();
-                data_ov000_02051548->step = 0xa29;
+                gBattle->step = 0xa29;
                 continue;
             case 0xa30:  /* L_020d18f4 */
                 MTG_StartEvent();
@@ -359,7 +323,7 @@ void Scenario26_Main(void) {
                 EventDurringTitle(0xa31);
             case 0xa31:  /* L_020d19e0 */
                 MTG_EndEvent();
-                data_ov000_02051548->step = 0xa29;
+                gBattle->step = 0xa29;
                 continue;
             case 0xa32:  /* L_020d1a0c */
                 MTG_StartEvent();
@@ -382,7 +346,7 @@ void Scenario26_Main(void) {
                 EventDurringTitle(0x9d5);
             case 0x9d5:  /* L_020d1af8 */
                 MTG_EndEvent();
-                data_ov000_02051548->step = 0xa29;
+                gBattle->step = 0xa29;
                 continue;
             case 0xa86:  /* L_020d1b84 */
                 MTG_StartEvent();
@@ -494,8 +458,8 @@ void Scenario26_Main(void) {
                 Routine_SaveGo();
                 EventDurringTitle(0xa8b);
             case 0xa8b:  /* L_020d205c */
-                data_ov000_02051548->h3a = 0x1b;
-                data_ov000_02051548->b0  = 0;
+                gBattle->nextScenarioNo_u16 = 0x1b;
+                gBattle->scriptAwake        = 0;
                 OS_SleepThread(0);
                 EndScriptRoutine();
         }

@@ -1,16 +1,16 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK WifiSetupApp_SetStateFunc(M2C_UNK *);             /* extern */
-M2C_UNK WifiSetupFade_Start(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK DWCi_GXlVisible(M2C_UNK, M2C_UNK);      /* extern */
-extern u8 data_ov123_020e4608;
-extern M2C_UNK WifiSetupTransferFailed_WaitFadeIn;
+s32 WifiSetupApp_SetStateFunc(s32 *);
+s32 WifiSetupFade_Start(s32, s32, s32, s32);
+s32 DWCi_GXlVisible(s32, s32);
+extern u8 sTransferFailedMessage;
+extern s32 WifiSetupTransferFailed_WaitFadeIn;
 
 void WifiSetupTransferFailed_FadeIn(void) {
     WifiSetupFade_Start(2, 0, 0x15, 8);
     DWCi_GXlVisible(0, 0x15);
-    if (data_ov123_020e4608 != 0) {
+    if (sTransferFailedMessage != 0) {
         WifiSetupFade_Start(2, 1, 1, 8);
         DWCi_GXlVisible(1, 1);
     }

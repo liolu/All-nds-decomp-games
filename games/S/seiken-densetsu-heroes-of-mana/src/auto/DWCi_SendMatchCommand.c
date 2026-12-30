@@ -18,8 +18,8 @@ typedef struct {
     u64 t;
 } S;
 
-extern u8 data_ov123_020d8c30[];
-extern u8 data_ov123_020d8c8c[];
+extern u8 kDwcUintFormat[];
+extern u8 kDwcSlashUintFormat[];
 S *DWCi_GetMatchWork(void);
 s32 DWCi_SendSBMsgCommand(s32, s32, s32, s32 *, s32);
 s32 OS_SNPrintf(u8 *, s32, u8 *, s32);
@@ -44,9 +44,9 @@ s32 DWCi_SendMatchCommand(s32 a, s32 b, s32 c, s32 d, s32 *e, s32 f) {
     } else {
         if (e != NULL) {
             if (f != 0) {
-                len = OS_SNPrintf(big, 0x200, data_ov123_020d8c30, e[0]);
+                len = OS_SNPrintf(big, 0x200, kDwcUintFormat, e[0]);
                 for (i = 1; i < f; i++) {
-                    n = OS_SNPrintf(small, 0x10, data_ov123_020d8c8c, e[i]);
+                    n = OS_SNPrintf(small, 0x10, kDwcSlashUintFormat, e[i]);
                     MI_CpuCopy8(small, big + len, n);
                     len += n;
                 }

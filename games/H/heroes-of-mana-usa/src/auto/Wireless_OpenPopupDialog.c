@@ -1,40 +1,34 @@
+#include "hwregs.h"
 #include "m2c.h"
+#include "ov121_state.h"
 
 typedef struct {
-    u32 pad0 : 8;
-    u32 bg : 5;
-    u32 p13 : 3;
-    u32 pad16 : 16;
-} DispCnt;
+    u32 unk_0 : 8;
+    u32 visiblePlane : 5;
+    u32 visibleWindow : 3;
+    u32 unk_16 : 16;
+} DisplayControl;
 typedef struct {
-    s32 w0;
-    u8 pad4[4];
-    s32 w8;
-    u8 padc[0xa40 - 0xc];
-    s32 a40;
-    s32 a44;
-    u32 pad_a48 : 31;
-    u32 top : 1;
-    u8 padA4c[0xa70 - 0xa4c];
-    void *a70;
-    u8 padA74[4];
-    void *a78;
-} G;
-typedef struct {
-    u8 pad0[0xb4];
-    u32 lo : 14;
-    u32 v : 4;
-    u32 mid : 4;
-    u32 w : 4;
-    u32 hi : 6;
-} P5;
+    s32 bgTileMain;
+    u8 pad_4[4];
+    s32 objTileMain;
+    u8 pad_C[0xa40 - 0xc];
+    s32 mode;
+    s32 popupReturnMode;
+    u32 unk_A48_0 : 31;
+    u32 popupActive : 1;
+    u8 pad_A4C[0xa70 - 0xa4c];
+    void *popupScreenMap;
+    u8 pad_A74[4];
+    void *errorScreenMap;
+} WirelessPopupWork;
 
-extern G data_ov121_020f6d40;
-extern u32 data_ov121_020f65e8;
-extern s32 data_ov121_020f77d8;
-extern u8 data_ov121_020f6cf0[];
+extern WirelessPopupWork sWirelessWork;
+extern u32 sWirelessPeerList;
+extern s32 sWirelessPopupDialog;
+extern u8 sWirelessPeerDetailSprites[];
 extern u8 data_ov121_020f5d9c[];
-extern P5 data_ov121_020f5d40;
+extern WirelessPlayers sWirelessPlayers;
 
 void Wireless_FadeOut(s32, s32, s32);
 void Wireless_SyncScreenRegs(void);
@@ -48,96 +42,95 @@ void Wireless_DrawMessage(s32, s32, s32, s32, s32, s32);
 void Wireless_DrawPlayerName(s32, s32, void *, s32, s32, void *, s32);
 s32 Wireless_GetFirstUsableSpirit(s32);
 
-void Wireless_OpenPopupDialog(s32 mode, s32 arg) {
-    s32 z;
-    G *g = &data_ov121_020f6d40;
+void Wireless_OpenPopupDialog(s32 mode, s32 messageId) {
+    s32 zero;
 
-    data_ov121_020f6d40.top = 1;
+    sWirelessWork.popupActive = 1;
     Wireless_FadeOut(-6, 1, 2);
     Wireless_SyncScreenRegs();
-    *(volatile u16 *) 0x4000050 = 0;
-    G2x_SetBlendBrightness_((void *) 0x4000050, 0x1b, -6);
-    GXx_SetMasterBrightness_((void *) 0x400006c, 0);
-    ((DispCnt *) 0x4000000)->bg  = 0x1b;
-    data_ov121_020f6d40.w0       = 0x280;
-    *(volatile u16 *) 0x4000048  = (*(volatile u16 *) 0x4000048 & ~0x3f) | 0x1f;
-    *(volatile u16 *) 0x400004a  = (*(volatile u16 *) 0x400004a & ~0x3f) | 0x3f;
-    *(volatile u16 *) 0x4000040  = 0x10f0;
-    *(volatile u16 *) 0x4000044  = 0x2880;
-    ((DispCnt *) 0x4000000)->p13 = 1;
-    data_ov121_020f6d40.a44      = mode;
+    *(volatile u16 *) REG_BLDCNT_ADDR = 0;
+    G2x_SetBlendBrightness_((void *) REG_BLDCNT_ADDR, 0x1b, -6);
+    GXx_SetMasterBrightness_((void *) REG_MASTER_BRIGHT_ADDR, 0);
+    ((DisplayControl *) REG_DISPCNT_ADDR)->visiblePlane  = 0x1b;
+    sWirelessWork.bgTileMain                             = 0x280;
+    *(volatile u16 *) REG_WININ_ADDR                     = (*(volatile u16 *) REG_WININ_ADDR & ~0x3f) | 0x1f;
+    *(volatile u16 *) REG_WINOUT_ADDR                    = (*(volatile u16 *) REG_WINOUT_ADDR & ~0x3f) | 0x3f;
+    *(volatile u16 *) REG_WIN0H_ADDR                     = 0x10f0;
+    *(volatile u16 *) REG_WIN0V_ADDR                     = 0x2880;
+    ((DisplayControl *) REG_DISPCNT_ADDR)->visibleWindow = 1;
+    sWirelessWork.popupReturnMode                        = mode;
     switch (mode) {
         case 1:
-            MIi_CpuCopy16(data_ov121_020f6d40.a70, G2_GetBG2ScrPtr(), 0x800);
+            MIi_CpuCopy16(sWirelessWork.popupScreenMap, G2_GetBG2ScrPtr(), 0x800);
             Wireless_CopyBg2MapRect(0x14, 0x18, 0xa, 3, 0xb, 0x13, 0);
             Wireless_SetBgPriorities(0, 1, 2, 0, 3);
             Wireless_DrawMessage(8, 0xa, 0x42, 1, 2, 0);
-            data_ov121_020f65e8 |= 0x10;
-            data_ov121_020f6d40.a40     = 2;
-            ((DispCnt *) 0x4000000)->bg = 0x1f;
-            data_ov121_020f77d8         = 1;
+            sWirelessPeerList |= 0x10;
+            sWirelessWork.mode                                  = 2;
+            ((DisplayControl *) REG_DISPCNT_ADDR)->visiblePlane = 0x1f;
+            sWirelessPopupDialog                                = 1;
             return;
         case 2:
-            data_ov121_020f6d40.w8 = 0x7d0;
-            Wireless_DrawPlayerName(0, 0, data_ov121_020f5d9c, 0, 0, data_ov121_020f6cf0, 8);
-            MIi_CpuCopy16(data_ov121_020f6d40.a70, G2_GetBG2ScrPtr(), 0x800);
+            sWirelessWork.objTileMain = 0x7d0;
+            Wireless_DrawPlayerName(0, 0, data_ov121_020f5d9c, 0, 0, sWirelessPeerDetailSprites, 8);
+            MIi_CpuCopy16(sWirelessWork.popupScreenMap, G2_GetBG2ScrPtr(), 0x800);
             Wireless_CopyBg2MapRect(0, 0x18, 0xa, 3, 5, 0x13, 0);
             Wireless_CopyBg2MapRect(0xa, 0x18, 0xa, 3, 0x11, 0x13, 0);
             Wireless_SetBgPriorities(0, 1, 2, 0, 3);
             Wireless_DrawMessage(5, 6, 0x31, 1, 2, 0);
             Wireless_DrawMessage(5, 0xe, 0x32, 1, 2, 0);
             {
-                s32 t                 = Wireless_GetFirstUsableSpirit(data_ov121_020f5d40.v);
-                data_ov121_020f5d40.w = t;
+                s32 spirit                 = Wireless_GetFirstUsableSpirit(sWirelessPlayers.unk_B4_14);
+                sWirelessPlayers.unk_B4_22 = spirit;
             }
-            data_ov121_020f6d40.a40 = 4;
-            data_ov121_020f65e8 |= 0x20;
-            ((DispCnt *) 0x4000000)->bg = 0x1f;
-            data_ov121_020f77d8         = 2;
+            sWirelessWork.mode = 4;
+            sWirelessPeerList |= 0x20;
+            ((DisplayControl *) REG_DISPCNT_ADDR)->visiblePlane = 0x1f;
+            sWirelessPopupDialog                                = 2;
             return;
         case 3:
-            MIi_CpuCopy16(data_ov121_020f6d40.a70, G2_GetBG2ScrPtr(), 0x800);
+            MIi_CpuCopy16(sWirelessWork.popupScreenMap, G2_GetBG2ScrPtr(), 0x800);
             Wireless_CopyBg2MapRect(0x14, 0x18, 0xa, 3, 0xb, 0x13, 0);
             Wireless_SetBgPriorities(0, 1, 2, 0, 3);
             Wireless_DrawMessage(7, 0xa, 0x44, 1, 2, 0);
-            data_ov121_020f65e8 |= 0x40;
-            data_ov121_020f6d40.a40     = 8;
-            ((DispCnt *) 0x4000000)->bg = 0x1f;
-            data_ov121_020f77d8         = 3;
+            sWirelessPeerList |= 0x40;
+            sWirelessWork.mode                                  = 8;
+            ((DisplayControl *) REG_DISPCNT_ADDR)->visiblePlane = 0x1f;
+            sWirelessPopupDialog                                = 3;
             return;
         case 0:
-            if ((u32) (arg - 0x68) <= 3) {
-                MIi_CpuCopy16(data_ov121_020f6d40.a78, G2_GetBG2ScrPtr(), 0x800);
+            if ((u32) (messageId - 0x68) <= 3) {
+                MIi_CpuCopy16(sWirelessWork.errorScreenMap, G2_GetBG2ScrPtr(), 0x800);
             } else {
-                MIi_CpuCopy16(data_ov121_020f6d40.a70, G2_GetBG2ScrPtr(), 0x800);
+                MIi_CpuCopy16(sWirelessWork.popupScreenMap, G2_GetBG2ScrPtr(), 0x800);
             }
             Wireless_CopyBg2MapRect(0, 0x18, 0xa, 3, 0xb, 0x13, 0);
             Wireless_SetBgPriorities(0, 1, 2, 0, 3);
-            switch (arg) {
+            switch (messageId) {
                 case 0x6b:
-                    z = 0;
-                    Wireless_DrawMessage(7, 9, 0x6b, 1, 2, z);
-                    Wireless_DrawMessage(7, 0xb, 0x39, 1, 2, z);
+                    zero = 0;
+                    Wireless_DrawMessage(7, 9, 0x6b, 1, 2, zero);
+                    Wireless_DrawMessage(7, 0xb, 0x39, 1, 2, zero);
                     break;
                 case 0x68:
-                    z = 0;
-                    Wireless_DrawMessage(6, 9, arg, 1, 2, z);
-                    Wireless_DrawMessage(7, 0xb, 0x39, 1, 2, z);
+                    zero = 0;
+                    Wireless_DrawMessage(6, 9, messageId, 1, 2, zero);
+                    Wireless_DrawMessage(7, 0xb, 0x39, 1, 2, zero);
                     break;
                 case 0x69:
-                    z = 0;
-                    Wireless_DrawMessage(6, 9, arg, 1, 2, z);
-                    Wireless_DrawMessage(7, 0xb, 0x39, 1, 2, z);
+                    zero = 0;
+                    Wireless_DrawMessage(6, 9, messageId, 1, 2, zero);
+                    Wireless_DrawMessage(7, 0xb, 0x39, 1, 2, zero);
                     break;
                 default:
-                    z = 0;
-                    Wireless_DrawMessage(0xa, 0xa, arg, 1, 2, z);
+                    zero = 0;
+                    Wireless_DrawMessage(0xa, 0xa, messageId, 1, 2, zero);
                     break;
             }
-            data_ov121_020f65e8 |= 0x40;
-            data_ov121_020f6d40.a40     = 0x10;
-            ((DispCnt *) 0x4000000)->bg = 0x1f;
-            data_ov121_020f77d8         = 4;
+            sWirelessPeerList |= 0x40;
+            sWirelessWork.mode                                  = 0x10;
+            ((DisplayControl *) REG_DISPCNT_ADDR)->visiblePlane = 0x1f;
+            sWirelessPopupDialog                                = 4;
             break;
     }
 }

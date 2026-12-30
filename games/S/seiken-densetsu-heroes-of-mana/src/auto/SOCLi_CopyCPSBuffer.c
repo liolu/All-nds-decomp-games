@@ -1,66 +1,66 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-M2C_UNK MI_CpuCopy8(s32, M2C_UNK, s32);             /* extern */
-s32 OS_DisableInterrupts();                                /* extern */
-M2C_UNK OS_RestoreInterrupts(s32);                         /* extern */
-s32 SOCLi_ReadCPSBuffer(void *, s32 *, u16 *, u16 *, s32 *); /* extern */
+s32 MI_CpuCopy8(s32, s32, s32);
+s32 OS_DisableInterrupts();
+s32 OS_RestoreInterrupts(s32);
+s32 SOCLi_ReadCPSBuffer(void *, s32 *, u16 *, u16 *, s32 *);
 
-s32 SOCLi_CopyCPSBuffer(void *arg0, M2C_UNK arg1, s32 arg2, u16 *arg3, s32 *arg4) {
-    s32 sp8;
-    s32 spC;
-    u16 sp4;
-    u16 sp6;
-    s32 temp_r0;
-    s32 temp_r5;
-    s32 var_r2;
-    s32 var_r4;
-    s32 var_r7;
-    s8 temp_r1;
-    void *temp_r1_2;
+s32 SOCLi_CopyCPSBuffer(void *socket, s32 buffer, s32 len, u16 *remotePort, s32 *remoteIp) {
+    s32 available;
+    s32 srcIp;
+    u16 localPort;
+    u16 srcPort;
+    s32 hasData;
+    s32 irqState;
+    s32 isTcp;
+    s32 result;
+    s32 copyLen;
+    s8 type;
+    void *recvPipe;
 
-    var_r7  = arg2;
-    temp_r5 = OS_DisableInterrupts();
-    temp_r0 = SOCLi_ReadCPSBuffer(arg0, &sp8, &sp4, &sp6, &spC);
-    if (temp_r0 != 0) {
-        var_r4 = sp8;
-        if (var_r4 == 0) {
-            var_r4 = -6;
+    copyLen  = len;
+    irqState = OS_DisableInterrupts();
+    hasData  = SOCLi_ReadCPSBuffer(socket, &available, &localPort, &srcPort, &srcIp);
+    if (hasData != 0) {
+        result = available;
+        if (result == 0) {
+            result = -6;
         } else {
-            if (var_r7 > var_r4) {
-                var_r7 = var_r4;
+            if (copyLen > result) {
+                copyLen = result;
             }
-            var_r2  = 1;
-            temp_r1 = M2C_FIELD(arg0, s8 *, 0x73);
-            if ((temp_r1 != 0) && (temp_r1 != 4)) {
-                var_r2 = 0;
+            isTcp = 1;
+            type  = M2C_FIELD(socket, s8 *, 0x73);
+            if ((type != 0) && (type != 4)) {
+                isTcp = 0;
             }
-            if (var_r2 != 0) {
-                var_r4 = var_r7;
+            if (isTcp != 0) {
+                result = copyLen;
             }
-            MI_CpuCopy8(temp_r0, arg1, var_r7);
-            temp_r1_2 = M2C_FIELD(arg0, void **, 0x64);
-            if (M2C_FIELD(temp_r1_2, s8 *, 0xFE) == 0) {
-                M2C_FIELD(temp_r1_2, s32 *, 0xF8) = (s32) (M2C_FIELD(temp_r1_2, s32 *, 0xF8) + var_r4);
+            MI_CpuCopy8(hasData, buffer, copyLen);
+            recvPipe = M2C_FIELD(socket, void **, 0x64);
+            if (M2C_FIELD(recvPipe, s8 *, 0xFE) == 0) {
+                M2C_FIELD(recvPipe, s32 *, 0xF8) += result;
             }
         }
     } else {
-        if (sp8 == 0) {
-            var_r4 = 0;
+        if (available == 0) {
+            result = 0;
         } else {
-            var_r4 = -0x1C;
+            result = -0x1C;
         }
-        M2C_FIELD(arg0, s16 *, 0x70) = (s16) (M2C_FIELD(arg0, s16 *, 0x70) & ~6);
+        M2C_FIELD(socket, s16 *, 0x70) = (s16) (M2C_FIELD(socket, s16 *, 0x70) & ~6);
     }
-    if (var_r4 >= 0) {
-        if ((arg3 != NULL) && (arg4 != NULL)) {
-            *arg3 = sp6;
-            *arg4 = spC;
+    if (result >= 0) {
+        if ((remotePort != NULL) && (remoteIp != NULL)) {
+            *remotePort = srcPort;
+            *remoteIp   = srcIp;
         }
-        if (M2C_FIELD(arg0, u16 *, 0x74) == 0) {
-            M2C_FIELD(arg0, u16 *, 0x74) = sp4;
+        if (M2C_FIELD(socket, u16 *, 0x74) == 0) {
+            M2C_FIELD(socket, u16 *, 0x74) = localPort;
         }
     }
-    OS_RestoreInterrupts(temp_r5);
-    return var_r4;
+    OS_RestoreInterrupts(irqState);
+    return result;
 }

@@ -1,16 +1,16 @@
 #include "m2c.h"
 
-M2C_UNK **MSL_OperatorNew(M2C_UNK);                   /* extern */
-M2C_UNK SceneEventData_Construct();                      /* extern */
-extern M2C_UNK data_ov004_020cee78;
+s32 **MSL_OperatorNew(s32);
+s32 SceneEventData_Construct();
+extern M2C_UNK gCameraResetEventDataVtable;
 
-M2C_UNK **CameraResetEventDataClass_CreateInstance(void) {
-    M2C_UNK **temp_r0;
+s32 **CameraResetEventDataClass_CreateInstance(void) {
+    s32 **obj;
 
-    temp_r0 = MSL_OperatorNew(0x10);
-    if (temp_r0 != NULL) {
+    obj = MSL_OperatorNew(0x10);
+    if (obj != NULL) {
         SceneEventData_Construct();
-        *temp_r0 = &data_ov004_020cee78;
+        *obj = &gCameraResetEventDataVtable;
     }
-    return temp_r0;
+    return obj;
 }

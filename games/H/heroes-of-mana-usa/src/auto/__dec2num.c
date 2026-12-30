@@ -75,7 +75,7 @@ double __dec2num(const Dec *dec) {
         return copysign((double) __float_huge, dec->sign == 0 ? 1.0 : -1.0);
     }
     next   = input.digits;
-    approx = (u32) *next++;
+    approx = *next++;
     while (next < end) {
         double product, added;
         group.count  = (end - next) % 8;

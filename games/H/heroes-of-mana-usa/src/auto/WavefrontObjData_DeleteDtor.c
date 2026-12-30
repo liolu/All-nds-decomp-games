@@ -1,11 +1,12 @@
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-M2C_UNK MSL_OperatorDelete(void *);                      /* extern */
-M2C_UNK MSL_DeleteArray(s32, M2C_UNK, M2C_UNK, M2C_UNK *); /* extern */
-extern M2C_UNK ObjMeshFrame_Destruct;
+s32 MSL_OperatorDelete(void *);
+s32 MSL_DeleteArray(s32, s32, s32, s32 *);
+extern s32 ObjMeshFrame_Destruct;
 
-void *WavefrontObjData_DeleteDtor(void *arg0) {
-    MSL_DeleteArray(M2C_FIELD(arg0, s32 *, 0xC), 0x18, 8, &ObjMeshFrame_Destruct);
-    MSL_OperatorDelete(arg0);
-    return arg0;
+void *WavefrontObjData_DeleteDtor(WavefrontObjData *self) {
+    MSL_DeleteArray(self->unk_C, 0x18, 8, &ObjMeshFrame_Destruct);
+    MSL_OperatorDelete(self);
+    return self;
 }

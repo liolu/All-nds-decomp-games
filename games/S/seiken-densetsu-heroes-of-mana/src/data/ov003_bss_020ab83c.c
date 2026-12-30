@@ -1,5 +1,5 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-u32 data_ov003_020ab83c[4];
-u32 data_ov003_020ab84c[960];
+u32 sNoAnimeOamCountSub[4];
+u32 sNoAnimeOamSub[960];

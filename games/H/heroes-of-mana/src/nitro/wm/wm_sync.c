@@ -2,23 +2,23 @@
 
 s32 OS_DisableInterrupts();
 
-M2C_UNK OS_RestoreInterrupts(s32);
+s32 OS_RestoreInterrupts(s32);
 
 void *WMi_GetSystemWork();
 
 s32 WMi_CheckInitialized();
 
-s32 WM_SetIndCallback(s32 arg0) {
-    s32 temp_r0;
-    s32 temp_r5;
+s32 WM_SetIndCallback(s32 callback) {
+    s32 result;
+    s32 irqState;
 
-    temp_r5 = OS_DisableInterrupts();
-    temp_r0 = WMi_CheckInitialized();
-    if (temp_r0 != 0) {
-        OS_RestoreInterrupts(temp_r5);
-        return temp_r0;
+    irqState = OS_DisableInterrupts();
+    result   = WMi_CheckInitialized();
+    if (result != 0) {
+        OS_RestoreInterrupts(irqState);
+        return result;
     }
-    M2C_FIELD(WMi_GetSystemWork(), s32 *, 0xC8) = arg0;
-    OS_RestoreInterrupts(temp_r5);
+    M2C_FIELD(WMi_GetSystemWork(), s32 *, 0xC8) = callback;
+    OS_RestoreInterrupts(irqState);
     return 0;
 }

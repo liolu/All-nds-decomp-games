@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-extern s32 data_ov123_020d98a4;
+extern s32 sSslHandshakePriority;
 
-void CPS_SetSslHandshakePriority(s32 arg0) {
-    data_ov123_020d98a4 = arg0;
+void CPS_SetSslHandshakePriority(s32 priority) {
+    sSslHandshakePriority = priority;
 }

@@ -1,24 +1,24 @@
 #include "m2c.h"
+#include "ov123_state.h"
 
-M2C_UNK MIi_CpuClear32(M2C_UNK, void *, s32);       /* extern */
-M2C_UNK OS_InitMutex(void *);                       /* extern */
-extern s32 data_ov123_020de764;
-extern M2C_UNK data_ov123_020de768;
-extern void *data_ov123_020e47a0;
-extern M2C_UNK WifiSetupSsl_AuthCallback;
+s32 MIi_CpuClear32(s32, void *, s32);
+s32 OS_InitMutex(void *);
+extern s32 sSslCertName;
+extern M2C_UNK sSslRootCaList;
+extern s32 WifiSetupSsl_AuthCallback;
 
-void WifiSetupSsl_Init(void *arg0, s8 arg1, s8 arg2) {
-    data_ov123_020e47a0 = arg0;
-    MIi_CpuClear32(0, arg0, 0x1FB0);
-    M2C_FIELD(data_ov123_020e47a0, s32 *, 0x2C)       = -0x38;
-    M2C_FIELD(data_ov123_020e47a0, s8 *, 0x9E0)       = arg2;
-    M2C_FIELD(data_ov123_020e47a0, s8 *, 0x9E1)       = arg1;
-    M2C_FIELD(data_ov123_020e47a0, s32 *, 0x830)      = (s32) data_ov123_020de764;
-    M2C_FIELD(data_ov123_020e47a0, M2C_UNK **, 0x844) = &data_ov123_020de768;
-    M2C_FIELD(data_ov123_020e47a0, s32 *, 0x848)      = 1;
-    M2C_FIELD(data_ov123_020e47a0, M2C_UNK **, 0x840) = &WifiSetupSsl_AuthCallback;
-    M2C_FIELD(data_ov123_020e47a0, s32 *, 0x984)      = 2;
-    M2C_FIELD(data_ov123_020e47a0, s32 *, 0x8C4)      = 2;
-    OS_InitMutex(data_ov123_020e47a0 + 4);
-    M2C_FIELD(data_ov123_020e47a0, s32 *, 0) = (s32) (M2C_FIELD(data_ov123_020e47a0, s32 *, 0) | 1);
+void WifiSetupSsl_Init(void *work, s8 priority, s8 noSsl) {
+    sSsl = work;
+    MIi_CpuClear32(0, work, 0x1FB0);
+    sSsl->sock         = -0x38;
+    sSsl->unk_9E0_s8   = noSsl;
+    sSsl->prio         = priority;
+    sSsl->certName     = sSslCertName;
+    sSsl->rootCaList   = &sSslRootCaList;
+    sSsl->rootCaCount  = 1;
+    sSsl->authCallback = &WifiSetupSsl_AuthCallback;
+    sSsl->unk_984      = 2;
+    sSsl->unk_8C4      = 2;
+    OS_InitMutex(((u8 *) sSsl) + 4);
+    sSsl->flags |= 1;
 }

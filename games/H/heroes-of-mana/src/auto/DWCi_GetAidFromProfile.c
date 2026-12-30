@@ -9,7 +9,7 @@ typedef struct {
 } G;
 extern G *DWCi_GetMatchWork(void);
 u8 DWCi_GetAidFromProfile(s32 key, s32 b) {
-    s32 i = (b == 0);
+    s32 i = b == 0;
     if (i <= DWCi_GetMatchWork()->n) {
         do {
             if (key == DWCi_GetMatchWork()->k[i]) {

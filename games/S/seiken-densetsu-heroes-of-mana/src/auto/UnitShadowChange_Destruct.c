@@ -1,8 +1,8 @@
 #include "m2c.h"
 
-M2C_UNK SceneEvent_NoopHook();                      /* extern */
+s32 SceneEvent_NoopHook();
 
-s32 UnitShadowChange_Destruct(s32 arg0) {
+s32 UnitShadowChange_Destruct(s32 self) {
     SceneEvent_NoopHook();
-    return arg0;
+    return self;
 }

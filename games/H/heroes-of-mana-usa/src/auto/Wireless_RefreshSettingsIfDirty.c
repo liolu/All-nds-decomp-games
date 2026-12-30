@@ -1,49 +1,30 @@
 #include "m2c.h"
+#include "ov121_state.h"
 
-M2C_UNK Wireless_EnterScreenMode();                      /* extern */
-extern M2C_UNK data_ov121_020f5c8c;
-extern M2C_UNK data_ov121_020f6d40;
+s32 Wireless_EnterScreenMode();
+extern WirelessSettings sWirelessSettings;
+extern St_ov121_020f6d60 sWirelessWork;
 
 void Wireless_RefreshSettingsIfDirty(void) {
-    u32 temp_r4;
+    u32 prevMode;
 
-    temp_r4 = M2C_FIELD(&data_ov121_020f6d40, u32 *, 0xA40);
-    if (M2C_FIELD(&data_ov121_020f5c8c, s32 *, 8) == 0) {
+    prevMode = sWirelessWork.mode;
+    if (sWirelessSettings.dirty == 0) {
         return;
     }
-    if (temp_r4 <= 0x100U) {
-        if (temp_r4 < 0x100U) {
-            if (temp_r4 <= 0x40U) {
-                if ((temp_r4 < 0x40U) && (temp_r4 != 0x20)) {
-
-                } else {
-                    goto block_18;
-                }
-            } else if (temp_r4 != 0x80) {
-
-            } else {
-                goto block_18;
-            }
-        } else {
-            goto block_18;
-        }
-    } else if (temp_r4 <= 0x800U) {
-        if ((temp_r4 < 0x800U) && (temp_r4 != 0x200)) {
-
-        } else {
-            goto block_18;
-        }
-    } else if (temp_r4 <= 0x1000U) {
-        if (temp_r4 != 0x1000) {
-
-        } else {
-            goto block_18;
-        }
-    } else if (temp_r4 == 0x2000) {
-    block_18:
-        M2C_FIELD(&data_ov121_020f6d40, u32 *, 0xA40) = 0x400U;
-        Wireless_EnterScreenMode();
-        M2C_FIELD(&data_ov121_020f6d40, u32 *, 0xA40) = temp_r4;
+    switch (prevMode) {
+        case 0x20:
+        case 0x40:
+        case 0x80:
+        case 0x100:
+        case 0x200:
+        case 0x800:
+        case 0x1000:
+        case 0x2000:
+            sWirelessWork.mode = 0x400U;
+            Wireless_EnterScreenMode();
+            sWirelessWork.mode = prevMode;
+            break;
     }
-    M2C_FIELD(&data_ov121_020f5c8c, s32 *, 8) = 0;
+    sWirelessSettings.dirty = 0;
 }

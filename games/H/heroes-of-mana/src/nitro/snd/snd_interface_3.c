@@ -3,10 +3,10 @@
 
 void PushCommand_impl(s32, s32, s32, s32, s32);
 
-void SND_LockChannel(s32 arg0, s32 arg1) {
-    PushCommand_impl(0x1A, arg0, arg1, 0, 0);
+void SND_LockChannel(s32 chBitMask, s32 flags) {
+    PushCommand_impl(0x1A, chBitMask, flags, 0, 0);
 }
 
-void SND_UnlockChannel(s32 arg0, s32 arg1) {
-    PushCommand_impl(0x1B, arg0, arg1, 0, 0);
+void SND_UnlockChannel(s32 chBitMask, s32 flags) {
+    PushCommand_impl(0x1B, chBitMask, flags, 0, 0);
 }

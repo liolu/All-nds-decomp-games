@@ -1,6 +1,4 @@
 /* compiler: 1.2/sp3 */
-/* near start: 2 diffs with profile "1.2/sp3" */
-/* near start: 11 diffs with profile "1.2/sp3" */
 #include "m2c.h"
 
 typedef struct G {
@@ -12,7 +10,7 @@ typedef struct G {
 } G;
 extern G *DWCi_GetMatchWork(void);
 extern void MI_CpuFill8(void *, s32, s32);
-extern u8 data_ov123_020e18f0[];
+extern u8 sValidAidList[];
 
 s32 DWCi_GetValidAIDList(u8 **out) {
     s32 i;
@@ -23,10 +21,10 @@ s32 DWCi_GetValidAIDList(u8 **out) {
     if (DWCi_GetMatchWork() == NULL) {
         return 0;
     }
-    MI_CpuFill8(data_ov123_020e18f0, 0, 0x20);
+    MI_CpuFill8(sValidAidList, 0, 0x20);
     i = 0;
     if ((s32) DWCi_GetMatchWork()->n >= 0) {
-        p = data_ov123_020e18f0;
+        p = sValidAidList;
         do {
             g = DWCi_GetMatchWork();
             t = g->bits & (1 << (*(u8 *) (((u8 *) DWCi_GetMatchWork()) + i + 0x2d0)));
@@ -42,6 +40,6 @@ s32 DWCi_GetValidAIDList(u8 **out) {
             }
         } while (1);
     }
-    *out = data_ov123_020e18f0;
+    *out = sValidAidList;
     return DWCi_GetMatchWork()->n + 1;
 }

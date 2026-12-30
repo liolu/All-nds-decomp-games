@@ -1,29 +1,28 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
+#include "ov123_state.h"
 
-M2C_UNK DC_FlushRange(s32, s32);                    /* extern */
-M2C_UNK GX_LoadBG0Char(s32, s32, s32);               /* extern */
-M2C_UNK GXS_LoadBG0Char(s32, s32, s32);               /* extern */
+s32 DC_FlushRange(s32, s32);
+s32 GX_LoadBG0Char(s32, s32, s32);
+s32 GXS_LoadBG0Char(s32, s32, s32);
 extern M2C_UNK data_ov123_020d3cd0;
-extern M2C_UNK data_ov123_020d3cd4;
-extern void *data_ov123_020dfbe4;
+extern M2C_UNK sFontScreenSizes;
 
-void DWCi_FNTlTaskLoad(void *arg0, u8 *arg1) {
-    s32 temp_r5;
-    s32 temp_r5_2;
+void DWCi_FNTlTaskLoad(void *task, u8 *dirty) {
+    s32 size;
+    s32 size2;
 
-    if (*arg1 == 0) {
+    if (*dirty == 0) {
         return;
     }
-    if (arg1 == (data_ov123_020dfbe4 + 0x794)) {
-        temp_r5 = (M2C_FIELD(&data_ov123_020d3cd4, u16 *, 0) * M2C_FIELD(&data_ov123_020d3cd4, u16 *, 2)) << 5;
-        DC_FlushRange(M2C_FIELD(data_ov123_020dfbe4, s32 *, 0x748), temp_r5);
-        GX_LoadBG0Char(M2C_FIELD(data_ov123_020dfbe4, s32 *, 0x748), M2C_FIELD(&data_ov123_020d3cd0, u16 *, 0) << 5, temp_r5);
+    if (dirty == (((u8 *) sFont) + 0x794)) {
+        size = (M2C_FIELD(&sFontScreenSizes, u16 *, 0) * M2C_FIELD(&sFontScreenSizes, u16 *, 2)) << 5;
+        DC_FlushRange(sFont->unk_748, size);
+        GX_LoadBG0Char(sFont->unk_748, M2C_FIELD(&data_ov123_020d3cd0, u16 *, 0) << 5, size);
     } else {
-        temp_r5_2 = (M2C_FIELD(&data_ov123_020d3cd4, u16 *, 4) * M2C_FIELD(&data_ov123_020d3cd4, u16 *, 6)) << 5;
-        DC_FlushRange(M2C_FIELD(data_ov123_020dfbe4, s32 *, 0x780), temp_r5_2);
-        GXS_LoadBG0Char(M2C_FIELD(data_ov123_020dfbe4, s32 *, 0x780), M2C_FIELD(&data_ov123_020d3cd0, u16 *, 2) << 5,
-                        temp_r5_2);
+        size2 = (M2C_FIELD(&sFontScreenSizes, u16 *, 4) * M2C_FIELD(&sFontScreenSizes, u16 *, 6)) << 5;
+        DC_FlushRange(sFont->unk_780, size2);
+        GXS_LoadBG0Char(sFont->unk_780, M2C_FIELD(&data_ov123_020d3cd0, u16 *, 2) << 5, size2);
     }
-    *arg1 = 0;
+    *dirty = 0;
 }

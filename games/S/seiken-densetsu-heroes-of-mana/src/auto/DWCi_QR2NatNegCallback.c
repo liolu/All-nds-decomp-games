@@ -15,24 +15,24 @@ void DWCi_SetMatchState(s32);
 St *DWCi_GetMatchWork(void);
 s32 DWCi_HandleNNError(void);
 void DWCi_StartNatNegotiation(s32, s32, s32);
-void DWCi_QR2NatNegCallback(s32 arg0) {
+void DWCi_QR2NatNegCallback(s32 cookie) {
     St *p;
     if (DWCi_GetMatchWork()->x1a0 == 1) {
         DWCi_SetMatchState(6);
     } else if (DWCi_GetMatchWork()->x1a0 != 6 && DWCi_GetMatchWork()->x1a0 != 0xB) {
         return;
     }
-    if (arg0 == DWCi_GetMatchWork()->x180) {
+    if (cookie == DWCi_GetMatchWork()->x180) {
         p = DWCi_GetMatchWork();
         p->c17c++;
     } else {
         DWCi_GetMatchWork()->c17c = 0;
-        DWCi_GetMatchWork()->x180 = arg0;
+        DWCi_GetMatchWork()->x180 = cookie;
     }
     p       = DWCi_GetMatchWork();
     p->x184 = 0;
     p->x188 = 0;
-    DWCi_StartNatNegotiation(1, arg0, 0);
+    DWCi_StartNatNegotiation(1, cookie, 0);
     if (DWCi_HandleNNError() != 0) {
         return;
     }

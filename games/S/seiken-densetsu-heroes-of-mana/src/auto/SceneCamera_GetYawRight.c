@@ -1,7 +1,16 @@
 #include "m2c.h"
 
-void SceneCamera_GetYawRight(void *arg0, void *arg1) {
-    M2C_FIELD(arg0, s32 *, 0) = (s32) M2C_FIELD(arg1, s32 *, 0x80);
-    M2C_FIELD(arg0, s32 *, 4) = (s32) M2C_FIELD(arg1, s32 *, 0x84);
-    M2C_FIELD(arg0, s32 *, 8) = (s32) M2C_FIELD(arg1, s32 *, 0x88);
+typedef struct {
+    s32 x, y, z;
+} Vec3;
+
+typedef struct {
+    u8 pad_0[0x80];
+    Vec3 yawRight;
+} SceneCameraView;
+
+void SceneCamera_GetYawRight(Vec3 *outYawRight, SceneCameraView *self) {
+    outYawRight->x = self->yawRight.x;
+    outYawRight->y = self->yawRight.y;
+    outYawRight->z = self->yawRight.z;
 }

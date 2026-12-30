@@ -1,18 +1,14 @@
 #include "m2c.h"
+#include "ov119_state.h"
 
-s32 Event_ReadOperandValue(M2C_UNK);                   /* extern */
-extern M2C_UNK data_ov119_020eca70;
-extern void *data_ov119_020edb88;
+s32 Event_ReadOperandValue(s32);
+extern EventRunningObject *sEventRunState;
 
 void Event_Cmd52_SetTransitionWithSound(void) {
-    M2C_FIELD(&data_ov119_020eca70, s32 *, 0) =
-        (s32) ((M2C_FIELD(&data_ov119_020eca70, s32 *, 0) & ~2) | ((u32) (Event_ReadOperandValue(1) << 0x1F) >> 0x1E));
-    M2C_FIELD(&data_ov119_020eca70, s32 *, 0) =
-        (s32) ((M2C_FIELD(&data_ov119_020eca70, s32 *, 0) & ~0x3FC) | ((u32) (Event_ReadOperandValue(3) << 0x18) >> 0x16));
-    M2C_FIELD(&data_ov119_020eca70, s32 *, 0) =
-        (s32) ((((M2C_FIELD(&data_ov119_020eca70, s32 *, 0) & 0xFC0003FF) | ((u32) (Event_ReadOperandValue(5) << 0x10) >> 6)) &
-                ~1) |
-               1);
-    M2C_FIELD(&data_ov119_020eca70, s32 *, 0xC)  = Event_ReadOperandValue(7);
-    M2C_FIELD(data_ov119_020edb88, u16 *, 0x4F8) = (u16) (M2C_FIELD(data_ov119_020edb88, u16 *, 0x4F8) + 9);
+    sEventTransition.packed = (sEventTransition.packed & ~2) | ((u32) (Event_ReadOperandValue(1) << 0x1F) >> 0x1E);
+    sEventTransition.packed = (sEventTransition.packed & ~0x3FC) | ((u32) (Event_ReadOperandValue(3) << 0x18) >> 0x16);
+    sEventTransition.packed =
+        (((sEventTransition.packed & 0xFC0003FF) | ((u32) (Event_ReadOperandValue(5) << 0x10) >> 6)) & ~1) | 1;
+    sEventTransition.unk_C = Event_ReadOperandValue(7);
+    sEventRunState->pc_u16 = (u16) (sEventRunState->pc_u16 + 9);
 }

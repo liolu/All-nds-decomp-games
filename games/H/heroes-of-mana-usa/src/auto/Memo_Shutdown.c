@@ -1,15 +1,10 @@
 /* compiler: 2.0/sp1p5 */
+#include "game_state.h"
 #include "m2c.h"
 
-typedef struct {
-    u8 pad[0x2c];
-    u8 *tbl;
-} G;
-
-extern G *data_0203673c;
-extern u32 data_ov117_020f0ec0[];
-extern u8 data_ov117_020f1ec0[];
-extern u32 data_ov117_020f23c0[];
+extern u32 sMemoBuffers[];
+extern u8 sMemoCharacterListInfo[];
+extern u32 sMemoWork[];
 
 void OS_FreeToHeap(s32, s32, u32);
 void Memo_FreeAnimData(void);
@@ -22,32 +17,20 @@ void Memo_Shutdown(void) {
     s32 off3;
     s32 k;
 
-    OS_FreeToHeap(0, -1, data_ov117_020f0ec0[0]);
-    OS_FreeToHeap(0, -1, data_ov117_020f0ec0[1]);
+    OS_FreeToHeap(0, -1, sMemoBuffers[0]);
+    OS_FreeToHeap(0, -1, sMemoBuffers[1]);
     for (i = 0; i < 7; i++) {
-        OS_FreeToHeap(0, -1, data_ov117_020f23c0[i + 0x2a5]);
+        OS_FreeToHeap(0, -1, sMemoWork[i + 0x2a5]);
     }
     Memo_FreeAnimData();
-    i   = 0;
-    off = 0;
-    do {
-        i++;
-        *(u32 *) (data_0203673c->tbl + off) &= ~2;
-        off += 0x14;
-    } while (i < 0x80);
-    j    = 0;
-    off2 = 0;
-    do {
-        j++;
-        *(u16 *) (data_0203673c->tbl + 0xa00 + off2) &= ~2;
-        off2 += 2;
-    } while (j < 0x64);
-    k    = 0;
-    off3 = 0;
-    do {
-        k++;
-        *(u16 *) (data_0203673c->tbl + 0x2c8 + 0x800 + off3) &= ~2;
-        off3 += 2;
-    } while (k < 0xf0);
-    OS_FreeToHeap(0, -1, *(u32 *) (data_ov117_020f1ec0 + 0x510));
+    for (i = 0, off = 0; i < 0x80; i++, off += 0x14) {
+        *(u32 *) ((u8 *) gGameData->save + off) &= ~2;
+    }
+    for (j = 0, off2 = 0; j < 0x64; j++, off2 += 2) {
+        *(u16 *) ((u8 *) gGameData->save + 0xa00 + off2) &= ~2;
+    }
+    for (k = 0, off3 = 0; k < 0xf0; k++, off3 += 2) {
+        *(u16 *) ((u8 *) gGameData->save + 0xac8 + off3) &= ~2;
+    }
+    OS_FreeToHeap(0, -1, *(u32 *) (sMemoCharacterListInfo + 0x510));
 }

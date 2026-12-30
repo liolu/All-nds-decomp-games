@@ -1,15 +1,15 @@
 /* compiler: 1.2/base -thumb */
 #include "m2c.h"
 
-extern s32 data_ov123_020e305c;
-extern s32 data_ov123_020e3038;
+extern s32 sLinkState;
+extern s32 sLinkWcmConfig;
 extern s32 WCM_SearchAsync(s32, s32, s32);
 extern s32 WCM_DisconnectAsync(void);
 extern s32 WCM_StartupAsync(s32, void *);
 extern void WifiSetupLink_HandleEvent(void);
 
 s32 WifiSetupLink_ReturnToIdle(void) {
-    switch (data_ov123_020e305c) {
+    switch (sLinkState) {
         case 5:
             if (WCM_SearchAsync(0, 0, 0) == 3) {
                 goto ok;
@@ -21,7 +21,7 @@ s32 WifiSetupLink_ReturnToIdle(void) {
             }
             return 0;
         case 1:
-            if (WCM_StartupAsync(data_ov123_020e3038, WifiSetupLink_HandleEvent) == 3) {
+            if (WCM_StartupAsync(sLinkWcmConfig, WifiSetupLink_HandleEvent) == 3) {
                 goto ok;
             }
             return 0;

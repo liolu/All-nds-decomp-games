@@ -1,12 +1,12 @@
 #include "m2c.h"
 
-s32 readNvram(M2C_UNK, M2C_UNK, u16 *);   /* extern */
-extern s32 data_ov123_020e2034;
+s32 readNvram(s32, s32, u16 *);
+extern s32 sWifiNvramAddr;
 
-s32 DWCi_BACKUPlInit(u16 *arg0) {
-    if (readNvram(0x20, 0x20, arg0) == 0) {
+s32 DWCi_BACKUPlInit(u16 *buffer) {
+    if (readNvram(0x20, 0x20, buffer) == 0) {
         return 0;
     }
-    data_ov123_020e2034 = (*arg0 * 8) - 0x400;
+    sWifiNvramAddr = (*buffer * 8) - 0x400;
     return 1;
 }

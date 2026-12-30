@@ -1,11 +1,6 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
-
-typedef struct {
-    u8 pad0[0x14];
-    s32 count;
-    u8 *base;
-} G;
+#include "ov123_state.h"
 
 typedef struct {
     s32 w0;
@@ -20,7 +15,6 @@ typedef struct {
     u32 color;
 } O;
 
-extern G *data_ov123_020e18dc;
 extern u8 data_ov123_020dd36c[];
 s32 DWC_GetFriendDataType(u8 *);
 O *DWCi_GetUserData(void);
@@ -51,25 +45,25 @@ void DWCi_GPGetInfoCallback_RecvBuddyRequest(s32 a, P *p) {
         return;
     }
     i = 0;
-    if (i < data_ov123_020e18dc->count) {
+    if (i < stpFriendCnt->friendListLen) {
         off  = 0;
         four = 4;
         five = 5;
         one  = 1;
         do {
-            if (DWC_GetFriendDataType(data_ov123_020e18dc->base + off) == 1) {
-                DWC_LoginIdToUserName(DWCi_GetUserData(), data_ov123_020e18dc->base + off, buf2);
+            if (DWC_GetFriendDataType(((u8 *) stpFriendCnt->friendList) + off) == 1) {
+                DWC_LoginIdToUserName(DWCi_GetUserData(), ((u8 *) stpFriendCnt->friendList) + off, buf2);
                 if (strcmp(buf2, p->s8e) == 0) {
                     gpAuthBuddyRequest(a, p->v4);
-                    DWC_SetGsProfileId(data_ov123_020e18dc->base + off, p->v4);
+                    DWC_SetGsProfileId(((u8 *) stpFriendCnt->friendList) + off, p->v4);
                     found = one;
                 }
-            } else if (DWC_GetFriendDataType(data_ov123_020e18dc->base + off) == 3 ||
-                       DWC_GetFriendDataType(data_ov123_020e18dc->base + off) == 2) {
+            } else if (DWC_GetFriendDataType(((u8 *) stpFriendCnt->friendList) + off) == 3 ||
+                       DWC_GetFriendDataType(((u8 *) stpFriendCnt->friendList) + off) == 2) {
                 c = DWCi_GetUserData()->color;
                 OS_SNPrintf(buf, five, data_ov123_020dd36c, (c >> 24) & 0xff, (c >> 16) & 0xff, (c >> 8) & 0xff, c & 0xff);
                 t = p->v4;
-                if (t == DWC_GetGsProfileId(DWCi_GetUserData(), data_ov123_020e18dc->base + off)) {
+                if (t == DWC_GetGsProfileId(DWCi_GetUserData(), ((u8 *) stpFriendCnt->friendList) + off)) {
                     if (memcmp(buf, p->s97, four) == 0) {
                         gpAuthBuddyRequest(a, t);
                         found = one;
@@ -78,7 +72,7 @@ void DWCi_GPGetInfoCallback_RecvBuddyRequest(s32 a, P *p) {
             }
             i++;
             off += 12;
-        } while (i < data_ov123_020e18dc->count);
+        } while (i < stpFriendCnt->friendListLen);
     }
     if (found != 0) {
         DWCi_GPSendBuddyRequest(p->v4);

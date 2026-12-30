@@ -12,4 +12,4 @@ Scenario17_SpawnEventGroup kind:function(arm,size=0x5c) addr:0x020d0a78
 Scenario17_RemoveUnitGroup kind:function(arm,size=0x98) addr:0x020d0ad4
 Scenario17_TalkUnit6Alert kind:function(arm,size=0xa8) addr:0x020d0b6c
 Scenario17_Main kind:function(arm,size=0x1444) addr:0x020d0c14
-data_ov022_020d2058 kind:data(any) addr:0x020d2058
+gScenario17MemberPosTable kind:data(any) addr:0x020d2058

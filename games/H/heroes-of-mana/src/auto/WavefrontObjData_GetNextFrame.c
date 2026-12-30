@@ -3,23 +3,23 @@
 typedef struct {
     u8 pad[8];
     volatile s32 count;
-    u8 *volatile arr;
-} S;
+    u8 *volatile frames;
+} FrameArray;
 
-void *WavefrontObjData_GetNextFrame(S *arg0, u8 *arg1) {
+void *WavefrontObjData_GetNextFrame(FrameArray *obj, u8 *frame) {
     s32 i;
-    u8 *p;
+    u8 *it;
 
     i = 0;
-    if (arg0->count > 1) {
-        p = arg0->arr;
+    if (obj->count > 1) {
+        it = obj->frames;
         do {
-            if (p == arg1) {
-                return arg0->arr + (i + 1) * 0x18;
+            if (it == frame) {
+                return obj->frames + (i + 1) * 0x18;
             }
             i++;
-            p += 0x18;
-        } while (i + 1 < arg0->count);
+            it += 0x18;
+        } while (i + 1 < obj->count);
     }
     return 0;
 }

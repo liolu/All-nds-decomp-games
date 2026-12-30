@@ -1,14 +1,14 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK gpiDestroy();                      /* extern */
+s32 gpiDestroy();
 
-void gpDestroy(s32 *arg0) {
-    if (arg0 == NULL) {
+void gpDestroy(s32 *connection) {
+    if (connection == NULL) {
         return;
     }
-    if (*arg0 == 0) {
+    if (*connection == 0) {
         return;
     }
-    gpiDestroy(arg0);
+    gpiDestroy(connection);
 }

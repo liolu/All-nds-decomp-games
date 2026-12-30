@@ -1,8 +1,9 @@
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-M2C_UNK MSL_OperatorDeleteArray(s32);                         /* extern */
+s32 MSL_OperatorDeleteArray(s32);
 
-void ArchiveRes_FreeBuffer(void *arg0) {
-    MSL_OperatorDeleteArray(M2C_FIELD(arg0, s32 *, 0xC));
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
+void ArchiveRes_FreeBuffer(ArchiveRes *self) {
+    MSL_OperatorDeleteArray(self->unk_C);
+    self->unk_C = 0;
 }

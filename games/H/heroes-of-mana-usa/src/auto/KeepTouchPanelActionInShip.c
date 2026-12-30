@@ -1,101 +1,95 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
+#include "ov109_state.h"
 
-M2C_UNK ChangeObjAnimeInShipAeng(u16, u32);         /* extern */
-M2C_UNK DeleteHelpInShip();                         /* extern */
-M2C_UNK DeleteSecchiIconGaiaKazuKazu();             /* extern */
-M2C_UNK DeleteShisetuUnitName();            /* extern */
-M2C_UNK DeleteUnitStatusInShip();                   /* extern */
-s32 GetShisetuBoardPos(u16, u16);                   /* extern */
-s32 GetShisetuNoWithGodBeast(s32);                  /* extern */
-s32 GetTouchPanelStatus(); /* extern */
-M2C_UNK LeaveTouchPanelActionInShip();              /* extern */
-M2C_UNK PutHelpInShip(M2C_UNK, s32);                /* extern */
-M2C_UNK PutOffButton();                             /* extern */
-M2C_UNK PutSecchiIconGaiaKazuKazu(s32, M2C_UNK);    /* extern */
-M2C_UNK PutShisetuUnitName(M2C_UNK, s32);           /* extern */
-M2C_UNK PutUnitStatusInShip(s32, M2C_UNK);          /* extern */
-M2C_UNK RedrawCoseByKazu(s32);                      /* extern */
-M2C_UNK ResetIconBright(s32);                       /* extern */
-M2C_UNK Ring_SoundEffect(M2C_UNK);                  /* extern */
-M2C_UNK TouchSoundByShisetu(s32);                   /* extern */
-M2C_UNK changeShisetuPosBoard(u16);                 /* extern */
-M2C_UNK changeUnitListSel(s32);                     /* extern */
-u16 getComIcon(s32, s16, s16);                      /* extern */
-extern void *data_ov000_02051548;
-extern void *data_ov000_0205154c;
-extern M2C_UNK data_ov003_020b6430;
-extern void *data_ov109_020ea320;
+s32 ChangeObjAnimeInShipAeng(u16, u32);
+s32 DeleteHelpInShip();
+s32 DeleteSecchiIconGaiaKazuKazu();
+s32 DeleteShisetuUnitName();
+s32 DeleteUnitStatusInShip();
+s32 GetShisetuBoardPos(u16, u16);
+s32 GetShisetuNoWithGodBeast(s32);
+s32 GetTouchPanelStatus();
+s32 LeaveTouchPanelActionInShip();
+s32 PutHelpInShip(s32, s32);
+s32 PutOffButton();
+s32 PutSecchiIconGaiaKazuKazu(s32, s32);
+s32 PutShisetuUnitName(s32, s32);
+s32 PutUnitStatusInShip(s32, s32);
+s32 RedrawCoseByKazu(s32);
+s32 ResetIconBright(s32);
+s32 Ring_SoundEffect(s32);
+s32 TouchSoundByShisetu(s32);
+s32 changeShisetuPosBoard(u16);
+s32 changeUnitListSel(s32);
+u16 getComIcon(s32, s16, s16);
+extern DisplayWork *gDisplay;
 
-s32 KeepTouchPanelActionInShip(s32 arg7) {
-    s32 var_r0;
-    u16 var_r4;
-    s32 var_r5;
-    s16 temp_r2;
-    s16 temp_r3;
-    s32 temp_ip;
-    s32 temp_r0_10;
-    s32 temp_r0_3;
-    s32 temp_r0_7;
-    s32 temp_r1_2;
-    s32 temp_r2_2;
-    s32 temp_r3_2;
-    s32 temp_r4;
-    s32 temp_r7;
-    s32 temp_r8_2;
-    u16 temp_r0_2;
-    u16 temp_r0_4;
-    u16 temp_r0_5;
-    u16 temp_r0_6;
-    s32 temp_r0_8;
-    u16 temp_r0_9;
-    u16 var_r6;
-    u32 temp_lsr;
-    u32 temp_lsr_2;
-    u32 temp_r0;
-    u32 temp_r8;
-    void *temp_r1;
-    var_r5 = 0;
-    var_r6 = getComIcon(M2C_FIELD(data_ov109_020ea320, s32 *, 0x3C), M2C_FIELD(data_ov000_0205154c, s16 *, 0x28),
-                        M2C_FIELD(data_ov000_0205154c, s16 *, 0x2A));
-    var_r4 = M2C_FIELD(data_ov109_020ea320, u16 *, 0xC);
-    M2C_FIELD(data_ov109_020ea320, u16 *, 0xC) = 0xFFFFU;
-    switch (var_r6) {
+s32 KeepTouchPanelActionInShip(s32 unused) {
+    s32 unused2;
+    u16 prevIcon;
+    s32 scrollHandled;
+    s16 unused3;
+    s16 unused4;
+    s32 unused5;
+    s32 facilityNo;
+    s32 facilityNo2;
+    s32 unused6;
+    s32 stateWord;
+    s32 unused7;
+    s32 stateWord2;
+    s32 unused8;
+    s32 unitId;
+    s32 listIndex;
+    u16 unused9;
+    u16 newIcon;
+    u16 repeatWait2;
+    u16 repeatWait22;
+    s32 touchedPos;
+    u16 boardPos;
+    u16 icon;
+    u32 unused10;
+    u32 unused11;
+    u32 unused12;
+    u32 unused13;
+    void *listEntry;
+    scrollHandled            = 0;
+    icon                     = getComIcon(gShipScreen->icons, gDisplay->touchX, gDisplay->touchY);
+    prevIcon                 = gShipScreen->pressedIcon;
+    gShipScreen->pressedIcon = 0xFFFFU;
+    switch (icon) {
         case 0xFF06:
-            if (((u32) (M2C_FIELD(data_ov109_020ea320, s32 *, 4) << 0x11) >> 0x1B) == 2) {
-                M2C_FIELD(data_ov109_020ea320, u16 *, 0xC) = var_r6;
-                M2C_FIELD(data_ov109_020ea320, s32 *, 4) =
-                    (s32) ((M2C_FIELD(data_ov109_020ea320, s32 *, 4) & ~0x78000) | 0x8000);
-                temp_r0_5 = M2C_FIELD(data_ov109_020ea320, u16 *, 0x10);
-                if (temp_r0_5 != 0) {
-                    M2C_FIELD(data_ov109_020ea320, u16 *, 0x10) = (u16) (temp_r0_5 - 1);
+            if (gShipScreen->pressedKind == 2) {
+                gShipScreen->pressedIcon = icon;
+                gShipScreen->pressedAnim = 1;
+                repeatWait2              = gShipScreen->repeatWait;
+                if (repeatWait2 != 0) {
+                    gShipScreen->repeatWait = (u16) (repeatWait2 - 1);
                 }
-                if (M2C_FIELD(data_ov109_020ea320, u16 *, 0x10) == 0) {
+                if (gShipScreen->repeatWait == 0) {
                     LeaveTouchPanelActionInShip();
-                    M2C_FIELD(data_ov109_020ea320, s32 *, 4) =
-                        (s32) ((M2C_FIELD(data_ov109_020ea320, s32 *, 4) & ~0x7C00) | 0x800);
-                    M2C_FIELD(data_ov109_020ea320, u16 *, 0x10) = 0xAU;
+                    gShipScreen->pressedKind = 2;
+                    gShipScreen->repeatWait  = 0xAU;
                 }
             }
-            var_r5 = 1;
+            scrollHandled = 1;
             break;
         case 0xFF07:
-            if (((u32) (M2C_FIELD(data_ov109_020ea320, s32 *, 4) << 0x11) >> 0x1B) == 3) {
-                M2C_FIELD(data_ov109_020ea320, u16 *, 0xC) = var_r6;
-                M2C_FIELD(data_ov109_020ea320, s32 *, 4) =
-                    (s32) ((M2C_FIELD(data_ov109_020ea320, s32 *, 4) & ~0x78000) | 0x8000);
-                temp_r0_6 = M2C_FIELD(data_ov109_020ea320, u16 *, 0x10);
-                if (temp_r0_6 != 0) {
-                    M2C_FIELD(data_ov109_020ea320, u16 *, 0x10) = (u16) (temp_r0_6 - 1);
+            if (gShipScreen->pressedKind == 3) {
+                gShipScreen->pressedIcon = icon;
+                gShipScreen->pressedAnim = 1;
+                repeatWait22             = gShipScreen->repeatWait;
+                if (repeatWait22 != 0) {
+                    gShipScreen->repeatWait = (u16) (repeatWait22 - 1);
                 }
-                if (M2C_FIELD(data_ov109_020ea320, u16 *, 0x10) == 0) {
+                if (gShipScreen->repeatWait == 0) {
                     LeaveTouchPanelActionInShip();
-                    M2C_FIELD(data_ov109_020ea320, s32 *, 4) =
-                        (s32) ((M2C_FIELD(data_ov109_020ea320, s32 *, 4) & ~0x7C00) | 0xC00);
-                    M2C_FIELD(data_ov109_020ea320, u16 *, 0x10) = 0xAU;
+                    gShipScreen->pressedKind = 3;
+                    gShipScreen->repeatWait  = 0xAU;
                 }
             }
-            var_r5 = 1;
+            scrollHandled = 1;
             break;
         case 0xFF0A:
         case 0xFF0B:
@@ -113,32 +107,31 @@ s32 KeepTouchPanelActionInShip(s32 arg7) {
         case 0xFF17:
         case 0xFF18:
         case 0xFF19:
-            if (((u32) (M2C_FIELD(data_ov109_020ea320, s32 *, 4) << 0x11) >> 0x1B) == 1) {
-                if (var_r4 != var_r6) {
-                    if (((u32) var_r4 >= 0xFF09U) && ((u32) var_r4 <= 0xFF1AU)) {
-                        ResetIconBright(var_r4);
+            if (gShipScreen->pressedKind == 1) {
+                if (prevIcon != icon) {
+                    if (((u32) prevIcon >= 0xFF09U) && ((u32) prevIcon <= 0xFF1AU)) {
+                        ResetIconBright(prevIcon);
                     }
-                    if (M2C_FIELD(M2C_FIELD(&data_ov003_020b6430, void **, 8), s16 *, 0x72) % 3 != 2) {
-                        M2C_FIELD(data_ov109_020ea320, u16 *, 0xC) = var_r6;
-                        M2C_FIELD(data_ov109_020ea320, s32 *, 4) =
-                            (s32) ((M2C_FIELD(data_ov109_020ea320, s32 *, 4) & ~0x78000) | 0x8000);
-                        PutShisetuUnitName(9, var_r6 + 0xFFFF00F6);
-                        PutHelpInShip(0xA, var_r6 + 0xFFFF00F6);
+                    if (gComIconHit.cur->param % 3 != 2) {
+                        gShipScreen->pressedIcon = icon;
+                        gShipScreen->pressedAnim = 1;
+                        PutShisetuUnitName(9, icon + 0xFFFF00F6);
+                        PutHelpInShip(0xA, icon + 0xFFFF00F6);
                         if ((GetTouchPanelStatus() & 1) == 1) {
-                            TouchSoundByShisetu(var_r6 + 0xFFFF00F6);
+                            TouchSoundByShisetu(icon + 0xFFFF00F6);
                         }
-                        PutSecchiIconGaiaKazuKazu(var_r6 + 0xFFFF00F6, 0);
+                        PutSecchiIconGaiaKazuKazu(icon + 0xFFFF00F6, 0);
                     } else {
                         DeleteShisetuUnitName();
                         DeleteHelpInShip();
                         DeleteSecchiIconGaiaKazuKazu();
                         PutOffButton();
-                        M2C_FIELD(data_ov109_020ea320, u16 *, 0xC) = 0xFFFFU;
-                        var_r6                                     = M2C_FIELD(data_ov109_020ea320, u16 *, 0xC);
+                        gShipScreen->pressedIcon = 0xFFFFU;
+                        icon                     = gShipScreen->pressedIcon;
                     }
-                    var_r4 = var_r6;
+                    prevIcon = icon;
                 } else {
-                    M2C_FIELD(data_ov109_020ea320, u16 *, 0xC) = var_r6;
+                    gShipScreen->pressedIcon = icon;
                 }
             }
             break;
@@ -151,25 +144,24 @@ s32 KeepTouchPanelActionInShip(s32 arg7) {
         case 0xFF2C:
         case 0xFF2D:
         case 0xFF2E:
-            if (((u32) (M2C_FIELD(data_ov109_020ea320, s32 *, 4) << 0x11) >> 0x1B) == 0xA) {
-                if (var_r4 != var_r6) {
-                    if ((M2C_FIELD(M2C_FIELD(&data_ov003_020b6430, void **, 8), s16 *, 0x72) - 0x50) % 3 != 2) {
+            if (gShipScreen->pressedKind == 0xA) {
+                if (prevIcon != icon) {
+                    if ((gComIconHit.cur->param - 0x50) % 3 != 2) {
                         if (GetTouchPanelStatus() == 1) {
                             Ring_SoundEffect(0x65);
                         }
-                        ResetIconBright(M2C_FIELD(data_ov109_020ea320, u8 *, 0x34) + 0xFF26);
-                        M2C_FIELD(data_ov109_020ea320, u8 *, 0x34) = (u8) (var_r6 + 0xFFFF00DA);
-                        M2C_FIELD(data_ov109_020ea320, u16 *, 0xC) = var_r6;
-                        M2C_FIELD(data_ov109_020ea320, s32 *, 4) =
-                            (s32) ((M2C_FIELD(data_ov109_020ea320, s32 *, 4) & ~0x78000) | 0x8000);
-                        RedrawCoseByKazu(var_r6 + 0xFFFF00DB);
+                        ResetIconBright(gShipScreen->selectedCount + 0xFF26);
+                        gShipScreen->selectedCount = (u8) (icon + 0xFFFF00DA);
+                        gShipScreen->pressedIcon   = icon;
+                        gShipScreen->pressedAnim   = 1;
+                        RedrawCoseByKazu(icon + 0xFFFF00DB);
                     } else {
-                        M2C_FIELD(data_ov109_020ea320, u16 *, 0xC) = var_r4;
-                        var_r6                                     = M2C_FIELD(data_ov109_020ea320, u16 *, 0xC);
+                        gShipScreen->pressedIcon = prevIcon;
+                        icon                     = gShipScreen->pressedIcon;
                     }
-                    var_r4 = var_r6;
+                    prevIcon = icon;
                 } else {
-                    M2C_FIELD(data_ov109_020ea320, u16 *, 0xC) = var_r6;
+                    gShipScreen->pressedIcon = icon;
                 }
             }
             break;
@@ -181,73 +173,69 @@ s32 KeepTouchPanelActionInShip(s32 arg7) {
         case 0xFF21:
         case 0xFF22:
         case 0xFF23:
-            temp_r3_2 = M2C_FIELD(data_ov109_020ea320, s32 *, 4);
-            if (((u32) (temp_r3_2 << 0x11) >> 0x1B) == 7) {
-                temp_r8_2 = var_r6 - 0xFF1B;
-                if (((u32) (temp_r3_2 << 5) >> 0x1C) != temp_r8_2) {
-                    temp_r1 = data_ov109_020ea320 + ((var_r6 - 0xFF1C) * 4);
-                    if (M2C_FIELD(temp_r1, s32 *, 0x3A8) == 0) {
-                        temp_r7 = M2C_FIELD(temp_r1, s32 *, 0x368);
+            stateWord2 = gShipScreen->bits_4;
+            if (GET_BITS(stateWord2, 10, 5) == 7) {
+                listIndex = icon - 0xFF1B;
+                if (GET_BITS(stateWord2, 23, 4) != listIndex) {
+                    listEntry = ((u8 *) gShipScreen) + ((icon - 0xFF1C) * 4);
+                    if (M2C_FIELD(listEntry, s32 *, 0x3A8) == 0) {
+                        unitId = M2C_FIELD(listEntry, s32 *, 0x368);
                         if (GetTouchPanelStatus() == 1) {
                             Ring_SoundEffect(0x65);
                         }
-                        changeUnitListSel(temp_r8_2);
+                        changeUnitListSel(listIndex);
                         DeleteShisetuUnitName();
-                        PutHelpInShip(0xB, temp_r7);
-                        if (((u32) (M2C_FIELD(data_ov109_020ea320, s32 *, 4) << 0x1B) >> 0x1B) == 0xB) {
-                            PutSecchiIconGaiaKazuKazu(temp_r7, 2);
-                            PutUnitStatusInShip(temp_r7, 1);
+                        PutHelpInShip(0xB, unitId);
+                        if (gShipScreen->state == 0xB) {
+                            PutSecchiIconGaiaKazuKazu(unitId, 2);
+                            PutUnitStatusInShip(unitId, 1);
                         } else {
-                            PutSecchiIconGaiaKazuKazu(temp_r7, 1);
-                            PutUnitStatusInShip(temp_r7, 0);
+                            PutSecchiIconGaiaKazuKazu(unitId, 1);
+                            PutUnitStatusInShip(unitId, 0);
                         }
-                        M2C_FIELD(data_ov109_020ea320, u16 *, 0xC) = var_r6;
-                        M2C_FIELD(data_ov109_020ea320, s32 *, 4) = (s32) (M2C_FIELD(data_ov109_020ea320, s32 *, 4) & ~0x78000);
+                        gShipScreen->pressedIcon = icon;
+                        gShipScreen->pressedAnim = 0;
                     } else {
                         DeleteHelpInShip();
                         DeleteSecchiIconGaiaKazuKazu();
                         changeUnitListSel(0);
                         DeleteUnitStatusInShip();
-                        M2C_FIELD(data_ov109_020ea320, u16 *, 0xC) = 0xFFFFU;
+                        gShipScreen->pressedIcon = 0xFFFFU;
                     }
                 }
             }
             break;
         case 0xFF6F:
         case 0xFF70:
-            if (((u32) (M2C_FIELD(data_ov109_020ea320, s32 *, 4) << 0x11) >> 0x1B) == 4) {
-                M2C_FIELD(data_ov109_020ea320, u16 *, 0xC) = var_r6;
-                M2C_FIELD(data_ov109_020ea320, s32 *, 4)   = (s32) (M2C_FIELD(data_ov109_020ea320, s32 *, 4) & ~0x78000);
-                return var_r5;
+            if (gShipScreen->pressedKind == 4) {
+                gShipScreen->pressedIcon = icon;
+                gShipScreen->pressedAnim = 0;
+                return scrollHandled;
             }
             break;
         case 0xFF01:
-            if (((u32) (M2C_FIELD(data_ov109_020ea320, s32 *, 4) << 0x11) >> 0x1B) == 5) {
-                M2C_FIELD(data_ov109_020ea320, u16 *, 0xC) = var_r6;
-                M2C_FIELD(data_ov109_020ea320, s32 *, 4) =
-                    (s32) ((M2C_FIELD(data_ov109_020ea320, s32 *, 4) & ~0x78000) | 0x8000);
+            if (gShipScreen->pressedKind == 5) {
+                gShipScreen->pressedIcon = icon;
+                gShipScreen->pressedAnim = 1;
             }
             break;
         case 0xFF6A:
-            if (((u32) (M2C_FIELD(data_ov109_020ea320, s32 *, 4) << 0x11) >> 0x1B) == 9) {
-                M2C_FIELD(data_ov109_020ea320, u16 *, 0xC) = var_r6;
-                M2C_FIELD(data_ov109_020ea320, s32 *, 4) =
-                    (s32) ((M2C_FIELD(data_ov109_020ea320, s32 *, 4) & ~0x78000) | 0x8000);
+            if (gShipScreen->pressedKind == 9) {
+                gShipScreen->pressedIcon = icon;
+                gShipScreen->pressedAnim = 1;
             }
             break;
         case 0xFF68:
-            if (((u32) (M2C_FIELD(data_ov109_020ea320, s32 *, 4) << 0x11) >> 0x1B) == 8) {
-                M2C_FIELD(data_ov109_020ea320, u16 *, 0xC) = var_r6;
-                M2C_FIELD(data_ov109_020ea320, s32 *, 4) =
-                    (s32) ((M2C_FIELD(data_ov109_020ea320, s32 *, 4) & ~0x78000) | 0x8000);
+            if (gShipScreen->pressedKind == 8) {
+                gShipScreen->pressedIcon = icon;
+                gShipScreen->pressedAnim = 1;
             }
             break;
         case 0xFF34:
         case 0xFF35:
-            if (((u32) (M2C_FIELD(data_ov109_020ea320, s32 *, 4) << 0x11) >> 0x1B) == 6) {
-                M2C_FIELD(data_ov109_020ea320, u16 *, 0xC) = var_r6;
-                M2C_FIELD(data_ov109_020ea320, s32 *, 4) =
-                    (s32) ((M2C_FIELD(data_ov109_020ea320, s32 *, 4) & ~0x78000) | 0x8000);
+            if (gShipScreen->pressedKind == 6) {
+                gShipScreen->pressedIcon = icon;
+                gShipScreen->pressedAnim = 1;
             }
             break;
         case 0xFF38:
@@ -258,39 +246,37 @@ s32 KeepTouchPanelActionInShip(s32 arg7) {
         case 0xFF3D:
         case 0xFF3E:
         case 0xFF3F:
-            if (((u32) (M2C_FIELD(data_ov000_02051548, s32 *, 0x20) << 0x12) >> 0x1F) != 0) {
-                temp_r0_8 = GetShisetuBoardPos((u16) M2C_FIELD(data_ov000_0205154c, s16 *, 0x28),
-                                               (u16) M2C_FIELD(data_ov000_0205154c, s16 *, 0x2A));
-                if (temp_r0_8 != 0) {
-                    var_r6 = temp_r0_8 + 0xFF37;
+            if (gBattle->tutorialMode != 0) {
+                touchedPos = GetShisetuBoardPos((u16) gDisplay->touchX, (u16) gDisplay->touchY);
+                if (touchedPos != 0) {
+                    icon = touchedPos + 0xFF37;
                     goto block_171;
                 }
             } else {
             block_171:
-                temp_r1_2 = M2C_FIELD(data_ov109_020ea320, s32 *, 4);
-                if (((u32) (temp_r1_2 << 0x1B) >> 0x1B) == 0) {
-                    temp_r0_9 = var_r6 + 0xFFFF00C9;
-                    if (((u32) (temp_r1_2 << 9) >> 0x1C) != temp_r0_9) {
+                stateWord = gShipScreen->bits_4;
+                if (GET_BITS(stateWord, 0, 5) == 0) {
+                    boardPos = icon + 0xFFFF00C9;
+                    if (GET_BITS(stateWord, 19, 4) != boardPos) {
                         DeleteHelpInShip();
-                        changeShisetuPosBoard(temp_r0_9);
-                        temp_r0_10 =
-                            GetShisetuNoWithGodBeast(((u32) (M2C_FIELD(data_ov109_020ea320, s32 *, 4) << 9) >> 0x1C) - 1);
-                        if (temp_r0_10 != -1) {
-                            PutHelpInShip(0xA, temp_r0_10);
+                        changeShisetuPosBoard(boardPos);
+                        facilityNo = GetShisetuNoWithGodBeast(gShipScreen->selectedPos - 1);
+                        if (facilityNo != -1) {
+                            PutHelpInShip(0xA, facilityNo);
                             if ((GetTouchPanelStatus() & 1) == 1) {
-                                TouchSoundByShisetu(temp_r0_10);
+                                TouchSoundByShisetu(facilityNo);
                             }
                         } else if ((GetTouchPanelStatus() & 1) == 1) {
                             Ring_SoundEffect(0x65);
                         }
                     }
-                    M2C_FIELD(data_ov109_020ea320, u16 *, 0xC) = 0xFF64U;
+                    gShipScreen->pressedIcon = 0xFF64U;
                 }
             }
             break;
         case 0xFF65:
-            M2C_FIELD(data_ov109_020ea320, u16 *, 0xC) = var_r6;
-            M2C_FIELD(data_ov109_020ea320, s32 *, 4) = (s32) ((M2C_FIELD(data_ov109_020ea320, s32 *, 4) & ~0x78000) | 0x8000);
+            gShipScreen->pressedIcon = icon;
+            gShipScreen->pressedAnim = 1;
             break;
         case 0xFF42:
         case 0xFF43:
@@ -355,51 +341,50 @@ s32 KeepTouchPanelActionInShip(s32 arg7) {
         case 0xFF6C:
         case 0xFF6D:
         case 0xFF6E:
-            if (((u32) (M2C_FIELD(data_ov109_020ea320, s32 *, 4) << 0x1B) >> 0x1B) == 0) {
-                var_r6 = GetShisetuBoardPos((u16) M2C_FIELD(data_ov000_0205154c, s16 *, 0x28),
-                                            (u16) M2C_FIELD(data_ov000_0205154c, s16 *, 0x2A));
-                if (((u32) (M2C_FIELD(data_ov109_020ea320, s32 *, 4) << 9) >> 0x1C) != var_r6) {
+            if (gShipScreen->state == 0) {
+                icon = GetShisetuBoardPos((u16) gDisplay->touchX, (u16) gDisplay->touchY);
+                if (gShipScreen->selectedPos != icon) {
                     DeleteHelpInShip();
-                    changeShisetuPosBoard(var_r6);
-                    temp_r0_3 = GetShisetuNoWithGodBeast(((u32) (M2C_FIELD(data_ov109_020ea320, s32 *, 4) << 9) >> 0x1C) - 1);
-                    if (temp_r0_3 != -1) {
-                        PutHelpInShip(0xA, temp_r0_3);
+                    changeShisetuPosBoard(icon);
+                    facilityNo2 = GetShisetuNoWithGodBeast(gShipScreen->selectedPos - 1);
+                    if (facilityNo2 != -1) {
+                        PutHelpInShip(0xA, facilityNo2);
                         if ((GetTouchPanelStatus() & 1) == 1) {
-                            TouchSoundByShisetu(temp_r0_3);
+                            TouchSoundByShisetu(facilityNo2);
                         }
                     } else if ((GetTouchPanelStatus() & 1) == 1) {
                         Ring_SoundEffect(0x65);
                     }
                 }
-                if (((u32) (M2C_FIELD(data_ov109_020ea320, s32 *, 4) << 9) >> 0x1C) != 0) {
-                    M2C_FIELD(data_ov109_020ea320, u16 *, 0xC) = 0xFF64U;
+                if (gShipScreen->selectedPos != 0) {
+                    gShipScreen->pressedIcon = 0xFF64U;
                 }
             }
             break;
     }
-    if (((u32) (M2C_FIELD(data_ov109_020ea320, s32 *, 4) << 0x11) >> 0x1B) == 1) {
-        M2C_FIELD(data_ov109_020ea320, u16 *, 0xC) = var_r4;
-        var_r4                                     = 0xFFFF;
+    if (gShipScreen->pressedKind == 1) {
+        gShipScreen->pressedIcon = prevIcon;
+        prevIcon                 = 0xFFFF;
     }
-    if (((u32) (M2C_FIELD(data_ov109_020ea320, s32 *, 4) << 0x11) >> 0x1B) == 0xA) {
-        M2C_FIELD(data_ov109_020ea320, u16 *, 0xC) = var_r4;
-        var_r4                                     = 0xFFFF;
+    if (gShipScreen->pressedKind == 0xA) {
+        gShipScreen->pressedIcon = prevIcon;
+        prevIcon                 = 0xFFFF;
     }
-    if (((u32) var_r4 >= 0xFF1CU) && ((u32) var_r4 <= 0xFF23U)) {
-        M2C_FIELD(data_ov109_020ea320, u16 *, 0xC) = var_r4;
+    if (((u32) prevIcon >= 0xFF1CU) && ((u32) prevIcon <= 0xFF23U)) {
+        gShipScreen->pressedIcon = prevIcon;
     }
-    if (((u32) (M2C_FIELD(data_ov109_020ea320, s32 *, 4) << 0x11) >> 0x1B) == 4) {
-        return var_r5;
+    if (gShipScreen->pressedKind == 4) {
+        return scrollHandled;
     } else {
-        if (M2C_FIELD(data_ov109_020ea320, u16 *, 0xC) != var_r4) {
-            if (var_r4 != 0xFFFF) {
-                ResetIconBright(var_r4);
+        if (gShipScreen->pressedIcon != prevIcon) {
+            if (prevIcon != 0xFFFF) {
+                ResetIconBright(prevIcon);
             }
-            temp_r0_4 = M2C_FIELD(data_ov109_020ea320, u16 *, 0xC);
-            if (temp_r0_4 != 0xFFFF) {
-                ChangeObjAnimeInShipAeng(temp_r0_4, (u32) (M2C_FIELD(data_ov109_020ea320, s32 *, 4) << 0xD) >> 0x1C);
+            newIcon = gShipScreen->pressedIcon;
+            if (newIcon != 0xFFFF) {
+                ChangeObjAnimeInShipAeng(newIcon, gShipScreen->pressedAnim);
             }
         }
     }
-    return var_r5;
+    return scrollHandled;
 }

@@ -1,8 +1,13 @@
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-void SceneCamera_SetFadeColor(void *arg0, void *arg1) {
-    M2C_FIELD(arg0, u8 *, 0xBC) = (u8) M2C_FIELD(arg1, u8 *, 0);
-    M2C_FIELD(arg0, u8 *, 0xBD) = (u8) M2C_FIELD(arg1, u8 *, 1);
-    M2C_FIELD(arg0, u8 *, 0xBE) = (u8) M2C_FIELD(arg1, u8 *, 2);
-    M2C_FIELD(arg0, u8 *, 0xBF) = (u8) M2C_FIELD(arg1, u8 *, 3);
+typedef struct {
+    u8 r, g, b, a;
+} Color4;
+
+void SceneCamera_SetFadeColor(SceneCamera *camera, Color4 *color) {
+    camera->unk_BC = color->r;
+    camera->unk_BD = color->g;
+    camera->unk_BE = color->b;
+    camera->unk_BF = color->a;
 }

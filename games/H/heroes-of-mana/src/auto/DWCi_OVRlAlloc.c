@@ -1,5 +1,4 @@
 /* compiler: 1.2/sp3 */
-/* near start: 6 diffs with profile "1.2/sp3" */
 typedef unsigned short u16;
 typedef struct N {
     struct N *prev;
@@ -10,7 +9,7 @@ typedef struct N {
 typedef struct Pl {
     char pad[0x1a0];
 } Pl;
-extern Pl *data_ov123_020e4754;
+extern Pl *sObjVram;
 extern N *WifiSetupPool_Pop(int);
 extern int OS_DisableIrqMask(int);
 extern void OS_EnableIrqMask(int);
@@ -24,13 +23,13 @@ N *DWCi_OVRlAlloc(int idx, int sz, int dir, int *out) {
     int irq;
     int len;
     off   = idx * 0x1a0;
-    n     = WifiSetupPool_Pop(*(int *) ((char *) data_ov123_020e4754 + off + 0x19c));
+    n     = WifiSetupPool_Pop(*(int *) ((char *) sObjVram + off + 0x19c));
     len   = (sz + 3 & ~3) >> 2;
     n->ha = len;
     irq   = OS_DisableIrqMask(1);
     if (dir != 0) {
-        p = (N *) ((char *) &data_ov123_020e4754[idx] + 0x180);
-        if (p != (N *) ((char *) &data_ov123_020e4754[idx] + 0x18c)) {
+        p = (N *) ((char *) &sObjVram[idx] + 0x180);
+        if (p != (N *) ((char *) &sObjVram[idx] + 0x18c)) {
             do {
                 N *nx = p->next;
                 int s = p->h8 + p->ha;
@@ -40,14 +39,14 @@ N *DWCi_OVRlAlloc(int idx, int sz, int dir, int *out) {
                     break;
                 }
                 p = nx;
-            } while (p != (N *) ((char *) data_ov123_020e4754 + off + 0x18c));
+            } while (p != (N *) ((char *) sObjVram + off + 0x18c));
         }
-        if (p == (N *) ((char *) data_ov123_020e4754 + off + 0x18c)) {
+        if (p == (N *) ((char *) sObjVram + off + 0x18c)) {
             OS_Terminate();
         }
     } else {
-        p = (N *) ((char *) &data_ov123_020e4754[idx] + 0x18c);
-        if (p != (N *) ((char *) &data_ov123_020e4754[idx] + 0x180)) {
+        p = (N *) ((char *) &sObjVram[idx] + 0x18c);
+        if (p != (N *) ((char *) &sObjVram[idx] + 0x180)) {
             do {
                 N *pv = p->prev;
                 int s = p->h8 - len;
@@ -57,9 +56,9 @@ N *DWCi_OVRlAlloc(int idx, int sz, int dir, int *out) {
                     break;
                 }
                 p = pv;
-            } while (p != (N *) ((char *) data_ov123_020e4754 + off + 0x180));
+            } while (p != (N *) ((char *) sObjVram + off + 0x180));
         }
-        if (p == (N *) ((char *) data_ov123_020e4754 + off + 0x180)) {
+        if (p == (N *) ((char *) sObjVram + off + 0x180)) {
             OS_Terminate();
         }
     }

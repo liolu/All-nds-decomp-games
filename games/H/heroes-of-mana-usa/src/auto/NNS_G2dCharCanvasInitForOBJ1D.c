@@ -21,7 +21,7 @@ void NNS_G2dCharCanvasInitForOBJ1D(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     Ov123Pair p;
     i   = (a2 >= 8) ? 3 : 0x1F - MATH_CountLeadingZerosInline(a2);
     j   = (a3 >= 8) ? 3 : 0x1F - MATH_CountLeadingZerosInline(a3);
-    e   = &data_ov123_020d4eac[j][i];
+    e   = &sObjShapeTable[j][i];
     p.x = e->x;
     p.y = e->y;
     InitCharCanvas(a0, a1, a2, a3, a4, &DrawGlyph1D, &ClearContinuous, &ClearArea1D, p);

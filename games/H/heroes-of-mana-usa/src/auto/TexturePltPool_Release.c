@@ -1,22 +1,21 @@
 #include "m2c.h"
-
-extern M2C_UNK data_ov004_020cf89c;
+#include "ov004_state.h"
 
 void TexturePltPool_Release(void) {
     void *obj;
-    s32 temp_r1;
+    s32 refCount2;
 
-    if ((s32) M2C_FIELD(&data_ov004_020cf89c, s32 *, 4) <= 0) {
+    if ((s32) gTexturePltPoolHolder.refCount <= 0) {
         return;
     }
-    temp_r1                                   = M2C_FIELD(&data_ov004_020cf89c, s32 *, 4) - 1;
-    M2C_FIELD(&data_ov004_020cf89c, s32 *, 4) = temp_r1;
-    if (temp_r1 != 0) {
+    refCount2                      = gTexturePltPoolHolder.refCount - 1;
+    gTexturePltPoolHolder.refCount = refCount2;
+    if (refCount2 != 0) {
         return;
     }
-    obj = M2C_FIELD(&data_ov004_020cf89c, void **, 0);
+    obj = (void *) gTexturePltPoolHolder.instance;
     if (obj != NULL) {
-        M2C_FIELD(M2C_FIELD(obj, void ***, 0), M2C_UNK(**)(void *), 4)(obj);
+        M2C_FIELD(M2C_FIELD(obj, void ***, 0), s32(**)(void *), 4)(obj);
     }
-    M2C_FIELD(&data_ov004_020cf89c, void ***, 0) = NULL;
+    gTexturePltPoolHolder.instance = NULL;
 }

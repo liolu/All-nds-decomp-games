@@ -1,20 +1,20 @@
 #include "m2c.h"
 
-void *SND_AllocCommand(M2C_UNK);
+void *SND_AllocCommand(s32);
 
-M2C_UNK SND_PushCommand();
+s32 SND_PushCommand();
 
-void PushCommand_impl(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    void *temp_r0;
+void PushCommand_impl(s32 id, s32 param0, s32 param1, s32 param2, s32 param3) {
+    void *command;
 
-    temp_r0 = SND_AllocCommand(1);
-    if (temp_r0 == NULL) {
+    command = SND_AllocCommand(1);
+    if (command == NULL) {
         return;
     }
-    M2C_FIELD(temp_r0, s32 *, 4)    = arg0;
-    M2C_FIELD(temp_r0, s32 *, 8)    = arg1;
-    M2C_FIELD(temp_r0, s32 *, 0xC)  = arg2;
-    M2C_FIELD(temp_r0, s32 *, 0x10) = arg3;
-    M2C_FIELD(temp_r0, s32 *, 0x14) = arg4;
+    M2C_FIELD(command, s32 *, 4)    = id;
+    M2C_FIELD(command, s32 *, 8)    = param0;
+    M2C_FIELD(command, s32 *, 0xC)  = param1;
+    M2C_FIELD(command, s32 *, 0x10) = param2;
+    M2C_FIELD(command, s32 *, 0x14) = param3;
     SND_PushCommand();
 }

@@ -1,5 +1,6 @@
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-void NullMotionPlayer_Update(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) + 1);
+void NullMotionPlayer_Update(NullMotionPlayer *self) {
+    self->frame += 1;
 }

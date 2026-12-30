@@ -1,20 +1,20 @@
 #include "m2c.h"
 
-M2C_UNK DC_InvalidateRange(s32, s32);
+s32 DC_InvalidateRange(s32, s32);
 
-M2C_UNK IC_InvalidateRange(s32, s32);
+s32 IC_InvalidateRange(s32, s32);
 
-M2C_UNK MI_CpuFill8(s32, M2C_UNK, s32);
+s32 MI_CpuFill8(s32, s32, s32);
 
-void FS_ClearOverlayImage(void *arg0) {
-    s32 temp_r4;
-    s32 temp_r5;
-    s32 temp_r6;
+void FS_ClearOverlayImage(void *info) {
+    s32 start;
+    s32 size;
+    s32 end;
 
-    temp_r4 = M2C_FIELD(arg0, s32 *, 4);
-    temp_r5 = M2C_FIELD(arg0, s32 *, 8);
-    temp_r6 = temp_r5 + M2C_FIELD(arg0, s32 *, 0xC);
-    IC_InvalidateRange(temp_r4, temp_r6);
-    DC_InvalidateRange(temp_r4, temp_r6);
-    MI_CpuFill8(temp_r4 + temp_r5, 0, temp_r6 - temp_r5);
+    start = M2C_FIELD(info, s32 *, 4);
+    size  = M2C_FIELD(info, s32 *, 8);
+    end   = size + M2C_FIELD(info, s32 *, 0xC);
+    IC_InvalidateRange(start, end);
+    DC_InvalidateRange(start, end);
+    MI_CpuFill8(start + size, 0, end - size);
 }

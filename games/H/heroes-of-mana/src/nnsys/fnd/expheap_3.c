@@ -1,21 +1,34 @@
 #include "m2c.h"
 
-void *InsertMBlock(void *arg0, void *arg1, void *arg2) {
-    void *var_r3;
+typedef struct MBlockHead {
+    u16 signature;
+    u16 attribute;
+    u32 blockSize;
+    struct MBlockHead *prev;
+    struct MBlockHead *next;
+} MBlockHead;
 
-    M2C_FIELD(arg1, void **, 8) = arg2;
-    if (arg2 != NULL) {
-        var_r3                        = M2C_FIELD(arg2, void **, 0xC);
-        M2C_FIELD(arg2, void **, 0xC) = arg1;
+typedef struct MBlockList {
+    MBlockHead *head;
+    MBlockHead *tail;
+} MBlockList;
+
+MBlockHead *InsertMBlock(MBlockList *list, MBlockHead *block, MBlockHead *prev) {
+    MBlockHead *next;
+
+    block->prev = prev;
+    if (prev != NULL) {
+        next       = prev->next;
+        prev->next = block;
     } else {
-        var_r3                      = M2C_FIELD(arg0, void **, 0);
-        M2C_FIELD(arg0, void **, 0) = arg1;
+        next       = list->head;
+        list->head = block;
     }
-    M2C_FIELD(arg1, void **, 0xC) = var_r3;
-    if (var_r3 != NULL) {
-        M2C_FIELD(var_r3, void **, 8) = arg1;
+    block->next = next;
+    if (next != NULL) {
+        next->prev = block;
     } else {
-        M2C_FIELD(arg0, void **, 4) = arg1;
+        list->tail = block;
     }
-    return arg1;
+    return block;
 }

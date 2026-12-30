@@ -1,23 +1,23 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK __msl_assertion_failed(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
-s32 ArrayNth(s32 *, s32);                /* extern */
+s32 __msl_assertion_failed(s32 *, s32 *, s32, s32);
+s32 ArrayNth(s32 *, s32);
 extern M2C_UNK data_ov123_020d9af4;
 extern M2C_UNK data_ov123_020d9af8;
 
-void ArrayMapBackwards(s32 *arg0, M2C_UNK (*arg1)(s32, M2C_UNK), M2C_UNK arg2) {
-    s32 var_r4;
+void ArrayMapBackwards(s32 *array, s32 (*callback)(s32, s32), s32 clientData) {
+    s32 i;
 
-    if (arg1 == NULL) {
+    if (callback == NULL) {
         __msl_assertion_failed(&data_ov123_020d9af4, &data_ov123_020d9af8, 0, 0x104);
     }
-    var_r4 = *arg0 - 1;
-    if (var_r4 < 0) {
+    i = *array - 1;
+    if (i < 0) {
         return;
     }
     do {
-        arg1(ArrayNth(arg0, var_r4), arg2);
-        var_r4 -= 1;
-    } while (var_r4 >= 0);
+        callback(ArrayNth(array, i), clientData);
+        i -= 1;
+    } while (i >= 0);
 }

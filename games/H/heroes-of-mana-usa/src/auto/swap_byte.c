@@ -1,9 +1,9 @@
 #include "m2c.h"
 
-void swap_byte(u8 *arg0, u8 *arg1) {
-    u8 temp_r3;
+void swap_byte(u8 *byte1, u8 *byte2) {
+    u8 tmp;
 
-    temp_r3 = *arg0;
-    *arg0   = *arg1;
-    *arg1   = temp_r3;
+    tmp    = *byte1;
+    *byte1 = *byte2;
+    *byte2 = tmp;
 }

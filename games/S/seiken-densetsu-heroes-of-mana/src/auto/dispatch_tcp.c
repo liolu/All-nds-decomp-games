@@ -25,7 +25,7 @@ s32 dispatch_tcp(s32 a, S *s, s32 n) {
     }
     t = s->b0 & 0xF0;
     k = s->b1 & 0x17;
-    n = n - t / 4;
+    n -= t / 4;
     switch (k) {
         case 2:
             r = s->b1 & 0x28;

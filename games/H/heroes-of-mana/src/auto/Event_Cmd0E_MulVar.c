@@ -1,16 +1,17 @@
 #include "m2c.h"
+#include "ov119_state.h"
 
-M2C_UNK Event_WriteVariable(s32, s32);              /* extern */
-s32 Event_ReadOperandU16(M2C_UNK);                   /* extern */
-s32 Event_ReadOperandValue(M2C_UNK);                   /* extern */
-extern void *data_ov119_020f2f68;
+s32 Event_WriteVariable(s32, s32);
+s32 Event_ReadOperandU16(s32);
+s32 Event_ReadOperandValue(s32);
+extern EventRunningObject *sEventRunState;
 
 void Event_Cmd0E_MulVar(void) {
-    s32 temp_r4;
-    s32 temp_r5;
+    s32 value;
+    s32 varId;
 
-    temp_r5 = Event_ReadOperandU16(1);
-    temp_r4 = Event_ReadOperandValue(1);
-    Event_WriteVariable(temp_r5, temp_r4 * Event_ReadOperandValue(3));
-    M2C_FIELD(data_ov119_020f2f68, u16 *, 0x4F8) = (u16) (M2C_FIELD(data_ov119_020f2f68, u16 *, 0x4F8) + 5);
+    varId = Event_ReadOperandU16(1);
+    value = Event_ReadOperandValue(1);
+    Event_WriteVariable(varId, value * Event_ReadOperandValue(3));
+    sEventRunState->pc_u16 = (u16) (sEventRunState->pc_u16 + 5);
 }

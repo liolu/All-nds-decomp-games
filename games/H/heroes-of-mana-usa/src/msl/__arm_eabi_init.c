@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK MSL_SemihostingExit();
+s32 MSL_SemihostingExit();
 
 void _ExitProcess(void) {
     MSL_SemihostingExit();

@@ -4,7 +4,7 @@ extern s32 WifiSetupButtonBar_GetSelected(void);
 extern void WifiSetupSound_Play(s32 k);
 extern void WifiSetupApp_SetStateFunc(void *f);
 extern void WifiSetupUsbConnectorIntro_Exit(void);
-extern u8 data_ov123_020e4694;
+extern u8 sUsbIntroNext;
 void WifiSetupUsbConnectorIntro_CheckButtons(void) {
     switch (WifiSetupButtonBar_GetSelected()) {
         case 0:
@@ -12,7 +12,7 @@ void WifiSetupUsbConnectorIntro_CheckButtons(void) {
             break;
         case 1:
             WifiSetupSound_Play(6);
-            data_ov123_020e4694 = 1;
+            sUsbIntroNext = 1;
             break;
         default:
             return;

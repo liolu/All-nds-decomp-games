@@ -1,11 +1,11 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-M2C_UNK WH_ChangeSysState(M2C_UNK);               /* extern */
-M2C_UNK WH_SetError();                      /* extern */
+s32 WH_ChangeSysState(s32);
+s32 WH_SetError();
 
-void WH_StateOutEndChild(s32 arg0) {
-    if (M2C_FIELD(arg0, u16 *, 2) != 0) {
+void WH_StateOutEndChild(s32 callback) {
+    if (M2C_FIELD(callback, u16 *, 2) != 0) {
         WH_SetError();
     } else {
         WH_ChangeSysState(1);

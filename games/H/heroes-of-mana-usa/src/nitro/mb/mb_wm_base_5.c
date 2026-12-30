@@ -2,48 +2,48 @@
 
 s32 OS_DisableInterrupts();
 
-M2C_UNK OS_RestoreInterrupts(s32);
+s32 OS_RestoreInterrupts(s32);
 
 s32 MBi_CallReset();
 
 s32 MBi_IsTaskAvailable();
 
-M2C_UNK MBi_EndTaskThread(M2C_UNK *);
+s32 MBi_EndTaskThread(s32 *);
 
-extern M2C_UNK WM_DMA_NO;
-extern M2C_UNK MBi_OnReset;
+extern s32 WM_DMA_NO;
+extern s32 MBi_OnReset;
 
-M2C_UNK OS_Terminate();
+s32 OS_Terminate();
 
-M2C_UNK MBi_CommEnd();
+s32 MBi_CommEnd();
 
 s32 MBi_CommEnd(void) {
-    s32 temp_r4;
-    s32 var_r5;
+    s32 irqState;
+    s32 result;
 
-    var_r5  = 1;
-    temp_r4 = OS_DisableInterrupts();
+    result   = 1;
+    irqState = OS_DisableInterrupts();
     if (M2C_FIELD(M2C_FIELD(&WM_DMA_NO, void **, 8), u16 *, 0x526) == 0) {
         M2C_FIELD(M2C_FIELD(&WM_DMA_NO, void **, 8), s32 *, 0x5E4) = 0;
         M2C_FIELD(M2C_FIELD(&WM_DMA_NO, void **, 8), u16 *, 0x526) = 1U;
         if (MBi_IsTaskAvailable() != 0) {
             MBi_EndTaskThread(&MBi_OnReset);
-            var_r5 = 0;
+            result = 0;
         } else {
-            var_r5 = MBi_CallReset();
+            result = MBi_CallReset();
         }
     }
-    OS_RestoreInterrupts(temp_r4);
-    return var_r5;
+    OS_RestoreInterrupts(irqState);
+    return result;
 }
 
 void MB_EndToIdle(void) {
-    s32 temp_r4;
+    s32 irqState;
 
-    temp_r4 = OS_DisableInterrupts();
+    irqState = OS_DisableInterrupts();
     if (M2C_FIELD(M2C_FIELD(&WM_DMA_NO, void **, 0xC), s32 *, 0x1320) == 0) {
         OS_Terminate();
     }
     MBi_CommEnd();
-    OS_RestoreInterrupts(temp_r4);
+    OS_RestoreInterrupts(irqState);
 }

@@ -1,6 +1,7 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "hwregs.h"
 #include "m2c.h"
-void SetPolygonAttributeForGame(u32 a, u32 b, u32 c) {
-    u32 t                       = (c == 0x1f) ? 2 : c;
-    *(volatile u32 *) 0x40004a4 = a | (b << 6) | 0x800 | (t << 24) | (c << 16);
+void SetPolygonAttributeForGame(u32 lights, u32 mode, u32 alpha) {
+    u32 polygonId                           = (alpha == 0x1f) ? 2 : alpha;
+    *(volatile u32 *) REG_POLYGON_ATTR_ADDR = lights | (mode << 6) | 0x800 | (polygonId << 24) | (alpha << 16);
 }

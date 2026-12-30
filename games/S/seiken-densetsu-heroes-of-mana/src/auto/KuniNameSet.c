@@ -1,20 +1,11 @@
 /* compiler: 2.0/sp1p5 -profile */
-typedef struct {
-    unsigned int pad : 17;
-    unsigned int v : 4;
-    unsigned int rest : 11;
-    unsigned char p2[0x2d0 - 4];
-} U;
-typedef struct {
-    unsigned char pad[0x28];
-    U *u;
-} G;
-extern G *data_02038538;
+#include "game_state.h"
+#include "m2c.h"
 extern void PutSituationGageIcon(int, int, int);
 void KuniNameSet(int idx, int v) {
     if (idx < 4) {
-        U *u     = data_02038538->u;
-        u[idx].v = v;
+        Nation *u     = gGameData->nations;
+        u[idx].nameNo = v;
         PutSituationGageIcon(1, 0x80, 0xb0);
     }
 }

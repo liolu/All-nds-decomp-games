@@ -125,9 +125,9 @@ GetOneLineDot kind:function(arm,size=0x338) addr:0x0204fea8
 GetOneMojiHaba kind:function(arm,size=0xb0) addr:0x020501e0
 PutSelectIconInMes kind:function(arm,size=0xb0) addr:0x02050290
 ChgNumIPLtoUseFont kind:function(arm,size=0x120) addr:0x02050340
-data_ov000_02050480 kind:data(any) addr:0x02050480
+gGodBeastAttackTable kind:data(any) addr:0x02050480
 data_ov000_02050488 kind:data(any) addr:0x02050488
-data_ov000_020504ac kind:data(any) addr:0x020504ac
+gMapBgmTable kind:data(any) addr:0x020504ac
 data_ov000_020504d8 kind:label(arm) addr:0x020504d8
 data_ov000_020504f0 kind:label(arm) addr:0x020504f0
 data_ov000_02050500 kind:label(arm) addr:0x02050500
@@ -155,7 +155,7 @@ data_ov000_020506c0 kind:label(arm) addr:0x020506c0
 data_ov000_020506d8 kind:label(arm) addr:0x020506d8
 data_ov000_020506ec kind:label(arm) addr:0x020506ec
 data_ov000_02050704 kind:label(arm) addr:0x02050704
-data_ov000_02050718 kind:data(any) addr:0x02050718
+gBgmVolumeTable kind:data(any) addr:0x02050718
 data_ov000_02050720 kind:data(any) addr:0x02050720
 data_ov000_02050728 kind:label(arm) addr:0x02050728
 data_ov000_02050738 kind:label(arm) addr:0x02050738
@@ -200,8 +200,8 @@ data_ov000_02050a00 kind:label(arm) addr:0x02050a00
 data_ov000_02050a14 kind:label(arm) addr:0x02050a14
 data_ov000_02050a2c kind:label(arm) addr:0x02050a2c
 data_ov000_02050a48 kind:label(arm) addr:0x02050a48
-data_ov000_02050a60 kind:data(any) addr:0x02050a60
-data_ov000_02050ae0 kind:data(any) addr:0x02050ae0
+gFaceNoTable kind:data(any) addr:0x02050a60
+gFontCharTable kind:data(any) addr:0x02050ae0
 data_ov000_020510a0 kind:label(arm) addr:0x020510a0
 data_ov000_020510b8 kind:label(arm) addr:0x020510b8
 data_ov000_020510d0 kind:label(arm) addr:0x020510d0
@@ -260,8 +260,8 @@ data_ov000_020514f4 kind:label(arm) addr:0x020514f4
 data_ov000_02051504 kind:label(arm) addr:0x02051504
 data_ov000_02051518 kind:label(arm) addr:0x02051518
 data_ov000_0205152c kind:data(any) addr:0x0205152c
-data_ov000_02051540 kind:bss addr:0x02051540
-data_ov000_02051544 kind:bss addr:0x02051544
-data_ov000_02051548 kind:bss addr:0x02051548
-data_ov000_0205154c kind:bss addr:0x0205154c
-data_ov000_02051550 kind:bss addr:0x02051550
+gWirelessActive kind:bss addr:0x02051540
+gLowLevelWork kind:bss addr:0x02051544
+gBattle kind:bss addr:0x02051548
+gDisplay kind:bss addr:0x0205154c
+gMessage kind:bss addr:0x02051550

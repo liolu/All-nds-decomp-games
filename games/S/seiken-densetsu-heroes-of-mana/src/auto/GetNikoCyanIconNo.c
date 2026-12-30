@@ -9,7 +9,7 @@ Ov003Unit *GetNikoCyanIconNo(s32 idx, s32 *out) {
     u32 type;
 
     obj = NULL;
-    pct = data_02038538->units[idx].hp * 100 / data_02038538->units[idx].maxHp;
+    pct = gGameData->units[idx].hp * 100 / gGameData->units[idx].maxHp;
     if (pct >= 81) {
         n = 0;
     } else if (pct >= 51) {
@@ -19,12 +19,12 @@ Ov003Unit *GetNikoCyanIconNo(s32 idx, s32 *out) {
     } else {
         n = 3;
     }
-    if (data_02038538->units[idx].obj != -1) {
-        obj = &data_ov003_020acb90[data_02038538->units[idx].obj];
-        if (data_ov003_020a3a8c[obj->iconIdx] != 0) {
+    if (gGameData->units[idx].obj != -1) {
+        obj = &gUnits[gGameData->units[idx].obj];
+        if (sNikoCyanIconTable[obj->iconIdx] != 0) {
             n += 8;
         } else {
-            type = data_02038538->kinds[data_02038538->units[idx].kind].type;
+            type = gGameData->kinds[gGameData->units[idx].kind].type;
             if (type == 5) {
                 n += 4;
             } else if (type == 7) {

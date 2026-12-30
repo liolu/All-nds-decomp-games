@@ -1,22 +1,23 @@
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-extern M2C_UNK data_ov004_020c9458;
+extern M2C_UNK gTextureMemoryVtable;
 
-void TextureMemory_Construct(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &data_ov004_020c9458;
-    M2C_FIELD(arg0, s32 *, 0xC)    = 0;
-    M2C_FIELD(arg0, s32 *, 0x10)   = 0;
-    M2C_FIELD(arg0, s32 *, 0x14)   = 0;
-    M2C_FIELD(arg0, s32 *, 0x18)   = 0;
-    M2C_FIELD(arg0, s32 *, 0x1C)   = 0;
-    M2C_FIELD(arg0, s32 *, 0x20)   = 0;
-    M2C_FIELD(arg0, s32 *, 0x28)   = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C)   = 0;
-    M2C_FIELD(arg0, s32 *, 0x30)   = 0;
-    M2C_FIELD(arg0, s32 *, 0x34)   = 0;
-    M2C_FIELD(arg0, s32 *, 0x38)   = 0;
-    M2C_FIELD(arg0, s32 *, 0x3C)   = 0;
-    M2C_FIELD(arg0, s32 *, 8)      = 0;
-    M2C_FIELD(arg0, s32 *, 0x24)   = 0;
-    M2C_FIELD(arg0, s8 *, 4)       = 1;
+void TextureMemory_Construct(TextureMemory *self) {
+    self->unk_0    = &gTextureMemoryVtable;
+    self->unk_C    = 0;
+    self->unk_10   = 0;
+    self->unk_14   = 0;
+    self->unk_18   = 0;
+    self->unk_1C   = 0;
+    self->unk_20   = 0;
+    self->unk_28   = 0;
+    self->unk_2C   = 0;
+    self->unk_30   = 0;
+    self->unk_34   = 0;
+    self->unk_38   = 0;
+    self->unk_3C   = 0;
+    self->unk_8    = 0;
+    self->unk_24   = 0;
+    self->deferred = 1;
 }

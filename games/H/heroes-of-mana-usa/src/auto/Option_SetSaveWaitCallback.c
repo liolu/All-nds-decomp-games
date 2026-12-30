@@ -1,7 +1,6 @@
 #include "m2c.h"
+#include "ov115_state.h"
 
-extern M2C_UNK data_ov115_020e9a20;
-
-void Option_SetSaveWaitCallback(s32 arg0) {
-    M2C_FIELD(&data_ov115_020e9a20, s32 *, 4) = arg0;
+void Option_SetSaveWaitCallback(s32 callback) {
+    sOptionBackup.waitCallback = callback;
 }

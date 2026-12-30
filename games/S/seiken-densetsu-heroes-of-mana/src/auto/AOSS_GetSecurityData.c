@@ -1,12 +1,9 @@
 /* compiler: 1.2/base -thumb */
 #include "m2c.h"
+#include "ov123_state.h"
 
-extern u8 data_ov123_020d8d38[];
-typedef struct {
-    s32 pad[3];
-    s32 flags;
-} Ov123St;
-extern Ov123St data_ov123_020dd58c;
+extern u8 sAossSecurityTypeTable[];
+extern AossContext sAossContext;
 
 s32 AOSS_Ntohs(u16);
 s32 AOSS_GetWEPData(u8 *, s32);
@@ -30,7 +27,7 @@ s32 AOSS_GetSecurityData(s32 a0, u8 *a1, s32 a2, s32 a3, s32 a4) {
     if (cnt <= 0) {
         return -2;
     }
-    tbl = data_ov123_020d8d38 + a0;
+    tbl = sAossSecurityTypeTable + a0;
     for (;;) {
         cur = p;
         if (*p == *tbl) {
@@ -79,6 +76,6 @@ s32 AOSS_GetSecurityData(s32 a0, u8 *a1, s32 a2, s32 a3, s32 a4) {
         p += n;
         cnt -= n;
     } while (cnt > 0);
-    data_ov123_020dd58c.flags |= bits;
+    sAossContext.flags |= bits;
     return 0;
 }

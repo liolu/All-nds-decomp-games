@@ -1,40 +1,35 @@
 /* compiler: 2.0/sp1p5 */
+#include "game_state.h"
 #include "m2c.h"
 
 typedef struct {
-    u32 act : 1;
-    u32 p0 : 31;
+    u32 used : 1;
+    u32 unk_0_1 : 31;
     u8 pad[0xc];
-    u32 p1 : 22;
-    u32 id : 8;
-    u32 p2 : 2;
-} E;
+    u32 unk_10_0 : 22;
+    u32 mapId : 8;
+    u32 unk_10_30 : 2;
+} SavedRecordView;
 
-typedef struct {
-    u8 pad[0x2c];
-    u8 *tbl;
-} G;
+s32 Wifi_ComputeCategoryRank(s32, u32, SavedRecordView *);
 
-extern G *data_0203673c;
-s32 Wifi_ComputeCategoryRank(s32, u32, E *);
+s32 Wifi_GetRecordGradeTotal(s32 mapIndex) {
+    s32 total;
+    SavedRecordView *record;
+    u32 mapId;
 
-s32 Wifi_GetRecordGradeTotal(s32 a) {
-    s32 r;
-    E *e;
-    u32 id;
-
-    r  = 0;
-    e  = (E *) (data_0203673c->tbl + (a + 0x32) * 0x14);
-    id = e->id;
-    if (id >= 0x32 && id <= 0x5c && e->act != 0) {
-        r += Wifi_ComputeCategoryRank(0, id, e);
-        r += Wifi_ComputeCategoryRank(1, e->id, e);
-        r += Wifi_ComputeCategoryRank(2, e->id, e);
-        r += Wifi_ComputeCategoryRank(3, e->id, e);
-        r += Wifi_ComputeCategoryRank(4, e->id, e);
-        r += Wifi_ComputeCategoryRank(5, e->id, e);
-        r += Wifi_ComputeCategoryRank(6, e->id, e);
-        r += Wifi_ComputeCategoryRank(7, e->id, e);
+    total  = 0;
+    record = (SavedRecordView *) (((u8 *) gGameData->save) + (mapIndex + 0x32) * 0x14);
+    mapId  = record->mapId;
+    if (mapId >= 0x32 && mapId <= 0x5c && record->used != 0) {
+        total += Wifi_ComputeCategoryRank(0, mapId, record);
+        total += Wifi_ComputeCategoryRank(1, record->mapId, record);
+        total += Wifi_ComputeCategoryRank(2, record->mapId, record);
+        total += Wifi_ComputeCategoryRank(3, record->mapId, record);
+        total += Wifi_ComputeCategoryRank(4, record->mapId, record);
+        total += Wifi_ComputeCategoryRank(5, record->mapId, record);
+        total += Wifi_ComputeCategoryRank(6, record->mapId, record);
+        total += Wifi_ComputeCategoryRank(7, record->mapId, record);
     }
-    return r;
+    return total;
 }

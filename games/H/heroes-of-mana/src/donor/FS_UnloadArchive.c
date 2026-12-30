@@ -279,7 +279,6 @@ typedef struct FSFile {
         FSCloseFileInfo closefile;
     } arg;
 } FSFile;
-extern FSResult (*const fsi_default_command[])(FSFile *);
 extern void FSi_ReleaseCommand(FSFile *file, FSResult signal);
 BOOL FS_UnloadArchive(FSArchive *p_arc) {
     OSIntrMode bak_psr = OS_DisableInterrupts();
@@ -295,7 +294,7 @@ BOOL FS_UnloadArchive(FSArchive *p_arc) {
                 q = p->link.next;
                 FSi_ReleaseCommand(p, FS_RESULT_CANCELED);
             }
-            p_arc->list.next = ((void *) 0);
+            p_arc->list.next = (void *) 0;
             if (bak_state) {
                 (void) FS_ResumeArchive(p_arc);
             }

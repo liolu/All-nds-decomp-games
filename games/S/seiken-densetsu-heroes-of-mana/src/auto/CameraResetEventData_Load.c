@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK SceneEventData_LoadTrigger();                      /* extern */
+s32 SceneEventData_LoadTrigger();
 
 void CameraResetEventData_Load(void) {
     SceneEventData_LoadTrigger();

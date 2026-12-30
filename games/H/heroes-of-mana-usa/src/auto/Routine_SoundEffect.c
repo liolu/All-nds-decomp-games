@@ -1,8 +1,8 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-M2C_UNK Ring_SoundEffect(s32);                   /* extern */
+s32 Ring_SoundEffect(s32);
 
-void Routine_SoundEffect(s32 arg0) {
-    Ring_SoundEffect(arg0);
+void Routine_SoundEffect(s32 seNo) {
+    Ring_SoundEffect(seNo);
 }

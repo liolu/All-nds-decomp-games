@@ -6,5 +6,5 @@ Scenario19_GetLevelParam9C kind:function(arm,size=0x4c) addr:0x020d077c
 Scenario19_SetLevelFields6CTo78 kind:function(arm,size=0x90) addr:0x020d07c8
 Scenario19_ResumeTimerIfFlag40 kind:function(arm,size=0x24) addr:0x020d0858
 Scenario19_Main kind:function(arm,size=0x11e0) addr:0x020d087c
-data_ov024_020d1a5c kind:data(any) addr:0x020d1a5c
-data_ov024_020d1a78 kind:data(any) addr:0x020d1a78
+gScenario19PartyXTable kind:data(any) addr:0x020d1a5c
+gScenario19PartyZTable kind:data(any) addr:0x020d1a78

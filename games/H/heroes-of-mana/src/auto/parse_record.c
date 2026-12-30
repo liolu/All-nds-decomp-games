@@ -17,8 +17,8 @@ extern s32 tcp_read_raw_nbytes(void *, u32, O *);
 extern void client_hello_v2(S *, void *);
 extern void update_digest(S *, void *, u32);
 extern void parse_record_in_buf(S *, void *);
-extern void *(*data_ov123_020df1e4)(u32);
-extern void (*data_ov123_020df210)(void *);
+extern void *(*sCpsAlloc)(u32);
+extern void (*sCpsFree)(void *);
 
 u8 parse_record(O *o) {
     S *s;
@@ -38,7 +38,7 @@ u8 parse_record(O *o) {
         if (s->a != 0 && s->st == 0) {
             n = p[1];
             CPSi_SocConsumeRaw(2, o);
-            buf = data_ov123_020df1e4(n);
+            buf = sCpsAlloc(n);
             if (buf == 0) {
                 s->st = 9;
                 return 9;
@@ -49,7 +49,7 @@ u8 parse_record(O *o) {
                 s->st = 9;
             }
             update_digest(s, buf, n);
-            data_ov123_020df210(buf);
+            sCpsFree(buf);
         } else {
             s->st = 9;
         }
@@ -59,13 +59,13 @@ u8 parse_record(O *o) {
             s->st = 9;
             return 9;
         }
-        buf = data_ov123_020df1e4(n);
+        buf = sCpsAlloc(n);
         if (buf == 0) {
             s->st = 9;
             return 9;
         }
         if (tcp_read_raw_nbytes(buf, n, o) != 0) {
-            data_ov123_020df210(buf);
+            sCpsFree(buf);
             s->st = 9;
             return 9;
         }

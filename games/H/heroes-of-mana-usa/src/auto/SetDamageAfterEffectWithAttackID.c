@@ -1,90 +1,56 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-typedef struct Eff {
-    s32 u;
-    s16 v;
-    s16 idx;
-    s32 pad;
-} Eff;
+typedef struct AttackHit {
+    s32 attackerNo;
+    s16 targetNo;
+    s16 attackNo;
+    s32 unk_8;
+} AttackHit;
 
-typedef struct Atk {
-    u32 w0;
-    u32 w4;
-    u32 p8 : 19;
-    u32 kind : 3;
-    u32 r8 : 10;
-    u32 type : 6;
-    u32 rc : 26;
-    u32 w10;
-} Atk;
+void SetDamagePutWithID(AttackHit *, s32);
 
-typedef struct G {
-    u8 pad[8];
-    Atk *atk;
-} G;
-
-typedef struct H {
-    u8 pad[0x10];
-    u32 p : 28;
-    u32 b28 : 1;
-    u32 b29 : 1;
-    u32 r : 2;
-} H;
-
-typedef struct Unit {
-    u32 alive : 1;
-    u32 r0 : 31;
-    u8 pad4[0x3A - 4];
-    u8 f3a;
-    u8 pad3b[0x110 - 0x3B];
-} Unit;
-
-void SetDamagePutWithID(Eff *, s32);
-extern G *data_0203673c;
-extern H *data_ov000_02051548;
-extern Unit data_ov003_020b0cf0[];
-
-void SetDamageAfterEffectWithAttackID(s32 idx, s32 unit, s32 n, u8 *arr, s32 argC, s32 argD) {
-    Eff e;
-    s32 flag;
+void SetDamageAfterEffectWithAttackID(s32 attackNo, s32 unitNo, s32 targetCount, u8 *targets, s32 skipSelf, s32 serial) {
+    AttackHit hit;
+    s32 selfHit;
     s32 i;
     s32 k;
-    s32 uo;
-    s32 ao;
+    s32 unitOffset;
+    s32 attackOffset;
 
-    flag = 0;
-    if (data_ov000_02051548->b29 && data_ov000_02051548->b28) {
+    selfHit = 0;
+    if (gBattle->isMultiplayer && gBattle->isChild) {
         return;
     }
-    if (data_ov003_020b0cf0[unit].alive == 0) {
+    if (gUnits[unitNo].active == 0) {
         return;
     }
-    uo    = unit * 0x110;
-    ao    = idx * 0x14;
-    e.u   = unit;
-    e.idx = idx;
-    if (((Atk *) ((u8 *) data_0203673c->atk + ao))->kind == 1 && n != 0) {
-        for (i = 0; i < n; i++) {
-            if (((Unit *) ((u8 *) data_ov003_020b0cf0 + uo))->f3a == arr[i]) {
-                arr[0] = (&data_ov003_020b0cf0[0].f3a)[uo];
+    unitOffset     = unitNo * 0x110;
+    attackOffset   = attackNo * 0x14;
+    hit.attackerNo = unitNo;
+    hit.attackNo   = attackNo;
+    if (((AttackParam *) ((u8 *) gGameData->attackParams + attackOffset))->attackKind == 1 && targetCount != 0) {
+        for (i = 0; i < targetCount; i++) {
+            if (((Unit *) ((u8 *) gUnits + unitOffset))->targetNo == targets[i]) {
+                targets[0] = (&gUnits[0].targetNo)[unitOffset];
                 break;
             }
         }
-        n = 1;
+        targetCount = 1;
     }
-    if (((Atk *) ((u8 *) data_0203673c->atk + ao))->type == 0xA) {
-        e.v = unit;
-        SetDamagePutWithID(&e, argD);
-        flag = 1;
+    if (((AttackParam *) ((u8 *) gGameData->attackParams + attackOffset))->effectType == 0xA) {
+        hit.targetNo = unitNo;
+        SetDamagePutWithID(&hit, serial);
+        selfHit = 1;
     }
-    if (argC == 1) {
-        flag = 0;
+    if (skipSelf == 1) {
+        selfHit = 0;
     }
-    if (flag == 0) {
-        for (k = 0; k < n; k++) {
-            e.v = arr[k];
-            SetDamagePutWithID(&e, argD);
+    if (selfHit == 0) {
+        for (k = 0; k < targetCount; k++) {
+            hit.targetNo = targets[k];
+            SetDamagePutWithID(&hit, serial);
         }
     }
 }

@@ -1,24 +1,20 @@
 /* compiler: 1.2/sp3 -O2,p */
 #include "m2c.h"
+#include "ov123_state.h"
 
 void WifiSetupKeyboard_SetKeyHighlight(int, int);
 void WifiSetupKeyboard_SetRowY(int, int, int);
-extern u8 data_ov123_020d32f8;
-typedef struct {
-    u8 p[0x11d];
-    s8 v;
-} G;
-extern G *data_ov123_020dfa7c;
+extern u8 sKeyboardKeyPosTable;
 
 void WifiSetupKeyboard_SetPage(s8 a) {
     int i, x, y, j;
-    x                      = 0;
-    y                      = 0;
-    i                      = 0;
-    j                      = 0;
-    data_ov123_020dfa7c->v = a;
+    x                  = 0;
+    y                  = 0;
+    i                  = 0;
+    j                  = 0;
+    sKeyboard->page_s8 = a;
     do {
-        WifiSetupKeyboard_SetRowY(a, i, *((u16 *) ((u32 *) &data_ov123_020d32f8 + j) + 1));
+        WifiSetupKeyboard_SetRowY(a, i, *((u16 *) ((u32 *) &sKeyboardKeyPosTable + j) + 1));
         i += 1;
         j += 12;
     } while (i < 4);

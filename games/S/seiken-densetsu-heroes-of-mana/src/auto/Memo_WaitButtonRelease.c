@@ -16,7 +16,7 @@ typedef struct {
         u32 rest : 7;
     } wab0;
 } G;
-extern G data_ov117_020ed4c0;
+extern G sMemoWork;
 void Memo_UpdateFrame(void);
 void TP_RequestSamplingAsync(void);
 int TP_WaitCalibratedResult(TP *);
@@ -35,7 +35,7 @@ int Memo_WaitButtonRelease(int a) {
             continue;
         }
         {
-            int r = Memo_HitTestButtons(t.x, t.y, 0, 101, data_ov117_020ed4c0.wab0.a, data_ov117_020ed4c0.wab0.b);
+            int r = Memo_HitTestButtons(t.x, t.y, 0, 101, sMemoWork.wab0.a, sMemoWork.wab0.b);
             if (r != a) {
                 return 0;
             }

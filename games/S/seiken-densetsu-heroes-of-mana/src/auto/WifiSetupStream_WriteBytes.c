@@ -9,33 +9,33 @@ typedef struct {
 u8 *MSL_OperatorNewArray(s32);
 void MSL_OperatorDeleteArray(u8 *);
 
-void WifiSetupStream_WriteBytes(Buf **arg0, u8 *src, s32 n) {
+void WifiSetupStream_WriteBytes(Buf **writer, u8 *src, s32 count) {
     s32 i;
-    Buf *b;
-    u8 *nd;
-    s32 ncap;
+    Buf *buffer;
+    u8 *newData;
+    s32 newCapacity;
     s32 len;
-    u8 *sp;
-    u8 *dp;
+    u8 *srcByte;
+    u8 *dstByte;
     s32 k;
-    for (i = 0; i < n; i++) {
-        b = *arg0;
-        if (b->cap < b->len + 1) {
-            ncap = b->cap + (b->cap >> 1);
-            if (ncap <= b->len + 1) {
-                ncap = b->len + 1;
+    for (i = 0; i < count; i++) {
+        buffer = *writer;
+        if (buffer->cap < buffer->len + 1) {
+            newCapacity = buffer->cap + (buffer->cap >> 1);
+            if (newCapacity <= buffer->len + 1) {
+                newCapacity = buffer->len + 1;
             }
-            nd  = MSL_OperatorNewArray(ncap);
-            len = b->len;
-            dp  = nd;
-            sp  = b->data;
+            newData = MSL_OperatorNewArray(newCapacity);
+            len     = buffer->len;
+            dstByte = newData;
+            srcByte = buffer->data;
             for (k = 0; k < len; k++) {
-                *dp++ = *sp++;
+                *dstByte++ = *srcByte++;
             }
-            MSL_OperatorDeleteArray(b->data);
-            b->cap  = ncap;
-            b->data = nd;
+            MSL_OperatorDeleteArray(buffer->data);
+            buffer->cap  = newCapacity;
+            buffer->data = newData;
         }
-        b->data[b->len++] = src[i];
+        buffer->data[buffer->len++] = src[i];
     }
 }

@@ -1,5 +1,7 @@
 /* compiler: 2.0/sp1p5 */
+#include "hwregs.h"
 #include "m2c.h"
+#include "ov117_state.h"
 
 typedef struct FileInfo {
     u8 pad[0x24];
@@ -7,19 +9,6 @@ typedef struct FileInfo {
     u32 end;
     u8 pad2[0x1c];
 } FileInfo;
-
-typedef struct Gfx {
-    u8 pad0[0x10];
-    void *p10;
-    u8 pad14[0xa80];
-    void *a94;
-    void *a98;
-    void *a9c;
-    void *aa0;
-    void *aa4;
-    void *aa8;
-    void *aac;
-} Gfx;
 
 void FS_InitFile(void *);
 s32 FS_OpenFile(void *, s32);
@@ -43,9 +32,9 @@ u8 *G2S_GetBG3ScrPtr(void);
 void OS_FreeToHeap(u32, s32, void *);
 void FS_CloseFile(void *);
 
-extern s32 data_ov117_020efbb0;
+extern s32 gMemoAssetPathTable;
 extern u8 data_ov117_020f1314;
-extern Gfx data_ov117_020f23e0;
+extern MemoWork sMemoWork;
 
 void Memo_LoadCommonGraphics(void) {
     FileInfo fi;
@@ -56,7 +45,7 @@ void Memo_LoadCommonGraphics(void) {
     u8 *vb;
     u32 rawSize;
 
-    name = data_ov117_020efbb0;
+    name = gMemoAssetPathTable;
     FS_InitFile(&fi);
     if (FS_OpenFile(&fi, name) == 0) {
         return;
@@ -68,19 +57,19 @@ void Memo_LoadCommonGraphics(void) {
         rawSize = *(u32 *) comp >> 8;
         raw     = OS_AllocFromHeap(0, -1, rawSize);
         if (raw != 0) {
-            vb = (u8 *) 0x6600000;
+            vb = (u8 *) HW_DB_OBJ_VRAM;
             MI_UncompressLZ8(comp, raw);
             DC_FlushRange(raw, rawSize);
-            MI_CpuCopy16(raw, (void *) 0x5000000, 0x200);
-            MI_CpuCopy16(raw, (void *) 0x5000400, 0x200);
-            MI_CpuCopy16(raw + 0x200, (void *) 0x5000200, 0x200);
-            MI_CpuCopy16(raw + 0x200, (void *) 0x5000600, 0x200);
+            MI_CpuCopy16(raw, (void *) HW_BG_PLTT, 0x200);
+            MI_CpuCopy16(raw, (void *) HW_DB_BG_PLTT, 0x200);
+            MI_CpuCopy16(raw + 0x200, (void *) HW_OBJ_PLTT, 0x200);
+            MI_CpuCopy16(raw + 0x200, (void *) HW_DB_OBJ_PLTT, 0x200);
             MI_CpuCopy16(raw + 0x800, G2_GetBG1CharPtr(), 0x8000);
             MI_CpuCopy16(raw + 0x800, G2S_GetBG1CharPtr(), 0x8000);
             MI_CpuCopy16(raw + 0x800, G2S_GetBG2CharPtr(), 0x8000);
             MI_CpuCopy16(raw + 0x800, G2S_GetBG0CharPtr(), 0x8000);
-            MI_CpuCopy16(raw + 0x7800, data_ov117_020f23e0.p10, 0x800);
-            MI_CpuCopy16(raw + 0x8800, (void *) 0x6400000, 0xd800);
+            MI_CpuCopy16(raw + 0x7800, sMemoWork.bgCharBuffer, 0x800);
+            MI_CpuCopy16(raw + 0x8800, (void *) HW_OBJ_VRAM, 0xd800);
             MI_CpuCopy16(raw + 0x8800, vb + 0x10000, 0xd800);
             MI_CpuCopy16(raw + 0x8800, vb, 0xd800);
             MI_CpuCopy16(raw + 0x16000, G2_GetBG1ScrPtr(), 0x800);
@@ -92,13 +81,13 @@ void Memo_LoadCommonGraphics(void) {
             MI_CpuCopy16(raw + 0x18000, G2S_GetBG3ScrPtr(), 0x800);
             MI_CpuCopy16(raw + 0x17800, G2_GetBG2ScrPtr() + 0x800, 0x800);
             MI_CpuCopy16(raw + 0x18000, G2_GetBG3ScrPtr() + 0x800, 0x800);
-            MI_CpuCopy16(raw + 0x18800, data_ov117_020f23e0.a94, 0x800);
-            MI_CpuCopy16(raw + 0x19000, data_ov117_020f23e0.a98, 0x800);
-            MI_CpuCopy16(raw + 0x19800, data_ov117_020f23e0.a9c, 0x800);
-            MI_CpuCopy16(raw + 0x1a000, data_ov117_020f23e0.aa0, 0x800);
-            MI_CpuCopy16(raw + 0x1a800, data_ov117_020f23e0.aa4, 0x800);
-            MI_CpuCopy16(raw + 0x1b000, data_ov117_020f23e0.aa8, 0x800);
-            MI_CpuCopy16(raw + 0x1b800, data_ov117_020f23e0.aac, 0x800);
+            MI_CpuCopy16(raw + 0x18800, sMemoWork.screenBuffers_ptr, 0x800);
+            MI_CpuCopy16(raw + 0x19000, sMemoWork.screenBuffer1, 0x800);
+            MI_CpuCopy16(raw + 0x19800, sMemoWork.screenBuffer2, 0x800);
+            MI_CpuCopy16(raw + 0x1a000, sMemoWork.screenBuffer3, 0x800);
+            MI_CpuCopy16(raw + 0x1a800, sMemoWork.screenBuffer4, 0x800);
+            MI_CpuCopy16(raw + 0x1b000, sMemoWork.screenBuffer5, 0x800);
+            MI_CpuCopy16(raw + 0x1b800, sMemoWork.screenBuffer6, 0x800);
             MI_CpuCopy16(raw + 0x400, &data_ov117_020f1314, 0x400);
             OS_FreeToHeap(0, -1, raw);
         }

@@ -1,57 +1,53 @@
+#include "game_state.h"
 #include "m2c.h"
-typedef struct {
-    u32 f : 6;
-} B6;
-s32 GetFriendOfHalfHP(void *);
-s32 GetEnemyInOneUnitSite(void *);
-void SetWazaBySpOrNormal(void *, s32);
-s32 GetEnemyInSite(void *);
+s32 GetFriendOfHalfHP(Unit *);
+s32 GetEnemyInOneUnitSite(Unit *);
+void SetWazaBySpOrNormal(Unit *, s32);
+s32 GetEnemyInSite(Unit *);
 s32 CheckObjIsResource(s32);
 s32 GetUnitTypeByNo(s32);
-void ReOrderOrderUnit(void *);
-void ReadySetUpWaza(void *);
-s32 distanceForBattle(s32, void *);
-void changeOcc(s32, void *, s32, s32);
-extern u8 *data_02038538;
+void ReOrderOrderUnit(Unit *);
+void ReadySetUpWaza(Unit *);
+s32 distanceForBattle(s32, Unit *);
+void changeOcc(s32, Unit *, s32, s32);
 
-void UnitLogicB_Think15_RaidType7(void *arg0) {
-    s32 r;
-    s32 t;
-    u8 *p = *(u8 **) ((u8 *) arg0 + 0xe8);
-    if (((*(u32 *) p << 13) >> 24) == 7) {
-        r = 0;
+void UnitLogicB_Think15_RaidType7(Unit *self) {
+    s32 isHealer;
+    s32 target;
+    UnitStatus *status = self->status;
+    if (status->condition == 7) {
+        isHealer = 0;
     } else {
-        B6 *v = (B6 *) (*(u8 **) (data_02038538 + 8) + *(u16 *) (p + 0x16) * 0x14 + 0xc);
-        r     = v->f == 0x15 ? 1 : 0;
+        isHealer = gGameData->attackParams[status->specialAttackId_u16].effectType == 0x15 ? 1 : 0;
     }
-    if (r == 1) {
-        t = GetFriendOfHalfHP(arg0);
-        if (t == -1) {
-            t = GetEnemyInOneUnitSite(arg0);
-            SetWazaBySpOrNormal(arg0, 0);
+    if (isHealer == 1) {
+        target = GetFriendOfHalfHP(self);
+        if (target == -1) {
+            target = GetEnemyInOneUnitSite(self);
+            SetWazaBySpOrNormal(self, 0);
         } else {
-            SetWazaBySpOrNormal(arg0, 1);
+            SetWazaBySpOrNormal(self, 1);
         }
     } else {
-        t = GetEnemyInOneUnitSite(arg0);
+        target = GetEnemyInOneUnitSite(self);
     }
-    if (t == -1) {
-        t = GetEnemyInSite(arg0);
-        if (t == -1) {
+    if (target == -1) {
+        target = GetEnemyInSite(self);
+        if (target == -1) {
             return;
         }
-        if (CheckObjIsResource(t) == 1) {
+        if (CheckObjIsResource(target) == 1) {
             return;
         }
-        if (GetUnitTypeByNo(t) != 7) {
-            ReOrderOrderUnit(arg0);
+        if (GetUnitTypeByNo(target) != 7) {
+            ReOrderOrderUnit(self);
             return;
         }
     }
-    ReadySetUpWaza(arg0);
-    if (distanceForBattle(t, arg0) == 1) {
-        changeOcc(3, arg0, t, 0);
+    ReadySetUpWaza(self);
+    if (distanceForBattle(target, self) == 1) {
+        changeOcc(3, self, target, 0);
         return;
     }
-    changeOcc(2, arg0, t, 0);
+    changeOcc(2, self, target, 0);
 }

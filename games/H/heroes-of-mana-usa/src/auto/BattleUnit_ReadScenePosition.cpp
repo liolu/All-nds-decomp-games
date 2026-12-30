@@ -1,4 +1,5 @@
 /* compiler: 2.0/sp1p5 -ipa file */
+#include "game_state.h"
 #include "m2c.h"
 
 struct Fx {
@@ -28,11 +29,6 @@ struct V3 {
 };
 
 typedef struct {
-    s32 v;
-    u8 unk_04[0x10C];
-} UnitS32;
-
-typedef struct {
     u16 v;
     u8 unk_02[0x10E];
 } UnitU16;
@@ -42,29 +38,26 @@ typedef struct {
     u8 unk_02[0x10E];
 } UnitS16;
 
-struct Obj {
+struct BattleUnit {
     void *vtbl;
-    s32 id;
+    s32 unitNo;
 };
 
 extern "C" {
-extern UnitS32 data_ov003_020b0d30[];
-extern UnitS32 data_ov003_020b0d34[];
-extern UnitS32 data_ov003_020b0d38[];
-extern UnitS32 data_ov003_020b0d3c[];
+extern UnitPosEntry data_ov003_020b0d3c[];
 extern UnitU16 data_ov003_020b0d7a[];
 extern UnitS16 data_ov003_020b0d7e[];
-V3 BattleUnit_ReadScenePosition(Obj *o);
+V3 BattleUnit_ReadScenePosition(BattleUnit *self);
 }
 
 static inline V3 World(s32 a, s32 b, s32 c) {
     return V3(Fx(a << 7), Fx(b << 7), Fx(c << 7));
 }
 
-V3 BattleUnit_ReadScenePosition(Obj *o) {
-    s32 id = o->id;
-    return World(data_ov003_020b0d30[id].v,
-                 data_ov003_020b0d34[id].v + data_ov003_020b0d3c[id].v +
-                     ((data_ov003_020b0d7e[id].v - data_ov003_020b0d7a[id].v / 3) << 12) / 7,
-                 data_ov003_020b0d38[id].v);
+V3 BattleUnit_ReadScenePosition(BattleUnit *self) {
+    s32 unitNo = self->unitNo;
+    return World(gUnitPosX[unitNo].pos,
+                 gUnitPosY[unitNo].pos + data_ov003_020b0d3c[unitNo].pos +
+                     ((data_ov003_020b0d7e[unitNo].v - data_ov003_020b0d7a[unitNo].v / 3) << 12) / 7,
+                 gUnitPosZ[unitNo].pos);
 }

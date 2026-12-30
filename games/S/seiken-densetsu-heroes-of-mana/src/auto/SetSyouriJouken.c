@@ -1,9 +1,7 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-extern void *data_ov000_0204d468;
-
-void SetSyouriJouken(s32 arg0) {
-    M2C_FIELD(data_ov000_0204d468, s32 *, 0xD8) =
-        (s32) ((M2C_FIELD(data_ov000_0204d468, s32 *, 0xD8) & ~0x3FF) | (arg0 & (-0x400U >> 0x16)));
+void SetSyouriJouken(s32 textNo) {
+    gBattle->bits_D8 = (gBattle->bits_D8 & ~0x3FF) | (textNo & (-0x400U >> 0x16));
 }

@@ -1,19 +1,19 @@
 #include "m2c.h"
 
-M2C_UNK ArrayFree(s32);                   /* extern */
-M2C_UNK TableFree(s32);                   /* extern */
-M2C_UNK closesocket(s32);                   /* extern */
-M2C_UNK SocketShutDown();                      /* extern */
-M2C_UNK DWCi_GsFree(void *);                /* extern */
+s32 ArrayFree(s32);
+s32 TableFree(s32);
+s32 closesocket(s32);
+s32 SocketShutDown();
+s32 DWCi_GsFree(void *);
 
-void gti2CloseSocket(void *arg0) {
-    if (M2C_FIELD(arg0, s32 *, 0x1C) != 0) {
-        M2C_FIELD(arg0, s32 *, 0x14) = 1;
+void gti2CloseSocket(void *socket) {
+    if (M2C_FIELD(socket, s32 *, 0x1C) != 0) {
+        M2C_FIELD(socket, s32 *, 0x14) = 1;
         return;
     }
-    closesocket(M2C_FIELD(arg0, s32 *, 0));
-    TableFree(M2C_FIELD(arg0, s32 *, 0xC));
-    ArrayFree(M2C_FIELD(arg0, s32 *, 0x10));
-    DWCi_GsFree(arg0);
+    closesocket(M2C_FIELD(socket, s32 *, 0));
+    TableFree(M2C_FIELD(socket, s32 *, 0xC));
+    ArrayFree(M2C_FIELD(socket, s32 *, 0x10));
+    DWCi_GsFree(socket);
     SocketShutDown();
 }

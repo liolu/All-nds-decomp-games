@@ -1,3 +1,4 @@
+#include "game_state.h"
 #include "m2c.h"
 
 void ReleaseRetryData(void);
@@ -51,38 +52,24 @@ void EndScriptRoutine(void);
 typedef struct {
     s32 w[10];
 } Copy10;
-typedef struct {
-    u8 pad0[0xD0];
-    u32 f0 : 5;
-    u32 f5 : 1;
-    u32 f6 : 7;
-    u32 f13 : 4;
-    u32 f17 : 15;
-    u32 step : 16;
-    u32 stepHi : 16;
-    u8 padD8[0x688];
-    u32 b0 : 1;
-    u32 brest : 31;
-} SceneWork;
-extern SceneWork *data_ov000_02051548;
-extern SceneWork *data_ov000_02051548;
-extern Copy10 data_ov093_020d0dec;
+extern BattleState *gBattle;
+extern Copy10 gScenario88MemberPosTable;
 void Scenario88_SetupBattle(void);
 void Scenario88_GameOverUnit11Lost(void);
 
 void Scenario88_Main(void) {
     Copy10 loc;
-    Copy10 spA;
+    Copy10 posTable;
     s32 i;
     s32 t;
-    s32 var_r7 = 0;
-    s32 var_r8 = 0;
-    s32 var_r9 = 0;
+    s32 wave1Done = 0;
+    s32 wave2Done = 0;
+    s32 fallenId  = 0;
     s32 j;
 
-    spA = data_ov093_020d0dec;
+    posTable = gScenario88MemberPosTable;
     for (;;) {
-        switch (data_ov000_02051548->step) {
+        switch (gBattle->step) {
             default:
                 ReleaseRetryData();
                 Routine_FadeOutAll();
@@ -121,14 +108,14 @@ void Scenario88_Main(void) {
                 InitializeOtherKuniAndUnit();
                 Scenario88_SetupBattle();
                 SG_setParty();
-                data_ov000_02051548->f13 = 5;
+                gBattle->mode_D0_13 = 5;
                 Routine_SetEvPosMode(2);
                 SelectCarisumaChar();
                 Routine_SetEvPos(0);
                 KuniNameSet(1, 8);
                 WaitSyncCounter(0xA);
                 PutAreaMapUP_LCD();
-                loc = spA;
+                loc = posTable;
                 i   = 0;
                 j   = 0;
                 for (; i < 0xB; i++) {
@@ -151,82 +138,82 @@ void Scenario88_Main(void) {
                 EventDurringTitle(0x226A);
             case 0x226A:
                 if (GetUnitStatus(0xF08) == 0 && GetUnitStatus(0xF09) == 0 && GetUnitStatus(0xF0A) == 0 &&
-                    GetUnitStatus(0xF0B) == 0 && var_r7 == 1 && var_r8 == 1) {
-                    data_ov000_02051548->step = 0x2288;
+                    GetUnitStatus(0xF0B) == 0 && wave1Done == 1 && wave2Done == 1) {
+                    gBattle->step = 0x2288;
                     continue;
                 }
-                if ((CountEnemyUnit() == 0 || GetPlanTimer() >= 0x3C) && var_r7 == 0) {
-                    var_r7                    = 1;
-                    data_ov000_02051548->step = 0x2274;
+                if ((CountEnemyUnit() == 0 || GetPlanTimer() >= 0x3C) && wave1Done == 0) {
+                    wave1Done     = 1;
+                    gBattle->step = 0x2274;
                     continue;
                 }
-                if ((CountEnemyUnit() == 0 || GetPlanTimer() >= 0x78) && var_r8 == 0) {
-                    var_r8                    = 1;
-                    data_ov000_02051548->step = 0x227E;
+                if ((CountEnemyUnit() == 0 || GetPlanTimer() >= 0x78) && wave2Done == 0) {
+                    wave2Done     = 1;
+                    gBattle->step = 0x227E;
                     continue;
                 }
-                var_r9 = 0;
-                if (GetUnitStatus(var_r9) == 1) {
-                    var_r9                    = 0;
-                    data_ov000_02051548->step = 0x2292;
+                fallenId = 0;
+                if (GetUnitStatus(fallenId) == 1) {
+                    fallenId      = 0;
+                    gBattle->step = 0x2292;
                     continue;
                 }
                 if (GetUnitStatus(1) == 1) {
-                    var_r9                    = 1;
-                    data_ov000_02051548->step = 0x2292;
+                    fallenId      = 1;
+                    gBattle->step = 0x2292;
                     continue;
                 }
                 if (GetUnitStatus(2) == 1) {
-                    var_r9                    = 2;
-                    data_ov000_02051548->step = 0x2292;
+                    fallenId      = 2;
+                    gBattle->step = 0x2292;
                     continue;
                 }
                 if (GetUnitStatus(3) == 1) {
-                    var_r9                    = 3;
-                    data_ov000_02051548->step = 0x2292;
+                    fallenId      = 3;
+                    gBattle->step = 0x2292;
                     continue;
                 }
                 if (GetUnitStatus(4) == 1) {
-                    var_r9                    = 4;
-                    data_ov000_02051548->step = 0x2292;
+                    fallenId      = 4;
+                    gBattle->step = 0x2292;
                     continue;
                 }
                 if (GetUnitStatus(5) == 1) {
-                    var_r9                    = 5;
-                    data_ov000_02051548->step = 0x2292;
+                    fallenId      = 5;
+                    gBattle->step = 0x2292;
                     continue;
                 }
                 if (GetUnitStatus(6) == 1) {
-                    var_r9                    = 6;
-                    data_ov000_02051548->step = 0x2292;
+                    fallenId      = 6;
+                    gBattle->step = 0x2292;
                     continue;
                 }
                 if (GetUnitStatus(7) == 1) {
-                    var_r9                    = 7;
-                    data_ov000_02051548->step = 0x2292;
+                    fallenId      = 7;
+                    gBattle->step = 0x2292;
                     continue;
                 }
                 if (GetUnitStatus(8) == 1) {
-                    var_r9                    = 8;
-                    data_ov000_02051548->step = 0x2292;
+                    fallenId      = 8;
+                    gBattle->step = 0x2292;
                     continue;
                 }
                 if (GetUnitStatus(9) == 1) {
-                    var_r9                    = 9;
-                    data_ov000_02051548->step = 0x2292;
+                    fallenId      = 9;
+                    gBattle->step = 0x2292;
                     continue;
                 }
                 if (GetUnitStatus(0xA) == 1) {
-                    var_r9                    = 0xA;
-                    data_ov000_02051548->step = 0x2292;
+                    fallenId      = 0xA;
+                    gBattle->step = 0x2292;
                     continue;
                 }
                 if (GetUnitStatus(0xB) == 1) {
                     Scenario88_GameOverUnit11Lost();
                 }
-                data_ov000_02051548->b0 = 0;
+                gBattle->scriptAwake = 0;
                 OS_SleepThread(0);
-                data_ov000_02051548->step = 0x226A;
+                gBattle->step = 0x226A;
                 continue;
             case 0x2274:
                 MTG_StartEvent();
@@ -239,9 +226,9 @@ void Scenario88_Main(void) {
                 MessagePutAndWait(0x2265);
                 MTG_EndEvent();
                 MoveOnPlanTimer();
-                data_ov000_02051548->b0 = 0;
+                gBattle->scriptAwake = 0;
                 OS_SleepThread(0);
-                data_ov000_02051548->step = 0x226A;
+                gBattle->step = 0x226A;
                 continue;
             case 0x227E:
                 MTG_StartEvent();
@@ -262,16 +249,16 @@ void Scenario88_Main(void) {
                 WaitSyncCounter(0x20);
                 MTG_EndEvent();
                 MoveOnPlanTimer();
-                data_ov000_02051548->b0 = 0;
+                gBattle->scriptAwake = 0;
                 OS_SleepThread(0);
-                data_ov000_02051548->step = 0x226A;
+                gBattle->step = 0x226A;
                 continue;
             case 0x2292:
                 MTG_StartEvent();
                 WaitSyncCounter(0x1E);
-                CameraMoveAndWait(0x3C, 1, var_r9, 0, -1, -1, -1);
+                CameraMoveAndWait(0x3C, 1, fallenId, 0, -1, -1, -1);
                 WaitSyncCounter(0x3C);
-                MessagePutAndWait(var_r9 + 0x237D);
+                MessagePutAndWait(fallenId + 0x237D);
                 WaitSyncCounter(0x3C);
                 cameraTargetIconOFF();
                 MTG_BGM_FadeOutAndChange(6);

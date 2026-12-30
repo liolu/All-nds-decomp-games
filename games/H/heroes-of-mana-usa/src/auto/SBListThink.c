@@ -1,20 +1,20 @@
 #include "m2c.h"
 
-s32 ProcessLanData(u32 *);                     /* extern */
-s32 ProcessIncomingData(u32 *);                     /* extern */
-M2C_UNK SBFreeDeadList();                      /* extern */
+s32 ProcessLanData(u32 *);
+s32 ProcessIncomingData(u32 *);
+s32 SBFreeDeadList();
 
-s32 SBListThink(u32 *arg0) {
-    u32 temp_r0;
+s32 SBListThink(u32 *slist) {
+    u32 state;
 
     SBFreeDeadList();
-    temp_r0 = *arg0;
-    switch (temp_r0) {
+    state = *slist;
+    switch (state) {
         case 2:
         case 3:
-            return ProcessIncomingData(arg0);
+            return ProcessIncomingData(slist);
         case 0:
-            return ProcessLanData(arg0);
+            return ProcessLanData(slist);
         default:
         case 1:
             return 0;

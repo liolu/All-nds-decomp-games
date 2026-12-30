@@ -1,12 +1,12 @@
-extern char *data_ov123_020e4770;
+extern char *sServer;
 int WifiSetupFriendData_IsReady(void) {
     int v;
-    if (data_ov123_020e4770 == 0) {
+    if (sServer == 0) {
         return 0;
     }
-    v = *(int *) (data_ov123_020e4770 + 0xe44);
+    v = *(int *) (sServer + 0xe44);
     if (v == 0) {
-        *(int *) (data_ov123_020e4770 + 0xe44) = 1;
+        *(int *) (sServer + 0xe44) = 1;
         return 0;
     }
     if (v == 3) {

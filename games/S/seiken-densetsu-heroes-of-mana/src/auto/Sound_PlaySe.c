@@ -1,33 +1,33 @@
 typedef struct {
     unsigned int a : 7;
-    unsigned int e : 7;
-    unsigned int p1 : 1;
-    unsigned int c : 1;
-    unsigned int p2 : 2;
-    unsigned int b : 1;
-    unsigned int r : 13;
-} F;
+    unsigned int seVolume : 7;
+    unsigned int unk_14 : 1;
+    unsigned int seEnabled : 1;
+    unsigned int unk_16 : 2;
+    unsigned int muted : 1;
+    unsigned int unk_19 : 13;
+} SoundFlags;
 typedef struct {
-    int pad;
-    unsigned char p2[0xa4];
-    int cur;
-    F f;
-} G;
-extern G *data_02038588;
+    int unk_00;
+    unsigned char unk_04[0xa4];
+    int currentSeNo;
+    SoundFlags flags;
+} SoundWork;
+extern SoundWork *gSoundWork;
 extern int NNS_SndArcPlayerStartSeqArc(void *, int, int);
 extern void Sound_SetSeVolume(int, int);
-void Sound_PlaySe(int v) {
-    G *g = data_02038588;
-    if (g->f.b != 0) {
+void Sound_PlaySe(int seNo) {
+    SoundWork *work = gSoundWork;
+    if (work->flags.muted != 0) {
         return;
     }
-    if (g == 0) {
+    if (work == 0) {
         return;
     }
-    if (g->f.c == 0 || g->cur == v) {
+    if (work->flags.seEnabled == 0 || work->currentSeNo == seNo) {
         return;
     }
-    NNS_SndArcPlayerStartSeqArc((unsigned char *) g + 4, 0, v);
-    Sound_SetSeVolume(data_02038588->f.e, 1);
-    data_02038588->cur = v;
+    NNS_SndArcPlayerStartSeqArc((unsigned char *) work + 4, 0, seNo);
+    Sound_SetSeVolume(gSoundWork->flags.seVolume, 1);
+    gSoundWork->currentSeNo = seNo;
 }

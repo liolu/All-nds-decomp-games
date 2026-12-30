@@ -1,11 +1,11 @@
 #include "m2c.h"
 
-M2C_UNK MI_CpuFill8(void *, M2C_UNK, M2C_UNK);      /* extern */
-extern M2C_UNK data_ov123_020de870;
+s32 MI_CpuFill8(void *, s32, s32);
+extern M2C_UNK sWifiUserVtable;
 
-M2C_UNK **WifiSetupUser_Ctor(M2C_UNK **arg0) {
-    *arg0 = &data_ov123_020de870;
-    MI_CpuFill8((u8 *) arg0 + 4, 0, 0x4C);
-    MI_CpuFill8((u8 *) arg0 + 0x50, 0, 0x4C);
-    return arg0;
+s32 **WifiSetupUser_Ctor(s32 **user) {
+    *user = &sWifiUserVtable;
+    MI_CpuFill8((u8 *) user + 4, 0, 0x4C);
+    MI_CpuFill8((u8 *) user + 0x50, 0, 0x4C);
+    return user;
 }

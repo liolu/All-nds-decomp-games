@@ -1,31 +1,6 @@
+#include "game_state.h"
 #include "m2c.h"
 
-typedef struct Unit {
-    u8 pad[0x210];
-    u32 a : 14;
-    u32 b : 14;
-    u32 c : 4;
-    u8 pad2[0x2d0 - 0x214];
-} Unit;
-
-typedef struct Tbl {
-    u8 pad[0x28];
-    Unit *units;
-} Tbl;
-
-typedef struct G {
-    u8 pad[0x14];
-    u32 f14_lo : 8;
-    u32 idx : 4;
-    u32 f14_hi : 20;
-    u8 pad2[0xb8];
-    u32 d0_lo : 5;
-    u32 b5 : 1;
-    u32 d0_hi : 26;
-} G;
-
-extern G *data_ov000_0204d468;
-extern Tbl *data_02038538;
 void InitializeOtherKuniAndUnit();
 void InitializeKuniAndUnit(void);
 void Routine_FadeOutAll(void);
@@ -46,12 +21,12 @@ void Scenario34_Main(void) {
     s32 i;
     while (1) {
         InitializeOtherKuniAndUnit();
-        if (data_ov000_0204d468->b5) {
+        if (gBattle->flag_D0_5) {
             InitializeKuniAndUnit();
         }
         Routine_FadeOutAll();
-        data_02038538->units[data_ov000_0204d468->idx].a = 4;
-        data_02038538->units[data_ov000_0204d468->idx].b = 2;
+        gGameData->nations[gBattle->myNation].gaia  = 4;
+        gGameData->nations[gBattle->myNation].trent = 2;
         SetShisetuLevel(7, 1);
         SetShisetuLevel(0, 1);
         SetShisetuLevel(1, 1);
@@ -64,8 +39,8 @@ void Scenario34_Main(void) {
         SetLogicNoForShipIn(1, 0);
         MTG_SaveParaReset();
         Routine_FadeOutAll();
-        data_02038538->units[data_ov000_0204d468->idx].a = 4;
-        data_02038538->units[data_ov000_0204d468->idx].b = 2;
+        gGameData->nations[gBattle->myNation].gaia  = 4;
+        gGameData->nations[gBattle->myNation].trent = 2;
         SetShisetuLevel(7, 1);
         SetShisetuLevel(0, 1);
         SetShisetuLevel(1, 1);

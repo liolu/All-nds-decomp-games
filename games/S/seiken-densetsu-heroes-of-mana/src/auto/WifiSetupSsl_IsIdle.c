@@ -1,12 +1,12 @@
 #include "m2c.h"
 
-extern s32 *data_ov123_020dfc60;
+extern s32 *sSsl;
 
 s32 WifiSetupSsl_IsIdle(void) {
-    if (data_ov123_020dfc60 == NULL) {
+    if (sSsl == NULL) {
         return 1;
     }
-    if (!(*data_ov123_020dfc60 & 0x30A)) {
+    if (!(*sSsl & 0x30A)) {
         return 1;
     }
     return 0;

@@ -1,15 +1,22 @@
 #include "m2c.h"
 
-M2C_UNK ShutdownPlayer(void *);
+typedef struct NNSSndSeqPlayer {
+    u8 pad_0[0x2C];
+    u8 status;
+    u8 pad_2D[0xF];
+    u8 playerNo;
+} NNSSndSeqPlayer;
 
-M2C_UNK SND_StopSeq(u8);
+s32 ShutdownPlayer(void *);
 
-M2C_UNK SND_SetPlayerVolume(u8, s32);
+s32 SND_StopSeq(u8);
 
-void ForceStopSeq(void *arg0) {
-    if (M2C_FIELD(arg0, u8 *, 0x2C) == 2) {
-        SND_SetPlayerVolume(M2C_FIELD(arg0, u8 *, 0x3C), 0xFFFFFD2D);
+s32 SND_SetPlayerVolume(u8, s32);
+
+void ForceStopSeq(NNSSndSeqPlayer *seqPlayer) {
+    if (seqPlayer->status == 2) {
+        SND_SetPlayerVolume(seqPlayer->playerNo, -723);
     }
-    SND_StopSeq(M2C_FIELD(arg0, u8 *, 0x3C));
-    ShutdownPlayer(arg0);
+    SND_StopSeq(seqPlayer->playerNo);
+    ShutdownPlayer(seqPlayer);
 }

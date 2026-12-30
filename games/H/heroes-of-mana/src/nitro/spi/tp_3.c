@@ -1,14 +1,14 @@
 #include "engine.h"
 #include "m2c.h"
+#include "system_state.h"
 
-M2C_UNK OS_DisableInterrupts(void);
-void OS_RestoreInterrupts(M2C_UNK);
-extern M2C_UNK data_0203a630;
+s32 OS_DisableInterrupts(void);
+void OS_RestoreInterrupts(s32);
 
-void TP_SetCallback(s32 arg0) {
-    s32 temp_r0;
+void TP_SetCallback(s32 newCallback) {
+    s32 irqState;
 
-    temp_r0                             = OS_DisableInterrupts();
-    M2C_FIELD(&data_0203a630, s32 *, 4) = arg0;
-    OS_RestoreInterrupts(temp_r0);
+    irqState          = OS_DisableInterrupts();
+    TPi_Work.callback = newCallback;
+    OS_RestoreInterrupts(irqState);
 }

@@ -1,64 +1,52 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-typedef struct Pal {
-    u16 id;
-    u16 cnt : 14;
-    u16 mode : 2;
-    void *d4;
-    u32 d8;
-    struct Pal *next;
-} Pal;
-typedef struct Q {
-    s32 a;
-    s32 b;
-    s32 c;
-} Q;
-typedef struct G {
-    u8 p[0x244];
-    Pal *head;
-} G;
-extern G *data_ov000_02051548;
-Pal *SearchObjPal(u32, u32);
+typedef struct AnaFileIds {
+    s32 group;
+    s32 kind;
+    s32 fileNo;
+} AnaFileIds;
+PatternPaletteRes *SearchObjPal(u32, u32);
 void *OS_AllocFromHeap(u32, s32, s32);
 void MIi_CpuClear16(s16, void *, s32);
-void *ReadAnaFile(s32, Q *, u32 *);
+void *ReadAnaFile(s32, AnaFileIds *, u32 *);
 
-Pal *getNewPatternPalette(u32 id, u32 mode) {
-    Pal *p;
+PatternPaletteRes *getNewPatternPalette(u32 id, u32 mode) {
+    PatternPaletteRes *palette;
     u32 size;
-    Q q;
-    p = SearchObjPal(id, mode);
-    if (p == 0) {
-        p = OS_AllocFromHeap(0, -1, 0x10);
-        MIi_CpuClear16(0, p, 0x10);
-        p->id   = id;
-        p->cnt  = 1;
-        p->mode = (u16) mode;
-        q.b     = 0;
+    AnaFileIds ids;
+    palette = SearchObjPal(id, mode);
+    if (palette == 0) {
+        palette = OS_AllocFromHeap(0, -1, 0x10);
+        MIi_CpuClear16(0, palette, 0x10);
+        palette->patternNo   = id;
+        palette->refCount    = 1;
+        palette->archiveType = (u16) mode;
+        ids.kind             = 0;
         switch (mode) {
             case 0:
-                q.a = 3;
+                ids.group = 3;
                 break;
             case 1:
-                q.a = 10;
+                ids.group = 10;
                 break;
             case 3:
-                q.a = 3;
-                q.b = 4;
+                ids.group = 3;
+                ids.kind  = 4;
                 break;
             case 2:
             default:
-                q.a = 9;
+                ids.group = 9;
                 break;
         }
-        q.c                       = id;
-        p->d4                     = ReadAnaFile(3, &q, &size);
-        p->d8                     = size;
-        p->next                   = data_ov000_02051548->head;
-        data_ov000_02051548->head = p;
+        ids.fileNo                      = id;
+        palette->data                   = ReadAnaFile(3, &ids, &size);
+        palette->size                   = size;
+        palette->next                   = gBattle->patternPaletteList_ptr;
+        gBattle->patternPaletteList_ptr = palette;
     } else {
-        p->cnt = p->cnt + 1;
+        palette->refCount += 1;
     }
-    return p;
+    return palette;
 }

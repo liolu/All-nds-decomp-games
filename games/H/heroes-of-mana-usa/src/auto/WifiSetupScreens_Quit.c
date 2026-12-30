@@ -1,16 +1,16 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK WifiSetupCursor_Free();                      /* extern */
-M2C_UNK WifiSetupBackground_Free();                      /* extern */
-M2C_UNK WifiSetupApp_Exit();                      /* extern */
-M2C_UNK DWCi_MSGlRelease(s32);                   /* extern */
-M2C_UNK WifiSetupText_FreeBanks();                      /* extern */
-M2C_UNK WifiSetupNet_Free();                      /* extern */
-M2C_UNK DWCi_CEINlRelease(M2C_UNK);               /* extern */
-s32 WifiSetupFade_IsBusy(M2C_UNK);                   /* extern */
-M2C_UNK DWCi_TSKlOperate(M2C_UNK, M2C_UNK);      /* extern */
-extern s32 data_ov123_020e45dc;
+s32 WifiSetupCursor_Free();
+s32 WifiSetupBackground_Free();
+s32 WifiSetupApp_Exit();
+s32 DWCi_MSGlRelease(s32);
+s32 WifiSetupText_FreeBanks();
+s32 WifiSetupNet_Free();
+s32 DWCi_CEINlRelease(s32);
+s32 WifiSetupFade_IsBusy(s32);
+s32 DWCi_TSKlOperate(s32, s32);
+extern s32 sMessageBank;
 
 void WifiSetupScreens_Quit(void) {
     if (WifiSetupFade_IsBusy(1) != 0) {
@@ -25,7 +25,7 @@ void WifiSetupScreens_Quit(void) {
     DWCi_CEINlRelease(0);
     WifiSetupBackground_Free();
     WifiSetupCursor_Free();
-    DWCi_MSGlRelease(data_ov123_020e45dc);
+    DWCi_MSGlRelease(sMessageBank);
     WifiSetupText_FreeBanks();
     WifiSetupNet_Free();
     WifiSetupApp_Exit();

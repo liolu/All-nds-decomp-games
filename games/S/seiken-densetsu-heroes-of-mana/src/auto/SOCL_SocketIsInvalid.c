@@ -2,10 +2,10 @@
 #include "m2c.h"
 
 void **SOCLi_SocketGetNextPtr(void **, s32);
-extern void *data_ov123_020dbf50;
+extern void *sSocketList;
 
-s32 SOCL_SocketIsInvalid(s32 arg0) {
-    if ((arg0 <= 0) || (SOCLi_SocketGetNextPtr(&data_ov123_020dbf50, arg0) == NULL)) {
+s32 SOCL_SocketIsInvalid(s32 socket) {
+    if ((socket <= 0) || (SOCLi_SocketGetNextPtr(&sSocketList, socket) == NULL)) {
         return 1;
     }
     return 0;

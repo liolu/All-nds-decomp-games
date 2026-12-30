@@ -1,12 +1,13 @@
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-M2C_UNK SceneCamera_ComputeVectors();                      /* extern */
-M2C_UNK SceneCamera_ApplyToScene(void *);                /* extern */
+s32 SceneCamera_ComputeVectors();
+s32 SceneCamera_ApplyToScene(void *);
 
-void SceneCamera_Update(void *arg0) {
+void SceneCamera_Update(SceneCamera *self) {
     SceneCamera_ComputeVectors();
-    if (M2C_FIELD(arg0, u8 *, 0x34) == 0) {
+    if (self->unk_34 == 0) {
         return;
     }
-    SceneCamera_ApplyToScene(arg0);
+    SceneCamera_ApplyToScene(self);
 }

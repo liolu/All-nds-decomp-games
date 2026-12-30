@@ -16,7 +16,7 @@ extern void MIi_CpuCopy32(void *, void *, int);
 extern int gt2AddressToString(int, int, int);
 extern int ServerBrowserSendMessageToServerA(int, int, int, void *, int);
 extern unsigned char *DWCi_GetMatchWork(void);
-extern M5 data_ov123_020d8c34;
+extern M5 kDwcSbcmTag;
 
 void DWCi_SendSBMsgCommand(char a0, int a1, int a2, void *src, int cnt) {
     Hdr h;
@@ -30,7 +30,7 @@ void DWCi_SendSBMsgCommand(char a0, int a1, int a2, void *src, int cnt) {
     } else {
         cnt = 0;
     }
-    __memcpy(&h, &data_ov123_020d8c34, 5);
+    __memcpy(&h, &kDwcSbcmTag, 5);
     h.ver = 3;
     h.a   = a0;
     h.len = cnt * 4;

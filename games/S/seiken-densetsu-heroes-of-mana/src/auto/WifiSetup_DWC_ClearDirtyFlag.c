@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK DWC_ClearDirtyFlag();                      /* extern */
+s32 DWC_ClearDirtyFlag();
 
 void WifiSetup_DWC_ClearDirtyFlag(void) {
     DWC_ClearDirtyFlag();

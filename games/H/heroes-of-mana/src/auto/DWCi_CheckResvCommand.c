@@ -1,5 +1,6 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
+#include "ov123_state.h"
 
 typedef struct {
     u8 unk_0[0xb4];
@@ -28,18 +29,12 @@ typedef struct {
     s32 unk_208;
 } Ctx;
 
-typedef struct {
-    u8 unk_0;
-    u8 unk_1;
-} Flg;
-
 Ctx *DWCi_GetMatchWork(void);
 s32 gpIsBuddy(void *, s32);
 s32 DWCi_IsFriendProfile(s32);
 void qr2_send_statechanged(Sub *);
 void DWCi_CancelReservation(s32);
 s32 DWCi_HandleMatchCommandError(void);
-extern Flg data_ov123_020e18e8;
 
 s32 DWCi_CheckResvCommand(s32 id, s32 a1, s32 a2, s32 a3, s32 a4) {
     s32 r;

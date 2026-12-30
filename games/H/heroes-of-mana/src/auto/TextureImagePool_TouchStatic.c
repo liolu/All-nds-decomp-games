@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK TextureImagePool_GetStaticClassSlot();                      /* extern */
+s32 TextureImagePool_GetStaticClassSlot();
 
 void TextureImagePool_TouchStatic(void) {
     TextureImagePool_GetStaticClassSlot();

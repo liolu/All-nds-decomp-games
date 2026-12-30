@@ -1,15 +1,15 @@
 /* compiler: 1.2/sp3  */
 #include "m2c.h"
 
-M2C_UNK NNS_FndAppendListObject(M2C_UNK *, M2C_UNK); /* extern */
-s32 OS_DisableInterrupts();                                /* extern */
-M2C_UNK OS_RestoreInterrupts(s32);                         /* extern */
+s32 NNS_FndAppendListObject(s32 *, s32);
+s32 OS_DisableInterrupts();
+s32 OS_RestoreInterrupts(s32);
 extern M2C_UNK data_0203950c;
 
-void FreeCommandBuffer(M2C_UNK arg0) {
-    s32 temp_r4;
+void FreeCommandBuffer(s32 command) {
+    s32 irqState;
 
-    temp_r4 = OS_DisableInterrupts();
-    NNS_FndAppendListObject(&data_0203950c, arg0);
-    OS_RestoreInterrupts(temp_r4);
+    irqState = OS_DisableInterrupts();
+    NNS_FndAppendListObject(&data_0203950c, command);
+    OS_RestoreInterrupts(irqState);
 }

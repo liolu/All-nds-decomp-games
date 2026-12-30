@@ -1,25 +1,25 @@
 #include "m2c.h"
 
-M2C_UNK WaitSyncCounter(M2C_UNK);               /* extern */
-M2C_UNK CameraMoveAndWait(M2C_UNK, M2C_UNK, s32, M2C_UNK, s32, s32, s32); /* extern */
-M2C_UNK ObjSet(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK TG_objLookObj_withRelay(M2C_UNK, s32);          /* extern */
+s32 WaitSyncCounter(s32);
+s32 CameraMoveAndWait(s32, s32, s32, s32, s32, s32, s32);
+s32 ObjSet(s32, s32, s32, s32);
+s32 TG_objLookObj_withRelay(s32, s32);
 
-void Scenario2_MoveInEventUnit(s32 arg0) {
-    M2C_UNK var_r3;
+void Scenario2_MoveInEventUnit(s32 charNo) {
+    s32 z;
 
-    if (arg0 == 3) {
-        var_r3 = 0x16;
-    } else if (arg0 == 4) {
-        var_r3 = 0x13;
+    if (charNo == 3) {
+        z = 0x16;
+    } else if (charNo == 4) {
+        z = 0x13;
     } else {
-        var_r3 = 0x15;
+        z = 0x15;
     }
-    ObjSet(arg0, 7, 5, var_r3);
-    ObjSet(arg0, 1, 0x190, 0);
-    ObjSet(arg0, 0xB, 9, 0);
-    CameraMoveAndWait(0x3C, 1, arg0, 0, -1, -1, -1);
-    TG_objLookObj_withRelay(0, arg0);
+    ObjSet(charNo, 7, 5, z);
+    ObjSet(charNo, 1, 0x190, 0);
+    ObjSet(charNo, 0xB, 9, 0);
+    CameraMoveAndWait(0x3C, 1, charNo, 0, -1, -1, -1);
+    TG_objLookObj_withRelay(0, charNo);
     WaitSyncCounter(4);
-    TG_objLookObj_withRelay(1, arg0);
+    TG_objLookObj_withRelay(1, charNo);
 }

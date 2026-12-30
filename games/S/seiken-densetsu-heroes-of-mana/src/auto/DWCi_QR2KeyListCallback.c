@@ -1,7 +1,7 @@
 #include "m2c.h"
 
 void qr2_keybuffer_add(s32, s32);
-extern u8 data_ov123_020dcde8[];
+extern u8 sGameMatchKeys[];
 
 void DWCi_QR2KeyListCallback(s32 a, s32 b) {
     u8 *p;
@@ -15,7 +15,7 @@ void DWCi_QR2KeyListCallback(s32 a, s32 b) {
             qr2_keybuffer_add(b, 0x34);
             qr2_keybuffer_add(b, 0x35);
             qr2_keybuffer_add(b, 0x36);
-            p = data_ov123_020dcde8;
+            p = sGameMatchKeys;
             for (i = 0; i < 0x9A; i++) {
                 if (*p != 0) {
                     qr2_keybuffer_add(b, *p);

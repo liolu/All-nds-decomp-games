@@ -1,17 +1,17 @@
 #include "m2c.h"
 
-s32 NNSi_G2dGetUnpackedFont(M2C_UNK, void *);           /* extern */
-extern M2C_UNK NNSi_G2dSplitCharUTF16;
+s32 NNSi_G2dGetUnpackedFont(s32, void *);
+extern s32 NNSi_G2dSplitCharUTF16;
 
-void NNS_G2dFontInitUTF16(void *arg0, M2C_UNK arg1) {
-    s16 var_r1;
+void NNS_G2dFontInitUTF16(void *font, s32 nftrFile) {
+    s16 encoding;
 
-    M2C_FIELD(arg0, u16 *, 8) = (u16) (NNSi_G2dGetUnpackedFont(arg1, arg0) - 1);
-    if (M2C_FIELD(arg0, u16 *, 8) != 0) {
-        var_r1 = 2;
+    M2C_FIELD(font, u16 *, 8) = (u16) (NNSi_G2dGetUnpackedFont(nftrFile, font) - 1);
+    if (M2C_FIELD(font, u16 *, 8) != 0) {
+        encoding = 2;
     } else {
-        var_r1 = 3;
+        encoding = 3;
     }
-    M2C_FIELD(arg0, s16 *, 0xA)    = var_r1;
-    M2C_FIELD(arg0, M2C_UNK **, 4) = &NNSi_G2dSplitCharUTF16;
+    M2C_FIELD(font, s16 *, 0xA) = encoding;
+    M2C_FIELD(font, s32 **, 4)  = &NNSi_G2dSplitCharUTF16;
 }

@@ -37,11 +37,11 @@ typedef struct Ht {
     u32 c0 : 1;
     u32 rc : 31;
 } Ht;
-extern G1t *data_ov000_0204d468;
-extern u8 *data_ov000_0204d470;
-extern Ht *data_ov000_0204d46c;
-extern Wk *data_ov109_020e54c0;
-extern s32 data_02038524;
+extern G1t *gBattle;
+extern u8 *gMessage;
+extern Ht *gDisplay;
+extern Wk *gShipScreen;
+extern s32 gMainHeap;
 void *OS_AllocFromHeap(u32, s32, s32);
 void MIi_CpuClear16(s16, void *, s32);
 void EndMessageScreenForDS(s32);
@@ -57,41 +57,41 @@ void SetUpDataInShip(void) {
     s32 i;
     s32 sz;
     s32 r;
-    data_ov000_0204d468->w20 |= 0x1000;
-    data_ov000_0204d470[0x475] = 0;
+    gBattle->w20 |= 0x1000;
+    gMessage[0x475] = 0;
     *(u32 *) 0x4000000 &= ~0x1F00;
     *(u32 *) 0x4001000 &= ~0x1F00;
-    *(u16 *) ((u8 *) data_ov000_0204d46c + 0x154) = 0;
-    data_ov109_020e54c0                           = OS_AllocFromHeap(0, -1, 0x3E8);
-    MIi_CpuClear16(0, data_ov109_020e54c0, 0x3E8);
+    *(u16 *) ((u8 *) gDisplay + 0x154) = 0;
+    gShipScreen                        = OS_AllocFromHeap(0, -1, 0x3E8);
+    MIi_CpuClear16(0, gShipScreen, 0x3E8);
     for (i = 0; i < 2; i++) {
-        data_ov109_020e54c0->w350[i][0] = OS_AllocFromHeap(0, -1, 0x800);
-        MIi_CpuClear16(0, data_ov109_020e54c0->w350[i][0], 0x800);
+        gShipScreen->w350[i][0] = OS_AllocFromHeap(0, -1, 0x800);
+        MIi_CpuClear16(0, gShipScreen->w350[i][0], 0x800);
     }
     EndMessageScreenForDS(0);
     ReleaseTexPaletteTrans();
-    data_ov109_020e54c0->w18 = ReadShipsFile(3, 0, &sz);
+    gShipScreen->w18 = ReadShipsFile(3, 0, &sz);
     for (i = 0; i < 3; i++) {
-        data_ov109_020e54c0->w1c[i] = ReadShipsFile(3, i + 4, &sz);
+        gShipScreen->w1c[i] = ReadShipsFile(3, i + 4, &sz);
     }
-    data_ov109_020e54c0->w28 = ReadShipsFile(3, 1, &sz);
-    data_ov109_020e54c0->w2c = ReadShipsFile(3, 2, &sz);
-    data_ov109_020e54c0->w44 = ReadShipsFile(3, 3, &sz);
-    data_ov109_020e54c0->hc  = 0xFFFF;
-    data_ov109_020e54c0->f0  = 0;
-    if (data_ov000_0204d468->f4 != 0) {
-        data_ov109_020e54c0->f0 = 0xF;
+    gShipScreen->w28 = ReadShipsFile(3, 1, &sz);
+    gShipScreen->w2c = ReadShipsFile(3, 2, &sz);
+    gShipScreen->w44 = ReadShipsFile(3, 3, &sz);
+    gShipScreen->hc  = 0xFFFF;
+    gShipScreen->f0  = 0;
+    if (gBattle->f4 != 0) {
+        gShipScreen->f0 = 0xF;
     }
-    r = OS_CheckHeap(0, data_02038524);
+    r = OS_CheckHeap(0, gMainHeap);
     if (r == -1) {
         OS_Terminate();
     }
     ObjWorkInitialize();
     DeleteNoAnimeObj();
-    data_ov000_0204d46c->b0   = 1;
-    data_ov000_0204d46c->c0   = 1;
-    data_ov000_0204d468->w1ec = 0;
-    data_ov000_0204d468->w1f0 = 0;
+    gDisplay->b0  = 1;
+    gDisplay->c0  = 1;
+    gBattle->w1ec = 0;
+    gBattle->w1f0 = 0;
     deleteObjCharDataInVBlank();
-    data_ov109_020e54c0->f11 = 0;
+    gShipScreen->f11 = 0;
 }

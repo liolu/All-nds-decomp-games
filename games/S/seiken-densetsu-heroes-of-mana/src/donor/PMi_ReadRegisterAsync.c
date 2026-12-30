@@ -24,7 +24,7 @@ inline u32 PMi_MakeData1(u32 bit, u32 seq, u32 command, u32 data) {
 }
 extern BOOL PMi_Lock(void);
 extern PMiWork data_0203c464;
-extern PMData16 data_0203c48c[5];
+extern PMData16 PMi_ReadRegisterWork[5];
 BOOL PMi_Lock(void);
 u32 PMi_ReadRegisterAsync(u16 registerAddr, u16 *buffer, PMCallback callback, void *arg) {
     u32 pxi_send_data;
@@ -38,8 +38,8 @@ u32 PMi_ReadRegisterAsync(u16 registerAddr, u16 *buffer, PMCallback callback, vo
         data_0203c464.callbackArg = (arg);
     } while (0);
 
-    data_0203c48c[registerAddr].flag   = 0;
-    data_0203c48c[registerAddr].buffer = buffer;
+    PMi_ReadRegisterWork[registerAddr].flag   = 0;
+    PMi_ReadRegisterWork[registerAddr].buffer = buffer;
 
     pxi_send_data = PMi_MakeData1(0x02000000 | 0x01000000, 0, 0x0065, registerAddr);
     PMi_SendPxiData(pxi_send_data);

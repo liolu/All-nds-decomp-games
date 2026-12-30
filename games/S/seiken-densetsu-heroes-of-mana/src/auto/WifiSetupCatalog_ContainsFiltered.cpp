@@ -9,25 +9,25 @@ struct VE {
     virtual void f6();
     virtual s32 f7();
 };
-extern "C" s32 WifiSetupCatalog_ContainsFiltered(u8 *arg0, s32 arg1);
-extern "C" s32 WifiSetupCatalog_ContainsFiltered(u8 *arg0, s32 arg1) {
+extern "C" s32 WifiSetupCatalog_ContainsFiltered(u8 *self, s32 offerId);
+extern "C" s32 WifiSetupCatalog_ContainsFiltered(u8 *self, s32 offerId) {
     u8 *base;
     s32 i;
     s32 idx;
     s32 ret;
     u8 *obj;
     i = 0;
-    if (*(s32 *) (arg0 + 0x1b50) > 0) {
-        base = arg0 + 0x89c;
+    if (*(s32 *) (self + 0x1b50) > 0) {
+        base = self + 0x89c;
         do {
-            idx = ((s32 *) (*(u8 **) (arg0 + 0x1b54)))[i];
+            idx = ((s32 *) (*(u8 **) (self + 0x1b54)))[i];
             obj = base + idx * 440;
             ret = ((VE *) obj)->f7();
-            if (arg1 == ret) {
+            if (offerId == ret) {
                 return 1;
             }
             i += 1;
-        } while (i < *(s32 *) (arg0 + 0x1b50));
+        } while (i < *(s32 *) (self + 0x1b50));
     }
     return 0;
 }

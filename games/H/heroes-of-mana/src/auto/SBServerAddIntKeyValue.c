@@ -1,12 +1,12 @@
 #include "m2c.h"
 
-M2C_UNK sprintf(M2C_UNK *, M2C_UNK *);        /* extern */
-M2C_UNK SBServerAddKeyValue(M2C_UNK, M2C_UNK, M2C_UNK *); /* extern */
+s32 sprintf(s32 *, s32 *);
+s32 SBServerAddKeyValue(s32, s32, s32 *);
 extern M2C_UNK data_ov123_020dbd90;
 
-void SBServerAddIntKeyValue(M2C_UNK arg0, M2C_UNK arg1) {
-    u8 sp0[20];
+void SBServerAddIntKeyValue(s32 server, s32 key) {
+    u8 valueStr[20];
 
-    sprintf(sp0, &data_ov123_020dbd90);
-    SBServerAddKeyValue(arg0, arg1, sp0);
+    sprintf(valueStr, &data_ov123_020dbd90);
+    SBServerAddKeyValue(server, key, valueStr);
 }

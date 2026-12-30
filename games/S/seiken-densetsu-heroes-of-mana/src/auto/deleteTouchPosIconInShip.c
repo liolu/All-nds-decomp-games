@@ -1,12 +1,12 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
+#include "ov109_state.h"
 
-M2C_UNK deleteComObj(void *);                /* extern */
-extern void *data_ov109_020e54c0;
+s32 deleteComObj(void *);
 
 void deleteTouchPosIconInShip(void) {
-    if (M2C_FIELD(data_ov109_020e54c0, s32 *, 0x48) != 0) {
-        deleteComObj(data_ov109_020e54c0 + 0x48);
-        M2C_FIELD(data_ov109_020e54c0, s32 *, 0x48) = 0;
+    if (gShipScreen->touchIcon != 0) {
+        deleteComObj(((u8 *) gShipScreen) + 0x48);
+        gShipScreen->touchIcon = 0;
     }
 }

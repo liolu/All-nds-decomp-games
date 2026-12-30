@@ -1,10 +1,11 @@
 #include "m2c.h"
+#include "ov114_state.h"
 
-M2C_UNK CARD_UnlockBackup(u16);                     /* extern */
-M2C_UNK OS_ReleaseLockID(u16);                         /* extern */
-extern M2C_UNK data_ov114_020e6680;
+s32 CARD_UnlockBackup(u16);
+s32 OS_ReleaseLockID(u16);
+extern SaveSelectBackup sSaveSelectBackup;
 
 void SaveSelect_UnlockBackup(void) {
-    CARD_UnlockBackup((u16) M2C_FIELD(&data_ov114_020e6680, s32 *, 4));
-    OS_ReleaseLockID((u16) M2C_FIELD(&data_ov114_020e6680, s32 *, 4));
+    CARD_UnlockBackup((u16) sSaveSelectBackup.lockId);
+    OS_ReleaseLockID((u16) sSaveSelectBackup.lockId);
 }

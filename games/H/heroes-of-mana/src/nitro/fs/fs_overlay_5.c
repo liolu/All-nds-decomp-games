@@ -1,13 +1,13 @@
 #include "m2c.h"
 
-s32 FS_LoadOverlayInfo(M2C_UNK *, M2C_UNK, M2C_UNK);
+s32 FS_LoadOverlayInfo(s32 *, s32, s32);
 
-s32 FS_UnloadOverlayImage(M2C_UNK *);
+s32 FS_UnloadOverlayImage(s32 *);
 
-s32 FS_UnloadOverlay(M2C_UNK arg0, M2C_UNK arg1) {
-    u8 sp0[44];
+s32 FS_UnloadOverlay(s32 target, s32 overlayId) {
+    u8 overlayInfo[44];
 
-    if ((FS_LoadOverlayInfo(sp0, arg0, arg1) == 0) || (FS_UnloadOverlayImage(sp0) == 0)) {
+    if ((FS_LoadOverlayInfo(overlayInfo, target, overlayId) == 0) || (FS_UnloadOverlayImage(overlayInfo) == 0)) {
         return 0;
     }
     return 1;

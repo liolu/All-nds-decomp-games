@@ -40,14 +40,14 @@ s32 SBServerGetIntValueA(s32, u8 *, s32);
 s32 ServerBrowserGetServer(s32, s32);
 G *DWCi_GetMatchWork(void);
 s32 DWCi_SendMatchCommand(s32, s32, s32, u16, S *, s32);
-s32 DWCi_SendReservationRequest(s32 arg0, s32 arg1) {
-    S sp;
+s32 DWCi_SendReservationRequest(s32 profileId, s32 force) {
+    S request;
     s32 r4;
     s32 r6;
-    if (arg1 != 0 || (DWCi_GetMatchWork()->f1C == 0 && DWCi_GetMatchWork()->f1A == 0)) {
+    if (force != 0 || (DWCi_GetMatchWork()->f1C == 0 && DWCi_GetMatchWork()->f1A == 0)) {
         DWCi_GetMatchWork()->f1BC = 1;
         DWCi_GetMatchWork()->f1C0 = OS_GetTick();
-        DWCi_GetMatchWork()->fF4  = arg0;
+        DWCi_GetMatchWork()->fF4  = profileId;
         return 0;
     }
     if (DWCi_GetMatchWork()->f15 == 0) {
@@ -59,11 +59,11 @@ s32 DWCi_SendReservationRequest(s32 arg0, s32 arg1) {
         r4                        = 1;
     } else {
         if (DWCi_GetMatchWork()->f15 == 1) {
-            DWCi_GetMatchWork()->fF4 = arg0;
+            DWCi_GetMatchWork()->fF4 = profileId;
         }
-        DWCi_GetMatchWork()->f204 = arg0;
-        sp.b                      = DWCi_GetMatchWork()->f1C;
-        sp.c                      = DWCi_GetMatchWork()->f1A;
+        DWCi_GetMatchWork()->f204 = profileId;
+        request.b                 = DWCi_GetMatchWork()->f1C;
+        request.c                 = DWCi_GetMatchWork()->f1A;
         r4                        = 3;
     }
     DWCi_GetMatchWork()->f1C8 = 0x1770;
@@ -76,7 +76,7 @@ s32 DWCi_SendReservationRequest(s32 arg0, s32 arg1) {
         } else {
             r7 = 1;
         }
-        sp.a = DWCi_GetMatchWork()->f15;
-        return DWCi_SendMatchCommand(r7, arg0, DWCi_GetMatchWork()->f24, DWCi_GetMatchWork()->fA4, &sp, r4);
+        request.a = DWCi_GetMatchWork()->f15;
+        return DWCi_SendMatchCommand(r7, profileId, DWCi_GetMatchWork()->f24, DWCi_GetMatchWork()->fA4, &request, r4);
     }
 }

@@ -10,13 +10,13 @@ extern u8 TexAnimPlayer_GetFrameCount[];
 extern u8 TexAnimPlayer_GetFrame[];
 extern u8 TexAnimPlayer_Update[];
 
-u32 data_ov004_020c99bc[10] = {(u32) &TexAnimPlayer_Destruct,
-                               (u32) &TexAnimPlayer_DeleteDtor,
-                               (u32) &TexAnimPlayer_GetTexture,
-                               (u32) &TexAnimPlayer_GetPalette,
-                               (u32) &TexAnimPlayer_Reset,
-                               (u32) &TexAnimPlayer_GetFrameCount,
-                               (u32) &TexAnimPlayer_GetFrame,
-                               (u32) &TexAnimPlayer_Update,
-                               0x00000000,
-                               0x00000000};
+u32 gTexAnimPlayerVtable[10] = {(u32) &TexAnimPlayer_Destruct,
+                                (u32) &TexAnimPlayer_DeleteDtor,
+                                (u32) &TexAnimPlayer_GetTexture,
+                                (u32) &TexAnimPlayer_GetPalette,
+                                (u32) &TexAnimPlayer_Reset,
+                                (u32) &TexAnimPlayer_GetFrameCount,
+                                (u32) &TexAnimPlayer_GetFrame,
+                                (u32) &TexAnimPlayer_Update,
+                                0x00000000,
+                                0x00000000};

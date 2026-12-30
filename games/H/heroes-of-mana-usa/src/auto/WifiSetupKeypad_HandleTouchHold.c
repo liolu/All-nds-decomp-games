@@ -1,6 +1,6 @@
 /* compiler: 1.2/sp3 */
-/* near start: 6 diffs with profile "2.0/sp1p5" */
 #include "m2c.h"
+#include "ov123_state.h"
 
 typedef struct {
     u32 a;
@@ -8,22 +8,12 @@ typedef struct {
     u32 c;
 } Buf12;
 
-typedef struct {
-    u8 pad0[0x60];
-    u8 b60;
-    s8 b61;
-    u8 pad62[3];
-    u8 b65;
-    u8 b66;
-} State;
-
-extern u8 data_ov123_020d8458[];
-extern u8 data_ov123_020d7d54[];
-extern u8 data_ov123_020d7cec[];
-extern State *data_ov123_020e45a0;
-extern u8 data_ov123_020d7d1c[];
+extern u8 kFullScreenRect[];
+extern u8 sKeypadKeyPosTable[];
+extern u8 sKeypadTextBoxPos[];
+extern u8 sKeypadRepeatKeyPos[];
 extern u8 data_ov123_020d7cf4[];
-extern u8 data_ov123_020d7d24[];
+extern u8 sKeypadButtonPos[];
 extern u8 data_ov123_020d7cf8[];
 
 s32 DWCi_TPlCheck(void *);
@@ -40,50 +30,50 @@ void WifiSetupKeypad_HandleTouchHold(void) {
     s32 k;
     Buf12 sp;
 
-    if (DWCi_TPlCheck(data_ov123_020d8458) == 0) {
+    if (DWCi_TPlCheck(kFullScreenRect) == 0) {
         goto fail;
     }
-    p = data_ov123_020d7d54;
+    p = sKeypadKeyPosTable;
     for (i = 0; i < 10; i++, p += 4) {
-        DWCi_Coord2Rect(p, data_ov123_020d7cec, &sp);
+        DWCi_Coord2Rect(p, sKeypadTextBoxPos, &sp);
         if (DWCi_TPlCheck(&sp) != 0) {
-            if (data_ov123_020e45a0->b61 != i) {
+            if (sKeypad->touchedKey != i) {
                 goto fail;
             }
             WifiSetupKeypad_SetHoveredKey(i);
             goto end;
         }
     }
-    q = data_ov123_020d7d1c;
+    q = sKeypadRepeatKeyPos;
     for (j = 0; j < 2; j++, q += 4) {
         DWCi_Coord2Rect(q, data_ov123_020d7cf4, &sp);
         if (DWCi_TPlCheck(&sp) != 0) {
-            if (data_ov123_020e45a0->b61 != j + 10) {
+            if (sKeypad->touchedKey != j + 10) {
                 goto fail;
             }
             WifiSetupKeypad_SetHoveredKey(j + 10);
             if (j != 0) {
                 goto end;
             }
-            data_ov123_020e45a0->b65++;
-            if (data_ov123_020e45a0->b65 < 0x28) {
+            sKeypad->repeatCount++;
+            if (sKeypad->repeatCount < 0x28) {
                 return;
             }
-            if (data_ov123_020e45a0->b66 == 0) {
+            if (sKeypad->canDelete == 0) {
                 WifiSetupSound_Play(9);
-                data_ov123_020e45a0->b61 = -1;
+                sKeypad->touchedKey = -1;
                 return;
             }
-            data_ov123_020e45a0->b60 = 0x10;
-            data_ov123_020e45a0->b65 -= 7;
+            sKeypad->input = 0x10;
+            sKeypad->repeatCount -= 7;
             return;
         }
     }
-    r = data_ov123_020d7d24;
+    r = sKeypadButtonPos;
     for (k = 0; k < 2; k++, r += 4) {
         DWCi_Coord2Rect(r, data_ov123_020d7cf8, &sp);
         if (DWCi_TPlCheck(&sp) != 0) {
-            if (data_ov123_020e45a0->b61 != k + 12) {
+            if (sKeypad->touchedKey != k + 12) {
                 goto fail;
             }
             WifiSetupKeypad_SetHoveredKey(k + 12);
@@ -93,5 +83,5 @@ void WifiSetupKeypad_HandleTouchHold(void) {
 fail:
     WifiSetupKeypad_SetHoveredKey(-1);
 end:
-    data_ov123_020e45a0->b65 = 0;
+    sKeypad->repeatCount = 0;
 }

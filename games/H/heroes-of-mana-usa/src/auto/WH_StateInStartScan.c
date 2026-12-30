@@ -2,59 +2,58 @@
 #include "m2c.h"
 typedef struct {
     u8 pad[4];
-    u16 f4;
+    u16 channel;
     u8 pad1[0xA];
-    s32 f10;
+    s32 state;
     u8 pad2[0x6C];
-    void *f80;
-    volatile u16 f84;
-    u16 f86;
-} W;
+    void *bssDesc;
+    volatile u16 scanChannel;
+    u16 scanPeriod;
+} WhScanView;
 void WH_SetError(s32);
 u16 WM_GetAllowedChannel(void);
 u16 WM_GetDispersionScanPeriod(void);
 s32 WM_StartScan(void *, void *);
 void OS_Terminate(void);
 extern u8 WH_StateOutStartScan;
-extern W data_ov003_020b6440;
-extern u8 data_ov003_020b64c0;
-extern u8 data_ov003_020b6520;
+extern WhScanView gWhWork;
+extern u8 sScanParam;
+extern u8 sBssDesc;
 
 s32 WH_StateInStartScan(void) {
-    s32 r;
-    s32 ch;
-    (void) (data_ov003_020b6440.f10 == 2 || (OS_Terminate(), 0));
-    ch = WM_GetAllowedChannel();
-    if (ch == 0x8000) {
+    s32 result;
+    s32 allowed;
+    (void) (gWhWork.state == 2 || (OS_Terminate(), 0));
+    allowed = WM_GetAllowedChannel();
+    if (allowed == 0x8000) {
         WH_SetError(3);
-        r = 0;
-    } else if (ch == 0) {
+        result = 0;
+    } else if (allowed == 0) {
         WH_SetError(0x16);
-        r = 0;
+        result = 0;
     } else {
-        if (data_ov003_020b6440.f4 == 0) {
-        loop:
-            data_ov003_020b6440.f84 = data_ov003_020b6440.f84 + 1;
-            if (data_ov003_020b6440.f84 > 0x10) {
-                data_ov003_020b6440.f84 = 1;
+        if (gWhWork.channel == 0) {
+            for (;;) {
+                gWhWork.scanChannel += 1;
+                if (gWhWork.scanChannel > 0x10) {
+                    gWhWork.scanChannel = 1;
+                }
+                if (allowed & (1 << (gWhWork.scanChannel - 1))) {
+                    break;
+                }
             }
-            if (ch & (1 << (data_ov003_020b6440.f84 - 1))) {
-                goto done;
-            }
-            goto loop;
         } else {
-            data_ov003_020b6440.f84 = data_ov003_020b6440.f4;
+            gWhWork.scanChannel = gWhWork.channel;
         }
-    done:
-        data_ov003_020b6440.f86 = WM_GetDispersionScanPeriod();
-        data_ov003_020b6440.f80 = &data_ov003_020b6520;
-        r                       = WM_StartScan(&WH_StateOutStartScan, &data_ov003_020b64c0);
-        if (r == 2) {
-            r = 1;
+        gWhWork.scanPeriod = WM_GetDispersionScanPeriod();
+        gWhWork.bssDesc    = &sBssDesc;
+        result             = WM_StartScan(&WH_StateOutStartScan, &sScanParam);
+        if (result == 2) {
+            result = 1;
         } else {
-            WH_SetError(r);
-            r = 0;
+            WH_SetError(result);
+            result = 0;
         }
     }
-    return r;
+    return result;
 }

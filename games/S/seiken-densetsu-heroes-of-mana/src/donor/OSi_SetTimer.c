@@ -1,5 +1,5 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_0200af20 from code-lyoko/src/donor/func_0200af20.c (same code in another game of this workspace), reused by
+/* Os_SetAlarmTimer from https://github.com/RonyxDumb/mkds src/arm9/0200fb80_Os_SetAlarmTimer.c (license: none), reused by
  * tools/donor_match.py */
 typedef unsigned short int u16;
 typedef unsigned long u32;

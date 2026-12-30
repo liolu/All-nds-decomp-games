@@ -1,171 +1,147 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
 typedef struct {
-    s32 n;
-    s32 v[16];
-    s32 f[16];
-} Det;
+    s32 count;
+    s32 types[16];
+    s32 locked[16];
+} FacilityList;
 
 typedef struct {
-    u32 lo : 4;
-    u32 b4 : 4;
-    u32 b8 : 1;
-    u32 rest : 23;
-    u32 w4;
-} Ent;
+    u32 state : 4;
+    u32 position : 4;
+    u32 unk_8 : 1;
+    u32 unk_9 : 23;
+    u32 unk_4;
+} FacilityFlags;
 
-typedef struct {
-    u8 pad0[0x210];
-    u32 money : 14;
-    u32 m14 : 14;
-    u32 lock : 1;
-    u32 m29 : 3;
-    u32 k0 : 3;
-    u32 k1 : 3;
-    u32 k2 : 3;
-    u32 k3 : 3;
-    u32 k4 : 3;
-    u32 k5 : 3;
-    u32 k18 : 14;
-    union {
-        u32 w;
-        struct {
-            u32 lo : 8;
-            u32 b8 : 1;
-            u32 b9 : 1;
-            u32 r : 22;
-        } b;
-    } mask;
-    Ent ent[9];
-} House;
+extern u8 sBuildOrderTable[];
 
-extern u8 data_ov003_020a3c44[];
-
-u32 GetHouseBuildCost(House *h, s32 kind);
+u32 GetHouseBuildCost(Nation *nation, s32 kind);
 void OS_Terminate(void);
 void MIi_CpuCopy16(const void *src, void *dst, u32 size);
 
-s32 GetCanBuildHouseDetail(House *h, Det *out) {
-    Det tmp;
-    Ent *e;
+s32 GetCanBuildHouseDetail(Nation *nation, FacilityList *out) {
+    FacilityList sorted;
+    FacilityFlags *slot;
     s32 i;
     s32 j;
-    s32 ok;
-    u32 mask;
+    s32 locked;
+    u32 spiritMask;
     u32 cost;
 
-    out->n = 0;
-    e      = h->ent;
-    for (i = 0; i < 9; i++, e++) {
-        if (e->lo != 0) {
+    out->count = 0;
+    slot       = (FacilityFlags *) nation->facilities;
+    for (i = 0; i < 9; i++, slot++) {
+        if (slot->state != 0) {
             continue;
         }
-        if (e->b8 != 0) {
+        if (slot->unk_8 != 0) {
             continue;
         }
         if (i == 8) {
-            if (h->lock) {
+            if (nation->autoBuild) {
                 continue;
             }
-            mask = h->mask.w;
+            spiritMask = nation->spiritMask;
             for (j = 0; j < 8; j++) {
                 if (j == 1) {
                     continue;
                 }
-                if (!(mask & (1 << j))) {
+                if (!(spiritMask & (1 << j))) {
                     continue;
                 }
-                cost = GetHouseBuildCost(h, j + 8);
-                ok   = 1;
-                if (cost <= h->money) {
-                    ok = 0;
+                cost   = GetHouseBuildCost(nation, j + 8);
+                locked = 1;
+                if (cost <= nation->gaia) {
+                    locked = 0;
                 }
-                if (out->n >= 16) {
+                if (out->count >= 16) {
                     OS_Terminate();
                 }
-                out->v[out->n] = j + 8;
-                out->f[out->n] = ok;
-                out->n++;
+                out->types[out->count]  = j + 8;
+                out->locked[out->count] = locked;
+                out->count++;
             }
             continue;
         }
-        if (!h->lock) {
+        if (!nation->autoBuild) {
             switch (i) {
                 case 7:
-                    if (h->k0 != 0) {
+                    if (nation->levelFacility7 != 0) {
                         break;
                     }
                     continue;
                 case 0:
-                    if (h->k1 != 0) {
+                    if (nation->levelFacility0 != 0) {
                         break;
                     }
                     continue;
                 case 1:
-                    if (h->k2 != 0) {
+                    if (nation->levelFacility1 != 0) {
                         break;
                     }
                     continue;
                 case 3:
-                    if (h->k3 != 0) {
+                    if (nation->levelFacility3 != 0) {
                         break;
                     }
                     continue;
                 case 2:
-                    if (h->k4 != 0) {
+                    if (nation->levelFacility2 != 0) {
                         break;
                     }
                     continue;
                 case 5:
-                    if (h->k5 != 0) {
+                    if (nation->levelFacility5 != 0) {
                         break;
                     }
                     continue;
                 case 6:
-                    if (h->mask.b.b9 != 0) {
+                    if (nation->levelFacility6 != 0) {
                         break;
                     }
                     continue;
                 case 4:
-                    if (h->mask.b.b8 != 0) {
+                    if (nation->levelFacility4 != 0) {
                         break;
                     }
                     continue;
             }
         }
-        ok = 1;
-        if (GetHouseBuildCost(h, i) <= h->money) {
-            ok = 0;
+        locked = 1;
+        if (GetHouseBuildCost(nation, i) <= nation->gaia) {
+            locked = 0;
         }
-        if (out->n >= 16) {
+        if (out->count >= 16) {
             OS_Terminate();
         }
-        out->v[out->n] = i;
-        out->f[out->n] = ok;
-        out->n++;
+        out->types[out->count]  = i;
+        out->locked[out->count] = locked;
+        out->count++;
     }
-    if (out->n == 0) {
+    if (out->count == 0) {
         return 0;
     }
-    tmp.n = 0;
+    sorted.count = 0;
     for (i = 0; i < 16; i++) {
-        for (j = 0; j < out->n; j++) {
-            if (data_ov003_020a3c44[i] == out->v[j]) {
-                tmp.v[tmp.n] = out->v[j];
-                tmp.f[tmp.n] = out->f[j];
-                tmp.n++;
-                out->v[j] = -1;
+        for (j = 0; j < out->count; j++) {
+            if (sBuildOrderTable[i] == out->types[j]) {
+                sorted.types[sorted.count]  = out->types[j];
+                sorted.locked[sorted.count] = out->locked[j];
+                sorted.count++;
+                out->types[j] = -1;
             }
         }
     }
-    for (j = 0; j < out->n; j++) {
-        if (out->v[j] >= 0) {
-            tmp.v[tmp.n] = out->v[j];
-            tmp.f[tmp.n] = out->f[j];
-            tmp.n++;
+    for (j = 0; j < out->count; j++) {
+        if (out->types[j] >= 0) {
+            sorted.types[sorted.count]  = out->types[j];
+            sorted.locked[sorted.count] = out->locked[j];
+            sorted.count++;
         }
     }
-    MIi_CpuCopy16(&tmp, out, sizeof(Det));
+    MIi_CpuCopy16(&sorted, out, sizeof(FacilityList));
     return 1;
 }

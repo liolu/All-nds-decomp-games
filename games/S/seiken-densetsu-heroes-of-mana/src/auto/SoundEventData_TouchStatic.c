@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK SoundEventData_GetStaticClassSlot();                      /* extern */
+s32 SoundEventData_GetStaticClassSlot();
 
 void SoundEventData_TouchStatic(void) {
     SoundEventData_GetStaticClassSlot();

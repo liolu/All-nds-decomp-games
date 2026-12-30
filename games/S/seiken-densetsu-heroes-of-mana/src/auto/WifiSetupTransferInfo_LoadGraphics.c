@@ -1,10 +1,11 @@
 /* compiler: 1.2/sp2p3 */
+#include "hwregs.h"
 #include "m2c.h"
 
 void WifiSetupTransferInfo_LoadGraphics(void) {
-    *(u16 *) 0x04001008 = (*(u16 *) 0x04001008 & ~3) | 3;
-    *(u16 *) 0x0400100A = (*(u16 *) 0x0400100A & ~3) | 3;
-    *(u16 *) 0x04000008 = (*(u16 *) 0x04000008 & ~3) | 3;
-    *(u16 *) 0x0400000A = (*(u16 *) 0x0400000A & ~3) | 3;
-    *(u16 *) 0x0400000C = (*(u16 *) 0x0400000C & ~3) | 3;
+    *(u16 *) REG_DB_BG0CNT_ADDR = (*(u16 *) REG_DB_BG0CNT_ADDR & ~3) | 3;
+    *(u16 *) REG_DB_BG1CNT_ADDR = (*(u16 *) REG_DB_BG1CNT_ADDR & ~3) | 3;
+    *(u16 *) REG_BG0CNT_ADDR    = (*(u16 *) REG_BG0CNT_ADDR & ~3) | 3;
+    *(u16 *) REG_BG1CNT_ADDR    = (*(u16 *) REG_BG1CNT_ADDR & ~3) | 3;
+    *(u16 *) REG_BG2CNT_ADDR    = (*(u16 *) REG_BG2CNT_ADDR & ~3) | 3;
 }

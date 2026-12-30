@@ -237,8 +237,8 @@ FS_CommandResult FSi_ReadDirCommand(UnkFsFile *file) {
     if (ret != FS_RESULT_SUCCESS) {
         return ret;
     }
-    entry->unk_10 = (u32) (len & 0x7F);
-    entry->unk_0c = (u32) ((len >> 7) & 1);
+    entry->unk_10 = len & 0x7F;
+    entry->unk_0c = (len >> 7) & 1;
     if (entry->unk_10 == 0) {
         return FS_RESULT_FAILURE;
     }

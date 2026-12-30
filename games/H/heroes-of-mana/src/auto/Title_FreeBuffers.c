@@ -1,30 +1,29 @@
 #include "m2c.h"
+#include "ov113_state.h"
 
-M2C_UNK OS_FreeToHeap(s32, M2C_UNK, s32);           /* extern */
-extern M2C_UNK data_ov113_020e4940;
+s32 OS_FreeToHeap(s32, s32, s32);
+extern TitleState sTitleState;
 
-typedef struct {
-    u8 pad[0x418];
-    s32 arr[4];
-} Data4944;
-
-extern Data4944 data_ov113_020e4944;
+typedef struct TitleBuffers {
+    u8 unk_0[0x418];
+    s32 screenBuffers[4];
+} TitleBuffers;
 
 u32 Title_FreeBuffers(void) {
     s32 i;
-    u32 temp;
+    u32 loaded;
 
     for (i = 0; i < 4; i++) {
-        OS_FreeToHeap(0, -1, data_ov113_020e4944.arr[i]);
+        OS_FreeToHeap(0, -1, (*(TitleBuffers *) &sTitleWork).screenBuffers[i]);
     }
-    temp = (u32) (M2C_FIELD(&data_ov113_020e4940, s32 *, 0x414) << 0x13) >> 0x1F;
-    if (temp == 0) {
-        return temp;
+    loaded = sTitleState.unk_414_12;
+    if (loaded == 0) {
+        return loaded;
     }
-    OS_FreeToHeap(0, -1, M2C_FIELD(&data_ov113_020e4940, s32 *, 0xA2C));
-    OS_FreeToHeap(0, -1, M2C_FIELD(&data_ov113_020e4940, s32 *, 0xA30));
-    OS_FreeToHeap(0, -1, M2C_FIELD(&data_ov113_020e4940, s32 *, 0xA34));
-    OS_FreeToHeap(0, -1, M2C_FIELD(&data_ov113_020e4940, s32 *, 0xA38));
-    M2C_FIELD(&data_ov113_020e4940, s32 *, 0x414) = (s32) (M2C_FIELD(&data_ov113_020e4940, s32 *, 0x414) & ~0x1000);
-    return (u32) &data_ov113_020e4940;
+    OS_FreeToHeap(0, -1, sTitleState.animTable);
+    OS_FreeToHeap(0, -1, sTitleState.animTable2);
+    OS_FreeToHeap(0, -1, sTitleState.animTable3);
+    OS_FreeToHeap(0, -1, sTitleState.animTable4);
+    sTitleState.unk_414_12 = 0;
+    return (u32) &sTitleState;
 }

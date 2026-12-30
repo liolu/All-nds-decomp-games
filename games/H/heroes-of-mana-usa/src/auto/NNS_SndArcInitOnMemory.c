@@ -1,5 +1,4 @@
 /* compiler: 1.2/sp3 */
-/* near start: 3 diffs with profile "1.2/sp3" */
 #include "m2c.h"
 typedef struct {
     u8 pad0[0x10];

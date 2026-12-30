@@ -1,34 +1,11 @@
-#include "m2c.h"
+#include "game_state.h"
 
 typedef struct Arr7 {
     s32 w[7];
 } Arr7;
 
-typedef struct G0 {
-    u8 pad[0xd0];
-    u32 b0 : 5;
-    u32 f5 : 1;
-    u32 b6 : 7;
-    u32 f13 : 4;
-    u32 rest : 15;
-    u32 id : 16;
-    u32 rest2 : 16;
-} G0;
-
-typedef struct G1 {
-    u8 pad[0x90];
-    s32 v90;
-} G1;
-
-typedef struct G2 {
-    u8 pad[0x760];
-    u32 b0 : 1;
-    u32 rest : 31;
-} G2;
-
-extern Arr7 data_ov061_020cb86c;
-extern Arr7 data_ov061_020cb888;
-extern void *data_ov000_0204d468;
+extern Arr7 gScenario56PartyXTable;
+extern Arr7 gScenario56PartyZTable;
 
 extern void InitializeOtherKuniAndUnit(void);
 extern void InitializeKuniAndUnit(void);
@@ -73,16 +50,16 @@ void Scenario56_Main(void) {
     Arr7 lb;
     s32 flag;
 
-    la   = data_ov061_020cb86c;
-    lb   = data_ov061_020cb888;
+    la   = gScenario56PartyXTable;
+    lb   = gScenario56PartyZTable;
     flag = 0;
     while (1) {
-        switch (((G0 *) data_ov000_0204d468)->id) {
+        switch (gBattle->step) {
             default:
                 InitializeOtherKuniAndUnit();
-                if (((G0 *) data_ov000_0204d468)->f5 != 0) {
+                if (gBattle->flag_D0_5) {
                     InitializeKuniAndUnit();
-                    ((G1 *) data_ov000_0204d468)->v90 = 0x1a;
+                    gBattle->storyProgress = 0x1a;
                     SG_setParty();
                 }
                 Routine_FadeOutAll();
@@ -98,7 +75,7 @@ void Scenario56_Main(void) {
                 MTG_BGM_FadeOutAndChange(0x28);
                 ObjSet_allclear();
                 SetUpCarisumaSally();
-                ((G0 *) data_ov000_0204d468)->f13 = 3;
+                gBattle->mode_D0_13 = 3;
                 Routine_SetEvPosMode(2);
                 SelectCarisumaChar();
                 Routine_SetEvPos(0);
@@ -116,24 +93,24 @@ void Scenario56_Main(void) {
                 EventDurringTitle(0x15e1);
             case 0x15e1:
                 if (GetUnitStatus(0xb) == 0) {
-                    ((G0 *) data_ov000_0204d468)->id = 0x163c;
+                    gBattle->step = 0x163c;
                     continue;
                 }
                 if (CheckAllDeathStatusRect(0, 10) != 0) {
-                    ((G0 *) data_ov000_0204d468)->id = 0x163e;
+                    gBattle->step = 0x163e;
                     continue;
                 }
                 if (CheckAllDeathStatusRect(0xf08, 0xf20) != 0) {
-                    ((G0 *) data_ov000_0204d468)->id = 0x1642;
+                    gBattle->step = 0x1642;
                     continue;
                 }
                 if (MTG_Check_Live_No(0xf08, 0xf20) <= 10 && flag == 0) {
                     flag = 1;
                     Scenario56_SetEnemyAiOrder(3);
                 }
-                ((G2 *) data_ov000_0204d468)->b0 = 0;
+                gBattle->scriptAwake = 0;
                 OS_SleepThread(0);
-                ((G0 *) data_ov000_0204d468)->id = 0x15e1;
+                gBattle->step = 0x15e1;
                 continue;
             case 0x163c:
                 MTG_StartEvent();

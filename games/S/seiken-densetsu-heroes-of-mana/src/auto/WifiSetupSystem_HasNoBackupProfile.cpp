@@ -9,10 +9,10 @@ struct VC0 {
     virtual s32 f6();
 };
 
-extern "C" void *data_ov123_020dfca8;
+extern "C" void *sWifiSystem;
 
 extern "C" s32 WifiSetupSystem_HasNoBackupProfile(void) {
-    if (((VC0 *) ((u8 *) data_ov123_020dfca8 + 0xEFC))->f6() == 0) {
+    if (((VC0 *) ((u8 *) sWifiSystem + 0xEFC))->f6() == 0) {
         return 1;
     }
     return 0;

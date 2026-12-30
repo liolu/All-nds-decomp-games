@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK WifiSetupTask_FreeNow();                      /* extern */
+s32 WifiSetupTask_FreeNow();
 
 void WifiSetupTask_Destroy(void) {
     WifiSetupTask_FreeNow();

@@ -1,10 +1,10 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK WifiSetupApp_SetStateFunc(M2C_UNK *);             /* extern */
-s32 WifiSetupDialog_IsOpen();                          /* extern */
-M2C_UNK WifiSetupFade_Start(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-extern M2C_UNK WifiSetupTestPrompt_End;
+s32 WifiSetupApp_SetStateFunc(s32 *);
+s32 WifiSetupDialog_IsOpen();
+s32 WifiSetupFade_Start(s32, s32, s32, s32);
+extern s32 WifiSetupTestPrompt_End;
 
 void WifiSetupTestPrompt_WaitDialogClosed(void) {
     if (WifiSetupDialog_IsOpen() != 0) {

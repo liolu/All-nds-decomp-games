@@ -11,7 +11,7 @@ void WcmCpsifUnlockMutexInIRQ(S *p) {
     if (p->c != &OS_IrqHandler) {
         return;
     }
-    p->d = p->d - 1;
+    p->d -= 1;
     if (p->d != 0) {
         return;
     }

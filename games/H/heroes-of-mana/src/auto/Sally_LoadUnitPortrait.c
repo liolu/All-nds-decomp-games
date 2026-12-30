@@ -17,7 +17,7 @@ void *OS_AllocFromHeap(s32, s32, u32);
 void FS_InitFile(FSFile *);
 void FS_CloseFile(FSFile *);
 void FS_ReadFile(FSFile *, void *, u32);
-extern s32 data_ov112_020ec524[];
+extern s32 gSallyAssetPathTable[];
 void Sally_LoadUnitPortrait(s32 idx) {
     FSFile file;
     u32 off;
@@ -26,11 +26,11 @@ void Sally_LoadUnitPortrait(s32 idx) {
     u8 *buf2;
     u32 size;
     u8 *d;
-    t = data_ov112_020ec524[2];
+    t = gSallyAssetPathTable[2];
     if (idx == 0x3C) {
         idx = 0;
     } else {
-        idx = idx - 1;
+        idx -= 1;
     }
     FS_InitFile(&file);
     FS_OpenFile(&file, t);

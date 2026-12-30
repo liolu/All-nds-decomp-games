@@ -1,17 +1,22 @@
 #include "m2c.h"
+#include "ov004_state.h"
 
-extern M2C_UNK data_ov004_020cabf0;
+/* the manager with the counter that follows the scene list */
+typedef struct {
+    u8 pad_0[0x658];
+    s32 unk_658;
+} AikyoEffectManagerView;
 
 void AikyoEffect_TickVBlank(void) {
-    s32 var_r1;
+    s32 vblankCount;
 
-    if ((s32) M2C_FIELD(&data_ov004_020cabf0, s32 *, 0x650) <= 0) {
+    if (gAikyoEffectManager.sceneCount <= 0) {
         return;
     }
-    var_r1                                        = M2C_FIELD(&data_ov004_020cabf0, s32 *, 0x658) + 1;
-    M2C_FIELD(&data_ov004_020cabf0, s32 *, 0x658) = var_r1;
-    if (var_r1 >= 6) {
-        var_r1 = 6;
+    vblankCount = ((AikyoEffectManagerView *) &gAikyoEffectManager)->unk_658 + 1;
+    ((AikyoEffectManagerView *) &gAikyoEffectManager)->unk_658 = vblankCount;
+    if (vblankCount >= 6) {
+        vblankCount = 6;
     }
-    M2C_FIELD(&data_ov004_020cabf0, s32 *, 0x658) = var_r1;
+    ((AikyoEffectManagerView *) &gAikyoEffectManager)->unk_658 = vblankCount;
 }

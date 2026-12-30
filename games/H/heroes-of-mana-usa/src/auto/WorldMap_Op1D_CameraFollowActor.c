@@ -1,15 +1,15 @@
 #include "m2c.h"
+#include "ov111_state.h"
 
-s32 WorldMap_ReadScriptU16(M2C_UNK);                   /* extern */
-M2C_UNK WorldMap_ClearCameraFollow();                      /* extern */
-extern M2C_UNK data_ov111_020f13a0;
-extern void *data_ov111_020f1bb8;
+s32 WorldMap_ReadScriptU16(s32);
+s32 WorldMap_ClearCameraFollow();
+extern WorldMapScriptActor *sWorldMapScript;
 
 void WorldMap_Op1D_CameraFollowActor(void) {
-    s32 temp_r1;
+    s32 actor;
 
     WorldMap_ClearCameraFollow();
-    temp_r1                          = (WorldMap_ReadScriptU16(1) * 0x510) + M2C_FIELD(&data_ov111_020f13a0, s32 *, 4);
-    M2C_FIELD(temp_r1, u16 *, 0x50E) = (u16) (M2C_FIELD(temp_r1, u16 *, 0x50E) | 8);
-    M2C_FIELD(data_ov111_020f1bb8, u16 *, 0x50C) = (u16) (M2C_FIELD(data_ov111_020f1bb8, u16 *, 0x50C) + 3);
+    actor                          = &sWorldMapActors.units[WorldMap_ReadScriptU16(1)];
+    M2C_FIELD(actor, u16 *, 0x50E) = (u16) (M2C_FIELD(actor, u16 *, 0x50E) | 8);
+    sWorldMapScript->posSigned     = (u16) (sWorldMapScript->posSigned + 3);
 }

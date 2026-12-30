@@ -32,7 +32,7 @@ void DWCi_RestartWithPendingServer(void);
 void DWCi_RestartMatching(s32);
 void DWCi_StopMatching(s32, s32);
 
-s32 DWCi_ProcessMatchClosing(s32 arg0, s32 arg1) {
+s32 DWCi_ProcessMatchClosing(s32 error, s32 errorCode) {
     G *g;
 
     if (DWCi_GetState() != 5) {
@@ -41,8 +41,8 @@ s32 DWCi_ProcessMatchClosing(s32 arg0, s32 arg1) {
     if (DWCi_GetMatchWork()->f15 == 2) {
         return 1;
     }
-    if (arg0 != 0) {
-        DWCi_StopMatching(arg0, arg1 + 0xFFFEC780);
+    if (error != 0) {
+        DWCi_StopMatching(error, errorCode + 0xFFFEC780);
         return 1;
     }
     DWCi_GetMatchWork()->f2D0 = 0;

@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-extern M2C_UNK data_ov004_020cf8e4;
+extern M2C_UNK gKeyingFCurveDataClass;
 
-M2C_UNK *KeyingFCurveData_GetStaticClassSlot(void) {
-    return &data_ov004_020cf8e4;
+s32 *KeyingFCurveData_GetStaticClassSlot(void) {
+    return &gKeyingFCurveDataClass;
 }

@@ -12,15 +12,15 @@ extern u8 TexturePltPool_ReleasePalette[];
 extern u8 TexturePltPoolClass_CreateInstance[];
 extern u8 TexturePltPoolClass_GetName[];
 
-u32 data_ov004_020c9688[4]  = {(u32) &TexturePltPoolClass_GetName, (u32) &TexturePltPoolClass_CreateInstance, 0x00000000,
-                               0x00000000};
-u32 data_ov004_020c9698[10] = {(u32) &TexturePltPool_Destruct,
-                               (u32) &TexturePltPool_DeleteDtor,
-                               (u32) &TexturePltPool_TouchStatic,
-                               (u32) &SharedPtrCtrl_DisposeNoop,
-                               (u32) &SharedPtrCtrl_GetDeleterNull,
-                               (u32) &TexturePltPool_Insert,
-                               (u32) &TexturePltPool_Acquire,
-                               (u32) &TexturePltPool_ReleasePalette,
-                               0x00000000,
-                               0x00000000};
+u32 gTexturePltPoolClassVtable[4] = {(u32) &TexturePltPoolClass_GetName, (u32) &TexturePltPoolClass_CreateInstance, 0x00000000,
+                                     0x00000000};
+u32 gTexturePltPoolVtable[10]     = {(u32) &TexturePltPool_Destruct,
+                                     (u32) &TexturePltPool_DeleteDtor,
+                                     (u32) &TexturePltPool_TouchStatic,
+                                     (u32) &SharedPtrCtrl_DisposeNoop,
+                                     (u32) &SharedPtrCtrl_GetDeleterNull,
+                                     (u32) &TexturePltPool_Insert,
+                                     (u32) &TexturePltPool_Acquire,
+                                     (u32) &TexturePltPool_ReleasePalette,
+                                     0x00000000,
+                                     0x00000000};

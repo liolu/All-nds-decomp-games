@@ -40,15 +40,15 @@ struct Sub1 {
     void *obj;
 };
 extern "C" {
-extern u8 *data_ov123_020e47c8;
-u16 WifiSetupSystem_GetUnlockedMapIndex(s32 arg0);
+extern u8 *sWifiSystem;
+u16 WifiSetupSystem_GetUnlockedMapIndex(s32 unlockedIndex);
 }
-extern "C" u16 WifiSetupSystem_GetUnlockedMapIndex(s32 arg0) {
-    s32 r;
-    void *y;
-    s32 w;
-    r = ((VO *) (data_ov123_020e47c8 + 0x3bc + 0x2400))->f11(arg0);
-    y = ((VP *) (data_ov123_020e47c8 + 0x3bc + 0x2400))->f9(r);
-    w = ((VR *) y)->f7();
-    return (u16) (w - 50);
+extern "C" u16 WifiSetupSystem_GetUnlockedMapIndex(s32 unlockedIndex) {
+    s32 offerIndex;
+    void *offer;
+    s32 mapIndex;
+    offerIndex = ((VO *) (sWifiSystem + 0x3bc + 0x2400))->f11(unlockedIndex);
+    offer      = ((VP *) (sWifiSystem + 0x3bc + 0x2400))->f9(offerIndex);
+    mapIndex   = ((VR *) offer)->f7();
+    return (u16) (mapIndex - 50);
 }

@@ -1,18 +1,18 @@
 #include "m2c.h"
 
-extern u16 data_ov117_020ec0a4;
+extern u16 sMemoMissionList;
 
 void Memo_ClearMissionMarks(void) {
-    s32 var_r1;
-    u16 *var_r2;
+    s32 i;
+    u16 *flags;
 
-    var_r2 = &data_ov117_020ec0a4;
-    var_r1 = 0;
+    flags = &sMemoMissionList;
+    i     = 0;
     do {
-        var_r1 += 1;
-        *var_r2 &= ~4;
-        *var_r2 &= ~8;
-        *var_r2 &= ~0x10;
-        var_r2 = (void *) ((u8 *) (u8 *) var_r2 + 2);
-    } while (var_r1 < 0x80);
+        i += 1;
+        *flags &= ~4;
+        *flags &= ~8;
+        *flags &= ~0x10;
+        flags = (void *) ((u8 *) (u8 *) flags + 2);
+    } while (i < 0x80);
 }

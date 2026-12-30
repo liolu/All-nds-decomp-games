@@ -1,13 +1,13 @@
 #include "m2c.h"
+#include "ov123_state.h"
 
-s32 WifiSetupSession_QueuePacket(void *, M2C_UNK *);         /* extern */
-extern void *data_ov123_020e4774;
-extern M2C_UNK WifiSetupRequest_OnSendDone;
+s32 WifiSetupSession_QueuePacket(void *, s32 *);
+extern s32 WifiSetupRequest_OnSendDone;
 
 void WifiSetupRequest_SendPacket(void) {
-    M2C_FIELD(data_ov123_020e4774, s32 *, 4) = 0x44535359;
-    if (WifiSetupSession_QueuePacket(data_ov123_020e4774, &WifiSetupRequest_OnSendDone) != 0) {
+    sRequestPacket->magic = 0x44535359;
+    if (WifiSetupSession_QueuePacket(((u8 *) sRequestPacket), &WifiSetupRequest_OnSendDone) != 0) {
         return;
     }
-    M2C_FIELD(data_ov123_020e4774, s32 *, 4) = 0;
+    sRequestPacket->magic = 0;
 }

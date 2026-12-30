@@ -1,56 +1,33 @@
 /* compiler: 2.0/sp1p5 -profile */
-typedef struct Src {
-    unsigned int pad0 : 8;
-    unsigned int m : 3;
-    unsigned int pad1 : 20;
-    unsigned int top : 1;
-    unsigned char pad2[0x34];
-    unsigned char b38;
-    unsigned char b39;
-    unsigned char pad3[6];
-    int i40;
-    int i44;
-    int i48;
-    unsigned char pad4[0x20];
-    int i6c;
-    int i70;
-    unsigned char pad5[0x24];
-    unsigned short s98;
-} Src;
-typedef struct Dst {
-    unsigned int a : 5;
-    unsigned int b : 3;
-    unsigned int c : 4;
-    unsigned int d : 6;
-    unsigned int e : 8;
-    unsigned int f : 1;
+#include "game_state.h"
+#include "m2c.h"
+typedef struct TrsUnitState {
+    unsigned int type : 5;
+    unsigned int dir : 3;
+    unsigned int animNo : 4;
+    unsigned int unitNo : 6;
+    unsigned int speed : 8;
+    unsigned int animOnce : 1;
     unsigned int pad : 5;
-    int i4;
-    int i8;
-    short sc;
-    short se;
-    short s10;
-} Dst;
-typedef struct Gd {
-    unsigned char pad[0x4C4];
-    unsigned char *buf;
-    unsigned char pad2[8];
-    int off;
-} Gd;
-extern Gd *data_ov000_0204d468;
+    int levelMask;
+    int cellLevelMask;
+    short x;
+    short z;
+    short y;
+} TrsUnitState;
 
-void SetObjTrsDataOne(Src *s) {
-    Dst *d = (Dst *) (data_ov000_0204d468->buf + data_ov000_0204d468->off);
-    d->a   = 0;
-    d->sc  = s->i40 >> 4;
-    d->se  = s->i48 >> 4;
-    d->s10 = s->i44 >> 4;
-    d->b   = s->m;
-    d->c   = s->b39;
-    d->d   = s->b38;
-    d->i4  = s->i6c;
-    d->i8  = s->i70;
-    d->e   = s->s98 >> 8;
-    d->f   = s->top;
-    data_ov000_0204d468->off += 0x14;
+void SetObjTrsDataOne(Unit *unit) {
+    TrsUnitState *trs  = (TrsUnitState *) (gBattle->trsData + gBattle->trsOffset);
+    trs->type          = 0;
+    trs->x             = unit->posX >> 4;
+    trs->z             = unit->posZ >> 4;
+    trs->y             = unit->posY >> 4;
+    trs->dir           = unit->dir;
+    trs->animNo        = unit->animNo;
+    trs->unitNo        = unit->unitNo;
+    trs->levelMask     = unit->levelMask;
+    trs->cellLevelMask = unit->cellLevelMask;
+    trs->speed         = (u16) unit->angleY >> 8;
+    trs->animOnce      = unit->animOnce;
+    gBattle->trsOffset += 0x14;
 }

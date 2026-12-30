@@ -1,36 +1,40 @@
 /* compiler: 1.2/sp3  */
 #include "m2c.h"
 
-s32 NNS_SndArcGetFileAddress(u32, s32);             /* extern */
-void *NNS_SndArcGetWaveArcInfo();                   /* extern */
-s32 LoadWaveArcTable(u32, M2C_UNK, M2C_UNK);           /* extern */
-s32 LoadWaveArc(u32, M2C_UNK, M2C_UNK);           /* extern */
+typedef struct WaveArcInfo {
+    u32 fileId : 24;
+    u32 flags : 8;
+} WaveArcInfo;
 
-s32 NNSi_SndArcLoadWaveArc(s32 arg0, s32 arg1, M2C_UNK arg2, M2C_UNK arg3, s32 *arg4) {
-    s32 temp_r1;
-    s32 var_r0;
-    void *temp_r0;
+s32 NNS_SndArcGetFileAddress(u32, s32);
+void *NNS_SndArcGetWaveArcInfo();
+s32 LoadWaveArcTable(u32, s32, s32);
+s32 LoadWaveArc(u32, s32, s32);
 
-    temp_r0 = NNS_SndArcGetWaveArcInfo();
-    if (temp_r0 == NULL) {
+s32 NNSi_SndArcLoadWaveArc(s32 waveArcNo, s32 loadFlag, s32 heap, s32 setAddress, s32 *outData) {
+    s32 loadBit;
+    s32 waveArcData;
+    WaveArcInfo *info;
+
+    info = NNS_SndArcGetWaveArcInfo();
+    if (info == NULL) {
         return 5;
     }
-    temp_r1 = arg1 & 4;
-    if (temp_r1 != 0) {
-        if (M2C_FIELD(temp_r0, u8 *, 3) & 1) {
-            var_r0 = LoadWaveArcTable((u32) (M2C_FIELD(temp_r0, s32 *, 0) << 8) >> 8, arg2, arg3);
+    loadBit = loadFlag & 4;
+    if (loadBit != 0) {
+        if (info->flags & 1) {
+            waveArcData = LoadWaveArcTable(info->fileId, heap, setAddress);
         } else {
-            var_r0 = LoadWaveArc((u32) (M2C_FIELD(temp_r0, s32 *, 0) << 8) >> 8, arg2, arg3);
+            waveArcData = LoadWaveArc(info->fileId, heap, setAddress);
         }
-        if (var_r0 == 0) {
+        if (waveArcData == 0) {
             return 9;
         }
-        goto block_9;
+    } else {
+        waveArcData = NNS_SndArcGetFileAddress(info->fileId, loadBit);
     }
-    var_r0 = NNS_SndArcGetFileAddress((u32) (M2C_FIELD(temp_r0, s32 *, 0) << 8) >> 8, temp_r1);
-block_9:
-    if (arg4 != NULL) {
-        *arg4 = var_r0;
+    if (outData != NULL) {
+        *outData = waveArcData;
     }
     return 0;
 }

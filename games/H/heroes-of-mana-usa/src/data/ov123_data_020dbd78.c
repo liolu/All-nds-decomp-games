@@ -3,4 +3,4 @@
 
 extern u8 data_ov123_020dbd7c[];
 
-u32 data_ov123_020dbd78[1] = {(u32) &data_ov123_020dbd7c};
+u32 sSbQueryErrorText[1] = {(u32) &data_ov123_020dbd7c};

@@ -1,55 +1,55 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 typedef struct {
-    u8 pad[4];
-    s32 f4;
-    u8 *f8;
-    u32 *tab;
-} S;
+    u8 unk_0[4];
+    s32 filePos;
+    u8 *data;
+    u32 *offsets;
+} PatternFile;
 typedef struct {
-    u8 pad0[4];
-    u32 pad : 2;
-    u32 k : 4;
-    u32 pad1 : 26;
-    u8 pad2[8];
-    S *s;
-    u8 pad3[0x98];
-    u16 *f54;
-    s32 f14;
-    u8 pad4[0x4A];
-    u16 h6a;
-    u16 h6c;
-    u16 h6e;
-    u16 h70;
-    u16 h72;
-    u16 h74;
-} O;
+    u8 unk_0[4];
+    u32 unk_4_0 : 2;
+    u32 format : 4;
+    u32 unk_4_hi : 26;
+    u8 unk_8[8];
+    PatternFile *pattern;
+    u8 unk_14[0x98];
+    u16 *texHeader;
+    s32 file;
+    u8 unk_1C[0x4A];
+    u16 unk_6A;
+    u16 unk_6C;
+    u16 unk_6E;
+    u16 unk_70;
+    u16 unk_72;
+    u16 unk_74;
+} TexturedObj;
 void ReadAnaFileOfsSize(s32, u16 *, s32);
 void ReadAnaFileNowSeekPos(u16 *, s32);
 
-void setP_ObjTexture(O *o, u32 i) {
-    u32 *tab;
-    s32 r2;
-    S *s;
-    u16 *p;
-    s   = o->s;
-    tab = s->tab;
-    r2  = s->f4;
-    if (i >= tab[0]) {
-        i = 0;
+void setP_ObjTexture(TexturedObj *obj, u32 frameNo) {
+    u32 *offsets;
+    s32 filePos;
+    PatternFile *pattern;
+    u16 *header;
+    pattern = obj->pattern;
+    offsets = pattern->offsets;
+    filePos = pattern->filePos;
+    if (frameNo >= offsets[0]) {
+        frameNo = 0;
     }
-    if (r2 == 0) {
-        o->f54 = (u16 *) (s->f8 + (tab[i + 1] & ~0xFF000000));
+    if (filePos == 0) {
+        obj->texHeader = (u16 *) (pattern->data + (offsets[frameNo + 1] & ~0xFF000000));
     } else {
-        ReadAnaFileOfsSize(r2 + (tab[i + 1] & ~0xFF000000), o->f54, 0xC);
-        ReadAnaFileNowSeekPos(o->f54 + 6, o->f14);
+        ReadAnaFileOfsSize(filePos + (offsets[frameNo + 1] & ~0xFF000000), obj->texHeader, 0xC);
+        ReadAnaFileNowSeekPos(obj->texHeader + 6, obj->file);
     }
-    o->k   = o->s->tab[i + 1] >> 24;
-    p      = o->f54;
-    o->h6a = p[0];
-    o->h6c = p[1];
-    o->h6e = p[2];
-    o->h70 = p[3];
-    o->h72 = p[4];
-    o->h74 = p[5];
+    obj->format = obj->pattern->offsets[frameNo + 1] >> 24;
+    header      = obj->texHeader;
+    obj->unk_6A = header[0];
+    obj->unk_6C = header[1];
+    obj->unk_6E = header[2];
+    obj->unk_70 = header[3];
+    obj->unk_72 = header[4];
+    obj->unk_74 = header[5];
 }

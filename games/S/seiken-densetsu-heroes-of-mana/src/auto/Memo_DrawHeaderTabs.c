@@ -2,10 +2,10 @@
 
 M2C_UNK Memo_DrawAnimSprite(M2C_UNK, M2C_UNK, s32, M2C_UNK); /* extern */
 s32 Memo_IsButtonActive(M2C_UNK);                   /* extern */
-extern M2C_UNK data_ov117_020ed4c0;
+extern M2C_UNK sMemoWork;
 
 void Memo_DrawHeaderTabs(void) {
-    if (((u32) (M2C_FIELD(&data_ov117_020ed4c0, s32 *, 0xaac) << 7) >> 0x1F) == 0) {
+    if (((u32) (M2C_FIELD(&sMemoWork, s32 *, 0xaac) << 7) >> 0x1F) == 0) {
         Memo_DrawAnimSprite(0xF0, 0x10, 9, 1);
     }
     Memo_DrawAnimSprite(0x58, 0x18, 0x53, 1);

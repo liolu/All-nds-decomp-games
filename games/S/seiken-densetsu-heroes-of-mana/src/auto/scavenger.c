@@ -1,21 +1,6 @@
 /* compiler: 1.2/sp2p3 */
-/* near start: 3 diffs with profile "1.2/sp2p3" */
 #include "m2c.h"
-
-typedef struct {
-    s32 active;
-    u8 pad[6];
-    u16 stamp;
-} Ent12;
-
-typedef struct {
-    u8 pad[4];
-    u16 active;
-    u8 pad2[0x2c - 6];
-    s32 stamp;
-    u8 pad3[4];
-    void *arg;
-} Ent38;
+#include "ov123_state.h"
 
 typedef struct {
     s32 thread;
@@ -43,18 +28,18 @@ typedef struct {
     Thread *first;
 } ThreadInfo;
 
-extern s32 data_ov123_020da6f4;
-extern u8 data_ov123_020da7d4[];
-extern u8 data_ov123_020dab9c[];
-extern u8 data_ov123_020daa1c[];
-extern s32 data_ov123_020da6bc;
-extern s32 data_ov123_020da6c0;
-extern s32 data_ov123_020da6dc;
-extern s32 (*data_ov123_020da6f8)(void);
-extern void (*data_ov123_020da6f0)(void *);
-extern void (*data_ov123_020da6ec)(void);
-extern Ent12 data_ov123_020da774[8];
-extern Ent38 data_ov123_020dad1c[8];
+extern s32 sCpsCalmDown;
+extern u8 sDhcpSocket[];
+extern u8 sDhcpRecvBuf[];
+extern u8 sDhcpSendBuf[];
+extern s32 sCpsScavengerState;
+extern s32 sCpsMode;
+extern s32 sGatewayIp;
+extern s32 (*sLinkIsOn)(void);
+extern void (*sCpsFree)(void *);
+extern void (*sScavengerCallback)(void);
+extern ArpEntry sArpCache[8];
+extern IpFragment sIpFragTable[8];
 extern ThreadInfo OSi_ThreadInfo;
 
 typedef struct {
@@ -90,27 +75,27 @@ void scavenger(void) {
     Thread *th;
     Req *r;
 
-    data_ov123_020da6f4 = 0;
-    MI_CpuFill8(data_ov123_020da7d4, 0, 0x64);
-    ((Cfg *) data_ov123_020da7d4)->a = 0x180;
-    ((Cfg *) data_ov123_020da7d4)->b = (s32) data_ov123_020dab9c;
-    ((Cfg *) data_ov123_020da7d4)->c = 0x180;
-    ((Cfg *) data_ov123_020da7d4)->d = (s32) data_ov123_020daa1c;
+    sCpsCalmDown = 0;
+    MI_CpuFill8(sDhcpSocket, 0, 0x64);
+    ((Cfg *) sDhcpSocket)->a = 0x180;
+    ((Cfg *) sDhcpSocket)->b = (s32) sDhcpRecvBuf;
+    ((Cfg *) sDhcpSocket)->c = 0x180;
+    ((Cfg *) sDhcpSocket)->d = (s32) sDhcpSendBuf;
     CPS_SocRegister();
-    cnt                 = 1;
-    timer               = 1;
-    first               = 1;
-    data_ov123_020da6bc = 1;
-    state               = 0;
+    cnt                = 1;
+    timer              = 1;
+    first              = 1;
+    sCpsScavengerState = 1;
+    state              = 0;
     for (;;) {
         OS_Sleep(1000);
-        if (data_ov123_020da6f4 != 0) {
+        if (sCpsCalmDown != 0) {
             break;
         }
-        now = (u32) (OS_GetTick() >> 16);
-        if (data_ov123_020da6f8() != 0) {
+        now = OS_GetTick() >> 16;
+        if (sLinkIsOn() != 0) {
             if (--cnt == 0) {
-                if ((data_ov123_020da6c0 & 1) != 0) {
+                if ((sCpsMode & 1) != 0) {
                     if (state == 0) {
                         set_fixed_ip();
                         state = 1;
@@ -119,8 +104,8 @@ void scavenger(void) {
                     switch (state) {
                         case 0:
                             if (first != 0) {
-                                data_ov123_020da6bc = 2;
-                                first               = 0;
+                                sCpsScavengerState = 2;
+                                first              = 0;
                             }
                             if (dhcp_discover_server() == 0 || dhcp_request_server(&cnt, 0) == 0) {
                                 set_fixed_ip();
@@ -158,15 +143,15 @@ void scavenger(void) {
             timer = 1;
         }
         for (i = 0; i < 8; i++) {
-            if (data_ov123_020da774[i].active != 0) {
-                if ((s16) (now - data_ov123_020da774[i].stamp) > 0x3BD) {
-                    data_ov123_020da774[i].active = 0;
+            if (sArpCache[i].ipAddr != 0) {
+                if ((s16) (now - sArpCache[i].time) > 0x3BD) {
+                    sArpCache[i].ipAddr = 0;
                 }
             }
         }
-        if (data_ov123_020da6dc != 0) {
+        if (sGatewayIp != 0) {
             if (--timer == 0) {
-                send_arprequest(data_ov123_020da6dc);
+                send_arprequest(sGatewayIp);
                 timer = 0x69;
             }
         }
@@ -187,19 +172,19 @@ void scavenger(void) {
             }
         }
         for (i = 0; i < 8; i++) {
-            if (data_ov123_020dad1c[i].active != 0) {
-                if ((s32) (now - data_ov123_020dad1c[i].stamp) > 0xEF) {
-                    data_ov123_020da6f0(data_ov123_020dad1c[i].arg);
-                    data_ov123_020dad1c[i].active = 0;
+            if (sIpFragTable[i].active != 0) {
+                if ((s32) (now - sIpFragTable[i].stamp) > 0xEF) {
+                    sCpsFree(((void *) sIpFragTable[i].buffer));
+                    sIpFragTable[i].active = 0;
                 }
             }
         }
         CPSi_SslPeriodical(now);
-        if (data_ov123_020da6ec != 0) {
-            data_ov123_020da6ec();
+        if (sScavengerCallback != 0) {
+            sScavengerCallback();
         }
     }
-    if ((data_ov123_020da6c0 & 1) == 0 && state != 3) {
+    if ((sCpsMode & 1) == 0 && state != 3) {
         dhcp_release_server();
     }
     CPS_SocUnRegister();

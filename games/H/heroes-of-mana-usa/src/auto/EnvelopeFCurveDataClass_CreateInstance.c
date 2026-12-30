@@ -1,19 +1,32 @@
 #include "m2c.h"
 
-void *MSL_OperatorNew(M2C_UNK);                       /* extern */
-extern M2C_UNK data_ov004_020cdc7c;
+typedef struct {
+    void *vtable;
+    s32 unk_4;
+    u8 pad_8[0x4];
+    s32 unk_C;
+    u8 pad_10[0x4];
+    s32 unk_14;
+    u8 pad_18[0x4];
+    s32 unk_1C;
+    u8 pad_20[0x4];
+    s32 unk_24;
+} EnvelopeFCurveData;
+
+void *MSL_OperatorNew(s32);
+extern M2C_UNK gEnvelopeFCurveDataVtable;
 
 void EnvelopeFCurveDataClass_CreateInstance(void) {
-    void *temp_r0;
+    EnvelopeFCurveData *obj;
 
-    temp_r0 = MSL_OperatorNew(0x28);
-    if (temp_r0 == NULL) {
+    obj = MSL_OperatorNew(0x28);
+    if (obj == NULL) {
         return;
     }
-    M2C_FIELD(temp_r0, M2C_UNK **, 0) = &data_ov004_020cdc7c;
-    M2C_FIELD(temp_r0, s32 *, 4)      = 0;
-    M2C_FIELD(temp_r0, s32 *, 0xC)    = 0;
-    M2C_FIELD(temp_r0, s32 *, 0x14)   = 0;
-    M2C_FIELD(temp_r0, s32 *, 0x1C)   = 0;
-    M2C_FIELD(temp_r0, s32 *, 0x24)   = 0;
+    obj->vtable = &gEnvelopeFCurveDataVtable;
+    obj->unk_4  = 0;
+    obj->unk_C  = 0;
+    obj->unk_14 = 0;
+    obj->unk_1C = 0;
+    obj->unk_24 = 0;
 }

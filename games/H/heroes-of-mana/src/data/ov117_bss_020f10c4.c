@@ -1,5 +1,5 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-u32 data_ov117_020f10c4[3];
-u32 data_ov117_020f10d0[4];
+u32 sMemoMissionNameCache[3];
+u32 sMemoMissionScroll[4];

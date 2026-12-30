@@ -1,16 +1,5 @@
 #include "m2c.h"
-
-typedef struct {
-    u8 pad0[4];
-    u8 mutex[0x18];
-    s32 f1c;
-    u16 f20;
-    u8 pad22[2];
-    u8 f24;
-    u8 f25;
-    u16 f26;
-    u8 f28[1];
-} Ctx;
+#include "ov123_state.h"
 
 typedef struct {
     u8 pad[0xa];
@@ -18,7 +7,6 @@ typedef struct {
     s32 **src;
 } Ent;
 
-extern Ctx *data_ov123_020e47a0;
 extern s32 SOC_InetAtoN(s32, void *);
 extern void OS_LockMutex(void *);
 extern Ent *SOC_GetHostByName(s32);
@@ -28,20 +16,20 @@ extern void MI_CpuCopy8(void *, void *, s32);
 s32 WifiSetupSsl_ResolveHost(void) {
     Ent *e;
     s32 v;
-    data_ov123_020e47a0->f24 = 8;
-    data_ov123_020e47a0->f25 = 2;
-    if (SOC_InetAtoN(data_ov123_020e47a0->f1c, data_ov123_020e47a0->f28) == 0) {
-        OS_LockMutex(data_ov123_020e47a0->mutex);
-        e = SOC_GetHostByName(data_ov123_020e47a0->f1c);
+    sSsl->addrLen    = 8;
+    sSsl->addrFamily = 2;
+    if (SOC_InetAtoN(sSsl->hostName, sSsl->hostAddr) == 0) {
+        OS_LockMutex(sSsl->mtx);
+        e = SOC_GetHostByName(sSsl->hostName);
         if (e != 0) {
-            MI_CpuCopy8(*e->src, data_ov123_020e47a0->f28, e->len);
+            MI_CpuCopy8(*e->src, sSsl->hostAddr, e->len);
         }
-        OS_UnlockMutex(data_ov123_020e47a0->mutex);
+        OS_UnlockMutex(sSsl->mtx);
         if (e == 0) {
             return -0x1e;
         }
     }
-    v                        = data_ov123_020e47a0->f20;
-    data_ov123_020e47a0->f26 = ((v >> 8) & 0xFF) | ((v << 8) & 0xFF00);
-    return data_ov123_020e47a0->f20;
+    v             = sSsl->port_u16;
+    sSsl->netPort = ((v >> 8) & 0xFF) | ((v << 8) & 0xFF00);
+    return sSsl->port_u16;
 }

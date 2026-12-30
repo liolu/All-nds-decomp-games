@@ -18,15 +18,15 @@ typedef struct Ctx {
     S *s;
 } Ctx;
 
-extern char data_ov123_020d9e48[];
+extern char kGpCM[];
 extern char data_ov123_020d9e4c[];
-extern char data_ov123_020d9e78[];
+extern char kGpKeyFinal[];
 extern char data_ov123_020d9e80[];
 extern char data_ov123_020d9e8c[];
-extern char data_ov123_020d9e9c[];
+extern char kGpKeyId[];
 extern char data_ov123_020d9ea4[];
-extern char data_ov123_020d9ecc[];
-extern char data_ov123_020d9ed4[];
+extern char kGpKeyBm[];
+extern char kGpKeyKa[];
 extern char data_ov123_020d9edc[];
 extern char data_ov123_020d9f0c[];
 
@@ -64,11 +64,11 @@ s32 gpiProcessConnectionManager(Ctx *ctx) {
     s   = ctx->s;
     do {
         gpiAddLocalInfo(ctx, s->x1f4);
-        r = gpiSendFromBuffer(ctx, s->x1d4, s->x1f4, &eof, 1, data_ov123_020d9e48);
+        r = gpiSendFromBuffer(ctx, s->x1d4, s->x1f4, &eof, 1, kGpCM);
         if (r != 0) {
             return r;
         }
-        r = gpiRecvToBuffer(ctx, s->x1d4, &s->buf, &len, &eof, data_ov123_020d9e48);
+        r = gpiRecvToBuffer(ctx, s->x1d4, &s->buf, &len, &eof, kGpCM);
         if (r != 0) {
             if (r != 3) {
                 return r;
@@ -77,7 +77,7 @@ s32 gpiProcessConnectionManager(Ctx *ctx) {
             gpiCallErrorCallback(ctx, 3, 1);
             return 3;
         }
-        while ((p = strstr(s->buf, data_ov123_020d9e78)) != NULL) {
+        while ((p = strstr(s->buf, kGpKeyFinal)) != NULL) {
             *p = 0;
             gsDebugFormat(ctx, data_ov123_020d9e80, s->buf);
             len = p - s->buf;
@@ -94,7 +94,7 @@ s32 gpiProcessConnectionManager(Ctx *ctx) {
             s->x1e4 -= (p + 7) - s->buf;
             memmove(s->buf, p + 7, s->x1e4 + 1);
             l = s->line;
-            p = strstr(l, data_ov123_020d9e9c);
+            p = strstr(l, kGpKeyId);
             if (p != NULL) {
                 r = atol(p + 4);
                 if (gpiFindOperationByID(ctx, &val, r) == 0) {
@@ -110,12 +110,12 @@ s32 gpiProcessConnectionManager(Ctx *ctx) {
                     return 4;
                 }
                 l = s->line;
-                if (strncmp(l, data_ov123_020d9ecc, 4) == 0) {
+                if (strncmp(l, kGpKeyBm, 4) == 0) {
                     r = gpiProcessRecvBuddyMessage(ctx, l);
                     if (r != 0) {
                         return r;
                     }
-                } else if (strncmp(l, data_ov123_020d9ed4, 10) != 0) {
+                } else if (strncmp(l, kGpKeyKa, 10) != 0) {
                     gsDebugFormat(ctx, data_ov123_020d9edc);
                 }
             }

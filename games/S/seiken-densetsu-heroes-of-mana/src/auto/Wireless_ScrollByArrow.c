@@ -2,49 +2,49 @@
 void Wireless_DrawPeerRow(s32, s32);
 void Wireless_UpdateFrame(void);
 typedef struct {
-    u8 max;
-    u8 cur;
-    s16 off;
-    u32 pad0;
+    u8 totalRows;
+    u8 topRow;
+    s16 scrollOffset;
+    u32 unk_4;
     u32 flags;
-    u8 pad[6];
-    s16 base;
-} Obj;
-s32 Wireless_ScrollByArrow(s32 arg0, Obj *p) {
+    u8 unk_C[6];
+    s16 visibleRows;
+} ListScrollbar;
+s32 Wireless_ScrollByArrow(s32 direction, ListScrollbar *scrollbar) {
     s32 i;
-    switch (arg0) {
+    switch (direction) {
         case 0:
-            if (p->cur == 0) {
+            if (scrollbar->topRow == 0) {
                 return 0;
             }
-            p->flags |= 0x100;
-            p->cur--;
+            scrollbar->flags |= 0x100;
+            scrollbar->topRow--;
             Wireless_DrawPeerRow(0, 0);
-            p->off = -0x30;
+            scrollbar->scrollOffset = -0x30;
             for (i = 0; i < 0x30; i += 4) {
                 Wireless_UpdateFrame();
-                p->off += 4;
+                scrollbar->scrollOffset += 4;
             }
-            p->flags &= ~0x100;
-            p->off = 0;
-            if (p->cur == 0) {
+            scrollbar->flags &= ~0x100;
+            scrollbar->scrollOffset = 0;
+            if (scrollbar->topRow == 0) {
                 return 0;
             }
             break;
         case 1:
-            if (p->cur + p->base >= p->max) {
+            if (scrollbar->topRow + scrollbar->visibleRows >= scrollbar->totalRows) {
                 return 0;
             }
-            p->flags |= 0x100;
+            scrollbar->flags |= 0x100;
             Wireless_DrawPeerRow(3, 0);
             for (i = 0; i < 0x30; i += 4) {
                 Wireless_UpdateFrame();
-                p->off -= 4;
+                scrollbar->scrollOffset -= 4;
             }
-            p->cur++;
-            p->off = 0;
-            p->flags &= ~0x100;
-            if (p->cur + p->base >= p->max) {
+            scrollbar->topRow++;
+            scrollbar->scrollOffset = 0;
+            scrollbar->flags &= ~0x100;
+            if (scrollbar->topRow + scrollbar->visibleRows >= scrollbar->totalRows) {
                 return 0;
             }
             break;

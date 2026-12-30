@@ -1,8 +1,8 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-extern u16 data_ov123_020da6b4;
-extern u32 data_ov123_020da700;
+extern u16 sIpPacketId;
+extern u32 sMyIp;
 s32 send_ip_frag(u8 *, u32, u8 *, u32, u32, u32);
 
 s32 send_ip(u8 *obj, u32 a1, u8 *a2, u32 a3, u32 a4, u8 a5) {
@@ -17,13 +17,13 @@ s32 send_ip(u8 *obj, u32 a1, u8 *a2, u32 a3, u32 a4, u8 a5) {
     obj[-0x14] = 0x45;
     r5         = 0;
     obj[-0x13] = 0;
-    data_ov123_020da6b4 += 1;
-    *(u16 *) (obj - 0x10) = (u16) ((data_ov123_020da6b4 >> 8) | (data_ov123_020da6b4 << 8));
+    sIpPacketId += 1;
+    *(u16 *) (obj - 0x10) = (u16) ((sIpPacketId >> 8) | (sIpPacketId << 8));
     obj[-0xC]             = 0x80;
     obj[-0xB]             = a5;
-    ts                    = (u16) (data_ov123_020da700 >> 0x10);
+    ts                    = (u16) (sMyIp >> 0x10);
     *(u16 *) (obj - 8)    = (u16) ((ts >> 8) | (ts << 8));
-    ts                    = (u16) data_ov123_020da700;
+    ts                    = (u16) sMyIp;
     *(u16 *) (obj - 6)    = (u16) ((ts >> 8) | (ts << 8));
     ts                    = (u16) (a4 >> 0x10);
     *(u16 *) (obj - 4)    = (u16) ((ts >> 8) | (ts << 8));

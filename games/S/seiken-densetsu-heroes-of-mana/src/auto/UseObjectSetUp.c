@@ -1,10 +1,10 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-M2C_UNK ObjInitializeByFirstPara(s32);                   /* extern */
-M2C_UNK SetETC_TexAndPal(M2C_UNK);               /* extern */
+s32 ObjInitializeByFirstPara(s32);
+s32 SetETC_TexAndPal(s32);
 
-void UseObjectSetUp(M2C_UNK arg0) {
-    ObjInitializeByFirstPara(arg0);
+void UseObjectSetUp(s32 unused) {
+    ObjInitializeByFirstPara(unused);
     SetETC_TexAndPal(1);
 }

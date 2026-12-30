@@ -1,18 +1,18 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-M2C_UNK OS_FreeToHeap(M2C_UNK, M2C_UNK, M2C_UNK);            /* extern */
-extern void *data_ov000_02051548;
+s32 OS_FreeToHeap(s32, s32, s32);
 
 void ReleaseRetryData(void) {
-    s32 temp_r2;
+    s32 retryData2;
 
-    temp_r2 = M2C_FIELD(data_ov000_02051548, s32 *, 0x770);
-    if (temp_r2 != 0) {
-        if (temp_r2 != 0) {
-            OS_FreeToHeap(0, -1, temp_r2);
-            M2C_FIELD(data_ov000_02051548, s32 *, 0x770) = 0;
+    retryData2 = gBattle->retryData;
+    if (retryData2 != 0) {
+        if (retryData2 != 0) {
+            OS_FreeToHeap(0, -1, retryData2);
+            gBattle->retryData = 0;
         }
-        M2C_FIELD(data_ov000_02051548, s32 *, 0x770) = 0;
+        gBattle->retryData = 0;
     }
 }

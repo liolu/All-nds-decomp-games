@@ -3,18 +3,18 @@
 s32 OS_DisableInterrupts(void);
 void OS_RestoreInterrupts(s32);
 void WcmSetPhase(s32);
-extern u8 *data_ov123_020da660;
+extern u8 *wcmWork2;
 s32 WCM_EndSearchAsync(void) {
     s32 en;
     en = OS_DisableInterrupts();
-    if (data_ov123_020da660 == 0) {
+    if (wcmWork2 == 0) {
         OS_RestoreInterrupts(en);
         return 1;
     }
-    switch (*(s32 *) (data_ov123_020da660 + 0x2260)) {
+    switch (*(s32 *) (wcmWork2 + 0x2260)) {
         case 6:
             WcmSetPhase(7);
-            *(s16 *) (data_ov123_020da660 + 0x2280) = 4;
+            *(s16 *) (wcmWork2 + 0x2280) = 4;
             break;
         case 7:
             OS_RestoreInterrupts(en);

@@ -1,93 +1,92 @@
-/* near start: 8 diffs with profile "2.0/sp1p5" */
 #include "m2c.h"
 
-typedef struct Obj_ {
-    s32 (*f0)(void);
-    s32 (*f1)(void);
-    s32 (*f2)(void *);
-} VT;
+typedef struct BattleUnitVtable {
+    s32 (*Destruct)(void);
+    s32 (*DeleteDtor)(void);
+    s32 (*GetUnitIndex)(void *);
+} BattleUnitVtableT;
 
 typedef struct {
-    VT *vt;
-} Obj;
+    BattleUnitVtableT *vtable;
+} UnitObject;
 
 typedef struct {
-    Obj *o;
-    s32 ref;
-} Pair;
+    UnitObject *unit;
+    s32 refCount;
+} PoolEntry;
 
 typedef struct {
-    s32 pad0;
-    s32 cap;
-    s32 size;
-    Pair *data;
-} Vec;
+    s32 unk_00;
+    s32 capacity;
+    s32 count;
+    PoolEntry *entries;
+} UnitCache;
 
-Obj *MSL_OperatorNew(s32);
-Pair *MSL_OperatorNewArray(s32);
-void MSL_OperatorDeleteArray(Pair *);
-Obj *BattleUnit_Construct(Obj *, s32, s32);
+UnitObject *MSL_OperatorNew(s32);
+PoolEntry *MSL_OperatorNewArray(s32);
+void MSL_OperatorDeleteArray(PoolEntry *);
+UnitObject *BattleUnit_Construct(UnitObject *, s32, s32);
 
-Obj *BattleUnitPool_Acquire(Vec *v, s32 id, s32 arg) {
+UnitObject *BattleUnitPool_Acquire(UnitCache *pool, s32 unitNo, s32 camera) {
     s32 i;
-    Obj *o;
-    s32 need;
-    s32 ncap;
-    Pair *nd;
-    Pair *src;
-    Pair *dst;
-    s32 n;
+    UnitObject *unit;
+    s32 needed;
+    s32 newCapacity;
+    PoolEntry *newEntries;
+    PoolEntry *src;
+    PoolEntry *dst;
+    s32 oldCount;
     s32 j;
-    s32 sz;
-    Pair *e;
-    Pair *t;
-    Pair *u;
-    Obj *x;
-    Pair *d;
+    s32 index;
+    PoolEntry *entry;
+    PoolEntry *from;
+    PoolEntry *to;
+    UnitObject *moved;
+    PoolEntry *slot;
 
-    for (i = 0; i < v->size; i++) {
-        if (id == v->data[i].o->vt->f2(v->data[i].o)) {
-            e      = v->data + i;
-            e->ref = e->ref + 1;
-            return v->data[i].o;
+    for (i = 0; i < pool->count; i++) {
+        if (unitNo == pool->entries[i].unit->vtable->GetUnitIndex(pool->entries[i].unit)) {
+            entry = pool->entries + i;
+            entry->refCount += 1;
+            return pool->entries[i].unit;
         }
     }
-    o = MSL_OperatorNew(0xc0);
-    if (o != 0) {
-        o = BattleUnit_Construct(o, id, arg);
+    unit = MSL_OperatorNew(0xc0);
+    if (unit != 0) {
+        unit = BattleUnit_Construct(unit, unitNo, camera);
     }
-    need = v->size + 1;
-    if (v->cap < need) {
-        ncap = v->cap + (v->cap >> 1);
-        if (ncap <= need) {
-            ncap = need;
+    needed = pool->count + 1;
+    if (pool->capacity < needed) {
+        newCapacity = pool->capacity + (pool->capacity >> 1);
+        if (newCapacity <= needed) {
+            newCapacity = needed;
         }
-        nd  = MSL_OperatorNewArray(ncap * 8);
-        n   = v->size;
-        dst = nd;
-        src = v->data;
-        j   = 0;
-        if (n > 0) {
+        newEntries = MSL_OperatorNewArray(newCapacity * 8);
+        oldCount   = pool->count;
+        dst        = newEntries;
+        src        = pool->entries;
+        j          = 0;
+        if (oldCount > 0) {
             do {
-                t = src;
-                x = src->o;
+                from  = src;
+                moved = src->unit;
                 src++;
-                u      = dst;
-                dst->o = x;
+                to        = dst;
+                dst->unit = moved;
                 dst++;
                 j++;
-                u->ref = t->ref;
-            } while (j < n);
+                to->refCount = from->refCount;
+            } while (j < oldCount);
         }
-        MSL_OperatorDeleteArray(v->data);
-        v->cap  = ncap;
-        v->data = nd;
+        MSL_OperatorDeleteArray(pool->entries);
+        pool->capacity = newCapacity;
+        pool->entries  = newEntries;
     }
-    sz      = v->size;
-    v->size = sz + 1;
-    d       = v->data;
-    d[sz].o = o;
-    d       = &d[sz];
-    d->ref  = 1;
-    return o;
+    index            = pool->count;
+    pool->count      = index + 1;
+    slot             = pool->entries;
+    slot[index].unit = unit;
+    slot             = &slot[index];
+    slot->refCount   = 1;
+    return unit;
 }

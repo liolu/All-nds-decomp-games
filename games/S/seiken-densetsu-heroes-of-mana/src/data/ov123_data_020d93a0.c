@@ -8,5 +8,5 @@ extern u8 data_ov123_020d9370[];
 extern u8 data_ov123_020d9380[];
 extern u8 data_ov123_020d9390[];
 
-u32 data_ov123_020d93a0[6] = {(u32) &data_ov123_020d9350, (u32) &data_ov123_020d9380, (u32) &data_ov123_020d9370,
-                              (u32) &data_ov123_020d9360, (u32) &data_ov123_020d9390, (u32) &data_ov123_020d9340};
+u32 sMessagePathTable[6] = {(u32) &data_ov123_020d9350, (u32) &data_ov123_020d9380, (u32) &data_ov123_020d9370,
+                            (u32) &data_ov123_020d9360, (u32) &data_ov123_020d9390, (u32) &data_ov123_020d9340};

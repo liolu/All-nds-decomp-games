@@ -16,24 +16,24 @@ void WifiSetupDialog_Close(void);
 void WifiSetupApp_SetStateFunc(void (*)(void));
 
 void WifiSetupConnectionList_WaitEraseDialog(void) {
-    s32 i = data_ov123_020dfb50 - 4;
+    s32 i = sConnListCursor - 4;
 
     switch (WifiSetupDialog_GetSelected()) {
         case 1:
             WifiSetupSound_Play(0xE);
             WifiSetupNet_EraseSlot(i);
-            WifiSetupOamTemplate_Copy(0, data_ov123_020d397c[3], WifiSetupOamBlock_GetOam(data_ov123_020dfb54[i + 1], 0));
-            WifiSetupOamBlock_SetPosition(data_ov123_020dfb54[i + 1], -1, data_ov123_020d39a8[i].x, data_ov123_020d39a8[i].y);
-            WifiSetupOamBlock_SetPriority(data_ov123_020dfb54[i + 1], -1, 3);
-            WifiSetupOam_Delete(data_ov123_020dfb54[i + 4]);
-            data_ov123_020dfb54[i + 4] = 0;
+            WifiSetupOamTemplate_Copy(0, sConnListBlockIds[3], WifiSetupOamBlock_GetOam(sConnList[i + 1], 0));
+            WifiSetupOamBlock_SetPosition(sConnList[i + 1], -1, data_ov123_020d39a8[i].x, data_ov123_020d39a8[i].y);
+            WifiSetupOamBlock_SetPriority(sConnList[i + 1], -1, 3);
+            WifiSetupOam_Delete(sConnList[i + 4]);
+            sConnList[i + 4] = 0;
             break;
         case 0:
             WifiSetupSound_Play(7);
-            WifiSetupOamTemplate_Copy(0, 0x11, WifiSetupOamBlock_GetOam(data_ov123_020dfb54[i + 4], 0));
-            WifiSetupOamBlock_SetPosition(data_ov123_020dfb54[i + 4], -1, data_ov123_020d39a8[(u32) (i + 3)].x,
+            WifiSetupOamTemplate_Copy(0, 0x11, WifiSetupOamBlock_GetOam(sConnList[i + 4], 0));
+            WifiSetupOamBlock_SetPosition(sConnList[i + 4], -1, data_ov123_020d39a8[(u32) (i + 3)].x,
                                           data_ov123_020d39a8[(u32) (i + 3)].y);
-            WifiSetupOamBlock_SetPriority(data_ov123_020dfb54[i + 4], -1, 3);
+            WifiSetupOamBlock_SetPriority(sConnList[i + 4], -1, 3);
             break;
         default:
             return;

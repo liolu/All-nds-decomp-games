@@ -1,5 +1,4 @@
 /* compiler: 1.2/sp3 */
-/* near start: 4 diffs with profile "1.2/sp3" */
 #include "m2c.h"
 
 extern u8 data_ov123_020da364[];

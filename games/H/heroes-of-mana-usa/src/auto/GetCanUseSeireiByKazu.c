@@ -1,23 +1,22 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-extern u8 *data_ov000_02051548;
+typedef struct SpiritLevel {
+    s32 unk_0;
+    s32 mask;
+} SpiritLevel;
 
-typedef struct {
-    s32 a;
-    s32 b;
-} Ent;
-
-s32 GetCanUseSeireiByKazu(s32 n) {
-    s32 r  = 0;
-    Ent *e = *(Ent **) (data_ov000_02051548 + 0x77C);
-    if (e != 0) {
-        s32 cnt = *(u8 *) (data_ov000_02051548 + 0x780);
-        Ent *t  = e + 1;
-        if (n >= cnt) {
-            n = cnt - 1;
+s32 GetCanUseSeireiByKazu(s32 spiritCount) {
+    s32 mask           = 0;
+    SpiritLevel *table = (SpiritLevel *) gBattle->spiritLevelTable;
+    if (table != 0) {
+        s32 levelCount       = (u8) gBattle->spiritLevelCount;
+        SpiritLevel *entries = table + 1;
+        if (spiritCount >= levelCount) {
+            spiritCount = levelCount - 1;
         }
-        r = t[n].b & ~2;
+        mask = entries[spiritCount].mask & ~2;
     }
-    return r;
+    return mask;
 }

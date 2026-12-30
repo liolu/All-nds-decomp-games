@@ -49,15 +49,15 @@ struct Sub1 {
     void *obj;
 };
 extern "C" {
-extern u8 *data_ov123_020dfca8;
-void WifiSetupSystem_GetOfferAListBVal1C(s32 arg0, s32 arg1);
+extern u8 *sWifiSystem;
+void WifiSetupSystem_GetOfferAListBVal1C(s32 offerIndex, s32 itemIndex);
 }
-extern "C" void WifiSetupSystem_GetOfferAListBVal1C(s32 arg0, s32 arg1) {
-    void *x;
-    void *y;
-    void *z;
-    x = ((VA *) (data_ov123_020dfca8 + 0x3b4 + 0x1000))->f7(arg0);
-    y = ((VB *) x)->f11();
-    z = ((VC *) y)->f8(arg1);
-    ((VD *) z)->f7();
+extern "C" void WifiSetupSystem_GetOfferAListBVal1C(s32 offerIndex, s32 itemIndex) {
+    void *offer;
+    void *list;
+    void *item;
+    offer = ((VA *) (sWifiSystem + 0x3b4 + 0x1000))->f7(offerIndex);
+    list  = ((VB *) offer)->f11();
+    item  = ((VC *) list)->f8(itemIndex);
+    ((VD *) item)->f7();
 }

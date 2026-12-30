@@ -1,20 +1,20 @@
 #include "m2c.h"
 typedef struct {
-    s32 a;
-    s32 b;
-} R;
-extern s32 DataStream_ReadS16(u8 *p);
-void DataStream_ReadBlob(R *out, u8 *p) {
-    s32 s = DataStream_ReadS16(p);
-    s32 m;
-    s32 old;
-    DataStream_ReadS16(p);
-    old                = *(s32 *) (p + 0xc);
-    *(s32 *) (p + 0xc) = old + s;
-    m                  = s % 4;
-    if (m != 0) {
-        *(s32 *) (p + 0xc) = *(s32 *) (p + 0xc) + (4 - m);
+    s32 offset;
+    s32 size;
+} DataBlob;
+extern s32 DataStream_ReadS16(u8 *stream);
+void DataStream_ReadBlob(DataBlob *out, u8 *stream) {
+    s32 size = DataStream_ReadS16(stream);
+    s32 remainder;
+    s32 start;
+    DataStream_ReadS16(stream);
+    start                   = *(s32 *) (stream + 0xc);
+    *(s32 *) (stream + 0xc) = start + size;
+    remainder               = size % 4;
+    if (remainder != 0) {
+        *(s32 *) (stream + 0xc) += 4 - remainder;
     }
-    out->a = old;
-    out->b = s;
+    out->offset = start;
+    out->size   = size;
 }

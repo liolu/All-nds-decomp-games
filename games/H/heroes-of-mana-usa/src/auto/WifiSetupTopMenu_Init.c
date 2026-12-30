@@ -8,7 +8,7 @@ void WifiSetupStepBanner_Load(s32);
 void WifiSetupCursor_ShowCorners(u16, u16, u16, u16);
 void WifiSetupApp_SetStateFunc(void *);
 void WifiSetupTopMenu_FadeIn(void);
-extern u8 data_ov123_020e45e0;
+extern u8 sTopMenuCursor;
 extern u16 data_ov123_020d7e0c[];
 
 void WifiSetupTopMenu_Init(void) {
@@ -18,7 +18,7 @@ void WifiSetupTopMenu_Init(void) {
     WifiSetupBackground_LoadHeader(0);
     WifiSetupMessage_Show(0x2E, -1, 0);
     WifiSetupStepBanner_Load(4);
-    i = data_ov123_020e45e0;
+    i = sTopMenuCursor;
     WifiSetupCursor_ShowCorners(data_ov123_020d7e0c[i * 4], data_ov123_020d7e0c[i * 4 + 2], data_ov123_020d7e0c[i * 4 + 1],
                                 data_ov123_020d7e0c[i * 4 + 3]);
     WifiSetupApp_SetStateFunc(WifiSetupTopMenu_FadeIn);

@@ -1,7 +1,8 @@
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-s32 CameraFCurveEvent_IsFinished(void *arg0) {
-    if ((s32) M2C_FIELD(arg0, s32 *, 0x34) >= (s32) M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), s32 *, 0x10)) {
+s32 CameraFCurveEvent_IsFinished(CameraFCurveEvent *self) {
+    if ((s32) self->unk_34 >= M2C_FIELD(((void *) self->unk_14), s32 *, 0x10)) {
         return 1;
     }
     return 0;

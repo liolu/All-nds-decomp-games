@@ -5,85 +5,85 @@ typedef struct {
     s32 x;
     s32 y;
     s32 z;
-} V3;
+} Vec3;
 
 typedef struct {
-    void *vt;
-    s32 p4;
-    V3 a;
-    V3 b;
-    V3 c;
-} Obj;
+    void *vtable;
+    s32 duration;
+    Vec3 position;
+    Vec3 rotation;
+    Vec3 scale;
+} MotionKey;
 
 typedef struct {
-    s32 pad0;
-    s32 f4;
-    s32 f8;
-    Obj *o;
-    s32 f10;
-    Obj *o2;
-    V3 v18;
-    V3 v24;
-    V3 v30;
-} X;
+    s32 unk_00;
+    s32 data;
+    s32 frame;
+    MotionKey *key;
+    s32 keyFrame;
+    MotionKey *nextKey;
+    Vec3 position;
+    Vec3 rotation;
+    Vec3 scale;
+} MotionPlayer;
 
-extern u8 data_ov004_020c9964[];
+extern u8 gKeyingMotionKeyVtable[];
 
-Obj *MSL_OperatorNew(s32);
-Obj *KeyingMotionData_GetFirstKey(s32);
-Obj *KeyingMotionData_GetNextKey(s32, Obj *);
-void KeyingMotionKey_GetPosition(V3 *, Obj *);
-void KeyingMotionKey_GetRotation(V3 *, Obj *);
-void KeyingMotionKey_GetScale(V3 *, Obj *);
+MotionKey *MSL_OperatorNew(s32);
+MotionKey *KeyingMotionData_GetFirstKey(s32);
+MotionKey *KeyingMotionData_GetNextKey(s32, MotionKey *);
+void KeyingMotionKey_GetPosition(Vec3 *, MotionKey *);
+void KeyingMotionKey_GetRotation(Vec3 *, MotionKey *);
+void KeyingMotionKey_GetScale(Vec3 *, MotionKey *);
 
-void KeyingMotionPlayer_Reset(X *x) {
-    V3 s18;
-    V3 sC;
-    V3 s0;
-    Obj *o;
+void KeyingMotionPlayer_Reset(MotionPlayer *player) {
+    Vec3 keyPosition;
+    Vec3 keyRotation;
+    Vec3 keyScale;
+    MotionKey *key;
 
-    x->f8 = -1;
-    x->o  = KeyingMotionData_GetFirstKey(x->f4);
-    if (x->o == 0) {
-        o = MSL_OperatorNew(0x2c);
-        if (o != 0) {
-            o->vt  = data_ov004_020c9964;
-            o->a.x = 0;
-            o->a.y = 0;
-            o->a.z = 0;
-            o->a.x = 0;
-            o->a.y = 0;
-            o->a.z = 0;
-            o->b.x = 0;
-            o->b.y = 0;
-            o->b.z = 0;
-            o->b.x = 0;
-            o->b.y = 0;
-            o->b.z = 0;
-            o->c.x = 0;
-            o->c.y = 0;
-            o->c.z = 0;
-            o->c.x = 0;
-            o->c.y = 0;
-            o->c.z = 0;
+    player->frame = -1;
+    player->key   = KeyingMotionData_GetFirstKey(player->data);
+    if (player->key == 0) {
+        key = MSL_OperatorNew(0x2c);
+        if (key != 0) {
+            key->vtable     = gKeyingMotionKeyVtable;
+            key->position.x = 0;
+            key->position.y = 0;
+            key->position.z = 0;
+            key->position.x = 0;
+            key->position.y = 0;
+            key->position.z = 0;
+            key->rotation.x = 0;
+            key->rotation.y = 0;
+            key->rotation.z = 0;
+            key->rotation.x = 0;
+            key->rotation.y = 0;
+            key->rotation.z = 0;
+            key->scale.x    = 0;
+            key->scale.y    = 0;
+            key->scale.z    = 0;
+            key->scale.x    = 0;
+            key->scale.y    = 0;
+            key->scale.z    = 0;
         }
-        x->o = o;
+        player->key = key;
     }
-    x->f10 = 0;
-    x->o2  = KeyingMotionData_GetNextKey(x->f4, x->o);
-    if (x->o2 == 0) {
-        x->o2 = x->o;
+    player->keyFrame = 0;
+    player->nextKey  = KeyingMotionData_GetNextKey(player->data, player->key);
+    if (player->nextKey == 0) {
+        player->nextKey = player->key;
     }
-    KeyingMotionKey_GetPosition(&s18, x->o);
-    x->v18.x = s18.x;
-    x->v18.y = s18.y;
-    x->v18.z = s18.z;
-    KeyingMotionKey_GetRotation(&sC, x->o);
-    x->v24.x = sC.x;
-    x->v24.y = sC.y;
-    x->v24.z = sC.z;
-    KeyingMotionKey_GetScale(&s0, x->o);
-    x->v30.x = s0.x;
-    x->v30.y = s0.y;
-    x->v30.z = s0.z;
+    KeyingMotionKey_GetPosition(&keyPosition, player->key);
+    player->position.x = keyPosition.x;
+    player->position.y = keyPosition.y;
+    player->position.z = keyPosition.z;
+    KeyingMotionKey_GetRotation(&keyRotation, player->key);
+    player->rotation.x = keyRotation.x;
+    player->rotation.y = keyRotation.y;
+    player->rotation.z = keyRotation.z;
+    KeyingMotionKey_GetScale(&keyScale, player->key);
+    player->scale.x = keyScale.x;
+    player->scale.y = keyScale.y;
+    player->scale.z = keyScale.z;
 }

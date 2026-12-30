@@ -1,9 +1,9 @@
 /* compiler: 1.2/sp4 */
 #include "m2c.h"
-extern u8 data_ov004_020ccb18[];
-u8 AikyoEffect_IsBlocking(s32 arg0) {
-    if ((arg0 < 0) || (arg0 >= 0xC8)) {
+extern u8 gAikyoEffectTable[];
+u8 AikyoEffect_IsBlocking(s32 effectId) {
+    if ((effectId < 0) || (effectId >= 0xC8)) {
         return 0U;
     }
-    return *(&(*(u8 *) ((u8 *) &data_ov004_020ccb18 + 0x2)) + (arg0 * 4));
+    return *(&(*(u8 *) ((u8 *) &gAikyoEffectTable + 0x2)) + (effectId * 4));
 }

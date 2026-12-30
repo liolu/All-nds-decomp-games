@@ -1,8 +1,7 @@
 /* compiler: 1.2/sp3 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-extern void *data_ov000_0204d468;
-
 void Routine_SetEvPosFadeIn(void) {
-    M2C_FIELD(data_ov000_0204d468, s32 *, 0x20) = (s32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0x20) | 0x10000);
+    gBattle->eventUnitsFadeIn = 1;
 }

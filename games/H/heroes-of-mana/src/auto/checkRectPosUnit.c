@@ -1,14 +1,13 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
-typedef struct {
-    u8 pad[0x60];
-    s8 x;
-    s8 y;
-} Obj;
-extern Obj *Get_aONEOBJadrsByCharno(s32);
-s32 checkRectPosUnit(s32 no, s32 x0, s32 y0, s32 x1, s32 y1) {
-    Obj *o = Get_aONEOBJadrsByCharno(no);
-    if (o != 0 && o->x >= x0 && o->x <= x1 && o->y >= y0 && o->y <= y1) {
+
+extern Unit *Get_aONEOBJadrsByCharno(s32);
+
+s32 checkRectPosUnit(s32 charNo, s32 x0, s32 y0, s32 x1, s32 y1) {
+    Unit *unit = Get_aONEOBJadrsByCharno(charNo);
+
+    if (unit != 0 && unit->cellX >= x0 && unit->cellX <= x1 && unit->cellY >= y0 && unit->cellY <= y1) {
         return 1;
     }
     return 0;

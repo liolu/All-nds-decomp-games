@@ -1,12 +1,12 @@
 #include "m2c.h"
 
-M2C_UNK WaitSyncCounter(M2C_UNK);               /* extern */
-M2C_UNK CameraMoveAndWait(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32); /* extern */
-M2C_UNK MessagePutAndWait(s32);                   /* extern */
-M2C_UNK ObjSet(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK MoveOnPlanTimer();                      /* extern */
-M2C_UNK MTG_StartEvent();                      /* extern */
-M2C_UNK MTG_EndEvent();                      /* extern */
+s32 WaitSyncCounter(s32);
+s32 CameraMoveAndWait(s32, s32, s32, s32, s32, s32, s32);
+s32 MessagePutAndWait(s32);
+s32 ObjSet(s32, s32, s32, s32);
+s32 MoveOnPlanTimer();
+s32 MTG_StartEvent();
+s32 MTG_EndEvent();
 
 void Scenario5_TalkUnit13Alert(void) {
     MTG_StartEvent();

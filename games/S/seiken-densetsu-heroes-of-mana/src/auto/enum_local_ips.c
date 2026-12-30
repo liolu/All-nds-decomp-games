@@ -6,7 +6,7 @@ typedef struct {
 } Obj;
 Obj *getlocalhost(void);
 void *__memcpy(void *, const void *, unsigned long);
-extern int data_ov123_020dc9d0;
+extern int sNumLocalIps;
 extern u8 data_ov123_020dc9d4[];
 
 void enum_local_ips(void) {
@@ -16,11 +16,11 @@ void enum_local_ips(void) {
     if (o == 0) {
         return;
     }
-    for (data_ov123_020dc9d0 = 0; data_ov123_020dc9d0 < 5; data_ov123_020dc9d0++) {
-        s = o->list[data_ov123_020dc9d0];
+    for (sNumLocalIps = 0; sNumLocalIps < 5; sNumLocalIps++) {
+        s = o->list[sNumLocalIps];
         if (s == 0) {
             return;
         }
-        __memcpy(&data_ov123_020dc9d4[data_ov123_020dc9d0 * 4], s, 4);
+        __memcpy(&data_ov123_020dc9d4[sNumLocalIps * 4], s, 4);
     }
 }

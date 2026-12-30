@@ -1,28 +1,28 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-M2C_UNK OS_FreeToHeap(M2C_UNK, M2C_UNK, void *);            /* extern */
-extern void *data_ov000_02051548;
+s32 OS_FreeToHeap(s32, s32, void *);
 
 void ReleaseStock_VSMotoData(void) {
-    s32 temp_r2;
-    s32 temp_r2_2;
+    s32 buffer;
+    s32 buffer2;
 
-    temp_r2 = M2C_FIELD(data_ov000_02051548, s32 *, 0x764);
-    if (temp_r2 != 0) {
-        if (temp_r2 != 0) {
-            OS_FreeToHeap(0, -1, temp_r2);
-            M2C_FIELD(data_ov000_02051548, s32 *, 0x764) = 0;
+    buffer = gBattle->stockNations;
+    if (buffer != 0) {
+        if (buffer != 0) {
+            OS_FreeToHeap(0, -1, buffer);
+            gBattle->stockNations = 0;
         }
-        M2C_FIELD(data_ov000_02051548, s32 *, 0x764) = 0;
+        gBattle->stockNations = 0;
     }
-    temp_r2_2 = M2C_FIELD(data_ov000_02051548, s32 *, 0x768);
-    if (temp_r2_2 != 0) {
-        if (temp_r2_2 != 0) {
-            OS_FreeToHeap(0, -1, temp_r2_2);
-            M2C_FIELD(data_ov000_02051548, s32 *, 0x768) = 0;
+    buffer2 = gBattle->stockUnits;
+    if (buffer2 != 0) {
+        if (buffer2 != 0) {
+            OS_FreeToHeap(0, -1, buffer2);
+            gBattle->stockUnits = 0;
         }
-        M2C_FIELD(data_ov000_02051548, s32 *, 0x768) = 0;
+        gBattle->stockUnits = 0;
     }
-    M2C_FIELD(data_ov000_02051548, s32 *, 0x76C) = (s32) (M2C_FIELD(data_ov000_02051548, s32 *, 0x76C) & ~0xFF);
+    gBattle->stockUnitCount = 0;
 }

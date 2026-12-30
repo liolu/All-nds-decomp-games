@@ -1,22 +1,25 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
-typedef struct Obj {
+
+typedef struct Icon {
     u8 pad[0x70];
-    u16 no;
+    u16 comNo;
     u8 pad2[0xa];
-    struct Obj *child;
-} Obj;
-extern void DeleteOneObj(Obj **);
-void deleteComObjOneByComnoRect(Obj **pp, s32 lo, s32 hi) {
-    Obj *o = *pp;
-    if (o != 0) {
-        if (o->child != 0) {
-            deleteComObjOneByComnoRect(&o->child, lo, hi);
+    struct Icon *next;
+} Icon;
+
+extern void DeleteOneObj(Icon **);
+void deleteComObjOneByComnoRect(Icon **list, s32 firstNo, s32 lastNo) {
+    Icon *icon = *list;
+
+    if (icon != 0) {
+        if (icon->next != 0) {
+            deleteComObjOneByComnoRect(&icon->next, firstNo, lastNo);
         }
         {
-            s32 n = (*pp)->no;
-            if (lo <= n && n <= hi) {
-                DeleteOneObj(pp);
+            s32 comNo = (*list)->comNo;
+            if (firstNo <= comNo && comNo <= lastNo) {
+                DeleteOneObj(list);
             }
         }
     }

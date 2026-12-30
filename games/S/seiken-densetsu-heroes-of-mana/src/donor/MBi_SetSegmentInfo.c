@@ -76,11 +76,11 @@ void MBi_SetSegmentInfo(const RomHeader *mbRomHeaderp, const MbSegmentType *load
         case MB_SEG_ARM9STATIC:
             romRegp = (CARDRomRegion *) (&mbRomHeaderp->main_ram_address);
 
-            if (((u32) romRegp->offset >= (0x02000000)) && ((u32) romRegp->offset < (0x02000000 + 0x002c0000)) &&
+            if (((u32) romRegp->offset >= 0x02000000) && ((u32) romRegp->offset < (0x02000000 + 0x002c0000)) &&
                 (((u32) romRegp->offset + romRegp->length) <= (0x02000000 + 0x002c0000))) {
 
                 seg_infop->size      = romRegp->length;
-                seg_infop->load_addr = (u32) romRegp->offset;
+                seg_infop->load_addr = romRegp->offset;
 
                 seg_infop->recv_addr = seg_infop->load_addr;
                 seg_infop->target    = MI_PROCESSOR_ARM9;
@@ -96,9 +96,9 @@ void MBi_SetSegmentInfo(const RomHeader *mbRomHeaderp, const MbSegmentType *load
             u32 load_last_addr;
 
             romRegp        = (CARDRomRegion *) (&mbRomHeaderp->sub_ram_address);
-            load_last_addr = (u32) ((u32) romRegp->offset + romRegp->length);
+            load_last_addr = romRegp->offset + romRegp->length;
 
-            if (((u32) romRegp->offset >= (0x02000000)) && ((u32) romRegp->offset < (0x02000000 + 0x003fe800))) {
+            if (((u32) romRegp->offset >= 0x02000000) && ((u32) romRegp->offset < (0x02000000 + 0x003fe800))) {
 
                 if (load_last_addr <= ((0x02000000 + 0x002c0000) + ((0x02000000 + 0x00300000) - (0x02000000 + 0x002c0000)))) {
                 } else if ((load_last_addr < (0x02000000 + 0x003fe800)) &&
@@ -124,7 +124,7 @@ void MBi_SetSegmentInfo(const RomHeader *mbRomHeaderp, const MbSegmentType *load
 
             {
                 seg_infop->size      = romRegp->length;
-                seg_infop->load_addr = (u32) romRegp->offset;
+                seg_infop->load_addr = romRegp->offset;
 
                 if (!reload_flag) {
                     seg_infop->recv_addr = seg_infop->load_addr;
@@ -138,8 +138,8 @@ void MBi_SetSegmentInfo(const RomHeader *mbRomHeaderp, const MbSegmentType *load
             ((void) 0);
         } break;
         case MB_SEG_ROMHEADER:
-            seg_infop->size      = (0x160);
-            seg_infop->load_addr = (u32) (0x02000000 + 0x007ffe00);
+            seg_infop->size      = 0x160;
+            seg_infop->load_addr = 0x02000000 + 0x007ffe00;
             seg_infop->recv_addr = seg_infop->load_addr;
             seg_infop->target    = MI_PROCESSOR_ARM9;
 

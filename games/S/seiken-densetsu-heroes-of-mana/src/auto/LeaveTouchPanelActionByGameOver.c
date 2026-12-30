@@ -1,15 +1,14 @@
 /* compiler: 1.2/sp3 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-extern void *data_ov000_0204d468;
-
 s32 LeaveTouchPanelActionByGameOver(void) {
-    M2C_UNK var_r0;
+    s32 result;
 
-    if (((u32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0x18) << 0xC) >> 0x1E) != 0) {
-        var_r0 = 1;
+    if (gBattle->selectedChoice != 0) {
+        result = 1;
     } else {
-        var_r0 = 0;
+        result = 0;
     }
-    return var_r0;
+    return result;
 }

@@ -1,6 +1,6 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
-extern u8 data_02038540;
+extern u8 gSkanaFile;
 s32 GetFilePosForSkana(void);
 s32 FS_SeekFile(void *, s32, s32);
 void OS_Terminate(void);
@@ -12,10 +12,10 @@ void *ReadAnaFile(s32 a, s32 b, s32 *size) {
     if (*size == 0) {
         return 0;
     }
-    if (FS_SeekFile(&data_02038540, pos, 0) == 0) {
+    if (FS_SeekFile(&gSkanaFile, pos, 0) == 0) {
         OS_Terminate();
     }
     buf = OS_AllocFromHeap(0, -1, *size);
-    FS_ReadFile(&data_02038540, buf, *size);
+    FS_ReadFile(&gSkanaFile, buf, *size);
     return buf;
 }

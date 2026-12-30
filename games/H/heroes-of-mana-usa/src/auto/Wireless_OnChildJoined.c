@@ -1,26 +1,23 @@
 #include "m2c.h"
+#include "ov121_state.h"
 
 typedef struct {
-    u8 p[0x74];
-    s16 h;
-    u8 q[0x242];
-    u32 f;
-} G;
-typedef struct {
-    u32 lo : 16;
-    u32 hi : 16;
-} B;
+    u8 pad_0[0x74];
+    s16 guestNameLength;
+    u8 pad_76[0x242];
+    u32 redrawFlags;
+} PlayerRecords;
 void MIi_CpuCopy16(void *, void *, s32);
 s16 Wireless_GetNameLength(void *);
-extern G data_ov121_020f5d40;
+extern PlayerRecords sWirelessPlayers;
 extern u8 data_ov121_020f5d9c[];
-extern u8 data_ov121_020f5da0[];
-extern B data_ov121_020f65e8;
+extern u8 sWirelessGuestName[];
+extern WirelessPeerList sWirelessPeerList;
 
-s32 Wireless_OnChildJoined(u8 *src) {
-    MIi_CpuCopy16(src, data_ov121_020f5d9c, 0x5C);
-    data_ov121_020f5d40.h  = Wireless_GetNameLength(data_ov121_020f5da0);
-    data_ov121_020f65e8.hi = *(u32 *) (src + 0x54) >> 16;
-    data_ov121_020f5d40.f |= 2;
+s32 Wireless_OnChildJoined(u8 *guest) {
+    MIi_CpuCopy16(guest, data_ov121_020f5d9c, 0x5C);
+    sWirelessPlayers.guestNameLength = Wireless_GetNameLength(sWirelessGuestName);
+    sWirelessPeerList.unk_0_16       = *(u32 *) (guest + 0x54) >> 16;
+    sWirelessPlayers.redrawFlags |= 2;
     return 1;
 }

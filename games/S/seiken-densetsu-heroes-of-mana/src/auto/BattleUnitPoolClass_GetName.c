@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-extern M2C_UNK data_ov004_020c8630;
+extern M2C_UNK sBattleUnitPoolClassName;
 
-M2C_UNK *BattleUnitPoolClass_GetName(void) {
-    return &data_ov004_020c8630;
+s32 *BattleUnitPoolClass_GetName(void) {
+    return &sBattleUnitPoolClassName;
 }

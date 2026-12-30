@@ -1,85 +1,48 @@
-#include "m2c.h"
+#include "game_state.h"
 
-typedef struct {
-    u32 lo : 16;
-    u32 on : 1;
-    u32 f17 : 4;
-    u32 b21 : 1;
-    u32 b22 : 1;
-    u32 b23 : 1;
-    u32 b24 : 2;
-    u32 b26 : 6;
-    u32 mode : 2;
-    u32 f2 : 6;
-    u32 rest : 24;
-    u8 ch[8];
-    u8 pad[0x200];
-    u8 c210[12];
-    struct {
-        u32 v;
-        u32 w;
-    } e[9];
-    u16 tbl[37];
-    u16 s[3];
-    struct {
-        u8 vol : 7;
-        u8 pan : 1;
-    } b2b4[12];
-    u8 c2c0[16];
-} Chan;
-
-typedef struct {
-    u8 pad0[0x24];
-    void *buf24;
-    Chan *chan;
-    u8 pad2c[4];
-    void *buf30;
-} Sys;
-
-extern Sys *data_02038538;
 extern u32 data_02038534;
 void MIi_CpuClear16(u16 v, void *dst, u32 size);
 
 void Kuni_InitAllNations(void) {
     int i, j;
-    Chan *c = data_02038538->chan;
+    Nation *c = gGameData->nations;
     void *p;
-    u32 *q;
+    FacilitySlot *facility;
     for (i = 0; i < 4; i++, c++) {
-        c->b21 = 0;
-        c->b22 = 0;
-        c->b24 = 0;
-        c->b26 = 0;
-        c->f2  = 0;
-        c->b23 = 0;
-        MIi_CpuClear16(0, c->ch, 8);
-        MIi_CpuClear16(0, c->c210, 12);
-        MIi_CpuClear16(0, c->e, 0x48);
-        MIi_CpuClear16(0, c->tbl, 0x4a);
-        c->s[0] = 0;
-        c->s[1] = 0;
-        c->s[2] = 0;
-        MIi_CpuClear16(0, c->b2b4, 12);
-        MIi_CpuClear16(0, c->c2c0, 16);
-        c->on   = 1;
-        c->mode = i;
-        c->f17  = 0;
+        c->unk_0_21      = 0;
+        c->shipDoorBusy  = 0;
+        c->shipDoorState = 0;
+        c->unk_0_26      = 0;
+        c->buildLogicNo  = 0;
+        c->useAltShip    = 0;
+        MIi_CpuClear16(0, c->facilityTypes, 8);
+        MIi_CpuClear16(0, c->unk_210, 12);
+        MIi_CpuClear16(0, c->facilities, 0x48);
+        MIi_CpuClear16(0, c->unitNos, 0x4a);
+        c->leaderUnitNo_arr[0] = 0;
+        c->leaderUnitNo_arr[1] = 0;
+        c->leaderUnitNo_arr[2] = 0;
+        MIi_CpuClear16(0, c->hookOrder, 12);
+        MIi_CpuClear16(0, c->unitTypeSettings_arr, 16);
+        c->used     = 1;
+        c->nationNo = i;
+        c->nameNo   = 0;
         for (j = 0; j < 8; j++) {
-            c->ch[j] = 8;
+            c->facilityTypes[j] = 8;
         }
         for (j = 0; j < 12; j++) {
-            c->b2b4[j].vol = 0x7f;
+            c->hookOrder[j].hookUnitNo = 0x7f;
         }
-        q = &c->e[0].v;
-        for (j = 0; j < 9; j++, q += 2) {
-            *q &= ~0xf;
+        facility = c->facilities;
+        for (j = 0; j < 9; j++, facility++) {
+            facility->state = 0;
         }
         for (j = 0; j < 37; j++) {
-            c->tbl[j] = 0xffff;
+            c->unitNos[j] = 0xffff;
         }
-        c->s[0] = 0xffff;
+        c->leaderUnitNo_arr[0] = 0xffff;
     }
-    MIi_CpuClear16(0, data_02038538->buf24, 0x11e0);
-    MIi_CpuClear16(0, data_02038538->buf30, 0x14);
+    MIi_CpuClear16(0, gGameData->units, 0x11e0);
+    MIi_CpuClear16(0, gGameData->result, 0x14);
     data_02038534 = 5;
 }

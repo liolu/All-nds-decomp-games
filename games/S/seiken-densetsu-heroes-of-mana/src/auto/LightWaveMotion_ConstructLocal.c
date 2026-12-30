@@ -1,12 +1,19 @@
 #include "m2c.h"
 
-extern M2C_UNK data_ov004_020c993c;
-extern M2C_UNK data_ov004_020c9994;
+typedef struct {
+    void *vtable;
+    s32 unk_4;
+    s32 unk_8;
+    s32 unk_C;
+} LightWaveMotion;
 
-void LightWaveMotion_ConstructLocal(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &data_ov004_020c993c;
-    M2C_FIELD(arg0, s32 *, 4)      = 0;
-    M2C_FIELD(arg0, s32 *, 8)      = 0;
-    M2C_FIELD(arg0, s32 *, 0xC)    = 0;
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &data_ov004_020c9994;
+extern M2C_UNK gKeyingMotionDataVtable;
+extern M2C_UNK gLightWaveMotionDataVtable;
+
+void LightWaveMotion_ConstructLocal(LightWaveMotion *self) {
+    self->vtable = &gKeyingMotionDataVtable;
+    self->unk_4  = 0;
+    self->unk_8  = 0;
+    self->unk_C  = 0;
+    self->vtable = &gLightWaveMotionDataVtable;
 }

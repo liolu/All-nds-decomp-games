@@ -2,12 +2,12 @@
 
 void Sally_PushOam(s32, s32, s32, s32, s32, s32, s32, s32);
 
-void Sally_PushOamClipped(s32 a0, s32 a1, s32 a2, s32 a3, s32 s4, s32 s5, s32 s6, s32 s7) {
-    if (a1 <= 0x18) {
+void Sally_PushOamClipped(s32 x, s32 y, s32 palette, s32 tile, s32 effect, s32 shape, s32 priority, s32 objMode) {
+    if (y <= 0x18) {
         return;
     }
-    if (a1 > 0xA0) {
+    if (y > 0xA0) {
         return;
     }
-    Sally_PushOam(a0, a1, a2, a3, s4, s5, s6, s7);
+    Sally_PushOam(x, y, palette, tile, effect, shape, priority, objMode);
 }

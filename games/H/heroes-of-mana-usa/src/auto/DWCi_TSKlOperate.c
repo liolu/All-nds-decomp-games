@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-extern s32 data_ov123_020e476c;
+extern s32 sTaskLists;
 
-void DWCi_TSKlOperate(s32 arg0, s8 arg1) {
-    M2C_FIELD((data_ov123_020e476c + (arg0 << 6)), s8 *, 0x38) = arg1;
+void DWCi_TSKlOperate(s32 index, s8 enable) {
+    M2C_FIELD((sTaskLists + (index << 6)), s8 *, 0x38) = enable;
 }

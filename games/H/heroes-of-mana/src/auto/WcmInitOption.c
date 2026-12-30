@@ -1,7 +1,6 @@
 #include "m2c.h"
-
-extern void *data_ov123_020df180;
+#include "ov123_state.h"
 
 void WcmInitOption(void) {
-    M2C_FIELD(data_ov123_020df180, s32 *, 0x2264) = 0xAAA082;
+    wcmWork2->option = 0xAAA082;
 }

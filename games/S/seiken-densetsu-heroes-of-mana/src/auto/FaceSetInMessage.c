@@ -66,9 +66,9 @@ typedef struct {
     int sub;
 } AnaReq;
 
-extern Sys *data_ov000_0204d470;
-extern Game *data_ov000_0204d468;
-extern StateAll *data_ov000_0204d46c;
+extern Sys *gMessage;
+extern Game *gBattle;
+extern StateAll *gDisplay;
 
 void FaceReleaseInMessage(int side, int idx);
 void *ReadAnaFile(int kind, AnaReq *req, int *size);
@@ -85,48 +85,48 @@ void FaceSetInMessage(int face, int side, int idx) {
     int size;
     ComObj *obj;
 
-    if (data_ov000_0204d468 == NULL) {
+    if (gBattle == NULL) {
         return;
     }
     if (side > 1) {
         side = 1;
     }
-    if (data_ov000_0204d470->win[idx].face[side].active && face == data_ov000_0204d470->win[idx].face[side].face) {
-        data_ov000_0204d470->win[idx].face[side].show = 0;
+    if (gMessage->win[idx].face[side].active && face == gMessage->win[idx].face[side].face) {
+        gMessage->win[idx].face[side].show = 0;
         return;
     }
-    busy                      = data_ov000_0204d470->busy;
-    data_ov000_0204d470->busy = 0;
+    busy           = gMessage->busy;
+    gMessage->busy = 0;
     FaceReleaseInMessage(side, idx);
-    data_ov000_0204d470->busy                       = busy;
-    ofs                                             = side * sizeof(Face);
-    data_ov000_0204d470->win[idx].face[side].face   = face;
-    data_ov000_0204d470->win[idx].face[side].active = 1;
-    data_ov000_0204d470->h344                       = 0;
-    req.dir                                         = 6;
-    req.file                                        = 0;
-    req.no                                          = 0;
-    req.sub                                         = face;
-    data_ov000_0204d470->win[idx].face[side].ana    = ReadAnaFile(4, &req, &size);
-    req.dir                                         = 6;
-    req.file                                        = 0;
-    req.no                                          = 1;
-    req.sub                                         = face;
-    data_ov000_0204d470->win[idx].face[side].pltt   = ReadAnaFile(4, &req, &size);
-    data_ov000_0204d470->win[idx].face[side].palNum = size / 32;
-    pal = SearchCanUseObjPalNo(data_ov000_0204d470->win[idx].face[side].palNum, idx);
-    for (i = 0; i < data_ov000_0204d470->win[idx].face[side].palNum; i++) {
-        data_ov000_0204d46c->rec[idx].objPal |= 1 << (pal + i);
+    gMessage->busy                       = busy;
+    ofs                                  = side * sizeof(Face);
+    gMessage->win[idx].face[side].face   = face;
+    gMessage->win[idx].face[side].active = 1;
+    gMessage->h344                       = 0;
+    req.dir                              = 6;
+    req.file                             = 0;
+    req.no                               = 0;
+    req.sub                              = face;
+    gMessage->win[idx].face[side].ana    = ReadAnaFile(4, &req, &size);
+    req.dir                              = 6;
+    req.file                             = 0;
+    req.no                               = 1;
+    req.sub                              = face;
+    gMessage->win[idx].face[side].pltt   = ReadAnaFile(4, &req, &size);
+    gMessage->win[idx].face[side].palNum = size / 32;
+    pal                                  = SearchCanUseObjPalNo(gMessage->win[idx].face[side].palNum, idx);
+    for (i = 0; i < gMessage->win[idx].face[side].palNum; i++) {
+        gDisplay->rec[idx].objPal |= 1 << (pal + i);
     }
-    SetObjPaletteData(((Face *) ((u8 *) data_ov000_0204d470->win[idx].face + ofs))->pltt, pal * 32,
-                      ((Win *) ((u8 *) data_ov000_0204d470->win + (s32) idx * 0xD0 + ofs))->face[0].palNum * 32, 0);
-    obj = SetStatusIcon(0xFFB0, 0, -0x20 - side * 0x1A0, 0x60, pal, 1, 0, data_ov000_0204d468->com,
-                        ((Face *) ((u8 *) data_ov000_0204d470->win[idx].face + ofs))->ana, idx);
-    ((Face *) ((u8 *) data_ov000_0204d470->win[idx].face + ofs))->obj  = obj;
-    ((Face *) ((u8 *) data_ov000_0204d470->win[idx].face + ofs))->pal  = pal;
-    ((Face *) ((u8 *) data_ov000_0204d470->win[idx].face + ofs))->show = 1;
-    obj->fc_21                                                         = 0;
-    obj->side                                                          = side;
-    obj->num[idx] = ((Face *) ((u8 *) data_ov000_0204d470->win[idx].face + ofs))->palNum;
-    obj->f3e_7    = 1;
+    SetObjPaletteData(((Face *) ((u8 *) gMessage->win[idx].face + ofs))->pltt, pal * 32,
+                      ((Win *) ((u8 *) gMessage->win + (s32) idx * 0xD0 + ofs))->face[0].palNum * 32, 0);
+    obj = SetStatusIcon(0xFFB0, 0, -0x20 - side * 0x1A0, 0x60, pal, 1, 0, gBattle->com,
+                        ((Face *) ((u8 *) gMessage->win[idx].face + ofs))->ana, idx);
+    ((Face *) ((u8 *) gMessage->win[idx].face + ofs))->obj  = obj;
+    ((Face *) ((u8 *) gMessage->win[idx].face + ofs))->pal  = pal;
+    ((Face *) ((u8 *) gMessage->win[idx].face + ofs))->show = 1;
+    obj->fc_21                                              = 0;
+    obj->side                                               = side;
+    obj->num[idx]                                           = ((Face *) ((u8 *) gMessage->win[idx].face + ofs))->palNum;
+    obj->f3e_7                                              = 1;
 }

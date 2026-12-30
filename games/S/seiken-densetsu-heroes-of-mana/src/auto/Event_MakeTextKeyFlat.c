@@ -1,8 +1,8 @@
 #include "m2c.h"
 
-void Event_MakeTextKeyFlat(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0)   = 8;
-    M2C_FIELD(arg0, s32 *, 4)   = 0;
-    M2C_FIELD(arg0, s32 *, 8)   = 0;
-    M2C_FIELD(arg0, s32 *, 0xC) = arg1;
+void Event_MakeTextKeyFlat(s32 *key, s32 groupNo) {
+    key[0] = 8;
+    key[1] = 0;
+    key[2] = 0;
+    key[3] = groupNo;
 }

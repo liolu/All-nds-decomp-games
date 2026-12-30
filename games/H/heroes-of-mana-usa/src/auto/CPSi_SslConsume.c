@@ -10,13 +10,13 @@ typedef struct {
     u8 pad[0xc];
     Ctx *ctx;
 } Hd;
-extern void (*data_ov123_020df1f0)(s32);
+extern void (*sCpsFree)(s32);
 void CPSi_SslConsume(u32 n, Hd *h) {
     Ctx *c;
     c = h->ctx;
-    if (n >= (u32) (c->f828 - c->f82c)) {
+    if (n >= (c->f828 - c->f82c)) {
         if (c->f824 != 0) {
-            data_ov123_020df1f0(c->f824);
+            sCpsFree(c->f824);
         }
         c->f824 = 0;
     } else {

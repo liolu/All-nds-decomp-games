@@ -1,3 +1,4 @@
+#include "game_state.h"
 #include "m2c.h"
 
 void MTG_StartEvent(void);
@@ -11,18 +12,9 @@ void WaitSyncCounter(s32);
 void ObjSet(s32, s32, s32, s32);
 void OS_SleepThread(s32);
 
-typedef struct {
-    u8 pad[0xD4];
-    u32 lo : 16;
-    u32 hi : 16;
-    u8 pad2[0x760 - 0xD8];
-    u32 f760;
-} G;
-extern G *data_ov000_02051548;
-
 void Scenario32_Main(void) {
     while (1) {
-        if (data_ov000_02051548->lo != 0x2199) {
+        if (gBattle->step != 0x2199) {
             MTG_StartEvent();
             Routine_KyotenChange(0xD);
             ObjSet_allclear();
@@ -42,8 +34,8 @@ void Scenario32_Main(void) {
         ObjSet(0xF02, 0x1B, 1, 0);
         ObjSet(0xF03, 0x1B, 1, 0);
         WaitSyncCounter(0x78);
-        data_ov000_02051548->f760 = data_ov000_02051548->f760 & ~1;
+        gBattle->scriptAwake = 0;
         OS_SleepThread(0);
-        data_ov000_02051548->lo = 0x2199;
+        gBattle->step = 0x2199;
     }
 }

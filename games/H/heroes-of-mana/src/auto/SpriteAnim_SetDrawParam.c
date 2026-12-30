@@ -1,5 +1,6 @@
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-void SpriteAnim_SetDrawParam(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x74) = arg1;
+void SpriteAnim_SetDrawParam(SpriteAnim *self, s32 drawParam) {
+    self->drawParam = drawParam;
 }

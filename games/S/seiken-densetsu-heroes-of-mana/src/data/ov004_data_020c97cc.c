@@ -9,12 +9,12 @@ extern u8 EnvelopeFCurvePlayer_Update[];
 extern u8 EnvelopeFCurvePlayer_Destruct[];
 extern u8 EnvelopeFCurvePlayer_DeleteDtor[];
 
-u32 data_ov004_020c97cc[9] = {(u32) &EnvelopeFCurvePlayer_Destruct,
-                              (u32) &EnvelopeFCurvePlayer_DeleteDtor,
-                              (u32) &EnvelopeFCurvePlayer_GetValue,
-                              (u32) &EnvelopeFCurvePlayer_Reset,
-                              (u32) &EnvelopeFCurvePlayer_GetFrameCount,
-                              (u32) &EnvelopeFCurvePlayer_GetFrame,
-                              (u32) &EnvelopeFCurvePlayer_Update,
-                              0x00000000,
-                              0x00000000};
+u32 gEnvelopeFCurvePlayerVtable[9] = {(u32) &EnvelopeFCurvePlayer_Destruct,
+                                      (u32) &EnvelopeFCurvePlayer_DeleteDtor,
+                                      (u32) &EnvelopeFCurvePlayer_GetValue,
+                                      (u32) &EnvelopeFCurvePlayer_Reset,
+                                      (u32) &EnvelopeFCurvePlayer_GetFrameCount,
+                                      (u32) &EnvelopeFCurvePlayer_GetFrame,
+                                      (u32) &EnvelopeFCurvePlayer_Update,
+                                      0x00000000,
+                                      0x00000000};

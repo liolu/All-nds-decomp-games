@@ -1,22 +1,23 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-void *BlockFile_GetSectionByIndex(void *arg0, s32 arg1) {
-    s32 var_r3;
-    void *temp_r2;
-    void *var_r2;
+void *BlockFile_GetSectionByIndex(BlockFile *self, s32 index) {
+    s32 i;
+    void *header;
+    void *section;
 
-    temp_r2 = M2C_FIELD(arg0, void **, 4);
-    if ((temp_r2 == NULL) || (arg1 >= (s32) M2C_FIELD(temp_r2, u16 *, 6))) {
+    header = ((void *) self->unk_4);
+    if ((header == NULL) || (index >= M2C_FIELD(header, u16 *, 6))) {
         return NULL;
     }
-    var_r2 = temp_r2 + 0xC;
-    var_r3 = 0;
-    if (arg1 > 0) {
+    section = header + 0xC;
+    i       = 0;
+    if (index > 0) {
         do {
-            var_r3 += 1;
-            var_r2 += M2C_FIELD(var_r2, s32 *, 4);
-        } while (var_r3 < arg1);
+            i += 1;
+            section += M2C_FIELD(section, s32 *, 4);
+        } while (i < index);
     }
-    return var_r2 + 8;
+    return section + 8;
 }

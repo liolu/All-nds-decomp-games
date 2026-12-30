@@ -1,11 +1,11 @@
 #include "m2c.h"
 
-M2C_UNK Wifi_InitState();                      /* extern */
-s32 Wifi_AllocBuffers();                          /* extern */
-M2C_UNK Wifi_ClearVideo();                      /* extern */
-M2C_UNK Wifi_InitVideo();                      /* extern */
-M2C_UNK Wifi_LoadGraphics();                      /* extern */
-M2C_UNK Wifi_InitRandom();                      /* extern */
+s32 Wifi_InitState();
+s32 Wifi_AllocBuffers();
+s32 Wifi_ClearVideo();
+s32 Wifi_InitVideo();
+s32 Wifi_LoadGraphics();
+s32 Wifi_InitRandom();
 
 void Wifi_Init(void) {
     Wifi_ClearVideo();

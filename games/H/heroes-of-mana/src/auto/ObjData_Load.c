@@ -10,36 +10,36 @@ s32 ObjData_ParseSps(s32, s32);
 s32 ObjData_ParseAnm(s32, s32);
 s32 ObjData_ParseAps(s32, s32);
 s32 ObjData_ParseChr(s32, s32);
-extern u8 data_ov004_020cf6b8;
-extern u8 data_ov004_020cf6c0;
-extern u8 data_ov004_020cf6c8;
-extern u8 data_ov004_020cf6d0;
-extern u8 data_ov004_020cf6d8;
-extern u8 data_ov004_020cf6e0;
+extern u8 sObjFileMagic;
+extern u8 sShpSectionTag;
+extern u8 sSpsSectionTag;
+extern u8 sAnmSectionTag;
+extern u8 sApsSectionTag;
+extern u8 sChrSectionTag;
 
-s32 ObjData_Load(s32 arg0, s32 arg1) {
-    u8 sp0[8];
+s32 ObjData_Load(s32 self, s32 file) {
+    u8 reader[8];
 
     ObjData_Reset();
-    BlockFile_Construct(sp0);
-    if ((BlockFile_Open(sp0, arg1) != 1) || (BlockFile_CheckMagic(sp0, &data_ov004_020cf6b8) != 1)) {
-        BlockFile_Destruct(sp0);
+    BlockFile_Construct(reader);
+    if ((BlockFile_Open(reader, file) != 1) || (BlockFile_CheckMagic(reader, &sObjFileMagic) != 1)) {
+        BlockFile_Destruct(reader);
         return 0;
     }
-    if ((ObjData_ParseShp(arg0, BlockFile_FindSection(sp0, &data_ov004_020cf6c0)) == 1) &&
-        (ObjData_ParseSps(arg0, BlockFile_FindSection(sp0, &data_ov004_020cf6c8)) != 1)) {
-        BlockFile_Destruct(sp0);
+    if ((ObjData_ParseShp(self, BlockFile_FindSection(reader, &sShpSectionTag)) == 1) &&
+        (ObjData_ParseSps(self, BlockFile_FindSection(reader, &sSpsSectionTag)) != 1)) {
+        BlockFile_Destruct(reader);
         return 0;
     }
-    if ((ObjData_ParseAnm(arg0, BlockFile_FindSection(sp0, &data_ov004_020cf6d0)) == 1) &&
-        (ObjData_ParseAps(arg0, BlockFile_FindSection(sp0, &data_ov004_020cf6d8)) != 1)) {
-        BlockFile_Destruct(sp0);
+    if ((ObjData_ParseAnm(self, BlockFile_FindSection(reader, &sAnmSectionTag)) == 1) &&
+        (ObjData_ParseAps(self, BlockFile_FindSection(reader, &sApsSectionTag)) != 1)) {
+        BlockFile_Destruct(reader);
         return 0;
     }
-    if (ObjData_ParseChr(arg0, BlockFile_FindSection(sp0, &data_ov004_020cf6e0)) != 1) {
-        BlockFile_Destruct(sp0);
+    if (ObjData_ParseChr(self, BlockFile_FindSection(reader, &sChrSectionTag)) != 1) {
+        BlockFile_Destruct(reader);
         return 0;
     }
-    BlockFile_Destruct(sp0);
+    BlockFile_Destruct(reader);
     return 1;
 }

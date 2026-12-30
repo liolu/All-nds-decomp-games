@@ -7,9 +7,9 @@ extern s32 AOSS_Ntohl(s32);
 extern void AOSS_SetError(s32);
 extern void AOSS_Memset(u8 *, s32, s32);
 extern s32 AOSS_GetSecurityData(s32, u8 *, s32, u8 *, u8 *);
-extern u8 data_ov123_020ddc8c[];
-extern u8 data_ov123_020dd60c[];
-extern u8 data_ov123_020dd58c[];
+extern u8 sAossSecurityExtra[];
+extern u8 sAossProductInfo[];
+extern u8 sAossContext[];
 
 s32 AOSS_AstsSetSecureRes(s32 a0, u8 *a1, s32 *cnt, u8 *a3) {
     u8 *r4;
@@ -17,18 +17,18 @@ s32 AOSS_AstsSetSecureRes(s32 a0, u8 *a1, s32 *cnt, u8 *a3) {
     s32 ret;
 
     if (a0 != 1) {
-        *cnt = *cnt + 1;
+        *cnt += 1;
         return a0;
     }
     r7  = a1 + 0xC;
     r4  = a1 + 0x24;
     ret = AOSS_CheckRecvSeqID(a3 + 8, r7 + 0x10);
     if (ret < 0) {
-        *cnt = *cnt + 1;
+        *cnt += 1;
         return a0;
     }
     if (AOSS_Ntohs(*(u16 *) (r4 + 2)) == 0) {
-        *cnt = *cnt + 1;
+        *cnt += 1;
         return a0;
     }
     if (*(u8 *) r4 == 7) {
@@ -41,14 +41,14 @@ s32 AOSS_AstsSetSecureRes(s32 a0, u8 *a1, s32 *cnt, u8 *a3) {
         }
         return -1;
     }
-    AOSS_Memset(data_ov123_020ddc8c, 0, 0x6A0);
+    AOSS_Memset(sAossSecurityExtra, 0, 0x6A0);
     ret = AOSS_Ntohs(*(u16 *) (r7 + 0xA));
-    ret = AOSS_GetSecurityData(0, r4, ret, data_ov123_020ddc8c, data_ov123_020dd60c);
+    ret = AOSS_GetSecurityData(0, r4, ret, sAossSecurityExtra, sAossProductInfo);
     if (ret < 0) {
-        *cnt = *cnt + 1;
+        *cnt += 1;
         return a0;
     }
-    if ((*(u32 *) (data_ov123_020dd58c + 0xC) & *(u32 *) (data_ov123_020dd58c + 8)) == 0) {
+    if ((*(u32 *) (sAossContext + 0xC) & *(u32 *) (sAossContext + 8)) == 0) {
         return a0;
     }
     *cnt = 0;

@@ -10,15 +10,15 @@ extern void sprintf(char *, const char *, ...);
 extern char data_ov123_020d6e1c[];
 extern char data_ov123_020d6e24[];
 extern char data_ov123_020d6e28[];
-extern s32 data_ov123_020dc78c;
-extern char data_ov123_020dc790[2][0x16];
+extern s32 sGt2AddrStrIndex;
+extern char sGt2AddrStrBufs[2][0x16];
 
 char *gt2AddressToString(s32 a, char *s, char *buf) {
     W w;
 
     if (buf == 0) {
-        data_ov123_020dc78c ^= 1;
-        buf = data_ov123_020dc790[data_ov123_020dc78c];
+        sGt2AddrStrIndex ^= 1;
+        buf = sGt2AddrStrBufs[sGt2AddrStrIndex];
     }
     if (a != 0) {
         w.v = a;

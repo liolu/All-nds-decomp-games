@@ -67,7 +67,7 @@ int OS_VSNPrintf(char *dst, size_t len, const char *fmt, va_list vlist) {
                 break;
             }
             if (*s == '*') {
-                ++s, width = (*(int *) ((vlist += ((sizeof(int) + 3U) & ~3U)) - ((sizeof(int) + 3U) & ~3U)));
+                ++s, width = *(int *) ((vlist += ((sizeof(int) + 3U) & ~3U)) - ((sizeof(int) + 3U) & ~3U));
                 if (width < 0) {
                     width = -width, flag |= flag_minus;
                 }
@@ -79,7 +79,7 @@ int OS_VSNPrintf(char *dst, size_t len, const char *fmt, va_list vlist) {
             if (*s == '.') {
                 ++s, precision = 0;
                 if (*s == '*') {
-                    ++s, precision = (*(int *) ((vlist += ((sizeof(int) + 3U) & ~3U)) - ((sizeof(int) + 3U) & ~3U)));
+                    ++s, precision = *(int *) ((vlist += ((sizeof(int) + 3U) & ~3U)) - ((sizeof(int) + 3U) & ~3U));
                     if (precision < 0) {
                         precision = -1;
                     }
@@ -130,7 +130,7 @@ int OS_VSNPrintf(char *dst, size_t len, const char *fmt, va_list vlist) {
                         goto put_invalid;
                     }
                     {
-                        int c = (*(int *) ((vlist += ((sizeof(int) + 3U) & ~3U)) - ((sizeof(int) + 3U) & ~3U)));
+                        int c = *(int *) ((vlist += ((sizeof(int) + 3U) & ~3U)) - ((sizeof(int) + 3U) & ~3U));
                         width -= 1;
                         if (flag & flag_minus) {
                             string_put_char(&str, (char) c);
@@ -145,8 +145,8 @@ int OS_VSNPrintf(char *dst, size_t len, const char *fmt, va_list vlist) {
                     break;
                 case 's': {
                     int n_buf         = 0;
-                    const char *p_buf = (*(const char **) ((vlist += ((sizeof(const char *) + 3U) & ~3U)) -
-                                                           ((sizeof(const char *) + 3U) & ~3U)));
+                    const char *p_buf = *(const char **) ((vlist += ((sizeof(const char *) + 3U) & ~3U)) -
+                                                          ((sizeof(const char *) + 3U) & ~3U));
                     if (precision < 0) {
                         while (p_buf[n_buf]) {
                             ++n_buf;
@@ -210,16 +210,16 @@ int OS_VSNPrintf(char *dst, size_t len, const char *fmt, va_list vlist) {
                     }
                     if (flag & flag_unsigned) {
                         if (flag & flag_h2) {
-                            val = (*(unsigned char *) ((vlist += ((sizeof(unsigned char) + 3U) & ~3U)) -
-                                                       ((sizeof(unsigned char) + 3U) & ~3U)));
+                            val = *(unsigned char *) ((vlist += ((sizeof(unsigned char) + 3U) & ~3U)) -
+                                                      ((sizeof(unsigned char) + 3U) & ~3U));
                         } else if (flag & flag_h1) {
-                            val = (*(unsigned short *) ((vlist += ((sizeof(unsigned short) + 3U) & ~3U)) -
-                                                        ((sizeof(unsigned short) + 3U) & ~3U)));
+                            val = *(unsigned short *) ((vlist += ((sizeof(unsigned short) + 3U) & ~3U)) -
+                                                       ((sizeof(unsigned short) + 3U) & ~3U));
                         } else if (flag & flag_l2) {
                             val = *((u64 *) (vlist = (void *) ((u64 *) (vlist) + 1)) - 1);
                         } else {
-                            val = (*(unsigned long *) ((vlist += ((sizeof(unsigned long) + 3U) & ~3U)) -
-                                                       ((sizeof(unsigned long) + 3U) & ~3U)));
+                            val = *(unsigned long *) ((vlist += ((sizeof(unsigned long) + 3U) & ~3U)) -
+                                                      ((sizeof(unsigned long) + 3U) & ~3U));
                         }
                         flag &= ~(flag_plus | flag_blank);
                         if (flag & flag_sharp) {
@@ -236,13 +236,13 @@ int OS_VSNPrintf(char *dst, size_t len, const char *fmt, va_list vlist) {
                         }
                     } else {
                         if (flag & flag_h2) {
-                            val = (*(char *) ((vlist += ((sizeof(char) + 3U) & ~3U)) - ((sizeof(char) + 3U) & ~3U)));
+                            val = *(char *) ((vlist += ((sizeof(char) + 3U) & ~3U)) - ((sizeof(char) + 3U) & ~3U));
                         } else if (flag & flag_h1) {
-                            val = (*(short *) ((vlist += ((sizeof(short) + 3U) & ~3U)) - ((sizeof(short) + 3U) & ~3U)));
+                            val = *(short *) ((vlist += ((sizeof(short) + 3U) & ~3U)) - ((sizeof(short) + 3U) & ~3U));
                         } else if (flag & flag_l2) {
                             val = *((u64 *) (vlist = (void *) ((u64 *) (vlist) + 1)) - 1);
                         } else {
-                            val = (*(long *) ((vlist += ((sizeof(long) + 3U) & ~3U)) - ((sizeof(long) + 3U) & ~3U)));
+                            val = *(long *) ((vlist += ((sizeof(long) + 3U) & ~3U)) - ((sizeof(long) + 3U) & ~3U));
                         }
                         if ((val >> 32) & 0x80000000) {
                             val       = ~val + 1;
@@ -271,7 +271,7 @@ int OS_VSNPrintf(char *dst, size_t len, const char *fmt, va_list vlist) {
                             break;
                         case 10:
                             if ((val >> 32) == 0) {
-                                u32 v = (u32) val;
+                                u32 v = val;
                                 while (v != 0) {
                                     u32 r        = v / 10;
                                     int d        = (int) (v - (r * 10));

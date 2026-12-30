@@ -1,13 +1,13 @@
 #include "m2c.h"
 
-M2C_UNK Wireless_UpdateFrame();                      /* extern */
+s32 Wireless_UpdateFrame();
 
-void Wireless_WaitFrames(s32 arg0) {
-    s32 var_r4;
+void Wireless_WaitFrames(s32 frames) {
+    s32 remaining;
 
-    var_r4 = arg0;
+    remaining = frames;
     do {
         Wireless_UpdateFrame();
-        var_r4 -= 1;
-    } while (var_r4 != 0);
+        remaining -= 1;
+    } while (remaining != 0);
 }

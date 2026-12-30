@@ -186,7 +186,7 @@ GT2Bool gti2DeliverHoldMessages(GT2Connection connection) {
 restart:
 
     num = ArrayLength(connection->incomingBufferMessages);
-    for (i = (num - 1); i >= 0; i--) {
+    for (i = num - 1; i >= 0; i--) {
         message = (GTI2IncomingBufferMessage *) ArrayNth(connection->incomingBufferMessages, i);
 
         if (message->serialNumber == connection->expectedSerialNumber) {

@@ -1,8 +1,8 @@
 #include "m2c.h"
 
-s32 strlen(M2C_UNK);                         /* extern */
-M2C_UNK gpiSendOrBufferStringLen(M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
+s32 strlen(s32);
+s32 gpiSendOrBufferStringLen(s32, s32, s32, s32);
 
-void gpiSendOrBufferString(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2) {
-    gpiSendOrBufferStringLen(arg0, arg1, arg2, strlen(arg2));
+void gpiSendOrBufferString(s32 connection, s32 peer, s32 string) {
+    gpiSendOrBufferStringLen(connection, peer, string, strlen(string));
 }

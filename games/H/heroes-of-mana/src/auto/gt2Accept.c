@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK gti2AcceptConnection();                      /* extern */
+s32 gti2AcceptConnection();
 
 void gt2Accept(void) {
     gti2AcceptConnection();

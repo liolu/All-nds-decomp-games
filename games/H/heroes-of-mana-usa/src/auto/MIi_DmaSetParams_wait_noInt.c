@@ -18,8 +18,8 @@ void MIi_DmaSetParams_wait_noInt(u32 dmaNo, void *src, void *dest, u32 cnt) {
     volatile u32 *regs = (volatile u32 *) (DMA0_SRC_ADDR + dmaNo * DMA_CHANNEL_STRIDE);
     u32 dummy;
 
-    regs[0] = (u32) src;
-    regs[1] = (u32) dest;
+    regs[0] = src;
+    regs[1] = dest;
     regs[2] = cnt;
 
     dummy = *(volatile u32 *) DMA0_SRC_ADDR;

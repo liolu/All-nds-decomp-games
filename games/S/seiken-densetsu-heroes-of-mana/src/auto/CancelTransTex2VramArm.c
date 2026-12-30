@@ -1,9 +1,9 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-M2C_UNK CancelTransTex2VramSubArm(s32, s32);              /* extern */
-extern s32 data_ov000_0204d468;
+s32 CancelTransTex2VramSubArm(s32 *, s32);
 
-void CancelTransTex2VramArm(M2C_UNK arg0) {
-    CancelTransTex2VramSubArm(data_ov000_0204d468 + 0x278, arg0);
+void CancelTransTex2VramArm(s32 projectile) {
+    CancelTransTex2VramSubArm(&gBattle->texTransfers, projectile);
 }

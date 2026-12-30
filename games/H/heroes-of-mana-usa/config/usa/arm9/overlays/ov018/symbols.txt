@@ -6,6 +6,6 @@ Scenario13_GetLevelParam94 kind:function(arm,size=0x4c) addr:0x020d0ab8
 Scenario13_GetLevelParam98 kind:function(arm,size=0x4c) addr:0x020d0b04
 Scenario13_GetLevelParam9C kind:function(arm,size=0x4c) addr:0x020d0b50
 Scenario13_Main kind:function(arm,size=0x1cac) addr:0x020d0b9c
-data_ov018_020d2848 kind:data(any) addr:0x020d2848
-data_ov018_020d284c kind:data(any) addr:0x020d284c
-data_ov018_020d2868 kind:data(any) addr:0x020d2868
+gScenario13SpawnMaskTable kind:data(any) addr:0x020d2848
+gScenario13PartyXTable kind:data(any) addr:0x020d284c
+gScenario13PartyZTable kind:data(any) addr:0x020d2868

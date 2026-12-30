@@ -8,38 +8,38 @@ s32 GetAooNoFromCharNo(s32);
 void changeOcc(s32, void *, s32, s32);
 s32 distanceForBattle(s32, void *);
 
-void UnitLogicB_Think22_PhasedHunt(u8 *arg0) {
-    s32 r;
-    s32 v;
-    u8 *p;
+void UnitLogicB_Think22_PhasedHunt(u8 *self) {
+    s32 target;
+    s32 hpPercent;
+    u8 *status;
 
-    ReadySetUpWaza(arg0);
-    r = GetEnemyInOneUnitSite(arg0);
-    if (r == -1) {
-        p = *(u8 **) (arg0 + 0xE8);
-        v = _s32_div_f(*(u16 *) (p + 0x10) * 0x64, *(u16 *) (p + 0x12));
-        if (v >= 0x50) {
+    ReadySetUpWaza(self);
+    target = GetEnemyInOneUnitSite(self);
+    if (target == -1) {
+        status    = *(u8 **) (self + 0xE8);
+        hpPercent = _s32_div_f(*(u16 *) (status + 0x10) * 0x64, *(u16 *) (status + 0x12));
+        if (hpPercent >= 0x50) {
             return;
         }
-        if (v < 0x50 && v >= 0x3C) {
-            r = GetAooNoFromUnitBaseNo(0x3D);
-        } else if (v < 0x3C && v <= 0x1E) {
-            r = GetAooNoFromCharNo(0);
-        } else if (v < 0x1E) {
-            r = GetAooNoFromCharNo(1);
-            if (r == -1) {
-                r = GetAooNoFromCharNo(0xB);
+        if (hpPercent < 0x50 && hpPercent >= 0x3C) {
+            target = GetAooNoFromUnitBaseNo(0x3D);
+        } else if (hpPercent < 0x3C && hpPercent <= 0x1E) {
+            target = GetAooNoFromCharNo(0);
+        } else if (hpPercent < 0x1E) {
+            target = GetAooNoFromCharNo(1);
+            if (target == -1) {
+                target = GetAooNoFromCharNo(0xB);
             }
         }
-        if (r == -1) {
+        if (target == -1) {
             return;
         }
-        changeOcc(2, arg0, r, 0);
+        changeOcc(2, self, target, 0);
         return;
     }
-    if (distanceForBattle(r, arg0) == 1) {
-        changeOcc(3, arg0, r, 0);
+    if (distanceForBattle(target, self) == 1) {
+        changeOcc(3, self, target, 0);
         return;
     }
-    changeOcc(2, arg0, r, 0);
+    changeOcc(2, self, target, 0);
 }

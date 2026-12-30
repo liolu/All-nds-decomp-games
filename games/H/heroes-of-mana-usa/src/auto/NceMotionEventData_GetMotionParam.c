@@ -1,5 +1,5 @@
 #include "m2c.h"
 
-s32 NceMotionEventData_GetMotionParam(s32 arg0) {
-    return arg0 + 0x34;
+s32 NceMotionEventData_GetMotionParam(s32 self) {
+    return self + 0x34;
 }

@@ -29,31 +29,31 @@ void *DWCi_GsMalloc(s32 size);
 void gpiSetErrorString(Sys **obj, void *data);
 extern u8 data_ov123_020da2b8[];
 
-s32 gpiAddCallback(Sys **arg0, Pair p, s32 arg3, Src *arg4, s32 arg5) {
-    Sys *sys;
-    Node *n;
+s32 gpiAddCallback(Sys **connection, Pair p, s32 param, Src *operation, s32 type) {
+    Sys *iconnection;
+    Node *data2;
 
-    sys = *arg0;
-    n   = DWCi_GsMalloc(0x18);
-    if (n == NULL) {
-        gpiSetErrorString(arg0, data_ov123_020da2b8);
+    iconnection = *connection;
+    data2       = DWCi_GsMalloc(0x18);
+    if (data2 == NULL) {
+        gpiSetErrorString(connection, data_ov123_020da2b8);
         return 1;
     }
-    n->p  = p;
-    n->f8 = arg3;
-    if (arg4 != NULL) {
-        n->f10 = arg4->f18;
+    data2->p  = p;
+    data2->f8 = param;
+    if (operation != NULL) {
+        data2->f10 = operation->f18;
     } else {
-        n->f10 = 0;
+        data2->f10 = 0;
     }
-    n->fC   = arg5;
-    n->next = NULL;
-    if (sys->head == NULL) {
-        sys->head = n;
+    data2->fC   = type;
+    data2->next = NULL;
+    if (iconnection->head == NULL) {
+        iconnection->head = data2;
     }
-    if (sys->tail != NULL) {
-        sys->tail->next = n;
+    if (iconnection->tail != NULL) {
+        iconnection->tail->next = data2;
     }
-    sys->tail = n;
+    iconnection->tail = data2;
     return 0;
 }

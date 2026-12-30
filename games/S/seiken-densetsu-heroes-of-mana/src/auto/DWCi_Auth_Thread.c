@@ -29,7 +29,7 @@ void DWCi_Http_Destroy(Q *);
 s32 DWCi_Auth_SendRequest(s32);
 u64 OS_GetTick(void);
 
-extern Base *data_ov123_020dcb54;
+extern Base *sAuthWork;
 
 void DWCi_Auth_Thread(void) {
     s32 cnt = 0;
@@ -43,12 +43,12 @@ void DWCi_Auth_Thread(void) {
     a[3] = 0;
     a[1] = 1;
     while (1) {
-        if (data_ov123_020dcb54->q->fba4 != 0) {
-            OS_JoinThread((u8 *) data_ov123_020dcb54->q + toff);
+        if (sAuthWork->q->fba4 != 0) {
+            OS_JoinThread((u8 *) sAuthWork->q + toff);
         }
-        if (data_ov123_020dcb54->q->s20 != 8) {
-            data_ov123_020dcb54->w8 = 0x4e84;
-            k                       = data_ov123_020dcb54->q->s20;
+        if (sAuthWork->q->s20 != 8) {
+            sAuthWork->w8 = 0x4e84;
+            k             = sAuthWork->q->s20;
             if (k == 7) {
                 DWCi_Auth_SetState(0x14);
                 return;
@@ -94,24 +94,24 @@ void DWCi_Auth_Thread(void) {
         }
         t0 = OS_GetTick();
         while (((OS_GetTick() - t0) << 6) / 0x82ea < 0x1388) {
-            OS_LockMutex(((u8 *) data_ov123_020dcb54 + moff));
-            if (data_ov123_020dcb54->f3f0 == 1) {
-                data_ov123_020dcb54->w8 = 0x4e84;
-                OS_UnlockMutex(((u8 *) data_ov123_020dcb54 + moff));
+            OS_LockMutex(((u8 *) sAuthWork + moff));
+            if (sAuthWork->f3f0 == 1) {
+                sAuthWork->w8 = 0x4e84;
+                OS_UnlockMutex(((u8 *) sAuthWork + moff));
                 DWCi_Auth_SetState(0x14);
                 return;
             }
-            OS_UnlockMutex(((u8 *) data_ov123_020dcb54 + moff));
+            OS_UnlockMutex(((u8 *) sAuthWork + moff));
             OS_Sleep(0x1388);
         }
-        DWCi_Http_Destroy(data_ov123_020dcb54->q);
-        OS_LockMutex(((u8 *) data_ov123_020dcb54 + moff));
-        data_ov123_020dcb54->w4 = DWCi_Auth_SendRequest(a[0]);
-        if (data_ov123_020dcb54->w4 != 0) {
-            data_ov123_020dcb54->w8 = 0x4e84;
-            OS_UnlockMutex(((u8 *) data_ov123_020dcb54 + moff));
+        DWCi_Http_Destroy(sAuthWork->q);
+        OS_LockMutex(((u8 *) sAuthWork + moff));
+        sAuthWork->w4 = DWCi_Auth_SendRequest(a[0]);
+        if (sAuthWork->w4 != 0) {
+            sAuthWork->w8 = 0x4e84;
+            OS_UnlockMutex(((u8 *) sAuthWork + moff));
             return;
         }
-        OS_UnlockMutex(((u8 *) data_ov123_020dcb54 + moff));
+        OS_UnlockMutex(((u8 *) sAuthWork + moff));
     }
 }

@@ -1,4 +1,4 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-u32 data_ov107_020e0dc0[1] = {0x00000002};
+u32 gShipInLogicCount[1] = {0x00000002};

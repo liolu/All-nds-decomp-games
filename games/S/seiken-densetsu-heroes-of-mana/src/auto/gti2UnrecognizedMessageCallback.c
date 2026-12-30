@@ -1,34 +1,34 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK __msl_assertion_failed(M2C_UNK *, M2C_UNK *, M2C_UNK, s32); /* extern */
-M2C_UNK gti2CloseSocket(void *);                /* extern */
+s32 __msl_assertion_failed(s32 *, s32 *, s32, s32);
+s32 gti2CloseSocket(void *);
 extern M2C_UNK data_ov123_020d6d70;
 extern M2C_UNK data_ov123_020d6d78;
 
-s32 gti2UnrecognizedMessageCallback(void *arg0, M2C_UNK arg1, M2C_UNK arg2, s32 arg3, s32 arg4, s32 *arg5) {
-    s32 var_r5;
+s32 gti2UnrecognizedMessageCallback(void *socket, s32 ip, s32 port, s32 message, s32 length, s32 *handled) {
+    s32 msg;
 
-    var_r5 = arg3;
-    *arg5  = 0;
-    if (arg0 == NULL) {
+    msg      = message;
+    *handled = 0;
+    if (socket == NULL) {
         __msl_assertion_failed(&data_ov123_020d6d70, &data_ov123_020d6d78, 0, 0x197);
     }
-    if (arg0 == NULL) {
+    if (socket == NULL) {
         return 1;
     }
-    if (M2C_FIELD(arg0, s32(**)(void *, M2C_UNK, M2C_UNK, s32, s32), 0x30) == NULL) {
+    if (M2C_FIELD(socket, s32(**)(void *, s32, s32, s32, s32), 0x30) == NULL) {
         return 1;
     }
-    if ((arg4 == 0) || (var_r5 == 0)) {
-        var_r5 = 0;
-        arg4   = 0;
+    if ((length == 0) || (msg == 0)) {
+        msg    = 0;
+        length = 0;
     }
-    M2C_FIELD(arg0, s32 *, 0x1C) = (s32) (M2C_FIELD(arg0, s32 *, 0x1C) + 1);
-    *arg5 = M2C_FIELD(arg0, s32(**)(void *, M2C_UNK, M2C_UNK, s32, s32), 0x30)(arg0, arg1, arg2, var_r5, arg4);
-    M2C_FIELD(arg0, s32 *, 0x1C) = (s32) (M2C_FIELD(arg0, s32 *, 0x1C) - 1);
-    if ((M2C_FIELD(arg0, s32 *, 0x14) != 0) && (M2C_FIELD(arg0, s32 *, 0x1C) == 0)) {
-        gti2CloseSocket(arg0);
+    M2C_FIELD(socket, s32 *, 0x1C) += 1;
+    *handled = M2C_FIELD(socket, s32(**)(void *, s32, s32, s32, s32), 0x30)(socket, ip, port, msg, length);
+    M2C_FIELD(socket, s32 *, 0x1C) -= 1;
+    if ((M2C_FIELD(socket, s32 *, 0x14) != 0) && (M2C_FIELD(socket, s32 *, 0x1C) == 0)) {
+        gti2CloseSocket(socket);
         return 0;
     }
     return 1;

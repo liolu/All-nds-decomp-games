@@ -1,16 +1,15 @@
 /* compiler: 2.0/sp1p5 -O2 */
 #include "m2c.h"
 
-s32 Wireless_GetNameLength(s32 arg0) {
-    s32 var_r2;
+s32 Wireless_GetNameLength(u16 *name) {
+    s32 length;
 
-    var_r2 = 0xA;
-loop_1:
-    if (M2C_FIELD((arg0 + (var_r2 * 2)), u16 *, -2) == 0) {
-        var_r2 -= 1;
-        if (var_r2 > 0) {
-            goto loop_1;
+    length = 0xA;
+    do {
+        if (name[length - 1] != 0) {
+            break;
         }
-    }
-    return var_r2;
+        length -= 1;
+    } while (length > 0);
+    return length;
 }

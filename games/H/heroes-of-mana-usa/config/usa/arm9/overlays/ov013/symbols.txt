@@ -8,5 +8,5 @@ Scenario8_GameOverUnit11Lost kind:function(arm,size=0x64) addr:0x020d0690
 Scenario8_GameOverUnit14Lost kind:function(arm,size=0x80) addr:0x020d06f4
 Scenario8_TalkUnit14Alert kind:function(arm,size=0xac) addr:0x020d0774
 Scenario8_Main kind:function(arm,size=0x1c28) addr:0x020d0820
-data_ov013_020d2448 kind:data(any) addr:0x020d2448
-data_ov013_020d2458 kind:data(any) addr:0x020d2458
+gScenario8SpriteMode1UnitTable kind:data(any) addr:0x020d2448
+gScenario8MemberPosTable kind:data(any) addr:0x020d2458

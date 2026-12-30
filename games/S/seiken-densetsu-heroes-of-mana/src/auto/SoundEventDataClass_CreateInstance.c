@@ -1,16 +1,16 @@
 #include "m2c.h"
 
-M2C_UNK **MSL_OperatorNew(M2C_UNK);                   /* extern */
-M2C_UNK SceneEventData_Construct();                      /* extern */
-extern M2C_UNK data_ov004_020ca664;
+s32 **MSL_OperatorNew(s32);
+s32 SceneEventData_Construct();
+extern M2C_UNK gSoundEventDataVtable;
 
-M2C_UNK **SoundEventDataClass_CreateInstance(void) {
-    M2C_UNK **temp_r0;
+s32 **SoundEventDataClass_CreateInstance(void) {
+    s32 **obj;
 
-    temp_r0 = MSL_OperatorNew(0x1C);
-    if (temp_r0 != NULL) {
+    obj = MSL_OperatorNew(0x1C);
+    if (obj != NULL) {
         SceneEventData_Construct();
-        *temp_r0 = &data_ov004_020ca664;
+        *obj = &gSoundEventDataVtable;
     }
-    return temp_r0;
+    return obj;
 }

@@ -1,26 +1,26 @@
 #include "m2c.h"
 
-extern void *data_ov123_020e4714;
+extern void *sInput;
 
-s32 DWCi_TPlCheckTrigger(void *arg0) {
-    u16 temp_r2;
-    u16 temp_r2_2;
+s32 DWCi_TPlCheckTrigger(void *rect) {
+    u16 touchX;
+    u16 touchY;
 
-    if (((u32) (M2C_FIELD(data_ov123_020e4714, u8 *, 0x38) << 0x1E) >> 0x1F) == 0) {
+    if (GET_BITS(M2C_FIELD(sInput, u8 *, 0x38), 1, 1) == 0) {
         return 0;
     }
-    temp_r2 = M2C_FIELD(data_ov123_020e4714, u16 *, 0x28);
-    if ((u32) M2C_FIELD(arg0, u16 *, 0) > (u32) temp_r2) {
+    touchX = M2C_FIELD(sInput, u16 *, 0x28);
+    if ((u32) M2C_FIELD(rect, u16 *, 0) > (u32) touchX) {
         return 0;
     }
-    if ((u32) M2C_FIELD(arg0, u16 *, 4) < (u32) temp_r2) {
+    if ((u32) M2C_FIELD(rect, u16 *, 4) < (u32) touchX) {
         return 0;
     }
-    temp_r2_2 = M2C_FIELD(data_ov123_020e4714, u16 *, 0x2A);
-    if ((u32) M2C_FIELD(arg0, u16 *, 2) > (u32) temp_r2_2) {
+    touchY = M2C_FIELD(sInput, u16 *, 0x2A);
+    if ((u32) M2C_FIELD(rect, u16 *, 2) > (u32) touchY) {
         return 0;
     }
-    if ((u32) M2C_FIELD(arg0, u16 *, 6) >= (u32) temp_r2_2) {
+    if ((u32) M2C_FIELD(rect, u16 *, 6) >= touchY) {
         return 1;
     }
     return 0;

@@ -1,16 +1,16 @@
 #include "m2c.h"
 
-s32 WifiSetupMbParent_FindAid(s32);                       /* extern */
-s32 DWCi_MOV_MBP_GetChildInfo();                          /* extern */
-extern s32 data_ov123_020e470c;
+s32 WifiSetupMbParent_FindAid(s32);
+s32 DWCi_MOV_MBP_GetChildInfo();
+extern s32 sMoveWork;
 
-s32 WifiSetupShare_JudgeChild(s32 arg0) {
-    s32 temp_r0;
+s32 WifiSetupShare_JudgeChild(s32 userGameInfo) {
+    s32 aid;
 
-    temp_r0 = WifiSetupMbParent_FindAid(arg0 + 0xA);
-    if (temp_r0 == 0) {
+    aid = WifiSetupMbParent_FindAid(userGameInfo + 0xA);
+    if (aid == 0) {
         return 0;
     }
-    M2C_FIELD((data_ov123_020e470c + ((temp_r0 - 1) * 4)), s32 *, 0xAA0) = DWCi_MOV_MBP_GetChildInfo();
+    M2C_FIELD((sMoveWork + ((aid - 1) * 4)), s32 *, 0xAA0) = DWCi_MOV_MBP_GetChildInfo();
     return 1;
 }

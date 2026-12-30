@@ -1,23 +1,23 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-u32 SetObjsOnOff(s32 *);                     /* extern */
-extern s32 data_ov003_020acb90;
+u32 SetObjsOnOff(Unit *);
 
-s32 changePutObjByRect(s32 arg4) {
-    s32 *var_r4;
-    s32 var_r5;
-    u32 var_r0;
+s32 changePutObjByRect(s32 unused) {
+    Unit *unit;
+    s32 i;
+    u32 result;
 
-    var_r4 = &data_ov003_020acb90;
-    var_r5 = 0;
+    unit = gUnits;
+    i    = 0;
     do {
-        var_r0 = (u32) (*var_r4 << 0x1F) >> 0x1F;
-        if (var_r0 != 0) {
-            var_r0 = SetObjsOnOff(var_r4);
+        result = unit->active;
+        if (result != 0) {
+            result = SetObjsOnOff(unit);
         }
-        var_r5 += 1;
-        var_r4 = (s32 *) ((u8 *) var_r4 + 0x110);
-    } while (var_r5 < 0x42);
-    return var_r0;
+        i += 1;
+        unit++;
+    } while (i < 0x42);
+    return result;
 }

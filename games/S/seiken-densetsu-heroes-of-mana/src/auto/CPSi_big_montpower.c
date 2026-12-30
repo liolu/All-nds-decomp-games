@@ -8,8 +8,8 @@ void CPSi_big_div(u16 *, u16 *, u16 *, u16 *, s32, u16 *);
 void CPSi_big_mult(u16 *, u16 *, u16 *, s32);
 void CPSi_big_sub_small(u16 *, u16 *, s32, s32);
 s32 count_digits(u16 *, s32);
-extern void *(*data_ov123_020da6c4)(s32);
-extern void (*data_ov123_020da6f0)(void *);
+extern void *(*sCpsAlloc)(s32);
+extern void (*sCpsFree)(void *);
 
 void CPSi_big_montpower(u16 *out, u16 *base, u16 *exp, s32 n, u16 *mod) {
     u32 bits;
@@ -24,7 +24,7 @@ void CPSi_big_montpower(u16 *out, u16 *base, u16 *exp, s32 n, u16 *mod) {
     s32 size;
 
     size = n * 0x16;
-    buf  = data_ov123_020da6c4(size);
+    buf  = sCpsAlloc(size);
     if (buf == NULL) {
         return;
     }
@@ -51,5 +51,5 @@ void CPSi_big_montpower(u16 *out, u16 *base, u16 *exp, s32 n, u16 *mod) {
         }
     }
     CPSi_big_montmult(out, e, 0, n, bits, mod, a, c, d);
-    data_ov123_020da6f0(buf);
+    sCpsFree(buf);
 }

@@ -1,8 +1,8 @@
 #include "m2c.h"
 
-M2C_UNK MSL_OperatorDelete();                            /* extern */
+s32 MSL_OperatorDelete();
 
-s32 SpriteSeqList_DeleteDtor(s32 arg0) {
+s32 SpriteSeqList_DeleteDtor(s32 list) {
     MSL_OperatorDelete();
-    return arg0;
+    return list;
 }

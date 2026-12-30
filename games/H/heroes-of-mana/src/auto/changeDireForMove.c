@@ -1,26 +1,18 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 extern s16 GetDirectionByAddXZ(s32, s32);
 extern void changeAnimationObj(void *, s32, u32);
-typedef struct {
-    u32 a : 8;
-    u32 dir : 3;
-    u32 b : 21;
-    u32 w4;
-    u8 p[0x26];
-    s16 s2e;
-    s16 s30;
-} O;
-void changeDireForMove(O *o, s32 x, s32 z) {
-    if (x == 0 && z == 0) {
+void changeDireForMove(Unit *unit, s32 dx, s32 dz) {
+    if (dx == 0 && dz == 0) {
         return;
     }
-    o->s2e = 8;
-    o->s30 = GetDirectionByAddXZ(x, z);
-    if (o->s30 == o->dir) {
-        changeAnimationObj(o, 1, o->dir);
+    unit->actionTimer = 8;
+    unit->targetDir   = GetDirectionByAddXZ(dx, dz);
+    if (unit->targetDir == unit->dir) {
+        changeAnimationObj(unit, 1, unit->dir);
     } else {
-        *(u32 *) o |= 0x20000000;
-        o->w4 &= ~2;
+        unit->turning  = 1;
+        unit->sendMove = 0;
     }
 }

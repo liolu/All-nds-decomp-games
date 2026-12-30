@@ -1,10 +1,11 @@
+#include "hwregs.h"
 #include "m2c.h"
 
-M2C_UNK resetBankForX_(M2C_UNK *);
+s32 resetBankForX_(s32 *);
 
 extern M2C_UNK data_02038596;
 
 void GX_ResetBankForSubBGExtPltt(void) {
-    *(s32 *) 0x04001000 &= ~0x40000000;
+    *(s32 *) REG_DB_DISPCNT_ADDR &= ~0x40000000;
     resetBankForX_(&data_02038596);
 }

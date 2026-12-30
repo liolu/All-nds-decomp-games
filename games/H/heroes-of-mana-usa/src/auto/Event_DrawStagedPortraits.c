@@ -1,66 +1,48 @@
 /* compiler: 2.0/sp1p5 */
+#include "hwregs.h"
 #include "m2c.h"
+#include "ov119_state.h"
 
-typedef struct {
-    u8 p0[0x50];
-    u32 f0 : 2;
-    u32 b2 : 1;
-    u32 f3 : 14;
-    u32 b17 : 1;
-    u32 f18 : 14;
-    u8 p54[8];
-    s32 v;
-    u8 p60[0xC];
-} A;
-
-typedef struct {
-    u32 on : 1;
-    u32 rest : 31;
-    s32 cnt;
-    s32 lim;
-    s32 pad;
-} B;
-
-extern B data_ov119_020f2710[];
-extern A data_ov119_020f1f30[];
-void Event_DrawPortrait(A *, s32, s32, s32);
+extern EventPortraitFade sEventPortraitFades[];
+extern EventStagedPortrait sEventPortraits[];
+void Event_DrawPortrait(EventStagedPortrait *, s32, s32, s32);
 s32 _s32_div_f(s32, s32);
 
 typedef enum {
-    FL0,
-    FL1
-} Fl;
+    FLIP_NONE,
+    FLIP_H
+} PortraitFlip;
 
 void Event_DrawStagedPortraits(void) {
     s32 i;
-    A *a          = data_ov119_020f1f30;
-    volatile B *b = data_ov119_020f2710;
-    for (i = 0; i < 2; i++, a++, b++) {
-        Fl r3;
-        s32 r1;
-        if (a->b17 == 0) {
-            r3 = FL0;
+    EventStagedPortrait *portrait    = sEventPortraits;
+    volatile EventPortraitFade *fade = sEventPortraitFades;
+    for (i = 0; i < 2; i++, portrait++, fade++) {
+        PortraitFlip flip;
+        s32 slideX;
+        if (portrait->unk_50_17 == 0) {
+            flip = FLIP_NONE;
         } else {
-            r3 = FL1;
+            flip = FLIP_H;
         }
-        if (a->v < 0) {
-            a->v += 0x10;
+        if (portrait->x < 0) {
+            portrait->x += 0x10;
         }
         if (i == 1) {
-            r1 = -a->v;
+            slideX = -portrait->x;
         } else {
-            r1 = a->v;
+            slideX = portrait->x;
         }
-        if (a->b2 == 1) {
-            Event_DrawPortrait(a, r1, 0, r3);
+        if (portrait->unk_50_2 == 1) {
+            Event_DrawPortrait(portrait, slideX, 0, flip);
         }
-        if (b->on != 0) {
-            s32 x                       = _s32_div_f(data_ov119_020f2710[i].cnt << 4, data_ov119_020f2710[i].lim);
-            *(volatile u16 *) 0x4000052 = ((16 - x) | (x << 8));
-            data_ov119_020f2710[i].cnt++;
-            if (data_ov119_020f2710[i].cnt >= data_ov119_020f2710[i].lim) {
-                b->on = 0;
-                *(volatile u32 *) ((u8 *) a + 0x50) &= ~4;
+        if (fade->active != 0) {
+            s32 blend = _s32_div_f(sEventPortraitFades[i].frame << 4, sEventPortraitFades[i].frameCount);
+            *(volatile u16 *) REG_BLDALPHA_ADDR = (16 - blend) | (blend << 8);
+            sEventPortraitFades[i].frame++;
+            if (sEventPortraitFades[i].frame >= sEventPortraitFades[i].frameCount) {
+                fade->active = 0;
+                *(volatile u32 *) ((u8 *) portrait + 0x50) &= ~4;
             }
         }
     }

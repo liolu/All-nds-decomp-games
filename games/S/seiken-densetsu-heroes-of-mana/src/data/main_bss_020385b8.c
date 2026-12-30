@@ -2,4 +2,4 @@
 #include "m2c.h"
 
 u32 sChannelLock[1];
-u32 data_020385bc[3];
+u32 sPrioList2[3];

@@ -1,41 +1,29 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
 typedef struct {
     u8 unk_00[0x50];
     u32 used : 1;
-    u32 idx : 6;
+    u32 index : 6;
     u32 flag : 1;
     u32 rest : 24;
     u8 unk_54[0xC0 - 0x54];
-} Desc;
+} BeaconDesc;
 
 typedef struct {
     u8 unk_000[0x170];
     u32 channel : 5;
-    u32 f5 : 1;
-    u32 st : 5;
+    u32 unk_170_5 : 1;
+    u32 unk_170_6 : 5;
     u32 unk_170_11 : 21;
-    u32 descNo : 8;
-    u32 m1 : 8;
+    u32 unk_174_0 : 8;
+    u32 unk_174_8 : 8;
     u32 unk_174_16 : 16;
-    s32 cb;
+    s32 sendDoneCallback;
     u8 unk_17C[0x1AC - 0x17C];
-    Desc bss[20];
-} T;
-
-typedef struct {
-    u8 unk_00[0xC];
-    u32 unk_0C_0 : 26;
-    u32 f : 3;
-    u32 unk_0C_29 : 3;
-    u32 unk_10_0 : 2;
-    u32 g : 4;
-    u32 unk_10_6 : 22;
-    u32 h : 1;
-    u32 i : 1;
-    u32 unk_10_30 : 2;
-} U;
+    BeaconDesc beacons[20];
+} WirelessModeView;
 
 void ScanParentBeaconInit(void);
 void SetMyParemForVS(void);
@@ -56,8 +44,7 @@ void OS_WaitVBlankIntr(void);
 void SafeDisconnect(void);
 s32 WH_EndScan(void);
 
-extern U *data_ov000_0204d468;
-extern T data_ov003_020b1220;
+extern WirelessModeView gWirelessWork;
 
 void TrsModeSet(u32 mode, s32 arg) {
     s32 i;
@@ -66,20 +53,20 @@ void TrsModeSet(u32 mode, s32 arg) {
             break;
         case 5:
             ScanParentBeaconInit();
-            data_ov003_020b1220.st = mode;
-            data_ov003_020b1220.cb = arg;
+            gWirelessWork.unk_170_6        = mode;
+            gWirelessWork.sendDoneCallback = arg;
             break;
         case 2:
-            data_ov000_0204d468->h = 0;
-            data_ov003_020b1220.st = mode;
+            gBattle->isChild        = 0;
+            gWirelessWork.unk_170_6 = mode;
             SetMyParemForVS();
             ClearTensouBuff();
             MakeObjTrsDataOneWork();
-            data_ov000_0204d468->i = 1;
-            data_ov003_020b1220.m1 = 1;
+            gBattle->isMultiplayer  = 1;
+            gWirelessWork.unk_174_8 = 1;
             WH_InitializeForAna();
-            data_ov003_020b1220.f5 = 0;
-            data_ov003_020b1220.m1 = 1;
+            gWirelessWork.unk_170_5 = 0;
+            gWirelessWork.unk_174_8 = 1;
             MakeDataForParentBeacon();
             SetParentTgid();
             SetParentChannel();
@@ -87,35 +74,35 @@ void TrsModeSet(u32 mode, s32 arg) {
             InitTrsCommand();
             SetGetObjTrsDataOne(3);
             SetGetObjTrsDataOne(4);
-            data_ov003_020b1220.st = 3;
-            data_ov000_0204d468->g = 1;
+            gWirelessWork.unk_170_6 = 3;
+            gBattle->vsPhase        = 1;
             break;
         case 4:
             SetMyParemForVS();
             ClearTensouBuff();
             MakeObjTrsDataOneWork();
-            data_ov003_020b1220.m1 = 1;
+            gWirelessWork.unk_174_8 = 1;
             InitTrsCommand();
             SetGetObjTrsDataOne(3);
             SetGetObjTrsDataOne(4);
-            data_ov003_020b1220.f5 = 1;
+            gWirelessWork.unk_170_5 = 1;
             setObjParaAllFirst();
-            data_ov003_020b1220.m1 = 1;
-            data_ov000_0204d468->g = 4;
+            gWirelessWork.unk_174_8 = 1;
+            gBattle->vsPhase        = 4;
             break;
         case 6:
-            data_ov000_0204d468->f = 0;
-            data_ov003_020b1220.m1 = 0;
+            gBattle->afterBattleCommand = 0;
+            gWirelessWork.unk_174_8     = 0;
             Clear_wmwork();
-            data_ov003_020b1220.st = 0;
+            gWirelessWork.unk_170_6 = 0;
             WH_InitializeForAna();
-            data_ov000_0204d468->i = 1;
+            gBattle->isMultiplayer = 1;
             SetCallBackForVS_Trs(arg);
             break;
         case 7:
-            data_ov000_0204d468->i = 0;
+            gBattle->isMultiplayer = 0;
             ReleaseWmWorksTrnsWork();
-            if (arg != 0 && data_ov000_0204d468->h != 0) {
+            if (arg != 0 && gBattle->isChild != 0) {
                 i = 0;
                 do {
                     OS_WaitVBlankIntr();
@@ -123,12 +110,12 @@ void TrsModeSet(u32 mode, s32 arg) {
                 } while (i < 120);
             }
             SafeDisconnect();
-            *(s32 *) data_ov000_0204d468 = 1;
-            data_ov003_020b1220.st       = 0;
+            *(s32 *) gBattle        = 1;
+            gWirelessWork.unk_170_6 = 0;
             break;
         case 8:
             WH_EndScan();
-            data_ov003_020b1220.st = 0;
+            gWirelessWork.unk_170_6 = 0;
             break;
     }
 }

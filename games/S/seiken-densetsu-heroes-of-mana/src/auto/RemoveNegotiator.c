@@ -1,24 +1,24 @@
 #include "m2c.h"
 
-M2C_UNK ArrayRemoveAt(s32, s32);              /* extern */
-s32 ArrayNth(s32, s32);                  /* extern */
-s32 ArrayLength(s32);                       /* extern */
-extern s32 data_ov123_020dc7cc;
+s32 ArrayRemoveAt(s32, s32);
+s32 ArrayNth(s32, s32);
+s32 ArrayLength(s32);
+extern s32 sNegotiateList;
 
-void RemoveNegotiator(s32 arg0) {
-    s32 var_r5;
+void RemoveNegotiator(s32 negotiator) {
+    s32 i;
 
-    var_r5 = 0;
-    if (ArrayLength(data_ov123_020dc7cc) <= 0) {
+    i = 0;
+    if (ArrayLength(sNegotiateList) <= 0) {
         return;
     }
 loop_3:
-    if (arg0 == ArrayNth(data_ov123_020dc7cc, var_r5)) {
-        ArrayRemoveAt(data_ov123_020dc7cc, var_r5);
+    if (negotiator == ArrayNth(sNegotiateList, i)) {
+        ArrayRemoveAt(sNegotiateList, i);
         return;
     }
-    var_r5 += 1;
-    if (var_r5 >= ArrayLength(data_ov123_020dc7cc)) {
+    i += 1;
+    if (i >= ArrayLength(sNegotiateList)) {
         return;
     }
     goto loop_3;

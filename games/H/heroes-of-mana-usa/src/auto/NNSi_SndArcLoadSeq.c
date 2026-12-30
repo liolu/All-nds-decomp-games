@@ -1,35 +1,39 @@
 /* compiler: 1.2/sp3  */
 #include "m2c.h"
 
-s32 NNS_SndArcGetFileAddress(s32);                  /* extern */
-void *NNS_SndArcGetSeqInfo();                       /* extern */
-s32 NNSi_SndArcLoadBank(u16, s32, M2C_UNK, M2C_UNK, s32); /* extern */
-s32 LoadSeq(s32, M2C_UNK, M2C_UNK);           /* extern */
+typedef struct SeqInfo {
+    s32 fileId;
+    u16 bankNo;
+} SeqInfo;
 
-s32 NNSi_SndArcLoadSeq(s32 arg0, s32 arg1, M2C_UNK arg2, M2C_UNK arg3, s32 *arg4) {
-    s32 temp_r0;
-    s32 var_r0;
-    void *temp_r0_2;
+s32 NNS_SndArcGetFileAddress(s32);
+void *NNS_SndArcGetSeqInfo();
+s32 NNSi_SndArcLoadBank(u16, s32, s32, s32, s32);
+s32 LoadSeq(s32, s32, s32);
 
-    temp_r0_2 = NNS_SndArcGetSeqInfo();
-    if (temp_r0_2 == NULL) {
+s32 NNSi_SndArcLoadSeq(s32 seqNo, s32 loadFlag, s32 heap, s32 setAddress, s32 *outData) {
+    s32 result;
+    s32 seqData;
+    SeqInfo *seqInfo;
+
+    seqInfo = NNS_SndArcGetSeqInfo();
+    if (seqInfo == NULL) {
         return 2;
     }
-    temp_r0 = NNSi_SndArcLoadBank(M2C_FIELD(temp_r0_2, u16 *, 4), arg1, arg2, arg3, 0);
-    if (temp_r0 != 0) {
-        return temp_r0;
+    result = NNSi_SndArcLoadBank(seqInfo->bankNo, loadFlag, heap, setAddress, 0);
+    if (result != 0) {
+        return result;
     }
-    if (arg1 & 1) {
-        var_r0 = LoadSeq(M2C_FIELD(temp_r0_2, s32 *, 0), arg2, arg3);
-        if (var_r0 == 0) {
+    if (loadFlag & 1) {
+        seqData = LoadSeq(seqInfo->fileId, heap, setAddress);
+        if (seqData == 0) {
             return 6;
         }
-        goto block_8;
+    } else {
+        seqData = NNS_SndArcGetFileAddress(seqInfo->fileId);
     }
-    var_r0 = NNS_SndArcGetFileAddress(M2C_FIELD(temp_r0_2, s32 *, 0));
-block_8:
-    if (arg4 != NULL) {
-        *arg4 = var_r0;
+    if (outData != NULL) {
+        *outData = seqData;
     }
     return 0;
 }

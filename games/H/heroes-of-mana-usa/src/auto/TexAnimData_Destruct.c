@@ -1,9 +1,10 @@
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-M2C_UNK MSL_DeleteArray(s32, M2C_UNK, M2C_UNK, M2C_UNK *); /* extern */
-extern M2C_UNK TexAnimFrame_Destruct;
+s32 MSL_DeleteArray(s32, s32, s32, s32 *);
+extern s32 TexAnimFrame_Destruct;
 
-void *TexAnimData_Destruct(void *arg0) {
-    MSL_DeleteArray(M2C_FIELD(arg0, s32 *, 0xC), 0x1C, 8, &TexAnimFrame_Destruct);
-    return arg0;
+void *TexAnimData_Destruct(TexAnimData *self) {
+    MSL_DeleteArray(self->unk_C, 0x1C, 8, &TexAnimFrame_Destruct);
+    return self;
 }

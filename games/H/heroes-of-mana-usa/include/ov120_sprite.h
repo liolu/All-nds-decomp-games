@@ -40,7 +40,7 @@ typedef struct Glob120Sprite {
     Pair120Sprite *choices;
 } Glob120Sprite;
 
-extern Glob120Sprite data_ov120_020f4208;
+extern Glob120Sprite sFreeBattleMapSelect;
 u64 _s32_div_f(u32 seed, s32 max);
 
 #endif

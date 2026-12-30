@@ -1,12 +1,13 @@
 #include "m2c.h"
+#include "ov121_state.h"
 
-M2C_UNK Wireless_CopyMainOam(M2C_UNK, M2C_UNK);      /* extern */
-M2C_UNK Wireless_ClearOamBuffer();                      /* extern */
-extern M2C_UNK data_ov121_020f6d40;
+s32 Wireless_CopyMainOam(s32, s32);
+s32 Wireless_ClearOamBuffer();
+extern St_ov121_020f6d60 sWirelessWork;
 
 void Wireless_DrawBlankModeMainScreen(void) {
-    M2C_FIELD(&data_ov121_020f6d40, s32 *, 0) = 1;
-    M2C_FIELD(&data_ov121_020f6d40, s32 *, 8) = 1;
+    sWirelessWork.bgTileMain  = 1;
+    sWirelessWork.objTileMain = 1;
     Wireless_ClearOamBuffer();
     Wireless_CopyMainOam(0, 0x400);
 }

@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-extern M2C_UNK data_ov004_020cc7d4;
+extern M2C_UNK sKeyingFCurveDataClassName;
 
-M2C_UNK *KeyingFCurveDataClass_GetName(void) {
-    return &data_ov004_020cc7d4;
+s32 *KeyingFCurveDataClass_GetName(void) {
+    return &sKeyingFCurveDataClassName;
 }

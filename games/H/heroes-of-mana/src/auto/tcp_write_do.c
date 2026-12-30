@@ -1,7 +1,7 @@
 /* compiler: 1.2/sp2p3 -flag no-opt_propagation */
 #include "m2c.h"
 
-extern u16 data_ov123_020df1cc;
+extern u16 sCpsMss;
 s32 send_tcp(u8 *, s32, u8 *, s32, s32);
 void OS_YieldThread(void);
 
@@ -33,8 +33,8 @@ s32 tcp_write_do(u8 *dst, s32 count, u8 *st, s32 flag) {
         if (r7 >= r6) {
             r7 = r6;
         }
-        if (data_ov123_020df1cc < r7) {
-            r7 = data_ov123_020df1cc;
+        if (sCpsMss < r7) {
+            r7 = sCpsMss;
         }
         if (flag == 0) {
             r7 &= ~1;

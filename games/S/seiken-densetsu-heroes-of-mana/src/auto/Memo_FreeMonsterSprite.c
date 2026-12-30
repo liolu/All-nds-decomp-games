@@ -1,19 +1,19 @@
 #include "m2c.h"
 
-M2C_UNK OS_FreeToHeap(M2C_UNK, M2C_UNK, s32);       /* extern */
-extern M2C_UNK data_ov117_020ebfc0;
+s32 OS_FreeToHeap(s32, s32, s32);
+extern s32 sMemoBuffers[];
 
 u32 Memo_FreeMonsterSprite(void) {
-    u32 temp_r0;
+    u32 loaded;
 
-    temp_r0 = (u32) (M2C_FIELD(&data_ov117_020ebfc0, s32 *, 0xE0) << 0x1E) >> 0x1F;
-    if (temp_r0 == 0) {
-        return temp_r0;
+    loaded = GET_BITS(sMemoBuffers[0xE0 / 4], 1, 1);
+    if (loaded == 0) {
+        return loaded;
     }
-    OS_FreeToHeap(0, -1, M2C_FIELD(&data_ov117_020ebfc0, s32 *, 0xD0));
-    OS_FreeToHeap(0, -1, M2C_FIELD(&data_ov117_020ebfc0, s32 *, 0xD4));
-    OS_FreeToHeap(0, -1, M2C_FIELD(&data_ov117_020ebfc0, s32 *, 0xD8));
-    OS_FreeToHeap(0, -1, M2C_FIELD(&data_ov117_020ebfc0, s32 *, 0xDC));
-    M2C_FIELD(&data_ov117_020ebfc0, s32 *, 0xE0) = (s32) (M2C_FIELD(&data_ov117_020ebfc0, s32 *, 0xE0) & ~2);
-    return (u32) &data_ov117_020ebfc0;
+    OS_FreeToHeap(0, -1, sMemoBuffers[0xD0 / 4]);
+    OS_FreeToHeap(0, -1, sMemoBuffers[0xD4 / 4]);
+    OS_FreeToHeap(0, -1, sMemoBuffers[0xD8 / 4]);
+    OS_FreeToHeap(0, -1, sMemoBuffers[0xDC / 4]);
+    sMemoBuffers[0xE0 / 4] &= ~2;
+    return (u32) sMemoBuffers;
 }

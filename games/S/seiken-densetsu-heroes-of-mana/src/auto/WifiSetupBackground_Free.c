@@ -1,8 +1,8 @@
 #include "m2c.h"
 
-M2C_UNK DWCi_HEAPlFree_(M2C_UNK *);             /* extern */
-extern M2C_UNK data_ov123_020dfa74;
+s32 DWCi_HEAPlFree_(s32 *);
+extern M2C_UNK sBackgroundMap;
 
 void WifiSetupBackground_Free(void) {
-    DWCi_HEAPlFree_(&data_ov123_020dfa74);
+    DWCi_HEAPlFree_(&sBackgroundMap);
 }

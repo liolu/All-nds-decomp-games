@@ -1,23 +1,23 @@
+#include "game_state.h"
 #include "m2c.h"
 
-u32 GetRnd(u32);                       /* extern */
-extern void *data_ov000_02051548;
+u32 GetRnd(u32);
 
 s32 UnitLogic_Skill52_Chance20Or40(void) {
-    s32 var_r4;
-    u32 temp_r0;
-    s32 temp_r0_2;
-    s32 temp_ret;
+    s32 chance;
+    u32 flag;
+    s32 rollCopy;
+    s32 roll;
 
-    temp_r0 = (u32) (M2C_FIELD(data_ov000_02051548, s32 *, 0xD8) << 0xD) >> 0x1F;
-    if (temp_r0 != 0) {
-        var_r4 = 0x28;
+    flag = gBattle->isAlternateDifficulty;
+    if (flag != 0) {
+        chance = 0x28;
     } else {
-        var_r4 = 0x14;
+        chance = 0x14;
     }
-    temp_ret  = GetRnd(temp_r0);
-    temp_r0_2 = temp_ret;
-    if ((temp_ret % 100) > var_r4) {
+    roll     = GetRnd(flag);
+    rollCopy = roll;
+    if ((roll % 100) > chance) {
         return 0;
     }
     return 1;

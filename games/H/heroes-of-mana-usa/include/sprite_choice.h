@@ -60,11 +60,11 @@ typedef struct Ov116G {
     Ov116Cn used;
 } Ov116G;
 
-extern Ov116G data_ov116_020e7188;
-extern const SpriteRange data_ov116_020e5950[];
-extern const SpriteRange data_ov116_020e5a90[];
-extern const WeightedCell data_ov116_020e5c04[];
-extern const SpritePart data_ov116_020e5dbc[];
+extern Ov116G sResultWork;
+extern const SpriteRange gResultAnimTable[];
+extern const SpriteRange gResultCellTable[];
+extern const WeightedCell gResultAnimFrameTable[];
+extern const SpritePart gResultCellOamTable[];
 
 typedef struct Ov117Cn {
     u32 count : 8;
@@ -78,11 +78,11 @@ typedef struct Ov117G {
     Ov117Cn used;
 } Ov117G;
 
-extern Ov117G data_ov117_020f23c0;
-extern const SpriteRange data_ov117_020ee308[];
-extern const SpriteRange data_ov117_020ee6b0[];
-extern const WeightedCell data_ov117_020eeaa0[];
-extern const SpritePart data_ov117_020eeefc[];
+extern Ov117G sMemoWork;
+extern const SpriteRange gMemoAnimTable[];
+extern const SpriteRange gMemoCellTable[];
+extern const WeightedCell gMemoAnimFrameTable[];
+extern const SpritePart gMemoCellOamTable[];
 
 typedef struct Ov120Cn {
     u32 count : 8;
@@ -96,11 +96,11 @@ typedef struct Ov120G {
     Ov120Cn used;
 } Ov120G;
 
-extern Ov120G data_ov120_020f46bc;
-extern const SpriteRange data_ov120_020f1c88[];
-extern const SpriteRange data_ov120_020f1e88[];
-extern const WeightedCell data_ov120_020f2100[];
-extern const SpritePart data_ov120_020f23c0[];
+extern Ov120G sFreeBattleWork;
+extern const SpriteRange gFreeBattleAnimTable[];
+extern const SpriteRange gFreeBattleCellTable[];
+extern const WeightedCell gFreeBattleAnimFrameTable[];
+extern const SpritePart gFreeBattleCellPartTable[];
 
 typedef struct Ov121Cn {
     u32 low : 16;
@@ -115,10 +115,10 @@ typedef struct Ov121G {
     Ov121Cn used;
 } Ov121G;
 
-extern Ov121G data_ov121_020f6d40;
-extern const SpriteRange data_ov121_020f4690[];
-extern const SpriteRange data_ov121_020f4850[];
-extern const WeightedCell data_ov121_020f4ac8[];
-extern const SpritePart data_ov121_020f4d44[];
+extern Ov121G sWirelessWork;
+extern const SpriteRange gWirelessAnimTable[];
+extern const SpriteRange gWirelessCellTable[];
+extern const WeightedCell gWirelessAnimFrameTable[];
+extern const SpritePart gWirelessCellPartTable[];
 
 #endif

@@ -1,13 +1,13 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK sprintf(s8 *, M2C_UNK *, s8 *, s32);  /* extern */
-s32 strlen(s8 *);                            /* extern */
-M2C_UNK SBServerAddKeyValue(M2C_UNK, s8 *, s8 *);   /* extern */
-s32 NTSLengthSB(s8 *, s32);                 /* extern */
+s32 sprintf(s8 *, s32 *, s8 *, s32);
+s32 strlen(s8 *);
+s32 SBServerAddKeyValue(s32, s8 *, s8 *);
+s32 NTSLengthSB(s8 *, s32);
 extern M2C_UNK data_ov123_020dbd48;
 
-void SBServerParseQR2FullKeysSingle(M2C_UNK arg0, s8 *arg1, s32 arg2) {
+void SBServerParseQR2FullKeysSingle(s32 server, s8 *data, s32 dataLen) {
     u16 cnt;
     s8 buf[134];
     u8 *cp;
@@ -24,8 +24,8 @@ void SBServerParseQR2FullKeysSingle(M2C_UNK arg0, s8 *arg1, s32 arg2) {
     s32 r;
     s32 j;
 
-    p   = arg1;
-    len = arg2;
+    p   = data;
+    len = dataLen;
     while (*p != 0) {
         r = NTSLengthSB(p, len);
         if (r < 0) {
@@ -41,7 +41,7 @@ void SBServerParseQR2FullKeysSingle(M2C_UNK arg0, s8 *arg1, s32 arg2) {
         s = p;
         p += r;
         len -= r;
-        SBServerAddKeyValue(arg0, q, s);
+        SBServerAddKeyValue(server, q, s);
     }
     p++;
     len--;
@@ -81,7 +81,7 @@ void SBServerParseQR2FullKeysSingle(M2C_UNK arg0, s8 *arg1, s32 arg2) {
                     return;
                 }
                 sprintf(buf, &data_ov123_020dbd48, q, k);
-                SBServerAddKeyValue(arg0, buf, p);
+                SBServerAddKeyValue(server, buf, p);
                 p += r;
                 len -= r;
                 q += strlen(q) + 1;

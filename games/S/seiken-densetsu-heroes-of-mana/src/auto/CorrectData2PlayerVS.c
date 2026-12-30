@@ -1,67 +1,24 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
 typedef struct {
-    u32 pad : 14;
-    u32 f14 : 1;
-    u32 rest : 17;
-} W4;
+    u8 unk_0[0x10];
+    void (*close)(void);
+} WirelessCallbacks;
 
 typedef struct {
-    u32 b0 : 1;
-    u32 pad : 27;
-    u32 b28 : 1;
-    u32 b29 : 1;
-    u32 pad2 : 2;
-} W10;
+    u32 unk_0;
+    u32 unk_4;
+    u32 unk_8;
+    u32 unk_C_0 : 8;
+    u32 unk_C_8 : 8;
+    u32 unk_C_16 : 16;
+    u8 unk_10[0xf44 - 0x10];
+    WirelessCallbacks *callbacks;
+} WirelessRequests;
 
-typedef struct {
-    u32 pad : 8;
-    u32 mode : 4;
-    u32 rest : 20;
-} W14;
-
-typedef struct {
-    u32 pad : 10;
-    u32 f10 : 1;
-    u32 rest : 21;
-} W1c;
-
-typedef struct {
-    u32 w0;
-    W4 w4;
-    u32 w8;
-    u32 wc;
-    W10 w10;
-    W14 w14;
-    u32 w18;
-    W1c w1c;
-    u8 pad[0x1cc - 0x20];
-    s32 f1cc;
-    u8 pad2[0x680 - 0x1d0];
-    s32 *f680;
-    s32 *f684;
-    s32 f688;
-} GS;
-
-typedef struct {
-    u8 pad[0x10];
-    void (*fn)(void);
-} Obj;
-
-typedef struct {
-    u32 w0;
-    u32 w4;
-    u32 w8;
-    u32 pad : 8;
-    u32 bt : 8;
-    u32 rest : 16;
-    u8 pad2[0xf44 - 0x10];
-    Obj *obj;
-} HS;
-
-extern GS *data_ov000_0204d468;
-extern HS data_ov003_020b1388;
+extern WirelessRequests gTrsRequests;
 
 void Wireless_OpenScreen(s32 a, s32 b);
 void ResetRequestTRS(s32 a);
@@ -86,68 +43,68 @@ s32 CorrectData2PlayerVS(void) {
     ResetRequestTRS(0);
     ResetRequestTRS(3);
     ResetRequestTRS(4);
-    if (data_ov000_0204d468->w10.b28 == 0) {
+    if (gBattle->isChild == 0) {
         InitTrsCommand();
         SetTrsObjCommand(10, 14, 0, 0);
         VBlankIntrWaitInGame();
         SetTrsObjCommand(10, 14, 0, 0);
         while (1) {
             if (Wireless_UpdateLobbyInput() == 14) {
-                data_ov003_020b1388.obj->fn();
+                gTrsRequests.callbacks->close();
                 return 0;
             }
-            if (data_ov000_0204d468->w10.b0 != 0) {
-                data_ov003_020b1388.obj->fn();
+            if (gBattle->linkError != 0) {
+                gTrsRequests.callbacks->close();
                 return 0;
             }
-            if (CallTrsForLoop() == 0 || data_ov000_0204d468->w10.b29 == 0) {
-                data_ov003_020b1388.obj->fn();
+            if (CallTrsForLoop() == 0 || gBattle->isMultiplayer == 0) {
+                gTrsRequests.callbacks->close();
                 return 0;
             }
-            if (data_ov000_0204d468->w4.f14 != 0 && EndTransCheck() == 1) {
+            if (gBattle->peerReady != 0 && EndTransCheck() == 1) {
                 break;
             }
         }
         Wireless_CloseScreen(0x8000);
         ReleaseTrsData();
         ana_InitDisplay3D();
-        data_ov000_0204d468->w14.mode = 0;
-        data_ov000_0204d468->f1cc     = 1;
+        gBattle->myNation         = 0;
+        gBattle->cameraMoveFrames = 1;
     } else {
         InitTrsCommand();
         SetTrsObjCommand(10, 14, 0, 0);
         VBlankIntrWaitInGame();
         SetTrsObjCommand(10, 14, 0, 0);
-        data_ov003_020b1388.bt = 1;
+        gTrsRequests.unk_C_8 = 1;
         while (1) {
             if (checkConnectParent() == 0) {
-                data_ov003_020b1388.obj->fn();
+                gTrsRequests.callbacks->close();
                 return 0;
             }
             if (Wireless_UpdateLobbyInput() == 14) {
-                data_ov003_020b1388.obj->fn();
+                gTrsRequests.callbacks->close();
                 return 0;
             }
-            if (CallTrsForLoop() == 0 || data_ov000_0204d468->w10.b29 == 0) {
-                data_ov003_020b1388.obj->fn();
+            if (CallTrsForLoop() == 0 || gBattle->isMultiplayer == 0) {
+                gTrsRequests.callbacks->close();
                 return 0;
             }
-            if (data_ov000_0204d468->w4.f14 != 0) {
+            if (gBattle->peerReady != 0) {
                 break;
             }
         }
         SetGameConditionForParent();
         while (1) {
             if (checkConnectParent() == 0) {
-                data_ov003_020b1388.obj->fn();
+                gTrsRequests.callbacks->close();
                 return 0;
             }
             if (Wireless_UpdateLobbyInput() == 14) {
-                data_ov003_020b1388.obj->fn();
+                gTrsRequests.callbacks->close();
                 return 0;
             }
-            if (CallTrsForLoop() == 0 || data_ov000_0204d468->w10.b29 == 0) {
-                data_ov003_020b1388.obj->fn();
+            if (CallTrsForLoop() == 0 || gBattle->isMultiplayer == 0) {
+                gTrsRequests.callbacks->close();
                 return 0;
             }
             if (EndTransCheck() == 1) {
@@ -156,25 +113,25 @@ s32 CorrectData2PlayerVS(void) {
         }
         Wireless_CloseScreen(0x8000);
         ana_InitDisplay3D();
-        data_ov000_0204d468->w14.mode = 1;
-        data_ov000_0204d468->f1cc     = 1;
+        gBattle->myNation         = 1;
+        gBattle->cameraMoveFrames = 1;
     }
     ChangeCamera2MyKuniLeader();
-    data_ov003_020b1388.bt = 10;
+    gTrsRequests.unk_C_8 = 10;
     InitTrsCommand();
     SetGetObjTrsDataOne(3);
     SetGetObjTrsDataOne(4);
-    if (data_ov000_0204d468->w10.b28 == 0) {
+    if (gBattle->isChild == 0) {
         TrsAnchorCondition();
     }
-    data_ov000_0204d468->w1c.f10 = 0;
-    if (data_ov000_0204d468->f680 != 0) {
-        *data_ov000_0204d468->f680 = 0;
+    gBattle->unk_1C_10 = 0;
+    if (gBattle->fogMapData != 0) {
+        *gBattle->fogMapData = 0;
     }
-    if (data_ov000_0204d468->f684 != 0) {
-        *data_ov000_0204d468->f684 = 0;
+    if (gBattle->sightMaskData != 0) {
+        *gBattle->sightMaskData = 0;
     }
-    if (data_ov000_0204d468->f688 != 0) {
+    if (gBattle->fogMask != 0) {
         convertPlane1bitToFULL();
     }
     return 1;

@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-M2C_UNK SaveSelect_CopySubOam(M2C_UNK, M2C_UNK);      /* extern */
-M2C_UNK SaveSelect_ClearOamBuffer();                      /* extern */
+s32 SaveSelect_CopySubOam(s32, s32);
+s32 SaveSelect_ClearOamBuffer();
 
 void SaveSelect_ClearSubSprites(void) {
     SaveSelect_ClearOamBuffer();

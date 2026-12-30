@@ -1,9 +1,9 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK WifiSetupTransferFailed_CheckButtons();                      /* extern */
-M2C_UNK WifiSetupTransferFailed_Update();                      /* extern */
-M2C_UNK WifiSetupTransferFailed_HandleInput();                      /* extern */
+s32 WifiSetupTransferFailed_CheckButtons();
+s32 WifiSetupTransferFailed_Update();
+s32 WifiSetupTransferFailed_HandleInput();
 
 void WifiSetupTransferFailed_Main(void) {
     WifiSetupTransferFailed_HandleInput();

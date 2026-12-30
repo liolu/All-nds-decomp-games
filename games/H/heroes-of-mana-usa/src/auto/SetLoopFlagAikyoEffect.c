@@ -1,42 +1,30 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-typedef struct E {
-    u32 id : 10;
-    u32 sub : 7;
-    u32 rest : 15;
-    u8 p[0x18];
-    struct E *next;
-} E;
-typedef struct {
-    u8 p[0x778];
-    E *head;
-} G;
+extern void SetAndGoLoopFlag(EffectRequest *, s32, s32);
 
-extern void SetAndGoLoopFlag(E *, s32, s32);
-extern G *data_ov000_02051548;
+void SetLoopFlagAikyoEffect(s32 effectNo2, s32 unitNo2, s32 loopFlag, s32 loopFlag2) {
+    EffectRequest *effect;
 
-void SetLoopFlagAikyoEffect(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    E *var_r4;
-
-    var_r4 = data_ov000_02051548->head;
-    if (var_r4 != NULL) {
+    effect = gBattle->effectQueue;
+    if (effect != NULL) {
         do {
-            if ((arg0 == -1) && (arg1 == -1)) {
-                SetAndGoLoopFlag(var_r4, arg2, arg3);
+            if ((effectNo2 == -1) && (unitNo2 == -1)) {
+                SetAndGoLoopFlag(effect, loopFlag, loopFlag2);
             } else {
-                if (arg0 == var_r4->id) {
-                    if (arg1 == -1) {
-                        SetAndGoLoopFlag(var_r4, arg2, arg3);
-                    } else if (arg1 == var_r4->sub) {
-                        SetAndGoLoopFlag(var_r4, arg2, arg3);
+                if (effectNo2 == effect->effectNo) {
+                    if (unitNo2 == -1) {
+                        SetAndGoLoopFlag(effect, loopFlag, loopFlag2);
+                    } else if (unitNo2 == effect->unitNo) {
+                        SetAndGoLoopFlag(effect, loopFlag, loopFlag2);
                     }
                 }
             }
-            if ((arg1 == var_r4->sub) && (arg0 == -1)) {
-                SetAndGoLoopFlag(var_r4, arg2, arg3);
+            if ((unitNo2 == effect->unitNo) && (effectNo2 == -1)) {
+                SetAndGoLoopFlag(effect, loopFlag, loopFlag2);
             }
-            var_r4 = var_r4->next;
-        } while (var_r4 != NULL);
+            effect = effect->next;
+        } while (effect != NULL);
     }
 }

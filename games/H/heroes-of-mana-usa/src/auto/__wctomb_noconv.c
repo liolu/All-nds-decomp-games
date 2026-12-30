@@ -1,9 +1,9 @@
 #include "m2c.h"
 
-s32 __wctomb_noconv(s8 *arg0, s8 arg1) {
-    if (arg0 == NULL) {
+s32 __wctomb_noconv(s8 *s, s8 wchar) {
+    if (s == NULL) {
         return 0;
     }
-    *arg0 = arg1;
+    *s = wchar;
     return 1;
 }

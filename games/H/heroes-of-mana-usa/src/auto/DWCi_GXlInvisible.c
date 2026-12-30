@@ -1,12 +1,13 @@
+#include "hwregs.h"
 #include "m2c.h"
-void DWCi_GXlInvisible(s32 arg0, s32 arg1) {
-    if (arg0 == 1) {
-        u32 m                          = ~arg1;
-        u32 a                          = ((*(volatile u32 *) 0x04001000) & 0x1F00) >> 8;
-        (*(volatile u32 *) 0x04001000) = ((*(volatile u32 *) 0x04001000) & ~0x1F00) | ((m & a) << 8);
+void DWCi_GXlInvisible(s32 screen, s32 planes) {
+    if (screen == 1) {
+        u32 m                                   = ~planes;
+        u32 a                                   = ((*(volatile u32 *) REG_DB_DISPCNT_ADDR) & 0x1F00) >> 8;
+        (*(volatile u32 *) REG_DB_DISPCNT_ADDR) = ((*(volatile u32 *) REG_DB_DISPCNT_ADDR) & ~0x1F00) | ((m & a) << 8);
     } else {
-        u32 m                          = ~arg1;
-        u32 a                          = ((*(volatile u32 *) 0x04000000) & 0x1F00) >> 8;
-        (*(volatile u32 *) 0x04000000) = ((*(volatile u32 *) 0x04000000) & ~0x1F00) | ((m & a) << 8);
+        u32 m                                = ~planes;
+        u32 a                                = ((*(volatile u32 *) REG_DISPCNT_ADDR) & 0x1F00) >> 8;
+        (*(volatile u32 *) REG_DISPCNT_ADDR) = ((*(volatile u32 *) REG_DISPCNT_ADDR) & ~0x1F00) | ((m & a) << 8);
     }
 }

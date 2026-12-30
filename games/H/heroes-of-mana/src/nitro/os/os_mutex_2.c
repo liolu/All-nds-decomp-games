@@ -2,18 +2,18 @@
 
 void *OSi_RemoveMutexLinkFromQueue(void *);
 
-M2C_UNK OS_WakeupThread();
+s32 OS_WakeupThread();
 
-void OSi_UnlockAllMutex(void *arg0) {
-    void *temp_r0;
+void OSi_UnlockAllMutex(void *thread) {
+    void *mutex;
 
-    if (M2C_FIELD(arg0, s32 *, 0x88) == 0) {
+    if (M2C_FIELD(thread, s32 *, 0x88) == 0) {
         return;
     }
     do {
-        temp_r0                        = OSi_RemoveMutexLinkFromQueue(arg0 + 0x88);
-        M2C_FIELD(temp_r0, s32 *, 0xC) = 0;
-        M2C_FIELD(temp_r0, s32 *, 8)   = 0;
+        mutex                        = OSi_RemoveMutexLinkFromQueue(thread + 0x88);
+        M2C_FIELD(mutex, s32 *, 0xC) = 0;
+        M2C_FIELD(mutex, s32 *, 8)   = 0;
         OS_WakeupThread();
-    } while (M2C_FIELD(arg0, s32 *, 0x88) != 0);
+    } while (M2C_FIELD(thread, s32 *, 0x88) != 0);
 }

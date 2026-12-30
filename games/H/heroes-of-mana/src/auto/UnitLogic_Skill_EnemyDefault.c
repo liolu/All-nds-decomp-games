@@ -1,92 +1,82 @@
+#include "game_state.h"
 #include "m2c.h"
 
-s32 GetRnd();                          /* extern */
-s32 GetUnitBaseNoByAoo(void *);                    /* extern */
-s32 GetUnitType();                          /* extern */
-s32 distanceForBattle(s32, void *);               /* extern */
-M2C_UNK SetWazaBySpOrNormal(void *, M2C_UNK);       /* extern */
-s32 GetFriendOfHalfHP(void *);                    /* extern */
-s32 GetFriendOfAbnormal(void *);                    /* extern */
-extern void *data_0203673c;
+s32 GetRnd();
+s32 GetUnitBaseNoByAoo(Unit *);
+s32 GetUnitType();
+s32 distanceForBattle(s32, Unit *);
+s32 SetWazaBySpOrNormal(Unit *, s32);
+s32 GetFriendOfHalfHP(Unit *);
+s32 GetFriendOfAbnormal(Unit *);
 
-s32 UnitLogic_Skill_EnemyDefault(void *arg0) {
-    u32 temp_r0_3;
-    void *temp_r0;
-    s32 var_r0_3;
-    u32 temp_r1;
-    s32 var_r2;
-    s32 temp_ret;
-    s32 var_r0_2;
-    s32 temp_r0_2;
-    s32 var_r2_2;
-    s32 var_r0;
+s32 UnitLogic_Skill_EnemyDefault(Unit *aoo) {
+    UnitStatus *status;
+    s32 isCurer;
+    u32 jobType;
+    s32 isSupport;
+    s32 roll;
+    s32 canHeal;
+    s32 allyNo;
+    s32 isHealer;
+    s32 canCure;
 
     if (GetUnitType() == 6) {
         return 0;
     }
-    if ((GetUnitBaseNoByAoo(arg0) == 0x22) || (GetUnitBaseNoByAoo(arg0) == 0x24) || (GetUnitBaseNoByAoo(arg0) == 0x26) ||
-        (GetUnitBaseNoByAoo(arg0) == 0x2A) || (GetUnitBaseNoByAoo(arg0) == 0x2C) || (GetUnitBaseNoByAoo(arg0) == 0x34) ||
-        (GetUnitBaseNoByAoo(arg0) == 0xB9) || (GetUnitBaseNoByAoo(arg0) == 0xBA)) {
+    if ((GetUnitBaseNoByAoo(aoo) == 0x22) || (GetUnitBaseNoByAoo(aoo) == 0x24) || (GetUnitBaseNoByAoo(aoo) == 0x26) ||
+        (GetUnitBaseNoByAoo(aoo) == 0x2A) || (GetUnitBaseNoByAoo(aoo) == 0x2C) || (GetUnitBaseNoByAoo(aoo) == 0x34) ||
+        (GetUnitBaseNoByAoo(aoo) == 0xB9) || (GetUnitBaseNoByAoo(aoo) == 0xBA)) {
         return 0;
     }
-    temp_r0 = M2C_FIELD(arg0, void **, 0xE8);
-    temp_r1 = (u32) (M2C_FIELD(temp_r0, s32 *, 0) << 0xD) >> 0x18;
-    if (temp_r1 == 7) {
-        var_r2 = 0;
-    } else if (((u32) (M2C_FIELD(((M2C_FIELD(temp_r0, u16 *, 0x16) * 0x14) + M2C_FIELD(data_0203673c, s32 *, 8)), s32 *, 8)
-                       << 0x1D) >>
-                0x1D) == 2) {
-        var_r2 = 1;
+    status  = aoo->status;
+    jobType = status->condition;
+    if (jobType == 7) {
+        isSupport = 0;
+    } else if (gGameData->attackParams[status->specialAttackId_u16].targetSide == 2) {
+        isSupport = 1;
     } else {
-        var_r2 = 0;
+        isSupport = 0;
     }
-    if (var_r2 == 1) {
-        if (temp_r1 == 7) {
-            var_r2_2 = 0;
-        } else if (((u32) (M2C_FIELD(((M2C_FIELD(temp_r0, u16 *, 0x16) * 0x14) + M2C_FIELD(data_0203673c, s32 *, 8)), s32 *,
-                                     0xC)
-                           << 0x1A) >>
-                    0x1A) == 0x15) {
-            var_r2_2 = 1;
+    if (isSupport == 1) {
+        if (jobType == 7) {
+            isHealer = 0;
+        } else if (gGameData->attackParams[status->specialAttackId_u16].effectType == 0x15) {
+            isHealer = 1;
         } else {
-            var_r2_2 = 0;
+            isHealer = 0;
         }
-        if (var_r2_2 == 1) {
-            temp_r0_2 = GetFriendOfHalfHP(arg0);
-            if (temp_r0_2 == -1) {
+        if (isHealer == 1) {
+            allyNo = GetFriendOfHalfHP(aoo);
+            if (allyNo == -1) {
                 return 0;
             }
-            SetWazaBySpOrNormal(arg0, 1);
-            if (distanceForBattle(temp_r0_2, arg0) == 1) {
-                var_r0_2 = 1;
+            SetWazaBySpOrNormal(aoo, 1);
+            if (distanceForBattle(allyNo, aoo) == 1) {
+                canHeal = 1;
             } else {
-                var_r0_2 = 0;
+                canHeal = 0;
             }
-            return var_r0_2;
+            return canHeal;
         }
-        if (temp_r1 == 7) {
-            var_r0_3 = 0;
-        } else if (((u32) (M2C_FIELD(((M2C_FIELD(temp_r0, u16 *, 0x16) * 0x14) + M2C_FIELD(data_0203673c, s32 *, 8)), s32 *,
-                                     0xC)
-                           << 0x1A) >>
-                    0x1A) == 0x16) {
-            var_r0_3 = 1;
+        if (jobType == 7) {
+            isCurer = 0;
+        } else if (gGameData->attackParams[status->specialAttackId_u16].effectType == 0x16) {
+            isCurer = 1;
         } else {
-            var_r0_3 = 0;
+            isCurer = 0;
         }
-        if (var_r0_3 == 1) {
-            if (GetFriendOfAbnormal(arg0) != -1) {
-                var_r0 = 1;
+        if (isCurer == 1) {
+            if (GetFriendOfAbnormal(aoo) != -1) {
+                canCure = 1;
             } else {
-                var_r0 = 0;
+                canCure = 0;
             }
-            return var_r0;
+            return canCure;
         }
         return 0;
     }
-    temp_ret  = GetRnd();
-    temp_r0_3 = temp_ret;
-    if ((s32) (temp_ret % 100) <= 5) {
+    roll = GetRnd();
+    if ((s32) (roll % 100) <= 5) {
         return 1;
     }
     return 0;

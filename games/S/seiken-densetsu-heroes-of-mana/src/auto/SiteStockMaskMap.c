@@ -1,15 +1,15 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-void *covertVCtoPlane1bit(s32);                     /* extern */
-s32 compressPlane(void *, M2C_UNK, M2C_UNK *); /* extern */
-extern void *data_ov000_0204d468;
+void *covertVCtoPlane1bit(s32);
+s32 compressPlane(void *, s32, s32 *);
 
 void SiteStockMaskMap(void) {
-    M2C_UNK sp0;
+    s32 compSize;
 
-    M2C_FIELD(data_ov000_0204d468, void **, 0x688) = covertVCtoPlane1bit(0x06208000);
-    M2C_FIELD(data_ov000_0204d468, s8 *, 0x68C)    = 1;
-    M2C_FIELD(data_ov000_0204d468, s32 *, 0x680) = compressPlane(M2C_FIELD(data_ov000_0204d468, void **, 0x688), 0x1800, &sp0);
-    M2C_FIELD(data_ov000_0204d468, s32 *, 0x684) = compressPlane(data_ov000_0204d468 + 0x540, 0x140, &sp0);
+    gBattle->fogMask          = covertVCtoPlane1bit(0x06208000);
+    gBattle->fogMaskStored_s8 = 1;
+    gBattle->fogMapData       = compressPlane(((void *) gBattle->fogMask), 0x1800, &compSize);
+    gBattle->sightMaskData    = compressPlane(((u8 *) gBattle) + 0x540, 0x140, &compSize);
 }

@@ -13,5 +13,5 @@ Scenario40_GrantGroupKillRewards kind:function(arm,size=0x124) addr:0x020d0684
 Scenario40_GameOverUnit11Lost kind:function(arm,size=0x80) addr:0x020d07a8
 Scenario40_GiveRandomBossItem kind:function(arm,size=0x138) addr:0x020d0828
 Scenario40_Main kind:function(arm,size=0xe3c) addr:0x020d0960
-data_ov045_020d179c kind:data(any) addr:0x020d179c
-data_ov045_020d17b4 kind:data(any) addr:0x020d17b4
+gScenario40BossItemMessageTable kind:data(any) addr:0x020d179c
+gScenario40MemberPosTable kind:data(any) addr:0x020d17b4

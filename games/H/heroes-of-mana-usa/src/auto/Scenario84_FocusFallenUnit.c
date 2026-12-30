@@ -1,25 +1,25 @@
 #include "m2c.h"
 
-M2C_UNK CameraMoveAndWait(M2C_UNK, M2C_UNK, s32, M2C_UNK, s32, s32, s32); /* extern */
-s32 GetUnitStatus(s32);                       /* extern */
+s32 CameraMoveAndWait(s32, s32, s32, s32, s32, s32, s32);
+s32 GetUnitStatus(s32);
 
-void Scenario84_FocusFallenUnit(s32 arg0) {
-    s32 var_r4;
-    s32 var_r5;
-    s32 var_r6;
+void Scenario84_FocusFallenUnit(s32 side) {
+    s32 i;
+    s32 fallenId;
+    s32 unitId;
 
-    var_r5 = 0;
-    var_r4 = 0;
+    fallenId = 0;
+    i        = 0;
     do {
-        if (arg0 == 0) {
-            var_r6 = var_r4 + 0xF24;
+        if (side == 0) {
+            unitId = i + 0xF24;
         } else {
-            var_r6 = var_r4 + 0xF10;
+            unitId = i + 0xF10;
         }
-        if (GetUnitStatus(var_r6) == 1) {
-            var_r5 = var_r6;
+        if (GetUnitStatus(unitId) == 1) {
+            fallenId = unitId;
         }
-        var_r4 += 1;
-    } while (var_r4 < 0x14);
-    CameraMoveAndWait(0x40, 1, var_r5, 0, -1, -1, -1);
+        i += 1;
+    } while (i < 0x14);
+    CameraMoveAndWait(0x40, 1, fallenId, 0, -1, -1, -1);
 }

@@ -13,7 +13,7 @@ extern int strncmp(void *, void *, int);
 extern int DWCi_GetState(void);
 extern unsigned char *DWCi_GetMatchWork(void);
 extern int DWCi_ProcessRecvMatchCommand(int, int, int, int, void *, int);
-extern unsigned char data_ov123_020dd3a0[];
+extern unsigned char kDwcSbcmTag[];
 
 void DWCi_QR2ClientMsgCallback(unsigned char *src, unsigned int size) {
     Hdr h;
@@ -32,7 +32,7 @@ void DWCi_QR2ClientMsgCallback(unsigned char *src, unsigned int size) {
     }
     while (1) {
         MI_CpuCopy8(src, &h, 0x14);
-        if (strncmp(&h, data_ov123_020dd3a0, 4) != 0) {
+        if (strncmp(&h, kDwcSbcmTag, 4) != 0) {
             return;
         }
         if (h.ver != 3) {

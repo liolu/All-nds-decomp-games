@@ -1,15 +1,15 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-M2C_UNK ModelWorkReleaseAllSub(void *);                /* extern */
-M2C_UNK ModelTypeReleaseAllSub(s32);                   /* extern */
-extern void *data_ov000_0204d468;
+s32 ModelWorkReleaseAllSub(void *);
+s32 ModelTypeReleaseAllSub(s32);
 
 void ModelWorkReleaseAll(void) {
-    ModelWorkReleaseAllSub(data_ov000_0204d468 + 0x2CC);
-    ModelTypeReleaseAllSub(M2C_FIELD(data_ov000_0204d468, s32 *, 0x2D0));
-    M2C_FIELD(data_ov000_0204d468, s32 *, 0x2D0) = 0;
-    M2C_FIELD(data_ov000_0204d468, s32 *, 0x2CC) = 0;
-    M2C_FIELD(data_ov000_0204d468, s32 *, 0x290) = 0;
-    M2C_FIELD(data_ov000_0204d468, s32 *, 0x298) = 0;
+    ModelWorkReleaseAllSub(((u8 *) gBattle) + 0x2CC);
+    ModelTypeReleaseAllSub(gBattle->modelTypes);
+    gBattle->modelTypes   = 0;
+    gBattle->modelList    = 0;
+    gBattle->terrainModel = 0;
+    gBattle->unk_298      = 0;
 }

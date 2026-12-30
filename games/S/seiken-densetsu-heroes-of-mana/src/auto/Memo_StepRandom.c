@@ -1,9 +1,14 @@
 #include "m2c.h"
 
-extern M2C_UNK data_ov117_020eee9c;
+/* LCG state */
+typedef struct Random {
+    s32 value;
+    s32 multiplier;
+    s32 increment;
+} Random;
+
+extern Random data_ov117_020eee9c;
 
 void Memo_StepRandom(void) {
-    M2C_FIELD(&data_ov117_020eee9c, s32 *, 0) =
-        (s32) ((M2C_FIELD(&data_ov117_020eee9c, s32 *, 4) * M2C_FIELD(&data_ov117_020eee9c, s32 *, 0)) +
-               M2C_FIELD(&data_ov117_020eee9c, s32 *, 8));
+    data_ov117_020eee9c.value = data_ov117_020eee9c.multiplier * data_ov117_020eee9c.value + data_ov117_020eee9c.increment;
 }

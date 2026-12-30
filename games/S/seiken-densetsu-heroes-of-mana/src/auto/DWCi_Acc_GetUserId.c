@@ -15,6 +15,6 @@ static inline u32 DWCi_Acc_GetMaskBits(u32 data, u32 shift, u32 mask) {
 u64 DWCi_Acc_GetUserId(const DWCAccLoginId *userdata) {
     u32 hi32;
 
-    hi32 = DWCi_Acc_GetMaskBits(userdata->id_data, 0, (((1u << 11) - 1)));
+    hi32 = DWCi_Acc_GetMaskBits(userdata->id_data, 0, ((1u << 11) - 1));
     return (u64) hi32 << 32 | userdata->userid_lo32;
 }

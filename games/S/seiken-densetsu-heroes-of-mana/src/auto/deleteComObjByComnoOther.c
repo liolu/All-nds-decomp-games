@@ -1,8 +1,8 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-M2C_UNK deleteComObjOneByComnoOther(s32);                   /* extern */
+s32 deleteComObjOneByComnoOther(s32);
 
-void deleteComObjByComnoOther(M2C_UNK arg0) {
-    deleteComObjOneByComnoOther(arg0);
+void deleteComObjByComnoOther(s32 comNo) {
+    deleteComObjOneByComnoOther(comNo);
 }

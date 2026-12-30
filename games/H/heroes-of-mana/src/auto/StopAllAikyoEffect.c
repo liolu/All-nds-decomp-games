@@ -1,33 +1,26 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-typedef struct Effect {
-    u8 pad[0x14];
-    void *buf;
-    s32 active;
-    struct Effect *next;
-} Effect;
-
-extern u8 *data_ov000_02051548;
 void OS_FreeToHeap(u32, s32, void *);
 void AikyoEffect_Stop(s32);
 
 void StopAllAikyoEffect(void) {
-    Effect *e;
-    Effect **link;
-    Effect *next;
+    EffectRequest *e;
+    EffectRequest **link;
+    EffectRequest *next;
 
-    e    = *(Effect **) (data_ov000_02051548 + 0x778);
-    link = (Effect **) (data_ov000_02051548 + 0x778);
+    e    = gBattle->effectQueue;
+    link = &gBattle->effectQueue;
     while (e != NULL) {
-        if (e->active != 0) {
+        if (e->effectKey != 0) {
             next = e->next;
-            AikyoEffect_Stop(e->active);
+            AikyoEffect_Stop(e->effectKey);
             *link = next;
         } else {
-            if (e->buf != NULL) {
-                OS_FreeToHeap(0, -1, e->buf);
-                e->buf = NULL;
+            if (e->targets != NULL) {
+                OS_FreeToHeap(0, -1, e->targets);
+                e->targets = NULL;
             }
             *link = e->next;
             if (e != NULL) {

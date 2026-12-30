@@ -2,7 +2,7 @@
 
 // clang-format on
 
-/* func_02025a64 from https://github.com/kh-recoded-decomp/kh-recoded-decomp eu/src/asm_stubs/calls/func_02025a64.c (license:
+/* func_020231e8 from https://github.com/kh-recoded-decomp/kh-recoded-decomp eu/src/asm_stubs/calls/func_020231e8.c (license:
  * MIT), reused by tools/donor_match.py */
 // clang-format off
 asm double _dmul (double left, double right)

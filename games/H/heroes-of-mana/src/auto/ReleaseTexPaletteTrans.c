@@ -1,12 +1,12 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-M2C_UNK ReleaseTexPaletteTransSub();                      /* extern */
-extern void *data_ov000_02051548;
+s32 ReleaseTexPaletteTransSub();
 
 void ReleaseTexPaletteTrans(void) {
-    if (M2C_FIELD(data_ov000_02051548, s32 *, 0x4B0) != 0) {
+    if (gBattle->texPaletteTransfers != 0) {
         ReleaseTexPaletteTransSub();
-        M2C_FIELD(data_ov000_02051548, s32 *, 0x4B0) = 0;
+        gBattle->texPaletteTransfers = 0;
     }
 }

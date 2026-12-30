@@ -25,8 +25,8 @@ typedef struct MbSegmentInfo {
     u32 rsv : 31;
 } MbSegmentInfo;
 typedef struct {
-    u32 seg_src_offset[(3)];
-    u16 seg_head_blockno[(3)];
+    u32 seg_src_offset[3];
+    u16 seg_head_blockno[3];
     u16 block_num;
 } MB_BlockInfoTable;
 static inline MbSegmentInfo *MBi_GetSegmentInfo(MbDownloadFileInfoHeader *mdfi, int i) {
@@ -34,8 +34,8 @@ static inline MbSegmentInfo *MBi_GetSegmentInfo(MbDownloadFileInfoHeader *mdfi, 
 }
 extern BOOL MBi_MakeBlockInfoTable(MB_BlockInfoTable *table, MbDownloadFileInfoHeader *mdfi);
 typedef struct MB_CommCommonWork {
-    u32 sendbuf[(0x400) / sizeof(u32)] __attribute__((aligned(32)));
-    u32 recvbuf[(0x80) * 15 * 2 / sizeof(u32)] __attribute__((aligned(32)));
+    u32 sendbuf[0x400 / sizeof(u32)] __attribute__((aligned(32)));
+    u32 recvbuf[0x80 * 15 * 2 / sizeof(u32)] __attribute__((aligned(32)));
     MBUserInfo user;
     u16 isMbInitialized;
     int block_size_max;
@@ -55,7 +55,7 @@ BOOL MBi_MakeBlockInfoTable(MB_BlockInfoTable *table, MbDownloadFileInfoHeader *
         return 0;
     }
 
-    for (i = 0; i < (3); ++i) {
+    for (i = 0; i < 3; ++i) {
         MbSegmentInfo *si = MBi_GetSegmentInfo(mdfi, i);
         seg_src[i]        = src_ofs;
         src_ofs += si->size;
@@ -63,7 +63,7 @@ BOOL MBi_MakeBlockInfoTable(MB_BlockInfoTable *table, MbDownloadFileInfoHeader *
 
     seg_headB[0] = 0;
 
-    for (i = 0; i < (3); ++i) {
+    for (i = 0; i < 3; ++i) {
         MbSegmentInfo *si   = MBi_GetSegmentInfo(mdfi, i);
         u16 next_block_head = (u16) (seg_headB[i] + (u16) ((si->size + mbc->block_size_max - 1) / mbc->block_size_max));
 
@@ -71,7 +71,7 @@ BOOL MBi_MakeBlockInfoTable(MB_BlockInfoTable *table, MbDownloadFileInfoHeader *
             return 0;
         }
 
-        if (i < (3) - 1) {
+        if (i < 3 - 1) {
             seg_headB[i + 1] = next_block_head;
         } else {
             table->block_num = next_block_head;

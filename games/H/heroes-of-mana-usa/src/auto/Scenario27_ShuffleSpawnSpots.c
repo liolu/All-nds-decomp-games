@@ -1,24 +1,23 @@
-#include "m2c.h"
+#include "game_state.h"
 
-typedef struct A6 {
+typedef struct SpawnSpotList {
     s32 v[6];
-} A6;
+} SpawnSpotList;
 s32 CalRnd(void);
-extern A6 data_ov032_020d6b90;
-extern u8 *data_ov000_02051548;
+extern SpawnSpotList gScenario27SpawnSpotTable;
 
 void Scenario27_ShuffleSpawnSpots(void) {
-    A6 a = data_ov032_020d6b90;
+    SpawnSpotList spots = gScenario27SpawnSpotTable;
     s32 i;
     s32 j;
-    s32 t;
+    s32 tmp;
     for (i = 0; i < 6; i++) {
-        t      = a.v[i];
-        j      = CalRnd() % 5;
-        a.v[i] = a.v[j];
-        a.v[j] = t;
+        tmp        = spots.v[i];
+        j          = CalRnd() % 5;
+        spots.v[i] = spots.v[j];
+        spots.v[j] = tmp;
     }
     for (i = 0; i < 4; i++) {
-        ((s32 *) (data_ov000_02051548 + 0x58))[i] = a.v[i];
+        (&gBattle->scriptVar6)[i] = spots.v[i];
     }
 }

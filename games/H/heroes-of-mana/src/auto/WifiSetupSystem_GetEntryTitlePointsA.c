@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-M2C_UNK WifiSetupSystem_GetEntryTitleA();                      /* extern */
-M2C_UNK WifiSetupScore_PointsForCategory();                      /* extern */
+s32 WifiSetupSystem_GetEntryTitleA();
+s32 WifiSetupScore_PointsForCategory();
 
 void WifiSetupSystem_GetEntryTitlePointsA(void) {
     WifiSetupSystem_GetEntryTitleA();

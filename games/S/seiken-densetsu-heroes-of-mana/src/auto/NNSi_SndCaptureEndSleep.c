@@ -13,13 +13,13 @@ extern struct SndCtx {
     u32 t0;
     u32 t1;
     s32 sh;
-} data_02038fac;
+} sCaptureContext;
 void MIi_CpuClear32(u32, u32, u32);
 void DC_FlushRange(u32, u32);
 void SND_StartTimer(u32, u32, u32, s32);
 
 void NNSi_SndCaptureEndSleep(void) {
-    struct SndCtx *c = &data_02038fac;
+    struct SndCtx *c = &sCaptureContext;
     if (c->a == 0) {
         return;
     }

@@ -1,22 +1,22 @@
 #include "m2c.h"
 
-extern M2C_UNK data_02035c9c;
+extern M2C_UNK sDayOfYearTable;
 
-s32 RTC_ConvertDateToDay(void *arg0) {
-    s32 var_r2;
-    u32 temp_r1;
-    u32 temp_r2;
-    u32 temp_r3;
+s32 RTC_ConvertDateToDay(void *date) {
+    s32 day;
+    u32 dayOfMonth;
+    u32 month;
+    u32 year;
 
-    temp_r3 = M2C_FIELD(arg0, u32 *, 0);
-    if ((temp_r3 >= 0x64U) || (temp_r2 = M2C_FIELD(arg0, u32 *, 4), (temp_r2 < 1U)) || (temp_r2 > 0xCU) ||
-        (temp_r1 = M2C_FIELD(arg0, u32 *, 8), (temp_r1 < 1U)) || (temp_r1 > 0x1FU) ||
-        ((s32) M2C_FIELD(arg0, s32 *, 0xC) >= 7) || (temp_r2 < 1U) || (temp_r2 > 0xCU)) {
+    year = M2C_FIELD(date, u32 *, 0);
+    if ((year >= 0x64U) || (month = M2C_FIELD(date, u32 *, 4), (month < 1U)) || (month > 0xCU) ||
+        (dayOfMonth = M2C_FIELD(date, u32 *, 8), (dayOfMonth < 1U)) || (dayOfMonth > 0x1FU) ||
+        ((s32) M2C_FIELD(date, s32 *, 0xC) >= 7) || (month < 1U) || (month > 0xCU)) {
         return -1;
     }
-    var_r2 = (temp_r1 - 1) + *((M2C_UNK *) ((s8 *) &data_02035c9c + (temp_r2 * 4)));
-    if ((temp_r2 >= 3U) && !(temp_r3 & 3)) {
-        var_r2 += 1;
+    day = (dayOfMonth - 1) + *((s32 *) ((s8 *) &sDayOfYearTable + (month * 4)));
+    if ((month >= 3U) && !(year & 3)) {
+        day += 1;
     }
-    return (temp_r3 * 0x16D) + var_r2 + ((u32) (temp_r3 + 3) >> 2);
+    return (year * 0x16D) + day + ((u32) (year + 3) >> 2);
 }

@@ -1,13 +1,20 @@
 #include "m2c.h"
 
-s32 FSi_SendCommand(void *, M2C_UNK);
+typedef struct FSFile {
+    u8 pad_0[0x8];
+    void *arc;
+    u32 stat;
+    u32 command;
+} FSFile;
 
-s32 FS_CloseFile(void *arg0) {
-    if (FSi_SendCommand(arg0, 8) == 0) {
+s32 FSi_SendCommand(void *, s32);
+
+s32 FS_CloseFile(FSFile *file) {
+    if (FSi_SendCommand(file, 8) == 0) {
         return 0;
     }
-    M2C_FIELD(arg0, s32 *, 8)    = 0;
-    M2C_FIELD(arg0, s32 *, 0x10) = 0xE;
-    M2C_FIELD(arg0, s32 *, 0xC)  = (s32) (M2C_FIELD(arg0, s32 *, 0xC) & ~0x30);
+    file->arc     = NULL;
+    file->command = 0xE;
+    file->stat &= ~0x30;
     return 1;
 }

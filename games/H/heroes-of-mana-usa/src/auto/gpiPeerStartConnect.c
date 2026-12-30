@@ -40,42 +40,42 @@ extern u8 data_ov123_020dabd8[];
 extern u8 data_ov123_020dac00[];
 extern u8 data_ov123_020dac34[];
 
-s32 gpiPeerStartConnect(s32 arg0, Ctx *arg1) {
-    Sa sa;
-    Host *h;
-    s32 r;
-    s32 *p;
+s32 gpiPeerStartConnect(s32 connection, Ctx *peer) {
+    Sa address;
+    Host *profile;
+    s32 socketError;
+    s32 *words;
 
-    if (gpiGetProfile(arg0, arg1->f0C, &h) == 0) {
-        gpiSetErrorString(arg0, data_ov123_020dabbc);
+    if (gpiGetProfile(connection, peer->f0C, &profile) == 0) {
+        gpiSetErrorString(connection, data_ov123_020dabbc);
         return 3;
     }
-    arg1->sock = socket(2, 1, 0);
-    if (arg1->sock == -1) {
-        gpiSetError(arg0, 5, data_ov123_020dabd8);
-        gpiCallErrorCallback(arg0, 3, 0);
+    peer->sock = socket(2, 1, 0);
+    if (peer->sock == -1) {
+        gpiSetError(connection, 5, data_ov123_020dabd8);
+        gpiCallErrorCallback(connection, 3, 0);
         return 3;
     }
-    if (SetSockBlocking(arg1->sock, 0) == 0) {
-        gpiSetError(arg0, 5, data_ov123_020dac00);
-        gpiCallErrorCallback(arg0, 3, 0);
+    if (SetSockBlocking(peer->sock, 0) == 0) {
+        gpiSetError(connection, 5, data_ov123_020dac00);
+        gpiCallErrorCallback(connection, 3, 0);
         return 3;
     }
-    gpiSetPeerSocketBuffers(arg1->sock);
-    p       = (s32 *) &sa;
-    p[0]    = 0;
-    p[1]    = 0;
-    sa.fam  = 2;
-    sa.addr = h->in->addr;
-    sa.port = h->in->port;
-    if (connect(arg1->sock, &sa, 8) == -1) {
-        r = gsSocketGetLastError(arg1->sock);
-        if (r != -6 && r != -0x1A && r != -0x4C) {
-            gpiSetError(arg0, 5, data_ov123_020dac34);
-            gpiCallErrorCallback(arg0, 3, 1);
+    gpiSetPeerSocketBuffers(peer->sock);
+    words        = (s32 *) &address;
+    words[0]     = 0;
+    words[1]     = 0;
+    address.fam  = 2;
+    address.addr = profile->in->addr;
+    address.port = profile->in->port;
+    if (connect(peer->sock, &address, 8) == -1) {
+        socketError = gsSocketGetLastError(peer->sock);
+        if (socketError != -6 && socketError != -0x1A && socketError != -0x4C) {
+            gpiSetError(connection, 5, data_ov123_020dac34);
+            gpiCallErrorCallback(connection, 3, 1);
             return 3;
         }
     }
-    arg1->state = 0x67;
+    peer->state = 0x67;
     return 0;
 }

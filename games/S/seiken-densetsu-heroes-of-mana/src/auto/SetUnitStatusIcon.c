@@ -1,15 +1,12 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-extern u8 *data_02038538;
-
-void SetUnitStatusIcon(u8 *obj, s32 idx) {
-    u8 *tab;
+void SetUnitStatusIcon(Unit *unit, s32 idx) {
     u32 v;
 
-    tab = *(u8 **) (data_02038538 + 0x10);
-    v   = *(u32 *) (tab + idx * 4 + 8) >> 0x1A;
+    v = *(u32 *) ((u8 *) gGameData->conditions + idx * 4 + 8) >> 0x1A;
     if (v < 0x18) {
-        *(u16 *) (obj + 0xDC) = (u16) v;
+        unit->statusIconNo = (u16) v;
     }
 }

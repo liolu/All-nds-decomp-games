@@ -1,12 +1,12 @@
 void ClassRegistry_Register(void *o);
-extern char data_ov004_020cefb0[];
-extern void *data_ov004_020cfa24[3];
-extern void *data_ov004_020cfa30;
+extern char gCameraColorEventClassVtable[];
+extern void *gPivotMotionEventDataClass[3];
+extern void *gCameraColorEventClass;
 
 #pragma define_section INIT ".init" \
                             ".init"
 
 __declspec(INIT) void __sinit_ov004_020cd310(void) {
-    ClassRegistry_Register(&data_ov004_020cfa24[3]);
-    data_ov004_020cfa30 = data_ov004_020cefb0;
+    ClassRegistry_Register(&gPivotMotionEventDataClass[3]);
+    gCameraColorEventClass = gCameraColorEventClassVtable;
 }

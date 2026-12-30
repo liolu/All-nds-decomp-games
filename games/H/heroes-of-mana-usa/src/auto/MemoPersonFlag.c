@@ -1,23 +1,18 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 typedef unsigned short u16;
-typedef struct {
-    u16 a : 1;
-    u16 b : 1;
-    u16 id : 10;
-    u16 f : 4;
-} UI;
-UI *Search_UNIT_INFO(int, int);
-UI *GetBlank_UNIT_INFO(void);
-void MemoPersonFlag(int id, int f) {
-    UI *p = Search_UNIT_INFO(id, f);
-    if (p == 0) {
-        p = GetBlank_UNIT_INFO();
-        if (p == 0) {
+EncyclopediaEntry *Search_UNIT_INFO(int, int);
+EncyclopediaEntry *GetBlank_UNIT_INFO(void);
+void MemoPersonFlag(int id, int level) {
+    EncyclopediaEntry *entry = Search_UNIT_INFO(id, level);
+    if (entry == 0) {
+        entry = GetBlank_UNIT_INFO();
+        if (entry == 0) {
             return;
         }
-        p->a  = 1;
-        p->b  = 1;
-        p->id = (u16) id;
+        entry->unk_0_0 = 1;
+        entry->unk_0_1 = 1;
+        entry->idx     = (u16) id;
     }
-    p->f = (u16) f;
+    entry->unk_0_12 = (u16) level;
 }

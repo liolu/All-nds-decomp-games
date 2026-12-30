@@ -1,13 +1,14 @@
 #include "m2c.h"
+#include "ov111_state.h"
 
-s32 WorldMap_ReadScriptOperand(M2C_UNK);                   /* extern */
+s32 WorldMap_ReadScriptOperand(s32);
 extern M2C_UNK data_ov111_020e7bd0;
-extern void *data_ov111_020eccd8;
+extern WorldMapScriptActor *sWorldMapScript;
 
 void WorldMap_Op1B_SetActorScale(void) {
-    void *temp_r4;
+    WorldMapScriptActor *actor;
 
-    temp_r4                                                                         = data_ov111_020eccd8;
-    *(s32 *) ((u8 *) &data_ov111_020e7bd0 + (M2C_FIELD(temp_r4, u16 *, 0x20) << 6)) = WorldMap_ReadScriptOperand(1);
-    M2C_FIELD(temp_r4, u16 *, 0x50C) = (u16) (M2C_FIELD(temp_r4, u16 *, 0x50C) + 3);
+    actor                                                             = sWorldMapScript;
+    *(s32 *) ((u8 *) &data_ov111_020e7bd0 + (actor->actorIndex << 6)) = WorldMap_ReadScriptOperand(1);
+    actor->posSigned += 3;
 }

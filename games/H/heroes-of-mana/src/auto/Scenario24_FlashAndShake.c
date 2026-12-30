@@ -1,12 +1,12 @@
 #include "m2c.h"
 
-M2C_UNK WaitSyncCounter(M2C_UNK);               /* extern */
-M2C_UNK Routine_ScreenRGB_ON();                      /* extern */
-M2C_UNK Routine_ScreenRGB_rgb(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK Routine_ScreenRGB_alpha(M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK Routine_ScreenRGB_OFF();                      /* extern */
-M2C_UNK Routine_SoundEffect(M2C_UNK);               /* extern */
-M2C_UNK Routine_ShakeScreen(M2C_UNK, M2C_UNK);      /* extern */
+s32 WaitSyncCounter(s32);
+s32 Routine_ScreenRGB_ON();
+s32 Routine_ScreenRGB_rgb(s32, s32, s32, s32);
+s32 Routine_ScreenRGB_alpha(s32, s32, s32);
+s32 Routine_ScreenRGB_OFF();
+s32 Routine_SoundEffect(s32);
+s32 Routine_ShakeScreen(s32, s32);
 
 void Scenario24_FlashAndShake(void) {
     Routine_ScreenRGB_ON();

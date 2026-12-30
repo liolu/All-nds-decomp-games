@@ -1,69 +1,47 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
-typedef struct Sh {
-    u8 pad[0x214];
-    u32 f : 3;
-    u32 a : 3;
-    u32 b : 3;
-    u32 d : 3;
-    u32 c : 3;
-    u32 e : 3;
-    union {
-        u32 w;
-        struct {
-            u32 lo : 8;
-            u32 g : 1;
-            u32 h : 1;
-        } bits;
-    } u;
-    u8 pad2[0x2D0 - 0x21C];
-} Sh;
-typedef struct Gs {
-    u8 pad[0x28];
-    Sh *arr;
-} Gs;
-extern Gs *data_02038538;
-void Kuni_AddFacilityType(Sh *, s32);
-void Kuni_RemoveFacilityType(Sh *, s32);
+void Kuni_AddFacilityType(Nation *, s32);
+void Kuni_RemoveFacilityType(Nation *, s32);
 
 void SetShisetuLevelByKuniNo(s32 kind, s32 val, s32 idx) {
-    Sh *s;
+    Nation *s;
     switch (kind) {
         case 0:
             if (val > 6) {
                 val = 6;
             }
-            data_02038538->arr[idx].a = val;
+            gGameData->nations[idx].levelFacility0 = val;
             break;
         case 1:
             if (val > 5) {
                 val = 5;
             }
-            data_02038538->arr[idx].b = val;
+            gGameData->nations[idx].levelFacility1 = val;
             break;
         case 2:
             if (val > 5) {
                 val = 5;
             }
-            data_02038538->arr[idx].c = val;
+            gGameData->nations[idx].levelFacility2 = val;
             break;
         case 3:
             if (val > 5) {
                 val = 5;
             }
-            data_02038538->arr[idx].d = val;
+            gGameData->nations[idx].levelFacility3 = val;
             break;
         case 5:
             if (val > 3) {
                 val = 3;
             }
-            data_02038538->arr[idx].e = val;
+            gGameData->nations[idx].levelFacility5 = val;
             break;
         case 7:
             if (val > 4) {
                 val = 4;
             }
-            data_02038538->arr[idx].f = val;
+            gGameData->nations[idx].levelFacility7 = val;
             break;
         case 8:
         case 9:
@@ -73,30 +51,30 @@ void SetShisetuLevelByKuniNo(s32 kind, s32 val, s32 idx) {
         case 13:
         case 14:
         case 15:
-            s = &data_02038538->arr[idx];
+            s = &gGameData->nations[idx];
             if (val != 0) {
                 if (kind != 9) {
-                    s->u.w |= 1 << (kind - 8);
+                    s->spiritMask |= 1 << (kind - 8);
                 }
-                Kuni_AddFacilityType(data_02038538->arr, kind - 8);
+                Kuni_AddFacilityType(gGameData->nations, kind - 8);
             } else {
                 if (kind != 9) {
-                    s->u.w &= ~(1 << (kind - 8));
+                    s->spiritMask &= ~(1 << (kind - 8));
                 }
-                Kuni_RemoveFacilityType(data_02038538->arr, kind - 8);
+                Kuni_RemoveFacilityType(gGameData->nations, kind - 8);
             }
             break;
         case 4:
             if (val != 0) {
                 val = 1;
             }
-            data_02038538->arr[idx].u.bits.g = val;
+            gGameData->nations[idx].levelFacility4 = val;
             break;
         case 6:
             if (val != 0) {
                 val = 1;
             }
-            data_02038538->arr[idx].u.bits.h = val;
+            gGameData->nations[idx].levelFacility6 = val;
             break;
     }
 }

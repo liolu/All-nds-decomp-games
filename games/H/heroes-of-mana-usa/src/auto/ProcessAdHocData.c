@@ -1,6 +1,4 @@
 /* compiler: 1.2/sp3 */
-/* r41o a13 best: 5 diffs with profile "1.2/sp3" (r5/r6 swap: pl vs hoisted zero) */
-/* near start: 14 diffs with profile "1.2/sp3" */
 #include "m2c.h"
 
 typedef struct {

@@ -40,16 +40,16 @@ void ClearChar(void *pChar, int x, int y, int w, int h, u32 cl8, int bpp) {
                 mask_0 = (u32) (~0) >> x8;
                 if (rw8 >= 32) {
                     const u32 rw32 = rw8 - 32;
-                    mask_0 <<= (x8 + rw32);
+                    mask_0 <<= x8 + rw32;
                     mask_0 >>= rw32;
                 } else {
                     mask_0 <<= x8;
                 }
 
-                mask_1 = (u32) (~0) << rw8;
+                mask_1 = (~0) << rw8;
                 if (x8 >= 32) {
                     const u32 x32 = x8 - 32;
-                    mask_1 >>= (x32 + rw8);
+                    mask_1 >>= x32 + rw8;
                     mask_1 <<= x32;
                 } else {
                     mask_1 >>= rw8;

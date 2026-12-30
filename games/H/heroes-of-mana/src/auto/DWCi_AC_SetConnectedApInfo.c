@@ -1,9 +1,9 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
+#include "ov123_state.h"
 
-s8 DWCi_AC_GetApTypeFromIndex();                           /* extern */
-extern void *data_ov123_020e166c;
+s8 DWCi_AC_GetApTypeFromIndex();
 
 void DWCi_AC_SetConnectedApInfo(void) {
-    M2C_FIELD(data_ov123_020e166c, s8 *, 0x17) = DWCi_AC_GetApTypeFromIndex();
+    sAcParam->apType_s8 = DWCi_AC_GetApTypeFromIndex();
 }

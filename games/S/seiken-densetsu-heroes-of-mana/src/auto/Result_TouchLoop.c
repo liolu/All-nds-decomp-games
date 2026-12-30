@@ -1,27 +1,9 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
+#include "ov116_state.h"
 
-typedef struct {
-    u8 pad[0x9A5];
-    u8 base;
-    u8 pad2[2];
-    u32 sel : 8;
-    u32 b1 : 8;
-    u32 f16 : 1;
-    u32 f17 : 2;
-    u32 f19 : 1;
-    u32 rest : 12;
-} G116;
-
-typedef struct {
-    u8 pad[0xB2];
-    u16 lo : 8;
-    u16 hi : 8;
-} H116;
-
-extern G116 data_ov116_020e22a8;
-extern H116 data_ov116_020e2ba8;
-extern u8 data_ov116_020e2294[];
+extern ResultWork sResultWork;
+extern u8 sResultMissionRecord[];
 
 s32 TP_GetUserInfo(void *);
 void TP_SetCalibrateParam(void *);
@@ -67,40 +49,40 @@ s32 Result_TouchLoop(void) {
                 } else {
                     flag = 0;
                 }
-                data_ov116_020e22a8.b1 = 0x10;
-                r = Result_HitTestButtons(tp[0], tp[1], 0, 0x10, data_ov116_020e22a8.f16, data_ov116_020e22a8.sel);
+                sResultWork.pressedButton = 0x10;
+                r = Result_HitTestButtons(tp[0], tp[1], 0, 0x10, sResultWork.screensSwapped, sResultWork.page);
                 switch (r) {
                     case 2:
-                        data_ov116_020e22a8.f19 = 1;
+                        sResultWork.okPressed = 1;
                         Sound_PlaySe(0x89);
                         ret = Result_WaitButtonRelease(r);
                         if (ret != 0) {
                             return ret;
                         }
-                        data_ov116_020e22a8.f19 = 0;
+                        sResultWork.okPressed = 0;
                         break;
                     case 0:
-                        if (data_ov116_020e22a8.sel == 1) {
+                        if (sResultWork.page == 1) {
                             break;
                         }
                         cnt = 0xFFFF;
                         Sound_PlaySe(0x81);
-                        data_ov116_020e22a8.sel = 1;
+                        sResultWork.page = 1;
                         Result_SwitchPage();
                         break;
                     case 1:
-                        if (data_ov116_020e22a8.sel == 2) {
+                        if (sResultWork.page == 2) {
                             break;
                         }
                         cnt = 0xFFFF;
                         Sound_PlaySe(0x81);
-                        data_ov116_020e22a8.sel = 2;
+                        sResultWork.page = 2;
                         Result_SwitchPage();
                         break;
                     case 3:
                     case 4:
                         Sound_PlaySe(0x88);
-                        data_ov116_020e22a8.b1 = r;
+                        sResultWork.pressedButton = r;
                         if (Result_ScrollOneLine(r) == 0) {
                             cnt = 0xFFFF;
                         }
@@ -115,17 +97,17 @@ s32 Result_TouchLoop(void) {
                     case 9:
                         cnt = 0xFFFF;
                         Sound_PlaySe(0x87);
-                        data_ov116_020e2ba8.lo = (u16) r;
+                        sResultUiState.activeButton = (u16) r;
                         if (Result_WaitButtonRelease(r) == 0) {
-                            cnt                    = 0;
-                            flag                   = 0;
-                            data_ov116_020e2ba8.lo = 0x10;
+                            cnt                         = 0;
+                            flag                        = 0;
+                            sResultUiState.activeButton = 0x10;
                             break;
                         }
-                        if (data_ov116_020e2294[r + 2] != 0) {
-                            Result_ShowDetailPopup(data_ov116_020e2294[r + 2], 1);
+                        if (sResultMissionRecord[r + 2] != 0) {
+                            Result_ShowDetailPopup(sResultMissionRecord[r + 2], 1);
                         }
-                        data_ov116_020e2ba8.lo = 0x10;
+                        sResultUiState.activeButton = 0x10;
                         break;
                     case 10:
                     case 11:
@@ -134,15 +116,15 @@ s32 Result_TouchLoop(void) {
                     case 14:
                     case 15:
                         Sound_PlaySe(0x87);
-                        data_ov116_020e2ba8.hi = (u16) r;
-                        Result_HighlightStatRow(data_ov116_020e22a8.base + r - 10);
+                        sResultUiState.pressedButton = (u16) r;
+                        Result_HighlightStatRow(sResultWork.firstRow + r - 10);
                         if (Result_WaitButtonRelease(r) == 0) {
-                            data_ov116_020e2ba8.hi = 0x10;
+                            sResultUiState.pressedButton = 0x10;
                             Result_ResetRowPalettes();
                             break;
                         }
-                        Result_ShowDetailPopup(data_ov116_020e22a8.base + r - 10, 2);
-                        data_ov116_020e2ba8.hi = 0x10;
+                        Result_ShowDetailPopup(sResultWork.firstRow + r - 10, 2);
+                        sResultUiState.pressedButton = 0x10;
                         Result_ResetRowPalettes();
                         break;
                 }
@@ -158,9 +140,9 @@ s32 Result_TouchLoop(void) {
                 }
             }
         } else {
-            data_ov116_020e22a8.b1 = 0x10;
-            cnt                    = 0x10;
-            flag                   = 0;
+            sResultWork.pressedButton = 0x10;
+            cnt                       = 0x10;
+            flag                      = 0;
         }
     }
 }

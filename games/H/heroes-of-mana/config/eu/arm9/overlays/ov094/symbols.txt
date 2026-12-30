@@ -2,5 +2,5 @@ Scenario89_SetupBattle kind:function(arm,size=0x1e4) addr:0x020d0160
 Scenario89_GameOverUnit1Lost kind:function(arm,size=0x80) addr:0x020d0344
 Scenario89_GameOverUnit11Lost kind:function(arm,size=0x80) addr:0x020d03c4
 Scenario89_Main kind:function(arm,size=0x8cc) addr:0x020d0444
-data_ov094_020d0d10 kind:data(any) addr:0x020d0d10
+gScenario89MemberPosTable kind:data(any) addr:0x020d0d10
 data_ov094_020d0d20 kind:data(any) addr:0x020d0d20 ambiguous

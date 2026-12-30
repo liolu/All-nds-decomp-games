@@ -1,15 +1,15 @@
 #include "m2c.h"
 
-s32 distanceForBattle(s32, M2C_UNK);              /* extern */
-M2C_UNK SetWazaBySpOrNormal(M2C_UNK, M2C_UNK);      /* extern */
-s32 GetFriendOfHalfHP(M2C_UNK);                   /* extern */
+s32 distanceForBattle(s32, s32);
+s32 SetWazaBySpOrNormal(s32, s32);
+s32 GetFriendOfHalfHP(s32);
 
-s32 UnitLogic_Skill55_HealAllyInRange(M2C_UNK arg0) {
-    s32 temp_r0;
+s32 UnitLogic_Skill55_HealAllyInRange(s32 unit) {
+    s32 allyNo;
 
-    SetWazaBySpOrNormal(arg0, 1);
-    temp_r0 = GetFriendOfHalfHP(arg0);
-    if ((temp_r0 != -1) && (distanceForBattle(temp_r0, arg0) == 1)) {
+    SetWazaBySpOrNormal(unit, 1);
+    allyNo = GetFriendOfHalfHP(unit);
+    if ((allyNo != -1) && (distanceForBattle(allyNo, unit) == 1)) {
         return 1;
     }
     return 0;

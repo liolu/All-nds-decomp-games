@@ -1,15 +1,15 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-s32 WM_EndDataSharing(M2C_UNK *);                       /* extern */
-M2C_UNK WH_ChangeSysState(M2C_UNK);               /* extern */
-M2C_UNK WH_SetError();                      /* extern */
-s32 WH_StateInReset();                          /* extern */
-extern M2C_UNK data_ov003_020b6440;
-extern M2C_UNK data_ov003_020b7000;
+s32 WM_EndDataSharing(s32 *);
+s32 WH_ChangeSysState(s32);
+s32 WH_SetError();
+s32 WH_StateInReset();
+extern M2C_UNK sDataSharingInfo;
 
 void WH_Reset(void) {
-    if ((M2C_FIELD(&data_ov003_020b6440, s32 *, 0x10) == 5) && (WM_EndDataSharing(&data_ov003_020b7000) != 0)) {
+    if ((gWhWork.state == 5) && (WM_EndDataSharing(&sDataSharingInfo) != 0)) {
         WH_SetError();
     }
     if (WH_StateInReset() == 0) {

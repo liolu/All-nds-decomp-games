@@ -11,65 +11,65 @@ typedef struct {
     u8 mid : 6;
 } Bits;
 
-void WifiSetupSettings_DrawValue(u32 which, s32 arg1) {
+void WifiSetupSettings_DrawValue(u32 which, s32 row) {
     u8 buf[0x28];
-    s32 n;
-    u8 *o;
-    o = WifiSetupConnections_GetEdit();
+    s32 maxLength;
+    u8 *edit;
+    edit = WifiSetupConnections_GetEdit();
     switch (which) {
         case 0:
-            WifiSetupSettings_DrawText(o + 0x40, arg1);
+            WifiSetupSettings_DrawText(edit + 0x40, row);
             return;
         case 1:
-            switch (((Bits *) (o + 0xE6))->lo) {
+            switch (((Bits *) (edit + 0xE6))->lo) {
                 case 0:
                     return;
                 case 1:
-                    n = 0xA;
+                    maxLength = 0xA;
                     break;
                 case 2:
-                    n = 0x1A;
+                    maxLength = 0x1A;
                     break;
                 case 3:
-                    n = 0x20;
+                    maxLength = 0x20;
                     break;
             }
-            if (((Bits *) (o + 0xE6))->mid == 1) {
-                n = n / 2;
+            if (((Bits *) (edit + 0xE6))->mid == 1) {
+                maxLength = maxLength / 2;
             }
             MI_CpuFill8(buf, 0, 0x21);
-            memset(buf, 0x2A, n);
-            WifiSetupSettings_DrawText(buf, arg1);
+            memset(buf, 0x2A, maxLength);
+            WifiSetupSettings_DrawText(buf, row);
             return;
         case 3:
-            if (o[0xF5] != 0) {
+            if (edit[0xF5] != 0) {
                 return;
             }
-            WifiSetupSettings_DrawAddress(o + 0xC0, arg1);
+            WifiSetupSettings_DrawAddress(edit + 0xC0, row);
             return;
         case 4:
-            if (o[0xF5] != 0) {
+            if (edit[0xF5] != 0) {
                 return;
             }
-            WifiSetupSettings_DrawAddress(o + 0xF0, arg1);
+            WifiSetupSettings_DrawAddress(edit + 0xF0, row);
             return;
         case 5:
-            if (o[0xF5] != 0) {
+            if (edit[0xF5] != 0) {
                 return;
             }
-            WifiSetupSettings_DrawAddress(o + 0xC4, arg1);
+            WifiSetupSettings_DrawAddress(edit + 0xC4, row);
             return;
         case 7:
-            if (o[0xF6] != 0) {
+            if (edit[0xF6] != 0) {
                 return;
             }
-            WifiSetupSettings_DrawAddress(o + 0xC8, arg1);
+            WifiSetupSettings_DrawAddress(edit + 0xC8, row);
             return;
         case 8:
-            if (o[0xF6] != 0) {
+            if (edit[0xF6] != 0) {
                 return;
             }
-            WifiSetupSettings_DrawAddress(o + 0xCC, arg1);
+            WifiSetupSettings_DrawAddress(edit + 0xCC, row);
             return;
     }
 }

@@ -1,7 +1,6 @@
 #include "m2c.h"
-
-extern void *data_ov123_020dcdb4;
+#include "ov123_state.h"
 
 s32 DWCi_GetPersCallbackLevel(void) {
-    return M2C_FIELD(data_ov123_020dcdb4, s32 *, 0x20);
+    return stpFriendCnt->persCallbackLevel;
 }

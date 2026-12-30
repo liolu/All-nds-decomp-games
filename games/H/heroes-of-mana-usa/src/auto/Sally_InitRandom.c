@@ -1,9 +1,10 @@
 #include "m2c.h"
+#include "ov112_state.h"
 
-extern M2C_UNK data_ov112_020eed90;
+extern SallyRandom sSallyRandom;
 
 void Sally_InitRandom(void) {
-    M2C_FIELD(&data_ov112_020eed90, s32 *, 8)    = 0;
-    M2C_FIELD(&data_ov112_020eed90, s32 *, 0xC)  = 0x5D588B65;
-    M2C_FIELD(&data_ov112_020eed90, s32 *, 0x10) = 0x269EC3;
+    sSallyRandom.seed       = 0;
+    sSallyRandom.multiplier = 0x5D588B65;
+    sSallyRandom.increment  = 0x269EC3;
 }

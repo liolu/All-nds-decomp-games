@@ -1,4 +1,5 @@
 /* compiler: 2.0/sp1p5 -flag no-opt_propagation */
+#include "game_state.h"
 #include "m2c.h"
 
 typedef struct {
@@ -33,16 +34,12 @@ typedef struct {
     u8 c9b;
 } Dst;
 
-extern u8 *data_0203673c;
-
 s32 WifiSetupUser_LoadFromSave(Dst *self) {
     Src *src;
-    u8 *q;
     u8 t1;
     u8 t2;
 
-    q         = *(u8 **) (data_0203673c + 0x2c);
-    src       = (Src *) (q + 0x9c + 0x1000);
+    src       = (Src *) ((u8 *) gGameData->save + 0x109c);
     self->b   = src->b;
     self->f44 = src->f40;
     self->f48 = src->f44;

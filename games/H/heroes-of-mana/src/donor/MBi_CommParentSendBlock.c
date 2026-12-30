@@ -802,15 +802,10 @@ typedef struct {
     u16 seqno;
 } MBCommParentBlockHeader;
 typedef struct {
-    u32 data_buf[15][((29) + 1) / sizeof(u32) + 1];
+    u32 data_buf[15][(29 + 1) / sizeof(u32) + 1];
     u32 data_bmp[15];
 } MbRequestPieceBuf;
 extern u8 *MBi_MakeParentSendBuffer(const MBCommParentBlockHeader *hdr, u8 *sendbuf);
-typedef enum MbSegmentType {
-    MB_SEG_ARM9STATIC = 0,
-    MB_SEG_ARM7STATIC,
-    MB_SEG_ROMHEADER
-} MbSegmentType;
 typedef struct MbDownloadFileInfoHeader {
     u32 arm9EntryAddr;
     u32 arm7EntryAddr;
@@ -825,13 +820,13 @@ typedef struct MbSegmentInfo {
 } MbSegmentInfo;
 typedef struct {
     MbDownloadFileInfoHeader header;
-    MbSegmentInfo seg[(3)];
-    u32 auth_code[(136) / sizeof(u32)];
+    MbSegmentInfo seg[3];
+    u32 auth_code[136 / sizeof(u32)];
     u32 reserved[32 / sizeof(u32)];
 } MBDownloadFileInfo;
 typedef struct {
-    u32 seg_src_offset[(3)];
-    u16 seg_head_blockno[(3)];
+    u32 seg_src_offset[3];
+    u16 seg_head_blockno[3];
     u16 block_num;
 } MB_BlockInfoTable;
 typedef struct {
@@ -841,7 +836,6 @@ typedef struct {
     u8 segment_no;
     u8 pad[3];
 } MB_BlockInfo;
-extern const MbSegmentType MBi_defaultLoadSegList[(3)];
 extern BOOL MBi_get_blockinfo(MB_BlockInfo *bi, MB_BlockInfoTable *table, u32 block, MbDownloadFileInfoHeader *mdfi);
 typedef struct {
     u32 src;
@@ -874,8 +868,8 @@ typedef struct MBiTaskInfo_tag {
 extern BOOL MBi_IsTaskBusy(volatile const MBiTaskInfo *pt);
 extern void MBi_SetTask(MBiTaskInfo *pt, MB_TASK_FUNC task, MB_TASK_FUNC callback, u32 priority);
 typedef struct MB_CommCommonWork {
-    u32 sendbuf[(0x400) / sizeof(u32)] __attribute__((aligned(32)));
-    u32 recvbuf[(0x80) * 15 * 2 / sizeof(u32)] __attribute__((aligned(32)));
+    u32 sendbuf[0x400 / sizeof(u32)] __attribute__((aligned(32)));
+    u32 recvbuf[0x80 * 15 * 2 / sizeof(u32)] __attribute__((aligned(32)));
     MBUserInfo user;
     u16 isMbInitialized;
     int block_size_max;
@@ -913,7 +907,7 @@ typedef struct MB_CommPWork {
         u8 update;
         MBiCacheList *cache_list;
         u32 *card_mapping;
-    } fileinfo[(16)];
+    } fileinfo[16];
     BOOL useWvrFlag;
     u8 padding2[20];
     u8 task_work[2 * 1024];
@@ -933,8 +927,8 @@ int MBi_CommParentSendBlock(void) {
         return (WM_ERRCODE_MAX + 1);
     }
 
-    for (i = 0; i < (16); i++) {
-        ((MB_CommPWork *) mbc)->cur_fileid = (u8) ((((MB_CommPWork *) mbc)->cur_fileid + 1) % (16));
+    for (i = 0; i < 16; i++) {
+        ((MB_CommPWork *) mbc)->cur_fileid = (u8) ((((MB_CommPWork *) mbc)->cur_fileid + 1) % 16);
         if (((MB_CommPWork *) mbc)->fileinfo[((MB_CommPWork *) mbc)->cur_fileid].active &&
             ((MB_CommPWork *) mbc)->fileinfo[((MB_CommPWork *) mbc)->cur_fileid].pollbmp) {
             ((void) 0);
@@ -942,7 +936,7 @@ int MBi_CommParentSendBlock(void) {
         }
     }
 
-    if (i == (16)) {
+    if (i == 16) {
         return (WM_ERRCODE_MAX + 1);
     }
 
@@ -961,12 +955,11 @@ int MBi_CommParentSendBlock(void) {
     databuf = MBi_MakeParentSendBuffer(&hd, (u8 *) ((MB_CommPWork *) mbc)->common.sendbuf);
 
     {
-        u32 card_addr =
-            (u32) (bi.offset -
-                   ((MB_CommPWork *) mbc)
-                       ->fileinfo[((MB_CommPWork *) mbc)->cur_fileid]
-                       .blockinfo_table.seg_src_offset[bi.segment_no] +
-                   ((MB_CommPWork *) mbc)->fileinfo[((MB_CommPWork *) mbc)->cur_fileid].card_mapping[bi.segment_no]);
+        u32 card_addr = bi.offset -
+                        ((MB_CommPWork *) mbc)
+                            ->fileinfo[((MB_CommPWork *) mbc)->cur_fileid]
+                            .blockinfo_table.seg_src_offset[bi.segment_no] +
+                        ((MB_CommPWork *) mbc)->fileinfo[((MB_CommPWork *) mbc)->cur_fileid].card_mapping[bi.segment_no];
 
         MBiCacheList *const pl = ((MB_CommPWork *) mbc)->fileinfo[((MB_CommPWork *) mbc)->cur_fileid].cache_list;
 
@@ -978,7 +971,7 @@ int MBi_CommParentSendBlock(void) {
                     --pl->lifetime;
                 } else {
                     MBiCacheInfo *pi  = pl->list;
-                    MBiCacheInfo *trg = ((void *) 0);
+                    MBiCacheInfo *trg = (void *) 0;
                     int i;
 
                     for (i = 0; i < 4; ++i) {
@@ -996,10 +989,10 @@ int MBi_CommParentSendBlock(void) {
                     pl->lifetime = 2;
 
                     trg->state = 1;
-                    trg->src   = (card_addr & ~31);
+                    trg->src   = card_addr & ~31;
 
-                    p_task->param[0] = (u32) trg;
-                    p_task->param[1] = (u32) pl;
+                    p_task->param[0] = trg;
+                    p_task->param[1] = pl;
 
                     MBi_SetTask(p_task, MBi_ReloadCache, ((void *) 0), 4);
                 }
@@ -1009,7 +1002,7 @@ int MBi_CommParentSendBlock(void) {
         }
     }
 
-    return MBi_BlockHeaderEnd((int) (bi.size + (6)),
+    return MBi_BlockHeaderEnd((int) (bi.size + 6),
                               ((MB_CommPWork *) mbc)->fileinfo[((MB_CommPWork *) mbc)->cur_fileid].pollbmp,
                               ((MB_CommPWork *) mbc)->common.sendbuf);
 }

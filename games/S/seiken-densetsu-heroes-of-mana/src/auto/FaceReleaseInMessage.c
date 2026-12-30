@@ -17,32 +17,32 @@ typedef struct MsgFlags {
     u16 rest : 13;
 } MsgFlags;
 
-extern u8 *data_ov000_0204d470;
-extern u8 *data_ov000_0204d468;
+extern u8 *gMessage;
+extern u8 *gBattle;
 
 void OS_FreeToHeap(s32 arena, s32 heap, void *ptr);
 void deleteComObjBySt(void *mgr, void *obj);
 
 void FaceReleaseInMessage(s32 idx, s32 slot) {
-    if (((MsgFlags *) data_ov000_0204d470)->busy) {
+    if (((MsgFlags *) gMessage)->busy) {
         return;
     }
-    if (!((Face *) (data_ov000_0204d470 + slot * 0xd0 + 0x8c + idx * 0x14))->active) {
+    if (!((Face *) (gMessage + slot * 0xd0 + 0x8c + idx * 0x14))->active) {
         return;
     }
-    ((Face *) (data_ov000_0204d470 + slot * 0xd0 + 0x8c + idx * 0x14))->active = 0;
-    if (((Face *) (data_ov000_0204d470 + slot * 0xd0 + 0x8c + idx * 0x14))->p90 != NULL) {
-        OS_FreeToHeap(0, -1, ((Face *) (data_ov000_0204d470 + slot * 0xd0 + 0x8c + idx * 0x14))->p90);
-        ((Face *) (data_ov000_0204d470 + slot * 0xd0 + 0x8c + idx * 0x14))->p90 = NULL;
+    ((Face *) (gMessage + slot * 0xd0 + 0x8c + idx * 0x14))->active = 0;
+    if (((Face *) (gMessage + slot * 0xd0 + 0x8c + idx * 0x14))->p90 != NULL) {
+        OS_FreeToHeap(0, -1, ((Face *) (gMessage + slot * 0xd0 + 0x8c + idx * 0x14))->p90);
+        ((Face *) (gMessage + slot * 0xd0 + 0x8c + idx * 0x14))->p90 = NULL;
     }
-    ((Face *) (data_ov000_0204d470 + slot * 0xd0 + 0x8c + idx * 0x14))->p90 = NULL;
-    if (((Face *) (data_ov000_0204d470 + slot * 0xd0 + 0x8c + idx * 0x14))->p94 != NULL) {
-        OS_FreeToHeap(0, -1, ((Face *) (data_ov000_0204d470 + slot * 0xd0 + 0x8c + idx * 0x14))->p94);
-        ((Face *) (data_ov000_0204d470 + slot * 0xd0 + 0x8c + idx * 0x14))->p94 = NULL;
+    ((Face *) (gMessage + slot * 0xd0 + 0x8c + idx * 0x14))->p90 = NULL;
+    if (((Face *) (gMessage + slot * 0xd0 + 0x8c + idx * 0x14))->p94 != NULL) {
+        OS_FreeToHeap(0, -1, ((Face *) (gMessage + slot * 0xd0 + 0x8c + idx * 0x14))->p94);
+        ((Face *) (gMessage + slot * 0xd0 + 0x8c + idx * 0x14))->p94 = NULL;
     }
-    ((Face *) (data_ov000_0204d470 + slot * 0xd0 + 0x8c + idx * 0x14))->p94 = NULL;
-    if (data_ov000_0204d468 != NULL) {
-        deleteComObjBySt(data_ov000_0204d468 + 0x78c, ((Face *) (data_ov000_0204d470 + slot * 0xd0 + 0x8c + idx * 0x14))->p98);
+    ((Face *) (gMessage + slot * 0xd0 + 0x8c + idx * 0x14))->p94 = NULL;
+    if (gBattle != NULL) {
+        deleteComObjBySt(gBattle + 0x78c, ((Face *) (gMessage + slot * 0xd0 + 0x8c + idx * 0x14))->p98);
     }
-    ((Face *) (data_ov000_0204d470 + slot * 0xd0 + 0x8c + idx * 0x14))->p98 = NULL;
+    ((Face *) (gMessage + slot * 0xd0 + 0x8c + idx * 0x14))->p98 = NULL;
 }

@@ -2,4 +2,4 @@ Scenario82_SetupBattle kind:function(arm,size=0x16c) addr:0x020d0160
 Scenario82_ReviveEnemyWaves kind:function(arm,size=0xe4) addr:0x020d02cc
 Scenario82_GameOverUnit11Lost kind:function(arm,size=0x80) addr:0x020d03b0
 Scenario82_Main kind:function(arm,size=0x458) addr:0x020d0430
-data_ov087_020d0888 kind:data(any) addr:0x020d0888
+gScenario82MemberPosTable kind:data(any) addr:0x020d0888

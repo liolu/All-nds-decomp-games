@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-s32 WifiSetup_GetLanguage();                          /* extern */
+s32 WifiSetup_GetLanguage();
 
-s32 WifiSetupTextPage_GetLine(s32 arg0, s32 arg1) {
-    return (WifiSetup_GetLanguage() * 0xA00) + (arg0 + 4) + (arg1 << 9);
+s32 WifiSetupTextPage_GetLine(s32 page, s32 lineIndex) {
+    return (WifiSetup_GetLanguage() * 0xA00) + (page + 4) + (lineIndex << 9);
 }

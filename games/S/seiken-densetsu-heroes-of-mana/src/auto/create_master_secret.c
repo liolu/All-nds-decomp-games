@@ -1,17 +1,17 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-M2C_UNK MI_CpuCopy8(M2C_UNK *, M2C_UNK, M2C_UNK);
-M2C_UNK create_ms_sub(M2C_UNK *, M2C_UNK *, M2C_UNK);
+s32 MI_CpuCopy8(s32 *, s32, s32);
+s32 create_ms_sub(s32 *, s32 *, s32);
 extern M2C_UNK data_ov123_020d51a0;
 extern M2C_UNK data_ov123_020d51a4;
 extern M2C_UNK data_ov123_020d51a8;
 
-void create_master_secret(M2C_UNK arg0) {
-    M2C_UNK sp0[12];
+void create_master_secret(s32 ssl) {
+    s32 digest[12];
 
-    create_ms_sub(sp0, &data_ov123_020d51a0, arg0);
-    create_ms_sub(sp0 + 4, &data_ov123_020d51a4, arg0);
-    create_ms_sub(sp0 + 8, &data_ov123_020d51a8, arg0);
-    MI_CpuCopy8(sp0, arg0, 0x30);
+    create_ms_sub(digest, &data_ov123_020d51a0, ssl);
+    create_ms_sub(digest + 4, &data_ov123_020d51a4, ssl);
+    create_ms_sub(digest + 8, &data_ov123_020d51a8, ssl);
+    MI_CpuCopy8(digest, ssl, 0x30);
 }

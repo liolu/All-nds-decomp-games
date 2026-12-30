@@ -5,9 +5,9 @@ typedef signed char s8;
 typedef unsigned short u16;
 typedef long s32;
 typedef s32 M2C_UNK;
-extern M2C_UNK data_0203c414;
+extern M2C_UNK TPi_Work;
 void TP_WaitBusy(s32 arg0) {
     do {
 
-    } while ((*(volatile u16 *) ((s8 *) (&data_0203c414) + (0x36))) & arg0);
+    } while ((*(volatile u16 *) ((s8 *) (&TPi_Work) + (0x36))) & arg0);
 }

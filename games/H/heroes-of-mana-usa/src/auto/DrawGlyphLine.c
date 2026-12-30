@@ -75,7 +75,7 @@ void DrawGlyphLine(const NNSG2dCharCanvas *pCC, const NNSG2dFont *pFont, int x, 
         i.src    = pGlyph->image;
         i.width  = glyphWidth;
         i.height = charHeight;
-        i.cl     = (u32) (cl - 1);
+        i.cl     = cl - 1;
         i.srcBpp = NNS_G2dFontGetBpp(pFont);
         i.dstBpp = pCC->dstBpp;
         i.dsrc   = NNS_G2dFontGetCellWidth(pFont) * i.srcBpp;

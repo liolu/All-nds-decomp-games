@@ -8,22 +8,22 @@ typedef struct {
 } Rng;
 extern void OS_GetMacAddress(u64 *);
 extern u64 OS_GetTick(void);
-extern Rng data_ov123_020e1710;
+extern Rng sDwcRandContext;
 
-u32 DWCi_GetMathRand32(u32 arg0) {
+u32 DWCi_GetMathRand32(u32 max) {
     u64 mac;
     u64 t;
-    if (data_ov123_020e1710.s == 0 && data_ov123_020e1710.m == 0 && data_ov123_020e1710.a == 0) {
+    if (sDwcRandContext.s == 0 && sDwcRandContext.m == 0 && sDwcRandContext.a == 0) {
         OS_GetMacAddress(&mac);
-        t                     = OS_GetTick();
-        mac                   = ((mac >> 24) & 0xFFFFFF) | (t << 24);
-        data_ov123_020e1710.s = mac;
-        data_ov123_020e1710.m = 0x5D588B656C078965ULL;
-        data_ov123_020e1710.a = 0x269EC3;
+        t                 = OS_GetTick();
+        mac               = ((mac >> 24) & 0xFFFFFF) | (t << 24);
+        sDwcRandContext.s = mac;
+        sDwcRandContext.m = 0x5D588B656C078965ULL;
+        sDwcRandContext.a = 0x269EC3;
     }
-    data_ov123_020e1710.s = data_ov123_020e1710.m * data_ov123_020e1710.s + data_ov123_020e1710.a;
-    if (arg0 == 0) {
-        return (u32) (data_ov123_020e1710.s >> 32);
+    sDwcRandContext.s = sDwcRandContext.m * sDwcRandContext.s + sDwcRandContext.a;
+    if (max == 0) {
+        return (u32) (sDwcRandContext.s >> 32);
     }
-    return (u32) (((data_ov123_020e1710.s >> 32) * arg0) >> 32);
+    return (u32) (((sDwcRandContext.s >> 32) * max) >> 32);
 }

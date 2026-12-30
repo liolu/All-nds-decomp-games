@@ -1,12 +1,13 @@
 #include "m2c.h"
+#include "ov119_state.h"
 
-s32 Event_ReadOperandValue(M2C_UNK);                   /* extern */
-extern s32 data_ov119_020f1e28;
-extern s32 data_ov119_020f1e2c;
-extern void *data_ov119_020f2f48;
+s32 Event_ReadOperandValue(s32);
+extern s32 sEventTextOffsetY;
+extern s32 sEventTextOffsetX;
+extern EventRunningObject *sEventRunState;
 
 void Event_Cmd28_SetTextOffset(void) {
-    data_ov119_020f1e2c                          = Event_ReadOperandValue(1);
-    data_ov119_020f1e28                          = Event_ReadOperandValue(3);
-    M2C_FIELD(data_ov119_020f2f48, u16 *, 0x4F8) = (u16) (M2C_FIELD(data_ov119_020f2f48, u16 *, 0x4F8) + 5);
+    sEventTextOffsetX      = Event_ReadOperandValue(1);
+    sEventTextOffsetY      = Event_ReadOperandValue(3);
+    sEventRunState->pc_u16 = (u16) (sEventRunState->pc_u16 + 5);
 }

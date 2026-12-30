@@ -318,7 +318,7 @@ typedef struct MBGameInfo {
 } MBGameInfo, MbGameInfo;
 extern const u16(*ctrdgi_fl_maxtime);
 typedef struct {
-    u32 data_buf[15][((29) + 1) / sizeof(u32) + 1];
+    u32 data_buf[15][(29 + 1) / sizeof(u32) + 1];
     u32 data_bmp[15];
 } MbRequestPieceBuf;
 typedef struct MbDownloadFileInfoHeader {
@@ -335,13 +335,13 @@ typedef struct MbSegmentInfo {
 } MbSegmentInfo;
 typedef struct {
     MbDownloadFileInfoHeader header;
-    MbSegmentInfo seg[(3)];
-    u32 auth_code[(136) / sizeof(u32)];
+    MbSegmentInfo seg[3];
+    u32 auth_code[136 / sizeof(u32)];
     u32 reserved[32 / sizeof(u32)];
 } MBDownloadFileInfo;
 typedef struct {
-    u32 seg_src_offset[(3)];
-    u16 seg_head_blockno[(3)];
+    u32 seg_src_offset[3];
+    u16 seg_head_blockno[3];
     u16 block_num;
 } MB_BlockInfoTable;
 typedef struct {
@@ -371,8 +371,8 @@ typedef struct MBiTaskInfo_tag {
     u32 param[4];
 } MBiTaskInfo;
 typedef struct MB_CommCommonWork {
-    u32 sendbuf[(0x400) / sizeof(u32)] __attribute__((aligned(32)));
-    u32 recvbuf[(0x80) * 15 * 2 / sizeof(u32)] __attribute__((aligned(32)));
+    u32 sendbuf[0x400 / sizeof(u32)] __attribute__((aligned(32)));
+    u32 recvbuf[0x80 * 15 * 2 / sizeof(u32)] __attribute__((aligned(32)));
     MBUserInfo user;
     u16 isMbInitialized;
     int block_size_max;
@@ -410,7 +410,7 @@ typedef struct MB_CommPWork {
         u8 update;
         MBiCacheList *cache_list;
         u32 *card_mapping;
-    } fileinfo[(16)];
+    } fileinfo[16];
     BOOL useWvrFlag;
     u8 padding2[20];
     u8 task_work[2 * 1024];

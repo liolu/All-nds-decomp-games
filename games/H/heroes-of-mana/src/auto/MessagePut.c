@@ -1,23 +1,23 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-M2C_UNK OS_SleepThread(M2C_UNK);               /* extern */
-M2C_UNK PutMessageStart(M2C_UNK, M2C_UNK, s32); /* extern */
-extern void *data_ov000_02051548;
-extern void *data_ov000_02051550;
+s32 OS_SleepThread(s32);
+s32 PutMessageStart(s32, s32, s32);
+extern MessageSystem *gMessage;
 
-void MessagePut(s32 arg0, s32 arg1) {
+void MessagePut(s32 messageNo2, s32 unused) {
 
-    if (((u32) (M2C_FIELD(data_ov000_02051550, s32 *, 0x44) << 0x1C) >> 0x1F) != 0) {
+    if (gMessage->win0Printing != 0) {
         do {
-            M2C_FIELD(data_ov000_02051548, s32 *, 0x760) = M2C_FIELD(data_ov000_02051548, s32 *, 0x760) & ~1;
+            gBattle->scriptAwake = 0;
             OS_SleepThread(0);
-        } while (((u32) (M2C_FIELD(data_ov000_02051550, s32 *, 0x44) << 0x1C) >> 0x1F) != 0);
+        } while (gMessage->win0Printing != 0);
     }
-    if (arg0 != -1) {
-        M2C_FIELD(data_ov000_02051548, s32 *, 0x34) = arg0;
+    if (messageNo2 != -1) {
+        gBattle->messageNo = messageNo2;
     } else {
-        M2C_FIELD(data_ov000_02051548, s32 *, 0x34) = M2C_FIELD(data_ov000_02051548, s32 *, 0x34) + 1;
+        gBattle->messageNo += 1;
     }
-    PutMessageStart(0, 0, M2C_FIELD(data_ov000_02051548, s32 *, 0x34));
+    PutMessageStart(0, 0, gBattle->messageNo);
 }

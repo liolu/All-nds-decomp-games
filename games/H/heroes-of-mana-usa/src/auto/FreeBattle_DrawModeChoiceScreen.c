@@ -1,53 +1,42 @@
+#include "hwregs.h"
 #include "m2c.h"
+#include "ov120_state.h"
 
-typedef struct {
-    u8 pad[0xA10];
-    u32 st : 16;
-    u32 sthi : 16;
-    u32 a14;
-} Gw;
-typedef struct {
-    u32 w0;
-    u16 h4;
-    u16 pad;
-} Ent;
-extern Gw data_ov120_020f46bc;
-extern Ent data_ov120_020f4ecc[];
 extern void FreeBattle_ClearOamBuffer(void);
 extern void FreeBattle_DrawSprite(s32, s32, s32, s32);
 extern s32 FreeBattle_IsButtonHighlighted(s32);
 extern void FreeBattle_PushOamEntry(s32, s32, s32, s32, s32, s32, s32, s32);
 extern void FreeBattle_CopySubOam(s32, s32);
 
-static inline void GetPos(const Ent *oam, u32 *x, u32 *y) {
-    *x = (oam->w0 & 0x01ff0000) >> 16;
-    *y = oam->w0 & 0x000000ff;
+static inline void GetPos(const FreeBattleTextSprite *oam, u32 *x, u32 *y) {
+    *x = (oam->attr01 & 0x01ff0000) >> 16;
+    *y = oam->attr01 & 0x000000ff;
 }
-static inline s32 GetEffect(const Ent *oam) {
+static inline s32 GetEffect(const FreeBattleTextSprite *oam) {
     s32 effect;
-    effect = oam->w0 & 0x00000300;
+    effect = oam->attr01 & 0x00000300;
     if (effect == 0x100 || effect == 0x300) {
         return effect;
     }
-    return effect | (oam->w0 & 0x30000000);
+    return effect | (oam->attr01 & 0x30000000);
 }
-static inline s32 GetShape(const Ent *oam) {
-    return oam->w0 & (0x0000c000 | 0xc0000000);
+static inline s32 GetShape(const FreeBattleTextSprite *oam) {
+    return oam->attr01 & (0x0000c000 | 0xc0000000);
 }
-static inline s32 GetCharName(const Ent *oam) {
-    return oam->h4 & 0x03ff;
+static inline s32 GetCharName(const FreeBattleTextSprite *oam) {
+    return oam->attr2 & 0x03ff;
 }
 
 void FreeBattle_DrawModeChoiceScreen(void) {
     s32 i;
-    Ent *e;
+    FreeBattleTextSprite *e;
     u32 px;
     u32 py;
-    ((u32 *) &data_ov120_020f46bc)[3] = 1;
-    *(u32 *) 0x4001000 &= ~0xE000;
-    *(u32 *) 0x4001010 = 0;
+    ((u32 *) &sFreeBattleWork)[3] = 1;
+    *(u32 *) REG_DB_DISPCNT_ADDR &= ~0xE000;
+    *(u32 *) REG_DB_BG0OFS_ADDR = 0;
     FreeBattle_ClearOamBuffer();
-    for (i = 0, e = data_ov120_020f4ecc; i < 8; i++, e++) {
+    for (i = 0, e = sFreeBattleTextSprites; i < 8; i++, e++) {
         GetPos(e, &px, &py);
         FreeBattle_PushOamEntry(px, py, 0xF, GetCharName(e), GetEffect(e), GetShape(e), 1, 0);
     }

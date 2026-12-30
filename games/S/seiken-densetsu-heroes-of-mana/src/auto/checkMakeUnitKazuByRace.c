@@ -1,21 +1,22 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
-extern u8 data_ov109_020e54c0[];
-extern u8 data_02038538[];
-extern u8 data_ov003_020a78c0[];
-s32 GetNowUnitKazuByUnitType(void *, s32);
+#include "ov109_state.h"
+
+extern u8 gMakeUnitTable[];
+s32 GetNowUnitKazuByUnitType(Nation *, s32);
+
 s32 checkMakeUnitKazuByRace(u32 idx) {
     u32 race;
     u32 ut;
-    u8 *row;
+    Nation *nation;
     s32 r4;
-
-    race = (*(u32 *) (*(u32 **) data_ov109_020e54c0) << 15) >> 28;
-    ut   = data_ov003_020a78c0[idx];
-    row  = *(u8 **) (*(u8 **) data_02038538 + 0x28) + race * 0x2d0;
-    r4   = (s32) ((u32) (*(u16 *) (row + 0x2c0 + ut * 2) << 18) >> 27);
+    race   = gShipScreen->nation;
+    ut     = gMakeUnitTable[idx];
+    nation = &gGameData->nations[race];
+    r4     = nation->unitTypeSettings[ut].maxUnits;
     if (r4 != 0) {
-        r4 = r4 - GetNowUnitKazuByUnitType(row, ut);
+        r4 -= GetNowUnitKazuByUnitType(nation, ut);
         if (r4 < 0) {
             r4 = 0;
         }

@@ -1,26 +1,34 @@
 /* compiler: 1.2/sp3  */
 #include "m2c.h"
 
-s32 NNS_SndArcGetFileAddress(M2C_UNK);              /* extern */
-extern M2C_UNK CancelFileStream;
-extern M2C_UNK CloseFileStream;
-extern M2C_UNK ReadFileStream;
-extern M2C_UNK ReadMemoryStream;
-extern M2C_UNK CancelMemoryStream;
-extern M2C_UNK CloseMemoryStream;
-extern M2C_UNK OpenMemoryStream;
-extern M2C_UNK OpenFileStream;
+typedef struct StrmPlayer {
+    u8 pad_0[0x160];
+    s32 *openFunc;
+    s32 *closeFunc;
+    s32 *readFunc;
+    s32 *cancelFunc;
+} StrmPlayer;
 
-void SetupStreamFunction(void *arg0, M2C_UNK arg1) {
-    if (NNS_SndArcGetFileAddress(arg1) == 0) {
-        M2C_FIELD(arg0, M2C_UNK **, 0x160) = &OpenFileStream;
-        M2C_FIELD(arg0, M2C_UNK **, 0x164) = &CloseFileStream;
-        M2C_FIELD(arg0, M2C_UNK **, 0x168) = &ReadFileStream;
-        M2C_FIELD(arg0, M2C_UNK **, 0x16C) = &CancelFileStream;
+s32 NNS_SndArcGetFileAddress(s32);
+extern s32 CancelFileStream;
+extern s32 CloseFileStream;
+extern s32 ReadFileStream;
+extern s32 ReadMemoryStream;
+extern s32 CancelMemoryStream;
+extern s32 CloseMemoryStream;
+extern s32 OpenMemoryStream;
+extern s32 OpenFileStream;
+
+void SetupStreamFunction(StrmPlayer *player, s32 fileId) {
+    if (NNS_SndArcGetFileAddress(fileId) == 0) {
+        player->openFunc   = &OpenFileStream;
+        player->closeFunc  = &CloseFileStream;
+        player->readFunc   = &ReadFileStream;
+        player->cancelFunc = &CancelFileStream;
         return;
     }
-    M2C_FIELD(arg0, M2C_UNK **, 0x160) = &OpenMemoryStream;
-    M2C_FIELD(arg0, M2C_UNK **, 0x164) = &CloseMemoryStream;
-    M2C_FIELD(arg0, M2C_UNK **, 0x168) = &ReadMemoryStream;
-    M2C_FIELD(arg0, M2C_UNK **, 0x16C) = &CancelMemoryStream;
+    player->openFunc   = &OpenMemoryStream;
+    player->closeFunc  = &CloseMemoryStream;
+    player->readFunc   = &ReadMemoryStream;
+    player->cancelFunc = &CancelMemoryStream;
 }

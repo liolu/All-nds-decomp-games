@@ -15,7 +15,7 @@ struct VB {
     virtual S1 f6();
 };
 
-extern "C" s32 WifiSetupEntryList_Count(u8 *arg0) {
+extern "C" s32 WifiSetupEntryList_Count(u8 *self) {
     struct {
         S1 out;
     } L;
@@ -23,7 +23,7 @@ extern "C" s32 WifiSetupEntryList_Count(u8 *arg0) {
     VB *p;
 
     i = 0;
-    p = (VB *) (arg0 + 0x8);
+    p = (VB *) (self + 0x8);
     do {
         L.out = p->f6();
         if (L.out.v <= 0) {

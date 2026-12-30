@@ -1,4 +1,6 @@
+#include "game_state.h"
 #include "m2c.h"
+#include "ov121_state.h"
 
 typedef struct {
     u16 x;
@@ -6,25 +8,8 @@ typedef struct {
     u16 touch;
     u16 valid;
 } TPData;
-typedef struct {
-    u8 p[0x10];
-    u32 pad : 2;
-    u32 mode : 4;
-    u32 rest : 26;
-} S1;
-typedef struct {
-    u8 p[0xA40];
-    u32 f40;
-    u32 pad44;
-    u32 pad : 24;
-    u32 b24 : 1;
-    u32 pad2 : 3;
-    u32 m : 2;
-    u32 rest : 2;
-} S2;
 
-extern S1 *data_ov000_02051548;
-extern S2 data_ov121_020f6d40;
+extern St_ov121_020f6d60 sWirelessWork;
 
 void Wireless_UpdateFrame(void);
 void TP_RequestSamplingAsync(void);
@@ -45,7 +30,7 @@ s32 Wireless_WaitDialogChoice(s32 arg) {
     for (;;) {
         Wireless_UpdateFrame();
         if (arg == 1) {
-            if (data_ov000_02051548->mode == 2) {
+            if (gBattle->vsPhase == 2) {
                 return -1;
             }
         }
@@ -61,7 +46,7 @@ s32 Wireless_WaitDialogChoice(s32 arg) {
                     } else {
                         r6 = 0;
                     }
-                    r4 = Wireless_HitTestButtons(tp.x, tp.y, 0, 0x31, data_ov121_020f6d40.b24, data_ov121_020f6d40.f40);
+                    r4 = Wireless_HitTestButtons(tp.x, tp.y, 0, 0x31, sWirelessWork.popupOpen, sWirelessWork.mode);
                     switch (r4) {
                         case 8:
                         case 11:
@@ -93,17 +78,17 @@ s32 Wireless_WaitDialogChoice(s32 arg) {
                             return 0;
                         case 0x24:
                             Sound_PlaySe(0x66);
-                            data_ov121_020f6d40.m = 1;
+                            sWirelessWork.confirmChoice = 1;
                             if (Wireless_WaitTouchRelease(r4) == 0) {
-                                data_ov121_020f6d40.m = 0;
+                                sWirelessWork.confirmChoice = 0;
                                 break;
                             }
                             return 1;
                         case 0x25:
                             Sound_PlaySe(0x66);
-                            data_ov121_020f6d40.m = 2;
+                            sWirelessWork.confirmChoice = 2;
                             if (Wireless_WaitTouchRelease(r4) == 0) {
-                                data_ov121_020f6d40.m = 0;
+                                sWirelessWork.confirmChoice = 0;
                                 break;
                             }
                             return 0;

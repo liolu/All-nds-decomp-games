@@ -1,11 +1,12 @@
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-extern M2C_UNK data_ov004_020c98e0;
+extern M2C_UNK gKeyingColorKeyVtable;
 
-void KeyingColorKey_Construct(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &data_ov004_020c98e0;
-    M2C_FIELD(arg0, u8 *, 8)       = 0;
-    M2C_FIELD(arg0, u8 *, 9)       = 0;
-    M2C_FIELD(arg0, u8 *, 0xA)     = 0;
-    M2C_FIELD(arg0, u8 *, 0xB)     = 0xFF;
+void KeyingColorKey_Construct(KeyingColorKey *self) {
+    self->unk_0 = &gKeyingColorKeyVtable;
+    self->unk_8 = 0;
+    self->unk_9 = 0;
+    self->unk_A = 0;
+    self->unk_B = 0xFF;
 }

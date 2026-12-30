@@ -877,7 +877,7 @@ src/auto/EffectImage_DeleteDtor.c:
     complete
     .text       start:0x020c6a30 end:0x020c6a58
 
-src/auto/BattleUnit_SetSide.c:
+src/auto/BattleUnit_SetShadowEnabled.c:
     complete
     .text       start:0x020bce24 end:0x020bce38
 
@@ -1061,15 +1061,15 @@ src/auto/SpriteSeqList_DeleteDtor.c:
     complete
     .text       start:0x020c5fb0 end:0x020c5fc4
 
-src/auto/SpriteSeqList_GetCount.c:
+src/auto/SpriteSeqList_GetFrameCount.c:
     complete
     .text       start:0x020c5fd0 end:0x020c5fe4
 
-src/auto/SpriteSeqList_GetDuration.c:
+src/auto/SpriteSeqList_GetStepCount.c:
     complete
     .text       start:0x020c5fe4 end:0x020c5ff8
 
-src/auto/SpriteAnim_IsLooping.c:
+src/auto/SpriteAnim_IsVisible.c:
     complete
     .text       start:0x020c63d0 end:0x020c63e4
 
@@ -2753,15 +2753,15 @@ src/auto/TextureImage_GetWidth.c:
     complete
     .text       start:0x020b6c18 end:0x020b6c20
 
-src/auto/TextureImage_GetHeight.c:
+src/auto/TextureImage_GetWidthLog2.c:
     complete
     .text       start:0x020b6c20 end:0x020b6c28
 
-src/auto/TextureImage_GetTexWidth.c:
+src/auto/TextureImage_GetHeight.c:
     complete
     .text       start:0x020b6c28 end:0x020b6c30
 
-src/auto/TextureImage_GetTexHeight.c:
+src/auto/TextureImage_GetHeightLog2.c:
     complete
     .text       start:0x020b6c30 end:0x020b6c38
 
@@ -2921,7 +2921,7 @@ src/auto/BattleUnit_GetUnitIndex.c:
     complete
     .text       start:0x020bce1c end:0x020bce24
 
-src/auto/BattleUnit_GetSide.c:
+src/auto/BattleUnit_GetShadowEnabled.c:
     complete
     .text       start:0x020bce38 end:0x020bce40
 
@@ -3693,7 +3693,7 @@ src/auto/KeyingFCurveData_Load.c:
     complete
     .text       start:0x020b8a9c end:0x020b8ba4
 
-src/auto/SpriteAnim_SetLoop.c:
+src/auto/SpriteAnim_SetVisible.c:
     complete
     .text       start:0x020c62a0 end:0x020c62b8
 

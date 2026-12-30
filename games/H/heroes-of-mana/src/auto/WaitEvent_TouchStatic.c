@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK WaitEvent_GetStaticClassSlot();                      /* extern */
+s32 WaitEvent_GetStaticClassSlot();
 
 void WaitEvent_TouchStatic(void) {
     WaitEvent_GetStaticClassSlot();

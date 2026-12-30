@@ -4,17 +4,17 @@
 s32 OS_DisableInterrupts(void);
 void OS_RestoreInterrupts(s32);
 void MI_CpuCopy8(void *, void *, u32);
-extern void *data_ov123_020e46e8;
+extern void *sMbpState;
 
-s32 DWCi_MOV_MBP_GetChildState(s32 arg0) {
+s32 DWCi_MOV_MBP_GetChildState(s32 childAid) {
     u16 buf[7];
     u16 mask;
     s32 r5;
     u16 *p;
 
     r5   = OS_DisableInterrupts();
-    p    = (u16 *) data_ov123_020e46e8;
-    mask = (u16) (1 << arg0);
+    p    = (u16 *) sMbpState;
+    mask = (u16) (1 << childAid);
     if ((p[1] & mask) == 0) {
         OS_RestoreInterrupts(r5);
         return 0;

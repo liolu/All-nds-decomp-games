@@ -1,55 +1,55 @@
 /* compiler: 1.2/sp2p3 -thumb */
 #include "m2c.h"
 
-s32 OS_DisableInterrupts();                                /* extern */
-M2C_UNK OS_RestoreInterrupts(s32);                         /* extern */
-s32 WCM_StartupAsync(s32, M2C_UNK *);            /* extern */
-s32 WCM_Init(s32, s32);                  /* extern */
-extern s32 data_ov123_020e3038;
-extern s32 data_ov123_020e3058;
-extern s32 data_ov123_020e305c;
-extern s32 data_ov123_020e306c;
-extern s32 data_ov123_020e307c;
-extern s32 data_ov123_020e30b0;
-extern M2C_UNK WifiSetupLink_HandleEvent;
+s32 OS_DisableInterrupts();
+s32 OS_RestoreInterrupts(s32);
+s32 WCM_StartupAsync(s32, s32 *);
+s32 WCM_Init(s32, s32);
+extern s32 sLinkWcmConfig;
+extern s32 sLinkConnectWep;
+extern s32 sLinkState;
+extern s32 sLinkWcmWork;
+extern s32 sLinkConnectBss;
+extern s32 sLinkCallback;
+extern s32 WifiSetupLink_HandleEvent;
 
-s32 WifiSetupLink_Init(s32 arg0, s32 arg1, s32 arg2) {
-    s32 temp_r1;
-    s32 temp_r1_2;
-    s32 temp_r2;
-    s32 temp_r4;
+s32 WifiSetupLink_Init(s32 callback, s32 buffer, s32 bufferSize) {
+    s32 wcmWork;
+    s32 recvBuf;
+    s32 wcmConfig;
+    s32 irqState;
 
-    temp_r4                                    = OS_DisableInterrupts();
-    data_ov123_020e3058                        = arg1;
-    temp_r2                                    = (arg1 + 0x63) & ~3;
-    data_ov123_020e3038                        = temp_r2;
-    temp_r1                                    = (temp_r2 + 0x2F) & ~0x1F;
-    data_ov123_020e306c                        = temp_r1;
-    temp_r1_2                                  = (temp_r1 + 0x231F) & ~0x1F;
-    data_ov123_020e307c                        = temp_r1_2;
-    M2C_FIELD(temp_r2, s32 *, 4)               = (s32) ((temp_r1_2 + 0xDF) & ~0x1F);
-    M2C_FIELD(data_ov123_020e3038, s32 *, 8)   = (s32) ((arg1 + arg2) - M2C_FIELD(data_ov123_020e3038, s32 *, 4));
-    M2C_FIELD(data_ov123_020e3038, s32 *, 0xC) = 0;
-    M2C_FIELD(data_ov123_020e3038, s32 *, 0)   = 3;
-    data_ov123_020e30b0                        = arg0;
-    if (data_ov123_020e305c == 0) {
-        if (WCM_Init(data_ov123_020e306c, 0x2300) != 0) {
-            OS_RestoreInterrupts(temp_r4);
+    irqState                              = OS_DisableInterrupts();
+    sLinkConnectWep                       = buffer;
+    wcmConfig                             = (buffer + 0x63) & ~3;
+    sLinkWcmConfig                        = wcmConfig;
+    wcmWork                               = (wcmConfig + 0x2F) & ~0x1F;
+    sLinkWcmWork                          = wcmWork;
+    recvBuf                               = (wcmWork + 0x231F) & ~0x1F;
+    sLinkConnectBss                       = recvBuf;
+    M2C_FIELD(wcmConfig, s32 *, 4)        = (recvBuf + 0xDF) & ~0x1F;
+    M2C_FIELD(sLinkWcmConfig, s32 *, 8)   = ((buffer + bufferSize) - M2C_FIELD(sLinkWcmConfig, s32 *, 4));
+    M2C_FIELD(sLinkWcmConfig, s32 *, 0xC) = 0;
+    M2C_FIELD(sLinkWcmConfig, s32 *, 0)   = 3;
+    sLinkCallback                         = callback;
+    if (sLinkState == 0) {
+        if (WCM_Init(sLinkWcmWork, 0x2300) != 0) {
+            OS_RestoreInterrupts(irqState);
             return 0;
         }
-        data_ov123_020e305c = 1;
+        sLinkState = 1;
         goto block_4;
     }
 block_4:
-    if (data_ov123_020e305c == 1) {
-        if (WCM_StartupAsync(data_ov123_020e3038, &WifiSetupLink_HandleEvent) != 3) {
-            OS_RestoreInterrupts(temp_r4);
+    if (sLinkState == 1) {
+        if (WCM_StartupAsync(sLinkWcmConfig, &WifiSetupLink_HandleEvent) != 3) {
+            OS_RestoreInterrupts(irqState);
             return 0;
         }
-        data_ov123_020e305c = 4;
-        OS_RestoreInterrupts(temp_r4);
+        sLinkState = 4;
+        OS_RestoreInterrupts(irqState);
         return 1;
     }
-    OS_RestoreInterrupts(temp_r4);
+    OS_RestoreInterrupts(irqState);
     return 0;
 }

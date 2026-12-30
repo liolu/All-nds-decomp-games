@@ -1,227 +1,122 @@
 /* compiler: 2.0/sp1p5 */
+#include "game_state.h"
+#include "hwregs.h"
 #include "m2c.h"
+#include "ov117_state.h"
 
-void MIi_CpuClear32();      /* extern */
-M2C_UNK MIi_CpuCopy16();           /* extern */
+void MIi_CpuClear32();
+s32 MIi_CpuCopy16();
 void MIi_CpuCopy32(const void *src, void *dest, u32 size);
 static inline void MI_CpuCopy32(const void *src, void *dest, u32 size) {
     MIi_CpuCopy32(src, dest, size);
 }
-s32 G2_GetBG0ScrPtr();                                /* extern */
-s32 G2S_GetBG0ScrPtr();                                /* extern */
-s32 G2S_GetBG1ScrPtr();                                /* extern */
-s32 G2S_GetBG0CharPtr();                                /* extern */
-M2C_UNK VBlankIntrWaitInGame();             /* extern */
-M2C_UNK Memo_SetBgPriorities(); /* extern */
-M2C_UNK Memo_LoadMissionPicture();              /* extern */
-M2C_UNK Memo_LoadCharacterPortrait();                   /* extern */
-M2C_UNK Memo_LoadMonsterSprite();                   /* extern */
-M2C_UNK Memo_ResetScrollState();             /* extern */
-M2C_UNK Memo_BuildMonsterList();                      /* extern */
-M2C_UNK Memo_BuildTopicList();                      /* extern */
-M2C_UNK Memo_BuildCharacterList();                      /* extern */
-M2C_UNK Memo_BuildMissionList();                      /* extern */
-M2C_UNK Memo_FreeMonsterSprite();                      /* extern */
-M2C_UNK Memo_FreeCharacterPortrait();                      /* extern */
-M2C_UNK Memo_BuildCharacterOam(); /* extern */
-M2C_UNK Memo_ClearSpriteSet16();                      /* extern */
-M2C_UNK Memo_ClearStatOam();               /* extern */
-M2C_UNK Memo_RedrawMissionNames(); /* extern */
-M2C_UNK Memo_RedrawCharacterNames(); /* extern */
-M2C_UNK Memo_RedrawMonsterNames(); /* extern */
-M2C_UNK Memo_RedrawTopicNames(); /* extern */
-M2C_UNK Memo_DrawMissionStatsTable();      /* extern */
-M2C_UNK Memo_DrawRewardNames();               /* extern */
-M2C_UNK Memo_DrawMissionTabTitle();               /* extern */
-M2C_UNK Memo_DrawCharacterTabTitle();               /* extern */
-M2C_UNK Memo_DrawTopicTabTitle();               /* extern */
-M2C_UNK Memo_DrawMonsterTabTitle();               /* extern */
-M2C_UNK Memo_DrawEmptySubScreen();                      /* extern */
-M2C_UNK Memo_DrawMissionListScreen();                      /* extern */
-M2C_UNK Memo_DrawCharacterDetail();                      /* extern */
-M2C_UNK Memo_DrawCharacterListScreen();                      /* extern */
-M2C_UNK Memo_DrawTopicDetail();                      /* extern */
-M2C_UNK Memo_DrawTopicListScreen();                      /* extern */
-M2C_UNK Memo_DrawMonsterDetail();                      /* extern */
-M2C_UNK Memo_DrawMonsterListScreen();                      /* extern */
-M2C_UNK Memo_DrawMainScreen();                      /* extern */
-M2C_UNK Memo_DrawSubScreen();                      /* extern */
-M2C_UNK Memo_ClearStatTextOam();                      /* extern */
-M2C_UNK Memo_ClearListTextOam();                   /* extern */
-M2C_UNK Memo_CloseOtherDetails();                   /* extern */
-M2C_UNK Memo_ClearAllListMarks();                      /* extern */
-M2C_UNK Memo_SortList();                    /* extern */
-M2C_UNK Memo_DrawTextBg0C(); /* extern */
-M2C_UNK Memo_DrawTextObj0C(); /* extern */
-M2C_UNK Memo_DrawNameObj(); /* extern */
-M2C_UNK Memo_DrawNameObjLong(); /* extern */
-M2C_UNK Memo_DrawNameObjType4(); /* extern */
-M2C_UNK Memo_DrawTextObj0E(); /* extern */
-s8 Memo_DrawTextBgPlain02(); /* extern */
-M2C_UNK Memo_DrawTextObj0D(); /* extern */
-s8 Memo_DrawDescriptionBg(); /* extern */
-s8 Memo_DrawTextBgPlain01(); /* extern */
-M2C_UNK Memo_DrawTextBgPlain04(); /* extern */
-typedef struct {
-    u32 w0;
-    u32 w1;
-} P8;
-typedef struct {
-    u8 unk_0[0x4];
-    s32 unk_4;
-    u8 unk_8[0x4];
-    s32 unk_C;
-    s32 unk_10;
-    u8 unk_14[0xA84];
-    s32 unk_A98;
-    s32 unk_A9C;
-    s32 unk_AA0;
-    s32 unk_AA4;
-    s32 unk_AA8;
-    u8 unk_AAC[0x4];
-    s32 unk_AB0;
-} T_data_ov117_020f23e0;
-typedef struct {
-    s8 unk_0;
-    u8 unk_1[0x5];
-    s16 unk_6;
-    s32 unk_8;
-    s16 unk_C;
-    s16 unk_E;
-    s16 unk_10;
-    s16 unk_12;
-    s16 unk_14;
-    u16 unk_16_b0 : 1;
-    u16 unk_16_rest : 15;
-} T_data_ov117_020f0f00;
-typedef struct {
-    s16 unk_0;
-    u16 unk_2_b0 : 1;
-    u16 unk_2_rest : 15;
-    u8 unk_4[0x402];
-    s8 unk_406;
-    s8 unk_407;
-} T_data_ov117_020f1310;
-typedef struct {
-    s16 unk_0;
-    u16 unk_2_b0 : 1;
-    u16 unk_2_rest : 15;
-    s8 unk_4;
-    u8 unk_5[0x5];
-    s16 unk_A;
-    s32 unk_C;
-    s16 unk_10;
-    s16 unk_12;
-    s16 unk_14;
-    s16 unk_16;
-} T_data_ov117_020f0ee8;
-typedef struct {
-    u8 unk_0[0x120];
-    s32 unk_120;
-} T_data_ov117_020f0fc4;
-typedef struct {
-    u8 unk_0[0x4];
-    s16 unk_4;
-} T_data_ov117_020f1710;
-typedef struct {
-    s8 unk_0;
-    u8 unk_1[0x5];
-    s16 unk_6;
-    s32 unk_8;
-    s16 unk_C;
-    s16 unk_E;
-    s16 unk_10;
-    s16 unk_12;
-    u8 unk_14[0x210];
-    s32 unk_224;
-} T_data_ov117_020f10e8;
-typedef struct {
-    u8 unk_0[0x60];
-    s16 unk_60;
-    u16 unk_62;
-} T_data_ov117_020f237c;
-typedef struct {
-    s8 unk_0;
-    u8 unk_1[0x5];
-    s16 unk_6;
-    s32 unk_8;
-    s16 unk_C;
-    s16 unk_E;
-    s16 unk_10;
-    s16 unk_12;
-    s32 unk_14;
-} T_data_ov117_020f0f18;
-typedef struct {
-    u8 unk_0[0x60];
-    s16 unk_60;
-    u16 unk_62;
-} T_data_ov117_020f1d18;
-typedef struct {
-    u8 unk_0[0x90];
-    s32 unk_90;
-} T_data_ov117_020f0f30;
-typedef struct {
-    u8 unk_0[0x20];
-    s16 unk_20;
-    u16 unk_22;
-} T_data_ov117_020f3d94;
-extern void *data_0203673c;
-extern T_data_ov117_020f0ee8 data_ov117_020f0ee8;
-extern M2C_UNK data_ov117_020f0eec;
-extern T_data_ov117_020f0f00 data_ov117_020f0f00;
-extern T_data_ov117_020f0f18 data_ov117_020f0f18;
-extern T_data_ov117_020f0f30 data_ov117_020f0f30;
+s32 G2_GetBG0ScrPtr();
+s32 G2S_GetBG0ScrPtr();
+s32 G2S_GetBG1ScrPtr();
+s32 G2S_GetBG0CharPtr();
+s32 VBlankIntrWaitInGame();
+s32 Memo_SetBgPriorities();
+s32 Memo_LoadMissionPicture();
+s32 Memo_LoadCharacterPortrait();
+s32 Memo_LoadMonsterSprite();
+s32 Memo_ResetScrollState();
+s32 Memo_BuildMonsterList();
+s32 Memo_BuildTopicList();
+s32 Memo_BuildCharacterList();
+s32 Memo_BuildMissionList();
+s32 Memo_FreeMonsterSprite();
+s32 Memo_FreeCharacterPortrait();
+s32 Memo_BuildCharacterOam();
+s32 Memo_ClearSpriteSet16();
+s32 Memo_ClearStatOam();
+s32 Memo_RedrawMissionNames();
+s32 Memo_RedrawCharacterNames();
+s32 Memo_RedrawMonsterNames();
+s32 Memo_RedrawTopicNames();
+s32 Memo_DrawMissionStatsTable();
+s32 Memo_DrawRewardNames();
+s32 Memo_DrawMissionTabTitle();
+s32 Memo_DrawCharacterTabTitle();
+s32 Memo_DrawTopicTabTitle();
+s32 Memo_DrawMonsterTabTitle();
+s32 Memo_DrawEmptySubScreen();
+s32 Memo_DrawMissionListScreen();
+s32 Memo_DrawCharacterDetail();
+s32 Memo_DrawCharacterListScreen();
+s32 Memo_DrawTopicDetail();
+s32 Memo_DrawTopicListScreen();
+s32 Memo_DrawMonsterDetail();
+s32 Memo_DrawMonsterListScreen();
+s32 Memo_DrawMainScreen();
+s32 Memo_DrawSubScreen();
+s32 Memo_ClearStatTextOam();
+s32 Memo_ClearListTextOam();
+s32 Memo_CloseOtherDetails();
+s32 Memo_ClearAllListMarks();
+s32 Memo_SortList();
+s32 Memo_DrawTextBg0C();
+s32 Memo_DrawTextObj0C();
+s32 Memo_DrawNameObj();
+s32 Memo_DrawNameObjLong();
+s32 Memo_DrawNameObjType4();
+s32 Memo_DrawTextObj0E();
+s8 Memo_DrawTextBgPlain02();
+s32 Memo_DrawTextObj0D();
+s8 Memo_DrawDescriptionBg();
+s8 Memo_DrawTextBgPlain01();
+s32 Memo_DrawTextBgPlain04();
+extern MemoDescriptionPage sMemoDescriptionPage;
+extern M2C_UNK sMemoDescriptionScroll;
+extern MemoTopicText sMemoTopicText;
 extern M2C_UNK data_ov117_020f0f70;
-extern T_data_ov117_020f0fc4 data_ov117_020f0fc4;
-extern T_data_ov117_020f10e8 data_ov117_020f10e8;
-extern T_data_ov117_020f1310 data_ov117_020f1310;
-extern T_data_ov117_020f1710 data_ov117_020f1710;
-extern P8 data_ov117_020f1718[];
-extern T_data_ov117_020f1d18 data_ov117_020f1d18;
-extern P8 data_ov117_020f1d7c[];
-extern T_data_ov117_020f237c data_ov117_020f237c;
-extern T_data_ov117_020f23e0 data_ov117_020f23e0;
+extern MemoMissionList sMemoMissionList;
+extern MemoCharacterView sMemoCharacterView;
+extern MemoRankAnim sMemoRankAnim;
+extern MemoTopicRowRaw sMemoTopicList[];
+extern MemoTopicRowRaw sMemoCharacterList[];
+extern MemoCharacterPage sMemoCharacterPage;
+extern MemoWork sMemoWork;
 extern M2C_UNK data_ov117_020f27f4;
-extern M2C_UNK data_ov117_020f2c74;
-extern P8 data_ov117_020f2e94[];
-extern T_data_ov117_020f3d94 data_ov117_020f3d94;
+extern M2C_UNK gMemoStatsOamLayout;
+extern MemoTopicRowRaw sMemoMonsterList[];
+extern MemoMonsterPage sMemoMonsterPage;
 
 void Memo_OpenCurrentPage(void) {
     u8 *vram;
-    s32 temp_r4;
-    s32 temp_r4_10;
-    s32 temp_r4_12;
-    s32 temp_r4_2;
-    s32 temp_r4_3;
-    s32 temp_r4_4;
-    s32 temp_r4_5;
-    s32 temp_r4_6;
-    s32 temp_r4_7;
-    s32 temp_r4_8;
-    s32 temp_r4_9;
-    s32 var_r8;
-    s32 var_r9;
-    u32 temp_r0;
-    u32 temp_r0_2;
-    u32 temp_r0_3;
-    u32 temp_r0_4;
-    u32 var_r0;
-    void *temp_r4_11;
-    void *temp_r4_13;
+    s32 bgScr;
+    s32 bgScr4;
+    s32 copySize6;
+    s32 savedTileCount;
+    s32 copySize;
+    s32 copySize2;
+    s32 copySize3;
+    s32 bgScr2;
+    s32 copySize4;
+    s32 bgScr3;
+    s32 copySize5;
+    s32 tileRow;
+    s32 i;
+    u32 tabMode;
+    u32 listDrawn;
+    u32 listDrawn2;
+    u32 listDrawn3;
+    u32 spriteLoaded;
+    u16 *monsterData;
+    u16 *monsterData2;
 
     Memo_SetBgPriorities(1, 0, 1, 2, 3);
-    temp_r0 = (u32) (data_ov117_020f23e0.unk_AB0 << 8) >> 0x10;
-    switch (temp_r0) {                              /* irregular */
+    tabMode = GET_BITS(sMemoWork.flags, 8, 16);
+    switch (tabMode) {                              /* irregular */
         case 0x7:
             Memo_CloseOtherDetails();
-            data_ov117_020f0f00.unk_16_b0 = 0;
-            data_ov117_020f1310.unk_2_b0  = 0;
-            data_ov117_020f0ee8.unk_2_b0  = 0;
+            sMemoRankPage.loaded        = 0;
+            sMemoMissionPage.loaded     = 0;
+            sMemoDescriptionPage.loaded = 0;
             Memo_ClearAllListMarks();
             VBlankIntrWaitInGame();
-            temp_r0_2 = (u32) (data_ov117_020f0fc4.unk_120 << 0x1F) >> 0x1F;
-            if (temp_r0_2 == 0) {
-                Memo_ClearListTextOam(temp_r0_2);
+            listDrawn = GET_BITS(sMemoMissionList.flags, 0, 1);
+            if (listDrawn == 0) {
+                Memo_ClearListTextOam(listDrawn);
                 Memo_ClearStatTextOam();
                 Memo_BuildMissionList();
                 Memo_RedrawMissionNames(0, 0, 8);
@@ -230,68 +125,68 @@ void Memo_OpenCurrentPage(void) {
                 MIi_CpuClear32(0, G2S_GetBG1ScrPtr(), 0x800);
                 MIi_CpuClear32(0, G2S_GetBG0ScrPtr(), 0x1000);
                 VBlankIntrWaitInGame();
-                temp_r4 = G2_GetBG0ScrPtr();
-                MI_CpuCopy32(G2_GetBG0ScrPtr() + 0x800, temp_r4, 0x800);
-                vram = (u8 *) 0x06400000;
+                bgScr = G2_GetBG0ScrPtr();
+                MI_CpuCopy32(G2_GetBG0ScrPtr() + 0x800, bgScr, 0x800);
+                vram = (u8 *) HW_OBJ_VRAM;
                 MI_CpuCopy32((void *) 0x06812A00, vram + 0xAA00, 0x3000);
-                *(s32 *) 0x04000010 = 0x1F4;
+                *(s32 *) REG_BG0OFS_ADDR = 0x1F4;
                 Memo_DrawMissionListScreen();
                 Memo_DrawEmptySubScreen();
-                vram = (u8 *) 0x06600000;
+                vram = (u8 *) HW_DB_OBJ_VRAM;
                 MI_CpuCopy32(vram + 0x10000, vram, 0xD800);
-                data_ov117_020f0fc4.unk_120 = (s32) ((data_ov117_020f0fc4.unk_120 & ~1) | 1);
+                sMemoMissionList.flags = (sMemoMissionList.flags & ~1) | 1;
             }
-            data_ov117_020f23e0.unk_AB0 = (s32) (data_ov117_020f23e0.unk_AB0 | 0x06000000);
+            sMemoWork.flags |= 0x06000000;
             return;
         case 0x1:
             Memo_DrawMainScreen();
-            Memo_CloseOtherDetails((u32) (data_ov117_020f23e0.unk_AB0 << 8) >> 0x10);
-            data_ov117_020f0fc4.unk_120 = (s32) (data_ov117_020f0fc4.unk_120 & ~1);
+            Memo_CloseOtherDetails(GET_BITS(sMemoWork.flags, 8, 16));
+            sMemoMissionList.flags &= ~1;
             Memo_ClearStatTextOam();
-            data_ov117_020f23e0.unk_AB0 = (s32) (data_ov117_020f23e0.unk_AB0 | 0x04000000);
-            Memo_ResetScrollState(&data_ov117_020f0eec);
-            data_ov117_020f0ee8.unk_14 = 0x38;
-            data_ov117_020f0ee8.unk_A  = 0x60;
-            data_ov117_020f0ee8.unk_16 = 8;
-            data_ov117_020f0ee8.unk_10 = 1;
-            data_ov117_020f0ee8.unk_12 = 0x10;
-            data_ov117_020f0ee8.unk_C  = (s32) ((data_ov117_020f0ee8.unk_C & ~0x3FC00) | 0x400);
-            if (data_ov117_020f0ee8.unk_0 != -1) {
-                data_ov117_020f23e0.unk_4 = 1;
+            sMemoWork.subDirty = 1;
+            Memo_ResetScrollState(&sMemoDescriptionScroll);
+            sMemoDescriptionPage.barY         = 0x38;
+            sMemoDescriptionPage.barHeight    = 0x60;
+            sMemoDescriptionPage.visibleLines = 8;
+            sMemoDescriptionPage.linesPerStep = 1;
+            sMemoDescriptionPage.stepHeight   = 0x10;
+            sMemoDescriptionPage.scrollFlags  = (sMemoDescriptionPage.scrollFlags & ~0x3FC00) | 0x400;
+            if (sMemoDescriptionPage.missionIndex != -1) {
+                sMemoWork.bgTileSub = 1;
                 MIi_CpuClear32(0, 0x06810000, 0x1000);
                 MIi_CpuClear32(0, 0x06808000, 0x20);
-                data_ov117_020f0ee8.unk_4 = Memo_DrawDescriptionBg(2, 5, data_ov117_020f0ee8.unk_0 * 2, 2, 9, 0);
-                data_ov117_020f23e0.unk_C = 0x700;
-                Memo_DrawTextObj0D(0x10, 0x10, (data_ov117_020f0ee8.unk_0 * 2) - 1, 0, 1, &data_ov117_020f27f4);
-                if (data_ov117_020f0ee8.unk_2_b0 == 0) {
-                    data_ov117_020f0ee8.unk_2_b0  = 1;
-                    data_ov117_020f1310.unk_2_b0  = 0;
-                    data_ov117_020f0f00.unk_16_b0 = 0;
+                sMemoDescriptionPage.lineCount = Memo_DrawDescriptionBg(2, 5, sMemoDescriptionPage.missionIndex * 2, 2, 9, 0);
+                sMemoWork.objTileSub           = 0x700;
+                Memo_DrawTextObj0D(0x10, 0x10, (sMemoDescriptionPage.missionIndex * 2) - 1, 0, 1, &data_ov117_020f27f4);
+                if (sMemoDescriptionPage.loaded == 0) {
+                    sMemoDescriptionPage.loaded = 1;
+                    sMemoMissionPage.loaded     = 0;
+                    sMemoRankPage.loaded        = 0;
                 }
-                Memo_LoadMissionPicture(data_ov117_020f0ee8.unk_0);
-                temp_r4_2 = data_ov117_020f23e0.unk_4;
+                Memo_LoadMissionPicture(sMemoDescriptionPage.missionIndex);
+                savedTileCount = sMemoWork.bgTileSub;
                 Memo_DrawSubScreen();
                 VBlankIntrWaitInGame();
-                *(s32 *) 0x04001010       = 0;
-                data_ov117_020f23e0.unk_4 = temp_r4_2;
+                *(s32 *) REG_DB_BG0OFS_ADDR = 0;
+                sMemoWork.bgTileSub         = savedTileCount;
                 MI_CpuCopy32((void *) 0x06810000, G2S_GetBG0ScrPtr(), 0x1000);
-                temp_r4_3 = data_ov117_020f23e0.unk_4 << 5;
-                MI_CpuCopy32((void *) 0x06808000, G2S_GetBG0CharPtr(), temp_r4_3);
+                copySize = sMemoWork.bgTileSub << 5;
+                MI_CpuCopy32((void *) 0x06808000, G2S_GetBG0CharPtr(), copySize);
             }
-            data_ov117_020f23e0.unk_C = 0x6C0;
-            Memo_DrawTextObj0D(0x10, 0x10, (data_ov117_020f0ee8.unk_0 * 2) - 1, 0, 1, &data_ov117_020f27f4);
+            sMemoWork.objTileSub = 0x6C0;
+            Memo_DrawTextObj0D(0x10, 0x10, (sMemoDescriptionPage.missionIndex * 2) - 1, 0, 1, &data_ov117_020f27f4);
             return;
         case 0x2:
             Memo_DrawMainScreen();
-            Memo_CloseOtherDetails((u32) (data_ov117_020f23e0.unk_AB0 << 8) >> 0x10);
-            data_ov117_020f0fc4.unk_120 = (s32) (data_ov117_020f0fc4.unk_120 & ~1);
+            Memo_CloseOtherDetails(GET_BITS(sMemoWork.flags, 8, 16));
+            sMemoMissionList.flags &= ~1;
             Memo_ClearStatTextOam();
             VBlankIntrWaitInGame();
-            data_ov117_020f1710.unk_4   = 0;
-            data_ov117_020f1310.unk_406 = 0;
-            data_ov117_020f1310.unk_407 = 0;
-            if (data_ov117_020f1310.unk_0 != -1) {
-                data_ov117_020f23e0.unk_4 = 1;
+            sMemoRankAnim.animFrame_s16         = 0;
+            sMemoMissionPage.rewardAnimStep_s8  = 0;
+            sMemoMissionPage.rewardAnimDelay_s8 = 0;
+            if (sMemoMissionPage.missionIndex != -1) {
+                sMemoWork.bgTileSub = 1;
                 MIi_CpuClear32(0, 0x06810000, 0x1000);
                 MIi_CpuClear32(0, 0x06808000, 0x20);
                 Memo_DrawTextBg0C(3, 5, 0x12, 4, 9, 0);
@@ -299,277 +194,276 @@ void Memo_OpenCurrentPage(void) {
                 Memo_DrawTextBg0C(0x13, 6, 0x14, 4, 9, 0);
                 Memo_DrawTextBg0C(0x13, 0xC, 0x15, 4, 9, 0);
                 Memo_DrawRewardNames(0xA0);
-                *(u16 *) 0x0400100A = (*(u16 *) 0x0400100A & 0x43) | 0x204;
+                *(u16 *) REG_DB_BG1CNT_ADDR = (*(u16 *) REG_DB_BG1CNT_ADDR & 0x43) | 0x204;
                 VBlankIntrWaitInGame();
-                MIi_CpuCopy16(data_ov117_020f23e0.unk_A98, G2S_GetBG1ScrPtr(), 0x800);
-                data_ov117_020f1310.unk_2_b0 = 1;
-                *(s32 *) 0x04001010          = 0x01FE0000;
+                MIi_CpuCopy16(sMemoWork.screenBuffer1, G2S_GetBG1ScrPtr(), 0x800);
+                sMemoMissionPage.loaded     = 1;
+                *(s32 *) REG_DB_BG0OFS_ADDR = 0x01FE0000;
                 MI_CpuCopy32((void *) 0x06810000, G2S_GetBG0ScrPtr(), 0x1000);
-                temp_r4_4 = data_ov117_020f23e0.unk_4 << 5;
-                MI_CpuCopy32((void *) 0x06808000, G2S_GetBG0CharPtr(), temp_r4_4);
+                copySize2 = sMemoWork.bgTileSub << 5;
+                MI_CpuCopy32((void *) 0x06808000, G2S_GetBG0CharPtr(), copySize2);
                 Memo_DrawSubScreen();
                 Memo_DrawRewardNames(0);
             }
-            data_ov117_020f0ee8.unk_2_b0  = 0;
-            data_ov117_020f0f00.unk_16_b0 = 0;
-            data_ov117_020f23e0.unk_AB0   = (s32) (data_ov117_020f23e0.unk_AB0 | 0x04000000);
+            sMemoDescriptionPage.loaded = 0;
+            sMemoRankPage.loaded        = 0;
+            sMemoWork.subDirty          = 1;
             return;
         case 0x4:
             Memo_DrawMainScreen();
-            Memo_CloseOtherDetails((u32) (data_ov117_020f23e0.unk_AB0 << 8) >> 0x10);
-            data_ov117_020f0fc4.unk_120 = (s32) (data_ov117_020f0fc4.unk_120 & ~1);
+            Memo_CloseOtherDetails(GET_BITS(sMemoWork.flags, 8, 16));
+            sMemoMissionList.flags &= ~1;
             VBlankIntrWaitInGame();
-            Memo_ResetScrollState(&data_ov117_020f0f00);
-            data_ov117_020f0f00.unk_10 = 0x38;
-            data_ov117_020f0f00.unk_6  = 0x60;
-            data_ov117_020f0f00.unk_12 = 6;
-            data_ov117_020f0f00.unk_C  = 2;
-            data_ov117_020f0f00.unk_E  = -0x18;
-            data_ov117_020f0f00.unk_8  = (s32) (data_ov117_020f0f00.unk_8 & ~0x3FC00);
-            data_ov117_020f0f00.unk_0  = 8;
-            if (data_ov117_020f0f00.unk_14 != -1) {
+            Memo_ResetScrollState(&sMemoRankPage);
+            sMemoRankPage.barY         = 0x38;
+            sMemoRankPage.barHeight    = 0x60;
+            sMemoRankPage.visibleLines = 6;
+            sMemoRankPage.linesPerStep = 2;
+            sMemoRankPage.stepHeight   = -0x18;
+            sMemoRankPage.scrollFlags &= ~0x3FC00;
+            sMemoRankPage.lineCount = 8;
+            if (sMemoRankPage.missionIndex != -1) {
                 Memo_ClearStatTextOam();
-                data_ov117_020f23e0.unk_4 = 1;
+                sMemoWork.bgTileSub = 1;
                 MIi_CpuClear32(0, 0x06810000, 0x1000);
                 MIi_CpuClear32(0, 0x06808000, 0x20);
-                var_r9 = 0;
-                var_r8 = 6;
+                i       = 0;
+                tileRow = 6;
                 do {
-                    Memo_DrawTextBg0C(3, var_r8, var_r9 + 0x16, 4, 9, 0);
-                    var_r9 += 1;
-                    var_r8 += 3;
-                } while (var_r9 < 8);
+                    Memo_DrawTextBg0C(3, tileRow, i + 0x16, 4, 9, 0);
+                    i += 1;
+                    tileRow += 3;
+                } while (i < 8);
                 Memo_DrawMissionStatsTable(0, 9);
-                data_ov117_020f23e0.unk_C = 0x760;
-                Memo_DrawTextObj0C(0x10, 0x10, 0x11, 0, 1, &data_ov117_020f2c74);
-                *(u16 *) 0x0400100A = (u16) ((*(u16 *) 0x0400100A & 0x43) | 0x204);
+                sMemoWork.objTileSub = 0x760;
+                Memo_DrawTextObj0C(0x10, 0x10, 0x11, 0, 1, &gMemoStatsOamLayout);
+                *(u16 *) REG_DB_BG1CNT_ADDR = (u16) ((*(u16 *) REG_DB_BG1CNT_ADDR & 0x43) | 0x204);
                 VBlankIntrWaitInGame();
-                if (data_ov117_020f0f00.unk_16_b0 == 0) {
-                    MIi_CpuCopy16(data_ov117_020f23e0.unk_A9C, G2S_GetBG1ScrPtr(), 0x800);
-                    data_ov117_020f0f00.unk_16_b0 = 1;
+                if (sMemoRankPage.loaded == 0) {
+                    MIi_CpuCopy16(sMemoWork.screenBuffer2, G2S_GetBG1ScrPtr(), 0x800);
+                    sMemoRankPage.loaded = 1;
                 }
                 MI_CpuCopy32((void *) 0x06810000, G2S_GetBG0ScrPtr(), 0x1000);
-                temp_r4_5 = data_ov117_020f23e0.unk_4 << 5;
-                MI_CpuCopy32((void *) 0x06808000, G2S_GetBG0CharPtr(), temp_r4_5);
-                MIi_CpuCopy16(data_ov117_020f23e0.unk_10, G2S_GetBG0CharPtr() + 0x7000, 0x800);
+                copySize3 = sMemoWork.bgTileSub << 5;
+                MI_CpuCopy32((void *) 0x06808000, G2S_GetBG0CharPtr(), copySize3);
+                MIi_CpuCopy16(sMemoWork.bgCharBuffer, G2S_GetBG0CharPtr() + 0x7000, 0x800);
                 Memo_SetBgPriorities(1, 0, 2, 2, 3);
                 Memo_DrawSubScreen();
-                data_ov117_020f23e0.unk_C = 0x740;
-                Memo_DrawTextObj0C(0x10, 0x10, 0x11, 0, 1, &data_ov117_020f2c74);
+                sMemoWork.objTileSub = 0x740;
+                Memo_DrawTextObj0C(0x10, 0x10, 0x11, 0, 1, &gMemoStatsOamLayout);
             }
-            data_ov117_020f0ee8.unk_2_b0 = 0;
-            data_ov117_020f1310.unk_2_b0 = 0;
-            data_ov117_020f23e0.unk_AB0  = (s32) (data_ov117_020f23e0.unk_AB0 | 0x04000000);
+            sMemoDescriptionPage.loaded = 0;
+            sMemoMissionPage.loaded     = 0;
+            sMemoWork.subDirty          = 1;
             return;
         case 0x8:
             Memo_CloseOtherDetails();
             Memo_ClearAllListMarks();
             VBlankIntrWaitInGame();
-            data_ov117_020f10e8.unk_224 = (s32) (data_ov117_020f10e8.unk_224 & ~0x20000);
-            if (((u32) (data_ov117_020f237c.unk_62 << 0x17) >> 0x1F) == 0) {
+            sMemoCharacterView.flags &= ~0x20000;
+            if (GET_BITS(sMemoCharacterPage.pageState, 8, 1) == 0) {
                 Memo_ClearListTextOam();
                 Memo_ClearStatTextOam();
                 Memo_BuildCharacterList();
-                Memo_SortList(((u32) (data_ov117_020f237c.unk_62 << 0x18) >> 0x18));
+                Memo_SortList(GET_BITS(sMemoCharacterPage.pageState, 0, 8));
                 Memo_RedrawCharacterNames(0, 0, 8);
                 MIi_CpuClear32(0, G2_GetBG0ScrPtr() + 0x800, 0x800);
                 Memo_DrawCharacterTabTitle(0x20);
                 MIi_CpuClear32(0, G2S_GetBG1ScrPtr(), 0x800);
                 MIi_CpuClear32(0, G2S_GetBG0ScrPtr(), 0x1000);
                 VBlankIntrWaitInGame();
-                temp_r4_6 = G2_GetBG0ScrPtr();
-                MI_CpuCopy32(G2_GetBG0ScrPtr() + 0x800, temp_r4_6, 0x800);
-                vram = (u8 *) 0x06400000;
+                bgScr2 = G2_GetBG0ScrPtr();
+                MI_CpuCopy32(G2_GetBG0ScrPtr() + 0x800, bgScr2, 0x800);
+                vram = (u8 *) HW_OBJ_VRAM;
                 MI_CpuCopy32((void *) 0x06812A00, vram + 0xAA00, 0x3000);
-                *(s32 *) 0x04000010 = 0;
+                *(s32 *) REG_BG0OFS_ADDR = 0;
                 Memo_DrawCharacterListScreen();
                 Memo_DrawCharacterDetail();
-                data_ov117_020f237c.unk_62 = (u16) (data_ov117_020f237c.unk_62 | 0x100);
+                sMemoCharacterPage.pageState = (u16) (sMemoCharacterPage.pageState | 0x100);
             }
             Memo_FreeCharacterPortrait();
-            data_ov117_020f23e0.unk_AB0 = (s32) (data_ov117_020f23e0.unk_AB0 | 0x02000000);
+            sMemoWork.mainDirty = 1;
             return;
         case 0x10:
             Memo_DrawMainScreen();
             VBlankIntrWaitInGame();
-            Memo_CloseOtherDetails((u32) (data_ov117_020f23e0.unk_AB0 << 8) >> 0x10);
+            Memo_CloseOtherDetails(GET_BITS(sMemoWork.flags, 8, 16));
             Memo_ClearStatTextOam();
-            if (data_ov117_020f237c.unk_60 != -1) {
-                data_ov117_020f23e0.unk_4 = 1;
+            if (sMemoCharacterPage.currentIndex != -1) {
+                sMemoWork.bgTileSub = 1;
                 MIi_CpuClear32(0, 0x06810000, 0x1000);
                 MIi_CpuClear32(0, 0x06808000, 0x20);
-                Memo_ResetScrollState(&data_ov117_020f10e8);
-                data_ov117_020f10e8.unk_10 = 0x38;
-                data_ov117_020f10e8.unk_6  = 0x60;
-                data_ov117_020f10e8.unk_12 = 9;
-                data_ov117_020f10e8.unk_C  = 1;
-                data_ov117_020f10e8.unk_E  = 0x10;
-                data_ov117_020f10e8.unk_8  = (s32) ((data_ov117_020f10e8.unk_8 & ~0x3FC00) | 0x400);
-                data_ov117_020f10e8.unk_0  = Memo_DrawTextBgPlain01(
-                    0xD, 6, (u32) (data_ov117_020f1d7c[data_ov117_020f237c.unk_60].w0 << 0x14) >> 0x17, 0, 9, 0);
-                data_ov117_020f23e0.unk_C = 0x550;
-                Memo_DrawNameObjLong(0x10, 0x10, (u32) (data_ov117_020f1d7c[data_ov117_020f237c.unk_60].w0 << 0x14) >> 0x17, 0,
+                Memo_ResetScrollState(&sMemoCharacterView);
+                sMemoCharacterView.barY         = 0x38;
+                sMemoCharacterView.barHeight    = 0x60;
+                sMemoCharacterView.visibleLines = 9;
+                sMemoCharacterView.linesPerStep = 1;
+                sMemoCharacterView.stepHeight   = 0x10;
+                sMemoCharacterView.scrollFlags  = (sMemoCharacterView.scrollFlags & ~0x3FC00) | 0x400;
+                sMemoCharacterView.lineCount    = Memo_DrawTextBgPlain01(
+                    0xD, 6, GET_BITS(sMemoCharacterList[sMemoCharacterPage.currentIndex].unk_0, 3, 9), 0, 9, 0);
+                sMemoWork.objTileSub = 0x550;
+                Memo_DrawNameObjLong(0x10, 0x10, GET_BITS(sMemoCharacterList[sMemoCharacterPage.currentIndex].unk_0, 3, 9), 0,
                                      1, &data_ov117_020f27f4);
-                if (((u32) (data_ov117_020f10e8.unk_224 << 0xE) >> 0x1F) == 0) {
+                if (GET_BITS(sMemoCharacterView.flags, 17, 1) == 0) {
                     VBlankIntrWaitInGame();
-                    *(u16 *) 0x0400100A = (u16) ((*(u16 *) 0x0400100A & 0x43) | 0x204);
-                    MIi_CpuCopy16(data_ov117_020f23e0.unk_AA0, G2S_GetBG1ScrPtr(), 0x800);
-                    data_ov117_020f10e8.unk_224 = (s32) (data_ov117_020f10e8.unk_224 | 0x20000);
+                    *(u16 *) REG_DB_BG1CNT_ADDR = (u16) ((*(u16 *) REG_DB_BG1CNT_ADDR & 0x43) | 0x204);
+                    MIi_CpuCopy16(sMemoWork.screenBuffer3, G2S_GetBG1ScrPtr(), 0x800);
+                    sMemoCharacterView.flags |= 0x20000;
                 }
                 VBlankIntrWaitInGame();
                 MI_CpuCopy32((void *) 0x06810000, G2S_GetBG0ScrPtr(), 0x1000);
-                temp_r4_7 = data_ov117_020f23e0.unk_4 << 5;
-                MI_CpuCopy32((void *) 0x06808000, G2S_GetBG0CharPtr(), temp_r4_7);
-                data_ov117_020f23e0.unk_C = 0x530;
-                Memo_DrawNameObjLong(0x10, 0x10, (u32) (data_ov117_020f1d7c[data_ov117_020f237c.unk_60].w0 << 0x14) >> 0x17, 0,
+                copySize4 = sMemoWork.bgTileSub << 5;
+                MI_CpuCopy32((void *) 0x06808000, G2S_GetBG0CharPtr(), copySize4);
+                sMemoWork.objTileSub = 0x530;
+                Memo_DrawNameObjLong(0x10, 0x10, GET_BITS(sMemoCharacterList[sMemoCharacterPage.currentIndex].unk_0, 3, 9), 0,
                                      1, &data_ov117_020f27f4);
                 Memo_DrawCharacterDetail();
                 VBlankIntrWaitInGame();
-                Memo_LoadCharacterPortrait((u32) (data_ov117_020f1d7c[data_ov117_020f237c.unk_60].w0 << 0x14) >> 0x17);
+                Memo_LoadCharacterPortrait(GET_BITS(sMemoCharacterList[sMemoCharacterPage.currentIndex].unk_0, 3, 9));
                 Memo_BuildCharacterOam(0x30, 0x58, 1, 1);
                 Memo_DrawCharacterDetail();
             }
-            data_ov117_020f23e0.unk_AB0 = (s32) (data_ov117_020f23e0.unk_AB0 | 0x04000000);
+            sMemoWork.subDirty = 1;
             return;
         case 0x20:
             Memo_CloseOtherDetails();
             Memo_ClearAllListMarks();
             VBlankIntrWaitInGame();
-            data_ov117_020f0f18.unk_14 = (s32) (data_ov117_020f0f18.unk_14 & ~1);
-            temp_r0_3                  = (u32) (data_ov117_020f1d18.unk_62 << 0x17) >> 0x1F;
-            if (temp_r0_3 == 0) {
-                Memo_ClearListTextOam(temp_r0_3);
+            sMemoTopicText.flags &= ~1;
+            listDrawn2 = GET_BITS(sMemoTopicPage.pageState, 8, 1);
+            if (listDrawn2 == 0) {
+                Memo_ClearListTextOam(listDrawn2);
                 Memo_ClearStatTextOam();
                 Memo_BuildTopicList();
-                Memo_SortList(((u32) (data_ov117_020f1d18.unk_62 << 0x18) >> 0x18));
+                Memo_SortList(GET_BITS(sMemoTopicPage.pageState, 0, 8));
                 Memo_RedrawTopicNames(0, 0, 8);
                 MIi_CpuClear32(0, G2_GetBG0ScrPtr() + 0x800, 0x800);
                 Memo_DrawTopicTabTitle(0x20);
                 MIi_CpuClear32(0, G2S_GetBG1ScrPtr(), 0x800);
                 MIi_CpuClear32(0, G2S_GetBG0ScrPtr(), 0x1000);
                 VBlankIntrWaitInGame();
-                temp_r4_8 = G2_GetBG0ScrPtr();
-                MI_CpuCopy32(G2_GetBG0ScrPtr() + 0x800, temp_r4_8, 0x800);
-                vram = (u8 *) 0x06400000;
+                bgScr3 = G2_GetBG0ScrPtr();
+                MI_CpuCopy32(G2_GetBG0ScrPtr() + 0x800, bgScr3, 0x800);
+                vram = (u8 *) HW_OBJ_VRAM;
                 MI_CpuCopy32((void *) 0x06812A00, vram + 0xAA00, 0x3C00);
-                *(s32 *) 0x04000010 = 0x1F8;
+                *(s32 *) REG_BG0OFS_ADDR = 0x1F8;
                 Memo_DrawTopicListScreen();
                 Memo_DrawTopicDetail();
-                data_ov117_020f1d18.unk_62 = (u16) (data_ov117_020f1d18.unk_62 | 0x100);
+                sMemoTopicPage.pageState = (u16) (sMemoTopicPage.pageState | 0x100);
             }
-            data_ov117_020f23e0.unk_AB0 = (s32) (data_ov117_020f23e0.unk_AB0 | 0x02000000);
+            sMemoWork.mainDirty = 1;
             return;
         case 0x40:
             Memo_DrawMainScreen();
-            Memo_CloseOtherDetails((u32) (data_ov117_020f23e0.unk_AB0 << 8) >> 0x10);
+            Memo_CloseOtherDetails(GET_BITS(sMemoWork.flags, 8, 16));
             Memo_ClearStatTextOam();
-            if (data_ov117_020f1d18.unk_60 != -1) {
-                data_ov117_020f23e0.unk_4 = 1;
+            if (sMemoTopicPage.currentIndex != -1) {
+                sMemoWork.bgTileSub = 1;
                 MIi_CpuClear32(0, 0x06810000, 0x1000);
                 MIi_CpuClear32(0, 0x06808000, 0x20);
-                Memo_ResetScrollState(&data_ov117_020f0f18);
-                data_ov117_020f0f18.unk_10 = 0x38;
-                data_ov117_020f0f18.unk_6  = 0x60;
-                data_ov117_020f0f18.unk_12 = 9;
-                data_ov117_020f0f18.unk_C  = 1;
-                data_ov117_020f0f18.unk_E  = 0x10;
-                data_ov117_020f0f18.unk_8  = (s32) ((data_ov117_020f0f18.unk_8 & ~0x3FC00) | 0x400);
-                data_ov117_020f0f18.unk_0  = Memo_DrawTextBgPlain02(
-                    1, 6, (u32) (data_ov117_020f1718[data_ov117_020f1d18.unk_60].w0 << 0x14) >> 0x17, 0, 9, 0);
-                data_ov117_020f23e0.unk_C = 0x570;
-                Memo_DrawTextObj0E(0x10, 0x10, (u32) (data_ov117_020f1718[data_ov117_020f1d18.unk_60].w0 << 0x14) >> 0x17, 0,
-                                   1, &data_ov117_020f27f4);
-                if (((u32) (data_ov117_020f0f18.unk_14 << 0x1F) >> 0x1F) == 0) {
+                Memo_ResetScrollState(&sMemoTopicText);
+                sMemoTopicText.barY         = 0x38;
+                sMemoTopicText.barHeight    = 0x60;
+                sMemoTopicText.visibleLines = 9;
+                sMemoTopicText.linesPerStep = 1;
+                sMemoTopicText.stepHeight   = 0x10;
+                sMemoTopicText.scrollFlags  = (sMemoTopicText.scrollFlags & ~0x3FC00) | 0x400;
+                sMemoTopicText.lineCount =
+                    Memo_DrawTextBgPlain02(1, 6, GET_BITS(sMemoTopicList[sMemoTopicPage.currentIndex].unk_0, 3, 9), 0, 9, 0);
+                sMemoWork.objTileSub = 0x570;
+                Memo_DrawTextObj0E(0x10, 0x10, GET_BITS(sMemoTopicList[sMemoTopicPage.currentIndex].unk_0, 3, 9), 0, 1,
+                                   &data_ov117_020f27f4);
+                if (GET_BITS(sMemoTopicText.flags, 0, 1) == 0) {
                     VBlankIntrWaitInGame();
-                    *(u16 *) 0x0400100A = (u16) ((*(u16 *) 0x0400100A & 0x43) | 0x204);
-                    MIi_CpuCopy16(data_ov117_020f23e0.unk_AA4, G2S_GetBG1ScrPtr(), 0x800);
-                    data_ov117_020f0f18.unk_14 = (s32) ((data_ov117_020f0f18.unk_14 & ~1) | 1);
+                    *(u16 *) REG_DB_BG1CNT_ADDR = (u16) ((*(u16 *) REG_DB_BG1CNT_ADDR & 0x43) | 0x204);
+                    MIi_CpuCopy16(sMemoWork.screenBuffer4, G2S_GetBG1ScrPtr(), 0x800);
+                    sMemoTopicText.flags = (sMemoTopicText.flags & ~1) | 1;
                 }
                 VBlankIntrWaitInGame();
                 MI_CpuCopy32((void *) 0x06810000, G2S_GetBG0ScrPtr(), 0x1000);
-                temp_r4_9 = data_ov117_020f23e0.unk_4 << 5;
-                MI_CpuCopy32((void *) 0x06808000, G2S_GetBG0CharPtr(), temp_r4_9);
+                copySize5 = sMemoWork.bgTileSub << 5;
+                MI_CpuCopy32((void *) 0x06808000, G2S_GetBG0CharPtr(), copySize5);
                 Memo_DrawTopicDetail();
-                data_ov117_020f23e0.unk_C = 0x530;
-                Memo_DrawTextObj0E(0x10, 0x10, (u32) (data_ov117_020f1718[data_ov117_020f1d18.unk_60].w0 << 0x14) >> 0x17, 0,
-                                   1, &data_ov117_020f27f4);
+                sMemoWork.objTileSub = 0x530;
+                Memo_DrawTextObj0E(0x10, 0x10, GET_BITS(sMemoTopicList[sMemoTopicPage.currentIndex].unk_0, 3, 9), 0, 1,
+                                   &data_ov117_020f27f4);
             }
-            data_ov117_020f23e0.unk_AB0 = (s32) (data_ov117_020f23e0.unk_AB0 | 0x04000000);
+            sMemoWork.subDirty = 1;
             return;
         case 0x80:
             Memo_CloseOtherDetails();
             Memo_ClearAllListMarks();
             VBlankIntrWaitInGame();
-            data_ov117_020f0f30.unk_90 = (s32) (data_ov117_020f0f30.unk_90 & ~1);
-            temp_r0_4                  = (u32) (data_ov117_020f3d94.unk_22 << 0x17) >> 0x1F;
-            if (temp_r0_4 == 0) {
-                Memo_ClearListTextOam(temp_r0_4);
+            sMemoMonsterView.spriteLoaded = 0;
+            listDrawn3                    = GET_BITS(sMemoMonsterPage.pageState, 8, 1);
+            if (listDrawn3 == 0) {
+                Memo_ClearListTextOam(listDrawn3);
                 Memo_ClearStatTextOam();
                 Memo_BuildMonsterList();
-                Memo_SortList(((u32) (data_ov117_020f3d94.unk_22 << 0x18) >> 0x18));
+                Memo_SortList(GET_BITS(sMemoMonsterPage.pageState, 0, 8));
                 Memo_RedrawMonsterNames(0, 0, 8);
                 MIi_CpuClear32(0, G2_GetBG0ScrPtr() + 0x800, 0x800);
                 Memo_DrawMonsterTabTitle(0x20);
                 MIi_CpuClear32(0, G2S_GetBG1ScrPtr(), 0x800);
                 MIi_CpuClear32(0, G2S_GetBG0ScrPtr(), 0x1000);
                 VBlankIntrWaitInGame();
-                temp_r4_10 = G2_GetBG0ScrPtr();
-                MI_CpuCopy32(G2_GetBG0ScrPtr() + 0x800, temp_r4_10, 0x800);
-                vram = (u8 *) 0x06400000;
+                bgScr4 = G2_GetBG0ScrPtr();
+                MI_CpuCopy32(G2_GetBG0ScrPtr() + 0x800, bgScr4, 0x800);
+                vram = (u8 *) HW_OBJ_VRAM;
                 MI_CpuCopy32((void *) 0x06812A00, vram + 0xAA00, 0x3C00);
-                *(s32 *) 0x04000010 = 0x1F0;
+                *(s32 *) REG_BG0OFS_ADDR = 0x1F0;
                 Memo_DrawMonsterListScreen();
                 Memo_DrawMonsterDetail();
-                vram = (u8 *) 0x06600000;
+                vram = (u8 *) HW_DB_OBJ_VRAM;
                 MI_CpuCopy32(vram + 0x10000, vram, 0xD800);
-                data_ov117_020f3d94.unk_22 = (u16) (data_ov117_020f3d94.unk_22 | 0x100);
+                sMemoMonsterPage.pageState = (u16) (sMemoMonsterPage.pageState | 0x100);
             }
-            data_ov117_020f23e0.unk_AB0 = (s32) (data_ov117_020f23e0.unk_AB0 | 0x02000000);
+            sMemoWork.mainDirty = 1;
             return;
         case 0x100:
             Memo_DrawMainScreen();
-            Memo_CloseOtherDetails((u32) (data_ov117_020f23e0.unk_AB0 << 8) >> 0x10);
+            Memo_CloseOtherDetails(GET_BITS(sMemoWork.flags, 8, 16));
             Memo_ClearStatTextOam();
-            if (data_ov117_020f3d94.unk_20 != -1) {
+            if (sMemoMonsterPage.currentIndex != -1) {
                 Memo_ClearSpriteSet16();
                 Memo_ClearStatOam(0);
                 Memo_ClearStatOam(1);
-                data_ov117_020f23e0.unk_4 = 1;
+                sMemoWork.bgTileSub = 1;
                 MIi_CpuClear32(0, 0x06810000, 0x1000);
                 MIi_CpuClear32(0, 0x06808000, 0x20);
-                Memo_DrawTextBgPlain04(0xD, 0x10, (u32) (data_ov117_020f2e94[data_ov117_020f3d94.unk_20].w0 << 0x14) >> 0x17,
-                                       0, 9, 0);
-                data_ov117_020f23e0.unk_C = 0x500;
-                Memo_DrawNameObj(0x10, 0x10, (u32) (data_ov117_020f2e94[data_ov117_020f3d94.unk_20].w0 << 0x14) >> 0x17, 0, 1,
+                Memo_DrawTextBgPlain04(0xD, 0x10, GET_BITS(sMemoMonsterList[sMemoMonsterPage.currentIndex].unk_0, 3, 9), 0, 9,
+                                       0);
+                sMemoWork.objTileSub = 0x500;
+                Memo_DrawNameObj(0x10, 0x10, GET_BITS(sMemoMonsterList[sMemoMonsterPage.currentIndex].unk_0, 3, 9), 0, 1,
                                  &data_ov117_020f27f4);
-                temp_r4_11 = M2C_FIELD(data_0203673c, s32 *, 4) + 8 +
-                             (((u32) (data_ov117_020f2e94[data_ov117_020f3d94.unk_20].w0 << 0x14) >> 0x17) << 5);
-                Memo_DrawNameObjType4(0x70, 0x42, M2C_FIELD(temp_r4_11, u16 *, 8), 4, 1, &data_ov117_020f0f30);
-                Memo_DrawNameObjType4(0x70, 0x5A, M2C_FIELD(temp_r4_11, u16 *, 0xA), 4, 1, &data_ov117_020f0f70);
-                var_r0 = (u32) (data_ov117_020f0f30.unk_90 << 0x1F) >> 0x1F;
-                if (var_r0 == 0) {
-                    *(u16 *) 0x0400100A = (u16) ((*(u16 *) 0x0400100A & 0x43) | 0x204);
-                    MIi_CpuCopy16(data_ov117_020f23e0.unk_AA8, G2S_GetBG1ScrPtr(), 0x800);
-                    var_r0 = (u32) &data_ov117_020f0f30;
-                    M2C_FIELD((u32) &data_ov117_020f0f30, s32 *, 0x90) =
-                        (s32) ((M2C_FIELD((u32) &data_ov117_020f0f30, s32 *, 0x90) & ~1) | 1);
+                monsterData = (u16 *) (((s32) gGameData->unitParams) + 8 +
+                                       (GET_BITS(sMemoMonsterList[sMemoMonsterPage.currentIndex].unk_0, 3, 9) << 5));
+                Memo_DrawNameObjType4(0x70, 0x42, monsterData[4], 4, 1, &sMemoMonsterView);
+                Memo_DrawNameObjType4(0x70, 0x5A, monsterData[5], 4, 1, &data_ov117_020f0f70);
+                spriteLoaded = GET_BITS(sMemoMonsterView.flags, 0, 1);
+                if (spriteLoaded == 0) {
+                    *(u16 *) REG_DB_BG1CNT_ADDR = (u16) ((*(u16 *) REG_DB_BG1CNT_ADDR & 0x43) | 0x204);
+                    MIi_CpuCopy16(sMemoWork.screenBuffer5, G2S_GetBG1ScrPtr(), 0x800);
+                    spriteLoaded           = &sMemoMonsterView;
+                    sMemoMonsterView.flags = (sMemoMonsterView.flags & ~1) | 1;
                 }
-                VBlankIntrWaitInGame(var_r0);
+                VBlankIntrWaitInGame(spriteLoaded);
                 MI_CpuCopy32((void *) 0x06810000, G2S_GetBG0ScrPtr(), 0x1000);
-                temp_r4_12 = data_ov117_020f23e0.unk_4 << 5;
-                MI_CpuCopy32((void *) 0x06808000, G2S_GetBG0CharPtr(), temp_r4_12);
+                copySize6 = sMemoWork.bgTileSub << 5;
+                MI_CpuCopy32((void *) 0x06808000, G2S_GetBG0CharPtr(), copySize6);
                 Memo_FreeMonsterSprite();
                 Memo_DrawMonsterDetail();
-                Memo_LoadMonsterSprite((u32) (data_ov117_020f2e94[data_ov117_020f3d94.unk_20].w0 << 0x14) >> 0x17);
-                data_ov117_020f23e0.unk_C = 0x480;
-                Memo_DrawNameObj(0x10, 0x10, (u32) (data_ov117_020f2e94[data_ov117_020f3d94.unk_20].w0 << 0x14) >> 0x17, 0, 1,
+                Memo_LoadMonsterSprite(GET_BITS(sMemoMonsterList[sMemoMonsterPage.currentIndex].unk_0, 3, 9));
+                sMemoWork.objTileSub = 0x480;
+                Memo_DrawNameObj(0x10, 0x10, GET_BITS(sMemoMonsterList[sMemoMonsterPage.currentIndex].unk_0, 3, 9), 0, 1,
                                  &data_ov117_020f27f4);
-                temp_r4_13 = M2C_FIELD(data_0203673c, s32 *, 4) + 8 +
-                             (((u32) (data_ov117_020f2e94[data_ov117_020f3d94.unk_20].w0 << 0x14) >> 0x17) << 5);
-                Memo_DrawNameObjType4(0x70, 0x42, M2C_FIELD(temp_r4_13, u16 *, 8), 4, 1, &data_ov117_020f0f30);
-                Memo_DrawNameObjType4(0x70, 0x5A, M2C_FIELD(temp_r4_13, u16 *, 0xA), 4, 1, &data_ov117_020f0f70);
+                monsterData2 = (u16 *) (((s32) gGameData->unitParams) + 8 +
+                                        (GET_BITS(sMemoMonsterList[sMemoMonsterPage.currentIndex].unk_0, 3, 9) << 5));
+                Memo_DrawNameObjType4(0x70, 0x42, monsterData2[4], 4, 1, &sMemoMonsterView);
+                Memo_DrawNameObjType4(0x70, 0x5A, monsterData2[5], 4, 1, &data_ov117_020f0f70);
             }
-            data_ov117_020f23e0.unk_AB0 = (s32) (data_ov117_020f23e0.unk_AB0 | 0x04000000);
+            sMemoWork.subDirty = 1;
             /* fallthrough */
             return;
     }

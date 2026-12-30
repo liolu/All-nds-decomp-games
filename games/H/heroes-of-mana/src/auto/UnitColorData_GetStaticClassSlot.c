@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-extern M2C_UNK data_ov004_020cfa84;
+extern M2C_UNK gUnitColorDataClass;
 
-M2C_UNK *UnitColorData_GetStaticClassSlot(void) {
-    return &data_ov004_020cfa84;
+s32 *UnitColorData_GetStaticClassSlot(void) {
+    return &gUnitColorDataClass;
 }

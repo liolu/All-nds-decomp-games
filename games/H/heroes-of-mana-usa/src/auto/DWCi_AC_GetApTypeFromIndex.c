@@ -1,8 +1,8 @@
 #include "m2c.h"
 
-u32 DWCi_AC_GetApTypeFromIndex(u32 arg0) {
-    if (arg0 > 2) {
-        return (u8) (arg0 - 3);
+u32 DWCi_AC_GetApTypeFromIndex(u32 index) {
+    if (index > 2) {
+        return (u8) (index - 3);
     }
-    return arg0;
+    return index;
 }

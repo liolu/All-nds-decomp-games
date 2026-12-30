@@ -1,44 +1,34 @@
 /* compiler: 2.0/sp1p5 -O2,p */
 #include "m2c.h"
 
-typedef struct {
-    u32 lo : 8;
-    u32 f100 : 1;
-    u32 f200 : 1;
+typedef struct Scrollbar {
+    u8 totalRows;
+    u8 topRow;
+    s16 scrollY;
+    s16 thumbY;
+    u16 trackLength;
+    u32 pressedButton : 8;
+    u32 isScrolling : 1;
+    u32 dragging : 1;
     u32 mode : 8;
-    u32 hi : 14;
-} SFlags;
-
-typedef struct {
-    u8 cnt;
-    u8 pos;
-    s16 scroll;
-    s16 thumb;
-    u16 range;
-    SFlags fl;
-    s16 c;
-    s16 e;
-    s16 ox;
-    s16 vis;
-} Sb;
-
-typedef struct {
-    u16 x0;
-    u16 ay;
-} Ar;
-
-typedef struct {
-    u16 unk_0;
+    u32 unk_8_18 : 14;
+    s16 scrollStep;
+    s16 rowScrollY;
+    s16 trackY;
+    s16 visibleRows;
+} Scrollbar;
+typedef struct TPData {
+    u16 x;
     u16 y;
     u16 touch;
-    u16 x;
-} Tp;
+    u16 validity;
+} TPData;
 
 void Sound_PlaySe(int);
 s32 FX_Div(s32, s32);
 void Option_RunFrame(void);
 void TP_RequestSamplingAsync(void);
-s32 TP_WaitCalibratedResult(Tp *);
+s32 TP_WaitCalibratedResult(TPData *);
 s32 FX_ModS32(s32, s32);
 void Option_RedrawEventRowNames(s32, s32, s32);
 
@@ -46,132 +36,132 @@ static inline s32 FxMul(s32 a, s32 b) {
     return (s32) (((s64) a * b + 0x800) >> 12);
 }
 
-void Option_DragScrollbar(Ar *a, Sb *s) {
+void Option_DragScrollbar(TPData *touch, Scrollbar *bar) {
     s64 acc;
-    s32 th;
-    s32 rng;
-    s32 e;
-    s32 c;
+    s32 releaseY;
+    s32 thumbHeight;
+    s32 rowScroll;
+    s32 scrollStep;
     s64 step;
-    s32 stepi;
-    s32 tp;
+    s32 stepInt;
+    s32 startY;
     s32 top;
     s32 bot;
     s32 ratio;
-    s32 r10;
-    s32 n;
-    s32 idx;
-    s32 oldpos;
+    s32 stepOfs;
+    s32 hiddenRows;
+    s32 newRow;
+    s32 oldRow;
     s32 k;
     s32 j;
-    s32 q;
-    s32 limit;
-    Tp t;
-    if (s->cnt <= s->vis) {
+    s32 maxScroll;
+    s32 rowScrollFx;
+    TPData tp;
+    if (bar->totalRows <= bar->visibleRows) {
         return;
     }
     Sound_PlaySe(0x66);
-    rng      = s->range;
-    e        = s->e;
-    c        = s->c;
-    ratio    = FX_Div(s->vis << 12, s->cnt << 12);
-    rng      = FxMul(ratio, rng);
-    step     = FX_Div((s->range - rng) << 12, s->cnt - s->vis);
-    s->thumb = (s32) (((s64) step * s->pos + 0x800) >> 12) >> 12;
-    tp       = s->thumb;
-    top      = tp + s->ox;
-    bot      = tp + rng + 0x10 + s->ox;
-    if (top > a->ay || a->ay > bot) {
+    thumbHeight = bar->trackLength;
+    rowScroll   = bar->rowScrollY;
+    scrollStep  = bar->scrollStep;
+    ratio       = FX_Div(bar->visibleRows << 12, bar->totalRows << 12);
+    thumbHeight = FxMul(ratio, thumbHeight);
+    step        = FX_Div((bar->trackLength - thumbHeight) << 12, bar->totalRows - bar->visibleRows);
+    bar->thumbY = (s32) (((s64) step * bar->topRow + 0x800) >> 12) >> 12;
+    startY      = bar->thumbY;
+    top         = startY + bar->trackY;
+    bot         = startY + thumbHeight + 0x10 + bar->trackY;
+    if (top > touch->y || touch->y > bot) {
         return;
     }
-    s->fl.f200 = 1;
-    stepi      = (s32) (((s64) step + 0x800) >> 12);
-    limit      = e << 12;
+    bar->dragging = 1;
+    stepInt       = ((s64) step + 0x800) >> 12;
+    rowScrollFx   = rowScroll << 12;
     for (;;) {
         Option_RunFrame();
         do {
             TP_RequestSamplingAsync();
-        } while (TP_WaitCalibratedResult(&t) != 0);
-        if (t.touch != 1) {
+        } while (TP_WaitCalibratedResult(&tp) != 0);
+        if (tp.touch != 1) {
             break;
         }
-        if (t.x != 0) {
+        if (tp.validity != 0) {
             continue;
         }
-        s->thumb = tp + (t.y - a->ay);
-        if (s->thumb <= 0) {
-            s->thumb = 0;
+        bar->thumbY = startY + (tp.y - touch->y);
+        if (bar->thumbY <= 0) {
+            bar->thumbY = 0;
         }
-        if (s->thumb >= s->range - rng) {
-            s->thumb = s->range - rng;
+        if (bar->thumbY >= bar->trackLength - thumbHeight) {
+            bar->thumbY = bar->trackLength - thumbHeight;
         }
-        s->pos = 0;
-        n      = s->cnt - s->vis;
-        if (n > 0) {
+        bar->topRow = 0;
+        hiddenRows  = bar->totalRows - bar->visibleRows;
+        if (hiddenRows > 0) {
             j = 0;
             do {
                 j++;
-                if ((s->thumb << 12) <= (s32) (((s64) step * j + 0x800) >> 12)) {
+                if ((bar->thumbY << 12) <= (s32) (((s64) step * j + 0x800) >> 12)) {
                     break;
                 }
-                s->pos++;
-            } while (j < s->cnt - s->vis);
+                bar->topRow++;
+            } while (j < bar->totalRows - bar->visibleRows);
         }
-        r10        = FX_ModS32(s->thumb << 12, stepi + 8);
-        s->fl.f100 = 1;
-        ratio      = FX_Div(limit, stepi + 8);
-        switch (s->fl.mode) {
+        stepOfs          = FX_ModS32(bar->thumbY << 12, stepInt + 8);
+        bar->isScrolling = 1;
+        ratio            = FX_Div(rowScrollFx, stepInt + 8);
+        switch (bar->mode) {
             case 2:
-                s->scroll = (FxMul(ratio, r10) + 0x40) >> 12;
-                if (s->scroll <= e || s->thumb >= s->range - rng) {
-                    s->scroll = e;
+                bar->scrollY = (FxMul(ratio, stepOfs) + 0x40) >> 12;
+                if (bar->scrollY <= rowScroll || bar->thumbY >= bar->trackLength - thumbHeight) {
+                    bar->scrollY = rowScroll;
                 }
                 Option_RedrawEventRowNames(1, 0, 0);
                 break;
             case 1:
-                s->scroll = ((FxMul(ratio, r10) + 0x40) >> 12) + (s->pos << 4);
-                q         = (s->cnt - s->vis) << 4;
-                if (s->scroll >= q || s->thumb >= s->range - rng) {
-                    s->scroll = q;
+                bar->scrollY = ((FxMul(ratio, stepOfs) + 0x40) >> 12) + (bar->topRow << 4);
+                maxScroll    = (bar->totalRows - bar->visibleRows) << 4;
+                if (bar->scrollY >= maxScroll || bar->thumbY >= bar->trackLength - thumbHeight) {
+                    bar->scrollY = maxScroll;
                 }
                 break;
         }
     }
-    n      = s->cnt - s->vis;
-    idx    = 0;
-    k      = 0;
-    oldpos = s->pos;
-    if (n > 0) {
-        s32 half = (s32) ((step + 0x800) >> 12);
-        th       = s->thumb;
+    hiddenRows = bar->totalRows - bar->visibleRows;
+    newRow     = 0;
+    k          = 0;
+    oldRow     = bar->topRow;
+    if (hiddenRows > 0) {
+        s32 half = (step + 0x800) >> 12;
+        releaseY = bar->thumbY;
         acc      = 0;
         do {
-            if (th <= ((s32) ((acc + 0x800) >> 12) + half / 2) >> 12) {
+            if (releaseY <= ((s32) ((acc + 0x800) >> 12) + half / 2) >> 12) {
                 break;
             }
-            idx++;
+            newRow++;
             acc += step;
             k++;
-        } while (k < n);
+        } while (k < hiddenRows);
     }
-    switch (s->fl.mode) {
+    switch (bar->mode) {
         case 0:
         case 2:
-            if (oldpos == idx) {
+            if (oldRow == newRow) {
                 do {
                     Option_RunFrame();
-                    s->scroll += c;
-                } while (s->scroll < 0);
+                    bar->scrollY += scrollStep;
+                } while (bar->scrollY < 0);
             } else {
                 do {
                     Option_RunFrame();
-                    s->scroll -= c;
-                } while (s->scroll > e);
+                    bar->scrollY -= scrollStep;
+                } while (bar->scrollY > rowScroll);
             }
-            s->pos     = idx;
-            s->fl.f100 = 0;
-            s->scroll  = 0;
-            switch (s->fl.mode) {
+            bar->topRow      = newRow;
+            bar->isScrolling = 0;
+            bar->scrollY     = 0;
+            switch (bar->mode) {
                 case 0:
                     break;
                 case 2:
@@ -180,23 +170,23 @@ void Option_DragScrollbar(Ar *a, Sb *s) {
             }
             break;
         case 1:
-            e = idx << 4;
-            if (oldpos == idx) {
+            rowScroll = newRow << 4;
+            if (oldRow == newRow) {
                 do {
                     Option_RunFrame();
-                    s->scroll += c;
-                } while (s->scroll < e);
+                    bar->scrollY += scrollStep;
+                } while (bar->scrollY < rowScroll);
             } else {
                 do {
                     Option_RunFrame();
-                    s->scroll -= c;
-                } while (s->scroll > e);
+                    bar->scrollY -= scrollStep;
+                } while (bar->scrollY > rowScroll);
             }
-            s->pos     = idx;
-            s->fl.f100 = 0;
-            s->scroll  = e;
+            bar->topRow      = newRow;
+            bar->isScrolling = 0;
+            bar->scrollY     = rowScroll;
             break;
     }
-    s->fl.f200 = 0;
-    s->fl.f100 = 0;
+    bar->dragging    = 0;
+    bar->isScrolling = 0;
 }

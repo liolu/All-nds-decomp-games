@@ -1,9 +1,10 @@
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-s32 DataStream_ReadObject(M2C_UNK);                   /* extern */
-M2C_UNK SceneEventData_LoadTrigger();                      /* extern */
+s32 DataStream_ReadObject(s32);
+s32 SceneEventData_LoadTrigger();
 
-void CameraMotionEventData_Load(void *arg0, M2C_UNK arg1) {
+void CameraMotionEventData_Load(CameraMotionEventData *self, s32 stream) {
     SceneEventData_LoadTrigger();
-    M2C_FIELD(arg0, s32 *, 0x10) = DataStream_ReadObject(arg1);
+    self->motion = DataStream_ReadObject(stream);
 }

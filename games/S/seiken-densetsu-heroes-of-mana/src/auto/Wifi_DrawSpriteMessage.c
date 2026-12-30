@@ -1,11 +1,11 @@
 #include "m2c.h"
 
-M2C_UNK Wifi_MakeTextKey(M2C_UNK *, M2C_UNK);    /* extern */
-M2C_UNK Wifi_DrawSpriteText(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, M2C_UNK *, s32, s32); /* extern */
+s32 Wifi_MakeTextKey(s32 *, s32);
+s32 Wifi_DrawSpriteText(s32, s32, s32, s32, s32, s32, s32 *, s32, s32);
 
-void Wifi_DrawSpriteMessage(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, s32 arg3, s32 arg4, s32 arg5) {
-    u8 sp14[20];
+void Wifi_DrawSpriteMessage(s32 x, s32 y, s32 textNo, s32 colorMode, s32 flags, s32 spriteList) {
+    u8 textKey[20];
 
-    Wifi_MakeTextKey(sp14, 0xC);
-    Wifi_DrawSpriteText(4, arg0, arg1, arg2, arg3, arg4, sp14, arg5, 0xC);
+    Wifi_MakeTextKey(textKey, 0xC);
+    Wifi_DrawSpriteText(4, x, y, textNo, colorMode, flags, textKey, spriteList, 0xC);
 }

@@ -1,11 +1,11 @@
 #include "m2c.h"
 
-s32 Sally_MapHeroType60To1(s32 arg0) {
-    s32 var_r0;
+s32 Sally_MapHeroType60To1(s32 unitType) {
+    s32 heroType;
 
-    var_r0 = arg0;
-    if (var_r0 == 0x3C) {
-        var_r0 = 1;
+    heroType = unitType;
+    if (heroType == 0x3C) {
+        heroType = 1;
     }
-    return var_r0;
+    return heroType;
 }

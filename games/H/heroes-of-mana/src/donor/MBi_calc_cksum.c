@@ -14,7 +14,7 @@ u16 MBi_calc_cksum(const u16 *buf, int length) {
     }
 
     sum = (sum >> 16) + (sum & 0xffff);
-    sum += (sum >> 16);
+    sum += sum >> 16;
 
     return (u16) (sum ^ 0xffff);
 }

@@ -18,9 +18,9 @@ typedef struct {
     u16 cnt;
     u16 v;
 } H;
-extern G1 *data_ov109_020e54c0;
-extern G2 *data_02038538;
-extern H *data_ov000_0204d470;
+extern G1 *gShipScreen;
+extern G2 *gGameData;
+extern H *gMessage;
 void DeleteNameByNoAnimeObjByID(s32, s32, s32);
 s32 GetNowUnitKazu(void *);
 void *getNameString(s32, s32, s32 *);
@@ -31,14 +31,14 @@ void PutNowCanMakeUnitKazu(void) {
     void *name;
     u32 t;
     DeleteNameByNoAnimeObjByID(1, 0, 2);
-    t                        = data_ov109_020e54c0->v354 + 2;
-    data_ov000_0204d470->cnt = GetNowUnitKazu(data_02038538->ents + data_ov109_020e54c0->idx * 0x2d0);
-    data_ov000_0204d470->v   = 0x19;
-    name                     = getNameString(7, 0x1b, &len);
-    data_ov000_0204d470->f   = 1;
+    t             = gShipScreen->v354 + 2;
+    gMessage->cnt = GetNowUnitKazu(gGameData->ents + gShipScreen->idx * 0x2d0);
+    gMessage->v   = 0x19;
+    name          = getNameString(7, 0x1b, &len);
+    gMessage->f   = 1;
     PutStringByObj(name, (s32) name + len, (u16) t, 0xa0, 0, 1, 0, 0, 0, 1, 2);
     if (name != 0) {
         OS_FreeToHeap(0, -1, name);
     }
-    data_ov000_0204d470->f = 0;
+    gMessage->f = 0;
 }

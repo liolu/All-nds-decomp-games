@@ -3,13 +3,13 @@
 u16 WorldMap_ReadScriptOperand(s32);
 s32 WorldMap_ReadScriptU16(s32);
 void WorldMap_WriteScriptVar(s32, s16);
-extern u8 data_02030644;
-extern void *data_ov111_020f1bd8;
+extern u8 FX_SinCosTable_;
+extern void *sWorldMapScript;
 
 void WorldMap_Op18_Sin(void) {
     s32 r4;
 
     r4 = WorldMap_ReadScriptOperand(3);
-    WorldMap_WriteScriptVar(WorldMap_ReadScriptU16(1), *(s16 *) (&data_02030644 + ((s32) (u16) r4 >> 4) * 4));
-    *(u16 *) ((u8 *) data_ov111_020f1bd8 + 0x50C) += 5;
+    WorldMap_WriteScriptVar(WorldMap_ReadScriptU16(1), *(s16 *) (&FX_SinCosTable_ + ((s32) (u16) r4 >> 4) * 4));
+    *(u16 *) ((u8 *) sWorldMapScript + 0x50C) += 5;
 }

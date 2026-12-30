@@ -1,12 +1,12 @@
 #include "m2c.h"
 
-M2C_UNK WifiSetupOamTemplate_Copy(M2C_UNK, M2C_UNK, s32); /* extern */
-s32 WifiSetupOam_Alloc();                          /* extern */
+s32 WifiSetupOamTemplate_Copy(s32, s32, s32);
+s32 WifiSetupOam_Alloc();
 
-s32 WifiSetupOamTemplate_AllocOam(M2C_UNK arg0, M2C_UNK arg1) {
-    s32 temp_r0;
+s32 WifiSetupOamTemplate_AllocOam(s32 screen, s32 templateId) {
+    s32 oam;
 
-    temp_r0 = WifiSetupOam_Alloc();
-    WifiSetupOamTemplate_Copy(arg0, arg1, temp_r0);
-    return temp_r0;
+    oam = WifiSetupOam_Alloc();
+    WifiSetupOamTemplate_Copy(screen, templateId, oam);
+    return oam;
 }

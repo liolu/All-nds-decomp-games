@@ -3,12 +3,12 @@
 
 s32 SOC_SendTo(void *a, s32 b, s32 c, s32 d, s32 e);
 
-s32 WifiSetup_SendDatagram(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    s32 r;
+s32 WifiSetup_SendDatagram(void *socket, s32 address, s32 unused, s32 data, s32 length) {
+    s32 result;
 
-    r = SOC_SendTo(arg0, arg3, arg4, 0, arg1);
-    if (r < 0) {
-        r = -4;
+    result = SOC_SendTo(socket, data, length, 0, address);
+    if (result < 0) {
+        result = -4;
     }
-    return r;
+    return result;
 }

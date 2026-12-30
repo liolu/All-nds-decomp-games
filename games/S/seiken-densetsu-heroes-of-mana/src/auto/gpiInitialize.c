@@ -23,57 +23,57 @@ typedef struct {
     u8 pad6[0x1C];
 } Obj;
 
-M2C_UNK MSL_SetRandSeed();                            /* extern */
-M2C_UNK SocketStartUp();                      /* extern */
-M2C_UNK current_time();                      /* extern */
-s32 gpiReset(Obj **);                   /* extern */
-M2C_UNK gpiDestroy(Obj **);               /* extern */
-s32 gpiInitProfiles(Obj **);                   /* extern */
-M2C_UNK gsDebugFormat(Obj **, M2C_UNK *);    /* extern */
-M2C_UNK DWCi_GsFree(void *);                /* extern */
-void *DWCi_GsMalloc(M2C_UNK);                 /* extern */
-M2C_UNK memset(void *, M2C_UNK, M2C_UNK);           /* extern */
+s32 MSL_SetRandSeed();
+s32 SocketStartUp();
+s32 current_time();
+s32 gpiReset(Obj **);
+s32 gpiDestroy(Obj **);
+s32 gpiInitProfiles(Obj **);
+s32 gsDebugFormat(Obj **, s32 *);
+s32 DWCi_GsFree(void *);
+void *DWCi_GsMalloc(s32);
+s32 memset(void *, s32, s32);
 extern M2C_UNK data_ov123_020d57d4;
-s32 gpiInitialize(Obj **arg0, s32 arg1, s32 arg2) {
-    Obj *sp0;
-    s32 temp_r0;
+s32 gpiInitialize(Obj **connection, s32 productId, s32 namespaceId) {
+    Obj *iconnection;
+    s32 result;
     s32 i;
-    *arg0 = NULL;
-    sp0   = DWCi_GsMalloc(0x490);
-    if (sp0 == NULL) {
+    *connection = NULL;
+    iconnection = DWCi_GsMalloc(0x490);
+    if (iconnection == NULL) {
         return 1;
     }
-    memset(sp0, 0, 0x490);
-    sp0->f0   = 0;
-    sp0->f418 = 0;
-    sp0->f100 = 1;
-    sp0->f104 = 0;
-    sp0->f108 = 0;
-    sp0->f10C = 0;
-    sp0->f46C = arg1;
-    sp0->f470 = arg2;
-    if (gpiInitProfiles(&sp0) == 0) {
-        DWCi_GsFree(sp0);
-        sp0 = NULL;
+    memset(iconnection, 0, 0x490);
+    iconnection->f0   = 0;
+    iconnection->f418 = 0;
+    iconnection->f100 = 1;
+    iconnection->f104 = 0;
+    iconnection->f108 = 0;
+    iconnection->f10C = 0;
+    iconnection->f46C = productId;
+    iconnection->f470 = namespaceId;
+    if (gpiInitProfiles(&iconnection) == 0) {
+        DWCi_GsFree(iconnection);
+        iconnection = NULL;
         return 1;
     }
-    i         = 0;
-    sp0->f420 = 0;
+    i                 = 0;
+    iconnection->f420 = 0;
     do {
-        sp0->ent[i].a = 0;
-        sp0->ent[i].b = 0;
+        iconnection->ent[i].a = 0;
+        iconnection->ent[i].b = 0;
         i += 1;
     } while (i < 6);
-    sp0->f460 = 0;
-    gsDebugFormat(&sp0, &data_ov123_020d57d4);
-    temp_r0 = gpiReset(&sp0);
-    if (temp_r0 != 0) {
-        gpiDestroy(&sp0);
-        return temp_r0;
+    iconnection->f460 = 0;
+    gsDebugFormat(&iconnection, &data_ov123_020d57d4);
+    result = gpiReset(&iconnection);
+    if (result != 0) {
+        gpiDestroy(&iconnection);
+        return result;
     }
     SocketStartUp();
     current_time();
     MSL_SetRandSeed();
-    *arg0 = sp0;
+    *connection = iconnection;
     return 0;
 }

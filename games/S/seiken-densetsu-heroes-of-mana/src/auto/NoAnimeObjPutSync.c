@@ -61,13 +61,13 @@ typedef struct {
 void CopyVecFx32(Vec *, Vec *);
 s32 objZahyou2ScreenZahyou(Vec *);
 void setPutObjData2(u16, s32);
-extern Work *data_ov000_0204d468;
-extern Work2 *data_ov000_0204d470;
-extern u8 data_ov003_020a57d4[];
-extern u16 data_ov003_020aa93c;
-extern Ent data_ov003_020aa944[];
-extern Cnt1 data_ov003_020ab83c;
-extern Ent data_ov003_020ab84c[];
+extern Work *gBattle;
+extern Work2 *gMessage;
+extern u8 sNoAnimeObjYOffsetTable[];
+extern u16 gPutObjLists;
+extern Ent sNoAnimeOamMain[];
+extern Cnt1 sNoAnimeOamCountSub;
+extern Ent sNoAnimeOamSub[];
 
 void NoAnimeObjPutSync(void) {
     Ent *ent[2];
@@ -76,24 +76,23 @@ void NoAnimeObjPutSync(void) {
     Obj *obj;
     s32 d;
 
-    obj = data_ov000_0204d468->head;
+    obj = gBattle->head;
     if (obj == NULL) {
         return;
     }
-    cnt[0] = data_ov003_020aa93c;
-    ent[0] = &data_ov003_020aa944[data_ov003_020aa93c];
-    cnt[1] = data_ov003_020ab83c.count;
-    ent[1] = &data_ov003_020ab84c[data_ov003_020ab83c.count];
+    cnt[0] = gPutObjLists;
+    ent[0] = &sNoAnimeOamMain[gPutObjLists];
+    cnt[1] = sNoAnimeOamCountSub.count;
+    ent[1] = &sNoAnimeOamSub[sNoAnimeOamCountSub.count];
     while (obj != NULL) {
         if (cnt[obj->screen] == 0x80) {
             obj = obj->next;
             continue;
         }
         if (obj->adj) {
-            obj->x -= data_ov000_0204d470->shift;
+            obj->x -= gMessage->shift;
         }
-        if ((obj->screen == 0 && (data_ov000_0204d468->flags & 0x10)) ||
-            (obj->screen == 1 && (data_ov000_0204d468->flags & 0x20000))) {
+        if ((obj->screen == 0 && (gBattle->flags & 0x10)) || (obj->screen == 1 && (gBattle->flags & 0x20000))) {
             ent[obj->screen]->a0 = -0x7FFF;
             if (obj->type == 2) {
                 CopyVecFx32(&obj->pos, &v);
@@ -106,7 +105,7 @@ void NoAnimeObjPutSync(void) {
                 }
             }
             if (obj->type == 1) {
-                ent[obj->screen]->a8 = (obj->y - data_ov003_020a57d4[obj->tidx]) | (obj->c8 << 14) | (obj->dbl << 13);
+                ent[obj->screen]->a8 = (obj->y - sNoAnimeObjYOffsetTable[obj->tidx]) | (obj->c8 << 14) | (obj->dbl << 13);
             } else {
                 ent[obj->screen]->a8 = obj->y | (obj->c8 << 14) | (obj->dbl << 13);
             }
@@ -120,11 +119,11 @@ void NoAnimeObjPutSync(void) {
         }
         obj = obj->next;
     }
-    d = cnt[0] - data_ov003_020aa93c;
+    d = cnt[0] - gPutObjLists;
     if (d != 0) {
         setPutObjData2(d, 0);
     }
-    d = cnt[1] - data_ov003_020ab83c.count;
+    d = cnt[1] - sNoAnimeOamCountSub.count;
     if (d != 0) {
         setPutObjData2(d, 1);
     }

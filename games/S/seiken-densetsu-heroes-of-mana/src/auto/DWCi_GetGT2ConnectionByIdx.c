@@ -1,5 +1,5 @@
 #include "m2c.h"
-extern u8 data_ov123_020dcc28[];
-void *DWCi_GetGT2ConnectionByIdx(s32 arg0) {
-    return data_ov123_020dcc28 + (arg0 * 4);
+extern u8 sGt2Connections[];
+void *DWCi_GetGT2ConnectionByIdx(s32 index) {
+    return sGt2Connections + (index * 4);
 }

@@ -2,10 +2,10 @@
 #include "m2c.h"
 
 extern void MI_CpuCopy8(void *, void *, s32);
-extern s8 *data_ov123_020dbe54;
-extern s8 *data_ov123_020dbe58;
-extern u8 data_ov123_020d50e4[];
-extern u8 data_ov123_020d50f4[];
+extern s8 *sUsbApXorKey1;
+extern s8 *sUsbApXorKey2;
+extern u8 kUsbApWepPermTable[];
+extern u8 kUsbApWepNibbleTable[];
 
 void DWCi_AC_DecodeUsbApWepKey(u8 *in, u8 *out) {
     u8 tmp[13];
@@ -18,18 +18,18 @@ void DWCi_AC_DecodeUsbApWepKey(u8 *in, u8 *out) {
         out[(u32) (i + 3)] ^= in[(u32) (i + 13)];
     }
     for (i = 0; i < 13; i++) {
-        out[i] ^= data_ov123_020dbe54[i];
+        out[i] ^= sUsbApXorKey1[i];
     }
     MI_CpuCopy8(out, tmp, 13);
     for (i = 0; i < 13; i++) {
-        out[data_ov123_020d50e4[i]] = tmp[i];
+        out[kUsbApWepPermTable[i]] = tmp[i];
     }
     for (i = 0; i < 13; i++) {
-        out[i] ^= data_ov123_020dbe58[i];
+        out[i] ^= sUsbApXorKey2[i];
     }
     for (i = 0; i < 13; i++) {
         s32 x  = out[i];
-        out[i] = (data_ov123_020d50f4[(x >> 4) & 0xF] << 4) | data_ov123_020d50f4[x & 0xF];
+        out[i] = (kUsbApWepNibbleTable[(x >> 4) & 0xF] << 4) | kUsbApWepNibbleTable[x & 0xF];
     }
     for (i = 0; i < 3; i++) {
         out[i] ^= out[(u32) (i + 6)];

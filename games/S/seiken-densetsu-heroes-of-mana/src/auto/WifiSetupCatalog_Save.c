@@ -1,5 +1,5 @@
 #include "m2c.h"
 
-void WifiSetupCatalog_Save(void *arg0, void **arg1) {
-    M2C_FIELD(*arg1, M2C_UNK(**)(void **, M2C_UNK), 0x20)(arg1, 2);
+void WifiSetupCatalog_Save(void *self, void **stream) {
+    M2C_FIELD(*stream, s32(**)(void **, s32), 0x20)(stream, 2);
 }

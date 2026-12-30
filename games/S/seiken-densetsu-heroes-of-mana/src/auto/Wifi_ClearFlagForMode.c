@@ -1,10 +1,9 @@
 #include "m2c.h"
+#include "ov122_state.h"
 
-extern M2C_UNK data_ov122_0205ea24;
-
-void Wifi_ClearFlagForMode(s32 arg0) {
-    if (arg0 & 0x2000) {
+void Wifi_ClearFlagForMode(s32 mode) {
+    if (mode & 0x2000) {
         return;
     }
-    M2C_FIELD(&data_ov122_0205ea24, s32 *, 4) = (s32) (M2C_FIELD(&data_ov122_0205ea24, s32 *, 4) & ~0x10000);
+    sWifiPreview.bits_4 &= ~0x10000;
 }

@@ -1,28 +1,28 @@
 #include "m2c.h"
 
-M2C_UNK FS_InitFile(M2C_UNK *);
+s32 FS_InitFile(s32 *);
 
-s32 FSi_FindPath(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK);
-s32 FSi_SendCommand(void *, M2C_UNK);
+s32 FSi_FindPath(s32 *, s32, s32, s32);
+s32 FSi_SendCommand(void *, s32);
 
-s32 FS_ConvertPathToFileID(M2C_UNK arg0, M2C_UNK arg1) {
-    u8 sp0[72];
+s32 FS_ConvertPathToFileID(s32 path, s32 fileIdOut) {
+    u8 dirEntry[72];
 
-    FS_InitFile(sp0);
-    if (FSi_FindPath(sp0, arg1, arg0, 0) != 0) {
+    FS_InitFile(dirEntry);
+    if (FSi_FindPath(dirEntry, fileIdOut, path, 0) != 0) {
         return 1;
     }
     return 0;
 }
 
-s32 FS_OpenFileDirect(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    M2C_FIELD(arg0, s32 *, 8)    = arg1;
-    M2C_FIELD(arg0, s32 *, 0x38) = arg4;
-    M2C_FIELD(arg0, s32 *, 0x30) = arg2;
-    M2C_FIELD(arg0, s32 *, 0x34) = arg3;
-    if (FSi_SendCommand(arg0, 7) == 0) {
+s32 FS_OpenFileDirect(void *path, s32 fileIdOut, s32 top, s32 bottom, s32 fileIndex) {
+    M2C_FIELD(path, s32 *, 8)    = fileIdOut;
+    M2C_FIELD(path, s32 *, 0x38) = fileIndex;
+    M2C_FIELD(path, s32 *, 0x30) = top;
+    M2C_FIELD(path, s32 *, 0x34) = bottom;
+    if (FSi_SendCommand(path, 7) == 0) {
         return 0;
     }
-    M2C_FIELD(arg0, s32 *, 0xC) = (s32) ((M2C_FIELD(arg0, s32 *, 0xC) | 0x10) & ~0x20);
+    M2C_FIELD(path, s32 *, 0xC) = ((M2C_FIELD(path, s32 *, 0xC) | 0x10) & ~0x20);
     return 1;
 }

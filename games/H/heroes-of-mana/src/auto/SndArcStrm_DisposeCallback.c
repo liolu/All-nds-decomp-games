@@ -1,32 +1,46 @@
 /* compiler: 1.2/sp3  */
 #include "m2c.h"
 
-M2C_UNK NNS_SndStrmFreeChannel();             /* extern */
-M2C_UNK OS_LockMutex();                    /* extern */
-M2C_UNK SndArcStrm_ForceStopStrm();                      /* extern */
-M2C_UNK OS_UnlockMutex();                   /* extern */
-extern s32 data_02037708;
+typedef struct StrmPlayer {
+    u8 pad_0[0x120];
+    s32 allocCount;
+    s8 playing;
+    u8 pad_125[0x7];
+    s32 data;
+    s32 dataSize;
+} StrmPlayer;
+
+typedef struct StrmThreadWork {
+    u8 pad_0[0x4C8];
+    u8 mutex[0x18];
+} StrmThreadWork;
+
+s32 NNS_SndStrmFreeChannel();
+s32 OS_LockMutex();
+s32 SndArcStrm_ForceStopStrm();
+s32 OS_UnlockMutex();
+extern StrmThreadWork *sArcStrmThreadActive;
 extern M2C_UNK data_02037f88;
 
-void SndArcStrm_DisposeCallback(s32 arg0, s32 arg1, void *arg2) {
-    if (arg0 != M2C_FIELD(arg2, s32 *, 0x12C)) {
+void SndArcStrm_DisposeCallback(s32 data, s32 size, StrmPlayer *player) {
+    if (data != player->data) {
         return;
     }
     OS_LockMutex(&data_02037f88);
-    if (data_02037708 != 0) {
-        OS_LockMutex(data_02037708 + 0x4C8);
+    if (sArcStrmThreadActive != NULL) {
+        OS_LockMutex(sArcStrmThreadActive->mutex);
     }
-    SndArcStrm_ForceStopStrm(arg2);
-    M2C_FIELD(arg2, s32 *, 0x12C) = 0;
-    M2C_FIELD(arg2, s32 *, 0x130) = 0;
-    M2C_FIELD(arg2, s8 *, 0x124)  = 0;
-    if ((s32) M2C_FIELD(arg2, s32 *, 0x120) > 0) {
-        NNS_SndStrmFreeChannel(arg2);
-        M2C_FIELD(arg2, s32 *, 0x120) = 0;
+    SndArcStrm_ForceStopStrm(player);
+    player->data     = 0;
+    player->dataSize = 0;
+    player->playing  = 0;
+    if (player->allocCount > 0) {
+        NNS_SndStrmFreeChannel(player);
+        player->allocCount = 0;
     }
     OS_UnlockMutex(&data_02037f88);
-    if (data_02037708 == 0) {
+    if (sArcStrmThreadActive == NULL) {
         return;
     }
-    OS_UnlockMutex(data_02037708 + 0x4C8);
+    OS_UnlockMutex(sArcStrmThreadActive->mutex);
 }

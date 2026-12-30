@@ -9,18 +9,18 @@ void *G2_GetBG2CharPtr(void);
 void *G2S_GetBG2ScrPtr(void);
 void *G2S_GetBG2CharPtr(void);
 
-void Sally_ClearTextArea(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+void Sally_ClearTextArea(s32 tileX, s32 tileY, s32 width, s32 height, s32 fill, s32 screenFlags) {
     u8 *base;
-    u16 *p;
-    s32 val;
+    u16 *cell;
+    s32 tileValue;
     s32 col;
     s32 row;
 
-    if (arg2 == 0) {
+    if (width == 0) {
         return;
     }
-    if (!(arg5 & 2)) {
-        if (!(arg5 & 1)) {
+    if (!(screenFlags & 2)) {
+        if (!(screenFlags & 1)) {
             base = G2_GetBG0ScrPtr();
             G2_GetBG0CharPtr();
         } else {
@@ -28,35 +28,35 @@ void Sally_ClearTextArea(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 a
             G2S_GetBG0CharPtr();
         }
     } else {
-        if (!(arg5 & 1)) {
+        if (!(screenFlags & 1)) {
             base = G2_GetBG2ScrPtr();
             G2_GetBG2CharPtr();
         } else {
             base = G2S_GetBG2ScrPtr();
             G2S_GetBG2CharPtr();
         }
-        if (arg5 & 4) {
+        if (screenFlags & 4) {
             base += 0x800;
         }
     }
-    if (arg5 & 8) {
+    if (screenFlags & 8) {
         base = (u8 *) 0x06810000;
     }
-    p   = (u16 *) base + (arg0 + (arg1 << 5));
-    val = (arg4 & 1) ? 0x1 : 0;
-    row = 0;
-    if (arg3 <= 0) {
+    cell      = (u16 *) base + (tileX + (tileY << 5));
+    tileValue = (fill & 1) ? 0x1 : 0;
+    row       = 0;
+    if (height <= 0) {
         return;
     }
     do {
         col = 0;
-        if (arg2 > 0) {
+        if (width > 0) {
             do {
-                p[col] = (u16) val;
+                cell[col] = (u16) tileValue;
                 col++;
-            } while (col < arg2);
+            } while (col < width);
         }
         row++;
-        p += 0x20;
-    } while (row < arg3);
+        cell += 0x20;
+    } while (row < height);
 }

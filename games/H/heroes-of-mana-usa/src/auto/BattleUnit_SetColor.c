@@ -1,9 +1,14 @@
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-void BattleUnit_SetColor(void *arg0, void *arg1) {
-    M2C_FIELD(arg0, u8 *, 0x10)  = (u8) M2C_FIELD(arg1, u8 *, 0);
-    M2C_FIELD(arg0, u8 *, 0x11)  = (u8) M2C_FIELD(arg1, u8 *, 1);
-    M2C_FIELD(arg0, u8 *, 0x12)  = (u8) M2C_FIELD(arg1, u8 *, 2);
-    M2C_FIELD(arg0, u8 *, 0x13)  = (u8) M2C_FIELD(arg1, u8 *, 3);
-    M2C_FIELD(arg0, u16 *, 0xB8) = (u16) (M2C_FIELD(arg0, u16 *, 0xB8) | 0x40);
+typedef struct {
+    u8 r, g, b, a;
+} Color4;
+
+void BattleUnit_SetColor(BattleUnit *self, Color4 *color) {
+    self->unk_10 = color->r;
+    self->unk_11 = color->g;
+    self->unk_12 = color->b;
+    self->unk_13 = color->a;
+    self->unk_B8 |= 0x40;
 }

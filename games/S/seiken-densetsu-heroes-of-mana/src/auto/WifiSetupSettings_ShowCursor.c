@@ -10,20 +10,20 @@ typedef struct Rec {
 typedef struct Tbl {
     u8 b[14];
 } Tbl;
-extern Tbl data_ov123_020d38b8;
+extern Tbl sSettingsCursorTable;
 extern Rec data_ov123_020d394c[];
-extern u8 data_ov123_020dfb24;
-extern u8 data_ov123_020dfb2c;
+extern u8 sSettingsCursorItem;
+extern u8 sSettingsCursorRow;
 extern void WifiSetupCursor_ShowPair(int, u16, u16, u16);
 void WifiSetupSettings_ShowCursor(void) {
-    Tbl tbl = data_ov123_020d38b8;
-    int t   = tbl.b[data_ov123_020dfb24];
+    Tbl tbl = sSettingsCursorTable;
+    int t   = tbl.b[sSettingsCursorItem];
     Rec r;
     if (t >= 3) {
         WifiSetupCursor_ShowPair(3, data_ov123_020d394c[t].a, data_ov123_020d394c[t].c, data_ov123_020d394c[t].b);
         return;
     }
     r = data_ov123_020d394c[t];
-    r.b += data_ov123_020dfb2c * 0x1d;
+    r.b += sSettingsCursorRow * 0x1d;
     WifiSetupCursor_ShowPair(1, r.a, r.c, r.b);
 }

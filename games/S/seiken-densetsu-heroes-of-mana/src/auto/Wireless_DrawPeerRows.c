@@ -1,18 +1,18 @@
 #include "m2c.h"
 
-M2C_UNK Wireless_DrawPeerRow(s32, M2C_UNK);          /* extern */
+s32 Wireless_DrawPeerRow(s32, s32);
 
-void Wireless_DrawPeerRows(s32 arg0, M2C_UNK arg1) {
-    s32 temp_r4;
-    s32 var_r5;
+void Wireless_DrawPeerRows(s32 extraRows, s32 waitFrame) {
+    s32 rowCount;
+    s32 row;
 
-    temp_r4 = arg0 + 3;
-    var_r5  = 0;
-    if (temp_r4 <= 0) {
+    rowCount = extraRows + 3;
+    row      = 0;
+    if (rowCount <= 0) {
         return;
     }
     do {
-        Wireless_DrawPeerRow(var_r5, arg1);
-        var_r5 += 1;
-    } while (var_r5 < temp_r4);
+        Wireless_DrawPeerRow(row, waitFrame);
+        row += 1;
+    } while (row < rowCount);
 }

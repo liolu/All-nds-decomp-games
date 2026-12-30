@@ -1,40 +1,25 @@
 #include "m2c.h"
+#include "ov116_state.h"
 
-typedef struct {
-    u8 p[0x9A8];
-    u32 lo : 8;
-    u32 mid : 8;
-    u32 x : 3;
-    u32 b19 : 1;
-    u32 rest : 12;
-} G1;
-
-typedef struct {
-    u8 p[0xB2];
-    u16 lo : 8;
-    u16 hi : 8;
-} G2;
-
-extern G1 data_ov116_020e22a8;
-extern G2 data_ov116_020e2ba8;
+extern ResultWork sResultWork;
 
 s32 Result_IsButtonActive(s32 a0) {
     switch (a0) {
         case 0:
-            if (data_ov116_020e22a8.lo == 1) {
+            if (sResultWork.page == 1) {
                 return 1;
             }
             break;
         case 1:
-            if (data_ov116_020e22a8.lo == 2) {
+            if (sResultWork.page == 2) {
                 return 1;
             }
             break;
         case 2:
-            return data_ov116_020e22a8.b19;
+            return sResultWork.okPressed;
         case 3:
         case 4:
-            if (a0 == data_ov116_020e22a8.mid) {
+            if (a0 == sResultWork.pressedButton) {
                 return 1;
             }
             break;
@@ -42,7 +27,7 @@ s32 Result_IsButtonActive(s32 a0) {
         case 7:
         case 8:
         case 9:
-            if (a0 == data_ov116_020e2ba8.lo) {
+            if (a0 == sResultUiState.activeButton) {
                 return 1;
             }
             break;
@@ -52,7 +37,7 @@ s32 Result_IsButtonActive(s32 a0) {
         case 13:
         case 14:
         case 15:
-            if (a0 == data_ov116_020e2ba8.hi) {
+            if (a0 == sResultUiState.pressedButton) {
                 return 1;
             }
             break;

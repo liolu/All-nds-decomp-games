@@ -8,13 +8,13 @@ s32 SOC_Startup(void *);
 u32 WifiSetup_GetTimeMs(void);
 s32 WifiSetupLink_PopEvent(void);
 s32 WifiSetupLink_StartConnect(s32, s32, s32);
-extern u32 data_ov123_020dd57c;
-extern u8 data_ov123_020dd5e0[];
-extern s32 data_ov123_020e3040;
-extern s32 data_ov123_020e3048;
-extern s32 data_ov123_020e3050;
-extern s32 data_ov123_020e3054;
-extern s32 data_ov123_020e308c;
+extern u32 sSimpleStartDeadline;
+extern u8 sSetupSocConfig[];
+extern s32 sSimpleStartCancel;
+extern s32 sSetupApIndex;
+extern s32 sLinkSocStarted;
+extern s32 sLinkSocStarted2;
+extern s32 sLinkApList;
 extern void WifiSetupLink_PostEvent(void);
 s32 WifiSetupLink_ConnectSelectedAp(void) {
     u8 alarm[0x2C];
@@ -25,7 +25,7 @@ s32 WifiSetupLink_ConnectSelectedAp(void) {
     s32 zero;
     cont = 1;
     res  = -2;
-    obj  = data_ov123_020e308c + data_ov123_020e3048 * 0xC0;
+    obj  = sLinkApList + sSetupApIndex * 0xC0;
     if (obj == 0) {
         return 0;
     }
@@ -36,11 +36,11 @@ s32 WifiSetupLink_ConnectSelectedAp(void) {
     OS_SetAlarm(alarm, 0x3FEC42, 0, WifiSetupLink_PostEvent, 0x12);
     zero = 0;
     do {
-        if (WifiSetup_GetTimeMs() >= data_ov123_020dd57c) {
+        if (WifiSetup_GetTimeMs() >= sSimpleStartDeadline) {
             res = -3;
             break;
         }
-        if (data_ov123_020e3040 != 0) {
+        if (sSimpleStartCancel != 0) {
             res = -8;
             break;
         }
@@ -53,7 +53,7 @@ s32 WifiSetupLink_ConnectSelectedAp(void) {
                     res  = 1;
                     break;
                 case 13:
-                    if (data_ov123_020e3040 != 0) {
+                    if (sSimpleStartCancel != 0) {
                         cont = zero;
                         res  = -8;
                     } else if (WifiSetupLink_StartConnect(obj, zero, 0x30000) == 0) {
@@ -76,11 +76,11 @@ s32 WifiSetupLink_ConnectSelectedAp(void) {
     while (WifiSetupLink_PopEvent() != 0) {
     }
     if (res > 0) {
-        data_ov123_020e3050 = 1;
-        if (SOC_Startup(data_ov123_020dd5e0) < 0) {
+        sLinkSocStarted = 1;
+        if (SOC_Startup(sSetupSocConfig) < 0) {
             res = -2;
         } else {
-            data_ov123_020e3054 = 1;
+            sLinkSocStarted2 = 1;
         }
     }
     return res;

@@ -28,10 +28,10 @@ struct Main {
 extern "C" {
 s32 *MSL_OperatorNewArray(s32);
 void MSL_OperatorDeleteArray(s32 *);
-s32 WifiSetupCatalog_RebuildFiltered(u8 *self, s32 arg1);
+s32 WifiSetupCatalog_RebuildFiltered(u8 *self, s32 param);
 }
 
-s32 WifiSetupCatalog_RebuildFiltered(u8 *self, s32 arg1) {
+s32 WifiSetupCatalog_RebuildFiltered(u8 *self, s32 param) {
     s32 i;
     s32 r;
     s32 *nd;
@@ -47,7 +47,7 @@ s32 WifiSetupCatalog_RebuildFiltered(u8 *self, s32 arg1) {
         r = p->f7();
         if (r != 0x7f) {
             Tgt *o = p->f6();
-            if (o->f6(r, arg1) != 0) {
+            if (o->f6(r, param) != 0) {
                 s32 need = *(s32 *) (self + 0x4d50) + 1;
                 if (*(s32 *) (self + 0x4d4c) < need) {
                     ncap = *(s32 *) (self + 0x4d4c) + (*(s32 *) (self + 0x4d4c) >> 1);

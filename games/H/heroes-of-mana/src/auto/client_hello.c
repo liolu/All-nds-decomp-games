@@ -1,6 +1,4 @@
 /* compiler: 1.2/sp2p3 */
-/* near start: 3 diffs with profile "1.2/sp2p3" */
-/* near start: 32 diffs with profile "1.2/sp3" */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef struct {

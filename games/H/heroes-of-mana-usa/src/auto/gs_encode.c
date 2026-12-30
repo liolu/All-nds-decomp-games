@@ -1,11 +1,9 @@
 /* compiler: 1.2/sp3 */
-/* near start: 14 diffs with profile "1.2/sp3" */
-/* near start: 21 diffs with profile "1.2/sp3" */
 #include "m2c.h"
 
 s8 encode_ct(u8);
 
-void gs_encode(u8 *arg0, s32 arg1, s8 *arg2) {
+void gs_encode(u8 *src, s32 length, s8 *dst) {
     u8 in[3];
     u8 out[4];
     s32 n = 0;
@@ -17,13 +15,13 @@ void gs_encode(u8 *arg0, s32 arg1, s8 *arg2) {
     u8 a;
     u8 b;
     u8 c;
-    if (arg1 > 0) {
+    if (length > 0) {
         do {
             i = 0;
             p = in;
             do {
-                if (n < arg1) {
-                    *p = *arg0++;
+                if (n < length) {
+                    *p = *src++;
                 } else {
                     *p = z;
                 }
@@ -41,12 +39,12 @@ void gs_encode(u8 *arg0, s32 arg1, s8 *arg2) {
             j      = z;
             q      = out;
             do {
-                *arg2 = encode_ct(*q);
-                arg2++;
+                *dst = encode_ct(*q);
+                dst++;
                 j++;
                 q++;
             } while (j <= 3);
-        } while (n < arg1);
+        } while (n < length);
     }
-    *arg2 = 0;
+    *dst = 0;
 }

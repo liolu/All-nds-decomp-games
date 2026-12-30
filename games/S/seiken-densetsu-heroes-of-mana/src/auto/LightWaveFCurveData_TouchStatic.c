@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK LightWaveFCurveData_GetStaticClassSlot();                      /* extern */
+s32 LightWaveFCurveData_GetStaticClassSlot();
 
 void LightWaveFCurveData_TouchStatic(void) {
     LightWaveFCurveData_GetStaticClassSlot();

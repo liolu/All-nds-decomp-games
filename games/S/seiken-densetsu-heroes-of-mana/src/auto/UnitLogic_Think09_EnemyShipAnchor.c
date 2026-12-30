@@ -1,28 +1,6 @@
-/* near start: 4 diffs with profile "2.0/sp1p5" */
-typedef unsigned int u32;
-typedef unsigned short u16;
-typedef struct Sh {
-    int pad[4];
-    u16 h10;
-} Sh;
-typedef struct Ob {
-    char pad[0xa8];
-    u16 lo : 14;
-    u16 b : 2;
-} Ob;
-typedef struct En {
-    Sh *p;
-    char pad[0x10c];
-} En;
-typedef struct G {
-    char pad[0x8c];
-    u32 f8c;
-    char pad2[0x10];
-    int a0;
-    int a4;
-} G;
-extern G *data_ov000_0204d468;
-extern En data_ov003_020acc78[];
+#include "game_state.h"
+#include "m2c.h"
+
 extern void SetDestination(void *, int, int);
 extern int GetGaiaTrentFromShip(void *);
 extern void ReOrderOrderUnit(void *);
@@ -31,40 +9,40 @@ extern int GetHookAooNo(void *, int, int, int);
 extern int checkHookStatus(int);
 extern void changeOccWithKihon(int, void *, int, int);
 
-void UnitLogic_Think09_EnemyShipAnchor(Ob *o) {
-    int r4;
-    int t;
-    G *g = data_ov000_0204d468;
-    if ((g->f8c & 8) == 8) {
-        SetDestination(o, g->a0, g->a4);
+void UnitLogic_Think09_EnemyShipAnchor(Unit *ship) {
+    int hookNo;
+    int gaiaNo;
+    BattleState *battle = gBattle;
+    if ((battle->scriptFlags & 8) == 8) {
+        SetDestination(ship, battle->unk_A0, battle->unk_A4);
         return;
     }
-    if (o->b == 2) {
-        t = GetGaiaTrentFromShip(o);
-        if (t == -1) {
+    if (ship->anchorState == 2) {
+        gaiaNo = GetGaiaTrentFromShip(ship);
+        if (gaiaNo == -1) {
             return;
         }
-        if (data_ov003_020acc78[t].p->h10 >= 5) {
-            ReOrderOrderUnit(o);
+        if (gUnitStatusPtrs[gaiaNo].status->hp >= 5) {
+            ReOrderOrderUnit(ship);
             return;
         }
     }
-    researchHookObj(o);
-    r4 = GetHookAooNo(o, 0, 0, 1);
-    if (r4 == -1 || checkHookStatus(r4) != -1) {
-        r4 = GetHookAooNo(o, 0, 0, 2);
+    researchHookObj(ship);
+    hookNo = GetHookAooNo(ship, 0, 0, 1);
+    if (hookNo == -1 || checkHookStatus(hookNo) != -1) {
+        hookNo = GetHookAooNo(ship, 0, 0, 2);
     }
-    if (r4 == -1 || checkHookStatus(r4) != -1) {
-        r4 = GetHookAooNo(o, 0, 0, 3);
+    if (hookNo == -1 || checkHookStatus(hookNo) != -1) {
+        hookNo = GetHookAooNo(ship, 0, 0, 3);
     }
-    if (r4 == -1 || checkHookStatus(r4) != -1) {
-        r4 = GetHookAooNo(o, 0, 1, 1);
+    if (hookNo == -1 || checkHookStatus(hookNo) != -1) {
+        hookNo = GetHookAooNo(ship, 0, 1, 1);
     }
-    if (r4 == -1) {
+    if (hookNo == -1) {
         return;
     }
-    if (checkHookStatus(r4) != -1) {
+    if (checkHookStatus(hookNo) != -1) {
         return;
     }
-    changeOccWithKihon(2, o, r4, 0);
+    changeOccWithKihon(2, ship, hookNo, 0);
 }

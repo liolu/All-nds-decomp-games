@@ -1,7 +1,16 @@
 #include "m2c.h"
 
-void KeyingMotionPlayer_GetRotation(void *arg0, void *arg1) {
-    M2C_FIELD(arg0, s32 *, 0) = (s32) M2C_FIELD(arg1, s32 *, 0x24);
-    M2C_FIELD(arg0, s32 *, 4) = (s32) M2C_FIELD(arg1, s32 *, 0x28);
-    M2C_FIELD(arg0, s32 *, 8) = (s32) M2C_FIELD(arg1, s32 *, 0x2C);
+typedef struct {
+    s32 x, y, z;
+} Vec3;
+
+typedef struct {
+    u8 pad_0[0x24];
+    Vec3 rotation;
+} KeyingMotionPlayerView;
+
+void KeyingMotionPlayer_GetRotation(Vec3 *outRotation, KeyingMotionPlayerView *self) {
+    outRotation->x = self->rotation.x;
+    outRotation->y = self->rotation.y;
+    outRotation->z = self->rotation.z;
 }

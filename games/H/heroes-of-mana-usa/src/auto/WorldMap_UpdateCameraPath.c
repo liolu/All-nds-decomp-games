@@ -1,73 +1,73 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-typedef struct V3 {
+typedef struct Vec3 {
     s32 x;
     s32 y;
     s32 z;
-} V3;
+} Vec3;
 
-typedef struct A {
+typedef struct TargetPath {
     u8 pad[0x8C4];
-    f64 d;
-    u32 on : 1;
+    f64 time;
+    u32 active : 1;
     u32 rest : 31;
-    s32 n;
-    s32 f8D4;
-    s32 f8D8;
-} A;
+    s32 pointCount;
+    s32 frame;
+    s32 duration;
+} TargetPath;
 
-typedef struct B {
+typedef struct PositionPath {
     u8 pad[0xE4];
-    f64 d;
-    u32 on : 1;
+    f64 time;
+    u32 active : 1;
     u32 rest : 31;
-    s32 padF0;
-    s32 fF4;
-} B;
+    s32 pointCount;
+    s32 frame;
+} PositionPath;
 
-typedef struct Out {
-    V3 a;
-    V3 pad;
-    V3 b;
-} Out;
+typedef struct CameraView {
+    Vec3 orbit;
+    Vec3 pos;
+    Vec3 target;
+} CameraView;
 
 f64 _dflt(s32);
-void WorldMap_EvalSpline3D(f64, void *, V3 *);
-extern u8 data_ov111_020ec188[];
-extern s32 data_ov111_020ec21c[];
-extern A data_ov111_020f0278;
+void WorldMap_EvalSpline3D(f64, void *, Vec3 *);
+extern u8 sWorldMapInputState[];
+extern s32 sWorldMapCamera[];
+extern TargetPath sWorldMapCameraTargetPath;
 extern u8 data_ov111_020f0338[];
 extern u8 data_ov111_020f0b58[];
-extern B data_ov111_020f1278;
+extern PositionPath sWorldMapCameraPosPath;
 
 void WorldMap_UpdateCameraPath(void) {
-    V3 sp0;
-    f64 a;
-    f64 b;
-    f64 r;
+    Vec3 point;
+    f64 lastPoint;
+    f64 duration;
+    f64 step;
 
-    if (data_ov111_020f0278.on == 0) {
+    if (sWorldMapCameraTargetPath.active == 0) {
         return;
     }
-    WorldMap_EvalSpline3D(data_ov111_020f0278.d, data_ov111_020f0338, &sp0);
-    (*(Out *) data_ov111_020ec21c).b.x = sp0.x;
-    (*(Out *) data_ov111_020ec21c).b.y = sp0.y;
-    (*(Out *) data_ov111_020ec21c).b.z = sp0.z;
-    WorldMap_EvalSpline3D(data_ov111_020f1278.d, data_ov111_020f0b58, &sp0);
-    (*(Out *) data_ov111_020ec21c).a.x = sp0.x;
-    (*(Out *) data_ov111_020ec21c).a.y = sp0.y;
-    (*(Out *) data_ov111_020ec21c).a.z = sp0.z;
-    data_ov111_020f0278.f8D4 += 1;
-    data_ov111_020f1278.fF4 += 1;
-    a                     = _dflt(data_ov111_020f0278.n - 1);
-    b                     = _dflt(data_ov111_020f0278.f8D8);
-    r                     = a / b;
-    data_ov111_020f0278.d = data_ov111_020f0278.d + r;
-    data_ov111_020f1278.d = data_ov111_020f1278.d + r;
-    if (data_ov111_020f0278.d > a) {
-        *(s32 *) (data_ov111_020ec188 + 4) = 0;
-        data_ov111_020f0278.on             = 0;
-        data_ov111_020f1278.on             = 0;
+    WorldMap_EvalSpline3D(sWorldMapCameraTargetPath.time, data_ov111_020f0338, &point);
+    (*(CameraView *) sWorldMapCamera).target.x = point.x;
+    (*(CameraView *) sWorldMapCamera).target.y = point.y;
+    (*(CameraView *) sWorldMapCamera).target.z = point.z;
+    WorldMap_EvalSpline3D(sWorldMapCameraPosPath.time, data_ov111_020f0b58, &point);
+    (*(CameraView *) sWorldMapCamera).orbit.x = point.x;
+    (*(CameraView *) sWorldMapCamera).orbit.y = point.y;
+    (*(CameraView *) sWorldMapCamera).orbit.z = point.z;
+    sWorldMapCameraTargetPath.frame += 1;
+    sWorldMapCameraPosPath.frame += 1;
+    lastPoint = _dflt(sWorldMapCameraTargetPath.pointCount - 1);
+    duration  = _dflt(sWorldMapCameraTargetPath.duration);
+    step      = lastPoint / duration;
+    sWorldMapCameraTargetPath.time += step;
+    sWorldMapCameraPosPath.time += step;
+    if (sWorldMapCameraTargetPath.time > lastPoint) {
+        *(s32 *) (sWorldMapInputState + 4) = 0;
+        sWorldMapCameraTargetPath.active   = 0;
+        sWorldMapCameraPosPath.active      = 0;
     }
 }

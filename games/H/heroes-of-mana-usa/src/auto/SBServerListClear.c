@@ -1,23 +1,23 @@
 #include "m2c.h"
 
-M2C_UNK ArrayClear(s32);                   /* extern */
-s32 *ArrayNth(s32, s32);                 /* extern */
-s32 ArrayLength(s32);                       /* extern */
-M2C_UNK SBFreeDeadList(void *);                /* extern */
-M2C_UNK AddServerToDeadlist(void *, s32);           /* extern */
+s32 ArrayClear(s32);
+s32 *ArrayNth(s32, s32);
+s32 ArrayLength(s32);
+s32 SBFreeDeadList(void *);
+s32 AddServerToDeadlist(void *, s32);
 
-void SBServerListClear(void *arg0) {
-    s32 temp_r0;
-    s32 var_r5;
+void SBServerListClear(void *slist) {
+    s32 count;
+    s32 i;
 
-    temp_r0 = ArrayLength(M2C_FIELD(arg0, s32 *, 4));
-    var_r5  = 0;
-    if (temp_r0 > 0) {
+    count = ArrayLength(M2C_FIELD(slist, s32 *, 4));
+    i     = 0;
+    if (count > 0) {
         do {
-            AddServerToDeadlist(arg0, *ArrayNth(M2C_FIELD(arg0, s32 *, 4), var_r5));
-            var_r5 += 1;
-        } while (var_r5 < temp_r0);
+            AddServerToDeadlist(slist, *ArrayNth(M2C_FIELD(slist, s32 *, 4), i));
+            i += 1;
+        } while (i < count);
     }
-    ArrayClear(M2C_FIELD(arg0, s32 *, 4));
-    SBFreeDeadList(arg0);
+    ArrayClear(M2C_FIELD(slist, s32 *, 4));
+    SBFreeDeadList(slist);
 }

@@ -1,47 +1,20 @@
+#include "game_state.h"
 #include "m2c.h"
-typedef struct {
-    u8 pad[8];
-    u32 q0 : 10;
-    u32 kind : 4;
-    u32 q1 : 18;
-    u8 pad2[0x14];
-} T;
-typedef struct {
-    u32 p0 : 2;
-    u32 idx : 9;
-    u32 p1 : 21;
-    u8 pad[8];
-    u8 b[3];
-    u8 pad2[0x25];
-} R;
-typedef struct {
-    u8 pad[0x264];
-    u16 list[0x25];
-} O;
-typedef struct {
-    u8 pad[4];
-    T *tab;
-    u8 pad2[0x18];
-    u32 cnt;
-    R *rec;
-    O *obj;
-} G;
-extern G *data_02038538;
 void Items_AddToInventory(s32, s32, s32);
 void Items_UnequipLeaderItems(void) {
     s32 j;
     s32 i;
     u32 k;
-    O *o = data_02038538->obj;
+    Nation *o = gGameData->nations;
     for (i = 0; i < 0x25; i++) {
-        if (o->list[i] != 0xffff) {
-            k = data_02038538->rec[o->list[i]].idx;
-            if (data_02038538->tab[k].kind == 5) {
-                if (k < data_02038538->cnt || k == 0x3c) {
+        if (o->unitNos[i] != 0xffff) {
+            k = gGameData->units[o->unitNos[i]].unitId;
+            if (gGameData->unitParams[k].type == 5) {
+                if (k < gGameData->heroIdLimit || k == 0x3c) {
                     for (j = 0; j < 3; j++) {
-                        if (data_02038538->rec[o->list[i]].b[j] != 0) {
-                            Items_AddToInventory(data_02038538->rec[o->list[i]].b[j], 1, 0);
-                            data_02038538->rec[o->list[i]].b[j] = 0;
+                        if (gGameData->units[o->unitNos[i]].items_arr[j] != 0) {
+                            Items_AddToInventory(gGameData->units[o->unitNos[i]].items_arr[j], 1, 0);
+                            gGameData->units[o->unitNos[i]].items_arr[j] = 0;
                         }
                     }
                 }

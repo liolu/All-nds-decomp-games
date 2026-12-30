@@ -1,8 +1,8 @@
 #include "m2c.h"
 
-M2C_UNK __fill_mem();
+s32 __fill_mem();
 
-s32 memset(s32 arg0) {
+s32 memset(s32 dst) {
     __fill_mem();
-    return arg0;
+    return dst;
 }

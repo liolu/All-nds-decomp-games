@@ -12,8 +12,8 @@ typedef struct {
 } H;
 s32 GetGlyphIndex(N *);
 
-s32 NNS_G2dFontFindGlyphIndex(H **arg0, u32 v) {
-    N *n = (*arg0)->head;
+s32 NNS_G2dFontFindGlyphIndex(H **font, u32 v) {
+    N *n = (*font)->head;
     for (; n != NULL; n = n->next) {
         if (n->lo <= v && v <= n->hi) {
             return GetGlyphIndex(n);

@@ -1,71 +1,71 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK __msl_assertion_failed(M2C_UNK *, M2C_UNK *, M2C_UNK, s32); /* extern */
-M2C_UNK memmove(s32, s32, s32);               /* extern */
-s32 gpiSendData(M2C_UNK, M2C_UNK, s32, s32, s32 *, s32 *, s32); /* extern */
+s32 __msl_assertion_failed(s32 *, s32 *, s32, s32);
+s32 memmove(s32, s32, s32);
+s32 gpiSendData(s32, s32, s32, s32, s32 *, s32 *, s32);
 extern M2C_UNK data_ov123_020da0cc;
 extern M2C_UNK data_ov123_020da0e4;
 extern M2C_UNK data_ov123_020da0f0;
 extern M2C_UNK data_ov123_020da0fc;
 extern M2C_UNK data_ov123_020da108;
 
-s32 gpiSendFromBuffer(M2C_UNK arg0, M2C_UNK arg1, void *arg2, s32 *arg3, s32 arg4, s32 arg5) {
-    void *spC;
-    s32 sp14;
-    s32 sp18;
-    s32 var_r7;
-    s32 var_r6;
-    s32 *sp10;
-    s32 temp_r5;
-    s32 var_r4;
-    s32 var_r11;
-    s32 temp_r0;
+s32 gpiSendFromBuffer(s32 connection, s32 socket, void *buffer, s32 *connClosed, s32 clipSent, s32 id) {
+    void *outputBuffer;
+    s32 closed;
+    s32 sent;
+    s32 total;
+    s32 remaining;
+    s32 *outClosed;
+    s32 data;
+    s32 pos;
+    s32 len;
+    s32 result;
 
-    spC  = arg2;
-    sp10 = arg3;
-    if (arg2 == NULL) {
+    outputBuffer = buffer;
+    outClosed    = connClosed;
+    if (buffer == NULL) {
         __msl_assertion_failed(&data_ov123_020da0cc, &data_ov123_020da0e4, 0, 0x1B9);
     }
-    var_r7  = 0;
-    var_r11 = M2C_FIELD(spC, s32 *, 8);
-    var_r4  = M2C_FIELD(spC, s32 *, 0xC);
-    temp_r5 = M2C_FIELD(spC, s32 *, 0);
-    var_r6  = var_r11 - var_r4;
-    if (var_r6 == 0) {
+    total     = 0;
+    len       = M2C_FIELD(outputBuffer, s32 *, 8);
+    pos       = M2C_FIELD(outputBuffer, s32 *, 0xC);
+    data      = M2C_FIELD(outputBuffer, s32 *, 0);
+    remaining = len - pos;
+    if (remaining == 0) {
         return 0;
     }
 loop_4:
-    temp_r0 = gpiSendData(arg0, arg1, temp_r5 + (var_r4 + var_r7), var_r6, &sp14, &sp18, arg5);
-    if (temp_r0 != 0) {
-        return temp_r0;
+    result = gpiSendData(connection, socket, data + (pos + total), remaining, &closed, &sent, id);
+    if (result != 0) {
+        return result;
     }
-    if (sp18 != 0) {
-        var_r7 += sp18;
-        var_r6 -= sp18;
+    if (sent != 0) {
+        total += sent;
+        remaining -= sent;
     }
-    if ((sp18 == 0) || (var_r6 == 0)) {
-        if (arg4 != 0) {
-            if (var_r7 > 0) {
-                memmove(temp_r5, temp_r5 + var_r7, var_r6 + 1);
-                var_r11 -= var_r7;
+    if ((sent == 0) || (remaining == 0)) {
+        if (clipSent != 0) {
+            if (total > 0) {
+                memmove(data, data + total, remaining + 1);
+                len -= total;
             }
         } else {
-            var_r4 += var_r7;
+            pos += total;
         }
-        if (var_r11 < 0) {
+        if (len < 0) {
             __msl_assertion_failed(&data_ov123_020da0f0, &data_ov123_020da0e4, 0, 0x1DE);
         }
-        if (var_r4 < 0) {
+        if (pos < 0) {
             __msl_assertion_failed(&data_ov123_020da0fc, &data_ov123_020da0e4, 0, 0x1DF);
         }
-        if (var_r4 > var_r11) {
+        if (pos > len) {
             __msl_assertion_failed(&data_ov123_020da108, &data_ov123_020da0e4, 0, 0x1E0);
         }
-        M2C_FIELD(spC, s32 *, 8)   = var_r11;
-        M2C_FIELD(spC, s32 *, 0xC) = var_r4;
-        if (sp10 != NULL) {
-            *sp10 = sp14;
+        M2C_FIELD(outputBuffer, s32 *, 8)   = len;
+        M2C_FIELD(outputBuffer, s32 *, 0xC) = pos;
+        if (outClosed != NULL) {
+            *outClosed = closed;
         }
         return 0;
     }

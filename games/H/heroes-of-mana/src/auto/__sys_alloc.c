@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-M2C_UNK OS_AllocFromHeap(M2C_UNK, M2C_UNK, M2C_UNK);
+s32 OS_AllocFromHeap(s32, s32, s32);
 
-void __sys_alloc(M2C_UNK arg0) {
-    OS_AllocFromHeap(0, -1, arg0);
+void __sys_alloc(s32 size) {
+    OS_AllocFromHeap(0, -1, size);
 }

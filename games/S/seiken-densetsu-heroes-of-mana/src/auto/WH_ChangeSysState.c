@@ -1,23 +1,17 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-typedef struct {
-    u8 pad[0x10];
-    s32 state;
-    u8 pad2[4];
-    void (*cb)(void *, s32);
-} Wh;
-extern Wh data_ov003_020b22e0;
-extern s32 data_ov003_020a9ebc[];
-extern u8 data_ov003_020a9fdc;
-extern u8 data_ov003_020a9fe4;
+extern s32 sWhStateNames[];
+extern u8 sFmtStateArrow;
+extern u8 sFmtStateLine;
 
 void WH_ChangeSysState(s32 state) {
-    if (data_ov003_020b22e0.cb != 0) {
-        data_ov003_020b22e0.cb(&data_ov003_020a9fdc, data_ov003_020a9ebc[data_ov003_020b22e0.state]);
+    if (gWhWork.debugPrint != 0) {
+        ((void (*)(const void *, ...)) gWhWork.debugPrint)(&sFmtStateArrow, sWhStateNames[gWhWork.state]);
     }
-    data_ov003_020b22e0.state = state;
-    if (data_ov003_020b22e0.cb != 0) {
-        data_ov003_020b22e0.cb(&data_ov003_020a9fe4, data_ov003_020a9ebc[state]);
+    gWhWork.state = state;
+    if (gWhWork.debugPrint != 0) {
+        ((void (*)(const void *, ...)) gWhWork.debugPrint)(&sFmtStateLine, sWhStateNames[state]);
     }
 }

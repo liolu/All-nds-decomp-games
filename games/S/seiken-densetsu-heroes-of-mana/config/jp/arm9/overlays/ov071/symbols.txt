@@ -1,6 +1,6 @@
 Scenario66_SetupBattle kind:function(arm,size=0x19c) addr:0x020cb260
 Scenario66_ResetHeroEquipment kind:function(arm,size=0x8c) addr:0x020cb3fc
 Scenario66_Main kind:function(arm,size=0x434) addr:0x020cb488
-data_ov071_020cb8bc kind:data(any) addr:0x020cb8bc
+gScenario66PartyXTable kind:data(any) addr:0x020cb8bc
 data_ov071_020cb8cc kind:data(any) addr:0x020cb8cc ambiguous
-data_ov071_020cb8d8 kind:data(any) addr:0x020cb8d8
+gScenario66PartyZTable kind:data(any) addr:0x020cb8d8

@@ -1,89 +1,60 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
+#include "hwregs.h"
 #include "m2c.h"
 
 typedef struct {
     s32 m[12];
-} Mtx;
+} Mtx43;
 
-typedef struct {
-    u8 pad[8];
-    u16 cnt;
-} Mdl;
+extern PlacedModelData *gCurModelData;
+extern PlacedModelNode *gCurModel;
 
-typedef struct Node {
-    u32 pad : 4;
-    u32 kind : 2;
-    u32 type : 8;
-    u32 rest : 18;
-    u16 b0 : 1;
-    u16 h4rest : 15;
-    u8 pad6[6];
-    struct Node *next;
-    Mdl *mdl;
-    u8 pad14[0x34 - 0x14];
-    Mtx *mats;
-} Node;
-
-typedef struct {
-    u8 pad[0x14];
-    u32 pad14 : 14;
-    u32 f14 : 1;
-    u32 rest14 : 17;
-    u8 pad2[0x29C - 0x18];
-    Mtx cam;
-    u8 pad3[0x2CC - 0x2CC];
-    Node *head;
-} G;
-
-extern G *data_ov000_0204d468;
-extern Mdl *data_ov003_020aa924;
-extern Node *data_ov003_020aa920;
-
-void mtx_Scale(Mtx *, s32, s32, s32);
-void mtx_Concat(Mtx *, Mtx *, Mtx *);
-void MTX_TransApply43(Mtx *, Mtx *, s32, s32, s32);
-void G3_LoadMtx43(Mtx *);
-void CalcModelMatrix2(Mtx);
+void mtx_Scale(Mtx43 *, s32, s32, s32);
+void mtx_Concat(Mtx43 *, Mtx43 *, Mtx43 *);
+void MTX_TransApply43(Mtx43 *, Mtx43 *, s32, s32, s32);
+void G3_LoadMtx43(Mtx43 *);
+void CalcModelMatrix2(Mtx43);
 void DrawModel(s32, s32);
 
-void DrawModelType(s32 want, s32 flag) {
-    Mtx m3;
-    Mtx m2;
-    Mtx m1;
-    Node *n;
-    s32 idx;
-    s32 isSub;
-    G *g;
+void DrawModelType(s32 wantedCategory, s32 flag) {
+    Mtx43 work;
+    Mtx43 viewMtx;
+    Mtx43 drawMtx;
+    PlacedModelNode *node;
+    s32 modelIndex;
+    s32 category;
+    BattleState *battle;
 
-    g      = data_ov000_0204d468;
-    n      = g->head;
-    g->f14 = flag;
-    idx    = 0;
+    battle            = gBattle;
+    node              = battle->modelList;
+    battle->unk_14_14 = flag;
+    modelIndex        = 0;
     while (1) {
-        if (n == 0) {
+        if (node == 0) {
             break;
         }
-        isSub = (n->kind != 0) ? 1 : 0;
-        if (n->b0 && isSub == want) {
-            data_ov003_020aa924 = n->mdl;
-            data_ov003_020aa920 = n;
-            mtx_Scale(&m3, 0x28000, 0x28000, 0x28000);
-            mtx_Concat(&data_ov000_0204d468->cam, &m3, &m2);
-            MTX_TransApply43(&m2, &m1, 0, 0, 0);
-            if (isSub == 0 && data_ov003_020aa920->type != 5) {
+        category = (node->kind != 0) ? 1 : 0;
+        if (node->unk_4_0 && category == wantedCategory) {
+            gCurModelData = node->mdl;
+            gCurModel     = node;
+            mtx_Scale(&work, 0x28000, 0x28000, 0x28000);
+            mtx_Concat((Mtx43 *) gBattle->mtx, &work, &viewMtx);
+            MTX_TransApply43(&viewMtx, &drawMtx, 0, 0, 0);
+            if (category == 0 && gCurModel->type != 5) {
                 s32 j;
-                for (j = 0; j < data_ov003_020aa924->cnt; j++) {
-                    *(volatile s32 *) 0x04000440 = 1;
-                    mtx_Concat(&m2, &data_ov003_020aa920->mats[j], &m3);
-                    G3_LoadMtx43(&m3);
-                    *(volatile s32 *) 0x0400044C = j;
+                for (j = 0; j < gCurModelData->cnt; j++) {
+                    *(volatile s32 *) REG_MTX_MODE_ADDR = 1;
+                    mtx_Concat(&viewMtx, &((Mtx43 *) gCurModel->mats)[j], &work);
+                    G3_LoadMtx43(&work);
+                    *(volatile s32 *) REG_MTX_STORE_ADDR = j;
                 }
             } else {
-                CalcModelMatrix2(m1);
+                CalcModelMatrix2(drawMtx);
             }
-            DrawModel(0, idx);
+            DrawModel(0, modelIndex);
         }
-        n = n->next;
-        idx++;
+        node = node->next;
+        modelIndex++;
     }
 }

@@ -10,7 +10,7 @@ extern M2C_UNK PXI_Init();
 extern s32 PXI_IsCallbackReady();
 extern M2C_UNK PXI_SetFifoRecvCallback();
 extern u16 data_0203c410;
-extern M2C_UNK data_0203c414;
+extern M2C_UNK TPi_Work;
 extern M2C_UNK TPi_TpCallback;
 void TP_Init(void) {
     if (data_0203c410 != 0) {
@@ -18,13 +18,13 @@ void TP_Init(void) {
     }
     data_0203c410 = 1;
     PXI_Init();
-    (*(s16 *) ((s8 *) (&data_0203c414) + (0x32))) = 0;
-    (*(s16 *) ((s8 *) (&data_0203c414) + (0x36))) = 0;
-    (*(s16 *) ((s8 *) (&data_0203c414) + (0xC)))  = 0;
-    (*(s32 *) ((s8 *) (&data_0203c414) + (0)))    = 0;
-    (*(s32 *) ((s8 *) (&data_0203c414) + (0x10))) = 0;
-    (*(s16 *) ((s8 *) (&data_0203c414) + (0x30))) = 0;
-    (*(s16 *) ((s8 *) (&data_0203c414) + (0x34))) = 0;
+    (*(s16 *) ((s8 *) (&TPi_Work) + (0x32))) = 0;
+    (*(s16 *) ((s8 *) (&TPi_Work) + (0x36))) = 0;
+    (*(s16 *) ((s8 *) (&TPi_Work) + (0xC)))  = 0;
+    (*(s32 *) ((s8 *) (&TPi_Work) + (0)))    = 0;
+    (*(s32 *) ((s8 *) (&TPi_Work) + (0x10))) = 0;
+    (*(s16 *) ((s8 *) (&TPi_Work) + (0x30))) = 0;
+    (*(s16 *) ((s8 *) (&TPi_Work) + (0x34))) = 0;
     do {
 
     } while (PXI_IsCallbackReady(6, 1) == 0);

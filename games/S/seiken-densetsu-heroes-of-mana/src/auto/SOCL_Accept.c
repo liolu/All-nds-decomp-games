@@ -13,7 +13,7 @@ extern s32 SOCL_SocketIsInvalid(void);
 extern s32 SOCL_CreateSocket(void *);
 extern s32 SOCL_Bind(s32, u16);
 extern s32 SOCL_ListenAccept(s32, s32, s32);
-extern u8 data_ov123_020d5100[];
+extern u8 sSoclTcpSocketParam[];
 
 static inline s32 IsOpen(Sock *s) {
     s32 ok = 0;
@@ -50,7 +50,7 @@ s32 SOCL_Accept(Sock *s, s32 a, s32 b) {
     if (s->mode != 1) {
         return -6;
     }
-    h = SOCL_CreateSocket(data_ov123_020d5100);
+    h = SOCL_CreateSocket(sSoclTcpSocketParam);
     if (h < 0) {
         return h;
     }

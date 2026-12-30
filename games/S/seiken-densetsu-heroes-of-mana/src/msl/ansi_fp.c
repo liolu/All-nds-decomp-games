@@ -2,21 +2,21 @@
 
 s32 __must_round();
 
-M2C_UNK __dorounddecup(void *, s32);
+s32 __dorounddecup(void *, s32);
 
-void __rounddec(void *arg0, s32 arg1) {
-    s32 temp_r0;
+void __rounddec(void *dec, s32 len) {
+    s32 roundDir;
 
-    if (arg1 <= 0) {
+    if (len <= 0) {
         return;
     }
-    if (arg1 >= (s32) M2C_FIELD(arg0, u8 *, 4)) {
+    if (len >= M2C_FIELD(dec, u8 *, 4)) {
         return;
     }
-    temp_r0                  = __must_round(arg0, arg1);
-    M2C_FIELD(arg0, u8 *, 4) = (u8) arg1;
-    if (temp_r0 < 0) {
+    roundDir                = __must_round(dec, len);
+    M2C_FIELD(dec, u8 *, 4) = (u8) len;
+    if (roundDir < 0) {
         return;
     }
-    __dorounddecup(arg0, arg1);
+    __dorounddecup(dec, len);
 }

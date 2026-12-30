@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK SOCL_Listen();                      /* extern */
+s32 SOCL_Listen();
 
 void SOC_Listen(void) {
     SOCL_Listen();

@@ -1,10 +1,10 @@
 #include "m2c.h"
+#include "ov122_state.h"
 
-M2C_UNK CARD_UnlockBackup(u16);                     /* extern */
-M2C_UNK OS_ReleaseLockID(u16);                         /* extern */
-extern M2C_UNK data_ov122_020623a4;
+s32 CARD_UnlockBackup(u16);
+s32 OS_ReleaseLockID(u16);
 
 void Wifi_UnlockBackup(void) {
-    CARD_UnlockBackup((u16) M2C_FIELD(&data_ov122_020623a4, s32 *, 8));
-    OS_ReleaseLockID((u16) M2C_FIELD(&data_ov122_020623a4, s32 *, 8));
+    CARD_UnlockBackup((u16) sWifiBackup.lockId);
+    OS_ReleaseLockID((u16) sWifiBackup.lockId);
 }

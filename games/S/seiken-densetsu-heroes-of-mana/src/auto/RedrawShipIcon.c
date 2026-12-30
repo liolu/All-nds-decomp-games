@@ -1,16 +1,11 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-M2C_UNK PutShipIcon(M2C_UNK, u16, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK deleteShipIcon(s32);                   /* extern */
-extern void *data_02038538;
-extern void *data_ov000_0204d468;
+s32 PutShipIcon(s32, u16, s32, s32);
+s32 deleteShipIcon(s32);
 
-void RedrawShipIcon(M2C_UNK arg0) {
-    deleteShipIcon(arg0);
-    PutShipIcon(0,
-                M2C_FIELD(((((u32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0x14) << 0x14) >> 0x1C) * 0x2D0) +
-                           M2C_FIELD(data_02038538, s32 *, 0x28)),
-                          u16 *, 0x2AE),
-                0x14, 0xAC);
+void RedrawShipIcon(s32 unused) {
+    deleteShipIcon(unused);
+    PutShipIcon(0, M2C_FIELD(((gBattle->myNation * 0x2D0) + ((s32) gGameData->nations)), u16 *, 0x2AE), 0x14, 0xAC);
 }

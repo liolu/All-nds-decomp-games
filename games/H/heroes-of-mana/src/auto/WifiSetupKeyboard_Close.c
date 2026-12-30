@@ -1,12 +1,12 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
+#include "ov123_state.h"
 
-M2C_UNK WifiSetupOam_Delete(s32);                   /* extern */
-M2C_UNK WifiSetupTask_SetFunc(s32, M2C_UNK *);        /* extern */
-extern void *data_ov123_020e45bc;
-extern M2C_UNK WifiSetupKeyboard_SlideOutButtonsTask;
+s32 WifiSetupOam_Delete(s32);
+s32 WifiSetupTask_SetFunc(s32, s32 *);
+extern s32 WifiSetupKeyboard_SlideOutButtonsTask;
 
 void WifiSetupKeyboard_Close(void) {
-    WifiSetupOam_Delete(M2C_FIELD(data_ov123_020e45bc, s32 *, 0x114));
-    WifiSetupTask_SetFunc(M2C_FIELD(data_ov123_020e45bc, s32 *, 0x118), &WifiSetupKeyboard_SlideOutButtonsTask);
+    WifiSetupOam_Delete(((s32) sKeyboard->unk_114));
+    WifiSetupTask_SetFunc(((s32) sKeyboard->unk_118), &WifiSetupKeyboard_SlideOutButtonsTask);
 }

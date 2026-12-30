@@ -1,25 +1,27 @@
 /* compiler: 1.2/sp3 */
+#include "hwregs.h"
 #include "m2c.h"
+#include "ov123_state.h"
 
-M2C_UNK GX_SetBankForBG(s32);                       /* extern */
-M2C_UNK GX_SetBankForBGExtPltt(s32);                /* extern */
-M2C_UNK GX_SetBankForClearImage(s32);               /* extern */
-M2C_UNK GX_SetBankForLCDC(s32);                     /* extern */
-M2C_UNK GX_SetBankForOBJ(s32);                      /* extern */
-M2C_UNK GX_SetBankForOBJExtPltt(s32);               /* extern */
-M2C_UNK GX_SetBankForSubBG(s32);                    /* extern */
-M2C_UNK GX_SetBankForSubBGExtPltt(s32);             /* extern */
-M2C_UNK GX_SetBankForSubOBJ(s32);                   /* extern */
-M2C_UNK GX_SetBankForSubOBJExtPltt(s32);            /* extern */
-M2C_UNK GX_SetBankForTex(s32);                      /* extern */
-M2C_UNK GX_SetBankForTexPltt(s32);                  /* extern */
-M2C_UNK PM_SetLCDPower(M2C_UNK);                    /* extern */
-M2C_UNK GX_DisableBankForBG();                            /* extern */
-M2C_UNK GX_DisableBankForOBJ();                            /* extern */
-M2C_UNK GX_DisableBankForSubBG();                            /* extern */
-M2C_UNK GX_DisableBankForSubOBJ();                            /* extern */
-M2C_UNK WifiSetup_ClearVideoMemory();                      /* extern */
-extern M2C_UNK data_ov123_020dfc18;
+s32 GX_SetBankForBG(s32);
+s32 GX_SetBankForBGExtPltt(s32);
+s32 GX_SetBankForClearImage(s32);
+s32 GX_SetBankForLCDC(s32);
+s32 GX_SetBankForOBJ(s32);
+s32 GX_SetBankForOBJExtPltt(s32);
+s32 GX_SetBankForSubBG(s32);
+s32 GX_SetBankForSubBGExtPltt(s32);
+s32 GX_SetBankForSubOBJ(s32);
+s32 GX_SetBankForSubOBJExtPltt(s32);
+s32 GX_SetBankForTex(s32);
+s32 GX_SetBankForTexPltt(s32);
+s32 PM_SetLCDPower(s32);
+s32 GX_DisableBankForBG();
+s32 GX_DisableBankForOBJ();
+s32 GX_DisableBankForSubBG();
+s32 GX_DisableBankForSubOBJ();
+s32 WifiSetup_ClearVideoMemory();
+extern SavedVramBanks sSavedVramBanks;
 
 void WifiSetup_RestoreVideoState(void) {
     GX_DisableBankForBG();
@@ -27,27 +29,27 @@ void WifiSetup_RestoreVideoState(void) {
     GX_DisableBankForSubBG();
     GX_DisableBankForSubOBJ();
     WifiSetup_ClearVideoMemory();
-    GX_SetBankForBG(M2C_FIELD(&data_ov123_020dfc18, s32 *, 0));
-    GX_SetBankForOBJ(M2C_FIELD(&data_ov123_020dfc18, s32 *, 4));
-    GX_SetBankForBGExtPltt(M2C_FIELD(&data_ov123_020dfc18, s32 *, 8));
-    GX_SetBankForOBJExtPltt(M2C_FIELD(&data_ov123_020dfc18, s32 *, 0xC));
-    GX_SetBankForTex(M2C_FIELD(&data_ov123_020dfc18, s32 *, 0x10));
-    GX_SetBankForTexPltt(M2C_FIELD(&data_ov123_020dfc18, s32 *, 0x14));
-    GX_SetBankForClearImage(M2C_FIELD(&data_ov123_020dfc18, s32 *, 0x18));
-    GX_SetBankForSubBG(M2C_FIELD(&data_ov123_020dfc18, s32 *, 0x1C));
-    GX_SetBankForSubOBJ(M2C_FIELD(&data_ov123_020dfc18, s32 *, 0x20));
-    GX_SetBankForSubBGExtPltt(M2C_FIELD(&data_ov123_020dfc18, s32 *, 0x24));
-    GX_SetBankForSubOBJExtPltt(M2C_FIELD(&data_ov123_020dfc18, s32 *, 0x28));
-    GX_SetBankForLCDC(M2C_FIELD(&data_ov123_020dfc18, s32 *, 0x30));
-    *(volatile s16 *) 0x04000050 = 0;
-    *(volatile s16 *) 0x04001050 = 0;
-    *(volatile s32 *) 0x04000010 = 0;
-    *(volatile s32 *) 0x04000014 = 0;
-    *(volatile s32 *) 0x04000018 = 0;
-    *(volatile s32 *) 0x0400001C = 0;
-    *(volatile s32 *) 0x04001010 = 0;
-    *(volatile s32 *) 0x04001014 = 0;
-    *(volatile s32 *) 0x04001018 = 0;
-    *(volatile s32 *) 0x0400101C = 0;
+    GX_SetBankForBG(sSavedVramBanks.bg);
+    GX_SetBankForOBJ(sSavedVramBanks.obj);
+    GX_SetBankForBGExtPltt(sSavedVramBanks.bgExtPltt);
+    GX_SetBankForOBJExtPltt(sSavedVramBanks.objExtPltt);
+    GX_SetBankForTex(sSavedVramBanks.tex);
+    GX_SetBankForTexPltt(sSavedVramBanks.texPltt);
+    GX_SetBankForClearImage(sSavedVramBanks.clearImage);
+    GX_SetBankForSubBG(sSavedVramBanks.subBg);
+    GX_SetBankForSubOBJ(sSavedVramBanks.subObj);
+    GX_SetBankForSubBGExtPltt(sSavedVramBanks.subBgExtPltt);
+    GX_SetBankForSubOBJExtPltt(sSavedVramBanks.subObjExtPltt);
+    GX_SetBankForLCDC(sSavedVramBanks.lcdc);
+    *(volatile s16 *) REG_BLDCNT_ADDR    = 0;
+    *(volatile s16 *) REG_DB_BLDCNT_ADDR = 0;
+    *(volatile s32 *) REG_BG0OFS_ADDR    = 0;
+    *(volatile s32 *) REG_BG1OFS_ADDR    = 0;
+    *(volatile s32 *) REG_BG2OFS_ADDR    = 0;
+    *(volatile s32 *) REG_BG3OFS_ADDR    = 0;
+    *(volatile s32 *) REG_DB_BG0OFS_ADDR = 0;
+    *(volatile s32 *) REG_DB_BG1OFS_ADDR = 0;
+    *(volatile s32 *) REG_DB_BG2OFS_ADDR = 0;
+    *(volatile s32 *) REG_DB_BG3OFS_ADDR = 0;
     PM_SetLCDPower(1);
 }

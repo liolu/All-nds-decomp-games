@@ -1,11 +1,11 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-M2C_UNK SetTrsDataForEtc(s32 *, M2C_UNK);        /* extern */
+s32 SetTrsDataForEtc(s32 *, s32);
 
 void SetCutTrsMode(void) {
-    s32 sp0;
+    s32 packet;
 
-    sp0 = ((sp0 & ~0x1F) | 0xF) & 0x1F;
-    SetTrsDataForEtc(&sp0, 4);
+    packet = ((packet & ~0x1F) | 0xF) & 0x1F;
+    SetTrsDataForEtc(&packet, 4);
 }

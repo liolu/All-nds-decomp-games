@@ -1,131 +1,99 @@
+#include "game_state.h"
 #include "m2c.h"
-typedef struct {
-    u32 p0 : 11;
-    u32 kind : 8;
-    u32 p1 : 13;
-    u8 pad[0xC];
-    u16 hp;
-    u16 maxhp;
-    u16 pad3;
-    u16 idx;
-} U;
-typedef struct {
-    u8 pad[0xc];
-    u32 t : 6;
-    u32 t1 : 26;
-    u32 pad2;
-} E;
-typedef struct {
-    u8 pad[0xe8];
-    U *u;
-} O;
-typedef struct {
-    u8 pad[0x10];
-    u16 hp;
-} P;
-typedef struct {
-    P *p;
-    u8 pad[0x10C];
-} R;
-typedef struct {
-    u8 pad[8];
-    E *tab;
-} T;
-extern T *data_02038538;
-extern R data_ov003_020acc78[];
-s32 GetFriendOfHalfHP(O *);
-s32 GetEnemyInOneUnitSite(O *);
-void SetWazaBySpOrNormal(O *, s32);
-s32 GetEnemyInSite(O *);
+
+s32 GetFriendOfHalfHP(Unit *);
+s32 GetEnemyInOneUnitSite(Unit *);
+void SetWazaBySpOrNormal(Unit *, s32);
+s32 GetEnemyInSite(Unit *);
 s32 CheckObjIsResource(s32);
-s32 GetUnitType(O *);
+s32 GetUnitType(Unit *);
 s32 GetUnitTypeByNo(s32);
-void ReadySetUpWaza(O *);
-s32 distanceForBattle(s32, O *);
-void changeOcc(s32, O *, s32, s32);
+void ReadySetUpWaza(Unit *);
+s32 distanceForBattle(s32, Unit *);
+void changeOcc(s32, Unit *, s32, s32);
 s32 _s32_div_f(s32, s32);
-void UnitLogicB_Think16_HuntCounterType(O *o) {
-    s32 f;
-    s32 r;
-    if (o->u->kind == 7) {
-        f = 0;
-    } else if (data_02038538->tab[o->u->idx].t == 0x15) {
-        f = 1;
+void UnitLogicB_Think16_HuntCounterType(Unit *unit) {
+    s32 isHealSkill;
+    s32 target;
+    if (unit->status->condition == 7) {
+        isHealSkill = 0;
+    } else if (gGameData->attackParams[unit->status->specialAttackId_u16].effectType == 0x15) {
+        isHealSkill = 1;
     } else {
-        f = 0;
+        isHealSkill = 0;
     }
-    if (f == 1) {
-        r = GetFriendOfHalfHP(o);
-        if (r == -1) {
-            r = GetEnemyInOneUnitSite(o);
-            SetWazaBySpOrNormal(o, 0);
+    if (isHealSkill == 1) {
+        target = GetFriendOfHalfHP(unit);
+        if (target == -1) {
+            target = GetEnemyInOneUnitSite(unit);
+            SetWazaBySpOrNormal(unit, 0);
         } else {
-            SetWazaBySpOrNormal(o, 1);
+            SetWazaBySpOrNormal(unit, 1);
         }
     } else {
-        r = GetEnemyInOneUnitSite(o);
+        target = GetEnemyInOneUnitSite(unit);
     }
-    if (r == -1) {
-        r = GetEnemyInSite(o);
-        if (r == -1) {
+    if (target == -1) {
+        target = GetEnemyInSite(unit);
+        if (target == -1) {
             return;
         }
-        if (CheckObjIsResource(r) == 1) {
+        if (CheckObjIsResource(target) == 1) {
             return;
         }
-        switch (GetUnitType(o)) {
+        switch (GetUnitType(unit)) {
             case 1:
-                if (GetUnitTypeByNo(r) == 4) {
-                    changeOcc(2, o, r, 0);
+                if (GetUnitTypeByNo(target) == 4) {
+                    changeOcc(2, unit, target, 0);
                     return;
                 }
                 break;
             case 2:
-                if (GetUnitTypeByNo(r) == 1) {
-                    changeOcc(2, o, r, 0);
+                if (GetUnitTypeByNo(target) == 1) {
+                    changeOcc(2, unit, target, 0);
                     return;
                 }
                 break;
             case 3:
-                if (GetUnitTypeByNo(r) == 2) {
-                    changeOcc(2, o, r, 0);
+                if (GetUnitTypeByNo(target) == 2) {
+                    changeOcc(2, unit, target, 0);
                     return;
                 }
                 break;
             case 4:
-                if (GetUnitTypeByNo(r) == 3) {
-                    changeOcc(2, o, r, 0);
+                if (GetUnitTypeByNo(target) == 3) {
+                    changeOcc(2, unit, target, 0);
                     return;
                 }
                 break;
             case 5:
-                if (GetUnitTypeByNo(r) == 5) {
-                    changeOcc(2, o, r, 0);
+                if (GetUnitTypeByNo(target) == 5) {
+                    changeOcc(2, unit, target, 0);
                     return;
                 }
                 break;
             case 6:
-                if (GetUnitTypeByNo(r) == 6) {
-                    changeOcc(2, o, r, 0);
+                if (GetUnitTypeByNo(target) == 6) {
+                    changeOcc(2, unit, target, 0);
                     return;
                 }
                 break;
         }
         {
-            U *u = o->u;
-            if (u->hp <= data_ov003_020acc78[r].p->hp) {
-                if (_s32_div_f(u->hp * 100, u->maxhp) >= 100) {
+            UnitStatus *status = unit->status;
+            if (status->hp <= gUnitStatusPtrs[target].status->hp) {
+                if (_s32_div_f(status->hp * 100, status->maxHp) >= 100) {
                     return;
                 }
             }
-            changeOcc(2, o, r, 0);
+            changeOcc(2, unit, target, 0);
             return;
         }
     }
-    ReadySetUpWaza(o);
-    if (distanceForBattle(r, o) == 1) {
-        changeOcc(3, o, r, 0);
+    ReadySetUpWaza(unit);
+    if (distanceForBattle(target, unit) == 1) {
+        changeOcc(3, unit, target, 0);
         return;
     }
-    changeOcc(2, o, r, 0);
+    changeOcc(2, unit, target, 0);
 }

@@ -1,22 +1,22 @@
 #include "m2c.h"
+#include "ov123_state.h"
 
-M2C_UNK WifiSetupDwcError_Set(M2C_UNK, M2C_UNK);      /* extern */
-extern void *data_ov123_020e4770;
+s32 WifiSetupDwcError_Set(s32, s32);
 
-void WifiSetupServer_OnLoginResult(s32 arg0, s32 arg1) {
-    M2C_UNK (*temp_r3)(s32, s32, s32);
+void WifiSetupServer_OnLoginResult(s32 errorCode, s32 result) {
+    s32 (*callback)(s32, s32, s32);
 
-    M2C_FIELD(data_ov123_020e4770, s32 *, 0xDF0) = arg1;
-    M2C_FIELD(data_ov123_020e4770, s32 *, 0xDFC) = 2;
-    if (arg0 == 0) {
-        M2C_FIELD(data_ov123_020e4770, s32 *, 0xDFC) = 3;
+    sServer->unk_DF0    = result;
+    sServer->loginState = 2;
+    if (errorCode == 0) {
+        sServer->loginState = 3;
     } else {
-        M2C_FIELD(data_ov123_020e4770, s32 *, 0xDFC) = 0;
+        sServer->loginState = 0;
         WifiSetupDwcError_Set(6, -0xA);
     }
-    temp_r3 = M2C_FIELD(data_ov123_020e4770, M2C_UNK(**)(s32, s32, s32), 0xE00);
-    if (temp_r3 == NULL) {
+    callback = M2C_FIELD(sServer, s32(**)(s32, s32, s32), 0xE00);
+    if (callback == NULL) {
         return;
     }
-    temp_r3(arg0, arg1, M2C_FIELD(data_ov123_020e4770, s32 *, 0xE04));
+    callback(errorCode, result, sServer->loginArg);
 }

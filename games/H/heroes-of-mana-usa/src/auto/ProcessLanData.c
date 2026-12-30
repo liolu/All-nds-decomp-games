@@ -17,7 +17,7 @@ struct Ctx {
     s32 sock;
     u32 time;
 };
-extern s32 data_ov123_020e1634;
+extern s32 sSbNullServer;
 s32 CanReceiveOnSocket(s32);
 s32 recvfrom(s32, void *, s32, s32, SockAddr *, s32 *);
 s32 SBServerListFindServerByIP(Ctx *, s32, s32);
@@ -49,7 +49,7 @@ s32 ProcessLanData(Ctx *ctx) {
         closesocket(ctx->sock);
         ctx->sock  = -1;
         ctx->state = 1;
-        ctx->cb(ctx, 3, data_ov123_020e1634, ctx->arg494);
+        ctx->cb(ctx, 3, sSbNullServer, ctx->arg494);
     }
     return 0;
 }

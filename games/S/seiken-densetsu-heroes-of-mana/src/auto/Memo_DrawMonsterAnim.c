@@ -44,8 +44,8 @@ typedef struct {
     u32 unk_ab1 : 24;
 } Work;
 
-extern Anim data_ov117_020ec010;
-extern Work data_ov117_020ed4c0;
+extern Anim sMemoMonsterView;
+extern Work sMemoWork;
 
 static inline void setOam(u32 n, s32 x, s32 y, s32 prio, u32 hflip, u32 vflip, u32 size, u32 shape, s32 tile, s32 pal) {
     u32 form;
@@ -56,7 +56,7 @@ static inline void setOam(u32 n, s32 x, s32 y, s32 prio, u32 hflip, u32 vflip, u
     form |= size << 30;
     flip = hflip << 28;
     flip |= vflip << 29;
-    o     = &data_ov117_020ed4c0.oam[n];
+    o     = &sMemoWork.oam[n];
     o->w0 = flip | ((form | (y & 0xff)) | ((x & 0x1ff) << 16));
     o->w4 = (tile | (prio << 10)) | (pal << 12);
 }
@@ -77,34 +77,33 @@ void Memo_DrawMonsterAnim(s32 x, s32 y, s32 anim, s32 prio) {
     s32 rnd;
 
     anim--;
-    n     = data_ov117_020ec010.anims[anim].count;
-    start = data_ov117_020ec010.anims[anim].start;
+    n     = sMemoMonsterView.anims[anim].count;
+    start = sMemoMonsterView.anims[anim].start;
     sum   = 0;
     for (i = 0; i < n; i++) {
-        sum += data_ov117_020ec010.choices[start + i].count;
+        sum += sMemoMonsterView.choices[start + i].count;
     }
     rnd = *(s32 *) 0x027ffc3c % sum;
     acc = 0;
     for (j = 0; j < n; j++) {
-        acc += data_ov117_020ec010.choices[start + j].count;
+        acc += sMemoMonsterView.choices[start + j].count;
         if (rnd < acc) {
             break;
         }
     }
-    cell      = data_ov117_020ec010.choices[start + j].start;
-    k         = data_ov117_020ec010.cells[cell].start;
-    cellCount = data_ov117_020ec010.cells[cell].count;
+    cell      = sMemoMonsterView.choices[start + j].start;
+    k         = sMemoMonsterView.cells[cell].start;
+    cellCount = sMemoMonsterView.cells[cell].count;
     base      = k;
     for (j = 0; j < cellCount; j++) {
-        c = data_ov117_020ed4c0.oamCount;
+        c = sMemoWork.oamCount;
         if (c >= 0x80) {
             return;
         }
-        setOam(c, x + data_ov117_020ec010.parts[base + j].x, y + data_ov117_020ec010.parts[base + j].y, prio,
-               data_ov117_020ec010.parts[k].attr.hflip, data_ov117_020ec010.parts[k].attr.vflip,
-               data_ov117_020ec010.parts[k].attr.size, data_ov117_020ec010.parts[k].attr.shape,
-               (data_ov117_020ec010.parts[base + j].tile + 0x570) / 2, 0xb);
-        data_ov117_020ed4c0.oamCount++;
+        setOam(c, x + sMemoMonsterView.parts[base + j].x, y + sMemoMonsterView.parts[base + j].y, prio,
+               sMemoMonsterView.parts[k].attr.hflip, sMemoMonsterView.parts[k].attr.vflip, sMemoMonsterView.parts[k].attr.size,
+               sMemoMonsterView.parts[k].attr.shape, (sMemoMonsterView.parts[base + j].tile + 0x570) / 2, 0xb);
+        sMemoWork.oamCount++;
         k++;
     }
 }

@@ -1,4 +1,4 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-char data_ov003_020a9fe4[4] = "%s\n";
+char sFmtStateLine[4] = "%s\n";

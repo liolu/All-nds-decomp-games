@@ -18,7 +18,7 @@ u16 WM_GetNextTgid(void) {
         TGID_DEFAULT = (1 << 16)
     };
 
-    if (data_02035cd0 == (u32) TGID_DEFAULT) {
+    if (data_02035cd0 == TGID_DEFAULT) {
         RTCTime rt[1];
         RTC_Init();
         if (RTC_GetTime(rt) == 0) {

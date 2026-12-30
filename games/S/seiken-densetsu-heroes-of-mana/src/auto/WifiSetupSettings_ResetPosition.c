@@ -1,21 +1,21 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK WifiSetupApp_GetScreenArgs(M2C_UNK, s32 *);        /* extern */
-M2C_UNK WifiSetupConnections_GetEdit();                      /* extern */
-extern s8 data_ov123_020dfb24;
-extern s8 data_ov123_020dfb2c;
-extern s16 data_ov123_020dfb30;
+s32 WifiSetupApp_GetScreenArgs(s32, s32 *);
+s32 WifiSetupConnections_GetEdit();
+extern s8 sSettingsCursorItem;
+extern s8 sSettingsCursorRow;
+extern s16 sSettingsScroll;
 
 void WifiSetupSettings_ResetPosition(void) {
-    s32 sp0;
+    s32 fromMenu;
 
     WifiSetupConnections_GetEdit();
-    WifiSetupApp_GetScreenArgs(0, &sp0);
-    if (sp0 != 0) {
+    WifiSetupApp_GetScreenArgs(0, &fromMenu);
+    if (fromMenu != 0) {
         return;
     }
-    data_ov123_020dfb30 = 0;
-    data_ov123_020dfb24 = 0;
-    data_ov123_020dfb2c = 0;
+    sSettingsScroll     = 0;
+    sSettingsCursorItem = 0;
+    sSettingsCursorRow  = 0;
 }

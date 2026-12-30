@@ -1,11 +1,11 @@
 #include "m2c.h"
 
-M2C_UNK changeOcc(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-s32 distanceForBattle(M2C_UNK, M2C_UNK);          /* extern */
+s32 changeOcc(s32, s32, s32, s32);
+s32 distanceForBattle(s32, s32);
 
-void UnitLogicB_OnHit_AttackIfInRange(M2C_UNK arg0, M2C_UNK arg1) {
-    if (distanceForBattle(arg1, arg0) != 1) {
+void UnitLogicB_OnHit_AttackIfInRange(s32 self, s32 attacker) {
+    if (distanceForBattle(attacker, self) != 1) {
         return;
     }
-    changeOcc(3, arg0, arg1, 0);
+    changeOcc(3, self, attacker, 0);
 }

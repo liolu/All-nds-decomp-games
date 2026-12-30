@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-extern u16 data_ov123_020d8468[];
+extern u16 sCharConvTable[];
 
 u16 WifiSetupText_ConvertChar(s32 c) {
     u16 i;
@@ -21,7 +21,7 @@ u16 WifiSetupText_ConvertChar(s32 c) {
     do {
         n = 0;
         do {
-            if (c == data_ov123_020d8468[k]) {
+            if (c == sCharConvTable[k]) {
                 return (i << 8) | (i >> 8);
             }
             n++;

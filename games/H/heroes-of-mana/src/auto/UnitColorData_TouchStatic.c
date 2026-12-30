@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK UnitColorData_GetStaticClassSlot();                      /* extern */
+s32 UnitColorData_GetStaticClassSlot();
 
 void UnitColorData_TouchStatic(void) {
     UnitColorData_GetStaticClassSlot();

@@ -12,10 +12,10 @@ typedef struct F {
 void MIi_CpuClear32(s32, void *, s32);
 void MIi_CpuCopy32(void *, void *, s32);
 
-void DWCi_AC_SortFoundAp(s32 arg0, u8 *arg1) {
-    F sp8;
-    E sp4;
-    F *sp0;
+void DWCi_AC_SortFoundAp(s32 index, u8 *work) {
+    F tmpEntry;
+    E tmpInfo;
+    F *entries;
     E *r11;
     F *t11;
     s32 r10;
@@ -24,25 +24,25 @@ void DWCi_AC_SortFoundAp(s32 arg0, u8 *arg1) {
     E *r7;
     F *r6;
 
-    r10 = arg0;
-    tab = (E *) (arg1 + 0x444);
-    sp0 = (F *) (arg1 + 0x470);
-    r9  = r10 - 1;
+    r10     = index;
+    tab     = (E *) (work + 0x444);
+    entries = (F *) (work + 0x470);
+    r9      = r10 - 1;
     if (r9 >= 0) {
-        r6 = &sp0[r9];
+        r6 = &entries[r9];
         r7 = &tab[r9];
         do {
             if (tab[r10].b < tab[r9].b) {
                 break;
             }
-            MIi_CpuCopy32(r7, &sp4, 4);
+            MIi_CpuCopy32(r7, &tmpInfo, 4);
             r11 = &tab[r10];
             MIi_CpuCopy32(r11, r7, 4);
-            MIi_CpuCopy32(&sp4, r11, 4);
-            MIi_CpuCopy32(r6, &sp8, 0xC0);
-            t11 = &sp0[r10];
+            MIi_CpuCopy32(&tmpInfo, r11, 4);
+            MIi_CpuCopy32(r6, &tmpEntry, 0xC0);
+            t11 = &entries[r10];
             MIi_CpuCopy32(t11, r6, 0xC0);
-            MIi_CpuCopy32(&sp8, t11, 0xC0);
+            MIi_CpuCopy32(&tmpEntry, t11, 0xC0);
             r10 = r9;
             r7--;
             r6--;
@@ -50,5 +50,5 @@ void DWCi_AC_SortFoundAp(s32 arg0, u8 *arg1) {
         } while (r9 >= 0);
     }
     MIi_CpuClear32(0, &tab[0xA], 4);
-    MIi_CpuClear32(0, (u8 *) sp0 + 0x780, 0xC0);
+    MIi_CpuClear32(0, (u8 *) entries + 0x780, 0xC0);
 }

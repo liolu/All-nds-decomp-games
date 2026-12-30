@@ -1,9 +1,9 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK WifiSetupButtonBar_SelectIfNone(M2C_UNK);               /* extern */
-s32 WifiSetupAoss_IsLidClosed();                          /* extern */
-s32 DWCi_IPTlCheckTrigger(M2C_UNK);                   /* extern */
+s32 WifiSetupButtonBar_SelectIfNone(s32);
+s32 WifiSetupAoss_IsLidClosed();
+s32 DWCi_IPTlCheckTrigger(s32);
 
 void WifiSetupAoss_HandleInput(void) {
     if (DWCi_IPTlCheckTrigger(2) != 0) {

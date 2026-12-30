@@ -1,25 +1,25 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-extern u8 data_ov123_020d992c[];
-extern u32 data_ov123_020d99ac[];
+extern u8 kMd5IndexTable[];
+extern u32 kMd5Table[];
 
 void CPSi_md5_CopyBlock(u32 *, const void *, s32);
 
 static inline u32 FF(u32 a, u32 b, u32 c, u32 d, u32 *x, s32 k, u32 s) {
-    a += (d ^ (b & (c ^ d))) + x[data_ov123_020d992c[k]] + data_ov123_020d99ac[k];
+    a += (d ^ (b & (c ^ d))) + x[kMd5IndexTable[k]] + kMd5Table[k];
     return b + ((a << s) | (a >> (32 - s)));
 }
 static inline u32 GG(u32 a, u32 b, u32 c, u32 d, u32 *x, s32 k, u32 s) {
-    a += (c ^ (d & (b ^ c))) + x[data_ov123_020d992c[k]] + data_ov123_020d99ac[k];
+    a += (c ^ (d & (b ^ c))) + x[kMd5IndexTable[k]] + kMd5Table[k];
     return b + ((a << s) | (a >> (32 - s)));
 }
 static inline u32 HH(u32 a, u32 b, u32 c, u32 d, u32 *x, s32 k, u32 s) {
-    a += (d ^ (b ^ c)) + x[data_ov123_020d992c[k]] + data_ov123_020d99ac[k];
+    a += (d ^ (b ^ c)) + x[kMd5IndexTable[k]] + kMd5Table[k];
     return b + ((a << s) | (a >> (32 - s)));
 }
 static inline u32 II(u32 a, u32 b, u32 c, u32 d, u32 *x, s32 k, u32 s) {
-    a += (c ^ (b | ~d)) + x[data_ov123_020d992c[k]] + data_ov123_020d99ac[k];
+    a += (c ^ (b | ~d)) + x[kMd5IndexTable[k]] + kMd5Table[k];
     return b + ((a << s) | (a >> (32 - s)));
 }
 

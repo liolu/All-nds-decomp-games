@@ -1,19 +1,18 @@
 /* compiler: 2.0/sp1p5 -O2,p */
-/* near start: 3 diffs with profile "2.0/sp1p5 -O2,p" */
 typedef struct {
     int v;
-} W;
-extern void Fx32_CosDeg(int *, W);
-extern void Fx32_SinDeg(int *, W);
+} Fx32;
+extern void Fx32_CosDeg(int *, Fx32);
+extern void Fx32_SinDeg(int *, Fx32);
 extern void G3_RotX(int, int);
-void GEngine_RotateX(int u, W w, ...) {
-    int s[4];
-    if (w.v == 0) {
+void GEngine_RotateX(int engine, Fx32 angle, ...) {
+    int trig[4];
+    if (angle.v == 0) {
         return;
     }
-    Fx32_CosDeg(&s[2], w);
-    s[0] = s[2];
-    Fx32_SinDeg(&s[3], w);
-    s[1] = s[3];
-    G3_RotX(s[3] >> 4, s[0] >> 4);
+    Fx32_CosDeg(&trig[2], angle);
+    trig[0] = trig[2];
+    Fx32_SinDeg(&trig[3], angle);
+    trig[1] = trig[3];
+    G3_RotX(trig[3] >> 4, trig[0] >> 4);
 }

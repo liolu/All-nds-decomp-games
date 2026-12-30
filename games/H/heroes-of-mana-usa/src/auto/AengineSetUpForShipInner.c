@@ -1,4 +1,6 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
+#include "hwregs.h"
 #include "m2c.h"
 
 typedef struct {
@@ -12,11 +14,6 @@ typedef struct {
     u16 h8;
     u16 ha;
 } ShipH;
-
-typedef struct {
-    u8 pad[0x100 + 0x54];
-    u16 h154;
-} Ctl;
 
 void MTX_Identity22_(void *);
 void G3X_Init(void);
@@ -47,8 +44,8 @@ void GX_LoadBG3Scr(void *, s32, s32);
 void G2x_SetBGyAffine_(volatile u16 *, void *, s32, s32, s32, s32);
 void G2x_SetBlendAlpha_(volatile u32 *, s32, s32, s32, s32);
 
-extern u8 *data_ov109_020ea320;
-extern Ctl *data_ov000_0205154c;
+extern u8 *gShipScreen;
+extern DisplayWork *gDisplay;
 
 void AengineSetUpForShipInner(void) {
     s32 s20;
@@ -60,7 +57,7 @@ void AengineSetUpForShipInner(void) {
     s32 s8;
     s32 mtx[4];
     void *buf;
-    volatile u32 *disp = (volatile u32 *) 0x04000000;
+    volatile u32 *disp = (volatile u32 *) REG_DISPCNT_ADDR;
     volatile u16 *bg;
 
     MTX_Identity22_(mtx);
@@ -76,37 +73,37 @@ void AengineSetUpForShipInner(void) {
     GX_SetBankForBGExtPltt(0x10);
     GX_SetBankForOBJExtPltt(0x20);
     GX_SetGraphicsMode(1, 5, 0);
-    GXx_SetMasterBrightness_((volatile u16 *) 0x0400006C, -16);
-    GXx_SetMasterBrightness_((volatile u16 *) 0x0400106C, -16);
-    *(volatile s32 *) 0x04000010 = 0;
-    *(volatile s32 *) 0x04000014 = 0;
-    *(volatile u16 *) 0x04000050 = 0;
-    buf                          = ReadShipsFile(0, 0, &s20);
+    GXx_SetMasterBrightness_((volatile u16 *) REG_MASTER_BRIGHT_ADDR, -16);
+    GXx_SetMasterBrightness_((volatile u16 *) REG_DB_MASTER_BRIGHT_ADDR, -16);
+    *(volatile s32 *) REG_BG0OFS_ADDR = 0;
+    *(volatile s32 *) REG_BG1OFS_ADDR = 0;
+    *(volatile u16 *) REG_BLDCNT_ADDR = 0;
+    buf                               = ReadShipsFile(0, 0, &s20);
     GX_BeginLoadBGExtPltt();
     DC_FlushAll();
     GX_LoadBGExtPltt(buf, 0x4000, s20);
     GX_LoadBGExtPltt(buf, 0x6000, s20);
     GX_EndLoadBGExtPltt();
-    ((Ship *) data_ov109_020ea320)->w35c = OS_AllocFromHeap(0, -1, 0x20);
-    MIi_CpuCopy16((u8 *) buf + 0x80, ((Ship *) data_ov109_020ea320)->w35c, 0x20);
+    ((Ship *) gShipScreen)->w35c = OS_AllocFromHeap(0, -1, 0x20);
+    MIi_CpuCopy16((u8 *) buf + 0x80, ((Ship *) gShipScreen)->w35c, 0x20);
     if (buf != 0) {
         OS_FreeToHeap(0, -1, buf);
     }
-    ((Ship *) data_ov109_020ea320)->w360 = ReadShipsFile(0, 1, &s20);
-    buf                                  = ReadShipsFile(0, 2, &s1c);
-    ((ShipH *) data_ov109_020ea320)->ha  = s1c / 32;
+    ((Ship *) gShipScreen)->w360 = ReadShipsFile(0, 1, &s20);
+    buf                          = ReadShipsFile(0, 2, &s1c);
+    ((ShipH *) gShipScreen)->ha  = s1c / 32;
     DC_FlushAll();
     GX_LoadBGPltt(buf, 0, s1c);
     if (buf != 0) {
         OS_FreeToHeap(0, -1, buf);
     }
-    *disp                               = *disp & ~0x38000000;
-    *disp                               = *disp & ~0x07000000;
-    bg                                  = (volatile u16 *) 0x04000008;
-    *bg                                 = (*bg & 0x43) | 4;
-    *bg                                 = (*bg & ~3) | 3;
-    buf                                 = ReadShipsCompFile(1, 1, &s18);
-    ((ShipH *) data_ov109_020ea320)->h8 = s18 / 32;
+    *disp = *disp & ~0x38000000;
+    *disp &= ~0x07000000;
+    bg                          = (volatile u16 *) REG_BG0CNT_ADDR;
+    *bg                         = (*bg & 0x43) | 4;
+    *bg                         = (*bg & ~3) | 3;
+    buf                         = ReadShipsCompFile(1, 1, &s18);
+    ((ShipH *) gShipScreen)->h8 = s18 / 32;
     DC_FlushAll();
     GX_LoadBG0Char(buf, 0, s18);
     if (buf != 0) {
@@ -118,9 +115,9 @@ void AengineSetUpForShipInner(void) {
     if (buf != 0) {
         OS_FreeToHeap(0, -1, buf);
     }
-    bg    = (volatile u16 *) 0x0400000A;
-    *bg   = (*bg & 0x43) | 0x304 | 0x400;
-    *bg   = *bg & ~3;
+    bg  = (volatile u16 *) REG_BG1CNT_ADDR;
+    *bg = (*bg & 0x43) | 0x304 | 0x400;
+    *bg &= ~3;
     bg[1] = (bg[1] & 0x43) | 0x110 | 0x4000;
     bg[1] = (bg[1] & ~3) | 3;
     G2x_SetBGyAffine_(bg + 11, mtx, 0, 0, 0, 0);
@@ -136,7 +133,7 @@ void AengineSetUpForShipInner(void) {
     if (buf != 0) {
         OS_FreeToHeap(0, -1, buf);
     }
-    bg  = (volatile u16 *) 0x0400000E;
+    bg  = (volatile u16 *) REG_BG3CNT_ADDR;
     *bg = (*bg & 0x43) | 0x210 | 0x6000;
     *bg = (*bg & ~3) | 3;
     G2x_SetBGyAffine_(bg + 17, mtx, 0, 0, 0, 0);
@@ -147,6 +144,6 @@ void AengineSetUpForShipInner(void) {
         OS_FreeToHeap(0, -1, buf);
     }
     *disp = (*disp & ~0x1F00) | 0x1D00;
-    G2x_SetBlendAlpha_((volatile u32 *) 0x04000050, 1, 12, 12, 5);
-    data_ov000_0205154c->h154 = 0x1D;
+    G2x_SetBlendAlpha_((volatile u32 *) REG_BLDCNT_ADDR, 1, 12, 12, 5);
+    gDisplay->mainPlaneMask = 0x1D;
 }

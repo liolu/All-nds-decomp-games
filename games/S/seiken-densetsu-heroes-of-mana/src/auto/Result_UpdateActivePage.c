@@ -1,16 +1,16 @@
 #include "m2c.h"
-extern u8 data_ov116_020e22a8[];
+extern u8 sResultWork[];
 void Result_UpdateRewardPageStub(void);
 void Result_UpdateStatsPageStub(void);
 
-typedef struct {
-    u32 lo : 8;
-    u32 hi : 24;
-} Bf;
+typedef struct PageBits {
+    u32 page : 8;
+    u32 unk_8 : 24;
+} PageBits;
 
 void Result_UpdateActivePage(void) {
-    Bf *p = (Bf *) (data_ov116_020e22a8 + 0x9a8);
-    switch (p->lo) {
+    PageBits *bits = (PageBits *) (sResultWork + 0x9a8);
+    switch (bits->page) {
         case 1:
             Result_UpdateRewardPageStub();
             break;

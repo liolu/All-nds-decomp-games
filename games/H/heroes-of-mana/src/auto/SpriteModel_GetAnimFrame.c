@@ -1,5 +1,5 @@
 #include "m2c.h"
 
-void SpriteModel_GetAnimFrame(void *arg0) {
-    (*(M2C_UNK(**)(void *))(*(u8 **) (*(void **) ((u8 *) arg0 + 0x60)) + 0x3C))((*(void **) ((u8 *) arg0 + 0x60)));
+void SpriteModel_GetAnimFrame(void *self) {
+    (*(s32(**)(void *))(*(u8 **) (*(void **) ((u8 *) self + 0x60)) + 0x3C))((*(void **) ((u8 *) self + 0x60)));
 }

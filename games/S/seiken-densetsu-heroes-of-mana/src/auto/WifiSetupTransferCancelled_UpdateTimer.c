@@ -1,13 +1,13 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK WifiSetupApp_SetStateFunc(M2C_UNK *);             /* extern */
-extern u8 data_ov123_020dfae4;
-extern M2C_UNK WifiSetupTransferCancelled_FadeOut;
+s32 WifiSetupApp_SetStateFunc(s32 *);
+extern u8 sTransferCancelledTimer;
+extern s32 WifiSetupTransferCancelled_FadeOut;
 
 void WifiSetupTransferCancelled_UpdateTimer(void) {
-    data_ov123_020dfae4 += 1;
-    if ((u32) data_ov123_020dfae4 < 0x78U) {
+    sTransferCancelledTimer += 1;
+    if ((u32) sTransferCancelledTimer < 0x78U) {
         return;
     }
     WifiSetupApp_SetStateFunc(&WifiSetupTransferCancelled_FadeOut);

@@ -21,7 +21,7 @@ Req *SOCLi_CreateCommandPacket(void *, Conn *, s32);
 s32 SOCL_SocketIsInvalid(void);
 extern void SOCLi_ListenAcceptCallBack(void);
 
-s32 SOCL_ListenAccept(Conn *c, s32 arg1, s32 arg2) {
+s32 SOCL_ListenAccept(Conn *c, s32 remotePort, s32 remoteIp) {
     s32 ok;
     s32 st;
     Req *r;
@@ -55,8 +55,8 @@ s32 SOCL_ListenAccept(Conn *c, s32 arg1, s32 arg2) {
     }
     r      = SOCLi_CreateCommandPacket(SOCLi_ListenAcceptCallBack, c, c->f72);
     r->f10 = c->f74;
-    r->f14 = arg1;
-    r->f18 = arg2;
+    r->f14 = remotePort;
+    r->f18 = remoteIp;
     c->flags |= 2;
     return SOCLi_ExecCommandPacketInRecvPipe(c, r);
 }

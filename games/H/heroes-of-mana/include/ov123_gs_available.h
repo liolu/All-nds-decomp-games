@@ -31,8 +31,8 @@ typedef struct GSIACState {
 #define MAX_RETRIES 1
 #define TIMEOUT_TIME 2000
 
-extern GSIACState data_ov123_020e0df8;  /* AC */
-extern GSIACResult data_ov123_020e0d74; /* __GSIACResult */
+extern GSIACState sAvailableCheck;  /* AC */
+extern GSIACResult gsiAvailableResult; /* __GSIACResult */
 
 int CanReceiveOnSocket(int sock); /* CanReceiveOnSocket */
 int recvfrom(int sock, char *buf, int len, int flags, SOCKADDR_IN *from, int *fromLen); /* recvfrom */

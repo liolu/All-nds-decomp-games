@@ -23,17 +23,17 @@ typedef struct {
     OamEnt e[128];
 } OamBuf;
 
-extern OamCtl data_ov119_020f2238;
-extern OamBuf data_ov119_020f226c;
+extern OamCtl sEventWork;
+extern OamBuf sEventOamState;
 
-void Event_AddOamEntry(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
+void Event_AddOamEntry(s32 x, s32 y, s32 paletteNo, s32 charNo, s32 effect, s32 shape, s32 priority, s32 objMode) {
     OamEnt *e;
-    u32 idx = data_ov119_020f2238.cnt.n;
+    u32 idx = sEventWork.cnt.n;
     if (idx >= 0x80) {
         return;
     }
-    e      = &data_ov119_020f226c.e[idx];
-    e->a01 = arg4 | (arg5 | ((arg1 & 0xFF) | (arg7 << 10)) | ((u32) (arg0 << 23) >> 7));
-    e->a2  = arg3 | (arg6 << 10) | (arg2 << 12);
-    data_ov119_020f226c.cnt.n++;
+    e      = &sEventOamState.e[idx];
+    e->a01 = effect | (shape | ((y & 0xFF) | (objMode << 10)) | ((u32) (x << 23) >> 7));
+    e->a2  = charNo | (priority << 10) | (paletteNo << 12);
+    sEventOamState.cnt.n++;
 }

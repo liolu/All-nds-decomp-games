@@ -1,34 +1,32 @@
-/* near start: 6 diffs with profile "2.0/sp1p5" */
-/* near start: 8 diffs with profile "2.0/sp1p5" */
 #include "m2c.h"
-typedef struct Ent {
+typedef struct ButtonRect {
     u16 x;
     u16 y;
-    u16 w;
-    u16 h;
-    u32 kind : 1;
+    u16 width;
+    u16 height;
+    u32 screen : 1;
     u32 mask : 16;
     u32 id : 15;
-} Ent;
-extern Ent data_ov115_020e3014[];
-s32 Option_HitTestButtons(s32 px, s32 py, s32 start, s32 end, s32 kind, s32 mask) {
-    Ent *e;
-    Ent *f;
-    if (start < end) {
-        e = &data_ov115_020e3014[start];
-        f = e;
+} ButtonRect;
+extern ButtonRect gOptionButtonTable[];
+s32 Option_HitTestButtons(s32 x, s32 y, s32 first, s32 end, s32 screen, s32 mask) {
+    ButtonRect *button;
+    ButtonRect *attr;
+    if (first < end) {
+        button = &gOptionButtonTable[first];
+        attr   = button;
         do {
-            s32 x0 = e->x;
-            s32 x1 = x0 + e->w;
-            s32 y0 = e->y;
-            s32 y1 = y0 + e->h;
-            if (f->kind == kind && (f->mask & mask) != 0 && px > x0 && px < x1 && py > y0 && py < y1) {
-                return data_ov115_020e3014[start].id;
+            s32 left   = button->x;
+            s32 right  = left + button->width;
+            s32 top    = button->y;
+            s32 bottom = top + button->height;
+            if (attr->screen == screen && (attr->mask & mask) != 0 && x > left && x < right && y > top && y < bottom) {
+                return gOptionButtonTable[first].id;
             }
-            e++;
-            f++;
-            start++;
-        } while (start < end);
+            button++;
+            attr++;
+            first++;
+        } while (first < end);
     }
     return -1;
 }

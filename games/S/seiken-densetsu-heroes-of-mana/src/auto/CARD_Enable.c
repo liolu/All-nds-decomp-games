@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-extern s32 data_0203c4dc;
+extern s32 CARD_EnableFlag;
 
-void CARD_Enable(s32 arg0) {
-    data_0203c4dc = arg0;
+void CARD_Enable(s32 enable) {
+    CARD_EnableFlag = enable;
 }

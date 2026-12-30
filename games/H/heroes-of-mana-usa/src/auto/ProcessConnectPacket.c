@@ -1,38 +1,38 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK SendConnectAck(void *, M2C_UNK);       /* extern */
-M2C_UNK NNCancel(s32);                   /* extern */
-M2C_UNK SendPingPacket(void *);                /* extern */
+s32 SendConnectAck(void *, s32);
+s32 NNCancel(s32);
+s32 SendPingPacket(void *);
 
-void ProcessConnectPacket(void *arg0, void *arg1, M2C_UNK arg2) {
-    M2C_UNK var_r0;
-    u16 temp_r2;
-    u8 temp_r1;
+void ProcessConnectPacket(void *negotiator, void *packet, s32 fromAddr) {
+    s32 result;
+    u16 port;
+    u8 finished;
 
-    if (M2C_FIELD(arg1, u8 *, 0x13) == 0) {
-        SendConnectAck(arg0, arg2);
+    if (M2C_FIELD(packet, u8 *, 0x13) == 0) {
+        SendConnectAck(negotiator, fromAddr);
     }
-    if ((s32) M2C_FIELD(arg0, s32 *, 0x10) >= 2) {
+    if ((s32) M2C_FIELD(negotiator, s32 *, 0x10) >= 2) {
         return;
     }
-    temp_r1 = M2C_FIELD(arg1, u8 *, 0x13);
-    if (temp_r1 != 0) {
-        var_r0 = 3;
-        if (temp_r1 == 1) {
-            var_r0 = 1;
-        } else if (temp_r1 == 2) {
-            var_r0 = 2;
+    finished = M2C_FIELD(packet, u8 *, 0x13);
+    if (finished != 0) {
+        result = 3;
+        if (finished == 1) {
+            result = 1;
+        } else if (finished == 2) {
+            result = 2;
         }
-        M2C_FIELD(arg0, M2C_UNK(**)(M2C_UNK, M2C_UNK, M2C_UNK, s32), 0x38)(var_r0, -1, 0, M2C_FIELD(arg0, s32 *, 0x3C));
-        NNCancel(M2C_FIELD(arg0, s32 *, 8));
+        M2C_FIELD(negotiator, s32(**)(s32, s32, s32, s32), 0x38)(result, -1, 0, M2C_FIELD(negotiator, s32 *, 0x3C));
+        NNCancel(M2C_FIELD(negotiator, s32 *, 8));
         return;
     }
-    M2C_FIELD(arg0, s32 *, 0x2C) = (s32) M2C_FIELD(arg1, s32 *, 0xC);
-    temp_r2                      = M2C_FIELD(arg1, u16 *, 0x10);
-    M2C_FIELD(arg0, s16 *, 0x30) = (s16) ((u8) ((s32) temp_r2 >> 8) | ((temp_r2 << 8) & 0xFF00));
-    M2C_FIELD(arg0, s32 *, 0x20) = 0;
-    M2C_FIELD(arg0, s32 *, 0x10) = 2;
-    M2C_FIELD(arg0, M2C_UNK(**)(s32, s32), 0x34)(M2C_FIELD(arg0, s32 *, 0x10), M2C_FIELD(arg0, s32 *, 0x3C));
-    SendPingPacket(arg0);
+    M2C_FIELD(negotiator, s32 *, 0x2C) = M2C_FIELD(packet, s32 *, 0xC);
+    port                               = M2C_FIELD(packet, u16 *, 0x10);
+    M2C_FIELD(negotiator, s16 *, 0x30) = (s16) ((u8) ((s32) port >> 8) | ((port << 8) & 0xFF00));
+    M2C_FIELD(negotiator, s32 *, 0x20) = 0;
+    M2C_FIELD(negotiator, s32 *, 0x10) = 2;
+    M2C_FIELD(negotiator, s32(**)(s32, s32), 0x34)(M2C_FIELD(negotiator, s32 *, 0x10), M2C_FIELD(negotiator, s32 *, 0x3C));
+    SendPingPacket(negotiator);
 }

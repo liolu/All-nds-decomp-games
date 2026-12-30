@@ -2,36 +2,36 @@
 #include "m2c.h"
 
 typedef struct {
-    s32 n;
-    s32 v[16];
-    s32 f[16];
-} Det;
+    s32 count;
+    s32 types[16];
+    s32 locked[16];
+} FacilityList;
 
 s32 GetCanBuildHouseDetail(s32 a, s32 *b);
 
-s32 GetCanBuildHouse(s32 arg0, s32 *out) {
-    Det d;
+s32 GetCanBuildHouse(s32 kuniNo, s32 *out) {
+    FacilityList list;
     s32 i;
-    s32 flag;
-    s32 v;
+    s32 addedMagic;
+    s32 type;
 
-    if (GetCanBuildHouseDetail(arg0, (s32 *) &d) == 0) {
+    if (GetCanBuildHouseDetail(kuniNo, (s32 *) &list) == 0) {
         return 0;
     }
-    *out = 0;
-    flag = 0;
-    for (i = 0; i < d.n; i++) {
-        if (d.f[i] == 0) {
-            v = d.v[i];
-            if (v >= 8) {
-                if (flag == 0) {
+    *out       = 0;
+    addedMagic = 0;
+    for (i = 0; i < list.count; i++) {
+        if (list.locked[i] == 0) {
+            type = list.types[i];
+            if (type >= 8) {
+                if (addedMagic == 0) {
                     out[*out + 1] = 8;
-                    *out          = *out + 1;
-                    flag          = 1;
+                    *out += 1;
+                    addedMagic = 1;
                 }
             } else {
-                out[*out + 1] = v;
-                *out          = *out + 1;
+                out[*out + 1] = type;
+                *out += 1;
             }
         }
     }

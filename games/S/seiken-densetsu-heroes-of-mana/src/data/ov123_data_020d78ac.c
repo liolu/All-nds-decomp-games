@@ -1,4 +1,4 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-char data_ov123_020d78ac[16] = "ALLOC DWCauth";
+char kDwcAllocDWCauth[16] = "ALLOC DWCauth";

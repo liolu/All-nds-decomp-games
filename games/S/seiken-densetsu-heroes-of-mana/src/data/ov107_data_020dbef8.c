@@ -1,3 +1,3 @@
 #include "m2c.h"
 #pragma explicit_zero_data on
-u32 data_ov107_020dbef8[1] = {0};
+u32 gUnitLogicSiteTable[1] = {0};

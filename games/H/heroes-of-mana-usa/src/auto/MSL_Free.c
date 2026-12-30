@@ -1,9 +1,9 @@
 #include "m2c.h"
 
-M2C_UNK OSi_FreeStackAlloc();
+s32 OSi_FreeStackAlloc();
 
-void MSL_Free(s32 arg0) {
-    if (arg0 == 0) {
+void MSL_Free(s32 ptr) {
+    if (ptr == 0) {
         return;
     }
     OSi_FreeStackAlloc();

@@ -1,25 +1,25 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-s32 has_method(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
+s32 has_method(u8 *list, s32 count, s32 entrySize, s32 method) {
     s32 i;
-    s32 v;
-    u8 *p;
+    s32 value;
+    u8 *entry;
 
     i = 0;
-    if (arg1 > 0) {
-        p = arg0;
+    if (count > 0) {
+        entry = list;
         do {
-            v = (p[0] << 8) + p[1];
-            if (arg2 == 3) {
-                v = p[2] + (v << 8);
+            value = (entry[0] << 8) + entry[1];
+            if (entrySize == 3) {
+                value = entry[2] + (value << 8);
             }
-            if (v == arg3) {
+            if (value == method) {
                 return 1;
             }
             i += 1;
-            p += arg2;
-        } while (i < arg1);
+            entry += entrySize;
+        } while (i < count);
     }
     return 0;
 }

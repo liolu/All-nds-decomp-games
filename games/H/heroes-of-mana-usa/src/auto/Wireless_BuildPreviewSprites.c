@@ -1,99 +1,63 @@
 /* compiler: 2.0/sp1p5 -flag no-opt_strength_reduction */
-/* MATCH (postsched.py, 2026-12-15): shp built in a multi-def local inside setattr = codegen order cp, cn, eff, shp, x, y for
- * the pre-RA pressure-mode ties; f declared before fcnt (s32) for the j/fcnt/f registers */
+#include "hwregs.h"
 #include "m2c.h"
+#include "ov121_state.h"
 
-typedef struct Pair3e0 {
-    u16 start;
-    u16 count;
-} Pair3e0;
-
-typedef struct Attr3e0 {
-    u16 pal : 8;
-    u16 hflip : 1;
-    u16 vflip : 1;
-    u16 shape : 2;
-    u16 size : 2;
-    u16 rest : 2;
-} Attr3e0;
-
-typedef struct Frame3e0 {
-    s16 x;
-    s16 y;
-    u16 tile;
-    Attr3e0 attr;
-} Frame3e0;
-
-typedef struct Oam3e0 {
-    u32 a01;
-    u16 a2;
-    u16 pad;
-} Oam3e0;
-
-typedef struct Glob3e0 {
-    u8 pad0[0x1c];
-    s32 n;
-    u8 pad20[4];
-    Oam3e0 oam[16];
-    Pair3e0 *anims;
-    Frame3e0 *frames;
-    Pair3e0 *groups;
-    Pair3e0 *choices;
-} Glob3e0;
-
-extern Glob3e0 data_ov121_020f5c8c;
+extern WirelessSettings sWirelessSettings;
 u64 _s32_div_f(u32 seed, s32 max);
 
-static inline void setattr(Oam3e0 *o, s32 x, s32 y, s32 prio, u32 eff, u32 shape, u32 size, s32 cn, s32 cp) {
-    u32 s = shape << 14;
-    s |= size << 30;
-    o->a01 = (eff | ((s | (y & 0xff)) | ((x & 0x1ff) << 16)));
-    o->a2  = (cn | (prio << 10)) | (cp << 12);
+static inline void writeSpriteAttributes(WirelessPreviewOamEntry *sprite, s32 x, s32 y, s32 prio, u32 effect, u32 shape,
+                                         u32 size, s32 charNo, s32 paletteNo) {
+    u32 shapeBits = shape << 14;
+    shapeBits |= size << 30;
+    sprite->attr01 = effect | ((shapeBits | (y & 0xff)) | ((x & 0x1ff) << 16));
+    sprite->attr2  = (charNo | (prio << 10)) | (paletteNo << 12);
 }
 
 void Wireless_BuildPreviewSprites(s32 x, s32 y, s32 group, s32 prio) {
-    s32 total;
+    s32 totalWeight;
     s32 i;
-    s32 r;
-    s32 sum;
-    u16 cnt;
-    u16 base;
-    u16 idx;
-    s32 f;
-    s32 fcnt;
-    s32 base2;
+    s32 roll;
+    s32 weight;
+    u16 frameCount;
+    u16 frameStart;
+    u16 cellNo;
+    s32 partNo;
+    s32 partCount;
+    s32 partStart;
     s32 j;
-    Attr3e0 *a;
+    WirelessSpritePart *part;
 
     group--;
-    cnt   = data_ov121_020f5c8c.groups[group].count;
-    total = 0;
-    base  = data_ov121_020f5c8c.groups[group].start;
-    for (i = 0; i < cnt; i++) {
-        total += data_ov121_020f5c8c.choices[base + i].count;
+    frameCount  = sWirelessSettings.anims[group].count;
+    totalWeight = 0;
+    frameStart  = sWirelessSettings.anims[group].start;
+    for (i = 0; i < frameCount; i++) {
+        totalWeight += sWirelessSettings.frames[frameStart + i].count;
     }
-    r   = _s32_div_f(*(u32 *) 0x027FFC3C, total) >> 32;
-    sum = 0;
-    for (i = 0; i < cnt; i++) {
-        sum += data_ov121_020f5c8c.choices[base + i].count;
-        if (r < sum) {
+    roll   = _s32_div_f(*(u32 *) HW_VBLANK_COUNT_BUF, totalWeight) >> 32;
+    weight = 0;
+    for (i = 0; i < frameCount; i++) {
+        weight += sWirelessSettings.frames[frameStart + i].count;
+        if (roll < weight) {
             break;
         }
     }
-    idx   = data_ov121_020f5c8c.choices[base + i].start;
-    j     = 0;
-    fcnt  = data_ov121_020f5c8c.anims[idx].count;
-    f     = data_ov121_020f5c8c.anims[idx].start;
-    base2 = f;
-    for (; j < fcnt; j++) {
+    cellNo    = sWirelessSettings.frames[frameStart + i].start;
+    j         = 0;
+    partCount = sWirelessSettings.cells[cellNo].count;
+    partNo    = sWirelessSettings.cells[cellNo].start;
+    partStart = partNo;
+    for (; j < partCount; j++) {
         if (j >= 16) {
             break;
         }
-        a = &data_ov121_020f5c8c.frames[f].attr;
-        f++;
-        setattr(&data_ov121_020f5c8c.oam[j], x + data_ov121_020f5c8c.frames[base2 + j].x,
-                y + data_ov121_020f5c8c.frames[base2 + j].y, prio, ((u32) a->hflip << 28) | ((u32) a->vflip << 29),
-                (u32) a->shape, (u32) a->size, (data_ov121_020f5c8c.frames[base2 + j].tile + 0x690) / 2, a->pal + 10);
+        part = &sWirelessSettings.parts[partNo];
+        partNo++;
+        writeSpriteAttributes(&sWirelessSettings.oam[j], x + sWirelessSettings.parts[partStart + j].x,
+                              y + sWirelessSettings.parts[partStart + j].y, prio,
+                              ((u32) part->hflip << 28) | ((u32) part->vflip << 29), (u32) part->shape, (u32) part->size,
+                              (sWirelessSettings.parts[partStart + j].tile + 0x690) / 2, part->pal + 10);
     }
-    data_ov121_020f5c8c.n = j;
+    sWirelessSettings.unk_1C = j;
 }

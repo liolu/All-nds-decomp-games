@@ -1,30 +1,32 @@
 #include "m2c.h"
 
-typedef struct {
-    u8 b0;
-    u8 b1;
-    u16 h2;
-    u16 h4;
-    u16 h6;
-    u32 f0 : 8;
-    u32 f8 : 1;
-    u32 f9 : 1;
-    u32 f10 : 8;
-    u32 f18 : 14;
-    u16 hC;
-    u16 hE;
-} Obj216c;
+typedef struct Scrollbar {
+    u8 totalRows;
+    u8 topRow;
+    s16 scrollY;
+    s16 thumbY;
+    u16 trackLength;
+    u32 pressedButton : 8;
+    u32 isScrolling : 1;
+    u32 dragging : 1;
+    u32 mode : 8;
+    u32 unk_8_18 : 14;
+    s16 scrollStep;
+    s16 rowScrollY;
+    u16 trackY;
+    u16 visibleRows;
+} Scrollbar;
 
-void Option_ResetScrollbar(Obj216c *arg0) {
-    arg0->b0  = 0;
-    arg0->b1  = 0;
-    arg0->h2  = 0;
-    arg0->h4  = 0;
-    arg0->h6  = 0;
-    arg0->f8  = 0;
-    arg0->f9  = 0;
-    arg0->hC  = 0;
-    arg0->hE  = 0;
-    arg0->f10 = 0;
-    arg0->f0  = 0x34;
+void Option_ResetScrollbar(Scrollbar *scrollbar) {
+    scrollbar->totalRows     = 0;
+    scrollbar->topRow        = 0;
+    scrollbar->scrollY       = 0;
+    scrollbar->thumbY        = 0;
+    scrollbar->trackLength   = 0;
+    scrollbar->isScrolling   = 0;
+    scrollbar->dragging      = 0;
+    scrollbar->scrollStep    = 0;
+    scrollbar->rowScrollY    = 0;
+    scrollbar->mode          = 0;
+    scrollbar->pressedButton = 0x34;
 }

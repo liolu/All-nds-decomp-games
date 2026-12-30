@@ -1,5 +1,5 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-u32 data_ov117_020ecdc0[14];
-u32 data_ov117_020ecdf8[16];
+u32 sMemoTopicBarParams[14];
+u32 sMemoTopicPage[16];

@@ -30,9 +30,9 @@ typedef struct List {
 void DC_InvalidateRange(void *, s32);
 void MI_CpuCopy8(const void *, void *, s32);
 s32 memcmp(const void *, const void *, s32);
-extern u8 data_ov123_020d8318[];
-extern u8 data_ov123_020d8320[];
-extern Ctx *data_ov123_020e46c0;
+extern u8 kZeroMacAddr2[];
+extern u8 kUsbApSsidPrefix[];
+extern Ctx *sUsbScan;
 
 void WifiSetupUsbScan_CollectAps(List *l) {
     s32 i;
@@ -45,10 +45,10 @@ void WifiSetupUsbScan_CollectAps(List *l) {
     for (i = 0; i < l->n; i++) {
         pkt = l->pkt[i];
         DC_InvalidateRange(pkt, 0xC0);
-        if (memcmp(pkt->id, data_ov123_020d8320, 8) != 0) {
+        if (memcmp(pkt->id, kUsbApSsidPrefix, 8) != 0) {
             continue;
         }
-        c = data_ov123_020e46c0;
+        c = sUsbScan;
         e = c->ent;
         for (j = 0; j < 16; e++, j++) {
             if (memcmp(pkt->mac, e->mac, 6) == 0) {
@@ -64,9 +64,9 @@ void WifiSetupUsbScan_CollectAps(List *l) {
         }
         e = c->ent;
         for (j = 0; j < 16; e++, j++) {
-            if (memcmp(e->mac, data_ov123_020d8318, 6) == 0) {
+            if (memcmp(e->mac, kZeroMacAddr2, 6) == 0) {
                 MI_CpuCopy8(pkt->mac, c->ent[j].mac, 6);
-                data_ov123_020e46c0->ent[j].flag = (pkt->flags & 1) ? 1 : 0;
+                sUsbScan->ent[j].flag = (pkt->flags & 1) ? 1 : 0;
                 break;
             }
         }

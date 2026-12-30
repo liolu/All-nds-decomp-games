@@ -1,16 +1,16 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-s8 WifiSetupMessage_Show(M2C_UNK, M2C_UNK, M2C_UNK);  /* extern */
-M2C_UNK WifiSetup_PrintMessage(M2C_UNK);               /* extern */
-M2C_UNK WifiSetupApp_SetStateFunc(M2C_UNK *);             /* extern */
-M2C_UNK WifiSetupTransferFailed_LoadGraphics();                      /* extern */
-extern s8 data_ov123_020e4628;
-extern M2C_UNK WifiSetupTransferFailed_FadeIn;
+s8 WifiSetupMessage_Show(s32, s32, s32);
+s32 WifiSetup_PrintMessage(s32);
+s32 WifiSetupApp_SetStateFunc(s32 *);
+s32 WifiSetupTransferFailed_LoadGraphics();
+extern s8 sTransferFailedMessage;
+extern s32 WifiSetupTransferFailed_FadeIn;
 
 void WifiSetupTransferFailed_Init(void) {
     WifiSetupTransferFailed_LoadGraphics();
     WifiSetup_PrintMessage(0x20);
-    data_ov123_020e4628 = WifiSetupMessage_Show(0x3C, -1, 0);
+    sTransferFailedMessage = WifiSetupMessage_Show(0x3C, -1, 0);
     WifiSetupApp_SetStateFunc(&WifiSetupTransferFailed_FadeIn);
 }

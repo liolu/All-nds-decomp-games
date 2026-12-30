@@ -1,26 +1,26 @@
 #include "m2c.h"
 
-class VA {
+class Palette {
 public:
     virtual s32 f0(void);
     virtual s32 f1(void);
     virtual s32 f2(void);
-    virtual s32 f3(void);
-    virtual s32 f4(void);
+    virtual s32 GetColorCount(void);
+    virtual s32 GetVramAddr(void);
     virtual s32 f5(void);
-    virtual void f6(s32, s32, s32);
+    virtual void QueueUpload(s32, s32, s32);
 };
 
-extern "C" void Palette16_UploadColors(VA *arg0, s32 arg1, s32 arg2) {
-    s32 v1;
-    s32 v2;
-    s32 m;
+extern "C" void Palette16_UploadColors(Palette *self, s32 colorCount, s32 colors) {
+    s32 capacity;
+    s32 dst;
+    s32 count;
 
-    v1 = arg0->f3();
-    m  = v1;
-    if (v1 >= arg1) {
-        m = arg1;
+    capacity = self->GetColorCount();
+    count    = capacity;
+    if (capacity >= colorCount) {
+        count = colorCount;
     }
-    v2 = arg0->f4();
-    arg0->f6(arg2, v2, m * 2);
+    dst = self->GetVramAddr();
+    self->QueueUpload(colors, dst, count * 2);
 }

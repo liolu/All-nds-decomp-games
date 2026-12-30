@@ -2,4 +2,4 @@
 #include "m2c.h"
 
 const u32 data_ov123_020d3580[1] = {0x00120078};
-const u32 data_ov123_020d3584[2] = {0x00000000, 0x00000002};
+const u32 sKeypadButtonRows[2]   = {0x00000000, 0x00000002};

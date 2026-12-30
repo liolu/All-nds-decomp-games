@@ -1,10 +1,11 @@
 #include "m2c.h"
+#include "ov119_state.h"
 
-s32 Event_ReadOperandValue(M2C_UNK);                   /* extern */
-extern void *data_ov119_020f2f48;
+s32 Event_ReadOperandValue(s32);
+extern EventRunningObject *sEventRunState;
 
 void Event_Cmd13_SetObjectFields08(void) {
-    M2C_FIELD(data_ov119_020f2f48, s32 *, 0)     = Event_ReadOperandValue(1);
-    M2C_FIELD(data_ov119_020f2f48, s32 *, 8)     = Event_ReadOperandValue(3);
-    M2C_FIELD(data_ov119_020f2f48, u16 *, 0x4F8) = (u16) (M2C_FIELD(data_ov119_020f2f48, u16 *, 0x4F8) + 5);
+    sEventRunState->unk_0  = Event_ReadOperandValue(1);
+    sEventRunState->unk_8  = Event_ReadOperandValue(3);
+    sEventRunState->pc_u16 = (u16) (sEventRunState->pc_u16 + 5);
 }

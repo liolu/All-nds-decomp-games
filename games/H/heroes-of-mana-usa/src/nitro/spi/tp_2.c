@@ -1,27 +1,27 @@
 #include "m2c.h"
+#include "system_state.h"
 
-M2C_UNK PXI_Init();
+s32 PXI_Init();
 
-M2C_UNK PXI_SetFifoRecvCallback(M2C_UNK, M2C_UNK *);
+s32 PXI_SetFifoRecvCallback(s32, s32 *);
 
-s32 PXI_IsCallbackReady(M2C_UNK, M2C_UNK);
+s32 PXI_IsCallbackReady(s32, s32);
 
-extern M2C_UNK data_0203a630;
-extern M2C_UNK TPi_TpCallback;
+extern s32 TPi_TpCallback;
 
 void TP_Init(void) {
-    if (M2C_FIELD(&data_0203a630, u16 *, 0) != 0) {
+    if (TPi_Work.unk_0 != 0) {
         return;
     }
-    M2C_FIELD(&data_0203a630, u16 *, 0) = 1U;
+    TPi_Work.unk_0 = 1U;
     PXI_Init();
-    M2C_FIELD(&data_0203a630, s16 *, 0x10) = 0;
-    M2C_FIELD(&data_0203a630, s32 *, 4)    = 0;
-    M2C_FIELD(&data_0203a630, s32 *, 0x14) = 0;
-    M2C_FIELD(&data_0203a630, s16 *, 0x36) = 0;
-    M2C_FIELD(&data_0203a630, s16 *, 0x34) = 0;
-    M2C_FIELD(&data_0203a630, s16 *, 0x3A) = 0;
-    M2C_FIELD(&data_0203a630, s16 *, 0x38) = 0;
+    TPi_Work.index_s16         = 0;
+    TPi_Work.callback          = 0;
+    TPi_Work.samplingBufs      = 0;
+    TPi_Work.state_s16         = 0;
+    TPi_Work.calibrate_flg_s16 = 0;
+    TPi_Work.busyFlags_s16     = 0;
+    TPi_Work.errorFlags_s16    = 0;
     do {
 
     } while (PXI_IsCallbackReady(6, 1) == 0);

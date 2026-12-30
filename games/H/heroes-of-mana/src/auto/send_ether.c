@@ -1,40 +1,40 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-void MI_CpuCopy8(void *, void *, s32);             /* extern */
-M2C_UNK *arprequest(s32);                  /* extern */
-M2C_UNK *inq_arpcache();                     /* extern */
-M2C_UNK send_packet(void *, void *, M2C_UNK, M2C_UNK); /* extern */
-s32 is_multicast(u32);                       /* extern */
-s32 get_targetip(u32);                       /* extern */
-extern M2C_UNK data_ov123_020df230;
+void MI_CpuCopy8(void *, void *, s32);
+s32 *arprequest(s32);
+s32 *inq_arpcache();
+s32 send_packet(void *, void *, s32, s32);
+s32 is_multicast(u32);
+s32 get_targetip(u32);
+extern M2C_UNK sMyMac;
 
-void send_ether(u8 *arg0, s32 arg1, M2C_UNK arg2, M2C_UNK arg3, u32 arg4, u16 arg5) {
-    M2C_UNK *var_r0;
-    s32 temp_r0;
+void send_ether(u8 *data, s32 length, s32 unused, s32 unused2, u32 ipAddress, u16 etherType) {
+    s32 *macAddress;
+    s32 target;
 
-    M2C_FIELD(arg0, s16 *, -2) = (s16) (((s32) arg5 >> 8) | (arg5 << 8));
-    if (is_multicast(arg4) == 0) {
-        temp_r0 = get_targetip(arg4);
-        if (temp_r0 == 0) {
+    M2C_FIELD(data, s16 *, -2) = (s16) (((s32) etherType >> 8) | (etherType << 8));
+    if (is_multicast(ipAddress) == 0) {
+        target = get_targetip(ipAddress);
+        if (target == 0) {
             return;
         }
-        var_r0 = inq_arpcache();
-        if (var_r0 == NULL) {
-            var_r0 = arprequest(temp_r0);
+        macAddress = inq_arpcache();
+        if (macAddress == NULL) {
+            macAddress = arprequest(target);
         }
-        if (var_r0 == NULL) {
+        if (macAddress == NULL) {
             return;
         }
-        MI_CpuCopy8(var_r0, arg0 - 0xE, 6);
+        MI_CpuCopy8(macAddress, data - 0xE, 6);
     } else {
-        M2C_FIELD(arg0, s8 *, -0xE) = 1;
-        M2C_FIELD(arg0, s8 *, -0xD) = 0;
-        M2C_FIELD(arg0, s8 *, -0xC) = 0x5E;
-        M2C_FIELD(arg0, s8 *, -0xB) = (s8) ((arg4 >> 0x10) & 0x7F);
-        M2C_FIELD(arg0, s8 *, -0xA) = (s8) (arg4 >> 8);
-        M2C_FIELD(arg0, s8 *, -9)   = (s8) arg4;
+        M2C_FIELD(data, s8 *, -0xE) = 1;
+        M2C_FIELD(data, s8 *, -0xD) = 0;
+        M2C_FIELD(data, s8 *, -0xC) = 0x5E;
+        M2C_FIELD(data, s8 *, -0xB) = (s8) ((ipAddress >> 0x10) & 0x7F);
+        M2C_FIELD(data, s8 *, -0xA) = (s8) (ipAddress >> 8);
+        M2C_FIELD(data, s8 *, -9)   = (s8) ipAddress;
     }
-    MI_CpuCopy8(&data_ov123_020df230, arg0 - 8, 6);
-    send_packet(arg0 - 0xE, (void *) (arg1 + 0xE), arg2, arg3);
+    MI_CpuCopy8(&sMyMac, data - 8, 6);
+    send_packet(data - 0xE, (void *) (length + 0xE), unused, unused2);
 }

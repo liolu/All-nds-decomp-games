@@ -21,11 +21,11 @@ struct VA {
     virtual void *f11(s32);
 };
 
-extern u8 *data_ov123_020dfca8;
+extern u8 *sWifiSystem;
 
 extern "C" S8 WifiSetupSystem_GetUnlockedItemName(s32 p1, s32 p2) {
-    void *a = ((VA *) (data_ov123_020dfca8 + 0x13b4))->f11(p1);
-    void *b = ((VA *) (data_ov123_020dfca8 + 0x13b4))->f9(a);
+    void *a = ((VA *) (sWifiSystem + 0x13b4))->f11(p1);
+    void *b = ((VA *) (sWifiSystem + 0x13b4))->f9(a);
     void *c = ((VA *) b)->f10();
     void *d = ((VA *) c)->f8(p2);
     return ((VA *) d)->f6();

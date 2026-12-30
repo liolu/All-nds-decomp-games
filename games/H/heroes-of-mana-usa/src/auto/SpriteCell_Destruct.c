@@ -2,23 +2,23 @@
 typedef struct {
     void *vt;
     u8 pad[0x34 - 4];
-    s32 n;
-    s32 *arr;
-} T;
-extern u8 data_ov004_020cf72c[];
-void SpriteCell_ReleaseTexture(T *, s32);
+    s32 count;
+    s32 *textures;
+} Cell;
+extern u8 gSpriteCellVtable[];
+void SpriteCell_ReleaseTexture(Cell *, s32);
 void MSL_OperatorDeleteArray(void *);
 void SpritePartList_Destruct(void *);
 void ObjData_Destruct(void *);
 
-T *SpriteCell_Destruct(T *t) {
+Cell *SpriteCell_Destruct(Cell *cell) {
     s32 i;
-    t->vt = data_ov004_020cf72c;
-    for (i = 0; i < t->n; i++) {
-        SpriteCell_ReleaseTexture(t, t->arr[i]);
+    cell->vt = gSpriteCellVtable;
+    for (i = 0; i < cell->count; i++) {
+        SpriteCell_ReleaseTexture(cell, cell->textures[i]);
     }
-    MSL_OperatorDeleteArray(t->arr);
-    SpritePartList_Destruct((u8 *) t + 0x28);
-    ObjData_Destruct((u8 *) t + 4);
-    return t;
+    MSL_OperatorDeleteArray(cell->textures);
+    SpritePartList_Destruct((u8 *) cell + 0x28);
+    ObjData_Destruct((u8 *) cell + 4);
+    return cell;
 }

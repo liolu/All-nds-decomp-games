@@ -1,10 +1,10 @@
 #include "m2c.h"
 
-M2C_UNK MSL_OperatorDelete();                            /* extern */
-extern M2C_UNK data_ov110_020e3c48;
+s32 MSL_OperatorDelete();
+extern M2C_UNK gMovieStreamVtable;
 
-M2C_UNK **Movie_DeleteStreamBase(M2C_UNK **arg0) {
-    *arg0 = &data_ov110_020e3c48;
+s32 **Movie_DeleteStreamBase(s32 **stream) {
+    *stream = &gMovieStreamVtable;
     MSL_OperatorDelete();
-    return arg0;
+    return stream;
 }

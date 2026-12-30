@@ -1,41 +1,21 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-typedef struct Obj {
-    u8 pad[0xb];
-    u8 fb;
-} Obj;
-
-typedef struct Ent {
-    u16 a;
-    u16 b;
-    u8 pad[4];
-    Obj *obj;
-    u8 pad2[0x18 - 12];
-} Ent;
-
-typedef struct G {
-    u8 pad[0x474];
-    Ent ent[2];
-    u8 pad2[0x7ac - 0x474 - 0x30];
-    u16 f7ac;
-} G;
-
-void DeleteNoAnimeObjOnlyOne(Obj *);
-Obj *SetNoAnimeObject(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-extern G *data_ov000_02051548;
+void DeleteNoAnimeObjOnlyOne(WirelessIconSprite *);
+WirelessIconSprite *SetNoAnimeObject(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
 void PutWirelessIcon(s32 base) {
     s32 idx;
-    if (data_ov000_02051548->f7ac != 0) {
+    if (gBattle->mapOnBottomScreen != 0) {
         idx = 1;
     } else {
         idx = 0;
     }
-    if (data_ov000_02051548->ent[idx].obj != 0) {
-        DeleteNoAnimeObjOnlyOne(data_ov000_02051548->ent[idx].obj);
+    if (gBattle->wirelessIcons_arr[idx].sprite != 0) {
+        DeleteNoAnimeObjOnlyOne(gBattle->wirelessIcons_arr[idx].sprite);
     }
-    data_ov000_02051548->ent[idx].obj =
-        SetNoAnimeObject(base + data_ov000_02051548->ent[idx].b, 1, data_ov000_02051548->ent[idx].a, 0x78, 4, 0, 1, 0, idx, 0);
-    data_ov000_02051548->ent[idx].obj->fb |= 0x10;
+    gBattle->wirelessIcons_arr[idx].sprite = SetNoAnimeObject(
+        base + gBattle->wirelessIcons_arr[idx].charNo, 1, gBattle->wirelessIcons_arr[idx].paletteNo, 0x78, 4, 0, 1, 0, idx, 0);
+    gBattle->wirelessIcons_arr[idx].sprite->unk_B |= 0x10;
 }

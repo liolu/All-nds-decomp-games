@@ -1,64 +1,53 @@
 #include "m2c.h"
+#include "ov117_state.h"
 
-s32 Memo_ScoreToRankPoints(u32, u32, u32);             /* extern */
-void *Memo_FindMissionEntry(u32);                     /* extern */
+s32 Memo_ScoreToRankPoints(u32, u32, u32);
+void *Memo_FindMissionEntry(u32);
 
-typedef struct {
-    u32 dummy : 2;
-    u32 f2 : 10;
-    u32 f12 : 10;
-    u32 f22 : 10;
-} A0_020ed2d0;
+/* two targets of a mission, each with its ranking direction */
+typedef struct TargetPair {
+    u32 isInverse0 : 1;
+    u32 target0 : 15;
+    u32 isInverse1 : 1;
+    u32 target1 : 15;
+} TargetPair;
+typedef struct TargetCounts {
+    u32 target0 : 10;
+    u32 target1 : 8;
+    u32 target2 : 14;
+} TargetCounts;
 
-typedef struct {
-    u32 g0 : 14;
-    u32 g14 : 14;
-    u32 dummy : 4;
-} A3_020ed2d0;
+s32 Memo_ComputeCategoryRank(u32 category, u32 missionId, void *record) {
+    TargetPair *targets;
 
-typedef struct {
-    u32 h0 : 14;
-    u32 h14 : 8;
-    u32 dummy : 10;
-} A4_020ed2d0;
-
-typedef struct {
-    u32 f0 : 1;
-    u32 f1 : 15;
-    u32 f16 : 1;
-    u32 f17 : 15;
-} P_020ed2d0;
-
-typedef struct {
-    u32 h0 : 10;
-    u32 h10 : 8;
-    u32 h18 : 14;
-} P4_020ed2d0;
-
-s32 Memo_ComputeCategoryRank(u32 arg0, u32 arg1, void *arg2) {
-    P_020ed2d0 *p;
-
-    p = Memo_FindMissionEntry(arg1);
-    if (p == NULL) {
+    targets = Memo_FindMissionEntry(missionId);
+    if (targets == NULL) {
         return 0;
     }
-    switch (arg0) {
+    switch (category) {
         case 0:
-            return Memo_ScoreToRankPoints(((u32 *) arg2)[1] / 60 * 100 / ((u32 *) p)[1], 0, 0);
+            return Memo_ScoreToRankPoints(((u32 *) record)[1] / 60 * 100 / ((u32 *) targets)[1], 0, 0);
         case 5:
-            return Memo_ScoreToRankPoints(((A3_020ed2d0 *) ((u32 *) arg2 + 3))->g14 * 100 / p[3].f1, 1, p[3].f0);
+            return Memo_ScoreToRankPoints(((MemoMissionRecord *) record)->unk_C_14 * 100 / targets[3].target0, 1,
+                                          targets[3].isInverse0);
         case 2:
-            return Memo_ScoreToRankPoints(((A3_020ed2d0 *) ((u32 *) arg2 + 3))->g0 * 100 / p[3].f17, 1, p[3].f16);
+            return Memo_ScoreToRankPoints(((MemoMissionRecord *) record)->unk_C_0 * 100 / targets[3].target1, 1,
+                                          targets[3].isInverse1);
         case 4:
-            return Memo_ScoreToRankPoints(((A0_020ed2d0 *) arg2)->f22 * 100 / p[2].f1, 1, p[2].f0);
+            return Memo_ScoreToRankPoints(((MemoMissionRecord *) record)->unk_0_22 * 100 / targets[2].target0, 1,
+                                          targets[2].isInverse0);
         case 6:
-            return Memo_ScoreToRankPoints(((A0_020ed2d0 *) arg2)->f2 * 100 / ((P4_020ed2d0 *) p)[4].h0, 0, 0);
+            return Memo_ScoreToRankPoints(
+                ((MemoMissionRecord *) record)->unk_0_2 * 100 / ((TargetCounts *) targets)[4].target0, 0, 0);
         case 1:
-            return Memo_ScoreToRankPoints(((A0_020ed2d0 *) arg2)->f12 * 100 / p[2].f17, 0, p[2].f16);
+            return Memo_ScoreToRankPoints(((MemoMissionRecord *) record)->unk_0_12 * 100 / targets[2].target1, 0,
+                                          targets[2].isInverse1);
         case 7:
-            return Memo_ScoreToRankPoints(((A4_020ed2d0 *) ((u32 *) arg2 + 4))->h0 * 100 / ((P4_020ed2d0 *) p)[4].h18, 0, 0);
+            return Memo_ScoreToRankPoints(
+                ((MemoMissionRecord *) record)->unk_10_0 * 100 / ((TargetCounts *) targets)[4].target2, 0, 0);
         case 3:
-            return Memo_ScoreToRankPoints(((A4_020ed2d0 *) ((u32 *) arg2 + 4))->h14 * 100 / ((P4_020ed2d0 *) p)[4].h10, 1, 0);
+            return Memo_ScoreToRankPoints(
+                ((MemoMissionRecord *) record)->unk_10_14 * 100 / ((TargetCounts *) targets)[4].target1, 1, 0);
         default:
             return 0;
     }

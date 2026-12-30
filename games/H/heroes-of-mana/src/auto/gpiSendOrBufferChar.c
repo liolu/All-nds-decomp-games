@@ -1,34 +1,33 @@
 /* compiler: 1.2/sp2p3 */
-/* near start: 10 diffs with profile "1.2/sp2p3" */
 #include "m2c.h"
 
 extern u8 data_ov123_020da1e0[];
 extern u8 data_ov123_020da0e4[];
-extern u8 data_ov123_020da204[];
+extern u8 kGpPeerSendTag[];
 
 void __msl_assertion_failed();
 s32 ArrayLength();
 s32 gpiSendData();
 s32 gpiAppendCharToBuffer();
 
-s32 gpiSendOrBufferChar(void *arg0, u8 *arg1, s8 b, s32 d) {
-    s32 o0;
-    s32 o1;
-    s32 r;
+s32 gpiSendOrBufferChar(void *connection, u8 *peer, s8 c, s32 length) {
+    s32 connClosed;
+    s32 sent;
+    s32 result;
 
-    if (*(s32 *) (arg1 + 0x28) == 0) {
+    if (*(s32 *) (peer + 0x28) == 0) {
         __msl_assertion_failed(data_ov123_020da1e0, data_ov123_020da0e4, 0, 0xDE);
     }
-    if (*(s32 *) (arg1 + 0x30) - *(s32 *) (arg1 + 0x34) == 0) {
-        if (ArrayLength(*(s32 *) (arg1 + 0x38)) == 0) {
-            r = gpiSendData(arg0, *(s32 *) (arg1 + 8), &b, 1, &o0, &o1, data_ov123_020da204);
-            if (r != 0) {
-                return r;
+    if (*(s32 *) (peer + 0x30) - *(s32 *) (peer + 0x34) == 0) {
+        if (ArrayLength(*(s32 *) (peer + 0x38)) == 0) {
+            result = gpiSendData(connection, *(s32 *) (peer + 8), &c, 1, &connClosed, &sent, kGpPeerSendTag);
+            if (result != 0) {
+                return result;
             }
-            if (o1 != 0) {
+            if (sent != 0) {
                 return 0;
             }
         }
     }
-    return gpiAppendCharToBuffer(arg0, arg1 + 0x28, b);
+    return gpiAppendCharToBuffer(connection, peer + 0x28, c);
 }

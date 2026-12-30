@@ -7,38 +7,38 @@ typedef struct ThrInfo {
 } ThrInfo;
 
 extern ThrInfo OSi_ThreadInfo;
-extern volatile s32 data_ov123_020df1f8;
-extern s32 data_ov123_020df200;
-extern volatile s32 data_ov123_020df224;
-extern u8 *data_ov123_020df228;
-extern volatile s32 data_ov123_020df22c;
+extern volatile s32 sRecvBufWritePos;
+extern s32 sRecvBufReadPos;
+extern volatile s32 sRecvWaitThread;
+extern u8 *sRecvBuf;
+extern volatile s32 sRecvBufSize;
 s32 OS_DisableInterrupts(void);
 void OS_RestoreInterrupts(s32);
 void OS_SleepThread(s32);
 
-u8 *CPSi_GetFrame(s32 *arg0) {
+u8 *CPSi_GetFrame(s32 *sizeOut) {
     s32 saved;
     u8 *buf;
     u16 v;
     saved = OS_DisableInterrupts();
-    if (data_ov123_020df200 == data_ov123_020df1f8) {
+    if (sRecvBufReadPos == sRecvBufWritePos) {
         do {
-            data_ov123_020df224 = OSi_ThreadInfo.f4;
+            sRecvWaitThread = OSi_ThreadInfo.f4;
             OS_SleepThread(0);
-            data_ov123_020df224 = 0;
-        } while (data_ov123_020df200 == data_ov123_020df1f8);
+            sRecvWaitThread = 0;
+        } while (sRecvBufReadPos == sRecvBufWritePos);
     }
     OS_RestoreInterrupts(saved);
-    buf = data_ov123_020df228;
+    buf = sRecvBuf;
     do {
-        if ((u32) (data_ov123_020df22c - data_ov123_020df200) < 2U) {
-            data_ov123_020df200 = 0;
+        if ((u32) (sRecvBufSize - sRecvBufReadPos) < 2U) {
+            sRecvBufReadPos = 0;
         }
-        v = *(u16 *) (buf + data_ov123_020df200);
+        v = *(u16 *) (buf + sRecvBufReadPos);
         if (v == 0) {
-            data_ov123_020df200 = 0;
+            sRecvBufReadPos = 0;
         }
     } while (v == 0);
-    *arg0 = v - 2;
-    return data_ov123_020df228 + data_ov123_020df200 + 2;
+    *sizeOut = v - 2;
+    return sRecvBuf + sRecvBufReadPos + 2;
 }

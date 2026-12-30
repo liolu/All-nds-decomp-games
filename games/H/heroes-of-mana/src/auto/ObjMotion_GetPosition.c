@@ -1,7 +1,16 @@
 #include "m2c.h"
 
-void ObjMotion_GetPosition(void *arg0, void *arg1) {
-    M2C_FIELD(arg0, s32 *, 0) = (s32) M2C_FIELD(arg1, s32 *, 0x50);
-    M2C_FIELD(arg0, s32 *, 4) = (s32) M2C_FIELD(arg1, s32 *, 0x54);
-    M2C_FIELD(arg0, s32 *, 8) = (s32) M2C_FIELD(arg1, s32 *, 0x58);
+typedef struct {
+    s32 x, y, z;
+} Vec3;
+
+typedef struct {
+    u8 pad_0[0x50];
+    Vec3 position;
+} ObjMotionView;
+
+void ObjMotion_GetPosition(Vec3 *outPosition, ObjMotionView *self) {
+    outPosition->x = self->position.x;
+    outPosition->y = self->position.y;
+    outPosition->z = self->position.z;
 }

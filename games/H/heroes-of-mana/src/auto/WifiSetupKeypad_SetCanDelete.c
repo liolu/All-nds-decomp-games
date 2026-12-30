@@ -1,7 +1,6 @@
 #include "m2c.h"
+#include "ov123_state.h"
 
-extern void *data_ov123_020e45c0;
-
-void WifiSetupKeypad_SetCanDelete(s8 arg0) {
-    M2C_FIELD(data_ov123_020e45c0, s8 *, 0x66) = arg0;
+void WifiSetupKeypad_SetCanDelete(s8 canDelete) {
+    sKeypad->canDelete_s8 = canDelete;
 }

@@ -5,16 +5,16 @@ typedef struct {
     unsigned char pad2[12];
     unsigned char lvl;
 } O;
-extern unsigned char data_ov123_020d7f88[];
-extern O *data_ov123_020e463c;
+extern unsigned char sAddressDigitX[];
+extern O *sAddressEntry;
 static inline void Set(unsigned *q, unsigned b) {
     *q = ((b & 0x1FF) << 16) | ((*q & 0xFE00FF00) | 0x28);
 }
 void DWCi_SceneSetEditAddressDispCaret(void) {
-    O *o  = data_ov123_020e463c;
+    O *o  = sAddressEntry;
     int i = o->lvl;
     if (i > 3) {
         i = 3;
     }
-    Set(o->p, data_ov123_020d7f88[i * 3 + 2]);
+    Set(o->p, sAddressDigitX[i * 3 + 2]);
 }

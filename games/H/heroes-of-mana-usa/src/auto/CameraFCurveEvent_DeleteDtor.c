@@ -1,28 +1,29 @@
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-M2C_UNK MSL_OperatorDelete(void *);                      /* extern */
-M2C_UNK SceneEvent_NoopHook(void *);                /* extern */
-extern M2C_UNK data_ov004_020ced00;
+s32 MSL_OperatorDelete(void *);
+s32 SceneEvent_NoopHook(void *);
+extern M2C_UNK gCameraFCurveEventVtable;
 
-void *CameraFCurveEvent_DeleteDtor(void *arg0) {
-    void **temp_r0;
-    void **temp_r0_2;
-    void **temp_r0_3;
+void *CameraFCurveEvent_DeleteDtor(CameraFCurveEvent *self) {
+    void **distancePlayer;
+    void **pitchPlayer;
+    void **yawPlayer;
 
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &data_ov004_020ced00;
-    temp_r0                        = M2C_FIELD(arg0, void ***, 0x30);
-    if (temp_r0 != NULL) {
-        (*(void (**)(void *))(*(u8 **) temp_r0 + 4))(temp_r0);
+    self->unk_0    = &gCameraFCurveEventVtable;
+    distancePlayer = ((void *) self->unk_30);
+    if (distancePlayer != NULL) {
+        (*(void (**)(void *))(*(u8 **) distancePlayer + 4))(distancePlayer);
     }
-    temp_r0_2 = M2C_FIELD(arg0, void ***, 0x2C);
-    if (temp_r0_2 != NULL) {
-        (*(void (**)(void *))(*(u8 **) temp_r0_2 + 4))(temp_r0_2);
+    pitchPlayer = ((void *) self->unk_2C);
+    if (pitchPlayer != NULL) {
+        (*(void (**)(void *))(*(u8 **) pitchPlayer + 4))(pitchPlayer);
     }
-    temp_r0_3 = M2C_FIELD(arg0, void ***, 0x28);
-    if (temp_r0_3 != NULL) {
-        (*(void (**)(void *))(*(u8 **) temp_r0_3 + 4))(temp_r0_3);
+    yawPlayer = ((void *) self->unk_28);
+    if (yawPlayer != NULL) {
+        (*(void (**)(void *))(*(u8 **) yawPlayer + 4))(yawPlayer);
     }
-    SceneEvent_NoopHook(arg0);
-    MSL_OperatorDelete(arg0);
-    return arg0;
+    SceneEvent_NoopHook(self);
+    MSL_OperatorDelete(self);
+    return self;
 }

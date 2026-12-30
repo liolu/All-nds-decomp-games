@@ -1,11 +1,6 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
-
-typedef struct {
-    u8 on;
-    u8 direct;
-    u8 pad[10];
-} FlagEnt;
+#include "ov123_state.h"
 
 typedef struct {
     s32 *val;
@@ -26,7 +21,7 @@ typedef struct {
 extern St *DWCi_GetMatchWork(void);
 extern void qr2_buffer_add_int(s32, s32);
 extern void qr2_buffer_addA(s32, s32 *);
-extern FlagEnt data_ov123_020e1910[];
+extern GameMatchKey sGameMatchKeys[];
 extern ValEnt data_ov123_020e1918[];
 
 void DWCi_QR2ServerKeyCallback(s32 id, s32 out) {
@@ -59,10 +54,10 @@ void DWCi_QR2ServerKeyCallback(s32 id, s32 out) {
     if (i < 0 || i >= 0x9A) {
         return;
     }
-    if (data_ov123_020e1910[i].on == 0) {
+    if (sGameMatchKeys[i].keyId == 0) {
         return;
     }
-    if (data_ov123_020e1910[i].direct != 0) {
+    if (sGameMatchKeys[i].direct != 0) {
         qr2_buffer_addA(out, data_ov123_020e1918[i].val);
         return;
     }

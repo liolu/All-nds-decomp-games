@@ -1,6 +1,6 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-u32 data_ov123_020dcc24[1];
-u32 data_ov123_020dcc28[32];
-u32 data_ov123_020dcca8[64];
+u32 sGt2SocketError[1];
+u32 sGt2Connections[32];
+u32 sConnectionInfos[64];

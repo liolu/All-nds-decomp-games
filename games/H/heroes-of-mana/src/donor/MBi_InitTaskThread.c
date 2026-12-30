@@ -135,7 +135,7 @@ void MBi_InitTaskThread(void *p_work, u32 size) {
         MBi_InitTaskInfo(&p->end_task);
 
         p->list = 0;
-        size    = (u32) ((size - sizeof(MBiTaskWork)) & ~3);
+        size    = (size - sizeof(MBiTaskWork)) & ~3;
 
         OS_CreateThread(p->th, MBi_TaskThread, p, (u8 *) (p + 1) + size, size, 0);
         OS_WakeupThreadDirect(p->th);

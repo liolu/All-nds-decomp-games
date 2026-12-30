@@ -1,13 +1,5 @@
+#include "game_state.h"
 #include "m2c.h"
-typedef struct P {
-    u8 pad[0x10];
-    u16 h10;
-} P;
-typedef struct E {
-    P *p;
-    u8 pad[0x10c];
-} E;
-extern E data_ov003_020b0dd8[];
 void ReadySetUpWaza(s32);
 s32 GetEnemyInOneUnitSite(s32);
 s32 GetAooNoFromCharNo(s32);
@@ -24,7 +16,7 @@ void UnitLogic_Think26_ProtectChar32(s32 arg) {
         if (t == -1) {
             return;
         }
-        if (data_ov003_020b0dd8[t].p->h10 < 0x320) {
+        if (gUnitStatusPtrs[t].status->hp < 0x320) {
             t = GetEnemyInSite(arg);
             if (t == -1) {
                 return;

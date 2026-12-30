@@ -1,4 +1,6 @@
 /* compiler: 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto */
+#include "m2c.h"
+#include "system_state.h"
 /* mbtowc from https://github.com/GoldieLeGenie/DQIV-DECOMP libs/MSL/src/mbstring.c (license: none), reused by
  * tools/donor_match.py */
 typedef int (*__decode_mbyte)(unsigned short *, const char *, int);

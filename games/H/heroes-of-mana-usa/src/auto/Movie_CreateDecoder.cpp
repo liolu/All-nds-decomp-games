@@ -1,54 +1,54 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-struct A {
-    virtual void f0();
-    virtual void f1();
-    s32 f4;
-    s32 f8;
+struct FileStream {
+    virtual void destroy();
+    virtual void destroyAndFree();
+    s32 size;
+    s32 position;
 };
 
 extern "C" {
-extern s32 data_ov110_020e3c48[];
-extern s32 data_ov110_020e3c6c[];
+extern s32 gMovieStreamVtable[];
+extern s32 gMovieFileStreamVtable[];
 void *Movie_AllocStreamObject(s32);
-s32 Movie_StreamAttachFile(A *, s32);
+s32 Movie_StreamAttachFile(FileStream *, s32);
 void *Movie_AllocDecoderObject(s32);
 void *Movie_InitDecoderPointers(void *);
-s32 Movie_OpenDecoderOnStream(void *, A *, s32, s32);
+s32 Movie_OpenDecoderOnStream(void *, FileStream *, s32, s32);
 void Movie_ShutdownDecoder(void *);
 void Movie_FreeDecoderObject(void *);
-void *Movie_CreateDecoder(s32 a0, s32 a1, s32 a2);
+void *Movie_CreateDecoder(s32 file, s32 bufferCount, s32 loop);
 }
 
-void *Movie_CreateDecoder(s32 a0, s32 a1, s32 a2) {
-    A *p = (A *) Movie_AllocStreamObject(0x14);
-    void *q;
-    if (p != 0) {
-        *(s32 **) p = data_ov110_020e3c48;
-        p->f4       = 0;
-        p->f8       = 0;
-        *(s32 **) p = data_ov110_020e3c6c;
+void *Movie_CreateDecoder(s32 file, s32 bufferCount, s32 loop) {
+    FileStream *stream = (FileStream *) Movie_AllocStreamObject(0x14);
+    void *decoder;
+    if (stream != 0) {
+        *(s32 **) stream = gMovieStreamVtable;
+        stream->size     = 0;
+        stream->position = 0;
+        *(s32 **) stream = gMovieFileStreamVtable;
     }
-    if (p == 0) {
+    if (stream == 0) {
         return 0;
     }
-    if (Movie_StreamAttachFile(p, a0) == 0) {
-        if (p != 0) {
-            p->f1();
+    if (Movie_StreamAttachFile(stream, file) == 0) {
+        if (stream != 0) {
+            stream->destroyAndFree();
         }
         return 0;
     }
-    q = Movie_AllocDecoderObject(0x130);
-    if (q != 0) {
-        q = Movie_InitDecoderPointers(q);
+    decoder = Movie_AllocDecoderObject(0x130);
+    if (decoder != 0) {
+        decoder = Movie_InitDecoderPointers(decoder);
     }
-    if (Movie_OpenDecoderOnStream(q, p, a1, a2 != 0) == 0) {
-        if (q != 0) {
-            Movie_ShutdownDecoder(q);
-            Movie_FreeDecoderObject(q);
+    if (Movie_OpenDecoderOnStream(decoder, stream, bufferCount, loop != 0) == 0) {
+        if (decoder != 0) {
+            Movie_ShutdownDecoder(decoder);
+            Movie_FreeDecoderObject(decoder);
         }
         return 0;
     }
-    return q;
+    return decoder;
 }

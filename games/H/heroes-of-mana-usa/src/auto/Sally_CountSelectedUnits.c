@@ -1,31 +1,28 @@
 #include "m2c.h"
+#include "ov112_state.h"
 
-typedef struct {
-    u8 pad[0x202];
-    u16 f : 2;
-} E;
-extern u8 data_ov112_020ec568[];
-extern E data_ov112_020ed764[];
+extern u8 sSallyWork[];
+extern SallyUnitSlot sSallyUnitSlots[];
 
 s32 Sally_CountSelectedUnits(void) {
     s32 i;
-    E *p;
-    s32 c;
-    s32 n;
-    n = 0;
-    i = n;
-    c = data_ov112_020ec568[0x482];
-    if (c <= 0) {
-        return n;
+    SallyUnitSlot *slot;
+    s32 slotCount;
+    s32 selected;
+    selected  = 0;
+    i         = selected;
+    slotCount = sSallyWork[0x482];
+    if (slotCount <= 0) {
+        return selected;
     }
-    p = data_ov112_020ed764;
+    slot = sSallyUnitSlots;
     do {
-        u16 v = (u16) (p->f + 0xFFFF);
+        u16 state = (u16) (slot->deployState + 0xFFFF);
         i += 1;
-        p = (E *) ((u8 *) p + 0x204);
-        if (v <= 1) {
-            n += 1;
+        slot = (SallyUnitSlot *) ((u8 *) slot + 0x204);
+        if (state <= 1) {
+            selected += 1;
         }
-    } while (i < c);
-    return n;
+    } while (i < slotCount);
+    return selected;
 }

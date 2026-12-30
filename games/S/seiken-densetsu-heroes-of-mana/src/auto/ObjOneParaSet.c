@@ -351,14 +351,14 @@ typedef struct {
     u8 c33;
 } TrsSt;
 
-extern G *data_02038538;
-extern GW *data_ov000_0204d468;
-extern Obj data_ov003_020acb90[];
-extern s32 *data_ov109_020e54c0;
-extern Sys data_ov003_020b1388;
-extern TrsSt data_ov003_020b11c8;
+extern G *gGameData;
+extern GW *gBattle;
+extern Obj gUnits[];
+extern s32 *gShipScreen;
+extern Sys gTrsRequests;
+extern TrsSt gTrsGameWork;
 extern u16 data_ov003_020b11fc[];
-extern u16 data_ov003_020b11cc[];
+extern u16 gVsSettings[];
 
 void MI_CpuCopy8(void *, void *, u32);
 void RedrawGaiaStoneKazu(s32);
@@ -435,30 +435,29 @@ void ObjOneParaSet(Msg *msg) {
     while (len > 0) {
         switch (*p & 0x1f) {
             case 13: {
-                MI_CpuCopy8(p + 4, (u8 *) data_02038538->kuni + ((PCopy *) p)->off, ((PCopy *) p)->size);
+                MI_CpuCopy8(p + 4, (u8 *) gGameData->kuni + ((PCopy *) p)->off, ((PCopy *) p)->size);
                 n    = ((((PCopy *) p)->size + 3) & ~3) + 4;
-                kuni = data_ov000_0204d468->kuni;
+                kuni = gBattle->kuni;
                 off  = ((PCopy *) p)->off / sizeof(Kuni);
                 p += n;
                 len -= n;
                 if (kuni == off) {
-                    if (data_ov000_0204d468->w1f8 != 0 && data_ov000_0204d468->w204 != data_02038538->kuni[kuni].gaia) {
+                    if (gBattle->w1f8 != 0 && gBattle->w204 != gGameData->kuni[kuni].gaia) {
                         RedrawGaiaStoneKazu(kuni);
                     }
-                    if (data_ov000_0204d468->w1f4 != 0 &&
-                        data_ov000_0204d468->w200 != data_02038538->kuni[data_ov000_0204d468->kuni].trent) {
-                        RedrawTrentSeedKazu(data_ov000_0204d468->kuni);
+                    if (gBattle->w1f4 != 0 && gBattle->w200 != gGameData->kuni[gBattle->kuni].trent) {
+                        RedrawTrentSeedKazu(gBattle->kuni);
                     }
                 }
                 break;
             }
             case 14: {
-                MI_CpuCopy8(p + 4, (u8 *) data_02038538->units + ((PCopy *) p)->off, ((PCopy *) p)->size);
+                MI_CpuCopy8(p + 4, (u8 *) gGameData->units + ((PCopy *) p)->off, ((PCopy *) p)->size);
                 idx    = ((PCopy *) p)->off / sizeof(Unit);
-                unit   = &data_02038538->units[idx];
-                obj    = &data_ov003_020acb90[unit->c29];
+                unit   = &gGameData->units[idx];
+                obj    = &gUnits[unit->c29];
                 active = obj->b0;
-                if (unit->kuni == data_ov000_0204d468->kuni) {
+                if (unit->kuni == gBattle->kuni) {
                     shipFlag = 1;
                 }
                 if ((u32) (unit->kuni - 5) <= 1 && active) {
@@ -470,12 +469,12 @@ void ObjOneParaSet(Msg *msg) {
                         Unit *u;
                         u32 ui;
                         releaseUnitIconWorkOne(obj);
-                        u  = &data_02038538->units[obj->unitno];
+                        u  = &gGameData->units[obj->unitno];
                         ui = u->f2;
-                        if (data_02038538->tbl[ui].f10 == 5 && (ui < data_02038538->w20 || ui == 0x3c)) {
-                            u->b5                                 = 1;
-                            data_02038538->units[obj->unitno].c29 = -1;
-                            data_02038538->units[obj->unitno].f6  = 0;
+                        if (gGameData->tbl[ui].f10 == 5 && (ui < gGameData->w20 || ui == 0x3c)) {
+                            u->b5                             = 1;
+                            gGameData->units[obj->unitno].c29 = -1;
+                            gGameData->units[obj->unitno].f6  = 0;
                         } else {
                             Units_RemoveUnit(obj->kuni, obj->unitno);
                         }
@@ -494,16 +493,16 @@ void ObjOneParaSet(Msg *msg) {
                         } else {
                             para.x   = ((unit->c1a << 14) - 0x4e000) / 16;
                             para.z   = ((unit->c1b << 14) - 0x4e000) / 16;
-                            para.y   = ((40 << *data_ov000_0204d468->p290) * GetHighPlace(unit->c1a, unit->c1b)) / 16;
+                            para.y   = ((40 << *gBattle->p290) * GetHighPlace(unit->c1a, unit->c1b)) / 16;
                             para.w0c = SetNowDownId_a(unit->c1a, unit->c1b, -1);
                             para.w10 = SetNowDownId_i(unit->c1a, unit->c1b, para.w0c) & ~1;
                         }
                         para.b0    = 1;
                         para.f1    = 0;
                         para.b4    = (unit->kuni & 1) ? 1 : 0;
-                        para.f5    = data_02038538->tbl[unit->f2].f21;
+                        para.f5    = gGameData->tbl[unit->f2].f21;
                         para.kuni  = unit->kuni;
-                        para.b12   = data_02038538->tbl[unit->f2].b0;
+                        para.b12   = gGameData->tbl[unit->f2].b0;
                         para.f13   = 0;
                         para.f0    = unit->f4;
                         para.sikai = (u16) calcUnitSikai(unit);
@@ -519,7 +518,7 @@ void ObjOneParaSet(Msg *msg) {
                 break;
             }
             case 12: {
-                Obj *obj = &data_ov003_020acb90[((PPos *) p)->idx];
+                Obj *obj = &gUnits[((PPos *) p)->idx];
                 if (obj->b0 && obj->unit != NULL && !obj->unit->b23) {
                     obj->x40 = ((PPos *) p)->x << 4;
                     obj->z48 = ((PPos *) p)->z << 4;
@@ -538,7 +537,7 @@ void ObjOneParaSet(Msg *msg) {
                 break;
             }
             case 0: {
-                obj0 = &data_ov003_020acb90[((PMove *) p)->idx];
+                obj0 = &gUnits[((PMove *) p)->idx];
                 if (obj0->b0 && obj0->unit != NULL && !obj0->unit->b23) {
                     ax = obj0->x40 = ((PMove *) p)->x << 4;
                     az = obj0->z48 = ((PMove *) p)->z << 4;
@@ -579,7 +578,7 @@ void ObjOneParaSet(Msg *msg) {
                 break;
             }
             case 4: {
-                Obj *obj = &data_ov003_020acb90[((PAnchor *) p)->idx];
+                Obj *obj = &gUnits[((PAnchor *) p)->idx];
                 if (obj->b0 && obj->unit != NULL && !obj->unit->b23 && obj->b29) {
                     obj->a14 = ((PAnchor *) p)->f11;
                     if (obj->a14 == 0) {
@@ -617,11 +616,11 @@ void ObjOneParaSet(Msg *msg) {
                     }
                 }
                 idx = ((PAikyo *) p)->idx;
-                if (idx < 0x42 && data_ov003_020acb90[idx].b0 != 0) {
-                    Obj *o = data_ov003_020acb90;
+                if (idx < 0x42 && gUnits[idx].b0 != 0) {
+                    Obj *o = gUnits;
                     o += idx;
                     changeAnimationObj(o, 3, o->f8);
-                    data_ov003_020acb90[((PAikyo *) p)->idx].b31 = 1;
+                    gUnits[((PAikyo *) p)->idx].b31 = 1;
                     StockAikyoEffect(((PAikyo *) p)->f5, ((PAikyo *) p)->f15, ((PAikyo *) p)->idx, ((PAikyo *) p)->n, bf);
                 } else if (bf != NULL) {
                     OS_FreeToHeap(0, -1, bf);
@@ -631,21 +630,21 @@ void ObjOneParaSet(Msg *msg) {
                 break;
             }
             case 11:
-                if (data_ov000_0204d468->f27 == 0) {
-                    data_ov000_0204d468->f27  = ((PMode *) p)->f12;
-                    data_ov000_0204d468->f8_0 = ((PMode *) p)->f5;
-                    if (data_ov000_0204d468->b12) {
-                        ((Ev *) data_ov109_020e54c0)->f0 = 0xf;
+                if (gBattle->f27 == 0) {
+                    gBattle->f27  = ((PMode *) p)->f12;
+                    gBattle->f8_0 = ((PMode *) p)->f5;
+                    if (gBattle->b12) {
+                        ((Ev *) gShipScreen)->f0 = 0xf;
                     }
-                    data_ov000_0204d468->b16 = 0;
-                    data_ov000_0204d468->f20 = 0x19;
-                    data_ov000_0204d468->b17 = 1;
+                    gBattle->b16 = 0;
+                    gBattle->f20 = 0x19;
+                    gBattle->b17 = 1;
                 }
                 p += 4;
                 len -= 4;
                 break;
             case 1:
-                switch (data_02038538->waza->e[((PWaza *) p)->idx].f0) {
+                switch (gGameData->waza->e[((PWaza *) p)->idx].f0) {
                     case 0:
                         SetYUMIworkBoth(p);
                         break;
@@ -673,15 +672,15 @@ void ObjOneParaSet(Msg *msg) {
                 len -= 0x14;
                 break;
             case 2: {
-                Obj *obj = &data_ov003_020acb90[((PDmg *) p)->idx];
+                Obj *obj = &gUnits[((PDmg *) p)->idx];
                 Unit *unit;
                 if (obj->b0 && (unit = obj->unit) != NULL && !unit->b23) {
                     vec[0]    = ((PDmg *) p)->x << 8;
                     vec[1]    = ((PDmg *) p)->y << 8;
                     vec[2]    = ((PDmg *) p)->z << 8;
                     unit->h10 = ((PDmg *) p)->h;
-                    if (!data_ov000_0204d468->b12) {
-                        if (!data_ov000_0204d468->b16 && objZahyou2ScreenZahyou(vec) == 1 && obj->b6) {
+                    if (!gBattle->b12) {
+                        if (!gBattle->b16 && objZahyou2ScreenZahyou(vec) == 1 && obj->b6) {
                             Kazu *k = SetKazuByObj(((PDmg *) p)->w4, vec[0], vec[1], ((PDmg *) p)->f17, ((PDmg *) p)->b5, 2,
                                                    ((PDmg *) p)->b6, ((PDmg *) p)->f7);
                             k->f2   = 2;
@@ -699,7 +698,7 @@ void ObjOneParaSet(Msg *msg) {
                 break;
             }
             case 6: {
-                Obj *obj = &data_ov003_020acb90[((PHit *) p)->idx];
+                Obj *obj = &gUnits[((PHit *) p)->idx];
                 if (obj->b0 && obj->unit != NULL && !obj->unit->b23) {
                     OneAooGetDamage(obj, ((PHit *) p)->f13);
                 }
@@ -708,7 +707,7 @@ void ObjOneParaSet(Msg *msg) {
                 break;
             }
             case 7: {
-                Obj *obj = &data_ov003_020acb90[((PHit *) p)->idx];
+                Obj *obj = &gUnits[((PHit *) p)->idx];
                 if (obj->b0 && obj->unit != NULL && !obj->unit->b23) {
                     PutOneHITmark(obj, ((PHit *) p)->f13, ((PHit *) p)->b21);
                 }
@@ -717,13 +716,13 @@ void ObjOneParaSet(Msg *msg) {
                 break;
             }
             case 5:
-                MIi_CpuClear16(0, &data_ov003_020acb90[((PHit *) p)->idx], sizeof(Obj));
+                MIi_CpuClear16(0, &gUnits[((PHit *) p)->idx], sizeof(Obj));
                 MakeObjWorkByOBJTRS_PARA_0(((PHit *) p)->idx, p + 4, 1);
                 p += 0x1c;
                 len -= 0x1c;
                 break;
             case 3: {
-                Obj *obj = &data_ov003_020acb90[((PStat *) p)->idx];
+                Obj *obj = &gUnits[((PStat *) p)->idx];
                 Unit *unit;
                 if (obj->b0 && (unit = obj->unit) != NULL && !unit->b23) {
                     switch (((PStat *) p)->mode) {
@@ -746,33 +745,33 @@ void ObjOneParaSet(Msg *msg) {
             }
             case 15:
                 if (((PWaza *) p)->r5 == 0) {
-                    data_ov000_0204d468->mode = 0xb;
-                    data_ov003_020b1388.tbl->f20();
+                    gBattle->mode = 0xb;
+                    gTrsRequests.tbl->f20();
                 }
                 p += 4;
                 len -= 4;
                 break;
             case 9:
-                if (!data_ov000_0204d468->b28) {
-                    data_ov003_020b11c8.c2f = ((PTrs *) p)->c2f;
-                    data_ov003_020b11c8.c30 = ((PTrs *) p)->c30;
-                    data_ov003_020b11c8.c31 = ((PTrs *) p)->c31;
-                    data_ov003_020b11c8.c33 = ((PTrs *) p)->c33;
-                    data_ov003_020b11c8.c2c = ((PTrs *) p)->c2c;
-                    data_ov003_020b11c8.c2d = ((PTrs *) p)->c2d;
+                if (!gBattle->b28) {
+                    gTrsGameWork.c2f = ((PTrs *) p)->c2f;
+                    gTrsGameWork.c30 = ((PTrs *) p)->c30;
+                    gTrsGameWork.c31 = ((PTrs *) p)->c31;
+                    gTrsGameWork.c33 = ((PTrs *) p)->c33;
+                    gTrsGameWork.c2c = ((PTrs *) p)->c2c;
+                    gTrsGameWork.c2d = ((PTrs *) p)->c2d;
                     MIi_CpuCopy16(((PTrs *) p)->d34, data_ov003_020b11fc, 0x18);
-                    if (data_ov000_0204d468->mode == 3) {
+                    if (gBattle->mode == 3) {
                         etcFlag = 1;
                     } else {
-                        data_ov000_0204d468->mode = 2;
+                        gBattle->mode = 2;
                     }
                 } else {
-                    MIi_CpuCopy16(p + 4, data_ov003_020b11cc, 0x48);
-                    if (data_ov000_0204d468->mode != 5 && data_ov000_0204d468->mode == 4) {
-                        data_ov000_0204d468->mode = 5;
-                        data_ov003_020b1388.tbl->f4();
+                    MIi_CpuCopy16(p + 4, gVsSettings, 0x48);
+                    if (gBattle->mode != 5 && gBattle->mode == 4) {
+                        gBattle->mode = 5;
+                        gTrsRequests.tbl->f4();
                     } else {
-                        data_ov003_020b1388.tbl->f8();
+                        gTrsRequests.tbl->f8();
                     }
                 }
                 p += 0x4c;
@@ -781,12 +780,12 @@ void ObjOneParaSet(Msg *msg) {
             case 8:
                 switch (((PFin *) p)->sub) {
                     case 0:
-                        if (data_ov000_0204d468->b12 && data_ov109_020e54c0 != NULL) {
+                        if (gBattle->b12 && gShipScreen != NULL) {
                             FinishMakeUnitBefore(((PFin *) p)->a, ((PFin *) p)->b);
                         }
                         break;
                     case 1:
-                        if (data_ov000_0204d468->b12 && data_ov109_020e54c0 != NULL) {
+                        if (gBattle->b12 && gShipScreen != NULL) {
                             FinishMakeUnit2(((PFin *) p)->a, ((PFin *) p)->b, ((PFin *) p)->c);
                         }
                         break;
@@ -797,12 +796,12 @@ void ObjOneParaSet(Msg *msg) {
                         checkUnitKazuInShip(((PFin *) p)->a);
                         break;
                     case 4:
-                        if (data_ov000_0204d468->f6 == 0 && !data_ov000_0204d468->b12) {
-                            if (data_ov000_0204d468->f9 == 2) {
-                                data_ov000_0204d468->b15 = 1;
-                                data_ov000_0204d468->f15 = 3;
+                        if (gBattle->f6 == 0 && !gBattle->b12) {
+                            if (gBattle->f9 == 2) {
+                                gBattle->b15 = 1;
+                                gBattle->f15 = 3;
                             } else {
-                                data_ov000_0204d468->f15 = 2;
+                                gBattle->f15 = 2;
                             }
                         }
                         break;
@@ -816,12 +815,12 @@ void ObjOneParaSet(Msg *msg) {
         }
     }
     if (shipFlag == 1) {
-        checkUnitKazuInShip(data_ov000_0204d468->kuni);
+        checkUnitKazuInShip(gBattle->kuni);
     }
-    MIi_CpuClear16(0, data_ov000_0204d468->p4c0, 0x804);
+    MIi_CpuClear16(0, gBattle->p4c0, 0x804);
     if (etcFlag == 1) {
         etc.f0 = 9;
-        MIi_CpuCopy16(data_ov003_020b11cc, etc.body, 0x48);
+        MIi_CpuCopy16(gVsSettings, etc.body, 0x48);
         SetTrsDataForEtc(&etc, 0x4c);
     }
 }

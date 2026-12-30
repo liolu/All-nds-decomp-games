@@ -3,7 +3,7 @@ extern void OS_GetLowEntropyData(u8 *buf);
 extern void CPS_SslAddRandomSeed(u8 *buf, s32 n);
 extern s32 WifiSetupSsl_CloseSocket(s32 flags);
 extern s32 WifiSetupSsl_WakeThread(u8 *p);
-extern u8 *data_ov123_020dfc60;
+extern u8 *sSsl;
 void WifiSetupSsl_Update(void) {
     u8 buf[0x20];
     u8 *p;
@@ -11,7 +11,7 @@ void WifiSetupSsl_Update(void) {
     s32 r;
     OS_GetLowEntropyData(buf);
     CPS_SslAddRandomSeed(buf, 0x20);
-    p = data_ov123_020dfc60;
+    p = sSsl;
     if (p == 0) {
         return;
     }
@@ -23,7 +23,7 @@ void WifiSetupSsl_Update(void) {
     if (fl & 0x100) {
         r = WifiSetupSsl_WakeThread(p + 0x920);
         if (r == 0) {
-            r = WifiSetupSsl_WakeThread(data_ov123_020dfc60 + 0x860);
+            r = WifiSetupSsl_WakeThread(sSsl + 0x860);
         }
         if (r != 0) {
             return;

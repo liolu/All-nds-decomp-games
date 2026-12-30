@@ -1,14 +1,14 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-s32 GSISocketSelect(M2C_UNK, M2C_UNK, s32 *, M2C_UNK); /* extern */
+s32 GSISocketSelect(s32, s32, s32 *, s32);
 
-s32 CanSendOnSocket(M2C_UNK arg0) {
-    s32 sp0;
+s32 CanSendOnSocket(s32 sock) {
+    s32 writeFlag;
 
-    sp0 = 0;
-    if (GSISocketSelect(arg0, 0, &sp0, 0) == 1) {
-        return sp0;
+    writeFlag = 0;
+    if (GSISocketSelect(sock, 0, &writeFlag, 0) == 1) {
+        return writeFlag;
     }
     return 0;
 }

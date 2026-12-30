@@ -10,7 +10,7 @@ Scenario6_GameOverUnit30Lost kind:function(arm,size=0x70) addr:0x020d07b4
 Scenario6_TalkUnit10Alert kind:function(arm,size=0xac) addr:0x020d0824
 Scenario6_TalkUnit30Alert kind:function(arm,size=0xa8) addr:0x020d08d0
 Scenario6_Main kind:function(arm,size=0x1d44) addr:0x020d0978
-data_ov011_020d26bc kind:data(any) addr:0x020d26bc
-data_ov011_020d26c4 kind:data(any) addr:0x020d26c4
-data_ov011_020d26d0 kind:data(any) addr:0x020d26d0
-data_ov011_020d26dc kind:data(any) addr:0x020d26dc
+gScenario6EventUnitTable kind:data(any) addr:0x020d26bc
+gScenario6UnitZTable kind:data(any) addr:0x020d26c4
+gScenario6UnitXTable kind:data(any) addr:0x020d26d0
+gScenario6MovePosTable kind:data(any) addr:0x020d26dc

@@ -1,5 +1,4 @@
 /* compiler: 1.2/sp3 */
-/* near start: 9 diffs with profile "1.2/sp3" */
 #include "m2c.h"
 
 typedef struct Ctx {
@@ -8,14 +7,14 @@ typedef struct Ctx {
     s32 z;
 } Ctx;
 
-extern u8 data_ov123_020dc180[];
-extern u8 data_ov123_020dc188[];
-extern u8 data_ov123_020dc18c[];
-extern u8 data_ov123_020dc198[];
-extern u8 data_ov123_020dc19c[];
-extern u8 data_ov123_020dc1a0[];
-extern u8 data_ov123_020dc1a4[];
-extern u8 data_ov123_020dc1a8[];
+extern u8 kDwcHeaderEnd[];
+extern u8 kDwcSpace[];
+extern u8 kDwcHttpresult2[];
+extern u8 kDwcStatus200[];
+extern u8 kDwcCrLf[];
+extern u8 kDwcColonSpace[];
+extern u8 kDwcEquals[];
+extern u8 kDwcAmpersand[];
 
 void MI_CpuFill8(void *, s32, s32);
 s8 *strstr(void *, void *);
@@ -43,40 +42,40 @@ s32 DWCi_Http_ParseResponse(s32 base, s32 flag) {
     ctx.z = 0;
     MI_CpuFill8(ctx.p, 0, 0x100);
     buf = *(s8 **) (base + 0x1a08);
-    sec = strstr(buf, data_ov123_020dc180);
+    sec = strstr(buf, kDwcHeaderEnd);
     if (sec == 0) {
         return 0;
     }
     end = sec + 4 + strlen(sec + 4);
-    q   = strstr(buf, data_ov123_020dc188);
+    q   = strstr(buf, kDwcSpace);
     if (q == 0) {
         return 0;
     }
     p    = q + 1;
     c1   = p[3];
     p[3] = 0;
-    if (DWCi_Http_AddEntry(base, &ctx, data_ov123_020dc18c, p) != 1) {
+    if (DWCi_Http_AddEntry(base, &ctx, kDwcHttpresult2, p) != 1) {
         p[3] = c1;
         return 0;
     }
     p[3] = c1;
-    if (flag == 1 || strncmp(p, data_ov123_020dc198, 3) != 0) {
+    if (flag == 1 || strncmp(p, kDwcStatus200, 3) != 0) {
         return 1;
     }
-    q = strstr(p + 4, data_ov123_020dc19c);
+    q = strstr(p + 4, kDwcCrLf);
     if (q == 0) {
         return 0;
     }
     r = q + 2;
     while (*r != 0xd && r[1] != 0xa) {
-        s = strstr(r, data_ov123_020dc1a0);
+        s = strstr(r, kDwcColonSpace);
         if (s == 0) {
             break;
         }
         c2 = *s;
         p  = s + 2;
         *s = 0;
-        q  = strstr(p, data_ov123_020dc19c);
+        q  = strstr(p, kDwcCrLf);
         if (q == 0) {
             *s = c2;
             break;
@@ -95,16 +94,16 @@ s32 DWCi_Http_ParseResponse(s32 base, s32 flag) {
     n_r = sec + 4;
     if (n_r < end) {
         do {
-            n_q = strstr(n_r, data_ov123_020dc1a4);
+            n_q = strstr(n_r, kDwcEquals);
             if (n_q == 0) {
                 break;
             }
             c1   = *n_q;
             n_p  = n_q + 1;
             *n_q = 0;
-            s    = strstr(n_p, data_ov123_020dc1a8);
+            s    = strstr(n_p, kDwcAmpersand);
             if (s == 0) {
-                s = strstr(n_p, data_ov123_020dc19c);
+                s = strstr(n_p, kDwcCrLf);
             }
             if (s != 0) {
                 c3 = *s;

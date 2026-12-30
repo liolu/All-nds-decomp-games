@@ -1,12 +1,11 @@
 #include "m2c.h"
+#include "ov120_state.h"
 
-extern s32 data_ov120_020f4204;
-extern s32 data_ov120_020f4208;
-extern M2C_UNK data_ov120_020f46dc;
+extern s32 sFreeBattleRecords;
 
-s32 FreeBattle_GetRecord(s32 arg0) {
-    if (((u32) (M2C_FIELD(&data_ov120_020f46dc, s32 *, 0xA14) << 9) >> 0x1F) != 0) {
-        return data_ov120_020f4208;
+s32 FreeBattle_GetRecord(s32 index) {
+    if (sFreeBattleWork.unk_A14_22 != 0) {
+        return sFreeBattleResult;
     }
-    return (0x14 * arg0) + data_ov120_020f4204;
+    return (0x14 * index) + sFreeBattleRecords;
 }

@@ -1,23 +1,23 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
+#include "ov123_state.h"
 
-M2C_UNK DWCi_SetState(M2C_UNK);               /* extern */
-M2C_UNK DWCi_UpdateServersAsync();                      /* extern */
-extern void *data_ov123_020e1728;
+s32 DWCi_SetState(s32);
+s32 DWCi_UpdateServersAsync();
 
-void DWCi_LoginCallback(s32 arg0, s32 arg1) {
-    M2C_UNK (*temp_r3)(s32, s32, s32);
+void DWCi_LoginCallback(s32 gpResult, s32 profileId2) {
+    s32 (*callback)(s32, s32, s32);
 
-    if (arg0 == 0) {
-        M2C_FIELD(data_ov123_020e1728, s32 *, 0x64) = arg1;
+    if (gpResult == 0) {
+        stpDwcCnt->profileId = profileId2;
         DWCi_SetState(3);
         DWCi_UpdateServersAsync();
     } else {
         DWCi_SetState(0);
     }
-    temp_r3 = M2C_FIELD(data_ov123_020e1728, M2C_UNK(**)(s32, s32, s32), 0x70);
-    if (temp_r3 == NULL) {
+    callback = M2C_FIELD(stpDwcCnt, s32(**)(s32, s32, s32), 0x70);
+    if (callback == NULL) {
         return;
     }
-    temp_r3(arg0, arg1, M2C_FIELD(data_ov123_020e1728, s32 *, 0x74));
+    callback(gpResult, profileId2, stpDwcCnt->loginArg);
 }

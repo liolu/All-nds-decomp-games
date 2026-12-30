@@ -9,7 +9,7 @@ typedef volatile u16 vu16;
  * workspace), reused by tools/donor_match.py */
 void *G2_GetBG2ScrPtr(void) {
     u32 bgMode = (*(vu32 *) 0x04000000) & 7;
-    u32 bgcnt  = (*(vu16 *) ((0x04000000) | 0xc));
+    u32 bgcnt  = *(vu16 *) (0x04000000 | 0xc);
     u32 offset = (((*(vu32 *) 0x04000000) & 0x38000000) >> 27) * 0x10000;
     u32 block  = (bgcnt & 0x1f00) >> 8;
 
@@ -37,7 +37,7 @@ void *G2_GetBG2ScrPtr(void) {
  * workspace), reused by tools/donor_match.py */
 void *G2S_GetBG2ScrPtr(void) {
     u32 bgMode = (*(vu32 *) 0x04001000) & 7;
-    u32 bgcnt  = (*(vu16 *) ((0x04001000) | 0xc));
+    u32 bgcnt  = *(vu16 *) (0x04001000 | 0xc);
     u32 block  = (bgcnt & 0x1f00) >> 8;
 
     switch (bgMode) {
@@ -64,7 +64,7 @@ void *G2S_GetBG2ScrPtr(void) {
  * workspace), reused by tools/donor_match.py */
 void *G2_GetBG3ScrPtr(void) {
     u32 bgMode = (*(vu32 *) 0x04000000) & 7;
-    u32 bgcnt  = (*(vu16 *) ((0x04000000) | 0xe));
+    u32 bgcnt  = *(vu16 *) (0x04000000 | 0xe);
     u32 offset = (((*(vu32 *) 0x04000000) & 0x38000000) >> 27) * 0x10000;
     u32 block  = (bgcnt & 0x1f00) >> 8;
 
@@ -92,7 +92,7 @@ void *G2_GetBG3ScrPtr(void) {
  * workspace), reused by tools/donor_match.py */
 void *G2S_GetBG3ScrPtr(void) {
     u32 bgMode = (*(vu32 *) 0x04001000) & 7;
-    u32 bgcnt  = (*(vu16 *) ((0x04001000) | 0xe));
+    u32 bgcnt  = *(vu16 *) (0x04001000 | 0xe);
     u32 block  = (bgcnt & 0x1f00) >> 8;
 
     switch (bgMode) {

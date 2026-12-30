@@ -10,7 +10,7 @@ typedef struct {
     u8 mask : 7;
     u8 id;
 } HitRect;
-extern HitRect data_ov116_020e586c[];
+extern HitRect gResultButtonTable[];
 int Result_HitTestButtons(int px, int py, int start, int end, int kind, int mask) {
     int i;
     int y2;
@@ -18,13 +18,13 @@ int Result_HitTestButtons(int px, int py, int start, int end, int kind, int mask
     int y;
     int x;
     for (i = start; i < end; i++) {
-        x  = data_ov116_020e586c[i].x;
-        x2 = x + data_ov116_020e586c[i].w;
-        y  = data_ov116_020e586c[i].y;
-        y2 = y + data_ov116_020e586c[i].h;
-        if (kind == data_ov116_020e586c[i].kind && (mask & data_ov116_020e586c[i].mask) && px > x && px < x2 && py > y &&
+        x  = gResultButtonTable[i].x;
+        x2 = x + gResultButtonTable[i].w;
+        y  = gResultButtonTable[i].y;
+        y2 = y + gResultButtonTable[i].h;
+        if (kind == gResultButtonTable[i].kind && (mask & gResultButtonTable[i].mask) && px > x && px < x2 && py > y &&
             py < y2) {
-            return data_ov116_020e586c[i].id;
+            return gResultButtonTable[i].id;
         }
     }
     return -1;

@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-extern s8 data_ov123_020e4648;
+extern s8 sSettingsFromMenu;
 
-void WifiSetupSettings_SetFromMenu(s8 arg0) {
-    data_ov123_020e4648 = arg0;
+void WifiSetupSettings_SetFromMenu(s8 fromMenu) {
+    sSettingsFromMenu = fromMenu;
 }

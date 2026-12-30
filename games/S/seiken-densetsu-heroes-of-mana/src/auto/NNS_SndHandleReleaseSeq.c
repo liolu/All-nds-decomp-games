@@ -1,11 +1,11 @@
 #include "m2c.h"
 
-void NNS_SndHandleReleaseSeq(s32 **arg0) {
-    s32 *temp_r2;
+void NNS_SndHandleReleaseSeq(s32 **handle) {
+    s32 *seqPlayer;
 
-    temp_r2 = *arg0;
-    if (temp_r2 != NULL) {
-        *temp_r2 = 0;
-        *arg0    = NULL;
+    seqPlayer = *handle;
+    if (seqPlayer != NULL) {
+        *seqPlayer = 0;
+        *handle    = NULL;
     }
 }

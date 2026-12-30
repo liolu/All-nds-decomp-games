@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-extern M2C_UNK data_ov004_020cfa28;
+extern M2C_UNK gUnitShadowChangeEventClass;
 
-M2C_UNK *UnitShadowChangeEvent_GetStaticClassSlot(void) {
-    return &data_ov004_020cfa28;
+s32 *UnitShadowChangeEvent_GetStaticClassSlot(void) {
+    return &gUnitShadowChangeEventClass;
 }

@@ -1,15 +1,17 @@
+#include "game_state.h"
 #include "m2c.h"
-extern u8 *data_0203673c;
-extern u8 data_ov000_02050718[];
-extern u8 *data_ov111_020f1bb8;
+#include "ov111_state.h"
+
+extern u8 gBgmVolumeTable[];
+extern WorldMapScriptActor *sWorldMapScript;
 s32 WorldMap_ReadScriptOperand(s32 a);
 void Sound_SetBgmVolume(s32 a, s32 b);
 void WorldMap_Op2E_SetBgmVolume(void) {
-    s32 r   = WorldMap_ReadScriptOperand(1);
-    s32 lim = data_ov000_02050718[((*(u32 *) (*(u8 **) (data_0203673c + 0x2c) + 0x108c)) << 23) >> 29];
-    if (r > lim) {
-        r = lim;
+    s32 volume    = WorldMap_ReadScriptOperand(1);
+    s32 maxVolume = gBgmVolumeTable[gGameData->save->bgmVolume];
+    if (volume > maxVolume) {
+        volume = maxVolume;
     }
-    Sound_SetBgmVolume(r, WorldMap_ReadScriptOperand(3));
-    *(u16 *) (data_ov111_020f1bb8 + 0x500 + 0xc) += 5;
+    Sound_SetBgmVolume(volume, WorldMap_ReadScriptOperand(3));
+    sWorldMapScript->posSigned += 5;
 }

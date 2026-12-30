@@ -8,5 +8,5 @@ Scenario25_TransformUnitF0E kind:function(arm,size=0x44) addr:0x020d069c
 Scenario25_BossBeginCharge kind:function(arm,size=0x84) addr:0x020d06e0
 Scenario25_BossReleaseSkill kind:function(arm,size=0x88) addr:0x020d0764
 Scenario25_Main kind:function(arm,size=0x2114) addr:0x020d07ec
-data_ov030_020d2900 kind:data(any) addr:0x020d2900
-data_ov030_020d291c kind:data(any) addr:0x020d291c
+gScenario25PartyXTable kind:data(any) addr:0x020d2900
+gScenario25PartyZTable kind:data(any) addr:0x020d291c

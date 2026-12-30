@@ -1,9 +1,8 @@
 /* compiler: 1.2/sp3 */
-/* near start: 8 diffs with profile "1.2/sp3" */
 #include "m2c.h"
 
-extern u8 data_ov123_020d7dfc[];
-extern u8 data_ov123_020e45e0[];
+extern u8 sTopMenuTouchRects[];
+extern u8 sTopMenuCursor[];
 extern u8 data_ov123_020d7e0c[];
 extern u8 data_ov123_020d7e10[];
 extern u8 data_ov123_020d7e0e[];
@@ -20,19 +19,19 @@ void WifiSetupTopMenu_HandleInput(void) {
     s32 v;
     s32 idx;
 
-    p = data_ov123_020d7dfc;
+    p = sTopMenuTouchRects;
     i = 0;
     do {
         if (DWCi_TPlCheckTrigger(p) != 0) {
             WifiSetupButtonBar_SelectIfNone(1);
-            data_ov123_020e45e0[0] = (u8) i;
-            idx                    = data_ov123_020e45e0[0] << 3;
+            sTopMenuCursor[0] = (u8) i;
+            idx               = sTopMenuCursor[0] << 3;
             WifiSetupCursor_ShowCorners(*(u16 *) (data_ov123_020d7e0c + idx), *(u16 *) (data_ov123_020d7e10 + idx),
                                         *(u16 *) (data_ov123_020d7e0e + idx), *(u16 *) (data_ov123_020d7e10 + 2 + idx));
             return;
         }
-        i = i + 1;
-        p = p + 8;
+        i += 1;
+        p += 8;
     } while (i < 2);
     if (DWCi_IPTlCheckTrigger(1) != 0) {
         WifiSetupButtonBar_SelectIfNone(1);

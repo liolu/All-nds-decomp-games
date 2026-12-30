@@ -1,22 +1,22 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK DWCi_TransportRecvUnreliable(M2C_UNK);                      /* extern */
-M2C_UNK DWCi_TransportRecvReliable();                      /* extern */
-extern s32 data_ov123_020e2048;
+s32 DWCi_TransportRecvUnreliable(s32);
+s32 DWCi_TransportRecvReliable();
+extern s32 sTransportInfo;
 
-void DWCi_TransportRecv(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+void DWCi_TransportRecv(void *connection, s32 data, s32 size, s32 reliable) {
     s32 hunt_t;
-    if (data_ov123_020e2048 == 0) {
+    if (sTransportInfo == 0) {
         return;
     }
-    if (arg1 == 0) {
+    if (data == 0) {
         return;
     }
-    if (arg2 == 0) {
+    if (size == 0) {
         return;
     }
-    if (arg3 != 0) {
+    if (reliable != 0) {
         hunt_t = DWCi_TransportRecvReliable();
         return;
     }

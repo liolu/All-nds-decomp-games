@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-extern s32 data_ov123_020dcdbc;
+extern s32 stpMatchCnt;
 
 s32 DWCi_GetMatchWork(void) {
-    return data_ov123_020dcdbc;
+    return stpMatchCnt;
 }

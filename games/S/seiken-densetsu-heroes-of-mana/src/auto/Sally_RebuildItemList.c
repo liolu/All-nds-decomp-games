@@ -108,10 +108,10 @@ typedef struct {
     Ctl c;
 } G;
 
-extern G data_ov112_020e7668;
-extern D1 data_ov112_020e7afc;
-extern Sys *data_02038538;
-extern void *data_ov112_020e9ea4;
+extern G sSallyWork;
+extern D1 sSallyList;
+extern Sys *gGameData;
+extern void *sSallySortBuffer;
 
 void Sally_RebuildItemList(s32 arg) {
     s32 i;
@@ -123,165 +123,165 @@ void Sally_RebuildItemList(s32 arg) {
     s32 b;
     s32 k;
 
-    switch (data_ov112_020e7668.c.f23) {
+    switch (sSallyWork.c.f23) {
         case 0:
-            cat                      = 1;
-            data_ov112_020e7668.c.v3 = 2;
+            cat             = 1;
+            sSallyWork.c.v3 = 2;
             break;
         case 1:
-            cat                      = 2;
-            data_ov112_020e7668.c.v3 = 4;
+            cat             = 2;
+            sSallyWork.c.v3 = 4;
             break;
         case 2:
-            cat                      = 3;
-            data_ov112_020e7668.c.v3 = 8;
+            cat             = 3;
+            sSallyWork.c.v3 = 8;
             break;
         case 3:
-            data_ov112_020e7668.c.v3 = 0x10;
+            sSallyWork.c.v3 = 0x10;
             break;
         default:
             return;
     }
-    data_ov112_020e7afc.d52 = 0;
-    data_ov112_020e7afc.sy  = 0;
-    data_ov112_020e7afc.d55 = 0;
-    data_ov112_020e7afc.d54 = 0;
-    data_ov112_020e7afc.d40 = 0;
-    data_ov112_020e7afc.d48 = 0;
-    data_ov112_020e7afc.d4c = 0;
-    data_ov112_020e7afc.d44 = 0;
-    if (data_ov112_020e7668.c.f23 == 3) {
+    sSallyList.d52 = 0;
+    sSallyList.sy  = 0;
+    sSallyList.d55 = 0;
+    sSallyList.d54 = 0;
+    sSallyList.d40 = 0;
+    sSallyList.d48 = 0;
+    sSallyList.d4c = 0;
+    sSallyList.d44 = 0;
+    if (sSallyWork.c.f23 == 3) {
         for (i = 0; i < 3; i++) {
-            data_ov112_020e7afc.x[i] = 0;
-            data_ov112_020e7afc.y[i] = 0;
+            sSallyList.x[i] = 0;
+            sSallyList.y[i] = 0;
         }
         n = 0;
         for (i = 0; i < 0x102; i++) {
-            if (data_ov112_020e7afc.items[i].hi != 0 && data_ov112_020e7afc.items[i].b1 != 0 &&
-                data_ov112_020e7afc.items[i].b0 != 0 && Sally_IsElementUsedByOtherHero(data_ov112_020e7afc.items[i].hi) == 0) {
-                data_ov112_020e7afc.rows[n].a.b0 = data_ov112_020e7afc.items[i].b0;
-                data_ov112_020e7afc.rows[n].a.hi = data_ov112_020e7afc.items[i].hi;
-                data_ov112_020e7afc.rows[n].a.b8 = data_ov112_020e7afc.items[i].b8;
-                data_ov112_020e7afc.rows[n].a.b1 = data_ov112_020e7afc.items[i].b1;
+            if (sSallyList.items[i].hi != 0 && sSallyList.items[i].b1 != 0 && sSallyList.items[i].b0 != 0 &&
+                Sally_IsElementUsedByOtherHero(sSallyList.items[i].hi) == 0) {
+                sSallyList.rows[n].a.b0 = sSallyList.items[i].b0;
+                sSallyList.rows[n].a.hi = sSallyList.items[i].hi;
+                sSallyList.rows[n].a.b8 = sSallyList.items[i].b8;
+                sSallyList.rows[n].a.b1 = sSallyList.items[i].b1;
                 n++;
             }
         }
         m = n;
         for (i = 0; i < 0x102; i++) {
-            if (data_ov112_020e7afc.items[i].hi != 0 && data_ov112_020e7afc.items[i].b1 != 0 &&
-                data_ov112_020e7afc.items[i].b0 == 0 && Sally_IsElementUsedByOtherHero(data_ov112_020e7afc.items[i].hi) == 0) {
-                data_ov112_020e7afc.rows[n].a.b0 = data_ov112_020e7afc.items[i].b0;
-                data_ov112_020e7afc.rows[n].a.hi = data_ov112_020e7afc.items[i].hi;
-                data_ov112_020e7afc.rows[n].a.b8 = data_ov112_020e7afc.items[i].b8;
-                data_ov112_020e7afc.rows[n].a.b1 = data_ov112_020e7afc.items[i].b1;
+            if (sSallyList.items[i].hi != 0 && sSallyList.items[i].b1 != 0 && sSallyList.items[i].b0 == 0 &&
+                Sally_IsElementUsedByOtherHero(sSallyList.items[i].hi) == 0) {
+                sSallyList.rows[n].a.b0 = sSallyList.items[i].b0;
+                sSallyList.rows[n].a.hi = sSallyList.items[i].hi;
+                sSallyList.rows[n].a.b8 = sSallyList.items[i].b8;
+                sSallyList.rows[n].a.b1 = sSallyList.items[i].b1;
                 n++;
             }
         }
-        data_ov112_020e7afc.d53 = n;
+        sSallyList.d53 = n;
         for (; n < 0x102; n++) {
-            data_ov112_020e7afc.rows[n].a.hi = 0;
-            data_ov112_020e7afc.rows[n].a.b8 = 0;
-            data_ov112_020e7afc.rows[n].a.b1 = 0;
-            data_ov112_020e7afc.rows[n].a.b0 = 0;
+            sSallyList.rows[n].a.hi = 0;
+            sSallyList.rows[n].a.b8 = 0;
+            sSallyList.rows[n].a.b1 = 0;
+            sSallyList.rows[n].a.b0 = 0;
         }
-        data_ov112_020e7afc.d56 = 2;
+        sSallyList.d56 = 2;
     } else {
         n = 0;
         for (i = 0; i < 0x102; i++) {
-            if (data_ov112_020e7afc.list[i].key != 0 && data_ov112_020e7afc.list[i].cnt != 0 &&
-                data_02038538->tbl->it[data_ov112_020e7afc.list[i].key].t == cat && data_ov112_020e7afc.list[i].f != 0) {
-                data_ov112_020e7afc.rows[n].b.f   = data_ov112_020e7afc.list[i].f;
-                data_ov112_020e7afc.rows[n].b.key = data_ov112_020e7afc.list[i].key;
-                data_ov112_020e7afc.rows[n].b.cnt = data_ov112_020e7afc.list[i].cnt;
+            if (sSallyList.list[i].key != 0 && sSallyList.list[i].cnt != 0 &&
+                gGameData->tbl->it[sSallyList.list[i].key].t == cat && sSallyList.list[i].f != 0) {
+                sSallyList.rows[n].b.f   = sSallyList.list[i].f;
+                sSallyList.rows[n].b.key = sSallyList.list[i].key;
+                sSallyList.rows[n].b.cnt = sSallyList.list[i].cnt;
                 n++;
             }
         }
         m = n;
         for (i = 0; i < 0x102; i++) {
-            if (data_ov112_020e7afc.list[i].key != 0 && data_ov112_020e7afc.list[i].cnt != 0 &&
-                data_02038538->tbl->it[data_ov112_020e7afc.list[i].key].t == cat && data_ov112_020e7afc.list[i].f == 0) {
-                data_ov112_020e7afc.rows[n].b.f   = data_ov112_020e7afc.list[i].f;
-                data_ov112_020e7afc.rows[n].b.key = data_ov112_020e7afc.list[i].key;
-                data_ov112_020e7afc.rows[n].b.cnt = data_ov112_020e7afc.list[i].cnt;
+            if (sSallyList.list[i].key != 0 && sSallyList.list[i].cnt != 0 &&
+                gGameData->tbl->it[sSallyList.list[i].key].t == cat && sSallyList.list[i].f == 0) {
+                sSallyList.rows[n].b.f   = sSallyList.list[i].f;
+                sSallyList.rows[n].b.key = sSallyList.list[i].key;
+                sSallyList.rows[n].b.cnt = sSallyList.list[i].cnt;
                 n++;
             }
         }
-        data_ov112_020e7afc.d53 = n;
+        sSallyList.d53 = n;
         for (; n < 0x102; n++) {
-            data_ov112_020e7afc.rows[n].b.key = 0;
-            data_ov112_020e7afc.rows[n].b.cnt = 0;
-            data_ov112_020e7afc.rows[n].b.f   = 0;
+            sSallyList.rows[n].b.key = 0;
+            sSallyList.rows[n].b.cnt = 0;
+            sSallyList.rows[n].b.f   = 0;
         }
-        data_ov112_020e7afc.d56 = 5;
+        sSallyList.d56 = 5;
     }
-    k                   = 0x102;
-    data_ov112_020e9ea4 = OS_AllocFromHeap(0, -1, MATH_QSortStackBufferSize(k));
-    switch (data_ov112_020e7668.c.v19) {
+    k                = 0x102;
+    sSallySortBuffer = OS_AllocFromHeap(0, -1, MATH_QSortStackBufferSize(k));
+    switch (sSallyWork.c.v19) {
         case 0:
             if (m > 1) {
-                MATH_QSort(&data_ov112_020e7afc, m, 4, Sally_CompareRowsById, data_ov112_020e9ea4);
+                MATH_QSort(&sSallyList, m, 4, Sally_CompareRowsById, sSallySortBuffer);
             }
             break;
         case 1:
-            MATH_QSort(&data_ov112_020e7afc, 0x102, 4, Sally_CompareRowsById, data_ov112_020e9ea4);
+            MATH_QSort(&sSallyList, 0x102, 4, Sally_CompareRowsById, sSallySortBuffer);
             break;
         case 2:
-            MATH_QSort(&data_ov112_020e7afc, 0x102, 4, Sally_CompareItemsByStat1, data_ov112_020e9ea4);
+            MATH_QSort(&sSallyList, 0x102, 4, Sally_CompareItemsByStat1, sSallySortBuffer);
             break;
         case 3:
-            MATH_QSort(&data_ov112_020e7afc, 0x102, 4, Sally_CompareItemsByStat2, data_ov112_020e9ea4);
+            MATH_QSort(&sSallyList, 0x102, 4, Sally_CompareItemsByStat2, sSallySortBuffer);
             break;
         case 4:
-            MATH_QSort(&data_ov112_020e7afc, 0x102, 4, Sally_CompareItemsByStat3, data_ov112_020e9ea4);
+            MATH_QSort(&sSallyList, 0x102, 4, Sally_CompareItemsByStat3, sSallySortBuffer);
             break;
         case 5:
-            MATH_QSort(&data_ov112_020e7afc, 0x102, 4, Sally_CompareItemsByStat4, data_ov112_020e9ea4);
+            MATH_QSort(&sSallyList, 0x102, 4, Sally_CompareItemsByStat4, sSallySortBuffer);
             break;
         case 6:
             if (m > 1) {
-                MATH_QSort(&data_ov112_020e7afc, m, 4, Sally_CompareSkillRowsById, data_ov112_020e9ea4);
+                MATH_QSort(&sSallyList, m, 4, Sally_CompareSkillRowsById, sSallySortBuffer);
             }
             break;
         case 7:
-            MATH_QSort(&data_ov112_020e7afc, 0x102, 4, Sally_CompareSkillRowsById, data_ov112_020e9ea4);
+            MATH_QSort(&sSallyList, 0x102, 4, Sally_CompareSkillRowsById, sSallySortBuffer);
         case 8:
-            MATH_QSort(&data_ov112_020e7afc, 0x102, 4, Sally_CompareRowsByOrderTable, data_ov112_020e9ea4);
+            MATH_QSort(&sSallyList, 0x102, 4, Sally_CompareRowsByOrderTable, sSallySortBuffer);
             break;
     }
-    OS_FreeToHeap(0, -1, data_ov112_020e9ea4);
+    OS_FreeToHeap(0, -1, sSallySortBuffer);
     if (Sally_IsSelectedUnitValid() == 0) {
         return;
     }
     i = 0x101;
-    if (data_ov112_020e7668.c.f23 == 3) {
+    if (sSallyWork.c.f23 == 3) {
         for (; i > 0; i--) {
-            data_ov112_020e7afc.rows[i].raw = data_ov112_020e7afc.rows[i - 1].raw;
+            sSallyList.rows[i].raw = sSallyList.rows[i - 1].raw;
         }
-        data_ov112_020e7afc.rows[i].a.hi = 0xffff;
-        data_ov112_020e7afc.rows[i].a.b8 = 1;
-        data_ov112_020e7afc.d53++;
+        sSallyList.rows[i].a.hi = 0xffff;
+        sSallyList.rows[i].a.b8 = 1;
+        sSallyList.d53++;
         for (m = 0; m < 3; m++) {
             Sally_RenderSkillRowNames(m, 1, 8);
         }
         VBlankIntrWaitInGame();
-        a                      = 0x420;
-        b                      = 0x480;
-        k                      = (b - a) * 32;
-        data_ov112_020e7668.w8 = b;
+        a             = 0x420;
+        b             = 0x480;
+        k             = (b - a) * 32;
+        sSallyWork.w8 = b;
         MIi_CpuCopy32((u8 *) 0x6800000 + (a * 32 + 0x8000), (u8 *) 0x6400000 + a * 32, k);
-        a                      = 0x480;
-        b                      = 0x4e0;
-        k                      = (b - a) * 32;
-        data_ov112_020e7668.w8 = b;
+        a             = 0x480;
+        b             = 0x4e0;
+        k             = (b - a) * 32;
+        sSallyWork.w8 = b;
         MIi_CpuCopy32((u8 *) 0x6800000 + (a * 32 + 0x8000), (u8 *) 0x6400000 + a * 32, k);
         Sally_RedrawMainScreen();
     } else {
         for (; i > 0; i--) {
-            data_ov112_020e7afc.rows[i].raw = data_ov112_020e7afc.rows[i - 1].raw;
+            sSallyList.rows[i].raw = sSallyList.rows[i - 1].raw;
         }
-        data_ov112_020e7afc.rows[i].b.key = 0xffff;
-        data_ov112_020e7afc.rows[i].b.cnt = 0x63;
-        data_ov112_020e7afc.d53++;
+        sSallyList.rows[i].b.key = 0xffff;
+        sSallyList.rows[i].b.cnt = 0x63;
+        sSallyList.d53++;
         if (arg == 3) {
             VBlankIntrWaitInGame();
             a = 0x420;
@@ -289,9 +289,9 @@ void Sally_RebuildItemList(s32 arg) {
             for (m = 0; m < 5; m++) {
                 Sally_RenderItemRowName(m, 3, 8);
             }
-            a                      = 0x420;
-            b                      = 0x4e0;
-            data_ov112_020e7668.w8 = b;
+            a             = 0x420;
+            b             = 0x4e0;
+            sSallyWork.w8 = b;
             MIi_CpuCopy32((u8 *) 0x6800000 + (a * 32 + 0x8000), (u8 *) 0x6400000 + a * 32, (0x4e0 - 0x420) * 32);
             Sally_RedrawMainScreen();
         } else {

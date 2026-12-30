@@ -1,9 +1,9 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK WifiSetupEraseDone_CheckButtons();                      /* extern */
-M2C_UNK WifiSetupEraseDone_Update();                      /* extern */
-M2C_UNK WifiSetupEraseDone_HandleInput();                      /* extern */
+s32 WifiSetupEraseDone_CheckButtons();
+s32 WifiSetupEraseDone_Update();
+s32 WifiSetupEraseDone_HandleInput();
 
 void WifiSetupEraseDone_Main(void) {
     WifiSetupEraseDone_HandleInput();

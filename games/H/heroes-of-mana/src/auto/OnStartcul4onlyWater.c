@@ -1,179 +1,156 @@
 /* compiler: 2.0/sp1p5 -flag no-opt_propagation -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-typedef struct {
-    u8 x;
-    u8 y;
-    u8 w;
-    u8 h;
-    u16 pad : 12;
-    u16 kind : 4;
-    u16 pad2;
-    s32 w8;
-} Box;
-
-typedef struct {
-    u8 p0[0x288];
-    Box *A;
-    Box *B;
-    u8 p1[0x2d8 - 0x290];
-    u32 *bm;
-    u16 cnt;
-    u16 pp;
-    u16 *map;
-    u8 p2[0x2f4 - 0x2e4];
-    u16 cnt2;
-} G;
-
-extern G *data_ov000_02051548;
 extern void *OS_AllocFromHeap(s32, s32, s32);
 extern void MIi_CpuClear16(s32, void *, s32);
 extern void MIi_CpuCopy16(void *, void *, s32);
 extern void SetObjBitMap(u32 *, s32, s32, s32, s32);
-extern s32 GetBoxSizeNinja(Box *, s32, s32);
-extern void CheckBoxAroundNinja(Box *, Box *, u16);
-extern void CheckOneLineNinja(Box *, Box *, s32);
+extern s32 GetBoxSizeNinja(PathNode *, s32, s32);
+extern void CheckBoxAroundNinja(PathNode *, PathNode *, u16);
+extern void CheckOneLineNinja(PathNode *, PathNode *, s32);
 extern void OS_FreeToHeap(s32, s32, void *);
 extern s32 changeKiseki2short(u8 *, s32);
 
-void *OnStartcul4onlyWater(s32 a0, s32 a1, s32 xx, s32 yy, s32 e) {
-    u8 *path;
-    s32 x    = xx;
-    s32 y    = yy;
-    s32 maxc = 0;
-    s32 n    = 0;
-    s32 off;
-    s32 ok;
-    Box tmp;
+void *OnStartcul4onlyWater(s32 startX, s32 startY, s32 destX, s32 destY, s32 levelMask) {
+    u8 *points;
+    s32 x           = destX;
+    s32 y           = destY;
+    s32 maxBoxCount = 0;
+    s32 pathDepth   = 0;
+    s32 boxOffset;
+    s32 found;
+    PathNode curBox;
     s32 i;
     s32 j;
     s32 k;
-    s32 i40;
+    s32 rowStart;
     if (x < 0 || x >= 0x28 || y < 0 || y >= 0x28 ||
-        (*(u32 *) ((u8 *) data_ov000_02051548->map + data_ov000_02051548->map[y * 0x28 + x]) & 1)) {
+        (*(u32 *) ((u8 *) ((u16 *) gBattle->terrainGrid) + ((u16 *) gBattle->terrainGrid)[y * 0x28 + x]) & 1)) {
         return 0;
     }
-    data_ov000_02051548->A = OS_AllocFromHeap(0, -1, 0x2400);
-    data_ov000_02051548->B = OS_AllocFromHeap(0, -1, 0x2400);
-    path                   = OS_AllocFromHeap(0, -1, 0x300);
-    MIi_CpuClear16(0, data_ov000_02051548->bm, 0x1900);
-    SetObjBitMap(data_ov000_02051548->bm, a0, a1, x, y);
-    i   = 0;
-    i40 = 0;
+    gBattle->pathNodes  = OS_AllocFromHeap(0, -1, 0x2400);
+    gBattle->pathNodes2 = OS_AllocFromHeap(0, -1, 0x2400);
+    points              = OS_AllocFromHeap(0, -1, 0x300);
+    MIi_CpuClear16(0, gBattle->moveGrid, 0x1900);
+    SetObjBitMap(gBattle->moveGrid, startX, startY, x, y);
+    i        = 0;
+    rowStart = 0;
     do {
         j = 0;
         do {
-            if (!(*(u32 *) ((u8 *) data_ov000_02051548->map + data_ov000_02051548->map[i40 + j]) & 0x1000000)) {
-                data_ov000_02051548->bm[i40 + j] |= 0x00ffffff;
+            if (!(*(u32 *) ((u8 *) ((u16 *) gBattle->terrainGrid) + ((u16 *) gBattle->terrainGrid)[rowStart + j]) &
+                  0x1000000)) {
+                gBattle->moveGrid[rowStart + j] |= 0x00ffffff;
             }
             j++;
         } while (j < 0x28);
         i++;
-        i40 += 0x28;
+        rowStart += 0x28;
     } while ((s32) i < 0x28);
-    data_ov000_02051548->A->kind = 2;
-    data_ov000_02051548->A->x    = a0;
-    data_ov000_02051548->A->y    = a1;
-    data_ov000_02051548->A->w    = 1;
-    data_ov000_02051548->A->h    = 1;
-    data_ov000_02051548->cnt     = 1;
-    data_ov000_02051548->A->w8   = e;
-    if (data_ov000_02051548->cnt != 0) {
-        off = 0;
+    gBattle->pathNodes->direction = 2;
+    gBattle->pathNodes->x         = startX;
+    gBattle->pathNodes->y         = startY;
+    gBattle->pathNodes->width     = 1;
+    gBattle->pathNodes->height    = 1;
+    gBattle->pathNodeCount        = 1;
+    gBattle->pathNodes->unk_8     = levelMask;
+    if (gBattle->pathNodeCount != 0) {
+        boxOffset = 0;
         do {
-            MIi_CpuCopy16(data_ov000_02051548->A, &tmp, 12);
+            MIi_CpuCopy16(gBattle->pathNodes, &curBox, 12);
             {
-                s32 cnt;
-                G *g = data_ov000_02051548;
-                ok   = 1;
-                cnt  = 0;
-                if ((s32) g->cnt > 1) {
-                    s32 r6 = 12;
-                    s32 r7 = 0;
+                s32 keptCount;
+                BattleState *battle = gBattle;
+                found               = 1;
+                keptCount           = 0;
+                if ((s32) battle->pathNodeCount > 1) {
+                    s32 srcOffset = 12;
+                    s32 dstOffset = 0;
                     do {
-                        u8 *pb = (u8 *) g->A;
-                        Box *q = (Box *) (pb + r6);
-                        if (tmp.x == pb[r6] && tmp.y == q->y) {
+                        u8 *nodeBytes  = (u8 *) battle->pathNodes;
+                        PathNode *kept = (PathNode *) (nodeBytes + srcOffset);
+                        if (curBox.x == nodeBytes[srcOffset] && curBox.y == kept->y) {
                         } else {
-                            MIi_CpuCopy16(q, (u8 *) data_ov000_02051548->A + r7, 12);
-                            r7 += 12;
-                            cnt++;
+                            MIi_CpuCopy16(kept, (u8 *) gBattle->pathNodes + dstOffset, 12);
+                            dstOffset += 12;
+                            keptCount++;
                         }
-                        g = data_ov000_02051548;
-                        ok++;
-                        r6 += 12;
-                    } while (ok < g->cnt);
+                        battle = gBattle;
+                        found++;
+                        srcOffset += 12;
+                    } while (found < battle->pathNodeCount);
                 }
-                g->cnt = cnt;
+                battle->pathNodeCount = keptCount;
             }
-            ok = 1;
-            if (tmp.x == x && tmp.y == y) {
-                MIi_CpuCopy16(&tmp, (u8 *) data_ov000_02051548->B + n * 12, 12);
-                n++;
+            found = 1;
+            if (curBox.x == x && curBox.y == y) {
+                MIi_CpuCopy16(&curBox, (u8 *) gBattle->pathNodes2 + pathDepth * 12, 12);
+                pathDepth++;
                 break;
             }
-            ok = GetBoxSizeNinja(&tmp, x, y);
-            if (tmp.w != 0 && tmp.h != 0) {
-                MIi_CpuCopy16(&tmp, (u8 *) data_ov000_02051548->B + off, 12);
-                off += 12;
-                n++;
-                if (ok == 1) {
+            found = GetBoxSizeNinja(&curBox, x, y);
+            if (curBox.width != 0 && curBox.height != 0) {
+                MIi_CpuCopy16(&curBox, (u8 *) gBattle->pathNodes2 + boxOffset, 12);
+                boxOffset += 12;
+                pathDepth++;
+                if (found == 1) {
                     break;
                 }
-                CheckBoxAroundNinja(&tmp, data_ov000_02051548->A + data_ov000_02051548->cnt, n - 1);
+                CheckBoxAroundNinja(&curBox, gBattle->pathNodes + gBattle->pathNodeCount, pathDepth - 1);
             } else {
-                if (tmp.w == 0) {
-                    tmp.w++;
+                if (curBox.width == 0) {
+                    curBox.width++;
                 }
-                if (tmp.h == 0) {
-                    tmp.h++;
+                if (curBox.height == 0) {
+                    curBox.height++;
                 }
-                CheckOneLineNinja(&tmp, data_ov000_02051548->A + data_ov000_02051548->cnt, tmp.pad);
+                CheckOneLineNinja(&curBox, gBattle->pathNodes + gBattle->pathNodeCount, curBox.parentIndex);
             }
-            if (maxc < data_ov000_02051548->cnt) {
-                maxc = data_ov000_02051548->cnt;
+            if (maxBoxCount < gBattle->pathNodeCount) {
+                maxBoxCount = gBattle->pathNodeCount;
             }
-        } while (data_ov000_02051548->cnt != 0);
+        } while (gBattle->pathNodeCount != 0);
     }
-    if (ok == 0) {
-        if (data_ov000_02051548->A != 0) {
-            OS_FreeToHeap(0, -1, data_ov000_02051548->A);
-            data_ov000_02051548->A = 0;
+    if (found == 0) {
+        if (gBattle->pathNodes != 0) {
+            OS_FreeToHeap(0, -1, gBattle->pathNodes);
+            gBattle->pathNodes = 0;
         }
-        if (data_ov000_02051548->B != 0) {
-            OS_FreeToHeap(0, -1, data_ov000_02051548->B);
-            data_ov000_02051548->B = 0;
+        if (gBattle->pathNodes2 != 0) {
+            OS_FreeToHeap(0, -1, gBattle->pathNodes2);
+            gBattle->pathNodes2 = 0;
         }
-        if (path != 0) {
-            OS_FreeToHeap(0, -1, path);
+        if (points != 0) {
+            OS_FreeToHeap(0, -1, points);
         }
         return 0;
     }
-    data_ov000_02051548->cnt2               = 0;
-    path[data_ov000_02051548->cnt2 * 2]     = x;
-    path[data_ov000_02051548->cnt2 * 2 + 1] = y;
-    data_ov000_02051548->cnt2++;
-    i = n - 1;
+    gBattle->pathNodeCount2                 = 0;
+    points[gBattle->pathNodeCount2 * 2]     = x;
+    points[gBattle->pathNodeCount2 * 2 + 1] = y;
+    gBattle->pathNodeCount2++;
+    i = pathDepth - 1;
     if (i != 0) {
         do {
-            Box *b = &data_ov000_02051548->B[i];
-            switch (b->kind) {
+            PathNode *node = &gBattle->pathNodes2[i];
+            switch (node->direction) {
                 case 0:
                 case 4:
-                    j = b->x;
+                    j = node->x;
                     if (x >= j) {
-                        s32 t = j + b->w;
-                        if (x >= t) {
-                            j = t - 1;
+                        s32 edge = j + node->width;
+                        if (x >= edge) {
+                            j = edge - 1;
                         } else {
                             j = x;
                         }
                     }
-                    off = b->y;
-                    if (x != j && y != off) {
-                        path[data_ov000_02051548->cnt2 * 2]     = j;
-                        path[data_ov000_02051548->cnt2 * 2 + 1] = y;
-                        data_ov000_02051548->cnt2++;
+                    boxOffset = node->y;
+                    if (x != j && y != boxOffset) {
+                        points[gBattle->pathNodeCount2 * 2]     = j;
+                        points[gBattle->pathNodeCount2 * 2 + 1] = y;
+                        gBattle->pathNodeCount2++;
                     }
                     break;
                 case 1:
@@ -182,46 +159,46 @@ void *OnStartcul4onlyWater(s32 a0, s32 a1, s32 xx, s32 yy, s32 e) {
                 case 5:
                 case 6:
                 default:
-                    off = b->y;
-                    if (y >= off) {
-                        s32 t = off + ((u8 *) data_ov000_02051548->B)[i * 12 + 3];
-                        if (y >= t) {
-                            off = t - 1;
+                    boxOffset = node->y;
+                    if (y >= boxOffset) {
+                        s32 edge = boxOffset + ((u8 *) gBattle->pathNodes2)[i * 12 + 3];
+                        if (y >= edge) {
+                            boxOffset = edge - 1;
                         } else {
-                            off = y;
+                            boxOffset = y;
                         }
                     }
-                    j = b->x;
-                    if (x != j && y != off) {
-                        path[data_ov000_02051548->cnt2 * 2]     = x;
-                        path[data_ov000_02051548->cnt2 * 2 + 1] = off;
-                        data_ov000_02051548->cnt2++;
+                    j = node->x;
+                    if (x != j && y != boxOffset) {
+                        points[gBattle->pathNodeCount2 * 2]     = x;
+                        points[gBattle->pathNodeCount2 * 2 + 1] = boxOffset;
+                        gBattle->pathNodeCount2++;
                     }
                     break;
             }
-            path[data_ov000_02051548->cnt2 * 2]     = j;
-            x                                       = path[data_ov000_02051548->cnt2 * 2];
-            path[data_ov000_02051548->cnt2 * 2 + 1] = off;
-            y                                       = path[data_ov000_02051548->cnt2 * 2 + 1];
-            data_ov000_02051548->cnt2++;
-            i = data_ov000_02051548->B[i].pad;
+            points[gBattle->pathNodeCount2 * 2]     = j;
+            x                                       = points[gBattle->pathNodeCount2 * 2];
+            points[gBattle->pathNodeCount2 * 2 + 1] = boxOffset;
+            y                                       = points[gBattle->pathNodeCount2 * 2 + 1];
+            gBattle->pathNodeCount2++;
+            i = gBattle->pathNodes2[i].parentIndex;
         } while (i != 0);
     }
-    data_ov000_02051548->cnt2 = changeKiseki2short(path, data_ov000_02051548->cnt2);
-    if (data_ov000_02051548->A != 0) {
-        OS_FreeToHeap(0, -1, data_ov000_02051548->A);
-        data_ov000_02051548->A = 0;
+    gBattle->pathNodeCount2 = changeKiseki2short(points, gBattle->pathNodeCount2);
+    if (gBattle->pathNodes != 0) {
+        OS_FreeToHeap(0, -1, gBattle->pathNodes);
+        gBattle->pathNodes = 0;
     }
-    if (data_ov000_02051548->B != 0) {
-        OS_FreeToHeap(0, -1, data_ov000_02051548->B);
-        data_ov000_02051548->B = 0;
+    if (gBattle->pathNodes2 != 0) {
+        OS_FreeToHeap(0, -1, gBattle->pathNodes2);
+        gBattle->pathNodes2 = 0;
     }
     {
-        void *r = OS_AllocFromHeap(0, -1, data_ov000_02051548->cnt2 * 2);
-        MIi_CpuCopy16(path, r, data_ov000_02051548->cnt2 * 2);
-        if (path != 0) {
-            OS_FreeToHeap(0, -1, path);
+        void *result = OS_AllocFromHeap(0, -1, gBattle->pathNodeCount2 * 2);
+        MIi_CpuCopy16(points, result, gBattle->pathNodeCount2 * 2);
+        if (points != 0) {
+            OS_FreeToHeap(0, -1, points);
         }
-        return r;
+        return result;
     }
 }

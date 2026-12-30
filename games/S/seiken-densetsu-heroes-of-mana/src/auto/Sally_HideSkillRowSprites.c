@@ -1,21 +1,21 @@
 #include "m2c.h"
 typedef struct {
-    s32 a;
-    s16 b;
-    s16 p;
-} E;
+    s32 attr01;
+    s16 attr2;
+    s16 pad_6;
+} RowNameOam;
 typedef struct {
-    u8 pad[0xC18];
-    E a[3][6];
-    E b[3][6];
-} D;
-extern D data_ov112_020e7afc;
-void Sally_HideSkillRowSprites(s32 arg0) {
+    u8 pad_0[0xC18];
+    RowNameOam typeName[3][6];
+    RowNameOam skillName[3][6];
+} SkillListOam;
+extern SkillListOam sSallyList;
+void Sally_HideSkillRowSprites(s32 row) {
     s32 i;
     for (i = 0; i < 6; i++) {
-        data_ov112_020e7afc.a[arg0][i].a = 0x200;
-        data_ov112_020e7afc.a[arg0][i].b = 0;
-        data_ov112_020e7afc.b[arg0][i].a = 0x200;
-        data_ov112_020e7afc.b[arg0][i].b = 0;
+        sSallyList.typeName[row][i].attr01  = 0x200;
+        sSallyList.typeName[row][i].attr2   = 0;
+        sSallyList.skillName[row][i].attr01 = 0x200;
+        sSallyList.skillName[row][i].attr2  = 0;
     }
 }

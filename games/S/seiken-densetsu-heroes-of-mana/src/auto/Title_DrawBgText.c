@@ -1,27 +1,25 @@
 #include "m2c.h"
+#include "ov113_state.h"
 
-typedef struct Ent {
+/* one block of glyph tiles of a rendered string */
+typedef struct TextCell {
     s16 x;
     s16 y;
-    u16 tn : 10;
-    u16 tr : 6;
-    u16 w : 3;
-    u16 wr : 13;
-} Ent;
+    u16 tileNo : 10;
+    u16 shape : 2;
+    u16 size : 2;
+    u16 unk_4_14 : 2;
+    u16 widthTiles : 3;
+    u16 unk_6_3 : 13;
+} TextCell;
 
-typedef struct Res {
-    s32 n;
-    u8 *data;
-    u16 cnt;
-    Ent ent[128];
-} Res;
+typedef struct TextCellList {
+    s32 size;
+    u8 *tiles;
+    u16 count;
+    TextCell cells[128];
+} TextCellList;
 
-typedef struct Glob {
-    s32 a;
-    s32 b;
-} Glob;
-
-extern Glob data_ov113_020df944;
 u16 *G2_GetBG0ScrPtr(void);
 u8 *G2_GetBG0CharPtr(void);
 u16 *G2S_GetBG0ScrPtr(void);
@@ -30,101 +28,101 @@ u16 *G2_GetBG2ScrPtr(void);
 u8 *G2_GetBG2CharPtr(void);
 u16 *G2S_GetBG2ScrPtr(void);
 u8 *G2S_GetBG2CharPtr(void);
-void Title_BuildTextTiles(u8 *, u8 *, s32, Res *);
+void Title_BuildTextTiles(u8 *, u8 *, s32, TextCellList *);
 u8 *GetFilePosForSkana(s32, s32, s32 *);
 u8 *ReadOneString(u8 *, s32, s32 *);
 void Title_ClearTextArea(s32, s32, s32, s32, s32, s32);
 void MIi_CpuCopy16(u8 *, u8 *, s32);
 void OS_FreeToHeap(s32, s32, u8 *);
 
-s32 Title_DrawBgText(s32 a, s32 b, s32 c, s32 d, s32 mode, s32 flags, s32 e, s32 g, s32 h) {
+s32 Title_DrawBgText(s32 archive, s32 tileX, s32 tileY, s32 stringId, s32 mode, s32 flags, s32 textKey, s32 areaWidth,
+                     s32 maxLines) {
     s32 i;
-    Res res;
-    s32 base;
+    TextCellList text;
+    s32 tileBase;
     s32 len;
-    u16 *dst;
-    u8 *chr;
+    u16 *row;
+    u8 *chars;
     s32 k;
-    u16 *scr;
-    s32 attr;
-    s32 side;
-    s32 sp8;
+    u16 *screen;
+    s32 palette;
+    s32 sub;
+    s32 filePos;
     s32 j;
-    s32 ti;
-    u8 *str;
-    u8 *p;
+    s32 tile;
+    u8 *string;
 
     if (!(flags & 2)) {
-        side = flags & 1;
-        if (side == 0) {
-            scr = G2_GetBG0ScrPtr();
-            chr = G2_GetBG0CharPtr();
+        sub = flags & 1;
+        if (sub == 0) {
+            screen = G2_GetBG0ScrPtr();
+            chars  = G2_GetBG0CharPtr();
         } else {
-            scr = G2S_GetBG0ScrPtr();
-            chr = G2S_GetBG0CharPtr();
+            screen = G2S_GetBG0ScrPtr();
+            chars  = G2S_GetBG0CharPtr();
         }
     } else {
-        side = flags & 1;
-        if (side == 0) {
-            scr = G2_GetBG2ScrPtr();
-            chr = G2_GetBG2CharPtr();
+        sub = flags & 1;
+        if (sub == 0) {
+            screen = G2_GetBG2ScrPtr();
+            chars  = G2_GetBG2CharPtr();
         } else {
-            scr = G2S_GetBG2ScrPtr();
-            chr = G2S_GetBG2CharPtr();
+            screen = G2S_GetBG2ScrPtr();
+            chars  = G2S_GetBG2CharPtr();
         }
         if (flags & 4) {
-            scr += 0x400;
+            screen += 0x400;
         }
     }
     if (flags & 8) {
-        scr = (u16 *) 0x6810000;
-        chr = (u8 *) scr - 0x8000;
+        screen = (u16 *) 0x6810000;
+        chars  = (u8 *) screen - 0x8000;
     }
     if (flags & 0x10) {
-        scr = (u16 *) 0x6810000;
-        chr = (u8 *) scr + 0x8000;
+        screen = (u16 *) 0x6810000;
+        chars  = (u8 *) screen + 0x8000;
     }
-    p = ReadOneString(GetFilePosForSkana(a, e, &sp8), d, &len);
-    Title_BuildTextTiles(p, p + len, 2, &res);
-    OS_FreeToHeap(0, -1, p);
-    if (side == 0) {
-        base                  = data_ov113_020df944.a;
-        data_ov113_020df944.a = base + res.n / 32;
+    string = ReadOneString(GetFilePosForSkana(archive, textKey, &filePos), stringId, &len);
+    Title_BuildTextTiles(string, string + len, 2, &text);
+    OS_FreeToHeap(0, -1, string);
+    if (sub == 0) {
+        tileBase              = sTitleWork.bgTileMain;
+        sTitleWork.bgTileMain = tileBase + text.size / 32;
     } else {
-        base                  = data_ov113_020df944.b;
-        data_ov113_020df944.b = base + res.n / 32;
+        tileBase             = sTitleWork.bgTileSub;
+        sTitleWork.bgTileSub = tileBase + text.size / 32;
     }
     switch (mode) {
         case 2:
-            attr = 0xd000;
+            palette = 0xd000;
             break;
         case 4:
-            attr = 0xe000;
+            palette = 0xe000;
             break;
         default:
-            attr = 0xf000;
+            palette = 0xf000;
             break;
     }
     if (mode & 1) {
-        for (i = 0; i < res.n; i++) {
-            res.data[i] |= 0x88;
+        for (i = 0; i < text.size; i++) {
+            text.tiles[i] |= 0x88;
         }
     }
-    MIi_CpuCopy16(res.data, chr + base * 32, res.n);
-    Title_ClearTextArea(b, c, g, h, mode, flags);
-    for (j = 0; j < res.cnt; j++) {
-        dst = scr + (res.ent[j].x >> 3) + (res.ent[j].y >> 4) * 0x40 + (b + c * 32);
-        ti  = res.ent[j].tn * 4;
+    MIi_CpuCopy16(text.tiles, chars + tileBase * 32, text.size);
+    Title_ClearTextArea(tileX, tileY, areaWidth, maxLines, mode, flags);
+    for (j = 0; j < text.count; j++) {
+        row  = screen + (text.cells[j].x >> 3) + (text.cells[j].y >> 4) * 0x40 + (tileX + tileY * 32);
+        tile = text.cells[j].tileNo * 4;
         for (i = 0; i < 2; i++) {
-            for (k = 0; k < res.ent[j].w; k++) {
-                dst[k] = attr | (base + ti);
-                ti++;
+            for (k = 0; k < text.cells[j].widthTiles; k++) {
+                row[k] = palette | (tileBase + tile);
+                tile++;
             }
-            dst += 0x20;
+            row += 0x20;
         }
     }
     k = j - 1;
-    i = res.ent[k].y / 16;
-    OS_FreeToHeap(0, -1, res.data);
+    i = text.cells[k].y / 16;
+    OS_FreeToHeap(0, -1, text.tiles);
     return i + 1;
 }

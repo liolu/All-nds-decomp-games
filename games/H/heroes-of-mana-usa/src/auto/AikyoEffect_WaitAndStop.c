@@ -1,71 +1,64 @@
-/* near start: 1 diffs with profile "2.0/sp1p5" */
 #include "m2c.h"
+#include "ov004_state.h"
 
-typedef struct D {
-    u8 pad[0x650];
-    s32 count;
-    s32 *arr;
-} D;
-
-extern D data_ov004_020cfad0;
 s32 BattleScene_GetField4(s32);
 s32 AikyoEffect_IsBlocking(s32);
 s32 BattleScene_IsFinished(s32);
 s32 onceLoopOnAna(s32, s32, s32);
 void AikyoEffect_Stop(s32);
 
-static inline s32 has(s32 id) {
-    s32 n;
-    s32 *arr;
+static inline s32 IsRunning(s32 scene) {
+    s32 count;
+    s32 *scenes;
     s32 i = 0;
-    n     = data_ov004_020cfad0.count;
-    if (n > 0) {
-        arr = data_ov004_020cfad0.arr;
+    count = gAikyoEffectManager.sceneCount;
+    if (count > 0) {
+        scenes = gAikyoEffectManager.scenes;
         do {
             {
-                s32 e = arr[i];
-                if (e == id) {
+                s32 entry = scenes[i];
+                if (entry == scene) {
                     return 1;
                 }
             }
             i++;
-        } while (i < n);
+        } while (i < count);
     }
     return 0;
 }
 
-void AikyoEffect_WaitAndStop(s32 id) {
+void AikyoEffect_WaitAndStop(s32 scene) {
     s32 found;
     s32 i;
-    s32 r10;
-    s32 t;
-    s32 n;
-    if (id == -1) {
+    s32 isBlocking;
+    s32 blocking;
+    s32 count;
+    if (scene == -1) {
         return;
     }
-    found = has(id);
+    found = IsRunning(scene);
     if (found == 0) {
         return;
     }
-    t = AikyoEffect_IsBlocking(BattleScene_GetField4(id));
-    if (t == 1) {
-        t = 1;
+    blocking = AikyoEffect_IsBlocking(BattleScene_GetField4(scene));
+    if (blocking == 1) {
+        blocking = 1;
     } else {
-        t = 0;
+        blocking = 0;
     }
-    if (t != 0) {
-        r10 = 1;
+    if (blocking != 0) {
+        isBlocking = 1;
     } else {
-        r10 = 0;
+        isBlocking = 0;
     }
-    if (BattleScene_IsFinished(id) == 0) {
+    if (BattleScene_IsFinished(scene) == 0) {
         do {
-            s32 a = r10 == 0 ? 1 : 0;
-            s32 b = r10 == 0 ? 1 : 0;
-            if (onceLoopOnAna(b, a, 0x1f) != 1) {
+            s32 flag1 = isBlocking == 0 ? 1 : 0;
+            s32 flag0 = isBlocking == 0 ? 1 : 0;
+            if (onceLoopOnAna(flag0, flag1, 0x1f) != 1) {
                 break;
             }
-        } while (BattleScene_IsFinished(id) == 0);
+        } while (BattleScene_IsFinished(scene) == 0);
     }
-    AikyoEffect_Stop(id);
+    AikyoEffect_Stop(scene);
 }

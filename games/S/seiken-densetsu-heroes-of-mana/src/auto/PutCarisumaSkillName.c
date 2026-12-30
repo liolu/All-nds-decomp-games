@@ -13,19 +13,19 @@ typedef struct B {
 void OS_FreeToHeap(s32, s32, s32);
 void PutStringByObj(s32, s32, u16, s32, s32, s32, s32, s32, s32, s32, s32);
 s32 getNameString(s32, s32, s32 *);
-extern B *data_ov000_0204d470;
-extern A *data_ov109_020e54c0;
+extern B *gMessage;
+extern A *gShipScreen;
 
 void PutCarisumaSkillName(s32 id, s32 idx) {
     s32 len;
     s32 p;
     s32 n;
 
-    n                         = data_ov109_020e54c0->cnt + 1;
-    p                         = getNameString(0xE, id, &len);
-    data_ov000_0204d470->flag = 1;
+    n              = gShipScreen->cnt + 1;
+    p              = getNameString(0xE, id, &len);
+    gMessage->flag = 1;
     PutStringByObj(p, p + len, (u16) n, ((u32) (idx << 31) >> 24) + 0x40, ((idx >> 1) << 5) + 0x22, 1, 1, 0, 1, 1, 1);
-    data_ov000_0204d470->flag = 0;
+    gMessage->flag = 0;
     if (p != 0) {
         OS_FreeToHeap(0, -1, p);
     }

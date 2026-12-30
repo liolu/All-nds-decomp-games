@@ -28,12 +28,12 @@ const char *parse_format(const char *input, ScanFormat *out) {
         f.suppress = 1;
         c          = *++format;
     }
-    if ((((c) < 0 || (c) >= 128) ? 0 : (__ctype_mapC[(c)] & 8))) {
+    if (((c < 0 || c >= 128) ? 0 : (__ctype_mapC[c] & 8))) {
         f.width = 0;
         do {
             f.width = f.width * 10 + (c - '0');
             c       = *++format;
-        } while ((((c) < 0 || (c) >= 128) ? 0 : (__ctype_mapC[(c)] & 8)));
+        } while (((c < 0 || c >= 128) ? 0 : (__ctype_mapC[c] & 8)));
         if (f.width == 0) {
             f.conversion = 255;
             *out         = f;

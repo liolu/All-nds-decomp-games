@@ -309,7 +309,7 @@ BOOL FS_LoadOverlayImageAsync(FSOverlayInfo *p_ovi, FSFile *p_file) {
     if (!FS_OpenFileFast(p_file, FS_GetOverlayFileID(p_ovi))) {
         return 0;
     } else {
-        s32 size = (s32) FSi_GetOverlayBinarySize(p_ovi);
+        s32 size = FSi_GetOverlayBinarySize(p_ovi);
         FS_ClearOverlayImage(p_ovi);
 
         if (FS_ReadFileAsync(p_file, FS_GetOverlayAddress(p_ovi), size) != size) {

@@ -1,59 +1,58 @@
 /* compiler: 2.0/sp1p5 -profile */
-/* near start: 6 diffs with profile "2.0/sp1p5 -profile" */
 #include "m2c.h"
 
 extern void MIi_CpuClear16(s32, u16 *, s32);
 extern u16 *OS_AllocFromHeap(s32, s32, s32);
-extern u16 data_ov000_0204ca08[];
+extern u16 gFontCharTable[];
 
 u16 *ChgNumIPLtoUseFont(u16 *src, u16 *end, s32 *outLen) {
-    u16 *var_r1;
-    u16 *temp_r0;
-    s32 var_r2;
-    s32 var_r8;
-    u16 fb;
-    u16 *var_r6;
-    s32 temp_r9;
-    u16 temp_r9_2;
-    u32 var_r4;
+    u16 *dst;
+    u16 *buffer;
+    s32 charIndex;
+    s32 fallbackIndex;
+    u16 fallbackCode;
+    u16 *srcPos;
+    s32 byteSize;
+    u16 ch;
+    u32 remaining;
 
-    var_r6 = src;
-    var_r8 = 0;
+    srcPos        = src;
+    fallbackIndex = 0;
     do {
-        if (data_ov000_0204ca08[var_r8] == 0x3F) {
+        if (gFontCharTable[fallbackIndex] == 0x3F) {
             break;
         }
-        var_r8 += 1;
-    } while (var_r8 < 0x2E0);
-    var_r4  = (u32) ((u8 *) end - (u8 *) var_r6) >> 1;
-    temp_r9 = var_r4 * 2;
-    temp_r0 = OS_AllocFromHeap(0, -1, temp_r9 + 2);
-    MIi_CpuClear16(0, temp_r0, temp_r9 + 2);
-    var_r1 = temp_r0;
-    if (var_r4 != 0) {
-        fb = ((var_r8 & 0xFF) << 8) | ((var_r8 >> 8) & 0xFF);
+        fallbackIndex += 1;
+    } while (fallbackIndex < 0x2E0);
+    remaining = (u32) ((u8 *) end - (u8 *) srcPos) >> 1;
+    byteSize  = remaining * 2;
+    buffer    = OS_AllocFromHeap(0, -1, byteSize + 2);
+    MIi_CpuClear16(0, buffer, byteSize + 2);
+    dst = buffer;
+    if (remaining != 0) {
+        fallbackCode = ((fallbackIndex & 0xFF) << 8) | ((fallbackIndex >> 8) & 0xFF);
         do {
-            temp_r9_2 = *var_r6;
-            if (temp_r9_2 == 0) {
+            ch = *srcPos;
+            if (ch == 0) {
                 break;
             }
-            var_r2 = 0;
+            charIndex = 0;
             do {
-                if (temp_r9_2 == data_ov000_0204ca08[var_r2]) {
-                    *var_r1 = ((var_r2 & 0xFF) << 8) | ((var_r2 >> 8) & 0xFF);
-                    var_r1++;
+                if (ch == gFontCharTable[charIndex]) {
+                    *dst = ((charIndex & 0xFF) << 8) | ((charIndex >> 8) & 0xFF);
+                    dst++;
                     break;
                 }
-                var_r2 += 1;
-            } while (var_r2 < 0x2E0);
-            if (var_r2 >= 0x2E0) {
-                *var_r1 = fb;
-                var_r1++;
+                charIndex += 1;
+            } while (charIndex < 0x2E0);
+            if (charIndex >= 0x2E0) {
+                *dst = fallbackCode;
+                dst++;
             }
-            var_r6++;
-            var_r4 -= 1;
-        } while (var_r4 != 0);
+            srcPos++;
+            remaining -= 1;
+        } while (remaining != 0);
     }
-    *outLen = (u8 *) var_r1 - (u8 *) temp_r0;
-    return temp_r0;
+    *outLen = (u8 *) dst - (u8 *) buffer;
+    return buffer;
 }

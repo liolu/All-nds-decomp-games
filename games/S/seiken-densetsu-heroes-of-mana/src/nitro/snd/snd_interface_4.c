@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-M2C_UNK PushCommand_impl(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32);
+s32 PushCommand_impl(s32, s32, s32, s32, s32);
 
-void SND_SetChannelVolume(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2) {
-    PushCommand_impl(0x14, arg0, arg1, arg2, 0);
+void SND_SetChannelVolume(s32 chBitMask, s32 volume, s32 shift) {
+    PushCommand_impl(0x14, chBitMask, volume, shift, 0);
 }

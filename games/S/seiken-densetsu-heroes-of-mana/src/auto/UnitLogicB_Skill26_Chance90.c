@@ -1,14 +1,14 @@
 #include "m2c.h"
 
-u32 GetRnd();                          /* extern */
+u32 GetRnd();
 
 s32 UnitLogicB_Skill26_Chance90(void) {
-    s32 temp_r0;
-    s32 temp_ret;
+    s32 unusedRnd;
+    s32 rnd;
 
-    temp_ret = GetRnd();
-    temp_r0  = temp_ret;
-    if ((temp_ret % 100) <= 0x5A) {
+    rnd       = GetRnd();
+    unusedRnd = rnd;
+    if ((rnd % 100) <= 0x5A) {
         return 1;
     }
     return 0;

@@ -1,9 +1,9 @@
 #include "m2c.h"
 
-extern s32 data_ov123_020e46c4;
+extern s32 sDialog;
 
 s32 WifiSetupDialog_IsOpen(void) {
-    if (data_ov123_020e46c4 != 0) {
+    if (sDialog != 0) {
         return 1;
     }
     return 0;

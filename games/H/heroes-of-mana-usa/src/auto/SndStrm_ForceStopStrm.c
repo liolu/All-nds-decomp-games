@@ -1,25 +1,35 @@
 /* compiler: 1.2/sp3  */
 #include "m2c.h"
 
-M2C_UNK SND_FlushCommand(M2C_UNK);                  /* extern */
-s32 SND_GetCurrentCommandTag();                     /* extern */
-M2C_UNK SND_StopTimer(s32, M2C_UNK, s32, M2C_UNK);  /* extern */
-M2C_UNK SND_WaitForCommandProc(s32);                /* extern */
-M2C_UNK ShutdownStrm(void *);                       /* extern */
-M2C_UNK PM_DeletePreSleepCallback(void *);                      /* extern */
-M2C_UNK PM_DeletePostSleepCallback(void *);                      /* extern */
+typedef struct NNSSndStrm {
+    u8 pad_0[0x8];
+    u8 preSleep[0xC];
+    u8 postSleep[0x10];
+    s32 flags;
+    u8 pad_28[0x18];
+    s32 alarmNo;
+    u32 channelMask;
+} NNSSndStrm;
 
-void SndStrm_ForceStopStrm(void *arg0) {
-    s32 temp_r5;
+s32 SND_FlushCommand(s32);
+s32 SND_GetCurrentCommandTag();
+s32 SND_StopTimer(s32, s32, s32, s32);
+s32 SND_WaitForCommandProc(s32);
+s32 ShutdownStrm(void *);
+s32 PM_DeletePreSleepCallback(void *);
+s32 PM_DeletePostSleepCallback(void *);
 
-    if (((s32) (M2C_FIELD(arg0, s32 *, 0x24) << 0x1E) >> 0x1F) != 0) {
-        SND_StopTimer(M2C_FIELD(arg0, s32 *, 0x44), 0, 1 << M2C_FIELD(arg0, s32 *, 0x40), 0);
-        PM_DeletePreSleepCallback(arg0 + 8);
-        PM_DeletePostSleepCallback(arg0 + 0x14);
-        M2C_FIELD(arg0, s32 *, 0x24) = (s32) (M2C_FIELD(arg0, s32 *, 0x24) & ~2);
-        temp_r5                      = SND_GetCurrentCommandTag();
+void SndStrm_ForceStopStrm(NNSSndStrm *stream) {
+    s32 commandTag;
+
+    if (GET_SBITS(stream->flags, 1, 1) != 0) {
+        SND_StopTimer(stream->channelMask, 0, 1 << stream->alarmNo, 0);
+        PM_DeletePreSleepCallback(stream->preSleep);
+        PM_DeletePostSleepCallback(stream->postSleep);
+        stream->flags &= ~2;
+        commandTag = SND_GetCurrentCommandTag();
         SND_FlushCommand(1);
-        SND_WaitForCommandProc(temp_r5);
+        SND_WaitForCommandProc(commandTag);
     }
-    ShutdownStrm(arg0);
+    ShutdownStrm(stream);
 }

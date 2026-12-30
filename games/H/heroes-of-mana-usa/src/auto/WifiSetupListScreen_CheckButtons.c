@@ -10,16 +10,16 @@ extern void WifiSetupDialog_Open(s32, s32, s32, s32, s32);
 extern void WifiSetupApp_SetStateFunc(void *);
 extern void WifiSetupListScreen_WaitErrorDialog(void);
 extern void WifiSetupListScreen_Exit(void);
-extern u8 *data_ov123_020e4634;
-extern u8 data_ov123_020e462c;
-extern u16 data_ov123_020e4630;
+extern u8 *sApList;
+extern u8 sApListCursor;
+extern u16 sApListScroll;
 
 void WifiSetupListScreen_CheckButtons(void) {
     s32 idx;
-    if (*(s32 *) (data_ov123_020e4634 + 0x38) != 0) {
+    if (*(s32 *) (sApList + 0x38) != 0) {
         return;
     }
-    if (data_ov123_020e4634[0x57] != 0) {
+    if (sApList[0x57] != 0) {
         return;
     }
     switch (WifiSetupButtonBar_GetSelected()) {
@@ -27,13 +27,13 @@ void WifiSetupListScreen_CheckButtons(void) {
             WifiSetupSound_Play(7);
             break;
         case 1:
-            if (data_ov123_020e462c == 4) {
-                data_ov123_020e4634[0x54] = 1;
+            if (sApListCursor == 4) {
+                sApList[0x54] = 1;
                 WifiSetupSound_Play(6);
                 WifiSetupListScreen_HighlightRescanButton();
             } else {
-                idx = data_ov123_020e462c + FX_DivS32(data_ov123_020e4630, 0x1c);
-                if (*(u8 *) (*(u8 **) data_ov123_020e4634 + idx * 0x2a + 0x28) == 2) {
+                idx = sApListCursor + FX_DivS32(sApListScroll, 0x1c);
+                if (*(u8 *) (*(u8 **) sApList + idx * 0x2a + 0x28) == 2) {
                     WifiSetupSound_Play(9);
                     WifiSetupScrollBar_Disable();
                     WifiSetupButtonBar_Lock();
@@ -41,8 +41,8 @@ void WifiSetupListScreen_CheckButtons(void) {
                     WifiSetupApp_SetStateFunc(WifiSetupListScreen_WaitErrorDialog);
                     return;
                 }
-                data_ov123_020e4634[0x54] = 1;
-                data_ov123_020e4634[0x52] = idx;
+                sApList[0x54] = 1;
+                sApList[0x52] = idx;
                 WifiSetupSound_Play(6);
             }
             break;

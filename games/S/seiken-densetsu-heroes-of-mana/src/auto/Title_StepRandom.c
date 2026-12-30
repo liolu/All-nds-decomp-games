@@ -1,9 +1,8 @@
 #include "m2c.h"
+#include "ov113_state.h"
 
-extern M2C_UNK data_ov113_020e0390;
+extern TitleRandom sTitleRandom;
 
 void Title_StepRandom(void) {
-    M2C_FIELD(&data_ov113_020e0390, s32 *, 0) =
-        (s32) ((M2C_FIELD(&data_ov113_020e0390, s32 *, 4) * M2C_FIELD(&data_ov113_020e0390, s32 *, 0)) +
-               M2C_FIELD(&data_ov113_020e0390, s32 *, 8));
+    sTitleRandom.seed = (sTitleRandom.multiplier * sTitleRandom.seed) + sTitleRandom.increment;
 }

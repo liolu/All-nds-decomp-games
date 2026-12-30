@@ -7,7 +7,7 @@ typedef struct B {
 extern int strlen(char *);
 extern int DWCi_Http_GrowBuffer(void *, B *, int);
 extern int OS_SNPrintf(char *, int, const char *, char *);
-extern const char data_ov123_020d7b18[];
+extern const char kDwcStrFormat[];
 int DWCi_Http_AddString(char *self, char *str) {
     int n;
     B *b;
@@ -22,7 +22,7 @@ int DWCi_Http_AddString(char *self, char *str) {
         }
         room = b->end - b->pos;
     }
-    r = OS_SNPrintf(b->pos, room, data_ov123_020d7b18, str);
+    r = OS_SNPrintf(b->pos, room, kDwcStrFormat, str);
     if (r != n) {
         return 1;
     }

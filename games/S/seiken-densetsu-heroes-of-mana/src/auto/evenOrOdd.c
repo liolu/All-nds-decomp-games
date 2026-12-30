@@ -1,13 +1,13 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-s32 evenOrOdd(M2C_UNK arg0) {
-    M2C_UNK var_r0;
+s32 evenOrOdd(s32 value) {
+    s32 isOdd;
 
-    if (arg0 & 1) {
-        var_r0 = 1;
+    if (value & 1) {
+        isOdd = 1;
     } else {
-        var_r0 = 0;
+        isOdd = 0;
     }
-    return var_r0;
+    return isOdd;
 }

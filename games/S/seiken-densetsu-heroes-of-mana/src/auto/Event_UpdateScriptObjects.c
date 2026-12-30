@@ -1,36 +1,10 @@
 #include "m2c.h"
+#include "ov119_state.h"
 
-typedef struct Ent {
-    u32 lo : 8;
-    u32 hi : 24;
-    u16 h24;
-    u8 pad[0x12];
-} Ent;
-typedef struct S {
-    u8 pad0[0x20];
-    Ent e[8];
-    u8 padE[0x10];
-    s32 cur;
-    u8 pad1[0x4f8 - 0xf4];
-    u16 sav;
-    u8 pad2[2];
-} S;
-typedef struct A {
-    u16 n;
-    u16 pad;
-    S *p;
-} A;
-typedef struct G2 {
-    S *s;
-    u8 pad[0xc];
-    s32 flag;
-} G2;
-
-extern A data_ov119_020ed370;
-extern G2 data_ov119_020edb88;
-extern s32 data_ov119_020ecab8[];
-extern s32 data_ov119_020eca80[];
-extern u8 *data_02038588;
+extern EventRunningObject *sEventRunState;
+extern s32 sEventBgScrolls[];
+extern s32 sEventBgShakes[];
+extern u8 *gSoundWork;
 
 u16 Event_GetLabelOffset(s32, s32);
 void Event_RunCommands(s32);
@@ -48,46 +22,44 @@ void Event_UpdateScriptObjects(void) {
     s32 i;
     s32 j;
     u32 min;
-    S *s;
+    EventScriptObject *s;
 
-    for (i = 0; i < data_ov119_020ed370.n; i++) {
-        data_ov119_020edb88.s = data_ov119_020ed370.p + i;
-        min                   = 0xf;
+    for (i = 0; i < sEventScript.count; i++) {
+        (*(EventRunState *) &sEventRunState).object = sEventScript.objects + i;
+        min                                         = 0xf;
         for (j = 0; j < 8; j++) {
-            u32 v = data_ov119_020edb88.s->e[j].lo;
+            u32 v = (*(EventRunState *) &sEventRunState).object->slot[j].kind;
             if (min >= v) {
-                data_ov119_020edb88.s->cur = j;
-                min                        = v;
+                (*(EventRunState *) &sEventRunState).object->cur = j;
+                min                                              = v;
             }
         }
         if (min == 0xf) {
-            data_ov119_020edb88.s->e[0].h24 = Event_GetLabelOffset(i, 1);
-            data_ov119_020edb88.s->e[0].lo  = 7;
-            data_ov119_020edb88.s->cur      = 0;
+            (*(EventRunState *) &sEventRunState).object->slot[0].entryPos = Event_GetLabelOffset(i, 1);
+            (*(EventRunState *) &sEventRunState).object->slot[0].kind     = 7;
+            (*(EventRunState *) &sEventRunState).object->cur              = 0;
         }
-        s      = data_ov119_020edb88.s;
-        s->sav = s->e[s->cur].h24;
+        s      = (*(EventRunState *) &sEventRunState).object;
+        s->sav = s->slot[s->cur].entryPos;
         Event_RunCommands(0xff);
-        s                = data_ov119_020edb88.s;
-        s->e[s->cur].h24 = s->sav;
+        s                        = (*(EventRunState *) &sEventRunState).object;
+        s->slot[s->cur].entryPos = s->sav;
     }
     Event_StreamCredits();
-    if (data_ov119_020edb88.flag != 0) {
+    if ((*(EventRunState *) &sEventRunState).flag != 0) {
         Event_UpdateAllPaletteFades();
         VBlankIntrWaitInGame();
         Event_UploadMainBgExtPalettes();
-        Event_StreamScrollingBg(0, data_ov119_020ecab8[5] + data_ov119_020eca80[5],
-                                data_ov119_020ecab8[6] + data_ov119_020eca80[6]);
+        Event_StreamScrollingBg(0, sEventBgScrolls[5] + sEventBgShakes[5], sEventBgScrolls[6] + sEventBgShakes[6]);
         VBlankIntrWaitInGame();
         Event_UploadSubBgExtPalettes();
-        Event_StreamScrollingBg(1, data_ov119_020ecab8[14] + data_ov119_020eca80[12],
-                                data_ov119_020ecab8[15] + data_ov119_020eca80[13]);
-        data_ov119_020edb88.flag = 0;
+        Event_StreamScrollingBg(1, sEventBgScrolls[14] + sEventBgShakes[12], sEventBgScrolls[15] + sEventBgShakes[13]);
+        (*(EventRunState *) &sEventRunState).flag = 0;
     }
     return;
-    if (NNS_SndPlayerCountPlayingSeqBySeqNo(*(u32 *) (data_02038588 + 0xa0)) != 0) {
+    if (NNS_SndPlayerCountPlayingSeqBySeqNo(*(u32 *) (gSoundWork + 0xa0)) != 0) {
         return;
     }
-    Sound_LoadSoundSet(*(s32 *) (data_02038588 + 0xa0), 0);
-    Sound_PlayBgm(*(s32 *) (data_02038588 + 0xa0));
+    Sound_LoadSoundSet(*(s32 *) (gSoundWork + 0xa0), 0);
+    Sound_PlayBgm(*(s32 *) (gSoundWork + 0xa0));
 }

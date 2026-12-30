@@ -18,7 +18,7 @@ typedef struct Heap {
     void *pool;
 } Heap;
 
-extern Heap *data_ov123_020e46f4;
+extern Heap *sOamManager;
 
 Node *WifiSetupPool_Pop(void *pool);
 s32 OS_DisableIrqMask(s32 mask);
@@ -33,11 +33,11 @@ Node *WifiSetupOamBlock_Alloc(s32 idx, u32 n, s32 fromHead) {
     u32 a;
     s32 irq;
 
-    nn  = WifiSetupPool_Pop(data_ov123_020e46f4[idx].pool);
+    nn  = WifiSetupPool_Pop(sOamManager[idx].pool);
     irq = OS_DisableIrqMask(1);
     if (fromHead) {
-        cur = &data_ov123_020e46f4[(u32) idx].head;
-        if (cur != &data_ov123_020e46f4[(u32) idx].tail) {
+        cur = &sOamManager[(u32) idx].head;
+        if (cur != &sOamManager[(u32) idx].tail) {
             do {
                 nx = cur->next;
                 a  = cur->addr + cur->size * 8;
@@ -47,14 +47,14 @@ Node *WifiSetupOamBlock_Alloc(s32 idx, u32 n, s32 fromHead) {
                     break;
                 }
                 cur = nx;
-            } while (cur != &data_ov123_020e46f4[idx].tail);
+            } while (cur != &sOamManager[idx].tail);
         }
-        if (cur == &data_ov123_020e46f4[idx].tail) {
+        if (cur == &sOamManager[idx].tail) {
             OS_Terminate();
         }
     } else {
-        cur = &data_ov123_020e46f4[(u32) idx].tail;
-        if (cur != &data_ov123_020e46f4[(u32) idx].head) {
+        cur = &sOamManager[(u32) idx].tail;
+        if (cur != &sOamManager[(u32) idx].head) {
             do {
                 nx = cur->prev;
                 a  = cur->addr - n * 8;
@@ -64,9 +64,9 @@ Node *WifiSetupOamBlock_Alloc(s32 idx, u32 n, s32 fromHead) {
                     break;
                 }
                 cur = nx;
-            } while (cur != &data_ov123_020e46f4[idx].head);
+            } while (cur != &sOamManager[idx].head);
         }
-        if (cur == &data_ov123_020e46f4[idx].head) {
+        if (cur == &sOamManager[idx].head) {
             OS_Terminate();
         }
     }

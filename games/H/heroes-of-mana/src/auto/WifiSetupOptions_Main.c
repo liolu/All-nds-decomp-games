@@ -1,9 +1,9 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK WifiSetupOptions_CheckButtons();                      /* extern */
-M2C_UNK WifiSetupOptions_Update();                      /* extern */
-M2C_UNK WifiSetupOptions_HandleInput();                      /* extern */
+s32 WifiSetupOptions_CheckButtons();
+s32 WifiSetupOptions_Update();
+s32 WifiSetupOptions_HandleInput();
 
 void WifiSetupOptions_Main(void) {
     WifiSetupOptions_HandleInput();

@@ -5,18 +5,18 @@ void MIi_CpuClear16(int, void *, int);
 int GetNoInCanOut(int, int);
 int SetUpOneObjByFirstPosByCntUnit(int, void *, void *, int, int);
 typedef struct {
-    int p0;
-    u32 lo : 4;
-    u32 mid : 5;
-    u32 hi : 23;
-} S;
+    int unk_0;
+    u32 nation : 4;
+    u32 unk_4 : 5;
+    u32 unk_4_9 : 23;
+} UnitPlacement;
 
-int SetUpOneObjByFirstPos(int a, void *b, S *c, int d) {
-    int r;
-    MIi_CpuClear16(0, b, 0x110);
-    r = GetNoInCanOut(c->lo, c->mid);
-    if (r == -1) {
+int SetUpOneObjByFirstPos(int unitNo, void *unit, UnitPlacement *placement, int flag) {
+    int index;
+    MIi_CpuClear16(0, unit, 0x110);
+    index = GetNoInCanOut(placement->nation, placement->unk_4);
+    if (index == -1) {
         return 0;
     }
-    return SetUpOneObjByFirstPosByCntUnit(a, b, c, d, r);
+    return SetUpOneObjByFirstPosByCntUnit(unitNo, unit, placement, flag, index);
 }

@@ -1,17 +1,17 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-s32 TableCount();                          /* extern */
-M2C_UNK TableFree(s32);                   /* extern */
-extern s32 data_ov123_020e1630;
+s32 TableCount();
+s32 TableFree(s32);
+extern s32 sSbRefStrList;
 
 void SBRefStrHashCleanup(void) {
-    if (data_ov123_020e1630 == 0) {
+    if (sSbRefStrList == 0) {
         return;
     }
     if (TableCount() != 0) {
         return;
     }
-    TableFree(data_ov123_020e1630);
-    data_ov123_020e1630 = 0;
+    TableFree(sSbRefStrList);
+    sSbRefStrList = 0;
 }

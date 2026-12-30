@@ -1,5 +1,6 @@
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-s32 BattleScene_GetCamera(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x14);
+s32 BattleScene_GetCamera(BattleScene *self) {
+    return self->camera;
 }

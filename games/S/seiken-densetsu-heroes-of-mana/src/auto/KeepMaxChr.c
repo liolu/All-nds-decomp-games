@@ -3,31 +3,31 @@
 
 typedef struct {
     u8 pad[8];
-    u16 v[2][2];
-} Out;
+    u16 chrCount[2][2];
+} SpriteSlot;
 
-void KeepMaxChr(u8 *p, Out *o) {
+void KeepMaxChr(u8 *animeData, SpriteSlot *slot) {
     u16 i;
     u16 j;
-    s32 max;
-    s32 n;
-    u8 *q;
+    s32 maxChr;
+    s32 frameCount;
+    u8 *header;
 
-    q   = p;
-    max = 0;
-    p += *(u16 *) (p + 2);
-    n = *(u16 *) p;
-    for (i = 0; i < n; i++) {
-        if (max < *(u16 *) (p + *(u16 *) (p + 2 + i * 2))) {
-            max = *(u16 *) (p + *(u16 *) (p + 2 + i * 2));
+    header = animeData;
+    maxChr = 0;
+    animeData += *(u16 *) (animeData + 2);
+    frameCount = *(u16 *) animeData;
+    for (i = 0; i < frameCount; i++) {
+        if (maxChr < *(u16 *) (animeData + *(u16 *) (animeData + 2 + i * 2))) {
+            maxChr = *(u16 *) (animeData + *(u16 *) (animeData + 2 + i * 2));
         }
     }
-    if (*(u16 *) (q + 4) & 0x8000) {
-        max *= 2;
+    if (*(u16 *) (header + 4) & 0x8000) {
+        maxChr *= 2;
     }
     for (i = 0; i < 2; i++) {
         for (j = 0; j < 2; j++) {
-            o->v[i][j] = (u16) max;
+            slot->chrCount[i][j] = (u16) maxChr;
         }
     }
 }

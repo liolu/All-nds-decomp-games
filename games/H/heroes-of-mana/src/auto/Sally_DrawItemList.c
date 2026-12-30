@@ -1,76 +1,32 @@
+#include "game_state.h"
 #include "m2c.h"
-
-typedef struct {
-    u32 w0;
-    u16 h4;
-    u16 h6;
-} Ent;
-
-typedef struct {
-    u32 b0 : 1;
-    u32 v : 15;
-    u32 id : 16;
-} Row;
-
-typedef struct {
-    Row rows[850];
-    s32 sel;
-    u8 pad4c[6];
-    u8 first;
-    u8 pad53[2];
-    u8 cnt;
-    u8 pad56[0xe];
-    s32 cur;
-} D1;
-
-typedef struct {
-    u8 pad[0x50];
-    s16 sy;
-} D2;
-
-typedef struct Item {
-    u32 t : 3;
-    u32 r : 29;
-    u32 w4;
-} Item;
-
-typedef struct Tbl {
-    u32 pad[2];
-    Item it[1];
-} Tbl;
-
-typedef struct Sys {
-    u8 pad[0xc];
-    Tbl *tbl;
-} Sys;
+#include "ov112_state.h"
 
 void Sally_DrawAnimCell(s32, s32, s32, s32);
 void Sally_PushOam(s32, s32, s32, s32, s32, s32, s32, s32);
 void Sally_DrawNumberSprites(u32, s32, s32, s32, s32, s32, s32);
 s32 Sally_IsItemRowMarked(s32);
 
-extern D1 data_ov112_020eca1c;
-extern D2 data_ov112_020ed71c;
-extern Ent data_ov112_020ed634[6][6];
-extern Sys *data_0203673c;
+extern SallyList sSallyList;
+extern SallyRowNameOam sSallyRowNameOam[6][6];
 
-static inline void GetPos(const Ent *oam, u32 *x, s32 *y) {
-    *x = (oam->w0 & 0x01ff0000) >> 16;
-    *y = oam->w0 & 0x000000ff;
+static inline void GetPos(const SallyRowNameOam *oam, u32 *x, s32 *y) {
+    *x = (oam->attr01 & 0x01ff0000) >> 16;
+    *y = oam->attr01 & 0x000000ff;
 }
-static inline s32 GetEffect(const Ent *oam) {
+static inline s32 GetEffect(const SallyRowNameOam *oam) {
     s32 effect;
-    effect = oam->w0 & 0x00000300;
+    effect = oam->attr01 & 0x00000300;
     if (effect == 0x100 || effect == 0x300) {
         return effect;
     }
-    return effect | (oam->w0 & 0x30000000);
+    return effect | (oam->attr01 & 0x30000000);
 }
-static inline s32 GetShape(const Ent *oam) {
-    return oam->w0 & (0x0000c000 | 0xc0000000);
+static inline s32 GetShape(const SallyRowNameOam *oam) {
+    return oam->attr01 & (0x0000c000 | 0xc0000000);
 }
-static inline s32 GetCharName(const Ent *oam) {
-    return oam->h4 & 0x03ff;
+static inline s32 GetCharName(const SallyRowNameOam *oam) {
+    return oam->attr2 & 0x03ff;
 }
 
 void Sally_DrawItemList(void) {
@@ -80,38 +36,37 @@ void Sally_DrawItemList(void) {
     s32 c;
     u32 px;
     s32 py;
-    Ent *e;
+    SallyRowNameOam *e;
 
-    for (i = 0; i < data_ov112_020eca1c.cnt + 5; i++) {
-        if (data_ov112_020eca1c.rows[i + data_ov112_020eca1c.first].id == 0) {
+    for (i = 0; i < sSallyList.scrolling + 5; i++) {
+        if (sSallyList.rows[i + sSallyList.firstRow].id == 0) {
             continue;
         }
-        if (data_ov112_020eca1c.rows[i + data_ov112_020eca1c.first].v == 0) {
+        if (sSallyList.rows[i + sSallyList.firstRow].count == 0) {
             continue;
         }
-        y = data_ov112_020ed71c.sy + 0x28 + i * 0x18;
-        if (data_ov112_020eca1c.sel == data_ov112_020eca1c.rows[i + data_ov112_020eca1c.first].id) {
+        y = sSallyScroll.scroll + 0x28 + i * 0x18;
+        if (sSallyList.pressedItemId == sSallyList.rows[i + sSallyList.firstRow].id) {
             c = 2;
         } else {
             c = 0xf;
         }
-        if (data_ov112_020eca1c.rows[i + data_ov112_020eca1c.first].id == 0xffff) {
-            Sally_DrawAnimCell(0x80, y + 8,
-                               (data_ov112_020eca1c.sel == data_ov112_020eca1c.rows[i + data_ov112_020eca1c.first].id) + 0x7f,
+        if (sSallyList.rows[i + sSallyList.firstRow].id == 0xffff) {
+            Sally_DrawAnimCell(0x80, y + 8, (sSallyList.pressedItemId == sSallyList.rows[i + sSallyList.firstRow].id) + 0x7f,
                                1);
             continue;
         }
-        if (data_ov112_020eca1c.rows[i + data_ov112_020eca1c.first].b0 != 0) {
+        if (sSallyList.rows[i + sSallyList.firstRow].isNew != 0) {
             Sally_DrawAnimCell(0x28, y + 0x11, 0x61, 1);
         }
         for (j = 0; j < 4; j++) {
-            e = &data_ov112_020ed634[(data_ov112_020eca1c.first + i) % 6][j];
+            e = &sSallyRowNameOam[(sSallyList.firstRow + i) % 6][j];
             GetPos(e, &px, &py);
             Sally_PushOam(px + 0x34, py + y + 2, c, GetCharName(e), GetEffect(e), GetShape(e), 1, 0);
         }
-        switch (data_0203673c->tbl->it[data_ov112_020eca1c.rows[i + data_ov112_020eca1c.first].id].t) {
+        switch (gGameData->items->entries[sSallyList.rows[i + sSallyList.firstRow].id].slot) {
             case 1:
-                if (data_ov112_020eca1c.cur == i + data_ov112_020eca1c.first) {
+                if (sSallyList.pressedInfoRow == i + sSallyList.firstRow) {
                     Sally_DrawAnimCell(0x28, y + 8, 0x93, 1);
                     Sally_DrawAnimCell(0x28, y + 8, 0x9e, 1);
                 } else {
@@ -120,7 +75,7 @@ void Sally_DrawItemList(void) {
                 }
                 break;
             case 2:
-                if (data_ov112_020eca1c.cur == i + data_ov112_020eca1c.first) {
+                if (sSallyList.pressedInfoRow == i + sSallyList.firstRow) {
                     Sally_DrawAnimCell(0x28, y + 8, 0x94, 1);
                     Sally_DrawAnimCell(0x28, y + 8, 0x9e, 1);
                 } else {
@@ -129,7 +84,7 @@ void Sally_DrawItemList(void) {
                 }
                 break;
             case 3:
-                if (data_ov112_020eca1c.cur == i + data_ov112_020eca1c.first) {
+                if (sSallyList.pressedInfoRow == i + sSallyList.firstRow) {
                     Sally_DrawAnimCell(0x28, y + 8, 0x95, 1);
                     Sally_DrawAnimCell(0x28, y + 8, 0x9e, 1);
                 } else {
@@ -138,15 +93,14 @@ void Sally_DrawItemList(void) {
                 }
                 break;
         }
-        if (data_ov112_020eca1c.sel == data_ov112_020eca1c.rows[i + data_ov112_020eca1c.first].id) {
+        if (sSallyList.pressedItemId == sSallyList.rows[i + sSallyList.firstRow].id) {
             Sally_DrawAnimCell(0xa4, y + 8, 0x71, 1);
-            Sally_DrawNumberSprites(data_ov112_020eca1c.rows[i + data_ov112_020eca1c.first].v, 0xac, y + 8, 2, 0, 1, 2);
+            Sally_DrawNumberSprites(sSallyList.rows[i + sSallyList.firstRow].count, 0xac, y + 8, 2, 0, 1, 2);
         } else {
             Sally_DrawAnimCell(0xa4, y + 8, 0x66, 1);
-            Sally_DrawNumberSprites(data_ov112_020eca1c.rows[i + data_ov112_020eca1c.first].v, 0xac, y + 8, 2, 0, 1, 0);
+            Sally_DrawNumberSprites(sSallyList.rows[i + sSallyList.firstRow].count, 0xac, y + 8, 2, 0, 1, 0);
         }
-        Sally_DrawAnimCell(0xd0, y + 8, Sally_IsItemRowMarked(i + data_ov112_020eca1c.first) + 0x37, 1);
-        Sally_DrawAnimCell(0x6c, y + 8,
-                           (data_ov112_020eca1c.sel == data_ov112_020eca1c.rows[i + data_ov112_020eca1c.first].id) + 0x33, 1);
+        Sally_DrawAnimCell(0xd0, y + 8, Sally_IsItemRowMarked(i + sSallyList.firstRow) + 0x37, 1);
+        Sally_DrawAnimCell(0x6c, y + 8, (sSallyList.pressedItemId == sSallyList.rows[i + sSallyList.firstRow].id) + 0x33, 1);
     }
 }

@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK BattleEffectData_GetStaticClassSlot();                      /* extern */
+s32 BattleEffectData_GetStaticClassSlot();
 
 void BattleEffectData_TouchStatic(void) {
     BattleEffectData_GetStaticClassSlot();

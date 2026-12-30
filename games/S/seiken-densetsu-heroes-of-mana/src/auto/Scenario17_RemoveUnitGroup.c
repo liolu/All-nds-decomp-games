@@ -1,36 +1,36 @@
 #include "m2c.h"
 
-M2C_UNK WaitSyncCounter(M2C_UNK);               /* extern */
-M2C_UNK ObjSet(s32, M2C_UNK, M2C_UNK, s32); /* extern */
-M2C_UNK Routine_SoundEffect(M2C_UNK);               /* extern */
+s32 WaitSyncCounter(s32);
+s32 ObjSet(s32, s32, s32, s32);
+s32 Routine_SoundEffect(s32);
 
-void Scenario17_RemoveUnitGroup(s32 arg0) {
-    s32 var_r8;
-    s32 var_r9;
-    s32 var_r10;
+void Scenario17_RemoveUnitGroup(s32 groupNo) {
+    s32 i;
+    s32 unitCount;
+    s32 firstCharNo;
 
-    if (arg0 == 1) {
-        var_r9  = 1;
-        var_r10 = 0xF09;
-    } else if (arg0 == 2) {
-        var_r9  = 3;
-        var_r10 = 0xF0A;
+    if (groupNo == 1) {
+        unitCount   = 1;
+        firstCharNo = 0xF09;
+    } else if (groupNo == 2) {
+        unitCount   = 3;
+        firstCharNo = 0xF0A;
     } else {
-        var_r9 = 2;
-        if (arg0 == 3) {
-            var_r10 = 0xF0D;
+        unitCount = 2;
+        if (groupNo == 3) {
+            firstCharNo = 0xF0D;
         } else {
-            var_r10 = 0xF0F;
+            firstCharNo = 0xF0F;
         }
     }
-    var_r8 = 0;
-    if (var_r9 <= 0) {
+    i = 0;
+    if (unitCount <= 0) {
         return;
     }
     do {
         Routine_SoundEffect(0x27C);
-        ObjSet(var_r10 + var_r8, 0x15, 1, 0);
+        ObjSet(firstCharNo + i, 0x15, 1, 0);
         WaitSyncCounter(2);
-        var_r8 += 1;
-    } while (var_r8 < var_r9);
+        i += 1;
+    } while (i < unitCount);
 }

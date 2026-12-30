@@ -1,19 +1,20 @@
+#include "hwregs.h"
 #include "m2c.h"
 
-M2C_UNK PMi_SetLCDPower(s32, M2C_UNK, M2C_UNK, M2C_UNK);
+s32 PMi_SetLCDPower(s32, s32, s32, s32);
 
-void PM_SetLCDPower(s32 arg0) {
-    s32 var_r0;
+void PM_SetLCDPower(s32 power) {
+    s32 flag;
 
-    var_r0 = arg0;
-    if (var_r0 != 1) {
-        var_r0 = 0;
+    flag = power;
+    if (flag != 1) {
+        flag = 0;
     }
-    PMi_SetLCDPower(var_r0, 0, 0, 1);
+    PMi_SetLCDPower(flag, 0, 0, 1);
 }
 
 s32 PM_GetLCDPower(void) {
-    if (*(u16 *) 0x04000304 & 1) {
+    if (*(u16 *) REG_POWCNT_ADDR & 1) {
         return 1;
     }
     return 0;

@@ -29,7 +29,7 @@ typedef struct {
     s32 cbarg;
 } Sess;
 
-extern u8 data_ov123_020e12f4[];
+extern u8 sNatNegRecvBuf[];
 void RemoveNegotiator(s32);
 s32 CanReceiveOnSocket(void);
 s32 recvfrom(s32, void *, s32, s32, void *, void *);
@@ -53,11 +53,11 @@ void NegotiateThink(Sess *s) {
         if (CanReceiveOnSocket() == 0) {
             break;
         }
-        r = recvfrom(s->sock, data_ov123_020e12f4, 0x200, 0, buf, &len);
+        r = recvfrom(s->sock, sNatNegRecvBuf, 0x200, 0, buf, &len);
         if (r == -1) {
             break;
         }
-        NNProcessData(data_ov123_020e12f4, r, buf);
+        NNProcessData(sNatNegRecvBuf, r, buf);
         if (s->state == 4) {
             break;
         }
@@ -68,7 +68,7 @@ void NegotiateThink(Sess *s) {
                 s->cb(2, -1, 0, s->cbarg);
                 NNCancel(s->f8);
             } else {
-                s->cnt = s->cnt + 1;
+                s->cnt += 1;
                 if (s->state == 0) {
                     SendInitPackets(s);
                 } else {

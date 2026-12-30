@@ -1,77 +1,72 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
 typedef struct {
     s16 x;
     s16 y;
-    s16 w;
-    s16 h;
-} Rect;
+    s16 width;
+    s16 height;
+} PaneRect;
 
 typedef struct {
     u32 mode : 2;
-    u32 rest : 30;
-    u8 pad4[0x10];
-    Rect rect;
-} Pane;
+    u32 unk_0_2 : 30;
+    u8 unk_4[0x10];
+    PaneRect rect;
+} PaneView;
 
 typedef struct {
-    u8 pad[0x40];
-    u32 tile : 16;
-    u32 tilehi : 16;
-    u8 pad44[0x4C - 0x44];
-    u32 lo : 7;
-    u32 pal : 4;
-    u32 side : 1;
-    u32 hi : 20;
-    u8 pad50[4];
-    Pane pane[2];
-    u8 pad8c[0xC4 - 0x8C];
-    u16 *buf;
-    u8 padc8[0xD0 - 0xC8];
-} Win;
+    u8 unk_0[0x40];
+    u32 firstTile : 16;
+    u32 tileCount : 16;
+    u8 unk_44[0x4C - 0x44];
+    u32 unk_4C_0 : 7;
+    u32 framePalette : 4;
+    u32 paneNo : 1;
+    u32 unk_4C_12 : 20;
+    u8 unk_50[4];
+    PaneView panes[2];
+    u8 unk_8C[0xC4 - 0x8C];
+    u16 *screenVram;
+    u8 unk_C8[0xD0 - 0xC8];
+} WindowView;
 
 typedef struct {
-    Win win[2];
-    u8 pad1a0[0x366 - 0x1A0];
-    u16 f346;
-} WinSys;
+    WindowView windows[2];
+    u8 unk_1A0[0x366 - 0x1A0];
+    u16 choiceCount;
+} MessageView;
 
-typedef struct {
-    u8 pad[0x78C];
-    u8 obj[4];
-} Ctx;
-
-extern WinSys *data_ov000_0204d470;
-extern Ctx *data_ov000_0204d468;
+extern MessageSystem *gMessage;
 extern void deleteComObjByComnoRect(void *, s32, s32);
 
-void ClearFrameInner(s32 idx) {
-    Win *w;
-    u16 *buf;
+void ClearFrameInner(s32 winNo) {
+    WindowView *window;
+    u16 *tilemap;
     s32 x;
     s32 y;
-    Rect *r;
+    PaneRect *rect;
     u16 fill;
-    u16 pal;
+    u16 palette;
 
-    w   = &data_ov000_0204d470->win[idx];
-    pal = w->pal << 12;
-    r   = &w->pane[w->side].rect;
-    buf = w->buf;
-    switch (w->pane[w->side].mode) {
+    window  = &((MessageView *) gMessage)->windows[winNo];
+    palette = window->framePalette << 12;
+    rect    = &window->panes[window->paneNo].rect;
+    tilemap = window->screenVram;
+    switch (window->panes[window->paneNo].mode) {
         case 0:
             fill = 0;
             break;
         case 1:
-            fill = w->tile + 7 + pal;
+            fill = window->firstTile + 7 + palette;
             break;
     }
-    for (y = r->y + 1; y < r->y + r->h; y++) {
-        for (x = r->x + 1; x < r->x + r->w; x++) {
-            buf[y * 32 + x] = fill;
+    for (y = rect->y + 1; y < rect->y + rect->height; y++) {
+        for (x = rect->x + 1; x < rect->x + rect->width; x++) {
+            tilemap[y * 32 + x] = fill;
         }
     }
-    deleteComObjByComnoRect(data_ov000_0204d468->obj, 0xFFAB, 0xFFAB + 4);
-    data_ov000_0204d470->f346 = 0;
+    deleteComObjByComnoRect(gBattle->icons_arr, 0xFFAB, 0xFFAB + 4);
+    ((MessageView *) gMessage)->choiceCount = 0;
 }

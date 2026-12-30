@@ -1,15 +1,16 @@
 #include "m2c.h"
+#include "ov117_state.h"
 
-M2C_UNK Memo_CopySubOam(M2C_UNK, M2C_UNK);      /* extern */
-M2C_UNK Memo_ClearOam();                      /* extern */
-M2C_UNK Memo_DrawAnimSprite(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-extern M2C_UNK data_ov117_020f23c0;
+s32 Memo_CopySubOam(s32, s32);
+s32 Memo_ClearOam();
+s32 Memo_DrawAnimSprite(s32, s32, s32, s32);
+extern MemoWork sMemoWork;
 
 void Memo_DrawEmptySubScreen(void) {
-    M2C_FIELD(&data_ov117_020f23c0, s32 *, 4)   = 1;
-    M2C_FIELD(&data_ov117_020f23c0, s32 *, 0xC) = 1;
+    sMemoWork.bgTileSub  = 1;
+    sMemoWork.objTileSub = 1;
     Memo_ClearOam();
-    if (((u32) (M2C_FIELD(&data_ov117_020f23c0, s32 *, 0xAB0) << 7) >> 0x1F) != 0) {
+    if (sMemoWork.screensSwapped != 0) {
         Memo_DrawAnimSprite(0xF0, 0x10, 9, 1);
     }
     Memo_CopySubOam(0, 0x400);

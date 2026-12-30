@@ -1,16 +1,16 @@
 #include "m2c.h"
 
-extern u16 data_ov120_020f35ec[];
+extern u16 gFreeBattleMissionRankTable[];
 
-void *FreeBattle_FindMissionEntry(s32 arg0) {
+void *FreeBattle_FindMissionEntry(s32 mapId) {
     s32 i;
     for (i = 0; i < 0x100; i++) {
-        u16 id = data_ov120_020f35ec[i * 16 + 1];
+        u16 id = gFreeBattleMissionRankTable[i * 16 + 1];
         if (id == 0xFF) {
             return NULL;
         }
-        if (id == arg0) {
-            return &data_ov120_020f35ec[i * 16];
+        if (id == mapId) {
+            return &gFreeBattleMissionRankTable[i * 16];
         }
     }
     return NULL;

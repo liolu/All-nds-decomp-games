@@ -1,27 +1,27 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK WifiSetupApp_SetStateFunc(M2C_UNK *);             /* extern */
-M2C_UNK WifiSetupTransfer_SetCallback(M2C_UNK);               /* extern */
-M2C_UNK WifiSetupTransfer_Cancel();                      /* extern */
-M2C_UNK WifiSetupNet_EraseAll();                      /* extern */
-M2C_UNK WifiSetupSound_Stop();                      /* extern */
-M2C_UNK WifiSetupSound_Play(M2C_UNK);               /* extern */
-extern s8 data_ov123_020e461c;
-extern M2C_UNK WifiSetupTransferring_FadeOut;
+s32 WifiSetupApp_SetStateFunc(s32 *);
+s32 WifiSetupTransfer_SetCallback(s32);
+s32 WifiSetupTransfer_Cancel();
+s32 WifiSetupNet_EraseAll();
+s32 WifiSetupSound_Stop();
+s32 WifiSetupSound_Play(s32);
+extern s8 sTransferResult;
+extern s32 WifiSetupTransferring_FadeOut;
 
-void WifiSetupTransferring_OnTransferEvent(s32 arg0) {
-    if (arg0 == 2) {
+void WifiSetupTransferring_OnTransferEvent(s32 event) {
+    if (event == 2) {
         WifiSetupNet_EraseAll();
-        data_ov123_020e461c = 1;
+        sTransferResult = 1;
         WifiSetupSound_Stop();
         WifiSetupSound_Play(0x10);
-    } else if (arg0 == 3) {
-        data_ov123_020e461c = 2;
+    } else if (event == 3) {
+        sTransferResult = 2;
         WifiSetupSound_Stop();
         WifiSetupSound_Play(0x12);
     } else {
-        data_ov123_020e461c = 0;
+        sTransferResult = 0;
         WifiSetupSound_Stop();
         WifiSetupSound_Play(0x12);
     }

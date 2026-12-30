@@ -1,30 +1,31 @@
 #include "m2c.h"
+#include "ov004_class_state.h"
 
 typedef struct {
     u8 pad[8];
     u32 key;
 } Entry;
 
-s32 TextureImagePool_LowerBound(void *arg0, u32 arg1) {
-    s32 var_ip;
-    s32 var_lr;
+s32 TextureImagePool_LowerBound(TextureImagePool *self, u32 searchKey) {
+    s32 low;
+    s32 high;
     Entry *base;
 
-    var_lr = M2C_FIELD(arg0, s32 *, 8);
-    if (var_lr <= 0) {
-        return var_lr;
+    high = self->unk_8;
+    if (high <= 0) {
+        return high;
     }
-    var_ip = 0;
-    if (var_lr > 0) {
-        base = M2C_FIELD(arg0, Entry **, 0xC);
+    low = 0;
+    if (high > 0) {
+        base = ((void *) self->unk_C);
         do {
-            s32 temp_r3 = (var_ip + var_lr) / 2;
-            if (base[temp_r3].key < arg1) {
-                var_ip = temp_r3 + 1;
+            s32 mid = (low + high) / 2;
+            if (base[mid].key < searchKey) {
+                low = mid + 1;
             } else {
-                var_lr = temp_r3;
+                high = mid;
             }
-        } while (var_ip < var_lr);
+        } while (low < high);
     }
-    return var_ip;
+    return low;
 }

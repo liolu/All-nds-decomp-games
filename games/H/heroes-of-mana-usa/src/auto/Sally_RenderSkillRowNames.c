@@ -1,91 +1,92 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 typedef struct {
-    u32 w0;
-    u16 w4;
-    u16 w6;
-} Oam;
+    u32 attr01;
+    u16 attr2;
+    u16 pad;
+} NameOam;
 typedef struct {
-    u32 b0 : 1;
-    u32 b1 : 7;
-    u32 mid : 8;
-    u32 hi : 16;
-} E;
+    u32 isNew : 1;
+    u32 unk_0_1 : 7;
+    u32 skillIndex : 8;
+    u32 id : 16;
+} SkillEntry;
 typedef struct {
-    u32 on : 1;
-    u32 b : 1;
-    u32 rest : 30;
-} Ctl;
+    u32 screensSwapped : 1;
+    u32 mainDirty : 1;
+    u32 unk_2 : 30;
+} SallyFlags;
 typedef struct {
-    s32 w0;
-    s32 w4;
-    s32 w8;
-    u8 pad[0x488 - 0xc];
-    Ctl f;
-    u32 w48c;
-    u32 w490;
-} G;
-extern void Sally_DrawSkillTypeNameSprites(s32, s32, u32, s32, s32, Oam *);
-extern void Sally_DrawSkillNameSprites(s32, s32, u32, s32, s32, Oam *);
+    s32 bgTileMain;
+    s32 bgTileSub;
+    s32 objTileMain;
+    u8 unk_C[0x488 - 0xc];
+    SallyFlags flags;
+    u32 unk_48C;
+    u32 unk_490;
+} SallyView;
+extern void Sally_DrawSkillTypeNameSprites(s32, s32, u32, s32, s32, NameOam *);
+extern void Sally_DrawSkillNameSprites(s32, s32, u32, s32, s32, NameOam *);
 extern void Sally_RedrawMainScreen(void);
-extern G data_ov112_020ec568;
+extern SallyView sSallyWork;
 typedef struct {
-    E rows[0x102];
-    E list[0x102];
-    E items[0x102];
-    Oam oamA[3][6];
-    Oam oamB[3][6];
-    u8 x[3];
-    u8 y[3];
-    s32 d40;
-    s32 d44;
-    s32 d48;
-    s32 d4c;
-    s16 sy;
-    u8 d52;
-    u8 d53;
-    u8 d54;
-    u8 d55;
-    u8 d56;
-    u8 d57;
-    u8 tail[16];
-} D1;
-extern D1 data_ov112_020ec9fc;
+    SkillEntry rows[0x102];
+    SkillEntry inventory[0x102];
+    SkillEntry skills[0x102];
+    NameOam skillTypeNameOam[3][6];
+    NameOam skillNameOam[3][6];
+    u8 unk_D38[3];
+    u8 unk_D3B[3];
+    s32 scrollbarPos;
+    s32 openSkillId;
+    s32 pressedItemId;
+    s32 openSkillTypeId;
+    s16 unk_D50;
+    u8 firstRow;
+    u8 rowCount;
+    u8 dragging;
+    u8 scrolling;
+    u8 visibleRows;
+    u8 unk_D57;
+    u8 unk_D58[16];
+} SallyListView;
+extern SallyListView sSallyList;
 
-void Sally_RenderSkillRowNames(int a, s32 b, s32 c) {
-    int idx;
-    u32 old;
-    u32 hi;
-    u32 mid;
-    int k;
-    int k2;
+void Sally_RenderSkillRowNames(int row, s32 skipRedraw, s32 mode) {
+    int listNo;
+    u32 wasDirty;
+    u32 skillTypeId;
+    u32 skillId;
+    int typeSlot;
+    int skillSlot;
 
-    idx = data_ov112_020ec9fc.d52 + a;
-    hi  = data_ov112_020ec9fc.rows[idx].hi;
-    if (hi == 0xFFFF) {
+    listNo      = sSallyList.firstRow + row;
+    skillTypeId = sSallyList.rows[listNo].id;
+    if (skillTypeId == 0xFFFF) {
         return;
     }
-    old                     = data_ov112_020ec568.f.b;
-    data_ov112_020ec568.f.b = 0;
-    k                       = idx % 3;
-    data_ov112_020ec568.w8  = k * 32 + 0x420;
-    if (hi != data_ov112_020ec9fc.x[k]) {
-        data_ov112_020ec9fc.x[k] = hi;
-        Sally_DrawSkillTypeNameSprites(0, 0, hi, 0, c, data_ov112_020ec9fc.oamA[(data_ov112_020ec9fc.d52 + a) % 3]);
-        if (b == 0) {
+    wasDirty                   = sSallyWork.flags.mainDirty;
+    sSallyWork.flags.mainDirty = 0;
+    typeSlot                   = listNo % 3;
+    sSallyWork.objTileMain     = typeSlot * 32 + 0x420;
+    if (skillTypeId != sSallyList.unk_D38[typeSlot]) {
+        sSallyList.unk_D38[typeSlot] = skillTypeId;
+        Sally_DrawSkillTypeNameSprites(0, 0, skillTypeId, 0, mode,
+                                       sSallyList.skillTypeNameOam[(sSallyList.firstRow + row) % 3]);
+        if (skipRedraw == 0) {
             Sally_RedrawMainScreen();
         }
     }
-    idx                    = data_ov112_020ec9fc.d52 + a;
-    mid                    = data_ov112_020ec9fc.rows[idx].mid;
-    k2                     = idx % 3;
-    data_ov112_020ec568.w8 = k2 * 32 + 0x480;
-    if (mid != data_ov112_020ec9fc.y[k2]) {
-        data_ov112_020ec9fc.y[k2] = mid;
-        Sally_DrawSkillNameSprites(0, 0, mid, 0, c, data_ov112_020ec9fc.oamB[(data_ov112_020ec9fc.d52 + a) % 3]);
-        if (b == 0) {
+    listNo                 = sSallyList.firstRow + row;
+    skillId                = sSallyList.rows[listNo].skillIndex;
+    skillSlot              = listNo % 3;
+    sSallyWork.objTileMain = skillSlot * 32 + 0x480;
+    if (skillId != sSallyList.unk_D3B[skillSlot]) {
+        sSallyList.unk_D3B[skillSlot] = skillId;
+        Sally_DrawSkillNameSprites(0, 0, skillId, 0, mode, sSallyList.skillNameOam[(sSallyList.firstRow + row) % 3]);
+        if (skipRedraw == 0) {
             Sally_RedrawMainScreen();
         }
     }
-    data_ov112_020ec568.f.b = old;
+    sSallyWork.flags.mainDirty = wasDirty;
 }

@@ -1,7 +1,8 @@
 #include "m2c.h"
+#include "ov111_state.h"
 
-extern void *data_ov111_020eccd8;
+extern WorldMapScriptActor *sWorldMapScript;
 
 void WorldMap_Op20_Yield(void) {
-    M2C_FIELD(data_ov111_020eccd8, u16 *, 0x50E) = (u16) ((M2C_FIELD(data_ov111_020eccd8, u16 *, 0x50E) & ~1) | 1);
+    sWorldMapScript->stateFlags = (u16) ((sWorldMapScript->stateFlags & ~1) | 1);
 }

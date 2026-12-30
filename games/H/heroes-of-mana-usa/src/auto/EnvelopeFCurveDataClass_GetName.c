@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-extern M2C_UNK data_ov004_020cc7d8;
+extern M2C_UNK sEnvelopeFCurveDataClassName;
 
-M2C_UNK *EnvelopeFCurveDataClass_GetName(void) {
-    return &data_ov004_020cc7d8;
+s32 *EnvelopeFCurveDataClass_GetName(void) {
+    return &sEnvelopeFCurveDataClassName;
 }

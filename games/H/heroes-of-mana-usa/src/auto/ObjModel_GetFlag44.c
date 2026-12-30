@@ -1,5 +1,6 @@
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-u8 ObjModel_GetFlag44(void *arg0) {
-    return M2C_FIELD(arg0, u8 *, 0x44);
+u8 ObjModel_GetFlag44(ObjModel *self) {
+    return self->flag44;
 }

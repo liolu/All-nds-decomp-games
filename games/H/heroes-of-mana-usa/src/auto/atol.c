@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-M2C_UNK strtol(M2C_UNK, M2C_UNK, M2C_UNK);
+s32 strtol(s32, s32, s32);
 
-void atol(M2C_UNK arg0) {
-    strtol(arg0, 0, 0xA);
+void atol(s32 str) {
+    strtol(str, 0, 0xA);
 }

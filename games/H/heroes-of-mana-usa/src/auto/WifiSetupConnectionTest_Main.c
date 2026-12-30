@@ -1,9 +1,9 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK WifiSetupConnectionTest_CheckButtons();                      /* extern */
-M2C_UNK WifiSetupConnectionTest_Update();                      /* extern */
-M2C_UNK WifiSetupConnectionTest_HandleInput();                      /* extern */
+s32 WifiSetupConnectionTest_CheckButtons();
+s32 WifiSetupConnectionTest_Update();
+s32 WifiSetupConnectionTest_HandleInput();
 
 void WifiSetupConnectionTest_Main(void) {
     WifiSetupConnectionTest_HandleInput();

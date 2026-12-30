@@ -5,22 +5,31 @@ s32 DataStream_Skip(s32, s32);
 void DataStream_ReadFx32(void *, s32);
 void DataStream_ReadColor4(void *, s32);
 
-void TrailEffectParam_Load(u8 *o, s32 idx) {
-    u32 t8;
-    u32 t4;
-    u32 t0;
+typedef struct {
+    u8 pad_0[0x4];
+    s32 length;
+    u32 scaleStep;
+    u32 unk_0C;
+    s32 interval;
+    u8 color[4];
+} TrailEffectParam;
 
-    *(s32 *) (o + 4) = DataStream_ReadS16(idx);
-    DataStream_Skip(idx, 2);
-    DataStream_ReadFx32(&t8, idx);
-    *(u32 *) (o + 8) = t8;
-    DataStream_ReadFx32(&t4, idx);
-    *(u32 *) (o + 0xC)  = t4;
-    *(s32 *) (o + 0x10) = DataStream_ReadS16(idx);
-    DataStream_Skip(idx, 2);
-    DataStream_ReadColor4(&t0, idx);
-    o[0x14] = ((u8 *) &t0)[0];
-    o[0x15] = ((u8 *) &t0)[1];
-    o[0x16] = ((u8 *) &t0)[2];
-    o[0x17] = ((u8 *) &t0)[3];
+void TrailEffectParam_Load(TrailEffectParam *param, s32 stream) {
+    u32 scaleStep;
+    u32 value;
+    u32 color;
+
+    param->length = DataStream_ReadS16(stream);
+    DataStream_Skip(stream, 2);
+    DataStream_ReadFx32(&scaleStep, stream);
+    param->scaleStep = scaleStep;
+    DataStream_ReadFx32(&value, stream);
+    param->unk_0C   = value;
+    param->interval = DataStream_ReadS16(stream);
+    DataStream_Skip(stream, 2);
+    DataStream_ReadColor4(&color, stream);
+    param->color[0] = ((u8 *) &color)[0];
+    param->color[1] = ((u8 *) &color)[1];
+    param->color[2] = ((u8 *) &color)[2];
+    param->color[3] = ((u8 *) &color)[3];
 }

@@ -1,9 +1,9 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK memcpy(s32, M2C_UNK, s32);           /* extern */
-s32 ArrayNth(void *, M2C_UNK);           /* extern */
+s32 memcpy(s32, s32, s32);
+s32 ArrayNth(void *, s32);
 
-void SetElement(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
-    memcpy(ArrayNth(arg0, arg2), arg1, M2C_FIELD(arg0, s32 *, 8));
+void SetElement(void *array, s32 elem, s32 index) {
+    memcpy(ArrayNth(array, index), elem, M2C_FIELD(array, s32 *, 8));
 }

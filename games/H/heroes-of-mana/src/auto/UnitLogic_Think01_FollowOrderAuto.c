@@ -1,154 +1,120 @@
+#include "game_state.h"
 #include "m2c.h"
 
-s32 GetUnitNoFromOrder(u8 *);
-s32 IsItEnemy(u8 *, s32);
-void ReadySetUpWaza(u8 *);
-s32 distanceForBattle(s32, u8 *);
-void changeOcc(s32, u8 *, s32, s32);
-s32 _s32_div_f(s32, s32);
-s32 GetUnitType(u8 *);
-s32 GetUnitOfFunc(u8 *, s32, s32, void *);
-s32 distanceForRecover(s32, u8 *);
-s32 GetNearDistance(u8 *, s32);
-s32 GetEnemyInOneUnitSite(u8 *);
-s32 GetUnitBaseNoByAoo(u8 *);
-s32 CanIUseSPwaza(u8 *);
-s32 GetFriendOfHalfHP(u8 *);
-void SetWazaBySpOrNormal(u8 *, s32);
-void ActionWazaByLogic(u8 *, s32, s32, s32);
-s32 GetEnemyInSite(u8 *);
-void ReOrderOrderUnit(u8 *);
-s32 SearchGoddessOrHookWithShipFunc(void);
-s32 SearchUnitFunc(void);
+s32 GetUnitNoFromOrder(Unit *);
+s32 IsItEnemy(Unit *, s32);
+void ReadySetUpWaza(Unit *);
+s32 distanceForBattle(s32, Unit *);
+void changeOcc(s32, Unit *, s32, s32);
+s32 GetUnitType(Unit *);
+s32 GetUnitOfFunc(Unit *, s32, s32, void *);
+s32 distanceForRecover(s32, Unit *);
+s32 GetNearDistance(Unit *, s32);
+s32 GetEnemyInOneUnitSite(Unit *);
+s32 GetUnitBaseNoByAoo(Unit *);
+s32 CanIUseSPwaza(Unit *);
+s32 GetFriendOfHalfHP(Unit *);
+void SetWazaBySpOrNormal(Unit *, s32);
+void ActionWazaByLogic(Unit *, s32, s32, s32);
+s32 GetEnemyInSite(Unit *);
+void ReOrderOrderUnit(Unit *);
+extern void SearchGoddessOrHookWithShipFunc(void);
+extern void SearchUnitFunc(void);
 
-void UnitLogic_Think01_FollowOrderAuto(u8 *u) {
-    u8 *ld;
-    s32 r5;
-    s32 r2;
-    s32 t;
+void UnitLogic_Think01_FollowOrderAuto(Unit *u) {
+    s32 n;
+    UnitStatus *status;
 
-    r5 = GetUnitNoFromOrder(u);
-    if (IsItEnemy(u, r5) == 1) {
+    n = GetUnitNoFromOrder(u);
+    if (IsItEnemy(u, n) == 1) {
         ReadySetUpWaza(u);
-        if (distanceForBattle(r5, u) == 1) {
-            changeOcc(3, u, r5, 0);
+        if (distanceForBattle(n, u) == 1) {
+            changeOcc(3, u, n, 0);
         } else {
-            changeOcc(2, u, r5, 0);
+            changeOcc(2, u, n, 0);
         }
         return;
     }
-    ld = *(u8 **) (u + 0xE8);
-    t  = _s32_div_f(0x64 * *(u16 *) (ld + 0x10), *(u16 *) (ld + 0x12));
-    if (t < 0x1E) {
-        if (GetUnitType(u) == 5) {
-            r5 = GetUnitOfFunc(u, 0, 1, SearchGoddessOrHookWithShipFunc);
-            if (r5 != -1) {
-                if (distanceForRecover(r5, u) == 1) {
-                    changeOcc(0, u, r5, 0);
-                } else {
-                    changeOcc(6, u, r5, 0);
+    status = u->status;
+    if (status->hp * 100 / status->maxHp < 0x1E && GetUnitType(u) == 5) {
+        n = GetUnitOfFunc(u, 0, 1, SearchGoddessOrHookWithShipFunc);
+        if (n != -1) {
+            if (distanceForRecover(n, u) == 1) {
+                changeOcc(0, u, n, 0);
+            } else {
+                changeOcc(6, u, n, 0);
+            }
+            return;
+        }
+    }
+    status = u->status;
+    if (GetNearDistance(u, status->hp * 100 / status->maxHp < 0x32 ? 1 : 3) == 1) {
+        n = GetEnemyInOneUnitSite(u);
+        if (n == -1) {
+            if (GetUnitBaseNoByAoo(u) == 0x44 && CanIUseSPwaza(u) == 1) {
+                n = GetFriendOfHalfHP(u);
+                if (n == -1) {
+                    n = GetUnitOfFunc(u, 0, 1, SearchUnitFunc);
+                    if (n == -1) {
+                        changeOcc(0, u, 0, 0);
+                        return;
+                    }
                 }
+                SetWazaBySpOrNormal(u, 1);
+                if (distanceForBattle(n, u) == 1) {
+                    ActionWazaByLogic(u, 3, 0x48, -1);
+                    return;
+                }
+                changeOcc(2, u, n, 0);
+                return;
+            }
+            changeOcc(0, u, 0, 0);
+            n = GetEnemyInSite(u);
+            if (n == -1) {
                 return;
             }
         }
-    }
-    ld = *(u8 **) (u + 0xE8);
-    t  = _s32_div_f(0x64 * *(u16 *) (ld + 0x10), *(u16 *) (ld + 0x12));
-    if (GetNearDistance(u, t < 0x32 ? 1 : 3) != 1) {
-        goto LEND;
-    }
-    {
-        r5 = GetEnemyInOneUnitSite(u);
-        if (r5 != -1) {
-            goto L7620;
+        ReadySetUpWaza(u);
+        if (distanceForBattle(n, u) == 1) {
+            changeOcc(3, u, n, 0);
+            return;
         }
-        if (GetUnitBaseNoByAoo(u) != 0x44) {
-            goto L75F4;
-        }
-        if (CanIUseSPwaza(u) != 1) {
-            goto L75F4;
-        }
-        r5 = GetFriendOfHalfHP(u);
-        if (r5 == -1) {
-            r5 = GetUnitOfFunc(u, 0, 1, SearchUnitFunc);
-            if (r5 == -1) {
-                changeOcc(0, u, 0, 0);
-                return;
-            }
-        }
-        goto L75A4;
-    }
-
-L75A4:
-    SetWazaBySpOrNormal(u, 1);
-    if (distanceForBattle(r5, u) == 1) {
-        ActionWazaByLogic(u, 3, 0x48, -1);
-        return;
-    }
-    changeOcc(2, u, r5, 0);
-    return;
-
-L75F4:
-    changeOcc(0, u, 0, 0);
-    r5 = GetEnemyInSite(u);
-    if (r5 == -1) {
-        return;
-    }
-
-L7620:
-    ReadySetUpWaza(u);
-    if (distanceForBattle(r5, u) != 1) {
-        goto L7654;
-    }
-    changeOcc(3, u, r5, 0);
-    return;
-
-L7654:
-    if (GetUnitType(u) == 5) {
-        goto L7754;
-    }
-    if (GetUnitType(u) == 6) {
-        goto L7754;
-    }
-    ld = *(u8 **) (u + 0xE8);
-    t  = _s32_div_f(0x64 * *(u16 *) (ld + 0x10), *(u16 *) (ld + 0x12));
-    if (t < 0x32) {
-        goto L7754;
-    }
-    if (GetNearDistance(u, 2) == 1) {
-        r2 = GetEnemyInOneUnitSite(u);
-        if (r2 == -1) {
-            r5 = GetUnitOfFunc(u, 0, 1, SearchGoddessOrHookWithShipFunc);
-            if (r5 != -1 && distanceForRecover(r5, u) == 1) {
-                ld = *(u8 **) (u + 0xE8);
-                t  = _s32_div_f(0x64 * *(u16 *) (ld + 0x10), *(u16 *) (ld + 0x12));
-                if (t < 0x64) {
-                    changeOcc(0, u, r5, 0);
+        if (GetUnitType(u) != 5 && GetUnitType(u) != 6) {
+            status = u->status;
+            if (status->hp * 100 / status->maxHp >= 0x32) {
+                if (GetNearDistance(u, 2) == 1) {
+                    n = GetEnemyInOneUnitSite(u);
+                    if (n == -1) {
+                        n = GetUnitOfFunc(u, 0, 1, SearchGoddessOrHookWithShipFunc);
+                        if (n != -1 && distanceForRecover(n, u) == 1) {
+                            status = u->status;
+                            if (status->hp * 100 / status->maxHp < 0x64) {
+                                changeOcc(0, u, n, 0);
+                                return;
+                            }
+                        }
+                        ReOrderOrderUnit(u);
+                        return;
+                    } else {
+                        changeOcc(2, u, n, 0);
+                        return;
+                    }
+                } else {
+                    ReOrderOrderUnit(u);
                     return;
                 }
             }
-            ReOrderOrderUnit(u);
-            return;
         }
-        changeOcc(2, u, r2, 0);
-        return;
-    }
-    ReOrderOrderUnit(u);
-    return;
-
-L7754:
-    r5 = GetUnitOfFunc(u, 0, 1, SearchGoddessOrHookWithShipFunc);
-    if (r5 != -1 && distanceForRecover(r5, u) == 1) {
-        ld = *(u8 **) (u + 0xE8);
-        t  = _s32_div_f(0x64 * *(u16 *) (ld + 0x10), *(u16 *) (ld + 0x12));
-        if (t < 0x64) {
-            changeOcc(0, u, r5, 0);
-            return;
+        n = GetUnitOfFunc(u, 0, 1, SearchGoddessOrHookWithShipFunc);
+        if (n != -1 && distanceForRecover(n, u) == 1) {
+            status = u->status;
+            if (status->hp * 100 / status->maxHp < 0x64) {
+                changeOcc(0, u, n, 0);
+                return;
+            }
         }
+        ReOrderOrderUnit(u);
+    } else {
+        ReOrderOrderUnit(u);
     }
-    ReOrderOrderUnit(u);
-    return;
-
-LEND:
-    ReOrderOrderUnit(u);
 }

@@ -1,11 +1,7 @@
 #include "m2c.h"
+#include "ov114_state.h"
 
-typedef struct {
-    s32 size;
-    s32 lock;
-} S;
-
-extern S data_ov114_020e6680;
+extern SaveSelectBackup sSaveSelectBackup;
 void CARD_Init(void);
 s32 OS_GetLockID(void);
 void OS_Terminate(void);
@@ -20,26 +16,26 @@ void OS_ReleaseLockID(u16);
 
 s32 SaveSelect_LockBackup(void) {
     CARD_Init();
-    data_ov114_020e6680.size = 0;
-    data_ov114_020e6680.lock = OS_GetLockID();
-    if (data_ov114_020e6680.lock == -3) {
+    sSaveSelectBackup.backupSize = 0;
+    sSaveSelectBackup.lockId     = OS_GetLockID();
+    if (sSaveSelectBackup.lockId == -3) {
         OS_Terminate();
         return 0;
     }
     if (CARD_IsEnabled() == 0) {
         CARD_Enable(1);
     }
-    CARD_LockBackup(data_ov114_020e6680.lock);
+    CARD_LockBackup(sSaveSelectBackup.lockId);
     if (CARD_IdentifyBackup(0x1202) == 0) {
-        CARD_UnlockBackup(data_ov114_020e6680.lock);
-        OS_ReleaseLockID(data_ov114_020e6680.lock);
+        CARD_UnlockBackup(sSaveSelectBackup.lockId);
+        OS_ReleaseLockID(sSaveSelectBackup.lockId);
         return 0;
     }
     if ((CARD_GetCurrentBackupType() & 0xFF) != 2) {
-        CARD_UnlockBackup(data_ov114_020e6680.lock);
-        OS_ReleaseLockID(data_ov114_020e6680.lock);
+        CARD_UnlockBackup(sSaveSelectBackup.lockId);
+        OS_ReleaseLockID(sSaveSelectBackup.lockId);
         return 0;
     }
-    data_ov114_020e6680.size = CARD_GetBackupTotalSize();
+    sSaveSelectBackup.backupSize = CARD_GetBackupTotalSize();
     return 1;
 }

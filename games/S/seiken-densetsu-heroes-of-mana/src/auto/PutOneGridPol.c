@@ -1,10 +1,7 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
+#include "hwregs.h"
 #include "m2c.h"
-
-typedef struct {
-    u8 pad[0x290];
-    s32 *p290;
-} G;
 
 extern s32 GetTakasaXZ(s32, s32, s32);
 extern void objZahyou2ScreenZahyou(s32 *);
@@ -13,18 +10,17 @@ extern void setMaskShadow(void);
 extern void putBoxArrow(void);
 extern void setShadowPol(s32, u16);
 extern void putBoxArrowBox(void);
-extern G *data_ov000_0204d468;
 
 static inline void Trans(s32 x, s32 y, s32 z) {
-    *(volatile s32 *) 0x04000470 = x;
-    *(volatile s32 *) 0x04000470 = y;
-    *(volatile s32 *) 0x04000470 = z;
+    *(volatile s32 *) REG_MTX_TRANS_ADDR = x;
+    *(volatile s32 *) REG_MTX_TRANS_ADDR = y;
+    *(volatile s32 *) REG_MTX_TRANS_ADDR = z;
 }
 
 static inline void Scale(s32 x, s32 y, s32 z) {
-    *(volatile s32 *) 0x0400046C = x;
-    *(volatile s32 *) 0x0400046C = y;
-    *(volatile s32 *) 0x0400046C = z;
+    *(volatile s32 *) REG_MTX_SCALE_ADDR = x;
+    *(volatile s32 *) REG_MTX_SCALE_ADDR = y;
+    *(volatile s32 *) REG_MTX_SCALE_ADDR = z;
 }
 
 void PutOneGridPol(s32 x, s32 y, s32 pal, s32 rot, s32 e) {
@@ -34,13 +30,13 @@ void PutOneGridPol(s32 x, s32 y, s32 pal, s32 rot, s32 e) {
 
     pt[0] = (x - 20) * 0x4000 + 0x2000;
     h     = GetTakasaXZ(e, x, y);
-    pt[1] = h * (0x28 << *data_ov000_0204d468->p290);
+    pt[1] = h * (0x28 << *((s32 *) gBattle->terrainModel));
     pt[2] = (y - 20) * 0x4000 + 0x2000;
     objZahyou2ScreenZahyou(pt);
     if (pt[0] >= 0 && pt[0] <= 0xFF && pt[1] >= 0 && pt[1] <= 0xBF) {
-        reg  = (volatile u32 *) 0x04000444;
+        reg  = (volatile u32 *) REG_MTX_PUSH_ADDR;
         *reg = 0;
-        Trans(((x - 20) << 14) + 0x2000, (h << 12 << *data_ov000_0204d468->p290) / 104, ((y - 20) << 14) + 0x2000);
+        Trans(((x - 20) << 14) + 0x2000, (h << 12 << *((s32 *) gBattle->terrainModel)) / 104, ((y - 20) << 14) + 0x2000);
         Scale(0x28000, 0x8000, 0x28000);
         switch (rot) {
             case 0:
@@ -64,6 +60,6 @@ void PutOneGridPol(s32 x, s32 y, s32 pal, s32 rot, s32 e) {
         putBoxArrowBox();
         setShadowPol(1, (u16) pal);
         putBoxArrowBox();
-        *(volatile u32 *) 0x04000448 = 1;
+        *(volatile u32 *) REG_MTX_POP_ADDR = 1;
     }
 }

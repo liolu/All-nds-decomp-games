@@ -1,34 +1,34 @@
 #include "m2c.h"
 
-M2C_UNK OS_InitIrqTable();
+s32 OS_InitIrqTable();
 
-M2C_UNK OS_SetIrqStackChecker();
+s32 OS_SetIrqStackChecker();
 
-M2C_UNK OS_InitLock();
+s32 OS_InitLock();
 
-M2C_UNK OS_InitThread();
+s32 OS_InitThread();
 
-M2C_UNK OS_InitArena();
+s32 OS_InitArena();
 
-M2C_UNK OS_InitArenaEx();
+s32 OS_InitArenaEx();
 
-M2C_UNK OS_InitException();
+s32 OS_InitException();
 
-M2C_UNK OS_InitVAlarm();
+s32 OS_InitVAlarm();
 
-M2C_UNK OS_InitReset();
+s32 OS_InitReset();
 
-M2C_UNK OSi_InitVramExclusive();
+s32 OSi_InitVramExclusive();
 
-M2C_UNK MI_Init();
+s32 MI_Init();
 
-M2C_UNK PXI_Init();
+s32 PXI_Init();
 
-M2C_UNK PM_Init();
+s32 PM_Init();
 
-M2C_UNK CARD_Init();
+s32 CARD_Init();
 
-M2C_UNK CTRDG_Init();
+s32 CTRDG_Init();
 
 void OS_Init(void) {
     OS_InitArena();

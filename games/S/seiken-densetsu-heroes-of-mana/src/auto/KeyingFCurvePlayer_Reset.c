@@ -1,44 +1,45 @@
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-M2C_UNK **MSL_OperatorNew(M2C_UNK);                   /* extern */
-M2C_UNK **KeyingFCurveData_GetFirstKey(s32);                 /* extern */
-M2C_UNK **KeyingFCurveData_GetNextKey(s32, M2C_UNK **);     /* extern */
-extern M2C_UNK data_ov004_020c9748;
+s32 **MSL_OperatorNew(s32);
+s32 **KeyingFCurveData_GetFirstKey(s32);
+s32 **KeyingFCurveData_GetNextKey(s32, s32 **);
+extern M2C_UNK gKeyingFCurveKeyVtable;
 
-typedef struct OB OB;
-typedef struct VT {
-    int p[7];
-    void (*f)(s32 *, OB *);
-} VT;
-struct OB {
-    VT *vt;
+typedef struct FCurveKey FCurveKey;
+typedef struct FCurveKeyVtable {
+    int slots[7];
+    void (*GetValue)(s32 *, FCurveKey *);
+} FCurveKeyVtable;
+struct FCurveKey {
+    FCurveKeyVtable *vtable;
 };
-void KeyingFCurvePlayer_Reset(void *arg0) {
-    s32 sp0;
-    M2C_UNK **temp_r0;
-    M2C_UNK **temp_r0_2;
-    M2C_UNK **temp_r0_3;
+void KeyingFCurvePlayer_Reset(KeyingFCurvePlayer *self) {
+    s32 value;
+    s32 **firstKey;
+    s32 **defaultKey;
+    s32 **nextKey;
 
-    M2C_FIELD(arg0, s32 *, 8)         = -1;
-    temp_r0                           = KeyingFCurveData_GetFirstKey(M2C_FIELD(arg0, s32 *, 4));
-    M2C_FIELD(arg0, M2C_UNK ***, 0xC) = temp_r0;
-    if (temp_r0 == NULL) {
-        temp_r0_2 = MSL_OperatorNew(0xC);
-        if (temp_r0_2 != NULL) {
-            M2C_FIELD(temp_r0_2, M2C_UNK **, 0) = &data_ov004_020c9748;
-            M2C_FIELD(temp_r0_2, s32 *, 8)      = 0;
+    self->frame = -1;
+    firstKey    = KeyingFCurveData_GetFirstKey(self->unk_4);
+    self->unk_C = firstKey;
+    if (firstKey == NULL) {
+        defaultKey = MSL_OperatorNew(0xC);
+        if (defaultKey != NULL) {
+            M2C_FIELD(defaultKey, s32 **, 0) = &gKeyingFCurveKeyVtable;
+            M2C_FIELD(defaultKey, s32 *, 8)  = 0;
         }
-        M2C_FIELD(arg0, M2C_UNK ***, 0xC) = temp_r0_2;
+        self->unk_C = defaultKey;
     }
-    M2C_FIELD(arg0, s32 *, 0x10) = 0;
-    temp_r0_3                    = KeyingFCurveData_GetNextKey(M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, M2C_UNK ***, 0xC));
-    M2C_FIELD(arg0, M2C_UNK ***, 0x14) = temp_r0_3;
-    if (temp_r0_3 == NULL) {
-        M2C_FIELD(arg0, M2C_UNK ***, 0x14) = (M2C_UNK **) M2C_FIELD(arg0, M2C_UNK ***, 0xC);
+    self->unk_10 = 0;
+    nextKey      = KeyingFCurveData_GetNextKey(self->unk_4, ((void *) self->unk_C));
+    self->unk_14 = nextKey;
+    if (nextKey == NULL) {
+        self->unk_14 = (s32 **) ((void *) self->unk_C);
     }
     {
-        OB *o = *(OB **) ((u8 *) arg0 + 0xC);
-        o->vt->f(&sp0, o);
+        FCurveKey *key = *(FCurveKey **) ((u8 *) ((u8 *) self) + 0xC);
+        key->vtable->GetValue(&value, key);
     }
-    M2C_FIELD(arg0, s32 *, 0x18) = sp0;
+    self->unk_18 = value;
 }

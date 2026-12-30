@@ -9,9 +9,9 @@ struct VA {
 };
 
 extern "C" {
-extern void *data_ov123_020dfca8;
-extern s32 data_ov123_020d505c;
-extern u8 data_ov123_020d4f00[];
+extern void *sWifiSystem;
+extern s32 sRankTitleRanges;
+extern u8 sScoreTitleTable[];
 s32 WifiSetupSystem_GetPlayerScore(s32);
 
 u16 WifiSetupSystem_GetPlayerTitle(void) {
@@ -19,16 +19,16 @@ u16 WifiSetupSystem_GetPlayerTitle(void) {
     s32 i;
     s32 *p;
 
-    r0 = ((VA *) ((u8 *) data_ov123_020dfca8 + 0x2f0c))->f4();
+    r0 = ((VA *) ((u8 *) sWifiSystem + 0x2f0c))->f4();
     if (r0 != 0) {
         return 0x1F;
     }
     r0 = WifiSetupSystem_GetPlayerScore(r0);
-    p  = &data_ov123_020d505c;
+    p  = &sRankTitleRanges;
     i  = 0x1D;
     for (;;) {
         if (r0 >= *p) {
-            return *(u16 *) (data_ov123_020d4f00 + 0xA + i * 0xC);
+            return *(u16 *) (sScoreTitleTable + 0xA + i * 0xC);
         }
         p = (s32 *) ((u8 *) p - 0xC);
         i -= 1;

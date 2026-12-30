@@ -1,7 +1,7 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-extern u8 *data_ov123_020e46b0;
+extern u8 *sNetData;
 void MIi_CpuClear16(s32, void *, s32);
 void MI_CpuCopy8(void *, void *, s32);
 void DWCi_AUTH_GetNewWiFiInfo(void *);
@@ -15,10 +15,10 @@ void WifiSetupNet_EraseAll(void) {
     s32 off;
     s32 j;
 
-    MIi_CpuClear16(0, data_ov123_020e46b0, 0x400);
+    MIi_CpuClear16(0, sNetData, 0x400);
     i = 0;
     do {
-        data_ov123_020e46b0[(i << 8) + 0xE7] = 0xFF;
+        sNetData[(i << 8) + 0xE7] = 0xFF;
         i += 1;
     } while (i < 3);
     DWCi_AUTH_GetNewWiFiInfo(buf);
@@ -26,7 +26,7 @@ void WifiSetupNet_EraseAll(void) {
     j   = 0;
     off = 0;
     do {
-        MI_CpuCopy8(src, data_ov123_020e46b0 + off + 0xF0, 14);
+        MI_CpuCopy8(src, sNetData + off + 0xF0, 14);
         j += 1;
         off += 0x100;
     } while (j < 2);

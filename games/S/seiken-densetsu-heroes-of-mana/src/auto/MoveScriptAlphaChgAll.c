@@ -1,23 +1,23 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-u32 MoveScriptAlphaChg(s32 *);                     /* extern */
-extern s32 data_ov003_020acb90;
+u32 MoveScriptAlphaChg(Unit *);
 
-s32 MoveScriptAlphaChgAll(s32 arg4) {
-    s32 var_r4;
-    s32 *var_r5;
-    u32 var_r0;
+s32 MoveScriptAlphaChgAll(s32 unused) {
+    s32 i;
+    Unit *unit;
+    u32 result;
 
-    var_r5 = &data_ov003_020acb90;
-    var_r4 = 0;
+    unit = gUnits;
+    i    = 0;
     do {
-        var_r0 = (u32) (*var_r5 << 0x1F) >> 0x1F;
-        if (var_r0 != 0) {
-            var_r0 = MoveScriptAlphaChg(var_r5);
+        result = unit->active;
+        if (result != 0) {
+            result = MoveScriptAlphaChg(unit);
         }
-        var_r4 += 1;
-        var_r5 += 0x44;
-    } while (var_r4 < 0x42);
-    return var_r0;
+        i += 1;
+        unit++;
+    } while (i < 0x42);
+    return result;
 }

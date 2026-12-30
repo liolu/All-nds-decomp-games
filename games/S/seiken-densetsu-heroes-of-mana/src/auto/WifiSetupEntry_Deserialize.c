@@ -1,31 +1,32 @@
 #include "m2c.h"
+#include "ov123_class_state.h"
 
-s32 WifiSetupStream_ReadU32(M2C_UNK);                   /* extern */
-s32 *WifiSetupStream_TakeBytes(M2C_UNK, M2C_UNK);         /* extern */
+s32 WifiSetupStream_ReadU32(s32);
+s32 *WifiSetupStream_TakeBytes(s32, s32);
 
-void WifiSetupEntry_Deserialize(void *arg0, M2C_UNK arg1) {
-    s32 *temp_r0;
-    u32 var_r2;
-    u16 temp_r0_2;
-    u16 temp_r1;
-    void *var_r3;
-    void *var_ip;
+void WifiSetupEntry_Deserialize(WifiSetupEntry *self, s32 stream) {
+    s32 *bytes;
+    u32 remaining;
+    u16 second;
+    u16 first;
+    void *dst;
+    void *src;
 
-    temp_r0                   = WifiSetupStream_TakeBytes(arg1, 0x18);
-    var_ip                    = (u8 *) temp_r0 + 4;
-    M2C_FIELD(arg0, s32 *, 4) = (s32) *temp_r0;
-    var_r3                    = arg0 + 8;
-    var_r2                    = 5;
+    bytes       = WifiSetupStream_TakeBytes(stream, 0x18);
+    src         = (u8 *) bytes + 4;
+    self->unk_4 = *bytes;
+    dst         = ((u8 *) self) + 8;
+    remaining   = 5;
     do {
-        temp_r1   = M2C_FIELD(var_ip, u16 *, 0);
-        temp_r0_2 = M2C_FIELD(var_ip, u16 *, 2);
-        var_ip += 4;
-        var_r2 -= 1;
-        M2C_FIELD(var_r3, u16 *, 0) = temp_r1;
-        M2C_FIELD(var_r3, u16 *, 2) = temp_r0_2;
-        var_r3 += 4;
-    } while (var_r2 != 0);
-    M2C_FIELD(arg0, s32 *, 0x1C) = WifiSetupStream_ReadU32(arg1);
-    M2C_FIELD(arg0, s32 *, 0x20) = WifiSetupStream_ReadU32(arg1);
-    M2C_FIELD(arg0, s32 *, 0x24) = WifiSetupStream_ReadU32(arg1);
+        first  = M2C_FIELD(src, u16 *, 0);
+        second = M2C_FIELD(src, u16 *, 2);
+        src += 4;
+        remaining -= 1;
+        M2C_FIELD(dst, u16 *, 0) = first;
+        M2C_FIELD(dst, u16 *, 2) = second;
+        dst += 4;
+    } while (remaining != 0);
+    self->value1C = WifiSetupStream_ReadU32(stream);
+    self->value20 = WifiSetupStream_ReadU32(stream);
+    self->value24 = WifiSetupStream_ReadU32(stream);
 }

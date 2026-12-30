@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-M2C_UNK SaveSelect_ShowFatalError(M2C_UNK);               /* extern */
-s32 SaveSelect_ScanSaveSlots();                          /* extern */
+s32 SaveSelect_ShowFatalError(s32);
+s32 SaveSelect_ScanSaveSlots();
 
 void SaveSelect_CheckCardAtBoot(void) {
     if (SaveSelect_ScanSaveSlots() != 0) {

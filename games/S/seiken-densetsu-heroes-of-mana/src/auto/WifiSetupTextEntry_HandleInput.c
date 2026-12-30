@@ -1,5 +1,4 @@
 /* compiler: 1.2/sp3 */
-/* near start: 1 diffs with profile "1.2/sp3" */
 #include "m2c.h"
 
 typedef struct {
@@ -18,7 +17,7 @@ extern void WifiSetupApp_SetStateFunc(void *);
 extern s32 WifiSetupTextEntry_IsTextValid(void);
 extern void WifiSetupTextEntry_DrawText(void);
 extern void WifiSetupTextEntry_UpdateCursor(void);
-extern G *data_ov123_020dfb18;
+extern G *sTextEntry;
 extern u8 WifiSetupTextEntry_Exit;
 
 void WifiSetupTextEntry_HandleInput(void) {
@@ -29,11 +28,11 @@ void WifiSetupTextEntry_HandleInput(void) {
         case 0:
             break;
         case 0x80:
-            if (data_ov123_020dfb18->n != 0) {
+            if (sTextEntry->n != 0) {
                 WifiSetupSound_Play(3);
-                data_ov123_020dfb18->n--;
-                data_ov123_020dfb18->arr[data_ov123_020dfb18->n] = 0;
-                if (data_ov123_020dfb18->n == 0) {
+                sTextEntry->n--;
+                sTextEntry->arr[sTextEntry->n] = 0;
+                if (sTextEntry->n == 0) {
                     WifiSetupKeyboard_SetCanDelete(0);
                 }
                 WifiSetupKeyboard_SetCanType(1);
@@ -41,28 +40,28 @@ void WifiSetupTextEntry_HandleInput(void) {
             break;
         case 0x82:
             WifiSetupSound_Play(7);
-            data_ov123_020dfb18->m = 0;
+            sTextEntry->m = 0;
             WifiSetupApp_SetStateFunc(&WifiSetupTextEntry_Exit);
             return;
         case 0x83:
             if (WifiSetupTextEntry_IsTextValid() != 0) {
                 WifiSetupSound_Play(6);
-                data_ov123_020dfb18->m = 1;
+                sTextEntry->m = 1;
             } else {
-                data_ov123_020dfb18->m = 2;
+                sTextEntry->m = 2;
                 WifiSetupSound_Play(9);
             }
-            *data_ov123_020dfb18->p4 = (*data_ov123_020dfb18->p4 & 0xC1FFFCFF) | 0x200;
+            *sTextEntry->p4 = (*sTextEntry->p4 & 0xC1FFFCFF) | 0x200;
             WifiSetupApp_SetStateFunc(&WifiSetupTextEntry_Exit);
             return;
         case 0xE01D:
         default:
-            if (data_ov123_020dfb18->n != 0x20) {
+            if (sTextEntry->n != 0x20) {
                 WifiSetupSound_Play(1);
-                data_ov123_020dfb18->arr[data_ov123_020dfb18->n] = c;
-                data_ov123_020dfb18->n++;
+                sTextEntry->arr[sTextEntry->n] = c;
+                sTextEntry->n++;
                 WifiSetupKeyboard_SetCanDelete(1);
-                if (data_ov123_020dfb18->n == 0x20) {
+                if (sTextEntry->n == 0x20) {
                     WifiSetupKeyboard_SetCanType(0);
                 }
             }

@@ -16,19 +16,19 @@ extern u8 UnitShadowChangeEvent_Draw[];
 extern u8 UnitShadowChangeClass_CreateInstance[];
 extern u8 UnitShadowChangeClass_GetName[];
 
-u32 data_ov004_020ca3a0[4]  = {(u32) &UnitShadowChangeClass_GetName, (u32) &UnitShadowChangeClass_CreateInstance, 0x00000000,
-                               0x00000000};
-u32 data_ov004_020ca3b0[14] = {(u32) &UnitShadowChange_Destruct,
-                               (u32) &UnitShadowChange_DeleteDtor,
-                               (u32) &UnitShadowChangeEvent_TouchStatic,
-                               (u32) &SharedPtrCtrl_DisposeNoop,
-                               (u32) &SharedPtrCtrl_GetDeleterNull,
-                               (u32) &SceneEvent_GetType,
-                               (u32) &SceneEvent_GetId,
-                               (u32) &SceneEvent_GetFlag,
-                               (u32) &SceneEvent_GetArg,
-                               (u32) &UnitShadowChangeEvent_IsFinished,
-                               (u32) &UnitShadowChangeEvent_Update,
-                               (u32) &UnitShadowChangeEvent_Draw,
-                               0x00000000,
-                               0x00000000};
+u32 gUnitShadowChangeEventClassVtable[4] = {(u32) &UnitShadowChangeClass_GetName, (u32) &UnitShadowChangeClass_CreateInstance,
+                                            0x00000000, 0x00000000};
+u32 gUnitShadowChangeEventVtable[14]     = {(u32) &UnitShadowChange_Destruct,
+                                            (u32) &UnitShadowChange_DeleteDtor,
+                                            (u32) &UnitShadowChangeEvent_TouchStatic,
+                                            (u32) &SharedPtrCtrl_DisposeNoop,
+                                            (u32) &SharedPtrCtrl_GetDeleterNull,
+                                            (u32) &SceneEvent_GetType,
+                                            (u32) &SceneEvent_GetId,
+                                            (u32) &SceneEvent_GetFlag,
+                                            (u32) &SceneEvent_GetArg,
+                                            (u32) &UnitShadowChangeEvent_IsFinished,
+                                            (u32) &UnitShadowChangeEvent_Update,
+                                            (u32) &UnitShadowChangeEvent_Draw,
+                                            0x00000000,
+                                            0x00000000};

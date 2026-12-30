@@ -1,46 +1,47 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
+#include "hwregs.h"
 #include "m2c.h"
 
-M2C_UNK Sys_CheckHeapStub(M2C_UNK, s32);                /* extern */
-M2C_UNK ModelWorkInit();                      /* extern */
-M2C_UNK ResetTexPalMap();                      /* extern */
-M2C_UNK ObjTexGetInit();                      /* extern */
-M2C_UNK ReleaseTexGet();                      /* extern */
-M2C_UNK InitObjectETC();                      /* extern */
-M2C_UNK Initial_polygon_work();                      /* extern */
-M2C_UNK AreaMapRoll();                      /* extern */
-M2C_UNK ana_InitVRAM();                      /* extern */
-M2C_UNK SetFirstEyePosition();                      /* extern */
-M2C_UNK ReleaseWorkForMapChange();                      /* extern */
-M2C_UNK ana_InitDisplay3D();                      /* extern */
-M2C_UNK StopAllAikyoEffect(s32);                   /* extern */
-M2C_UNK CloseNowInputScMode();                      /* extern */
-extern s32 data_02036724;
-extern void *data_ov000_02051548;
+s32 Sys_CheckHeapStub(s32, s32);
+s32 ModelWorkInit();
+s32 ResetTexPalMap();
+s32 ObjTexGetInit();
+s32 ReleaseTexGet();
+s32 InitObjectETC();
+s32 Initial_polygon_work();
+s32 AreaMapRoll();
+s32 ana_InitVRAM();
+s32 SetFirstEyePosition();
+s32 ReleaseWorkForMapChange();
+s32 ana_InitDisplay3D();
+s32 StopAllAikyoEffect(s32);
+s32 CloseNowInputScMode();
+extern s32 gMainHeap;
 
-void ReleaseWorkBeforeChangeMap(M2C_UNK arg0) {
-    s32 var_r3;
+void ReleaseWorkBeforeChangeMap(s32 unused) {
+    s32 mesState;
 
-    StopAllAikyoEffect(arg0);
+    StopAllAikyoEffect(unused);
     CloseNowInputScMode();
     ReleaseWorkForMapChange();
-    var_r3                                       = 0;
-    M2C_FIELD(data_ov000_02051548, u16 *, 0x7AC) = 0U;
-    M2C_FIELD(data_ov000_02051548, s32 *, 0x1C)  = (s32) (M2C_FIELD(data_ov000_02051548, s32 *, 0x1C) & ~0x800);
-    if (M2C_FIELD(data_ov000_02051548, u16 *, 0x7AC) != 0) {
-        var_r3 = 1;
+    mesState                   = 0;
+    gBattle->mapOnBottomScreen = 0U;
+    gBattle->bit               = 0;
+    if (gBattle->mapOnBottomScreen != 0) {
+        mesState = 1;
     }
-    *(u16 *) 0x04000304 = (*(u16 *) 0x04000304 & ~0x8000) | (var_r3 << 0xF);
+    *(u16 *) REG_POWCNT_ADDR = (*(u16 *) REG_POWCNT_ADDR & ~0x8000) | (mesState << 0xF);
     ReleaseTexGet();
     ObjTexGetInit();
     SetFirstEyePosition();
     ResetTexPalMap();
     ana_InitVRAM();
-    M2C_FIELD(data_ov000_02051548, s32 *, 0xD8) = (s32) (M2C_FIELD(data_ov000_02051548, s32 *, 0xD8) & ~0x180000);
+    gBattle->sel = 0;
     ana_InitDisplay3D();
     ModelWorkInit();
     Initial_polygon_work();
     InitObjectETC();
     AreaMapRoll();
-    Sys_CheckHeapStub(0, data_02036724);
+    Sys_CheckHeapStub(0, gMainHeap);
 }

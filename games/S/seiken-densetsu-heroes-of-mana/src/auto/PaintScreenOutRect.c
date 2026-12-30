@@ -1,25 +1,16 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
+#include "hwregs.h"
 #include "m2c.h"
-typedef struct Pt {
+typedef struct FillPoint {
     u8 x;
     u8 y;
-    u16 v;
-} Pt;
-typedef struct Gs {
-    u8 pad0[4];
-    u32 f4a : 16;
-    u32 f16 : 1;
-    u32 f4b : 15;
-    u32 pad8[2];
-    u32 w10a : 29;
-    u32 b29 : 1;
-    u32 w10b : 2;
-} Gs;
-extern Gs *data_ov000_0204d468;
+    u16 flags;
+} FillPoint;
 void *OS_AllocFromHeap(u32, s32, s32);
 void MIi_CpuCopy16(void *, void *, s32);
 void MIi_CpuClear16(s16, void *, s32);
-void checkPoint(void *, Pt *, s32 *);
+void checkPoint(void *, FillPoint *, s32 *);
 void OS_Terminate(void);
 void ComIcomPut(void *, s32, s32, s32);
 void TensouOam(s32);
@@ -34,63 +25,63 @@ void putMode2SelectRect_Obj(void *);
 void OS_FreeToHeap(u32, s32, void *);
 
 void PaintScreenOutRect(void) {
-    u8 *buf;
-    Pt *pts;
-    s32 cnt;
+    u8 *canvas;
+    FillPoint *points;
+    s32 count;
     s32 i;
-    buf = OS_AllocFromHeap(0, -1, 0x6000);
-    MIi_CpuCopy16(*(void **) ((u8 *) data_ov000_0204d468 + 0x46C), buf, 0x6000);
-    pts      = OS_AllocFromHeap(0, -1, 0x6000);
-    cnt      = 4;
-    pts[0].x = 0;
-    pts[0].y = 0;
-    pts[0].v = 2;
-    pts[1].x = 0xFF;
-    pts[1].y = 0;
-    pts[1].v = 6;
-    pts[2].x = 0xFF;
-    pts[2].y = 0xBF;
-    pts[2].v = 6;
-    pts[3].x = 0;
-    pts[3].y = 0xBF;
-    pts[3].v = 2;
-    while (cnt != 0) {
-        checkPoint(buf, pts, &cnt);
-        if (cnt > 0x17F7) {
+    canvas = OS_AllocFromHeap(0, -1, 0x6000);
+    MIi_CpuCopy16(gBattle->rectCanvas, canvas, 0x6000);
+    points          = OS_AllocFromHeap(0, -1, 0x6000);
+    count           = 4;
+    points[0].x     = 0;
+    points[0].y     = 0;
+    points[0].flags = 2;
+    points[1].x     = 0xFF;
+    points[1].y     = 0;
+    points[1].flags = 6;
+    points[2].x     = 0xFF;
+    points[2].y     = 0xBF;
+    points[2].flags = 6;
+    points[3].x     = 0;
+    points[3].y     = 0xBF;
+    points[3].flags = 2;
+    while (count != 0) {
+        checkPoint(canvas, points, &count);
+        if (count > 0x17F7) {
             OS_Terminate();
         }
     }
-    ComIcomPut((u8 *) data_ov000_0204d468 + 0x78C, -128, 0x180, 0);
+    ComIcomPut(&gBattle->icons, -128, 0x180, 0);
     TensouOam(0);
     TensouOam(1);
-    if (data_ov000_0204d468->b29) {
+    if (gBattle->isMultiplayer) {
         MoveUnitAndAnime(1, 0);
     }
     VBlankIntrWaitInGame();
-    MIi_CpuCopy16(buf, *(void **) ((u8 *) data_ov000_0204d468 + 0x46C), 0x6000);
+    MIi_CpuCopy16(canvas, gBattle->rectCanvas, 0x6000);
     deleteGetRECTIcon();
-    G2x_SetBlendAlpha_((void *) 0x4000050, 2, 1, 0, 7);
+    G2x_SetBlendAlpha_((void *) REG_BLDCNT_ADDR, 2, 1, 0, 7);
     for (i = 0; i < 0x1E; i++) {
-        ComIcomPut((u8 *) data_ov000_0204d468 + 0x78C, -128, 0x180, 0);
+        ComIcomPut(&gBattle->icons, -128, 0x180, 0);
         TensouOam(0);
         TensouOam(1);
-        if (data_ov000_0204d468->b29) {
+        if (gBattle->isMultiplayer) {
             MoveUnitAndAnime(1, 0);
             ScenarioScriptMove();
         }
-        if (!data_ov000_0204d468->f16) {
+        if (!gBattle->unk_4_16) {
             break;
         }
         VBlankIntrWaitInGame();
     }
-    G2x_SetBlendBrightnessExt_((void *) 0x4000050, 0x10, 0xF, 0x10, 0, 0);
+    G2x_SetBlendBrightnessExt_((void *) REG_BLDCNT_ADDR, 0x10, 0xF, 0x10, 0, 0);
     putMode2NormalP_Obj();
-    putMode2SelectRect_Obj(buf);
-    MIi_CpuClear16(0, *(void **) ((u8 *) data_ov000_0204d468 + 0x46C), 0x6000);
-    if (buf != NULL) {
-        OS_FreeToHeap(0, -1, buf);
+    putMode2SelectRect_Obj(canvas);
+    MIi_CpuClear16(0, gBattle->rectCanvas, 0x6000);
+    if (canvas != NULL) {
+        OS_FreeToHeap(0, -1, canvas);
     }
-    if (pts != NULL) {
-        OS_FreeToHeap(0, -1, pts);
+    if (points != NULL) {
+        OS_FreeToHeap(0, -1, points);
     }
 }

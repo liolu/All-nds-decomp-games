@@ -1,25 +1,32 @@
 #include "m2c.h"
 
-M2C_UNK InsertPrioList(void *);
+typedef struct SeqPlayer {
+    u8 pad_0[0x4];
+    s32 *player;
+    u8 pad_8[0x35];
+    s8 priority;
+} SeqPlayer;
 
-M2C_UNK InsertPlayerList(M2C_UNK *, void *);
+s32 InsertPrioList(void *);
 
-M2C_UNK NNS_FndRemoveListObject(M2C_UNK *, void *);
+s32 InsertPlayerList(s32 *, void *);
 
-extern M2C_UNK sPrioList;
+s32 NNS_FndRemoveListObject(s32 *, void *);
 
-void SetPlayerPriority(void *arg0, s8 arg1) {
-    M2C_UNK *temp_r4;
+extern s32 sPrioList;
 
-    temp_r4 = M2C_FIELD(arg0, M2C_UNK **, 4);
-    if (temp_r4 != NULL) {
-        NNS_FndRemoveListObject(temp_r4, arg0);
-        M2C_FIELD(arg0, M2C_UNK **, 4) = NULL;
+void SetPlayerPriority(SeqPlayer *seqPlayer, s8 priority) {
+    s32 *player;
+
+    player = seqPlayer->player;
+    if (player != NULL) {
+        NNS_FndRemoveListObject(player, seqPlayer);
+        seqPlayer->player = NULL;
     }
-    NNS_FndRemoveListObject(&sPrioList, arg0);
-    M2C_FIELD(arg0, s8 *, 0x3D) = arg1;
-    if (temp_r4 != NULL) {
-        InsertPlayerList(temp_r4, arg0);
+    NNS_FndRemoveListObject(&sPrioList, seqPlayer);
+    seqPlayer->priority = priority;
+    if (player != NULL) {
+        InsertPlayerList(player, seqPlayer);
     }
-    InsertPrioList(arg0);
+    InsertPrioList(seqPlayer);
 }

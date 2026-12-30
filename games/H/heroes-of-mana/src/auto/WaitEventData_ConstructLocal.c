@@ -1,10 +1,10 @@
 #include "m2c.h"
 
-M2C_UNK SceneEventData_Construct();                      /* extern */
-extern M2C_UNK data_ov004_020cf494;
+s32 SceneEventData_Construct();
+extern M2C_UNK gWaitEventDataVtable;
 
-M2C_UNK **WaitEventData_ConstructLocal(M2C_UNK **arg0) {
+s32 **WaitEventData_ConstructLocal(s32 **self) {
     SceneEventData_Construct();
-    *arg0 = &data_ov004_020cf494;
-    return arg0;
+    *self = &gWaitEventDataVtable;
+    return self;
 }

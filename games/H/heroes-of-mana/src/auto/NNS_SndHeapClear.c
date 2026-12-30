@@ -9,17 +9,17 @@ typedef struct {
 typedef struct {
     u8 pad[8];
     s32 field8;
-    M2C_UNK (*callback)(void *, s32, s32, s32);
+    s32 (*callback)(void *, s32, s32, s32);
     s32 field10;
     s32 field14;
     u8 pad2[8];
 } Node;
 
-M2C_UNK EraseSync();                                /* extern */
-void *NNS_FndGetPrevListObject(void *, void *);     /* extern */
-M2C_UNK SndHeap_NewSection(Heap *);                      /* extern */
-M2C_UNK NNS_FndRemoveListObject(void *, void *);              /* extern */
-M2C_UNK NNS_FndFreeToFrmHeap(s32, M2C_UNK);                /* extern */
+s32 EraseSync();
+void *NNS_FndGetPrevListObject(void *, void *);
+s32 SndHeap_NewSection(Heap *);
+s32 NNS_FndRemoveListObject(void *, void *);
+s32 NNS_FndFreeToFrmHeap(s32, s32);
 
 void NNS_SndHeapClear(Heap *heap) {
     Node *node;

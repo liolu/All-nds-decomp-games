@@ -22,8 +22,8 @@ typedef struct Ov123Msg {
     s32 id;
 } Ov123Msg;
 
-extern Ov123Ctx *data_ov123_020e18b4;
-extern char data_ov123_020dd348[];
+extern Ov123Ctx *stpLoginCnt;
+extern char kGpEmptyStatus[];
 extern s32 DWCi_GPGetInfoCallback(void);
 s32 DWCi_SetGPStatus(s32, char *, char *);
 s32 DWCi_HandleGPError_Login(s32);
@@ -33,17 +33,17 @@ s32 DWCi_StopLogin(s32, s32);
 s32 gpGetInfo(s32, s32, s32, s32, void *, s32);
 
 void DWCi_GPConnectCallback(s32 a0, Ov123Msg *msg) {
-    data_ov123_020e18b4->f30 = 0;
+    stpLoginCnt->f30 = 0;
     if (msg->err != 0) {
         goto err;
     }
-    if (data_ov123_020e18b4->state == 2) {
-        if (data_ov123_020e18b4->sub->id == msg->id) {
-            data_ov123_020e18b4->state = 5;
-            if (DWCi_HandleGPError_Login(DWCi_SetGPStatus(1, data_ov123_020dd348, 0)) != 0) {
+    if (stpLoginCnt->state == 2) {
+        if (stpLoginCnt->sub->id == msg->id) {
+            stpLoginCnt->state = 5;
+            if (DWCi_HandleGPError_Login(DWCi_SetGPStatus(1, kGpEmptyStatus, 0)) != 0) {
                 return;
             }
-            data_ov123_020e18b4->cb(0, msg->id, data_ov123_020e18b4->cbArg);
+            stpLoginCnt->cb(0, msg->id, stpLoginCnt->cbArg);
             if (DWCi_GT2Startup() != 0) {
                 return;
             }
@@ -53,7 +53,7 @@ void DWCi_GPConnectCallback(s32 a0, Ov123Msg *msg) {
         } else {
             DWCi_StopLogin(6, -0xea60);
         }
-    } else if (data_ov123_020e18b4->state == 3) {
+    } else if (stpLoginCnt->state == 3) {
         if (DWCi_HandleGPError_Login(gpGetInfo(a0, msg->id, 0, 0, DWCi_GPGetInfoCallback, 0)) != 0) {
             return;
         }

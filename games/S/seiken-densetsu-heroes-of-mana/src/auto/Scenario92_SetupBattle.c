@@ -1,23 +1,20 @@
+#include "game_state.h"
 #include "m2c.h"
 
-M2C_UNK SetShisetuLevel(M2C_UNK, M2C_UNK);      /* extern */
-M2C_UNK SetLogicNoForShipIn(M2C_UNK, M2C_UNK);      /* extern */
-M2C_UNK SetLogicParaNoForShipIn(M2C_UNK, M2C_UNK);      /* extern */
-M2C_UNK SetDropItemBySetNo(M2C_UNK);               /* extern */
-M2C_UNK SG_setSisetuFree();                      /* extern */
-extern void *data_02038538;
-extern void *data_ov000_0204d468;
+s32 SetShisetuLevel(s32, s32);
+s32 SetLogicNoForShipIn(s32, s32);
+s32 SetLogicParaNoForShipIn(s32, s32);
+s32 SetDropItemBySetNo(s32);
+s32 SG_setSisetuFree();
 
 void Scenario92_SetupBattle(void) {
-    s32 temp_lr;
-    s32 temp_r3;
+    Nation *nation;
+    Nation *nation2;
 
-    temp_lr = (((u32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0x14) << 0x14) >> 0x1C) * 0x2D0) +
-              M2C_FIELD(data_02038538, s32 *, 0x28);
-    M2C_FIELD(temp_lr, s32 *, 0x210) = (s32) ((M2C_FIELD(temp_lr, s32 *, 0x210) & ~0x3FFF) | 1);
-    temp_r3                          = (((u32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0x14) << 0x14) >> 0x1C) * 0x2D0) +
-              M2C_FIELD(data_02038538, s32 *, 0x28);
-    M2C_FIELD(temp_r3, s32 *, 0x210) = (s32) (M2C_FIELD(temp_r3, s32 *, 0x210) & 0xF0003FFF);
+    nation            = &gGameData->nations[gBattle->myNation];
+    nation->gaia      = 1;
+    nation2           = &gGameData->nations[gBattle->myNation];
+    nation2->bits_210 = nation2->bits_210 & 0xF0003FFF;
     SetDropItemBySetNo(0x60);
     SG_setSisetuFree();
     SetShisetuLevel(0, 0);

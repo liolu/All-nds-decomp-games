@@ -16,7 +16,7 @@ typedef struct {
     u8 rx[0x5B4];
 } Work;
 
-extern Work *data_ov123_020dfc60;
+extern Work *sSsl;
 
 void WifiSetupSsl_SendThread(void *);
 void WifiSetupSsl_OpenConnection(void);
@@ -30,8 +30,8 @@ void OS_JoinThread(void *);
 void WifiSetupSsl_CloseSocket(void);
 
 static inline void CheckErr(void) {
-    if (data_ov123_020dfc60->flags & 0xFFFF0000) {
-        data_ov123_020dfc60->flags |= 0x100;
+    if (sSsl->flags & 0xFFFF0000) {
+        sSsl->flags |= 0x100;
     }
 }
 
@@ -42,33 +42,32 @@ void WifiSetupSsl_RecvThread(void) {
 
     WifiSetupSsl_OpenConnection();
     CheckErr();
-    OS_CreateThread(data_ov123_020dfc60->thread, WifiSetupSsl_SendThread, NULL, data_ov123_020dfc60->stack + 0x800, 0x800,
-                    data_ov123_020dfc60->prio);
-    OS_SetThreadStackWarningOffset(data_ov123_020dfc60->thread, 0x80);
-    WifiSetupSsl_WakeThread(data_ov123_020dfc60->thread);
+    OS_CreateThread(sSsl->thread, WifiSetupSsl_SendThread, NULL, sSsl->stack + 0x800, 0x800, sSsl->prio);
+    OS_SetThreadStackWarningOffset(sSsl->thread, 0x80);
+    WifiSetupSsl_WakeThread(sSsl->thread);
     CheckErr();
-    if (!(data_ov123_020dfc60->flags & 0x100)) {
-        data_ov123_020dfc60->flags |= 8;
-        if (data_ov123_020dfc60->cb != NULL) {
-            data_ov123_020dfc60->cb();
+    if (!(sSsl->flags & 0x100)) {
+        sSsl->flags |= 8;
+        if (sSsl->cb != NULL) {
+            sSsl->cb();
         }
         n  = 0;
-        rx = data_ov123_020dfc60->rx;
-        while (!(data_ov123_020dfc60->flags & 0x100)) {
-            r = SOC_Read(data_ov123_020dfc60->sock, data_ov123_020dfc60->rx + n, 0x5B4 - n);
+        rx = sSsl->rx;
+        while (!(sSsl->flags & 0x100)) {
+            r = SOC_Read(sSsl->sock, sSsl->rx + n, 0x5B4 - n);
             if (r > 0) {
                 n += r;
-                data_ov123_020dfc60->flags |= 0x10;
+                sSsl->flags |= 0x10;
                 if (WifiSetupSsl_DeliverPacket(rx, n)) {
                     n = 0;
                 }
             } else {
                 WifiSetupSsl_OnRecvError(rx, n, r);
                 n = 0;
-                data_ov123_020dfc60->flags |= 0x100;
+                sSsl->flags |= 0x100;
             }
         }
     }
-    OS_JoinThread(data_ov123_020dfc60->thread);
+    OS_JoinThread(sSsl->thread);
     WifiSetupSsl_CloseSocket();
 }

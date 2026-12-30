@@ -1,26 +1,44 @@
 #include "engine.h"
 #include "m2c.h"
 
-void *RemoveMBlock(void *arg0, void *arg1) {
-    void *temp_r1;
-    void *temp_r2;
+typedef struct MBlockHead {
+    u16 signature;
+    u16 attribute;
+    u32 blockSize;
+    struct MBlockHead *prev;
+    struct MBlockHead *next;
+} MBlockHead;
 
-    temp_r2 = M2C_FIELD(arg1, void **, 8);
-    temp_r1 = M2C_FIELD(arg1, void **, 0xC);
-    if (temp_r2 != NULL) {
-        M2C_FIELD(temp_r2, void **, 0xC) = temp_r1;
+typedef struct MBlockList {
+    MBlockHead *head;
+    MBlockHead *tail;
+} MBlockList;
+
+typedef struct MemRegion {
+    u8 *start;
+    u8 *end;
+} MemRegion;
+
+MBlockHead *RemoveMBlock(MBlockList *list, MBlockHead *block) {
+    MBlockHead *next;
+    MBlockHead *prev;
+
+    prev = block->prev;
+    next = block->next;
+    if (prev != NULL) {
+        prev->next = next;
     } else {
-        M2C_FIELD(arg0, void **, 0) = temp_r1;
+        list->head = next;
     }
-    if (temp_r1 != NULL) {
-        M2C_FIELD(temp_r1, void **, 8) = temp_r2;
+    if (next != NULL) {
+        next->prev = prev;
     } else {
-        M2C_FIELD(arg0, void **, 4) = temp_r2;
+        list->tail = prev;
     }
-    return temp_r2;
+    return prev;
 }
 
-void GetRegionOfMBlock(s32 arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0) = (s32) (arg1 - (u16) (((s32) M2C_FIELD(arg1, u16 *, 2) >> 8) & 0x7F));
-    M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg1, s32 *, 4) + (arg1 + 0x10));
+void GetRegionOfMBlock(MemRegion *region, MBlockHead *block) {
+    region->start = (u8 *) block - (u16) ((block->attribute >> 8) & 0x7F);
+    region->end   = (u8 *) (block->blockSize + (u32) (block + 1));
 }

@@ -1,30 +1,22 @@
+#include "hwregs.h"
 #include "m2c.h"
+#include "ov120_state.h"
 
-M2C_UNK VBlankIntrWaitInGame();                      /* extern */
-M2C_UNK FreeBattle_SleepIfLidClosed();                      /* extern */
-M2C_UNK FreeBattle_StepRandom();                      /* extern */
-M2C_UNK FreeBattle_FrameHookStub();                      /* extern */
-M2C_UNK FreeBattle_DrawMainScreenByMode();                      /* extern */
-M2C_UNK FreeBattle_DrawSubScreenByMode();                      /* extern */
-typedef struct {
-    u32 a : 16;
-    u32 b : 1;
-    u32 r : 15;
-} B_data_ov120_020f46dc;
-typedef struct {
-    u8 pad[2580];
-    B_data_ov120_020f46dc f;
-} D_data_ov120_020f46dc;
-extern D_data_ov120_020f46dc data_ov120_020f46dc;
+s32 VBlankIntrWaitInGame();
+s32 FreeBattle_SleepIfLidClosed();
+s32 FreeBattle_StepRandom();
+s32 FreeBattle_FrameHookStub();
+s32 FreeBattle_DrawMainScreenByMode();
+s32 FreeBattle_DrawSubScreenByMode();
 
 void FreeBattle_UpdateFrame(void) {
     VBlankIntrWaitInGame();
     FreeBattle_FrameHookStub();
-    *(u16 *) 0x04000304           = (u16) ((data_ov120_020f46dc.f.b << 15) | (*(u16 *) 0x04000304 & ~0x8000));
-    *(u32 *) (0x04000304 - 0x2EC) = 0x01FF0000 & (data_ov120_020f46dc.f.b << 24);
-    *(u32 *) (0x04000304 - 0x2E8) = 0x01FF0000 & (data_ov120_020f46dc.f.b << 24);
-    *(u32 *) 0x04001018           = 0x01FF0000 & (data_ov120_020f46dc.f.b << 24);
-    *(u32 *) 0x0400101C           = 0x01FF0000 & (data_ov120_020f46dc.f.b << 24);
+    *(u16 *) REG_POWCNT_ADDR      = (u16) ((sFreeBattleWork.popupOpen << 15) | (*(u16 *) REG_POWCNT_ADDR & ~0x8000));
+    *(u32 *) (0x04000304 - 0x2EC) = 0x01FF0000 & (sFreeBattleWork.popupOpen << 24);
+    *(u32 *) (0x04000304 - 0x2E8) = 0x01FF0000 & (sFreeBattleWork.popupOpen << 24);
+    *(u32 *) REG_DB_BG2OFS_ADDR   = 0x01FF0000 & (sFreeBattleWork.popupOpen << 24);
+    *(u32 *) REG_DB_BG3OFS_ADDR   = 0x01FF0000 & (sFreeBattleWork.popupOpen << 24);
     FreeBattle_StepRandom();
     FreeBattle_SleepIfLidClosed();
     FreeBattle_DrawMainScreenByMode();

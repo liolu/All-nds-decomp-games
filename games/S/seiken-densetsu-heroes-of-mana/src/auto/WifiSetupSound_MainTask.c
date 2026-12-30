@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK NNS_SndMain();                              /* extern */
+s32 NNS_SndMain();
 
 void WifiSetupSound_MainTask(void) {
     NNS_SndMain();

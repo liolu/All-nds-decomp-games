@@ -1,10 +1,10 @@
 #include "m2c.h"
 
-M2C_UNK TexturePalette_Construct(M2C_UNK **, M2C_UNK, M2C_UNK); /* extern */
-extern M2C_UNK data_ov004_020cd8d0;
+s32 TexturePalette_Construct(s32 **, s32, s32);
+extern M2C_UNK gPalette16Vtable;
 
-M2C_UNK **Palette16_Construct(M2C_UNK **arg0, M2C_UNK arg1) {
-    TexturePalette_Construct(arg0, 2, arg1);
-    *arg0 = &data_ov004_020cd8d0;
-    return arg0;
+s32 **Palette16_Construct(s32 **self, s32 colorCount) {
+    TexturePalette_Construct(self, 2, colorCount);
+    *self = &gPalette16Vtable;
+    return self;
 }

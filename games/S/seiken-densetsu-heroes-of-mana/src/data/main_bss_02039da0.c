@@ -2,4 +2,4 @@
 #include "m2c.h"
 
 u32 data_02039da0[3];
-u32 data_02039dac[368];
+u32 sStrmPlayers[368];

@@ -35,7 +35,7 @@ struct Parser {
     s32 state;
 };
 
-extern s32 data_ov123_020e1654;
+extern s32 sSbNullServer;
 extern char data_ov123_020dbdd4[];
 extern char data_ov123_020dbdc4[];
 
@@ -100,7 +100,7 @@ s32 ProcessMainListData(Parser *p) {
             c1   = buf[3];
             d[2] = c0;
             d[3] = c1;
-            p->cb(p, 6, data_ov123_020e1654, p->user);
+            p->cb(p, 6, sSbNullServer, p->user);
             d    = p->id.b;
             s    = buf + 4;
             c0   = s[0];
@@ -112,7 +112,7 @@ s32 ProcessMainListData(Parser *p) {
                     break;
                 }
                 SBSetLastListErrorPtr(p, buf + 6);
-                p->cb(p, 5, data_ov123_020e1654, p->user);
+                p->cb(p, 5, sSbNullServer, p->user);
                 if (p->buf == NULL) {
                     break;
                 }
@@ -195,7 +195,7 @@ s32 ProcessMainListData(Parser *p) {
                     p->state0 = 2;
                     len -= 5;
                     buf += 5;
-                    p->cb(p, 3, data_ov123_020e1654, p->user);
+                    p->cb(p, 3, sSbNullServer, p->user);
                     break;
                 }
                 buf += r;

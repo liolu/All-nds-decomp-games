@@ -3,7 +3,7 @@
 
 extern u8 data_ov123_020dbdcc;
 extern u8 data_ov123_020dbda4;
-extern u8 data_ov123_020dbdec;
+extern u8 kSbEmptyFilter;
 
 void __msl_assertion_failed(void *a, void *b, s32 c, s32 d);
 u32 strlen(void *p);
@@ -26,11 +26,11 @@ typedef struct {
     u8 sE[0x2FE];
 } Frame;
 
-s32 SBServerListConnectAndQuery(void *arg0, void *arg1, void *arg2, u32 arg3, s32 arg4) {
+s32 SBServerListConnectAndQuery(void *slist, void *fieldList, void *serverFilter, u32 options, s32 maxServers) {
     Frame f;
-    u8 *a0 = (u8 *) arg0;
-    u8 *r7 = (u8 *) arg1;
-    u8 *r6 = (u8 *) arg2;
+    u8 *a0 = (u8 *) slist;
+    u8 *r7 = (u8 *) fieldList;
+    u8 *r6 = (u8 *) serverFilter;
     u32 sw;
     u16 t;
     u8 *sb;
@@ -42,10 +42,10 @@ s32 SBServerListConnectAndQuery(void *arg0, void *arg1, void *arg2, u32 arg3, s3
         __msl_assertion_failed(&data_ov123_020dbdcc, &data_ov123_020dbda4, 0, 0x20A);
     }
     if (r7 == NULL) {
-        r7 = &data_ov123_020dbdec;
+        r7 = &kSbEmptyFilter;
     }
     if (r6 == NULL) {
-        r6 = &data_ov123_020dbdec;
+        r6 = &kSbEmptyFilter;
     }
     if (strlen(r7) > 0x100U) {
         return 6;
@@ -57,7 +57,7 @@ s32 SBServerListConnectAndQuery(void *arg0, void *arg1, void *arg2, u32 arg3, s3
     if (tmp != 0) {
         return tmp;
     }
-    *(u32 *) (a0 + 0x5C4) = arg3;
+    *(u32 *) (a0 + 0x5C4) = options;
     SetupListChallenge(a0);
     f.s4 = 2;
     f.s8 = f.sE;
@@ -70,7 +70,8 @@ s32 SBServerListConnectAndQuery(void *arg0, void *arg1, void *arg2, u32 arg3, s3
     BufferAddData(&f.s8, a0 + 0x74, 8, &f.s4);
     BufferAddNTS(&f.s8, r6, &f.s4);
     BufferAddNTS(&f.s8, r7, &f.s4);
-    sw = ((arg3 << 24) & 0xFF000000) | (((arg3 << 8) & 0xFF0000) | (((arg3 >> 24) & 0xFF) | ((arg3 >> 8) & 0xFF00)));
+    sw = ((options << 24) & 0xFF000000) |
+         (((options << 8) & 0xFF0000) | (((options >> 24) & 0xFF) | ((options >> 8) & 0xFF00)));
     BufferAddInt(&f.s8, (s32) sw, &f.s4);
     fl = *(u32 *) (a0 + 0x5C4) & 8;
     if (fl) {
@@ -78,7 +79,7 @@ s32 SBServerListConnectAndQuery(void *arg0, void *arg1, void *arg2, u32 arg3, s3
     }
     fl = *(u32 *) (a0 + 0x5C4) & 0x80;
     if (fl) {
-        BufferAddInt(&f.s8, arg4, &f.s4);
+        BufferAddInt(&f.s8, maxServers, &f.s4);
     }
     t    = (u16) f.s4;
     f.s0 = (u16) (((t >> 8) & 0xFF) | ((t << 8) & 0xFF00));

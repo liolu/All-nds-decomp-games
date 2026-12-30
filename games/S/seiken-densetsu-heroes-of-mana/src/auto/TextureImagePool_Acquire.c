@@ -1,22 +1,22 @@
 #include "m2c.h"
 s32 TextureImagePool_FindIndex(void);
 typedef struct {
-    u16 a;
+    u16 refCount;
     u16 pad;
-    s32 b;
-    s32 c;
-} E;
+    s32 image;
+    s32 key;
+} PoolEntry;
 typedef struct {
-    s32 x;
-    s32 y;
-    s32 n;
-    E *e;
-} S;
-s32 TextureImagePool_Acquire(S *arg0) {
+    s32 unk_00;
+    s32 capacity;
+    s32 count;
+    PoolEntry *entries;
+} Pool;
+s32 TextureImagePool_Acquire(Pool *pool) {
     s32 i = TextureImagePool_FindIndex();
-    if (i >= arg0->n) {
+    if (i >= pool->count) {
         return 0;
     }
-    arg0->e[i].a += 1;
-    return arg0->e[i].b;
+    pool->entries[i].refCount += 1;
+    return pool->entries[i].image;
 }

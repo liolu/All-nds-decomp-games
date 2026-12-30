@@ -1,4 +1,4 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-char data_ov123_020de818[36] = "wf001.wifi.square-enix.com";
+char kSquareEnixHost[36] = "wf001.wifi.square-enix.com";

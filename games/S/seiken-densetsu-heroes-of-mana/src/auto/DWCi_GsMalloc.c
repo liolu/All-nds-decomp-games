@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-M2C_UNK DWC_Alloc(M2C_UNK, M2C_UNK);      /* extern */
+s32 DWC_Alloc(s32, s32);
 
-void DWCi_GsMalloc(M2C_UNK arg0) {
-    DWC_Alloc(5, arg0);
+void DWCi_GsMalloc(s32 size) {
+    DWC_Alloc(5, size);
 }

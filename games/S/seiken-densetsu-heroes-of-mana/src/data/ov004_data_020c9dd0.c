@@ -8,11 +8,11 @@ extern u8 GlowEffectParam_Load[];
 extern u8 GlowEffectParam_Destruct[];
 extern u8 GlowEffectParam_DeleteDtor[];
 
-u32 data_ov004_020c9dd0[8] = {(u32) &GlowEffectParam_Destruct,
-                              (u32) &GlowEffectParam_DeleteDtor,
-                              (u32) &SharedPtrCtrl_GetZero,
-                              (u32) &SharedPtrCtrl_DisposeNoop,
-                              (u32) &SharedPtrCtrl_GetDeleterNull,
-                              (u32) &GlowEffectParam_Load,
-                              0x00000000,
-                              0x00000000};
+u32 gGlowEffectParamVtable[8] = {(u32) &GlowEffectParam_Destruct,
+                                 (u32) &GlowEffectParam_DeleteDtor,
+                                 (u32) &SharedPtrCtrl_GetZero,
+                                 (u32) &SharedPtrCtrl_DisposeNoop,
+                                 (u32) &SharedPtrCtrl_GetDeleterNull,
+                                 (u32) &GlowEffectParam_Load,
+                                 0x00000000,
+                                 0x00000000};

@@ -1,43 +1,42 @@
 #include "m2c.h"
+#include "ov122_state.h"
 
-s32 Wifi_UpdateMenuInput();                          /* extern */
-M2C_UNK Wifi_ChangeScreenWithFade(M2C_UNK, M2C_UNK);      /* extern */
-M2C_UNK Wifi_HandleNetworkError(M2C_UNK);               /* extern */
-s32 Wifi_AskRetryAfterError();                          /* extern */
-s32 WifiSetupSystem_ProcessNetwork();                          /* extern */
-s32 WifiSetupSystem_HasMessageA();                          /* extern */
-s32 WifiSetupSystem_GetMessageA();                          /* extern */
-extern M2C_UNK data_ov122_020647c0;
-extern M2C_UNK data_ov122_02065604;
+s32 Wifi_UpdateMenuInput();
+s32 Wifi_ChangeScreenWithFade(s32, s32);
+s32 Wifi_HandleNetworkError(s32);
+s32 Wifi_AskRetryAfterError();
+s32 WifiSetupSystem_ProcessNetwork();
+s32 WifiSetupSystem_HasMessageA();
+s32 WifiSetupSystem_GetMessageA();
+extern WifiOnlineData sWifiOnlineData;
+extern WifiWork sWifiWork;
 
 s32 Wifi_StepShowNotice86(void) {
-    s32 temp_r0;
-    s32 var_r8;
+    s32 message;
+    s32 keepGoing;
 
     if (WifiSetupSystem_HasMessageA() == 0) {
         return 1;
     }
-    temp_r0                                       = WifiSetupSystem_GetMessageA();
-    M2C_FIELD(&data_ov122_020647c0, s32 *, 0xC8)  = temp_r0;
-    M2C_FIELD(&data_ov122_02065604, s32 *, 0xE30) = 6;
-    M2C_FIELD(&data_ov122_02065604, s32 *, 0xE38) = 0x86;
-    M2C_FIELD(&data_ov122_02065604, s32 *, 0xDF0) = temp_r0;
-loop_3:
-    Wifi_ChangeScreenWithFade(0x40000000, 0x80000000);
-    var_r8 = 1;
-loop_4:
-    if (WifiSetupSystem_ProcessNetwork() == 0) {
-        Wifi_HandleNetworkError(3);
-        return 0;
-    }
-    if (Wifi_UpdateMenuInput() == 1) {
-        var_r8 = 0;
-    }
-    if (var_r8 == 0) {
+    message                       = WifiSetupSystem_GetMessageA();
+    sWifiOnlineData.notice86Value = message;
+    sWifiWork.messageBoxType      = 6;
+    sWifiWork.noticeMessageId     = 0x86;
+    sWifiWork.noticeValue         = message;
+    for (;;) {
+        Wifi_ChangeScreenWithFade(0x40000000, 0x80000000);
+        keepGoing = 1;
+        do {
+            if (WifiSetupSystem_ProcessNetwork() == 0) {
+                Wifi_HandleNetworkError(3);
+                return 0;
+            }
+            if (Wifi_UpdateMenuInput() == 1) {
+                keepGoing = 0;
+            }
+        } while (keepGoing != 0);
         if (Wifi_AskRetryAfterError() != 0) {
             return 0;
         }
-        goto loop_3;
     }
-    goto loop_4;
 }

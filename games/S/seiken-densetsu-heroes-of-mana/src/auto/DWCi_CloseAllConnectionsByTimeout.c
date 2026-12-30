@@ -1,8 +1,8 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK gt2CloseAllConnectionsHard(s32);                   /* extern */
-void *DWCi_GetMatchWork();                        /* extern */
+s32 gt2CloseAllConnectionsHard(s32);
+void *DWCi_GetMatchWork();
 
 void DWCi_CloseAllConnectionsByTimeout(void) {
     M2C_FIELD(DWCi_GetMatchWork(), s8 *, 0x1A8) = 2;

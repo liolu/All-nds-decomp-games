@@ -1,46 +1,46 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-M2C_UNK changePutObjByRect();                      /* extern */
-M2C_UNK ClearPolWork();                      /* extern */
-M2C_UNK SetCheckMtx();                      /* extern */
-M2C_UNK CutAndMakePolygonType(M2C_UNK);               /* extern */
-M2C_UNK SetCameraPoint();                      /* extern */
-extern void *data_ov000_02051548;
+s32 changePutObjByRect();
+s32 ClearPolWork();
+s32 SetCheckMtx();
+s32 CutAndMakePolygonType(s32);
+s32 SetCameraPoint();
 
-void changeAreaCenterPos(void *arg0, void *arg1) {
-    s16 temp_r3;
-    s16 temp_r3_2;
-    s16 temp_r3_3;
-    s16 temp_r3_4;
-    s32 var_r0;
-    s32 var_r1;
+void changeAreaCenterPos(void *tileX, void *tileZ) {
+    s16 minX;
+    s16 maxX;
+    s16 minZ;
+    s16 maxZ;
+    s32 x;
+    s32 z;
 
-    var_r0  = arg0;
-    var_r1  = arg1;
-    temp_r3 = M2C_FIELD(data_ov000_02051548, s16 *, 0x1D4);
-    if (var_r0 < (s32) temp_r3) {
-        var_r0 = (s32) temp_r3;
+    x    = tileX;
+    z    = tileZ;
+    minX = gBattle->mapMinX;
+    if (x < (s32) minX) {
+        x = minX;
     }
-    temp_r3_2 = M2C_FIELD(data_ov000_02051548, s16 *, 0x1D8);
-    if (var_r0 > (s32) temp_r3_2) {
-        var_r0 = (s32) temp_r3_2;
+    maxX = gBattle->mapMaxX;
+    if (x > (s32) maxX) {
+        x = maxX;
     }
-    temp_r3_3 = M2C_FIELD(data_ov000_02051548, s16 *, 0x1D6);
-    if (var_r1 < (s32) temp_r3_3) {
-        var_r1 = (s32) temp_r3_3;
+    minZ = gBattle->mapMinZ;
+    if (z < (s32) minZ) {
+        z = minZ;
     }
-    temp_r3_4 = M2C_FIELD(data_ov000_02051548, s16 *, 0x1DA);
-    if (var_r1 > (s32) temp_r3_4) {
-        var_r1 = (s32) temp_r3_4;
+    maxZ = gBattle->mapMaxZ;
+    if (z > (s32) maxZ) {
+        z = maxZ;
     }
-    M2C_FIELD(data_ov000_02051548, s32 *, 0x1B4) = (s32) ((var_r0 << 0xE) - 0x4E000);
-    M2C_FIELD(data_ov000_02051548, s32 *, 0x1BC) = (s32) ((var_r1 << 0xE) - 0x4E000);
-    M2C_FIELD(data_ov000_02051548, s32 *, 0x1CC) = 0;
+    gBattle->cameraTargetX    = (x << 0xE) - 0x4E000;
+    gBattle->cameraTargetZ    = (z << 0xE) - 0x4E000;
+    gBattle->cameraMoveFrames = 0;
     SetCameraPoint();
     SetCheckMtx();
     ClearPolWork();
     CutAndMakePolygonType(1);
     changePutObjByRect();
-    M2C_FIELD(data_ov000_02051548, s32 *, 0x7A8) = (s32) ((M2C_FIELD(data_ov000_02051548, s32 *, 0x7A8) & ~1) | 1);
+    gBattle->roll = 1;
 }

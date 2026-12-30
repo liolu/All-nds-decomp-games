@@ -8,23 +8,23 @@ extern s32 WifiSetupMethodMenu_MoveCursor(s32);
 extern s32 DWCi_TPlCheckTrigger(void *);
 extern s32 DWCi_IPTlCheckRepeat(s32);
 extern s32 DWCi_IPTlCheckTrigger(s32);
-extern u8 data_ov123_020d3a74[];
+extern u8 sMethodMenuTouchRects[];
 extern u16 data_ov123_020d3ab4[][4][4];
 extern u16 data_ov123_020d3ab6[][4][4];
 extern u16 data_ov123_020d3ab8[][4][4];
-extern s8 data_ov123_020dfb5c;
+extern s8 sMethodMenuCursor;
 
 void WifiSetupMethodMenu_HandleInput(void) {
     s32 i;
     s32 off;
     for (i = 0, off = 0; (u32) i < 4; i++, off += 8) {
-        if (DWCi_TPlCheckTrigger(data_ov123_020d3a74 + (WifiSetupApp_HasOption(1) << 5) + off) != 0) {
+        if (DWCi_TPlCheckTrigger(sMethodMenuTouchRects + (WifiSetupApp_HasOption(1) << 5) + off) != 0) {
             WifiSetupButtonBar_SelectIfNone(1);
-            data_ov123_020dfb5c = i;
-            WifiSetupCursor_ShowCorners(data_ov123_020d3ab4[WifiSetupApp_HasOption(1)][data_ov123_020dfb5c][0],
-                                        data_ov123_020d3ab8[WifiSetupApp_HasOption(1)][data_ov123_020dfb5c][0],
-                                        data_ov123_020d3ab6[WifiSetupApp_HasOption(1)][data_ov123_020dfb5c][0],
-                                        data_ov123_020d3ab8[WifiSetupApp_HasOption(1)][data_ov123_020dfb5c][1]);
+            sMethodMenuCursor = i;
+            WifiSetupCursor_ShowCorners(data_ov123_020d3ab4[WifiSetupApp_HasOption(1)][sMethodMenuCursor][0],
+                                        data_ov123_020d3ab8[WifiSetupApp_HasOption(1)][sMethodMenuCursor][0],
+                                        data_ov123_020d3ab6[WifiSetupApp_HasOption(1)][sMethodMenuCursor][0],
+                                        data_ov123_020d3ab8[WifiSetupApp_HasOption(1)][sMethodMenuCursor][1]);
             return;
         }
     }

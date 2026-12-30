@@ -1,43 +1,44 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-s32 GetCreateUnitSpeed(void *arg0, void *arg1) {
-    s32 var_r2;
-    u32 temp_r1;
-    void *temp_r0;
+s32 GetCreateUnitSpeed(void *nationPtr, void *category) {
+    s32 time;
+    u32 unitCategory;
+    Nation *nation;
 
-    temp_r0 = arg0;
-    temp_r1 = (u32) arg1;
-    var_r2  = 3;
-    switch (temp_r1) {
+    nation       = nationPtr;
+    unitCategory = category;
+    time         = 3;
+    switch (unitCategory) {
         default:
             break;
         case 6:
         case 7:
-            if (M2C_FIELD(temp_r0, u16 *, 0x2B0) & 4) {
-                var_r2 = 1;
+            if (nation->skillFlags & 4) {
+                time = 1;
             }
             break;
         case 1:
-            if (M2C_FIELD(temp_r0, u16 *, 0x2B0) & 0x20) {
-                var_r2 = 1;
+            if (nation->skillFlags & 0x20) {
+                time = 1;
             }
             break;
         case 2:
-            if (M2C_FIELD(temp_r0, u16 *, 0x2B0) & 0x10) {
-                var_r2 = 1;
+            if (nation->skillFlags & 0x10) {
+                time = 1;
             }
             break;
         case 3:
-            if (M2C_FIELD(temp_r0, u16 *, 0x2B0) & 0x100) {
-                var_r2 = 1;
+            if (nation->skillFlags & 0x100) {
+                time = 1;
             }
             break;
         case 4:
-            if (M2C_FIELD(temp_r0, u16 *, 0x2B0) & 0x200) {
-                var_r2 = 1;
+            if (nation->skillFlags & 0x200) {
+                time = 1;
             }
             break;
     }
-    return var_r2;
+    return time;
 }

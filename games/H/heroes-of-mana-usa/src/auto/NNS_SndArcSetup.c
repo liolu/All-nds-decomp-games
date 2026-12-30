@@ -24,48 +24,48 @@ s32 FS_SeekFile(void *, s32, s32);
 s32 FS_ReadFile(void *, void *, s32);
 void *NNS_SndHeapAlloc(void *, s32, void *, void *, s32);
 
-s32 NNS_SndArcSetup(SndData *arg0, void *arg1, s32 arg2) {
-    s32 t;
+s32 NNS_SndArcSetup(SndData *arc, void *heap, s32 symbolLoad) {
+    s32 readSize;
 
-    if (FS_SeekFile(arg0->file, 0, 0) == 0) {
+    if (FS_SeekFile(arc->file, 0, 0) == 0) {
         return 0;
     }
-    if (FS_ReadFile(arg0->file, arg0, 0x30) != 0x30) {
+    if (FS_ReadFile(arc->file, arc, 0x30) != 0x30) {
         return 0;
     }
-    if (arg1 != 0) {
-        arg0->p8c = NNS_SndHeapAlloc(arg1, arg0->f1c, InfoDisposeCallback, arg0, 0);
-        if (arg0->p8c == 0) {
+    if (heap != 0) {
+        arc->p8c = NNS_SndHeapAlloc(heap, arc->f1c, InfoDisposeCallback, arc, 0);
+        if (arc->p8c == 0) {
             return 0;
         }
-        if (FS_SeekFile(arg0->file, arg0->f18, 0) == 0) {
+        if (FS_SeekFile(arc->file, arc->f18, 0) == 0) {
             return 0;
         }
-        t = FS_ReadFile(arg0->file, arg0->p8c, arg0->f1c);
-        if (t != arg0->f1c) {
+        readSize = FS_ReadFile(arc->file, arc->p8c, arc->f1c);
+        if (readSize != arc->f1c) {
             return 0;
         }
-        arg0->p84 = NNS_SndHeapAlloc(arg1, arg0->f24, FatDisposeCallback, arg0, 0);
-        if (arg0->p84 == 0) {
+        arc->p84 = NNS_SndHeapAlloc(heap, arc->f24, FatDisposeCallback, arc, 0);
+        if (arc->p84 == 0) {
             return 0;
         }
-        if (FS_SeekFile(arg0->file, arg0->f20, 0) == 0) {
+        if (FS_SeekFile(arc->file, arc->f20, 0) == 0) {
             return 0;
         }
-        t = FS_ReadFile(arg0->file, arg0->p84, arg0->f24);
-        if (t != arg0->f24) {
+        readSize = FS_ReadFile(arc->file, arc->p84, arc->f24);
+        if (readSize != arc->f24) {
             return 0;
         }
-        if (arg2 != 0 && arg0->f14 != 0) {
-            arg0->p88 = NNS_SndHeapAlloc(arg1, arg0->f14, SymbolDisposeCallback, arg0, 0);
-            if (arg0->p88 == 0) {
+        if (symbolLoad != 0 && arc->f14 != 0) {
+            arc->p88 = NNS_SndHeapAlloc(heap, arc->f14, SymbolDisposeCallback, arc, 0);
+            if (arc->p88 == 0) {
                 return 0;
             }
-            if (FS_SeekFile(arg0->file, arg0->f10, 0) == 0) {
+            if (FS_SeekFile(arc->file, arc->f10, 0) == 0) {
                 return 0;
             }
-            t = FS_ReadFile(arg0->file, arg0->p88, arg0->f14);
-            if (t != arg0->f14) {
+            readSize = FS_ReadFile(arc->file, arc->p88, arc->f14);
+            if (readSize != arc->f14) {
                 return 0;
             }
         }

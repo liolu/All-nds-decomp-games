@@ -1,21 +1,21 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
+#include "ov123_state.h"
 
-M2C_UNK WifiSetupSound_Play(M2C_UNK);               /* extern */
-s32 WifiSetupTask_Create(M2C_UNK, M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
-extern u16 data_ov123_020e4650;
-extern void *data_ov123_020e4654;
-extern M2C_UNK WifiSetupListScreen_ScrollUpTask;
+s32 WifiSetupSound_Play(s32);
+s32 WifiSetupTask_Create(s32, s32 *, s32, s32);
+extern u16 sApListScroll;
+extern s32 WifiSetupListScreen_ScrollUpTask;
 
 void WifiSetupListScreen_StartScrollUp(void) {
-    if (data_ov123_020e4650 == 0) {
-        if (M2C_FIELD(data_ov123_020e4654, u8 *, 0x59) != 0) {
+    if (sApListScroll == 0) {
+        if (sApList->unk_59_u8 != 0) {
             return;
         }
         WifiSetupSound_Play(9);
-        M2C_FIELD(data_ov123_020e4654, u8 *, 0x59) = 1U;
+        sApList->unk_59_u8 = 1U;
         return;
     }
     WifiSetupSound_Play(0x13);
-    M2C_FIELD(data_ov123_020e4654, s32 *, 0x38) = WifiSetupTask_Create(0, &WifiSetupListScreen_ScrollUpTask, 0, 0x78);
+    sApList->isScrolling = WifiSetupTask_Create(0, &WifiSetupListScreen_ScrollUpTask, 0, 0x78);
 }

@@ -53,14 +53,14 @@ typedef struct Ov113G {
     Ov113Frm *frames;
 } Ov113G;
 
-extern Ov113G data_ov113_020e4924;
+extern Ov113G sTitleWork;
 
-extern const Ov113Rng data_ov113_020e3f04[];
+extern const Ov113Rng gTitleAnimTable[];
 
-extern const Ov113Rng data_ov113_020e3fcc[];
+extern const Ov113Rng gTitleCellTable[];
 
-extern const Ov113Frm data_ov113_020e40bc[];
+extern const Ov113Frm gTitleAnimFrameTable[];
 
-extern const Ov113Src data_ov113_020e41b0[];
+extern const Ov113Src gTitleCellOamTable[];
 
 #endif

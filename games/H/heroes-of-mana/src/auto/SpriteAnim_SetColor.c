@@ -1,8 +1,13 @@
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-void SpriteAnim_SetColor(void *arg0, void *arg1) {
-    M2C_FIELD(arg0, u8 *, 0x68) = (u8) M2C_FIELD(arg1, u8 *, 0);
-    M2C_FIELD(arg0, u8 *, 0x69) = (u8) M2C_FIELD(arg1, u8 *, 1);
-    M2C_FIELD(arg0, u8 *, 0x6A) = (u8) M2C_FIELD(arg1, u8 *, 2);
-    M2C_FIELD(arg0, u8 *, 0x6B) = (u8) M2C_FIELD(arg1, u8 *, 3);
+typedef struct {
+    u8 r, g, b, a;
+} Color4;
+
+void SpriteAnim_SetColor(SpriteAnim *anim, Color4 *color) {
+    anim->unk_68 = color->r;
+    anim->unk_69 = color->g;
+    anim->unk_6A = color->b;
+    anim->unk_6B = color->a;
 }

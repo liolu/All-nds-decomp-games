@@ -1,19 +1,26 @@
+#include "hwregs.h"
 #include "m2c.h"
 
-void GEngine_BeginTriangles(void *arg0, s32 arg1) {
-    s32 temp_ip;
-    s32 var_lr;
+typedef struct {
+    void *vtable;
+    s32 unk_4;
+    s32 polygonMode;
+} GEngine;
 
-    var_lr                                               = 0;
-    M2C_FIELD((void *) 0x04000444, volatile s32 *, 0)    = 0;
-    M2C_FIELD((void *) 0x04000444, volatile s32 *, 0x28) = 0x80000;
-    temp_ip                                              = arg1 >> 3;
-    M2C_FIELD((void *) 0x04000444, volatile s32 *, 0x28) = 0x80000;
-    M2C_FIELD((void *) 0x04000444, volatile s32 *, 0x28) = 0x80000;
-    if (temp_ip > 0) {
-        var_lr = M2C_FIELD(arg0, s32 *, 8);
+void GEngine_BeginTriangles(GEngine *self, s32 alpha) {
+    s32 polygonAlpha;
+    s32 polygonMode;
+
+    polygonMode                          = 0;
+    *(volatile s32 *) REG_MTX_PUSH_ADDR  = 0;
+    *(volatile s32 *) REG_MTX_SCALE_ADDR = 0x80000;
+    polygonAlpha                         = alpha >> 3;
+    *(volatile s32 *) REG_MTX_SCALE_ADDR = 0x80000;
+    *(volatile s32 *) REG_MTX_SCALE_ADDR = 0x80000;
+    if (polygonAlpha > 0) {
+        polygonMode = self->polygonMode;
     }
-    M2C_FIELD((void *) 0x040004A4, volatile s32 *, 0) =
-        (s32) ((M2C_FIELD(arg0, s32 *, 4) * 0x10) | (var_lr << 6) | ((temp_ip + 0x20) << 0x18) | (temp_ip << 0x10));
-    M2C_FIELD((void *) 0x040004A4, volatile s32 *, 0x5C) = 0;
+    *(volatile s32 *) REG_POLYGON_ATTR_ADDR =
+        ((self->unk_4 * 0x10) | (polygonMode << 6) | ((polygonAlpha + 0x20) << 0x18) | (polygonAlpha << 0x10));
+    *(volatile s32 *) REG_BEGIN_VTXS_ADDR = 0;
 }

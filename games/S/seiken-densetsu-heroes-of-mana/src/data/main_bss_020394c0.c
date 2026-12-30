@@ -2,4 +2,4 @@
 #include "m2c.h"
 
 u32 sCurrent[1];
-u32 data_020394c4[15];
+u32 sWaveArcHeader[15];

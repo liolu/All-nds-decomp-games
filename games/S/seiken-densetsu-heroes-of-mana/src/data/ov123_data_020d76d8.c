@@ -3,4 +3,4 @@
 
 extern u8 data_ov123_020d76f0[];
 
-u32 data_ov123_020d76d8[1] = {(u32) &data_ov123_020d76f0};
+u32 sUsbApXorKey2[1] = {(u32) &data_ov123_020d76f0};

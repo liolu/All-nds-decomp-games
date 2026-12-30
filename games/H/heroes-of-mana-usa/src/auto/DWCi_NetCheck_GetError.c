@@ -1,7 +1,6 @@
 #include "m2c.h"
-
-extern void *data_ov123_020e1674;
+#include "ov123_state.h"
 
 s32 DWCi_NetCheck_GetError(void) {
-    return M2C_FIELD(data_ov123_020e1674, s32 *, 0x1004);
+    return sNetCheckWork->err;
 }

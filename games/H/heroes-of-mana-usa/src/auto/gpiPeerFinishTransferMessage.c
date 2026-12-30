@@ -1,49 +1,49 @@
 #include "m2c.h"
 
-M2C_UNK __msl_assertion_failed(M2C_UNK *, M2C_UNK *, M2C_UNK, s32); /* extern */
-M2C_UNK sprintf(M2C_UNK *, M2C_UNK *, s32);   /* extern */
-s32 strlen(M2C_UNK *);                       /* extern */
-s32 time(M2C_UNK);                   /* extern */
-s32 gpiSendOrBufferString(M2C_UNK, void *, M2C_UNK *); /* extern */
-s32 gpiSendOrBufferStringLen(M2C_UNK, void *, M2C_UNK *, s32); /* extern */
-s32 gpiSendOrBufferChar(M2C_UNK, void *, M2C_UNK);  /* extern */
+s32 __msl_assertion_failed(s32 *, s32 *, s32, s32);
+s32 sprintf(s32 *, s32 *, s32);
+s32 strlen(s32 *);
+s32 time(s32);
+s32 gpiSendOrBufferString(s32, void *, s32 *);
+s32 gpiSendOrBufferStringLen(s32, void *, s32 *, s32);
+s32 gpiSendOrBufferChar(s32, void *, s32);
 extern M2C_UNK data_ov123_020dab48;
 extern M2C_UNK data_ov123_020dab58;
 extern M2C_UNK data_ov123_020dab64;
 extern M2C_UNK data_ov123_020dab68;
 
-s32 gpiPeerFinishTransferMessage(M2C_UNK arg0, void *arg1, M2C_UNK *arg2, s32 arg3) {
-    u8 sp0[36];
-    M2C_UNK *var_r5;
-    s32 temp_r0;
-    s32 temp_r0_2;
-    s32 temp_r0_3;
-    s32 var_r4;
+s32 gpiPeerFinishTransferMessage(s32 connection, void *peer, s32 *message, s32 length) {
+    u8 text[36];
+    s32 *data;
+    s32 result3;
+    s32 result2;
+    s32 result;
+    s32 len;
 
-    var_r5 = arg2;
-    var_r4 = arg3;
-    if (arg1 == NULL) {
+    data = message;
+    len  = length;
+    if (peer == NULL) {
         __msl_assertion_failed(&data_ov123_020dab48, &data_ov123_020dab58, 0, 0x389);
     }
-    if (var_r5 == NULL) {
-        var_r5 = &data_ov123_020dab64;
+    if (data == NULL) {
+        data = &data_ov123_020dab64;
     }
-    if (var_r4 == -1) {
-        var_r4 = strlen(var_r5);
+    if (len == -1) {
+        len = strlen(data);
     }
-    sprintf(sp0, &data_ov123_020dab68, var_r4);
-    temp_r0_3 = gpiSendOrBufferString(arg0, arg1, sp0);
-    if (temp_r0_3 != 0) {
-        return temp_r0_3;
+    sprintf(text, &data_ov123_020dab68, len);
+    result = gpiSendOrBufferString(connection, peer, text);
+    if (result != 0) {
+        return result;
     }
-    temp_r0_2 = gpiSendOrBufferStringLen(arg0, arg1, var_r5, var_r4);
-    if (temp_r0_2 != 0) {
-        return temp_r0_2;
+    result2 = gpiSendOrBufferStringLen(connection, peer, data, len);
+    if (result2 != 0) {
+        return result2;
     }
-    temp_r0 = gpiSendOrBufferChar(arg0, arg1, 0);
-    if (temp_r0 != 0) {
-        return temp_r0;
+    result3 = gpiSendOrBufferChar(connection, peer, 0);
+    if (result3 != 0) {
+        return result3;
     }
-    M2C_FIELD(arg1, s32 *, 0x10) = (s32) (time(0) + 0x12C);
+    M2C_FIELD(peer, s32 *, 0x10) = time(0) + 0x12C;
     return 0;
 }

@@ -1,42 +1,42 @@
 #include "m2c.h"
+#include "ov123_state.h"
 
-M2C_UNK WifiSetupDwcError_Set(M2C_UNK, M2C_UNK);      /* extern */
-extern M2C_UNK data_ov123_020e4784;
+s32 WifiSetupDwcError_Set(s32, s32);
 
-void WifiSetupSession_DispatchPacket(M2C_UNK arg0, void *arg1, s32 arg2) {
-    M2C_UNK (*temp_r3)(M2C_UNK, void *, s32);
-    s32 temp_r7;
-    s32 var_r1;
+void WifiSetupSession_DispatchPacket(s32 received, void *packet, s32 length) {
+    s32 (*handler)(s32, void *, s32);
+    s32 packetType;
+    s32 handlerIndex;
 
-    if (M2C_FIELD(&data_ov123_020e4784, s32 *, 8) == 0) {
+    if (sSession.work == 0) {
         return;
     }
-    if ((arg2 > 0) && ((u32) arg2 < 0xCU)) {
+    if ((length > 0) && ((u32) length < 0xCU)) {
         WifiSetupDwcError_Set(6, -0x28);
         return;
     }
-    temp_r7 = M2C_FIELD(arg1, s32 *, 8);
-    if (M2C_FIELD(arg1, s32 *, 4) != 0x44535359) {
+    packetType = M2C_FIELD(packet, s32 *, 8);
+    if (M2C_FIELD(packet, s32 *, 4) != 0x44535359) {
         WifiSetupDwcError_Set(6, -0x28);
         return;
     }
-    if ((arg2 > 0) && (arg2 != M2C_FIELD(arg1, s32 *, 0))) {
+    if ((length > 0) && (length != M2C_FIELD(packet, s32 *, 0))) {
         WifiSetupDwcError_Set(6, -0x28);
     }
-    if (temp_r7 == 0xD6) {
-        var_r1 = 1;
+    if (packetType == 0xD6) {
+        handlerIndex = 1;
     } else {
-        var_r1 = 0;
+        handlerIndex = 0;
     }
-    if (var_r1 <= -1) {
+    if (handlerIndex <= -1) {
         return;
     }
-    if (var_r1 >= 2) {
+    if (handlerIndex >= 2) {
         return;
     }
-    temp_r3 = M2C_FIELD((M2C_FIELD(&data_ov123_020e4784, s32 *, 8) + (var_r1 * 4)), M2C_UNK(**)(M2C_UNK, void *, s32), 0xD24);
-    if (temp_r3 == NULL) {
+    handler = M2C_FIELD((((s32) sSession.work) + (handlerIndex * 4)), s32(**)(s32, void *, s32), 0xD24);
+    if (handler == NULL) {
         return;
     }
-    temp_r3(arg0, arg1, arg2);
+    handler(received, packet, length);
 }

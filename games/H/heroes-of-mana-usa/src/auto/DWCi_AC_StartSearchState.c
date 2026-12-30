@@ -4,15 +4,15 @@
 u8 *DWCi_AC_GetWork(s32);
 long long OS_GetTick(void);
 void DWCi_AC_SearchAsync(void *, void *, s32, s32);
-extern u8 data_ov123_020d4e84;
-extern u8 data_ov123_020d4e8c;
+extern u8 kWcmBssidAny;
+extern u8 kWcmEssidAny;
 
 void DWCi_AC_StartSearchState(s32 a0) {
     u8 *p = DWCi_AC_GetWork(0x10);
     switch (a0) {
         case 3:
             *(long long *) (p + 0xCB0) = OS_GetTick();
-            DWCi_AC_SearchAsync(&data_ov123_020d4e84, &data_ov123_020d4e8c, *(s8 *) (p + 0xD11), 0x200000);
+            DWCi_AC_SearchAsync(&kWcmBssidAny, &kWcmEssidAny, *(s8 *) (p + 0xD11), 0x200000);
             break;
         case 4:
             *(long long *) (p + 0xCB0) = OS_GetTick();
@@ -21,7 +21,7 @@ void DWCi_AC_StartSearchState(s32 a0) {
             break;
         case 5:
             *(long long *) (p + 0xCB0) = OS_GetTick();
-            DWCi_AC_SearchAsync(&data_ov123_020d4e84, p + 0x304 + p[0xD0F] * 0x24, *(s8 *) (p + 0xD11), 0x300000);
+            DWCi_AC_SearchAsync(&kWcmBssidAny, p + 0x304 + p[0xD0F] * 0x24, *(s8 *) (p + 0xD11), 0x300000);
             break;
     }
 }

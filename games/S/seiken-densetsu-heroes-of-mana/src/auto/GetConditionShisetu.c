@@ -1,28 +1,12 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
-typedef struct {
-    u8 pad[0x14];
-    u32 lo : 8;
-    u32 area : 4;
-    u32 rest : 16;
-} A;
-typedef struct {
-    u32 v : 4;
-    u32 rest : 28;
-    u32 w1;
-} Cond;
-typedef struct {
-    u8 pad[0x28];
-    u8 *tbl;
-} B;
-extern A *data_ov000_0204d468;
-extern B *data_02038538;
-u32 GetConditionShisetu(s32 n) {
-    A *a     = data_ov000_0204d468;
-    B *b     = data_02038538;
-    u8 *base = b->tbl + a->area * 0x2d0;
-    if (n > 8) {
-        n = 8;
+u32 GetConditionShisetu(s32 facilityNo) {
+    BattleState *battle = gBattle;
+    GameData *gameData  = gGameData;
+    u8 *nation          = ((u8 *) gameData->nations) + battle->myNation * 0x2d0;
+    if (facilityNo > 8) {
+        facilityNo = 8;
     }
-    return ((Cond *) (base + 0x21c))[n].v;
+    return ((FacilitySlot *) (nation + 0x21c))[facilityNo].state;
 }

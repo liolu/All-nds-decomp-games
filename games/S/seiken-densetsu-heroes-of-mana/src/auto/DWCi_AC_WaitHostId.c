@@ -17,7 +17,7 @@ int DWCi_AC_WaitHostId(A *a) {
     u64 d;
     if (SOC_GetHostID() != 0) {
         DWCi_AC_SetDnsServers(a);
-        if (((u32) (a->b0c << 26) >> 30) == 1) {
+        if (GET_BITS(a->b0c, 4, 2) == 1) {
             return 0xf;
         }
         return 0xd;

@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-extern s16 data_ov123_020e47d0;
+extern s16 sRandomSeed;
 
-void WifiSetupRandom_SetSeed(s16 arg0) {
-    data_ov123_020e47d0 = arg0;
+void WifiSetupRandom_SetSeed(s16 seed) {
+    sRandomSeed = seed;
 }

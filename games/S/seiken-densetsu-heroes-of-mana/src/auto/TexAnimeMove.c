@@ -1,19 +1,8 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-typedef struct S20 {
-    u8 pad[0x20];
-    u32 pad2 : 18;
-    u32 div : 8;
-} S20;
-
-typedef struct S14 {
-    u8 pad[0x14c];
-    u32 tick;
-} S14;
-
-extern S20 *data_ov000_0204d468;
-extern S14 *data_ov000_0204d46c;
+extern DisplayWork *gDisplay;
 extern void SetImage(u32, u32);
 extern void SetPalette(u32, u32);
 
@@ -25,7 +14,7 @@ s32 TexAnimeMove(u32 *p, u32 key) {
         do {
             if (*p == key) {
                 u32 *w  = p + 1;
-                u32 idx = data_ov000_0204d46c->tick / data_ov000_0204d468->div % n;
+                u32 idx = gDisplay->frameCount / gBattle->texAnimSpeed % n;
                 SetImage((u16) w[idx], key);
                 SetPalette((u16) w[idx], (u16) (w[idx] >> 16));
                 return 1;

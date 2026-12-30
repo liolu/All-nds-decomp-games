@@ -1,15 +1,17 @@
 /* compiler: 2.0/sp1p5 -flag no-opt_strength_reduction */
+#include "hwregs.h"
 #include "m2c.h"
+#include "ov112_state.h"
 
 typedef struct {
     u16 start;
     u16 count;
-} Range;
+} EntryRange;
 
 typedef struct {
     u16 cell;
     u16 weight;
-} Choice;
+} WeightedCell;
 
 typedef struct {
     u16 pal : 8;
@@ -18,110 +20,94 @@ typedef struct {
     u16 shape : 2;
     u16 size : 2;
     u16 unk_14 : 2;
-} Attr;
+} CellAttr;
 
 typedef struct {
     s16 x;
     s16 y;
     u16 tile;
-    Attr attr;
-} Cell;
+    CellAttr attr;
+} CellPart;
 
-typedef struct {
-    u32 w0;
-    u16 w4;
-    u16 w6;
-} Oam;
-
-typedef struct {
-    u8 unk_000[0x10];
-    Oam oam[128];
-    u8 unk_410[0x488 - 0x410];
-    u32 unk_488 : 11;
-    u32 oamCount : 8;
-    u32 unk_48a : 24;
-    u32 unk_48c[2];
-} G588;
-
-extern G588 data_ov112_020e7668;
+extern SallyWork sSallyWork;
 
 /* sprite animation data of one unit, loaded at run time */
 typedef struct {
-    Range anims[16];
-    Choice choices[32];
-    Range cells[16];
-    Cell parts[32];
+    EntryRange anims[16];
+    WeightedCell choices[32];
+    EntryRange cells[16];
+    CellPart parts[32];
     u16 id;
     u16 unk_202;
 } ObjAnim;
 
-extern ObjAnim data_ov112_020e8864[11];
+extern ObjAnim sSallyUnitSlots[11];
 
 static inline void setOam(u32 n, s32 x, s32 y, s32 prio, u32 hflip, u32 vflip, u32 size, u32 shape, s32 tile, s32 pal) {
-    u32 form;
-    u32 flip;
-    Oam *o;
-    form = shape << 14;
-    form |= size << 30;
-    flip = hflip << 28;
-    flip |= vflip << 29;
-    o     = &data_ov112_020e7668.oam[n];
-    o->w0 = flip | ((form | ((y & 0xff) | 0x2000)) | ((x & 0x1ff) << 16));
-    o->w4 = (tile | (prio << 10)) | (pal << 12);
+    u32 shapeBits;
+    u32 flipBits;
+    SallyOamEntry *entry;
+    shapeBits = shape << 14;
+    shapeBits |= size << 30;
+    flipBits = hflip << 28;
+    flipBits |= vflip << 29;
+    entry         = &sSallyWork.oam[n];
+    entry->attr01 = flipBits | ((shapeBits | ((y & 0xff) | 0x2000)) | ((x & 0x1ff) << 16));
+    entry->attr2  = (tile | (prio << 10)) | (pal << 12);
 }
 
 static inline u16 GetAnimStart(u32 unit, int anim) {
-    return data_ov112_020e8864[unit].anims[anim].start;
+    return sSallyUnitSlots[unit].anims[anim].start;
 }
 
 static inline u16 GetAnimCount(u32 unit, int anim) {
-    return data_ov112_020e8864[unit].anims[anim].count;
+    return sSallyUnitSlots[unit].anims[anim].count;
 }
 
 /* draws one randomly chosen (weighted) cell group of a unit's animation */
 void Sally_DrawUnitSlotSprite(int unit, s32 x, s32 y, int anim, s32 prio) {
-    int k;
-    s32 acc;
-    s32 sum;
+    int partNo;
+    s32 weightSum;
+    s32 weightTotal;
     s32 cellCount;
-    s32 start;
-    s32 n;
-    s32 rnd;
-    u16 cell;
+    s32 firstChoice;
+    s32 choiceCount;
+    s32 pick;
+    u16 cellNo;
     int i;
     int j;
-    Attr *a;
-    u32 c;
-    s32 base;
+    CellAttr *attr;
+    u32 oamNo;
+    s32 firstPart;
 
-    if (data_ov112_020e8864[unit].id == 0xffff) {
+    if (sSallyUnitSlots[unit].id == 0xffff) {
         return;
     }
-    start = GetAnimStart(unit, anim);
-    n     = GetAnimCount(unit, anim);
-    sum   = 0;
-    for (i = 0; i < n; i++) {
-        sum += data_ov112_020e8864[unit].choices[start + i].weight;
+    firstChoice = GetAnimStart(unit, anim);
+    choiceCount = GetAnimCount(unit, anim);
+    weightTotal = 0;
+    for (i = 0; i < choiceCount; i++) {
+        weightTotal += sSallyUnitSlots[unit].choices[firstChoice + i].weight;
     }
-    rnd = *(s32 *) 0x027FFC3C % sum;
-    acc = 0;
-    for (j = 0; j < n; j++) {
-        acc += data_ov112_020e8864[unit].choices[start + j].weight;
-        if (rnd < acc) {
+    pick      = *(s32 *) HW_VBLANK_COUNT_BUF % weightTotal;
+    weightSum = 0;
+    for (j = 0; j < choiceCount; j++) {
+        weightSum += sSallyUnitSlots[unit].choices[firstChoice + j].weight;
+        if (pick < weightSum) {
             break;
         }
     }
-    cell      = data_ov112_020e8864[unit].choices[start + j].cell;
-    k         = data_ov112_020e8864[unit].cells[cell].start;
-    cellCount = data_ov112_020e8864[unit].cells[cell].count;
-    base      = k;
+    cellNo    = sSallyUnitSlots[unit].choices[firstChoice + j].cell;
+    partNo    = sSallyUnitSlots[unit].cells[cellNo].start;
+    cellCount = sSallyUnitSlots[unit].cells[cellNo].count;
+    firstPart = partNo;
     for (j = 0; j < cellCount; j++) {
-        c = data_ov112_020e7668.oamCount;
-        a = &data_ov112_020e8864[unit].parts[k].attr;
-        setOam(c, x + data_ov112_020e8864[unit].parts[base + j].x, y + data_ov112_020e8864[unit].parts[base + j].y, prio,
-               a->hflip, a->vflip, a->size, a->shape,
-               (data_ov112_020e8864[unit].parts[base + j].tile * 2 + 0x440 + unit * 64) / 2, unit + a->pal);
-        data_ov112_020e7668.oamCount++;
-        k++;
+        oamNo = sSallyWork.oamCount;
+        attr  = &sSallyUnitSlots[unit].parts[partNo].attr;
+        setOam(oamNo, x + sSallyUnitSlots[unit].parts[firstPart + j].x, y + sSallyUnitSlots[unit].parts[firstPart + j].y, prio,
+               attr->hflip, attr->vflip, attr->size, attr->shape,
+               (sSallyUnitSlots[unit].parts[firstPart + j].tile * 2 + 0x440 + unit * 64) / 2, unit + attr->pal);
+        sSallyWork.oamCount++;
+        partNo++;
     }
 }

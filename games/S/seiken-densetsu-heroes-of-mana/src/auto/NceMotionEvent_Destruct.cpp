@@ -1,52 +1,52 @@
 #include "m2c.h"
-struct S {
-    virtual void f0();
-    virtual void f1();
+struct VObject {
+    virtual void vfunc_00();
+    virtual void DeleteDtor();
 };
-struct B {
-    u8 p[0x14];
-    s32 v14;
+struct TrailBuffer {
+    u8 unk_00[0x14];
+    s32 points;
 };
-struct A {
-    u32 vt;
-    u8 p[0x38];
-    S *s3c;
-    u8 q0[4];
-    S *s44;
-    S *s48;
-    u8 q[0xc];
-    S *s58;
-    void *f5c;
-    B *f60;
+struct NceMotionEvent {
+    u32 vtable;
+    u8 unk_00[0x38];
+    VObject *sprite;
+    u8 unk_40[4];
+    VObject *colorPlayer;
+    VObject *motion;
+    u8 unk_4C[0xc];
+    VObject *spriteProxy;
+    void *glow;
+    TrailBuffer *trail;
 };
 extern "C" {
-extern u8 data_ov004_020c9f68[];
+extern u8 gNceMotionEventVtable[];
 void MSL_OperatorDelete(void *);
 void MSL_OperatorDeleteArray(s32);
 void SceneEvent_NoopHook(void *);
-A *NceMotionEvent_Destruct(A *a);
+NceMotionEvent *NceMotionEvent_Destruct(NceMotionEvent *self);
 }
-A *NceMotionEvent_Destruct(A *a) {
-    B *b;
-    *(u8 **) a = data_ov004_020c9f68;
-    b          = a->f60;
-    if (b != 0) {
-        MSL_OperatorDeleteArray(b->v14);
-        MSL_OperatorDelete(b);
+NceMotionEvent *NceMotionEvent_Destruct(NceMotionEvent *self) {
+    TrailBuffer *trail;
+    *(u8 **) self = gNceMotionEventVtable;
+    trail         = self->trail;
+    if (trail != 0) {
+        MSL_OperatorDeleteArray(trail->points);
+        MSL_OperatorDelete(trail);
     }
-    MSL_OperatorDelete(a->f5c);
-    if (a->s58 != 0) {
-        a->s58->f1();
+    MSL_OperatorDelete(self->glow);
+    if (self->spriteProxy != 0) {
+        self->spriteProxy->DeleteDtor();
     }
-    if (a->s48 != 0) {
-        a->s48->f1();
+    if (self->motion != 0) {
+        self->motion->DeleteDtor();
     }
-    if (a->s44 != 0) {
-        a->s44->f1();
+    if (self->colorPlayer != 0) {
+        self->colorPlayer->DeleteDtor();
     }
-    if (a->s3c != 0) {
-        a->s3c->f1();
+    if (self->sprite != 0) {
+        self->sprite->DeleteDtor();
     }
-    SceneEvent_NoopHook(a);
-    return a;
+    SceneEvent_NoopHook(self);
+    return self;
 }

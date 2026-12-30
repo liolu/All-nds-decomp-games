@@ -1,24 +1,24 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-M2C_UNK ChangeCamera2MyKuniLeader();                      /* extern */
-M2C_UNK SetCarisumaSkillInShip();                      /* extern */
-M2C_UNK PutIconInit(M2C_UNK, M2C_UNK);      /* extern */
-extern void *data_ov000_0204d468;
+s32 ChangeCamera2MyKuniLeader();
+s32 SetCarisumaSkillInShip();
+s32 PutIconInit(s32, s32);
 
 void Routine_BattleStart(void) {
-    M2C_UNK var_r0;
+    s32 mesState;
 
-    M2C_FIELD(data_ov000_0204d468, s32 *, 0x24) = (s32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0x24) & ~0x100);
-    if (M2C_FIELD(data_ov000_0204d468, u16 *, 0x7AC) != 0) {
-        var_r0 = 1;
+    gBattle->eventRunning = 0;
+    if (gBattle->mapOnBottomScreen != 0) {
+        mesState = 1;
     } else {
-        var_r0 = 0;
+        mesState = 0;
     }
-    PutIconInit(var_r0, 0);
-    M2C_FIELD(data_ov000_0204d468, s32 *, 0x14) = (s32) ((M2C_FIELD(data_ov000_0204d468, s32 *, 0x14) & ~0xF8000) | 0x10000);
+    PutIconInit(mesState, 0);
+    gBattle->uiRebuildRequest = 2;
     ChangeCamera2MyKuniLeader();
-    M2C_FIELD(data_ov000_0204d468, s32 *, 0x1CC) = 0x1E;
+    gBattle->cameraMoveFrames = 0x1E;
     SetCarisumaSkillInShip();
-    M2C_FIELD(data_ov000_0204d468, s16 *, 0x3C) = 0;
+    gBattle->eventTimer = 0;
 }

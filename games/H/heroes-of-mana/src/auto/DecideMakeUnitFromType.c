@@ -1,72 +1,47 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-typedef struct {
-    u32 sel : 2;
-    u32 pad1 : 30;
-} W4;
-typedef struct {
-    u32 pad0 : 14;
-    u32 lv : 14;
-    u32 pad1 : 4;
-} W210;
-typedef struct {
-    u8 pad0[4];
-    W4 w4;
-    u8 pad1[0x210 - 8];
-    W210 w210;
-} O;
-typedef struct {
-    u8 pad[0x100];
-    u8 *p[4];
-} G;
-typedef struct {
-    u8 pad[4];
-    u8 *tbl;
-} T;
-
-extern u8 data_ov003_020a7b7c[];
-extern G *data_ov000_02051548;
-extern T *data_0203673c;
+extern u8 sUnitTypeVariantTable[];
 
 void *OS_AllocFromHeap(u32, s32, s32);
 void MIi_CpuClear16(s32, void *, s32);
 void OS_FreeToHeap(u32, s32, void *);
 s32 GetRnd(void);
 
-u8 DecideMakeUnitFromType(O *o, s32 type) {
-    s32 *w;
+u8 DecideMakeUnitFromType(Nation *nation, s32 type) {
+    s32 *weights;
     s32 base;
-    s32 i, j, sel, k, cnt, r;
-    s32 t7;
-    u8 *q;
+    s32 i, j, lastIndex, pick, count, roll;
+    s32 classNo;
+    u8 *entry;
 
     if (type >= 8) {
         return 0;
     }
-    t7 = data_ov003_020a7b7c[type];
-    if (t7 == 6) {
+    classNo = sUnitTypeVariantTable[type];
+    if (classNo == 6) {
         return 0;
     }
-    w = OS_AllocFromHeap(0, -1, 12);
-    MIi_CpuClear16(0, w, 12);
-    base = t7 * 6;
-    cnt  = 0;
+    weights = OS_AllocFromHeap(0, -1, 12);
+    MIi_CpuClear16(0, weights, 12);
+    base  = classNo * 6;
+    count = 0;
     for (i = 0; i < 3; i++) {
-        q = (u8 *) ((s32) data_ov000_02051548->p[o->w4.sel] + base);
-        if (data_0203673c->tbl[q[i * 2 + 0x14] * 32 + 0x15] <= o->w210.lv) {
-            w[i] = q[i * 2 + 0x15];
-            cnt++;
+        entry = (u8 *) ((s32) gBattle->buildTables[nation->nationNo] + base);
+        if (((u8 *) gGameData->unitParams)[entry[i * 2 + 0x14] * 32 + 0x15] <= nation->trent) {
+            weights[i] = entry[i * 2 + 0x15];
+            count++;
         }
     }
-    if (cnt == 0) {
-        if (w != NULL) {
-            OS_FreeToHeap(0, -1, w);
+    if (count == 0) {
+        if (weights != NULL) {
+            OS_FreeToHeap(0, -1, weights);
         }
         return 0;
     }
     for (i = 0; i < 3; i++) {
-        if (w[i] == 0) {
+        if (weights[i] == 0) {
             j = i;
             do {
                 if (j == 0) {
@@ -74,26 +49,26 @@ u8 DecideMakeUnitFromType(O *o, s32 type) {
                 } else {
                     j--;
                 }
-            } while (w[j] == 0);
-            w[j] += data_ov000_02051548->p[o->w4.sel][base + i * 2 + 0x15];
+            } while (weights[j] == 0);
+            weights[j] += gBattle->buildTables[nation->nationNo][base + i * 2 + 0x15];
         }
     }
-    sel = 0;
-    r   = GetRnd() % 100;
-    for (k = sel; k < 3; k++) {
-        if (w[k] != 0) {
-            if (w[k] > r) {
+    lastIndex = 0;
+    roll      = GetRnd() % 100;
+    for (pick = lastIndex; pick < 3; pick++) {
+        if (weights[pick] != 0) {
+            if (weights[pick] > roll) {
                 break;
             }
-            sel = k;
-            r -= w[k];
+            lastIndex = pick;
+            roll -= weights[pick];
         }
     }
-    if (k >= 3) {
-        k = sel;
+    if (pick >= 3) {
+        pick = lastIndex;
     }
-    if (w != NULL) {
-        OS_FreeToHeap(0, -1, w);
+    if (weights != NULL) {
+        OS_FreeToHeap(0, -1, weights);
     }
-    return data_ov000_02051548->p[o->w4.sel][base + k * 2 + 0x14];
+    return gBattle->buildTables[nation->nationNo][base + pick * 2 + 0x14];
 }

@@ -5,27 +5,27 @@
 
 void ObjAZtoAreaAZ(s32 *, s32 *);
 
-void getPolForKage(s32 x, s32 z, Ov003Vec *out, s32 scale) {
+void getPolForKage(s32 x, s32 z, Ov003Vec *out, s32 size) {
     s32 i;
-    s32 a;
-    s32 b;
-    s32 az;
-    s32 ax;
-    Ov003Vec *t;
-    s32 idx;
+    s32 slopeX;
+    s32 slopeZ;
+    s32 localZ;
+    s32 localX;
+    Ov003Vec *table;
+    s32 cell;
 
-    ax = ((x / 4) & 0xfff) - 0x800;
-    az = ((z / 4) & 0xfff) - 0x800;
+    localX = ((x / 4) & 0xfff) - 0x800;
+    localZ = ((z / 4) & 0xfff) - 0x800;
     ObjAZtoAreaAZ(&x, &z);
-    idx = z * 0x28 + x;
-    a   = data_ov000_0204d468->area->slope[idx].a;
-    b   = data_ov000_0204d468->area->slope[idx].b;
-    t   = data_ov003_020a3b00;
+    cell   = z * 0x28 + x;
+    slopeX = gBattle->area->slope[cell].a;
+    slopeZ = gBattle->area->slope[cell].b;
+    table  = sShadowSlopeTable;
     for (i = 0; i < 4; i++) {
-        out->x = scale * t->x / 16;
-        out->z = scale * t->z / 16;
-        out->y = -(a * (out->x + ax) + b * (az + out->z)) / 1000;
-        t++;
+        out->x = size * table->x / 16;
+        out->z = size * table->z / 16;
+        out->y = -(slopeX * (out->x + localX) + slopeZ * (localZ + out->z)) / 1000;
+        table++;
         out++;
     }
 }

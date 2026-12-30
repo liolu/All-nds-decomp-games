@@ -1,25 +1,25 @@
 #include "m2c.h"
 
-M2C_UNK OS_CancelAlarm();
-M2C_UNK OS_SleepThread(void *);
+s32 OS_CancelAlarm();
+s32 OS_SleepThread(void *);
 
 s32 OS_DisableInterrupts();
 
-M2C_UNK OS_RestoreInterrupts(s32);
+s32 OS_RestoreInterrupts(s32);
 
-void OSi_CancelThreadAlarmForSleep(void *arg0) {
-    if (M2C_FIELD(arg0, s32 *, 0xB0) == 0) {
+void OSi_CancelThreadAlarmForSleep(void *thread) {
+    if (M2C_FIELD(thread, s32 *, 0xB0) == 0) {
         return;
     }
     OS_CancelAlarm();
 }
 
-void OS_JoinThread(void *arg0) {
-    s32 temp_r4;
+void OS_JoinThread(void *thread) {
+    s32 irqState;
 
-    temp_r4 = OS_DisableInterrupts();
-    if (M2C_FIELD(arg0, s32 *, 0x64) != 2) {
-        OS_SleepThread(arg0 + 0x9C);
+    irqState = OS_DisableInterrupts();
+    if (M2C_FIELD(thread, s32 *, 0x64) != 2) {
+        OS_SleepThread(thread + 0x9C);
     }
-    OS_RestoreInterrupts(temp_r4);
+    OS_RestoreInterrupts(irqState);
 }

@@ -1,78 +1,77 @@
 #include "m2c.h"
+#include "ov117_state.h"
 
-extern M2C_UNK data_ov117_020ec010;
+s32 Memo_GetStatLabelSprite(s32 labelId) {
+    s32 sprite;
+    s32 sprite2;
+    s32 sprite3;
+    s32 sprite4;
+    s32 sprite5;
+    s32 sprite6;
+    s32 sprite7;
+    u32 labelIndex;
+    u32 pressedButton2;
+    u32 pressedButton22;
 
-s32 Memo_GetStatLabelSprite(s32 arg0) {
-    s32 var_r0;
-    s32 var_r0_2;
-    s32 var_r0_3;
-    s32 var_r0_4;
-    s32 var_r0_5;
-    s32 var_r0_6;
-    s32 var_r0_7;
-    u32 temp_r0;
-    u32 temp_r0_2;
-    u32 temp_r0_3;
-
-    temp_r0 = arg0 - 0x2D;
-    switch (temp_r0) {
+    labelIndex = labelId - 0x2D;
+    switch (labelIndex) {
         case 2:
-            if (((u32) (M2C_FIELD(&data_ov117_020ec010, s32 *, 0x90) << 0x16) >> 0x18) == 0x56) {
-                var_r0 = 0xD7;
+            if (sMemoMonsterView.pressedButton == 0x56) {
+                sprite = 0xD7;
             } else {
-                var_r0 = 0x4A;
+                sprite = 0x4A;
             }
-            return var_r0;
+            return sprite;
         case 3:
-            if (((u32) (M2C_FIELD(&data_ov117_020ec010, s32 *, 0x90) << 0x16) >> 0x18) == 0x57) {
-                var_r0_2 = 0xD8;
+            if (sMemoMonsterView.pressedButton == 0x57) {
+                sprite2 = 0xD8;
             } else {
-                var_r0_2 = 0x4B;
+                sprite2 = 0x4B;
             }
-            return var_r0_2;
+            return sprite2;
         case 4:
-            if (((u32) (M2C_FIELD(&data_ov117_020ec010, s32 *, 0x90) << 0x16) >> 0x18) == 0x58) {
-                var_r0_3 = 0xD9;
+            if (sMemoMonsterView.pressedButton == 0x58) {
+                sprite3 = 0xD9;
             } else {
-                var_r0_3 = 0x4C;
+                sprite3 = 0x4C;
             }
-            return var_r0_3;
+            return sprite3;
         case 5:
-            if (((u32) (M2C_FIELD(&data_ov117_020ec010, s32 *, 0x90) << 0x16) >> 0x18) == 0x59) {
-                var_r0_4 = 0xDA;
+            if (sMemoMonsterView.pressedButton == 0x59) {
+                sprite4 = 0xDA;
             } else {
-                var_r0_4 = 0x4D;
+                sprite4 = 0x4D;
             }
-            return var_r0_4;
+            return sprite4;
         case 6:
-            if (((u32) (M2C_FIELD(&data_ov117_020ec010, s32 *, 0x90) << 0x16) >> 0x18) == 0x5A) {
-                var_r0_5 = 0xDB;
+            if (sMemoMonsterView.pressedButton == 0x5A) {
+                sprite5 = 0xDB;
             } else {
-                var_r0_5 = 0x4E;
+                sprite5 = 0x4E;
             }
-            return var_r0_5;
+            return sprite5;
         case 0:
-            temp_r0_2 = (u32) (M2C_FIELD(&data_ov117_020ec010, s32 *, 0x90) << 0x16) >> 0x18;
-            if (temp_r0_2 == 0x5D) {
+            pressedButton2 = sMemoMonsterView.pressedButton;
+            if (pressedButton2 == 0x5D) {
                 return 0xCA;
             }
-            if (temp_r0_2 == 0x5B) {
-                var_r0_6 = 0xCA;
+            if (pressedButton2 == 0x5B) {
+                sprite6 = 0xCA;
             } else {
-                var_r0_6 = 0x48;
+                sprite6 = 0x48;
             }
-            return var_r0_6;
+            return sprite6;
         case 1:
-            temp_r0_3 = (u32) (M2C_FIELD(&data_ov117_020ec010, s32 *, 0x90) << 0x16) >> 0x18;
-            if (temp_r0_3 == 0x5E) {
+            pressedButton22 = sMemoMonsterView.pressedButton;
+            if (pressedButton22 == 0x5E) {
                 return 0xCB;
             }
-            if (temp_r0_3 == 0x5C) {
-                var_r0_7 = 0xCB;
+            if (pressedButton22 == 0x5C) {
+                sprite7 = 0xCB;
             } else {
-                var_r0_7 = 0x49;
+                sprite7 = 0x49;
             }
-            return var_r0_7;
+            return sprite7;
         default:
             return 0;
     }

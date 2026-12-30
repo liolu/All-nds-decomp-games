@@ -1,30 +1,20 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
 void VBlankIntrWaitInGame(void);
 void Sound_SetBgmVolume(u8, s32);
-typedef struct B {
-    u8 pad[0x108C];
-    u32 p0 : 6;
-    u32 idx : 3;
-    u32 p1 : 23;
-} B;
-typedef struct G {
-    u8 pad[0x2C];
-    B *b;
-} G;
-extern G *data_0203673c;
-extern u8 data_ov000_02050718[];
+extern u8 gBgmVolumeTable[];
 
-void BGM_Fade(s32 arg0) {
-    s32 n = 0x1E;
-    if (arg0 != 0) {
-        Sound_SetBgmVolume(0, n);
-        n--;
+void BGM_Fade(s32 fadeOut) {
+    s32 frames = 0x1E;
+    if (fadeOut != 0) {
+        Sound_SetBgmVolume(0, frames);
+        frames--;
         do {
             VBlankIntrWaitInGame();
-        } while (n-- != 0);
+        } while (frames-- != 0);
     } else {
-        Sound_SetBgmVolume(data_ov000_02050718[data_0203673c->b->idx], n);
+        Sound_SetBgmVolume(gBgmVolumeTable[gGameData->save->bgmVolume], frames);
     }
 }

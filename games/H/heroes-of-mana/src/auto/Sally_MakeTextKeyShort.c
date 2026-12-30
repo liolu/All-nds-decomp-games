@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-void Sally_MakeTextKeyShort(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0) = 4;
-    M2C_FIELD(arg0, s32 *, 4) = 1;
-    M2C_FIELD(arg0, s32 *, 8) = arg1;
+void Sally_MakeTextKeyShort(s32 *key, s32 group) {
+    key[0] = 4;
+    key[1] = 1;
+    key[2] = group;
 }

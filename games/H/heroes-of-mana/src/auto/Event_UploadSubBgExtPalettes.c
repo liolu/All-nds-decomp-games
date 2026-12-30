@@ -1,30 +1,31 @@
 #include "m2c.h"
+#include "ov119_state.h"
 
-M2C_UNK GXS_BeginLoadBGExtPltt(u32);                /* extern */
-M2C_UNK GXS_EndLoadBGExtPltt(u32);                  /* extern */
-u32 MIi_CpuCopy32(void *, s32, M2C_UNK);            /* extern */
-extern void *data_ov119_020f1e40;
+s32 GXS_BeginLoadBGExtPltt(u32);
+s32 GXS_EndLoadBGExtPltt(u32);
+u32 MIi_CpuCopy32(void *, s32, s32);
+extern EventPaletteBuffers *sEventBuffers;
 
 void Event_UploadSubBgExtPalettes(void) {
-    u32 var_r0;
-    u32 var_r0_2;
+    u32 isDirty;
+    u32 isDirty2;
 
-    var_r0 = (u32) (M2C_FIELD(data_ov119_020f1e40, s32 *, 0x814) << 0x1F) >> 0x1F;
-    if (var_r0 == 0) {
-        var_r0 = (u32) (M2C_FIELD(data_ov119_020f1e40, s32 *, 0x1034) << 0x1F) >> 0x1F;
-        if (var_r0 == 0) {
+    isDirty = sEventBuffers->subExtDirty;
+    if (isDirty == 0) {
+        isDirty = sEventBuffers->subExtDirty2;
+        if (isDirty == 0) {
             return;
         }
     }
-    GXS_BeginLoadBGExtPltt(var_r0);
-    if (((u32) (M2C_FIELD(data_ov119_020f1e40, s32 *, 0x814) << 0x1F) >> 0x1F) != 0) {
-        MIi_CpuCopy32(data_ov119_020f1e40 + 0x610, 0x0689E000, 0x200);
+    GXS_BeginLoadBGExtPltt(isDirty);
+    if (sEventBuffers->subExtDirty != 0) {
+        MIi_CpuCopy32(((u8 *) sEventBuffers) + 0x610, 0x0689E000, 0x200);
     }
-    var_r0_2 = (u32) (M2C_FIELD(data_ov119_020f1e40, s32 *, 0x1034) << 0x1F) >> 0x1F;
-    if (var_r0_2 != 0) {
-        var_r0_2 = MIi_CpuCopy32(data_ov119_020f1e40 + 0xE30, 0x0689E200, 0x200);
+    isDirty2 = sEventBuffers->subExtDirty2;
+    if (isDirty2 != 0) {
+        isDirty2 = MIi_CpuCopy32(((u8 *) sEventBuffers) + 0xE30, 0x0689E200, 0x200);
     }
-    GXS_EndLoadBGExtPltt(var_r0_2);
-    M2C_FIELD(data_ov119_020f1e40, s32 *, 0x814)  = (s32) (M2C_FIELD(data_ov119_020f1e40, s32 *, 0x814) & ~1);
-    M2C_FIELD(data_ov119_020f1e40, s32 *, 0x1034) = (s32) (M2C_FIELD(data_ov119_020f1e40, s32 *, 0x1034) & ~1);
+    GXS_EndLoadBGExtPltt(isDirty2);
+    sEventBuffers->subExtDirty  = 0;
+    sEventBuffers->subExtDirty2 = 0;
 }

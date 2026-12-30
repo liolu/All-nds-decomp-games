@@ -1,11 +1,11 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-M2C_UNK WH_ChildConnect(M2C_UNK, s32);          /* extern */
-extern M2C_UNK data_ov003_020b54e8;
-extern M2C_UNK data_ov003_020b552c;
+s32 WH_ChildConnect(s32, s32);
+extern TrsRequestWork gTrsRequests;
+extern M2C_UNK gParentList;
 
 void ModeConnect(void) {
-    WH_ChildConnect(1, (((u32) (M2C_FIELD(&data_ov003_020b54e8, s32 *, 0xC) << 0x1B) >> 0x1B) * 0xC0) +
-                           (s32) &data_ov003_020b552c);
+    WH_ChildConnect(1, (gTrsRequests.unk_C_0 * 0xC0) + (s32) &gParentList);
 }

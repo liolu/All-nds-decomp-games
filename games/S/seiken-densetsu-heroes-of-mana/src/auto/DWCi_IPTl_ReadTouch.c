@@ -25,8 +25,8 @@ typedef struct {
     u8 releaseTp : 1;
 } InputWork;
 
-extern u8 data_ov123_020dfbf0; /* frames since the stylus went down */
-extern InputWork *data_ov123_020dfbf4;
+extern u8 sTouchHoldFrames; /* frames since the stylus went down */
+extern InputWork *sInput;
 
 s32 TP_GetLatestIndexInAuto(void);                                       /* TP_GetLatestIndexInAuto */
 void TP_GetCalibratedPoint(TPData *disp, const TPData *raw);           /* TP_GetCalibratedPoint */
@@ -41,32 +41,32 @@ void DWCi_IPTl_ReadTouch(void) {
     _Bool last;
     _Bool touch;
 
-    last                      = data_ov123_020dfbf4->touch;
-    touch                     = 0;
-    idx                       = TP_GetLatestIndexInAuto();
-    data_ov123_020dfbf4->last = data_ov123_020dfbf4->coord;
+    last         = sInput->touch;
+    touch        = 0;
+    idx          = TP_GetLatestIndexInAuto();
+    sInput->last = sInput->coord;
     for (i = 0; i < 4; i++, idx = FX_ModS32(idx + 4, 5)) {
-        if (data_ov123_020dfbf4->tp[idx].touch == 1 && data_ov123_020dfbf4->tp[idx].validity == 0) {
+        if (sInput->tp[idx].touch == 1 && sInput->tp[idx].validity == 0) {
             touch = 1;
-            TP_GetCalibratedPoint(&p, &data_ov123_020dfbf4->tp[idx]);
-            DWCi_InputCoord(p.x, p.y, &data_ov123_020dfbf4->coord);
+            TP_GetCalibratedPoint(&p, &sInput->tp[idx]);
+            DWCi_InputCoord(p.x, p.y, &sInput->coord);
             break;
         }
     }
-    data_ov123_020dfbf4->trig      = touch & (touch ^ last);
-    data_ov123_020dfbf4->releaseTp = last & (touch ^ last);
-    data_ov123_020dfbf4->touch     = touch;
-    data_ov123_020dfbf4->repeatTp  = data_ov123_020dfbf4->trig;
+    sInput->trig      = touch & (touch ^ last);
+    sInput->releaseTp = last & (touch ^ last);
+    sInput->touch     = touch;
+    sInput->repeatTp  = sInput->trig;
     if (!touch) {
-        data_ov123_020dfbf0 = 0;
+        sTouchHoldFrames = 0;
         return;
     }
-    if (++data_ov123_020dfbf0 == 40) {
-        data_ov123_020dfbf4->repeatTp = 1;
+    if (++sTouchHoldFrames == 40) {
+        sInput->repeatTp = 1;
         return;
     }
-    if (data_ov123_020dfbf0 == 47) {
-        data_ov123_020dfbf4->repeatTp = 1;
-        data_ov123_020dfbf0           = 40;
+    if (sTouchHoldFrames == 47) {
+        sInput->repeatTp = 1;
+        sTouchHoldFrames = 40;
     }
 }

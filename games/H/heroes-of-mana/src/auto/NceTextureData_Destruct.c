@@ -1,8 +1,8 @@
 #include "m2c.h"
 
-M2C_UNK TexAnimData_DestructBase();                      /* extern */
+s32 TexAnimData_DestructBase();
 
-s32 NceTextureData_Destruct(s32 arg0) {
+s32 NceTextureData_Destruct(s32 self) {
     TexAnimData_DestructBase();
-    return arg0;
+    return self;
 }

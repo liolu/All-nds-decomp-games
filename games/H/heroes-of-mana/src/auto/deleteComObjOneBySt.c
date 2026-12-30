@@ -3,17 +3,17 @@
 
 void DeleteOneObj(void *);
 
-s32 deleteComObjOneBySt(void **arg0, void *arg1) {
-    u8 *p = *arg0;
+s32 deleteComObjOneBySt(void **list, void *target) {
+    u8 *p = *list;
     s32 r;
     if (p == NULL) {
         r = 0;
-    } else if ((*(s32 *) (p + 0x7C) != 0) && (deleteComObjOneBySt((void **) (p + 0x7C), arg1) != 0)) {
+    } else if ((*(s32 *) (p + 0x7C) != 0) && (deleteComObjOneBySt((void **) (p + 0x7C), target) != 0)) {
         r = 1;
-    } else if (*arg0 != arg1) {
+    } else if (*list != target) {
         r = 0;
     } else {
-        DeleteOneObj(arg0);
+        DeleteOneObj(list);
         r = 1;
     }
     return r;

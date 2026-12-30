@@ -1,9 +1,8 @@
 /* compiler: 1.2/sp2p3 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-extern void *data_ov000_02051548;
-
-void SetGameTimeMax(M2C_UNK arg0) {
-    M2C_FIELD(data_ov000_02051548, s32 *, 0xE0)  = arg0;
-    M2C_FIELD(data_ov000_02051548, s32 *, 0x208) = 0;
+void SetGameTimeMax(s32 timeLimit2) {
+    gBattle->timeLimit     = timeLimit2;
+    gBattle->gameTimeCount = 0;
 }

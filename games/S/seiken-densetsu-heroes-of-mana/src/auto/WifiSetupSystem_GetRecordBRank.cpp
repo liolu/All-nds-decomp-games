@@ -67,15 +67,15 @@ struct Sub2 {
     void *obj;
 };
 extern "C" {
-extern u8 *data_ov123_020dfca8;
-void WifiSetupSystem_GetRecordBRank(s32 arg0);
+extern u8 *sWifiSystem;
+void WifiSetupSystem_GetRecordBRank(s32 unlockedIndex);
 }
-extern "C" void WifiSetupSystem_GetRecordBRank(s32 arg0) {
-    void *x;
-    void *y;
-    void *z;
-    x = ((VO *) (data_ov123_020dfca8 + 0x3b4 + 0x1000))->f11(arg0);
-    y = ((VP *) (data_ov123_020dfca8 + 0x328 + 0x2c00))->f25((s32) x);
-    z = ((VQ *) y)->f6();
-    ((VS *) z)->f5();
+extern "C" void WifiSetupSystem_GetRecordBRank(s32 unlockedIndex) {
+    void *offer;
+    void *record;
+    void *score;
+    offer  = ((VO *) (sWifiSystem + 0x3b4 + 0x1000))->f11(unlockedIndex);
+    record = ((VP *) (sWifiSystem + 0x328 + 0x2c00))->f25((s32) offer);
+    score  = ((VQ *) record)->f6();
+    ((VS *) score)->f5();
 }

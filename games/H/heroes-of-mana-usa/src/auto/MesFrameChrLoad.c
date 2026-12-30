@@ -1,58 +1,48 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
 typedef struct {
-    u32 f0;
-    u32 loaded : 1;
-    u32 rest4 : 31;
-    u32 used[14];
-    u32 lo : 16;
-    u32 hi : 16;
-    u8 pad44[0x84];
-    u32 vram;
-    u32 padcc;
-} MesFrame;
-
-typedef struct {
-    s32 a;
-    s32 b;
-    s32 c;
-    s32 d;
-    s32 e;
-} FileReq;
+    s32 group;
+    s32 kind;
+    s32 fileNo;
+    s32 unk_C;
+    s32 unk_10;
+} AnaFileIds;
 
 void MIi_CpuCopy16(void *src, void *dst, u32 size);
 void OS_FreeToHeap(s32 arena, s32 heap, void *p);
-void *ReadFileAndUncomp(s32 kind, FileReq *req, s32 *size);
-u16 SearchCanUseBtlBgVramNo(u16 n, u16 idx);
-extern MesFrame *data_ov000_02051550;
+void *ReadFileAndUncomp(s32 kind, AnaFileIds *ids, s32 *size);
+u16 SearchCanUseBtlBgVramNo(u16 n, u16 screen);
+extern MessageSystem *gMessage;
 
-void MesFrameChrLoad(s32 idx) {
-    FileReq req;
+void MesFrameChrLoad(s32 screen) {
+    AnaFileIds ids;
     s32 size;
-    void *buf;
+    void *chrData;
     u16 i;
 
-    if (data_ov000_02051550[(u32) idx].loaded) {
+    if (gMessage->windows[(u32) screen].unk_4_0) {
         return;
     }
-    req.a                       = 5;
-    req.b                       = 1;
-    req.c                       = 0;
-    buf                         = ReadFileAndUncomp(3, &req, &size);
-    data_ov000_02051550[idx].hi = 0x80;
-    data_ov000_02051550[idx].lo = SearchCanUseBtlBgVramNo(data_ov000_02051550[idx].hi, idx);
-    MIi_CpuCopy16(buf, (void *) (data_ov000_02051550[idx].vram + (data_ov000_02051550[idx].lo << 5)), 0x1000);
+    ids.group                           = 5;
+    ids.kind                            = 1;
+    ids.fileNo                          = 0;
+    chrData                             = ReadFileAndUncomp(3, &ids, &size);
+    gMessage->windows[screen].tileCount = 0x80;
+    gMessage->windows[screen].firstTile = SearchCanUseBtlBgVramNo(gMessage->windows[screen].tileCount, screen);
+    MIi_CpuCopy16(chrData, (void *) ((u32) gMessage->windows[screen].charVram + (gMessage->windows[screen].firstTile << 5)),
+                  0x1000);
     i = 0;
-    if (data_ov000_02051550[idx].hi != 0) {
+    if (gMessage->windows[screen].tileCount != 0) {
         do {
-            u32 b = data_ov000_02051550[(u32) idx].lo + i;
-            data_ov000_02051550[(u32) idx].used[b >> 5] |= 1 << (b & 0x1F);
+            u32 tile = gMessage->windows[(u32) screen].firstTile + i;
+            gMessage->windows[(u32) screen].usedTiles[tile >> 5] |= 1 << (tile & 0x1F);
             i++;
-        } while (i < data_ov000_02051550[(u32) idx].hi);
+        } while (i < gMessage->windows[(u32) screen].tileCount);
     }
-    if (buf != NULL) {
-        OS_FreeToHeap(0, -1, buf);
+    if (chrData != NULL) {
+        OS_FreeToHeap(0, -1, chrData);
     }
-    data_ov000_02051550[(u32) idx].loaded = 1;
+    gMessage->windows[(u32) screen].unk_4_0 = 1;
 }

@@ -1,16 +1,16 @@
 #include "m2c.h"
 
-void WorldMap_ShiftMatrixUp(void *arg0, s32 arg1) {
-    if (arg1 <= 0) {
+void WorldMap_ShiftMatrixUp(s32 *matrix, s32 shift) {
+    if (shift <= 0) {
         return;
     }
-    M2C_FIELD(arg0, s32 *, 0)    = (s32) (M2C_FIELD(arg0, s32 *, 0) << arg1);
-    M2C_FIELD(arg0, s32 *, 4)    = (s32) (M2C_FIELD(arg0, s32 *, 4) << arg1);
-    M2C_FIELD(arg0, s32 *, 8)    = (s32) (M2C_FIELD(arg0, s32 *, 8) << arg1);
-    M2C_FIELD(arg0, s32 *, 0xC)  = (s32) (M2C_FIELD(arg0, s32 *, 0xC) << arg1);
-    M2C_FIELD(arg0, s32 *, 0x10) = (s32) (M2C_FIELD(arg0, s32 *, 0x10) << arg1);
-    M2C_FIELD(arg0, s32 *, 0x14) = (s32) (M2C_FIELD(arg0, s32 *, 0x14) << arg1);
-    M2C_FIELD(arg0, s32 *, 0x18) = (s32) (M2C_FIELD(arg0, s32 *, 0x18) << arg1);
-    M2C_FIELD(arg0, s32 *, 0x1C) = (s32) (M2C_FIELD(arg0, s32 *, 0x1C) << arg1);
-    M2C_FIELD(arg0, s32 *, 0x20) = (s32) (M2C_FIELD(arg0, s32 *, 0x20) << arg1);
+    matrix[0] <<= shift;
+    matrix[1] <<= shift;
+    matrix[2] <<= shift;
+    matrix[3] <<= shift;
+    matrix[4] <<= shift;
+    matrix[5] <<= shift;
+    matrix[6] <<= shift;
+    matrix[7] <<= shift;
+    matrix[8] <<= shift;
 }

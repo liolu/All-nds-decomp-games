@@ -4,13 +4,13 @@ void WifiSetupUsbScan_DetectRegistered(void *);
 void WifiSetupUsbScan_CollectAps(void *);
 s32 WifiSetupUsbScan_StartScan(void);
 void OS_Terminate(void);
-extern s32 data_ov123_020dfba0;
+extern s32 sUsbScan;
 void WifiSetupUsbScan_WmCallback(u16 *msg) {
     u8 *base;
     if (msg[1] != 0) {
         return;
     }
-    base = (u8 *) data_ov123_020dfba0;
+    base = (u8 *) sUsbScan;
     base += 0x1000;
     if (base[0xb84] != 0) {
         if (msg[0] == 2) {

@@ -1,40 +1,36 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
+#include "ov119_state.h"
 
-typedef struct {
-    u8 pad0[0x14];
-    u8 *tbl;
-    u8 pad18[0x4E0];
-    u16 x4f8;
-} G;
-typedef struct {
-    u32 b0 : 1;
-    u32 b1 : 1;
-    u32 rest : 30;
-    s32 a;
-    s32 b;
-    s32 c;
-    s32 d;
-    u8 pad[8];
-} Slot;
+typedef struct EventShake {
+    u32 active : 1;
+    u32 fadingOut : 1;
+    u32 unk_0_2 : 30;
+    s32 amplitudeX;
+    s32 amplitudeY;
+    s32 duration;
+    s32 frame;
+    s32 offsetX;
+    s32 offsetY;
+} EventShake;
 
-extern Slot data_ov119_020f1e40[];
-extern G *data_ov119_020f2f48;
+extern EventShake sEventBgShakes[];
+extern EventRunningObject *sEventRunState;
 s32 Event_ReadOperandValue(s32);
 
 void Event_Cmd2B_ShakeBackground(void) {
-    s32 slot = Event_ReadOperandValue(2);
-    if (data_ov119_020f2f48->tbl[data_ov119_020f2f48->x4f8 + 1] == 0) {
-        data_ov119_020f1e40[slot].a  = Event_ReadOperandValue(4);
-        data_ov119_020f1e40[slot].b  = Event_ReadOperandValue(6);
-        data_ov119_020f1e40[slot].c  = Event_ReadOperandValue(8);
-        data_ov119_020f1e40[slot].d  = 0;
-        data_ov119_020f1e40[slot].b1 = 0;
-        data_ov119_020f1e40[slot].b0 = 1;
-        data_ov119_020f2f48->x4f8 += 10;
+    s32 bgNo = Event_ReadOperandValue(2);
+    if (sEventRunState->code[sEventRunState->pc_u16 + 1] == 0) {
+        sEventBgShakes[bgNo].amplitudeX = Event_ReadOperandValue(4);
+        sEventBgShakes[bgNo].amplitudeY = Event_ReadOperandValue(6);
+        sEventBgShakes[bgNo].duration   = Event_ReadOperandValue(8);
+        sEventBgShakes[bgNo].frame      = 0;
+        sEventBgShakes[bgNo].fadingOut  = 0;
+        sEventBgShakes[bgNo].active     = 1;
+        sEventRunState->pc_u16 += 10;
     } else {
-        data_ov119_020f1e40[slot].b1 = 1;
-        data_ov119_020f1e40[slot].d  = 0;
-        data_ov119_020f2f48->x4f8 += 6;
+        sEventBgShakes[bgNo].fadingOut = 1;
+        sEventBgShakes[bgNo].frame     = 0;
+        sEventRunState->pc_u16 += 6;
     }
 }

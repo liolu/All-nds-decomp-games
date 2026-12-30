@@ -1,10 +1,10 @@
 /* compiler: 1.2/sp3 */
 void *gt2GetConnectionData();
-extern unsigned int data_ov123_020e1730[];
-int DWCi_IsValidAID(int arg0) {
+extern unsigned int sGt2Connections[];
+int DWCi_IsValidAID(int aid) {
     int i;
     for (i = 0; i < 0x20; i++) {
-        if (data_ov123_020e1730[i] != 0 && arg0 == ((unsigned char *) gt2GetConnectionData())[1]) {
+        if (sGt2Connections[i] != 0 && aid == ((unsigned char *) gt2GetConnectionData())[1]) {
             return 1;
         }
     }

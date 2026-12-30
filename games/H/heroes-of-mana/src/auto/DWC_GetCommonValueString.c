@@ -1,5 +1,4 @@
 /* compiler: 1.2/sp3 */
-/* near start: 1 diffs with profile "1.2/sp3" */
 extern int strlen(char *);
 extern void strncpy(char *, int, int);
 extern int strncmp(int, char *, int);

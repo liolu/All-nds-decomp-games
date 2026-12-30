@@ -9,12 +9,12 @@ extern double fabs(double x);
 double MSL_StrToDouble(s32 s, s32 *end) {
     s32 n;
     s32 e;
-    s32 sp4[2];
+    s32 readArg[2];
     double r;
     double d;
-    sp4[1] = 0;
-    sp4[0] = s;
-    r      = __strtold(0x7fffffff, (void *) __StringRead, sp4, &n, &e);
+    readArg[1] = 0;
+    readArg[0] = s;
+    r          = __strtold(0x7fffffff, (void *) __StringRead, readArg, &n, &e);
     if (end != 0) {
         *end = s + n;
     }

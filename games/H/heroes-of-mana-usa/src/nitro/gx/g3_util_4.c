@@ -1,14 +1,15 @@
 /* compiler: 1.2/sp2p3  */
+#include "hwregs.h"
 #include "m2c.h"
 
-void G3_RotZ(s32 arg0, s32 arg1) {
-    *(s32 *) 0x04000468 = arg1;
-    *(s32 *) 0x04000468 = arg0;
-    *(s32 *) 0x04000468 = 0;
-    *(s32 *) 0x04000468 = 0 - arg0;
-    *(s32 *) 0x04000468 = arg1;
-    *(s32 *) 0x04000468 = 0;
-    *(s32 *) 0x04000468 = 0;
-    *(s32 *) 0x04000468 = 0;
-    *(s32 *) 0x04000468 = 0x1000;
+void G3_RotZ(s32 sinValue, s32 cosValue) {
+    *(s32 *) REG_MTX_MULT_3x3_ADDR = cosValue;
+    *(s32 *) REG_MTX_MULT_3x3_ADDR = sinValue;
+    *(s32 *) REG_MTX_MULT_3x3_ADDR = 0;
+    *(s32 *) REG_MTX_MULT_3x3_ADDR = 0 - sinValue;
+    *(s32 *) REG_MTX_MULT_3x3_ADDR = cosValue;
+    *(s32 *) REG_MTX_MULT_3x3_ADDR = 0;
+    *(s32 *) REG_MTX_MULT_3x3_ADDR = 0;
+    *(s32 *) REG_MTX_MULT_3x3_ADDR = 0;
+    *(s32 *) REG_MTX_MULT_3x3_ADDR = 0x1000;
 }

@@ -1,11 +1,11 @@
 #include "m2c.h"
 
-M2C_UNK KeyingFCurvePlayer_Construct();                      /* extern */
-extern M2C_UNK data_ov004_020cdcec;
+s32 KeyingFCurvePlayer_Construct();
+extern M2C_UNK gLightWaveFCurvePlayerVtable;
 
-void *LightWaveFCurvePlayer_Construct(void *arg0, s32 arg1) {
+void *LightWaveFCurvePlayer_Construct(void *self, s32 data) {
     KeyingFCurvePlayer_Construct();
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &data_ov004_020cdcec;
-    M2C_FIELD(arg0, s32 *, 0x1C)   = arg1;
-    return arg0;
+    M2C_FIELD(self, s32 **, 0)   = &gLightWaveFCurvePlayerVtable;
+    M2C_FIELD(self, s32 *, 0x1C) = data;
+    return self;
 }

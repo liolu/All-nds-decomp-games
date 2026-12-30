@@ -1,12 +1,11 @@
 #include "m2c.h"
+#include "ov123_state.h"
 
-extern M2C_UNK data_ov123_020e45c0;
-
-void WifiSetupApp_GetScreenArgs(s32 *arg0, s32 *arg1) {
-    if (arg0 != NULL) {
-        *arg0 = M2C_FIELD(&data_ov123_020e45c0, s32 *, 8);
+void WifiSetupApp_GetScreenArgs(s32 *value1, s32 *value2) {
+    if (value1 != NULL) {
+        *value1 = sAppTransition.screenArg0;
     }
-    if (arg1 != NULL) {
-        *arg1 = M2C_FIELD(&data_ov123_020e45c0, s32 *, 0xC);
+    if (value2 != NULL) {
+        *value2 = sAppTransition.screenArg1;
     }
 }

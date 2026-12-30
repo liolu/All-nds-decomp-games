@@ -11,14 +11,14 @@ extern u8 UnitMotionData_DeleteDtor[];
 extern u8 UnitMotionDataClass_CreateInstance[];
 extern u8 UnitMotionDataClass_GetName[];
 
-u32 data_ov004_020ca55c[4] = {(u32) &UnitMotionDataClass_GetName, (u32) &UnitMotionDataClass_CreateInstance, 0x00000000,
-                              0x00000000};
-u32 data_ov004_020ca56c[9] = {(u32) &UnitMotionData_Destruct,
-                              (u32) &UnitMotionData_DeleteDtor,
-                              (u32) &UnitMotionData_TouchStatic,
-                              (u32) &SharedPtrCtrl_DisposeNoop,
-                              (u32) &SharedPtrCtrl_GetDeleterNull,
-                              (u32) &UnitMotionData_Load,
-                              (u32) &UnitMotionData_CreateEvent,
-                              0x00000000,
-                              0x00000000};
+u32 gUnitMotionDataClassVtable[4] = {(u32) &UnitMotionDataClass_GetName, (u32) &UnitMotionDataClass_CreateInstance, 0x00000000,
+                                     0x00000000};
+u32 gUnitMotionEventDataVtable[9] = {(u32) &UnitMotionData_Destruct,
+                                     (u32) &UnitMotionData_DeleteDtor,
+                                     (u32) &UnitMotionData_TouchStatic,
+                                     (u32) &SharedPtrCtrl_DisposeNoop,
+                                     (u32) &SharedPtrCtrl_GetDeleterNull,
+                                     (u32) &UnitMotionData_Load,
+                                     (u32) &UnitMotionData_CreateEvent,
+                                     0x00000000,
+                                     0x00000000};

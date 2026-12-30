@@ -1,20 +1,20 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK memcpy(s32, M2C_UNK *, s32);         /* extern */
-s32 strlen(M2C_UNK *);                       /* extern */
-extern M2C_UNK data_ov123_020dbdec;
+s32 memcpy(s32, s32 *, s32);
+s32 strlen(s32 *);
+extern M2C_UNK kSbEmptyFilter;
 
-void BufferAddNTS(s32 *arg0, M2C_UNK *arg1, s32 *arg2) {
-    M2C_UNK *var_r7;
-    s32 temp_r5;
+void BufferAddNTS(s32 *buffer, s32 *str, s32 *len) {
+    s32 *string;
+    s32 strSize;
 
-    var_r7 = arg1;
-    if (var_r7 == NULL) {
-        var_r7 = &data_ov123_020dbdec;
+    string = str;
+    if (string == NULL) {
+        string = &kSbEmptyFilter;
     }
-    temp_r5 = strlen(var_r7) + 1;
-    memcpy(*arg0, var_r7, temp_r5);
-    *arg2 += temp_r5;
-    *arg0 += temp_r5;
+    strSize = strlen(string) + 1;
+    memcpy(*buffer, string, strSize);
+    *len += strSize;
+    *buffer += strSize;
 }

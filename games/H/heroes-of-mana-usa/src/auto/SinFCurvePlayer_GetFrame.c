@@ -1,5 +1,6 @@
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-s32 SinFCurvePlayer_GetFrame(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 8);
+s32 SinFCurvePlayer_GetFrame(SinFCurvePlayer *self) {
+    return self->frame;
 }

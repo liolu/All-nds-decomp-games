@@ -1,18 +1,18 @@
 #include "m2c.h"
 
-M2C_UNK Sally_RenderItemRowName(s32, M2C_UNK, s32);     /* extern */
+s32 Sally_RenderItemRowName(s32, s32, s32);
 
-void Sally_RedrawItemRowNames(s32 arg0, M2C_UNK arg1) {
-    s32 temp_r5;
-    s32 var_r6;
+void Sally_RedrawItemRowNames(s32 firstRow, s32 redrawMode) {
+    s32 endRow;
+    s32 row;
 
-    temp_r5 = arg0 + 5;
-    var_r6  = 0;
-    if (temp_r5 <= 0) {
+    endRow = firstRow + 5;
+    row    = 0;
+    if (endRow <= 0) {
         return;
     }
     do {
-        Sally_RenderItemRowName(var_r6, arg1, 0);
-        var_r6 += 1;
-    } while (var_r6 < temp_r5);
+        Sally_RenderItemRowName(row, redrawMode, 0);
+        row += 1;
+    } while (row < endRow);
 }

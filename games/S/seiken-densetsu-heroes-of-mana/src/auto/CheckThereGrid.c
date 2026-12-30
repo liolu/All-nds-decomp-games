@@ -1,70 +1,48 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-typedef struct F {
-    u32 pad : 28;
-    u32 f28 : 1;
-    u32 f29 : 1;
-    u32 rest : 2;
-} F;
-typedef struct G {
-    u8 pad[0x10];
-    F f;
-} G;
-typedef struct T {
-    u32 pad0 : 8;
-    u32 ty : 5;
+typedef struct ShotKind {
+    u32 unk_0 : 8;
+    u32 type : 5;
     u32 rest : 19;
-} T;
-typedef struct P8 {
-    s32 p0;
-    u16 pad4;
-    u16 h6;
-    T t;
-} P8;
-typedef struct Obj {
-    s32 pad[2];
-    u32 pad2 : 19;
-    u32 fl : 3;
-    u32 rest : 10;
-    u8 pad3[8];
-} Obj;
-typedef struct Tb {
-    u8 pad[8];
-    Obj *o;
-} Tb;
-typedef struct Q {
-    u8 pad[0xA];
-    u16 ha;
-} Q;
-typedef struct R {
-    Q *q;
-    s32 pad;
-    P8 *p;
-} R;
-extern G *data_ov000_0204d468;
-extern Tb *data_02038538;
+} ShotKind;
+typedef struct ArmShot {
+    s32 unk_0;
+    u16 unk_4;
+    u16 attackId;
+    ShotKind kind;
+} ArmShot;
+typedef struct ArmOwner {
+    u8 unk_0[0xA];
+    u16 unk_0A;
+} ArmOwner;
+typedef struct ArmHit {
+    ArmOwner *owner;
+    s32 unk_0;
+    ArmShot *shot;
+} ArmHit;
 void SetDamageAiteInGrid(s32, u16, s32, s32, s32, u16);
 
-void CheckThereGrid(R *a, s32 b, s32 c, s32 d) {
-    P8 *p;
-    Q *q;
-    if (data_ov000_0204d468->f.f29 != 0 && data_ov000_0204d468->f.f28 != 0) {
+void CheckThereGrid(ArmHit *hit, s32 x, s32 y, s32 z) {
+    ArmShot *shot;
+    ArmOwner *owner;
+    if (gBattle->isMultiplayer != 0 && gBattle->isChild != 0) {
         return;
     }
-    p = a->p;
-    q = a->q;
-    if (p->t.ty == 7) {
+    shot  = hit->shot;
+    owner = hit->owner;
+    if (shot->kind.type == 7) {
         return;
     }
-    if (p->t.ty == 3) {
+    if (shot->kind.type == 3) {
         return;
     }
-    if (p->t.ty == 4) {
+    if (shot->kind.type == 4) {
         return;
     }
-    if (((Obj *) ((u8 *) data_02038538->o + p->h6 * 0x14))->fl == 1) {
+    if (((AttackParam *) ((u8 *) gGameData->attackParams + shot->attackId * 0x14))->attackKind == 1) {
         return;
     }
-    SetDamageAiteInGrid(p->p0, p->h6, b, c, d, q->ha);
+    SetDamageAiteInGrid(shot->unk_0, shot->attackId, x, y, z, owner->unk_0A);
 }

@@ -27,10 +27,10 @@ u32 WMi_SendCommand(u16 id, u16 paramNum, ...) {
     }
     *(u16 *) buf = id;
 
-    ((args) = ((va_list) ((char *) ((unsigned int) (&paramNum) & ~3U) + ((((unsigned int) (sizeof(paramNum))) + 3U) & ~3U))));
+    (args = ((va_list) ((char *) ((unsigned int) (&paramNum) & ~3U) + ((((unsigned int) (sizeof(paramNum))) + 3U) & ~3U))));
     for (i = 0; i < paramNum; i++) {
-        buf[i + 1] = (*(u32 *) ((args += ((((unsigned int) (sizeof(u32))) + 3U) & ~3U)) -
-                                ((((unsigned int) (sizeof(u32))) + 3U) & ~3U)));
+        buf[i + 1] =
+            *(u32 *) ((args += ((((unsigned int) (sizeof(u32))) + 3U) & ~3U)) - ((((unsigned int) (sizeof(u32))) + 3U) & ~3U));
     }
     ((void) 0);
 

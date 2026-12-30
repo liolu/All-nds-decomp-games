@@ -38,24 +38,26 @@ typedef struct Addr {
 
 extern ThrInfo OSi_ThreadInfo;
 
-Conn *check_listener(Addr *arg0, Hdr *arg1) {
-    Conn *c;
-    Thr *t;
+Conn *check_listener(Addr *ipHeader, Hdr *tcpHeader) {
+    Conn *listener;
+    Thr *thread;
     s32 a;
-    u16 p;
-    u16 s;
-    u16 q;
-    u16 h;
-    u16 l;
-    for (t = OSi_ThreadInfo.head; t != NULL; t = t->next) {
-        c = t->conn;
-        if (c != NULL && c->f0 != 0 && c->state == 1) {
-            p = arg1->b;
-            if (c->port == (u16) ((p >> 8) | (p << 8)) &&
-                ((s = c->srcPort, s == 0) || (q = arg1->a, s == (u16) ((q >> 8) | (q << 8)))) &&
-                ((a = c->addr, a == 0) ||
-                 (h = arg0->hi, l = arg0->lo, a == (((u16) ((h >> 8) | (h << 8)) << 16) | (u16) ((l >> 8) | (l << 8)))))) {
-                return c;
+    u16 rawPort;
+    u16 remotePort;
+    u16 rawSrcPort;
+    u16 rawHi;
+    u16 rawLo;
+    for (thread = OSi_ThreadInfo.head; thread != NULL; thread = thread->next) {
+        listener = thread->conn;
+        if (listener != NULL && listener->f0 != 0 && listener->state == 1) {
+            rawPort = tcpHeader->b;
+            if (listener->port == (u16) ((rawPort >> 8) | (rawPort << 8)) &&
+                ((remotePort = listener->srcPort, remotePort == 0) ||
+                 (rawSrcPort = tcpHeader->a, remotePort == (u16) ((rawSrcPort >> 8) | (rawSrcPort << 8)))) &&
+                ((a = listener->addr, a == 0) ||
+                 (rawHi = ipHeader->hi, rawLo = ipHeader->lo,
+                  a == (((u16) ((rawHi >> 8) | (rawHi << 8)) << 16) | (u16) ((rawLo >> 8) | (rawLo << 8)))))) {
+                return listener;
             }
         }
     }

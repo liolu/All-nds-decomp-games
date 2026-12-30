@@ -1,11 +1,11 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
+#include "system_state.h"
 
-M2C_UNK BGM_Change();                      /* extern */
-extern void *data_0203678c;
+s32 BGM_Change();
 
-void Routine_BGMchange(M2C_UNK arg0) {
-    if (M2C_FIELD(data_0203678c, s32 *, 0xA0) != arg0) {
+void Routine_BGMchange(s32 bgmNo) {
+    if (gSoundWork->bgm != bgmNo) {
         BGM_Change();
     }
 }

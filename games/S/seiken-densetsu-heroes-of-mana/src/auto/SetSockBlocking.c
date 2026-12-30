@@ -1,19 +1,19 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-s32 SOC_Fcntl(M2C_UNK, M2C_UNK, s32);     /* extern */
+s32 SOC_Fcntl(s32, s32, s32);
 
-s32 SetSockBlocking(M2C_UNK arg0, s32 arg1) {
-    s32 temp_r0;
-    s32 var_r2;
+s32 SetSockBlocking(s32 sock, s32 isBlocking) {
+    s32 fileFlags;
+    s32 newFlags;
 
-    temp_r0 = SOC_Fcntl(arg0, 3, 0);
-    if (arg1 != 0) {
-        var_r2 = temp_r0 & ~4;
+    fileFlags = SOC_Fcntl(sock, 3, 0);
+    if (isBlocking != 0) {
+        newFlags = fileFlags & ~4;
     } else {
-        var_r2 = temp_r0 | 4;
+        newFlags = fileFlags | 4;
     }
-    if (SOC_Fcntl(arg0, 4, var_r2) == 0) {
+    if (SOC_Fcntl(sock, 4, newFlags) == 0) {
         return 1;
     }
     return 0;

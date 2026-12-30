@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK ShutdownPlayer();
+s32 ShutdownPlayer();
 
 void NNSi_SndPlayerFreeSeqPlayer(void) {
     ShutdownPlayer();

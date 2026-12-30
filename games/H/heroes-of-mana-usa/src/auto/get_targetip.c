@@ -1,15 +1,15 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-s32 CPSi_IsOnLink();                          /* extern */
-extern s32 data_ov123_020df1dc;
+s32 CPSi_IsOnLink();
+extern s32 sGatewayIp;
 
-s32 get_targetip(s32 arg0) {
-    s32 var_r4;
+s32 get_targetip(s32 ipAddress) {
+    s32 target;
 
-    var_r4 = arg0;
+    target = ipAddress;
     if (CPSi_IsOnLink() == 0) {
-        var_r4 = data_ov123_020df1dc;
+        target = sGatewayIp;
     }
-    return var_r4;
+    return target;
 }

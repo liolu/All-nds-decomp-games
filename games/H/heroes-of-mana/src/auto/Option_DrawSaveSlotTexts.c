@@ -1,33 +1,33 @@
 #include "m2c.h"
 
-M2C_UNK Option_DrawMessage(M2C_UNK, s32, M2C_UNK, M2C_UNK, s32, s32); /* extern */
-M2C_UNK Option_DrawScenarioNameBg(M2C_UNK, s32, u32, s32, s32, s32); /* extern */
-extern s32 data_ov115_020e9160;
-extern M2C_UNK data_ov115_020e99e4;
-extern M2C_UNK data_ov115_020e9a04;
+s32 Option_DrawMessage(s32, s32, s32, s32, s32, s32);
+s32 Option_DrawScenarioNameBg(s32, s32, u32, s32, s32, s32);
+extern s32 sOptionWork;
+extern M2C_UNK sOptionSaveSlotBlocks;
+extern M2C_UNK sOptionSaveHeaders;
 
-void Option_DrawSaveSlotTexts(s32 arg0) {
-    s32 var_r5;
-    s32 var_r6;
-    u8 *var_r7;
-    s32 var_r8;
-    s32 var_r9;
+void Option_DrawSaveSlotTexts(s32 rowOffset) {
+    s32 i;
+    s32 tileNo;
+    u8 *slotHeader;
+    s32 slotRow;
+    s32 labelRow;
 
-    var_r5 = 0;
-    var_r7 = (u8 *) (&data_ov115_020e9a04);
-    var_r8 = 0;
-    var_r6 = 1;
-    var_r9 = 8;
+    i          = 0;
+    slotHeader = (u8 *) (&sOptionSaveHeaders);
+    slotRow    = 0;
+    tileNo     = 1;
+    labelRow   = 8;
     do {
-        data_ov115_020e9160 = var_r6;
-        if (*(&data_ov115_020e99e4 + var_r5) != -1) {
-            Option_DrawScenarioNameBg(2, var_r8 + 6 + arg0, (u32) M2C_FIELD(var_r7, u32 *, 4) >> 0x18, 0, 0, 0x1C);
-            Option_DrawMessage(2, arg0 + var_r9, 6, 0, 0, 0x1C);
+        sOptionWork = tileNo;
+        if (*(&sOptionSaveSlotBlocks + i) != -1) {
+            Option_DrawScenarioNameBg(2, slotRow + 6 + rowOffset, (u32) M2C_FIELD(slotHeader, u32 *, 4) >> 0x18, 0, 0, 0x1C);
+            Option_DrawMessage(2, rowOffset + labelRow, 6, 0, 0, 0x1C);
         }
-        var_r6 += 0x40;
-        var_r7 += 0x10;
-        var_r8 += 6;
-        var_r9 += 6;
-        var_r5 += 1;
-    } while (var_r5 < 3);
+        tileNo += 0x40;
+        slotHeader += 0x10;
+        slotRow += 6;
+        labelRow += 6;
+        i += 1;
+    } while (i < 3);
 }

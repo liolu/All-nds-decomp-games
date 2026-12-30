@@ -1,86 +1,76 @@
 #include "m2c.h"
+#include "ov120_state.h"
 
-typedef struct TP {
+typedef struct {
     u16 x;
     u16 y;
     u16 touch;
-    u16 valid;
-} TP;
-
-typedef struct D {
-    u8 pad[0xA10];
-    u32 w10;
-    u32 pad16 : 16;
-    u32 b15 : 1;
-    u32 pad2 : 2;
-    u32 m : 2;
-    u32 rest : 11;
-} D;
+    u16 validity;
+} TouchSample;
 
 void TP_RequestSamplingAsync(void);
-s32 TP_WaitCalibratedResult(TP *);
+s32 TP_WaitCalibratedResult(TouchSample *);
 void Sound_PlaySe(s32);
 s32 FreeBattle_HitTestButtons(u16, u16, s32, s32, s32, s32);
 void FreeBattle_UpdateFrame(void);
 s32 FreeBattle_WaitTouchRelease(s32);
-extern D data_ov120_020ef63c;
 
 s32 FreeBattle_WaitYesNo(void) {
-    TP tp;
-    s32 res;
-    s32 r4;
-    s32 r5;
+    TouchSample sample;
+    s32 buttonId;
+    s32 holdFrames;
+    s32 held;
 
-    r5 = 0;
-    r4 = 0x10;
+    held       = 0;
+    holdFrames = 0x10;
     for (;;) {
         FreeBattle_UpdateFrame();
         do {
             TP_RequestSamplingAsync();
-        } while (TP_WaitCalibratedResult(&tp) != 0);
-        if (tp.touch == 1) {
-            if (tp.valid == 0) {
-                if (r5 == 0) {
-                    if (r4 > 0) {
-                        r5 = 1;
-                        r4 -= 1;
+        } while (TP_WaitCalibratedResult(&sample) != 0);
+        if (sample.touch == 1) {
+            if (sample.validity == 0) {
+                if (held == 0) {
+                    if (holdFrames > 0) {
+                        held = 1;
+                        holdFrames -= 1;
                     } else {
-                        r5 = 0;
+                        held = 0;
                     }
-                    res =
-                        FreeBattle_HitTestButtons(tp.x, tp.y, 0, 0x23, data_ov120_020ef63c.b15, (u16) data_ov120_020ef63c.w10);
-                    switch (res) {
+                    buttonId = FreeBattle_HitTestButtons(sample.x, sample.y, 0, 0x23, sFreeBattleWork.popupOpen,
+                                                         (u16) sFreeBattleWork.modeWord);
+                    switch (buttonId) {
                         case 30:
                         case 22:
                             Sound_PlaySe(0x66);
-                            data_ov120_020ef63c.m = 1;
-                            if (FreeBattle_WaitTouchRelease(res) == 0) {
-                                data_ov120_020ef63c.m = 0;
+                            sFreeBattleWork.confirmChoice = 1;
+                            if (FreeBattle_WaitTouchRelease(buttonId) == 0) {
+                                sFreeBattleWork.confirmChoice = 0;
                                 break;
                             }
                             return 1;
                         case 31:
                         case 23:
                             Sound_PlaySe(0x66);
-                            data_ov120_020ef63c.m = 2;
-                            if (FreeBattle_WaitTouchRelease(res) == 0) {
-                                data_ov120_020ef63c.m = 0;
+                            sFreeBattleWork.confirmChoice = 2;
+                            if (FreeBattle_WaitTouchRelease(buttonId) == 0) {
+                                sFreeBattleWork.confirmChoice = 0;
                                 break;
                             }
                             return 0;
                     }
                 } else {
-                    if (r4 > 0) {
-                        r5 = 1;
-                        r4 -= 1;
+                    if (holdFrames > 0) {
+                        held = 1;
+                        holdFrames -= 1;
                     } else {
-                        r5 = 0;
+                        held = 0;
                     }
                 }
             }
         } else {
-            r4 = 0x10;
-            r5 = 0;
+            holdFrames = 0x10;
+            held       = 0;
         }
     }
 }

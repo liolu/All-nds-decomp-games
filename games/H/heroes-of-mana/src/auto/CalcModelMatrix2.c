@@ -1,10 +1,11 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "hwregs.h"
 #include "m2c.h"
 
-M2C_UNK G3_LoadMtx43(M2C_UNK *);                    /* extern */
+s32 G3_LoadMtx43(s32 *);
 
-void CalcModelMatrix2(M2C_UNK arg4) {
-    *(s32 *) 0x04000440 = 1;
-    G3_LoadMtx43(&arg4);
-    *(s32 *) 0x0400044C = 0;
+void CalcModelMatrix2(s32 matrix) {
+    *(s32 *) REG_MTX_MODE_ADDR = 1;
+    G3_LoadMtx43(&matrix);
+    *(s32 *) REG_MTX_STORE_ADDR = 0;
 }

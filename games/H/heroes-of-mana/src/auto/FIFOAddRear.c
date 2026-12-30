@@ -1,16 +1,16 @@
 #include "m2c.h"
 
-void FIFOAddRear(void *arg0, void *arg1) {
-    void *temp_r2;
+void FIFOAddRear(void *fifo, void *item) {
+    void *last;
 
-    temp_r2 = M2C_FIELD(arg0, void **, 4);
-    if (temp_r2 != NULL) {
-        M2C_FIELD(temp_r2, void **, 0x20) = arg1;
+    last = M2C_FIELD(fifo, void **, 4);
+    if (last != NULL) {
+        M2C_FIELD(last, void **, 0x20) = item;
     }
-    M2C_FIELD(arg0, void **, 4)  = arg1;
-    M2C_FIELD(arg1, s32 *, 0x20) = 0;
-    if (M2C_FIELD(arg0, void **, 0) == NULL) {
-        M2C_FIELD(arg0, void **, 0) = arg1;
+    M2C_FIELD(fifo, void **, 4)  = item;
+    M2C_FIELD(item, s32 *, 0x20) = 0;
+    if (M2C_FIELD(fifo, void **, 0) == NULL) {
+        M2C_FIELD(fifo, void **, 0) = item;
     }
-    M2C_FIELD(arg0, s32 *, 8) = (s32) (M2C_FIELD(arg0, s32 *, 8) + 1);
+    M2C_FIELD(fifo, s32 *, 8) += 1;
 }

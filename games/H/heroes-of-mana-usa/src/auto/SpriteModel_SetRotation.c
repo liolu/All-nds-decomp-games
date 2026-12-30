@@ -1,7 +1,12 @@
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-void SpriteModel_SetRotation(void *arg0, void *arg1) {
-    M2C_FIELD(arg0, s32 *, 0x1C) = (s32) M2C_FIELD(arg1, s32 *, 0);
-    M2C_FIELD(arg0, s32 *, 0x20) = (s32) M2C_FIELD(arg1, s32 *, 4);
-    M2C_FIELD(arg0, s32 *, 0x24) = (s32) M2C_FIELD(arg1, s32 *, 8);
+typedef struct {
+    s32 x, y, z;
+} Vec3;
+
+void SpriteModel_SetRotation(SpriteModel *self, Vec3 *rotation) {
+    self->unk_1C = rotation->x;
+    self->unk_20 = rotation->y;
+    self->unk_24 = rotation->z;
 }

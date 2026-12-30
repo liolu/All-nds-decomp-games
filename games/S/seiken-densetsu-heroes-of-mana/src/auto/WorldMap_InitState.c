@@ -1,103 +1,25 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
+#include "ov111_state.h"
+#include "system_state.h"
 
-typedef struct Flags2 {
-    u32 b0 : 1;
-    u32 b1 : 1;
-    u32 rest : 30;
-} Flags2;
-
-typedef struct BF {
-    u32 b0 : 8;
-    u32 b8 : 1;
-    u32 b9 : 1;
-    u32 b10 : 1;
-    u32 f11 : 8;
-    u32 b19 : 1;
-    u32 b20 : 1;
-    u32 b21 : 1;
-    u32 rest : 10;
-} BF;
-
-typedef struct G {
-    s32 w0;
-    u8 pad4[4];
-    Flags2 x8;
-    s32 xc;
-    Flags2 x10;
-    u8 pad14[0x10];
-    u32 x24;
-    u8 pad28[0x3C];
-    u32 x64;
-    u8 pad68[0x34];
-    s32 x9c;
-    s32 xa0;
-    s32 xa4;
-    s32 xa8;
-    s32 xac;
-    s32 xb0;
-    s32 xb4;
-    s32 xb8;
-    s32 xbc;
-    s32 xc0;
-    s32 xc4;
-    s32 xc8;
-    u8 padcc[0x68];
-    u32 x134;
-    u8 pad138[0x8C];
-    u32 x1c4;
-    u8 pad1c8[0x71C];
-    BF x8e4;
-} G;
-
-typedef struct Sub {
-    f64 d[16];
+typedef struct SplineAxis {
+    f64 values[16];
     u8 pad[0x2AC - 0x80];
-} Sub;
+} SplineAxis;
 
-typedef struct Rec {
-    Sub s[3];
-    u8 pad804[8];
-    Flags2 f80c;
-    u8 pad810[0x10];
-} Rec;
+typedef struct SplinePath {
+    SplineAxis axes[3];
+    u8 pad_804[8];
+    u32 active : 1;
+    u32 started : 1;
+    u32 : 30;
+    u8 pad_810[0x10];
+} SplinePath;
 
-typedef struct P {
-    s32 x0;
-    s32 x4;
-    s32 x8;
-    u8 padc[0x10];
-    s32 x1c;
-    s16 h20;
-    s16 h22;
-    s16 h24;
-    s16 h26;
-    u8 pad28[2];
-    s16 h2a;
-    Flags2 x2c;
-    u8 pad30[8];
-    s32 x38;
-    u32 lo : 8;
-    u32 b8 : 1;
-    u32 mid : 8;
-    u32 hi : 15;
-} P;
-
-typedef struct S {
-    u32 w0;
-    u8 pad[0x4C];
-} S;
-
-typedef struct D {
-    u8 pad[0xA0];
-    s32 xa0;
-} D;
-
-extern D *data_02038588;
-extern G data_ov111_020e72a0;
-extern Rec data_ov111_020e8398[];
-extern P data_ov111_020e7b98[];
-extern S data_ov111_020e74f4[];
+extern WorldMapState sWorldMapState;
+extern SplinePath sWorldMapPaths[];
+extern WorldMapModel sWorldMapModels[];
 
 void WorldMap_ResetAllFades(void);
 void WorldMap_UpdateCamera(void);
@@ -106,93 +28,93 @@ s16 WorldMap_GetRandom(s32);
 
 void WorldMap_InitState(void) {
     s32 i;
-    P *p;
-    s32 k;
-    s32 n;
-    s32 j;
-    s32 x;
-    P *q;
-    s32 y;
+    WorldMapActorModel *actorModel;
+    s32 col;
+    s32 tileNo;
+    s32 row;
+    s32 tileX;
+    WorldMapActorModel *tile;
+    s32 tileZ;
 
     WorldMap_ResetAllFades();
-    data_ov111_020e72a0.w0 = data_02038588->xa0;
+    sWorldMapState.unk_0 = gSoundWork->bgm;
     for (i = 0; i < 8; i++) {
-        data_ov111_020e8398[i].f80c.b0 = 0;
-        data_ov111_020e8398[i].f80c.b1 = 0;
+        sWorldMapPaths[i].active  = 0;
+        sWorldMapPaths[i].started = 0;
     }
-    data_ov111_020e72a0.x24 &= ~1;
-    data_ov111_020e72a0.x64 &= ~1;
-    data_ov111_020e72a0.x24 &= ~8;
-    data_ov111_020e72a0.x64 &= ~8;
-    data_ov111_020e72a0.x8e4.b20 = 0;
-    data_ov111_020e72a0.x8e4.b21 = 0;
-    data_ov111_020e72a0.x10.b0   = 0;
-    data_ov111_020e72a0.x8e4.b8  = 0;
-    data_ov111_020e72a0.x8e4.b9  = 1;
-    data_ov111_020e72a0.x8e4.b10 = 1;
-    data_ov111_020e72a0.x8e4.f11 = 0x10;
-    data_ov111_020e72a0.x8e4.b19 = 0;
+    sWorldMapState.unk_24 &= ~1;
+    sWorldMapState.unk_64 &= ~1;
+    sWorldMapState.unk_24 &= ~8;
+    sWorldMapState.unk_64 &= ~8;
+    sWorldMapState.unk_8E4_20 = 0;
+    sWorldMapState.unk_8E4_21 = 0;
+    sWorldMapState.unk_10_0   = 0;
+    sWorldMapState.unk_8E4_8  = 0;
+    sWorldMapState.unk_8E4_9  = 1;
+    sWorldMapState.unk_8E4_10 = 1;
+    sWorldMapState.unk_8E4_11 = 0x10;
+    sWorldMapState.unk_8E4_19 = 0;
 
-    data_ov111_020e72a0.x8.b0 = 0;
-    data_ov111_020e72a0.xc    = 0;
-    data_ov111_020e72a0.x134 &= ~0x800;
-    data_ov111_020e72a0.x1c4 &= ~0x800;
-    data_ov111_020e72a0.x9c = 10000;
-    data_ov111_020e72a0.xa0 = 0;
-    data_ov111_020e72a0.xa4 = 0x12A00;
-    data_ov111_020e72a0.xa8 = 0;
-    data_ov111_020e72a0.xac = 0;
-    data_ov111_020e72a0.xb0 = 0x1000;
-    data_ov111_020e72a0.xb4 = 0;
-    data_ov111_020e72a0.xb8 = 0;
-    data_ov111_020e72a0.xbc = 0;
-    data_ov111_020e72a0.xc0 = 0;
-    data_ov111_020e72a0.xc4 = 0x1000;
-    data_ov111_020e72a0.xc8 = 0;
+    sWorldMapState.unk_8_0 = 0;
+    sWorldMapState.unk_C   = 0;
+    sWorldMapState.unk_134 &= ~0x800;
+    sWorldMapState.unk_1C4 &= ~0x800;
+    sWorldMapState.unk_9C = 10000;
+    sWorldMapState.unk_A0 = 0;
+    sWorldMapState.unk_A4 = 0x12A00;
+    sWorldMapState.unk_A8 = 0;
+    sWorldMapState.unk_AC = 0;
+    sWorldMapState.unk_B0 = 0x1000;
+    sWorldMapState.unk_B4 = 0;
+    sWorldMapState.unk_B8 = 0;
+    sWorldMapState.unk_BC = 0;
+    sWorldMapState.unk_C0 = 0;
+    sWorldMapState.unk_C4 = 0x1000;
+    sWorldMapState.unk_C8 = 0;
     WorldMap_UpdateCamera();
     for (i = 0; i < 16; i++) {
-        data_ov111_020e8398[6].s[0].d[i] = data_ov111_020e72a0.xb4;
-        data_ov111_020e8398[6].s[1].d[i] = data_ov111_020e72a0.xb8;
-        data_ov111_020e8398[6].s[2].d[i] = data_ov111_020e72a0.xbc;
-        data_ov111_020e8398[7].s[0].d[i] = data_ov111_020e72a0.x9c;
-        data_ov111_020e8398[7].s[1].d[i] = data_ov111_020e72a0.xa0;
-        data_ov111_020e8398[7].s[2].d[i] = data_ov111_020e72a0.xa4;
+        sWorldMapPaths[6].axes[0].values[i] = sWorldMapState.unk_B4;
+        sWorldMapPaths[6].axes[1].values[i] = sWorldMapState.unk_B8;
+        sWorldMapPaths[6].axes[2].values[i] = sWorldMapState.unk_BC;
+        sWorldMapPaths[7].axes[0].values[i] = sWorldMapState.unk_9C;
+        sWorldMapPaths[7].axes[1].values[i] = sWorldMapState.unk_A0;
+        sWorldMapPaths[7].axes[2].values[i] = sWorldMapState.unk_A4;
     }
-    p = data_ov111_020e7b98;
+    actorModel = sWorldMapActorModels;
     for (i = 0; i < 32; i++) {
-        MIi_CpuClear16(0, p, 0x40);
-        data_ov111_020e7b98[i].x38 = 0x1000;
-        data_ov111_020e7b98[i].h20 = WorldMap_GetRandom(0x8000);
-        data_ov111_020e7b98[i].x1c = 0;
-        p->x2c.b0                  = 0;
-        p++;
+        MIi_CpuClear16(0, actorModel, 0x40);
+        sWorldMapActorModels[i].scale        = 0x1000;
+        sWorldMapActorModels[i].bobPhase_s16 = WorldMap_GetRandom(0x8000);
+        sWorldMapActorModels[i].bobOffset    = 0;
+        actorModel->fading                   = 0;
+        actorModel++;
     }
-    n = 15;
-    q = &data_ov111_020e7b98[15];
-    y = -0x80000;
-    for (j = 0; j < 3; j++) {
-        x = -0x80000;
-        for (k = 0; k < 3; k++) {
-            q->b8                      = 1;
-            data_ov111_020e7b98[n].x0  = x;
-            data_ov111_020e7b98[n].x4  = 0;
-            data_ov111_020e7b98[n].x8  = y;
-            data_ov111_020e7b98[n].h22 = 0;
-            data_ov111_020e7b98[n].h24 = 0;
-            data_ov111_020e7b98[n].h26 = 0;
-            data_ov111_020e7b98[n].x38 = 0x4000;
-            q->lo                      = 0;
-            data_ov111_020e7b98[n].h2a = 0x1F;
-            q->x2c.b0                  = 0;
-            q->hi                      = 0;
-            x += 0x80000;
-            n++;
-            q++;
+    tileNo = 15;
+    tile   = &sWorldMapActorModels[15];
+    tileZ  = -0x80000;
+    for (row = 0; row < 3; row++) {
+        tileX = -0x80000;
+        for (col = 0; col < 3; col++) {
+            tile->visible                           = 1;
+            sWorldMapActorModels[tileNo].x          = tileX;
+            sWorldMapActorModels[tileNo].y          = 0;
+            sWorldMapActorModels[tileNo].z          = tileZ;
+            sWorldMapActorModels[tileNo].unk_22_s16 = 0;
+            sWorldMapActorModels[tileNo].ang_24     = 0;
+            sWorldMapActorModels[tileNo].unk_26_s16 = 0;
+            sWorldMapActorModels[tileNo].scale      = 0x4000;
+            tile->unk_3C_0                          = 0;
+            sWorldMapActorModels[tileNo].alpha_s16  = 0x1F;
+            tile->fading                            = 0;
+            tile->modelIndex                        = 0;
+            tileX += 0x80000;
+            tileNo++;
+            tile++;
         }
-        y += 0x80000;
+        tileZ += 0x80000;
     }
     for (i = 0; i < 8; i++) {
-        data_ov111_020e74f4[i].w0 &= ~1;
-        data_ov111_020e74f4[i].w0 &= ~2;
+        sWorldMapModels[i].loaded = 0;
+        sWorldMapModels[i].flags &= ~2;
     }
 }

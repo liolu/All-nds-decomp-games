@@ -6,24 +6,24 @@ void RecoverHpOrResourceByPer(s32, s32);
 s32 GetUnitStatus(s32);
 
 typedef struct {
-    u8 b[4];
-} T4;
-extern T4 data_ov018_020cd968;
+    u8 bits[4];
+} SpawnMask;
+extern SpawnMask gScenario13SpawnMaskTable;
 
 s32 Scenario13_RespawnFromSpawners(void) {
-    T4 sp = data_ov018_020cd968;
-    s32 n = 0;
-    s32 k;
+    SpawnMask masks = gScenario13SpawnMaskTable;
+    s32 result      = 0;
+    s32 respawnBit;
     s32 i;
 
     if (GetUnitStatus(0xF0C) == 2 || GetUnitStatus(0xF0C) == 3) {
-        k = 0;
+        respawnBit = 0;
         for (i = 0; i < 4; i++) {
             if (GetUnitStatus(i + 0xF11) == 0) {
-                k = sp.b[i];
+                respawnBit = masks.bits[i];
             }
         }
-        switch (k) {
+        switch (respawnBit) {
             case 1:
                 Routine_SetEvPosFadeIn();
                 Routine_SetEvPos(1);
@@ -46,16 +46,16 @@ s32 Scenario13_RespawnFromSpawners(void) {
                 break;
         }
     } else {
-        n += 1;
+        result += 1;
     }
     if (GetUnitStatus(0xF0D) == 2 || GetUnitStatus(0xF0D) == 3) {
-        k = 0;
+        respawnBit = 0;
         for (i = 0; i < 4; i++) {
             if (GetUnitStatus(i + 0xF15) == 0) {
-                k = sp.b[i];
+                respawnBit = masks.bits[i];
             }
         }
-        switch (k) {
+        switch (respawnBit) {
             case 1:
                 Routine_SetEvPosFadeIn();
                 Routine_SetEvPos(5);
@@ -78,16 +78,16 @@ s32 Scenario13_RespawnFromSpawners(void) {
                 break;
         }
     } else {
-        n += 1;
+        result += 1;
     }
     if (GetUnitStatus(0xF0E) == 2 || GetUnitStatus(0xF0E) == 3) {
-        k = 0;
+        respawnBit = 0;
         for (i = 0; i < 4; i++) {
             if (GetUnitStatus(i + 0xF19) == 0) {
-                k = sp.b[i];
+                respawnBit = masks.bits[i];
             }
         }
-        switch (k) {
+        switch (respawnBit) {
             case 1:
                 Routine_SetEvPosFadeIn();
                 Routine_SetEvPos(9);
@@ -110,16 +110,16 @@ s32 Scenario13_RespawnFromSpawners(void) {
                 break;
         }
     } else {
-        n |= 4;
+        result |= 4;
     }
     if (GetUnitStatus(0xF0F) == 2 || GetUnitStatus(0xF0F) == 3) {
-        k = 0;
+        respawnBit = 0;
         for (i = 0; i < 4; i++) {
             if (GetUnitStatus(i + 0xF1D) == 0) {
-                k = sp.b[i];
+                respawnBit = masks.bits[i];
             }
         }
-        switch (k) {
+        switch (respawnBit) {
             case 1:
                 Routine_SetEvPosFadeIn();
                 Routine_SetEvPos(13);
@@ -142,16 +142,16 @@ s32 Scenario13_RespawnFromSpawners(void) {
                 break;
         }
     } else {
-        n += 1;
+        result += 1;
     }
     if (GetUnitStatus(0xF10) == 2 || GetUnitStatus(0xF10) == 3) {
-        k = 0;
+        respawnBit = 0;
         for (i = 0; i < 4; i++) {
             if (GetUnitStatus(i + 0xF21) == 0) {
-                k = sp.b[i];
+                respawnBit = masks.bits[i];
             }
         }
-        switch (k) {
+        switch (respawnBit) {
             case 1:
                 Routine_SetEvPosFadeIn();
                 Routine_SetEvPos(17);
@@ -174,7 +174,7 @@ s32 Scenario13_RespawnFromSpawners(void) {
                 break;
         }
     } else {
-        n += 1;
+        result += 1;
     }
-    return n;
+    return result;
 }

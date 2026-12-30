@@ -1,10 +1,11 @@
+#include "hwregs.h"
 #include "m2c.h"
-void GEngine_SetAlphaBlend(s32 a, s32 b) {
-    u16 *r = (u16 *) 0x4000060;
-    s32 t  = (b == 1) ? 1 : 0;
-    if (t) {
-        *r = (*r & ~0x3000) | 8;
+void GEngine_SetAlphaBlend(s32 engine, s32 enable) {
+    u16 *reg    = (u16 *) REG_DISP3DCNT_ADDR;
+    s32 enabled = (enable == 1) ? 1 : 0;
+    if (enabled) {
+        *reg = (*reg & ~0x3000) | 8;
     } else {
-        *r = *r & 0xcff7;
+        *reg &= 0xcff7;
     }
 }

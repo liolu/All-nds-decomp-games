@@ -1,22 +1,40 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
+
+typedef struct HeapHead {
+    u8 pad_0[0x18];
+    u32 heapStart;
+    u32 heapEnd;
+    u32 attribute;
+} HeapHead;
+
+typedef struct ExpHeapHead {
+    void *freeHead;
+    void *freeTail;
+    void *usedHead;
+    void *usedTail;
+    u16 groupID;
+    u16 feature;
+} ExpHeapHead;
+
 void NNSi_FndInitHeapHead(void *, s32, void *, s32, u16);
 void *InitMBlock(void *, u16);
 
-void *InitExpHeap(u8 *o, s32 b, u16 c) {
-    u8 *p = o + 0x24;
-    u32 st[2];
-    void *h;
-    NNSi_FndInitHeapHead(o, 0x45585048, p + 0x14, b, c);
-    *(u16 *) (p + 0x10) = 0;
-    *(u16 *) (p + 0x12) = 0;
-    *(u16 *) (p + 0x12) &= ~1;
-    st[0]                 = *(u32 *) (o + 0x18);
-    st[1]                 = *(u32 *) (o + 0x1c);
-    h                     = InitMBlock(st, 0x4652);
-    *(void **) (o + 0x24) = h;
-    *(void **) (p + 4)    = h;
-    *(u32 *) (p + 8)      = 0;
-    *(u32 *) (p + 0xc)    = 0;
-    return o;
+void *InitExpHeap(HeapHead *heap, s32 heapEnd, u16 optFlag) {
+    ExpHeapHead *expHead = (ExpHeapHead *) (heap + 1);
+    u32 region[2];
+    void *block;
+
+    NNSi_FndInitHeapHead(heap, 0x45585048, expHead + 1, heapEnd, optFlag);
+    expHead->groupID = 0;
+    expHead->feature = 0;
+    expHead->feature &= ~1;
+    region[0]         = heap->heapStart;
+    region[1]         = heap->heapEnd;
+    block             = InitMBlock(region, 0x4652);
+    expHead->freeHead = block;
+    expHead->freeTail = block;
+    expHead->usedHead = NULL;
+    expHead->usedTail = NULL;
+    return heap;
 }

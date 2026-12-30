@@ -1,27 +1,12 @@
 /* compiler: 1.2/sp3 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-typedef struct {
-    u32 w0;
-    u32 w1;
-    u32 pad : 23;
-    u32 flag : 1;
-} Sub;
-typedef struct {
-    u32 flag : 1;
-    u8 pad[0xd4];
-    u16 unitno;
-    u8 pad2[0xe];
-    Sub *sub;
-    u8 pad3[0x24];
-} Aoo;
-extern Aoo data_ov003_020acb90[];
-
-Aoo *GetAooByUnitno(u16 unitno) {
+Unit *GetAooByUnitno(u16 unitno) {
     s32 i;
-    Aoo *a = data_ov003_020acb90;
+    Unit *a = gUnits;
     for (i = 0; i < 0x42; i++, a++) {
-        if (a->flag && a->unitno == unitno && a->sub != 0 && !a->sub->flag) {
+        if (a->active && a->statusNo == unitno && a->status != 0 && !a->status->dead) {
             return a;
         }
     }

@@ -1,18 +1,18 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-struct Fx {
+struct Fx16 {
     s32 v;
-    Fx() {}
-    Fx(s32 i) {
+    Fx16() {}
+    Fx16(s32 i) {
         v = i << 16;
     }
 };
-struct VecFx {
-    Fx x;
-    Fx y;
-    Fx z;
-    void Set(Fx ax, Fx ay, Fx az) {
+struct VecFx16 {
+    Fx16 x;
+    Fx16 y;
+    Fx16 z;
+    void Set(Fx16 ax, Fx16 ay, Fx16 az) {
         x.v = 0;
         y.v = 0;
         z.v = 0;
@@ -27,7 +27,7 @@ struct VecFx {
     }
 };
 
-extern "C" void AikyoEffect_GetPositionOffset(VecFx *out, s32 a, s32 b) {
+extern "C" void AikyoEffect_GetPositionOffset(VecFx16 *offset, s32 effectKind, s32 mapNo) {
     s32 x;
     s32 y;
     s32 z;
@@ -35,7 +35,7 @@ extern "C" void AikyoEffect_GetPositionOffset(VecFx *out, s32 a, s32 b) {
     x = 0;
     y = 0;
     z = 0;
-    switch (a) {
+    switch (effectKind) {
         case 0x34:
             y += 0x40;
             break;
@@ -60,7 +60,7 @@ extern "C" void AikyoEffect_GetPositionOffset(VecFx *out, s32 a, s32 b) {
             y += 0x80;
             break;
     }
-    switch (b) {
+    switch (mapNo) {
         case 6:
             z -= 0xC0;
             break;
@@ -77,5 +77,5 @@ extern "C" void AikyoEffect_GetPositionOffset(VecFx *out, s32 a, s32 b) {
             z -= 0x60;
             break;
     }
-    out->Set(Fx(x), Fx(y), Fx(z));
+    offset->Set(Fx16(x), Fx16(y), Fx16(z));
 }

@@ -1,30 +1,8 @@
+#include "game_state.h"
 #include "m2c.h"
 
-typedef struct {
-    u8 pad[0x10];
-    u16 a;
-    u16 b;
-} St;
-typedef struct {
-    u8 pad[0xE8];
-    St *st;
-} Unit;
-typedef struct {
-    u8 pad[0x8C];
-    u32 fl;
-} Gl;
-
-extern s32 _s32_div_f(s32, u16);
 extern s32 GetAooNoFromCharNo(s32);
 extern s32 GetNearDistance(Unit *, s32);
-typedef struct {
-    struct {
-        u8 pad[0x10];
-        u16 v;
-    } *p;
-    u8 pad[0x110 - 4];
-} Tb;
-extern Tb data_ov003_020acc78[];
 extern s32 GetUnitOfFunc(Unit *, s32, s32, void *);
 extern s32 distanceForRecover(s32, Unit *);
 extern s32 distanceForBattle(s32, Unit *);
@@ -32,51 +10,50 @@ extern void changeOcc(s32, Unit *, s32, s32);
 extern void ReadySetUpWaza(Unit *);
 extern s32 GetEnemyInOneUnitSite(Unit *);
 extern void SetDestination(Unit *, s32, s32);
-extern u8 SearchGoddessOrHookWithShipFunc;
-extern Gl *data_ov000_0204d468;
+extern void SearchGoddessOrHookWithShipFunc(void);
 
-void UnitLogic_Think35_GuardChar14(Unit *u) {
-    St *s;
-    Gl *g;
-    u32 flag;
-    s32 t;
-    s32 e;
+void UnitLogic_Think35_GuardChar14(Unit *unit) {
+    UnitStatus *status;
+    BattleState *battle;
+    u32 retreating;
+    s32 goal;
+    s32 enemy;
 
-    s    = u->st;
-    g    = data_ov000_0204d468;
-    flag = g->fl & 0x1000;
-    if (_s32_div_f(s->a * 100, s->b) < 0x1E || flag == 0x1000) {
-        g->fl |= 0x1000;
-        if (_s32_div_f(u->st->a * 100, u->st->b) > 0x50) {
-            data_ov000_0204d468->fl ^= 0x1000;
+    status     = unit->status;
+    battle     = gBattle;
+    retreating = battle->scriptFlags & 0x1000;
+    if (status->hp * 100 / status->maxHp < 0x1E || retreating == 0x1000) {
+        battle->scriptFlags |= 0x1000;
+        if (unit->status->hp * 100 / unit->status->maxHp > 0x50) {
+            gBattle->scriptFlags ^= 0x1000;
         }
-        t = GetUnitOfFunc(u, 0, 1, &SearchGoddessOrHookWithShipFunc);
-        if (t != -1) {
-            if (distanceForRecover(t, u) == 1) {
-                changeOcc(0, u, t, 0);
+        goal = GetUnitOfFunc(unit, 0, 1, SearchGoddessOrHookWithShipFunc);
+        if (goal != -1) {
+            if (distanceForRecover(goal, unit) == 1) {
+                changeOcc(0, unit, goal, 0);
                 return;
             }
-            changeOcc(6, u, t, 0);
+            changeOcc(6, unit, goal, 0);
             return;
         }
     }
-    e = GetEnemyInOneUnitSite(u);
-    if (e == -1) {
-        e = GetAooNoFromCharNo(14);
-        if (e != -1 && data_ov003_020acc78[e].p->v < 200) {
-            changeOcc(2, u, e, 0);
+    enemy = GetEnemyInOneUnitSite(unit);
+    if (enemy == -1) {
+        enemy = GetAooNoFromCharNo(14);
+        if (enemy != -1 && gUnitStatusPtrs[enemy].status->hp < 200) {
+            changeOcc(2, unit, enemy, 0);
         } else {
-            SetDestination(u, 6, 0x17);
+            SetDestination(unit, 6, 0x17);
         }
-        if (GetNearDistance(u, 0) == 1) {
-            changeOcc(0, u, e, 0);
+        if (GetNearDistance(unit, 0) == 1) {
+            changeOcc(0, unit, enemy, 0);
         }
         return;
     }
-    ReadySetUpWaza(u);
-    if (distanceForBattle(e, u) == 1) {
-        changeOcc(3, u, e, 0);
+    ReadySetUpWaza(unit);
+    if (distanceForBattle(enemy, unit) == 1) {
+        changeOcc(3, unit, enemy, 0);
         return;
     }
-    changeOcc(2, u, e, 0);
+    changeOcc(2, unit, enemy, 0);
 }

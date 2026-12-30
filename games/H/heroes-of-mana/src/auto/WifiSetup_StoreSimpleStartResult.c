@@ -31,8 +31,8 @@ typedef struct {
     K64 big;
 } Cs;
 
-extern Gs data_ov123_020e3228;
-extern Cs data_ov123_020e3410;
+extern Gs sSimpleStartOutput;
+extern Cs sReceivedSettings;
 
 void strcpy(Gs *, Cs *);
 void *memcpy(void *dst, const void *src, u32 n);
@@ -46,44 +46,44 @@ s32 WifiSetup_StoreSimpleStartResult(void) {
     u8 *b;
 
     ret = 1;
-    strcpy(&data_ov123_020e3228, &data_ov123_020e3410);
-    switch (data_ov123_020e3410.type) {
+    strcpy(&sSimpleStartOutput, &sReceivedSettings);
+    switch (sReceivedSettings.type) {
         case 0:
-            data_ov123_020e3228.mode = 0;
+            sSimpleStartOutput.mode = 0;
             break;
         case 1:
-            if (data_ov123_020e3410.idx == 0) {
+            if (sReceivedSettings.idx == 0) {
                 ret = -7;
                 break;
             }
-            data_ov123_020e3228.idx = data_ov123_020e3410.idx;
+            sSimpleStartOutput.idx = sReceivedSettings.idx;
             for (i = 0, b = buf; i < 4; i++) {
-                memcpy(b, ((u8(*)[0x28]) data_ov123_020e3410.str)[i], 0x20);
+                memcpy(b, ((u8(*)[0x28]) sReceivedSettings.str)[i], 0x20);
                 buf[32] = 0;
                 switch (strlen(b)) {
                     case 5:
-                        data_ov123_020e3228.mode            = 1;
-                        *(K5 *) data_ov123_020e3228.keys[i] = *(K5 *) b;
+                        sSimpleStartOutput.mode            = 1;
+                        *(K5 *) sSimpleStartOutput.keys[i] = *(K5 *) b;
                         break;
                     case 10:
-                        data_ov123_020e3228.mode = 1;
-                        WifiSetup_HexToBytes(data_ov123_020e3228.keys[i], b, 10);
+                        sSimpleStartOutput.mode = 1;
+                        WifiSetup_HexToBytes(sSimpleStartOutput.keys[i], b, 10);
                         break;
                     case 13:
-                        data_ov123_020e3228.mode             = 2;
-                        *(K13 *) data_ov123_020e3228.keys[i] = *(K13 *) b;
+                        sSimpleStartOutput.mode             = 2;
+                        *(K13 *) sSimpleStartOutput.keys[i] = *(K13 *) b;
                         break;
                     case 26:
-                        data_ov123_020e3228.mode = 2;
-                        WifiSetup_HexToBytes(data_ov123_020e3228.keys[i], b, 26);
+                        sSimpleStartOutput.mode = 2;
+                        WifiSetup_HexToBytes(sSimpleStartOutput.keys[i], b, 26);
                         break;
                     case 16:
-                        data_ov123_020e3228.mode             = 3;
-                        *(K16 *) data_ov123_020e3228.keys[i] = *(K16 *) b;
+                        sSimpleStartOutput.mode             = 3;
+                        *(K16 *) sSimpleStartOutput.keys[i] = *(K16 *) b;
                         break;
                     case 32:
-                        data_ov123_020e3228.mode = 3;
-                        WifiSetup_HexToBytes(data_ov123_020e3228.keys[i], b, 32);
+                        sSimpleStartOutput.mode = 3;
+                        WifiSetup_HexToBytes(sSimpleStartOutput.keys[i], b, 32);
                         break;
                     case 0:
                         break;
@@ -94,12 +94,12 @@ s32 WifiSetup_StoreSimpleStartResult(void) {
             }
             break;
         case 2:
-            data_ov123_020e3228.mode = 4;
-            __memcpy(&data_ov123_020e3228.big, &data_ov123_020e3410.big, 64);
+            sSimpleStartOutput.mode = 4;
+            __memcpy(&sSimpleStartOutput.big, &sReceivedSettings.big, 64);
             break;
         case 3:
-            data_ov123_020e3228.mode = 5;
-            __memcpy(&data_ov123_020e3228.big, &data_ov123_020e3410.big, 64);
+            sSimpleStartOutput.mode = 5;
+            __memcpy(&sSimpleStartOutput.big, &sReceivedSettings.big, 64);
             break;
         default:
             ret = -7;

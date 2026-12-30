@@ -1,50 +1,50 @@
 #include "m2c.h"
 
-typedef struct V {
+typedef struct Vec3s {
     s32 x, y, z;
-} V;
-typedef struct W {
+} Vec3s;
+typedef struct Angle {
     s32 w;
-} W;
-typedef struct V2 {
+} Angle;
+typedef struct Rotation {
     s32 x, y;
-    W z;
-} V2;
-typedef struct VT {
+    Angle z;
+} Rotation;
+typedef struct ObjectVtable {
     u8 pad0[0x10];
-    void (*f10)(void *);
+    void (*Update)(void *);
     u8 pad14[0x2C - 0x14];
-    void (*f2c)(void *, V *);
+    void (*SetPosition)(void *, Vec3s *);
     u8 pad30[0x50 - 0x30];
-    void (*f50)(void *, W);
+    void (*SetRotation)(void *, Angle);
     u8 pad54[0x58 - 0x54];
-    void (*f58)(void *, V *);
-} VT;
-typedef struct Obj {
-    VT *vt;
-} Obj;
-typedef struct T {
+    void (*SetRenderOffset)(void *, Vec3s *);
+} ObjectVtable;
+typedef struct VirtualObject {
+    ObjectVtable *vt;
+} VirtualObject;
+typedef struct UnitMotionEvent {
     u8 pad0[0x14];
-    Obj *o14;
+    VirtualObject *unit;
     u8 pad18[0x3C - 0x18];
-    Obj *o3c;
-} T;
-V ObjMotion_GetPosition(Obj *);
-V2 ObjMotion_GetRotation(Obj *);
-V ObjMotion_GetScale(Obj *);
+    VirtualObject *motion;
+} UnitMotionEvent;
+Vec3s ObjMotion_GetPosition(VirtualObject *);
+Rotation ObjMotion_GetRotation(VirtualObject *);
+Vec3s ObjMotion_GetScale(VirtualObject *);
 
-void UnitMotionEvent_Update(T *t) {
-    V a;
-    V2 b;
-    V c;
-    t->o3c->vt->f10(t->o3c);
-    if (t->o14 == 0) {
+void UnitMotionEvent_Update(UnitMotionEvent *event) {
+    Vec3s position;
+    Rotation rotation;
+    Vec3s offset;
+    event->motion->vt->Update(event->motion);
+    if (event->unit == 0) {
         return;
     }
-    a = ObjMotion_GetPosition(t->o3c);
-    t->o14->vt->f2c(t->o14, &a);
-    b = ObjMotion_GetRotation(t->o3c);
-    t->o14->vt->f50(t->o14, b.z);
-    c = ObjMotion_GetScale(t->o3c);
-    t->o14->vt->f58(t->o14, &c);
+    position = ObjMotion_GetPosition(event->motion);
+    event->unit->vt->SetPosition(event->unit, &position);
+    rotation = ObjMotion_GetRotation(event->motion);
+    event->unit->vt->SetRotation(event->unit, rotation.z);
+    offset = ObjMotion_GetScale(event->motion);
+    event->unit->vt->SetRenderOffset(event->unit, &offset);
 }

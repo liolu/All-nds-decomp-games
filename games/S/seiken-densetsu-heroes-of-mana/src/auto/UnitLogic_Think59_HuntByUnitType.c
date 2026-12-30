@@ -1,38 +1,39 @@
+#include "game_state.h"
 #include "m2c.h"
 
-u32 GetRnd();                          /* extern */
-s32 GetAooNoFromCharNo(M2C_UNK);                   /* extern */
-s32 GetUnitType(void *);                    /* extern */
-M2C_UNK changeOcc(M2C_UNK, void *, s32, M2C_UNK); /* extern */
-s32 distanceForBattle(s32, void *);               /* extern */
-M2C_UNK ReadySetUpWaza();                      /* extern */
-s32 GetEnemyInOneUnitSite(void *);                    /* extern */
+u32 GetRnd();
+s32 GetAooNoFromCharNo(s32);
+s32 GetUnitType(void *);
+s32 changeOcc(s32, void *, s32, s32);
+s32 distanceForBattle(s32, void *);
+s32 ReadySetUpWaza();
+s32 GetEnemyInOneUnitSite(void *);
 
-void UnitLogic_Think59_HuntByUnitType(void *arg0) {
-    s32 var_r4;
-    s32 temp_r0;
-    s32 temp_ret;
+void UnitLogic_Think59_HuntByUnitType(Unit *unit) {
+    s32 targetNo;
+    s32 rollCopy;
+    s32 roll;
 
     ReadySetUpWaza();
-    var_r4 = GetEnemyInOneUnitSite(arg0);
-    if ((var_r4 == -1) || (var_r4 == GetAooNoFromCharNo(0x18))) {
-        if (GetUnitType(arg0) == 1) {
-            var_r4 = GetAooNoFromCharNo(2);
+    targetNo = GetEnemyInOneUnitSite(unit);
+    if ((targetNo == -1) || (targetNo == GetAooNoFromCharNo(0x18))) {
+        if (GetUnitType(unit) == 1) {
+            targetNo = GetAooNoFromCharNo(2);
         } else {
-            var_r4 = GetAooNoFromCharNo(9);
+            targetNo = GetAooNoFromCharNo(9);
         }
     }
-    if (var_r4 == -1) {
+    if (targetNo == -1) {
         return;
     }
-    if (distanceForBattle(var_r4, arg0) == 1) {
-        changeOcc(3, arg0, var_r4, 0);
+    if (distanceForBattle(targetNo, unit) == 1) {
+        changeOcc(3, unit, targetNo, 0);
         return;
     }
-    temp_ret = GetRnd();
-    temp_r0  = temp_ret;
-    if ((temp_ret % 100) >= (s32) M2C_FIELD(M2C_FIELD(arg0, void **, 0xEC), u8 *, 6)) {
+    roll     = GetRnd();
+    rollCopy = roll;
+    if ((roll % 100) >= M2C_FIELD(((void *) unit->param), u8 *, 6)) {
         return;
     }
-    changeOcc(6, arg0, var_r4, 0);
+    changeOcc(6, unit, targetNo, 0);
 }

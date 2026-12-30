@@ -1,34 +1,34 @@
 #include "m2c.h"
 
-extern M2C_UNK WM_DMA_NO;
-s32 WM_SetIndCallback(M2C_UNK *);
+extern s32 WM_DMA_NO;
+s32 WM_SetIndCallback(s32 *);
 
-s32 WM_SetLifeTime(M2C_UNK *, u16, u16, u16, s32);
+s32 WM_SetLifeTime(s32 *, u16, u16, u16, s32);
 
-M2C_UNK MBi_CheckWmErrcode(M2C_UNK, s32);
+s32 MBi_CheckWmErrcode(s32, s32);
 
-extern M2C_UNK mbi_life_frame;
-extern M2C_UNK MBi_ParentCallback;
+extern s32 mbi_life_frame;
+extern s32 MBi_ParentCallback;
 
 s32 MBi_IsSendEnabled(void) {
-    s32 var_r0;
-    s32 var_r2;
-    s32 var_r3;
+    s32 result;
+    s32 notEnding;
+    s32 ready;
 
-    var_r0 = 0;
-    var_r3 = 0;
-    var_r2 = 0;
+    result    = 0;
+    ready     = 0;
+    notEnding = 0;
     if ((M2C_FIELD(M2C_FIELD(&WM_DMA_NO, void **, 8), u16 *, 0x528) == 1) &&
         (M2C_FIELD(M2C_FIELD(&WM_DMA_NO, void **, 8), u8 *, 0x50C) == 0)) {
-        var_r3 = 1;
+        ready = 1;
     }
-    if ((var_r3 != 0) && (M2C_FIELD(M2C_FIELD(&WM_DMA_NO, void **, 8), u16 *, 0x526) == 0)) {
-        var_r2 = 1;
+    if ((ready != 0) && (M2C_FIELD(M2C_FIELD(&WM_DMA_NO, void **, 8), u16 *, 0x526) == 0)) {
+        notEnding = 1;
     }
-    if ((var_r2 != 0) && (M2C_FIELD(M2C_FIELD(&WM_DMA_NO, void **, 8), u16 *, 0x52A) != 0)) {
-        var_r0 = 1;
+    if ((notEnding != 0) && (M2C_FIELD(M2C_FIELD(&WM_DMA_NO, void **, 8), u16 *, 0x52A) != 0)) {
+        result = 1;
     }
-    return var_r0;
+    return result;
 }
 
 void MBi_OnInitializeDone(void) {

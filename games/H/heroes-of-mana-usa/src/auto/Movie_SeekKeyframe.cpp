@@ -1,40 +1,59 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
-struct Obj {
-    virtual void f0();
-    virtual void f1();
-    virtual s32 f2(u8 *);
-    virtual s32 f3(void *, s32);
-    virtual void f4();
-    virtual void f5();
+struct VxStream {
+    virtual void destroy();
+    virtual void destroyAndFree();
+    virtual s32 seek(u8 *);
+    virtual s32 read(void *, s32);
+    virtual void readAsync();
+    virtual void waitAsync();
 };
-struct E8 {
-    s32 a;
-    s32 b;
+struct Keyframe {
+    s32 frameNo;
+    s32 offset;
+};
+struct VxDecoder {
+    VxStream *stream;
+    u8 pad_4[0x2C];
+    u32 keyframeCount;
+    u8 pad_34[0x9C];
+    void *packet;
+    u8 pad_D4[0x4];
+    s32 packetSize;
+    u8 pad_DC[0x4];
+    s32 packetRead;
+    u8 pad_E4[0x4];
+    u32 audioChunkCount;
+    u8 pad_EC[0x4];
+    s32 packetIndex;
+    Keyframe *keyframes;
+    s32 frameNo;
+    u8 pad_FC[0xC];
+    u8 *dataStart;
 };
 extern "C" {
-s32 Movie_SeekKeyframe(u8 *a0, s32 a1);
+s32 Movie_SeekKeyframe(VxDecoder *decoder, s32 keyframeNo);
 }
-s32 Movie_SeekKeyframe(u8 *a0, s32 a1) {
-    u32 sp0;
-    Obj *o;
-    if (a1 < 0 || (u32) a1 >= *(u32 *) (a0 + 0x30)) {
+s32 Movie_SeekKeyframe(VxDecoder *decoder, s32 keyframeNo) {
+    u32 packetHeader;
+    VxStream *stream;
+    if (keyframeNo < 0 || (u32) keyframeNo >= decoder->keyframeCount) {
         return 0;
     }
-    o = *(Obj **) a0;
-    if (o->f2((u8 *) (*(s32 *) (a0 + 0x108)) + (*(E8 **) (a0 + 0xF4))[a1].b) == 0) {
+    stream = decoder->stream;
+    if (stream->seek(decoder->dataStart + decoder->keyframes[keyframeNo].offset) == 0) {
         return 0;
     }
-    *(s32 *) (a0 + 0xF8) = (*(E8 **) (a0 + 0xF4))[a1].a;
-    o                    = *(Obj **) a0;
-    o->f5();
-    *(s32 *) (a0 + 0xF0) = 1;
-    o                    = *(Obj **) a0;
-    o->f3(&sp0, 4);
-    *(s32 *) (a0 + 0xD8) = sp0 & 0xFFFF;
-    *(u32 *) (a0 + 0xE8) = sp0 >> 16;
-    *(s32 *) (a0 + 0xE0) = 0;
-    o                    = *(Obj **) a0;
-    o->f3((void *) *(s32 *) (a0 + 0xD0), *(s32 *) (a0 + 0xD8) + 2);
+    decoder->frameNo = decoder->keyframes[keyframeNo].frameNo;
+    stream           = decoder->stream;
+    stream->waitAsync();
+    decoder->packetIndex = 1;
+    stream               = decoder->stream;
+    stream->read(&packetHeader, 4);
+    decoder->packetSize      = packetHeader & 0xFFFF;
+    decoder->audioChunkCount = packetHeader >> 16;
+    decoder->packetRead      = 0;
+    stream                   = decoder->stream;
+    stream->read(decoder->packet, decoder->packetSize + 2);
     return 1;
 }

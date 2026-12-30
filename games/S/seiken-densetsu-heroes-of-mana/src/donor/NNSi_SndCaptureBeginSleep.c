@@ -43,12 +43,12 @@ typedef struct CaptureParam {
     BOOL fadeOutFlag;
     int volume;
 } CaptureParam;
-extern CaptureParam data_02038fac;
+extern CaptureParam sCaptureContext;
 void NNSi_SndCaptureBeginSleep(void) {
     CaptureParam *cap;
     u32 commandTag;
 
-    cap = &data_02038fac;
+    cap = &sCaptureContext;
 
     if (!cap->activeFlag) {
         return;

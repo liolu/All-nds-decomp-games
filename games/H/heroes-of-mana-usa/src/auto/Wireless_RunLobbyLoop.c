@@ -1,20 +1,21 @@
 #include "m2c.h"
+#include "ov121_state.h"
 
-s32 CallTrsForLoop();                          /* extern */
-s32 Wireless_UpdateLobbyInput();                          /* extern */
-extern M2C_UNK data_ov121_020f6d40;
+s32 CallTrsForLoop();
+s32 Wireless_UpdateLobbyInput();
+extern St_ov121_020f6d60 sWirelessWork;
 
 s32 Wireless_RunLobbyLoop(void) {
-    s32 temp_r0;
+    s32 result;
 
-    M2C_FIELD(&data_ov121_020f6d40, s32 *, 0xA48) = (s32) (M2C_FIELD(&data_ov121_020f6d40, s32 *, 0xA48) | 0x02000000);
-loop_1:
-    temp_r0 = Wireless_UpdateLobbyInput();
-    if (temp_r0 != 0) {
-        return temp_r0;
+    sWirelessWork.unk_A48_25 = 1;
+    for (;;) {
+        result = Wireless_UpdateLobbyInput();
+        if (result != 0) {
+            return result;
+        }
+        if (CallTrsForLoop() == 0) {
+            return 0xF;
+        }
     }
-    if (CallTrsForLoop() == 0) {
-        return 0xF;
-    }
-    goto loop_1;
 }

@@ -1,12 +1,8 @@
 #include "m2c.h"
-typedef struct {
-    u8 pad[0xe08];
-    s32 st;
-} G;
+#include "ov123_state.h"
 void WifiSetupRequest_SendNextChunk(s32);
-extern G *data_ov123_020dfc50;
 void WifiSetupRequest_OnSendDone(s32 a) {
-    switch (data_ov123_020dfc50->st) {
+    switch (sServer->requestState) {
         case 0:
         case 1:
         case 2:

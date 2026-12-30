@@ -58,12 +58,12 @@ extern u64 OS_GetTick(void);
 extern u8 data_ov123_020d8c68[];
 extern u8 data_ov123_020dcdc0[];
 
-void DWCi_AdvanceJoin(s32 arg0) {
+void DWCi_AdvanceJoin(s32 mode) {
     s32 r5 = 3;
     s32 r4 = 0;
     s32 L[5];
 
-    switch (arg0) {
+    switch (mode) {
         case 0: {
             S *s = DWCi_GetMatchWork();
             if (s->b1a4 < DWCi_GetMatchWork()->b0d - 1) {

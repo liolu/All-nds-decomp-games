@@ -1,5 +1,6 @@
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-u8 BattleScene_IsVisible(void *arg0) {
-    return M2C_FIELD(arg0, u8 *, 0x34);
+u8 BattleScene_IsVisible(BattleScene *self) {
+    return self->visible;
 }

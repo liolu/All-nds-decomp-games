@@ -1,23 +1,23 @@
 /* compiler: 2.0/sp1p5 -profile */
-typedef struct T {
+typedef struct PaletteTransfer {
     void *data;
     int addr;
     unsigned int size : 31;
-    unsigned int own : 1;
-    struct T *next;
-} T;
+    unsigned int owned : 1;
+    struct PaletteTransfer *next;
+} PaletteTransfer;
 extern void GX_LoadTexPltt(void *, int, int);
 extern void OS_FreeToHeap(int, int, void *);
-void TexPaletteTransSub(T *p) {
-    if (p) {
-        TexPaletteTransSub(p->next);
-        GX_LoadTexPltt(p->data, p->addr, p->size);
-        if (p->own && p->data) {
-            OS_FreeToHeap(0, -1, p->data);
-            p->data = 0;
+void TexPaletteTransSub(PaletteTransfer *transfer) {
+    if (transfer) {
+        TexPaletteTransSub(transfer->next);
+        GX_LoadTexPltt(transfer->data, transfer->addr, transfer->size);
+        if (transfer->owned && transfer->data) {
+            OS_FreeToHeap(0, -1, transfer->data);
+            transfer->data = 0;
         }
-        if (p) {
-            OS_FreeToHeap(0, -1, p);
+        if (transfer) {
+            OS_FreeToHeap(0, -1, transfer);
         }
     }
 }

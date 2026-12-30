@@ -1,110 +1,89 @@
+#include "game_state.h"
 #include "m2c.h"
 
-M2C_UNK SetShisetuLevel(M2C_UNK, M2C_UNK);      /* extern */
-M2C_UNK SetLogicNoForShipIn(M2C_UNK, M2C_UNK);      /* extern */
-M2C_UNK SetLogicParaNoForShipIn(M2C_UNK, M2C_UNK);      /* extern */
-M2C_UNK SetDropItemBySetNo(M2C_UNK);               /* extern */
-u32 GetGameLevelMode();                          /* extern */
-extern void *data_02038538;
-extern void *data_ov000_0204d468;
+s32 SetShisetuLevel(s32, s32);
+s32 SetLogicNoForShipIn(s32, s32);
+s32 SetLogicParaNoForShipIn(s32, s32);
+s32 SetDropItemBySetNo(s32);
+u32 GetGameLevelMode();
 
 u32 Scenario17_SetupLevelSettings(void) {
-    s32 temp_lr;
-    s32 temp_lr_2;
-    s32 temp_lr_3;
-    s32 temp_lr_4;
-    s32 temp_lr_5;
-    s32 temp_r1;
-    s32 temp_r1_2;
-    s32 temp_r1_3;
-    s32 temp_r2;
-    s32 temp_r2_2;
-    s32 temp_r3;
-    s32 temp_r3_2;
-    s32 temp_r4;
-    s32 temp_r4_2;
-    s32 temp_r4_3;
-    s32 temp_r4_4;
-    s32 temp_r5;
-    s32 temp_r5_2;
-    s32 temp_r5_3;
-    s32 temp_r5_4;
-    u32 temp_r0;
-    u32 var_r0;
+    Nation *nation18;
+    Nation *nation10;
+    Nation *nation11;
+    Nation *nation14;
+    Nation *nation15;
+    Nation *nation20;
+    Nation *nation12;
+    Nation *nation16;
+    Nation *nation4;
+    Nation *nation8;
+    Nation *nation;
+    Nation *nation5;
+    Nation *nation17;
+    Nation *nation19;
+    Nation *nation9;
+    Nation *nation13;
+    Nation *nation2;
+    Nation *nation3;
+    Nation *nation6;
+    Nation *nation7;
+    u32 levelMode;
+    u32 result;
 
-    temp_r0 = GetGameLevelMode();
-    switch (temp_r0) {
+    levelMode = GetGameLevelMode();
+    switch (levelMode) {
         case 0:
-            temp_r3 = (((u32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0x14) << 0x14) >> 0x1C) * 0x2D0) +
-                      M2C_FIELD(data_02038538, s32 *, 0x28);
-            M2C_FIELD(temp_r3, s32 *, 0x210) = (s32) ((M2C_FIELD(temp_r3, s32 *, 0x210) & ~0x3FFF) | 1);
-            temp_r5 = (((u32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0x14) << 0x14) >> 0x1C) * 0x2D0) +
-                      M2C_FIELD(data_02038538, s32 *, 0x28);
-            M2C_FIELD(temp_r5, s32 *, 0x210) = (s32) ((M2C_FIELD(temp_r5, s32 *, 0x210) & 0xF0003FFF) | 0x20000);
-            temp_r5_2 = ((((u32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0x14) << 0x14) >> 0x1C) ^ 1) * 0x2D0) +
-                        M2C_FIELD(data_02038538, s32 *, 0x28);
-            M2C_FIELD(temp_r5_2, s32 *, 0x210) = (s32) ((M2C_FIELD(temp_r5_2, s32 *, 0x210) & ~0x3FFF) | 0xA);
-            temp_r2 = ((((u32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0x14) << 0x14) >> 0x1C) ^ 1) * 0x2D0) +
-                      M2C_FIELD(data_02038538, s32 *, 0x28);
-            M2C_FIELD(temp_r2, s32 *, 0x210) = (s32) ((M2C_FIELD(temp_r2, s32 *, 0x210) & 0xF0003FFF) | 0xF0000);
+            nation         = &gGameData->nations[gBattle->myNation];
+            nation->gaia   = 1;
+            nation2        = &gGameData->nations[gBattle->myNation];
+            nation2->trent = 8;
+            nation3        = &gGameData->nations[(gBattle->myNation ^ 1)];
+            nation3->gaia  = 0xA;
+            nation4        = &gGameData->nations[(gBattle->myNation ^ 1)];
+            nation4->trent = 0x3C;
             SetDropItemBySetNo(0x11);
             break;
         case 1:
-            temp_r3_2 = (((u32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0x14) << 0x14) >> 0x1C) * 0x2D0) +
-                        M2C_FIELD(data_02038538, s32 *, 0x28);
-            M2C_FIELD(temp_r3_2, s32 *, 0x210) = (s32) ((M2C_FIELD(temp_r3_2, s32 *, 0x210) & ~0x3FFF) | 1);
-            temp_r5_3 = (((u32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0x14) << 0x14) >> 0x1C) * 0x2D0) +
-                        M2C_FIELD(data_02038538, s32 *, 0x28);
-            M2C_FIELD(temp_r5_3, s32 *, 0x210) = (s32) ((M2C_FIELD(temp_r5_3, s32 *, 0x210) & 0xF0003FFF) | 0x10000);
-            temp_r5_4 = ((((u32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0x14) << 0x14) >> 0x1C) ^ 1) * 0x2D0) +
-                        M2C_FIELD(data_02038538, s32 *, 0x28);
-            M2C_FIELD(temp_r5_4, s32 *, 0x210) = (s32) ((M2C_FIELD(temp_r5_4, s32 *, 0x210) & ~0x3FFF) | 0xC);
-            temp_r2_2 = ((((u32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0x14) << 0x14) >> 0x1C) ^ 1) * 0x2D0) +
-                        M2C_FIELD(data_02038538, s32 *, 0x28);
-            M2C_FIELD(temp_r2_2, s32 *, 0x210) = (s32) ((M2C_FIELD(temp_r2_2, s32 *, 0x210) & 0xF0003FFF) | 0x1E0000);
+            nation5        = &gGameData->nations[gBattle->myNation];
+            nation5->gaia  = 1;
+            nation6        = &gGameData->nations[gBattle->myNation];
+            nation6->trent = 4;
+            nation7        = &gGameData->nations[(gBattle->myNation ^ 1)];
+            nation7->gaia  = 0xC;
+            nation8        = &gGameData->nations[(gBattle->myNation ^ 1)];
+            nation8->trent = 0x78;
             SetDropItemBySetNo(0x2B);
             break;
         case 2:
-            temp_r4_3 = (((u32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0x14) << 0x14) >> 0x1C) * 0x2D0) +
-                        M2C_FIELD(data_02038538, s32 *, 0x28);
-            M2C_FIELD(temp_r4_3, s32 *, 0x210) = (s32) ((M2C_FIELD(temp_r4_3, s32 *, 0x210) & ~0x3FFF) | 1);
-            temp_lr_2 = (((u32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0x14) << 0x14) >> 0x1C) * 0x2D0) +
-                        M2C_FIELD(data_02038538, s32 *, 0x28);
-            M2C_FIELD(temp_lr_2, s32 *, 0x210) = (s32) ((M2C_FIELD(temp_lr_2, s32 *, 0x210) & 0xF0003FFF) | 0x8000);
-            temp_lr_3 = ((((u32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0x14) << 0x14) >> 0x1C) ^ 1) * 0x2D0) +
-                        M2C_FIELD(data_02038538, s32 *, 0x28);
-            M2C_FIELD(temp_lr_3, s32 *, 0x210) = (s32) ((M2C_FIELD(temp_lr_3, s32 *, 0x210) & ~0x3FFF) | 0x10);
-            temp_r1_2 = ((((u32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0x14) << 0x14) >> 0x1C) ^ 1) * 0x2D0) +
-                        M2C_FIELD(data_02038538, s32 *, 0x28);
-            M2C_FIELD(temp_r1_2, s32 *, 0x210) = (s32) ((M2C_FIELD(temp_r1_2, s32 *, 0x210) & 0xF0003FFF) | 0x3C0000);
+            nation9         = &gGameData->nations[gBattle->myNation];
+            nation9->gaia   = 1;
+            nation10        = &gGameData->nations[gBattle->myNation];
+            nation10->trent = 2;
+            nation11        = &gGameData->nations[(gBattle->myNation ^ 1)];
+            nation11->gaia  = 0x10;
+            nation12        = &gGameData->nations[(gBattle->myNation ^ 1)];
+            nation12->trent = 0xF0;
             break;
         case 3:
-            temp_r4_4 = (((u32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0x14) << 0x14) >> 0x1C) * 0x2D0) +
-                        M2C_FIELD(data_02038538, s32 *, 0x28);
-            M2C_FIELD(temp_r4_4, s32 *, 0x210) = (s32) ((M2C_FIELD(temp_r4_4, s32 *, 0x210) & ~0x3FFF) | 1);
-            temp_lr_4 = (((u32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0x14) << 0x14) >> 0x1C) * 0x2D0) +
-                        M2C_FIELD(data_02038538, s32 *, 0x28);
-            M2C_FIELD(temp_lr_4, s32 *, 0x210) = (s32) (M2C_FIELD(temp_lr_4, s32 *, 0x210) & 0xF0003FFF);
-            temp_lr_5 = ((((u32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0x14) << 0x14) >> 0x1C) ^ 1) * 0x2D0) +
-                        M2C_FIELD(data_02038538, s32 *, 0x28);
-            M2C_FIELD(temp_lr_5, s32 *, 0x210) = (s32) ((M2C_FIELD(temp_lr_5, s32 *, 0x210) & ~0x3FFF) | 0x14);
-            temp_r1_3 = ((((u32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0x14) << 0x14) >> 0x1C) ^ 1) * 0x2D0) +
-                        M2C_FIELD(data_02038538, s32 *, 0x28);
-            M2C_FIELD(temp_r1_3, s32 *, 0x210) = (s32) ((M2C_FIELD(temp_r1_3, s32 *, 0x210) & 0xF0003FFF) | 0x780000);
+            nation13           = &gGameData->nations[gBattle->myNation];
+            nation13->gaia     = 1;
+            nation14           = &gGameData->nations[gBattle->myNation];
+            nation14->bits_210 = nation14->bits_210 & 0xF0003FFF;
+            nation15           = &gGameData->nations[(gBattle->myNation ^ 1)];
+            nation15->gaia     = 0x14;
+            nation16           = &gGameData->nations[(gBattle->myNation ^ 1)];
+            nation16->trent    = 0x1E0;
             break;
         default:
-            temp_r4 = (((u32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0x14) << 0x14) >> 0x1C) * 0x2D0) +
-                      M2C_FIELD(data_02038538, s32 *, 0x28);
-            M2C_FIELD(temp_r4, s32 *, 0x210) = (s32) ((M2C_FIELD(temp_r4, s32 *, 0x210) & ~0x3FFF) | 1);
-            temp_lr = (((u32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0x14) << 0x14) >> 0x1C) * 0x2D0) +
-                      M2C_FIELD(data_02038538, s32 *, 0x28);
-            M2C_FIELD(temp_lr, s32 *, 0x210) = (s32) ((M2C_FIELD(temp_lr, s32 *, 0x210) & 0xF0003FFF) | 0x20000);
-            temp_r4_2 = ((((u32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0x14) << 0x14) >> 0x1C) ^ 1) * 0x2D0) +
-                        M2C_FIELD(data_02038538, s32 *, 0x28);
-            M2C_FIELD(temp_r4_2, s32 *, 0x210) = (s32) ((M2C_FIELD(temp_r4_2, s32 *, 0x210) & ~0x3FFF) | 0xA);
-            temp_r1 = ((((u32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0x14) << 0x14) >> 0x1C) ^ 1) * 0x2D0) +
-                      M2C_FIELD(data_02038538, s32 *, 0x28);
-            M2C_FIELD(temp_r1, s32 *, 0x210) = (s32) ((M2C_FIELD(temp_r1, s32 *, 0x210) & 0xF0003FFF) | 0xF0000);
+            nation17        = &gGameData->nations[gBattle->myNation];
+            nation17->gaia  = 1;
+            nation18        = &gGameData->nations[gBattle->myNation];
+            nation18->trent = 8;
+            nation19        = &gGameData->nations[(gBattle->myNation ^ 1)];
+            nation19->gaia  = 0xA;
+            nation20        = &gGameData->nations[(gBattle->myNation ^ 1)];
+            nation20->trent = 0x3C;
             break;
     }
     SetShisetuLevel(0, 4);
@@ -125,10 +104,10 @@ u32 Scenario17_SetupLevelSettings(void) {
     SetShisetuLevel(9, 0);
     SetLogicNoForShipIn(1, 1);
     SetLogicParaNoForShipIn(1, 6);
-    var_r0 = (u32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0xD0) << 0x1A) >> 0x1F;
-    if (var_r0 != 0) {
-        var_r0                                      = 0x10;
-        M2C_FIELD(data_ov000_0204d468, s32 *, 0x90) = 0x10;
+    result = gBattle->flag_D0_5;
+    if (result != 0) {
+        result                 = 0x10;
+        gBattle->storyProgress = 0x10;
     }
-    return var_r0;
+    return result;
 }

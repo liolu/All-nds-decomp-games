@@ -1,34 +1,34 @@
 /* compiler: 2.0/sp1p5 -profile */
 typedef unsigned char u8;
 typedef short s16;
-typedef struct Obj Obj;
-struct Obj {
-    u8 p0[4];
-    s16 x;
-    s16 y;
-    u8 p8[3];
-    u8 b0 : 1;
-    u8 b1 : 3;
-    u8 b4 : 1;
-    u8 b5 : 3;
-    u8 pc[0x14];
-    Obj *next;
+typedef struct FixedSprite FixedSprite;
+struct FixedSprite {
+    u8 unk_0[4];
+    s16 charNo;
+    s16 charCount;
+    u8 unk_8[3];
+    u8 screen : 1;
+    u8 unk_B_1 : 3;
+    u8 sharedChars : 1;
+    u8 unk_B_5 : 3;
+    u8 unk_C[0x14];
+    FixedSprite *next;
 };
 void ResetVramMapX(int, int, int);
 void OS_FreeToHeap(int, int, void *);
-void DeleteNoAnimeObjOnlyOneSub(Obj **head, Obj *target) {
-    Obj *cur = *head;
-    if (cur != 0) {
-        if (cur == target) {
-            *head = cur->next;
-            if (!target->b4) {
-                ResetVramMapX(target->x, target->y, target->b0);
+void DeleteNoAnimeObjOnlyOneSub(FixedSprite **link, FixedSprite *target) {
+    FixedSprite *sprite = *link;
+    if (sprite != 0) {
+        if (sprite == target) {
+            *link = sprite->next;
+            if (!target->sharedChars) {
+                ResetVramMapX(target->charNo, target->charCount, target->screen);
             }
             if (target != 0) {
                 OS_FreeToHeap(0, -1, target);
             }
-        } else if (cur->next != 0) {
-            DeleteNoAnimeObjOnlyOneSub(&cur->next, target);
+        } else if (sprite->next != 0) {
+            DeleteNoAnimeObjOnlyOneSub(&sprite->next, target);
         }
     }
 }

@@ -1,8 +1,8 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-M2C_UNK DeleteAll_SyouriHaibokuJouken(s32);                   /* extern */
+s32 DeleteAll_SyouriHaibokuJouken(s32);
 
-void delete_SyouriHaibokuJouken(M2C_UNK arg0) {
-    DeleteAll_SyouriHaibokuJouken(arg0);
+void delete_SyouriHaibokuJouken(s32 unused) {
+    DeleteAll_SyouriHaibokuJouken(unused);
 }

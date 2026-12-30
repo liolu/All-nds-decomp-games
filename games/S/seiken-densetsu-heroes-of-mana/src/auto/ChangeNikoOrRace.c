@@ -1,22 +1,6 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
-typedef struct {
-    u8 pad[0x18];
-    u32 p0 : 9;
-    u32 kind : 8;
-    u32 p1 : 15;
-    u32 pad1;
-    u32 q0 : 3;
-    u32 pal : 4;
-    u32 q1 : 25;
-    u8 pad2[0xb0];
-    u32 r0 : 18;
-    u32 niko : 1;
-    u32 r1 : 13;
-    u8 pad3[0x60];
-    s32 heap;
-} G;
-extern G *data_ov000_0204d468;
 void deleteComObjByComno(void *, s32);
 void OS_FreeToHeap(s32, s32, s32);
 void PutNikoCyanIcon(void);
@@ -26,19 +10,19 @@ void Ring_SoundEffect(s32);
 void SetUpNikoChanIcon(void);
 void DeleteUnitRaceIcon(void);
 void ChangeNikoOrRace(void) {
-    u32 k = data_ov000_0204d468->kind;
+    u32 k = gBattle->inputMode;
     if (k != 1 && k != 2) {
     } else {
-        data_ov000_0204d468->niko = data_ov000_0204d468->niko ^ 1;
-        if (data_ov000_0204d468->niko != 0) {
-            deleteComObjByComno((u8 *) data_ov000_0204d468 + 0x78c, 0xffb1);
-            if (data_ov000_0204d468->heap != 0) {
-                OS_FreeToHeap(0, -1, data_ov000_0204d468->heap);
-                data_ov000_0204d468->heap = 0;
+        gBattle->showRaceIcons ^= 1;
+        if (gBattle->showRaceIcons != 0) {
+            deleteComObjByComno((u8 *) gBattle + 0x78c, 0xffb1);
+            if (gBattle->nikoIconGfx != 0) {
+                OS_FreeToHeap(0, -1, gBattle->nikoIconGfx);
+                gBattle->nikoIconGfx = 0;
             }
-            if (data_ov000_0204d468->pal != 0) {
-                ResetObjPalMapX(data_ov000_0204d468->pal, 1, 0);
-                data_ov000_0204d468->pal = 0;
+            if (gBattle->nikoIconPalette != 0) {
+                ResetObjPalMapX(gBattle->nikoIconPalette, 1, 0);
+                gBattle->nikoIconPalette = 0;
             }
             PutUnitRaceIcon();
         } else {

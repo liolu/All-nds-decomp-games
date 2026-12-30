@@ -1,5 +1,4 @@
 /* compiler: 1.2/sp3 */
-/* near start: 37 diffs with profile "1.2/sp3" */
 #include "m2c.h"
 
 s32 recvfrom(s32, u8 *, s32, s32, void *, s32 *);
@@ -32,7 +31,7 @@ typedef struct {
     s32 w28;
 } Obj;
 
-void ProcessIncomingReplies(Obj *o, s32 arg1) {
+void ProcessIncomingReplies(Obj *o, s32 isIcmp) {
     struct {
         u16 pad8;
         u16 hA;
@@ -46,7 +45,7 @@ void ProcessIncomingReplies(Obj *o, s32 arg1) {
     s32 h;
     u8 *bp;
     L.size = 8;
-    if (arg1 != 0) {
+    if (isIcmp != 0) {
         h = o->w24;
     } else {
         h = o->w20;
@@ -62,9 +61,9 @@ void ProcessIncomingReplies(Obj *o, s32 arg1) {
         }
         bp[len] = zero;
         for (n = o->list; n != 0; n = n->next) {
-            if ((arg1 != 0 && (n->flags & 8) && n->w10 == L.wC) || (n->key == L.wC && (n->h4 == L.hA || arg1 != 0)) ||
+            if ((isIcmp != 0 && (n->flags & 8) && n->w10 == L.wC) || (n->key == L.wC && (n->h4 == L.hA || isIcmp != 0)) ||
                 (n->key == o->w28 && (n->flags & 2) && n->w8 == L.wC && n->hC == L.hA)) {
-                if (arg1 != 0) {
+                if (isIcmp != 0) {
                     if (ProcessIncomingICMPReplies(o, n, bp, len) != 0) {
                         break;
                     }

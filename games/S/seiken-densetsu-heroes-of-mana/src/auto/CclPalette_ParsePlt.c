@@ -1,10 +1,11 @@
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-s32 CclPalette_ParsePlt(void *arg0, u16 *arg1) {
-    if (arg1 == NULL) {
+s32 CclPalette_ParsePlt(CclPalette *self, u16 *section) {
+    if (section == NULL) {
         return 0;
     }
-    M2C_FIELD(arg0, u16 *, 4)   = (u16) *arg1;
-    M2C_FIELD(arg0, void **, 8) = (void *) ((u8 *) arg1 + 4);
+    self->count  = (u16) *section;
+    self->colors = (void *) ((u8 *) section + 4);
     return 1;
 }

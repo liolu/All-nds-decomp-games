@@ -1,13 +1,13 @@
 #include "m2c.h"
 
-M2C_UNK DataStream_LoadInto(M2C_UNK, s32);          /* extern */
-s8 DataStream_ReadBool(M2C_UNK);                    /* extern */
-M2C_UNK DataStream_Skip(M2C_UNK, M2C_UNK);      /* extern */
-M2C_UNK SceneEventData_LoadTrigger();                      /* extern */
+s32 DataStream_LoadInto(s32, s32);
+s8 DataStream_ReadBool(s32);
+s32 DataStream_Skip(s32, s32);
+s32 SceneEventData_LoadTrigger();
 
-void UnitShadowData_Load(void *arg0, M2C_UNK arg1) {
+void UnitShadowData_Load(void *self, s32 stream) {
     SceneEventData_LoadTrigger();
-    DataStream_LoadInto(arg1, arg0 + 0x10);
-    M2C_FIELD(arg0, s8 *, 0x1C) = DataStream_ReadBool(arg1);
-    DataStream_Skip(arg1, 3);
+    DataStream_LoadInto(stream, self + 0x10);
+    M2C_FIELD(self, s8 *, 0x1C) = DataStream_ReadBool(stream);
+    DataStream_Skip(stream, 3);
 }

@@ -1,32 +1,32 @@
 #include "m2c.h"
+#include "ov123_state.h"
 
-M2C_UNK OS_KillThread(void *, M2C_UNK);             /* extern */
-M2C_UNK OS_LockMutex(void *);                       /* extern */
-s32 OS_IsThreadTerminated(void *);                          /* extern */
-M2C_UNK OS_UnlockMutex(void *);                      /* extern */
-M2C_UNK SOC_Shutdown(s32, M2C_UNK);          /* extern */
-M2C_UNK WifiSetupSsl_CloseSocket();                      /* extern */
-extern void *data_ov123_020e4780;
+s32 OS_KillThread(void *, s32);
+s32 OS_LockMutex(void *);
+s32 OS_IsThreadTerminated(void *);
+s32 OS_UnlockMutex(void *);
+s32 SOC_Shutdown(s32, s32);
+s32 WifiSetupSsl_CloseSocket();
 
 void WifiSetupSsl_End(void) {
-    s32 temp_r0;
+    s32 socketFd;
 
-    if (data_ov123_020e4780 == NULL) {
+    if (((u8 *) sSsl) == NULL) {
         return;
     }
-    OS_LockMutex(data_ov123_020e4780 + 4);
-    M2C_FIELD(data_ov123_020e4780, s32 *, 0) = (s32) (M2C_FIELD(data_ov123_020e4780, s32 *, 0) | 0x100);
-    temp_r0                                  = M2C_FIELD(data_ov123_020e4780, s32 *, 0x2C);
-    if (temp_r0 >= 0) {
-        SOC_Shutdown(temp_r0, 2);
+    OS_LockMutex(((u8 *) sSsl) + 4);
+    sSsl->flags |= 0x100;
+    socketFd = sSsl->sock;
+    if (socketFd >= 0) {
+        SOC_Shutdown(socketFd, 2);
     }
-    if (OS_IsThreadTerminated(data_ov123_020e4780 + 0x920) == 0) {
-        OS_KillThread(data_ov123_020e4780 + 0x920, 0);
+    if (OS_IsThreadTerminated(((u8 *) sSsl) + 0x920) == 0) {
+        OS_KillThread(((u8 *) sSsl) + 0x920, 0);
     }
-    if (OS_IsThreadTerminated(data_ov123_020e4780 + 0x860) == 0) {
-        OS_KillThread(data_ov123_020e4780 + 0x860, 0);
+    if (OS_IsThreadTerminated(((u8 *) sSsl) + 0x860) == 0) {
+        OS_KillThread(((u8 *) sSsl) + 0x860, 0);
     }
     WifiSetupSsl_CloseSocket();
-    OS_UnlockMutex(data_ov123_020e4780 + 4);
-    data_ov123_020e4780 = NULL;
+    OS_UnlockMutex(((u8 *) sSsl) + 4);
+    sSsl = NULL;
 }

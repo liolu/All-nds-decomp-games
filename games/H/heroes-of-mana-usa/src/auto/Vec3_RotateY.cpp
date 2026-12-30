@@ -20,16 +20,16 @@ typedef struct {
     Fx x;
     Fx y;
     Fx z;
-} VecFx;
+} Vec3fx;
 
 extern "C" Fx Fx32_CosDeg(Fx);
 extern "C" Fx Fx32_Mul(const Fx &, Fx);
 extern "C" Fx Fx32_SinDeg(Fx);
 
-extern "C" void Vec3_RotateY(VecFx *out, VecFx *v, Fx a) {
-    Fx x     = Fx32_Mul(v->x, Fx32_CosDeg(a)) - Fx32_Mul(v->z, Fx32_SinDeg(a));
+extern "C" void Vec3_RotateY(Vec3fx *out, Vec3fx *v, Fx angle) {
+    Fx x     = Fx32_Mul(v->x, Fx32_CosDeg(angle)) - Fx32_Mul(v->z, Fx32_SinDeg(angle));
     s32 y    = v->y.v;
-    Fx z     = Fx32_Mul(v->x, Fx32_SinDeg(a)) + Fx32_Mul(v->z, Fx32_CosDeg(a));
+    Fx z     = Fx32_Mul(v->x, Fx32_SinDeg(angle)) + Fx32_Mul(v->z, Fx32_CosDeg(angle));
     out->x   = x;
     out->y.v = y;
     out->z   = z;

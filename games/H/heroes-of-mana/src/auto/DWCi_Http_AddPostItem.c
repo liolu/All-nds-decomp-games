@@ -10,8 +10,8 @@ typedef struct {
     s32 cnt;
     Buf buf;
 } Ctx;
-extern s8 data_ov123_020dc29c[];
-extern s8 data_ov123_020dc2a0[];
+extern s8 kDwcPostFirstFormat[];
+extern s8 kDwcPostNextFormat[];
 s32 DWCi_Base64Encode(s32, s32, s8 *, s32);
 s32 strlen(s8 *);
 s32 DWCi_Http_GrowBuffer(Ctx *, Buf *, s32);
@@ -22,15 +22,15 @@ s32 DWCi_Http_AddPostItem(Ctx *ctx, s8 *str, s32 a, s32 b) {
     Buf *buf;
     buf = &ctx->buf;
     if (ctx->cnt == 0) {
-        sep = data_ov123_020dc29c;
+        sep = kDwcPostFirstFormat;
     } else {
-        sep = data_ov123_020dc2a0;
+        sep = kDwcPostNextFormat;
     }
-    ctx->cnt = ctx->cnt + 1;
-    n        = DWCi_Base64Encode(a, b, 0, 0);
-    l1       = strlen(sep);
-    need     = n + (l1 - 2 + strlen(str));
-    avail    = buf->end - buf->cur;
+    ctx->cnt += 1;
+    n     = DWCi_Base64Encode(a, b, 0, 0);
+    l1    = strlen(sep);
+    need  = n + (l1 - 2 + strlen(str));
+    avail = buf->end - buf->cur;
     if (need > avail) {
         if (DWCi_Http_GrowBuffer(ctx, buf, need - avail + 1) == 0) {
             return 1;

@@ -1,5 +1,7 @@
 #include "m2c.h"
 
-s32 WifiSetupMessages_GetTextB(s32 arg0) {
-    return arg0 + 0x214;
+s32 WifiSetup_GetLanguage();
+
+s32 WifiSetupMessages_GetTextB(s32 self) {
+    return self + 0x214;
 }

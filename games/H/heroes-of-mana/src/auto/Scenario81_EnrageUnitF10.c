@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-M2C_UNK ObjSet(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK Routine_SoundEffect(M2C_UNK);               /* extern */
+s32 ObjSet(s32, s32, s32, s32);
+s32 Routine_SoundEffect(s32);
 
 void Scenario81_EnrageUnitF10(void) {
     ObjSet(0xF10, 0xE, 0xC, 0);

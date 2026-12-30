@@ -2,8 +2,8 @@
 typedef unsigned int u32;
 typedef unsigned char u8;
 
-extern u32 data_ov123_020da6d0[];
-extern u8 data_ov123_020daa1c[];
+extern u32 sDhcpServerId[];
+extern u8 sDhcpSendBuf[];
 extern void CPS_SocUse(void);
 extern void CPS_SocDatagramMode(void);
 extern void CPS_SocBind(u32 a, u32 b, u32 c);
@@ -19,8 +19,8 @@ void dhcp_release_server(void) {
     u32 r;
     CPS_SocUse();
     CPS_SocDatagramMode();
-    CPS_SocBind(0x44, 0x43, data_ov123_020da6d0[0]);
-    p4  = data_ov123_020daa1c + 0x2a;
+    CPS_SocBind(0x44, 0x43, sDhcpServerId[0]);
+    p4  = sDhcpSendBuf + 0x2a;
     r0  = dhcp_setcommon(p4, 7, 0);
     *r0 = 0xff;
     r2  = r0 + 1;

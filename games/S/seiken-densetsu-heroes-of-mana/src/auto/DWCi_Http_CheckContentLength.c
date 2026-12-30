@@ -18,11 +18,11 @@ void OS_UnlockMutex(void *);
 s32 strlen(void *);
 s8 *strstr(s8 *, void *);
 s32 atol(s8 *);
-extern u8 data_ov123_020d7a20[];
-extern u8 data_ov123_020d7a3c[];
-extern u8 data_ov123_020d7bd8[];
+extern u8 kDwcHeaderEnd[];
+extern u8 kDwcCrLf[];
+extern u8 kDwcContentLength[];
 
-s32 DWCi_Http_CheckContentLength(T *arg0) {
+s32 DWCi_Http_CheckContentLength(T *http) {
     s8 *str;
     S *s;
     s32 off;
@@ -30,26 +30,26 @@ s32 DWCi_Http_CheckContentLength(T *arg0) {
     s8 *q;
     s8 saved;
 
-    str = arg0->s.str;
-    s   = &arg0->s;
-    if (strstr(str, data_ov123_020d7a20) == NULL) {
+    str = http->s.str;
+    s   = &http->s;
+    if (strstr(str, kDwcHeaderEnd) == NULL) {
         return 0;
     }
-    off = (s32) strstr(str, data_ov123_020d7a20) + 4;
-    OS_LockMutex(arg0->mtx);
-    arg0->v34 = s->end - off;
-    OS_UnlockMutex(arg0->mtx);
-    p = strstr(s->str, data_ov123_020d7bd8);
+    off = (s32) strstr(str, kDwcHeaderEnd) + 4;
+    OS_LockMutex(http->mtx);
+    http->v34 = s->end - off;
+    OS_UnlockMutex(http->mtx);
+    p = strstr(s->str, kDwcContentLength);
     if (p == NULL) {
         return 1;
     }
-    p     = p + strlen(data_ov123_020d7bd8);
-    q     = strstr(p, data_ov123_020d7a3c);
+    p += strlen(kDwcContentLength);
+    q     = strstr(p, kDwcCrLf);
     saved = *q;
     *q    = 0;
-    OS_LockMutex(arg0->mtx);
-    arg0->v30 = atol(p);
-    OS_UnlockMutex(arg0->mtx);
+    OS_LockMutex(http->mtx);
+    http->v30 = atol(p);
+    OS_UnlockMutex(http->mtx);
     *q = saved;
     return 1;
 }

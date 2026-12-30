@@ -6,5 +6,5 @@ Scenario4_GetLevelParam98 kind:function(arm,size=0x4c) addr:0x020d05fc
 Scenario4_GetLevelParam9C kind:function(arm,size=0x4c) addr:0x020d0648
 Scenario4_RemoveHeroGear kind:function(arm,size=0x50) addr:0x020d0694
 Scenario4_Main kind:function(arm,size=0x21cc) addr:0x020d06e4
-data_ov009_020d28b0 kind:data(any) addr:0x020d28b0
-data_ov009_020d28cc kind:data(any) addr:0x020d28cc
+gScenario4PartyXTable kind:data(any) addr:0x020d28b0
+gScenario4PartyZTable kind:data(any) addr:0x020d28cc

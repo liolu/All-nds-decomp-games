@@ -10,8 +10,8 @@ extern void PutStringByObj(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32
 extern void PutYesNoIcon(s32, s32, s32, s32, s32);
 extern void deleteUPDOWNIcon(void);
 extern s32 getNameString(s32, s32, s32 *);
-extern u8 *data_ov000_0204d468;
-extern u8 *data_ov000_0204d470;
+extern u8 *gBattle;
+extern u8 *gMessage;
 
 void PutWin_HookTakeOff(s32 a) {
     s32 off;
@@ -19,7 +19,7 @@ void PutWin_HookTakeOff(s32 a) {
     CloseNowInputScMode();
     DeleteUnitStatusParam();
     EndMessageScreenForDS(a);
-    *(u8 *) (data_ov000_0204d470 + 0x474) = 0;
+    *(u8 *) (gMessage + 0x474) = 0;
     deleteUPDOWNIcon();
     InitMessageScreenForDS(a);
     *(volatile s32 *) 0x04000014 = 0;
@@ -30,6 +30,6 @@ void PutWin_HookTakeOff(s32 a) {
         OS_FreeToHeap(0, -1, (void *) p);
     }
     PutYesNoIcon(a, 0x4A, 0x6C, 0xB6, 0x6C);
-    *(u32 *) (data_ov000_0204d468 + 0x14) &= ~0xF8000;
-    *(u32 *) (data_ov000_0204d468 + 0x18) &= 0xFFFE01FF;
+    *(u32 *) (gBattle + 0x14) &= ~0xF8000;
+    *(u32 *) (gBattle + 0x18) &= 0xFFFE01FF;
 }

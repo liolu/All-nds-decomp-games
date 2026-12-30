@@ -1,8 +1,20 @@
 #include "m2c.h"
 
-void KeyingColorCurvePlayer_GetColor(void *arg0, void *arg1) {
-    M2C_FIELD(arg0, u8 *, 0) = (u8) M2C_FIELD(arg1, u8 *, 0x18);
-    M2C_FIELD(arg0, u8 *, 1) = (u8) M2C_FIELD(arg1, u8 *, 0x19);
-    M2C_FIELD(arg0, u8 *, 2) = (u8) M2C_FIELD(arg1, u8 *, 0x1A);
-    M2C_FIELD(arg0, u8 *, 3) = (u8) M2C_FIELD(arg1, u8 *, 0x1B);
+typedef struct {
+    u8 r, g, b, a;
+} Color4;
+
+typedef struct {
+    u8 pad_0[0x18];
+    u8 red;
+    u8 green;
+    u8 blue;
+    u8 alpha;
+} KeyingColorCurvePlayer;
+
+void KeyingColorCurvePlayer_GetColor(Color4 *outColor, KeyingColorCurvePlayer *self) {
+    outColor->r = self->red;
+    outColor->g = self->green;
+    outColor->b = self->blue;
+    outColor->a = self->alpha;
 }

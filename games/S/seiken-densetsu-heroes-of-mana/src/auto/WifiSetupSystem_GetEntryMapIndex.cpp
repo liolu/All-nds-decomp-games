@@ -34,13 +34,13 @@ struct B {
 };
 
 extern "C" {
-extern u8 *data_ov123_020dfca8;
+extern u8 *sWifiSystem;
 u16 WifiSetupSystem_GetEntryMapIndex(s32 arg0);
 }
 
 u16 WifiSetupSystem_GetEntryMapIndex(s32 arg0) {
     void *o;
 
-    o = ((A *) (data_ov123_020dfca8 + 0x328 + 0x2C00))->f21(arg0);
+    o = ((A *) (sWifiSystem + 0x328 + 0x2C00))->f21(arg0);
     return (u16) (((B *) o)->f4() - 0x32);
 }

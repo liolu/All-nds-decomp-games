@@ -1,15 +1,28 @@
 /* compiler: 1.2/sp3  */
 #include "m2c.h"
 
-M2C_UNK NNSi_FndInitHeapHead(); /* extern */
+typedef struct FrmHeapHead {
+    u8 *headAllocator;
+    u8 *tailAllocator;
+    void *state;
+} FrmHeapHead;
 
-void *InitFrameHeap(void *arg0, M2C_UNK arg1, s32 arg2) {
-    void *temp_r4;
+typedef struct HeapHead {
+    u8 pad_0[0x18];
+    u8 *heapStart;
+    u8 *heapEnd;
+    u32 attribute;
+} HeapHead;
 
-    temp_r4 = arg0 + 0x24;
-    NNSi_FndInitHeapHead(arg0, 0x46524D48, temp_r4 + 0xC, arg1, arg2);
-    M2C_FIELD(arg0, s32 *, 0x24) = (s32) M2C_FIELD(arg0, s32 *, 0x18);
-    M2C_FIELD(temp_r4, s32 *, 4) = (s32) M2C_FIELD(arg0, s32 *, 0x1C);
-    M2C_FIELD(temp_r4, s32 *, 8) = 0;
-    return arg0;
+s32 NNSi_FndInitHeapHead();
+
+void *InitFrameHeap(HeapHead *heap, s32 heapEnd, s32 optFlag) {
+    FrmHeapHead *frameHead;
+
+    frameHead = (FrmHeapHead *) (heap + 1);
+    NNSi_FndInitHeapHead(heap, 0x46524D48, frameHead + 1, heapEnd, optFlag);
+    frameHead->headAllocator = heap->heapStart;
+    frameHead->tailAllocator = heap->heapEnd;
+    frameHead->state         = NULL;
+    return heap;
 }

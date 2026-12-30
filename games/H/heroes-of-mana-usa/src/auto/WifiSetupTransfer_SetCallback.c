@@ -1,7 +1,8 @@
 #include "m2c.h"
+#include "ov123_state.h"
 
-extern void *data_ov123_020e45d4;
+extern TransferWork *sTransferWork;
 
-void WifiSetupTransfer_SetCallback(s32 arg0) {
-    M2C_FIELD(data_ov123_020e45d4, s32 *, 0x1E298) = arg0;
+void WifiSetupTransfer_SetCallback(s32 callback2) {
+    sTransferWork->callback = callback2;
 }

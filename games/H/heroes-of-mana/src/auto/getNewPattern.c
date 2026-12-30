@@ -1,71 +1,55 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-typedef struct Pat {
-    s16 id;
-    u16 cnt : 14;
-    u16 type : 2;
-    s32 pos;
-    s32 f8;
-    s32 fC;
-    s32 f10;
-    struct Pat *next;
-} Pat;
-
-typedef struct Req {
+typedef struct AnaFileIds {
+    s32 group;
     s32 kind;
-    s32 mode;
-    s32 id;
-} Req;
+    s32 fileNo;
+} AnaFileIds;
 
-typedef struct Root {
-    u8 pad[0x240];
-    Pat *head;
-} Root;
-
-s32 GetFilePosForSkana(s32, Req *, s32 *);
+s32 GetFilePosForSkana(s32, AnaFileIds *, s32 *);
 void MIi_CpuClear16(s32, void *, s32);
-s32 ReadAnaFile(s32, Req *, s32 *);
-Pat *SearchObjPat();
+s32 ReadAnaFile(s32, AnaFileIds *, s32 *);
+PatternRes *SearchObjPat();
 void *OS_AllocFromHeap(s32, s32, s32);
-extern Root *data_ov000_02051548;
 
-Pat *getNewPattern(s16 id, s32 type) {
-    s32 sp0;
-    Req req;
-    Pat *p;
+PatternRes *getNewPattern(s16 id, s32 type) {
+    s32 fileSize;
+    AnaFileIds ids;
+    PatternRes *pattern;
 
-    p = SearchObjPat();
-    if (p == NULL) {
-        p = OS_AllocFromHeap(0, -1, 0x18);
-        MIi_CpuClear16(0, p, 0x18);
-        p->id   = id;
-        p->cnt  = 1;
-        p->f8   = 0;
-        p->type = type;
+    pattern = SearchObjPat();
+    if (pattern == NULL) {
+        pattern = OS_AllocFromHeap(0, -1, 0x18);
+        MIi_CpuClear16(0, pattern, 0x18);
+        pattern->patternNo   = id;
+        pattern->refCount    = 1;
+        pattern->unk_8       = 0;
+        pattern->archiveType = type;
         switch (type) {
             case 0:
-                req.kind = 3;
+                ids.group = 3;
                 break;
             case 1:
-                req.kind = 0xA;
+                ids.group = 0xA;
                 break;
             case 2:
             default:
-                req.kind = 9;
+                ids.group = 9;
                 break;
         }
-        req.mode                  = 1;
-        req.id                    = id;
-        p->pos                    = GetFilePosForSkana(3, &req, &sp0);
-        req.mode                  = 3;
-        p->fC                     = ReadAnaFile(3, &req, &sp0);
-        req.mode                  = 2;
-        p->f10                    = ReadAnaFile(3, &req, &sp0);
-        p->next                   = data_ov000_02051548->head;
-        data_ov000_02051548->head = p;
+        ids.kind                 = 1;
+        ids.fileNo               = id;
+        pattern->filePos         = GetFilePosForSkana(3, &ids, &fileSize);
+        ids.kind                 = 3;
+        pattern->fileData        = ReadAnaFile(3, &ids, &fileSize);
+        ids.kind                 = 2;
+        pattern->unk_10          = ReadAnaFile(3, &ids, &fileSize);
+        pattern->next            = gBattle->patternList_ptr;
+        gBattle->patternList_ptr = pattern;
     } else {
-        p->cnt = p->cnt + 1;
+        pattern->refCount += 1;
     }
-    return p;
+    return pattern;
 }

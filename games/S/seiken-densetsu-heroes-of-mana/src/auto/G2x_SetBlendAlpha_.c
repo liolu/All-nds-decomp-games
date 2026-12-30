@@ -1,5 +1,5 @@
 #include "m2c.h"
 
-void G2x_SetBlendAlpha_(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    *arg0 = arg1 | 0x40 | (arg2 << 8) | ((arg3 | (arg4 << 8)) << 0x10);
+void G2x_SetBlendAlpha_(s32 *reg, s32 plane1, s32 plane2, s32 ev1, s32 ev2) {
+    *reg = plane1 | 0x40 | (plane2 << 8) | ((ev1 | (ev2 << 8)) << 0x10);
 }

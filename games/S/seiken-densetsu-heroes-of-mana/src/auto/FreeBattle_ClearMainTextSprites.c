@@ -1,17 +1,10 @@
 #include "m2c.h"
-
-typedef struct {
-    s32 unk0;
-    s16 unk4;
-    u16 pad;
-} E;
+#include "ov120_state.h"
 
 typedef struct {
     u8 pad[0x410];
-    E arr[12][8];
-} D;
-
-extern D data_ov120_020ef63c;
+    FreeBattleNameSpriteMain rows[12][8];
+} FreeBattleTextRows;
 
 void FreeBattle_ClearMainTextSprites(void) {
     s32 i;
@@ -19,8 +12,8 @@ void FreeBattle_ClearMainTextSprites(void) {
 
     for (i = 0; i < 12; i++) {
         for (j = 0; j < 8; j++) {
-            data_ov120_020ef63c.arr[i][j].unk0 = 0x200;
-            data_ov120_020ef63c.arr[i][j].unk4 = 0;
+            (*(FreeBattleTextRows *) &sFreeBattleWork).rows[i][j].attr01 = 0x200;
+            (*(FreeBattleTextRows *) &sFreeBattleWork).rows[i][j].attr2  = 0;
         }
     }
 }

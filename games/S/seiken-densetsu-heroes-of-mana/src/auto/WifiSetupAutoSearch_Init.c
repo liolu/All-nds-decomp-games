@@ -1,19 +1,19 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK WifiSetupBusyIcon_Create(M2C_UNK);               /* extern */
-M2C_UNK WifiSetupMessage_Show(M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK WifiSetup_PrintMessage(M2C_UNK);               /* extern */
-M2C_UNK WifiSetupBanner_Show(M2C_UNK);               /* extern */
-M2C_UNK WifiSetupBackground_LoadSlotHeader();                      /* extern */
-M2C_UNK WifiSetupApp_SetStateFunc(M2C_UNK *);             /* extern */
-M2C_UNK WifiSetupAutoSearch_LoadGraphics();                      /* extern */
-M2C_UNK WifiSetupSound_Play(M2C_UNK);               /* extern */
-extern s8 data_ov123_020dfb44;
-extern M2C_UNK WifiSetupAutoSearch_FadeIn;
+s32 WifiSetupBusyIcon_Create(s32);
+s32 WifiSetupMessage_Show(s32, s32, s32);
+s32 WifiSetup_PrintMessage(s32);
+s32 WifiSetupBanner_Show(s32);
+s32 WifiSetupBackground_LoadSlotHeader();
+s32 WifiSetupApp_SetStateFunc(s32 *);
+s32 WifiSetupAutoSearch_LoadGraphics();
+s32 WifiSetupSound_Play(s32);
+extern s8 sAutoSearchNext;
+extern s32 WifiSetupAutoSearch_FadeIn;
 
 void WifiSetupAutoSearch_Init(void) {
-    data_ov123_020dfb44 = 0;
+    sAutoSearchNext = 0;
     WifiSetupAutoSearch_LoadGraphics();
     WifiSetupBackground_LoadSlotHeader();
     WifiSetupMessage_Show(0x37, -1, 0);

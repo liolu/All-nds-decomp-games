@@ -2,9 +2,9 @@
 typedef unsigned int u32;
 typedef unsigned char u8;
 
-extern u8 *data_ov110_020e3da0;
+extern u8 *sMovieWork;
 
 void AlarmIntrForMovie(void) {
-    u8 *p = data_ov110_020e3da0;
+    u8 *p = sMovieWork;
     *(u32 *) (p + 0x104) |= 0x4;
 }

@@ -1,7 +1,7 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-extern M2C_UNK sPrioList;
+extern s32 sPrioList;
 
 void *NNS_FndGetNextListObject(void *list, void *prev);
 

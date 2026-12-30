@@ -1,16 +1,6 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
-
-typedef struct G {
-    u8 pad[0x2260];
-    s32 st;
-    u8 pad2[7];
-    u8 b26b;
-    u8 pad3[0x2280 - 0x226c];
-    u16 h2280;
-} G;
-
-extern G *data_ov123_020da660;
+#include "ov123_state.h"
 
 u32 OS_DisableInterrupts(void);
 void OS_RestoreInterrupts(u32);
@@ -26,17 +16,17 @@ void WcmWmcbReset(void);
 
 s32 WCM_TerminateAsync(void) {
     u32 irq;
-    G *g;
+    WcmWork *g;
     u16 *st;
     s32 r;
 
     irq = OS_DisableInterrupts();
-    g   = data_ov123_020da660;
+    g   = wcmWork2;
     if (g == 0) {
         OS_RestoreInterrupts(irq);
         return 1;
     }
-    switch (g->st) {
+    switch (g->phase) {
         case 13:
             OS_RestoreInterrupts(irq);
             return 2;
@@ -45,7 +35,7 @@ s32 WCM_TerminateAsync(void) {
             return 0;
         case 6:
             WcmSetPhase(0xd);
-            data_ov123_020da660->h2280 = 9;
+            wcmWork2->state = 9;
             OS_RestoreInterrupts(irq);
             return 3;
         default:
@@ -54,9 +44,9 @@ s32 WCM_TerminateAsync(void) {
         case 3:
         case 9:
         case 12:
-            if (g->b26b == 1) {
+            if (g->unk_226B == 1) {
                 WcmSetPhase(0xd);
-                data_ov123_020da660->h2280 = 9;
+                wcmWork2->state = 9;
                 goto done3;
             }
             st = WMi_GetStatusAddress();
@@ -66,7 +56,7 @@ s32 WCM_TerminateAsync(void) {
                     r = WM_Finish();
                     if (r == 0) {
                         WcmSetPhase(1);
-                        data_ov123_020da660->h2280 = 0;
+                        wcmWork2->state = 0;
                         OS_RestoreInterrupts(irq);
                         return 0;
                     }
@@ -78,14 +68,14 @@ s32 WCM_TerminateAsync(void) {
                     r = WM_PowerOff(WcmWmcbCommon);
                     break;
                 default:
-                    data_ov123_020da660->b26b = 1;
-                    r                         = WM_Reset(WcmWmcbReset);
+                    wcmWork2->unk_226B = 1;
+                    r                  = WM_Reset(WcmWmcbReset);
                     break;
             }
             switch (r) {
                 case 2:
                     WcmSetPhase(0xd);
-                    data_ov123_020da660->h2280 = 9;
+                    wcmWork2->state = 9;
                     goto done3;
                 case 8:
                     OS_RestoreInterrupts(irq);

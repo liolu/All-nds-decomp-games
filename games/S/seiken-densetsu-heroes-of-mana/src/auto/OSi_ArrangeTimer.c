@@ -1,3 +1,4 @@
+#include "hwregs.h"
 #include "m2c.h"
 
 typedef struct Alarm {
@@ -29,7 +30,7 @@ void OSi_ArrangeTimer(void) {
     u8 *d;
     Alarm *nx;
 
-    *(volatile u16 *) 0x04000106 = 0;
+    *(volatile u16 *) REG_TM1CNT_H_ADDR = 0;
     OS_DisableIrqMask(0x10);
     d = (u8 *) &SDK_AUTOLOAD_DTCM_START;
     *(u32 *) (d + 0x3ff8) |= 0x10;

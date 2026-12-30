@@ -1,6 +1,6 @@
 Scenario52_SetupBattle kind:function(arm,size=0x15c) addr:0x020cb260
 Scenario52_SetEnemyAiOrder kind:function(arm,size=0x50) addr:0x020cb3bc
 Scenario52_Main kind:function(arm,size=0x388) addr:0x020cb40c
-data_ov057_020cb794 kind:data(any) addr:0x020cb794
+gScenario52PartyXTable kind:data(any) addr:0x020cb794
 data_ov057_020cb79c kind:data(any) addr:0x020cb79c ambiguous
-data_ov057_020cb7b0 kind:data(any) addr:0x020cb7b0
+gScenario52PartyZTable kind:data(any) addr:0x020cb7b0

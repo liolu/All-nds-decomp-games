@@ -1,10 +1,17 @@
 #include "m2c.h"
 
-M2C_UNK WorldMap_SolveCubicSpline(s32, void *);           /* extern */
+typedef struct Spline3D {
+    u8 axis[3][0x2AC];
+    u8 pad_804[0x8];
+    u32 flags;
+    s32 pointCount;
+} Spline3D;
 
-void WorldMap_BuildSpline3D(void *arg0) {
-    WorldMap_SolveCubicSpline(M2C_FIELD(arg0, s32 *, 0x810), arg0);
-    WorldMap_SolveCubicSpline(M2C_FIELD(arg0, s32 *, 0x810), arg0 + 0x2AC);
-    WorldMap_SolveCubicSpline(M2C_FIELD(arg0, s32 *, 0x810), arg0 + 0x558);
-    M2C_FIELD(arg0, s32 *, 0x80C) = (s32) (M2C_FIELD(arg0, s32 *, 0x80C) | 2);
+s32 WorldMap_SolveCubicSpline(s32, void *);
+
+void WorldMap_BuildSpline3D(Spline3D *spline) {
+    WorldMap_SolveCubicSpline(spline->pointCount, spline->axis[0]);
+    WorldMap_SolveCubicSpline(spline->pointCount, spline->axis[1]);
+    WorldMap_SolveCubicSpline(spline->pointCount, spline->axis[2]);
+    spline->flags |= 2;
 }

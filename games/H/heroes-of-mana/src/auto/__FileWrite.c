@@ -1,13 +1,13 @@
 #include "m2c.h"
 
-s32 __fwrite(M2C_UNK, M2C_UNK, s32, s32);
+s32 __fwrite(s32, s32, s32, s32);
 
-s32 __FileWrite(s32 arg0, M2C_UNK arg1, s32 arg2) {
-    s32 var_r5;
+s32 __FileWrite(s32 file, s32 buffer, s32 len) {
+    s32 result;
 
-    var_r5 = arg0;
-    if (arg2 != __fwrite(arg1, 1, arg2, var_r5)) {
-        var_r5 = 0;
+    result = file;
+    if (len != __fwrite(buffer, 1, len, result)) {
+        result = 0;
     }
-    return var_r5;
+    return result;
 }

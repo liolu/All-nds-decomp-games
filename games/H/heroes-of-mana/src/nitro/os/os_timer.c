@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-extern u16 data_02038970;
+extern u16 OSi_TimerReserved;
 
-void OSi_SetTimerReserved(s32 arg0) {
-    data_02038970 |= 1 << arg0;
+void OSi_SetTimerReserved(s32 timerNo) {
+    OSi_TimerReserved |= 1 << timerNo;
 }

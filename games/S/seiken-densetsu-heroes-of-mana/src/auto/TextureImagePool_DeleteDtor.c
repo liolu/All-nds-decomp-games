@@ -1,10 +1,11 @@
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-M2C_UNK MSL_OperatorDelete(void *);                      /* extern */
-M2C_UNK MSL_OperatorDeleteArray(s32);                         /* extern */
+s32 MSL_OperatorDelete(void *);
+s32 MSL_OperatorDeleteArray(s32);
 
-void *TextureImagePool_DeleteDtor(void *arg0) {
-    MSL_OperatorDeleteArray(M2C_FIELD(arg0, s32 *, 0xC));
-    MSL_OperatorDelete(arg0);
-    return arg0;
+void *TextureImagePool_DeleteDtor(TextureImagePool *self) {
+    MSL_OperatorDeleteArray(self->unk_C);
+    MSL_OperatorDelete(self);
+    return self;
 }

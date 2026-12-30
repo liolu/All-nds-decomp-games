@@ -65,7 +65,7 @@ s32 SOCLi_ExecWriteCommand(Obj2504 *o, u8 *src, s32 len, s32 off, u16 a4, s32 a5
         pkt->dst1 = base + off;
         pkt->len1 = len;
         pkt->dst2 = 0;
-        off       = off + len;
+        off += len;
         pkt->len2 = 0;
     } else {
         pkt->dst1 = base + off;

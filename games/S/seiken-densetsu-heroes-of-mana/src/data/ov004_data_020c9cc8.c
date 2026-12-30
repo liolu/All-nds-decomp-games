@@ -17,27 +17,27 @@ extern u8 SceneEvent_GetId[];
 extern u8 SceneEvent_GetFlag[];
 extern u8 SceneEvent_GetArg[];
 
-u32 data_ov004_020c9cc8[4]  = {(u32) &BattleEffectDataClass_GetName, (u32) &BattleEffectDataClass_CreateInstance, 0x00000000,
-                               0x00000000};
-u32 data_ov004_020c9cd8[8]  = {(u32) &BattleEffectData_Destruct,
-                               (u32) &BattleEffectData_DeleteDtor,
-                               (u32) &BattleEffectData_TouchStatic,
-                               (u32) &SharedPtrCtrl_DisposeNoop,
-                               (u32) &SharedPtrCtrl_GetDeleterNull,
-                               (u32) &BattleEffectData_Load,
-                               0x00000000,
-                               0x00000000};
-u32 data_ov004_020c9cf8[14] = {(u32) &SceneEvent_Destruct,
-                               (u32) &SceneEvent_DeleteDtor,
-                               (u32) &SharedPtrCtrl_GetZero,
-                               (u32) &SharedPtrCtrl_DisposeNoop,
-                               (u32) &SharedPtrCtrl_GetDeleterNull,
-                               (u32) &SceneEvent_GetType,
-                               (u32) &SceneEvent_GetId,
-                               (u32) &SceneEvent_GetFlag,
-                               (u32) &SceneEvent_GetArg,
-                               0x00000000,
-                               0x00000000,
-                               0x00000000,
-                               0x00000000,
-                               0x00000000};
+u32 data_ov004_020c9cc8[4] = {(u32) &BattleEffectDataClass_GetName, (u32) &BattleEffectDataClass_CreateInstance, 0x00000000,
+                              0x00000000};
+u32 gBattleEffectDataVtable[8] = {(u32) &BattleEffectData_Destruct,
+                                  (u32) &BattleEffectData_DeleteDtor,
+                                  (u32) &BattleEffectData_TouchStatic,
+                                  (u32) &SharedPtrCtrl_DisposeNoop,
+                                  (u32) &SharedPtrCtrl_GetDeleterNull,
+                                  (u32) &BattleEffectData_Load,
+                                  0x00000000,
+                                  0x00000000};
+u32 gSceneEventVtable[14]      = {(u32) &SceneEvent_Destruct,
+                                  (u32) &SceneEvent_DeleteDtor,
+                                  (u32) &SharedPtrCtrl_GetZero,
+                                  (u32) &SharedPtrCtrl_DisposeNoop,
+                                  (u32) &SharedPtrCtrl_GetDeleterNull,
+                                  (u32) &SceneEvent_GetType,
+                                  (u32) &SceneEvent_GetId,
+                                  (u32) &SceneEvent_GetFlag,
+                                  (u32) &SceneEvent_GetArg,
+                                  0x00000000,
+                                  0x00000000,
+                                  0x00000000,
+                                  0x00000000,
+                                  0x00000000};

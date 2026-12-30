@@ -50,7 +50,7 @@ s32 NNS_G2dArrangeOBJ1D(Ov123Oam *oam, s32 w, s32 h, s32 x, s32 y, s32 mode, s32
 
     wl    = (w >= 8) ? 3 : 0x1F - MATH_CountLeadingZerosInline(w);
     hl    = (h >= 8) ? 3 : 0x1F - MATH_CountLeadingZerosInline(h);
-    e     = &data_ov123_020d4eac[hl][wl];
+    e     = &sObjShapeTable[hl][wl];
     sw    = e->x;
     sh    = e->y;
     fw    = w & (-1 << sw);

@@ -39,7 +39,7 @@ extern u32 tcp_send_rst(s32, void *, u32, s32);
 extern u32 tcp_send_finack(void *, s32);
 extern u32 tcp_send_ack(void *, s32);
 extern Con *find_socket(void);
-void dt_ack(s32 arg0, Pkt *arg1, u32 arg2) {
+void dt_ack(s32 ipHeader, Pkt *tcpHeader, u32 length) {
     u32 r;
     u16 w4;
     s32 seq;
@@ -50,26 +50,27 @@ void dt_ack(s32 arg0, Pkt *arg1, u32 arg2) {
     s32 save;
     u32 n;
     s32 full;
-    n = arg2;
+    n = length;
     c = find_socket();
     if (c == 0) {
-        tcp_send_rst(arg0, arg1, n, 0);
+        tcp_send_rst(ipHeader, tcpHeader, n, 0);
         return;
     }
-    flags  = arg1->b0D;
-    c->f30 = ((u16) (((s32) arg1->w8 >> 8) | (arg1->w8 << 8)) << 16) | (u16) (((s32) arg1->wA >> 8) | (arg1->wA << 8));
-    w4     = arg1->w4;
-    w6     = arg1->w6;
-    seq    = ((u16) (((s32) w4 >> 8) | (w4 << 8)) << 16) | (u16) (((s32) w6 >> 8) | (w6 << 8));
+    flags  = tcpHeader->b0D;
+    c->f30 = ((u16) (((s32) tcpHeader->w8 >> 8) | (tcpHeader->w8 << 8)) << 16) |
+             (u16) (((s32) tcpHeader->wA >> 8) | (tcpHeader->wA << 8));
+    w4  = tcpHeader->w4;
+    w6  = tcpHeader->w6;
+    seq = ((u16) (((s32) w4 >> 8) | (w4 << 8)) << 16) | (u16) (((s32) w6 >> 8) | (w6 << 8));
     if (c->mode == 4 && c->f24 != seq) {
         tcp_send_ack(c, 0);
         return;
     }
-    c->f2C = ((s32) arg1->w0E >> 8) | (arg1->w0E << 8);
+    c->f2C = ((s32) tcpHeader->w0E >> 8) | (tcpHeader->w0E << 8);
     switch (c->mode) {
         case 0:
         case 2:
-            r = tcp_send_rst(arg0, arg1, n, 0);
+            r = tcp_send_rst(ipHeader, tcpHeader, n, 0);
             break;
         case 3:
             c->mode = 4;
@@ -80,8 +81,8 @@ void dt_ack(s32 arg0, Pkt *arg1, u32 arg2) {
             }
             if (n != 0) {
                 case 4:
-                    c->f34 = c->f34 + 1;
-                    r      = c->f3C - c->f44;
+                    c->f34 += 1;
+                    r = c->f3C - c->f44;
                     if (n > r) {
                         full = 0;
                         n    = r;
@@ -90,9 +91,9 @@ void dt_ack(s32 arg0, Pkt *arg1, u32 arg2) {
                     }
                     if (n != 0) {
                         save = OS_DisableInterrupts();
-                        MI_CpuCopy8((u8 *) arg1 + (arg1->b0C & 0xF0) / 4, c->buf + c->f44, n);
-                        c->f44 = c->f44 + n;
-                        c->f24 = c->f24 + n;
+                        MI_CpuCopy8((u8 *) tcpHeader + (tcpHeader->b0C & 0xF0) / 4, c->buf + c->f44, n);
+                        c->f44 += n;
+                        c->f24 += n;
                         OS_RestoreInterrupts(save);
                         r = c->wake;
                         if (r == 2) {
@@ -102,8 +103,8 @@ void dt_ack(s32 arg0, Pkt *arg1, u32 arg2) {
                     }
                     if (full != 0 && (r = flags & 1, r != 0)) {
                         c->mode = 6;
-                        c->f24  = c->f24 + 1;
-                        r       = tcp_send_finack(c, 0);
+                        c->f24 += 1;
+                        r = tcp_send_finack(c, 0);
                         if (n == 0) {
                             r = c->wake;
                             if (r == 2) {
@@ -119,7 +120,7 @@ void dt_ack(s32 arg0, Pkt *arg1, u32 arg2) {
         case 7:
         case 8:
             if (flags & 1) {
-                c->f24 = c->f24 + (n + 1);
+                c->f24 += n + 1;
                 tcp_send_ack(c, 0);
                 c->mode = 0;
                 r       = c->wake;
@@ -129,7 +130,7 @@ void dt_ack(s32 arg0, Pkt *arg1, u32 arg2) {
                 }
             } else {
                 if (n != 0) {
-                    c->f24 = c->f24 + n;
+                    c->f24 += n;
                     tcp_send_ack(c, 0);
                 }
                 r       = 8;
@@ -149,7 +150,7 @@ void dt_ack(s32 arg0, Pkt *arg1, u32 arg2) {
         case 1:
         case 5:
             if (flags & 1) {
-                c->f24 = c->f24 + 1;
+                c->f24 += 1;
             }
             r = tcp_send_ack(c, 0);
             break;

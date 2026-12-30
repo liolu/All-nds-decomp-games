@@ -1,18 +1,18 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-s32 MB_StartParentFromIdle(M2C_UNK);                /* extern */
-M2C_UNK OS_Terminate();                            /* extern */
-M2C_UNK DWCi_MOV_MBP_ChangeState(M2C_UNK);               /* extern */
-s32 DWCi_MOV_MBP_RegistFile(M2C_UNK);                   /* extern */
+s32 MB_StartParentFromIdle(s32);
+s32 OS_Terminate();
+s32 DWCi_MOV_MBP_ChangeState(s32);
+s32 DWCi_MOV_MBP_RegistFile(s32);
 
-void DWCi_MOV_MBP_Start(M2C_UNK arg0, M2C_UNK arg1) {
+void DWCi_MOV_MBP_Start(s32 gameRegistry, s32 tgid) {
     DWCi_MOV_MBP_ChangeState(2);
-    if (MB_StartParentFromIdle(arg1) != 0) {
+    if (MB_StartParentFromIdle(tgid) != 0) {
         DWCi_MOV_MBP_ChangeState(7);
         return;
     }
-    if (DWCi_MOV_MBP_RegistFile(arg0) != 0) {
+    if (DWCi_MOV_MBP_RegistFile(gameRegistry) != 0) {
         return;
     }
     OS_Terminate();

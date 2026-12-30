@@ -1,30 +1,18 @@
+#include "game_state.h"
 #include "m2c.h"
-typedef struct {
-    u8 p0[0x1b4];
-    u32 a, b, c, d, e, f;
-    u8 p1[0x1e0 - 0x1cc];
-    u32 g, h;
-    u8 p2[0x20c - 0x1e8];
-    u32 i;
-    u8 p3[0x214 - 0x210];
-    u32 j;
-    u8 p4[0x21c - 0x218];
-    u32 k;
-} G;
-extern G *data_ov000_02051548;
 void SceneCamera_BackupSceneState(u32 *o) {
-    G *g  = data_ov000_02051548;
-    o[1]  = g->a;
-    o[2]  = g->b;
-    o[3]  = g->c;
-    g     = data_ov000_02051548;
-    o[4]  = g->d;
-    o[5]  = g->e;
-    o[6]  = g->f;
-    o[7]  = data_ov000_02051548->g;
-    o[8]  = data_ov000_02051548->i;
-    o[9]  = data_ov000_02051548->h;
-    o[10] = data_ov000_02051548->j;
-    o[11] = *(u32 *) ((u8 *) data_ov000_02051548 + 0x1e8);
-    o[12] = data_ov000_02051548->k;
+    BattleState *g = gBattle;
+    o[1]           = g->cameraTargetX;
+    o[2]           = g->cameraTargetY;
+    o[3]           = g->cameraTargetZ;
+    g              = gBattle;
+    o[4]           = g->cameraDestX;
+    o[5]           = g->cameraDestY;
+    o[6]           = g->cameraDestZ;
+    o[7]           = gBattle->cameraYaw;
+    o[8]           = gBattle->yawTarget;
+    o[9]           = gBattle->cameraPitch;
+    o[10]          = gBattle->pitchTarget;
+    o[11]          = *(u32 *) ((u8 *) gBattle + 0x1e8);
+    o[12]          = gBattle->distanceTarget;
 }

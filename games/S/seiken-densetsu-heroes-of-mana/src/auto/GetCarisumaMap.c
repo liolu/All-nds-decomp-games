@@ -1,11 +1,6 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
-typedef struct G {
-    u8 pad[0x508];
-    u32 *a;
-    u32 *b;
-} G;
-extern G *data_ov000_0204d468;
 u32 GetCarisumaMap(s32 x, s32 y, s32 sel) {
     u32 *q;
     u32 *p;
@@ -15,12 +10,12 @@ u32 GetCarisumaMap(s32 x, s32 y, s32 sel) {
     if (x >= 0 && x < 40 && y >= 0 && y < 40) {
         if (sel != 0) {
             off = y * 40;
-            q   = data_ov000_0204d468->a;
-            p   = data_ov000_0204d468->b;
+            q   = (u32 *) gBattle->auraMap;
+            p   = (u32 *) gBattle->auraMap2;
         } else {
             off = y * 40;
-            q   = data_ov000_0204d468->b;
-            p   = data_ov000_0204d468->a;
+            q   = (u32 *) gBattle->auraMap2;
+            p   = (u32 *) gBattle->auraMap;
         }
         hi = (q + off)[x];
         lo = (p + off)[x];

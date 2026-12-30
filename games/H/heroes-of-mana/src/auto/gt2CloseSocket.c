@@ -1,9 +1,9 @@
 #include "m2c.h"
 
-M2C_UNK gt2CloseAllConnectionsHard();                      /* extern */
-M2C_UNK gti2CloseSocket(M2C_UNK);               /* extern */
+s32 gt2CloseAllConnectionsHard();
+s32 gti2CloseSocket(s32);
 
-void gt2CloseSocket(M2C_UNK arg0) {
+void gt2CloseSocket(s32 socket) {
     gt2CloseAllConnectionsHard();
-    gti2CloseSocket(arg0);
+    gti2CloseSocket(socket);
 }

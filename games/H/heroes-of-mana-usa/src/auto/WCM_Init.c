@@ -9,11 +9,11 @@ extern void OS_InitTick(void);
 extern u16 OS_IsAlarmAvailable(void);
 extern void OS_InitAlarm(void);
 extern void OS_CreateAlarm(void *);
-extern u8 *data_ov123_020df160;
+extern u8 *wcmWork2;
 
 s32 WCM_Init(u8 *buf, u32 size) {
     s32 irq = OS_DisableInterrupts();
-    if (data_ov123_020df160 != 0) {
+    if (wcmWork2 != 0) {
         OS_RestoreInterrupts(irq);
         return 1;
     }
@@ -29,14 +29,14 @@ s32 WCM_Init(u8 *buf, u32 size) {
         OS_RestoreInterrupts(irq);
         return 6;
     }
-    data_ov123_020df160                     = buf;
-    *(s32 *) (buf + 0x2260)                 = 1;
-    *(u16 *) (data_ov123_020df160 + 0x2280) = 0;
-    *(u16 *) (data_ov123_020df160 + 0x2268) = 0;
-    *(u8 *) (data_ov123_020df160 + 0x226a)  = 0;
-    *(u8 *) (data_ov123_020df160 + 0x226b)  = 0;
-    *(u16 *) (data_ov123_020df160 + 0x2282) = 0;
-    *(u16 *) (data_ov123_020df160 + 0x22f8) = 0;
+    wcmWork2                     = buf;
+    *(s32 *) (buf + 0x2260)      = 1;
+    *(u16 *) (wcmWork2 + 0x2280) = 0;
+    *(u16 *) (wcmWork2 + 0x2268) = 0;
+    *(u8 *) (wcmWork2 + 0x226a)  = 0;
+    *(u8 *) (wcmWork2 + 0x226b)  = 0;
+    *(u16 *) (wcmWork2 + 0x2282) = 0;
+    *(u16 *) (wcmWork2 + 0x22f8) = 0;
     WcmInitOption();
     WCMi_InitCpsif();
     if (OS_IsTickAvailable() == 0) {
@@ -45,7 +45,7 @@ s32 WCM_Init(u8 *buf, u32 size) {
     if (OS_IsAlarmAvailable() == 0) {
         OS_InitAlarm();
     }
-    OS_CreateAlarm(data_ov123_020df160 + 0x22cc);
+    OS_CreateAlarm(wcmWork2 + 0x22cc);
     OS_RestoreInterrupts(irq);
     return 0;
 }

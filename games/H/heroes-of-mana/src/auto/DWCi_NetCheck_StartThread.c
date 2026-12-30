@@ -1,17 +1,17 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
+#include "ov123_state.h"
 
-M2C_UNK OS_CreateThread(void *, M2C_UNK *, void *, void *, s32, s32); /* extern */
-M2C_UNK OS_WakeupThreadDirect(void *);              /* extern */
-s32 OS_IsThreadTerminated(void *);                          /* extern */
-extern void *data_ov123_020e1694;
-extern M2C_UNK DWCi_NetCheck_Thread;
+s32 OS_CreateThread(void *, s32 *, void *, void *, s32, s32);
+s32 OS_WakeupThreadDirect(void *);
+s32 OS_IsThreadTerminated(void *);
+extern s32 DWCi_NetCheck_Thread;
 
 void DWCi_NetCheck_StartThread(void) {
-    if ((M2C_FIELD(data_ov123_020e1694, s32 *, 0x1188) != 0) && (OS_IsThreadTerminated(data_ov123_020e1694 + 0x111C) == 0)) {
+    if ((sNetCheckWork->unk_1188 != 0) && (OS_IsThreadTerminated(((u8 *) sNetCheckWork) + 0x111C) == 0)) {
         return;
     }
-    OS_CreateThread(data_ov123_020e1694 + 0x111C, &DWCi_NetCheck_Thread, data_ov123_020e1694, data_ov123_020e1694 + 0x1000,
-                    0x1000, 0x10);
-    OS_WakeupThreadDirect(data_ov123_020e1694 + 0x111C);
+    OS_CreateThread(((u8 *) sNetCheckWork) + 0x111C, &DWCi_NetCheck_Thread, ((u8 *) sNetCheckWork),
+                    ((u8 *) sNetCheckWork) + 0x1000, 0x1000, 0x10);
+    OS_WakeupThreadDirect(((u8 *) sNetCheckWork) + 0x111C);
 }

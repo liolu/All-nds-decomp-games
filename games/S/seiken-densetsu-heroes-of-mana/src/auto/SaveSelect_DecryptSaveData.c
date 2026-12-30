@@ -1,20 +1,20 @@
 #include "m2c.h"
 
-void SaveSelect_DecryptSaveData(void *arg0) {
-    s32 var_lr;
-    u32 temp_r1;
-    u8 temp_r3;
-    u32 var_r4;
-    void *temp_ip;
+void SaveSelect_DecryptSaveData(void *saveData) {
+    s32 i;
+    u32 seed;
+    u8 byte;
+    u32 key;
+    void *ptr;
 
-    var_lr  = 0;
-    temp_r1 = (u32) (M2C_FIELD(arg0, s32 *, 4) << 8) >> 0x18;
-    var_r4  = 0;
+    i    = 0;
+    seed = GET_BITS(((s32 *) saveData)[1], 16, 8);
+    key  = 0;
     do {
-        temp_ip = arg0 + var_lr;
-        temp_r3 = M2C_FIELD(temp_ip, u8 *, 0x10);
-        var_lr += 1;
-        M2C_FIELD(temp_ip, u8 *, 0x10) = (u8) (temp_r3 - (u8) temp_r1 - (u8) var_r4);
-        var_r4 += (u8) temp_r1;
-    } while (var_lr < 0x7FF0);
+        ptr  = saveData + i;
+        byte = ((u8 *) ptr)[0x10];
+        i += 1;
+        ((u8 *) ptr)[0x10] = (u8) (byte - (u8) seed - (u8) key);
+        key += (u8) seed;
+    } while (i < 0x7FF0);
 }

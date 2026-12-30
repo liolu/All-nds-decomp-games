@@ -5,7 +5,7 @@ extern void WifiSetupSound_Play(s32);
 extern void WifiSetupMethodMenu_HighlightSelection(void);
 extern void WifiSetupApp_SetStateFunc(void *);
 extern void WifiSetupMethodMenu_Exit(void);
-extern u8 data_ov123_020e4680;
+extern u8 sMethodMenuExitFlag;
 void WifiSetupMethodMenu_CheckButtons(void) {
     switch (WifiSetupButtonBar_GetSelected()) {
         case 0:
@@ -14,7 +14,7 @@ void WifiSetupMethodMenu_CheckButtons(void) {
         case 1:
             WifiSetupSound_Play(6);
             WifiSetupMethodMenu_HighlightSelection();
-            data_ov123_020e4680 = 1;
+            sMethodMenuExitFlag = 1;
             break;
         default:
             return;

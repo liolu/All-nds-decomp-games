@@ -1,5 +1,5 @@
 Scenario65_SetupBattle kind:function(arm,size=0x194) addr:0x020d0140
 Scenario65_Main kind:function(arm,size=0x4d0) addr:0x020d02d4
-data_ov070_020d07a4 kind:data(any) addr:0x020d07a4
+gScenario65PartyXTable kind:data(any) addr:0x020d07a4
 data_ov070_020d07ac kind:data(any) addr:0x020d07ac ambiguous
-data_ov070_020d07c0 kind:data(any) addr:0x020d07c0
+gScenario65PartyZTable kind:data(any) addr:0x020d07c0

@@ -1,7 +1,7 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-extern u8 *data_ov123_020da660;
+extern u8 *wcmWork2;
 
 s32 OS_DisableInterrupts(void);
 void OS_RestoreInterrupts(s32);
@@ -16,11 +16,11 @@ s32 WCM_ConnectAsync(u8 *a, u8 *b, void *cb) {
     s32 old, r;
 
     old = OS_DisableInterrupts();
-    if (data_ov123_020da660 == NULL) {
+    if (wcmWork2 == NULL) {
         OS_RestoreInterrupts(old);
         return 1;
     }
-    switch (*(s32 *) (data_ov123_020da660 + 0x2260)) {
+    switch (*(s32 *) (wcmWork2 + 0x2260)) {
         case 3:
             if (a == NULL) {
                 OS_RestoreInterrupts(old);
@@ -35,18 +35,18 @@ s32 WCM_ConnectAsync(u8 *a, u8 *b, void *cb) {
                     OS_RestoreInterrupts(old);
                     return 1;
                 }
-                data_ov123_020da660[0x2250] = b[0];
-                data_ov123_020da660[0x2251] = b[1];
-                if (data_ov123_020da660[0x2250] == 0) {
-                    MI_CpuFill8(data_ov123_020da660 + 0x2200, 0, 0x50);
+                wcmWork2[0x2250] = b[0];
+                wcmWork2[0x2251] = b[1];
+                if (wcmWork2[0x2250] == 0) {
+                    MI_CpuFill8(wcmWork2 + 0x2200, 0, 0x50);
                 } else {
-                    MI_CpuCopy8(b + 2, data_ov123_020da660 + 0x2200, 0x50);
+                    MI_CpuCopy8(b + 2, wcmWork2 + 0x2200, 0x50);
                 }
             } else {
-                MI_CpuFill8(data_ov123_020da660 + 0x2200, 0, 0x52);
+                MI_CpuFill8(wcmWork2 + 0x2200, 0, 0x52);
             }
-            MI_CpuCopy8(a, data_ov123_020da660 + 0x2140, 0xc0);
-            *(u16 *) (data_ov123_020da660 + 0x2170) = *(u16 *) (data_ov123_020da660 + 0x216e) | 3;
+            MI_CpuCopy8(a, wcmWork2 + 0x2140, 0xc0);
+            *(u16 *) (wcmWork2 + 0x2170) = *(u16 *) (wcmWork2 + 0x216e) | 3;
             WCM_UpdateOption(cb);
             break;
         case 8:
@@ -63,7 +63,7 @@ s32 WCM_ConnectAsync(u8 *a, u8 *b, void *cb) {
     switch (r) {
         case 2:
             WcmSetPhase(8);
-            *(u16 *) (data_ov123_020da660 + 0x2280) = 5;
+            *(u16 *) (wcmWork2 + 0x2280) = 5;
             break;
         case 8:
             OS_RestoreInterrupts(old);

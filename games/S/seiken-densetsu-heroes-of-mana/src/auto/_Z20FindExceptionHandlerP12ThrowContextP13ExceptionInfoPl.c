@@ -38,7 +38,7 @@ s32 _Z17IsInSpecificationPcP16ex_specification(s32, s32 *);
 void _Z16HandleUnexpectedP12ThrowContextP13ExceptionInfoP16ex_specificationPc(P *, A *, s32 *, u8 *);
 void _ZSt9terminatev(void);
 
-u8 *_Z20FindExceptionHandlerP12ThrowContextP13ExceptionInfoPl(P *p, A *a, s32 arg2) {
+u8 *_Z20FindExceptionHandlerP12ThrowContextP13ExceptionInfoPl(P *p, A *a, s32 outOffset) {
     St st;
     s32 s0;
     s32 s4;
@@ -71,7 +71,7 @@ u8 *_Z20FindExceptionHandlerP12ThrowContextP13ExceptionInfoPl(P *p, A *a, s32 ar
                 t   = st.a.s;
                 s10 = t[1] | (t[2] << 8) | (t[3] << 16) | (t[4] << 24);
                 _Z20__DecodeSignedNumberPcPl(_Z22__DecodeUnsignedNumberPcPm(t + 5, &s14), &s18);
-                if (__throw_catch_compare(p->b.w[0], s10, arg2) != 0) {
+                if (__throw_catch_compare(p->b.w[0], s10, outOffset) != 0) {
                     goto done;
                 }
                 break;

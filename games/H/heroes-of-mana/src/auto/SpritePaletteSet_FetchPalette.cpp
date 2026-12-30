@@ -1,34 +1,34 @@
 typedef int s32;
 
-struct VA {
+struct PooledPalette {
     virtual void f0();
     virtual void f1();
     virtual void f2();
     virtual void f3();
     virtual void f4();
-    virtual void f5(VA *, s32);
-    virtual void *f6(s32);
+    virtual void Insert(PooledPalette *, s32);
+    virtual void *Acquire(s32);
     virtual void f7();
-    virtual void f8(s32, s32);
+    virtual void UploadColors(s32, s32);
 };
 
-extern "C" VA *TexturePltPool_GetInstance(VA *, s32);
+extern "C" PooledPalette *TexturePltPool_GetInstance(PooledPalette *, s32);
 extern "C" void *MSL_OperatorNew(s32);
-extern "C" VA *Palette16_Construct(void *, s32);
+extern "C" PooledPalette *Palette16_Construct(void *, s32);
 
-extern "C" void *SpritePaletteSet_FetchPalette(VA *obj, s32 p) {
-    VA *x;
-    VA *y;
+extern "C" void *SpritePaletteSet_FetchPalette(PooledPalette *set, s32 data) {
+    PooledPalette *pool;
+    PooledPalette *palette;
 
-    x = TexturePltPool_GetInstance(obj, p);
-    y = (VA *) x->f6(p);
-    if (y == 0) {
-        y = (VA *) MSL_OperatorNew(0x1C);
-        if (y != 0) {
-            y = Palette16_Construct(y, -1);
+    pool    = TexturePltPool_GetInstance(set, data);
+    palette = (PooledPalette *) pool->Acquire(data);
+    if (palette == 0) {
+        palette = (PooledPalette *) MSL_OperatorNew(0x1C);
+        if (palette != 0) {
+            palette = Palette16_Construct(palette, -1);
         }
-        y->f8(0x10, p);
-        x->f5(y, p);
+        palette->UploadColors(0x10, data);
+        pool->Insert(palette, data);
     }
-    return y;
+    return palette;
 }

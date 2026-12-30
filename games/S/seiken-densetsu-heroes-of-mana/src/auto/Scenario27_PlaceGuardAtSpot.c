@@ -1,47 +1,46 @@
-#include "m2c.h"
+#include "game_state.h"
 
-M2C_UNK ObjSet(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK Routine_SoundEffect(s32);                   /* extern */
-s32 GetUnitStatus(s32);                       /* extern */
-extern s32 data_ov000_0204d468;
+s32 ObjSet(s32, s32, s32, s32);
+s32 Routine_SoundEffect(s32);
+s32 GetUnitStatus(s32);
 
-void Scenario27_PlaceGuardAtSpot(s32 arg0) {
-    u32 temp_r0;
+void Scenario27_PlaceGuardAtSpot(s32 guardNo) {
+    u32 spot;
 
-    if ((GetUnitStatus(arg0 + 0xEFE) != 2) && (GetUnitStatus(arg0 + 0xEFE) != 3)) {
+    if ((GetUnitStatus(guardNo + 0xEFE) != 2) && (GetUnitStatus(guardNo + 0xEFE) != 3)) {
         return;
     }
-    temp_r0 = M2C_FIELD((data_ov000_0204d468 + (arg0 * 4)), u32 *, 0x40);
-    switch (temp_r0) {
+    spot = (&gBattle->scriptVar0)[guardNo];
+    switch (spot) {
         case 0:
             Routine_SoundEffect(0x27A);
-            ObjSet(arg0 + 0xEFE, 7, 0x10, 0xC);
-            ObjSet(arg0 + 0xEFE, 3, 4, 0);
+            ObjSet(guardNo + 0xEFE, 7, 0x10, 0xC);
+            ObjSet(guardNo + 0xEFE, 3, 4, 0);
             return;
         case 1:
             Routine_SoundEffect(0x27A);
-            ObjSet(arg0 + 0xEFE, 7, 0xB, 0x1A);
-            ObjSet(arg0 + 0xEFE, 3, 0, 0);
+            ObjSet(guardNo + 0xEFE, 7, 0xB, 0x1A);
+            ObjSet(guardNo + 0xEFE, 3, 0, 0);
             return;
         case 2:
             Routine_SoundEffect(0x27A);
-            ObjSet(arg0 + 0xEFE, 7, 0x1E, 0xA);
-            ObjSet(arg0 + 0xEFE, 3, 4, 0);
+            ObjSet(guardNo + 0xEFE, 7, 0x1E, 0xA);
+            ObjSet(guardNo + 0xEFE, 3, 4, 0);
             return;
         case 3:
             Routine_SoundEffect(0x27A);
-            ObjSet(arg0 + 0xEFE, 7, 0x1E, 0x1B);
-            ObjSet(arg0 + 0xEFE, 3, 6, 0);
+            ObjSet(guardNo + 0xEFE, 7, 0x1E, 0x1B);
+            ObjSet(guardNo + 0xEFE, 3, 6, 0);
             return;
         case 4:
             Routine_SoundEffect(0x27A);
-            ObjSet(arg0 + 0xEFE, 7, 7, 0xC);
-            ObjSet(arg0 + 0xEFE, 3, 4, 0);
+            ObjSet(guardNo + 0xEFE, 7, 7, 0xC);
+            ObjSet(guardNo + 0xEFE, 3, 4, 0);
             return;
         case 5:
             Routine_SoundEffect(0x27A);
-            ObjSet(arg0 + 0xEFE, 7, 0x15, 0x13);
-            ObjSet(arg0 + 0xEFE, 3, 0, 0);
+            ObjSet(guardNo + 0xEFE, 7, 0x15, 0x13);
+            ObjSet(guardNo + 0xEFE, 3, 0, 0);
             return;
         default:
             return;

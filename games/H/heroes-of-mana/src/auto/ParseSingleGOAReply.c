@@ -13,7 +13,7 @@ struct A {
     void (*fn)(A *, s32, B *, s32);
     s32 arg;
 };
-extern u8 data_ov123_020dbd34[];
+extern u8 kSbKeyFinal[];
 s32 strstr(s32, void *);
 void SBServerParseKeyVals(B *, s32);
 s32 current_time(void);
@@ -21,7 +21,7 @@ void FIFORemove(void *, B *);
 
 void ParseSingleGOAReply(A *a, B *b, s32 c) {
     s32 on;
-    if (strstr(c, data_ov123_020dbd34) != 0) {
+    if (strstr(c, kSbKeyFinal) != 0) {
         on = 1;
     } else {
         on = 0;

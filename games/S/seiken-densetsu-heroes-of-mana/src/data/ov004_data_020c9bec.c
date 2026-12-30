@@ -8,8 +8,8 @@ extern u8 SceneCamera_DrawFadeOverlay[];
 extern u8 BattleUnit_Destruct[];
 extern u8 BattleUnit_DeleteDtor[];
 extern u8 BattleUnit_GetUnitIndex[];
-extern u8 BattleUnit_SetSide[];
-extern u8 BattleUnit_GetSide[];
+extern u8 BattleUnit_SetShadowEnabled[];
+extern u8 BattleUnit_GetShadowEnabled[];
 extern u8 BattleUnit_SetAnim[];
 extern u8 BattleUnit_GetAnim[];
 extern u8 BattleUnit_SetColor[];
@@ -33,38 +33,38 @@ extern u8 BattleUnit_Update[];
 extern u8 BattleUnit_Draw[];
 extern u8 BattleUnit_MarkColorDirty[];
 
-u32 data_ov004_020c9bec[6]  = {(u32) &SceneCamera_Destruct,
-                               (u32) &SceneCamera_DeleteDtor,
-                               (u32) &SceneCamera_Update,
-                               (u32) &SceneCamera_DrawFadeOverlay,
-                               0x00000000,
-                               0x00000000};
-u32 data_ov004_020c9c04[29] = {(u32) &BattleUnit_Destruct,
-                               (u32) &BattleUnit_DeleteDtor,
-                               (u32) &BattleUnit_GetUnitIndex,
-                               (u32) &BattleUnit_SetSide,
-                               (u32) &BattleUnit_GetSide,
-                               (u32) &BattleUnit_SetAnim,
-                               (u32) &BattleUnit_GetAnim,
-                               (u32) &BattleUnit_SetColor,
-                               (u32) &BattleUnit_GetColor,
-                               (u32) &BattleUnit_SetVisibleFlag,
-                               (u32) &BattleUnit_GetVisibleFlag,
-                               (u32) &BattleUnit_SetPosition,
-                               (u32) &BattleUnit_GetPosition,
-                               (u32) &BattleUnit_ReadScenePosition,
-                               (u32) &BattleUnit_GetOrigin,
-                               (u32) &BattleUnit_SetDirection,
-                               (u32) &BattleUnit_GetDirection,
-                               (u32) &BattleUnit_GetAxisRight,
-                               (u32) &BattleUnit_GetAxisUp,
-                               (u32) &BattleUnit_GetAxisForward,
-                               (u32) &BattleUnit_SetRotation,
-                               (u32) &BattleUnit_GetRotation,
-                               (u32) &BattleUnit_SetRenderOffset,
-                               (u32) &BattleUnit_GetRenderOffset,
-                               (u32) &BattleUnit_Update,
-                               (u32) &BattleUnit_Draw,
-                               (u32) &BattleUnit_MarkColorDirty,
-                               0x00000000,
-                               0x00000000};
+u32 gSceneCameraVtable[6] = {(u32) &SceneCamera_Destruct,
+                             (u32) &SceneCamera_DeleteDtor,
+                             (u32) &SceneCamera_Update,
+                             (u32) &SceneCamera_DrawFadeOverlay,
+                             0x00000000,
+                             0x00000000};
+u32 gBattleUnitVtable[29] = {(u32) &BattleUnit_Destruct,
+                             (u32) &BattleUnit_DeleteDtor,
+                             (u32) &BattleUnit_GetUnitIndex,
+                             (u32) &BattleUnit_SetShadowEnabled,
+                             (u32) &BattleUnit_GetShadowEnabled,
+                             (u32) &BattleUnit_SetAnim,
+                             (u32) &BattleUnit_GetAnim,
+                             (u32) &BattleUnit_SetColor,
+                             (u32) &BattleUnit_GetColor,
+                             (u32) &BattleUnit_SetVisibleFlag,
+                             (u32) &BattleUnit_GetVisibleFlag,
+                             (u32) &BattleUnit_SetPosition,
+                             (u32) &BattleUnit_GetPosition,
+                             (u32) &BattleUnit_ReadScenePosition,
+                             (u32) &BattleUnit_GetOrigin,
+                             (u32) &BattleUnit_SetDirection,
+                             (u32) &BattleUnit_GetDirection,
+                             (u32) &BattleUnit_GetAxisRight,
+                             (u32) &BattleUnit_GetAxisUp,
+                             (u32) &BattleUnit_GetAxisForward,
+                             (u32) &BattleUnit_SetRotation,
+                             (u32) &BattleUnit_GetRotation,
+                             (u32) &BattleUnit_SetRenderOffset,
+                             (u32) &BattleUnit_GetRenderOffset,
+                             (u32) &BattleUnit_Update,
+                             (u32) &BattleUnit_Draw,
+                             (u32) &BattleUnit_MarkColorDirty,
+                             0x00000000,
+                             0x00000000};

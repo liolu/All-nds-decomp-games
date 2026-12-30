@@ -1,9 +1,9 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK WifiSetupSystemInfo_CheckButtons();                      /* extern */
-M2C_UNK WifiSetupSystemInfo_Update();                      /* extern */
-M2C_UNK WifiSetupSystemInfo_HandleInput();                      /* extern */
+s32 WifiSetupSystemInfo_CheckButtons();
+s32 WifiSetupSystemInfo_Update();
+s32 WifiSetupSystemInfo_HandleInput();
 
 void WifiSetupSystemInfo_Main(void) {
     WifiSetupSystemInfo_HandleInput();

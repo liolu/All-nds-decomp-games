@@ -11,14 +11,14 @@ extern u8 PivotMotionEventData_DeleteDtor[];
 extern u8 PivotMotionEventDataClass_CreateInstance[];
 extern u8 PivotMotionEventDataClass_GetName[];
 
-u32 data_ov004_020ca2d0[4] = {(u32) &PivotMotionEventDataClass_GetName, (u32) &PivotMotionEventDataClass_CreateInstance,
-                              0x00000000, 0x00000000};
-u32 data_ov004_020ca2e0[9] = {(u32) &PivotMotionEventData_Destruct,
-                              (u32) &PivotMotionEventData_DeleteDtor,
-                              (u32) &PivotMotionEventData_TouchStatic,
-                              (u32) &SharedPtrCtrl_DisposeNoop,
-                              (u32) &SharedPtrCtrl_GetDeleterNull,
-                              (u32) &PivotMotionEventData_Load,
-                              (u32) &PivotMotionEventData_CreateEvent,
-                              0x00000000,
-                              0x00000000};
+u32 gPivotMotionEventDataClassVtable[4] = {(u32) &PivotMotionEventDataClass_GetName,
+                                           (u32) &PivotMotionEventDataClass_CreateInstance, 0x00000000, 0x00000000};
+u32 gPivotMotionEventDataVtable[9]      = {(u32) &PivotMotionEventData_Destruct,
+                                           (u32) &PivotMotionEventData_DeleteDtor,
+                                           (u32) &PivotMotionEventData_TouchStatic,
+                                           (u32) &SharedPtrCtrl_DisposeNoop,
+                                           (u32) &SharedPtrCtrl_GetDeleterNull,
+                                           (u32) &PivotMotionEventData_Load,
+                                           (u32) &PivotMotionEventData_CreateEvent,
+                                           0x00000000,
+                                           0x00000000};

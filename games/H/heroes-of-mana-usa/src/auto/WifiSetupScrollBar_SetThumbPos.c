@@ -1,10 +1,9 @@
 #include "m2c.h"
+#include "ov123_state.h"
 
-M2C_UNK WifiSetupOamBlock_SetPosition(s32, M2C_UNK, u16, s32); /* extern */
-extern void *data_ov123_020e46a8;
+s32 WifiSetupOamBlock_SetPosition(s32, s32, u16, s32);
 
-void WifiSetupScrollBar_SetThumbPos(s8 arg0) {
-    WifiSetupOamBlock_SetPosition(M2C_FIELD(data_ov123_020e46a8, s32 *, 0), -1, M2C_FIELD(data_ov123_020e46a8, u16 *, 0x10),
-                                  arg0 + M2C_FIELD(data_ov123_020e46a8, u16 *, 0x12));
-    M2C_FIELD(data_ov123_020e46a8, s8 *, 0x1A) = arg0;
+void WifiSetupScrollBar_SetThumbPos(s8 thumbPos) {
+    WifiSetupOamBlock_SetPosition(sScrollBar->thumbOam, -1, sScrollBar->x, thumbPos + sScrollBar->y);
+    sScrollBar->thumbPos_s8 = thumbPos;
 }

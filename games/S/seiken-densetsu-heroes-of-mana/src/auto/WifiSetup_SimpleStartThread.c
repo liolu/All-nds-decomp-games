@@ -1,24 +1,24 @@
 /* compiler: 1.2/sp2p3 -thumb */
 #include "m2c.h"
 
-M2C_UNK WifiSetup_NotifyState();                      /* extern */
-s32 WifiSetup_RunSession();                          /* extern */
-M2C_UNK WifiSetupLink_DisconnectAp();                      /* extern */
-extern s32 data_ov123_020d8df0;
-extern s32 data_ov123_020de528;
-extern s32 data_ov123_020de568;
+s32 WifiSetup_NotifyState();
+s32 WifiSetup_RunSession();
+s32 WifiSetupLink_DisconnectAp();
+extern s32 sSimpleStartDeadline;
+extern s32 sSimpleStartStatus;
+extern s32 sSimpleStartResult;
 
 void WifiSetup_SimpleStartThread(void) {
-    s32 temp_r0;
+    s32 result;
 
-    temp_r0             = WifiSetup_RunSession();
-    data_ov123_020de568 = temp_r0;
+    result             = WifiSetup_RunSession();
+    sSimpleStartResult = result;
     WifiSetupLink_DisconnectAp();
-    if (temp_r0 == 1) {
-        data_ov123_020de528 = 6;
+    if (result == 1) {
+        sSimpleStartStatus = 6;
     } else {
-        data_ov123_020de528 = 7;
+        sSimpleStartStatus = 7;
     }
-    data_ov123_020d8df0 = -1;
+    sSimpleStartDeadline = -1;
     WifiSetup_NotifyState();
 }

@@ -1,11 +1,11 @@
 #include "m2c.h"
 
-M2C_UNK DWCi_Auth_FormatFields(M2C_UNK, M2C_UNK *);    /* extern */
-M2C_UNK DWCi_BM_GetWiFiInfo(M2C_UNK *);             /* extern */
+s32 DWCi_Auth_FormatFields(s32, s32 *);
+s32 DWCi_BM_GetWiFiInfo(s32 *);
 
-void DWCi_Auth_FormatFieldsFromBM(M2C_UNK arg0) {
-    u8 sp0[24];
+void DWCi_Auth_FormatFieldsFromBM(s32 fields) {
+    u8 wifiInfo[24];
 
-    DWCi_BM_GetWiFiInfo(sp0);
-    DWCi_Auth_FormatFields(arg0, sp0);
+    DWCi_BM_GetWiFiInfo(wifiInfo);
+    DWCi_Auth_FormatFields(fields, wifiInfo);
 }

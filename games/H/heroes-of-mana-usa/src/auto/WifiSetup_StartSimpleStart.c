@@ -15,56 +15,56 @@ s32 WifiSetup_GetTimeMs(void);
 s32 WifiSetupLink_Open(s32);
 void WifiSetup_SimpleStartThread(void *);
 
-extern u32 data_ov123_020dd558;
-extern s32 data_ov123_020dd55c;
+extern u32 sSimpleStartWorkSize;
+extern s32 sSimpleStartDeadline;
 extern s32 data_ov123_020dd560;
-extern u8 *(*data_ov123_020e3014)(u32);
-extern s32 data_ov123_020e301c;
-extern s32 data_ov123_020e3020;
-extern u8 *data_ov123_020e3040;
-extern s32 data_ov123_020e3048;
-extern s32 data_ov123_020e3074;
-extern s32 data_ov123_020e3084;
-extern s32 data_ov123_020e3088;
+extern u8 *(*sSetupAlloc)(u32);
+extern s32 sSetupFree;
+extern s32 sSimpleStartCancel;
+extern u8 *sSimpleStartWork;
+extern s32 sSimpleStartStatus;
+extern s32 sSimpleStartThreadActive;
+extern s32 sSimpleStartRunning;
+extern s32 sSimpleStartResult;
 extern s32 data_ov123_020e308c;
-extern OSThread data_ov123_020e3148;
-extern Blk data_ov123_020e3208;
+extern OSThread sSimpleStartThread;
+extern Blk sSimpleStartOutput;
 
 s32 WifiSetup_StartSimpleStart(u32 prio, s32 a1, s32 a2, u8 *(*alloc)(u32), s32 a4, u32 size) {
     s32 r;
 
-    if (data_ov123_020e3048 >= 1 && data_ov123_020e3048 <= 5) {
+    if (sSimpleStartStatus >= 1 && sSimpleStartStatus <= 5) {
         return -10;
     }
-    data_ov123_020dd560 = a1;
-    data_ov123_020e3048 = 7;
-    data_ov123_020e308c = a2;
-    data_ov123_020e3014 = alloc;
-    data_ov123_020e301c = a4;
-    data_ov123_020dd558 = size;
-    r                   = WifiSetupLink_Open(a1);
-    data_ov123_020e3084 = 1;
+    data_ov123_020dd560  = a1;
+    sSimpleStartStatus   = 7;
+    data_ov123_020e308c  = a2;
+    sSetupAlloc          = alloc;
+    sSetupFree           = a4;
+    sSimpleStartWorkSize = size;
+    r                    = WifiSetupLink_Open(a1);
+    sSimpleStartRunning  = 1;
     if (r < 0) {
-        data_ov123_020e3088 = r;
+        sSimpleStartResult = r;
         return r;
     }
-    data_ov123_020e3040 = data_ov123_020e3014(data_ov123_020dd558);
-    if (data_ov123_020e3040 == 0) {
-        data_ov123_020e3088 = -1;
+    sSimpleStartWork = sSetupAlloc(sSimpleStartWorkSize);
+    if (sSimpleStartWork == 0) {
+        sSimpleStartResult = -1;
         return -1;
     }
     if (OS_IsThreadAvailable() != 1) {
-        data_ov123_020e3088 = -9;
+        sSimpleStartResult = -9;
         return -9;
     }
-    OS_CreateThread(&data_ov123_020e3148, WifiSetup_SimpleStartThread, 0, data_ov123_020e3040 + (data_ov123_020dd558 & ~7),
-                    data_ov123_020dd558, prio);
-    data_ov123_020e3048 = 1;
-    data_ov123_020dd55c = WifiSetup_GetTimeMs() + 60000;
-    data_ov123_020e3020 = 0;
-    __builtin__clear(&data_ov123_020e3208, sizeof(Blk));
+    OS_CreateThread(&sSimpleStartThread, WifiSetup_SimpleStartThread, 0, sSimpleStartWork + (sSimpleStartWorkSize & ~7),
+                    sSimpleStartWorkSize, prio);
+    sSimpleStartStatus   = 1;
+    sSimpleStartDeadline = WifiSetup_GetTimeMs() + 60000;
+    sSimpleStartCancel   = 0;
+    __builtin__clear(&sSimpleStartOutput, sizeof(Blk));
     WifiSetup_NotifyState();
-    OS_WakeupThreadDirect(&data_ov123_020e3148);
-    data_ov123_020e3074 = 1;
+    OS_WakeupThreadDirect(&sSimpleStartThread);
+    sSimpleStartThreadActive = 1;
     return 1;
 }

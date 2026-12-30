@@ -5,13 +5,13 @@ s32 DWCi_GetState(void);
 void DWCi_StopLogin(s32, s32);
 void DWCi_StopFriendProcess(s32, s32);
 void DWCi_StopMatching(s32, s32);
-u32 DWCi_HandleQR2Error(u32 arg0) {
+u32 DWCi_HandleQR2Error(u32 qr2Error) {
     s32 b;
     s32 a;
-    if (arg0 == 0) {
+    if (qr2Error == 0) {
         return 0U;
     }
-    switch (arg0) {
+    switch (qr2Error) {
         case 1:
             a = 6;
             b = -0x32;
@@ -47,5 +47,5 @@ u32 DWCi_HandleQR2Error(u32 arg0) {
             DWCi_SetError(a, b - 0x16F30);
             break;
     }
-    return arg0;
+    return qr2Error;
 }

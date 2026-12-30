@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-extern M2C_UNK data_ov004_020c85c8;
+extern M2C_UNK sKeyingMotionDataClassName;
 
-M2C_UNK *KeyingMotionDataClass_GetName(void) {
-    return &data_ov004_020c85c8;
+s32 *KeyingMotionDataClass_GetName(void) {
+    return &sKeyingMotionDataClassName;
 }

@@ -44,7 +44,7 @@ typedef struct C {
     s32 x1a34;
 } C;
 
-extern s32 data_ov123_020df220;
+extern s32 sMyIp;
 extern u8 data_ov123_020dc13c[];
 
 void DWCi_Http_RegisterSocket(C *);
@@ -132,7 +132,7 @@ void DWCi_Http_Thread(C *c) {
     buf->x8 = buf->x0 + buf->xc;
     start   = OS_GetTick();
     do {
-        if (data_ov123_020df220 == 0) {
+        if (sMyIp == 0) {
             c->state = 5;
             goto end;
         }

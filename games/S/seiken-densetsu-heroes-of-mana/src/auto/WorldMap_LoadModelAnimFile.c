@@ -1,206 +1,206 @@
 #include "m2c.h"
 
 typedef struct {
-    u32 w0;
-    u16 h4;
-    u16 h6;
-    u16 h8;
-    u16 ha;
-    u32 wc;
-    u16 h10;
-    u16 h12;
-    u16 h14;
-    u16 h16;
-    u32 w18;
-    u16 h1c;
-    u16 h1e;
-    u16 h20;
-    u16 h22;
-    u32 w24;
-    u16 h28;
-    u16 h2a;
-    u16 h2c;
-    u16 h2e;
-    u32 w30;
-    u16 h34;
-    u16 h36;
-    u16 h38;
-    u16 h3a;
-    u32 w3c;
-    u16 h40;
-    u16 h42;
-    u16 h44;
-    u16 h46;
-    u32 w48;
-    u16 h4c;
-    u16 h4e;
-    u16 h50;
-    u16 h52;
-    u32 w54;
-    u16 h58;
-    u16 h5a;
-    u16 h5c;
-    u16 h5e;
-    u32 w60;
-    u16 h64;
-    u16 h66;
-    u16 h68;
-    u16 h6a;
-    u32 w6c;
-} Rec;
+    u32 header;
+    u16 track0Step;
+    u16 track0Length;
+    u16 track0FirstKey;
+    u16 track0Time;
+    u32 track0Value;
+    u16 track1Step;
+    u16 track1Length;
+    u16 track1FirstKey;
+    u16 track1Time;
+    u32 track1Value;
+    u16 track2Step;
+    u16 track2Length;
+    u16 track2FirstKey;
+    u16 track2Time;
+    u32 track2Value;
+    u16 track3Step;
+    u16 track3Length;
+    u16 track3FirstKey;
+    u16 track3Time;
+    u32 track3Value;
+    u16 track4Step;
+    u16 track4Length;
+    u16 track4FirstKey;
+    u16 track4Time;
+    u32 track4Value;
+    u16 track5Step;
+    u16 track5Length;
+    u16 track5FirstKey;
+    u16 track5Time;
+    u32 track5Value;
+    u16 track6Step;
+    u16 track6Length;
+    u16 track6FirstKey;
+    u16 track6Time;
+    u32 track6Value;
+    u16 track7Step;
+    u16 track7Length;
+    u16 track7FirstKey;
+    u16 track7Time;
+    u32 track7Value;
+    u16 track8Step;
+    u16 track8Length;
+    u16 track8FirstKey;
+    u16 track8Time;
+    u32 track8Value;
+} AnimNode;
 
 typedef struct {
-    s32 w0;
-    s32 w4;
-    s32 w8;
-    s32 wc;
-    s32 w10;
-    s32 w14;
-    s32 w18;
-    s32 w1c;
-    s32 w20;
-    s32 *a24;
-    s32 w28;
-    s32 *a2c;
-    s32 w30;
-    s32 *a34;
-    s32 w38;
-    Rec *a3c;
-} Hdr;
+    s32 header0;
+    s32 header1;
+    s32 header2;
+    s32 header3;
+    s32 header4;
+    s32 header5;
+    s32 header6;
+    s32 header7;
+    s32 keyCount0;
+    s32 *keys0;
+    s32 keyCount1;
+    s32 *keys1;
+    s32 keyCount2;
+    s32 *keys2;
+    s32 nodeCount;
+    AnimNode *nodes;
+} ModelAnim;
 
 typedef struct {
-    u32 b0 : 1;
-    u32 b1 : 1;
-    u32 rest : 30;
-    u8 pad4[0x4c - 4];
-    Hdr *p4c;
-} Ctx;
+    u32 loaded : 1;
+    u32 animated : 1;
+    u32 unk_bits : 30;
+    u8 pad_4[0x4c - 4];
+    ModelAnim *anim;
+} Model;
 
 typedef struct {
     u8 pad0[0x24];
-    s32 start;
-    s32 end;
+    s32 top;
+    s32 bottom;
     u8 pad2c[0x48 - 0x2c];
-} Fs;
+} FsFile;
 
-extern char *data_ov111_020e70a4[];
+extern char *gWorldMapModelPathTable[];
 
-extern void FS_InitFile(Fs *f);
-extern s32 FS_OpenFile(Fs *f, char *path);
+extern void FS_InitFile(FsFile *f);
+extern s32 FS_OpenFile(FsFile *f, char *path);
 extern void *OS_AllocFromHeap(s32 a, s32 b, s32 c);
-extern s32 FS_ReadFile(Fs *f, void *buf, s32 n);
+extern s32 FS_ReadFile(FsFile *f, void *buf, s32 n);
 extern void DC_FlushRange(void *p, s32 n);
 extern void OS_FreeToHeap(s32 a, s32 b, void *p);
-extern void FS_CloseFile(Fs *f);
+extern void FS_CloseFile(FsFile *f);
 
-void WorldMap_LoadModelAnimFile(s32 idx, Ctx *o) {
-    Fs fs;
-    char *path = data_ov111_020e70a4[idx];
+void WorldMap_LoadModelAnimFile(s32 modelNo, Model *model) {
+    FsFile file;
+    char *path = gWorldMapModelPathTable[modelNo];
     s32 size;
-    s32 n;
+    s32 readSize;
     s32 i;
-    s32 *buf;
-    s32 *src;
-    u8 *sr;
-    if (!o->b0) {
+    s32 *data;
+    s32 *words;
+    u8 *record;
+    if (!model->loaded) {
         return;
     }
-    FS_InitFile(&fs);
-    if (!FS_OpenFile(&fs, path)) {
+    FS_InitFile(&file);
+    if (!FS_OpenFile(&file, path)) {
         return;
     }
-    size = fs.end - fs.start;
-    buf  = OS_AllocFromHeap(0, -1, size);
-    if (buf != 0) {
-        n = FS_ReadFile(&fs, buf, size);
-        DC_FlushRange(buf, n);
-        o->b1       = 1;
-        o->p4c      = OS_AllocFromHeap(0, -1, 0x40);
-        o->p4c->w0  = buf[0];
-        o->p4c->w4  = buf[1];
-        o->p4c->w8  = buf[2];
-        o->p4c->wc  = buf[3];
-        o->p4c->w10 = buf[4];
-        o->p4c->w14 = buf[5];
-        o->p4c->w18 = buf[6];
-        o->p4c->w1c = buf[7];
-        o->p4c->w20 = buf[8];
-        src         = buf + 9;
-        if (o->p4c->w20 != 0) {
-            o->p4c->a24 = OS_AllocFromHeap(0, -1, o->p4c->w20 * 4);
-            for (i = 0; i < o->p4c->w20; i++) {
-                o->p4c->a24[i] = *src++;
+    size = file.bottom - file.top;
+    data = OS_AllocFromHeap(0, -1, size);
+    if (data != 0) {
+        readSize = FS_ReadFile(&file, data, size);
+        DC_FlushRange(data, readSize);
+        model->animated        = 1;
+        model->anim            = OS_AllocFromHeap(0, -1, 0x40);
+        model->anim->header0   = data[0];
+        model->anim->header1   = data[1];
+        model->anim->header2   = data[2];
+        model->anim->header3   = data[3];
+        model->anim->header4   = data[4];
+        model->anim->header5   = data[5];
+        model->anim->header6   = data[6];
+        model->anim->header7   = data[7];
+        model->anim->keyCount0 = data[8];
+        words                  = data + 9;
+        if (model->anim->keyCount0 != 0) {
+            model->anim->keys0 = OS_AllocFromHeap(0, -1, model->anim->keyCount0 * 4);
+            for (i = 0; i < model->anim->keyCount0; i++) {
+                model->anim->keys0[i] = *words++;
             }
         }
-        o->p4c->w28 = *src++;
-        if (o->p4c->w28 != 0) {
-            o->p4c->a2c = OS_AllocFromHeap(0, -1, o->p4c->w28 * 4);
-            for (i = 0; i < o->p4c->w28; i++) {
-                o->p4c->a2c[i] = *src++;
+        model->anim->keyCount1 = *words++;
+        if (model->anim->keyCount1 != 0) {
+            model->anim->keys1 = OS_AllocFromHeap(0, -1, model->anim->keyCount1 * 4);
+            for (i = 0; i < model->anim->keyCount1; i++) {
+                model->anim->keys1[i] = *words++;
             }
         }
-        o->p4c->w30 = *src++;
-        if (o->p4c->w30 != 0) {
-            o->p4c->a34 = OS_AllocFromHeap(0, -1, o->p4c->w30 * 4);
-            for (i = 0; i < o->p4c->w30; i++) {
-                o->p4c->a34[i] = *src++;
+        model->anim->keyCount2 = *words++;
+        if (model->anim->keyCount2 != 0) {
+            model->anim->keys2 = OS_AllocFromHeap(0, -1, model->anim->keyCount2 * 4);
+            for (i = 0; i < model->anim->keyCount2; i++) {
+                model->anim->keys2[i] = *words++;
             }
         }
-        o->p4c->w38 = *src++;
-        sr          = (u8 *) src;
-        if (o->p4c->w38 != 0) {
-            o->p4c->a3c = OS_AllocFromHeap(0, -1, o->p4c->w38 * 0x70);
-            for (i = 0; i < o->p4c->w38; i++) {
-                o->p4c->a3c[i].w0  = *(u32 *) sr;
-                o->p4c->a3c[i].h4  = *(u16 *) (sr + 4);
-                o->p4c->a3c[i].h6  = *(u16 *) (sr + 6);
-                o->p4c->a3c[i].h8  = *(u16 *) (sr + 8);
-                o->p4c->a3c[i].ha  = 0;
-                o->p4c->a3c[i].wc  = 0;
-                o->p4c->a3c[i].h10 = *(u16 *) (sr + 10);
-                o->p4c->a3c[i].h12 = *(u16 *) (sr + 12);
-                o->p4c->a3c[i].h14 = *(u16 *) (sr + 14);
-                o->p4c->a3c[i].h16 = 0;
-                o->p4c->a3c[i].w18 = 0;
-                o->p4c->a3c[i].h1c = *(u16 *) (sr + 16);
-                o->p4c->a3c[i].h1e = *(u16 *) (sr + 18);
-                o->p4c->a3c[i].h20 = *(u16 *) (sr + 20);
-                o->p4c->a3c[i].h22 = 0;
-                o->p4c->a3c[i].w24 = 0;
-                o->p4c->a3c[i].h28 = *(u16 *) (sr + 22);
-                o->p4c->a3c[i].h2a = *(u16 *) (sr + 24);
-                o->p4c->a3c[i].h2c = *(u16 *) (sr + 26);
-                o->p4c->a3c[i].h2e = 0;
-                o->p4c->a3c[i].w30 = 0;
-                o->p4c->a3c[i].h34 = *(u16 *) (sr + 28);
-                o->p4c->a3c[i].h36 = *(u16 *) (sr + 30);
-                o->p4c->a3c[i].h38 = *(u16 *) (sr + 32);
-                o->p4c->a3c[i].h3a = 0;
-                o->p4c->a3c[i].w3c = 0;
-                o->p4c->a3c[i].h40 = *(u16 *) (sr + 34);
-                o->p4c->a3c[i].h42 = *(u16 *) (sr + 36);
-                o->p4c->a3c[i].h44 = *(u16 *) (sr + 38);
-                o->p4c->a3c[i].h46 = 0;
-                o->p4c->a3c[i].w48 = 0;
-                o->p4c->a3c[i].h4c = *(u16 *) (sr + 40);
-                o->p4c->a3c[i].h4e = *(u16 *) (sr + 42);
-                o->p4c->a3c[i].h50 = *(u16 *) (sr + 44);
-                o->p4c->a3c[i].h52 = 0;
-                o->p4c->a3c[i].w54 = 0;
-                o->p4c->a3c[i].h58 = *(u16 *) (sr + 46);
-                o->p4c->a3c[i].h5a = *(u16 *) (sr + 48);
-                o->p4c->a3c[i].h5c = *(u16 *) (sr + 50);
-                o->p4c->a3c[i].h5e = 0;
-                o->p4c->a3c[i].w60 = 0;
-                o->p4c->a3c[i].h64 = *(u16 *) (sr + 52);
-                o->p4c->a3c[i].h66 = *(u16 *) (sr + 54);
-                o->p4c->a3c[i].h68 = *(u16 *) (sr + 56);
-                o->p4c->a3c[i].h6a = 0;
-                o->p4c->a3c[i].w6c = 0;
-                sr += 0x3a;
+        model->anim->nodeCount = *words++;
+        record                 = (u8 *) words;
+        if (model->anim->nodeCount != 0) {
+            model->anim->nodes = OS_AllocFromHeap(0, -1, model->anim->nodeCount * 0x70);
+            for (i = 0; i < model->anim->nodeCount; i++) {
+                model->anim->nodes[i].header         = *(u32 *) record;
+                model->anim->nodes[i].track0Step     = *(u16 *) (record + 4);
+                model->anim->nodes[i].track0Length   = *(u16 *) (record + 6);
+                model->anim->nodes[i].track0FirstKey = *(u16 *) (record + 8);
+                model->anim->nodes[i].track0Time     = 0;
+                model->anim->nodes[i].track0Value    = 0;
+                model->anim->nodes[i].track1Step     = *(u16 *) (record + 10);
+                model->anim->nodes[i].track1Length   = *(u16 *) (record + 12);
+                model->anim->nodes[i].track1FirstKey = *(u16 *) (record + 14);
+                model->anim->nodes[i].track1Time     = 0;
+                model->anim->nodes[i].track1Value    = 0;
+                model->anim->nodes[i].track2Step     = *(u16 *) (record + 16);
+                model->anim->nodes[i].track2Length   = *(u16 *) (record + 18);
+                model->anim->nodes[i].track2FirstKey = *(u16 *) (record + 20);
+                model->anim->nodes[i].track2Time     = 0;
+                model->anim->nodes[i].track2Value    = 0;
+                model->anim->nodes[i].track3Step     = *(u16 *) (record + 22);
+                model->anim->nodes[i].track3Length   = *(u16 *) (record + 24);
+                model->anim->nodes[i].track3FirstKey = *(u16 *) (record + 26);
+                model->anim->nodes[i].track3Time     = 0;
+                model->anim->nodes[i].track3Value    = 0;
+                model->anim->nodes[i].track4Step     = *(u16 *) (record + 28);
+                model->anim->nodes[i].track4Length   = *(u16 *) (record + 30);
+                model->anim->nodes[i].track4FirstKey = *(u16 *) (record + 32);
+                model->anim->nodes[i].track4Time     = 0;
+                model->anim->nodes[i].track4Value    = 0;
+                model->anim->nodes[i].track5Step     = *(u16 *) (record + 34);
+                model->anim->nodes[i].track5Length   = *(u16 *) (record + 36);
+                model->anim->nodes[i].track5FirstKey = *(u16 *) (record + 38);
+                model->anim->nodes[i].track5Time     = 0;
+                model->anim->nodes[i].track5Value    = 0;
+                model->anim->nodes[i].track6Step     = *(u16 *) (record + 40);
+                model->anim->nodes[i].track6Length   = *(u16 *) (record + 42);
+                model->anim->nodes[i].track6FirstKey = *(u16 *) (record + 44);
+                model->anim->nodes[i].track6Time     = 0;
+                model->anim->nodes[i].track6Value    = 0;
+                model->anim->nodes[i].track7Step     = *(u16 *) (record + 46);
+                model->anim->nodes[i].track7Length   = *(u16 *) (record + 48);
+                model->anim->nodes[i].track7FirstKey = *(u16 *) (record + 50);
+                model->anim->nodes[i].track7Time     = 0;
+                model->anim->nodes[i].track7Value    = 0;
+                model->anim->nodes[i].track8Step     = *(u16 *) (record + 52);
+                model->anim->nodes[i].track8Length   = *(u16 *) (record + 54);
+                model->anim->nodes[i].track8FirstKey = *(u16 *) (record + 56);
+                model->anim->nodes[i].track8Time     = 0;
+                model->anim->nodes[i].track8Value    = 0;
+                record += 0x3a;
             }
         }
-        OS_FreeToHeap(0, -1, buf);
+        OS_FreeToHeap(0, -1, data);
     }
-    FS_CloseFile(&fs);
+    FS_CloseFile(&file);
 }

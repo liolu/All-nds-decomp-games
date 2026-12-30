@@ -9,32 +9,32 @@ extern u8 data_ov123_020d6b28;
 extern u8 data_ov123_020d6b60;
 extern u8 data_ov123_020d6b78;
 
-s32 gpiCheckSocketConnect(s32 arg0, s32 arg1, s32 *arg2) {
-    s32 sp0;
-    s32 sp4;
-    s32 t;
+s32 gpiCheckSocketConnect(s32 connection, s32 socket, s32 *state) {
+    s32 writeFlag;
+    s32 exceptFlag;
+    s32 result;
 
-    sp0 = 0;
-    sp4 = 0;
-    t   = GSISocketSelect(arg1, 0, &sp0, &sp4);
-    if (t == -1) {
-        gsDebugFormat(arg0, &data_ov123_020d6b14);
-        gpiSetError(arg0, 5, &data_ov123_020d6b28);
-        gpiCallErrorCallback(arg0, 3, 1);
+    writeFlag  = 0;
+    exceptFlag = 0;
+    result     = GSISocketSelect(socket, 0, &writeFlag, &exceptFlag);
+    if (result == -1) {
+        gsDebugFormat(connection, &data_ov123_020d6b14);
+        gpiSetError(connection, 5, &data_ov123_020d6b28);
+        gpiCallErrorCallback(connection, 3, 1);
         return 3;
     }
-    if (t > 0) {
-        if (sp4 != 0) {
-            gsDebugFormat(arg0, &data_ov123_020d6b60);
-            *arg2 = 4;
+    if (result > 0) {
+        if (exceptFlag != 0) {
+            gsDebugFormat(connection, &data_ov123_020d6b60);
+            *state = 4;
             return 0;
         }
-        if (sp0 != 0) {
-            gsDebugFormat(arg0, &data_ov123_020d6b78);
-            *arg2 = 3;
+        if (writeFlag != 0) {
+            gsDebugFormat(connection, &data_ov123_020d6b78);
+            *state = 3;
             return 0;
         }
     }
-    *arg2 = 0;
+    *state = 0;
     return 0;
 }

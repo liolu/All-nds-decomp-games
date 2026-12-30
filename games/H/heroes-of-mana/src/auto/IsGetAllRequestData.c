@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-extern M2C_UNK req_data_piece_idx;
+extern s32 req_data_piece_idx;
 
 s32 IsGetAllRequestData(s32 param_1) {
     u16 i = 0;

@@ -1,9 +1,9 @@
 #include "m2c.h"
 
 typedef struct {
-    s32 v;
+    s32 speed;
 } Fx;
 
-extern "C" void SpriteAnim_SetSpeed(u8 *arg0, Fx v) {
-    *(s32 *) (arg0 + 0x40) = v.v;
+extern "C" void SpriteAnim_SetSpeed(u8 *anim, Fx speed) {
+    *(s32 *) (anim + 0x40) = speed.speed;
 }

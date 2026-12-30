@@ -1,26 +1,26 @@
 #include "m2c.h"
 
-u32 GetRnd();                          /* extern */
-s32 GetUnitTypeByNo(M2C_UNK);                   /* extern */
-M2C_UNK changeOcc(M2C_UNK, void *, M2C_UNK, M2C_UNK); /* extern */
-s32 distanceForBattle(M2C_UNK, void *);           /* extern */
+u32 GetRnd();
+s32 GetUnitTypeByNo(s32);
+s32 changeOcc(s32, void *, s32, s32);
+s32 distanceForBattle(s32, void *);
 
-s32 UnitLogic_OnNear_Type7Only(void *arg0, M2C_UNK arg1) {
-    s32 temp_r0;
-    s32 temp_ret;
+s32 UnitLogic_OnNear_Type7Only(void *unit, s32 enemyNo) {
+    s32 rollCopy;
+    s32 roll;
 
-    if (GetUnitTypeByNo(arg1) != 7) {
+    if (GetUnitTypeByNo(enemyNo) != 7) {
         return 0;
     }
-    if (distanceForBattle(arg1, arg0) == 1) {
-        changeOcc(3, arg0, arg1, 0);
+    if (distanceForBattle(enemyNo, unit) == 1) {
+        changeOcc(3, unit, enemyNo, 0);
         return 1;
     }
-    temp_ret = GetRnd();
-    temp_r0  = temp_ret;
-    if ((temp_ret % 100) >= (s32) M2C_FIELD(M2C_FIELD(arg0, void **, 0xEC), u8 *, 6)) {
+    roll     = GetRnd();
+    rollCopy = roll;
+    if ((roll % 100) >= M2C_FIELD(M2C_FIELD(unit, void **, 0xEC), u8 *, 6)) {
         return 0;
     }
-    changeOcc(6, arg0, arg1, 0);
+    changeOcc(6, unit, enemyNo, 0);
     return 1;
 }

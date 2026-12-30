@@ -5,38 +5,38 @@ void send_udp(void *, s32, void *);
 void send_ping(void *, s32, void *);
 s32 CPSi_SslWrite2(void *, s32, void *, s32, void *);
 extern u8 OSi_ThreadInfo[];
-extern u8 data_ov123_020df1c4;
-s32 CPSi_SocWrite2(void *arg0, s32 arg1, void *arg2, s32 arg3) {
-    s32 var_r0;
-    u8 temp_ip;
-    u8 *temp_r4;
+extern u8 sSocSendError;
+s32 CPSi_SocWrite2(void *data, s32 len, void *data2, s32 len2) {
+    s32 result;
+    u8 state;
+    u8 *soc;
 
-    temp_r4 = *(u8 **) (*(u8 **) (OSi_ThreadInfo + 4) + 0xA4);
-    if (temp_r4 != NULL) {
-        temp_ip = temp_r4[8];
-        if (temp_ip == 0xA) {
-            if (arg1 != 0) {
-                send_udp(arg0, arg1, temp_r4);
+    soc = *(u8 **) (*(u8 **) (OSi_ThreadInfo + 4) + 0xA4);
+    if (soc != NULL) {
+        state = soc[8];
+        if (state == 0xA) {
+            if (len != 0) {
+                send_udp(data, len, soc);
             }
-            if (arg3 != 0) {
-                send_udp(arg2, arg3, temp_r4);
+            if (len2 != 0) {
+                send_udp(data2, len2, soc);
             }
-            var_r0 = arg1 + arg3;
-        } else if (temp_ip == 0xB) {
-            if (arg1 != 0) {
-                send_ping(arg0, arg1, temp_r4);
+            result = len + len2;
+        } else if (state == 0xB) {
+            if (len != 0) {
+                send_ping(data, len, soc);
             }
-            if (arg3 != 0) {
-                send_ping(arg2, arg3, temp_r4);
+            if (len2 != 0) {
+                send_ping(data2, len2, soc);
             }
-            var_r0 = arg1 + arg3;
-        } else if (temp_r4[9] != 0) {
-            var_r0 = CPSi_SslWrite2(arg0, arg1, arg2, arg3, temp_r4);
+            result = len + len2;
+        } else if (soc[9] != 0) {
+            result = CPSi_SslWrite2(data, len, data2, len2, soc);
         } else {
-            var_r0 = CPSi_TcpWrite2Raw(arg0, arg1, arg2, arg3, temp_r4);
+            result = CPSi_TcpWrite2Raw(data, len, data2, len2, soc);
         }
-        if (data_ov123_020df1c4 == 0) {
-            return var_r0;
+        if (sSocSendError == 0) {
+            return result;
         }
     }
     return 0;

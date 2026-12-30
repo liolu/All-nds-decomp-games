@@ -1,16 +1,16 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-s32 FS_ReadFile(M2C_UNK *, s32, s32);             /* extern */
-extern M2C_UNK data_02036744;
+s32 FS_ReadFile(s32 *, s32, s32);
+extern M2C_UNK gSkanaFile;
 
-s32 ReadAnaFileNowSeekPos(void *arg0, void *arg1) {
-    M2C_UNK var_r0;
+s32 ReadAnaFileNowSeekPos(void *dst, void *size) {
+    s32 result;
 
-    if (FS_ReadFile(&data_02036744, arg0, arg1) != -1) {
-        var_r0 = 1;
+    if (FS_ReadFile(&gSkanaFile, dst, size) != -1) {
+        result = 1;
     } else {
-        var_r0 = 0;
+        result = 0;
     }
-    return var_r0;
+    return result;
 }

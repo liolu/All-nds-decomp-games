@@ -2,117 +2,117 @@
 #include "m2c.h"
 
 struct Fx;
-extern "C" Fx Fx32_DivTo(const Fx &a, s32 b);
+extern "C" Fx Fx32_DivTo(const Fx &start, s32 end);
 
 struct Fx {
     s32 v;
     Fx() {}
-    Fx(s32 a) {
-        v = a;
+    Fx(s32 start) {
+        v = start;
     }
 
-    Fx operator+(Fx b) const {
-        return Fx(v + b.v);
+    Fx operator+(Fx end) const {
+        return Fx(v + end.v);
     }
-    Fx operator/(s32 b) const {
-        return Fx32_DivTo(*this, b);
+    Fx operator/(s32 end) const {
+        return Fx32_DivTo(*this, end);
     }
-    s32 I() const {
+    s32 ToInt() const {
         return v >> 16;
     }
 };
-struct V {
+struct Vec3fx {
     Fx x;
     Fx y;
     Fx z;
-    V() {}
-    V(Fx a, Fx b, Fx c) :
-        x(a),
-        y(b),
-        z(c) {}
-    V(const V &o) :
-        x(o.x),
-        y(o.y),
-        z(o.z) {}
-    V operator+(V b) const {
-        return V(x + b.x, y + b.y, z + b.z);
+    Vec3fx() {}
+    Vec3fx(Fx start, Fx end, Fx local) :
+        x(start),
+        y(end),
+        z(local) {}
+    Vec3fx(const Vec3fx &motion) :
+        x(motion.x),
+        y(motion.y),
+        z(motion.z) {}
+    Vec3fx operator+(Vec3fx end) const {
+        return Vec3fx(x + end.x, y + end.y, z + end.z);
     }
 };
 
-struct M {
-    Fx m[3][3];
+struct Matrix33 {
+    Fx basis[3][3];
 };
 
-struct Cam {
-    virtual V f0();
-    virtual V f4();
-    virtual V f8();
-    virtual void fc();
-    virtual s32 f10();
-    virtual void f14();
+struct MotionPlayer {
+    virtual Vec3fx GetPosition();
+    virtual Vec3fx GetRotation();
+    virtual Vec3fx GetScale();
+    virtual void GetFrameCount();
+    virtual s32 GetFrame();
+    virtual void Update();
 };
 
-struct Prm {
-    u8 p0[0x28];
-    u8 b28;
-    u8 p29[0x50 - 0x29];
-    s32 c50;
-    u8 p54[4];
-    u8 b58;
-    u8 b59;
-    u8 b5a;
+struct ObjMotionParam {
+    u8 pad_00[0x28];
+    u8 lerp;
+    u8 pad_29[0x50 - 0x29];
+    s32 duration;
+    u8 pad_54[4];
+    u8 useX;
+    u8 useY;
+    u8 useZ;
 };
 
-struct Obj {
+struct ObjMotion {
     void *vt;
-    Prm *p4;
-    M m;
-    V a;
-    V b;
-    Cam *cam;
+    ObjMotionParam *param;
+    Matrix33 basis;
+    Vec3fx start;
+    Vec3fx end;
+    MotionPlayer *player;
     Fx speed;
-    Fx t;
-    V pos;
-    V r1;
-    V r2;
-    s32 cnt;
+    Fx time;
+    Vec3fx position;
+    Vec3fx rotation;
+    Vec3fx scale;
+    s32 frame;
 };
 
-extern "C" Fx Fx32_Lerp(Fx a, Fx b, Fx t);
-extern "C" void Mtx33_TransformVec3(V *out, M *m, V *v);
+extern "C" Fx Fx32_Lerp(Fx start, Fx end, Fx time);
+extern "C" void Mtx33_TransformVec3(Vec3fx *out, Matrix33 *basis, Vec3fx *v);
 
-extern "C" void ObjMotion_Update(Obj *o) {
-    o->cnt++;
-    while (o->cam->f10() < o->t.I()) {
-        o->cam->f14();
+extern "C" void ObjMotion_Update(ObjMotion *motion) {
+    motion->frame++;
+    while (motion->player->GetFrame() < motion->time.ToInt()) {
+        motion->player->Update();
     }
-    o->t   = o->t + o->speed;
-    Prm *p = o->p4;
-    if (p->b28) {
-        Fx t     = Fx(o->cnt << 16) / p->c50;
-        o->pos.x = Fx32_Lerp(o->a.x, o->b.x, t);
-        o->pos.y = Fx32_Lerp(o->a.y, o->b.y, t);
-        o->pos.z = Fx32_Lerp(o->a.z, o->b.z, t);
+    motion->time        = motion->time + motion->speed;
+    ObjMotionParam *prm = motion->param;
+    if (prm->lerp) {
+        Fx rate            = Fx(motion->frame << 16) / prm->duration;
+        motion->position.x = Fx32_Lerp(motion->start.x, motion->end.x, rate);
+        motion->position.y = Fx32_Lerp(motion->start.y, motion->end.y, rate);
+        motion->position.z = Fx32_Lerp(motion->start.z, motion->end.z, rate);
     } else {
-        o->pos.x = o->a.x;
-        o->pos.y = o->a.y;
-        o->pos.z = o->a.z;
+        motion->position.x = motion->start.x;
+        motion->position.y = motion->start.y;
+        motion->position.z = motion->start.z;
     }
     {
-        V d;
-        V c = o->cam->f0();
-        Mtx33_TransformVec3(&d, &o->m, &c);
-        if (!o->p4->b58) {
-            d.x.v = 0;
+        Vec3fx delta;
+        Vec3fx local = motion->player->GetPosition();
+        Mtx33_TransformVec3(&delta, &motion->basis, &local);
+        if (!motion->param->useX) {
+            delta.x.v = 0;
         }
-        if (!o->p4->b59) {
-            d.y.v = 0;
+        if (!motion->param->useY) {
+            delta.y.v = 0;
         }
-        if (!o->p4->b5a) {
-            d.z.v = 0;
+        if (!motion->param->useZ) {
+            delta.z.v = 0;
         }
-        o->pos = o->pos + d;
-        o->r1  = o->cam->f4();
-        o->r2  = o->cam->f8();
+        motion->position = motion->position + delta;
+        motion->rotation = motion->player->GetRotation();
+        motion->scale    = motion->player->GetScale();
     }
 }

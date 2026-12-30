@@ -1,120 +1,77 @@
 /* compiler: 2.0/sp1p5 */
+#include "game_state.h"
 #include "m2c.h"
+#include "ov122_state.h"
 
 typedef struct {
-    u32 on : 1;
-    u32 b1 : 1;
-    u32 type : 8;
-    u32 r10 : 6;
-    u32 id : 16;
-    u32 w4;
-} Ent;
+    u8 pad_0[0x1e];
+    s16 scrollOffset;
+} RewardScrollTail;
 
 typedef struct {
-    Ent e[0x83];
-    u8 pad[0x41d - 0x418];
-    u8 base;
-    u8 pad2[0x424 - 0x41e];
-    u32 q0 : 8;
-    u32 b8 : 1;
-    u32 q9 : 23;
-} G;
+    WifiTextSprite sprites[12];
+} SpriteRow;
 
-typedef struct {
-    u8 pad[0x1e];
-    s16 h;
-} H;
-
-typedef struct {
-    u32 t : 3;
-    u32 r : 29;
-    u32 w4;
-} P8;
-
-typedef struct {
-    u32 hdr[2];
-    P8 a[1];
-} Tb;
-
-typedef struct {
-    u8 pad[0xc];
-    Tb *tbl;
-} D;
-
-typedef struct {
-    u32 w0;
-    u16 h4;
-    u16 pad;
-} Oam;
-
-typedef struct {
-    Oam o[12];
-} Row;
-
-extern G data_ov122_0205ebb0;
-extern H data_ov122_0205efb0;
-extern D *data_02038538;
-extern Row data_ov122_02061914[];
+extern RewardScrollTail sWifiRewardRowIds;
+extern SpriteRow sWifiRewardRowSprites[];
 
 void Wifi_DrawSprite(s32, s32, s32, s32);
 void Wifi_DrawSpriteNumber(u32, s32, s32, s32, s32, s32, s32);
 void Wifi_PushOamEntry(s32, s32, s32, s32, s32, s32, s32, s32);
 
-static inline void GetPos(const Oam *oam, u32 *x, u32 *y) {
-    *x = (oam->w0 & 0x01ff0000) >> 16;
-    *y = oam->w0 & 0x000000ff;
+static inline void GetPos(const WifiTextSprite *oam, u32 *x, u32 *y) {
+    *x = (oam->attr01 & 0x01ff0000) >> 16;
+    *y = oam->attr01 & 0x000000ff;
 }
-static inline s32 GetEffect(const Oam *oam) {
+static inline s32 GetEffect(const WifiTextSprite *oam) {
     s32 effect;
-    effect = oam->w0 & 0x00000300;
+    effect = oam->attr01 & 0x00000300;
     if (effect == 0x100 || effect == 0x300) {
         return effect;
     }
-    return effect | (oam->w0 & 0x30000000);
+    return effect | (oam->attr01 & 0x30000000);
 }
-static inline s32 GetShape(const Oam *oam) {
-    return oam->w0 & (0x0000c000 | 0xc0000000);
+static inline s32 GetShape(const WifiTextSprite *oam) {
+    return oam->attr01 & (0x0000c000 | 0xc0000000);
 }
-static inline s32 GetCharName(const Oam *oam) {
-    return oam->h4 & 0x03ff;
+static inline s32 GetCharName(const WifiTextSprite *oam) {
+    return oam->attr2 & 0x03ff;
 }
 
 void Wifi_DrawRewardRowSprites(void) {
     s32 i;
-    s32 yy;
     s32 y;
-    s32 col;
-    u32 t;
-    s32 v;
+    s32 paletteNo;
+    s32 anim;
     s32 j;
     s32 x;
-    s32 m;
+    s32 spriteNo;
     u32 px;
     u32 py;
-    Oam *o;
+    WifiTextSprite *sprite;
 
-    for (i = 0; i < data_ov122_0205ebb0.b8 + 6; i++) {
-        if (data_ov122_0205ebb0.e[data_ov122_0205ebb0.base + i].on) {
-            y   = data_ov122_0205efb0.h + 0x34 + i * 0x18;
-            col = data_ov122_0205ebb0.e[data_ov122_0205ebb0.base + i].b1 ? 0xd : 0xf;
-            switch (data_ov122_0205ebb0.e[data_ov122_0205ebb0.base + i].type) {
+    for (i = 0; i < sWifiRewardList.isScrolling + 6; i++) {
+        if (sWifiRewardList.entries[sWifiRewardList.topRow + i].used) {
+            y         = sWifiRewardRowIds.scrollOffset + 0x34 + i * 0x18;
+            paletteNo = sWifiRewardList.entries[sWifiRewardList.topRow + i].unlocked ? 0xd : 0xf;
+            switch (sWifiRewardList.entries[sWifiRewardList.topRow + i].kind) {
                 case 1:
-                    switch (data_02038538->tbl->a[data_ov122_0205ebb0.e[data_ov122_0205ebb0.base + i].id].t) {
+                    switch (gGameData->items->entries[sWifiRewardList.entries[sWifiRewardList.topRow + i].rewardId].slot) {
                         case 1:
-                            v = 0x7d;
+                            anim = 0x7d;
                             break;
                         case 2:
-                            v = 0x7f;
+                            anim = 0x7f;
                             break;
                         case 3:
-                            v = 0x81;
+                            anim = 0x81;
                             break;
                         default:
-                            v = 0;
+                            anim = 0;
                             break;
                     }
-                    if (v != 0) {
-                        Wifi_DrawSprite(0x58, y, v, 1);
+                    if (anim != 0) {
+                        Wifi_DrawSprite(0x58, y, anim, 1);
                     }
                     break;
                 case 2:
@@ -125,20 +82,21 @@ void Wifi_DrawRewardRowSprites(void) {
                 case 4:
                     break;
             }
-            if (data_ov122_0205ebb0.e[data_ov122_0205ebb0.base + i].type != 3) {
-                Wifi_DrawSpriteNumber(data_ov122_0205ebb0.e[data_ov122_0205ebb0.base + i].w4, 0x18, y, 4, 1, 1, 1);
+            if (sWifiRewardList.entries[sWifiRewardList.topRow + i].kind != 3) {
+                Wifi_DrawSpriteNumber(sWifiRewardList.entries[sWifiRewardList.topRow + i].requiredScore, 0x18, y, 4, 1, 1, 1);
             } else {
                 for (j = 0; j < 4; j++) {
                     Wifi_DrawSprite(0x18 + j * 10, y, 0xe, 1);
                 }
             }
             Wifi_DrawSprite(0x40, y, 0xb, 1);
-            for (m = 0, x = 0; m < 12; x += 8, m++) {
-                o = (Oam *) ((u8 *) &data_ov122_02061914[(data_ov122_0205ebb0.base + i) % 12] + x);
-                GetPos(o, &px, &py);
-                Wifi_PushOamEntry(px + 0x68, py + y - 6, col, GetCharName(o), GetEffect(o), GetShape(o), 1, 0);
+            for (spriteNo = 0, x = 0; spriteNo < 12; x += 8, spriteNo++) {
+                sprite = (WifiTextSprite *) ((u8 *) &sWifiRewardRowSprites[(sWifiRewardList.topRow + i) % 12] + x);
+                GetPos(sprite, &px, &py);
+                Wifi_PushOamEntry(px + 0x68, py + y - 6, paletteNo, GetCharName(sprite), GetEffect(sprite), GetShape(sprite),
+                                  1, 0);
             }
-            Wifi_DrawSprite(0x74, y, data_ov122_0205ebb0.e[data_ov122_0205ebb0.base + i].b1 + 0x49, 1);
+            Wifi_DrawSprite(0x74, y, sWifiRewardList.entries[sWifiRewardList.topRow + i].unlocked + 0x49, 1);
         }
     }
 }

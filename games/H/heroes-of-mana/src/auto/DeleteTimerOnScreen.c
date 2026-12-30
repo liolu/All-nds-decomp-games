@@ -1,12 +1,12 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-M2C_UNK DeleteNoAnimeObjOnlyOne();                      /* extern */
-extern void *data_ov000_02051548;
+s32 DeleteNoAnimeObjOnlyOne();
 
 void DeleteTimerOnScreen(void) {
-    if (M2C_FIELD(data_ov000_02051548, s32 *, 0x1FC) != 0) {
+    if (gBattle->timerNumber != 0) {
         DeleteNoAnimeObjOnlyOne();
-        M2C_FIELD(data_ov000_02051548, s32 *, 0x1FC) = 0;
+        gBattle->timerNumber = 0;
     }
 }

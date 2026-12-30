@@ -172,11 +172,11 @@ UnitLogic_Think87_SlowAttack kind:function(arm,size=0x78) addr:0x020dbd24
 UnitLogic_OnHit87_CastSkill134 kind:function(arm,size=0x18) addr:0x020dbd9c
 UnitLogic_Think88_ProtectCharF00 kind:function(arm,size=0xc4) addr:0x020dbdb4
 UnitLogic_Think89_AttackNonType7 kind:function(arm,size=0x5c) addr:0x020dbe78
-data_ov107_020dbee0 kind:data(any) addr:0x020dbee0 ambiguous
-data_ov107_020dbee4 kind:data(any) addr:0x020dbee4 ambiguous
-data_ov107_020dbee8 kind:data(any) addr:0x020dbee8 ambiguous
-data_ov107_020dbef0 kind:data(any) addr:0x020dbef0 ambiguous
-data_ov107_020dbef4 kind:data(any) addr:0x020dbef4 ambiguous
-data_ov107_020dbef8 kind:data(any) addr:0x020dbef8 ambiguous
-data_ov107_020dbefc kind:data(any) addr:0x020dbefc ambiguous
-data_ov107_020dbf00 kind:data(any) addr:0x020dbf00 ambiguous
+gShipInLogicCount kind:data(any) addr:0x020dbee0 ambiguous
+gUnitLogicCount kind:data(any) addr:0x020dbee4 ambiguous
+gShipInLogicTable kind:data(any) addr:0x020dbee8 ambiguous
+gUnitLogicIdleTable kind:data(any) addr:0x020dbef0 ambiguous
+gUnitLogicDamageTable kind:data(any) addr:0x020dbef4 ambiguous
+gUnitLogicSiteTable kind:data(any) addr:0x020dbef8 ambiguous
+gUnitLogicObstacleTable kind:data(any) addr:0x020dbefc ambiguous
+gUnitLogicWazaTable kind:data(any) addr:0x020dbf00 ambiguous

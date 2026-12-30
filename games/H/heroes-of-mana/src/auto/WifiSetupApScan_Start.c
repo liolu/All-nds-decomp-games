@@ -10,23 +10,23 @@ s16 WM_GetDispersionScanPeriod(void);
 s32 WM_Initialize(void *, void *, s32);
 s32 WM_ReadStatus(void *);
 s32 WifiSetupApScan_StartScan(void);
-extern Blk data_ov123_020d82a0;
-extern u8 *data_ov123_020e46cc;
+extern Blk sApScanParamInit;
+extern u8 *sApScan;
 extern void WifiSetupApScan_WmCallback(void);
 
 s32 WifiSetupApScan_Start(void) {
     u8 *b;
-    MIi_CpuClear16(0, data_ov123_020e46cc + 0x1300, 0x348);
-    if (WM_Initialize(data_ov123_020e46cc, WifiSetupApScan_WmCallback, 3) != 2) {
+    MIi_CpuClear16(0, sApScan + 0x1300, 0x348);
+    if (WM_Initialize(sApScan, WifiSetupApScan_WmCallback, 3) != 2) {
         return 0;
     }
     do {
-        WM_ReadStatus(data_ov123_020e46cc + 0x168c);
-        b = data_ov123_020e46cc;
+        WM_ReadStatus(sApScan + 0x168c);
+        b = sApScan;
     } while (*(u16 *) (b + 0x168c) != 2);
-    *(Blk *) (b + 0x1648)                   = data_ov123_020d82a0;
-    *(void **) (b + 0x1648)                 = b + 0xf00;
-    *(s16 *) (data_ov123_020e46cc + 0x1650) = WM_GetDispersionScanPeriod();
+    *(Blk *) (b + 0x1648)       = sApScanParamInit;
+    *(void **) (b + 0x1648)     = b + 0xf00;
+    *(s16 *) (sApScan + 0x1650) = WM_GetDispersionScanPeriod();
     if (WifiSetupApScan_StartScan() != 0) {
         return 1;
     }

@@ -1,9 +1,10 @@
 /* compiler: 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto */
+#include "hwregs.h"
 #include "m2c.h"
 
-M2C_UNK FX_GetDivResult();
+s32 FX_GetDivResult();
 
-M2C_UNK FX_DivAsync();
+s32 FX_DivAsync();
 s32 FX_GetSqrtResult();
 typedef unsigned long long u64;
 typedef unsigned short u16;
@@ -16,20 +17,20 @@ void FX_Div(void) {
     FX_GetDivResult();
 }
 
-s32 FX_Sqrt(s32 arg0) {
-    if (arg0 <= 0) {
+s32 FX_Sqrt(s32 value) {
+    if (value <= 0) {
         return 0;
     }
-    M2C_FIELD((void *) 0x040002B0, s16 *, 0)   = 1;
-    M2C_FIELD((void *) 0x040002B0, s32 *, 8)   = 0;
-    M2C_FIELD((void *) 0x040002B0, s32 *, 0xC) = arg0;
+    M2C_FIELD((void *) REG_SQRTCNT_ADDR, s16 *, 0)   = 1;
+    M2C_FIELD((void *) REG_SQRTCNT_ADDR, s32 *, 8)   = 0;
+    M2C_FIELD((void *) REG_SQRTCNT_ADDR, s32 *, 0xC) = value;
     return FX_GetSqrtResult();
 }
 
 /* func_02002a64 from projets/blue-dragon-awakened-shadow/src/donor/func_02002a64.c (same code in another game of this
  * workspace), reused by tools/donor_match.py */
 s64 FX_GetDivResultFx64c(void) {
-    while ((*(vu16 *) 0x04000280) & 0x8000) {
+    while ((*(vu16 *) REG_DIVCNT_ADDR) & 0x8000) {
     }
-    return (*(u64 *) 0x040002A0);
+    return (*(u64 *) REG_DIV_RESULT_ADDR);
 }

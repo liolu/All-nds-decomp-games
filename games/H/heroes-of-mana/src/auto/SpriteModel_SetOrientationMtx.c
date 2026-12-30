@@ -1,14 +1,19 @@
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-void SpriteModel_SetOrientationMtx(void *arg0, void *arg1) {
-    M2C_FIELD(arg0, s8 *, 0x36)  = 1;
-    M2C_FIELD(arg0, s32 *, 0x38) = (s32) M2C_FIELD(arg1, s32 *, 0);
-    M2C_FIELD(arg0, s32 *, 0x3C) = (s32) M2C_FIELD(arg1, s32 *, 4);
-    M2C_FIELD(arg0, s32 *, 0x40) = (s32) M2C_FIELD(arg1, s32 *, 8);
-    M2C_FIELD(arg0, s32 *, 0x44) = (s32) M2C_FIELD(arg1, s32 *, 0xC);
-    M2C_FIELD(arg0, s32 *, 0x48) = (s32) M2C_FIELD(arg1, s32 *, 0x10);
-    M2C_FIELD(arg0, s32 *, 0x4C) = (s32) M2C_FIELD(arg1, s32 *, 0x14);
-    M2C_FIELD(arg0, s32 *, 0x50) = (s32) M2C_FIELD(arg1, s32 *, 0x18);
-    M2C_FIELD(arg0, s32 *, 0x54) = (s32) M2C_FIELD(arg1, s32 *, 0x1C);
-    M2C_FIELD(arg0, s32 *, 0x58) = (s32) M2C_FIELD(arg1, s32 *, 0x20);
+typedef struct {
+    s32 m[9];
+} Mtx33;
+
+void SpriteModel_SetOrientationMtx(SpriteModel *self, Mtx33 *matrix) {
+    self->unk_36 = 1;
+    self->unk_38 = matrix->m[0];
+    self->unk_3C = matrix->m[1];
+    self->unk_40 = matrix->m[2];
+    self->unk_44 = matrix->m[3];
+    self->unk_48 = matrix->m[4];
+    self->unk_4C = matrix->m[5];
+    self->unk_50 = matrix->m[6];
+    self->unk_54 = matrix->m[7];
+    self->unk_58 = matrix->m[8];
 }

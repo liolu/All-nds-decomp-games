@@ -1,10 +1,10 @@
 #include "m2c.h"
 
-M2C_UNK BlockFile_Reset();                      /* extern */
-extern M2C_UNK data_ov004_020ca704;
+s32 BlockFile_Reset();
+extern M2C_UNK gBlockFileVtable;
 
-M2C_UNK **BlockFile_Construct(M2C_UNK **arg0) {
-    *arg0 = &data_ov004_020ca704;
+s32 **BlockFile_Construct(s32 **self) {
+    *self = &gBlockFileVtable;
     BlockFile_Reset();
-    return arg0;
+    return self;
 }

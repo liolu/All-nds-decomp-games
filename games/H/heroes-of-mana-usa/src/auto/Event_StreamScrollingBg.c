@@ -1,77 +1,78 @@
 /* compiler: 2.0/sp1p5 */
+#include "hwregs.h"
 #include "m2c.h"
 
 typedef struct {
-    u8 pad0[0x448];
-    u8 *src[2];
-    u8 pad450[2];
-    s8 cache[2][64];
-} BgWork;
+    u8 pad_0[0x448];
+    u8 *tileData[2];
+    u8 pad_450[2];
+    s8 loadedRows[2][64];
+} BgStreamWork;
 
-extern u8 data_ov119_020f2688[];
-extern BgWork data_ov119_020f2238;
+extern u8 sEventBgStreamState[];
+extern BgStreamWork sEventWork;
 
 u8 *G2_GetBG3CharPtr(void);
 u8 *G2S_GetBG3CharPtr(void);
 void MIi_CpuCopy32(void *, void *, s32);
 
-void Event_StreamScrollingBg(s32 arg0, s32 arg1, s32 arg2) {
-    s32 t2;
+void Event_StreamScrollingBg(s32 screenNo, s32 scrollX, s32 scrollY) {
+    s32 unused2;
     s32 end;
-    s32 a2;
+    s32 unused;
     s32 i;
-    s8 *c;
-    s32 a;
-    s32 end2;
-    s32 t;
-    s8 *c2;
+    s8 *base;
+    s32 slot;
+    s32 columnEnd;
+    s32 tile;
+    s8 *entry;
 
-    arg1 = arg1 % 512;
-    arg2 = arg2 % 384;
-    if (arg0 == 0) {
-        *(volatile u32 *) 0x0400001C = (arg1 & 0x1FF) | (0x01FF0000 & (arg2 << 0x10));
+    scrollX = scrollX % 512;
+    scrollY = scrollY % 384;
+    if (screenNo == 0) {
+        *(volatile u32 *) REG_BG3OFS_ADDR = (scrollX & 0x1FF) | (0x01FF0000 & (scrollY << 0x10));
     } else {
-        *(volatile u32 *) 0x0400101C = (arg1 & 0x1FF) | (0x01FF0000 & (arg2 << 0x10));
+        *(volatile u32 *) REG_DB_BG3OFS_ADDR = (scrollX & 0x1FF) | (0x01FF0000 & (scrollY << 0x10));
     }
-    if (data_ov119_020f2688[arg0] == 0) {
-        i   = arg2 >> 3;
+    if (sEventBgStreamState[screenNo] == 0) {
+        i   = scrollY >> 3;
         end = i + 0x19;
-        if (end <= (arg2 >> 3)) {
+        if (end <= (scrollY >> 3)) {
             return;
         }
         do {
-            a = i % 25;
-            t = i % 64;
-            if (t != data_ov119_020f2238.cache[arg0][a]) {
-                if (arg0 == 0) {
-                    MIi_CpuCopy32(data_ov119_020f2238.src[0] + (t << 11), G2_GetBG3CharPtr() + (a << 11), 0x800);
+            slot = i % 25;
+            tile = i % 64;
+            if (tile != sEventWork.loadedRows[screenNo][slot]) {
+                if (screenNo == 0) {
+                    MIi_CpuCopy32(sEventWork.tileData[0] + (tile << 11), G2_GetBG3CharPtr() + (slot << 11), 0x800);
                 } else {
-                    MIi_CpuCopy32(data_ov119_020f2238.src[1] + (t << 11), G2S_GetBG3CharPtr() + (a << 11), 0x800);
+                    MIi_CpuCopy32(sEventWork.tileData[1] + (tile << 11), G2S_GetBG3CharPtr() + (slot << 11), 0x800);
                 }
-                data_ov119_020f2238.cache[arg0][a] = t;
+                sEventWork.loadedRows[screenNo][slot] = tile;
             }
             i++;
         } while (i < end);
         return;
     }
-    i    = arg1 >> 3;
-    end2 = i + 0x21;
-    if (end2 <= (arg1 >> 3)) {
+    i         = scrollX >> 3;
+    columnEnd = i + 0x21;
+    if (columnEnd <= (scrollX >> 3)) {
         return;
     }
-    c = (s8 *) &data_ov119_020f2238 + (arg0 << 6);
+    base = (s8 *) &sEventWork + (screenNo << 6);
     do {
-        a  = i % 33;
-        t  = i % 64;
-        c2 = c + a;
-        if (t != c2[0x452]) {
-            if (arg0 == 0) {
-                MIi_CpuCopy32(t * 0x640 + data_ov119_020f2238.src[0], a * 0x640 + G2_GetBG3CharPtr(), 0x640);
+        slot  = i % 33;
+        tile  = i % 64;
+        entry = base + slot;
+        if (tile != entry[0x452]) {
+            if (screenNo == 0) {
+                MIi_CpuCopy32(tile * 0x640 + sEventWork.tileData[0], slot * 0x640 + G2_GetBG3CharPtr(), 0x640);
             } else {
-                MIi_CpuCopy32(t * 0x640 + data_ov119_020f2238.src[1], a * 0x640 + G2S_GetBG3CharPtr(), 0x640);
+                MIi_CpuCopy32(tile * 0x640 + sEventWork.tileData[1], slot * 0x640 + G2S_GetBG3CharPtr(), 0x640);
             }
-            c2[0x452] = t;
+            entry[0x452] = tile;
         }
         i++;
-    } while (i < end2);
+    } while (i < columnEnd);
 }

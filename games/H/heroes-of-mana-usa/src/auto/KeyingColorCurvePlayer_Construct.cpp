@@ -1,32 +1,39 @@
 #include "m2c.h"
-struct VA {
-    virtual s32 f0();
-    virtual s32 f1();
-    virtual s32 f2();
-    virtual s32 f3();
-    virtual s32 f4();
-    virtual s32 f5();
-    virtual s32 f6();
-    virtual s32 f7();
-    virtual s32 f8();
-    virtual s32 f9();
-    virtual s32 f10();
-    virtual s32 f11();
-    virtual s32 f12();
-    virtual s32 f13();
-    virtual s32 f14();
-    virtual s32 f15();
+struct VPlayer {
+    virtual s32 vfunc_00();
+    virtual s32 vfunc_04();
+    virtual s32 vfunc_08();
+    virtual s32 Reset();
+    virtual s32 vfunc_10();
+    virtual s32 vfunc_14();
+    virtual s32 vfunc_18();
+    virtual s32 vfunc_1C();
+    virtual s32 vfunc_20();
+    virtual s32 vfunc_24();
+    virtual s32 vfunc_28();
+    virtual s32 vfunc_2C();
+    virtual s32 vfunc_30();
+    virtual s32 vfunc_34();
+    virtual s32 vfunc_38();
+    virtual s32 vfunc_3C();
 };
+struct KeyingColorCurvePlayer {
+    void *vtable;
+    s32 data;
+    u8 unk_08[0x10];
+    u8 color[4];
+};
+
 extern "C" {
-extern s32 data_ov004_020cddc8[];
-void *KeyingColorCurvePlayer_Construct(void *arg0, s32 arg1) {
-    *(void **) arg0              = (void *) data_ov004_020cddc8;
-    *(u8 *) ((u8 *) arg0 + 0x18) = 0;
-    *(u8 *) ((u8 *) arg0 + 0x19) = 0;
-    *(u8 *) ((u8 *) arg0 + 0x1a) = 0;
-    *(u8 *) ((u8 *) arg0 + 0x1b) = 0xff;
-    *(s32 *) ((u8 *) arg0 + 4)   = arg1;
-    ((VA *) arg0)->f3();
-    return arg0;
+extern s32 gKeyingColorCurvePlayerVtable[];
+void *KeyingColorCurvePlayer_Construct(KeyingColorCurvePlayer *self, s32 data) {
+    self->vtable   = gKeyingColorCurvePlayerVtable;
+    self->color[0] = 0;
+    self->color[1] = 0;
+    self->color[2] = 0;
+    self->color[3] = 0xff;
+    self->data     = data;
+    ((VPlayer *) self)->Reset();
+    return self;
 }
 }

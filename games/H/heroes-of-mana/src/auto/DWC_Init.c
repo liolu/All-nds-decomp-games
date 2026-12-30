@@ -1,31 +1,31 @@
 #include "m2c.h"
 
-M2C_UNK OSi_ReferSymbol(s32);                       /* extern */
-s32 DWC_BM_Init(M2C_UNK);                   /* extern */
-s32 DWC_Auth_CheckWiFiIDNeedCreate();                          /* extern */
-M2C_UNK DWCi_AUTH_MakeWiFiID(M2C_UNK);               /* extern */
+s32 OSi_ReferSymbol(s32);
+s32 DWC_BM_Init(s32);
+s32 DWC_Auth_CheckWiFiIDNeedCreate();
+s32 DWCi_AUTH_MakeWiFiID(s32);
 
-s32 DWC_Init(M2C_UNK arg0) {
-    s32 var_r0;
-    s32 var_r4;
-    s32 temp_r5;
+s32 DWC_Init(s32 work) {
+    s32 result;
+    s32 needCreate;
+    s32 bmResult;
 
-    var_r4 = 0;
+    needCreate = 0;
     OSi_ReferSymbol(0x02000C04);
-    temp_r5 = DWC_BM_Init(arg0);
+    bmResult = DWC_BM_Init(work);
     if (DWC_Auth_CheckWiFiIDNeedCreate() != 0) {
-        DWCi_AUTH_MakeWiFiID(arg0);
-        var_r4 = 1;
+        DWCi_AUTH_MakeWiFiID(work);
+        needCreate = 1;
     }
-    if (temp_r5 < 0) {
-        if (var_r4 != 0) {
-            var_r0 = 2;
+    if (bmResult < 0) {
+        if (needCreate != 0) {
+            result = 2;
         } else {
-            var_r0 = 3;
+            result = 3;
         }
-        return var_r0;
+        return result;
     }
-    if (var_r4 != 0) {
+    if (needCreate != 0) {
         return 1;
     }
     return 0;

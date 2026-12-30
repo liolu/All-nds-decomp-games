@@ -1,14 +1,16 @@
 /* compiler: 1.2/sp3 -profile */
+#include "game_state.h"
+#include "hwregs.h"
 #include "m2c.h"
 
-extern void *data_ov000_0205154c;
+extern DisplayWork *gDisplay;
 
 s32 GetRnd(void) {
-    u32 temp_r3;
+    u32 seed;
 
-    M2C_FIELD(data_ov000_0205154c, u32 *, 0x150) = (u32) (M2C_FIELD(data_ov000_0205154c, u32 *, 0x150) * 2);
-    temp_r3                                      = M2C_FIELD(data_ov000_0205154c, u32 *, 0x150);
-    M2C_FIELD(data_ov000_0205154c, u32 *, 0x150) = (u32) (temp_r3 + *(u16 *) 0x04000006 + (temp_r3 >> 8));
-    M2C_FIELD(data_ov000_0205154c, u32 *, 0x150) = (u32) (M2C_FIELD(data_ov000_0205154c, u32 *, 0x150) + *(u16 *) 0x04000006);
-    return (u16) M2C_FIELD(data_ov000_0205154c, u32 *, 0x150);
+    gDisplay->rndSeed = gDisplay->rndSeed * 2;
+    seed              = gDisplay->rndSeed;
+    gDisplay->rndSeed = seed + *(u16 *) REG_VCOUNT_ADDR + (seed >> 8);
+    gDisplay->rndSeed += *(u16 *) REG_VCOUNT_ADDR;
+    return (u16) gDisplay->rndSeed;
 }

@@ -1,57 +1,57 @@
 #include "m2c.h"
-typedef struct E {
-    s32 a;
-    s32 b;
-    s32 c;
-} E;
-typedef struct V {
-    u8 pad[0xC];
-    s32 cap;
-    s32 size;
-    E *data;
-} V;
-E *MSL_OperatorNewArray(s32);
-void MSL_OperatorDeleteArray(E *);
-void TextureMemory_QueueImageLoad(V *v, s32 arg1, s32 arg2, s32 arg3) {
-    s32 idx;
-    E *e;
-    E *nd;
-    E *src;
-    E *dst;
-    s32 n;
-    s32 need = v->size + 1;
-    s32 cap  = v->cap;
+typedef struct Transfer {
+    s32 src;
+    s32 vramAddr;
+    s32 byteSize;
+} Transfer;
+typedef struct TextureMemory {
+    u8 pad_00[0xC];
+    s32 capacity;
+    s32 count;
+    Transfer *loads;
+} TextureMemory;
+Transfer *MSL_OperatorNewArray(s32);
+void MSL_OperatorDeleteArray(Transfer *);
+void TextureMemory_QueueImageLoad(TextureMemory *memory, s32 srcAddr, s32 vramAddr, s32 byteSize) {
+    s32 index;
+    Transfer *entry;
+    Transfer *grown;
+    Transfer *from;
+    Transfer *to;
+    s32 oldCount;
+    s32 needed   = memory->count + 1;
+    s32 capacity = memory->capacity;
     s32 i;
-    if (cap < need) {
-        cap = cap + (cap >> 1);
-        if (cap <= need) {
-            cap = need;
+    if (capacity < needed) {
+        capacity += capacity >> 1;
+        if (capacity <= needed) {
+            capacity = needed;
         }
-        nd  = MSL_OperatorNewArray(cap * 0xC);
-        n   = v->size;
-        dst = nd;
-        src = v->data;
-        i   = 0;
-        if (n > 0) {
+        grown    = MSL_OperatorNewArray(capacity * 0xC);
+        oldCount = memory->count;
+        to       = grown;
+        from     = memory->loads;
+        i        = 0;
+        if (oldCount > 0) {
             do {
-                E *s   = src;
-                E *d   = dst;
-                dst->a = src->a;
-                src++;
-                dst++;
+                Transfer *in  = from;
+                Transfer *out = to;
+                to->src       = from->src;
+                from++;
+                to++;
                 i++;
-                d->b = s->b;
-                d->c = s->c;
-            } while (i < n);
+                out->vramAddr = in->vramAddr;
+                out->byteSize = in->byteSize;
+            } while (i < oldCount);
         }
-        MSL_OperatorDeleteArray(v->data);
-        v->cap  = cap;
-        v->data = nd;
+        MSL_OperatorDeleteArray(memory->loads);
+        memory->capacity = capacity;
+        memory->loads    = grown;
     }
-    idx     = v->size;
-    v->size = idx + 1;
-    e       = (E *) ((u8 *) v->data + idx * 0xC);
-    e->a    = arg1;
-    e->b    = arg2;
-    e->c    = arg3;
+    index           = memory->count;
+    memory->count   = index + 1;
+    entry           = (Transfer *) ((u8 *) memory->loads + index * 0xC);
+    entry->src      = srcAddr;
+    entry->vramAddr = vramAddr;
+    entry->byteSize = byteSize;
 }

@@ -1,8 +1,8 @@
 #include "m2c.h"
 
-M2C_UNK MI_SetWramBank(M2C_UNK);
+s32 MI_SetWramBank(s32);
 
-M2C_UNK MI_StopDma(M2C_UNK);
+s32 MI_StopDma(s32);
 
 void MI_Init(void) {
     MI_SetWramBank(3);

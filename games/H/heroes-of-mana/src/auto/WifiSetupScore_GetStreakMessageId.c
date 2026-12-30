@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-s32 WifiSetupScore_GetStreakMessageId(s32 arg0) {
-    switch (arg0) {                                 /* irregular */
+s32 WifiSetupScore_GetStreakMessageId(s32 streak) {
+    switch (streak) {                                 /* irregular */
         case 1:
             return 0xCD;
         case 3:

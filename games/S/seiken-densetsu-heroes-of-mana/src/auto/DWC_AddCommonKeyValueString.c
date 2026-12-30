@@ -1,11 +1,11 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK strlen(M2C_UNK);                     /* extern */
-s32 strchr(M2C_UNK, M2C_UNK);                /* extern */
-M2C_UNK DWC_SetCommonKeyValueString(M2C_UNK, M2C_UNK, s32, M2C_UNK); /* extern */
+s32 strlen(s32);
+s32 strchr(s32, s32);
+s32 DWC_SetCommonKeyValueString(s32, s32, s32, s32);
 
-void DWC_AddCommonKeyValueString(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    DWC_SetCommonKeyValueString(arg0, arg1, strchr(arg2, 0), arg3);
-    strlen(arg2);
+void DWC_AddCommonKeyValueString(s32 key, s32 value, s32 str, s32 delimiter) {
+    DWC_SetCommonKeyValueString(key, value, strchr(str, 0), delimiter);
+    strlen(str);
 }

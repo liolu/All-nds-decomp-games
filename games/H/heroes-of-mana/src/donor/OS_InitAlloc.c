@@ -63,16 +63,16 @@ void *OS_InitAlloc(OSArenaId id, void *arenaStart, void *arenaEnd, int maxHeaps)
         HeapDesc *hd = &heapInfo->heapArray[i];
 
         hd->size = -1;
-        hd->free = hd->allocated = ((void *) 0);
+        hd->free = hd->allocated = (void *) 0;
     }
 
     heapInfo->currentHeap = -1;
 
     arenaStart = (void *) ((char *) heapInfo->heapArray + arraySize);
-    arenaStart = (void *) (((u32) (arenaStart) + (32) - 1) & ~((32) - 1));
+    arenaStart = (void *) (((u32) (arenaStart) + 32 - 1) & ~(32 - 1));
 
     heapInfo->arenaStart = arenaStart;
-    heapInfo->arenaEnd   = (void *) (((u32) (arenaEnd)) & ~((32) - 1));
+    heapInfo->arenaEnd   = (void *) (((u32) (arenaEnd)) & ~(32 - 1));
 
     ((void) 0);
 

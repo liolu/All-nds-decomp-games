@@ -1,9 +1,10 @@
 #include "m2c.h"
+#include "ov112_state.h"
 
-extern M2C_UNK data_ov112_020ec588;
+extern SallyWork sSallyWork;
 
-s32 Sally_GetStatusTextStyle(s32 arg0) {
-    if (M2C_FIELD(&data_ov112_020ec588, u8 *, 0x484) == arg0) {
+s32 Sally_GetStatusTextStyle(s32 buttonId) {
+    if (sSallyWork.pressedStatusButton == buttonId) {
         return 2;
     }
     return 0;

@@ -1,72 +1,70 @@
+#include "game_state.h"
 #include "m2c.h"
 
-s32 GetAooNoFromCharNo(s32);                       /* extern */
-s32 GetNearDistance(M2C_UNK, M2C_UNK);          /* extern */
-M2C_UNK changeOcc(M2C_UNK, M2C_UNK, s32, M2C_UNK); /* extern */
-s32 distanceForBattle(s32, M2C_UNK);              /* extern */
-s32 GetUnitOfFunc(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK *); /* extern */
-extern M2C_UNK data_ov003_020b0dd8;
-extern M2C_UNK SearchUnitFunc;
+s32 GetAooNoFromCharNo(s32);
+s32 GetNearDistance(Unit *, s32);
+s32 changeOcc(s32, Unit *, s32, s32);
+s32 distanceForBattle(s32, Unit *);
+s32 GetUnitOfFunc(Unit *, s32, s32, void *);
+extern void SearchUnitFunc(void);
 
-s32 UnitLogic_OnNear27_Objectives(M2C_UNK arg0) {
-    s32 temp_r0;
-    s32 temp_r0_2;
-    s32 temp_r0_3;
-    s32 temp_r0_4;
-    s32 temp_r0_5;
-    s32 var_r4_2;
-    s32 var_r6;
-    u8 var_r4;
+s32 UnitLogic_OnNear27_Objectives(Unit *unit) {
+    s32 objNo1;
+    s32 objNo2;
+    s32 objNo3;
+    s32 objNo4;
+    s32 heroNo;
+    s32 objectiveMask;
+    s32 targetNo;
+    u8 lostFlags;
 
-    var_r4  = 0;
-    temp_r0 = GetAooNoFromCharNo(0xF1B);
-    if (temp_r0 == -1) {
-        var_r4 = 1;
-    } else if ((u32) M2C_FIELD(*(s32 *) ((u8 *) &data_ov003_020b0dd8 + (temp_r0 * 0x110)), u16 *, 0x10) < 0x32U) {
-        var_r4 = 1;
+    lostFlags = 0;
+    objNo1    = GetAooNoFromCharNo(0xF1B);
+    if (objNo1 == -1) {
+        lostFlags = 1;
+    } else if (gUnitStatusPtrs[objNo1].status->hp < 0x32) {
+        lostFlags = 1;
     }
-    temp_r0_2 = GetAooNoFromCharNo(0xF1C);
-    if (temp_r0_2 == -1) {
-        var_r4 |= 2;
-    } else if ((u32) M2C_FIELD(*(s32 *) ((u8 *) &data_ov003_020b0dd8 + (temp_r0_2 * 0x110)), u16 *, 0x10) < 0x32U) {
-        var_r4 |= 2;
+    objNo2 = GetAooNoFromCharNo(0xF1C);
+    if (objNo2 == -1) {
+        lostFlags |= 2;
+    } else if (gUnitStatusPtrs[objNo2].status->hp < 0x32) {
+        lostFlags |= 2;
     }
-    temp_r0_3 = GetAooNoFromCharNo(0xF1D);
-    if (temp_r0_3 == -1) {
-        var_r4 |= 4;
-    } else if ((u32) M2C_FIELD(*(s32 *) ((u8 *) &data_ov003_020b0dd8 + (temp_r0_3 * 0x110)), u16 *, 0x10) < 0x32U) {
-        var_r4 |= 4;
+    objNo3 = GetAooNoFromCharNo(0xF1D);
+    if (objNo3 == -1) {
+        lostFlags |= 4;
+    } else if (gUnitStatusPtrs[objNo3].status->hp < 0x32) {
+        lostFlags |= 4;
     }
-    temp_r0_4 = GetAooNoFromCharNo(0xF1E);
-    if (temp_r0_4 == -1) {
-        var_r4 |= 8;
-    } else if ((u32) M2C_FIELD(*(s32 *) ((u8 *) &data_ov003_020b0dd8 + (temp_r0_4 * 0x110)), u16 *, 0x10) < 0x32U) {
-        var_r4 |= 8;
+    objNo4 = GetAooNoFromCharNo(0xF1E);
+    if (objNo4 == -1) {
+        lostFlags |= 8;
+    } else if (gUnitStatusPtrs[objNo4].status->hp < 0x32) {
+        lostFlags |= 8;
     }
-    var_r4_2 = var_r4 & 0xF;
-    var_r6   = GetAooNoFromCharNo(0);
-    if (var_r6 == GetUnitOfFunc(arg0, 1, 0, &SearchUnitFunc)) {
-        var_r4_2 = 0xF;
+    objectiveMask = lostFlags & 0xF;
+    targetNo      = GetAooNoFromCharNo(0);
+    if (targetNo == GetUnitOfFunc(unit, 1, 0, SearchUnitFunc)) {
+        objectiveMask = 0xF;
     }
-    if (var_r4_2 == 0xF) {
-        temp_r0_5 = GetAooNoFromCharNo(0);
-        var_r6    = temp_r0_5;
-        if (var_r6 == -1) {
+    if (objectiveMask == 0xF) {
+        heroNo   = GetAooNoFromCharNo(0);
+        targetNo = heroNo;
+        if (targetNo == -1) {
             return 0;
         }
-        if (distanceForBattle(temp_r0_5, arg0) == 0) {
+        if (distanceForBattle(heroNo, unit) == 0) {
             return 0;
         }
-        goto block_23;
     }
-block_23:
-    if (distanceForBattle(var_r6, arg0) == 1) {
-        changeOcc(3, arg0, var_r6, 0);
+    if (distanceForBattle(targetNo, unit) == 1) {
+        changeOcc(3, unit, targetNo, 0);
         return 1;
     }
-    if (GetNearDistance(arg0, 5) == 0) {
+    if (GetNearDistance(unit, 5) == 0) {
         return 0;
     }
-    changeOcc(6, arg0, var_r6, 0);
+    changeOcc(6, unit, targetNo, 0);
     return 1;
 }

@@ -6,7 +6,7 @@ extern void gti2BufferShorten(void *, s32, s32);
 extern void gti2BufferWriteData(void *, const void *, s32);
 extern s32 gti2GetBufferFreeSpace(void *);
 extern s32 gti2ConnectionSendData(void *, void *, s32);
-extern u8 data_ov123_020db524;
+extern u8 kGt2MagicBytes;
 
 typedef struct {
     u8 *base;
@@ -18,25 +18,25 @@ typedef struct {
     Buf buf;
 } Obj;
 
-s32 gti2SendAppUnreliable(Obj *arg0, u8 *arg1, s32 arg2) {
-    s32 n;
-    s32 p;
-    if (arg2 < 2 || memcmp(arg1, &data_ov123_020db524, 2) != 0) {
-        if (gti2ConnectionSendData(arg0, arg1, arg2) == 0) {
+s32 gti2SendAppUnreliable(Obj *connection, u8 *message, s32 length) {
+    s32 totalLength;
+    s32 data;
+    if (length < 2 || memcmp(message, &kGt2MagicBytes, 2) != 0) {
+        if (gti2ConnectionSendData(connection, message, length) == 0) {
             return 0;
         }
         return 1;
     }
-    n = arg2 + 2;
-    if (gti2GetBufferFreeSpace(&arg0->buf) < n) {
+    totalLength = length + 2;
+    if (gti2GetBufferFreeSpace(&connection->buf) < totalLength) {
         return 1;
     }
-    p = (s32) arg0->buf.base + arg0->buf.len;
-    gti2BufferWriteData(&arg0->buf, &data_ov123_020db524, 2);
-    gti2BufferWriteData(&arg0->buf, arg1, arg2);
-    if (gti2ConnectionSendData(arg0, (void *) p, n) == 0) {
+    data = (s32) connection->buf.base + connection->buf.len;
+    gti2BufferWriteData(&connection->buf, &kGt2MagicBytes, 2);
+    gti2BufferWriteData(&connection->buf, message, length);
+    if (gti2ConnectionSendData(connection, (void *) data, totalLength) == 0) {
         return 0;
     }
-    gti2BufferShorten(&arg0->buf, -1, n);
+    gti2BufferShorten(&connection->buf, -1, totalLength);
     return 1;
 }

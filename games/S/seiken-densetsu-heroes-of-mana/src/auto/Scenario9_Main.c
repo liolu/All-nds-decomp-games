@@ -1,4 +1,5 @@
 /* compiler: 2.0/sp1p5 */
+#include "game_state.h"
 #include "m2c.h"
 
 void CameraMove(s32, s32, s32, s32, s32, s32, s32);
@@ -77,41 +78,6 @@ void Scenario9_RemoveEquippedItemF4(void);
 typedef struct {
     s32 w[7];
 } Copy7;
-typedef struct {
-    u8 pad0[0x14];
-    u32 g0 : 8;
-    u32 side : 4;
-    u32 g12 : 20;
-    u8 pad18[0x22];
-    u16 h3a;
-    u8 pad3c[4];
-    s32 w40;
-    s32 w44;
-    s32 w48;
-    s32 w4c;
-    s32 w50;
-    s32 w54;
-    s32 w58;
-    s32 w5c;
-    s32 w60;
-    s32 w64;
-    u8 pad68[0x2C];
-    s32 w94;
-    s32 w98;
-    s32 w9c;
-    u8 pada0[0x30];
-    u32 f0 : 5;
-    u32 f5 : 1;
-    u32 f6 : 7;
-    u32 f13 : 4;
-    u32 f17 : 15;
-    u32 step : 16;
-    u32 stepHi : 16;
-    u8 padD8[0x688];
-    u32 b0 : 1;
-    u32 brest : 31;
-} SceneWork;
-extern SceneWork *data_ov000_0204d468;
 extern Copy7 data_ov014_020ce6dc;
 extern Copy7 data_ov014_020ce6f8;
 
@@ -119,15 +85,16 @@ void Scenario9_Main(void) {
     Copy7 A;
     Copy7 B;
     s32 i;
-    SceneWork *w;
+    BattleState *w;
 
     A = data_ov014_020ce6dc;
     B = data_ov014_020ce6f8;
     for (;;) {
-        switch (data_ov000_0204d468->step) {
-            default:  /* L_020d0a0c */
+        switch (gBattle->step) {
+            default:
+/* L_020d0a0c */
                 InitializeOtherKuniAndUnit();
-                if (data_ov000_0204d468->f5) {
+                if (gBattle->flag_D0_5) {
                     InitializeKuniAndUnit();
                 }
                 Routine_FadeOutAll();
@@ -224,20 +191,21 @@ void Scenario9_Main(void) {
                 Routine_FadeOutAll();
                 StockDataForRetry();
                 EventDurringTitle(0x384);
-            case 0x384:  /* L_020d0fac */
+            case 0x384:
+/* L_020d0fac */
                 InitializeOtherKuniAndUnit();
                 Scenario9_SetupLevelSettings();
                 MTG_SaveParaReset();
                 SetTitleNameNo(0x11);
                 InitializeSiteOfAreaMap();
-                data_ov000_0204d468->w94 = Scenario9_GetEventDelayByLevel();
-                data_ov000_0204d468->w98 = Scenario9_GetLevelParam98();
-                data_ov000_0204d468->w9c = Scenario9_GetLevelParam9C();
+                gBattle->scriptTime0 = Scenario9_GetEventDelayByLevel();
+                gBattle->scriptTime1 = Scenario9_GetLevelParam98();
+                gBattle->scriptTime2 = Scenario9_GetLevelParam9C();
                 PutAreaMapUP_LCD();
                 MTG_BGM_FadeOutAndChange(0x28);
                 ObjSet_allclear();
                 SG_setParty();
-                data_ov000_0204d468->f13 = 3;
+                gBattle->mode_D0_13 = 3;
                 SetUpSallyForCharNo(0, 2);
                 Routine_SetEvPosMode(2);
                 SelectCarisumaChar();
@@ -263,76 +231,77 @@ void Scenario9_Main(void) {
                 EventDurringTitle(0x385);
             case 0x385:
                 if (GetUnitStatus(0) == 1) {
-                    data_ov000_0204d468->step = 0x3E2;
+                    gBattle->step = 0x3E2;
                     continue;
                 }
                 if (GetUnitStatus(0xB) == 0) {
-                    data_ov000_0204d468->step = 0x3E4;
+                    gBattle->step = 0x3E4;
                     continue;
                 }
-                if (GetClearTimer() > 0 && data_ov000_0204d468->w40 == 0) {
-                    data_ov000_0204d468->w40  = 1;
-                    data_ov000_0204d468->step = 0x386;
+                if (GetClearTimer() > 0 && gBattle->scriptVar0 == 0) {
+                    gBattle->scriptVar0 = 1;
+                    gBattle->step       = 0x386;
                     continue;
                 }
-                w = data_ov000_0204d468;
-                if (GetClearTimer() > w->w94 && w->w44 == 0) {
-                    w->w44                    = 1;
-                    data_ov000_0204d468->step = 0x388;
+                w = gBattle;
+                if (GetClearTimer() > w->scriptTime0 && w->scriptVar1 == 0) {
+                    w->scriptVar1 = 1;
+                    gBattle->step = 0x388;
                     continue;
                 }
-                if (checkCanSeeUnit(0xF20) != 0 && data_ov000_0204d468->w48 == 0) {
-                    data_ov000_0204d468->w48  = 1;
-                    data_ov000_0204d468->step = 0x38A;
+                if (checkCanSeeUnit(0xF20) != 0 && gBattle->scriptVar2 == 0) {
+                    gBattle->scriptVar2 = 1;
+                    gBattle->step       = 0x38A;
                     continue;
                 }
-                if (GetUnitStatus(0x21) == 1 && data_ov000_0204d468->w50 == 0) {
-                    data_ov000_0204d468->w50  = 1;
-                    data_ov000_0204d468->step = 0x38E;
+                if (GetUnitStatus(0x21) == 1 && gBattle->scriptVar4 == 0) {
+                    gBattle->scriptVar4 = 1;
+                    gBattle->step       = 0x38E;
                     continue;
                 }
-                if (GetUnitStatus(0x19) == 1 && data_ov000_0204d468->w54 == 0) {
-                    data_ov000_0204d468->w54  = 1;
-                    data_ov000_0204d468->step = 0x390;
+                if (GetUnitStatus(0x19) == 1 && gBattle->scriptVar5 == 0) {
+                    gBattle->scriptVar5 = 1;
+                    gBattle->step       = 0x390;
                     continue;
                 }
-                w = data_ov000_0204d468;
-                if (GetPlanTimer() > w->w98 && w->w48 == 1 && w->w4c == 0) {
-                    w->w4c                    = 1;
-                    data_ov000_0204d468->step = 0x38C;
+                w = gBattle;
+                if (GetPlanTimer() > w->scriptTime1 && w->scriptVar2 == 1 && w->scriptVar3 == 0) {
+                    w->scriptVar3 = 1;
+                    gBattle->step = 0x38C;
                     continue;
                 }
-                if (CountEnemyUnit() == 0 && data_ov000_0204d468->w4c == 0) {
-                    data_ov000_0204d468->w4c  = 1;
-                    data_ov000_0204d468->step = 0x38C;
+                if (CountEnemyUnit() == 0 && gBattle->scriptVar3 == 0) {
+                    gBattle->scriptVar3 = 1;
+                    gBattle->step       = 0x38C;
                     continue;
                 }
-                if (GetUnitStatus(0xE) == 1 && data_ov000_0204d468->w58 == 0) {
-                    data_ov000_0204d468->w58  = 1;
-                    data_ov000_0204d468->step = 0x392;
+                if (GetUnitStatus(0xE) == 1 && gBattle->scriptVar6 == 0) {
+                    gBattle->scriptVar6 = 1;
+                    gBattle->step       = 0x392;
                     continue;
                 }
-                if (GetUnitStatus(5) == 1 && data_ov000_0204d468->w5c == 0) {
-                    data_ov000_0204d468->w5c  = 1;
-                    data_ov000_0204d468->step = 0x394;
+                if (GetUnitStatus(5) == 1 && gBattle->scriptVar7 == 0) {
+                    gBattle->scriptVar7 = 1;
+                    gBattle->step       = 0x394;
                     continue;
                 }
-                if (GetUnitStatus(7) == 1 && data_ov000_0204d468->w60 == 0) {
-                    data_ov000_0204d468->w60  = 1;
-                    data_ov000_0204d468->step = 0x396;
+                if (GetUnitStatus(7) == 1 && gBattle->scriptVar8 == 0) {
+                    gBattle->scriptVar8 = 1;
+                    gBattle->step       = 0x396;
                     continue;
                 }
-                if (GetUnitStatus(0xF15) == 0 && data_ov000_0204d468->w4c == 1) {
-                    data_ov000_0204d468->step = 0x3E6;
+                if (GetUnitStatus(0xF15) == 0 && gBattle->scriptVar3 == 1) {
+                    gBattle->step = 0x3E6;
                     continue;
                 }
                 Scenario9_SetLevelFields6CTo78();
                 SG_judgeAdvantage(0x13);
-                data_ov000_0204d468->b0 = 0;
+                gBattle->scriptAwake = 0;
                 OS_SleepThread(0);
-                data_ov000_0204d468->step = 0x385;
+                gBattle->step = 0x385;
                 continue;
-            case 0x386:  /* L_020d157c */
+            case 0x386:
+/* L_020d157c */
                 MTG_StartEvent();
                 WaitSyncCounter(0x1e);
                 CameraMoveAndWait(0x3c, 1, 0xb, 0, -1, -1, -1);
@@ -344,12 +313,14 @@ void Scenario9_Main(void) {
                     WaitSyncCounter(0xF);
                 }
                 EventDurringTitle(0x193);
-            case 0x193:  /* L_020d15f4 */
+            case 0x193:
+/* L_020d15f4 */
                 MTG_EndEvent();
                 Scenario9_RestartTimerIfFlag48();
-                data_ov000_0204d468->step = 0x385;
+                gBattle->step = 0x385;
                 continue;
-            case 0x388:  /* L_020d1624 */
+            case 0x388:
+/* L_020d1624 */
                 MTG_StartEvent();
                 Routine_SetEvPos(1);
                 WaitSyncCounter(0xa);
@@ -364,12 +335,14 @@ void Scenario9_Main(void) {
                 WaitSyncCounter(0xf);
                 ObjSet(0x21, 0x21, 2, 0);
                 EventDurringTitle(0x389);
-            case 0x389:  /* L_020d16ec */
+            case 0x389:
+/* L_020d16ec */
                 MTG_EndEvent();
                 Scenario9_RestartTimerIfFlag48();
-                data_ov000_0204d468->step = 0x385;
+                gBattle->step = 0x385;
                 continue;
-            case 0x38a:  /* L_020d171c */
+            case 0x38a:
+/* L_020d171c */
                 MTG_StartEvent();
                 WaitSyncCounter(0x1e);
                 CameraMoveAndWait(0x3c, 1, 0xf20, 0, -1, -1, -1);
@@ -382,12 +355,14 @@ void Scenario9_Main(void) {
                 }
                 WaitSyncCounter(0x1e);
                 EventDurringTitle(0x38b);
-            case 0x38b:  /* L_020d179c */
+            case 0x38b:
+/* L_020d179c */
                 TG_BattleRestart(0x14, 9);
                 Scenario9_RestartTimerIfFlag48();
-                data_ov000_0204d468->step = 0x385;
+                gBattle->step = 0x385;
                 continue;
-            case 0x38c:  /* L_020d180c */
+            case 0x38c:
+/* L_020d180c */
                 MTG_StartEvent();
                 Routine_SetEvPos(2);
                 Routine_SetEvPos(3);
@@ -415,12 +390,14 @@ void Scenario9_Main(void) {
                 }
                 ObjSet(0x19, 0x21, 2, 0);
                 EventDurringTitle(0x38d);
-            case 0x38d:  /* L_020d194c */
+            case 0x38d:
+/* L_020d194c */
                 MTG_EndEvent();
                 Scenario9_RestartTimerIfFlag48();
-                data_ov000_0204d468->step = 0x385;
+                gBattle->step = 0x385;
                 continue;
-            case 0x38e:  /* L_020d197c */
+            case 0x38e:
+/* L_020d197c */
                 MTG_StartEvent();
                 WaitSyncCounter(0x1e);
                 ObjSet(0x21, 0x21, 1, 0);
@@ -434,7 +411,7 @@ void Scenario9_Main(void) {
                 WaitSyncCounter(0x1e);
                 ObjSet(0x21, 0x15, 1, 0);
                 WaitSyncCounter(0x3c);
-                if (data_ov000_0204d468->w54 == 0x1) {
+                if (gBattle->scriptVar5 == 0x1) {
                     WaitSyncCounter(0x1e);
                     MessagePutAndWait(0x3b1);
                     WaitSyncCounter(0x3c);
@@ -447,12 +424,14 @@ void Scenario9_Main(void) {
                 ObjSet(0x21, 0x21, 2, 0);
                 ObjSet(0xf15, 0x21, 2, 0);
                 EventDurringTitle(0x38f);
-            case 0x38f:  /* L_020d1ad8 */
+            case 0x38f:
+/* L_020d1ad8 */
                 MTG_EndEvent();
                 Scenario9_RestartTimerIfFlag48();
-                data_ov000_0204d468->step = 0x385;
+                gBattle->step = 0x385;
                 continue;
-            case 0x390:  /* L_020d1b08 */
+            case 0x390:
+/* L_020d1b08 */
                 MTG_StartEvent();
                 WaitSyncCounter(0x1e);
                 ObjSet(0x19, 0x21, 1, 0);
@@ -466,7 +445,7 @@ void Scenario9_Main(void) {
                 WaitSyncCounter(0x1e);
                 ObjSet(0x19, 0x15, 1, 0);
                 WaitSyncCounter(0x3c);
-                if (data_ov000_0204d468->w50 == 0x1) {
+                if (gBattle->scriptVar4 == 0x1) {
                     WaitSyncCounter(0x1e);
                     MessagePutAndWait(0x3b1);
                     WaitSyncCounter(0x3c);
@@ -479,31 +458,33 @@ void Scenario9_Main(void) {
                 ObjSet(0x19, 0x21, 2, 0);
                 ObjSet(0xf15, 0x21, 2, 0);
                 EventDurringTitle(0x391);
-            case 0x391:  /* L_020d1c64 */
+            case 0x391:
+/* L_020d1c64 */
                 MTG_EndEvent();
                 Scenario9_RestartTimerIfFlag48();
-                data_ov000_0204d468->step = 0x385;
+                gBattle->step = 0x385;
                 continue;
-            case 0x392:  /* L_020d1c94 */
+            case 0x392:
+/* L_020d1c94 */
                 MTG_StartEvent();
                 WaitSyncCounter(0x1e);
                 CameraMoveAndWait(0x3c, 1, 0xe, 0, -1, -1, -1);
                 WaitSyncCounter(0x3c);
                 MessagePutAndWait(0x3a7);
                 WaitSyncCounter(0xf);
-                if (data_ov000_0204d468->w5c == 0x0) {
+                if (gBattle->scriptVar7 == 0x0) {
                     MessagePutAndWait(0x3a8);
                     WaitSyncCounter(0xf);
                 }
                 MessagePutAndWait(0x3a9);
                 WaitSyncCounter(0xf);
-                if (data_ov000_0204d468->w60 == 0x0) {
+                if (gBattle->scriptVar8 == 0x0) {
                     MessagePutAndWait(0x3aa);
                     WaitSyncCounter(0xf);
                 }
                 WaitSyncCounter(0x3c);
-                w = data_ov000_0204d468;
-                if (w->w58 == 1 && w->w5c == 1 && w->w60 == 1) {
+                w = gBattle;
+                if (w->scriptVar6 == 1 && w->scriptVar7 == 1 && w->scriptVar8 == 1) {
                     CameraMoveAndWait(0x3c, 1, 0, 0, -1, -1, -1);
                     WaitSyncCounter(0x3c);
                     MessagePutAndWait(0x3b0);
@@ -511,25 +492,27 @@ void Scenario9_Main(void) {
                     MTG_GameOver(9, 0x384);
                 }
                 EventDurringTitle(0x393);
-            case 0x393:  /* L_020d1db0 */
+            case 0x393:
+/* L_020d1db0 */
                 MTG_EndEvent();
                 Scenario9_RestartTimerIfFlag48();
-                data_ov000_0204d468->step = 0x385;
+                gBattle->step = 0x385;
                 continue;
-            case 0x394:  /* L_020d1de0 */
+            case 0x394:
+/* L_020d1de0 */
                 MTG_StartEvent();
                 WaitSyncCounter(0x1e);
                 CameraMoveAndWait(0x3c, 1, 5, 0, -1, -1, -1);
                 WaitSyncCounter(0x3c);
                 MessagePutAndWait(0x3ac);
                 WaitSyncCounter(0xf);
-                if (data_ov000_0204d468->w58 == 0x0) {
+                if (gBattle->scriptVar6 == 0x0) {
                     MessagePutAndWait(0x3ad);
                     WaitSyncCounter(0xf);
                 }
                 WaitSyncCounter(0x3c);
-                w = data_ov000_0204d468;
-                if (w->w58 == 1 && w->w5c == 1 && w->w60 == 1) {
+                w = gBattle;
+                if (w->scriptVar6 == 1 && w->scriptVar7 == 1 && w->scriptVar8 == 1) {
                     CameraMoveAndWait(0x3c, 1, 0, 0, -1, -1, -1);
                     WaitSyncCounter(0x3c);
                     MessagePutAndWait(0x3b0);
@@ -537,25 +520,27 @@ void Scenario9_Main(void) {
                     MTG_GameOver(9, 0x384);
                 }
                 EventDurringTitle(0x395);
-            case 0x395:  /* L_020d1ec8 */
+            case 0x395:
+/* L_020d1ec8 */
                 MTG_EndEvent();
                 Scenario9_RestartTimerIfFlag48();
-                data_ov000_0204d468->step = 0x385;
+                gBattle->step = 0x385;
                 continue;
-            case 0x396:  /* L_020d1ef8 */
+            case 0x396:
+/* L_020d1ef8 */
                 MTG_StartEvent();
                 WaitSyncCounter(0x1e);
                 CameraMoveAndWait(0x3c, 1, 7, 0, -1, -1, -1);
                 WaitSyncCounter(0x3c);
                 MessagePutAndWait(0x3ae);
                 WaitSyncCounter(0xf);
-                if (data_ov000_0204d468->w58 == 0x0) {
+                if (gBattle->scriptVar6 == 0x0) {
                     MessagePutAndWait(0x3af);
                     WaitSyncCounter(0xf);
                 }
                 WaitSyncCounter(0x3c);
-                w = data_ov000_0204d468;
-                if (w->w58 == 1 && w->w5c == 1 && w->w60 == 1) {
+                w = gBattle;
+                if (w->scriptVar6 == 1 && w->scriptVar7 == 1 && w->scriptVar8 == 1) {
                     CameraMoveAndWait(0x3c, 1, 0, 0, -1, -1, -1);
                     WaitSyncCounter(0x3c);
                     MessagePutAndWait(0x3b0);
@@ -563,12 +548,14 @@ void Scenario9_Main(void) {
                     MTG_GameOver(9, 0x384);
                 }
                 EventDurringTitle(0x397);
-            case 0x397:  /* L_020d1fe0 */
+            case 0x397:
+/* L_020d1fe0 */
                 MTG_EndEvent();
                 Scenario9_RestartTimerIfFlag48();
-                data_ov000_0204d468->step = 0x385;
+                gBattle->step = 0x385;
                 continue;
-            case 0x3e2:  /* L_020d2010 */
+            case 0x3e2:
+/* L_020d2010 */
                 MTG_StartEvent();
                 WaitSyncCounter(0x1e);
                 CameraMoveAndWait(0x3c, 1, 0, 0, -1, -1, -1);
@@ -576,10 +563,12 @@ void Scenario9_Main(void) {
                 MessagePutAndWait(0x3b3);
                 WaitSyncCounter(0x3c);
                 EventDurringTitle(0x3e3);
-            case 0x3e3:  /* L_020d2060 */
+            case 0x3e3:
+/* L_020d2060 */
                 MTG_GameOver(9, 0x384);
                 EventDurringTitle(0x3e4);
-            case 0x3e4:  /* L_020d2074 */
+            case 0x3e4:
+/* L_020d2074 */
                 MTG_StartEvent();
                 WaitSyncCounter(0x1e);
                 CameraMoveAndWait(0x3c, 1, 0xb, 0, -1, -1, -1);
@@ -587,10 +576,12 @@ void Scenario9_Main(void) {
                 MessagePutAndWait(0x3b4);
                 WaitSyncCounter(0x3c);
                 EventDurringTitle(0x3e5);
-            case 0x3e5:  /* L_020d20c4 */
+            case 0x3e5:
+/* L_020d20c4 */
                 MTG_GameOver(9, 0x384);
                 EventDurringTitle(0x3e6);
-            case 0x3e6:  /* L_020d20d8 */
+            case 0x3e6:
+/* L_020d20d8 */
                 MTG_StartEvent();
                 Scenario9_RemoveEquippedItemF4();
                 WaitSyncCounter(0x1e);
@@ -936,9 +927,10 @@ void Scenario9_Main(void) {
                 EventDurringTitle(0x3e7);
                 Routine_SaveGo();
                 EventDurringTitle(0x3e7);
-            case 0x3e7:  /* L_020d3594 */
-                data_ov000_0204d468->h3a = 0xA;
-                data_ov000_0204d468->b0  = 0;
+            case 0x3e7:
+/* L_020d3594 */
+                gBattle->nextScenarioNo_u16 = 0xA;
+                gBattle->scriptAwake        = 0;
                 OS_SleepThread(0);
                 EndScriptRoutine();
                 continue;

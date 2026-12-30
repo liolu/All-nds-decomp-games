@@ -37,7 +37,7 @@ typedef struct Ship {
 // The result loop reads both adjacent pairs of team counters from one base.
 // Keep its reference separate from the reset loop, with the same C linkage.
 namespace results {
-    extern "C" u16 data_ov105_020cba00[];
+    extern "C" u16 sVersusLossCountsA[];
 }
 
 extern "C" {
@@ -72,10 +72,10 @@ void VS_Battle_Endding(void);
 void EndScriptRoutine(void);
 void Scenario100_OnUnitDeathVS(void *);
 
-extern u16 data_ov105_020cba00[];
-extern u16 data_ov105_020cba04[];
-extern BattleWork *data_ov000_0204d468;
-extern VsRules data_ov003_020b11cc;
+extern u16 sVersusLossCountsA[];
+extern u16 sVersusLossCountsB[];
+extern BattleWork *gBattle;
+extern VsRules gVsSettings;
 }
 
 #endif

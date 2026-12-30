@@ -1,13 +1,13 @@
 #include "m2c.h"
 
-u32 WifiSetupSequencer_Step(s32);                       /* extern */
-extern void *data_ov123_020e47c8;
+u32 WifiSetupSequencer_Step(s32);
+extern void *sWifiSystem;
 
 s32 WifiSetupSystem_RunDisconnect(void) {
-    u32 temp_r0;
+    u32 status;
 
-    temp_r0 = WifiSetupSequencer_Step(M2C_FIELD(data_ov123_020e47c8, s32 *, 0x7AC4));
-    switch (temp_r0) {
+    status = WifiSetupSequencer_Step(M2C_FIELD(sWifiSystem, s32 *, 0x7AC4));
+    switch (status) {
         case 0:
             return 0;
         case 1:

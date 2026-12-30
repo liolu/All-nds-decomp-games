@@ -1,5 +1,4 @@
 /* compiler: 1.2/sp3 */
-/* near start: 13 diffs with profile "1.2/sp3" */
 #include "m2c.h"
 
 typedef struct Z {
@@ -17,27 +16,29 @@ typedef struct Ctx {
     s32 f108;
 } Ctx;
 
-s32 gpConnectPreAuthenticatedA(Ctx **arg0, s8 *arg1, s8 *arg2, s32 arg3, s32 arg4, s32 (*arg5)(Ctx **, Z *, s32), s32 arg6) {
-    Ctx *temp_ip;
+s32 gpConnectPreAuthenticatedA(Ctx **connection, s8 *authToken, s8 *partnerChallenge, s32 firewall, s32 blocking,
+                               s32 (*callback)(Ctx **, Z *, s32), s32 param) {
+    Ctx *iconnection;
 
-    if (arg0 == NULL || (temp_ip = *arg0) == NULL) {
+    if (connection == NULL || (iconnection = *connection) == NULL) {
         return 2;
     }
-    if (arg1 == NULL || *arg1 == 0) {
+    if (authToken == NULL || *authToken == 0) {
         return 2;
     }
-    if (arg2 == NULL || *arg2 == 0) {
+    if (partnerChallenge == NULL || *partnerChallenge == 0) {
         return 2;
     }
-    if (arg5 == NULL) {
-        gpiSetErrorString((void **) arg0, &data_ov123_020d9c48);
+    if (callback == NULL) {
+        gpiSetErrorString((void **) connection, &data_ov123_020d9c48);
         return 2;
     }
-    if (temp_ip->f108 != 0) {
-        Z sp24 = {0, 0, 0, 0, 0, 0, 0, 0};
-        arg5(arg0, &sp24, arg6);
+    if (iconnection->f108 != 0) {
+        Z arg = {0, 0, 0, 0, 0, 0, 0, 0};
+        callback(connection, &arg, param);
         return 0;
     }
-    return gpiStartConnect((void **) arg0, &data_ov123_020d9d30, &data_ov123_020d9d30, &data_ov123_020d9d30,
-                           &data_ov123_020d9d30, arg1, arg2, 0, arg3, 0, arg4, (s32(*)(void **, Z *, s32)) arg5, arg6);
+    return gpiStartConnect((void **) connection, &data_ov123_020d9d30, &data_ov123_020d9d30, &data_ov123_020d9d30,
+                           &data_ov123_020d9d30, authToken, partnerChallenge, 0, firewall, 0, blocking,
+                           (s32(*)(void **, Z *, s32)) callback, param);
 }

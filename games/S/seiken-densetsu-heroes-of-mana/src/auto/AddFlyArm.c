@@ -1,30 +1,21 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
-typedef struct A {
-    s32 a;
-    struct A *next;
-    s32 b;
-} A;
-typedef struct {
-    u8 pad[0x250];
-    A *list;
-} G;
-extern G *data_ov000_0204d468;
-void *OS_AllocFromHeap(u32 a, s32 b, s32 c);
-void AddFlyArm(s32 a, s32 b) {
-    A *n = OS_AllocFromHeap(0, -1, 12);
-    A **pp;
-    A *cur;
-    G *g;
-    n->next = 0;
-    n->a    = a;
-    n->b    = b;
-    g       = data_ov000_0204d468;
-    cur     = g->list;
-    pp      = &g->list;
-    while (cur != 0) {
-        pp  = &cur->next;
-        cur = cur->next;
+void *OS_AllocFromHeap(u32 data0, s32 data1, s32 c);
+void AddFlyArm(s32 data0, s32 data1) {
+    FlyArmNode *node = OS_AllocFromHeap(0, -1, 12);
+    FlyArmNode **link;
+    FlyArmNode *next;
+    BattleState *battle;
+    node->next  = 0;
+    node->unk_0 = data0;
+    node->unk_8 = data1;
+    battle      = gBattle;
+    next        = battle->flyArms;
+    link        = &battle->flyArms;
+    while (next != 0) {
+        link = &next->next;
+        next = next->next;
     }
-    *pp = n;
+    *link = node;
 }

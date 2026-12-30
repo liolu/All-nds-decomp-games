@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-M2C_UNK MSL_StrToDouble(M2C_UNK, M2C_UNK);
+s32 MSL_StrToDouble(s32, s32);
 
-void atof(M2C_UNK arg0) {
-    MSL_StrToDouble(arg0, 0);
+void atof(s32 str) {
+    MSL_StrToDouble(str, 0);
 }

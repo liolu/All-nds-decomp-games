@@ -1,49 +1,31 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-typedef struct S {
-    u32 w0;
-    u32 pad4 : 21;
-    u32 hi : 5;
-    u32 lo : 5;
-    u32 pad4b : 1;
-    u32 col : 5;
-    u32 cur : 8;
-    u32 tgt : 8;
-    u32 pad8 : 1;
-    u32 flag : 1;
-    u32 rest : 9;
-} S;
-
-typedef struct G {
-    u8 pad[0xaf4];
-    u32 af4;
-} G;
-
-void FinishScriptAlpha(S *);
+void FinishScriptAlpha(Unit *);
 s32 _s32_div_f(s32, u32);
-extern G *data_ov000_0205154c;
+extern DisplayWork *gDisplay;
 
-void MoveScriptAlphaChg(S *s) {
-    u32 tgt;
-    u32 v;
-    u32 lo;
-    u32 hi;
-    if (s->flag != 0) {
-        if (s->cur != s->tgt) {
-            tgt = s->tgt;
-            v   = s->cur + data_ov000_0205154c->af4;
-            if (v >= tgt) {
-                v = tgt;
+void MoveScriptAlphaChg(Unit *obj) {
+    u32 frames;
+    u32 frame;
+    u32 startAlpha;
+    u32 alphaRange;
+    if (obj->scriptFading != 0) {
+        if (obj->alphaFrame != obj->alphaFrameCount) {
+            frames = obj->alphaFrameCount;
+            frame  = obj->alphaFrame + gDisplay->frameStep;
+            if (frame >= frames) {
+                frame = frames;
             }
-            if (v == tgt) {
-                FinishScriptAlpha(s);
+            if (frame == frames) {
+                FinishScriptAlpha(obj);
             } else {
-                s->cur = v;
-                hi     = s->hi;
-                lo     = s->lo;
-                hi -= lo;
-                s->col = _s32_div_f(hi * v, s->tgt) + lo;
+                obj->alphaFrame = frame;
+                alphaRange      = obj->targetAlpha;
+                startAlpha      = obj->startAlpha;
+                alphaRange -= startAlpha;
+                obj->scriptAlpha = _s32_div_f(alphaRange * frame, obj->alphaFrameCount) + startAlpha;
             }
         }
     }

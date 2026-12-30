@@ -31,5 +31,5 @@ unsigned long strtoul(const char *restrict str, char **restrict end, int base) {
         value = -value;
     }
 
-    return (value);
+    return value;
 }

@@ -1,10 +1,10 @@
 #include "m2c.h"
+#include "ov123_state.h"
 
-s32 STD_GetStringLength(s32);                       /* extern */
-extern M2C_UNK data_ov123_020e47a4;
+s32 STD_GetStringLength(s32);
 
 s32 WifiSetupSession_HasToken(void) {
-    if (STD_GetStringLength(M2C_FIELD(&data_ov123_020e47a4, s32 *, 8) + 0x4D) > 0) {
+    if (STD_GetStringLength(((s32) sSession.work) + 0x4D) > 0) {
         return 1;
     }
     return 0;

@@ -1,11 +1,11 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK gti2SendAppUnreliable();                      /* extern */
-M2C_UNK gti2SendAppReliable();                      /* extern */
+s32 gti2SendAppUnreliable();
+s32 gti2SendAppReliable();
 
-void gti2Send(void *arg0, void *arg1, void *arg2, s32 arg3) {
-    if (arg3 != 0) {
+void gti2Send(void *connection, void *message, void *length, s32 reliable) {
+    if (reliable != 0) {
         gti2SendAppReliable();
         return;
     }

@@ -1,69 +1,13 @@
+#include "game_state.h"
+#include "hwregs.h"
 #include "m2c.h"
+#include "ov117_state.h"
 
-typedef struct {
-    u32 w0;
-    u32 w4;
-    u32 w8;
-    u32 wc;
-    u8 pad[0xaa0];
-    u32 q0 : 24;
-    u32 fa : 1;
-    u32 fb : 1;
-    u32 pb : 1;
-    u32 q27 : 5;
-} D2T;
-
-typedef struct {
-    u32 w0;
-    u16 h4;
-    u16 h6;
-} Ent;
-
-typedef struct Pt {
+typedef struct IconPos {
     s16 x;
     s16 y;
-    u16 c;
-} Pt;
-
-typedef struct Info {
-    u8 pad[7];
-    u8 b7;
-    u8 pad8[2];
-    u16 ha;
-} Info;
-
-typedef struct Slot {
-    u8 pad[8];
-    u8 ids[12];
-} Slot;
-
-typedef struct Item {
-    u32 t : 3;
-    u32 r : 29;
-    u32 w4;
-} Item;
-
-typedef struct Tbl {
-    u32 pad[2];
-    Item it[1];
-} Tbl;
-
-typedef struct Sys {
-    u8 pad[0xc];
-    Tbl *tbl;
-} Sys;
-
-typedef struct Sel {
-    s16 cur;
-    u8 pad2[0x404];
-    u8 b406;
-    u8 b407;
-} Sel;
-
-typedef struct Tm {
-    u8 pad[4];
-    u16 h4;
-} Tm;
+    u16 anim;
+} IconPos;
 
 void Memo_ClearOam(void);
 void Memo_DrawAnimSprite(s32, s32, s32, s32);
@@ -74,115 +18,113 @@ void Memo_DrawAnimSpriteAt(s32, s32, s32, s32, s32);
 void Memo_DrawNumberSprites(u32, s32, s32, s32, s32, s32, s32);
 void Memo_CopySubOam(s32, s32);
 
-extern D2T data_ov117_020f23e0;
-extern Ent data_ov117_020f2c74[];
-extern Ent data_ov117_020f2b74[4][8];
-extern Pt data_ov117_020ee1d0[];
-extern Sel data_ov117_020f1310;
-extern Slot *data_ov117_020f0ee4;
-extern Sys *data_0203673c;
-extern Tm data_ov117_020f1710;
-extern Info *data_ov117_020f0ee0;
+extern MemoWork sMemoWork;
+extern MemoStatsOam gMemoStatsOamLayout[];
+extern MemoStatsOam sMemoRewardNameOam[4][8];
+extern IconPos data_ov117_020ee1d0[];
+extern MemoMissionRecord *sMemoMissionRecords;
+extern MemoRankAnim sMemoRankAnim;
+extern MemoMissionRank *sMemoBuffers;
 extern u32 data_ov117_020efc20[];
 extern u8 data_ov117_020f1314[];
-extern u16 data_ov117_020efc00[];
+extern u16 gMemoRewardDelayTable[];
 extern u16 data_ov117_020efc10[];
 extern s32 data_ov117_020efc3c[];
 
-static inline void GetPos(const Ent *oam, u32 *x, u32 *y) {
-    *x = (oam->w0 & 0x01ff0000) >> 16;
-    *y = oam->w0 & 0x000000ff;
+static inline void GetPos(const MemoStatsOam *oam, u32 *x, u32 *y) {
+    *x = (oam->attr01 & 0x01ff0000) >> 16;
+    *y = oam->attr01 & 0x000000ff;
 }
-static inline s32 GetEffect(const Ent *oam) {
+static inline s32 GetEffect(const MemoStatsOam *oam) {
     s32 effect;
-    effect = oam->w0 & 0x00000300;
+    effect = oam->attr01 & 0x00000300;
     if (effect == 0x100 || effect == 0x300) {
         return effect;
     }
-    return effect | (oam->w0 & 0x30000000);
+    return effect | (oam->attr01 & 0x30000000);
 }
-static inline s32 GetShape(const Ent *oam) {
-    return oam->w0 & (0x0000c000 | 0xc0000000);
+static inline s32 GetShape(const MemoStatsOam *oam) {
+    return oam->attr01 & (0x0000c000 | 0xc0000000);
 }
-static inline s32 GetCharName(const Ent *oam) {
-    return oam->h4 & 0x03ff;
+static inline s32 GetCharName(const MemoStatsOam *oam) {
+    return oam->attr2 & 0x03ff;
 }
 
 void Memo_DrawMissionRankPage(void) {
     s32 i;
     s32 k;
-    s32 c;
-    s32 v;
-    Ent *e;
+    s32 palette;
+    s32 anim;
+    MemoStatsOam *entry;
     u32 px;
     u32 py;
 
-    data_ov117_020f23e0.w4 = 1;
-    data_ov117_020f23e0.wc = 1;
-    *(volatile u32 *) 0x4001000 &= ~0xe000;
+    sMemoWork.bgTileSub  = 1;
+    sMemoWork.objTileSub = 1;
+    *(volatile u32 *) REG_DB_DISPCNT_ADDR &= ~0xe000;
     Memo_ClearOam();
-    if (data_ov117_020f23e0.fa != 0) {
+    if (sMemoWork.screensSwapped != 0) {
         Memo_DrawAnimSprite(0xf0, 0x10, 9, 1);
     }
     Memo_DrawAnimSprite(0x85, 0x38, 0x4f, 1);
     Memo_DrawAnimSprite(0x85, 0x68, 0x51, 1);
-    for (i = 0, e = data_ov117_020f2c74; i < 8; i++, e++) {
-        GetPos(e, &px, &py);
-        Memo_AddOamEntry(px, py, 0xf, GetCharName(e), GetEffect(e), GetShape(e), 1, 0);
+    for (i = 0, entry = gMemoStatsOamLayout; i < 8; i++, entry++) {
+        GetPos(entry, &px, &py);
+        Memo_AddOamEntry(px, py, 0xf, GetCharName(entry), GetEffect(entry), GetShape(entry), 1, 0);
     }
     for (k = 0; k < 4; k++) {
         if (Memo_IsButtonActive(k + 0x22) != 0) {
-            c = 9;
+            palette = 9;
         } else {
-            c = 0xf;
+            palette = 0xf;
         }
         for (i = 0; i < 8; i++) {
-            e = &data_ov117_020f2b74[k][i];
-            GetPos(e, &px, &py);
-            Memo_AddOamEntry(px, py, c, GetCharName(e), GetEffect(e), GetShape(e), 1, 0);
+            entry = &sMemoRewardNameOam[k][i];
+            GetPos(entry, &px, &py);
+            Memo_AddOamEntry(px, py, palette, GetCharName(entry), GetEffect(entry), GetShape(entry), 1, 0);
         }
-        switch (data_0203673c->tbl->it[data_ov117_020f0ee4[data_ov117_020f1310.cur].ids[k]].t) {
+        switch (gGameData->items->entries[sMemoMissionRecords[sMemoMissionPage.missionIndex].rewardItemIds[k]].slot) {
             case 1:
-                v = 0xc4;
+                anim = 0xc4;
                 break;
             case 2:
-                v = 0xc6;
+                anim = 0xc6;
                 break;
             case 3:
-                v = 0xc8;
+                anim = 0xc8;
                 break;
             default:
-                v = 0xd;
+                anim = 0xd;
                 break;
         }
-        Memo_DrawAnimSprite(data_ov117_020ee1d0[k + 23].x, data_ov117_020ee1d0[k + 23].y, v + Memo_IsButtonActive(k + 0x22),
+        Memo_DrawAnimSprite(data_ov117_020ee1d0[k + 23].x, data_ov117_020ee1d0[k + 23].y, anim + Memo_IsButtonActive(k + 0x22),
                             1);
         Memo_DrawAnimSprite(data_ov117_020ee1d0[k + 27].x, data_ov117_020ee1d0[k + 27].y,
-                            data_ov117_020ee1d0[k + 27].c + Memo_IsButtonActive(k + 0x22), 1);
+                            data_ov117_020ee1d0[k + 27].anim + Memo_IsButtonActive(k + 0x22), 1);
     }
-    if (data_ov117_020f1710.h4 < 0x15) {
-        if (data_ov117_020f1710.h4 == 0) {
-            MIi_CpuCopy16(data_ov117_020f1314 + data_ov117_020efc20[data_ov117_020f0ee0[data_ov117_020f1310.cur].b7],
+    if (sMemoRankAnim.animFrame < 0x15) {
+        if (sMemoRankAnim.animFrame == 0) {
+            MIi_CpuCopy16(data_ov117_020f1314 + data_ov117_020efc20[sMemoBuffers[sMemoMissionPage.missionIndex].overallRank],
                           (void *) 0x5000700, 0x20);
         }
-        data_ov117_020f1710.h4++;
-    } else if (data_ov117_020f1310.b406 < 8) {
-        if (data_ov117_020f1310.b407 != 0) {
-            data_ov117_020f1310.b407--;
+        sMemoRankAnim.animFrame++;
+    } else if (sMemoMissionPage.rewardAnimStep < 8) {
+        if (sMemoMissionPage.rewardAnimDelay != 0) {
+            sMemoMissionPage.rewardAnimDelay--;
         } else {
-            data_ov117_020f1310.b407 = data_ov117_020efc00[data_ov117_020f1310.b406];
-            MIi_CpuCopy16(data_ov117_020f1314 + (data_ov117_020efc10[data_ov117_020f1310.b406] * 0x20 +
-                                                 data_ov117_020efc20[data_ov117_020f0ee0[data_ov117_020f1310.cur].b7]),
+            sMemoMissionPage.rewardAnimDelay = gMemoRewardDelayTable[sMemoMissionPage.rewardAnimStep];
+            MIi_CpuCopy16(data_ov117_020f1314 + (data_ov117_020efc10[sMemoMissionPage.rewardAnimStep] * 0x20 +
+                                                 data_ov117_020efc20[sMemoBuffers[sMemoMissionPage.missionIndex].overallRank]),
                           (void *) 0x5000700, 0x20);
-            data_ov117_020f1310.b406++;
+            sMemoMissionPage.rewardAnimStep++;
         }
     }
-    Memo_DrawAnimSpriteAt(0x3c, 0x70, data_ov117_020efc3c[data_ov117_020f0ee0[data_ov117_020f1310.cur].b7], 1,
-                          data_ov117_020f1710.h4);
-    Memo_DrawNumberSprites(data_ov117_020f0ee0[data_ov117_020f1310.cur].ha, 0x44, 0xb0, 4, 1, 1, 0x19);
+    Memo_DrawAnimSpriteAt(0x3c, 0x70, data_ov117_020efc3c[sMemoBuffers[sMemoMissionPage.missionIndex].overallRank], 1,
+                          sMemoRankAnim.animFrame);
+    Memo_DrawNumberSprites(sMemoBuffers[sMemoMissionPage.missionIndex].totalPoints, 0x44, 0xb0, 4, 1, 1, 0x19);
     Memo_DrawAnimSprite(0x64, 0xb0, 0x23, 1);
     Memo_CopySubOam(0, 0x400);
-    if (data_ov117_020f23e0.pb != 0) {
-        data_ov117_020f23e0.pb = 0;
+    if (sMemoWork.subDirty != 0) {
+        sMemoWork.subDirty = 0;
     }
 }

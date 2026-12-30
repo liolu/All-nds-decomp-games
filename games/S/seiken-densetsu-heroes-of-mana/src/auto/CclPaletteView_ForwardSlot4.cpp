@@ -1,15 +1,15 @@
 #include "m2c.h"
 
-class VA {
+class PaletteFile {
 public:
-    virtual s32 f0(void);
-    virtual s32 f1(void);
-    virtual s32 f2(void);
-    virtual s32 f3(void);
-    virtual void f4(void);
+    virtual s32 vfunc_00(void);
+    virtual s32 vfunc_04(void);
+    virtual s32 Load(void);
+    virtual s32 GetCount(void);
+    virtual void GetColors(void);
 };
 
-extern "C" void CclPaletteView_ForwardSlot4(u8 *arg0) {
-    VA *p = (VA *) (arg0 + 4);
-    p->f4();
+extern "C" void CclPaletteView_ForwardSlot4(u8 *self) {
+    PaletteFile *palette = (PaletteFile *) (self + 4);
+    palette->GetColors();
 }

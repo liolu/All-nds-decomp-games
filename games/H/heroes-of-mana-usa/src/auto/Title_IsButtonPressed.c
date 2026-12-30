@@ -1,35 +1,25 @@
 #include "m2c.h"
+#include "ov113_state.h"
 
-typedef struct D {
-    u8 pad[0x410];
-    u32 padx : 8;
-    u32 fl : 1;
-    u32 pad2 : 23;
-    u32 b0 : 8;
-    u32 b1 : 8;
-    u32 b2 : 16;
-} D;
-extern D data_ov113_020e4924;
-
-s32 Title_IsButtonPressed(u32 arg0) {
-    switch (arg0) {
+s32 Title_IsButtonPressed(u32 buttonId) {
+    switch (buttonId) {
         case 0:
         case 1:
         case 2:
         case 3:
         case 4:
-            if (arg0 == data_ov113_020e4924.b0) {
+            if (buttonId == sTitleWork.pressedButton) {
                 return 1;
             }
             break;
         case 5:
         case 6:
-            if (arg0 == data_ov113_020e4924.b1) {
+            if (buttonId == sTitleWork.pressedSubButton) {
                 return 1;
             }
             break;
         case 7:
-            if (data_ov113_020e4924.fl) {
+            if (sTitleWork.button7Pressed) {
                 return 1;
             }
             break;

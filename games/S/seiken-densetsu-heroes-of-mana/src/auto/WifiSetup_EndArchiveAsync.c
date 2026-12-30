@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-M2C_UNK FS_NotifyArchiveAsyncEnd(M2C_UNK, M2C_UNK); /* extern */
+s32 FS_NotifyArchiveAsyncEnd(s32, s32);
 
-void WifiSetup_EndArchiveAsync(M2C_UNK arg0) {
-    FS_NotifyArchiveAsyncEnd(arg0, 0);
+void WifiSetup_EndArchiveAsync(s32 archive) {
+    FS_NotifyArchiveAsyncEnd(archive, 0);
 }

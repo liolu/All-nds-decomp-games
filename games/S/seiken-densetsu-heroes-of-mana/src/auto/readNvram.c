@@ -8,17 +8,17 @@ void WaitByLoop(u32);
 s32 NVRAMm_ExecuteCommand(s32, void *, u16, void *);
 extern void Callback_NVRAM(void);
 
-s32 readNvram(void *arg0, u32 arg1, void *arg2) {
-    DC_InvalidateRange(arg2, arg1);
+s32 readNvram(void *buffer, u32 size, void *callback) {
+    DC_InvalidateRange(callback, size);
     do {
     } while (PXI_IsCallbackReady(4, 1) == 0);
     PXI_SetFifoRecvCallback(4, (void *) Callback_NVRAM);
     for (;;) {
-        if (NVRAMm_ExecuteCommand(1, arg0, (u16) arg1, arg2) == 1) {
+        if (NVRAMm_ExecuteCommand(1, buffer, (u16) size, callback) == 1) {
             break;
         }
         WaitByLoop(0x40000);
     }
-    DC_InvalidateRange(arg2, arg1);
+    DC_InvalidateRange(callback, size);
     return 1;
 }

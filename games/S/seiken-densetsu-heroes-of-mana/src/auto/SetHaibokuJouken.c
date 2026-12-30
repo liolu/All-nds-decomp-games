@@ -1,9 +1,7 @@
 /* compiler: 1.2/sp2p3 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-extern void *data_ov000_0204d468;
-
-void SetHaibokuJouken(M2C_UNK arg0) {
-    M2C_FIELD(data_ov000_0204d468, s32 *, 0xD4) =
-        (s32) ((M2C_FIELD(data_ov000_0204d468, s32 *, 0xD4) & 0xE007FFFF) | ((u32) (arg0 << 0x16) >> 3));
+void SetHaibokuJouken(s32 textNo) {
+    gBattle->bits_D4 = (gBattle->bits_D4 & 0xE007FFFF) | ((u32) (textNo << 0x16) >> 3);
 }

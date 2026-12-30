@@ -1,5 +1,6 @@
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-s32 SoundEventData_GetSoundNo(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x10);
+s32 SoundEventData_GetSoundNo(SoundEventData *self) {
+    return self->soundNo;
 }

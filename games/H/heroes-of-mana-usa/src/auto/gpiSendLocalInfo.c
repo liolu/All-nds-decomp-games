@@ -1,20 +1,20 @@
 #include "m2c.h"
 
-s32 gpiAppendStringToBuffer(s32 *, s32, M2C_UNK);       /* extern */
+s32 gpiAppendStringToBuffer(s32 *, s32, s32);
 
-s32 gpiSendLocalInfo(s32 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
-    s32 temp_r0;
-    s32 temp_r4;
-    s32 var_r0;
+s32 gpiSendLocalInfo(s32 *connection, s32 key, s32 value) {
+    s32 result;
+    s32 iconnection;
+    s32 result2;
 
-    temp_r4 = *arg0;
-    temp_r0 = gpiAppendStringToBuffer(arg0, temp_r4 + 0x440, arg1);
-    if (temp_r0 != 0) {
-        return temp_r0;
+    iconnection = *connection;
+    result      = gpiAppendStringToBuffer(connection, iconnection + 0x440, key);
+    if (result != 0) {
+        return result;
     }
-    var_r0 = gpiAppendStringToBuffer(arg0, temp_r4 + 0x440, arg2);
-    if (var_r0 == 0) {
-        var_r0 = 0;
+    result2 = gpiAppendStringToBuffer(connection, iconnection + 0x440, value);
+    if (result2 == 0) {
+        result2 = 0;
     }
-    return var_r0;
+    return result2;
 }

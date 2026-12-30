@@ -13,7 +13,7 @@ typedef struct Ctx {
     s32 f2c;
 } Ctx;
 
-extern u8 data_ov123_020db524[];
+extern u8 kGt2MagicBytes[];
 Sess *gti2SocketFindConnection(Ctx *, s32, s32);
 s32 gti2DumpCallback(Ctx *, Sess *, s32, s32, s32, u8 *, s32, s32);
 s32 memcmp(const void *, const void *, s32);
@@ -39,7 +39,7 @@ s32 gti2HandleMessage(Ctx *c, u8 *buf, s32 len, s32 a, s32 b) {
             return 0;
         }
     }
-    if (len > 2 && memcmp(buf, data_ov123_020db524, 2) == 0) {
+    if (len > 2 && memcmp(buf, kGt2MagicBytes, 2) == 0) {
         flag = 1;
     } else {
         flag = 0;
@@ -83,7 +83,7 @@ s32 gti2HandleMessage(Ctx *c, u8 *buf, s32 len, s32 a, s32 b) {
         return 1;
     }
     if (flag != 0 && len >= 4) {
-        if (memcmp(buf + 2, data_ov123_020db524, 2) == 0) {
+        if (memcmp(buf + 2, kGt2MagicBytes, 2) == 0) {
             buf += 2;
             len -= 2;
             flag = 0;

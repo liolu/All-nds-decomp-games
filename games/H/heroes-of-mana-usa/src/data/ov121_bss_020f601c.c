@@ -3,4 +3,4 @@
 
 u32 data_ov121_020f601c[1];
 u32 data_ov121_020f6020[25];
-u32 data_ov121_020f6084[345];
+u32 sWirelessPeerSlots[345];

@@ -1,9 +1,10 @@
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-s32 ObjData_ParseAps(void *arg0, s32 arg1) {
-    if (arg1 == 0) {
+s32 ObjData_ParseAps(ObjData *self, s32 section) {
+    if (section == 0) {
         return 0;
     }
-    M2C_FIELD(arg0, s32 *, 0x18) = (s32) (arg1 + 4);
+    self->unk_18 = section + 4;
     return 1;
 }

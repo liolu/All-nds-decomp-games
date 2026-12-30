@@ -92,18 +92,18 @@ typedef struct {
     u32 rest : 31;
 } Flag;
 
-extern Work data_ov120_020ef63c;
-extern Menu data_ov120_020ef170;
-extern Menu data_ov120_020f0088;
-extern MenuD data_ov120_020ef234;
-extern CursorA data_ov120_020ef188;
-extern Ent *data_ov120_020ef164;
-extern Tbl data_ov120_020ee264[];
-extern Small data_ov120_020ef634;
-extern s32 data_ov120_020efa4c;
-extern s32 data_ov120_020efa8c;
-extern s32 data_ov120_020efacc;
-extern s32 data_ov120_020efe4c;
+extern Work sFreeBattleWork;
+extern Menu sFreeBattleRecordScrollbar;
+extern Menu sFreeBattleMapScrollbar;
+extern MenuD sFreeBattleDetail;
+extern CursorA sFreeBattleMapSelect;
+extern Ent *sFreeBattleRecords;
+extern Tbl gFreeBattleMapParamTable[];
+extern Small sFreeBattleDetailAnim;
+extern s32 sFreeBattleMapTitleSprites;
+extern s32 sFreeBattleMapNameSprites;
+extern s32 sFreeBattleMapDescSprites;
+extern s32 sFreeBattleTextSprites;
 extern void *data_ov120_020f0054[];
 
 void MIi_CpuClear32(u32 v, void *dst, u32 size);
@@ -148,58 +148,58 @@ void FreeBattle_EnterScreenMode(void) {
     s32 m;
     s32 k;
 
-    switch (data_ov120_020ef63c.mode) {
+    switch (sFreeBattleWork.mode) {
         case 1:
             FreeBattle_ClearRedrawFlags();
             FreeBattle_ClearMainTextSprites();
-            data_ov120_020ef170.b0 = 0;
-            data_ov120_020ef234.b0 = 0;
+            sFreeBattleRecordScrollbar.b0 = 0;
+            sFreeBattleDetail.b0          = 0;
             VBlankIntrWaitInGame();
-            if (data_ov120_020ef63c.b22) {
+            if (sFreeBattleWork.b22) {
                 return;
             }
-            if (!data_ov120_020ef188.b25) {
-                MIi_CpuCopy16(data_ov120_020ef63c.a18, G2_GetBG1ScrPtr(), 0x800);
-                data_ov120_020ef188.b25 = 1;
+            if (!sFreeBattleMapSelect.b25) {
+                MIi_CpuCopy16(sFreeBattleWork.a18, G2_GetBG1ScrPtr(), 0x800);
+                sFreeBattleMapSelect.b25 = 1;
             }
-            idx                    = data_ov120_020ef164[data_ov120_020ef188.f0].k - 0x32;
-            data_ov120_020ef63c.f8 = 0x480;
-            data_ov120_020ef188.fc = FreeBattle_DrawSpriteMessage(0, 0, 0x21, 0, 0, &data_ov120_020efa4c);
-            data_ov120_020ef63c.f8 = 0x4a0;
-            data_ov120_020ef188.f10 =
-                FreeBattle_DrawSpriteTextGroup22(0, 0, data_ov120_020ee264[idx].lo, 0, 0, &data_ov120_020efa8c);
-            data_ov120_020ef63c.f8 = 0x4C0;
-            data_ov120_020ef188.f14 =
-                FreeBattle_DrawSpriteTextGroup23(0, 0, data_ov120_020ee264[idx].mid, 0, 0, &data_ov120_020efacc);
-            FreeBattle_LoadPreviewAnim(data_ov120_020ee264[idx].hi);
+            idx                     = sFreeBattleRecords[sFreeBattleMapSelect.f0].k - 0x32;
+            sFreeBattleWork.f8      = 0x480;
+            sFreeBattleMapSelect.fc = FreeBattle_DrawSpriteMessage(0, 0, 0x21, 0, 0, &sFreeBattleMapTitleSprites);
+            sFreeBattleWork.f8      = 0x4a0;
+            sFreeBattleMapSelect.f10 =
+                FreeBattle_DrawSpriteTextGroup22(0, 0, gFreeBattleMapParamTable[idx].lo, 0, 0, &sFreeBattleMapNameSprites);
+            sFreeBattleWork.f8 = 0x4C0;
+            sFreeBattleMapSelect.f14 =
+                FreeBattle_DrawSpriteTextGroup23(0, 0, gFreeBattleMapParamTable[idx].mid, 0, 0, &sFreeBattleMapDescSprites);
+            FreeBattle_LoadPreviewAnim(gFreeBattleMapParamTable[idx].hi);
             FreeBattle_BuildPreviewSprites(0x7F, 0x40, 1, 1);
             FreeBattle_DrawMapSelectSprites();
-            data_ov120_020ef63c.f8 = 0x420;
-            data_ov120_020ef188.fc = FreeBattle_DrawSpriteMessage(0, 0, 0x21, 0, 0, &data_ov120_020efa4c);
-            data_ov120_020ef63c.f8 = 0x440;
-            data_ov120_020ef188.f10 =
-                FreeBattle_DrawSpriteTextGroup22(0, 0, data_ov120_020ee264[idx].lo, 0, 0, &data_ov120_020efa8c);
-            data_ov120_020ef63c.f8 = 0x460;
-            data_ov120_020ef188.f14 =
-                FreeBattle_DrawSpriteTextGroup23(0, 0, data_ov120_020ee264[idx].mid, 0, 0, &data_ov120_020efacc);
-            if (data_ov120_020ef63c.next == 4) {
-                data_ov120_020ef63c.mode = 4;
+            sFreeBattleWork.f8      = 0x420;
+            sFreeBattleMapSelect.fc = FreeBattle_DrawSpriteMessage(0, 0, 0x21, 0, 0, &sFreeBattleMapTitleSprites);
+            sFreeBattleWork.f8      = 0x440;
+            sFreeBattleMapSelect.f10 =
+                FreeBattle_DrawSpriteTextGroup22(0, 0, gFreeBattleMapParamTable[idx].lo, 0, 0, &sFreeBattleMapNameSprites);
+            sFreeBattleWork.f8 = 0x460;
+            sFreeBattleMapSelect.f14 =
+                FreeBattle_DrawSpriteTextGroup23(0, 0, gFreeBattleMapParamTable[idx].mid, 0, 0, &sFreeBattleMapDescSprites);
+            if (sFreeBattleWork.next == 4) {
+                sFreeBattleWork.mode = 4;
             } else {
-                data_ov120_020ef63c.mode = 2;
+                sFreeBattleWork.mode = 2;
             }
             break;
         case 2:
         case 8:
-            p = FreeBattle_GetRecord(data_ov120_020ef234.f0);
-            FreeBattle_GetRankEntry(data_ov120_020ef234.f0);
-            FreeBattle_ClearRedrawFlags(data_ov120_020ef63c.mode);
+            p = FreeBattle_GetRecord(sFreeBattleDetail.f0);
+            FreeBattle_GetRankEntry(sFreeBattleDetail.f0);
+            FreeBattle_ClearRedrawFlags(sFreeBattleWork.mode);
             FreeBattle_ClearSubTextSprites();
             VBlankIntrWaitInGame();
-            data_ov120_020ef634.f4   = 0;
-            data_ov120_020ef234.b406 = 0;
-            data_ov120_020ef234.b407 = 0;
-            if (data_ov120_020ef234.f0 != -1 && p->b0) {
-                data_ov120_020ef63c.f4 = 1;
+            sFreeBattleDetailAnim.f4 = 0;
+            sFreeBattleDetail.b406   = 0;
+            sFreeBattleDetail.b407   = 0;
+            if (sFreeBattleDetail.f0 != -1 && p->b0) {
+                sFreeBattleWork.f4 = 1;
                 MIi_CpuClear32(0, (void *) 0x06810000, 0x1000);
                 MIi_CpuClear32(0, (void *) 0x06808000, 0x20);
                 FreeBattle_DrawMessage(3, 5, 0x12, 4, 9, 0);
@@ -209,18 +209,18 @@ void FreeBattle_EnterScreenMode(void) {
                 FreeBattle_DrawRecordNames(0xA0);
                 (*(volatile u16 *) 0x0400100A) = ((*(volatile u16 *) 0x0400100A) & 0x43) | 0x204;
                 VBlankIntrWaitInGame();
-                if (data_ov120_020ef63c.mode == 2) {
-                    MIi_CpuCopy16(data_ov120_020ef63c.a20, G2S_GetBG1ScrPtr(), 0x800);
+                if (sFreeBattleWork.mode == 2) {
+                    MIi_CpuCopy16(sFreeBattleWork.a20, G2S_GetBG1ScrPtr(), 0x800);
                 } else {
-                    MIi_CpuCopy16(data_ov120_020ef63c.a28, G2S_GetBG1ScrPtr(), 0x800);
+                    MIi_CpuCopy16(sFreeBattleWork.a28, G2S_GetBG1ScrPtr(), 0x800);
                 }
-                data_ov120_020ef234.b0       = 1;
+                sFreeBattleDetail.b0         = 1;
                 *(volatile u32 *) 0x04001010 = 0x01FE0000;
                 MIi_CpuCopy32((void *) 0x06810000, G2S_GetBG0ScrPtr(), 0x1000);
-                LoadObjChar(data_ov120_020ef63c.f4 << 5);
+                LoadObjChar(sFreeBattleWork.f4 << 5);
                 FreeBattle_DrawSubScreenByMode();
                 FreeBattle_DrawRecordNames(0);
-                data_ov120_020ef63c.b18 = 1;
+                sFreeBattleWork.b18 = 1;
                 return;
             }
             MIi_CpuClear32(0, G2S_GetBG0ScrPtr(), 0x800);
@@ -230,62 +230,62 @@ void FreeBattle_EnterScreenMode(void) {
         case 4:
         case 16:
             FreeBattle_DrawMainScreenByMode();
-            FreeBattle_ClearRedrawFlags(data_ov120_020ef63c.mode);
+            FreeBattle_ClearRedrawFlags(sFreeBattleWork.mode);
             VBlankIntrWaitInGame();
-            FreeBattle_ResetScrollbar(&data_ov120_020ef170);
-            data_ov120_020ef170.f10 = 0x38;
-            data_ov120_020ef170.f6  = 0x60;
-            data_ov120_020ef170.f12 = 6;
-            data_ov120_020ef170.fc  = 2;
-            data_ov120_020ef170.fe  = -0x18;
-            data_ov120_020ef170.b10 = 1;
-            data_ov120_020ef170.f0  = 8;
-            if (data_ov120_020ef170.f16 != -1) {
+            FreeBattle_ResetScrollbar(&sFreeBattleRecordScrollbar);
+            sFreeBattleRecordScrollbar.f10 = 0x38;
+            sFreeBattleRecordScrollbar.f6  = 0x60;
+            sFreeBattleRecordScrollbar.f12 = 6;
+            sFreeBattleRecordScrollbar.fc  = 2;
+            sFreeBattleRecordScrollbar.fe  = -0x18;
+            sFreeBattleRecordScrollbar.b10 = 1;
+            sFreeBattleRecordScrollbar.f0  = 8;
+            if (sFreeBattleRecordScrollbar.f16 != -1) {
                 FreeBattle_ClearSubTextSprites();
-                data_ov120_020ef63c.f4 = 1;
+                sFreeBattleWork.f4 = 1;
                 MIi_CpuClear32(0, (void *) 0x06810000, 0x1000);
                 MIi_CpuClear32(0, (void *) 0x06808000, 0x20);
                 for (i = 0, j = 6; i < 8; i++, j += 3) {
                     FreeBattle_DrawMessage(3, j, i + 0x16, 4, 9, 0);
                 }
                 FreeBattle_DrawRecordDetails(0, 9);
-                data_ov120_020ef63c.fc = 0x640;
-                if (data_ov120_020ef63c.mode == 4) {
+                sFreeBattleWork.fc = 0x640;
+                if (sFreeBattleWork.mode == 4) {
                     a = 0x10;
                     b = 5;
                 } else {
                     a = 8;
                     b = 7;
                 }
-                FreeBattle_DrawSpriteMessage(a, 0x10, 0x11, 0, 1, &data_ov120_020efe4c);
+                FreeBattle_DrawSpriteMessage(a, 0x10, 0x11, 0, 1, &sFreeBattleTextSprites);
                 (*(volatile u16 *) 0x0400100A) = ((*(volatile u16 *) 0x0400100A) & 0x43) | 0x204;
                 VBlankIntrWaitInGame();
-                if (!data_ov120_020ef170.b0) {
+                if (!sFreeBattleRecordScrollbar.b0) {
                     MIi_CpuCopy16(data_ov120_020f0054[b], G2S_GetBG1ScrPtr(), 0x800);
-                    data_ov120_020ef170.b0 = 1;
+                    sFreeBattleRecordScrollbar.b0 = 1;
                 }
                 MIi_CpuCopy32((void *) 0x06810000, G2S_GetBG0ScrPtr(), 0x1000);
-                LoadObjChar(data_ov120_020ef63c.f4 << 5);
+                LoadObjChar(sFreeBattleWork.f4 << 5);
                 FreeBattle_DrawSubScreenByMode();
-                data_ov120_020ef63c.fc = 0x620;
-                FreeBattle_DrawSpriteMessage(a, 0x10, 0x11, 0, 1, &data_ov120_020efe4c);
+                sFreeBattleWork.fc = 0x620;
+                FreeBattle_DrawSpriteMessage(a, 0x10, 0x11, 0, 1, &sFreeBattleTextSprites);
             }
-            data_ov120_020ef63c.b18 = 1;
+            sFreeBattleWork.b18 = 1;
             break;
         case 32:
             FreeBattle_DrawMainScreenByMode();
-            FreeBattle_ClearRedrawFlags(data_ov120_020ef63c.mode);
+            FreeBattle_ClearRedrawFlags(sFreeBattleWork.mode);
             VBlankIntrWaitInGame();
-            FreeBattle_ResetScrollbar(&data_ov120_020f0088);
-            data_ov120_020f0088.f10 = 0x38;
-            data_ov120_020f0088.f6  = 0x60;
-            data_ov120_020f0088.f12 = 3;
-            data_ov120_020f0088.fc  = 2;
-            data_ov120_020f0088.fe  = -0x30;
-            data_ov120_020f0088.b10 = 1;
-            data_ov120_020f0088.f0  = 8;
+            FreeBattle_ResetScrollbar(&sFreeBattleMapScrollbar);
+            sFreeBattleMapScrollbar.f10 = 0x38;
+            sFreeBattleMapScrollbar.f6  = 0x60;
+            sFreeBattleMapScrollbar.f12 = 3;
+            sFreeBattleMapScrollbar.fc  = 2;
+            sFreeBattleMapScrollbar.fe  = -0x30;
+            sFreeBattleMapScrollbar.b10 = 1;
+            sFreeBattleMapScrollbar.f0  = 8;
             FreeBattle_ClearSubTextSprites();
-            data_ov120_020ef63c.f4 = 1;
+            sFreeBattleWork.f4 = 1;
             MIi_CpuClear32(0, (void *) 0x06810000, 0x1000);
             MIi_CpuClear32(0, (void *) 0x06808000, 0x20);
             for (k = 0, m = 0; k < 8; k++, m += 6) {
@@ -297,55 +297,55 @@ void FreeBattle_EnterScreenMode(void) {
                 MIi_CpuCopy32((void *) 0x06810240, (u16 *) 0x06810000 + (i * 0xC0 + 0x120), 0x80);
             }
             FreeBattle_DrawResultVsBest(0, 9);
-            data_ov120_020ef63c.fc = 0x640;
-            FreeBattle_DrawSpriteMessage(8, 0x10, 0x20, 0, 1, &data_ov120_020efe4c);
+            sFreeBattleWork.fc = 0x640;
+            FreeBattle_DrawSpriteMessage(8, 0x10, 0x20, 0, 1, &sFreeBattleTextSprites);
             (*(volatile u16 *) 0x0400100A) = ((*(volatile u16 *) 0x0400100A) & 0x43) | 0x204;
             VBlankIntrWaitInGame();
-            MIi_CpuCopy16(data_ov120_020ef63c.a34, G2S_GetBG1ScrPtr(), 0x800);
+            MIi_CpuCopy16(sFreeBattleWork.a34, G2S_GetBG1ScrPtr(), 0x800);
             MIi_CpuCopy32((void *) 0x06810000, G2S_GetBG0ScrPtr(), 0x1000);
-            LoadObjChar(data_ov120_020ef63c.f4 << 5);
+            LoadObjChar(sFreeBattleWork.f4 << 5);
             FreeBattle_DrawSubScreenByMode();
-            data_ov120_020ef63c.fc = 0x620;
-            FreeBattle_DrawSpriteMessage(8, 0x10, 0x20, 0, 1, &data_ov120_020efe4c);
+            sFreeBattleWork.fc = 0x620;
+            FreeBattle_DrawSpriteMessage(8, 0x10, 0x20, 0, 1, &sFreeBattleTextSprites);
             break;
         case 64:
             FreeBattle_DrawMainScreenByMode();
-            FreeBattle_ClearRedrawFlags(data_ov120_020ef63c.mode);
+            FreeBattle_ClearRedrawFlags(sFreeBattleWork.mode);
             VBlankIntrWaitInGame();
             FreeBattle_ClearSubTextSprites();
-            data_ov120_020ef63c.f4 = 1;
+            sFreeBattleWork.f4 = 1;
             MIi_CpuClear32(0, (void *) 0x06810000, 0x1000);
             MIi_CpuClear32(0, (void *) 0x06808000, 0x20);
             FreeBattle_DrawMessage(4, 0xE, 0x1E, 0, 9, 0);
-            data_ov120_020ef63c.fc = 0x640;
-            FreeBattle_DrawSpriteMessage(0x24, 0x10, 0x1F, 0, 1, &data_ov120_020efe4c);
+            sFreeBattleWork.fc = 0x640;
+            FreeBattle_DrawSpriteMessage(0x24, 0x10, 0x1F, 0, 1, &sFreeBattleTextSprites);
             (*(volatile u16 *) 0x0400100A) = ((*(volatile u16 *) 0x0400100A) & 0x43) | 0x204;
             VBlankIntrWaitInGame();
-            MIi_CpuCopy16(data_ov120_020ef63c.a38, G2S_GetBG1ScrPtr(), 0x800);
+            MIi_CpuCopy16(sFreeBattleWork.a38, G2S_GetBG1ScrPtr(), 0x800);
             MIi_CpuCopy32((void *) 0x06810000, G2S_GetBG0ScrPtr(), 0x1000);
-            LoadObjChar(data_ov120_020ef63c.f4 << 5);
+            LoadObjChar(sFreeBattleWork.f4 << 5);
             FreeBattle_DrawSubScreenByMode();
-            data_ov120_020ef63c.fc = 0x620;
-            FreeBattle_DrawSpriteMessage(0x24, 0x10, 0x1F, 0, 1, &data_ov120_020efe4c);
+            sFreeBattleWork.fc = 0x620;
+            FreeBattle_DrawSpriteMessage(0x24, 0x10, 0x1F, 0, 1, &sFreeBattleTextSprites);
             break;
         case 128:
             FreeBattle_DrawMainScreenByMode();
-            FreeBattle_ClearRedrawFlags(data_ov120_020ef63c.mode);
+            FreeBattle_ClearRedrawFlags(sFreeBattleWork.mode);
             VBlankIntrWaitInGame();
             FreeBattle_ClearSubTextSprites();
-            data_ov120_020ef63c.f4 = 1;
+            sFreeBattleWork.f4 = 1;
             MIi_CpuClear32(0, (void *) 0x06810000, 0x1000);
             MIi_CpuClear32(0, (void *) 0x06808000, 0x20);
-            data_ov120_020ef63c.fc = 0x640;
-            FreeBattle_DrawSpriteMessage(0x1E, 0x10, 0x28, 0, 1, &data_ov120_020efe4c);
+            sFreeBattleWork.fc = 0x640;
+            FreeBattle_DrawSpriteMessage(0x1E, 0x10, 0x28, 0, 1, &sFreeBattleTextSprites);
             (*(volatile u16 *) 0x0400100A) = ((*(volatile u16 *) 0x0400100A) & 0x43) | 0x204;
             VBlankIntrWaitInGame();
-            MIi_CpuCopy16(data_ov120_020ef63c.a3c, G2S_GetBG1ScrPtr(), 0x800);
+            MIi_CpuCopy16(sFreeBattleWork.a3c, G2S_GetBG1ScrPtr(), 0x800);
             MIi_CpuCopy32((void *) 0x06810000, G2S_GetBG0ScrPtr(), 0x1000);
-            LoadObjChar(data_ov120_020ef63c.f4 << 5);
+            LoadObjChar(sFreeBattleWork.f4 << 5);
             FreeBattle_DrawSubScreenByMode();
-            data_ov120_020ef63c.fc = 0x620;
-            FreeBattle_DrawSpriteMessage(0x1E, 0x10, 0x28, 0, 1, &data_ov120_020efe4c);
+            sFreeBattleWork.fc = 0x620;
+            FreeBattle_DrawSpriteMessage(0x1E, 0x10, 0x28, 0, 1, &sFreeBattleTextSprites);
             break;
     }
 }

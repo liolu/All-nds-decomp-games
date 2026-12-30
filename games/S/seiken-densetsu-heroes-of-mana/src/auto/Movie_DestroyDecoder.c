@@ -1,16 +1,16 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK Movie_ShutdownDecoder();                      /* extern */
-M2C_UNK Movie_FreeDecoderObject(s32);                   /* extern */
+s32 Movie_ShutdownDecoder();
+s32 Movie_FreeDecoderObject(s32);
 
-void Movie_DestroyDecoder(s32 arg0) {
-    if (arg0 == 0) {
+void Movie_DestroyDecoder(s32 decoder) {
+    if (decoder == 0) {
         return;
     }
-    if (arg0 == 0) {
+    if (decoder == 0) {
         return;
     }
     Movie_ShutdownDecoder();
-    Movie_FreeDecoderObject(arg0);
+    Movie_FreeDecoderObject(decoder);
 }

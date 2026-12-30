@@ -1,5 +1,5 @@
 #include "m2c.h"
 
-void BattleUnit_SetVisibleFlag(void *arg0, s8 arg1) {
-    M2C_FIELD(arg0, s8 *, 0x14) = arg1;
+void BattleUnit_SetVisibleFlag(void *self, s8 visible) {
+    M2C_FIELD(self, s8 *, 0x14) = visible;
 }

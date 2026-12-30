@@ -117,7 +117,7 @@ void OSi_InsertLinkToQueue(OSThreadQueue *queue, OSThread *thread) {
         }
 
         thread->link.prev = prev;
-        thread->link.next = ((void *) 0);
+        thread->link.next = (void *) 0;
         queue->tail       = thread;
     } else {
         OSThread *prev = next->link.prev;

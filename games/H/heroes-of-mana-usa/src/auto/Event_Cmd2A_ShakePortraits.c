@@ -1,63 +1,57 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
+#include "ov119_state.h"
 
-typedef struct {
-    u32 b0 : 1;
-    u32 b1 : 1;
-    u32 rest : 30;
-    s32 a;
-    s32 b;
-    s32 c;
-    s32 d;
-    s32 pad[2];
-} Ov119Sub;
-
-typedef struct {
-    Ov119Sub s[2];
-} Ov119Ent;
-
-typedef struct {
-    u8 pad0[0x14];
-    u8 *buf;
-    u8 pad18[0x4F8 - 0x18];
-    u16 pos;
-} Ov119Ctx;
+typedef struct EventShake {
+    u32 active : 1;
+    u32 fadingOut : 1;
+    u32 unk_0_2 : 30;
+    s32 amplitudeX;
+    s32 amplitudeY;
+    s32 duration;
+    s32 frame;
+    s32 offsetX;
+    s32 offsetY;
+} EventShake;
+typedef struct PortraitShakes {
+    EventShake sides[2];
+} PortraitShakes;
 
 s32 Event_ReadOperandValue(s32 n);
-extern Ov119Ent data_ov119_020f1ec0[];
-extern Ov119Ctx *data_ov119_020f2f48;
+extern PortraitShakes sEventPortraitShakes[];
+extern EventRunningObject *sEventRunState;
 
 void Event_Cmd2A_ShakePortraits(void) {
-    s32 idx  = Event_ReadOperandValue(2);
-    s32 mask = Event_ReadOperandValue(4);
+    s32 slotNo = Event_ReadOperandValue(2);
+    s32 mask   = Event_ReadOperandValue(4);
 
-    if (data_ov119_020f2f48->buf[data_ov119_020f2f48->pos + 1] == 0) {
+    if (sEventRunState->code[sEventRunState->pc_u16 + 1] == 0) {
         if (mask & 1) {
-            data_ov119_020f1ec0[idx].s[0].a  = Event_ReadOperandValue(6);
-            data_ov119_020f1ec0[idx].s[0].b  = Event_ReadOperandValue(8);
-            data_ov119_020f1ec0[idx].s[0].c  = Event_ReadOperandValue(0xA);
-            data_ov119_020f1ec0[idx].s[0].d  = 0;
-            data_ov119_020f1ec0[idx].s[0].b1 = 0;
-            data_ov119_020f1ec0[idx].s[0].b0 = 1;
+            sEventPortraitShakes[slotNo].sides[0].amplitudeX = Event_ReadOperandValue(6);
+            sEventPortraitShakes[slotNo].sides[0].amplitudeY = Event_ReadOperandValue(8);
+            sEventPortraitShakes[slotNo].sides[0].duration   = Event_ReadOperandValue(0xA);
+            sEventPortraitShakes[slotNo].sides[0].frame      = 0;
+            sEventPortraitShakes[slotNo].sides[0].fadingOut  = 0;
+            sEventPortraitShakes[slotNo].sides[0].active     = 1;
         }
         if (mask & 2) {
-            data_ov119_020f1ec0[idx].s[1].a  = Event_ReadOperandValue(6);
-            data_ov119_020f1ec0[idx].s[1].b  = Event_ReadOperandValue(8);
-            data_ov119_020f1ec0[idx].s[1].c  = Event_ReadOperandValue(0xA);
-            data_ov119_020f1ec0[idx].s[1].d  = 0;
-            data_ov119_020f1ec0[idx].s[1].b1 = 0;
-            data_ov119_020f1ec0[idx].s[1].b0 = 1;
+            sEventPortraitShakes[slotNo].sides[1].amplitudeX = Event_ReadOperandValue(6);
+            sEventPortraitShakes[slotNo].sides[1].amplitudeY = Event_ReadOperandValue(8);
+            sEventPortraitShakes[slotNo].sides[1].duration   = Event_ReadOperandValue(0xA);
+            sEventPortraitShakes[slotNo].sides[1].frame      = 0;
+            sEventPortraitShakes[slotNo].sides[1].fadingOut  = 0;
+            sEventPortraitShakes[slotNo].sides[1].active     = 1;
         }
-        data_ov119_020f2f48->pos += 0xC;
+        sEventRunState->pc_u16 += 0xC;
     } else {
         if (mask & 1) {
-            data_ov119_020f1ec0[idx].s[0].b1 = 1;
-            data_ov119_020f1ec0[idx].s[0].d  = 0;
+            sEventPortraitShakes[slotNo].sides[0].fadingOut = 1;
+            sEventPortraitShakes[slotNo].sides[0].frame     = 0;
         }
         if (mask & 2) {
-            data_ov119_020f1ec0[idx].s[1].b1 = 1;
-            data_ov119_020f1ec0[idx].s[1].d  = 0;
+            sEventPortraitShakes[slotNo].sides[1].fadingOut = 1;
+            sEventPortraitShakes[slotNo].sides[1].frame     = 0;
         }
-        data_ov119_020f2f48->pos += 8;
+        sEventRunState->pc_u16 += 8;
     }
 }

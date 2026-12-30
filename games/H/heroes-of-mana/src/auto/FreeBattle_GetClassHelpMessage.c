@@ -1,49 +1,37 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
+#include "ov120_state.h"
 
-typedef struct {
-    u8 pad[0x10];
-    u32 lo : 22;
-    u32 v : 8;
-    u32 hi : 2;
-} Obj;
-
-typedef struct {
-    u8 pad[0x16];
-    s16 id;
-} G;
-
-extern G data_ov120_020f4210;
-Obj *FreeBattle_GetRecord(s32);
+FreeBattleRecordResult *FreeBattle_GetRecord(s32);
 s32 FreeBattle_TestMissionFlag(s32, s32);
 
-s32 FreeBattle_GetClassHelpMessage(s32 a) {
-    s32 r;
-    s32 k;
-    Obj *o;
+s32 FreeBattle_GetClassHelpMessage(s32 helpIndex) {
+    s32 message;
+    s32 flagNo;
+    FreeBattleRecordResult *record;
 
-    o = FreeBattle_GetRecord(data_ov120_020f4210.id);
-    k = 8;
-    switch (a) {
+    record = FreeBattle_GetRecord(sFreeBattleRecordScrollbar.selectedRecord);
+    flagNo = 8;
+    switch (helpIndex) {
         case 1:
-            k = 4;
-            r = 8;
+            flagNo  = 4;
+            message = 8;
             break;
         case 2:
-            k = 1;
-            r = 9;
+            flagNo  = 1;
+            message = 9;
             break;
         case 4:
-            k = 5;
-            r = 10;
+            flagNo  = 5;
+            message = 10;
             break;
         case 5:
-            k = 2;
-            r = 11;
+            flagNo  = 2;
+            message = 11;
             break;
     }
-    if (FreeBattle_TestMissionFlag(k, o->v) != 0) {
-        return r + 0x1E;
+    if (FreeBattle_TestMissionFlag(flagNo, record->mapId) != 0) {
+        return message + 0x1E;
     }
-    return a + 0x1E;
+    return helpIndex + 0x1E;
 }

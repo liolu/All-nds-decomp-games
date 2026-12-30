@@ -1,115 +1,56 @@
 /* compiler: 2.0/sp1p5 */
+#include "game_state.h"
 #include "m2c.h"
+#include "ov121_state.h"
 
 typedef struct {
     u16 x;
     u16 y;
     u16 touch;
     u16 validity;
-} TPData;
+} TouchSample;
 
 typedef struct {
     u32 sel : 16;
-    u32 b16 : 1;
-    u32 b17 : 1;
-    u32 b18 : 1;
-    u32 rest : 13;
-} Btn;
+    u32 button0Pressed : 1;
+    u32 button1Pressed : 1;
+    u32 button2Pressed : 1;
+    u32 unk_19 : 13;
+} ButtonState;
 
 typedef struct {
-    s16 v0;
-    u16 pad2;
-    Btn btn;
-    s32 f8;
-} S5cac;
+    s16 unk_0;
+    u16 pad_2;
+    ButtonState buttons;
+    s32 dirty;
+} SettingsHeader;
 
 typedef struct {
-    u32 b0 : 1;
-    u32 b1 : 1;
-    u32 b2 : 1;
-    u32 b3 : 1;
-    u32 r4 : 4;
-    u32 sel : 8;
-    u32 r16 : 16;
-    u8 pad4[9];
-    u8 pos;
-    u8 padE[6];
-    u32 f14 : 8;
-    u32 f14hi : 24;
-    u8 pad18[0x584 - 0x18];
-    u32 f584;
-} S6608;
+    u32 unk_0 : 16;
+    u32 bssDesc : 16;
+    u8 pad_4[0x58];
+} PeerBssEntry;
 
-typedef struct {
-    u32 lo : 16;
-    u32 hi : 16;
-    u8 pad[0x58];
-} E667c;
-
-typedef struct {
-    u32 b0 : 1;
-    u32 rest : 31;
-    u8 pad[0x58];
-} E6680;
-
-typedef struct {
-    u8 pad[0xa40];
-    s32 a40;
-    u8 pad2[4];
-    u32 lo : 16;
-    u32 m : 8;
-    u32 f : 1;
-    u32 f1 : 7;
-} S6d60;
-
-typedef struct {
-    u32 r0 : 1;
-    u32 b1 : 1;
-    u32 r2 : 8;
-    u32 n10 : 4;
-    u32 n14 : 4;
-    u32 n18 : 4;
-    u32 r22 : 10;
-} F5d60;
-
-typedef struct {
-    u8 pad[0x58];
-    F5d60 f58;
-    u8 pad2[0xb4 - 0x5c];
-    F5d60 fb4;
-} S5d60;
-
-typedef struct {
-    u8 pad[0x10];
-    u32 lo : 28;
-    u32 b28 : 1;
-    u32 hi : 3;
-} S1548;
-
-extern s32 data_ov121_020f25e0;
-extern s32 data_ov121_020f078c;
-extern S5cac data_ov121_020f0aac;
-extern S6608 data_ov121_020f1408;
-extern Btn data_ov121_020f09d4;
-extern Btn data_ov121_020f0a64;
-extern Btn data_ov121_020f098c;
-extern Btn data_ov121_020f0a1c;
-extern Btn data_ov121_020f0988;
-extern S6d60 data_ov121_020f1b60;
-extern u8 data_ov121_020f1414[];
-extern E6680 data_ov121_020f1480[];
-extern E667c data_ov121_020f147c[];
-extern u8 data_ov003_020b11cc[];
-extern S5d60 data_ov121_020f0b60;
-extern S1548 *data_ov000_0204d468;
-extern s32 data_ov121_020f0980;
+extern s32 sWirelessRepeatTimer;
+extern SettingsHeader sWirelessSettings;
+extern WirelessPeerList sWirelessPeerList;
+extern ButtonState sWirelessSetupPage2;
+extern ButtonState sWirelessSetupPage4;
+extern ButtonState sWirelessSetupPage1;
+extern ButtonState sWirelessSetupPage3;
+extern ButtonState sWirelessSetupPage0Flags;
+extern St_ov121_020f6d60 sWirelessWork;
+extern u8 sWirelessPeerScrollbar[];
+extern PeerBssEntry sWirelessPeerBssTable[];
+extern u8 gVsSettings[];
+extern WirelessPlayers sWirelessPlayers;
 
 void Wireless_UpdateFrame(void);
 void Wireless_RefreshSettingsIfDirty(void);
 void Wireless_RefreshPeerListIfDirty(void);
 s32 Wireless_CheckLinkLost(s32);
 void TP_RequestSamplingAsync(void);
-s32 TP_WaitCalibratedResult(TPData *);
+s32 TP_WaitCalibratedResult(TouchSample *);
 s32 Wireless_HitTestButtons(s32, s32, s32, s32, s32, s32);
 void Sound_PlaySe(int);
 s32 Wireless_WaitTouchRelease(s32);
@@ -126,145 +67,146 @@ s32 Wireless_WaitTouchRelease(s32);
 void Wireless_CopyBg1MapRect(s32, s32, s32, s32, s32, s32, s32);
 
 s32 Wireless_UpdateLobbyInput(void) {
-    TPData tp;
-    s32 idx;
-    s32 r;
+    TouchSample sample;
+    s32 buttonId;
+    s32 linkResult;
     s32 i;
 
     Wireless_UpdateFrame();
     Wireless_RefreshSettingsIfDirty();
     Wireless_RefreshPeerListIfDirty();
-    if ((r = Wireless_CheckLinkLost(0)) != 0) {
-        return r;
+    if ((linkResult = Wireless_CheckLinkLost(0)) != 0) {
+        return linkResult;
     }
     do {
         TP_RequestSamplingAsync();
-    } while (TP_WaitCalibratedResult(&tp) != 0);
-    if (tp.touch == 1) {
-        if (tp.validity == 0) {
-            if (data_ov121_020f25e0 == 0) {
-                if (data_ov121_020f078c <= 0) {
-                    data_ov121_020f25e0 = 0;
+    } while (TP_WaitCalibratedResult(&sample) != 0);
+    if (sample.touch == 1) {
+        if (sample.validity == 0) {
+            if ((*(s32 *) &sWirelessRandom) == 0) {
+                if (sWirelessRepeatTimer <= 0) {
+                    (*(s32 *) &sWirelessRandom) = 0;
                 } else {
-                    data_ov121_020f078c--;
-                    data_ov121_020f25e0 = 1;
+                    sWirelessRepeatTimer--;
+                    (*(s32 *) &sWirelessRandom) = 1;
                 }
-                data_ov121_020f0aac.btn.sel = 0x31;
-                data_ov121_020f1408.f14     = 0x31;
-                data_ov121_020f0aac.btn.sel = 0x31;
-                data_ov121_020f09d4.sel     = 0x31;
-                data_ov121_020f0a64.sel     = 0x31;
-                data_ov121_020f098c.sel     = 0x31;
-                data_ov121_020f0a1c.sel     = 0x31;
-                idx = Wireless_HitTestButtons(tp.x, tp.y, 0, 0x31, data_ov121_020f1b60.f, data_ov121_020f1b60.a40);
-                switch (idx) {
+                sWirelessSettings.buttons.sel   = 0x31;
+                sWirelessPeerList.pressedButton = 0x31;
+                sWirelessSettings.buttons.sel   = 0x31;
+                sWirelessSetupPage2.sel         = 0x31;
+                sWirelessSetupPage4.sel         = 0x31;
+                sWirelessSetupPage1.sel         = 0x31;
+                sWirelessSetupPage3.sel         = 0x31;
+                buttonId = Wireless_HitTestButtons(sample.x, sample.y, 0, 0x31, sWirelessWork.popupOpen, sWirelessWork.mode);
+                switch (buttonId) {
                     case 3:
                         Sound_PlaySe(0x89);
-                        data_ov121_020f1408.b2 = 1;
-                        if (Wireless_WaitTouchRelease(idx) == 0) {
-                            data_ov121_020f1408.b2 = 0;
+                        sWirelessPeerList.button3Pressed = 1;
+                        if (Wireless_WaitTouchRelease(buttonId) == 0) {
+                            sWirelessPeerList.button3Pressed = 0;
                             break;
                         }
-                        data_ov121_020f1408.b2  = 0;
-                        data_ov121_020f1b60.a40 = 0x4000;
+                        sWirelessPeerList.button3Pressed = 0;
+                        sWirelessWork.mode               = 0x4000;
                         if (Wireless_ShowQuitConfirm() != 0) {
                             return 3;
                         }
-                        data_ov121_020f1b60.a40 = 1;
+                        sWirelessWork.mode = 1;
                         break;
                     case 4:
                         Sound_PlaySe(0x66);
-                        data_ov121_020f1408.b3 = 1;
-                        if (Wireless_WaitTouchRelease(idx) == 0) {
-                            data_ov121_020f1408.b3 = 0;
+                        sWirelessPeerList.button4Pressed = 1;
+                        if (Wireless_WaitTouchRelease(buttonId) == 0) {
+                            sWirelessPeerList.button4Pressed = 0;
                             break;
                         }
-                        data_ov121_020f1408.b3 = 0;
+                        sWirelessPeerList.button4Pressed = 0;
                         return 1;
                     case 0:
                     case 1:
                         Sound_PlaySe(0x88);
-                        data_ov121_020f1408.f14 = idx;
-                        if (Wireless_ScrollByArrow(idx, data_ov121_020f1414) == 0) {
-                            data_ov121_020f078c = 0xFFFF;
+                        sWirelessPeerList.pressedButton = buttonId;
+                        if (Wireless_ScrollByArrow(buttonId, sWirelessPeerScrollbar) == 0) {
+                            sWirelessRepeatTimer = 0xFFFF;
                         }
                         break;
                     case 2:
-                        data_ov121_020f078c = 0xFFFF;
-                        Wireless_DragScrollbar(&tp, data_ov121_020f1414);
+                        sWirelessRepeatTimer = 0xFFFF;
+                        Wireless_DragScrollbar(&sample, sWirelessPeerScrollbar);
                         break;
                     case 5:
                     case 6:
                     case 7:
-                        if (data_ov121_020f1480[data_ov121_020f1408.pos + idx - 5].b0) {
+                        if (sWirelessPeers[sWirelessPeerList.pos + buttonId - 5].used) {
                             Sound_PlaySe(0x66);
-                            data_ov121_020f1408.sel = data_ov121_020f1408.pos + idx - 5;
-                            if (Wireless_WaitTouchRelease(idx) == 0) {
-                                data_ov121_020f1408.sel = 0xFF;
+                            sWirelessPeerList.sel = sWirelessPeerList.pos + buttonId - 5;
+                            if (Wireless_WaitTouchRelease(buttonId) == 0) {
+                                sWirelessPeerList.sel = 0xFF;
                                 break;
                             }
-                            data_ov121_020f1408.sel  = 0xFF;
-                            data_ov121_020f1408.f584 = data_ov121_020f147c[data_ov121_020f1408.pos + idx - 5].hi;
+                            sWirelessPeerList.sel = 0xFF;
+                            sWirelessPeerList.selectedBssDesc =
+                                sWirelessPeerBssTable[sWirelessPeerList.pos + buttonId - 5].bssDesc;
                             return 2;
                         }
                         break;
                     case 13:
                         if (VsParaUpDown(2) != 0) {
                             changeParamVS(2);
-                            data_ov121_020f0aac.btn.sel = idx;
+                            sWirelessSettings.buttons.sel = buttonId;
                             Sound_PlaySe(0x66);
-                            data_ov121_020f0aac.v0  = data_ov003_020b11cc[0];
-                            data_ov121_020f1b60.lo  = data_ov121_020f1b60.a40;
-                            data_ov121_020f1b60.a40 = 0x20;
+                            sWirelessSettings.unk_0    = gVsSettings[0];
+                            sWirelessWork.previousMode = sWirelessWork.mode;
+                            sWirelessWork.mode         = 0x20;
                             Wireless_EnterScreenMode();
-                            data_ov121_020f0aac.f8 = 1;
+                            sWirelessSettings.dirty = 1;
                         }
                         break;
                     case 14:
                         if (VsParaUpDown(3) != 0) {
                             changeParamVS(3);
-                            data_ov121_020f0aac.btn.sel = idx;
+                            sWirelessSettings.buttons.sel = buttonId;
                             Sound_PlaySe(0x66);
-                            data_ov121_020f0aac.v0  = data_ov003_020b11cc[0];
-                            data_ov121_020f1b60.lo  = data_ov121_020f1b60.a40;
-                            data_ov121_020f1b60.a40 = 0x20;
+                            sWirelessSettings.unk_0    = gVsSettings[0];
+                            sWirelessWork.previousMode = sWirelessWork.mode;
+                            sWirelessWork.mode         = 0x20;
                             Wireless_EnterScreenMode();
-                            data_ov121_020f0aac.f8 = 1;
+                            sWirelessSettings.dirty = 1;
                         }
                         break;
                     case 15:
                         Sound_PlaySe(0x89);
-                        data_ov121_020f0aac.btn.b16 = 1;
-                        if (Wireless_WaitTouchRelease(idx) == 0) {
-                            data_ov121_020f0aac.btn.b16 = 0;
+                        sWirelessSettings.buttons.button0Pressed = 1;
+                        if (Wireless_WaitTouchRelease(buttonId) == 0) {
+                            sWirelessSettings.buttons.button0Pressed = 0;
                             break;
                         }
-                        data_ov121_020f0aac.btn.b16 = 0;
-                        data_ov121_020f1408.b0      = 0;
+                        sWirelessSettings.buttons.button0Pressed = 0;
+                        sWirelessPeerList.unk_0_0                = 0;
                         return 4;
                     case 12:
                         Sound_PlaySe(0x66);
-                        data_ov121_020f0aac.btn.b17 = 1;
-                        if (Wireless_WaitTouchRelease(idx) == 0) {
-                            data_ov121_020f0aac.btn.b17 = 0;
+                        sWirelessSettings.buttons.button1Pressed = 1;
+                        if (Wireless_WaitTouchRelease(buttonId) == 0) {
+                            sWirelessSettings.buttons.button1Pressed = 0;
                         } else {
-                            data_ov121_020f0aac.btn.b17 = 0;
+                            sWirelessSettings.buttons.button1Pressed = 0;
                             Wireless_FadeOut(-0x10, 1, 1);
-                            data_ov121_020f1b60.a40 = 0x40;
+                            sWirelessWork.mode = 0x40;
                             Wireless_EnterScreenMode();
                             Wireless_FadeIn(-0x10, 1, 1);
                         }
                         break;
                     case 19:
                         Sound_PlaySe(0x89);
-                        data_ov121_020f09d4.b17 = 1;
-                        if (Wireless_WaitTouchRelease(idx) == 0) {
-                            data_ov121_020f09d4.b17 = 0;
+                        sWirelessSetupPage2.button1Pressed = 1;
+                        if (Wireless_WaitTouchRelease(buttonId) == 0) {
+                            sWirelessSetupPage2.button1Pressed = 0;
                         } else {
-                            data_ov121_020f09d4.b17 = 0;
+                            sWirelessSetupPage2.button1Pressed = 0;
                             Wireless_FadeOut(-0x10, 1, 1);
-                            data_ov121_020f0aac.btn.b18 = 0;
-                            data_ov121_020f1b60.a40     = 0x20;
+                            sWirelessSettings.buttons.button2Pressed = 0;
+                            sWirelessWork.mode                       = 0x20;
                             Wireless_EnterScreenMode();
                             Wireless_FadeIn(-0x10, 1, 1);
                         }
@@ -272,47 +214,47 @@ s32 Wireless_UpdateLobbyInput(void) {
                     case 17:
                         if (VsParaUpDown(6) != 0) {
                             changeParamVS(6);
-                            data_ov121_020f09d4.sel = idx;
+                            sWirelessSetupPage2.sel = buttonId;
                             Sound_PlaySe(0x66);
-                            data_ov121_020f0b60.f58.n10 = data_ov003_020b11cc[1];
-                            data_ov121_020f1b60.a40     = 0x40;
+                            sWirelessPlayers.unk_58_10 = gVsSettings[1];
+                            sWirelessWork.mode         = 0x40;
                             Wireless_EnterScreenMode();
-                            data_ov121_020f0aac.f8 = 1;
+                            sWirelessSettings.dirty = 1;
                         }
                         break;
                     case 18:
                         if (VsParaUpDown(7) != 0) {
                             changeParamVS(7);
-                            data_ov121_020f09d4.sel = idx;
+                            sWirelessSetupPage2.sel = buttonId;
                             Sound_PlaySe(0x66);
-                            data_ov121_020f0b60.f58.n10 = data_ov003_020b11cc[1];
-                            data_ov121_020f1b60.a40     = 0x40;
+                            sWirelessPlayers.unk_58_10 = gVsSettings[1];
+                            sWirelessWork.mode         = 0x40;
                             Wireless_EnterScreenMode();
-                            data_ov121_020f0aac.f8 = 1;
+                            sWirelessSettings.dirty = 1;
                         }
                         break;
                     case 16:
                         Sound_PlaySe(0x66);
-                        data_ov121_020f09d4.b18 = 1;
-                        if (Wireless_WaitTouchRelease(idx) == 0) {
-                            data_ov121_020f09d4.b18 = 0;
+                        sWirelessSetupPage2.button2Pressed = 1;
+                        if (Wireless_WaitTouchRelease(buttonId) == 0) {
+                            sWirelessSetupPage2.button2Pressed = 0;
                         } else {
-                            data_ov121_020f09d4.b18 = 0;
+                            sWirelessSetupPage2.button2Pressed = 0;
                             Wireless_FadeOut(-0x10, 1, 1);
-                            data_ov121_020f1b60.a40 = 0x80;
+                            sWirelessWork.mode = 0x80;
                             Wireless_EnterScreenMode();
                             Wireless_FadeIn(-0x10, 1, 1);
                         }
                         break;
                     case 23:
                         Sound_PlaySe(0x89);
-                        data_ov121_020f0a64.b17 = 1;
-                        if (Wireless_WaitTouchRelease(idx) == 0) {
-                            data_ov121_020f0a64.b17 = 0;
+                        sWirelessSetupPage4.button1Pressed = 1;
+                        if (Wireless_WaitTouchRelease(buttonId) == 0) {
+                            sWirelessSetupPage4.button1Pressed = 0;
                         } else {
-                            data_ov121_020f0a64.b17 = 0;
+                            sWirelessSetupPage4.button1Pressed = 0;
                             Wireless_FadeOut(-0x10, 1, 1);
-                            data_ov121_020f1b60.a40 = 0x40;
+                            sWirelessWork.mode = 0x40;
                             Wireless_EnterScreenMode();
                             Wireless_FadeIn(-0x10, 1, 1);
                         }
@@ -320,47 +262,47 @@ s32 Wireless_UpdateLobbyInput(void) {
                     case 21:
                         if (VsParaUpDown(0xA) != 0) {
                             changeParamVS(0xA);
-                            data_ov121_020f0a64.sel = idx;
+                            sWirelessSetupPage4.sel = buttonId;
                             Sound_PlaySe(0x66);
-                            data_ov121_020f0b60.f58.n18 = data_ov003_020b11cc[2];
-                            data_ov121_020f1b60.a40     = 0x80;
+                            sWirelessPlayers.unk_58_18 = gVsSettings[2];
+                            sWirelessWork.mode         = 0x80;
                             Wireless_EnterScreenMode();
-                            data_ov121_020f0aac.f8 = 1;
+                            sWirelessSettings.dirty = 1;
                         }
                         break;
                     case 22:
                         if (VsParaUpDown(0xB) != 0) {
                             changeParamVS(0xB);
-                            data_ov121_020f0a64.sel = idx;
+                            sWirelessSetupPage4.sel = buttonId;
                             Sound_PlaySe(0x66);
-                            data_ov121_020f0b60.f58.n18 = data_ov003_020b11cc[2];
-                            data_ov121_020f1b60.a40     = 0x80;
+                            sWirelessPlayers.unk_58_18 = gVsSettings[2];
+                            sWirelessWork.mode         = 0x80;
                             Wireless_EnterScreenMode();
-                            data_ov121_020f0aac.f8 = 1;
+                            sWirelessSettings.dirty = 1;
                         }
                         break;
                     case 20:
                         Sound_PlaySe(0x66);
-                        data_ov121_020f0a64.b18 = 1;
-                        if (Wireless_WaitTouchRelease(idx) == 0) {
-                            data_ov121_020f0a64.b18 = 0;
+                        sWirelessSetupPage4.button2Pressed = 1;
+                        if (Wireless_WaitTouchRelease(buttonId) == 0) {
+                            sWirelessSetupPage4.button2Pressed = 0;
                         } else {
-                            data_ov121_020f0a64.b18 = 0;
+                            sWirelessSetupPage4.button2Pressed = 0;
                             Wireless_FadeOut(-0x10, 1, 1);
-                            data_ov121_020f1b60.a40 = 0x100;
+                            sWirelessWork.mode = 0x100;
                             Wireless_EnterScreenMode();
                             Wireless_FadeIn(-0x10, 1, 1);
                         }
                         break;
                     case 27:
                         Sound_PlaySe(0x89);
-                        data_ov121_020f098c.b17 = 1;
-                        if (Wireless_WaitTouchRelease(idx) == 0) {
-                            data_ov121_020f098c.b17 = 0;
+                        sWirelessSetupPage1.button1Pressed = 1;
+                        if (Wireless_WaitTouchRelease(buttonId) == 0) {
+                            sWirelessSetupPage1.button1Pressed = 0;
                         } else {
-                            data_ov121_020f098c.b17 = 0;
+                            sWirelessSetupPage1.button1Pressed = 0;
                             Wireless_FadeOut(-0x10, 1, 1);
-                            data_ov121_020f1b60.a40 = 0x80;
+                            sWirelessWork.mode = 0x80;
                             Wireless_EnterScreenMode();
                             Wireless_FadeIn(-0x10, 1, 1);
                         }
@@ -368,34 +310,34 @@ s32 Wireless_UpdateLobbyInput(void) {
                     case 25:
                         if (VsParaUpDown(0x11) != 0) {
                             changeParamVS(0x11);
-                            data_ov121_020f098c.sel = idx;
+                            sWirelessSetupPage1.sel = buttonId;
                             Sound_PlaySe(0x66);
-                            data_ov121_020f0b60.f58.b1 = data_ov003_020b11cc[0xA];
-                            data_ov121_020f1b60.a40    = 0x100;
+                            sWirelessPlayers.unk_58_1 = gVsSettings[0xA];
+                            sWirelessWork.mode        = 0x100;
                             Wireless_EnterScreenMode();
-                            data_ov121_020f0aac.f8 = 1;
+                            sWirelessSettings.dirty = 1;
                         }
                         break;
                     case 26:
                         if (VsParaUpDown(0x12) != 0) {
                             changeParamVS(0x12);
-                            data_ov121_020f098c.sel = idx;
+                            sWirelessSetupPage1.sel = buttonId;
                             Sound_PlaySe(0x66);
-                            data_ov121_020f0b60.f58.b1 = data_ov003_020b11cc[0xA];
-                            data_ov121_020f1b60.a40    = 0x100;
+                            sWirelessPlayers.unk_58_1 = gVsSettings[0xA];
+                            sWirelessWork.mode        = 0x100;
                             Wireless_EnterScreenMode();
-                            data_ov121_020f0aac.f8 = 1;
+                            sWirelessSettings.dirty = 1;
                         }
                         break;
                     case 24:
                         Sound_PlaySe(0x66);
-                        data_ov121_020f098c.b18 = 1;
-                        if (Wireless_WaitTouchRelease(idx) == 0) {
-                            data_ov121_020f098c.b18 = 0;
+                        sWirelessSetupPage1.button2Pressed = 1;
+                        if (Wireless_WaitTouchRelease(buttonId) == 0) {
+                            sWirelessSetupPage1.button2Pressed = 0;
                         } else {
-                            data_ov121_020f098c.b18 = 0;
+                            sWirelessSetupPage1.button2Pressed = 0;
                             Wireless_FadeOut(-0x10, 1, 1);
-                            data_ov121_020f1b60.a40 = 0x200;
+                            sWirelessWork.mode = 0x200;
                             for (i = 0; i < 9; i++) {
                                 Wireless_InitFloatingSprite(i);
                             }
@@ -405,121 +347,121 @@ s32 Wireless_UpdateLobbyInput(void) {
                         break;
                     case 31:
                         Sound_PlaySe(0x89);
-                        data_ov121_020f0a1c.b17 = 1;
-                        if (Wireless_WaitTouchRelease(idx) == 0) {
-                            data_ov121_020f0a1c.b17 = 0;
+                        sWirelessSetupPage3.button1Pressed = 1;
+                        if (Wireless_WaitTouchRelease(buttonId) == 0) {
+                            sWirelessSetupPage3.button1Pressed = 0;
                             break;
                         }
-                        data_ov121_020f0a1c.b17 = 0;
-                        if (data_ov000_0204d468->b28 == 0) {
+                        sWirelessSetupPage3.button1Pressed = 0;
+                        if (gBattle->isChild == 0) {
                             Wireless_FadeOut(-0x10, 1, 1);
-                            data_ov121_020f1b60.a40 = 0x100;
+                            sWirelessWork.mode = 0x100;
                             Wireless_EnterScreenMode();
                             Wireless_FadeIn(-0x10, 1, 1);
                             break;
                         }
-                        data_ov121_020f1408.b0 = 0;
+                        sWirelessPeerList.unk_0_0 = 0;
                         return 4;
                     case 29:
-                        data_ov121_020f078c = 8;
-                        data_ov121_020f25e0 = 1;
-                        if (data_ov000_0204d468->b28 == 0) {
+                        sWirelessRepeatTimer        = 8;
+                        (*(s32 *) &sWirelessRandom) = 1;
+                        if (gBattle->isChild == 0) {
                             if (VsParaUpDown(0x15) != 0) {
                                 changeParamVS(0x15);
-                                data_ov121_020f0a1c.sel = idx;
+                                sWirelessSetupPage3.sel = buttonId;
                                 Sound_PlaySe(0x66);
-                                data_ov121_020f0b60.f58.n14 = data_ov003_020b11cc[8];
-                                data_ov121_020f1b60.a40     = 0x200;
+                                sWirelessPlayers.unk_58_14 = gVsSettings[8];
+                                sWirelessWork.mode         = 0x200;
                             }
                         } else if (VsParaUpDown(0x20) != 0) {
                             changeParamVS(0x20);
-                            data_ov121_020f0a1c.sel = idx;
+                            sWirelessSetupPage3.sel = buttonId;
                             Sound_PlaySe(0x66);
-                            data_ov121_020f0b60.fb4.n14 = data_ov003_020b11cc[0x28];
-                            data_ov121_020f1b60.a40     = 0x200;
+                            sWirelessPlayers.unk_B4_14 = gVsSettings[0x28];
+                            sWirelessWork.mode         = 0x200;
                         }
                         break;
                     case 30:
-                        data_ov121_020f078c = 8;
-                        data_ov121_020f25e0 = 1;
-                        if (data_ov000_0204d468->b28 == 0) {
+                        sWirelessRepeatTimer        = 8;
+                        (*(s32 *) &sWirelessRandom) = 1;
+                        if (gBattle->isChild == 0) {
                             if (VsParaUpDown(0x16) != 0) {
                                 changeParamVS(0x16);
-                                data_ov121_020f0a1c.sel = idx;
+                                sWirelessSetupPage3.sel = buttonId;
                                 Sound_PlaySe(0x66);
-                                data_ov121_020f0b60.f58.n14 = data_ov003_020b11cc[8];
-                                Wireless_InitFloatingSprite(data_ov121_020f0b60.f58.n14);
-                                data_ov121_020f1b60.a40 = 0x200;
+                                sWirelessPlayers.unk_58_14 = gVsSettings[8];
+                                Wireless_InitFloatingSprite(sWirelessPlayers.unk_58_14);
+                                sWirelessWork.mode = 0x200;
                             }
                         } else if (VsParaUpDown(0x21) != 0) {
                             changeParamVS(0x21);
-                            data_ov121_020f0a1c.sel = idx;
+                            sWirelessSetupPage3.sel = buttonId;
                             Sound_PlaySe(0x66);
-                            data_ov121_020f0b60.fb4.n14 = data_ov003_020b11cc[0x28];
-                            Wireless_InitFloatingSprite(data_ov121_020f0b60.fb4.n14);
-                            data_ov121_020f1b60.a40 = 0x200;
+                            sWirelessPlayers.unk_B4_14 = gVsSettings[0x28];
+                            Wireless_InitFloatingSprite(sWirelessPlayers.unk_B4_14);
+                            sWirelessWork.mode = 0x200;
                         }
                         break;
                     case 28:
                         Sound_PlaySe(0x66);
-                        data_ov121_020f0a1c.b18 = 1;
-                        if (Wireless_WaitTouchRelease(idx) == 0) {
-                            data_ov121_020f0a1c.b18 = 0;
+                        sWirelessSetupPage3.button2Pressed = 1;
+                        if (Wireless_WaitTouchRelease(buttonId) == 0) {
+                            sWirelessSetupPage3.button2Pressed = 0;
                         } else {
-                            data_ov121_020f0a1c.b18 = 0;
+                            sWirelessSetupPage3.button2Pressed = 0;
                             Wireless_FadeOut(-0x10, 1, 1);
-                            data_ov121_020f1408.b0  = 0;
-                            data_ov121_020f1b60.a40 = 0x1000;
+                            sWirelessPeerList.unk_0_0 = 0;
+                            sWirelessWork.mode        = 0x1000;
                             Wireless_EnterScreenMode();
                             Wireless_FadeIn(-0x10, 1, 1);
                         }
                         break;
                     case 32:
                         Sound_PlaySe(0x89);
-                        data_ov121_020f0988.b17 = 1;
-                        if (Wireless_WaitTouchRelease(idx) == 0) {
-                            data_ov121_020f0988.b17 = 0;
+                        sWirelessSetupPage0Flags.button1Pressed = 1;
+                        if (Wireless_WaitTouchRelease(buttonId) == 0) {
+                            sWirelessSetupPage0Flags.button1Pressed = 0;
                         } else {
-                            data_ov121_020f0988.b17 = 0;
+                            sWirelessSetupPage0Flags.button1Pressed = 0;
                             Wireless_FadeOut(-0x10, 1, 1);
-                            data_ov121_020f1b60.a40 = 0x200;
+                            sWirelessWork.mode = 0x200;
                             Wireless_EnterScreenMode();
                             Wireless_FadeIn(-0x10, 1, 1);
                         }
                         break;
                     case 33:
                         Sound_PlaySe(0x89);
-                        data_ov121_020f0988.b17 = 1;
-                        if (Wireless_WaitTouchRelease(idx) == 0) {
-                            data_ov121_020f0988.b17 = 0;
+                        sWirelessSetupPage0Flags.button1Pressed = 1;
+                        if (Wireless_WaitTouchRelease(buttonId) == 0) {
+                            sWirelessSetupPage0Flags.button1Pressed = 0;
                         } else {
-                            data_ov121_020f0988.b17 = 0;
+                            sWirelessSetupPage0Flags.button1Pressed = 0;
                             Wireless_FadeOut(-0x10, 1, 1);
-                            data_ov121_020f1b60.a40 = 0x200;
+                            sWirelessWork.mode = 0x200;
                             Wireless_EnterScreenMode();
                             Wireless_FadeIn(-0x10, 1, 1);
                         }
                         break;
                     case 34:
                         Sound_PlaySe(0x66);
-                        data_ov121_020f0988.b18 = 1;
-                        if (Wireless_WaitTouchRelease(idx) == 0) {
-                            data_ov121_020f0988.b18 = 0;
+                        sWirelessSetupPage0Flags.button2Pressed = 1;
+                        if (Wireless_WaitTouchRelease(buttonId) == 0) {
+                            sWirelessSetupPage0Flags.button2Pressed = 0;
                             break;
                         }
-                        data_ov121_020f0988.b18 = 0;
+                        sWirelessSetupPage0Flags.button2Pressed = 0;
                         return 5;
                     case 39:
                     case 40:
                     case 41:
                         Sound_PlaySe(0x66);
-                        data_ov121_020f0980 = idx;
-                        if (Wireless_WaitTouchRelease(idx) == 0) {
-                            data_ov121_020f0980 = 0x31;
+                        (*(s32 *) &sWirelessState) = buttonId;
+                        if (Wireless_WaitTouchRelease(buttonId) == 0) {
+                            (*(s32 *) &sWirelessState) = 0x31;
                             break;
                         }
-                        data_ov121_020f0980 = 0x31;
-                        switch (idx) {
+                        (*(s32 *) &sWirelessState) = 0x31;
+                        switch (buttonId) {
                             case 39:
                                 return 9;
                             case 40:
@@ -533,13 +475,13 @@ s32 Wireless_UpdateLobbyInput(void) {
                     case 44:
                     case 45:
                         Sound_PlaySe(0x66);
-                        data_ov121_020f0980 = idx;
-                        if (Wireless_WaitTouchRelease(idx) == 0) {
-                            data_ov121_020f0980 = 0x31;
+                        (*(s32 *) &sWirelessState) = buttonId;
+                        if (Wireless_WaitTouchRelease(buttonId) == 0) {
+                            (*(s32 *) &sWirelessState) = 0x31;
                             break;
                         }
-                        data_ov121_020f0980 = 0x31;
-                        switch (idx) {
+                        (*(s32 *) &sWirelessState) = 0x31;
+                        switch (buttonId) {
                             case 42:
                                 return 9;
                             case 43:
@@ -555,34 +497,34 @@ s32 Wireless_UpdateLobbyInput(void) {
                     case 48:
                         Sound_PlaySe(0x66);
                         Wireless_CopyBg1MapRect(0, 0x1B, 0xA, 3, 0xB, 0x13, 0);
-                        if (Wireless_WaitTouchRelease(idx) == 0) {
+                        if (Wireless_WaitTouchRelease(buttonId) == 0) {
                             Wireless_CopyBg1MapRect(0, 0x18, 0xA, 3, 0xB, 0x13, 0);
                             break;
                         }
                         Wireless_CopyBg1MapRect(0, 0x18, 0xA, 3, 0xB, 0x13, 0);
                         return 5;
                 }
-                if (data_ov121_020f078c == 0xFFFF) {
-                    data_ov121_020f25e0 = 1;
+                if (sWirelessRepeatTimer == 0xFFFF) {
+                    (*(s32 *) &sWirelessRandom) = 1;
                 }
             } else {
-                if (data_ov121_020f078c <= 0) {
-                    data_ov121_020f25e0 = 0;
+                if (sWirelessRepeatTimer <= 0) {
+                    (*(s32 *) &sWirelessRandom) = 0;
                 } else {
-                    data_ov121_020f078c--;
-                    data_ov121_020f25e0 = 1;
+                    sWirelessRepeatTimer--;
+                    (*(s32 *) &sWirelessRandom) = 1;
                 }
             }
         }
     } else {
-        data_ov121_020f078c         = 0x20;
-        data_ov121_020f25e0         = 0;
-        data_ov121_020f0aac.btn.sel = 0x31;
-        data_ov121_020f09d4.sel     = 0x31;
-        data_ov121_020f0a64.sel     = 0x31;
-        data_ov121_020f098c.sel     = 0x31;
-        data_ov121_020f0a1c.sel     = 0x31;
-        data_ov121_020f1408.f14     = 0x31;
+        sWirelessRepeatTimer            = 0x20;
+        (*(s32 *) &sWirelessRandom)     = 0;
+        sWirelessSettings.buttons.sel   = 0x31;
+        sWirelessSetupPage2.sel         = 0x31;
+        sWirelessSetupPage4.sel         = 0x31;
+        sWirelessSetupPage1.sel         = 0x31;
+        sWirelessSetupPage3.sel         = 0x31;
+        sWirelessPeerList.pressedButton = 0x31;
     }
     return 0;
 }

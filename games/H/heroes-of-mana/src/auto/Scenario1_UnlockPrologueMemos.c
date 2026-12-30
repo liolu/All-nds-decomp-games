@@ -1,24 +1,24 @@
 #include "m2c.h"
 
-s32 GetFreeScenarioOnOff(M2C_UNK);                   /* extern */
-M2C_UNK MemoPersonFlag(s32, M2C_UNK);          /* extern */
-M2C_UNK MemoKeywordFlag(s32, M2C_UNK);          /* extern */
+s32 GetFreeScenarioOnOff(s32);
+s32 MemoPersonFlag(s32, s32);
+s32 MemoKeywordFlag(s32, s32);
 
 void Scenario1_UnlockPrologueMemos(void) {
-    s32 var_r5;
-    s32 var_r5_2;
+    s32 entryNo;
+    s32 entryNo2;
 
     if (GetFreeScenarioOnOff(0x19) != 0) {
         return;
     }
-    var_r5 = 1;
+    entryNo = 1;
     do {
-        MemoKeywordFlag(var_r5, 0);
-        var_r5 += 1;
-    } while (var_r5 < 0xD);
-    var_r5_2 = 1;
+        MemoKeywordFlag(entryNo, 0);
+        entryNo += 1;
+    } while (entryNo < 0xD);
+    entryNo2 = 1;
     do {
-        MemoPersonFlag(var_r5_2, 0);
-        var_r5_2 += 1;
-    } while (var_r5_2 < 6);
+        MemoPersonFlag(entryNo2, 0);
+        entryNo2 += 1;
+    } while (entryNo2 < 6);
 }

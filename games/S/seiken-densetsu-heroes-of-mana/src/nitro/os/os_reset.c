@@ -1,13 +1,13 @@
 #include "m2c.h"
 
-M2C_UNK PXI_Init();
+s32 PXI_Init();
 
-M2C_UNK PXI_SetFifoRecvCallback(M2C_UNK, M2C_UNK *);
+s32 PXI_SetFifoRecvCallback(s32, s32 *);
 
-s32 PXI_IsCallbackReady(M2C_UNK, M2C_UNK);
+s32 PXI_IsCallbackReady(s32, s32);
 
 extern M2C_UNK data_0203a790;
-extern M2C_UNK OSi_CommonCallback;
+extern s32 OSi_CommonCallback;
 
 void OS_InitReset(void) {
     if (M2C_FIELD(&data_0203a790, u16 *, 0) != 0) {

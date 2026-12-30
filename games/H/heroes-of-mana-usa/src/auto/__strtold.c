@@ -134,10 +134,10 @@ long double __strtold(int max_width, int (*ReadProc)(void *, int, int), void *Re
                     if (sig_negative) {
                         result = -(*(float *) __float_huge);
                     } else {
-                        result = (*(float *) __float_huge);
+                        result = *(float *) __float_huge;
                     }
                     *chars_scanned = spaces + i + sign_detected;
-                    return (result);
+                    return result;
                 } else {
                     scan_state = failure;
                 }
@@ -171,7 +171,7 @@ long double __strtold(int max_width, int (*ReadProc)(void *, int, int), void *Re
                         result = nan(nan_arg);
                     }
                     *chars_scanned = spaces + i + j + sign_detected;
-                    return (result);
+                    return result;
                 } else {
                     scan_state = failure;
                 }
@@ -449,7 +449,7 @@ long double __strtold(int max_width, int (*ReadProc)(void *, int, int), void *Re
         }
         if (*overflow) {
             if (exp_negative) {
-                return (0.0);
+                return 0.0;
             } else {
                 return (sig_negative ? -(*(double *) __double_huge) : (*(double *) __double_huge));
             }
@@ -460,13 +460,13 @@ long double __strtold(int max_width, int (*ReadProc)(void *, int, int), void *Re
             *overflow = 1;
         } else if (result > 0x1.fffffffffffffP1023L) {
             *overflow = 1;
-            result    = (*(double *) __double_huge);
+            result    = *(double *) __double_huge;
         }
         if (sig_negative && (scan_state & (leading_sig_zeroes | int_digit_loop | frac_digit_loop | leading_exp_zeroes |
                                            exp_digit_loop | finished))) {
             result = -result;
         }
-        return (result);
+        return result;
     } else {
         unsigned mantissa_bit, dbl_bit;
         unsigned one_bit;
@@ -501,14 +501,14 @@ long double __strtold(int max_width, int (*ReadProc)(void *, int, int), void *Re
         dbl_bits[5] = 0;
         dbl_bits[6] = 0;
         dbl_bits[7] = 0;
-        dbl_bit     = (64 - (53 - 1));
+        dbl_bit     = 64 - (53 - 1);
         for (mantissa_bit = 0; mantissa_bit < (53 - 1); mantissa_bit += 8) {
             unsigned char ui = mantissa[mantissa_bit >> 3];
             int halfbits;
             if (mantissa_bit + 8 > (53 - 1)) {
                 ui &= 0xff << ((53 - 1) - mantissa_bit);
             }
-            halfbits = (dbl_bit & 7);
+            halfbits = dbl_bit & 7;
             dbl_bits[dbl_bit >> 3] |= (unsigned char) (ui >> halfbits);
             dbl_bit += 8;
             dbl_bits[dbl_bit >> 3] |= (unsigned char) (ui << (8 - halfbits));

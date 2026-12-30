@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-M2C_UNK MSL_OperatorDeleteArray(s32);
+s32 MSL_OperatorDeleteArray(s32);
 
-void MSL_SharedPtrArrayDispose(void *arg0) {
-    MSL_OperatorDeleteArray(M2C_FIELD(arg0, s32 *, 0xC));
+void MSL_SharedPtrArrayDispose(void *sharedPtr) {
+    MSL_OperatorDeleteArray(M2C_FIELD(sharedPtr, s32 *, 0xC));
 }

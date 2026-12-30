@@ -1,82 +1,56 @@
 #include "m2c.h"
+#include "ov111_state.h"
 
-typedef struct Ent {
-    u32 type : 8;
-    u32 link : 8;
-    u32 st : 3;
-    u32 rest : 13;
-    s16 h4;
-    s16 h6;
-    u32 pad[4];
-} Ent;
-
-typedef struct Gl {
-    u8 pad0[0x34];
-    Ent e[8];
-    u8 pad1[0x10];
-    s32 cur;
-    u8 pad2[0x500 - 0x108];
-    u16 pad3[6];
-    u16 cnt;
-    u16 flg : 1;
-    u16 flgr : 15;
-} Gl;
-
-typedef struct Hb {
-    u8 pad[4];
-    Gl *wnd;
-} Hb;
-
-extern Gl *data_ov111_020f1bb8;
-extern Hb data_ov111_020f13a0;
+extern WorldMapScriptActor *sWorldMapScript;
 s32 WorldMap_ReadScriptU16(s32);
 s16 WorldMap_GetActorScriptEntry(s32, s32);
 s32 WorldMap_ReadScriptOperand(s32);
 
 void WorldMap_Op3B_CallThreadWait(void) {
-    s32 a;
-    s32 b;
+    s32 actorNo;
+    s32 entryNo;
     s32 i;
-    Gl *g;
-    Gl *h;
-    Ent *ents;
-    s32 cur;
-    u32 w;
+    WorldMapScriptActor *script;
+    WorldMapScriptActor *target;
+    WorldMapThread *threads;
+    s32 threadNo;
+    u32 threadWord;
 
-    a    = WorldMap_ReadScriptU16(1);
-    b    = WorldMap_ReadScriptU16(3);
-    g    = data_ov111_020f1bb8;
-    h    = (Gl *) ((u8 *) data_ov111_020f13a0.wnd + a * 0x510);
-    cur  = g->cur;
-    ents = g->e;
-    w    = *(u32 *) &ents[cur];
-    switch ((w << 13) >> 29) {
+    actorNo    = WorldMap_ReadScriptU16(1);
+    entryNo    = WorldMap_ReadScriptU16(3);
+    script     = sWorldMapScript;
+    target     = (WorldMapScriptActor *) ((u8 *) ((WorldMapScriptActor *) sWorldMapActors.units) + actorNo * 0x510);
+    threadNo   = script->currentThread;
+    threads    = script->threadWord_arr;
+    threadWord = *(u32 *) &threads[threadNo];
+    switch ((threadWord << 13) >> 29) {
         case 0:
             for (i = 1; i < 8; i++) {
-                if (h->e[i].type == 0xf) {
-                    h->e[i].h4                                            = WorldMap_GetActorScriptEntry(a, b);
-                    h->e[i].type                                          = WorldMap_ReadScriptOperand(5);
-                    h->e[i].h6                                            = a;
-                    data_ov111_020f1bb8->e[data_ov111_020f1bb8->cur].link = i;
-                    data_ov111_020f1bb8->e[data_ov111_020f1bb8->cur].st   = 1;
-                    data_ov111_020f1bb8->flg                              = 1;
+                if (target->threadWord_arr[i].type == 0xf) {
+                    target->threadWord_arr[i].entryPos  = WorldMap_GetActorScriptEntry(actorNo, entryNo);
+                    target->threadWord_arr[i].type      = WorldMap_ReadScriptOperand(5);
+                    target->threadWord_arr[i].unk_6_s16 = actorNo;
+                    sWorldMapScript->threadWord_arr[sWorldMapScript->currentThread].link     = i;
+                    sWorldMapScript->threadWord_arr[sWorldMapScript->currentThread].unk_0_16 = 1;
+                    sWorldMapScript->yield                                                   = 1;
                     return;
                 }
             }
             break;
         case 1:
-            if (h->cur == (w << 16) >> 24 || h->e[(w << 16) >> 24].type == 0xf) {
-                ents[cur].st = 2;
+            if (target->currentThread == (threadWord << 16) >> 24 ||
+                target->threadWord_arr[(threadWord << 16) >> 24].type == 0xf) {
+                threads[threadNo].unk_0_16 = 2;
             } else {
-                g->flg = 1;
+                script->yield = 1;
             }
             break;
         case 2:
-            if (h->e[(w << 16) >> 24].type == 0xf) {
-                *(u32 *) &ents[cur] = w & ~0x70000;
-                data_ov111_020f1bb8->cnt += 7;
+            if (target->threadWord_arr[(threadWord << 16) >> 24].type == 0xf) {
+                *(u32 *) &threads[threadNo] = threadWord & ~0x70000;
+                sWorldMapScript->posSigned += 7;
             } else {
-                g->flg = 1;
+                script->yield = 1;
             }
             break;
     }

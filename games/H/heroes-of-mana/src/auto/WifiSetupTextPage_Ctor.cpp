@@ -6,7 +6,7 @@
 
 extern "C" {
 u16 WifiSetupText_ConvertChar(s32 c);
-extern u8 data_ov123_020deb7c[];
+extern u8 sTextPageVtable[];
 }
 
 struct MessageBlock {
@@ -20,7 +20,7 @@ struct MessageTextPage : MessageBlock {
 };
 
 MessageTextPage::MessageTextPage() {
-    vtable = data_ov123_020deb7c;
+    vtable = sTextPageVtable;
     for (int i = 0; i < 6; i++) {
         for (int j = 0; j < 5; j++) {
             text[i][j][0] = WifiSetupText_ConvertChar(0);

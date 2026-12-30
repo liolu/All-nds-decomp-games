@@ -37,13 +37,13 @@ struct VQ {
     virtual void f8();
 };
 extern "C" {
-extern u8 *data_ov123_020e47c8;
-void WifiSetupSystem_HasUnlockedOfferFlag(s32 arg0);
+extern u8 *sWifiSystem;
+void WifiSetupSystem_HasUnlockedOfferFlag(s32 unlockedIndex);
 }
-extern "C" void WifiSetupSystem_HasUnlockedOfferFlag(s32 arg0) {
-    s32 r;
-    void *x;
-    r = ((VO *) (data_ov123_020e47c8 + 0x3bc + 0x2400))->f11(arg0);
-    x = ((VP *) (data_ov123_020e47c8 + 0x3bc + 0x2400))->f9(r);
-    ((VQ *) x)->f8();
+extern "C" void WifiSetupSystem_HasUnlockedOfferFlag(s32 unlockedIndex) {
+    s32 offerIndex;
+    void *offer;
+    offerIndex = ((VO *) (sWifiSystem + 0x3bc + 0x2400))->f11(unlockedIndex);
+    offer      = ((VP *) (sWifiSystem + 0x3bc + 0x2400))->f9(offerIndex);
+    ((VQ *) offer)->f8();
 }

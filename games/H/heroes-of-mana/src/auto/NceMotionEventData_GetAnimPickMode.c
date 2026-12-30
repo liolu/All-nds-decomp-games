@@ -1,5 +1,6 @@
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-u8 NceMotionEventData_GetAnimPickMode(void *arg0) {
-    return M2C_FIELD(arg0, u8 *, 0x20);
+u8 NceMotionEventData_GetAnimPickMode(NceMotionEventData *self) {
+    return self->animPickMode;
 }

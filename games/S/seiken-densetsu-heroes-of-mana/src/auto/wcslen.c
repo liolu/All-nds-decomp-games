@@ -1,16 +1,16 @@
 #include "m2c.h"
 
-s32 wcslen(u16 *arg0) {
-    s32 var_r2;
-    u16 *var_r0;
-    u16 temp_r1;
+s32 wcslen(u16 *str) {
+    s32 len;
+    u16 *ptr;
+    u16 c;
 
-    var_r0 = arg0;
-    var_r2 = -1;
+    ptr = str;
+    len = -1;
     do {
-        temp_r1 = *var_r0;
-        var_r0  = (u16 *) ((s8 *) var_r0 + 2);
-        var_r2 += 1;
-    } while (temp_r1 != 0);
-    return var_r2;
+        c   = *ptr;
+        ptr = (u16 *) ((s8 *) ptr + 2);
+        len += 1;
+    } while (c != 0);
+    return len;
 }

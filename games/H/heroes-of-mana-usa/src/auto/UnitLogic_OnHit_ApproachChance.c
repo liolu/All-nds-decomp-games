@@ -1,23 +1,23 @@
 #include "m2c.h"
 
-u32 GetRnd();                          /* extern */
-M2C_UNK changeOcc(M2C_UNK, void *, M2C_UNK, M2C_UNK); /* extern */
-s32 distanceForBattle(M2C_UNK, void *);           /* extern */
-M2C_UNK ReadySetUpWazaAt();                      /* extern */
+u32 GetRnd();
+s32 changeOcc(s32, void *, s32, s32);
+s32 distanceForBattle(s32, void *);
+s32 ReadySetUpWazaAt();
 
-void UnitLogic_OnHit_ApproachChance(void *arg0, M2C_UNK arg1) {
-    s32 temp_r0;
-    s32 temp_ret;
+void UnitLogic_OnHit_ApproachChance(void *unit, s32 attackerNo) {
+    s32 rollCopy;
+    s32 roll;
 
     ReadySetUpWazaAt();
-    if (distanceForBattle(arg1, arg0) == 1) {
-        changeOcc(3, arg0, arg1, 0);
+    if (distanceForBattle(attackerNo, unit) == 1) {
+        changeOcc(3, unit, attackerNo, 0);
         return;
     }
-    temp_ret = GetRnd();
-    temp_r0  = temp_ret;
-    if ((temp_ret % 100) >= (s32) M2C_FIELD(M2C_FIELD(arg0, void **, 0xEC), u8 *, 6)) {
+    roll     = GetRnd();
+    rollCopy = roll;
+    if ((roll % 100) >= M2C_FIELD(M2C_FIELD(unit, void **, 0xEC), u8 *, 6)) {
         return;
     }
-    changeOcc(6, arg0, arg1, 0);
+    changeOcc(6, unit, attackerNo, 0);
 }

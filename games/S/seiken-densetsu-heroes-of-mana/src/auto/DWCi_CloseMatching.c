@@ -1,12 +1,12 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK NNFreeNegotiateList();                      /* extern */
-M2C_UNK ServerBrowserFree(s32);                   /* extern */
-M2C_UNK DWC_Free(M2C_UNK, s32, M2C_UNK); /* extern */
-M2C_UNK DWCi_SetMatchState(M2C_UNK);               /* extern */
-void *DWCi_GetMatchWork();                        /* extern */
-M2C_UNK DWCi_ClearGameMatchKeys();                      /* extern */
+s32 NNFreeNegotiateList();
+s32 ServerBrowserFree(s32);
+s32 DWC_Free(s32, s32, s32);
+s32 DWCi_SetMatchState(s32);
+void *DWCi_GetMatchWork();
+s32 DWCi_ClearGameMatchKeys();
 extern s32 data_ov123_020dcdc4;
 
 void DWCi_CloseMatching(void) {

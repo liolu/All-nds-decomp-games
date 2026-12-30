@@ -1,42 +1,34 @@
+#include "game_state.h"
 #include "m2c.h"
-typedef struct {
-    u16 id : 9;
-    u16 cnt : 7;
-} E;
-typedef struct {
-    u8 pad[0x28];
-    E *tbl;
-} G;
 extern void Wifi_AddRetryInventoryItem(void);
-extern G *data_0203673c;
-void Wifi_AddInventoryItem(s32 arg0, s32 arg1) {
-    s32 n;
+void Wifi_AddInventoryItem(s32 itemId, s32 count) {
+    s32 total;
     s32 i;
-    E *e;
-    if (arg0 == 0) {
+    ItemSlot *slot;
+    if (itemId == 0) {
         return;
     }
     Wifi_AddRetryInventoryItem();
-    e = (E *) ((u8 *) data_0203673c->tbl + 0x10);
-    for (i = 0; i < 0x100; i++, e++) {
-        if (e->id == arg0) {
-            n = arg1 + e->cnt;
-            if (n > 99) {
-                e->cnt = 99;
+    slot = gGameData->nations->items;
+    for (i = 0; i < 0x100; i++, slot++) {
+        if (slot->itemId == itemId) {
+            total = count + slot->quantity;
+            if (total > 99) {
+                slot->quantity = 99;
             } else {
-                e->cnt = n;
+                slot->quantity = total;
             }
             return;
         }
     }
-    if (arg1 > 99) {
-        arg1 = 99;
+    if (count > 99) {
+        count = 99;
     }
-    e = (E *) ((u8 *) data_0203673c->tbl + 0x10);
-    for (i = 0; i < 0x100; i++, e++) {
-        if (e->id == 0) {
-            e->id  = arg0;
-            e->cnt = arg1;
+    slot = gGameData->nations->items;
+    for (i = 0; i < 0x100; i++, slot++) {
+        if (slot->itemId == 0) {
+            slot->itemId   = itemId;
+            slot->quantity = count;
             return;
         }
     }

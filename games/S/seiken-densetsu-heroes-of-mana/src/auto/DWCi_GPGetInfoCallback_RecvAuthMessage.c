@@ -1,13 +1,6 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
-
-typedef struct {
-    u8 pad0[0x14];
-    s32 cnt;
-    u8 *arr;
-    u8 pad1[1];
-    u8 b1d;
-} G;
+#include "ov123_state.h"
 
 extern s32 DWC_GetFriendDataType(u8 *);
 extern s32 DWCi_GetUserData(void);
@@ -19,63 +12,62 @@ extern s32 DWC_IsBuddyFriendData(u8 *);
 extern s32 DWC_GetGsProfileId(s32, u8 *);
 extern s32 DWCi_RefreshFriendListAll(u8 *, s32, s32);
 extern void DWCi_CallBuddyFriendCallback(s32);
-extern G *data_ov123_020dcdb4;
 
 void DWCi_GPGetInfoCallback_RecvAuthMessage(s32 unused, u8 *a1) {
     s32 i;
     s32 n;
-    s32 sp4;
+    s32 one;
     s32 found;
     s32 off;
-    u8 sp8[0x1C];
-    G *g;
-    s32 sp0;
+    u8 userName[0x1C];
+    FriendControl *g;
+    s32 sendRequest;
     s32 r6;
 
-    found = 0;
-    sp0   = 1;
+    found       = 0;
+    sendRequest = 1;
     if (*(s32 *) a1 != 0) {
         return;
     }
     i = 0;
-    g = data_ov123_020dcdb4;
-    n = g->cnt;
+    g = stpFriendCnt;
+    n = g->friendListLen;
     if (n > 0) {
         off = 0;
-        sp4 = 1;
+        one = 1;
         do {
-            if (DWC_GetFriendDataType(g->arr + off) == 1) {
-                DWC_LoginIdToUserName(DWCi_GetUserData(), data_ov123_020dcdb4->arr + off, sp8);
-                if (strcmp(sp8, a1 + 0x8E) == 0) {
-                    DWC_SetGsProfileId(data_ov123_020dcdb4->arr + off, *(s32 *) (a1 + 4));
-                    DWCi_SetBuddyFriendData(data_ov123_020dcdb4->arr + off);
+            if (DWC_GetFriendDataType(((u8 *) g->friendList) + off) == 1) {
+                DWC_LoginIdToUserName(DWCi_GetUserData(), ((u8 *) stpFriendCnt->friendList) + off, userName);
+                if (strcmp(userName, a1 + 0x8E) == 0) {
+                    DWC_SetGsProfileId(((u8 *) stpFriendCnt->friendList) + off, *(s32 *) (a1 + 4));
+                    DWCi_SetBuddyFriendData(((u8 *) stpFriendCnt->friendList) + off);
                     found = 1;
                 }
-            } else if (DWC_GetFriendDataType(data_ov123_020dcdb4->arr + off) == 3 ||
-                       DWC_GetFriendDataType(data_ov123_020dcdb4->arr + off) == 2) {
-                if (DWC_IsBuddyFriendData(data_ov123_020dcdb4->arr + off) == 1) {
-                    sp0 = 0;
+            } else if (DWC_GetFriendDataType(((u8 *) stpFriendCnt->friendList) + off) == 3 ||
+                       DWC_GetFriendDataType(((u8 *) stpFriendCnt->friendList) + off) == 2) {
+                if (DWC_IsBuddyFriendData(((u8 *) stpFriendCnt->friendList) + off) == 1) {
+                    sendRequest = 0;
                 } else {
                     r6 = *(s32 *) (a1 + 4);
-                    if (r6 == DWC_GetGsProfileId(DWCi_GetUserData(), data_ov123_020dcdb4->arr + off)) {
-                        DWC_SetGsProfileId(data_ov123_020dcdb4->arr + off, r6);
-                        DWCi_SetBuddyFriendData(data_ov123_020dcdb4->arr + off);
-                        found = sp4;
+                    if (r6 == DWC_GetGsProfileId(DWCi_GetUserData(), ((u8 *) stpFriendCnt->friendList) + off)) {
+                        DWC_SetGsProfileId(((u8 *) stpFriendCnt->friendList) + off, r6);
+                        DWCi_SetBuddyFriendData(((u8 *) stpFriendCnt->friendList) + off);
+                        found = one;
                     }
                 }
             }
             i++;
-            g = data_ov123_020dcdb4;
-            n = g->cnt;
+            g = stpFriendCnt;
+            n = g->friendListLen;
             off += 12;
         } while (i < n);
     }
     if (found == 0) {
         return;
     }
-    r6 = DWCi_RefreshFriendListAll(g->arr, n, *(s32 *) (a1 + 4));
-    if (sp0 != 0) {
+    r6 = DWCi_RefreshFriendListAll(((u8 *) g->friendList), n, *(s32 *) (a1 + 4));
+    if (sendRequest != 0) {
         DWCi_CallBuddyFriendCallback(r6);
     }
-    data_ov123_020dcdb4->b1d = 1;
+    stpFriendCnt->changed = 1;
 }

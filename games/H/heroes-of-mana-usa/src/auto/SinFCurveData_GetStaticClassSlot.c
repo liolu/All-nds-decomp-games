@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-extern M2C_UNK data_ov004_020cf8d0;
+extern M2C_UNK gSinFCurveDataClass;
 
-M2C_UNK *SinFCurveData_GetStaticClassSlot(void) {
-    return &data_ov004_020cf8d0;
+s32 *SinFCurveData_GetStaticClassSlot(void) {
+    return &gSinFCurveDataClass;
 }

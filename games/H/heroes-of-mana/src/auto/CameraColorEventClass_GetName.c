@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-extern M2C_UNK data_ov004_020cc9e8;
+extern M2C_UNK sCameraColorEventClassName;
 
-M2C_UNK *CameraColorEventClass_GetName(void) {
-    return &data_ov004_020cc9e8;
+s32 *CameraColorEventClass_GetName(void) {
+    return &sCameraColorEventClassName;
 }

@@ -1,13 +1,14 @@
 #include "m2c.h"
+#include "ov112_state.h"
 
-s32 Sally_IsItemEquippedOnUnit();                          /* extern */
-extern M2C_UNK data_ov112_020eca1c;
+s32 Sally_IsItemEquippedOnUnit();
+extern SallyList sSallyList;
 
-s32 Sally_IsItemRowMarked(s32 arg0) {
+s32 Sally_IsItemRowMarked(s32 row) {
     if (Sally_IsItemEquippedOnUnit() == 1) {
         return 1;
     }
-    if (M2C_FIELD(&data_ov112_020eca1c, u8 *, 0xD57) == arg0) {
+    if (sSallyList.pressedItemRow == row) {
         return 1;
     }
     return 0;

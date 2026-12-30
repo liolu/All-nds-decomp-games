@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-s32 WifiSetupScore_PointsForCategory(u32 arg0) {
-    switch (arg0) {
+s32 WifiSetupScore_PointsForCategory(u32 category) {
+    switch (category) {
         case 0:
             return 0;
         case 1:

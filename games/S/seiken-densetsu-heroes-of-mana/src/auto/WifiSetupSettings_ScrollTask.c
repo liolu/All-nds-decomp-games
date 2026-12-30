@@ -1,22 +1,23 @@
 /* compiler: 1.2/sp3 */
+#include "hwregs.h"
 #include "m2c.h"
+#include "ov123_state.h"
 
-s32 FX_DivS32(u16, M2C_UNK);                    /* extern */
-s32 FX_ModS32(u16, M2C_UNK);                    /* extern */
+s32 FX_DivS32(u16, s32);
+s32 FX_ModS32(u16, s32);
 extern u8 data_ov123_020d38a0;
-extern u16 data_ov123_020dfb30;
-extern void *data_ov123_020dfb34;
+extern u16 sSettingsScroll;
 
 void WifiSetupSettings_ScrollTask(void) {
-    s32 temp_ip;
-    s32 temp_r4;
+    s32 offsetY;
+    s32 topItem;
 
-    if (M2C_FIELD(data_ov123_020dfb34, u8 *, 0x44) == 0) {
+    if (sSettings->flag == 0) {
         return;
     }
-    temp_r4                                    = FX_DivS32(data_ov123_020dfb30, 0x1D);
-    temp_ip                                    = FX_ModS32(data_ov123_020dfb30, 0x1D) - 0x33;
-    *(s32 *) 0x04000010                        = 0x01FF0000 & (temp_ip << 0x10);
-    *(s32 *) 0x04000018                        = 0x01FF0000 & ((temp_ip + *(&data_ov123_020d38a0 + temp_r4)) << 0x10);
-    M2C_FIELD(data_ov123_020dfb34, u8 *, 0x44) = 0U;
+    topItem                  = FX_DivS32(sSettingsScroll, 0x1D);
+    offsetY                  = FX_ModS32(sSettingsScroll, 0x1D) - 0x33;
+    *(s32 *) REG_BG0OFS_ADDR = 0x01FF0000 & (offsetY << 0x10);
+    *(s32 *) REG_BG2OFS_ADDR = 0x01FF0000 & ((offsetY + *(&data_ov123_020d38a0 + topItem)) << 0x10);
+    sSettings->flag          = 0U;
 }

@@ -1,10 +1,10 @@
 #include "m2c.h"
 
-M2C_UNK NNS_SndHeapClear();
+s32 NNS_SndHeapClear();
 
-M2C_UNK NNS_FndDestroyFrmHeap(s32);
+s32 NNS_FndDestroyFrmHeap(s32);
 
-void NNS_SndHeapDestroy(s32 *arg0) {
+void NNS_SndHeapDestroy(s32 *heap) {
     NNS_SndHeapClear();
-    NNS_FndDestroyFrmHeap(*arg0);
+    NNS_FndDestroyFrmHeap(*heap);
 }

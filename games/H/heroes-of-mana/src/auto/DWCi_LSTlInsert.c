@@ -1,15 +1,15 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK OS_DisableIrqMask(M2C_UNK);                 /* extern */
-M2C_UNK OS_EnableIrqMask(M2C_UNK);                         /* extern */
+s32 OS_DisableIrqMask(s32);
+s32 OS_EnableIrqMask(s32);
 
-void DWCi_LSTlInsert(void **arg0, void *arg1) {
+void DWCi_LSTlInsert(void **pos, void *node) {
     s32 hunt_t;
     hunt_t                       = OS_DisableIrqMask(1);
-    M2C_FIELD(*arg0, void **, 4) = arg1;
-    M2C_FIELD(arg1, void **, 0)  = (void *) *arg0;
-    M2C_FIELD(arg1, void ***, 4) = arg0;
-    *arg0                        = arg1;
+    M2C_FIELD(*pos, void **, 4)  = node;
+    M2C_FIELD(node, void **, 0)  = (void *) *pos;
+    M2C_FIELD(node, void ***, 4) = pos;
+    *pos                         = node;
     OS_EnableIrqMask(hunt_t);
 }

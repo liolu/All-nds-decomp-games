@@ -1,3 +1,3 @@
 #include "m2c.h"
 #pragma explicit_zero_data on
-u32 data_ov123_020d768c[1] = {0};
+u32 kSbEmptyFilter[1] = {0};

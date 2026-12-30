@@ -1,61 +1,61 @@
 #include "m2c.h"
+#include "system_state.h"
 
-M2C_UNK NNS_SndHandleReleaseSeq(void *);
-M2C_UNK NNS_SndHandleInit(void *);
-M2C_UNK NNS_SndPlayerStopSeq(void *, M2C_UNK);
-M2C_UNK NNS_SndCaptureCreateThread(M2C_UNK);
-s32 NNS_SndArcInitWithResult(void *, M2C_UNK *, s32, M2C_UNK);
-M2C_UNK NNS_SndHeapDestroy(s32);
-s32 NNS_SndHeapCreate(s32, M2C_UNK);
-M2C_UNK NNS_SndArcLoadBank(u16, s32);
-M2C_UNK NNS_SndArcLoadSeqArc(u16, s32);
-M2C_UNK NNS_SndArcLoadSeq(s32, s32);
+s32 NNS_SndHandleReleaseSeq(void *);
+s32 NNS_SndHandleInit(void *);
+s32 NNS_SndPlayerStopSeq(void *, s32);
+s32 NNS_SndCaptureCreateThread(s32);
+s32 NNS_SndArcInitWithResult(void *, s32 *, s32, s32);
+s32 NNS_SndHeapDestroy(s32);
+s32 NNS_SndHeapCreate(void *, s32);
+s32 NNS_SndArcLoadBank(u16, s32);
+s32 NNS_SndArcLoadSeqArc(u16, s32);
+s32 NNS_SndArcLoadSeq(s32, s32);
 s32 NNS_SndArcPlayerSetup(s32);
-M2C_UNK NNS_SndArcStrmInit(M2C_UNK, s32);
-M2C_UNK OS_Terminate();
+s32 NNS_SndArcStrmInit(s32, s32);
+s32 OS_Terminate();
 extern M2C_UNK data_02035a80;
-extern M2C_UNK data_02035a84;
-extern void *data_0203678c;
+extern M2C_UNK sSoundDataPath;
 
-void Sound_LoadSoundSet(s32 arg0, s32 arg1) {
-    s32 temp_r4;
+void Sound_LoadSoundSet(s32 bgmNo, s32 seSetNo) {
+    s32 seSetOffset;
 
-    if (((u32) (M2C_FIELD(data_0203678c, s32 *, 0xAC) << 0xF) >> 0x1F) != 0) {
-        NNS_SndPlayerStopSeq(data_0203678c, 0);
-        NNS_SndHandleReleaseSeq(data_0203678c);
-        M2C_FIELD(data_0203678c, s32 *, 0xAC) = (s32) (M2C_FIELD(data_0203678c, s32 *, 0xAC) & ~0x10000);
+    if (GET_BITS(gSoundWork->flags, 16, 1) != 0) {
+        NNS_SndPlayerStopSeq(gSoundWork, 0);
+        NNS_SndHandleReleaseSeq(gSoundWork);
+        gSoundWork->flags &= ~0x10000;
     }
-    if (((u32) (M2C_FIELD(data_0203678c, s32 *, 0xAC) << 0x10) >> 0x1F) != 0) {
-        NNS_SndPlayerStopSeq(data_0203678c + 4, 0);
-        NNS_SndHandleReleaseSeq(data_0203678c + 4);
-        M2C_FIELD(data_0203678c, s32 *, 0xAC) = (s32) (M2C_FIELD(data_0203678c, s32 *, 0xAC) & ~0x8000);
+    if (GET_BITS(gSoundWork->flags, 15, 1) != 0) {
+        NNS_SndPlayerStopSeq(&gSoundWork->seHandle, 0);
+        NNS_SndHandleReleaseSeq(&gSoundWork->seHandle);
+        gSoundWork->flags &= ~0x8000;
     }
-    if (((u32) (M2C_FIELD(data_0203678c, s32 *, 0xAC) << 0x11) >> 0x1F) != 0) {
-        NNS_SndHeapDestroy(M2C_FIELD(data_0203678c, s32 *, 0x9C));
-        M2C_FIELD(data_0203678c, s32 *, 0xAC) = (s32) (M2C_FIELD(data_0203678c, s32 *, 0xAC) & ~0x4000);
+    if (GET_BITS(gSoundWork->flags, 14, 1) != 0) {
+        NNS_SndHeapDestroy(gSoundWork->soundHeap);
+        gSoundWork->flags &= ~0x4000;
     }
-    M2C_FIELD(data_0203678c, s32 *, 0x9C) = NNS_SndHeapCreate(M2C_FIELD(data_0203678c, s32 *, 0x98), 0xB0000);
-    M2C_FIELD(data_0203678c, s32 *, 0xAC) = (s32) (M2C_FIELD(data_0203678c, s32 *, 0xAC) | 0x4000);
-    if (NNS_SndArcInitWithResult(data_0203678c + 8, &data_02035a84, M2C_FIELD(data_0203678c, s32 *, 0x9C), 0) == 0) {
+    gSoundWork->soundHeap = NNS_SndHeapCreate(gSoundWork->heapMemory, 0xB0000);
+    gSoundWork->flags |= 0x4000;
+    if (NNS_SndArcInitWithResult(gSoundWork->arc, &sSoundDataPath, gSoundWork->soundHeap, 0) == 0) {
         OS_Terminate();
     }
-    if (NNS_SndArcPlayerSetup(M2C_FIELD(data_0203678c, s32 *, 0x9C)) == 0) {
+    if (NNS_SndArcPlayerSetup(gSoundWork->soundHeap) == 0) {
         OS_Terminate();
     }
-    NNS_SndArcStrmInit(0xA, M2C_FIELD(data_0203678c, s32 *, 0x9C));
+    NNS_SndArcStrmInit(0xA, gSoundWork->soundHeap);
     NNS_SndCaptureCreateThread(3);
-    if (arg0 > 0) {
-        NNS_SndArcLoadSeq(arg0, M2C_FIELD(data_0203678c, s32 *, 0x9C));
+    if (bgmNo > 0) {
+        NNS_SndArcLoadSeq(bgmNo, gSoundWork->soundHeap);
     }
-    temp_r4 = arg1 * 2;
-    NNS_SndArcLoadSeqArc(*((u16 *) ((s8 *) &data_02035a80 + (temp_r4 * 2))), M2C_FIELD(data_0203678c, s32 *, 0x9C));
-    NNS_SndArcLoadBank(*((u16 *) ((s8 *) &data_02035a80 + ((temp_r4 + 1) * 2))), M2C_FIELD(data_0203678c, s32 *, 0x9C));
-    M2C_FIELD(data_0203678c, s32 *, 0xA4) = arg1;
-    if (arg0 != -1) {
-        NNS_SndHandleInit(data_0203678c);
-        M2C_FIELD(data_0203678c, s32 *, 0xAC) = (s32) (M2C_FIELD(data_0203678c, s32 *, 0xAC) | 0x10000);
+    seSetOffset = seSetNo * 2;
+    NNS_SndArcLoadSeqArc(*((u16 *) ((s8 *) &data_02035a80 + (seSetOffset * 2))), gSoundWork->soundHeap);
+    NNS_SndArcLoadBank(*((u16 *) ((s8 *) &data_02035a80 + ((seSetOffset + 1) * 2))), gSoundWork->soundHeap);
+    gSoundWork->seSetNo = seSetNo;
+    if (bgmNo != -1) {
+        NNS_SndHandleInit(gSoundWork);
+        gSoundWork->flags |= 0x10000;
     }
-    NNS_SndHandleInit(data_0203678c + 4);
-    M2C_FIELD(data_0203678c, s32 *, 0xAC) = (s32) (M2C_FIELD(data_0203678c, s32 *, 0xAC) | 0x8000);
-    M2C_FIELD(data_0203678c, s32 *, 0xA0) = arg0;
+    NNS_SndHandleInit(&gSoundWork->seHandle);
+    gSoundWork->flags |= 0x8000;
+    gSoundWork->bgm = bgmNo;
 }

@@ -1,61 +1,43 @@
 /* compiler: 2.0/sp1p5 -profile */
-/* match "2.0/sp1p5 -profile" */
+#include "game_state.h"
+#include "hwregs.h"
 #include "m2c.h"
-typedef struct {
-    u32 w0;
-    s16 s;
-    s16 t;
-    u32 f8;
-    u32 fc;
-} E;
-typedef struct {
-    u8 pad[8];
-    s8 a;
-    s8 b;
-    u8 pad2[10];
-} F;
-typedef struct {
-    u8 pad[8];
-    u32 f8;
-    E *e;
-    u8 pad2[4];
-    F *f;
-} G;
 s32 GetType_TexFlip(s8, s8);
 s32 GetType_TexRepeat(s8, s8);
 s32 GetType_TexSizeS(s16);
 s32 GetType_TexSizeT(s16);
-extern G *data_ov003_020aa924;
+extern ModelData *gCurModelData;
 typedef enum {
     PL_TRNS = 0,
     PL_USE  = 1
-} Pl;
+} Color0Mode;
 
-void SetImage(s32 idx, s32 j) {
-    E *e;
-    E *r7;
-    F *f;
-    Pl r8;
-    u32 r9;
-    s32 r6;
-    s32 r5;
-    s32 r4;
-    if (idx == -1) {
-        *(u32 *) 0x040004A8 = 0;
+void SetImage(s32 textureNo, s32 materialNo) {
+    TexInfo *textures;
+    TexInfo *texture;
+    TexFrame *frame;
+    Color0Mode color0Mode;
+    u32 texAddr;
+    s32 flip;
+    s32 repeat;
+    s32 sizeT;
+    if (textureNo == -1) {
+        *(u32 *) REG_TEXIMAGE_PARAM_ADDR = 0;
     } else {
-        e  = data_ov003_020aa924->e;
-        f  = data_ov003_020aa924->f + j;
-        r7 = e + idx;
-        r8 = (r7->fc != 0) ? PL_TRNS : PL_USE;
-        if (idx != 0) {
-            r9 = r7->f8 + e->f8;
+        textures   = gCurModelData->textures;
+        frame      = gCurModelData->texFrames + materialNo;
+        texture    = textures + textureNo;
+        color0Mode = (texture->color0Transparent != 0) ? PL_TRNS : PL_USE;
+        if (textureNo != 0) {
+            texAddr = texture->texOffset + textures->texOffset;
         } else {
-            r9 = r7->f8;
+            texAddr = texture->texOffset;
         }
-        r6 = GetType_TexFlip(f->a, f->b);
-        r5 = GetType_TexRepeat(f->a, f->b);
-        r4 = GetType_TexSizeT(r7->t);
-        *(u32 *) 0x040004A8 =
-            (r9 >> 3) | (r7->w0 << 26) | (GetType_TexSizeS(r7->s) << 20) | (r4 << 23) | (r5 << 16) | (r6 << 18) | (r8 << 29);
+        flip                             = GetType_TexFlip(frame->flipS, frame->flipT);
+        repeat                           = GetType_TexRepeat(frame->flipS, frame->flipT);
+        sizeT                            = GetType_TexSizeT(texture->height);
+        *(u32 *) REG_TEXIMAGE_PARAM_ADDR = (texAddr >> 3) | (texture->format << 26) |
+                                           (GetType_TexSizeS(texture->width) << 20) | (sizeT << 23) | (repeat << 16) |
+                                           (flip << 18) | (color0Mode << 29);
     }
 }

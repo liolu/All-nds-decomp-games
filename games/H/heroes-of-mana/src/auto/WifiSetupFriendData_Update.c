@@ -1,17 +1,17 @@
 #include "m2c.h"
+#include "ov123_state.h"
 
-s32 WifiSetupSession_IsLoggedIn();                          /* extern */
-M2C_UNK WifiSetupFriendData_SendNextBatch();                      /* extern */
-extern void *data_ov123_020e4790;
+s32 WifiSetupSession_IsLoggedIn();
+s32 WifiSetupFriendData_SendNextBatch();
 
 void WifiSetupFriendData_Update(void) {
-    u32 temp_r0;
+    u32 state;
 
-    if (data_ov123_020e4790 == NULL) {
+    if (((u8 *) sServer) == NULL) {
         return;
     }
-    temp_r0 = M2C_FIELD(data_ov123_020e4790, u32 *, 0xE44);
-    switch (temp_r0) {
+    state = sServer->friendDataState;
+    switch (state) {
         case 1:
             WifiSetupFriendData_SendNextBatch();
             return;
@@ -19,7 +19,7 @@ void WifiSetupFriendData_Update(void) {
             if (WifiSetupSession_IsLoggedIn() != 0) {
                 return;
             }
-            M2C_FIELD(data_ov123_020e4790, u32 *, 0xE44) = 1U;
+            sServer->friendDataState = 1U;
             return;
         case 0:
         case 3:

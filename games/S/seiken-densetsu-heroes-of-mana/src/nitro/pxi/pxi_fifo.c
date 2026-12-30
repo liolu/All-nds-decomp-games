@@ -25,7 +25,7 @@ void PXI_SetFifoRecvCallback(u32 tag, PxiCallback callback) {
 
     FifoRecvCallbackTable[tag] = callback;
     if (callback) {
-        GetPxiSystemWork()->unk_388[0] |= (1 << tag);
+        GetPxiSystemWork()->unk_388[0] |= 1 << tag;
     } else {
         GetPxiSystemWork()->unk_388[0] &= ~(1 << tag);
     }

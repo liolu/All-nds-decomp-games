@@ -1,13 +1,13 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-extern u8 data_02037158[];
+extern u8 sLowerCaseMap[];
 
 static inline s32 conv(s32 c) {
     if (c < 0 || c >= 0x80) {
         return c;
     }
-    return data_02037158[c];
+    return sLowerCaseMap[c];
 }
 
 u32 SBServerStringHash(const s8 *s, u32 n) {

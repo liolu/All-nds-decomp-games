@@ -9,7 +9,7 @@ typedef struct M {
     u8 pad2[2];
     u16 q;
 } M;
-extern u8 *data_ov123_020df160;
+extern u8 *wcmWork2;
 extern u8 WcmWmcbStartDCF;
 void WcmSetPhase(s32);
 void WcmWmReset(void);
@@ -26,42 +26,42 @@ void WcmWmcbConnect(M *m) {
                     break;
                 case 8:
                 case 9:
-                    switch (*(s32 *) (data_ov123_020df160 + 0x2260)) {
+                    switch (*(s32 *) (wcmWork2 + 0x2260)) {
                         case 11:
                             break;
                         case 10:
-                            *(u16 *) (data_ov123_020df160 + 0x2282) = 0;
+                            *(u16 *) (wcmWork2 + 0x2282) = 0;
                         case 8:
                             WcmSetPhase(0xC);
                             return;
                         case 9:
-                            *(u16 *) (data_ov123_020df160 + 0x2282) = 0;
-                            *(u16 *) (data_ov123_020df160 + 0x2280) = 6;
+                            *(u16 *) (wcmWork2 + 0x2282) = 0;
+                            *(u16 *) (wcmWork2 + 0x2280) = 6;
                         case 12:
                             WcmWmReset();
                             return;
                     }
                     break;
                 case 7:
-                    if (*(s32 *) (data_ov123_020df160 + 0x2260) == 0xC) {
+                    if (*(s32 *) (wcmWork2 + 0x2260) == 0xC) {
                         WcmSetPhase(8);
                         WcmWmReset();
                         return;
                     }
                     w = m->val;
                     if (w >= 1 && w <= 0x7D7) {
-                        *(u16 *) (data_ov123_020df160 + 0x2282) = w;
-                        r = WM_StartDCF(&WcmWmcbStartDCF, data_ov123_020df160 + 0x1500, 0x620);
+                        *(u16 *) (wcmWork2 + 0x2282) = w;
+                        r                            = WM_StartDCF(&WcmWmcbStartDCF, wcmWork2 + 0x1500, 0x620);
                         if (r == 2) {
                             return;
                         }
                         if (r != 3 && r == 8) {
                             WcmSetPhase(0xC);
-                            WcmNotify(1, data_ov123_020df160 + 0x2140, 0, 0x7ED);
+                            WcmNotify(1, wcmWork2 + 0x2140, 0, 0x7ED);
                             return;
                         }
                         WcmSetPhase(0xB);
-                        WcmNotify(7, data_ov123_020df160 + 0x2140, 0, 0x7F6);
+                        WcmNotify(7, wcmWork2 + 0x2140, 0, 0x7F6);
                         return;
                     }
                     WcmWmReset();
@@ -70,12 +70,12 @@ void WcmWmcbConnect(M *m) {
                     return;
                 default:
                     WcmSetPhase(0xB);
-                    WcmNotify(7, data_ov123_020df160 + 0x2140, m->sub, 0x804);
+                    WcmNotify(7, wcmWork2 + 0x2140, m->sub, 0x804);
                     return;
             }
             break;
         case 1:
-            *(u16 *) (data_ov123_020df160 + 0x22F8) = m->q;
+            *(u16 *) (wcmWork2 + 0x22F8) = m->q;
         case 6:
         case 11:
         case 12:
@@ -92,7 +92,7 @@ void WcmWmcbConnect(M *m) {
         case 10:
         default:
             WcmSetPhase(0xB);
-            WcmNotify(7, data_ov123_020df160 + 0x2140, 0, 0x81B);
+            WcmNotify(7, wcmWork2 + 0x2140, 0, 0x81B);
             break;
     }
 }

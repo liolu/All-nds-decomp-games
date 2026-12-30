@@ -1,17 +1,27 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-s32 Movie_AdvanceDisplayIndex(void *arg0) {
-    u32 temp_r2;
+typedef struct MoviePlayer {
+    u8 pad_0[0xCC];
+    s32 bufferCount;
+    u8 pad_D0[0x40];
+    u32 frameCount;
+    u32 frameIndex;
+    u8 pad_118[0x10];
+    s32 displayIndex;
+} MoviePlayer;
 
-    temp_r2 = M2C_FIELD(arg0, u32 *, 0x114);
-    if (temp_r2 >= (u32) M2C_FIELD(arg0, u32 *, 0x110)) {
+s32 Movie_AdvanceDisplayIndex(MoviePlayer *player) {
+    u32 frameIndex;
+
+    frameIndex = player->frameIndex;
+    if (frameIndex >= player->frameCount) {
         return 0;
     }
-    M2C_FIELD(arg0, u32 *, 0x114) = (u32) (temp_r2 + 1);
-    M2C_FIELD(arg0, s32 *, 0x128) = (s32) (M2C_FIELD(arg0, s32 *, 0x128) + 1);
-    if (M2C_FIELD(arg0, s32 *, 0x128) == M2C_FIELD(arg0, s32 *, 0xCC)) {
-        M2C_FIELD(arg0, s32 *, 0x128) = 0;
+    player->frameIndex = frameIndex + 1;
+    player->displayIndex++;
+    if (player->displayIndex == player->bufferCount) {
+        player->displayIndex = 0;
     }
     return 1;
 }

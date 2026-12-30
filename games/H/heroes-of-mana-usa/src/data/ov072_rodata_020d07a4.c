@@ -1,4 +1,4 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-const u32 data_ov072_020d07a4[2] = {0x00000025, 0x00000026};
+const u32 gScenario67PartyZTable[2] = {0x00000025, 0x00000026};

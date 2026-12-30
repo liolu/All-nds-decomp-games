@@ -1,62 +1,43 @@
 /* compiler: 2.0/sp1p5 -profile -flag no-opt_addtogetherconstantpartsoftreeexpressions */
+#include "game_state.h"
 #include "m2c.h"
 
-typedef struct ArmObj {
-    u32 flags;
-    u8 pad4[0x3c];
-    s32 x;
-    s32 y;
-    s32 z;
-    s32 w;
-    u8 pad50[0x3a];
-    u16 a;
-    u16 pad8c;
-    s16 b;
-} ArmObj;
-
-typedef struct Cam {
-    u8 pad[0x1e0];
-    s32 rotA;
-    s32 rotB;
-} Cam;
-
-extern Cam *data_ov000_0204d468;
-extern s16 data_02032b88;
+extern s16 FX_SinCosTable_;
 void MTX_RotX33_(void *, s32, s32);
 void MTX_RotY33_(void *, s32, s32);
 void MTX_MultVec33(void *, void *, void *);
 
-void GetArmOutInPos(ArmObj *o, s32 mode, s32 *out) {
-    s32 v[3];
-    s32 r[3];
-    s32 m[9];
-    u32 t;
-    s32 i;
+void GetArmOutInPos(Unit *unit, s32 mode, s32 *out) {
+    s32 offset[3];
+    s32 rotated[3];
+    s32 mtx[9];
+    u32 dir;
+    s32 idx;
 
-    out[0] = o->x / 16;
-    out[2] = o->z / 16;
-    out[1] = (o->y + o->w) / 16;
+    out[0] = unit->posX / 16;
+    out[2] = unit->posZ / 16;
+    out[1] = (unit->posY + unit->height) / 16;
     switch (mode) {
         case 0:
-            out[1] = o->y / 16;
+            out[1] = unit->posY / 16;
             return;
         case 3:
-            out[1] += ((o->b - (o->a >> 1)) << 9) / 16;
+            out[1] += ((unit->drawOffsetY - (unit->texHeight_u16 >> 1)) << 9) / 16;
         case 2:
-            t = (o->flags << 21) >> 30;
-            switch (t & 3) {
+            dir = (unit->bits_0 << 21) >> 30;
+            switch (dir & 3) {
                 case 0:
-                    out[2] = (o->z + 0x4000) / 16;
+                    out[2] = (unit->posZ + 0x4000) / 16;
                     break;
                 case 1:
-                    out[0] = (o->x - 0x4000) / 16;
+                    out[0] = (unit->posX - 0x4000) / 16;
                     break;
                 case 2:
-                    out[2] = (o->z - 0x4000) / 16;
+                    out[2] = (unit->posZ - 0x4000) / 16;
                     break;
                 case 3:
                 default:
-                    out[0] = (o->x + 0x4000) / 16;
+                    out[0] = (unit->posX + 0x4000) / 16;
                     break;
             }
             return;
@@ -64,25 +45,25 @@ void GetArmOutInPos(ArmObj *o, s32 mode, s32 *out) {
         case 4:
         default:
             out[1] = 0;
-            out[1] = (o->y + o->w) / 16;
-            i      = (u16) ((data_ov000_0204d468->rotB << 16) / 1200) >> 4;
-            i *= 2;
-            MTX_RotX33_(m, *(&data_02032b88 + i), *(&data_02032b88 + (i + 1)));
-            v[0] = 0;
+            out[1] = (unit->posY + unit->height) / 16;
+            idx    = (u16) ((gBattle->cameraPitch << 16) / 1200) >> 4;
+            idx *= 2;
+            MTX_RotX33_(mtx, *(&FX_SinCosTable_ + idx), *(&FX_SinCosTable_ + (idx + 1)));
+            offset[0] = 0;
             if (mode == 4) {
-                v[1] = ((o->b - (o->a >> 2)) << 9) / 16;
+                offset[1] = ((unit->drawOffsetY - (unit->texHeight_u16 >> 2)) << 9) / 16;
             } else {
-                v[1] = ((o->b - (o->a >> 1)) << 9) / 16;
+                offset[1] = ((unit->drawOffsetY - (unit->texHeight_u16 >> 1)) << 9) / 16;
             }
-            v[2] = 0;
-            MTX_MultVec33(v, m, r);
-            i = (u16) (((-data_ov000_0204d468->rotA) << 16) / 1200) >> 4;
-            i *= 2;
-            MTX_RotY33_(m, *(&data_02032b88 + i), *(&data_02032b88 + (i + 1)));
-            MTX_MultVec33(r, m, v);
-            out[0] += v[0];
-            out[1] += v[1];
-            out[2] += v[2];
+            offset[2] = 0;
+            MTX_MultVec33(offset, mtx, rotated);
+            idx = (u16) (((-gBattle->cameraYaw) << 16) / 1200) >> 4;
+            idx *= 2;
+            MTX_RotY33_(mtx, *(&FX_SinCosTable_ + idx), *(&FX_SinCosTable_ + (idx + 1)));
+            MTX_MultVec33(rotated, mtx, offset);
+            out[0] += offset[0];
+            out[1] += offset[1];
+            out[2] += offset[2];
             break;
     }
 }

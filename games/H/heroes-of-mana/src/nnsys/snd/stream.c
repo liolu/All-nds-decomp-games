@@ -1,13 +1,13 @@
 #include "m2c.h"
 
-M2C_UNK NNS_SndFreeAlarm(s32);
+s32 NNS_SndFreeAlarm(s32);
 
-M2C_UNK NNS_FndRemoveListObject(M2C_UNK *, void *);
+s32 NNS_FndRemoveListObject(s32 *, void *);
 
-extern M2C_UNK sStrmList;
+extern s32 sStrmList;
 
-void ShutdownStrm(void *arg0) {
-    NNS_SndFreeAlarm(M2C_FIELD(arg0, s32 *, 0x40));
-    NNS_FndRemoveListObject(&sStrmList, arg0);
-    M2C_FIELD(arg0, s32 *, 0x24) = (s32) (M2C_FIELD(arg0, s32 *, 0x24) & ~1);
+void ShutdownStrm(void *stream) {
+    NNS_SndFreeAlarm(M2C_FIELD(stream, s32 *, 0x40));
+    NNS_FndRemoveListObject(&sStrmList, stream);
+    M2C_FIELD(stream, s32 *, 0x24) &= ~1;
 }

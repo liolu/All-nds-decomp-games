@@ -1,28 +1,28 @@
 #include "m2c.h"
 
-M2C_UNK OS_SpinWait(s32);
+s32 OS_SpinWait(s32);
 
-M2C_UNK PM_SendUtilityCommandAsync(M2C_UNK, M2C_UNK, M2C_UNK);
+s32 PM_SendUtilityCommandAsync(s32, s32, s32);
 
-M2C_UNK PM_SetBackLight(M2C_UNK, M2C_UNK);
+s32 PM_SetBackLight(s32, s32);
 
-M2C_UNK PM_GetBackLight(s32 *, s32 *);
+s32 PM_GetBackLight(s32 *, s32 *);
 
-s32 PM_SetLCDPower(M2C_UNK);
+s32 PM_SetLCDPower(s32);
 
 s32 PM_GetLCDPower();
 
-void PM_ForceToPowerOffAsync(M2C_UNK arg0, M2C_UNK arg1) {
-    s32 sp4;
-    s32 sp0;
+void PM_ForceToPowerOffAsync(s32 callback, s32 callbackArg) {
+    s32 topBackLight;
+    s32 bottomBackLight;
 
     OS_SpinWait(0x996A00);
     if (PM_GetLCDPower() != 1) {
-        PM_GetBackLight(&sp4, &sp0);
-        if (sp4 != 0) {
+        PM_GetBackLight(&topBackLight, &bottomBackLight);
+        if (topBackLight != 0) {
             PM_SetBackLight(0, 0);
         }
-        if (sp0 != 0) {
+        if (bottomBackLight != 0) {
             PM_SetBackLight(1, 0);
         }
         if (PM_SetLCDPower(1) == 0) {
@@ -31,5 +31,5 @@ void PM_ForceToPowerOffAsync(M2C_UNK arg0, M2C_UNK arg1) {
             } while (PM_SetLCDPower(1) == 0);
         }
     }
-    PM_SendUtilityCommandAsync(0xE, arg0, arg1);
+    PM_SendUtilityCommandAsync(0xE, callback, callbackArg);
 }

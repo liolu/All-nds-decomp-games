@@ -1,5 +1,5 @@
 #include "m2c.h"
-extern u8 data_ov123_020e17b0[];
-void *DWCi_GetConnectionInfoByIdx(s32 arg0) {
-    return data_ov123_020e17b0 + (arg0 * 8);
+extern u8 sConnectionInfos[];
+void *DWCi_GetConnectionInfoByIdx(s32 index) {
+    return sConnectionInfos + (index * 8);
 }

@@ -1,13 +1,13 @@
 #include "m2c.h"
 
-M2C_UNK TableFree(s32);                   /* extern */
-M2C_UNK DWCi_GsFree(void *);                /* extern */
+s32 TableFree(s32);
+s32 DWCi_GsFree(void *);
 
-void SBServerFree(void **arg0) {
-    void *temp_r4;
+void SBServerFree(void **elem) {
+    void *server;
 
-    temp_r4 = *arg0;
-    TableFree(M2C_FIELD(temp_r4, s32 *, 0x18));
-    M2C_FIELD(temp_r4, s32 *, 0x18) = 0;
-    DWCi_GsFree(temp_r4);
+    server = *elem;
+    TableFree(M2C_FIELD(server, s32 *, 0x18));
+    M2C_FIELD(server, s32 *, 0x18) = 0;
+    DWCi_GsFree(server);
 }

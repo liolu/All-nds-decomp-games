@@ -10,13 +10,13 @@ extern u8 TexturePltPool_Insert[];
 extern u8 TexturePltPool_Acquire[];
 extern u8 TexturePltPool_ReleasePalette[];
 
-u32 data_ov004_020cd96c[10] = {(u32) &TexturePltPool_Destruct,
-                               (u32) &TexturePltPool_DeleteDtor,
-                               (u32) &TexturePltPool_TouchStatic,
-                               (u32) &SharedPtrCtrl_DisposeNoop,
-                               (u32) &SharedPtrCtrl_GetDeleterNull,
-                               (u32) &TexturePltPool_Insert,
-                               (u32) &TexturePltPool_Acquire,
-                               (u32) &TexturePltPool_ReleasePalette,
-                               0x00000000,
-                               0x00000000};
+u32 gTexturePltPoolVtable[10] = {(u32) &TexturePltPool_Destruct,
+                                 (u32) &TexturePltPool_DeleteDtor,
+                                 (u32) &TexturePltPool_TouchStatic,
+                                 (u32) &SharedPtrCtrl_DisposeNoop,
+                                 (u32) &SharedPtrCtrl_GetDeleterNull,
+                                 (u32) &TexturePltPool_Insert,
+                                 (u32) &TexturePltPool_Acquire,
+                                 (u32) &TexturePltPool_ReleasePalette,
+                                 0x00000000,
+                                 0x00000000};

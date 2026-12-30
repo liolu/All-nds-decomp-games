@@ -1,12 +1,13 @@
 #include "m2c.h"
+#include "ov123_class_state.h"
 
-extern M2C_UNK data_ov123_020da1c4;
+extern M2C_UNK sEntryVtable;
 
-void WifiSetupEntry_Ctor(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &data_ov123_020da1c4;
-    M2C_FIELD(arg0, s32 *, 4)      = 0;
-    M2C_FIELD(arg0, s16 *, 8)      = 0;
-    M2C_FIELD(arg0, s32 *, 0x1C)   = 0;
-    M2C_FIELD(arg0, s32 *, 0x20)   = 0;
-    M2C_FIELD(arg0, s32 *, 0x24)   = 0;
+void WifiSetupEntry_Ctor(WifiSetupEntry *self) {
+    self->unk_0   = &sEntryVtable;
+    self->unk_4   = 0;
+    self->unk_8   = 0;
+    self->value1C = 0;
+    self->value20 = 0;
+    self->value24 = 0;
 }

@@ -127,7 +127,7 @@ void WmReceiveFifo(void *chan, void *buf, s32 flag) {
             }
         } else if (msg->type == 0x82) {
             if (wm->portCallbackTable[msg->field06]) {
-                msg->field1c = (u32) wm->portCallbackArgument[msg->field06];
+                msg->field1c = wm->portCallbackArgument[msg->field06];
                 msg->field22 = wm->connectedAidBitmap;
                 DC_InvalidateRange(M2C_FIELD(msg, u32 *, 8), wm->status->dataSize);
                 wm->portCallbackTable[msg->field06](buf);
@@ -208,7 +208,7 @@ void WmReceiveFifo(void *chan, void *buf, s32 flag) {
                 for (i = 0; i < 16; i++) {
                     wmInitialized.msg.field06 = i;
                     if (wm->portCallbackTable[i]) {
-                        wmInitialized.msg.field1c = (u32) wm->portCallbackArgument[i];
+                        wmInitialized.msg.field1c = wm->portCallbackArgument[i];
                         wm->portCallbackTable[i](&wmInitialized.msg);
                     }
                 }

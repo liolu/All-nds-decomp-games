@@ -1,6 +1,6 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-u32 data_ov123_020e2fe4[1];
-u32 data_ov123_020e2fe8[2];
-u32 data_ov123_020e2ff0[8];
+u32 sWllaConnectWep[1];
+u32 sWllaBssidBuf[2];
+u32 sWllaEssidBuf[8];

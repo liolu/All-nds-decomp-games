@@ -6,11 +6,11 @@ struct VC0 {
     virtual void f3();
     virtual void f4();
     virtual void f5();
-    virtual M2C_UNK f6();
+    virtual s32 f6();
 };
 
-extern "C" void *data_ov123_020e47e8;
+extern "C" void *sWifiSystem;
 
 extern "C" void WifiSetupSystem_CountOffersA(void) {
-    ((VC0 *) ((u8 *) data_ov123_020e47e8 + 0x27BC))->f6();
+    ((VC0 *) ((u8 *) sWifiSystem + 0x27BC))->f6();
 }

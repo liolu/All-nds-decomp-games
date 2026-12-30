@@ -1,32 +1,31 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-M2C_UNK VBlankIntrWaitInGame();                      /* extern */
-M2C_UNK InitMessageScreenForDS(M2C_UNK);               /* extern */
-M2C_UNK EndMessageScreenForDS(M2C_UNK);               /* extern */
-s32 GetSelectKazu();                          /* extern */
-M2C_UNK deleteUPDOWNIcon(s32);                   /* extern */
-M2C_UNK PutChangeUpDownIcon(M2C_UNK);               /* extern */
-M2C_UNK PutTrentoIcon(M2C_UNK, u32, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK PutGaiaIcon(M2C_UNK, u32, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK PutSelectCancelBtn();                      /* extern */
-M2C_UNK PutShipIcon(M2C_UNK, u16, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK PutGetRECTIcon(M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK SetUpNikoChanIcon();                      /* extern */
-M2C_UNK PutNikoCyanIcon();                      /* extern */
-M2C_UNK DeleteUnitStatusParam();                      /* extern */
-M2C_UNK PutUnitRaceIcon();                      /* extern */
-extern void *data_02038538;
-extern void *data_ov000_0204d468;
+s32 VBlankIntrWaitInGame();
+s32 InitMessageScreenForDS(s32);
+s32 EndMessageScreenForDS(s32);
+s32 GetSelectKazu();
+s32 deleteUPDOWNIcon(s32);
+s32 PutChangeUpDownIcon(s32);
+s32 PutTrentoIcon(s32, u32, s32, s32);
+s32 PutGaiaIcon(s32, u32, s32, s32);
+s32 PutSelectCancelBtn();
+s32 PutShipIcon(s32, u16, s32, s32);
+s32 PutGetRECTIcon(s32, s32, s32);
+s32 SetUpNikoChanIcon();
+s32 PutNikoCyanIcon();
+s32 DeleteUnitStatusParam();
+s32 PutUnitRaceIcon();
 
-void PutF_AllUnit(M2C_UNK arg0) {
-    M2C_UNK var_r0;
+void PutF_AllUnit(s32 unused) {
+    s32 mesState;
 
-    deleteUPDOWNIcon(arg0);
+    deleteUPDOWNIcon(unused);
     DeleteUnitStatusParam();
     EndMessageScreenForDS(0);
     InitMessageScreenForDS(0);
-    if (((u32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0xD4) << 0xD) >> 0x1F) != 0) {
+    if (gBattle->showRaceIcons != 0) {
         PutUnitRaceIcon();
     } else {
         SetUpNikoChanIcon();
@@ -35,21 +34,17 @@ void PutF_AllUnit(M2C_UNK arg0) {
     if (GetSelectKazu() != 0) {
         PutSelectCancelBtn();
     } else {
-        PutShipIcon(0,
-                    M2C_FIELD(((((u32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0x14) << 0x14) >> 0x1C) * 0x2D0) +
-                               M2C_FIELD(data_02038538, s32 *, 0x28)),
-                              u16 *, 0x2AE),
-                    0x14, 0xAC);
-        PutTrentoIcon(0, (u32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0x14) << 0x14) >> 0x1C, 0x10, 0x70);
-        PutGaiaIcon(0, (u32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0x14) << 0x14) >> 0x1C, 0x10, 0x88);
+        PutShipIcon(0, M2C_FIELD(((gBattle->myNation * 0x2D0) + ((s32) gGameData->nations)), u16 *, 0x2AE), 0x14, 0xAC);
+        PutTrentoIcon(0, gBattle->myNation, 0x10, 0x70);
+        PutGaiaIcon(0, gBattle->myNation, 0x10, 0x88);
     }
-    if (M2C_FIELD(data_ov000_0204d468, u16 *, 0x7AC) != 0) {
-        var_r0 = 1;
+    if (gBattle->mapOnBottomScreen != 0) {
+        mesState = 1;
     } else {
-        var_r0 = 0;
+        mesState = 0;
     }
-    PutChangeUpDownIcon(var_r0);
+    PutChangeUpDownIcon(mesState);
     PutGetRECTIcon(0, 0xE8, 0x80);
-    M2C_FIELD(data_ov000_0204d468, s32 *, 0x18) = (s32) ((M2C_FIELD(data_ov000_0204d468, s32 *, 0x18) & 0xFFFE01FF) | 0x200);
+    gBattle->inputMode = 1;
     VBlankIntrWaitInGame();
 }

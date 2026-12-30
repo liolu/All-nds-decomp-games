@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK LightWaveMotionData_GetStaticClassSlot();                      /* extern */
+s32 LightWaveMotionData_GetStaticClassSlot();
 
 void LightWaveMotionData_TouchStatic(void) {
     LightWaveMotionData_GetStaticClassSlot();

@@ -1,5 +1,4 @@
 /* compiler: 1.2/sp2p3 */
-/* near start: 11 diffs with profile "1.2/sp2p3" */
 #include "m2c.h"
 
 s32 SOCLi_ExecCommandPacketInRecvPipe(void *, void *);

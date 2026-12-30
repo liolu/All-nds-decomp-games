@@ -1,25 +1,24 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-M2C_UNK InitMessageScreenForDS(M2C_UNK);               /* extern */
-M2C_UNK EndMessageScreenForDS(M2C_UNK);               /* extern */
-M2C_UNK ChangeCamera2MyKuniLeader();                      /* extern */
-extern void *data_ov000_02051548;
-extern s32 data_ov003_020ad4a8;
+s32 InitMessageScreenForDS(s32);
+s32 EndMessageScreenForDS(s32);
+s32 ChangeCamera2MyKuniLeader();
+extern s32 gMapCount;
 
-void ChangeKyotenNo(M2C_UNK arg0) {
-    M2C_FIELD(data_ov000_02051548, u16 *, 0x258) = arg0;
-    if ((s32) M2C_FIELD(data_ov000_02051548, u16 *, 0x258) >= (s32) data_ov003_020ad4a8) {
-        M2C_FIELD(data_ov000_02051548, u16 *, 0x258) = 0U;
+void ChangeKyotenNo(s32 areaNo) {
+    gBattle->mapNo_u16 = areaNo;
+    if ((s32) gBattle->mapNo_u16 >= gMapCount) {
+        gBattle->mapNo_u16 = 0U;
     }
-    if (((u32) (M2C_FIELD(data_ov000_02051548, s32 *, 0x24) << 0x17) >> 0x1F) != 0) {
+    if (gBattle->eventRunning != 0) {
         EndMessageScreenForDS(0);
         EndMessageScreenForDS(1);
         InitMessageScreenForDS(0);
         InitMessageScreenForDS(1);
     } else {
-        M2C_FIELD(data_ov000_02051548, s32 *, 0x14) =
-            (s32) ((M2C_FIELD(data_ov000_02051548, s32 *, 0x14) & ~0xF8000) | 0x10000);
+        gBattle->uiRebuildRequest = 2;
         ChangeCamera2MyKuniLeader();
     }
 }

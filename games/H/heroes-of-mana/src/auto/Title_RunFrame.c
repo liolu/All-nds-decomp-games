@@ -1,30 +1,22 @@
+#include "hwregs.h"
 #include "m2c.h"
+#include "ov113_state.h"
 
-M2C_UNK VBlankIntrWaitInGame();                      /* extern */
-M2C_UNK Title_SleepIfLidClosed();                      /* extern */
-M2C_UNK Title_StepRandom();                      /* extern */
-M2C_UNK Title_FrameHookStub();                      /* extern */
-M2C_UNK Title_UpdateSubScreenByMode();                      /* extern */
-M2C_UNK Title_DrawMenuByMode();                      /* extern */
-typedef struct {
-    u32 a : 9;
-    u32 b : 1;
-    u32 r : 22;
-} B_data_ov113_020e4944;
-typedef struct {
-    u8 pad[1040];
-    B_data_ov113_020e4944 f;
-} D_data_ov113_020e4944;
-extern D_data_ov113_020e4944 data_ov113_020e4944;
+s32 VBlankIntrWaitInGame();
+s32 Title_SleepIfLidClosed();
+s32 Title_StepRandom();
+s32 Title_FrameHookStub();
+s32 Title_UpdateSubScreenByMode();
+s32 Title_DrawMenuByMode();
 
 void Title_RunFrame(void) {
     VBlankIntrWaitInGame();
     Title_FrameHookStub();
-    *(u16 *) 0x04000304           = (u16) ((data_ov113_020e4944.f.b << 15) | (*(u16 *) 0x04000304 & ~0x8000));
-    *(u32 *) (0x04000304 - 0x2EC) = 0x01FF0000 & (data_ov113_020e4944.f.b << 24);
-    *(u32 *) (0x04000304 - 0x2E8) = 0x01FF0000 & (data_ov113_020e4944.f.b << 24);
-    *(u32 *) 0x04001018           = 0x01FF0000 & (data_ov113_020e4944.f.b << 24);
-    *(u32 *) 0x0400101C           = 0x01FF0000 & (data_ov113_020e4944.f.b << 24);
+    *(u16 *) REG_POWCNT_ADDR      = (u16) ((sTitleWork.screensSwapped << 15) | (*(u16 *) REG_POWCNT_ADDR & ~0x8000));
+    *(u32 *) (0x04000304 - 0x2EC) = 0x01FF0000 & (sTitleWork.screensSwapped << 24);
+    *(u32 *) (0x04000304 - 0x2E8) = 0x01FF0000 & (sTitleWork.screensSwapped << 24);
+    *(u32 *) REG_DB_BG2OFS_ADDR   = 0x01FF0000 & (sTitleWork.screensSwapped << 24);
+    *(u32 *) REG_DB_BG3OFS_ADDR   = 0x01FF0000 & (sTitleWork.screensSwapped << 24);
     Title_StepRandom();
     Title_SleepIfLidClosed();
     Title_UpdateSubScreenByMode();

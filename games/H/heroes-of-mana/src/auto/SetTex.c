@@ -1,13 +1,13 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 void *OS_AllocFromHeap(u32, s32, s32);
-extern u8 *data_ov000_02051548;
-void SetTex(s32 a, s32 b, s32 c, s32 d) {
-    s32 *p                                  = OS_AllocFromHeap(0, -1, 0x14);
-    p[0]                                    = d;
-    p[3]                                    = c;
-    p[2]                                    = b;
-    p[1]                                    = a;
-    p[4]                                    = *(s32 *) (data_ov000_02051548 + 0x278);
-    *(s32 **) (data_ov000_02051548 + 0x278) = p;
+void SetTex(s32 src, s32 dst, s32 size, s32 endFlag) {
+    s32 *node             = OS_AllocFromHeap(0, -1, 0x14);
+    node[0]               = endFlag;
+    node[3]               = size;
+    node[2]               = dst;
+    node[1]               = src;
+    node[4]               = gBattle->texTransfers;
+    gBattle->texTransfers = (s32) node;
 }

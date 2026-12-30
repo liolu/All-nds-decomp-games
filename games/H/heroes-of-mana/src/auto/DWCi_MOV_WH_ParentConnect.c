@@ -1,51 +1,51 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
+#include "ov123_state.h"
 
-s16 WM_GetDispersionBeaconPeriod();                 /* extern */
-M2C_UNK OS_Terminate();                            /* extern */
-s32 DWCi_MOV_WH_StateInSetParentParam();                          /* extern */
-M2C_UNK DWCi_MOV_WH_ChangeSysState(M2C_UNK);               /* extern */
+s16 WM_GetDispersionBeaconPeriod();
+s32 OS_Terminate();
+s32 DWCi_MOV_WH_StateInSetParentParam();
+s32 DWCi_MOV_WH_ChangeSysState(s32);
 extern M2C_UNK data_ov123_020de59c;
 extern M2C_UNK data_ov123_020de5b4;
 extern M2C_UNK data_ov123_020de5cc;
-extern M2C_UNK (*data_ov123_020e4704)(M2C_UNK, M2C_UNK *, s32);
-extern void *data_ov123_020e4708;
+extern s32 (*data_ov123_020e4704)(s32, s32 *, s32);
 
-s32 DWCi_MOV_WH_ParentConnect(s32 arg0, s16 arg1, s16 arg2) {
-    s16 var_r4;
+s32 DWCi_MOV_WH_ParentConnect(s32 mode, s16 tgid2, s16 channel2) {
+    s16 ksFlag;
 
-    if (M2C_FIELD(data_ov123_020e4708, s32 *, 0x40) != 1) {
+    if (sWhWork->sysState != 1) {
         OS_Terminate();
     }
-    M2C_FIELD(data_ov123_020e4708, s32 *, 0x12A4) = 0x180;
-    M2C_FIELD(data_ov123_020e4708, s32 *, 0x12A0) = 0xE0;
+    sWhWork->recvBufSize = 0x180;
+    sWhWork->sendBufSize = 0xE0;
     if (data_ov123_020e4704 != NULL) {
-        data_ov123_020e4704(0x08000000, &data_ov123_020de59c, M2C_FIELD(data_ov123_020e4708, s32 *, 0x12A4));
+        data_ov123_020e4704(0x08000000, &data_ov123_020de59c, sWhWork->recvBufSize);
     }
     if (data_ov123_020e4704 != NULL) {
-        data_ov123_020e4704(0x08000000, &data_ov123_020de5b4, M2C_FIELD(data_ov123_020e4708, s32 *, 0x12A0));
+        data_ov123_020e4704(0x08000000, &data_ov123_020de5b4, sWhWork->sendBufSize);
     }
-    M2C_FIELD(data_ov123_020e4708, s32 *, 0x44) = arg0;
+    sWhWork->unk_44 = mode;
     DWCi_MOV_WH_ChangeSysState(3);
-    M2C_FIELD(data_ov123_020e4708, s16 *, 0xC)  = arg1;
-    M2C_FIELD(data_ov123_020e4708, s16 *, 0x32) = arg2;
-    M2C_FIELD(data_ov123_020e4708, s16 *, 0x18) = WM_GetDispersionBeaconPeriod();
-    M2C_FIELD(data_ov123_020e4708, s16 *, 0x34) = 0xD0;
-    M2C_FIELD(data_ov123_020e4708, s16 *, 0x36) = 0x44;
-    var_r4                                      = 1;
-    M2C_FIELD(data_ov123_020e4708, s16 *, 0x10) = 2;
-    M2C_FIELD(data_ov123_020e4708, s16 *, 0x16) = 0;
-    M2C_FIELD(data_ov123_020e4708, s16 *, 0x12) = 0;
-    M2C_FIELD(data_ov123_020e4708, s16 *, 0xE)  = 1;
-    if (arg0 != 2) {
-        var_r4 = 0;
+    sWhWork->tgid           = tgid2;
+    sWhWork->channel        = channel2;
+    sWhWork->beaconPeriod   = WM_GetDispersionBeaconPeriod();
+    sWhWork->parentMaxSize  = 0xD0;
+    sWhWork->childMaxSize   = 0x44;
+    ksFlag                  = 1;
+    sWhWork->maxEntry       = 2;
+    sWhWork->continuousFlag = 0;
+    sWhWork->multiBootFlag  = 0;
+    sWhWork->entryFlag      = 1;
+    if (mode != 2) {
+        ksFlag = 0;
     }
-    M2C_FIELD(data_ov123_020e4708, s16 *, 0x14) = var_r4;
-    if ((arg0 == 0) || (arg0 == 2) || (arg0 == 4)) {
+    sWhWork->keyShareFlag = ksFlag;
+    if ((mode == 0) || (mode == 2) || (mode == 4)) {
         return DWCi_MOV_WH_StateInSetParentParam();
     }
     if (data_ov123_020e4704 != NULL) {
-        data_ov123_020e4704(0x08000000, &data_ov123_020de5cc, arg0);
+        data_ov123_020e4704(0x08000000, &data_ov123_020de5cc, mode);
     }
     return 0;
 }

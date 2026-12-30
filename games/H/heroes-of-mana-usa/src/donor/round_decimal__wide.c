@@ -38,7 +38,7 @@ void round_decimal__wide(decimal *dec, int new_length) {
             ;
         carry = (q == p) ? p[-1] & 1 : 1;
     } else {
-        carry = (c > 5);
+        carry = c > 5;
     }
 
     while (new_length != 0) {

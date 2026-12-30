@@ -55,9 +55,9 @@ AlarmIntrForMovie kind:function(arm,size=0x44) addr:0x020e2e90
 FadeOutInMovie kind:function(arm,size=0xdc) addr:0x020e2ed4
 VXmovie_PlayMovieFile kind:function(arm,size=0x8c0) addr:0x020e2fb0
 MovieMoveGo kind:function(arm,size=0x310) addr:0x020e3870
-data_ov110_020e3b80 kind:data(any) addr:0x020e3b80
-data_ov110_020e3c68 kind:data(any) addr:0x020e3c68
-data_ov110_020e3c8c kind:data(any) addr:0x020e3c8c
+gMovieDequantTable kind:data(any) addr:0x020e3b80
+gMovieStreamVtable kind:data(any) addr:0x020e3c68
+gMovieFileStreamVtable kind:data(any) addr:0x020e3c8c
 data_ov110_020e3ca8 kind:label(arm) addr:0x020e3ca8
 data_ov110_020e3cb4 kind:label(arm) addr:0x020e3cb4
 data_ov110_020e3cc0 kind:label(arm) addr:0x020e3cc0
@@ -72,6 +72,6 @@ data_ov110_020e3d70 kind:label(arm) addr:0x020e3d70
 data_ov110_020e3d84 kind:label(arm) addr:0x020e3d84
 data_ov110_020e3d94 kind:label(arm) addr:0x020e3d94
 data_ov110_020e3dac kind:label(arm) addr:0x020e3dac
-data_ov110_020e3dc0 kind:bss addr:0x020e3dc0
+sMovieWork kind:bss addr:0x020e3dc0
 data_ov110_020e3c60 kind:data(any) addr:0x020e3c60
 data_ov110_020e3db8 kind:data(any) addr:0x020e3db8

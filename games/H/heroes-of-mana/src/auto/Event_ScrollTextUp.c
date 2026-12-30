@@ -1,62 +1,55 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
+#include "ov119_state.h"
 
+/* one field per message box */
 typedef struct {
-    u32 f0;
-    u8 *base;
-    u32 flags;
-    s32 col;
-    s32 row;
-    u8 pad[0x104];
-} Rec;
-
-typedef struct {
-    u32 v;
+    u32 value;
     u8 pad[0x114];
-} W;
+} PerBoxWord;
 
 typedef struct {
-    u16 v;
+    u16 value;
     u8 pad[0x116];
-} H;
+} PerBoxCounter;
 
 void MIi_CpuCopy16(void *, void *, u32);
 void MIi_CpuClear16(s32, void *, u32);
-extern Rec data_ov119_020f2028[];
-extern W data_ov119_020f202c[];
-extern W data_ov119_020f2034[];
-extern W data_ov119_020f2038[];
-extern u8 data_ov119_020f213c[];
+extern EventMessageBox sEventMessageBoxes[];
+extern PerBoxWord data_ov119_020f202c[];
+extern PerBoxWord data_ov119_020f2034[];
+extern PerBoxWord data_ov119_020f2038[];
+extern u8 sEventMessageScrollRows[];
 
-static inline Rec *GetRec(u32 n) {
-    return &data_ov119_020f2028[n];
+static inline EventMessageBox *GetMessageBox(u32 boxNo) {
+    return &sEventMessageBoxes[boxNo];
 }
 
-s32 Event_ScrollTextUp(s32 arg0) {
-    Rec *s = GetRec(arg0);
+s32 Event_ScrollTextUp(s32 boxNo) {
+    EventMessageBox *box = GetMessageBox(boxNo);
     s32 i;
-    s32 off;
-    s32 col;
+    s32 offset;
+    s32 column;
 
-    if (((s->flags << 0x1A) >> 0x1F) == 0) {
+    if (((box->bits_8 << 0x1A) >> 0x1F) == 0) {
         return 1;
     }
-    i   = 0;
-    off = 0;
+    i      = 0;
+    offset = 0;
     do {
-        MIi_CpuCopy16(s->base + (s->row + 1) * 0x40 + s->col * 2 + off, s->base + s->row * 0x40 + s->col * 2 + off,
-                      (0x1F - s->col) * 2);
+        MIi_CpuCopy16(box->map + (box->row + 1) * 0x40 + box->col * 2 + offset,
+                      box->map + box->row * 0x40 + box->col * 2 + offset, (0x1F - box->col) * 2);
         i++;
-        off += 0x40;
+        offset += 0x40;
     } while (i < 5);
-    MIi_CpuClear16(((s->flags << 0x19) >> 0x1F) != 0 ? 0 : 7,
-                   (u8 *) data_ov119_020f202c[arg0].v + 0x140 + (col = data_ov119_020f2034[arg0].v) * 2 +
-                       data_ov119_020f2038[arg0].v * 0x40,
-                   (0x1E - col) * 2);
-    ((H *) (data_ov119_020f213c + 2))[arg0].v--;
-    if (((H *) (data_ov119_020f213c + 2))[arg0].v != 0) {
+    MIi_CpuClear16(((box->bits_8 << 0x19) >> 0x1F) != 0 ? 0 : 7,
+                   (u8 *) data_ov119_020f202c[boxNo].value + 0x140 + (column = data_ov119_020f2034[boxNo].value) * 2 +
+                       data_ov119_020f2038[boxNo].value * 0x40,
+                   (0x1E - column) * 2);
+    ((PerBoxCounter *) (sEventMessageScrollRows + 2))[boxNo].value--;
+    if (((PerBoxCounter *) (sEventMessageScrollRows + 2))[boxNo].value != 0) {
         return 0;
     }
-    s->flags &= ~0x20;
+    box->unk_8_5 = 0;
     return 1;
 }

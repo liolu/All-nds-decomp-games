@@ -1,5 +1,5 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-u32 data_ov123_020e170c[1];
-u32 data_ov123_020e1710[2];
+u32 sServerDateValid[1];
+u32 sServerTimeDiff[2];

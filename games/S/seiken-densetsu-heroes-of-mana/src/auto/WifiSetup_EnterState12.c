@@ -1,7 +1,6 @@
 #include "m2c.h"
-
-extern void *data_ov123_020dfbcc;
+#include "ov123_state.h"
 
 void WifiSetup_EnterState12(void) {
-    M2C_FIELD(data_ov123_020dfbcc, s8 *, 0xA90) = 0xC;
+    sMoveWork->state_A90 = 0xC;
 }

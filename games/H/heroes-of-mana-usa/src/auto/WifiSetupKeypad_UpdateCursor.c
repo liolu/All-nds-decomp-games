@@ -4,21 +4,21 @@ s32 WifiSetupOamBlock_GetOam(void *, s32);
 void WifiSetupOamTemplate_Copy(s32, s32, s32);
 void WifiSetupOamBlock_SetPriority(void *, s32, s32);
 void WifiSetupOamBlock_SetPosition(void *, s32, u16, u16);
-extern void *data_ov123_020e45a0;
+extern void *sKeypad;
 extern u16 data_ov123_020d7d7c[];
 
 void WifiSetupKeypad_UpdateCursor(void) {
     s32 r4;
     s32 cls;
 
-    if (*(s8 *) ((u8 *) data_ov123_020e45a0 + 0x63) <= 11) {
+    if (*(s8 *) ((u8 *) sKeypad + 0x63) <= 11) {
         r4 = 0x44;
     } else {
         r4 = 0x45;
     }
-    WifiSetupOamTemplate_Copy(0, r4, WifiSetupOamBlock_GetOam(*(void **) ((u8 *) data_ov123_020e45a0 + 0x58), 0));
-    WifiSetupOamBlock_SetPriority(*(void **) ((u8 *) data_ov123_020e45a0 + 0x58), -1, 2);
-    cls = *(s8 *) ((u8 *) data_ov123_020e45a0 + 0x63);
-    WifiSetupOamBlock_SetPosition(*(void **) ((u8 *) data_ov123_020e45a0 + 0x58), -1, data_ov123_020d7d7c[cls * 2],
+    WifiSetupOamTemplate_Copy(0, r4, WifiSetupOamBlock_GetOam(*(void **) ((u8 *) sKeypad + 0x58), 0));
+    WifiSetupOamBlock_SetPriority(*(void **) ((u8 *) sKeypad + 0x58), -1, 2);
+    cls = *(s8 *) ((u8 *) sKeypad + 0x63);
+    WifiSetupOamBlock_SetPosition(*(void **) ((u8 *) sKeypad + 0x58), -1, data_ov123_020d7d7c[cls * 2],
                                   data_ov123_020d7d7c[cls * 2 + 1]);
 }

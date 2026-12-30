@@ -65,11 +65,11 @@ UnitLogicB_OnHit_ChaseIfOver80 kind:function(arm,size=0x74) addr:0x020d5210
 UnitLogicB_OnNear_AlwaysChase kind:function(arm,size=0x4c) addr:0x020d5284
 UnitLogicB_Skill26_Chance90 kind:function(arm,size=0x38) addr:0x020d52d0
 UnitLogicB_Ship_ProduceHousesAndUnits kind:function(arm,size=0x1bc) addr:0x020d5308
-data_ov108_020d54e0 kind:data(any) addr:0x020d54e0 ambiguous
-data_ov108_020d54e4 kind:data(any) addr:0x020d54e4 ambiguous
-data_ov108_020d54e8 kind:data(any) addr:0x020d54e8 ambiguous
-data_ov108_020d54f0 kind:data(any) addr:0x020d54f0 ambiguous
-data_ov108_020d54f4 kind:data(any) addr:0x020d54f4 ambiguous
-data_ov108_020d54f8 kind:data(any) addr:0x020d54f8 ambiguous
-data_ov108_020d54fc kind:data(any) addr:0x020d54fc ambiguous
-data_ov108_020d5500 kind:data(any) addr:0x020d5500 ambiguous
+gFreeBattleBuildLogicCount kind:data(any) addr:0x020d54e0 ambiguous
+gFreeBattleUnitLogicCount kind:data(any) addr:0x020d54e4 ambiguous
+gFreeBattleBuildLogicTable kind:data(any) addr:0x020d54e8 ambiguous
+gFreeBattleLogicIdleTable kind:data(any) addr:0x020d54f0 ambiguous
+gFreeBattleLogicHitTable kind:data(any) addr:0x020d54f4 ambiguous
+gFreeBattleLogicSightTable kind:data(any) addr:0x020d54f8 ambiguous
+gFreeBattleLogicBlockedTable kind:data(any) addr:0x020d54fc ambiguous
+gFreeBattleLogicSkillTable kind:data(any) addr:0x020d5500 ambiguous

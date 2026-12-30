@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-M2C_UNK FreeBattle_CopyMainOam(M2C_UNK, M2C_UNK);      /* extern */
-M2C_UNK FreeBattle_ClearOamBuffer();                      /* extern */
+s32 FreeBattle_CopyMainOam(s32, s32);
+s32 FreeBattle_ClearOamBuffer();
 
 void FreeBattle_DrawEmptyMainScreen(void) {
     FreeBattle_ClearOamBuffer();

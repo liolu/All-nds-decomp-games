@@ -1,40 +1,40 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-s32 SBIsNullServer();                          /* extern */
-s32 SBAllocServer(void *, s32, u16);          /* extern */
-s32 ParseServer(void *, s32, M2C_UNK, s32, s32); /* extern */
-M2C_UNK ParseServerIPPort(void *, M2C_UNK, s32, s32 *, u16 *); /* extern */
-s32 SBServerListNth(void *, s32);               /* extern */
-s32 SBServerListFindServerByIP(void *, s32, u16);          /* extern */
-M2C_UNK SBServerListAppendServer(void *, s32);           /* extern */
+s32 SBIsNullServer();
+s32 SBAllocServer(void *, s32, u16);
+s32 ParseServer(void *, s32, s32, s32, s32);
+s32 ParseServerIPPort(void *, s32, s32, s32 *, u16 *);
+s32 SBServerListNth(void *, s32);
+s32 SBServerListFindServerByIP(void *, s32, u16);
+s32 SBServerListAppendServer(void *, s32);
 
-s32 ProcessPushServer(void *arg0, M2C_UNK arg1, s32 arg2) {
-    s32 sp8;
-    u16 sp4;
-    s32 var_r5;
-    s32 temp_r0;
+s32 ProcessPushServer(void *slist, s32 data, s32 len) {
+    s32 ip;
+    u16 port;
+    s32 server;
+    s32 index;
 
-    if (arg2 < 5) {
+    if (len < 5) {
         return 4;
     }
-    ParseServerIPPort(arg0, arg1, arg2, &sp8, &sp4);
-    temp_r0 = SBServerListFindServerByIP(arg0, sp8, sp4);
-    if (temp_r0 == -1) {
-        var_r5 = SBAllocServer(arg0, sp8, sp4);
+    ParseServerIPPort(slist, data, len, &ip, &port);
+    index = SBServerListFindServerByIP(slist, ip, port);
+    if (index == -1) {
+        server = SBAllocServer(slist, ip, port);
         if (SBIsNullServer() != 0) {
             return 5;
         }
         goto block_6;
     }
-    var_r5 = SBServerListNth(arg0, temp_r0);
+    server = SBServerListNth(slist, index);
 block_6:
-    if (ParseServer(arg0, var_r5, arg1, arg2, 0) < 0) {
+    if (ParseServer(slist, server, data, len, 0) < 0) {
         return 4;
     }
-    if (temp_r0 == -1) {
-        SBServerListAppendServer(arg0, var_r5);
+    if (index == -1) {
+        SBServerListAppendServer(slist, server);
     }
-    M2C_FIELD(arg0, M2C_UNK(**)(void *, M2C_UNK, s32, s32), 0x488)(arg0, 1, var_r5, M2C_FIELD(arg0, s32 *, 0x494));
+    M2C_FIELD(slist, s32(**)(void *, s32, s32, s32), 0x488)(slist, 1, server, M2C_FIELD(slist, s32 *, 0x494));
     return 0;
 }

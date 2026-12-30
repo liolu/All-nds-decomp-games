@@ -21,12 +21,12 @@ typedef struct {
     void *cur;
 } Ti;
 
-extern u8 *data_ov123_020e1718;
-extern s32 data_ov123_020dbf0c;
-extern u8 data_ov123_020dc63c[];
-extern u8 data_ov123_020dc65c[];
-extern u8 data_ov123_020dc664[];
-extern u8 data_ov123_020dc66c[];
+extern u8 *sSvlWork;
+extern s32 sDwcAuthConfig;
+extern u8 kDwcSvlNasUrl[];
+extern u8 kDwcAction3[];
+extern u8 kDwcSVCLOC[];
+extern u8 kDwcSvc[];
 extern Ti OSi_ThreadInfo;
 s32 OS_IsThreadTerminated(void *);
 void OS_Terminate(void);
@@ -46,20 +46,20 @@ s32 DWCi_Svl_GetTokenAsync(u8 *a, void *b) {
     u8 buf[0x98];
     Hd *h;
     Req r;
-    *(void **) (data_ov123_020e1718 + 0x1C1C) = b;
+    *(void **) (sSvlWork + 0x1C1C) = b;
     MI_CpuFill8(b, 0, 0x174);
-    if (*(s32 *) (data_ov123_020e1718 + 0x1BAC) != 0) {
-        if (OS_IsThreadTerminated(data_ov123_020e1718 + 0x1B40) == 0) {
+    if (*(s32 *) (sSvlWork + 0x1BAC) != 0) {
+        if (OS_IsThreadTerminated(sSvlWork + 0x1B40) == 0) {
             OS_Terminate();
         }
     }
-    h     = (Hd *) data_ov123_020e1718;
-    r.f0  = data_ov123_020dbf0c;
+    h     = (Hd *) sSvlWork;
+    r.f0  = sDwcAuthConfig;
     r.f4  = 0;
     r.f8  = 0x1000;
     r.fc  = h->w0;
     r.f10 = h->w4;
-    if (strcmp(r.f0, data_ov123_020dc63c) != 0) {
+    if (strcmp(r.f0, kDwcSvlNasUrl) != 0) {
         r.f14 = 1;
     } else {
         r.f14 = 0;
@@ -69,27 +69,27 @@ s32 DWCi_Svl_GetTokenAsync(u8 *a, void *b) {
         DWCi_SetError(9, -0x5E24);
         return 0;
     }
-    if (DWCi_Auth_FormatFieldsFromBM(buf) == 0 || DWCi_Auth_AddCommonPostFields(data_ov123_020e1718 + 8, buf, 0) == 0) {
-        DWCi_Http_Destroy(data_ov123_020e1718 + 8);
+    if (DWCi_Auth_FormatFieldsFromBM(buf) == 0 || DWCi_Auth_AddCommonPostFields(sSvlWork + 8, buf, 0) == 0) {
+        DWCi_Http_Destroy(sSvlWork + 8);
         DWCi_SetError(9, -0x5E24);
         return 0;
     }
-    if (DWCi_Http_AddPostItem(data_ov123_020e1718 + 8, data_ov123_020dc65c, data_ov123_020dc664, 6) != 0 ||
-        DWCi_Http_AddPostItem(data_ov123_020e1718 + 8, data_ov123_020dc66c, a, 4) != 0) {
-        DWCi_Http_Destroy(data_ov123_020e1718 + 8);
+    if (DWCi_Http_AddPostItem(sSvlWork + 8, kDwcAction3, kDwcSVCLOC, 6) != 0 ||
+        DWCi_Http_AddPostItem(sSvlWork + 8, kDwcSvc, a, 4) != 0) {
+        DWCi_Http_Destroy(sSvlWork + 8);
         DWCi_SetError(9, -0x5E24);
         return 0;
     }
-    if (DWCi_Http_FinishHeader(data_ov123_020e1718 + 8) != 0) {
-        DWCi_Http_Destroy(data_ov123_020e1718 + 8);
+    if (DWCi_Http_FinishHeader(sSvlWork + 8) != 0) {
+        DWCi_Http_Destroy(sSvlWork + 8);
         DWCi_SetError(9, -0x5E24);
         return 0;
     }
-    DWCi_Http_StartThread(data_ov123_020e1718 + 8, OS_GetThreadPriority(OSi_ThreadInfo.cur) - 1);
-    if (*(s32 *) (data_ov123_020e1718 + 0x1BAC) != 0) {
+    DWCi_Http_StartThread(sSvlWork + 8, OS_GetThreadPriority(OSi_ThreadInfo.cur) - 1);
+    if (*(s32 *) (sSvlWork + 0x1BAC) != 0) {
         return 1;
     }
-    DWCi_Http_Destroy(data_ov123_020e1718 + 8);
+    DWCi_Http_Destroy(sSvlWork + 8);
     DWCi_SetError(9, -0x5E24);
     return 0;
 }

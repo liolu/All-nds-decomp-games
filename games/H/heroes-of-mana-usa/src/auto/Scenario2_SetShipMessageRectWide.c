@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK Routine_MessageRectForInShip(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+s32 Routine_MessageRectForInShip(s32, s32, s32, s32);
 
 void Scenario2_SetShipMessageRectWide(void) {
     Routine_MessageRectForInShip(8, 1, 0x18, 6);

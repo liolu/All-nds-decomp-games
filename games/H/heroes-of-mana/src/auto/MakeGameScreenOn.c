@@ -1,24 +1,24 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-M2C_UNK WindowVramUpdate();                      /* extern */
-M2C_UNK RestoreModelTextureAndPalette();                      /* extern */
-M2C_UNK RestoreObjPalette();                      /* extern */
-M2C_UNK RestoreObjTex();                      /* extern */
-M2C_UNK SetPartysIconInAreaMap();                      /* extern */
-M2C_UNK InitObjectETC(s32);                   /* extern */
-M2C_UNK ana_InitDisplay3D();                      /* extern */
-u32 PutWirelessLevel();                          /* extern */
-M2C_UNK MakeIconSetScreenOnVBlank();                      /* extern */
-M2C_UNK AikyoEffect_FlushVram(M2C_UNK);               /* extern */
-M2C_UNK AikyoEffect_DrawAndUpdateAll(M2C_UNK);               /* extern */
-extern void *data_ov000_02051548;
+s32 WindowVramUpdate();
+s32 RestoreModelTextureAndPalette();
+s32 RestoreObjPalette();
+s32 RestoreObjTex();
+s32 SetPartysIconInAreaMap();
+s32 InitObjectETC(s32);
+s32 ana_InitDisplay3D();
+u32 PutWirelessLevel();
+s32 MakeIconSetScreenOnVBlank();
+s32 AikyoEffect_FlushVram(s32);
+s32 AikyoEffect_DrawAndUpdateAll(s32);
 
-s32 MakeGameScreenOn(M2C_UNK arg0) {
-    u32 var_r0;
+s32 MakeGameScreenOn(s32 unused) {
+    u32 result;
 
-    InitObjectETC(arg0);
-    M2C_FIELD(data_ov000_02051548, s32 *, 0x14) = (s32) ((M2C_FIELD(data_ov000_02051548, s32 *, 0x14) & ~1) | 1);
+    InitObjectETC(unused);
+    gBattle->unk_14_0 = 1;
     ana_InitDisplay3D();
     SetPartysIconInAreaMap();
     RestoreModelTextureAndPalette();
@@ -28,10 +28,10 @@ s32 MakeGameScreenOn(M2C_UNK arg0) {
     WindowVramUpdate();
     AikyoEffect_DrawAndUpdateAll(1);
     AikyoEffect_FlushVram(1);
-    var_r0 = (u32) (M2C_FIELD(data_ov000_02051548, s32 *, 0x10) * 4) >> 0x1F;
-    if (var_r0 != 0) {
-        M2C_FIELD(data_ov000_02051548, s32 *, 0x7A8) = (s32) (M2C_FIELD(data_ov000_02051548, s32 *, 0x7A8) & ~0x38);
-        var_r0                                       = PutWirelessLevel();
+    result = (u32) (gBattle->bits_10 * 4) >> 0x1F;
+    if (result != 0) {
+        gBattle->shownWirelessLevel = 0;
+        result                      = PutWirelessLevel();
     }
-    return var_r0;
+    return result;
 }

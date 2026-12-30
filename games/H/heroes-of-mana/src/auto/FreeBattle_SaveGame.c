@@ -1,25 +1,25 @@
 #include "m2c.h"
+#include "ov120_state.h"
 
-M2C_UNK Option_SetSaveWaitCallback(M2C_UNK *);             /* extern */
-s32 Option_ScanSaveSlots();                          /* extern */
-s32 Option_WriteSaveSlot(s32);                       /* extern */
-M2C_UNK FreeBattle_ShowSaveError();                      /* extern */
-extern M2C_UNK data_ov120_020f46dc;
-extern M2C_UNK FreeBattle_SaveFrameCallback;
+s32 Option_SetSaveWaitCallback(s32 *);
+s32 Option_ScanSaveSlots();
+s32 Option_WriteSaveSlot(s32);
+s32 FreeBattle_ShowSaveError();
+extern s32 FreeBattle_SaveFrameCallback;
 
-s32 FreeBattle_SaveGame(s32 arg0) {
-    s32 var_r4;
+s32 FreeBattle_SaveGame(s32 slotNo) {
+    s32 slot;
 
-    var_r4                                        = arg0;
-    M2C_FIELD(&data_ov120_020f46dc, s32 *, 0xA14) = (s32) (M2C_FIELD(&data_ov120_020f46dc, s32 *, 0xA14) | 0x800000);
-    if (var_r4 >= 3) {
-        var_r4 = 0;
+    slot = slotNo;
+    sFreeBattleWork.inputFlags |= 0x800000;
+    if (slot >= 3) {
+        slot = 0;
     }
     Option_SetSaveWaitCallback(&FreeBattle_SaveFrameCallback);
     if (Option_ScanSaveSlots() == 0) {
         FreeBattle_ShowSaveError();
     }
-    if (Option_WriteSaveSlot(var_r4) == 0) {
+    if (Option_WriteSaveSlot(slot) == 0) {
         FreeBattle_ShowSaveError();
     }
     return 1;

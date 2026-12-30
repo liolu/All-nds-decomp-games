@@ -1,53 +1,48 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-typedef struct Gl {
-    u8 p0[0x2e0];
-    u8 *tbl;
-} Gl;
-extern Gl *data_ov000_02051548;
+s32 CheckCanIsTherePos(u32 unitType, s32 x, s32 y) {
+    u8 *grid;
+    u32 cellFlags;
+    u32 bits;
+    s32 i;
+    s32 count;
 
-s32 CheckCanIsTherePos(u32 kind, s32 x, s32 y) {
-    u8 *tbl;
-    u32 v;
-    u32 w;
-    s32 n;
-    s32 c;
-
-    tbl = data_ov000_02051548->tbl;
-    v   = *(u32 *) (tbl + ((u16 *) tbl)[y * 0x28 + x]);
-    switch (kind) {
+    grid      = gBattle->terrainGrid;
+    cellFlags = *(u32 *) (grid + ((u16 *) grid)[y * 0x28 + x]);
+    switch (unitType) {
         case 1:
         case 2:
-            if (v == 0 || (v & 0x04000000)) {
+            if (cellFlags == 0 || (cellFlags & 0x04000000)) {
                 return 0;
             }
             break;
         case 0:
         case 3:
         case 4:
-            if (v == 0 || (v & 0x04000000) || (v & 1)) {
+            if (cellFlags == 0 || (cellFlags & 0x04000000) || (cellFlags & 1)) {
                 return 0;
             }
-            if (v & 0x01000000) {
-                w = (v & ~0xFF000000) >> 1;
-                c = 0;
-                for (n = 0; n < 0x17; n++) {
-                    if (w & 1) {
-                        c++;
+            if (cellFlags & 0x01000000) {
+                bits  = (cellFlags & ~0xFF000000) >> 1;
+                count = 0;
+                for (i = 0; i < 0x17; i++) {
+                    if (bits & 1) {
+                        count++;
                     }
-                    if (w == 0) {
+                    if (bits == 0) {
                         break;
                     }
-                    w >>= 1;
+                    bits >>= 1;
                 }
-                if (c <= 2) {
+                if (count <= 2) {
                     return 0;
                 }
             }
             break;
         case 5:
-            if (v == 0 || (v & 0x04000000) || (v & 1) || !(v & 0x01000000)) {
+            if (cellFlags == 0 || (cellFlags & 0x04000000) || (cellFlags & 1) || !(cellFlags & 0x01000000)) {
                 return 0;
             }
             break;

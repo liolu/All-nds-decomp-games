@@ -1,8 +1,8 @@
 #include "m2c.h"
 
-M2C_UNK NNS_SndPlayerSetVolume(s32, M2C_UNK);                /* extern */
-extern s32 data_ov123_020e46b4;
+s32 NNS_SndPlayerSetVolume(s32, s32);
+extern s32 sSound;
 
-void WifiSetupSound_SetSeVolume(M2C_UNK arg0) {
-    NNS_SndPlayerSetVolume(data_ov123_020e46b4 + 0x90, arg0);
+void WifiSetupSound_SetSeVolume(s32 volume) {
+    NNS_SndPlayerSetVolume(sSound + 0x90, volume);
 }

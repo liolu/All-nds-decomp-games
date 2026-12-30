@@ -13,35 +13,35 @@ void gti2BufferWriteByte(void *, u8);
 s32 gti2GetBufferFreeSpace(void *);
 s32 gti2StoreOutgoingReliableMessageInfo(void *, u16, s32);
 s32 gti2ConnectionMemoryError(void *);
-extern u8 data_ov123_020d6dc4[];
+extern u8 kGt2MagicBytes[];
 
-s32 gti2BeginReliableMessage(O *arg0, s32 arg1, s32 arg2, s32 *arg3) {
-    s32 r;
-    u16 t;
-    if (gti2GetBufferFreeSpace(arg0->sub) < arg2) {
-        if (gti2ConnectionMemoryError(arg0) == 0) {
-            r = 0;
+s32 gti2BeginReliableMessage(O *connection, s32 type, s32 length, s32 *overflow) {
+    s32 result;
+    u16 serialNumber;
+    if (gti2GetBufferFreeSpace(connection->sub) < length) {
+        if (gti2ConnectionMemoryError(connection) == 0) {
+            result = 0;
         } else {
-            r     = 1;
-            *arg3 = 1;
+            result    = 1;
+            *overflow = 1;
         }
-        return r;
+        return result;
     }
-    if (gti2StoreOutgoingReliableMessageInfo(arg0, arg0->h64, arg2) == 0) {
-        if (gti2ConnectionMemoryError(arg0) == 0) {
-            r = 0;
+    if (gti2StoreOutgoingReliableMessageInfo(connection, connection->h64, length) == 0) {
+        if (gti2ConnectionMemoryError(connection) == 0) {
+            result = 0;
         } else {
-            r     = 1;
-            *arg3 = 1;
+            result    = 1;
+            *overflow = 1;
         }
-        return r;
+        return result;
     }
-    gti2BufferWriteData(arg0->sub, data_ov123_020d6dc4, 2);
-    gti2BufferWriteByte(arg0->sub, arg1);
-    t         = arg0->h64;
-    arg0->h64 = t + 1;
-    gti2BufferWriteUShort(arg0->sub, t);
-    gti2BufferWriteUShort(arg0->sub, arg0->h66);
-    *arg3 = 0;
+    gti2BufferWriteData(connection->sub, kGt2MagicBytes, 2);
+    gti2BufferWriteByte(connection->sub, type);
+    serialNumber    = connection->h64;
+    connection->h64 = serialNumber + 1;
+    gti2BufferWriteUShort(connection->sub, serialNumber);
+    gti2BufferWriteUShort(connection->sub, connection->h66);
+    *overflow = 0;
     return 1;
 }

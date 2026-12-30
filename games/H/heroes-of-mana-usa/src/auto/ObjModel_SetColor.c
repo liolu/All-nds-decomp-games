@@ -1,8 +1,13 @@
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-void ObjModel_SetColor(void *arg0, void *arg1) {
-    M2C_FIELD(arg0, u8 *, 0x1C) = (u8) M2C_FIELD(arg1, u8 *, 0);
-    M2C_FIELD(arg0, u8 *, 0x1D) = (u8) M2C_FIELD(arg1, u8 *, 1);
-    M2C_FIELD(arg0, u8 *, 0x1E) = (u8) M2C_FIELD(arg1, u8 *, 2);
-    M2C_FIELD(arg0, u8 *, 0x1F) = (u8) M2C_FIELD(arg1, u8 *, 3);
+typedef struct {
+    u8 r, g, b, a;
+} Color4;
+
+void ObjModel_SetColor(ObjModel *self, Color4 *color) {
+    self->unk_1C = color->r;
+    self->unk_1D = color->g;
+    self->unk_1E = color->b;
+    self->unk_1F = color->a;
 }

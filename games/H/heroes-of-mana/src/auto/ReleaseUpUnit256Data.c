@@ -1,34 +1,34 @@
 /* compiler: 2.0/sp1p5 -profile */
-typedef struct E {
-    void *w0;
-    void *w1;
-    int w2;
-    int pad;
-} E;
-typedef struct Gl {
-    unsigned char pad[0xEC];
-    E t[4][8];
-} Gl;
+typedef struct UnitWork {
+    void *buffer0;
+    void *buffer1;
+    int unk_8;
+    int unk_C;
+} UnitWork;
+typedef struct ShipUnitWorks {
+    unsigned char unk_0[0xEC];
+    UnitWork works[4][8];
+} ShipUnitWorks;
 extern void OS_FreeToHeap(int, int, void *);
 extern void deleteComObjByComno(void *, int);
-extern Gl *data_ov109_020ea340;
+extern ShipUnitWorks *gShipScreen;
 
-void ReleaseUpUnit256Data(int a, int b) {
-    void *x;
-    x = data_ov109_020ea340->t[b][a].w0;
-    if (x != 0) {
-        if (x != 0) {
-            OS_FreeToHeap(0, -1, x);
-            data_ov109_020ea340->t[b][a].w0 = 0;
+void ReleaseUpUnit256Data(int pos, int slot) {
+    void *buffer;
+    buffer = gShipScreen->works[slot][pos].buffer0;
+    if (buffer != 0) {
+        if (buffer != 0) {
+            OS_FreeToHeap(0, -1, buffer);
+            gShipScreen->works[slot][pos].buffer0 = 0;
         }
-        x = data_ov109_020ea340->t[b][a].w1;
-        if (x != 0) {
-            OS_FreeToHeap(0, -1, x);
-            data_ov109_020ea340->t[b][a].w1 = 0;
+        buffer = gShipScreen->works[slot][pos].buffer1;
+        if (buffer != 0) {
+            OS_FreeToHeap(0, -1, buffer);
+            gShipScreen->works[slot][pos].buffer1 = 0;
         }
-        data_ov109_020ea340->t[b][a].w0 = 0;
-        data_ov109_020ea340->t[b][a].w1 = 0;
-        deleteComObjByComno((unsigned char *) data_ov109_020ea340 + 0x3C, b + (a * 4 + 0xFF42));
-        data_ov109_020ea340->t[b][a].w2 = 0;
+        gShipScreen->works[slot][pos].buffer0 = 0;
+        gShipScreen->works[slot][pos].buffer1 = 0;
+        deleteComObjByComno((unsigned char *) gShipScreen + 0x3C, slot + (pos * 4 + 0xFF42));
+        gShipScreen->works[slot][pos].unk_8 = 0;
     }
 }

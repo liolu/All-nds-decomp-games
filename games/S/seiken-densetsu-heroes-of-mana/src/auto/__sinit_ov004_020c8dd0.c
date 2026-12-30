@@ -1,12 +1,12 @@
 void ClassRegistry_Register(void *o);
-extern char data_ov004_020c9af4[];
-extern void *data_ov004_020caa44[3];
-extern void *data_ov004_020caa50;
+extern char gWavefrontObjDataClassVtable[];
+extern void *gNceTextureDataClass[3];
+extern void *gWavefrontObjDataClass;
 
 #pragma define_section INIT ".init" \
                             ".init"
 
 __declspec(INIT) void __sinit_ov004_020c8dd0(void) {
-    ClassRegistry_Register(&data_ov004_020caa44[3]);
-    data_ov004_020caa50 = data_ov004_020c9af4;
+    ClassRegistry_Register(&gNceTextureDataClass[3]);
+    gWavefrontObjDataClass = gWavefrontObjDataClassVtable;
 }

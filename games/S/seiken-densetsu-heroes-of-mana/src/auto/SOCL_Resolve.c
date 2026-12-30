@@ -18,7 +18,7 @@ void MI_CpuFill8(void *, s32, s32);
 void CPS_SocRegister(Ctx *);
 s32 CPS_Resolve(s32);
 void CPS_SocUnRegister(void);
-extern A *data_ov123_020dbee0;
+extern A *sSoclConfig;
 s32 SOCL_Resolve(s32 a) {
     Ctx c;
     s32 r;
@@ -26,7 +26,7 @@ s32 SOCL_Resolve(s32 a) {
     if (a == 0) {
         return 0;
     }
-    buf = data_ov123_020dbee0->alloc(0xfd0);
+    buf = sSoclConfig->alloc(0xfd0);
     if (buf == 0) {
         return 0;
     }
@@ -38,6 +38,6 @@ s32 SOCL_Resolve(s32 a) {
     CPS_SocRegister(&c);
     r = CPS_Resolve(a);
     CPS_SocUnRegister();
-    data_ov123_020dbee0->free(buf);
+    sSoclConfig->free(buf);
     return r;
 }

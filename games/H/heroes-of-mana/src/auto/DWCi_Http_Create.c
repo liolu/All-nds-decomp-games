@@ -1,5 +1,4 @@
 /* compiler: 1.2/sp3 */
-/* near start: 1 diffs with profile "1.2/sp3" */
 #include "m2c.h"
 
 typedef struct {
@@ -21,8 +20,8 @@ typedef struct {
     s32 m1;
 } C;
 
-extern u8 data_ov123_020dc394[];
-extern u8 data_ov123_020dc3ac[];
+extern u8 kDwcAllocHttpLowrecvbuf[];
+extern u8 kDwcAllocHttpLowsendbuf[];
 void MI_CpuFill8(void *, s32, s32);
 s32 DWCi_Http_ParseUrl(void *, s32);
 s32 DWCi_Http_AllocBuffer(void *, void *, s32);
@@ -36,12 +35,12 @@ s32 DWCi_Http_Create(C *a, S28 *b) {
     a->m0  = -1;
     a->m1  = -1;
     a->cfg = *b;
-    a->h1  = fn(data_ov123_020dc394, 0xb68);
+    a->h1  = fn(kDwcAllocHttpLowrecvbuf, 0xb68);
     if (a->h1 == 0) {
         a->r = 1;
         return 1;
     }
-    a->h2 = fn(data_ov123_020dc3ac, 0x5ea);
+    a->h2 = fn(kDwcAllocHttpLowsendbuf, 0x5ea);
     if (a->h2 == 0) {
         a->r = 1;
         return 1;

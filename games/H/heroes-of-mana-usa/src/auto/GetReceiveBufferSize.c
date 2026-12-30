@@ -1,15 +1,15 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-s32 getsockopt(M2C_UNK, s32, s32, s32 *, s32 *); /* extern */
+s32 getsockopt(s32, s32, s32, s32 *, s32 *);
 
-s32 GetReceiveBufferSize(M2C_UNK arg0) {
-    s32 sp4;
-    s32 sp8;
+s32 GetReceiveBufferSize(s32 sock) {
+    s32 bufSize;
+    s32 optLen;
 
-    sp8 = 4;
-    if (getsockopt(arg0, 0xFFFF, 0x1001, &sp4, &sp8) != -1) {
-        return sp4;
+    optLen = 4;
+    if (getsockopt(sock, 0xFFFF, 0x1001, &bufSize, &optLen) != -1) {
+        return bufSize;
     }
     return -1;
 }

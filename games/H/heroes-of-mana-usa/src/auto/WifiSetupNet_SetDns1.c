@@ -1,9 +1,9 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-M2C_UNK WifiSetup_ParseIpDigits(M2C_UNK, s32);          /* extern */
-extern s32 data_ov123_020e46b0;
+s32 WifiSetup_ParseIpDigits(s32, s32);
+extern s32 sNetData;
 
-void WifiSetupNet_SetDns1(M2C_UNK arg0) {
-    WifiSetup_ParseIpDigits(arg0, data_ov123_020e46b0 + 0x4C8);
+void WifiSetupNet_SetDns1(s32 text) {
+    WifiSetup_ParseIpDigits(text, sNetData + 0x4C8);
 }

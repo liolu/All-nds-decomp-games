@@ -2,191 +2,191 @@
 #include "m2c.h"
 
 typedef struct {
-    u32 lo : 8;
-    u32 f100 : 1;
-    u32 f200 : 1;
-    u32 mode : 8;
-    u32 hi : 14;
-} SFlags;
+    u32 pressedButton : 8;
+    u32 isScrolling : 1;
+    u32 isDragging : 1;
+    u32 scrollMode : 8;
+    u32 unk_18 : 14;
+} ScrollbarFlags;
 
 typedef struct {
-    u8 cnt;
-    u8 pos;
-    s16 scroll;
-    s16 thumb;
-    u16 range;
-    SFlags fl;
-    s16 c;
-    s16 e;
-    s16 ox;
-    s16 vis;
-} Sb;
+    u8 totalRows;
+    u8 topRow;
+    s16 scrollOffset;
+    s16 thumbOffset;
+    u16 trackLength;
+    ScrollbarFlags state;
+    s16 scrollStep;
+    s16 rowOffset;
+    s16 trackY;
+    s16 visibleRows;
+} ListScrollbar;
 
 typedef struct {
-    u16 x0;
-    u16 ay;
-} Ar;
+    u16 x;
+    u16 y;
+} TouchPoint;
 
 typedef struct {
-    u16 unk_0;
+    u16 x;
     u16 y;
     u16 touch;
-    u16 x;
-} Tp;
+    u16 validity;
+} TouchSample;
 
 void Sound_PlaySe(int);
 s32 FX_Div(s32, s32);
 void FreeBattle_UpdateFrame(void);
 void TP_RequestSamplingAsync(void);
-s32 TP_WaitCalibratedResult(Tp *);
+s32 TP_WaitCalibratedResult(TouchSample *);
 s32 FX_ModS32(s32, s32);
 
-static inline s32 FxMul(s32 a, s32 b) {
-    return (s32) (((s64) a * b + 0x800) >> 12);
+static inline s32 FxMul(s32 touch, s32 b) {
+    return (s32) (((s64) touch * b + 0x800) >> 12);
 }
 
-void FreeBattle_DragScrollbar(Ar *a, Sb *s) {
-    s64 acc;
-    s32 th;
-    s32 rng;
-    s32 e;
-    s32 c;
-    s64 step;
-    s32 stepi;
-    s32 tp;
+void FreeBattle_DragScrollbar(TouchPoint *touch, ListScrollbar *scrollbar) {
+    s64 total;
+    s32 thumb;
+    s32 thumbLength;
+    s32 rowOffset;
+    s32 scrollStep;
+    s64 rowPixels;
+    s32 rowPixelsInt;
+    s32 thumbStart;
     s32 top;
-    s32 bot;
+    s32 bottom;
     s32 ratio;
-    s32 r10;
-    s32 n;
-    s32 idx;
-    s32 oldpos;
+    s32 remainder;
+    s32 maxRows;
+    s32 newRow;
+    s32 oldTopRow;
     s32 k;
     s32 j;
-    s32 q;
+    s32 maxScroll;
     s32 limit;
-    Tp t;
-    if (s->cnt <= s->vis) {
+    TouchSample sample;
+    if (scrollbar->totalRows <= scrollbar->visibleRows) {
         return;
     }
     Sound_PlaySe(0x66);
-    rng      = s->range;
-    e        = s->e;
-    c        = s->c;
-    ratio    = FX_Div(s->vis << 12, s->cnt << 12);
-    rng      = FxMul(ratio, rng);
-    step     = FX_Div((s->range - rng) << 12, s->cnt - s->vis);
-    s->thumb = (s32) (((s64) step * s->pos + 0x800) >> 12) >> 12;
-    tp       = s->thumb;
-    top      = tp + s->ox;
-    bot      = tp + rng + 0x10 + s->ox;
-    if (top > a->ay || a->ay > bot) {
+    thumbLength = scrollbar->trackLength;
+    rowOffset   = scrollbar->rowOffset;
+    scrollStep  = scrollbar->scrollStep;
+    ratio       = FX_Div(scrollbar->visibleRows << 12, scrollbar->totalRows << 12);
+    thumbLength = FxMul(ratio, thumbLength);
+    rowPixels   = FX_Div((scrollbar->trackLength - thumbLength) << 12, scrollbar->totalRows - scrollbar->visibleRows);
+    scrollbar->thumbOffset = (s32) (((s64) rowPixels * scrollbar->topRow + 0x800) >> 12) >> 12;
+    thumbStart             = scrollbar->thumbOffset;
+    top                    = thumbStart + scrollbar->trackY;
+    bottom                 = thumbStart + thumbLength + 0x10 + scrollbar->trackY;
+    if (top > touch->y || touch->y > bottom) {
         return;
     }
-    s->fl.f200 = 1;
-    stepi      = (s32) (((s64) step + 0x800) >> 12);
-    limit      = e << 12;
+    scrollbar->state.isDragging = 1;
+    rowPixelsInt                = ((s64) rowPixels + 0x800) >> 12;
+    limit                       = rowOffset << 12;
     for (;;) {
         FreeBattle_UpdateFrame();
         do {
             TP_RequestSamplingAsync();
-        } while (TP_WaitCalibratedResult(&t) != 0);
-        if (t.touch != 1) {
+        } while (TP_WaitCalibratedResult(&sample) != 0);
+        if (sample.touch != 1) {
             break;
         }
-        if (t.x != 0) {
+        if (sample.validity != 0) {
             continue;
         }
-        s->thumb = tp + (t.y - a->ay);
-        if (s->thumb <= 0) {
-            s->thumb = 0;
+        scrollbar->thumbOffset = thumbStart + (sample.y - touch->y);
+        if (scrollbar->thumbOffset <= 0) {
+            scrollbar->thumbOffset = 0;
         }
-        if (s->thumb >= s->range - rng) {
-            s->thumb = s->range - rng;
+        if (scrollbar->thumbOffset >= scrollbar->trackLength - thumbLength) {
+            scrollbar->thumbOffset = scrollbar->trackLength - thumbLength;
         }
-        s->pos = 0;
-        n      = s->cnt - s->vis;
-        if (n > 0) {
+        scrollbar->topRow = 0;
+        maxRows           = scrollbar->totalRows - scrollbar->visibleRows;
+        if (maxRows > 0) {
             j = 0;
             do {
                 j++;
-                if ((s->thumb << 12) <= (s32) (((s64) step * j + 0x800) >> 12)) {
+                if ((scrollbar->thumbOffset << 12) <= (s32) (((s64) rowPixels * j + 0x800) >> 12)) {
                     break;
                 }
-                s->pos++;
-            } while (j < s->cnt - s->vis);
+                scrollbar->topRow++;
+            } while (j < scrollbar->totalRows - scrollbar->visibleRows);
         }
-        r10        = FX_ModS32(s->thumb << 12, stepi + 8);
-        s->fl.f100 = 1;
-        ratio      = FX_Div(limit, stepi + 8);
-        switch (s->fl.mode) {
+        remainder                    = FX_ModS32(scrollbar->thumbOffset << 12, rowPixelsInt + 8);
+        scrollbar->state.isScrolling = 1;
+        ratio                        = FX_Div(limit, rowPixelsInt + 8);
+        switch (scrollbar->state.scrollMode) {
             case 1:
-                s->scroll = (FxMul(ratio, r10) + 0x40) >> 12;
-                if (s->scroll <= e || s->thumb >= s->range - rng) {
-                    s->scroll = e;
+                scrollbar->scrollOffset = (FxMul(ratio, remainder) + 0x40) >> 12;
+                if (scrollbar->scrollOffset <= rowOffset || scrollbar->thumbOffset >= scrollbar->trackLength - thumbLength) {
+                    scrollbar->scrollOffset = rowOffset;
                 }
                 break;
             case 2:
-                s->scroll = ((FxMul(ratio, r10) + 0x40) >> 12) + (s->pos << 4);
-                q         = (s->cnt - s->vis) << 4;
-                if (s->scroll >= q || s->thumb >= s->range - rng) {
-                    s->scroll = q;
+                scrollbar->scrollOffset = ((FxMul(ratio, remainder) + 0x40) >> 12) + (scrollbar->topRow << 4);
+                maxScroll               = (scrollbar->totalRows - scrollbar->visibleRows) << 4;
+                if (scrollbar->scrollOffset >= maxScroll || scrollbar->thumbOffset >= scrollbar->trackLength - thumbLength) {
+                    scrollbar->scrollOffset = maxScroll;
                 }
                 break;
         }
     }
-    n      = s->cnt - s->vis;
-    idx    = 0;
-    k      = 0;
-    oldpos = s->pos;
-    if (n > 0) {
-        s32 half = (s32) ((step + 0x800) >> 12);
-        th       = s->thumb;
-        acc      = 0;
+    maxRows   = scrollbar->totalRows - scrollbar->visibleRows;
+    newRow    = 0;
+    k         = 0;
+    oldTopRow = scrollbar->topRow;
+    if (maxRows > 0) {
+        s32 half = (rowPixels + 0x800) >> 12;
+        thumb    = scrollbar->thumbOffset;
+        total    = 0;
         do {
-            if (th <= ((s32) ((acc + 0x800) >> 12) + half / 2) >> 12) {
+            if (thumb <= ((s32) ((total + 0x800) >> 12) + half / 2) >> 12) {
                 break;
             }
-            idx++;
-            acc += step;
+            newRow++;
+            total += rowPixels;
             k++;
-        } while (k < n);
+        } while (k < maxRows);
     }
-    switch (s->fl.mode) {
+    switch (scrollbar->state.scrollMode) {
         case 1:
-            if (oldpos == idx) {
+            if (oldTopRow == newRow) {
                 do {
                     FreeBattle_UpdateFrame();
-                    s->scroll += c;
-                } while (s->scroll < 0);
+                    scrollbar->scrollOffset += scrollStep;
+                } while (scrollbar->scrollOffset < 0);
             } else {
                 do {
                     FreeBattle_UpdateFrame();
-                    s->scroll -= c;
-                } while (s->scroll > e);
+                    scrollbar->scrollOffset -= scrollStep;
+                } while (scrollbar->scrollOffset > rowOffset);
             }
-            s->pos     = idx;
-            s->fl.f100 = 0;
-            s->scroll  = 0;
+            scrollbar->topRow            = newRow;
+            scrollbar->state.isScrolling = 0;
+            scrollbar->scrollOffset      = 0;
             break;
         case 2:
-            e = idx << 4;
-            if (oldpos == idx) {
+            rowOffset = newRow << 4;
+            if (oldTopRow == newRow) {
                 do {
                     FreeBattle_UpdateFrame();
-                    s->scroll += c;
-                } while (s->scroll < e);
+                    scrollbar->scrollOffset += scrollStep;
+                } while (scrollbar->scrollOffset < rowOffset);
             } else {
                 do {
                     FreeBattle_UpdateFrame();
-                    s->scroll -= c;
-                } while (s->scroll > e);
+                    scrollbar->scrollOffset -= scrollStep;
+                } while (scrollbar->scrollOffset > rowOffset);
             }
-            s->pos     = idx;
-            s->fl.f100 = 0;
-            s->scroll  = e;
+            scrollbar->topRow            = newRow;
+            scrollbar->state.isScrolling = 0;
+            scrollbar->scrollOffset      = rowOffset;
             break;
     }
-    s->fl.f200 = 0;
-    s->fl.f100 = 0;
+    scrollbar->state.isDragging  = 0;
+    scrollbar->state.isScrolling = 0;
 }

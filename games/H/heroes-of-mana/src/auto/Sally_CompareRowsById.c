@@ -1,19 +1,19 @@
 #include "m2c.h"
 
-s32 Sally_CompareRowsById(u32 *arg0, u32 *arg1) {
-    u32 temp_r0;
-    u32 temp_r2;
+s32 Sally_CompareRowsById(u32 *rowA, u32 *rowB) {
+    u32 idB;
+    u32 idA;
 
-    temp_r2 = (u32) *arg0 >> 0x10;
-    if ((temp_r2 == 0) && (((u32) *arg1 >> 0x10) == 0)) {
+    idA = *rowA >> 0x10;
+    if ((idA == 0) && (((u32) *rowB >> 0x10) == 0)) {
         return 0;
     }
-    if (temp_r2 == 0) {
+    if (idA == 0) {
         return 1;
     }
-    temp_r0 = (u32) *arg1 >> 0x10;
-    if (temp_r0 == 0) {
+    idB = *rowB >> 0x10;
+    if (idB == 0) {
         return -1;
     }
-    return temp_r2 - temp_r0;
+    return idA - idB;
 }

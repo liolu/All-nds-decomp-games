@@ -3,19 +3,19 @@
 void Sound_LoadSoundSet(s32, s32);
 void Sound_PlayBgm(s32);
 typedef struct {
-    u32 w0;
-    u32 a : 4;
-    u32 id : 10;
-    u32 b : 18;
-} S;
+    u32 unk_0;
+    u32 unk_4_0 : 4;
+    u32 bgmNo : 10;
+    u32 unk_4_14 : 18;
+} BgmWork;
 extern struct {
-    u32 w0;
-    S *s;
-} data_ov000_0204d464;
-void BGM_Change(s32 id) {
-    Sound_LoadSoundSet(id, 0);
-    Sound_PlayBgm(id);
-    if (data_ov000_0204d464.s != NULL) {
-        data_ov000_0204d464.s->id = id;
+    u32 unk_0;
+    BgmWork *work;
+} gLowLevelWork;
+void BGM_Change(s32 bgmNo) {
+    Sound_LoadSoundSet(bgmNo, 0);
+    Sound_PlayBgm(bgmNo);
+    if (gLowLevelWork.work != NULL) {
+        gLowLevelWork.work->bgmNo = bgmNo;
     }
 }

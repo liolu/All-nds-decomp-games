@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-M2C_UNK DWCi_AC_DecodeUsbApWepKey(s32);                   /* extern */
+s32 DWCi_AC_DecodeUsbApWepKey(s32);
 
-void DWCi_AC_GetUsbApWepKey(s32 arg0) {
-    DWCi_AC_DecodeUsbApWepKey(arg0 + 0xC);
+void DWCi_AC_GetUsbApWepKey(s32 work) {
+    DWCi_AC_DecodeUsbApWepKey(work + 0xC);
 }

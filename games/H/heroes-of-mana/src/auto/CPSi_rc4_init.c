@@ -19,7 +19,7 @@ void CPSi_rc4_init(Rc4 *c, u8 *key, s32 len) {
     k = 0;
     for (i = 0; i < 0x100; i++) {
         u8 t = s[i];
-        k    = k + (t + key[j]);
+        k += t + key[j];
         s[i] = s[k];
         s[k] = t;
         if (++j >= len) {

@@ -1,35 +1,35 @@
+#include "game_state.h"
 #include "m2c.h"
 
 void MIi_CpuCopy16(void *, void *, s32);
 void FreeBattle_ComputeListRank(s32, u32);
-extern u8 *data_0203673c;
-extern u8 data_ov120_020f4200[];
+extern u8 sFreeBattleState[];
 
 void FreeBattle_BuildRecordList(void) {
     s32 i;
     s32 cnt;
-    u8 *r8;
-    s32 r9;
-    s32 r10;
+    FreeBattleRecordResult *record;
+    s32 offset;
+    s32 dest;
     u32 x;
 
-    i   = 0;
-    cnt = 0;
-    r9  = 0;
-    r10 = 0;
+    i      = 0;
+    cnt    = 0;
+    offset = 0;
+    dest   = 0;
     do {
-        r8 = *(u8 **) (data_0203673c + 0x2C) + r9;
-        if ((((u32) * (s32 *) (r8 + 0xC)) << 3) >> 31) {
-            x = (((u32) * (s32 *) (r8 + 0x10)) << 2) >> 24;
+        record = (FreeBattleRecordResult *) ((u8 *) gGameData->save + offset);
+        if (GET_BITS(record->bits_C, 28, 1)) {
+            x = record->mapId;
             if ((x >= 0x32) && (x <= 0x5C)) {
-                MIi_CpuCopy16(r8, *(u8 **) (data_ov120_020f4200 + 4) + r10, 0x14);
-                FreeBattle_ComputeListRank(cnt, (((u32) * (s32 *) (r8 + 0x10)) << 2) >> 24);
-                r10 += 0x14;
+                MIi_CpuCopy16(record, *(u8 **) (sFreeBattleState + 4) + dest, 0x14);
+                FreeBattle_ComputeListRank(cnt, record->mapId);
+                dest += 0x14;
                 cnt += 1;
             }
         }
         i += 1;
-        r9 += 0x14;
+        offset += 0x14;
     } while (i < 0x80);
-    *(s32 *) (data_ov120_020f4200 + 0x30) = cnt;
+    *(s32 *) (sFreeBattleState + 0x30) = cnt;
 }

@@ -1,10 +1,10 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK WifiSetupButtonBar_Unlock();                      /* extern */
-M2C_UNK WifiSetupApp_SetStateFunc(M2C_UNK *);             /* extern */
-s32 WifiSetupDialog_IsOpen();                          /* extern */
-extern M2C_UNK WifiSetupConnectionList_Main;
+s32 WifiSetupButtonBar_Unlock();
+s32 WifiSetupApp_SetStateFunc(s32 *);
+s32 WifiSetupDialog_IsOpen();
+extern s32 WifiSetupConnectionList_Main;
 
 void WifiSetupConnectionList_WaitEraseDialogClosed(void) {
     if (WifiSetupDialog_IsOpen() != 0) {

@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-M2C_UNK Memo_FreeMonsterSprite();                      /* extern */
-M2C_UNK Memo_FreeCharacterPortrait();                      /* extern */
+s32 Memo_FreeMonsterSprite();
+s32 Memo_FreeCharacterPortrait();
 
 void Memo_FreeAnimData(void) {
     Memo_FreeCharacterPortrait();

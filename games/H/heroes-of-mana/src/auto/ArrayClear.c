@@ -1,18 +1,18 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK ArrayDeleteAt(M2C_UNK, s32);          /* extern */
-s32 ArrayLength();                          /* extern */
+s32 ArrayDeleteAt(s32, s32);
+s32 ArrayLength();
 
-void ArrayClear(M2C_UNK arg0) {
-    s32 var_r4;
+void ArrayClear(s32 array) {
+    s32 i;
 
-    var_r4 = ArrayLength() - 1;
-    if (var_r4 < 0) {
+    i = ArrayLength() - 1;
+    if (i < 0) {
         return;
     }
     do {
-        ArrayDeleteAt(arg0, var_r4);
-        var_r4 -= 1;
-    } while (var_r4 >= 0);
+        ArrayDeleteAt(array, i);
+        i -= 1;
+    } while (i >= 0);
 }

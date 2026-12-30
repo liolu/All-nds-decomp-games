@@ -1,21 +1,21 @@
+#include "game_state.h"
 #include "m2c.h"
 
-extern u8 *data_ov000_0204d468;
-extern void SetDestination(u8 *, s32, s32);
-extern void researchHookObj(u8 *);
-extern s32 GetHookAooNo(u8 *, s32, s32, s32);
+extern void SetDestination(Unit *, s32, s32);
+extern void researchHookObj(Unit *);
+extern s32 GetHookAooNo(Unit *, s32, s32, s32);
 extern s32 checkHookStatus(s32);
-extern void changeOccWithKihon(s32, u8 *, s32, s32);
+extern void changeOccWithKihon(s32, Unit *, s32, s32);
 
-void UnitLogic_Think34_ShipAnchorOrExit(u8 *obj) {
+void UnitLogic_Think34_ShipAnchorOrExit(Unit *obj) {
     s32 r5;
-    u8 *g = data_ov000_0204d468;
+    BattleState *g = gBattle;
 
-    if ((*(u32 *) (g + 0x8C) & 2) == 2) {
+    if ((g->scriptFlags & 2) == 2) {
         SetDestination(obj, 0x13, 0x27);
         return;
     }
-    if (((u32) * (u16 *) (obj + 0xA8) << 16) >> 30 == 2) {
+    if (obj->anchorState == 2) {
         return;
     }
     researchHookObj(obj);

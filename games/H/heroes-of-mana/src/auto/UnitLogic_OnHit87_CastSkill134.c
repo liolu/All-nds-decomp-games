@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-M2C_UNK ActionWazaByLogic(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+s32 ActionWazaByLogic(s32, s32, s32, s32);
 
-void UnitLogic_OnHit87_CastSkill134(M2C_UNK arg0) {
-    ActionWazaByLogic(arg0, 0xE, 0x134, -1);
+void UnitLogic_OnHit87_CastSkill134(s32 unit) {
+    ActionWazaByLogic(unit, 0xE, 0x134, -1);
 }

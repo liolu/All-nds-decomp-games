@@ -1,5 +1,4 @@
 /* compiler: 1.2/sp3 */
-/* near start: 4 diffs with profile "1.2/sp3" */
 typedef struct {
     long long a;
     long long b;

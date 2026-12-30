@@ -1,89 +1,89 @@
 #include "m2c.h"
 
 typedef struct {
-    u32 p0 : 8;
-    u32 b8 : 1;
-    u32 p1 : 23;
-} F8;
+    u32 pressedButton : 8;
+    u32 isScrolling : 1;
+    u32 unk_9 : 23;
+} ScrollFlags;
 typedef struct {
-    u8 max;
-    u8 cur;
-    s16 off;
-    u8 pad0[4];
-    F8 f8;
-    u8 pad1[0x12 - 0xc];
-    s16 h12;
-} O;
+    u8 totalRows;
+    u8 topRow;
+    s16 scrollY;
+    u8 unk_4[4];
+    ScrollFlags flags;
+    u8 unk_C[0x12 - 0xc];
+    s16 visibleRows;
+} Scrollbar;
 
 void Option_RenderEventRowName(s32, s32, s32);
 void Option_RunFrame(void);
 
-s32 Option_ScrollListLine(s32 cmd, O *o) {
+s32 Option_ScrollListLine(s32 button, Scrollbar *bar) {
     s32 i;
 
-    switch (cmd) {
+    switch (button) {
         case 0x2b:
-            if (o->cur == 0) {
+            if (bar->topRow == 0) {
                 return 0;
             }
-            o->f8.b8 = 1;
-            o->cur--;
+            bar->flags.isScrolling = 1;
+            bar->topRow--;
             Option_RenderEventRowName(0, 0, 0);
-            o->off = -0x18;
+            bar->scrollY = -0x18;
             for (i = 0; i < 0x18; i += 4) {
                 Option_RunFrame();
-                o->off += 4;
+                bar->scrollY += 4;
             }
-            o->f8.b8 = 0;
-            o->off   = 0;
-            if (o->cur == 0) {
+            bar->flags.isScrolling = 0;
+            bar->scrollY           = 0;
+            if (bar->topRow == 0) {
                 return 0;
             }
             break;
         case 0x2c:
-            if (o->cur + o->h12 >= o->max) {
+            if (bar->topRow + bar->visibleRows >= bar->totalRows) {
                 return 0;
             }
-            o->f8.b8 = 1;
+            bar->flags.isScrolling = 1;
             Option_RenderEventRowName(0xb, 0, 0);
             for (i = 0; i < 0x18; i += 4) {
                 Option_RunFrame();
-                o->off -= 4;
+                bar->scrollY -= 4;
             }
-            o->cur++;
-            o->off   = 0;
-            o->f8.b8 = 0;
-            if (o->cur + o->h12 >= o->max) {
+            bar->topRow++;
+            bar->scrollY           = 0;
+            bar->flags.isScrolling = 0;
+            if (bar->topRow + bar->visibleRows >= bar->totalRows) {
                 return 0;
             }
             break;
         case 0:
-            if (o->cur == 0) {
+            if (bar->topRow == 0) {
                 return 0;
             }
-            o->f8.b8 = 1;
+            bar->flags.isScrolling = 1;
             for (i = 0; i < 0x10; i += 4) {
                 Option_RunFrame();
-                o->off -= 4;
+                bar->scrollY -= 4;
             }
-            o->f8.b8 = 0;
-            o->cur--;
-            if (o->cur == 0) {
+            bar->flags.isScrolling = 0;
+            bar->topRow--;
+            if (bar->topRow == 0) {
                 return 0;
             }
             break;
         case 1:
-            if (o->cur + o->h12 >= o->max) {
+            if (bar->topRow + bar->visibleRows >= bar->totalRows) {
                 return 0;
             }
-            o->f8.b8 = 1;
+            bar->flags.isScrolling = 1;
             for (i = 0; i < 0x10; i += 4) {
                 Option_RunFrame();
-                o->off += 4;
+                bar->scrollY += 4;
             }
-            o->cur++;
-            o->f8.b8 = 0;
-            if (o->cur + o->h12 >= o->max) {
+            bar->topRow++;
+            bar->flags.isScrolling = 0;
+            if (bar->topRow + bar->visibleRows >= bar->totalRows) {
                 return 0;
             }
             break;

@@ -1,24 +1,24 @@
 #include "m2c.h"
 
-M2C_UNK OS_Terminate();
+s32 OS_Terminate();
 
-M2C_UNK CARD_TerminateForPulledOut();
+s32 CARD_TerminateForPulledOut();
 
-extern M2C_UNK CARDi_IsPulledOutFlag;
+extern s32 CARDi_IsPulledOutFlag;
 
-void CARDi_PulledOutCallback(s32 arg0, s32 arg1) {
-    s32 var_r0;
+void CARDi_PulledOutCallback(s32 tag, s32 data) {
+    s32 terminate;
 
-    if ((arg1 & 0x3F) == 0x11) {
+    if ((data & 0x3F) == 0x11) {
         if (M2C_FIELD(&CARDi_IsPulledOutFlag, s32 *, 0) != 0) {
             return;
         }
-        var_r0                                      = 1;
+        terminate                                   = 1;
         M2C_FIELD(&CARDi_IsPulledOutFlag, s32 *, 0) = 1;
         if (M2C_FIELD(&CARDi_IsPulledOutFlag, s32(**)(), 4) != NULL) {
-            var_r0 = M2C_FIELD(&CARDi_IsPulledOutFlag, s32(**)(), 4)();
+            terminate = M2C_FIELD(&CARDi_IsPulledOutFlag, s32(**)(), 4)();
         }
-        if (var_r0 == 0) {
+        if (terminate == 0) {
             return;
         }
         CARD_TerminateForPulledOut();

@@ -1,19 +1,19 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-s32 gpiGetProfile(void **, M2C_UNK, void **); /* extern */
+s32 gpiGetProfile(void **, s32, void **);
 
-s32 gpIsBuddy(void **arg0, M2C_UNK arg1) {
-    void *sp0;
-    void *temp_r2;
+s32 gpIsBuddy(void **connection, s32 profileId) {
+    void *profile;
+    void *iconnection;
 
-    if ((arg0 == NULL) || (temp_r2 = *arg0, (temp_r2 == NULL))) {
+    if ((connection == NULL) || (iconnection = *connection, (iconnection == NULL))) {
         return 0;
     }
-    if (M2C_FIELD(temp_r2, s32 *, 0x108) != 0) {
+    if (M2C_FIELD(iconnection, s32 *, 0x108) != 0) {
         return 0;
     }
-    if ((gpiGetProfile(arg0, arg1, &sp0) != 0) && (M2C_FIELD(sp0, s32 *, 8) != 0)) {
+    if ((gpiGetProfile(connection, profileId, &profile) != 0) && (M2C_FIELD(profile, s32 *, 8) != 0)) {
         return 1;
     }
     return 0;

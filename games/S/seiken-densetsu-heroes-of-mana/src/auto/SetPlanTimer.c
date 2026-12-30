@@ -1,8 +1,7 @@
 /* compiler: 1.2/sp2p3 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-extern void *data_ov000_0204d468;
-
-void SetPlanTimer(M2C_UNK arg0) {
-    M2C_FIELD(data_ov000_0204d468, s32 *, 0xDC) = (s32) (arg0 * 0x3C);
+void SetPlanTimer(s32 seconds) {
+    gBattle->scenarioTimer = seconds * 0x3C;
 }

@@ -17,13 +17,13 @@ typedef struct A {
 s32 parse_record(void *);
 void parse_record_in_buf(void *, s32);
 s32 tcp_read_raw_nbytes(s32, s32, void *);
-extern void (*data_ov123_020df210)(s32);
+extern void (*sCpsFree)(s32);
 
 s32 CPSi_SslRead(s32 *out, A *a) {
     S *s = a->p;
     if (s->f824 != 0 && s->f456 == 0) {
         if (tcp_read_raw_nbytes(s->f824 + s->f82c, s->f828 - s->f82c, a) != 0) {
-            data_ov123_020df210(s->f824);
+            sCpsFree(s->f824);
             s->f824 = 0;
             *out    = 0;
             return 0;

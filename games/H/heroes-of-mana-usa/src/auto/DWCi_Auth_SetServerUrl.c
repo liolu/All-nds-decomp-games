@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-extern s32 data_ov123_020dbeec;
+extern s32 sDwcAuthConfig;
 
-void DWCi_Auth_SetServerUrl(s32 arg0) {
-    data_ov123_020dbeec = arg0;
+void DWCi_Auth_SetServerUrl(s32 url) {
+    sDwcAuthConfig = url;
 }

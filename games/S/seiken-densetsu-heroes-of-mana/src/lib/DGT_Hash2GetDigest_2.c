@@ -12,10 +12,10 @@ typedef struct UnkSha1Context {
     u32 unk_60[2];
 } UnkSha1Context;
 typedef void (*UnkSha1BlockFunc)(UnkSha1Context *context, const void *data, u32 len);
-extern UnkSha1BlockFunc data_02037afc;
+extern UnkSha1BlockFunc sDayOfYearTable;
 extern void MIi_CpuClear32(u32 value, void *dest, u32 size);
 extern void DGT_Hash2GetDigest(UnkSha1Context *context, u8 *digest);
-extern UnkSha1BlockFunc data_02037afc;
+extern UnkSha1BlockFunc sDayOfYearTable;
 
 /* func_0205f2e0 from https://github.com/GoldieLeGenie/DQIV-DECOMP libs/NitroSDK/src/math/math_sha1.c (license: none), reused
  * by tools/donor_match.py */
@@ -39,7 +39,7 @@ void DGT_Hash2GetDigest(UnkSha1Context *context, u8 *digest) {
             for (; i < 16; i++) {
                 words[i] = 0;
             }
-            data_02037afc(context, words, 64);
+            sDayOfYearTable(context, words, 64);
             i = 0;
         }
         for (; i < 14; i++) {
@@ -60,7 +60,7 @@ void DGT_Hash2GetDigest(UnkSha1Context *context, u8 *digest) {
             bytes[57]      = (u8) (high >> 16);
             bytes[56]      = (u8) (high >> 24);
         }
-        data_02037afc(context, words, 64);
+        sDayOfYearTable(context, words, 64);
     }
 
     {

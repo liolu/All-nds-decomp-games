@@ -1,30 +1,30 @@
 /* compiler: 1.2/sp2p3 -thumb */
 #include "m2c.h"
 
-void *WifiSetup_GetPacketPayload(u8 *arg0, s32 *arg1, s32 *arg2) {
+void *WifiSetup_GetPacketPayload(u8 *packet, s32 *outType, s32 *outLength) {
     u32 sum;
     u8 *end;
     u8 *p;
-    u16 h;
-    u16 want;
+    u16 raw;
+    u16 checksum;
 
-    sum   = 0;
-    h     = *(u16 *) arg0;
-    *arg1 = (u16) (((h >> 8) & 0xFF) | ((h << 8) & 0xFF00));
-    h     = *(u16 *) (arg0 + 2);
-    *arg2 = (u16) (((h >> 8) & 0xFF) | ((h << 8) & 0xFF00));
-    end   = arg0 + 6 + *arg2;
-    p     = arg0;
+    sum        = 0;
+    raw        = *(u16 *) packet;
+    *outType   = (u16) (((raw >> 8) & 0xFF) | ((raw << 8) & 0xFF00));
+    raw        = *(u16 *) (packet + 2);
+    *outLength = (u16) (((raw >> 8) & 0xFF) | ((raw << 8) & 0xFF00));
+    end        = packet + 6 + *outLength;
+    p          = packet;
     if (p < end) {
         do {
             sum += *p;
             p += 1;
         } while (p < end);
     }
-    h    = *(u16 *) end;
-    want = (u16) (((h >> 8) & 0xFF) | ((h << 8) & 0xFF00));
-    if ((u16) sum != want) {
+    raw      = *(u16 *) end;
+    checksum = (u16) (((raw >> 8) & 0xFF) | ((raw << 8) & 0xFF00));
+    if ((u16) sum != checksum) {
         return 0;
     }
-    return arg0 + 6;
+    return packet + 6;
 }

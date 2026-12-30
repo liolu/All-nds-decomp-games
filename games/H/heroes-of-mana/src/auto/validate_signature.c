@@ -1,5 +1,4 @@
 /* compiler: 1.2/sp2p3 */
-/* near start: 3 diffs with profile "1.2/sp2p3" */
 #include "m2c.h"
 
 typedef struct {
@@ -10,8 +9,8 @@ typedef struct {
     s32 f10;
 } B;
 
-extern u8 *(*data_ov123_020df1e4)(s32);
-extern void (*data_ov123_020df210)(u8 *);
+extern u8 *(*sCpsAlloc)(s32);
+extern void (*sCpsFree)(u8 *);
 
 void CPSi_big_from_char(u8 *, s32, s32, s32);
 s32 enter_computebound(void);
@@ -36,7 +35,7 @@ s32 validate_signature(u8 *a, B *b) {
         return 2;
     }
     n  = (b->f4 * 2) / 2;
-    p6 = data_ov123_020df1e4(n * 8);
+    p6 = sCpsAlloc(n * 8);
     if (p6 == 0) {
         return 2;
     }
@@ -70,6 +69,6 @@ s32 validate_signature(u8 *a, B *b) {
             res = 2;
         }
     }
-    data_ov123_020df210(p6);
+    sCpsFree(p6);
     return res;
 }

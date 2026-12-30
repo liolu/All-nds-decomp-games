@@ -1,4 +1,4 @@
-#include "m2c.h"
+#include "game_state.h"
 
 void OS_SleepThread(s32);
 void InitializeKuniAndUnit(void);
@@ -45,37 +45,21 @@ void EndScriptRoutine(void);
 typedef struct {
     s32 w[7];
 } Copy7;
-typedef struct {
-    u8 pad0[0x8C];
-    u32 w8C;
-    s32 w90;
-    u8 pad94[0x3C];
-    u32 f0 : 5;
-    u32 f5 : 1;
-    u32 f6 : 7;
-    u32 f13 : 4;
-    u32 f17 : 15;
-    u32 step : 16;
-    u32 stepHi : 16;
-    u8 padD8[0x688];
-    u32 w760;
-} SceneWork;
-extern SceneWork *data_ov000_02051548;
-extern Copy7 data_ov058_020d080c;
-extern Copy7 data_ov058_020d0828;
+extern Copy7 gScenario53PartyXTable;
+extern Copy7 gScenario53PartyZTable;
 
 void Scenario53_Main(void) {
-    Copy7 sp5C = data_ov058_020d080c;
-    Copy7 sp40 = data_ov058_020d0828;
-    s32 a      = 0;
+    Copy7 partyX = gScenario53PartyXTable;
+    Copy7 partyZ = gScenario53PartyZTable;
+    s32 a        = 0;
 
     for (;;) {
-        switch (data_ov000_02051548->step) {
+        switch (gBattle->step) {
             default:
                 InitializeOtherKuniAndUnit();
-                if (data_ov000_02051548->f5 != 0) {
+                if (gBattle->flag_D0_5) {
                     InitializeKuniAndUnit();
-                    data_ov000_02051548->w90 = 0x1A;
+                    gBattle->storyProgress = 0x1A;
                     SG_setParty();
                 }
                 Routine_FadeOutAll();
@@ -91,12 +75,12 @@ void Scenario53_Main(void) {
                 MTG_BGM_FadeOutAndChange(0x28);
                 ObjSet_allclear();
                 SetUpCarisumaSally();
-                data_ov000_02051548->f13 = 3;
+                gBattle->mode_D0_13 = 3;
                 Routine_SetEvPosMode(2);
                 SelectCarisumaChar();
                 Routine_SetEvPos(0);
                 WaitSyncCounter(0xA);
-                MTG_CarisumaPosArrange(&sp5C, &sp40);
+                MTG_CarisumaPosArrange(&partyX, &partyZ);
                 WaitSyncCounter(0xA);
                 CameraMoveAndWait(1, 0, 0x12, 6, 0x3E8, 0x1C2, 0xBE);
                 SetPlanTimer(0x1E0);
@@ -112,28 +96,28 @@ void Scenario53_Main(void) {
                 EventDurringTitle(0x14B5);
             case 0x14B5:
                 if (GetUnitStatus(0xB) == 0) {
-                    data_ov000_02051548->step = 0x1510;
+                    gBattle->step = 0x1510;
                     continue;
                 }
                 if (CheckAllDeathStatusRect(0, 0xA) != 0) {
-                    data_ov000_02051548->step = 0x1512;
+                    gBattle->step = 0x1512;
                     continue;
                 }
                 if (GetPlanTimer() > 0x1E0) {
-                    data_ov000_02051548->step = 0x1514;
+                    gBattle->step = 0x1514;
                     continue;
                 }
                 if (CheckAllDeathStatusRect(0xF06, 0xF0A) != 0) {
-                    data_ov000_02051548->step = 0x1516;
+                    gBattle->step = 0x1516;
                     continue;
                 }
                 if (GetClearTimer() > 0x2D0 && a == 0) {
                     a = 1;
                     Scenario53_SetEnemyAiOrder(3);
                 }
-                data_ov000_02051548->w760 &= ~1;
+                gBattle->scriptAwake = 0;
                 OS_SleepThread(0);
-                data_ov000_02051548->step = 0x14B5;
+                gBattle->step = 0x14B5;
                 continue;
             case 0x1510:
                 MTG_StartEvent();

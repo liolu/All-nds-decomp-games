@@ -1,31 +1,49 @@
 #include "m2c.h"
 
-s32 FS_FindArchive(void *, s32);                    /* extern */
-s32 FS_OpenFileDirect(M2C_UNK *, s32, s32, s32, s32); /* extern */
-M2C_UNK OS_Terminate();                            /* extern */
-M2C_UNK FS_InitFile(M2C_UNK *);                   /* extern */
-M2C_UNK FS_CloseFile(M2C_UNK *);                   /* extern */
-s32 FS_ReadFile(M2C_UNK *, s32, s32);             /* extern */
+typedef struct MBiSegment {
+    s32 romOffset;
+    s32 length;
+    s32 buffer;
+    s32 state;
+} MBiSegment;
 
-void MBi_ReloadCache(void *arg0) {
-    u8 sp4[0x48];
-    void *temp_r4;
-    void *temp_r5;
-    s32 temp_r5_2;
+typedef struct MBiArchiveName {
+    u8 pad_0[0x10];
+    u8 name[0x4];
+    s32 nameLength;
+} MBiArchiveName;
 
-    temp_r5 = M2C_FIELD(arg0, void **, 0x14);
-    temp_r4 = M2C_FIELD(arg0, void **, 0x10);
-    FS_InitFile((M2C_UNK *) sp4);
-    temp_r5_2 = M2C_FIELD(temp_r4, s32 *, 0);
-    if (FS_OpenFileDirect((M2C_UNK *) sp4, FS_FindArchive(temp_r5 + 0x10, M2C_FIELD(temp_r5, s32 *, 0x14)), temp_r5_2,
-                          temp_r5_2 + M2C_FIELD(temp_r4, s32 *, 4), -1) != 0) {
-        if (M2C_FIELD(temp_r4, s32 *, 4) ==
-            FS_ReadFile((M2C_UNK *) sp4, M2C_FIELD(temp_r4, s32 *, 8), M2C_FIELD(temp_r4, s32 *, 4))) {
-            M2C_FIELD(temp_r4, s32 *, 0xC) = 2;
+typedef struct MBiCache {
+    u8 pad_0[0x10];
+    MBiSegment *segment;
+    MBiArchiveName *source;
+} MBiCache;
+
+s32 FS_FindArchive(void *, s32);
+s32 FS_OpenFileDirect(s32 *, s32, s32, s32, s32);
+s32 OS_Terminate();
+s32 FS_InitFile(s32 *);
+s32 FS_CloseFile(s32 *);
+s32 FS_ReadFile(s32 *, s32, s32);
+
+void MBi_ReloadCache(MBiCache *cache) {
+    u8 file[0x48];
+    MBiSegment *segment;
+    MBiArchiveName *source;
+    s32 romOffset;
+
+    source  = cache->source;
+    segment = cache->segment;
+    FS_InitFile((s32 *) file);
+    romOffset = segment->romOffset;
+    if (FS_OpenFileDirect((s32 *) file, FS_FindArchive(source->name, source->nameLength), romOffset,
+                          romOffset + segment->length, -1) != 0) {
+        if (segment->length == FS_ReadFile((s32 *) file, segment->buffer, segment->length)) {
+            segment->state = 2;
         }
-        FS_CloseFile((M2C_UNK *) sp4);
+        FS_CloseFile((s32 *) file);
     }
-    if (M2C_FIELD(temp_r4, s32 *, 0xC) == 2) {
+    if (segment->state == 2) {
         return;
     }
     OS_Terminate();

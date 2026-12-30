@@ -31,30 +31,30 @@ typedef struct Src {
     int p2c;
     int p30;
 } Src;
-extern Dst data_ov123_020e0a8c;
-extern int data_ov123_020e0a5c;
-extern int data_ov123_020e0a60;
+extern Dst sSocStartupConfig;
+extern int sSocFree;
+extern int sSocAlloc;
 extern void FreeFunc_SOCL(void);
 extern void AllocFunc_SOCL(void);
 extern void SOCL_Startup(Dst *);
-void SOC_Startup(Src *arg0) {
-    data_ov123_020e0a8c.f0 = (arg0->pc == 1) ? 1 : 0;
-    data_ov123_020e0a8c.f4 = ((arg0->p10 >> 24) & 0xff) | ((arg0->p10 >> 8) & 0xff00) | ((arg0->p10 << 8) & 0xff0000) |
-                             ((arg0->p10 << 24) & 0xff000000);
-    data_ov123_020e0a8c.f8 = ((arg0->p14 >> 24) & 0xff) | ((arg0->p14 >> 8) & 0xff00) | ((arg0->p14 << 8) & 0xff0000) |
-                             ((arg0->p14 << 24) & 0xff000000);
-    data_ov123_020e0a8c.fc = ((arg0->p18 >> 24) & 0xff) | ((arg0->p18 >> 8) & 0xff00) | ((arg0->p18 << 8) & 0xff0000) |
-                             ((arg0->p18 << 24) & 0xff000000);
-    data_ov123_020e0a8c.f10 = ((arg0->p1c >> 24) & 0xff) | ((arg0->p1c >> 8) & 0xff00) | ((arg0->p1c << 8) & 0xff0000) |
-                              ((arg0->p1c << 24) & 0xff000000);
-    data_ov123_020e0a8c.f14 = ((arg0->p20 >> 24) & 0xff) | ((arg0->p20 >> 8) & 0xff00) | ((arg0->p20 << 8) & 0xff0000) |
-                              ((arg0->p20 << 24) & 0xff000000);
-    data_ov123_020e0a8c.f18 = AllocFunc_SOCL;
-    data_ov123_020e0a8c.f1c = FreeFunc_SOCL;
-    data_ov123_020e0a60     = arg0->p4;
-    data_ov123_020e0a5c     = arg0->p8;
-    data_ov123_020e0a8c.f20 = 0x40;
-    data_ov123_020e0a8c.f30 = arg0->p2c;
-    data_ov123_020e0a8c.f34 = arg0->p30;
-    SOCL_Startup(&data_ov123_020e0a8c);
+void SOC_Startup(Src *config) {
+    sSocStartupConfig.f0 = (config->pc == 1) ? 1 : 0;
+    sSocStartupConfig.f4 = ((config->p10 >> 24) & 0xff) | ((config->p10 >> 8) & 0xff00) | ((config->p10 << 8) & 0xff0000) |
+                           ((config->p10 << 24) & 0xff000000);
+    sSocStartupConfig.f8 = ((config->p14 >> 24) & 0xff) | ((config->p14 >> 8) & 0xff00) | ((config->p14 << 8) & 0xff0000) |
+                           ((config->p14 << 24) & 0xff000000);
+    sSocStartupConfig.fc = ((config->p18 >> 24) & 0xff) | ((config->p18 >> 8) & 0xff00) | ((config->p18 << 8) & 0xff0000) |
+                           ((config->p18 << 24) & 0xff000000);
+    sSocStartupConfig.f10 = ((config->p1c >> 24) & 0xff) | ((config->p1c >> 8) & 0xff00) | ((config->p1c << 8) & 0xff0000) |
+                            ((config->p1c << 24) & 0xff000000);
+    sSocStartupConfig.f14 = ((config->p20 >> 24) & 0xff) | ((config->p20 >> 8) & 0xff00) | ((config->p20 << 8) & 0xff0000) |
+                            ((config->p20 << 24) & 0xff000000);
+    sSocStartupConfig.f18 = AllocFunc_SOCL;
+    sSocStartupConfig.f1c = FreeFunc_SOCL;
+    sSocAlloc             = config->p4;
+    sSocFree              = config->p8;
+    sSocStartupConfig.f20 = 0x40;
+    sSocStartupConfig.f30 = config->p2c;
+    sSocStartupConfig.f34 = config->p30;
+    SOCL_Startup(&sSocStartupConfig);
 }

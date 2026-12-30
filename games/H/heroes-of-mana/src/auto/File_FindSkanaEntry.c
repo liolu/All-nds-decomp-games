@@ -1,5 +1,5 @@
 #include "m2c.h"
-extern u8 data_02036744;
+extern u8 gSkanaFile;
 u32 *OS_AllocFromHeap(u32, s32, s32);
 void OS_Terminate(void);
 s32 FS_SeekFile(void *, s32, s32);
@@ -10,27 +10,27 @@ u32 File_FindSkanaEntry(s32 n, u32 *p, s32 *out) {
     u32 *buf;
     u32 off;
     buf = OS_AllocFromHeap(0, -1, 0x10);
-    if (FS_SeekFile(&data_02036744, (*p++) * 4 + 4, 0) == 0) {
+    if (FS_SeekFile(&gSkanaFile, (*p++) * 4 + 4, 0) == 0) {
         OS_Terminate();
     }
-    FS_ReadFile(&data_02036744, buf, 8);
+    FS_ReadFile(&gSkanaFile, buf, 8);
     *out = buf[1] - buf[0];
     cnt  = n - 1;
     off  = buf[0];
     i    = 0;
     if (cnt > 0) {
         do {
-            if (FS_SeekFile(&data_02036744, off, 0) == 0) {
+            if (FS_SeekFile(&gSkanaFile, off, 0) == 0) {
                 OS_Terminate();
             }
-            FS_ReadFile(&data_02036744, buf, 4);
+            FS_ReadFile(&gSkanaFile, buf, 4);
             if (buf[0] <= *p) {
                 *p = 0;
             }
-            if (FS_SeekFile(&data_02036744, off + ((*p++) * 4 + 4), 0) == 0) {
+            if (FS_SeekFile(&gSkanaFile, off + ((*p++) * 4 + 4), 0) == 0) {
                 OS_Terminate();
             }
-            FS_ReadFile(&data_02036744, buf, 8);
+            FS_ReadFile(&gSkanaFile, buf, 8);
             *out = buf[1] - buf[0];
             i++;
             off = buf[0];

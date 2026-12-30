@@ -1,52 +1,29 @@
+#include "game_state.h"
 #include "m2c.h"
-typedef struct {
-    u32 p0 : 11;
-    u32 kind : 8;
-    u32 p1 : 13;
-    u8 pad[0x12];
-    u16 idx;
-} U;
-typedef struct {
-    u8 pad[8];
-    u32 q0 : 19;
-    u32 mode : 3;
-    u32 q1 : 10;
-    u32 pad2;
-    u32 r0 : 18;
-    u32 chance : 7;
-    u32 r1 : 7;
-} E;
-typedef struct {
-    u8 pad[0xe8];
-    U *u;
-} O;
-typedef struct {
-    u8 pad[8];
-    E *tab;
-} T;
-extern T *data_0203673c;
-s32 GetUnitType(O *);
-s32 HowManyEnemyInSpWaza(O *);
+
+s32 GetUnitType(Unit *);
+s32 HowManyEnemyInSpWaza(Unit *);
 s32 GetRnd(void);
-s32 UnitLogic_Skill64_Chance40(O *o) {
-    s32 f;
-    s32 r;
-    if (GetUnitType(o) == 1) {
+s32 UnitLogic_Skill64_Chance40(Unit *unit) {
+    s32 alwaysRoll;
+    s32 roll;
+
+    if (GetUnitType(unit) == 1) {
         return 0;
     }
-    if (o->u->kind == 7) {
-        f = 1;
-    } else if (data_0203673c->tab[o->u->idx].mode == 1) {
-        f = 1;
+    if (unit->status->condition == 7) {
+        alwaysRoll = 1;
+    } else if (gGameData->attackParams[unit->status->specialAttackId_u16].attackKind == 1) {
+        alwaysRoll = 1;
     } else {
-        f = 0;
+        alwaysRoll = 0;
     }
-    if (f == 0 && HowManyEnemyInSpWaza(o) < 2) {
-        r = GetRnd();
-        return r % 100 <= 0x28;
+    if (alwaysRoll == 0 && HowManyEnemyInSpWaza(unit) < 2) {
+        roll = GetRnd();
+        return roll % 100 <= 0x28;
     }
-    r = GetRnd();
-    if ((u32) (r % 60) > data_0203673c->tab[o->u->idx].chance) {
+    roll = GetRnd();
+    if ((u32) (roll % 60) > gGameData->attackParams[unit->status->specialAttackId_u16].chance) {
         return 0;
     }
     return 1;

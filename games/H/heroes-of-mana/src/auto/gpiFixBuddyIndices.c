@@ -1,14 +1,14 @@
 #include "m2c.h"
 
-s32 gpiFixBuddyIndices(void *arg0, void *arg1, s32 arg2) {
-    s32 *temp_r1;
-    s32 temp_r0;
+s32 gpiFixBuddyIndices(void *connection, void *profile, s32 buddyIndex) {
+    s32 *buddyStatus;
+    s32 index;
 
-    temp_r1 = M2C_FIELD(arg1, s32 **, 8);
-    if (temp_r1 != NULL) {
-        temp_r0 = *temp_r1;
-        if (temp_r0 > arg2) {
-            *temp_r1 = temp_r0 - 1;
+    buddyStatus = M2C_FIELD(profile, s32 **, 8);
+    if (buddyStatus != NULL) {
+        index = *buddyStatus;
+        if (index > buddyIndex) {
+            *buddyStatus = index - 1;
         }
     }
     return 1;

@@ -1,221 +1,200 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
 typedef struct {
     s32 x;
     s32 y;
     s32 z;
-} Vec;
+} VecXYZ;
 
 typedef struct {
     s32 m[9];
 } Mtx33;
 
 typedef struct {
-    u32 id : 8;
-    u32 b8 : 1;
-    u32 b9 : 1;
-    u32 r10 : 22;
+    u32 ownerNo : 8;
+    u32 unk_0_8 : 1;
+    u32 unk_0_9 : 1;
+    u32 unk_0_10 : 22;
     u8 p04[0x1c - 0x4];
-    u16 x1c;
-    u16 x1e;
-    u16 x20;
-    u16 x22;
+    u16 yaw;
+    u16 pitch;
+    u16 elapsed;
+    u16 totalFrames;
     u8 p24[0x28 - 0x24];
-    s32 x28;
+    s32 startY;
     u8 p2c[0x30 - 0x2c];
-    s32 x30;
+    s32 endY;
     u8 p34[0x40 - 0x34];
-    s32 x40;
-    s32 x44;
-    s32 x48;
-    s16 x4c;
-    u16 x4e;
-    s16 x50;
+    s32 posX;
+    s32 posY;
+    s32 posZ;
+    s16 life;
+    u16 speed;
+    s16 waitFrames;
     u8 p52[0x60 - 0x52];
-    u16 x60;
-} Arm;
+    u16 animNo;
+} FlyArmWork;
 
 typedef struct {
-    s32 id;
-    u8 p4[4];
-    u32 r0 : 8;
+    s32 ownerNo;
+    u8 unk_4[4];
+    u32 unk_8_0 : 8;
     u32 type : 5;
-    u32 r13 : 19;
-} Kind;
+    u32 unk_8_13 : 19;
+} FlyArmShot;
 
 typedef struct {
-    Arm *w;
-    u32 f4;
-    Kind *k;
-} Fly;
+    FlyArmWork *arm;
+    u32 unk_4;
+    FlyArmShot *shot;
+} FlyArmEntry;
 
-typedef struct {
-    u32 on : 1;
-    u32 r1 : 31;
-    u8 p[0x10c];
-} Obj110;
+extern DisplayWork *gDisplay;
+extern s16 FX_SinCosTable_[];
 
-typedef struct {
-    s32 v;
-    u8 p[0x10c];
-} St_s32;
-
-typedef struct {
-    u8 p0[0x254];
-    u32 *tbl;
-} G48;
-
-typedef struct {
-    u8 p0[0xaf4];
-    s32 spd;
-} G4c;
-
-extern G48 *data_ov000_02051548;
-extern G4c *data_ov000_0205154c;
-extern s16 data_02030644[];
-extern Obj110 data_ov003_020b0cf0[];
-extern St_s32 data_ov003_020b0d30[];
-extern St_s32 data_ov003_020b0d38[];
-
-void SprendBomb(Fly *);
+void SprendBomb(FlyArmEntry *);
 u16 FX_Atan2Idx(s32, s32);
-void MTX_MultVec33(Vec *, Mtx33 *, Vec *);
-void CheckThereGrid(Fly *, s32, s32, s32);
+void MTX_MultVec33(VecXYZ *, Mtx33 *, VecXYZ *);
+void CheckThereGrid(FlyArmEntry *, s32, s32, s32);
 void MTX_RotX33_(Mtx33 *, s32, s32);
 void MTX_RotY33_(Mtx33 *, s32, s32);
-void SetFlyAnimation(Arm *, int, int);
+void SetFlyAnimation(FlyArmWork *, int, int);
 
-static inline s32 SinIdx(u16 a) {
-    return data_02030644[(a >> 4) * 2];
+static inline s32 SinIdx(u16 angle) {
+    return FX_SinCosTable_[(angle >> 4) * 2];
 }
 
-static inline s32 CosIdx(u16 a) {
-    return data_02030644[(a >> 4) * 2 + 1];
+static inline s32 CosIdx(u16 angle) {
+    return FX_SinCosTable_[(angle >> 4) * 2 + 1];
 }
 
-s32 Move_FlyArms(Fly *f) {
-    Vec v;
-    Vec mid;
-    Mtx33 m;
-    Vec out;
-    Arm *w;
+s32 Move_FlyArms(FlyArmEntry *entry) {
+    VecXYZ dirVec;
+    VecXYZ rotVec;
+    Mtx33 rotMtx;
+    VecXYZ moveVec;
+    FlyArmWork *arm;
     s32 y;
-    s32 a;
-    u32 *tbl;
+    s32 angle;
+    u32 *path;
     s32 base;
     u16 x4e;
-    s32 x22;
-    u16 x20;
-    s32 idx;
-    u16 b;
+    s32 totalFrames;
+    u16 elapsed;
+    s32 ownerNo;
+    u16 orbitAngle;
 
-    w = f->w;
-    if (w->x50 != 0) {
-        w->x50 = w->x50 - data_ov000_0205154c->spd;
-        if (w->x50 > 0) {
+    arm = entry->arm;
+    if (arm->waitFrames != 0) {
+        arm->waitFrames -= gDisplay->frameStep;
+        if (arm->waitFrames > 0) {
             return 1;
         }
     }
-    w->x50 = 0;
-    w->x20 += data_ov000_0205154c->spd;
-    switch (f->k->type) {
+    arm->waitFrames = 0;
+    arm->elapsed += gDisplay->frameStep;
+    switch (entry->shot->type) {
         case 0:
         case 7:
-            w->x4c = w->x4c - data_ov000_0205154c->spd;
-            if (w->x4c <= 0) {
-                if (f->k->type == 7) {
-                    SprendBomb(f);
+            arm->life -= gDisplay->frameStep;
+            if (arm->life <= 0) {
+                if (entry->shot->type == 7) {
+                    SprendBomb(entry);
                 }
                 return 0;
             }
-            x22 = w->x22;
-            x20 = w->x20;
-            tbl = data_ov000_02051548->tbl;
-            y   = w->x28;
-            y += (w->x4e * (x22 * ((tbl[(x20 << 8) / x22] >> 8) * 0x6000 / (tbl[127] >> 8)))) / 114800;
-            y += (w->x30 - w->x28) * x20 / x22;
-            w->x1e = (u32) (FX_Atan2Idx(w->x4e * data_ov000_0205154c->spd, y - w->x44) * 1200) >> 16;
-            v.x    = 0;
-            v.y    = 0;
-            v.z    = -w->x4e;
-            a      = (-w->x1c << 16) / 1200;
-            MTX_RotY33_(&m, SinIdx(a), CosIdx(a));
-            MTX_MultVec33(&v, &m, &out);
-            CheckThereGrid(f, w->x40 + out.x * data_ov000_0205154c->spd / 4, y, w->x48 + out.z * data_ov000_0205154c->spd / 4);
-            CheckThereGrid(f, w->x40 + out.x * data_ov000_0205154c->spd / 2, y, w->x48 + out.z * data_ov000_0205154c->spd / 2);
-            CheckThereGrid(f, w->x40 + out.x * data_ov000_0205154c->spd * 3 / 4, y,
-                           w->x48 + out.z * data_ov000_0205154c->spd * 3 / 4);
-            w->x40 += out.x * data_ov000_0205154c->spd;
-            w->x48 += out.z * data_ov000_0205154c->spd;
-            w->x44 = y;
+            totalFrames = arm->totalFrames;
+            elapsed     = arm->elapsed;
+            path        = gBattle->flyArmPath;
+            y           = arm->startY;
+            y += (arm->speed * (totalFrames * ((path[(elapsed << 8) / totalFrames] >> 8) * 0x6000 / (path[127] >> 8)))) /
+                 114800;
+            y += (arm->endY - arm->startY) * elapsed / totalFrames;
+            arm->pitch = (u32) (FX_Atan2Idx(arm->speed * gDisplay->frameStep, y - arm->posY) * 1200) >> 16;
+            dirVec.x   = 0;
+            dirVec.y   = 0;
+            dirVec.z   = -arm->speed;
+            angle      = (-arm->yaw << 16) / 1200;
+            MTX_RotY33_(&rotMtx, SinIdx(angle), CosIdx(angle));
+            MTX_MultVec33(&dirVec, &rotMtx, &moveVec);
+            CheckThereGrid(entry, arm->posX + moveVec.x * gDisplay->frameStep / 4, y,
+                           arm->posZ + moveVec.z * gDisplay->frameStep / 4);
+            CheckThereGrid(entry, arm->posX + moveVec.x * gDisplay->frameStep / 2, y,
+                           arm->posZ + moveVec.z * gDisplay->frameStep / 2);
+            CheckThereGrid(entry, arm->posX + moveVec.x * gDisplay->frameStep * 3 / 4, y,
+                           arm->posZ + moveVec.z * gDisplay->frameStep * 3 / 4);
+            arm->posX += moveVec.x * gDisplay->frameStep;
+            arm->posZ += moveVec.z * gDisplay->frameStep;
+            arm->posY = y;
             break;
         case 1:
         case 5:
-            w->x4c = w->x4c - data_ov000_0205154c->spd;
-            a      = (-w->x1e << 16) / 1200;
-            MTX_RotX33_(&m, SinIdx(a), CosIdx(a));
-            v.x = 0;
-            v.y = w->x4e * data_ov000_0205154c->spd;
-            v.z = 0;
-            MTX_MultVec33(&v, &m, &mid);
-            a = (-w->x1c << 16) / 1200;
-            MTX_RotY33_(&m, SinIdx(a), CosIdx(a));
-            MTX_MultVec33(&mid, &m, &out);
-            CheckThereGrid(f, w->x40 + out.x / 4, w->x44 + out.y / 4, w->x48 + out.z / 4);
-            CheckThereGrid(f, w->x40 + out.x / 2, w->x44 + out.y / 2, w->x48 + out.z / 2);
-            CheckThereGrid(f, w->x40 + out.x * 3 / 4, w->x44 + out.y * 3 / 4, w->x48 + out.z * 3 / 4);
-            w->x40 += out.x;
-            w->x44 += out.y;
-            w->x48 += out.z;
-            if (w->x4c <= 0) {
+            arm->life -= gDisplay->frameStep;
+            angle = (-arm->pitch << 16) / 1200;
+            MTX_RotX33_(&rotMtx, SinIdx(angle), CosIdx(angle));
+            dirVec.x = 0;
+            dirVec.y = arm->speed * gDisplay->frameStep;
+            dirVec.z = 0;
+            MTX_MultVec33(&dirVec, &rotMtx, &rotVec);
+            angle = (-arm->yaw << 16) / 1200;
+            MTX_RotY33_(&rotMtx, SinIdx(angle), CosIdx(angle));
+            MTX_MultVec33(&rotVec, &rotMtx, &moveVec);
+            CheckThereGrid(entry, arm->posX + moveVec.x / 4, arm->posY + moveVec.y / 4, arm->posZ + moveVec.z / 4);
+            CheckThereGrid(entry, arm->posX + moveVec.x / 2, arm->posY + moveVec.y / 2, arm->posZ + moveVec.z / 2);
+            CheckThereGrid(entry, arm->posX + moveVec.x * 3 / 4, arm->posY + moveVec.y * 3 / 4, arm->posZ + moveVec.z * 3 / 4);
+            arm->posX += moveVec.x;
+            arm->posY += moveVec.y;
+            arm->posZ += moveVec.z;
+            if (arm->life <= 0) {
                 return 0;
             }
             break;
         case 4:
-            w->x4c = w->x4c - data_ov000_0205154c->spd;
-            if (w->x4c <= 0) {
+            arm->life -= gDisplay->frameStep;
+            if (arm->life <= 0) {
                 return 0;
             }
-            b   = (-w->x1c << 16) / 1200;
-            idx = w->id;
-            if (!data_ov003_020b0cf0[idx].on) {
+            orbitAngle = (-arm->yaw << 16) / 1200;
+            ownerNo    = arm->ownerNo;
+            if (!gUnits[ownerNo].active) {
                 return 0;
             }
-            w->x40 = data_ov003_020b0d30[idx].v + ((CosIdx((w->x20 << 10) + b) << 14) >> 12);
-            w->x48 = data_ov003_020b0d38[w->id].v + ((SinIdx((w->x20 << 10) + b) << 14) >> 12);
+            arm->posX = gUnitPosX[ownerNo].pos + ((CosIdx((arm->elapsed << 10) + orbitAngle) << 14) >> 12);
+            arm->posZ = gUnitPosZ[arm->ownerNo].pos + ((SinIdx((arm->elapsed << 10) + orbitAngle) << 14) >> 12);
             break;
         case 2:
         case 3:
-            switch (w->x4e) {
+            switch (arm->speed) {
                 case 0:
                 case 4:
-                    CheckThereGrid(f, w->x40 + 0x4000, w->x44, w->x48);
-                    CheckThereGrid(f, w->x40 - 0x4000, w->x44, w->x48);
+                    CheckThereGrid(entry, arm->posX + 0x4000, arm->posY, arm->posZ);
+                    CheckThereGrid(entry, arm->posX - 0x4000, arm->posY, arm->posZ);
                     break;
                 case 2:
                 case 6:
-                    CheckThereGrid(f, w->x40, w->x44, w->x48 + 0x4000);
-                    CheckThereGrid(f, w->x40, w->x44, w->x48 - 0x4000);
+                    CheckThereGrid(entry, arm->posX, arm->posY, arm->posZ + 0x4000);
+                    CheckThereGrid(entry, arm->posX, arm->posY, arm->posZ - 0x4000);
                     break;
             }
         case 6:
-            if (w->b8) {
-                if (w->x4c > 0) {
-                    w->x4c--;
+            if (arm->unk_0_8) {
+                if (arm->life > 0) {
+                    arm->life--;
                 }
-                if (w->x4c <= 0) {
-                    CheckThereGrid(f, w->x40, w->x44, w->x48);
+                if (arm->life <= 0) {
+                    CheckThereGrid(entry, arm->posX, arm->posY, arm->posZ);
                     return 0;
                 }
-                SetFlyAnimation(w, w->x60, 0);
-                w->b9 = 1;
+                SetFlyAnimation(arm, arm->animNo, 0);
+                arm->unk_0_9 = 1;
             }
             break;
     }
-    if (!data_ov003_020b0cf0[f->k->id].on) {
+    if (!gUnits[entry->shot->ownerNo].active) {
         return 0;
     }
-    CheckThereGrid(f, w->x40, w->x44, w->x48);
+    CheckThereGrid(entry, arm->posX, arm->posY, arm->posZ);
     return 1;
 }

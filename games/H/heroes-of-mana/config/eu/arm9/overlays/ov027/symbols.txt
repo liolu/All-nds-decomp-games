@@ -15,4 +15,4 @@ Scenario22_DefeatBossWithMessage kind:function(arm,size=0xac) addr:0x020d0b2c
 Scenario22_LightningFlashAndShake kind:function(arm,size=0x94) addr:0x020d0bd8
 Scenario22_SpawnUnitF16At kind:function(arm,size=0xb4) addr:0x020d0c6c
 Scenario22_Main kind:function(arm,size=0x181c) addr:0x020d0d20
-data_ov027_020d253c kind:data(any) addr:0x020d253c
+gScenario22MemberPosTable kind:data(any) addr:0x020d253c

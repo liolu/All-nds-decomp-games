@@ -1,12 +1,12 @@
 #include "m2c.h"
 
-extern M2C_UNK OSi_ThreadInfo;
+extern s32 OSi_ThreadInfo;
 
 void CPS_SocRelease(void) {
-    s32 *temp_r1;
+    s32 *soc;
 
-    temp_r1 = M2C_FIELD(M2C_FIELD(&OSi_ThreadInfo, void **, 4), s32 **, 0xA4);
-    if (temp_r1 != NULL) {
-        *temp_r1 = 0;
+    soc = M2C_FIELD(M2C_FIELD(&OSi_ThreadInfo, void **, 4), s32 **, 0xA4);
+    if (soc != NULL) {
+        *soc = 0;
     }
 }

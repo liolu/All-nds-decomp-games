@@ -71,7 +71,7 @@ u8 *_Z23FindMostRecentExceptionP12ThrowContextP13ExceptionInfo(R *r, A *a) {
                 ((s32 *) r)[0] = *(s32 *) (q + 4);
                 ((s32 *) r)[1] = *(s32 *) (p + off);
                 ((s32 *) r)[2] = 0;
-                ((s32 *) r)[3] = (s32) q;
+                ((s32 *) r)[3] = q;
                 return q;
         }
     }

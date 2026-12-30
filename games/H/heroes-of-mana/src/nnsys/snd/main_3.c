@@ -1,27 +1,35 @@
 #include "m2c.h"
 
-M2C_UNK StrmCallback(void *, M2C_UNK);
+typedef struct NNSSndStrm {
+    u8 pad_0[0x24];
+    s32 flags;
+    u8 pad_28[0x10];
+    s32 pendingCount;
+    u8 pad_3C[0x4];
+    s32 alarmNo;
+    u32 channelMask;
+} NNSSndStrm;
+
+s32 StrmCallback(void *, s32);
 
 s32 OS_DisableInterrupts();
 
-M2C_UNK OS_RestoreInterrupts(s32);
+s32 OS_RestoreInterrupts(s32);
 
-s32 SND_StartTimer(s32, M2C_UNK, s32, M2C_UNK);
+s32 SND_StartTimer(s32, s32, s32, s32);
 
-s32 EndSleep(void *arg0) {
-    s32 temp_r0;
-    s32 temp_r6;
+s32 EndSleep(NNSSndStrm *stream) {
+    s32 isActive;
+    s32 irqState;
 
-    temp_r0 = (s32) (M2C_FIELD(arg0, s32 *, 0x24) << 0x1E) >> 0x1F;
-    if (temp_r0 == 0) {
-        return temp_r0;
+    isActive = GET_SBITS(stream->flags, 1, 1);
+    if (isActive == 0) {
+        return isActive;
     }
-    if (M2C_FIELD(arg0, s32 *, 0x38) != 0) {
-        do {
-            temp_r6 = OS_DisableInterrupts();
-            StrmCallback(arg0, 1);
-            OS_RestoreInterrupts(temp_r6);
-        } while (M2C_FIELD(arg0, s32 *, 0x38) != 0);
+    while (stream->pendingCount != 0) {
+        irqState = OS_DisableInterrupts();
+        StrmCallback(stream, 1);
+        OS_RestoreInterrupts(irqState);
     }
-    return SND_StartTimer(M2C_FIELD(arg0, s32 *, 0x44), 0, 1 << M2C_FIELD(arg0, s32 *, 0x40), 0);
+    return SND_StartTimer(stream->channelMask, 0, 1 << stream->alarmNo, 0);
 }

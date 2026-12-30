@@ -1,12 +1,13 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-extern M2C_UNK data_ov003_020b5380;
+extern WirelessWork gWirelessWork;
 
-void DisconnectOneParent(void *arg0) {
+void DisconnectOneParent(ParentInfo *parent) {
 
-    M2C_FIELD(arg0, s32 *, 0x50) = (s32) (M2C_FIELD(arg0, s32 *, 0x50) & ~1);
-    M2C_FIELD(arg0, s32 *, 0x54) = (s32) ((M2C_FIELD(arg0, s32 *, 0x54) & ~0xE0000000) | 0x20000000);
-    M2C_FIELD(arg0, s32 *, 0x58) = (s32) (M2C_FIELD(arg0, s32 *, 0x58) & 0x3FFFFF);
-    M2C_FIELD(&data_ov003_020b5380, M2C_UNK(**)(void *), 0x178)(arg0 + 0x50);
+    M2C_FIELD(parent, s32 *, 0x50) &= ~1;
+    parent->unk_54 = (parent->unk_54 & ~0xE0000000) | 0x20000000;
+    parent->life   = 0;
+    M2C_FIELD(&gWirelessWork, s32(**)(void *), 0x178)(((u8 *) parent) + 0x50);
 }

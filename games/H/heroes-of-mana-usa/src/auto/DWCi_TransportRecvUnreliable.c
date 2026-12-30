@@ -13,13 +13,13 @@ typedef struct Root2 {
     void (*cb)(s32, void *, s32);
     s32 on;
 } Root2;
-extern Ent *data_ov123_020e2028;
+extern Ent *sTransportInfo;
 u8 DWCi_GetConnectionAID(s32);
 void MI_CpuCopy8(void *, void *, s32);
 s64 OS_GetTick(void);
 void DWCi_TransportRecvUnreliable(s32 arg, void *src, s32 size) {
     u8 idx = DWCi_GetConnectionAID(arg);
-    Ent *e = &data_ov123_020e2028[idx];
+    Ent *e = &sTransportInfo[idx];
     if (e->buf == 0) {
         return;
     }
@@ -27,10 +27,10 @@ void DWCi_TransportRecvUnreliable(s32 arg, void *src, s32 size) {
         return;
     }
     MI_CpuCopy8(src, e->buf, size);
-    if (((Root2 *) data_ov123_020e2028)->cb != 0) {
-        ((Root2 *) data_ov123_020e2028)->cb(idx, e->buf, size);
+    if (((Root2 *) sTransportInfo)->cb != 0) {
+        ((Root2 *) sTransportInfo)->cb(idx, e->buf, size);
     }
-    if (((Root2 *) data_ov123_020e2028)->on == 0) {
+    if (((Root2 *) sTransportInfo)->on == 0) {
         return;
     }
     if (e->flag == 0) {

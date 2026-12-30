@@ -1,20 +1,15 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-typedef struct {
-    u8 pad[0x60];
-    s8 x;
-    s8 y;
-} Pos;
-
-s32 GetType_Front(Pos *a, Pos *b, s32 lim, s32 kind) {
+s32 GetType_Front(Unit *a, Unit *b, s32 lim, s32 kind) {
     s32 bx;
     s32 ax;
     s32 d;
 
-    bx = b->x;
-    ax = a->x;
-    if (ax != bx && a->y != b->y) {
+    bx = b->cellX;
+    ax = a->cellX;
+    if (ax != bx && a->cellY != b->cellY) {
         return 0;
     }
     switch (kind) {
@@ -22,7 +17,7 @@ s32 GetType_Front(Pos *a, Pos *b, s32 lim, s32 kind) {
             if (ax != bx) {
                 return 0;
             }
-            d = b->y - a->y;
+            d = b->cellY - a->cellY;
             if (d > lim) {
                 return 0;
             }
@@ -34,7 +29,7 @@ s32 GetType_Front(Pos *a, Pos *b, s32 lim, s32 kind) {
             if (ax != bx) {
                 return 0;
             }
-            d = a->y - b->y;
+            d = a->cellY - b->cellY;
             if (d > lim) {
                 return 0;
             }
@@ -43,7 +38,7 @@ s32 GetType_Front(Pos *a, Pos *b, s32 lim, s32 kind) {
             }
             return 0;
         case 6:
-            if (a->y != b->y) {
+            if (a->cellY != b->cellY) {
                 return 0;
             }
             d = bx - ax;
@@ -55,7 +50,7 @@ s32 GetType_Front(Pos *a, Pos *b, s32 lim, s32 kind) {
             }
             return 0;
         case 2:
-            if (a->y != b->y) {
+            if (a->cellY != b->cellY) {
                 return 0;
             }
             d = ax - bx;

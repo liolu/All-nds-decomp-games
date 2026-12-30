@@ -1,9 +1,8 @@
 #include "m2c.h"
+#include "ov114_state.h"
 
-extern M2C_UNK data_ov114_020e11a0;
+extern SaveSelectRandom sSaveSelectRandom;
 
 void SaveSelect_StepRandom(void) {
-    M2C_FIELD(&data_ov114_020e11a0, s32 *, 0) =
-        (s32) ((M2C_FIELD(&data_ov114_020e11a0, s32 *, 4) * M2C_FIELD(&data_ov114_020e11a0, s32 *, 0)) +
-               M2C_FIELD(&data_ov114_020e11a0, s32 *, 8));
+    sSaveSelectRandom.seed = (sSaveSelectRandom.multiplier * sSaveSelectRandom.seed) + sSaveSelectRandom.increment;
 }

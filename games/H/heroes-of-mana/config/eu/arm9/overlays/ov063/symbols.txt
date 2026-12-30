@@ -1,6 +1,6 @@
 Scenario58_SetupBattle kind:function(arm,size=0x19c) addr:0x020d0160
 Scenario58_ResetHeroEquipment kind:function(arm,size=0xb0) addr:0x020d02fc
 Scenario58_Main kind:function(arm,size=0x44c) addr:0x020d03ac
-data_ov063_020d07f8 kind:data(any) addr:0x020d07f8
+gScenario58PartyXTable kind:data(any) addr:0x020d07f8
 data_ov063_020d080c kind:data(any) addr:0x020d080c ambiguous
-data_ov063_020d0814 kind:data(any) addr:0x020d0814
+gScenario58PartyZTable kind:data(any) addr:0x020d0814

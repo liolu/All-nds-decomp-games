@@ -1,12 +1,12 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-M2C_UNK AengineScreenSetUp(s32);                   /* extern */
-M2C_UNK BengineScreenSetUp();                      /* extern */
-M2C_UNK BengineAreaMapTrans();                      /* extern */
+s32 AengineScreenSetUp(s32);
+s32 BengineScreenSetUp();
+s32 BengineAreaMapTrans();
 
-void ana_InitDisplay3D(M2C_UNK arg0) {
-    AengineScreenSetUp(arg0);
+void ana_InitDisplay3D(s32 unused) {
+    AengineScreenSetUp(unused);
     BengineScreenSetUp();
     BengineAreaMapTrans();
 }

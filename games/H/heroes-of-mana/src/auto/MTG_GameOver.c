@@ -1,25 +1,25 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-M2C_UNK WaitSyncCounter(M2C_UNK);               /* extern */
-M2C_UNK cameraTargetIconOFF();                      /* extern */
-M2C_UNK Put__MISSION_GAMEOVER();                      /* extern */
-M2C_UNK delete__MISSION_GAMEOVER();                      /* extern */
-M2C_UNK WaitSyncSelectForGameOver();                      /* extern */
-M2C_UNK GotoLoadData();                      /* extern */
-M2C_UNK GotoTitleScreen();                      /* extern */
-s32 GetNumberChoicePos();                          /* extern */
-M2C_UNK Goto_EventNoAndTitleNo(s32, s32);              /* extern */
-M2C_UNK SetBright3DScreen(M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK MTG_BGM_FadeOutAndChange(M2C_UNK);               /* extern */
+s32 WaitSyncCounter(s32);
+s32 cameraTargetIconOFF();
+s32 Put__MISSION_GAMEOVER();
+s32 delete__MISSION_GAMEOVER();
+s32 WaitSyncSelectForGameOver();
+s32 GotoLoadData();
+s32 GotoTitleScreen();
+s32 GetNumberChoicePos();
+s32 Goto_EventNoAndTitleNo(s32, s32);
+s32 SetBright3DScreen(s32, s32, s32);
+s32 MTG_BGM_FadeOutAndChange(s32);
 
-void MTG_GameOver(void *arg0, void *arg1, s32 arg4) {
-    s32 temp_r0;
-    s32 temp_r4;
-    s32 temp_r5;
+void MTG_GameOver(void *scriptNo, void *titleNo, s32 unused) {
+    s32 choice;
+    s32 title;
+    s32 script;
 
-    temp_r5 = arg0;
-    temp_r4 = arg1;
+    script = scriptNo;
+    title  = titleNo;
     cameraTargetIconOFF();
     MTG_BGM_FadeOutAndChange(6);
     WaitSyncCounter(0x1E);
@@ -27,13 +27,13 @@ void MTG_GameOver(void *arg0, void *arg1, s32 arg4) {
     WaitSyncCounter(0x14);
     Put__MISSION_GAMEOVER();
     WaitSyncSelectForGameOver();
-    temp_r0 = GetNumberChoicePos();
-    switch (temp_r0) {                              /* irregular */
+    choice = GetNumberChoicePos();
+    switch (choice) {                              /* irregular */
         case 1:
             SetBright3DScreen(-8, 0, 0x14);
             WaitSyncCounter(0x14);
             delete__MISSION_GAMEOVER();
-            Goto_EventNoAndTitleNo(temp_r5, temp_r4);
+            Goto_EventNoAndTitleNo(script, title);
             break;
         case 2:
             SetBright3DScreen(-8, 0, 0x14);

@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-extern M2C_UNK data_ov004_020cfa40;
+extern M2C_UNK gUnitAnimChangeEventClass;
 
-M2C_UNK *UnitAnimChangeEvent_GetStaticClassSlot(void) {
-    return &data_ov004_020cfa40;
+s32 *UnitAnimChangeEvent_GetStaticClassSlot(void) {
+    return &gUnitAnimChangeEventClass;
 }

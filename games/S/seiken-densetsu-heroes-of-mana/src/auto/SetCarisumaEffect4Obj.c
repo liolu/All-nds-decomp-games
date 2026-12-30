@@ -1,70 +1,56 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-s32 GetCarisumaMap(s8, s8, u32);               /* extern */
-extern M2C_UNK data_ov003_020acb90;
+s32 GetCarisumaMap(s8, s8, u32);
 
-s32 SetCarisumaEffect4Obj(s32 arg9) {
-    s32 var_r8;
-    u8 *var_r9;
-    u32 temp_r0;
-    u32 var_r0;
+s32 SetCarisumaEffect4Obj(s32 unused) {
+    s32 i;
+    Unit *unit;
+    u32 race;
+    u32 result;
 
-    var_r8 = 0;
-    var_r9 = (u8 *) (&data_ov003_020acb90);
+    i    = 0;
+    unit = gUnits;
     do {
-        var_r0 = (u32) (M2C_FIELD(var_r9, s32 *, 0) << 0x1F) >> 0x1F;
-        if ((var_r0 != 0) && (var_r0 = M2C_FIELD(var_r9, u32 *, 0xE8), (var_r0 != 0))) {
-            var_r0 = (u32) (M2C_FIELD(var_r0, s32 *, 8) << 8) >> 0x1F;
-            if (var_r0 == 0) {
-                var_r0 = (u32) (M2C_FIELD(var_r9, s32 *, 8) << 5) >> 0x1C;
-                if (var_r0 < 4U) {
-                    M2C_FIELD(var_r9, u32 *, 0xE0) = 0U;
-                    temp_r0                        = (u32) (*M2C_FIELD(var_r9, s32 **, 0xEC) << 0x12) >> 0x1C;
-                    switch (temp_r0) {
+        result = unit->active;
+        if ((result != 0) && (result = (u32) unit->status, (result != 0))) {
+            result = unit->status->dead;
+            if (result == 0) {
+                result = unit->nation;
+                if (result < 4U) {
+                    unit->effectFlags = 0U;
+                    race              = unit->param->type;
+                    switch (race) {
                         default:
                             break;
                         case 1:
-                            M2C_FIELD(var_r9, u32 *, 0xE0) =
-                                (u32) (GetCarisumaMap(M2C_FIELD(var_r9, s8 *, 0x60), M2C_FIELD(var_r9, s8 *, 0x61),
-                                                      (u32) (M2C_FIELD(var_r9, u16 *, 0x2C) << 0x1F) >> 0x1F) &
-                                       0x9DF);
+                            unit->effectFlags = (GetCarisumaMap(unit->cellX, unit->cellY, unit->isEnemy) & 0x9DF);
                             break;
                         case 2:
-                            M2C_FIELD(var_r9, u32 *, 0xE0) =
-                                (u32) (GetCarisumaMap(M2C_FIELD(var_r9, s8 *, 0x60), M2C_FIELD(var_r9, s8 *, 0x61),
-                                                      (u32) (M2C_FIELD(var_r9, u16 *, 0x2C) << 0x1F) >> 0x1F) &
-                                       0x11BF);
+                            unit->effectFlags = (GetCarisumaMap(unit->cellX, unit->cellY, unit->isEnemy) & 0x11BF);
                             break;
                         case 3:
-                            M2C_FIELD(var_r9, u32 *, 0xE0) =
-                                (u32) (GetCarisumaMap(M2C_FIELD(var_r9, s8 *, 0x60), M2C_FIELD(var_r9, s8 *, 0x61),
-                                                      (u32) (M2C_FIELD(var_r9, u16 *, 0x2C) << 0x1F) >> 0x1F) &
-                                       0x439F);
+                            unit->effectFlags = (GetCarisumaMap(unit->cellX, unit->cellY, unit->isEnemy) & 0x439F);
                             break;
                         case 4:
-                            M2C_FIELD(var_r9, u32 *, 0xE0) =
-                                (u32) (GetCarisumaMap(M2C_FIELD(var_r9, s8 *, 0x60), M2C_FIELD(var_r9, s8 *, 0x61),
-                                                      (u32) (M2C_FIELD(var_r9, u16 *, 0x2C) << 0x1F) >> 0x1F) &
-                                       0x259F);
+                            unit->effectFlags = (GetCarisumaMap(unit->cellX, unit->cellY, unit->isEnemy) & 0x259F);
                             break;
                     }
-                    var_r0 = (u32) (M2C_FIELD(var_r9, s32 *, 8) * 4) >> 0x1F;
-                    if (var_r0 == 0) {
-                        var_r0 = (u32) (M2C_FIELD(M2C_FIELD(var_r9, u32 *, 0xE8), s32 *, 0) << 0x1E) >> 0x1F;
-                        if (var_r0 != 0) {
-                            var_r0 = M2C_FIELD(var_r9, u32 *, 0xE0) |
-                                     (GetCarisumaMap(M2C_FIELD(var_r9, s8 *, 0x60), M2C_FIELD(var_r9, s8 *, 0x61),
-                                                     (u32) (M2C_FIELD(var_r9, u16 *, 0x2C) << 0x1F) >> 0x1F) &
-                                      0x06000000);
-                            M2C_FIELD(var_r9, u32 *, 0xE0) = var_r0;
+                    result = unit->isShip;
+                    if (result == 0) {
+                        result = unit->status->unk_0_1;
+                        if (result != 0) {
+                            result =
+                                unit->effectFlags | (GetCarisumaMap(unit->cellX, unit->cellY, unit->isEnemy) & 0x06000000);
+                            unit->effectFlags = result;
                         }
                     }
                 }
             }
         }
-        var_r8 += 1;
-        var_r9 += 0x110;
-    } while (var_r8 < 0x42);
-    return var_r0;
+        i += 1;
+        unit++;
+    } while (i < 0x42);
+    return result;
 }

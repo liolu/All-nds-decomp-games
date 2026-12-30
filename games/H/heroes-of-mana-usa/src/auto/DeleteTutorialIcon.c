@@ -1,15 +1,15 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-M2C_UNK deleteComObj(void *);                /* extern */
-M2C_UNK deleteComObjByComno(s32, s32);              /* extern */
-extern void *data_ov000_02051548;
-extern s32 data_ov109_020ea320;
+s32 deleteComObj(void *);
+s32 deleteComObjByComno(s32, s32);
+extern s32 gShipScreen;
 
 void DeleteTutorialIcon(void) {
-    if (((u32) (M2C_FIELD(data_ov000_02051548, s32 *, 0x20) << 0x13) >> 0x1F) != 0) {
-        deleteComObjByComno(data_ov109_020ea320 + 0x40, 0xFF02);
+    if (gBattle->inShip != 0) {
+        deleteComObjByComno(gShipScreen + 0x40, 0xFF02);
     } else {
-        deleteComObj(data_ov000_02051548 + 0x798);
+        deleteComObj(((u8 *) gBattle) + 0x798);
     }
 }

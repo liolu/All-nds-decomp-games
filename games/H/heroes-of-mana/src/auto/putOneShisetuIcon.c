@@ -2,28 +2,29 @@
 #include "m2c.h"
 
 typedef struct {
-    u8 pad0[0x18];
-    s32 w18;
-    u8 pad1[0x3c - 0x1c];
-    u8 a3c[0x34c - 0x3c];
-    u8 b34c;
-    u8 pad2[0x368 - 0x34d];
-    s32 k[0x10];
-    s32 m[0x10];
-} G;
+    u8 unk_0[0x18];
+    s32 iconObjData;
+    u8 unk_1C[0x3c - 0x1c];
+    u8 icons[0x34c - 0x3c];
+    u8 iconPalette;
+    u8 unk_34D[0x368 - 0x34d];
+    s32 types[0x10];
+    s32 unavailable[0x10];
+} ShipListView;
 
 typedef struct {
-    u8 pad[0x72];
-    u16 h72;
-} Ic;
+    u8 unk_0[0x72];
+    u16 param;
+} IconView;
 
-extern G *data_ov109_020ea340;
-extern u8 data_ov109_020e9abc[];
-Ic *SetStatusIcon(s32, s32, s32, s32, s32, s32, s32, u8 *, s32, s32);
+extern ShipListView *gShipScreen;
+extern u8 gFacilityIconXTable[];
+IconView *SetStatusIcon(s32, s32, s32, s32, s32, s32, s32, u8 *, s32, s32);
 
-void putOneShisetuIcon(s32 i, s32 y) {
-    G *g    = data_ov109_020ea340;
-    Ic *ic  = SetStatusIcon(g->k[i] + 0xa + 0xff00, data_ov109_020e9abc[g->k[i]] + g->m[i] * 2, y, 0xb0, g->b34c, 0, 0, g->a3c,
-                            g->w18, 0);
-    ic->h72 = data_ov109_020e9abc[data_ov109_020ea340->k[i]] + data_ov109_020ea340->m[i] * 2;
+void putOneShisetuIcon(s32 index, s32 x) {
+    ShipListView *ship = gShipScreen;
+    IconView *icon     = SetStatusIcon(ship->types[index] + 0xa + 0xff00,
+                                       gFacilityIconXTable[ship->types[index]] + ship->unavailable[index] * 2, x, 0xb0,
+                                       ship->iconPalette, 0, 0, ship->icons, ship->iconObjData, 0);
+    icon->param        = gFacilityIconXTable[gShipScreen->types[index]] + gShipScreen->unavailable[index] * 2;
 }

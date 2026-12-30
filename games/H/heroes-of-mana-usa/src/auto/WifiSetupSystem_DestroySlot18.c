@@ -9,14 +9,14 @@ typedef struct Obj {
 } Obj;
 extern Obj *WifiSetupPlatform_Get();
 extern void WifiSetupPlatform_Release();
-extern Obj *data_ov123_020e47c8;
+extern Obj *sWifiSystem;
 void WifiSetupSystem_DestroySlot18(void) {
     Obj *o;
-    if (data_ov123_020e47c8 != 0) {
-        if (data_ov123_020e47c8 != 0) {
-            data_ov123_020e47c8->vt->f4(data_ov123_020e47c8);
+    if (sWifiSystem != 0) {
+        if (sWifiSystem != 0) {
+            sWifiSystem->vt->f4(sWifiSystem);
         }
-        data_ov123_020e47c8 = 0;
+        sWifiSystem = 0;
     }
     if (WifiSetupPlatform_Get() == 0) {
         return;

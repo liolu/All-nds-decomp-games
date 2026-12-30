@@ -1,31 +1,31 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-s32 GetLogicNo();                          /* extern */
-extern void *data_ov000_02051548;
-extern s32 data_ov107_020e0dc4;
-extern u8 data_ov107_020e0dd0[];
-extern s32 data_ov108_020da3c4;
-extern u8 data_ov108_020da3d0[];
+s32 GetLogicNo();
+extern s32 gUnitLogicCount;
+extern u8 gUnitLogicIdleTable[];
+extern s32 gFreeBattleUnitLogicCount;
+extern u8 gFreeBattleLogicIdleTable[];
 
-void Logic_separate(void *arg0) {
-    M2C_UNK (*temp_r1)(s32);
-    M2C_UNK (*temp_r1_2)(s32);
-    s32 temp_r0;
+void Logic_separate(void *unit) {
+    s32 (*func)(s32);
+    s32 (*func2)(s32);
+    s32 logicNo;
 
-    temp_r0 = GetLogicNo();
-    if (temp_r0 != 0) {
-        if (((u32) (M2C_FIELD(data_ov000_02051548, s32 *, 0xC8) << 0x1E) >> 0x1F) != 0) {
-            if (temp_r0 < (s32) data_ov108_020da3c4) {
-                temp_r1 = *(M2C_UNK(**)(s32))(&data_ov108_020da3d0[temp_r0 * 0x14]);
-                if (temp_r1 != NULL) {
-                    temp_r1(arg0);
+    logicNo = GetLogicNo();
+    if (logicNo != 0) {
+        if (gBattle->isFreeBattle != 0) {
+            if (logicNo < (s32) gFreeBattleUnitLogicCount) {
+                func = *(s32(**)(s32))(&gFreeBattleLogicIdleTable[logicNo * 0x14]);
+                if (func != NULL) {
+                    func(unit);
                 }
             }
-        } else if (temp_r0 < (s32) data_ov107_020e0dc4) {
-            temp_r1_2 = *(M2C_UNK(**)(s32))(&data_ov107_020e0dd0[temp_r0 * 0x14]);
-            if (temp_r1_2 != NULL) {
-                temp_r1_2(arg0);
+        } else if (logicNo < (s32) gUnitLogicCount) {
+            func2 = *(s32(**)(s32))(&gUnitLogicIdleTable[logicNo * 0x14]);
+            if (func2 != NULL) {
+                func2(unit);
             }
         }
     }

@@ -12,19 +12,19 @@ typedef struct Flags {
 extern struct {
     u8 pad[0xac];
     Flags flags;
-} *data_02038588;
+} *gSoundWork;
 
-void Sound_StopSe(s32 arg0, s32 arg1) {
+void Sound_StopSe(s32 seIndex, s32 frames) {
     u32 c;
-    c = data_02038588->flags.c;
+    c = gSoundWork->flags.c;
     if (c != 0) {
         return;
     }
-    if (data_02038588 == NULL) {
+    if (gSoundWork == NULL) {
         return;
     }
-    if (data_02038588->flags.d == 0) {
+    if (gSoundWork->flags.d == 0) {
         return;
     }
-    NNS_SndPlayerStopSeqBySeqArcIdx(0, arg0, arg1, c);
+    NNS_SndPlayerStopSeqBySeqArcIdx(0, seIndex, frames, c);
 }

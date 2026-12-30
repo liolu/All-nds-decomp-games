@@ -1,5 +1,5 @@
 #include "m2c.h"
 
-void SBServerSetFlags(void *arg0, s8 arg1) {
-    M2C_FIELD(arg0, s8 *, 0x15) = arg1;
+void SBServerSetFlags(void *server, s8 flags) {
+    M2C_FIELD(server, s8 *, 0x15) = flags;
 }

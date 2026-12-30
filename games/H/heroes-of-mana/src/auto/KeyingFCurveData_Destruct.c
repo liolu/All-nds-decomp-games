@@ -1,9 +1,10 @@
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-M2C_UNK MSL_DeleteArray(s32, M2C_UNK, M2C_UNK, M2C_UNK *); /* extern */
-extern M2C_UNK KeyingFCurveKey_Destruct;
+s32 MSL_DeleteArray(s32, s32, s32, s32 *);
+extern s32 KeyingFCurveKey_Destruct;
 
-void *KeyingFCurveData_Destruct(void *arg0) {
-    MSL_DeleteArray(M2C_FIELD(arg0, s32 *, 0xC), 0xC, 8, &KeyingFCurveKey_Destruct);
-    return arg0;
+void *KeyingFCurveData_Destruct(KeyingFCurveData *self) {
+    MSL_DeleteArray(((s32) self->unk_C), 0xC, 8, &KeyingFCurveKey_Destruct);
+    return self;
 }

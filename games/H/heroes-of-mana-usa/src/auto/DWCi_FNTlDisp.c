@@ -1,18 +1,18 @@
 #include "m2c.h"
 
-M2C_UNK NNS_G2dArrangeOBJ1D(s32, u8, u8, M2C_UNK, s32, s32, s32, s32); /* extern */
-M2C_UNK WifiSetupOamBlock_SetPriority(M2C_UNK, M2C_UNK, s32); /* extern */
-M2C_UNK WifiSetupOam_SetModePalette(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK WifiSetupOam_SetVisibility(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-s32 WifiSetupOamBlock_GetOam(M2C_UNK, M2C_UNK);          /* extern */
+s32 NNS_G2dArrangeOBJ1D(s32, u8, u8, s32, s32, s32, s32, s32);
+s32 WifiSetupOamBlock_SetPriority(s32, s32, s32);
+s32 WifiSetupOam_SetModePalette(s32, s32, s32, s32);
+s32 WifiSetupOam_SetVisibility(s32, s32, s32, s32);
+s32 WifiSetupOamBlock_GetOam(s32, s32);
 
-void DWCi_FNTlDisp(void *arg0, M2C_UNK arg1, s32 arg2, M2C_UNK arg3, s32 arg4) {
-    s32 temp_r5;
+void DWCi_FNTlDisp(void *text, s32 x, s32 y, s32 screen, s32 priority) {
+    s32 oam;
 
-    temp_r5 = WifiSetupOamBlock_GetOam(arg3, 0);
-    WifiSetupOam_SetVisibility(arg3, -1, 0, 0);
-    WifiSetupOam_SetModePalette(arg3, -1, 0, 0xF);
-    WifiSetupOamBlock_SetPriority(arg3, -1, arg4);
-    NNS_G2dArrangeOBJ1D(temp_r5, M2C_FIELD(arg0, u8 *, 0x36), M2C_FIELD(arg0, u8 *, 0x37), arg1, arg2, 0,
-                        (s32) M2C_FIELD(arg0, u16 *, 0x34), 2);
+    oam = WifiSetupOamBlock_GetOam(screen, 0);
+    WifiSetupOam_SetVisibility(screen, -1, 0, 0);
+    WifiSetupOam_SetModePalette(screen, -1, 0, 0xF);
+    WifiSetupOamBlock_SetPriority(screen, -1, priority);
+    NNS_G2dArrangeOBJ1D(oam, M2C_FIELD(text, u8 *, 0x36), M2C_FIELD(text, u8 *, 0x37), x, y, 0,
+                        (s32) M2C_FIELD(text, u16 *, 0x34), 2);
 }

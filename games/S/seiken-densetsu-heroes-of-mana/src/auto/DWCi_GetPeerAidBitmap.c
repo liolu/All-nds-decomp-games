@@ -1,23 +1,23 @@
 #include "m2c.h"
 
-void *DWCi_GetMatchWork();                        /* extern */
+void *DWCi_GetMatchWork();
 
-s32 DWCi_GetPeerAidBitmap(s32 arg0) {
-    s32 var_r5;
-    s32 var_r6;
-    u8 temp_r0;
+s32 DWCi_GetPeerAidBitmap(s32 useStored) {
+    s32 i;
+    s32 bitmap;
+    u8 aid;
 
-    var_r6 = 0;
-    if (arg0 != 0) {
+    bitmap = 0;
+    if (useStored != 0) {
         return M2C_FIELD(DWCi_GetMatchWork(), s32 *, 0x2F0) & ~1;
     }
-    var_r5 = 1;
+    i = 1;
     if ((s32) M2C_FIELD(DWCi_GetMatchWork(), u8 *, 0xD) >= 1) {
         do {
-            temp_r0 = M2C_FIELD((DWCi_GetMatchWork() + var_r5), u8 *, 0x2D0);
-            var_r5 += 1;
-            var_r6 |= 1 << temp_r0;
-        } while (var_r5 <= (s32) M2C_FIELD(DWCi_GetMatchWork(), u8 *, 0xD));
+            aid = M2C_FIELD((DWCi_GetMatchWork() + i), u8 *, 0x2D0);
+            i += 1;
+            bitmap |= 1 << aid;
+        } while (i <= M2C_FIELD(DWCi_GetMatchWork(), u8 *, 0xD));
     }
-    return var_r6;
+    return bitmap;
 }

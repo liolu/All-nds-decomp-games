@@ -1,28 +1,28 @@
 #include "m2c.h"
 
-M2C_UNK WMi_SetCallbackTable(M2C_UNK, M2C_UNK);
+s32 WMi_SetCallbackTable(s32, s32);
 
-s32 WMi_SendCommand(M2C_UNK, M2C_UNK, s32, s32, s32);
+s32 WMi_SendCommand(s32, s32, s32, s32, s32);
 
 void *WMi_GetSystemWork();
 
-s32 WMi_CheckStateEx(M2C_UNK, M2C_UNK);
+s32 WMi_CheckStateEx(s32, s32);
 
-s32 WM_Enable(M2C_UNK arg0) {
-    s32 temp_r0;
-    s32 var_r0;
-    void *temp_r0_2;
+s32 WM_Enable(s32 callback) {
+    s32 result;
+    s32 sendResult;
+    void *systemWork;
 
-    temp_r0 = WMi_CheckStateEx(1, 0);
-    if (temp_r0 != 0) {
-        return temp_r0;
+    result = WMi_CheckStateEx(1, 0);
+    if (result != 0) {
+        return result;
     }
-    WMi_SetCallbackTable(3, arg0);
-    temp_r0_2 = WMi_GetSystemWork();
-    var_r0    = WMi_SendCommand(3, 3, M2C_FIELD(temp_r0_2, s32 *, 0), M2C_FIELD(temp_r0_2, s32 *, 4),
-                                M2C_FIELD(temp_r0_2, s32 *, 0x10));
-    if (var_r0 == 0) {
-        var_r0 = 2;
+    WMi_SetCallbackTable(3, callback);
+    systemWork = WMi_GetSystemWork();
+    sendResult = WMi_SendCommand(3, 3, M2C_FIELD(systemWork, s32 *, 0), M2C_FIELD(systemWork, s32 *, 4),
+                                 M2C_FIELD(systemWork, s32 *, 0x10));
+    if (sendResult == 0) {
+        sendResult = 2;
     }
-    return var_r0;
+    return sendResult;
 }

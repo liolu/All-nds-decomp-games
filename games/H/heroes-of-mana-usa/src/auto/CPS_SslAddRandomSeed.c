@@ -1,23 +1,23 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-s32 OS_DisableInterrupts();                                /* extern */
-M2C_UNK OS_RestoreInterrupts(s32);                         /* extern */
-M2C_UNK CPSi_sha1_result(M2C_UNK *, M2C_UNK *);  /* extern */
-M2C_UNK CPSi_sha1_calc(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
-M2C_UNK CPSi_sha1_init(M2C_UNK *);             /* extern */
-extern s8 data_ov123_020e0bc8;
-extern M2C_UNK data_ov123_020e0bd0;
+s32 OS_DisableInterrupts();
+s32 OS_RestoreInterrupts(s32);
+s32 CPSi_sha1_result(s32 *, s32 *);
+s32 CPSi_sha1_calc(s32 *, s32 *, s32);
+s32 CPSi_sha1_init(s32 *);
+extern s8 sSslRandSeeded;
+extern M2C_UNK sSslRandomPool;
 
-void CPS_SslAddRandomSeed(M2C_UNK *arg0, M2C_UNK arg1) {
-    u8 sp0[92];
-    s32 temp_r4;
+void CPS_SslAddRandomSeed(s32 *seed, s32 seedLen) {
+    u8 context[92];
+    s32 irqState;
 
-    CPSi_sha1_init((void *) sp0);
-    temp_r4 = OS_DisableInterrupts();
-    CPSi_sha1_calc((void *) sp0, &data_ov123_020e0bd0, 0x14);
-    CPSi_sha1_calc((void *) sp0, arg0, arg1);
-    CPSi_sha1_result((void *) sp0, &data_ov123_020e0bd0);
-    OS_RestoreInterrupts(temp_r4);
-    data_ov123_020e0bc8 = 1;
+    CPSi_sha1_init((void *) context);
+    irqState = OS_DisableInterrupts();
+    CPSi_sha1_calc((void *) context, &sSslRandomPool, 0x14);
+    CPSi_sha1_calc((void *) context, seed, seedLen);
+    CPSi_sha1_result((void *) context, &sSslRandomPool);
+    OS_RestoreInterrupts(irqState);
+    sSslRandSeeded = 1;
 }

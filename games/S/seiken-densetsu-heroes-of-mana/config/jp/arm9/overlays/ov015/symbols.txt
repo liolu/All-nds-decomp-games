@@ -7,5 +7,5 @@ Scenario10_GetLevelParam98 kind:function(arm,size=0x4c) addr:0x020cb6e8
 Scenario10_GetLevelParam9C kind:function(arm,size=0x4c) addr:0x020cb734
 Scenario10_RemoveChar7ItemF4 kind:function(arm,size=0x20) addr:0x020cb780
 Scenario10_Main kind:function(arm,size=0x24d4) addr:0x020cb7a0
-data_ov015_020cdc74 kind:data(any) addr:0x020cdc74
-data_ov015_020cdc90 kind:data(any) addr:0x020cdc90
+gScenario10PartyXTable kind:data(any) addr:0x020cdc74
+gScenario10PartyZTable kind:data(any) addr:0x020cdc90

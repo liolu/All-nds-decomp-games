@@ -7,5 +7,5 @@ Scenario9_GetLevelParam9C kind:function(arm,size=0x4c) addr:0x020d07e0
 Scenario9_SetLevelFields6CTo78 kind:function(arm,size=0x90) addr:0x020d082c
 Scenario9_RemoveEquippedItemF4 kind:function(arm,size=0x2c) addr:0x020d08bc
 Scenario9_Main kind:function(arm,size=0x2cf8) addr:0x020d08e8
-data_ov014_020d35e0 kind:data(any) addr:0x020d35e0
-data_ov014_020d35fc kind:data(any) addr:0x020d35fc
+gScenario9PartyXTable kind:data(any) addr:0x020d35e0
+gScenario9PartyZTable kind:data(any) addr:0x020d35fc

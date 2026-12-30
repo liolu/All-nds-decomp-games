@@ -1,11 +1,12 @@
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-s32 TextureMemory_GetInstancePtr();                          /* extern */
-M2C_UNK TextureMemory_QueuePaletteFree(s32, s32, s32);         /* extern */
-extern M2C_UNK data_ov004_020cd8a8;
+s32 TextureMemory_GetInstancePtr();
+s32 TextureMemory_QueuePaletteFree(s32, s32, s32);
+extern M2C_UNK gTexturePaletteVtable;
 
-void *TexturePalette_Destruct(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &data_ov004_020cd8a8;
-    TextureMemory_QueuePaletteFree(TextureMemory_GetInstancePtr(), M2C_FIELD(arg0, s32 *, 0x10), M2C_FIELD(arg0, s32 *, 0x14));
-    return arg0;
+void *TexturePalette_Destruct(TexturePalette *self) {
+    self->unk_0 = &gTexturePaletteVtable;
+    TextureMemory_QueuePaletteFree(TextureMemory_GetInstancePtr(), self->vramAddr, self->byteSize);
+    return self;
 }

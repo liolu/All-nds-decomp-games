@@ -2,4 +2,4 @@
 #include "m2c.h"
 
 u32 data_ov123_020e18ec[1];
-u32 data_ov123_020e18f0[8];
+u32 sValidAidList[8];

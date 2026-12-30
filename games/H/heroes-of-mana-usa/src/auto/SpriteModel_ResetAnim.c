@@ -1,8 +1,9 @@
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-void SpriteModel_ResetAnim(void *arg0) {
-    void **temp_r0;
+void SpriteModel_ResetAnim(SpriteModel *self) {
+    void **animPlayer;
 
-    temp_r0 = M2C_FIELD(arg0, void ***, 0x60);
-    M2C_FIELD(*temp_r0, M2C_UNK(**)(void **, M2C_UNK), 0x10)(temp_r0, 0);
+    animPlayer = ((void *) self->unk_60);
+    M2C_FIELD(*animPlayer, s32(**)(void **, s32), 0x10)(animPlayer, 0);
 }

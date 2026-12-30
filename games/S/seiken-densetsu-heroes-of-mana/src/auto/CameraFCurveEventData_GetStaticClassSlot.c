@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-extern M2C_UNK data_ov004_020caadc;
+extern M2C_UNK gCameraFCurveEventDataClass;
 
-M2C_UNK *CameraFCurveEventData_GetStaticClassSlot(void) {
-    return &data_ov004_020caadc;
+s32 *CameraFCurveEventData_GetStaticClassSlot(void) {
+    return &gCameraFCurveEventDataClass;
 }

@@ -23,14 +23,14 @@ struct Ent {
 };
 
 extern "C" {
-extern u8 *data_ov123_020e47c8;
-extern Ent data_ov123_020d967c[];
+extern u8 *sWifiSystem;
+extern Ent sScoreTitleTable[];
 s32 *MSL_OperatorNewArray(s32);
 void MSL_OperatorDeleteArray(s32 *);
 void WifiSetupRandom_SetSeed(void);
 void WifiSetupRandom_Next(void);
 s32 WifiSetupRandom_Range(s32, s32);
-s32 WifiSetupScore_PickRandomTitleId(s32 arg0);
+s32 WifiSetupScore_PickRandomTitleId(s32 titleKey);
 }
 
 struct Vec {
@@ -44,7 +44,7 @@ struct Vec {
     ~Vec() {
         MSL_OperatorDeleteArray(data);
     }
-    void push(s32 val) {
+    void push(s32 id) {
         s32 n = size + 1;
         if (cap < n) {
             s32 *na;
@@ -62,27 +62,27 @@ struct Vec {
             cap  = nc;
             data = na;
         }
-        data[size++] = val;
+        data[size++] = id;
     }
 };
 
-s32 WifiSetupScore_PickRandomTitleId(s32 arg0) {
+s32 WifiSetupScore_PickRandomTitleId(s32 titleKey) {
     Vec v;
     s32 i;
     s32 j;
-    s32 val;
-    Ent *e;
+    s32 id;
+    Ent *entry;
 
-    ((Obj *) (data_ov123_020e47c8 + 0xefc))->f2c();
+    ((Obj *) (sWifiSystem + 0xefc))->f2c();
     WifiSetupRandom_SetSeed();
     for (i = 0; i < 0x1e; i++) {
         WifiSetupRandom_Next();
-        if (arg0 == data_ov123_020d967c[i].key) {
-            e = &data_ov123_020d967c[i];
+        if (titleKey == sScoreTitleTable[i].key) {
+            entry = &sScoreTitleTable[i];
             for (j = 0; j < 3; j++) {
-                val = e->ids[j];
-                if (val != 0) {
-                    v.push(val);
+                id = entry->ids[j];
+                if (id != 0) {
+                    v.push(id);
                 }
             }
             break;

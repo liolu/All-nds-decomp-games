@@ -1,17 +1,18 @@
 #include "m2c.h"
+#include "ov118_state.h"
 
-u32 OS_FreeToHeap(M2C_UNK, M2C_UNK, s32);           /* extern */
-extern M2C_UNK data_ov118_020e31e0;
+u32 OS_FreeToHeap(s32, s32, s32);
+extern StoryWork sStoryWork;
 
 u32 Story_FreeAnimData(void) {
-    u32 temp_r0;
+    u32 isLoaded;
 
-    temp_r0 = (u32) (M2C_FIELD(&data_ov118_020e31e0, s32 *, 0x14C) << 0x14) >> 0x1F;
-    if (temp_r0 == 0) {
-        return temp_r0;
+    isLoaded = sStoryWork.animDataLoaded;
+    if (isLoaded == 0) {
+        return isLoaded;
     }
-    OS_FreeToHeap(0, -1, M2C_FIELD(&data_ov118_020e31e0, s32 *, 0x10));
-    OS_FreeToHeap(0, -1, M2C_FIELD(&data_ov118_020e31e0, s32 *, 0x14));
-    OS_FreeToHeap(0, -1, M2C_FIELD(&data_ov118_020e31e0, s32 *, 0x18));
-    return OS_FreeToHeap(0, -1, M2C_FIELD(&data_ov118_020e31e0, s32 *, 0x1C));
+    OS_FreeToHeap(0, -1, sStoryWork.cells);
+    OS_FreeToHeap(0, -1, sStoryWork.parts);
+    OS_FreeToHeap(0, -1, sStoryWork.anims);
+    return OS_FreeToHeap(0, -1, sStoryWork.frames);
 }

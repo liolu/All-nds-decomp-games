@@ -48,9 +48,9 @@ typedef struct GPBuddyStatus {
 #define DWC_MATCHING_VERSION 3
 #define DWC_MATCH_CMD_RESEND_INTERVAL_MSEC 3000
 
-extern char data_ov123_020d8c6c[4]; /* "VER": matching version */
-extern char data_ov123_020d8c70[4]; /* "FME": number of entries */
-extern char data_ov123_020d8c74[4]; /* "MDF": distant friend */
+extern char kDwcStatusKeyVER[4]; /* "VER": matching version */
+extern char kDwcStatusKeyFME[4]; /* "FME": number of entries */
+extern char kDwcStatusKeyMDF[4]; /* "MDF": distant friend */
 
 OSTick OS_GetTick(void);                                    /* OS_GetTick */
 u32 strtoul(const char *s, char **end, int base);        /* strtoul */

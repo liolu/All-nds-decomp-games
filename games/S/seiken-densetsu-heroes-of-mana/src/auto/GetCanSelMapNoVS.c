@@ -1,11 +1,7 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
-typedef struct {
-    u8 pad[2];
-    u8 f;
-    u8 bits[5];
-} M;
-extern M data_ov003_020b11cc;
+extern VsSettings gVsSettings;
 s32 GetCanSelMapNoVS(s32 a, s32 b) {
     a += b;
     for (;; a += b) {
@@ -15,10 +11,10 @@ s32 GetCanSelMapNoVS(s32 a, s32 b) {
         if (a < 0) {
             a += 0x28;
         }
-        if (a == 0xD && data_ov003_020b11cc.f == 1) {
+        if (a == 0xD && gVsSettings.unk_2 == 1) {
             continue;
         }
-        if (data_ov003_020b11cc.bits[a / 8] & (1 << (a & 7))) {
+        if (gVsSettings.mapAllowedBits[a / 8] & (1 << (a & 7))) {
             break;
         }
     }

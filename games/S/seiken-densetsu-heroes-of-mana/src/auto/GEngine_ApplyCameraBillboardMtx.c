@@ -1,23 +1,23 @@
+#include "game_state.h"
 #include "m2c.h"
 typedef struct {
     s32 m[9];
 } Mtx33;
 extern void MTX_Identity33_(Mtx33 *);
 extern void G3_MultMtx33(Mtx33 *);
-extern u8 *data_ov000_0204d468;
 void GEngine_ApplyCameraBillboardMtx(void) {
     Mtx33 m;
-    u8 *b;
+    Mtx33 *view;
     MTX_Identity33_(&m);
-    b      = data_ov000_0204d468;
-    m.m[0] = *(s32 *) (b + 0x29c);
-    m.m[1] = *(s32 *) (b + 0x2a8);
-    m.m[2] = *(s32 *) (b + 0x2b4);
-    m.m[3] = *(s32 *) (b + 0x2a0);
-    m.m[4] = *(s32 *) (b + 0x2ac);
-    m.m[5] = *(s32 *) (b + 0x2b8);
-    m.m[6] = *(s32 *) (b + 0x2a4);
-    m.m[7] = *(s32 *) (b + 0x2b0);
-    m.m[8] = *(s32 *) (b + 0x2bc);
+    view   = (Mtx33 *) gBattle->mtx;
+    m.m[0] = view->m[0];
+    m.m[1] = view->m[3];
+    m.m[2] = view->m[6];
+    m.m[3] = view->m[1];
+    m.m[4] = view->m[4];
+    m.m[5] = view->m[7];
+    m.m[6] = view->m[2];
+    m.m[7] = view->m[5];
+    m.m[8] = view->m[8];
     G3_MultMtx33(&m);
 }

@@ -33,7 +33,7 @@ s32 gpiValueForKey(s32 a, s8 *key, s8 *out, s32 n) {
     if (p == NULL) {
         return 0;
     }
-    p   = p + strlen(key);
+    p += strlen(key);
     i   = 0;
     lim = n - 1;
     while (i < lim && (c = p[i]) != 0 && c != first) {

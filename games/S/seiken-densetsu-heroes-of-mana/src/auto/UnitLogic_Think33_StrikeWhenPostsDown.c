@@ -1,70 +1,68 @@
-/* near start: 1 diffs with profile "2.0/sp1p5" */
+#include "game_state.h"
 #include "m2c.h"
 
-void ReadySetUpWaza(void *);
-s32 GetEnemyInOneUnitSite(void *);
+void ReadySetUpWaza(Unit *);
+s32 GetEnemyInOneUnitSite(Unit *);
 s32 GetAooNoFromCharNo(s32);
-s32 _s32_div_f(s32, u16);
-s32 GetEnemyInSite(void *);
-s32 distanceForBattle(s32, void *);
-void changeOcc(s32, void *, s32, s32);
-extern u8 data_ov003_020acc78[];
+s32 GetEnemyInSite(Unit *);
+s32 distanceForBattle(s32, Unit *);
+void changeOcc(s32, Unit *, s32, s32);
 
-void UnitLogic_Think33_StrikeWhenPostsDown(void *arg0) {
-    u8 flags;
-    s32 site;
-    s32 r6;
-    u8 *p;
+void UnitLogic_Think33_StrikeWhenPostsDown(Unit *unit) {
+    u8 lostFlags;
+    s32 enemyNo;
+    s32 targetNo;
+    UnitStatus *status;
 
-    flags = 0;
-    ReadySetUpWaza(arg0);
-    site = GetEnemyInOneUnitSite(arg0);
-    if (site == -1) {
-        r6 = GetAooNoFromCharNo(0xF0F);
-        if (r6 == -1) {
-            flags = 1;
+    lostFlags = 0;
+    ReadySetUpWaza(unit);
+    enemyNo = GetEnemyInOneUnitSite(unit);
+    if (enemyNo == -1) {
+        targetNo = GetAooNoFromCharNo(0xF0F);
+        if (targetNo == -1) {
+            lostFlags = 1;
         } else {
-            p = *(u8 **) (data_ov003_020acc78 + r6 * 0x110);
-            if (*(u16 *) (p + 0x10) < 0x32) {
-                flags = 1;
+            status = gUnitStatusPtrs[targetNo].status;
+            if (status->hp < 0x32) {
+                lostFlags = 1;
             }
         }
-        r6 = GetAooNoFromCharNo(0xF10);
-        if (r6 == -1) {
-            flags |= 2;
+        targetNo = GetAooNoFromCharNo(0xF10);
+        if (targetNo == -1) {
+            lostFlags |= 2;
         } else {
-            p = *(u8 **) (data_ov003_020acc78 + r6 * 0x110);
-            if (*(u16 *) (p + 0x10) < 0x32) {
-                flags |= 2;
+            status = gUnitStatusPtrs[targetNo].status;
+            if (status->hp < 0x32) {
+                lostFlags |= 2;
             }
         }
-        p = *(u8 **) ((u8 *) arg0 + 0xE8);
-        flags &= 3;
-        if (_s32_div_f(*(u16 *) (p + 0x10) * 100, *(u16 *) (p + 0x12)) < 100) {
-            flags = 3;
+        status = unit->status;
+        lostFlags &= 3;
+        if (status->hp * 100 / status->maxHp < 100) {
+            lostFlags = 3;
         }
         if (GetAooNoFromCharNo(0x19) != -1) {
-            flags = 3;
+            lostFlags = 3;
         }
-        if (flags != 3) {
+        if (lostFlags != 3) {
             return;
         }
-        r6 = GetAooNoFromCharNo(1);
-        if (r6 == -1) {
-            r6 = GetAooNoFromCharNo(0xE);
-            if (r6 == -1) {
-                r6 = GetEnemyInSite(arg0);
+        targetNo = GetAooNoFromCharNo(1);
+        if (targetNo == -1) {
+            targetNo = GetAooNoFromCharNo(0xE);
+            if (targetNo == -1) {
+                targetNo = GetEnemyInSite(unit);
             }
-            if (r6 == -1) {
+            if (targetNo == -1) {
                 return;
             }
         }
     } else {
-        r6 = site;
+        targetNo = enemyNo;
     }
-    if (distanceForBattle(r6, arg0) == 1) {
-        changeOcc(3, arg0, r6, 0);
+    if (distanceForBattle(targetNo, unit) == 1) {
+        changeOcc(3, unit, targetNo, 0);
         return;
     }
-    changeOcc(2, arg0, r6, 0);
+    changeOcc(2, unit, targetNo, 0);
 }

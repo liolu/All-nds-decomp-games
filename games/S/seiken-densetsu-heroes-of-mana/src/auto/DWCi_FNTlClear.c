@@ -8,6 +8,6 @@ typedef struct Obj {
     Fn18 fn;
 } Obj;
 
-void DWCi_FNTlClear(Obj *arg0, s32 arg1) {
-    arg0->fn(arg0, arg1);
+void DWCi_FNTlClear(Obj *text, s32 color) {
+    text->fn(text, color);
 }

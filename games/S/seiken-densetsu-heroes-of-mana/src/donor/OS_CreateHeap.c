@@ -53,8 +53,8 @@ OSHeapHandle OS_CreateHeap(OSArenaId id, void *start, void *end) {
     ((void) 0);
     ((void) 0);
 
-    start = (void *) (((u32) (start) + (32) - 1) & ~((32) - 1));
-    end   = (void *) (((u32) (end)) & ~((32) - 1));
+    start = (void *) (((u32) (start) + 32 - 1) & ~(32 - 1));
+    end   = (void *) (((u32) (end)) & ~(32 - 1));
 
     ((void) 0);
     ((void) 0);
@@ -66,8 +66,8 @@ OSHeapHandle OS_CreateHeap(OSArenaId id, void *start, void *end) {
             hd->size = (char *) end - (char *) start;
 
             cell       = (Cell *) start;
-            cell->prev = ((void *) 0);
-            cell->next = ((void *) 0);
+            cell->prev = (void *) 0;
+            cell->next = (void *) 0;
             cell->size = hd->size;
 
             hd->free      = cell;

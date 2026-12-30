@@ -2,14 +2,14 @@
 #include "m2c.h"
 
 s32 gpiInitialize(void *, s32, s32);
-extern s32 data_ov123_020dc254;
+extern s32 gsiAvailableResult;
 
-s32 gpInitialize(void *arg0, s32 arg1, s32 arg2) {
-    if (data_ov123_020dc254 != 1) {
+s32 gpInitialize(void *connection, s32 productId, s32 namespaceId) {
+    if (gsiAvailableResult != 1) {
         return 2;
     }
-    if (arg0 == 0) {
+    if (connection == 0) {
         return 2;
     }
-    return gpiInitialize(arg0, arg1, arg2);
+    return gpiInitialize(connection, productId, namespaceId);
 }

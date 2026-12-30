@@ -1,16 +1,16 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-s32 gpGetNumBuddies(void **arg0, s32 *arg1) {
-    void *temp_r2;
+s32 gpGetNumBuddies(void **connection, s32 *numBuddies) {
+    void *iconnection;
 
-    if ((arg0 == NULL) || (temp_r2 = *arg0, (temp_r2 == NULL))) {
+    if ((connection == NULL) || (iconnection = *connection, (iconnection == NULL))) {
         return 2;
     }
-    if (M2C_FIELD(temp_r2, s32 *, 0x108) != 0) {
-        *arg1 = 0;
+    if (M2C_FIELD(iconnection, s32 *, 0x108) != 0) {
+        *numBuddies = 0;
         return 0;
     }
-    *arg1 = M2C_FIELD(temp_r2, s32 *, 0x430);
+    *numBuddies = M2C_FIELD(iconnection, s32 *, 0x430);
     return 0;
 }

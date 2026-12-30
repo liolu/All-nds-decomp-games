@@ -1,23 +1,24 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
-M2C_UNK MI_CpuCopy8(void *, void *, M2C_UNK);
+s32 MI_CpuCopy8(void *, void *, s32);
 s32 OS_DisableInterrupts();
-M2C_UNK OS_RestoreInterrupts(s32);
-s32 memcmp(u8 *, void *, M2C_UNK);
-extern u8 data_ov123_020e0be4[];
-void find_session_from_id(u8 *arg0) {
+s32 OS_RestoreInterrupts(s32);
+s32 memcmp(u8 *, void *, s32);
+extern u8 sSslSessionCache[];
+void find_session_from_id(u8 *ssl) {
     s32 i;
-    s32 saved;
-    u8 *p;
-    saved          = OS_DisableInterrupts();
-    *(arg0 + 0x30) = 0;
-    p              = data_ov123_020e0be4;
-    for (i = 0; i < 4; i++, p += 0x5C) {
-        if (*(p + 0x5A) != 0 && *(s32 *) (p + 0x54) == 0 && *(u16 *) (p + 0x58) == 0 && memcmp(p, arg0 + 0x74, 0x20) == 0) {
-            MI_CpuCopy8(p + 0x20, arg0, 0x30);
-            *(arg0 + 0x30) = 1;
+    s32 irqState;
+    u8 *entry;
+    irqState      = OS_DisableInterrupts();
+    *(ssl + 0x30) = 0;
+    entry         = sSslSessionCache;
+    for (i = 0; i < 4; i++, entry += 0x5C) {
+        if (*(entry + 0x5A) != 0 && *(s32 *) (entry + 0x54) == 0 && *(u16 *) (entry + 0x58) == 0 &&
+            memcmp(entry, ssl + 0x74, 0x20) == 0) {
+            MI_CpuCopy8(entry + 0x20, ssl, 0x30);
+            *(ssl + 0x30) = 1;
             break;
         }
     }
-    OS_RestoreInterrupts(saved);
+    OS_RestoreInterrupts(irqState);
 }

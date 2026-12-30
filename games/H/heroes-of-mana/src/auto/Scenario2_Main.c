@@ -1,4 +1,5 @@
 /* compiler: 2.0/sp1p5 */
+#include "game_state.h"
 #include "m2c.h"
 
 void CameraMove(s32, s32, s32, s32, s32, s32, s32);
@@ -118,101 +119,49 @@ s32 CountTrentFind(void);
 s32 checkMakeEndShisetu(s32);
 
 typedef struct {
-    s32 w[5];
-} S5;
+    s32 v[5];
+} Values5;
 typedef struct {
-    s32 w[6];
-} S6;
+    s32 v[6];
+} Values6;
 typedef struct {
     s32 x;
     s32 y;
-} Pt;
+} IconPos;
 typedef struct {
-    Pt p[8];
-} P8;
+    IconPos p[8];
+} IconPosTable;
 typedef struct {
-    s32 w[16];
-} W16;
-typedef struct {
-    u32 lo : 14;
-    u32 hi : 14;
-    u32 rest : 4;
-} Val14;
-typedef struct {
-    u8 pad[0x210];
-    Val14 v;
-    u8 tail[0x2D0 - 0x214];
-} UEnt;
-typedef struct {
-    u8 pad[0x28];
-    UEnt *ents;
-} UTab;
-typedef struct {
-    u8 pad0[0x14];
-    u32 g0 : 8;
-    u32 side : 4;
-    u32 g12 : 20;
-    u8 pad18[0x1C];
-    s32 w34;
-    u8 pad38[2];
-    u16 h3a;
-    u8 pad3c[4];
-    s32 w40;
-    s32 w44;
-    s32 w48;
-    s32 w4c;
-    s32 w50;
-    s32 w54;
-    s32 w58;
-    s32 w5c;
-    s32 w60;
-    s32 w64;
-    u8 pad68[0x2C];
-    s32 w94;
-    s32 w98;
-    s32 w9c;
-    u8 pada0[0x30];
-    u32 f0 : 5;
-    u32 f5 : 1;
-    u32 f6 : 7;
-    u32 f13 : 4;
-    u32 f17 : 15;
-    u32 step : 16;
-    u32 stepHi : 16;
-    u8 padD8[0x688];
-    u32 b0 : 1;
-    u32 brest : 31;
-} SceneWork;
-extern SceneWork *data_ov000_02051548;
-extern UTab *data_0203673c;
-extern S5 data_ov007_020d3aa8;
-extern S5 data_ov007_020d3abc;
-extern S6 data_ov007_020d3ad0;
-extern P8 data_ov007_020d3ae8;
-extern W16 data_ov007_020d3b28;
+    s32 v[16];
+} Values16;
+extern Values5 gScenario2MoveXTable;
+extern Values5 gScenario2MoveZTable;
+extern Values6 gScenario2RunZTable;
+extern IconPosTable gScenario2TutorialIconPosTable;
+extern Values16 gScenario2TutorialIconPosTable2;
 
 void Scenario2_Main(void) {
-    S5 A;
-    S5 B;
-    S6 C;
-    P8 D;
-    W16 E;
-    s32 ey;
+    Values5 moveX;
+    Values5 moveZ;
+    Values6 runZ;
+    IconPosTable iconPos;
+    Values16 iconPos2;
+    s32 iconY;
     s32 i;
-    s32 pos;
-    s32 k;
-    Pt *pp;
+    s32 posNo;
+    s32 iconNo;
+    IconPos *iconIt;
     s32 x;
     s32 y;
 
-    A  = data_ov007_020d3aa8;
-    B  = data_ov007_020d3abc;
-    C  = data_ov007_020d3ad0;
-    D  = data_ov007_020d3ae8;
-    E  = data_ov007_020d3b28;
-    ey = E.w[1];
+    moveX    = gScenario2MoveXTable;
+    moveZ    = gScenario2MoveZTable;
+    runZ     = gScenario2RunZTable;
+    iconPos  = gScenario2TutorialIconPosTable;
+    iconPos2 = gScenario2TutorialIconPosTable2;
+    iconY    = iconPos2.v[1];
     for (;;) {
-        switch (data_ov000_02051548->step) {
+        switch (gBattle->step) {
             default:  /* L_020d0bec */
                 ReleaseRetryData();
                 Routine_FadeOutAll();
@@ -234,9 +183,9 @@ void Scenario2_Main(void) {
                 InitializeSiteOfAreaMap();
                 MTG_SaveParaReset();
                 ObjSet_allclear();
-                data_ov000_02051548->w94 = Scenario2_GetLevelParam94();
-                data_ov000_02051548->w98 = Scenario2_GetLevelParam98();
-                data_ov000_02051548->w9c = Scenario2_GetLevelParam9C();
+                gBattle->scriptTime0 = Scenario2_GetLevelParam94();
+                gBattle->scriptTime1 = Scenario2_GetLevelParam98();
+                gBattle->scriptTime2 = Scenario2_GetLevelParam9C();
                 Routine_SetEvPos(0);
                 PutOnePlanePicUP_LCD(0);
                 CameraMoveAndWait(1, 0, 0x1b, 0x13, 0x384, 0x2ee, 0xf0);
@@ -422,8 +371,8 @@ void Scenario2_Main(void) {
                 }
                 Scenario2_SetMessageRectTop();
                 MessagePut(-1);
-                for (k = 0; k < 8; k++) {
-                    PutTutorialIcon(((s32 *) &D)[k << 1], ((s32 *) &D)[(k << 1) + 1]);
+                for (iconNo = 0; iconNo < 8; iconNo++) {
+                    PutTutorialIcon(((s32 *) &iconPos)[iconNo << 1], ((s32 *) &iconPos)[(iconNo << 1) + 1]);
                 }
                 WaitSyncTouchOrder();
                 MessageClose();
@@ -434,11 +383,11 @@ void Scenario2_Main(void) {
                 MessageClose();
                 Scenario2_SetMessageRectTop();
                 MessagePut(-1);
-                pos = Routine_GetPosNoInShisetuIconList(7);
-                if (pos == -1) {
+                posNo = Routine_GetPosNoInShisetuIconList(7);
+                if (posNo == -1) {
                     OS_Terminate();
                 }
-                PutTutorialIcon(E.w[pos << 1], E.w[(pos << 1) + 1]);
+                PutTutorialIcon(iconPos2.v[posNo << 1], iconPos2.v[(posNo << 1) + 1]);
                 WaitSyncTouchOrder();
                 MessageClose();
                 DeleteTutorialIcon();
@@ -463,7 +412,7 @@ void Scenario2_Main(void) {
                 DeleteTutorialIcon();
                 SetTutorialModeOFF();
                 WaitShipInnerToBtlField();
-                data_ov000_02051548->w40 = data_ov000_02051548->w34;
+                gBattle->scriptVar0 = gBattle->messageNo;
                 MTG_StartEvent();
                 cameraTargetIconOFF();
                 HpBar_Status_IconOFF();
@@ -491,16 +440,16 @@ void Scenario2_Main(void) {
                 PutTutorialIcon(0x18, 0xa8);
                 WaitSyncTouchOrder();
                 DeleteTutorialIcon();
-                data_ov000_02051548->w34 = data_ov000_02051548->w40;
+                gBattle->messageNo = gBattle->scriptVar0;
                 WaitInShipMode();
                 Scenario2_SetMessageRectTop();
                 MessagePut(-1);
                 WaitSyncTouch();
                 MessageClose();
-                pos = GetPosNoByShisetu(7);
+                posNo = GetPosNoByShisetu(7);
                 Scenario2_SetMessageRectTop();
                 MessagePut(-1);
-                PutTutorialIcon(D.p[pos].x, D.p[pos].y);
+                PutTutorialIcon(iconPos.p[posNo].x, iconPos.p[posNo].y);
                 WaitSyncTouchOrder();
                 MessageClose();
                 DeleteTutorialIcon();
@@ -510,7 +459,7 @@ void Scenario2_Main(void) {
                 MessageClose();
                 Scenario2_SetShipMessageRectNarrow();
                 MessagePut(-1);
-                PutTutorialIcon(E.w[0], ey);
+                PutTutorialIcon(iconPos2.v[0], iconY);
                 WaitSyncTouchOrder();
                 MessageClose();
                 DeleteTutorialIcon();
@@ -533,7 +482,7 @@ void Scenario2_Main(void) {
                 DeleteTutorialIcon();
                 SetTutorialModeOFF();
                 WaitShipInnerToBtlField();
-                data_ov000_02051548->w40 = data_ov000_02051548->w34;
+                gBattle->scriptVar0 = gBattle->messageNo;
                 MTG_StartEvent();
                 cameraTargetIconOFF();
                 HpBar_Status_IconOFF();
@@ -544,14 +493,14 @@ void Scenario2_Main(void) {
                 cameraTargetIconON();
                 HpBar_Status_IconON();
                 Scenario2_ShowDarkScreenMessage(0x107, 3, 9);
-                data_ov000_02051548->w44 = data_0203673c->ents[data_ov000_02051548->side].v.lo;
+                gBattle->scriptVar1 = gGameData->nations[gBattle->myNation].gaia;
                 MoveOnClearTimer();
                 EventDurringTitle(0xe6);
             case 0xe6:  /* L_020d1850 */
                 MovingGameGo();
-                while (data_ov000_02051548->w44 >= data_0203673c->ents[data_ov000_02051548->side].v.lo) {
-                    data_ov000_02051548->w44 = data_0203673c->ents[data_ov000_02051548->side].v.lo;
-                    data_ov000_02051548->b0  = 0;
+                while (gBattle->scriptVar1 >= gGameData->nations[gBattle->myNation].gaia) {
+                    gBattle->scriptVar1  = gGameData->nations[gBattle->myNation].gaia;
+                    gBattle->scriptAwake = 0;
                     OS_SleepThread(0);
                 }
                 MTG_StartEvent();
@@ -593,16 +542,16 @@ void Scenario2_Main(void) {
                 cameraTargetIconON();
                 HpBar_Status_IconON();
                 Scenario2_ShowDarkScreenMessage(0x109, 3, 9);
-                data_ov000_02051548->w44 = data_0203673c->ents[data_ov000_02051548->side].v.hi;
+                gBattle->scriptVar1 = gGameData->nations[gBattle->myNation].trent;
                 MoveOnClearTimer();
                 EventDurringTitle(0xfa);
             case 0xfa:  /* L_020d1adc */
                 MovingGameGo();
-                while (data_ov000_02051548->w44 >= data_0203673c->ents[data_ov000_02051548->side].v.hi) {
-                    if (data_ov000_02051548->w44 > data_0203673c->ents[data_ov000_02051548->side].v.hi) {
-                        data_ov000_02051548->w44 = data_0203673c->ents[data_ov000_02051548->side].v.hi;
+                while (gBattle->scriptVar1 >= gGameData->nations[gBattle->myNation].trent) {
+                    if (gBattle->scriptVar1 > gGameData->nations[gBattle->myNation].trent) {
+                        gBattle->scriptVar1 = gGameData->nations[gBattle->myNation].trent;
                     }
-                    data_ov000_02051548->b0 = 0;
+                    gBattle->scriptAwake = 0;
                     OS_SleepThread(0);
                 }
                 WaitSyncCounter(0x40);
@@ -611,7 +560,7 @@ void Scenario2_Main(void) {
                 MTG_EndEvent();
                 EventDurringTitle(0xff);
             case 0xff:  /* L_020d1b9c */
-                WaitSyncCounter(data_ov000_02051548->w94 * 0x3c);
+                WaitSyncCounter(gBattle->scriptTime0 * 0x3c);
                 MTG_StartEvent();
                 Routine_SetEvPosFadeIn();
                 Routine_SetEvPos(3);
@@ -678,7 +627,7 @@ void Scenario2_Main(void) {
                 EventDurringTitle(0x104);
             case 0x104:  /* L_020d1e54 */
                 if (CountEnemyUnit() == 0x0) {
-                    data_ov000_02051548->step = 0x109;
+                    gBattle->step = 0x109;
                     continue;
                 }
                 if (GetUnitStatus(0) == 1 || GetUnitStatus(0) == 0) {
@@ -689,9 +638,9 @@ void Scenario2_Main(void) {
                     Scenario2_GameOverUnit1Lost();
                 }
                 SG_judgeAdvantage(0xf);
-                data_ov000_02051548->b0 = 0;
+                gBattle->scriptAwake = 0;
                 OS_SleepThread(0);
-                data_ov000_02051548->step = 0x104;
+                gBattle->step = 0x104;
                 continue;
             case 0x109:  /* L_020d1f34 */
                 ObjSet(0, 0xe, 0, 0);
@@ -713,9 +662,9 @@ void Scenario2_Main(void) {
                 MessagePutAndWait(-1);
                 CameraMoveAndWait(0x3c, 1, 0, 0, -1, -1, -1);
                 MessagePutAndWait(-1);
-                if (data_0203673c->ents[data_ov000_02051548->side].v.lo <= 3) {
+                if (gGameData->nations[gBattle->myNation].gaia <= 3) {
                     WaitSyncCounter(0x10);
-                    data_0203673c->ents[data_ov000_02051548->side].v.lo += 3;
+                    gGameData->nations[gBattle->myNation].gaia += 3;
                     MessagePutAndWait(0x85);
                 }
                 WaitSyncCounter(0x20);
@@ -726,7 +675,7 @@ void Scenario2_Main(void) {
                 MoveOnClearTimer();
                 EventDurringTitle(0x10f);
             case 0x10f:  /* L_020d2110 */
-                data_ov000_02051548->w34 = data_ov000_02051548->w40;
+                gBattle->messageNo = gBattle->scriptVar0;
                 Scenario2_ShowDarkScreenMessage(-1, 3, 9);
                 SetTutorialModeON();
                 MovingGameGo();
@@ -743,10 +692,10 @@ void Scenario2_Main(void) {
                 }
                 Scenario2_SetMessageRectTop();
                 MessagePut(-1);
-                pos = GetPosNoByShisetu(7);
+                posNo = GetPosNoByShisetu(7);
                 for (i = 0; i < 8; i++) {
-                    if (i != pos) {
-                        PutTutorialIcon(((s32 *) &D)[i << 1], ((s32 *) &D)[(i << 1) + 1]);
+                    if (i != posNo) {
+                        PutTutorialIcon(((s32 *) &iconPos)[i << 1], ((s32 *) &iconPos)[(i << 1) + 1]);
                     }
                 }
                 WaitSyncTouchOrder();
@@ -754,11 +703,11 @@ void Scenario2_Main(void) {
                 DeleteTutorialIcon();
                 Scenario2_SetMessageRectTop();
                 MessagePut(-1);
-                pos = Routine_GetPosNoInShisetuIconList(0);
-                if (pos == -1) {
+                posNo = Routine_GetPosNoInShisetuIconList(0);
+                if (posNo == -1) {
                     OS_Terminate();
                 }
-                PutTutorialIcon(E.w[pos << 1], E.w[(pos << 1) + 1]);
+                PutTutorialIcon(iconPos2.v[posNo << 1], iconPos2.v[(posNo << 1) + 1]);
                 WaitSyncTouchOrder();
                 MessageClose();
                 DeleteTutorialIcon();
@@ -776,8 +725,8 @@ void Scenario2_Main(void) {
                 MessageClose();
                 Scenario2_SetMessageRectTop();
                 MessagePut(-1);
-                pos = GetPosNoByShisetu(0);
-                PutTutorialIcon(((s32 *) &D)[pos << 1], ((s32 *) &D)[(pos << 1) + 1]);
+                posNo = GetPosNoByShisetu(0);
+                PutTutorialIcon(((s32 *) &iconPos)[posNo << 1], ((s32 *) &iconPos)[(posNo << 1) + 1]);
                 WaitSyncTouchOrder();
                 MessageClose();
                 DeleteTutorialIcon();
@@ -787,7 +736,7 @@ void Scenario2_Main(void) {
                 MessageClose();
                 Scenario2_SetShipMessageRectNarrow();
                 MessagePut(-1);
-                PutTutorialIcon(E.w[0], ey);
+                PutTutorialIcon(iconPos2.v[0], iconY);
                 WaitSyncTouchOrder();
                 MessageClose();
                 DeleteTutorialIcon();
@@ -826,7 +775,7 @@ void Scenario2_Main(void) {
                 EventDurringTitle(0x114);
             case 0x114:  /* L_020d23b8 */
                 MovingGameGo();
-                WaitSyncCounter(data_ov000_02051548->w98 * 0x3c);
+                WaitSyncCounter(gBattle->scriptTime1 * 0x3c);
                 MTG_StartEvent();
                 Routine_SetEvPosFadeIn();
                 Routine_SetEvPos(4);
@@ -848,7 +797,7 @@ void Scenario2_Main(void) {
                 EventDurringTitle(0x118);
             case 0x118:  /* L_020d24a4 */
                 if (CountEnemyUnit() == 0x0) {
-                    data_ov000_02051548->step = 0x11d;
+                    gBattle->step = 0x11d;
                     continue;
                 }
                 if (GetUnitStatus(0) == 1 || GetUnitStatus(0) == 0) {
@@ -857,17 +806,17 @@ void Scenario2_Main(void) {
                     Scenario2_GameOverUnit11Lost();
                 } else if (GetUnitStatus(1) == 1) {
                     Scenario2_GameOverUnit1Lost();
-                } else if (GetPlanTimer() >= data_ov000_02051548->w9c) {
+                } else if (GetPlanTimer() >= gBattle->scriptTime2) {
                     Scenario2_SetEnemyGroupAiMode(3);
-                    data_ov000_02051548->b0 = 0;
+                    gBattle->scriptAwake = 0;
                     OS_SleepThread(0);
-                    data_ov000_02051548->step = 0x118;
+                    gBattle->step = 0x118;
                     continue;
                 }
                 SG_judgeAdvantage(0xf);
-                data_ov000_02051548->b0 = 0;
+                gBattle->scriptAwake = 0;
                 OS_SleepThread(0);
-                data_ov000_02051548->step = 0x118;
+                gBattle->step = 0x118;
                 continue;
             case 0x11d:  /* L_020d2624 */
                 MTG_StartEvent();
@@ -958,7 +907,7 @@ void Scenario2_Main(void) {
                     ObjSet(i + 0xf12, 0xf, 0, 0);
                     ObjSet(i + 0xf12, 1, 0x320, 0);
                     ObjSet(i + 0xf12, 1, 0xc8, 0);
-                    ObjSet(i + 0xf12, 0, A.w[i], B.w[i]);
+                    ObjSet(i + 0xf12, 0, moveX.v[i], moveZ.v[i]);
                 }
                 WaitSyncUnit(0xf12);
                 for (i = 0; i < 5; i++) {
@@ -1134,7 +1083,7 @@ void Scenario2_Main(void) {
                 ObjSet(0xf09, 0, 0x15, 0x18);
                 WaitSyncCounter(2);
                 for (i = 0; i < 6; i++) {
-                    ObjSet(i + 0xf0b, 0x16, 0x15, C.w[i]);
+                    ObjSet(i + 0xf0b, 0x16, 0x15, runZ.v[i]);
                     WaitSyncCounter(2);
                 }
                 ObjSet(0xf0a, 1, 0x320, 0);
@@ -1243,8 +1192,8 @@ void Scenario2_Main(void) {
                 Routine_CameraFree();
                 cameraTargetIconON();
                 HpBar_Status_IconON();
-                data_ov000_02051548->h3a = 3;
-                data_ov000_02051548->b0  = 0;
+                gBattle->nextScenarioNo_u16 = 3;
+                gBattle->scriptAwake        = 0;
                 OS_SleepThread(0);
                 EndScriptRoutine();
                 continue;

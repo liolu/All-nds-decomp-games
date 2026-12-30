@@ -1,16 +1,23 @@
 #include "m2c.h"
 
-void *MSL_OperatorNew(M2C_UNK);                       /* extern */
-extern M2C_UNK data_ov004_020cdbb8;
+typedef struct {
+    void *vtable;
+    u8 pad_4[0x8];
+    s32 unk_C;
+    s32 unk_10;
+} SinFCurveData;
+
+void *MSL_OperatorNew(s32);
+extern M2C_UNK gSinFCurveDataVtable;
 
 void SinFCurveDataClass_CreateInstance(void) {
-    void *temp_r0;
+    SinFCurveData *obj;
 
-    temp_r0 = MSL_OperatorNew(0x14);
-    if (temp_r0 == NULL) {
+    obj = MSL_OperatorNew(0x14);
+    if (obj == NULL) {
         return;
     }
-    M2C_FIELD(temp_r0, M2C_UNK **, 0) = &data_ov004_020cdbb8;
-    M2C_FIELD(temp_r0, s32 *, 0xC)    = 0;
-    M2C_FIELD(temp_r0, s32 *, 0x10)   = 0;
+    obj->vtable = &gSinFCurveDataVtable;
+    obj->unk_C  = 0;
+    obj->unk_10 = 0;
 }

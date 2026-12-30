@@ -1,18 +1,21 @@
 /* compiler: 2.0/sp1p5 -profile */
+
 typedef struct {
     int x;
-    int pad;
-    int pad2;
-    unsigned int f;
-    unsigned char p[0x60];
-    unsigned short c;
-} O;
-void changeMoveRightOneChar(O *o) {
-    unsigned short c = o->c;
-    if (c != 0xff30 && c >= 0xff08 && c <= 0xff32) {
-        o->x += 8;
-        if (o->x > 0xe0) {
-            o->f &= ~1;
+    int unk_04;
+    int unk_08;
+    unsigned int flags;
+    unsigned char unk_10[0x60];
+    unsigned short comNo;
+} Icon;
+
+void changeMoveRightOneChar(Icon *icon) {
+    unsigned short comNo = icon->comNo;
+
+    if (comNo != 0xff30 && comNo >= 0xff08 && comNo <= 0xff32) {
+        icon->x += 8;
+        if (icon->x > 0xe0) {
+            icon->flags &= ~1;
         }
     }
 }

@@ -1,27 +1,27 @@
 #include "m2c.h"
 
-M2C_UNK MIi_DmaSetParams(M2C_UNK, M2C_UNK, M2C_UNK, s32);
+s32 MIi_DmaSetParams(s32, s32, s32, s32);
 
-M2C_UNK OSi_EnterDmaCallback(M2C_UNK, M2C_UNK (*)(s32), s32);
+s32 OSi_EnterDmaCallback(s32, s32 (*)(s32), s32);
 
-M2C_UNK MI_WaitDma(M2C_UNK);
+s32 MI_WaitDma(s32);
 
-M2C_UNK MIi_CheckDma0SourceAddress(M2C_UNK, M2C_UNK, u32, M2C_UNK);
+s32 MIi_CheckDma0SourceAddress(s32, s32, u32, s32);
 
-void MI_DmaCopy32Async(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, u32 arg3, M2C_UNK (*arg4)(s32), s32 arg5) {
-    MIi_CheckDma0SourceAddress(arg0, arg1, arg3, 0);
-    if (arg3 == 0) {
-        if (arg4 == NULL) {
+void MI_DmaCopy32Async(s32 dmaNo, s32 src, s32 dst, u32 size, s32 (*callback)(s32), s32 callbackArg) {
+    MIi_CheckDma0SourceAddress(dmaNo, src, size, 0);
+    if (size == 0) {
+        if (callback == NULL) {
             return;
         }
-        arg4(arg5);
+        callback(callbackArg);
         return;
     }
-    MI_WaitDma(arg0);
-    if (arg4 != NULL) {
-        OSi_EnterDmaCallback(arg0, arg4, arg5);
-        MIi_DmaSetParams(arg0, arg1, arg2, (arg3 >> 2) | 0xC4000000);
+    MI_WaitDma(dmaNo);
+    if (callback != NULL) {
+        OSi_EnterDmaCallback(dmaNo, callback, callbackArg);
+        MIi_DmaSetParams(dmaNo, src, dst, (size >> 2) | 0xC4000000);
         return;
     }
-    MIi_DmaSetParams(arg0, arg1, arg2, (arg3 >> 2) | 0x84000000);
+    MIi_DmaSetParams(dmaNo, src, dst, (size >> 2) | 0x84000000);
 }

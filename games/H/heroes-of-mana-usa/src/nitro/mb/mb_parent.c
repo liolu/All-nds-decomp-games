@@ -1,14 +1,14 @@
 #include "engine.h"
 #include "m2c.h"
 
-M2C_UNK OS_DisableInterrupts(void);
-void OS_RestoreInterrupts(M2C_UNK);
+s32 OS_DisableInterrupts(void);
+void OS_RestoreInterrupts(s32);
 extern void *mbc;
 
-void MB_CommSetParentStateCallback(s32 arg0) {
-    s32 temp_r0;
+void MB_CommSetParentStateCallback(s32 callback) {
+    s32 irqState;
 
-    temp_r0                       = OS_DisableInterrupts();
-    M2C_FIELD(mbc, s32 *, 0x14E4) = arg0;
-    OS_RestoreInterrupts(temp_r0);
+    irqState                      = OS_DisableInterrupts();
+    M2C_FIELD(mbc, s32 *, 0x14E4) = callback;
+    OS_RestoreInterrupts(irqState);
 }

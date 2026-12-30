@@ -4,8 +4,8 @@ typedef struct Buf {
     s64 t;
     s32 c[3];
 } Buf;
-extern u8 data_ov123_020e45ec;
-extern u8 data_ov123_020e45f0;
+extern u8 sOptionsCursor;
+extern u8 sOptionsExitFlag;
 s8 WifiSetupButtonBar_GetSelected(void);
 void WifiSetupSound_Play(s32);
 void DWCi_BM_GetWiFiInfo(Buf *);
@@ -22,14 +22,14 @@ void WifiSetupOptions_CheckButtons(void) {
             break;
         case 1:
             DWCi_BM_GetWiFiInfo(&buf);
-            if (data_ov123_020e45ec != 0 && buf.t == 0) {
+            if (sOptionsCursor != 0 && buf.t == 0) {
                 WifiSetupSound_Play(9);
                 WifiSetupButtonBar_SetSelected(-1);
                 return;
             }
             WifiSetupSound_Play(6);
             WifiSetupOptions_HighlightSelection();
-            data_ov123_020e45f0 = 1;
+            sOptionsExitFlag = 1;
             break;
         default:
             return;

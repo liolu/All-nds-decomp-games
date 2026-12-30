@@ -1,10 +1,11 @@
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-M2C_UNK MSL_OperatorDelete(s32);                         /* extern */
-extern M2C_UNK data_ov004_020c9d74;
+s32 MSL_OperatorDelete(s32);
+extern M2C_UNK gObjMotionVtable;
 
-void *ObjMotion_Destruct(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &data_ov004_020c9d74;
-    MSL_OperatorDelete(M2C_FIELD(arg0, s32 *, 0x44));
-    return arg0;
+void *ObjMotion_Destruct(ObjMotion *self) {
+    self->unk_0 = &gObjMotionVtable;
+    MSL_OperatorDelete(((s32) self->unk_44));
+    return self;
 }

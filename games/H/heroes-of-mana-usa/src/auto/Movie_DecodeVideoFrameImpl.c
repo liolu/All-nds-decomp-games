@@ -1,86 +1,86 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-typedef struct Blk32W19c8 {
+typedef struct VideoRefs {
     s32 w[8];
-} Blk32W19c8;
+} VideoRefs;
 
-typedef struct Blk32B19c8 {
+typedef struct VideoModes {
     u8 b[32];
-} Blk32B19c8;
+} VideoModes;
 
-typedef struct Frame19c8 {
+typedef struct VideoDecodeState {
     s32 w[14];
-    Blk32W19c8 m;
-    Blk32B19c8 c;
-    s32 e0;
-    s32 e1;
-} Frame19c8;
+    VideoRefs dequant;
+    VideoModes predModes;
+    s32 unk_78;
+    s32 unk_7C;
+} VideoDecodeState;
 
-typedef struct Obj19c8 {
-    u8 pad0[0x34];
-    Frame19c8 fr;
-    u8 padb4[0x18];
-    s32 fcc;
-    u8 padd0[0x30];
-    s32 f100;
-    s32 f104;
-    u8 pad108[4];
-    s32 f10c;
-    u32 f110;
-    u32 f114;
-    s32 f118;
-    s32 f11c;
-    s32 f120;
-    s32 f124;
-} Obj19c8;
+typedef struct VxDecoder {
+    u8 pad_0[0x34];
+    VideoDecodeState frame;
+    u8 pad_B4[0x18];
+    s32 bufferCount;
+    u8 pad_D0[0x30];
+    s32 decodedChunks;
+    s32 streamIndex;
+    u8 pad_108[4];
+    s32 unk_10C;
+    u32 decodedFrames;
+    u32 shownFrames;
+    s32 currentIndex;
+    s32 refIndex1;
+    s32 refIndex2;
+    s32 refIndex3;
+} VxDecoder;
 
-s32 VxVideo_DecodeFrame(Frame19c8 *f);
+s32 VxVideo_DecodeFrame(VideoDecodeState *f);
 
-s32 Movie_DecodeVideoFrameImpl(Obj19c8 *o) {
-    Frame19c8 loc;
+s32 Movie_DecodeVideoFrameImpl(VxDecoder *decoder) {
+    VideoDecodeState state;
 
-    if (o->f114 > o->f110) {
+    if (decoder->shownFrames > decoder->decodedFrames) {
         return 0;
     }
-    o->f10c++;
-    o->f110++;
-    o->f118++;
-    o->f11c++;
-    o->f120++;
-    o->f124++;
-    if (o->f118 == o->fcc) {
-        o->f118 = 0;
+    decoder->unk_10C++;
+    decoder->decodedFrames++;
+    decoder->currentIndex++;
+    decoder->refIndex1++;
+    decoder->refIndex2++;
+    decoder->refIndex3++;
+    if (decoder->currentIndex == decoder->bufferCount) {
+        decoder->currentIndex = 0;
     }
-    if (o->f11c == o->fcc) {
-        o->f11c = 0;
+    if (decoder->refIndex1 == decoder->bufferCount) {
+        decoder->refIndex1 = 0;
     }
-    if (o->f120 == o->fcc) {
-        o->f120 = 0;
+    if (decoder->refIndex2 == decoder->bufferCount) {
+        decoder->refIndex2 = 0;
     }
-    if (o->f124 == o->fcc) {
-        o->f124 = 0;
+    if (decoder->refIndex3 == decoder->bufferCount) {
+        decoder->refIndex3 = 0;
     }
-    loc.w[0]  = o->fr.w[0];
-    loc.w[1]  = o->fr.w[1];
-    loc.w[2]  = o->fr.w[2];
-    loc.w[3]  = o->fr.w[3];
-    loc.w[4]  = o->fr.w[4];
-    loc.w[5]  = o->fr.w[5];
-    loc.w[6]  = o->fr.w[6];
-    loc.w[7]  = o->fr.w[7];
-    loc.w[8]  = o->fr.w[8];
-    loc.w[9]  = o->fr.w[9];
-    loc.w[10] = o->fr.w[10];
-    loc.w[11] = o->fr.w[11];
-    loc.w[12] = o->fr.w[12];
-    loc.w[13] = o->fr.w[13];
-    loc.m     = o->fr.m;
-    loc.c     = o->fr.c;
-    loc.e0    = o->fr.e0;
-    loc.e1    = o->fr.e1;
-    o->fr.w[0] += VxVideo_DecodeFrame(&loc);
-    o->f100 = 0;
-    o->f104 = 0;
+    state.w[0]      = decoder->frame.w[0];
+    state.w[1]      = decoder->frame.w[1];
+    state.w[2]      = decoder->frame.w[2];
+    state.w[3]      = decoder->frame.w[3];
+    state.w[4]      = decoder->frame.w[4];
+    state.w[5]      = decoder->frame.w[5];
+    state.w[6]      = decoder->frame.w[6];
+    state.w[7]      = decoder->frame.w[7];
+    state.w[8]      = decoder->frame.w[8];
+    state.w[9]      = decoder->frame.w[9];
+    state.w[10]     = decoder->frame.w[10];
+    state.w[11]     = decoder->frame.w[11];
+    state.w[12]     = decoder->frame.w[12];
+    state.w[13]     = decoder->frame.w[13];
+    state.dequant   = decoder->frame.dequant;
+    state.predModes = decoder->frame.predModes;
+    state.unk_78    = decoder->frame.unk_78;
+    state.unk_7C    = decoder->frame.unk_7C;
+    decoder->frame.w[0] += VxVideo_DecodeFrame(&state);
+    decoder->decodedChunks = 0;
+    decoder->streamIndex   = 0;
     return 1;
 }

@@ -10,34 +10,34 @@ extern s32 distanceForBattle(s32, void *);
 extern void changeOcc(s32, void *, s32, s32);
 extern s32 GetRnd(void);
 
-void UnitLogic_Think72_HuntType7OrChar12(void *arg0) {
-    s32 r;
-    s32 x;
+void UnitLogic_Think72_HuntType7OrChar12(void *unit) {
+    s32 targetNo;
+    s32 roll;
 
-    ReadySetUpWaza(arg0);
-    r = GetEnemyInOneUnitSite(arg0);
-    if (r == -1) {
-        r = GetEnemyInSite(arg0);
-        if (r == -1) {
+    ReadySetUpWaza(unit);
+    targetNo = GetEnemyInOneUnitSite(unit);
+    if (targetNo == -1) {
+        targetNo = GetEnemyInSite(unit);
+        if (targetNo == -1) {
             return;
         }
-        if (CheckObjIsResource(r) == 1) {
+        if (CheckObjIsResource(targetNo) == 1) {
             return;
         }
-        if (GetUnitTypeByNo(r) != 7) {
-            r = GetAooNoFromCharNo(0xC);
+        if (GetUnitTypeByNo(targetNo) != 7) {
+            targetNo = GetAooNoFromCharNo(0xC);
         }
-        if (r == -1) {
+        if (targetNo == -1) {
             return;
         }
     }
-    if (distanceForBattle(r, arg0) == 1) {
-        changeOcc(3, arg0, r, 0);
+    if (distanceForBattle(targetNo, unit) == 1) {
+        changeOcc(3, unit, targetNo, 0);
         return;
     }
-    x = GetRnd();
-    if (x % 100 >= ((u8 *) *(u8 **) ((u8 *) arg0 + 0xEC))[6]) {
+    roll = GetRnd();
+    if (roll % 100 >= ((u8 *) *(u8 **) ((u8 *) unit + 0xEC))[6]) {
         return;
     }
-    changeOcc(6, arg0, r, 0);
+    changeOcc(6, unit, targetNo, 0);
 }

@@ -3,69 +3,69 @@
 extern "C" {
 typedef struct {
     s32 v;
-} FX;
+} Fx32;
 typedef struct {
-    FX x;
-    FX y;
-    FX z;
-} V3;
+    Fx32 x;
+    Fx32 y;
+    Fx32 z;
+} Vec3;
 
 typedef struct {
-    u8 pad[4];
-    void *p4;
-    s32 c8;
-    u8 *cc;
-    s32 c10;
-    u8 *c14;
-    FX o[9];
-} Obj;
+    u8 unk_00[4];
+    void *data;
+    s32 frame;
+    u8 *key;
+    s32 keyFrame;
+    u8 *nextKey;
+    Fx32 values[9];
+} MotionPlayer;
 
 s32 KeyingMotionKey_GetDuration(u8 *);
 u8 *KeyingMotionData_GetNextKey(void *, u8 *);
-void Fx32_DivTo(FX *, s32 *, s32);
-V3 KeyingMotionKey_GetPosition(u8 *);
-V3 KeyingMotionKey_GetRotation(u8 *);
-V3 KeyingMotionKey_GetScale(u8 *);
-void Fx32_Lerp(FX *, FX, FX, FX);
+void Fx32_DivTo(Fx32 *, s32 *, s32);
+Vec3 KeyingMotionKey_GetPosition(u8 *);
+Vec3 KeyingMotionKey_GetRotation(u8 *);
+Vec3 KeyingMotionKey_GetScale(u8 *);
+void Fx32_Lerp(Fx32 *, Fx32, Fx32, Fx32);
 
-void KeyingMotionPlayer_Update(Obj *o) {
-    FX t;
-    s32 tt;
-    FX f0, f1, f2, f3, f4, f5, f6, f7, f8;
-    u8 *r;
+void KeyingMotionPlayer_Update(MotionPlayer *player) {
+    Fx32 ratio;
+    s32 elapsed;
+    Fx32 posX, posY, posZ, rotX, rotY, rotZ, scaleX, scaleY, scaleZ;
+    u8 *following;
 
-    o->c8  = o->c8 + 1;
-    o->c10 = o->c10 + 1;
-    if (o->c10 >= KeyingMotionKey_GetDuration(o->cc)) {
-        r = KeyingMotionData_GetNextKey(o->p4, o->cc);
-        if (r != 0) {
-            o->cc = r;
+    player->frame += 1;
+    player->keyFrame += 1;
+    if (player->keyFrame >= KeyingMotionKey_GetDuration(player->key)) {
+        following = KeyingMotionData_GetNextKey(player->data, player->key);
+        if (following != 0) {
+            player->key = following;
         }
-        o->c10 = 0;
-        o->c14 = KeyingMotionData_GetNextKey(o->p4, o->cc);
-        if (o->c14 == 0) {
-            o->c14 = o->cc;
+        player->keyFrame = 0;
+        player->nextKey  = KeyingMotionData_GetNextKey(player->data, player->key);
+        if (player->nextKey == 0) {
+            player->nextKey = player->key;
         }
     }
-    tt = o->c10 << 16;
-    Fx32_DivTo(&t, &tt, KeyingMotionKey_GetDuration(o->cc));
-    Fx32_Lerp(&f0, KeyingMotionKey_GetPosition(o->cc).x, KeyingMotionKey_GetPosition(o->c14).x, t);
-    o->o[0] = f0;
-    Fx32_Lerp(&f1, KeyingMotionKey_GetPosition(o->cc).y, KeyingMotionKey_GetPosition(o->c14).y, t);
-    o->o[1] = f1;
-    Fx32_Lerp(&f2, KeyingMotionKey_GetPosition(o->cc).z, KeyingMotionKey_GetPosition(o->c14).z, t);
-    o->o[2] = f2;
-    Fx32_Lerp(&f3, KeyingMotionKey_GetRotation(o->cc).x, KeyingMotionKey_GetRotation(o->c14).x, t);
-    o->o[3] = f3;
-    Fx32_Lerp(&f4, KeyingMotionKey_GetRotation(o->cc).y, KeyingMotionKey_GetRotation(o->c14).y, t);
-    o->o[4] = f4;
-    Fx32_Lerp(&f5, KeyingMotionKey_GetRotation(o->cc).z, KeyingMotionKey_GetRotation(o->c14).z, t);
-    o->o[5] = f5;
-    Fx32_Lerp(&f6, KeyingMotionKey_GetScale(o->cc).x, KeyingMotionKey_GetScale(o->c14).x, t);
-    o->o[6] = f6;
-    Fx32_Lerp(&f7, KeyingMotionKey_GetScale(o->cc).y, KeyingMotionKey_GetScale(o->c14).y, t);
-    o->o[7] = f7;
-    Fx32_Lerp(&f8, KeyingMotionKey_GetScale(o->cc).z, KeyingMotionKey_GetScale(o->c14).z, t);
-    o->o[8] = f8;
+    elapsed = player->keyFrame << 16;
+    Fx32_DivTo(&ratio, &elapsed, KeyingMotionKey_GetDuration(player->key));
+    Fx32_Lerp(&posX, KeyingMotionKey_GetPosition(player->key).x, KeyingMotionKey_GetPosition(player->nextKey).x, ratio);
+    player->values[0] = posX;
+    Fx32_Lerp(&posY, KeyingMotionKey_GetPosition(player->key).y, KeyingMotionKey_GetPosition(player->nextKey).y, ratio);
+    player->values[1] = posY;
+    Fx32_Lerp(&posZ, KeyingMotionKey_GetPosition(player->key).z, KeyingMotionKey_GetPosition(player->nextKey).z, ratio);
+    player->values[2] = posZ;
+    Fx32_Lerp(&rotX, KeyingMotionKey_GetRotation(player->key).x, KeyingMotionKey_GetRotation(player->nextKey).x, ratio);
+    player->values[3] = rotX;
+    Fx32_Lerp(&rotY, KeyingMotionKey_GetRotation(player->key).y, KeyingMotionKey_GetRotation(player->nextKey).y, ratio);
+    player->values[4] = rotY;
+    Fx32_Lerp(&rotZ, KeyingMotionKey_GetRotation(player->key).z, KeyingMotionKey_GetRotation(player->nextKey).z, ratio);
+    player->values[5] = rotZ;
+    Fx32_Lerp(&scaleX, KeyingMotionKey_GetScale(player->key).x, KeyingMotionKey_GetScale(player->nextKey).x, ratio);
+    player->values[6] = scaleX;
+    Fx32_Lerp(&scaleY, KeyingMotionKey_GetScale(player->key).y, KeyingMotionKey_GetScale(player->nextKey).y, ratio);
+    player->values[7] = scaleY;
+    Fx32_Lerp(&scaleZ, KeyingMotionKey_GetScale(player->key).z, KeyingMotionKey_GetScale(player->nextKey).z, ratio);
+    player->values[8] = scaleZ;
 }
 }

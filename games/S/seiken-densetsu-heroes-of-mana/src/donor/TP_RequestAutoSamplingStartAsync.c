@@ -81,7 +81,7 @@ extern struct {
     vu16 state;
     vu16 err_flg;
     vu16 command_flg;
-} data_0203c414;
+} TPi_Work;
 static inline BOOL TPi_AutoSamplingOn(u16 vCount, u8 frequency) {
     if (0 > PXI_SendWordByFifo(PXI_FIFO_TAG_TOUCHPANEL, 0x02000000 | (0 << 16) | (0x0001 << 8) | (u32) frequency, 0)) {
         return 0;
@@ -94,10 +94,10 @@ static inline BOOL TPi_AutoSamplingOn(u16 vCount, u8 frequency) {
     return 1;
 }
 static inline void TPi_ErrorAtPxi(TPRequestCommand command) {
-    data_0203c414.err_flg |= (1 << command);
+    TPi_Work.err_flg |= (1 << command);
 
-    if (data_0203c414.callback) {
-        (data_0203c414.callback)(command, TP_RESULT_PXI_BUSY, 0);
+    if (TPi_Work.callback) {
+        (TPi_Work.callback)(command, TP_RESULT_PXI_BUSY, 0);
     }
 }
 void TP_RequestAutoSamplingStartAsync(u16 vcount, u16 frequence, TPData samplingBufs[], u16 bufSize) {
@@ -111,13 +111,13 @@ void TP_RequestAutoSamplingStartAsync(u16 vcount, u16 frequence, TPData sampling
     ((void) 0);
     ((void) 0);
 
-    data_0203c414.samplingBufs = samplingBufs;
-    data_0203c414.index        = 0;
-    data_0203c414.frequence    = frequence;
-    data_0203c414.bufSize      = bufSize;
+    TPi_Work.samplingBufs = samplingBufs;
+    TPi_Work.index        = 0;
+    TPi_Work.frequence    = frequence;
+    TPi_Work.bufSize      = bufSize;
 
     for (i = 0; i < bufSize; i++) {
-        data_0203c414.samplingBufs[i].touch = 0;
+        TPi_Work.samplingBufs[i].touch = 0;
     }
 
     enabled = OS_DisableInterrupts();
@@ -128,8 +128,8 @@ void TP_RequestAutoSamplingStartAsync(u16 vcount, u16 frequence, TPData sampling
         return;
     }
 
-    data_0203c414.command_flg |= TP_REQUEST_COMMAND_FLAG_AUTO_ON;
-    data_0203c414.err_flg &= ~TP_REQUEST_COMMAND_FLAG_AUTO_ON;
+    TPi_Work.command_flg |= TP_REQUEST_COMMAND_FLAG_AUTO_ON;
+    TPi_Work.err_flg &= ~TP_REQUEST_COMMAND_FLAG_AUTO_ON;
 
     (void) OS_RestoreInterrupts(enabled);
 }

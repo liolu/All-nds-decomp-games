@@ -1,11 +1,11 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-M2C_UNK WCM_EndSearchAsync();                      /* extern */
-M2C_UNK WCM_BeginSearchAsync();                      /* extern */
+s32 WCM_EndSearchAsync();
+s32 WCM_BeginSearchAsync();
 
-void WCM_SearchAsync(s32 arg0, s32 arg1) {
-    if ((arg0 == 0) || (arg1 == 0)) {
+void WCM_SearchAsync(s32 bssid, s32 essid) {
+    if ((bssid == 0) || (essid == 0)) {
         WCM_EndSearchAsync();
         return;
     }

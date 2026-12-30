@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-M2C_UNK gti2ConnectionError(M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+s32 gti2ConnectionError(s32, s32, s32);
 
-void gti2ConnectionCommunicationError(M2C_UNK arg0) {
-    gti2ConnectionError(arg0, 7, 2);
+void gti2ConnectionCommunicationError(s32 connection) {
+    gti2ConnectionError(connection, 7, 2);
 }

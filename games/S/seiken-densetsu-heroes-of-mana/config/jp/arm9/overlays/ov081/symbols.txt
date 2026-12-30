@@ -1,6 +1,6 @@
 Scenario76_SetupBattle kind:function(arm,size=0x18c) addr:0x020cb260
 Scenario76_SetEnemyAiOrder kind:function(arm,size=0x50) addr:0x020cb3ec
 Scenario76_Main kind:function(arm,size=0x4e0) addr:0x020cb43c
-data_ov081_020cb91c kind:data(any) addr:0x020cb91c
-data_ov081_020cb938 kind:data(any) addr:0x020cb938
+gScenario76PartyXTable kind:data(any) addr:0x020cb91c
+gScenario76PartyZTable kind:data(any) addr:0x020cb938
 data_ov081_020cb93c kind:data(any) addr:0x020cb93c ambiguous

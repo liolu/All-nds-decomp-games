@@ -1,9 +1,9 @@
 /* compiler: 1.2/sp2p3 -thumb */
 #include "m2c.h"
 
-M2C_UNK OS_SendMessage(M2C_UNK *, s32, s32);         /* extern */
-extern M2C_UNK data_ov123_020e2e6c;
+s32 OS_SendMessage(s32 *, s32, s32);
+extern M2C_UNK sWllaMsgQueue;
 
-void WLLA_AlarmCallback(s32 arg0) {
-    OS_SendMessage(&data_ov123_020e2e6c, arg0, 0);
+void WLLA_AlarmCallback(s32 arg) {
+    OS_SendMessage(&sWllaMsgQueue, arg, 0);
 }

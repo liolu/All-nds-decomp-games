@@ -1,5 +1,4 @@
 /* compiler: 1.2/sp3 */
-/* near start: 20 diffs with profile "1.2/sp3" */
 #include "m2c.h"
 typedef struct {
     u8 *buf;
@@ -13,7 +12,7 @@ s32 gpiClipBufferToPosition(s32 unused, B *b) {
     if (b == 0 || b->buf == 0 || b->off == 0) {
         return 0;
     }
-    b->len = b->len - b->off;
+    b->len -= b->off;
     if (b->len != 0) {
         memmove(b->buf, b->buf + b->off, b->len);
     }

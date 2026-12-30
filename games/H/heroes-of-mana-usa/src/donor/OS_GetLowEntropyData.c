@@ -39,7 +39,7 @@ void OS_GetLowEntropyData(u32 *buffer) {
     UnkSystemWork *sys;
 
     buffer[0] = OS_GetTickLo() | (vcount << 16);
-    buffer[1] = (u32) ((work->unk_0f8 << 16) ^ OSi_TickCounter);
+    buffer[1] = (work->unk_0f8 << 16) ^ OSi_TickCounter;
     sys       = GetSystemWork();
     buffer[2] = sys->unk_03c ^ (u32) ((OSi_TickCounter >> 32) ^ work->unk_0f4);
     buffer[2] ^= *(vu32 *) 0x04000600;

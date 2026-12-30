@@ -48,7 +48,7 @@ static inline s32 PxiGetFromFifo(u32 *data) {
         OS_RestoreInterrupts(enabled);
         return -4;
     }
-    *data = (*(vu32 *) 0x04100000);
+    *data = *(vu32 *) 0x04100000;
     OS_RestoreInterrupts(enabled);
     return 0;
 }

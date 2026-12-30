@@ -1,9 +1,10 @@
+#include "hwregs.h"
 #include "m2c.h"
 
-M2C_UNK disableBankForX_(M2C_UNK *);
+s32 disableBankForX_(s32 *);
 extern M2C_UNK data_0203858e;
 
 void GX_DisableBankForBGExtPltt(void) {
-    *(s32 *) 0x04000000 &= ~0x40000000;
+    *(s32 *) REG_DISPCNT_ADDR &= ~0x40000000;
     disableBankForX_(&data_0203858e);
 }

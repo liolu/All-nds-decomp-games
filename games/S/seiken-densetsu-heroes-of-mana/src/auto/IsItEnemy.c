@@ -1,85 +1,49 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
-typedef struct {
-    u32 pad : 11;
-    u32 idx : 8;
-    u32 rest : 13;
-} I;
-typedef struct {
-    u32 w0;
+typedef struct AttackType {
+    u32 unk_0;
     u32 type : 6;
-    u32 rest : 26;
-} J;
-typedef struct {
-    u32 w0;
-    u32 w4;
-    u32 a : 23;
-    u32 f : 4;
-    u32 b : 5;
-    u8 pad[0x20];
-    u16 side : 1;
-    u16 rest : 15;
-    u8 pad1[0xb6];
-    J *j;
-    I *ip;
-    u8 pad2[0x24];
-} O;
-typedef struct {
-    u32 w0;
-    u32 w4;
-    u32 a : 18;
-    u32 kind : 5;
-    u32 b : 9;
-} T;
-typedef struct {
-    u8 p[0x10];
-    u8 *tab;
-} G;
-typedef struct {
-    u8 p[0x38];
-    u8 b38;
-} Ship;
-extern O data_ov003_020acb90[];
-extern G *data_02038538;
+} AttackType;
 extern s32 checkHookStatus(s32);
-extern Ship *GetShipAooSt(void);
+extern Unit *GetShipAooSt(void);
 
-s32 IsItEnemy(O *o, s32 idx) {
-    u32 k;
+s32 IsItEnemy(Unit *unit, s32 idx) {
+    u32 nation;
     s32 v;
     if (idx == -1) {
         return 0;
     }
-    k = data_ov003_020acb90[idx].f;
-    if (k > 4) {
+    nation = gUnits[idx].nation;
+    if (nation > 4) {
         return 0;
     }
-    if (k == 4) {
-        Ship *s;
+    if (nation == 4) {
+        Unit *ship;
         if (checkHookStatus(idx) == -1) {
             return 0;
         }
-        s = GetShipAooSt();
-        if (s == 0) {
+        ship = GetShipAooSt();
+        if (ship == 0) {
             return 0;
         }
-        if (((u32) (*(u16 *) ((u8 *) s + 0xa8) << 16) >> 30) != 2) {
+        if (ship->anchorState != 2) {
             return 0;
         }
-        idx = s->b38;
+        idx = ship->unitNo;
     }
-    if (o->ip == 0) {
+    if (unit->status == 0) {
         return 0;
     }
-    if (((T *) (data_02038538->tab + o->ip->idx * 4))->kind == 4) {
-        v = data_ov003_020acb90[idx].side;
+    if (gGameData->conditions->entries[unit->status->condition].effectClass == 4) {
+        v = gUnits[idx].isEnemy;
     } else {
-        v = data_ov003_020acb90[idx].side ^ 1;
+        v = gUnits[idx].isEnemy ^ 1;
     }
-    if (o->j != 0) {
-        if ((u32) (o->j->type - 0x15) <= 1) {
+    if (unit->attackParam != 0) {
+        if ((u32) (((AttackType *) unit->attackParam)->type - 0x15) <= 1) {
             v ^= 1;
         }
     }
-    return v == o->side;
+    return v == unit->isEnemy;
 }

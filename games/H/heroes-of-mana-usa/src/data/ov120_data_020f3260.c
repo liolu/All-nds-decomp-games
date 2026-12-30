@@ -4,4 +4,4 @@
 extern u8 data_ov120_020f3268[];
 extern u8 data_ov120_020f3278[];
 
-u32 data_ov120_020f3260[2] = {(u32) &data_ov120_020f3278, (u32) &data_ov120_020f3268};
+u32 gFreeBattleFilePathTable[2] = {(u32) &data_ov120_020f3278, (u32) &data_ov120_020f3268};

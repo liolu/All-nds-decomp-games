@@ -1,5 +1,6 @@
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-u8 NceMotionEventData_GetFlag92(void *arg0) {
-    return M2C_FIELD(arg0, u8 *, 0x92);
+u8 NceMotionEventData_GetFlag92(NceMotionEventData *self) {
+    return self->flag92;
 }

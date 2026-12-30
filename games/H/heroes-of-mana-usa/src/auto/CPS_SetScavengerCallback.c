@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-extern s32 data_ov123_020df1ec;
+extern s32 sScavengerCallback;
 
-void CPS_SetScavengerCallback(s32 arg0) {
-    data_ov123_020df1ec = arg0;
+void CPS_SetScavengerCallback(s32 callback) {
+    sScavengerCallback = callback;
 }

@@ -1,17 +1,16 @@
 #include "m2c.h"
 
-typedef struct {
-    s32 unk0;
-    s16 unk4;
+typedef struct OamSlot {
+    s32 attr01;
+    s16 attr2;
     u16 pad;
-} E;
+} OamSlot;
+typedef struct MemoStatTextOam {
+    u8 unk_0[0x794];
+    OamSlot statText[12][8];
+} MemoStatTextOam;
 
-typedef struct {
-    u8 pad[0x794];
-    E arr[12][8];
-} D;
-
-extern D data_ov117_020f23e0;
+extern MemoStatTextOam sMemoWork;
 
 void Memo_ClearStatTextOam(void) {
     s32 i;
@@ -19,8 +18,8 @@ void Memo_ClearStatTextOam(void) {
 
     for (i = 0; i < 12; i++) {
         for (j = 0; j < 8; j++) {
-            data_ov117_020f23e0.arr[i][j].unk0 = 0x200;
-            data_ov117_020f23e0.arr[i][j].unk4 = 0;
+            sMemoWork.statText[i][j].attr01 = 0x200;
+            sMemoWork.statText[i][j].attr2  = 0;
         }
     }
 }

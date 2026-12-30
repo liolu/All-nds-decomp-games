@@ -2,8 +2,8 @@
 
 s32 strcmp(s32, s32);
 
-s32 _ZNKSt9type_infoeqERKS_(void *arg0, void *arg1) {
-    if ((arg0 == arg1) || (strcmp(M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg1, s32 *, 4)) == 0)) {
+s32 _ZNKSt9type_infoeqERKS_(void *self, void *other) {
+    if ((self == other) || (strcmp(M2C_FIELD(self, s32 *, 4), M2C_FIELD(other, s32 *, 4)) == 0)) {
         return 1;
     }
     return 0;

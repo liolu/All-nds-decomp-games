@@ -1,7 +1,12 @@
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-void SpriteModel_SetPosition(void *arg0, void *arg1) {
-    M2C_FIELD(arg0, s32 *, 0x10) = (s32) M2C_FIELD(arg1, s32 *, 0);
-    M2C_FIELD(arg0, s32 *, 0x14) = (s32) M2C_FIELD(arg1, s32 *, 4);
-    M2C_FIELD(arg0, s32 *, 0x18) = (s32) M2C_FIELD(arg1, s32 *, 8);
+typedef struct {
+    s32 x, y, z;
+} Vec3;
+
+void SpriteModel_SetPosition(SpriteModel *self, Vec3 *position) {
+    self->unk_10 = position->x;
+    self->unk_14 = position->y;
+    self->unk_18 = position->z;
 }

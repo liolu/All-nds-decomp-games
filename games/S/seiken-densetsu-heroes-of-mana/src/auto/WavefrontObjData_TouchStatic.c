@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK WavefrontObjData_GetStaticClassSlot();                      /* extern */
+s32 WavefrontObjData_GetStaticClassSlot();
 
 void WavefrontObjData_TouchStatic(void) {
     WavefrontObjData_GetStaticClassSlot();

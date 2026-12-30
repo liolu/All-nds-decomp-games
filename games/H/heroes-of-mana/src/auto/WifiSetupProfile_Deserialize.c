@@ -1,9 +1,10 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
+#include "ov123_class_state.h"
 
-M2C_UNK WifiSetupStream_Deserialize(M2C_UNK, void *);       /* extern */
-s32 WifiSetupStream_ReadU32(M2C_UNK);                   /* extern */
-s32 *WifiSetupStream_TakeBytes(M2C_UNK, M2C_UNK);         /* extern */
+s32 WifiSetupStream_Deserialize(s32, void *);
+s32 WifiSetupStream_ReadU32(s32);
+s32 *WifiSetupStream_TakeBytes(s32, s32);
 
 typedef struct {
     u16 h[10];
@@ -18,64 +19,64 @@ typedef struct {
     P p;
 } Dst;
 
-void WifiSetupProfile_Deserialize(void *arg0, M2C_UNK arg1) {
+void WifiSetupProfile_Deserialize(WifiSetupProfile *self, s32 stream) {
     Src *src;
     s32 i;
-    s32 *temp_r0;
-    s32 *temp_r0_3;
-    s32 *temp_r0_4;
-    s32 var_r2;
-    s32 var_r5;
-    s32 var_r6;
-    s32 var_r6_2;
-    u16 temp_r0_2;
-    u16 temp_r1;
-    void *var_ip;
-    void *var_r3;
-    void *var_r6_3;
-    void *var_r7;
-    void *var_r7_2;
+    s32 *data;
+    s32 *dateA;
+    s32 *dateB;
+    s32 remaining;
+    s32 k;
+    s32 entryIndex;
+    s32 recordIndex;
+    u16 value;
+    u16 value2;
+    void *src2;
+    void *dst;
+    void *recordB;
+    void *entry;
+    void *recordA;
 
-    src                          = (Src *) WifiSetupStream_TakeBytes(arg1, 0x18);
-    ((Dst *) arg0)->x            = src->x;
-    ((Dst *) arg0)->p            = src->p;
-    M2C_FIELD(arg0, s32 *, 0x20) = WifiSetupStream_ReadU32(arg1);
-    M2C_FIELD(arg0, s32 *, 0x24) = WifiSetupStream_ReadU32(arg1);
-    M2C_FIELD(arg0, s32 *, 0x28) = WifiSetupStream_ReadU32(arg1);
-    temp_r0_3                    = WifiSetupStream_TakeBytes(arg1, 8);
-    M2C_FIELD(arg0, u16 *, 0x2C) = (u16) M2C_FIELD(temp_r0_3, u16 *, 0);
-    M2C_FIELD(arg0, u8 *, 0x2E)  = (u8) M2C_FIELD(temp_r0_3, u8 *, 2);
-    M2C_FIELD(arg0, u8 *, 0x2F)  = (u8) M2C_FIELD(temp_r0_3, u8 *, 3);
-    M2C_FIELD(arg0, u16 *, 0x30) = (u16) M2C_FIELD(temp_r0_3, u16 *, 4);
-    M2C_FIELD(arg0, u8 *, 0x32)  = (u8) M2C_FIELD(temp_r0_3, u8 *, 6);
-    M2C_FIELD(arg0, u8 *, 0x33)  = (u8) M2C_FIELD(temp_r0_3, u8 *, 7);
-    temp_r0_4                    = WifiSetupStream_TakeBytes(arg1, 8);
-    M2C_FIELD(arg0, u16 *, 0x34) = (u16) M2C_FIELD(temp_r0_4, u16 *, 0);
-    M2C_FIELD(arg0, u8 *, 0x36)  = (u8) M2C_FIELD(temp_r0_4, u8 *, 2);
-    M2C_FIELD(arg0, u8 *, 0x37)  = (u8) M2C_FIELD(temp_r0_4, u8 *, 3);
-    M2C_FIELD(arg0, u16 *, 0x38) = (u16) M2C_FIELD(temp_r0_4, u16 *, 4);
-    M2C_FIELD(arg0, u8 *, 0x3A)  = (u8) M2C_FIELD(temp_r0_4, u8 *, 6);
-    M2C_FIELD(arg0, u8 *, 0x3B)  = (u8) M2C_FIELD(temp_r0_4, u8 *, 7);
-    M2C_FIELD(arg0, s32 *, 0x3C) = WifiSetupStream_ReadU32(arg1);
-    var_r7                       = arg0 + 0x44;
-    var_r6                       = 0;
+    src                          = (Src *) WifiSetupStream_TakeBytes(stream, 0x18);
+    ((Dst *) self)->x            = src->x;
+    ((Dst *) self)->p            = src->p;
+    self->language               = WifiSetupStream_ReadU32(stream);
+    self->field24                = WifiSetupStream_ReadU32(stream);
+    self->accessCount            = WifiSetupStream_ReadU32(stream);
+    dateA                        = WifiSetupStream_TakeBytes(stream, 8);
+    self->unk_2C                 = (u16) M2C_FIELD(dateA, u16 *, 0);
+    self->unk_2E                 = (u8) M2C_FIELD(dateA, u8 *, 2);
+    self->unk_2F                 = (u8) M2C_FIELD(dateA, u8 *, 3);
+    M2C_FIELD(self, u16 *, 0x30) = (u16) M2C_FIELD(dateA, u16 *, 4);
+    M2C_FIELD(self, u8 *, 0x32)  = (u8) M2C_FIELD(dateA, u8 *, 6);
+    M2C_FIELD(self, u8 *, 0x33)  = (u8) M2C_FIELD(dateA, u8 *, 7);
+    dateB                        = WifiSetupStream_TakeBytes(stream, 8);
+    M2C_FIELD(self, u16 *, 0x34) = (u16) M2C_FIELD(dateB, u16 *, 0);
+    M2C_FIELD(self, u8 *, 0x36)  = (u8) M2C_FIELD(dateB, u8 *, 2);
+    M2C_FIELD(self, u8 *, 0x37)  = (u8) M2C_FIELD(dateB, u8 *, 3);
+    M2C_FIELD(self, u16 *, 0x38) = (u16) M2C_FIELD(dateB, u16 *, 4);
+    M2C_FIELD(self, u8 *, 0x3A)  = (u8) M2C_FIELD(dateB, u8 *, 6);
+    M2C_FIELD(self, u8 *, 0x3B)  = (u8) M2C_FIELD(dateB, u8 *, 7);
+    self->unk_3C                 = WifiSetupStream_ReadU32(stream);
+    entry                        = ((u8 *) self) + 0x44;
+    entryIndex                   = 0;
     do {
-        WifiSetupStream_Deserialize(arg1, var_r7);
-        var_r6 += 1;
-        var_r7 += 0x4C;
-    } while (var_r6 < 5);
-    var_r7_2 = arg0 + 0x1C0;
-    var_r6_2 = 0;
+        WifiSetupStream_Deserialize(stream, entry);
+        entryIndex += 1;
+        entry += 0x4C;
+    } while (entryIndex < 5);
+    recordA     = ((u8 *) self) + 0x1C0;
+    recordIndex = 0;
     do {
-        WifiSetupStream_Deserialize(arg1, var_r7_2);
-        var_r6_2 += 1;
-        var_r7_2 += 0x60;
-    } while (var_r6_2 < 5);
-    var_r6_3 = arg0 + 0x3A0;
-    var_r5   = 0;
+        WifiSetupStream_Deserialize(stream, recordA);
+        recordIndex += 1;
+        recordA += 0x60;
+    } while (recordIndex < 5);
+    recordB = ((u8 *) self) + 0x3A0;
+    k       = 0;
     do {
-        WifiSetupStream_Deserialize(arg1, var_r6_3);
-        var_r5 += 1;
-        var_r6_3 += 0x60;
-    } while (var_r5 < 5);
+        WifiSetupStream_Deserialize(stream, recordB);
+        k += 1;
+        recordB += 0x60;
+    } while (k < 5);
 }

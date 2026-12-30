@@ -1,3 +1,4 @@
+#include "game_state.h"
 #include "m2c.h"
 
 void OS_SleepThread(s32);
@@ -39,45 +40,28 @@ void EndScriptRoutine(void);
 typedef struct {
     s32 w[7];
 } Copy7;
-typedef struct {
-    u8 pad0[0x8C];
-    s32 w8C;
-    s32 w90;
-    u8 pad94[0x3C];
-    u32 f0 : 5;
-    u32 f5 : 1;
-    u32 f6 : 7;
-    u32 f13 : 4;
-    u32 f17 : 15;
-    u32 step : 16;
-    u32 stepHi : 16;
-    u8 padD8[0x688];
-    u32 b0 : 1;
-    u32 brest : 31;
-} SceneWork;
-extern SceneWork *data_ov000_02051548;
 void Scenario74_SetupBattle(void);
-extern Copy7 data_ov079_020d07ec;
-extern Copy7 data_ov079_020d0808;
+extern Copy7 gScenario74PartyXTable;
+extern Copy7 gScenario74PartyZTable;
 
 void Scenario74_Main(void) {
-    Copy7 sp28;
-    Copy7 spC;
-    s32 var_r4;
+    Copy7 posTable;
+    Copy7 posTable2;
+    s32 fallenCharNo;
     s32 i;
 
-    sp28   = data_ov079_020d07ec;
-    spC    = data_ov079_020d0808;
-    var_r4 = 0;
+    posTable     = gScenario74PartyXTable;
+    posTable2    = gScenario74PartyZTable;
+    fallenCharNo = 0;
     for (;;) {
-        switch (data_ov000_02051548->step) {
+        switch (gBattle->step) {
             default:
                 InitializeOtherKuniAndUnit();
-                if (data_ov000_02051548->f5 != 0) {
+                if (gBattle->flag_D0_5 != 0) {
                     InitializeKuniAndUnit();
-                    data_ov000_02051548->w90 = 0x1A;
+                    gBattle->storyProgress = 0x1A;
                     SG_setParty();
-                    data_ov000_02051548->w90 = 0x1A;
+                    gBattle->storyProgress = 0x1A;
                     SG_setParty();
                 }
                 Routine_FadeOutAll();
@@ -93,13 +77,13 @@ void Scenario74_Main(void) {
                 MTG_BGM_FadeOutAndChange(0x28);
                 ObjSet_allclear();
                 SetUpCarisumaSally();
-                data_ov000_02051548->f13 = 3;
+                gBattle->mode_D0_13 = 3;
                 Routine_SetEvPosMode(2);
                 SelectCarisumaChar();
                 Routine_SetEvPos(0);
                 WaitSyncCounter(0xA);
                 ObjSet(0, 5, 0, 0);
-                MTG_CarisumaPosArrange(&sp28, &spC);
+                MTG_CarisumaPosArrange(&posTable, &posTable2);
                 WaitSyncCounter(0xA);
                 ShipUnitSelCanOrNot(1);
                 CameraMoveAndWait(1, 0, 0x1C, 0xE, 0x3E8, 0x96, 0xBE);
@@ -115,27 +99,27 @@ void Scenario74_Main(void) {
                 EventDurringTitle(0x1CE9);
             case 0x1CE9:
                 if (GetUnitStatus(0xB) == 0) {
-                    data_ov000_02051548->step = 0x1D44;
+                    gBattle->step = 0x1D44;
                     continue;
                 }
                 for (i = 0; i < 0xB; i++) {
                     if (GetUnitStatus(i) == 1) {
-                        var_r4 = i + 1;
+                        fallenCharNo = i + 1;
                         break;
                     }
                 }
-                if (var_r4 > 0) {
-                    var_r4 -= 1;
-                    data_ov000_02051548->step = 0x1D42;
+                if (fallenCharNo > 0) {
+                    fallenCharNo -= 1;
+                    gBattle->step = 0x1D42;
                     continue;
                 }
                 if (CheckAllDeathStatusRect(0xF08, 0xF0D) != 0) {
-                    data_ov000_02051548->step = 0x1D4A;
+                    gBattle->step = 0x1D4A;
                     continue;
                 }
-                data_ov000_02051548->b0 = 0;
+                gBattle->scriptAwake = 0;
                 OS_SleepThread(0);
-                data_ov000_02051548->step = 0x1CE9;
+                gBattle->step = 0x1CE9;
                 continue;
             case 0x1D44:
                 MTG_StartEvent();
@@ -157,7 +141,7 @@ void Scenario74_Main(void) {
             case 0x1D42:
                 MTG_StartEvent();
                 WaitSyncCounter(0x1E);
-                CameraMoveAndWait(0x3C, 1, var_r4, 0, -1, -1, -1);
+                CameraMoveAndWait(0x3C, 1, fallenCharNo, 0, -1, -1, -1);
                 WaitSyncCounter(0x3C);
                 MTG_BecomeDarkScreen();
                 MTG_BGM_FadeOutAndChange(6);

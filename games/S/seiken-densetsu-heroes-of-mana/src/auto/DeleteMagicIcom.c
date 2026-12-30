@@ -1,9 +1,9 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-M2C_UNK deleteComObjByComno(s32, s32);              /* extern */
-extern s32 data_ov000_0204d468;
+s32 deleteComObjByComno(s32 *, s32);
 
 void DeleteMagicIcom(void) {
-    deleteComObjByComno(data_ov000_0204d468 + 0x78C, 0xFFB6);
+    deleteComObjByComno(&gBattle->icons, 0xFFB6);
 }

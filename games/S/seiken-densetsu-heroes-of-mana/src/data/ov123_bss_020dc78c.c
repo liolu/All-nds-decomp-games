@@ -1,5 +1,5 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-u32 data_ov123_020dc78c[1];
-u32 data_ov123_020dc790[11];
+u32 sGt2AddrStrIndex[1];
+u32 sGt2AddrStrBufs[11];

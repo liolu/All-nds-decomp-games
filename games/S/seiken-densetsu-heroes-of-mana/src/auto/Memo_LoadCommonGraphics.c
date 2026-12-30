@@ -41,9 +41,9 @@ u8 *G2S_GetBG3ScrPtr(void);
 void OS_FreeToHeap(u32, s32, void *);
 void FS_CloseFile(void *);
 
-extern s32 data_ov117_020eacb0;
+extern s32 gMemoAssetPathTable;
 extern u8 data_ov117_020ec3f4;
-extern Gfx data_ov117_020ed4c0;
+extern Gfx sMemoWork;
 
 void Memo_LoadCommonGraphics(void) {
     FileInfo fi;
@@ -54,7 +54,7 @@ void Memo_LoadCommonGraphics(void) {
     u8 *vb;
     u32 rawSize;
 
-    name = data_ov117_020eacb0;
+    name = gMemoAssetPathTable;
     FS_InitFile(&fi);
     if (FS_OpenFile(&fi, name) == 0) {
         return;
@@ -89,13 +89,13 @@ void Memo_LoadCommonGraphics(void) {
             MI_CpuCopy16(raw + 0x18000, G2S_GetBG3ScrPtr(), 0x800);
             MI_CpuCopy16(raw + 0x17800, G2_GetBG2ScrPtr() + 0x800, 0x800);
             MI_CpuCopy16(raw + 0x18000, G2_GetBG3ScrPtr() + 0x800, 0x800);
-            MI_CpuCopy16(raw + 0x18800, data_ov117_020ed4c0.a90, 0x800);
-            MI_CpuCopy16(raw + 0x19000, data_ov117_020ed4c0.a94, 0x800);
-            MI_CpuCopy16(raw + 0x19800, data_ov117_020ed4c0.a98, 0x800);
-            MI_CpuCopy16(raw + 0x1a000, data_ov117_020ed4c0.a9c, 0x800);
-            MI_CpuCopy16(raw + 0x1a800, data_ov117_020ed4c0.aa0, 0x800);
-            MI_CpuCopy16(raw + 0x1b000, data_ov117_020ed4c0.aa4, 0x800);
-            MI_CpuCopy16(raw + 0x1b800, data_ov117_020ed4c0.aa8, 0x800);
+            MI_CpuCopy16(raw + 0x18800, sMemoWork.a90, 0x800);
+            MI_CpuCopy16(raw + 0x19000, sMemoWork.a94, 0x800);
+            MI_CpuCopy16(raw + 0x19800, sMemoWork.a98, 0x800);
+            MI_CpuCopy16(raw + 0x1a000, sMemoWork.a9c, 0x800);
+            MI_CpuCopy16(raw + 0x1a800, sMemoWork.aa0, 0x800);
+            MI_CpuCopy16(raw + 0x1b000, sMemoWork.aa4, 0x800);
+            MI_CpuCopy16(raw + 0x1b800, sMemoWork.aa8, 0x800);
             MI_CpuCopy16(raw + 0x400, &data_ov117_020ec3f4, 0x400);
             OS_FreeToHeap(0, -1, raw);
         }

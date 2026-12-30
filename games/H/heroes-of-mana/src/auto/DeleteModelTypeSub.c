@@ -1,38 +1,38 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-typedef struct N {
-    u32 a : 2;
-    u32 b : 10;
-    u32 rest : 20;
-    u32 pad4;
-    void *p8;
-    void *pc;
-    void *p10;
-    void *p14;
-    struct N *next;
-} N;
+typedef struct ModelTypeNode {
+    u32 type : 2;
+    u32 modelNo : 10;
+    u32 unk_0_12 : 20;
+    u32 unk_4;
+    void *texAddr;
+    void *plttBase;
+    void *plttAddr;
+    void *data;
+    struct ModelTypeNode *next;
+} ModelTypeNode;
 
 void ReleaseTexAreaOne(void *);
 void DeleteTexPalMap(void *, void *);
 void OS_FreeToHeap(s32, s32, void *);
 
-void DeleteModelTypeSub(s32 type, s32 id, N **link) {
-    N *n = *link;
-    if (n != 0) {
-        if (type == n->a && id == n->b) {
-            ReleaseTexAreaOne(n->p8);
-            DeleteTexPalMap(n->pc, n->p10);
-            if (n->p14 != 0) {
-                OS_FreeToHeap(0, -1, n->p14);
-                n->p14 = 0;
+void DeleteModelTypeSub(s32 type, s32 modelNo, ModelTypeNode **link) {
+    ModelTypeNode *node = *link;
+    if (node != 0) {
+        if (type == node->type && modelNo == node->modelNo) {
+            ReleaseTexAreaOne(node->texAddr);
+            DeleteTexPalMap(node->plttBase, node->plttAddr);
+            if (node->data != 0) {
+                OS_FreeToHeap(0, -1, node->data);
+                node->data = 0;
             }
-            *link = n->next;
-            if (n != 0) {
-                OS_FreeToHeap(0, -1, n);
+            *link = node->next;
+            if (node != 0) {
+                OS_FreeToHeap(0, -1, node);
             }
         } else {
-            DeleteModelTypeSub(type, id, &n->next);
+            DeleteModelTypeSub(type, modelNo, &node->next);
         }
     }
 }

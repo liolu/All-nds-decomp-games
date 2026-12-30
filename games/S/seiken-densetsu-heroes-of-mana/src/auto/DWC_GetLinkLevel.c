@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK WCM_GetLinkLevel();                      /* extern */
+s32 WCM_GetLinkLevel();
 
 void DWC_GetLinkLevel(void) {
     WCM_GetLinkLevel();

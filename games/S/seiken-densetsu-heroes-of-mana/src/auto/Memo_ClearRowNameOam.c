@@ -1,19 +1,19 @@
 #include "m2c.h"
 
-typedef struct {
-    s32 a;
-    u16 b;
-} Ent8;
-typedef struct {
-    u8 pad[0x490];
-    Ent8 ent[1][8];
-} Blk;
-extern Blk data_ov117_020ed4c0;
+typedef struct OamSlot {
+    s32 attr01;
+    u16 attr2;
+} OamSlot;
+typedef struct MemoRowNameView {
+    u8 unk_0[0x490];
+    OamSlot rows[1][8];
+} MemoRowNameView;
+extern MemoRowNameView sMemoWork;
 
-void Memo_ClearRowNameOam(s32 arg0) {
+void Memo_ClearRowNameOam(s32 row) {
     s32 i;
     for (i = 0; i < 8; i++) {
-        data_ov117_020ed4c0.ent[arg0][i].a = 0x200;
-        data_ov117_020ed4c0.ent[arg0][i].b = 0;
+        sMemoWork.rows[row][i].attr01 = 0x200;
+        sMemoWork.rows[row][i].attr2  = 0;
     }
 }

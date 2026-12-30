@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-M2C_UNK Memo_DrawNumberWithUnit(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32); /* extern */
+s32 Memo_DrawNumberWithUnit(s32, s32, s32, s32, s32, s32, s32);
 
-void Memo_DrawRankDigit(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, void *arg3, s32 arg4) {
-    Memo_DrawNumberWithUnit(arg2, arg0, arg1, 2, 1, arg4, 0x38B);
+void Memo_DrawRankDigit(s32 tileX, s32 tileY, s32 rank, void *unused, s32 screenFlags) {
+    Memo_DrawNumberWithUnit(rank, tileX, tileY, 2, 1, screenFlags, 0x38B);
 }

@@ -1,30 +1,30 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-typedef struct {
+typedef struct SallyItemView {
     u8 unk_0[0x488];
     u32 flags;
     u8 unk_48c[0x494 - 0x48c];
-    u32 a[0x102];
-    u32 b[0x102];
-} G;
+    u32 rows[0x102];
+    u32 inventory[0x102];
+} SallyItemView;
 
-extern G data_ov112_020ec568;
+extern SallyItemView sSallyWork;
 
-void Sally_ToggleItemInfo(int n) {
+void Sally_ToggleItemInfo(int row) {
     int i;
-    u32 *t = data_ov112_020ec568.a;
-    u32 *p;
-    if (t[0x352] == t[n] >> 16) {
-        t[0x352] = 0;
+    u32 *rows = sSallyWork.rows;
+    u32 *item;
+    if (rows[0x352] == rows[row] >> 16) {
+        rows[0x352] = 0;
     } else {
-        t[0x352] = t[n] >> 16;
+        rows[0x352] = rows[row] >> 16;
     }
-    data_ov112_020ec568.flags |= 6;
-    t[n] &= ~1;
-    for (i = 0, p = data_ov112_020ec568.b; i < 0x102; i++, p++) {
-        if ((*p >> 16) == (t[n] >> 16)) {
-            *p &= ~1;
+    sSallyWork.flags |= 6;
+    rows[row] &= ~1;
+    for (i = 0, item = sSallyWork.inventory; i < 0x102; i++, item++) {
+        if ((*item >> 16) == (rows[row] >> 16)) {
+            *item &= ~1;
         }
     }
 }

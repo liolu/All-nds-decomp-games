@@ -15,43 +15,43 @@ s32 WifiSetup_HasSameSuffix(s32, void *, s32);
 void WifiSetupPool_Pop(s32);
 void DWCi_HEAPlFree_(u32 **);
 u32 *WifiSetupHeap_AllocZeroed(u32, s32);
-extern u8 data_ov123_020de6f4;
-extern u8 *data_ov123_020e4710;
+extern u8 kCompressedSuffix;
+extern u8 *sArchive;
 
-u32 *WifiSetupFile_Load(s32 arg0, u32 *arg1, s32 arg2) {
-    F sp4;
-    u32 *sp0;
+u32 *WifiSetupFile_Load(s32 path, u32 *sizeOut, s32 align) {
+    F file;
+    u32 *buffer;
     s32 r6;
     u32 *r0;
     u32 r7;
     u32 r0b;
 
-    WifiSetupPool_Pop(*(s32 *) (data_ov123_020e4710 + 0x84));
-    FS_InitFile(&sp4);
-    if (FS_OpenFile(&sp4, arg0) == 0) {
+    WifiSetupPool_Pop(*(s32 *) (sArchive + 0x84));
+    FS_InitFile(&file);
+    if (FS_OpenFile(&file, path) == 0) {
         OS_Terminate();
     }
-    r7 = sp4.end - sp4.start;
-    if (arg1 != NULL) {
-        *arg1 = r7;
+    r7 = file.end - file.start;
+    if (sizeOut != NULL) {
+        *sizeOut = r7;
     }
-    if (WifiSetup_HasSameSuffix(arg0, &data_ov123_020de6f4, 2) != 0) {
+    if (WifiSetup_HasSameSuffix(path, &kCompressedSuffix, 2) != 0) {
         r6 = -4;
     } else {
-        r6 = arg2;
+        r6 = align;
     }
-    sp0 = WifiSetupHeap_AllocZeroed(r7, r6);
-    FS_ReadFile(&sp4, sp0, r7);
-    FS_CloseFile(&sp4);
+    buffer = WifiSetupHeap_AllocZeroed(r7, r6);
+    FS_ReadFile(&file, buffer, r7);
+    FS_CloseFile(&file);
     if (r6 > 0) {
-        return sp0;
+        return buffer;
     }
-    r0b = *sp0 >> 8;
-    if (arg1 != NULL) {
-        *arg1 = r0b;
+    r0b = *buffer >> 8;
+    if (sizeOut != NULL) {
+        *sizeOut = r0b;
     }
-    r0 = WifiSetupHeap_AllocZeroed(r0b, arg2);
-    MI_UncompressLZ8(sp0, r0);
-    DWCi_HEAPlFree_(&sp0);
+    r0 = WifiSetupHeap_AllocZeroed(r0b, align);
+    MI_UncompressLZ8(buffer, r0);
+    DWCi_HEAPlFree_(&buffer);
     return r0;
 }

@@ -1,37 +1,37 @@
 #include "m2c.h"
 
-M2C_UNK DC_StoreRange(M2C_UNK *, u32);
+s32 DC_StoreRange(s32 *, u32);
 
-M2C_UNK MIi_CpuCopy16(s32, M2C_UNK *, u32);
+s32 MIi_CpuCopy16(s32, s32 *, u32);
 
-M2C_UNK WMi_SetCallbackTable(M2C_UNK, M2C_UNK);
+s32 WMi_SetCallbackTable(s32, s32);
 
-s32 WMi_SendCommand(M2C_UNK, M2C_UNK, M2C_UNK *, u32, s32, s32, s32);
+s32 WMi_SendCommand(s32, s32, s32 *, u32, s32, s32, s32);
 
-s32 WMi_CheckStateEx(M2C_UNK, M2C_UNK, M2C_UNK);
+s32 WMi_CheckStateEx(s32, s32, s32);
 
-extern M2C_UNK tmpUserGameInfoBuf;
+extern s32 tmpUserGameInfoBuf;
 
-s32 WM_SetGameInfo(M2C_UNK arg0, s32 arg1, u32 arg2, s32 arg3, u16 arg4, u8 arg5) {
-    s32 temp_r0;
-    s32 var_r0;
+s32 WM_SetGameInfo(s32 callback, s32 userGameInfo, u32 userGameInfoLength, s32 ggid, u16 tgid, u8 attribute) {
+    s32 result;
+    s32 sendResult;
 
-    temp_r0 = WMi_CheckStateEx(2, 7, 9);
-    if (temp_r0 != 0) {
-        return temp_r0;
+    result = WMi_CheckStateEx(2, 7, 9);
+    if (result != 0) {
+        return result;
     }
-    if (arg1 == 0) {
+    if (userGameInfo == 0) {
         return 6;
     }
-    if (arg2 > 0x70U) {
+    if (userGameInfoLength > 0x70U) {
         return 6;
     }
-    MIi_CpuCopy16(arg1, &tmpUserGameInfoBuf, arg2);
-    DC_StoreRange(&tmpUserGameInfoBuf, arg2);
-    WMi_SetCallbackTable(0x18, arg0);
-    var_r0 = WMi_SendCommand(0x18, 5, &tmpUserGameInfoBuf, arg2, arg3, (s32) arg4, (s32) arg5);
-    if (var_r0 == 0) {
-        var_r0 = 2;
+    MIi_CpuCopy16(userGameInfo, &tmpUserGameInfoBuf, userGameInfoLength);
+    DC_StoreRange(&tmpUserGameInfoBuf, userGameInfoLength);
+    WMi_SetCallbackTable(0x18, callback);
+    sendResult = WMi_SendCommand(0x18, 5, &tmpUserGameInfoBuf, userGameInfoLength, ggid, (s32) tgid, (s32) attribute);
+    if (sendResult == 0) {
+        sendResult = 2;
     }
-    return var_r0;
+    return sendResult;
 }

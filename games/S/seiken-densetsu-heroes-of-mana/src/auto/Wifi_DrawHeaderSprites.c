@@ -1,50 +1,41 @@
 #include "m2c.h"
+#include "ov122_state.h"
 
-typedef struct {
-    u32 w;
-    u16 h;
-    u16 pad;
-} Ent;
-
-static inline void GetPos(const Ent *oam, u32 *x, u32 *y) {
-    *x = (oam->w & 0x01ff0000) >> 16;
-    *y = oam->w & 0x000000ff;
+static inline void GetPos(const WifiTextSprite *oam, u32 *x, u32 *y) {
+    *x = (oam->attr01 & 0x01ff0000) >> 16;
+    *y = oam->attr01 & 0x000000ff;
 }
-static inline s32 GetEffect(const Ent *oam) {
+static inline s32 GetEffect(const WifiTextSprite *oam) {
     s32 effect;
-    effect = oam->w & 0x00000300;
+    effect = oam->attr01 & 0x00000300;
     if (effect == 0x100 || effect == 0x300) {
         return effect;
     }
-    return effect | (oam->w & 0x30000000);
+    return effect | (oam->attr01 & 0x30000000);
 }
-static inline s32 GetShape(const Ent *oam) {
-    return oam->w & (0x0000c000 | 0xc0000000);
+static inline s32 GetShape(const WifiTextSprite *oam) {
+    return oam->attr01 & (0x0000c000 | 0xc0000000);
 }
-static inline s32 GetCharName(const Ent *oam) {
-    return oam->h & 0x03ff;
+static inline s32 GetCharName(const WifiTextSprite *oam) {
+    return oam->attr2 & 0x03ff;
 }
-static inline s32 GetColorParam(const Ent *oam) {
-    return (oam->h & 0xf000) >> 12;
+static inline s32 GetColorParam(const WifiTextSprite *oam) {
+    return (oam->attr2 & 0xf000) >> 12;
 }
 
 void Wifi_PushOamEntry(s32, s32, s32, s32, s32, s32, s32, s32);
-typedef struct {
-    u8 pad[0xdd0];
-    s32 xoff;
-} G604;
-extern G604 data_ov122_02061504;
-extern Ent data_ov122_02062274[];
+extern WifiWork sWifiWork;
+extern WifiTextSprite sWifiHeaderTextSprites[];
 
 void Wifi_DrawHeaderSprites(void) {
     s32 i;
-    Ent *e;
+    WifiTextSprite *sprite;
     u32 px;
     u32 py;
 
-    for (i = 0, e = data_ov122_02062274; i < 12; i++, e++) {
-        GetPos(e, &px, &py);
-        Wifi_PushOamEntry(data_ov122_02061504.xoff + px, py, GetColorParam(e), GetCharName(e), GetEffect(e), GetShape(e), 1,
-                          0);
+    for (i = 0, sprite = sWifiHeaderTextSprites; i < 12; i++, sprite++) {
+        GetPos(sprite, &px, &py);
+        Wifi_PushOamEntry(sWifiWork.headerTextTile + px, py, GetColorParam(sprite), GetCharName(sprite), GetEffect(sprite),
+                          GetShape(sprite), 1, 0);
     }
 }

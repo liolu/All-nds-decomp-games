@@ -1,4 +1,5 @@
 /* compiler: 2.0/sp1p5 -flag no-opt_propagation */
+#include "hwregs.h"
 #include "m2c.h"
 
 void VBlankIntrWaitInGame(void);
@@ -9,7 +10,7 @@ void Option_CaptureScreenToObjVram(void) {
     u32 base;
 
     VBlankIntrWaitInGame();
-    *(volatile u32 *) 0x4000064 = 0x80300000;
+    *(volatile u32 *) REG_DISPCAPCNT_ADDR = 0x80300000;
     VBlankIntrWaitInGame();
     base = 0x6400000;
     MIi_CpuCopy16(0x6802000, base + 0x10000, 0x8000);

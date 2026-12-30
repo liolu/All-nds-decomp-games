@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-M2C_UNK DWCi_GsFree(s32);                   /* extern */
+s32 DWCi_GsFree(s32);
 
-void RefStringFree(s32 *arg0) {
-    DWCi_GsFree(*arg0);
+void RefStringFree(s32 *elem) {
+    DWCi_GsFree(*elem);
 }

@@ -1,4 +1,5 @@
 /* compiler: 2.0/sp1p5 */
+#include "game_state.h"
 #include "m2c.h"
 
 void Routine_FadeOutAll(void);
@@ -62,57 +63,37 @@ void MTG_ReturnDarkScreen(void);
 void Routine_MessageRect(s32, s32, s32, s32);
 typedef struct {
     s32 w[7];
-} Copy7;
-typedef struct {
-    u8 pad0[0x14];
-    u32 g0 : 8;
-    u32 side : 4;
-    u32 g12 : 20;
-    u8 pad18[0x78];
-    s32 w90;
-    u8 pad94[0x3C];
-    u32 f0 : 5;
-    u32 f5 : 1;
-    u32 f6 : 7;
-    u32 f13 : 4;
-    u32 f17 : 15;
-    u32 step : 16;
-    u32 stepHi : 16;
-    u8 padD8[0x688];
-    u32 b0 : 1;
-    u32 brest : 31;
-} SceneWork;
-extern SceneWork *data_ov000_0204d468;
-extern Copy7 data_ov088_020cc950;
-extern Copy7 data_ov088_020cc934;
+} PartyPosList;
+extern PartyPosList gScenario83PartyXTable;
+extern PartyPosList gScenario83PartyZTable;
 void Scenario83_SetupBattle(void);
 void Scenario83_SetBossAiOrder(s32);
 void Scenario83_ShuffleCheckpoints(s32 *, s32 *, s32 *);
 void Scenario83_GiveThreeRandomRewards(s32 *, s32 *, s32 *);
 
 void Scenario83_Main(void) {
-    s32 a[8] = {0};
-    s32 b[8] = {0};
-    s32 c[8] = {0};
-    s32 d[8] = {0};
-    s32 e[3] = {0};
-    Copy7 f  = data_ov088_020cc950;
-    Copy7 g  = data_ov088_020cc934;
+    s32 campX[8]         = {0};
+    s32 campZ[8]         = {0};
+    s32 campCameraArg[8] = {0};
+    s32 campCleared[8]   = {0};
+    s32 rewardMsgs[3]    = {0};
+    PartyPosList partyX  = gScenario83PartyXTable;
+    PartyPosList partyZ  = gScenario83PartyZTable;
     s32 i;
     s32 k;
     s32 j;
-    s32 x10    = 0;
-    s32 var_r8 = 0;
-    s32 s0c    = 0;
-    s32 var_r9 = 0;
+    s32 timeEventDone = 0;
+    s32 deathCount    = 0;
+    s32 campReached   = 0;
+    s32 deadIndex     = 0;
 
     for (;;) {
-        switch (data_ov000_0204d468->step) {
+        switch (gBattle->step) {
             default:
                 InitializeOtherKuniAndUnit();
-                if (data_ov000_0204d468->f5 != 0) {
+                if (gBattle->flag_D0_5 != 0) {
                     InitializeKuniAndUnit();
-                    data_ov000_0204d468->w90 = 0x19;
+                    gBattle->storyProgress = 0x19;
                 }
                 Routine_FadeOutAll();
                 MTG_BGM_FadeOutAndChange(0x24);
@@ -167,24 +148,24 @@ void Scenario83_Main(void) {
                 ObjSet_allclear();
                 InitializeOtherKuniAndUnit();
                 Scenario83_SetupBattle();
-                j   = 0;
-                x10 = 0;
+                j             = 0;
+                timeEventDone = 0;
                 for (; j < 8; j++) {
-                    a[j] = 0;
-                    b[j] = 0;
-                    c[j] = 0;
-                    d[j] = 0;
+                    campX[j]         = 0;
+                    campZ[j]         = 0;
+                    campCameraArg[j] = 0;
+                    campCleared[j]   = 0;
                 }
-                var_r8 = 0;
-                var_r9 = 0;
-                s0c    = 0;
+                deathCount  = 0;
+                deadIndex   = 0;
+                campReached = 0;
                 InitializeSiteOfAreaMap();
                 PutAreaMapUP_LCD();
                 MTG_BGM_FadeOutAndChange(0x28);
                 ObjSet_allclear();
                 SG_setParty();
                 SetUpCarisumaSally();
-                data_ov000_0204d468->f13 = 2;
+                gBattle->mode_D0_13 = 2;
                 SetUpSallyForCharNo(2, 2);
                 SetUpSallyForCharNo(4, 2);
                 Routine_SetEvPosMode(2);
@@ -192,12 +173,12 @@ void Scenario83_Main(void) {
                 Routine_SetEvPos(0);
                 WaitSyncCounter(0xA);
                 ObjSet(0, 5, 0, 0);
-                MTG_CarisumaPosArrange(&f, &g);
+                MTG_CarisumaPosArrange(&partyX, &partyZ);
                 WaitSyncCounter(0xA);
                 CameraMoveAndWait(1, 1, 2, 0, 0x3E8, 0x41A, 0xBE);
                 ObjSet(2, 0x14, 0, 0);
                 ObjSet(4, 0x14, 0, 0);
-                Scenario83_ShuffleCheckpoints(a, b, c);
+                Scenario83_ShuffleCheckpoints(campX, campZ, campCameraArg);
                 i = 8;
                 SetPlanTimer(0x168);
                 SetGameTimeMax(0x168);
@@ -212,51 +193,51 @@ void Scenario83_Main(void) {
                 EventDurringTitle(0x206D);
             case 0x206D:
                 if (GetClearTimer() > 0x168) {
-                    data_ov000_0204d468->step = 0x20C8;
+                    gBattle->step = 0x20C8;
                     continue;
                 }
                 if (GetUnitStatus(2) == 1) {
-                    data_ov000_0204d468->step = 0x20CA;
+                    gBattle->step = 0x20CA;
                     continue;
                 }
                 if (GetUnitStatus(4) == 1) {
-                    data_ov000_0204d468->step = 0x20CC;
+                    gBattle->step = 0x20CC;
                     continue;
                 }
                 for (i = 0; i < 8; i++) {
-                    if (checkRectPosCamp(0, a[i], b[i], a[i] + 3, b[i] + 3) > 0 && d[i] == 0) {
-                        s0c    = 1;
-                        var_r9 = i;
+                    if (checkRectPosCamp(0, campX[i], campZ[i], campX[i] + 3, campZ[i] + 3) > 0 && campCleared[i] == 0) {
+                        campReached = 1;
+                        deadIndex   = i;
                         break;
                     }
                 }
-                if (s0c == 1) {
-                    var_r8++;
-                    if (var_r8 < 8) {
-                        d[var_r9]                 = 1;
-                        s0c                       = 0;
-                        data_ov000_0204d468->step = 0x206E;
+                if (campReached == 1) {
+                    deathCount++;
+                    if (deathCount < 8) {
+                        campCleared[deadIndex] = 1;
+                        campReached            = 0;
+                        gBattle->step          = 0x206E;
                         continue;
                     }
-                    data_ov000_0204d468->step = 0x20CE;
+                    gBattle->step = 0x20CE;
                     continue;
                 }
-                if (GetClearTimer() > 0x12C && x10 == 0) {
-                    x10 = 1;
+                if (GetClearTimer() > 0x12C && timeEventDone == 0) {
+                    timeEventDone = 1;
                     Scenario83_SetBossAiOrder(3);
                 }
-                data_ov000_0204d468->b0 = 0;
+                gBattle->scriptAwake = 0;
                 OS_SleepThread(0);
-                data_ov000_0204d468->step = 0x206D;
+                gBattle->step = 0x206D;
                 continue;
             case 0x206E:
                 MTG_StartEvent();
                 WaitSyncCounter(0x1E);
-                CameraMoveAndWait(0x3C, 0, a[var_r9], b[var_r9], -1, -1, -1);
+                CameraMoveAndWait(0x3C, 0, campX[deadIndex], campZ[deadIndex], -1, -1, -1);
                 WaitSyncCounter(0x1E);
-                CameraMoveAndWait(0x3C, 0, a[var_r9], b[var_r9], -1, c[var_r9], -1);
+                CameraMoveAndWait(0x3C, 0, campX[deadIndex], campZ[deadIndex], -1, campCameraArg[deadIndex], -1);
                 WaitSyncCounter(0x1E);
-                switch (var_r8) {
+                switch (deathCount) {
                     case 1:
                         MTG_BecomeDarkScreen();
                         Routine_MessageRect(2, 9, 0x1C, 0xA);
@@ -280,7 +261,7 @@ void Scenario83_Main(void) {
                     default:
                         MTG_BecomeDarkScreen();
                         Routine_MessageRect(2, 9, 0x1C, 0xA);
-                        MessagePutAndWait(var_r8 * 5 + 0x2071);
+                        MessagePutAndWait(deathCount * 5 + 0x2071);
                         WaitSyncCounter(0xF);
                         MTG_ReturnDarkScreen();
                         break;
@@ -290,7 +271,7 @@ void Scenario83_Main(void) {
             case 0x206F:
                 MTG_EndEvent();
                 MoveOnPlanTimer();
-                data_ov000_0204d468->step = 0x206D;
+                gBattle->step = 0x206D;
                 continue;
             case 0x20CA:
                 MTG_StartEvent();
@@ -348,9 +329,9 @@ void Scenario83_Main(void) {
             case 0x20CE:
                 MTG_StartEvent();
                 PutOnOffTimer(0);
-                CameraMoveAndWait(0x3C, 0, a[i], b[i], -1, -1, -1);
+                CameraMoveAndWait(0x3C, 0, campX[i], campZ[i], -1, -1, -1);
                 WaitSyncCounter(0x1E);
-                CameraMoveAndWait(0x3C, 0, a[i], b[i], -1, c[i], -1);
+                CameraMoveAndWait(0x3C, 0, campX[i], campZ[i], -1, campCameraArg[i], -1);
                 WaitSyncCounter(0x3C);
                 MTG_BecomeDarkScreen();
                 Routine_MessageRect(2, 9, 0x1C, 0xA);
@@ -470,10 +451,10 @@ void Scenario83_Main(void) {
                 MessagePutAndWait(-1);
                 WaitSyncCounter(0xF);
                 WaitSyncCounter(0x1E);
-                Scenario83_GiveThreeRandomRewards(&e[0], &e[1], &e[2]);
+                Scenario83_GiveThreeRandomRewards(&rewardMsgs[0], &rewardMsgs[1], &rewardMsgs[2]);
                 for (i = 0; i < 3; i++) {
                     Routine_MessageRect(2, 5, 0x1C, 0xA);
-                    MessagePutAndWait(e[i] + 0x20BC);
+                    MessagePutAndWait(rewardMsgs[i] + 0x20BC);
                     WaitSyncCounter(0xF);
                 }
                 WaitSyncCounter(0x1E);

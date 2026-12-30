@@ -2,35 +2,35 @@
 #include "m2c.h"
 
 typedef struct {
-    u8 p0[4];
-    u16 w;
-    u8 p6[0xc - 6];
+    u8 unk_0[4];
+    u16 width;
+    u8 unk_6[0xc - 6];
 } Font;
 
 typedef struct {
     Font *font;
-    u8 *alloc;
+    u8 *base;
     u8 *cur;
     u8 *end;
-} Frame;
+} StringStackEntry;
 
 typedef struct {
-    u8 p0[0x278];
+    u8 unk_0[0x278];
     Font fonts[16];
-    u16 flag;
+    u16 flags;
     u16 cnt;
     u16 color;
-    u8 p33e[0x342 - 0x33e];
+    u8 unk_33E[0x342 - 0x33e];
     u16 depth;
-    u8 p344[0x34c - 0x344];
-    Frame frames[16];
-    u16 num[4];
-} MsgW;
+    u8 unk_344[0x34c - 0x344];
+    StringStackEntry stack[16];
+    u16 unitCounts[4];
+} MessageView;
 
 typedef struct {
-    u16 n;
-    u8 w[1];
-} LineOut;
+    u16 count;
+    u8 widths[1];
+} LineWidths;
 
 typedef struct {
     u8 language;
@@ -43,7 +43,7 @@ typedef struct {
     u16 commentLen;
 } OwnerInfo;
 
-extern MsgW *data_ov000_02051550;
+extern MessageView *gMessage;
 
 void OS_FreeToHeap(s32, s32, void *);
 u16 *OS_AllocFromHeap(s32, s32, s32);
@@ -56,203 +56,194 @@ s32 setOneMojiChr(s32, s32, u8 *, s32);
 
 /* Frees the string owned by the current frame. */
 static inline void FreeFrameString(void) {
-    if (data_ov000_02051550->frames[data_ov000_02051550->depth].alloc != NULL) {
-        OS_FreeToHeap(0, -1, data_ov000_02051550->frames[data_ov000_02051550->depth].alloc);
-        data_ov000_02051550->frames[data_ov000_02051550->depth].alloc = NULL;
+    if (gMessage->stack[gMessage->depth].base != NULL) {
+        OS_FreeToHeap(0, -1, gMessage->stack[gMessage->depth].base);
+        gMessage->stack[gMessage->depth].base = NULL;
     }
 }
 
-u16 StringToChrData(u8 *str, u8 *end, u8 *dst, s32 x0, LineOut *out, s32 mode) {
-    OwnerInfo info;
-    u16 *buf;
-    u16 v;
+u16 StringToChrData(u8 *str, u8 *end, u8 *dst, s32 left, LineWidths *out, s32 mode) {
+    OwnerInfo ownerInfo;
+    u16 *digits;
+    u16 value;
     u32 div;
-    u16 *p;
-    u32 i;
-    s32 n;
-    s32 j;
-    s32 lenFc;
-    s32 lenEa;
-    s32 lenE9;
-    u16 col;
+    u16 *digit;
+    u32 skip;
+    s32 digitCount;
+    s32 k;
+    s32 nameLength;
+    s32 nameLength2;
+    s32 messageLength;
+    u16 totalSize;
     s32 done;
     Font *font;
     u16 x;
-    u32 c;
+    u32 ch;
 
-    col                      = 0;
-    font                     = data_ov000_02051550->frames[data_ov000_02051550->depth].font;
-    out->n                   = col;
-    out->w[0]                = col;
-    done                     = col;
-    data_ov000_02051550->cnt = col;
-    x                        = x0;
+    totalSize      = 0;
+    font           = gMessage->stack[gMessage->depth].font;
+    out->count     = totalSize;
+    out->widths[0] = totalSize;
+    done           = totalSize;
+    gMessage->cnt  = totalSize;
+    x              = left;
     for (;;) {
         while (str >= end || *str == 0xFF) {
-            data_ov000_02051550->flag &= ~2;
-            if (data_ov000_02051550->depth == 0) {
+            gMessage->flags &= ~2;
+            if (gMessage->depth == 0) {
                 done = 1;
                 break;
             }
-            if (data_ov000_02051550->frames[data_ov000_02051550->depth].alloc != NULL) {
-                OS_FreeToHeap(0, -1, data_ov000_02051550->frames[data_ov000_02051550->depth].alloc);
-                data_ov000_02051550->frames[data_ov000_02051550->depth].alloc = NULL;
+            if (gMessage->stack[gMessage->depth].base != NULL) {
+                OS_FreeToHeap(0, -1, gMessage->stack[gMessage->depth].base);
+                gMessage->stack[gMessage->depth].base = NULL;
             }
-            data_ov000_02051550->depth--;
-            str  = data_ov000_02051550->frames[data_ov000_02051550->depth].cur;
-            end  = data_ov000_02051550->frames[data_ov000_02051550->depth].end;
-            font = data_ov000_02051550->frames[data_ov000_02051550->depth].font;
+            gMessage->depth--;
+            str  = gMessage->stack[gMessage->depth].cur;
+            end  = gMessage->stack[gMessage->depth].end;
+            font = gMessage->stack[gMessage->depth].font;
         }
         if (done) {
             break;
         }
-        c = *str;
-        if (c >= 0xE0) {
-            switch (c) {
+        ch = *str;
+        if (ch >= 0xE0) {
+            switch (ch) {
                 case 0xE0: {
-                    u16 n;
+                    u16 digitCount;
                     if (x & 7) {
                         dst += 0x40;
-                        data_ov000_02051550->cnt++;
-                        col += 0x40;
+                        gMessage->cnt++;
+                        totalSize += 0x40;
                     }
-                    n = out->n;
+                    digitCount = out->count;
                     str++;
-                    out->n                   = n + 1;
-                    x                        = x0;
-                    out->w[n]                = data_ov000_02051550->cnt;
-                    data_ov000_02051550->cnt = 0;
+                    out->count              = digitCount + 1;
+                    x                       = left;
+                    out->widths[digitCount] = gMessage->cnt;
+                    gMessage->cnt           = 0;
                     break;
                 }
                 case 0xF6:
                 case 0xF7:
                 case 0xF8:
                 case 0xF9: {
-                    v   = data_ov000_02051550->num[c - 0xF6];
-                    div = 10000;
-                    buf = OS_AllocFromHeap(0, -1, 12);
-                    p   = buf;
+                    value  = gMessage->unitCounts[ch - 0xF6];
+                    div    = 10000;
+                    digits = OS_AllocFromHeap(0, -1, 12);
+                    digit  = digits;
                     do {
-                        u32 q = v / div;
-                        *p    = (q << 8) + 0x1D00;
-                        p++;
-                        v = v - div * q;
+                        u32 q  = value / div;
+                        *digit = (q << 8) + 0x1D00;
+                        digit++;
+                        value -= div * q;
                         div /= 10;
                     } while (div != 0);
-                    for (i = 0; i < 4; i++) {
-                        if (buf[i] != 0x1D00) {
+                    for (skip = 0; skip < 4; skip++) {
+                        if (digits[skip] != 0x1D00) {
                             break;
                         }
                     }
-                    n = 5 - i;
-                    for (j = 0; j < n; j++) {
-                        buf[j] = buf[i + j];
+                    digitCount = 5 - skip;
+                    for (k = 0; k < digitCount; k++) {
+                        digits[k] = digits[skip + k];
                     }
-                    data_ov000_02051550->frames[data_ov000_02051550->depth].cur  = str + 1;
-                    data_ov000_02051550->frames[data_ov000_02051550->depth].end  = end;
-                    data_ov000_02051550->frames[data_ov000_02051550->depth].font = font;
-                    data_ov000_02051550->depth++;
-                    data_ov000_02051550->frames[data_ov000_02051550->depth].font = font;
-                    if (data_ov000_02051550->frames[data_ov000_02051550->depth].alloc != NULL) {
+                    gMessage->stack[gMessage->depth].cur  = str + 1;
+                    gMessage->stack[gMessage->depth].end  = end;
+                    gMessage->stack[gMessage->depth].font = font;
+                    gMessage->depth++;
+                    gMessage->stack[gMessage->depth].font = font;
+                    if (gMessage->stack[gMessage->depth].base != NULL) {
                         FreeFrameString();
                     }
-                    if (data_ov000_02051550->frames[data_ov000_02051550->depth].alloc != NULL) {
+                    if (gMessage->stack[gMessage->depth].base != NULL) {
                         FreeFrameString();
                     }
-                    data_ov000_02051550->frames[data_ov000_02051550->depth].alloc = (u8 *) buf;
-                    data_ov000_02051550->frames[data_ov000_02051550->depth].cur =
-                        data_ov000_02051550->frames[data_ov000_02051550->depth].alloc;
-                    data_ov000_02051550->frames[data_ov000_02051550->depth].end = (u8 *) (buf + n);
-                    str = data_ov000_02051550->frames[data_ov000_02051550->depth].cur;
-                    end = data_ov000_02051550->frames[data_ov000_02051550->depth].end;
+                    gMessage->stack[gMessage->depth].base = (u8 *) digits;
+                    gMessage->stack[gMessage->depth].cur  = gMessage->stack[gMessage->depth].base;
+                    gMessage->stack[gMessage->depth].end  = (u8 *) (digits + digitCount);
+                    str                                   = gMessage->stack[gMessage->depth].cur;
+                    end                                   = gMessage->stack[gMessage->depth].end;
                     break;
                 }
                 case 0xFC: {
-                    u8 *s;
-                    data_ov000_02051550->flag |= 2;
+                    u8 *nickname;
+                    gMessage->flags |= 2;
                     str++;
-                    OS_GetOwnerInfo(&info);
-                    s = ChgNumIPLtoUseFont(info.nick, &info.nick[info.nickLen], &lenFc);
-                    if (s == NULL) {
+                    OS_GetOwnerInfo(&ownerInfo);
+                    nickname = ChgNumIPLtoUseFont(ownerInfo.nick, &ownerInfo.nick[ownerInfo.nickLen], &nameLength);
+                    if (nickname == NULL) {
                         break;
                     }
-                    data_ov000_02051550->frames[data_ov000_02051550->depth].cur  = str;
-                    data_ov000_02051550->frames[data_ov000_02051550->depth].end  = end;
-                    data_ov000_02051550->frames[data_ov000_02051550->depth].font = font;
-                    data_ov000_02051550->depth++;
-                    data_ov000_02051550->frames[data_ov000_02051550->depth].font = font;
-                    if (data_ov000_02051550->frames[data_ov000_02051550->depth].alloc != NULL) {
+                    gMessage->stack[gMessage->depth].cur  = str;
+                    gMessage->stack[gMessage->depth].end  = end;
+                    gMessage->stack[gMessage->depth].font = font;
+                    gMessage->depth++;
+                    gMessage->stack[gMessage->depth].font = font;
+                    if (gMessage->stack[gMessage->depth].base != NULL) {
                         FreeFrameString();
                     }
-                    data_ov000_02051550->frames[data_ov000_02051550->depth].alloc = s;
-                    data_ov000_02051550->frames[data_ov000_02051550->depth].cur =
-                        data_ov000_02051550->frames[data_ov000_02051550->depth].alloc;
-                    data_ov000_02051550->frames[data_ov000_02051550->depth].end =
-                        data_ov000_02051550->frames[data_ov000_02051550->depth].alloc + lenFc;
-                    str = data_ov000_02051550->frames[data_ov000_02051550->depth].cur;
-                    end = data_ov000_02051550->frames[data_ov000_02051550->depth].end;
+                    gMessage->stack[gMessage->depth].base = nickname;
+                    gMessage->stack[gMessage->depth].cur  = gMessage->stack[gMessage->depth].base;
+                    gMessage->stack[gMessage->depth].end  = gMessage->stack[gMessage->depth].base + nameLength;
+                    str                                   = gMessage->stack[gMessage->depth].cur;
+                    end                                   = gMessage->stack[gMessage->depth].end;
                     break;
                 }
                 case 0xE1: {
-                    u16 w   = font->w;
-                    MsgW *g = data_ov000_02051550;
-                    s32 t   = x + (g->cnt << 3);
+                    u16 w                = font->width;
+                    MessageView *message = gMessage;
+                    s32 t                = x + (message->cnt << 3);
                     {
                         s32 r = (w + t) / w;
-                        x     = x + (r * w - t);
+                        x += r * w - t;
                     }
                     if (x & 0xF8) {
-                        g->cnt += x >> 3;
+                        message->cnt += x >> 3;
                         dst += (x >> 3) << 6;
-                        col += (x >> 3) << 6;
+                        totalSize += (x >> 3) << 6;
                         x &= 7;
                     }
                     str++;
                     break;
                 }
                 case 0xE8:
-                    data_ov000_02051550->color = str[1] + 1;
+                    gMessage->color = str[1] + 1;
                     str += 2;
                     break;
                 case 0xEA:
-                    data_ov000_02051550->frames[data_ov000_02051550->depth].cur  = str + 4;
-                    data_ov000_02051550->frames[data_ov000_02051550->depth].end  = end;
-                    data_ov000_02051550->frames[data_ov000_02051550->depth].font = font;
-                    data_ov000_02051550->depth++;
-                    font                                                         = &data_ov000_02051550->fonts[str[1]];
-                    data_ov000_02051550->frames[data_ov000_02051550->depth].font = font;
-                    if (data_ov000_02051550->frames[data_ov000_02051550->depth].alloc != NULL) {
+                    gMessage->stack[gMessage->depth].cur  = str + 4;
+                    gMessage->stack[gMessage->depth].end  = end;
+                    gMessage->stack[gMessage->depth].font = font;
+                    gMessage->depth++;
+                    font                                  = &gMessage->fonts[str[1]];
+                    gMessage->stack[gMessage->depth].font = font;
+                    if (gMessage->stack[gMessage->depth].base != NULL) {
                         FreeFrameString();
                     }
-                    data_ov000_02051550->frames[data_ov000_02051550->depth].alloc =
-                        getNameString(str[1], str[2] | (str[3] << 8), &lenEa);
-                    data_ov000_02051550->frames[data_ov000_02051550->depth].cur =
-                        data_ov000_02051550->frames[data_ov000_02051550->depth].alloc;
-                    data_ov000_02051550->frames[data_ov000_02051550->depth].end =
-                        data_ov000_02051550->frames[data_ov000_02051550->depth].alloc + lenEa;
-                    str = data_ov000_02051550->frames[data_ov000_02051550->depth].cur;
-                    end = data_ov000_02051550->frames[data_ov000_02051550->depth].end;
+                    gMessage->stack[gMessage->depth].base = getNameString(str[1], str[2] | (str[3] << 8), &nameLength2);
+                    gMessage->stack[gMessage->depth].cur  = gMessage->stack[gMessage->depth].base;
+                    gMessage->stack[gMessage->depth].end  = gMessage->stack[gMessage->depth].base + nameLength2;
+                    str                                   = gMessage->stack[gMessage->depth].cur;
+                    end                                   = gMessage->stack[gMessage->depth].end;
                     break;
                 case 0xE2:
                     str++;
                     break;
                 case 0xE9:
-                    data_ov000_02051550->frames[data_ov000_02051550->depth].cur  = str + 3;
-                    data_ov000_02051550->frames[data_ov000_02051550->depth].end  = end;
-                    data_ov000_02051550->frames[data_ov000_02051550->depth].font = font;
-                    data_ov000_02051550->depth++;
-                    data_ov000_02051550->frames[data_ov000_02051550->depth].font = font;
-                    if (data_ov000_02051550->frames[data_ov000_02051550->depth].alloc != NULL) {
+                    gMessage->stack[gMessage->depth].cur  = str + 3;
+                    gMessage->stack[gMessage->depth].end  = end;
+                    gMessage->stack[gMessage->depth].font = font;
+                    gMessage->depth++;
+                    gMessage->stack[gMessage->depth].font = font;
+                    if (gMessage->stack[gMessage->depth].base != NULL) {
                         FreeFrameString();
                     }
-                    data_ov000_02051550->frames[data_ov000_02051550->depth].alloc =
-                        getMessString(0, str[1] | (str[2] << 8), &lenE9);
-                    data_ov000_02051550->frames[data_ov000_02051550->depth].cur =
-                        data_ov000_02051550->frames[data_ov000_02051550->depth].alloc;
-                    data_ov000_02051550->frames[data_ov000_02051550->depth].end =
-                        data_ov000_02051550->frames[data_ov000_02051550->depth].alloc + lenE9;
-                    str = data_ov000_02051550->frames[data_ov000_02051550->depth].cur;
-                    end = data_ov000_02051550->frames[data_ov000_02051550->depth].end;
+                    gMessage->stack[gMessage->depth].base = getMessString(0, str[1] | (str[2] << 8), &messageLength);
+                    gMessage->stack[gMessage->depth].cur  = gMessage->stack[gMessage->depth].base;
+                    gMessage->stack[gMessage->depth].end  = gMessage->stack[gMessage->depth].base + messageLength;
+                    str                                   = gMessage->stack[gMessage->depth].cur;
+                    end                                   = gMessage->stack[gMessage->depth].end;
                     break;
                 case 0xE3:
                     str++;
@@ -268,30 +259,30 @@ u16 StringToChrData(u8 *str, u8 *end, u8 *dst, s32 x0, LineOut *out, s32 mode) {
                     break;
             }
         } else {
-            u16 code = str[1] | (c << 8);
+            u16 code = str[1] | (ch << 8);
             u16 w;
             s32 t;
             if (mode) {
-                w = setOneMojiChr1_x(code, data_ov000_02051550->color, dst, x, 4);
+                w = setOneMojiChr1_x(code, gMessage->color, dst, x, 4);
             } else {
-                w = setOneMojiChr(code, data_ov000_02051550->color, dst, x);
+                w = setOneMojiChr(code, gMessage->color, dst, x);
             }
             t = x + w;
             dst += (t >> 3) << 6;
-            data_ov000_02051550->cnt += t >> 3;
-            col += (t >> 3) << 6;
+            gMessage->cnt += t >> 3;
+            totalSize += (t >> 3) << 6;
             x = t & 7;
             str += 2;
         }
     }
     if (x & 7) {
-        col += 0x40;
-        data_ov000_02051550->cnt++;
+        totalSize += 0x40;
+        gMessage->cnt++;
     }
     {
-        u16 n     = out->n;
-        out->n    = n + 1;
-        out->w[n] = data_ov000_02051550->cnt;
+        u16 digitCount          = out->count;
+        out->count              = digitCount + 1;
+        out->widths[digitCount] = gMessage->cnt;
     }
-    return col;
+    return totalSize;
 }

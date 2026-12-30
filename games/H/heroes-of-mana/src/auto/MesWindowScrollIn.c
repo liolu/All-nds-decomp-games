@@ -1,58 +1,52 @@
 /* compiler: 2.0/sp1p5 -profile */
-/* near start: 4 diffs with profile "2.0/sp1p5 -profile" */
+#include "game_state.h"
 #include "m2c.h"
 
-typedef struct {
-    u32 pad : 8;
-    u32 k : 1;
-    u32 rest : 23;
-} F44;
-
-extern u8 *data_ov000_02051550;
+extern MessageSystem *gMessage;
 void MIi_CpuCopy16(void *src, void *dst, s32 n);
 
-s32 MesWindowScrollIn(s32 idx) {
-    s32 off = idx * 0xd0;
-    u16 c;
-    s32 r;
-    u8 *w;
-    u32 k;
-    u8 *e;
-    s32 *p;
+s32 MesWindowScrollIn(s32 winNo) {
+    s32 offset = winNo * 0xd0;
+    u16 scroll;
+    s32 done;
+    u8 *window;
+    u32 side;
+    u8 *facePtr;
+    s32 *xPos;
 
-    c = *(u16 *) (data_ov000_02051550 + 0xc0 + off);
-    if (c == 0) {
-        r = 1;
-    } else if (c != 0) {
-        if (c > 2) {
-            *(u16 *) (data_ov000_02051550 + 0xc0 + off) = c - 2;
+    scroll = *(u16 *) (((u8 *) gMessage) + 0xc0 + offset);
+    if (scroll == 0) {
+        done = 1;
+    } else if (scroll != 0) {
+        if (scroll > 2) {
+            *(u16 *) (((u8 *) gMessage) + 0xc0 + offset) = scroll - 2;
         } else {
-            *(u16 *) (data_ov000_02051550 + 0xc0 + off) = 0;
+            *(u16 *) (((u8 *) gMessage) + 0xc0 + offset) = 0;
         }
-        w = data_ov000_02051550 + off;
-        c = *(u16 *) (w + 0xc0);
-        MIi_CpuCopy16(*(u8 **) (w + 0xbc) + (c << 6), *(void **) (w + 0xc4), (0xa - c) << 6);
-        w = data_ov000_02051550 + off;
-        k = ((F44 *) (w + 0x44))->k;
-        e = w + k * 0x14;
-        if (((*(u32 *) (e + 0x8c) << 30) >> 31) != 0) {
-            p = *(s32 **) (e + 0x98);
-            if (k == 0) {
-                if (p != 0) {
-                    *p = 0x30 - (*(u16 *) (w + 0xc0) * 8);
+        window = ((u8 *) gMessage) + offset;
+        scroll = *(u16 *) (window + 0xc0);
+        MIi_CpuCopy16(*(u8 **) (window + 0xbc) + (scroll << 6), *(void **) (window + 0xc4), (0xa - scroll) << 6);
+        window  = ((u8 *) gMessage) + offset;
+        side    = ((MessageWindow *) window)->faceSide;
+        facePtr = window + side * sizeof(MessageFace);
+        if (((MessageFace *) (facePtr + 0x8c))->show) {
+            xPos = *(s32 **) (facePtr + 0x98);
+            if (side == 0) {
+                if (xPos != 0) {
+                    *xPos = 0x30 - (*(u16 *) (window + 0xc0) * 8);
                 }
-            } else if (p != 0) {
-                *p = *(u16 *) (w + 0xc0) * 8 + 0xd0;
+            } else if (xPos != 0) {
+                *xPos = *(u16 *) (window + 0xc0) * 8 + 0xd0;
             }
         }
-        if (*(u16 *) (data_ov000_02051550 + off + 0xc0) == 0) {
-            r = 1;
+        if (*(u16 *) (((u8 *) gMessage) + offset + 0xc0) == 0) {
+            done = 1;
         } else {
-            goto blk;
+            goto notDone;
         }
     } else {
-    blk:
-        r = 0;
+    notDone:
+        done = 0;
     }
-    return r;
+    return done;
 }

@@ -1,25 +1,27 @@
+#include "hwregs.h"
 #include "m2c.h"
+#include "ov122_state.h"
 
-u32 PM_GoSleepMode(M2C_UNK, M2C_UNK, M2C_UNK);       /* extern */
-u32 panelOpenRoutine(u32);                       /* extern */
-extern M2C_UNK data_ov122_02061504;
+u32 PM_GoSleepMode(s32, s32, s32);
+u32 panelOpenRoutine(u32);
+extern WifiWork sWifiWork;
 
 u32 Wifi_SleepIfLidClosed(void) {
-    s32 temp_r0_2;
-    u32 temp_r0;
-    u32 temp_r0_3;
+    s32 isLidClosed;
+    u32 flag;
+    u32 canSleep;
 
-    temp_r0_3 = (u32) (M2C_FIELD(&data_ov122_02061504, s32 *, 0xDE0) << 0x18) >> 0x1F;
-    if (temp_r0_3 != 0) {
-        return temp_r0_3;
+    canSleep = sWifiWork.unk_DE0_7;
+    if (canSleep != 0) {
+        return canSleep;
     }
-    temp_r0_2 = (s32) (*(u16 *) 0x027FFFA8 & 0x8000) >> 0xF;
-    if (temp_r0_2 != 1) {
-        return (u32) temp_r0_2;
+    isLidClosed = (*(u16 *) HW_BUTTON_XY_BUF & 0x8000) >> 0xF;
+    if (isLidClosed != 1) {
+        return (u32) isLidClosed;
     }
-    temp_r0 = (u32) (M2C_FIELD(&data_ov122_02061504, s32 *, 0xDE0) << 0x15) >> 0x1F;
-    if (temp_r0 == 0) {
-        return panelOpenRoutine(temp_r0);
+    flag = sWifiWork.unk_DE0_10;
+    if (flag == 0) {
+        return panelOpenRoutine(flag);
     }
     return PM_GoSleepMode(0xC, 0, 0);
 }

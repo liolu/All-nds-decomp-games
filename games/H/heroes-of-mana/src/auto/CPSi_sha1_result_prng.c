@@ -1,11 +1,11 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-M2C_UNK CPSi_sha1_calc(M2C_UNK, M2C_UNK *, M2C_UNK); /* extern */
-M2C_UNK char_from_long__sha1(M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+s32 CPSi_sha1_calc(s32, s32 *, s32);
+s32 char_from_long__sha1(s32, s32, s32);
 extern M2C_UNK data_ov123_020d9aad;
 
-void CPSi_sha1_result_prng(M2C_UNK arg0, M2C_UNK arg1) {
-    CPSi_sha1_calc(arg0, &data_ov123_020d9aad, 0x2C);
-    char_from_long__sha1(arg1, arg0, 0x14);
+void CPSi_sha1_result_prng(s32 context, s32 digest) {
+    CPSi_sha1_calc(context, &data_ov123_020d9aad, 0x2C);
+    char_from_long__sha1(digest, context, 0x14);
 }

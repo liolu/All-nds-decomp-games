@@ -1,27 +1,38 @@
 #include "engine.h"
 #include "m2c.h"
 
-M2C_UNK OS_DisableInterrupts(void);
-void OS_RestoreInterrupts(M2C_UNK);
-M2C_UNK RTCi_ReadRawDateAsync(void);
+typedef struct RTCiWork {
+    s32 unk_0;
+    s32 busy;
+    s32 callback;
+    s32 buffer;
+    u8 pad_10[0x4];
+    s32 callbackArg;
+    s32 sequence;
+    s32 commandNo;
+} RTCiWork;
 
-extern M2C_UNK RTCi_Bss;
+s32 OS_DisableInterrupts(void);
+void OS_RestoreInterrupts(s32);
+s32 RTCi_ReadRawDateAsync(void);
 
-s32 RTC_GetDateAsync(s32 arg0, s32 arg1, s32 arg2) {
-    s32 temp_r0;
+extern RTCiWork RTCi_Bss;
 
-    temp_r0 = OS_DisableInterrupts();
-    if (M2C_FIELD(&RTCi_Bss, s32 *, 4) != 0) {
-        OS_RestoreInterrupts(temp_r0);
+s32 RTC_GetDateAsync(s32 date, s32 callback, s32 callbackArg) {
+    s32 irqState;
+
+    irqState = OS_DisableInterrupts();
+    if (RTCi_Bss.busy != 0) {
+        OS_RestoreInterrupts(irqState);
         return 1;
     }
-    M2C_FIELD(&RTCi_Bss, s32 *, 4) = 1;
-    OS_RestoreInterrupts(temp_r0);
-    M2C_FIELD(&RTCi_Bss, s32 *, 0x18) = 0;
-    M2C_FIELD(&RTCi_Bss, s32 *, 0x1C) = 0;
-    M2C_FIELD(&RTCi_Bss, s32 *, 0xC)  = arg0;
-    M2C_FIELD(&RTCi_Bss, s32 *, 8)    = arg1;
-    M2C_FIELD(&RTCi_Bss, s32 *, 0x14) = arg2;
+    RTCi_Bss.busy = 1;
+    OS_RestoreInterrupts(irqState);
+    RTCi_Bss.sequence    = 0;
+    RTCi_Bss.commandNo   = 0;
+    RTCi_Bss.buffer      = date;
+    RTCi_Bss.callback    = callback;
+    RTCi_Bss.callbackArg = callbackArg;
     if (RTCi_ReadRawDateAsync() != 0) {
         return 0;
     }

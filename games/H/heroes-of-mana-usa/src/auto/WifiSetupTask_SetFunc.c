@@ -1,5 +1,5 @@
 #include "m2c.h"
 
-void WifiSetupTask_SetFunc(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 8) = arg1;
+void WifiSetupTask_SetFunc(void *task, s32 func) {
+    M2C_FIELD(task, s32 *, 8) = func;
 }

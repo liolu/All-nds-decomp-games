@@ -16,12 +16,12 @@ struct VB {
     virtual void f12(s32 a, s32 b, s32 c);
 };
 
-extern "C" s32 WifiSetupMessages_SaveBlock(u8 *arg0, VB *arg1) {
+extern "C" s32 WifiSetupMessages_SaveBlock(u8 *self, VB *storage) {
     s32 t0;
 
-    if (*(s32 *) (arg0 + 0x181C) <= 0) {
+    if (*(s32 *) (self + 0x181C) <= 0) {
         return 3;
     }
-    t0 = *(s32 *) (arg0 + 0x1820);
-    return arg1->f10(1, t0, *(s32 *) (arg0 + 0x181C));
+    t0 = *(s32 *) (self + 0x1820);
+    return storage->f10(1, t0, *(s32 *) (self + 0x181C));
 }

@@ -1,7 +1,4 @@
-#include "m2c.h"
-
-extern s32 *data_ov000_02051548;
-extern s32 *data_0203673c;
+#include "game_state.h"
 
 s32 GetGameLevelMode(void);
 void SetDropItemBySetNo(s32 a);
@@ -10,41 +7,30 @@ void SetLogicNoForShipIn(s32 a, s32 b);
 
 void Scenario26_SetupLevelSettings(void) {
     s32 mode;
-    u32 *e;
 
     mode = GetGameLevelMode();
     switch (mode) {
         case 0:
-            e  = (u32 *) ((u8 *) data_0203673c[10] + (((u32) (data_ov000_02051548[5] << 0x14)) >> 0x1c) * 0x2D0 + 0x210);
-            *e = (*e & 0xFFFFC000) | 5;
-            e  = (u32 *) ((u8 *) data_0203673c[10] + (((u32) (data_ov000_02051548[5] << 0x14)) >> 0x1c) * 0x2D0 + 0x210);
-            *e = (*e & 0xF0003FFF) | 0x2C000;
+            gGameData->nations[gBattle->myNation].gaia  = 5;
+            gGameData->nations[gBattle->myNation].trent = 11;
             SetDropItemBySetNo(0x1A);
             break;
         case 1:
-            e  = (u32 *) ((u8 *) data_0203673c[10] + (((u32) (data_ov000_02051548[5] << 0x14)) >> 0x1c) * 0x2D0 + 0x210);
-            *e = (*e & 0xFFFFC000) | 1;
-            e  = (u32 *) ((u8 *) data_0203673c[10] + (((u32) (data_ov000_02051548[5] << 0x14)) >> 0x1c) * 0x2D0 + 0x210);
-            *e = (*e & 0xF0003FFF) | 0x10000;
+            gGameData->nations[gBattle->myNation].gaia  = 1;
+            gGameData->nations[gBattle->myNation].trent = 4;
             SetDropItemBySetNo(0x34);
             break;
         case 2:
-            e  = (u32 *) ((u8 *) data_0203673c[10] + (((u32) (data_ov000_02051548[5] << 0x14)) >> 0x1c) * 0x2D0 + 0x210);
-            *e = (*e & 0xFFFFC000) | 1;
-            e  = (u32 *) ((u8 *) data_0203673c[10] + (((u32) (data_ov000_02051548[5] << 0x14)) >> 0x1c) * 0x2D0 + 0x210);
-            *e = (*e & 0xF0003FFF) | 0x8000;
+            gGameData->nations[gBattle->myNation].gaia  = 1;
+            gGameData->nations[gBattle->myNation].trent = 2;
             break;
         case 3:
-            e  = (u32 *) ((u8 *) data_0203673c[10] + (((u32) (data_ov000_02051548[5] << 0x14)) >> 0x1c) * 0x2D0 + 0x210);
-            *e = (*e & 0xFFFFC000) | 1;
-            e  = (u32 *) ((u8 *) data_0203673c[10] + (((u32) (data_ov000_02051548[5] << 0x14)) >> 0x1c) * 0x2D0 + 0x210);
-            *e = *e & 0xF0003FFF;
+            gGameData->nations[gBattle->myNation].gaia  = 1;
+            gGameData->nations[gBattle->myNation].trent = 0;
             break;
         default:
-            e  = (u32 *) ((u8 *) data_0203673c[10] + (((u32) (data_ov000_02051548[5] << 0x14)) >> 0x1c) * 0x2D0 + 0x210);
-            *e = (*e & 0xFFFFC000) | 5;
-            e  = (u32 *) ((u8 *) data_0203673c[10] + (((u32) (data_ov000_02051548[5] << 0x14)) >> 0x1c) * 0x2D0 + 0x210);
-            *e = (*e & 0xF0003FFF) | 0x2C000;
+            gGameData->nations[gBattle->myNation].gaia  = 5;
+            gGameData->nations[gBattle->myNation].trent = 11;
             break;
     }
     SetShisetuLevel(0, 6);
@@ -64,5 +50,5 @@ void Scenario26_SetupLevelSettings(void) {
     SetShisetuLevel(0xE, 1);
     SetShisetuLevel(9, 1);
     SetLogicNoForShipIn(1, 0);
-    data_ov000_02051548[0x90 / 4] = 0x19;
+    gBattle->storyProgress = 0x19;
 }

@@ -1,10 +1,11 @@
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-extern M2C_UNK data_ov004_020c9c88;
+extern M2C_UNK gBattleUnitPoolVtable;
 
-void BattleUnitPool_Construct(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &data_ov004_020c9c88;
-    M2C_FIELD(arg0, s32 *, 4)      = 0;
-    M2C_FIELD(arg0, s32 *, 8)      = 0;
-    M2C_FIELD(arg0, s32 *, 0xC)    = 0;
+void BattleUnitPool_Construct(BattleUnitPool *self) {
+    self->unk_0 = &gBattleUnitPoolVtable;
+    self->unk_4 = 0;
+    self->unk_8 = 0;
+    self->unk_C = 0;
 }

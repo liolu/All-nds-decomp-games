@@ -1,86 +1,72 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
 typedef struct {
     s32 x;
     s32 y;
     s32 z;
-} V3;
+} VecFx32;
+typedef struct {
+    u32 : 7;
+    u32 cellCount : 4;
+    u32 : 21;
+    u32 unk_4;
+    u32 : 25;
+    u32 hitMarkType : 7;
+} BombAttack;
 
 typedef struct {
-    u32 p0 : 7;
-    u32 n : 4;
-    u32 p1 : 21;
-    u32 w4;
-    u32 p2 : 25;
-    u32 k : 7;
-} Ent;
-
+    s32 unk_0;
+    u8 unk_4[2];
+    u16 attackId;
+} BombInfo;
 typedef struct {
-    s32 a0;
-    u8 pad[2];
-    u16 idx;
-} Sub;
-
-typedef struct {
-    u8 pad0[0xa];
-    u16 w;
-    u8 pad[0x40 - 0xc];
-    s32 x;
-    s32 y;
-    s32 z;
-} Cx;
-
-typedef struct {
-    Cx *c;
-    u8 pad[4];
-    Sub *s;
-} Obj;
-
-typedef struct {
-    u8 pad[8];
-    u8 *tbl;
-} G;
+    Unit *unit;
+    u8 unk_4[4];
+    BombInfo *info;
+} BombWork;
 
 typedef struct {
     s8 x;
     s8 z;
-} Off;
+} CellOffset;
 
-extern G *data_02038538;
-extern Off data_ov003_020a7504[];
+extern CellOffset sBombSpreadTable[];
 
-void *SetOneHitMarkWork(s32, V3 *, s32);
+void *SetOneHitMarkWork(s32, VecFx32 *, s32);
 void SetDamageAiteInGrid(s32, u16, s32, s32, s32, s32);
 
-void SprendBomb(Obj *o) {
-    s32 n;
+void SprendBomb(BombWork *work) {
+    s32 count;
     s32 i;
-    Off *p;
-    Ent *e;
-    Cx *c;
-    V3 v;
+    CellOffset *offset;
+    BombAttack *attack;
+    Unit *unit;
+    VecFx32 position;
 
-    p = data_ov003_020a7504;
-    e = (Ent *) (data_02038538->tbl + 8 + o->s->idx * 0x14);
-    n = e->n;
-    if (n == 0) {
-        n++;
+    offset = sBombSpreadTable;
+    attack = (BombAttack *) (((u8 *) gGameData->attackParams) + 8 + work->info->attackId * 0x14);
+    count  = attack->cellCount;
+    if (count == 0) {
+        count++;
     }
-    n = n * 4;
-    c = o->c;
-    i = 0;
-    if (n > 0) {
+    count = count * 4;
+    unit  = work->unit;
+    i     = 0;
+    if (count > 0) {
         do {
-            if (p->x != 0x7f) {
-                v.x                                                                          = c->x + (p->x << 14);
-                v.y                                                                          = c->y;
-                v.z                                                                          = c->z + (p->z << 14);
-                *(s16 *) ((u8 *) SetOneHitMarkWork((((Ent *) e)->k - 1) * 2, &v, -1) + 0x2c) = (i >> 2) * 15;
-                SetDamageAiteInGrid(o->s->a0, o->s->idx, v.x, v.y, v.z, c->w);
+            if (offset->x != 0x7f) {
+                position.x = unit->posX + (offset->x << 14);
+                position.y = unit->posY;
+                position.z = unit->posZ + (offset->z << 14);
+                *(s16 *) ((u8 *) SetOneHitMarkWork((((BombAttack *) attack)->hitMarkType - 1) * 2, &position, -1) + 0x2c) =
+                    (i >> 2) * 15;
+                SetDamageAiteInGrid(work->info->unk_0, work->info->attackId, position.x, position.y, position.z,
+                                    M2C_FIELD(unit, u16 *, 0xA));
             }
             i++;
-            p++;
-        } while (i < n);
+            offset++;
+        } while (i < count);
     }
 }

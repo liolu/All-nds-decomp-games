@@ -1,10 +1,9 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-M2C_UNK DeleteModelTypeSub(s32, s32, s32);         /* extern */
-extern s32 data_ov000_0204d468;
+s32 DeleteModelTypeSub(void *, void *, ModelType **);
 
-void DeleteModelType(void *arg0, void *arg1) {
-
-    DeleteModelTypeSub(arg0, arg1, data_ov000_0204d468 + 0x2D0);
+void DeleteModelType(void *category, void *modelNo) {
+    DeleteModelTypeSub(category, modelNo, &gBattle->modelTypes);
 }

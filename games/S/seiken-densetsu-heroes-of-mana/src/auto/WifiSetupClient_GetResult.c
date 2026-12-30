@@ -5,12 +5,12 @@ typedef struct {
     s32 b;
     u8 rest[0xec - 0x28];
 } B;
-extern s32 *data_ov123_020dfab8;
+extern s32 *sClientWork;
 s32 WifiSetup_CopyResult(B *);
 void OS_Terminate(void);
 s32 WifiSetupClient_GetResult(s32 arg) {
     B buf;
-    switch (*data_ov123_020dfab8) {
+    switch (*sClientWork) {
         case 0:
         case 1:
         case 3:

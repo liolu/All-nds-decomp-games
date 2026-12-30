@@ -1,126 +1,107 @@
 /* compiler: 2.0/sp1p5 -profile -flag no-opt_propagation */
-/* near start: 5 diffs with profile "2.0/sp1p5 -profile" */
+#include "game_state.h"
 #include "m2c.h"
 
 typedef struct {
-    void *w0;
-    void *w4;
-    u32 f0 : 1;
-    u32 r8 : 31;
-    void *wc;
-} R;
+    void *chars;
+    void *palette;
+    u32 keepChars : 1;
+    u32 unk_8 : 31;
+    void *next;
+} FaceGfx;
 
 typedef struct {
-    s32 a;
-    s32 b;
-    s32 c;
-    s32 d;
-} Info;
-
-typedef struct {
-    u8 pad[0x10];
-    u32 q0 : 28;
-    u32 fb : 1;
-    u32 fa : 1;
-    u32 q4 : 2;
-} GA;
+    s32 group;
+    s32 sub;
+    s32 type;
+    s32 fileNo;
+} FileRequest;
 
 typedef struct {
     u8 pad[0x158];
-    u32 f : 1;
-    u32 rr : 31;
-    u32 pc;
-    u8 *p160;
+    u32 unk_158_0 : 1;
+    u32 unk_158_1 : 31;
+    u32 unk_15C;
+    u8 *objPalette;
     u8 pad2[0x4b0 - 0x168];
-} Q;
-
-typedef struct {
-    u8 pad[4];
-    u8 *rows;
-} GB;
+} ScreenBlock;
 
 typedef struct {
     u8 pad[0xc];
-    u32 w;
+    u32 attr;
     u8 pad2[0x2e];
-    u8 b3e;
-} Icon;
-
-typedef struct {
-    u8 pad[0x4d4];
-    void *p4d4;
-} GA2;
+    u8 flags3E;
+} IconSprite;
 
 void *OS_AllocFromHeap(u32, s32, s32);
 void MIi_CpuClear16(s16, void *, s32);
-void *ReadAnaFile(s32, Info *, s32 *);
+void *ReadAnaFile(s32, FileRequest *, s32 *);
 void OS_FreeToHeap(u32, s32, void *);
 s32 SearchCanUseObjPalNo(s32, u32);
 void UpDownColor(void *, void *, s32);
 void MIi_CpuCopy16(void *, void *, s32);
-Icon *SetStatusIcon(s32, s32, s32, s32, s32, s32, s32, void *, void *, s32);
+IconSprite *SetStatusIcon(s32, s32, s32, s32, s32, s32, s32, void *, void *, s32);
 
-extern GA2 *data_ov000_0204d468;
-extern GB *data_02038538;
-extern u8 *data_ov000_0204d46c;
+extern DisplayWork *gDisplay;
 
-Icon *SetUpUnitSymbol(s32 a0, s32 a1, s32 a2, u32 a3, s32 idx, s32 flag, s32 arg) {
-    s32 pal;
-    R *r;
-    Info info;
-    s32 out;
-    s32 off;
-    Icon *p;
-    u16 *hp;
-    s32 fl;
+IconSprite *SetUpUnitSymbol(s32 comNo, s32 x, s32 y, u32 screen, s32 unitId, s32 grayed, s32 color) {
+    s32 paletteNo;
+    FaceGfx *face;
+    FileRequest request;
+    s32 size;
+    s32 screenOffset;
+    IconSprite *icon;
+    u16 *usedPalettes;
+    s32 isGrayed;
 
-    r = OS_AllocFromHeap(0, -1, 0x10);
-    MIi_CpuClear16(0, r, 0x10);
-    r->f0  = 0;
-    r->wc  = data_ov000_0204d468->p4d4;
-    info.a = 6;
-    info.b = 1;
-    info.c = 0;
-    info.d = data_02038538->rows[idx * 0x20 + 0x14];
-    r->w0  = ReadAnaFile(4, &info, &out);
-    if (((GA *) data_ov000_0204d468)->fa != 0 && ((GA *) data_ov000_0204d468)->fb != 0) {
-        info.c = 2;
+    face = OS_AllocFromHeap(0, -1, 0x10);
+    MIi_CpuClear16(0, face, 0x10);
+    face->keepChars = 0;
+    face->next      = gBattle->faceGfx;
+    request.group   = 6;
+    request.sub     = 1;
+    request.type    = 0;
+    request.fileNo  = ((u8 *) gGameData->unitParams)[unitId * 0x20 + 0x14];
+    face->chars     = ReadAnaFile(4, &request, &size);
+    if (gBattle->isMultiplayer && gBattle->isChild) {
+        request.type = 2;
     } else {
-        info.c = 1;
+        request.type = 1;
     }
-    r->w4 = ReadAnaFile(4, &info, &out);
-    if (r->w0 == 0 || r->w4 == 0) {
-        if (r->w0 != 0) {
-            OS_FreeToHeap(0, -1, r->w0);
-            r->w0 = 0;
+    face->palette = ReadAnaFile(4, &request, &size);
+    if (face->chars == 0 || face->palette == 0) {
+        if (face->chars != 0) {
+            OS_FreeToHeap(0, -1, face->chars);
+            face->chars = 0;
         }
-        if (r->w4 != 0) {
-            OS_FreeToHeap(0, -1, r->w4);
-            r->w4 = 0;
+        if (face->palette != 0) {
+            OS_FreeToHeap(0, -1, face->palette);
+            face->palette = 0;
         }
-        if (r != 0) {
-            OS_FreeToHeap(0, -1, r);
+        if (face != 0) {
+            OS_FreeToHeap(0, -1, face);
         }
         return 0;
     }
-    pal = SearchCanUseObjPalNo(1, (u16) a3);
-    off = a3 * 0x4b0;
-    hp  = (u16 *) (off + (s32) data_ov000_0204d46c + 0x602);
-    fl  = flag;
-    *hp |= 1 << pal;
-    if (fl != 0) {
-        UpDownColor(r->w4, r->w4, arg);
+    paletteNo    = SearchCanUseObjPalNo(1, (u16) screen);
+    screenOffset = screen * 0x4b0;
+    usedPalettes = (u16 *) (screenOffset + (s32) ((u8 *) gDisplay) + 0x602);
+    isGrayed     = grayed;
+    *usedPalettes |= 1 << paletteNo;
+    if (isGrayed != 0) {
+        UpDownColor(face->palette, face->palette, color);
     }
-    if (((Q *) (data_ov000_0204d46c + a3 * 0x4b0))->f == 1) {
-        MIi_CpuCopy16(r->w4, ((Q *) (data_ov000_0204d46c + (s32) a3 * 0x4b0))->p160 + pal * 0x20, 0x20);
-        MIi_CpuCopy16(r->w4, data_ov000_0204d46c + 0x368 + (s32) a3 * 0x4b0 + pal * 0x20, 0x20);
+    if (((ScreenBlock *) (((u8 *) gDisplay) + screen * 0x4b0))->unk_158_0 == 1) {
+        MIi_CpuCopy16(face->palette,
+                      ((ScreenBlock *) (((u8 *) gDisplay) + (s32) screen * 0x4b0))->objPalette + paletteNo * 0x20, 0x20);
+        MIi_CpuCopy16(face->palette, ((u8 *) gDisplay) + 0x368 + (s32) screen * 0x4b0 + paletteNo * 0x20, 0x20);
     } else {
-        MIi_CpuCopy16(r->w4, data_ov000_0204d46c + 0x368 + a3 * 0x4b0 + pal * 0x20, 0x20);
+        MIi_CpuCopy16(face->palette, ((u8 *) gDisplay) + 0x368 + screen * 0x4b0 + paletteNo * 0x20, 0x20);
     }
-    p = SetStatusIcon(a0, 0, a1, a2, pal, 0, 0, (u8 *) data_ov000_0204d468 + 0x78c, r->w0, a3);
-    p->w |= 0x1000000;
-    p->b3e |= 0x80;
-    p->w &= ~0x200000;
-    data_ov000_0204d468->p4d4 = r;
-    return p;
+    icon = SetStatusIcon(comNo, 0, x, y, paletteNo, 0, 0, (u8 *) gBattle + 0x78c, face->chars, screen);
+    icon->attr |= 0x1000000;
+    icon->flags3E |= 0x80;
+    icon->attr &= ~0x200000;
+    gBattle->faceGfx = face;
+    return icon;
 }

@@ -1,9 +1,9 @@
 #include "m2c.h"
 
-s32 PXI_SendWordByFifo(M2C_UNK, M2C_UNK, M2C_UNK);
+s32 PXI_SendWordByFifo(s32, s32, s32);
 
-void PMi_SendPxiData(M2C_UNK arg0) {
+void PMi_SendPxiData(s32 data) {
     do {
 
-    } while (PXI_SendWordByFifo(8, arg0, 0) != 0);
+    } while (PXI_SendWordByFifo(8, data, 0) != 0);
 }

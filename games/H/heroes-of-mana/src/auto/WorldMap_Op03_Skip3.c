@@ -1,7 +1,8 @@
 #include "m2c.h"
+#include "ov111_state.h"
 
-extern void *data_ov111_020f1bd8;
+extern WorldMapScriptActor *sWorldMapScript;
 
 void WorldMap_Op03_Skip3(void) {
-    M2C_FIELD(data_ov111_020f1bd8, u16 *, 0x50C) = (u16) (M2C_FIELD(data_ov111_020f1bd8, u16 *, 0x50C) + 3);
+    sWorldMapScript->posSigned = (u16) (sWorldMapScript->posSigned + 3);
 }

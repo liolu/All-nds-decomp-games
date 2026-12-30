@@ -1,27 +1,21 @@
 #include "m2c.h"
+#include "ov123_state.h"
 
-M2C_UNK MI_CpuFill8(u8 *, M2C_UNK, M2C_UNK);        /* extern */
-M2C_UNK DWCi_SetMatchState(M2C_UNK);               /* extern */
-s32 *DWCi_GetMatchWork();                         /* extern */
-M2C_UNK DWCi_SetMatchCnt();                      /* extern */
-M2C_UNK DWCi_ClearGameMatchKeys();                      /* extern */
-M2C_UNK DWCi_ResetMatchParam();                      /* extern */
+s32 MI_CpuFill8(u8 *, s32, s32);
+s32 DWCi_SetMatchState(s32);
+s32 *DWCi_GetMatchWork();
+s32 DWCi_SetMatchCnt();
+s32 DWCi_ClearGameMatchKeys();
+s32 DWCi_ResetMatchParam();
 
-typedef struct {
-    u8 a;
-    u8 b;
-    s16 c;
-} Data_020e18e8;
-
-extern Data_020e18e8 data_ov123_020dcdc0;
-
-void DWCi_MatchInit(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
-    s32 *temp_r0;
+void DWCi_MatchInit(void *control, s32 gpHandle, s32 gt2Socket, s32 gt2Callbacks, s32 gameName, s32 secretKey, s32 friendList,
+                    s32 friendListLen) {
+    s32 *work;
 
     DWCi_SetMatchCnt();
-    *DWCi_GetMatchWork()                        = arg1;
-    M2C_FIELD(DWCi_GetMatchWork(), s32 *, 4)    = arg2;
-    M2C_FIELD(DWCi_GetMatchWork(), s32 *, 8)    = arg3;
+    *DWCi_GetMatchWork()                        = gpHandle;
+    M2C_FIELD(DWCi_GetMatchWork(), s32 *, 4)    = gt2Socket;
+    M2C_FIELD(DWCi_GetMatchWork(), s32 *, 8)    = gt2Callbacks;
     M2C_FIELD(DWCi_GetMatchWork(), s32 *, 0x10) = 0;
     M2C_FIELD(DWCi_GetMatchWork(), s32 *, 0x1C) = 0;
     M2C_FIELD(DWCi_GetMatchWork(), s16 *, 0x1A) = 0;
@@ -33,10 +27,10 @@ void DWCi_MatchInit(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5
     M2C_FIELD(DWCi_GetMatchWork(), s16 *, 0x1B6) = 0;
     M2C_FIELD(DWCi_GetMatchWork(), s32 *, 0x1DC) = 0;
     M2C_FIELD(DWCi_GetMatchWork(), s32 *, 0x200) = 0;
-    M2C_FIELD(DWCi_GetMatchWork(), s32 *, 0x2F4) = arg4;
-    M2C_FIELD(DWCi_GetMatchWork(), s32 *, 0x2F8) = arg5;
-    M2C_FIELD(DWCi_GetMatchWork(), s32 *, 0x2FC) = arg6;
-    M2C_FIELD(DWCi_GetMatchWork(), s32 *, 0x300) = arg7;
+    M2C_FIELD(DWCi_GetMatchWork(), s32 *, 0x2F4) = gameName;
+    M2C_FIELD(DWCi_GetMatchWork(), s32 *, 0x2F8) = secretKey;
+    M2C_FIELD(DWCi_GetMatchWork(), s32 *, 0x2FC) = friendList;
+    M2C_FIELD(DWCi_GetMatchWork(), s32 *, 0x300) = friendListLen;
     MI_CpuFill8((u8 *) DWCi_GetMatchWork() + 0x304, 0, 0x40);
     M2C_FIELD(DWCi_GetMatchWork(), s32 *, 0x344) = 0;
     M2C_FIELD(DWCi_GetMatchWork(), s32 *, 0x464) = 0;

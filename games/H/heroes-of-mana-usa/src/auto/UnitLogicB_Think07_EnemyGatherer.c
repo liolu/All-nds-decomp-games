@@ -1,52 +1,5 @@
-/* near start: 40 diffs with profile "1.2/sp3 -O2,p" */
+#include "game_state.h"
 #include "m2c.h"
-
-typedef struct {
-    u8 pad[4];
-    u32 lo : 16;
-    u32 f : 3;
-    u32 hi : 13;
-} Sub;
-
-typedef struct {
-    u8 pad[0x60];
-    s8 x;
-    s8 y;
-    u8 pad2[0x86];
-    Sub *sub;
-} Unit;
-
-typedef struct {
-    u8 pad[0x4E0];
-    u32 v : 14;
-    u32 rest : 18;
-} World;
-
-typedef struct {
-    u8 pad[0x28];
-    World *w;
-} Glob;
-
-typedef struct {
-    s8 x;
-    s8 y;
-    u8 pad[0x10E];
-} Pos;
-
-typedef struct {
-    u8 pad[0x10];
-    u16 h;
-} Info;
-
-typedef struct {
-    Info *info;
-    u8 pad[0x10C];
-} Ent;
-
-extern Glob *data_0203673c;
-extern Pos data_ov003_020b0d50[];
-extern Pos data_ov003_020b0d51[];
-extern Ent data_ov003_020b0dd8[];
 
 void changeOccWithKihon(s32, Unit *, s32, s32);
 void changeOcc(s32, Unit *, s32, s32);
@@ -58,61 +11,60 @@ s32 GetEnemyInOneUnitSite(Unit *);
 s32 GetEnemyInSite(Unit *);
 s32 CheckObjIsResource(s32);
 
-void UnitLogicB_Think07_EnemyGatherer(Unit *u) {
-    World *w;
-    s32 m;
-    s32 e;
-    s32 k;
-    s32 b;
-    w = data_0203673c->w;
-    changeOccWithKihon(0, u, 0, 0);
-    b = (u->sub->f != 0);
-    if (b == 1) {
-        e = ShipIsAtHook(u);
-        if (e == -1) {
+void UnitLogicB_Think07_EnemyGatherer(Unit *gatherer) {
+    Nation *nations;
+    s32 isThere;
+    s32 target;
+    s32 flag;
+    nations = gGameData->nations;
+    changeOccWithKihon(0, gatherer, 0, 0);
+    flag = gatherer->status->carriedResource != 0;
+    if (flag == 1) {
+        target = ShipIsAtHook(gatherer);
+        if (target == -1) {
             return;
         }
-        changeOcc(2, u, e, 0);
+        changeOcc(2, gatherer, target, 0);
         return;
     }
-    if (w->v < 3) {
-        e = GetGaiaFromShip(u);
+    if (nations[1].gaia < 3) {
+        target = GetGaiaFromShip(gatherer);
     } else {
-        e = GetTrentFromShip(u);
+        target = GetTrentFromShip(gatherer);
     }
-    if (e == 1) {
-        e = GetGaiaTrentFromShip(u);
+    if (target == 1) {
+        target = GetGaiaTrentFromShip(gatherer);
     }
-    if (e != -1) {
-        changeOcc(2, u, e, 0);
-        m = 0;
-        if (u->x == data_ov003_020b0d50[e].x) {
-            if (u->y == data_ov003_020b0d51[e].x) {
-                m = 1;
+    if (target != -1) {
+        changeOcc(2, gatherer, target, 0);
+        isThere = 0;
+        if (gatherer->cellX == gUnitTileX[target].tile) {
+            if (gatherer->cellY == gUnitTileZ[target].tile) {
+                isThere = 1;
             }
         }
-        b = (m != 0);
-        if (b == 1) {
-            changeOcc(3, u, e, 0);
+        flag = isThere != 0;
+        if (flag == 1) {
+            changeOcc(3, gatherer, target, 0);
         }
         return;
     }
-    e = GetEnemyInOneUnitSite(u);
-    if (e == -1) {
-        e = GetEnemyInSite(u);
+    target = GetEnemyInOneUnitSite(gatherer);
+    if (target == -1) {
+        target = GetEnemyInSite(gatherer);
     }
-    if (CheckObjIsResource(e) != 1) {
+    if (CheckObjIsResource(target) != 1) {
         return;
     }
-    if (data_ov003_020b0dd8[e].info->h == 0) {
+    if (gUnitStatusPtrs[target].status->hp == 0) {
         return;
     }
-    changeOcc(2, u, e, 0);
-    if (u->x != data_ov003_020b0d50[e].x) {
+    changeOcc(2, gatherer, target, 0);
+    if (gatherer->cellX != gUnitTileX[target].tile) {
         return;
     }
-    if (u->y != data_ov003_020b0d51[e].x) {
+    if (gatherer->cellY != gUnitTileZ[target].tile) {
         return;
     }
-    changeOcc(3, u, e, 0);
+    changeOcc(3, gatherer, target, 0);
 }

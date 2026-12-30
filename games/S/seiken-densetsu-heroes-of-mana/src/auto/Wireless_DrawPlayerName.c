@@ -28,7 +28,7 @@ typedef struct G {
     s32 fc;
 } G;
 
-extern G data_ov121_020f1b60;
+extern G sWirelessWork;
 
 typedef struct Str {
     u8 pad[4];
@@ -39,7 +39,7 @@ typedef struct Sys {
     u8 pad[0x358];
     u16 h338;
 } Sys;
-extern Sys *data_ov000_0204d470;
+extern Sys *gMessage;
 void *ChgNumIPLtoUseFont(u16 *, u16 *, s32 *);
 void setStringToObj(void *, void *, s32, Obj *);
 void OS_FreeToHeap(u32, s32, void *);
@@ -62,9 +62,9 @@ s32 Wireless_DrawPlayerName(s32 a1, s32 a2, Str *p, s32 mode, u32 flags, Out *ou
     u8 *buf;
 
     buf = ChgNumIPLtoUseFont(p->s, p->s + p->n, &len);
-    data_ov000_0204d470->h338 |= 2;
+    gMessage->h338 |= 2;
     setStringToObj(buf, buf + len, 2, &obj);
-    data_ov000_0204d470->h338 &= ~2;
+    gMessage->h338 &= ~2;
     OS_FreeToHeap(0, -1, buf);
     if (mode == 2) {
         pal = 0xe;
@@ -72,13 +72,13 @@ s32 Wireless_DrawPlayerName(s32 a1, s32 a2, Str *p, s32 mode, u32 flags, Out *ou
         pal = 0xf;
     }
     if (!(flags & 1)) {
-        idx                    = data_ov121_020f1b60.f8;
-        data_ov121_020f1b60.f8 = idx + obj.size / 32;
-        dst                    = 0x6400000;
+        idx              = sWirelessWork.f8;
+        sWirelessWork.f8 = idx + obj.size / 32;
+        dst              = 0x6400000;
     } else {
-        idx                    = data_ov121_020f1b60.fc;
-        data_ov121_020f1b60.fc = idx + obj.size / 32;
-        dst                    = 0x6600000;
+        idx              = sWirelessWork.fc;
+        sWirelessWork.fc = idx + obj.size / 32;
+        dst              = 0x6600000;
     }
     if (flags & 8) {
         dst = 0x6808000;

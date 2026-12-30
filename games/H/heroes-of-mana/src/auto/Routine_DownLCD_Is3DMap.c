@@ -1,16 +1,16 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-M2C_UNK OS_SleepThread(M2C_UNK);                    /* extern */
-extern void *data_ov000_02051548;
+s32 OS_SleepThread(s32);
 
 void Routine_DownLCD_Is3DMap(void) {
-    M2C_FIELD(data_ov000_02051548, s16 *, 0x7AC) = 1;
-    M2C_FIELD(data_ov000_02051548, s32 *, 0x14)  = (s32) ((M2C_FIELD(data_ov000_02051548, s32 *, 0x14) & ~0xF8000) | 0x8000);
-    M2C_FIELD(data_ov000_02051548, s32 *, 0x760) = (s32) (M2C_FIELD(data_ov000_02051548, s32 *, 0x760) & ~1);
+    gBattle->mapOnBottomScreen_s16 = 1;
+    gBattle->uiRebuildRequest      = 1;
+    gBattle->scriptAwake           = 0;
     OS_SleepThread(0);
-    M2C_FIELD(data_ov000_02051548, s32 *, 0x760) = (s32) (M2C_FIELD(data_ov000_02051548, s32 *, 0x760) & ~1);
+    gBattle->scriptAwake = 0;
     OS_SleepThread(0);
-    M2C_FIELD(data_ov000_02051548, s32 *, 0x760) = (s32) (M2C_FIELD(data_ov000_02051548, s32 *, 0x760) & ~1);
+    gBattle->scriptAwake = 0;
     OS_SleepThread(0);
 }

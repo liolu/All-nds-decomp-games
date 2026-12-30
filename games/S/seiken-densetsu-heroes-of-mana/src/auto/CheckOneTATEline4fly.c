@@ -1,47 +1,29 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-typedef struct {
-    u8 x;
-    u8 y;
-    u8 one;
-    u8 len;
-    u16 b : 12;
-    u16 a : 4;
-    u16 unk_6;
-    u32 w;
-} Out;
-
-typedef struct {
-    u8 unk_0[0x2d8];
-    u32 *grid;
-    u16 cnt;
-} G;
-
-extern G *data_ov000_0204d468;
-
-Out *CheckOneTATEline4fly(u16 a0, Out *out, s32 x, s32 y0, s32 n, u16 b) {
+PathNode *CheckOneTATEline4fly(u16 direction, PathNode *node, s32 x, s32 startY, s32 length, u16 parentNo) {
     s32 i, y;
 
-    for (i = 0; i < n; i++) {
-        y = y0 + i;
-        if (data_ov000_0204d468->grid[x + y * 40] != 0) {
+    for (i = 0; i < length; i++) {
+        y = startY + i;
+        if (gBattle->moveGrid[x + y * 40] != 0) {
             continue;
-        } else if (data_ov000_0204d468->grid[x + y * 40] == 0) {
-            out->x = x;
-            out->y = y;
-            for (; i < n; i++) {
-                if (data_ov000_0204d468->grid[x + (y0 + i) * 40] != 0) {
+        } else if (gBattle->moveGrid[x + y * 40] == 0) {
+            node->x = x;
+            node->y = y;
+            for (; i < length; i++) {
+                if (gBattle->moveGrid[x + (startY + i) * 40] != 0) {
                     break;
                 }
             }
-            out->one = 1;
-            out->len = y0 + i - out->y;
-            out->a   = a0;
-            out->b   = b;
-            out++;
-            data_ov000_0204d468->cnt++;
+            node->width       = 1;
+            node->height      = startY + i - node->y;
+            node->direction   = direction;
+            node->parentIndex = parentNo;
+            node++;
+            gBattle->pathNodeCount++;
         }
     }
-    return out;
+    return node;
 }

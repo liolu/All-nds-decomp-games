@@ -1,15 +1,12 @@
 #include "m2c.h"
+#include "ov119_state.h"
 extern s32 Event_ReadVariable(void);
 extern s32 Event_ReadOperandU16(void);
-typedef struct G {
-    u8 pad[0x18];
-    s32 *t;
-} G;
-extern G *data_ov119_020f2f68;
+extern EventRunningObject *sEventRunState;
 s32 Event_ReadOperandValue(void) {
     u32 r = Event_ReadOperandU16();
     if ((r & 0x8000) == 0) {
         return Event_ReadVariable();
     }
-    return data_ov119_020f2f68->t[r & 0x7FFF];
+    return sEventRunState->constants[r & 0x7FFF];
 }

@@ -9,7 +9,7 @@ void SpriteAnim_Update(u8 *o) {
     volatile s32 tmp[2];
     if (o[0x6C] & 4) {
         SpriteAnim_RefreshCell(o);
-        o[0x6C] = o[0x6C] & ~4;
+        o[0x6C] &= ~4;
     }
     x40    = *(s32 *) (o + 0x40);
     x3c    = *(s32 *) (o + 0x3C);
@@ -18,6 +18,6 @@ void SpriteAnim_Update(u8 *o) {
     tmp[1] = sum;
     SpriteAnim_SetFrameClamped(o, sum);
     if ((*(s32 *) (o + 0x3C) >> 16) != (x3c >> 16)) {
-        o[0x6C] = o[0x6C] | 4;
+        o[0x6C] |= 4;
     }
 }

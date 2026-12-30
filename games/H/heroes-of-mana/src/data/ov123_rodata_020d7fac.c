@@ -7,5 +7,5 @@ extern u8 WifiSetupNet_SetGateway[];
 extern u8 WifiSetupNet_SetMask[];
 extern u8 WifiSetupNet_SetIp[];
 
-const u32 data_ov123_020d7fac[5] = {(u32) &WifiSetupNet_SetIp, (u32) &WifiSetupNet_SetMask, (u32) &WifiSetupNet_SetGateway,
-                                    (u32) &WifiSetupNet_SetDns1, (u32) &WifiSetupNet_SetDns2};
+const u32 sAddressSaveFuncTable[5] = {(u32) &WifiSetupNet_SetIp, (u32) &WifiSetupNet_SetMask, (u32) &WifiSetupNet_SetGateway,
+                                      (u32) &WifiSetupNet_SetDns1, (u32) &WifiSetupNet_SetDns2};

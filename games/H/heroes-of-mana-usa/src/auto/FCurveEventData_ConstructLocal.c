@@ -1,10 +1,10 @@
 #include "m2c.h"
 
-M2C_UNK SceneEventData_Construct();                      /* extern */
-extern M2C_UNK data_ov004_020ced48;
+s32 SceneEventData_Construct();
+extern M2C_UNK gCameraFCurveEventDataVtable;
 
-M2C_UNK **FCurveEventData_ConstructLocal(M2C_UNK **arg0) {
+s32 **FCurveEventData_ConstructLocal(s32 **self) {
     SceneEventData_Construct();
-    *arg0 = &data_ov004_020ced48;
-    return arg0;
+    *self = &gCameraFCurveEventDataVtable;
+    return self;
 }

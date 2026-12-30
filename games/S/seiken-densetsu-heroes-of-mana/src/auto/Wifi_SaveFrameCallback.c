@@ -1,25 +1,18 @@
+#include "hwregs.h"
 #include "m2c.h"
+#include "ov122_state.h"
 
-M2C_UNK Wifi_DrawMainScreenByMode();                      /* extern */
-M2C_UNK Wifi_DrawSubScreenByMode();                      /* extern */
-M2C_UNK WifiSetupSystem_ProcessNetwork();                      /* extern */
-typedef struct {
-    u32 a : 24;
-    u32 b : 1;
-    u32 r : 7;
-} B_data_ov122_02061504;
-typedef struct {
-    u8 pad[3548];
-    B_data_ov122_02061504 f;
-} D_data_ov122_02061504;
-extern D_data_ov122_02061504 data_ov122_02061504;
+s32 Wifi_DrawMainScreenByMode();
+s32 Wifi_DrawSubScreenByMode();
+s32 WifiSetupSystem_ProcessNetwork();
+extern WifiWork sWifiWork;
 
 s32 Wifi_SaveFrameCallback(void) {
-    *(u16 *) 0x04000304           = (u16) ((data_ov122_02061504.f.b << 15) | (*(u16 *) 0x04000304 & ~0x8000));
-    *(u32 *) (0x04000304 - 0x2EC) = 0x01FF0000 & (data_ov122_02061504.f.b << 24);
-    *(u32 *) (0x04000304 - 0x2E8) = 0x01FF0000 & (data_ov122_02061504.f.b << 24);
-    *(u32 *) 0x04001018           = 0x01FF0000 & (data_ov122_02061504.f.b << 24);
-    *(u32 *) 0x0400101C           = 0x01FF0000 & (data_ov122_02061504.f.b << 24);
+    *(u16 *) REG_POWCNT_ADDR      = (u16) ((sWifiWork.popupOpen << 15) | (*(u16 *) REG_POWCNT_ADDR & ~0x8000));
+    *(u32 *) (0x04000304 - 0x2EC) = 0x01FF0000 & (sWifiWork.popupOpen << 24);
+    *(u32 *) (0x04000304 - 0x2E8) = 0x01FF0000 & (sWifiWork.popupOpen << 24);
+    *(u32 *) REG_DB_BG2OFS_ADDR   = 0x01FF0000 & (sWifiWork.popupOpen << 24);
+    *(u32 *) REG_DB_BG3OFS_ADDR   = 0x01FF0000 & (sWifiWork.popupOpen << 24);
     Wifi_DrawMainScreenByMode();
     Wifi_DrawSubScreenByMode();
     WifiSetupSystem_ProcessNetwork();

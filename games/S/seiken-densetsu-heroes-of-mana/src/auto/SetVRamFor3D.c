@@ -1,100 +1,85 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
 typedef struct {
-    s32 a;
-    s32 b;
-    s32 c;
-} AnaReq;
-typedef struct {
-    s32 pad[2];
-    s32 x8;
-} Sub1;
-typedef struct {
-    u8 pad0[4];
-    u16 hasTex;
-    u16 hasPal;
-    u8 pad8[4];
-    Sub1 *sub;
-    s32 **palp;
-} Cfg;
-typedef struct {
-    s32 pad;
-    Cfg *cfg;
-} Glob;
+    s32 mode;
+    s32 isPalette;
+    s32 fileNo;
+} FileRequest;
 
-extern Glob data_ov003_020aa920;
+extern ModelDrawState gCurModel;
 
-M2C_UNK DC_FlushAll(void);
-M2C_UNK GX_BeginLoadTex(void);
-M2C_UNK GX_BeginLoadTexPltt(void);
-M2C_UNK GX_EndLoadTex(void);
-M2C_UNK GX_EndLoadTexPltt(void);
-M2C_UNK GX_LoadTex(void *, s32, s32);
-M2C_UNK GX_LoadTexPltt(void *, s32, s32);
+s32 DC_FlushAll(void);
+s32 GX_BeginLoadTex(void);
+s32 GX_BeginLoadTexPltt(void);
+s32 GX_EndLoadTex(void);
+s32 GX_EndLoadTexPltt(void);
+s32 GX_LoadTex(void *, s32, s32);
+s32 GX_LoadTexPltt(void *, s32, s32);
 s32 GetTexArea(s32);
-M2C_UNK OS_FreeToHeap(s32, s32, void *);
-void *ReadAnaFile(s32, AnaReq *, s32 *);
+s32 OS_FreeToHeap(s32, s32, void *);
+void *ReadAnaFile(s32, FileRequest *, s32 *);
 s32 SearchTexPalMap(s32);
-M2C_UNK VBlankIntrWaitInGame(void);
+s32 VBlankIntrWaitInGame(void);
 
 typedef struct {
     u32 type : 2;
-    u32 id : 10;
+    u32 fileNo : 10;
     u32 rest : 20;
-    s32 tex;
+    s32 texSize;
     s32 texArea;
-    s32 pal;
-    s32 palCnt;
-    Cfg *cfg;
-} Obj;
+    s32 palette;
+    s32 paletteCount;
+    DrawModelData *data;
+} ModelTextureSlot;
 
-void SetVRamFor3D(Obj *o) {
+void SetVRamFor3D(ModelTextureSlot *slot) {
     s32 size;
-    AnaReq req;
-    void *buf;
-    u32 t;
-    data_ov003_020aa920.cfg = o->cfg;
-    t                       = o->type;
-    switch (t) {
+    FileRequest request;
+    void *texData;
+    u32 type;
+    gCurModel.data = slot->data;
+    type           = slot->type;
+    switch (type) {
         case 1:
-            req.a = 2;
+            request.mode = 2;
             break;
         case 0:
         default:
-            req.a = 1;
+            request.mode = 1;
             break;
     }
-    if (data_ov003_020aa920.cfg->hasTex != 0) {
-        req.b = 0;
-        req.c = o->id;
-        buf   = ReadAnaFile(3, &req, &size);
+    if (gCurModel.data->hasTex != 0) {
+        request.isPalette = 0;
+        request.fileNo    = slot->fileNo;
+        texData           = ReadAnaFile(3, &request, &size);
         VBlankIntrWaitInGame();
         DC_FlushAll();
         GX_BeginLoadTex();
-        o->tex     = size;
-        o->texArea = GetTexArea(size);
-        GX_LoadTex(buf, o->texArea, size);
+        slot->texSize = size;
+        slot->texArea = GetTexArea(size);
+        GX_LoadTex(texData, slot->texArea, size);
         GX_EndLoadTex();
-        if (buf != 0) {
-            OS_FreeToHeap(0, -1, buf);
+        if (texData != 0) {
+            OS_FreeToHeap(0, -1, texData);
         }
-        data_ov003_020aa920.cfg->sub->x8 = o->texArea;
+        gCurModel.data->texHeader->texArea = slot->texArea;
     }
-    if (data_ov003_020aa920.cfg->hasPal != 0) {
-        req.b = 1;
-        req.c = o->id;
-        buf   = ReadAnaFile(3, &req, &size);
+    if (gCurModel.data->hasPal != 0) {
+        request.isPalette = 1;
+        request.fileNo    = slot->fileNo;
+        texData           = ReadAnaFile(3, &request, &size);
         VBlankIntrWaitInGame();
         DC_FlushAll();
         GX_BeginLoadTexPltt();
-        *data_ov003_020aa920.cfg->palp = (s32 *) SearchTexPalMap((size + 0x1f) / 32);
-        o->pal                         = (s32) *data_ov003_020aa920.cfg->palp;
-        o->palCnt                      = (size + 0x1f) / 32;
-        GX_LoadTexPltt(buf, (s32) *data_ov003_020aa920.cfg->palp, size);
+        *gCurModel.data->palettePtr = (s32 *) SearchTexPalMap((size + 0x1f) / 32);
+        slot->palette               = *gCurModel.data->palettePtr;
+        slot->paletteCount          = (size + 0x1f) / 32;
+        GX_LoadTexPltt(texData, (s32) *gCurModel.data->palettePtr, size);
         GX_EndLoadTexPltt();
-        if (buf != 0) {
-            OS_FreeToHeap(0, -1, buf);
+        if (texData != 0) {
+            OS_FreeToHeap(0, -1, texData);
         }
     }
 }

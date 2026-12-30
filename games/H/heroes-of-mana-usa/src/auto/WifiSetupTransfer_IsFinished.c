@@ -1,9 +1,9 @@
 #include "m2c.h"
 
-extern s32 data_ov123_020e45d4;
+extern s32 sTransferWork;
 
 s32 WifiSetupTransfer_IsFinished(void) {
-    if (data_ov123_020e45d4 == 0) {
+    if (sTransferWork == 0) {
         return 1;
     }
     return 0;

@@ -53,7 +53,7 @@ extern s32 DWCi_CancelPreConnectedClientProcess(s32 v);
 extern s32 DWCi_DoNatNegotiationAsync(Obj *o);
 extern s32 DWCi_HandleNNError(s32 v);
 extern u64 OS_GetTick(void);
-extern u8 data_ov123_020dd3bc;
+extern u8 kDwcUintFormat;
 
 void DWCi_NNCompletedCallback(s32 a, s32 unused, Msg *m, Obj *o) {
     s32 n;
@@ -90,7 +90,7 @@ void DWCi_NNCompletedCallback(s32 a, s32 unused, Msg *m, Obj *o) {
                 DWCi_SetMatchState(7);
             }
             DWCi_GetMatchWork()->fc = 0;
-            OS_SNPrintf(buf, 12, &data_ov123_020dd3bc, DWCi_GetMatchWork()->f200);
+            OS_SNPrintf(buf, 12, &kDwcUintFormat, DWCi_GetMatchWork()->f200);
             gp = DWCi_GetMatchWork();
             gq = DWCi_GetMatchWork();
             g3 = DWCi_GetMatchWork();
@@ -117,8 +117,8 @@ void DWCi_NNCompletedCallback(s32 a, s32 unused, Msg *m, Obj *o) {
         }
         gp       = DWCi_GetMatchWork();
         t        = OS_GetTick();
-        gp->f18c = (s32) t;
-        gp->f190 = (s32) (t >> 32);
+        gp->f18c = t;
+        gp->f190 = t >> 32;
         DWCi_SetMatchState(7);
         return;
     }
@@ -143,7 +143,7 @@ void DWCi_NNCompletedCallback(s32 a, s32 unused, Msg *m, Obj *o) {
                 }
                 return;
             }
-            o->b1 = o->b1 + 1;
+            o->b1 += 1;
             if (DWCi_HandleNNError(DWCi_DoNatNegotiationAsync(o)) == 0) {
                 return;
             }
@@ -151,8 +151,8 @@ void DWCi_NNCompletedCallback(s32 a, s32 unused, Msg *m, Obj *o) {
         }
         gp       = DWCi_GetMatchWork();
         t        = OS_GetTick();
-        gp->f184 = (s32) t;
-        gp->f188 = (s32) (t >> 32);
+        gp->f184 = t;
+        gp->f188 = t >> 32;
         if (r != 1) {
             if (r != 2) {
                 return;

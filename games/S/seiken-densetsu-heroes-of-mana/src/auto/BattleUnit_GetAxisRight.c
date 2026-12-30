@@ -1,7 +1,16 @@
 #include "m2c.h"
 
-void BattleUnit_GetAxisRight(void *arg0, void *arg1) {
-    M2C_FIELD(arg0, s32 *, 0) = (s32) M2C_FIELD(arg1, s32 *, 0x6C);
-    M2C_FIELD(arg0, s32 *, 4) = (s32) M2C_FIELD(arg1, s32 *, 0x70);
-    M2C_FIELD(arg0, s32 *, 8) = (s32) M2C_FIELD(arg1, s32 *, 0x74);
+typedef struct {
+    s32 x, y, z;
+} Vec3;
+
+typedef struct {
+    u8 pad_0[0x6C];
+    Vec3 axisRight;
+} BattleUnitView;
+
+void BattleUnit_GetAxisRight(Vec3 *outAxisRight, BattleUnitView *self) {
+    outAxisRight->x = self->axisRight.x;
+    outAxisRight->y = self->axisRight.y;
+    outAxisRight->z = self->axisRight.z;
 }

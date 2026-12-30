@@ -1,9 +1,9 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-M2C_UNK WM_GetSharedDataAddress(s32, s32, M2C_UNK); /* extern */
-extern s32 data_ov123_020dfbc8;
+s32 WM_GetSharedDataAddress(s32, s32, s32);
+extern s32 sWhWork;
 
-void DWCi_MOV_WH_GetSharedDataAdr(M2C_UNK arg0) {
-    WM_GetSharedDataAddress(data_ov123_020dfbc8 + 0x13E0, data_ov123_020dfbc8 + 0x1C00, arg0);
+void DWCi_MOV_WH_GetSharedDataAdr(s32 aid) {
+    WM_GetSharedDataAddress(sWhWork + 0x13E0, sWhWork + 0x1C00, aid);
 }

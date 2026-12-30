@@ -1,5 +1,5 @@
 #include "m2c.h"
 
-void WifiSetupStream_Skip(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0xC) = (s32) (M2C_FIELD(arg0, s32 *, 0xC) + arg1);
+void WifiSetupStream_Skip(void *stream, s32 count) {
+    M2C_FIELD(stream, s32 *, 0xC) += count;
 }

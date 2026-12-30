@@ -1,8 +1,8 @@
 #include "m2c.h"
 
-M2C_UNK MI_CpuFill8(M2C_UNK *, M2C_UNK, M2C_UNK);   /* extern */
-extern M2C_UNK data_ov123_020e0c04;
+s32 MI_CpuFill8(s32 *, s32, s32);
+extern M2C_UNK sSslSessionCache;
 
 void CPSi_SslCleanup(void) {
-    MI_CpuFill8(&data_ov123_020e0c04, 0, 0x170);
+    MI_CpuFill8(&sSslSessionCache, 0, 0x170);
 }

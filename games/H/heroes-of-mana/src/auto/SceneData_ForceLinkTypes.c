@@ -66,7 +66,7 @@ void UnitMotionData_ConstructLocal(void *);
 void SoundEventData_ConstructLocal(void *);
 void WaitEventData_ConstructLocal(void *);
 void EventBootData_ConstructLocal(void *);
-extern u8 data_ov004_020d0150;
+extern u8 gSceneForceLinkTypesFlag;
 
 void SceneData_ForceLinkTypes(void) {
     u8 s3c4[0xb8];
@@ -94,7 +94,7 @@ void SceneData_ForceLinkTypes(void) {
     u8 s38[0x1c];
     u8 s24[0x14];
     u8 s0[0x24];
-    if (data_ov004_020d0150 != 1) {
+    if (gSceneForceLinkTypesFlag != 1) {
         return;
     }
     SinFCurveData_ConstructLocal(s1f4);

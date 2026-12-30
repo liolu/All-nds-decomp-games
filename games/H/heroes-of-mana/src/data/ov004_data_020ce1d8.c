@@ -11,14 +11,14 @@ extern u8 GifTextureData_Destruct[];
 extern u8 GifTextureDataClass_CreateInstance[];
 extern u8 GifTextureDataClass_GetName[];
 
-u32 data_ov004_020ce1d8[4] = {(u32) &GifTextureDataClass_GetName, (u32) &GifTextureDataClass_CreateInstance, 0x00000000,
-                              0x00000000};
-u32 data_ov004_020ce1e8[9] = {(u32) &GifTextureData_Destruct,
-                              (u32) &GifTextureData_DeleteDtor,
-                              (u32) &GifTextureData_TouchStatic,
-                              (u32) &SharedPtrCtrl_DisposeNoop,
-                              (u32) &SharedPtrCtrl_GetDeleterNull,
-                              (u32) &TexAnimData_Load,
-                              (u32) &TexAnimData_CreatePlayer,
-                              0x00000000,
-                              0x00000000};
+u32 gGifTextureDataClassVtable[4] = {(u32) &GifTextureDataClass_GetName, (u32) &GifTextureDataClass_CreateInstance, 0x00000000,
+                                     0x00000000};
+u32 gGifTextureDataVtable[9]      = {(u32) &GifTextureData_Destruct,
+                                     (u32) &GifTextureData_DeleteDtor,
+                                     (u32) &GifTextureData_TouchStatic,
+                                     (u32) &SharedPtrCtrl_DisposeNoop,
+                                     (u32) &SharedPtrCtrl_GetDeleterNull,
+                                     (u32) &TexAnimData_Load,
+                                     (u32) &TexAnimData_CreatePlayer,
+                                     0x00000000,
+                                     0x00000000};

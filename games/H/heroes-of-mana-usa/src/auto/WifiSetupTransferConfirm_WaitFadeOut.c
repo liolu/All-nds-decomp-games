@@ -1,13 +1,13 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK WifiSetupApp_SetStateFunc(M2C_UNK *);             /* extern */
-M2C_UNK WifiSetupTransfer_StartDownload();                      /* extern */
-M2C_UNK WifiSetupTransfer_Cancel();                      /* extern */
-s32 WifiSetupFade_IsBusy(M2C_UNK);                   /* extern */
-extern u8 data_ov123_020e4610;
-extern u8 data_ov123_020e4614;
-extern M2C_UNK WifiSetupTransferConfirm_End;
+s32 WifiSetupApp_SetStateFunc(s32 *);
+s32 WifiSetupTransfer_StartDownload();
+s32 WifiSetupTransfer_Cancel();
+s32 WifiSetupFade_IsBusy(s32);
+extern u8 sTransferConfirmEvent;
+extern u8 sTransferConfirmChoice;
+extern s32 WifiSetupTransferConfirm_End;
 
 void WifiSetupTransferConfirm_WaitFadeOut(void) {
     if (WifiSetupFade_IsBusy(1) != 0) {
@@ -16,7 +16,7 @@ void WifiSetupTransferConfirm_WaitFadeOut(void) {
     if (WifiSetupFade_IsBusy(0) != 0) {
         return;
     }
-    if ((data_ov123_020e4610 == 0) && (data_ov123_020e4614 == 1)) {
+    if ((sTransferConfirmEvent == 0) && (sTransferConfirmChoice == 1)) {
         WifiSetupTransfer_StartDownload();
     } else {
         WifiSetupTransfer_Cancel();

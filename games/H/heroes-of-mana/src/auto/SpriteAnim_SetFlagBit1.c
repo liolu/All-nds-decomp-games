@@ -1,14 +1,15 @@
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-void SpriteAnim_SetFlagBit1(void *arg0, s32 arg1) {
-    u8 temp_r1;
-    s32 var_r1;
+void SpriteAnim_SetFlagBit1(SpriteAnim *self, s32 enabled) {
+    u8 flags;
+    s32 newFlags;
 
-    temp_r1 = M2C_FIELD(arg0, u8 *, 0x6C);
-    if (arg1 == 1) {
-        var_r1 = temp_r1 | 2;
+    flags = self->unk_6C;
+    if (enabled == 1) {
+        newFlags = flags | 2;
     } else {
-        var_r1 = temp_r1 & ~2;
+        newFlags = flags & ~2;
     }
-    M2C_FIELD(arg0, u8 *, 0x6C) = var_r1;
+    self->unk_6C = newFlags;
 }

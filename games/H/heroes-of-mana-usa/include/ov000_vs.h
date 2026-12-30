@@ -22,9 +22,9 @@ typedef struct {
     u8 unk_5C[0x64];
 } Ov121VsRules;
 
-extern s32 data_ov000_02051540;
-extern u8 data_ov003_020b532c[];
-extern Ov121VsState data_ov121_020f5c8c;
-extern Ov121VsRules data_ov121_020f5d40;
+extern s32 gWirelessActive;
+extern u8 gVsSettings[];
+extern Ov121VsState sWirelessSettings;
+extern Ov121VsRules sWirelessPlayers;
 
 #endif

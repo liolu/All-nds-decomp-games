@@ -1,34 +1,24 @@
 #include "m2c.h"
-typedef struct G {
-    u8 pad[0xe44];
-    s32 f44;
-    u8 pad2[4];
-    s32 cnt;
-    s32 *a;
-    s32 *b;
-    s32 n;
-    s32 f5c;
-} G;
-extern G *data_ov123_020e4770;
+#include "ov123_state.h"
 extern void MIi_CpuClear32(s32, void *, s32);
 extern s32 WifiSetupFriendData_GetProfileId(s32);
 void WifiSetupFriendData_RebuildIds(void) {
     s32 n;
     s32 i;
-    if (data_ov123_020e4770 == 0) {
+    if (sServer == 0) {
         return;
     }
-    MIi_CpuClear32(0, data_ov123_020e4770->a, data_ov123_020e4770->cnt * 4);
-    MIi_CpuClear32(0, data_ov123_020e4770->b, data_ov123_020e4770->cnt * 4);
+    MIi_CpuClear32(0, sServer->friendValues, sServer->friendCount * 4);
+    MIi_CpuClear32(0, sServer->friendIds, sServer->friendCount * 4);
     n = 0;
-    for (i = 0; i < data_ov123_020e4770->cnt; i++) {
+    for (i = 0; i < sServer->friendCount; i++) {
         s32 v = WifiSetupFriendData_GetProfileId(i);
         if (v > 0) {
-            data_ov123_020e4770->b[n] = v;
+            sServer->friendIds[n] = v;
             n++;
         }
     }
-    data_ov123_020e4770->n   = n;
-    data_ov123_020e4770->f5c = 0;
-    data_ov123_020e4770->f44 = 1;
+    sServer->friendIdCount    = n;
+    sServer->friendValueCount = 0;
+    sServer->friendDataState  = 1;
 }

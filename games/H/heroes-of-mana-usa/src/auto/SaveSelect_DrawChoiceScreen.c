@@ -1,15 +1,15 @@
 #include "m2c.h"
+#include "ov114_state.h"
 
-M2C_UNK SaveSelect_CopyMainOam(M2C_UNK, M2C_UNK);      /* extern */
-M2C_UNK SaveSelect_ClearOamBuffer();                      /* extern */
-M2C_UNK SaveSelect_DrawAnimCell(M2C_UNK, M2C_UNK, s32, M2C_UNK); /* extern */
-s32 SaveSelect_IsButtonPressed(M2C_UNK);                   /* extern */
-extern M2C_UNK data_ov114_020e6128;
+s32 SaveSelect_CopyMainOam(s32, s32);
+s32 SaveSelect_ClearOamBuffer();
+s32 SaveSelect_DrawAnimCell(s32, s32, s32, s32);
+s32 SaveSelect_IsButtonPressed(s32);
 
 void SaveSelect_DrawChoiceScreen(void) {
     SaveSelect_ClearOamBuffer();
     SaveSelect_DrawAnimCell(0xD3, 0x14, SaveSelect_IsButtonPressed(3) + 0x19, 0);
-    if (((u32) (M2C_FIELD(&data_ov114_020e6128, s32 *, 0x514) << 0x17) >> 0x1F) == 0) {
+    if (sSaveSelectWork.screensSwapped == 0) {
         SaveSelect_DrawAnimCell(0xF0, 0x10, 0x1B, 0);
     }
     SaveSelect_DrawAnimCell(0x80, 0x60, SaveSelect_IsButtonPressed(0xC) + 0x2E, 1);

@@ -1,9 +1,21 @@
 #include "m2c.h"
 
-extern M2C_UNK data_ov004_020ce41c;
+typedef struct {
+    void *vtable;
+    s32 unk_4;
+    s32 unk_8;
+} SerialBlob;
 
-void NceAnimData_GetSecondBlob(void *arg0, void *arg1) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &data_ov004_020ce41c;
-    M2C_FIELD(arg0, s32 *, 4)      = (s32) M2C_FIELD(arg1, s32 *, 8);
-    M2C_FIELD(arg0, s32 *, 8)      = (s32) M2C_FIELD(arg1, s32 *, 0xC);
+typedef struct {
+    u8 pad_0[0x8];
+    s32 unk_8;
+    s32 unk_C;
+} NceAnimData;
+
+extern M2C_UNK gSerialBlobVtable;
+
+void NceAnimData_GetSecondBlob(SerialBlob *outSecondBlob, NceAnimData *self) {
+    outSecondBlob->vtable = &gSerialBlobVtable;
+    outSecondBlob->unk_4  = self->unk_8;
+    outSecondBlob->unk_8  = self->unk_C;
 }

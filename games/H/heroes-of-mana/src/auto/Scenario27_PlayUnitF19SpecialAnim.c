@@ -1,8 +1,8 @@
 #include "m2c.h"
 
-M2C_UNK WaitSyncUnit(s32);                   /* extern */
-M2C_UNK WaitSyncAikyoEffect(M2C_UNK, M2C_UNK);      /* extern */
-M2C_UNK ObjSet(s32, M2C_UNK, s32, M2C_UNK); /* extern */
+s32 WaitSyncUnit(s32);
+s32 WaitSyncAikyoEffect(s32, s32);
+s32 ObjSet(s32, s32, s32, s32);
 
 void Scenario27_PlayUnitF19SpecialAnim(void) {
     ObjSet(0xF19, 0xE, 0xE, 0);

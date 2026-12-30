@@ -53,17 +53,17 @@ void WaitSyncCounterTouch(s32);
 void Routine_SaveGo(void);
 void EndScriptRoutine(void);
 
-extern Gl *data_ov000_02051548;
-extern Cfg *data_0203673c;
+extern Gl *gBattle;
+extern Cfg *gGameData;
 
 void Scenario48_Main(void) {
     s32 i;
 
     for (;;) {
-        if (data_ov000_02051548->fd4 == 1) {
+        if (gBattle->fd4 == 1) {
             goto l414;
         }
-        if (data_ov000_02051548->fd4 == 0x13) {
+        if (gBattle->fd4 == 0x13) {
             goto l444;
         }
         InitializeKuniAndUnit();
@@ -90,11 +90,11 @@ void Scenario48_Main(void) {
         SetUpSallyForCharNo(0, 2);
         Routine_SetEvPosMode(2);
         SelectCarisumaChar();
-        if (data_ov000_02051548->d0b5) {
-            data_0203673c->tab[data_ov000_02051548->idx].a     = 7;
-            data_0203673c->tab[data_ov000_02051548->idx].b     = 8;
-            data_0203673c->tab[data_ov000_02051548->idx ^ 1].a = 1;
-            data_0203673c->tab[data_ov000_02051548->idx ^ 1].b = 0;
+        if (gBattle->d0b5) {
+            gGameData->tab[gBattle->idx].a     = 7;
+            gGameData->tab[gBattle->idx].b     = 8;
+            gGameData->tab[gBattle->idx ^ 1].a = 1;
+            gGameData->tab[gBattle->idx ^ 1].b = 0;
         }
         SetShisetuLevel(7, 2);
         SetShisetuLevel(0, 2);

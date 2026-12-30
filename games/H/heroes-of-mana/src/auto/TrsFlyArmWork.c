@@ -1,31 +1,31 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-M2C_UNK MIi_CpuCopy16(void *, s32, s32);            /* extern */
-M2C_UNK OS_FreeToHeap(M2C_UNK, M2C_UNK, void *);    /* extern */
-extern void *data_ov000_02051548;
+s32 MIi_CpuCopy16(void *, s32, s32);
+s32 OS_FreeToHeap(s32, s32, void *);
 
 void TrsFlyArmWork(void) {
-    void *var_r8;
-    void *temp_r9;
-    s32 var_r10;
+    void *node;
+    void *sentNode;
+    s32 dst;
 
-    var_r8  = M2C_FIELD(data_ov000_02051548, void **, 0x4C8);
-    var_r10 = M2C_FIELD(data_ov000_02051548, s32 *, 0x4C4) + M2C_FIELD(data_ov000_02051548, s32 *, 0x4D0);
-    if (var_r8 != NULL) {
+    node = (void *) gBattle->flyArmTrsList;
+    dst  = gBattle->trsData + gBattle->trsOffset;
+    if (node != NULL) {
         do {
-            if ((u32) M2C_FIELD(data_ov000_02051548, u32 *, 0x4D0) > 0x7ECU) {
+            if ((u32) gBattle->trsOffset > 0x7ECU) {
                 break;
             }
-            temp_r9 = var_r8;
-            MIi_CpuCopy16(var_r8, var_r10, 0x14);
-            var_r10 += 0x14;
-            M2C_FIELD(data_ov000_02051548, u32 *, 0x4D0) = (u32) (M2C_FIELD(data_ov000_02051548, u32 *, 0x4D0) + 0x14);
-            var_r8                                       = M2C_FIELD(var_r8, void **, 0x14);
-            if (temp_r9 != NULL) {
-                OS_FreeToHeap(0, -1, temp_r9);
+            sentNode = node;
+            MIi_CpuCopy16(node, dst, 0x14);
+            dst += 0x14;
+            gBattle->trsOffset += 0x14;
+            node = M2C_FIELD(node, void **, 0x14);
+            if (sentNode != NULL) {
+                OS_FreeToHeap(0, -1, sentNode);
             }
-        } while (var_r8 != NULL);
+        } while (node != NULL);
     }
-    M2C_FIELD(data_ov000_02051548, void **, 0x4C8) = var_r8;
+    gBattle->flyArmTrsList = node;
 }

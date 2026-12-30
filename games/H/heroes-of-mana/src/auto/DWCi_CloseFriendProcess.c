@@ -1,12 +1,11 @@
 #include "m2c.h"
-
-extern void *data_ov123_020e18dc;
+#include "ov123_state.h"
 
 void DWCi_CloseFriendProcess(void) {
-    if (data_ov123_020e18dc == NULL) {
+    if (((u8 *) stpFriendCnt) == NULL) {
         return;
     }
-    M2C_FIELD(data_ov123_020e18dc, s32 *, 0)   = 0;
-    M2C_FIELD(data_ov123_020e18dc, s8 *, 0x1E) = 0;
-    M2C_FIELD(data_ov123_020e18dc, s8 *, 0x1F) = 0;
+    stpFriendCnt->state  = 0;
+    stpFriendCnt->unk_1E = 0;
+    stpFriendCnt->unk_1F = 0;
 }

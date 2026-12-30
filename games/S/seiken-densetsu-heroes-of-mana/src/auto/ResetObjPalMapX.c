@@ -2,15 +2,15 @@
 typedef struct {
     unsigned char pad[0x600];
     unsigned short pad2;
-    unsigned short m;
-} E;
-extern unsigned char *data_ov000_0204d46c;
+    unsigned short objPaletteUsed;
+} ScreenPaletteMap;
+extern unsigned char *gDisplay;
 extern void ReleaseObjPaletteTransByNoAndSize(int, int);
-void ResetObjPalMapX(int a, int n, int k) {
+void ResetObjPalMapX(int paletteNo, int count, int screen) {
     int i;
-    for (i = 0; i < n; i++) {
-        E *e = (E *) ((unsigned char *) (k * 0x4b0) + (int) data_ov000_0204d46c);
-        e->m = e->m & ~(1 << (a + i));
+    for (i = 0; i < count; i++) {
+        ScreenPaletteMap *map = (ScreenPaletteMap *) ((unsigned char *) (screen * 0x4b0) + (int) gDisplay);
+        map->objPaletteUsed &= ~(1 << (paletteNo + i));
     }
-    ReleaseObjPaletteTransByNoAndSize(a, n);
+    ReleaseObjPaletteTransByNoAndSize(paletteNo, count);
 }

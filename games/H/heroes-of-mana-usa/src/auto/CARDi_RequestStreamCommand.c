@@ -47,9 +47,9 @@ typedef struct OSiThreadInfo {
 extern CardCommon cardi_common;
 extern OSiThreadInfo OSi_ThreadInfo;
 
-M2C_UNK OSi_ReferSymbol(s32);
+s32 OSi_ReferSymbol(s32);
 s32 OS_DisableInterrupts();
-M2C_UNK OS_RestoreInterrupts(s32);
+s32 OS_RestoreInterrupts(s32);
 void OS_SleepThread(s32 arg0);
 extern void CARDi_SetTask(CardTask task);
 extern void CARDi_RequestStreamCommandCore(CardCommon *common);

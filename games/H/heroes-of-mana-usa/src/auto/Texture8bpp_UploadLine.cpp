@@ -1,7 +1,7 @@
 typedef int s32;
 typedef unsigned char u8;
 
-struct VA {
+struct Texture {
     virtual void f0();
     virtual void f1();
     virtual void f2();
@@ -21,12 +21,12 @@ struct VA {
     virtual void f16();
     virtual void f17();
     virtual void f18();
-    virtual void f19(s32, s32, s32);
+    virtual void QueueUpload(s32, s32, s32);
 };
 
-extern "C" s32 Texture8bpp_CalcPixelAddr(VA *, s32, s32);
+extern "C" s32 Texture8bpp_CalcPixelAddr(Texture *, s32, s32);
 
-extern "C" void Texture8bpp_UploadLine(VA *obj, s32 p1, s32 p2) {
-    s32 t = Texture8bpp_CalcPixelAddr(obj, 0, p1);
-    obj->f19(p2, t, *(s32 *) ((u8 *) obj + 0x3C));
+extern "C" void Texture8bpp_UploadLine(Texture *texture, s32 y, s32 src) {
+    s32 dst = Texture8bpp_CalcPixelAddr(texture, 0, y);
+    texture->QueueUpload(src, dst, *(s32 *) ((u8 *) texture + 0x3C));
 }

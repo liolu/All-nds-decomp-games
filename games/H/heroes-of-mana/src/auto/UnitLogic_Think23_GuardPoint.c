@@ -1,20 +1,20 @@
 #include "m2c.h"
 
-M2C_UNK SetDestination(M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK changeOcc(M2C_UNK, M2C_UNK, s32, M2C_UNK); /* extern */
-s32 distanceForBattle(s32, M2C_UNK);              /* extern */
-s32 GetEnemyInOneUnitSite();                          /* extern */
+s32 SetDestination(s32, s32, s32);
+s32 changeOcc(s32, s32, s32, s32);
+s32 distanceForBattle(s32, s32);
+s32 GetEnemyInOneUnitSite();
 
-void UnitLogic_Think23_GuardPoint(M2C_UNK arg0) {
-    s32 temp_r0;
+void UnitLogic_Think23_GuardPoint(s32 unit) {
+    s32 enemyNo;
 
-    temp_r0 = GetEnemyInOneUnitSite();
-    if (temp_r0 == -1) {
-        SetDestination(arg0, 0x1A, 6);
+    enemyNo = GetEnemyInOneUnitSite();
+    if (enemyNo == -1) {
+        SetDestination(unit, 0x1A, 6);
     }
-    if (distanceForBattle(temp_r0, arg0) == 1) {
-        changeOcc(3, arg0, temp_r0, 0);
+    if (distanceForBattle(enemyNo, unit) == 1) {
+        changeOcc(3, unit, enemyNo, 0);
         return;
     }
-    SetDestination(arg0, 0x1A, 6);
+    SetDestination(unit, 0x1A, 6);
 }

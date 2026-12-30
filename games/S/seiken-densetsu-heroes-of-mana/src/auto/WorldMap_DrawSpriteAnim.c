@@ -1,15 +1,17 @@
 /* compiler: 2.0/sp1p5 -flag no-opt_strength_reduction */
+#include "hwregs.h"
 #include "m2c.h"
+#include "ov111_state.h"
 
 typedef struct {
     u16 start;
     u16 count;
-} Range;
+} EntryRange;
 
 typedef struct {
     u16 cell;
     u16 weight;
-} Choice;
+} WeightedCell;
 
 typedef struct {
     u16 pal : 8;
@@ -18,121 +20,111 @@ typedef struct {
     u16 shape : 2;
     u16 size : 2;
     u16 unk_14 : 2;
-} Attr;
+} CellAttr;
 
 typedef struct {
     s16 x;
     s16 y;
     u16 tile;
-    Attr attr;
-} Cell;
+    CellAttr attr;
+} CellPart;
 
-typedef struct {
-    u32 w0;
-    u16 w4;
-    s16 affine;
-} Oam;
+extern WorldMapWork sWorldMapWork;
+extern EntryRange gWorldMapAnimTable[131];
+extern EntryRange gWorldMapCellTable[137];
+extern WeightedCell gWorldMapAnimFrameTable[140];
+extern CellPart gWorldMapCellPartTable[375];
 
-typedef struct {
-    u8 unk_000[0x10];
-    Oam oam[128];
-    u32 oamCount : 8;
-    u32 unk_411 : 24;
-} G674;
-
-extern G674 data_ov111_020e7774;
-extern Range data_ov111_020e655c[131];
-extern Range data_ov111_020e6768[137];
-extern Choice data_ov111_020e698c[140];
-extern Cell data_ov111_020e6bbc[375];
-
-extern Oam data_ov111_020e7784[128];
+extern WorldMapOamEntry sWorldMapOamBuffer[128];
 
 static inline void setOam(u32 n, s32 x, s32 y, s32 mode, s32 prio, u32 hflip, u32 vflip, u32 size, u32 shape, s32 tile,
                           s32 pal) {
-    Oam *o;
-    u32 form;
-    u32 flip;
+    WorldMapOamEntry *entry;
+    u32 shapeBits;
+    u32 flipBits;
 
-    form = shape << 14;
-    form |= size << 30;
-    flip = hflip << 28;
-    flip |= vflip << 29;
-    o     = &data_ov111_020e7784[n];
-    o->w0 = flip | ((form | ((y & 0xff) | (mode << 10))) | ((x & 0x1ff) << 16));
-    o->w4 = (tile | (prio << 10)) | (pal << 12);
+    shapeBits = shape << 14;
+    shapeBits |= size << 30;
+    flipBits = hflip << 28;
+    flipBits |= vflip << 29;
+    entry         = &sWorldMapOamBuffer[n];
+    entry->attr01 = flipBits | ((shapeBits | ((y & 0xff) | (mode << 10))) | ((x & 0x1ff) << 16));
+    entry->attr2  = (tile | (prio << 10)) | (pal << 12);
 }
 
-static inline void setOamAffine(u32 n, s32 x, s32 y, Cell *s, s32 mode, s32 prio, s32 affine, u32 size, u32 shape, s32 pal) {
-    Oam *o;
-    u32 form;
-    u32 attrX;
+static inline void setOamAffine(u32 n, s32 x, s32 y, CellPart *part, s32 mode, s32 prio, s32 affine, u32 size, u32 shape,
+                                s32 pal) {
+    WorldMapOamEntry *entry;
+    u32 shapeBits;
+    u32 xBits;
 
-    form = shape << 14;
-    form |= size << 30;
-    o     = &data_ov111_020e7784[n];
-    attrX = (((x + s->x) & 0x1ff) << 16);
-    o->w0 = ((form | ((((y + s->y) & 0xff) | (affine << 25)) | (mode << 10))) | attrX) | 0x100;
-    o->w4 = (s->tile | (prio << 10)) | (pal << 12);
+    shapeBits = shape << 14;
+    shapeBits |= size << 30;
+    entry         = &sWorldMapOamBuffer[n];
+    xBits         = ((x + part->x) & 0x1ff) << 16;
+    entry->attr01 = ((shapeBits | ((((y + part->y) & 0xff) | (affine << 25)) | (mode << 10))) | xBits) | 0x100;
+    entry->attr2  = (part->tile | (prio << 10)) | (pal << 12);
 }
 
 /* draws one randomly chosen (weighted) cell group of an animation, with an optional affine matrix */
 void WorldMap_DrawSpriteAnim(s32 x, s32 y, s32 anim, s32 prio, s32 *mtx, s32 affine, s32 mode) {
-    s32 k;
-    s32 acc;
-    s32 sum;
+    s32 partNo;
+    s32 weightSum;
+    s32 weightTotal;
     s32 cellCount;
-    s32 start;
-    s32 n;
-    s32 rnd;
-    s32 cell;
+    s32 firstChoice;
+    s32 choiceCount;
+    s32 pick;
+    s32 cellNo;
     s32 i;
-    Attr *a;
-    u32 c;
-    s32 base;
-    s32 j;
-    s32 m;
+    CellAttr *attr;
+    u32 oamNo;
+    s32 firstPart;
+    s32 choice;
+    s32 part;
 
     if (affine >= 31) {
         affine = 31;
     }
     anim--;
-    n     = data_ov111_020e655c[anim].count;
-    start = data_ov111_020e655c[anim].start;
-    sum   = 0;
-    for (i = 0; i < n; i++) {
-        sum += data_ov111_020e698c[start + i].weight;
+    choiceCount = gWorldMapAnimTable[anim].count;
+    firstChoice = gWorldMapAnimTable[anim].start;
+    weightTotal = 0;
+    for (i = 0; i < choiceCount; i++) {
+        weightTotal += gWorldMapAnimFrameTable[firstChoice + i].weight;
     }
-    rnd = *(s32 *) 0x027FFC3C % sum;
-    acc = 0;
-    for (j = 0; j < n; j++) {
-        acc += data_ov111_020e698c[start + j].weight;
-        if (rnd < acc) {
+    pick      = *(s32 *) HW_VBLANK_COUNT_BUF % weightTotal;
+    weightSum = 0;
+    for (choice = 0; choice < choiceCount; choice++) {
+        weightSum += gWorldMapAnimFrameTable[firstChoice + choice].weight;
+        if (pick < weightSum) {
             break;
         }
     }
-    cell      = data_ov111_020e698c[start + j].cell;
-    k         = data_ov111_020e6768[cell].start;
-    cellCount = data_ov111_020e6768[cell].count;
-    base      = k;
-    for (m = 0; m < cellCount; m++) {
-        c = data_ov111_020e7774.oamCount;
-        if (c >= 0x80) {
+    cellNo    = gWorldMapAnimFrameTable[firstChoice + choice].cell;
+    partNo    = gWorldMapCellTable[cellNo].start;
+    cellCount = gWorldMapCellTable[cellNo].count;
+    firstPart = partNo;
+    for (part = 0; part < cellCount; part++) {
+        oamNo = sWorldMapWork.count;
+        if (oamNo >= 0x80) {
             return;
         }
         if (mtx == NULL) {
-            a = &data_ov111_020e6bbc[k].attr;
-            setOam(c, x + data_ov111_020e6bbc[base + m].x, y + data_ov111_020e6bbc[base + m].y, mode, prio, a->hflip, a->vflip,
-                   a->size, a->shape, data_ov111_020e6bbc[base + m].tile, a->pal);
+            attr = &gWorldMapCellPartTable[partNo].attr;
+            setOam(oamNo, x + gWorldMapCellPartTable[firstPart + part].x, y + gWorldMapCellPartTable[firstPart + part].y, mode,
+                   prio, attr->hflip, attr->vflip, attr->size, attr->shape, gWorldMapCellPartTable[firstPart + part].tile,
+                   attr->pal);
         } else {
-            a = &data_ov111_020e6bbc[k].attr;
-            setOamAffine(c, x, y, &data_ov111_020e6bbc[base + m], mode, prio, affine, a->size, a->shape, a->pal);
-            data_ov111_020e7784[affine * 4].affine     = mtx[0] >> 4;
-            data_ov111_020e7784[affine * 4 + 1].affine = mtx[1] >> 4;
-            data_ov111_020e7784[affine * 4 + 2].affine = mtx[2] >> 4;
-            data_ov111_020e7784[affine * 4 + 3].affine = mtx[3] >> 4;
+            attr = &gWorldMapCellPartTable[partNo].attr;
+            setOamAffine(oamNo, x, y, &gWorldMapCellPartTable[firstPart + part], mode, prio, affine, attr->size, attr->shape,
+                         attr->pal);
+            sWorldMapOamBuffer[affine * 4].affine     = mtx[0] >> 4;
+            sWorldMapOamBuffer[affine * 4 + 1].affine = mtx[1] >> 4;
+            sWorldMapOamBuffer[affine * 4 + 2].affine = mtx[2] >> 4;
+            sWorldMapOamBuffer[affine * 4 + 3].affine = mtx[3] >> 4;
         }
-        data_ov111_020e7774.oamCount++;
-        k++;
+        sWorldMapWork.count++;
+        partNo++;
     }
 }

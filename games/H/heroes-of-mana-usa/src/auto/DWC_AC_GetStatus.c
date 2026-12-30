@@ -1,35 +1,35 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-u32 DWCi_AC_GetState();                          /* extern */
-s32 DWCi_AC_GetErrorCode();                          /* extern */
+u32 DWCi_AC_GetState();
+s32 DWCi_AC_GetErrorCode();
 
 s32 DWC_AC_GetStatus(void) {
-    u32 temp_r0;
+    u32 state;
 
-    temp_r0 = DWCi_AC_GetState();
-    if (temp_r0 <= 1U) {
+    state = DWCi_AC_GetState();
+    if (state <= 1U) {
         return 0;
     }
-    if (temp_r0 < 7U) {
+    if (state < 7U) {
         return 1;
     }
-    if (temp_r0 == 9) {
+    if (state == 9) {
         return 4;
     }
-    if (temp_r0 < 0xAU) {
+    if (state < 0xAU) {
         return 2;
     }
-    if (temp_r0 == 0xB) {
+    if (state == 0xB) {
         return 4;
     }
-    if (temp_r0 < 0x10U) {
+    if (state < 0x10U) {
         return 3;
     }
-    if (temp_r0 == 0x10) {
+    if (state == 0x10) {
         return 5;
     }
-    if (temp_r0 == 0x11) {
+    if (state == 0x11) {
         return 4;
     }
     return DWCi_AC_GetErrorCode();

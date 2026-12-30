@@ -1,5 +1,5 @@
 #include "m2c.h"
 
-u16 WifiSetupRankEntry_GetId(void *arg0) {
-    return M2C_FIELD(arg0, u16 *, 8);
+u16 WifiSetupRankEntry_GetId(void *entry) {
+    return M2C_FIELD(entry, u16 *, 8);
 }

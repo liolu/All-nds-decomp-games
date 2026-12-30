@@ -1,17 +1,17 @@
 #include "m2c.h"
+#include "ov123_state.h"
 
-s32 DWC_GetLastError();                          /* extern */
-extern M2C_UNK data_ov123_020dfc58;
+s32 DWC_GetLastError();
 
-s32 WifiSetupDwcError_GetClient(s32 *arg0) {
-    s32 temp_r0;
+s32 WifiSetupDwcError_GetClient(s32 *errorCode2) {
+    s32 error;
 
-    temp_r0 = DWC_GetLastError();
-    if (temp_r0 != 0) {
-        return temp_r0;
+    error = DWC_GetLastError();
+    if (error != 0) {
+        return error;
     }
-    if (arg0 != NULL) {
-        *arg0 = M2C_FIELD(&data_ov123_020dfc58, s32 *, 4);
+    if (errorCode2 != NULL) {
+        *errorCode2 = sDwcError.errorCode;
     }
-    return M2C_FIELD(&data_ov123_020dfc58, s32 *, 0);
+    return sDwcError.errorType;
 }

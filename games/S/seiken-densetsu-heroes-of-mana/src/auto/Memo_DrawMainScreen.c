@@ -4,13 +4,13 @@ M2C_UNK Memo_DrawMissionListScreen();                      /* extern */
 M2C_UNK Memo_DrawCharacterListScreen();                      /* extern */
 M2C_UNK Memo_DrawTopicListScreen();                      /* extern */
 M2C_UNK Memo_DrawMonsterListScreen();                      /* extern */
-extern M2C_UNK data_ov117_020ed4c0;
+extern M2C_UNK sMemoWork;
 
 void Memo_DrawMainScreen(void) {
-    u32 temp_r0;
+    u32 tabMode;
 
-    temp_r0 = (u32) (M2C_FIELD(&data_ov117_020ed4c0, s32 *, 0xaac) << 8) >> 0x10;
-    switch (temp_r0) {                              /* irregular */
+    tabMode = (u32) (M2C_FIELD(&sMemoWork, s32 *, 0xaac) << 8) >> 0x10;
+    switch (tabMode) {                              /* irregular */
         case 0x1:
         case 0x2:
         case 0x4:

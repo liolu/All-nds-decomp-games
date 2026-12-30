@@ -3,7 +3,7 @@
 typedef struct {
     u8 b[6];
 } Flags6;
-extern Flags6 data_ov031_020d2094;
+extern Flags6 gScenario26SpawnMaskTable;
 s32 GetUnitStatus(s32);
 s32 CalRnd(void);
 s32 CountEnemyUnit(void);
@@ -12,7 +12,7 @@ void Routine_SetEvPos(s32);
 void RecoverHpOrResourceByPer(s32, s32);
 
 s32 Scenario26_RespawnFromSpawners(void) {
-    Flags6 flags = data_ov031_020d2094;
+    Flags6 flags = gScenario26SpawnMaskTable;
     s32 sel;
     s32 ret = 0;
     s32 j;

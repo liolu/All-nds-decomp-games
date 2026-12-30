@@ -1,71 +1,47 @@
 /* compiler: 2.0/sp1p5 */
-#include "m2c.h"
-
-typedef struct {
-    u8 pad0[0x210];
-    u32 a : 14;
-    u32 b : 14;
-    u32 rest : 4;
-    u8 pad214[0x2D0 - 0x214];
-} Unit32;
-
-typedef struct {
-    u8 pad0[0x28];
-    Unit32 *units;
-} UnitTbl32;
-
-typedef struct {
-    u8 pad0[0x14];
-    u32 f14_lo : 8;
-    u32 sel : 4;
-    u32 f14_hi : 20;
-    u8 pad18[0x54 - 0x18];
-    u32 flags;
-} Glob32;
+#include "game_state.h"
 
 typedef struct {
     s8 v[18];
-} Tbl18;
+} RewardTypeList;
 
-extern Tbl18 data_ov032_020d6b7c;
-extern UnitTbl32 *data_0203673c;
-extern Glob32 *data_ov000_02051548;
+extern RewardTypeList gScenario27KillRewardTypeTable;
 
 s32 GetUnitStatus(s32 id);
 
 void Scenario27_GrantKillRewards(void) {
-    Tbl18 t;
+    RewardTypeList rewardTypes;
     s32 i;
-    u32 m;
-    s8 *p;
+    u32 doneBit;
+    s8 *rewardType;
 
-    t = data_ov032_020d6b7c;
+    rewardTypes = gScenario27KillRewardTypeTable;
     for (i = 0; i < 3; i++) {
-        m = data_ov000_02051548->flags & (1 << i);
-        if (GetUnitStatus(0xF00 + i + 1) == 1 && m != (1 << i)) {
-            data_0203673c->units[data_ov000_02051548->sel].b += 3;
-            data_ov000_02051548->flags |= 1 << i;
+        doneBit = gBattle->scriptVar5 & (1 << i);
+        if (GetUnitStatus(0xF00 + i + 1) == 1 && doneBit != (1 << i)) {
+            gGameData->nations[gBattle->myNation].trent += 3;
+            gBattle->scriptVar5 |= 1 << i;
         }
-        m = data_ov000_02051548->flags & (1 << (i + 3));
-        if (GetUnitStatus(0xF00 + i + 4) == 1 && m != (1 << (i + 3))) {
-            data_0203673c->units[data_ov000_02051548->sel].a += 1;
-            data_0203673c->units[data_ov000_02051548->sel].a += 1;
-            data_0203673c->units[data_ov000_02051548->sel].a += 1;
-            data_0203673c->units[data_ov000_02051548->sel].b += 3;
-            data_ov000_02051548->flags |= 1 << (i + 3);
+        doneBit = gBattle->scriptVar5 & (1 << (i + 3));
+        if (GetUnitStatus(0xF00 + i + 4) == 1 && doneBit != (1 << (i + 3))) {
+            gGameData->nations[gBattle->myNation].gaia += 1;
+            gGameData->nations[gBattle->myNation].gaia += 1;
+            gGameData->nations[gBattle->myNation].gaia += 1;
+            gGameData->nations[gBattle->myNation].trent += 3;
+            gBattle->scriptVar5 |= 1 << (i + 3);
         }
     }
-    p = t.v;
+    rewardType = rewardTypes.v;
     for (i = 0; i < 18; i++) {
-        m = data_ov000_02051548->flags & (1 << (i + 6));
-        if (GetUnitStatus(0xF00 + i + 7) == 1 && m == (1 << (i + 6))) {
-            data_ov000_02051548->flags ^= 1 << (i + 6);
-            if (*p == 0) {
-                data_0203673c->units[data_ov000_02051548->sel].a += 1;
+        doneBit = gBattle->scriptVar5 & (1 << (i + 6));
+        if (GetUnitStatus(0xF00 + i + 7) == 1 && doneBit == (1 << (i + 6))) {
+            gBattle->scriptVar5 ^= 1 << (i + 6);
+            if (*rewardType == 0) {
+                gGameData->nations[gBattle->myNation].gaia += 1;
             } else {
-                data_0203673c->units[data_ov000_02051548->sel].b += 2;
+                gGameData->nations[gBattle->myNation].trent += 2;
             }
         }
-        p++;
+        rewardType++;
     }
 }

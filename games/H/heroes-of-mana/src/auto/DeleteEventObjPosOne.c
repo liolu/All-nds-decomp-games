@@ -6,37 +6,37 @@ extern void ReleaseObjWorkOne(u32 *);
 extern void releaseUnitIconWorkOne(void);
 
 typedef struct {
-    u32 id : 5;
-    u32 pad : 3;
-    u32 hi : 1;
-    u32 pad2 : 23;
-    u8 b4;
-    u8 b5;
-    u8 rest[10];
-} Ent;
+    u32 groupId : 5;
+    u32 unk_0_5 : 3;
+    u32 isHighCharNo : 1;
+    u32 unk_0_9 : 23;
+    u8 unk_4;
+    u8 charNo;
+    u8 unk_6[10];
+} EventObjDef;
 
-void DeleteEventObjPosOne(u8 *arg0, u32 arg1) {
-    Ent *e = (Ent *) (arg0 + 8);
-    s32 n  = *(s32 *) (arg0 + 4);
-    u32 *o;
-    u32 c;
+void DeleteEventObjPosOne(u8 *eventData, u32 groupId) {
+    EventObjDef *def = (EventObjDef *) (eventData + 8);
+    s32 count        = *(s32 *) (eventData + 4);
+    u32 *obj;
+    u32 charNo;
 
-    if (n != 0) {
+    if (count != 0) {
         do {
-            if (arg1 == e->id) {
-                c = e->b5;
-                if (e->hi != 0) {
-                    c += 0xF00;
+            if (groupId == def->groupId) {
+                charNo = def->charNo;
+                if (def->isHighCharNo != 0) {
+                    charNo += 0xF00;
                 }
-                o = Get_aONEOBJadrsByCharno(c);
-                if (o != 0) {
+                obj = Get_aONEOBJadrsByCharno(charNo);
+                if (obj != 0) {
                     releaseUnitIconWorkOne();
-                    ReleaseObjWorkOne(o);
-                    *o &= ~1;
+                    ReleaseObjWorkOne(obj);
+                    *obj &= ~1;
                 }
             }
-            e++;
-            n--;
-        } while (n != 0);
+            def++;
+            count--;
+        } while (count != 0);
     }
 }

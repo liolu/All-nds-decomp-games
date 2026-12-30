@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK VX_Malloc();                      /* extern */
+s32 VX_Malloc();
 
 void Movie_AllocDecoderObject(void) {
     VX_Malloc();

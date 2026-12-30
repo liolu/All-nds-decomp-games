@@ -22,7 +22,7 @@ Scenario27_FocusUnitOnMissingF01ToF03 kind:function(arm,size=0xc4) addr:0x020d43
 Scenario27_CameraOnUnitOrUnit11 kind:function(arm,size=0x48) addr:0x020d4418
 Scenario27_PlayUnitF19SpecialAnim kind:function(arm,size=0xc4) addr:0x020d4460
 Scenario27_Main kind:function(arm,size=0x2678) addr:0x020d4524
-data_ov032_020d6b9c kind:data(any) addr:0x020d6b9c
-data_ov032_020d6ba0 kind:data(any) addr:0x020d6ba0
-data_ov032_020d6bb4 kind:data(any) addr:0x020d6bb4
-data_ov032_020d6bcc kind:data(any) addr:0x020d6bcc
+gScenario27EffectArgTable kind:data(any) addr:0x020d6b9c
+gScenario27KillRewardTypeTable kind:data(any) addr:0x020d6ba0
+gScenario27SpawnSpotTable kind:data(any) addr:0x020d6bb4
+gScenario27MemberPosTable kind:data(any) addr:0x020d6bcc

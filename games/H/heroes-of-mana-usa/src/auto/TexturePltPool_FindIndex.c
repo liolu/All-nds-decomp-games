@@ -1,36 +1,37 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
+#include "ov004_class_state.h"
 
 typedef struct {
     u8 pad[8];
     u32 key;
 } Entry;
 
-s32 TexturePltPool_FindIndex(void *arg0, u32 arg1) {
-    s32 var_r5;
-    s32 temp_r2;
-    s32 var_r3;
+s32 TexturePltPool_FindIndex(TexturePltPool *self, u32 searchKey) {
+    s32 high;
+    s32 count;
+    s32 low;
     Entry *base;
 
-    temp_r2 = M2C_FIELD(arg0, s32 *, 8);
-    if (temp_r2 <= 0) {
-        return temp_r2;
+    count = self->unk_8;
+    if (count <= 0) {
+        return count;
     }
-    var_r5 = temp_r2 - 1;
-    var_r3 = 0;
-    if (var_r5 > 0) {
-        base = M2C_FIELD(arg0, Entry **, 0xC);
+    high = count - 1;
+    low  = 0;
+    if (high > 0) {
+        base = ((void *) self->unk_C);
         do {
-            s32 temp_r4 = (var_r3 + var_r5) / 2;
-            if (base[temp_r4].key < arg1) {
-                var_r3 = temp_r4 + 1;
+            s32 mid = (low + high) / 2;
+            if (base[mid].key < searchKey) {
+                low = mid + 1;
             } else {
-                var_r5 = temp_r4;
+                high = mid;
             }
-        } while (var_r3 < var_r5);
+        } while (low < high);
     }
-    if (arg1 != M2C_FIELD(((var_r3 * 0xC) + M2C_FIELD(arg0, s32 *, 0xC)), s32 *, 8)) {
-        var_r3 = temp_r2;
+    if (searchKey != M2C_FIELD(((low * 0xC) + self->unk_C), s32 *, 8)) {
+        low = count;
     }
-    return var_r3;
+    return low;
 }

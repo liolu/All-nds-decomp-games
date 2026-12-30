@@ -23,6 +23,6 @@ Scenario27_CameraOnUnitOrUnit11 kind:function(arm,size=0x48) addr:0x020d43f8
 Scenario27_PlayUnitF19SpecialAnim kind:function(arm,size=0xc4) addr:0x020d4440
 Scenario27_Main kind:function(arm,size=0x2674) addr:0x020d4504
 data_ov032_020d6b78 kind:data(any) addr:0x020d6b78
-data_ov032_020d6b7c kind:data(any) addr:0x020d6b7c
-data_ov032_020d6b90 kind:data(any) addr:0x020d6b90
+gScenario27KillRewardTypeTable kind:data(any) addr:0x020d6b7c
+gScenario27SpawnSpotTable kind:data(any) addr:0x020d6b90
 data_ov032_020d6ba8 kind:data(any) addr:0x020d6ba8

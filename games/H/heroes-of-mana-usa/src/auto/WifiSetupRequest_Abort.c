@@ -1,19 +1,19 @@
 #include "m2c.h"
+#include "ov123_state.h"
 
-M2C_UNK OS_LockMutex(void *);                       /* extern */
-M2C_UNK OS_UnlockMutex(void *);                      /* extern */
-M2C_UNK WifiSetupSession_Disconnect();                      /* extern */
-extern void *data_ov123_020e4770;
+s32 OS_LockMutex(void *);
+s32 OS_UnlockMutex(void *);
+s32 WifiSetupSession_Disconnect();
 
-void WifiSetupRequest_Abort(s32 arg0, s32 arg1) {
+void WifiSetupRequest_Abort(s32 callback, s32 callbackArg) {
     WifiSetupSession_Disconnect();
-    if (data_ov123_020e4770 == NULL) {
+    if (((u8 *) sServer) == NULL) {
         return;
     }
-    OS_LockMutex(data_ov123_020e4770 + 0xE0C);
-    M2C_FIELD(data_ov123_020e4770, s32 *, 0xE30) = arg0;
-    M2C_FIELD(data_ov123_020e4770, s32 *, 0xE34) = arg1;
-    M2C_FIELD(data_ov123_020e4770, s32 *, 0xE24) = 0;
-    M2C_FIELD(data_ov123_020e4770, s32 *, 0xE08) = 3;
-    OS_UnlockMutex(data_ov123_020e4770 + 0xE0C);
+    OS_LockMutex(((u8 *) sServer) + 0xE0C);
+    sServer->unk_E30      = callback;
+    sServer->unk_E34      = callbackArg;
+    sServer->unk_E24      = 0;
+    sServer->requestState = 3;
+    OS_UnlockMutex(((u8 *) sServer) + 0xE0C);
 }

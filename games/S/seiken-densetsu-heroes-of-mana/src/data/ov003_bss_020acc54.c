@@ -1,5 +1,5 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-u32 data_ov003_020acc54[1];
-u32 data_ov003_020acc58[6];
+u32 gUnitPathPtrs[1];
+u32 gUnitPathCounts[6];

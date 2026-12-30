@@ -1,18 +1,18 @@
 #include "m2c.h"
+#include "ov123_state.h"
 
-s32 WifiSetupFriendData_Request();                          /* extern */
-extern void *data_ov123_020e4770;
+s32 WifiSetupFriendData_Request();
 
 void WifiSetupFriendData_SendNextBatch(void) {
-    if (data_ov123_020e4770 == NULL) {
+    if (((u8 *) sServer) == NULL) {
         return;
     }
-    if ((u32) M2C_FIELD(data_ov123_020e4770, u32 *, 0xE58) > (u32) M2C_FIELD(data_ov123_020e4770, u32 *, 0xE5C)) {
+    if ((u32) sServer->friendIdCount > (u32) sServer->friendValueCount) {
         if (WifiSetupFriendData_Request() == 0) {
             return;
         }
-        M2C_FIELD(data_ov123_020e4770, s32 *, 0xE44) = 2;
+        sServer->friendDataState = 2;
         return;
     }
-    M2C_FIELD(data_ov123_020e4770, s32 *, 0xE44) = 3;
+    sServer->friendDataState = 3;
 }

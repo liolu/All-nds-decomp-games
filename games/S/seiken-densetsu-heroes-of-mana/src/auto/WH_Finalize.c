@@ -10,10 +10,10 @@ typedef struct {
     s32 mode;
 } WHSys;
 
-extern WHSys data_ov003_020b22e0;
-extern char data_ov003_020aa8c4[];
-extern char data_ov003_020aa8e0[];
-extern u8 data_ov003_020b2ea0[];
+extern WHSys gWhWork;
+extern char sMsgAlreadyIdle[];
+extern char sFmtFinalizeState[];
+extern u8 sDataSharingInfo[];
 extern s32 WH_EndScan(void);
 extern void WH_Reset(void);
 extern void WH_ChangeSysState(s32);
@@ -24,35 +24,35 @@ extern s32 WH_StateInEndParentKeyShare(void);
 extern s32 WH_StateInEndParentMP(void);
 
 void WH_Finalize(void) {
-    if (data_ov003_020b22e0.state == 1) {
-        if (data_ov003_020b22e0.trace != NULL) {
-            data_ov003_020b22e0.trace(data_ov003_020aa8c4);
+    if (gWhWork.state == 1) {
+        if (gWhWork.trace != NULL) {
+            gWhWork.trace(sMsgAlreadyIdle);
         }
         return;
     }
-    if (data_ov003_020b22e0.trace != NULL) {
-        data_ov003_020b22e0.trace(data_ov003_020aa8e0, data_ov003_020b22e0.state);
+    if (gWhWork.trace != NULL) {
+        gWhWork.trace(sFmtFinalizeState, gWhWork.state);
     }
-    if (data_ov003_020b22e0.state == 2) {
+    if (gWhWork.state == 2) {
         if (!WH_EndScan()) {
             WH_Reset();
         }
         return;
     }
-    if (data_ov003_020b22e0.state != 6 && data_ov003_020b22e0.state != 5 && data_ov003_020b22e0.state != 4) {
+    if (gWhWork.state != 6 && gWhWork.state != 5 && gWhWork.state != 4) {
         WH_ChangeSysState(3);
         WH_Reset();
         return;
     }
     WH_ChangeSysState(3);
-    switch (data_ov003_020b22e0.mode) {
+    switch (gWhWork.mode) {
         case 3:
             if (!WH_StateInEndChildKeyShare()) {
                 WH_Reset();
             }
             break;
         case 5:
-            if (WM_EndDataSharing(data_ov003_020b2ea0)) {
+            if (WM_EndDataSharing(sDataSharingInfo)) {
                 WH_Reset();
                 break;
             }
@@ -67,7 +67,7 @@ void WH_Finalize(void) {
             }
             break;
         case 4:
-            if (WM_EndDataSharing(data_ov003_020b2ea0)) {
+            if (WM_EndDataSharing(sDataSharingInfo)) {
                 WH_Reset();
                 break;
             }

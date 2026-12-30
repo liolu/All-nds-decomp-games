@@ -1,40 +1,6 @@
+#include "game_state.h"
 #include "m2c.h"
 
-typedef struct {
-    u8 pad0[0x14];
-    u32 p14 : 8;
-    u32 tsel : 4;
-    u32 q14 : 20;
-    u8 pad18[0x64];
-    s32 w7c;
-    s32 w80;
-    s32 w84;
-    s32 w88;
-    u8 pad8c[0x44];
-    u32 wd0_lo : 13;
-    u32 wd0_f : 4;
-    u32 wd0_hi : 15;
-    u32 hd4 : 16;
-    u32 hd4hi : 16;
-    u8 padd8[0x688];
-    u32 w760_0 : 1;
-    u32 w760_1 : 31;
-} G;
-
-typedef struct {
-    u8 pad[0x210];
-    u32 lo : 14;
-    u32 mid : 14;
-    u32 hi : 4;
-} Ent;
-
-typedef struct {
-    u8 pad[0x28];
-    u8 *tbl;
-} Gl;
-
-extern G *data_ov000_0204d468;
-extern Gl *data_02038538;
 void EventDurringTitle(s32);
 void InitializeOtherKuniAndUnit(void);
 void SetUpCarisumaSally(void);
@@ -75,9 +41,8 @@ void EndScriptRoutine(void);
 
 void Scenario99_Main(void) {
     u32 ev;
-    Ent *e;
     while (1) {
-        ev = data_ov000_0204d468->hd4;
+        ev = gBattle->step;
         if (ev != 0) {
             if (ev != 0x14) {
                 EventDurringTitle(0x14);
@@ -86,19 +51,17 @@ void Scenario99_Main(void) {
         }
         InitializeOtherKuniAndUnit();
         SetUpCarisumaSally();
-        e      = (Ent *) (data_02038538->tbl + data_ov000_0204d468->tsel * 0x2D0);
-        e->lo  = 100;
-        e      = (Ent *) (data_02038538->tbl + data_ov000_0204d468->tsel * 0x2D0);
-        e->mid = 100;
+        gGameData->nations[gBattle->myNation].gaia  = 100;
+        gGameData->nations[gBattle->myNation].trent = 100;
         Routine_SetEvPosMode(2);
-        data_ov000_0204d468->wd0_f = 5;
+        gBattle->mode_D0_13 = 5;
         SelectCarisumaChar();
         Routine_KyotenChange(1);
         ObjSet_allclear();
-        data_ov000_0204d468->w7c = 0xF;
-        data_ov000_0204d468->w80 = 0xA;
-        data_ov000_0204d468->w84 = 0xF;
-        data_ov000_0204d468->w88 = 0xA;
+        gBattle->wanderMinX   = 0xF;
+        gBattle->wanderRangeX = 0xA;
+        gBattle->wanderMinY   = 0xF;
+        gBattle->wanderRangeY = 0xA;
         Routine_SetEvPos(0);
         WaitSyncCounter(0xA);
         Routine_FadeInAllByCount(0x3C);
@@ -125,7 +88,7 @@ void Scenario99_Main(void) {
         PutOnOffTimer(1);
         MoveOnPlanTimer();
         do {
-            data_ov000_0204d468->w760_0 = 0;
+            gBattle->scriptAwake = 0;
             OS_SleepThread(0);
         } while (GetPlanTimer() <= 0xA);
         ObjSet(0, 5, 0, 0);

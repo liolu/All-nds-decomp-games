@@ -1,25 +1,26 @@
 #include "m2c.h"
+#include "ov122_state.h"
 
-M2C_UNK Wifi_ShowSaveError();                      /* extern */
-M2C_UNK Wifi_SetSaveWaitCallback(M2C_UNK *);             /* extern */
-s32 Wifi_CheckSaveSlots();                          /* extern */
-s32 Wifi_WriteSaveSlot(s32);                       /* extern */
-extern M2C_UNK data_ov122_02061504;
-extern M2C_UNK Wifi_SaveFrameCallback;
+s32 Wifi_ShowSaveError();
+s32 Wifi_SetSaveWaitCallback(s32 *);
+s32 Wifi_CheckSaveSlots();
+s32 Wifi_WriteSaveSlot(s32);
+extern WifiWork sWifiWork;
+extern s32 Wifi_SaveFrameCallback;
 
-s32 Wifi_SaveGame(s32 arg0) {
-    s32 var_r4;
+s32 Wifi_SaveGame(s32 slotNo) {
+    s32 slot;
 
-    var_r4                                        = arg0;
-    M2C_FIELD(&data_ov122_02061504, s32 *, 0xDDC) = (s32) (M2C_FIELD(&data_ov122_02061504, s32 *, 0xDDC) | 0x08000000);
-    if (var_r4 >= 3) {
-        var_r4 = 0;
+    slot = slotNo;
+    sWifiWork.inputFlags |= 0x08000000;
+    if (slot >= 3) {
+        slot = 0;
     }
     Wifi_SetSaveWaitCallback(&Wifi_SaveFrameCallback);
     if (Wifi_CheckSaveSlots() == 0) {
         Wifi_ShowSaveError();
     }
-    if (Wifi_WriteSaveSlot(var_r4) == 0) {
+    if (Wifi_WriteSaveSlot(slot) == 0) {
         Wifi_ShowSaveError();
     }
     return 1;

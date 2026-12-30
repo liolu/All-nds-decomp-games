@@ -1,21 +1,21 @@
 #include "m2c.h"
 
-extern s32 data_ov123_020d505c;
-extern u8 data_ov123_020d4f00;
+extern s32 sRankTitleRanges;
+extern u8 sScoreTitleTable;
 
-extern "C" u16 WifiSetupUser_GetRankTitle(u8 *arg0) {
-    s32 *p;
+extern "C" u16 WifiSetupUser_GetRankTitle(u8 *user) {
+    s32 *entry;
     s32 i;
-    s32 v;
+    s32 score;
 
-    v = *(s32 *) (arg0 + 0x48);
-    p = &data_ov123_020d505c;
-    i = 0x1D;
+    score = *(s32 *) (user + 0x48);
+    entry = &sRankTitleRanges;
+    i     = 0x1D;
     for (;;) {
-        if (v >= *p) {
-            return *(u16 *) (&data_ov123_020d4f00 + 0xA + i * 12);
+        if (score >= *entry) {
+            return *(u16 *) (&sScoreTitleTable + 0xA + i * 12);
         }
-        p -= 3;
+        entry -= 3;
         i -= 1;
         if (i < 0) {
             return 0;

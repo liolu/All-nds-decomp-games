@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK DWCi_TransportRecv();                      /* extern */
+s32 DWCi_TransportRecv();
 
 void DWCi_GT2ReceivedCallback(void) {
     DWCi_TransportRecv();

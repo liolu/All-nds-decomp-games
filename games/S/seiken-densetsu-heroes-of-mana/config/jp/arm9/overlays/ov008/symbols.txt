@@ -5,5 +5,5 @@ Scenario3_GetLevelParam94 kind:function(arm,size=0x4c) addr:0x020cb64c
 Scenario3_GetLevelParam98 kind:function(arm,size=0x4c) addr:0x020cb698
 Scenario3_GetLevelParam9C kind:function(arm,size=0x4c) addr:0x020cb6e4
 Scenario3_Main kind:function(arm,size=0x1484) addr:0x020cb730
-data_ov008_020ccbb4 kind:data(any) addr:0x020ccbb4
-data_ov008_020ccbd0 kind:data(any) addr:0x020ccbd0
+gScenario3PartyXTable kind:data(any) addr:0x020ccbb4
+gScenario3PartyZTable kind:data(any) addr:0x020ccbd0

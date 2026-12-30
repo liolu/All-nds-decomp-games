@@ -1,65 +1,36 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
-
-typedef struct {
-    u32 a : 13;
-    u32 idx : 4;
-    u32 rest : 15;
-} PHdr;
-
-typedef struct {
-    u32 lo : 4;
-    u32 hi : 4;
-    u32 rest : 24;
-} Ent;
-
-typedef struct {
-    Ent e;
-    u32 x;
-} Pair;
-
-typedef struct {
-    u8 pad[0x21c];
-    Pair t[9];
-    u8 pad2[108];
-} Row;
-
-typedef struct {
-    u8 pad[0x28];
-    Row *rows;
-} Glob;
+#include "ov109_state.h"
 
 typedef struct {
     u8 pad[0x20];
-    u16 pal;
+    u16 palette;
     u8 pad2[0x5d - 0x22];
-    u8 f5d;
+    u8 unk_5D;
     u8 pad3[2];
-    s32 lv;
-} Obj;
+    s32 facilityNo;
+} FacilityIcon;
 
-extern PHdr *data_ov109_020e54c0;
-extern Glob *data_02038538;
 extern void SetExtObjPaletteData(void *, s32, s32, s32);
 extern void *ChgColorShisetu(s32);
-
-void ChgShisetuKido(Obj *o) {
-    PHdr *h;
-    Row *r;
+void ChgShisetuKido(FacilityIcon *icon) {
+    ShipScreen *ship;
+    Nation *nation;
     s32 i;
-    u16 pal;
+    u16 palette;
 
-    pal = o->pal;
-    h   = data_ov109_020e54c0;
-    r   = data_02038538->rows + h->idx;
-    i   = o->lv;
+    palette = icon->palette;
+    ship    = gShipScreen;
+    nation  = gGameData->nations + ship->nation;
+    i       = icon->facilityNo;
     if (i >= 8) {
         i = 8;
     }
-    if (r->t[i].e.lo != 1) {
-        SetExtObjPaletteData(*(void **) ((u8 *) h + r->t[i].e.hi * 20 + 0x50), pal << 5, 0x20, 0);
-        o->f5d = 0;
+    if (nation->facilities[i].state != 1) {
+        SetExtObjPaletteData(*(void **) &ship->facilityGfx[nation->facilities[i].position].pad_0[4], palette << 5, 0x20, 0);
+        icon->unk_5D = 0;
     } else {
-        SetExtObjPaletteData(ChgColorShisetu(i), pal << 5, 0x20, 1);
+        SetExtObjPaletteData(ChgColorShisetu(i), palette << 5, 0x20, 1);
     }
 }

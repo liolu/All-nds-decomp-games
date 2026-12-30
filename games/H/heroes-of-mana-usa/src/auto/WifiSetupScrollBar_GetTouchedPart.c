@@ -1,27 +1,27 @@
 #include "m2c.h"
 
-M2C_UNK WifiSetupScrollBar_GetPartRect(s32, M2C_UNK *);        /* extern */
-s32 DWCi_TPlCheckRepeat(M2C_UNK *);                 /* extern */
-s32 DWCi_TPlCheckTrigger(M2C_UNK *);                 /* extern */
+s32 WifiSetupScrollBar_GetPartRect(s32, s32 *);
+s32 DWCi_TPlCheckRepeat(s32 *);
+s32 DWCi_TPlCheckTrigger(s32 *);
 
 s32 WifiSetupScrollBar_GetTouchedPart(void) {
-    u8 sp0[12];
-    s32 var_r5;
+    u8 rect[12];
+    s32 part;
 
-    WifiSetupScrollBar_GetPartRect(1, sp0);
-    if (DWCi_TPlCheckRepeat(sp0) != 0) {
+    WifiSetupScrollBar_GetPartRect(1, rect);
+    if (DWCi_TPlCheckRepeat(rect) != 0) {
         return 1;
     }
-    var_r5 = 2;
+    part = 2;
 loop_3:
-    WifiSetupScrollBar_GetPartRect(var_r5, sp0);
-    if (DWCi_TPlCheckRepeat(sp0) != 0) {
-        return var_r5;
+    WifiSetupScrollBar_GetPartRect(part, rect);
+    if (DWCi_TPlCheckRepeat(rect) != 0) {
+        return part;
     }
-    var_r5 += 1;
-    if (var_r5 > 3) {
-        WifiSetupScrollBar_GetPartRect(4, sp0);
-        if (DWCi_TPlCheckTrigger(sp0) != 0) {
+    part += 1;
+    if (part > 3) {
+        WifiSetupScrollBar_GetPartRect(4, rect);
+        if (DWCi_TPlCheckTrigger(rect) != 0) {
             return 4;
         }
         return 0;

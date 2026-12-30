@@ -1,87 +1,75 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
 typedef struct {
-    u32 pad0;
-    u32 w4_0 : 13;
-    u32 sz : 2;
-    u32 w4_1 : 17;
-} W;
+    u32 unk_0;
+    u32 unk_4_0 : 13;
+    u32 timer : 2;
+    u32 unk_4_15 : 17;
+} AttackTiming;
 
 typedef struct {
-    u32 pad0[2];
-    u32 p0 : 8;
-    u32 p1 : 15;
-    u32 f23 : 1;
-    u32 p2 : 8;
-} P;
+    u32 unk_0[2];
+    u32 unk_8_0 : 8;
+    u32 unk_8_8 : 15;
+    u32 dead : 1;
+    u32 unk_8_24 : 8;
+} StatusFlags;
 
 typedef struct {
-    u32 act : 1;
-    u32 p0 : 7;
+    u32 active : 1;
+    u32 unk_1 : 7;
     u32 dir : 3;
-    u32 p1 : 3;
-    u32 id : 8;
-    u32 p2 : 1;
-    u32 f23 : 1;
-    u32 p3 : 7;
-    u32 b31 : 1;
+    u32 unk_11 : 3;
+    u32 action : 8;
+    u32 unk_22 : 1;
+    u32 unk_0_23 : 1;
+    u32 unk_24 : 7;
+    u32 animOnce : 1;
     u8 pad4[0x1e];
-    u16 w22;
+    u16 attackSerial;
     u8 pad5[0x2e - 0x24];
-    s16 w2e;
+    s16 actionTimer;
     u8 pad6[0x3a - 0x30];
-    s8 b3a;
+    s8 targetNo;
     u8 pad7;
-    s32 w3c;
+    s32 unk_3C;
     u8 pad8[0xd4 - 0x40];
-    s16 d4;
-    s16 d6;
+    s16 unk_D4;
+    s16 attackId;
     u8 pad9[0xe4 - 0xd8];
-    W *e4;
-    P *pe8;
-} O;
+    AttackTiming *attackParam;
+    StatusFlags *status;
+} ActorUnit;
 
-typedef struct {
-    u8 pad[8];
-    u8 *tbl;
-} G;
+void changeAnimationObj(ActorUnit *, s32, u32);
+void SetATTACK_RagTime(ActorUnit *);
+void OutPutFlyArm(ActorUnit *);
 
-typedef struct {
-    u8 pad[0x116];
-    u16 cnt;
-} H;
+void ActionWazaByLogic(ActorUnit *unit, s32 anim, s32 waza, s32 targetNo) {
+    u32 hadUnk23;
 
-extern G *data_0203673c;
-extern H *data_ov000_02051548;
-
-void changeAnimationObj(O *, s32, u32);
-void SetATTACK_RagTime(O *);
-void OutPutFlyArm(O *);
-
-void ActionWazaByLogic(O *o, s32 anim, s32 waza, s32 v) {
-    u32 a;
-
-    a = o->f23;
-    if (o->act != 0 && o->pe8 != 0) {
-        if (o->pe8->f23 == 0) {
-            o->id  = 2;
-            o->f23 = 0;
-            changeAnimationObj(o, anim, o->dir);
-            o->f23 = a;
-            o->b31 = 1;
-            o->w3c = 0;
-            o->d4  = 1;
-            o->d6  = waza;
-            o->e4  = (W *) (data_0203673c->tbl + 8 + waza * 0x14);
-            o->w2e = o->e4->sz;
-            SetATTACK_RagTime(o);
-            if (v >= 0) {
-                o->b3a = v;
+    hadUnk23 = unit->unk_0_23;
+    if (unit->active != 0 && unit->status != 0) {
+        if (unit->status->dead == 0) {
+            unit->action   = 2;
+            unit->unk_0_23 = 0;
+            changeAnimationObj(unit, anim, unit->dir);
+            unit->unk_0_23    = hadUnk23;
+            unit->animOnce    = 1;
+            unit->unk_3C      = 0;
+            unit->unk_D4      = 1;
+            unit->attackId    = waza;
+            unit->attackParam = (AttackTiming *) (((u8 *) gGameData->attackParams) + 8 + waza * 0x14);
+            unit->actionTimer = unit->attackParam->timer;
+            SetATTACK_RagTime(unit);
+            if (targetNo >= 0) {
+                unit->targetNo = targetNo;
             }
-            data_ov000_02051548->cnt = data_ov000_02051548->cnt + 1;
-            o->w22                   = data_ov000_02051548->cnt;
-            OutPutFlyArm(o);
+            gBattle->attackCounter += 1;
+            unit->attackSerial = gBattle->attackCounter;
+            OutPutFlyArm(unit);
         }
     }
 }

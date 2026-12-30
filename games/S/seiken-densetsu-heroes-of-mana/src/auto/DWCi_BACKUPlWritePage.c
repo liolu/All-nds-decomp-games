@@ -4,12 +4,12 @@
 int writeDisableNvram(void);
 int verify(int, int, int, int);
 void writeNvram(int, int, int);
-extern int data_ov123_020dd52c;
+extern int sWifiNvramAddr;
 
 int DWCi_BACKUPlWritePage(int a, int *b, int c) {
     int i;
     int p;
-    p = data_ov123_020dd52c;
+    p = sWifiNvramAddr;
     i = 0;
     do {
         if (b[i] != 0) {

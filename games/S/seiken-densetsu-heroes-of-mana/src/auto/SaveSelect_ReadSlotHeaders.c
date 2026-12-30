@@ -1,49 +1,37 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
+#include "ov114_state.h"
 
-typedef struct {
-    u32 magic;
-    u32 b : 8;
-    u32 br : 24;
-    u32 f0 : 24;
-    u32 f24 : 1;
-    u32 idx : 2;
-    u32 rest : 5;
-    u32 s0 : 16;
-    u32 sum : 8;
-    u32 s1 : 8;
-} H;
-
-extern s32 data_ov114_020e11ac[];
-extern H data_ov114_020e11b8[];
+extern s32 sSaveSelectSlotBlocks[];
 s32 CARDi_RequestStreamCommand(u32, void *, s32, s32, s32, s32, s32, s32, s32);
 void MIi_CpuClear16(u32, void *, u32);
 void MIi_CpuCopy16(void *, void *, u32);
 u8 SaveSelect_ChecksumSaveHeader(void *);
 
 s32 SaveSelect_ReadSlotHeaders(void) {
-    H hd;
-    H clr;
+    SaveSlotHeader hd;
+    SaveSlotHeader clr;
     s32 i;
-    H *ph;
+    SaveSlotHeader *ph;
 
     for (i = 0; i < 3; i++) {
-        MIi_CpuClear16(0, &data_ov114_020e11b8[i], 0x10);
-        data_ov114_020e11ac[i] = -1;
+        MIi_CpuClear16(0, &sSaveSelectSlotHeaders[i], 0x10);
+        sSaveSelectSlotBlocks[i] = -1;
     }
     MIi_CpuClear16(0, &clr, 0x10);
-    clr.b   = 2;
-    clr.f24 = 0;
-    clr.idx = 3;
-    ph      = &hd;
+    clr.version   = 2;
+    clr.unk_8_24  = 0;
+    clr.slotIndex = 3;
+    ph            = &hd;
     for (i = 0; i < 0x18000U; i += 0x8000) {
         if (CARDi_RequestStreamCommand(i, ph, 0x10, 0, 0, 0, 6, 1, 0) == 1) {
             if (hd.magic == 0x204D6F48) {
-                if (hd.b == 2 && hd.f24 == 0) {
-                    if (hd.idx <= 2) {
-                        if (data_ov114_020e11b8[hd.idx].magic == 0 && SaveSelect_ChecksumSaveHeader(ph) == hd.sum) {
-                            MIi_CpuCopy16(ph, &data_ov114_020e11b8[hd.idx], 0x10);
-                            data_ov114_020e11ac[hd.idx] = i;
+                if (hd.version == 2 && hd.unk_8_24 == 0) {
+                    if (hd.slotIndex <= 2) {
+                        if (sSaveSelectSlotHeaders[hd.slotIndex].magic == 0 &&
+                            SaveSelect_ChecksumSaveHeader(ph) == hd.headerChecksum) {
+                            MIi_CpuCopy16(ph, &sSaveSelectSlotHeaders[hd.slotIndex], 0x10);
+                            sSaveSelectSlotBlocks[hd.slotIndex] = i;
                         } else if (CARDi_RequestStreamCommand((u32) &clr, (void *) i, 0x10, 0, 0, 0, 7, 0xA, 2) == 0) {
                             return 0;
                         }

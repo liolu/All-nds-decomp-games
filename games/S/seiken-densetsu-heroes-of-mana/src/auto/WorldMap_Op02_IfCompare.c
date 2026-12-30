@@ -1,11 +1,6 @@
 #include "m2c.h"
-typedef struct {
-    u8 pad[0x28];
-    u8 *code;
-    u8 pad2[0x50c - 0x2c];
-    u16 pc;
-} G;
-extern G *data_ov111_020eccd8;
+#include "ov111_state.h"
+extern WorldMapScriptActor *sWorldMapScript;
 u16 WorldMap_ReadScriptU16(s32);
 s32 WorldMap_ReadScriptOperand(s32);
 void WorldMap_Op02_IfCompare(void) {
@@ -15,7 +10,7 @@ void WorldMap_Op02_IfCompare(void) {
     a = WorldMap_ReadScriptOperand(1);
     b = WorldMap_ReadScriptOperand(3);
     r = 0;
-    switch (data_ov111_020eccd8->code[data_ov111_020eccd8->pc + 5] & 0xf) {
+    switch (sWorldMapScript->code[sWorldMapScript->posSigned + 5] & 0xf) {
         case 0:
             if (a == b) {
                 r++;
@@ -63,8 +58,8 @@ void WorldMap_Op02_IfCompare(void) {
             break;
     }
     if (r == 1) {
-        data_ov111_020eccd8->pc += 8;
+        sWorldMapScript->posSigned += 8;
         return;
     }
-    data_ov111_020eccd8->pc = WorldMap_ReadScriptU16(6);
+    sWorldMapScript->posSigned = WorldMap_ReadScriptU16(6);
 }

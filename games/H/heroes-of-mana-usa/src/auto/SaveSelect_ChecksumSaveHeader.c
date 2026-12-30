@@ -1,13 +1,13 @@
 #include "m2c.h"
-u8 SaveSelect_ChecksumSaveHeader(u8 *arg0) {
+u8 SaveSelect_ChecksumSaveHeader(u8 *header) {
     u32 i;
     u8 sum = 0;
-    u8 t;
+    u8 byte;
     i = 0;
     do {
-        t = arg0[i];
+        byte = header[i];
         i += 1;
-        sum += (u8) (t ^ 0xFF);
+        sum += (u8) (byte ^ 0xFF);
     } while (i < 0xE);
     return sum;
 }

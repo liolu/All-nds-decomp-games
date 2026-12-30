@@ -1,4 +1,4 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-u32 data_ov117_020ee6f0[436];
+u32 sMemoMonsterListSource[436];

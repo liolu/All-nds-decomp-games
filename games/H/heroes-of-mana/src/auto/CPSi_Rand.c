@@ -1,12 +1,7 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
-typedef struct {
-    u64 s;
-    u64 m;
-    u64 a;
-} L;
-extern L data_ov123_020df240;
+#include "ov123_state.h"
 u32 CPSi_Rand(void) {
-    data_ov123_020df240.s = data_ov123_020df240.m * data_ov123_020df240.s + data_ov123_020df240.a;
-    return (u32) (data_ov123_020df240.s >> 32);
+    sCpsRandContext.state = sCpsRandContext.mul * sCpsRandContext.state + sCpsRandContext.inc;
+    return (u32) (sCpsRandContext.state >> 32);
 }

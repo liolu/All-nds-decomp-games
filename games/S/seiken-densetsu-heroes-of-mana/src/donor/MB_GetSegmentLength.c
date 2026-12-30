@@ -338,7 +338,7 @@ u32 MB_GetSegmentLength(FSFile *file) {
     };
 
     u8 rom[ROM_HEADER_SIZE_SMALL];
-    const RomHeader *p = ((void *) 0);
+    const RomHeader *p = (void *) 0;
     u32 ret            = 0;
 
     ((void) 0);
@@ -356,7 +356,7 @@ u32 MB_GetSegmentLength(FSFile *file) {
     }
 
     if (p) {
-        ret = (u32) ((0x160) + (136) + sizeof(MBiCacheList) + sizeof(u32) * 4 + p->main_size + p->sub_size);
+        ret = 0x160 + 136 + sizeof(MBiCacheList) + sizeof(u32) * 4 + p->main_size + p->sub_size;
         if (ret < 0x10000) {
             ret = 0x10000;
         }

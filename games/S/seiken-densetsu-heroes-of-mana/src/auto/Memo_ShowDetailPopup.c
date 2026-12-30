@@ -37,7 +37,7 @@ void Memo_WaitTap(s32);
 void G2x_SetBlendAlpha_(void *, s32, s32, s32, s32);
 void Memo_FadeIn(s32, s32);
 
-extern Cfg *data_02038538;
+extern Cfg *gGameData;
 typedef struct S2 {
     u32 p0;
     s32 f4;
@@ -46,17 +46,17 @@ typedef struct S2 {
     u32 fab0;
 } S2;
 
-extern S2 data_ov117_020ed4c0;
-extern TabEnt data_ov117_020edf70[];
-extern Misc data_ov117_020eee70;
+extern S2 sMemoWork;
+extern TabEnt sMemoMonsterList[];
+extern Misc sMemoMonsterPage;
 typedef struct S3 {
     u32 p0;
     u32 v;
 } S3;
 
-extern S3 data_ov117_020eee94;
+extern S3 sMemoBgPriorities;
 
-void Memo_ShowDetailPopup(s32 arg0, u32 arg1) {
+void Memo_ShowDetailPopup(s32 detailId, u32 detailKind) {
     u8 *p;
 
     Memo_FadeOut(-6, 2);
@@ -65,15 +65,15 @@ void Memo_ShowDetailPopup(s32 arg0, u32 arg1) {
     G2x_SetBlendBrightness_((void *) 0x4001050, 0x1b, -6);
     GXx_SetMasterBrightness_((void *) 0x400106c, 0);
     *(u32 *) 0x4001000 = (*(u32 *) 0x4001000 & ~0x1f00) | 0x1b00;
-    MIi_CpuCopy16(data_ov117_020ed4c0.faac, (u8 *) G2S_GetBG2ScrPtr() + 0x800, 0x800);
+    MIi_CpuCopy16(sMemoWork.faac, (u8 *) G2S_GetBG2ScrPtr() + 0x800, 0x800);
     Memo_SetBgPriorities(1, 1, 1, 0, 3);
-    data_ov117_020ed4c0.f4 = 0x2a0;
-    if (data_ov117_020eee70.idx != -1) {
-        p = data_02038538->p + 8 + (data_ov117_020edf70[data_ov117_020eee70.idx].id << 5);
+    sMemoWork.f4 = 0x2a0;
+    if (sMemoMonsterPage.idx != -1) {
+        p = gGameData->p + 8 + (sMemoMonsterList[sMemoMonsterPage.idx].id << 5);
     }
-    switch (arg1) {
+    switch (detailKind) {
         case 0:
-            Memo_DrawHelpTextBg(2, 8, arg0, 1, 7);
+            Memo_DrawHelpTextBg(2, 8, detailId, 1, 7);
             break;
         case 1:
             Memo_DrawTextBg13(2, 8, *(u16 *) (p + 8), 1, 7);
@@ -82,17 +82,17 @@ void Memo_ShowDetailPopup(s32 arg0, u32 arg1) {
             Memo_DrawTextBg13(2, 8, *(u16 *) (p + 0xa), 1, 7);
             break;
         case 3:
-            Memo_DrawItemNameBg(2, 8, arg0, 1, 7);
-            Memo_DrawTextBg05(2, 0xa, arg0, 1, 7);
-            Memo_DrawTextBg04(2, 0xc, arg0, 1, 7);
+            Memo_DrawItemNameBg(2, 8, detailId, 1, 7);
+            Memo_DrawTextBg05(2, 0xa, detailId, 1, 7);
+            Memo_DrawTextBg04(2, 0xc, detailId, 1, 7);
             break;
         case 4:
-            data_ov117_020eee94.v = (data_ov117_020eee94.v & ~0xff) | 1;
+            sMemoBgPriorities.v = (sMemoBgPriorities.v & ~0xff) | 1;
             Memo_DrawSubScreen();
             Memo_SetBgPriorities(1, 1, 2, 0, 3);
             VBlankIntrWaitInGame();
-            data_ov117_020ed4c0.f4 = 0x2a0;
-            Memo_DrawHelpTextBg(2, 8, Memo_GetCategoryHelpTextId(arg0), 1, 7);
+            sMemoWork.f4 = 0x2a0;
+            Memo_DrawHelpTextBg(2, 8, Memo_GetCategoryHelpTextId(detailId), 1, 7);
             break;
     }
     *(u32 *) 0x4001000 = (*(u32 *) 0x4001000 & ~0x1f00) | 0x1f00;
@@ -101,7 +101,7 @@ void Memo_ShowDetailPopup(s32 arg0, u32 arg1) {
     GXx_SetMasterBrightness_((void *) 0x400106c, -6);
     G2x_SetBlendBrightness_((void *) 0x4001050, 0x1b, 0);
     G2x_SetBlendAlpha_((void *) 0x4001050, 4, 8, 9, 0xe);
-    data_ov117_020eee94.v = data_ov117_020eee94.v & ~0xff;
+    sMemoBgPriorities.v = sMemoBgPriorities.v & ~0xff;
     Memo_DrawSubScreen();
     Memo_SetBgPriorities(1, 0, 1, 2, 3);
     *(u32 *) 0x4001000 = (*(u32 *) 0x4001000 & ~0x1f00) | 0x1f00;
@@ -110,5 +110,5 @@ void Memo_ShowDetailPopup(s32 arg0, u32 arg1) {
         MIi_CpuCopy16(G2_GetBG2ScrPtr(), q + 0x800, 0x800);
     }
     Memo_FadeIn(-6, 2);
-    data_ov117_020ed4c0.fab0 |= 0x4000000;
+    sMemoWork.fab0 |= 0x4000000;
 }

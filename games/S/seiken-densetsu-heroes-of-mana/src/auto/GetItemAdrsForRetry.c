@@ -1,17 +1,16 @@
 /* compiler: 1.2/sp3 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-extern void *data_ov000_0204d468;
-
 s32 GetItemAdrsForRetry(void) {
-    s32 temp_r0;
-    s32 var_r0;
+    s32 retryData2;
+    s32 result;
 
-    temp_r0 = M2C_FIELD(data_ov000_0204d468, s32 *, 0x770);
-    if (temp_r0 != 0) {
-        var_r0 = temp_r0 + 0x14;
+    retryData2 = (s32) gBattle->retryData;
+    if (retryData2 != 0) {
+        result = retryData2 + 0x14;
     } else {
-        var_r0 = 0;
+        result = 0;
     }
-    return var_r0;
+    return result;
 }

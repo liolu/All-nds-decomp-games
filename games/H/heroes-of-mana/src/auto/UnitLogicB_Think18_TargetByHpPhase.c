@@ -1,38 +1,30 @@
+#include "game_state.h"
 #include "m2c.h"
 
-typedef struct E {
-    u8 pad[0x10];
-    u16 a;
-    u16 b;
-} E;
-typedef struct O {
-    u8 pad[0xe8];
-    E *e;
-} O;
-void ReadySetUpWaza(O *);
+void ReadySetUpWaza(Unit *);
 s32 _s32_div_f(s32, s32);
 s32 GetAooNoFromCharNo(s32);
-s32 distanceForBattle(s32, O *);
-void changeOcc(s32, O *, s32, s32);
+s32 distanceForBattle(s32, Unit *);
+void changeOcc(s32, Unit *, s32, s32);
+void UnitLogicB_Think18_TargetByHpPhase(Unit *unit) {
+    s32 hpRatio;
+    s32 target;
 
-void UnitLogicB_Think18_TargetByHpPhase(O *o) {
-    s32 r;
-    s32 no;
-    ReadySetUpWaza(o);
-    r = _s32_div_f(o->e->a * 100, o->e->b);
-    if (r >= 0x50) {
-        no = GetAooNoFromCharNo(0xE);
-    } else if (r < 0x50 && r >= 0x32) {
-        no = GetAooNoFromCharNo(5);
+    ReadySetUpWaza(unit);
+    hpRatio = _s32_div_f(unit->status->hp * 100, unit->status->maxHp);
+    if (hpRatio >= 0x50) {
+        target = GetAooNoFromCharNo(0xE);
+    } else if (hpRatio < 0x50 && hpRatio >= 0x32) {
+        target = GetAooNoFromCharNo(5);
     } else {
-        no = GetAooNoFromCharNo(7);
+        target = GetAooNoFromCharNo(7);
     }
-    if (no == -1) {
+    if (target == -1) {
         return;
     }
-    if (distanceForBattle(no, o) == 1) {
-        changeOcc(3, o, no, 0);
+    if (distanceForBattle(target, unit) == 1) {
+        changeOcc(3, unit, target, 0);
         return;
     }
-    changeOcc(2, o, no, 0);
+    changeOcc(2, unit, target, 0);
 }

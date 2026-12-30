@@ -1,9 +1,9 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK WifiSetupUsbSearch_HandleCancel();                      /* extern */
-M2C_UNK WifiSetupUsbSearch_Stub();                      /* extern */
-M2C_UNK WifiSetupUsbSearch_CheckBackKey();                      /* extern */
+s32 WifiSetupUsbSearch_HandleCancel();
+s32 WifiSetupUsbSearch_Stub();
+s32 WifiSetupUsbSearch_CheckBackKey();
 
 void WifiSetupUsbSearch_Main(void) {
     WifiSetupUsbSearch_CheckBackKey();

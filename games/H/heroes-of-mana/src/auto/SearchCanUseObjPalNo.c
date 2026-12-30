@@ -1,38 +1,38 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-typedef struct E {
+typedef struct ScreenPaletteMap {
     u8 pad[0x602];
-    volatile u16 mask;
-} E;
-extern u8 *data_ov000_0205154c;
+    volatile u16 objPaletteUsed;
+} ScreenPaletteMap;
+extern u8 *gDisplay;
 
-s32 SearchCanUseObjPalNo(u16 n, s32 idx) {
+s32 SearchCanUseObjPalNo(u16 count, s32 screen) {
     u16 start;
-    u16 cnt;
+    u16 found;
     u16 i;
-    E *e;
-    e = (E *) (data_ov000_0205154c + idx * 0x4B0);
+    ScreenPaletteMap *map;
+    map = (ScreenPaletteMap *) (gDisplay + screen * 0x4B0);
     for (i = 0;; i++) {
         if (i >= 16) {
             for (;;) {
             }
         }
-        if (!((1 << i) & e->mask)) {
-            cnt   = 0;
+        if (!((1 << i) & map->objPaletteUsed)) {
+            found = 0;
             start = i;
-            while (n > cnt) {
+            while (count > found) {
                 if (i >= 16) {
                     for (;;) {
                     }
                 }
-                if ((1 << i) & e->mask) {
+                if ((1 << i) & map->objPaletteUsed) {
                     break;
                 }
                 i++;
-                cnt++;
+                found++;
             }
-            if (cnt == n) {
+            if (found == count) {
                 return start;
             }
         }

@@ -2,87 +2,87 @@
 
 s32 FS_SuspendArchive(void *);
 
-M2C_UNK FS_ResumeArchive(void *);
-M2C_UNK OS_SleepThread(void *);
+s32 FS_ResumeArchive(void *);
+s32 OS_SleepThread(void *);
 
 s32 OS_DisableInterrupts();
 
-M2C_UNK OS_RestoreInterrupts(s32);
+s32 OS_RestoreInterrupts(s32);
 
-s32 FS_UnloadArchiveTables(void *arg0) {
-    s32 temp_r0;
-    s32 var_r0;
-    s32 var_r1;
-    s32 var_r4;
+s32 FS_UnloadArchiveTables(void *arc) {
+    s32 wasRunning;
+    s32 isLoaded;
+    s32 isTableLoaded;
+    s32 loadMem;
 
-    var_r4 = 0;
-    if (M2C_FIELD(arg0, volatile s32 *, 0x1C) & 2) {
-        var_r0 = 1;
+    loadMem = 0;
+    if (M2C_FIELD(arc, volatile s32 *, 0x1C) & 2) {
+        isLoaded = 1;
     } else {
-        var_r0 = 0;
+        isLoaded = 0;
     }
-    if (var_r0 != 0) {
-        temp_r0 = FS_SuspendArchive(arg0);
-        if (M2C_FIELD(arg0, volatile s32 *, 0x1C) & 4) {
-            var_r1 = 1;
+    if (isLoaded != 0) {
+        wasRunning = FS_SuspendArchive(arc);
+        if (M2C_FIELD(arc, volatile s32 *, 0x1C) & 4) {
+            isTableLoaded = 1;
         } else {
-            var_r1 = 0;
+            isTableLoaded = 0;
         }
-        if (var_r1 != 0) {
-            M2C_FIELD(arg0, volatile s32 *, 0x1C) = (s32) (M2C_FIELD(arg0, volatile s32 *, 0x1C) & ~4);
-            var_r4                                = M2C_FIELD(arg0, volatile s32 *, 0x44);
-            M2C_FIELD(arg0, volatile s32 *, 0x44) = 0;
-            M2C_FIELD(arg0, volatile s32 *, 0x2C) = (s32) M2C_FIELD(arg0, volatile s32 *, 0x3C);
-            M2C_FIELD(arg0, volatile s32 *, 0x34) = (s32) M2C_FIELD(arg0, volatile s32 *, 0x40);
-            M2C_FIELD(arg0, volatile s32 *, 0x50) = (s32) M2C_FIELD(arg0, volatile s32 *, 0x48);
+        if (isTableLoaded != 0) {
+            M2C_FIELD(arc, volatile s32 *, 0x1C) &= ~4;
+            loadMem                              = M2C_FIELD(arc, volatile s32 *, 0x44);
+            M2C_FIELD(arc, volatile s32 *, 0x44) = 0;
+            M2C_FIELD(arc, volatile s32 *, 0x2C) = M2C_FIELD(arc, volatile s32 *, 0x3C);
+            M2C_FIELD(arc, volatile s32 *, 0x34) = M2C_FIELD(arc, volatile s32 *, 0x40);
+            M2C_FIELD(arc, volatile s32 *, 0x50) = M2C_FIELD(arc, volatile s32 *, 0x48);
         }
-        if (temp_r0 != 0) {
-            FS_ResumeArchive(arg0);
+        if (wasRunning != 0) {
+            FS_ResumeArchive(arc);
         }
     }
-    return var_r4;
+    return loadMem;
 }
 
-s32 FS_SuspendArchive(void *arg0) {
-    s32 temp_r0;
-    s32 temp_r4;
-    s32 var_r0;
-    s32 var_r0_2;
-    s32 var_r0_3;
-    s32 var_r5;
+s32 FS_SuspendArchive(void *arc) {
+    s32 wasRunning;
+    s32 irqState;
+    s32 isLoaded;
+    s32 isBusy;
+    s32 isRunning;
+    s32 wasActive;
 
-    temp_r4 = OS_DisableInterrupts();
-    if (M2C_FIELD(arg0, volatile s32 *, 0x1C) & 8) {
-        var_r0 = 1;
+    irqState = OS_DisableInterrupts();
+    if (M2C_FIELD(arc, volatile s32 *, 0x1C) & 8) {
+        isLoaded = 1;
     } else {
-        var_r0 = 0;
+        isLoaded = 0;
     }
-    if (var_r0 == 0) {
-        var_r5 = 1;
+    if (isLoaded == 0) {
+        wasActive = 1;
     } else {
-        var_r5 = 0;
+        wasActive = 0;
     }
-    if (var_r5 != 0) {
-        if (M2C_FIELD(arg0, volatile s32 *, 0x1C) & 0x10) {
-            var_r0_2 = 1;
+    if (wasActive != 0) {
+        if (M2C_FIELD(arc, volatile s32 *, 0x1C) & 0x10) {
+            isBusy = 1;
         } else {
-            var_r0_2 = 0;
+            isBusy = 0;
         }
-        temp_r0 = M2C_FIELD(arg0, volatile s32 *, 0x1C);
-        if (var_r0_2 != 0) {
-            M2C_FIELD(arg0, volatile s32 *, 0x1C) = (s32) (temp_r0 | 0x40);
+        wasRunning = M2C_FIELD(arc, volatile s32 *, 0x1C);
+        if (isBusy != 0) {
+            M2C_FIELD(arc, volatile s32 *, 0x1C) = wasRunning | 0x40;
             do {
-                OS_SleepThread(arg0 + 0x14);
-                if (M2C_FIELD(arg0, volatile s32 *, 0x1C) & 0x40) {
-                    var_r0_3 = 1;
+                OS_SleepThread(arc + 0x14);
+                if (M2C_FIELD(arc, volatile s32 *, 0x1C) & 0x40) {
+                    isRunning = 1;
                 } else {
-                    var_r0_3 = 0;
+                    isRunning = 0;
                 }
-            } while (var_r0_3 != 0);
+            } while (isRunning != 0);
         } else {
-            M2C_FIELD(arg0, volatile s32 *, 0x1C) = (s32) (temp_r0 | 8);
+            M2C_FIELD(arc, volatile s32 *, 0x1C) = wasRunning | 8;
         }
     }
-    OS_RestoreInterrupts(temp_r4);
-    return var_r5;
+    OS_RestoreInterrupts(irqState);
+    return wasActive;
 }

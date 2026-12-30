@@ -1,13 +1,13 @@
 #include "m2c.h"
 
-s32 Result_FindMissionEntry(M2C_UNK);                   /* extern */
+s32 Result_FindMissionEntry(s32);
 
-u16 Result_GetRankReward(s32 arg0, M2C_UNK arg1) {
-    s32 temp_r0;
+u16 Result_GetRankReward(s32 rank, s32 missionId) {
+    s32 entry;
 
-    temp_r0 = Result_FindMissionEntry(arg1);
-    if (temp_r0 == 0) {
+    entry = Result_FindMissionEntry(missionId);
+    if (entry == 0) {
         return 0U;
     }
-    return M2C_FIELD((temp_r0 + (arg0 * 2)), u16 *, 0x14);
+    return M2C_FIELD((entry + (rank * 2)), u16 *, 0x14);
 }

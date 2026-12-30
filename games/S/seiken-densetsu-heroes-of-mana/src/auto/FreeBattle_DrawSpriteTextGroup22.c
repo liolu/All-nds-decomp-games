@@ -1,11 +1,11 @@
 #include "m2c.h"
 
-M2C_UNK FreeBattle_MakeTextKey(M2C_UNK *, M2C_UNK);    /* extern */
-M2C_UNK FreeBattle_DrawSpriteText(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, M2C_UNK *, s32, s32); /* extern */
+s32 FreeBattle_MakeTextKey(s32 *, s32);
+s32 FreeBattle_DrawSpriteText(s32, s32, s32, s32, s32, s32, s32 *, s32, s32);
 
-void FreeBattle_DrawSpriteTextGroup22(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, s32 arg3, s32 arg4, s32 arg5) {
-    u8 sp14[20];
+void FreeBattle_DrawSpriteTextGroup22(s32 x, s32 y, s32 textNo, s32 colorMode, s32 flags, s32 spriteList) {
+    u8 textKey[20];
 
-    FreeBattle_MakeTextKey(sp14, 0x16);
-    FreeBattle_DrawSpriteText(4, arg0, arg1, arg2, arg3, arg4, sp14, arg5, 8);
+    FreeBattle_MakeTextKey(textKey, 0x16);
+    FreeBattle_DrawSpriteText(4, x, y, textNo, colorMode, flags, textKey, spriteList, 8);
 }

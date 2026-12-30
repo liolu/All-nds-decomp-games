@@ -1,31 +1,31 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-s32 gpiProcess(void **, s32);              /* extern */
-s32 gpiAddOperation(void **, M2C_UNK, M2C_UNK, void **, s32, s32, s32); /* extern */
-s32 gpiStartProfileSearch(void **, void *);           /* extern */
+s32 gpiProcess(void **, s32);
+s32 gpiAddOperation(void **, s32, s32, void **, s32, s32, s32);
+s32 gpiStartProfileSearch(void **, void *);
 
-s32 gpiStartSearch(void **arg0, M2C_UNK arg1, s32 arg2, s32 arg3, s32 arg4) {
-    void *spC;
-    s32 temp_r0;
-    s32 temp_r0_2;
-    s32 temp_r0_3;
-    void *temp_r4;
+s32 gpiStartSearch(void **connection, s32 data, s32 blocking, s32 callback, s32 param) {
+    void *operation;
+    s32 result;
+    s32 result2;
+    s32 result3;
+    void *iconnection;
 
-    temp_r4                          = *arg0;
-    M2C_FIELD(temp_r4, s32 *, 0x210) = (s32) (M2C_FIELD(temp_r4, s32 *, 0x210) + 1);
-    temp_r0_3                        = gpiAddOperation(arg0, 3, arg1, &spC, arg2, arg3, arg4);
-    if (temp_r0_3 != 0) {
-        return temp_r0_3;
+    iconnection = *connection;
+    M2C_FIELD(iconnection, s32 *, 0x210) += 1;
+    result3 = gpiAddOperation(connection, 3, data, &operation, blocking, callback, param);
+    if (result3 != 0) {
+        return result3;
     }
-    temp_r0_2 = gpiStartProfileSearch(arg0, spC);
-    if (temp_r0_2 != 0) {
-        return temp_r0_2;
+    result2 = gpiStartProfileSearch(connection, operation);
+    if (result2 != 0) {
+        return result2;
     }
-    if (M2C_FIELD(spC, s32 *, 8) != 0) {
-        temp_r0 = gpiProcess(arg0, M2C_FIELD(spC, s32 *, 0x18));
-        if (temp_r0 != 0) {
-            return temp_r0;
+    if (M2C_FIELD(operation, s32 *, 8) != 0) {
+        result = gpiProcess(connection, M2C_FIELD(operation, s32 *, 0x18));
+        if (result != 0) {
+            return result;
         }
     }
     return 0;

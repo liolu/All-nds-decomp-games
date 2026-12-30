@@ -1,21 +1,21 @@
 #include "m2c.h"
 
 s32 WorldMap_ReadScriptOperand(s32);
-extern u32 data_ov111_020ec4a8[];
-extern u8 *data_ov111_020eccd8;
+extern u32 sWorldMapBrightnessFade[];
+extern u8 *sWorldMapScript;
 
 void WorldMap_Op44_BrightnessFadeOut(void) {
-    u32 *g;
-    s32 r0;
-    u8 *p;
+    u32 *fade;
+    s32 duration;
+    u8 *script;
 
-    g    = data_ov111_020ec4a8;
-    g[0] = (g[0] & ~1) | 1;
-    g[1] = 0;
-    g[0] = g[0] | 0x400;
-    r0   = WorldMap_ReadScriptOperand(1);
-    p    = data_ov111_020eccd8;
-    g[2] = r0;
-    p    = p + 0x500;
-    *(u16 *) (p + 0xC) += 3;
+    fade    = sWorldMapBrightnessFade;
+    fade[0] = (fade[0] & ~1) | 1;
+    fade[1] = 0;
+    fade[0] |= 0x400;
+    duration = WorldMap_ReadScriptOperand(1);
+    script   = sWorldMapScript;
+    fade[2]  = duration;
+    script += 0x500;
+    *(u16 *) (script + 0xC) += 3;
 }

@@ -1,11 +1,11 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 void *OS_AllocFromHeap(u32, s32, s32);
 void MIi_CpuCopy16(void *, void *, s32);
-extern u8 *data_ov000_0204d468;
-void SetTrsFlyArm(void *arg0) {
+void SetTrsFlyArm(void *flyingArm) {
     u8 *p = OS_AllocFromHeap(0, -1, 0x18);
-    MIi_CpuCopy16(arg0, p, 0x14);
-    *(u32 *) (p + 0x14)                              = *(u32 *) (*(u8 **) &data_ov000_0204d468 + 0x4c8);
-    *(u8 **) (*(u8 **) &data_ov000_0204d468 + 0x4c8) = p;
+    MIi_CpuCopy16(flyingArm, p, 0x14);
+    *(void **) (p + 0x14)  = gBattle->flyArmTrsList;
+    gBattle->flyArmTrsList = p;
 }

@@ -1,32 +1,32 @@
 #include "m2c.h"
 
-M2C_UNK ObjSet(s32, M2C_UNK, M2C_UNK, s32); /* extern */
-s32 GetUnitStatus(s32);                       /* extern */
+s32 ObjSet(s32, s32, s32, s32);
+s32 GetUnitStatus(s32);
 
-void Scenario25_SetEnemyGroupAiMode(M2C_UNK arg0) {
-    s32 var_r7;
-    s32 var_r7_2;
-    s32 var_r7_3;
+void Scenario25_SetEnemyGroupAiMode(s32 aiMode) {
+    s32 i;
+    s32 j;
+    s32 k;
 
-    var_r7 = 0;
+    i = 0;
     do {
-        if (GetUnitStatus(var_r7 + 0xF0B) != 0) {
-            ObjSet(var_r7 + 0xF0B, 0x19, arg0, 0);
+        if (GetUnitStatus(i + 0xF0B) != 0) {
+            ObjSet(i + 0xF0B, 0x19, aiMode, 0);
         }
-        var_r7 += 1;
-    } while (var_r7 < 3);
-    var_r7_2 = 0;
+        i += 1;
+    } while (i < 3);
+    j = 0;
     do {
-        if (GetUnitStatus(var_r7_2 + 0xF11) != 0) {
-            ObjSet(var_r7_2 + 0xF11, 0x19, arg0, 0);
+        if (GetUnitStatus(j + 0xF11) != 0) {
+            ObjSet(j + 0xF11, 0x19, aiMode, 0);
         }
-        var_r7_2 += 1;
-    } while (var_r7_2 < 2);
-    var_r7_3 = 0;
+        j += 1;
+    } while (j < 2);
+    k = 0;
     do {
-        if (GetUnitStatus(var_r7_3 + 0xF17) != 0) {
-            ObjSet(var_r7_3 + 0xF17, 0x19, arg0, 0);
+        if (GetUnitStatus(k + 0xF17) != 0) {
+            ObjSet(k + 0xF17, 0x19, aiMode, 0);
         }
-        var_r7_3 += 1;
-    } while (var_r7_3 < 0xA);
+        k += 1;
+    } while (k < 0xA);
 }

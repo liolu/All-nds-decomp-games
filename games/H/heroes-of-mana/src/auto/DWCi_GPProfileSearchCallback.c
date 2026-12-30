@@ -26,7 +26,7 @@ typedef struct S {
     Item *items;
 } S;
 
-extern G *data_ov123_020e18dc;
+extern G *stpFriendCnt;
 
 s32 DWC_GetFriendDataType(E12 *);
 s32 DWCi_RefreshFriendListForth(E12 *, s32, s32);
@@ -41,15 +41,15 @@ void DWCi_GPProfileSearchCallback(s32 a0, S *s, s32 idx) {
     s32 i;
     s32 out;
 
-    if (s->f0 == 0 && s->n != 0 && DWC_GetFriendDataType(&data_ov123_020e18dc->arr[idx]) != 0) {
-        if (data_ov123_020e18dc->state != 1) {
+    if (s->f0 == 0 && s->n != 0 && DWC_GetFriendDataType(&stpFriendCnt->arr[idx]) != 0) {
+        if (stpFriendCnt->state != 1) {
             return;
         }
         for (i = 0; i < s->n; i++) {
-            if (DWCi_RefreshFriendListForth(data_ov123_020e18dc->arr, idx, s->items[i].f0)) {
-                data_ov123_020e18dc->c1c++;
-                data_ov123_020e18dc->c1e = 1;
-                s->st8                   = 0x601;
+            if (DWCi_RefreshFriendListForth(stpFriendCnt->arr, idx, s->items[i].f0)) {
+                stpFriendCnt->c1c++;
+                stpFriendCnt->c1e = 1;
+                s->st8            = 0x601;
                 return;
             }
         }
@@ -59,21 +59,21 @@ void DWCi_GPProfileSearchCallback(s32 a0, S *s, s32 idx) {
             if (out == -1) {
                 DWCi_GPSendBuddyRequest(s->items[i].f0);
             } else {
-                DWC_SetGsProfileId(&data_ov123_020e18dc->arr[idx], s->items[0].f0);
-                DWCi_SetBuddyFriendData(&data_ov123_020e18dc->arr[idx]);
+                DWC_SetGsProfileId(&stpFriendCnt->arr[idx], s->items[0].f0);
+                DWCi_SetBuddyFriendData(&stpFriendCnt->arr[idx]);
                 DWCi_CallBuddyFriendCallback(idx);
-                data_ov123_020e18dc->c1c++;
-                data_ov123_020e18dc->c1e = 1;
-                s->st8                   = 0x601;
-                data_ov123_020e18dc->c1d = 1;
+                stpFriendCnt->c1c++;
+                stpFriendCnt->c1e = 1;
+                s->st8            = 0x601;
+                stpFriendCnt->c1d = 1;
                 return;
             }
         }
         if (s->st8 == 0x600) {
             return;
         }
-        data_ov123_020e18dc->c1c++;
-        data_ov123_020e18dc->c1e = 1;
+        stpFriendCnt->c1c++;
+        stpFriendCnt->c1e = 1;
         return;
     }
     if (s->f0 != 0) {
@@ -82,9 +82,9 @@ void DWCi_GPProfileSearchCallback(s32 a0, S *s, s32 idx) {
         }
         return;
     }
-    if (data_ov123_020e18dc->state != 1 && DWC_GetFriendDataType(&data_ov123_020e18dc->arr[idx]) != 0) {
+    if (stpFriendCnt->state != 1 && DWC_GetFriendDataType(&stpFriendCnt->arr[idx]) != 0) {
         return;
     }
-    data_ov123_020e18dc->c1c++;
-    data_ov123_020e18dc->c1e = 1;
+    stpFriendCnt->c1c++;
+    stpFriendCnt->c1e = 1;
 }

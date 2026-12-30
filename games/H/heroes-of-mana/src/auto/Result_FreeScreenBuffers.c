@@ -1,12 +1,12 @@
 #include "m2c.h"
 
-M2C_UNK OS_FreeToHeap(s32, M2C_UNK, s32);           /* extern */
-extern M2C_UNK data_ov116_020e71a8[];
+s32 OS_FreeToHeap(s32, s32, s32);
+extern M2C_UNK sResultWork[];
 
 void Result_FreeScreenBuffers(void) {
     s32 i;
 
     for (i = 0; i < 3; i++) {
-        OS_FreeToHeap(0, -1, data_ov116_020e71a8[0x164 + i]);
+        OS_FreeToHeap(0, -1, sResultWork[0x164 + i]);
     }
 }

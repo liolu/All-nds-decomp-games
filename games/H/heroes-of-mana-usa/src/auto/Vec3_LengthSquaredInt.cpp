@@ -9,12 +9,12 @@ struct Fx {
         return r;
     }
 };
-struct V {
+struct Vec3fx {
     Fx x;
     Fx y;
     Fx z;
 };
-extern "C" Fx Fx32_Mul(const Fx &a, Fx b);
-extern "C" s32 Vec3_LengthSquaredInt(V *a) {
-    return (Fx32_Mul(a->x, a->x) + Fx32_Mul(a->y, a->y) + Fx32_Mul(a->z, a->z)).v >> 16;
+extern "C" Fx Fx32_Mul(const Fx &v, Fx b);
+extern "C" s32 Vec3_LengthSquaredInt(Vec3fx *v) {
+    return (Fx32_Mul(v->x, v->x) + Fx32_Mul(v->y, v->y) + Fx32_Mul(v->z, v->z)).v >> 16;
 }

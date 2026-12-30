@@ -23,5 +23,5 @@ void compute_challenge_response(u8 *a, u8 *b, s8 *c, s32 n) {
     len = strlen((s8 *) (a + 0x44));
     gs_encrypt(a + 0x44, len, buf, n - 1);
     gs_encode(buf, n - 1, b + *(s32 *) (b + 0x800));
-    *(s32 *) (b + 0x800) = *(s32 *) (b + 0x800) + (strlen((s8 *) (b + *(s32 *) (b + 0x800))) + 1);
+    *(s32 *) (b + 0x800) += strlen((s8 *) (b + *(s32 *) (b + 0x800))) + 1;
 }

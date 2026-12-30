@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-extern M2C_UNK data_ov004_020cf9e0;
+extern M2C_UNK gCameraResetEventClass;
 
-M2C_UNK *CameraResetEvent_GetStaticClassSlot(void) {
-    return &data_ov004_020cf9e0;
+s32 *CameraResetEvent_GetStaticClassSlot(void) {
+    return &gCameraResetEventClass;
 }

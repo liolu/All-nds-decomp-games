@@ -1,25 +1,16 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
-typedef struct E {
-    u32 f : 1;
-    u32 r : 31;
-    u8 pad[0x30];
-} E;
-typedef struct G {
-    u8 pad[0x24];
-    E *e;
-} G;
-u32 Units_RecalcEquipStats(E *, s32);
-extern G *data_0203673c;
+u32 Units_RecalcEquipStats(UnitStatus *, s32);
 void RestoreUpDownParaUD_ST(void) {
-    E *p;
+    UnitStatus *p;
     s32 i;
     s32 one;
     i   = 0;
     one = 1;
-    p   = data_0203673c->e;
+    p   = gGameData->units;
     do {
-        if (p->f != 0) {
+        if (p->used != 0) {
             Units_RecalcEquipStats(p, one);
         }
         i++;

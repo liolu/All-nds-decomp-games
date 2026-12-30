@@ -1,5 +1,4 @@
 /* compiler: 1.2/sp3 */
-/* near start: 4 diffs with profile "1.2/sp3" */
 #include "m2c.h"
 
 extern void MI_CpuFill8(void *, u8, u32);
@@ -29,7 +28,7 @@ s32 DWCi_AC_PrepareConnect(u8 *p) {
             return 9;
         }
     } else {
-        p[0xD0B] = p[0xD0B] & ~0xC;
+        p[0xD0B] &= ~0xC;
         if (((q->f2c >> 4) & 1) == 1) {
             (p + p[0xD13] * 4)[0x444] = 3;
             return 9;

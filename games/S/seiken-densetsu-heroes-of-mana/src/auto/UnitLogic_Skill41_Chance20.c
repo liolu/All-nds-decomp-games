@@ -1,45 +1,35 @@
+#include "game_state.h"
 #include "m2c.h"
 
-u32 GetRnd();                          /* extern */
-s32 HowManyEnemyInSpWaza(void *);                    /* extern */
-extern void *data_02038538;
+u32 GetRnd();
+s32 HowManyEnemyInSpWaza(Unit *);
 
-s32 UnitLogic_Skill41_Chance20(void *arg0) {
-    s32 var_r0;
-    s32 var_r0_2;
-    s32 temp_r0;
-    s32 temp_r0_2;
-    s32 temp_ret;
-    s32 temp_ret_2;
-    void *temp_r1;
+s32 UnitLogic_Skill41_Chance20(Unit *aoo) {
+    s32 useSkill;
+    s32 skipAreaCheck;
+    s32 roll;
+    s32 roll2;
+    UnitStatus *status;
 
-    temp_r1 = M2C_FIELD(arg0, void **, 0xE8);
-    if (((u32) (M2C_FIELD(temp_r1, s32 *, 0) << 0xD) >> 0x18) == 7) {
-        var_r0_2 = 1;
-    } else if (((u32) (M2C_FIELD(((M2C_FIELD(temp_r1, u16 *, 0x16) * 0x14) + M2C_FIELD(data_02038538, s32 *, 8)), s32 *, 8)
-                       << 0xA) >>
-                0x1D) == 1) {
-        var_r0_2 = 1;
+    status = aoo->status;
+    if (status->condition == 7) {
+        skipAreaCheck = 1;
+    } else if (gGameData->attackParams[status->specialAttackId_u16].attackKind == 1) {
+        skipAreaCheck = 1;
     } else {
-        var_r0_2 = 0;
+        skipAreaCheck = 0;
     }
-    if ((var_r0_2 == 0) && (HowManyEnemyInSpWaza(arg0) < 2)) {
-        temp_ret = GetRnd();
-        temp_r0  = temp_ret;
-        if ((temp_ret % 100) <= 0x14) {
-            var_r0 = 1;
+    if ((skipAreaCheck == 0) && (HowManyEnemyInSpWaza(aoo) < 2)) {
+        roll = GetRnd();
+        if ((roll % 100) <= 0x14) {
+            useSkill = 1;
         } else {
-            var_r0 = 0;
+            useSkill = 0;
         }
-        return var_r0;
+        return useSkill;
     }
-    temp_ret_2 = GetRnd();
-    temp_r0_2  = temp_ret_2;
-    if ((temp_ret_2 % 100) > (u32) ((u32) (M2C_FIELD(((M2C_FIELD(M2C_FIELD(arg0, void **, 0xE8), u16 *, 0x16) * 0x14) +
-                                                      M2C_FIELD(data_02038538, s32 *, 8)),
-                                                     s32 *, 0x10)
-                                           << 7) >>
-                                    0x19)) {
+    roll2 = GetRnd();
+    if ((roll2 % 100) > (u32) (gGameData->attackParams[aoo->status->specialAttackId_u16].chance)) {
         return 0;
     }
     return 1;

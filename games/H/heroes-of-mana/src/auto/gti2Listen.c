@@ -1,5 +1,5 @@
 #include "m2c.h"
 
-void gti2Listen(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x20) = arg1;
+void gti2Listen(void *socket, s32 callback) {
+    M2C_FIELD(socket, s32 *, 0x20) = callback;
 }

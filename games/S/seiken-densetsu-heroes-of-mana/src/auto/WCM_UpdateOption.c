@@ -1,17 +1,13 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
-typedef struct Root {
-    u8 pad[0x2264];
-    u32 reg;
-} Root;
-extern Root *data_ov123_020da660;
+#include "ov123_state.h"
 s32 OS_DisableInterrupts(void);
 void OS_RestoreInterrupts(s32);
 u32 WCM_UpdateOption(u32 arg) {
-    s32 e     = OS_DisableInterrupts();
-    Root *r   = data_ov123_020da660;
-    u32 flags = 0;
-    u32 old   = r->reg;
+    s32 e      = OS_DisableInterrupts();
+    WcmWork *r = wcmWork2;
+    u32 flags  = 0;
+    u32 old    = r->option;
     if (r == 0) {
         OS_RestoreInterrupts(e);
         return 0;
@@ -34,7 +30,7 @@ u32 WCM_UpdateOption(u32 arg) {
     if (arg & 0x800000) {
         flags |= 0x400000;
     }
-    data_ov123_020da660->reg = arg | (old & ~flags);
+    wcmWork2->option = arg | (old & ~flags);
     OS_RestoreInterrupts(e);
     return old;
 }

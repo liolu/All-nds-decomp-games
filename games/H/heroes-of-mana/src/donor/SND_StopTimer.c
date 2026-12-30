@@ -3,9 +3,9 @@
  * reused by tools/donor_match.py */
 typedef unsigned int u32;
 typedef int s32;
-extern void PushCommand_impl(s32 id, u32 arg0, u32 arg1, u32 arg2, u32 arg3);
+extern void PushCommand_impl(s32 id, u32 chBitMask, u32 capBitMask, u32 arg2, u32 flags);
 extern void SNDi_IncAlarmId(s32 no);
-void SND_StopTimer(u32 arg0, u32 arg1, u32 alarmMask, u32 arg3) {
+void SND_StopTimer(u32 chBitMask, u32 capBitMask, u32 alarmMask, u32 flags) {
     s32 i;
     u32 mask = alarmMask;
 
@@ -14,6 +14,6 @@ void SND_StopTimer(u32 arg0, u32 arg1, u32 alarmMask, u32 arg3) {
             SNDi_IncAlarmId(i);
         }
     }
-    PushCommand_impl(13, arg0, arg1, alarmMask, arg3);
+    PushCommand_impl(13, chBitMask, capBitMask, alarmMask, flags);
 }
-void PushCommand_impl(s32 id, u32 arg0, u32 arg1, u32 arg2, u32 arg3);
+void PushCommand_impl(s32 id, u32 chBitMask, u32 capBitMask, u32 arg2, u32 flags);

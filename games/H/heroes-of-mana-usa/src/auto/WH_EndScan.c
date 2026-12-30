@@ -1,18 +1,18 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-M2C_UNK WH_ChangeSysState(M2C_UNK);               /* extern */
-extern M2C_UNK data_ov003_020b6440;
+s32 WH_ChangeSysState(s32);
 
 s32 WH_EndScan(void) {
-    M2C_UNK var_r0;
+    s32 accepted;
 
-    if (M2C_FIELD(&data_ov003_020b6440, s32 *, 0x10) != 2) {
-        var_r0 = 0;
+    if (gWhWork.state != 2) {
+        accepted = 0;
     } else {
-        M2C_FIELD(&data_ov003_020b6440, s16 *, 0xC) = 0;
+        gWhWork.autoConnect = 0;
         WH_ChangeSysState(3);
-        var_r0 = 1;
+        accepted = 1;
     }
-    return var_r0;
+    return accepted;
 }

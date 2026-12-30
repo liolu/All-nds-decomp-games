@@ -3,49 +3,49 @@ typedef struct {
     unsigned short g : 5;
     unsigned short b : 5;
     unsigned short a : 1;
-} Col;
+} Color555;
 
 extern int _s32_div_f(int, int);
 
-void WorldMap_AddSubColor555(Col *a, Col *b, Col *d, int mul, int div, int add) {
-    int r, g, bl;
-    d->a = 0;
-    r    = _s32_div_f(b->r * mul, div);
-    g    = _s32_div_f(b->g * mul, div);
-    bl   = _s32_div_f(b->b * mul, div);
+void WorldMap_AddSubColor555(Color555 *base, Color555 *delta, Color555 *dst, int mul, int div, int add) {
+    int subR, subG, subB;
+    dst->a = 0;
+    subR   = _s32_div_f(delta->r * mul, div);
+    subG   = _s32_div_f(delta->g * mul, div);
+    subB   = _s32_div_f(delta->b * mul, div);
     if (add == 0) {
-        int t;
-        d->b = 0;
-        d->g = d->b;
-        d->r = d->g;
-        t    = a->r - r;
-        if (t > 0) {
-            d->r = t;
+        int value;
+        dst->b = 0;
+        dst->g = dst->b;
+        dst->r = dst->g;
+        value  = base->r - subR;
+        if (value > 0) {
+            dst->r = value;
         }
-        t = a->g - g;
-        if (t > 0) {
-            d->g = t;
+        value = base->g - subG;
+        if (value > 0) {
+            dst->g = value;
         }
-        t = a->b - bl;
-        if (t > 0) {
-            d->b = t;
+        value = base->b - subB;
+        if (value > 0) {
+            dst->b = value;
         }
     } else {
-        int t;
-        d->b = 31;
-        d->g = d->b;
-        d->r = d->g;
-        t    = r + a->r;
-        if (t < 31) {
-            d->r = t;
+        int value;
+        dst->b = 31;
+        dst->g = dst->b;
+        dst->r = dst->g;
+        value  = subR + base->r;
+        if (value < 31) {
+            dst->r = value;
         }
-        t = g + a->g;
-        if (t < 31) {
-            d->g = t;
+        value = subG + base->g;
+        if (value < 31) {
+            dst->g = value;
         }
-        t = bl + a->b;
-        if (t < 31) {
-            d->b = t;
+        value = subB + base->b;
+        if (value < 31) {
+            dst->b = value;
         }
     }
 }

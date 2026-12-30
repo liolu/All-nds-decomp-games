@@ -1,20 +1,21 @@
 #include "engine.h"
 #include "m2c.h"
+#include "system_state.h"
 
-M2C_UNK OS_DisableInterrupts(void);
-void OS_RestoreInterrupts(M2C_UNK);
+s32 OS_DisableInterrupts(void);
+void OS_RestoreInterrupts(s32);
 
-extern M2C_UNK data_0203a66c;
+extern PMWork PMi_Work;
 
 s32 PMi_Lock(void) {
-    s32 temp_r0;
+    s32 irqState;
 
-    temp_r0 = OS_DisableInterrupts();
-    if (M2C_FIELD(&data_0203a66c, s32 *, 0x18) != 0) {
-        OS_RestoreInterrupts(temp_r0);
+    irqState = OS_DisableInterrupts();
+    if (PMi_Work.lock != 0) {
+        OS_RestoreInterrupts(irqState);
         return 0;
     }
-    M2C_FIELD(&data_0203a66c, s32 *, 0x18) = 1;
-    OS_RestoreInterrupts(temp_r0);
+    PMi_Work.lock = 1;
+    OS_RestoreInterrupts(irqState);
     return 1;
 }

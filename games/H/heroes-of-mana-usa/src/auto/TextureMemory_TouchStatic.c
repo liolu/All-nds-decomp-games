@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK TextureMemory_GetStaticClassSlot();                      /* extern */
+s32 TextureMemory_GetStaticClassSlot();
 
 void TextureMemory_TouchStatic(void) {
     TextureMemory_GetStaticClassSlot();

@@ -23,141 +23,141 @@ typedef struct DecForm {
     short ndigits;
 } DecForm;
 char *long2str(int val, char *end, FmtSpec spec);
-typedef struct B4 {
+typedef struct Chars4 {
     char c[4];
-} B4;
-typedef struct B5 {
+} Chars4;
+typedef struct Chars5 {
     char c[5];
-} B5;
-typedef struct B6 {
+} Chars5;
+typedef struct Chars6 {
     char c[6];
-} B6;
-extern const B6 data_0203604c;
-extern const B5 data_02036054, data_0203605c, data_0203606c, data_02036074;
-extern const B4 data_02036064, data_02036068, data_0203607c, data_02036080;
+} Chars6;
+extern const Chars6 data_0203604c;
+extern const Chars5 data_02036054, data_0203605c, data_0203606c, data_02036074;
+extern const Chars4 data_02036064, data_02036068, data_0203607c, data_02036080;
 extern void __num2dec(DecForm *, double, DecDigits *);
 extern double fabs(double);
 char *double2hex(double x, char *end, FmtSpec spec) {
-    char *p = end;
-    DecForm f;
-    FmtSpec e;
-    DecDigits d;
-    unsigned char *xb;
-    int i, n, bit, ex;
-    double ld;
-    unsigned snum;
-    char *q;
-    ld = x;
+    char *cursor = end;
+    DecForm form;
+    FmtSpec expSpec;
+    DecDigits dec;
+    unsigned char *bytes;
+    int i, n, bit, exponent;
+    double value;
+    unsigned expBits;
+    char *swapped;
+    value = x;
     if (spec.prec > 509) {
         return 0;
     }
-    f.mode    = 0;
-    f.ndigits = 32;
-    __num2dec(&f, ld, &d);
+    form.mode    = 0;
+    form.ndigits = 32;
+    __num2dec(&form, value, &dec);
     if (0.0 == fabs(x)) {
-        p = end - 6;
-        __memcpy(p, &data_0203604c, 6);
-        return p;
+        cursor = end - 6;
+        __memcpy(cursor, &data_0203604c, 6);
+        return cursor;
     }
-    if (d.text[0] == 'I') {
-        if (d.sign) {
-            p = end - 5;
+    if (dec.text[0] == 'I') {
+        if (dec.sign) {
+            cursor = end - 5;
             if (spec.conv == 'A') {
-                __memcpy(p, &data_02036054, 5);
+                __memcpy(cursor, &data_02036054, 5);
             } else {
-                __memcpy(p, &data_0203605c, 5);
+                __memcpy(cursor, &data_0203605c, 5);
             }
         } else {
-            p = end - 4;
+            cursor = end - 4;
             if (spec.conv == 'A') {
-                __memcpy(p, &data_02036064, 4);
+                __memcpy(cursor, &data_02036064, 4);
             } else {
-                __memcpy(p, &data_02036068, 4);
+                __memcpy(cursor, &data_02036068, 4);
             }
         }
-        return p;
+        return cursor;
     }
-    if (d.text[0] == 'N') {
-        if (d.sign) {
-            p = end - 5;
+    if (dec.text[0] == 'N') {
+        if (dec.sign) {
+            cursor = end - 5;
             if (spec.conv == 'A') {
-                __memcpy(p, &data_0203606c, 5);
+                __memcpy(cursor, &data_0203606c, 5);
             } else {
-                __memcpy(p, &data_02036074, 5);
+                __memcpy(cursor, &data_02036074, 5);
             }
         } else {
-            p = end - 4;
+            cursor = end - 4;
             if (spec.conv == 'A') {
-                __memcpy(p, &data_0203607c, 4);
+                __memcpy(cursor, &data_0203607c, 4);
             } else {
-                __memcpy(p, &data_02036080, 4);
+                __memcpy(cursor, &data_02036080, 4);
             }
         }
-        return p;
+        return cursor;
     }
-    e.justify  = 1;
-    e.sign     = 1;
-    e.prec_set = 0;
-    e.alt      = 0;
-    e.len      = 0;
-    e.width    = 0;
-    e.prec     = 1;
-    e.conv     = 'd';
-    q          = (char *) &x;
+    expSpec.justify  = 1;
+    expSpec.sign     = 1;
+    expSpec.prec_set = 0;
+    expSpec.alt      = 0;
+    expSpec.len      = 0;
+    expSpec.width    = 0;
+    expSpec.prec     = 1;
+    expSpec.conv     = 'd';
+    swapped          = (char *) &x;
     for (i = 0; i < 4; i++) {
-        char t   = q[i];
-        q[i]     = q[7 - i];
-        q[7 - i] = t;
+        char temp      = swapped[i];
+        swapped[i]     = swapped[7 - i];
+        swapped[7 - i] = temp;
     }
-    snum = ((unsigned char *) &x)[0] << 25;
-    snum |= ((unsigned char *) &x)[1] << 17;
-    snum = (snum >> 21) & 0x7ff;
-    ex   = snum - 1023;
-    p    = long2str(ex, p, e);
+    expBits = ((unsigned char *) &x)[0] << 25;
+    expBits |= ((unsigned char *) &x)[1] << 17;
+    expBits  = (expBits >> 21) & 0x7ff;
+    exponent = expBits - 1023;
+    cursor   = long2str(exponent, cursor, expSpec);
     if (spec.conv == 'a') {
-        *--p = 'p';
+        *--cursor = 'p';
     } else {
-        *--p = 'P';
+        *--cursor = 'P';
     }
-    xb  = (unsigned char *) &x;
-    bit = spec.prec * 4 + 11;
+    bytes = (unsigned char *) &x;
+    bit   = spec.prec * 4 + 11;
     for (n = spec.prec; n >= 1; n--) {
-        unsigned char ch;
+        unsigned char hexChar;
         if (bit < 64) {
-            unsigned char v = xb[bit >> 3] >> (7 - (bit & 7));
+            unsigned char nibble = bytes[bit >> 3] >> (7 - (bit & 7));
             if ((bit & ~7) != ((bit - 4) & ~7)) {
-                v = (v | (xb[(bit >> 3) - 1] << 8) >> (7 - (bit & 7))) & 0xff;
+                nibble = (nibble | (bytes[(bit >> 3) - 1] << 8) >> (7 - (bit & 7))) & 0xff;
             }
-            v &= 0xf;
-            if (v < 10) {
-                ch = v + '0';
+            nibble &= 0xf;
+            if (nibble < 10) {
+                hexChar = nibble + '0';
             } else if (spec.conv == 'a') {
-                ch = v + 'a' - 10;
+                hexChar = nibble + 'a' - 10;
             } else {
-                ch = v + 'A' - 10;
+                hexChar = nibble + 'A' - 10;
             }
         } else {
-            ch = '0';
+            hexChar = '0';
         }
-        *--p = ch;
+        *--cursor = hexChar;
         bit -= 4;
     }
     if (spec.prec != 0 || spec.alt != 0) {
-        *--p = '.';
+        *--cursor = '.';
     }
-    *--p = '1';
+    *--cursor = '1';
     if (spec.conv == 'a') {
-        *--p = 'x';
+        *--cursor = 'x';
     } else {
-        *--p = 'X';
+        *--cursor = 'X';
     }
-    *--p = '0';
-    if (d.sign) {
-        *--p = '-';
+    *--cursor = '0';
+    if (dec.sign) {
+        *--cursor = '-';
     } else if (spec.sign == 1) {
-        *--p = '+';
+        *--cursor = '+';
     } else if (spec.sign == 2) {
-        *--p = ' ';
+        *--cursor = ' ';
     }
-    return p;
+    return cursor;
 }

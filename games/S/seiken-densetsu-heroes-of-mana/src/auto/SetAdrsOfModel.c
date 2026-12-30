@@ -1,65 +1,64 @@
 /* compiler: 1.2/sp3 -profile */
-/* near start: 1 diffs with profile "1.2/sp3 -profile" */
-/* near start: 2 diffs with profile "1.2/sp3 -profile" */
 #include "m2c.h"
 
-typedef struct Sub {
-    u32 f0;
-    u32 f4;
-    u32 f8;
-    u32 fc;
-} Sub;
+typedef struct ModelAnim {
+    u32 unk_0;
+    u32 unk_4;
+    u32 unk_8;
+    u32 unk_C;
+} ModelAnim;
 
-typedef struct Mdl {
+typedef struct ModelFile {
     u8 p0[0xa];
-    u16 cnt;
-    u32 f0c;
-    u32 f10;
-    u32 f14;
-    u32 *f18;
-    u32 f1c;
-    u32 f20;
-    u32 f24;
+    u16 partCount;
+    u32 unk_0C;
+    u32 unk_10;
+    u32 unk_14;
+    u32 *partOffsets;
+    u32 unk_1C;
+    u32 unk_20;
+    u32 unk_24;
     u8 p28[8];
-    u32 f30;
-    u32 f34;
+    u32 unk_30;
+    u32 unk_34;
     u8 p38[0x50 - 0x38];
-    Sub *f50;
-    u32 f54;
-} Mdl;
+    ModelAnim *anim;
+    u32 unk_54;
+} ModelFile;
 
-void SetAdrsOfModel(Mdl *m) {
-    s32 off;
+void SetAdrsOfModel(ModelFile *model) {
+    s32 offset;
     s32 i;
-    Sub *s;
-    u32 b = (u32) m;
+    ModelAnim *anim;
+    u32 base = (u32) model;
 
-    m->f0c = m->f0c + b;
-    m->f10 = m->f10 + b;
-    m->f14 = m->f14 + b;
-    m->f18 = (u32 *) ((u32) m->f18 + b);
-    m->f1c = m->f1c + b;
-    m->f20 = m->f20 + b;
-    m->f24 = m->f24 + b;
-    m->f30 = m->f30 + b;
-    m->f34 = m->f34 + b;
-    if (m->f50 != NULL) {
-        s          = (Sub *) ((u32) m->f50 + b);
-        m->f50     = s;
-        s->f4      = s->f4 + b;
-        m->f50->f8 = m->f50->f8 + b;
-        m->f50->fc = m->f50->fc + b;
+    model->unk_0C += base;
+    model->unk_10 += base;
+    model->unk_14 += base;
+    model->partOffsets = (u32 *) ((u32) model->partOffsets + base);
+    model->unk_1C += base;
+    model->unk_20 += base;
+    model->unk_24 += base;
+    model->unk_30 += base;
+    model->unk_34 += base;
+    if (model->anim != NULL) {
+        anim        = (ModelAnim *) ((u32) model->anim + base);
+        model->anim = anim;
+        anim->unk_4 += base;
+        model->anim->unk_8 += base;
+        model->anim->unk_C += base;
     }
-    if (m->f54 != 0) {
-        m->f54 = m->f54 + b;
+    if (model->unk_54 != 0) {
+        model->unk_54 += base;
     }
     i = 0;
-    if ((s32) m->cnt > 0) {
-        off = i;
+    if ((s32) model->partCount > 0) {
+        offset = i;
         do {
             i += 1;
-            *(s32 *) ((u8 *) m->f18 + off) = (s32) ((u8 *) m + *(s32 *) ((u8 *) m->f18 + off));
-            off += 0x28;
-        } while (i < m->cnt);
+            *(s32 *) ((u8 *) model->partOffsets + offset) =
+                (s32) ((u8 *) model + *(s32 *) ((u8 *) model->partOffsets + offset));
+            offset += 0x28;
+        } while (i < model->partCount);
     }
 }

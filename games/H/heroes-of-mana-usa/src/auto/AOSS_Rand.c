@@ -7,8 +7,8 @@ typedef struct {
     s32 c;
 } RtcTm;
 
-extern s32 data_ov123_020e2088;
-extern s32 data_ov123_020e20a0[];
+extern s32 sAossRandSeeded;
+extern s32 sAossRandState[];
 extern s32 RTC_GetTime(RtcTm *);
 extern void AOSS_Memset(void *, s32, s32);
 
@@ -17,21 +17,21 @@ u16 AOSS_Rand(void) {
     s32 seed;
     s32 *st;
 
-    if (data_ov123_020e2088 == 0) {
+    if (sAossRandSeeded == 0) {
         seed = 0;
         AOSS_Memset(&tm, 0, 12);
         if (RTC_GetTime(&tm) == 0) {
-            seed = seed + (tm.a << 10);
-            seed = seed + (tm.b << 3);
-            seed = seed + tm.c;
+            seed += tm.a << 10;
+            seed += tm.b << 3;
+            seed += tm.c;
         }
-        st                  = data_ov123_020e20a0;
-        st[0]               = seed;
-        st[1]               = 0x5D588B65;
-        st[2]               = 0x269EC3;
-        data_ov123_020e2088 = 1;
+        st              = sAossRandState;
+        st[0]           = seed;
+        st[1]           = 0x5D588B65;
+        st[2]           = 0x269EC3;
+        sAossRandSeeded = 1;
     }
-    st    = data_ov123_020e20a0;
+    st    = sAossRandState;
     seed  = st[2] + st[1] * st[0];
     st[0] = seed;
     return (u16) ((((u32) seed >> 16) * 0x7FFF) >> 16);

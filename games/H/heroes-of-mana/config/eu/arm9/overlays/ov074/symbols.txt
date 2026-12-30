@@ -1,4 +1,4 @@
 Scenario69_SetupBattle kind:function(arm,size=0x18c) addr:0x020d0160
 Scenario69_Main kind:function(arm,size=0x420) addr:0x020d02ec
-data_ov074_020d070c kind:data(any) addr:0x020d070c
-data_ov074_020d0728 kind:data(any) addr:0x020d0728
+gScenario69PartyXTable kind:data(any) addr:0x020d070c
+gScenario69PartyZTable kind:data(any) addr:0x020d0728

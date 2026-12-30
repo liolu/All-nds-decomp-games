@@ -1,10 +1,6 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
-typedef struct G {
-    u8 pad[0x1d];
-    u8 flag;
-} G;
-extern G *data_ov123_020dcdb4;
+#include "ov123_state.h"
 extern s32 DWCi_GetProfileIDFromList(s32);
 extern s32 DWC_IsBuddyFriendData(u8 *);
 extern void DWCi_DeleteFriendFromList(u8 *, s32, s32);
@@ -21,7 +17,7 @@ s32 DWCi_RefreshFriendListForth(u8 *a, s32 n, s32 k) {
             } else {
                 DWCi_DeleteFriendFromList(a, n, i);
             }
-            data_ov123_020dcdb4->flag = 1;
+            stpFriendCnt->changed = 1;
             return 1;
         }
     }

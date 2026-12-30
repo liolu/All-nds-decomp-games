@@ -1,5 +1,5 @@
 #include "m2c.h"
 
-s32 WifiSetupProfile_GetScore(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x3C);
+s32 WifiSetupProfile_GetScore(void *profile) {
+    return M2C_FIELD(profile, s32 *, 0x3C);
 }

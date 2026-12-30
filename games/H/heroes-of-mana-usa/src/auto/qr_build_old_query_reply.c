@@ -1,16 +1,16 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK qr_build_partial_old_query_reply(M2C_UNK, void *, M2C_UNK); /* extern */
-M2C_UNK qr2_buffer_addA(void *, M2C_UNK *);     /* extern */
+s32 qr_build_partial_old_query_reply(s32, void *, s32);
+s32 qr2_buffer_addA(void *, s32 *);
 extern M2C_UNK data_ov123_020db744;
 
-void qr_build_old_query_reply(M2C_UNK arg0, void *arg1) {
-    M2C_FIELD(arg1, s32 *, 0x800) = 1;
-    M2C_FIELD(arg1, s8 *, 0)      = 0x5C;
-    qr_build_partial_old_query_reply(arg0, arg1, 0);
-    qr_build_partial_old_query_reply(arg0, arg1, 1);
-    qr_build_partial_old_query_reply(arg0, arg1, 2);
-    qr2_buffer_addA(arg1, &data_ov123_020db744);
-    M2C_FIELD(arg1, s32 *, 0x800) = (s32) (M2C_FIELD(arg1, s32 *, 0x800) - 1);
+void qr_build_old_query_reply(s32 qrec, void *reply) {
+    M2C_FIELD(reply, s32 *, 0x800) = 1;
+    M2C_FIELD(reply, s8 *, 0)      = 0x5C;
+    qr_build_partial_old_query_reply(qrec, reply, 0);
+    qr_build_partial_old_query_reply(qrec, reply, 1);
+    qr_build_partial_old_query_reply(qrec, reply, 2);
+    qr2_buffer_addA(reply, &data_ov123_020db744);
+    M2C_FIELD(reply, s32 *, 0x800) -= 1;
 }

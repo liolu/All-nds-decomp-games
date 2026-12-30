@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-extern s32 data_ov123_020dcdb4;
+extern s32 stpFriendCnt;
 
 void DWCi_ShutdownFriend(void) {
-    data_ov123_020dcdb4 = 0;
+    stpFriendCnt = 0;
 }

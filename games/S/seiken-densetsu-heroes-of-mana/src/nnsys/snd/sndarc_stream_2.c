@@ -1,20 +1,20 @@
 #include "m2c.h"
 
-M2C_UNK FS_CancelFile(s32);
-M2C_UNK FS_ReadFile(void *, M2C_UNK, M2C_UNK);
+s32 FS_CancelFile(s32);
+s32 FS_ReadFile(void *, s32, s32);
 
-M2C_UNK FS_SeekFile(void *, s32, M2C_UNK);
-M2C_UNK FS_CloseFile(s32);
+s32 FS_SeekFile(void *, s32, s32);
+s32 FS_CloseFile(s32);
 
-void CancelFileStream(s32 arg0) {
-    FS_CancelFile(arg0 + 0x5C);
+void CancelFileStream(s32 stream) {
+    FS_CancelFile(stream + 0x5C);
 }
 
-void ReadFileStream(void *arg0, M2C_UNK arg1, M2C_UNK arg2, s32 arg3) {
-    FS_SeekFile(arg0 + 0x5C, M2C_FIELD(arg0, s32 *, 0xA4) + arg3, 0);
-    FS_ReadFile(arg0 + 0x5C, arg1, arg2);
+void ReadFileStream(void *stream, s32 dst, s32 size, s32 offset) {
+    FS_SeekFile(stream + 0x5C, M2C_FIELD(stream, s32 *, 0xA4) + offset, 0);
+    FS_ReadFile(stream + 0x5C, dst, size);
 }
 
-void CloseFileStream(s32 arg0) {
-    FS_CloseFile(arg0 + 0x5C);
+void CloseFileStream(s32 stream) {
+    FS_CloseFile(stream + 0x5C);
 }

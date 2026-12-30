@@ -2,21 +2,21 @@
 void WifiSetupDialog_SetY(s32);
 void WifiSetupOam_GetPosition(s32, s32, s32 *, s32 *);
 void WifiSetupTask_SetFunc(void *, void *);
-extern u8 *data_ov123_020e46e4;
+extern u8 *sDialog;
 extern u8 WifiSetupDialog_FreeTask;
 extern u8 WifiSetupDialog_FadeOutTask;
-void WifiSetupDialog_SlideOut(void *arg0) {
-    s32 sp4;
-    s32 sp0;
-    WifiSetupOam_GetPosition(*(s32 *) data_ov123_020e46e4, 0, &sp0, &sp4);
-    sp4 += 0xC;
-    WifiSetupDialog_SetY(sp4);
-    if (sp4 < 0xC0) {
+void WifiSetupDialog_SlideOut(void *task) {
+    s32 y;
+    s32 x;
+    WifiSetupOam_GetPosition(*(s32 *) sDialog, 0, &x, &y);
+    y += 0xC;
+    WifiSetupDialog_SetY(y);
+    if (y < 0xC0) {
         return;
     }
-    if (*(u8 *) (data_ov123_020e46e4 + 0x1E) != 0) {
-        WifiSetupTask_SetFunc(arg0, &WifiSetupDialog_FadeOutTask);
+    if (*(u8 *) (sDialog + 0x1E) != 0) {
+        WifiSetupTask_SetFunc(task, &WifiSetupDialog_FadeOutTask);
         return;
     }
-    WifiSetupTask_SetFunc(arg0, &WifiSetupDialog_FreeTask);
+    WifiSetupTask_SetFunc(task, &WifiSetupDialog_FreeTask);
 }

@@ -34,7 +34,7 @@ void gs_encrypt(u8 *key, s32 keylen, u8 *data, s32 len) {
         i = (i + data[n] + 1) % 256;
         j = (S[i] + j) % 256;
         swap_byte(&S[i], &S[j]);
-        data[n] = data[n] ^ S[(u8) ((S[i] + S[j]) % 256)];
+        data[n] ^= S[(u8) ((S[i] + S[j]) % 256)];
         n++;
     } while (n < len);
 }

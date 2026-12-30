@@ -2,29 +2,29 @@
 #include "m2c.h"
 
 struct Fx {
-    s32 v;
+    s32 origin;
     Fx() :
-        v(0) {}
+        origin(0) {}
     Fx(s32 a) :
-        v(a) {}
+        origin(a) {}
 };
 
-struct V {
+struct Vec3fx {
     Fx x;
     Fx y;
     Fx z;
-    V(s32 a, s32 b, s32 c) {
+    Vec3fx(s32 a, s32 b, s32 c) {
         x = a;
         y = b;
         z = c;
     }
-    V(const V &o) :
+    Vec3fx(const Vec3fx &o) :
         x(o.x),
         y(o.y),
         z(o.z) {}
 };
 
-struct Obj {
+struct BattleUnitObj {
     virtual void f0();
     virtual void f1();
     virtual void f2();
@@ -37,65 +37,72 @@ struct Obj {
     virtual void f9();
     virtual void f10();
     virtual void f11();
-    virtual V g12();
-    virtual V g13();
-    virtual V g14();
+    virtual Vec3fx GetPosition();
+    virtual Vec3fx ReadScenePosition();
+    virtual Vec3fx GetOrigin();
 };
 
-struct Inner;
+struct PointSourceData;
 
-struct PP {
-    Inner *in;
+struct PointSourceRef {
+    PointSourceData *data;
 };
 
-struct Lst {
+struct UnitList {
     u8 pad[4];
-    s32 n;
-    Obj **arr;
+    s32 count;
+    BattleUnitObj **units;
 };
 
 extern "C" {
-s32 PointSource_GetType(Inner *);
-s32 PointSource_GetUnitNo(Inner *);
-V SceneCamera_GetEye(void *);
-V SceneCamera_GetInitialEye(void *);
-V SceneCamera_GetTarget(void *);
-V SceneCamera_GetInitialTarget(void *);
-V PointSource_ResolvePosition(PP *pp, void *o1, Obj *o2, Lst *lst, V *v);
+s32 PointSource_GetType(PointSourceData *);
+s32 PointSource_GetUnitNo(PointSourceData *);
+Vec3fx SceneCamera_GetEye(void *);
+Vec3fx SceneCamera_GetInitialEye(void *);
+Vec3fx SceneCamera_GetTarget(void *);
+Vec3fx SceneCamera_GetInitialTarget(void *);
+Vec3fx PointSource_ResolvePosition(PointSourceRef *source, void *camera, BattleUnitObj *mainUnit, UnitList *list,
+                                   Vec3fx *origin);
 }
 
-V PointSource_ResolvePosition(PP *pp, void *o1, Obj *o2, Lst *lst, V *v) {
-    switch (PointSource_GetType(pp->in)) {
+Vec3fx PointSource_ResolvePosition(PointSourceRef *source, void *camera, BattleUnitObj *mainUnit, UnitList *list,
+                                   Vec3fx *origin) {
+    switch (PointSource_GetType(source->data)) {
         case 0:
-            return o1 ? SceneCamera_GetEye(o1) : V(0, 0, 0);
+            return camera ? SceneCamera_GetEye(camera) : Vec3fx(0, 0, 0);
         case 1:
-            return o1 ? SceneCamera_GetInitialEye(o1) : V(0, 0, 0);
+            return camera ? SceneCamera_GetInitialEye(camera) : Vec3fx(0, 0, 0);
         case 2:
-            return o1 ? SceneCamera_GetTarget(o1) : V(0, 0, 0);
+            return camera ? SceneCamera_GetTarget(camera) : Vec3fx(0, 0, 0);
         case 3:
-            return o1 ? SceneCamera_GetInitialTarget(o1) : V(0, 0, 0);
+            return camera ? SceneCamera_GetInitialTarget(camera) : Vec3fx(0, 0, 0);
         case 4:
-            return o2 ? o2->g12() : V(0, 0, 0);
+            return mainUnit ? mainUnit->GetPosition() : Vec3fx(0, 0, 0);
         case 10:
-            return o2 ? o2->g13() : V(0, 0, 0);
+            return mainUnit ? mainUnit->ReadScenePosition() : Vec3fx(0, 0, 0);
         case 5:
-            return o2 ? o2->g14() : V(0, 0, 0);
+            return mainUnit ? mainUnit->GetOrigin() : Vec3fx(0, 0, 0);
         case 6: {
-            s32 n = lst->n;
-            return PointSource_GetUnitNo(pp->in) < n ? lst->arr[PointSource_GetUnitNo(pp->in)]->g12() : V(0, 0, 0);
+            s32 count = list->count;
+            return PointSource_GetUnitNo(source->data) < count
+                       ? list->units[PointSource_GetUnitNo(source->data)]->GetPosition()
+                       : Vec3fx(0, 0, 0);
         }
         case 11: {
-            s32 n = lst->n;
-            return PointSource_GetUnitNo(pp->in) < n ? lst->arr[PointSource_GetUnitNo(pp->in)]->g13() : V(0, 0, 0);
+            s32 count = list->count;
+            return PointSource_GetUnitNo(source->data) < count
+                       ? list->units[PointSource_GetUnitNo(source->data)]->ReadScenePosition()
+                       : Vec3fx(0, 0, 0);
         }
         case 7: {
-            s32 n = lst->n;
-            return PointSource_GetUnitNo(pp->in) < n ? lst->arr[PointSource_GetUnitNo(pp->in)]->g14() : V(0, 0, 0);
+            s32 count = list->count;
+            return PointSource_GetUnitNo(source->data) < count ? list->units[PointSource_GetUnitNo(source->data)]->GetOrigin()
+                                                               : Vec3fx(0, 0, 0);
         }
         case 8:
-            return V(0, 0, 0);
+            return Vec3fx(0, 0, 0);
         case 9:
-            return *v;
+            return *origin;
     }
-    return V(0, 0, 0);
+    return Vec3fx(0, 0, 0);
 }

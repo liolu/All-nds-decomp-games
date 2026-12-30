@@ -1,31 +1,31 @@
 #include "m2c.h"
 
-typedef struct Ob {
-    s32 a;
-    s32 b;
-} Ob;
+typedef struct BlockFile {
+    s32 vtable;
+    s32 data;
+} BlockFile;
 void CclPalette_Reset(void *);
-void BlockFile_Construct(Ob *);
-s32 BlockFile_Open(Ob *, void *);
-s32 BlockFile_CheckMagic(Ob *, void *);
-s32 BlockFile_FindSection(Ob *, void *);
+void BlockFile_Construct(BlockFile *);
+s32 BlockFile_Open(BlockFile *, void *);
+s32 BlockFile_CheckMagic(BlockFile *, void *);
+s32 BlockFile_FindSection(BlockFile *, void *);
 s32 CclPalette_ParsePlt(void *, s32);
-void BlockFile_Destruct(Ob *);
-extern u8 data_ov004_020ca770;
-extern u8 data_ov004_020ca778;
+void BlockFile_Destruct(BlockFile *);
+extern u8 sCclFileMagic;
+extern u8 sPltSectionTag;
 
-s32 CclPalette_Load(void *a, void *b) {
-    Ob o;
-    CclPalette_Reset(a);
-    BlockFile_Construct(&o);
-    if (BlockFile_Open(&o, b) != 1 || BlockFile_CheckMagic(&o, &data_ov004_020ca770) != 1) {
-        BlockFile_Destruct(&o);
+s32 CclPalette_Load(void *palette, void *file) {
+    BlockFile blockFile;
+    CclPalette_Reset(palette);
+    BlockFile_Construct(&blockFile);
+    if (BlockFile_Open(&blockFile, file) != 1 || BlockFile_CheckMagic(&blockFile, &sCclFileMagic) != 1) {
+        BlockFile_Destruct(&blockFile);
         return 0;
     }
-    if (CclPalette_ParsePlt(a, BlockFile_FindSection(&o, &data_ov004_020ca778)) == 1) {
-        BlockFile_Destruct(&o);
+    if (CclPalette_ParsePlt(palette, BlockFile_FindSection(&blockFile, &sPltSectionTag)) == 1) {
+        BlockFile_Destruct(&blockFile);
         return 1;
     }
-    BlockFile_Destruct(&o);
+    BlockFile_Destruct(&blockFile);
     return 0;
 }

@@ -1,23 +1,23 @@
 #include "m2c.h"
 
-struct Obj {
-    virtual void f0();
-    virtual void f1();
-    virtual void f2();
-    virtual void f3();
+struct VObject {
+    virtual void vfunc_00();
+    virtual void DeleteDtor();
+    virtual void vfunc_08();
+    virtual void Unload();
 };
 
-struct Gl {
-    u8 pad[0x64c];
-    s32 f4c;
+struct EffectManager {
+    u8 unk_000[0x64c];
+    s32 capacity;
     s32 count;
-    void **list;
+    void **scenes;
 };
 
 extern "C" {
-extern Gl data_ov004_020cfaf0;
-extern Obj *data_ov004_020cfafc[];
-extern s32 data_ov004_020cfe1c[];
+extern EffectManager gAikyoEffectManager;
+extern VObject *gAikyoEffectImages[];
+extern s32 gAikyoEffectRefCounts[];
 void MSL_OperatorDeleteArray(void *);
 void TextureImagePool_Release(void);
 void TexturePltPool_Release(void);
@@ -25,71 +25,71 @@ void GEngine_Release(void);
 s32 BattleScene_GetField4(void **);
 s32 AikyoEffect_IsBlocking(void);
 void EffectEndCallBackForAna(void **);
-void AikyoEffect_Stop(void **o);
+void AikyoEffect_Stop(void **scene);
 }
 
-static inline s32 Has(void **o) {
+static inline s32 IsRunning(void **scene) {
     s32 i;
-    for (i = 0; i < data_ov004_020cfaf0.count; i++) {
-        if (data_ov004_020cfaf0.list[i] == o) {
+    for (i = 0; i < gAikyoEffectManager.count; i++) {
+        if (gAikyoEffectManager.scenes[i] == scene) {
             return 1;
         }
     }
     return 0;
 }
 
-void AikyoEffect_Stop(void **o) {
+void AikyoEffect_Stop(void **scene) {
     s32 k;
-    Obj *it;
+    VObject *image;
     s32 i;
     void **dst;
-    s32 id;
+    s32 kind;
     void **src;
-    s32 n;
-    if (o == (void **) -1) {
+    s32 tail;
+    if (scene == (void **) -1) {
         return;
     }
-    if (Has(o) == 0) {
+    if (IsRunning(scene) == 0) {
         return;
     }
-    BattleScene_GetField4(o);
+    BattleScene_GetField4(scene);
     if (AikyoEffect_IsBlocking() == 0) {
-        EffectEndCallBackForAna(o);
+        EffectEndCallBackForAna(scene);
     }
-    for (i = 0; i < data_ov004_020cfaf0.count; i++) {
-        if (data_ov004_020cfaf0.list[i] == o) {
-            n   = data_ov004_020cfaf0.count - 1 - i;
-            dst = &data_ov004_020cfaf0.list[i];
-            src = &data_ov004_020cfaf0.list[i + 1];
-            for (k = 0; k < n; k++) {
+    for (i = 0; i < gAikyoEffectManager.count; i++) {
+        if (gAikyoEffectManager.scenes[i] == scene) {
+            tail = gAikyoEffectManager.count - 1 - i;
+            dst  = &gAikyoEffectManager.scenes[i];
+            src  = &gAikyoEffectManager.scenes[i + 1];
+            for (k = 0; k < tail; k++) {
                 *dst++ = *src++;
             }
-            data_ov004_020cfaf0.count--;
+            gAikyoEffectManager.count--;
             break;
         }
     }
-    id = BattleScene_GetField4(o);
-    if (o != NULL) {
-        ((Obj *) o)->f1();
+    kind = BattleScene_GetField4(scene);
+    if (scene != NULL) {
+        ((VObject *) scene)->DeleteDtor();
     }
-    data_ov004_020cfe1c[id]--;
-    if (data_ov004_020cfe1c[id] <= 0) {
-        it = data_ov004_020cfafc[id];
-        if (it != NULL) {
-            it->f3();
-            if (data_ov004_020cfafc[id] != NULL) {
-                data_ov004_020cfafc[id]->f1();
+    gAikyoEffectRefCounts[kind]--;
+    if (gAikyoEffectRefCounts[kind] <= 0) {
+        image = gAikyoEffectImages[kind];
+        if (image != NULL) {
+            image->Unload();
+            if (gAikyoEffectImages[kind] != NULL) {
+                gAikyoEffectImages[kind]->DeleteDtor();
             }
-            data_ov004_020cfafc[id] = 0;
+            gAikyoEffectImages[kind] = 0;
         }
     }
-    if (data_ov004_020cfaf0.count > 0) {
+    if (gAikyoEffectManager.count > 0) {
         return;
     }
-    data_ov004_020cfaf0.count = 0;
-    MSL_OperatorDeleteArray(data_ov004_020cfaf0.list);
-    data_ov004_020cfaf0.list = 0;
-    data_ov004_020cfaf0.f4c  = 0;
+    gAikyoEffectManager.count = 0;
+    MSL_OperatorDeleteArray(gAikyoEffectManager.scenes);
+    gAikyoEffectManager.scenes   = 0;
+    gAikyoEffectManager.capacity = 0;
     TextureImagePool_Release();
     TexturePltPool_Release();
     GEngine_Release();

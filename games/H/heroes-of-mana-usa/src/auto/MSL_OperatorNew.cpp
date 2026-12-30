@@ -9,7 +9,7 @@ namespace std {
 typedef void (*new_handler)(void);
 extern "C" void *malloc(unsigned long);
 extern "C" void _ZSt17__throw_bad_allocv(void);
-extern "C" new_handler data_02042180;
+extern "C" new_handler sNewHandler;
 extern "C" void *MSL_OperatorNew(unsigned long size) throw(std::bad_alloc) {
     void *p;
     if (size == 0) {
@@ -20,8 +20,8 @@ extern "C" void *MSL_OperatorNew(unsigned long size) throw(std::bad_alloc) {
         if (p != 0) {
             break;
         }
-        if (data_02042180 != 0) {
-            data_02042180();
+        if (sNewHandler != 0) {
+            sNewHandler();
         } else {
             _ZSt17__throw_bad_allocv();
             break;

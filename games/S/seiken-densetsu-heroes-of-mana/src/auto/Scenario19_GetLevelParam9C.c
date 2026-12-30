@@ -1,12 +1,12 @@
 #include "m2c.h"
 
-u32 GetGameLevelMode();                          /* extern */
+u32 GetGameLevelMode();
 
 s32 Scenario19_GetLevelParam9C(void) {
-    u32 temp_r0;
+    u32 levelMode;
 
-    temp_r0 = GetGameLevelMode();
-    switch (temp_r0) {
+    levelMode = GetGameLevelMode();
+    switch (levelMode) {
         case 0:
             return 0x1E;
         case 1:

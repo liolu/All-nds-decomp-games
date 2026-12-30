@@ -61,7 +61,7 @@ void OS_InitThread(void) {
                                                                 ? (void *) ((u32) SDK_SECTION_ARENA_DTCM_START - (s32) SDK_SYS_STACKSIZE)
                                                                 : (void *) ((u32) SDK_AUTOLOAD_DTCM_START + 0x3F80 - (s32) SDK_IRQ_STACKSIZE - (s32) SDK_SYS_STACKSIZE);
     OSi_SystemCallbackInSwitchThread.launcher.stackBottom = (u32) SDK_AUTOLOAD_DTCM_START + 0x3F80 - (s32) SDK_IRQ_STACKSIZE;
-    OSi_SystemCallbackInSwitchThread.launcher.stackTop    = (u32) stackLo;
+    OSi_SystemCallbackInSwitchThread.launcher.stackTop    = stackLo;
     OSi_SystemCallbackInSwitchThread.launcher.stackWarningOffset                   = 0;
     *(u32 *) (OSi_SystemCallbackInSwitchThread.launcher.stackBottom - sizeof(u32)) = 0xFDDB597D;
     *(u32 *) OSi_SystemCallbackInSwitchThread.launcher.stackTop                    = 0x7BF9DD5B;

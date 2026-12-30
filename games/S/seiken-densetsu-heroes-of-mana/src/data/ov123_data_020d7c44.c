@@ -3,4 +3,4 @@
 
 extern u8 data_ov123_020d7c48[];
 
-u32 data_ov123_020d7c44[1] = {(u32) &data_ov123_020d7c48};
+u32 sNetCheckUrl[1] = {(u32) &data_ov123_020d7c48};

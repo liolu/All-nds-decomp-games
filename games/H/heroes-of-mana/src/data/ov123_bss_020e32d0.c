@@ -2,4 +2,4 @@
 #include "m2c.h"
 
 u32 data_ov123_020e32d0[16];
-u32 data_ov123_020e3310[64];
+u32 sParsedSettings[64];

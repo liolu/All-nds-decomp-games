@@ -1,5 +1,6 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
+#include "ov123_state.h"
 
 typedef struct {
     u8 p0[0x15];
@@ -28,17 +29,14 @@ extern u8 data_ov123_020dd3c8;
 extern u8 data_ov123_020dd474;
 extern u8 data_ov123_020dd480;
 extern s32 data_ov123_020e18ec;
-typedef struct {
-    u8 pad[12];
-} Ent;
-extern Ent data_ov123_020e1910[];
+extern GameMatchKey sGameMatchKeys[];
 
-s32 DWCi_UpdateServerListAsync(s32 arg0) {
+s32 DWCi_UpdateServerListAsync(s32 profileId) {
     struct {
         u8 buf[0x100];
         u8 tbl[0xa8];
     } L;
-    s32 r5 = arg0;
+    s32 r5 = profileId;
     s32 n  = 7;
     s32 i;
     s32 r;
@@ -53,7 +51,7 @@ s32 DWCi_UpdateServerListAsync(s32 arg0) {
     L.tbl[6] = 0x36;
     if (DWCi_GetMatchWork()->a15 == 0 || DWCi_GetMatchWork()->a15 == 1) {
         p = &L.tbl[7];
-        q = data_ov123_020e1910[0].pad;
+        q = sGameMatchKeys[0].keyId_arr;
         for (i = 0; i < 0x9a; i++, q += 12) {
             u8 c = *q;
             if (c != 0) {
@@ -98,8 +96,8 @@ s32 DWCi_UpdateServerListAsync(s32 arg0) {
     if (r == 0) {
         G *g  = DWCi_GetMatchWork();
         u64 t = OS_GetTick() + 0xefb5f7;
-        g->lo = (u32) t;
-        g->hi = (u32) (t >> 32);
+        g->lo = t;
+        g->hi = t >> 32;
     }
     return r;
 }

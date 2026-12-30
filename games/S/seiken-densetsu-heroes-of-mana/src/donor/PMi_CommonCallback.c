@@ -40,7 +40,7 @@ typedef struct {
     void *work;
 } PMiWork;
 extern PMiWork data_0203c464;
-extern PMData16 data_0203c48c[5];
+extern PMData16 PMi_ReadRegisterWork[5];
 extern volatile BOOL data_0203c450;
 extern volatile BOOL data_0203c454;
 void PMi_CallCallbackAndUnlock(u32 result);
@@ -61,13 +61,13 @@ void PMi_CommonCallback(PXIFifoTag tag, u32 data, BOOL err) {
     if (0x0070 <= command && command <= 0x0074) {
         int num     = (int) (command - 0x0070);
         u16 value   = (u16) (pxiResult & 0xff);
-        u16 *buffer = data_0203c48c[num].buffer;
+        u16 *buffer = PMi_ReadRegisterWork[num].buffer;
 
         if (buffer) {
             *buffer = value;
         }
-        data_0203c48c[num].flag = 1;
-        pxiResult               = 0;
+        PMi_ReadRegisterWork[num].flag = 1;
+        pxiResult                      = 0;
     } else if (command == 0x0060) {
         data_0203c450 = 1;
     } else if (command == 0x0062) {

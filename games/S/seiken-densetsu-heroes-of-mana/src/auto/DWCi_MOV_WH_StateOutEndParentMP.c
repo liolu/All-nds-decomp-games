@@ -1,14 +1,14 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK DWCi_MOV_WH_Reset();                      /* extern */
-s32 DWCi_MOV_WH_StateInEndParent();                          /* extern */
-M2C_UNK DWCi_MOV_WH_SetError();                      /* extern */
+s32 DWCi_MOV_WH_Reset();
+s32 DWCi_MOV_WH_StateInEndParent();
+s32 DWCi_MOV_WH_SetError();
 extern M2C_UNK data_ov123_020d9e98;
-extern M2C_UNK (*data_ov123_020dfbc4)(M2C_UNK, M2C_UNK *);
+extern s32 (*data_ov123_020dfbc4)(s32, s32 *);
 
-void DWCi_MOV_WH_StateOutEndParentMP(void *arg0) {
-    if (M2C_FIELD(arg0, u16 *, 2) != 0) {
+void DWCi_MOV_WH_StateOutEndParentMP(void *callback) {
+    if (M2C_FIELD(callback, u16 *, 2) != 0) {
         DWCi_MOV_WH_SetError();
         DWCi_MOV_WH_Reset();
         return;

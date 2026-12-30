@@ -22,25 +22,25 @@ typedef struct Obj {
     void (*fn)(void *, s32);
 } Obj;
 
-s32 gti2PingCallback(Obj *arg0, s32 arg1) {
-    Sub *s;
+s32 gti2PingCallback(Obj *connection, s32 latency) {
+    Sub *socket;
 
-    if (arg0 == NULL) {
+    if (connection == NULL) {
         __msl_assertion_failed(data_ov123_020d6d88, data_ov123_020d6d78, 0, 0xD9);
     }
-    if (arg0 == NULL) {
+    if (connection == NULL) {
         return 1;
     }
-    if (arg0->fn == NULL) {
+    if (connection->fn == NULL) {
         return 1;
     }
-    arg0->f24 += 1;
-    arg0->sub->f1c += 1;
-    arg0->fn(arg0, arg1);
-    arg0->f24 -= 1;
-    arg0->sub->f1c -= 1;
-    if (arg0->sub->f14 != 0 && arg0->sub->f1c == 0) {
-        gti2CloseSocket(arg0->sub);
+    connection->f24 += 1;
+    connection->sub->f1c += 1;
+    connection->fn(connection, latency);
+    connection->f24 -= 1;
+    connection->sub->f1c -= 1;
+    if (connection->sub->f14 != 0 && connection->sub->f1c == 0) {
+        gti2CloseSocket(connection->sub);
         return 0;
     }
     return 1;

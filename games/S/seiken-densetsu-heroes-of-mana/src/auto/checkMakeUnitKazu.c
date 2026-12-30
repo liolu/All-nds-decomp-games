@@ -1,18 +1,17 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-s32 GetNowUnitKazu(s32);                       /* extern */
-extern void *data_02038538;
-extern s32 *data_ov109_020e54c0;
+s32 GetNowUnitKazu(s32);
+extern s32 *gShipScreen;
 
 s32 checkMakeUnitKazu(void) {
-    M2C_UNK var_r0;
+    s32 result;
 
-    if ((s32) (0x19 - GetNowUnitKazu((((u32) (*data_ov109_020e54c0 << 0xF) >> 0x1C) * 0x2D0) +
-                                     M2C_FIELD(data_02038538, s32 *, 0x28))) >= 1) {
-        var_r0 = 1;
+    if ((s32) (0x19 - GetNowUnitKazu((GET_BITS(*gShipScreen, 13, 4) * 0x2D0) + ((s32) gGameData->nations))) >= 1) {
+        result = 1;
     } else {
-        var_r0 = 0;
+        result = 0;
     }
-    return var_r0;
+    return result;
 }

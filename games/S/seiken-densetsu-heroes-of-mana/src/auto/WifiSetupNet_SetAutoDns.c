@@ -1,7 +1,8 @@
 #include "m2c.h"
+#include "ov123_state.h"
 
-extern void *data_ov123_020dfb90;
+extern NetData *sNetData;
 
-void WifiSetupNet_SetAutoDns(s8 arg0) {
-    M2C_FIELD(data_ov123_020dfb90, s8 *, 0x4F6) = arg0;
+void WifiSetupNet_SetAutoDns(s8 enabled) {
+    sNetData->autoDns_s8 = enabled;
 }

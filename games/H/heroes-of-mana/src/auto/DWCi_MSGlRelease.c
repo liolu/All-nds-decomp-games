@@ -1,10 +1,11 @@
 #include "m2c.h"
+#include "ov123_state.h"
 
-M2C_UNK DWCi_ARClRelease(s32);                   /* extern */
-M2C_UNK DWCi_QUElPushBack(s32, void *);           /* extern */
-extern void *data_ov123_020e45f0;
+s32 DWCi_ARClRelease(s32);
+s32 DWCi_QUElPushBack(s32, void *);
+extern TextBankManager *sTextBankManager;
 
-void DWCi_MSGlRelease(void *arg0) {
-    DWCi_ARClRelease(M2C_FIELD(arg0, s32 *, 8));
-    DWCi_QUElPushBack(M2C_FIELD(data_ov123_020e45f0, s32 *, 0x60), arg0);
+void DWCi_MSGlRelease(void *msg) {
+    DWCi_ARClRelease(M2C_FIELD(msg, s32 *, 8));
+    DWCi_QUElPushBack(sTextBankManager->freePool, msg);
 }

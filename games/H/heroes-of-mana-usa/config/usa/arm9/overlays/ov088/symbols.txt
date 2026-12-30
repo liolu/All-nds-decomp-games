@@ -3,8 +3,8 @@ Scenario83_SetBossAiOrder kind:function(arm,size=0x30) addr:0x020d0258
 Scenario83_ShuffleCheckpoints kind:function(arm,size=0x298) addr:0x020d0288
 Scenario83_GiveThreeRandomRewards kind:function(arm,size=0xcc) addr:0x020d0520
 Scenario83_Main kind:function(arm,size=0x1218) addr:0x020d05ec
-data_ov088_020d1804 kind:data(any) addr:0x020d1804
-data_ov088_020d1814 kind:data(any) addr:0x020d1814
-data_ov088_020d1830 kind:data(any) addr:0x020d1830
-data_ov088_020d184c kind:data(any) addr:0x020d184c
-data_ov088_020d186c kind:data(any) addr:0x020d186c
+gScenario83CheckpointDeck kind:data(any) addr:0x020d1804
+gScenario83PartyZTable kind:data(any) addr:0x020d1814
+gScenario83PartyXTable kind:data(any) addr:0x020d1830
+gScenario83RewardMessageTable kind:data(any) addr:0x020d184c
+gScenario83RewardItemTable kind:data(any) addr:0x020d186c

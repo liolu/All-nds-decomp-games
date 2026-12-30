@@ -1,14 +1,5 @@
+#include "game_state.h"
 #include "m2c.h"
-
-typedef struct Sub {
-    u8 pad[0x10];
-    u16 f10;
-} Sub;
-
-typedef struct Rec {
-    Sub *p;
-    u8 pad[0x10c];
-} Rec;
 
 s32 GetAooNoFromCharNo(s32);
 void changeOcc(s32, s32, s32, s32);
@@ -17,102 +8,101 @@ s32 GetNearDistance(s32, s32);
 void ReadySetUpWaza(s32);
 s32 GetEnemyInOneUnitSite(s32);
 s32 distanceForBattle(s32, s32);
-extern Rec data_ov003_020b0dd8[];
 
-void UnitLogic_Think20_DefendWeakestPost(s32 arg0) {
-    s32 sp[3] = {0, 0, 0};
-    u8 m;
-    s32 t;
-    s32 n;
-    s32 e;
+void UnitLogic_Think20_DefendWeakestPost(s32 unit) {
+    s32 postHp[3] = {0, 0, 0};
+    u8 postMask;
+    s32 objNo;
+    s32 targetNo;
+    s32 enemyNo;
 
-    m = 0;
-    t = GetAooNoFromCharNo(0xf0d);
-    if (t > 0) {
-        sp[0] = data_ov003_020b0dd8[t].p->f10;
-        if (sp[0] > 0) {
-            m = 1;
+    postMask = 0;
+    objNo    = GetAooNoFromCharNo(0xf0d);
+    if (objNo > 0) {
+        postHp[0] = gUnitStatusPtrs[objNo].status->hp;
+        if (postHp[0] > 0) {
+            postMask = 1;
         }
     }
-    t = GetAooNoFromCharNo(0xf0e);
-    if (t > 0) {
-        sp[1] = data_ov003_020b0dd8[t].p->f10;
-        if (sp[1] > 0) {
-            m |= 2;
+    objNo = GetAooNoFromCharNo(0xf0e);
+    if (objNo > 0) {
+        postHp[1] = gUnitStatusPtrs[objNo].status->hp;
+        if (postHp[1] > 0) {
+            postMask |= 2;
         }
     }
-    t = GetAooNoFromCharNo(0xf0f);
-    if (t > 0) {
-        sp[2] = data_ov003_020b0dd8[t].p->f10;
-        if (sp[2] > 0) {
-            m |= 4;
+    objNo = GetAooNoFromCharNo(0xf0f);
+    if (objNo > 0) {
+        postHp[2] = gUnitStatusPtrs[objNo].status->hp;
+        if (postHp[2] > 0) {
+            postMask |= 4;
         }
     }
-    switch (m) {
+    switch (postMask) {
         case 1:
-            changeOcc(2, arg0, GetAooNoFromCharNo(0xf0d), 0);
+            changeOcc(2, unit, GetAooNoFromCharNo(0xf0d), 0);
             break;
         case 2:
-            changeOcc(2, arg0, GetAooNoFromCharNo(0xf0e), 0);
+            changeOcc(2, unit, GetAooNoFromCharNo(0xf0e), 0);
             break;
         case 4:
-            changeOcc(2, arg0, GetAooNoFromCharNo(0xf0f), 0);
+            changeOcc(2, unit, GetAooNoFromCharNo(0xf0f), 0);
             break;
         case 3:
-            if (sp[0] <= sp[1]) {
-                n = GetAooNoFromCharNo(0xf0d);
+            if (postHp[0] <= postHp[1]) {
+                targetNo = GetAooNoFromCharNo(0xf0d);
             } else {
-                n = GetAooNoFromCharNo(0xf0e);
+                targetNo = GetAooNoFromCharNo(0xf0e);
             }
-            changeOcc(2, arg0, n, 0);
+            changeOcc(2, unit, targetNo, 0);
             break;
         case 5:
-            if (sp[0] <= sp[2]) {
-                n = GetAooNoFromCharNo(0xf0d);
+            if (postHp[0] <= postHp[2]) {
+                targetNo = GetAooNoFromCharNo(0xf0d);
             } else {
-                n = GetAooNoFromCharNo(0xf0f);
+                targetNo = GetAooNoFromCharNo(0xf0f);
             }
-            changeOcc(2, arg0, n, 0);
+            changeOcc(2, unit, targetNo, 0);
             break;
         case 6:
-            if (sp[1] <= sp[2]) {
-                n = GetAooNoFromCharNo(0xf0e);
+            if (postHp[1] <= postHp[2]) {
+                targetNo = GetAooNoFromCharNo(0xf0e);
             } else {
-                n = GetAooNoFromCharNo(0xf0f);
+                targetNo = GetAooNoFromCharNo(0xf0f);
             }
-            changeOcc(2, arg0, n, 0);
+            changeOcc(2, unit, targetNo, 0);
             break;
         case 7:
-            if (sp[0] <= sp[1]) {
-                if (sp[0] <= sp[2]) {
-                    n = GetAooNoFromCharNo(0xf0d);
-                } else if (sp[1] <= sp[2]) {
-                    n = GetAooNoFromCharNo(0xf0e);
+            if (postHp[0] <= postHp[1]) {
+                if (postHp[0] <= postHp[2]) {
+                    targetNo = GetAooNoFromCharNo(0xf0d);
+                } else if (postHp[1] <= postHp[2]) {
+                    targetNo = GetAooNoFromCharNo(0xf0e);
                 } else {
-                    n = GetAooNoFromCharNo(0xf0f);
+                    targetNo = GetAooNoFromCharNo(0xf0f);
                 }
-            } else if (sp[1] <= sp[2]) {
-                n = GetAooNoFromCharNo(0xf0e);
+            } else if (postHp[1] <= postHp[2]) {
+                targetNo = GetAooNoFromCharNo(0xf0e);
             } else {
-                n = GetAooNoFromCharNo(0xf0f);
+                targetNo = GetAooNoFromCharNo(0xf0f);
             }
-            changeOcc(2, arg0, n, 0);
+            changeOcc(2, unit, targetNo, 0);
             break;
         case 0:
         default:
-            SetDestination(arg0, 0x1e, 10);
+            SetDestination(unit, 0x1e, 10);
             break;
     }
-    if (m != 0 && GetNearDistance(arg0, 5) == 0) {
+    if (postMask != 0 && GetNearDistance(unit, 5) == 0) {
         return;
     }
-    ReadySetUpWaza(arg0);
-    e = GetEnemyInOneUnitSite(arg0);
-    if (e == -1) {
+    ReadySetUpWaza(unit);
+    enemyNo = GetEnemyInOneUnitSite(unit);
+    if (enemyNo == -1) {
         return;
     }
-    if (distanceForBattle(e, arg0) != 1) {
+    if (distanceForBattle(enemyNo, unit) != 1) {
         return;
     }
-    changeOcc(3, arg0, e, 0);
+    changeOcc(3, unit, enemyNo, 0);
 }

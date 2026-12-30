@@ -1,18 +1,23 @@
 #include "m2c.h"
 
-void GEngine_SetPolygonMode(void *arg0, u32 arg1) {
-    switch (arg1) {
+typedef struct {
+    u8 pad_0[0x8];
+    s32 unk_8;
+} GEngine;
+
+void GEngine_SetPolygonMode(GEngine *self, u32 mode) {
+    switch (mode) {
         case 0:
-            M2C_FIELD(arg0, s32 *, 8) = 0;
+            self->unk_8 = 0;
             return;
         case 1:
-            M2C_FIELD(arg0, s32 *, 8) = 1;
+            self->unk_8 = 1;
             return;
         case 2:
-            M2C_FIELD(arg0, s32 *, 8) = 2;
+            self->unk_8 = 2;
             return;
         case 3:
-            M2C_FIELD(arg0, s32 *, 8) = 3;
+            self->unk_8 = 3;
             return;
         default:
             return;

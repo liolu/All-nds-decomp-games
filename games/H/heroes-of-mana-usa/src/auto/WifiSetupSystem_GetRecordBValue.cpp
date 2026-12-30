@@ -51,15 +51,15 @@ struct VQ {
     virtual void *f6();
 };
 extern "C" {
-extern u8 *data_ov123_020e47c8;
-void WifiSetupSystem_GetRecordBValue(s32 arg0);
+extern u8 *sWifiSystem;
+void WifiSetupSystem_GetRecordBValue(s32 unlockedIndex);
 }
-extern "C" void WifiSetupSystem_GetRecordBValue(s32 arg0) {
-    void *x;
-    void *y;
-    void *z;
-    x = ((VO *) (data_ov123_020e47c8 + 0x3bc + 0x2400))->f11(arg0);
-    y = ((VP *) (data_ov123_020e47c8 + 0x530 + 0x7000))->f25((s32) x);
-    z = ((VQ *) y)->f6();
-    ((VQ *) z)->f6();
+extern "C" void WifiSetupSystem_GetRecordBValue(s32 unlockedIndex) {
+    void *offer;
+    void *record;
+    void *score;
+    offer  = ((VO *) (sWifiSystem + 0x3bc + 0x2400))->f11(unlockedIndex);
+    record = ((VP *) (sWifiSystem + 0x530 + 0x7000))->f25((s32) offer);
+    score  = ((VQ *) record)->f6();
+    ((VQ *) score)->f6();
 }

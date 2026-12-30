@@ -17,22 +17,22 @@ extern u8 WifiSetupScore_GetValue10[];
 extern u8 WifiSetupScore_GetTitle[];
 extern u8 WifiSetupScore_Empty[];
 
-u32 data_ov123_020da374[8]  = {(u32) &WifiSetupNews_DtorThunk,
-                               (u32) &WifiSetupNews_DeletingDtorThunk,
-                               (u32) &WifiSetupStream_ReturnZeroB,
-                               (u32) &WifiSetupStream_EmptyHookC,
-                               (u32) &WifiSetupStream_ReturnZeroA,
-                               (u32) &WifiSetupNews_DeserializeThunk,
-                               0x00000000,
-                               0x00000000};
-u32 data_ov123_020da394[11] = {(u32) &WifiSetupScore_Dtor,
-                               (u32) &WifiSetupScore_DeletingDtor,
-                               (u32) &WifiSetupScore_Serialize,
-                               (u32) &WifiSetupScore_Deserialize,
-                               (u32) &WifiSetupScore_GetId,
-                               (u32) &WifiSetupScore_GetRank,
-                               (u32) &WifiSetupScore_GetValue10,
-                               (u32) &WifiSetupScore_GetTitle,
-                               (u32) &WifiSetupScore_Empty,
-                               0x00000000,
-                               0x00000000};
+u32 sNewsVtable2[8]  = {(u32) &WifiSetupNews_DtorThunk,
+                        (u32) &WifiSetupNews_DeletingDtorThunk,
+                        (u32) &WifiSetupStream_ReturnZeroB,
+                        (u32) &WifiSetupStream_EmptyHookC,
+                        (u32) &WifiSetupStream_ReturnZeroA,
+                        (u32) &WifiSetupNews_DeserializeThunk,
+                        0x00000000,
+                        0x00000000};
+u32 sScoreVtable[11] = {(u32) &WifiSetupScore_Dtor,
+                        (u32) &WifiSetupScore_DeletingDtor,
+                        (u32) &WifiSetupScore_Serialize,
+                        (u32) &WifiSetupScore_Deserialize,
+                        (u32) &WifiSetupScore_GetId,
+                        (u32) &WifiSetupScore_GetRank,
+                        (u32) &WifiSetupScore_GetValue10,
+                        (u32) &WifiSetupScore_GetTitle,
+                        (u32) &WifiSetupScore_Empty,
+                        0x00000000,
+                        0x00000000};

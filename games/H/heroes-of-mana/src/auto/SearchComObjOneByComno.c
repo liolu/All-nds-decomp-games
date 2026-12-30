@@ -1,21 +1,16 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
-typedef struct C {
-    u8 pad[0x70];
-    u16 no;
-    u8 pad2[10];
-    struct C *next;
-} C;
-C *SearchComObjOneByComno(C **pp, u32 no) {
-    C *c = *pp;
-    if (c == NULL) {
+ComIcon *SearchComObjOneByComno(ComIcon **head, u32 comNo) {
+    ComIcon *icon = *head;
+    if (icon == NULL) {
         return NULL;
     }
-    if (no == c->no) {
-        return c;
+    if (comNo == icon->comNo) {
+        return icon;
     }
-    if (c->next == NULL) {
+    if (icon->next == NULL) {
         return NULL;
     }
-    return SearchComObjOneByComno(&c->next, no);
+    return SearchComObjOneByComno(&icon->next, comNo);
 }

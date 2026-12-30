@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-M2C_UNK MSL_StricmpThunk(s32, s32);                    /* extern */
+s32 MSL_StricmpThunk(s32, s32);
 
-void RefStringCompare(s32 *arg0, s32 *arg1) {
-    MSL_StricmpThunk(*arg0, *arg1);
+void RefStringCompare(s32 *str1, s32 *str2) {
+    MSL_StricmpThunk(*str1, *str2);
 }

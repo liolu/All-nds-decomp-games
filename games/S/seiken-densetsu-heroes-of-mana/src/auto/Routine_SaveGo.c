@@ -1,15 +1,15 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-M2C_UNK OS_SleepThread(M2C_UNK);                    /* extern */
-extern void *data_ov000_0204d468;
+s32 OS_SleepThread(s32);
 
 void Routine_SaveGo(void) {
-    M2C_FIELD(data_ov000_0204d468, s32 *, 0xD0)  = (s32) ((M2C_FIELD(data_ov000_0204d468, s32 *, 0xD0) & ~0x1F) | 2);
-    M2C_FIELD(data_ov000_0204d468, s32 *, 0x760) = (s32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0x760) & ~1);
+    gBattle->scriptRequest = 2;
+    gBattle->scriptAwake   = 0;
     OS_SleepThread(0);
-    M2C_FIELD(data_ov000_0204d468, s32 *, 0x760) = (s32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0x760) & ~1);
+    gBattle->scriptAwake = 0;
     OS_SleepThread(0);
-    M2C_FIELD(data_ov000_0204d468, s32 *, 0x760) = (s32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0x760) & ~1);
+    gBattle->scriptAwake = 0;
     OS_SleepThread(0);
 }

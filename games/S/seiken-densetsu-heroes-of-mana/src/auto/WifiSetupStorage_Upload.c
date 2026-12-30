@@ -1,12 +1,12 @@
 #include "m2c.h"
 
-s32 WifiSetupRequest_StartUpload(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK *, void *); /* extern */
-extern M2C_UNK WifiSetupStorage_OnRequestDone;
+s32 WifiSetupRequest_StartUpload(s32, s32, s32, s32 *, void *);
+extern s32 WifiSetupStorage_OnRequestDone;
 
-s32 WifiSetupStorage_Upload(void *arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    M2C_FIELD(arg0, s8 *, 0x18)  = 0;
-    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
-    if (WifiSetupRequest_StartUpload(arg1, arg2, arg3, &WifiSetupStorage_OnRequestDone, arg0 + 0x18) != 0) {
+s32 WifiSetupStorage_Upload(void *storage, s32 slot, s32 data, s32 size) {
+    M2C_FIELD(storage, s8 *, 0x18)  = 0;
+    M2C_FIELD(storage, s32 *, 0x1C) = 0;
+    if (WifiSetupRequest_StartUpload(slot, data, size, &WifiSetupStorage_OnRequestDone, storage + 0x18) != 0) {
         return 1;
     }
     return 3;

@@ -1,71 +1,70 @@
 #include "engine.h"
+#include "game_state.h"
 #include "m2c.h"
 
-void OS_FreeToHeap(M2C_UNK, M2C_UNK, M2C_UNK);
-
-extern void *data_02038538;
+void OS_FreeToHeap(s32, s32, s32);
 
 void Sys_FreeGameDatabase(void) {
-    s32 temp_r2;
-    s32 temp_r2_10;
-    s32 temp_r2_2;
-    s32 temp_r2_3;
-    s32 temp_r2_4;
-    s32 temp_r2_5;
-    s32 temp_r2_6;
-    s32 temp_r2_7;
-    s32 temp_r2_8;
-    s32 temp_r2_9;
+    s32 oldParams;
+    s32 oldNations;
+    s32 oldAtk;
+    s32 oldTblC;
+    s32 oldTable18;
+    s32 oldJob;
+    s32 oldTable14;
+    s32 oldSave;
+    s32 oldKazu;
+    s32 oldUnits;
 
-    temp_r2 = M2C_FIELD(data_02038538, s32 *, 4);
-    if (temp_r2 != 0) {
-        OS_FreeToHeap(0, -1, temp_r2);
-        M2C_FIELD(data_02038538, s32 *, 4) = 0;
+    oldParams = gGameData->unitParams;
+    if (oldParams != 0) {
+        OS_FreeToHeap(0, -1, oldParams);
+        gGameData->unitParams = 0;
     }
-    temp_r2_2 = M2C_FIELD(data_02038538, s32 *, 8);
-    if (temp_r2_2 != 0) {
-        OS_FreeToHeap(0, -1, temp_r2_2);
-        M2C_FIELD(data_02038538, s32 *, 8) = 0;
+    oldAtk = gGameData->attackParams;
+    if (oldAtk != 0) {
+        OS_FreeToHeap(0, -1, oldAtk);
+        gGameData->attackParams = 0;
     }
-    temp_r2_3 = M2C_FIELD(data_02038538, s32 *, 0xC);
-    if (temp_r2_3 != 0) {
-        OS_FreeToHeap(0, -1, temp_r2_3);
-        M2C_FIELD(data_02038538, s32 *, 0xC) = 0;
+    oldTblC = gGameData->items;
+    if (oldTblC != 0) {
+        OS_FreeToHeap(0, -1, oldTblC);
+        gGameData->items = 0;
     }
-    temp_r2_4 = M2C_FIELD(data_02038538, s32 *, 0x18);
-    if (temp_r2_4 != 0) {
-        OS_FreeToHeap(0, -1, temp_r2_4);
-        M2C_FIELD(data_02038538, s32 *, 0x18) = 0;
+    oldTable18 = gGameData->facilityParams;
+    if (oldTable18 != 0) {
+        OS_FreeToHeap(0, -1, oldTable18);
+        gGameData->facilityParams = 0;
     }
-    temp_r2_5 = M2C_FIELD(data_02038538, s32 *, 0x10);
-    if (temp_r2_5 != 0) {
-        OS_FreeToHeap(0, -1, temp_r2_5);
-        M2C_FIELD(data_02038538, s32 *, 0x10) = 0;
+    oldJob = gGameData->conditions;
+    if (oldJob != 0) {
+        OS_FreeToHeap(0, -1, oldJob);
+        gGameData->conditions = 0;
     }
-    temp_r2_6 = M2C_FIELD(data_02038538, s32 *, 0x14);
-    if (temp_r2_6 != 0) {
-        OS_FreeToHeap(0, -1, temp_r2_6);
-        M2C_FIELD(data_02038538, s32 *, 0x14) = 0;
+    oldTable14 = gGameData->spiritSkills;
+    if (oldTable14 != 0) {
+        OS_FreeToHeap(0, -1, oldTable14);
+        gGameData->spiritSkills = 0;
     }
-    temp_r2_7 = M2C_FIELD(data_02038538, s32 *, 0x2C);
-    if (temp_r2_7 != 0) {
-        OS_FreeToHeap(0, -1, temp_r2_7);
-        M2C_FIELD(data_02038538, s32 *, 0x2C) = 0;
+    oldSave = gGameData->save;
+    if (oldSave != 0) {
+        OS_FreeToHeap(0, -1, oldSave);
+        gGameData->save = 0;
     }
-    temp_r2_8 = M2C_FIELD(data_02038538, s32 *, 0x30);
-    if (temp_r2_8 != 0) {
-        OS_FreeToHeap(0, -1, temp_r2_8);
-        M2C_FIELD(data_02038538, s32 *, 0x30) = 0;
+    oldKazu = gGameData->result;
+    if (oldKazu != 0) {
+        OS_FreeToHeap(0, -1, oldKazu);
+        gGameData->result = 0;
     }
-    temp_r2_9 = M2C_FIELD(data_02038538, s32 *, 0x24);
-    if (temp_r2_9 != 0) {
-        OS_FreeToHeap(0, -1, temp_r2_9);
-        M2C_FIELD(data_02038538, s32 *, 0x24) = 0;
+    oldUnits = gGameData->units;
+    if (oldUnits != 0) {
+        OS_FreeToHeap(0, -1, oldUnits);
+        gGameData->units = 0;
     }
-    temp_r2_10 = M2C_FIELD(data_02038538, s32 *, 0x28);
-    if (temp_r2_10 == 0) {
+    oldNations = gGameData->nations;
+    if (oldNations == 0) {
         return;
     }
-    OS_FreeToHeap(0, -1, temp_r2_10);
-    M2C_FIELD(data_02038538, s32 *, 0x28) = 0;
+    OS_FreeToHeap(0, -1, oldNations);
+    gGameData->nations = 0;
 }

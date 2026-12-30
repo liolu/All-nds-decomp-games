@@ -1,67 +1,38 @@
 #include "m2c.h"
+#include "ov115_state.h"
 
-typedef struct {
-    u8 pad[0x858];
-    u32 p0 : 24;
-    u32 top : 8;
-    u32 a : 8;
-    u32 b : 8;
-    u32 p1 : 3;
-    u32 c : 1;
-    u32 d : 1;
-    u32 p2 : 3;
-    u32 e : 2;
-} S9160;
-typedef struct {
-    u8 pad[0xc];
-    u32 a : 8;
-} S8d24;
-typedef struct {
-    u8 pad[0x414];
-    u32 a : 8;
-} S8d3c;
-typedef struct {
-    u32 x : 3;
-    u32 y : 3;
-    u32 z : 3;
-    u32 v : 1;
-    u32 w : 2;
-} S8d20;
+extern OptionConfig sOptionConfig;
+extern OptionWork sOptionWork;
 
-extern S8d20 data_ov115_020e3de0;
-extern S8d24 data_ov115_020e3de4;
-extern S8d3c data_ov115_020e3dfc;
-extern S9160 data_ov115_020e4220;
-
-u32 Option_IsButtonPressed(u32 arg0) {
-    switch (arg0) {
+u32 Option_IsButtonPressed(u32 buttonId) {
+    switch (buttonId) {
         case 3:
-            return data_ov115_020e4220.c;
+            return sOptionWork.unk_85C_19;
         case 0:
         case 1:
         case 2:
-            if (arg0 == data_ov115_020e3de4.a) {
+            if (buttonId == sOptionSaveDetailBase.pressedButton) {
                 return 1;
             }
             break;
         case 43:
         case 44:
         case 45:
-            if (arg0 == data_ov115_020e3dfc.a) {
+            if (buttonId == sOptionEventList.pressedButton) {
                 return 1;
             }
             break;
         case 6:
         case 7:
         case 8:
-            if (arg0 == data_ov115_020e4220.top) {
+            if (buttonId == sOptionWork.pressedSlotButton) {
                 return 1;
             }
             break;
         case 9:
         case 10:
         case 11:
-            if (arg0 == data_ov115_020e4220.a) {
+            if (buttonId == sOptionWork.pressedPageButton) {
                 return 1;
             }
             break;
@@ -73,7 +44,7 @@ u32 Option_IsButtonPressed(u32 arg0) {
         case 21:
         case 22:
         case 23:
-            if (arg0 == data_ov115_020e4220.b) {
+            if (buttonId == sOptionWork.pressedOptionButton) {
                 return 1;
             }
             break;
@@ -82,7 +53,7 @@ u32 Option_IsButtonPressed(u32 arg0) {
         case 26:
         case 27:
         case 28:
-            if (!(data_ov115_020e3de0.x < arg0 - 0x18)) {
+            if (!(sOptionConfig.level0 < buttonId - 0x18)) {
                 return 1;
             }
             break;
@@ -91,7 +62,7 @@ u32 Option_IsButtonPressed(u32 arg0) {
         case 31:
         case 32:
         case 33:
-            if (!(data_ov115_020e3de0.y < arg0 - 0x1d)) {
+            if (!(sOptionConfig.level1 < buttonId - 0x1d)) {
                 return 1;
             }
             break;
@@ -100,27 +71,27 @@ u32 Option_IsButtonPressed(u32 arg0) {
         case 36:
         case 37:
         case 38:
-            if (!(data_ov115_020e3de0.z < arg0 - 0x22)) {
+            if (!(sOptionConfig.level2 < buttonId - 0x22)) {
                 return 1;
             }
             break;
         case 40:
-            return data_ov115_020e4220.d;
+            return sOptionWork.button40Pressed;
         case 39:
-            switch (data_ov115_020e3de0.w) {
+            switch (sOptionConfig.unk_0_10) {
                 case 0:
-                    return data_ov115_020e3de0.v == 0;
+                    return sOptionConfig.unk_0_9 == 0;
                 case 1:
-                    return data_ov115_020e3de0.v == 1 ? 3 : 2;
+                    return sOptionConfig.unk_0_9 == 1 ? 3 : 2;
             }
             break;
         case 41:
-            if (data_ov115_020e4220.e == 1) {
+            if (sOptionWork.confirmChoice == 1) {
                 return 1;
             }
             break;
         case 42:
-            if (data_ov115_020e4220.e == 2) {
+            if (sOptionWork.confirmChoice == 2) {
                 return 1;
             }
             break;

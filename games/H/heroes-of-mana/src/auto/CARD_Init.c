@@ -25,7 +25,7 @@ void CARD_Init(void) {
     if (!p->flag) {
         p->flag = 1;
         p->src = p->dst = p->len = 0;
-        p->dma                   = (u32) ~0;
+        p->dma                   = ~0;
         p->callback              = 0;
         p->callback_arg          = 0;
         cardi_rom_base.pad[0]    = 0;

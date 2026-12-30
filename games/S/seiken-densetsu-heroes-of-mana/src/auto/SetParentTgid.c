@@ -1,9 +1,10 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-s32 WM_GetNextTgid(s32);                            /* extern */
-extern M2C_UNK data_ov003_020b1220;
+s32 WM_GetNextTgid(s32);
+extern WirelessWork gWirelessWork;
 
-void SetParentTgid(M2C_UNK arg0) {
-    M2C_FIELD(&data_ov003_020b1220, s32 *, 0x16C) = WM_GetNextTgid(arg0);
+void SetParentTgid(s32 tgid2) {
+    gWirelessWork.tgid = WM_GetNextTgid(tgid2);
 }

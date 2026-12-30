@@ -1,18 +1,18 @@
 #include "m2c.h"
 
-extern M2C_UNK WM_DMA_NO;
-s32 WM_SetMPDataToPortEx(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32);
+extern s32 WM_DMA_NO;
+s32 WM_SetMPDataToPortEx(s32, s32, s32, s32, s32, s32, s32);
 
-M2C_UNK MBi_CheckWmErrcode(M2C_UNK, s32);
+s32 MBi_CheckWmErrcode(s32, s32);
 
-void MBi_SetMaxScanTime(s16 arg0) {
-    M2C_FIELD(&WM_DMA_NO, s16 *, 0x26) = arg0;
+void MBi_SetMaxScanTime(s16 maxScanTime) {
+    M2C_FIELD(&WM_DMA_NO, s16 *, 0x26) = maxScanTime;
 }
 
-s32 MBi_SetMPData(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, s32 arg3, u16 arg4) {
-    s32 temp_r0;
+s32 MBi_SetMPData(s32 maxScanTime, s32 data, s32 size, s32 callback, u16 destBitmap) {
+    s32 result;
 
-    temp_r0 = WM_SetMPDataToPortEx(arg0, 0, arg1, arg2, (s32) arg4, 1, 3);
-    MBi_CheckWmErrcode(0xF, temp_r0);
-    return temp_r0;
+    result = WM_SetMPDataToPortEx(maxScanTime, 0, data, size, (s32) destBitmap, 1, 3);
+    MBi_CheckWmErrcode(0xF, result);
+    return result;
 }

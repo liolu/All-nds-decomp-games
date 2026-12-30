@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-extern M2C_UNK sUnlockFunc;
+extern s32 sUnlockFunc;
 
 void MBi_InitSendVolatBeacon(void) {
     M2C_FIELD(M2C_FIELD(&sUnlockFunc, void **, 0x1C), s16 *, 0x4B0) = 1;

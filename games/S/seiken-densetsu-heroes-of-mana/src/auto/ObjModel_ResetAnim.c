@@ -1,17 +1,18 @@
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-s32 WavefrontObjData_GetFirstFrame(s32);                       /* extern */
-s32 WavefrontObjData_GetNextFrame(s32, s32);                  /* extern */
+s32 WavefrontObjData_GetFirstFrame(s32);
+s32 WavefrontObjData_GetNextFrame(s32, s32);
 
-void ObjModel_ResetAnim(void *arg0) {
-    s32 temp_r0;
+void ObjModel_ResetAnim(ObjModel *self) {
+    s32 nextFrame;
 
-    M2C_FIELD(arg0, s32 *, 8)    = -1;
-    M2C_FIELD(arg0, s32 *, 0xC)  = WavefrontObjData_GetFirstFrame(M2C_FIELD(arg0, s32 *, 4));
-    M2C_FIELD(arg0, s32 *, 0x10) = 0;
-    temp_r0                      = WavefrontObjData_GetNextFrame(M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, s32 *, 0xC));
-    M2C_FIELD(arg0, s32 *, 0x14) = temp_r0;
-    if (temp_r0 == 0) {
-        M2C_FIELD(arg0, s32 *, 0x14) = (s32) M2C_FIELD(arg0, s32 *, 0xC);
+    self->animFrame = -1;
+    self->unk_C     = WavefrontObjData_GetFirstFrame(self->animFrameCount);
+    self->unk_10    = 0;
+    nextFrame       = WavefrontObjData_GetNextFrame(self->animFrameCount, self->unk_C);
+    self->unk_14    = nextFrame;
+    if (nextFrame == 0) {
+        self->unk_14 = self->unk_C;
     }
 }

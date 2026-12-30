@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-extern M2C_UNK data_ov004_020cfacc;
+extern M2C_UNK gSoundEventDataClass;
 
-M2C_UNK *SoundEventData_GetStaticClassSlot(void) {
-    return &data_ov004_020cfacc;
+s32 *SoundEventData_GetStaticClassSlot(void) {
+    return &gSoundEventDataClass;
 }

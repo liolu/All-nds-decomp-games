@@ -1,14 +1,14 @@
 /* compiler: 2.0/sp1p5 -thumb */
 #include "m2c.h"
 
-s32 AOSS_Strlen(s8 *arg0) {
-    s32 var_r2;
+s32 AOSS_Strlen(s8 *str) {
+    s32 len;
 
-    var_r2 = 0;
-    if (*arg0 != 0) {
+    len = 0;
+    if (*str != 0) {
         do {
-            var_r2 += 1;
-        } while (*(arg0 + var_r2) != 0);
+            len += 1;
+        } while (*(str + len) != 0);
     }
-    return var_r2;
+    return len;
 }

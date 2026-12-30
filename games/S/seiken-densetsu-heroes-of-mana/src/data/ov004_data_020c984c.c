@@ -12,15 +12,15 @@ extern u8 LightWaveFCurveData_DeleteDtor[];
 extern u8 LightWaveFCurveDataClass_CreateInstance[];
 extern u8 LightWaveFCurveDataClass_GetName[];
 
-u32 data_ov004_020c984c[4]  = {(u32) &LightWaveFCurveDataClass_GetName, (u32) &LightWaveFCurveDataClass_CreateInstance,
-                               0x00000000, 0x00000000};
-u32 data_ov004_020c985c[10] = {(u32) &LightWaveFCurveData_Destruct,
-                               (u32) &LightWaveFCurveData_DeleteDtor,
-                               (u32) &LightWaveFCurveData_TouchStatic,
-                               (u32) &SharedPtrCtrl_DisposeNoop,
-                               (u32) &SharedPtrCtrl_GetDeleterNull,
-                               (u32) &LightWaveFCurveData_Load,
-                               (u32) &LightWaveFCurveData_CreatePlayer,
-                               (u32) &KeyingFCurveData_GetFrameCount,
-                               0x00000000,
-                               0x00000000};
+u32 gLightWaveFCurveDataClassVtable[4] = {(u32) &LightWaveFCurveDataClass_GetName,
+                                          (u32) &LightWaveFCurveDataClass_CreateInstance, 0x00000000, 0x00000000};
+u32 gLightWaveFCurveDataVtable[10]     = {(u32) &LightWaveFCurveData_Destruct,
+                                          (u32) &LightWaveFCurveData_DeleteDtor,
+                                          (u32) &LightWaveFCurveData_TouchStatic,
+                                          (u32) &SharedPtrCtrl_DisposeNoop,
+                                          (u32) &SharedPtrCtrl_GetDeleterNull,
+                                          (u32) &LightWaveFCurveData_Load,
+                                          (u32) &LightWaveFCurveData_CreatePlayer,
+                                          (u32) &KeyingFCurveData_GetFrameCount,
+                                          0x00000000,
+                                          0x00000000};

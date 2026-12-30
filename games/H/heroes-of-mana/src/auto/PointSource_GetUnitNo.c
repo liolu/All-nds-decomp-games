@@ -1,5 +1,6 @@
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-s32 PointSource_GetUnitNo(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 8);
+s32 PointSource_GetUnitNo(PointSource *self) {
+    return self->unitNo;
 }

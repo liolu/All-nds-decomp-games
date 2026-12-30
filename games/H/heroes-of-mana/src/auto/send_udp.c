@@ -4,7 +4,7 @@
 s32 calc_checksum_do(s32, s32, s32);
 s32 invert_checksum(u16);
 void send_ip(void *, s32, s32, s32, u32, s32);
-extern u32 data_ov123_020df220;
+extern u32 sMyIp;
 
 void send_udp(s32 a0, s32 a1, u8 *a2) {
     u16 t1, t2, t3, t4, t5, t6, t7;
@@ -12,11 +12,11 @@ void send_udp(s32 a0, s32 a1, u8 *a2) {
     u16 *p;
     s32 r;
     s32 q;
-    t1                    = (u16) (data_ov123_020df220 >> 16);
+    t1                    = (u16) (sMyIp >> 16);
     t3p                   = *(u8 **) (a2 + 0x4C);
     p                     = (u16 *) (t3p + 0x22);
     p[-6]                 = ((s32) t1 >> 8) | (t1 << 8);
-    t2                    = (u16) data_ov123_020df220;
+    t2                    = (u16) sMyIp;
     p[-5]                 = ((s32) t2 >> 8) | (t2 << 8);
     q                     = a1 + 8;
     t3                    = (u16) (*(u32 *) (a2 + 0x1C) >> 16);

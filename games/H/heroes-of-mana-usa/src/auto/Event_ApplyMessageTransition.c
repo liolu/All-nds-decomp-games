@@ -1,31 +1,31 @@
 #include "m2c.h"
+#include "ov119_state.h"
 
-M2C_UNK Sound_PlaySe();                            /* extern */
-extern s32 data_ov119_020f1e20;
-extern M2C_UNK data_ov119_020f1e30;
-extern M2C_UNK data_ov119_020f2008;
+s32 Sound_PlaySe();
+extern s32 sEventBuffers;
+extern M2C_UNK sEventMessageBoxes;
 
-void Event_ApplyMessageTransition(s32 arg0) {
-    s32 temp_r2;
-    s32 temp_r2_2;
-    u32 temp_r3;
-    void *temp_r1;
+void Event_ApplyMessageTransition(s32 boxNo) {
+    s32 box;
+    s32 box2;
+    u32 transitionFlags;
+    u8 *screenWork;
 
-    temp_r3 = (u32) (M2C_FIELD(&data_ov119_020f1e30, s32 *, 0) << 0x16) >> 0x18;
-    if (temp_r3 & 1) {
-        temp_r2                         = (arg0 * 0x118) + (s32) &data_ov119_020f2008;
-        M2C_FIELD(temp_r2, s32 *, 0x6C) = (s32) (M2C_FIELD(temp_r2, s32 *, 0x6C) | 0x20000);
+    transitionFlags = sEventTransition.type;
+    if (transitionFlags & 1) {
+        box = (boxNo * 0x118) + (s32) &sEventMessageBoxes;
+        ((s32 *) box)[0x6C / 4] |= 0x20000;
     }
-    if (temp_r3 & 2) {
-        temp_r2_2                         = (arg0 * 0x118) + (s32) &data_ov119_020f2008;
-        M2C_FIELD(temp_r2_2, s32 *, 0xD8) = (s32) (M2C_FIELD(temp_r2_2, s32 *, 0xD8) | 0x20000);
+    if (transitionFlags & 2) {
+        box2 = (boxNo * 0x118) + (s32) &sEventMessageBoxes;
+        ((s32 *) box2)[0xD8 / 4] |= 0x20000;
     }
-    M2C_FIELD((data_ov119_020f1e20 + (arg0 * 0x410)), s32 *, 0x1448) = 0;
-    temp_r1                                                          = data_ov119_020f1e20 + (arg0 * 0x410);
-    M2C_FIELD(&data_ov119_020f1e30, s32 *, 4)                        = (s32) M2C_FIELD(temp_r1, s32 *, 0x1448);
-    M2C_FIELD(temp_r1, u32 *, 0x144C)         = (u32) ((u32) (M2C_FIELD(&data_ov119_020f1e30, s32 *, 0) << 6) >> 0x10);
-    M2C_FIELD(&data_ov119_020f1e30, s32 *, 8) = (s32) M2C_FIELD((data_ov119_020f1e20 + (arg0 * 0x410)), s32 *, 0x144C);
-    if (M2C_FIELD(&data_ov119_020f1e30, s32 *, 0xC) == 0) {
+    *(s32 *) (sEventBuffers + (boxNo * 0x410) + 0x1448) = 0;
+    screenWork                                          = (u8 *) sEventBuffers + (boxNo * 0x410);
+    sEventTransition.cnt                                = *(s32 *) (screenWork + 0x1448);
+    *(u32 *) (screenWork + 0x144C)                      = sEventTransition.duration;
+    sEventTransition.tot                                = *(s32 *) (sEventBuffers + (boxNo * 0x410) + 0x144C);
+    if (sEventTransition.unk_C == 0) {
         return;
     }
     Sound_PlaySe();

@@ -12,22 +12,22 @@ extern u8 TrailEffectParam_DeleteDtor[];
 extern u8 ObjMotionEventClass_CreateInstance[];
 extern u8 ObjMotionEventClass_GetName[];
 
-u32 data_ov004_020ce778[8]  = {(u32) &TrailEffectParam_Destruct,
-                               (u32) &TrailEffectParam_DeleteDtor,
-                               (u32) &SharedPtrCtrl_GetZero,
-                               (u32) &SharedPtrCtrl_DisposeNoop,
-                               (u32) &SharedPtrCtrl_GetDeleterNull,
-                               (u32) &TrailEffectParam_Load,
-                               0x00000000,
-                               0x00000000};
-u32 data_ov004_020ce798[11] = {(u32) &ObjMotionEventClass_GetName,
-                               (u32) &ObjMotionEventClass_CreateInstance,
-                               0x00000000,
-                               0x00000000,
-                               (u32) &SharedPtrCtrl_BaseDtor,
-                               (u32) &SharedPtrCtrl_BaseDeleteDtor,
-                               (u32) &SharedPtrCtrl_GetZero,
-                               (u32) &SharedPtrCtrl_DisposeNoop,
-                               (u32) &SharedPtrCtrl_GetDeleterNull,
-                               0x00000000,
-                               0x00000000};
+u32 gTrailEffectParamVtable[8]     = {(u32) &TrailEffectParam_Destruct,
+                                      (u32) &TrailEffectParam_DeleteDtor,
+                                      (u32) &SharedPtrCtrl_GetZero,
+                                      (u32) &SharedPtrCtrl_DisposeNoop,
+                                      (u32) &SharedPtrCtrl_GetDeleterNull,
+                                      (u32) &TrailEffectParam_Load,
+                                      0x00000000,
+                                      0x00000000};
+u32 gObjMotionEventClassVtable[11] = {(u32) &ObjMotionEventClass_GetName,
+                                      (u32) &ObjMotionEventClass_CreateInstance,
+                                      0x00000000,
+                                      0x00000000,
+                                      (u32) &SharedPtrCtrl_BaseDtor,
+                                      (u32) &SharedPtrCtrl_BaseDeleteDtor,
+                                      (u32) &SharedPtrCtrl_GetZero,
+                                      (u32) &SharedPtrCtrl_DisposeNoop,
+                                      (u32) &SharedPtrCtrl_GetDeleterNull,
+                                      0x00000000,
+                                      0x00000000};

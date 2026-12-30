@@ -160,8 +160,8 @@ void CARDi_ReadRom(u32 dma, const void *src, void *dst, u32 len, UnkCardCallback
     CARD_CheckEnabled();
     CARDi_WaitAndLock(p, callback, arg);
     p->unk_028 = dma;
-    p->unk_020 = (u32) dst;
-    p->unk_01c = (u32) src + cardi_rom_base;
+    p->unk_020 = dst;
+    p->unk_01c = src + cardi_rom_base;
     p->unk_024 = len;
     if (dma <= 3) {
         MI_StopDma(dma);

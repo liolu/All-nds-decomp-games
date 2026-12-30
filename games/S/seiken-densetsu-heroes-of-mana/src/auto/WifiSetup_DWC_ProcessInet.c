@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK DWC_ProcessInet();                      /* extern */
+s32 DWC_ProcessInet();
 
 void WifiSetup_DWC_ProcessInet(void) {
     DWC_ProcessInet();

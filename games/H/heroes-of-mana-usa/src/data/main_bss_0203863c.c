@@ -2,4 +2,4 @@
 #include "m2c.h"
 
 u32 OSi_SystemCallbackInSwitchThread[3];
-u32 data_02038648[6];
+u32 OSi_IsThreadInitialized[6];

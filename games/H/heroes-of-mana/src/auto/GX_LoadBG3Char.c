@@ -1,17 +1,17 @@
 #include "m2c.h"
 
 s32 G2_GetBG3CharPtr();
-M2C_UNK MI_DmaCopy32(s32, M2C_UNK, s32, u32);
-M2C_UNK MIi_CpuCopy32(M2C_UNK, s32, u32);
+s32 MI_DmaCopy32(s32, s32, s32, u32);
+s32 MIi_CpuCopy32(s32, s32, u32);
 extern s32 GXi_DmaId;
 
-void GX_LoadBG3Char(M2C_UNK arg0, s32 arg1, u32 arg2) {
-    s32 temp_ip;
+void GX_LoadBG3Char(s32 src, s32 offset, u32 size) {
+    s32 charBase;
 
-    temp_ip = G2_GetBG3CharPtr();
-    if ((GXi_DmaId != -1) && (arg2 > 0x30U)) {
-        MI_DmaCopy32(GXi_DmaId, arg0, temp_ip + arg1, arg2);
+    charBase = G2_GetBG3CharPtr();
+    if ((GXi_DmaId != -1) && (size > 0x30U)) {
+        MI_DmaCopy32(GXi_DmaId, src, charBase + offset, size);
         return;
     }
-    MIi_CpuCopy32(arg0, temp_ip + arg1, arg2);
+    MIi_CpuCopy32(src, charBase + offset, size);
 }

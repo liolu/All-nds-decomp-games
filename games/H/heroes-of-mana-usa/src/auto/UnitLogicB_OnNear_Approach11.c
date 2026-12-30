@@ -1,26 +1,26 @@
 #include "m2c.h"
 
-u32 GetRnd();                          /* extern */
-s32 GetNearDistance(void *, M2C_UNK);           /* extern */
-M2C_UNK changeOcc(M2C_UNK, void *, M2C_UNK, M2C_UNK); /* extern */
-s32 distanceForBattle(M2C_UNK, void *);           /* extern */
+u32 GetRnd();
+s32 GetNearDistance(void *, s32);
+s32 changeOcc(s32, void *, s32, s32);
+s32 distanceForBattle(s32, void *);
 
-s32 UnitLogicB_OnNear_Approach11(void *arg0, M2C_UNK arg1) {
-    s32 temp_r0;
-    s32 temp_ret;
+s32 UnitLogicB_OnNear_Approach11(void *self, s32 target) {
+    s32 unusedRnd;
+    s32 rnd;
 
-    if (GetNearDistance(arg0, 3) == 0) {
+    if (GetNearDistance(self, 3) == 0) {
         return 0;
     }
-    if (distanceForBattle(arg1, arg0) == 1) {
-        changeOcc(3, arg0, arg1, 0);
+    if (distanceForBattle(target, self) == 1) {
+        changeOcc(3, self, target, 0);
         return 1;
     }
-    temp_ret = GetRnd();
-    temp_r0  = temp_ret;
-    if ((temp_ret % 100) >= (s32) M2C_FIELD(M2C_FIELD(arg0, void **, 0xEC), u8 *, 6)) {
+    rnd       = GetRnd();
+    unusedRnd = rnd;
+    if ((rnd % 100) >= M2C_FIELD(M2C_FIELD(self, void **, 0xEC), u8 *, 6)) {
         return 0;
     }
-    changeOcc(6, arg0, arg1, 0);
+    changeOcc(6, self, target, 0);
     return 1;
 }

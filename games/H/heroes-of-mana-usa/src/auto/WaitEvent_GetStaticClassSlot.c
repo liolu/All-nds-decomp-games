@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-extern M2C_UNK data_ov004_020cfa88;
+extern M2C_UNK gWaitEventClass;
 
-M2C_UNK *WaitEvent_GetStaticClassSlot(void) {
-    return &data_ov004_020cfa88;
+s32 *WaitEvent_GetStaticClassSlot(void) {
+    return &gWaitEventClass;
 }

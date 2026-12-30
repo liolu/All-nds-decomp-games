@@ -26,12 +26,12 @@ typedef struct St {
 } St;
 
 extern Rc data_ov123_020d7d18;
-extern Rc data_ov123_020d7cf0;
-extern u8 data_ov123_020d7cdc[];
-extern u8 data_ov123_020d7ce0[];
-extern const Rc data_ov123_020d7cf4;
-extern u16 data_ov123_020d7d3c[];
-extern St *data_ov123_020e45c0;
+extern Rc sKeypadTextBoxPos;
+extern u8 sKeypadOamIds[];
+extern u8 sKeypadBlockIds[];
+extern const Rc sKeypadTextBoxSize;
+extern u16 sKeypadKeyLabels[];
+extern St *sKeypad;
 extern void WifiSetupKeypad_SlideInRow0Task(void);
 
 St *WifiSetupHeap_Alloc(s32, s32);
@@ -54,47 +54,47 @@ void WifiSetupKeypad_Create(void) {
     s32 k;
     s32 j;
 
-    r                        = data_ov123_020d7d18;
-    r.c                      = data_ov123_020d7cf0.a;
-    r.d                      = data_ov123_020d7cf0.b;
-    data_ov123_020e45c0      = WifiSetupHeap_Alloc(0x6c, 4);
-    data_ov123_020e45c0->b60 = 0x1f;
-    data_ov123_020e45c0->b63 = 0;
-    data_ov123_020e45c0->b66 = 1;
-    data_ov123_020e45c0->b67 = 1;
-    data_ov123_020e45c0->b68 = 1;
+    r            = data_ov123_020d7d18;
+    r.c          = sKeypadTextBoxPos.a;
+    r.d          = sKeypadTextBoxPos.b;
+    sKeypad      = WifiSetupHeap_Alloc(0x6c, 4);
+    sKeypad->b60 = 0x1f;
+    sKeypad->b63 = 0;
+    sKeypad->b66 = 1;
+    sKeypad->b67 = 1;
+    sKeypad->b68 = 1;
     for (i = 0; i < 10; i++) {
-        data_ov123_020e45c0->ar10[i]     = WifiSetupOamTemplate_AllocOam(0, 0x36);
-        data_ov123_020e45c0->ar10[i]->w0 = (data_ov123_020e45c0->ar10[i]->w0 & 0xc1fffcff) | 0x200;
-        data_ov123_020e45c0->ar10[i]->h4 = (data_ov123_020e45c0->ar10[i]->h4 & ~0xc00) | 0xc00;
+        sKeypad->ar10[i]     = WifiSetupOamTemplate_AllocOam(0, 0x36);
+        sKeypad->ar10[i]->w0 = (sKeypad->ar10[i]->w0 & 0xc1fffcff) | 0x200;
+        sKeypad->ar10[i]->h4 = (sKeypad->ar10[i]->h4 & ~0xc00) | 0xc00;
     }
     for (i = 0; i < 2; i++) {
-        data_ov123_020e45c0->ar38[i]     = WifiSetupOamTemplate_AllocOam(0, data_ov123_020d7cdc[i]);
-        data_ov123_020e45c0->ar38[i]->w0 = (data_ov123_020e45c0->ar38[i]->w0 & 0xc1fffcff) | 0x200;
-        data_ov123_020e45c0->ar38[i]->h4 = (data_ov123_020e45c0->ar38[i]->h4 & ~0xc00) | 0xc00;
+        sKeypad->ar38[i]     = WifiSetupOamTemplate_AllocOam(0, sKeypadOamIds[i]);
+        sKeypad->ar38[i]->w0 = (sKeypad->ar38[i]->w0 & 0xc1fffcff) | 0x200;
+        sKeypad->ar38[i]->h4 = (sKeypad->ar38[i]->h4 & ~0xc00) | 0xc00;
     }
     for (i = 0; i < 2; i++) {
-        data_ov123_020e45c0->ar40[i] = WifiSetupOamTemplate_AllocBlock(0, data_ov123_020d7ce0[i], 1);
-        WifiSetupOam_SetVisibility(data_ov123_020e45c0->ar40[i], -1, 0x200, 0);
-        WifiSetupOamBlock_SetPriority(data_ov123_020e45c0->ar40[i], -1, 3);
+        sKeypad->ar40[i] = WifiSetupOamTemplate_AllocBlock(0, sKeypadBlockIds[i], 1);
+        WifiSetupOam_SetVisibility(sKeypad->ar40[i], -1, 0x200, 0);
+        WifiSetupOamBlock_SetPriority(sKeypad->ar40[i], -1, 3);
     }
     i      = 0;
     off    = 0;
     tmp[1] = 0;
     for (; i < 4; i++) {
-        data_ov123_020e45c0->spr[i] = DWCi_FNTlFormEx(0, data_ov123_020d7cf4.a, data_ov123_020d7cf4.b, 0, &sv, 0);
-        k                           = off;
-        r.a                         = 0;
+        sKeypad->spr[i] = DWCi_FNTlFormEx(0, sKeypadTextBoxSize.a, sKeypadTextBoxSize.b, 0, &sv, 0);
+        k               = off;
+        r.a             = 0;
         for (j = 0; j < 3; j++, k++, r.a += 0x20) {
-            tmp[0] = data_ov123_020d7d3c[k];
-            DWCi_FNTlDraw(data_ov123_020e45c0->spr[i], r.a, r.b, r.c, r.d, 2, 0x480, tmp);
+            tmp[0] = sKeypadKeyLabels[k];
+            DWCi_FNTlDraw(sKeypad->spr[i], r.a, r.b, r.c, r.d, 2, 0x480, tmp);
         }
-        data_ov123_020e45c0->ar48[i] = WifiSetupOamBlock_Alloc(0, sv, 0);
+        sKeypad->ar48[i] = WifiSetupOamBlock_Alloc(0, sv, 0);
         off += 3;
     }
-    data_ov123_020e45c0->p58 = WifiSetupOamTemplate_AllocBlock(0, 0x44, 1);
-    WifiSetupOam_SetVisibility(data_ov123_020e45c0->p58, -1, 0x200, 0);
-    WifiSetupOamBlock_SetPriority(data_ov123_020e45c0->p58, -1, 2);
-    data_ov123_020e45c0->p5c = WifiSetupTask_Create(0, WifiSetupKeypad_SlideInRow0Task, 0, 0x78);
+    sKeypad->p58 = WifiSetupOamTemplate_AllocBlock(0, 0x44, 1);
+    WifiSetupOam_SetVisibility(sKeypad->p58, -1, 0x200, 0);
+    WifiSetupOamBlock_SetPriority(sKeypad->p58, -1, 2);
+    sKeypad->p5c = WifiSetupTask_Create(0, WifiSetupKeypad_SlideInRow0Task, 0, 0x78);
     WifiSetupKeypad_SetRowY(0, 0xc0);
 }

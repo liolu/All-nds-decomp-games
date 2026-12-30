@@ -1,124 +1,94 @@
 /* compiler: 2.0/sp1p5 */
+#include "game_state.h"
 #include "m2c.h"
+#include "ov117_state.h"
 
 typedef struct {
-    u32 b0 : 1;
-    u32 b1 : 1;
-    u32 b2 : 1;
-    u32 f3 : 9;
-    u32 f12 : 9;
-    u32 rest : 11;
-    u32 pad;
-} Entry;
+    u16 isValid : 1;
+    u16 isNew : 1;
+    u16 id : 8;
+    u16 flags : 6;
+} TopicSaveEntry;
 
 typedef struct {
-    u16 a : 1;
-    u16 b : 1;
-    u16 f : 8;
-    u16 c : 6;
-} Hw;
+    u8 unk_0[0x3E];
+    u16 barHeight;
+    u32 unk_40_0 : 10;
+    u32 textScrollMode : 8;
+    u32 unk_40_18 : 14;
+    u16 linesPerStep;
+    u16 stepHeight;
+    u16 barY;
+    u16 visibleLines;
+    u8 unk_4C[0xE84 - 0x4C];
+    u8 rowCount;
+    u8 unk_E85[0xE8C - 0xE85];
+    u32 unk_E8C_0 : 10;
+    u32 scrollMode : 8;
+    u32 unk_E8C_18 : 14;
+} TopicBuffersView;
 
-typedef struct {
-    u8 pad0[0x2C];
-    Hw *hw;
-} Holder;
-
-typedef struct {
-    u8 pad0[0x3E];
-    u16 h3e;
-    u32 w40 : 10;
-    u32 f10 : 8;
-    u32 w40r : 14;
-    u16 h44;
-    u16 h46;
-    u16 h48;
-    u16 h4a;
-    u8 pad4c[0xE84 - 0x4C];
-    u8 cnt;
-    u8 pade85[0xE8C - 0xE85];
-    u32 w8c_lo : 10;
-    u32 w8c_f : 8;
-    u32 w8c_r : 14;
-} IoE;
-
-typedef struct {
-    u8 pad[0x8A];
-    u16 h8a;
-    u8 pad8c[0x90 - 0x8C];
-    u16 h90;
-    u16 h92;
-    u16 h94;
-    u16 h96;
-    s16 h98;
-    u16 lo : 8;
-    u16 hi : 8;
-} IoC;
-
-extern Entry data_ov117_020ecb18[];
-extern u8 data_ov117_020ec7f8[];
-extern u8 data_ov117_020ebff8[];
-extern IoE data_ov117_020ebfc0;
-extern u8 data_ov117_020ece44[];
-extern IoC data_ov117_020ecdc0;
-extern Holder *data_02038538;
-extern u8 data_ov117_020e85e0[];
+extern MemoTopicSourceRow sMemoTopicListSource[];
+extern u8 sMemoTopicList[];
+extern u8 sMemoTopicText[];
+extern TopicBuffersView sMemoBuffers;
+extern u8 sMemoTopicScroll[];
+extern MemoTopicBarParams sMemoTopicBarParams;
+extern u8 gMemoTopicNumberTable[];
 
 void Memo_ResetScrollState(void *);
 
 void Memo_BuildTopicList(void) {
-    Holder *h;
-    u8 *p;
+    u8 *nameCache;
     s32 i;
-    Entry *e;
-    s32 k;
-    s32 n;
-    s32 lr;
-    Hw *hw;
+    MemoTopicSourceRow *row;
+    s32 count;
+    TopicSaveEntry *entry;
 
-    e = data_ov117_020ecb18;
-    i = 0;
+    row = sMemoTopicListSource;
+    i   = 0;
     do {
         i++;
-        e->b0 = 0;
-        e->b1 = 0;
-        e->b2 = 0;
-        e++;
+        row->isNew    = 0;
+        row->isValid  = 0;
+        row->selected = 0;
+        row++;
     } while (i < 100);
-    p = data_ov117_020ec7f8;
-    i = 0;
+    nameCache = sMemoTopicList;
+    i         = 0;
     do {
         i++;
-        p[0x640] = 0xFF;
-        p++;
+        nameCache[0x640] = 0xFF;
+        nameCache++;
     } while (i < 12);
-    Memo_ResetScrollState(data_ov117_020ebff8);
-    data_ov117_020ebfc0.h48 = 0x38;
-    data_ov117_020ebfc0.h3e = 0x60;
-    data_ov117_020ebfc0.h4a = 9;
-    data_ov117_020ebfc0.h44 = 1;
-    data_ov117_020ebfc0.h46 = 0x10;
-    data_ov117_020ebfc0.f10 = 1;
-    Memo_ResetScrollState(data_ov117_020ece44);
-    data_ov117_020ecdc0.h94   = 0x38;
-    data_ov117_020ecdc0.h8a   = 0x60;
-    data_ov117_020ecdc0.h96   = 6;
-    data_ov117_020ecdc0.h90   = 2;
-    data_ov117_020ecdc0.h92   = data_ov117_020ecdc0.h90 - 0x1A;
-    data_ov117_020ebfc0.w8c_f = 3;
-    i                         = 0;
-    n                         = 0;
+    Memo_ResetScrollState(sMemoTopicText);
+    sMemoBuffers.barY           = 0x38;
+    sMemoBuffers.barHeight      = 0x60;
+    sMemoBuffers.visibleLines   = 9;
+    sMemoBuffers.linesPerStep   = 1;
+    sMemoBuffers.stepHeight     = 0x10;
+    sMemoBuffers.textScrollMode = 1;
+    Memo_ResetScrollState(sMemoTopicScroll);
+    sMemoTopicBarParams.barY         = 0x38;
+    sMemoTopicBarParams.barHeight    = 0x60;
+    sMemoTopicBarParams.visibleLines = 6;
+    sMemoTopicBarParams.linesPerStep = 2;
+    sMemoTopicBarParams.stepHeight   = sMemoTopicBarParams.linesPerStep - 0x1A;
+    sMemoBuffers.scrollMode          = 3;
+    i                                = 0;
+    count                            = 0;
     do {
-        hw = &((Hw *) ((u8 *) data_02038538->hw + 0xA00))[i];
-        if (hw->a != 0 && !(hw->c & 1)) {
-            data_ov117_020ecb18[n].b1  = 1;
-            data_ov117_020ecb18[n].b0  = hw->b;
-            data_ov117_020ecb18[n].f3  = hw->f;
-            data_ov117_020ecb18[n].f12 = data_ov117_020e85e0[hw->f];
-            n++;
+        entry = &((TopicSaveEntry *) ((u8 *) gGameData->save + 0xA00))[i];
+        if (entry->isValid != 0 && !(entry->flags & 1)) {
+            sMemoTopicListSource[count].isValid = 1;
+            sMemoTopicListSource[count].isNew   = entry->isNew;
+            sMemoTopicListSource[count].id      = entry->id;
+            sMemoTopicListSource[count].number  = gMemoTopicNumberTable[entry->id];
+            count++;
         }
         i++;
     } while (i < 100);
-    data_ov117_020ebfc0.cnt = n;
-    data_ov117_020ecdc0.h98 = -1;
-    data_ov117_020ecdc0.lo  = 3;
+    sMemoBuffers.rowCount            = count;
+    sMemoTopicBarParams.currentIndex = -1;
+    sMemoTopicBarParams.sortMode     = 3;
 }

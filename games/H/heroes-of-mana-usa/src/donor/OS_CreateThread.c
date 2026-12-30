@@ -77,7 +77,7 @@ void OS_CreateThread(OSThread *thread, void (*func)(void *), void *arg, void *st
 
     OSi_InsertThreadToList(thread);
 
-    thread->stackBottom = (u32) stack;
+    thread->stackBottom = stack;
     thread->stackTop    = (u32) stack - stackSize;
     thread->stackOffset = 0;
 
@@ -88,7 +88,7 @@ void OS_CreateThread(OSThread *thread, void (*func)(void *), void *arg, void *st
 
     OS_InitContext(&thread->context, func, (void *) ((u32) stack - sizeof(u32)));
 
-    thread->context.r[0] = (u32) arg;
+    thread->context.r[0] = arg;
     thread->context.lr   = (u32) OS_ExitThread;
 
     MIi_CpuClear32(0, (void *) ((u32) stack - stackSize + sizeof(u32)), stackSize - sizeof(u32) * 2);

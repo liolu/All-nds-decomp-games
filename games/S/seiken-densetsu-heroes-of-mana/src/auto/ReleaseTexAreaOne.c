@@ -1,26 +1,19 @@
 /* compiler: 2.0/sp1p5 -profile */
-typedef struct Blk {
-    void *key;
-    unsigned int size : 30;
-    unsigned int used : 1;
-    unsigned int hi : 1;
-    struct Blk *next;
-} Blk;
+#include "game_state.h"
 extern void OS_FreeToHeap(int, int, void *);
-extern void *data_ov000_0204d468;
 
-void ReleaseTexAreaOne(void *key) {
-    Blk *p;
-    Blk *q;
-    Blk *n;
-    p = *(Blk **) ((unsigned char *) data_ov000_0204d468 + 0x270);
+void ReleaseTexAreaOne(void *addr) {
+    TexBlock *p;
+    TexBlock *q;
+    TexBlock *n;
+    p = gBattle->texBlocks;
     if (p != 0) {
         do {
-            if (p->used == 0 || p->key != key) {
+            if (p->used == 0 || p->addr != addr) {
                 p = p->next;
             } else {
                 p->used = 0;
-                q       = *(Blk **) ((unsigned char *) data_ov000_0204d468 + 0x270);
+                q       = gBattle->texBlocks;
                 n       = q->next;
                 if (n != 0) {
                     do {
@@ -28,7 +21,7 @@ void ReleaseTexAreaOne(void *key) {
                             q = n;
                             n = n->next;
                         } else {
-                            q->size = q->size + n->size;
+                            q->size += n->size;
                             q->next = n->next;
                             if (n != 0) {
                                 OS_FreeToHeap(0, -1, n);

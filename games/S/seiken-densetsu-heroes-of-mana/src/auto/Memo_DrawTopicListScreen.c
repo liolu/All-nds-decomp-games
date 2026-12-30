@@ -1,33 +1,33 @@
 #include "m2c.h"
 
-M2C_UNK Memo_CopyMainOam(M2C_UNK, M2C_UNK);      /* extern */
-M2C_UNK Memo_ClearOam();                      /* extern */
-M2C_UNK Memo_DrawAnimSprite(M2C_UNK, M2C_UNK, s32, M2C_UNK); /* extern */
-u32 Memo_AddBarSprites(M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-s32 Memo_IsButtonActive(M2C_UNK);                   /* extern */
-M2C_UNK Memo_CaptureScreenToObjVram(M2C_UNK *, s32, u32);   /* extern */
-M2C_UNK Memo_DrawScrollbar(M2C_UNK *);             /* extern */
-M2C_UNK Memo_DrawHeaderTabs();                      /* extern */
-M2C_UNK Memo_DrawTopicRows(u32);                   /* extern */
-extern M2C_UNK data_ov117_020ec7f8;
-extern M2C_UNK data_ov117_020ece44;
+s32 Memo_CopyMainOam(s32, s32);
+s32 Memo_ClearOam();
+s32 Memo_DrawAnimSprite(s32, s32, s32, s32);
+u32 Memo_AddBarSprites(s32, s32, s32);
+s32 Memo_IsButtonActive(s32);
+s32 Memo_CaptureScreenToObjVram(s32 *, s32, u32);
+s32 Memo_DrawScrollbar(s32 *);
+s32 Memo_DrawHeaderTabs();
+s32 Memo_DrawTopicRows(u32);
+extern s32 sMemoTopicList[];
+extern M2C_UNK sMemoTopicScroll;
 typedef struct {
     u32 a : 25;
     u32 b : 1;
     u32 r : 6;
-} B_data_ov117_020ed4c0;
+} RedrawFlags;
 typedef struct {
     u8 pad[0xaac];
-    B_data_ov117_020ed4c0 f;
-} D_data_ov117_020ed4c0;
-extern D_data_ov117_020ed4c0 data_ov117_020ed4c0;
+    RedrawFlags f;
+} ListWork;
+extern ListWork sMemoWork;
 
 void Memo_DrawTopicListScreen(void) {
-    u32 temp_r2;
-    u32 var_r0;
+    u32 pendingFlag;
+    u32 barShown;
 
-    M2C_FIELD(&data_ov117_020ed4c0, s32 *, 0) = 1;
-    M2C_FIELD(&data_ov117_020ed4c0, s32 *, 8) = 1;
+    *(s32 *) &sMemoWork     = 1;
+    ((s32 *) &sMemoWork)[2] = 1;
     Memo_ClearOam();
     Memo_DrawHeaderTabs();
     Memo_DrawAnimSprite(0xF4, 0x2C, Memo_IsButtonActive(0x38) + 0xF, 0);
@@ -35,18 +35,18 @@ void Memo_DrawTopicListScreen(void) {
     Memo_DrawAnimSprite(0xC, 0x2C, Memo_IsButtonActive(0x44) + 0x3E, 0);
     Memo_DrawAnimSprite(0xC, 0x44, Memo_IsButtonActive(0x45) + 0x40, 0);
     Memo_DrawAnimSprite(0xC, 0x5C, Memo_IsButtonActive(0x46) + 0x42, 0);
-    Memo_DrawScrollbar(&data_ov117_020ece44);
-    var_r0 = (u32) (M2C_FIELD(&data_ov117_020ec7f8, s32 *, 0x654) << 0x17) >> 0x1F;
-    if (var_r0 != 0) {
+    Memo_DrawScrollbar(&sMemoTopicScroll);
+    barShown = GET_BITS(sMemoTopicList[0x654 / 4], 8, 1);
+    if (barShown != 0) {
         Memo_AddBarSprites(0, 0x10, 0);
-        var_r0 = Memo_AddBarSprites(0, 0xA0, 0x100);
+        barShown = Memo_AddBarSprites(0, 0xA0, 0x100);
     }
-    Memo_DrawTopicRows(var_r0);
+    Memo_DrawTopicRows(barShown);
     Memo_CopyMainOam(0, 0x400);
-    temp_r2 = data_ov117_020ed4c0.f.b;
-    if (temp_r2 == 0) {
+    pendingFlag = sMemoWork.f.b;
+    if (pendingFlag == 0) {
         return;
     }
-    data_ov117_020ed4c0.f.b = 0;
-    Memo_CaptureScreenToObjVram((s32 *) (void *) &data_ov117_020ed4c0, *(s32 *) (void *) &data_ov117_020ed4c0.f, temp_r2);
+    sMemoWork.f.b = 0;
+    Memo_CaptureScreenToObjVram((s32 *) &sMemoWork, *(s32 *) &sMemoWork.f, pendingFlag);
 }

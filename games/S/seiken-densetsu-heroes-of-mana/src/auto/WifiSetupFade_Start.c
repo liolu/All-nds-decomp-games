@@ -1,45 +1,38 @@
 /* compiler: 1.2/sp3 */
+#include "hwregs.h"
 #include "m2c.h"
-
-typedef struct Slot {
-    s32 h;
-    s16 f4;
-    s16 f6;
-    s8 f8;
-    u8 f9;
-    u8 pad[2];
-} Slot;
+#include "ov123_state.h"
 
 extern u8 data_ov123_020d3ccc[];
-extern Slot *data_ov123_020dfbe0;
+extern FadeWork *sFade;
 extern u8 WifiSetupFade_BrightnessTask;
 void G2x_SetBlendBrightness_(s32, s32, s32);
 s32 WifiSetupTask_Create(s32, void *, void *, s32);
 
-s32 WifiSetupFade_Start(s8 arg0, s32 arg1, s32 arg2, s16 arg3) {
-    u8 sp[4];
-    Slot *p;
-    sp[0] = data_ov123_020d3ccc[0];
-    sp[1] = data_ov123_020d3ccc[1];
-    sp[2] = data_ov123_020d3ccc[2];
-    sp[3] = data_ov123_020d3ccc[3];
-    if (arg1 == 1) {
-        p = data_ov123_020dfbe0;
+s32 WifiSetupFade_Start(s8 type, s32 screen, s32 planes, s16 frames) {
+    u8 typeTable[4];
+    FadeWork *p;
+    typeTable[0] = data_ov123_020d3ccc[0];
+    typeTable[1] = data_ov123_020d3ccc[1];
+    typeTable[2] = data_ov123_020d3ccc[2];
+    typeTable[3] = data_ov123_020d3ccc[3];
+    if (screen == 1) {
+        p = sFade;
     } else {
-        p = data_ov123_020dfbe0 + 1;
+        p = sFade + 1;
     }
-    if (p->f9 != 0) {
+    if (p->active != 0) {
         return 0;
     }
-    if (arg1 == 1) {
-        G2x_SetBlendBrightness_(0x04001050, arg2, (s8) sp[arg0]);
+    if (screen == 1) {
+        G2x_SetBlendBrightness_(REG_DB_BLDCNT_ADDR, planes, (s8) typeTable[type]);
     } else {
-        G2x_SetBlendBrightness_(0x04000050, arg2, (s8) sp[arg0]);
+        G2x_SetBlendBrightness_(REG_BLDCNT_ADDR, planes, (s8) typeTable[type]);
     }
-    p->h  = WifiSetupTask_Create(1, &WifiSetupFade_BrightnessTask, p, 0xC8);
-    p->f4 = 0;
-    p->f8 = arg0;
-    p->f6 = arg3;
-    p->f9 = 1;
+    p->task         = WifiSetupTask_Create(1, &WifiSetupFade_BrightnessTask, p, 0xC8);
+    p->frame        = 0;
+    p->fadeType_s8  = type;
+    p->duration_s16 = frames;
+    p->active       = 1;
     return 1;
 }

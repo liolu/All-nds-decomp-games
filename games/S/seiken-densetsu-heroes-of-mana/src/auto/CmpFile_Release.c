@@ -1,11 +1,12 @@
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-M2C_UNK MSL_OperatorDeleteArray(s32);                         /* extern */
+s32 MSL_OperatorDeleteArray(s32);
 
-void CmpFile_Release(void *arg0, s32 arg1) {
-    if (arg1 == 1) {
-        MSL_OperatorDeleteArray(M2C_FIELD(arg0, s32 *, 8));
+void CmpFile_Release(CmpFile *self, s32 freeBuffer) {
+    if (freeBuffer == 1) {
+        MSL_OperatorDeleteArray(self->data);
     }
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+    self->size = 0;
+    self->data = 0;
 }

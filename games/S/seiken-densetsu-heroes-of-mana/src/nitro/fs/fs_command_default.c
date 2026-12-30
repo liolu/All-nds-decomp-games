@@ -8,8 +8,8 @@ typedef unsigned char u8;
 int FSi_StrNICmp(const char *a, const char *b, u32 len) {
     u32 i;
     for (i = 0; i < len; ++i) {
-        u32 c = (u32) (*(u8 *) (a + i) - 'A');
-        u32 d = (u32) (*(u8 *) (b + i) - 'A');
+        u32 c = *(u8 *) (a + i) - 'A';
+        u32 d = *(u8 *) (b + i) - 'A';
         if (c <= 'Z' - 'A') {
             c += 'a' - 'A';
         }

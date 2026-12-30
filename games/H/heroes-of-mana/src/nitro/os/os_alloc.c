@@ -1,26 +1,26 @@
 #include "m2c.h"
 
-void *DLAddFront(void **arg0, void *arg1) {
-    M2C_FIELD(arg1, void ***, 4) = arg0;
-    M2C_FIELD(arg1, s32 *, 0)    = 0;
-    if (arg0 != NULL) {
-        *arg0 = arg1;
+void *DLAddFront(void **list, void *cell) {
+    M2C_FIELD(cell, void ***, 4) = list;
+    M2C_FIELD(cell, s32 *, 0)    = 0;
+    if (list != NULL) {
+        *list = cell;
     }
-    return arg1;
+    return cell;
 }
 
-void **DLExtract(void **arg0, void *arg1) {
-    void **temp_r3;
-    void *temp_r2;
+void **DLExtract(void **list, void *cell) {
+    void **prev;
+    void *next;
 
-    temp_r3 = M2C_FIELD(arg1, void ***, 4);
-    if (temp_r3 != NULL) {
-        *temp_r3 = M2C_FIELD(arg1, void **, 0);
+    prev = M2C_FIELD(cell, void ***, 4);
+    if (prev != NULL) {
+        *prev = M2C_FIELD(cell, void **, 0);
     }
-    temp_r2 = M2C_FIELD(arg1, void **, 0);
-    if (temp_r2 == NULL) {
-        return M2C_FIELD(arg1, void ***, 4);
+    next = M2C_FIELD(cell, void **, 0);
+    if (next == NULL) {
+        return M2C_FIELD(cell, void ***, 4);
     }
-    M2C_FIELD(temp_r2, void ***, 4) = (void **) M2C_FIELD(arg1, void ***, 4);
-    return arg0;
+    M2C_FIELD(next, void ***, 4) = (void **) M2C_FIELD(cell, void ***, 4);
+    return list;
 }

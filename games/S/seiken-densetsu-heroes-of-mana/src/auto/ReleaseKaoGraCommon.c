@@ -1,10 +1,10 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-M2C_UNK ReleaseKaoGraCommonSub(s32);                   /* extern */
-extern void *data_ov000_0204d468;
+s32 ReleaseKaoGraCommonSub(s32);
 
 void ReleaseKaoGraCommon(void) {
-    ReleaseKaoGraCommonSub(M2C_FIELD(data_ov000_0204d468, s32 *, 0x4D4));
-    M2C_FIELD(data_ov000_0204d468, s32 *, 0x4D4) = 0;
+    ReleaseKaoGraCommonSub(gBattle->faceGfx);
+    gBattle->faceGfx = 0;
 }

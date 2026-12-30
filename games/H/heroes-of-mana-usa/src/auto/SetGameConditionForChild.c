@@ -3,10 +3,10 @@
 s32 SetTrsDataFirst(s32 *);
 void SetBigTrans(s32, s32, s32, s32);
 
-extern s32 data_ov003_020aea88[];
+extern s32 gTensouBuffers[];
 void SetGameConditionForChild(void) {
-    s32 sp0;
-    s32 v                  = SetTrsDataFirst(&sp0);
-    data_ov003_020aea88[1] = v;
-    SetBigTrans(v, sp0, 1, 1);
+    s32 size;
+    s32 v             = SetTrsDataFirst(&size);
+    gTensouBuffers[1] = v;
+    SetBigTrans(v, size, 1, 1);
 }

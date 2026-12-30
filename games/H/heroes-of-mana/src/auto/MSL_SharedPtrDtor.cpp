@@ -3,9 +3,9 @@
 
 extern "C" void _ZNSt3tr16detail25shared_ptr_deleter_common7releaseEv(void *);
 
-extern "C" void *MSL_SharedPtrDtor(void *arg0) throw() {
-    if (((s32 *) arg0)[1] != 0) {
-        _ZNSt3tr16detail25shared_ptr_deleter_common7releaseEv((void *) ((s32 *) arg0)[1]);
+extern "C" void *MSL_SharedPtrDtor(void *sharedPtr) throw() {
+    if (((s32 *) sharedPtr)[1] != 0) {
+        _ZNSt3tr16detail25shared_ptr_deleter_common7releaseEv((void *) ((s32 *) sharedPtr)[1]);
     }
-    return arg0;
+    return sharedPtr;
 }

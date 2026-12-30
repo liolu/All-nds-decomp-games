@@ -1,6 +1,6 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
-extern u8 data_ov123_020e2048[];
+extern u8 sTransportInfo[];
 typedef struct Ent {
     u8 p0[0xc];
     u32 w[4];
@@ -12,23 +12,23 @@ typedef struct Ent {
 } Ent;
 void DWCi_ResetTransportChannel(s32 idx) {
     Ent *t;
-    if (*(u8 **) data_ov123_020e2048 == 0) {
+    if (*(u8 **) sTransportInfo == 0) {
         return;
     }
-    t           = (Ent *) *(u8 **) data_ov123_020e2048;
+    t           = (Ent *) *(u8 **) sTransportInfo;
     t[idx].w[0] = 0;
-    t           = (Ent *) *(u8 **) data_ov123_020e2048;
+    t           = (Ent *) *(u8 **) sTransportInfo;
     t[idx].w[1] = 0;
-    t           = (Ent *) *(u8 **) data_ov123_020e2048;
+    t           = (Ent *) *(u8 **) sTransportInfo;
     t[idx].w[2] = 0;
-    t           = (Ent *) *(u8 **) data_ov123_020e2048;
+    t           = (Ent *) *(u8 **) sTransportInfo;
     t[idx].w[3] = 0;
-    t           = (Ent *) *(u8 **) data_ov123_020e2048;
+    t           = (Ent *) *(u8 **) sTransportInfo;
     t[idx].b1c  = 0;
-    t           = (Ent *) *(u8 **) data_ov123_020e2048;
+    t           = (Ent *) *(u8 **) sTransportInfo;
     if (t[idx].b1d != 0) {
         t[idx].b1d = 1;
     }
-    t          = (Ent *) *(u8 **) data_ov123_020e2048;
+    t          = (Ent *) *(u8 **) sTransportInfo;
     t[idx].h22 = 0;
 }

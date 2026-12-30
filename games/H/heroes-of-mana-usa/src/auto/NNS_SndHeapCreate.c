@@ -1,32 +1,32 @@
 /* compiler: 1.2/sp3  */
 #include "m2c.h"
 
-M2C_UNK NNS_FndDestroyFrmHeap(s32);                 /* extern */
-s32 SndHeap_InitHeap(u32, s32);                        /* extern */
-s32 NNS_FndCreateFrmHeapEx(s32, s32, M2C_UNK);               /* extern */
+s32 NNS_FndDestroyFrmHeap(s32);
+s32 SndHeap_InitHeap(u32, s32);
+s32 NNS_FndCreateFrmHeapEx(s32, s32, s32);
 
-u32 NNS_SndHeapCreate(s32 arg0, s32 arg1) {
-    s32 temp_r0_2;
-    u32 temp_r0;
-    u32 temp_r1;
-    u32 temp_r5;
+u32 NNS_SndHeapCreate(s32 startAddress, s32 size) {
+    s32 frameHeap;
+    u32 endAddress;
+    u32 restSize;
+    u32 heap;
 
-    temp_r0 = arg0 + arg1;
-    temp_r5 = (arg0 + 3) & ~3;
-    if (temp_r5 > temp_r0) {
+    endAddress = startAddress + size;
+    heap       = (startAddress + 3) & ~3;
+    if (heap > endAddress) {
         return 0U;
     }
-    temp_r1 = temp_r0 - temp_r5;
-    if (temp_r1 < 0x10U) {
+    restSize = endAddress - heap;
+    if (restSize < 0x10U) {
         return 0U;
     }
-    temp_r0_2 = NNS_FndCreateFrmHeapEx(temp_r5 + 0x10, temp_r1 - 0x10, 0);
-    if (temp_r0_2 == 0) {
+    frameHeap = NNS_FndCreateFrmHeapEx(heap + 0x10, restSize - 0x10, 0);
+    if (frameHeap == 0) {
         return 0U;
     }
-    if (SndHeap_InitHeap(temp_r5, temp_r0_2) != 0) {
-        return temp_r5;
+    if (SndHeap_InitHeap(heap, frameHeap) != 0) {
+        return heap;
     }
-    NNS_FndDestroyFrmHeap(temp_r0_2);
+    NNS_FndDestroyFrmHeap(frameHeap);
     return 0U;
 }

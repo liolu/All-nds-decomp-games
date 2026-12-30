@@ -1,9 +1,6 @@
 #include "m2c.h"
-
-extern M2C_UNK data_ov122_02062394;
+#include "ov122_state.h"
 
 void Wifi_StepRandom(void) {
-    M2C_FIELD(&data_ov122_02062394, s32 *, 4) =
-        (s32) ((M2C_FIELD(&data_ov122_02062394, s32 *, 8) * M2C_FIELD(&data_ov122_02062394, s32 *, 4)) +
-               M2C_FIELD(&data_ov122_02062394, s32 *, 0xC));
+    sWifiRandom.value = (sWifiRandom.multiplier * sWifiRandom.value) + sWifiRandom.increment;
 }

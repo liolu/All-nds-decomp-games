@@ -1,51 +1,52 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK __msl_assertion_failed(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
-s32 ArrayLength(s32);                       /* extern */
-s32 gpiSendData(M2C_UNK, s32, s32, s32, M2C_UNK *, s32 *, M2C_UNK *); /* extern */
-s32 gpiAppendStringToBufferLen(M2C_UNK, void *, s32, s32); /* extern */
+s32 __msl_assertion_failed(s32 *, s32 *, s32, s32);
+s32 ArrayLength(s32);
+s32 gpiSendData(s32, s32, s32, s32, s32 *, s32 *, s32 *);
+s32 gpiAppendStringToBufferLen(s32, void *, s32, s32);
 extern M2C_UNK data_ov123_020da0e4;
 extern M2C_UNK data_ov123_020da1e0;
-extern M2C_UNK data_ov123_020da204;
+extern M2C_UNK kGpPeerSendTag;
 
-s32 gpiSendOrBufferStringLen(M2C_UNK arg0, void *arg1, s32 arg2, s32 arg3) {
-    M2C_UNK spC;
-    s32 sp10;
-    s32 temp_r0;
-    s32 temp_r0_2;
-    s32 var_r6;
-    s32 var_r7;
+s32 gpiSendOrBufferStringLen(s32 connection, void *peer, s32 string, s32 length) {
+    s32 connClosed;
+    s32 sent;
+    s32 result;
+    s32 result2;
+    s32 total;
+    s32 remaining;
 
-    var_r7 = arg3;
-    if (M2C_FIELD(arg1, s32 *, 0x28) == 0) {
+    remaining = length;
+    if (M2C_FIELD(peer, s32 *, 0x28) == 0) {
         __msl_assertion_failed(&data_ov123_020da1e0, &data_ov123_020da0e4, 0, 0xFB);
     }
-    var_r6 = 0;
-    if (var_r7 == 0) {
+    total = 0;
+    if (remaining == 0) {
         return 0;
     }
-    if (((M2C_FIELD(arg1, s32 *, 0x30) - M2C_FIELD(arg1, s32 *, 0x34)) == 0) &&
-        (ArrayLength(M2C_FIELD(arg1, s32 *, 0x38)) == 0)) {
+    if (((M2C_FIELD(peer, s32 *, 0x30) - M2C_FIELD(peer, s32 *, 0x34)) == 0) &&
+        (ArrayLength(M2C_FIELD(peer, s32 *, 0x38)) == 0)) {
     loop_7:
-        temp_r0_2 = gpiSendData(arg0, M2C_FIELD(arg1, s32 *, 8), arg2 + var_r6, var_r7, &spC, &sp10, &data_ov123_020da204);
-        if (temp_r0_2 != 0) {
-            return temp_r0_2;
+        result2 =
+            gpiSendData(connection, M2C_FIELD(peer, s32 *, 8), string + total, remaining, &connClosed, &sent, &kGpPeerSendTag);
+        if (result2 != 0) {
+            return result2;
         }
-        if (sp10 != 0) {
-            var_r6 += sp10;
-            var_r7 -= sp10;
+        if (sent != 0) {
+            total += sent;
+            remaining -= sent;
         }
-        if ((sp10 == 0) || (var_r7 == 0)) {
+        if ((sent == 0) || (remaining == 0)) {
             goto block_13;
         }
         goto loop_7;
     }
 block_13:
-    if (var_r7 != 0) {
-        temp_r0 = gpiAppendStringToBufferLen(arg0, arg1 + 0x28, arg2 + var_r6, var_r7);
-        if (temp_r0 != 0) {
-            return temp_r0;
+    if (remaining != 0) {
+        result = gpiAppendStringToBufferLen(connection, peer + 0x28, string + total, remaining);
+        if (result != 0) {
+            return result;
         }
     }
     return 0;

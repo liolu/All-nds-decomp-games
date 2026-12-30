@@ -1,38 +1,38 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-extern u8 data_ov123_020df53c[];
-extern u32 data_ov123_020df204;
-extern u32 data_ov123_020df1f0;
+extern u8 sDhcpSendBuf[];
+extern u32 sRequestedIp;
+extern u32 sDhcpServerId;
 u8 *dhcp_setcommon(u8 *, s32, s32 *);
 s32 pad_mem(s32, u32, u8 *, u32);
 u32 CPS_SocWrite(u8 *, u32);
 
-s32 dhcp_send_request(s32 arg0) {
-    u8 *r4;
-    s32 sp0;
-    u8 *ip;
-    s32 t;
+s32 dhcp_send_request(s32 requestType) {
+    u8 *packet;
+    s32 xid;
+    u8 *option;
+    s32 length;
 
-    r4 = data_ov123_020df53c + 0x2a;
-    ip = dhcp_setcommon(r4, 3, &sp0);
-    if (arg0 == 0) {
-        ip[0]  = 0x32;
-        ip[1]  = 4;
-        ip[2]  = (u8) ((u16) (data_ov123_020df204 >> 16) >> 8);
-        ip[3]  = (u8) (data_ov123_020df204 >> 16);
-        ip[4]  = (u8) ((u16) data_ov123_020df204 >> 8);
-        ip[5]  = (u8) data_ov123_020df204;
-        ip[6]  = 0x36;
-        ip[7]  = 4;
-        ip[8]  = (u8) ((u16) (data_ov123_020df1f0 >> 16) >> 8);
-        ip[9]  = (u8) (data_ov123_020df1f0 >> 16);
-        ip[10] = (u8) ((u16) data_ov123_020df1f0 >> 8);
-        ip[11] = (u8) data_ov123_020df1f0;
-        ip     = ip + 0xc;
+    packet = sDhcpSendBuf + 0x2a;
+    option = dhcp_setcommon(packet, 3, &xid);
+    if (requestType == 0) {
+        option[0]  = 0x32;
+        option[1]  = 4;
+        option[2]  = (u8) ((u16) (sRequestedIp >> 16) >> 8);
+        option[3]  = (u8) (sRequestedIp >> 16);
+        option[4]  = (u8) ((u16) sRequestedIp >> 8);
+        option[5]  = (u8) sRequestedIp;
+        option[6]  = 0x36;
+        option[7]  = 4;
+        option[8]  = (u8) ((u16) (sDhcpServerId >> 16) >> 8);
+        option[9]  = (u8) (sDhcpServerId >> 16);
+        option[10] = (u8) ((u16) sDhcpServerId >> 8);
+        option[11] = (u8) sDhcpServerId;
+        option += 0xc;
     }
-    ip[0] = 0xff;
-    t     = pad_mem(0, 0x12c, ip + 1, (u32) (ip + 1) - (u32) r4);
-    CPS_SocWrite(r4, (u32) t - (u32) r4);
-    return sp0;
+    option[0] = 0xff;
+    length    = pad_mem(0, 0x12c, option + 1, (u32) (option + 1) - (u32) packet);
+    CPS_SocWrite(packet, (u32) length - (u32) packet);
+    return xid;
 }

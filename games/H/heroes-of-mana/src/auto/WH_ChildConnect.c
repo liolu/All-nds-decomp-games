@@ -15,11 +15,11 @@ typedef struct WHState {
     s32 mode;
 } WHState;
 
-extern WHState data_ov003_020b6440;
-extern u8 data_ov003_020ae3f4[];
-extern u8 data_ov003_020ae40c[];
-extern u8 data_ov003_020b6520[];
-extern u8 data_ov003_020ae9a8[];
+extern WHState gWhWork;
+extern u8 sMsgRecvBufferSize[];
+extern u8 sMsgSendBufferSize[];
+extern u8 sBssDesc[];
+extern u8 sFmtUnknownConnectMode[];
 void OS_Terminate(void);
 void WH_ChangeSysState(s32);
 s32 WH_StateInSetChildWEPKey(void);
@@ -29,28 +29,28 @@ void DC_FlushRange(void *, u32);
 void DC_WaitWriteBufferEmpty(void);
 
 s32 WH_ChildConnect(s32 mode, u8 *bss) {
-    (void) (data_ov003_020b6440.sysState == 1 || (OS_Terminate(), 0));
-    data_ov003_020b6440.size30 = 0x480;
-    data_ov003_020b6440.size28 = 0x100;
-    if (data_ov003_020b6440.trace != NULL) {
-        data_ov003_020b6440.trace(data_ov003_020ae3f4, data_ov003_020b6440.size30);
+    (void) (gWhWork.sysState == 1 || (OS_Terminate(), 0));
+    gWhWork.size30 = 0x480;
+    gWhWork.size28 = 0x100;
+    if (gWhWork.trace != NULL) {
+        gWhWork.trace(sMsgRecvBufferSize, gWhWork.size30);
     }
-    if (data_ov003_020b6440.trace != NULL) {
-        data_ov003_020b6440.trace(data_ov003_020ae40c, data_ov003_020b6440.size28);
+    if (gWhWork.trace != NULL) {
+        gWhWork.trace(sMsgSendBufferSize, gWhWork.size28);
     }
-    data_ov003_020b6440.mode = mode;
+    gWhWork.mode = mode;
     WH_ChangeSysState(3);
     if (mode == 1 || mode == 3 || mode == 5) {
-        MI_CpuCopy8(bss, data_ov003_020b6520, 0xc0);
-        DC_FlushRange(data_ov003_020b6520, 0xc0);
+        MI_CpuCopy8(bss, sBssDesc, 0xc0);
+        DC_FlushRange(sBssDesc, 0xc0);
         DC_WaitWriteBufferEmpty();
-        if (data_ov003_020b6440.wepKey != 0) {
+        if (gWhWork.wepKey != 0) {
             return WH_StateInSetChildWEPKey();
         }
         return WH_StateInStartChild();
     }
-    if (data_ov003_020b6440.trace != NULL) {
-        data_ov003_020b6440.trace(data_ov003_020ae9a8, mode);
+    if (gWhWork.trace != NULL) {
+        gWhWork.trace(sFmtUnknownConnectMode, mode);
     }
     return 0;
 }

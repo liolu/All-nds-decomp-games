@@ -27,11 +27,11 @@ void MI_CpuFill8(void *, s32, s32);
 void MI_CpuCopy8(void *, void *, s32);
 s8 DWCi_BACKUPlConvMaskCidr(void *);
 void WifiSetupNet_SaveSlot(u8);
-extern G *data_ov123_020e46d0;
+extern G *sNetData;
 
 void WifiSetupNet_CommitEdit(void) {
-    Cur *c  = &data_ov123_020e46d0->cur;
-    S *slot = (S *) ((u8 *) data_ov123_020e46d0 + (c->f4 << 8));
+    Cur *c  = &sNetData->cur;
+    S *slot = (S *) ((u8 *) sNetData + (c->f4 << 8));
     *slot   = c->s;
     if (c->f5 != 0) {
         MI_CpuFill8(slot->c0, 0, 4);

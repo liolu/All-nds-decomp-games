@@ -1,65 +1,42 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
-typedef struct {
-    u32 pad : 11;
-    u32 idx : 8;
-} Y;
-typedef struct {
-    u32 pad : 18;
-    u32 kind : 5;
-} Z;
-typedef struct {
-    u32 w0;
+typedef struct AttackType {
+    u32 unk_0;
     u32 type : 6;
-} X;
-typedef struct {
-    u32 flag : 1;
-    u8 pad[0xE0];
-    X *x;
-    Y *y;
-    u8 pad2[0x40 - 0x30 + 0x20];
-} O;
-typedef struct {
-    u8 pad[0x10];
-    Z *tab;
-} G;
-typedef struct {
-    u8 pad[0x2C];
-    u16 h : 1;
-} O2;
-s32 GetFriendOfAbnormalInSite(void *);
-s32 GetFriendOfHalfHPInSite(void *);
-s32 is_thereEnemyInSite(void *, u32);
-extern G *data_02038538;
-s32 GetEnemyInSite(O *o) {
-    s32 r2;
-    Y *y;
-    X *x;
-    y = o->y;
-    if (y == NULL) {
+} AttackType;
+s32 GetFriendOfAbnormalInSite(Unit *);
+s32 GetFriendOfHalfHPInSite(Unit *);
+s32 is_thereEnemyInSite(Unit *, u32);
+s32 GetEnemyInSite(Unit *unit) {
+    s32 kind;
+    UnitStatus *status;
+    AttackType *attack;
+    status = unit->status;
+    if (status == NULL) {
         return -1;
     }
-    if (o->flag == 0) {
+    if (!unit->active) {
         return -1;
     }
-    x  = o->x;
-    r2 = 2;
-    if (x != NULL) {
-        if (x->type == 0x15) {
-            r2 = 0;
-        } else if (x->type == 0x16) {
-            r2 = 1;
+    attack = (AttackType *) unit->attackParam;
+    kind   = 2;
+    if (attack != NULL) {
+        if (attack->type == 0x15) {
+            kind = 0;
+        } else if (attack->type == 0x16) {
+            kind = 1;
         }
     }
-    switch (r2) {
+    switch (kind) {
         case 0:
-            return GetFriendOfHalfHPInSite(o);
+            return GetFriendOfHalfHPInSite(unit);
         case 1:
-            return GetFriendOfAbnormalInSite(o);
+            return GetFriendOfAbnormalInSite(unit);
         default:
-            if (((Z *) ((u8 *) (data_02038538->tab + y->idx) + 8))->kind == 4) {
-                return is_thereEnemyInSite(o, ((O2 *) o)->h ^ 1);
+            if (gGameData->conditions->entries[status->condition].effectClass == 4) {
+                return is_thereEnemyInSite(unit, unit->isEnemy ^ 1);
             }
-            return is_thereEnemyInSite(o, ((O2 *) o)->h);
+            return is_thereEnemyInSite(unit, unit->isEnemy);
     }
 }

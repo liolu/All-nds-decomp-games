@@ -1,33 +1,33 @@
 #include "m2c.h"
 
-struct VA {
+struct ResourceList {
     virtual void f0();
     virtual void f1();
-    virtual s32 f2(s32);
+    virtual s32 SetData(s32);
     virtual void f3();
     virtual void f4();
-    virtual s32 f5();
-    virtual s32 f6(s32);
+    virtual s32 GetAnimCount();
+    virtual s32 GetAnim(s32);
 };
 
 extern "C" {
 void SpriteAnim_SetFrameClamped(void *, s32);
 void SpriteAnim_RefreshCell(void *);
 
-void SpriteAnim_ForceAnim(u8 *arg0, s32 arg1) {
-    s32 r;
+void SpriteAnim_ForceAnim(u8 *anim, s32 animNo) {
+    s32 animData;
     volatile s32 zero;
 
-    if (arg1 >= ((VA *) (arg0 + 4))->f5()) {
+    if (animNo >= ((ResourceList *) (anim + 4))->GetAnimCount()) {
         return;
     }
-    r = ((VA *) (arg0 + 4))->f6(arg1);
-    if (((VA *) (arg0 + 0x28))->f2(r) != 1) {
+    animData = ((ResourceList *) (anim + 4))->GetAnim(animNo);
+    if (((ResourceList *) (anim + 0x28))->SetData(animData) != 1) {
         return;
     }
-    *(s32 *) (arg0 + 0x38) = arg1;
+    *(s32 *) (anim + 0x38) = animNo;
     zero                   = 0;
-    SpriteAnim_SetFrameClamped(arg0, 0);
-    SpriteAnim_RefreshCell(arg0);
+    SpriteAnim_SetFrameClamped(anim, 0);
+    SpriteAnim_RefreshCell(anim);
 }
 }

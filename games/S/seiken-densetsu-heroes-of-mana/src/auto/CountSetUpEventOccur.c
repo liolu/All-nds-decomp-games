@@ -1,17 +1,9 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
-typedef struct N {
-    u32 pad;
-    struct N *next;
-} N;
-typedef struct {
-    u8 pad[0x1ac];
-    N *head;
-} W;
-extern W *data_ov000_0204d468;
 s32 CountSetUpEventOccur(void) {
-    s32 n = 0;
-    N *p  = data_ov000_0204d468->head;
+    s32 n         = 0;
+    SetupEvent *p = gBattle->setupEvents;
     if (p != NULL) {
         do {
             p = p->next;

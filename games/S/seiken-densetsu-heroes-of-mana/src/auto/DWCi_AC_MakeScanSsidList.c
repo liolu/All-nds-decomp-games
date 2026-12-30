@@ -10,19 +10,19 @@ typedef struct {
 } E;
 extern u8 DWCi_AC_AddUserSsids(u8 *);
 extern void MI_CpuCopy8(void *, void *, s32);
-extern u8 data_ov123_020d08d0[];
+extern u8 kFreeSpotSsid[];
 u8 DWCi_AC_MakeScanSsidList(u8 *o) {
     u8 n;
     E *e = (E *) (o + 0x300);
     u32 k;
     n = DWCi_AC_AddUserSsids(o);
-    e = e + n;
-    k = (u32) (*(u8 *) (o + 0xd0c) << 28) >> 28;
+    e += n;
+    k = GET_BITS(*(u8 *) (o + 0xd0c), 0, 4);
     if (k == 0 || k == 6) {
-        MI_CpuCopy8(data_ov123_020d08d0, e->d, 8);
+        MI_CpuCopy8(kFreeSpotSsid, e->d, 8);
         e->b = 8;
         e->a = 8;
-        n    = n + 1;
+        n += 1;
     }
     return n;
 }

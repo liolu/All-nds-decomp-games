@@ -1,16 +1,16 @@
 /* compiler: 2.0/sp1p5 -profile */
-extern void *data_ov003_020aa928[5];
+extern void *gTensouBuffers[5];
 extern void OS_FreeToHeap(int, int, void *);
 void ReleaseTrsData(void) {
     int i;
     for (i = 0; i < 5; i++) {
-        void *p = data_ov003_020aa928[i];
+        void *p = gTensouBuffers[i];
         if (p != 0) {
             if (p != 0) {
                 OS_FreeToHeap(0, -1, p);
-                data_ov003_020aa928[i] = 0;
+                gTensouBuffers[i] = 0;
             }
-            data_ov003_020aa928[i] = 0;
+            gTensouBuffers[i] = 0;
         }
     }
 }

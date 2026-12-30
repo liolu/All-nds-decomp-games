@@ -16,6 +16,9 @@ grep calcDamage docs/fonctions/fonctions.tsv   # adresse ici, puis adresse en Eu
 
 ## Les structures à connaître
 
+Les champs sont les mêmes dans les trois versions : voir la fiche
+[Structures du jeu](../../../../H/heroes-of-mana/docs/fonctions/structures.md).
+
 | Pointeur ou table | Europe | Ici |
 | --- | --- | --- |
 | Base de données | `0x0203673c` | `0x0203673c` |

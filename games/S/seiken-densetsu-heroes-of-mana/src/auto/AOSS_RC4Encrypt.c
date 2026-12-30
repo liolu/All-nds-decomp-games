@@ -3,12 +3,12 @@
 
 s32 AOSS_ArcfourByte(void *p);
 
-void AOSS_RC4Encrypt(void *arg0, u8 *out, u8 *in, u32 n) {
+void AOSS_RC4Encrypt(void *rc4State, u8 *out, u8 *in, u32 n) {
     u32 i;
     u8 r;
 
     for (i = 0; i < n; i++) {
-        r      = (u8) AOSS_ArcfourByte(arg0);
+        r      = (u8) AOSS_ArcfourByte(rc4State);
         out[i] = r ^ in[i];
     }
 }

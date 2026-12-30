@@ -1,19 +1,19 @@
+#include "game_state.h"
 #include "m2c.h"
 
-M2C_UNK EquipItem(M2C_UNK, M2C_UNK);      /* extern */
-extern void *data_ov000_02051548;
+s32 EquipItem(s32, s32);
 
 void Scenario66_ResetHeroEquipment(void) {
     s32 *obj;
     u32 flags;
 
-    if ((s32) M2C_FIELD(data_ov000_02051548, s32 *, 0x90) >= 4) {
+    if ((s32) gBattle->storyProgress >= 4) {
         return;
     }
     EquipItem(6, -1);
     EquipItem(6, -2);
     EquipItem(6, -3);
-    obj   = data_ov000_02051548;
+    obj   = (u8 *) gBattle;
     flags = M2C_FIELD(obj, u32 *, 0x8C) & 0x800000;
     if (M2C_FIELD(obj, s32 *, 0x90) != 3) {
         return;

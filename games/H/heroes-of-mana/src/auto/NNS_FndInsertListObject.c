@@ -30,7 +30,7 @@ void NNS_FndInsertListObject(L *l, s32 prev, s32 n) {
         *(s32 *) (prev + l->off) = n;
         {
             u16 *c = &l->cnt;
-            *c     = *c + 1;
+            *c += 1;
         }
     }
 }

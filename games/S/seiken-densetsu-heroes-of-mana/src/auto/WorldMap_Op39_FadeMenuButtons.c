@@ -1,76 +1,58 @@
 /* compiler: 2.0/sp1p5 */
+#include "hwregs.h"
 #include "m2c.h"
-
-typedef struct {
-    u8 pad0[0x28];
-    u8 *script;
-    u8 pad2c[0x4E0];
-    u16 pos;
-    u16 done : 1;
-    u16 rest : 15;
-} EvtCtx;
+#include "ov111_state.h"
 
 typedef struct {
     u32 active : 1;
-    u32 mode : 1;
-    u32 pad2 : 8;
-    u32 dir : 1;
+    u32 showAfter : 1;
+    u32 unk_2 : 8;
+    u32 fadeOut : 1;
     u32 rest : 21;
-    s32 count;
-    s32 dur;
-} FadeSt;
-
-typedef struct {
-    u32 lo : 19;
-    u32 blend : 1;
-    u32 hi : 12;
-} DispFlags;
-
-typedef struct {
-    u8 pad[0x410];
-    DispFlags f410;
-} DispSt;
+    s32 frame;
+    s32 duration;
+} MenuFade;
 
 s32 WorldMap_ReadScriptOperand(s32 n);
 void G2x_SetBlendAlpha_(void *reg, s32 a, s32 b, s32 c, s32 d);
-extern EvtCtx *data_ov111_020eccd8;
-extern FadeSt data_ov111_020e72b0;
-extern DispSt data_ov111_020e7774;
+extern WorldMapScriptActor *sWorldMapScript;
+extern MenuFade sWorldMapMenuFade;
+extern WorldMapWork sWorldMapWork;
 
 void WorldMap_Op39_FadeMenuButtons(void) {
-    s32 t;
-    s32 r;
+    s32 step;
+    s32 alpha;
 
-    switch (data_ov111_020eccd8->script[data_ov111_020eccd8->pos + 1]) {
+    switch (sWorldMapScript->code[sWorldMapScript->posSigned + 1]) {
         case 0:
-            data_ov111_020e72b0.mode       = data_ov111_020eccd8->script[data_ov111_020eccd8->pos + 2];
-            data_ov111_020e72b0.dir        = data_ov111_020e72b0.mode;
-            data_ov111_020e7774.f410.blend = 1;
-            data_ov111_020e72b0.active     = 1;
-            data_ov111_020e72b0.count      = 0;
-            data_ov111_020e72b0.dur        = WorldMap_ReadScriptOperand(3);
-            G2x_SetBlendAlpha_((void *) 0x4000050, 0, 0x3F, 0x10, 0);
-            data_ov111_020eccd8->pos += 5;
+            sWorldMapMenuFade.showAfter  = sWorldMapScript->code[sWorldMapScript->posSigned + 2];
+            sWorldMapMenuFade.fadeOut    = sWorldMapMenuFade.showAfter;
+            sWorldMapWork.buttonsVisible = 1;
+            sWorldMapMenuFade.active     = 1;
+            sWorldMapMenuFade.frame      = 0;
+            sWorldMapMenuFade.duration   = WorldMap_ReadScriptOperand(3);
+            G2x_SetBlendAlpha_((void *) REG_BLDCNT_ADDR, 0, 0x3F, 0x10, 0);
+            sWorldMapScript->posSigned += 5;
             break;
         case 1:
-            if (data_ov111_020e72b0.dir) {
-                t = data_ov111_020e72b0.dur - data_ov111_020e72b0.count;
+            if (sWorldMapMenuFade.fadeOut) {
+                step = sWorldMapMenuFade.duration - sWorldMapMenuFade.frame;
             } else {
-                t = data_ov111_020e72b0.count;
+                step = sWorldMapMenuFade.frame;
             }
-            r                           = (t << 4) / data_ov111_020e72b0.dur;
-            *(volatile u16 *) 0x4000052 = (16 - r) | (r << 8);
-            data_ov111_020e72b0.count++;
-            if (data_ov111_020e72b0.count >= data_ov111_020e72b0.dur) {
-                data_ov111_020eccd8->pos += 2;
-                data_ov111_020e72b0.active     = 0;
-                data_ov111_020e7774.f410.blend = data_ov111_020e72b0.mode;
+            alpha                               = (step << 4) / sWorldMapMenuFade.duration;
+            *(volatile u16 *) REG_BLDALPHA_ADDR = (16 - alpha) | (alpha << 8);
+            sWorldMapMenuFade.frame++;
+            if (sWorldMapMenuFade.frame >= sWorldMapMenuFade.duration) {
+                sWorldMapScript->posSigned += 2;
+                sWorldMapMenuFade.active     = 0;
+                sWorldMapWork.buttonsVisible = sWorldMapMenuFade.showAfter;
             }
-            data_ov111_020eccd8->done = 1;
+            sWorldMapScript->yield = 1;
             break;
         case 2:
-            *(volatile u16 *) 0x4000050 = 0;
-            data_ov111_020eccd8->pos += 2;
+            *(volatile u16 *) REG_BLDCNT_ADDR = 0;
+            sWorldMapScript->posSigned += 2;
             break;
     }
 }

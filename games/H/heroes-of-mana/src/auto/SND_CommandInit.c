@@ -56,7 +56,7 @@ void SND_CommandInit(void) {
         return;
     }
     cmd->id     = 0x1D;
-    cmd->arg[0] = (s32) SNDi_SharedWork;
+    cmd->arg[0] = SNDi_SharedWork;
     SND_PushCommand(cmd);
     SND_FlushCommand(1);
 }

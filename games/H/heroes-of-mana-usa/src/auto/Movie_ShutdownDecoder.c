@@ -1,8 +1,8 @@
 #include "m2c.h"
 
-M2C_UNK Movie_ReleaseDecoderBuffers();                      /* extern */
+s32 Movie_ReleaseDecoderBuffers();
 
-s32 Movie_ShutdownDecoder(s32 arg0) {
+s32 Movie_ShutdownDecoder(s32 decoder) {
     Movie_ReleaseDecoderBuffers();
-    return arg0;
+    return decoder;
 }

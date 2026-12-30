@@ -1,19 +1,19 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
+#include "ov123_state.h"
 
-M2C_UNK WifiSetupButtonBar_Lock();                      /* extern */
-M2C_UNK WifiSetupButtonBar_Close();                      /* extern */
-M2C_UNK WifiSetupApp_SetStateFunc(M2C_UNK *);             /* extern */
-M2C_UNK WifiSetupFade_Start(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-s32 WifiSetupFade_IsBusy(M2C_UNK);                   /* extern */
-extern void *data_ov123_020dfb14;
-extern M2C_UNK WifiSetupListScreen_End;
+s32 WifiSetupButtonBar_Lock();
+s32 WifiSetupButtonBar_Close();
+s32 WifiSetupApp_SetStateFunc(s32 *);
+s32 WifiSetupFade_Start(s32, s32, s32, s32);
+s32 WifiSetupFade_IsBusy(s32);
+extern s32 WifiSetupListScreen_End;
 
 void WifiSetupListScreen_WaitFadeOut(void) {
     if (WifiSetupFade_IsBusy(1) != 0) {
         return;
     }
-    if (M2C_FIELD(data_ov123_020dfb14, u8 *, 0x54) != 0) {
+    if (sApList->unk_54 != 0) {
         WifiSetupButtonBar_Close();
     } else {
         WifiSetupButtonBar_Lock();

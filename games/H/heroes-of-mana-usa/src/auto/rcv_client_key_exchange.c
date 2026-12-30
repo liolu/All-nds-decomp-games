@@ -1,15 +1,15 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-M2C_UNK create_key_block(void *);                /* extern */
-M2C_UNK create_master_secret(void *);                /* extern */
-M2C_UNK decrypt_premaster_secret(void *, M2C_UNK, s32);  /* extern */
-M2C_UNK cache_session(void *, M2C_UNK, M2C_UNK); /* extern */
+s32 create_key_block(void *);
+s32 create_master_secret(void *);
+s32 decrypt_premaster_secret(void *, s32, s32);
+s32 cache_session(void *, s32, s32);
 
-void rcv_client_key_exchange(void *arg0, M2C_UNK arg1) {
-    decrypt_premaster_secret(arg0, arg1, M2C_FIELD(arg0, s32 *, 0x81C));
-    create_master_secret(arg0);
-    cache_session(arg0, 0, 0);
-    create_key_block(arg0);
-    M2C_FIELD(arg0, s8 *, 0x455) = 5;
+void rcv_client_key_exchange(void *ssl, s32 message) {
+    decrypt_premaster_secret(ssl, message, M2C_FIELD(ssl, s32 *, 0x81C));
+    create_master_secret(ssl);
+    cache_session(ssl, 0, 0);
+    create_key_block(ssl);
+    M2C_FIELD(ssl, s8 *, 0x455) = 5;
 }

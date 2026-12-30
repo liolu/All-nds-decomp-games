@@ -1,127 +1,120 @@
 /* compiler: 2.0/sp1p5 */
+#include "game_state.h"
 #include "m2c.h"
+#include "ov122_state.h"
 
-typedef struct Ent {
-    u16 h0;
+/* one glyph of a string rendered as sprites */
+typedef struct {
+    u16 count;
     s16 x;
     s16 y;
-    u16 idx : 10;
-    u16 sz : 2;
+    u16 tile : 10;
     u16 shape : 2;
-    u16 pad : 2;
-} Ent;
-typedef struct Obj {
+    u16 size : 2;
+    u16 unk_6_14 : 2;
+} TextGlyph;
+typedef struct {
     s32 size;
-    void *ptr;
-    Ent e[0x80];
-    u32 pad;
-} Obj;
-typedef struct Out {
-    u32 w0;
-    u16 h4;
-    u16 pad;
-} Out;
-typedef struct G {
-    u32 pad0;
-    u32 pad4;
-    s32 f8;
-    s32 fc;
-} G;
-typedef struct Str {
-    s32 h;
-    u16 c[10];
-    u16 len;
-    u8 pad1a[0x50 - 0x1A];
-} Str;
-typedef struct Sys {
-    u8 pad[0x338];
-    u16 flags;
-} Sys;
+    void *tiles;
+    TextGlyph glyphs[0x80];
+    u32 unk_408;
+} TextObjData;
+typedef struct {
+    u32 attr01;
+    u16 attr2;
+    u16 unk_6;
+} TextOamSlot;
+typedef struct {
+    s32 unk_0;
+    u16 chars[10];
+    u16 length;
+    u8 unk_1A[0x50 - 0x1A];
+} PlayerName;
 
-extern G data_ov122_02065604;
-extern Sys *data_ov000_02051550;
+extern WifiWork sWifiWork;
+extern MessageSystem *gMessage;
 
 u8 *ChgNumIPLtoUseFont(u16 *, u16 *, s32 *);
-void setStringToObj(void *, void *, s32, Obj *);
+void setStringToObj(void *, void *, s32, TextObjData *);
 void OS_FreeToHeap(u32, s32, void *);
 void MIi_CpuCopy16(void *, s32, s32);
 
-s32 Wifi_DrawPlayerName(s32 a0, s32 a1, Str *str, s32 mode, u32 flags, Out *out, s32 maxn) {
-    s32 dst;
+s32 Wifi_DrawPlayerName(s32 x, s32 y, PlayerName *name, s32 mode, u32 flags, TextOamSlot *slots, s32 maxChars) {
+    s32 vram;
     s32 i;
-    s32 m;
-    s32 len;
-    s32 v;
-    s32 sh;
-    s32 j2;
-    s32 pal;
-    s32 idx;
-    u32 wd;
-    Str def;
-    Obj obj;
-    s32 hv;
-    u8 *buf;
+    s32 width;
+    s32 length;
+    s32 right;
+    s32 glyphSize;
+    s32 j;
+    s32 paletteNo;
+    s32 tileNo;
+    u32 attr01;
+    PlayerName blankName;
+    TextObjData obj;
+    s32 charNo;
+    u8 *text;
 
     for (i = 0; i < 8; i++) {
-        def.c[i] = 0x2015;
+        blankName.chars[i] = 0x2015;
     }
-    def.len = 8;
-    if (str->len != 0) {
-        buf = ChgNumIPLtoUseFont(str->c, str->c + str->len, &len);
+    blankName.length = 8;
+    if (name->length != 0) {
+        text = ChgNumIPLtoUseFont(name->chars, name->chars + name->length, &length);
     } else {
-        buf = ChgNumIPLtoUseFont(def.c, def.c + def.len, &len);
+        text = ChgNumIPLtoUseFont(blankName.chars, blankName.chars + blankName.length, &length);
     }
-    data_ov000_02051550->flags |= 2;
-    setStringToObj(buf, buf + len, 2, &obj);
-    data_ov000_02051550->flags &= ~2;
-    OS_FreeToHeap(0, -1, buf);
+    gMessage->textFlags |= 2;
+    setStringToObj(text, text + length, 2, &obj);
+    gMessage->textFlags &= ~2;
+    OS_FreeToHeap(0, -1, text);
     if (mode == 2) {
-        pal = 0xd;
+        paletteNo = 0xd;
     } else {
-        pal = 0xf;
+        paletteNo = 0xf;
     }
     if (!(flags & 1)) {
-        idx                    = data_ov122_02065604.f8;
-        data_ov122_02065604.f8 = idx + obj.size / 32;
-        dst                    = 0x6400000;
+        tileNo                = sWifiWork.objTileMain;
+        sWifiWork.objTileMain = tileNo + obj.size / 32;
+        vram                  = 0x6400000;
     } else {
-        idx                    = data_ov122_02065604.fc;
-        data_ov122_02065604.fc = idx + obj.size / 32;
-        dst                    = 0x6600000;
+        tileNo               = sWifiWork.objTileSub;
+        sWifiWork.objTileSub = tileNo + obj.size / 32;
+        vram                 = 0x6600000;
     }
     if (flags & 8) {
-        dst = 0x6808000;
+        vram = 0x6808000;
     }
-    MIi_CpuCopy16(obj.ptr, dst + idx * 32, obj.size);
-    for (i = 0; i < obj.e[0].h0; i++) {
-        if (i >= maxn) {
+    MIi_CpuCopy16(obj.tiles, vram + tileNo * 32, obj.size);
+    for (i = 0; i < obj.glyphs[0].count; i++) {
+        if (i >= maxChars) {
             return 0;
         }
-        hv = (idx + obj.e[i].idx * 4) / 2;
-        wd = ((u32) obj.e[i].sz << 14) | ((u32) obj.e[i].shape << 30);
+        charNo = (tileNo + obj.glyphs[i].tile * 4) / 2;
+        attr01 = ((u32) obj.glyphs[i].shape << 14) | ((u32) obj.glyphs[i].size << 30);
         {
-            s32 ty = a1 + obj.e[i].y;
-            s32 tx = a0 + obj.e[i].x;
-            wd     = wd | (ty & 0xff) | ((tx & 0x1ff) << 16);
+            s32 glyphY = y + obj.glyphs[i].y;
+            s32 glyphX = x + obj.glyphs[i].x;
+            attr01     = attr01 | (glyphY & 0xff) | ((glyphX & 0x1ff) << 16);
         }
-        out[i].w0 = wd;
-        out[i].h4 = hv | (pal << 12);
+        slots[i].attr01 = attr01;
+        slots[i].attr2  = charNo | (paletteNo << 12);
     }
-    for (; i < maxn; i++) {
-        out[i].w0 = 0x200;
-        out[i].h4 = 0;
+    for (; i < maxChars; i++) {
+        slots[i].attr01 = 0x200;
+        slots[i].attr2  = 0;
     }
-    m = 0;
-    for (j2 = 0; j2 < obj.e[0].h0; j2++) {
-        sh = obj.e[j2].shape * 2;
-        if (sh == 0) {
-            sh++;
+    width = 0;
+    for (j = 0; j < obj.glyphs[0].count; j++) {
+        glyphSize = obj.glyphs[j].size * 2;
+        if (glyphSize == 0) {
+            glyphSize++;
         }
-        v = obj.e[j2].x + sh * 8;
-        if (m < v) {
-            m = v;
+        right = obj.glyphs[j].x + glyphSize * 8;
+        if (width < right) {
+            width = right;
         }
     }
-    OS_FreeToHeap(0, -1, obj.ptr);
-    return -m / 2;
+    OS_FreeToHeap(0, -1, obj.tiles);
+    return -width / 2;
 }

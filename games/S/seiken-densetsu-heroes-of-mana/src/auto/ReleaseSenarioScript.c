@@ -1,21 +1,21 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-M2C_UNK OS_DestroyThread(void *);                   /* extern */
-M2C_UNK Sys_UnloadOverlayByIndex(s32);                         /* extern */
-M2C_UNK ReleaseRetryData();                      /* extern */
-M2C_UNK SetCarisumaSkillInShip();                      /* extern */
-M2C_UNK scscstParameterInit();                      /* extern */
-extern void *data_ov000_0204d468;
+s32 OS_DestroyThread(void *);
+s32 Sys_UnloadOverlayByIndex(s32);
+s32 ReleaseRetryData();
+s32 SetCarisumaSkillInShip();
+s32 scscstParameterInit();
 
 void ReleaseSenarioScript(void) {
-    if ((M2C_FIELD(data_ov000_0204d468, s16 *, 0x38) != -1) && (M2C_FIELD(data_ov000_0204d468, s32 *, 0x758) != 0)) {
-        OS_DestroyThread(data_ov000_0204d468 + 0x698);
-        M2C_FIELD(data_ov000_0204d468, s32 *, 0x758) = 0;
-        Sys_UnloadOverlayByIndex(M2C_FIELD(data_ov000_0204d468, s16 *, 0x38) + 0x16);
+    if ((gBattle->scenarioNo != -1) && (gBattle->activeScriptStack != 0)) {
+        OS_DestroyThread(((u8 *) gBattle) + 0x698);
+        gBattle->activeScriptStack = 0;
+        Sys_UnloadOverlayByIndex(gBattle->scenarioNo + 0x16);
         scscstParameterInit();
         SetCarisumaSkillInShip();
-        if (M2C_FIELD(data_ov000_0204d468, s16 *, 0x3A) == -1) {
+        if (gBattle->nextScenarioNo == -1) {
             ReleaseRetryData();
         }
     }

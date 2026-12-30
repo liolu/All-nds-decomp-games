@@ -19,7 +19,7 @@ int OS_ReceiveMessage(char *q, void **out, int flags) {
         *out = (*(void ***) (q + 0x10))[*(int *) (q + 0x18)];
     }
     *(int *) (q + 0x18) = (int) (_s32_div_f(*(int *) (q + 0x18) + 1, *(int *) (q + 0x14)) >> 32);
-    *(int *) (q + 0x1c) = *(int *) (q + 0x1c) - 1;
+    *(int *) (q + 0x1c) -= 1;
     OS_WakeupThread(q);
     OS_RestoreInterrupts(enabled);
     return 1;

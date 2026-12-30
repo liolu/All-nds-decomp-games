@@ -1,7 +1,6 @@
 #include "m2c.h"
-
-extern void *data_ov123_020e46ec;
+#include "ov123_state.h"
 
 u16 WifiSetupMove_GetChildDataKind(void) {
-    return M2C_FIELD(data_ov123_020e46ec, u16 *, 0x144);
+    return sMoveWork->unk_144;
 }

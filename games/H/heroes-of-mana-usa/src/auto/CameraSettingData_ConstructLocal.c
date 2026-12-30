@@ -1,13 +1,21 @@
 #include "m2c.h"
 
-M2C_UNK SceneEventData_Construct();                      /* extern */
-extern M2C_UNK data_ov004_020cede0;
+typedef struct {
+    void *vtable;
+    u8 pad_4[0xC];
+    s32 unk_10;
+    s32 unk_14;
+    s32 unk_18;
+} CameraSettingData;
 
-void *CameraSettingData_ConstructLocal(void *arg0) {
+s32 SceneEventData_Construct();
+extern M2C_UNK gCameraSettingEventDataVtable;
+
+void *CameraSettingData_ConstructLocal(CameraSettingData *self) {
     SceneEventData_Construct();
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &data_ov004_020cede0;
-    M2C_FIELD(arg0, s32 *, 0x10)   = 0;
-    M2C_FIELD(arg0, s32 *, 0x14)   = 0;
-    M2C_FIELD(arg0, s32 *, 0x18)   = 0;
-    return arg0;
+    self->vtable = &gCameraSettingEventDataVtable;
+    self->unk_10 = 0;
+    self->unk_14 = 0;
+    self->unk_18 = 0;
+    return self;
 }

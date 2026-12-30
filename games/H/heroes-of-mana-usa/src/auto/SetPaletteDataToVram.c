@@ -1,31 +1,32 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-s32 FS_SeekFile(M2C_UNK *, s32, M2C_UNK);           /* extern */
-M2C_UNK MIi_CpuCopy16(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK OS_FreeToHeap(M2C_UNK, M2C_UNK, s32);       /* extern */
-s32 OS_AllocFromHeap(M2C_UNK, M2C_UNK, s32);           /* extern */
-M2C_UNK OS_Terminate();                            /* extern */
-s32 FS_ReadFile(M2C_UNK *, s32, s32);             /* extern */
-extern M2C_UNK data_02036744;
-extern void *data_ov000_02051550;
+s32 FS_SeekFile(s32 *, s32, s32);
+s32 MIi_CpuCopy16(s32, s32, s32);
+s32 OS_FreeToHeap(s32, s32, s32);
+s32 OS_AllocFromHeap(s32, s32, s32);
+s32 OS_Terminate();
+s32 FS_ReadFile(s32 *, s32, s32);
+extern M2C_UNK gSkanaFile;
+extern MessageSystem *gMessage;
 
-void SetPaletteDataToVram(void *arg0, void *arg1, s32 arg5) {
-    s32 temp_r4;
-    s32 temp_r5;
-    s32 temp_r6;
+void SetPaletteDataToVram(void *dstArg, void *colorSetArg, s32 unused) {
+    s32 buffer;
+    s32 colorSet;
+    s32 dst;
 
-    temp_r6 = arg0;
-    temp_r5 = arg1;
-    temp_r4 = OS_AllocFromHeap(0, -1, M2C_FIELD(data_ov000_02051550, s32 *, 0x1BC) << 5);
-    if (FS_SeekFile(&data_02036744, M2C_FIELD(data_ov000_02051550, s32 *, 0x1C0), 0) == 0) {
+    dst      = dstArg;
+    colorSet = colorSetArg;
+    buffer   = OS_AllocFromHeap(0, -1, gMessage->paletteSetCount << 5);
+    if (FS_SeekFile(&gSkanaFile, gMessage->paletteFilePos, 0) == 0) {
         OS_Terminate();
     }
-    if (FS_ReadFile(&data_02036744, temp_r4, M2C_FIELD(data_ov000_02051550, s32 *, 0x1BC) << 5) == 0) {
+    if (FS_ReadFile(&gSkanaFile, buffer, gMessage->paletteSetCount << 5) == 0) {
         OS_Terminate();
     }
-    MIi_CpuCopy16(temp_r4 + (temp_r5 << 5), temp_r6, 0xA);
-    if (temp_r4 != 0) {
-        OS_FreeToHeap(0, -1, temp_r4);
+    MIi_CpuCopy16(buffer + (colorSet << 5), dst, 0xA);
+    if (buffer != 0) {
+        OS_FreeToHeap(0, -1, buffer);
     }
 }

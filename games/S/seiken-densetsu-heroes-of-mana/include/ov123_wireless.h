@@ -24,12 +24,12 @@ typedef struct {
     u8 pad2e[0x92];
 } BssDesc;
 
-extern u32 data_ov123_020d8df0;
-extern s32 data_ov123_020de500;
-extern u32 data_ov123_020de508;
-extern s32 data_ov123_020de528;
-extern BssDesc *data_ov123_020de54c;
-extern s32 data_ov123_020de560;
+extern u32 sSimpleStartDeadline;
+extern s32 sSimpleStartCancel;
+extern u32 sSetupApIndex;
+extern s32 sSimpleStartStatus;
+extern BssDesc *sLinkApList;
+extern s32 sLinkMaxAps;
 extern u8 data_ov123_020de57c[];
 extern char data_ov123_020de604[];
 

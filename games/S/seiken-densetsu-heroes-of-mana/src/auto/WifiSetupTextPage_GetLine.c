@@ -1,5 +1,5 @@
 #include "m2c.h"
 
-s32 WifiSetupTextPage_GetLine(s32 arg0, s32 arg1) {
-    return (arg0 + 4) + (arg1 << 9);
+s32 WifiSetupTextPage_GetLine(s32 page, s32 lineIndex) {
+    return (page + 4) + (lineIndex << 9);
 }

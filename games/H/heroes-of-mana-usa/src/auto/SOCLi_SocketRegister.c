@@ -1,8 +1,8 @@
 #include "m2c.h"
 
-M2C_UNK SOCLi_SocketRegisterList(M2C_UNK *, M2C_UNK);    /* extern */
-extern M2C_UNK data_ov123_020e0a50;
+s32 SOCLi_SocketRegisterList(s32 *, s32);
+extern M2C_UNK sSocketList;
 
-void SOCLi_SocketRegister(M2C_UNK arg0) {
-    SOCLi_SocketRegisterList(&data_ov123_020e0a50, arg0);
+void SOCLi_SocketRegister(s32 socket) {
+    SOCLi_SocketRegisterList(&sSocketList, socket);
 }

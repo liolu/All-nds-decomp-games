@@ -11,7 +11,7 @@ s32 SOCL_GetHostID(void);
 void SOC_U32to4U8(s32, void *);
 void WifiSetup_SendDatagram(s32, void *, void *, s32, s32);
 
-void WifiSetup_BroadcastDatagram(s32 arg0, s32 arg1, s32 arg2) {
+void WifiSetup_BroadcastDatagram(s32 socket, s32 data, s32 length) {
     struct {
         Cfg cfg;
         s32 neg;
@@ -23,5 +23,5 @@ void WifiSetup_BroadcastDatagram(s32 arg0, s32 arg1, s32 arg2) {
     L.neg   = -1;
     L.cfg.c = 0x1E6;
     SOC_U32to4U8(SOCL_GetHostID(), &L.spc);
-    WifiSetup_SendDatagram(arg0, &L.cfg, &L.spc, arg1, arg2);
+    WifiSetup_SendDatagram(socket, &L.cfg, &L.spc, data, length);
 }

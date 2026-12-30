@@ -1,16 +1,16 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 typedef struct {
-    u16 a;
-    u16 b;
-} P;
-void *SearchObjPatSub(P **pp, s32 k, s32 m) {
-    P *p = *pp;
-    if (p == 0) {
+    u16 patternNo;
+    u16 flags;
+} PatternNode;
+void *SearchObjPatSub(PatternNode **link, s32 patternNo, s32 screen) {
+    PatternNode *node = *link;
+    if (node == 0) {
         return 0;
     }
-    if (p->a == k && (u32) ((u32) p->b << 16) >> 30 == m) {
-        return pp;
+    if (node->patternNo == patternNo && GET_BITS((u32) node->flags, 14, 2) == screen) {
+        return link;
     }
-    return SearchObjPatSub((P **) ((u8 *) p + 0x14), k, m);
+    return SearchObjPatSub((PatternNode **) ((u8 *) node + 0x14), patternNo, screen);
 }

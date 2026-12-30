@@ -1,33 +1,25 @@
+#include "game_state.h"
 #include "m2c.h"
-typedef struct E {
-    u16 id : 9;
-    u16 cnt : 7;
-} E;
-typedef struct G {
-    u8 pad[0x28];
-    u8 *tab;
-} G;
-extern G *data_02038538;
-void Items_AddToInventory(s32 id, s32 add, s32 idx) {
-    E *e = (E *) (data_02038538->tab + idx * 0x2d0 + 0x10);
+void Items_AddToInventory(s32 itemId, s32 amount, s32 nationNo) {
+    ItemSlot *slot = gGameData->nations[nationNo].items;
     s32 i;
-    s32 c;
-    for (i = 0; i < 0x100; i++, e++) {
-        if (e->id == 0) {
-            e->cnt = 0;
+    s32 total;
+    for (i = 0; i < 0x100; i++, slot++) {
+        if (slot->itemId == 0) {
+            slot->quantity = 0;
             break;
         }
-        if (e->id == id) {
+        if (slot->itemId == itemId) {
             break;
         }
     }
     if (i == 0x100) {
         return;
     }
-    e->id = id;
-    c     = e->cnt + add;
-    if (c > 99) {
-        c = 99;
+    slot->itemId = itemId;
+    total        = slot->quantity + amount;
+    if (total > 99) {
+        total = 99;
     }
-    e->cnt = c;
+    slot->quantity = total;
 }

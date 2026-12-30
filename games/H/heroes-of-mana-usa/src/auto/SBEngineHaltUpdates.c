@@ -1,8 +1,8 @@
 #include "m2c.h"
 
-M2C_UNK FIFOClear(s32);                   /* extern */
+s32 FIFOClear(s32);
 
-void SBEngineHaltUpdates(s32 arg0) {
-    FIFOClear(arg0 + 0x14);
-    FIFOClear(arg0 + 8);
+void SBEngineHaltUpdates(s32 engine) {
+    FIFOClear(engine + 0x14);
+    FIFOClear(engine + 8);
 }

@@ -1,57 +1,55 @@
 #include "m2c.h"
+#include "ov119_state.h"
 
-M2C_UNK DC_FlushRange(u32 *, u32);                  /* extern */
-s32 FS_OpenFile(M2C_UNK *, s32);                    /* extern */
-M2C_UNK FS_SeekFile(M2C_UNK *, u32, M2C_UNK);       /* extern */
-M2C_UNK MI_UncompressLZ8(u32 *, u32 *);             /* extern */
-M2C_UNK MIi_CpuCopy16(u32 *, void *, M2C_UNK);      /* extern */
-M2C_UNK OS_FreeToHeap(M2C_UNK, M2C_UNK, u32 *);     /* extern */
-u32 *OS_AllocFromHeap(M2C_UNK, M2C_UNK, u32);          /* extern */
-M2C_UNK FS_InitFile(M2C_UNK *);                   /* extern */
-M2C_UNK FS_CloseFile(M2C_UNK *);                   /* extern */
-M2C_UNK FS_ReadFile(M2C_UNK *, u32 *, M2C_UNK);   /* extern */
-extern M2C_UNK data_ov119_020f1a00;
-extern void *data_ov119_020f1e40;
-extern M2C_UNK data_ov119_020f2258;
+s32 DC_FlushRange(u32 *, u32);
+s32 FS_OpenFile(s32 *, s32);
+s32 FS_SeekFile(s32 *, u32, s32);
+s32 MI_UncompressLZ8(u32 *, u32 *);
+s32 MIi_CpuCopy16(u32 *, void *, s32);
+s32 OS_FreeToHeap(s32, s32, u32 *);
+u32 *OS_AllocFromHeap(s32, s32, u32);
+s32 FS_InitFile(s32 *);
+s32 FS_CloseFile(s32 *);
+s32 FS_ReadFile(s32 *, u32 *, s32);
+extern EventPaletteBuffers *sEventBuffers;
 
-void Event_LoadCreditsSlice(s32 arg0, s32 arg1) {
-    u8 sp4[72];
-    u32 sp0;
-    s32 temp_r4;
-    u32 *temp_r0;
-    u32 *temp_r0_2;
-    u32 temp_r8;
+void Event_LoadCreditsSlice(s32 sliceNo, s32 bufferNo) {
+    u8 file[72];
+    u32 fileOffset;
+    s32 path;
+    u32 *packed;
+    u32 *data;
+    u32 dataSize;
 
-    temp_r4 = M2C_FIELD(&data_ov119_020f1a00, s32 *, 0x10);
-    if (arg0 > (s32) M2C_FIELD(&data_ov119_020f2258, s32 *, 0x444)) {
+    path = gEventFilePathTable.creditsFile;
+    if (sliceNo > (s32) sEventWork.creditsSliceCount) {
         return;
     }
-    FS_InitFile(sp4);
-    if (FS_OpenFile(sp4, temp_r4) == 0) {
+    FS_InitFile(file);
+    if (FS_OpenFile(file, path) == 0) {
         return;
     }
-    temp_r0 = OS_AllocFromHeap(0, -1, 0x10000U);
-    if (temp_r0 != NULL) {
-        FS_SeekFile(sp4, arg0 * 4, 0);
-        FS_ReadFile(sp4, &sp0, 4);
-        FS_SeekFile(sp4, sp0, 0);
-        FS_ReadFile(sp4, temp_r0, 0x10000);
-        temp_r8   = (u32) *temp_r0 >> 8;
-        temp_r0_2 = OS_AllocFromHeap(0, -1, temp_r8);
-        if (temp_r0_2 != NULL) {
-            MI_UncompressLZ8(temp_r0, temp_r0_2);
-            DC_FlushRange(temp_r0_2, temp_r8);
-            if (arg0 == 0) {
-                MIi_CpuCopy16(temp_r0_2, data_ov119_020f1e40 + 0x1860, 0x200);
-                MIi_CpuCopy16(temp_r0_2, data_ov119_020f1e40 + 0x1A60, 0x200);
-                M2C_FIELD(data_ov119_020f1e40, s32 *, 0x1C64) =
-                    (s32) ((M2C_FIELD(data_ov119_020f1e40, s32 *, 0x1C64) & ~1) | 1);
+    packed = OS_AllocFromHeap(0, -1, 0x10000U);
+    if (packed != NULL) {
+        FS_SeekFile(file, sliceNo * 4, 0);
+        FS_ReadFile(file, &fileOffset, 4);
+        FS_SeekFile(file, fileOffset, 0);
+        FS_ReadFile(file, packed, 0x10000);
+        dataSize = *packed >> 8;
+        data     = OS_AllocFromHeap(0, -1, dataSize);
+        if (data != NULL) {
+            MI_UncompressLZ8(packed, data);
+            DC_FlushRange(data, dataSize);
+            if (sliceNo == 0) {
+                MIi_CpuCopy16(data, ((u8 *) sEventBuffers) + 0x1860, 0x200);
+                MIi_CpuCopy16(data, ((u8 *) sEventBuffers) + 0x1A60, 0x200);
+                sEventBuffers->unk_1C64 = (sEventBuffers->unk_1C64 & ~1) | 1;
             } else {
-                MIi_CpuCopy16(temp_r0_2, M2C_FIELD(&data_ov119_020f2258, s32 *, 0x4D4) + (u16) (arg1 << 0xF), 0x8000);
+                MIi_CpuCopy16(data, sEventWork.creditsBuffer + (u16) (bufferNo << 0xF), 0x8000);
             }
-            OS_FreeToHeap(0, -1, temp_r0_2);
+            OS_FreeToHeap(0, -1, data);
         }
-        OS_FreeToHeap(0, -1, temp_r0);
+        OS_FreeToHeap(0, -1, packed);
     }
-    FS_CloseFile(sp4);
+    FS_CloseFile(file);
 }

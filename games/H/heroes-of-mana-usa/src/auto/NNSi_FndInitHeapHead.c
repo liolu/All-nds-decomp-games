@@ -1,22 +1,31 @@
 #include "m2c.h"
 
-M2C_UNK NNS_FndAppendListObject(s32, void *);
-M2C_UNK NNS_FndInitList(M2C_UNK *, M2C_UNK);
-s32 FindListContainHeap(void *);
-extern s32 data_0203856c;
-extern M2C_UNK sRootList;
+typedef struct HeapHead {
+    volatile s32 signature;
+    u8 link[0x8];
+    u8 childList[0xC];
+    volatile s32 heapStart;
+    volatile s32 heapEnd;
+    volatile s32 attribute;
+} HeapHead;
 
-void NNSi_FndInitHeapHead(void *arg0, s32 arg1, s32 arg2, s32 arg3, u16 arg4) {
-    M2C_FIELD(arg0, volatile s32 *, 0)    = arg1;
-    M2C_FIELD(arg0, volatile s32 *, 0x18) = arg2;
-    M2C_FIELD(arg0, volatile s32 *, 0x1C) = arg3;
-    M2C_FIELD(arg0, volatile s32 *, 0x20) = 0;
-    M2C_FIELD(arg0, volatile s32 *, 0x20) = (s32) (M2C_FIELD(arg0, volatile s32 *, 0x20) & ~0xFF);
-    M2C_FIELD(arg0, volatile s32 *, 0x20) = (s32) (M2C_FIELD(arg0, volatile s32 *, 0x20) | (u8) arg4);
-    NNS_FndInitList(arg0 + 0xC, 4);
-    if (data_0203856c == 0) {
+s32 NNS_FndAppendListObject(s32, void *);
+s32 NNS_FndInitList(void *, s32);
+s32 FindListContainHeap(void *);
+extern s32 sRootListInitialized;
+extern s32 sRootList;
+
+void NNSi_FndInitHeapHead(HeapHead *heapHead, s32 signature, s32 heapStart, s32 heapEnd, u16 optFlag) {
+    heapHead->signature = signature;
+    heapHead->heapStart = heapStart;
+    heapHead->heapEnd   = heapEnd;
+    heapHead->attribute = 0;
+    heapHead->attribute &= ~0xFF;
+    heapHead->attribute |= (u8) optFlag;
+    NNS_FndInitList(heapHead->childList, 4);
+    if (sRootListInitialized == 0) {
         NNS_FndInitList(&sRootList, 4);
-        data_0203856c = 1;
+        sRootListInitialized = 1;
     }
-    NNS_FndAppendListObject(FindListContainHeap(arg0), arg0);
+    NNS_FndAppendListObject(FindListContainHeap(heapHead), heapHead);
 }

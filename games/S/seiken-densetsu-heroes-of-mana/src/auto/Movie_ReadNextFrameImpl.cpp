@@ -1,86 +1,89 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-struct Dev {
-    virtual void f0();
-    virtual void f1();
-    virtual void f2();
-    virtual void f3();
-    virtual s32 f4(s32, s32);
-    virtual void f5();
+struct VxStream {
+    virtual void destroy();
+    virtual void destroyAndFree();
+    virtual void seek();
+    virtual void read();
+    virtual s32 readAsync(s32, s32);
+    virtual void waitAsync();
 };
 
-struct O {
-    Dev *dev;
+struct VxDecoder {
+    VxStream *stream;
     u8 pad4[4];
-    u32 n;
+    u32 frameCount;
     u8 pad0C[0x20 - 0xC];
-    s32 f20;
+    s32 audioStreamCount;
     u8 pad24[0x34 - 0x24];
-    s32 f34;
-    s32 f38;
-    s32 f3C;
-    s32 f40;
-    s32 f44;
-    s32 f48;
-    s32 f4C;
-    s32 f50;
-    s32 f54;
+    s32 readPtr;
+    s32 curLuma;
+    s32 curChroma;
+    s32 ref1Luma;
+    s32 ref1Chroma;
+    s32 ref2Luma;
+    s32 ref2Chroma;
+    s32 ref3Luma;
+    s32 ref3Chroma;
     u8 pad58[0xB8 - 0x58];
-    s32 *pB8;
-    s32 *pBC;
+    s32 *lumaBuffers;
+    s32 *chromaBuffers;
     u8 padC0[0xD0 - 0xC0];
-    s32 d0[2];
-    s32 d8[2];
-    s32 e0[2];
-    s32 e8[2];
-    s32 cur;
+    s32 packets[2];
+    s32 packetSizes[2];
+    s32 packetRead[2];
+    s32 audioChunks[2];
+    s32 packetIndex;
     u32 padF4;
-    u32 cnt;
-    s32 fFC;
+    u32 framesRead;
+    s32 audioChunkCount;
     u8 pad100[0x118 - 0x100];
-    s32 i118;
-    s32 i11C;
-    s32 i120;
-    s32 i124;
+    s32 currentIndex;
+    s32 refIndex1;
+    s32 refIndex2;
+    s32 refIndex3;
     u8 pad128[0x12C - 0x128];
-    u8 f12C;
+    u8 loop;
 };
 
 extern "C" {
-void Movie_Rewind(O *);
-s32 Movie_ReadNextFrameImpl(O *arg0);
+void Movie_Rewind(VxDecoder *);
+s32 Movie_ReadNextFrameImpl(VxDecoder *decoder);
 }
 
-s32 Movie_ReadNextFrameImpl(O *arg0) {
-    s32 r4;
-    u32 t;
+s32 Movie_ReadNextFrameImpl(VxDecoder *decoder) {
+    s32 prevIndex;
+    u32 packetHeader;
 
-    if (arg0->cnt == arg0->n) {
-        if (arg0->f12C == 0) {
+    if (decoder->framesRead == decoder->frameCount) {
+        if (decoder->loop == 0) {
             return 0;
         }
-        Movie_Rewind(arg0);
+        Movie_Rewind(decoder);
     }
-    arg0->cnt    = arg0->cnt + 1;
-    r4           = arg0->cur;
-    arg0->cur    = (r4 + 1) % 2;
-    t            = *(u32 *) ((u8 *) (arg0->d0[arg0->cur] + (arg0->e0[arg0->cur] + arg0->d8[arg0->cur])) - 2);
-    arg0->d8[r4] = t & 0xFFFF;
-    arg0->e8[r4] = t >> 16;
-    arg0->dev->f5();
-    arg0->f34 = arg0->d0[arg0->cur] + arg0->e0[arg0->cur];
-    if (arg0->cnt < arg0->n) {
-        arg0->e0[r4] = arg0->dev->f4(arg0->d0[r4], arg0->d8[r4] + 2);
+    decoder->framesRead += 1;
+    prevIndex            = decoder->packetIndex;
+    decoder->packetIndex = (prevIndex + 1) % 2;
+    packetHeader = *(u32 *) ((u8 *) (decoder->packets[decoder->packetIndex] + (decoder->packetRead[decoder->packetIndex] +
+                                                                               decoder->packetSizes[decoder->packetIndex])) -
+                             2);
+    decoder->packetSizes[prevIndex] = packetHeader & 0xFFFF;
+    decoder->audioChunks[prevIndex] = packetHeader >> 16;
+    decoder->stream->waitAsync();
+    decoder->readPtr = decoder->packets[decoder->packetIndex] + decoder->packetRead[decoder->packetIndex];
+    if (decoder->framesRead < decoder->frameCount) {
+        decoder->packetRead[prevIndex] =
+            decoder->stream->readAsync(decoder->packets[prevIndex], decoder->packetSizes[prevIndex] + 2);
     }
-    arg0->f38 = arg0->pB8[arg0->i118];
-    arg0->f3C = arg0->pBC[arg0->i118];
-    arg0->f40 = arg0->pB8[arg0->i11C];
-    arg0->f44 = arg0->pBC[arg0->i11C];
-    arg0->f48 = arg0->pB8[arg0->i120];
-    arg0->f4C = arg0->pBC[arg0->i120];
-    arg0->f50 = arg0->pB8[arg0->i124];
-    arg0->f54 = arg0->pBC[arg0->i124];
-    arg0->fFC = arg0->f20 * arg0->e8[arg0->cur];
+    decoder->curLuma         = decoder->lumaBuffers[decoder->currentIndex];
+    decoder->curChroma       = decoder->chromaBuffers[decoder->currentIndex];
+    decoder->ref1Luma        = decoder->lumaBuffers[decoder->refIndex1];
+    decoder->ref1Chroma      = decoder->chromaBuffers[decoder->refIndex1];
+    decoder->ref2Luma        = decoder->lumaBuffers[decoder->refIndex2];
+    decoder->ref2Chroma      = decoder->chromaBuffers[decoder->refIndex2];
+    decoder->ref3Luma        = decoder->lumaBuffers[decoder->refIndex3];
+    decoder->ref3Chroma      = decoder->chromaBuffers[decoder->refIndex3];
+    decoder->audioChunkCount = decoder->audioStreamCount * decoder->audioChunks[decoder->packetIndex];
     return 1;
 }

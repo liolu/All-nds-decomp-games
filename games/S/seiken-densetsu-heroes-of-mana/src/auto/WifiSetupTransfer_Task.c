@@ -16,87 +16,87 @@ void DWCi_MOVGetStatus(u8 *, u8 *);
 void DWCi_MOVFramework(void);
 void DWCi_HEAPlFree_(G **);
 void DWCi_TSKlDelete(s32, s32);
-extern G *data_ov123_020dfab4;
+extern G *sTransferWork;
 
-void WifiSetupTransfer_Task(s32 arg0) {
-    u8 type;
-    u8 flag;
-    u8 *p;
+void WifiSetupTransfer_Task(s32 task) {
+    u8 childState;
+    u8 isNewState;
+    u8 *childBuffer;
 
     DWCi_MOVFramework();
-    if (data_ov123_020dfab4->f2a0 != 0 && data_ov123_020dfab4->f2a1 == 0) {
-        if (data_ov123_020dfab4->cb != NULL) {
-            data_ov123_020dfab4->cb(0);
+    if (sTransferWork->f2a0 != 0 && sTransferWork->f2a1 == 0) {
+        if (sTransferWork->cb != NULL) {
+            sTransferWork->cb(0);
         }
         return;
     }
-    DWCi_MOVGetStatus(&type, &flag);
-    switch (type) {
+    DWCi_MOVGetStatus(&childState, &isNewState);
+    switch (childState) {
         case 1:
         case 2:
         case 3:
         case 4:
             break;
         case 5:
-            if (flag == 0) {
+            if (isNewState == 0) {
                 return;
             }
-            p = data_ov123_020dfab4->buf;
+            childBuffer = sTransferWork->buf;
             {
-                void *src = DWCi_GetChildInfo();
-                MIi_CpuCopy16(src, p, 0x16);
+                void *childInfo = DWCi_GetChildInfo();
+                MIi_CpuCopy16(childInfo, childBuffer, 0x16);
             }
-            if (data_ov123_020dfab4->cb == NULL) {
-                data_ov123_020dfab4->f2a0 = 1;
+            if (sTransferWork->cb == NULL) {
+                sTransferWork->f2a0 = 1;
                 return;
             }
-            data_ov123_020dfab4->cb(0);
+            sTransferWork->cb(0);
             return;
         case 13:
-            if (flag == 0) {
+            if (isNewState == 0) {
                 return;
             }
-            if (data_ov123_020dfab4->cb == NULL) {
-                data_ov123_020dfab4->f2a0 = 1;
+            if (sTransferWork->cb == NULL) {
+                sTransferWork->f2a0 = 1;
                 return;
             }
-            data_ov123_020dfab4->cb(1);
+            sTransferWork->cb(1);
             return;
         case 20:
         case 23:
-            if (flag == 0) {
+            if (isNewState == 0) {
                 return;
             }
-            if (data_ov123_020dfab4->cb == NULL) {
-                data_ov123_020dfab4->f2a0 = 1;
+            if (sTransferWork->cb == NULL) {
+                sTransferWork->f2a0 = 1;
                 return;
             }
-            data_ov123_020dfab4->cb(3);
+            sTransferWork->cb(3);
             return;
         case 26:
         case 29:
-            if (flag == 0) {
+            if (isNewState == 0) {
                 return;
             }
-            if (data_ov123_020dfab4->cb == NULL) {
-                data_ov123_020dfab4->f2a0 = 1;
+            if (sTransferWork->cb == NULL) {
+                sTransferWork->f2a0 = 1;
                 return;
             }
-            data_ov123_020dfab4->cb(4);
+            sTransferWork->cb(4);
             return;
         case 12:
-            if (flag == 0) {
+            if (isNewState == 0) {
                 return;
             }
-            if (data_ov123_020dfab4->cb == NULL) {
-                data_ov123_020dfab4->f2a0 = 1;
+            if (sTransferWork->cb == NULL) {
+                sTransferWork->f2a0 = 1;
                 return;
             }
-            data_ov123_020dfab4->cb(2);
+            sTransferWork->cb(2);
             return;
         case 34:
-            DWCi_TSKlDelete(0, arg0);
-            DWCi_HEAPlFree_(&data_ov123_020dfab4);
+            DWCi_TSKlDelete(0, task);
+            DWCi_HEAPlFree_(&sTransferWork);
             return;
     }
 }

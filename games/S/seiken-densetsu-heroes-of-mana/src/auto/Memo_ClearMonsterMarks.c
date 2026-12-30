@@ -1,17 +1,17 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-extern s32 data_ov117_020edf70;
+extern s32 sMemoMonsterList;
 
 void Memo_ClearMonsterMarks(void) {
-    s32 *var_r2;
-    s32 var_r1;
+    s32 *flags;
+    s32 i;
 
-    var_r2 = &data_ov117_020edf70;
-    var_r1 = 0;
+    flags = &sMemoMonsterList;
+    i     = 0;
     do {
-        var_r1 += 1;
-        *var_r2 &= ~4;
-        var_r2 = (void *) ((u8 *) (u8 *) var_r2 + 8);
-    } while (var_r1 < 0xF0);
+        i += 1;
+        *flags &= ~4;
+        flags = (void *) ((u8 *) (u8 *) flags + 8);
+    } while (i < 0xF0);
 }

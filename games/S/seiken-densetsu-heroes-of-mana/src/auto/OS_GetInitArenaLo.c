@@ -3,8 +3,8 @@
 s32 OS_GetConsoleType();
 extern M2C_UNK data_0203a6a8;
 
-s32 OS_GetInitArenaLo(u32 arg0) {
-    switch (arg0) {
+s32 OS_GetInitArenaLo(u32 arenaId) {
+    switch (arenaId) {
         case 0:
             return 0x020F2600;
         case 2:

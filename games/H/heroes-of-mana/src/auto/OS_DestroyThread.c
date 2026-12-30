@@ -1,6 +1,21 @@
 #include "m2c.h"
 
-extern M2C_UNK OSi_SystemCallbackInSwitchThread;
+typedef struct OSThread {
+    u8 pad_0[0x64];
+    u32 state;
+    struct OSThread *next;
+    u8 pad_6C[0xC];
+    u32 queue;
+    u8 pad_7C[0x20];
+    u8 joinQueue[0x8];
+} OSThread;
+
+typedef struct OSiSystem {
+    u8 pad_0[0x28];
+    OSThread *current;
+} OSiSystem;
+
+extern OSiSystem OSi_SystemCallbackInSwitchThread;
 
 u32 OS_DisableInterrupts(void);
 void OS_RestoreInterrupts(u32 arg0);
@@ -14,23 +29,23 @@ void OS_WakeupThread(void *arg0);
 void OS_EnableScheduler(void);
 void OSi_RescheduleThread(void);
 
-void OS_DestroyThread(u8 *param_1) {
-    u32 state;
+void OS_DestroyThread(OSThread *thread) {
+    u32 irqState;
 
-    state = OS_DisableInterrupts();
-    if (*(u8 **) ((u8 *) &OSi_SystemCallbackInSwitchThread + 0x28) == param_1) {
+    irqState = OS_DisableInterrupts();
+    if (OSi_SystemCallbackInSwitchThread.current == thread) {
         OSi_ExitThread_Destroy();
     }
     OS_DisableScheduler();
-    OSi_UnlockAllMutex(param_1);
-    OSi_CancelThreadAlarmForSleep(param_1);
-    if (*(u32 *) (param_1 + 0x78) != 0) {
-        OSi_RemoveSpecifiedLinkFromQueue(*(u32 *) (param_1 + 0x78), param_1);
+    OSi_UnlockAllMutex(thread);
+    OSi_CancelThreadAlarmForSleep(thread);
+    if (thread->queue != 0) {
+        OSi_RemoveSpecifiedLinkFromQueue(thread->queue, thread);
     }
-    OSi_RemoveThreadFromList(param_1);
-    *(u32 *) (param_1 + 0x64) = 2;
-    OS_WakeupThread(param_1 + 0x9C);
+    OSi_RemoveThreadFromList(thread);
+    thread->state = 2;
+    OS_WakeupThread(thread->joinQueue);
     OS_EnableScheduler();
-    OS_RestoreInterrupts(state);
+    OS_RestoreInterrupts(irqState);
     OSi_RescheduleThread();
 }

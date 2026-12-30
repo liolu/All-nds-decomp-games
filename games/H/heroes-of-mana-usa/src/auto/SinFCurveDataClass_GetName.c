@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-extern M2C_UNK data_ov004_020cc7c8;
+extern M2C_UNK sSinFCurveDataClassName;
 
-M2C_UNK *SinFCurveDataClass_GetName(void) {
-    return &data_ov004_020cc7c8;
+s32 *SinFCurveDataClass_GetName(void) {
+    return &sSinFCurveDataClassName;
 }

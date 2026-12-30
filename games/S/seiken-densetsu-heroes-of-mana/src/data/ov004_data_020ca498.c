@@ -16,19 +16,19 @@ extern u8 UnitColorEvent_Draw[];
 extern u8 UnitColorEventClass_CreateInstance[];
 extern u8 UnitColorEventClass_GetName[];
 
-u32 data_ov004_020ca498[4]  = {(u32) &UnitColorEventClass_GetName, (u32) &UnitColorEventClass_CreateInstance, 0x00000000,
-                               0x00000000};
-u32 data_ov004_020ca4a8[14] = {(u32) &UnitColorEvent_Destruct,
-                               (u32) &UnitColorEvent_DeleteDtor,
-                               (u32) &UnitColorEvent_TouchStatic,
-                               (u32) &SharedPtrCtrl_DisposeNoop,
-                               (u32) &SharedPtrCtrl_GetDeleterNull,
-                               (u32) &SceneEvent_GetType,
-                               (u32) &SceneEvent_GetId,
-                               (u32) &SceneEvent_GetFlag,
-                               (u32) &SceneEvent_GetArg,
-                               (u32) &UnitColorEvent_IsFinished,
-                               (u32) &UnitColorEvent_Update,
-                               (u32) &UnitColorEvent_Draw,
-                               0x00000000,
-                               0x00000000};
+u32 gUnitColorEventClassVtable[4] = {(u32) &UnitColorEventClass_GetName, (u32) &UnitColorEventClass_CreateInstance, 0x00000000,
+                                     0x00000000};
+u32 gUnitColorEventVtable[14]     = {(u32) &UnitColorEvent_Destruct,
+                                     (u32) &UnitColorEvent_DeleteDtor,
+                                     (u32) &UnitColorEvent_TouchStatic,
+                                     (u32) &SharedPtrCtrl_DisposeNoop,
+                                     (u32) &SharedPtrCtrl_GetDeleterNull,
+                                     (u32) &SceneEvent_GetType,
+                                     (u32) &SceneEvent_GetId,
+                                     (u32) &SceneEvent_GetFlag,
+                                     (u32) &SceneEvent_GetArg,
+                                     (u32) &UnitColorEvent_IsFinished,
+                                     (u32) &UnitColorEvent_Update,
+                                     (u32) &UnitColorEvent_Draw,
+                                     0x00000000,
+                                     0x00000000};

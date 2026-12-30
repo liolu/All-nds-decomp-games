@@ -1,45 +1,52 @@
 #include "m2c.h"
-struct VY {
-    virtual void f0();
-    virtual void f1();
-    virtual void f2();
-    virtual void f3();
-    virtual void f4();
-    virtual void f5();
-    virtual void f6();
-    virtual void f7();
-    virtual void f8();
-    virtual void f9();
-    virtual void f10();
-    virtual void f11();
-    virtual void f12();
-    virtual void f13();
-    virtual void f14();
-    virtual void f15();
-    virtual void f16();
-    virtual void f17();
-    virtual void f18();
-    virtual void f19();
-    virtual void f20();
-    virtual void f21();
-    virtual void f22();
-    virtual void f23();
-    virtual void f24();
-    virtual void f25();
+struct SceneUnit {
+    virtual void vfunc_00();
+    virtual void vfunc_04();
+    virtual void vfunc_08();
+    virtual void vfunc_0C();
+    virtual void vfunc_10();
+    virtual void vfunc_14();
+    virtual void vfunc_18();
+    virtual void vfunc_1C();
+    virtual void vfunc_20();
+    virtual void vfunc_24();
+    virtual void vfunc_28();
+    virtual void vfunc_2C();
+    virtual void vfunc_30();
+    virtual void vfunc_34();
+    virtual void vfunc_38();
+    virtual void vfunc_3C();
+    virtual void vfunc_40();
+    virtual void vfunc_44();
+    virtual void vfunc_48();
+    virtual void vfunc_4C();
+    virtual void vfunc_50();
+    virtual void vfunc_54();
+    virtual void vfunc_58();
+    virtual void vfunc_5C();
+    virtual void vfunc_60();
+    virtual void vfunc_64();
 };
-extern "C" void BattleScene_HideUnits(void *arg0);
-extern "C" void BattleScene_HideUnits(void *arg0) {
+struct SceneUnits {
+    u8 unk_00[0x18];
+    SceneUnit *mainUnit;
+    u8 unk_1C[4];
+    s32 unitCount;
+    SceneUnit **units;
+};
+extern "C" void BattleScene_HideUnits(void *scene);
+extern "C" void BattleScene_HideUnits(void *scene) {
     s32 i;
-    u8 *p = (u8 *) arg0;
-    if (*(void **) (p + 0x18) != 0) {
-        ((VY *) *(void **) (p + 0x18))->f25();
+    SceneUnits *view = (SceneUnits *) scene;
+    if (view->mainUnit != 0) {
+        view->mainUnit->vfunc_64();
     }
     i = 0;
-    if (*(s32 *) (p + 0x20) <= 0) {
+    if (view->unitCount <= 0) {
         return;
     }
     do {
-        ((VY *) (*(void ***) (p + 0x24))[i])->f25();
+        view->units[i]->vfunc_64();
         i += 1;
-    } while (i < *(s32 *) (p + 0x20));
+    } while (i < view->unitCount);
 }

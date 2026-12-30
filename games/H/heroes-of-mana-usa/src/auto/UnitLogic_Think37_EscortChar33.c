@@ -10,26 +10,26 @@ extern void ReOrderOrderUnit(s32);
 extern s32 distanceForBattle(s32, s32);
 extern void SearchGoddessOrHookWithShipFunc(void);
 
-void UnitLogic_Think37_EscortChar33(s32 arg0) {
-    s32 t;
-    if (GetUnitOfFunc(arg0, 0, 0, SearchGoddessOrHookWithShipFunc) != GetAooNoFromCharNo(0x21)) {
-        t = GetAooNoFromCharNo(0x21);
-        if (t != -1) {
-            changeOcc(2, arg0, t, 0);
-            if (GetNearDistance(arg0, 3) == 0) {
+void UnitLogic_Think37_EscortChar33(s32 unit) {
+    s32 targetNo;
+    if (GetUnitOfFunc(unit, 0, 0, SearchGoddessOrHookWithShipFunc) != GetAooNoFromCharNo(0x21)) {
+        targetNo = GetAooNoFromCharNo(0x21);
+        if (targetNo != -1) {
+            changeOcc(2, unit, targetNo, 0);
+            if (GetNearDistance(unit, 3) == 0) {
                 return;
             }
         }
     }
-    ReadySetUpWaza(arg0);
-    t = GetEnemyInOneUnitSite(arg0);
-    if (t == -1) {
-        ReOrderOrderUnit(arg0);
+    ReadySetUpWaza(unit);
+    targetNo = GetEnemyInOneUnitSite(unit);
+    if (targetNo == -1) {
+        ReOrderOrderUnit(unit);
         return;
     }
-    if (distanceForBattle(t, arg0) == 1) {
-        changeOcc(3, arg0, t, 0);
+    if (distanceForBattle(targetNo, unit) == 1) {
+        changeOcc(3, unit, targetNo, 0);
     } else {
-        changeOcc(2, arg0, t, 0);
+        changeOcc(2, unit, targetNo, 0);
     }
 }

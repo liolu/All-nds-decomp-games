@@ -1,7 +1,7 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
 /* func_0200cbb0 from atama-de-do-kotencotenco/src/donor/func_0200cbb0.c (same code in another game of this workspace), reused
  * by tools/donor_match.py */
-extern unsigned short data_0203c414[];
+extern unsigned short TPi_Work[];
 extern int data_0203c42c[];
 struct V4 {
     unsigned short a, b, c, d;
@@ -9,7 +9,7 @@ struct V4 {
 void TP_GetCalibratedPoint(struct V4 *r0, struct V4 *r1) {
     int *p;
     int t;
-    if (data_0203c414[0x18] == 0) {
+    if (TPi_Work[0x18] == 0) {
         *r0 = *r1;
         return;
     }

@@ -1,5 +1,5 @@
 #include "m2c.h"
 
-s32 BattleScene_GetActiveEventList(s32 arg0) {
-    return arg0 + 0x44;
+s32 BattleScene_GetActiveEventList(s32 self) {
+    return self + 0x44;
 }

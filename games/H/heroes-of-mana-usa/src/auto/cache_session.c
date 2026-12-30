@@ -5,48 +5,48 @@ void MI_CpuCopy8(void *, void *, s32);
 u64 OS_GetTick(void);
 s32 OS_DisableInterrupts(void);
 void OS_RestoreInterrupts(s32);
-extern u8 data_ov123_020e0be4[];
+extern u8 sSslSessionCache[];
 
-void cache_session(u8 *arg0, s32 arg1, s32 arg2) {
+void cache_session(u8 *sessionId, s32 address, s32 port) {
     u8 *best;
-    s32 saved;
+    s32 irqState;
     u32 now;
     s32 i;
     u32 score;
-    u8 *p;
-    u32 d;
+    u8 *entry;
+    u32 age;
     u8 used;
 
-    saved = OS_DisableInterrupts();
-    now   = (u32) (OS_GetTick() >> 16);
-    best  = data_ov123_020e0be4;
-    score = 0;
-    i     = 0;
-    p     = best;
-    for (; i < 4; i++, p += 0x5C) {
-        used = p[0x5A];
-        if (used != 0 && arg1 != 0 && arg1 == *(s32 *) (p + 0x54) && arg2 != 0 && arg2 == *(u16 *) (p + 0x58)) {
-            best = p;
+    irqState = OS_DisableInterrupts();
+    now      = OS_GetTick() >> 16;
+    best     = sSslSessionCache;
+    score    = 0;
+    i        = 0;
+    entry    = best;
+    for (; i < 4; i++, entry += 0x5C) {
+        used = entry[0x5A];
+        if (used != 0 && address != 0 && address == *(s32 *) (entry + 0x54) && port != 0 && port == *(u16 *) (entry + 0x58)) {
+            best = entry;
             break;
         }
         if (score != -1U) {
             if (used == 0) {
                 score = -1U;
-                best  = p;
+                best  = entry;
             } else {
-                d = now - *(u32 *) (p + 0x50);
-                if (d > score) {
-                    score = d;
-                    best  = p;
+                age = now - *(u32 *) (entry + 0x50);
+                if (age > score) {
+                    score = age;
+                    best  = entry;
                 }
             }
         }
     }
-    MI_CpuCopy8(arg0 + 0x74, best, 0x20);
-    MI_CpuCopy8(arg0, best + 0x20, 0x30);
+    MI_CpuCopy8(sessionId + 0x74, best, 0x20);
+    MI_CpuCopy8(sessionId, best + 0x20, 0x30);
     *(u32 *) (best + 0x50) = now;
     best[0x5A]             = 1;
-    *(s32 *) (best + 0x54) = arg1;
-    *(s16 *) (best + 0x58) = arg2;
-    OS_RestoreInterrupts(saved);
+    *(s32 *) (best + 0x54) = address;
+    *(s16 *) (best + 0x58) = port;
+    OS_RestoreInterrupts(irqState);
 }

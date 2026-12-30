@@ -1,123 +1,95 @@
 /* compiler: 2.0/sp1p5 */
-/* near start: 59 diffs with profile "2.0/sp1p5" */
+#include "game_state.h"
 #include "m2c.h"
+#include "ov117_state.h"
 
 typedef struct {
-    u32 f0 : 1;
-    u32 f1 : 1;
-    u32 f2 : 1;
-    u32 t : 9;
-    u32 x : 9;
-    u32 y : 1;
-    u32 rest : 10;
-    u32 w2;
-} Cell;
+    u32 isNew : 1;
+    u32 isValid : 1;
+    u32 selected : 1;
+    u32 id : 9;
+    u32 number : 9;
+    u32 unk_0_21 : 1;
+    u32 unk_0_22 : 10;
+    u32 unk_4;
+} MonsterSource;
 
 typedef struct {
-    u16 valid : 1;
-    u16 cp : 1;
-    u16 type : 10;
-    u16 fl : 4;
-} Sp;
+    u16 isValid : 1;
+    u16 isNew : 1;
+    u16 id : 10;
+    u16 flags : 4;
+} SavedProfile;
 
 typedef struct {
-    u8 a;
-    u8 b;
-    u8 c;
-    u8 d;
-    s16 e;
-    s16 f;
-} Tb;
+    u8 unk_0[0xec0];
+    u8 rowCount;
+    u8 unk_EC1[7];
+    u32 unk_EC8_0 : 10;
+    u32 scrollMode : 8;
+    u32 unk_EC8_18 : 14;
+} ListInfoView;
 
 typedef struct {
-    u8 pad[0xc6];
-    u16 c6;
-    u8 pad2[4];
-    u16 cc;
-    s16 ce;
-    u16 d0;
-    u16 d2;
-    s16 d4;
-    u16 d6lo : 8;
-    u16 d6hi : 8;
-} Ctl;
-
-typedef struct {
-    u8 pad[0xec0];
-    u8 cnt;
-    u8 pad2[7];
-    u32 g0 : 10;
-    u32 v : 8;
-    u32 g1 : 14;
-} Q;
-
-typedef struct {
-    u8 pad[0x2c];
-    u8 *p;
-} G;
-
-extern G *data_0203673c;
-extern Tb data_ov117_020ed510[];
-typedef struct {
-    u8 pad0[0x784];
+    u8 unk_0[0x784];
     struct {
-        s16 a;
-        s16 b;
-        u32 w;
-    } rec[0xEF];
-    u8 pad1[4];
-    u8 ff[12];
-} F;
-extern F data_ov117_020f2e94;
-extern Q data_ov117_020f2ee0;
-extern Cell data_ov117_020f3614[];
-extern Ctl data_ov117_020f3ce0;
-extern u8 data_ov117_020f3da0[];
+        s16 x;
+        s16 y;
+        u32 unk_4;
+    } spriteOffsets[0xEF];
+    u8 unk_EFC[4];
+    u8 rowNameCache[12];
+} MonsterListView;
+extern MonsterListView sMemoMonsterList;
+extern ListInfoView sMemoMonsterListInfo;
+extern MonsterSource sMemoMonsterListSource[];
+extern MemoMonsterBarParams sMemoMonsterBarParams;
+extern u8 sMemoMonsterScroll[];
 
 void Memo_ResetScrollState(u8 *);
 
 void Memo_BuildMonsterList(void) {
-    s32 ip;
-    s32 off;
+    s32 count;
+    s32 offset;
     s32 i;
-    Cell *c;
-    Sp *s;
-    G *g;
-    Sp *S;
+    MonsterSource *row;
+    SavedProfile *saved;
+    GameData *gameData;
+    SavedProfile *entry;
 
     for (i = 0; i < 0xF0; i++) {
-        data_ov117_020f3614[i].f0 = 0;
-        data_ov117_020f3614[i].f1 = 0;
-        data_ov117_020f3614[i].f2 = 0;
+        sMemoMonsterListSource[i].isNew    = 0;
+        sMemoMonsterListSource[i].isValid  = 0;
+        sMemoMonsterListSource[i].selected = 0;
     }
     for (i = 0; i < 12; i++) {
-        data_ov117_020f2e94.ff[i] = 0xFF;
+        sMemoMonsterList.rowNameCache[i] = 0xFF;
     }
-    Memo_ResetScrollState(data_ov117_020f3da0);
-    data_ov117_020f3ce0.d0 = 0x38;
-    data_ov117_020f3ce0.c6 = 0x60;
-    data_ov117_020f3ce0.d2 = 6;
-    data_ov117_020f3ce0.cc = 2;
-    data_ov117_020f3ce0.ce = -0x18;
-    data_ov117_020f2ee0.v  = 4;
-    c                      = data_ov117_020f3614;
-    g                      = data_0203673c;
-    for (i = 0, ip = 0, off = 0; i < 0xF0; i++, off += 2) {
-        s = (Sp *) (g->p + 0xAC8);
-        S = (Sp *) ((u8 *) s + off);
-        if (S->valid && !(S->fl & 1) && data_ov117_020ed510[S->type].c == 1) {
-            c->f1 = 1;
-            c->f0 = S->cp;
-            c->t  = S->type;
-            c->x  = data_ov117_020ed510[S->type].a;
-            c->y  = data_ov117_020ed510[S->type].d;
-            c++;
-            data_ov117_020f2e94.rec[ip].a = data_ov117_020ed510[S->type].e;
-            data_ov117_020f2e94.rec[ip].b = data_ov117_020ed510[S->type].f;
-            ip++;
+    Memo_ResetScrollState(sMemoMonsterScroll);
+    sMemoMonsterBarParams.barY         = 0x38;
+    sMemoMonsterBarParams.barHeight    = 0x60;
+    sMemoMonsterBarParams.visibleLines = 6;
+    sMemoMonsterBarParams.linesPerStep = 2;
+    sMemoMonsterBarParams.stepHeight   = -0x18;
+    sMemoMonsterListInfo.scrollMode    = 4;
+    row                                = sMemoMonsterListSource;
+    gameData                           = gGameData;
+    for (i = 0, count = 0, offset = 0; i < 0xF0; i++, offset += 2) {
+        saved = (SavedProfile *) (((u8 *) gameData->save) + 0xAC8);
+        entry = (SavedProfile *) ((u8 *) saved + offset);
+        if (entry->isValid && !(entry->flags & 1) && gMemoProfileTable[entry->id].kind == 1) {
+            row->isValid  = 1;
+            row->isNew    = entry->isNew;
+            row->id       = entry->id;
+            row->number   = gMemoProfileTable[entry->id].number;
+            row->unk_0_21 = gMemoProfileTable[entry->id].unk_3;
+            row++;
+            sMemoMonsterList.spriteOffsets[count].x = gMemoProfileTable[entry->id].offsetX;
+            sMemoMonsterList.spriteOffsets[count].y = gMemoProfileTable[entry->id].offsetY;
+            count++;
         }
     }
-    data_ov117_020f2ee0.cnt  = ip;
-    data_ov117_020f3ce0.d4   = -1;
-    data_ov117_020f3ce0.d6lo = 6;
+    sMemoMonsterListInfo.rowCount      = count;
+    sMemoMonsterBarParams.currentIndex = -1;
+    sMemoMonsterBarParams.sortMode     = 6;
 }

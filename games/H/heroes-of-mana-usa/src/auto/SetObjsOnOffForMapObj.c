@@ -1,52 +1,49 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
 typedef struct {
     s32 x;
     s32 y;
     s32 z;
-} Vec;
+} Vec32i;
 typedef struct {
     u32 pad0_0 : 6;
-    u32 shown : 1;
-    u32 on : 1;
+    u32 visible : 1;
+    u32 unk_0_7 : 1;
     u32 pad0_8 : 24;
     u8 pad4[0x40 - 0x4];
-    s32 x;
-    s32 z;
-    s32 y;
-    s32 h;
+    s32 posX;
+    s32 posY;
+    s32 posZ;
+    s32 height;
     u8 pad50[0xb4 - 0x50];
     s32 tex;
-} Obj;
-typedef struct {
-    u8 pad0[0x30c];
-    u8 mtx[0x49c - 0x30c];
-    s32 dist;
-} Game;
+} MapObject;
 
-void MTX_MultVec43(Vec *v, void *m, Vec *out);
+void MTX_MultVec43(Vec32i *position, void *m, Vec32i *viewPosition);
 void ReleaseTexBefore(s32 tex);
-extern Game *data_ov000_02051548;
 
-void SetObjsOnOffForMapObj(Obj *o) {
-    Vec out;
-    Vec v;
+void SetObjsOnOffForMapObj(MapObject *object) {
+    Vec32i viewPosition;
+    Vec32i position;
 
-    v.x = o->x;
-    v.y = o->z + o->h;
-    v.z = o->y;
-    v.x = v.x / 40;
-    v.y = v.y / 40;
-    v.z = v.z / 40;
-    MTX_MultVec43(&v, data_ov000_02051548->mtx, &out);
-    if ((-out.z * 1000) / (out.x < 0 ? -out.x : out.x) < (data_ov000_02051548->dist * 2) / 3 ||
-        (-out.z * 1000) / (out.y < 0 ? -out.y : out.y) < (data_ov000_02051548->dist * 2) / 3) {
-        o->shown = 0;
-        ReleaseTexBefore(o->tex);
-        o->tex = -1;
-    } else if (!o->shown) {
-        o->shown = 1;
-        o->on    = 1;
+    position.x = object->posX;
+    position.y = object->posY + object->height;
+    position.z = object->posZ;
+    position.x = position.x / 40;
+    position.y = position.y / 40;
+    position.z = position.z / 40;
+    MTX_MultVec43(&position, gBattle->viewMtx, &viewPosition);
+    if ((-viewPosition.z * 1000) / (viewPosition.x < 0 ? -viewPosition.x : viewPosition.x) <
+            (gBattle->projectionDistance * 2) / 3 ||
+        (-viewPosition.z * 1000) / (viewPosition.y < 0 ? -viewPosition.y : viewPosition.y) <
+            (gBattle->projectionDistance * 2) / 3) {
+        object->visible = 0;
+        ReleaseTexBefore(object->tex);
+        object->tex = -1;
+    } else if (!object->visible) {
+        object->visible = 1;
+        object->unk_0_7 = 1;
     }
 }

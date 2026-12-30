@@ -1,13 +1,14 @@
+#include "hwregs.h"
 #include "m2c.h"
 
-void DWCi_GXlVisible(s32 arg0, s32 arg1) {
+void DWCi_GXlVisible(s32 screen, s32 planes) {
     u32 t;
 
-    if (arg0 == 1) {
-        t                            = *(volatile s32 *) 0x04001000 & 0x1F00;
-        *(volatile s32 *) 0x04001000 = (*(volatile s32 *) 0x04001000 & ~0x1F00) | ((arg1 | (t >> 8)) << 8);
+    if (screen == 1) {
+        t                                     = *(volatile s32 *) REG_DB_DISPCNT_ADDR & 0x1F00;
+        *(volatile s32 *) REG_DB_DISPCNT_ADDR = (*(volatile s32 *) REG_DB_DISPCNT_ADDR & ~0x1F00) | ((planes | (t >> 8)) << 8);
         return;
     }
-    t                            = *(volatile s32 *) 0x04000000 & 0x1F00;
-    *(volatile s32 *) 0x04000000 = (*(volatile s32 *) 0x04000000 & ~0x1F00) | ((arg1 | (t >> 8)) << 8);
+    t                                  = *(volatile s32 *) REG_DISPCNT_ADDR & 0x1F00;
+    *(volatile s32 *) REG_DISPCNT_ADDR = (*(volatile s32 *) REG_DISPCNT_ADDR & ~0x1F00) | ((planes | (t >> 8)) << 8);
 }

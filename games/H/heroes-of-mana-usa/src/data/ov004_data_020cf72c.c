@@ -11,13 +11,13 @@ extern u8 SpriteCell_Draw[];
 extern u8 SpriteSeqList_Destruct[];
 extern u8 SpriteSeqList_DeleteDtor[];
 extern u8 SpriteSeqList_SetData[];
-extern u8 SpriteSeqList_GetCount[];
-extern u8 SpriteSeqList_GetDuration[];
+extern u8 SpriteSeqList_GetFrameCount[];
+extern u8 SpriteSeqList_GetStepCount[];
 extern u8 SpriteSeqList_GetStep[];
 extern u8 SpriteSeqList_FindStepAtFrame[];
 extern u8 SpriteAnim_Destruct[];
 extern u8 SpriteAnim_DeleteDtor[];
-extern u8 SpriteAnim_SetLoop[];
+extern u8 SpriteAnim_SetVisible[];
 extern u8 SpriteAnim_SetAnim[];
 extern u8 SpriteAnim_SetFrame[];
 extern u8 SpriteAnim_SetSpeed[];
@@ -27,7 +27,7 @@ extern u8 SpriteAnim_SetRotation[];
 extern u8 SpriteAnim_SetScale[];
 extern u8 SpriteAnim_SetColor[];
 extern u8 SpriteAnim_SetDrawParam[];
-extern u8 SpriteAnim_IsLooping[];
+extern u8 SpriteAnim_IsVisible[];
 extern u8 SpriteAnim_GetAnimNo[];
 extern u8 SpriteAnim_GetFrame[];
 extern u8 SpriteAnim_GetSeqSlot3[];
@@ -42,25 +42,25 @@ extern u8 SpriteAnim_GetCurrentCell[];
 extern u8 SpriteAnim_Update[];
 extern u8 SpriteAnim_Draw[];
 
-u32 data_ov004_020cf72c[7]  = {(u32) &SpriteCell_Destruct,
+u32 gSpriteCellVtable[7]    = {(u32) &SpriteCell_Destruct,
                                (u32) &SpriteCell_DeleteDtor,
                                (u32) &SpriteCell_GetTextureCount,
                                (u32) &SpriteCell_GetTexture,
                                (u32) &SpriteCell_Draw,
                                0x00000000,
                                0x00000000};
-u32 data_ov004_020cf748[9]  = {(u32) &SpriteSeqList_Destruct,
+u32 gSpriteSeqListVtable[9] = {(u32) &SpriteSeqList_Destruct,
                                (u32) &SpriteSeqList_DeleteDtor,
                                (u32) &SpriteSeqList_SetData,
-                               (u32) &SpriteSeqList_GetCount,
-                               (u32) &SpriteSeqList_GetDuration,
+                               (u32) &SpriteSeqList_GetFrameCount,
+                               (u32) &SpriteSeqList_GetStepCount,
                                (u32) &SpriteSeqList_GetStep,
                                (u32) &SpriteSeqList_FindStepAtFrame,
                                0x00000000,
                                0x00000000};
-u32 data_ov004_020cf76c[32] = {(u32) &SpriteAnim_Destruct,
+u32 gSpriteAnimVtable[32]   = {(u32) &SpriteAnim_Destruct,
                                (u32) &SpriteAnim_DeleteDtor,
-                               (u32) &SpriteAnim_SetLoop,
+                               (u32) &SpriteAnim_SetVisible,
                                (u32) &SpriteAnim_SetAnim,
                                (u32) &SpriteAnim_SetFrame,
                                (u32) &SpriteAnim_SetSpeed,
@@ -70,7 +70,7 @@ u32 data_ov004_020cf76c[32] = {(u32) &SpriteAnim_Destruct,
                                (u32) &SpriteAnim_SetScale,
                                (u32) &SpriteAnim_SetColor,
                                (u32) &SpriteAnim_SetDrawParam,
-                               (u32) &SpriteAnim_IsLooping,
+                               (u32) &SpriteAnim_IsVisible,
                                (u32) &SpriteAnim_GetAnimNo,
                                (u32) &SpriteAnim_GetFrame,
                                (u32) &SpriteAnim_GetSeqSlot3,

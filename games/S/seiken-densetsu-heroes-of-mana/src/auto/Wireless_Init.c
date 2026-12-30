@@ -1,12 +1,12 @@
 #include "m2c.h"
 
-M2C_UNK Wireless_ClearVideo();                      /* extern */
-M2C_UNK Wireless_InitVideo();                      /* extern */
-M2C_UNK Wireless_InitState();                      /* extern */
-s32 Wireless_AllocBuffers();                          /* extern */
-M2C_UNK Wireless_LoadGraphics();                      /* extern */
-M2C_UNK Wireless_InitRandom();                      /* extern */
-extern s32 data_ov000_0204d460;
+s32 Wireless_ClearVideo();
+s32 Wireless_InitVideo();
+s32 Wireless_InitState();
+s32 Wireless_AllocBuffers();
+s32 Wireless_LoadGraphics();
+s32 Wireless_InitRandom();
+extern s32 gWirelessActive;
 
 s32 Wireless_Init(void) {
     Wireless_ClearVideo();
@@ -17,6 +17,6 @@ s32 Wireless_Init(void) {
     Wireless_InitRandom();
     Wireless_InitState();
     Wireless_LoadGraphics();
-    data_ov000_0204d460 = 1;
+    gWirelessActive = 1;
     return 0;
 }

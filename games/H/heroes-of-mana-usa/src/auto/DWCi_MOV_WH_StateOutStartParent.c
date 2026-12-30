@@ -25,7 +25,7 @@ extern void DWCi_MOV_WH_ChangeSysState(s32);
 extern s32 DWCi_MOV_WH_StateInStartParentMP(void);
 extern s32 WM_Disconnect(s32, u16);
 extern void (*data_ov123_020e46e4)(s32, void *, ...);
-extern Sys *data_ov123_020e46e8;
+extern Sys *sWhWork;
 extern u8 data_ov123_020de670[];
 extern u8 data_ov123_020de69c[];
 extern u8 data_ov123_020de5f8[];
@@ -49,21 +49,21 @@ void DWCi_MOV_WH_StateOutStartParent(Arg *arg) {
             if (data_ov123_020e46e4 != 0) {
                 data_ov123_020e46e4(0x8000000, data_ov123_020de670, aid);
             }
-            if (data_ov123_020e46e8->cb2 != 0 && data_ov123_020e46e8->cb2(arg) == 0) {
+            if (sWhWork->cb2 != 0 && sWhWork->cb2(arg) == 0) {
                 r = WM_Disconnect(0, arg->aid);
                 if (r != 2) {
                     DWCi_MOV_WH_SetError(r);
                     DWCi_MOV_WH_ChangeSysState(9);
                 }
             } else {
-                data_ov123_020e46e8->bitmap |= bit;
+                sWhWork->bitmap |= bit;
             }
             break;
         case 9:
             if (data_ov123_020e46e4 != 0) {
                 data_ov123_020e46e4(0x8000000, data_ov123_020de69c, aid);
             }
-            data_ov123_020e46e8->bitmap &= ~bit;
+            sWhWork->bitmap &= ~bit;
             break;
         case 0:
             if (DWCi_MOV_WH_StateInStartParentMP() == 0) {

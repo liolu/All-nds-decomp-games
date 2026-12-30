@@ -1,8 +1,8 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
-extern s8 data_ov123_020dfb58;
-extern s8 data_ov123_020dfb60;
-extern s8 data_ov123_020dfb5c;
+extern s8 sMethodMenuNextCursor;
+extern s8 sMethodMenuExitFlag;
+extern s8 sMethodMenuCursor;
 extern s8 data_ov123_020d3a34[];
 extern u8 data_ov123_020d3ab4[];
 extern u8 data_ov123_020d3ab6[];
@@ -22,16 +22,16 @@ void WifiSetupMethodMenu_Init(void) {
     s32 k, a, b, c, d, e;
     u8 *pa, *pb, *pc, *pd;
     st                  = WifiSetupConnections_GetEdit();
-    data_ov123_020dfb60 = 0;
-    if (data_ov123_020dfb58 == 0) {
-        data_ov123_020dfb58 = 1;
+    sMethodMenuExitFlag = 0;
+    if (sMethodMenuNextCursor == 0) {
+        sMethodMenuNextCursor = 1;
     }
     if (WifiSetupApp_GetLanguage() != 0) {
-        if (data_ov123_020dfb5c == 2) {
-            data_ov123_020dfb5c = 0;
+        if (sMethodMenuCursor == 2) {
+            sMethodMenuCursor = 0;
         }
-        if (data_ov123_020dfb58 == 2) {
-            data_ov123_020dfb58 = 1;
+        if (sMethodMenuNextCursor == 2) {
+            sMethodMenuNextCursor = 1;
         }
     }
     WifiSetupMethodMenu_LoadGraphics();
@@ -39,9 +39,9 @@ void WifiSetupMethodMenu_Init(void) {
     k = WifiSetupApp_GetLanguage();
     WifiSetupMessage_Show(0x32, data_ov123_020d3a34[k], st[0xf4] + 1);
     WifiSetupBanner_Show(1);
-    WifiSetupCursor_ShowCorners(*(u16 *) (data_ov123_020d3ab4 + WifiSetupApp_HasOption(1) * 32 + data_ov123_020dfb5c * 8),
-                                *(u16 *) (data_ov123_020d3ab8 + WifiSetupApp_HasOption(1) * 32 + data_ov123_020dfb5c * 8),
-                                *(u16 *) (data_ov123_020d3ab6 + WifiSetupApp_HasOption(1) * 32 + data_ov123_020dfb5c * 8),
-                                *(u16 *) (data_ov123_020d3ab8 + 2 + WifiSetupApp_HasOption(1) * 32 + data_ov123_020dfb5c * 8));
+    WifiSetupCursor_ShowCorners(*(u16 *) (data_ov123_020d3ab4 + WifiSetupApp_HasOption(1) * 32 + sMethodMenuCursor * 8),
+                                *(u16 *) (data_ov123_020d3ab8 + WifiSetupApp_HasOption(1) * 32 + sMethodMenuCursor * 8),
+                                *(u16 *) (data_ov123_020d3ab6 + WifiSetupApp_HasOption(1) * 32 + sMethodMenuCursor * 8),
+                                *(u16 *) (data_ov123_020d3ab8 + 2 + WifiSetupApp_HasOption(1) * 32 + sMethodMenuCursor * 8));
     WifiSetupApp_SetStateFunc(WifiSetupMethodMenu_FadeIn);
 }

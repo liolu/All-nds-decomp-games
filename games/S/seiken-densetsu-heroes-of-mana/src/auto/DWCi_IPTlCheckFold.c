@@ -1,23 +1,24 @@
 /* compiler: 1.2/sp3 */
+#include "hwregs.h"
 #include "m2c.h"
 
 extern s32 PM_SetLCDPower(s32);
-extern u8 data_ov123_020dfbec;
+extern u8 sLidClosed;
 
 void DWCi_IPTlCheckFold(void) {
-    if (data_ov123_020dfbec != 0) {
-        if ((s32) (*(u16 *) 0x027FFFA8 & 0x8000) >> 15 != 0) {
+    if (sLidClosed != 0) {
+        if ((s32) (*(u16 *) HW_BUTTON_XY_BUF & 0x8000) >> 15 != 0) {
             return;
         }
         if (PM_SetLCDPower(1) != 0) {
-            data_ov123_020dfbec = 0;
+            sLidClosed = 0;
         }
         return;
     }
-    if ((s32) (*(u16 *) 0x027FFFA8 & 0x8000) >> 15 == 0) {
+    if ((s32) (*(u16 *) HW_BUTTON_XY_BUF & 0x8000) >> 15 == 0) {
         return;
     }
     if (PM_SetLCDPower(0) != 0) {
-        data_ov123_020dfbec = 1;
+        sLidClosed = 1;
     }
 }

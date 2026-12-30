@@ -17,8 +17,8 @@ typedef struct {
     u32 rest : 25;
 } SndCfg;
 
-extern Movie *data_ov110_020e3da0;
-extern SndCfg *data_0203678c;
+extern Movie *sMovieWork;
+extern SndCfg *gSoundWork;
 u64 _ull_mod(u64, u64);
 void MI_CpuCopy8(const void *, void *, u32);
 void DC_StoreRange(void *, u32);
@@ -37,33 +37,31 @@ void VXmovie_StartSoundStream(u32 rate) {
     u32 timer;
     s32 period;
 
-    n = (u32) _ull_mod(data_ov110_020e3da0->played, data_ov110_020e3da0->nblk) << 7;
+    n = _ull_mod(sMovieWork->played, sMovieWork->nblk) << 7;
     if (n != 0) {
         for (i = 0; i < n; i += 0x80) {
-            MI_CpuCopy8(data_ov110_020e3da0->bufL, tmp, 0x100);
-            for (j = 0; j < (data_ov110_020e3da0->nblk - 1) << 7; j++) {
-                MI_CpuCopy8(data_ov110_020e3da0->bufL + j * 2 + 0x100, data_ov110_020e3da0->bufL + j * 2, 0x100);
+            MI_CpuCopy8(sMovieWork->bufL, tmp, 0x100);
+            for (j = 0; j < (sMovieWork->nblk - 1) << 7; j++) {
+                MI_CpuCopy8(sMovieWork->bufL + j * 2 + 0x100, sMovieWork->bufL + j * 2, 0x100);
             }
-            MI_CpuCopy8(tmp, data_ov110_020e3da0->bufL + ((data_ov110_020e3da0->nblk - 1) << 8), 0x100);
-            MI_CpuCopy8(data_ov110_020e3da0->bufR, tmp, 0x100);
-            for (j = 0; j < (data_ov110_020e3da0->nblk - 1) << 7; j++) {
-                MI_CpuCopy8(data_ov110_020e3da0->bufR + j * 2 + 0x100, data_ov110_020e3da0->bufR + j * 2, 0x100);
+            MI_CpuCopy8(tmp, sMovieWork->bufL + ((sMovieWork->nblk - 1) << 8), 0x100);
+            MI_CpuCopy8(sMovieWork->bufR, tmp, 0x100);
+            for (j = 0; j < (sMovieWork->nblk - 1) << 7; j++) {
+                MI_CpuCopy8(sMovieWork->bufR + j * 2 + 0x100, sMovieWork->bufR + j * 2, 0x100);
             }
-            MI_CpuCopy8(tmp, data_ov110_020e3da0->bufR + ((data_ov110_020e3da0->nblk - 1) << 8), 0x100);
+            MI_CpuCopy8(tmp, sMovieWork->bufR + ((sMovieWork->nblk - 1) << 8), 0x100);
         }
-        data_ov110_020e3da0->total -= data_ov110_020e3da0->played;
-        data_ov110_020e3da0->played = 0;
-        data_ov110_020e3da0->f120   = (u32) data_ov110_020e3da0->total << 7;
+        sMovieWork->total -= sMovieWork->played;
+        sMovieWork->played = 0;
+        sMovieWork->f120   = sMovieWork->total << 7;
     }
     timer  = 0xFFB0FF / rate;
     period = timer * 4;
-    DC_StoreRange(data_ov110_020e3da0->bufL, data_ov110_020e3da0->nblk << 8);
-    DC_StoreRange(data_ov110_020e3da0->bufR, data_ov110_020e3da0->nblk << 8);
+    DC_StoreRange(sMovieWork->bufL, sMovieWork->nblk << 8);
+    DC_StoreRange(sMovieWork->bufR, sMovieWork->nblk << 8);
     SND_LockChannel(0x30, 0);
-    SND_SetupChannelPcm(4, 1, data_ov110_020e3da0->bufL, 1, 0, (data_ov110_020e3da0->nblk << 7) >> 1, data_0203678c->vol, 0,
-                        timer, 0);
-    SND_SetupChannelPcm(5, 1, data_ov110_020e3da0->bufR, 1, 0, (data_ov110_020e3da0->nblk << 7) >> 1, data_0203678c->vol, 0,
-                        timer, 0x7F);
+    SND_SetupChannelPcm(4, 1, sMovieWork->bufL, 1, 0, (sMovieWork->nblk << 7) >> 1, gSoundWork->vol, 0, timer, 0);
+    SND_SetupChannelPcm(5, 1, sMovieWork->bufR, 1, 0, (sMovieWork->nblk << 7) >> 1, gSoundWork->vol, 0, timer, 0x7F);
     SND_SetupAlarm(0, period, period, VXmovie_SoundCallbackFunction, 0);
     SND_StartTimer(0x30, 0, 1, 0);
     SND_FlushCommand(1);

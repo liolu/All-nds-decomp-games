@@ -1,14 +1,12 @@
 #include "m2c.h"
+#include "ov111_state.h"
 
-extern M2C_UNK data_ov111_020f0298;
-extern M2C_UNK data_ov111_020f1298;
-extern void *data_ov111_020f1bd8;
+extern WorldMapScriptActor *sWorldMapScript;
 
 void WorldMap_Op41_WaitCameraPath(void) {
-    if ((((u32) (M2C_FIELD(&data_ov111_020f0298, s32 *, 0x8CC) << 0x1F) >> 0x1F) == 0) &&
-        (((u32) (M2C_FIELD(&data_ov111_020f1298, s32 *, 0xEC) << 0x1F) >> 0x1F) == 0)) {
-        M2C_FIELD(data_ov111_020f1bd8, u16 *, 0x50C) = (u16) (M2C_FIELD(data_ov111_020f1bd8, u16 *, 0x50C) + 1);
+    if ((sWorldMapCameraTargetPath.active == 0) && (sWorldMapCameraPosPath.active == 0)) {
+        sWorldMapScript->posSigned = (u16) (sWorldMapScript->posSigned + 1);
         return;
     }
-    M2C_FIELD(data_ov111_020f1bd8, u16 *, 0x50E) = (u16) ((M2C_FIELD(data_ov111_020f1bd8, u16 *, 0x50E) & ~1) | 1);
+    sWorldMapScript->stateFlags = (u16) ((sWorldMapScript->stateFlags & ~1) | 1);
 }

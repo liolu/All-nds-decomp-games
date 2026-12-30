@@ -1,5 +1,4 @@
 /* compiler: 1.2/sp3 */
-/* near start: 27 diffs with profile "1.2/sp3" */
 #include "m2c.h"
 
 typedef struct N {
@@ -16,65 +15,65 @@ typedef struct {
 
 extern void gpiCallCallback(H **, N *);
 
-s32 gpiProcessCallbacks(H **arg0, s32 arg1) {
-    H *temp_r8;
-    N *var_r7;
-    N *var_r6;
-    N *var_r5;
-    N *temp_r4;
-    N *temp_r5;
-    N *var_r1;
+s32 gpiProcessCallbacks(H **connection, s32 blockingOperationId) {
+    H *iconnection;
+    N *listHead;
+    N *listTail;
+    N *prev;
+    N *nextNode;
+    N *next2;
+    N *data;
 
-    temp_r8 = *arg0;
-    if (arg1 != 0) {
-        var_r7        = temp_r8->head;
-        var_r6        = temp_r8->tail;
-        var_r5        = NULL;
-        temp_r8->head = NULL;
-        var_r1        = var_r7;
-        temp_r8->tail = NULL;
-        if (var_r7 != NULL) {
+    iconnection = *connection;
+    if (blockingOperationId != 0) {
+        listHead          = iconnection->head;
+        listTail          = iconnection->tail;
+        prev              = NULL;
+        iconnection->head = NULL;
+        data              = listHead;
+        iconnection->tail = NULL;
+        if (listHead != NULL) {
             do {
-                temp_r4 = var_r1->next;
-                if ((var_r1->f10 == arg1) || (var_r1->f0c == 1)) {
-                    if (var_r5 != NULL) {
-                        var_r5->next = temp_r4;
+                nextNode = data->next;
+                if ((data->f10 == blockingOperationId) || (data->f0c == 1)) {
+                    if (prev != NULL) {
+                        prev->next = nextNode;
                     } else {
-                        var_r7 = temp_r4;
+                        listHead = nextNode;
                     }
-                    if (var_r6 == var_r1) {
-                        var_r6 = var_r5;
+                    if (listTail == data) {
+                        listTail = prev;
                     }
-                    gpiCallCallback(arg0, var_r1);
+                    gpiCallCallback(connection, data);
                 } else {
-                    var_r5 = var_r1;
+                    prev = data;
                 }
-                var_r1 = temp_r4;
-            } while (temp_r4 != NULL);
+                data = nextNode;
+            } while (nextNode != NULL);
         }
-        if (temp_r8->head != NULL) {
-            temp_r8->tail->next = var_r7;
-            temp_r8->tail       = var_r6;
+        if (iconnection->head != NULL) {
+            iconnection->tail->next = listHead;
+            iconnection->tail       = listTail;
         } else {
-            temp_r8->head = var_r7;
-            temp_r8->tail = var_r6;
+            iconnection->head = listHead;
+            iconnection->tail = listTail;
         }
         return 0;
     }
-    var_r1 = temp_r8->head;
-    if (var_r1 != NULL) {
+    data = iconnection->head;
+    if (data != NULL) {
         do {
-            temp_r8->head = NULL;
-            temp_r8->tail = NULL;
-            if (var_r1 != NULL) {
+            iconnection->head = NULL;
+            iconnection->tail = NULL;
+            if (data != NULL) {
                 do {
-                    temp_r5 = var_r1->next;
-                    gpiCallCallback(arg0, var_r1);
-                    var_r1 = temp_r5;
-                } while (temp_r5 != NULL);
+                    next2 = data->next;
+                    gpiCallCallback(connection, data);
+                    data = next2;
+                } while (next2 != NULL);
             }
-            var_r1 = temp_r8->head;
-        } while (var_r1 != NULL);
+            data = iconnection->head;
+        } while (data != NULL);
     }
     return 0;
 }

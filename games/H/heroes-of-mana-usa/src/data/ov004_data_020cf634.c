@@ -1,5 +1,5 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-char data_ov004_020cf634[8]  = "ccl ";
-char data_ov004_020cf63c[16] = "plt ";
+char sCclFileMagic[8]   = "ccl ";
+char sPltSectionTag[16] = "plt ";

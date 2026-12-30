@@ -4,4 +4,4 @@
 extern u8 data_ov123_020de710[];
 extern u8 data_ov123_020de720[];
 
-u32 data_ov123_020de700[2] = {(u32) &data_ov123_020de720, (u32) &data_ov123_020de710};
+u32 sFontPathsKorean[2] = {(u32) &data_ov123_020de720, (u32) &data_ov123_020de710};

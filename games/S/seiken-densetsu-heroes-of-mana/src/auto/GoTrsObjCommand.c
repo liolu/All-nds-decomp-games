@@ -1,16 +1,16 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-M2C_UNK SetBigTrans(u32 *, s32, M2C_UNK, M2C_UNK); /* extern */
-extern void *data_ov000_0204d468;
+s32 SetBigTrans(u32 *, s32, s32, s32);
 
 void GoTrsObjCommand(void) {
-    u32 temp_r3;
+    u32 length;
 
-    temp_r3 = M2C_FIELD(data_ov000_0204d468, u32 *, 0x26C);
-    if (temp_r3 > 1U) {
-        *M2C_FIELD(data_ov000_0204d468, u32 **, 0x268) = temp_r3;
-        SetBigTrans(M2C_FIELD(data_ov000_0204d468, u32 **, 0x268), M2C_FIELD(data_ov000_0204d468, u32 *, 0x26C) * 4, 0, 1);
-        M2C_FIELD(data_ov000_0204d468, u32 *, 0x26C) = 1U;
+    length = gBattle->trsCommandCount;
+    if (length > 1U) {
+        *(u32 *) gBattle->trsCommands = length;
+        SetBigTrans(gBattle->trsCommands, gBattle->trsCommandCount * 4, 0, 1);
+        gBattle->trsCommandCount = 1;
     }
 }

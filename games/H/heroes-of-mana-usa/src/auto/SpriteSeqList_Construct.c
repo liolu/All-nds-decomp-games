@@ -1,8 +1,9 @@
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-extern M2C_UNK data_ov004_020cf748;
+extern M2C_UNK gSpriteSeqListVtable;
 
-void SpriteSeqList_Construct(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &data_ov004_020cf748;
-    M2C_FIELD(arg0, s32 *, 4)      = 0;
+void SpriteSeqList_Construct(SpriteSeqList *list) {
+    list->unk_0 = &gSpriteSeqListVtable;
+    list->unk_4 = 0;
 }

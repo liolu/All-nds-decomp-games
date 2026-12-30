@@ -41,29 +41,28 @@ void MovieMoveGo(s32, s32);
 void SetAikyoWaza(void *, s32);
 void Sys_LoadOverlayByIndex(s32);
 void Sys_UnloadOverlayByIndex(s32);
-extern R *data_ov000_0204d468;
-extern Ship data_ov003_020acb90[];
-extern u32 data_ov000_0204c3c0[];
+extern R *gBattle;
+extern Ship gUnits[];
+extern u32 gGodBeastAttackTable[];
 
-s32 PlayMovieRoutine(s32 arg0) {
-    u8 v;
+s32 PlayMovieRoutine(s32 screen) {
+    u8 facilityNo;
     Sys_LoadOverlayByIndex(0x15);
-    data_ov000_0204d468->mov = 1;
-    MovieMoveGo(data_ov000_0204d468->f28, data_ov000_0204d468->f2C);
-    data_ov000_0204d468->mov = 0;
+    gBattle->mov = 1;
+    MovieMoveGo(gBattle->f28, gBattle->f2C);
+    gBattle->mov = 0;
     Sys_UnloadOverlayByIndex(0x15);
-    if (arg0 != 6) {
+    if (screen != 6) {
         return 0;
     }
-    DeleteShisetuInShipByShisetu(data_ov003_020acb90[data_ov000_0204d468->idx].sh, 8);
-    if ((data_ov000_0204d468->b29 == 0 || data_ov000_0204d468->b28 == 0) &&
-        (v = ((u8 *) data_ov000_0204c3c0)[data_ov000_0204d468->a - 1]) != 0) {
-        data_ov000_0204d468->f116 += 1;
-        ((u16 *) ((u8 *) data_ov003_020acb90 + 0x22))[data_ov000_0204d468->idx * 0x88] = data_ov000_0204d468->f116;
-        SetAikyoWaza(&data_ov003_020acb90[data_ov000_0204d468->idx], v);
+    DeleteShisetuInShipByShisetu(gUnits[gBattle->idx].sh, 8);
+    if ((gBattle->b29 == 0 || gBattle->b28 == 0) && (facilityNo = ((u8 *) gGodBeastAttackTable)[gBattle->a - 1]) != 0) {
+        gBattle->f116 += 1;
+        ((u16 *) ((u8 *) gUnits + 0x22))[gBattle->idx * 0x88] = gBattle->f116;
+        SetAikyoWaza(&gUnits[gBattle->idx], facilityNo);
     }
-    data_ov000_0204d468->g    = 0;
-    data_ov000_0204d468->f1D0 = 0;
-    data_ov000_0204d468->a    = 0;
+    gBattle->g    = 0;
+    gBattle->f1D0 = 0;
+    gBattle->a    = 0;
     return 1;
 }

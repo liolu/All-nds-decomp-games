@@ -1,118 +1,19 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
+#include "hwregs.h"
 #include "m2c.h"
 
 typedef struct {
     s32 x;
     s32 y;
     s32 z;
-} Vec;
+} Vector3;
 
-typedef struct {
-    u32 w0;
-    u32 r4_0 : 17;
-    u32 b4_17 : 1;
-    u32 r4_18 : 2;
-    u32 req : 7;
-    u32 r4_27 : 5;
-    u32 r8_0 : 7;
-    u32 b8_7 : 1;
-    u32 r8_8 : 24;
-    u32 wc;
-    u32 b10_0 : 1;
-    u32 r10_1 : 1;
-    u32 mode : 4;
-    u32 f10_6 : 4;
-    u32 r10_10 : 17;
-    u32 b10_27 : 1;
-    u32 b10_28 : 1;
-    u32 b10_29 : 1;
-    u32 r10_30 : 1;
-    u32 b10_31 : 1;
-    u32 b14_0 : 1;
-    u32 r14_1 : 14;
-    u32 f14_15 : 5;
-    u32 r14_20 : 12;
-    u32 f18_0 : 2;
-    u32 r18_2 : 7;
-    u32 f18_9 : 8;
-    u32 r18_17 : 15;
-    u32 w1c;
-    u32 r20_0 : 13;
-    u32 b20_13 : 1;
-    u32 r20_14 : 3;
-    u32 b20_17 : 1;
-    u32 r20_18 : 14;
-    u32 r24_0 : 8;
-    u32 b24_8 : 1;
-    u32 f24_9 : 4;
-    u32 r24_13 : 19;
-    u8 p28[0x30 - 0x28];
-    s32 flags;
-    u8 p34[0xd0 - 0x34];
-    u32 rd0_0 : 9;
-    u32 bd0_9 : 1;
-    u32 rd0_10 : 22;
-    u8 pd4[0x1b4 - 0xd4];
-    Vec cam;
-    u8 p1c0[0x1dc - 0x1c0];
-    s8 senkyou;
-    u8 p1dd[0x1e0 - 0x1dd];
-    s32 rot;
-    u8 p1e4[0x20c - 0x1e4];
-    s32 rotTo;
-    s32 rotCnt;
-    u8 p214[0x258 - 0x214];
-    u16 h258;
-    u8 p25a[0x25e - 0x25a];
-    u16 h25e;
-    u8 p260[0x29c - 0x260];
-    u8 mtx[0x2f8 - 0x29c];
-    u8 look[0x464 - 0x2f8];
-    s32 w464;
-    u8 p468[0x78c - 0x468];
-    s32 icon[4];
-    u8 p79c[0x7a8 - 0x79c];
-    u32 b7a8_0 : 1;
-    u32 r7a8_1 : 31;
-} W;
-
-typedef struct {
-    u8 p0[0x146];
-    u16 trg;
-    u16 cont;
-    u8 p14a[0x14c - 0x14a];
-    s32 cnt;
-    u8 p150[0xaf4 - 0x150];
-    s32 af4;
-} GS;
-
-typedef struct {
-    u8 p0[0x44];
-    u32 r44_0 : 3;
-    u32 b44_3 : 1;
-    u32 r44_4 : 28;
-    u8 p48[0x114 - 0x48];
-    u32 r114_0 : 3;
-    u32 b114_3 : 1;
-    u32 r114_4 : 28;
-} G50;
-
-typedef struct {
-    u8 p0[0x10];
-    void (*fn)(void);
-} Trs;
-
-typedef struct {
-    u8 p0[0xf44];
-    Trs *trs;
-} B54;
-
-extern W *data_ov000_02051548;
-extern GS *data_ov000_0205154c;
-extern G50 *data_ov000_02051550;
-extern Vec data_ov003_020a5358;
-extern u8 data_ov003_020a648c[];
-extern B54 data_ov003_020b54e8;
+extern DisplayWork *gDisplay;
+extern MessageSystem *gMessage;
+extern Vector3 sAnaLoopUpVec;
+extern u8 sHighLightPalette[];
+extern TrsRequestWork gTrsRequests;
 
 void AnimationAllMap_Object(s32);
 void AreaMapRoll(void);
@@ -134,7 +35,7 @@ void G3X_Reset(void);
 void G3X_ResetMtxStack(void);
 void G3X_SetToonTable(void *);
 void G3_LoadMtx43(void *);
-void G3i_LookAt_(void *, Vec *, Vec *, s32, void *);
+void G3i_LookAt_(void *, Vector3 *, Vector3 *, s32, void *);
 void GetKeyAndTouch(void);
 s32 GetRnd(void);
 s8 GetSenkyou(s32);
@@ -190,82 +91,81 @@ void putAllP_Obj(void);
 void putKisekiToDistance(void);
 void winBGscrolControl(void);
 
-s32 onceLoopOnAna(s32 on, s32 anim, s32 flags) {
-    Vec up;
-    Vec cam;
-    s32 m1;
-    s32 m4;
-    s32 br;
+s32 onceLoopOnAna(s32 inputEnabled, s32 anim, s32 flags) {
+    Vector3 up;
+    Vector3 target;
+    s32 drawTerrain;
+    s32 drawObjects;
+    s32 brightness;
 
     if (flags & 2) {
         flags |= 0x30000;
     }
-    data_ov000_02051548->flags = flags;
+    gBattle->flags = flags;
     GetKeyAndTouch();
-    if (!data_ov000_02051548->b8_7) {
-        if (((*(volatile u16 *) 0x027FFFA8 & 0x8000) >> 15) == 1) {
+    if (!gBattle->effectUpdateBusy) {
+        if (((*(volatile u16 *) HW_BUTTON_XY_BUF & 0x8000) >> 15) == 1) {
             panelOpenRoutine();
-            if (data_ov000_02051548->f18_9 == 2) {
-                data_ov000_02051548->f14_15 = 3;
+            if (gBattle->inputMode == 2) {
+                gBattle->uiRebuildRequest = 3;
             }
         }
-    } else if (((*(volatile u16 *) 0x027FFFA8 & 0x8000) >> 15) == 0 && PM_GetLCDPower() == 0) {
+    } else if (((*(volatile u16 *) HW_BUTTON_XY_BUF & 0x8000) >> 15) == 0 && PM_GetLCDPower() == 0) {
         PM_SetLCDPower(1);
     }
     SetClearShipSortieTiming();
     Units_TickSlotCooldowns();
-    if (on != 0) {
-        if (data_ov000_02051548->f24_9 != 0) {
-            data_ov000_02051548->f24_9 = data_ov000_02051548->f24_9 - 1;
+    if (inputEnabled != 0) {
+        if (gBattle->unk_24_9 != 0) {
+            gBattle->unk_24_9 -= 1;
         }
-        if (data_ov000_02051548->f24_9 == 0 && !data_ov000_02051548->b20_13 && !data_ov000_02051548->b24_8 &&
-            !data_ov000_02051548->b4_17) {
-            if (data_ov000_02051548->f10_6 != 2 && !data_ov000_02051548->b10_29 && (data_ov000_0205154c->trg & 8)) {
+        if (gBattle->unk_24_9 == 0 && !gBattle->tutorialMode && !gBattle->eventRunning && !gBattle->godBeastCalling) {
+            if (gBattle->touchMode != 2 && !gBattle->isMultiplayer && (gDisplay->keysPressed & 8)) {
                 CallOtherPersonProgramOnStandAlone(0, 1, 1);
             }
-            if (data_ov000_0205154c->trg & 0x400) {
+            if (gDisplay->keysPressed & 0x400) {
                 ChangeNikoOrRace();
             }
         }
     }
-    data_ov000_02051548->b10_31 = 0;
-    if (!data_ov000_02051548->b14_0 && !data_ov000_02051548->b4_17 && on != 0 && !data_ov000_02051550->b44_3 &&
-        !data_ov000_02051550->b114_3 && !data_ov000_02051548->b24_8) {
+    gBattle->unk_10_31 = 0;
+    if (!gBattle->unk_14_0 && !gBattle->godBeastCalling && inputEnabled != 0 && !gMessage->win0Printing &&
+        !gMessage->win1Printing && !gBattle->eventRunning) {
         iconCommandEffect();
     }
     G3X_Reset();
     G3X_ResetMtxStack();
-    G3X_SetToonTable(data_ov003_020a648c);
+    G3X_SetToonTable(sHighLightPalette);
     MoveViewPoint();
-    if (!data_ov000_02051548->b24_8 && !data_ov000_02051548->b4_17 && on != 0 && !(data_ov000_0205154c->cont & 0xFFFFFC0D)) {
-        if (data_ov000_02051548->rotCnt == 0) {
-            if (data_ov000_0205154c->trg & 0x100) {
-                data_ov000_02051548->rotTo = data_ov000_02051548->rot - 300;
-                if (data_ov000_02051548->rotTo < 0) {
-                    data_ov000_02051548->rotTo += 1200;
+    if (!gBattle->eventRunning && !gBattle->godBeastCalling && inputEnabled != 0 && !(gDisplay->keysHeld & 0xFFFFFC0D)) {
+        if (gBattle->yawFrames == 0) {
+            if (gDisplay->keysPressed & 0x100) {
+                gBattle->yawTarget = gBattle->cameraYaw - 300;
+                if (gBattle->yawTarget < 0) {
+                    gBattle->yawTarget += 1200;
                 }
-                data_ov000_02051548->rotCnt = 32;
+                gBattle->yawFrames = 32;
             }
-            if (data_ov000_0205154c->trg & 0x200) {
-                data_ov000_02051548->rotTo = data_ov000_02051548->rot + 300;
-                if (data_ov000_02051548->rotTo >= 1200) {
-                    data_ov000_02051548->rotTo -= 1200;
+            if (gDisplay->keysPressed & 0x200) {
+                gBattle->yawTarget = gBattle->cameraYaw + 300;
+                if (gBattle->yawTarget >= 1200) {
+                    gBattle->yawTarget -= 1200;
                 }
-                data_ov000_02051548->rotCnt = 32;
+                gBattle->yawFrames = 32;
             }
         }
-        data_ov000_02051548->b10_31 |= MapScrolByKey();
+        gBattle->unk_10_31 |= MapScrolByKey();
     }
     MoveChangeLookPos();
     SetCameraPoint();
     SetCheckMtx();
-    if (data_ov000_02051548->b10_31) {
+    if (gBattle->unk_10_31) {
         if (flags & 8) {
             ClearPolWork();
             CutAndMakePolygonType(1);
         }
-        data_ov000_02051548->b7a8_0 = 1;
-        data_ov000_02051548->b10_31 = 0;
+        gBattle->roll      = 1;
+        gBattle->unk_10_31 = 0;
     }
     changePutObjByRect();
     deleteTexByBefore();
@@ -274,48 +174,48 @@ s32 onceLoopOnAna(s32 on, s32 anim, s32 flags) {
     FlyArmAllAnime();
     ClearPolWorkOne(0);
     CutAndMakePolygonType(0);
-    up    = data_ov003_020a5358;
-    cam.x = data_ov000_02051548->cam.x;
-    cam.y = data_ov000_02051548->cam.y;
-    cam.z = data_ov000_02051548->cam.z;
-    if (data_ov000_02051548->bd0_9) {
-        cam.x += (GetRnd() & 0x7FF) - 0x3FF;
+    up       = sAnaLoopUpVec;
+    target.x = gBattle->cameraTargetX;
+    target.y = gBattle->cameraTargetY;
+    target.z = gBattle->cameraTargetZ;
+    if (gBattle->shaking) {
+        target.x += (GetRnd() & 0x7FF) - 0x3FF;
     }
-    G3i_LookAt_(data_ov000_02051548->look, &up, &cam, 1, data_ov000_02051548->mtx);
-    *(volatile u32 *) 0x040004C8 = 0x2D8B6127;
-    *(volatile u32 *) 0x040004CC = 0x7FFF;
-    *(volatile u32 *) 0x04000440 = 2;
-    *(volatile u32 *) 0x04000444 = 0;
-    G3_LoadMtx43(data_ov000_02051548->mtx);
+    G3i_LookAt_(gBattle->cameraPosX_arr, &up, &target, 1, gBattle->mtx);
+    *(volatile u32 *) REG_LIGHT_VECTOR_ADDR = 0x2D8B6127;
+    *(volatile u32 *) REG_LIGHT_COLOR_ADDR  = 0x7FFF;
+    *(volatile u32 *) REG_MTX_MODE_ADDR     = 2;
+    *(volatile u32 *) REG_MTX_PUSH_ADDR     = 0;
+    G3_LoadMtx43(gBattle->mtx);
     PutNowCurSorIn3D();
     putKisekiToDistance();
-    m1 = flags & 1;
-    if (m1) {
+    drawTerrain = flags & 1;
+    if (drawTerrain) {
         DrawModelType(1, 1);
     }
-    m4 = flags & 4;
-    if (m4) {
+    drawObjects = flags & 4;
+    if (drawObjects) {
         DrawModelType(0, 1);
     }
-    G3_LoadMtx43(data_ov000_02051548->mtx);
+    G3_LoadMtx43(gBattle->mtx);
     PutNowCurSorIn3D();
     putKisekiToDistance();
-    if (m1) {
+    if (drawTerrain) {
         DrawModelType(1, 0);
     }
-    if (m4) {
+    if (drawObjects) {
         DrawModelType(0, 0);
     }
-    G3_LoadMtx43(data_ov000_02051548->mtx);
+    G3_LoadMtx43(gBattle->mtx);
     PutOrderingInitialize();
-    if (m4) {
+    if (drawObjects) {
         putAllP_Obj();
         putAllMap_Object();
     }
     SetHataXYfor3D();
     FlyArmAllPut();
     AikyoEffect_DrawAndUpdateAll(1);
-    *(volatile u32 *) 0x04000540 = 3;
+    *(volatile u32 *) REG_SWAP_BUFFERS_ADDR = 3;
     ShakeControl();
     NoAnimeObjIncCount();
     SyncPutMessageOneChar(0);
@@ -329,58 +229,58 @@ s32 onceLoopOnAna(s32 on, s32 anim, s32 flags) {
         return 0;
     }
     CameraFlowAfterObject();
-    if (!data_ov000_02051548->b10_29 || !data_ov000_02051548->b10_28) {
+    if (!gBattle->isMultiplayer || !gBattle->isChild) {
         ObjConsiderAll();
     }
-    if (data_ov000_02051548->b10_29 && !data_ov000_02051548->b10_0) {
+    if (gBattle->isMultiplayer && !gBattle->linkError) {
         if (WM_GetLinkLevel() == 0) {
-            data_ov000_02051548->h25e++;
-            if (data_ov000_02051548->h25e >= 5) {
-                data_ov000_02051548->b10_0 = 1;
+            gBattle->linkLostFrames++;
+            if (gBattle->linkLostFrames >= 5) {
+                gBattle->linkError = 1;
             }
         } else {
-            data_ov000_02051548->h25e = 0;
+            gBattle->linkLostFrames = 0;
         }
     }
-    if (CallTrsForMainLoop() == 0 || data_ov000_02051548->b10_0) {
-        if (data_ov000_02051548->mode != 8 && data_ov000_02051548->mode != 7) {
-            data_ov000_02051548->b10_0 = 0;
+    if (CallTrsForMainLoop() == 0 || gBattle->linkError) {
+        if (gBattle->vsPhase != 8 && gBattle->vsPhase != 7) {
+            gBattle->linkError = 0;
             TrsModeSet(7, 1);
-            data_ov003_020b54e8.trs->fn();
-            data_ov000_02051548->b10_27 = 1;
+            ((void (*)(void)) gTrsRequests.callbacks->unk_10)();
+            gBattle->unk_10_27 = 1;
             return 0;
         }
-        data_ov000_02051548->b10_0 = 0;
+        gBattle->linkError = 0;
     }
-    if ((u32) (data_ov000_02051548->mode - 7) <= 1) {
-        if (CallOtherPersonProgramOnStandAlone(0x13, data_ov000_02051548->f18_0, 1) == 0) {
+    if ((u32) (gBattle->vsPhase - 7) <= 1) {
+        if (CallOtherPersonProgramOnStandAlone(0x13, gBattle->fadedInScreens, 1) == 0) {
             return 0;
         }
-        if (data_ov000_02051548->b10_29) {
-            data_ov000_02051548->b24_8 = 1;
+        if (gBattle->isMultiplayer) {
+            gBattle->eventRunning = 1;
         }
     }
-    if (data_ov000_02051548->req != 0) {
+    if (gBattle->requestedScreen != 0) {
         VBlankIntrWaitInGame();
-        if (CallOtherPersonProgramOnStandAlone(data_ov000_02051548->req, data_ov000_02051548->f18_0, 1) == 0) {
+        if (CallOtherPersonProgramOnStandAlone(gBattle->requestedScreen, gBattle->fadedInScreens, 1) == 0) {
             return 0;
         }
-        data_ov000_02051548->req = 0;
+        gBattle->requestedScreen = 0;
     }
     SetTouchPosThere();
     PutTargetOnCameraObj();
     PutTimerOnScreen();
     GoAikyoEffect();
     VBlankIntrWaitInGame();
-    if (!data_ov000_02051548->b20_17) {
-        br = (data_ov000_0205154c->cnt & 0x1F) - 15;
-        if (br < 0) {
-            br = -br;
+    if (!gBattle->missionOverShown) {
+        brightness = (gDisplay->frameCount & 0x1F) - 15;
+        if (brightness < 0) {
+            brightness = -brightness;
         }
-        G2x_ChangeBlendBrightness_((void *) 0x04000050, br);
-        G2x_ChangeBlendBrightness_((void *) 0x04001050, br);
+        G2x_ChangeBlendBrightness_((void *) REG_BLDCNT_ADDR, brightness);
+        G2x_ChangeBlendBrightness_((void *) REG_DB_BLDCNT_ADDR, brightness);
     }
-    if (data_ov000_02051548->b10_27) {
+    if (gBattle->unk_10_27) {
         return 0;
     }
     TransTex2Vram();
@@ -388,25 +288,25 @@ s32 onceLoopOnAna(s32 on, s32 anim, s32 flags) {
     AikyoEffect_FlushVram(1);
     ExtObjPaletteTrans();
     ObjPaletteTrans();
-    data_ov000_02051548->senkyou = GetSenkyou(data_ov000_02051548->h258);
-    if (data_ov000_02051548->b7a8_0) {
+    gBattle->battleBalance = GetSenkyou(gBattle->mapNo_u16);
+    if (gBattle->roll) {
         AreaMapRoll();
         MovePartysIconInAreaMapByMapXY();
-        data_ov000_02051548->b7a8_0 = 0;
+        gBattle->roll = 0;
     }
     MakeIconSetScreenOnVBlank();
-    if (!data_ov000_02051548->b10_29 || ((*(volatile u16 *) 0x027FFFA8 & 0x8000) >> 15) != 1) {
+    if (!gBattle->isMultiplayer || ((*(volatile u16 *) HW_BUTTON_XY_BUF & 0x8000) >> 15) != 1) {
         winBGscrolControl();
     }
     WindowVramUpdate();
     HighLightUpDown();
-    ComIcomPut(&data_ov000_02051548->icon[0], -0x80, 0x180, 0);
-    ComIcomPut(&data_ov000_02051548->icon[1], -0x80, 0x180, 0);
-    ComIcomPut(&data_ov000_02051548->icon[2], -0x80, 0x180, 0);
-    ComIcomPut(&data_ov000_02051548->icon[3], -0x80, 0x180, 0x100);
+    ComIcomPut(&gBattle->icons_arr_[0], -0x80, 0x180, 0);
+    ComIcomPut(&gBattle->icons_arr_[1], -0x80, 0x180, 0);
+    ComIcomPut(&gBattle->icons_arr_[2], -0x80, 0x180, 0);
+    ComIcomPut(&gBattle->icons_arr_[3], -0x80, 0x180, 0x100);
     NoAnimeObjPutSync();
-    data_ov000_0205154c->cnt++;
-    data_ov000_02051548->w464 += data_ov000_0205154c->af4;
+    gDisplay->frameCount++;
+    gBattle->shadowPulse += gDisplay->frameStep;
     if (flags & 0x10) {
         TensouOam(0);
     } else {
@@ -417,8 +317,8 @@ s32 onceLoopOnAna(s32 on, s32 anim, s32 flags) {
     } else {
         ClearTensouOam(1);
     }
-    if (data_ov000_02051548->b14_0) {
-        data_ov000_02051548->b14_0 = 0;
+    if (gBattle->unk_14_0) {
+        gBattle->unk_14_0 = 0;
     }
     MoveScreenRGB_Aengine();
     deleteObjCharDataInVBlank();

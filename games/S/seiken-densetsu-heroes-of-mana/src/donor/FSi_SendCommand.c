@@ -332,8 +332,9 @@ extern BOOL FSi_ExecuteSyncCommand(FSFile *p_file);
 BOOL FSi_SendCommand(FSFile *p_file, FSCommandType command) {
     FSArchive *p_arc = p_file->arc;
     const int bit    = 1 << command;
-    p_file->command  = command;
-    p_file->error    = FS_RESULT_BUSY;
+    u32 prevIRQState;
+    p_file->command = command;
+    p_file->error   = FS_RESULT_BUSY;
     p_file->stat |= 0x00000001;
     {
         OSIntrMode bak_psr = OS_DisableInterrupts();

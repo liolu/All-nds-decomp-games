@@ -1,22 +1,22 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-M2C_UNK CPSi_md5_calc(void *, M2C_UNK *, s32); /* extern */
-M2C_UNK NHTTPi_memcpy(M2C_UNK *, void *, M2C_UNK); /* extern */
+s32 CPSi_md5_calc(void *, s32 *, s32);
+s32 NHTTPi_memcpy(s32 *, void *, s32);
 extern M2C_UNK data_ov123_020d994c;
 
-void CPSi_md5_result(void *arg0, M2C_UNK *arg1) {
-    s32 temp_r0;
-    s32 var_r2;
+void CPSi_md5_result(void *context, s32 *digest) {
+    s32 bufferIndex;
+    s32 padLen;
 
-    NHTTPi_memcpy(arg1, arg0 + 0x10, 8);
-    temp_r0 = ((u32) M2C_FIELD(arg0, u32 *, 0x10) >> 3) & 0x3F;
-    if (temp_r0 < 0x38) {
-        var_r2 = 0x38 - temp_r0;
+    NHTTPi_memcpy(digest, context + 0x10, 8);
+    bufferIndex = ((u32) M2C_FIELD(context, u32 *, 0x10) >> 3) & 0x3F;
+    if (bufferIndex < 0x38) {
+        padLen = 0x38 - bufferIndex;
     } else {
-        var_r2 = 0x78 - temp_r0;
+        padLen = 0x78 - bufferIndex;
     }
-    CPSi_md5_calc(arg0, &data_ov123_020d994c, var_r2);
-    CPSi_md5_calc(arg0, arg1, 8);
-    NHTTPi_memcpy(arg1, arg0, 0x10);
+    CPSi_md5_calc(context, &data_ov123_020d994c, padLen);
+    CPSi_md5_calc(context, digest, 8);
+    NHTTPi_memcpy(digest, context, 0x10);
 }

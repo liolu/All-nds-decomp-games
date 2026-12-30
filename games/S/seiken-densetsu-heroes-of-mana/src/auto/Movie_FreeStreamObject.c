@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK VX_Free();                      /* extern */
+s32 VX_Free();
 
 void Movie_FreeStreamObject(void) {
     VX_Free();

@@ -1,7 +1,16 @@
 #include "m2c.h"
 
-void SceneCamera_GetInitialEye(void *arg0, void *arg1) {
-    M2C_FIELD(arg0, s32 *, 0) = (s32) M2C_FIELD(arg1, s32 *, 0x68);
-    M2C_FIELD(arg0, s32 *, 4) = (s32) M2C_FIELD(arg1, s32 *, 0x6C);
-    M2C_FIELD(arg0, s32 *, 8) = (s32) M2C_FIELD(arg1, s32 *, 0x70);
+typedef struct {
+    s32 x, y, z;
+} Vec3;
+
+typedef struct {
+    u8 pad_0[0x68];
+    Vec3 initialEye;
+} SceneCameraView;
+
+void SceneCamera_GetInitialEye(Vec3 *outInitialEye, SceneCameraView *self) {
+    outInitialEye->x = self->initialEye.x;
+    outInitialEye->y = self->initialEye.y;
+    outInitialEye->z = self->initialEye.z;
 }

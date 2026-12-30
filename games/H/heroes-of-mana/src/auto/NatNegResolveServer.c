@@ -1,18 +1,18 @@
 #include "m2c.h"
 
-M2C_UNK NatNegNameToIp(M2C_UNK *);             /* extern */
-M2C_UNK snprintf(M2C_UNK *, M2C_UNK, M2C_UNK *, M2C_UNK *, s32); /* extern */
+s32 NatNegNameToIp(s32 *);
+s32 snprintf(s32 *, s32, s32 *, s32 *, s32);
 extern M2C_UNK data_ov123_020db5ec;
-extern M2C_UNK data_ov123_020e0db8;
+extern M2C_UNK sNatNegGameName;
 
-void NatNegResolveServer(M2C_UNK *arg0, s32 arg1) {
-    u8 sp4[128];
-    M2C_UNK *var_r0;
+void NatNegResolveServer(s32 *hostname, s32 serverIndex) {
+    u8 nameBuf[128];
+    s32 *name;
 
-    var_r0 = arg0;
-    if (var_r0 == NULL) {
-        snprintf(sp4, 0x80, &data_ov123_020db5ec, &data_ov123_020e0db8, arg1);
-        var_r0 = sp4;
+    name = hostname;
+    if (name == NULL) {
+        snprintf(nameBuf, 0x80, &data_ov123_020db5ec, &sNatNegGameName, serverIndex);
+        name = nameBuf;
     }
-    NatNegNameToIp(var_r0);
+    NatNegNameToIp(name);
 }

@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK stricmp();
+s32 stricmp();
 
 void MSL_StricmpThunk(void) {
     stricmp();

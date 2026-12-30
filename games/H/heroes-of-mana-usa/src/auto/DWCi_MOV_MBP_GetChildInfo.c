@@ -1,11 +1,10 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
+#include "ov123_state.h"
 
-extern void *data_ov123_020e46c8;
-
-s32 DWCi_MOV_MBP_GetChildInfo(s32 arg0) {
-    if (M2C_FIELD(data_ov123_020e46c8, u16 *, 2) & (1 << arg0)) {
-        return ((arg0 - 1) * 0x1E) + (s32) (data_ov123_020e46c8 + 0xE);
+s32 DWCi_MOV_MBP_GetChildInfo(s32 childAid) {
+    if (sMbpState->connectChildBmp & (1 << childAid)) {
+        return ((childAid - 1) * 0x1E) + (s32) (((u8 *) sMbpState) + 0xE);
     }
     return 0;
 }

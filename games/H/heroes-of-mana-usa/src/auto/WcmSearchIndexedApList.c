@@ -15,7 +15,7 @@ typedef struct Head {
 
 void *WCMi_GetSystemWork(void);
 
-void *WcmSearchIndexedApList(s32 arg0) {
+void *WcmSearchIndexedApList(s32 index) {
     u8 *p   = (u8 *) WCMi_GetSystemWork() + 0x2000;
     Head *h = *(Head **) (p + 0x270);
     Node *n = NULL;
@@ -24,7 +24,7 @@ void *WcmSearchIndexedApList(s32 arg0) {
         if (*(u32 *) (p + 0x274) > 12) {
             n = h->first;
             while (n != NULL) {
-                if (n->id == arg0) {
+                if (n->id == index) {
                     break;
                 }
                 n = n->next;

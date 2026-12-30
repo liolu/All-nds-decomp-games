@@ -1,8 +1,8 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-M2C_UNK SOCL_ReadFrom(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
+s32 SOCL_ReadFrom(s32, s32, s32, s32, s32, s32);
 
-void SOC_Recv(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, s32 arg3) {
-    SOCL_ReadFrom(arg0, arg1, arg2, 0, 0, arg3);
+void SOC_Recv(s32 socket, s32 buffer, s32 len, s32 flags) {
+    SOCL_ReadFrom(socket, buffer, len, 0, 0, flags);
 }

@@ -10,13 +10,13 @@ u16 MATH_CalcCRC16(u8 *, u8 *, s32);
 void writeNvram(s32, s32, u8 *);
 s32 verify(u8 *, s32, s32, u8 *);
 s32 writeDisableNvram(void);
-extern s32 data_ov123_020e2054;
-extern u8 data_ov123_020e2058[];
+extern s32 sWifiNvramAddr;
+extern u8 sWifiIdPacked[];
 
-s32 DWCi_BM_SetWiFiInfo(s32 arg0, u8 *buf) {
+s32 DWCi_BM_SetWiFiInfo(s32 wifiInfo, u8 *buf) {
     s32 i;
-    s32 addr = data_ov123_020e2054;
-    DWCi_BACKUPlConvWifiInfo(arg0);
+    s32 addr = sWifiNvramAddr;
+    DWCi_BACKUPlConvWifiInfo(wifiInfo);
     MATHi_CRC16InitTableRev(buf + 0x200, 0xa001);
     i = 0;
     do {
@@ -24,7 +24,7 @@ s32 DWCi_BM_SetWiFiInfo(s32 arg0, u8 *buf) {
             OS_Terminate();
             return 0;
         }
-        MI_CpuCopy8(data_ov123_020e2058, buf + 0xf0, 0xe);
+        MI_CpuCopy8(sWifiIdPacked, buf + 0xf0, 0xe);
         *(u16 *) (buf + 0xfe) = MATH_CalcCRC16(buf + 0x200, buf, 0xfe);
         do {
             writeNvram(addr, 0x100, buf);

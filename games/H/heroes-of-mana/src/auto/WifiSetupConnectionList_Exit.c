@@ -1,15 +1,15 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
+#include "ov123_state.h"
 
-M2C_UNK WifiSetupButtonBar_Lock();                      /* extern */
-M2C_UNK WifiSetupApp_SetStateFunc(M2C_UNK *);             /* extern */
-M2C_UNK WifiSetupStepBanner_StartSlideOut();                      /* extern */
-M2C_UNK WifiSetupFade_StartWait(M2C_UNK);               /* extern */
-extern void *data_ov123_020e4694;
-extern M2C_UNK WifiSetupConnectionList_WaitFadeOut;
+s32 WifiSetupButtonBar_Lock();
+s32 WifiSetupApp_SetStateFunc(s32 *);
+s32 WifiSetupStepBanner_StartSlideOut();
+s32 WifiSetupFade_StartWait(s32);
+extern s32 WifiSetupConnectionList_WaitFadeOut;
 
 void WifiSetupConnectionList_Exit(void) {
-    if (M2C_FIELD(data_ov123_020e4694, u8 *, 0x1D) == 2) {
+    if (sConnList->exitState == 2) {
         WifiSetupStepBanner_StartSlideOut();
     }
     WifiSetupButtonBar_Lock();

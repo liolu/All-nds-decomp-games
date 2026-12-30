@@ -8,5 +8,5 @@ extern u8 EffectImage_Load[];
 extern u8 EffectImage_Release[];
 extern u8 EffectImage_GetBlob[];
 
-u32 data_ov004_020cf848[6] = {(u32) &EffectImage_Destruct, (u32) &EffectImage_DeleteDtor, (u32) &EffectImage_Load,
-                              (u32) &EffectImage_Release,  (u32) &ArchiveRes_GetIndex,    (u32) &EffectImage_GetBlob};
+u32 gEffectImageVtable[6] = {(u32) &EffectImage_Destruct, (u32) &EffectImage_DeleteDtor, (u32) &EffectImage_Load,
+                             (u32) &EffectImage_Release,  (u32) &ArchiveRes_GetIndex,    (u32) &EffectImage_GetBlob};

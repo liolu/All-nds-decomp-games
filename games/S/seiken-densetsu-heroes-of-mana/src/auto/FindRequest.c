@@ -3,24 +3,24 @@
 
 s32 *ArrayNth(s32, s32);
 s32 ArrayLength(s32);
-extern s32 data_ov123_020dc37c;
+extern s32 sStatsRequests;
 
-s32 FindRequest(s32 arg0, s32 arg1, s32 arg2) {
+s32 FindRequest(s32 type, s32 localId, s32 profileId) {
     s32 i;
     s32 *p;
 
-    if (data_ov123_020dc37c == 0) {
+    if (sStatsRequests == 0) {
         return -1;
     }
-    for (i = 0; i < ArrayLength(data_ov123_020dc37c); i++) {
-        p = ArrayNth(data_ov123_020dc37c, i);
-        if (p[0] != arg0) {
+    for (i = 0; i < ArrayLength(sStatsRequests); i++) {
+        p = ArrayNth(sStatsRequests, i);
+        if (p[0] != type) {
             continue;
         }
-        if (p[1] != arg1) {
+        if (p[1] != localId) {
             continue;
         }
-        if (p[2] == arg2) {
+        if (p[2] == profileId) {
             return i;
         }
     }

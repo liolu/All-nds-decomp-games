@@ -1,8 +1,7 @@
 /* compiler: 1.2/sp2p3 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-extern M2C_UNK data_ov003_020b6440;
-
-void WH_SetGgid(M2C_UNK arg0) {
-    M2C_FIELD(&data_ov003_020b6440, s32 *, 0xA8) = arg0;
+void WH_SetGgid(s32 ggid2) {
+    gWhWork.ggid = ggid2;
 }

@@ -149,7 +149,7 @@ typedef struct {
 } PMiWork;
 extern u16 data_0203c44c;
 extern PMiWork data_0203c464;
-extern PMData16 data_0203c48c[5];
+extern PMData16 PMi_ReadRegisterWork[5];
 extern OSMutex data_0203c474;
 extern u32 data_0203c45c;
 void PM_Init(void) {
@@ -170,7 +170,7 @@ void PM_Init(void) {
     PXI_SetFifoRecvCallback(PXI_FIFO_TAG_PM, PMi_CommonCallback);
 
     for (i = 0; i < 5; i++) {
-        data_0203c48c[i].flag = 0;
+        PMi_ReadRegisterWork[i].flag = 0;
     }
 
     OS_InitMutex(&data_0203c474);

@@ -1,18 +1,18 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-s32 *SearchObjPalSub(s32, s32, s32);            /* extern */
-extern s32 data_ov000_0204d468;
+s32 *SearchObjPalSub(void *, s32, s32);
 
-s32 SearchObjPal(void *arg0, void *arg1) {
-    s32 *temp_r0;
-    s32 var_r0;
+s32 SearchObjPal(void *paletteNo, void *mode) {
+    s32 *entry;
+    s32 result;
 
-    temp_r0 = SearchObjPalSub(data_ov000_0204d468 + 0x244, arg0, arg1);
-    if (temp_r0 != NULL) {
-        var_r0 = *temp_r0;
+    entry = SearchObjPalSub(&gBattle->patternPaletteList_ptr, paletteNo, mode);
+    if (entry != NULL) {
+        result = *entry;
     } else {
-        var_r0 = 0;
+        result = 0;
     }
-    return var_r0;
+    return result;
 }

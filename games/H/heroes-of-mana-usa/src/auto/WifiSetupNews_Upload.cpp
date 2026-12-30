@@ -26,8 +26,8 @@ struct A {
 };
 extern "C" void WifiSetupStream_InitWriter(s32 *, s32 *);
 extern "C" void WifiSetupNews_Upload(A *a, B *b) {
-    s32 sp0;
-    WifiSetupStream_InitWriter(&sp0, &a->f10);
-    a->f2(&sp0);
+    s32 value;
+    WifiSetupStream_InitWriter(&value, &a->f10);
+    a->f2(&value);
     b->f12(1, a->f18, a->f14);
 }

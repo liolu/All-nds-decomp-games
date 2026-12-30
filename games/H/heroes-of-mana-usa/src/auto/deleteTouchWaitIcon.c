@@ -1,17 +1,17 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-M2C_UNK deleteComObjByComno(void *, s32);           /* extern */
-M2C_UNK deleteTouchWaitIconInShip(u32);                   /* extern */
-extern void *data_ov000_02051548;
+s32 deleteComObjByComno(void *, s32);
+s32 deleteTouchWaitIconInShip(u32);
 
 void deleteTouchWaitIcon(void) {
-    u32 temp_r0;
+    u32 inShip2;
 
-    temp_r0 = (u32) (M2C_FIELD(data_ov000_02051548, s32 *, 0x20) << 0x13) >> 0x1F;
-    if (temp_r0 != 0) {
-        deleteTouchWaitIconInShip(temp_r0);
+    inShip2 = gBattle->inShip;
+    if (inShip2 != 0) {
+        deleteTouchWaitIconInShip(inShip2);
     } else {
-        deleteComObjByComno(data_ov000_02051548 + 0x78C, 0xFFBC);
+        deleteComObjByComno(((u8 *) gBattle) + 0x78C, 0xFFBC);
     }
 }

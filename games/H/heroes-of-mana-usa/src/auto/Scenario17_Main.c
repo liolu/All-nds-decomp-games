@@ -1,132 +1,110 @@
 /* compiler: 2.0/sp1p5 -flag no-opt_loop_invariants */
+#include "game_state.h"
 #include "m2c.h"
 
-void CameraMove(s32, s32, s32, s32, s32, s32, s32); /* extern */
-void CameraMoveAndWait(s32, s32, s32, s32, s32, s32, s32); /* extern */
-void EndScriptRoutine(void);                         /* extern */
-void EventDurringTitle(s32);                     /* extern */
-void GetHpOrResourceAndMax(s32, s32, s32); /* extern */
-s32 GetPlanTimer(void);                                 /* extern */
-s32 GetUnitStatus(s32);                             /* extern */
-void HpBar_Status_IconOFF(void);                     /* extern */
-void HpBar_Status_IconON(void);                      /* extern */
-void InitializeOtherKuniAndUnit(void);               /* extern */
-void InitializeSiteOfAreaMap(void);                  /* extern */
-void KuniNameSet(s32, s32);              /* extern */
-void MTG_BGM_FadeOutAndChange(s32);          /* extern */
-void MTG_BattleStart(s32, s32);          /* extern */
-void MTG_EndEvent(void);                             /* extern */
-void MTG_SaveParaReset(void);                        /* extern */
-void MTG_StartEvent(void);                           /* extern */
-void MTG_StartLastEvent(s32);                /* extern */
-void MessagePutAndWait(s32);                     /* extern */
-void MoveOnPlanTimer(void);                          /* extern */
-void OS_SleepThread(s32);                    /* extern */
-void ObjSet(s32, s32, s32, s32);             /* extern */
-void ObjSet_allclear(void);                          /* extern */
-void PutAreaMapUP_LCD(void);                         /* extern */
-void PutOnePlanePicUP_LCD(s32);              /* extern */
-void Routine_BGMvolChange(s32, s32);     /* extern */
-void Routine_CameraFree(void);                       /* extern */
-void Routine_FadeInAll(void);                        /* extern */
-void Routine_FadeInAllByCount(s32);          /* extern */
-void Routine_FadeOutAll(void);                       /* extern */
-void Routine_FadeOutAllByCount(s32);         /* extern */
-void Routine_KyotenChange(s32);              /* extern */
-void Routine_SaveGo(void);                           /* extern */
-void Routine_SetEvPos(s32);                  /* extern */
-void Routine_SetEvPosFadeIn(void);                   /* extern */
-void Routine_SetEvPosMode(s32);              /* extern */
-void Routine_SoundEffect(s32);                   /* extern */
-void Routine_WorldMap2(s32);                 /* extern */
-void SG_judgeAdvantage(s32);                 /* extern */
-void SG_setParty(void);                              /* extern */
-void SelectCarisumaChar(void);                       /* extern */
-void SetAikyoEffectWithXYZ(s32, s32, s32, s32, s32, s32, s32); /* extern */
-void SetPlanTimer(s32);                      /* extern */
-void SetTitleNameNo(s32);                    /* extern */
-void SetUpSallyForCharNo(s32, s32);      /* extern */
-void ShipUnitSelCanOrNot(s32);               /* extern */
-void SiteSwitching(s32);                     /* extern */
-void StartPictureEvent(s32);                 /* extern */
-void StockDataForRetry(void);                        /* extern */
-void TG_BattleRestart(s32, s32);         /* extern */
-void TG_eventTitle(s32);                     /* extern */
-void TG_objLookObj_withRelay(s32, s32);      /* extern */
-void TG_partyLookObj_withRelay(s32);             /* extern */
-void TG_setElementsBeforeWorldmap(s32);      /* extern */
-void TG_setObjDirection_withRelay(s32, s32); /* extern */
-void WaitSyncAikyoEffect(s32, s32);      /* extern */
-void WaitSyncCounter(s32);                   /* extern */
-void WaitSyncUnit(s32);                      /* extern */
-void cameraTargetIconOFF(void);                      /* extern */
-void cameraTargetIconON(void);                       /* extern */
-s32 checkRectPosUnit(s32, s32, s32, s32, s32); /* extern */
-void Scenario17_SetupLevelSettings(void);                      /* extern */
-void Scenario17_SetEnemyGroupAiMode(s32);               /* extern */
-s32 Scenario17_GetLevelParam94(void);                          /* extern */
-s32 Scenario17_GetLevelParam98(void);                          /* extern */
-s32 Scenario17_GetLevelParam9C(void);                          /* extern */
-void Scenario17_SetLevelFields6CTo78(void);                      /* extern */
-void Scenario17_UnlockMemoEntries(void);                      /* extern */
-void Scenario17_GameOverUnit0Lost(void);                      /* extern */
-void Scenario17_GameOverUnit11Lost(void);                      /* extern */
-void Scenario17_GameOverUnit14Lost(void);                      /* extern */
-void Scenario17_SpawnEventGroup(s32);               /* extern */
-void Scenario17_RemoveUnitGroup(s32);               /* extern */
-void Scenario17_TalkUnit6Alert(void);                      /* extern */
+void CameraMove(s32, s32, s32, s32, s32, s32, s32);
+void CameraMoveAndWait(s32, s32, s32, s32, s32, s32, s32);
+void EndScriptRoutine(void);
+void EventDurringTitle(s32);
+void GetHpOrResourceAndMax(s32, s32, s32);
+s32 GetPlanTimer(void);
+s32 GetUnitStatus(s32);
+void HpBar_Status_IconOFF(void);
+void HpBar_Status_IconON(void);
+void InitializeOtherKuniAndUnit(void);
+void InitializeSiteOfAreaMap(void);
+void KuniNameSet(s32, s32);
+void MTG_BGM_FadeOutAndChange(s32);
+void MTG_BattleStart(s32, s32);
+void MTG_EndEvent(void);
+void MTG_SaveParaReset(void);
+void MTG_StartEvent(void);
+void MTG_StartLastEvent(s32);
+void MessagePutAndWait(s32);
+void MoveOnPlanTimer(void);
+void OS_SleepThread(s32);
+void ObjSet(s32, s32, s32, s32);
+void ObjSet_allclear(void);
+void PutAreaMapUP_LCD(void);
+void PutOnePlanePicUP_LCD(s32);
+void ReleaseRetryData(void);
+void Routine_BGMvolChange(s32, s32);
+void Routine_CameraFree(void);
+void Routine_FadeInAll(void);
+void Routine_FadeInAllByCount(s32);
+void Routine_FadeOutAll(void);
+void Routine_FadeOutAllByCount(s32);
+void Routine_KyotenChange(s32);
+void Routine_SaveGo(void);
+void Routine_SetEvPos(s32);
+void Routine_SetEvPosFadeIn(void);
+void Routine_SetEvPosMode(s32);
+void Routine_SoundEffect(s32);
+void Routine_WorldMap2(s32);
+void SG_judgeAdvantage(s32);
+void SG_setParty(void);
+void SelectCarisumaChar(void);
+void SetAikyoEffectWithXYZ(s32, s32, s32, s32, s32, s32, s32);
+void SetPlanTimer(s32);
+void SetTitleNameNo(s32);
+void SetUpSallyForCharNo(s32, s32);
+void ShipUnitSelCanOrNot(s32);
+void SiteSwitching(s32);
+void StartPictureEvent(s32);
+void StockDataForRetry(void);
+void TG_BattleRestart(s32, s32);
+void TG_eventTitle(s32);
+void TG_objLookObj_withRelay(s32, s32);
+void TG_partyLookObj_withRelay(s32);
+void TG_setElementsBeforeWorldmap(s32);
+void TG_setObjDirection_withRelay(s32, s32);
+void WaitSyncAikyoEffect(s32, s32);
+void WaitSyncCounter(s32);
+void WaitSyncUnit(s32);
+void cameraTargetIconOFF(void);
+void cameraTargetIconON(void);
+s32 checkRectPosUnit(s32, s32, s32, s32, s32);
+void Scenario17_SetupLevelSettings(void);
+void Scenario17_SetEnemyGroupAiMode(s32);
+s32 Scenario17_GetLevelParam94(void);
+s32 Scenario17_GetLevelParam98(void);
+s32 Scenario17_GetLevelParam9C(void);
+void Scenario17_SetLevelFields6CTo78(void);
+void Scenario17_UnlockMemoEntries(void);
+void Scenario17_GameOverUnit0Lost(void);
+void Scenario17_GameOverUnit11Lost(void);
+void Scenario17_GameOverUnit14Lost(void);
+void Scenario17_SpawnEventGroup(s32);
+void Scenario17_RemoveUnitGroup(s32);
+void Scenario17_TalkUnit6Alert(void);
 typedef struct {
-    s32 w[10];
-} Copy10;
-typedef struct {
-    u8 pad0[0x3A];
-    s16 h3A;
-    u8 pad3C[0x4];
-    s32 w40;
-    s32 w44;
-    s32 w48;
-    u8 pad4C[0x48];
-    s32 w94;
-    s32 w98;
-    s32 w9C;
-    u8 padA0[0x30];
-    u32 f0 : 5;
-    u32 f5 : 1;
-    u32 f6 : 7;
-    u32 f13 : 4;
-    u32 f17 : 15;
-    u32 step : 16;
-    u32 stepHi : 16;
-    u8 padD8[0x688];
-    u32 b0 : 1;
-    u32 brest : 31;
-} SceneWork;
-extern SceneWork *data_ov000_02051548;
-extern Copy10 data_ov022_020d2034;
+    s32 v[10];
+} Values10;
+extern Values10 gScenario17MemberPosTable;
 
 void Scenario17_Main(void) {
-    s32 sp10;
-    s32 spC;
+    s32 unitHp;
+    s32 unitHpMax;
     s32 mx;
-    s32 *temp_r0_2;
-    s32 var_r10;
-    s32 var_r7;
-    s32 var_r7_2;
-    s32 var_r7_3;
-    s32 var_r7_4;
-    s32 var_r7_5;
-    s32 var_r8;
-    s32 var_r9;
-    void *temp_r4_2;
-    void *temp_r4_3;
-    void *temp_r6;
-    Copy10 sp3C;
-    Copy10 sp14;
+    s32 *unused;
+    s32 i;
+    s32 posIndex;
+    s32 i2;
+    s32 i3;
+    s32 i4;
+    s32 i5;
+    s32 j;
+    s32 k;
+    void *unused2;
+    BattleState *scene;
+    void *unused3;
+    Values10 memberPos;
+    Values10 memberPosTable;
 
-    sp14 = data_ov022_020d2034;
+    memberPosTable = gScenario17MemberPosTable;
 
     for (;;) {
-        switch (data_ov000_02051548->step) {
+        switch (gBattle->step) {
             default:
                 InitializeOtherKuniAndUnit();
                 Routine_FadeOutAll();
@@ -144,7 +122,7 @@ void Scenario17_Main(void) {
                 MTG_BGM_FadeOutAndChange(0xA);
                 StartPictureEvent(0xAA);
                 EventDurringTitle(0x6A9);
-            /* fallthrough */
+/* fallthrough */
             case 0x6A9:
                 MTG_BGM_FadeOutAndChange(0x2C);
                 Routine_WorldMap2(0x15);
@@ -177,12 +155,12 @@ void Scenario17_Main(void) {
                 TG_setObjDirection_withRelay(0xF0A, 0);
                 TG_setObjDirection_withRelay(0xF0B, 0);
                 WaitSyncCounter(0x10);
-                var_r9 = 0;
+                k = 0;
                 do {
-                    CameraMove(0x30, 1, var_r9 + 0xF0A, 0, -1, -1, -1);
+                    CameraMove(0x30, 1, k + 0xF0A, 0, -1, -1, -1);
                     WaitSyncCounter(0x60);
-                    var_r9 += 1;
-                } while (var_r9 < 2);
+                    k += 1;
+                } while (k < 2);
                 TG_partyLookObj_withRelay(0xF0A);
                 WaitSyncCounter(0x10);
                 TG_partyLookObj_withRelay(0xF0B);
@@ -274,20 +252,20 @@ void Scenario17_Main(void) {
                 WaitSyncCounter(0x40);
                 StockDataForRetry();
                 EventDurringTitle(0x6A4);
-            /* fallthrough */
+/* fallthrough */
             case 0x6A4:
                 Routine_FadeOutAll();
                 MTG_BGM_FadeOutAndChange(0x28);
                 InitializeSiteOfAreaMap();
                 MTG_SaveParaReset();
                 ObjSet_allclear();
-                data_ov000_02051548->w94 = Scenario17_GetLevelParam94();
-                data_ov000_02051548->w98 = Scenario17_GetLevelParam98();
-                data_ov000_02051548->w9C = Scenario17_GetLevelParam9C();
+                gBattle->scriptTime0 = Scenario17_GetLevelParam94();
+                gBattle->scriptTime1 = Scenario17_GetLevelParam98();
+                gBattle->scriptTime2 = Scenario17_GetLevelParam9C();
                 InitializeOtherKuniAndUnit();
                 Scenario17_SetupLevelSettings();
                 SG_setParty();
-                data_ov000_02051548->f13 = 5;
+                gBattle->mode_D0_13 = 5;
                 SetUpSallyForCharNo(0, 2);
                 SetUpSallyForCharNo(6, 2);
                 Routine_SetEvPosMode(2);
@@ -302,17 +280,17 @@ void Scenario17_Main(void) {
                 KuniNameSet(1, 3);
                 WaitSyncCounter(0xA);
                 PutAreaMapUP_LCD();
-                var_r8 = 0;
-                sp3C   = sp14;
-                var_r7 = 0;
+                j         = 0;
+                memberPos = memberPosTable;
+                posIndex  = 0;
                 do {
-                    if (GetUnitStatus(var_r8) == 2) {
+                    if (GetUnitStatus(j) == 2) {
 
-                        ObjSet(var_r8, 7, sp3C.w[var_r7], sp3C.w[var_r7 + 1]);
-                        var_r7 += 2;
+                        ObjSet(j, 7, memberPos.v[posIndex], memberPos.v[posIndex + 1]);
+                        posIndex += 2;
                     }
-                    var_r8 += 1;
-                } while (var_r8 < 0xB);
+                    j += 1;
+                } while (j < 0xB);
                 ObjSet(0, 0x14, 0, 0);
                 ObjSet(6, 0x14, 0, 0);
                 mx = 0xBE;
@@ -325,17 +303,16 @@ void Scenario17_Main(void) {
                 MoveOnPlanTimer();
                 MTG_BattleStart(0x21, 0x11);
                 EventDurringTitle(0x6AE);
-            /* fallthrough */
+/* fallthrough */
             case 0x6AE:
-                GetHpOrResourceAndMax(6, &sp10, &spC);
-                mx = spC;
+                GetHpOrResourceAndMax(6, &unitHp, &unitHpMax);
+                mx = unitHpMax;
                 if (checkRectPosUnit(0, 0x13, 0xC, 0x16, 0xE) != 0) {
-                    data_ov000_02051548->step = 0x6C2;
+                    gBattle->step = 0x6C2;
                 } else {
-                    temp_r4_3 = data_ov000_02051548;
-                    if ((GetPlanTimer() >= (s32) M2C_FIELD(temp_r4_3, s32 *, 0x98)) &&
-                        (M2C_FIELD(temp_r4_3, s32 *, 0x40) == 0)) {
-                        M2C_FIELD(temp_r4_3, s32 *, 0xD4) = (s32) ((M2C_FIELD(temp_r4_3, s32 *, 0xD4) & ~0xFFFF) | 0x6B8);
+                    scene = gBattle;
+                    if ((GetPlanTimer() >= scene->scriptTime1) && (scene->scriptVar0 == 0)) {
+                        scene->step = 0x6B8;
                     } else {
                         if ((GetUnitStatus(0) == 1) || (GetUnitStatus(0) == 0)) {
                             Scenario17_GameOverUnit0Lost();
@@ -344,19 +321,19 @@ void Scenario17_Main(void) {
                         } else if (GetUnitStatus(6) == 1) {
                             Scenario17_GameOverUnit14Lost();
                         }
-                        if ((sp10 <= (mx >> 2)) && (data_ov000_02051548->w44 == 0)) {
+                        if ((unitHp <= (mx >> 2)) && (gBattle->scriptVar1 == 0)) {
                             Scenario17_TalkUnit6Alert();
-                            data_ov000_02051548->w44 = 1;
+                            gBattle->scriptVar1 = 1;
                             MoveOnPlanTimer();
-                            data_ov000_02051548->b0 = 0;
+                            gBattle->scriptAwake = 0;
                             OS_SleepThread(0);
-                            data_ov000_02051548->step = 0x6AE;
+                            gBattle->step = 0x6AE;
                         } else {
                             SG_judgeAdvantage(0xF);
                             Scenario17_SetLevelFields6CTo78();
-                            data_ov000_02051548->b0 = 0;
+                            gBattle->scriptAwake = 0;
                             OS_SleepThread(0);
-                            data_ov000_02051548->step = 0x6AE;
+                            gBattle->step = 0x6AE;
                         }
                     }
                 }
@@ -365,37 +342,37 @@ void Scenario17_Main(void) {
                 MTG_StartEvent();
                 Routine_SetEvPosFadeIn();
                 Routine_SetEvPos(5);
-                var_r10 = 0;
+                i = 0;
                 do {
-                    ObjSet(var_r10 + 0xF11, 0x21, 1, 0);
-                    CameraMoveAndWait(0x28, 1, var_r10 + 0xF11, 0, 0x3E8, 0x2EE, 0xBE);
+                    ObjSet(i + 0xF11, 0x21, 1, 0);
+                    CameraMoveAndWait(0x28, 1, i + 0xF11, 0, 0x3E8, 0x2EE, 0xBE);
                     WaitSyncCounter(0x80);
-                    var_r10 += 1;
-                } while (var_r10 < 2);
+                    i += 1;
+                } while (i < 2);
                 TG_objLookObj_withRelay(6, 0xF11);
                 CameraMoveAndWait(0x28, 1, 6, 0, -1, -1, -1);
                 WaitSyncCounter(0x20);
                 MessagePutAndWait(0x6F4);
                 WaitSyncCounter(0x20);
-                var_r7_2 = 0;
+                i2 = 0;
                 do {
-                    ObjSet(var_r7_2 + 0xF11, 0x21, 2, 0);
-                    var_r7_2 += 1;
-                } while (var_r7_2 < 2);
-                data_ov000_02051548->w40 = 1;
+                    ObjSet(i2 + 0xF11, 0x21, 2, 0);
+                    i2 += 1;
+                } while (i2 < 2);
+                gBattle->scriptVar0 = 1;
                 MoveOnPlanTimer();
                 MTG_EndEvent();
-                data_ov000_02051548->step = 0x6AE;
+                gBattle->step = 0x6AE;
                 break;
             case 0x6C2:
                 MTG_StartEvent();
-                var_r7_3 = 0;
+                i3 = 0;
                 do {
-                    if (GetUnitStatus(var_r7_3 + 0xF09) == 3) {
-                        ObjSet(var_r7_3 + 0xF09, 0x15, 1, 0);
+                    if (GetUnitStatus(i3 + 0xF09) == 3) {
+                        ObjSet(i3 + 0xF09, 0x15, 1, 0);
                     }
-                    var_r7_3 += 1;
-                } while (var_r7_3 < 0xA);
+                    i3 += 1;
+                } while (i3 < 0xA);
                 ObjSet(0xF11, 0x15, 1, 0);
                 ObjSet(0xF12, 0x15, 1, 0);
                 ObjSet(0xF21, 0x15, 1, 0);
@@ -437,11 +414,11 @@ void Scenario17_Main(void) {
                 TG_partyLookObj_withRelay(0x20);
                 CameraMoveAndWait(0x20, 1, 0x20, 0, -1, -1, -1);
                 ObjSet(0x20, 0x21, 1, 0);
-                var_r7_4 = 0;
+                i4 = 0;
                 do {
-                    ObjSet(var_r7_4 + 0xF13, 0x21, 1, 0);
-                    var_r7_4 += 1;
-                } while (var_r7_4 < 0xE);
+                    ObjSet(i4 + 0xF13, 0x21, 1, 0);
+                    i4 += 1;
+                } while (i4 < 0xE);
                 WaitSyncCounter(0x10);
                 MessagePutAndWait(-1);
                 WaitSyncCounter(0x20);
@@ -455,25 +432,25 @@ void Scenario17_Main(void) {
                 WaitSyncCounter(0x40);
                 CameraMoveAndWait(0x20, 1, 0, 0, -1, -1, -1);
                 ObjSet(0x20, 0x21, 2, 0);
-                var_r7_5 = 0;
+                i5 = 0;
                 do {
-                    ObjSet(var_r7_5 + 0xF13, 0x21, 2, 0);
-                    var_r7_5 += 1;
-                } while (var_r7_5 < 0xE);
+                    ObjSet(i5 + 0xF13, 0x21, 2, 0);
+                    i5 += 1;
+                } while (i5 < 0xE);
                 KuniNameSet(1, 8);
                 WaitSyncCounter(0xA);
                 MTG_BGM_FadeOutAndChange(0x12);
                 SetPlanTimer(0);
                 MoveOnPlanTimer();
-                data_ov000_02051548->w48 = 1;
+                gBattle->scriptVar2 = 1;
                 TG_BattleRestart(0x22, 0x11);
                 EventDurringTitle(0x6CC);
-            /* fallthrough */
+/* fallthrough */
             case 0x6CC:
-                GetHpOrResourceAndMax(6, &sp10, &spC);
-                mx = spC;
+                GetHpOrResourceAndMax(6, &unitHp, &unitHpMax);
+                mx = unitHpMax;
                 if (GetUnitStatus(0x20) == 1) {
-                    data_ov000_02051548->step = 0x6D6;
+                    gBattle->step = 0x6D6;
                 } else {
                     if ((GetUnitStatus(0) == 1) || (GetUnitStatus(0) == 0)) {
                         Scenario17_GameOverUnit0Lost();
@@ -482,22 +459,22 @@ void Scenario17_Main(void) {
                     } else if (GetUnitStatus(6) == 1) {
                         Scenario17_GameOverUnit14Lost();
                     }
-                    if ((sp10 <= (mx >> 2)) && (data_ov000_02051548->w44 == 0)) {
+                    if ((unitHp <= (mx >> 2)) && (gBattle->scriptVar1 == 0)) {
                         Scenario17_TalkUnit6Alert();
-                        data_ov000_02051548->w44 = 1;
-                        data_ov000_02051548->b0  = 0;
+                        gBattle->scriptVar1  = 1;
+                        gBattle->scriptAwake = 0;
                         OS_SleepThread(0);
-                        data_ov000_02051548->step = 0x6CC;
+                        gBattle->step = 0x6CC;
                     } else {
-                        if (GetPlanTimer() >= (s32) data_ov000_02051548->w9C) {
+                        if (GetPlanTimer() >= gBattle->scriptTime2) {
                             Scenario17_SetEnemyGroupAiMode(3);
                             ObjSet(0x20, 0x19, 0x35, 0);
                         }
                         SG_judgeAdvantage(0x12);
                         Scenario17_SetLevelFields6CTo78();
-                        data_ov000_02051548->b0 = 0;
+                        gBattle->scriptAwake = 0;
                         OS_SleepThread(0);
-                        data_ov000_02051548->step = 0x6CC;
+                        gBattle->step = 0x6CC;
                     }
                 }
                 break;
@@ -574,8 +551,8 @@ void Scenario17_Main(void) {
                 Routine_CameraFree();
                 cameraTargetIconON();
                 HpBar_Status_IconON();
-                data_ov000_02051548->h3A = 0x12;
-                data_ov000_02051548->b0  = 0;
+                gBattle->nextScenarioNo = 0x12;
+                gBattle->scriptAwake    = 0;
                 OS_SleepThread(0);
                 EndScriptRoutine();
                 break;

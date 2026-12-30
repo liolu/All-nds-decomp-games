@@ -7,7 +7,7 @@ typedef int s32;
 typedef volatile u32 vu32;
 typedef volatile u16 vu16;
 void *G2_GetBG1ScrPtr(void) {
-    s32 blockOffset = ((*(vu16 *) ((0x04000000) | 0xa)) & 0x1f00) >> 8;
+    s32 blockOffset = ((*(vu16 *) (0x04000000 | 0xa)) & 0x1f00) >> 8;
     u32 offset      = ((*(vu32 *) 0x04000000) & 0x38000000) >> 27;
     return (void *) (0x6000000 + offset * 0x10000 + blockOffset * 0x800);
 }

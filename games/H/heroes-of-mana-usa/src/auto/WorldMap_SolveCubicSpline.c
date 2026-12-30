@@ -1,40 +1,40 @@
 #include "m2c.h"
 
 typedef struct {
-    double a[17];
-    double y[17];
-    double c[17];
-    double e[17];
-    double h[17];
-    s32 n;
-} Spl;
+    double values[17];
+    double constant[17];
+    double linear[17];
+    double square[17];
+    double cube[17];
+    s32 count;
+} CubicSpline;
 
-void WorldMap_SolveCubicSpline(s32 count, Spl *s) {
-    double t[17];
+void WorldMap_SolveCubicSpline(s32 count, CubicSpline *spline) {
+    double factor[17];
     s32 i;
 
-    s->n = count - 1;
-    for (i = 0; i <= s->n; i++) {
-        s->y[i] = s->a[i];
+    spline->count = count - 1;
+    for (i = 0; i <= spline->count; i++) {
+        spline->constant[i] = spline->values[i];
     }
-    s->e[s->n] = 0.0;
-    s->e[0]    = s->e[s->n];
-    for (i = 1; i < s->n; i++) {
-        s->e[i] = 3.0 * (s->y[i + 1] + (s->y[i - 1] - 2.0 * s->y[i]));
+    spline->square[spline->count] = 0.0;
+    spline->square[0]             = spline->square[spline->count];
+    for (i = 1; i < spline->count; i++) {
+        spline->square[i] = 3.0 * (spline->constant[i + 1] + (spline->constant[i - 1] - 2.0 * spline->constant[i]));
     }
-    t[0] = 0.0;
-    for (i = 1; i < s->n; i++) {
-        double p = 4.0 - t[i - 1];
-        s->e[i]  = (s->e[i] - s->e[i - 1]) / p;
-        t[i]     = 1.0 / p;
+    factor[0] = 0.0;
+    for (i = 1; i < spline->count; i++) {
+        double pivot      = 4.0 - factor[i - 1];
+        spline->square[i] = (spline->square[i] - spline->square[i - 1]) / pivot;
+        factor[i]         = 1.0 / pivot;
     }
-    for (i = s->n - 1; i > 0; i--) {
-        s->e[i] = s->e[i] - s->e[i + 1] * t[i];
+    for (i = spline->count - 1; i > 0; i--) {
+        spline->square[i] = spline->square[i] - spline->square[i + 1] * factor[i];
     }
-    s->h[s->n] = 0.0;
-    s->c[s->n] = s->h[s->n];
-    for (i = 0; i < s->n; i++) {
-        s->h[i] = (s->e[i + 1] - s->e[i]) / 3.0;
-        s->c[i] = s->y[i + 1] - s->y[i] - s->e[i] - s->h[i];
+    spline->cube[spline->count]   = 0.0;
+    spline->linear[spline->count] = spline->cube[spline->count];
+    for (i = 0; i < spline->count; i++) {
+        spline->cube[i]   = (spline->square[i + 1] - spline->square[i]) / 3.0;
+        spline->linear[i] = spline->constant[i + 1] - spline->constant[i] - spline->square[i] - spline->cube[i];
     }
 }

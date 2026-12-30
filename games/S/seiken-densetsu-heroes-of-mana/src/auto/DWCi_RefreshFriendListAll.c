@@ -1,62 +1,61 @@
 /* compiler: 1.2/sp3 */
-/* near start: 3 diffs with profile "1.2/sp3" */
 #include "m2c.h"
+#include "ov123_state.h"
 
-M2C_UNK DWC_SetGsProfileId(s32, s32);              /* extern */
-M2C_UNK DWCi_SetBuddyFriendData(s32);                   /* extern */
-s32 DWC_GetFriendDataType(s32);                       /* extern */
-s32 DWC_IsBuddyFriendData(s32);                       /* extern */
-M2C_UNK DWCi_DeleteFriendFromList(s32, s32, s32);         /* extern */
-s32 DWCi_GetProfileIDFromList(s32);                       /* extern */
-extern void *data_ov123_020dcdb4;
+s32 DWC_SetGsProfileId(s32, s32);
+s32 DWCi_SetBuddyFriendData(s32);
+s32 DWC_GetFriendDataType(s32);
+s32 DWC_IsBuddyFriendData(s32);
+s32 DWCi_DeleteFriendFromList(s32, s32, s32);
+s32 DWCi_GetProfileIDFromList(s32);
 
-s32 DWCi_RefreshFriendListAll(s32 arg0, s32 arg1, s32 arg2) {
-    s32 temp_r0;
-    s32 sp4;
-    s32 var_r8;
-    s32 var_r7;
-    s32 sp8;
-    s32 var_r6;
-    s32 sp0;
-    s32 var_r5;
-    s32 var_r4;
+s32 DWCi_RefreshFriendListAll(s32 friendList, s32 len, s32 profileId) {
+    s32 otherProfile;
+    s32 foundIndex;
+    s32 i;
+    s32 j;
+    s32 one;
+    s32 entry;
+    s32 targetProfile;
+    s32 entry2;
+    s32 other;
 
-    sp0    = arg2;
-    sp4    = -1;
-    var_r8 = 0;
-    if (arg1 > 0) {
-        var_r6 = arg0;
-        var_r5 = arg0;
-        sp8    = 1;
+    targetProfile = profileId;
+    foundIndex    = -1;
+    i             = 0;
+    if (len > 0) {
+        entry  = friendList;
+        entry2 = friendList;
+        one    = 1;
         do {
-            temp_r0 = DWCi_GetProfileIDFromList(var_r8);
-            if (temp_r0 != 0) {
-                var_r7 = var_r8 + 1;
-                if (temp_r0 == sp0) {
-                    sp4 = var_r8;
+            otherProfile = DWCi_GetProfileIDFromList(i);
+            if (otherProfile != 0) {
+                j = i + 1;
+                if (otherProfile == targetProfile) {
+                    foundIndex = i;
                 }
-                if (var_r7 < arg1) {
-                    var_r4 = (var_r7 * 0xC) + arg0;
+                if (j < len) {
+                    other = (j * 0xC) + friendList;
                     do {
-                        if (temp_r0 == DWCi_GetProfileIDFromList(var_r7)) {
-                            if ((DWC_GetFriendDataType(var_r6) == 2) && (DWC_GetFriendDataType(var_r4) == 3)) {
-                                DWC_SetGsProfileId(var_r5, temp_r0);
+                        if (otherProfile == DWCi_GetProfileIDFromList(j)) {
+                            if ((DWC_GetFriendDataType(entry) == 2) && (DWC_GetFriendDataType(other) == 3)) {
+                                DWC_SetGsProfileId(entry2, otherProfile);
                             }
-                            if (DWC_IsBuddyFriendData(var_r4) != 0) {
-                                DWCi_SetBuddyFriendData(var_r5);
+                            if (DWC_IsBuddyFriendData(other) != 0) {
+                                DWCi_SetBuddyFriendData(entry2);
                             }
-                            DWCi_DeleteFriendFromList(arg0, var_r7, var_r8);
-                            M2C_FIELD(data_ov123_020dcdb4, s8 *, 0x1D) = (s8) sp8;
+                            DWCi_DeleteFriendFromList(friendList, j, i);
+                            stpFriendCnt->changed_s8 = (s8) one;
                         }
-                        var_r7 += 1;
-                        var_r4 += 0xC;
-                    } while (var_r7 < arg1);
+                        j += 1;
+                        other += 0xC;
+                    } while (j < len);
                 }
             }
-            var_r8 += 1;
-            var_r6 += 0xC;
-            var_r5 += 0xC;
-        } while (var_r8 < arg1);
+            i += 1;
+            entry += 0xC;
+            entry2 += 0xC;
+        } while (i < len);
     }
-    return sp4;
+    return foundIndex;
 }

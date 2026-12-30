@@ -61,7 +61,7 @@ s32 OS_CheckHeap(OSArenaId id, OSHeapHandle heap) {
     ((void) 0);
 
     do {
-        if (!(heapInfo->heapArray)) {
+        if (!heapInfo->heapArray) {
             ((void) 0);
             goto exit_OS_CheckHeap;
         }
@@ -89,13 +89,13 @@ s32 OS_CheckHeap(OSArenaId id, OSHeapHandle heap) {
     } while (0);
     for (cell = hd->allocated; cell; cell = cell->next) {
         do {
-            if (!(((u32) (heapInfo->arenaStart) <= (u32) (cell) && (u32) (cell) < (u32) (heapInfo->arenaEnd)))) {
+            if (!((u32) (heapInfo->arenaStart) <= (u32) (cell) && (u32) (cell) < (u32) (heapInfo->arenaEnd))) {
                 ((void) 0);
                 goto exit_OS_CheckHeap;
             }
         } while (0);
         do {
-            if (!((((u32) (cell)) & ((32) - 1)) == 0)) {
+            if (!((((u32) (cell)) & (32 - 1)) == 0)) {
                 ((void) 0);
                 goto exit_OS_CheckHeap;
             }
@@ -107,13 +107,13 @@ s32 OS_CheckHeap(OSArenaId id, OSHeapHandle heap) {
             }
         } while (0);
         do {
-            if (!(((((u32) (sizeof(Cell)) + (32) - 1) & ~((32) - 1)) + 32) <= cell->size)) {
+            if (!(((((u32) (sizeof(Cell)) + 32 - 1) & ~(32 - 1)) + 32) <= cell->size)) {
                 ((void) 0);
                 goto exit_OS_CheckHeap;
             }
         } while (0);
         do {
-            if (!((((u32) (cell->size)) & ((32) - 1)) == 0)) {
+            if (!((((u32) (cell->size)) & (32 - 1)) == 0)) {
                 ((void) 0);
                 goto exit_OS_CheckHeap;
             }
@@ -137,13 +137,13 @@ s32 OS_CheckHeap(OSArenaId id, OSHeapHandle heap) {
 
     for (cell = hd->free; cell; cell = cell->next) {
         do {
-            if (!(((u32) (heapInfo->arenaStart) <= (u32) (cell) && (u32) (cell) < (u32) (heapInfo->arenaEnd)))) {
+            if (!((u32) (heapInfo->arenaStart) <= (u32) (cell) && (u32) (cell) < (u32) (heapInfo->arenaEnd))) {
                 ((void) 0);
                 goto exit_OS_CheckHeap;
             }
         } while (0);
         do {
-            if (!((((u32) (cell)) & ((32) - 1)) == 0)) {
+            if (!((((u32) (cell)) & (32 - 1)) == 0)) {
                 ((void) 0);
                 goto exit_OS_CheckHeap;
             }
@@ -155,13 +155,13 @@ s32 OS_CheckHeap(OSArenaId id, OSHeapHandle heap) {
             }
         } while (0);
         do {
-            if (!(((((u32) (sizeof(Cell)) + (32) - 1) & ~((32) - 1)) + 32) <= cell->size)) {
+            if (!(((((u32) (sizeof(Cell)) + 32 - 1) & ~(32 - 1)) + 32) <= cell->size)) {
                 ((void) 0);
                 goto exit_OS_CheckHeap;
             }
         } while (0);
         do {
-            if (!((((u32) (cell->size)) & ((32) - 1)) == 0)) {
+            if (!((((u32) (cell->size)) & (32 - 1)) == 0)) {
                 ((void) 0);
                 goto exit_OS_CheckHeap;
             }
@@ -174,7 +174,7 @@ s32 OS_CheckHeap(OSArenaId id, OSHeapHandle heap) {
         } while (0);
 
         total += cell->size;
-        free += cell->size - (((u32) (sizeof(Cell)) + (32) - 1) & ~((32) - 1));
+        free += cell->size - (((u32) (sizeof(Cell)) + 32 - 1) & ~(32 - 1));
         do {
             if (!(0 < total && total <= hd->size)) {
                 ((void) 0);

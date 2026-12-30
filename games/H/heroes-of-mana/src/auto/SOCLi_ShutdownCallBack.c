@@ -1,18 +1,18 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-M2C_UNK CPS_TcpShutdown();                      /* extern */
+s32 CPS_TcpShutdown();
 
-s32 SOCLi_ShutdownCallBack(void *arg0) {
-    s32 var_r1;
-    s8 temp_r0;
+s32 SOCLi_ShutdownCallBack(void *command) {
+    s32 isTcp;
+    s8 type;
 
-    var_r1  = 1;
-    temp_r0 = M2C_FIELD(M2C_FIELD(arg0, void **, 4), s8 *, 0x73);
-    if ((temp_r0 != 0) && (temp_r0 != 4)) {
-        var_r1 = 0;
+    isTcp = 1;
+    type  = M2C_FIELD(M2C_FIELD(command, void **, 4), s8 *, 0x73);
+    if ((type != 0) && (type != 4)) {
+        isTcp = 0;
     }
-    if (var_r1 != 0) {
+    if (isTcp != 0) {
         CPS_TcpShutdown();
     }
     return 0;

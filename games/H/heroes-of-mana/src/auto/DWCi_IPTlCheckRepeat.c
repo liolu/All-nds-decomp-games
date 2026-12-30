@@ -1,9 +1,8 @@
 #include "m2c.h"
+#include "ov123_state.h"
 
-extern void *data_ov123_020e4734;
-
-s32 DWCi_IPTlCheckRepeat(s32 arg0) {
-    if (arg0 == (arg0 & M2C_FIELD(data_ov123_020e4734, u16 *, 0x34))) {
+s32 DWCi_IPTlCheckRepeat(s32 keys) {
+    if (keys == (keys & sInput->rep)) {
         return 1;
     }
     return 0;

@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK PXI_InitFifo();
+s32 PXI_InitFifo();
 
 void PXI_Init(void) {
     PXI_InitFifo();

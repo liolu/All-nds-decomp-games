@@ -1,175 +1,137 @@
 #include "m2c.h"
+#include "ov121_state.h"
 
-typedef struct {
-    u32 pad0 : 2;
-    u32 f2 : 1;
-    u32 f3 : 1;
-    u32 r4 : 4;
-    u32 mid : 8;
-    u32 rest : 16;
-    u8 pad4[9];
-    u8 b0d;
-    u8 pad0e[6];
-    u32 w14 : 8;
-    u32 w14r : 24;
-} S0;
+extern WirelessPeerList sWirelessPeerList;
+extern WirelessSettings sWirelessSettings;
+extern WirelessSetupPage2 sWirelessSetupPage2;
+extern WirelessSetupPage2 sWirelessSetupPage4;
+extern WirelessSetupPage2 sWirelessSetupPage1;
+extern WirelessSetupPage2 sWirelessSetupPage3;
+extern WirelessSetupPage2 sWirelessSetupPage0Flags;
+extern St_ov121_020f6d60 sWirelessWork;
 
-typedef struct {
-    u32 lo : 16;
-    u32 f16 : 1;
-    u32 f17 : 1;
-    u32 f18 : 1;
-    u32 rest : 13;
-} Fl;
-
-typedef struct {
-    u32 w0;
-    u32 lo : 16;
-    u32 f16 : 1;
-    u32 f17 : 1;
-    u32 f18 : 1;
-    u32 rest : 13;
-} Fl4;
-
-typedef struct {
-    u8 pad[0xa48];
-    u32 pre : 28;
-    u32 f : 2;
-    u32 post : 2;
-} S2;
-
-extern S0 data_ov121_020f65e8;
-extern Fl4 data_ov121_020f5c8c;
-extern Fl data_ov121_020f5bb4;
-extern Fl data_ov121_020f5c44;
-extern Fl data_ov121_020f5b6c;
-extern Fl data_ov121_020f5bfc;
-extern Fl data_ov121_020f5b68;
-extern S2 data_ov121_020f6d40;
-extern s32 data_ov121_020f5b60;
-
-s32 Wireless_IsButtonHighlighted(u32 arg0) {
-    switch (arg0) {
+s32 Wireless_IsButtonHighlighted(u32 buttonId) {
+    switch (buttonId) {
         case 3:
-            if (data_ov121_020f65e8.f2) {
+            if (sWirelessPeerList.button3Pressed) {
                 return 1;
             }
             break;
         case 4:
-            if (data_ov121_020f65e8.f3) {
+            if (sWirelessPeerList.button4Pressed) {
                 return 1;
             }
             break;
         case 0:
         case 1:
-            if (arg0 == data_ov121_020f65e8.w14) {
+            if (buttonId == sWirelessPeerList.pressedButton) {
                 return 1;
             }
             break;
         case 5:
         case 6:
         case 7:
-            if (arg0 - 5 + data_ov121_020f65e8.b0d == data_ov121_020f65e8.mid) {
+            if (buttonId - 5 + sWirelessPeerList.pos == sWirelessPeerList.sel) {
                 return 1;
             }
             break;
         case 12:
-            if (data_ov121_020f5c8c.f17) {
+            if (sWirelessSettings.button12Pressed) {
                 return 1;
             }
             break;
         case 15:
-            if (data_ov121_020f5c8c.f16) {
+            if (sWirelessSettings.button15Pressed) {
                 return 1;
             }
             break;
         case 13:
         case 14:
-            if (arg0 == data_ov121_020f5c8c.lo) {
+            if (buttonId == sWirelessSettings.sel) {
                 return 1;
             }
             break;
         case 16:
-            if (data_ov121_020f5bb4.f18) {
+            if (sWirelessSetupPage2.firstButtonPressed) {
                 return 1;
             }
             break;
         case 19:
-            if (data_ov121_020f5bb4.f17) {
+            if (sWirelessSetupPage2.lastButtonPressed) {
                 return 1;
             }
             break;
         case 17:
         case 18:
-            if (arg0 == data_ov121_020f5bb4.lo) {
+            if (buttonId == sWirelessSetupPage2.pressedButton) {
                 return 1;
             }
             break;
         case 20:
-            if (data_ov121_020f5c44.f18) {
+            if (sWirelessSetupPage4.firstButtonPressed) {
                 return 1;
             }
             break;
         case 23:
-            if (data_ov121_020f5c44.f17) {
+            if (sWirelessSetupPage4.lastButtonPressed) {
                 return 1;
             }
             break;
         case 21:
         case 22:
-            if (arg0 == data_ov121_020f5c44.lo) {
+            if (buttonId == sWirelessSetupPage4.pressedButton) {
                 return 1;
             }
             break;
         case 24:
-            if (data_ov121_020f5b6c.f18) {
+            if (sWirelessSetupPage1.firstButtonPressed) {
                 return 1;
             }
             break;
         case 27:
-            if (data_ov121_020f5b6c.f17) {
+            if (sWirelessSetupPage1.lastButtonPressed) {
                 return 1;
             }
             break;
         case 25:
         case 26:
-            if (arg0 == data_ov121_020f5b6c.lo) {
+            if (buttonId == sWirelessSetupPage1.pressedButton) {
                 return 1;
             }
             break;
         case 28:
-            if (data_ov121_020f5bfc.f18) {
+            if (sWirelessSetupPage3.firstButtonPressed) {
                 return 1;
             }
             break;
         case 31:
-            if (data_ov121_020f5bfc.f17) {
+            if (sWirelessSetupPage3.lastButtonPressed) {
                 return 1;
             }
             break;
         case 29:
         case 30:
-            if (arg0 == data_ov121_020f5bfc.lo) {
+            if (buttonId == sWirelessSetupPage3.pressedButton) {
                 return 1;
             }
             break;
         case 32:
-            if (data_ov121_020f5b68.f17) {
+            if (sWirelessSetupPage0Flags.lastButtonPressed) {
                 return 1;
             }
             break;
         case 34:
-            if (data_ov121_020f5b68.f18) {
+            if (sWirelessSetupPage0Flags.firstButtonPressed) {
                 return 1;
             }
             break;
         case 36:
-            if (data_ov121_020f6d40.f == 1) {
+            if (sWirelessWork.confirmChoice == 1) {
                 return 1;
             }
             break;
         case 37:
-            if (data_ov121_020f6d40.f == 2) {
+            if (sWirelessWork.confirmChoice == 2) {
                 return 1;
             }
             break;
@@ -177,14 +139,14 @@ s32 Wireless_IsButtonHighlighted(u32 arg0) {
         case 43:
         case 44:
         case 45:
-            if (data_ov121_020f5b60 == arg0) {
+            if ((*(s32 *) &sWirelessState) == buttonId) {
                 return 1;
             }
             break;
         case 39:
         case 40:
         case 41:
-            if (data_ov121_020f5b60 == arg0) {
+            if ((*(s32 *) &sWirelessState) == buttonId) {
                 return 1;
             }
             break;

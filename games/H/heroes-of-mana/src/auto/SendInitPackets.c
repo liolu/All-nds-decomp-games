@@ -32,10 +32,10 @@ typedef struct {
     char name[0x47];
 } Pkt;
 
-extern Hdr6 data_ov123_020db5ac;
-extern char data_ov123_020e0db8[];
-extern s32 data_ov123_020e12ec;
-extern s32 data_ov123_020e12e8;
+extern Hdr6 kNatNegMagicData;
+extern char sNatNegGameName[];
+extern s32 sNatNeg1Ip;
+extern s32 sNatNeg2Ip;
 
 u32 GetLocalIP(void);
 char *strcpy(char *, const char *);
@@ -54,7 +54,7 @@ void SendInitPackets(O *o) {
     s32 v;
 
     p      = &pk;
-    h      = &data_ov123_020db5ac;
+    h      = &kNatNegMagicData;
     p->hdr = *h;
     p->b6  = 2;
     p->b7  = 0;
@@ -70,15 +70,15 @@ void SendInitPackets(O *o) {
     pk.ip[3]   = x;
     pk.port[0] = 0;
     pk.port[1] = 0;
-    strcpy(pk.name, data_ov123_020e0db8);
-    len = strlen(data_ov123_020e0db8) + 0x16;
+    strcpy(pk.name, sNatNegGameName);
+    len = strlen(sNatNegGameName) + 0x16;
     if (p->be != 0 && o->s14 == 0) {
         p->bc = 0;
-        NN_SendPacket(o->s4, data_ov123_020e12ec, 0x6cfd, p, len);
+        NN_SendPacket(o->s4, sNatNeg1Ip, 0x6cfd, p, len);
     }
     if (o->s18 == 0) {
         p->bc = 1;
-        NN_SendPacket(o->s0, data_ov123_020e12ec, 0x6cfd, p, len);
+        NN_SendPacket(o->s0, sNatNeg1Ip, 0x6cfd, p, len);
     }
     v          = (u16) (((GetLocalPort(p->be != 0 ? o->s4 : o->s0) >> 8) & 0xff) |
                ((GetLocalPort(p->be != 0 ? o->s4 : o->s0) << 8) & 0xff00));
@@ -86,7 +86,7 @@ void SendInitPackets(O *o) {
     pk.port[0] = v >> 8;
     if (o->s1c == 0) {
         p->bc = 2;
-        NN_SendPacket(o->s0, data_ov123_020e12e8, 0x6cfd, p, len);
+        NN_SendPacket(o->s0, sNatNeg2Ip, 0x6cfd, p, len);
     }
     o->s28 = current_time() + 0x1f4;
     o->s24 = 0x1e;

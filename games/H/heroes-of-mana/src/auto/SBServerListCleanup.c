@@ -1,16 +1,16 @@
 #include "m2c.h"
 
-M2C_UNK ArrayFree();                      /* extern */
-M2C_UNK SBRefStrHashCleanup(void *);                /* extern */
-M2C_UNK SBServerListDisconnect();                      /* extern */
-M2C_UNK SBServerListClear(void *);                /* extern */
+s32 ArrayFree();
+s32 SBRefStrHashCleanup(void *);
+s32 SBServerListDisconnect();
+s32 SBServerListClear(void *);
 
-void SBServerListCleanup(void *arg0) {
+void SBServerListCleanup(void *slist) {
     SBServerListDisconnect();
-    SBServerListClear(arg0);
-    SBRefStrHashCleanup(arg0);
-    if (M2C_FIELD(arg0, s32 *, 4) != 0) {
+    SBServerListClear(slist);
+    SBRefStrHashCleanup(slist);
+    if (M2C_FIELD(slist, s32 *, 4) != 0) {
         ArrayFree();
     }
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+    M2C_FIELD(slist, s32 *, 4) = 0;
 }

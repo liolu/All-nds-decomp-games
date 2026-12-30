@@ -13,7 +13,7 @@ void DGT_Hash1SetSource(Ctx *ctx, const u8 *data, u32 len) {
     u32 room;
     u32 n;
     const u8 *p;
-    off = (u32) ctx->len & 0x3f;
+    off = ctx->len & 0x3f;
     ctx->len += len;
     room = 64 - off;
     if (room > len) {

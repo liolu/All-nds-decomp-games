@@ -1,34 +1,34 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-typedef struct D {
-    u32 a;
-    u32 b;
-    u32 c;
-} D;
-typedef struct T {
-    u32 pad;
-    s32 n;
-    D d[1];
-} T;
+typedef struct DropEntry {
+    u32 rateBits;
+    u32 setBits;
+    u32 unk_8;
+} DropEntry;
+typedef struct DropSetTable {
+    u32 unk_0;
+    s32 count;
+    DropEntry entries[1];
+} DropSetTable;
 u32 GetRnd(void);
-void SetDropItemByData(D *);
+void SetDropItemByData(DropEntry *);
 
-void DropItemBySetNoOne(T *t, u32 no) {
-    D *p  = t->d;
-    s32 n = t->n;
-    s32 r = GetRnd();
-    r     = r % 100;
-    if (n != 0) {
+void DropItemBySetNoOne(DropSetTable *table, u32 setNo) {
+    DropEntry *entry = table->entries;
+    s32 count        = table->count;
+    s32 roll         = GetRnd();
+    roll             = roll % 100;
+    if (count != 0) {
         do {
-            if (no == ((p->b << 3) >> 23)) {
-                if (r < ((p->a << 5) >> 25)) {
-                    SetDropItemByData(p);
+            if (setNo == ((entry->setBits << 3) >> 23)) {
+                if (roll < ((entry->rateBits << 5) >> 25)) {
+                    SetDropItemByData(entry);
                 }
-                r -= (p->a << 5) >> 25;
+                roll -= (entry->rateBits << 5) >> 25;
             }
-            p++;
-            n--;
-        } while (n != 0);
+            entry++;
+            count--;
+        } while (count != 0);
     }
 }

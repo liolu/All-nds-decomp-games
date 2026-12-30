@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-s32 DWCi_AC_GetSystemErrorCode(u32 arg0) {
-    switch (arg0) {
+s32 DWCi_AC_GetSystemErrorCode(u32 error) {
+    switch (error) {
         case 1:
             return -9;
         case 0:

@@ -1,13 +1,13 @@
 #include "m2c.h"
 
-M2C_UNK Story_UpdateFrame();                      /* extern */
+s32 Story_UpdateFrame();
 
-void Story_WaitFrames(s32 arg0) {
-    s32 var_r4;
+void Story_WaitFrames(s32 frames) {
+    s32 remaining;
 
-    var_r4 = arg0;
+    remaining = frames;
     do {
         Story_UpdateFrame();
-        var_r4 -= 1;
-    } while (var_r4 != 0);
+        remaining -= 1;
+    } while (remaining != 0);
 }

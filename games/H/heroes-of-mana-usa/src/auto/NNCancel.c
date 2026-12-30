@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-void closesocket(s32);                      /* extern */
-void *FindNegotiatorForCookie();                        /* extern */
+void closesocket(s32);
+void *FindNegotiatorForCookie();
 
 void NNCancel(void) {
     void *p;

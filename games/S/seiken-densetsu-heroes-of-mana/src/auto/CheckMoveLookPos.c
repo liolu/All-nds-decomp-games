@@ -1,13 +1,12 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-extern u8 *data_ov000_0204d468;
-
 s32 CheckMoveLookPos(void) {
-    u8 *p = data_ov000_0204d468;
+    BattleState *battle = gBattle;
 
-    if (*(s32 *) (p + 0x210) != 0 || *(s32 *) (p + 0x218) != 0 || *(s32 *) (p + 0x220) != 0) {
+    if (battle->yawFrames != 0 || battle->pitchFrames != 0 || battle->distanceFrames != 0) {
         return 0;
     }
-    return *(s32 *) (p + 0x1CC) == 0;
+    return battle->cameraMoveFrames == 0;
 }

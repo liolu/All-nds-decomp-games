@@ -1,6 +1,7 @@
+#include "hwregs.h"
 #include "m2c.h"
 
-M2C_UNK resetBankForX_(M2C_UNK *);
+s32 resetBankForX_(s32 *);
 
 extern M2C_UNK data_0203a394;
 

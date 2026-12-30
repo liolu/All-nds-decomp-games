@@ -1,19 +1,11 @@
-#include "m2c.h"
+#include "game_state.h"
 
-typedef struct {
-    u8 pad[0x54];
-    u32 f54;
-    u8 pad2[0xc];
-    u32 sel;
-} G;
-
-extern G *data_ov000_0204d468;
 extern s32 checkRectPosCamp(s32, s32, s32, s32, s32);
 extern void ObjSet(s32, s32, s32, s32);
 
 s32 Scenario27_CheckPlayerNearUnitF00(void) {
     s32 r = 0;
-    switch (data_ov000_0204d468->sel) {
+    switch (gBattle->scriptVar9) {
         default:
             break;
         case 0:
@@ -110,8 +102,8 @@ s32 Scenario27_CheckPlayerNearUnitF00(void) {
     if (r != 1) {
         return 0;
     }
-    data_ov000_0204d468->f54 |= 1;
-    data_ov000_0204d468->f54 |= 2;
-    data_ov000_0204d468->f54 |= 4;
+    gBattle->scriptVar5 |= 1;
+    gBattle->scriptVar5 |= 2;
+    gBattle->scriptVar5 |= 4;
     return 1;
 }

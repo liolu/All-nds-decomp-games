@@ -1,10 +1,10 @@
 #include "engine.h"
 #include "m2c.h"
 
-void GX_SetBankForOBJExtPltt(M2C_UNK);
-void MI_WaitDma(M2C_UNK);
+void GX_SetBankForOBJExtPltt(s32);
+void MI_WaitDma(s32);
 extern s32 GXi_DmaId;
-extern M2C_UNK sSubBGExtPltt;
+extern s32 sSubBGExtPltt;
 
 void GX_EndLoadOBJExtPltt(void) {
     if (GXi_DmaId != -1) {

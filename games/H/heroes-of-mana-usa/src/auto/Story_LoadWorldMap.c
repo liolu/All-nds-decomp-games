@@ -1,16 +1,16 @@
-/* near start: 19 diffs with profile "2.0/sp1p5" */
+#include "hwregs.h"
 #include "m2c.h"
-typedef struct {
-    u8 p[0x24];
+typedef struct FileInfo {
+    u8 unk_0[0x24];
     u32 start;
     u32 end;
-    u8 q[0x1c];
+    u8 unk_2C[0x1c];
 } FileInfo;
-typedef struct {
-    s32 a;
-    s32 file;
-} G;
-extern G data_ov118_020e3080;
+typedef struct StoryFilePaths {
+    s32 unk_0;
+    s32 mapFile;
+} StoryFilePaths;
+extern StoryFilePaths gStoryFilePathTable;
 extern void FS_InitFile(FileInfo *);
 extern s32 FS_OpenFile(FileInfo *, s32);
 extern u8 *OS_AllocFromHeap(s32, s32, u32);
@@ -25,37 +25,37 @@ extern void *G2S_GetBG1ScrPtr(void);
 extern void OS_FreeToHeap(s32, s32, void *);
 extern void FS_CloseFile(FileInfo *);
 
-void Story_LoadWorldMap(s32 sel) {
-    FileInfo fi;
-    u8 *dst;
-    u8 *src;
-    u32 size = data_ov118_020e3080.file;
-    u32 usize;
-    FS_InitFile(&fi);
-    if (FS_OpenFile(&fi, size) == 0) {
+void Story_LoadWorldMap(s32 mapNo) {
+    FileInfo file;
+    u8 *data;
+    u8 *packed;
+    u32 size = gStoryFilePathTable.mapFile;
+    u32 unpackedSize;
+    FS_InitFile(&file);
+    if (FS_OpenFile(&file, size) == 0) {
         return;
     }
-    size = fi.end - fi.start;
-    src  = OS_AllocFromHeap(0, -1, size);
-    if (src != 0) {
-        DC_FlushRange(src, FS_ReadFile(&fi, src, size));
-        usize = *(u32 *) src >> 8;
-        dst   = OS_AllocFromHeap(0, -1, usize);
-        if (dst != 0) {
-            MI_UncompressLZ8(src, dst);
-            DC_FlushRange(dst, usize);
-            MIi_CpuCopy16(dst, (void *) 0x05000400, 0x200);
-            MIi_CpuCopy16(dst + 0x400, G2S_GetBG3CharPtr(), 0x8000);
-            MIi_CpuCopy16(dst + 0x10400, G2S_GetBG3ScrPtr(), 0x800);
-            MIi_CpuCopy16(dst + 0x10c00, G2S_GetBG1CharPtr(), 0x1000);
-            if (sel == 0) {
-                MIi_CpuCopy16(dst + 0x11c00, G2S_GetBG1ScrPtr(), 0x800);
+    size   = file.end - file.start;
+    packed = OS_AllocFromHeap(0, -1, size);
+    if (packed != 0) {
+        DC_FlushRange(packed, FS_ReadFile(&file, packed, size));
+        unpackedSize = *(u32 *) packed >> 8;
+        data         = OS_AllocFromHeap(0, -1, unpackedSize);
+        if (data != 0) {
+            MI_UncompressLZ8(packed, data);
+            DC_FlushRange(data, unpackedSize);
+            MIi_CpuCopy16(data, (void *) HW_DB_BG_PLTT, 0x200);
+            MIi_CpuCopy16(data + 0x400, G2S_GetBG3CharPtr(), 0x8000);
+            MIi_CpuCopy16(data + 0x10400, G2S_GetBG3ScrPtr(), 0x800);
+            MIi_CpuCopy16(data + 0x10c00, G2S_GetBG1CharPtr(), 0x1000);
+            if (mapNo == 0) {
+                MIi_CpuCopy16(data + 0x11c00, G2S_GetBG1ScrPtr(), 0x800);
             } else {
-                MIi_CpuCopy16(dst + 0x12400, G2S_GetBG1ScrPtr(), 0x800);
+                MIi_CpuCopy16(data + 0x12400, G2S_GetBG1ScrPtr(), 0x800);
             }
-            OS_FreeToHeap(0, -1, dst);
+            OS_FreeToHeap(0, -1, data);
         }
-        OS_FreeToHeap(0, -1, src);
+        OS_FreeToHeap(0, -1, packed);
     }
-    FS_CloseFile(&fi);
+    FS_CloseFile(&file);
 }

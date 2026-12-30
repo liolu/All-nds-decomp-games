@@ -1,25 +1,15 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
+#include "ov123_state.h"
 
 typedef struct E12 {
     u8 b[12];
 } E12;
 
-typedef struct G {
-    s32 state;
-    s32 w4;
-    u8 pad8[0x1C - 0x8];
-    u8 c1c;
-    u8 c1d;
-    u8 c1e;
-} G;
-
 typedef struct It {
     s32 id;
     u8 pad[0x214 - 4];
 } It;
-
-extern G *data_ov123_020e18dc;
 
 void gpGetNumBuddies(s32, s32 *);
 void gpGetBuddyStatus(s32, s32, It *);
@@ -46,48 +36,48 @@ void DWCi_UpdateFriendReq(E12 *arr, s32 n) {
     s32 k;
     s32 id;
 
-    if (data_ov123_020e18dc->c1e == 0) {
-        gpGetNumBuddies(data_ov123_020e18dc->w4, &cnt);
+    if (stpFriendCnt->unk_1E_u8 == 0) {
+        gpGetNumBuddies(((s32) stpFriendCnt->gpObj), &cnt);
         DWCi_HandleGPError_Friend();
         for (i = 0; i < cnt; i++) {
-            gpGetBuddyStatus(data_ov123_020e18dc->w4, i, &it);
+            gpGetBuddyStatus(((s32) stpFriendCnt->gpObj), i, &it);
             DWCi_HandleGPError_Friend();
             for (k = 0; k < n; k++) {
                 if (it.id == DWCi_GetProfileIDFromList(k)) {
                     if (DWC_IsBuddyFriendData((E12 *) ((u8 *) arr + k * 12)) == 0) {
                         DWC_SetGsProfileId(&arr[k], it.id);
                         DWCi_SetBuddyFriendData(&arr[k]);
-                        data_ov123_020e18dc->c1d = 1;
+                        stpFriendCnt->changed = 1;
                     }
                     break;
                 }
             }
             if (k == n) {
-                gpDeleteBuddy(data_ov123_020e18dc->w4, it.id);
+                gpDeleteBuddy(((s32) stpFriendCnt->gpObj), it.id);
                 DWCi_HandleGPError_Friend();
                 cnt--;
                 i--;
             }
         }
-        data_ov123_020e18dc->c1e = 1;
+        stpFriendCnt->unk_1E_u8 = 1;
     }
-    while (data_ov123_020e18dc->c1c < n) {
-        id = DWCi_GetProfileIDFromList(data_ov123_020e18dc->c1c);
+    while (stpFriendCnt->friendIndex < n) {
+        id = DWCi_GetProfileIDFromList(stpFriendCnt->friendIndex);
         if (id != 0) {
-            if (DWCi_RefreshFriendListForth(arr, data_ov123_020e18dc->c1c, id) == 0) {
-                gpGetBuddyIndex(data_ov123_020e18dc->w4, id, &i);
+            if (DWCi_RefreshFriendListForth(arr, stpFriendCnt->friendIndex, id) == 0) {
+                gpGetBuddyIndex(((s32) stpFriendCnt->gpObj), id, &i);
                 DWCi_HandleGPError_Friend();
                 if (i == -1) {
                     DWCi_GPSendBuddyRequest(id);
                 }
             }
-        } else if (DWC_GetGsProfileId(DWCi_GetUserData(), &arr[data_ov123_020e18dc->c1c]) == -1) {
-            DWC_LoginIdToUserName(DWCi_GetUserData(), &arr[data_ov123_020e18dc->c1c], buf);
-            gpProfileSearchA(data_ov123_020e18dc->w4, 0, 0, 0, 0, buf, 0, 0, DWCi_GPProfileSearchCallback,
-                             data_ov123_020e18dc->c1c);
-            data_ov123_020e18dc->c1e = 2;
+        } else if (DWC_GetGsProfileId(DWCi_GetUserData(), &arr[stpFriendCnt->friendIndex]) == -1) {
+            DWC_LoginIdToUserName(DWCi_GetUserData(), &arr[stpFriendCnt->friendIndex], buf);
+            gpProfileSearchA(((s32) stpFriendCnt->gpObj), 0, 0, 0, 0, buf, 0, 0, DWCi_GPProfileSearchCallback,
+                             stpFriendCnt->friendIndex);
+            stpFriendCnt->unk_1E_u8 = 2;
             return;
         }
-        data_ov123_020e18dc->c1c++;
+        stpFriendCnt->friendIndex++;
     }
 }

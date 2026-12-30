@@ -1,50 +1,20 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
+#include "ov112_state.h"
 
 typedef struct {
     s16 x;
     s16 y;
-    u16 z;
-} Ent;
+    u16 anim;
+} SpritePos;
 
-typedef struct {
-    u8 pad[0x202];
-    u16 a : 2;
-    u16 b2 : 1;
-    u16 b3 : 1;
-    u16 rest : 12;
-} Blk;
-
-typedef struct {
-    u32 b0 : 1;
-    u32 b1 : 1;
-    u32 pad : 27;
-    u32 b29 : 1;
-    u32 rest : 2;
-} Flg;
-
-typedef struct {
-    s32 w0;
-    s32 pad4;
-    s32 w8;
-    u8 pad[0x482 - 0xc];
-    u8 cnt;
-    u8 pad2[5];
-    Flg f;
-} Gs;
-
-typedef struct {
-    u8 pad[2];
-    u8 mode;
-} Gm;
-
-extern Gs data_ov112_020ec588;
-extern Blk data_ov112_020ed784[];
-extern Ent data_ov112_020ec144[];
-extern Ent data_ov112_020ec186[];
-extern Ent data_ov112_020ec1c8[];
-extern Ent data_ov112_020ec216[];
-extern Gm data_ov112_020ec584;
+extern SallyWork sSallyWork;
+extern SallyUnitSlot sSallyUnitSlots[];
+extern SpritePos gSallySlotButton1PosTable[];
+extern SpritePos data_ov112_020ec186[];
+extern SpritePos gSallySlotIconPosTable[];
+extern SpritePos data_ov112_020ec216[];
+extern SallyParams sSallyParams;
 extern s32 data_02036738;
 
 extern void Sally_ClearOamBuffer(void);
@@ -60,99 +30,99 @@ extern void Sally_CopyMainOam(s32 a, s32 b);
 extern void Sally_DrawUiMessage(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f);
 
 void Sally_DrawUnitSelectScreen(void) {
-    s32 d1;
-    s32 k;
+    s32 selectedOffset;
+    s32 posNo;
     s32 i;
-    s32 d2;
-    Blk *q;
-    s32 w;
-    s32 v;
-    Ent *p;
-    Blk *q2;
-    Ent *p2;
+    s32 maxOffset;
+    SallyUnitSlot *slot;
+    s32 maxSelected;
+    s32 selected;
+    SpritePos *pos;
+    SallyUnitSlot *slot2;
+    SpritePos *pos2;
     s32 i2;
-    s32 k2;
+    s32 posNo2;
 
-    data_ov112_020ec588.w0 = 0x200;
-    data_ov112_020ec588.w8 = 1;
+    sSallyWork.bgTileMain  = 0x200;
+    sSallyWork.objTileMain = 1;
     Sally_ClearOamBuffer();
     Sally_DrawLinkLevelIcon(0);
-    p = data_ov112_020ec216;
-    i = 0;
-    k = 0x23;
+    pos   = data_ov112_020ec216;
+    i     = 0;
+    posNo = 0x23;
     do {
-        if (i < data_ov112_020ec588.cnt) {
-            Sally_DrawUnitSlotSprite(i, p->x, p->y, p->z + Sally_IsSlotDeployed(i), 1);
+        if (i < sSallyWork.unitSlotCount) {
+            Sally_DrawUnitSlotSprite(i, pos->x, pos->y, pos->anim + Sally_IsSlotDeployed(i), 1);
         }
-        k++;
-        p++;
+        posNo++;
+        pos++;
         i++;
-    } while (k < 0x2e);
-    i = 0;
-    q = data_ov112_020ed784;
-    p = data_ov112_020ec144;
-    k = 0;
+    } while (posNo < 0x2e);
+    i     = 0;
+    slot  = sSallyUnitSlots;
+    pos   = gSallySlotButton1PosTable;
+    posNo = 0;
     do {
-        if (i < data_ov112_020ec588.cnt) {
-            Sally_DrawAnimCell(p->x, p->y, p->z + Sally_IsNotEqual(q->b2, 0), 1);
+        if (i < sSallyWork.unitSlotCount) {
+            Sally_DrawAnimCell(pos->x, pos->y, pos->anim + Sally_IsNotEqual(slot->button1Pressed, 0), 1);
         }
-        k++;
-        p++;
-        q++;
+        posNo++;
+        pos++;
+        slot++;
         i++;
-    } while (k < 0xb);
-    i2 = 0;
-    q2 = data_ov112_020ed784;
-    p2 = data_ov112_020ec186;
-    k2 = 0xb;
+    } while (posNo < 0xb);
+    i2     = 0;
+    slot2  = sSallyUnitSlots;
+    pos2   = data_ov112_020ec186;
+    posNo2 = 0xb;
     do {
-        if (i2 < data_ov112_020ec588.cnt) {
-            Sally_DrawAnimCell(p2->x, p2->y, p2->z + Sally_IsNotEqual(q2->b3, 0), 1);
+        if (i2 < sSallyWork.unitSlotCount) {
+            Sally_DrawAnimCell(pos2->x, pos2->y, pos2->anim + Sally_IsNotEqual(slot2->button2Pressed, 0), 1);
         }
-        k2++;
-        p2++;
-        q2++;
+        posNo2++;
+        pos2++;
+        slot2++;
         i2++;
-    } while (k2 < 0x16);
-    p = data_ov112_020ec1c8;
-    i = 0;
-    k = 0x16;
+    } while (posNo2 < 0x16);
+    pos   = gSallySlotIconPosTable;
+    i     = 0;
+    posNo = 0x16;
     do {
-        if (i < data_ov112_020ec588.cnt) {
-            Sally_DrawAnimCell(p->x, p->y, p->z + Sally_GetSlotStateIcon(i), 1);
+        if (i < sSallyWork.unitSlotCount) {
+            Sally_DrawAnimCell(pos->x, pos->y, pos->anim + Sally_GetSlotStateIcon(i), 1);
         }
-        k++;
-        p++;
+        posNo++;
+        pos++;
         i++;
-    } while (k < 0x21);
-    if (data_ov112_020ec584.mode != 0) {
-        Sally_DrawAnimCell(0xd4, 0xa8, data_ov112_020ec588.f.b29 + 0x81, 1);
+    } while (posNo < 0x21);
+    if (sSallyParams.mode != 0) {
+        Sally_DrawAnimCell(0xd4, 0xa8, sSallyWork.okPressed + 0x81, 1);
     } else {
-        Sally_DrawAnimCell(0xd4, 0xa8, data_ov112_020ec588.f.b29 + 0x17, 1);
+        Sally_DrawAnimCell(0xd4, 0xa8, sSallyWork.okPressed + 0x17, 1);
     }
-    if (data_ov112_020ec588.f.b0 == 0) {
+    if (sSallyWork.screensSwapped == 0) {
         Sally_DrawAnimCell(0xf0, 0x10, 0xb, 1);
     }
-    if (data_ov112_020ec584.mode == 0) {
-        d2 = 0;
-        d1 = 0;
-        v  = Sally_CountSelectedUnits();
-        w  = data_02036738;
-        if (v < 10) {
-            d1 = -4;
+    if (sSallyParams.mode == 0) {
+        maxOffset      = 0;
+        selectedOffset = 0;
+        selected       = Sally_CountSelectedUnits();
+        maxSelected    = data_02036738;
+        if (selected < 10) {
+            selectedOffset = -4;
         }
-        if (w < 10) {
-            d2 = -4;
+        if (maxSelected < 10) {
+            maxOffset = -4;
         }
-        Sally_DrawNumberSprites(v, d1 + 0x80, 10, 2, 1, 0, 1);
-        Sally_DrawNumberSprites(w, d2 + 0xbc, 10, 2, 1, 0, 1);
+        Sally_DrawNumberSprites(selected, selectedOffset + 0x80, 10, 2, 1, 0, 1);
+        Sally_DrawNumberSprites(maxSelected, maxOffset + 0xbc, 10, 2, 1, 0, 1);
     }
     Sally_CopyMainOam(0, 0x400);
-    if (data_ov112_020ec588.f.b1 == 0) {
+    if (sSallyWork.mainDirty == 0) {
         return;
     }
-    data_ov112_020ec588.f.b1 = 0;
-    if (data_ov112_020ec584.mode != 0) {
+    sSallyWork.mainDirty = 0;
+    if (sSallyParams.mode != 0) {
         Sally_DrawUiMessage(5, 1, 7, 0, 0, 0);
         return;
     }

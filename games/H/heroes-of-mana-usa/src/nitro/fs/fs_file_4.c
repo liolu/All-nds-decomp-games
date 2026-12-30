@@ -1,29 +1,29 @@
 #include "engine.h"
 #include "m2c.h"
 
-M2C_UNK OS_DisableInterrupts(void);
-void OS_RestoreInterrupts(M2C_UNK);
-M2C_UNK FSi_ReadFileCore(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+s32 OS_DisableInterrupts(void);
+void OS_RestoreInterrupts(s32);
+s32 FSi_ReadFileCore(s32, s32, s32, s32);
 
-void FS_CancelFile(s32 arg0) {
-    s32 temp_r0;
-    s32 var_r1;
-    void *temp_r2;
+void FS_CancelFile(s32 file) {
+    s32 irqState;
+    s32 isBusy;
+    void *arc;
 
-    temp_r0 = OS_DisableInterrupts();
-    if (M2C_FIELD(arg0, volatile s32 *, 0xC) & 1) {
-        var_r1 = 1;
+    irqState = OS_DisableInterrupts();
+    if (M2C_FIELD(file, volatile s32 *, 0xC) & 1) {
+        isBusy = 1;
     } else {
-        var_r1 = 0;
+        isBusy = 0;
     }
-    if (var_r1 != 0) {
-        M2C_FIELD(arg0, volatile s32 *, 0xC)     = (s32) (M2C_FIELD(arg0, volatile s32 *, 0xC) | 2);
-        temp_r2                                  = M2C_FIELD(arg0, void **, 8);
-        M2C_FIELD(temp_r2, volatile s32 *, 0x1C) = (s32) (M2C_FIELD(temp_r2, volatile s32 *, 0x1C) | 0x20);
+    if (isBusy != 0) {
+        M2C_FIELD(file, volatile s32 *, 0xC) |= 2;
+        arc = M2C_FIELD(file, void **, 8);
+        M2C_FIELD(arc, volatile s32 *, 0x1C) |= 0x20;
     }
-    OS_RestoreInterrupts(temp_r0);
+    OS_RestoreInterrupts(irqState);
 }
 
-void FS_ReadFileAsync(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2) {
-    FSi_ReadFileCore(arg0, arg1, arg2, 1);
+void FS_ReadFileAsync(s32 file, s32 dst, s32 len) {
+    FSi_ReadFileCore(file, dst, len, 1);
 }

@@ -107,29 +107,29 @@ typedef struct MEMWIN {
     u8 dark;
 } MEMWIN;
 
-extern MEMKB *data_ov123_020e459c;
-extern const KBLines data_ov123_020d7a28; /* buttons */
-extern const KBLines data_ov123_020d7a30; /* keys */
-extern const KBLines data_ov123_020d7a38; /* special keys */
-extern const COORD data_ov123_020d7a48[2];
+extern MEMKB *sKeyboard;
+extern const KBLines sKeyboardButtonRows; /* buttons */
+extern const KBLines sKeyboardKeyRows; /* keys */
+extern const KBLines sKeyboardSmallKeyRows; /* special keys */
+extern const COORD sKeyboardButtonPos[2];
 extern const COORD data_ov123_020d7a50[4];
-extern const COORD data_ov123_020d7a70[47];
+extern const COORD sKeyboardKeyPosTable[47];
 
-extern MEMKB10 *data_ov123_020e45a0;
-extern const KBLines data_ov123_020d7cfc; /* buttons */
-extern const KBLines data_ov123_020d7d04; /* keys */
-extern const KBLines data_ov123_020d7d0c; /* special keys */
-extern const COORD data_ov123_020d7d1c[2];
-extern const COORD data_ov123_020d7d24[2];
-extern const COORD data_ov123_020d7d54[10];
+extern MEMKB10 *sKeypad;
+extern const KBLines sKeypadButtonRows; /* buttons */
+extern const KBLines sKeypadKeyRows; /* keys */
+extern const KBLines sKeypadSmallKeyRows; /* special keys */
+extern const COORD sKeypadRepeatKeyPos[2];
+extern const COORD sKeypadButtonPos[2];
+extern const COORD sKeypadKeyPosTable[10];
 
-extern MEMWIN *data_ov123_020e46c4;
-extern void *data_ov123_020e45dc;       /* messages */
-extern const u8 data_ov123_020d8374[6]; /* window cell, by type */
-extern const u8 data_ov123_020d837c[6]; /* number of buttons, by type */
+extern MEMWIN *sDialog;
+extern void *sMessageBank;       /* messages */
+extern const u8 sDialogWindowBlockIds[6]; /* window cell, by type */
+extern const u8 sDialogButtonCounts[6]; /* number of buttons, by type */
 extern u8 data_ov123_020d8384[6];       /* effect plane, by type */
 extern const RECT data_ov123_020d838c;
-extern const u8 data_ov123_020d83ac[][2]; /* button cells, by type */
+extern const u8 sDialogButtonBlockIds[][2]; /* button cells, by type */
 extern const COORD data_ov123_020d83cc[]; /* text size, by type */
 
 void WifiSetupDialog_SetY(int y);                        /* disp (window) */

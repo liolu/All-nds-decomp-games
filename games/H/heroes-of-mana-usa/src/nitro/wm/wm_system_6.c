@@ -138,9 +138,9 @@ WMErrCode WMi_CheckStateEx(s32 paramNum, ...) {
     now = (*(WMArm9Buf **) ((u8 *) &wmInitialized + 4))->status->state;
 
     result = WM_ERRCODE_ILLEGAL_STATE;
-    ((vlist) = (char *) (((int) &(paramNum) & ~3) + 4));
+    (vlist = (char *) (((int) &paramNum & ~3) + 4));
     for (; paramNum; paramNum--) {
-        temp = (*(u32 *) (((vlist) += 4) - 4));
+        temp = *(u32 *) (((vlist) += 4) - 4);
         if (temp == now) {
             result = WM_ERRCODE_SUCCESS;
         }

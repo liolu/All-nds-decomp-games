@@ -1,35 +1,26 @@
 /* compiler: 2.0/sp1p5 -O2,p */
 #include "m2c.h"
+#include "ov114_state.h"
 
-typedef struct A114 {
-    u8 pad[0x514];
-    u32 flags;
-    u8 pad2[4];
-    u8 a;
-    u8 b;
-} A114;
-
-typedef struct B114 {
-    u8 pad[0x1e];
-    s16 y;
-    volatile s16 x;
-} B114;
-
-typedef struct TPData114 {
+typedef struct SummaryScrollbar {
+    u8 unk_0[0x1e];
+    s16 scrollY;
+    volatile s16 thumbY;
+} SummaryScrollbar;
+typedef struct TPData {
     u16 x;
     u16 y;
     u16 touch;
     u16 validity;
-} TPData114;
+} TPData;
 
-extern A114 data_ov114_020e6128;
-extern B114 data_ov114_020e6628;
+extern SummaryScrollbar sSaveSelectScroll;
 
 void Sound_PlaySe(int);
 s32 FX_Div(s32, s32);
 void SaveSelect_RunFrame(void);
 void TP_RequestSamplingAsync(void);
-int TP_WaitCalibratedResult(TPData114 *);
+int TP_WaitCalibratedResult(TPData *);
 void TP_RequestSetStabilityAsync(s32, s32);
 void TP_WaitBusy(s32);
 void TP_CheckBusy(s32);
@@ -39,43 +30,43 @@ static inline s32 FxMul(s32 a, s32 b) {
     return (s32) (((s64) a * b + 0x800) >> 12);
 }
 
-void SaveSelect_DragSummaryScrollbar(u16 *p) {
-    s64 acc;
-    s32 xx;
-    s32 n;
-    TPData114 tp;
-    s32 t5;
-    s32 base;
-    s64 d2;
-    s32 w;
-    s32 lim;
-    s32 i;
-    s32 cnt;
+void SaveSelect_DragSummaryScrollbar(u16 *touch) {
+    s64 rowSum;
+    s32 releaseY;
+    s32 hiddenRows;
+    TPData tp;
+    s32 thumbEnd;
+    s32 startY;
+    s64 step;
+    s32 stepInt;
+    s32 maxThumbY;
+    s32 row;
+    s32 newTopLine;
     s32 k;
-    s32 q;
-    s32 t2;
-    s32 t;
-    u8 b0;
+    s32 stepOfs;
+    s32 hidden;
+    s32 targetY;
+    u8 oldTopLine;
 
-    if (data_ov114_020e6128.a <= 8) {
+    if (sSaveSelectWork.summaryLineCount <= 8) {
         return;
     }
     Sound_PlaySe(0x66);
-    t5                    = FX_Div(0x8000, data_ov114_020e6128.a << 12);
-    t5                    = (s32) (((s64) t5 * 0x58 + 0x800) >> 12);
-    lim                   = 0x58 - t5;
-    d2                    = FX_Div(lim << 12, data_ov114_020e6128.a - 8);
-    data_ov114_020e6628.x = (s32) (((s64) (d2) * (data_ov114_020e6128.b) + 0x800) >> 12) >> 12;
-    base                  = data_ov114_020e6628.x;
-    t5                    = base + t5 + 0x48;
-    if (base + 0x38 > p[1] || p[1] > t5) {
+    thumbEnd                 = FX_Div(0x8000, sSaveSelectWork.summaryLineCount << 12);
+    thumbEnd                 = ((s64) thumbEnd * 0x58 + 0x800) >> 12;
+    maxThumbY                = 0x58 - thumbEnd;
+    step                     = FX_Div(maxThumbY << 12, sSaveSelectWork.summaryLineCount - 8);
+    sSaveSelectScroll.thumbY = (s32) (((s64) (step) *sSaveSelectWork.summaryTopLine + 0x800) >> 12) >> 12;
+    startY                   = sSaveSelectScroll.thumbY;
+    thumbEnd                 = startY + thumbEnd + 0x48;
+    if (startY + 0x38 > touch[1] || touch[1] > thumbEnd) {
         return;
     }
-    data_ov114_020e6128.flags |= 0x1000;
+    sSaveSelectWork.dragging = 1;
     TP_RequestSetStabilityAsync(0, 0x14);
     TP_WaitBusy(8);
     TP_CheckBusy(8);
-    w = (s32) (((s64) (d2) * (1) + 0x800) >> 12);
+    stepInt = ((s64) (step) * 1 + 0x800) >> 12;
     for (;;) {
         SaveSelect_RunFrame();
         do {
@@ -87,62 +78,63 @@ void SaveSelect_DragSummaryScrollbar(u16 *p) {
         if (tp.validity != 0) {
             continue;
         }
-        data_ov114_020e6628.x = base + (tp.y - p[1]);
-        if (data_ov114_020e6628.x <= 0) {
-            data_ov114_020e6628.x = 0;
+        sSaveSelectScroll.thumbY = startY + (tp.y - touch[1]);
+        if (sSaveSelectScroll.thumbY <= 0) {
+            sSaveSelectScroll.thumbY = 0;
         }
-        if (data_ov114_020e6628.x >= lim) {
-            data_ov114_020e6628.x = lim;
+        if (sSaveSelectScroll.thumbY >= maxThumbY) {
+            sSaveSelectScroll.thumbY = maxThumbY;
         }
-        data_ov114_020e6128.b = 0;
-        i                     = 0;
-        if (data_ov114_020e6128.a - 8 > 0) {
+        sSaveSelectWork.summaryTopLine = 0;
+        row                            = 0;
+        if (sSaveSelectWork.summaryLineCount - 8 > 0) {
             do {
-                i++;
-                if (data_ov114_020e6628.x << 12 <= (s32) (((s64) (d2) * (i) + 0x800) >> 12)) {
+                row++;
+                if (sSaveSelectScroll.thumbY << 12 <= (s32) (((s64) (step) *row + 0x800) >> 12)) {
                     break;
                 }
-                data_ov114_020e6128.b++;
-            } while (i < data_ov114_020e6128.a - 8);
+                sSaveSelectWork.summaryTopLine++;
+            } while (row < sSaveSelectWork.summaryLineCount - 8);
         }
-        q                     = FX_ModS32(data_ov114_020e6628.x << 12, w + 8);
-        data_ov114_020e6628.y = ((FxMul(FX_Div(0x10000, w + 8), q) + 0x40) >> 12) + data_ov114_020e6128.b * 16;
-        t2                    = data_ov114_020e6128.a - 8;
-        if (data_ov114_020e6628.y < t2 * 16 && data_ov114_020e6628.x < lim) {
+        stepOfs = FX_ModS32(sSaveSelectScroll.thumbY << 12, stepInt + 8);
+        sSaveSelectScroll.scrollY =
+            ((FxMul(FX_Div(0x10000, stepInt + 8), stepOfs) + 0x40) >> 12) + sSaveSelectWork.summaryTopLine * 16;
+        hidden = sSaveSelectWork.summaryLineCount - 8;
+        if (sSaveSelectScroll.scrollY < hidden * 16 && sSaveSelectScroll.thumbY < maxThumbY) {
             continue;
         }
-        data_ov114_020e6628.y = t2 * 16;
+        sSaveSelectScroll.scrollY = hidden * 16;
     }
-    n   = data_ov114_020e6128.a - 8;
-    cnt = 0;
-    k   = 0;
-    b0  = data_ov114_020e6128.b;
-    if (n > 0) {
-        s32 h = (s32) ((d2 + 0x800) >> 12);
-        xx    = data_ov114_020e6628.x;
-        acc   = 0;
+    hiddenRows = sSaveSelectWork.summaryLineCount - 8;
+    newTopLine = 0;
+    k          = 0;
+    oldTopLine = sSaveSelectWork.summaryTopLine;
+    if (hiddenRows > 0) {
+        s32 h    = (step + 0x800) >> 12;
+        releaseY = sSaveSelectScroll.thumbY;
+        rowSum   = 0;
         do {
-            if (xx <= ((s32) ((acc + 0x800) >> 12) + h / 2) >> 12) {
+            if (releaseY <= ((s32) ((rowSum + 0x800) >> 12) + h / 2) >> 12) {
                 break;
             }
-            cnt++;
-            acc += d2;
+            newTopLine++;
+            rowSum += step;
             k++;
-        } while (k < n);
+        } while (k < hiddenRows);
     }
-    t = cnt * 16;
-    if (b0 == cnt) {
+    targetY = newTopLine * 16;
+    if (oldTopLine == newTopLine) {
         do {
             SaveSelect_RunFrame();
-            data_ov114_020e6628.y += 1;
-        } while (data_ov114_020e6628.y < t);
+            sSaveSelectScroll.scrollY += 1;
+        } while (sSaveSelectScroll.scrollY < targetY);
     } else {
         do {
             SaveSelect_RunFrame();
-            data_ov114_020e6628.y -= 1;
-        } while (data_ov114_020e6628.y > t);
+            sSaveSelectScroll.scrollY -= 1;
+        } while (sSaveSelectScroll.scrollY > targetY);
     }
-    data_ov114_020e6128.b = cnt;
-    data_ov114_020e6628.y = t;
-    data_ov114_020e6128.flags &= ~0x1000;
+    sSaveSelectWork.summaryTopLine = newTopLine;
+    sSaveSelectScroll.scrollY      = targetY;
+    sSaveSelectWork.dragging       = 0;
 }

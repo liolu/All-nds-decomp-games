@@ -1,32 +1,19 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-typedef struct {
-    u32 pad0 : 14;
-    u32 t : 8;
-    u32 pad1 : 10;
-    u8 pad[0x60 - 4];
-    s8 x0;
-    s8 y0;
-    u8 pad2[4];
-    s8 x1;
-    s8 y1;
-    u8 pad3[0xCC - 0x68];
-    u8 m;
-} S;
-
-s32 GetNearDistance(S *o, s32 d) {
+s32 GetNearDistance(Unit *unit, s32 d) {
     s32 r;
     s32 dx;
     s32 dy;
 
-    if (o->t == 3 || o->t == 4 || (o->m != 0 && o->m != 5)) {
-        dx = o->x0 - o->x1;
+    if (unit->action == 3 || unit->action == 4 || (unit->considerType_u8 != 0 && unit->considerType_u8 != 5)) {
+        dx = unit->cellX - unit->destX;
         if (dx < 0) {
             dx = -dx;
         }
         if (dx < d) {
-            dy = o->y0 - o->y1;
+            dy = unit->cellY - unit->destY;
             if (dy < 0) {
                 dy = -dy;
             }

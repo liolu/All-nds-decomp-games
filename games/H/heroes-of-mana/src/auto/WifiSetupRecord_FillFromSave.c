@@ -1,23 +1,6 @@
+#include "game_state.h"
 #include "m2c.h"
-typedef struct {
-    u32 p : 2;
-    u32 c : 10;
-    u32 b : 10;
-    u32 a : 10;
-    u32 w4;
-    u32 w8;
-    u32 v2 : 14;
-    u32 v1 : 14;
-    u32 pad : 3;
-    u32 flag : 1;
-    u32 x1 : 14;
-    u32 x2 : 8;
-    u32 rest : 10;
-} Src;
-typedef struct {
-    u8 pad[0x2c];
-    Src *tab;
-} Tab;
+
 typedef struct {
     u8 pad[8];
     s32 f8;
@@ -31,26 +14,25 @@ typedef struct {
     s32 f28;
     s32 f2c;
 } Dst;
-extern Tab *data_0203673c;
 extern s32 Wifi_GetRecordGradeTotal(u16);
 
 void WifiSetupRecord_FillFromSave(Dst *d, s32 idx) {
-    Src *s;
+    FreeBattleRecordResult *s;
     if (idx == 0x7f) {
         return;
     }
-    s = &data_0203673c->tab[idx];
-    if (s->flag == 0) {
+    s = &gGameData->save->unk_0[idx];
+    if (s->unk_C_31 == 0) {
         return;
     }
     d->f8  = 1;
     d->fc  = Wifi_GetRecordGradeTotal(idx - 0x32);
-    d->f10 = s->w4;
-    d->f14 = s->a;
-    d->f18 = s->b;
-    d->f1c = s->v1;
-    d->f20 = s->v2;
-    d->f24 = s->c;
-    d->f28 = s->x1;
-    d->f2c = s->x2;
+    d->f10 = s->clearTime;
+    d->f14 = s->unk_0_22;
+    d->f18 = s->unk_0_12;
+    d->f1c = s->unk_C_14;
+    d->f20 = s->unk_C_0;
+    d->f24 = s->unk_0_2;
+    d->f28 = s->unk_10_0;
+    d->f2c = s->unk_10_14;
 }

@@ -1,15 +1,14 @@
 /* compiler: 1.2/sp3 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-extern void *data_ov000_02051548;
-
 s32 CheckSavePossible(void) {
-    M2C_UNK var_r0;
+    s32 canSave;
 
-    if (((u32) (M2C_FIELD(data_ov000_02051548, s32 *, 0xC8) << 0x1E) >> 0x1F) == 0) {
-        var_r0 = 1;
+    if (gBattle->isFreeBattle == 0) {
+        canSave = 1;
     } else {
-        var_r0 = 0;
+        canSave = 0;
     }
-    return var_r0;
+    return canSave;
 }

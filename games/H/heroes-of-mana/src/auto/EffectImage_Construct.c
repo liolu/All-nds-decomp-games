@@ -1,12 +1,12 @@
 #include "m2c.h"
 
-M2C_UNK CmpFile_Construct(s32);                   /* extern */
-M2C_UNK ArchiveRes_Construct();                      /* extern */
-extern M2C_UNK data_ov004_020cf868;
+s32 CmpFile_Construct(s32);
+s32 ArchiveRes_Construct();
+extern M2C_UNK gEffectImageVtable;
 
-M2C_UNK **EffectImage_Construct(M2C_UNK **arg0) {
+s32 **EffectImage_Construct(s32 **self) {
     ArchiveRes_Construct();
-    *arg0 = &data_ov004_020cf868;
-    CmpFile_Construct((u8 *) arg0 + 0x10);
-    return arg0;
+    *self = &gEffectImageVtable;
+    CmpFile_Construct((u8 *) self + 0x10);
+    return self;
 }

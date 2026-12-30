@@ -1,5 +1,6 @@
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-s32 CclPalette_GetColors(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 8);
+s32 CclPalette_GetColors(CclPalette *self) {
+    return self->colors;
 }

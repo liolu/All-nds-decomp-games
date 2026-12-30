@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-extern M2C_UNK sUnlockFunc;
+extern s32 sUnlockFunc;
 
 void MBi_ClearSendStatus(void) {
     M2C_FIELD(&sUnlockFunc, s8 *, 0x25) = 0;

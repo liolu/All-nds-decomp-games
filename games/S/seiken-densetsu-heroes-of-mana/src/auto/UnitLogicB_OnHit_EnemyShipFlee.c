@@ -1,3 +1,4 @@
+#include "game_state.h"
 #include "m2c.h"
 
 typedef struct {
@@ -11,14 +12,6 @@ typedef struct {
     u8 pad2[0x3E];
     Stat *st;
 } Ship;
-typedef struct {
-    u8 pad[0x28];
-    u8 *p;
-} G1;
-typedef struct {
-    u8 pad[0x8C];
-    u32 flags;
-} Glob;
 
 s32 _s32_div_f(s32, u16);
 s32 GetNowUnitKazu(void *);
@@ -26,43 +19,41 @@ void changeOccWithKihon(s32, void *, s32, s32);
 s32 GetHookAooNo(void *, s32, s32, s32);
 void researchHookObj(void *);
 s32 checkHookStatus(s32);
-extern G1 *data_02038538;
-extern Glob *data_ov000_0204d468;
 
-void UnitLogicB_OnHit_EnemyShipFlee(Ship *arg0) {
-    s32 v;
-    u8 *g;
+void UnitLogicB_OnHit_EnemyShipFlee(Ship *self) {
+    s32 hookNo;
+    u8 *nations2;
 
-    g = data_02038538->p;
-    if (((u32) (arg0->raw << 0x10) >> 0x1E) != 2) {
+    nations2 = (u8 *) gGameData->nations;
+    if (GET_BITS(self->raw, 14, 2) != 2) {
         return;
     }
-    if (_s32_div_f(arg0->st->a * 0x64, arg0->st->b) >= 0x32) {
+    if (_s32_div_f(self->st->a * 0x64, self->st->b) >= 0x32) {
         return;
     }
-    if ((u32) ((u32) (*(s32 *) (g + 0x4E0) * 0x10) >> 0x12) <= 2U) {
-        data_ov000_0204d468->flags = data_ov000_0204d468->flags | 4;
+    if ((u32) ((u32) (*(s32 *) (nations2 + 0x4E0) * 0x10) >> 0x12) <= 2U) {
+        gBattle->scriptFlags |= 4;
         return;
     }
-    if (GetNowUnitKazu(g + 0x2D0) < 5) {
+    if (GetNowUnitKazu(nations2 + 0x2D0) < 5) {
         return;
     }
-    researchHookObj(arg0);
-    v = GetHookAooNo(arg0, 0, 0, 1);
-    if ((v == -1) || (checkHookStatus(v) != -1)) {
-        v = GetHookAooNo(arg0, 0, 0, 2);
+    researchHookObj(self);
+    hookNo = GetHookAooNo(self, 0, 0, 1);
+    if ((hookNo == -1) || (checkHookStatus(hookNo) != -1)) {
+        hookNo = GetHookAooNo(self, 0, 0, 2);
     }
-    if ((v == -1) || (checkHookStatus(v) != -1)) {
-        v = GetHookAooNo(arg0, 0, 0, 3);
+    if ((hookNo == -1) || (checkHookStatus(hookNo) != -1)) {
+        hookNo = GetHookAooNo(self, 0, 0, 3);
     }
-    if ((v == -1) || (checkHookStatus(v) != -1)) {
-        v = GetHookAooNo(arg0, 0, 1, 1);
+    if ((hookNo == -1) || (checkHookStatus(hookNo) != -1)) {
+        hookNo = GetHookAooNo(self, 0, 1, 1);
     }
-    if (v == -1) {
+    if (hookNo == -1) {
         return;
     }
-    if (checkHookStatus(v) != -1) {
+    if (checkHookStatus(hookNo) != -1) {
         return;
     }
-    changeOccWithKihon(2, arg0, v, 0);
+    changeOccWithKihon(2, self, hookNo, 0);
 }

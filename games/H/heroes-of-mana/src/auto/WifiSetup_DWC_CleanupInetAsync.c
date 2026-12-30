@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK DWC_CleanupInetAsync();                      /* extern */
+s32 DWC_CleanupInetAsync();
 
 void WifiSetup_DWC_CleanupInetAsync(void) {
     DWC_CleanupInetAsync();

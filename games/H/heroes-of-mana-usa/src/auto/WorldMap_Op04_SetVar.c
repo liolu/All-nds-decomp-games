@@ -1,14 +1,15 @@
 #include "m2c.h"
+#include "ov111_state.h"
 
-M2C_UNK WorldMap_WriteScriptVar(s32, s32);              /* extern */
-s32 WorldMap_ReadScriptU16(M2C_UNK);                   /* extern */
-s32 WorldMap_ReadScriptOperand(M2C_UNK);                   /* extern */
-extern void *data_ov111_020f1bb8;
+s32 WorldMap_WriteScriptVar(s32, s32);
+s32 WorldMap_ReadScriptU16(s32);
+s32 WorldMap_ReadScriptOperand(s32);
+extern WorldMapScriptActor *sWorldMapScript;
 
 void WorldMap_Op04_SetVar(void) {
-    s32 temp_r4;
+    s32 varId;
 
-    temp_r4 = WorldMap_ReadScriptU16(1);
-    WorldMap_WriteScriptVar(temp_r4, WorldMap_ReadScriptOperand(3));
-    M2C_FIELD(data_ov111_020f1bb8, u16 *, 0x50C) = (u16) (M2C_FIELD(data_ov111_020f1bb8, u16 *, 0x50C) + 5);
+    varId = WorldMap_ReadScriptU16(1);
+    WorldMap_WriteScriptVar(varId, WorldMap_ReadScriptOperand(3));
+    sWorldMapScript->posSigned = (u16) (sWorldMapScript->posSigned + 5);
 }

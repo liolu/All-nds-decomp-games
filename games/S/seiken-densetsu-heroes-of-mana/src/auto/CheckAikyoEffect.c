@@ -1,34 +1,22 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-typedef struct N {
-    u32 lo : 10;
-    u32 mid : 7;
-    u32 hi : 15;
-    u8 pad[0x18];
-    struct N *next;
-} N;
-typedef struct G {
-    u8 pad[0x778];
-    N *head;
-} G;
-extern G *data_ov000_0204d468;
-
 s32 CheckAikyoEffect(s32 a, s32 b) {
-    N *n = data_ov000_0204d468->head;
+    EffectRequest *n = gBattle->effectQueue;
     while (n != 0) {
         if (a == -1 && b == -1) {
             return 1;
         }
-        if (a == n->lo) {
+        if (a == n->effectNo) {
             if (b == -1) {
                 return 1;
             }
-            if (b == n->mid) {
+            if (b == n->unitNo) {
                 return 1;
             }
         }
-        if (b == n->mid && a == -1) {
+        if (b == n->unitNo && a == -1) {
             return 1;
         }
         n = n->next;

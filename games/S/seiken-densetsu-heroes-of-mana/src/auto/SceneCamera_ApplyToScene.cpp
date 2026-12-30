@@ -1,86 +1,72 @@
 /* compiler: 2.0/sp1p5 */
+#include "game_state.h"
 #include "m2c.h"
 
 struct Fx {
     s32 v;
     Fx() {}
-    Fx(s32 x) {
-        v = x;
+    Fx(s32 value) {
+        v = value;
     }
     s32 shr(s32 n) const {
         return v >> n;
     }
     Fx operator<<(s32 n) const {
-        Fx r;
-        r.v = v << n;
-        return r;
+        Fx result;
+        result.v = v << n;
+        return result;
     }
 };
 
-struct Obj {
+struct Camera {
     u8 pad[0x74];
     s32 x;
     s32 y;
     s32 z;
     u8 pad80[0xB0 - 0x80];
-    Fx b0;
-    Fx b4;
-    s32 b8;
+    Fx yaw;
+    Fx pitch;
+    s32 distance;
 };
 
-struct V3 {
+struct Vec3fx {
     s32 x;
     s32 y;
     s32 z;
 };
 
-struct G {
-    u8 pad[0x1B4];
-    V3 a;
-    V3 b;
-    s32 f1cc;
-    u8 pad1d0[0x20C - 0x1D0];
-    s32 f20c;
-    s32 f210;
-    s32 f214;
-    s32 f218;
-    s32 f21c;
-    s32 f220;
-};
+extern "C" Fx Fx32_Mul(const Fx &lhs, Fx rhs);
 
-extern G *data_ov000_0204d468;
-extern "C" Fx Fx32_Mul(const Fx &a, Fx b);
-
-static inline void setv(V3 *d, Obj *o) {
-    d->x = o->x >> 7;
-    d->y = o->y >> 7;
-    d->z = o->z >> 7;
+static inline void CopyToBattleCoords(Vec3fx *dst, Camera *camera) {
+    dst->x = camera->x >> 7;
+    dst->y = camera->y >> 7;
+    dst->z = camera->z >> 7;
 }
 
-static inline Fx fxadd(Fx a, const Fx &b) {
-    Fx r;
-    r.v = a.v + b.v;
-    return r;
+static inline Fx FxAdd(Fx lhs, const Fx &rhs) {
+    Fx result;
+    result.v = lhs.v + rhs.v;
+    return result;
 }
 
-static inline Fx fxsub(Fx a, const Fx &b) {
-    Fx r;
-    r.v = a.v - b.v;
-    return r;
+static inline Fx FxSub(Fx lhs, const Fx &rhs) {
+    Fx result;
+    result.v = lhs.v - rhs.v;
+    return result;
 }
 
-static inline s32 conv(Fx a) {
-    return Fx32_Mul(Fx(0x35553), Fx(a.v << 4)).shr(20);
+static inline s32 DegToAngle(Fx lhs) {
+    return Fx32_Mul(Fx(0x35553), Fx(lhs.v << 4)).shr(20);
 }
 
-extern "C" void SceneCamera_ApplyToScene(Obj *o) {
-    setv(&data_ov000_0204d468->a, o);
-    setv(&data_ov000_0204d468->b, o);
-    data_ov000_0204d468->f1cc = 1;
-    data_ov000_0204d468->f20c = conv(fxadd(Fx(0x5A0000), o->b0));
-    data_ov000_0204d468->f210 = 1;
-    data_ov000_0204d468->f214 = conv(fxsub(Fx(0x5A0000), o->b4));
-    data_ov000_0204d468->f218 = 1;
-    data_ov000_0204d468->f21c = o->b8 >> 16;
-    data_ov000_0204d468->f220 = 1;
+extern "C" void SceneCamera_ApplyToScene(Camera *camera) {
+    CopyToBattleCoords((Vec3fx *) &gBattle->cameraTargetX, camera);
+    CopyToBattleCoords((Vec3fx *) &gBattle->cameraDestX, camera);
+    gBattle->cameraMoveFrames = 1;
+    gBattle->yawTarget        = DegToAngle(FxAdd(Fx(0x5A0000), camera->yaw));
+    gBattle->yawFrames        = 1;
+    gBattle->pitchTarget      = DegToAngle(FxSub(Fx(0x5A0000), camera->pitch));
+    gBattle->pitchFrames      = 1;
+    gBattle->distanceTarget   = camera->distance >> 16;
+    gBattle->distanceFrames   = 1;
 }

@@ -6,19 +6,19 @@ extern u64 OS_GetTick(void);
 extern void DC_InvalidateRange(void *, s32);
 extern void WaitByLoop(s32);
 
-extern u8 data_ov123_020dd540[];
-extern s32 data_ov123_020dd528;
-extern u16 data_ov123_020dd524;
+extern u8 sNvramCommandBuf[];
+extern s32 sNvramDone;
+extern u16 sNvramResult;
 
 s32 NVRAMm_ExecuteCommand(u32 mode, u32 a, u32 b, u32 c) {
-    u32 addr = (u32) data_ov123_020dd540;
+    u32 addr = (u32) sNvramCommandBuf;
     s32 ok   = 0;
     u64 start;
     s32 res;
 
     for (;;) {
         if (ok == 0) {
-            data_ov123_020dd528 = 0;
+            sNvramDone = 0;
             switch (mode) {
                 case 1:
                     if (PXI_SendWordByFifo(4, ((a >> 16) & 0xFF) | 0x2002300, 0) < 0) {
@@ -92,9 +92,9 @@ s32 NVRAMm_ExecuteCommand(u32 mode, u32 a, u32 b, u32 c) {
                     ok = res;
                     break;
             }
-        } else if (data_ov123_020dd528 == 1) {
+        } else if (sNvramDone == 1) {
             ok = 0;
-            if (data_ov123_020dd524 != 0) {
+            if (sNvramResult != 0) {
                 goto done;
             }
             switch (mode) {
@@ -108,18 +108,18 @@ s32 NVRAMm_ExecuteCommand(u32 mode, u32 a, u32 b, u32 c) {
                     break;
                 case 4:
                 case 5:
-                    DC_InvalidateRange(data_ov123_020dd540, 1);
+                    DC_InvalidateRange(sNvramCommandBuf, 1);
                     if (mode == 4) {
-                        if ((data_ov123_020dd540[0] & 2) != 0) {
+                        if ((sNvramCommandBuf[0] & 2) != 0) {
                             mode = 3;
                         } else {
                             return 0;
                         }
                     } else {
-                        if ((data_ov123_020dd540[0] & 1) == 0) {
+                        if ((sNvramCommandBuf[0] & 1) == 0) {
                             return 1;
                         }
-                        if ((data_ov123_020dd540[0] & 0x20) != 0 || ((u64) ((OS_GetTick() - start) << 6) / 0x82EA) > 0xFA0) {
+                        if ((sNvramCommandBuf[0] & 0x20) != 0 || ((u64) ((OS_GetTick() - start) << 6) / 0x82EA) > 0xFA0) {
                             mode = 6;
                         } else {
                             WaitByLoop(0x4000);

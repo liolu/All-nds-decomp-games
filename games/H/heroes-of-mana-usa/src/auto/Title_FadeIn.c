@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-M2C_UNK Title_FadeInEx(M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+s32 Title_FadeInEx(s32, s32, s32);
 
-void Title_FadeIn(M2C_UNK arg0, M2C_UNK arg1) {
-    Title_FadeInEx(arg0, arg1, 1);
+void Title_FadeIn(s32 startBrightness, s32 screenMask) {
+    Title_FadeInEx(startBrightness, screenMask, 1);
 }

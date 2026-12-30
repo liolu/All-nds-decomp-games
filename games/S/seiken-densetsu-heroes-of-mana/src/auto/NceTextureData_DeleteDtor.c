@@ -1,10 +1,10 @@
 #include "m2c.h"
 
-M2C_UNK MSL_OperatorDelete(s32);                         /* extern */
-M2C_UNK TexAnimData_DestructBase();                      /* extern */
+s32 MSL_OperatorDelete(s32);
+s32 TexAnimData_DestructBase();
 
-s32 NceTextureData_DeleteDtor(s32 arg0) {
+s32 NceTextureData_DeleteDtor(s32 self) {
     TexAnimData_DestructBase();
-    MSL_OperatorDelete(arg0);
-    return arg0;
+    MSL_OperatorDelete(self);
+    return self;
 }

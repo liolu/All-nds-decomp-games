@@ -11,14 +11,14 @@ extern u8 SoundEventData_DeleteDtor[];
 extern u8 SoundEventDataClass_CreateInstance[];
 extern u8 SoundEventDataClass_GetName[];
 
-u32 data_ov004_020ca654[4] = {(u32) &SoundEventDataClass_GetName, (u32) &SoundEventDataClass_CreateInstance, 0x00000000,
-                              0x00000000};
-u32 data_ov004_020ca664[9] = {(u32) &SoundEventData_Destruct,
-                              (u32) &SoundEventData_DeleteDtor,
-                              (u32) &SoundEventData_TouchStatic,
-                              (u32) &SharedPtrCtrl_DisposeNoop,
-                              (u32) &SharedPtrCtrl_GetDeleterNull,
-                              (u32) &SoundEventData_Load,
-                              (u32) &SoundEventData_CreateEvent,
-                              0x00000000,
-                              0x00000000};
+u32 gSoundEventDataClassVtable[4] = {(u32) &SoundEventDataClass_GetName, (u32) &SoundEventDataClass_CreateInstance, 0x00000000,
+                                     0x00000000};
+u32 gSoundEventDataVtable[9]      = {(u32) &SoundEventData_Destruct,
+                                     (u32) &SoundEventData_DeleteDtor,
+                                     (u32) &SoundEventData_TouchStatic,
+                                     (u32) &SharedPtrCtrl_DisposeNoop,
+                                     (u32) &SharedPtrCtrl_GetDeleterNull,
+                                     (u32) &SoundEventData_Load,
+                                     (u32) &SoundEventData_CreateEvent,
+                                     0x00000000,
+                                     0x00000000};

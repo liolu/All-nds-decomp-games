@@ -1,24 +1,16 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
+#include "hwregs.h"
 #include "m2c.h"
 
-typedef struct A {
-    u8 p[0x604];
-    u16 v;
-} A;
-typedef struct B {
-    u8 p[0x484];
-    void *d;
-    u16 *e;
-} B;
-typedef struct Q {
-    s32 a;
-    s32 b;
-    s32 c;
-    s32 d;
-} Q;
-extern A *data_ov000_0204d46c;
-extern B *data_ov000_0204d468;
-void *ReadFileAndUncomp(s32, Q *, u32 *);
+typedef struct FileRequest {
+    s32 group;
+    s32 sub;
+    s32 fileNo;
+    s32 unk_C;
+} FileRequest;
+extern DisplayWork *gDisplay;
+void *ReadFileAndUncomp(s32, FileRequest *, u32 *);
 void DC_FlushAll(void);
 void GXS_BeginLoadBGExtPltt(void);
 void GXS_LoadBGExtPltt(const void *, u32, u32);
@@ -26,35 +18,35 @@ void GXS_EndLoadBGExtPltt(void);
 void OS_FreeToHeap(u32, s32, void *);
 void MIi_CpuCopy16(void *, void *, s32);
 
-void PutOnePlanePicUPlcd(s32 n) {
-    u32 s1;
-    u32 s0;
-    Q q1;
-    Q q2;
-    void *r;
-    data_ov000_0204d46c->v = 8;
-    *(u32 *) 0x4001000     = (*(u32 *) 0x4001000 & ~0x1f00) | (data_ov000_0204d46c->v << 8);
-    data_ov000_0204d468->d = (void *) 0x6210000;
-    data_ov000_0204d468->e = (u16 *) 0x5000400;
-    q1.a                   = 12;
-    q1.b                   = 0;
-    q1.c                   = n;
-    r                      = ReadFileAndUncomp(3, &q1, &s1);
+void PutOnePlanePicUPlcd(s32 pictureNo) {
+    u32 paletteSize;
+    u32 imageSize;
+    FileRequest paletteRequest;
+    FileRequest imageRequest;
+    void *data;
+    gDisplay->subPlaneMask       = 8;
+    *(u32 *) REG_DB_DISPCNT_ADDR = (*(u32 *) REG_DB_DISPCNT_ADDR & ~0x1f00) | (gDisplay->subPlaneMask << 8);
+    gBattle->subBgVram           = (void *) 0x6210000;
+    gBattle->subBgPalette        = (u16 *) HW_DB_BG_PLTT;
+    paletteRequest.group         = 12;
+    paletteRequest.sub           = 0;
+    paletteRequest.fileNo        = pictureNo;
+    data                         = ReadFileAndUncomp(3, &paletteRequest, &paletteSize);
     DC_FlushAll();
     GXS_BeginLoadBGExtPltt();
-    GXS_LoadBGExtPltt(r, 0x4000, 0x200);
-    GXS_LoadBGExtPltt(r, 0x6000, 0x200);
+    GXS_LoadBGExtPltt(data, 0x4000, 0x200);
+    GXS_LoadBGExtPltt(data, 0x6000, 0x200);
     GXS_EndLoadBGExtPltt();
-    if (r != 0) {
-        OS_FreeToHeap(0, -1, r);
+    if (data != 0) {
+        OS_FreeToHeap(0, -1, data);
     }
-    *data_ov000_0204d468->e = 0;
-    q2.a                    = 12;
-    q2.b                    = 1;
-    q2.c                    = n;
-    r                       = ReadFileAndUncomp(3, &q2, &s0);
-    MIi_CpuCopy16(r, data_ov000_0204d468->d, 0x10000);
-    if (r != 0) {
-        OS_FreeToHeap(0, -1, r);
+    *gBattle->subBgPalette = 0;
+    imageRequest.group     = 12;
+    imageRequest.sub       = 1;
+    imageRequest.fileNo    = pictureNo;
+    data                   = ReadFileAndUncomp(3, &imageRequest, &imageSize);
+    MIi_CpuCopy16(data, gBattle->subBgVram, 0x10000);
+    if (data != 0) {
+        OS_FreeToHeap(0, -1, data);
     }
 }

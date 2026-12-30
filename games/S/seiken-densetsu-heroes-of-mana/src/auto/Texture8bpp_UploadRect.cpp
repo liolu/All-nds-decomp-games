@@ -3,7 +3,7 @@
 
 extern "C" s32 Texture8bpp_CalcPixelAddr(void *, s32, s32);
 
-struct VA {
+struct Texture {
     virtual void f0();
     virtual void f1();
     virtual void f2();
@@ -23,30 +23,26 @@ struct VA {
     virtual void f16();
     virtual void f17();
     virtual void f18();
-    virtual void f19(s32, s32, s32);
-    u8 pad[0x38];
-    s32 f3c;
+    virtual void QueueUpload(s32, s32, s32);
+    u8 unk_04[0x38];
+    s32 bytesPerLine;
 };
 
-struct Fx {
-    s32 v;
-};
-
-extern "C" void Texture8bpp_UploadRect(VA *arg0, s32 a, s32 b, s32 c, s32 n, s32 p, s32 step) {
-    s32 acc;
+extern "C" void Texture8bpp_UploadRect(Texture *texture, s32 x, s32 y, s32 width, s32 height, s32 src, s32 srcStride) {
+    s32 dst;
     s32 i;
-    s32 cc;
-    s32 st;
-    acc = Texture8bpp_CalcPixelAddr(arg0, a, b);
+    s32 lineBytes;
+    s32 stride;
+    dst = Texture8bpp_CalcPixelAddr(texture, x, y);
     i   = 0;
-    if (n > 0) {
-        cc = (c * 8) / 8;
-        st = step;
+    if (height > 0) {
+        lineBytes = (width * 8) / 8;
+        stride    = srcStride;
         do {
-            arg0->f19(p, acc, cc);
+            texture->QueueUpload(src, dst, lineBytes);
             i += 1;
-            p += st;
-            acc += arg0->f3c;
-        } while (i < n);
+            src += stride;
+            dst += texture->bytesPerLine;
+        } while (i < height);
     }
 }

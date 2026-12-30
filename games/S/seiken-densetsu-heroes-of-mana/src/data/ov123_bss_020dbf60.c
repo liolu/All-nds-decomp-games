@@ -1,6 +1,6 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-u32 data_ov123_020dbf60[1];
-u32 data_ov123_020dbf64[2];
-u32 data_ov123_020dbf6c[4];
+u32 sSocAlloc[1];
+u32 sHostAddrList[2];
+u32 sHostEnt[4];

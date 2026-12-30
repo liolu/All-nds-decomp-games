@@ -1,4 +1,6 @@
+#include "hwregs.h"
 #include "m2c.h"
+#include "ov111_state.h"
 
 typedef struct FileInfo {
     u8 pad[0x24];
@@ -23,9 +25,9 @@ void OS_FreeToHeap(u32, s32, void *);
 void FS_CloseFile(void *);
 void WorldMap_EmptyStub(void);
 
-extern u8 *data_ov111_020e70a0[];
-extern u8 *data_ov111_020e72a4;
-extern u8 *data_ov111_020e7774[];
+extern u8 *gWorldMapFilePathTable[];
+extern WorldMapPaletteSlot *sWorldMapPalettes;
+extern u8 *sWorldMapWork[];
 
 void WorldMap_LoadUiGraphics(void) {
     FileInfo fi;
@@ -35,7 +37,7 @@ void WorldMap_LoadUiGraphics(void) {
     s32 size;
     u32 rawSize;
 
-    name = (s32) data_ov111_020e70a0[1];
+    name = gWorldMapFilePathTable[1];
     FS_InitFile(&fi);
     if (FS_OpenFile(&fi, name) != 0) {
         size = fi.end - fi.start;
@@ -47,29 +49,29 @@ void WorldMap_LoadUiGraphics(void) {
             if (raw != 0) {
                 MI_UncompressLZ8(comp, raw);
                 DC_FlushRange(raw, rawSize);
-                MIi_CpuCopy16(raw, data_ov111_020e72a4 + 0xa20, 0x200);
-                MIi_CpuCopy16(raw, data_ov111_020e72a4 + 0x820, 0x200);
-                MIi_CpuCopy16(raw, data_ov111_020e72a4 + 0xe30, 0x200);
-                MIi_CpuCopy16(raw, data_ov111_020e72a4 + 0xc30, 0x200);
-                *(u32 *) (data_ov111_020e72a4 + 0xc24)  = (*(u32 *) (data_ov111_020e72a4 + 0xc24) & ~1) | 1;
-                *(u32 *) (data_ov111_020e72a4 + 0x1034) = (*(u32 *) (data_ov111_020e72a4 + 0x1034) & ~1) | 1;
-                MIi_CpuCopy16(raw + 0x200, data_ov111_020e72a4 + 0x200, 0x200);
-                MIi_CpuCopy16(raw + 0x200, data_ov111_020e72a4, 0x200);
-                MIi_CpuCopy16(raw + 0x200, data_ov111_020e72a4 + 0x610, 0x200);
-                MIi_CpuCopy16(raw + 0x200, data_ov111_020e72a4 + 0x410, 0x200);
-                *(u32 *) (data_ov111_020e72a4 + 0x404) = (*(u32 *) (data_ov111_020e72a4 + 0x404) & ~1) | 1;
-                *(u32 *) (data_ov111_020e72a4 + 0x814) = (*(u32 *) (data_ov111_020e72a4 + 0x814) & ~1) | 1;
+                MIi_CpuCopy16(raw, sWorldMapPalettes[2].srcColors, 0x200);
+                MIi_CpuCopy16(raw, sWorldMapPalettes[2].colors, 0x200);
+                MIi_CpuCopy16(raw, sWorldMapPalettes[3].srcColors, 0x200);
+                MIi_CpuCopy16(raw, sWorldMapPalettes[3].colors, 0x200);
+                sWorldMapPalettes[2].dirty = 1;
+                sWorldMapPalettes[3].dirty = 1;
+                MIi_CpuCopy16(raw + 0x200, sWorldMapPalettes[0].srcColors, 0x200);
+                MIi_CpuCopy16(raw + 0x200, sWorldMapPalettes[0].colors, 0x200);
+                MIi_CpuCopy16(raw + 0x200, sWorldMapPalettes[1].srcColors, 0x200);
+                MIi_CpuCopy16(raw + 0x200, sWorldMapPalettes[1].colors, 0x200);
+                sWorldMapPalettes[0].dirty = 1;
+                sWorldMapPalettes[1].dirty = 1;
                 MIi_CpuCopy16(raw + 0x400, G2S_GetBG2CharPtr(), 0x8000);
-                MIi_CpuCopy16(raw + 0x8400, (void *) 0x6400000, 0x8000);
-                MIi_CpuCopy16(raw + 0x8400, (void *) 0x6600000, 0x4000);
+                MIi_CpuCopy16(raw + 0x8400, (void *) HW_OBJ_VRAM, 0x8000);
+                MIi_CpuCopy16(raw + 0x8400, (void *) HW_DB_OBJ_VRAM, 0x4000);
                 MIi_CpuCopy16(raw + 0x10400, G2S_GetBG3ScrPtr(), 0x800);
                 MIi_CpuCopy16(raw + 0x10c00, G2S_GetBG1CharPtr(), 0x1000);
                 MIi_CpuCopy16(raw + 0x10c00, G2_GetBG2CharPtr(), 0x1000);
-                MIi_CpuCopy16(raw + 0x11c00, data_ov111_020e7774[0x414 / 4], 0x800);
-                MIi_CpuCopy16(raw + 0x12400, data_ov111_020e7774[0x418 / 4], 0x800);
+                MIi_CpuCopy16(raw + 0x11c00, sWorldMapWork[0x414 / 4], 0x800);
+                MIi_CpuCopy16(raw + 0x12400, sWorldMapWork[0x418 / 4], 0x800);
                 MIi_CpuCopy16(raw + 0x12c00, G2_GetBG1CharPtr(), 0x800);
-                MIi_CpuCopy16(raw + 0x13400, data_ov111_020e7774[0x41c / 4], 0x800);
-                MIi_CpuCopy16(raw + 0x13c00, data_ov111_020e7774[0x420 / 4], 0x800);
+                MIi_CpuCopy16(raw + 0x13400, sWorldMapWork[0x41c / 4], 0x800);
+                MIi_CpuCopy16(raw + 0x13c00, sWorldMapWork[0x420 / 4], 0x800);
                 OS_FreeToHeap(0, -1, raw);
             }
             OS_FreeToHeap(0, -1, comp);
@@ -77,6 +79,6 @@ void WorldMap_LoadUiGraphics(void) {
         FS_CloseFile(&fi);
     }
     WorldMap_EmptyStub();
-    *(volatile u16 *) 0x4000060 &= 0xcffb;
-    *(volatile u16 *) 0x4000060 = (*(volatile u16 *) 0x4000060 & ~0x3000) | 8;
+    *(volatile u16 *) REG_DISP3DCNT_ADDR &= 0xcffb;
+    *(volatile u16 *) REG_DISP3DCNT_ADDR = (*(volatile u16 *) REG_DISP3DCNT_ADDR & ~0x3000) | 8;
 }

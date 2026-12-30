@@ -1,23 +1,23 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-typedef struct SEnt {
-    s16 a;
-    s16 c;
-    u16 w0_lo : 10;
-    u16 f1 : 2;
-    u16 f2 : 2;
-    u16 f3 : 2;
-    u16 w1_lo : 3;
-    u16 w1_hi : 13;
-} SEnt;
+typedef struct StringSprite {
+    s16 x;
+    s16 y;
+    u16 tile : 10;
+    u16 shape : 2;
+    u16 oamSize : 2;
+    u16 unk_4_14 : 2;
+    u16 tileWidth : 3;
+    u16 unk_6_3 : 13;
+} StringSprite;
 
-typedef struct SObj {
+typedef struct StringSprites {
     s32 size;
     u8 *buf;
     u16 cnt;
-    SEnt e[1];
-} SObj;
+    StringSprite sprites[1];
+} StringSprites;
 
 void *OS_AllocFromHeap(u32, s32, s32);
 void MIi_CpuClear16(s16, void *, s32);
@@ -25,87 +25,87 @@ int GetOneStringBitData(int, int, int, void *, u8 *);
 void MIi_CpuCopy16(void *, void *, s32);
 void OS_FreeToHeap(u32, s32, void *);
 
-void setStringToObj(int p0, int p1, int p2, SObj *obj) {
-    u8 info[20];
-    s32 rem;
+void setStringToObj(int start, int end, int color, StringSprites *obj) {
+    u8 widths[20];
+    s32 remaining;
     s32 row;
     s32 x;
     s32 y;
-    u8 *tmp;
+    u8 *bitmap;
     s32 off;
-    u8 *ip;
+    u8 *rowWidth;
     s32 i;
-    s32 n;
+    s32 size;
     u8 *src;
     u8 *dst;
 
-    tmp = OS_AllocFromHeap(0, -1, 0x4000);
-    MIi_CpuClear16(0, tmp, 0x4000);
-    n        = GetOneStringBitData(p0, p1, p2, tmp, info) * 2;
-    src      = tmp;
-    obj->buf = OS_AllocFromHeap(0, -1, n);
-    MIi_CpuClear16(0, obj->buf, n);
+    bitmap = OS_AllocFromHeap(0, -1, 0x4000);
+    MIi_CpuClear16(0, bitmap, 0x4000);
+    size     = GetOneStringBitData(start, end, color, bitmap, widths) * 2;
+    src      = bitmap;
+    obj->buf = OS_AllocFromHeap(0, -1, size);
+    MIi_CpuClear16(0, obj->buf, size);
     y        = 0;
     obj->cnt = 0;
     off      = 0;
     row      = 0;
-    if ((s32) * (u16 *) info > 0) {
-        ip = info;
+    if ((s32) * (u16 *) widths > 0) {
+        rowWidth = widths;
         do {
-            rem = ip[2];
-            x   = 0;
-            if (rem != 0) {
+            remaining = rowWidth[2];
+            x         = 0;
+            if (remaining != 0) {
                 do {
-                    s32 a, b, c, k;
-                    if (rem >= 4) {
-                        b = 2;
-                        k = 4;
-                        a = 1;
-                        c = 2;
-                    } else if (rem >= 2) {
-                        b = 1;
-                        k = 2;
-                        a = 0;
-                        c = 1;
+                    s32 shape, oamSize, unk, tileWidth;
+                    if (remaining >= 4) {
+                        oamSize   = 2;
+                        tileWidth = 4;
+                        shape     = 1;
+                        unk       = 2;
+                    } else if (remaining >= 2) {
+                        oamSize   = 1;
+                        tileWidth = 2;
+                        shape     = 0;
+                        unk       = 1;
                     } else {
-                        k = 1;
-                        a = 2;
-                        b = 0;
-                        c = 1;
+                        tileWidth = 1;
+                        shape     = 2;
+                        oamSize   = 0;
+                        unk       = 1;
                     }
-                    obj->e[obj->cnt].a     = x;
-                    obj->e[obj->cnt].c     = (s16) y;
-                    obj->e[obj->cnt].w0_lo = off / 4;
-                    obj->e[obj->cnt].f1    = a;
-                    obj->e[obj->cnt].f2    = b;
-                    obj->e[obj->cnt].f3    = c;
-                    obj->e[obj->cnt].w1_lo = k;
-                    i                      = 0;
-                    dst                    = obj->buf + off * 32;
-                    if (k > 0) {
+                    obj->sprites[obj->cnt].x         = x;
+                    obj->sprites[obj->cnt].y         = (s16) y;
+                    obj->sprites[obj->cnt].tile      = off / 4;
+                    obj->sprites[obj->cnt].shape     = shape;
+                    obj->sprites[obj->cnt].oamSize   = oamSize;
+                    obj->sprites[obj->cnt].unk_4_14  = unk;
+                    obj->sprites[obj->cnt].tileWidth = tileWidth;
+                    i                                = 0;
+                    dst                              = obj->buf + off * 32;
+                    if (tileWidth > 0) {
                         s32 o = 0;
                         do {
                             MIi_CpuCopy16(src, dst + o, 0x20);
-                            MIi_CpuCopy16(src + 0x20, dst + o + k * 32, 0x20);
+                            MIi_CpuCopy16(src + 0x20, dst + o + tileWidth * 32, 0x20);
                             src += 0x40;
                             o += 0x20;
                             i++;
-                        } while (i < k);
+                        } while (i < tileWidth);
                     }
-                    off += k * 2;
-                    x += k * 8;
-                    rem -= k;
+                    off += tileWidth * 2;
+                    x += tileWidth * 8;
+                    remaining -= tileWidth;
                     off = (off + 3) / 4 * 4;
                     obj->cnt++;
-                } while (rem != 0);
+                } while (remaining != 0);
             }
             row++;
             y += 16;
-            ip++;
-        } while (row < (s32) * (u16 *) info);
+            rowWidth++;
+        } while (row < (s32) * (u16 *) widths);
     }
-    if (tmp != NULL) {
-        OS_FreeToHeap(0, -1, tmp);
+    if (bitmap != NULL) {
+        OS_FreeToHeap(0, -1, bitmap);
     }
     obj->size = off << 5;
 }

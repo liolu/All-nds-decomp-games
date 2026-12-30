@@ -1,46 +1,46 @@
 #include "m2c.h"
-struct E {
-    u16 key;
+struct SeqStep {
+    u16 frame;
     u8 pad[12];
 };
-struct H {
+struct SeqHeader {
     u8 pad[2];
-    u16 n;
+    u16 count;
 };
-struct Ob {
+struct SeqList {
     virtual void f0();
     virtual void f1();
     virtual void f2();
-    virtual s32 getCount();
-    virtual s32 getN();
-    virtual E *getTab(s32);
-    H *hdr;
+    virtual s32 GetFrameCount();
+    virtual s32 GetStepCount();
+    virtual SeqStep *GetStep(s32);
+    SeqHeader *header;
 };
 extern "C" {
-E *SpriteSeqList_FindStepAtFrame(Ob *o, s32 key);
+SeqStep *SpriteSeqList_FindStepAtFrame(SeqList *list, s32 frame);
 }
-E *SpriteSeqList_FindStepAtFrame(Ob *o, s32 key) {
-    E *tab;
+SeqStep *SpriteSeqList_FindStepAtFrame(SeqList *list, s32 frame) {
+    SeqStep *steps;
     s32 lo;
     s32 hi;
     s32 mid;
-    s32 n;
-    if (o->getN() <= 0) {
+    s32 lastFrame;
+    if (list->GetStepCount() <= 0) {
         return 0;
     }
-    n = o->getCount() - 1;
-    if (key >= n) {
-        key = n;
+    lastFrame = list->GetFrameCount() - 1;
+    if (frame >= lastFrame) {
+        frame = lastFrame;
     }
-    tab = o->getTab(0);
-    lo  = 0;
-    hi  = o->hdr->n - 1;
+    steps = list->GetStep(0);
+    lo    = 0;
+    hi    = list->header->count - 1;
     if (hi > 0) {
         do {
             mid = (lo + hi) >> 1;
-            if (key < tab[mid].key) {
+            if (frame < steps[mid].frame) {
                 hi = mid - 1;
-            } else if (key >= tab[mid + 1].key) {
+            } else if (frame >= steps[mid + 1].frame) {
                 lo = mid + 1;
             } else {
                 lo = mid;
@@ -48,5 +48,5 @@ E *SpriteSeqList_FindStepAtFrame(Ob *o, s32 key) {
             }
         } while (lo < hi);
     }
-    return &tab[lo];
+    return &steps[lo];
 }

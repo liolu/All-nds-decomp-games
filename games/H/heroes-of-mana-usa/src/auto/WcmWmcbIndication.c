@@ -1,24 +1,24 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
+#include "ov123_state.h"
 
-M2C_UNK WcmWmReset();                      /* extern */
-M2C_UNK WcmSetPhase(M2C_UNK);               /* extern */
-extern void *data_ov123_020df160;
+s32 WcmWmReset();
+s32 WcmSetPhase(s32);
 
-void WcmWmcbIndication(void *arg0) {
-    u32 temp_r0;
+void WcmWmcbIndication(void *callback) {
+    u32 phase2;
 
-    if (M2C_FIELD(arg0, u16 *, 2) != 8) {
+    if (M2C_FIELD(callback, u16 *, 2) != 8) {
         return;
     }
-    if (M2C_FIELD(arg0, u16 *, 4) != 0x16) {
+    if (M2C_FIELD(callback, u16 *, 4) != 0x16) {
         return;
     }
-    if (M2C_FIELD(arg0, u16 *, 6) != 0x25) {
+    if (M2C_FIELD(callback, u16 *, 6) != 0x25) {
         return;
     }
-    temp_r0 = M2C_FIELD(data_ov123_020df160, s32 *, 0x2260) - 8;
-    switch (temp_r0) {
+    phase2 = wcmWork2->phase - 8;
+    switch (phase2) {
         case 0:
             WcmSetPhase(0xC);
             return;
@@ -28,7 +28,7 @@ void WcmWmcbIndication(void *arg0) {
             return;
         case 2:
             WcmSetPhase(0xC);
-        /* fallthrough */
+            /* fallthrough */
             return;
         default:
             return;

@@ -1,65 +1,45 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
+#include "ov122_state.h"
 
 typedef struct {
-    u32 valid : 1;
-    u32 pad : 10;
-    u32 id : 8;
-    u32 rest : 13;
-    u32 w1;
-} Entry;
-
-typedef struct {
-    Entry e[0xf1];
+    WifiList4Entry entries[0xf1];
     u8 pad[0x78d - 0xf1 * 8];
-    volatile u8 cur;
-} State;
+    volatile u8 topRow;
+} List4View;
 
 typedef struct {
-    u8 b[0x60];
-} Slot;
+    WifiTextSprite sprites[12];
+} SpriteRow;
 
-typedef struct {
-    u32 lo : 8;
-    u32 hi : 24;
-    u32 w;
-} Info;
-
-typedef struct {
-    u32 a;
-    u32 b;
-    s32 x;
-} Pos;
-
-extern State data_ov122_02063880;
-extern u8 data_ov122_020638e0[];
-extern Slot data_ov122_020638e8[];
-extern Pos data_ov122_02065604;
-extern Info data_ov122_02061dac[];
+extern List4View sWifiList4;
+extern u8 sWifiList4RowIds[];
+extern SpriteRow sWifiList4NameSprites[];
+extern WifiWork sWifiWork;
 extern void Wifi_UpdateFrame(void);
 extern void Wifi_ClearList4RowSprites(s32);
-extern void Wifi_DrawSpriteTextGroup22(s32, s32, s32, s32, s32, Slot *);
+extern void Wifi_DrawSpriteTextGroup22(s32, s32, s32, s32, s32, SpriteRow *);
 
-void Wifi_DrawList4Row(s32 a, s32 flag, s32 c) {
-    s32 id;
+void Wifi_DrawList4Row(s32 row, s32 waitFrame, s32 flags) {
+    s32 mapId;
     s32 slot;
-    Entry *e;
+    WifiList4Entry *entry;
 
-    slot = data_ov122_02063880.cur + a;
-    e    = &data_ov122_02063880.e[slot];
-    id   = e->id;
-    if (e->valid == 0) {
+    slot  = sWifiList4.topRow + row;
+    entry = &sWifiList4.entries[slot];
+    mapId = entry->id;
+    if (entry->used == 0) {
         return;
     }
-    if (id == data_ov122_020638e0[slot % 6]) {
+    if (mapId == sWifiList4RowIds[slot % 6]) {
         return;
     }
-    if (flag != 0) {
+    if (waitFrame != 0) {
         Wifi_UpdateFrame();
     }
-    data_ov122_020638e0[(data_ov122_02063880.cur + a) % 6] = id;
-    Wifi_ClearList4RowSprites((data_ov122_02063880.cur + a) % 6);
-    slot                  = (data_ov122_02063880.cur + a) % 6;
-    data_ov122_02065604.x = slot * 0x28 + 0x5ca;
-    Wifi_DrawSpriteTextGroup22(0, 0, data_ov122_02061dac[id - 0x32].lo, 0, c, &data_ov122_020638e8[slot]);
+    sWifiList4RowIds[(sWifiList4.topRow + row) % 6] = mapId;
+    Wifi_ClearList4RowSprites((sWifiList4.topRow + row) % 6);
+    slot                  = (sWifiList4.topRow + row) % 6;
+    sWifiWork.objTileMain = slot * 0x28 + 0x5ca;
+    Wifi_DrawSpriteTextGroup22(0, 0, gWifiMapMessageTable[mapId - 0x32].nameMessage, 0, flags, &sWifiList4NameSprites[slot]);
 }

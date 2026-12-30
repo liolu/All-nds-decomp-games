@@ -1,14 +1,14 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-M2C_UNK RestoreLoadGameData(s32, s32);              /* extern */
-extern void *data_ov000_0204d468;
+s32 RestoreLoadGameData(s32, s32);
 
 void StoreNowGameData(void) {
-    s32 temp_r0;
+    s32 buffer;
 
-    temp_r0 = M2C_FIELD(data_ov000_0204d468, s32 *, 0x690);
-    if (temp_r0 != 0) {
-        RestoreLoadGameData(temp_r0, M2C_FIELD(data_ov000_0204d468, s32 *, 0x694));
+    buffer = gBattle->storedGameData;
+    if (buffer != 0) {
+        RestoreLoadGameData(buffer, gBattle->storedGameDataSize);
     }
 }

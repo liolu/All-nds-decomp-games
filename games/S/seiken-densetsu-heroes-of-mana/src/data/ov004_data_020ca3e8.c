@@ -11,14 +11,14 @@ extern u8 UnitShadowData_DeleteDtor[];
 extern u8 UnitShadowDataClass_CreateInstance[];
 extern u8 UnitShadowDataClass_GetName[];
 
-u32 data_ov004_020ca3e8[4] = {(u32) &UnitShadowDataClass_GetName, (u32) &UnitShadowDataClass_CreateInstance, 0x00000000,
-                              0x00000000};
-u32 data_ov004_020ca3f8[9] = {(u32) &UnitShadowData_Destruct,
-                              (u32) &UnitShadowData_DeleteDtor,
-                              (u32) &UnitShadowData_TouchStatic,
-                              (u32) &SharedPtrCtrl_DisposeNoop,
-                              (u32) &SharedPtrCtrl_GetDeleterNull,
-                              (u32) &UnitShadowData_Load,
-                              (u32) &UnitShadowData_CreateEvent,
-                              0x00000000,
-                              0x00000000};
+u32 gUnitShadowDataClassVtable[4] = {(u32) &UnitShadowDataClass_GetName, (u32) &UnitShadowDataClass_CreateInstance, 0x00000000,
+                                     0x00000000};
+u32 gUnitShadowChangeEventDataVtable[9] = {(u32) &UnitShadowData_Destruct,
+                                           (u32) &UnitShadowData_DeleteDtor,
+                                           (u32) &UnitShadowData_TouchStatic,
+                                           (u32) &SharedPtrCtrl_DisposeNoop,
+                                           (u32) &SharedPtrCtrl_GetDeleterNull,
+                                           (u32) &UnitShadowData_Load,
+                                           (u32) &UnitShadowData_CreateEvent,
+                                           0x00000000,
+                                           0x00000000};

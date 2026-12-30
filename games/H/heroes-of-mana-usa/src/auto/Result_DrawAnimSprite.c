@@ -1,7 +1,8 @@
+#include "hwregs.h"
 #include "m2c.h"
 
-void Result_DrawAnimSpriteAt();                         /* extern */
+void Result_DrawAnimSpriteAt();
 
-void Result_DrawAnimSprite(s32 a0, s32 a1, s32 a2, s32 a3) {
-    Result_DrawAnimSpriteAt(a0, a1, a2, a3, *(volatile s32 *) 0x027FFC3C);
+void Result_DrawAnimSprite(s32 x, s32 y, s32 anim, s32 prio) {
+    Result_DrawAnimSpriteAt(x, y, anim, prio, *(volatile s32 *) HW_VBLANK_COUNT_BUF);
 }

@@ -1,29 +1,25 @@
 /* compiler: 2.0/sp1p5 */
-/* near start: 23 diffs with profile "2.0/sp1p5" */
 #include "m2c.h"
+#include "ov118_state.h"
 
-typedef struct {
+/* one block of glyph tiles of a rendered string */
+typedef struct TextCell {
     s16 x;
     s16 y;
-    u16 t0 : 10;
-    u16 t10 : 2;
-    u16 v : 2;
-    u16 t14 : 2;
-    u16 cnt : 3;
-    u16 c3 : 13;
-} Ent;
+    u16 tileNo : 10;
+    u16 shape : 2;
+    u16 size : 2;
+    u16 unk_4_14 : 2;
+    u16 widthTiles : 3;
+    u16 unk_6_3 : 13;
+} TextCell;
 
-typedef struct {
-    s32 len;
-    u8 *buf;
-    u16 n;
-    Ent e[128];
-} Info;
-
-typedef struct {
-    s32 w0;
-    s32 w4;
-} Gt;
+typedef struct TextCellList {
+    s32 size;
+    u8 *tiles;
+    u16 count;
+    TextCell cells[128];
+} TextCellList;
 
 void *G2_GetBG0ScrPtr(void);
 void *G2_GetBG0CharPtr(void);
@@ -35,109 +31,110 @@ void *G2S_GetBG2ScrPtr(void);
 void *G2S_GetBG2CharPtr(void);
 s32 GetFilePosForSkana(s32, s32, s32 *);
 u8 *ReadOneString(s32, s32, s32 *);
-void Story_BuildTextTiles(u8 *, u8 *, s32, Info *);
+void Story_BuildTextTiles(u8 *, u8 *, s32, TextCellList *);
 void OS_FreeToHeap(u32, s32, void *);
 void MIi_CpuCopy16(void *, void *, s32);
 void Story_FillTextArea(s32, s32, s32, s32, s32, s32);
 
-extern Gt data_ov118_020e31e0;
+extern StoryWork sStoryWork;
 
-s32 Story_RenderStringBg(s32 a0, s32 a1, s32 a2, s32 a3, s32 mode, u32 flags, s32 idx, s32 a7, s32 a8) {
-    s32 base;
-    s32 mx;
-    s32 lc;
-    s32 m;
+s32 Story_RenderStringBg(s32 archive, s32 tileX, s32 tileY, s32 stringId, s32 mode, u32 flags, s32 textKey, s32 areaWidth,
+                         s32 maxLines) {
+    s32 tileBase;
+    s32 right;
+    s32 len;
+    s32 widthTiles;
     s32 j;
-    u8 *str;
-    u16 *scr;
-    u16 *d;
-    s32 l8;
-    u8 *chr;
+    u8 *string;
+    u16 *screen;
+    u16 *row;
+    s32 filePos;
+    u8 *chars;
     s32 k;
     s32 i;
     s32 ofs;
-    s32 color;
+    s32 palette;
     s32 i2;
-    s32 sel;
-    Info info;
-    s32 t;
+    s32 sub;
+    TextCellList text;
+    s32 tile;
 
     if (!(flags & 2)) {
-        sel = flags & 1;
-        if (sel == 0) {
-            scr = G2_GetBG0ScrPtr();
-            chr = G2_GetBG0CharPtr();
+        sub = flags & 1;
+        if (sub == 0) {
+            screen = G2_GetBG0ScrPtr();
+            chars  = G2_GetBG0CharPtr();
         } else {
-            scr = G2S_GetBG0ScrPtr();
-            chr = G2S_GetBG0CharPtr();
+            screen = G2S_GetBG0ScrPtr();
+            chars  = G2S_GetBG0CharPtr();
         }
     } else {
-        sel = flags & 1;
-        if (sel == 0) {
-            scr = G2_GetBG2ScrPtr();
-            chr = G2_GetBG2CharPtr();
+        sub = flags & 1;
+        if (sub == 0) {
+            screen = G2_GetBG2ScrPtr();
+            chars  = G2_GetBG2CharPtr();
         } else {
-            scr = G2S_GetBG2ScrPtr();
-            chr = G2S_GetBG2CharPtr();
+            screen = G2S_GetBG2ScrPtr();
+            chars  = G2S_GetBG2CharPtr();
         }
         if (flags & 4) {
-            scr += 0x400;
+            screen += 0x400;
         }
     }
     if (flags & 8) {
-        scr = (u16 *) 0x6810000;
-        chr = (u8 *) scr - 0x8000;
+        screen = (u16 *) 0x6810000;
+        chars  = (u8 *) screen - 0x8000;
     }
-    str = ReadOneString(GetFilePosForSkana(a0, idx, &l8), a3, &lc);
-    Story_BuildTextTiles(str, str + lc, 2, &info);
-    OS_FreeToHeap(0, -1, str);
-    if (sel == 0) {
-        base                   = data_ov118_020e31e0.w0;
-        data_ov118_020e31e0.w0 = base + info.len / 32;
+    string = ReadOneString(GetFilePosForSkana(archive, textKey, &filePos), stringId, &len);
+    Story_BuildTextTiles(string, string + len, 2, &text);
+    OS_FreeToHeap(0, -1, string);
+    if (sub == 0) {
+        tileBase              = sStoryWork.bgTileMain;
+        sStoryWork.bgTileMain = tileBase + text.size / 32;
     } else {
-        base                   = data_ov118_020e31e0.w4;
-        data_ov118_020e31e0.w4 = base + info.len / 32;
+        tileBase             = sStoryWork.bgTileSub;
+        sStoryWork.bgTileSub = tileBase + text.size / 32;
     }
     switch (mode) {
         case 2:
-            color = 0xd000;
+            palette = 0xd000;
             break;
         case 4:
-            color = 0xe000;
+            palette = 0xe000;
             break;
         default:
-            color = 0xf000;
+            palette = 0xf000;
             break;
     }
     if (mode & 1) {
-        for (j = 0; j < info.len; j++) {
-            info.buf[j] |= 0x88;
+        for (j = 0; j < text.size; j++) {
+            text.tiles[j] |= 0x88;
         }
     }
-    MIi_CpuCopy16(info.buf, chr + base * 0x20, info.len);
-    Story_FillTextArea(a1, a2, a7, a8, mode, flags);
-    for (i = 0; i < info.n; i++) {
-        d = scr + (info.e[i].x >> 3) + (info.e[i].y >> 4) * 0x40 + (a1 + a2 * 0x20);
-        t = info.e[i].t0 * 4;
+    MIi_CpuCopy16(text.tiles, chars + tileBase * 0x20, text.size);
+    Story_FillTextArea(tileX, tileY, areaWidth, maxLines, mode, flags);
+    for (i = 0; i < text.count; i++) {
+        row  = screen + (text.cells[i].x >> 3) + (text.cells[i].y >> 4) * 0x40 + (tileX + tileY * 0x20);
+        tile = text.cells[i].tileNo * 4;
         for (j = 0; j < 2; j++) {
-            for (k = 0; k < info.e[i].cnt; k++) {
-                d[k] = color | (base + t);
-                t++;
+            for (k = 0; k < text.cells[i].widthTiles; k++) {
+                row[k] = palette | (tileBase + tile);
+                tile++;
             }
-            d += 0x20;
+            row += 0x20;
         }
     }
-    mx = 0;
-    for (i2 = 0; i2 < info.n; i2++) {
-        m = info.e[i2].v * 2;
-        if (m == 0) {
-            m += 1;
+    right = 0;
+    for (i2 = 0; i2 < text.count; i2++) {
+        widthTiles = text.cells[i2].size * 2;
+        if (widthTiles == 0) {
+            widthTiles += 1;
         }
-        t = info.e[i2].x + m * 8;
-        if (mx < t) {
-            mx = t;
+        tile = text.cells[i2].x + widthTiles * 8;
+        if (right < tile) {
+            right = tile;
         }
     }
-    OS_FreeToHeap(0, -1, info.buf);
-    return -mx / 2;
+    OS_FreeToHeap(0, -1, text.tiles);
+    return -right / 2;
 }

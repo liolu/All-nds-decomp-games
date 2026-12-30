@@ -1,14 +1,14 @@
 #include "m2c.h"
 
-extern s32 data_ov123_020d9be8;
+extern s32 sGsRandSeed;
 
-void Util_RandSeed(s32 arg0) {
-    s32 var_r1;
+void Util_RandSeed(s32 seed) {
+    s32 value;
 
-    if (arg0 != 0) {
-        var_r1 = arg0 & ~0x80000000;
+    if (seed != 0) {
+        value = seed & ~0x80000000;
     } else {
-        var_r1 = 1;
+        value = 1;
     }
-    data_ov123_020d9be8 = var_r1;
+    sGsRandSeed = value;
 }

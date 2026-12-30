@@ -1,10 +1,10 @@
 #include "m2c.h"
 
-M2C_UNK CmpFile_Release(M2C_UNK **, M2C_UNK);   /* extern */
-extern M2C_UNK data_ov004_020cf5f4;
+s32 CmpFile_Release(s32 **, s32);
+extern M2C_UNK gCmpFileVtable;
 
-M2C_UNK **CmpFile_Destruct(M2C_UNK **arg0) {
-    *arg0 = &data_ov004_020cf5f4;
-    CmpFile_Release(arg0, 1);
-    return arg0;
+s32 **CmpFile_Destruct(s32 **self) {
+    *self = &gCmpFileVtable;
+    CmpFile_Release(self, 1);
+    return self;
 }

@@ -1,11 +1,11 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK WifiSetupBackground_LoadSlotHeader();                      /* extern */
-M2C_UNK WifiSetupApp_SetStateFunc(M2C_UNK *);             /* extern */
-M2C_UNK WifiSetupSaveScreen_LoadGraphics();                      /* extern */
-M2C_UNK WifiSetupNet_CommitEdit();                      /* extern */
-extern M2C_UNK WifiSetupSaveScreen_FadeIn;
+s32 WifiSetupBackground_LoadSlotHeader();
+s32 WifiSetupApp_SetStateFunc(s32 *);
+s32 WifiSetupSaveScreen_LoadGraphics();
+s32 WifiSetupNet_CommitEdit();
+extern s32 WifiSetupSaveScreen_FadeIn;
 
 void WifiSetupSaveScreen_Init(void) {
     WifiSetupSaveScreen_LoadGraphics();

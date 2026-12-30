@@ -1,116 +1,113 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
+#include "ov119_state.h"
 
-typedef struct Ent {
-    u16 h0;
+/* one block of glyph tiles of a rendered string */
+typedef struct TextCell {
     s16 x;
     s16 y;
-    u16 idx : 10;
-    u16 sz : 2;
+    u16 tileNo : 10;
     u16 shape : 2;
-    u16 pad : 2;
-} Ent;
-typedef struct Obj {
-    s32 size;
-    void *ptr;
-    Ent e[0x80];
-    u32 pad;
-} Obj;
-typedef struct Out {
-    u32 w0;
-    u16 h4;
-    u16 pad;
-} Out;
-typedef struct G {
-    u32 pad0;
-    u32 pad4;
-    s32 f8;
-    s32 fc;
-} G;
+    u16 size : 2;
+    u16 unk_4_14 : 2;
+    u16 widthTiles : 3;
+    u16 unk_6_3 : 13;
+} TextCell;
 
-extern G data_ov119_020f2258;
+typedef struct TextCellList {
+    s32 size;
+    u8 *tiles;
+    u16 count;
+    TextCell cells[0x80];
+} TextCellList;
+
+typedef struct TextOam {
+    u32 attr01;
+    u16 attr2;
+    u16 pad;
+} TextOam;
 
 void *GetFilePosForSkana(s32, s32, s32 *);
 void *ReadOneString(void *, s32, s32 *);
-void setStringToObj(void *, void *, s32, Obj *);
+void setStringToObj(void *, void *, s32, TextCellList *);
 void OS_FreeToHeap(u32, s32, void *);
 void MIi_CpuCopy16(void *, s32, s32);
 
-s32 Event_RenderStringObj(s32 a0, s32 a1, s32 a2, s32 a3, s32 mode, u32 flags, s32 farg, Out *out, s32 maxn) {
-    s32 dst;
+s32 Event_RenderStringObj(s32 archive, s32 x, s32 y, s32 stringId, s32 mode, u32 flags, s32 textKey, TextOam *oam,
+                          s32 maxCells) {
+    s32 vramAddr;
     s32 i;
-    u32 at;
-    s32 m;
+    s32 right;
     s32 len;
-    s32 pos;
-    s32 v;
-    s32 sh;
-    s32 j2;
-    s32 pal;
-    s32 idx;
-    u32 wd;
-    Obj obj;
-    s32 hv;
-    u8 *buf;
+    s32 filePos;
+    s32 cellRight;
+    s32 widthTiles;
+    s32 j;
+    s32 palette;
+    s32 tileBase;
+    u32 attr;
+    TextCellList text;
+    s32 charName;
+    u8 *str;
 
-    buf = ReadOneString(GetFilePosForSkana(a0, farg, &pos), a3, &len);
-    setStringToObj(buf, buf + len, 2, &obj);
-    OS_FreeToHeap(0, -1, buf);
+    str = ReadOneString(GetFilePosForSkana(archive, textKey, &filePos), stringId, &len);
+    setStringToObj(str, str + len, 2, &text);
+    OS_FreeToHeap(0, -1, str);
     switch (mode) {
         case 4:
-            pal = 0xd;
+            palette = 0xd;
             break;
         case 2:
-            pal = 0xe;
+            palette = 0xe;
             break;
         default:
-            pal = 0xf;
+            palette = 0xf;
             break;
     }
     if (!(flags & 1)) {
-        idx                    = data_ov119_020f2258.f8;
-        data_ov119_020f2258.f8 = idx + obj.size / 32;
-        dst                    = 0x6400000;
+        tileBase               = sEventWork.objTileMain;
+        sEventWork.objTileMain = tileBase + text.size / 32;
+        vramAddr               = 0x6400000;
     } else {
-        idx                    = data_ov119_020f2258.fc;
-        data_ov119_020f2258.fc = idx + obj.size / 32;
-        dst                    = 0x6600000;
+        tileBase              = sEventWork.objTileSub;
+        sEventWork.objTileSub = tileBase + text.size / 32;
+        vramAddr              = 0x6600000;
     }
     if (flags & 8) {
-        dst = 0x6808000;
+        vramAddr = 0x6808000;
     }
-    MIi_CpuCopy16(obj.ptr, dst + idx * 32, obj.size);
-    for (i = 0; i < obj.e[0].h0; i++) {
-        if (i >= maxn) {
+    MIi_CpuCopy16(text.tiles, vramAddr + tileBase * 32, text.size);
+    for (i = 0; i < text.count; i++) {
+        if (i >= maxCells) {
             break;
         }
-        hv = obj.e[i].idx;
-        wd = ((u32) obj.e[i].sz << 14) | ((u32) obj.e[i].shape << 30);
+        charName = text.cells[i].tileNo;
+        attr     = ((u32) text.cells[i].shape << 14) | ((u32) text.cells[i].size << 30);
         {
-            s32 ty = a2 + obj.e[i].y;
-            s32 tx = a1 + obj.e[i].x;
-            wd     = wd | (ty & 0xff) | ((tx & 0x1ff) << 16);
+            s32 oamY = y + text.cells[i].y;
+            s32 oamX = x + text.cells[i].x;
+            attr     = attr | (oamY & 0xff) | ((oamX & 0x1ff) << 16);
         }
-        hv        = (idx + hv * 4) / 2;
-        out[i].w0 = wd;
-        out[i].h4 = hv | (pal << 12);
+        charName      = (tileBase + charName * 4) / 2;
+        oam[i].attr01 = attr;
+        oam[i].attr2  = charName | (palette << 12);
     }
-    for (; i < maxn; i++) {
-        out[i].w0 = 0x200;
-        out[i].h4 = 0;
+    for (; i < maxCells; i++) {
+        oam[i].attr01 = 0x200;
+        oam[i].attr2  = 0;
     }
-    maxn = obj.e[0].h0;
-    m    = 0;
-    for (j2 = 0; j2 < maxn; j2++) {
-        sh = obj.e[j2].shape * 2;
-        if (sh == 0) {
-            sh++;
+    maxCells = text.count;
+    right    = 0;
+    for (j = 0; j < maxCells; j++) {
+        widthTiles = text.cells[j].size * 2;
+        if (widthTiles == 0) {
+            widthTiles++;
         }
-        v = obj.e[j2].x + sh * 8;
-        if (m < v) {
-            m = v;
+        cellRight = text.cells[j].x + widthTiles * 8;
+        if (right < cellRight) {
+            right = cellRight;
         }
     }
-    OS_FreeToHeap(0, -1, obj.ptr);
-    return -m / 2;
+    OS_FreeToHeap(0, -1, text.tiles);
+    return -right / 2;
 }

@@ -1,33 +1,20 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-typedef struct {
-    u32 f0;
-    u32 f4;
-    u32 lo : 8;
-    u32 hi : 8;
-    u32 mid : 5;
-    u32 rest : 11;
-    u8 fC;
-    u8 fD;
-    u8 pad[2];
-    void *f10;
-} RollObj;
+void *OS_AllocFromHeap(s32, s32, s32);
 
-void *OS_AllocFromHeap(M2C_UNK, M2C_UNK, M2C_UNK);     /* extern */
-extern void *data_ov000_0204d468;
+void SetColorRoll(s32 dst, s32 src, s32 firstColor, s32 colorCount, s32 speed, s32 rollId, s32 divider) {
+    ColorRoll *p;
 
-void SetColorRoll(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
-    RollObj *p;
-
-    p                                              = (RollObj *) OS_AllocFromHeap(0, -1, 0x14);
-    p->f0                                          = arg0;
-    p->f4                                          = arg1;
-    p->lo                                          = arg2;
-    p->hi                                          = arg3;
-    p->fC                                          = arg4;
-    p->fD                                          = arg6;
-    p->mid                                         = arg5;
-    p->f10                                         = M2C_FIELD(data_ov000_0204d468, void **, 0x7A4);
-    M2C_FIELD(data_ov000_0204d468, void **, 0x7A4) = p;
+    p                   = (ColorRoll *) OS_AllocFromHeap(0, -1, 0x14);
+    p->dst              = (u16 *) dst;
+    p->src              = (u16 *) src;
+    p->firstColor       = firstColor;
+    p->colorCount       = colorCount;
+    p->speed            = speed;
+    p->interval         = divider;
+    p->id               = rollId;
+    p->next             = gBattle->colorRolls;
+    gBattle->colorRolls = p;
 }

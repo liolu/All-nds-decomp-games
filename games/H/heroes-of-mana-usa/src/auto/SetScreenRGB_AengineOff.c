@@ -1,36 +1,24 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
+#include "hwregs.h"
 #include "m2c.h"
 
-typedef struct {
-    u8 p[0x118];
-    u32 f : 2;
-} A;
+extern DisplayWork *gDisplay;
 
-typedef struct {
-    u8 p[0x154];
-    u16 g;
-} B;
-
-extern A *data_ov000_02051548;
-extern B *data_ov000_0205154c;
-typedef struct {
-    u16 b : 1;
-} H;
-
-extern H *data_ov000_02051550;
+extern MessageSystem *gMessage;
 
 void SetScreenRGB_AengineOff(void) {
-    if (data_ov000_02051548->f != 0) {
+    if (gBattle->tintMode != 0) {
         u32 i;
-        data_ov000_02051548->f       = 0;
-        i                            = 0;
-        *(volatile u16 *) 0x04000050 = 0;
-        data_ov000_0205154c->g &= ~4;
-        *(volatile u32 *) 0x04000000 = (*(volatile u32 *) 0x04000000 & ~0x1F00) | (data_ov000_0205154c->g << 8);
-        if (data_ov000_02051550->b != 0) {
+        gBattle->tintMode                 = 0;
+        i                                 = 0;
+        *(volatile u16 *) REG_BLDCNT_ADDR = 0;
+        gDisplay->mainPlaneMask &= ~4;
+        *(volatile u32 *) REG_DISPCNT_ADDR = (*(volatile u32 *) REG_DISPCNT_ADDR & ~0x1F00) | (gDisplay->mainPlaneMask << 8);
+        if (gMessage->win0Active != 0) {
             do {
                 s32 n  = i + 0x17F;
-                u32 *q = (u32 *) data_ov000_02051550 + (n >> 5);
+                u32 *q = (u32 *) gMessage + (n >> 5);
                 q[2] &= ~(1 << (n & 0x1F));
                 i = (u16) (i + 1);
             } while (i < 0x41);

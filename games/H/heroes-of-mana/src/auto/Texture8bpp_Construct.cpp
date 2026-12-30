@@ -1,5 +1,5 @@
 #include "m2c.h"
-struct VA {
+struct Texture {
     virtual s32 f0();
     virtual s32 f1();
     virtual s32 f2();
@@ -8,7 +8,7 @@ struct VA {
     virtual s32 f5();
     virtual s32 f6();
     virtual s32 f7();
-    virtual s32 f8();
+    virtual s32 GetWidth();
     virtual s32 f9();
     virtual s32 f10();
     virtual s32 f11();
@@ -18,16 +18,16 @@ struct VA {
     virtual s32 f15();
 };
 extern "C" {
-extern s32 data_ov004_020cd7e0[];
-void *TextureImage_Construct(void *arg0, s32 a, s32 b, s32 c);
-void *Texture8bpp_Construct(void *arg0, s32 arg1, s32 arg2) {
-    s32 v;
-    s32 x;
-    TextureImage_Construct(arg0, 3, arg1, arg2);
-    *(void **) arg0               = (void *) data_ov004_020cd7e0;
-    v                             = ((VA *) arg0)->f8();
-    x                             = v << 3;
-    *(s32 *) ((u8 *) arg0 + 0x3c) = x / 8;
-    return arg0;
+extern s32 gTexture8bppVtable[];
+void *TextureImage_Construct(void *texture, s32 a, s32 b, s32 c);
+void *Texture8bpp_Construct(void *texture, s32 width, s32 height) {
+    s32 texelWidth;
+    s32 lineBits;
+    TextureImage_Construct(texture, 3, width, height);
+    *(void **) texture               = (void *) gTexture8bppVtable;
+    texelWidth                       = ((Texture *) texture)->GetWidth();
+    lineBits                         = texelWidth << 3;
+    *(s32 *) ((u8 *) texture + 0x3c) = lineBits / 8;
+    return texture;
 }
 }

@@ -1,25 +1,25 @@
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-s32 TextureMemory_GetInstancePtr();                          /* extern */
-s32 TextureMemory_AllocPaletteArea(s32, s32);                  /* extern */
-s32 TexturePalette_ColorCountForFormat();                          /* extern */
-s32 TexturePalette_FormatToGxFormat(void *, s32);               /* extern */
-extern M2C_UNK data_ov004_020c95f0;
+s32 TextureMemory_GetInstancePtr();
+s32 TextureMemory_AllocPaletteArea(s32, s32);
+s32 TexturePalette_ColorCountForFormat();
+s32 TexturePalette_FormatToGxFormat(void *, s32);
+extern M2C_UNK gTexturePaletteVtable;
 
-void *TexturePalette_Construct(void *arg0, s32 arg1, s32 arg2) {
-    s32 var_r2;
+void *TexturePalette_Construct(TexturePalette *self, s32 format, s32 requestedCount) {
+    s32 colorCount;
 
-    var_r2                         = arg2;
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &data_ov004_020c95f0;
-    if (var_r2 < 0) {
-        var_r2 = TexturePalette_ColorCountForFormat();
+    colorCount  = requestedCount;
+    self->unk_0 = &gTexturePaletteVtable;
+    if (colorCount < 0) {
+        colorCount = TexturePalette_ColorCountForFormat();
     }
-    M2C_FIELD(arg0, s32 *, 4)    = arg1;
-    M2C_FIELD(arg0, s32 *, 0xC)  = var_r2;
-    M2C_FIELD(arg0, s8 *, 8)     = 0;
-    M2C_FIELD(arg0, s32 *, 0x14) = (s32) (var_r2 * 2);
-    M2C_FIELD(arg0, s32 *, 0x10) =
-        TextureMemory_AllocPaletteArea(TextureMemory_GetInstancePtr(), M2C_FIELD(arg0, s32 *, 0x14));
-    M2C_FIELD(arg0, s32 *, 0x18) = TexturePalette_FormatToGxFormat(arg0, arg1);
-    return arg0;
+    self->format     = format;
+    self->colorCount = colorCount;
+    self->unk_8      = 0;
+    self->byteSize   = colorCount * 2;
+    self->vramAddr   = TextureMemory_AllocPaletteArea(TextureMemory_GetInstancePtr(), self->byteSize);
+    self->unk_18     = TexturePalette_FormatToGxFormat(self, format);
+    return self;
 }

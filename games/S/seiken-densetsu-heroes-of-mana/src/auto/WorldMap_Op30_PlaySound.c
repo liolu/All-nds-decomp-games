@@ -1,11 +1,12 @@
 #include "m2c.h"
+#include "ov111_state.h"
 
-M2C_UNK Sound_PlaySe();                            /* extern */
-M2C_UNK WorldMap_ReadScriptOperand(M2C_UNK);               /* extern */
-extern void *data_ov111_020eccd8;
+s32 Sound_PlaySe();
+s32 WorldMap_ReadScriptOperand(s32);
+extern WorldMapScriptActor *sWorldMapScript;
 
 void WorldMap_Op30_PlaySound(void) {
     WorldMap_ReadScriptOperand(1);
     Sound_PlaySe();
-    M2C_FIELD(data_ov111_020eccd8, u16 *, 0x50C) = (u16) (M2C_FIELD(data_ov111_020eccd8, u16 *, 0x50C) + 3);
+    sWorldMapScript->posSigned = (u16) (sWorldMapScript->posSigned + 3);
 }

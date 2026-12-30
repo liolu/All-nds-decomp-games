@@ -1,5 +1,4 @@
 /* compiler: 1.2/sp3 -flag no-opt_propagation */
-/* near start: 16 diffs with profile "2.0/sp1p5" */
 #include "m2c.h"
 
 typedef struct {
@@ -29,12 +28,12 @@ typedef struct {
     u32 f4;
 } A1;
 
-extern Mac data_ov123_020db58c;
+extern Mac kNatNegMagicData;
 extern void NN_SendPacket(u32, u32, u16, Pkt *, s32);
 
-void SendConnectAck(A0 *arg0, A1 *arg1) {
+void SendConnectAck(A0 *negotiator, A1 *fromAddr) {
     Pkt pkt;
-    volatile u8 *src = data_ov123_020db58c.b;
+    volatile u8 *src = kNatNegMagicData.b;
     u8 *m            = (u8 *) &pkt;
     s32 t0, t1;
 
@@ -52,8 +51,9 @@ void SendConnectAck(A0 *arg0, A1 *arg1) {
     m[5]   = t1;
     pkt.f6 = 2;
     pkt.f7 = 6;
-    pkt.fd = arg0->fc;
-    pkt.ip = ((arg0->f8 >> 24) & 0xFF) | ((arg0->f8 >> 8) & 0xFF00) | ((arg0->f8 << 8) & 0xFF0000) |
-             ((arg0->f8 << 24) & 0xFF000000);
-    NN_SendPacket(arg0->f0, arg1->f4, ((arg1->port >> 8) & 0xFF) | ((arg1->port << 8) & 0xFF00), (Pkt *) m, 0x15);
+    pkt.fd = negotiator->fc;
+    pkt.ip = ((negotiator->f8 >> 24) & 0xFF) | ((negotiator->f8 >> 8) & 0xFF00) | ((negotiator->f8 << 8) & 0xFF0000) |
+             ((negotiator->f8 << 24) & 0xFF000000);
+    NN_SendPacket(negotiator->f0, fromAddr->f4, ((fromAddr->port >> 8) & 0xFF) | ((fromAddr->port << 8) & 0xFF00), (Pkt *) m,
+                  0x15);
 }

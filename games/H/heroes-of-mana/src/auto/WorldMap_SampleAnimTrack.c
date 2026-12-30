@@ -3,27 +3,27 @@
 u64 _s32_div_f(s32, u16);
 
 typedef struct {
-    u16 a;
-    u16 b;
-    u16 c;
-    u16 w;
-    s32 out;
-} Ent;
+    u16 step;
+    u16 length;
+    u16 firstKey;
+    u16 time;
+    s32 value;
+} AnimTrack;
 
-void WorldMap_SampleAnimTrack(void *arg0, void *arg1, s32 arg2) {
-    Ent *e  = (Ent *) arg0;
-    u8 *src = (u8 *) arg1;
+void WorldMap_SampleAnimTrack(void *track, void *anim, s32 channel) {
+    AnimTrack *keyTrack = (AnimTrack *) track;
+    u8 *animData        = (u8 *) anim;
 
-    e->w = (u16) (_s32_div_f(e->w + e->a, e->b) >> 32);
-    switch (arg2) {
+    keyTrack->time = (u16) (_s32_div_f(keyTrack->time + keyTrack->step, keyTrack->length) >> 32);
+    switch (channel) {
         case 0:
-            e->out = ((s32 *) *(void **) (src + 0x24))[e->w + e->c];
+            keyTrack->value = ((s32 *) *(void **) (animData + 0x24))[keyTrack->time + keyTrack->firstKey];
             return;
         case 1:
-            e->out = ((s32 *) *(void **) (src + 0x2C))[e->w + e->c];
+            keyTrack->value = ((s32 *) *(void **) (animData + 0x2C))[keyTrack->time + keyTrack->firstKey];
             return;
         case 2:
-            e->out = ((s32 *) *(void **) (src + 0x34))[e->w + e->c];
+            keyTrack->value = ((s32 *) *(void **) (animData + 0x34))[keyTrack->time + keyTrack->firstKey];
             return;
     }
 }

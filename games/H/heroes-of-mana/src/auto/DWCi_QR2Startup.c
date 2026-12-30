@@ -35,14 +35,14 @@ void DWCi_QR2TeamKeyCallback(void);
 void DWCi_QR2PlayerKeyCallback(void);
 void DWCi_QR2ServerKeyCallback(void);
 
-s32 DWCi_QR2Startup(s32 arg0) {
+s32 DWCi_QR2Startup(s32 profileId) {
     s32 ret;
     s32 i;
 
     if (DWCi_GetMatchWork()->f10 != 0) {
         return 0;
     }
-    DWCi_GetMatchWork()->f200 = arg0;
+    DWCi_GetMatchWork()->f200 = profileId;
     for (i = 0; i < 5; i++) {
         ret = qr2_init_socketA(&DWCi_GetMatchWork()->f10, gt2GetSocketSOCKET(*DWCi_GetMatchWork()->p4),
                                gt2GetLocalPort(*DWCi_GetMatchWork()->p4), DWCi_GetMatchWork()->f2f4, DWCi_GetMatchWork()->f2f8,

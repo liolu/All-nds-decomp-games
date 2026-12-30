@@ -1,33 +1,33 @@
 /* compiler: 2.0/sp1p5 -O2,p */
 #include "m2c.h"
-typedef struct {
+typedef struct ButtonRect {
     u16 x;
     u16 y;
-    u16 w;
-    u16 h;
-    u32 flag : 1;
+    u16 width;
+    u16 height;
+    u32 screen : 1;
     u32 mask : 16;
     u32 id : 15;
-} E;
-extern E data_ov114_020e5658[];
-s32 SaveSelect_HitTestButtons(s32 x, s32 y, s32 i, s32 end, u32 flag, u32 mask) {
-    if (i < end) {
-        E *e   = &data_ov114_020e5658[i];
-        E *f   = e;
-        u32 fl = flag;
-        u32 mk = mask;
+} ButtonRect;
+extern ButtonRect gSaveSelectButtonTable[];
+s32 SaveSelect_HitTestButtons(s32 x, s32 y, s32 first, s32 end, u32 screen, u32 mask) {
+    if (first < end) {
+        ButtonRect *button = &gSaveSelectButtonTable[first];
+        ButtonRect *attr   = button;
+        u32 wantScreen     = screen;
+        u32 wantMask       = mask;
         do {
-            s32 ex = e->x;
-            s32 r  = ex + e->w;
-            s32 ey = e->y;
-            s32 b  = ey + e->h;
-            if (fl == f->flag && (mk & f->mask) != 0 && x > ex && x < r && y > ey && y < b) {
-                return data_ov114_020e5658[i].id;
+            s32 left   = button->x;
+            s32 right  = left + button->width;
+            s32 top    = button->y;
+            s32 bottom = top + button->height;
+            if (wantScreen == attr->screen && (wantMask & attr->mask) != 0 && x > left && x < right && y > top && y < bottom) {
+                return gSaveSelectButtonTable[first].id;
             }
-            i++;
-            e++;
-            f++;
-        } while (i < end);
+            first++;
+            button++;
+            attr++;
+        } while (first < end);
     }
     return -1;
 }

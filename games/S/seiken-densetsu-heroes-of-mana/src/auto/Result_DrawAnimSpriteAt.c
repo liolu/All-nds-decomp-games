@@ -13,35 +13,35 @@ void Result_DrawAnimSpriteAt(s32 x, s32 y, s32 anim, s32 prio, s32 roll) {
     SpriteOamEntry *entries;
 
     anim--;
-    count = data_ov116_020e0a70[anim].count;
-    start = data_ov116_020e0a70[anim].start;
+    count = gResultAnimTable[anim].count;
+    start = gResultAnimTable[anim].start;
     sum   = 0;
     for (i = 0; i < count; i++) {
-        sum += data_ov116_020e0d24[start + i].weight;
+        sum += gResultAnimFrameTable[start + i].weight;
     }
     roll       = roll % sum;
     cumulative = 0;
     for (i = 0; i < count; i++) {
-        cumulative += data_ov116_020e0d24[start + i].weight;
+        cumulative += gResultAnimFrameTable[start + i].weight;
         if (roll < cumulative) {
             break;
         }
     }
-    i         = data_ov116_020e0d24[start + i].cell;
-    start     = data_ov116_020e0bb0[i].start;
-    count     = data_ov116_020e0bb0[i].count;
+    i         = gResultAnimFrameTable[start + i].cell;
+    start     = gResultCellTable[i].start;
+    count     = gResultCellTable[i].count;
     partIndex = start;
     for (i = 0; i < count; i++) {
-        entries = data_ov116_020e22a8.oam;
-        used    = data_ov116_020e22a8.used.count;
+        entries = sResultWork.oam;
+        used    = sResultWork.used.count;
         if (used >= 0x80) {
             return;
         }
-        flags = &data_ov116_020e0edc[partIndex].f;
-        writeSpriteAttributes(entries, used, x + data_ov116_020e0edc[start + i].x, y + data_ov116_020e0edc[start + i].y, prio,
+        flags = &gResultCellOamTable[partIndex].f;
+        writeSpriteAttributes(entries, used, x + gResultCellOamTable[start + i].x, y + gResultCellOamTable[start + i].y, prio,
                               (u32) flags->hf, (u32) flags->vf, (u32) flags->sz, (u32) flags->shape,
-                              data_ov116_020e0edc[start + i].tile, flags->pal);
+                              gResultCellOamTable[start + i].tile, flags->pal);
         partIndex++;
-        data_ov116_020e22a8.used.count++;
+        sResultWork.used.count++;
     }
 }

@@ -1,18 +1,18 @@
 #include "m2c.h"
 
-s32 OS_IsThreadTerminated(s32 *);                           /* extern */
-M2C_UNK WifiSetupSsl_CloseSocket();                      /* extern */
-M2C_UNK WifiSetupSsl_WakeThread(s32 *);                 /* extern */
-extern s32 *data_ov123_020dfc60;
+s32 OS_IsThreadTerminated(s32 *);
+s32 WifiSetupSsl_CloseSocket();
+s32 WifiSetupSsl_WakeThread(s32 *);
+extern s32 *sSsl;
 
 void WifiSetupSsl_Abort(void) {
-    if (data_ov123_020dfc60 == NULL) {
+    if (sSsl == NULL) {
         return;
     }
-    *data_ov123_020dfc60 |= 0x100;
-    *data_ov123_020dfc60 &= ~8;
-    WifiSetupSsl_WakeThread(data_ov123_020dfc60 + 584);
-    if (OS_IsThreadTerminated(data_ov123_020dfc60 + 536) == 0) {
+    *sSsl |= 0x100;
+    *sSsl &= ~8;
+    WifiSetupSsl_WakeThread(sSsl + 584);
+    if (OS_IsThreadTerminated(sSsl + 536) == 0) {
         return;
     }
     WifiSetupSsl_CloseSocket();

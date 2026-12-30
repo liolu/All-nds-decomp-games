@@ -96,37 +96,37 @@ void DWCi_GsFree(void *);
 void *DWCi_GsMalloc(s32);
 
 extern char data_ov123_020da794[];
-extern char data_ov123_020da7bc[];
-extern char data_ov123_020da7ec[];
-extern char data_ov123_020da808[];
-extern char data_ov123_020da810[];
-extern char data_ov123_020da820[];
-extern char data_ov123_020da834[];
-extern char data_ov123_020da840[];
-extern char data_ov123_020da84c[];
-extern char data_ov123_020da858[];
-extern char data_ov123_020da87c[];
-extern char data_ov123_020da898[];
-extern char data_ov123_020da8a0[];
-extern char data_ov123_020da8e0[];
-extern char data_ov123_020da8e8[];
-extern char data_ov123_020da8f0[];
-extern char data_ov123_020da8f8[];
-extern char data_ov123_020da900[];
-extern char data_ov123_020da908[];
-extern char data_ov123_020da910[];
-extern char data_ov123_020da918[];
-extern char data_ov123_020da9ec[];
+extern char kGpKeyProfileid2[];
+extern char kGpKeyBirthday[];
+extern char kGpKeyNick[];
+extern char kGpKeyUniquenick2[];
+extern char kGpKeyEmail[];
+extern char kGpKeyFirstname[];
+extern char kGpKeyLastname[];
+extern char kGpKeyHomepage[];
+extern char kGpKeyZipcode[];
+extern char kGpKeyCountrycode[];
+extern char kGpKeySex[];
+extern char kGpKeyIcquin[];
+extern char kGpKeyAim[];
+extern char kGpKeyPic[];
+extern char kGpKeyOcc[];
+extern char kGpKeyInd[];
+extern char kGpKeyInc[];
+extern char kGpKeyMar[];
+extern char kGpKeyChc[];
+extern char kGpKeyI1[];
+extern char kGpKeyPi[];
 extern char data_ov123_020da9f4[];
 extern char data_ov123_020daa24[];
 extern char data_ov123_020daa34[];
-extern char data_ov123_020daa40[];
-extern char data_ov123_020daa48[];
-extern char data_ov123_020daa50[];
-extern char data_ov123_020daa58[];
-extern char data_ov123_020daa60[];
-extern char data_ov123_020daa68[];
-extern char data_ov123_020daa70[];
+extern char kGpKeyLon[];
+extern char kGpKeyLat[];
+extern char kGpKeyLoc[];
+extern char kGpKeyPmask[];
+extern char kGpKeyO1[];
+extern char kGpKeyConn[];
+extern char kGpKeySig[];
 
 s32 gpiProcessGetInfo(Ctx **ctx, Req *req, const char *src) {
     Obj *obj;
@@ -144,12 +144,12 @@ s32 gpiProcessGetInfo(Ctx **ctx, Req *req, const char *src) {
     if (gpiCheckForError(ctx, src, 1) != 0) {
         return 4;
     }
-    if (strncmp(src, data_ov123_020da9ec, 4) != 0) {
+    if (strncmp(src, kGpKeyPi, 4) != 0) {
         gpiSetError(ctx, 1, data_ov123_020da9f4);
         gpiCallErrorCallback(ctx, 3, 1);
         return 3;
     }
-    if (gpiValueForKey(src, data_ov123_020da7bc, buf, 0x40) == 0) {
+    if (gpiValueForKey(src, kGpKeyProfileid2, buf, 0x40) == 0) {
         gpiSetError(ctx, 1, data_ov123_020da9f4);
         gpiCallErrorCallback(ctx, 3, 1);
         return 3;
@@ -169,49 +169,49 @@ s32 gpiProcessGetInfo(Ctx **ctx, Req *req, const char *src) {
         info.e = strs.e;
         info.g = g;
         info.f = strs.f;
-        if (gpiValueForKey(src, data_ov123_020da808, info.a, 0x1f) == 0) {
+        if (gpiValueForKey(src, kGpKeyNick, info.a, 0x1f) == 0) {
             info.a[0] = 0;
         }
-        if (gpiValueForKey(src, data_ov123_020da810, info.b, 0x15) == 0) {
+        if (gpiValueForKey(src, kGpKeyUniquenick2, info.b, 0x15) == 0) {
             info.b[0] = 0;
         }
-        if (gpiValueForKey(src, data_ov123_020da820, info.c, 0x33) == 0) {
+        if (gpiValueForKey(src, kGpKeyEmail, info.c, 0x33) == 0) {
             info.c[0] = 0;
         }
-        if (gpiValueForKey(src, data_ov123_020da834, info.d, 0x1f) == 0) {
+        if (gpiValueForKey(src, kGpKeyFirstname, info.d, 0x1f) == 0) {
             info.d[0] = 0;
         }
-        if (gpiValueForKey(src, data_ov123_020da840, info.e, 0x1f) == 0) {
+        if (gpiValueForKey(src, kGpKeyLastname, info.e, 0x1f) == 0) {
             info.e[0] = 0;
         }
-        if (gpiValueForKey(src, data_ov123_020da8a0, buf, 0x40) == 0) {
+        if (gpiValueForKey(src, kGpKeyIcquin, buf, 0x40) == 0) {
             info.n18 = -1;
         } else {
             info.n18 = atol(buf);
         }
-        if (gpiValueForKey(src, data_ov123_020da84c, info.g, 0x4c) == 0) {
+        if (gpiValueForKey(src, kGpKeyHomepage, info.g, 0x4c) == 0) {
             info.g[0] = 0;
         }
-        if (gpiValueForKey(src, data_ov123_020da858, info.s1c, 0xb) == 0) {
+        if (gpiValueForKey(src, kGpKeyZipcode, info.s1c, 0xb) == 0) {
             info.s1c[0] = 0;
         }
-        if (gpiValueForKey(src, data_ov123_020da87c, info.s27, 3) == 0) {
+        if (gpiValueForKey(src, kGpKeyCountrycode, info.s27, 3) == 0) {
             info.s27[0] = 0;
         }
-        if (gpiValueForKey(src, data_ov123_020daa40, buf, 0x40) == 0) {
+        if (gpiValueForKey(src, kGpKeyLon, buf, 0x40) == 0) {
             info.f2c = 0;
         } else {
             info.f2c = atof(buf);
         }
-        if (gpiValueForKey(src, data_ov123_020daa48, buf, 0x40) == 0) {
+        if (gpiValueForKey(src, kGpKeyLat, buf, 0x40) == 0) {
             info.f30 = 0;
         } else {
             info.f30 = atof(buf);
         }
-        if (gpiValueForKey(src, data_ov123_020daa50, info.s34, 0x80) == 0) {
+        if (gpiValueForKey(src, kGpKeyLoc, info.s34, 0x80) == 0) {
             info.s34[0] = 0;
         }
-        if (gpiValueForKey(src, data_ov123_020da7ec, buf, 0x40) == 0) {
+        if (gpiValueForKey(src, kGpKeyBirthday, buf, 0x40) == 0) {
             info.nB4 = 0;
             info.nB8 = 0;
             info.nBC = 0;
@@ -221,7 +221,7 @@ s32 gpiProcessGetInfo(Ctx **ctx, Req *req, const char *src) {
                 return r;
             }
         }
-        if (gpiValueForKey(src, data_ov123_020da898, buf, 0x40) == 0) {
+        if (gpiValueForKey(src, kGpKeySex, buf, 0x40) == 0) {
             info.nC0 = 0x502;
         } else if (buf[0] == '0') {
             info.nC0 = 0x500;
@@ -230,60 +230,60 @@ s32 gpiProcessGetInfo(Ctx **ctx, Req *req, const char *src) {
         } else {
             info.nC0 = 0x502;
         }
-        if (gpiValueForKey(src, data_ov123_020daa58, buf, 0x40) == 0) {
+        if (gpiValueForKey(src, kGpKeyPmask, buf, 0x40) == 0) {
             info.nC4 = -1;
         } else {
             info.nC4 = atol(buf);
         }
-        if (gpiValueForKey(src, data_ov123_020da8e0, info.f, 0x33) == 0) {
+        if (gpiValueForKey(src, kGpKeyAim, info.f, 0x33) == 0) {
             info.f[0] = 0;
         }
-        if (gpiValueForKey(src, data_ov123_020da8e8, buf, 0x40) == 0) {
+        if (gpiValueForKey(src, kGpKeyPic, buf, 0x40) == 0) {
             info.nCC = 0;
         } else {
             info.nCC = atol(buf);
         }
-        if (gpiValueForKey(src, data_ov123_020da8f0, buf, 0x40) == 0) {
+        if (gpiValueForKey(src, kGpKeyOcc, buf, 0x40) == 0) {
             info.nD0 = 0;
         } else {
             info.nD0 = atol(buf);
         }
-        if (gpiValueForKey(src, data_ov123_020da8f8, buf, 0x40) == 0) {
+        if (gpiValueForKey(src, kGpKeyInd, buf, 0x40) == 0) {
             info.nD4 = 0;
         } else {
             info.nD4 = atol(buf);
         }
-        if (gpiValueForKey(src, data_ov123_020da900, buf, 0x40) == 0) {
+        if (gpiValueForKey(src, kGpKeyInc, buf, 0x40) == 0) {
             info.nD8 = 0;
         } else {
             info.nD8 = atol(buf);
         }
-        if (gpiValueForKey(src, data_ov123_020da908, buf, 0x40) == 0) {
+        if (gpiValueForKey(src, kGpKeyMar, buf, 0x40) == 0) {
             info.nDC = 0;
         } else {
             info.nDC = atol(buf);
         }
-        if (gpiValueForKey(src, data_ov123_020da910, buf, 0x40) == 0) {
+        if (gpiValueForKey(src, kGpKeyChc, buf, 0x40) == 0) {
             info.nE0 = 0;
         } else {
             info.nE0 = atol(buf);
         }
-        if (gpiValueForKey(src, data_ov123_020da918, buf, 0x40) == 0) {
+        if (gpiValueForKey(src, kGpKeyI1, buf, 0x40) == 0) {
             info.nE4 = 0;
         } else {
             info.nE4 = atol(buf);
         }
-        if (gpiValueForKey(src, data_ov123_020daa60, buf, 0x40) == 0) {
+        if (gpiValueForKey(src, kGpKeyO1, buf, 0x40) == 0) {
             info.nE8 = 0;
         } else {
             info.nE8 = atol(buf);
         }
-        if (gpiValueForKey(src, data_ov123_020daa68, buf, 0x40) == 0) {
+        if (gpiValueForKey(src, kGpKeyConn, buf, 0x40) == 0) {
             info.nEC = 0;
         } else {
             info.nEC = atol(buf);
         }
-        if (gpiValueForKey(src, data_ov123_020daa70, buf, 0x40) == 0) {
+        if (gpiValueForKey(src, kGpKeySig, buf, 0x40) == 0) {
             gpiSetError(ctx, 1, data_ov123_020da9f4);
             gpiCallErrorCallback(ctx, 3, 1);
             return 3;

@@ -1,3 +1,4 @@
+#include "game_state.h"
 #include "m2c.h"
 
 void OS_SleepThread(s32);
@@ -62,49 +63,12 @@ void PutBtlResult(void);
 void StopMovingGame(void);
 void EndScriptRoutine(void);
 
-typedef struct {
-    u8 pad0[0x210];
-    u32 a : 14;
-    u32 b : 14;
-    u32 c : 4;
-    u8 pad1[0x2d0 - 0x214];
-} Unit;
-typedef struct {
-    u8 pad0[0x28];
-    Unit *units;
-} Glob;
-typedef struct {
-    u8 pad0[0x14];
-    u32 lo : 8;
-    u32 idx : 4;
-    u32 hi : 20;
-    u8 pad1[0x3a - 0x18];
-    s16 h3a;
-    u8 pad2[0x40 - 0x3c];
-    s32 w40;
-    s32 w44;
-    s32 w48;
-    u8 pad3[0xd0 - 0x4c];
-    u32 f0 : 5;
-    u32 f5 : 1;
-    u32 f6 : 7;
-    u32 f13 : 4;
-    u32 f17 : 15;
-    u32 step : 16;
-    u32 stepHi : 16;
-    u8 padD8[0x688];
-    u32 b0 : 1;
-    u32 brest : 31;
-} SceneWork;
-extern SceneWork *data_ov000_02051548;
-extern Glob *data_0203673c;
-
 void Scenario0_Main(void) {
     s32 i;
     s16 loc;
 
     for (;;) {
-        switch (data_ov000_02051548->step) {
+        switch (gBattle->step) {
             default:
                 EventDurringTitle(0);
             case 0:
@@ -120,8 +84,8 @@ void Scenario0_Main(void) {
                 SetShisetuLevel(6, 0);
                 SetShisetuLevel(7, 2);
                 SetShisetuLevel(8, 0);
-                data_0203673c->units[data_ov000_02051548->idx].a = 100;
-                data_0203673c->units[data_ov000_02051548->idx].b = 100;
+                gGameData->nations[gBattle->myNation].gaia  = 100;
+                gGameData->nations[gBattle->myNation].trent = 100;
                 for (i = 0; i < 0x100; i++) {
                     GettingItemOne(i, 0x63);
                 }
@@ -139,7 +103,7 @@ void Scenario0_Main(void) {
                 SetUpSallyForCharNo(0, 2);
                 SetUpSallyForCharNo(1, 2);
                 Routine_SetEvPosMode(2);
-                data_ov000_02051548->f13 = 7;
+                gBattle->mode_D0_13 = 7;
                 SelectCarisumaChar();
                 Routine_KyotenChange(1);
                 ObjSet_allclear();
@@ -188,7 +152,7 @@ void Scenario0_Main(void) {
                 InitResultData();
                 SetDropItemByNO(1);
                 SetRoutineByCallGodBeast(Scenario0_OnGodBeastCalled);
-                data_ov000_02051548->w48 = 0;
+                gBattle->scriptVar2 = 0;
                 HpBar_Status_IconON();
                 SetLogicNoForCreateUnit(0, 7, 0, 2);
                 Routine_BattleStart();
@@ -206,10 +170,10 @@ void Scenario0_Main(void) {
                 SetShisetuLevel(7, 2);
                 cameraTargetIconOFF();
                 cameraTargetIconON();
-                data_ov000_02051548->w40 = 0;
+                gBattle->scriptVar0 = 0;
                 EventDurringTitle(6);
             case 6:
-                data_ov000_02051548->w44 = 0;
+                gBattle->scriptVar1 = 0;
                 EventDurringTitle(5);
             case 5:
                 ObjSet(0, 0x1C, 1, 0x107);
@@ -223,16 +187,16 @@ void Scenario0_Main(void) {
                 EventDurringTitle(2);
             case 2:
                 WaitSyncCounterTouch(0xF0);
-                data_ov000_02051548->w44 = data_ov000_02051548->w44 + 1;
-                if (data_ov000_02051548->w44 == 10) {
-                    data_ov000_02051548->step = 4;
+                gBattle->scriptVar1 += 1;
+                if (gBattle->scriptVar1 == 10) {
+                    gBattle->step = 4;
                     continue;
                 }
-                if (data_ov000_02051548->w48 == 1) {
-                    data_ov000_02051548->step = 7;
+                if (gBattle->scriptVar2 == 1) {
+                    gBattle->step = 7;
                     continue;
                 }
-                if (data_ov000_02051548->w44 == 2 && data_ov000_02051548->w40 == 0) {
+                if (gBattle->scriptVar1 == 2 && gBattle->scriptVar0 == 0) {
                     Routine_FadeOutAllWithUpDown(2);
                     PutAreaMapUP_LCD();
                     Routine_FadeInAllWithUpDown(2);
@@ -240,14 +204,14 @@ void Scenario0_Main(void) {
                 EventDurringTitle(3);
             case 3:
                 WaitSyncCounterTouch(0xF0);
-                data_ov000_02051548->step = 5;
+                gBattle->step = 5;
                 continue;
             case 4:
-                data_ov000_02051548->w40 = data_ov000_02051548->w40 + 1;
-                if (data_ov000_02051548->w40 == 10) {
-                    data_ov000_02051548->step = 7;
+                gBattle->scriptVar0 += 1;
+                if (gBattle->scriptVar0 == 10) {
+                    gBattle->step = 7;
                 } else {
-                    data_ov000_02051548->step = 6;
+                    gBattle->step = 6;
                 }
                 continue;
             case 7:
@@ -259,8 +223,8 @@ void Scenario0_Main(void) {
                 SetScenarioNoForResult(1);
                 PutBtlResult();
                 StopMovingGame();
-                data_ov000_02051548->h3a = 2;
-                data_ov000_02051548->b0  = 0;
+                gBattle->nextScenarioNo = 2;
+                gBattle->scriptAwake    = 0;
                 OS_SleepThread(0);
                 EndScriptRoutine();
                 continue;

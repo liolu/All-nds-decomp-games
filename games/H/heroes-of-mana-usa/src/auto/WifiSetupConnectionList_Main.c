@@ -1,9 +1,9 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK WifiSetupConnectionList_CheckButtons();                      /* extern */
-M2C_UNK WifiSetupConnectionList_Update();                      /* extern */
-M2C_UNK WifiSetupConnectionList_HandleInput();                      /* extern */
+s32 WifiSetupConnectionList_CheckButtons();
+s32 WifiSetupConnectionList_Update();
+s32 WifiSetupConnectionList_HandleInput();
 
 void WifiSetupConnectionList_Main(void) {
     WifiSetupConnectionList_HandleInput();

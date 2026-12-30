@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-extern M2C_UNK data_ov004_020cf950;
+extern M2C_UNK gBattleUnitPoolClass;
 
-M2C_UNK *BattleUnitPool_GetStaticClassSlot(void) {
-    return &data_ov004_020cf950;
+s32 *BattleUnitPool_GetStaticClassSlot(void) {
+    return &gBattleUnitPoolClass;
 }

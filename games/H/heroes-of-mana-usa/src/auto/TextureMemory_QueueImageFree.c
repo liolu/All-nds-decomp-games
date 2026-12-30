@@ -1,67 +1,67 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-typedef struct Ent {
-    u32 a;
-    u32 addr;
-    u32 c;
-} Ent;
+typedef struct Transfer {
+    u32 src;
+    u32 vramAddr;
+    u32 byteSize;
+} Transfer;
 
-typedef struct Blk {
-    u32 addr;
-    u32 size;
-} Blk;
+typedef struct FreeArea {
+    u32 vramAddr;
+    u32 byteSize;
+} FreeArea;
 
-typedef struct Pool {
-    u8 pad[0x10];
-    s32 n;
-    Ent *ents;
-    s32 cap;
-    s32 cnt;
-    Blk *blks;
-} Pool;
+typedef struct TextureMemory {
+    u8 pad_00[0x10];
+    s32 loadCount;
+    Transfer *loads;
+    s32 freeCapacity;
+    s32 freeCount;
+    FreeArea *freeAreas;
+} TextureMemory;
 
-Blk *MSL_OperatorNewArray(s32);
-void MSL_OperatorDeleteArray(Blk *);
+FreeArea *MSL_OperatorNewArray(s32);
+void MSL_OperatorDeleteArray(FreeArea *);
 
-void TextureMemory_QueueImageFree(Pool *p, u32 addr, u32 size) {
+void TextureMemory_QueueImageFree(TextureMemory *memory, u32 vramAddr, u32 byteSize) {
     s32 i;
-    Blk *nb;
-    Blk *b;
-    Blk *s;
-    Blk *d;
-    s32 cnt;
-    s32 newcap;
+    FreeArea *grown;
+    FreeArea *area;
+    FreeArea *from;
+    FreeArea *to;
+    s32 freeCount;
+    s32 newCapacity;
     s32 j;
 
-    if (size & 0x1F) {
-        size += 0x20 - (size & 0x1F);
+    if (byteSize & 0x1F) {
+        byteSize += 0x20 - (byteSize & 0x1F);
     }
-    for (i = 0; i < p->n; i++) {
-        if (p->ents[i].addr >= addr && p->ents[i].addr < addr + size) {
-            p->ents[i].addr = 0xF0000000;
+    for (i = 0; i < memory->loadCount; i++) {
+        if (memory->loads[i].vramAddr >= vramAddr && memory->loads[i].vramAddr < vramAddr + byteSize) {
+            memory->loads[i].vramAddr = 0xF0000000;
         }
     }
-    if (p->cap < p->cnt + 1) {
-        newcap = p->cap + (p->cap >> 1);
-        if (newcap <= p->cnt + 1) {
-            newcap = p->cnt + 1;
+    if (memory->freeCapacity < memory->freeCount + 1) {
+        newCapacity = memory->freeCapacity + (memory->freeCapacity >> 1);
+        if (newCapacity <= memory->freeCount + 1) {
+            newCapacity = memory->freeCount + 1;
         }
-        nb  = MSL_OperatorNewArray(newcap * 8);
-        cnt = p->cnt;
-        d   = nb;
-        s   = p->blks;
-        for (j = 0; j < cnt; j++) {
-            Blk *ss  = s++;
-            Blk *dd  = d++;
-            dd->addr = ss->addr;
-            dd->size = ss->size;
+        grown     = MSL_OperatorNewArray(newCapacity * 8);
+        freeCount = memory->freeCount;
+        to        = grown;
+        from      = memory->freeAreas;
+        for (j = 0; j < freeCount; j++) {
+            FreeArea *src_area = from++;
+            FreeArea *dst      = to++;
+            dst->vramAddr      = src_area->vramAddr;
+            dst->byteSize      = src_area->byteSize;
         }
-        MSL_OperatorDeleteArray(p->blks);
-        p->cap  = newcap;
-        p->blks = nb;
+        MSL_OperatorDeleteArray(memory->freeAreas);
+        memory->freeCapacity = newCapacity;
+        memory->freeAreas    = grown;
     }
-    b       = &p->blks[p->cnt++];
-    b->addr = addr;
-    b->size = size;
+    area           = &memory->freeAreas[memory->freeCount++];
+    area->vramAddr = vramAddr;
+    area->byteSize = byteSize;
 }

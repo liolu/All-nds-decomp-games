@@ -1,58 +1,35 @@
+#include "game_state.h"
 #include "m2c.h"
+#include "ov117_state.h"
 
-typedef struct {
-    u32 a : 1;
-    u32 b : 1;
-    u32 c : 1;
-    u32 id : 9;
-    u32 rest : 20;
-    u32 pad;
-} E8;
+extern MemoCharacterRowRaw sMemoCharacterList[];
+extern MemoCharacterRowRaw sMemoCharacterListSource[];
 
-typedef struct {
-    u16 a : 1;
-    u16 b : 1;
-    u16 id : 10;
-    u16 c : 4;
-} E2;
-
-typedef struct {
-    u8 p0;
-    u8 p1;
-    u8 kind;
-    u8 p3[5];
-} T8;
-
-extern u8 *data_0203673c;
-extern T8 data_ov117_020ed4f0[];
-extern E8 data_ov117_020f1d5c[];
-extern E8 data_ov117_020f207c[];
-
-void Memo_MarkCharacterRead(s32 arg0) {
+void Memo_MarkCharacterRead(s32 characterId) {
     s32 i;
-    E8 *p;
-    E8 *q;
+    MemoCharacterRowRaw *source;
+    MemoCharacterRowRaw *row;
     s32 j;
-    s32 o;
+    s32 offset;
     s32 k;
-    p = data_ov117_020f207c;
-    for (i = 0; i < 0x64; i++, p++) {
-        if (p->b != 0 && arg0 == p->id) {
-            p->a = 0;
+    source = sMemoCharacterListSource;
+    for (i = 0; i < 0x64; i++, source++) {
+        if (source->isValid != 0 && characterId == source->id) {
+            source->isNew = 0;
         }
     }
-    q = data_ov117_020f1d5c;
-    for (j = 0; j < 0x64; j++, q++) {
-        if (q->b != 0 && arg0 == q->id) {
-            q->a = 0;
+    row = sMemoCharacterList;
+    for (j = 0; j < 0x64; j++, row++) {
+        if (row->isValid != 0 && characterId == row->id) {
+            row->isNew = 0;
         }
     }
-    for (k = 0, o = k; k < 0xF0; k++, o += 2) {
-        E2 *e = (E2 *) (*(u8 **) (data_0203673c + 0x2C) + 0xAC8 + o);
-        if (e->a != 0 && !(e->c & 1)) {
-            u32 id = e->id;
-            if (data_ov117_020ed4f0[id].kind == 0 && id == arg0) {
-                e->b = 0;
+    for (k = 0, offset = k; k < 0xF0; k++, offset += 2) {
+        EncyclopediaEntry *entry = (EncyclopediaEntry *) ((u8 *) gGameData->save->encyclopedia + offset);
+        if (entry->unk_0_0 != 0 && !(entry->unk_0_12 & 1)) {
+            u32 id = entry->idx;
+            if (gMemoProfileTable[id].kind == 0 && id == characterId) {
+                entry->unk_0_1 = 0;
             }
         }
     }

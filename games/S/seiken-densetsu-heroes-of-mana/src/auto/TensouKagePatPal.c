@@ -18,32 +18,30 @@ void TensouKagePatPal(s32 idx) {
     u8 *p9;
     u32 area;
 
-    *(void **) ((u8 *) &data_ov003_020ac750[0].buf + idx * 0x110) =
-        OS_AllocFromHeap(0, -1, data_ov003_020ac750[idx].size + 0xC);
-    ReadAnaFileOfsSize(
-        *(s32 *) (data_ov003_020ac750[idx].pat + 4) +
-            (*(u32 *) (*(u8 **) (data_ov003_020ac750[idx].pat + 0xC) + data_ov003_020ac750[idx].oc * 4 + 4) & 0xFFFFFF),
-        data_ov003_020ac750[idx].buf, data_ov003_020ac750[idx].size + 0xC);
-    pal = data_ov003_020ac750[idx].palno2 = SearchTexPalMap(*(u32 *) (data_ov003_020ac750[idx].pal + 8) >> 5);
+    *(void **) ((u8 *) &gKageTextures[0].buf + idx * 0x110) = OS_AllocFromHeap(0, -1, gKageTextures[idx].size + 0xC);
+    ReadAnaFileOfsSize(*(s32 *) (gKageTextures[idx].pat + 4) +
+                           (*(u32 *) (*(u8 **) (gKageTextures[idx].pat + 0xC) + gKageTextures[idx].oc * 4 + 4) & 0xFFFFFF),
+                       gKageTextures[idx].buf, gKageTextures[idx].size + 0xC);
+    pal = gKageTextures[idx].palno2 = SearchTexPalMap(*(u32 *) (gKageTextures[idx].pal + 8) >> 5);
 
-    data_ov003_020ac750[idx].palno = pal;
-    data_ov003_020ac750[idx].area  = GetTexArea(data_ov003_020ac750[idx].size);
+    gKageTextures[idx].palno = pal;
+    gKageTextures[idx].area  = GetTexArea(gKageTextures[idx].size);
     GX_BeginLoadTex();
-    p9                           = data_ov003_020ac750[idx].buf;
-    data_ov003_020ac750[idx].w   = *(u16 *) p9;
-    data_ov003_020ac750[idx].h   = *(u16 *) (p9 + 2);
-    data_ov003_020ac750[idx].h88 = *(u16 *) (p9 + 4);
-    data_ov003_020ac750[idx].h8a = *(u16 *) (p9 + 6);
-    data_ov003_020ac750[idx].h8c = *(u16 *) (p9 + 8);
-    data_ov003_020ac750[idx].h8e = *(u16 *) (p9 + 0xA);
+    p9                     = gKageTextures[idx].buf;
+    gKageTextures[idx].w   = *(u16 *) p9;
+    gKageTextures[idx].h   = *(u16 *) (p9 + 2);
+    gKageTextures[idx].h88 = *(u16 *) (p9 + 4);
+    gKageTextures[idx].h8a = *(u16 *) (p9 + 6);
+    gKageTextures[idx].h8c = *(u16 *) (p9 + 8);
+    gKageTextures[idx].h8e = *(u16 *) (p9 + 0xA);
     DC_FlushAll();
-    area = data_ov003_020ac750[idx].w * data_ov003_020ac750[idx].h;
-    GX_LoadTex(p9 + 0xC, data_ov003_020ac750[idx].area, (s32) (area + (area >> 31)) >> 1);
-    if (data_ov003_020ac750[idx].buf != 0) {
-        OS_FreeToHeap(0, -1, data_ov003_020ac750[idx].buf);
-        data_ov003_020ac750[idx].buf = 0;
+    area = gKageTextures[idx].w * gKageTextures[idx].h;
+    GX_LoadTex(p9 + 0xC, gKageTextures[idx].area, (s32) (area + (area >> 31)) >> 1);
+    if (gKageTextures[idx].buf != 0) {
+        OS_FreeToHeap(0, -1, gKageTextures[idx].buf);
+        gKageTextures[idx].buf = 0;
     }
     GX_EndLoadTex();
-    SetTexPaletteData(*(s32 *) (data_ov003_020ac750[idx].pal + 4), data_ov003_020ac750[idx].palno,
-                      *(s32 *) (data_ov003_020ac750[idx].pal + 8), 0);
+    SetTexPaletteData(*(s32 *) (gKageTextures[idx].pal + 4), gKageTextures[idx].palno, *(s32 *) (gKageTextures[idx].pal + 8),
+                      0);
 }

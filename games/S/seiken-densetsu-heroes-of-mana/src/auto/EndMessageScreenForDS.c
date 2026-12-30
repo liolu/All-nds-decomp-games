@@ -42,9 +42,9 @@ typedef struct {
     u32 r : 19;
 } K;
 
-extern G *data_ov000_0204d470;
-extern K *data_ov000_0204d468;
-extern H *data_ov000_0204d46c;
+extern G *gMessage;
+extern K *gBattle;
+extern H *gDisplay;
 void MIi_CpuClear16(s32, void *, s32);
 void DeleteNameByNoAnimeObj(s32, s32);
 void deleteUseStringSt(s32);
@@ -56,33 +56,33 @@ static inline void clrbit(u32 *bits, u32 n) {
 void EndMessageScreenForDS(s32 idx) {
     s32 i;
     u32 acc;
-    if (data_ov000_0204d470 != 0 && data_ov000_0204d470->s[idx].act) {
-        MIi_CpuClear16(0, data_ov000_0204d470->s[idx].buf, 0x800);
-        if (!data_ov000_0204d470->f2) {
+    if (gMessage != 0 && gMessage->s[idx].act) {
+        MIi_CpuClear16(0, gMessage->s[idx].buf, 0x800);
+        if (!gMessage->f2) {
             DeleteNameByNoAnimeObj(idx, 0);
             DeleteNameByNoAnimeObj(idx, 1);
         }
-        data_ov000_0204d470->s[idx].act = 0;
-        if (!data_ov000_0204d470->f2) {
+        gMessage->s[idx].act = 0;
+        if (!gMessage->f2) {
             if (idx == 0) {
-                if (data_ov000_0204d468 == 0 || !data_ov000_0204d468->b12) {
-                    data_ov000_0204d46c->r[idx].h154 &= ~2;
+                if (gBattle == 0 || !gBattle->b12) {
+                    gDisplay->r[idx].h154 &= ~2;
                 } else {
                     *(u16 *) 0x400000A = (*(u16 *) 0x400000A & 0x43) | 0x304 | 0x400;
                 }
-                *(u32 *) 0x4000000 = (*(u32 *) 0x4000000 & ~0x1F00) | (data_ov000_0204d46c->r[idx].h154 << 8);
+                *(u32 *) 0x4000000 = (*(u32 *) 0x4000000 & ~0x1F00) | (gDisplay->r[idx].h154 << 8);
             } else {
-                *(u32 *) 0x4001000 = (*(u32 *) 0x4001000 & ~0x1F00) | (data_ov000_0204d46c->r[idx].h154 << 8);
+                *(u32 *) 0x4001000 = (*(u32 *) 0x4001000 & ~0x1F00) | (gDisplay->r[idx].h154 << 8);
             }
         }
         deleteUseStringSt(idx);
-        for (i = 0; i < data_ov000_0204d470->s[idx].n;) {
-            Scr *sp = &data_ov000_0204d470->s[idx];
+        for (i = 0; i < gMessage->s[idx].n;) {
+            Scr *sp = &gMessage->s[idx];
             clrbit(sp->bits, i + sp->a);
             i = (u16) (i + 1);
         }
-        ((Scr *) ((u8 *) data_ov000_0204d470 + (u32) idx * 0xd0))->n = 0;
-        ((Scr *) ((u8 *) data_ov000_0204d470 + (u32) idx * 0xd0))->w4 &= ~1;
-        data_ov000_0204d470->f5 = 0;
+        ((Scr *) ((u8 *) gMessage + (u32) idx * 0xd0))->n = 0;
+        ((Scr *) ((u8 *) gMessage + (u32) idx * 0xd0))->w4 &= ~1;
+        gMessage->f5 = 0;
     }
 }

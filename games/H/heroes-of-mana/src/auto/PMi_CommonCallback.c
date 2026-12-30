@@ -1,22 +1,11 @@
 #include "m2c.h"
-typedef struct {
-    u16 done;
-    u16 pad[3];
-} RegA;
+#include "system_state.h"
 typedef struct {
     u16 *buffer;
     u32 pad;
 } RegB;
-typedef struct {
-    u8 pad[4];
-    s32 f4;
-    s32 f8;
-    u8 pad2[0x18];
-    u32 *f24;
-} PmSt;
-extern RegA data_0203a6ac[5];
 extern RegB data_0203a6b0[5];
-extern PmSt data_0203a66c;
+extern PMWork PMi_Work;
 void PMi_CallCallbackAndUnlock(u32 result);
 void PMi_CommonCallback(u32 tag, u32 data, s32 err) {
     u16 command;
@@ -34,15 +23,15 @@ void PMi_CommonCallback(u32 tag, u32 data, s32 err) {
         if (buf) {
             *buf = value;
         }
-        data_0203a6ac[index].done = 1;
-        result                    = 0;
+        PMi_ReadRegisterWork[index].done = 1;
+        result                           = 0;
     } else if (command == 0x60) {
-        data_0203a66c.f4 = 1;
+        PMi_Work.sleepStartDone = 1;
     } else if (command == 0x62) {
-        data_0203a66c.f8 = 1;
+        PMi_Work.lcdPowerDone = 1;
     } else if (command == 0x67) {
-        if (data_0203a66c.f24) {
-            *data_0203a66c.f24 = result;
+        if (PMi_Work.work) {
+            *PMi_Work.work = result;
         }
         result = 0;
     }

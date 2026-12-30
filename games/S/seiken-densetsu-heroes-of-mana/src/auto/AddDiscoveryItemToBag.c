@@ -1,42 +1,38 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
-typedef struct {
-    u16 id : 9;
-    u16 cnt : 7;
-} E;
-extern u8 *data_02038538;
 
 void AddDiscoveryItemToBag(u8 *bag) {
     s32 k;
     s32 j;
     u32 id;
-    E *pe;
-    u8 *base;
-    E *e;
-    E *pe2;
-    u8 *base2;
+    ItemSlot *pe;
+    Nation *nation;
+    ItemSlot *e;
+    ItemSlot *pe2;
+    Nation *nation2;
     s32 j2;
     for (k = 0; k < 4; k++) {
         id = bag[k + 8];
         if (id != 0) {
-            base = *(u8 **) (data_02038538 + 0x28);
-            pe   = (E *) (base + 0x10);
+            nation = gGameData->nations;
+            pe     = nation->items;
             for (j = 0; j < 0x100; j++, pe++) {
-                if (id == pe->id) {
-                    e = (E *) (base + 0x10) + j;
-                    if (e->cnt < 99) {
-                        e->cnt = e->cnt + 1;
+                if (id == pe->itemId) {
+                    e = nation->items + j;
+                    if (e->quantity < 99) {
+                        e->quantity += 1;
                     }
                     break;
                 }
             }
             if (j == 0x100) {
-                base2 = *(u8 **) (data_02038538 + 0x28);
-                pe2   = (E *) (base2 + 0x10);
+                nation2 = gGameData->nations;
+                pe2     = nation2->items;
                 for (j2 = 0; j2 < 0x100; j2++, pe2++) {
-                    if (pe2->cnt == 0) {
-                        ((E *) (base2 + 0x10))[j2].id                            = id;
-                        ((E *) (*(u8 **) (data_02038538 + 0x28) + 0x10))[j2].cnt = 1;
+                    if (pe2->quantity == 0) {
+                        nation2->items[j2].itemId              = id;
+                        gGameData->nations->items[j2].quantity = 1;
                         break;
                     }
                 }

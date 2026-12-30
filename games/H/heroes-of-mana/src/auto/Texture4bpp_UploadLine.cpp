@@ -2,7 +2,7 @@
 
 extern "C" s32 Texture4bpp_CalcPixelAddr(void *, s32, s32);
 
-struct VA {
+struct Texture {
     virtual void f0();
     virtual void f1();
     virtual void f2();
@@ -22,11 +22,11 @@ struct VA {
     virtual void f16();
     virtual void f17();
     virtual void f18();
-    virtual void f19(s32, s32, s32);
-    u8 pad[0x38];
-    s32 f3c;
+    virtual void QueueUpload(s32, s32, s32);
+    u8 unk_04[0x38];
+    s32 bytesPerLine;
 };
 
-extern "C" void Texture4bpp_UploadLine(VA *arg0, s32 arg1, s32 arg2) {
-    arg0->f19(arg2, Texture4bpp_CalcPixelAddr(arg0, 0, arg1), arg0->f3c);
+extern "C" void Texture4bpp_UploadLine(Texture *texture, s32 y, s32 src) {
+    texture->QueueUpload(src, Texture4bpp_CalcPixelAddr(texture, 0, y), texture->bytesPerLine);
 }

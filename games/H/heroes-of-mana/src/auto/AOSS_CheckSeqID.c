@@ -1,35 +1,35 @@
 /* compiler: 1.2/sp2p3 -thumb */
 #include "m2c.h"
 
-s32 AOSS_Memcmp(u8 *, M2C_UNK, s32);        /* extern */
-extern u8 data_ov123_020e20b8;
+s32 AOSS_Memcmp(u8 *, s32, s32);
+extern u8 sAossApMac;
 
-s32 AOSS_CheckSeqID(s32 arg0, M2C_UNK arg1) {
-    s32 var_r4;
-    s32 var_r6;
-    s32 var_r5;
-    u8 *var_r3;
+s32 AOSS_CheckSeqID(s32 packetType, s32 seqId) {
+    s32 result;
+    s32 i;
+    s32 found;
+    u8 *storedSeqId;
 
-    var_r4 = 0;
-    var_r5 = 0;
-    var_r6 = 0;
-    var_r3 = &data_ov123_020e20b8;
+    result      = 0;
+    found       = 0;
+    i           = 0;
+    storedSeqId = &sAossApMac;
 loop_1:
-    if (*var_r3 != 0) {
-        var_r5 = 1;
+    if (*storedSeqId != 0) {
+        found = 1;
     } else {
-        var_r3 += 1;
-        var_r6 += 1;
-        if (var_r6 < 6) {
+        storedSeqId += 1;
+        i += 1;
+        if (i < 6) {
             goto loop_1;
         }
     }
-    if (var_r5 != 0) {
-        if (AOSS_Memcmp(&data_ov123_020e20b8, arg1, 6) != 0) {
-            var_r4 = 1;
+    if (found != 0) {
+        if (AOSS_Memcmp(&sAossApMac, seqId, 6) != 0) {
+            result = 1;
         }
-    } else if (arg0 != 0x1000) {
-        var_r4 = 2;
+    } else if (packetType != 0x1000) {
+        result = 2;
     }
-    return var_r4;
+    return result;
 }

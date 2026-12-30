@@ -1,21 +1,18 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
-typedef struct {
-    u8 pad[0x60];
-    void *f60;
-} G;
+#include "ov123_state.h"
 typedef struct {
     u8 *f0;
     u8 *f4;
     u8 *f8;
 } R;
-extern G *data_ov123_020e45d0;
+extern TextBankManager *sTextBankManager;
 R *WifiSetupPool_Pop(void *);
 u8 *WifiSetupFile_Load(s32, s32 *, s32);
 
 R *WifiSetupText_LoadBank(s32 a) {
     s32 tmp;
-    R *r = WifiSetupPool_Pop(data_ov123_020e45d0->f60);
+    R *r = WifiSetupPool_Pop(sTextBankManager->freePool);
     u8 *t;
     r->f8 = WifiSetupFile_Load(a, &tmp, 4);
     t     = r->f8 + 0x20;

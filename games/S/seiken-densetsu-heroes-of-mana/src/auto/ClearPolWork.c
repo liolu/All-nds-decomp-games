@@ -1,17 +1,18 @@
 /* compiler: 1.2/sp3 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-M2C_UNK ClearPolWorkOnMDA(void *);                /* extern */
-extern void *data_ov000_0204d468;
+s32 ClearPolWorkOnMDA(void *);
 
 void ClearPolWork(void) {
-    void *var_r4;
+    PlacedModelNode *model;
 
-    var_r4 = M2C_FIELD(data_ov000_0204d468, void **, 0x2CC);
-loop_1:
-    if (var_r4 != NULL) {
-        ClearPolWorkOnMDA(var_r4);
-        var_r4 = M2C_FIELD(var_r4, void **, 0xC);
-        goto loop_1;
+    model = gBattle->modelList;
+    for (;;) {
+        if (model == NULL) {
+            break;
+        }
+        ClearPolWorkOnMDA(model);
+        model = model->next;
     }
 }

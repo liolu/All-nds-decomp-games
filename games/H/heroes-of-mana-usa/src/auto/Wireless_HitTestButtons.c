@@ -1,27 +1,28 @@
 #include "m2c.h"
 
 typedef struct {
-    u16 x;
-    u16 y;
-    u8 w;
-    u8 h;
-    u16 k;
-    u32 mask;
-    s32 val;
-} R;
-extern R data_ov121_020f4380[];
+    u16 left;
+    u16 top;
+    u8 width;
+    u8 height;
+    u16 buttonGroup;
+    u32 modeMask;
+    s32 buttonId;
+} ButtonRect;
+extern ButtonRect gWirelessButtonTable[];
 
-s32 Wireless_HitTestButtons(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
-    for (; arg2 < arg3; arg2++) {
-        u16 x  = data_ov121_020f4380[arg2].x;
-        u8 w   = data_ov121_020f4380[arg2].w;
-        u16 k  = data_ov121_020f4380[arg2].k;
-        u8 h   = data_ov121_020f4380[arg2].h;
-        s32 x2 = x + w;
-        u16 y  = data_ov121_020f4380[arg2].y;
-        s32 y2 = y + h;
-        if (arg4 == k && (arg5 & data_ov121_020f4380[arg2].mask) && arg0 > x && arg0 < x2 && arg1 > y && arg1 < y2) {
-            return data_ov121_020f4380[arg2].val;
+s32 Wireless_HitTestButtons(s32 touchX, s32 touchY, s32 firstIndex, s32 endIndex, s32 group, s32 modeMask) {
+    for (; firstIndex < endIndex; firstIndex++) {
+        u16 left        = gWirelessButtonTable[firstIndex].left;
+        u8 width        = gWirelessButtonTable[firstIndex].width;
+        u16 buttonGroup = gWirelessButtonTable[firstIndex].buttonGroup;
+        u8 height       = gWirelessButtonTable[firstIndex].height;
+        s32 right       = left + width;
+        u16 top         = gWirelessButtonTable[firstIndex].top;
+        s32 bottom      = top + height;
+        if (group == buttonGroup && (modeMask & gWirelessButtonTable[firstIndex].modeMask) && touchX > left &&
+            touchX < right && touchY > top && touchY < bottom) {
+            return gWirelessButtonTable[firstIndex].buttonId;
         }
     }
     return -1;

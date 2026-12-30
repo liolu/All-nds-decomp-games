@@ -1,18 +1,19 @@
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-M2C_UNK MSL_OperatorDelete(void *);                      /* extern */
-M2C_UNK SceneEvent_NoopHook(void *);                /* extern */
-extern M2C_UNK data_ov004_020ca524;
+s32 MSL_OperatorDelete(void *);
+s32 SceneEvent_NoopHook(void *);
+extern M2C_UNK gUnitMotionEventVtable;
 
-void *UnitMotionEvent_DeleteDtor(void *arg0) {
-    void **temp_r0;
+void *UnitMotionEvent_DeleteDtor(UnitMotionEvent *self) {
+    void **motion;
 
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &data_ov004_020ca524;
-    temp_r0                        = M2C_FIELD(arg0, void ***, 0x3C);
-    if (temp_r0 != NULL) {
-        (*(void (**)(void *))(*(u8 **) temp_r0 + 4))(temp_r0);
+    self->unk_0 = &gUnitMotionEventVtable;
+    motion      = ((void *) self->unk_3C);
+    if (motion != NULL) {
+        (*(void (**)(void *))(*(u8 **) motion + 4))(motion);
     }
-    SceneEvent_NoopHook(arg0);
-    MSL_OperatorDelete(arg0);
-    return arg0;
+    SceneEvent_NoopHook(self);
+    MSL_OperatorDelete(self);
+    return self;
 }

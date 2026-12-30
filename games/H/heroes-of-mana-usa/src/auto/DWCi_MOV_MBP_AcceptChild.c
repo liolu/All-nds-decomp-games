@@ -1,9 +1,6 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
-typedef struct {
-    u16 a[8];
-} T;
-extern T *data_ov123_020e46c8;
+#include "ov123_state.h"
 s32 MB_CommResponseRequest(s32, s32);
 s32 OS_DisableInterrupts(void);
 void OS_RestoreInterrupts(s32);
@@ -16,12 +13,12 @@ void DWCi_MOV_MBP_AcceptChild(s32 aid) {
     }
     mask = (u16) ~(1 << aid);
     en   = OS_DisableInterrupts();
-    data_ov123_020e46c8->a[1] &= mask;
-    data_ov123_020e46c8->a[2] &= mask;
-    data_ov123_020e46c8->a[3] &= mask;
-    data_ov123_020e46c8->a[4] &= mask;
-    data_ov123_020e46c8->a[5] &= mask;
-    data_ov123_020e46c8->a[6] &= mask;
+    sMbpState->state_arr[1] &= mask;
+    sMbpState->state_arr[2] &= mask;
+    sMbpState->state_arr[3] &= mask;
+    sMbpState->state_arr[4] &= mask;
+    sMbpState->state_arr[5] &= mask;
+    sMbpState->state_arr[6] &= mask;
     OS_RestoreInterrupts(en);
     MB_DisconnectChild(aid);
 }

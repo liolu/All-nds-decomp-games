@@ -1,17 +1,14 @@
 #include "m2c.h"
-typedef struct {
-    s32 a;
-    u16 b;
-} Ent8;
+#include "ov121_state.h"
 typedef struct {
     u8 pad[0x588];
-    Ent8 ent[4][8];
-} Blk;
-extern Blk data_ov121_020f1408;
-void Wireless_ClearPeerNameSprites(s32 arg0) {
+    WirelessNameSprite nameSprites[4][8];
+} PeerNameSpriteRows;
+extern PeerNameSpriteRows sWirelessPeerList;
+void Wireless_ClearPeerNameSprites(s32 row) {
     s32 i;
     for (i = 0; i < 8; i++) {
-        data_ov121_020f1408.ent[arg0][i].a = 0x200;
-        data_ov121_020f1408.ent[arg0][i].b = 0;
+        sWirelessPeerList.nameSprites[row][i].attr01 = 0x200;
+        sWirelessPeerList.nameSprites[row][i].attr2  = 0;
     }
 }

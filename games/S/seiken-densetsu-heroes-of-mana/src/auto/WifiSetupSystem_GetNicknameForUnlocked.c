@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK WifiSetup_GetOwnerNickname();                      /* extern */
+s32 WifiSetup_GetOwnerNickname();
 
 void WifiSetupSystem_GetNicknameForUnlocked(void) {
     WifiSetup_GetOwnerNickname();

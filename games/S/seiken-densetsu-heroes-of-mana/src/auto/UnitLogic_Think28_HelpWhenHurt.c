@@ -1,41 +1,37 @@
+#include "game_state.h"
 #include "m2c.h"
 
-s32 _s32_div_f(s32, u16);                        /* extern */
-s32 GetAooNoFromCharNo(M2C_UNK);                   /* extern */
-M2C_UNK changeOcc(M2C_UNK, void *, s32, M2C_UNK); /* extern */
-s32 distanceForBattle(s32, void *);               /* extern */
-M2C_UNK ReadySetUpWaza();                      /* extern */
-s32 GetEnemyInOneUnitSite(void *);                    /* extern */
+s32 GetAooNoFromCharNo(s32);
+s32 changeOcc(s32, Unit *, s32, s32);
+s32 distanceForBattle(s32, Unit *);
+s32 ReadySetUpWaza();
+s32 GetEnemyInOneUnitSite(Unit *);
 
-void UnitLogic_Think28_HelpWhenHurt(void *arg0) {
-    s32 var_r4;
-    void *temp_r1;
-    void *temp_r1_2;
+void UnitLogic_Think28_HelpWhenHurt(Unit *aoo) {
+    s32 targetNo;
+    UnitStatus *status;
 
     ReadySetUpWaza();
-    var_r4 = GetEnemyInOneUnitSite(arg0);
-    if (var_r4 == -1) {
-        temp_r1 = M2C_FIELD(arg0, void **, 0xE8);
-        if (_s32_div_f(M2C_FIELD(temp_r1, u16 *, 0x10) * 0x64, M2C_FIELD(temp_r1, u16 *, 0x12)) >= 0x50) {
+    targetNo = GetEnemyInOneUnitSite(aoo);
+    if (targetNo == -1) {
+        status = aoo->status;
+        if (status->hp * 100 / status->maxHp >= 0x50) {
             return;
         }
-        var_r4 = GetAooNoFromCharNo(1);
-        if (var_r4 == -1) {
-            var_r4 = GetAooNoFromCharNo(0xE);
-            if (var_r4 == -1) {
+        targetNo = GetAooNoFromCharNo(1);
+        if (targetNo == -1) {
+            targetNo = GetAooNoFromCharNo(0xE);
+            if (targetNo == -1) {
                 return;
             }
         }
-        goto block_6;
     }
-block_6:
-    if (distanceForBattle(var_r4, arg0) == 1) {
-        changeOcc(3, arg0, var_r4, 0);
+    if (distanceForBattle(targetNo, aoo) == 1) {
+        changeOcc(3, aoo, targetNo, 0);
         return;
     }
-    temp_r1_2 = M2C_FIELD(arg0, void **, 0xE8);
-    if (_s32_div_f(M2C_FIELD(temp_r1_2, u16 *, 0x10) * 0x64, M2C_FIELD(temp_r1_2, u16 *, 0x12)) >= 0x50) {
+    if (aoo->status->hp * 100 / aoo->status->maxHp >= 0x50) {
         return;
     }
-    changeOcc(6, arg0, var_r4, 0);
+    changeOcc(6, aoo, targetNo, 0);
 }

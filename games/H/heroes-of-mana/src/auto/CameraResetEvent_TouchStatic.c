@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK CameraResetEvent_GetStaticClassSlot();                      /* extern */
+s32 CameraResetEvent_GetStaticClassSlot();
 
 void CameraResetEvent_TouchStatic(void) {
     CameraResetEvent_GetStaticClassSlot();

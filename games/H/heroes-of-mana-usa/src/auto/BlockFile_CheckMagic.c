@@ -1,16 +1,14 @@
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-s32 BlockFile_CheckMagic(void *arg0, void *arg1) {
-    void *temp_r3;
+s32 BlockFile_CheckMagic(BlockFile *self, s8 *magic) {
+    u8 *header;
 
-    temp_r3 = M2C_FIELD(arg0, void **, 4);
-    if (temp_r3 == NULL) {
+    header = (u8 *) self->unk_4;
+    if (header == NULL) {
         return 0;
     }
-    if ((M2C_FIELD(temp_r3, u8 *, 0) == M2C_FIELD(arg1, s8 *, 0)) &&
-        (M2C_FIELD(temp_r3, u8 *, 1) == M2C_FIELD(arg1, s8 *, 1)) &&
-        (M2C_FIELD(temp_r3, u8 *, 2) == M2C_FIELD(arg1, s8 *, 2)) &&
-        (M2C_FIELD(temp_r3, u8 *, 3) == M2C_FIELD(arg1, s8 *, 3))) {
+    if ((header[0] == magic[0]) && (header[1] == magic[1]) && (header[2] == magic[2]) && (header[3] == magic[3])) {
         return 1;
     }
     return 0;

@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-M2C_UNK DeleteItemOne(M2C_UNK, M2C_UNK);      /* extern */
-M2C_UNK EquipItem(M2C_UNK, M2C_UNK);      /* extern */
+s32 DeleteItemOne(s32, s32);
+s32 EquipItem(s32, s32);
 
 void Scenario10_RemoveChar7ItemF4(void) {
     EquipItem(7, -1);

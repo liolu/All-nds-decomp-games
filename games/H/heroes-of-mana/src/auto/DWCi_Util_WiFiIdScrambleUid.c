@@ -6,8 +6,8 @@ typedef union {
     u8 b[8];
 } Code64;
 
-extern u8 data_ov123_020d5128[];
-extern u8 data_ov123_020d5120[];
+extern u8 kWifiIdNibbleTable[];
+extern u8 kWifiIdPermTable[];
 
 void MI_CpuCopy8(void *src, void *dst, u32 n);
 
@@ -23,11 +23,11 @@ u64 DWCi_Util_WiFiIdScrambleUid(u32 a, u32 b, u32 c, u32 d) {
     }
     for (i = 0; i < 5; i++) {
         t      = u.b[i];
-        u.b[i] = (data_ov123_020d5128[(t >> 4) & 0xF] << 4) | data_ov123_020d5128[t & 0xF];
+        u.b[i] = (kWifiIdNibbleTable[(t >> 4) & 0xF] << 4) | kWifiIdNibbleTable[t & 0xF];
     }
     MI_CpuCopy8(u.b, tmp, 8);
     for (i = 0; i < 5; i++) {
-        u.b[data_ov123_020d5120[i]] = tmp[i];
+        u.b[kWifiIdPermTable[i]] = tmp[i];
     }
     u.b[7] = 0;
     u.b[6] = 0;

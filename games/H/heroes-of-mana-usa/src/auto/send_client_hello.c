@@ -16,9 +16,9 @@ extern void set_random(u8 *dst, s32 len);
 extern void update_digest(u8 *ssl, u8 *buf, s32 len);
 extern u32 date2sec(void);
 extern void find_session_from_IP(u8 *ssl, s32 host, u16 port);
-extern s32 data_ov123_020d989c[];
-extern u8 *(*data_ov123_020df1c4)(u32 size);
-extern void (*data_ov123_020df1f0)(void *p);
+extern s32 kSslCipherSuites[];
+extern u8 *(*sCpsAlloc)(u32 size);
+extern void (*sCpsFree)(void *p);
 
 void send_client_hello(Conn *c) {
     u8 *s;
@@ -29,7 +29,7 @@ void send_client_hello(Conn *c) {
     s32 len;
 
     s   = c->ssl;
-    buf = data_ov123_020df1c4(0x98);
+    buf = sCpsAlloc(0x98);
     if (buf == NULL) {
         s[0x455] = 9;
         return;
@@ -57,8 +57,8 @@ void send_client_hello(Conn *c) {
     *p++ = 0;
     *p++ = 4;
     do {
-        *p++ = ((u16 *) data_ov123_020d989c)[i] >> 8;
-        *p++ = ((u16 *) data_ov123_020d989c)[i];
+        *p++ = ((u16 *) kSslCipherSuites)[i] >> 8;
+        *p++ = ((u16 *) kSslCipherSuites)[i];
         i++;
     } while (i < 2);
     p[0] = 1;
@@ -76,5 +76,5 @@ void send_client_hello(Conn *c) {
     buf[8] = len - 4;
     CPSi_TcpWrite2Raw(buf, len + 5, 0, 0, c);
     update_digest(s, buf + 5, len);
-    data_ov123_020df1f0(buf);
+    sCpsFree(buf);
 }

@@ -22,12 +22,12 @@ s32 DWCi_Http_GetBase64Entry(void *, const char *, char *, s32);
 s32 DWCi_Http_GetStringEntry(void *, const char *, char *, s32);
 s32 strtol(const char *, char **, s32);
 s32 strlen(const char *);
-extern Auth *data_ov123_020e1658;
-extern s32 data_ov123_020e1654;
+extern Auth *sAuthWork;
+extern s32 sIngamesnCheckResult;
 extern s32 errno;
-extern const char data_ov123_020dbf6c[];
-extern const char data_ov123_020dbf74[];
-extern const char data_ov123_020dbf80[];
+extern const char kDwcDate[];
+extern const char kDwcHttpresult[];
+extern const char kDwcReturncd[];
 extern const char data_ov123_020dbf8c[];
 extern const char data_ov123_020dbf94[];
 extern const char data_ov123_020dbf9c[];
@@ -41,48 +41,48 @@ s32 DWCi_Auth_ReadResponse(void) {
     Auth *g;
 
     end = NULL;
-    end = DWCi_Http_GetEntry(data_ov123_020e1658->unk_1314, data_ov123_020dbf6c);
+    end = DWCi_Http_GetEntry(sAuthWork->unk_1314, kDwcDate);
     if (end != NULL) {
         DWCi_ParseServerDate(end);
     }
     end   = NULL;
     errno = 0;
-    code  = atol(DWCi_Http_GetEntry(data_ov123_020e1658->unk_1314, data_ov123_020dbf74));
+    code  = atol(DWCi_Http_GetEntry(sAuthWork->unk_1314, kDwcHttpresult));
     if (errno == 0x22) {
-        data_ov123_020e1658->unk_1008 = 0x4e85;
+        sAuthWork->unk_1008 = 0x4e85;
         return 12;
     }
     if (code != 200) {
-        data_ov123_020e1658->unk_1008 = code + 0x59d8;
+        sAuthWork->unk_1008 = code + 0x59d8;
         return 0x12;
     }
-    if (DWCi_Http_GetBase64Entry(data_ov123_020e1658->unk_1314, data_ov123_020dbf80, data_ov123_020e1658->unk_100c, 4) <= 0) {
-        data_ov123_020e1658->unk_1008 = 0x4e85;
+    if (DWCi_Http_GetBase64Entry(sAuthWork->unk_1314, kDwcReturncd, sAuthWork->unk_100c, 4) <= 0) {
+        sAuthWork->unk_1008 = 0x4e85;
         return 14;
     }
-    n = strtol(data_ov123_020e1658->unk_100c, &end, 10);
-    g = data_ov123_020e1658;
+    n = strtol(sAuthWork->unk_100c, &end, 10);
+    g = sAuthWork;
     if (end != g->unk_100c + strlen(g->unk_100c)) {
         g->unk_1008 = 0x4e85;
         return 12;
     }
     g->unk_1008 = n + 0x4e20;
     if (n < 100) {
-        data_ov123_020e1658->unk_1052[0] = 0;
-        data_ov123_020e1658->unk_101f[0] = 0;
-        data_ov123_020e1658->unk_117f[0] = 0;
-        data_ov123_020e1658->unk_1010[0] = 0;
-        data_ov123_020e1658->unk_1188[0] = 0;
-        DWCi_Http_GetBase64Entry(data_ov123_020e1658->unk_1314, data_ov123_020dbf8c, data_ov123_020e1658->unk_1052, 0x12d);
-        DWCi_Http_GetBase64Entry(data_ov123_020e1658->unk_1314, data_ov123_020dbf94, data_ov123_020e1658->unk_101f, 0x33);
-        DWCi_Http_GetBase64Entry(data_ov123_020e1658->unk_1314, data_ov123_020dbf9c, data_ov123_020e1658->unk_117f, 9);
-        DWCi_Http_GetBase64Entry(data_ov123_020e1658->unk_1314, data_ov123_020dbfa8, data_ov123_020e1658->unk_1010, 0xf);
-        DWCi_Http_GetStringEntry(data_ov123_020e1658->unk_1314, data_ov123_020dbfb4, data_ov123_020e1658->unk_1188, 0x41);
-        data_ov123_020e1658->unk_11b3 = 0;
+        sAuthWork->unk_1052[0] = 0;
+        sAuthWork->unk_101f[0] = 0;
+        sAuthWork->unk_117f[0] = 0;
+        sAuthWork->unk_1010[0] = 0;
+        sAuthWork->unk_1188[0] = 0;
+        DWCi_Http_GetBase64Entry(sAuthWork->unk_1314, data_ov123_020dbf8c, sAuthWork->unk_1052, 0x12d);
+        DWCi_Http_GetBase64Entry(sAuthWork->unk_1314, data_ov123_020dbf94, sAuthWork->unk_101f, 0x33);
+        DWCi_Http_GetBase64Entry(sAuthWork->unk_1314, data_ov123_020dbf9c, sAuthWork->unk_117f, 9);
+        DWCi_Http_GetBase64Entry(sAuthWork->unk_1314, data_ov123_020dbfa8, sAuthWork->unk_1010, 0xf);
+        DWCi_Http_GetStringEntry(sAuthWork->unk_1314, data_ov123_020dbfb4, sAuthWork->unk_1188, 0x41);
+        sAuthWork->unk_11b3 = 0;
         if (n != 40) {
-            data_ov123_020e1654 = 1;
+            sIngamesnCheckResult = 1;
         } else {
-            data_ov123_020e1654 = 2;
+            sIngamesnCheckResult = 2;
         }
     }
     return 0;

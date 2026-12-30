@@ -1,5 +1,6 @@
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-s32 BattleUnit_GetDirection(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x60);
+s32 BattleUnit_GetDirection(BattleUnit *self) {
+    return self->direction;
 }

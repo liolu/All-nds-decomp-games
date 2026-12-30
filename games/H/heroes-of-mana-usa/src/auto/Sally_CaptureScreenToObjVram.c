@@ -1,4 +1,5 @@
 /* compiler: 2.0/sp1p5 -flag no-opt_propagation */
+#include "hwregs.h"
 #include "m2c.h"
 
 void VBlankIntrWaitInGame(void);
@@ -9,7 +10,7 @@ void Sally_CaptureScreenToObjVram(s32 a) {
     u32 base;
 
     VBlankIntrWaitInGame();
-    *(u32 *) 0x04000064 = 0x80300000;
+    *(u32 *) REG_DISPCAPCNT_ADDR = 0x80300000;
     VBlankIntrWaitInGame();
     if (a == 0) {
         base = 0x06400000;

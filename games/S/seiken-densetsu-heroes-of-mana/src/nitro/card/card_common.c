@@ -1,12 +1,12 @@
 #include "m2c.h"
 
-extern s32 data_0203c4dc;
-M2C_UNK OS_Terminate();
+extern s32 CARD_EnableFlag;
+s32 OS_Terminate();
 
 s32 CARD_IsEnabled();
 
 s32 CARD_IsEnabled(void) {
-    return data_0203c4dc;
+    return CARD_EnableFlag;
 }
 
 void CARD_CheckEnabled(void) {

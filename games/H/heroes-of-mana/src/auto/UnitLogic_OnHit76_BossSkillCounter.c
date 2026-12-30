@@ -1,44 +1,37 @@
+#include "game_state.h"
 #include "m2c.h"
 
-typedef struct {
-    u8 p0[0x68];
-    s32 cnt;
-    u8 p6c[0x20];
-    s32 flags;
-} G;
-
-extern G *data_ov000_02051548;
 void ActionWazaByLogic(void *, s32, s32, s32);
 void ReadySetUpWazaAt(void *);
 s32 distanceForBattle(void *, void *);
 void changeOcc(s32, void *, void *, s32);
 s32 _s32_div_f(s32, u16);
+void UnitLogic_OnHit76_BossSkillCounter(Unit *self, void *attacker) {
+    BattleState *battle = gBattle;
+    s32 flags           = battle->scriptFlags;
+    s32 skillUsed       = flags & 0x200000;
+    s32 firstSkillUsed  = flags & 0x400000;
 
-void UnitLogic_OnHit76_BossSkillCounter(void *a0, void *a1) {
-    G *g   = data_ov000_02051548;
-    s32 v  = g->flags;
-    s32 f1 = v & 0x200000;
-    s32 f2 = v & 0x400000;
-    if (g->cnt >= 6 && f1 != 0x200000) {
-        if (f2 != 0x400000) {
-            ActionWazaByLogic(a0, 0xD, 0x132, 0xD - 0xE);
-            data_ov000_02051548->flags |= 0x400000;
+    if (battle->scriptVar10 >= 6 && skillUsed != 0x200000) {
+        if (firstSkillUsed != 0x400000) {
+            ActionWazaByLogic(self, 0xD, 0x132, 0xD - 0xE);
+            gBattle->scriptFlags |= 0x400000;
         } else {
-            ActionWazaByLogic(a0, 0xD, 0xD + 0x138, 0xD - 0xE);
+            ActionWazaByLogic(self, 0xD, 0xD + 0x138, 0xD - 0xE);
         }
-        data_ov000_02051548->flags |= 0x200000;
-        data_ov000_02051548->cnt = data_ov000_02051548->cnt + 1;
+        gBattle->scriptFlags |= 0x200000;
+        gBattle->scriptVar10 += 1;
         return;
     }
-    g->cnt = g->cnt + 1;
+    battle->scriptVar10 += 1;
     {
-        u8 *s = *(u8 **) ((u8 *) a0 + 0xE8);
-        if (_s32_div_f(*(u16 *) (s + 0x10) * 0x64, *(u16 *) (s + 0x12)) >= 0x1E) {
+        UnitStatus *status = self->status;
+        if (_s32_div_f(status->hp * 0x64, status->maxHp) >= 0x1E) {
             return;
         }
     }
-    ReadySetUpWazaAt(a0);
-    if (distanceForBattle(a1, a0) == 1) {
-        changeOcc(3, a0, a1, 0);
+    ReadySetUpWazaAt(self);
+    if (distanceForBattle(attacker, self) == 1) {
+        changeOcc(3, self, attacker, 0);
     }
 }

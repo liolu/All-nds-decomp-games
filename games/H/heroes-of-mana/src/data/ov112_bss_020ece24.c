@@ -1,4 +1,4 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-u32 data_ov112_020ece24[258];
+u32 sSallyInventory[258];

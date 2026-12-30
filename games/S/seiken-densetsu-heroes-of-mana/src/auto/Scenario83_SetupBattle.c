@@ -1,32 +1,27 @@
+#include "game_state.h"
 #include "m2c.h"
 
-M2C_UNK UnitSelCanOrNot(M2C_UNK, M2C_UNK);      /* extern */
-M2C_UNK ShipUnitSelCanOrNot(M2C_UNK);               /* extern */
-M2C_UNK SetLogicNoForShipIn(M2C_UNK, M2C_UNK);      /* extern */
-M2C_UNK AddCarisumaToParty(M2C_UNK, M2C_UNK);      /* extern */
-M2C_UNK SetDropItemBySetNo(M2C_UNK);               /* extern */
-M2C_UNK SG_setSisetuFree();                      /* extern */
-extern void *data_02038538;
-extern void *data_ov000_0204d468;
+s32 UnitSelCanOrNot(s32, s32);
+s32 ShipUnitSelCanOrNot(s32);
+s32 SetLogicNoForShipIn(s32, s32);
+s32 AddCarisumaToParty(s32, s32);
+s32 SetDropItemBySetNo(s32);
+s32 SG_setSisetuFree();
 
 void Scenario83_SetupBattle(void) {
-    s32 temp_r2;
-    s32 temp_r3;
-    s32 temp_r5;
-    s32 temp_r5_2;
+    Nation *enemy2;
+    Nation *nation;
+    Nation *nation2;
+    Nation *enemy;
 
-    temp_r3 = (((u32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0x14) << 0x14) >> 0x1C) * 0x2D0) +
-              M2C_FIELD(data_02038538, s32 *, 0x28);
-    M2C_FIELD(temp_r3, s32 *, 0x210) = (s32) (M2C_FIELD(temp_r3, s32 *, 0x210) & ~0x3FFF);
-    temp_r5                          = (((u32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0x14) << 0x14) >> 0x1C) * 0x2D0) +
-              M2C_FIELD(data_02038538, s32 *, 0x28);
-    M2C_FIELD(temp_r5, s32 *, 0x210) = (s32) (M2C_FIELD(temp_r5, s32 *, 0x210) & 0xF0003FFF);
-    temp_r5_2                        = ((((u32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0x14) << 0x14) >> 0x1C) ^ 1) * 0x2D0) +
-                M2C_FIELD(data_02038538, s32 *, 0x28);
-    M2C_FIELD(temp_r5_2, s32 *, 0x210) = (s32) (M2C_FIELD(temp_r5_2, s32 *, 0x210) & ~0x3FFF);
-    temp_r2 = ((((u32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0x14) << 0x14) >> 0x1C) ^ 1) * 0x2D0) +
-              M2C_FIELD(data_02038538, s32 *, 0x28);
-    M2C_FIELD(temp_r2, s32 *, 0x210) = (s32) (M2C_FIELD(temp_r2, s32 *, 0x210) & 0xF0003FFF);
+    nation            = &gGameData->nations[gBattle->myNation];
+    nation->bits_210  = nation->bits_210 & ~0x3FFF;
+    nation2           = &gGameData->nations[gBattle->myNation];
+    nation2->bits_210 = nation2->bits_210 & 0xF0003FFF;
+    enemy             = &gGameData->nations[(gBattle->myNation ^ 1)];
+    enemy->bits_210   = enemy->bits_210 & ~0x3FFF;
+    enemy2            = &gGameData->nations[(gBattle->myNation ^ 1)];
+    enemy2->bits_210  = enemy2->bits_210 & 0xF0003FFF;
     SetDropItemBySetNo(0x57);
     SG_setSisetuFree();
     AddCarisumaToParty(3, 2);

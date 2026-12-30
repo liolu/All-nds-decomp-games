@@ -1,9 +1,8 @@
 /* compiler: 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto */
+#include "m2c.h"
+#include "system_state.h"
 /* TP_GetCalibratedPoint from https://github.com/Yokimitsuro/khdays-decomp libs/nitro/spi/calls/TP_GetCalibratedPoint.c
  * (license: CC0-1.0), reused by tools/donor_match.py */
-typedef unsigned short u16;
-typedef signed long s32;
-typedef long long s64;
 typedef struct {
     unsigned short field_00;
     unsigned short field_02;
@@ -15,11 +14,6 @@ typedef struct {
     u16 f1;
 } Pair;
 typedef struct {
-    char pad_00[0x34];
-    u16 field_34;
-} Data_02046390;
-extern Data_02046390 data_0203a630;
-typedef struct {
     s32 aX;
     s32 pad_04;
     s32 bX;
@@ -27,16 +21,16 @@ typedef struct {
     s32 pad_10;
     s32 bY;
 } Coef;
-extern Coef data_0203a64c;
+extern Coef sTpCalibrateParam;
 void TP_GetCalibratedPoint(Rec *out, Rec *in) {
-    if (data_0203a630.field_34 == 0) {
+    if (TPi_Work.calibrate_flg == 0) {
         *(Pair *) &out->field_00 = *(Pair *) &in->field_00;
         *(Pair *) &out->field_04 = *(Pair *) &in->field_04;
         return;
     }
 
     {
-        Coef *coef = &data_0203a64c;
+        Coef *coef = &sTpCalibrateParam;
 
         out->field_04 = in->field_04;
         out->field_06 = in->field_06;
@@ -50,7 +44,7 @@ void TP_GetCalibratedPoint(Rec *out, Rec *in) {
         {
             int x0    = in->field_00 << 2;
             s64 diff0 = (s64) x0 - coef->aX;
-            s32 v0    = (s32) ((coef->bX * diff0) >> 22);
+            s32 v0    = (coef->bX * diff0) >> 22;
 
             out->field_00 = (u16) v0;
             if ((short) out->field_00 < 0) {
@@ -62,7 +56,7 @@ void TP_GetCalibratedPoint(Rec *out, Rec *in) {
             {
                 int x1    = in->field_02 << 2;
                 s64 diff1 = (s64) x1 - coef->aY;
-                s32 v1    = (s32) ((coef->bY * diff1) >> 22);
+                s32 v1    = (coef->bY * diff1) >> 22;
 
                 out->field_02 = (u16) v1;
                 if ((short) out->field_02 < 0) {

@@ -1,46 +1,43 @@
 #include "m2c.h"
+#include "ov117_state.h"
 
-extern M2C_UNK data_ov117_020ebfc8;
-extern M2C_UNK data_ov117_020ebfe0;
-extern M2C_UNK data_ov117_020ebff8;
-extern M2C_UNK data_ov117_020ec010;
-extern M2C_UNK data_ov117_020ec0a4;
-extern M2C_UNK data_ov117_020ec1c8;
-extern M2C_UNK data_ov117_020ec3f0;
-extern M2C_UNK data_ov117_020ecdf8;
-extern M2C_UNK data_ov117_020ed45c;
-extern M2C_UNK data_ov117_020eee70;
+extern MemoDescriptionPage sMemoDescriptionPage;
+extern MemoTopicText sMemoTopicText;
+extern MemoMissionList sMemoMissionList;
+extern MemoCharacterView sMemoCharacterView;
+extern MemoCharacterPage sMemoCharacterPage;
+extern MemoMonsterPage sMemoMonsterPage;
 
-void Memo_CloseOtherDetails(s32 arg0) {
-    if (!(arg0 & 7)) {
-        M2C_FIELD(&data_ov117_020ec0a4, s32 *, 0x120) = (s32) (M2C_FIELD(&data_ov117_020ec0a4, s32 *, 0x120) & ~1);
+void Memo_CloseOtherDetails(s32 keepMask) {
+    if (!(keepMask & 7)) {
+        sMemoMissionList.flags &= ~1;
     }
-    if (!(arg0 & 4)) {
-        M2C_FIELD(&data_ov117_020ebfe0, u16 *, 0x16) = (u16) (M2C_FIELD(&data_ov117_020ebfe0, u16 *, 0x16) & ~1);
+    if (!(keepMask & 4)) {
+        sMemoRankPage.pageState = (u16) (sMemoRankPage.pageState & ~1);
     }
-    if (!(arg0 & 2)) {
-        M2C_FIELD(&data_ov117_020ec3f0, u16 *, 2) = (u16) (M2C_FIELD(&data_ov117_020ec3f0, u16 *, 2) & ~1);
+    if (!(keepMask & 2)) {
+        sMemoMissionPage.pageState = (u16) (sMemoMissionPage.pageState & ~1);
     }
-    if (!(arg0 & 1)) {
-        M2C_FIELD(&data_ov117_020ebfc8, u16 *, 2) = (u16) (M2C_FIELD(&data_ov117_020ebfc8, u16 *, 2) & ~1);
+    if (!(keepMask & 1)) {
+        sMemoDescriptionPage.pageState = (u16) (sMemoDescriptionPage.pageState & ~1);
     }
-    if (!(arg0 & 8)) {
-        M2C_FIELD(&data_ov117_020ed45c, u16 *, 0x62) = (u16) (M2C_FIELD(&data_ov117_020ed45c, u16 *, 0x62) & ~0x100);
+    if (!(keepMask & 8)) {
+        sMemoCharacterPage.pageState = (u16) (sMemoCharacterPage.pageState & ~0x100);
     }
-    if (!(arg0 & 0x10)) {
-        M2C_FIELD(&data_ov117_020ec1c8, s32 *, 0x224) = (s32) (M2C_FIELD(&data_ov117_020ec1c8, s32 *, 0x224) & ~0x20000);
+    if (!(keepMask & 0x10)) {
+        sMemoCharacterView.flags &= ~0x20000;
     }
-    if (!(arg0 & 0x20)) {
-        M2C_FIELD(&data_ov117_020ecdf8, u16 *, 0x62) = (u16) (M2C_FIELD(&data_ov117_020ecdf8, u16 *, 0x62) & ~0x100);
+    if (!(keepMask & 0x20)) {
+        sMemoTopicPage.pageState = (u16) (sMemoTopicPage.pageState & ~0x100);
     }
-    if (!(arg0 & 0x40)) {
-        M2C_FIELD(&data_ov117_020ebff8, s32 *, 0x14) = (s32) (M2C_FIELD(&data_ov117_020ebff8, s32 *, 0x14) & ~1);
+    if (!(keepMask & 0x40)) {
+        sMemoTopicText.flags &= ~1;
     }
-    if (!(arg0 & 0x80)) {
-        M2C_FIELD(&data_ov117_020eee70, u16 *, 0x22) = (u16) (M2C_FIELD(&data_ov117_020eee70, u16 *, 0x22) & ~0x100);
+    if (!(keepMask & 0x80)) {
+        sMemoMonsterPage.pageState = (u16) (sMemoMonsterPage.pageState & ~0x100);
     }
-    if (arg0 & 0x100) {
+    if (keepMask & 0x100) {
         return;
     }
-    M2C_FIELD(&data_ov117_020ec010, s32 *, 0x90) = (s32) (M2C_FIELD(&data_ov117_020ec010, s32 *, 0x90) & ~1);
+    sMemoMonsterView.spriteLoaded = 0;
 }

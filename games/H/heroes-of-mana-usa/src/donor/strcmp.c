@@ -18,7 +18,7 @@ int strcmp(char *str1, char *str2) {
     }
     if (align) {
         if (l1 == 0) {
-            return (0);
+            return 0;
         }
         for (align = 3 - align; align; align--) {
             l1 = *(++left);
@@ -27,7 +27,7 @@ int strcmp(char *str1, char *str2) {
                 return (l1 - r1);
             }
             if (l1 == 0) {
-                return (0);
+                return 0;
             }
         }
         left++;

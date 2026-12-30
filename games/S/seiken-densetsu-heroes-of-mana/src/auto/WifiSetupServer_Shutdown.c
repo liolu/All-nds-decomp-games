@@ -1,15 +1,15 @@
 #include "m2c.h"
 
-M2C_UNK DWC_ShutdownFriendsMatch();                      /* extern */
-M2C_UNK WifiSetupRequest_ClearRecvHandler();                      /* extern */
-M2C_UNK WifiSetupSession_Destroy();                      /* extern */
-M2C_UNK WifiSetupFriendData_Free();                      /* extern */
-extern s32 data_ov123_020dfc50;
+s32 DWC_ShutdownFriendsMatch();
+s32 WifiSetupRequest_ClearRecvHandler();
+s32 WifiSetupSession_Destroy();
+s32 WifiSetupFriendData_Free();
+extern s32 sServer;
 
 void WifiSetupServer_Shutdown(void) {
     WifiSetupRequest_ClearRecvHandler();
     WifiSetupFriendData_Free();
     WifiSetupSession_Destroy();
     DWC_ShutdownFriendsMatch();
-    data_ov123_020dfc50 = 0;
+    sServer = 0;
 }

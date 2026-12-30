@@ -1,5 +1,6 @@
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-void BattleUnit_MarkColorDirty(void *arg0) {
-    M2C_FIELD(arg0, u16 *, 0xB8) = (u16) (M2C_FIELD(arg0, u16 *, 0xB8) | 0x40);
+void BattleUnit_MarkColorDirty(BattleUnit *self) {
+    self->unk_B8 = (u16) (self->unk_B8 | 0x40);
 }

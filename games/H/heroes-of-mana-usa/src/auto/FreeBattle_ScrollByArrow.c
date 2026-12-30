@@ -1,84 +1,84 @@
 #include "m2c.h"
 
-typedef struct S {
-    u8 max;
-    u8 pos;
-    s16 off;
-    u32 pad4;
-    u32 pad8 : 8;
-    u32 b8 : 1;
-    u32 rest : 23;
-    u8 padc[6];
-    s16 cnt;
-} S;
+typedef struct {
+    u8 totalRows;
+    u8 topRow;
+    s16 scrollOffset;
+    u32 unk_4;
+    u32 unk_8_0 : 8;
+    u32 isScrolling : 1;
+    u32 unk_8_9 : 23;
+    u8 unk_C[6];
+    s16 visibleRows;
+} ListScrollbar;
 void FreeBattle_UpdateFrame(void);
 
-s32 FreeBattle_ScrollByArrow(s32 kind, S *s) {
+s32 FreeBattle_ScrollByArrow(s32 buttonId, ListScrollbar *scrollbar) {
     s32 i;
-    switch (kind) {
+    switch (buttonId) {
         case 7:
-            if (s->pos == 0) {
+            if (scrollbar->topRow == 0) {
                 return 0;
             }
-            s->b8 = 1;
-            s->pos--;
-            s->off = -24;
+            scrollbar->isScrolling = 1;
+            scrollbar->topRow--;
+            scrollbar->scrollOffset = -24;
             for (i = 0; i < 24; i += 4) {
                 FreeBattle_UpdateFrame();
-                s->off += 4;
+                scrollbar->scrollOffset += 4;
             }
-            s->b8  = 0;
-            s->off = 0;
-            if (s->pos == 0) {
+            scrollbar->isScrolling  = 0;
+            scrollbar->scrollOffset = 0;
+            if (scrollbar->topRow == 0) {
                 return 0;
             }
             break;
         case 8:
-            if (s->pos + s->cnt >= s->max) {
+            if (scrollbar->topRow + scrollbar->visibleRows >= scrollbar->totalRows) {
                 return 0;
             }
-            s->b8 = 1;
+            scrollbar->isScrolling = 1;
             for (i = 0; i < 24; i += 4) {
                 FreeBattle_UpdateFrame();
-                s->off -= 4;
+                scrollbar->scrollOffset -= 4;
             }
-            s->pos++;
-            s->off = 0;
-            s->b8  = 0;
-            if (s->pos + s->cnt >= s->max) {
+            scrollbar->topRow++;
+            scrollbar->scrollOffset = 0;
+            scrollbar->isScrolling  = 0;
+            if (scrollbar->topRow + scrollbar->visibleRows >= scrollbar->totalRows) {
                 return 0;
             }
             break;
         case 10:
-            if (s->pos == 0) {
+            if (scrollbar->topRow == 0) {
                 return 0;
             }
-            s->b8 = 1;
-            s->pos--;
-            s->off = -64;
+            scrollbar->isScrolling = 1;
+            scrollbar->topRow--;
+            scrollbar->scrollOffset = -64;
             for (i = 0; i < 64; i += 8) {
                 FreeBattle_UpdateFrame();
-                s->off += 8;
+                scrollbar->scrollOffset += 8;
             }
-            s->b8  = 0;
-            s->off = 0;
-            if (s->pos == 0) {
+            scrollbar->isScrolling  = 0;
+            scrollbar->scrollOffset = 0;
+            if (scrollbar->topRow == 0) {
                 return 0;
             }
             break;
         case 11:
-            if (s->pos + s->cnt >= s->max) {
+            if (scrollbar->topRow + scrollbar->visibleRows >= scrollbar->totalRows) {
                 return 0;
             }
-            s->b8 = 1;
+            scrollbar->isScrolling = 1;
             for (i = 0; i < 64; i += 8) {
                 FreeBattle_UpdateFrame();
-                s->off -= 8;
+                scrollbar->scrollOffset -= 8;
             }
-            s->pos++;
-            s->off = 0;
-            s->b8  = 0;
-            if (s->pos + s->cnt >= s->max) {
+            scrollbar->topRow++;
+            scrollbar->scrollOffset = 0;
+            scrollbar->isScrolling  = 0;
+            if (scrollbar->topRow + scrollbar->visibleRows >= scrollbar->totalRows) {
                 return 0;
             }
             break;

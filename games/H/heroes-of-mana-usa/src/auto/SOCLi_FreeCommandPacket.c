@@ -1,12 +1,12 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-M2C_UNK OS_SendMessage(M2C_UNK *, s32, M2C_UNK);     /* extern */
-extern M2C_UNK data_ov123_020e0a28;
+s32 OS_SendMessage(s32 *, s32, s32);
+extern M2C_UNK sCommandPacketQueue;
 
-void SOCLi_FreeCommandPacket(s32 arg0) {
-    if (arg0 == 0) {
+void SOCLi_FreeCommandPacket(s32 packet) {
+    if (packet == 0) {
         return;
     }
-    OS_SendMessage(&data_ov123_020e0a28, arg0, 0);
+    OS_SendMessage(&sCommandPacketQueue, packet, 0);
 }

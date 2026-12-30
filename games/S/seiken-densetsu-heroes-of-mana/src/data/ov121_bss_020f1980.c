@@ -1,5 +1,5 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-u32 data_ov121_020f1980[4];
-u32 data_ov121_020f1990[96];
+u32 sWirelessWorkBase[4];
+u32 sWirelessPeerNameSprites[96];

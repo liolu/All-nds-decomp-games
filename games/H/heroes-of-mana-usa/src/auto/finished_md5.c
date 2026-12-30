@@ -1,31 +1,31 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-M2C_UNK MI_CpuFill8(M2C_UNK *, M2C_UNK, M2C_UNK);   /* extern */
-M2C_UNK CPSi_md5_result(void *, M2C_UNK *);     /* extern */
-M2C_UNK CPSi_md5_calc(void *, M2C_UNK *, M2C_UNK); /* extern */
-M2C_UNK CPSi_md5_init(void *);                /* extern */
+s32 MI_CpuFill8(s32 *, s32, s32);
+s32 CPSi_md5_result(void *, s32 *);
+s32 CPSi_md5_calc(void *, s32 *, s32);
+s32 CPSi_md5_init(void *);
 extern M2C_UNK data_ov123_020d98f0;
 extern M2C_UNK data_ov123_020d98f8;
 
-void finished_md5(M2C_UNK *arg0, M2C_UNK *arg1, s32 arg2) {
-    u8 sp0[44];
-    void *temp_r4;
+void finished_md5(s32 *ssl, s32 *out, s32 isServer) {
+    u8 context[44];
+    void *md5Context;
 
-    temp_r4 = (void *) ((u8 *) arg0 + 0x3A4);
-    if ((M2C_FIELD(arg0, u8 *, 0x454) ^ arg2) != 0) {
-        CPSi_md5_calc(temp_r4, &data_ov123_020d98f0, 4);
+    md5Context = (void *) ((u8 *) ssl + 0x3A4);
+    if ((M2C_FIELD(ssl, u8 *, 0x454) ^ isServer) != 0) {
+        CPSi_md5_calc(md5Context, &data_ov123_020d98f0, 4);
     } else {
-        CPSi_md5_calc(temp_r4, &data_ov123_020d98f8, 4);
+        CPSi_md5_calc(md5Context, &data_ov123_020d98f8, 4);
     }
-    CPSi_md5_calc(temp_r4, arg0, 0x30);
-    MI_CpuFill8((void *) sp0, 0x36, 0x30);
-    CPSi_md5_calc(temp_r4, (void *) sp0, 0x30);
-    CPSi_md5_result(temp_r4, arg1);
-    CPSi_md5_init(temp_r4);
-    CPSi_md5_calc(temp_r4, arg0, 0x30);
-    MI_CpuFill8((void *) sp0, 0x5C, 0x30);
-    CPSi_md5_calc(temp_r4, (void *) sp0, 0x30);
-    CPSi_md5_calc(temp_r4, arg1, 0x10);
-    CPSi_md5_result(temp_r4, arg1);
+    CPSi_md5_calc(md5Context, ssl, 0x30);
+    MI_CpuFill8((void *) context, 0x36, 0x30);
+    CPSi_md5_calc(md5Context, (void *) context, 0x30);
+    CPSi_md5_result(md5Context, out);
+    CPSi_md5_init(md5Context);
+    CPSi_md5_calc(md5Context, ssl, 0x30);
+    MI_CpuFill8((void *) context, 0x5C, 0x30);
+    CPSi_md5_calc(md5Context, (void *) context, 0x30);
+    CPSi_md5_calc(md5Context, out, 0x10);
+    CPSi_md5_result(md5Context, out);
 }

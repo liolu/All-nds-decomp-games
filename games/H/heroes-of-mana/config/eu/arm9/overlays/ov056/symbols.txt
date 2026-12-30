@@ -1,5 +1,5 @@
 Scenario51_SetupBattle kind:function(arm,size=0x188) addr:0x020d0160
 Scenario51_Main kind:function(arm,size=0x3fc) addr:0x020d02e8
-data_ov056_020d06e4 kind:data(any) addr:0x020d06e4
-data_ov056_020d0700 kind:data(any) addr:0x020d0700
+gScenario51PartyXTable kind:data(any) addr:0x020d06e4
+gScenario51PartyZTable kind:data(any) addr:0x020d0700
 data_ov056_020d0704 kind:data(any) addr:0x020d0704 ambiguous

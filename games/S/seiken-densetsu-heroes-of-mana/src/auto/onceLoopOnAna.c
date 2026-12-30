@@ -107,12 +107,12 @@ typedef struct {
     Trs *trs;
 } B54;
 
-extern W *data_ov000_0204d468;
-extern GS *data_ov000_0204d46c;
-extern G50 *data_ov000_0204d470;
-extern Vec data_ov003_020a1214;
-extern u8 data_ov003_020a234c[];
-extern B54 data_ov003_020b1388;
+extern W *gBattle;
+extern GS *gDisplay;
+extern G50 *gMessage;
+extern Vec sAnaLoopUpVec;
+extern u8 sHighLightPalette[];
+extern B54 gTrsRequests;
 
 void AnimationAllMap_Object(s32);
 void AreaMapRoll(void);
@@ -200,13 +200,13 @@ s32 onceLoopOnAna(s32 on, s32 anim, s32 flags) {
     if (flags & 2) {
         flags |= 0x30000;
     }
-    data_ov000_0204d468->flags = flags;
+    gBattle->flags = flags;
     GetKeyAndTouch();
-    if (!data_ov000_0204d468->b8_7) {
+    if (!gBattle->b8_7) {
         if (((*(volatile u16 *) 0x027FFFA8 & 0x8000) >> 15) == 1) {
             panelOpenRoutine();
-            if (data_ov000_0204d468->f18_9 == 2) {
-                data_ov000_0204d468->f14_15 = 3;
+            if (gBattle->f18_9 == 2) {
+                gBattle->f14_15 = 3;
             }
         }
     } else if (((*(volatile u16 *) 0x027FFFA8 & 0x8000) >> 15) == 0 && PM_GetLCDPower() == 0) {
@@ -215,57 +215,55 @@ s32 onceLoopOnAna(s32 on, s32 anim, s32 flags) {
     SetClearShipSortieTiming();
     Units_TickSlotCooldowns();
     if (on != 0) {
-        if (data_ov000_0204d468->f24_9 != 0) {
-            data_ov000_0204d468->f24_9 = data_ov000_0204d468->f24_9 - 1;
+        if (gBattle->f24_9 != 0) {
+            gBattle->f24_9 = gBattle->f24_9 - 1;
         }
-        if (data_ov000_0204d468->f24_9 == 0 && !data_ov000_0204d468->b20_13 && !data_ov000_0204d468->b24_8 &&
-            !data_ov000_0204d468->b4_17) {
-            if (data_ov000_0204d468->f10_6 != 2 && !data_ov000_0204d468->b10_29 && (data_ov000_0204d46c->trg & 8)) {
+        if (gBattle->f24_9 == 0 && !gBattle->b20_13 && !gBattle->b24_8 && !gBattle->b4_17) {
+            if (gBattle->f10_6 != 2 && !gBattle->b10_29 && (gDisplay->trg & 8)) {
                 CallOtherPersonProgramOnStandAlone(0, 1, 1);
             }
-            if (data_ov000_0204d46c->trg & 0x400) {
+            if (gDisplay->trg & 0x400) {
                 ChangeNikoOrRace();
             }
         }
     }
-    data_ov000_0204d468->b10_31 = 0;
-    if (!data_ov000_0204d468->b14_0 && !data_ov000_0204d468->b4_17 && on != 0 && !data_ov000_0204d470->b44_3 &&
-        !data_ov000_0204d470->b114_3 && !data_ov000_0204d468->b24_8) {
+    gBattle->b10_31 = 0;
+    if (!gBattle->b14_0 && !gBattle->b4_17 && on != 0 && !gMessage->b44_3 && !gMessage->b114_3 && !gBattle->b24_8) {
         iconCommandEffect();
     }
     G3X_Reset();
     G3X_ResetMtxStack();
-    G3X_SetToonTable(data_ov003_020a234c);
+    G3X_SetToonTable(sHighLightPalette);
     MoveViewPoint();
-    if (!data_ov000_0204d468->b24_8 && !data_ov000_0204d468->b4_17 && on != 0 && !(data_ov000_0204d46c->cont & 0xFFFFFC0D)) {
-        if (data_ov000_0204d468->rotCnt == 0) {
-            if (data_ov000_0204d46c->trg & 0x100) {
-                data_ov000_0204d468->rotTo = data_ov000_0204d468->rot - 300;
-                if (data_ov000_0204d468->rotTo < 0) {
-                    data_ov000_0204d468->rotTo += 1200;
+    if (!gBattle->b24_8 && !gBattle->b4_17 && on != 0 && !(gDisplay->cont & 0xFFFFFC0D)) {
+        if (gBattle->rotCnt == 0) {
+            if (gDisplay->trg & 0x100) {
+                gBattle->rotTo = gBattle->rot - 300;
+                if (gBattle->rotTo < 0) {
+                    gBattle->rotTo += 1200;
                 }
-                data_ov000_0204d468->rotCnt = 32;
+                gBattle->rotCnt = 32;
             }
-            if (data_ov000_0204d46c->trg & 0x200) {
-                data_ov000_0204d468->rotTo = data_ov000_0204d468->rot + 300;
-                if (data_ov000_0204d468->rotTo >= 1200) {
-                    data_ov000_0204d468->rotTo -= 1200;
+            if (gDisplay->trg & 0x200) {
+                gBattle->rotTo = gBattle->rot + 300;
+                if (gBattle->rotTo >= 1200) {
+                    gBattle->rotTo -= 1200;
                 }
-                data_ov000_0204d468->rotCnt = 32;
+                gBattle->rotCnt = 32;
             }
         }
-        data_ov000_0204d468->b10_31 |= MapScrolByKey();
+        gBattle->b10_31 |= MapScrolByKey();
     }
     MoveChangeLookPos();
     SetCameraPoint();
     SetCheckMtx();
-    if (data_ov000_0204d468->b10_31) {
+    if (gBattle->b10_31) {
         if (flags & 8) {
             ClearPolWork();
             CutAndMakePolygonType(1);
         }
-        data_ov000_0204d468->b7a8_0 = 1;
-        data_ov000_0204d468->b10_31 = 0;
+        gBattle->b7a8_0 = 1;
+        gBattle->b10_31 = 0;
     }
     changePutObjByRect();
     deleteTexByBefore();
@@ -274,19 +272,19 @@ s32 onceLoopOnAna(s32 on, s32 anim, s32 flags) {
     FlyArmAllAnime();
     ClearPolWorkOne(0);
     CutAndMakePolygonType(0);
-    up    = data_ov003_020a1214;
-    cam.x = data_ov000_0204d468->cam.x;
-    cam.y = data_ov000_0204d468->cam.y;
-    cam.z = data_ov000_0204d468->cam.z;
-    if (data_ov000_0204d468->bd0_9) {
+    up    = sAnaLoopUpVec;
+    cam.x = gBattle->cam.x;
+    cam.y = gBattle->cam.y;
+    cam.z = gBattle->cam.z;
+    if (gBattle->bd0_9) {
         cam.x += (GetRnd() & 0x7FF) - 0x3FF;
     }
-    G3i_LookAt_(data_ov000_0204d468->look, &up, &cam, 1, data_ov000_0204d468->mtx);
+    G3i_LookAt_(gBattle->look, &up, &cam, 1, gBattle->mtx);
     *(volatile u32 *) 0x040004C8 = 0x2D8B6127;
     *(volatile u32 *) 0x040004CC = 0x7FFF;
     *(volatile u32 *) 0x04000440 = 2;
     *(volatile u32 *) 0x04000444 = 0;
-    G3_LoadMtx43(data_ov000_0204d468->mtx);
+    G3_LoadMtx43(gBattle->mtx);
     PutNowCurSorIn3D();
     putKisekiToDistance();
     m1 = flags & 1;
@@ -297,7 +295,7 @@ s32 onceLoopOnAna(s32 on, s32 anim, s32 flags) {
     if (m4) {
         DrawModelType(0, 1);
     }
-    G3_LoadMtx43(data_ov000_0204d468->mtx);
+    G3_LoadMtx43(gBattle->mtx);
     PutNowCurSorIn3D();
     putKisekiToDistance();
     if (m1) {
@@ -306,7 +304,7 @@ s32 onceLoopOnAna(s32 on, s32 anim, s32 flags) {
     if (m4) {
         DrawModelType(0, 0);
     }
-    G3_LoadMtx43(data_ov000_0204d468->mtx);
+    G3_LoadMtx43(gBattle->mtx);
     PutOrderingInitialize();
     if (m4) {
         putAllP_Obj();
@@ -329,58 +327,58 @@ s32 onceLoopOnAna(s32 on, s32 anim, s32 flags) {
         return 0;
     }
     CameraFlowAfterObject();
-    if (!data_ov000_0204d468->b10_29 || !data_ov000_0204d468->b10_28) {
+    if (!gBattle->b10_29 || !gBattle->b10_28) {
         ObjConsiderAll();
     }
-    if (data_ov000_0204d468->b10_29 && !data_ov000_0204d468->b10_0) {
+    if (gBattle->b10_29 && !gBattle->b10_0) {
         if (WM_GetLinkLevel() == 0) {
-            data_ov000_0204d468->h25e++;
-            if (data_ov000_0204d468->h25e >= 5) {
-                data_ov000_0204d468->b10_0 = 1;
+            gBattle->h25e++;
+            if (gBattle->h25e >= 5) {
+                gBattle->b10_0 = 1;
             }
         } else {
-            data_ov000_0204d468->h25e = 0;
+            gBattle->h25e = 0;
         }
     }
-    if (CallTrsForMainLoop() == 0 || data_ov000_0204d468->b10_0) {
-        if (data_ov000_0204d468->mode != 8 && data_ov000_0204d468->mode != 7) {
-            data_ov000_0204d468->b10_0 = 0;
+    if (CallTrsForMainLoop() == 0 || gBattle->b10_0) {
+        if (gBattle->mode != 8 && gBattle->mode != 7) {
+            gBattle->b10_0 = 0;
             TrsModeSet(7, 1);
-            data_ov003_020b1388.trs->fn();
-            data_ov000_0204d468->b10_27 = 1;
+            gTrsRequests.trs->fn();
+            gBattle->b10_27 = 1;
             return 0;
         }
-        data_ov000_0204d468->b10_0 = 0;
+        gBattle->b10_0 = 0;
     }
-    if ((u32) (data_ov000_0204d468->mode - 7) <= 1) {
-        if (CallOtherPersonProgramOnStandAlone(0x13, data_ov000_0204d468->f18_0, 1) == 0) {
+    if ((u32) (gBattle->mode - 7) <= 1) {
+        if (CallOtherPersonProgramOnStandAlone(0x13, gBattle->f18_0, 1) == 0) {
             return 0;
         }
-        if (data_ov000_0204d468->b10_29) {
-            data_ov000_0204d468->b24_8 = 1;
+        if (gBattle->b10_29) {
+            gBattle->b24_8 = 1;
         }
     }
-    if (data_ov000_0204d468->req != 0) {
+    if (gBattle->req != 0) {
         VBlankIntrWaitInGame();
-        if (CallOtherPersonProgramOnStandAlone(data_ov000_0204d468->req, data_ov000_0204d468->f18_0, 1) == 0) {
+        if (CallOtherPersonProgramOnStandAlone(gBattle->req, gBattle->f18_0, 1) == 0) {
             return 0;
         }
-        data_ov000_0204d468->req = 0;
+        gBattle->req = 0;
     }
     SetTouchPosThere();
     PutTargetOnCameraObj();
     PutTimerOnScreen();
     GoAikyoEffect();
     VBlankIntrWaitInGame();
-    if (!data_ov000_0204d468->b20_17) {
-        br = (data_ov000_0204d46c->cnt & 0x1F) - 15;
+    if (!gBattle->b20_17) {
+        br = (gDisplay->cnt & 0x1F) - 15;
         if (br < 0) {
             br = -br;
         }
         G2x_ChangeBlendBrightness_((void *) 0x04000050, br);
         G2x_ChangeBlendBrightness_((void *) 0x04001050, br);
     }
-    if (data_ov000_0204d468->b10_27) {
+    if (gBattle->b10_27) {
         return 0;
     }
     TransTex2Vram();
@@ -388,25 +386,25 @@ s32 onceLoopOnAna(s32 on, s32 anim, s32 flags) {
     AikyoEffect_FlushVram(1);
     ExtObjPaletteTrans();
     ObjPaletteTrans();
-    data_ov000_0204d468->senkyou = GetSenkyou(data_ov000_0204d468->h258);
-    if (data_ov000_0204d468->b7a8_0) {
+    gBattle->senkyou = GetSenkyou(gBattle->h258);
+    if (gBattle->b7a8_0) {
         AreaMapRoll();
         MovePartysIconInAreaMapByMapXY();
-        data_ov000_0204d468->b7a8_0 = 0;
+        gBattle->b7a8_0 = 0;
     }
     MakeIconSetScreenOnVBlank();
-    if (!data_ov000_0204d468->b10_29 || ((*(volatile u16 *) 0x027FFFA8 & 0x8000) >> 15) != 1) {
+    if (!gBattle->b10_29 || ((*(volatile u16 *) 0x027FFFA8 & 0x8000) >> 15) != 1) {
         winBGscrolControl();
     }
     WindowVramUpdate();
     HighLightUpDown();
-    ComIcomPut(&data_ov000_0204d468->icon[0], -0x80, 0x180, 0);
-    ComIcomPut(&data_ov000_0204d468->icon[1], -0x80, 0x180, 0);
-    ComIcomPut(&data_ov000_0204d468->icon[2], -0x80, 0x180, 0);
-    ComIcomPut(&data_ov000_0204d468->icon[3], -0x80, 0x180, 0x100);
+    ComIcomPut(&gBattle->icon[0], -0x80, 0x180, 0);
+    ComIcomPut(&gBattle->icon[1], -0x80, 0x180, 0);
+    ComIcomPut(&gBattle->icon[2], -0x80, 0x180, 0);
+    ComIcomPut(&gBattle->icon[3], -0x80, 0x180, 0x100);
     NoAnimeObjPutSync();
-    data_ov000_0204d46c->cnt++;
-    data_ov000_0204d468->w464 += data_ov000_0204d46c->af4;
+    gDisplay->cnt++;
+    gBattle->w464 += gDisplay->af4;
     if (flags & 0x10) {
         TensouOam(0);
     } else {
@@ -417,8 +415,8 @@ s32 onceLoopOnAna(s32 on, s32 anim, s32 flags) {
     } else {
         ClearTensouOam(1);
     }
-    if (data_ov000_0204d468->b14_0) {
-        data_ov000_0204d468->b14_0 = 0;
+    if (gBattle->b14_0) {
+        gBattle->b14_0 = 0;
     }
     MoveScreenRGB_Aengine();
     deleteObjCharDataInVBlank();

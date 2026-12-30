@@ -1,23 +1,22 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-M2C_UNK SOCL_WriteTo(M2C_UNK, M2C_UNK, M2C_UNK, u16, s32, s32); /* extern */
+s32 SOCL_WriteTo(s32, s32, s32, u16, s32, s32);
 
-void SOC_SendTo(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, s32 arg3, void *arg4) {
-    s32 var_r4;
-    u16 temp_r4;
-    u16 var_r5;
-    u32 temp_r6;
+void SOC_SendTo(s32 socket, s32 buffer, s32 len, s32 flags, void *sockAddr) {
+    s32 ip;
+    u16 netPort;
+    u16 port;
+    u32 netIp;
 
-    if (!(arg4 == NULL)) {
-        temp_r4 = M2C_FIELD(arg4, u16 *, 2);
-        temp_r6 = M2C_FIELD(arg4, u32 *, 4);
-        var_r5  = (u8) ((s32) temp_r4 >> 8) | ((temp_r4 << 8) & 0xFF00);
-        var_r4  = ((temp_r6 << 0x18) & 0xFF000000) |
-                 (((temp_r6 << 8) & 0xFF0000) | ((u8) (temp_r6 >> 0x18) | ((temp_r6 >> 8) & 0xFF00)));
+    if (!(sockAddr == NULL)) {
+        netPort = M2C_FIELD(sockAddr, u16 *, 2);
+        netIp   = M2C_FIELD(sockAddr, u32 *, 4);
+        port    = (u8) ((s32) netPort >> 8) | ((netPort << 8) & 0xFF00);
+        ip = ((netIp << 0x18) & 0xFF000000) | (((netIp << 8) & 0xFF0000) | ((u8) (netIp >> 0x18) | ((netIp >> 8) & 0xFF00)));
     } else {
-        var_r5 = 0;
-        var_r4 = 0;
+        port = 0;
+        ip   = 0;
     }
-    SOCL_WriteTo(arg0, arg1, arg2, var_r5, var_r4, arg3);
+    SOCL_WriteTo(socket, buffer, len, port, ip, flags);
 }

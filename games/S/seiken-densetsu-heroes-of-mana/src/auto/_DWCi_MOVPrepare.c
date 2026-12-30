@@ -1,17 +1,17 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
+#include "ov123_state.h"
 
-M2C_UNK MI_CpuCopy8(s32, void *, M2C_UNK);          /* extern */
-u16 WM_GetNextTgid();                               /* extern */
-M2C_UNK DWCi_MOV_WH_SetGgid(s32);                   /* extern */
-extern void *data_ov123_020dfbcc;
+s32 MI_CpuCopy8(s32, void *, s32);
+u16 WM_GetNextTgid();
+s32 DWCi_MOV_WH_SetGgid(s32);
 
 void _DWCi_MOVPrepare(void) {
-    DWCi_MOV_WH_SetGgid(M2C_FIELD(data_ov123_020dfbcc, s32 *, 0xAC8));
-    M2C_FIELD(data_ov123_020dfbcc, s8 *, 0xA90)  = 1;
-    M2C_FIELD(data_ov123_020dfbcc, u16 *, 0x648) = WM_GetNextTgid();
-    MI_CpuCopy8(M2C_FIELD(data_ov123_020dfbcc, s32 *, 0xAA4), data_ov123_020dfbcc + 0xA50, 0x40);
-    M2C_FIELD(data_ov123_020dfbcc, s8 *, 0xA93)  = 0;
-    M2C_FIELD(data_ov123_020dfbcc, s32 *, 0x204) = 0;
-    M2C_FIELD(data_ov123_020dfbcc, u16 *, 0x648) = (u16) (M2C_FIELD(data_ov123_020dfbcc, u16 *, 0x648) + 1);
+    DWCi_MOV_WH_SetGgid(sMoveWork->unk_AC8);
+    sMoveWork->state_A90 = 1;
+    sMoveWork->tgid      = WM_GetNextTgid();
+    MI_CpuCopy8(((s32) sMoveWork->unk_AA4), ((u8 *) sMoveWork) + 0xA50, 0x40);
+    sMoveWork->unk_A93 = 0;
+    sMoveWork->unk_204 = 0;
+    sMoveWork->tgid    = (u16) (sMoveWork->tgid + 1);
 }

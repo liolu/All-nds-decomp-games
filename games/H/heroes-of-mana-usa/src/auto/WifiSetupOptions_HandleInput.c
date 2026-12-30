@@ -5,22 +5,22 @@ extern int DWCi_IPTlCheckTrigger(int);
 extern void WifiSetupButtonBar_SelectIfNone(int);
 extern void WifiSetupCursor_ShowCorners(unsigned short, unsigned short, unsigned short, unsigned short);
 extern void WifiSetupOptions_MoveCursor(int);
-extern unsigned char data_ov123_020d7e7c[];
-extern unsigned char data_ov123_020e45ec;
+extern unsigned char sOptionsTouchRects[];
+extern unsigned char sOptionsCursor;
 
 void WifiSetupOptions_HandleInput(void) {
     unsigned int i;
     unsigned char *p;
-    p = data_ov123_020d7e7c;
+    p = sOptionsTouchRects;
     for (i = 0; i < 3; i++, p += 8) {
         if (DWCi_TPlCheckTrigger(p) != 0) {
             int o;
             WifiSetupButtonBar_SelectIfNone(1);
-            data_ov123_020e45ec = i;
-            o                   = data_ov123_020e45ec * 8;
+            sOptionsCursor = i;
+            o              = sOptionsCursor * 8;
             WifiSetupCursor_ShowCorners(
-                *(unsigned short *) (data_ov123_020d7e7c + 0x18 + o), *(unsigned short *) (data_ov123_020d7e7c + 0x1c + o),
-                *(unsigned short *) (data_ov123_020d7e7c + 0x1a + o), *(unsigned short *) (data_ov123_020d7e7c + 0x1e + o));
+                *(unsigned short *) (sOptionsTouchRects + 0x18 + o), *(unsigned short *) (sOptionsTouchRects + 0x1c + o),
+                *(unsigned short *) (sOptionsTouchRects + 0x1a + o), *(unsigned short *) (sOptionsTouchRects + 0x1e + o));
             return;
         }
     }

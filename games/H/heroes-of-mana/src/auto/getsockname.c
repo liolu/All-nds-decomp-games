@@ -4,13 +4,13 @@
 s32 SOC_GetSockName(s32);
 void CheckRcode(s32, s32);
 
-void getsockname(s32 arg0, u8 *arg1, u32 *arg2) {
-    u32 w;
-    s32 r;
+void getsockname(s32 socket, u8 *address, u32 *addressLength) {
+    u32 length;
+    s32 result;
 
-    w     = *arg2;
-    *arg1 = (u8) w;
-    r     = SOC_GetSockName(arg0);
-    *arg2 = *arg1;
-    CheckRcode(r, -1);
+    length         = *addressLength;
+    *address       = (u8) length;
+    result         = SOC_GetSockName(socket);
+    *addressLength = *address;
+    CheckRcode(result, -1);
 }

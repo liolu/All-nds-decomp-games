@@ -18,14 +18,14 @@ s32 SOC_Poll(Ent *arr, u32 n, s64 timeout) {
     u32 m;
     one  = 1;
     zero = 0;
-    flag = (timeout != -1);
+    flag = timeout != -1;
     while (1) {
         cnt = zero;
         p   = arr;
         i   = cnt;
         for (; i < n; i++, p++) {
-            m      = p->mask | 0xe0;
-            m      = m & SOCL_GetStatus(p->id);
+            m = p->mask | 0xe0;
+            m &= SOCL_GetStatus(p->id);
             p->res = m;
             if (m != 0) {
                 cnt++;

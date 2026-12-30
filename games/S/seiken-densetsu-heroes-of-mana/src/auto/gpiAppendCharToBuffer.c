@@ -30,9 +30,9 @@ s32 gpiAppendCharToBuffer(s32 a, B *b, u8 c) {
             return 1;
         }
     }
-    buf[len]                = c;
-    buf[(u32) (len + 1)]    = 0;
-    b->len                  = b->len + 1;
+    buf[len]             = c;
+    buf[(u32) (len + 1)] = 0;
+    b->len += 1;
     ((volatile B *) b)->cap = cap;
     b->buf                  = buf;
     return 0;

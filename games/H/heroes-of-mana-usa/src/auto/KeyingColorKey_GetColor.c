@@ -1,8 +1,13 @@
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-void KeyingColorKey_GetColor(void *arg0, void *arg1) {
-    M2C_FIELD(arg0, u8 *, 0) = (u8) M2C_FIELD(arg1, u8 *, 8);
-    M2C_FIELD(arg0, u8 *, 1) = (u8) M2C_FIELD(arg1, u8 *, 9);
-    M2C_FIELD(arg0, u8 *, 2) = (u8) M2C_FIELD(arg1, u8 *, 0xA);
-    M2C_FIELD(arg0, u8 *, 3) = (u8) M2C_FIELD(arg1, u8 *, 0xB);
+typedef struct {
+    u8 r, g, b, a;
+} Color4;
+
+void KeyingColorKey_GetColor(Color4 *outColor, KeyingColorKey *self) {
+    outColor->r = self->unk_8;
+    outColor->g = self->unk_9;
+    outColor->b = self->unk_A;
+    outColor->a = self->unk_B;
 }

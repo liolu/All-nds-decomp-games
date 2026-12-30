@@ -1,71 +1,62 @@
 /* compiler: 2.0/sp1p5 -O2,p */
 #include "m2c.h"
+#include "ov116_state.h"
 
-typedef struct A116 {
-    u8 pad[0x9a4];
-    u8 a;
-    u8 b;
-    u8 pad2[2];
-    u32 flags;
-} A116;
-
-typedef struct B116 {
-    u8 pad[0xa6];
-    s16 y;
-    u8 pad2[8];
-    volatile s16 x;
-} B116;
-
-typedef struct TPData116 {
+typedef struct ResultScrollView {
+    u8 unk_0[0xa6];
+    s16 scrollOffsetY;
+    u8 unk_A8[8];
+    volatile s16 dragY;
+} ResultScrollView;
+typedef struct TPData {
     u16 x;
     u16 y;
     u16 touch;
     u16 validity;
-} TPData116;
+} TPData;
 
-extern A116 data_ov116_020e71a8;
-extern B116 data_ov116_020e7aa8;
+extern ResultWork sResultWork;
 
 void Sound_PlaySe(int);
 s32 FX_Div(s32, s32);
 void Result_UpdateFrame(void);
 void TP_RequestSamplingAsync(void);
-int TP_WaitCalibratedResult(TPData116 *);
+int TP_WaitCalibratedResult(TPData *);
 s32 FX_ModS32(s32, s32);
 
 static inline s32 FxMul(s32 a, s32 b) {
     return (s32) (((s64) a * b + 0x800) >> 12);
 }
 
-void Result_DragScrollbar(u16 *p) {
+void Result_DragScrollbar(TPData *touch) {
     s64 acc;
-    s32 xx;
-    s32 n;
-    TPData116 tp;
-    s32 t5;
-    s32 base;
-    s64 d2;
-    s32 w;
-    s32 lim;
+    s32 releaseY;
+    s32 hiddenRows;
+    TPData tp;
+    s32 thumbHeight;
+    s32 startY;
+    s64 step;
+    s32 stepInt;
+    s32 maxThumbY;
     s32 i;
-    s32 cnt;
+    s32 newRow;
     s32 k;
-    s32 q;
-    u8 b0;
+    s32 stepOfs;
+    u8 oldRow;
 
     Sound_PlaySe(0x66);
-    t5                    = FX_Div(0x6000, data_ov116_020e71a8.a << 12);
-    t5                    = (s32) (((s64) t5 * 0x60 + 0x800) >> 12);
-    lim                   = 0x60 - t5;
-    d2                    = FX_Div(lim << 12, data_ov116_020e71a8.a - 6);
-    data_ov116_020e7aa8.x = (s32) (((s64) (d2) * (data_ov116_020e71a8.b) + 0x800) >> 12) >> 12;
-    base                  = data_ov116_020e7aa8.x;
-    t5                    = base + t5 + 0x48;
-    if (base + 0x38 > p[1] || p[1] > t5) {
+    thumbHeight                                   = FX_Div(0x6000, sResultWork.rowCount << 12);
+    thumbHeight                                   = ((s64) thumbHeight * 0x60 + 0x800) >> 12;
+    maxThumbY                                     = 0x60 - thumbHeight;
+    step                                          = FX_Div(maxThumbY << 12, sResultWork.rowCount - 6);
+    (*(ResultScrollView *) &sResultUiState).dragY = (s32) (((s64) (step) *sResultWork.firstRow + 0x800) >> 12) >> 12;
+    startY                                        = (*(ResultScrollView *) &sResultUiState).dragY;
+    thumbHeight                                   = startY + thumbHeight + 0x48;
+    if (startY + 0x38 > touch->y || touch->y > thumbHeight) {
         return;
     }
-    data_ov116_020e71a8.flags |= 0x200000;
-    w = (s32) (((s64) (d2) * (1) + 0x800) >> 12);
+    sResultWork.dragging = 1;
+    stepInt              = ((s64) (step) * 1 + 0x800) >> 12;
     for (;;) {
         Result_UpdateFrame();
         do {
@@ -77,64 +68,65 @@ void Result_DragScrollbar(u16 *p) {
         if (tp.validity != 0) {
             continue;
         }
-        data_ov116_020e7aa8.x = base + (tp.y - p[1]);
-        if (data_ov116_020e7aa8.x <= 0) {
-            data_ov116_020e7aa8.x = 0;
+        (*(ResultScrollView *) &sResultUiState).dragY = startY + (tp.y - touch->y);
+        if ((*(ResultScrollView *) &sResultUiState).dragY <= 0) {
+            (*(ResultScrollView *) &sResultUiState).dragY = 0;
         }
-        if (data_ov116_020e7aa8.x >= lim) {
-            data_ov116_020e7aa8.x = lim;
+        if ((*(ResultScrollView *) &sResultUiState).dragY >= maxThumbY) {
+            (*(ResultScrollView *) &sResultUiState).dragY = maxThumbY;
         }
-        data_ov116_020e71a8.b = 0;
-        i                     = 0;
-        if (data_ov116_020e71a8.a - 6 > 0) {
+        sResultWork.firstRow = 0;
+        i                    = 0;
+        if (sResultWork.rowCount - 6 > 0) {
             do {
                 i++;
-                if (data_ov116_020e7aa8.x << 12 <= (s32) (((s64) (d2) * (i) + 0x800) >> 12)) {
+                if ((*(ResultScrollView *) &sResultUiState).dragY << 12 <= (s32) (((s64) (step) *i + 0x800) >> 12)) {
                     break;
                 }
-                data_ov116_020e71a8.b++;
-            } while (i < data_ov116_020e71a8.a - 6);
+                sResultWork.firstRow++;
+            } while (i < sResultWork.rowCount - 6);
         }
-        q = FX_ModS32(data_ov116_020e7aa8.x << 12, w + 8);
-        data_ov116_020e71a8.flags |= 0x100000;
-        data_ov116_020e7aa8.y = (FxMul(FX_Div(-0x18000, w + 8), q) + 0x40) >> 12;
-        if (data_ov116_020e7aa8.y > -0x18 && data_ov116_020e7aa8.x < lim) {
+        stepOfs                  = FX_ModS32((*(ResultScrollView *) &sResultUiState).dragY << 12, stepInt + 8);
+        sResultWork.hasScrollbar = 1;
+        (*(ResultScrollView *) &sResultUiState).scrollOffsetY = (FxMul(FX_Div(-0x18000, stepInt + 8), stepOfs) + 0x40) >> 12;
+        if ((*(ResultScrollView *) &sResultUiState).scrollOffsetY > -0x18 &&
+            (*(ResultScrollView *) &sResultUiState).dragY < maxThumbY) {
             continue;
         }
-        data_ov116_020e7aa8.y = -0x18;
+        (*(ResultScrollView *) &sResultUiState).scrollOffsetY = -0x18;
     }
-    n   = data_ov116_020e71a8.a - 6;
-    cnt = 0;
-    k   = 0;
-    b0  = data_ov116_020e71a8.b;
-    if (n > 0) {
-        s32 h = (s32) ((d2 + 0x800) >> 12);
-        xx    = data_ov116_020e7aa8.x;
-        acc   = 0;
+    hiddenRows = sResultWork.rowCount - 6;
+    newRow     = 0;
+    k          = 0;
+    oldRow     = sResultWork.firstRow;
+    if (hiddenRows > 0) {
+        s32 half = (step + 0x800) >> 12;
+        releaseY = (*(ResultScrollView *) &sResultUiState).dragY;
+        acc      = 0;
         do {
-            if (xx <= ((s32) ((acc + 0x800) >> 12) + h / 2) >> 12) {
+            if (releaseY <= ((s32) ((acc + 0x800) >> 12) + half / 2) >> 12) {
                 break;
             }
-            cnt++;
-            acc += d2;
+            newRow++;
+            acc += step;
             k++;
-        } while (k < n);
+        } while (k < hiddenRows);
     }
-    if (b0 == cnt) {
+    if (oldRow == newRow) {
         do {
             Result_UpdateFrame();
-            data_ov116_020e7aa8.y += 2;
-        } while (data_ov116_020e7aa8.y < 0);
+            (*(ResultScrollView *) &sResultUiState).scrollOffsetY += 2;
+        } while ((*(ResultScrollView *) &sResultUiState).scrollOffsetY < 0);
     } else {
         do {
             Result_UpdateFrame();
-            data_ov116_020e7aa8.y -= 2;
-        } while (data_ov116_020e7aa8.y > -0x18);
+            (*(ResultScrollView *) &sResultUiState).scrollOffsetY -= 2;
+        } while ((*(ResultScrollView *) &sResultUiState).scrollOffsetY > -0x18);
     }
-    data_ov116_020e71a8.b = cnt;
-    data_ov116_020e71a8.flags &= ~0x100000;
-    data_ov116_020e7aa8.y = 0;
-    data_ov116_020e71a8.flags &= ~0x200000;
-    data_ov116_020e71a8.flags &= ~0x100000;
-    data_ov116_020e7aa8.y = 0;
+    sResultWork.firstRow                                  = newRow;
+    sResultWork.hasScrollbar                              = 0;
+    (*(ResultScrollView *) &sResultUiState).scrollOffsetY = 0;
+    sResultWork.dragging                                  = 0;
+    sResultWork.hasScrollbar                              = 0;
+    (*(ResultScrollView *) &sResultUiState).scrollOffsetY = 0;
 }

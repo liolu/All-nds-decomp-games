@@ -1,21 +1,22 @@
 #include "m2c.h"
+#include "ov115_state.h"
 
-extern M2C_UNK data_ov115_020e9160;
+extern OptionWork sOptionWork;
 
-s32 Option_IsPageTabActive(s32 arg0) {
-    u32 temp_r2;
+s32 Option_IsPageTabActive(s32 tabPage) {
+    u32 page;
 
-    temp_r2 = (u32) (M2C_FIELD(&data_ov115_020e9160, s32 *, 0x858) << 0x10) >> 0x18;
-    if (temp_r2 == 0x20) {
-        if ((temp_r2 == arg0) || ((u32) (arg0 - 1) <= 1U)) {
+    page = sOptionWork.mode;
+    if (page == 0x20) {
+        if ((page == tabPage) || ((u32) (tabPage - 1) <= 1U)) {
             return 1;
         }
         return 0;
     }
-    if (((u32) (temp_r2 - 1) <= 1U) && (arg0 == 1)) {
+    if (((u32) (page - 1) <= 1U) && (tabPage == 1)) {
         return 1;
     }
-    if (temp_r2 == arg0) {
+    if (page == tabPage) {
         return 1;
     }
     return 0;

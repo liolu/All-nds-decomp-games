@@ -1,11 +1,11 @@
 #include "m2c.h"
-extern u16 data_ov123_020e204c;
-extern s32 data_ov123_020e2050;
+extern u16 sNvramResult;
+extern s32 sNvramDone;
 u16 Callback_NVRAM(s32 a, s32 b, s32 c) {
-    data_ov123_020e204c = (u8) b;
-    data_ov123_020e2050 = 1;
+    sNvramResult = (u8) b;
+    sNvramDone   = 1;
     if (c != 0) {
-        data_ov123_020e204c = 0xFF;
+        sNvramResult = 0xFF;
     }
-    return data_ov123_020e204c;
+    return sNvramResult;
 }

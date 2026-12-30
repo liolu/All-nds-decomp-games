@@ -1,11 +1,11 @@
 #include "m2c.h"
 
-extern s32 data_ov123_020e171c;
-extern s32 data_ov123_020e1720;
+extern s32 sDwcLastError;
+extern s32 sDwcLastErrorCode;
 
-s32 DWC_GetLastError(s32 *arg0) {
-    if (arg0 != NULL) {
-        *arg0 = data_ov123_020e1720;
+s32 DWC_GetLastError(s32 *errorCode) {
+    if (errorCode != NULL) {
+        *errorCode = sDwcLastErrorCode;
     }
-    return data_ov123_020e171c;
+    return sDwcLastError;
 }

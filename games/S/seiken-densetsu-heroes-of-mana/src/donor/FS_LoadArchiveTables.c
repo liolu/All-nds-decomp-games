@@ -290,9 +290,9 @@ extern int FS_ReadFile(FSFile *p_file, void *dst, s32 len);
 extern void MI_CpuFill8(register void *dstp, register u8 data, register u32 size);
 extern FSResult FSi_ReadMemoryCore(FSArchive *p_arc, void *dest, u32 pos, u32 size);
 u32 FS_LoadArchiveTables(FSArchive *p_arc, void *p_mem, u32 max_size) {
-    u32 total_size = (((u32) (p_arc->fat_size + p_arc->fnt_size + 32) + ((32) - 1)) & ~((32) - 1));
+    u32 total_size = ((u32) (p_arc->fat_size + p_arc->fnt_size + 32) + (32 - 1)) & ~(32 - 1);
     if (total_size <= max_size) {
-        u8 *p_cache = (u8 *) (((u32) ((u32) p_mem) + ((32) - 1)) & ~((32) - 1));
+        u8 *p_cache = (u8 *) (((u32) ((u32) p_mem) + (32 - 1)) & ~(32 - 1));
         FSFile tmp;
         FS_InitFile(&tmp);
         if (FS_OpenFileDirect(&tmp, p_arc, p_arc->fat, p_arc->fat + p_arc->fat_size, (u32) ~0)) {

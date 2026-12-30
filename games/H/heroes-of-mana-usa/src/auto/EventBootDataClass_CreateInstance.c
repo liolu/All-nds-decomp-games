@@ -1,20 +1,29 @@
 #include "m2c.h"
 
-void *MSL_OperatorNew(M2C_UNK);                       /* extern */
-M2C_UNK SceneEventData_Construct();                      /* extern */
-extern M2C_UNK data_ov004_020cf5a4;
+typedef struct {
+    void *vtable;
+    u8 pad_4[0x10];
+    s32 unk_14;
+    s32 unk_18;
+    s32 unk_1C;
+    s32 unk_20;
+} EventBootData;
+
+void *MSL_OperatorNew(s32);
+s32 SceneEventData_Construct();
+extern M2C_UNK gEventBootEventDataVtable;
 
 void *EventBootDataClass_CreateInstance(void) {
-    void *temp_r0;
+    EventBootData *obj;
 
-    temp_r0 = MSL_OperatorNew(0x24);
-    if (temp_r0 != NULL) {
+    obj = MSL_OperatorNew(0x24);
+    if (obj != NULL) {
         SceneEventData_Construct();
-        M2C_FIELD(temp_r0, M2C_UNK **, 0) = &data_ov004_020cf5a4;
-        M2C_FIELD(temp_r0, s32 *, 0x14)   = 0;
-        M2C_FIELD(temp_r0, s32 *, 0x18)   = 0;
-        M2C_FIELD(temp_r0, s32 *, 0x1C)   = 0;
-        M2C_FIELD(temp_r0, s32 *, 0x20)   = 0;
+        obj->vtable = &gEventBootEventDataVtable;
+        obj->unk_14 = 0;
+        obj->unk_18 = 0;
+        obj->unk_1C = 0;
+        obj->unk_20 = 0;
     }
-    return temp_r0;
+    return obj;
 }

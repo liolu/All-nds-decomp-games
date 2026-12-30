@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK WifiSetupDwcError_ClearAll();                      /* extern */
+s32 WifiSetupDwcError_ClearAll();
 
 void WifiSetupPlatform_ClearError(void) {
     WifiSetupDwcError_ClearAll();

@@ -1,7 +1,8 @@
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-s32 TextureImage_IsRepeatS(void *arg0) {
-    if (M2C_FIELD(arg0, u8 *, 0x18) & 1) {
+s32 TextureImage_IsRepeatS(TextureImage *self) {
+    if (self->unk_18 & 1) {
         return 1;
     }
     return 0;

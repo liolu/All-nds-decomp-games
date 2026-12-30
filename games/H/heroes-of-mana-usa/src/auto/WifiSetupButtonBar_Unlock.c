@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-extern void *data_ov123_020e4548;
+extern void *sButtonBar;
 
 void WifiSetupButtonBar_Unlock(void) {
-    M2C_FIELD(data_ov123_020e4548, s8 *, 0x18) = 0;
+    M2C_FIELD(sButtonBar, s8 *, 0x18) = 0;
 }

@@ -1,9 +1,9 @@
 #include "m2c.h"
 
-extern s32 data_02038f64;
-extern s32 data_02038fac;
+extern s32 sCaptureThreadCreated;
+extern s32 sCaptureContext;
 
 void NNSi_SndCaptureInit(void) {
-    data_02038f64 = 0;
-    data_02038fac = 0;
+    sCaptureThreadCreated = 0;
+    sCaptureContext       = 0;
 }

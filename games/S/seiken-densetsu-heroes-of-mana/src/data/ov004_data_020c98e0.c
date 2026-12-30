@@ -17,22 +17,22 @@ extern u8 KeyingMotionPlayer_GetFrameCount[];
 extern u8 KeyingMotionPlayer_GetFrame[];
 extern u8 KeyingMotionPlayer_Update[];
 
-u32 data_ov004_020c98e0[8]  = {(u32) &KeyingColorKey_Destruct,
-                               (u32) &KeyingColorKey_DeleteDtor,
-                               (u32) &SharedPtrCtrl_GetZero,
-                               (u32) &SharedPtrCtrl_DisposeNoop,
-                               (u32) &SharedPtrCtrl_GetDeleterNull,
-                               (u32) &KeyingColorKey_Load,
-                               0x00000000,
-                               0x00000000};
-u32 data_ov004_020c9900[11] = {(u32) &KeyingMotionPlayer_GetPosition,
-                               (u32) &KeyingMotionPlayer_GetRotation,
-                               (u32) &KeyingMotionPlayer_GetScale,
-                               (u32) &KeyingMotionPlayer_GetFrameCount,
-                               (u32) &KeyingMotionPlayer_GetFrame,
-                               (u32) &KeyingMotionPlayer_Update,
-                               (u32) &KeyingMotionPlayer_Destruct,
-                               (u32) &KeyingMotionPlayer_DeleteDtor,
-                               (u32) &KeyingMotionPlayer_Reset,
-                               0x00000000,
-                               0x00000000};
+u32 gKeyingColorKeyVtable[8]      = {(u32) &KeyingColorKey_Destruct,
+                                     (u32) &KeyingColorKey_DeleteDtor,
+                                     (u32) &SharedPtrCtrl_GetZero,
+                                     (u32) &SharedPtrCtrl_DisposeNoop,
+                                     (u32) &SharedPtrCtrl_GetDeleterNull,
+                                     (u32) &KeyingColorKey_Load,
+                                     0x00000000,
+                                     0x00000000};
+u32 gKeyingMotionPlayerVtable[11] = {(u32) &KeyingMotionPlayer_GetPosition,
+                                     (u32) &KeyingMotionPlayer_GetRotation,
+                                     (u32) &KeyingMotionPlayer_GetScale,
+                                     (u32) &KeyingMotionPlayer_GetFrameCount,
+                                     (u32) &KeyingMotionPlayer_GetFrame,
+                                     (u32) &KeyingMotionPlayer_Update,
+                                     (u32) &KeyingMotionPlayer_Destruct,
+                                     (u32) &KeyingMotionPlayer_DeleteDtor,
+                                     (u32) &KeyingMotionPlayer_Reset,
+                                     0x00000000,
+                                     0x00000000};

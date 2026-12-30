@@ -1548,10 +1548,10 @@ VxAudio_DecodeFrame	0x01ffeac8	itcm	0x194	0x01ffea88	sound	sûr	func_01ffeac8	D�
 Ds_initBeforeOverLay	0x0203e520	ov000	0x3c	0x020421a0	main-loop	sûr		Initialisation DS avant tout overlay : mémoire bas niveau, calibrage tactile, son, interruptions, clavier et système de messages. arg0 transmis à new_LowLevelWork.
 OverLayControl	0x0203e55c	ov000	0x1a70	0x020421dc	main-loop	sûr		Machine d’états principale : arg0 = écran à lancer (0 menu, 3 entrée du vaisseau, 4 et 10 à 13 intérieur ou combat, 22 combat libre) ; charge les overlays et enchaîne.
 CutFromPartner	0x0203ffcc	ov000	0x2c	0x02043c6c	multiplayer-local	à vérifier		Fonction vide en multijoueur ; devait probablement couper la liaison avec le partenaire.
-appearChild	0x0203fff8	ov000	0x15c	0x02043c98	multiplayer-local	probable		Côté parent : construit une balise sans fil (nom, réglages de partie de data_ov003_020b11cc) et l'enregistre via ov121 pour annoncer le salon.
-GetOkFromParent	0x02040154	ov000	0x3c	0x02043df4	multiplayer-local	à vérifier		Fonction pratiquement vide : teste seulement le drapeau data_ov000_0204d460 puis retourne.
-UpDateParamVSByParent	0x02040190	ov000	0x184	0x02043e30	multiplayer-local	probable		Côté parent : recopie les réglages VS modifiés (data_ov003_020b11cc) dans la balise ov121 et marque les bits de changement.
-UpDateParamVSByChild	0x02040314	ov000	0xac	0x02043fb4	multiplayer-local	probable		Côté enfant : écrit ses choix VS (champs 4 bits et drapeau) dans data_ov121_020f0b60 puis signale la mise à jour.
+appearChild	0x0203fff8	ov000	0x15c	0x02043c98	multiplayer-local	probable		Côté parent : construit une balise sans fil (nom, réglages de partie de gVsSettings) et l'enregistre via ov121 pour annoncer le salon.
+GetOkFromParent	0x02040154	ov000	0x3c	0x02043df4	multiplayer-local	à vérifier		Fonction pratiquement vide : teste seulement le drapeau gWirelessActive puis retourne.
+UpDateParamVSByParent	0x02040190	ov000	0x184	0x02043e30	multiplayer-local	probable		Côté parent : recopie les réglages VS modifiés (gVsSettings) dans la balise ov121 et marque les bits de changement.
+UpDateParamVSByChild	0x02040314	ov000	0xac	0x02043fb4	multiplayer-local	probable		Côté enfant : écrit ses choix VS (champs 4 bits et drapeau) dans sWirelessPlayers puis signale la mise à jour.
 GetVSErrorByError_Link	0x020403c0	ov000	0x11c	0x02044060	multiplayer-local	probable		Gère une erreur de liaison en VS : réinitialise ou déconnecte le sans-fil ov121, rallume l'écran si besoin, attend la fin de l'opération.
 GetVSErrorByError_WireLessBad	0x020404dc	ov000	0xdc	0x0204417c	multiplayer-local	probable		Gère une mauvaise réception sans fil (parent seulement) : rallume les LCD et relance ou coupe la liaison ov121.
 GetEndSelNoFromKO	0x020405b8	ov000	0x2c	0x02044258	multiplayer-local	à vérifier		Fonction vide : devait récupérer le choix de fin envoyé par la console enfant.
@@ -1560,7 +1560,7 @@ LocGetUpdateParent	0x02040610	ov000	0x3c	0x020442b0	multiplayer-local	probable		
 CallMenuRoutine	0x0204064c	ov000	0xdc	0x020442ec	menu-ui	sûr		Lance le menu principal : charge l'overlay, exécute InShipRoutine, réapplique la configuration système ; rappelle un second overlay si le résultat vaut 1.
 InformationCuttingTrs	0x02040728	ov000	0x70	0x020443ec	multiplayer-local	probable		Envoie pendant 60 images la commande de coupure de transmission, avec attente VBlank à chaque image.
 SetCutTrsMode	0x02040798	ov000	0x40	0x0204445c	multiplayer-local	probable		Prépare et envoie un paquet de transmission de 4 octets de type 0xF signalant la coupure.
-AnaGameLoadAndWorkInit	0x020407d8	ov000	0x12c	0x0204449c	main-loop	sûr		Charge les overlays du jeu (3 et 0x12), alloue l'état de bataille data_ov000_0204d468 et remet à zéro ses compteurs et drapeaux.
+AnaGameLoadAndWorkInit	0x020407d8	ov000	0x12c	0x0204449c	main-loop	sûr		Charge les overlays du jeu (3 et 0x12), alloue l'état de bataille gBattle et remet à zéro ses compteurs et drapeaux.
 AnaGameUnLoad	0x02040904	ov000	0x4c	0x020445c8	main-loop	sûr		Libère l'état de bataille et décharge les overlays du jeu chargés par AnaGameLoadAndWorkInit.
 Sample_SeparateOfAfterBattle	0x02040950	ov000	0x2d0	0x02044614	multiplayer-local	probable		Après un combat VS : sépare proprement parent et enfant. Renvoie 1 si terminé, 15 en cas d'annulation, 0 si la liaison échoue.
 Sample_VsInvitation	0x02040c20	ov000	0x16c	0x020448e4	multiplayer-local	probable		Dialogue d'invitation VS avec sous-fenêtres ; renvoie un code d'état (4, 6, 7, 13, 14 ou 15).
@@ -1569,12 +1569,12 @@ Sample_WaitingConsentVS	0x02040e88	ov000	0x1a0	0x02044b4c	multiplayer-local	prob
 Sample_SetUp2PlayerVS	0x02041028	ov000	0x554	0x02044cec	multiplayer-local	probable		Met en place une partie VS à deux (parent : envoie 0x48 octets de réglages ; enfant : les reçoit) ; 5 = succès, 4, 13, 14 ou 15 sinon.
 CorrectData2PlayerVS	0x0204157c	ov000	0x3c0	0x02045240	multiplayer-local	probable		Synchronise les données des deux consoles avant le combat VS (commandes, conditions, caméra) ; renvoie 1 si prêt, 0 si échec.
 ReleaseSenarioScript	0x0204193c	ov000	0x94	0x02045600	scenario	sûr		Arrête le thread du script de scénario (état+0x698), décharge son overlay (senario n° à +0x38, overlay +0x16) et remet les paramètres à zéro.
-InitAnaGlobalWork	0x020419d0	ov000	0x1e8	0x02045694	memory	sûr		Alloue l'état de bataille data_ov000_0204d468 (0x7B0 octets) et ses tampons (0x1900, 0x1400), charge icônes et masque de carte, active les interruptions.
-release_AnaGlobalWork	0x02041bb8	ov000	0x3ac	0x0204587c	memory	sûr		Libère tous les tampons de l'état de bataille data_ov000_0204d468 (objets, transmissions, données de reprise), puis la structure elle-même.
+InitAnaGlobalWork	0x020419d0	ov000	0x1e8	0x02045694	memory	sûr		Alloue l'état de bataille gBattle (0x7B0 octets) et ses tampons (0x1900, 0x1400), charge icônes et masque de carte, active les interruptions.
+release_AnaGlobalWork	0x02041bb8	ov000	0x3ac	0x0204587c	memory	sûr		Libère tous les tampons de l'état de bataille gBattle (objets, transmissions, données de reprise), puis la structure elle-même.
 PlayMovieRoutine	0x02041f64	ov000	0x194	0x02045c28	video	probable		Charge l'overlay vidéo et joue le film (état+0x28/+0x2C) ; si arg0 = 6, retire une installation du vaisseau et applique une compétence (aikyo), renvoie 1.
 ana_InitCommon	0x020420f8	ov000	0xdc	0x02045dbc	main-loop	sûr		Initialise interruptions VBlank/HBlank, lecture clavier et échantillonnage automatique de l'écran tactile ; OS_Terminate en cas d'échec.
 SetAnaIntr	0x020421d4	ov000	0x74	0x02045e98	main-loop	sûr		Réinstalle les gestionnaires d'interruptions VBlank et HBlank du jeu et les réactive.
-new_LowLevelWork	0x02042248	ov000	0xa0	0x02045f0c	memory	sûr		Alloue la zone de travail bas niveau (0xAFC octets, data_ov000_0204d464+8) et y fixe les adresses OAM, palettes et VRAM des deux écrans.
+new_LowLevelWork	0x02042248	ov000	0xa0	0x02045f0c	memory	sûr		Alloue la zone de travail bas niveau (0xAFC octets, gLowLevelWork+8) et y fixe les adresses OAM, palettes et VRAM des deux écrans.
 ana_ReadKey	0x020422e8	ov000	0x8c	0x02045fac	input	sûr		Lit les boutons (dont X/Y) : touches maintenues à travail+0x148, nouvellement pressées à +0x146. Bits PAD standard (A=1, B=2).
 GetKeyAndTouch	0x02042374	ov000	0x28	0x02046038	input	sûr		Lit en une fois l'écran tactile puis les boutons ; à appeler une fois par image.
 GetPanelTouch	0x0204239c	ov000	0x90	0x02046060	input	sûr		Lit le point tactile calibré (travail+0x20, contact à +0x24) et calcule le nouveau contact à +0x140, état précédent à +0x13C.
@@ -1614,7 +1614,7 @@ GetItemAdrsForRetry	0x02044894	ov000	0x48	0x0204897c	save	probable		Renvoie l'ad
 GetCompressDataForRetry	0x020448dc	ov000	0x518	0x020489c4	save	sûr		Compacte la nation courante, ses unités (16 octets chacune), ses objets et options ; renvoie le tampon, taille écrite par arg0.
 GetUncompressDataForRetry	0x02044df4	ov000	0x564	0x02048edc	save	sûr		Reconstruit nation et unités (0x34 octets par unité, 88 maximum) à partir de l'instantané de reprise arg0.
 CountSetUpEventOccur	0x02045358	ov000	0x58	0x02049440	scenario	sûr		Compte les événements en attente dans la liste chaînée de l'état de bataille (+0x1AC).
-InitMessageWorkForDS	0x020453b0	ov000	0xfc	0x02049498	text	sûr		Alloue le système de texte data_ov000_0204d470 (0x45C octets), ses tampons, charge les 3 polices et les en-têtes de textes.
+InitMessageWorkForDS	0x020453b0	ov000	0xfc	0x02049498	text	sûr		Alloue le système de texte gMessage (0x45C octets), ses tampons, charge les 3 polices et les en-têtes de textes.
 InitMessageScreenForDS	0x020454ac	ov000	0x680	0x02049594	text	sûr		Prépare la couche BG1 de texte de l'écran arg0 (0 = principal, 1 = secondaire) : VRAM, palettes, rectangles de fenêtre par défaut.
 EndMessageScreenForDS	0x02045b2c	ov000	0x260	0x02049c14	text	sûr		Ferme la couche de texte de l'écran arg0 : efface la carte, les noms affichés, libère les tuiles et coupe le fond.
 MessageFramePut	0x02045d8c	ov000	0xa4	0x02049e74	text	probable		Charge les tuiles de cadre puis pose le cadre de type arg0 sur l'écran arg1.
@@ -1671,12 +1671,12 @@ GetOneLineDot	0x0204bdf8	ov000	0x338	0x0204fea8	text	sûr		Renvoie la largeur en
 GetOneMojiHaba	0x0204c130	ov000	0xb0	0x020501e0	text	sûr		Renvoie la largeur en pixels (haba) du caractère arg0 selon la police active.
 PutSelectIconInMes	0x0204c1e0	ov000	0xb0	0x02050290	text	sûr		Pose une icône de choix numéro arg2 (identifiant 0xFFAB+n) à la position arg0, arg1 dans le dialogue.
 ChgNumIPLtoUseFont	0x0204c290	ov000	0x120	0x02050340	text	sûr		Convertit le pseudo DS (UTF-16) vers les codes de la police du jeu (table de 0x2E0 caractères, « ? » sinon).
-AnaInitialize	0x0204d480	ov003	0x12c	0x02051560	main-loop	sûr		Initialise le moteur bataille : écrans noirs (luminosité -16), réinitialise drapeaux de data_ov000_0204d468, palettes de textures, efface la VRAM BG sub 0x06208000.
+AnaInitialize	0x0204d480	ov003	0x12c	0x02051560	main-loop	sûr		Initialise le moteur bataille : écrans noirs (luminosité -16), réinitialise drapeaux de gBattle, palettes de textures, efface la VRAM BG sub 0x06208000.
 AnaMain	0x0204d5ac	ov003	0x174	0x0205168c	main-loop	sûr		Boucle principale d'une bataille : appelle onceLoopOnAna jusqu'à 0, puis fondu et libération de tout. arg0 non nul = relance avec ReadUnitLogic et fondu d'entrée.
 GetType_TexSizeS	0x0204d720	ov003	0x80	0x02051800	gfx-3d	sûr		Convertit une largeur en pixels (8 à 512) en code GX de taille de texture S (0 à 6), 7 sinon.
 GetType_TexSizeT	0x0204d7a0	ov003	0x80	0x02051880	gfx-3d	sûr		Convertit une hauteur en pixels (8 à 512) en code GX de taille de texture T (0 à 6), 7 sinon.
 ModelWorkInit	0x0204d820	ov003	0x58	0x02051900	gfx-3d	sûr		Remet à zéro la gestion des modèles 3D : listes et compteurs en 0x2CC, 0x2D4 et 0x2D6 de l'état de bataille.
-AddModel	0x0204d878	ov003	0x2a8	0x02051958	gfx-3d	sûr		Crée un modèle 3D (0x40 octets) : arg0 = numéro, arg1 = type, position, rotation, échelle ; chaîne en 0x2CC. Type 1 devient le modèle courant (0x294).
+AddModel	0x0204d878	ov003	0x2a8	0x02051958	gfx-3d	sûr		Crée un modèle 3D (0x40 octets) : arg0 = numéro, arg1 = type, échelle, position, rotation ; chaîne en 0x2CC. Type 1 devient le modèle courant (0x294).
 GetEmptyModelId	0x0204db20	ov003	0xc8	0x02051c00	gfx-3d	sûr		Renvoie le premier identifiant de modèle libre (0 à 255) en parcourant la liste chaînée en 0x2CC de l'état de bataille.
 AddModelTypeSt	0x0204dbe8	ov003	0x13c	0x02051cc8	gfx-3d	sûr		Charge ou réutilise les données d'un type de modèle (arg0 = type, arg1 = numéro) depuis les archives, avec compteur de références ; liste en 0x2D0.
 RestoreModelTextureAndPalette	0x0204dd24	ov003	0x194	0x02051e04	gfx-3d	sûr		Recharge en VRAM les textures et palettes de tous les modèles de la liste 0x2D0, par exemple après une remise à zéro de l'écran.
@@ -1686,16 +1686,16 @@ Set3DDefaultMaterial	0x0204e308	ov003	0x74	0x020523e8	gfx-3d	sûr		Fixe le maté
 Set3DDefaultShininessTable	0x0204e37c	ov003	0x94	0x0205245c	gfx-3d	sûr		Calcule et charge la table de brillance 3D de 128 entrées, courbe en puissance 4.
 getNewPattern	0x0204e410	ov003	0x190	0x020524f0	gfx-2d	sûr		Renvoie le motif graphique d'objet (arg0 = numéro, arg1 = type 0/1/2) depuis le cache 0x240, sinon le charge des archives ; compteur de références.
 getNewPatternPalette	0x0204e5a0	ov003	0x174	0x02052680	gfx-2d	sûr		Renvoie la palette d'objet (arg0 = numéro, arg1 = mode 0 à 3) depuis le cache 0x244, sinon la charge ; compteur de références.
-MoveActionAllP_Obj	0x0204e714	ov003	0xec	0x020527f4	units	sûr		Mise à jour par image de toutes les unités (66 entrées de 0x110 octets en data_ov003_020acb90) : actions, carte charisma, récupération de PV, réseau.
+MoveActionAllP_Obj	0x0204e714	ov003	0xec	0x020527f4	units	sûr		Mise à jour par image de toutes les unités (66 entrées de 0x110 octets en gUnits) : actions, carte charisma, récupération de PV, réseau.
 TrsMoveAction	0x0204e800	ov003	0x144	0x020528e0	multiplayer-local	probable		Envoie à l'autre console les changements des unités (drapeaux à 4 et 8) ainsi que les armes volantes, limite proche de 0x800 octets.
 TrsSetWorkEtc	0x0204e944	ov003	0x9c	0x02052a24	multiplayer-local	probable		Expédie le tampon de transmission préparé (0x4D0) via SetBigTrans, en alternant le canal 3 ou 4.
 TrsAnchorCondition	0x0204e9e0	ov003	0x70	0x02052ac0	multiplayer-local	probable		Marque (bit 0x80 en 0xAA) toutes les unités actives ayant le drapeau 29 en 0x8, pour retransmettre leur ancre.
 TrsFlyArmWork	0x0204ea50	ov003	0xd0	0x02052b30	multiplayer-local	sûr		Copie les événements d'armes volantes en attente (liste 0x4C8, blocs de 0x14 octets) dans le tampon d'envoi puis les libère.
 TrsEtcDataWork	0x0204eb20	ov003	0xf0	0x02052c00	multiplayer-local	sûr		Copie les données diverses en attente (liste en 0x4CC) dans le tampon d'envoi, maximum 0x800 octets, puis les libère.
-ClearTensouBuff	0x0204ec10	ov003	0x4c	0x02052cf0	multiplayer-local	sûr		Met à zéro les cinq pointeurs de tampons de transfert en data_ov003_020aa928.
+ClearTensouBuff	0x0204ec10	ov003	0x4c	0x02052cf0	multiplayer-local	sûr		Met à zéro les cinq pointeurs de tampons de transfert en gTensouBuffers.
 SetGameConditionForChild	0x0204ec5c	ov003	0x44	0x02052d3c	multiplayer-local	sûr		Prépare et envoie par gros transfert (canal 1) les conditions de partie destinées à la console enfant.
 SetGameConditionForParent	0x0204eca0	ov003	0x44	0x02052d80	multiplayer-local	sûr		Prépare et envoie par gros transfert (canal 2) les données destinées à la console parent.
-ReleaseTrsData	0x0204ece4	ov003	0x7c	0x02052dc4	multiplayer-local	sûr		Libère les cinq tampons de transfert en data_ov003_020aa928.
+ReleaseTrsData	0x0204ece4	ov003	0x7c	0x02052dc4	multiplayer-local	sûr		Libère les cinq tampons de transfert en gTensouBuffers.
 SetTrsDataFirstForParent	0x0204ed60	ov003	0x70	0x02052e40	multiplayer-local	sûr		Alloue 0x11E0 octets et y copie la table en 0x24 de la base de jeu ; renvoie le tampon, taille écrite dans arg0.
 SetTrsDataFirst	0x0204edd0	ov003	0xa8	0x02052eb0	multiplayer-local	sûr		Construit le bloc initial pour l'enfant (0x1D24 octets) : valeur 0x258 de l'état, puis tables 0x24 (0x11E0 o.) et 0x28 (0xB40 o.) de la base.
 SetObjTrsDataOne	0x0204ee78	ov003	0x114	0x02052f58	multiplayer-local	probable		Sérialise l'état complet d'une unité (position >>4, champs, octet 0x98>>8) en 0x14 octets dans le tampon d'envoi.
@@ -1714,12 +1714,12 @@ FadeOutScreenByCountWithX2X	0x0204f770	ov003	0x110	0x02053850	fade-palette	sûr	
 FadeInScreen	0x0204f880	ov003	0x2c	0x02053960	fade-palette	sûr		Fondu d'ouverture en 32 images sur les écrans arg0 (1, 2 ou 3).
 FadeInScreenByCount	0x0204f8ac	ov003	0x14c	0x0205398c	fade-palette	sûr		Fondu depuis le noir des écrans arg0 en arg1 images ; lance aussi la musique en attente enregistrée à 0x20 de l'état.
 SetBrightnessEng	0x0204f9f8	ov003	0x64	0x02053ad8	fade-palette	sûr		Fixe la luminosité principale (registres 0x0400006C et 0x0400106C) des moteurs choisis par arg0 (bits 1 et 2), valeur arg1 de -16 à 16.
-HighLightUpDown	0x0204fa5c	ov003	0x70	0x02053b3c	fade-palette	sûr		Fait pulser en niveaux de gris la couleur 31 de la palette data_ov003_020a234c selon le compteur en 0x464 (surbrillance).
+HighLightUpDown	0x0204fa5c	ov003	0x70	0x02053b3c	fade-palette	sûr		Fait pulser en niveaux de gris la couleur 31 de la palette sHighLightPalette selon le compteur en 0x464 (surbrillance).
 ClearCanUseVramMap	0x0204facc	ov003	0x5c	0x02053bac	gfx-2d	sûr		Vide la carte d'occupation (0x80 octets à +0x580) de la VRAM des caractères sprites pour l'écran arg0.
 ClearCanUseObjPalMap	0x0204fb28	ov003	0x4c	0x02053c08	gfx-2d	sûr		Libère les 16 palettes de sprites de l'écran arg0 (masque à +0x602, pas 0x4B0).
 SearchCanUseObjPalNo	0x0204fb74	ov003	0xd4	0x02053c54	gfx-2d	sûr		Cherche arg0 palettes de sprites libres consécutives (16 au total) pour l'écran arg1, renvoie le numéro ; boucle infinie si plein.
 SearchCanUseVramNo	0x0204fc48	ov003	0x128	0x02053d28	gfx-2d	sûr		Cherche arg0 caractères de sprite libres consécutifs pour l'écran arg1 (limite 0x200 ou 0x400), renvoie le premier ; boucle infinie si plein.
-GetRnd	0x0204fd70	ov003	0x88	0x02053e50	math	sûr		Générateur aléatoire du jeu : état en data_ov000_0204d46c+0x150 mélangé avec la ligne d'écran VCOUNT, renvoie 0 à 65535.
+GetRnd	0x0204fd70	ov003	0x88	0x02053e50	math	sûr		Générateur aléatoire du jeu : état en gDisplay+0x150 mélangé avec la ligne d'écran VCOUNT, renvoie 0 à 65535.
 ResetTexPalMap	0x0204fdf8	ov003	0x40	0x02053ed8	gfx-3d	sûr		Vide la carte d'occupation des palettes de textures (0x40 octets, 512 blocs, à +0xAB4).
 SearchTexPalMap	0x0204fe38	ov003	0xec	0x02053f18	gfx-3d	sûr		Réserve arg0 blocs consécutifs de palette de texture (32 octets chacun) ; renvoie le décalage en octets, arrêt si plein.
 DeleteTexPalMap	0x0204ff24	ov003	0x78	0x02054004	gfx-3d	sûr		Libère arg1 blocs de palette de texture à partir de l'adresse arg0 (arg0>>5) dans la carte à +0xAB4.
@@ -1738,17 +1738,17 @@ mtx_Copy	0x02050abc	ov003	0x94	0x02054b9c	math	sûr		Copie une matrice 4x3 (12 m
 mtx_Concat	0x02050b50	ov003	0x3e8	0x02054c30	math	sûr		Multiplie deux matrices 4x3 fx32 : arg2 = arg0 x arg1, fonctionne aussi en place.
 mtx_Scale	0x02050f38	ov003	0x60	0x02055018	math	sûr		Initialise arg0 en matrice d'échelle (arg1, arg2, arg3 en fx32).
 mtx_Translate	0x02050f98	ov003	0x58	0x02055078	math	sûr		Initialise arg0 en matrice de translation (arg1, arg2, arg3 en fx32).
-mtx_RotateX	0x02050ff0	ov003	0x80	0x020550d0	math	sûr		Initialise une matrice de rotation autour de X, angle 16 bits, table sinus data_02032b88.
-mtx_RotateY	0x02051070	ov003	0x8c	0x02055150	math	sûr		Initialise une matrice de rotation autour de Y, angle 16 bits, table sinus data_02032b88.
-mtx_RotateZ	0x020510fc	ov003	0x88	0x020551dc	math	sûr		Initialise une matrice de rotation autour de Z, angle 16 bits, table sinus data_02032b88.
+mtx_RotateX	0x02050ff0	ov003	0x80	0x020550d0	math	sûr		Initialise une matrice de rotation autour de X, angle 16 bits, table sinus FX_SinCosTable_.
+mtx_RotateY	0x02051070	ov003	0x8c	0x02055150	math	sûr		Initialise une matrice de rotation autour de Y, angle 16 bits, table sinus FX_SinCosTable_.
+mtx_RotateZ	0x020510fc	ov003	0x88	0x020551dc	math	sûr		Initialise une matrice de rotation autour de Z, angle 16 bits, table sinus FX_SinCosTable_.
 ReleaseObjWork	0x02051184	ov003	0x17c	0x02055264	units	sûr		Libère tout le travail des objets de la carte : 66 unités de 0x110 octets, 4 ombres, palettes, motifs et animations de textures.
 ReleaseObjWorkOne	0x02051300	ov003	0x84	0x020553e4	units	sûr		Détruit une unité (arg0) : libère ses graphismes et remet à zéro ses 0x110 octets (0xB4 et 0xB8 à -1).
 ClearObjGraData	0x02051384	ov003	0x1c8	0x02055468	units	sûr		Libère les graphismes d'une unité : motif, palette, palette de texture, ou les trois modèles 3D (0xA0, 0xA4, 0xAC).
 SetKageTexAndPal	0x0205154c	ov003	0x10c	0x02055630	gfx-3d	sûr		Prépare les 4 textures d'ombre (« kage ») des unités : motif 1, palette 1 de type 2, puis transfert en VRAM.
-TensouKagePatPal	0x02051658	ov003	0x1b0	0x0205573c	gfx-3d	sûr		Charge en VRAM la texture et la palette de l'ombre numéro arg0 (tableau data_ov003_020ac750, pas 0x110).
+TensouKagePatPal	0x02051658	ov003	0x1b0	0x0205573c	gfx-3d	sûr		Charge en VRAM la texture et la palette de l'ombre numéro arg0 (tableau gKageTextures, pas 0x110).
 SetNextKisekiPointAndDire	0x02051808	ov003	0x260	0x020558ec	movement	probable		Fait avancer l'unité au point suivant de sa trajectoire (cases 0x4000, origine -0x4E000), gère ancrage, obstacle et direction.
 changeDireForMove	0x02051a68	ov003	0x94	0x02055b4c	movement	sûr		Calcule la direction voulue d'après le déplacement (arg1, arg2) et lance la marche ou la rotation préalable de l'unité.
-GetDirectionByAddXZ	0x02051afc	ov003	0x68	0x02055be0	movement	sûr		Renvoie la direction (0 à 7) correspondant aux signes de dx et dz, via la table data_ov003_020a3a54.
+GetDirectionByAddXZ	0x02051afc	ov003	0x68	0x02055be0	movement	sûr		Renvoie la direction (0 à 7) correspondant aux signes de dx et dz, via la table sDirectionTable.
 ChangeScriptAlphaChg	0x02051b64	ov003	0x58	0x02055c48	effects	sûr		Renvoie 1 si le fondu de transparence d'un objet est terminé ou inactif (commande de script).
 MoveScriptAlphaChg	0x02051bbc	ov003	0xe4	0x02055ca0	effects	sûr		Avance d'un pas le fondu de transparence d'un objet (valeur de 0x8) et appelle la fin quand la cible est atteinte.
 ScriptAlphaToDis	0x02051ca0	ov003	0xe8	0x02055d84	effects	sûr		Lance un fondu de transparence d'un objet vers l'alpha arg1 sur la durée arg2 (0 = immédiat).
@@ -1914,7 +1914,7 @@ CheckShipMoveTiming	0x0205fcb4	ov003	0x88	0x02063df0	ship	probable		Décompte un
 InitNowSelectUnitInAreaMap	0x0205fd3c	ov003	0x88	0x02063e78	menu-ui	probable		Réinitialise l'icône de minimap de chaque unité à l'image de base et arrête son clignotement.
 releaseUnitIconWorkOne	0x0205fdc4	ov003	0x60	0x02063f00	menu-ui	sûr		Supprime l'icône de minimap d'une unité (pointeur en 0x7C).
 SelectUnitInAreaMap	0x0205fe24	ov003	0x15c	0x02063f60	menu-ui	sûr		Met à jour les icônes de minimap des unités sélectionnées (image et palette selon leur état).
-GetAreaMapIcon	0x0205ff80	ov003	0x260	0x020640bc	menu-ui	sûr		Renvoie le numéro d'icône de minimap d'une unité selon camp, type, PV et état (tables data_ov003_020a3a6c).
+GetAreaMapIcon	0x0205ff80	ov003	0x260	0x020640bc	menu-ui	sûr		Renvoie le numéro d'icône de minimap d'une unité selon camp, type, PV et état (tables sAreaMapIconTable).
 SetUnitIconByAreaMap	0x020601e0	ov003	0x110	0x0206431c	menu-ui	sûr		Crée l'icône de minimap d'une unité et dessine sa zone de vision ou de masquage (brouillard).
 ChangeUnitIconOnBengine	0x020602f0	ov003	0xfc	0x0206442c	menu-ui	sûr		Met à jour l'icône de minimap d'une unité (moteur B) si son apparence a changé.
 SetPartysIconInAreaMap	0x020603ec	ov003	0x124	0x02064528	menu-ui	sûr		Recrée les icônes de minimap de toutes les unités et le brouillard, puis supprime l'icône de drapeau.
@@ -1968,10 +1968,10 @@ CheckEfTakasa	0x020636b4	ov003	0x148	0x020677f0	combat	sûr		Vérifie que la dif
 GetType_Front	0x020637fc	ov003	0x154	0x02067938	combat	sûr		Forme de portée « ligne droite » : cible alignée devant l'unité à au plus lim cases, selon la direction.
 GetType_fun	0x02063950	ov003	0x224	0x02067a8c	combat	sûr		Forme de portée en éventail : ligne droite jusqu'à d+1 cases plus les diagonales, selon la direction.
 GetType_3Grid	0x02063b74	ov003	0x130	0x02067cb0	combat	sûr		Forme de portée : les 3 cases situées juste devant l'unité.
-GetType_around2	0x02063ca4	ov003	0x150	0x02067de0	combat	sûr		Forme de portée étendue lue dans la table data_ov003_020a3c8c (zone 9x9 orientée).
-GetType_bomb	0x02063df4	ov003	0xd4	0x02067f30	combat	sûr		Forme de portée « bombe » : zone centrée 4 cases devant, valeurs de data_ov003_020a3c54.
+GetType_around2	0x02063ca4	ov003	0x150	0x02067de0	combat	sûr		Forme de portée étendue lue dans la table sAround2RangeTable (zone 9x9 orientée).
+GetType_bomb	0x02063df4	ov003	0xd4	0x02067f30	combat	sûr		Forme de portée « bombe » : zone centrée 4 cases devant, valeurs de sBombRangeTable.
 GetType_around	0x02063ec8	ov003	0x168	0x02068004	combat	sûr		Forme de portée triangulaire : cône devant l'unité (profondeur ≤ r, écart latéral ≤ profondeur), selon la direction.
-GetType_cross	0x02064030	ov003	0x168	0x0206816c	combat	sûr		Forme de portée en croix (4 cases) avec valeurs de la table data_ov003_020a3ce8.
+GetType_cross	0x02064030	ov003	0x168	0x0206816c	combat	sûr		Forme de portée en croix (4 cases) avec valeurs de la table sCrossRangeTable.
 GetUnitNoFromOrder	0x02064198	ov003	0x28	0x020682d4	unit-ai	sûr		Renvoie l'index de l'unité visée par l'ordre sauvegardé (0xD0).
 GetUnitNoFromConsider	0x020641c0	ov003	0xf8	0x020682fc	unit-ai	sûr		Convertit un ordre (code, unité ou case) en index d'unité cible ; -1 si aucune ou morte.
 CheckObjIsResource	0x020642b8	ov003	0x90	0x020683f4	buildings-resources	sûr		Renvoie 1 si l'objet d'index arg0 est une ressource (type 5 ou 6) présente sur la carte.
@@ -1993,7 +1993,7 @@ UncompressPlane	0x02064fd4	ov003	0xc8	0x02069110	save	sûr		Décompresse un plan
 GetNowBuildHouseKazu	0x0206509c	ov003	0x5c	0x020691d8	buildings-resources	sûr		Compte les bâtiments en cours ou construits (champ non nul) parmi les 9 emplacements du camp (0x21C).
 SetCreateInShipPara	0x020650f8	ov003	0x1c0	0x02069234	buildings-resources	sûr		Charge du fichier (archive 5/2/6) la fiche de 0x38 octets de création dans le vaisseau du camp arg0, rangée en 0x100.
 GetCanBuildHouse	0x020652b8	ov003	0xf0	0x020693f4	buildings-resources	sûr		Liste (dans arg1) les bâtiments que le camp arg0 peut construire maintenant (8 = tour de magie) ; 0 si aucun.
-GetCanBuildHouseDetail	0x020653a8	ov003	0x354	0x020694e4	buildings-resources	sûr		Liste constructible (0 à 15) avec drapeau « pas assez d'argent », triée selon data_ov003_020a3c44.
+GetCanBuildHouseDetail	0x020653a8	ov003	0x354	0x020694e4	buildings-resources	sûr		Liste constructible (0 à 15) avec drapeau « pas assez d'argent », triée selon sBuildOrderTable.
 DecideBuildHouse	0x020656fc	ov003	0x1e0	0x02069838	unit-ai	sûr		IA : tire au sort, avec les pondérations du camp (fiche 0x100, octets 9+), le bâtiment à construire parmi la liste ; 9 = aucun.
 BuildHouse	0x020658dc	ov003	0x1c4	0x02069a18	buildings-resources	sûr		Lance la construction du bâtiment arg1 (0 à 15) : retire le coût (0x210), initialise l'emplacement (0x21C) et synchronise le réseau.
 GetCanMakeUnitType	0x02065aa0	ov003	0x2a0	0x02069bdc	buildings-resources	sûr		Liste les types d'unités que le camp peut produire selon ses bâtiments terminés et son niveau.
@@ -2471,7 +2471,7 @@ SetBOMBwork	0x02089c74	ov003	0x270	0x0208dcf8	combat	sûr		Prépare un lancer de
 SetTrsFlyArm	0x02089ee4	ov003	0x74	0x0208df68	multiplayer-local	sûr		Copie les 0x14 octets d'un projectile et les empile dans la liste à transmettre à l'autre console (état +0x4c8).
 GetArmOutInPos	0x02089f58	ov003	0x2f8	0x0208dfdc	combat	sûr		Calcule le point de sortie d'arme d'une unité selon le mode arg1 (pied, centre, devant, orienté caméra), résultat dans arg2.
 GetArmOutByUnitType	0x0208a250	ov003	0x228	0x0208e2d4	combat	sûr		Lit le décalage de sortie d'arme du type d'unité (+0xec) selon l'angle de vue ; renvoie 0 s'il n'en existe pas.
-SprendBomb	0x0208a478	ov003	0x128	0x0208e4fc	combat	sûr		Explosion de bombe : impacts et dégâts sur plusieurs cases décalées (table data_ov003_020a7504), nombre selon l'attaque fois quatre.
+SprendBomb	0x0208a478	ov003	0x128	0x0208e4fc	combat	sûr		Explosion de bombe : impacts et dégâts sur plusieurs cases décalées (table sBombSpreadTable), nombre selon l'attaque fois quatre.
 SelectUnitByDrawRect	0x0208a5a0	ov003	0x1b8	0x0208e624	input	sûr		Sélection d'unités au stylet : trace le contour dessiné sur l'écran tactile puis le remplit au relâchement.
 DrawLine	0x0208a758	ov003	0x298	0x0208e7dc	gfx-2d	sûr		Trace une ligne épaisse (croix de 5 points) de (arg1,arg2) à (arg3,arg4) dans le tampon de tuiles arg0.
 putOnePoint	0x0208a9f0	ov003	0x78	0x0208ea74	gfx-2d	sûr		Allume un pixel 4 bits (x<256, y<192) à la valeur 1 dans un tampon de tuiles arg0.
@@ -2550,7 +2550,7 @@ GetID_takasa	0x02092ba8	ov003	0x80	0x02096c2c	map	sûr		Renvoie l'identifiant de
 GetCanThroughKai	0x02092c28	ov003	0x170	0x02096cac	movement	sûr		Teste le passage entre deux cases selon leurs niveaux et l'écart de hauteur ; renvoie le bit du niveau accessible, sinon 0.
 OnStartcul4onlyWater	0x02092d98	ov003	0x754	0x02096e1c	movement	sûr		Recherche de chemin limitée aux cases marquées 0x1000000 (eau) ; renvoie la liste des points de passage.
 calcHitRate	0x020934ec	ov003	0x44	0x02097570	combat	sûr		Taux de réussite d'une attaque : 30 si le champ d'attaquant (bits 11-18) vaut 9, sinon 100.
-calcDamage	0x02093530	ov003	0xaac	0x020975b4	combat	sûr		Calcule dégâts et altération : attaque arg2, bonus de métier, table d'éléments data_ov003_020a7e00, effets actifs, aléa, max 999.
+calcDamage	0x02093530	ov003	0xaac	0x020975b4	combat	sûr		Calcule dégâts et altération : attaque arg2, bonus de métier, table d'éléments gElementAffinityTable, effets actifs, aléa, max 999.
 calcUnitSikai	0x02093fdc	ov003	0x58	0x02098060	units	sûr		Renvoie la portée de vue d'un type d'unité : bits 14-17 du champ +8 de sa fiche (entrées de 32 octets).
 DropItemBySetNo	0x02094034	ov003	0x94	0x020980b8	items	sûr		Charge la table de butin depuis l'archive et tire au sort un objet du groupe arg0.
 DropItemBySetNoOne	0x020940c8	ov003	0xa8	0x0209814c	items	sûr		Parcourt les entrées du groupe arg1 et choisit un objet selon leurs pourcentages (tirage 0 à 99).
@@ -2936,9 +2936,9 @@ TextureImage_SetFlipT	0x020b6b78	ov004	0x58	0x020bacf0	gfx-3d	sûr	func_ov004_02
 TextureImage_SetColor0Transparent	0x020b6bd0	ov004	0x40	0x020bad48	gfx-3d	probable	func_ov004_020b6bd0	Règle le bit 0x10 (+0x18) et recalcule le paramètre GX +0x38 : couleur 0 transparente ou non.
 TextureImage_GetFormat	0x020b6c10	ov004	0x8	0x020bad88	gfx-3d	probable	func_ov004_020b6c10	Lit le champ +4 de l'image de texture (format probable).
 TextureImage_GetWidth	0x020b6c18	ov004	0x8	0x020bad90	gfx-3d	probable	func_ov004_020b6c18	Lit le champ +8 de l'image de texture (largeur d'origine probable).
-TextureImage_GetHeight	0x020b6c20	ov004	0x8	0x020bad98	gfx-3d	probable	func_ov004_020b6c20	Lit le champ +0xC de l'image de texture (hauteur d'origine probable).
-TextureImage_GetTexWidth	0x020b6c28	ov004	0x8	0x020bada0	gfx-3d	probable	func_ov004_020b6c28	Lit le champ +0x10 (largeur arrondie en puissance de deux probable).
-TextureImage_GetTexHeight	0x020b6c30	ov004	0x8	0x020bada8	gfx-3d	probable	func_ov004_020b6c30	Lit le champ +0x14 (hauteur arrondie en puissance de deux probable).
+TextureImage_GetWidthLog2	0x020b6c20	ov004	0x8	0x020bad98	gfx-3d	probable	func_ov004_020b6c20	Lit le champ +0xC de l'image de texture (hauteur d'origine probable).
+TextureImage_GetHeight	0x020b6c28	ov004	0x8	0x020bada0	gfx-3d	probable	func_ov004_020b6c28	Lit le champ +0x10 (largeur arrondie en puissance de deux probable).
+TextureImage_GetHeightLog2	0x020b6c30	ov004	0x8	0x020bada8	gfx-3d	probable	func_ov004_020b6c30	Lit le champ +0x14 (hauteur arrondie en puissance de deux probable).
 TextureImage_GetVramAddr	0x020b6c38	ov004	0x8	0x020badb0	gfx-3d	sûr	func_ov004_020b6c38	Lit l'adresse VRAM de la texture (+0x1C). Classe TextureImage du moteur 3D.
 TextureImage_GetByteSize	0x020b6c40	ov004	0x8	0x020badb8	gfx-3d	sûr	func_ov004_020b6c40	Lit la taille en octets de la texture en VRAM (+0x20).
 TextureImage_IsRepeatS	0x020b6c48	ov004	0x14	0x020badc0	gfx-3d	sûr	func_ov004_020b6c48	Renvoie 1 si la répétition S (bit 1 de +0x18) est active.
@@ -3351,8 +3351,8 @@ BattleUnit_DeleteDtor	0x020bcd7c	ov004	0x28	0x020c0fcc	units	sûr	func_ov004_020
 BattleUnit_ReleasePaletteThunk	0x020bcda4	ov004	0xc	0x020c0ff4	units	probable	func_ov004_020bcda4	Relais qui appelle la libération de la palette de l'unité.
 BattleUnit_ReleasePalette	0x020bcdb0	ov004	0x6c	0x020c1000	units	sûr	func_ov004_020bcdb0	Libère la palette de l'unité (+0x5C) et remet la valeur niko d'origine (stride 0x110).
 BattleUnit_GetUnitIndex	0x020bce1c	ov004	0x8	0x020c106c	units	sûr	func_ov004_020bce1c	Numéro d'unité (+4) dans la table des sprites niko.
-BattleUnit_SetSide	0x020bce24	ov004	0x14	0x020c1074	units	probable	func_ov004_020bce24	Écrit le côté/orientation gauche-droite (+8) et lève le drapeau 1 de +0xB8.
-BattleUnit_GetSide	0x020bce38	ov004	0x8	0x020c1088	units	probable	func_ov004_020bce38	Lit l'octet +8 (côté ou retournement). Classe BattleUnit du moteur 3D.
+BattleUnit_SetShadowEnabled	0x020bce24	ov004	0x14	0x020c1074	units	probable	func_ov004_020bce24	Écrit le côté/orientation gauche-droite (+8) et lève le drapeau 1 de +0xB8.
+BattleUnit_GetShadowEnabled	0x020bce38	ov004	0x8	0x020c1088	units	probable	func_ov004_020bce38	Lit l'octet +8 (côté ou retournement). Classe BattleUnit du moteur 3D.
 BattleUnit_SetAnim	0x020bce40	ov004	0x14	0x020c1090	units	sûr	func_ov004_020bce40	Change le numéro d'animation (+0xC) et lève le drapeau 2 de +0xB8.
 BattleUnit_GetAnim	0x020bce54	ov004	0x8	0x020c10a4	units	sûr	func_ov004_020bce54	Numéro d'animation (+0xC). Classe BattleUnit du moteur 3D.
 BattleUnit_SetColor	0x020bce5c	ov004	0x30	0x020c10ac	units	sûr	func_ov004_020bce5c	Fixe la couleur RVBA de l'unité (+0x10) et lève le drapeau 0x40 de +0xB8.
@@ -3955,14 +3955,14 @@ SpriteSeqList_Construct	0x020c5f94	ov004	0x18	0x020ca1e4	animation	sûr	func_ov0
 SpriteSeqList_Destruct	0x020c5fac	ov004	0x4	0x020ca1fc	animation	sûr	func_ov004_020c5fac	Destructeur vide de la liste d'étapes d'animation. Classe SpriteSeqList du moteur 3D.
 SpriteSeqList_DeleteDtor	0x020c5fb0	ov004	0x14	0x020ca200	animation	sûr	func_ov004_020c5fb0	Destructeur avec libération de la liste d'étapes. Classe SpriteSeqList du moteur 3D.
 SpriteSeqList_SetData	0x020c5fc4	ov004	0xc	0x020ca214	animation	sûr	func_ov004_020c5fc4	Attache la liste aux données d'une animation (+4) et renvoie 1.
-SpriteSeqList_GetCount	0x020c5fd0	ov004	0x14	0x020ca220	animation	sûr	func_ov004_020c5fd0	Renvoie le nombre d'étapes de l'animation (u16 à l'octet 0).
-SpriteSeqList_GetDuration	0x020c5fe4	ov004	0x14	0x020ca234	animation	probable	func_ov004_020c5fe4	Renvoie le u16 à l'octet 2 de l'animation : durée totale en images probable.
+SpriteSeqList_GetFrameCount	0x020c5fd0	ov004	0x14	0x020ca220	animation	sûr	func_ov004_020c5fd0	Renvoie le nombre d'étapes de l'animation (u16 à l'octet 0).
+SpriteSeqList_GetStepCount	0x020c5fe4	ov004	0x14	0x020ca234	animation	probable	func_ov004_020c5fe4	Renvoie le u16 à l'octet 2 de l'animation : durée totale en images probable.
 SpriteSeqList_GetStep	0x020c5ff8	ov004	0x38	0x020ca248	animation	sûr	func_ov004_020c5ff8	Renvoie l'adresse de l'étape arg1 (14 octets par étape).
 SpriteSeqList_FindStepAtFrame	0x020c6030	ov004	0xbc	0x020ca280	animation	sûr	func_ov004_020c6030	Recherche dichotomique de l'étape active à l'image arg1.
 SpriteAnim_Construct	0x020c60ec	ov004	0x114	0x020ca33c	animation	sûr	func_ov004_020c60ec	Constructeur d'un sprite animé : listes d'animations et de formes, position, échelle, couleur, image 0.
 SpriteAnim_Destruct	0x020c6200	ov004	0x4c	0x020ca450	animation	sûr	func_ov004_020c6200	Destructeur : libère l'image courante (+0x78) et les sous-objets.
 SpriteAnim_DeleteDtor	0x020c624c	ov004	0x54	0x020ca49c	animation	sûr	func_ov004_020c624c	Destructeur avec libération du sprite animé. Classe SpriteAnim du moteur 3D.
-SpriteAnim_SetLoop	0x020c62a0	ov004	0x18	0x020ca4f0	animation	sûr	func_ov004_020c62a0	Active ou coupe le bouclage de l'animation (bit 0 de +0x6C).
+SpriteAnim_SetVisible	0x020c62a0	ov004	0x18	0x020ca4f0	animation	sûr	func_ov004_020c62a0	Active ou coupe le bouclage de l'animation (bit 0 de +0x6C).
 SpriteAnim_SetAnim	0x020c62b8	ov004	0x30	0x020ca508	animation	sûr	func_ov004_020c62b8	Change d'animation seulement si le numéro diffère de l'actuel.
 SpriteAnim_SetFrame	0x020c62e8	ov004	0x3c	0x020ca538	animation	sûr	func_ov004_020c62e8	Saute à l'image arg1 (16.16 dans +0x3C) et recharge la forme.
 SpriteAnim_SetSpeed	0x020c6324	ov004	0x14	0x020ca574	animation	sûr	func_ov004_020c6324	Fixe la vitesse de lecture en 16.16 (+0x40).
@@ -3972,7 +3972,7 @@ SpriteAnim_SetRotation	0x020c636c	ov004	0x1c	0x020ca5bc	animation	probable	func_
 SpriteAnim_SetScale	0x020c6388	ov004	0x1c	0x020ca5d8	animation	sûr	func_ov004_020c6388	Copie le vecteur échelle (+0x5C). Classe SpriteAnim du moteur 3D.
 SpriteAnim_SetColor	0x020c63a4	ov004	0x24	0x020ca5f4	animation	sûr	func_ov004_020c63a4	Fixe la couleur RVBA du sprite (+0x68 à +0x6B).
 SpriteAnim_SetDrawParam	0x020c63c8	ov004	0x8	0x020ca618	animation	à vérifier	func_ov004_020c63c8	Écrit +0x74, transmis à la méthode de dessin ; rôle exact inconnu.
-SpriteAnim_IsLooping	0x020c63d0	ov004	0x14	0x020ca620	animation	sûr	func_ov004_020c63d0	Renvoie le bit 0 de +0x6C : animation en boucle.
+SpriteAnim_IsVisible	0x020c63d0	ov004	0x14	0x020ca620	animation	sûr	func_ov004_020c63d0	Renvoie le bit 0 de +0x6C : animation en boucle.
 SpriteAnim_GetAnimNo	0x020c63e4	ov004	0x8	0x020ca634	animation	sûr	func_ov004_020c63e4	Renvoie le numéro de l'animation courante (+0x38). Classe SpriteAnim du moteur 3D.
 SpriteAnim_GetFrame	0x020c63ec	ov004	0xc	0x020ca63c	animation	sûr	func_ov004_020c63ec	Renvoie la partie entière de l'image courante (+0x3C).
 SpriteAnim_GetSeqSlot3	0x020c63f8	ov004	0x14	0x020ca648	animation	à vérifier	func_ov004_020c63f8	Appelle la méthode +0xC de la liste d'animation (+0x28) ; rôle exact inconnu.
@@ -4828,7 +4828,7 @@ PutHelpInShip	0x020dd78c	ov109	0x158	0x020e268c	ship	sûr		Affiche le cadre d'ai
 DeleteHelpInShip	0x020dd8e4	ov109	0x100	0x020e27e4	ship	sûr		Retire le cadre et le texte d'aide du vaisseau.
 PutConfirmationInShip	0x020dd9e4	ov109	0x234	0x020e28e4	ship	sûr		Affiche une boîte de confirmation (texte arg0/arg1) avec deux boutons, ou un seul si arg2 != 0.
 DeleteConfirmationInShip	0x020ddc18	ov109	0x118	0x020e2b1c	ship	sûr		Retire la boîte de confirmation et ses boutons (icônes 0xFF33 à 0xFF36).
-SetUpDataInShip	0x020ddd30	ov109	0x2a0	0x020e2c34	ship	sûr		Alloue le travail du vaisseau data_ov109_020e54c0 (0x3E8 octets) et charge les fichiers ships 3/x.
+SetUpDataInShip	0x020ddd30	ov109	0x2a0	0x020e2c34	ship	sûr		Alloue le travail du vaisseau gShipScreen (0x3E8 octets) et charge les fichiers ships 3/x.
 ReleaseDataInShip	0x020ddfd0	ov109	0x28c	0x020e2ed4	ship	sûr		Libère graphismes, fenêtres, icônes et structure de travail de l'intérieur du vaisseau.
 IconPalTransInShip	0x020de25c	ov109	0x158	0x020e3160	fade-palette	sûr		Charge la palette d'icônes ships 0/arg0 dans une palette OBJ libre de l'écran arg1 et mémorise son numéro.
 ReadShipsFile	0x020de3b4	ov109	0x4c	0x020e32b8	files	sûr		Lit le fichier skana 5/8/arg0/arg1 (graphismes du vaisseau) ; taille écrite par arg2.
@@ -5830,7 +5830,7 @@ Event_Cmd4E_WaitCreditsPosition	0x020eb414	ov119	0x60	0x020f0790	scenario	sûr	f
 Event_Cmd4F_ShowPortrait	0x020eb474	ov119	0xcc	0x020f07f0	animation	sûr	func_ov119_020eb474	Commande 0x4F personnage côté (5 octets) : fait entrer le grand portrait (table data_ov119_020ec828 vers faceshap.dat).
 Event_Cmd50_FadeOutPortrait	0x020eb540	ov119	0xe4	0x020f08bc	animation	sûr	func_ov119_020eb540	Commande 0x50 durée côté (5 octets) : fait disparaître le portrait par transparence.
 Event_Cmd51_StopSound	0x020eb624	ov119	0x44	0x020f09a0	sound	sûr	func_ov119_020eb624	Commande 0x51 son paramètre (5 octets) : arrête un effet sonore.
-Event_RunCommands	0x020eb668	ov119	0x7c	0x020f09e4	scenario	sûr	func_ov119_020eb668	Exécute jusqu'à arg0 commandes du fil courant via la table data_ov119_020ec914, jusqu'à une attente.
+Event_RunCommands	0x020eb668	ov119	0x7c	0x020f09e4	scenario	sûr	func_ov119_020eb668	Exécute jusqu'à arg0 commandes du fil courant via la table gEventCommandTable, jusqu'à une attente.
 Event_RunObjectInit	0x020eb6e4	ov119	0xc8	0x020f0a60	scenario	sûr	func_ov119_020eb6e4	Exécute l'étiquette 0 de chaque objet du script (initialisation, priorité 7).
 Event_UpdateScriptObjects	0x020eb7ac	ov119	0x1a8	0x020f0b28	scenario	sûr	func_ov119_020eb7ac	Chaque image : pour chaque objet, exécute le fil de plus petite priorité (étiquette 1 par défaut), puis rafraîchit les fonds.
 Event_LerpColor555	0x020eb954	ov119	0x15c	0x020f0d28	fade-palette	sûr	func_ov119_020eb954	Interpole une couleur RGB555 entre arg0 et arg1 à la fraction arg3/arg4, résultat dans arg2.
@@ -5862,7 +5862,7 @@ FreeBattle_FreeBuffers	0x020e5a14	ov120	0x94	0x020ea954	memory	sûr	func_ov120_0
 FreeBattle_FreePreviewAnim	0x020e5aa8	ov120	0x7c	0x020ea9e8	memory	sûr	func_ov120_020e5aa8	Libère les 4 tampons de l'animation d'aperçu de carte (+0xC4 à +0xD0) et efface le drapeau associé.
 FreeBattle_LoadGraphics	0x020e5b24	ov120	0x338	0x020eaa64	files	sûr	func_ov120_020e5b24	Charge /data/freebtl.dat (compressé LZ8) : palettes, tuiles et cartes d'écran vers la VRAM et les tampons (pas de 0x800).
 FreeBattle_LoadPreviewAnim	0x020e5e5c	ov120	0x20c	0x020eade8	animation	probable	func_ov120_020e5e5c	Charge l'animation d'aperçu numéro arg0 depuis le fichier : 4 blocs précédés de leur taille, tuiles OBJ à 0x06409F00, palette à 0x05000340.
-FreeBattle_HitTestButtons	0x020e6068	ov120	0xa4	0x020eaff4	input	sûr	func_ov120_020e6068	Cherche le bouton tactile contenant (x,y) entre les indices donnés, filtré par groupe et masque (table data_ov120_020ec9f4, 12 octets) ; renvoie id ou -1.
+FreeBattle_HitTestButtons	0x020e6068	ov120	0xa4	0x020eaff4	input	sûr	func_ov120_020e6068	Cherche le bouton tactile contenant (x,y) entre les indices donnés, filtré par groupe et masque (table gFreeBattleButtonTable, 12 octets) ; renvoie id ou -1.
 FreeBattle_SleepIfLidClosed	0x020e610c	ov120	0x34	0x020eb098	input	sûr	func_ov120_020e610c	Si la console est refermée, met en veille avec PM_GoSleepMode(0xC).
 FreeBattle_StepRandom	0x020e6140	ov120	0x18	0x020eb0cc	math	sûr	func_ov120_020e6140	Fait avancer le générateur pseudo-aléatoire congruentiel linéaire du menu (graine × multiplicateur + incrément).
 FreeBattle_WaitFrames	0x020e6158	ov120	0x18	0x020eb0e4	video	sûr	func_ov120_020e6158	Attend arg0 images en attendant les interruptions de rafraîchissement vertical.
@@ -5882,7 +5882,7 @@ FreeBattle_CopyMainOam	0x020e7268	ov120	0x2c	0x020ec1f4	gfx-2d	sûr	func_ov120_0
 FreeBattle_CopySubOam	0x020e7294	ov120	0x30	0x020ec220	gfx-2d	sûr	func_ov120_020e7294	Copie le tampon OAM de travail vers l'OAM de l'écran secondaire.
 FreeBattle_ClearOamBuffer	0x020e72c4	ov120	0x40	0x020ec250	gfx-2d	sûr	func_ov120_020e72c4	Vide le tampon OAM de travail (128 sprites) et remet le compteur de sprites à zéro (+0xA14).
 FreeBattle_DrawSprite	0x020e7304	ov120	0x1c	0x020ec2ac	gfx-2d	probable	func_ov120_020e7304	Dessine un sprite animé (x, y, animation, priorité) au temps courant tiré du compteur d'images.
-FreeBattle_DrawSpriteAtTime	0x020e7320	ov120	0x1f4	0x020ec2c8	animation	sûr	func_ov120_020e7320	Choisit l'image d'une animation selon sa durée pondérée au temps donné (tables data_ov120_020ecccc et suivantes) et ajoute ses morceaux à l'OAM.
+FreeBattle_DrawSpriteAtTime	0x020e7320	ov120	0x1f4	0x020ec2c8	animation	sûr	func_ov120_020e7320	Choisit l'image d'une animation selon sa durée pondérée au temps donné (tables gFreeBattleAnimTable et suivantes) et ajoute ses morceaux à l'OAM.
 FreeBattle_PushOamEntry	0x020e7514	ov120	0x98	0x020ec4bc	gfx-2d	sûr	func_ov120_020e7514	Ajoute une entrée OAM : x, y, palette, tuile, effet, forme, priorité et mode.
 FreeBattle_BuildPreviewSprites	0x020e75ac	ov120	0x1a4	0x020ec554	animation	probable	func_ov120_020e75ac	Construit les sprites OAM (16 au plus) d'une image de l'animation d'aperçu, tuile de base +0x4F8, palette 10.
 FreeBattle_MakeTextKeyShort	0x020e7750	ov120	0x18	0x020ec6fc	text	à vérifier	func_ov120_020e7750	Remplit un descripteur de source de texte {4, 1, arg1} passé aux fonctions d'affichage de chaînes.
@@ -5916,7 +5916,7 @@ FreeBattle_DrawRankDigit	0x020e945c	ov120	0x44	0x020ee414	text	probable	func_ov1
 FreeBattle_DrawResultVsBest	0x020e94a0	ov120	0x490	0x020ee458	menu-ui	probable	func_ov120_020e94a0	Affiche les statistiques du résultat courant (temps en images/60, champs de bits) à côté du meilleur enregistrement.
 FreeBattle_DrawRecordDetails	0x020e9930	ov120	0x29c	0x020ee8ec	menu-ui	probable	func_ov120_020e9930	Affiche le détail de l'enregistrement choisi : temps, sept statistiques et lettres de rang.
 FreeBattle_DrawEmptyMainScreen	0x020e9bcc	ov120	0x18	0x020eeb8c	gfx-2d	sûr	func_ov120_020e9bcc	Vide les sprites et envoie l'OAM : écran principal sans aucun élément.
-FreeBattle_DrawMapSelectSprites	0x020e9be4	ov120	0x480	0x020eeba4	menu-ui	probable	func_ov120_020e9be4	Dessine les sprites de la sélection de carte : étoiles de niveau selon data_ov120_020ee264, flèches et boutons 0x13/0x14.
+FreeBattle_DrawMapSelectSprites	0x020e9be4	ov120	0x480	0x020eeba4	menu-ui	probable	func_ov120_020e9be4	Dessine les sprites de la sélection de carte : étoiles de niveau selon gFreeBattleMapParamTable, flèches et boutons 0x13/0x14.
 FreeBattle_DrawEmptySubScreen	0x020ea064	ov120	0x44	0x020ef024	gfx-2d	probable	func_ov120_020ea064	Affiche l'écran secondaire sans aucun sprite, pour les modes sans éléments.
 FreeBattle_ResetRowPalettes	0x020ea0a8	ov120	0x68	0x020ef068	fade-palette	probable	func_ov120_020ea0a8	Remet la palette normale sur toutes les lignes de liste (table data_ov120_020ee3bc).
 FreeBattle_HighlightStatRow	0x020ea110	ov120	0x28	0x020ef0d0	fade-palette	sûr	func_ov120_020ea110	Surligne la ligne de liste arg0 en lui appliquant la palette 9.
@@ -5937,32 +5937,32 @@ FreeBattle_WaitYesNo	0x020ebfa0	ov120	0x194	0x020f0f78	input	sûr	func_ov120_020
 FreeBattle_ShowQuitConfirm	0x020ec134	ov120	0x1cc	0x020f110c	menu-ui	sûr	func_ov120_020ec134	Affiche la confirmation pour quitter (message 0x2A), assombrit l'écran et renvoie la réponse.
 FreeBattle_GetClassHelpMessage	0x020ec300	ov120	0x94	0x020f12d8	text	à vérifier	func_ov120_020ec300	Renvoie le numéro du message d'aide (arg0 + 0x1E, ou variante selon le titre) ; rôle exact incertain.
 FreeBattle_ShowHelpPopup	0x020ec394	ov120	0x248	0x020f136c	menu-ui	probable	func_ov120_020ec394	Ouvre sur l'écran secondaire une bulle d'aide (mode 1 : objet ou esprit, 2 : colonne du tableau) et attend un toucher.
-FreeBattle_ScoreToRankPoints	0x020ec5dc	ov120	0xe8	0x020f15b4	scenario	sûr	func_ov120_020ec5dc	Convertit un pourcentage en note via data_ov120_020ee53c (ligne arg1, seuils 20/40/60/80, ordre inversable).
+FreeBattle_ScoreToRankPoints	0x020ec5dc	ov120	0xe8	0x020f15b4	scenario	sûr	func_ov120_020ec5dc	Convertit un pourcentage en note via gFreeBattleRankScoreTable (ligne arg1, seuils 20/40/60/80, ordre inversable).
 FreeBattle_GetOverallRank	0x020ec6c4	ov120	0x40	0x020f169c	scenario	sûr	func_ov120_020ec6c4	Convertit un score en note de 5 à 0 selon les seuils 50, 60, 70, 80 et 100.
-FreeBattle_FindMissionEntry	0x020ec704	ov120	0x40	0x020f16dc	scenario	sûr	func_ov120_020ec704	Cherche les paramètres de rang d'une carte dans data_ov120_020ee54c (0x20 octets par entrée, identifiant u16 à +2, fin 0xFF).
+FreeBattle_FindMissionEntry	0x020ec704	ov120	0x40	0x020f16dc	scenario	sûr	func_ov120_020ec704	Cherche les paramètres de rang d'une carte dans gFreeBattleMissionRankTable (0x20 octets par entrée, identifiant u16 à +2, fin 0xFF).
 FreeBattle_GetRankReward	0x020ec744	ov120	0x24	0x020f171c	scenario	probable	func_ov120_020ec744	Lit la valeur u16 à l'offset 0x14 + note×2 des paramètres de la carte : probablement la récompense liée à la note.
 FreeBattle_TestMissionFlag	0x020ec768	ov120	0x88	0x020f1740	scenario	probable	func_ov120_020ec768	Lit dans les paramètres de carte (+8 et +0xC, bits 0 et 16) si le critère de rang est inversé.
 FreeBattle_ComputeCategoryRank	0x020ec7f0	ov120	0x204	0x020f17c8	scenario	sûr	func_ov120_020ec7f0	Note un critère (0 à 7) d'un enregistrement : pourcentage par rapport à la référence de la carte (critère 0 = temps en secondes).
-Wireless_Init	0x020e4b20	ov121	0x40	0x020e9a60	multiplayer-local	sûr	func_ov121_020e4b20	Initialise le salon sans fil (allocations et chargements), active data_ov000_0204d460 ; renvoie 0 ou le code d'erreur 0xF.
+Wireless_Init	0x020e4b20	ov121	0x40	0x020e9a60	multiplayer-local	sûr	func_ov121_020e4b20	Initialise le salon sans fil (allocations et chargements), active gWirelessActive ; renvoie 0 ou le code d'erreur 0xF.
 Wireless_Shutdown	0x020e4b60	ov121	0x28	0x020e9aa0	multiplayer-local	sûr	func_ov121_020e4b60	Ferme le salon sans fil et libère ses ressources.
 Wireless_SetBgPriorities	0x020e4b88	ov121	0x11c	0x020e9ac8	gfx-2d	sûr	func_ov121_020e4b88	Règle les priorités des plans BG0-BG3 de l'écran arg0 (0 principal, 1 secondaire).
 Wireless_ClearVideo	0x020e4ca4	ov121	0xcc	0x020e9be4	video	probable	func_ov121_020e4ca4	Réinitialise l'affichage (VRAM, OAM, palettes, luminosité) avant le salon sans fil.
 Wireless_InitVideo	0x020e4d70	ov121	0x3d0	0x020e9cb0	video	sûr	func_ov121_020e4d70	Configure les banques VRAM et les plans des deux écrans pour le salon de combat sans fil.
 Wireless_ResetScrollbar	0x020e5140	ov121	0x48	0x020ea080	menu-ui	probable	func_ov121_020e5140	Initialise la structure de barre de défilement avec « aucun bouton pressé » (0x31).
 Wireless_BuildOwnMapList	0x020e5188	ov121	0x84	0x020ea0c8	multiplayer-local	sûr	func_ov121_020e5188	Liste les cartes libres possédées (indices 0x32 à 0x5C à partir de base+0x2C+0x3E8), nombre à +0x138.
-Wireless_ClearPeerList	0x020e520c	ov121	0x40	0x020ea14c	multiplayer-local	sûr	func_ov121_020e520c	Libère les 15 entrées (0x5C octets) de la liste des parties trouvées à data_ov121_020f0ea4.
-Wireless_SnapshotPeerList	0x020e524c	ov121	0xa8	0x020ea18c	multiplayer-local	probable	func_ov121_020e524c	Copie les joueurs trouvés dans data_ov121_020f1428, calcule le masque d'esprits et leur nombre (+0xA8C).
+Wireless_ClearPeerList	0x020e520c	ov121	0x40	0x020ea14c	multiplayer-local	sûr	func_ov121_020e520c	Libère les 15 entrées (0x5C octets) de la liste des parties trouvées à sWirelessPeerSlots.
+Wireless_SnapshotPeerList	0x020e524c	ov121	0xa8	0x020ea18c	multiplayer-local	probable	func_ov121_020e524c	Copie les joueurs trouvés dans sWirelessPeerSnapshot, calcule le masque d'esprits et leur nombre (+0xA8C).
 Wireless_InitState	0x020e52f4	ov121	0x1ec	0x020ea234	multiplayer-local	probable	func_ov121_020e52f4	Remet à zéro les drapeaux et variables d'état du salon sans fil.
 Wireless_AllocBuffers	0x020e54e0	ov121	0xd4	0x020ea420	memory	sûr	func_ov121_020e54e0	Alloue les tampons d'écran et de travail du salon sans fil.
 Wireless_FreeBuffers	0x020e55b4	ov121	0x58	0x020ea4f4	memory	sûr	func_ov121_020e55b4	Libère les tampons d'écran et de travail du salon sans fil.
 Wireless_FreeSpriteData	0x020e560c	ov121	0x10	0x020ea54c	memory	probable	func_ov121_020e560c	Libère les données de sprites en appelant la libération commune.
 Wireless_FreePreviewAnim	0x020e561c	ov121	0x7c	0x020ea55c	memory	sûr	func_ov121_020e561c	Libère les 4 tampons de l'animation d'aperçu et efface son drapeau.
-Wireless_FreeCommonSpriteData	0x020e5698	ov121	0x84	0x020ea5d8	memory	probable	func_ov121_020e5698	Libère les 4 tampons de données de sprites communs (data_ov121_020f1980 +0x1D0).
+Wireless_FreeCommonSpriteData	0x020e5698	ov121	0x84	0x020ea5d8	memory	probable	func_ov121_020e5698	Libère les 4 tampons de données de sprites communs (sWirelessWorkBase +0x1D0).
 Wireless_LoadObjExtPalette	0x020e571c	ov121	0x38	0x020ea65c	fade-palette	sûr	func_ov121_020e571c	Charge en VRAM la palette étendue des sprites fournie par arg1 (adresse 0x06894000).
 Wireless_ExpandNibblesToHalfwords	0x020e5754	ov121	0x2c	0x020ea694	gfx-2d	probable	func_ov121_020e5754	Convertit 0x100 octets de demi-octets (4 bits) en valeurs plus larges, pour des tuiles 8 bits.
 Wireless_LoadGraphics	0x020e5780	ov121	0x44c	0x020ea6c0	files	sûr	func_ov121_020e5780	Charge /data/wireless.dat : palettes, tuiles, cartes d'écran et données de sprites du salon.
 Wireless_LoadPreviewAnim	0x020e5bcc	ov121	0x20c	0x020eab6c	animation	probable	func_ov121_020e5bcc	Charge depuis le fichier les 4 blocs d'une animation d'aperçu (tailles puis données) et ses tuiles OBJ.
-Wireless_HitTestButtons	0x020e5dd8	ov121	0x94	0x020ead78	input	sûr	func_ov121_020e5dd8	Cherche le bouton tactile sous (x,y) dans la table data_ov121_020ef2b8, filtré par groupe et masque ; renvoie id ou -1.
+Wireless_HitTestButtons	0x020e5dd8	ov121	0x94	0x020ead78	input	sûr	func_ov121_020e5dd8	Cherche le bouton tactile sous (x,y) dans la table gWirelessButtonTable, filtré par groupe et masque ; renvoie id ou -1.
 Wireless_CopyMainOam	0x020e5e6c	ov121	0x2c	0x020eae0c	gfx-2d	sûr	func_ov121_020e5e6c	Copie le tampon de sprites vers l'OAM de l'écran principal.
 Wireless_CopySubOam	0x020e5e98	ov121	0x30	0x020eae38	gfx-2d	sûr	func_ov121_020e5e98	Copie le tampon de sprites vers l'OAM de l'écran secondaire.
 Wireless_ClearOamBuffer	0x020e5ec8	ov121	0x40	0x020eae68	gfx-2d	sûr	func_ov121_020e5ec8	Vide le tampon OAM de travail et remet le compteur de sprites à zéro.
@@ -5983,7 +5983,7 @@ Wireless_DrawSpriteText	0x020e6e08	ov121	0x24c	0x020ebda8	text	sûr	func_ov121_0
 Wireless_DrawSpriteNumber	0x020e7054	ov121	0x13c	0x020ebff4	text	sûr	func_ov121_020e7054	Affiche un nombre à la position donnée à l'aide de sprites représentant les chiffres.
 Wireless_WriteNumberToObjTiles	0x020e7190	ov121	0x190	0x020ec130	text	probable	func_ov121_020e7190	Écrit les tuiles d'un nombre en VRAM OBJ (0x06400000+0xBEC0+emplacement×0x100) à partir de la police à 0x6F80.
 Wireless_DrawPlayerName	0x020e7320	ov121	0x240	0x020ec2c4	text	probable	func_ov121_020e7320	Affiche le pseudo d'un joueur (10 caractères u16 de la structure) en sprites avec ChgNumIPLtoUseFont.
-Wireless_SleepIfLidClosed	0x020e7560	ov121	0x68	0x020ec504	multiplayer-local	probable	func_ov121_020e7560	Si la console est refermée : TrsModeSet(7,0), met en veille et note la déconnexion (data_ov121_020f25e0+4).
+Wireless_SleepIfLidClosed	0x020e7560	ov121	0x68	0x020ec504	multiplayer-local	probable	func_ov121_020e7560	Si la console est refermée : TrsModeSet(7,0), met en veille et note la déconnexion (sWirelessRandom+4).
 Wireless_InitRandom	0x020e75c8	ov121	0x2c	0x020ec56c	math	sûr	func_ov121_020e75c8	Initialise le générateur aléatoire linéaire (graine 0, multiplicateur 0x5D588B65, incrément 0x269EC3).
 Wireless_StepRandom	0x020e75f4	ov121	0x20	0x020ec598	math	sûr	func_ov121_020e75f4	Fait avancer d'un pas le générateur pseudo-aléatoire du salon sans fil.
 Wireless_GetRandom	0x020e7614	ov121	0x58	0x020ec5b8	math	sûr	func_ov121_020e7614	Renvoie un entier pseudo-aléatoire entre 0 inclus et arg0 exclu.
@@ -6000,7 +6000,7 @@ Wireless_ShowSaveError	0x020e7af0	ov121	0x7c	0x020ecb60	save	sûr	func_ov121_020
 Wireless_SaveGame	0x020e7b6c	ov121	0x5c	0x020ecbdc	save	sûr	func_ov121_020e7b6c	Sauvegarde la partie dans l'emplacement de sauvegarde numéro arg0.
 Wireless_SaveCurrentSlot	0x020e7bc8	ov121	0x7c	0x020ecc38	save	sûr	func_ov121_020e7bc8	Charge l'overlay 10 et sauvegarde dans l'emplacement courant (base+0x2C+0x108C, bits 29-30).
 Wireless_RunLobbyLoop	0x020e7c44	ov121	0x38	0x020eccb4	multiplayer-local	sûr	func_ov121_020e7c44	Boucle du salon jusqu'à un résultat ; renvoie 0xF en cas d'échec de communication. Appelée par le contrôle des overlays.
-Wireless_CheckLinkLost	0x020e7c7c	ov121	0x13c	0x020eccec	multiplayer-local	probable	func_ov121_020e7c7c	Teste le drapeau de déconnexion (data_ov121_020f25e0+4) et renvoie 0xE si la liaison est perdue.
+Wireless_CheckLinkLost	0x020e7c7c	ov121	0x13c	0x020eccec	multiplayer-local	probable	func_ov121_020e7c7c	Teste le drapeau de déconnexion (sWirelessRandom+4) et renvoie 0xE si la liaison est perdue.
 Wireless_UpdateLobbyInput	0x020e7db8	ov121	0x13f0	0x020ece28	multiplayer-local	probable	func_ov121_020e7db8	Gère tous les appuis du salon (liste, réglages, défilement) et renvoie un code d'action de 1 à 0xC.
 Wireless_IsButtonHighlighted	0x020e91a8	ov121	0x3b4	0x020ee218	menu-ui	probable	func_ov121_020e91a8	Renvoie 1 si le bouton donné doit être affiché enfoncé ou sélectionné.
 Wireless_CaptureScreenToSprites	0x020e955c	ov121	0x6c	0x020ee5cc	video	probable	func_ov121_020e955c	Capture l'écran dans la VRAM OBJ (DISPCAPCNT 0x80300000) pour le réafficher en sprites.
@@ -6015,8 +6015,8 @@ Wireless_DrawScrollbar	0x020e9df0	ov121	0x178	0x020eee60	menu-ui	sûr	func_ov121
 Wireless_DrawEmptyMainScreen	0x020e9f68	ov121	0x18	0x020eefd8	gfx-2d	sûr	func_ov121_020e9f68	Affiche l'écran principal du salon sans aucun sprite.
 Wireless_DrawSubScreenLinkOnly	0x020e9f80	ov121	0x1c	0x020eeff0	menu-ui	probable	func_ov121_020e9f80	Affiche sur l'écran secondaire seulement l'indicateur de liaison.
 Wireless_DrawPeerListScreen	0x020e9f9c	ov121	0x730	0x020ef00c	menu-ui	probable	func_ov121_020e9f9c	Dessine la liste des parties avec le panneau détaillé de l'hôte et au moins trois lignes (modes 1 à 0x10, 0x4000).
-Wireless_InitFloatingSprite	0x020ea6cc	ov121	0xc4	0x020ef73c	effects	probable	func_ov121_020ea6cc	Initialise au hasard la particule flottante arg0 (9 entrées à data_ov121_020f0b60+0x2D8).
-Wireless_GetOwnRecordNibble	0x020ea790	ov121	0x38	0x020ef800	multiplayer-local	à vérifier	func_ov121_020ea790	Renvoie un champ de 4 bits de la fiche du joueur local (data_ov121_020f0b60 +0x58 ou +0xB4) ; probablement un nombre d'esprits.
+Wireless_InitFloatingSprite	0x020ea6cc	ov121	0xc4	0x020ef73c	effects	probable	func_ov121_020ea6cc	Initialise au hasard la particule flottante arg0 (9 entrées à sWirelessPlayers+0x2D8).
+Wireless_GetOwnRecordNibble	0x020ea790	ov121	0x38	0x020ef800	multiplayer-local	à vérifier	func_ov121_020ea790	Renvoie un champ de 4 bits de la fiche du joueur local (sWirelessPlayers +0x58 ou +0xB4) ; probablement un nombre d'esprits.
 Wireless_DrawFloatingSprite	0x020ea7c8	ov121	0x1a4	0x020ef838	effects	probable		Dessine le sprite flottant numéro arg0 (ondulation par table de sinus) si son seuil ne dépasse pas la valeur du joueur.
 Wireless_DrawWaitingScreen	0x020ea96c	ov121	0x160	0x020ef9dc	menu-ui	probable	func_ov121_020ea96c	Écran d'attente avec titre et un bouton, pour les modes 0x800, 0x1000, 0x2000 et 0x8000.
 Wireless_DrawSettingsSummary	0x020eaacc	ov121	0x224	0x020efb3c	menu-ui	probable	func_ov121_020eaacc	Dessine le récapitulatif des réglages (mode 0x200) : numéro 5, sprites flottants et nombre d'esprits.
@@ -6029,7 +6029,7 @@ Wireless_DrawBlankModeMainScreen	0x020ebf44	ov121	0x2c	0x020f0fb4	menu-ui	probab
 Wireless_DrawNoticeScreen	0x020ebf70	ov121	0xe8	0x020f0fe0	menu-ui	à vérifier	func_ov121_020ebf70	Écran de message du mode 0x10000 avec l'icône 0x70 si le bit 27 de +0xA48 est actif.
 Wireless_DrawFourChoiceScreen	0x020ec058	ov121	0x130	0x020f10c8	menu-ui	probable	func_ov121_020ec058	Dessine un écran à quatre boutons de choix (0x2A à 0x2D), mode 0x20000.
 Wireless_DrawThreeChoiceScreen	0x020ec188	ov121	0x114	0x020f11f8	menu-ui	probable	func_ov121_020ec188	Dessine un écran à trois boutons de choix (0x27 à 0x29), mode 0x40000.
-Wireless_DrawMainScreenByMode	0x020ec29c	ov121	0x184	0x020f130c	menu-ui	sûr	func_ov121_020ec29c	Aiguille le dessin de l'écran principal selon le mode (data_ov121_020f1b60+0xA40).
+Wireless_DrawMainScreenByMode	0x020ec29c	ov121	0x184	0x020f130c	menu-ui	sûr	func_ov121_020ec29c	Aiguille le dessin de l'écran principal selon le mode (sWirelessWork+0xA40).
 Wireless_DrawSubScreenByMode	0x020ec420	ov121	0x134	0x020f1490	menu-ui	sûr	func_ov121_020ec420	Aiguille le dessin de l'écran secondaire selon le mode courant.
 Wireless_ClearRedrawFlags	0x020ec554	ov121	0x58	0x020f15c4	menu-ui	probable	func_ov121_020ec554	Efface les drapeaux de rafraîchissement du mode courant.
 Wireless_ClearMainTextSprites	0x020ec5ac	ov121	0x50	0x020f161c	text	probable	func_ov121_020ec5ac	Initialise le tampon des sprites de texte de l'écran principal.
@@ -6039,7 +6039,7 @@ Wireless_SyncScreenRegs	0x020edae0	ov121	0x98	0x020f2b54	video	probable	func_ov1
 Wireless_CopyBg2MapRect	0x020edb78	ov121	0x68	0x020f2bec	gfx-2d	sûr	func_ov121_020edb78	Copie un rectangle de la carte BG2 (source x, y, taille, destination x, y).
 Wireless_WaitDialogChoice	0x020edbe0	ov121	0x468	0x020f2c54	input	probable	func_ov121_020edbe0	Attend le choix dans une fenêtre (boutons 8 à 11, 0x24 à 0x26) et renvoie 0, 1 ou -1 ; arrêt possible selon le mode.
 Wireless_ShowQuitConfirm	0x020ee048	ov121	0x1d8	0x020f30bc	menu-ui	sûr	func_ov121_020ee048	Affiche la confirmation pour quitter le salon (message 0x2A) et renvoie la réponse.
-Wireless_OpenScreen	0x020ee220	ov121	0x248	0x020f3294	multiplayer-local	probable	func_ov121_020ee220	Ouvre l'écran (mode arg0) : copie les réglages des deux joueurs (data_ov003_020b11cc) dans les fiches de 0x5C, puis fondu.
+Wireless_OpenScreen	0x020ee220	ov121	0x248	0x020f3294	multiplayer-local	probable	func_ov121_020ee220	Ouvre l'écran (mode arg0) : copie les réglages des deux joueurs (gVsSettings) dans les fiches de 0x5C, puis fondu.
 Wireless_CloseScreen	0x020ee468	ov121	0x48	0x020f34dc	menu-ui	sûr	func_ov121_020ee468	Ferme l'écran courant du salon avec un fondu de sortie.
 Wireless_OpenPopupDialog	0x020ee4b0	ov121	0x560	0x020f3524	menu-ui	probable	func_ov121_020ee4b0	Ouvre par-dessus l'écran une fenêtre de dialogue (mode 0 à 3, message arg1).
 Wireless_ClosePopupDialog	0x020eea10	ov121	0x168	0x020f3af8	menu-ui	probable	func_ov121_020eea10	Ferme la fenêtre de dialogue et restaure l'affichage.
@@ -6060,13 +6060,13 @@ Wifi_RunUtilitySettings	0x0204d680	ov122	0x194	0x02051760	wifi-online	probable	f
 Wifi_GetRecordGradeTotal	0x0204d814	ov122	0x12c	0x020518f4	scenario	probable	func_ov122_0204d814	Additionne les notes des 8 critères de l'enregistrement arg0 (carte arg0+0x32) ; appelée par la bibliothèque ov123.
 Wifi_ResetScrollbar	0x0204d940	ov122	0x48	0x02051a20	menu-ui	probable	func_ov122_0204d940	Initialise la structure de barre de défilement avec « aucun bouton pressé » (0x34).
 Wifi_BuildRewardList	0x0204d988	ov122	0x22c	0x02051a68	wifi-online	probable	func_ov122_0204d988	Construit la liste des récompenses débloquées (identifiants 1 à 0x1E selon des seuils) d'après la valeur à +0xCD4 et règle le défilement.
-Wifi_CopyRankingPageEntries	0x0204dbb4	ov122	0x388	0x02051c94	wifi-online	à vérifier	func_ov122_0204dbb4	Copie six entrées de 0x24 octets (joueur arg0, onglet arg1 de 0 à 2) dans le tableau d'affichage data_ov122_0205ead8.
-Wifi_ClearSelectionListA	0x0204df3c	ov122	0x30	0x0205201c	wifi-online	à vérifier	func_ov122_0204df3c	Efface les drapeaux des 12 entrées de la liste data_ov122_0205ff20.
-Wifi_ClearSelectionListB	0x0204df6c	ov122	0x30	0x0205204c	wifi-online	à vérifier	func_ov122_0204df6c	Efface les drapeaux des 12 entrées de la liste data_ov122_0205f780.
-Wifi_BuildRecordList5	0x0204df9c	ov122	0x174	0x0205207c	wifi-online	à vérifier	func_ov122_0204df9c	Construit la liste d'affichage de type 5 à partir de 5 entrées de data_ov122_02060794 et prépare la barre de défilement.
-Wifi_BuildRecordList3	0x0204e110	ov122	0x13c	0x020521f0	wifi-online	à vérifier	func_ov122_0204e110	Construit la liste d'affichage de type 3 à partir de 5 entrées de data_ov122_02060834 et prépare la barre de défilement.
-Wifi_BuildRecordList4	0x0204e24c	ov122	0x12c	0x0205232c	wifi-online	à vérifier	func_ov122_0204e24c	Construit la liste d'affichage de type 4 à partir de data_ov122_020610b8 et prépare la barre de défilement.
-Wifi_GatherListedMapRecords	0x0204e378	ov122	0xa8	0x02052458	wifi-online	probable	func_ov122_0204e378	Rassemble les enregistrements de cartes (cinq au plus) dont les numéros sont listés à data_ov122_020606c0+0xCC.
+Wifi_CopyRankingPageEntries	0x0204dbb4	ov122	0x388	0x02051c94	wifi-online	à vérifier	func_ov122_0204dbb4	Copie six entrées de 0x24 octets (joueur arg0, onglet arg1 de 0 à 2) dans le tableau d'affichage sWifiRankingRows.
+Wifi_ClearSelectionListA	0x0204df3c	ov122	0x30	0x0205201c	wifi-online	à vérifier	func_ov122_0204df3c	Efface les drapeaux des 12 entrées de la liste sWifiList3.
+Wifi_ClearSelectionListB	0x0204df6c	ov122	0x30	0x0205204c	wifi-online	à vérifier	func_ov122_0204df6c	Efface les drapeaux des 12 entrées de la liste sWifiList4.
+Wifi_BuildRecordList5	0x0204df9c	ov122	0x174	0x0205207c	wifi-online	à vérifier	func_ov122_0204df9c	Construit la liste d'affichage de type 5 à partir de 5 entrées de sWifiOnlineRecords et prépare la barre de défilement.
+Wifi_BuildRecordList3	0x0204e110	ov122	0x13c	0x020521f0	wifi-online	à vérifier	func_ov122_0204e110	Construit la liste d'affichage de type 3 à partir de 5 entrées de sWifiOfferA et prépare la barre de défilement.
+Wifi_BuildRecordList4	0x0204e24c	ov122	0x12c	0x0205232c	wifi-online	à vérifier	func_ov122_0204e24c	Construit la liste d'affichage de type 4 à partir de sWifiOfferB et prépare la barre de défilement.
+Wifi_GatherListedMapRecords	0x0204e378	ov122	0xa8	0x02052458	wifi-online	probable	func_ov122_0204e378	Rassemble les enregistrements de cartes (cinq au plus) dont les numéros sont listés à sWifiOnlineData+0xCC.
 Wifi_InitState	0x0204e420	ov122	0x180	0x02052500	wifi-online	probable	func_ov122_0204e420	Remet à zéro les variables d'état des menus Wi-Fi.
 Wifi_AllocBuffers	0x0204e5a0	ov122	0xd4	0x02052680	memory	sûr	func_ov122_0204e5a0	Alloue les 14 tampons d'écran de 0x800 octets et la zone de 0xA00 octets des menus Wi-Fi.
 Wifi_FreeBuffers	0x0204e674	ov122	0x5c	0x02052754	memory	sûr	func_ov122_0204e674	Libère les tampons d'écran et de travail des menus Wi-Fi.
@@ -6080,7 +6080,7 @@ Wifi_LoadSubObjExtPalette	0x0204ed7c	ov122	0x38	0x02052e5c	fade-palette	sûr	fun
 Wifi_ExpandNibblesToHalfwords	0x0204edb4	ov122	0x2c	0x02052e94	gfx-2d	probable	func_ov122_0204edb4	Élargit 0x100 octets de demi-octets en valeurs plus grandes, pour des tuiles 8 bits.
 Wifi_LoadGraphics	0x0204ede0	ov122	0x510	0x02052ec0	files	sûr	func_ov122_0204ede0	Charge /data/wifi.dat : palettes, tuiles, cartes d'écran et sprites des menus Wi-Fi.
 Wifi_LoadPreviewAnim	0x0204f2f0	ov122	0x210	0x020533d0	animation	probable	func_ov122_0204f2f0	Charge les 4 blocs d'une animation d'aperçu (tailles puis données) et ses tuiles OBJ.
-Wifi_HitTestButtons	0x0204f500	ov122	0x94	0x020535e0	input	sûr	func_ov122_0204f500	Cherche le bouton tactile sous (x,y) dans la table data_ov122_0205bf78, filtré par groupe et masque ; renvoie id ou -1.
+Wifi_HitTestButtons	0x0204f500	ov122	0x94	0x020535e0	input	sûr	func_ov122_0204f500	Cherche le bouton tactile sous (x,y) dans la table gWifiButtonTable, filtré par groupe et masque ; renvoie id ou -1.
 Wifi_MakeTextKeyShort	0x0204f594	ov122	0x18	0x02053674	text	à vérifier	func_ov122_0204f594	Remplit un descripteur de source de texte de type 4.
 Wifi_MakeTextKey	0x0204f5ac	ov122	0x20	0x0205368c	text	à vérifier	func_ov122_0204f5ac	Remplit un descripteur de source de texte de type 8 avec drapeau.
 Wifi_MakeTextKeyFlat	0x0204f5cc	ov122	0x1c	0x020536ac	text	à vérifier	func_ov122_0204f5cc	Remplit un descripteur de source de texte de type 8 sans le drapeau {8,0,0,arg}.
@@ -6104,7 +6104,7 @@ Wifi_DrawSpriteNumberEx	0x02050654	ov122	0x1c8	0x02054734	text	sûr	func_ov122_0
 Wifi_DrawSpriteNumber	0x0205081c	ov122	0x38	0x020548fc	text	sûr	func_ov122_0205081c	Affiche un nombre en sprites avec les réglages simples.
 Wifi_DrawLargeSpriteNumber	0x02050854	ov122	0x138	0x02054934	text	probable	func_ov122_02050854	Affiche un grand nombre en sprites, chiffres espacés de 0x20 pixels à partir de l'animation 0x68.
 Wifi_DrawPlayerName	0x0205098c	ov122	0x298	0x02054a6c	text	sûr	func_ov122_0205098c	Affiche un pseudo (10 caractères u16 à +4, longueur à +0x18) ou huit tirets 0x2015 par défaut.
-Wifi_LookupRangeValue	0x02050c24	ov122	0x58	0x02054d04	wifi-online	probable	func_ov122_02050c24	Traduit une valeur en résultat via les intervalles de data_ov122_0205c2b8 (défaut 0x11) ; probablement code d'erreur vers message.
+Wifi_LookupRangeValue	0x02050c24	ov122	0x58	0x02054d04	wifi-online	probable	func_ov122_02050c24	Traduit une valeur en résultat via les intervalles de gWifiValueRangeTable (défaut 0x11) ; probablement code d'erreur vers message.
 Wifi_CopyMainOam	0x02050c7c	ov122	0x2c	0x02054d5c	gfx-2d	sûr	func_ov122_02050c7c	Copie le tampon de sprites vers l'OAM de l'écran principal.
 Wifi_CopySubOam	0x02050ca8	ov122	0x30	0x02054d88	gfx-2d	sûr	func_ov122_02050ca8	Copie le tampon de sprites vers l'OAM de l'écran secondaire.
 Wifi_ClearOamBuffer	0x02050cd8	ov122	0x40	0x02054db8	gfx-2d	sûr	func_ov122_02050cd8	Vide le tampon OAM de travail avant de redessiner les sprites.
@@ -6139,7 +6139,7 @@ Wifi_ClearList3RowSprites	0x02052da8	ov122	0x44	0x02056e88	text	à vérifier	fun
 Wifi_ClearList4RowSprites	0x02052dec	ov122	0x38	0x02056ecc	text	à vérifier	func_ov122_02052dec	Vide les tampons de texte des lignes de la liste de type 4.
 Wifi_ClearList5RowSprites	0x02052e24	ov122	0x54	0x02056f04	text	à vérifier	func_ov122_02052e24	Vide les tampons de texte des lignes de la liste de type 5.
 Wifi_DrawList5Rows	0x02052e78	ov122	0x3c	0x02056f58	menu-ui	à vérifier	func_ov122_02052e78	Dessine arg0+2 lignes de la liste de type 5.
-Wifi_DrawList5Row	0x02052eb4	ov122	0x22c	0x02056f94	menu-ui	à vérifier	func_ov122_02052eb4	Dessine une ligne de la liste 5 : nom de carte (table data_ov122_0205dcac, carte-50) et deux valeurs.
+Wifi_DrawList5Row	0x02052eb4	ov122	0x22c	0x02056f94	menu-ui	à vérifier	func_ov122_02052eb4	Dessine une ligne de la liste 5 : nom de carte (table gWifiMapMessageTable, carte-50) et deux valeurs.
 Wifi_DrawList3Rows	0x020530e0	ov122	0x3c	0x020571c0	menu-ui	à vérifier	func_ov122_020530e0	Dessine arg0+5 lignes de la liste de type 3.
 Wifi_DrawList3Row	0x0205311c	ov122	0x1bc	0x020571fc	menu-ui	à vérifier	func_ov122_0205311c	Dessine le texte d'une ligne de la liste de type 3.
 Wifi_DrawList4Rows	0x020532d8	ov122	0x3c	0x020573b8	menu-ui	à vérifier	func_ov122_020532d8	Dessine les lignes visibles de la liste de type 4.
@@ -6153,7 +6153,7 @@ Wifi_DrawTimeHms	0x020542e0	ov122	0x174	0x020583c0	text	sûr	func_ov122_020542e0
 Wifi_DrawTimeHmsClipped	0x02054454	ov122	0x3c	0x0205852c	text	probable	func_ov122_02054454	Affiche la durée uniquement si elle se trouve dans la zone verticale visible.
 Wifi_DrawWinLossRecord	0x02054490	ov122	0x188	0x02058570	text	probable	func_ov122_02054490	Affiche un bilan (valeur à 4 chiffres et deux autres) avec séparateurs 0x8E, tirets si zéro.
 Wifi_DrawEmptyMainScreen	0x02054618	ov122	0x18	0x020586f8	gfx-2d	sûr	func_ov122_02054618	Affiche l'écran principal sans sprites (mode par défaut).
-Wifi_DrawHeaderSprites	0x02054630	ov122	0xa0	0x02058710	menu-ui	probable	func_ov122_02054630	Dessine les 12 sprites communs d'en-tête (data_ov122_02062274) décalés selon +0xDD0.
+Wifi_DrawHeaderSprites	0x02054630	ov122	0xa0	0x02058710	menu-ui	probable	func_ov122_02054630	Dessine les 12 sprites communs d'en-tête (sWifiHeaderTextSprites) décalés selon +0xDD0.
 Wifi_DrawScrollingPageScreen	0x020546d0	ov122	0x1c8	0x020587b0	menu-ui	probable	func_ov122_020546d0	Écran principal à onglets du mode 0x2000 : deux lignes d'en-tête, texte défilant, flèches 20/21 et retour 22.
 Wifi_DrawFooterNumber	0x02054898	ov122	0x54	0x02058978	text	à vérifier	func_ov122_02054898	Affiche un nombre à 5 chiffres (+0xDEC) si le bit 5 est actif ; rôle exact inconnu.
 Wifi_DrawRetryCancelScreen	0x020548ec	ov122	0x54	0x020589cc	menu-ui	probable	func_ov122_020548ec	Écran du mode 0x2000000 avec les boutons 0x2F et 0x30, probablement réessayer ou quitter après une erreur.
@@ -6171,13 +6171,13 @@ Wifi_DrawFatalErrorScreen	0x02054bf0	ov122	0x18	0x02058cd0	menu-ui	probable	func
 Wifi_DrawDownloadWaitScreen	0x02054c08	ov122	0x2c	0x02058ce8	menu-ui	à vérifier	func_ov122_02054c08	Écran d'attente du mode 0x200000 pendant un téléchargement.
 Wifi_DrawConfirmOverwriteScreen	0x02054c34	ov122	0x54	0x02058d14	menu-ui	probable	func_ov122_02054c34	Écran du mode 8 avec boutons 6 et 7, confirmation avant d'écraser des enregistrements (message 0x71).
 Wifi_DrawProgressScreen	0x02054c88	ov122	0x30	0x02058d68	menu-ui	à vérifier	func_ov122_02054c88	Écran du mode 0x10 affiché pendant l'opération confirmée.
-Wifi_DrawPointsGainedScreen	0x02054cb8	ov122	0x74	0x02058d98	menu-ui	probable	func_ov122_02054cb8	Écran du mode 0x20 : grand nombre de points gagnés (data_ov122_020606c0+8) et bouton 8.
+Wifi_DrawPointsGainedScreen	0x02054cb8	ov122	0x74	0x02058d98	menu-ui	probable	func_ov122_02054cb8	Écran du mode 0x20 : grand nombre de points gagnés (sWifiOnlineData+8) et bouton 8.
 Wifi_DrawRankUpScreen	0x02054d2c	ov122	0xec	0x02058e0c	menu-ui	probable	func_ov122_02054d2c	Écran du mode 0x40 : annonce d'un nouveau rang avec les icônes 0x53 et le bouton 8.
 Wifi_DrawMapUnlockScreen	0x02054e18	ov122	0xec	0x02058ef8	menu-ui	probable	func_ov122_02054e18	Écran du mode 0x100 annonçant une carte libre débloquée (icône 0x62).
 Wifi_DrawItemRewardScreen	0x02054f04	ov122	0x168	0x02058fe4	menu-ui	probable	func_ov122_02054f04	Écran du mode 0x80 : récompense obtenue avec icône d'élément d'esprit (0x7D, 0x7F ou 0x81).
 Wifi_DrawFourButtonMenu	0x0205506c	ov122	0xa8	0x0205914c	menu-ui	probable	func_ov122_0205506c	Menu des modes 0x400/0x800 : quatre boutons (12 à 15) et retour (16).
 Wifi_DrawPageNavScreen	0x02055114	ov122	0xa8	0x020591f4	menu-ui	probable	func_ov122_02055114	Écran du mode 0x1000 avec page précédente (18), suivante (19) et retour (17).
-Wifi_DrawListSubScreen	0x020551bc	ov122	0x1b4	0x0205929c	menu-ui	à vérifier	func_ov122_020551bc	Écran secondaire : liste de 5 lignes de joueurs ou cartes selon les drapeaux à data_ov122_020606c0+0xCC.
+Wifi_DrawListSubScreen	0x020551bc	ov122	0x1b4	0x0205929c	menu-ui	à vérifier	func_ov122_020551bc	Écran secondaire : liste de 5 lignes de joueurs ou cartes selon les drapeaux à sWifiOnlineData+0xCC.
 Wifi_DrawProfileSubScreen	0x02055370	ov122	0x23c	0x02059450	menu-ui	probable	func_ov122_02055370	Écran secondaire : fiche du joueur avec icône, points plafonnés à 999999 et bilan.
 Wifi_DrawListSubScreenB	0x020555ac	ov122	0x1b4	0x02059678	menu-ui	à vérifier	func_ov122_020555ac	Seconde variante de la liste de l'écran secondaire, pour les modes 8 et 0x10.
 Wifi_DrawSubScreenLinkOnly	0x02055760	ov122	0x1c	0x0205982c	menu-ui	probable	func_ov122_02055760	Affiche sur l'écran secondaire seulement l'indicateur de qualité de la liaison.
@@ -6186,7 +6186,7 @@ Wifi_DrawList3Items	0x020557c4	ov122	0x3c0	0x02059890	menu-ui	à vérifier	func_
 Wifi_DrawList4Items	0x02055b84	ov122	0x25c	0x02059c50	menu-ui	à vérifier	func_ov122_02055b84	Dessine sur l'écran principal les éléments visibles de la liste de type 4.
 Wifi_DrawRewardRowSprites	0x02055de0	ov122	0x2ec	0x02059eac	menu-ui	probable	func_ov122_02055de0	Dessine les sprites des lignes de récompenses : icônes d'élément, points requis et coche.
 Wifi_DrawRewardListScreen	0x020560cc	ov122	0xdc	0x0205a198	menu-ui	probable	func_ov122_020560cc	Écran principal de la liste des récompenses (mode 0x4000).
-Wifi_DrawRankingEntries	0x020561a8	ov122	0x5d4	0x0205a274	menu-ui	probable	func_ov122_020561a8	Dessine les entrées de classement (0x20 octets à data_ov122_020606c0+0xD8) : score, temps et statistiques.
+Wifi_DrawRankingEntries	0x020561a8	ov122	0x5d4	0x0205a274	menu-ui	probable	func_ov122_020561a8	Dessine les entrées de classement (0x20 octets à sWifiOnlineData+0xD8) : score, temps et statistiques.
 Wifi_DrawTabHeader	0x0205677c	ov122	0x90	0x0205a850	menu-ui	probable	func_ov122_0205677c	Dessine les onglets d'en-tête des écrans de listes (boutons 27 à 30).
 Wifi_DrawRankingListScreen	0x0205680c	ov122	0xc0	0x0205a8e0	menu-ui	probable	func_ov122_0205680c	Écran principal du classement (mode 0x8000) avec onglets, défilement et entrées.
 Wifi_DrawRankingSubScreen	0x020568cc	ov122	0x410	0x0205a9a0	menu-ui	probable	func_ov122_020568cc	Écran secondaire de classement : cinq entrées et la ligne du joueur avec nom, temps ou score.
@@ -6194,7 +6194,7 @@ Wifi_DrawList3Screen	0x02056cdc	ov122	0xc0	0x0205adac	menu-ui	à vérifier	func_
 Wifi_DrawList4Screen	0x02056d9c	ov122	0xc0	0x0205ae6c	menu-ui	à vérifier	func_ov122_02056d9c	Écran principal de la liste 4 (modes 0x40000/0x80000) avec flèches, barre de défilement et onglets.
 Wifi_DrawMainScreenByMode	0x02056e5c	ov122	0x264	0x0205af2c	menu-ui	sûr	func_ov122_02056e5c	Aiguille le dessin de l'écran principal selon le mode à data_ov122_020614c8+0xDD4.
 Wifi_DrawSubScreenByMode	0x020570c0	ov122	0x1d4	0x0205b190	menu-ui	sûr	func_ov122_020570c0	Aiguille le dessin de l'écran secondaire selon le mode à +0xDD4.
-Wifi_ClearFlagForMode	0x02057294	ov122	0x20	0x0205b364	menu-ui	à vérifier	func_ov122_02057294	Sauf en mode 0x2000, efface le bit 0x10000 du mot data_ov122_0205ea24+4.
+Wifi_ClearFlagForMode	0x02057294	ov122	0x20	0x0205b364	menu-ui	à vérifier	func_ov122_02057294	Sauf en mode 0x2000, efface le bit 0x10000 du mot sWifiPreview+4.
 Wifi_EnterScreenMode	0x020572b4	ov122	0x1a00	0x0205b384	menu-ui	probable	func_ov122_020572b4	Prépare l'écran du mode courant (+0xDD4) : cartes BG, messages, noms et listes ; grande table de tous les écrans Wi-Fi.
 Wifi_ChangeScreen	0x02058cb4	ov122	0xc0	0x0205cd90	menu-ui	probable	func_ov122_02058cb4	Change d'écran : fondu de sortie (sauf arg2), prépare le mode arg0, dessine puis fondu d'entrée ; arg1 = mode précédent.
 Wifi_ChangeScreenAfterFadeOut	0x02058d74	ov122	0x10	0x0205ce50	menu-ui	probable	func_ov122_02058d74	Change d'écran sans refaire le fondu de sortie, déjà effectué.
@@ -6220,17 +6220,17 @@ Wifi_ShowErrorMessage	0x02059998	ov122	0x80	0x0205da7c	wifi-online	probable	func
 Wifi_ShowMessage	0x02059a18	ov122	0x20	0x0205dafc	wifi-online	probable	func_ov122_02059a18	Affiche le message numéro arg0 avec le type de boîte arg1 et renvoie la réponse.
 Wifi_HandleNetworkError	0x02059a38	ov122	0x78	0x0205db1c	wifi-online	probable	func_ov122_02059a38	Lit l'erreur de la bibliothèque ov123, la nettoie et affiche le ou les messages selon son type.
 Wifi_AskRetryAfterError	0x02059ab0	ov122	0x58	0x0205db94	wifi-online	probable	func_ov122_02059ab0	Écran d'après erreur : renvoie 1 pour terminer (ou après envoi), 0 pour recommencer selon le bouton 6 ou 7.
-Wifi_ResetSessionState	0x02059b08	ov122	0x48	0x0205dbec	wifi-online	probable	func_ov122_02059b08	Remet à zéro l'état de session (data_ov122_020623b0) et mémorise la valeur +0x1A0 de la partie.
+Wifi_ResetSessionState	0x02059b08	ov122	0x48	0x0205dbec	wifi-online	probable	func_ov122_02059b08	Remet à zéro l'état de session (sWifiSession) et mémorise la valeur +0x1A0 de la partie.
 Wifi_StepCheckUserData	0x02059b50	ov122	0x108	0x0205dc34	wifi-online	à vérifier	func_ov122_02059b50	Étape de connexion : vérifie les données de profil WFC et affiche les avertissements ; renvoie 0 si le joueur annule.
 Wifi_StepConnect	0x02059c58	ov122	0x10c	0x0205dd3c	wifi-online	probable	func_ov122_02059c58	Étape de connexion à Internet : lance la connexion, attend le résultat et gère l'annulation ou l'erreur.
 Wifi_StepLogin	0x02059d64	ov122	0x60	0x0205de48	wifi-online	à vérifier	func_ov122_02059d64	Étape suivante après la connexion (probablement ouverture de session) ; boucle sur message d'échec, efface le bit 31 de +0x108C.
 Wifi_StepSaveAfterLogin	0x02059dc4	ov122	0xf0	0x0205dea8	save	probable	func_ov122_02059dc4	Si nécessaire, envoie des données, met le bit 31 de base+0x2C+0x108C et sauvegarde la partie.
 Wifi_StepShowServerNotice	0x02059eb4	ov122	0x9c	0x0205df98	wifi-online	à vérifier	func_ov122_02059eb4	Si la bibliothèque le signale, affiche l'annonce (message 0x192) avec la musique 6 et attend le joueur.
 Wifi_StepShowNotice86	0x02059f50	ov122	0xa4	0x0205e034	wifi-online	à vérifier	func_ov122_02059f50	Si un avis est disponible, l'affiche avec son contenu (message 0x86) et arrête la séquence après confirmation.
-Wifi_StepShowNotice38	0x02059ff4	ov122	0xa4	0x0205e0d8	wifi-online	à vérifier	func_ov122_02059ff4	Seconde variante d'avis serveur (message 0x38), valeur rangée à data_ov122_020606c0+0xC4.
+Wifi_StepShowNotice38	0x02059ff4	ov122	0xa4	0x0205e0d8	wifi-online	à vérifier	func_ov122_02059ff4	Seconde variante d'avis serveur (message 0x38), valeur rangée à sWifiOnlineData+0xC4.
 Wifi_StepFirstTimeNotice	0x0205a098	ov122	0xb8	0x0205e17c	wifi-online	probable	func_ov122_0205a098	Affiche une seule fois l'avis de première connexion (message 0x3A) puis met le bit 31 à base+0x2C+0x1098.
-Wifi_StepDownloadMapList	0x0205a150	ov122	0x170	0x0205e234	wifi-online	probable	func_ov122_0205a150	Télécharge la liste des cartes proposées et range jusqu'à cinq numéros (indice + 0x32) à data_ov122_020606c0.
-Wifi_IsMapListed	0x0205a2c0	ov122	0x3c	0x0205e3a4	wifi-online	sûr	func_ov122_0205a2c0	Indique si la carte arg0 figure parmi les cinq de la liste téléchargée (data_ov122_020606c0).
+Wifi_StepDownloadMapList	0x0205a150	ov122	0x170	0x0205e234	wifi-online	probable	func_ov122_0205a150	Télécharge la liste des cartes proposées et range jusqu'à cinq numéros (indice + 0x32) à sWifiOnlineData.
+Wifi_IsMapListed	0x0205a2c0	ov122	0x3c	0x0205e3a4	wifi-online	sûr	func_ov122_0205a2c0	Indique si la carte arg0 figure parmi les cinq de la liste téléchargée (sWifiOnlineData).
 Wifi_UpdateListedMapFlags	0x0205a2fc	ov122	0x94	0x0205e3e0	wifi-online	probable	func_ov122_0205a2fc	Pour les cartes 0x32-0x5C, met ou efface le bit 31 de l'enregistrement (base+0x2C+0x3E8) selon la liste.
 Wifi_StepUploadListedRecords	0x0205a390	ov122	0x244	0x0205e474	wifi-online	à vérifier	func_ov122_0205a390	Si des cartes listées ont déjà un enregistrement, demande confirmation puis lance l'envoi et l'attente du résultat.
 Wifi_StepShowPointsGained	0x0205a5d4	ov122	0xb4	0x0205e6c4	wifi-online	probable	func_ov122_0205a5d4	Calcule les points gagnés (différence de deux valeurs serveur, plafond 9999) et les affiche s'il y en a.
@@ -6241,11 +6241,11 @@ Wifi_StepShowValueReward	0x0205a9f0	ov122	0xf4	0x0205eae0	wifi-online	à vérifi
 Wifi_StepUnlockBonusMap	0x0205aae4	ov122	0x154	0x0205ebd4	wifi-online	probable	func_ov122_0205aae4	Débloque la carte libre reçue du serveur (0x32-0x5C) si elle ne l'est pas, avec annonce ; masque à +0x1090.
 Wifi_StepUnlockListedMaps	0x0205ac38	ov122	0x170	0x0205ed28	wifi-online	probable	func_ov122_0205ac38	Débloque les cartes libres marquées dans la liste téléchargée et annonce chacune d'elles.
 Wifi_StepSaveChanges	0x0205ada8	ov122	0xd0	0x0205ee98	save	probable	func_ov122_0205ada8	Si des données ont changé, met à jour les drapeaux des cartes listées et sauvegarde la partie.
-Wifi_DownloadOnlineData	0x0205ae78	ov122	0xbfc	0x0205ef68	wifi-online	probable	func_ov122_0205ae78	Recopie de la bibliothèque ov123 le profil, les scores et les classements (noms, temps, cartes) dans data_ov122_020606c0.
+Wifi_DownloadOnlineData	0x0205ae78	ov122	0xbfc	0x0205ef68	wifi-online	probable	func_ov122_0205ae78	Recopie de la bibliothèque ov123 le profil, les scores et les classements (noms, temps, cartes) dans sWifiOnlineData.
 Wifi_StepMainMenu	0x0205ba74	ov122	0x60	0x0205fb64	wifi-online	probable	func_ov122_0205ba74	Affiche le menu principal Wi-Fi (mode 0x400) et attend le bouton de validation (6) ; 7 recharge le menu.
 Wifi_StepUploadAndSave	0x0205bad4	ov122	0x178	0x0205fbc4	wifi-online	probable	func_ov122_0205bad4	Envoie les données au serveur, attend le résultat, finalise la session puis sauvegarde la partie.
-Wifi_ScoreToRankPoints	0x0205bc4c	ov122	0xe8	0x0205fd3c	scenario	sûr	func_ov122_0205bc4c	Convertit un pourcentage en note via data_ov122_0205de04 (ligne arg1, seuils 20/40/60/80, ordre inversé si arg2).
-Wifi_FindMissionEntry	0x0205bd34	ov122	0x40	0x0205fe24	scenario	sûr	func_ov122_0205bd34	Cherche les paramètres de rang d'une carte dans data_ov122_0205de14 (0x20 octets, identifiant à +2, fin 0xFF).
+Wifi_ScoreToRankPoints	0x0205bc4c	ov122	0xe8	0x0205fd3c	scenario	sûr	func_ov122_0205bc4c	Convertit un pourcentage en note via gWifiRankScoreTable (ligne arg1, seuils 20/40/60/80, ordre inversé si arg2).
+Wifi_FindMissionEntry	0x0205bd34	ov122	0x40	0x0205fe24	scenario	sûr	func_ov122_0205bd34	Cherche les paramètres de rang d'une carte dans gWifiMissionRankTable (0x20 octets, identifiant à +2, fin 0xFF).
 Wifi_ComputeCategoryRank	0x0205bd74	ov122	0x204	0x0205fe64	scenario	sûr	func_ov122_0205bd74	Note un critère (0 à 7) d'un enregistrement en pourcentage de la référence de la carte.
 WcmCountBits	0x020623c0	ov123	0x24	0x020664c0	wifi-online	sûr	func_ov123_020623c0	Fonction de bibliothèque.
 WcmCountLeadingZero	0x020623e4	ov123	0x8	0x020664e4	wifi-online	sûr	func_ov123_020623e4	Fonction de bibliothèque.

@@ -1,11 +1,11 @@
 #include "m2c.h"
 
-M2C_UNK Event_MakeTextKeyFlat(M2C_UNK *, M2C_UNK);    /* extern */
-M2C_UNK Event_OpenMessageBox(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, M2C_UNK *, s32, s32); /* extern */
+s32 Event_MakeTextKeyFlat(s32 *, s32);
+s32 Event_OpenMessageBox(s32, s32, s32, s32, s32, s32, s32 *, s32, s32);
 
-void Event_ShowMessage(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, s32 arg3, s32 arg4) {
-    u8 sp14[20];
+void Event_ShowMessage(s32 col, s32 row, s32 textNo, s32 colorMode, s32 flags) {
+    u8 textKey[20];
 
-    Event_MakeTextKeyFlat(sp14, 3);
-    Event_OpenMessageBox(4, arg0, arg1, arg2, arg3, arg4, sp14, 0, 0);
+    Event_MakeTextKeyFlat(textKey, 3);
+    Event_OpenMessageBox(4, col, row, textNo, colorMode, flags, textKey, 0, 0);
 }

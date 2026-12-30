@@ -1,4 +1,5 @@
 /* compiler: 1.2/sp3 */
+#include "hwregs.h"
 #include "m2c.h"
 
 typedef struct {
@@ -6,9 +7,9 @@ typedef struct {
     u16 rest : 14;
 } Bf;
 
-extern u8 data_ov123_020d93b8[];
-extern s32 data_ov123_020dfabc;
-extern u8 *data_ov123_020d93a0[];
+extern u8 kUsaMessagePath[];
+extern s32 sMessageBank;
+extern u8 *sMessagePathTable[];
 extern u8 data_ov123_020d93c8[], data_ov123_020d93dc[], data_ov123_020d93f0[], data_ov123_020d9404[];
 extern u8 data_ov123_020d9418[], data_ov123_020d9430[], data_ov123_020d9448[], data_ov123_020d9460[];
 extern u8 data_ov123_020d9478[], data_ov123_020d9490[], data_ov123_020d94a8[], data_ov123_020d94bc[];
@@ -47,9 +48,9 @@ void WifiSetupScreens_Init(void) {
     WifiSetupBackground_Init();
     WifiSetupMessage_Reset();
     if (WifiSetupApp_GetLanguage() == 1 && WifiSetupApp_HasOption(2) != 0) {
-        data_ov123_020dfabc = WifiSetupText_LoadBank(data_ov123_020d93b8);
+        sMessageBank = WifiSetupText_LoadBank(kUsaMessagePath);
     } else {
-        data_ov123_020dfabc = WifiSetupText_LoadBank(data_ov123_020d93a0[WifiSetupApp_GetLanguage()]);
+        sMessageBank = WifiSetupText_LoadBank(sMessagePathTable[WifiSetupApp_GetLanguage()]);
     }
     WifiSetupOam_LoadTemplate(1, WifiSetup_LocalizePath(data_ov123_020d93c8));
     WifiSetupOam_LoadTemplate(0, WifiSetup_LocalizePath(data_ov123_020d93dc));
@@ -69,9 +70,9 @@ void WifiSetupScreens_Init(void) {
             WifiSetup_LoadGraphics(data_ov123_020d94bc, GXS_LoadBG1Scr);
             break;
     }
-    ((volatile Bf *) 0x400100a)->pri = 3;
-    ((volatile Bf *) 0x400000a)->pri = 3;
-    ((volatile Bf *) 0x400000a)->pri = 3;
+    ((volatile Bf *) REG_DB_BG1CNT_ADDR)->pri = 3;
+    ((volatile Bf *) REG_BG1CNT_ADDR)->pri    = 3;
+    ((volatile Bf *) REG_BG1CNT_ADDR)->pri    = 3;
     DWCi_GXlVisible(1, 2);
     DWCi_GXlVisible(0, 2);
     WifiSetupApp_SetStateFunc(WifiSetupScreens_FadeIn);

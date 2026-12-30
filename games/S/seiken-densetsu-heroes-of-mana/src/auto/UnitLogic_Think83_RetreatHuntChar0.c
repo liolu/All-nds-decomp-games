@@ -1,72 +1,57 @@
+#include "game_state.h"
 #include "m2c.h"
 
-typedef struct {
-    u8 pad[0x10];
-    u16 a;
-    u16 b;
-} St;
-typedef struct {
-    u8 pad[0xE8];
-    St *st;
-} Unit;
-typedef struct {
-    u8 pad[0x8C];
-    u32 fl;
-} Gl;
-
-extern s32 _s32_div_f(s32, u16);
 extern s32 GetAooNoFromCharNo(s32);
 extern s32 distanceForRecover(s32, Unit *);
 extern s32 distanceForBattle(s32, Unit *);
 extern void changeOcc(s32, Unit *, s32, s32);
 extern void ReadySetUpWaza(Unit *);
 extern s32 GetEnemyInOneUnitSite(Unit *);
-extern Gl *data_ov000_0204d468;
 
-void UnitLogic_Think83_RetreatHuntChar0(Unit *u) {
-    St *s;
-    Gl *g;
-    u32 flag;
-    s32 t;
-    s32 e;
+void UnitLogic_Think83_RetreatHuntChar0(Unit *unit) {
+    UnitStatus *status;
+    BattleState *battle;
+    u32 retreating;
+    s32 goal;
+    s32 enemy;
 
-    s    = u->st;
-    g    = data_ov000_0204d468;
-    flag = g->fl & 0x1000;
-    if (_s32_div_f(s->a * 100, s->b) < 0x1E || flag == 0x1000) {
-        g->fl |= 0x1000;
-        if (_s32_div_f(u->st->a * 100, u->st->b) > 0x32) {
-            data_ov000_0204d468->fl ^= 0x1000;
+    status     = unit->status;
+    battle     = gBattle;
+    retreating = battle->scriptFlags & 0x1000;
+    if (status->hp * 100 / status->maxHp < 0x1E || retreating == 0x1000) {
+        battle->scriptFlags |= 0x1000;
+        if (unit->status->hp * 100 / unit->status->maxHp > 0x32) {
+            gBattle->scriptFlags ^= 0x1000;
         }
         if (GetAooNoFromCharNo(0x16) == -1 || GetAooNoFromCharNo(0x23) == -1) {
-            t = GetAooNoFromCharNo(0xF02);
+            goal = GetAooNoFromCharNo(0xF02);
         } else {
-            t = GetAooNoFromCharNo(0xF05);
+            goal = GetAooNoFromCharNo(0xF05);
         }
-        if (t != -1) {
-            if (distanceForRecover(t, u) == 1) {
-                changeOcc(0, u, t, 0);
+        if (goal != -1) {
+            if (distanceForRecover(goal, unit) == 1) {
+                changeOcc(0, unit, goal, 0);
                 return;
             }
-            changeOcc(6, u, t, 0);
+            changeOcc(6, unit, goal, 0);
             return;
         }
     }
-    ReadySetUpWaza(u);
-    e = GetEnemyInOneUnitSite(u);
-    if (e == -1) {
-        if (_s32_div_f(u->st->a * 100, u->st->b) < 0x50) {
-            e = GetAooNoFromCharNo(0);
+    ReadySetUpWaza(unit);
+    enemy = GetEnemyInOneUnitSite(unit);
+    if (enemy == -1) {
+        if (unit->status->hp * 100 / unit->status->maxHp < 0x50) {
+            enemy = GetAooNoFromCharNo(0);
         }
-        if (e == -1) {
+        if (enemy == -1) {
             return;
         }
-        changeOcc(2, u, e, 0);
+        changeOcc(2, unit, enemy, 0);
         return;
     }
-    if (distanceForBattle(e, u) == 1) {
-        changeOcc(3, u, e, 0);
+    if (distanceForBattle(enemy, unit) == 1) {
+        changeOcc(3, unit, enemy, 0);
         return;
     }
-    changeOcc(2, u, e, 0);
+    changeOcc(2, unit, enemy, 0);
 }

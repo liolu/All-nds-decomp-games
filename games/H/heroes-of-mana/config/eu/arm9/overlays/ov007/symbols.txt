@@ -17,8 +17,8 @@ Scenario2_SetMessageRectTop kind:function(arm,size=0x1c) addr:0x020d09a0
 Scenario2_SetShipMessageRectNarrow kind:function(arm,size=0x1c) addr:0x020d09bc
 Scenario2_SetShipMessageRectWide kind:function(arm,size=0x1c) addr:0x020d09d8
 Scenario2_Main kind:function(arm,size=0x30b4) addr:0x020d09f4
-data_ov007_020d3aa8 kind:data(any) addr:0x020d3aa8
-data_ov007_020d3abc kind:data(any) addr:0x020d3abc
-data_ov007_020d3ad0 kind:data(any) addr:0x020d3ad0
-data_ov007_020d3ae8 kind:data(any) addr:0x020d3ae8
-data_ov007_020d3b28 kind:data(any) addr:0x020d3b28
+gScenario2MoveXTable kind:data(any) addr:0x020d3aa8
+gScenario2MoveZTable kind:data(any) addr:0x020d3abc
+gScenario2RunZTable kind:data(any) addr:0x020d3ad0
+gScenario2TutorialIconPosTable kind:data(any) addr:0x020d3ae8
+gScenario2TutorialIconPosTable2 kind:data(any) addr:0x020d3b28

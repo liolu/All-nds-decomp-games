@@ -1,18 +1,16 @@
 #include "m2c.h"
+#include "ov119_state.h"
 
-extern M2C_UNK data_ov119_020edb7c;
+u16 Event_GetRandom(s32 range) {
+    u32 nextSeed;
 
-u16 Event_GetRandom(s32 arg0) {
-    u32 temp_r2;
-
-    if (arg0 == 0) {
+    if (range == 0) {
         return 0U;
     }
-    temp_r2 = (M2C_FIELD(&data_ov119_020edb7c, s32 *, 4) * M2C_FIELD(&data_ov119_020edb7c, u32 *, 0)) +
-              M2C_FIELD(&data_ov119_020edb7c, s32 *, 8);
-    M2C_FIELD(&data_ov119_020edb7c, u32 *, 0) = temp_r2;
-    if (arg0 == 0) {
-        return (u16) (temp_r2 >> 0x10);
+    nextSeed           = (sEventRandom.multiplier * sEventRandom.value) + sEventRandom.increment;
+    sEventRandom.value = nextSeed;
+    if (range == 0) {
+        return (u16) (nextSeed >> 0x10);
     }
-    return (u16) ((u32) ((temp_r2 >> 0x10) * arg0) >> 0x10);
+    return (u16) ((u32) ((nextSeed >> 0x10) * range) >> 0x10);
 }

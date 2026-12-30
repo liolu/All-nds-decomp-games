@@ -1,18 +1,18 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-s32 OS_DisableIrqMask(M2C_UNK);                     /* extern */
-M2C_UNK OS_EnableIrqMask(s32);                      /* extern */
-M2C_UNK NNS_FndFreeToExpHeap(s32, s32);                    /* extern */
-extern s32 data_ov123_020e4708;
+s32 OS_DisableIrqMask(s32);
+s32 OS_EnableIrqMask(s32);
+s32 NNS_FndFreeToExpHeap(s32, s32);
+extern s32 sHeap;
 
-void DWCi_HEAPlFree2(s32 arg0) {
-    s32 temp_r4;
+void DWCi_HEAPlFree2(s32 ptr) {
+    s32 irqMask;
 
-    temp_r4 = OS_DisableIrqMask(1);
-    if (arg0 == 0) {
+    irqMask = OS_DisableIrqMask(1);
+    if (ptr == 0) {
         return;
     }
-    NNS_FndFreeToExpHeap(data_ov123_020e4708, arg0);
-    OS_EnableIrqMask(temp_r4);
+    NNS_FndFreeToExpHeap(sHeap, ptr);
+    OS_EnableIrqMask(irqMask);
 }

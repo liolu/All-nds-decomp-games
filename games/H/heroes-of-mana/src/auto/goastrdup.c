@@ -1,19 +1,19 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-s32 strlen();                                /* extern */
-M2C_UNK strcpy(s32, s32);                    /* extern */
-s32 DWCi_GsMalloc(s32);                       /* extern */
+s32 strlen();
+s32 strcpy(s32, s32);
+s32 DWCi_GsMalloc(s32);
 
-s32 goastrdup(s32 arg0) {
-    s32 temp_r0;
+s32 goastrdup(s32 src) {
+    s32 copy;
 
-    if (arg0 == 0) {
+    if (src == 0) {
         return 0;
     }
-    temp_r0 = DWCi_GsMalloc(strlen() + 1);
-    if (temp_r0 != 0) {
-        strcpy(temp_r0, arg0);
+    copy = DWCi_GsMalloc(strlen() + 1);
+    if (copy != 0) {
+        strcpy(copy, src);
     }
-    return temp_r0;
+    return copy;
 }

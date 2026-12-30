@@ -1,6 +1,6 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-u32 data_ov116_020e7160[2];
-u32 data_ov116_020e7168[3];
-u32 data_ov116_020e7174[5];
+u32 sResultBgPriorities[2];
+u32 sResultBuffers[3];
+u32 sResultMissionRecord[5];

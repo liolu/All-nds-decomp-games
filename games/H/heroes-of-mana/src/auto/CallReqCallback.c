@@ -13,7 +13,7 @@ typedef struct {
     Fn fn;
 } Ent;
 
-extern s32 data_ov123_020e0e9c;
+extern s32 sStatsRequests;
 s32 ArrayLength(s32);
 Ent *ArrayNth(s32, s32);
 void ArrayDeleteAt(s32, s32);
@@ -25,10 +25,10 @@ void CallReqCallback(s32 idx, s32 a1, s32 a2, s32 a3, s32 a4) {
     if (idx < 0) {
         return;
     }
-    if (idx >= ArrayLength(data_ov123_020e0e9c)) {
+    if (idx >= ArrayLength(sStatsRequests)) {
         return;
     }
-    e  = ArrayNth(data_ov123_020e0e9c, idx);
+    e  = ArrayNth(sStatsRequests, idx);
     fn = e->fn;
     if (fn != 0) {
         switch (e->kind) {
@@ -46,5 +46,5 @@ void CallReqCallback(s32 idx, s32 a1, s32 a2, s32 a3, s32 a4) {
                 break;
         }
     }
-    ArrayDeleteAt(data_ov123_020e0e9c, idx);
+    ArrayDeleteAt(sStatsRequests, idx);
 }

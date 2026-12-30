@@ -1,16 +1,7 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
+#include "ov123_state.h"
 
-typedef struct {
-    u8 pad[0x2260];
-    s32 mode;
-    u8 pad2264[8];
-    u32 w226c;
-    u8 pad2270[0x10];
-    u16 h2280;
-} Gs;
-
-extern Gs *data_ov123_020da660;
 s32 OS_DisableInterrupts(void);
 void OS_RestoreInterrupts(s32);
 void WcmConfigure(void *, s32);
@@ -26,11 +17,11 @@ void WcmWmcbCommon(void);
 s32 WCM_StartupAsync(void *a, s32 b) {
     s32 irq;
     irq = OS_DisableInterrupts();
-    if (data_ov123_020da660 == NULL) {
+    if (wcmWork2 == NULL) {
         OS_RestoreInterrupts(irq);
         return 1;
     }
-    switch (data_ov123_020da660->mode) {
+    switch (wcmWork2->phase) {
         case 1:
             WcmConfigure(a, b);
             break;
@@ -44,7 +35,7 @@ s32 WCM_StartupAsync(void *a, s32 b) {
             OS_RestoreInterrupts(irq);
             return 1;
     }
-    switch (WM_Init(data_ov123_020da660, (u16) data_ov123_020da660->w226c)) {
+    switch (WM_Init(wcmWork2, (u16) wcmWork2->unk_226C)) {
         case 3:
             WcmSetPhase(0xB);
             OS_RestoreInterrupts(irq);
@@ -80,7 +71,7 @@ s32 WCM_StartupAsync(void *a, s32 b) {
     switch (WM_Enable(WcmWmcbCommon)) {
         case 2:
             WcmSetPhase(2);
-            data_ov123_020da660->h2280 = 1;
+            wcmWork2->state = 1;
             break;
         case 8:
             WcmSetPhase(0xC);

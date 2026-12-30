@@ -1,17 +1,17 @@
 #include "m2c.h"
 
-M2C_UNK MI_CpuFill8(M2C_UNK, M2C_UNK, M2C_UNK);     /* extern */
-s32 NNS_FndCreateExpHeapEx(M2C_UNK, M2C_UNK, M2C_UNK);       /* extern */
-M2C_UNK OS_Terminate();                            /* extern */
-extern s32 data_ov123_020e4708;
+s32 MI_CpuFill8(s32, s32, s32);
+s32 NNS_FndCreateExpHeapEx(s32, s32, s32);
+s32 OS_Terminate();
+extern s32 sHeap;
 
-void DWCi_HEAPlInit(M2C_UNK arg0) {
-    s32 temp_r0;
+void DWCi_HEAPlInit(s32 memory) {
+    s32 heap;
 
-    MI_CpuFill8(arg0, 0, 0x40000);
-    temp_r0             = NNS_FndCreateExpHeapEx(arg0, 0x40000, 0);
-    data_ov123_020e4708 = temp_r0;
-    if (temp_r0 != 0) {
+    MI_CpuFill8(memory, 0, 0x40000);
+    heap  = NNS_FndCreateExpHeapEx(memory, 0x40000, 0);
+    sHeap = heap;
+    if (heap != 0) {
         return;
     }
     OS_Terminate();

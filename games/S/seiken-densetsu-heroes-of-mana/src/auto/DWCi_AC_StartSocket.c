@@ -1,20 +1,20 @@
 #include "m2c.h"
 
-s32 SOC_Startup(s32);                       /* extern */
-M2C_UNK DWCi_AC_SetError(M2C_UNK);               /* extern */
-s32 DWCi_AC_GetWork(M2C_UNK);                   /* extern */
-M2C_UNK DWCi_AC_MakeSocketConfig(s32, M2C_UNK, s32);     /* extern */
+s32 SOC_Startup(s32);
+s32 DWCi_AC_SetError(s32);
+s32 DWCi_AC_GetWork(s32);
+s32 DWCi_AC_MakeSocketConfig(s32, s32, s32);
 extern s32 data_ov123_020dbee4;
 
-s32 DWCi_AC_StartSocket(M2C_UNK arg0) {
-    s32 temp_r0;
-    s32 temp_r5;
+s32 DWCi_AC_StartSocket(s32 unused) {
+    s32 socketConfig;
+    s32 work;
 
-    temp_r5 = DWCi_AC_GetWork(1);
-    temp_r0 = DWCi_AC_GetWork(4);
-    DWCi_AC_MakeSocketConfig(temp_r5, arg0, temp_r0);
+    work         = DWCi_AC_GetWork(1);
+    socketConfig = DWCi_AC_GetWork(4);
+    DWCi_AC_MakeSocketConfig(work, unused, socketConfig);
     data_ov123_020dbee4 = 4;
-    if (SOC_Startup(temp_r0) == 0) {
+    if (SOC_Startup(socketConfig) == 0) {
         return 0xC;
     }
     DWCi_AC_SetError(2);

@@ -16,10 +16,10 @@ typedef struct T {
     s16 b;
     s16 c;
 } T;
-extern u8 data_ov123_020dd52c[];
-extern u8 *data_ov123_020e20b4;
-extern u8 data_ov123_020e20b8[];
-s32 AOSS_AstsSetInitReq(s32 arg0, void *arg1, s32 arg2) {
+extern u8 kAossKey[];
+extern u8 *sAossSeqNo;
+extern u8 sAossApMac[];
+s32 AOSS_AstsSetInitReq(s32 state, void *addr, s32 sock) {
     T t;
     u8 mac[8];
     u8 *p;
@@ -28,7 +28,7 @@ s32 AOSS_AstsSetInitReq(s32 arg0, void *arg1, s32 arg2) {
     t.a = 0;
     t.b = 0;
     t.c = 0;
-    p   = data_ov123_020e20b4;
+    p   = sAossSeqNo;
     AOSS_Memset(p, 0, 0x5DC);
     q = AOSS_Malloc(0x210);
     if (q == NULL) {
@@ -37,8 +37,8 @@ s32 AOSS_AstsSetInitReq(s32 arg0, void *arg1, s32 arg2) {
     }
     AOSS_Memset(q, 0, 0x210);
     x = p + 0x18;
-    AOSS_Memcpy(data_ov123_020e20b8, arg1, 8);
-    AOSS_Memcpy(mac, data_ov123_020e20b8, 8);
+    AOSS_Memcpy(sAossApMac, addr, 8);
+    AOSS_Memcpy(mac, sAossApMac, 8);
     t.b = AOSS_SetStaData(q + 4);
     if (t.b < 0) {
         AOSS_SetError(3);
@@ -52,7 +52,7 @@ s32 AOSS_AstsSetInitReq(s32 arg0, void *arg1, s32 arg2) {
     t.b += 4;
     AOSS_PacketDataSet(0, x, q, &t.b, &t.c, &t);
     t.c |= 0x10;
-    if (AOSS_CryptSeqNo(mac, 8, data_ov123_020dd52c, 6) != 0) {
+    if (AOSS_CryptSeqNo(mac, 8, kAossKey, 6) != 0) {
         AOSS_SetError(2);
         if (q != NULL) {
             AOSS_Free(q);
@@ -61,7 +61,7 @@ s32 AOSS_AstsSetInitReq(s32 arg0, void *arg1, s32 arg2) {
     }
     AOSS_SetPacketHeader(p, 0x1000, t.b, t.c, t.a, 0x11, mac);
     t.b += 0x18;
-    AOSS_SendPacketUDP(p, t.b, 0xFF, arg2);
+    AOSS_SendPacketUDP(p, t.b, 0xFF, sock);
     if (q != NULL) {
         AOSS_Free(q);
     }

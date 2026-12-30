@@ -1,26 +1,26 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK __msl_assertion_failed(M2C_UNK *, M2C_UNK *, M2C_UNK, s32); /* extern */
-void *ArrayNth(s32, s32);                /* extern */
-s32 ArrayLength(s32);                       /* extern */
-s32 gti2ConnectionSendData(void *, s32, s32);          /* extern */
+s32 __msl_assertion_failed(s32 *, s32 *, s32, s32);
+void *ArrayNth(s32, s32);
+s32 ArrayLength(s32);
+s32 gti2ConnectionSendData(void *, s32, s32);
 extern M2C_UNK data_ov123_020d6dd0;
 extern M2C_UNK data_ov123_020d6dd8;
 
-s32 gti2EndReliableMessage(void *arg0) {
-    s32 temp_r0;
-    void *temp_r0_2;
+s32 gti2EndReliableMessage(void *connection) {
+    s32 count;
+    void *info;
 
-    temp_r0 = ArrayLength(M2C_FIELD(arg0, s32 *, 0x60));
-    if (temp_r0 <= 0) {
+    count = ArrayLength(M2C_FIELD(connection, s32 *, 0x60));
+    if (count <= 0) {
         __msl_assertion_failed(&data_ov123_020d6dd0, &data_ov123_020d6dd8, 0, 0x475);
     }
-    temp_r0_2 = ArrayNth(M2C_FIELD(arg0, s32 *, 0x60), temp_r0 - 1);
-    if (gti2ConnectionSendData(arg0, M2C_FIELD(arg0, s32 *, 0x50) + M2C_FIELD(temp_r0_2, s32 *, 0),
-                               M2C_FIELD(temp_r0_2, s32 *, 4)) == 0) {
+    info = ArrayNth(M2C_FIELD(connection, s32 *, 0x60), count - 1);
+    if (gti2ConnectionSendData(connection, M2C_FIELD(connection, s32 *, 0x50) + M2C_FIELD(info, s32 *, 0),
+                               M2C_FIELD(info, s32 *, 4)) == 0) {
         return 0;
     }
-    M2C_FIELD(arg0, s32 *, 0x90) = 0;
+    M2C_FIELD(connection, s32 *, 0x90) = 0;
     return 1;
 }

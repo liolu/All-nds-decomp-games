@@ -17,61 +17,61 @@ struct Fx {
     }
 };
 
-struct V3 {
+struct Vec3fx {
     Fx x, y, z;
-    V3() {}
-    V3(Fx a, Fx b, Fx c) {
+    Vec3fx() {}
+    Vec3fx(Fx a, Fx b, Fx c) {
         x = a;
         y = b;
         z = c;
     }
-    V3(double a, double b, int c) {
+    Vec3fx(double a, double b, int c) {
         x = Fx(a);
         y = Fx(b);
         z = Fx(c);
     }
 };
 
-struct Info {
+struct DrawStep {
     u8 unk_0[4];
     s16 rotX;
     s16 rotY;
-    s16 posZ;
+    s16 offsetZ;
     s16 scaleX;
     s16 scaleY;
 };
 
-struct Sub {
+struct SpriteCell {
     virtual void f0();
     virtual void f1();
     virtual void f2();
     virtual void f3();
-    virtual void Draw(const V3 &rot, const V3 &pos, const V3 &scale, s32 *w68, s32 w74);
+    virtual void Draw(const Vec3fx &rot, const Vec3fx &pos, const Vec3fx &scale, s32 *color, s32 drawParam);
 };
 
-struct Obj {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
+struct SpriteAnim {
+    virtual void Destruct();
+    virtual void Delete();
+    virtual void SetVisible();
+    virtual void SetAnim();
+    virtual void SetFrame();
+    virtual void SetSpeed();
+    virtual void SetFlagBit1();
+    virtual void SetPosition();
+    virtual void SetRotation();
+    virtual void SetScale();
+    virtual void SetColor();
+    virtual void SetDrawParam();
     virtual s32 IsVisible();
     u8 unk_4[0x40];
-    V3 pos;
-    V3 rot;
-    V3 scale;
-    s32 w68;
-    s32 w6c;
-    Info *info;
-    s32 w74;
-    Sub *sub;
+    Vec3fx pos;
+    Vec3fx rot;
+    Vec3fx scale;
+    s32 color;
+    s32 flags;
+    DrawStep *step;
+    s32 drawParam;
+    SpriteCell *cell;
 };
 
 extern "C" {
@@ -82,23 +82,24 @@ void GEngine_RotateX(void *, s32);
 void GEngine_RotateY(void *, s32);
 void GEngine_RotateZ(void *, s32);
 void GEngine_Scale(void *, s32, s32, s32);
-void SpriteAnim_Draw(Obj *o, void *g);
+void SpriteAnim_Draw(SpriteAnim *anim, void *engine);
 }
 
-void SpriteAnim_Draw(Obj *o, void *g) {
-    if (o->IsVisible() != 1) {
+void SpriteAnim_Draw(SpriteAnim *anim, void *engine) {
+    if (anim->IsVisible() != 1) {
         return;
     }
-    if (o->sub == 0) {
+    if (anim->cell == 0) {
         return;
     }
-    GEngine_PushMatrix(g);
-    GEngine_Translate(g, o->pos.x.v, o->pos.y.v, o->pos.z.v);
-    GEngine_RotateX(g, o->rot.x.v);
-    GEngine_RotateY(g, o->rot.y.v);
-    GEngine_RotateZ(g, o->rot.z.v);
-    GEngine_Scale(g, o->scale.x.v, o->scale.y.v, o->scale.z.v);
-    o->sub->Draw(V3(o->info->rotX, o->info->rotY, 0), V3(Fx(0), Fx(0), Fx(o->info->posZ << 16)),
-                 V3(Fx(o->info->scaleX << 8), Fx(o->info->scaleY << 8), Fx(0x10000)), &o->w68, o->w74);
-    GEngine_PopMatrix(g);
+    GEngine_PushMatrix(engine);
+    GEngine_Translate(engine, anim->pos.x.v, anim->pos.y.v, anim->pos.z.v);
+    GEngine_RotateX(engine, anim->rot.x.v);
+    GEngine_RotateY(engine, anim->rot.y.v);
+    GEngine_RotateZ(engine, anim->rot.z.v);
+    GEngine_Scale(engine, anim->scale.x.v, anim->scale.y.v, anim->scale.z.v);
+    anim->cell->Draw(Vec3fx(anim->step->rotX, anim->step->rotY, 0), Vec3fx(Fx(0), Fx(0), Fx(anim->step->offsetZ << 16)),
+                     Vec3fx(Fx(anim->step->scaleX << 8), Fx(anim->step->scaleY << 8), Fx(0x10000)), &anim->color,
+                     anim->drawParam);
+    GEngine_PopMatrix(engine);
 }

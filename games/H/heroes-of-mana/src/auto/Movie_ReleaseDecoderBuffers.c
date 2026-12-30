@@ -1,51 +1,52 @@
 #include "m2c.h"
 
-M2C_UNK Movie_FreeFrameBuffers(s32, s32, s32, s32, s32, s32); /* extern */
-M2C_UNK VX_Free();                      /* extern */
+s32 Movie_FreeFrameBuffers(s32, s32, s32, s32, s32, s32);
+s32 VX_Free();
 
 typedef struct {
-    void *obj;
-    u8 pad1[0xB0];
-    s32 f_b4;
-    s32 f_b8;
-    s32 f_bc;
-    s32 f_c0;
-    s32 f_c4;
-    s32 f_c8;
-    s32 f_cc;
-    s32 arr[2];
-    u8 pad2[0x1C];
-    s32 f_f4;
-} Obj;
+    void *stream;
+    u8 pad_4[0xB0];
+    s32 audioStreams;
+    s32 lumaBuffers;
+    s32 chromaBuffers;
+    s32 context4;
+    s32 context8;
+    s32 context16;
+    s32 bufferCount;
+    s32 packets[2];
+    u8 pad_D8[0x1C];
+    s32 keyframes;
+} VxDecoder;
 
-void Movie_ReleaseDecoderBuffers(Obj *p) {
+void Movie_ReleaseDecoderBuffers(VxDecoder *decoder) {
     s32 i;
 
-    if (p->obj != NULL) {
-        (*(void (**)(void *))(*(u8 **) p->obj + 0x18))(p->obj);
-        if (p->obj != NULL) {
-            (*(void (**)(void *))(*(u8 **) p->obj + 4))(p->obj);
+    if (decoder->stream != NULL) {
+        (*(void (**)(void *))(*(u8 **) decoder->stream + 0x18))(decoder->stream);
+        if (decoder->stream != NULL) {
+            (*(void (**)(void *))(*(u8 **) decoder->stream + 4))(decoder->stream);
         }
     }
-    Movie_FreeFrameBuffers(p->f_cc, p->f_b8, p->f_bc, p->f_c0, p->f_c4, p->f_c8);
+    Movie_FreeFrameBuffers(decoder->bufferCount, decoder->lumaBuffers, decoder->chromaBuffers, decoder->context4,
+                           decoder->context8, decoder->context16);
     for (i = 0; i < 2; i++) {
-        if (p->arr[i] != 0) {
+        if (decoder->packets[i] != 0) {
             VX_Free();
         }
-        p->arr[i] = 0;
+        decoder->packets[i] = 0;
     }
-    if (p->f_f4 != 0) {
+    if (decoder->keyframes != 0) {
         VX_Free();
     }
-    if (p->f_b4 != 0) {
+    if (decoder->audioStreams != 0) {
         VX_Free();
     }
-    p->obj  = NULL;
-    p->f_b4 = 0;
-    p->f_b8 = 0;
-    p->f_bc = 0;
-    p->f_c0 = 0;
-    p->f_c4 = 0;
-    p->f_c8 = 0;
-    p->f_f4 = 0;
+    decoder->stream        = NULL;
+    decoder->audioStreams  = 0;
+    decoder->lumaBuffers   = 0;
+    decoder->chromaBuffers = 0;
+    decoder->context4      = 0;
+    decoder->context8      = 0;
+    decoder->context16     = 0;
+    decoder->keyframes     = 0;
 }

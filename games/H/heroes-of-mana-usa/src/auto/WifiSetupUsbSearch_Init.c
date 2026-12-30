@@ -10,7 +10,7 @@ typedef struct Own {
     u16 comment[26];
     u16 commentLen;
 } Own;
-extern u8 data_ov123_020e4698;
+extern u8 sUsbSearchState;
 void WifiSetupUsbSearch_LoadBg(void);
 void WifiSetupBackground_LoadHeader(s32);
 void WifiSetupBanner_Show(s32);
@@ -28,7 +28,7 @@ void WifiSetupUsbSearch_StartFadeIn(void);
 void WifiSetupUsbSearch_Init(void) {
     u16 name[11];
     Own own;
-    data_ov123_020e4698 = 0;
+    sUsbSearchState = 0;
     WifiSetupUsbSearch_LoadBg();
     WifiSetupBackground_LoadHeader(8);
     WifiSetupBanner_Show(2);

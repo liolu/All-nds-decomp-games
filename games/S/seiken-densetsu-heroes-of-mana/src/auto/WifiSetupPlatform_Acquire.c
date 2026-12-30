@@ -1,21 +1,21 @@
 #include "m2c.h"
+#include "ov123_state.h"
 
-s32 MSL_OperatorNew(M2C_UNK);                         /* extern */
-s32 WifiSetupPlatform_Ctor();                          /* extern */
-extern M2C_UNK data_ov123_020dfc94;
+s32 MSL_OperatorNew(s32);
+s32 WifiSetupPlatform_Ctor();
 
 s32 WifiSetupPlatform_Acquire(void) {
-    s32 temp_r2;
-    s32 var_r0;
+    s32 refCount2;
+    s32 platform;
 
-    temp_r2                                   = M2C_FIELD(&data_ov123_020dfc94, s32 *, 0);
-    M2C_FIELD(&data_ov123_020dfc94, s32 *, 0) = (s32) (temp_r2 + 1);
-    if (temp_r2 == 0) {
-        var_r0 = MSL_OperatorNew(0x720);
-        if (var_r0 != 0) {
-            var_r0 = WifiSetupPlatform_Ctor();
+    refCount2          = sPlatform.refCount;
+    sPlatform.refCount = refCount2 + 1;
+    if (refCount2 == 0) {
+        platform = MSL_OperatorNew(0x720);
+        if (platform != 0) {
+            platform = WifiSetupPlatform_Ctor();
         }
-        M2C_FIELD(&data_ov123_020dfc94, s32 *, 4) = var_r0;
+        sPlatform.instance = platform;
     }
-    return M2C_FIELD(&data_ov123_020dfc94, s32 *, 4);
+    return sPlatform.instance;
 }

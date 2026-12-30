@@ -1,171 +1,158 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
+#include "ov122_state.h"
 
 typedef struct {
-    u8 f : 1;
-    u8 r : 7;
-} FB;
+    u8 valid : 1;
+    u8 unk_0_1 : 7;
+} OfferValidByte;
 typedef struct {
-    u8 v : 7;
-    u8 r : 1;
-} VB;
+    u8 emblem : 7;
+    u8 unk_0_7 : 1;
+} OfferEmblemByte;
 typedef struct {
-    u32 r : 9;
-    u32 f : 8;
-    u32 r2 : 15;
-} WF;
-typedef struct {
-    u8 pad[0x14];
-    u16 a14;
-    u8 a16;
-    u8 lo : 7;
-    u8 s : 1;
-    u8 v : 1;
-    u8 x : 7;
-    u8 a19;
-    u8 a1a;
-    u8 a1b;
-    s32 w1c;
-    s32 w20;
-} Dst;
+    u32 unk_0_0 : 9;
+    u32 listBHeader : 8;
+    u32 unk_0_17 : 15;
+} OfferHeaderWord;
 
-extern Dst data_ov122_02062bd8[];
-extern u8 data_ov122_020647c0;
-extern u8 data_ov122_02064934;
-extern u8 data_ov122_02064938[];
+extern WifiRankingRow sWifiRankingRows[];
+extern u8 sWifiOnlineData;
+extern u8 sWifiOfferA;
+extern u8 sWifiOfferAListA[];
 
-extern u8 data_ov122_02064950;
-extern u8 data_ov122_02064a10[];
+extern u8 sWifiOfferAListAValid;
+extern u8 sWifiOfferAListB[];
 
-extern u8 data_ov122_02064a28;
-extern u8 data_ov122_020651bc[];
+extern u8 sWifiOfferAListBValid;
+extern u8 sWifiOfferBList[];
 
-extern u8 data_ov122_020651d4;
+extern u8 sWifiOfferBListValid;
 
 void MIi_CpuCopy16(void *, void *, s32);
 
-void Wifi_CopyRankingPageEntries(u8 arg0, s32 arg1) {
-    u8 *fl;
-    Dst *d;
-    u8 *cp;
+void Wifi_CopyRankingPageEntries(u8 playerNo, s32 tabNo) {
+    u8 *validByte;
+    WifiRankingRow *dst;
+    u8 *entry;
     u8 *base;
-    u8 *vb;
+    u8 *emblem;
     s32 i;
-    s32 off;
-    s32 n;
-    Dst *z;
+    s32 offset;
+    s32 rowNo;
+    WifiRankingRow *clearRow;
 
-    z = data_ov122_02062bd8;
-    n = 0;
+    clearRow = sWifiRankingRows;
+    rowNo    = 0;
     do {
-        n += 1;
-        z->v = 0;
-        z++;
-    } while (n < 6);
-    switch (arg1) {
+        rowNo += 1;
+        clearRow->valid = 0;
+        clearRow++;
+    } while (rowNo < 6);
+    switch (tabNo) {
         case 0:
-            off  = arg0 * 0x1B4;
-            d    = data_ov122_02062bd8;
-            fl   = &data_ov122_02064950 + off;
-            cp   = data_ov122_02064938 + off;
-            base = &data_ov122_020647c0 + off;
-            vb   = data_ov122_02064938 + 0x17 + off;
-            i    = 0;
+            offset    = playerNo * 0x1B4;
+            dst       = sWifiRankingRows;
+            validByte = &sWifiOfferAListAValid + offset;
+            entry     = sWifiOfferAListA + offset;
+            base      = &sWifiOnlineData + offset;
+            emblem    = sWifiOfferAListA + 0x17 + offset;
+            i         = 0;
             do {
-                if (((FB *) fl)->f != 0) {
-                    MIi_CpuCopy16(cp, d, 0x14);
-                    d->a14 = *(u16 *) (base + 0x18C);
-                    d->a16 = base[0x18E];
-                    d->lo  = ((VB *) vb)->v;
-                    d->a19 = base[0x191];
-                    d->a1a = base[0x192];
-                    d->a1b = base[0x193];
-                    d->w20 = *(s32 *) (base + 0x198);
-                    d->x   = 0;
-                    d->s   = 0;
-                    d->v   = 1;
+                if (((OfferValidByte *) validByte)->valid != 0) {
+                    MIi_CpuCopy16(entry, dst, 0x14);
+                    dst->unk_14   = *(u16 *) (base + 0x18C);
+                    dst->language = base[0x18E];
+                    dst->emblem   = ((OfferEmblemByte *) emblem)->emblem;
+                    dst->hours    = base[0x191];
+                    dst->minutes  = base[0x192];
+                    dst->seconds  = base[0x193];
+                    dst->rank     = *(s32 *) (base + 0x198);
+                    dst->f18hi    = 0;
+                    dst->f17hi    = 0;
+                    dst->valid    = 1;
                 }
                 i += 1;
-                fl += 0x24;
-                d++;
-                cp += 0x24;
+                validByte += 0x24;
+                dst++;
+                entry += 0x24;
                 base += 0x24;
-                vb += 0x24;
+                emblem += 0x24;
             } while (i < 6);
             break;
         case 1: {
-            u8 *fl1;
-            Dst *d1;
-            off  = arg0 * 0x1B4;
-            d1   = data_ov122_02062bd8;
-            fl1  = &data_ov122_02064a28 + off;
-            cp   = data_ov122_02064a10 + off;
-            base = &data_ov122_020647c0 + off;
-            vb   = data_ov122_02064a10 + 0x17 + off;
-            i    = 0;
+            u8 *validByte1;
+            WifiRankingRow *dst1;
+            offset     = playerNo * 0x1B4;
+            dst1       = sWifiRankingRows;
+            validByte1 = &sWifiOfferAListBValid + offset;
+            entry      = sWifiOfferAListB + offset;
+            base       = &sWifiOnlineData + offset;
+            emblem     = sWifiOfferAListB + 0x17 + offset;
+            i          = 0;
             do {
-                if (((FB *) fl1)->f != 0) {
-                    u16 h;
-                    MIi_CpuCopy16(cp, d1, 0x14);
-                    h       = *(u16 *) (base + 0x264);
-                    d1->a14 = h;
-                    d1->a16 = base[0x266];
-                    d1->lo  = ((VB *) vb)->v;
-                    d1->x   = ((WF *) (&data_ov122_02064934 + off))->f;
-                    if (h == 0) {
-                        d1->s = 1;
+                if (((OfferValidByte *) validByte1)->valid != 0) {
+                    u16 value;
+                    MIi_CpuCopy16(entry, dst1, 0x14);
+                    value          = *(u16 *) (base + 0x264);
+                    dst1->unk_14   = value;
+                    dst1->language = base[0x266];
+                    dst1->emblem   = ((OfferEmblemByte *) emblem)->emblem;
+                    dst1->f18hi    = ((OfferHeaderWord *) (&sWifiOfferA + offset))->listBHeader;
+                    if (value == 0) {
+                        dst1->f17hi = 1;
                     } else {
-                        d1->s = 0;
+                        dst1->f17hi = 0;
                     }
-                    if (d1->x != 0) {
-                        d1->w1c = *(s32 *) (base + 0x26C);
+                    if (dst1->f18hi != 0) {
+                        dst1->points = *(s32 *) (base + 0x26C);
                     } else {
-                        d1->a19 = base[0x269];
-                        d1->a1a = base[0x26A];
-                        d1->a1b = base[0x26B];
+                        dst1->hours   = base[0x269];
+                        dst1->minutes = base[0x26A];
+                        dst1->seconds = base[0x26B];
                     }
-                    d1->w20 = *(s32 *) (base + 0x270);
-                    d1->v   = 1;
+                    dst1->rank  = *(s32 *) (base + 0x270);
+                    dst1->valid = 1;
                 }
                 i += 1;
-                fl1 += 0x24;
-                d1++;
-                cp += 0x24;
+                validByte1 += 0x24;
+                dst1++;
+                entry += 0x24;
                 base += 0x24;
-                vb += 0x24;
+                emblem += 0x24;
             } while (i < 6);
             break;
         }
         case 2: {
-            u8 *fl2;
-            Dst *d2;
-            off  = arg0 * 0xDC;
-            d2   = data_ov122_02062bd8;
-            fl2  = &data_ov122_020651d4 + off;
-            cp   = data_ov122_020651bc + off;
-            base = &data_ov122_020647c0 + off;
-            vb   = data_ov122_020651bc + 0x17 + off;
-            i    = 0;
+            u8 *validByte2;
+            WifiRankingRow *dst2;
+            offset     = playerNo * 0xDC;
+            dst2       = sWifiRankingRows;
+            validByte2 = &sWifiOfferBListValid + offset;
+            entry      = sWifiOfferBList + offset;
+            base       = &sWifiOnlineData + offset;
+            emblem     = sWifiOfferBList + 0x17 + offset;
+            i          = 0;
             do {
-                if (((FB *) fl2)->f != 0) {
-                    MIi_CpuCopy16(cp, d2, 0x14);
-                    d2->a14 = *(u16 *) (base + 0xA10);
-                    d2->a16 = base[0xA12];
-                    d2->lo  = ((VB *) vb)->v;
-                    d2->a19 = base[0xA15];
-                    d2->a1a = base[0xA16];
-                    d2->a1b = base[0xA17];
-                    d2->w20 = *(s32 *) (base + 0xA1C);
-                    d2->x   = 0;
-                    d2->s   = 0;
-                    d2->v   = 1;
+                if (((OfferValidByte *) validByte2)->valid != 0) {
+                    MIi_CpuCopy16(entry, dst2, 0x14);
+                    dst2->unk_14   = *(u16 *) (base + 0xA10);
+                    dst2->language = base[0xA12];
+                    dst2->emblem   = ((OfferEmblemByte *) emblem)->emblem;
+                    dst2->hours    = base[0xA15];
+                    dst2->minutes  = base[0xA16];
+                    dst2->seconds  = base[0xA17];
+                    dst2->rank     = *(s32 *) (base + 0xA1C);
+                    dst2->f18hi    = 0;
+                    dst2->f17hi    = 0;
+                    dst2->valid    = 1;
                 }
                 i += 1;
-                fl2 += 0x24;
-                d2++;
-                cp += 0x24;
+                validByte2 += 0x24;
+                dst2++;
+                entry += 0x24;
                 base += 0x24;
-                vb += 0x24;
+                emblem += 0x24;
             } while (i < 6);
         }
     }

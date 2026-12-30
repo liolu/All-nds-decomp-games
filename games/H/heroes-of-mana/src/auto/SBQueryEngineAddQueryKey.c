@@ -1,12 +1,12 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-void SBQueryEngineAddQueryKey(void *arg0, s8 arg1) {
-    s32 temp_r3;
+void SBQueryEngineAddQueryKey(void *engine, s8 keyId) {
+    s32 numKeys;
 
-    temp_r3 = M2C_FIELD(arg0, s32 *, 0x40);
-    if (temp_r3 < 0x14) {
-        M2C_FIELD(arg0, s32 *, 0x40)            = (s32) (temp_r3 + 1);
-        M2C_FIELD((arg0 + temp_r3), s8 *, 0x2C) = arg1;
+    numKeys = M2C_FIELD(engine, s32 *, 0x40);
+    if (numKeys < 0x14) {
+        M2C_FIELD(engine, s32 *, 0x40)            = numKeys + 1;
+        M2C_FIELD((engine + numKeys), s8 *, 0x2C) = keyId;
     }
 }

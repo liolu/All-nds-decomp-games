@@ -38,69 +38,69 @@ extern s32 gpiPeerSendMessages(void **, St *);
 extern void gpiRejectPeerTransfer(void **, St *, s32, s32, s32, s32);
 extern void gpiSetErrorString(void **, void *);
 extern Node *DWCi_GsMalloc(s32);
-extern u8 data_ov123_020dacac[];
+extern u8 kGpPeerTag[];
 extern u8 data_ov123_020dacb0[];
 extern u8 data_ov123_020dacc0[];
-s32 gpiProcessPeerConnected(void **arg0, St *arg1) {
-    s32 sp8;
-    s32 spC;
-    Pair pr;
-    s32 sp18;
-    s32 sp1C;
-    s32 sp20;
-    s32 r;
-    Obj *o;
-    Node *n;
-    o = (Obj *) *arg0;
-    if (arg1->f30 != 0) {
-        r = gpiSendFromBuffer(arg0, arg1->f8, arg1->f28, &spC, 1, data_ov123_020dacac);
-        if (spC != 0 || r != 0) {
-            arg1->f0 = 0x6A;
+s32 gpiProcessPeerConnected(void **connection, St *peer) {
+    s32 bytesRead;
+    s32 connClosed;
+    Pair callback;
+    s32 message;
+    s32 type;
+    s32 length;
+    s32 result;
+    Obj *iconnection;
+    Node *arg;
+    iconnection = (Obj *) *connection;
+    if (peer->f30 != 0) {
+        result = gpiSendFromBuffer(connection, peer->f8, peer->f28, &connClosed, 1, kGpPeerTag);
+        if (connClosed != 0 || result != 0) {
+            peer->f0 = 0x6A;
             return 0;
         }
     }
-    if (arg1->f30 == 0) {
-        r = gpiPeerSendMessages(arg0, arg1);
-        if (r != 0) {
-            return r;
+    if (peer->f30 == 0) {
+        result = gpiPeerSendMessages(connection, peer);
+        if (result != 0) {
+            return result;
         }
-        if (arg1->f0 == 0x6A) {
+        if (peer->f0 == 0x6A) {
             return 0;
         }
     }
-    if (gpiRecvToBuffer(arg0, arg1->f8, arg1->f18, &sp8, &spC, data_ov123_020dacac) != 0) {
-        arg1->f0 = 0x6A;
+    if (gpiRecvToBuffer(connection, peer->f8, peer->f18, &bytesRead, &connClosed, kGpPeerTag) != 0) {
+        peer->f0 = 0x6A;
         return 0;
     }
-    if (sp8 > 0) {
-        arg1->f10 = time(0) + 0x12C;
+    if (bytesRead > 0) {
+        peer->f10 = time(0) + 0x12C;
     }
     for (;;) {
-        r = gpiReadMessageFromBuffer(arg0, arg1->f18, &sp18, &sp1C, &sp20);
-        if (r != 0) {
-            return r;
+        result = gpiReadMessageFromBuffer(connection, peer->f18, &message, &type, &length);
+        if (result != 0) {
+            return result;
         }
-        if (sp18 != 0) {
-            switch (sp1C) {
+        if (message != 0) {
+            switch (type) {
                 case 1:
-                    pr = *(Pair *) &o->f1BC;
-                    if (pr.a != 0) {
-                        n = DWCi_GsMalloc(0xC);
-                        if (n == 0) {
-                            gpiSetErrorString(arg0, data_ov123_020dacb0);
+                    callback = *(Pair *) &iconnection->f1BC;
+                    if (callback.a != 0) {
+                        arg = DWCi_GsMalloc(0xC);
+                        if (arg == 0) {
+                            gpiSetErrorString(connection, data_ov123_020dacb0);
                             return 1;
                         }
-                        n->a = arg1->fC;
-                        n->c = goastrdup(sp18);
-                        n->b = time(0);
-                        r    = gpiAddCallback(arg0, pr, n, 0, 2);
-                        if (r != 0) {
-                            return r;
+                        arg->a = peer->fC;
+                        arg->c = goastrdup(message);
+                        arg->b = time(0);
+                        result = gpiAddCallback(connection, callback, arg, 0, 2);
+                        if (result != 0) {
+                            return result;
                         }
                     }
                     break;
                 case 0x66:
-                    gpiSendBuddyMessage(arg0, arg1->fC, 0x67, data_ov123_020dacc0);
+                    gpiSendBuddyMessage(connection, peer->fC, 0x67, data_ov123_020dacc0);
                     break;
                 case 0xC8:
                 case 0xC9:
@@ -111,14 +111,14 @@ s32 gpiProcessPeerConnected(void **arg0, St *arg1) {
                 case 0xCE:
                 case 0xCF:
                 case 0xD0:
-                    gpiRejectPeerTransfer(arg0, arg1, sp1C, *(s32 *) arg1->f18, sp18, sp20);
+                    gpiRejectPeerTransfer(connection, peer, type, *(s32 *) peer->f18, message, length);
                     break;
             }
-            gpiClipBufferToPosition(arg0, arg1->f18);
+            gpiClipBufferToPosition(connection, peer->f18);
         }
-        if (sp18 == 0) {
-            if (spC != 0) {
-                arg1->f0 = 0x6A;
+        if (message == 0) {
+            if (connClosed != 0) {
+                peer->f0 = 0x6A;
             }
             return 0;
         }

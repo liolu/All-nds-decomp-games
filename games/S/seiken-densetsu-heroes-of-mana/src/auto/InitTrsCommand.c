@@ -1,16 +1,16 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-s32 OS_AllocFromHeap(M2C_UNK, M2C_UNK, M2C_UNK);       /* extern */
-M2C_UNK trsCommandNeedInit();                      /* extern */
-M2C_UNK ReleaseTrsCommand();                      /* extern */
-extern void *data_ov000_0204d468;
+s32 OS_AllocFromHeap(s32, s32, s32);
+s32 trsCommandNeedInit();
+s32 ReleaseTrsCommand();
 
 void InitTrsCommand(void) {
-    if (M2C_FIELD(data_ov000_0204d468, s32 *, 0x268) != 0) {
+    if (gBattle->trsCommands != 0) {
         ReleaseTrsCommand();
     }
-    M2C_FIELD(data_ov000_0204d468, s32 *, 0x268) = OS_AllocFromHeap(0, -1, 0x100);
-    M2C_FIELD(data_ov000_0204d468, s32 *, 0x26C) = 1;
+    gBattle->trsCommands     = OS_AllocFromHeap(0, -1, 0x100);
+    gBattle->trsCommandCount = 1;
     trsCommandNeedInit();
 }

@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-extern M2C_UNK data_ov004_020cf8e8;
+extern M2C_UNK gLightWaveFCurveDataClass;
 
-M2C_UNK *LightWaveFCurveData_GetStaticClassSlot(void) {
-    return &data_ov004_020cf8e8;
+s32 *LightWaveFCurveData_GetStaticClassSlot(void) {
+    return &gLightWaveFCurveDataClass;
 }

@@ -1,22 +1,26 @@
 /* compiler: 1.2/sp3  */
 #include "m2c.h"
 
-void *NNS_FndGetNextListObject();            /* extern */
-M2C_UNK NNS_FndInsertListObject();   /* extern */
-extern M2C_UNK sPrioList;
+typedef struct SeqPlayer {
+    u8 pad_0[0x3D];
+    u8 priority;
+} SeqPlayer;
 
-void InsertPrioList(void *arg0) {
-    void *var_r1;
+void *NNS_FndGetNextListObject();
+s32 NNS_FndInsertListObject();
+extern s32 sPrioList;
 
-    var_r1 = NNS_FndGetNextListObject(&sPrioList, 0);
-    if (var_r1 != NULL) {
-    loop_2:
-        if ((u32) M2C_FIELD(arg0, u8 *, 0x3D) >= (u32) M2C_FIELD(var_r1, u8 *, 0x3D)) {
-            var_r1 = NNS_FndGetNextListObject(&sPrioList);
-            if (var_r1 != NULL) {
-                goto loop_2;
+void InsertPrioList(SeqPlayer *player) {
+    SeqPlayer *node;
+
+    node = NNS_FndGetNextListObject(&sPrioList, 0);
+    if (node != NULL) {
+        do {
+            if ((u32) player->priority < node->priority) {
+                break;
             }
-        }
+            node = NNS_FndGetNextListObject(&sPrioList);
+        } while (node != NULL);
     }
-    NNS_FndInsertListObject(&sPrioList, var_r1, arg0);
+    NNS_FndInsertListObject(&sPrioList, node, player);
 }

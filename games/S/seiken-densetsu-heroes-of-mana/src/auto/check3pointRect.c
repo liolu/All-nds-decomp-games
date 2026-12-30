@@ -2,104 +2,104 @@
 #include "m2c.h"
 #include "ov003_rect.h"
 
-void MTX_MultVec43(void *v, void *m, void *out);
+void MTX_MultVec43(void *v, void *m, void *output);
 
-s32 check3pointRect(u32 *dst, s16 *src, u32 *col, u32 *tex) {
-    Ov003Vec in;
-    Ov003Vec out;
-    Ov003RectVtx *e;
-    s32 flag;
-    s32 count;
-    u32 cmd;
-    u32 *head;
-    s32 t;
-    s32 ax;
-    s32 nz;
-    Ov003Vec *sum;
+s32 check3pointRect(u32 *commands, s16 *vertex, u32 *color, u32 *texCoord) {
+    Ov003Vec input;
+    Ov003Vec output;
+    Ov003RectVtx *entry;
+    s32 visible;
+    s32 size;
+    u32 command;
+    u32 *header;
+    s32 index;
+    s32 absValue;
+    s32 depth;
+    Ov003Vec *centroid;
 
-    e      = &data_ov000_0204d468->vtx[data_ov000_0204d468->f424];
-    e->tex = tex;
-    e->col = col;
-    if (data_ov000_0204d468->f428 != NULL) {
-        in.x = src[0];
-        in.y = src[1];
-        in.z = src[2];
-        MTX_MultVec43(&in, data_ov000_0204d468->f428, &out);
-        e->xy.h[0] = out.x;
-        e->xy.h[1] = out.y;
-        e->zw.h[0] = out.z;
+    entry      = &gBattle->vtx[gBattle->f424];
+    entry->tex = texCoord;
+    entry->col = color;
+    if (gBattle->f428 != NULL) {
+        input.x = vertex[0];
+        input.y = vertex[1];
+        input.z = vertex[2];
+        MTX_MultVec43(&input, gBattle->f428, &output);
+        entry->xy.h[0] = output.x;
+        entry->xy.h[1] = output.y;
+        entry->zw.h[0] = output.z;
     } else {
-        e->xy.h[0] = src[0];
-        e->xy.h[1] = src[1];
-        e->zw.h[0] = src[2];
+        entry->xy.h[0] = vertex[0];
+        entry->xy.h[1] = vertex[1];
+        entry->zw.h[0] = vertex[2];
     }
-    data_ov000_0204d468->sum.x += e->xy.h[0];
-    data_ov000_0204d468->sum.y += e->xy.h[1];
-    data_ov000_0204d468->sum.z += e->zw.h[0];
-    data_ov000_0204d468->f424++;
-    if (data_ov000_0204d468->f424 != 3) {
+    gBattle->sum.x += entry->xy.h[0];
+    gBattle->sum.y += entry->xy.h[1];
+    gBattle->sum.z += entry->zw.h[0];
+    gBattle->f424++;
+    if (gBattle->f424 != 3) {
         return 0;
     }
-    e     = data_ov000_0204d468->vtx;
-    count = 0;
-    flag  = 0;
-    data_ov000_0204d468->sum.x /= 3;
-    data_ov000_0204d468->sum.y /= 3;
-    data_ov000_0204d468->sum.z /= 3;
-    MTX_MultVec43(&data_ov000_0204d468->sum, data_ov000_0204d468->m30C, &in);
-    ax = in.x;
-    if (ax < 0) {
-        ax = -ax;
+    entry   = gBattle->vtx;
+    size    = 0;
+    visible = 0;
+    gBattle->sum.x /= 3;
+    gBattle->sum.y /= 3;
+    gBattle->sum.z /= 3;
+    MTX_MultVec43(&gBattle->sum, gBattle->m30C, &input);
+    absValue = input.x;
+    if (absValue < 0) {
+        absValue = -absValue;
     }
-    t  = data_ov000_0204d468->f49c / 100;
-    nz = -in.z;
-    if (nz > t * ax / 18) {
-        ax = in.y;
-        if (ax < 0) {
-            ax = -ax;
+    index = gBattle->f49c / 100;
+    depth = -input.z;
+    if (depth > index * absValue / 18) {
+        absValue = input.y;
+        if (absValue < 0) {
+            absValue = -absValue;
         }
-        if (nz > t * ax / 15) {
-            flag = 1;
+        if (depth > index * absValue / 15) {
+            visible = 1;
         }
     }
-    if (flag != 0) {
-        for (t = 0; t < 3; t++) {
-            head = dst++;
-            count += 4;
-            cmd = 0;
-            if (*e->col != 0x80008000 && (data_ov000_0204d468->f41c == 0x80008000 || *e->col != data_ov000_0204d468->f41c)) {
-                cmd >>= 8;
-                data_ov000_0204d468->f41c = *e->col;
-                cmd |= 0x20000000;
-                *dst++ = data_ov000_0204d468->f41c;
-                count += 4;
+    if (visible != 0) {
+        for (index = 0; index < 3; index++) {
+            header = commands++;
+            size += 4;
+            command = 0;
+            if (*entry->col != 0x80008000 && (gBattle->f41c == 0x80008000 || *entry->col != gBattle->f41c)) {
+                command >>= 8;
+                gBattle->f41c = *entry->col;
+                command |= 0x20000000;
+                *commands++ = gBattle->f41c;
+                size += 4;
             }
-            if (*e->tex != 0x80008000 && (data_ov000_0204d468->f420 == 0x80008000 || *e->tex != data_ov000_0204d468->f420)) {
-                data_ov000_0204d468->f420 = *e->tex;
-                cmd >>= 8;
-                cmd |= 0x22000000;
-                *dst++ = data_ov000_0204d468->f420;
-                count += 4;
+            if (*entry->tex != 0x80008000 && (gBattle->f420 == 0x80008000 || *entry->tex != gBattle->f420)) {
+                gBattle->f420 = *entry->tex;
+                command >>= 8;
+                command |= 0x22000000;
+                *commands++ = gBattle->f420;
+                size += 4;
             }
-            dst[0] = e->xy.w;
-            cmd >>= 8;
-            cmd |= 0x23000000;
-            dst[1] = e->zw.w;
-            dst += 2;
-            count += 8;
-            while (!(cmd & 0xFF)) {
-                cmd >>= 8;
+            commands[0] = entry->xy.w;
+            command >>= 8;
+            command |= 0x23000000;
+            commands[1] = entry->zw.w;
+            commands += 2;
+            size += 8;
+            while (!(command & 0xFF)) {
+                command >>= 8;
             }
-            *head = cmd;
-            e++;
+            *header = command;
+            entry++;
         }
-        data_ov000_0204d468->f3b8++;
-        data_ov000_0204d468->f42c++;
+        gBattle->f3b8++;
+        gBattle->f42c++;
     }
-    sum                       = &data_ov000_0204d468->sum;
-    sum->x                    = 0;
-    sum->y                    = 0;
-    sum->z                    = 0;
-    data_ov000_0204d468->f424 = 0;
-    return count;
+    centroid      = &gBattle->sum;
+    centroid->x   = 0;
+    centroid->y   = 0;
+    centroid->z   = 0;
+    gBattle->f424 = 0;
+    return size;
 }

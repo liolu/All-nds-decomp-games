@@ -1,8 +1,8 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-M2C_UNK SetEventObjPos(s32);                   /* extern */
+s32 SetEventObjPos(s32);
 
-void Routine_SetEvPos(M2C_UNK arg0) {
-    SetEventObjPos(arg0);
+void Routine_SetEvPos(s32 groupId) {
+    SetEventObjPos(groupId);
 }

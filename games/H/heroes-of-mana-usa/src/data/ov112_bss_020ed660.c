@@ -2,4 +2,4 @@
 #include "m2c.h"
 
 u32 data_ov112_020ed660[17];
-u32 data_ov112_020ed6a4[22];
+u32 sSallySkillNameOam[22];

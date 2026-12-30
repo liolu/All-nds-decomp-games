@@ -1,71 +1,67 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
 typedef struct {
     u32 lo : 8;
     u32 dir : 3;
     u32 hi : 21;
-    u32 f4 : 1;
-    u32 f4r : 31;
-    u32 f8lo : 29;
-    u32 turn : 1;
-    u32 f8hi : 2;
+    u32 sendState : 1;
+    u32 unk_4_1 : 31;
+    u32 unk_8_0 : 29;
+    u32 isShip : 1;
+    u32 unk_8_30 : 2;
     u8 padC[0x2e - 0xc];
-    s16 timer;
-    s16 target;
+    s16 turnTimer;
+    s16 targetDir;
     u8 pad32[0x98 - 0x32];
     u16 angle;
-} DirObj;
+} TurningObj;
 
-typedef struct {
-    u8 pad[0xaf4];
-    s32 dt;
-} GameCtx;
+extern DisplayWork *gDisplay;
+extern void changeAnimationObj(TurningObj *, s32, s32);
 
-extern GameCtx *data_ov000_0204d46c;
-extern void changeAnimationObj(DirObj *, s32, s32);
+s32 ChangeDireOneByOne(TurningObj *unit) {
+    s32 step;
+    s32 newAngle;
+    s16 dir;
+    u32 targetDir;
 
-s32 ChangeDireOneByOne(DirObj *o) {
-    s32 d;
-    s32 m;
-    s16 cur;
-    u32 tgt;
-
-    if (o->timer > 0) {
-        o->timer -= data_ov000_0204d46c->dt;
+    if (unit->turnTimer > 0) {
+        unit->turnTimer -= gDisplay->frameStep;
     }
-    if (o->timer <= 0) {
-        if (o->dir == o->target) {
+    if (unit->turnTimer <= 0) {
+        if (unit->dir == unit->targetDir) {
             return 1;
         }
-        o->timer = 8;
-        d        = 0;
-        tgt      = o->target;
-        cur      = o->dir;
-        if (tgt > cur) {
-            if (tgt - cur < 4) {
-                d++;
+        unit->turnTimer = 8;
+        step            = 0;
+        targetDir       = unit->targetDir;
+        dir             = unit->dir;
+        if (targetDir > dir) {
+            if (targetDir - dir < 4) {
+                step++;
             } else {
-                d--;
+                step--;
             }
         } else {
-            if (cur - tgt < 4) {
-                d--;
+            if (dir - targetDir < 4) {
+                step--;
             } else {
-                d++;
+                step++;
             }
         }
-        if (o->turn) {
-            m = (u16) (o->angle - (d << 13) / 8);
-            if ((m & 0x1fff) == 0) {
-                o->dir += d;
-                m = 0x8000 - (o->dir << 13);
+        if (unit->isShip) {
+            newAngle = (u16) (unit->angle - (step << 13) / 8);
+            if ((newAngle & 0x1fff) == 0) {
+                unit->dir += step;
+                newAngle = 0x8000 - (unit->dir << 13);
             }
-            o->angle = m;
-            o->f4    = 1;
+            unit->angle     = newAngle;
+            unit->sendState = 1;
         } else {
-            o->dir += d;
-            changeAnimationObj(o, 0, o->dir);
+            unit->dir += step;
+            changeAnimationObj(unit, 0, unit->dir);
         }
     }
     return 0;

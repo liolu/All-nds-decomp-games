@@ -1,15 +1,15 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-s32 gsSocketGetLastError();                          /* extern */
-M2C_UNK gt2GetSocketSOCKET();                      /* extern */
-M2C_UNK DWCi_SetError(M2C_UNK, s32);          /* extern */
-extern s32 *data_ov123_020e1748;
-extern s32 data_ov123_020e174c;
+s32 gsSocketGetLastError();
+s32 gt2GetSocketSOCKET();
+s32 DWCi_SetError(s32, s32);
+extern s32 *stpDwcCnt;
+extern s32 sGt2SocketError;
 
 void DWCi_GT2SocketErrorCallback(void) {
     gt2GetSocketSOCKET();
-    data_ov123_020e174c = gsSocketGetLastError();
+    sGt2SocketError = gsSocketGetLastError();
     DWCi_SetError(9, 0xFFFE8515);
-    *data_ov123_020e1748 = 0;
+    *stpDwcCnt = 0;
 }

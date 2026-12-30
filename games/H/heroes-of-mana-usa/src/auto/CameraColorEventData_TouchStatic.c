@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK CameraColorEventData_GetStaticClassSlot();                      /* extern */
+s32 CameraColorEventData_GetStaticClassSlot();
 
 void CameraColorEventData_TouchStatic(void) {
     CameraColorEventData_GetStaticClassSlot();

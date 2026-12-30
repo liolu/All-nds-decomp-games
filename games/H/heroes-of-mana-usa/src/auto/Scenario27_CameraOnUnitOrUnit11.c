@@ -1,14 +1,14 @@
 #include "m2c.h"
 
-M2C_UNK CameraMoveAndWait(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32); /* extern */
-s32 GetUnitStatus();                          /* extern */
+s32 CameraMoveAndWait(s32, s32, s32, s32, s32, s32, s32);
+s32 GetUnitStatus();
 
-void Scenario27_CameraOnUnitOrUnit11(M2C_UNK arg0, M2C_UNK arg1) {
-    M2C_UNK var_r5;
+void Scenario27_CameraOnUnitOrUnit11(s32 charNo, s32 duration) {
+    s32 targetCharNo;
 
-    var_r5 = arg0;
+    targetCharNo = charNo;
     if (GetUnitStatus() == 0) {
-        var_r5 = 0xB;
+        targetCharNo = 0xB;
     }
-    CameraMoveAndWait(arg1, 1, var_r5, 0, -1, -1, -1);
+    CameraMoveAndWait(duration, 1, targetCharNo, 0, -1, -1, -1);
 }

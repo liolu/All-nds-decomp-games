@@ -1,55 +1,28 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-typedef struct AnaWork {
-    u8 pad_0[300];
-    void *f_12C;
-    void *f_130;
-    void *f_134;
-    void *f_138;
-    u8 pad_13C[412];
-    void *f_2D8;
-    u8 pad_2DC[16];
-    void *f_2EC;
-    u8 pad_2F0[520];
-    void *f_4F8;
-    u8 pad_4FC[12];
-    void *f_508;
-    void *f_50C;
-    u8 pad_510[368];
-    void *f_680;
-    void *f_684;
-    void *f_688;
-    u8 pad_68C[208];
-    void *f_75C;
-    u8 pad_760[16];
-    void *f_770;
-    u8 pad_774[16];
-    void *f_784;
-} AnaWork;
-
-M2C_UNK OS_FreeToHeap(M2C_UNK, M2C_UNK, void *);
-M2C_UNK ReleaseShipInPara();
-M2C_UNK ReleaseTrsData();
-M2C_UNK ReleaseDeleteObjST();
-M2C_UNK DeleteNoAnimeObj(u32);
-M2C_UNK TrsGameWorkRelease();
-M2C_UNK ReleaseTrsCommand();
-M2C_UNK ReleaseObjTrsDataOneWork();
-M2C_UNK ReleaseWmWorks();
-M2C_UNK deleteComObj(void *);
-extern AnaWork *data_ov000_02051548;
+s32 OS_FreeToHeap(s32, s32, void *);
+s32 ReleaseShipInPara();
+s32 ReleaseTrsData();
+s32 ReleaseDeleteObjST();
+s32 DeleteNoAnimeObj(u32);
+s32 TrsGameWorkRelease();
+s32 ReleaseTrsCommand();
+s32 ReleaseObjTrsDataOneWork();
+s32 ReleaseWmWorks();
+s32 deleteComObj(void *);
 void release_AnaGlobalWork(void) {
-    u32 temp_r0;
-    AnaWork *g;
-    if (data_ov000_02051548 != NULL) {
-        temp_r0 = (u32) (M2C_FIELD(data_ov000_02051548, s32 *, 4) << 0x1D) >> 0x1F;
-        if (temp_r0 != 0) {
-            DeleteNoAnimeObj(temp_r0);
-            deleteComObj((u8 *) data_ov000_02051548 + 0x78C);
-            deleteComObj((u8 *) data_ov000_02051548 + 0x794);
-            deleteComObj((u8 *) data_ov000_02051548 + 0x790);
-            deleteComObj((u8 *) data_ov000_02051548 + 0x798);
+    u32 workLoaded2;
+    BattleState *g;
+    if (gBattle != NULL) {
+        workLoaded2 = gBattle->workLoaded;
+        if (workLoaded2 != 0) {
+            DeleteNoAnimeObj(workLoaded2);
+            deleteComObj((u8 *) gBattle + 0x78C);
+            deleteComObj((u8 *) gBattle + 0x794);
+            deleteComObj((u8 *) gBattle + 0x790);
+            deleteComObj((u8 *) gBattle + 0x798);
             ReleaseDeleteObjST();
             ReleaseObjTrsDataOneWork();
             ReleaseTrsCommand();
@@ -58,70 +31,70 @@ void release_AnaGlobalWork(void) {
             ReleaseWmWorks();
             TrsGameWorkRelease();
         }
-        if (data_ov000_02051548->f_784 != 0) {
-            OS_FreeToHeap(0, -1, data_ov000_02051548->f_784);
-            data_ov000_02051548->f_784 = 0;
+        if (gBattle->unk_784 != 0) {
+            OS_FreeToHeap(0, -1, gBattle->unk_784);
+            gBattle->unk_784 = 0;
         }
-        if (data_ov000_02051548->f_680 != 0) {
-            OS_FreeToHeap(0, -1, data_ov000_02051548->f_680);
-            data_ov000_02051548->f_680 = 0;
+        if (((void *) gBattle->fogMapData) != 0) {
+            OS_FreeToHeap(0, -1, ((void *) gBattle->fogMapData));
+            gBattle->fogMapData = 0;
         }
-        if (data_ov000_02051548->f_684 != 0) {
-            OS_FreeToHeap(0, -1, data_ov000_02051548->f_684);
-            data_ov000_02051548->f_684 = 0;
+        if (((void *) gBattle->sightMaskData) != 0) {
+            OS_FreeToHeap(0, -1, ((void *) gBattle->sightMaskData));
+            gBattle->sightMaskData = 0;
         }
-        if (data_ov000_02051548->f_770 != 0) {
-            OS_FreeToHeap(0, -1, data_ov000_02051548->f_770);
-            data_ov000_02051548->f_770 = 0;
+        if (gBattle->retryData != 0) {
+            OS_FreeToHeap(0, -1, gBattle->retryData);
+            gBattle->retryData = 0;
         }
-        if (data_ov000_02051548->f_4F8 != 0) {
-            OS_FreeToHeap(0, -1, data_ov000_02051548->f_4F8);
-            data_ov000_02051548->f_4F8 = 0;
+        if (gBattle->sightMask != 0) {
+            OS_FreeToHeap(0, -1, gBattle->sightMask);
+            gBattle->sightMask = 0;
         }
-        if (data_ov000_02051548->f_12C != 0) {
-            OS_FreeToHeap(0, -1, data_ov000_02051548->f_12C);
-            data_ov000_02051548->f_12C = 0;
+        if (((void *) gBattle->iconObjData0) != 0) {
+            OS_FreeToHeap(0, -1, ((void *) gBattle->iconObjData0));
+            gBattle->iconObjData0 = 0;
         }
-        if (data_ov000_02051548->f_688 != 0) {
-            OS_FreeToHeap(0, -1, data_ov000_02051548->f_688);
-            data_ov000_02051548->f_688 = 0;
+        if (gBattle->fogMask != 0) {
+            OS_FreeToHeap(0, -1, gBattle->fogMask);
+            gBattle->fogMask = 0;
         }
-        if (data_ov000_02051548->f_130 != 0) {
-            OS_FreeToHeap(0, -1, data_ov000_02051548->f_130);
-            data_ov000_02051548->f_130 = 0;
+        if (gBattle->iconObjData1 != 0) {
+            OS_FreeToHeap(0, -1, gBattle->iconObjData1);
+            gBattle->iconObjData1 = 0;
         }
-        if (data_ov000_02051548->f_134 != 0) {
-            OS_FreeToHeap(0, -1, data_ov000_02051548->f_134);
-            data_ov000_02051548->f_134 = 0;
+        if (gBattle->iconObjData3 != 0) {
+            OS_FreeToHeap(0, -1, gBattle->iconObjData3);
+            gBattle->iconObjData3 = 0;
         }
-        if (data_ov000_02051548->f_138 != 0) {
-            OS_FreeToHeap(0, -1, data_ov000_02051548->f_138);
-            data_ov000_02051548->f_138 = 0;
+        if (gBattle->nikoIconGfx != 0) {
+            OS_FreeToHeap(0, -1, gBattle->nikoIconGfx);
+            gBattle->nikoIconGfx = 0;
         }
-        if (data_ov000_02051548->f_2D8 != 0) {
-            OS_FreeToHeap(0, -1, data_ov000_02051548->f_2D8);
-            data_ov000_02051548->f_2D8 = 0;
+        if (((void *) gBattle->moveGrid) != 0) {
+            OS_FreeToHeap(0, -1, ((void *) gBattle->moveGrid));
+            gBattle->moveGrid = 0;
         }
-        if (data_ov000_02051548->f_2EC != 0) {
-            OS_FreeToHeap(0, -1, data_ov000_02051548->f_2EC);
-            data_ov000_02051548->f_2EC = 0;
+        if (gBattle->baseTerrainGrid != 0) {
+            OS_FreeToHeap(0, -1, gBattle->baseTerrainGrid);
+            gBattle->baseTerrainGrid = 0;
         }
-        if (data_ov000_02051548->f_508 != 0) {
-            OS_FreeToHeap(0, -1, data_ov000_02051548->f_508);
-            data_ov000_02051548->f_508 = 0;
+        if (gBattle->auraMap != 0) {
+            OS_FreeToHeap(0, -1, gBattle->auraMap);
+            gBattle->auraMap = 0;
         }
-        if (data_ov000_02051548->f_50C != 0) {
-            OS_FreeToHeap(0, -1, data_ov000_02051548->f_50C);
-            data_ov000_02051548->f_50C = 0;
+        if (gBattle->auraMap2 != 0) {
+            OS_FreeToHeap(0, -1, gBattle->auraMap2);
+            gBattle->auraMap2 = 0;
         }
-        if (data_ov000_02051548->f_75C != 0) {
-            OS_FreeToHeap(0, -1, data_ov000_02051548->f_75C);
-            data_ov000_02051548->f_75C = 0;
+        if (gBattle->scriptStack != 0) {
+            OS_FreeToHeap(0, -1, gBattle->scriptStack);
+            gBattle->scriptStack = 0;
         }
         ReleaseShipInPara();
-        if (data_ov000_02051548 != NULL) {
-            OS_FreeToHeap(0, -1, data_ov000_02051548);
+        if (gBattle != NULL) {
+            OS_FreeToHeap(0, -1, gBattle);
         }
-        data_ov000_02051548 = NULL;
+        gBattle = NULL;
     }
 }

@@ -12,74 +12,74 @@ struct Fa {
     Fa(s32 x) :
         v(x) {}
 };
-struct Sink {
-    virtual void f0();
-    virtual void f1();
-    virtual R f2();
-    virtual void f3();
-    virtual s32 f4();
-    virtual s32 f5();
-    virtual void f6();
+struct FCurvePlayer {
+    virtual void vfunc_00();
+    virtual void vfunc_04();
+    virtual R GetValue();
+    virtual void Rewind();
+    virtual s32 GetFrameCount();
+    virtual s32 GetFrame();
+    virtual void Update();
 };
-struct Cfg {
-    u8 pad[0x18];
-    u8 a;
-    u8 p1[7];
-    u8 b;
-    u8 p2[7];
-    u8 c;
+struct FCurveEventData {
+    u8 unk_00[0x18];
+    u8 loopYaw;
+    u8 unk_19[7];
+    u8 loopPitch;
+    u8 unk_21[7];
+    u8 loopDistance;
 };
-struct Obj {
+struct FCurveEvent {
     virtual void v0();
-    u32 p4[4];
-    Cfg *cfg;
-    s32 f18;
-    s32 f1c;
-    s32 f20;
-    s32 f24;
-    Sink *s28;
-    Sink *s2c;
-    Sink *s30;
-    s32 cnt;
+    u32 unk_04[4];
+    FCurveEventData *data;
+    s32 camera;
+    s32 startYaw;
+    s32 startPitch;
+    s32 startDistance;
+    FCurvePlayer *yawPlayer;
+    FCurvePlayer *pitchPlayer;
+    FCurvePlayer *distancePlayer;
+    s32 frame;
 };
 extern "C" void SceneCamera_SetYaw(s32, Fx, Fa);
 extern "C" void SceneCamera_SetPitch(s32, Fx, Fa);
 extern "C" void SceneCamera_SetDistance(s32, Fx, Fa);
-extern "C" void CameraFCurveEvent_Update(Obj *o);
+extern "C" void CameraFCurveEvent_Update(FCurveEvent *event);
 
-void CameraFCurveEvent_Update(Obj *o) {
-    o->cnt = o->cnt + 1;
-    if (o->s28 != 0) {
-        o->s28->f6();
-        if (o->s28->f5() >= o->s28->f4() && o->cfg->a != 0) {
-            o->s28->f3();
+void CameraFCurveEvent_Update(FCurveEvent *event) {
+    event->frame += 1;
+    if (event->yawPlayer != 0) {
+        event->yawPlayer->Update();
+        if (event->yawPlayer->GetFrame() >= event->yawPlayer->GetFrameCount() && event->data->loopYaw != 0) {
+            event->yawPlayer->Rewind();
         }
     }
-    if (o->s2c != 0) {
-        o->s2c->f6();
-        if (o->s2c->f5() >= o->s2c->f4() && o->cfg->b != 0) {
-            o->s2c->f3();
+    if (event->pitchPlayer != 0) {
+        event->pitchPlayer->Update();
+        if (event->pitchPlayer->GetFrame() >= event->pitchPlayer->GetFrameCount() && event->data->loopPitch != 0) {
+            event->pitchPlayer->Rewind();
         }
     }
-    if (o->s30 != 0) {
-        o->s30->f6();
-        if (o->s30->f5() >= o->s30->f4() && o->cfg->c != 0) {
-            o->s30->f3();
+    if (event->distancePlayer != 0) {
+        event->distancePlayer->Update();
+        if (event->distancePlayer->GetFrame() >= event->distancePlayer->GetFrameCount() && event->data->loopDistance != 0) {
+            event->distancePlayer->Rewind();
         }
     }
-    if (o->s28 != 0) {
+    if (event->yawPlayer != 0) {
         Fx q;
-        R t = o->s28->f2();
-        SceneCamera_SetYaw(o->f18, (q.v = o->f1c + t.v, q), Fa(t.v));
+        R value = event->yawPlayer->GetValue();
+        SceneCamera_SetYaw(event->camera, (q.v = event->startYaw + value.v, q), Fa(value.v));
     }
-    if (o->s2c != 0) {
+    if (event->pitchPlayer != 0) {
         Fx q;
-        R t = o->s2c->f2();
-        SceneCamera_SetPitch(o->f18, (q.v = o->f20 + t.v, q), Fa(t.v));
+        R value = event->pitchPlayer->GetValue();
+        SceneCamera_SetPitch(event->camera, (q.v = event->startPitch + value.v, q), Fa(value.v));
     }
-    if (o->s30 != 0) {
+    if (event->distancePlayer != 0) {
         Fx q;
-        R t = o->s30->f2();
-        SceneCamera_SetDistance(o->f18, (q.v = o->f24 + t.v, q), Fa(t.v));
+        R value = event->distancePlayer->GetValue();
+        SceneCamera_SetDistance(event->camera, (q.v = event->startDistance + value.v, q), Fa(value.v));
     }
 }

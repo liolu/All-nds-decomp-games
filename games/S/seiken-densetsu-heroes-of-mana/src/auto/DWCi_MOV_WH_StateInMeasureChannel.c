@@ -7,7 +7,7 @@ void DWCi_MOV_WH_ChangeSysState(s32);
 s32 DWCi_MOV_WHi_MeasureChannel(void *, u16);
 void DWCi_MOV_WH_StateOutMeasureChannel(void);
 
-u16 DWCi_MOV_WH_StateInMeasureChannel(u16 arg0) {
+u16 DWCi_MOV_WH_StateInMeasureChannel(u16 channel) {
     u32 ch;
     u16 n;
 
@@ -22,10 +22,10 @@ u16 DWCi_MOV_WH_StateInMeasureChannel(u16 arg0) {
         DWCi_MOV_WH_ChangeSysState(9);
         return 0x18;
     }
-    n = arg0;
+    n = channel;
     if (((1 << (n - 1)) & ch) == 0) {
         do {
-            n = n + 1;
+            n += 1;
             if (n > 0x10) {
                 return 0x18;
             }

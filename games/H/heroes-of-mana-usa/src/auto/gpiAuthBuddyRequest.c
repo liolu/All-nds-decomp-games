@@ -9,30 +9,30 @@ s32 gpiCanFreeProfile(s32 *);
 void gpiRemoveProfile(void **, s32 *);
 extern u8 data_ov123_020d9f58[];
 
-s32 gpiAuthBuddyRequest(void **arg0, s32 arg1) {
-    s32 *sp0;
-    u8 *r5;
-    s32 r;
+s32 gpiAuthBuddyRequest(void **connection, s32 profileId) {
+    s32 *profile;
+    u8 *iconnection;
+    s32 result;
 
-    r5 = (u8 *) *arg0;
-    if (gpiGetProfile(arg0, arg1, (s32 *) &sp0) == 0) {
-        gpiSetErrorString(arg0, data_ov123_020d9f58);
+    iconnection = (u8 *) *connection;
+    if (gpiGetProfile(connection, profileId, (s32 *) &profile) == 0) {
+        gpiSetErrorString(connection, data_ov123_020d9f58);
         return 2;
     }
-    if (sp0[4] == 0) {
-        gpiSetErrorString(arg0, data_ov123_020d9f58);
+    if (profile[4] == 0) {
+        gpiSetErrorString(connection, data_ov123_020d9f58);
         return 2;
     }
-    r = gpiSendAuthBuddyRequest(arg0, sp0);
-    if (r != 0) {
-        return r;
+    result = gpiSendAuthBuddyRequest(connection, profile);
+    if (result != 0) {
+        return result;
     }
-    sp0[5] = sp0[5] - 1;
-    if (*(s32 *) (r5 + 0x100) == 0 && sp0[5] <= 0) {
-        DWCi_GsFree(sp0[4]);
-        sp0[4] = 0;
-        if (gpiCanFreeProfile(sp0) != 0) {
-            gpiRemoveProfile(arg0, sp0);
+    profile[5] -= 1;
+    if (*(s32 *) (iconnection + 0x100) == 0 && profile[5] <= 0) {
+        DWCi_GsFree(profile[4]);
+        profile[4] = 0;
+        if (gpiCanFreeProfile(profile) != 0) {
+            gpiRemoveProfile(connection, profile);
         }
     }
     return 0;

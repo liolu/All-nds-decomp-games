@@ -1,14 +1,7 @@
+#include "game_state.h"
 #include "m2c.h"
 
-typedef struct G {
-    u32 pad0;
-    u32 pad4;
-    u32 lo : 8;
-    u32 st : 3;
-    u32 hi : 21;
-} G;
-extern G *data_ov000_02051548;
-extern u8 data_ov003_020b532c[];
+extern u8 gVsSettings[];
 
 void StopMovingGame(void);
 void SetBright3DScreen(s32, s32, s32);
@@ -35,43 +28,42 @@ void VS_Battle_Endding(void);
 void EndScriptRoutine(void);
 
 void Scenario101_Main(void) {
-    s32 a;
-    s32 b;
-    u8 *p;
-    s32 t;
+    s32 winCondMsg;
+    s32 loseCondMsg;
+    s32 outcome;
 
     for (;;) {
         StopMovingGame();
-        b                       = 0;
-        data_ov000_02051548->st = 0;
+        loseCondMsg       = 0;
+        gBattle->vsResult = 0;
 
-        switch (data_ov003_020b532c[2]) {
+        switch (gVsSettings[2]) {
             case 0:
-                a = 0x50;
-                if (data_ov003_020b532c[1] != 0) {
-                    b = 0x51;
+                winCondMsg = 0x50;
+                if (gVsSettings[1] != 0) {
+                    loseCondMsg = 0x51;
                 }
                 break;
             case 1:
-                a = 0x52;
-                if (data_ov003_020b532c[1] != 0) {
-                    b = 0x53;
+                winCondMsg = 0x52;
+                if (gVsSettings[1] != 0) {
+                    loseCondMsg = 0x53;
                 }
                 break;
             case 2:
-                a = 0x54;
-                if (data_ov003_020b532c[1] != 0) {
-                    b = 0x55;
+                winCondMsg = 0x54;
+                if (gVsSettings[1] != 0) {
+                    loseCondMsg = 0x55;
                 }
                 break;
             case 3:
             default:
-                a = 0x56;
+                winCondMsg = 0x56;
                 break;
         }
         SetBright3DScreen(0, -8, 0x14);
         WaitSyncCounter(0x14);
-        Put_Any_SyouriHaibokuJouken(0, a, b, 0, 0);
+        Put_Any_SyouriHaibokuJouken(0, winCondMsg, loseCondMsg, 0, 0);
         WaitSyncCounter(0x12c);
         delete_SyouriHaibokuJouken();
         SetBright3DScreen(-8, 0, 0x14);
@@ -85,20 +77,20 @@ void Scenario101_Main(void) {
         PutOnOffTimer(1);
         MoveOnPlanTimer();
         do {
-            *(u32 *) ((u8 *) data_ov000_02051548 + 0x760) &= ~1;
+            gBattle->scriptAwake = 0;
             OS_SleepThread(0);
-        } while (data_ov000_02051548->st == 0);
+        } while (gBattle->vsResult == 0);
         StopMovingGame();
         CancelPutShipInner();
         WaitShipInnerToBtlField();
-        if (data_ov000_02051548->st & 4) {
+        if (gBattle->vsResult & 4) {
             Put__MISSION_TIMEUP();
             WaitSyncCounter(0x78);
             delete__MISSION_WINLOSEDRAW();
             WaitSyncCounter(0x1e);
         }
-        t = data_ov000_02051548->st & ~4;
-        switch (t) {
+        outcome = gBattle->vsResult & ~4;
+        switch (outcome) {
             case 1:
                 Scenario101_FadeToBgm(6);
                 Put__MISSION_LOSE();

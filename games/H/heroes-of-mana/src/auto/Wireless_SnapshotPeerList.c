@@ -1,54 +1,48 @@
 #include "m2c.h"
+#include "ov121_state.h"
 
-M2C_UNK MIi_CpuCopy16(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
-s32 Wireless_GetFirstUsableSpirit(u32);                       /* extern */
-extern M2C_UNK data_ov121_020f5b80;
-
-typedef struct {
-    u32 f0;
-    u8 pad[0x58];
-} ElemA;
+s32 MIi_CpuCopy16(s32 *, s32 *, s32);
+s32 Wireless_GetFirstUsableSpirit(u32);
 
 typedef struct {
     u8 pad[0x58];
-    u32 flag : 1;
-    u32 pad1 : 21;
-    u32 field22 : 4;
-    u32 field26 : 6;
-} ElemB;
+    u32 used : 1;
+    u32 unk_58_1 : 21;
+    u32 spirit : 4;
+    u32 usableSpirits : 6;
+} WirelessPeerSlot;
 
-extern ElemA data_ov121_020f6680[];
-extern ElemB data_ov121_020f60a4[];
-extern M2C_UNK data_ov121_020f6628[];
+extern WirelessPeerSlot sWirelessPeerSlots[];
+extern M2C_UNK sWirelessPeerSnapshot[];
 
 void Wireless_SnapshotPeerList(void) {
     s32 i;
-    ElemA *p;
-    s32 n;
-    ElemB *q;
+    WirelessPeer *peer;
+    s32 peerCount;
+    WirelessPeerSlot *slot;
     u8 *dst;
     s32 j;
 
-    p = data_ov121_020f6680;
-    i = 0;
+    peer = sWirelessPeers;
+    i    = 0;
     do {
         i += 1;
-        p->f0 &= ~1;
-        p += 1;
+        peer->used = 0;
+        peer += 1;
     } while (i < 0xF);
-    j   = 0;
-    q   = data_ov121_020f60a4;
-    dst = (u8 *) data_ov121_020f6628;
-    n   = 0;
+    j         = 0;
+    slot      = sWirelessPeerSlots;
+    dst       = (u8 *) sWirelessPeerSnapshot;
+    peerCount = 0;
     do {
-        if (q->flag) {
-            q->field22 = Wireless_GetFirstUsableSpirit(q->field26);
-            MIi_CpuCopy16((M2C_UNK *) q, (M2C_UNK *) dst, 0x5C);
+        if (slot->used) {
+            slot->spirit = Wireless_GetFirstUsableSpirit(slot->usableSpirits);
+            MIi_CpuCopy16((s32 *) slot, (s32 *) dst, 0x5C);
             dst += 0x5C;
-            n += 1;
+            peerCount += 1;
         }
         j += 1;
-        q += 1;
+        slot += 1;
     } while (j < 0xF);
-    M2C_FIELD(&data_ov121_020f5b80, s32 *, 0xA8C) = n;
+    sWirelessState.peerCount = peerCount;
 }

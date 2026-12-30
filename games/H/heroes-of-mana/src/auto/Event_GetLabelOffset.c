@@ -1,6 +1,6 @@
 #include "m2c.h"
-extern u8 *data_ov119_020f2750[];
-u16 Event_GetLabelOffset(s32 arg0, s32 arg1) {
-    u16 *p = *(u16 **) (data_ov119_020f2750[1] + arg0 * 0x4FC + 0x1C);
-    return p[arg1];
+extern u8 *sEventScript[];
+u16 Event_GetLabelOffset(s32 objectNo, s32 labelNo) {
+    u16 *p = *(u16 **) (sEventScript[1] + objectNo * 0x4FC + 0x1C);
+    return p[labelNo];
 }

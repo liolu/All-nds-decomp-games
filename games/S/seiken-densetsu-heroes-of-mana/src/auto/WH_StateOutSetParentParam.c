@@ -1,17 +1,17 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-M2C_UNK WH_ChangeSysState(M2C_UNK);               /* extern */
-M2C_UNK WH_SetError();                      /* extern */
-s32 WH_StateInSetParentWEPKey();                          /* extern */
-s32 WH_StateInStartParent();                          /* extern */
-extern M2C_UNK data_ov003_020b22e0;
+s32 WH_ChangeSysState(s32);
+s32 WH_SetError();
+s32 WH_StateInSetParentWEPKey();
+s32 WH_StateInStartParent();
 
-void WH_StateOutSetParentParam(M2C_UNK arg0) {
-    if (M2C_FIELD(arg0, u16 *, 2) != 0) {
+void WH_StateOutSetParentParam(s32 callback) {
+    if (M2C_FIELD(callback, u16 *, 2) != 0) {
         WH_SetError();
         WH_ChangeSysState(9);
-    } else if (M2C_FIELD(&data_ov003_020b22e0, s32 *, 0x1C) != 0) {
+    } else if (gWhWork.parentWepKeyGenerator != 0) {
         if (WH_StateInSetParentWEPKey() == 0) {
             WH_ChangeSysState(9);
         }

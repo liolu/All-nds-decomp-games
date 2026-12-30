@@ -23,7 +23,7 @@ inline void DestroyLocal(int apply, ExceptionInfo *info, ThrowContext *context) 
     ap = __DecodeAddress(ap, &dtor);
 
     if (apply) {
-        (((void (*)(void *, short))(dtor))(((context)->FP + (local)), (-1)));
+        (((void (*)(void *, short))(dtor))((context->FP + local), (-1)));
     }
 
     info->action_pointer = ap;
@@ -43,13 +43,13 @@ inline void DestroyLocalCond(int apply, ExceptionInfo *info, ThrowContext *conte
 
     if (apply) {
         if (regcond) {
-            destroyIt = (local_cond_type) ((context)->target.GPR[cond]);
+            destroyIt = (local_cond_type) (context->target.GPR[cond]);
         } else {
-            destroyIt = *(local_cond_type *) ((context)->FP + (cond));
+            destroyIt = *(local_cond_type *) (context->FP + cond);
         }
 
         if (destroyIt) {
-            (((void (*)(void *, short))(dtor))(((context)->FP + (local)), (-1)));
+            (((void (*)(void *, short))(dtor))((context->FP + local), (-1)));
         }
     }
 
@@ -68,9 +68,9 @@ inline void DestroyLocalPointer(int apply, ExceptionInfo *info, ThrowContext *co
 
     if (apply) {
         if (regptr) {
-            objectptr = (void *) ((context)->target.GPR[ptr]);
+            objectptr = (void *) (context->target.GPR[ptr]);
         } else {
-            objectptr = *(void **) ((context)->FP + (ptr));
+            objectptr = *(void **) (context->FP + ptr);
         }
 
         (((void (*)(void *, short))(dtor))(objectptr, (-1)));
@@ -92,7 +92,7 @@ inline void DestroyLocalArray(int apply, ExceptionInfo *info, ThrowContext *cont
     ap = __DecodeAddress(ap, &dtor);
 
     if (apply) {
-        arrayptr = (char *) ((context)->FP + (array));
+        arrayptr = (char *) (context->FP + array);
         for (arrayptr += nelements * elemsize, i = nelements; i > 0; i--) {
             arrayptr -= elemsize;
             (((void (*)(void *, short))(dtor))(arrayptr, (-1)));
@@ -120,15 +120,15 @@ inline void DestroyVarLenArray(int apply, ExceptionInfo *info, ThrowContext *con
 
     if (apply) {
         if (regptr1) {
-            arrayptr = (char *) ((context)->target.GPR[ptr1]);
+            arrayptr = (char *) (context->target.GPR[ptr1]);
         } else {
-            arrayptr = *(char **) ((context)->FP + (ptr1));
+            arrayptr = *(char **) (context->FP + ptr1);
         }
 
         if (regptr2) {
-            arraysize = (char *) ((context)->target.GPR[ptr2]);
+            arraysize = (char *) (context->target.GPR[ptr2]);
         } else {
-            arraysize = *(char **) ((context)->FP + (ptr2));
+            arraysize = *(char **) (context->FP + ptr2);
         }
 
         nelements = (unsigned long) arraysize / elemsize;
@@ -152,9 +152,9 @@ inline void FreeVarLenArray(int apply, ExceptionInfo *info, ThrowContext *contex
 
     if (apply) {
         if (regptr1) {
-            arrayptr = (long *) ((context)->target.GPR[ptr1]);
+            arrayptr = (long *) (context->target.GPR[ptr1]);
         } else {
-            arrayptr = *(long **) ((context)->FP + (ptr1));
+            arrayptr = *(long **) (context->FP + ptr1);
         }
     }
 
@@ -177,9 +177,9 @@ inline void DestroyBaseVTTObject(int apply, ExceptionInfo *info, ThrowContext *c
 
     if (apply) {
         if (regptr) {
-            objectptr = (char *) ((context)->target.GPR[ptr]);
+            objectptr = (char *) (context->target.GPR[ptr]);
         } else {
-            objectptr = *(char **) ((context)->FP + (ptr));
+            objectptr = *(char **) (context->FP + ptr);
         }
 
         (((void (*)(void *, void *))(dtor))(objectptr + offset, vtt + vtt_offset));
@@ -206,15 +206,15 @@ inline void DestroyBaseVTTPointer(int apply, ExceptionInfo *info, ThrowContext *
 
     if (apply) {
         if (regptr1) {
-            objectptr = (char *) ((context)->target.GPR[ptr1]);
+            objectptr = (char *) (context->target.GPR[ptr1]);
         } else {
-            objectptr = *(char **) ((context)->FP + (ptr1));
+            objectptr = *(char **) (context->FP + ptr1);
         }
 
         if (regptr2) {
-            vtt = (char *) ((context)->target.GPR[ptr2]);
+            vtt = (char *) (context->target.GPR[ptr2]);
         } else {
-            vtt = *(char **) ((context)->FP + (ptr2));
+            vtt = *(char **) (context->FP + ptr2);
         }
 
         (((void (*)(void *, void *))(dtor))(objectptr + offset, vtt + vtt_offset));
@@ -237,12 +237,12 @@ inline void DestroyBase(int apply, ExceptionInfo *info, ThrowContext *context) {
 
     if (apply) {
         if (regptr) {
-            objectptr = (char *) ((context)->target.GPR[ptr]);
+            objectptr = (char *) (context->target.GPR[ptr]);
         } else {
-            objectptr = *(char **) ((context)->FP + (ptr));
+            objectptr = *(char **) (context->FP + ptr);
         }
 
-        (((void (*)(void *, short))(dtor))(objectptr + offset, (0)));
+        (((void (*)(void *, short))(dtor))(objectptr + offset, 0));
     }
 
     info->action_pointer = ap;
@@ -262,9 +262,9 @@ inline void DestroyMember(int apply, ExceptionInfo *info, ThrowContext *context)
 
     if (apply) {
         if (regptr) {
-            objectptr = (char *) ((context)->target.GPR[ptr]);
+            objectptr = (char *) (context->target.GPR[ptr]);
         } else {
-            objectptr = *(char **) ((context)->FP + (ptr));
+            objectptr = *(char **) (context->FP + ptr);
         }
 
         (((void (*)(void *, short))(dtor))(objectptr + offset, (-1)));
@@ -290,16 +290,16 @@ inline void DestroyMemberCond(int apply, ExceptionInfo *info, ThrowContext *cont
 
     if (apply) {
         if (regcond) {
-            destroyIt = (vbase_ctor_arg_type) ((context)->target.GPR[cond]);
+            destroyIt = (vbase_ctor_arg_type) (context->target.GPR[cond]);
         } else {
-            destroyIt = *(vbase_ctor_arg_type *) ((context)->FP + (cond));
+            destroyIt = *(vbase_ctor_arg_type *) (context->FP + cond);
         }
 
         if (destroyIt) {
             if (regptr) {
-                objectptr = (char *) ((context)->target.GPR[ptr]);
+                objectptr = (char *) (context->target.GPR[ptr]);
             } else {
-                objectptr = *(char **) ((context)->FP + (ptr));
+                objectptr = *(char **) (context->FP + ptr);
             }
 
             (((void (*)(void *, short))(dtor))(objectptr + offset, (-1)));
@@ -326,9 +326,9 @@ inline void DestroyMemberArray(int apply, ExceptionInfo *info, ThrowContext *con
 
     if (apply) {
         if (regptr) {
-            arrayptr = (char *) ((context)->target.GPR[ptr]) + offset;
+            arrayptr = (char *) (context->target.GPR[ptr]) + offset;
         } else {
-            arrayptr = *(char **) ((context)->FP + (ptr)) + offset;
+            arrayptr = *(char **) (context->FP + ptr) + offset;
         }
 
         for (arrayptr += nelements * elemsize, i = nelements; i > 0; i--) {
@@ -353,9 +353,9 @@ inline void DeletePointer(int apply, ExceptionInfo *info, ThrowContext *context)
 
     if (apply) {
         if (regptr) {
-            objectptr = (char *) ((context)->target.GPR[ptr]);
+            objectptr = (char *) (context->target.GPR[ptr]);
         } else {
-            objectptr = *(char **) ((context)->FP + (ptr));
+            objectptr = *(char **) (context->FP + ptr);
         }
 
         ((DeleteFunc) (deletefunc))(objectptr);
@@ -380,16 +380,16 @@ inline void DeletePointerCond(int apply, ExceptionInfo *info, ThrowContext *cont
 
     if (apply) {
         if (regcond) {
-            deleteIt = (local_cond_type) ((context)->target.GPR[cond]);
+            deleteIt = (local_cond_type) (context->target.GPR[cond]);
         } else {
-            deleteIt = *(local_cond_type *) ((context)->FP + (cond));
+            deleteIt = *(local_cond_type *) (context->FP + cond);
         }
 
         if (deleteIt) {
             if (regptr) {
-                objectptr = (char *) ((context)->target.GPR[ptr]);
+                objectptr = (char *) (context->target.GPR[ptr]);
             } else {
-                objectptr = *(char **) ((context)->FP + (ptr));
+                objectptr = *(char **) (context->FP + ptr);
             }
 
             ((DeleteFunc) (deletefunc))(objectptr);
@@ -423,7 +423,7 @@ inline void ActiveCatchBlock(int apply, ExceptionInfo *info, ThrowContext *conte
     ap = _Z20__DecodeSignedNumberPcPl(ap, &cinfo_ref);
 
     if (apply) {
-        catchinfo = (CatchInfo *) ((context)->FP + (cinfo_ref));
+        catchinfo = (CatchInfo *) (context->FP + cinfo_ref);
         if (catchinfo->dtor) {
             if (context->location == catchinfo->location) {
                 context->dtor = catchinfo->dtor;

@@ -1,173 +1,102 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
 typedef struct {
-    u8 pad0[4];
-    u32 w4pre : 5;
-    u32 f5 : 1;
-    u32 w4post : 26;
-    u8 pad8[0xe];
-    u16 h16;
-} Pd;
-
-typedef struct {
-    u32 a0 : 8;
-    u32 anim : 3;
-    u32 c : 3;
-    u32 act : 8;
-    u32 d : 1;
-    u32 fB : 1;
-    u32 e : 1;
-    u32 fA : 1;
-    u32 f26 : 3;
-    u32 r29 : 3;
-    u32 w4;
-    u32 a8 : 23;
-    u32 kind : 4;
-    u32 a8r : 5;
-    u8 padc[0xc];
-    u16 h18;
-    u8 pad1a[0x14];
-    u16 timer;
-    u8 pad30[0xc];
-    s32 state;
-    s32 w40;
-    u8 pad44[4];
-    s32 w48;
-    u8 pad4c[0x14];
-    s8 s60;
-    s8 s61;
-    s8 s62;
-    s8 s63;
-    u8 pad64[2];
-    s8 s66;
-    s8 s67;
-    u8 pad68[0x60];
-    u16 hc8;
-    u8 padca[2];
-    u8 bcc;
-    u8 padcd[0x1b];
-    Pd *e8;
-} U;
-
-typedef struct {
-    u8 pad0[0x10];
-    u32 g10a : 6;
-    u32 f6 : 4;
-    u32 g10b : 16;
-    u32 f26 : 1;
-    u32 g10c : 1;
-    u32 f28 : 1;
-    u32 f29 : 1;
-    u32 g10d : 2;
-    u32 w14a : 8;
-    u32 tsel : 4;
-    u32 w14b : 3;
-    u32 f15 : 5;
-    u32 w14c : 12;
-    u32 w18a : 9;
-    u32 f9 : 8;
-    u32 w18b : 15;
-    u32 w1c;
-    u32 w20;
-} G;
-
-typedef struct {
-    u32 a : 5;
-    u32 b : 3;
-    u32 c : 8;
+    u32 type : 5;
+    u32 subType : 3;
+    u32 value : 8;
     u32 d : 16;
-} T;
+} EtcPacket;
 
-extern G *data_ov000_02051548;
 s32 CheckGundanGetOutFinish(s32);
 void SetUD_ST_paras(void *, s32);
 void SetTrsDataForEtc(void *, s32);
-s32 CheckDamageGet(U *);
-void SetUseWaza(U *, s32, s32);
-void SetActionToATTACK(U *);
-s32 CheckShipMoveTiming(U *);
+s32 CheckDamageGet(Unit *);
+void SetUseWaza(Unit *, s32, s32);
+void SetActionToATTACK(Unit *);
+s32 CheckShipMoveTiming(Unit *);
 void ObjAZtoAreaAZ(s32 *, s32 *);
-void CheckDownGrid(U *);
-void SetObjActionToNONE(U *);
-void checkEndOrderPos(U *);
-void objSetDistanceForFly(U *, s32, s32);
+void CheckDownGrid(Unit *);
+void SetObjActionToNONE(Unit *);
+void checkEndOrderPos(Unit *);
+void objSetDistanceForFly(Unit *, s32, s32);
 s32 GetRnd(void);
-s32 objSetDistance(U *, s32, s32);
-void changeAnimationObj(U *, s32, s32);
+s32 objSetDistance(Unit *, s32, s32);
+void changeAnimationObj(Unit *, s32, s32);
 
-void changeMoveAction(U *u) {
-    s32 sp8;
-    s32 sp4;
-    T t;
-    if (u->fA) {
-        u->fA = 0;
-        if (CheckGundanGetOutFinish(u->kind) == 1) {
-            u->e8->f5 = 0;
-            if (data_ov000_02051548->f29 && !data_ov000_02051548->f28) {
-                SetUD_ST_paras((u8 *) u->e8 + 4, 4);
+void changeMoveAction(Unit *unit) {
+    s32 destX;
+    s32 destZ;
+    EtcPacket packet;
+    if (unit->forcedMove) {
+        unit->forcedMove = 0;
+        if (CheckGundanGetOutFinish(unit->nation) == 1) {
+            unit->status->unavailable = 0;
+            if (gBattle->isMultiplayer && !gBattle->isChild) {
+                SetUD_ST_paras((u8 *) unit->status + 4, 4);
             }
-            if (data_ov000_02051548->tsel == u->kind) {
-                if (data_ov000_02051548->f6 == 0) {
-                    if (data_ov000_02051548->f9 == 2) {
-                        data_ov000_02051548->w20 |= 0x8000;
-                        data_ov000_02051548->f15 = 3;
+            if (gBattle->myNation == unit->nation) {
+                if (gBattle->touchMode == 0) {
+                    if (gBattle->inputMode == 2) {
+                        gBattle->unk_20_15        = 1;
+                        gBattle->uiRebuildRequest = 3;
                     } else {
-                        data_ov000_02051548->f15 = 2;
+                        gBattle->uiRebuildRequest = 2;
                     }
                 }
-            } else if (data_ov000_02051548->f29 && !data_ov000_02051548->f28 && u->kind == 1) {
-                t.a = 8;
-                t.b = 4;
-                t.c = 0;
-                SetTrsDataForEtc(&t, 4);
+            } else if (gBattle->isMultiplayer && !gBattle->isChild && unit->nation == 1) {
+                packet.type    = 8;
+                packet.subType = 4;
+                packet.value   = 0;
+                SetTrsDataForEtc(&packet, 4);
             }
         }
     }
-    if (CheckDamageGet(u) != 1) {
-        switch (u->state) {
+    if (CheckDamageGet(unit) != 1) {
+        switch (unit->unk_3C) {
             case 5:
-                u->act   = 5;
-                u->timer = 0x78;
-                u->state = 0;
+                unit->action      = 5;
+                unit->actionTimer = 0x78;
+                unit->unk_3C      = 0;
                 break;
             case 2:
-                if (u->bcc == 7 && u->h18 == 0) {
-                    SetUseWaza(u, 1, u->e8->h16);
+                if (unit->considerType_u8 == 7 && unit->attackWait == 0) {
+                    SetUseWaza(unit, 1, unit->status->specialAttackId_u16);
                 }
-                SetActionToATTACK(u);
+                SetActionToATTACK(unit);
                 break;
             case 3:
-                if (CheckShipMoveTiming(u) == 0) {
-                    u->act   = 5;
-                    u->timer = 0x3c;
+                if (CheckShipMoveTiming(unit) == 0) {
+                    unit->action      = 5;
+                    unit->actionTimer = 0x3c;
                 } else {
-                    sp8 = u->w40;
-                    sp4 = u->w48;
-                    ObjAZtoAreaAZ(&sp8, &sp4);
-                    u->s60 = sp8;
-                    u->s61 = sp4;
-                    CheckDownGrid(u);
-                    if (u->s60 == u->s66 && u->s61 == u->s67) {
-                        u->state = 0;
-                        u->s62   = u->s60;
-                        u->s63   = u->s61;
-                        SetObjActionToNONE(u);
-                        checkEndOrderPos(u);
-                    } else if (u->f26 == 1) {
-                        objSetDistanceForFly(u, u->s66, u->s67);
+                    destX = unit->posX;
+                    destZ = unit->posZ;
+                    ObjAZtoAreaAZ(&destX, &destZ);
+                    unit->cellX = destX;
+                    unit->cellY = destZ;
+                    CheckDownGrid(unit);
+                    if (unit->cellX == unit->destX && unit->cellY == unit->destY) {
+                        unit->unk_3C    = 0;
+                        unit->prevCellX = unit->cellX;
+                        unit->prevCellY = unit->cellY;
+                        SetObjActionToNONE(unit);
+                        checkEndOrderPos(unit);
+                    } else if (unit->collisionType == 1) {
+                        objSetDistanceForFly(unit, unit->destX, unit->destY);
                     } else {
                         if ((GetRnd() & 3) == 1) {
-                            data_ov000_02051548->f26 = 1;
+                            gBattle->skipObjBitMap = 1;
                         } else {
-                            data_ov000_02051548->f26 = 0;
+                            gBattle->skipObjBitMap = 0;
                         }
-                        if (objSetDistance(u, u->s66, u->s67) != 1) {
-                            changeAnimationObj(u, 0, u->anim);
-                            u->act   = 5;
-                            u->timer = (GetRnd() & 0x1f) + 0x3c;
-                            u->state = 3;
-                            u->hc8   = 0;
+                        if (objSetDistance(unit, unit->destX, unit->destY) != 1) {
+                            changeAnimationObj(unit, 0, unit->dir);
+                            unit->action      = 5;
+                            unit->actionTimer = (GetRnd() & 0x1f) + 0x3c;
+                            unit->unk_3C      = 3;
+                            unit->routeLength = 0;
                         }
                     }
                 }
@@ -176,11 +105,11 @@ void changeMoveAction(U *u) {
             case 1:
             case 4:
             default:
-                if (!u->fB && u->kind < 4) {
-                    changeAnimationObj(u, 0, u->anim);
+                if (!unit->animLocked && unit->nation < 4) {
+                    changeAnimationObj(unit, 0, unit->dir);
                 }
-                SetObjActionToNONE(u);
-                u->state = 0;
+                SetObjActionToNONE(unit);
+                unit->unk_3C = 0;
                 break;
         }
     }

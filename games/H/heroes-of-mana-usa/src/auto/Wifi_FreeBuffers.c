@@ -1,24 +1,20 @@
 #include "m2c.h"
+#include "ov122_state.h"
 
-M2C_UNK OS_FreeToHeap(s32, M2C_UNK, s32);           /* extern */
-M2C_UNK Wifi_FreePreviewAnim();                      /* extern */
-M2C_UNK Wifi_FreeCommonSpriteData();                      /* extern */
-extern s32 data_ov122_02062b20;
+s32 OS_FreeToHeap(s32, s32, s32);
+s32 Wifi_FreePreviewAnim();
+s32 Wifi_FreeCommonSpriteData();
+extern WifiListWork sWifiListWork;
 
-typedef struct {
-    u8 pad[0xDF4];
-    s32 arr[14];
-} Data65604;
-
-extern Data65604 data_ov122_02065604;
+extern WifiWork sWifiWork;
 
 void Wifi_FreeBuffers(void) {
     s32 i;
 
     Wifi_FreePreviewAnim();
     Wifi_FreeCommonSpriteData();
-    OS_FreeToHeap(0, -1, data_ov122_02062b20);
+    OS_FreeToHeap(0, -1, (*(s32 *) &sWifiListWork));
     for (i = 0; i < 0xE; i++) {
-        OS_FreeToHeap(0, -1, data_ov122_02065604.arr[i]);
+        OS_FreeToHeap(0, -1, sWifiWork.screenMaps_arr[i]);
     }
 }

@@ -1,23 +1,17 @@
 #include "m2c.h"
+#include "ov115_state.h"
 
-M2C_UNK Option_CopySubOam(M2C_UNK, M2C_UNK);
-M2C_UNK Option_ClearOamBuffer();
+s32 Option_CopySubOam(s32, s32);
+s32 Option_ClearOamBuffer();
 
-typedef struct {
-    u8 pad[0x85C];
-    u32 lo : 18;
-    u32 flag : 1;
-    u32 hi : 13;
-} S;
-
-extern S data_ov115_020e9160;
+extern OptionWork sOptionWork;
 
 void Option_ClearSubForObjectives(void) {
-    M2C_FIELD(&data_ov115_020e9160, s32 *, 4)   = 1;
-    M2C_FIELD(&data_ov115_020e9160, s32 *, 0xC) = 0x200;
+    sOptionWork.bgTileSub  = 1;
+    sOptionWork.objTileSub = 0x200;
     Option_ClearOamBuffer();
     Option_CopySubOam(0, 0x400);
-    if (data_ov115_020e9160.flag) {
-        data_ov115_020e9160.flag = 0;
+    if (sOptionWork.flag_85C_18) {
+        sOptionWork.flag_85C_18 = 0;
     }
 }

@@ -1,14 +1,14 @@
 #include "m2c.h"
 
-M2C_UNK OS_Terminate();                            /* extern */
-s32 WifiSetup_CopyResult(M2C_UNK *);                 /* extern */
-M2C_UNK WifiSetupNet_StoreAutoResult(M2C_UNK *);             /* extern */
+s32 OS_Terminate();
+s32 WifiSetup_CopyResult(s32 *);
+s32 WifiSetupNet_StoreAutoResult(s32 *);
 
 void WifiSetupClient_StoreResult(void) {
-    u8 sp0[236];
+    u8 result[236];
 
-    if (WifiSetup_CopyResult(sp0) != 1) {
+    if (WifiSetup_CopyResult(result) != 1) {
         OS_Terminate();
     }
-    WifiSetupNet_StoreAutoResult(sp0);
+    WifiSetupNet_StoreAutoResult(result);
 }

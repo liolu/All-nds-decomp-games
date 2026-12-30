@@ -1,11 +1,11 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-M2C_UNK Ring_SoundEffect(M2C_UNK);             /* extern */
+s32 Ring_SoundEffect(s32);
 
-void TouchSoundByShisetu(s32 arg0) {
+void TouchSoundByShisetu(s32 facilityNo) {
 
-    switch (arg0) {
+    switch (facilityNo) {
         default:
             break;
         case 0:

@@ -1,10 +1,8 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-extern void *data_ov000_0204d468;
-
-void SetTitleNameNo(M2C_UNK arg0) {
-    M2C_FIELD(data_ov000_0204d468, s32 *, 0x14) =
-        (s32) ((M2C_FIELD(data_ov000_0204d468, s32 *, 0x14) & 0x801FFFFF) | ((u32) (arg0 << 0x16) >> 1));
-    M2C_FIELD(data_ov000_0204d468, s16 *, 0x3C) = 0;
+void SetTitleNameNo(s32 titleNo) {
+    gBattle->bits_14    = (gBattle->bits_14 & 0x801FFFFF) | ((u32) (titleNo << 0x16) >> 1);
+    gBattle->eventTimer = 0;
 }

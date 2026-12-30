@@ -2,83 +2,83 @@
 
 typedef struct {
     u8 pad[0x20];
-    void *p20;
-    s32 s24;
-    void *p28;
-    s32 s2c;
-    void *p30;
-    s32 s34;
-    void *p38;
-    s32 s3c;
-} B;
+    s32 keyCount0;
+    s32 keys0;
+    s32 keyCount1;
+    s32 keys1;
+    s32 keyCount2;
+    s32 keys2;
+    s32 nodeCount;
+    s32 nodes;
+} ModelAnim;
 
 typedef struct {
-    u32 f0 : 1;
-    u32 f1 : 1;
+    u32 loaded : 1;
+    u32 animated : 1;
     u8 pad[0x14 - 4];
-    void *p14;
-    s32 s18;
-    void *p1c;
-    s32 s20;
-    void *p24;
-    s32 s28;
-    s32 cnt;
+    s32 matrixCount;
+    s32 matrixNodeIds;
+    s32 textureCount;
+    s32 textures;
+    s32 paletteCount;
+    s32 palettes;
+    s32 displayListCount;
     struct {
-        void *p;
-        s32 s;
-    } *arr;
-    void *p34;
-    s32 s38;
-    void *p3c;
-    s32 s40;
-    void *p44;
-    s32 s48;
-    B *b;
-} A;
+        void *data;
+        s32 size;
+    } *displayLists;
+    s32 materialCount;
+    s32 materials;
+    s32 nodeCount;
+    s32 nodes;
+    s32 meshIndexCount;
+    s32 meshIndices;
+    ModelAnim *anim;
+} Model;
 
 void OS_FreeToHeap(s32, s32, void *);
 
-void WorldMap_FreeModel(A *a) {
+void WorldMap_FreeModel(Model *model) {
     s32 i;
-    if (a->f1) {
-        if (a->b->p38) {
-            OS_FreeToHeap(0, -1, (void *) a->b->s3c);
+    if (model->animated) {
+        if (model->anim->nodeCount) {
+            OS_FreeToHeap(0, -1, (void *) model->anim->nodes);
         }
-        if (a->b->p30) {
-            OS_FreeToHeap(0, -1, (void *) a->b->s34);
+        if (model->anim->keyCount2) {
+            OS_FreeToHeap(0, -1, (void *) model->anim->keys2);
         }
-        if (a->b->p28) {
-            OS_FreeToHeap(0, -1, (void *) a->b->s2c);
+        if (model->anim->keyCount1) {
+            OS_FreeToHeap(0, -1, (void *) model->anim->keys1);
         }
-        if (a->b->p20) {
-            OS_FreeToHeap(0, -1, (void *) a->b->s24);
+        if (model->anim->keyCount0) {
+            OS_FreeToHeap(0, -1, (void *) model->anim->keys0);
         }
-        OS_FreeToHeap(0, -1, a->b);
+        OS_FreeToHeap(0, -1, model->anim);
     }
-    if (a->p44) {
-        OS_FreeToHeap(0, -1, (void *) a->s48);
+    if (model->meshIndexCount) {
+        OS_FreeToHeap(0, -1, (void *) model->meshIndices);
     }
-    if (a->p3c) {
-        OS_FreeToHeap(0, -1, (void *) a->s40);
+    if (model->nodeCount) {
+        OS_FreeToHeap(0, -1, (void *) model->nodes);
     }
-    if (a->p34) {
-        OS_FreeToHeap(0, -1, (void *) a->s38);
+    if (model->materialCount) {
+        OS_FreeToHeap(0, -1, (void *) model->materials);
     }
-    for (i = 0; i < a->cnt; i++) {
-        OS_FreeToHeap(0, -1, a->arr[i].p);
+    for (i = 0; i < model->displayListCount; i++) {
+        OS_FreeToHeap(0, -1, model->displayLists[i].data);
     }
-    if (a->cnt) {
-        OS_FreeToHeap(0, -1, a->arr);
+    if (model->displayListCount) {
+        OS_FreeToHeap(0, -1, model->displayLists);
     }
-    if (a->p24) {
-        OS_FreeToHeap(0, -1, (void *) a->s28);
+    if (model->paletteCount) {
+        OS_FreeToHeap(0, -1, (void *) model->palettes);
     }
-    if (a->p1c) {
-        OS_FreeToHeap(0, -1, (void *) a->s20);
+    if (model->textureCount) {
+        OS_FreeToHeap(0, -1, (void *) model->textures);
     }
-    if (a->p14) {
-        OS_FreeToHeap(0, -1, (void *) a->s18);
+    if (model->matrixCount) {
+        OS_FreeToHeap(0, -1, (void *) model->matrixNodeIds);
     }
-    a->f0 = 0;
-    a->f1 = 0;
+    model->loaded   = 0;
+    model->animated = 0;
 }

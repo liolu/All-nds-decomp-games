@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-extern M2C_UNK data_ov123_020e2058;
+extern M2C_UNK sWifiIdPacked;
 
-M2C_UNK *DWCi_BACKUPlGetWifi(void) {
-    return &data_ov123_020e2058;
+s32 *DWCi_BACKUPlGetWifi(void) {
+    return &sWifiIdPacked;
 }

@@ -17,22 +17,22 @@ extern void SetAikyoEffectWithXYZ(s32, s32, s32, s32, s32, s32, s32);
 extern void WaitSyncAikyoEffect(s32, s32);
 extern void WaitSyncUnit(s32);
 
-void Scenario21_BossPhaseCutscene(s32 sel) {
-    s32 u, v, i;
+void Scenario21_BossPhaseCutscene(s32 bossNo) {
+    s32 activeBoss, otherBoss, i;
     s32 x1, z1, x2, z2;
-    s32 m = -1;
-    if (sel == 0x37) {
-        u = 0x37;
-        v = 0x38;
+    s32 noArg = -1;
+    if (bossNo == 0x37) {
+        activeBoss = 0x37;
+        otherBoss  = 0x38;
     } else {
-        u = 0x38;
-        v = 0x37;
+        activeBoss = 0x38;
+        otherBoss  = 0x37;
     }
     Routine_FadeOutAll();
-    ObjSet(u, 7, 0x16, 0x12);
+    ObjSet(activeBoss, 7, 0x16, 0x12);
     ObjSet(0x2a, 0x21, 0, 0);
     ObjSet(0x11, 0x21, 0, 0);
-    ObjSet(v, 0x21, 0, 0);
+    ObjSet(otherBoss, 0x21, 0, 0);
     for (i = 0; i < 11; i++) {
         ObjSet(i, 0x21, 0, 0);
     }
@@ -40,7 +40,7 @@ void Scenario21_BossPhaseCutscene(s32 sel) {
         ObjSet(i + 0xF + 0xF00, 0x21, 0, 0);
     }
     WaitSyncCounter(0x20);
-    CameraMoveAndWait(0x40, 1, 0xC, 0, 1000, 1050, m);
+    CameraMoveAndWait(0x40, 1, 0xC, 0, 1000, 1050, noArg);
     PutOnePlanePicUP_LCD(0);
     cameraTargetIconOFF();
     HpBar_Status_IconOFF();
@@ -51,31 +51,31 @@ void Scenario21_BossPhaseCutscene(s32 sel) {
     WaitSyncCounter(1);
     GetXZOfUnit(0xC, &x1, &z1);
     SetAikyoEffectWithXYZ(0xAB, 0xC, 0, 0, x1 * 100 + 0x32, 0x13B, z1 * 100 + 0x32);
-    WaitSyncAikyoEffect(m, m);
+    WaitSyncAikyoEffect(noArg, noArg);
     ObjSet(0xC, 0x26, 1, 0);
     ObjSet(0xC, 0x13, 0, 0);
     WaitSyncCounter(0x20);
-    ObjSet(u, 0x21, 1, 0);
-    CameraMoveAndWait(0, 1, u, 0, 900, 1050, m);
-    ObjSet(u, 0x26, 0, 0);
-    ObjSet(u, 0x12, 0, 0);
+    ObjSet(activeBoss, 0x21, 1, 0);
+    CameraMoveAndWait(0, 1, activeBoss, 0, 900, 1050, noArg);
+    ObjSet(activeBoss, 0x26, 0, 0);
+    ObjSet(activeBoss, 0x12, 0, 0);
     WaitSyncCounter(1);
-    GetXZOfUnit(u, &x2, &z2);
-    SetAikyoEffectWithXYZ(0xAF, u, 0, 0, x2 * 100 + 0x32, 0x7FFF, z2 * 100 + 0x32);
-    WaitSyncAikyoEffect(m, m);
-    ObjSet(u, 0x26, 1, 0);
-    ObjSet(u, 0x13, 0, 0);
-    ObjSet(u, 0xE, 7, 0);
-    ObjSet(u, 0x1B, 1, 0);
-    WaitSyncUnit(u);
-    ObjSet(u, 0xE, 9, 0);
-    ObjSet(u, 0x1B, 1, 0);
-    ObjSet(u, 0x15, 1, 0);
+    GetXZOfUnit(activeBoss, &x2, &z2);
+    SetAikyoEffectWithXYZ(0xAF, activeBoss, 0, 0, x2 * 100 + 0x32, 0x7FFF, z2 * 100 + 0x32);
+    WaitSyncAikyoEffect(noArg, noArg);
+    ObjSet(activeBoss, 0x26, 1, 0);
+    ObjSet(activeBoss, 0x13, 0, 0);
+    ObjSet(activeBoss, 0xE, 7, 0);
+    ObjSet(activeBoss, 0x1B, 1, 0);
+    WaitSyncUnit(activeBoss);
+    ObjSet(activeBoss, 0xE, 9, 0);
+    ObjSet(activeBoss, 0x1B, 1, 0);
+    ObjSet(activeBoss, 0x15, 1, 0);
     WaitSyncCounter(0xC0);
     Routine_FadeOutAll();
     ObjSet(0x2a, 0x21, 2, 0);
     ObjSet(0x11, 0x21, 2, 0);
-    ObjSet(v, 0x21, 2, 0);
+    ObjSet(otherBoss, 0x21, 2, 0);
     for (i = 0; i < 11; i++) {
         ObjSet(i, 0x21, 2, 0);
     }

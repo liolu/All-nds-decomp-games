@@ -1,39 +1,39 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK MIi_CpuClear16(M2C_UNK, M2C_UNK *, M2C_UNK); /* extern */
-M2C_UNK MIi_CpuCopy16(void *, M2C_UNK *, s32);      /* extern */
-M2C_UNK WifiSetupApp_SetStateFunc(M2C_UNK *);             /* extern */
-void *WifiSetupTransfer_GetChildUser();                        /* extern */
-M2C_UNK WifiSetupTransfer_SetCallback(M2C_UNK *);             /* extern */
-M2C_UNK WifiSetupTransferConfirm_LoadGraphics();                      /* extern */
-M2C_UNK WifiSetupDialog_Open(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
-M2C_UNK WifiSetupFont_MarkDirty(s32);                   /* extern */
-M2C_UNK DWCi_FNTlDraw(s32, u16, u16, s32, s32, s32, s32, M2C_UNK *); /* extern */
-s32 DWCi_FNTlFormBgEx(M2C_UNK, M2C_UNK);          /* extern */
+s32 MIi_CpuClear16(s32, s32 *, s32);
+s32 MIi_CpuCopy16(void *, s32 *, s32);
+s32 WifiSetupApp_SetStateFunc(s32 *);
+void *WifiSetupTransfer_GetChildUser();
+s32 WifiSetupTransfer_SetCallback(s32 *);
+s32 WifiSetupTransferConfirm_LoadGraphics();
+s32 WifiSetupDialog_Open(s32, s32, s32, s32, s32);
+s32 WifiSetupFont_MarkDirty(s32);
+s32 DWCi_FNTlDraw(s32, u16, u16, s32, s32, s32, s32, s32 *);
+s32 DWCi_FNTlFormBgEx(s32, s32);
 extern M2C_UNK data_ov123_020d7eac;
-extern s8 data_ov123_020e4610;
-extern s8 data_ov123_020e4614;
-extern M2C_UNK WifiSetupTransferConfirm_OnTransferEvent;
-extern M2C_UNK WifiSetupTransferConfirm_FadeIn;
+extern s8 sTransferConfirmEvent;
+extern s8 sTransferConfirmChoice;
+extern s32 WifiSetupTransferConfirm_OnTransferEvent;
+extern s32 WifiSetupTransferConfirm_FadeIn;
 
 void WifiSetupTransferConfirm_Init(void) {
-    u8 sp10[24];
-    s32 temp_r4;
-    void *temp_r5;
+    u8 nickname[24];
+    s32 textForm;
+    void *childUser;
 
-    temp_r5             = WifiSetupTransfer_GetChildUser();
-    temp_r4             = DWCi_FNTlFormBgEx(0, 0);
-    data_ov123_020e4614 = 0;
-    data_ov123_020e4610 = 0;
+    childUser              = WifiSetupTransfer_GetChildUser();
+    textForm               = DWCi_FNTlFormBgEx(0, 0);
+    sTransferConfirmChoice = 0;
+    sTransferConfirmEvent  = 0;
     WifiSetupTransferConfirm_LoadGraphics();
-    MIi_CpuClear16(0, (void *) sp10, 0x16);
-    MIi_CpuCopy16(temp_r5 + 2, (void *) sp10, M2C_FIELD(temp_r5, u8 *, 1) * 2);
-    DWCi_FNTlDraw(temp_r4, M2C_FIELD(&data_ov123_020d7eac, u16 *, 0), M2C_FIELD(&data_ov123_020d7eac, u16 *, 2),
+    MIi_CpuClear16(0, (void *) nickname, 0x16);
+    MIi_CpuCopy16(childUser + 2, (void *) nickname, M2C_FIELD(childUser, u8 *, 1) * 2);
+    DWCi_FNTlDraw(textForm, M2C_FIELD(&data_ov123_020d7eac, u16 *, 0), M2C_FIELD(&data_ov123_020d7eac, u16 *, 2),
                   M2C_FIELD(&data_ov123_020d7eac, u16 *, 4) - M2C_FIELD(&data_ov123_020d7eac, u16 *, 0),
                   M2C_FIELD(&data_ov123_020d7eac, u16 *, 6) - M2C_FIELD(&data_ov123_020d7eac, u16 *, 2), 2, 0x480,
-                  (void *) sp10);
-    WifiSetupFont_MarkDirty(temp_r4);
+                  (void *) nickname);
+    WifiSetupFont_MarkDirty(textForm);
     WifiSetupTransfer_SetCallback(&WifiSetupTransferConfirm_OnTransferEvent);
     WifiSetupDialog_Open(0x1D, 4, 0, -1, 0);
     WifiSetupApp_SetStateFunc(&WifiSetupTransferConfirm_FadeIn);

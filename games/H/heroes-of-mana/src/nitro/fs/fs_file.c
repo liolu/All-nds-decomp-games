@@ -1,13 +1,13 @@
 #include "m2c.h"
 
-M2C_UNK FSi_InitRom();
+s32 FSi_InitRom();
 
 extern s32 is_init;
 
-void FS_Init(s32 arg0) {
+void FS_Init(s32 dmaNo) {
     if (is_init != 0) {
         return;
     }
     is_init = 1;
-    FSi_InitRom(arg0);
+    FSi_InitRom(dmaNo);
 }

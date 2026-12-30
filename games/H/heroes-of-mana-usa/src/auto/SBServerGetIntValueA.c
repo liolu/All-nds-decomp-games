@@ -2,22 +2,22 @@
 #include "m2c.h"
 
 extern u8 __ctype_mapC[];
-extern u8 data_ov123_020dbd54[];
+extern u8 kSbPing[];
 
 s32 strcmp(void *, void *);
 s32 SBServerGetPing(void *);
 u8 *SBServerGetStringValueA(void *, void *, s32);
 s32 atol(u8 *);
 
-s32 SBServerGetIntValueA(void *arg0, void *arg1, s32 arg2) {
+s32 SBServerGetIntValueA(void *server, void *key, s32 defaultValue) {
     u8 *p;
     s32 c;
     s32 f;
 
-    if (strcmp(arg1, data_ov123_020dbd54) == 0) {
-        return SBServerGetPing(arg0);
+    if (strcmp(key, kSbPing) == 0) {
+        return SBServerGetPing(server);
     }
-    p = SBServerGetStringValueA(arg0, arg1, 0);
+    p = SBServerGetStringValueA(server, key, 0);
     if (p == NULL) {
         goto ret2;
     }
@@ -31,7 +31,7 @@ s32 SBServerGetIntValueA(void *arg0, void *arg1, s32 arg2) {
         goto do_call;
     }
 ret2:
-    return arg2;
+    return defaultValue;
 do_call:
     return atol(p);
 }

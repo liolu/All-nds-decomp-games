@@ -1,6 +1,6 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-void gpiProfileMapCallback(M2C_UNK arg0, void *arg1) {
-    M2C_FIELD(arg1, M2C_UNK(**)(s32, M2C_UNK, s32), 4)(M2C_FIELD(arg1, s32 *, 0), arg0, M2C_FIELD(arg1, s32 *, 8));
+void gpiProfileMapCallback(s32 profile, void *data) {
+    M2C_FIELD(data, s32(**)(s32, s32, s32), 4)(M2C_FIELD(data, s32 *, 0), profile, M2C_FIELD(data, s32 *, 8));
 }

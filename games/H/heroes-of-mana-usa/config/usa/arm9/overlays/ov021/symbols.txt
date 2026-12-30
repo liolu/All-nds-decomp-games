@@ -5,5 +5,5 @@ Scenario16_GetLevelParam98 kind:function(arm,size=0x4c) addr:0x020d0770
 Scenario16_GetLevelParam9C kind:function(arm,size=0x4c) addr:0x020d07bc
 Scenario16_SetLevelFields6CTo78 kind:function(arm,size=0x90) addr:0x020d0808
 Scenario16_Main kind:function(arm,size=0x251c) addr:0x020d0898
-data_ov021_020d2db4 kind:data(any) addr:0x020d2db4
-data_ov021_020d2dd0 kind:data(any) addr:0x020d2dd0
+gScenario16PartyXTable kind:data(any) addr:0x020d2db4
+gScenario16PartyZTable kind:data(any) addr:0x020d2dd0

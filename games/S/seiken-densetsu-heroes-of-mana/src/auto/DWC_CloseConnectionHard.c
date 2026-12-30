@@ -1,19 +1,19 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
+#include "ov123_state.h"
 
-M2C_UNK gt2CloseConnectionHard();                      /* extern */
-s32 DWCi_IsError();                          /* extern */
-s32 DWCi_GetGT2Connection(M2C_UNK);                   /* extern */
-extern void *data_ov123_020dcc20;
+s32 gt2CloseConnectionHard();
+s32 DWCi_IsError();
+s32 DWCi_GetGT2Connection(s32);
 
-s32 DWC_CloseConnectionHard(M2C_UNK arg0) {
-    s32 temp_r0;
+s32 DWC_CloseConnectionHard(s32 aid) {
+    s32 matchMode;
 
-    if ((data_ov123_020dcc20 == NULL) || (DWCi_IsError() != 0) ||
-        ((temp_r0 = M2C_FIELD(data_ov123_020dcc20, s32 *, 0x24), (temp_r0 != 5)) && (temp_r0 != 6))) {
+    if ((((u8 *) stpDwcCnt) == NULL) || (DWCi_IsError() != 0) ||
+        ((matchMode = stpDwcCnt->state, (matchMode != 5)) && (matchMode != 6))) {
         return -1;
     }
-    if (DWCi_GetGT2Connection(arg0) == 0) {
+    if (DWCi_GetGT2Connection(aid) == 0) {
         return -2;
     }
     gt2CloseConnectionHard();

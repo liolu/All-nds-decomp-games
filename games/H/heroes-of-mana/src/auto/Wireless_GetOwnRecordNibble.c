@@ -1,15 +1,16 @@
+#include "game_state.h"
 #include "m2c.h"
+#include "ov121_state.h"
 
-extern void *data_ov000_02051548;
-extern M2C_UNK data_ov121_020f5d60;
+extern WirelessPlayers sWirelessPlayers;
 
 u32 Wireless_GetOwnRecordNibble(void) {
-    s32 var_r0;
+    s32 flags;
 
-    if (((u32) (M2C_FIELD(data_ov000_02051548, s32 *, 0x10) * 8) >> 0x1F) == 0) {
-        var_r0 = M2C_FIELD(&data_ov121_020f5d60, s32 *, 0x58);
+    if (((u32) (gBattle->bits_10 * 8) >> 0x1F) == 0) {
+        flags = sWirelessPlayers.bits_58;
     } else {
-        var_r0 = M2C_FIELD(&data_ov121_020f5d60, s32 *, 0xB4);
+        flags = sWirelessPlayers.bits_B4;
     }
-    return (u32) (var_r0 << 0xE) >> 0x1C;
+    return GET_BITS(flags, 14, 4);
 }

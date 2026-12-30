@@ -1,49 +1,50 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
+#include "hwregs.h"
 #include "m2c.h"
 
-M2C_UNK GX_HBlankIntr(M2C_UNK);                     /* extern */
-M2C_UNK GX_VBlankIntr(M2C_UNK, u16);                /* extern */
-M2C_UNK MIi_CpuClear16(M2C_UNK, void *, M2C_UNK);   /* extern */
-M2C_UNK OS_DisableIrqMask(M2C_UNK);                 /* extern */
-M2C_UNK OS_EnableIrqMask(s32);                      /* extern */
-void *OS_AllocFromHeap(M2C_UNK, M2C_UNK, M2C_UNK);     /* extern */
-s32 getIconObjAnimeData(M2C_UNK);                   /* extern */
-M2C_UNK ReadAreaMapSiteMask();                      /* extern */
-extern void *data_ov000_0204d468;
+s32 GX_HBlankIntr(s32);
+s32 GX_VBlankIntr(s32, u16);
+s32 MIi_CpuClear16(s32, void *, s32);
+s32 OS_DisableIrqMask(s32);
+s32 OS_EnableIrqMask(s32);
+void *OS_AllocFromHeap(s32, s32, s32);
+s32 getIconObjAnimeData(s32);
+s32 ReadAreaMapSiteMask();
 
 void InitAnaGlobalWork(void) {
-    u16 temp_r1;
-    void *temp_r0;
+    u16 savedIme;
+    void *battle;
 
     OS_DisableIrqMask(3);
-    temp_r0             = OS_AllocFromHeap(0, -1, 0x7B0);
-    data_ov000_0204d468 = temp_r0;
-    MIi_CpuClear16(0, temp_r0, 0x7B0);
-    M2C_FIELD(data_ov000_0204d468, s32 *, 0x1D0)   = 0;
-    M2C_FIELD(data_ov000_0204d468, s32 *, 0)       = 1;
-    M2C_FIELD(data_ov000_0204d468, void **, 0x2D8) = OS_AllocFromHeap(0, -1, 0x1900);
-    M2C_FIELD(data_ov000_0204d468, s32 *, 0x12C)   = getIconObjAnimeData(0);
-    M2C_FIELD(data_ov000_0204d468, s32 *, 0x130)   = getIconObjAnimeData(1);
-    M2C_FIELD(data_ov000_0204d468, s32 *, 0x134)   = getIconObjAnimeData(3);
+    battle  = OS_AllocFromHeap(0, -1, 0x7B0);
+    gBattle = battle;
+    MIi_CpuClear16(0, battle, 0x7B0);
+    gBattle->cameraUnit   = 0;
+    gBattle->linkOk       = 1;
+    gBattle->moveGrid     = OS_AllocFromHeap(0, -1, 0x1900);
+    gBattle->iconObjData0 = getIconObjAnimeData(0);
+    gBattle->iconObjData1 = getIconObjAnimeData(1);
+    gBattle->iconObjData3 = getIconObjAnimeData(3);
     ReadAreaMapSiteMask();
-    M2C_FIELD(data_ov000_0204d468, void **, 0x508) = OS_AllocFromHeap(0, -1, 0x1900);
-    M2C_FIELD(data_ov000_0204d468, void **, 0x50C) = OS_AllocFromHeap(0, -1, 0x1900);
-    MIi_CpuClear16(0, M2C_FIELD(data_ov000_0204d468, void **, 0x508), 0x1900);
-    MIi_CpuClear16(0, M2C_FIELD(data_ov000_0204d468, void **, 0x50C), 0x1900);
-    M2C_FIELD(data_ov000_0204d468, s16 *, 0x38)    = -1;
-    M2C_FIELD(data_ov000_0204d468, s32 *, 0xC8)    = (s32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0xC8) & ~1);
-    M2C_FIELD(data_ov000_0204d468, s16 *, 0x3A)    = -1;
-    M2C_FIELD(data_ov000_0204d468, s16 *, 0x3C)    = 0;
-    M2C_FIELD(data_ov000_0204d468, s16 *, 0xC0)    = 0;
-    M2C_FIELD(data_ov000_0204d468, s16 *, 0xC4)    = 0;
-    M2C_FIELD(data_ov000_0204d468, s16 *, 0xC2)    = 0;
-    M2C_FIELD(data_ov000_0204d468, s32 *, 0xD0)    = (s32) ((M2C_FIELD(data_ov000_0204d468, s32 *, 0xD0) & ~0x1E000) | 0xA000);
-    M2C_FIELD(data_ov000_0204d468, s32 *, 0xFC)    = 0;
-    M2C_FIELD(data_ov000_0204d468, void **, 0x75C) = OS_AllocFromHeap(0, -1, 0x1400);
-    MIi_CpuClear16(0, M2C_FIELD(data_ov000_0204d468, void **, 0x75C), 0x1400);
+    gBattle->auraMap  = OS_AllocFromHeap(0, -1, 0x1900);
+    gBattle->auraMap2 = OS_AllocFromHeap(0, -1, 0x1900);
+    MIi_CpuClear16(0, ((void *) gBattle->auraMap), 0x1900);
+    MIi_CpuClear16(0, ((void *) gBattle->auraMap2), 0x1900);
+    gBattle->scenarioNo       = -1;
+    gBattle->scriptEnded      = 0;
+    gBattle->nextScenarioNo   = -1;
+    gBattle->eventTimer       = 0;
+    gBattle->deathCheckNo     = 0;
+    gBattle->deathCount       = 0;
+    gBattle->deathCharNo      = 0;
+    gBattle->mode_D0_13       = 5;
+    gBattle->godBeastCallback = 0;
+    gBattle->scriptStack      = OS_AllocFromHeap(0, -1, 0x1400);
+    MIi_CpuClear16(0, ((void *) gBattle->scriptStack), 0x1400);
     OS_EnableIrqMask(0x40003);
-    temp_r1             = *(u16 *) 0x04000208;
-    *(u16 *) 0x04000208 = 1;
-    GX_VBlankIntr(1, temp_r1);
+    savedIme              = *(u16 *) REG_IME_ADDR;
+    *(u16 *) REG_IME_ADDR = 1;
+    GX_VBlankIntr(1, savedIme);
     GX_HBlankIntr(1);
 }

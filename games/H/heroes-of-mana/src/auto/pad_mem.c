@@ -1,17 +1,17 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-M2C_UNK MI_CpuFill8(s32, M2C_UNK, s32);             /* extern */
+s32 MI_CpuFill8(s32, s32, s32);
 
-s32 pad_mem(M2C_UNK arg0, u32 arg1, s32 arg2, u32 arg3) {
-    s32 temp_r4;
-    s32 var_r5;
+s32 pad_mem(s32 value, u32 minLength, s32 end, u32 length) {
+    s32 padding;
+    s32 newEnd;
 
-    var_r5 = arg2;
-    if (arg3 < arg1) {
-        temp_r4 = arg1 - arg3;
-        MI_CpuFill8(var_r5, arg0, temp_r4);
-        var_r5 += temp_r4;
+    newEnd = end;
+    if (length < minLength) {
+        padding = minLength - length;
+        MI_CpuFill8(newEnd, value, padding);
+        newEnd += padding;
     }
-    return var_r5;
+    return newEnd;
 }

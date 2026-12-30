@@ -1,60 +1,48 @@
+#include "game_state.h"
 #include "m2c.h"
 
-typedef struct Sub {
-    u8 pad[0x10];
-    u16 f10;
-    u16 f12;
-} Sub;
-
-typedef struct Ent {
-    u8 pad[0xE8];
-    Sub *sub;
-    u8 pad_ec[0x1C];
-} Ent;
-
-extern Ent data_ov003_020acb90[];
 void ReadySetUpWaza(void *);
 s32 _s32_div_f(s32, u16);
 s32 GetAooNoFromCharNo(s32);
 s32 distanceForBattle(s32, void *);
 void changeOcc(s32, void *, s32, s32);
 
-void UnitLogicB_Think19_HuntWeakestChar(void *arg0) {
-    s32 a[3];
+void UnitLogicB_Think19_HuntWeakestChar(void *self) {
+    s32 candidates[3];
     s32 i;
-    s32 r;
-    Sub *s;
+    s32 target;
+    UnitStatus *status2;
 
-    ReadySetUpWaza(arg0);
-    s = ((Ent *) arg0)->sub;
-    if (_s32_div_f(s->f10 * 100, s->f12) >= 50) {
-        r = GetAooNoFromCharNo(5);
+    ReadySetUpWaza(self);
+    status2 = ((Unit *) self)->status;
+    if (_s32_div_f(status2->hp * 100, status2->maxHp) >= 50) {
+        target = GetAooNoFromCharNo(5);
     } else {
-        a[0] = GetAooNoFromCharNo(5);
-        a[1] = GetAooNoFromCharNo(0xE);
-        a[2] = GetAooNoFromCharNo(7);
+        candidates[0] = GetAooNoFromCharNo(5);
+        candidates[1] = GetAooNoFromCharNo(0xE);
+        candidates[2] = GetAooNoFromCharNo(7);
         for (i = 0; i < 3; i++) {
-            if (a[i] == -1) {
+            if (candidates[i] == -1) {
                 return;
             }
         }
         for (i = 1; i < 3; i++) {
-            s32 x = a[i];
-            s32 y = a[0];
-            if (((Sub *) *(u32 *) ((u8 *) data_ov003_020acb90 + y * 0x110 + 0xE8))->f10 >
-                ((Sub *) *(u32 *) ((u8 *) data_ov003_020acb90 + x * 0x110 + 0xE8))->f10) {
-                a[0] = x;
-                a[i] = y;
+            s32 candidate = candidates[i];
+            s32 weakest   = candidates[0];
+            if (((UnitStatus *) *(u32 *) ((u8 *) gUnits + weakest * 0x110 + 0xE8))->hp >
+                ((UnitStatus *) *(u32 *) ((u8 *) gUnits + candidate * 0x110 + 0xE8))->hp) {
+                candidates[0] = candidate;
+                candidates[i] = weakest;
             }
         }
-        r = a[0];
-        if (r == -1) {
+        target = candidates[0];
+        if (target == -1) {
             return;
         }
     }
-    if (distanceForBattle(r, arg0) == 1) {
-        changeOcc(3, arg0, r, 0);
+    if (distanceForBattle(target, self) == 1) {
+        changeOcc(3, self, target, 0);
         return;
     }
-    changeOcc(2, arg0, r, 0);
+    changeOcc(2, self, target, 0);
 }

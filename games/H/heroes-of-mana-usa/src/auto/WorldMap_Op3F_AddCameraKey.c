@@ -1,32 +1,27 @@
 #include "m2c.h"
-typedef struct {
-    void *p0;
-    u8 pad[0x18];
-    s32 f1c;
-    s32 f20;
-} D;
-extern D data_ov111_020f1bb8;
+#include "ov111_state.h"
+extern WorldMapScriptPtr sWorldMapScript;
 s64 _dflt(s32);
 s32 WorldMap_ReadScriptOperand(s32);
 void WorldMap_SetSplinePoint(s32, s64, s64, s64, s32);
 void WorldMap_Op3F_AddCameraKey(void) {
-    s32 a, b, c, e;
+    s32 rawX, rawY, rawZ;
     s64 x, y, z;
     WorldMap_ReadScriptOperand(1);
-    a = WorldMap_ReadScriptOperand(1);
-    b = WorldMap_ReadScriptOperand(5);
-    c = WorldMap_ReadScriptOperand(3);
-    x = _dflt(a << 10);
-    y = _dflt(b << 10);
-    z = _dflt(c << 10);
-    WorldMap_SetSplinePoint(6, x, y, z, data_ov111_020f1bb8.f1c);
-    a = WorldMap_ReadScriptOperand(7);
-    b = WorldMap_ReadScriptOperand(9);
-    c = WorldMap_ReadScriptOperand(0xB);
-    x = _dflt(a);
-    y = _dflt(b);
-    WorldMap_SetSplinePoint(7, x, y, _dflt(c), data_ov111_020f1bb8.f20);
-    data_ov111_020f1bb8.f1c += 1;
-    data_ov111_020f1bb8.f20 += 1;
-    *(u16 *) ((u8 *) data_ov111_020f1bb8.p0 + 0x50C) += 0xD;
+    rawX = WorldMap_ReadScriptOperand(1);
+    rawY = WorldMap_ReadScriptOperand(5);
+    rawZ = WorldMap_ReadScriptOperand(3);
+    x    = _dflt(rawX << 10);
+    y    = _dflt(rawY << 10);
+    z    = _dflt(rawZ << 10);
+    WorldMap_SetSplinePoint(6, x, y, z, sWorldMapScript.targetKeyCount);
+    rawX = WorldMap_ReadScriptOperand(7);
+    rawY = WorldMap_ReadScriptOperand(9);
+    rawZ = WorldMap_ReadScriptOperand(0xB);
+    x    = _dflt(rawX);
+    y    = _dflt(rawY);
+    WorldMap_SetSplinePoint(7, x, y, _dflt(rawZ), sWorldMapScript.posKeyCount);
+    sWorldMapScript.targetKeyCount += 1;
+    sWorldMapScript.posKeyCount += 1;
+    *(u16 *) ((u8 *) ((void *) sWorldMapScript.actor) + 0x50C) += 0xD;
 }

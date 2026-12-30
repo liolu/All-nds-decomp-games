@@ -1,8 +1,7 @@
 /* compiler: 1.2/sp3 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-extern M2C_UNK data_ov003_020b22e0;
-
 s32 WH_GetLastError(void) {
-    return M2C_FIELD(&data_ov003_020b22e0, s32 *, 0x20);
+    return gWhWork.lastError;
 }

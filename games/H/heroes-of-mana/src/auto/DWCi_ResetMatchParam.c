@@ -76,27 +76,27 @@ void MI_CpuFill8(void *, s32, s32);
 s16 DWCi_GetMathRand32(s32);
 void DWCi_SetMatchState(s32);
 
-void DWCi_ResetMatchParam(s32 arg0) {
-    S *temp_r0;
-    S *temp_r0_2;
-    S *temp_r0_3;
-    S *temp_r0_4;
-    S *temp_r0_5;
-    S *temp_r0_6;
-    S *temp_r0_7;
-    S *temp_r4;
-    S *temp_r5;
+void DWCi_ResetMatchParam(s32 resetType) {
+    S *work;
+    S *work2;
+    S *work3;
+    S *work4;
+    S *work5;
+    S *work6;
+    S *work7;
+    S *work8;
+    S *work9;
     DWCi_GetMatchWork()->fc   = 0;
     DWCi_GetMatchWork()->f17c = 0;
-    temp_r5                   = DWCi_GetMatchWork();
-    temp_r5->f17e             = DWCi_GetMathRand32(0x10000);
+    work9                     = DWCi_GetMatchWork();
+    work9->f17e               = DWCi_GetMathRand32(0x10000);
     DWCi_GetMatchWork()->f180 = 0;
-    temp_r0                   = DWCi_GetMatchWork();
-    temp_r0->f184             = 0;
-    temp_r0->f188             = 0;
-    temp_r0_2                 = DWCi_GetMatchWork();
-    temp_r0_2->f18c           = 0;
-    temp_r0_2->f190           = 0;
+    work                      = DWCi_GetMatchWork();
+    work->f184                = 0;
+    work->f188                = 0;
+    work2                     = DWCi_GetMatchWork();
+    work2->f18c               = 0;
+    work2->f190               = 0;
     DWCi_GetMatchWork()->f1a4 = 0;
     DWCi_GetMatchWork()->f1a9 = 0;
     DWCi_GetMatchWork()->f1aa = 0;
@@ -107,16 +107,16 @@ void DWCi_ResetMatchParam(s32 arg0) {
     DWCi_GetMatchWork()->f1b2 = 0;
     DWCi_GetMatchWork()->f1b4 = 0;
     DWCi_GetMatchWork()->f1b8 = 0;
-    temp_r0_3                 = DWCi_GetMatchWork();
-    temp_r0_3->f1e0           = 0;
-    temp_r0_3->f1e4           = 0;
-    temp_r0_4                 = DWCi_GetMatchWork();
-    temp_r0_4->f1f0           = 0;
-    temp_r0_4->f1f4           = 0;
+    work3                     = DWCi_GetMatchWork();
+    work3->f1e0               = 0;
+    work3->f1e4               = 0;
+    work4                     = DWCi_GetMatchWork();
+    work4->f1f0               = 0;
+    work4->f1f4               = 0;
     MIi_CpuClear32(0, (u8 *) DWCi_GetMatchWork() + 0x3CC, 0x98);
-    if (arg0 == 2) {
-        temp_r4      = DWCi_GetMatchWork();
-        temp_r4->f14 = DWCi_GetMatchWork()->fd;
+    if (resetType == 2) {
+        work8      = DWCi_GetMatchWork();
+        work8->f14 = DWCi_GetMatchWork()->fd;
         if (DWCi_GetMatchWork()->f15 == 3) {
             DWCi_SetMatchState(1);
             return;
@@ -136,13 +136,13 @@ void DWCi_ResetMatchParam(s32 arg0) {
     DWCi_GetMatchWork()->f1a5 = 0;
     DWCi_GetMatchWork()->f1b0 = 0;
     DWCi_GetMatchWork()->f1bc = 0;
-    temp_r0_5                 = DWCi_GetMatchWork();
-    temp_r0_5->f1c0           = 0;
-    temp_r0_5->f1c4           = 0;
+    work5                     = DWCi_GetMatchWork();
+    work5->f1c0               = 0;
+    work5->f1c4               = 0;
     DWCi_GetMatchWork()->f1c8 = 0;
-    temp_r0_6                 = DWCi_GetMatchWork();
-    temp_r0_6->f1cc           = 0;
-    temp_r0_6->f1d0           = 0;
+    work6                     = DWCi_GetMatchWork();
+    work6->f1cc               = 0;
+    work6->f1d0               = 0;
     DWCi_GetMatchWork()->f1d4 = 0;
     DWCi_GetMatchWork()->f204 = 0;
     DWCi_GetMatchWork()->f208 = 0;
@@ -155,7 +155,7 @@ void DWCi_ResetMatchParam(s32 arg0) {
     MIi_CpuClear16(0, (u8 *) DWCi_GetMatchWork() + 0x290, 0x40);
     MI_CpuFill8((u8 *) DWCi_GetMatchWork() + 0x2D0, 0, 0x20);
     MIi_CpuClear32(0, (u8 *) DWCi_GetMatchWork() + 0x348, 0x84);
-    if (arg0 == 1) {
+    if (resetType == 1) {
         if (DWCi_GetMatchWork()->f15 == 0) {
             DWCi_SetMatchState(3);
             return;
@@ -173,9 +173,9 @@ void DWCi_ResetMatchParam(s32 arg0) {
     DWCi_GetMatchWork()->f1a6 = 0;
     DWCi_GetMatchWork()->f1ae = 0;
     DWCi_GetMatchWork()->f1ad = 0;
-    temp_r0_7                 = DWCi_GetMatchWork();
-    temp_r0_7->f1f8           = 0;
-    temp_r0_7->f1fc           = 0;
+    work7                     = DWCi_GetMatchWork();
+    work7->f1f8               = 0;
+    work7->f1fc               = 0;
     DWCi_GetMatchWork()->f46c = 0;
     DWCi_GetMatchWork()->f470 = 0;
 }

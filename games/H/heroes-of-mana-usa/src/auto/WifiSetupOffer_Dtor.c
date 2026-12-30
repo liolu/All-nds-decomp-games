@@ -1,11 +1,11 @@
 #include "m2c.h"
 
-M2C_UNK WifiSetupCondition_Dtor(s32);                   /* extern */
-M2C_UNK WifiSetupEntryList_Dtor(s32);                   /* extern */
+s32 WifiSetupCondition_Dtor(s32);
+s32 WifiSetupEntryList_Dtor(s32);
 
-s32 WifiSetupOffer_Dtor(s32 arg0) {
-    WifiSetupEntryList_Dtor(arg0 + 0xE8);
-    WifiSetupEntryList_Dtor(arg0 + 0x18);
-    WifiSetupCondition_Dtor(arg0 + 4);
-    return arg0;
+s32 WifiSetupOffer_Dtor(s32 self) {
+    WifiSetupEntryList_Dtor(self + 0xE8);
+    WifiSetupEntryList_Dtor(self + 0x18);
+    WifiSetupCondition_Dtor(self + 4);
+    return self;
 }

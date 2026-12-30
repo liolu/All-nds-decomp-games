@@ -22,7 +22,7 @@ extern u8 data_ov123_020dd7bc[];
 extern u8 data_ov123_020dd7d4[];
 extern u8 data_ov123_020dd7ec[];
 
-u32 data_ov123_020dd804[20] = {
+u32 sHeaderScreenPaths[20] = {
     (u32) &data_ov123_020dd6cc, (u32) &data_ov123_020dd634, (u32) &data_ov123_020dd774, (u32) &data_ov123_020dd78c,
     (u32) &data_ov123_020dd7a4, (u32) &data_ov123_020dd75c, (u32) &data_ov123_020dd714, (u32) &data_ov123_020dd744,
     (u32) &data_ov123_020dd670, (u32) &data_ov123_020dd69c, (u32) &data_ov123_020dd65c, (u32) &data_ov123_020dd648,

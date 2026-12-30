@@ -1,57 +1,48 @@
+#include "game_state.h"
+#include "hwregs.h"
 #include "m2c.h"
+typedef struct Palette16 {
+    s32 (**vtable)(struct Palette16 *);
+} Palette16;
 typedef struct {
-    u8 pad[0xBC];
-    s32 f;
-    u8 pad2[0x110 - 0xC0];
-} H;
-typedef struct Obj {
-    s32 (**vt)(struct Obj *);
-} Obj;
-typedef struct {
-    u8 pad[4];
-    s32 idx;
-    u8 pad2[0x10];
-    s32 f18;
-    u16 pal[16];
-    u8 pad3[0x5C - 0x3C];
-    Obj *obj;
-} T;
-typedef struct {
-    u32 pad : 12;
-    u32 b : 1;
-} BF;
+    u8 unk_00[4];
+    s32 unitNo;
+    u8 unk_08[0x10];
+    s32 originalColors;
+    u16 colors[16];
+    u8 unk_3C[0x5C - 0x3C];
+    Palette16 *palette;
+} BattleUnitView;
 void OS_WaitVBlankIntr(void);
 void GX_BeginLoadTexPltt(void);
 void GX_EndLoadTexPltt(void);
-Obj *MSL_OperatorNew(s32);
-Obj *Palette16_Construct(Obj *, s32);
-u8 *VramBank_GetLcdcAddress(T *, s32);
-extern u8 *data_ov000_02051548;
-extern H data_ov003_020b0cf0[];
-extern s32 data_ov003_020b0dac[][0x110 / 4];
+Palette16 *MSL_OperatorNew(s32);
+Palette16 *Palette16_Construct(Palette16 *, s32);
+u8 *VramBank_GetLcdcAddress(BattleUnitView *, s32);
+extern s32 gUnitPalettePtrs[][0x110 / 4];
 
-void BattleUnit_LoadPalette(T *t) {
-    u8 *r0;
+void BattleUnit_LoadPalette(BattleUnitView *self) {
+    u8 *vram;
     s32 i;
-    Obj *o;
-    if (((BF *) (data_ov000_02051548 + 0x20))->b != 0) {
-        t->obj = NULL;
+    Palette16 *created;
+    if (gBattle->inShip != 0) {
+        self->palette = NULL;
         return;
     }
-    t->f18 = data_ov003_020b0dac[t->idx][0];
-    if ((s32) * (volatile u16 *) 0x04000006 < 0xBF || (s32) * (volatile u16 *) 0x04000006 > 0xD5) {
+    self->originalColors = gUnitPalettePtrs[self->unitNo][0];
+    if ((s32) * (volatile u16 *) REG_VCOUNT_ADDR < 0xBF || (s32) * (volatile u16 *) REG_VCOUNT_ADDR > 0xD5) {
         OS_WaitVBlankIntr();
     }
     GX_BeginLoadTexPltt();
-    r0 = VramBank_GetLcdcAddress(t, 0x20);
+    vram = VramBank_GetLcdcAddress(self, 0x20);
     for (i = 0; i < 0x10; i++) {
-        t->pal[i] = ((u16 *) (r0 + data_ov003_020b0cf0[t->idx].f))[i];
+        self->colors[i] = ((u16 *) (vram + gUnits[self->unitNo].paletteAddr))[i];
     }
     GX_EndLoadTexPltt();
-    o = MSL_OperatorNew(0x1C);
-    if (o != NULL) {
-        o = Palette16_Construct(o, -1);
+    created = MSL_OperatorNew(0x1C);
+    if (created != NULL) {
+        created = Palette16_Construct(created, -1);
     }
-    t->obj                         = o;
-    data_ov003_020b0dac[t->idx][0] = o->vt[4](o);
+    self->palette                     = created;
+    gUnitPalettePtrs[self->unitNo][0] = created->vtable[4](created);
 }

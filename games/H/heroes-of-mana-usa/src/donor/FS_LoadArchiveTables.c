@@ -232,9 +232,9 @@ extern BOOL FS_CloseFile(FS_File *file);
 extern s32 FS_ReadFile(FS_File *file, void *dest, s32 size);
 FS_CommandResult FSi_ReadMemoryCore(FS_Record *record, void *dest, u32 pos, u32 size);
 u32 FS_LoadArchiveTables(FS_Record *record, void *buffer, u32 max_size) {
-    u32 total_size = (((u32) record->fatSize + record->fntSize + 32 + ((32) - 1)) & ~((32) - 1));
+    u32 total_size = ((u32) record->fatSize + record->fntSize + 32 + (32 - 1)) & ~(32 - 1);
     if (total_size <= max_size) {
-        u8 *cache = (u8 *) (((u32) buffer + ((32) - 1)) & ~((32) - 1));
+        u8 *cache = (u8 *) (((u32) buffer + (32 - 1)) & ~(32 - 1));
         FS_File tmp;
         FS_InitFile(&tmp);
         if (FS_OpenFileDirect(&tmp, record, record->fatOffset, record->fatOffset + record->fatSize, -1)) {
@@ -243,7 +243,7 @@ u32 FS_LoadArchiveTables(FS_Record *record, void *buffer, u32 max_size) {
             }
             FS_CloseFile(&tmp);
         }
-        record->fatOffset = (u32) cache;
+        record->fatOffset = cache;
         cache += record->fatSize;
         if (FS_OpenFileDirect(&tmp, record, record->fntOffset, record->fntOffset + record->fntSize, -1)) {
             if (FS_ReadFile(&tmp, cache, record->fntSize) < 0) {
@@ -251,7 +251,7 @@ u32 FS_LoadArchiveTables(FS_Record *record, void *buffer, u32 max_size) {
             }
             FS_CloseFile(&tmp);
         }
-        record->fntOffset = (u32) cache;
+        record->fntOffset = cache;
         record->loaded    = buffer;
         record->tableCB   = FSi_ReadMemoryCore;
         record->flags |= FS_RECORD_FLAG_TABLE_LOADED;

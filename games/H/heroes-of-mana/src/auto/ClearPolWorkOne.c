@@ -1,26 +1,16 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
-extern u8 *data_ov000_02051548;
 void ClearPolWorkOnMDA(void *);
-typedef struct PW2 {
-    u32 a0 : 4;
-    u32 kind : 2;
-    u32 rest : 26;
-    u16 flag : 1;
-    u16 r : 15;
-    u16 c;
-    u32 pad;
-    struct PW2 *n;
-} PW2;
-void ClearPolWorkOne(u32 k) {
-    PW2 *p = *(PW2 **) (data_ov000_02051548 + 0x2cc);
+void ClearPolWorkOne(u32 kind) {
+    PlacedModelNode *model = gBattle->modelList;
     for (;;) {
-        if (p == 0) {
+        if (model == 0) {
             break;
         }
-        if (p->flag != 0 && k == p->kind) {
-            ClearPolWorkOnMDA(p);
+        if (model->unk_4_0 != 0 && kind == model->kind) {
+            ClearPolWorkOnMDA(model);
         }
-        p = p->n;
+        model = model->next;
     }
 }

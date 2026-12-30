@@ -1,10 +1,10 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-M2C_UNK SetGetObjTrsDataOne(M2C_UNK);               /* extern */
-M2C_UNK ObjOneParaSet(s32);                   /* extern */
+s32 SetGetObjTrsDataOne(s32);
+s32 ObjOneParaSet(s32);
 
-void ObjOneParaSet1(M2C_UNK arg0) {
-    ObjOneParaSet(arg0);
+void ObjOneParaSet1(s32 unused) {
+    ObjOneParaSet(unused);
     SetGetObjTrsDataOne(3);
 }

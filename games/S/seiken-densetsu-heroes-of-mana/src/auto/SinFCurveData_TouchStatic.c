@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK SinFCurveData_GetStaticClassSlot();                      /* extern */
+s32 SinFCurveData_GetStaticClassSlot();
 
 void SinFCurveData_TouchStatic(void) {
     SinFCurveData_GetStaticClassSlot();

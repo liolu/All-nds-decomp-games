@@ -1,12 +1,12 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-extern u8 data_ov123_020d6c54[];
-extern u8 data_ov123_020d6c4c[];
-extern u8 data_ov123_020d6c48[];
-extern u8 data_ov123_020d6c50[];
-extern u8 data_ov123_020d6c5c[];
-extern u8 data_ov123_020d6c64[];
+extern u8 kStatsGetpdr[];
+extern u8 kStatsLid[];
+extern u8 kStatsPid[];
+extern u8 kStatsMod[];
+extern u8 kStatsLength[];
+extern u8 kStatsKeyData[];
 extern u8 data_ov123_020d6c6c[];
 
 void *value_for_key_safe(void *a, void *b);
@@ -15,7 +15,7 @@ s32 FindRequest(s32 a, s32 b, s32 c);
 u8 *strstr(u8 *a, u8 *b);
 void CallReqCallback(s32 a, s32 b, s32 c, s32 d, s32 e);
 
-void ProcessGetData(void *arg0) {
+void ProcessGetData(void *msg) {
     u8 *q;
     s32 r8;
     s32 r7;
@@ -24,22 +24,22 @@ void ProcessGetData(void *arg0) {
     s32 third;
     s32 fourth;
 
-    r7    = atol(value_for_key_safe(arg0, data_ov123_020d6c54));
-    r6    = atol(value_for_key_safe(arg0, data_ov123_020d6c4c));
-    r5    = atol(value_for_key_safe(arg0, data_ov123_020d6c48));
+    r7    = atol(value_for_key_safe(msg, kStatsGetpdr));
+    r6    = atol(value_for_key_safe(msg, kStatsLid));
+    r5    = atol(value_for_key_safe(msg, kStatsPid));
     third = r5;
-    r5    = atol(value_for_key_safe(arg0, data_ov123_020d6c50));
+    r5    = atol(value_for_key_safe(msg, kStatsMod));
     r8    = FindRequest(1, r6, third);
     if (r8 == -1) {
         return;
     }
-    r6 = atol(value_for_key_safe(arg0, data_ov123_020d6c5c));
-    q  = strstr(arg0, data_ov123_020d6c64);
+    r6 = atol(value_for_key_safe(msg, kStatsLength));
+    q  = strstr(msg, kStatsKeyData);
     if (q == NULL) {
         q  = data_ov123_020d6c6c;
         r6 = 0;
     } else {
-        q = q + 6;
+        q += 6;
     }
     CallReqCallback(r8, r7, r5, (s32) q, r6);
 }

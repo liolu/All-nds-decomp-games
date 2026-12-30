@@ -1,11 +1,11 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK WifiSetupApp_SetStateFunc(M2C_UNK *);             /* extern */
-M2C_UNK WifiSetupSound_Play(M2C_UNK);               /* extern */
-s32 WifiSetupDialog_GetSelected();                          /* extern */
-M2C_UNK WifiSetupDialog_Close();                      /* extern */
-extern M2C_UNK WifiSetupTextEntry_WaitErrorDialogClosed;
+s32 WifiSetupApp_SetStateFunc(s32 *);
+s32 WifiSetupSound_Play(s32);
+s32 WifiSetupDialog_GetSelected();
+s32 WifiSetupDialog_Close();
+extern s32 WifiSetupTextEntry_WaitErrorDialogClosed;
 
 void WifiSetupTextEntry_WaitErrorDialog(void) {
     if (WifiSetupDialog_GetSelected() != 0) {

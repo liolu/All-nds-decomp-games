@@ -1,9 +1,9 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 void TripleToQuad(s32, s8 *, s32);
-extern s8 data_ov123_020d4f0c[];
-extern s8 data_ov123_020d4f10[];
-extern s8 data_ov123_020d4f14[];
+extern s8 kB64TailCharsUrl[];
+extern s8 kB64TailCharsAlt[];
+extern s8 kB64TailCharsStd[];
 
 void B64Encode(s32 src, s8 *out, s32 len, s32 mode) {
     s8 *tbl;
@@ -14,13 +14,13 @@ void B64Encode(s32 src, s8 *out, s32 len, s32 mode) {
     s8 c;
     switch (mode) {
         case 1:
-            tbl = data_ov123_020d4f0c;
+            tbl = kB64TailCharsUrl;
             break;
         case 2:
-            tbl = data_ov123_020d4f10;
+            tbl = kB64TailCharsAlt;
             break;
         default:
-            tbl = data_ov123_020d4f14;
+            tbl = kB64TailCharsStd;
             break;
     }
     if (len > 0) {

@@ -77,7 +77,7 @@ s32 SOCLi_ReadCallBack(u8 *p) {
     if (r4 <= 0) {
         return r4;
     }
-    if (*(s32 *) (t + 0xf8) >= (s32) * (u16 *) (t + 0xfc)) {
+    if (*(s32 *) (t + 0xf8) >= *(u16 *) (t + 0xfc)) {
         SOCLi_ConsumeCPSBuffer(s);
     }
     return r4;

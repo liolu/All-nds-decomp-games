@@ -1,9 +1,9 @@
 #include "m2c.h"
 
-M2C_UNK SBQueryEngineThink();                      /* extern */
-M2C_UNK SBListThink(s32);                   /* extern */
+s32 SBQueryEngineThink();
+s32 SBListThink(s32);
 
-void ServerBrowserThink(s32 arg0) {
+void ServerBrowserThink(s32 sb) {
     SBQueryEngineThink();
-    SBListThink(arg0 + 0x4C);
+    SBListThink(sb + 0x4C);
 }

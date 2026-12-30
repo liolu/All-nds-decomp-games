@@ -5,13 +5,13 @@ typedef struct Hd {
     u16 pad;
     u32 off;
 } Hd;
-extern u8 *data_ov123_020e46f8[];
+extern u8 *sOamTemplates[];
 void MIi_CpuClear32(s32, void *, s32);
 void MIi_CpuCopy16(void *, void *, s32);
 void MIi_CpuCopy32(void *, void *, s32);
 
 void WifiSetupOamTemplate_Copy(s32 a, s32 b, u8 *out) {
-    u8 *base = data_ov123_020e46f8[a];
+    u8 *base = sOamTemplates[a];
     s32 i;
     u8 *src = base + ((Hd *) base)[b].off;
     u16 cnt = *(u16 *) (base + (b << 3));

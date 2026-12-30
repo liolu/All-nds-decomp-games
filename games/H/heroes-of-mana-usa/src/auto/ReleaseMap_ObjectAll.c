@@ -1,19 +1,16 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
-typedef struct {
-    u8 p[0xf0];
-    void *next;
-} M;
-extern void ReleaseObjWorkOne(M *);
+extern void ReleaseObjWorkOne(KageObj *);
 extern void OS_FreeToHeap(s32, s32, void *);
-void ReleaseMap_ObjectAll(M *m) {
-    if (m != 0) {
-        if (m->next != 0) {
-            ReleaseMap_ObjectAll(m->next);
+void ReleaseMap_ObjectAll(KageObj *object) {
+    if (object != 0) {
+        if (object->next != 0) {
+            ReleaseMap_ObjectAll(object->next);
         }
-        ReleaseObjWorkOne(m);
-        if (m != 0) {
-            OS_FreeToHeap(0, -1, m);
+        ReleaseObjWorkOne(object);
+        if (object != 0) {
+            OS_FreeToHeap(0, -1, object);
         }
     }
 }

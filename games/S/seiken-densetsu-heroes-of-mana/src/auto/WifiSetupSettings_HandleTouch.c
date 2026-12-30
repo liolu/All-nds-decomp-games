@@ -1,27 +1,27 @@
 #include "m2c.h"
 
-M2C_UNK WifiSetupSettings_PressButton();                      /* extern */
-M2C_UNK WifiSetupSettings_SetCursorItem(u32);                   /* extern */
-u32 WifiSetupSettings_GetTouchedItem();                          /* extern */
-s32 WifiSetupSettings_IsItemEnabled();                          /* extern */
-M2C_UNK WifiSetupSettings_SelectItem(u32);                   /* extern */
-M2C_UNK WifiSetupConnections_GetEdit();                      /* extern */
-M2C_UNK WifiSetupSound_Play(M2C_UNK);               /* extern */
+s32 WifiSetupSettings_PressButton();
+s32 WifiSetupSettings_SetCursorItem(u32);
+u32 WifiSetupSettings_GetTouchedItem();
+s32 WifiSetupSettings_IsItemEnabled();
+s32 WifiSetupSettings_SelectItem(u32);
+s32 WifiSetupConnections_GetEdit();
+s32 WifiSetupSound_Play(s32);
 
 s32 WifiSetupSettings_HandleTouch(void) {
-    u32 temp_r0;
+    u32 item;
 
     WifiSetupConnections_GetEdit();
-    temp_r0 = WifiSetupSettings_GetTouchedItem();
-    if (temp_r0 == 0xE) {
+    item = WifiSetupSettings_GetTouchedItem();
+    if (item == 0xE) {
         return 0;
     }
     if (WifiSetupSettings_IsItemEnabled() == 0) {
         WifiSetupSound_Play(9);
         return 1;
     }
-    WifiSetupSettings_SetCursorItem(temp_r0);
-    switch (temp_r0) {
+    WifiSetupSettings_SetCursorItem(item);
+    switch (item) {
         default:
             break;
         case 2:
@@ -31,6 +31,6 @@ s32 WifiSetupSettings_HandleTouch(void) {
             WifiSetupSettings_PressButton();
             break;
     }
-    WifiSetupSettings_SelectItem(temp_r0);
+    WifiSetupSettings_SelectItem(item);
     return 1;
 }

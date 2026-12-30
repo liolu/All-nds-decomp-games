@@ -1,13 +1,6 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
-
-typedef struct {
-    u8 pad[0x24];
-    s32 mode;
-    u8 pad2[0x9c - 0x28];
-    s32 n;
-} G;
-extern G *data_ov123_020dcc20;
+#include "ov123_state.h"
 
 void DWCi_StopLogin(s32 a, s32 b);
 void DWCi_StopMatching(s32 a, s32 b);
@@ -38,14 +31,14 @@ s32 DWCi_HandleGPError(s32 a) {
             y = -20;
             break;
     }
-    switch (data_ov123_020dcc20->mode) {
+    switch (stpDwcCnt->state) {
         case 1:
             y += 0xffff11b8;
             DWCi_StopLogin(x, y);
             break;
         case 2:
             y += 0xffff11b8;
-            if (data_ov123_020dcc20->n < 1) {
+            if (stpDwcCnt->unk_9C < 1) {
                 DWCi_StopLogin(x, y);
             }
             break;

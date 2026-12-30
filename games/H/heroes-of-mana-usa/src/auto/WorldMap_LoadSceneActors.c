@@ -1,66 +1,65 @@
 /* compiler: 2.0/sp1p5 */
-/* near start: 41 diffs with profile "2.0/sp1p5" */
 #include "m2c.h"
 
 typedef struct {
-    u32 lo : 8;
-    u32 mid : 8;
-    u32 f : 3;
-    u32 rest : 13;
-    u16 h4;
-    u16 h6;
-    u16 h8;
-    u16 hA;
+    u32 type : 8;
+    u32 unk_1 : 8;
+    u32 unk_0_16 : 3;
+    u32 unk_bits : 13;
+    u16 entryPos;
+    u16 unk_6;
+    u16 unk_8;
+    u16 unk_A;
     u32 pad[3];
-} Sub;
+} ActorThread;
 
 typedef struct {
-    u32 w0;
-    u32 w4;
-    u32 w8;
-    u32 wc;
-    u32 w10;
-    u32 w14;
-    u16 h18;
-    u16 h1a;
-    u16 h1c;
-    u16 h1e;
-    u16 h20;
-    u16 h22;
-    u16 h24;
-    u16 h26;
-    u8 *p28;
-    u32 *p2c;
-    u16 *p30;
-    Sub sub[8];
-    u32 wf4[4];
-    u32 w104;
-    u32 w108;
-    u32 w10c[0x100];
-    u16 h50c;
-    u16 f50e_0 : 1;
-    u16 f50e_1 : 1;
-    u16 f50e_2 : 1;
-    u16 f50e_3 : 1;
-    u16 f50e_rest : 12;
-} Ent;
+    u32 x;
+    u32 y;
+    u32 z;
+    u32 targetX;
+    u32 targetY;
+    u32 targetZ;
+    u16 targetHeading;
+    u16 unk_1A;
+    u16 heading;
+    u16 unk_1E;
+    u16 unk_20;
+    u16 unk_22;
+    u16 unk_24;
+    u16 unk_26;
+    u8 *code;
+    u32 *constants;
+    u16 *labels;
+    ActorThread threads[8];
+    u32 unk_F4[4];
+    u32 currentThread;
+    u32 unk_108;
+    u32 variables[0x100];
+    u16 savedPos;
+    u16 unk_50E_0 : 1;
+    u16 onMinimap : 1;
+    u16 unk_50E_2 : 1;
+    u16 unk_50E_3 : 1;
+    u16 unk_bits : 12;
+} SceneActor;
 
 typedef struct {
     u16 count;
     u16 pad;
-    Ent *ents;
-    u32 arr[0x200];
-    u32 *src;
-} Glob;
+    SceneActor *actors;
+    u32 vars[0x200];
+    u32 *eventData;
+} SceneScript;
 
 typedef struct {
     u32 pad : 22;
-    u32 f : 1;
-    u32 rest : 9;
-} Bits;
+    u32 unk_0_16 : 1;
+    u32 unk_bits : 9;
+} WorkFlags;
 
-extern Glob data_ov111_020f13a0;
-extern u8 data_ov111_020ec654[];
+extern SceneScript sWorldMapActors;
+extern u8 sWorldMapWork[];
 
 void WorldMap_LoadEventScript(s32);
 void *OS_AllocFromHeap(u32, s32, s32);
@@ -68,81 +67,81 @@ void MIi_CpuCopy16(void *, void *, s32);
 void OS_FreeToHeap(u32, s32, void *);
 void WorldMap_RunActorInitScripts(void);
 
-void WorldMap_LoadSceneActors(s32 arg) {
+void WorldMap_LoadSceneActors(s32 sceneNo) {
     s32 i;
     s32 k;
     s32 j;
-    u32 *p;
-    u16 *hp;
+    u32 *data;
+    u16 *halfData;
 
-    data_ov111_020f13a0.count = 0;
-    if (arg == -1) {
+    sWorldMapActors.count = 0;
+    if (sceneNo == -1) {
         return;
     }
-    WorldMap_LoadEventScript(arg);
+    WorldMap_LoadEventScript(sceneNo);
     for (i = 0; i < 0x200; i++) {
-        data_ov111_020f13a0.arr[i] = 0;
+        sWorldMapActors.vars[i] = 0;
     }
-    p                         = data_ov111_020f13a0.src;
-    data_ov111_020f13a0.count = *p++;
-    data_ov111_020f13a0.ents  = OS_AllocFromHeap(0, -1, data_ov111_020f13a0.count * 0x510);
-    for (i = 0; i < data_ov111_020f13a0.count; i++) {
-        data_ov111_020f13a0.ents[i].h20 = p[0];
-        data_ov111_020f13a0.ents[i].h22 = p[1];
-        if (data_ov111_020f13a0.ents[i].h22 != 0) {
-            data_ov111_020f13a0.ents[i].p30 = OS_AllocFromHeap(0, -1, data_ov111_020f13a0.ents[i].h22 * 2);
+    data                   = sWorldMapActors.eventData;
+    sWorldMapActors.count  = *data++;
+    sWorldMapActors.actors = OS_AllocFromHeap(0, -1, sWorldMapActors.count * 0x510);
+    for (i = 0; i < sWorldMapActors.count; i++) {
+        sWorldMapActors.actors[i].unk_20 = data[0];
+        sWorldMapActors.actors[i].unk_22 = data[1];
+        if (sWorldMapActors.actors[i].unk_22 != 0) {
+            sWorldMapActors.actors[i].labels = OS_AllocFromHeap(0, -1, sWorldMapActors.actors[i].unk_22 * 2);
         }
-        hp = (u16 *) (p + 2);
-        for (j = 0; j < data_ov111_020f13a0.ents[i].h22; j++) {
-            data_ov111_020f13a0.ents[i].p30[j] = *hp++;
+        halfData = (u16 *) (data + 2);
+        for (j = 0; j < sWorldMapActors.actors[i].unk_22; j++) {
+            sWorldMapActors.actors[i].labels[j] = *halfData++;
         }
-        data_ov111_020f13a0.ents[i].h24 = *(u32 *) hp;
-        p                               = (u32 *) hp + 1;
-        if (data_ov111_020f13a0.ents[i].h24 != 0) {
-            data_ov111_020f13a0.ents[i].p2c = OS_AllocFromHeap(0, -1, data_ov111_020f13a0.ents[i].h24 * 4);
+        sWorldMapActors.actors[i].unk_24 = *(u32 *) halfData;
+        data                             = (u32 *) halfData + 1;
+        if (sWorldMapActors.actors[i].unk_24 != 0) {
+            sWorldMapActors.actors[i].constants = OS_AllocFromHeap(0, -1, sWorldMapActors.actors[i].unk_24 * 4);
         }
-        for (j = 0; j < data_ov111_020f13a0.ents[i].h24; j++) {
-            data_ov111_020f13a0.ents[i].p2c[j] = *p++;
+        for (j = 0; j < sWorldMapActors.actors[i].unk_24; j++) {
+            sWorldMapActors.actors[i].constants[j] = *data++;
         }
-        data_ov111_020f13a0.ents[i].h26 = *p++;
-        if (data_ov111_020f13a0.ents[i].h26 != 0) {
-            data_ov111_020f13a0.ents[i].p28 = OS_AllocFromHeap(0, -1, data_ov111_020f13a0.ents[i].h26 + 0x20);
-            MIi_CpuCopy16(p, data_ov111_020f13a0.ents[i].p28, data_ov111_020f13a0.ents[i].h26);
-            p += data_ov111_020f13a0.ents[i].h26 / 4;
+        sWorldMapActors.actors[i].unk_26 = *data++;
+        if (sWorldMapActors.actors[i].unk_26 != 0) {
+            sWorldMapActors.actors[i].code = OS_AllocFromHeap(0, -1, sWorldMapActors.actors[i].unk_26 + 0x20);
+            MIi_CpuCopy16(data, sWorldMapActors.actors[i].code, sWorldMapActors.actors[i].unk_26);
+            data += sWorldMapActors.actors[i].unk_26 / 4;
         }
         for (j = 0; j < 8; j++) {
-            data_ov111_020f13a0.ents[i].sub[j].h4 = 0xFFFF;
-            data_ov111_020f13a0.ents[i].sub[j].h6 = 0xFFFF;
-            data_ov111_020f13a0.ents[i].sub[j].hA = 0;
-            data_ov111_020f13a0.ents[i].sub[j].lo = 0xF;
-            data_ov111_020f13a0.ents[i].sub[j].f  = 0;
+            sWorldMapActors.actors[i].threads[j].entryPos = 0xFFFF;
+            sWorldMapActors.actors[i].threads[j].unk_6    = 0xFFFF;
+            sWorldMapActors.actors[i].threads[j].unk_A    = 0;
+            sWorldMapActors.actors[i].threads[j].type     = 0xF;
+            sWorldMapActors.actors[i].threads[j].unk_0_16 = 0;
         }
         for (j = 0; j < 4; j++) {
-            data_ov111_020f13a0.ents[i].wf4[j] = 0;
+            sWorldMapActors.actors[i].unk_F4[j] = 0;
         }
         for (k = 0; k < 0x100; k++) {
-            data_ov111_020f13a0.ents[i].w10c[k] = 0;
+            sWorldMapActors.actors[i].variables[k] = 0;
         }
-        data_ov111_020f13a0.ents[i].h50c   = 0;
-        data_ov111_020f13a0.ents[i].w104   = 0;
-        data_ov111_020f13a0.ents[i].w108   = 0;
-        data_ov111_020f13a0.ents[i].f50e_0 = 0;
-        data_ov111_020f13a0.ents[i].w104   = 0;
-        data_ov111_020f13a0.ents[i].f50e_1 = 0;
-        data_ov111_020f13a0.ents[i].f50e_2 = 0;
-        data_ov111_020f13a0.ents[i].f50e_3 = 0;
-        data_ov111_020f13a0.ents[i].w0     = 0;
-        data_ov111_020f13a0.ents[i].w4     = 0;
-        data_ov111_020f13a0.ents[i].w8     = 0;
-        data_ov111_020f13a0.ents[i].wc     = 0;
-        data_ov111_020f13a0.ents[i].w10    = 0;
-        data_ov111_020f13a0.ents[i].w14    = 0;
-        data_ov111_020f13a0.ents[i].h1a    = 0;
-        data_ov111_020f13a0.ents[i].h1c    = 0;
-        data_ov111_020f13a0.ents[i].h1e    = 0;
-        data_ov111_020f13a0.ents[i].h18    = 0;
+        sWorldMapActors.actors[i].savedPos      = 0;
+        sWorldMapActors.actors[i].currentThread = 0;
+        sWorldMapActors.actors[i].unk_108       = 0;
+        sWorldMapActors.actors[i].unk_50E_0     = 0;
+        sWorldMapActors.actors[i].currentThread = 0;
+        sWorldMapActors.actors[i].onMinimap     = 0;
+        sWorldMapActors.actors[i].unk_50E_2     = 0;
+        sWorldMapActors.actors[i].unk_50E_3     = 0;
+        sWorldMapActors.actors[i].x             = 0;
+        sWorldMapActors.actors[i].y             = 0;
+        sWorldMapActors.actors[i].z             = 0;
+        sWorldMapActors.actors[i].targetX       = 0;
+        sWorldMapActors.actors[i].targetY       = 0;
+        sWorldMapActors.actors[i].targetZ       = 0;
+        sWorldMapActors.actors[i].unk_1A        = 0;
+        sWorldMapActors.actors[i].heading       = 0;
+        sWorldMapActors.actors[i].unk_1E        = 0;
+        sWorldMapActors.actors[i].targetHeading = 0;
     }
-    OS_FreeToHeap(0, -1, data_ov111_020f13a0.src);
-    data_ov111_020f13a0.arr[0] = ((Bits *) (data_ov111_020ec654 + 0x410))->f;
+    OS_FreeToHeap(0, -1, sWorldMapActors.eventData);
+    sWorldMapActors.vars[0] = ((WorkFlags *) (sWorldMapWork + 0x410))->unk_0_16;
     WorldMap_RunActorInitScripts();
 }

@@ -1,16 +1,12 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
-typedef struct {
-    u32 b : 4;
-    u32 a : 28;
-} F;
 extern void Items_ReturnToInventory(s32, s32);
-extern void Units_RecalcEquipStats(void *, s32);
-void PutOffItem(u8 *p, s32 idx) {
-    u8 *q = p + 0xC;
-    if (q[idx] != 0) {
-        Items_ReturnToInventory(q[idx], ((F *) (p + 4))->b);
+extern void Units_RecalcEquipStats(UnitStatus *, s32);
+void PutOffItem(UnitStatus *status, s32 slot) {
+    if (status->items_arr[slot] != 0) {
+        Items_ReturnToInventory(status->items_arr[slot], status->nation);
     }
-    q[idx] = 0;
-    Units_RecalcEquipStats(p, 1);
+    status->items_arr[slot] = 0;
+    Units_RecalcEquipStats(status, 1);
 }

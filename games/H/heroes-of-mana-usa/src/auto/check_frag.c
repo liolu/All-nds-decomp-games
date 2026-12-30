@@ -1,5 +1,6 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
+#include "ov123_state.h"
 
 typedef struct {
     u8 unk_0;
@@ -12,31 +13,18 @@ typedef struct {
     u16 unk_e;
 } IpHdr;
 
-typedef struct {
-    u32 unk_0;
-    u16 unk_4;
-    u16 unk_6;
-    u16 unk_8;
-    u16 unk_a;
-    u16 unk_c[8];
-    u16 unk_1c[8];
-    u32 unk_2c;
-    u8 *unk_30;
-    u8 *unk_34;
-} Frag;
-
 u64 OS_GetTick(void);
 void MI_CpuCopy8(const void *, void *, u32);
-extern Frag data_ov123_020df81c[8];
-extern void *(*data_ov123_020df1c4)(u32);
-extern void (*data_ov123_020df1f0)(void *);
+extern IpFragment sIpFragTable[8];
+extern void *(*sCpsAlloc)(u32);
+extern void (*sCpsFree)(void *);
 
 IpHdr *check_frag(IpHdr *ip, s32 *done) {
     u16 id;
     u32 off;
     u32 hlen;
-    Frag *fr;
-    Frag *f;
+    IpFragment *fr;
+    IpFragment *f;
     u32 i;
     u32 src;
     u32 fl;
@@ -59,12 +47,12 @@ IpHdr *check_frag(IpHdr *ip, s32 *done) {
     hlen = (ip->unk_0 & 0xf) * 4;
     src  = ((u16) ((ip->unk_c >> 8) | (ip->unk_c << 8)) << 16) | (u16) ((ip->unk_e >> 8) | (ip->unk_e << 8));
     id   = ip->unk_4;
-    f    = data_ov123_020df81c;
+    f    = sIpFragTable;
     for (i = 0; i < 8; i++, f++) {
-        if (f->unk_4 != 0 && f->unk_0 == src && f->unk_6 == id) {
+        if (f->active != 0 && f->srcIp == src && f->id == id) {
             break;
         }
-        if (f->unk_4 == 0 && fr == NULL) {
+        if (f->active == 0 && fr == NULL) {
             fr = f;
         }
     }
@@ -77,41 +65,41 @@ IpHdr *check_frag(IpHdr *ip, s32 *done) {
             return NULL;
         }
         f          = fr;
-        fr->unk_34 = data_ov123_020df1c4(hlen + 0x100e);
-        if (fr->unk_34 == NULL) {
+        fr->buffer = sCpsAlloc(hlen + 0x100e);
+        if (fr->buffer == NULL) {
             return NULL;
         }
-        fr->unk_0  = src;
-        fr->unk_6  = id;
-        fr->unk_8  = 0;
-        fr->unk_2c = OS_GetTick() >> 16;
-        fr->unk_30 = fr->unk_34 + 0xe + hlen;
-        MI_CpuCopy8(ip, fr->unk_34 + 0xe, hlen);
+        fr->srcIp   = src;
+        fr->id      = id;
+        fr->unk_8   = 0;
+        fr->stamp   = OS_GetTick() >> 16;
+        fr->payload = fr->buffer + 0xe + hlen;
+        MI_CpuCopy8(ip, fr->buffer + 0xe, hlen);
     }
-    if (f->unk_4 == 8 || end > 0x1000) {
-        f->unk_4 = 0;
-        data_ov123_020df1f0(f->unk_34);
+    if (f->active == 8 || end > 0x1000) {
+        f->active = 0;
+        sCpsFree(f->buffer);
         return NULL;
     }
     k = off + ((dlen + 7) >> 3);
     if ((fl & 0x2000) == 0) {
-        f->unk_a = end;
-        f->unk_8 = k;
+        f->totalLen = end;
+        f->unk_8    = k;
     }
-    f->unk_c[f->unk_4]  = off;
-    f->unk_1c[f->unk_4] = k;
-    f->unk_4++;
-    MI_CpuCopy8((u8 *) ip + hlen, f->unk_30 + off * 8, dlen);
+    f->offsets[f->active] = off;
+    f->lengths[f->active] = k;
+    f->active++;
+    MI_CpuCopy8((u8 *) ip + hlen, f->payload + off * 8, dlen);
     tot = f->unk_8;
     if (tot == 0) {
         return NULL;
     }
-    n   = f->unk_4;
+    n   = f->active;
     cov = 0;
     j   = 0;
     while (j < n) {
-        if (f->unk_c[j] <= cov && cov < f->unk_1c[j]) {
-            cov = f->unk_1c[j];
+        if (f->offsets[j] <= cov && cov < f->lengths[j]) {
+            cov = f->lengths[j];
             j   = 0;
         } else {
             j++;
@@ -120,10 +108,10 @@ IpHdr *check_frag(IpHdr *ip, s32 *done) {
     if (cov < tot) {
         return NULL;
     }
-    h        = (IpHdr *) (f->unk_34 + 0xe);
-    t        = f->unk_a + (h->unk_0 & 0xf) * 4;
-    h->unk_2 = (t >> 8) | (t << 8);
-    f->unk_4 = 0;
-    *done    = 1;
+    h         = (IpHdr *) (f->buffer + 0xe);
+    t         = f->totalLen + (h->unk_0 & 0xf) * 4;
+    h->unk_2  = (t >> 8) | (t << 8);
+    f->active = 0;
+    *done     = 1;
     return h;
 }

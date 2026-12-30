@@ -1,24 +1,13 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-typedef struct F {
-    u32 pad : 26;
-    u32 a : 1;
-    u32 b : 1;
-} F;
-
-typedef struct G {
-    u8 pad[0x20];
-    F f;
-} G;
-
-extern G *data_ov000_02051548;
 extern void Sys_UnloadOverlayByIndex(s32);
 extern void Sys_LoadOverlayByIndex(s32);
 
 void ReadUnitLogic(u32 v) {
-    if (data_ov000_02051548->f.a) {
-        u32 cur = data_ov000_02051548->f.b;
+    if (gBattle->unitLogicLoaded) {
+        u32 cur = gBattle->unitLogicSet;
         if (cur == v) {
             return;
         }
@@ -27,13 +16,13 @@ void ReadUnitLogic(u32 v) {
         } else {
             Sys_UnloadOverlayByIndex(4);
         }
-        data_ov000_02051548->f.a = 0;
+        gBattle->unitLogicLoaded = 0;
     }
     if (v != 0) {
         Sys_LoadOverlayByIndex(5);
     } else {
         Sys_LoadOverlayByIndex(4);
     }
-    data_ov000_02051548->f.b = v;
-    data_ov000_02051548->f.a = 1;
+    gBattle->unitLogicSet    = v;
+    gBattle->unitLogicLoaded = 1;
 }

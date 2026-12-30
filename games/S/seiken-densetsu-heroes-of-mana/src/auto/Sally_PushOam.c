@@ -1,41 +1,23 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
+#include "ov112_state.h"
 
-typedef struct {
-    u32 lo : 11;
-    u32 cnt : 8;
-    u32 hi : 13;
-} Cnt;
+extern SallyWork sSallyWork;
 
-typedef struct {
-    u32 w;
-    u16 h;
-    u16 x6;
-} Rec;
+void Sally_PushOam(s32 x, s32 y, s32 palette, s32 tile, s32 effect, s32 shape, s32 priority, s32 objMode) {
+    u32 oamNo;
+    SallyOamEntry *entry;
 
-typedef struct {
-    u8 unk_0[0x10];
-    Rec recs[0x80];
-    u8 unk_410[0x488 - 0x410];
-    Cnt cnt;
-} Tbl;
-
-extern Tbl data_ov112_020e7668;
-
-void Sally_PushOam(s32 a0, s32 a1, s32 a2, s32 a3, s32 s4, s32 s5, s32 s6, s32 s7) {
-    u32 n;
-    Rec *r;
-
-    if (a3 == 0) {
+    if (tile == 0) {
         return;
     }
-    n = data_ov112_020e7668.cnt.cnt;
-    if (n >= 0x80) {
+    oamNo = sSallyWork.oamCount;
+    if (oamNo >= 0x80) {
         return;
     }
-    r    = &data_ov112_020e7668.recs[n];
-    r    = &data_ov112_020e7668.recs[n];
-    r->w = s4 | (s5 | (a1 & 0xFF | (s7 << 10)) | (((u32) a0 << 23) >> 7));
-    r->h = a3 | (s6 << 10) | (a2 << 12);
-    data_ov112_020e7668.cnt.cnt++;
+    entry         = &sSallyWork.oam[oamNo];
+    entry         = &sSallyWork.oam[oamNo];
+    entry->attr01 = effect | (shape | (y & 0xFF | (objMode << 10)) | (((u32) x << 23) >> 7));
+    entry->attr2  = tile | (priority << 10) | (palette << 12);
+    sSallyWork.oamCount++;
 }

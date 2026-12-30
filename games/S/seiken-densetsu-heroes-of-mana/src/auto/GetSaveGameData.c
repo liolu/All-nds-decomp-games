@@ -1,200 +1,76 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
 typedef struct {
-    u32 b0 : 1;
-    u32 b1 : 1;
-    u32 f2 : 9;
-    u32 f11 : 8;
-    u32 f19 : 12;
-    u32 b31 : 1;
-    u32 f4_0 : 4;
-    u32 b4_4 : 1;
-    u32 b4_5 : 1;
-    u32 f4_6 : 2;
-    u32 f4_8 : 8;
-    u32 f4_16 : 3;
-    u32 r4_19 : 11;
-    u32 b4_30 : 1;
-    u32 b4_31 : 1;
-    u32 f8_0 : 4;
-    u32 f8_4 : 9;
-    u32 b8_13 : 1;
-    u32 f8_14 : 4;
-    u32 f8_18 : 4;
-    u32 b8_22 : 1;
-    u32 b8_23 : 1;
-    u32 r8_24 : 8;
-    u8 c[3];
-    u8 pf;
-    u16 h10;
-    u8 p12[2];
-    u16 h14[2];
-    s8 s18[4];
-    u8 a1c[4];
-    u8 a20[4];
-    s32 w24;
-    u8 f28 : 3;
-    u8 r28 : 5;
-    s8 c29;
-    u8 p2a[2];
-    u16 h2c;
-    u8 p2e[0x34 - 0x2e];
-} Unit;
-
-typedef struct {
-    u32 b0 : 1;
-    u32 f1 : 9;
-    u32 f10 : 8;
-    u32 f18 : 12;
-    u32 b30 : 1;
-    u32 b31 : 1;
-    u32 f4_0 : 4;
-    u32 f4_4 : 8;
-    u32 f4_12 : 3;
-    u32 f4_15 : 3;
-    u32 f4_18 : 4;
-    u32 f4_22 : 2;
-    u32 f4_24 : 4;
-    u32 f4_28 : 4;
-    u32 f8_0 : 9;
-    u32 r8_9 : 23;
-    u8 c[3];
-    s8 cf;
-    u16 h10;
-    u16 b12_0 : 1;
-    u16 b12_1 : 1;
-    u16 b12_2 : 1;
-    u16 b12_3 : 1;
-    u16 b12_4 : 1;
-    u16 r12_5 : 11;
-    u16 h14;
-    s8 s16[4];
-    u8 a1a[4];
-    u8 a1e[4];
-    u8 p22[2];
-    s32 w24;
-    u16 h28[2];
+    u32 used : 1;
+    u32 unitId : 9;
+    u32 condition : 8;
+    u32 charNo : 12;
+    u32 isLeader : 1;
+    u32 unavailable : 1;
+    u32 nation : 4;
+    u32 logicNo : 8;
+    u32 dir : 3;
+    u32 carriedResource : 3;
+    u32 spiritNo : 4;
+    u32 placeState : 2;
+    u32 damageImmunity : 4;
+    u32 unk_8_18 : 4;
+    u32 pictureNo : 9;
+    u32 unk_8_9 : 23;
+    u8 items[3];
+    s8 unitObjNo;
+    u16 hp;
+    u16 selectDisabled : 1;
+    u16 extraLogic : 1;
+    u16 unk_8_22 : 1;
+    u16 staysWhenDead : 1;
+    u16 dead : 1;
+    u16 unk_12_5 : 11;
+    u16 conditionTimer;
+    s8 unk_18[4];
+    u8 considerType[4];
+    u8 orderType[4];
+    u8 unk_22[2];
+    s32 levelMaskOrWait;
+    u16 attackIds[2];
 } SaveUnit;
 
 typedef struct {
-    u8 b[0x2d0];
-} SaveBlock;
-
-typedef struct {
-    u32 w0;
-    u32 f4_0 : 10;
-    u32 f4_10 : 4;
-    u32 f4_14 : 10;
-    u32 f4_24 : 8;
-    u32 r8_0 : 7;
-    u32 f8_7 : 7;
-    u32 f8_14 : 4;
-    u32 f8_18 : 7;
-    u32 f8_25 : 7;
-    u32 bc_0 : 1;
-    u32 bc_1 : 1;
-    u32 fc_2 : 12;
-    u32 fc_14 : 12;
-    u32 rc_26 : 6;
-    u32 f10_0 : 12;
-    u32 r10_12 : 20;
-    u8 a14[0xc];
-    s32 w20[3];
-    s32 w2c[3];
-    s32 w38;
-    u8 a3c[0x10];
-    u8 a4c[0xcc];
-    SaveBlock blocks[4];
+    u32 playTime;
+    u32 titleNameNo : 10;
+    u32 nationCount : 4;
+    u32 unitCount : 10;
+    u32 eventCount : 8;
+    u32 unk_8_0 : 7;
+    u32 mapNo : 7;
+    u32 myNation : 4;
+    u32 bgm : 7;
+    u32 cameraCharNo : 7;
+    u32 eventRunning : 1;
+    u32 isAlternateDifficulty : 1;
+    u32 winCount : 12;
+    u32 loseCount : 12;
+    u32 unk_C_26 : 6;
+    u32 drawCount : 12;
+    u32 unk_10_12 : 20;
+    u8 cameraDest[0xc];
+    s32 cameraYaw[3];
+    s32 savedYaw[3];
+    s32 retryDataSize;
+    u8 unk_3C[0x10];
+    u8 scriptState[0xcc];
+    Nation nations[4];
     SaveUnit units[88];
-} SaveHead;
+} SaveData;
 
 typedef struct {
-    u16 h0;
-    u16 f0 : 14;
-    u16 f14 : 2;
-} SaveNode;
+    u16 unk_0;
+    u16 unk_2_0 : 14;
+    u16 unk_2_14 : 2;
+} SavedEvent;
 
-typedef struct Node {
-    u16 h0;
-    u16 f0 : 14;
-    u16 f14 : 2;
-    struct Node *next;
-} Node;
-
-typedef struct {
-    u8 p0[0x1e];
-    u16 h1e;
-} Obj1d0;
-
-typedef struct {
-    u8 p0[4];
-    u32 r4_0 : 4;
-    u32 f4_4 : 10;
-    u32 r4_14 : 18;
-    u32 r8_0 : 11;
-    u32 f8_11 : 12;
-    u32 r8_23 : 9;
-    u32 fc_0 : 12;
-    u32 fc_12 : 12;
-    u32 fc_24 : 2;
-    u32 rc_26 : 6;
-    u8 p10[4];
-    u32 r14_0 : 8;
-    u32 f14_8 : 4;
-    u32 r14_12 : 8;
-    u32 b14_20 : 1;
-    u32 f14_21 : 10;
-    u32 r14_31 : 1;
-    u8 p18[4];
-    u32 w1c;
-    u8 p20[4];
-    u32 r24_0 : 8;
-    u32 b24_8 : 1;
-    u32 r24_9 : 23;
-    u8 p28[0x34 - 0x28];
-    struct {
-        u8 p34[0xd0 - 0x34];
-        u32 wd0;
-        u8 pd4[4];
-        u32 rd8_0 : 18;
-        u32 bd8_18 : 1;
-        u32 rd8_19 : 13;
-        u8 pdc[0x100 - 0xdc];
-    } s34;
-    u8 p100[0x1a0 - 0x100];
-    u32 w1a0;
-    u8 p1a4[0x1ac - 0x1a4];
-    Node *p1ac;
-    u8 p1b0[0x1c0 - 0x1b0];
-    u8 a1c0[0xc];
-    u8 p1cc[4];
-    Obj1d0 *p1d0;
-    u8 p1d4[0x1e0 - 0x1d4];
-    s32 w1e0[3];
-    u8 p1ec[0x224 - 0x1ec];
-    s32 w224;
-    s32 w228[3];
-    u8 p234[0x258 - 0x234];
-    u16 h258;
-    u8 p25a[0x680 - 0x25a];
-    s32 *p680;
-    s32 *p684;
-    u8 p688[0x770 - 0x688];
-    void *p770;
-    s32 s774;
-} Game;
-
-typedef struct {
-    u8 p0[0x24];
-    Unit *units;
-    SaveBlock *blocks;
-    u8 *buf2c;
-    u8 *buf30;
-} Data;
-
-extern Game *data_ov000_0204d468;
-extern Data *data_02038538;
 extern u8 data_020378fc[];
 
 void MIi_CpuClear16(u16, void *, u32);
@@ -207,54 +83,54 @@ void Local2Global_ObjPara(void);
 s32 CountSetUpEventOccur(void);
 void Save_ClearTransientFlags(void);
 
-SaveHead *GetSaveGameData(s32 *size) {
-    u8 *a;
-    s32 nev;
-    SaveNode *q;
-    s32 s680;
-    SaveHead *h;
-    SaveBlock *blk;
+SaveData *GetSaveGameData(s32 *size) {
+    u8 *resultCopy;
+    s32 eventCount;
+    SavedEvent *event;
+    s32 fogSize;
+    SaveData *data;
+    Nation *nation;
     s32 i;
-    s32 f8;
-    s32 fc0;
+    s32 winCount;
+    s32 loseCount;
     s32 j;
-    s32 s684;
-    s32 extra;
-    SaveUnit *su;
-    u8 *p;
-    s32 sev;
-    Node *n;
-    s32 fc12;
-    Unit *u;
+    s32 sightSize;
+    s32 retrySize;
+    SaveUnit *saved;
+    u8 *cursor;
+    s32 eventsSize;
+    SetupEvent *setupEvent;
+    s32 drawCount;
+    UnitStatus *status;
 
-    switch (data_ov000_0204d468->fc_24) {
+    switch (gBattle->saveKind) {
         case 1:
-            a = OS_AllocFromHeap(0, -1, 0x14);
-            MIi_CpuCopy16(data_02038538->buf30, a, 0x14);
-            p = OS_AllocFromHeap(0, -1, 0x113C);
-            MIi_CpuCopy16(data_02038538->buf2c, p, 0x113C);
+            resultCopy = OS_AllocFromHeap(0, -1, 0x14);
+            MIi_CpuCopy16(gGameData->result, resultCopy, 0x14);
+            cursor = OS_AllocFromHeap(0, -1, 0x113C);
+            MIi_CpuCopy16(gGameData->save, cursor, 0x113C);
             StoreNowGameData();
-            MIi_CpuCopy16(p, data_02038538->buf2c, 0xA00);
-            MIi_CpuCopy16(p + 0xA00, data_02038538->buf2c + 0xA00, 0xC8);
-            MIi_CpuCopy16(p + 0xAC8, data_02038538->buf2c + 0xAC8, 0x1E0);
-            MIi_CpuCopy16(p + 0xCA8, data_02038538->buf2c + 0xCA8, 0x24);
-            MIi_CpuCopy16(p + 0xCCC, data_02038538->buf2c + 0xCCC, 0x3C0);
-            if (p != NULL) {
-                OS_FreeToHeap(0, -1, p);
+            MIi_CpuCopy16(cursor, gGameData->save, 0xA00);
+            MIi_CpuCopy16(cursor + 0xA00, (u8 *) gGameData->save + 0xA00, 0xC8);
+            MIi_CpuCopy16(cursor + 0xAC8, (u8 *) gGameData->save + 0xAC8, 0x1E0);
+            MIi_CpuCopy16(cursor + 0xCA8, (u8 *) gGameData->save + 0xCA8, 0x24);
+            MIi_CpuCopy16(cursor + 0xCCC, (u8 *) gGameData->save + 0xCCC, 0x3C0);
+            if (cursor != NULL) {
+                OS_FreeToHeap(0, -1, cursor);
             }
-            AddDiscoveryItemToBag(a);
-            if (a != NULL) {
-                OS_FreeToHeap(0, -1, a);
+            AddDiscoveryItemToBag(resultCopy);
+            if (resultCopy != NULL) {
+                OS_FreeToHeap(0, -1, resultCopy);
             }
             break;
         case 2:
-            f8   = data_ov000_0204d468->f8_11;
-            fc0  = data_ov000_0204d468->fc_0;
-            fc12 = data_ov000_0204d468->fc_12;
+            winCount  = gBattle->winCount;
+            loseCount = gBattle->loseCount;
+            drawCount = gBattle->drawCount;
             StoreNowGameData();
-            data_ov000_0204d468->f8_11 = f8;
-            data_ov000_0204d468->fc_0  = fc0;
-            data_ov000_0204d468->fc_12 = fc12;
+            gBattle->winCount  = winCount;
+            gBattle->loseCount = loseCount;
+            gBattle->drawCount = drawCount;
             break;
         case 3:
             break;
@@ -262,111 +138,111 @@ SaveHead *GetSaveGameData(s32 *size) {
             Local2Global_ObjPara();
             break;
     }
-    if (data_ov000_0204d468->p770 != NULL) {
-        extra = data_ov000_0204d468->s774;
+    if (gBattle->retryData != NULL) {
+        retrySize = gBattle->retryDataSize;
     } else {
-        extra = 0;
+        retrySize = 0;
     }
-    nev   = CountSetUpEventOccur();
-    s680  = (*data_ov000_0204d468->p680 + 3) & ~3;
-    s684  = (*data_ov000_0204d468->p684 + 3) & ~3;
-    sev   = (nev * 4 + 3) & ~3;
-    *size = extra + (sev + (s684 + (s680 + 0x2CC8)));
-    h     = OS_AllocFromHeap(0, -1, *size);
-    MIi_CpuClear16(0, h, *size);
-    h->w0    = data_ov000_0204d468->w1a0;
-    h->f4_0  = data_ov000_0204d468->f14_21;
-    h->f4_10 = 4;
-    h->f4_14 = 0x58;
-    h->f4_24 = nev;
-    h->fc_2  = data_ov000_0204d468->f8_11;
-    h->fc_14 = data_ov000_0204d468->fc_0;
-    h->f10_0 = data_ov000_0204d468->fc_12;
-    h->bc_1  = data_ov000_0204d468->s34.bd8_18;
-    h->f8_7  = data_ov000_0204d468->h258;
-    h->f8_14 = data_ov000_0204d468->f14_8;
-    h->f8_18 = data_ov000_0204d468->f4_4;
-    h->bc_0  = data_ov000_0204d468->b24_8;
-    if (data_ov000_0204d468->p1d0 == NULL) {
-        h->f8_25 = 0;
+    eventCount = CountSetUpEventOccur();
+    fogSize    = (*gBattle->fogMapData + 3) & ~3;
+    sightSize  = (*gBattle->sightMaskData + 3) & ~3;
+    eventsSize = (eventCount * 4 + 3) & ~3;
+    *size      = retrySize + (eventsSize + (sightSize + (fogSize + 0x2CC8)));
+    data       = OS_AllocFromHeap(0, -1, *size);
+    MIi_CpuClear16(0, data, *size);
+    data->playTime              = gBattle->playTime;
+    data->titleNameNo           = gBattle->titleNameNo;
+    data->nationCount           = 4;
+    data->unitCount             = 0x58;
+    data->eventCount            = eventCount;
+    data->winCount              = gBattle->winCount;
+    data->loseCount             = gBattle->loseCount;
+    data->drawCount             = gBattle->drawCount;
+    data->isAlternateDifficulty = gBattle->isAlternateDifficulty;
+    data->mapNo                 = gBattle->mapNo_u16;
+    data->myNation              = gBattle->myNation;
+    data->bgm                   = gBattle->unk_4_4;
+    data->eventRunning          = gBattle->eventRunning;
+    if (gBattle->cameraUnit == NULL) {
+        data->cameraCharNo = 0;
     } else {
-        h->f8_25 = data_ov000_0204d468->p1d0->h1e;
+        data->cameraCharNo = gBattle->cameraUnit->charNo;
     }
-    h->w20[0] = data_ov000_0204d468->w1e0[0];
-    h->w20[1] = data_ov000_0204d468->w1e0[1];
-    h->w20[2] = data_ov000_0204d468->w1e0[2];
-    MIi_CpuCopy16(data_ov000_0204d468->a1c0, h->a14, 0xC);
-    h->w2c[0] = data_ov000_0204d468->w228[0];
-    h->w2c[1] = data_ov000_0204d468->w228[1];
-    h->w2c[2] = data_ov000_0204d468->w228[2];
-    h->w38    = extra;
-    MIi_CpuCopy16(data_020378fc, h->a3c, 0x10);
-    MIi_CpuCopy16(&data_ov000_0204d468->s34, h->a4c, 0xCC);
-    su  = h->units;
-    blk = h->blocks;
-    p   = (u8 *) (su + 0x58);
+    data->cameraYaw[0] = gBattle->cameraYaw_arr[0];
+    data->cameraYaw[1] = gBattle->cameraYaw_arr[1];
+    data->cameraYaw[2] = gBattle->cameraYaw_arr[2];
+    MIi_CpuCopy16(gBattle->cameraDestX_arr, data->cameraDest, 0xC);
+    data->savedYaw[0]   = gBattle->savedYaw_arr[0];
+    data->savedYaw[1]   = gBattle->savedYaw_arr[1];
+    data->savedYaw[2]   = gBattle->savedYaw_arr[2];
+    data->retryDataSize = retrySize;
+    MIi_CpuCopy16(data_020378fc, data->unk_3C, 0x10);
+    MIi_CpuCopy16(&gBattle->messageNo, data->scriptState, 0xCC);
+    saved  = data->units;
+    nation = data->nations;
+    cursor = (u8 *) (saved + 0x58);
     Save_ClearTransientFlags();
     for (i = 0; i < 4; i++) {
-        MIi_CpuCopy16(&data_02038538->blocks[i], blk, sizeof(SaveBlock));
-        blk++;
+        MIi_CpuCopy16(&gGameData->nations[i], nation, sizeof(Nation));
+        nation++;
     }
-    u = data_02038538->units;
+    status = gGameData->units;
     for (i = 0; i < 0x58; i++) {
-        su->b0    = u->b0;
-        su->f1    = u->f2;
-        su->f10   = u->f11;
-        su->h14   = u->h2c;
-        su->f18   = u->f19;
-        su->b30   = u->b31;
-        su->b31   = u->b4_5;
-        su->f4_0  = u->f4_0;
-        su->f4_4  = u->f4_8;
-        su->f4_12 = u->f28;
-        su->f4_15 = u->f4_16;
-        su->f4_22 = u->f4_6;
-        su->f4_18 = u->f8_0;
-        su->b12_0 = u->b4_30;
-        su->b12_1 = u->b4_31;
-        su->f4_24 = u->f8_14;
-        su->f4_28 = u->f8_18;
-        su->b12_2 = u->b8_22;
-        su->f8_0  = u->f8_4;
-        su->b12_3 = u->b8_13;
-        su->b12_4 = u->b8_23;
+        saved->used            = status->used;
+        saved->unitId          = status->unitId;
+        saved->condition       = status->condition;
+        saved->conditionTimer  = status->conditionTimer;
+        saved->charNo          = status->charNo;
+        saved->isLeader        = status->isLeader;
+        saved->unavailable     = status->unavailable;
+        saved->nation          = status->nation;
+        saved->logicNo         = status->logicNo;
+        saved->dir             = status->dir;
+        saved->carriedResource = status->carriedResource;
+        saved->placeState      = status->placeState;
+        saved->spiritNo        = status->spiritNo;
+        saved->selectDisabled  = status->selectDisabled;
+        saved->extraLogic      = status->extraLogic;
+        saved->damageImmunity  = status->damageImmunity;
+        saved->unk_8_18        = status->unk_8_18;
+        saved->unk_8_22        = status->unk_8_22;
+        saved->pictureNo       = status->pictureNo;
+        saved->staysWhenDead   = status->staysWhenDead;
+        saved->dead            = status->dead;
         for (j = 0; j < 3; j++) {
-            su->c[j] = u->c[j];
+            saved->items[j] = status->items_arr[j];
         }
-        su->cf     = u->c29;
-        su->h10    = u->h10;
-        su->s16[0] = u->s18[0];
-        su->s16[1] = u->s18[1];
-        su->s16[2] = u->s18[2];
-        su->s16[3] = u->s18[3];
-        MIi_CpuCopy16(u->a1c, su->a1a, 4);
-        MIi_CpuCopy16(u->a20, su->a1e, 4);
-        su->w24 = u->w24;
+        saved->unitObjNo = status->unitObjNo;
+        saved->hp        = status->hp;
+        saved->unk_18[0] = status->unk_18_arr[0];
+        saved->unk_18[1] = status->unk_18_arr[1];
+        saved->unk_18[2] = status->unk_18_arr[2];
+        saved->unk_18[3] = status->unk_18_arr[3];
+        MIi_CpuCopy16(status->considerType_arr, saved->considerType, 4);
+        MIi_CpuCopy16(status->orderType_arr, saved->orderType, 4);
+        saved->levelMaskOrWait = status->levelMaskOrWait;
         for (j = 0; j < 2; j++) {
-            su->h28[j] = u->h14[j];
+            saved->attackIds[j] = status->attackIds_arr[j];
         }
-        su++;
-        u++;
+        saved++;
+        status++;
     }
-    MIi_CpuCopy16(data_ov000_0204d468->p680, p, s680);
-    p += s680;
-    MIi_CpuCopy16(data_ov000_0204d468->p684, p, s684);
-    p += s684;
-    q = (SaveNode *) p;
-    for (n = data_ov000_0204d468->p1ac; n != NULL; n = n->next) {
-        q->f14 = n->f14;
-        q->h0  = n->h0;
-        q->f0  = n->f0;
-        q++;
+    MIi_CpuCopy16(gBattle->fogMapData, cursor, fogSize);
+    cursor += fogSize;
+    MIi_CpuCopy16(gBattle->sightMaskData, cursor, sightSize);
+    cursor += sightSize;
+    event = (SavedEvent *) cursor;
+    for (setupEvent = gBattle->setupEvents; setupEvent != NULL; setupEvent = setupEvent->next) {
+        event->unk_2_14 = setupEvent->unk_2_14;
+        event->unk_0    = setupEvent->unk_0;
+        event->unk_2_0  = setupEvent->unk_2_0;
+        event++;
     }
-    p += sev;
-    MIi_CpuCopy16(data_02038538->buf2c, p, 0x113C);
-    MIi_CpuCopy16(data_02038538->buf30, p + 0x113C, 0x14);
-    if (extra != 0) {
-        MIi_CpuCopy16(data_ov000_0204d468->p770, p + 0x1150, extra);
+    cursor += eventsSize;
+    MIi_CpuCopy16(gGameData->save, cursor, 0x113C);
+    MIi_CpuCopy16(gGameData->result, cursor + 0x113C, 0x14);
+    if (retrySize != 0) {
+        MIi_CpuCopy16(gBattle->retryData, cursor + 0x1150, retrySize);
     }
-    return h;
+    return data;
 }

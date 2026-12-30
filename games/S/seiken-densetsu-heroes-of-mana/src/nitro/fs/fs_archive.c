@@ -12,17 +12,17 @@ u32 FSi_GetPackedName(const char *name, s32 nameLen) {
     if (nameLen <= 3) {
         int i = 0;
         for (; i < nameLen; ++i) {
-            u32 c = (u32) (*(u8 *) (name + i));
+            u32 c = *(u8 *) (name + i);
             if (c == 0) {
                 break;
             }
             c = (u32) (c - 'A');
-            if (c <= (u32) ('Z' - 'A')) {
-                c = (u32) (c + 'a');
+            if (c <= ('Z' - 'A')) {
+                c += 'a';
             } else {
-                c = (u32) (c + 'A');
+                c += 'A';
             }
-            ret |= (u32) (c << (i * 8));
+            ret |= c << (i * 8);
         }
     }
     return ret;

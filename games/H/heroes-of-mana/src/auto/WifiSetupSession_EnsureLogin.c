@@ -1,18 +1,18 @@
 #include "m2c.h"
 
-s32 WifiSetupSsl_IsIdle();                          /* extern */
-M2C_UNK WifiSetupSession_ConnectServer();                      /* extern */
-M2C_UNK WifiSetupSession_RequestToken();                      /* extern */
-s32 WifiSetupSession_HasToken();                          /* extern */
-extern M2C_UNK data_ov123_020e47a4;
+s32 WifiSetupSsl_IsIdle();
+s32 WifiSetupSession_ConnectServer();
+s32 WifiSetupSession_RequestToken();
+s32 WifiSetupSession_HasToken();
+extern M2C_UNK sSession;
 
 s32 WifiSetupSession_EnsureLogin(void) {
-    s32 var_r0;
-    u32 temp_r0;
+    s32 loggedIn;
+    u32 state;
 
-    if (M2C_FIELD(&data_ov123_020e47a4, u32 **, 8) != NULL) {
-        temp_r0 = *M2C_FIELD(&data_ov123_020e47a4, u32 **, 8);
-        switch (temp_r0) {
+    if (M2C_FIELD(&sSession, u32 **, 8) != NULL) {
+        state = *M2C_FIELD(&sSession, u32 **, 8);
+        switch (state) {
             case 1:
             case 2:
             case 3:
@@ -29,16 +29,16 @@ s32 WifiSetupSession_EnsureLogin(void) {
                 break;
             case 5:
                 if (WifiSetupSsl_IsIdle() != 0) {
-                    *M2C_FIELD(&data_ov123_020e47a4, u32 **, 8) = 0;
+                    *M2C_FIELD(&sSession, u32 **, 8) = 0;
                 }
                 break;
         }
-        if (*M2C_FIELD(&data_ov123_020e47a4, u32 **, 8) == 4) {
-            var_r0 = 1;
+        if (*M2C_FIELD(&sSession, u32 **, 8) == 4) {
+            loggedIn = 1;
         } else {
-            var_r0 = 0;
+            loggedIn = 0;
         }
-        return var_r0;
+        return loggedIn;
     }
     return 0;
 }

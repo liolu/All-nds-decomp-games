@@ -1,63 +1,56 @@
 /* compiler: 1.2/sp3 */
-/* near start: 10 diffs with profile "1.2/sp3 -O2,p" */
-/* near start: 13 diffs with profile "1.2/sp3 -O2,p" */
 #include "m2c.h"
-typedef struct {
-    u8 p[0x1b];
-    s8 sel;
-    u8 page;
-} S;
+#include "ov123_state.h"
 void WifiSetupDialog_PressButton(s32);
 void DWCi_Coord2Rect(void *, void *, void *);
 s32 DWCi_TPlCheckTrigger(void *);
 s32 DWCi_IPTlCheckTrigger(s32);
-extern u8 data_ov123_020d3c00[];
-extern u8 data_ov123_020d3c18[];
-extern s8 data_ov123_020d3c24[];
+extern u8 sDialogButtonCounts[];
+extern u8 sDialogButtonSlots[];
+extern s8 sDialogKeyResults[];
 extern u8 data_ov123_020d3c3c[];
 extern u8 data_ov123_020d3c98[];
-extern S *data_ov123_020dfba4;
 
 void WifiSetupDialog_HandleInput(void) {
-    s32 sp0[2];
+    s32 rect[2];
     s32 i;
     u32 page;
-    S *st;
+    DialogWork *st;
     s32 j;
     s32 n;
     i    = 0;
-    page = data_ov123_020dfba4->page;
-    if ((s32) data_ov123_020d3c00[page] > 0) {
+    page = sDialog->dialogType;
+    if ((s32) sDialogButtonCounts[page] > 0) {
     loop:
-        DWCi_Coord2Rect(data_ov123_020d3c98 + page * 8 + (data_ov123_020d3c18 + page * 2)[i] * 4,
-                        data_ov123_020d3c3c + page * 4, sp0);
-        if (DWCi_TPlCheckTrigger(sp0) != 0) {
-            data_ov123_020dfba4->sel = i;
+        DWCi_Coord2Rect(data_ov123_020d3c98 + page * 8 + (sDialogButtonSlots + page * 2)[i] * 4,
+                        data_ov123_020d3c3c + page * 4, rect);
+        if (DWCi_TPlCheckTrigger(rect) != 0) {
+            sDialog->selected = i;
         } else {
             i++;
-            page = data_ov123_020dfba4->page;
-            if (i < data_ov123_020d3c00[page]) {
+            page = sDialog->dialogType;
+            if (i < sDialogButtonCounts[page]) {
                 goto loop;
             }
         }
     }
     if (DWCi_IPTlCheckTrigger(1) != 0) {
-        data_ov123_020dfba4->sel = data_ov123_020d3c24[data_ov123_020dfba4->page * 2];
+        sDialog->selected = sDialogKeyResults[sDialog->dialogType * 2];
     }
     if (DWCi_IPTlCheckTrigger(2) != 0) {
-        data_ov123_020dfba4->sel = (data_ov123_020d3c24 + 1)[data_ov123_020dfba4->page * 2];
+        sDialog->selected = (sDialogKeyResults + 1)[sDialog->dialogType * 2];
     }
-    st = data_ov123_020dfba4;
+    st = sDialog;
     j  = 0;
-    n  = data_ov123_020d3c00[st->page];
+    n  = sDialogButtonCounts[st->dialogType];
     if (n > 0) {
         do {
-            if (j == st->sel) {
+            if (j == st->selected) {
                 WifiSetupDialog_PressButton(j);
                 return;
             }
             j++;
-        } while (j < data_ov123_020d3c00[st->page]);
+        } while (j < sDialogButtonCounts[st->dialogType]);
     }
-    st->sel = -1;
+    st->selected = -1;
 }

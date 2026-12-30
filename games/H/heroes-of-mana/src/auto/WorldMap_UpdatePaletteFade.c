@@ -1,51 +1,51 @@
 #include "m2c.h"
 typedef struct {
     u8 pad[0x404];
-    u32 f0 : 1;
-    u32 f1 : 1;
-    u32 f2 : 1;
-    u32 p3 : 8;
-    u32 cur : 9;
-    u32 end : 9;
-    u32 f29 : 1;
-    u32 f30 : 1;
-    u32 f31 : 1;
-    s32 pos;
-    s32 len;
-} W;
+    u32 unk_4_0 : 1;
+    u32 active : 1;
+    u32 unk_4_2 : 1;
+    u32 unk_bits : 8;
+    u32 firstColor : 9;
+    u32 colorEnd : 9;
+    u32 unk_4_29 : 1;
+    u32 unk_4_30 : 1;
+    u32 unk_4_31 : 1;
+    s32 frame;
+    s32 duration;
+} PaletteFade;
 void WorldMap_LerpColor555(void *, void *, void *, s32, s32);
 void WorldMap_AddSubColor555(void *, void *, void *, s32, s32, u32);
-void WorldMap_UpdatePaletteFade(W *w) {
-    s32 n;
-    u32 i;
-    u8 *q;
-    u8 *p;
-    if (w->f1 == 0) {
+void WorldMap_UpdatePaletteFade(PaletteFade *fade) {
+    s32 level;
+    u32 colorNo;
+    u8 *dst;
+    u8 *src;
+    if (fade->active == 0) {
         return;
     }
-    if (w->f2 == 0) {
-        n = w->pos;
+    if (fade->unk_4_2 == 0) {
+        level = fade->frame;
     } else {
-        n = w->len - w->pos;
+        level = fade->duration - fade->frame;
     }
-    i = w->cur;
-    if (i < w->end) {
-        q = (u8 *) w + 0x200 + i * 2;
-        p = (u8 *) w + i * 2;
+    colorNo = fade->firstColor;
+    if (colorNo < fade->colorEnd) {
+        dst = (u8 *) fade + 0x200 + colorNo * 2;
+        src = (u8 *) fade + colorNo * 2;
         do {
-            if (w->f29 == 0) {
-                WorldMap_LerpColor555(p, (u8 *) w + 0x400, q, n, w->len - 1);
+            if (fade->unk_4_29 == 0) {
+                WorldMap_LerpColor555(src, (u8 *) fade + 0x400, dst, level, fade->duration - 1);
             } else {
-                WorldMap_AddSubColor555(p, (u8 *) w + 0x400, q, n, w->len - 1, w->f30);
+                WorldMap_AddSubColor555(src, (u8 *) fade + 0x400, dst, level, fade->duration - 1, fade->unk_4_30);
             }
-            i++;
-            q += 2;
-            p += 2;
-        } while (i < w->end);
+            colorNo++;
+            dst += 2;
+            src += 2;
+        } while (colorNo < fade->colorEnd);
     }
-    if (w->pos >= w->len) {
-        w->f1 = 0;
+    if (fade->frame >= fade->duration) {
+        fade->active = 0;
     }
-    w->pos = w->pos + 1;
-    w->f0  = 1;
+    fade->frame += 1;
+    fade->unk_4_0 = 1;
 }

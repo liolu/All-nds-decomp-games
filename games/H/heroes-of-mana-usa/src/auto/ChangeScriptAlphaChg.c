@@ -1,17 +1,17 @@
 /* compiler: 1.2/sp2p3 -profile */
 #include "m2c.h"
 
-s32 ChangeScriptAlphaChg(M2C_UNK arg0) {
-    M2C_UNK var_r0;
-    s32 temp_r2;
+s32 ChangeScriptAlphaChg(s32 object) {
+    s32 isDone;
+    s32 alphaBits;
 
-    temp_r2 = M2C_FIELD(arg0, s32 *, 8);
-    if (((u32) (temp_r2 << 9) >> 0x1F) == 0) {
-        var_r0 = 1;
-    } else if (((u32) (temp_r2 << 0x13) >> 0x18) == ((u32) (temp_r2 << 0xB) >> 0x18)) {
-        var_r0 = 1;
+    alphaBits = M2C_FIELD(object, s32 *, 8);
+    if (GET_BITS(alphaBits, 22, 1) == 0) {
+        isDone = 1;
+    } else if (GET_BITS(alphaBits, 5, 8) == GET_BITS(alphaBits, 13, 8)) {
+        isDone = 1;
     } else {
-        var_r0 = 0;
+        isDone = 0;
     }
-    return var_r0;
+    return isDone;
 }

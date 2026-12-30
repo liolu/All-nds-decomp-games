@@ -1,36 +1,36 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-s32 gpiCanFreeProfile(void *);                    /* extern */
-M2C_UNK gpiRemoveProfile(void **, void *);       /* extern */
-s32 gpiGetProfile(void **, M2C_UNK, void **); /* extern */
-M2C_UNK gpiSetErrorString(void **, M2C_UNK *);    /* extern */
-M2C_UNK DWCi_GsFree(s32);                   /* extern */
+s32 gpiCanFreeProfile(void *);
+s32 gpiRemoveProfile(void **, void *);
+s32 gpiGetProfile(void **, s32, void **);
+s32 gpiSetErrorString(void **, s32 *);
+s32 DWCi_GsFree(s32);
 extern M2C_UNK data_ov123_020d9c04;
 
-s32 gpDenyBuddyRequest(void **arg0, M2C_UNK arg1) {
-    void *sp0;
-    void *temp_r5;
+s32 gpDenyBuddyRequest(void **connection, s32 profileId) {
+    void *profile;
+    void *iconnection;
 
-    if ((arg0 == NULL) || (temp_r5 = *arg0, (temp_r5 == NULL))) {
+    if ((connection == NULL) || (iconnection = *connection, (iconnection == NULL))) {
         return 2;
     }
-    if (M2C_FIELD(temp_r5, s32 *, 0x108) != 0) {
+    if (M2C_FIELD(iconnection, s32 *, 0x108) != 0) {
         return 0;
     }
-    if (M2C_FIELD(temp_r5, s32 *, 0x1D8) == 4) {
-        gpiSetErrorString(arg0, &data_ov123_020d9c04);
+    if (M2C_FIELD(iconnection, s32 *, 0x1D8) == 4) {
+        gpiSetErrorString(connection, &data_ov123_020d9c04);
         return 2;
     }
-    if (gpiGetProfile(arg0, arg1, &sp0) == 0) {
+    if (gpiGetProfile(connection, profileId, &profile) == 0) {
         return 0;
     }
-    M2C_FIELD(sp0, s32 *, 0x14) = (s32) (M2C_FIELD(sp0, s32 *, 0x14) - 1);
-    if ((M2C_FIELD(temp_r5, s32 *, 0x100) == 0) && ((s32) M2C_FIELD(sp0, s32 *, 0x14) <= 0)) {
-        DWCi_GsFree(M2C_FIELD(sp0, s32 *, 0x10));
-        M2C_FIELD(sp0, s32 *, 0x10) = 0;
-        if (gpiCanFreeProfile(sp0) != 0) {
-            gpiRemoveProfile(arg0, sp0);
+    M2C_FIELD(profile, s32 *, 0x14) -= 1;
+    if ((M2C_FIELD(iconnection, s32 *, 0x100) == 0) && ((s32) M2C_FIELD(profile, s32 *, 0x14) <= 0)) {
+        DWCi_GsFree(M2C_FIELD(profile, s32 *, 0x10));
+        M2C_FIELD(profile, s32 *, 0x10) = 0;
+        if (gpiCanFreeProfile(profile) != 0) {
+            gpiRemoveProfile(connection, profile);
         }
     }
     return 0;

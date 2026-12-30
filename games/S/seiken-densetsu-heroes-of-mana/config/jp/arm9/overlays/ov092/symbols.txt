@@ -13,5 +13,5 @@ Scenario87_GrantGroupKillRewards kind:function(arm,size=0x124) addr:0x020cb784
 Scenario87_GameOverUnit11Lost kind:function(arm,size=0x80) addr:0x020cb8a8
 Scenario87_GiveRandomBossItem kind:function(arm,size=0x138) addr:0x020cb928
 Scenario87_Main kind:function(arm,size=0xe50) addr:0x020cba60
-data_ov092_020cc8b0 kind:data(any) addr:0x020cc8b0
-data_ov092_020cc8c8 kind:data(any) addr:0x020cc8c8
+gScenario87BossItemMessageTable kind:data(any) addr:0x020cc8b0
+gScenario87MemberPosTable kind:data(any) addr:0x020cc8c8

@@ -1,11 +1,8 @@
 /* compiler: 1.2/sp3 -profile */
-typedef struct {
-    char p[0x30];
-    unsigned char *q;
-} G;
-extern G *data_02038538;
+#include "game_state.h"
+#include "m2c.h"
 void PickUpItem(unsigned char item) {
-    unsigned char *q = data_02038538->q;
+    unsigned char *q = (u8 *) gGameData->result;
     unsigned char *p = q + 1;
     int i;
     for (i = 1; i < 4; i++, p++) {

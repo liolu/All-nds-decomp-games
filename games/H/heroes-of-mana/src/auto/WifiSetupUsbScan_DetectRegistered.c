@@ -29,8 +29,8 @@ typedef struct {
     Ent *ent[1];
 } Hdr;
 
-extern G *data_ov123_020e46e0;
-extern u8 data_ov123_020d8324[];
+extern G *sUsbScan;
+extern u8 kUsbApSsidPrefix[];
 void DC_InvalidateRange(void *p, u32 n);
 s32 memcmp(const void *a, const void *b, s32 c);
 
@@ -42,20 +42,20 @@ void WifiSetupUsbScan_DetectRegistered(Hdr *h) {
     Slot *s;
     G *g;
 
-    if (data_ov123_020e46e0->flag != 0) {
-        if (data_ov123_020e46e0->fn != NULL) {
-            data_ov123_020e46e0->fn(data_ov123_020e46e0->flag);
+    if (sUsbScan->flag != 0) {
+        if (sUsbScan->fn != NULL) {
+            sUsbScan->fn(sUsbScan->flag);
         }
         return;
     }
-    DC_InvalidateRange(data_ov123_020e46e0->buf, 0x400);
+    DC_InvalidateRange(sUsbScan->buf, 0x400);
     n = h->cnt;
     i = 0;
     if (i < n) {
-        g = data_ov123_020e46e0;
+        g = sUsbScan;
         do {
             e = h->ent[i];
-            if (memcmp(e->name, data_ov123_020d8324, 8) != 0) {
+            if (memcmp(e->name, kUsbApSsidPrefix, 8) != 0) {
                 continue;
             }
             if ((e->bits & 1) == 0) {

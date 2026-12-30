@@ -1,8 +1,8 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-M2C_UNK ResetUnitSelect(s32);                   /* extern */
+s32 ResetUnitSelect(s32);
 
-void CancelUnitSelect(M2C_UNK arg0) {
-    ResetUnitSelect(arg0);
+void CancelUnitSelect(s32 unused) {
+    ResetUnitSelect(unused);
 }

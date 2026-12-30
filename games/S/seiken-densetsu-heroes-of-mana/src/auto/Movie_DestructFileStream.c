@@ -1,13 +1,13 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK Movie_FreeStreamObject();                      /* extern */
-extern M2C_UNK data_ov110_020ded68;
-extern M2C_UNK data_ov110_020ded8c;
+s32 Movie_FreeStreamObject();
+extern M2C_UNK gMovieStreamVtable;
+extern M2C_UNK gMovieFileStreamVtable;
 
-M2C_UNK **Movie_DestructFileStream(M2C_UNK **arg0) {
-    *arg0 = &data_ov110_020ded8c;
-    *arg0 = &data_ov110_020ded68;
-    Movie_FreeStreamObject(arg0);
-    return arg0;
+s32 **Movie_DestructFileStream(s32 **stream) {
+    *stream = &gMovieFileStreamVtable;
+    *stream = &gMovieStreamVtable;
+    Movie_FreeStreamObject(stream);
+    return stream;
 }

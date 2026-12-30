@@ -1,52 +1,36 @@
+#include "game_state.h"
 #include "m2c.h"
 
-typedef struct Obj {
-    u8 pad[0xA8];
-    u16 lo : 14;
-    u16 kind : 2;
-} Obj;
-
-typedef struct Inner {
-    u8 pad[0x10];
-    u16 lvl;
-} Inner;
-
-typedef struct Row {
-    Inner *p;
-    u8 pad[0x10C];
-} Row;
-
-extern Row data_ov003_020b0dd8[];
-s32 GetGaiaTrentFromShip(Obj *);
-void ReOrderOrderUnit(Obj *);
-void researchHookObj(Obj *);
-s32 GetHookAooNo(Obj *, s32, s32, s32);
+s32 GetGaiaTrentFromShip(Unit *);
+void ReOrderOrderUnit(Unit *);
+void researchHookObj(Unit *);
+s32 GetHookAooNo(Unit *, s32, s32, s32);
 s32 checkHookStatus(s32);
-void changeOccWithKihon(s32, Obj *, s32, s32);
+void changeOccWithKihon(s32, Unit *, s32, s32);
+void UnitLogic_Think49_ShipAnchor(Unit *ship) {
+    s32 gaiaNo;
+    s32 hookNo;
 
-void UnitLogic_Think49_ShipAnchor(Obj *arg0) {
-    s32 t;
-    s32 r;
-    if (arg0->kind == 2) {
-        t = GetGaiaTrentFromShip(arg0);
-        if (t == -1) {
+    if (ship->anchorState == 2) {
+        gaiaNo = GetGaiaTrentFromShip(ship);
+        if (gaiaNo == -1) {
             return;
         }
-        if (data_ov003_020b0dd8[t].p->lvl >= 5) {
-            ReOrderOrderUnit(arg0);
+        if (gUnitStatusPtrs[gaiaNo].status->hp >= 5) {
+            ReOrderOrderUnit(ship);
             return;
         }
     }
-    researchHookObj(arg0);
-    r = GetHookAooNo(arg0, 0, 0, 1);
-    if (r == -1 || checkHookStatus(r) != -1) {
-        r = GetHookAooNo(arg0, 0, 0, 2);
+    researchHookObj(ship);
+    hookNo = GetHookAooNo(ship, 0, 0, 1);
+    if (hookNo == -1 || checkHookStatus(hookNo) != -1) {
+        hookNo = GetHookAooNo(ship, 0, 0, 2);
     }
-    if (r == -1) {
+    if (hookNo == -1) {
         return;
     }
-    if (checkHookStatus(r) != -1) {
+    if (checkHookStatus(hookNo) != -1) {
         return;
     }
-    changeOccWithKihon(2, arg0, r, 0);
+    changeOccWithKihon(2, ship, hookNo, 0);
 }

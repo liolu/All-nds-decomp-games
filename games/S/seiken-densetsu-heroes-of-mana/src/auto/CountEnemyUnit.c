@@ -1,46 +1,27 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-typedef struct {
-    u32 pad0[5];
-    u32 a : 8;
-    u32 k : 4;
-    u32 b : 20;
-} Hd;
-
-typedef struct {
-    u32 act : 1;
-    u32 pad : 31;
-    u32 w4;
-    u32 c : 23;
-    u32 t : 4;
-    u32 d : 5;
-    u8 rest[0x110 - 12];
-} Un;
-
-extern Hd *data_ov000_0204d468;
-extern Un data_ov003_020acb90[];
-
 s32 CountEnemyUnit(void) {
-    Un *p = data_ov003_020acb90;
-    u32 k = data_ov000_0204d468->k;
-    s32 n = 0;
+    Unit *unit   = gUnits;
+    u32 myNation = gBattle->myNation;
+    s32 count    = 0;
     s32 i;
-    s32 a, b;
-    if (k == 0 || k == 2) {
-        a = 1;
-        b = 3;
+    s32 enemyNation1, enemyNation2;
+    if (myNation == 0 || myNation == 2) {
+        enemyNation1 = 1;
+        enemyNation2 = 3;
     } else {
-        a = 0;
-        b = 2;
+        enemyNation1 = 0;
+        enemyNation2 = 2;
     }
-    for (i = 0; i < 0x42; i++, p++) {
-        if (p->act) {
-            u32 t = p->t;
-            if (t == a || t == b) {
-                n++;
+    for (i = 0; i < 0x42; i++, unit++) {
+        if (unit->active) {
+            u32 nation = unit->nation;
+            if (nation == enemyNation1 || nation == enemyNation2) {
+                count++;
             }
         }
     }
-    return n;
+    return count;
 }

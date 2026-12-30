@@ -1,12 +1,12 @@
 /* compiler: 1.2/sp2p3 -thumb */
 #include "m2c.h"
 
-s32 AOSS_GetSecurityType(s32 arg0) {
-    s32 var_r2;
+s32 AOSS_GetSecurityType(s32 capability) {
+    s32 encrypted;
 
-    var_r2 = 0;
-    if (arg0 & 0x10) {
-        var_r2 = 1;
+    encrypted = 0;
+    if (capability & 0x10) {
+        encrypted = 1;
     }
-    return var_r2;
+    return encrypted;
 }

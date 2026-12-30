@@ -1,10 +1,10 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-M2C_UNK PutCompasIcon(M2C_UNK);               /* extern */
-M2C_UNK deleteCompasIcon(s32);                   /* extern */
+s32 PutCompasIcon(s32);
+s32 deleteCompasIcon(s32);
 
-void ChangeCompasIcon(M2C_UNK arg0) {
-    deleteCompasIcon(arg0);
+void ChangeCompasIcon(s32 direction) {
+    deleteCompasIcon(direction);
     PutCompasIcon(0);
 }

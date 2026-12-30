@@ -1,23 +1,23 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK WifiSetupMessage_Show(M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK WifiSetupBanner_Show(M2C_UNK);               /* extern */
-M2C_UNK WifiSetupBackground_LoadHeader(M2C_UNK);               /* extern */
-M2C_UNK WifiSetupApp_SetStateFunc(M2C_UNK *);             /* extern */
-M2C_UNK WifiSetupConnectionList_ShowCursor();                      /* extern */
-M2C_UNK WifiSetupConnectionList_CreateIcons();                      /* extern */
-M2C_UNK WifiSetupConnectionList_LoadGraphics();                      /* extern */
-void *WifiSetupHeap_Alloc(M2C_UNK, M2C_UNK);        /* extern */
-extern void *data_ov123_020dfb54;
-extern M2C_UNK WifiSetupConnectionList_FadeIn;
+s32 WifiSetupMessage_Show(s32, s32, s32);
+s32 WifiSetupBanner_Show(s32);
+s32 WifiSetupBackground_LoadHeader(s32);
+s32 WifiSetupApp_SetStateFunc(s32 *);
+s32 WifiSetupConnectionList_ShowCursor();
+s32 WifiSetupConnectionList_CreateIcons();
+s32 WifiSetupConnectionList_LoadGraphics();
+void *WifiSetupHeap_Alloc(s32, s32);
+extern void *sConnList;
+extern s32 WifiSetupConnectionList_FadeIn;
 
 void WifiSetupConnectionList_Init(void) {
-    void *temp_r0;
+    void *work;
 
-    temp_r0                        = WifiSetupHeap_Alloc(0x20, 4);
-    data_ov123_020dfb54            = temp_r0;
-    M2C_FIELD(temp_r0, s8 *, 0x1D) = 0;
+    work                        = WifiSetupHeap_Alloc(0x20, 4);
+    sConnList                   = work;
+    M2C_FIELD(work, s8 *, 0x1D) = 0;
     WifiSetupConnectionList_LoadGraphics();
     WifiSetupBackground_LoadHeader(1);
     WifiSetupMessage_Show(0x2F, -1, 0);

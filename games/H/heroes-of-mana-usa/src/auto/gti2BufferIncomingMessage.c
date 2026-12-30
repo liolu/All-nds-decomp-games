@@ -1,6 +1,5 @@
 /* compiler: 1.2/sp3 */
 /* MATCH 1.2/sp3 */
-/* near start: 9 diffs with profile "1.2/sp3" */
 #include "m2c.h"
 
 typedef struct {
@@ -19,55 +18,56 @@ extern void gti2BufferWriteData(void *, s32, s32);
 extern s32 gti2SendNack(void *, u16, u16);
 extern u8 gti2IncomingBufferMessageCompare[];
 
-s32 gti2BufferIncomingMessage(u8 *obj, s32 arg1, s32 id, s32 arg3, s32 arg4, s32 *out) {
-    Rec rec;
-    s32 n;
+s32 gti2BufferIncomingMessage(u8 *connection, s32 type, s32 serialNumber, s32 message, s32 length, s32 *overflow) {
+    Rec held;
+    s32 count;
     s32 i;
-    u16 cur;
-    u8 *p;
+    u16 heldSerial;
+    u8 *prevMessage;
 
-    n = ArrayLength(*(s32 *) (obj + 0x5C));
-    i = 0;
-    if (n > 0) {
+    count = ArrayLength(*(s32 *) (connection + 0x5C));
+    i     = 0;
+    if (count > 0) {
     loop1:
-        cur = *(u16 *) (ArrayNth(*(s32 *) (obj + 0x5C), i) + 0xC);
-        if (cur == id) {
-            *out = 0;
+        heldSerial = *(u16 *) (ArrayNth(*(s32 *) (connection + 0x5C), i) + 0xC);
+        if (heldSerial == serialNumber) {
+            *overflow = 0;
             return 1;
         }
-        if (gti2SNDiff(cur, id) > 0 || (i += 1, i >= n)) {
+        if (gti2SNDiff(heldSerial, serialNumber) > 0 || (i += 1, i >= count)) {
             goto block5;
         }
         goto loop1;
     }
 block5:
-    if (gti2GetBufferFreeSpace(obj + 0x44) < arg4) {
-        *out = 1;
+    if (gti2GetBufferFreeSpace(connection + 0x44) < length) {
+        *overflow = 1;
         return 1;
     }
-    rec.a = *(s32 *) (obj + 0x4C);
-    rec.b = arg4;
-    rec.c = arg1;
-    rec.d = id;
-    ArrayInsertSorted(*(s32 *) (obj + 0x5C), &rec, gti2IncomingBufferMessageCompare);
-    if (n + 1 != ArrayLength(*(s32 *) (obj + 0x5C))) {
-        *out = 1;
+    held.a = *(s32 *) (connection + 0x4C);
+    held.b = length;
+    held.c = type;
+    held.d = serialNumber;
+    ArrayInsertSorted(*(s32 *) (connection + 0x5C), &held, gti2IncomingBufferMessageCompare);
+    if (count + 1 != ArrayLength(*(s32 *) (connection + 0x5C))) {
+        *overflow = 1;
         return 1;
     }
-    gti2BufferWriteData(obj + 0x44, arg3, arg4);
-    if (n == 0) {
-        if (gti2SendNack(obj, *(u16 *) (obj + 0x66), id - 1) == 0) {
+    gti2BufferWriteData(connection + 0x44, message, length);
+    if (count == 0) {
+        if (gti2SendNack(connection, *(u16 *) (connection + 0x66), serialNumber - 1) == 0) {
             return 0;
         }
     } else {
-        cur = *(u16 *) (ArrayNth(*(s32 *) (obj + 0x5C), n) + 0xC);
-        if (cur == id) {
-            p = ArrayNth(*(s32 *) (obj + 0x5C), n - 1);
-            if ((u16) gti2SNDiff(id, *(u16 *) (p + 0xC)) > 1 && gti2SendNack(obj, *(u16 *) (p + 0xC) + 1, id - 1) == 0) {
+        heldSerial = *(u16 *) (ArrayNth(*(s32 *) (connection + 0x5C), count) + 0xC);
+        if (heldSerial == serialNumber) {
+            prevMessage = ArrayNth(*(s32 *) (connection + 0x5C), count - 1);
+            if ((u16) gti2SNDiff(serialNumber, *(u16 *) (prevMessage + 0xC)) > 1 &&
+                gti2SendNack(connection, *(u16 *) (prevMessage + 0xC) + 1, serialNumber - 1) == 0) {
                 return 0;
             }
         }
     }
-    *out = 0;
+    *overflow = 0;
     return 1;
 }

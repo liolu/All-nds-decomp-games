@@ -13,21 +13,21 @@ typedef struct {
     int p0;
     A *a;
 } G;
-extern G *data_ov123_020dcdb4;
+extern G *stpFriendCnt;
 int DWCi_CheckLogin(void);
 int gpSetStatusA(A *, int, void *, void *);
 int DWCi_SetGPStatus(int x, char *y, char *z) {
-    if (data_ov123_020dcdb4 == 0 || DWCi_CheckLogin() == 0) {
+    if (stpFriendCnt == 0 || DWCi_CheckLogin() == 0) {
         return 0;
     }
     if (x == -1) {
-        x = data_ov123_020dcdb4->a->b->w214;
+        x = stpFriendCnt->a->b->w214;
     }
     if (y == 0) {
-        y = data_ov123_020dcdb4->a->b->s1;
+        y = stpFriendCnt->a->b->s1;
     }
     if (z == 0) {
-        z = data_ov123_020dcdb4->a->b->s2;
+        z = stpFriendCnt->a->b->s2;
     }
-    return gpSetStatusA(data_ov123_020dcdb4->a, x, y, z);
+    return gpSetStatusA(stpFriendCnt->a, x, y, z);
 }

@@ -1,7 +1,7 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 extern u8 OSi_ThreadInfo[];
-extern u16 data_ov123_020da6b8;
+extern u16 sEphemeralPort;
 u16 CPS_SocGetEport(void) {
     s32 found;
     u8 *cur;
@@ -10,14 +10,14 @@ u16 CPS_SocGetEport(void) {
     u8 *head;
     head = *(u8 **) (OSi_ThreadInfo + 8);
     do {
-        found               = 0;
-        data_ov123_020da6b8 = data_ov123_020da6b8 + 1;
-        if (data_ov123_020da6b8 < 0x400 || data_ov123_020da6b8 >= 0x1388) {
-            data_ov123_020da6b8 = 0x400;
+        found = 0;
+        sEphemeralPort += 1;
+        if (sEphemeralPort < 0x400 || sEphemeralPort >= 0x1388) {
+            sEphemeralPort = 0x400;
         }
         cur = head;
         if (cur != NULL) {
-            id = data_ov123_020da6b8;
+            id = sEphemeralPort;
             do {
                 p = *(u8 **) (cur + 0xa4);
                 if (p != NULL && *(s32 *) p != 0 && *(u16 *) (p + 0xa) == id) {
@@ -28,5 +28,5 @@ u16 CPS_SocGetEport(void) {
             } while (cur != NULL);
         }
     } while (found != 0);
-    return data_ov123_020da6b8;
+    return sEphemeralPort;
 }

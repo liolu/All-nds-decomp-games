@@ -1,5 +1,6 @@
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-void TextureMemory_SetDeferred(void *arg0, s8 arg1) {
-    M2C_FIELD(arg0, s8 *, 4) = arg1;
+void TextureMemory_SetDeferred(TextureMemory *self, s8 deferred) {
+    self->deferred = deferred;
 }

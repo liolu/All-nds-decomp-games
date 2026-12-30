@@ -1,29 +1,20 @@
 #include "m2c.h"
+#include "ov111_state.h"
 
-typedef struct D {
-    u8 pad[0x3e];
-    s16 v;
-    u8 pad2[0x104 - 0x40];
-    s32 idx;
-    u8 pad3[0x50c - 0x108];
-    u16 c;
-    u16 f : 1;
-    u16 g : 15;
-} D;
-extern D *data_ov111_020f1bb8;
+extern WorldMapScriptActor *sWorldMapScript;
 s16 WorldMap_ReadScriptOperand(s32);
 
 void WorldMap_Op1F_WaitFrames(void) {
-    D *d   = data_ov111_020f1bb8;
-    s16 *p = (s16 *) ((u8 *) d + 0x3e);
-    s32 o  = d->idx * 0x18;
-    if (*(s16 *) ((u8 *) p + o) != 0) {
-        *(s16 *) ((u8 *) p + o) -= 1;
+    WorldMapScriptActor *actor = sWorldMapScript;
+    s16 *timers                = (s16 *) ((u8 *) actor + 0x3e);
+    s32 offset                 = actor->currentThread * 0x18;
+    if (*(s16 *) ((u8 *) timers + offset) != 0) {
+        *(s16 *) ((u8 *) timers + offset) -= 1;
     } else {
-        *(s16 *) ((u8 *) d + d->idx * 0x18 + 0x3e) = WorldMap_ReadScriptOperand(1);
+        *(s16 *) ((u8 *) actor + actor->currentThread * 0x18 + 0x3e) = WorldMap_ReadScriptOperand(1);
     }
-    if (*(s16 *) ((u8 *) data_ov111_020f1bb8 + data_ov111_020f1bb8->idx * 0x18 + 0x3e) == 0) {
-        data_ov111_020f1bb8->c += 3;
+    if (*(s16 *) ((u8 *) sWorldMapScript + sWorldMapScript->currentThread * 0x18 + 0x3e) == 0) {
+        sWorldMapScript->posSigned += 3;
     }
-    data_ov111_020f1bb8->f = 1;
+    sWorldMapScript->yield = 1;
 }

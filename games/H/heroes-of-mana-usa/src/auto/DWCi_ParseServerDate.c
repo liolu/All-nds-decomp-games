@@ -21,11 +21,11 @@ char *strcpy(char *, char *);
 s32 atol(char *);
 s32 strcmp(char *, char *);
 
-extern char data_ov123_020dc5b8[];
-extern char *data_ov123_020dc588[];
+extern char kSampleHttpDate[];
+extern char *kMonthNames[];
 extern s32 errno;
-extern s32 data_ov123_020e16ec;
-extern s64 data_ov123_020e16f0;
+extern s32 sServerDateValid;
+extern s64 sServerTimeDiff;
 
 s32 DWCi_ParseServerDate(char *str) {
     RTCDate d;
@@ -35,7 +35,7 @@ s32 DWCi_ParseServerDate(char *str) {
     s64 cmp;
     s32 i;
 
-    if (strlen(str) != strlen(data_ov123_020dc5b8)) {
+    if (strlen(str) != strlen(kSampleHttpDate)) {
         goto fail;
     }
     if (str[7] != ' ') {
@@ -81,7 +81,7 @@ s32 DWCi_ParseServerDate(char *str) {
     d.year -= 2000;
     d.month = 13;
     for (i = 0; i < 12; i++) {
-        if (strcmp(data_ov123_020dc588[i], &buf[8]) == 0) {
+        if (strcmp(kMonthNames[i], &buf[8]) == 0) {
             d.month = i + 1;
             break;
         }
@@ -113,8 +113,8 @@ s32 DWCi_ParseServerDate(char *str) {
     if (cmp == -1) {
         goto fail;
     }
-    data_ov123_020e16f0 = now - cmp;
-    data_ov123_020e16ec = 1;
+    sServerTimeDiff  = now - cmp;
+    sServerDateValid = 1;
     return 1;
 fail:
     return 0;

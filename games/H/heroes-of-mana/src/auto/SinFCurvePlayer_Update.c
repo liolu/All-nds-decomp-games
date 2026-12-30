@@ -1,11 +1,12 @@
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-M2C_UNK SinFCurvePlayer_EvaluateStub(s32 *, void *);         /* extern */
+s32 SinFCurvePlayer_EvaluateStub(s32 *, void *);
 
-void SinFCurvePlayer_Update(void *arg0) {
-    s32 sp0;
+void SinFCurvePlayer_Update(SinFCurvePlayer *self) {
+    s32 value;
 
-    M2C_FIELD(arg0, s32 *, 8) = (s32) (M2C_FIELD(arg0, s32 *, 8) + 1);
-    SinFCurvePlayer_EvaluateStub(&sp0, arg0);
-    M2C_FIELD(arg0, s32 *, 0xC) = sp0;
+    self->frame += 1;
+    SinFCurvePlayer_EvaluateStub(&value, self);
+    self->unk_C = value;
 }

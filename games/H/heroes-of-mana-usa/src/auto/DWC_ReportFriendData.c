@@ -7,20 +7,20 @@ void DWC_IsBuddyFriendData(s32);
 s32 DWCi_Acc_GetFlag_DataType(s32);
 s64 DWCi_Acc_GetFriendKey(s32);
 
-void DWC_ReportFriendData(u8 *arg0, s32 arg1) {
+void DWC_ReportFriendData(u8 *userData, s32 friendData) {
     u8 buf[0x24];
     s64 r;
-    if (DWCi_Acc_GetFlag_DataType(arg1) == 3) {
-        DWC_IsBuddyFriendData(arg1);
+    if (DWCi_Acc_GetFlag_DataType(friendData) == 3) {
+        DWC_IsBuddyFriendData(friendData);
         return;
     }
-    if (DWCi_Acc_GetFlag_DataType(arg1) == 2) {
-        r = DWCi_Acc_GetFriendKey(arg1);
+    if (DWCi_Acc_GetFlag_DataType(friendData) == 2) {
+        r = DWCi_Acc_GetFriendKey(friendData);
         DWC_FriendKeyToString(buf, (s32) r, (s32) (r >> 32));
         return;
     }
-    if (DWCi_Acc_GetFlag_DataType(arg1) != 1) {
+    if (DWCi_Acc_GetFlag_DataType(friendData) != 1) {
         return;
     }
-    DWCi_Acc_LoginIdToUserName(arg1, *(s32 *) (arg0 + 0x24), buf + 0xd);
+    DWCi_Acc_LoginIdToUserName(friendData, *(s32 *) (userData + 0x24), buf + 0xd);
 }

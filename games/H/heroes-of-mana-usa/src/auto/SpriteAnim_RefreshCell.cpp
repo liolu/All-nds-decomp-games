@@ -1,69 +1,69 @@
 #include "m2c.h"
-struct S {
+struct Cell {
     virtual void f0();
-    virtual void f1();
+    virtual void Delete();
 };
-struct E {
-    u16 p;
-    u16 id;
+struct SeqStep {
+    u16 duration;
+    u16 shapeNo;
 };
-struct VC0 {
+struct SeqList {
     virtual void f0();
     virtual void f1();
     virtual void f2();
     virtual void f3();
     virtual void f4();
     virtual void f5();
-    virtual E *f6(s32);
+    virtual SeqStep *FindStepAtFrame(s32);
 };
-struct VC1 {
+struct PartList {
     virtual void f0();
     virtual void f1();
-    virtual void f2(s32);
+    virtual void SetData(s32);
 };
-struct VC2 {
+struct ObjData {
     virtual void f0();
     virtual void f1();
     virtual void f2();
     virtual void f3();
-    virtual s32 f4b(u16);
+    virtual s32 GetShape(u16);
 };
-struct W {
+struct SpriteAnim {
     u32 vt;
-    VC2 c4;
-    u8 p[0x20];
-    VC0 c28;
+    ObjData objData;
+    u8 duration[0x20];
+    SeqList seqList;
     u32 pad2c;
-    VC1 c30;
+    PartList partList;
     u8 q[0x08];
-    s32 f3c;
+    s32 frame;
     u8 r[0x30];
-    E *f70;
+    SeqStep *currentStep;
     u8 t[4];
-    S *f78;
+    Cell *currentCell;
 };
 extern "C" {
-S *MSL_OperatorNew(s32);
-S *SpriteCell_Construct(S *, void *, u16);
-void SpriteAnim_RefreshCell(W *w);
+Cell *MSL_OperatorNew(s32);
+Cell *SpriteCell_Construct(Cell *, void *, u16);
+void SpriteAnim_RefreshCell(SpriteAnim *anim);
 }
-void SpriteAnim_RefreshCell(W *w) {
-    E *e = w->c28.f6(w->f3c >> 16);
-    S *s;
-    if (e == w->f70) {
+void SpriteAnim_RefreshCell(SpriteAnim *anim) {
+    SeqStep *step = anim->seqList.FindStepAtFrame(anim->frame >> 16);
+    Cell *cell;
+    if (step == anim->currentStep) {
         return;
     }
-    if (w->f78 != 0) {
-        w->f78->f1();
+    if (anim->currentCell != 0) {
+        anim->currentCell->Delete();
     }
-    w->f78 = 0;
-    if (e != 0) {
-        w->c30.f2(w->c4.f4b(e->id));
-        s = MSL_OperatorNew(0x3c);
-        if (s != 0) {
-            s = SpriteCell_Construct(s, &w->c4, e->id);
+    anim->currentCell = 0;
+    if (step != 0) {
+        anim->partList.SetData(anim->objData.GetShape(step->shapeNo));
+        cell = MSL_OperatorNew(0x3c);
+        if (cell != 0) {
+            cell = SpriteCell_Construct(cell, &anim->objData, step->shapeNo);
         }
-        w->f78 = s;
+        anim->currentCell = cell;
     }
-    w->f70 = e;
+    anim->currentStep = step;
 }

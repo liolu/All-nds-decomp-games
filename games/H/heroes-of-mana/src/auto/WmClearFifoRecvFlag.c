@@ -1,10 +1,10 @@
 #include "m2c.h"
 
 void WmClearFifoRecvFlag(void) {
-    u16 temp_r0;
+    u16 flags;
 
-    temp_r0 = *(u16 *) 0x027FFF96;
-    if (temp_r0 & 1) {
-        *(u16 *) 0x027FFF96 = temp_r0 & ~1;
+    flags = *(u16 *) 0x027FFF96;
+    if (flags & 1) {
+        *(u16 *) 0x027FFF96 = flags & ~1;
     }
 }

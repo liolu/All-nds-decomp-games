@@ -1,9 +1,9 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-M2C_UNK ArrayAppend(s32, s32 *);            /* extern */
+s32 ArrayAppend(s32, s32 *);
 
-void SBServerListAppendServer(void *arg0, M2C_UNK arg1) {
-    ArrayAppend(M2C_FIELD(arg0, s32 *, 4), &arg1);
-    M2C_FIELD(arg0, M2C_UNK(**)(void *, M2C_UNK, s32, s32), 0x488)(arg0, 0, arg1, M2C_FIELD(arg0, s32 *, 0x494));
+void SBServerListAppendServer(void *slist, s32 server) {
+    ArrayAppend(M2C_FIELD(slist, s32 *, 4), &server);
+    M2C_FIELD(slist, s32(**)(void *, s32, s32, s32), 0x488)(slist, 0, server, M2C_FIELD(slist, s32 *, 0x494));
 }

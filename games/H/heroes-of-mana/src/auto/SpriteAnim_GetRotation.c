@@ -1,7 +1,12 @@
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-void SpriteAnim_GetRotation(void *arg0, void *arg1) {
-    M2C_FIELD(arg0, s32 *, 0) = (s32) M2C_FIELD(arg1, s32 *, 0x50);
-    M2C_FIELD(arg0, s32 *, 4) = (s32) M2C_FIELD(arg1, s32 *, 0x54);
-    M2C_FIELD(arg0, s32 *, 8) = (s32) M2C_FIELD(arg1, s32 *, 0x58);
+typedef struct {
+    s32 x, y, z;
+} Vec3;
+
+void SpriteAnim_GetRotation(Vec3 *outRotation, SpriteAnim *self) {
+    outRotation->x = self->unk_50;
+    outRotation->y = self->unk_54;
+    outRotation->z = self->unk_58;
 }

@@ -1,11 +1,11 @@
+#include "game_state.h"
 #include "m2c.h"
 
-M2C_UNK WaitSyncCounter(M2C_UNK);               /* extern */
-M2C_UNK CameraMoveAndWait(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32); /* extern */
-M2C_UNK MessagePutAndWait(s32);                   /* extern */
-M2C_UNK MTG_StartEvent();                      /* extern */
-M2C_UNK MTG_GameOver(M2C_UNK, s32);          /* extern */
-extern void *data_ov000_0204d468;
+s32 WaitSyncCounter(s32);
+s32 CameraMoveAndWait(s32, s32, s32, s32, s32, s32, s32);
+s32 MessagePutAndWait(s32);
+s32 MTG_StartEvent();
+s32 MTG_GameOver(s32, s32);
 
 void Scenario17_GameOverUnit0Lost(void) {
     MTG_StartEvent();
@@ -14,7 +14,7 @@ void Scenario17_GameOverUnit0Lost(void) {
     WaitSyncCounter(0x3C);
     MessagePutAndWait(0x703);
     WaitSyncCounter(0x3C);
-    if (M2C_FIELD(data_ov000_0204d468, s32 *, 0x48) == 1) {
+    if (gBattle->scriptVar2 == 1) {
         CameraMoveAndWait(0x60, 1, 0x20, 0, -1, -1, -1);
         WaitSyncCounter(0x40);
         MessagePutAndWait(-1);

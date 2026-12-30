@@ -13,7 +13,7 @@ void Kuni_RemoveFacilityType(u8 *param_1, u8 param_2) {
         if (param_1[i + 8] == param_2) {
             hdr = (QueueHeader *) param_1;
             if ((u32) i < hdr->count && hdr->count != 0) {
-                hdr->count = hdr->count - 1;
+                hdr->count -= 1;
             }
             for (; i < 7; i++) {
                 param_1[i + 8] = param_1[i + 9];

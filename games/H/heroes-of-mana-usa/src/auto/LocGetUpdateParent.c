@@ -1,16 +1,16 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-s32 Wireless_OnParentFound(s32);                       /* extern */
-extern s32 data_ov000_02051540;
+s32 Wireless_OnParentFound(s32);
+extern s32 gWirelessActive;
 
-s32 LocGetUpdateParent(void *arg0) {
-    s32 var_r0;
+s32 LocGetUpdateParent(void *parentInfo) {
+    s32 result;
 
-    if (data_ov000_02051540 == 0) {
-        var_r0 = 0;
+    if (gWirelessActive == 0) {
+        result = 0;
     } else {
-        var_r0 = Wireless_OnParentFound(arg0);
+        result = Wireless_OnParentFound(parentInfo);
     }
-    return var_r0;
+    return result;
 }

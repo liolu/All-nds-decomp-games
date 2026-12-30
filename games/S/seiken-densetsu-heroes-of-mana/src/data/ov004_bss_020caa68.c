@@ -1,5 +1,5 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-u32 data_ov004_020caa68[2];
-u32 data_ov004_020caa70[3];
+u32 gBattleUnitPoolHolder[2];
+u32 gBattleUnitPoolClass[3];

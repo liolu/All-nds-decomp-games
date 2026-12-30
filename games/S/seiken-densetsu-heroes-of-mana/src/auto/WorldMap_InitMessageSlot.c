@@ -1,64 +1,33 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
+#include "ov111_state.h"
 
-typedef struct {
-    u32 a : 1;
-    u32 b1 : 2;
-    u32 b3 : 1;
-    u32 b4 : 1;
-    u32 b5 : 1;
-    u32 b6 : 1;
-    u32 b7 : 1;
-    u32 b8 : 1;
-    u32 b9 : 1;
-    u32 b10 : 3;
-    u32 rest : 19;
-} Flags;
-
-typedef struct {
-    u8 unk_0[8];
-    Flags fl;
-    u8 unk_c[0x1c - 0xc];
-    u8 *p1c;
-    void *p20;
-    void *p24;
-    s32 x28;
-    s32 x2c;
-    s32 x30;
-    s16 h34;
-    s16 h36;
-    s16 h38;
-    s16 h3a;
-    s16 h3c;
-    u8 unk_3e[2];
-} Slot;
-
-extern Slot data_ov111_020e72bc[];
-extern u8 *data_ov000_0204d470;
+extern WorldMapMessageWindow sWorldMapMessageWindows[];
+extern u8 *gMessage;
 
 void *OS_AllocFromHeap(u32, s32, s32);
 void MIi_CpuClear16(s16, void *, s32);
 
-void WorldMap_InitMessageSlot(s32 a0, s32 a1, s16 a2, s32 idx) {
-    Slot *e = &data_ov111_020e72bc[idx];
+void WorldMap_InitMessageSlot(s32 textData, s32 textEnd, s16 color, s32 windowNo) {
+    WorldMapMessageWindow *window = &sWorldMapMessageWindows[windowNo];
 
-    e->fl.a                      = 1;
-    e->fl.b3                     = 0;
-    e->fl.b4                     = 0;
-    e->fl.b6                     = 0;
-    e->fl.b7                     = 0;
-    e->fl.b8                     = 0;
-    e->fl.b5                     = 0;
-    e->fl.b9                     = 0;
-    data_ov111_020e72bc[idx].h3a = data_ov111_020e72bc[idx].h38 = 0;
-    e->fl.b10                                                   = 0;
-    data_ov111_020e72bc[idx].h34                                = 0;
-    data_ov111_020e72bc[idx].h36                                = 0;
-    MIi_CpuClear16(0, data_ov111_020e72bc[idx].p24 = OS_AllocFromHeap(0, -1, 0x900), 0x900);
-    data_ov111_020e72bc[idx].p1c = data_ov000_0204d470 + 0x234;
-    data_ov111_020e72bc[idx].x28 = a0;
-    data_ov111_020e72bc[idx].x2c = a0;
-    data_ov111_020e72bc[idx].x30 = a1;
-    data_ov111_020e72bc[idx].h3c = a2;
-    data_ov111_020e72bc[idx].p20 = data_ov111_020e72bc[idx].p24;
+    window->active                                  = 1;
+    window->waitingInput                            = 0;
+    window->unk_8_4                                 = 0;
+    window->noFrame                                 = 0;
+    window->frameStyle                              = 0;
+    window->frameShown                              = 0;
+    window->scrolling                               = 0;
+    window->keepText                                = 0;
+    sWorldMapMessageWindows[windowNo].penLineSigned = sWorldMapMessageWindows[windowNo].penColumnSigned = 0;
+    window->mode                                                                                        = 0;
+    sWorldMapMessageWindows[windowNo].startXSigned                                                      = 0;
+    sWorldMapMessageWindows[windowNo].penXSigned                                                        = 0;
+    MIi_CpuClear16(0, sWorldMapMessageWindows[windowNo].tileBuffer = OS_AllocFromHeap(0, -1, 0x900), 0x900);
+    sWorldMapMessageWindows[windowNo].unk_1C      = gMessage + 0x234;
+    sWorldMapMessageWindows[windowNo].textData    = textData;
+    sWorldMapMessageWindows[windowNo].textCursor  = textData;
+    sWorldMapMessageWindows[windowNo].textEnd     = textEnd;
+    sWorldMapMessageWindows[windowNo].colorSigned = color;
+    sWorldMapMessageWindows[windowNo].drawPtr     = sWorldMapMessageWindows[windowNo].tileBuffer;
 }

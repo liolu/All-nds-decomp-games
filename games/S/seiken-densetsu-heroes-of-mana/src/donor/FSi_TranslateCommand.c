@@ -185,7 +185,7 @@ extern FSResult (*const fsi_default_command[])(FSFile *);
 FSResult FSi_TranslateCommand(FSFile *p_file, FSCommandType command) {
     FSResult ret;
     FSArchive *const p_arc = p_file->arc;
-    const int bit          = (1 << command);
+    const int bit          = 1 << command;
 
     if (FS_IsFileSyncMode(p_file)) {
         p_arc->flag |= 0x00000200;

@@ -1,3 +1,4 @@
+#include "game_state.h"
 #include "m2c.h"
 
 void ReleaseRetryData(void);
@@ -53,37 +54,23 @@ void EndScriptRoutine(void);
 typedef struct {
     s32 w[10];
 } Copy10;
-typedef struct {
-    u8 pad0[0xD0];
-    u32 f0 : 5;
-    u32 f5 : 1;
-    u32 f6 : 7;
-    u32 f13 : 4;
-    u32 f17 : 15;
-    u32 step : 16;
-    u32 stepHi : 16;
-    u8 padD8[0x688];
-    u32 b0 : 1;
-    u32 brest : 31;
-} SceneWork;
-extern SceneWork *data_ov000_02051548;
-extern Copy10 data_ov094_020d0d10;
+extern Copy10 gScenario89MemberPosTable;
 
 void Scenario89_Main(void) {
     Copy10 loc;
-    Copy10 spA;
+    Copy10 posTable;
     s32 hp;
     s32 hpmax;
-    s32 var_r4  = 0;
-    s32 var_r5  = 0;
-    s32 var_r11 = 0;
-    s32 var_r6  = 0;
+    s32 phase1Done = 0;
+    s32 phase2Done = 0;
+    s32 phase3Done = 0;
+    s32 lastTime   = 0;
     s32 i;
     s32 j;
 
-    spA = data_ov094_020d0d10;
+    posTable = gScenario89MemberPosTable;
     for (;;) {
-        switch (data_ov000_02051548->step) {
+        switch (gBattle->step) {
             default:
                 ReleaseRetryData();
                 Routine_FadeOutAll();
@@ -147,7 +134,7 @@ void Scenario89_Main(void) {
                 InitializeOtherKuniAndUnit();
                 Scenario89_SetupBattle();
                 SG_setParty();
-                data_ov000_02051548->f13 = 5;
+                gBattle->mode_D0_13 = 5;
                 SetUpSallyForCharNo(1, 2);
                 Routine_SetEvPosMode(2);
                 SelectCarisumaChar();
@@ -156,7 +143,7 @@ void Scenario89_Main(void) {
                 KuniNameSet(1, 8);
                 WaitSyncCounter(0xA);
                 PutAreaMapUP_LCD();
-                loc = spA;
+                loc = posTable;
                 i   = 0;
                 j   = 0;
                 for (; i < 0xB; i++) {
@@ -179,34 +166,34 @@ void Scenario89_Main(void) {
             case 0x22CE:
                 GetHpOrResourceAndMax(0x21, &hp, &hpmax);
                 if (GetUnitStatus(0x21) == 1) {
-                    data_ov000_02051548->step = 0x22F6;
+                    gBattle->step = 0x22F6;
                     continue;
                 }
-                if (GetPlanTimer() >= 0x3C && var_r6 != GetPlanTimer() && var_r4 == 0) {
+                if (GetPlanTimer() >= 0x3C && lastTime != GetPlanTimer() && phase1Done == 0) {
                     if (hp < hpmax) {
-                        var_r4                    = 1;
-                        var_r11                   = 0;
-                        var_r6                    = GetPlanTimer();
-                        data_ov000_02051548->step = 0x22D8;
+                        phase1Done    = 1;
+                        phase3Done    = 0;
+                        lastTime      = GetPlanTimer();
+                        gBattle->step = 0x22D8;
                         continue;
                     }
                     SetPlanTimer(0);
-                } else if (GetPlanTimer() >= 0x78 && var_r6 != GetPlanTimer() && var_r4 == 1 && var_r5 == 0) {
+                } else if (GetPlanTimer() >= 0x78 && lastTime != GetPlanTimer() && phase1Done == 1 && phase2Done == 0) {
                     if (hp < hpmax) {
-                        var_r5                    = 1;
-                        var_r6                    = GetPlanTimer();
-                        data_ov000_02051548->step = 0x22E2;
+                        phase2Done    = 1;
+                        lastTime      = GetPlanTimer();
+                        gBattle->step = 0x22E2;
                         continue;
                     }
                     SetPlanTimer(0);
-                } else if (GetPlanTimer() >= 0xB4 && var_r6 != GetPlanTimer() && var_r5 == 1 && var_r11 == 0) {
+                } else if (GetPlanTimer() >= 0xB4 && lastTime != GetPlanTimer() && phase2Done == 1 && phase3Done == 0) {
                     SetPlanTimer(0);
                     if (hp < hpmax) {
-                        var_r4                    = 0;
-                        var_r5                    = 0;
-                        var_r11                   = 1;
-                        var_r6                    = GetPlanTimer();
-                        data_ov000_02051548->step = 0x22EC;
+                        phase1Done    = 0;
+                        phase2Done    = 0;
+                        phase3Done    = 1;
+                        lastTime      = GetPlanTimer();
+                        gBattle->step = 0x22EC;
                         continue;
                     }
                 } else if (GetUnitStatus(1) == 1) {
@@ -214,9 +201,9 @@ void Scenario89_Main(void) {
                 } else if (GetUnitStatus(0xB) == 1) {
                     Scenario89_GameOverUnit11Lost();
                 }
-                data_ov000_02051548->b0 = 0;
+                gBattle->scriptAwake = 0;
                 OS_SleepThread(0);
-                data_ov000_02051548->step = 0x22CE;
+                gBattle->step = 0x22CE;
                 continue;
             case 0x22D8:
                 MTG_StartEvent();
@@ -225,9 +212,9 @@ void Scenario89_Main(void) {
                 WaitSyncCounter(0x20);
                 MTG_EndEvent();
                 MoveOnPlanTimer();
-                data_ov000_02051548->b0 = 0;
+                gBattle->scriptAwake = 0;
                 OS_SleepThread(0);
-                data_ov000_02051548->step = 0x22CE;
+                gBattle->step = 0x22CE;
                 continue;
             case 0x22E2:
                 MTG_StartEvent();
@@ -236,9 +223,9 @@ void Scenario89_Main(void) {
                 WaitSyncCounter(0x20);
                 MTG_EndEvent();
                 MoveOnPlanTimer();
-                data_ov000_02051548->b0 = 0;
+                gBattle->scriptAwake = 0;
                 OS_SleepThread(0);
-                data_ov000_02051548->step = 0x22CE;
+                gBattle->step = 0x22CE;
                 continue;
             case 0x22EC:
                 MTG_StartEvent();
@@ -247,9 +234,9 @@ void Scenario89_Main(void) {
                 WaitSyncCounter(0x20);
                 MTG_EndEvent();
                 MoveOnPlanTimer();
-                data_ov000_02051548->b0 = 0;
+                gBattle->scriptAwake = 0;
                 OS_SleepThread(0);
-                data_ov000_02051548->step = 0x22CE;
+                gBattle->step = 0x22CE;
                 continue;
             case 0x22F6:
                 MTG_FreeBattleEnd1();

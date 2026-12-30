@@ -1,47 +1,43 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-u32 SetCarisumaMap(s8, s8, s32, M2C_UNK, u32); /* extern */
-extern M2C_UNK data_ov003_020b0cf0;
+u32 SetCarisumaMap(s8, s8, s32, s32, u32);
 
-s32 SetCarisumaMapAllObj(s32 argA) {
-    s32 var_r9;
-    u8 *var_r10;
-    u32 temp_r1_2;
-    u32 var_r0;
-    void *temp_r1;
+s32 SetCarisumaMapAllObj(s32 unused) {
+    s32 i;
+    Unit *unit;
+    u32 race;
+    u32 result;
+    UnitParamView *job;
 
-    var_r9  = 0;
-    var_r10 = (u8 *) (&data_ov003_020b0cf0);
+    i    = 0;
+    unit = gUnits;
     do {
-        var_r0 = (u32) (M2C_FIELD(var_r10, s32 *, 0) << 0x1F) >> 0x1F;
-        if ((var_r0 != 0) && (var_r0 = M2C_FIELD(var_r10, u32 *, 0xE8), (var_r0 != 0))) {
-            var_r0 = (u32) (M2C_FIELD(var_r0, s32 *, 8) << 8) >> 0x1F;
-            if (var_r0 == 0) {
-                var_r0 = (u32) (M2C_FIELD(var_r10, s32 *, 8) << 5) >> 0x1C;
-                if (var_r0 < 4U) {
-                    temp_r1 = M2C_FIELD(var_r10, void **, 0xEC);
-                    var_r0  = (u32) M2C_FIELD(temp_r1, u8 *, 0xE);
-                    if (var_r0 != 0) {
-                        temp_r1_2 = (u32) (M2C_FIELD(temp_r1, s32 *, 0) << 0x12) >> 0x1C;
-                        if (temp_r1_2 == 5) {
-                            var_r0 =
-                                SetCarisumaMap(M2C_FIELD(var_r10, s8 *, 0x60), M2C_FIELD(var_r10, s8 *, 0x61),
-                                               1 << (var_r0 - 1), 5, (u32) (M2C_FIELD(var_r10, u16 *, 0x2C) << 0x1F) >> 0x1F);
-                        } else if (temp_r1_2 == 7) {
-                            var_r0 =
-                                SetCarisumaMap(M2C_FIELD(var_r10, s8 *, 0x60), M2C_FIELD(var_r10, s8 *, 0x61),
-                                               1 << (var_r0 - 1), 1, (u32) (M2C_FIELD(var_r10, u16 *, 0x2C) << 0x1F) >> 0x1F);
+        result = unit->active;
+        if ((result != 0) && (result = (u32) unit->status, (result != 0))) {
+            result = unit->status->dead;
+            if (result == 0) {
+                result = unit->nation;
+                if (result < 4U) {
+                    job    = unit->param;
+                    result = M2C_FIELD(job, u8 *, 0xE);
+                    if (result != 0) {
+                        race = job->type;
+                        if (race == 5) {
+                            result = SetCarisumaMap(unit->cellX, unit->cellY, 1 << (result - 1), 5, unit->isEnemy);
+                        } else if (race == 7) {
+                            result = SetCarisumaMap(unit->cellX, unit->cellY, 1 << (result - 1), 1, unit->isEnemy);
                         }
                     }
-                } else if (var_r0 == 7) {
-                    SetCarisumaMap(M2C_FIELD(var_r10, s8 *, 0x60), M2C_FIELD(var_r10, s8 *, 0x61), 0x04000000, 3, 0U);
-                    var_r0 = SetCarisumaMap(M2C_FIELD(var_r10, s8 *, 0x60), M2C_FIELD(var_r10, s8 *, 0x61), 0x04000000, 3, 1U);
+                } else if (result == 7) {
+                    SetCarisumaMap(unit->cellX, unit->cellY, 0x04000000, 3, 0U);
+                    result = SetCarisumaMap(unit->cellX, unit->cellY, 0x04000000, 3, 1U);
                 }
             }
         }
-        var_r9 += 1;
-        var_r10 += 0x110;
-    } while (var_r9 < 0x42);
-    return var_r0;
+        i += 1;
+        unit++;
+    } while (i < 0x42);
+    return result;
 }

@@ -22,7 +22,7 @@ typedef struct {
     } fl;
 } FontCtx;
 
-extern FontCtx *data_ov000_0204d470;
+extern FontCtx *gMessage;
 extern u32 *ReadOneFontData(u32 code, u32 *tbl);
 extern void OS_FreeToHeap(s32 a, s32 b, u32 *c);
 
@@ -43,15 +43,15 @@ s32 setOneMojiChr(u32 code, s32 unused, u32 *dst, s32 x) {
     w   = 8 - x;
     col = 0;
 
-    if (data_ov000_0204d470->fl.b1) {
-        rem = (data_ov000_0204d470->nib_c[code >> 1] >> ((code & 1) << 2)) & 0xF;
-        src = ReadOneFontData(code, data_ov000_0204d470->tbl_c);
-    } else if (data_ov000_0204d470->fl.b0 && code < 0x100) {
-        rem = (data_ov000_0204d470->nib_b[code >> 1] >> ((code & 1) << 2)) & 0xF;
-        src = ReadOneFontData(code, data_ov000_0204d470->tbl_b);
+    if (gMessage->fl.b1) {
+        rem = (gMessage->nib_c[code >> 1] >> ((code & 1) << 2)) & 0xF;
+        src = ReadOneFontData(code, gMessage->tbl_c);
+    } else if (gMessage->fl.b0 && code < 0x100) {
+        rem = (gMessage->nib_b[code >> 1] >> ((code & 1) << 2)) & 0xF;
+        src = ReadOneFontData(code, gMessage->tbl_b);
     } else {
-        rem = (data_ov000_0204d470->nib_a[code >> 1] >> ((code & 1) << 2)) & 0xF;
-        src = ReadOneFontData(code, data_ov000_0204d470->tbl_a);
+        rem = (gMessage->nib_a[code >> 1] >> ((code & 1) << 2)) & 0xF;
+        src = ReadOneFontData(code, gMessage->tbl_a);
     }
     row   = src;
     total = rem;

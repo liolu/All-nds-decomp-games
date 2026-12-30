@@ -2,50 +2,50 @@
 
 typedef struct {
     s32 v;
-} W;
+} Fx32;
 
 typedef struct {
-    s32 (**vt)(void *);
-} VO;
+    s32 (**vtable)(void *);
+} FCurveKey;
 
 typedef struct {
-    u8 p0[4];
-    void *a;
-    s32 cnt;
-    VO *obj;
-    s32 i;
-    VO *obj2;
-    W out;
-} T;
+    u8 unk_00[4];
+    void *data;
+    s32 frame;
+    FCurveKey *key;
+    s32 keyFrame;
+    FCurveKey *nextKey;
+    Fx32 value;
+} FCurvePlayer;
 
-VO *KeyingFCurveData_GetNextKey(void *, VO *);
-void Fx32_DivTo(W *, s32 *, s32);
-void Fx32_Lerp(W *, W, W, W);
+FCurveKey *KeyingFCurveData_GetNextKey(void *, FCurveKey *);
+void Fx32_DivTo(Fx32 *, s32 *, s32);
+void Fx32_Lerp(Fx32 *, Fx32, Fx32, Fx32);
 
-void KeyingFCurvePlayer_Update(T *t) {
-    W d;
-    s32 tmp;
-    W r;
-    W b;
-    W c;
-    VO *p;
-    t->cnt = t->cnt + 1;
-    t->i   = t->i + 1;
-    if (t->i >= (*t->obj->vt[6])(t->obj)) {
-        p = KeyingFCurveData_GetNextKey(t->a, t->obj);
-        if (p != 0) {
-            t->obj = p;
+void KeyingFCurvePlayer_Update(FCurvePlayer *player) {
+    Fx32 ratio;
+    s32 elapsed;
+    Fx32 result;
+    Fx32 from;
+    Fx32 to;
+    FCurveKey *following;
+    player->frame += 1;
+    player->keyFrame += 1;
+    if (player->keyFrame >= (*player->key->vtable[6])(player->key)) {
+        following = KeyingFCurveData_GetNextKey(player->data, player->key);
+        if (following != 0) {
+            player->key = following;
         }
-        t->i    = 0;
-        t->obj2 = KeyingFCurveData_GetNextKey(t->a, t->obj);
-        if (t->obj2 == 0) {
-            t->obj2 = t->obj;
+        player->keyFrame = 0;
+        player->nextKey  = KeyingFCurveData_GetNextKey(player->data, player->key);
+        if (player->nextKey == 0) {
+            player->nextKey = player->key;
         }
     }
-    tmp = t->i << 16;
-    Fx32_DivTo(&d, &tmp, (*t->obj->vt[6])(t->obj));
-    (*(void (**)(W *, VO *))((u8 *) t->obj->vt + 0x1c))(&b, t->obj);
-    (*(void (**)(W *, VO *))((u8 *) t->obj2->vt + 0x1c))(&c, t->obj2);
-    Fx32_Lerp(&r, b, c, d);
-    t->out = r;
+    elapsed = player->keyFrame << 16;
+    Fx32_DivTo(&ratio, &elapsed, (*player->key->vtable[6])(player->key));
+    (*(void (**)(Fx32 *, FCurveKey *))((u8 *) player->key->vtable + 0x1c))(&from, player->key);
+    (*(void (**)(Fx32 *, FCurveKey *))((u8 *) player->nextKey->vtable + 0x1c))(&to, player->nextKey);
+    Fx32_Lerp(&result, from, to, ratio);
+    player->value = result;
 }

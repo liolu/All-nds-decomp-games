@@ -1,62 +1,62 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK _strlwr(void *);                /* extern */
-s32 gpiStartSearch(M2C_UNK, void *, s32, s32, s32); /* extern */
-s32 gpiInitSearchData(M2C_UNK, void **, M2C_UNK); /* extern */
-M2C_UNK gpiSetErrorString(M2C_UNK, M2C_UNK *);    /* extern */
-M2C_UNK strzcpy(void *, s8 *, M2C_UNK); /* extern */
+s32 _strlwr(void *);
+s32 gpiStartSearch(s32, void *, s32, s32, s32);
+s32 gpiInitSearchData(s32, void **, s32);
+s32 gpiSetErrorString(s32, s32 *);
+s32 strzcpy(void *, s8 *, s32);
 extern M2C_UNK data_ov123_020d6968;
 
-s32 gpiProfileSearch(M2C_UNK arg0, s8 *arg1, s8 *arg2, s8 *arg3, s8 *arg4, s8 *arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9,
-                     s32 argA) {
-    void *sp4;
-    s32 temp_r0;
-    s32 var_r0;
+s32 gpiProfileSearch(s32 connection, s8 *nick, s8 *uniqueNick, s8 *email, s8 *firstName, s8 *lastName, s32 icquin, s32 skip,
+                     s32 blocking, s32 callback, s32 param) {
+    void *data;
+    s32 result;
+    s32 result2;
 
-    if (((arg1 == NULL) || (*arg1 == 0)) && ((arg3 == NULL) || (*arg3 == 0)) && ((arg4 == NULL) || (*arg4 == 0)) &&
-        ((arg5 == NULL) || (*arg5 == 0)) && (arg6 == 0) && ((arg2 == NULL) || (*arg2 == 0))) {
-        gpiSetErrorString(arg0, &data_ov123_020d6968);
+    if (((nick == NULL) || (*nick == 0)) && ((email == NULL) || (*email == 0)) && ((firstName == NULL) || (*firstName == 0)) &&
+        ((lastName == NULL) || (*lastName == 0)) && (icquin == 0) && ((uniqueNick == NULL) || (*uniqueNick == 0))) {
+        gpiSetErrorString(connection, &data_ov123_020d6968);
         return 2;
     }
-    temp_r0 = gpiInitSearchData(arg0, &sp4, 1);
-    if (temp_r0 != 0) {
-        return temp_r0;
+    result = gpiInitSearchData(connection, &data, 1);
+    if (result != 0) {
+        return result;
     }
-    if (arg1 == NULL) {
-        M2C_FIELD(sp4, s8 *, 0x28) = 0;
+    if (nick == NULL) {
+        M2C_FIELD(data, s8 *, 0x28) = 0;
     } else {
-        strzcpy(sp4 + 0x28, arg1, 0x1F);
+        strzcpy(data + 0x28, nick, 0x1F);
     }
-    if (arg2 == NULL) {
-        M2C_FIELD(sp4, s8 *, 0x47) = 0;
+    if (uniqueNick == NULL) {
+        M2C_FIELD(data, s8 *, 0x47) = 0;
     } else {
-        strzcpy(sp4 + 0x47, arg2, 0x15);
+        strzcpy(data + 0x47, uniqueNick, 0x15);
     }
-    if (arg3 == NULL) {
-        M2C_FIELD(sp4, s8 *, 0x5C) = 0;
+    if (email == NULL) {
+        M2C_FIELD(data, s8 *, 0x5C) = 0;
     } else {
-        strzcpy(sp4 + 0x5C, arg3, 0x33);
+        strzcpy(data + 0x5C, email, 0x33);
     }
-    _strlwr(sp4 + 0x5C);
-    if (arg4 == NULL) {
-        M2C_FIELD(sp4, s8 *, 0x8F) = 0;
+    _strlwr(data + 0x5C);
+    if (firstName == NULL) {
+        M2C_FIELD(data, s8 *, 0x8F) = 0;
     } else {
-        strzcpy(sp4 + 0x8F, arg4, 0x1F);
+        strzcpy(data + 0x8F, firstName, 0x1F);
     }
-    if (arg5 == NULL) {
-        M2C_FIELD(sp4, s8 *, 0xAE) = 0;
+    if (lastName == NULL) {
+        M2C_FIELD(data, s8 *, 0xAE) = 0;
     } else {
-        strzcpy(sp4 + 0xAE, arg5, 0x1F);
+        strzcpy(data + 0xAE, lastName, 0x1F);
     }
-    M2C_FIELD(sp4, s32 *, 0x130) = arg6;
-    if (arg7 < 0) {
-        arg7 = 0;
+    M2C_FIELD(data, s32 *, 0x130) = icquin;
+    if (skip < 0) {
+        skip = 0;
     }
-    M2C_FIELD(sp4, s32 *, 0x134) = arg7;
-    var_r0                       = gpiStartSearch(arg0, sp4, arg8, arg9, argA);
-    if (var_r0 == 0) {
-        var_r0 = 0;
+    M2C_FIELD(data, s32 *, 0x134) = skip;
+    result2                       = gpiStartSearch(connection, data, blocking, callback, param);
+    if (result2 == 0) {
+        result2 = 0;
     }
-    return var_r0;
+    return result2;
 }

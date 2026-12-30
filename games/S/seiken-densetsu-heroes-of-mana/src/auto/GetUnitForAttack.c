@@ -1,187 +1,150 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
 typedef struct {
-    u32 pad0 : 3;
-    u32 kind : 4;
-    u32 t2 : 4;
-    u32 rest : 21;
-    u32 pad[4];
-} Ent;
+    u32 targetSide : 3;
+    u32 shape : 4;
+    u32 size : 4;
+    u32 unk_0_11 : 21;
+    u32 unk_4[4];
+} AttackRangeEntry;
 typedef struct {
-    u32 pad[2];
-    u32 pad1 : 10;
-    u32 f : 1;
-    u32 rest : 21;
-} Tb;
-typedef struct {
-    u32 pad : 11;
-    u32 idx : 8;
-    u32 rest : 13;
-    u32 w4;
-    u32 pad2 : 23;
-    u32 flag : 1;
-    u32 rest2 : 8;
-} EI;
-typedef struct {
-    u32 pad : 10;
-    u32 v : 4;
-    u32 rest : 18;
-} FI;
-typedef struct Unit {
-    u32 alive : 1;
-    u32 pad0 : 7;
-    u32 dir : 3;
-    u32 rest : 21;
-    u32 w4;
-    u32 pad8 : 23;
-    u32 k : 4;
-    u32 rest8 : 5;
-    u8 padc[0x2c];
-    u8 id;
-    u8 pad39[0xaf];
-    EI *ei;
-    FI *fi;
-    u8 padf0[0x20];
-} Unit;
+    u32 unk_4[2];
+    u32 unk_8_0 : 10;
+    u32 cannotAttack : 1;
+    u32 unk_0_11 : 21;
+} ConditionBits;
 typedef s32 (*AtkFn)(Unit *, Unit *, s32, s32);
-typedef struct {
-    u8 pad[8];
-    u8 *p;
-    u8 pad2[4];
-    u32 *tbl;
-} G;
-extern G *data_02038538;
-extern Unit data_ov003_020acb90[];
-extern AtkFn data_ov003_020a3aac[];
+extern AtkFn gAttackRangeFuncs[];
 extern void *OS_AllocFromHeap(u32, s32, s32);
 extern s32 GetTaisouFlag(Unit *, s32);
 extern s32 CheckAttackTarget(Unit *, s32, u8 *);
-extern s32 CheckEfTakasa(Unit *, Unit *, Ent *);
+extern s32 CheckEfTakasa(Unit *, Unit *, AttackRangeEntry *);
 extern void OS_FreeToHeap(u32, s32, void *);
 
-u8 *GetUnitForAttack(Unit *u, s32 flag, s32 *count, s32 *dirout, s32 a4, s32 a5) {
-    Ent *base;
-    AtkFn *fn;
+u8 *GetUnitForAttack(Unit *attacker, s32 attackId, s32 *count, s32 *outDir, s32 includeNeutral, s32 rangeMode) {
+    AttackRangeEntry *table;
+    AtkFn *rangeFunc;
     s32 i;
-    Unit *e2;
-    G *gp;
-    s32 t2;
-    Unit *e;
-    s32 bits;
-    u32 kind;
-    s32 dirv;
-    u8 *r;
+    Unit *other;
+    GameData *gameData;
+    s32 size;
+    Unit *unit;
+    s32 dirBits;
+    u32 shape;
+    s32 dir;
+    u8 *targetsObjects;
     s32 off;
     u8 *ids;
-    u32 *res;
-    s32 taisou;
+    u32 *masks;
+    s32 side;
     s32 j;
 
-    gp      = data_02038538;
-    r       = NULL;
-    base    = (Ent *) (gp->p + 8);
-    *dirout = u->dir;
-    *count  = 0;
-    off     = flag * 20;
-    if (flag == 0) {
-        return r;
+    gameData       = gGameData;
+    targetsObjects = NULL;
+    table          = (AttackRangeEntry *) (((u8 *) gameData->attackParams) + 8);
+    *outDir        = attacker->dir;
+    *count         = 0;
+    off            = attackId * 20;
+    if (attackId == 0) {
+        return targetsObjects;
     }
-    if (((Tb *) ((u8 *) data_02038538->tbl + u->ei->idx * 4))->f != 0) {
-        return r;
+    if (((ConditionBits *) ((u8 *) ((u32 *) gGameData->conditions) + attacker->status->condition * 4))->cannotAttack != 0) {
+        return targetsObjects;
     }
-    kind = ((Ent *) ((u8 *) base + off))->kind;
-    if (kind == 0) {
-        return r;
+    shape = ((AttackRangeEntry *) ((u8 *) table + off))->shape;
+    if (shape == 0) {
+        return targetsObjects;
     }
-    if (kind == 3) {
-        ids    = OS_AllocFromHeap((u32) r, (s32) r - 1, 4);
-        *ids   = u->id;
+    if (shape == 3) {
+        ids    = OS_AllocFromHeap((u32) targetsObjects, (s32) targetsObjects - 1, 4);
+        *ids   = attacker->unitNo;
         *count = 1;
         return ids;
     }
-    taisou = GetTaisouFlag(u, flag);
-    if (u->fi != NULL) {
-        if (u->fi->v == 7) {
-            r = (u8 *) 1;
+    side = GetTaisouFlag(attacker, attackId);
+    if (attacker->param != NULL) {
+        if (attacker->param->type == 7) {
+            targetsObjects = (u8 *) 1;
         }
     }
-    ids  = OS_AllocFromHeap(0, -1, 0x42);
-    kind = ((Ent *) ((u8 *) base + off))->kind;
-    if (kind == 7) {
-        e = data_ov003_020acb90;
+    ids   = OS_AllocFromHeap(0, -1, 0x42);
+    shape = ((AttackRangeEntry *) ((u8 *) table + off))->shape;
+    if (shape == 7) {
+        unit = gUnits;
         for (i = 0; i < 0x42; i++) {
-            if (e->alive != 0 && e->ei != NULL) {
-                if (e->ei->flag == 0 && e != u && CheckAttackTarget(e, taisou, r) == 1) {
-                    if (a4 != 0 || e->k < 4) {
-                        if (CheckEfTakasa(u, e, (Ent *) ((u8 *) base + off)) == 1) {
-                            ids[*count] = e->id;
+            if (unit->active != 0 && unit->status != NULL) {
+                if (unit->status->dead == 0 && unit != attacker && CheckAttackTarget(unit, side, targetsObjects) == 1) {
+                    if (includeNeutral != 0 || unit->nation < 4) {
+                        if (CheckEfTakasa(attacker, unit, (AttackRangeEntry *) ((u8 *) table + off)) == 1) {
+                            ids[*count] = unit->unitNo;
                             *count += 1;
                         }
                     }
                 }
             }
-            e++;
+            unit++;
         }
         return ids;
     }
-    fn = &data_ov003_020a3aac[kind];
-    if (fn == NULL || *fn == NULL || kind >= 10 || (u->dir & 1) != 0) {
+    rangeFunc = &gAttackRangeFuncs[shape];
+    if (rangeFunc == NULL || *rangeFunc == NULL || shape >= 10 || (attacker->dir & 1) != 0) {
         *count = 0;
         if (ids != NULL) {
             OS_FreeToHeap(0, -1, ids);
         }
         return NULL;
     }
-    res  = OS_AllocFromHeap(0, -1, 0x108);
-    dirv = u->dir;
-    t2   = ((Ent *) ((u8 *) base + off))->t2;
-    e2   = data_ov003_020acb90;
-    for (j = 0; j < 0x42; j++, e2++) {
-        if (e2->alive == 0 || e2->ei == NULL) {
+    masks = OS_AllocFromHeap(0, -1, 0x108);
+    dir   = attacker->dir;
+    size  = ((AttackRangeEntry *) ((u8 *) table + off))->size;
+    other = gUnits;
+    for (j = 0; j < 0x42; j++, other++) {
+        if (other->active == 0 || other->status == NULL) {
             continue;
         }
-        if (e2->ei->flag != 0) {
+        if (other->status->dead != 0) {
             continue;
         }
-        if (e2 == u) {
+        if (other == attacker) {
             continue;
         }
-        if (CheckAttackTarget(e2, taisou, r) != 1) {
+        if (CheckAttackTarget(other, side, targetsObjects) != 1) {
             continue;
         }
-        if (a4 == 0 && e2->k >= 4) {
+        if (includeNeutral == 0 && other->nation >= 4) {
             continue;
         }
-        if (*fn == NULL) {
+        if (*rangeFunc == NULL) {
             continue;
         }
-        bits = 0;
-        if (e2->k < 5 && CheckEfTakasa(u, e2, (Ent *) ((u8 *) base + off)) == 0) {
+        dirBits = 0;
+        if (other->nation < 5 && CheckEfTakasa(attacker, other, (AttackRangeEntry *) ((u8 *) table + off)) == 0) {
             continue;
         }
-        if (a5 == 2) {
-            if ((*fn)(u, e2, t2, dirv) == 0) {
+        if (rangeMode == 2) {
+            if ((*rangeFunc)(attacker, other, size, dir) == 0) {
                 continue;
             }
-            bits = 1 << (dirv * 4);
+            dirBits = 1 << (dir * 4);
         } else {
-            if ((*fn)(u, e2, t2, dirv & 6) == 1) {
-                bits |= 1 << ((dirv & 6) * 4);
+            if ((*rangeFunc)(attacker, other, size, dir & 6) == 1) {
+                dirBits |= 1 << ((dir & 6) * 4);
             }
-            if ((*fn)(u, e2, t2, (dirv + 2) & 6) == 1) {
-                bits |= 1 << (((dirv + 2) & 6) * 4);
+            if ((*rangeFunc)(attacker, other, size, (dir + 2) & 6) == 1) {
+                dirBits |= 1 << (((dir + 2) & 6) * 4);
             }
-            if ((*fn)(u, e2, t2, (dirv + 6) & 6) == 1) {
-                bits |= 1 << (((dirv + 6) & 6) * 4);
+            if ((*rangeFunc)(attacker, other, size, (dir + 6) & 6) == 1) {
+                dirBits |= 1 << (((dir + 6) & 6) * 4);
             }
-            if ((*fn)(u, e2, t2, (dirv + 4) & 6) == 1) {
-                bits |= 1 << (((dirv + 4) & 6) * 4);
+            if ((*rangeFunc)(attacker, other, size, (dir + 4) & 6) == 1) {
+                dirBits |= 1 << (((dir + 4) & 6) * 4);
             }
         }
-        if (bits != 0) {
-            ids[*count] = e2->id;
-            res[*count] = bits;
+        if (dirBits != 0) {
+            ids[*count]   = other->unitNo;
+            masks[*count] = dirBits;
             *count += 1;
         }
     }
@@ -189,48 +152,48 @@ u8 *GetUnitForAttack(Unit *u, s32 flag, s32 *count, s32 *dirout, s32 a4, s32 a5)
         if (ids != NULL) {
             OS_FreeToHeap(0, -1, ids);
         }
-        if (res != NULL) {
-            OS_FreeToHeap(0, -1, res);
-            res = NULL;
+        if (masks != NULL) {
+            OS_FreeToHeap(0, -1, masks);
+            masks = NULL;
         }
         ids = NULL;
     }
-    if (a5 != 2) {
-        s32 n2;
-        u32 mask2;
+    if (rangeMode != 2) {
+        s32 total;
+        u32 dirMask;
         s32 k;
         s32 best;
         s32 n;
         u32 sum;
         s32 j;
-        s32 sh;
-        u32 ref;
+        s32 shift;
+        u32 bestCount;
         s32 m;
         sum = 0;
         n   = *count;
         for (k = 0; k < n; k++) {
-            sum += res[k];
+            sum += masks[k];
         }
-        best = dirv >> 1;
-        ref  = (u8) (sum >> (best * 8));
-        for (m = 0, sh = 0; m < 4; m++, sh += 8) {
-            if ((u8) (sum >> sh) > ref) {
+        best      = dir >> 1;
+        bestCount = (u8) (sum >> (best * 8));
+        for (m = 0, shift = 0; m < 4; m++, shift += 8) {
+            if ((u8) (sum >> shift) > bestCount) {
                 best = m;
             }
         }
-        *dirout = best * 2;
-        mask2   = 0xff << (best * 8);
-        n2      = *count;
+        *outDir = best * 2;
+        dirMask = 0xff << (best * 8);
+        total   = *count;
         *count  = 0;
-        for (j = 0; j < n2; j++) {
-            if (res[j] & (mask2)) {
+        for (j = 0; j < total; j++) {
+            if (masks[j] & dirMask) {
                 ids[*count] = ids[j];
                 *count += 1;
             }
         }
     }
-    if (res != NULL) {
-        OS_FreeToHeap(0, -1, res);
+    if (masks != NULL) {
+        OS_FreeToHeap(0, -1, masks);
     }
     return ids;
 }

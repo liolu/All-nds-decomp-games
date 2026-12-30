@@ -5,10 +5,10 @@ typedef struct {
     s32 v[14];
     u8 rest[0xD0 - 8 - 56];
 } BgMap;
-extern BgMap *data_ov000_0204d470;
+extern BgMap *gMessage;
 void ClearBtlBgVramMap(s32 idx) {
     s32 i;
     for (i = 0; i < 14; i++) {
-        data_ov000_0204d470[idx].v[i] = 0;
+        gMessage[idx].v[i] = 0;
     }
 }

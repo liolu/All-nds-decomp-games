@@ -1,40 +1,40 @@
 #include "m2c.h"
-struct O {
-    virtual void f0();
-    virtual void f1();
-    virtual void f2();
-    virtual void f3();
-    virtual void f4();
-    virtual s32 f5();
-    virtual void f6();
-    virtual s32 f7();
+struct SceneEvent {
+    virtual void vfunc_00();
+    virtual void vfunc_04();
+    virtual void vfunc_08();
+    virtual void vfunc_0C();
+    virtual void vfunc_10();
+    virtual s32 GetEventId();
+    virtual void vfunc_18();
+    virtual s32 vfunc_1C();
 };
-struct L {
-    u8 p[8];
+struct EventList {
+    u8 unk_00[8];
     s32 count;
-    void **items;
+    void **events;
 };
-struct T {
-    u8 p[0x10];
-    L *list;
+struct BattleScene {
+    u8 unk_00[0x10];
+    EventList *effectData;
 };
 extern "C" {
 s32 SceneEventData_GetTriggerType(void *);
 s32 SceneEventData_GetTriggerEventId(void *);
 void BattleScene_StartEvent(void *, void *, s32, s32);
-void BattleScene_StartEventsOnEnd(T *self, O *obj);
+void BattleScene_StartEventsOnEnd(BattleScene *scene, SceneEvent *event);
 }
-void BattleScene_StartEventsOnEnd(T *self, O *obj) {
+void BattleScene_StartEventsOnEnd(BattleScene *scene, SceneEvent *event) {
     s32 i;
-    if (obj->f7() != 0) {
+    if (event->vfunc_1C() != 0) {
         return;
     }
-    for (i = 0; i < self->list->count; i++) {
-        void *item = self->list->items[i];
-        if (SceneEventData_GetTriggerType(item) == 2) {
-            s32 v = SceneEventData_GetTriggerEventId(item);
-            if (v == obj->f5()) {
-                BattleScene_StartEvent(self, item, 0, 0);
+    for (i = 0; i < scene->effectData->count; i++) {
+        void *data = scene->effectData->events[i];
+        if (SceneEventData_GetTriggerType(data) == 2) {
+            s32 eventId = SceneEventData_GetTriggerEventId(data);
+            if (eventId == event->GetEventId()) {
+                BattleScene_StartEvent(scene, data, 0, 0);
             }
         }
     }

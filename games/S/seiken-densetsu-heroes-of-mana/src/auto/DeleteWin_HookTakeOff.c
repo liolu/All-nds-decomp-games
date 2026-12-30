@@ -1,11 +1,12 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-M2C_UNK DeleteYesNoIcon();                      /* extern */
-extern void *data_ov000_0204d470;
+s32 DeleteYesNoIcon();
+extern MessageSystem *gMessage;
 
 void DeleteWin_HookTakeOff(void) {
-    M2C_FIELD(data_ov000_0204d470, s32 *, 0x54)  = (s32) (M2C_FIELD(data_ov000_0204d470, s32 *, 0x54) & ~3);
-    M2C_FIELD(data_ov000_0204d470, s32 *, 0x124) = (s32) (M2C_FIELD(data_ov000_0204d470, s32 *, 0x124) & ~3);
+    gMessage->unk_54_0  = 0;
+    gMessage->unk_124_0 = 0;
     DeleteYesNoIcon();
 }

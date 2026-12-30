@@ -1,18 +1,18 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-s32 *SearchObjPatSub(s32, s32, s32);            /* extern */
-extern s32 data_ov000_02051548;
+s32 *SearchObjPatSub(void *, s32, s32);
 
-s32 SearchObjPat(void *arg0, void *arg1) {
-    s32 *temp_r0;
-    s32 var_r0;
+s32 SearchObjPat(void *patternNo, void *type) {
+    s32 *entry;
+    s32 result;
 
-    temp_r0 = SearchObjPatSub(data_ov000_02051548 + 0x240, arg0, arg1);
-    if (temp_r0 != NULL) {
-        var_r0 = *temp_r0;
+    entry = SearchObjPatSub(&gBattle->patternList_ptr, patternNo, type);
+    if (entry != NULL) {
+        result = *entry;
     } else {
-        var_r0 = 0;
+        result = 0;
     }
-    return var_r0;
+    return result;
 }

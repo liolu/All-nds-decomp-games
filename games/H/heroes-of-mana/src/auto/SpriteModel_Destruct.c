@@ -1,19 +1,20 @@
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-extern M2C_UNK data_ov004_020ce3b8;
+extern M2C_UNK gSpriteModelVtable;
 
-void *SpriteModel_Destruct(void *arg0) {
-    void **temp_r0;
-    void **temp_r0_2;
+void *SpriteModel_Destruct(SpriteModel *self) {
+    void **animPlayer;
+    void **paletteSet;
 
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &data_ov004_020ce3b8;
-    temp_r0                        = M2C_FIELD(arg0, void ***, 0x60);
-    if (temp_r0 != NULL) {
-        (*(void (**)(void *))(*(u8 **) temp_r0 + 4))(temp_r0);
+    self->unk_0 = &gSpriteModelVtable;
+    animPlayer  = ((void *) self->unk_60);
+    if (animPlayer != NULL) {
+        (*(void (**)(void *))(*(u8 **) animPlayer + 4))(animPlayer);
     }
-    temp_r0_2 = M2C_FIELD(arg0, void ***, 0x5C);
-    if (temp_r0_2 != NULL) {
-        (*(void (**)(void *))(*(u8 **) temp_r0_2 + 4))(temp_r0_2);
+    paletteSet = ((void *) self->unk_5C);
+    if (paletteSet != NULL) {
+        (*(void (**)(void *))(*(u8 **) paletteSet + 4))(paletteSet);
     }
-    return arg0;
+    return self;
 }

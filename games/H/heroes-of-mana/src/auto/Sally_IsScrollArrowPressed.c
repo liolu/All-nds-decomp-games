@@ -1,17 +1,19 @@
 #include "m2c.h"
+#include "ov112_state.h"
 
-extern M2C_UNK data_ov112_020ec588;
+extern SallyWork sSallyWork;
 
-s32 Sally_IsScrollArrowPressed(s32 arg0, s32 arg1) {
-    u32 var;
+s32 Sally_IsScrollArrowPressed(s32 arrowId, s32 buttonId) {
+    u32 pressState;
 
-    var = ((u32) M2C_FIELD(&data_ov112_020ec588, s32 *, 0x488) << 4) >> 0x1E;
-    if ((var != 1) && (var != 2)) {
-        goto out;
+    pressState = ((u32) sSallyWork.bits_488 << 4) >> 0x1E;
+    switch (pressState) {
+        case 1:
+        case 2:
+            if (arrowId == buttonId) {
+                return 1;
+            }
+            break;
     }
-    if (arg0 == arg1) {
-        return 1;
-    }
-out:
     return 0;
 }

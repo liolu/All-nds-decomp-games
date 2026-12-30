@@ -1,25 +1,5 @@
+#include "game_state.h"
 #include "m2c.h"
-
-typedef struct Sub {
-    u8 pad[0x10];
-    u16 a;
-    u16 b;
-} Sub;
-typedef struct Unit {
-    u8 pad[0xA8];
-    u16 lo : 14;
-    u16 kind : 2;
-    u8 pad2[0xE8 - 0xAA];
-    Sub *sub;
-} Unit;
-typedef struct Ent {
-    u8 pad[0x10];
-    u16 v;
-} Ent;
-typedef struct Row {
-    Ent *e;
-    u8 pad[0x110 - 4];
-} Row;
 
 s32 _s32_div_f(s32, s32);
 void ReOrderOrderUnit(Unit *);
@@ -28,37 +8,36 @@ void researchHookObj(Unit *);
 s32 GetHookAooNo(Unit *, s32, s32, s32);
 s32 checkHookStatus(s32);
 void changeOccWithKihon(s32, Unit *, s32, s32);
-extern Row data_ov003_020acc78[];
 
-void UnitLogic_Think70_ShipAnchor(Unit *u) {
-    s32 r;
-    if (u->kind == 2) {
-        if (_s32_div_f(u->sub->a * 100, u->sub->b) >= 0x32) {
-            ReOrderOrderUnit(u);
+void UnitLogic_Think70_ShipAnchor(Unit *ship) {
+    s32 hookNo;
+    if (ship->anchorState == 2) {
+        if (_s32_div_f(ship->status->hp * 100, ship->status->maxHp) >= 0x32) {
+            ReOrderOrderUnit(ship);
             return;
         }
-        r = GetGaiaTrentFromShip(u);
-        if (r == -1) {
+        hookNo = GetGaiaTrentFromShip(ship);
+        if (hookNo == -1) {
             return;
         }
-        if (data_ov003_020acc78[r].e->v >= 5) {
-            ReOrderOrderUnit(u);
+        if (gUnitStatusPtrs[hookNo].status->hp >= 5) {
+            ReOrderOrderUnit(ship);
             return;
         }
     }
-    researchHookObj(u);
-    r = GetHookAooNo(u, 0, 0, 1);
-    if (r == -1 || checkHookStatus(r) != -1) {
-        r = GetHookAooNo(u, 0, 0, 2);
+    researchHookObj(ship);
+    hookNo = GetHookAooNo(ship, 0, 0, 1);
+    if (hookNo == -1 || checkHookStatus(hookNo) != -1) {
+        hookNo = GetHookAooNo(ship, 0, 0, 2);
     }
-    if (r == -1 || checkHookStatus(r) != -1) {
-        r = GetHookAooNo(u, 0, 0, 3);
+    if (hookNo == -1 || checkHookStatus(hookNo) != -1) {
+        hookNo = GetHookAooNo(ship, 0, 0, 3);
     }
-    if (r == -1) {
+    if (hookNo == -1) {
         return;
     }
-    if (checkHookStatus(r) != -1) {
+    if (checkHookStatus(hookNo) != -1) {
         return;
     }
-    changeOccWithKihon(2, u, r, 0);
+    changeOccWithKihon(2, ship, hookNo, 0);
 }

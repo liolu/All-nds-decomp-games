@@ -1,31 +1,10 @@
 /* compiler: 2.0/sp1p5 -profile */
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef int s32;
-
-typedef struct FontG {
-    u8 pad0[0x1b0];
-    void *f1b0;
-    u8 pad1[0x1c4 - 0x1b4];
-    u8 *f1c4;
-    u8 pad2[0x1d0 - 0x1c8];
-    void *f1d0;
-    u8 pad3[0x1e4 - 0x1d4];
-    u8 *f1e4;
-    u8 pad4[0x1f0 - 0x1e8];
-    void *f1f0;
-    u8 pad5[0x204 - 0x1f4];
-    u8 *f204;
-    u8 pad6[0x338 - 0x208];
-    u16 f338_0 : 1;
-    u16 f338_1 : 1;
-    u16 f338_r : 14;
-} FontG;
+#include "game_state.h"
+#include "m2c.h"
 
 u16 *ReadOneFontData(s32, void *);
 void OS_FreeToHeap(u32, s32, void *);
-extern FontG *data_ov000_02051550;
+extern MessageSystem *gMessage;
 
 s32 setOneMojiChr1_x(s32 ch, s32 pal, u32 *out, s32 xo, s32 sz) {
     u32 row[16];
@@ -55,15 +34,15 @@ s32 setOneMojiChr1_x(s32 ch, s32 pal, u32 *out, s32 xo, s32 sz) {
         row[i] = 0;
     }
     wcol = (8 - xo) * sz / (sz - 1);
-    if (data_ov000_02051550->f338_1) {
-        n     = (data_ov000_02051550->f204[(u32) ch >> 1] >> ((ch & 1) << 2)) & 0xF;
-        glyph = ReadOneFontData(ch, data_ov000_02051550->f1f0);
-    } else if (data_ov000_02051550->f338_0 && (u32) ch < 0x100) {
-        n     = (data_ov000_02051550->f1e4[(u32) ch >> 1] >> ((ch & 1) << 2)) & 0xF;
-        glyph = ReadOneFontData(ch, data_ov000_02051550->f1d0);
+    if (gMessage->useFontC) {
+        n     = (gMessage->widthTableC[(u32) ch >> 1] >> ((ch & 1) << 2)) & 0xF;
+        glyph = ReadOneFontData(ch, ((void *) gMessage->fontC));
+    } else if (gMessage->useFontB && (u32) ch < 0x100) {
+        n     = (gMessage->widthTableB[(u32) ch >> 1] >> ((ch & 1) << 2)) & 0xF;
+        glyph = ReadOneFontData(ch, ((void *) gMessage->fontB));
     } else {
-        n     = (data_ov000_02051550->f1c4[(u32) ch >> 1] >> ((ch & 1) << 2)) & 0xF;
-        glyph = ReadOneFontData(ch, data_ov000_02051550->f1b0);
+        n     = (gMessage->widthTableA[(u32) ch >> 1] >> ((ch & 1) << 2)) & 0xF;
+        glyph = ReadOneFontData(ch, ((void *) gMessage->fontA));
     }
     total = n;
     gcur  = glyph;

@@ -1,13 +1,14 @@
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-M2C_UNK BattleUnit_ApplyPendingChanges();                      /* extern */
-M2C_UNK BattleUnit_ApplyColorTint(void *);                /* extern */
+s32 BattleUnit_ApplyPendingChanges();
+s32 BattleUnit_ApplyColorTint(void *);
 
-void BattleUnit_Update(void *arg0) {
+void BattleUnit_Update(BattleUnit *self) {
     BattleUnit_ApplyPendingChanges();
-    if (!(M2C_FIELD(arg0, u16 *, 0xB8) & 0x40)) {
+    if (!(self->unk_B8 & 0x40)) {
         return;
     }
-    BattleUnit_ApplyColorTint(arg0);
-    M2C_FIELD(arg0, u16 *, 0xB8) = (u16) (M2C_FIELD(arg0, u16 *, 0xB8) & ~0x40);
+    BattleUnit_ApplyColorTint(self);
+    self->unk_B8 = (u16) (self->unk_B8 & ~0x40);
 }

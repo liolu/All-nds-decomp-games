@@ -1,17 +1,24 @@
 #include "m2c.h"
 
-void *MSL_OperatorNew(M2C_UNK);                       /* extern */
-extern M2C_UNK data_ov004_020cdaac;
+typedef struct {
+    void *vtable;
+    s32 unk_4;
+    s32 unk_8;
+    s32 unk_C;
+} KeyingFCurveData;
+
+void *MSL_OperatorNew(s32);
+extern M2C_UNK gKeyingFCurveDataVtable;
 
 void KeyingFCurveDataClass_CreateInstance(void) {
-    void *temp_r0;
+    KeyingFCurveData *obj;
 
-    temp_r0 = MSL_OperatorNew(0x10);
-    if (temp_r0 == NULL) {
+    obj = MSL_OperatorNew(0x10);
+    if (obj == NULL) {
         return;
     }
-    M2C_FIELD(temp_r0, M2C_UNK **, 0) = &data_ov004_020cdaac;
-    M2C_FIELD(temp_r0, s32 *, 4)      = 0;
-    M2C_FIELD(temp_r0, s32 *, 8)      = 0;
-    M2C_FIELD(temp_r0, s32 *, 0xC)    = 0;
+    obj->vtable = &gKeyingFCurveDataVtable;
+    obj->unk_4  = 0;
+    obj->unk_8  = 0;
+    obj->unk_C  = 0;
 }

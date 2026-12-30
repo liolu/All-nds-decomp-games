@@ -1,7 +1,7 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-extern u8 *data_ov123_020e46ac;
+extern u8 *sApScan;
 void WifiSetupApScan_AddResults(void *obj);
 s32 WifiSetupApScan_StartScan(void);
 void OS_Terminate(void);
@@ -12,7 +12,7 @@ void WifiSetupApScan_WmCallback(u8 *obj) {
     if (*(u16 *) (obj + 2) != 0) {
         return;
     }
-    q = data_ov123_020e46ac + 0x1000;
+    q = sApScan + 0x1000;
     if (q[0xE4C] != 0) {
         return;
     }

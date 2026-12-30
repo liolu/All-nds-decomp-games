@@ -1,38 +1,38 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-M2C_UNK MIi_CpuCopyFast(void *, void *, M2C_UNK);   /* extern */
-void *WCMi_GetSystemWork();                        /* extern */
-M2C_UNK WcmAppendApList(void *);                /* extern */
-void *WcmSearchApList(void *);                  /* extern */
-void *WcmGetOldestApList();                        /* extern */
-void *WcmAllocApList();                        /* extern */
+s32 MIi_CpuCopyFast(void *, void *, s32);
+void *WCMi_GetSystemWork();
+s32 WcmAppendApList(void *);
+void *WcmSearchApList(void *);
+void *WcmGetOldestApList();
+void *WcmAllocApList();
 
-void WCMi_EntryApList(void *arg0, s16 arg1) {
-    void *temp_r0;
-    void *var_r6;
+void WCMi_EntryApList(void *bssDesc, s16 linkLevel) {
+    void *work;
+    void *apList;
 
-    temp_r0 = WCMi_GetSystemWork();
-    if (temp_r0 == NULL) {
+    work = WCMi_GetSystemWork();
+    if (work == NULL) {
         return;
     }
-    if (M2C_FIELD(temp_r0, u8 *, 0x226A) != 0) {
+    if (M2C_FIELD(work, u8 *, 0x226A) != 0) {
         return;
     }
-    if (M2C_FIELD(arg0, u16 *, 0x3C) != 0) {
+    if (M2C_FIELD(bssDesc, u16 *, 0x3C) != 0) {
         return;
     }
-    var_r6 = WcmSearchApList(arg0 + 4);
-    if (var_r6 == NULL) {
-        var_r6 = WcmAllocApList();
+    apList = WcmSearchApList(bssDesc + 4);
+    if (apList == NULL) {
+        apList = WcmAllocApList();
     }
-    if ((var_r6 == NULL) && (M2C_FIELD(temp_r0, s32 *, 0x2278) == 1)) {
-        var_r6 = WcmGetOldestApList();
+    if ((apList == NULL) && (M2C_FIELD(work, s32 *, 0x2278) == 1)) {
+        apList = WcmGetOldestApList();
     }
-    if (var_r6 == NULL) {
+    if (apList == NULL) {
         return;
     }
-    M2C_FIELD(var_r6, s16 *, 2) = arg1;
-    MIi_CpuCopyFast(arg0, var_r6 + 0x10, 0xC0);
-    WcmAppendApList(var_r6);
+    M2C_FIELD(apList, s16 *, 2) = linkLevel;
+    MIi_CpuCopyFast(bssDesc, apList + 0x10, 0xC0);
+    WcmAppendApList(apList);
 }

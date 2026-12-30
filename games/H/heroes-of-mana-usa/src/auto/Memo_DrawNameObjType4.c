@@ -1,11 +1,11 @@
 #include "m2c.h"
 
-M2C_UNK Memo_MakeTextKeyShort(M2C_UNK *, M2C_UNK);    /* extern */
-M2C_UNK Memo_RenderStringObj(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, M2C_UNK *, s32, s32); /* extern */
+s32 Memo_MakeTextKeyShort(s32 *, s32);
+s32 Memo_RenderStringObj(s32, s32, s32, s32, s32, s32, s32 *, s32, s32);
 
-void Memo_DrawNameObjType4(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, s32 arg3, s32 arg4, s32 arg5) {
-    u8 sp14[20];
+void Memo_DrawNameObjType4(s32 x, s32 y, s32 stringId, s32 style, s32 screenFlags, s32 oamOut) {
+    u8 textKey[20];
 
-    Memo_MakeTextKeyShort(sp14, 4);
-    Memo_RenderStringObj(3, arg0, arg1, arg2, arg3, arg4, sp14, arg5, 8);
+    Memo_MakeTextKeyShort(textKey, 4);
+    Memo_RenderStringObj(3, x, y, stringId, style, screenFlags, textKey, oamOut, 8);
 }

@@ -14,17 +14,17 @@ extern u8 CameraColorEvent_IsFinished[];
 extern u8 CameraColorEvent_Update[];
 extern u8 CameraColorEvent_Draw[];
 
-u32 data_ov004_020cf000[14] = {(u32) &CameraColorEvent_Destruct,
-                               (u32) &CameraColorEvent_DeleteDtor,
-                               (u32) &CameraColorEvent_TouchStatic,
-                               (u32) &SharedPtrCtrl_DisposeNoop,
-                               (u32) &SharedPtrCtrl_GetDeleterNull,
-                               (u32) &SceneEvent_GetType,
-                               (u32) &SceneEvent_GetId,
-                               (u32) &SceneEvent_GetFlag,
-                               (u32) &SceneEvent_GetArg,
-                               (u32) &CameraColorEvent_IsFinished,
-                               (u32) &CameraColorEvent_Update,
-                               (u32) &CameraColorEvent_Draw,
-                               0x00000000,
-                               0x00000000};
+u32 gCameraColorEventVtable[14] = {(u32) &CameraColorEvent_Destruct,
+                                   (u32) &CameraColorEvent_DeleteDtor,
+                                   (u32) &CameraColorEvent_TouchStatic,
+                                   (u32) &SharedPtrCtrl_DisposeNoop,
+                                   (u32) &SharedPtrCtrl_GetDeleterNull,
+                                   (u32) &SceneEvent_GetType,
+                                   (u32) &SceneEvent_GetId,
+                                   (u32) &SceneEvent_GetFlag,
+                                   (u32) &SceneEvent_GetArg,
+                                   (u32) &CameraColorEvent_IsFinished,
+                                   (u32) &CameraColorEvent_Update,
+                                   (u32) &CameraColorEvent_Draw,
+                                   0x00000000,
+                                   0x00000000};

@@ -1,8 +1,9 @@
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-M2C_UNK MSL_OperatorDeleteArray(s32);                         /* extern */
+s32 MSL_OperatorDeleteArray(s32);
 
-void *BattleUnitPool_Destruct(void *arg0) {
-    MSL_OperatorDeleteArray(M2C_FIELD(arg0, s32 *, 0xC));
-    return arg0;
+void *BattleUnitPool_Destruct(BattleUnitPool *self) {
+    MSL_OperatorDeleteArray(self->unk_C);
+    return self;
 }

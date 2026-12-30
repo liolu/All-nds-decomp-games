@@ -1,5 +1,4 @@
 /* compiler: 1.2/sp3 */
-/* r30 a7: flat conditions (target: beq 0 skip, then cmp 0xff), post-increment byte loads, n tracked as s32 */
 #include "m2c.h"
 extern void qr_build_query_reply(s32, s32, s32, u8 *, s32, u8 *, s32, u8 *);
 void qr_process_query(s32 a, s32 b, u8 *p, s32 n) {
@@ -16,35 +15,35 @@ void qr_process_query(s32 a, s32 b, u8 *p, s32 n) {
         return;
     }
     l1 = *p++;
-    n  = n - 1;
+    n -= 1;
     if (l1 != 0) {
         if (l1 != 0xff) {
             s1 = p;
-            p  = p + l1;
-            n  = n - l1;
+            p += l1;
+            n -= l1;
         }
     }
     if (n < 2) {
         return;
     }
     l2 = *p++;
-    n  = n - 1;
+    n -= 1;
     if (l2 != 0) {
         if (l2 != 0xff) {
             s2 = p;
-            p  = p + l2;
-            n  = n - l2;
+            p += l2;
+            n -= l2;
         }
     }
     if (n < 1) {
         return;
     }
     l3 = *p;
-    n  = n - 1;
+    n -= 1;
     if (l3 != 0) {
         if (l3 != 0xff) {
             s3 = p + 1;
-            n  = n - l3;
+            n -= l3;
         }
     }
     if (n < 0) {

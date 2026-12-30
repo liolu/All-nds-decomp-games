@@ -1,19 +1,19 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
+#include "ov121_state.h"
 
-extern M2C_UNK data_ov121_020f0980;
-extern M2C_UNK data_ov121_020f0ea4;
+extern M2C_UNK sWirelessPeerSlots;
 
 void Wireless_ClearPeerList(void) {
-    M2C_UNK *var_r2;
-    s32 var_r1;
+    s32 *peer;
+    s32 i;
 
-    var_r2 = &data_ov121_020f0ea4;
-    var_r1 = 0;
+    peer = &sWirelessPeerSlots;
+    i    = 0;
     do {
-        var_r1 += 1;
-        M2C_FIELD(var_r2, s32 *, 0x58) = (s32) (M2C_FIELD(var_r2, s32 *, 0x58) & ~1);
-        var_r2                         = (void *) ((u8 *) (u8 *) var_r2 + 0x5C);
-    } while (var_r1 < 0xF);
-    M2C_FIELD(&data_ov121_020f0980, s32 *, 0x498) = (s32) (M2C_FIELD(&data_ov121_020f0980, s32 *, 0x498) | 4);
+        i += 1;
+        M2C_FIELD(peer, s32 *, 0x58) &= ~1;
+        peer = (void *) ((u8 *) (u8 *) peer + 0x5C);
+    } while (i < 0xF);
+    sWirelessState.unk_498_2 = 1;
 }

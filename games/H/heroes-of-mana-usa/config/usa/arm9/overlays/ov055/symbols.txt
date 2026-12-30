@@ -1,4 +1,4 @@
 Scenario50_SetupBattle kind:function(arm,size=0x164) addr:0x020d0140
 Scenario50_Main kind:function(arm,size=0x3f0) addr:0x020d02a4
-data_ov055_020d0694 kind:data(any) addr:0x020d0694
-data_ov055_020d06b0 kind:data(any) addr:0x020d06b0
+gScenario50PartyXTable kind:data(any) addr:0x020d0694
+gScenario50PartyZTable kind:data(any) addr:0x020d06b0

@@ -1,14 +1,14 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-s32 OS_ReceiveMessage(M2C_UNK *, s32 *, M2C_UNK);       /* extern */
-extern M2C_UNK data_ov123_020e0a28;
+s32 OS_ReceiveMessage(s32 *, s32 *, s32);
+extern M2C_UNK sCommandPacketQueue;
 
-s32 SOCLi_AllocCommandPacket(M2C_UNK arg0) {
-    s32 sp0;
+s32 SOCLi_AllocCommandPacket(s32 flags) {
+    s32 packet;
 
-    if (OS_ReceiveMessage(&data_ov123_020e0a28, &sp0, arg0) != 0) {
-        return sp0;
+    if (OS_ReceiveMessage(&sCommandPacketQueue, &packet, flags) != 0) {
+        return packet;
     }
     return 0;
 }

@@ -14,24 +14,24 @@ struct Fx {
     }
 };
 
-struct V3 {
+struct Vec3 {
     Fx x, y, z;
-    V3() {}
-    V3(Fx a, Fx b, Fx c) :
+    Vec3() {}
+    Vec3(Fx a, Fx b, Fx c) :
         x(a),
         y(b),
         z(c) {}
 };
-struct Col {
+struct Color4 {
     u8 r, g, b, a;
-    Col() {}
-    Col(u8 a0, u8 b0, u8 c0, u8 d0) {
+    Color4() {}
+    Color4(u8 a0, u8 b0, u8 c0, u8 d0) {
         r = a0;
         g = b0;
         b = c0;
         a = d0;
     }
-    Col(const Col &o) {
+    Color4(const Color4 &o) {
         r = o.r;
         g = o.g;
         b = o.b;
@@ -39,45 +39,45 @@ struct Col {
     }
 };
 
-struct R {
-    virtual void f0();
-    virtual void f1();
-    virtual void setColor(const Col &);
-    virtual Col getColor();
-    virtual void f4();
-    virtual void f5();
-    virtual void setPos(const V3 &);
-    virtual V3 getPos();
-    virtual void f8();
-    virtual void f9();
-    virtual void setScale(const V3 &);
-    virtual V3 getScale();
-    virtual void f12();
-    virtual void f13();
-    virtual void f14();
-    virtual void f15();
-    virtual void f16();
-    virtual void f17();
-    virtual void f18();
-    virtual void f19();
-    virtual void f20();
+struct Sprite {
+    virtual void vfunc_00();
+    virtual void vfunc_04();
+    virtual void setColor(const Color4 &);
+    virtual Color4 getColor();
+    virtual void vfunc_10();
+    virtual void vfunc_14();
+    virtual void setPos(const Vec3 &);
+    virtual Vec3 getPos();
+    virtual void vfunc_20();
+    virtual void vfunc_24();
+    virtual void setScale(const Vec3 &);
+    virtual Vec3 getScale();
+    virtual void vfunc_30();
+    virtual void vfunc_34();
+    virtual void vfunc_38();
+    virtual void vfunc_3C();
+    virtual void vfunc_40();
+    virtual void vfunc_44();
+    virtual void vfunc_48();
+    virtual void vfunc_4C();
+    virtual void vfunc_50();
     virtual void draw(void *);
 };
 
-struct Par {
+struct GlowEffectParam {
     u8 unk_00[4];
-    int f4;
-    s32 f8;
+    int stepCount;
+    s32 scaleStep;
     u8 unk_0c[4];
-    Col col;
+    Color4 col;
     s32 count() const {
-        return f4;
+        return stepCount;
     }
 };
 
-struct Obj {
-    Par *p;
-    R *r;
+struct GlowEffect {
+    GlowEffectParam *param;
+    Sprite *sprite;
     u8 unk_08[8];
 };
 
@@ -92,32 +92,32 @@ void GEngine_PushMatrix(void *);
 void GEngine_PopMatrix(void *);
 s32 Math_LerpInt(s32 a, s32 b, Fx c);
 
-void GlowEffect_Draw(Obj *o, void *arg1) {
-    V3 pos   = o->r->getPos();
-    V3 scale = o->r->getScale();
-    Col c    = o->r->getColor();
-    Fx t(0x10000);
-    s32 r = o->p->col.r;
-    s32 g = o->p->col.g;
-    s32 b = o->p->col.b;
-    s32 a = o->p->col.a;
+void GlowEffect_Draw(GlowEffect *glow, void *engine) {
+    Vec3 pos    = glow->sprite->getPos();
+    Vec3 scale  = glow->sprite->getScale();
+    Color4 base = glow->sprite->getColor();
+    Fx factor(0x10000);
+    s32 red   = glow->param->col.r;
+    s32 green = glow->param->col.g;
+    s32 blue  = glow->param->col.b;
+    s32 alpha = glow->param->col.a;
     s32 i;
-    for (i = 0; i < o->p->count(); i++) {
-        t += o->p->f8;
-        s32 nr = Math_LerpInt(c.r, r, Fx((i + 1) << 16) / (o->p->f4));
-        s32 ng = Math_LerpInt(c.g, g, Fx((i + 1) << 16) / (o->p->f4));
-        s32 nb = Math_LerpInt(c.b, b, Fx((i + 1) << 16) / (o->p->f4));
-        s32 na = Math_LerpInt(c.a, a, Fx((i + 1) << 16) / (o->p->f4));
-        if (na > 0) {
-            GEngine_PushMatrix(arg1);
-            o->r->setColor(Col(nr, ng, nb, na));
-            o->r->setScale(V3(Fx32_Mul(scale.x, t), Fx32_Mul(scale.y, t), Fx32_Mul(scale.z, t)));
-            o->r->draw(arg1);
-            GEngine_PopMatrix(arg1);
+    for (i = 0; i < glow->param->count(); i++) {
+        factor += glow->param->scaleStep;
+        s32 stepRed   = Math_LerpInt(base.r, red, Fx((i + 1) << 16) / glow->param->stepCount);
+        s32 stepGreen = Math_LerpInt(base.g, green, Fx((i + 1) << 16) / glow->param->stepCount);
+        s32 stepBlue  = Math_LerpInt(base.b, blue, Fx((i + 1) << 16) / glow->param->stepCount);
+        s32 stepAlpha = Math_LerpInt(base.a, alpha, Fx((i + 1) << 16) / glow->param->stepCount);
+        if (stepAlpha > 0) {
+            GEngine_PushMatrix(engine);
+            glow->sprite->setColor(Color4(stepRed, stepGreen, stepBlue, stepAlpha));
+            glow->sprite->setScale(Vec3(Fx32_Mul(scale.x, factor), Fx32_Mul(scale.y, factor), Fx32_Mul(scale.z, factor)));
+            glow->sprite->draw(engine);
+            GEngine_PopMatrix(engine);
         }
     }
-    o->r->setColor(c);
-    o->r->setPos(pos);
-    o->r->setScale(scale);
+    glow->sprite->setColor(base);
+    glow->sprite->setPos(pos);
+    glow->sprite->setScale(scale);
 }
 }

@@ -1,10 +1,9 @@
 /* compiler: 1.2/sp2p3 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-extern void *data_ov000_0204d468;
-
-void countDeathByCharNo(M2C_UNK arg0) {
-    if (M2C_FIELD(arg0, u16 *, 0x1E) == M2C_FIELD(data_ov000_0204d468, u16 *, 0xC2)) {
-        M2C_FIELD(data_ov000_0204d468, u16 *, 0xC4) = (u16) (M2C_FIELD(data_ov000_0204d468, u16 *, 0xC4) + 1);
+void countDeathByCharNo(s32 unit) {
+    if (M2C_FIELD(unit, u16 *, 0x1E) == gBattle->deathCharNo_u16) {
+        gBattle->deathCount_u16 = (u16) (gBattle->deathCount_u16 + 1);
     }
 }

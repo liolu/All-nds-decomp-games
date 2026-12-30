@@ -1,31 +1,31 @@
 #include "m2c.h"
+#include "ov111_state.h"
 
-s16 WorldMap_GetActorScriptEntry(s32, s32);                  /* extern */
-M2C_UNK WorldMap_RunScript(M2C_UNK);               /* extern */
-extern M2C_UNK data_ov111_020f13c0;
-extern u8 *data_ov111_020f1bd8;
+s16 WorldMap_GetActorScriptEntry(s32, s32);
+s32 WorldMap_RunScript(s32);
+extern WorldMapScriptActor *sWorldMapScript;
 
 void WorldMap_RunActorInitScripts(void) {
-    s32 var_r9;
-    s32 var_r10;
+    s32 i;
+    s32 offset;
     u32 idx;
 
-    var_r9 = 0;
-    if ((s32) M2C_FIELD(&data_ov111_020f13c0, u16 *, 0) <= 0) {
+    i = 0;
+    if ((s32) sWorldMapActors.cnt <= 0) {
         return;
     }
-    var_r10 = 0;
+    offset = 0;
     do {
-        data_ov111_020f1bd8                          = M2C_FIELD(&data_ov111_020f13c0, s32 *, 4) + var_r10;
-        M2C_FIELD(data_ov111_020f1bd8, s16 *, 0x38)  = WorldMap_GetActorScriptEntry(var_r9, 0);
-        M2C_FIELD(data_ov111_020f1bd8, s32 *, 0x34)  = (s32) ((M2C_FIELD(data_ov111_020f1bd8, s32 *, 0x34) & ~0xFF) | 7);
-        M2C_FIELD(data_ov111_020f1bd8, s32 *, 0x104) = 0;
-        idx                                          = M2C_FIELD(data_ov111_020f1bd8, u32 *, 0x104);
-        M2C_FIELD(data_ov111_020f1bd8, u16 *, 0x50C) = (u16) M2C_FIELD((idx * 0x18) + (u32) data_ov111_020f1bd8, u16 *, 0x38);
+        sWorldMapScript                   = ((s32) sWorldMapActors.units) + offset;
+        sWorldMapScript->firstThreadEntry = WorldMap_GetActorScriptEntry(i, 0);
+        sWorldMapScript->threadWord       = (sWorldMapScript->threadWord & ~0xFF) | 7;
+        sWorldMapScript->currentThread    = 0;
+        idx                               = sWorldMapScript->currentThread;
+        sWorldMapScript->posSigned        = (u16) M2C_FIELD((idx * 0x18) + (u32) ((u8 *) sWorldMapScript), u16 *, 0x38);
         WorldMap_RunScript(0xFF);
-        var_r9 += 1;
-        idx                                                              = M2C_FIELD(data_ov111_020f1bd8, u32 *, 0x104);
-        M2C_FIELD((idx * 0x18) + (u32) data_ov111_020f1bd8, u16 *, 0x38) = (u16) M2C_FIELD(data_ov111_020f1bd8, u16 *, 0x50C);
-        var_r10 += 0x510;
-    } while (var_r9 < (s32) M2C_FIELD(&data_ov111_020f13c0, u16 *, 0));
+        i += 1;
+        idx                                                                   = sWorldMapScript->currentThread;
+        M2C_FIELD((idx * 0x18) + (u32) ((u8 *) sWorldMapScript), u16 *, 0x38) = (u16) sWorldMapScript->posSigned;
+        offset += 0x510;
+    } while (i < (s32) sWorldMapActors.cnt);
 }

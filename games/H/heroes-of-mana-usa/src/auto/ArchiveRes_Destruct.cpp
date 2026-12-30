@@ -1,33 +1,33 @@
 #include "m2c.h"
-struct VA {
-    virtual void f0();
-    virtual void f1();
-    virtual void f2();
-    virtual void f3();
-    virtual void f4();
-    virtual void f5();
-    virtual void f6();
-    virtual void f7();
-    virtual void f8();
-    virtual void f9();
-    virtual void f10();
-    virtual void f11();
-    virtual void f12();
-    virtual void f13();
-    virtual void f14();
-    virtual void f15();
-    virtual void f16();
-    virtual void f17();
-    virtual void f18();
-    virtual void f19();
-    virtual void f20();
+struct ArchiveResObject {
+    virtual void vfunc_00();
+    virtual void vfunc_04();
+    virtual void vfunc_08();
+    virtual void vfunc_0C();
+    virtual void vfunc_10();
+    virtual void vfunc_14();
+    virtual void vfunc_18();
+    virtual void vfunc_1C();
+    virtual void vfunc_20();
+    virtual void vfunc_24();
+    virtual void vfunc_28();
+    virtual void vfunc_2C();
+    virtual void vfunc_30();
+    virtual void vfunc_34();
+    virtual void vfunc_38();
+    virtual void vfunc_3C();
+    virtual void vfunc_40();
+    virtual void vfunc_44();
+    virtual void vfunc_48();
+    virtual void vfunc_4C();
+    virtual void vfunc_50();
 };
 extern "C" {
-extern u8 data_ov004_020cf7ec[];
+extern u8 gArchiveResVtable[];
 }
-extern "C" VA *ArchiveRes_Destruct(VA *o);
-VA *ArchiveRes_Destruct(VA *o) {
-    *(void **) o = (void *) data_ov004_020cf7ec;
-    o->f3();
-    return o;
+extern "C" ArchiveResObject *ArchiveRes_Destruct(ArchiveResObject *res);
+ArchiveResObject *ArchiveRes_Destruct(ArchiveResObject *res) {
+    *(void **) res = (void *) gArchiveResVtable;
+    res->vfunc_0C();
+    return res;
 }

@@ -1,30 +1,31 @@
+#include "hwregs.h"
 #include "m2c.h"
 
-M2C_UNK GXx_SetMasterBrightness_(s32, s32);         /* extern */
-M2C_UNK Title_WaitFrames(M2C_UNK);               /* extern */
+s32 GXx_SetMasterBrightness_(s32, s32);
+s32 Title_WaitFrames(s32);
 extern s32 data_02038520;
 
-void Title_FadeInEx(s32 arg0, s32 arg1, s32 arg2) {
-    s32 var_r10;
+void Title_FadeInEx(s32 startBrightness, s32 screenMask, s32 resetBlend) {
+    s32 level;
 
-    var_r10 = arg0;
-    if (var_r10 > 0) {
+    level = startBrightness;
+    if (level > 0) {
         return;
     }
     do {
         Title_WaitFrames(2);
-        if (arg1 & 1) {
-            GXx_SetMasterBrightness_(0x0400006C, var_r10);
-            if ((data_02038520 == 0) && (arg2 != 0)) {
-                *(s16 *) 0x04000050 = 0;
+        if (screenMask & 1) {
+            GXx_SetMasterBrightness_(REG_MASTER_BRIGHT_ADDR, level);
+            if ((data_02038520 == 0) && (resetBlend != 0)) {
+                *(s16 *) REG_BLDCNT_ADDR = 0;
             }
         }
-        if (arg1 & 2) {
-            GXx_SetMasterBrightness_(0x0400106C, var_r10);
-            if ((data_02038520 == 0) && (arg2 != 0)) {
-                *(s16 *) 0x04001050 = 0;
+        if (screenMask & 2) {
+            GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT_ADDR, level);
+            if ((data_02038520 == 0) && (resetBlend != 0)) {
+                *(s16 *) REG_DB_BLDCNT_ADDR = 0;
             }
         }
-        var_r10 += 1;
-    } while (var_r10 <= 0);
+        level += 1;
+    } while (level <= 0);
 }

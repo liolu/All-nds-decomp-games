@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-extern M2C_UNK data_ov004_020cf8dc;
+extern M2C_UNK gEnvelopeFCurveDataClass;
 
-M2C_UNK *EnvelopeFCurveData_GetStaticClassSlot(void) {
-    return &data_ov004_020cf8dc;
+s32 *EnvelopeFCurveData_GetStaticClassSlot(void) {
+    return &gEnvelopeFCurveDataClass;
 }

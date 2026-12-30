@@ -1,39 +1,39 @@
 #include "m2c.h"
 
-typedef struct Q6 {
+typedef struct CampValueList {
     s32 v[6];
-} Q6;
+} CampValueList;
 
 s32 GetUnitStatus(s32);
 void Routine_DeleteEvPos(s32);
-extern Q6 data_ov091_020cc794;
-extern Q6 data_ov091_020cc7ac;
+extern CampValueList gScenario86CampUnitOffsetTable2;
+extern CampValueList gScenario86CampUnitCountTable2;
 
 void Scenario86_RemoveDeadCampSpawns(void) {
-    Q6 cnt  = data_ov091_020cc7ac;
-    Q6 base = data_ov091_020cc794;
-    s32 *pb = base.v;
-    s32 *pc = cnt.v;
+    CampValueList counts  = gScenario86CampUnitCountTable2;
+    CampValueList offsets = gScenario86CampUnitOffsetTable2;
+    s32 *offsetList       = offsets.v;
+    s32 *countList        = counts.v;
     s32 i;
     s32 j;
-    s32 b;
-    s32 id;
-    s32 u;
+    s32 offset;
+    s32 unitRef;
+    s32 campNo;
     i = 0;
     do {
-        u = i + 0x304;
-        if (GetUnitStatus(u + 0xc00) == 0 || GetUnitStatus(u + 0xc00) == 1) {
+        campNo = i + 0x304;
+        if (GetUnitStatus(campNo + 0xc00) == 0 || GetUnitStatus(campNo + 0xc00) == 1) {
             j = 0;
-            if (pc[i] > 0) {
-                b  = pb[i];
-                id = b + 0xf0e;
+            if (countList[i] > 0) {
+                offset  = offsetList[i];
+                unitRef = offset + 0xf0e;
                 do {
-                    if (GetUnitStatus(id) == 2 || GetUnitStatus(id) == 3) {
-                        Routine_DeleteEvPos(j + (b + 3));
+                    if (GetUnitStatus(unitRef) == 2 || GetUnitStatus(unitRef) == 3) {
+                        Routine_DeleteEvPos(j + (offset + 3));
                     }
                     j++;
-                    id++;
-                } while (j < pc[i]);
+                    unitRef++;
+                } while (j < countList[i]);
             }
         }
         i++;

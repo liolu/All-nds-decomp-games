@@ -77,7 +77,7 @@ void DrawGlyph1D(const NNSG2dCharCanvas *pCC, const NNSG2dFont *pFont, int x, in
         i.src    = pGlyph->image;
         i.width  = glyphWidth;
         i.height = charHeight;
-        i.cl     = (u32) (cl - 1);
+        i.cl     = cl - 1;
         i.srcBpp = NNS_G2dFontGetBpp(pFont);
         i.dstBpp = pCC->dstBpp;
         i.dsrc   = NNS_G2dFontGetCellWidth(pFont) * i.srcBpp;
@@ -85,8 +85,8 @@ void DrawGlyph1D(const NNSG2dCharCanvas *pCC, const NNSG2dFont *pFont, int x, in
         p.packed = pCC->param;
 
         {
-            const u32 areaWidth       = (u32) pCC->areaWidth;
-            const u32 areaHeight      = (u32) pCC->areaHeight;
+            const u32 areaWidth       = pCC->areaWidth;
+            const u32 areaHeight      = pCC->areaHeight;
             const u32 baseWidthShift  = p.baseWidthShift;
             const u32 baseHeightShift = p.baseHeightShift;
 

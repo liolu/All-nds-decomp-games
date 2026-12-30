@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-M2C_UNK Wifi_ChangeScreen(M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+s32 Wifi_ChangeScreen(s32, s32, s32);
 
-void Wifi_ChangeScreenWithFade(M2C_UNK arg0, M2C_UNK arg1) {
-    Wifi_ChangeScreen(arg0, arg1, 0);
+void Wifi_ChangeScreenWithFade(s32 newMode, s32 midMode) {
+    Wifi_ChangeScreen(newMode, midMode, 0);
 }

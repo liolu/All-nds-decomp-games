@@ -11,14 +11,14 @@ extern u8 WaitEventData_DeleteDtor[];
 extern u8 WaitEventDataClass_CreateInstance[];
 extern u8 WaitEventDataClass_GetName[];
 
-u32 data_ov004_020ca5d8[4] = {(u32) &WaitEventDataClass_GetName, (u32) &WaitEventDataClass_CreateInstance, 0x00000000,
-                              0x00000000};
-u32 data_ov004_020ca5e8[9] = {(u32) &WaitEventData_Destruct,
-                              (u32) &WaitEventData_DeleteDtor,
-                              (u32) &WaitEventData_TouchStatic,
-                              (u32) &SharedPtrCtrl_DisposeNoop,
-                              (u32) &SharedPtrCtrl_GetDeleterNull,
-                              (u32) &WaitEventData_Load,
-                              (u32) &WaitEventData_CreateEvent,
-                              0x00000000,
-                              0x00000000};
+u32 gWaitEventDataClassVtable[4] = {(u32) &WaitEventDataClass_GetName, (u32) &WaitEventDataClass_CreateInstance, 0x00000000,
+                                    0x00000000};
+u32 gWaitEventDataVtable[9]      = {(u32) &WaitEventData_Destruct,
+                                    (u32) &WaitEventData_DeleteDtor,
+                                    (u32) &WaitEventData_TouchStatic,
+                                    (u32) &SharedPtrCtrl_DisposeNoop,
+                                    (u32) &SharedPtrCtrl_GetDeleterNull,
+                                    (u32) &WaitEventData_Load,
+                                    (u32) &WaitEventData_CreateEvent,
+                                    0x00000000,
+                                    0x00000000};

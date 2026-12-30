@@ -1,23 +1,32 @@
 #include "m2c.h"
 
-s32 WMi_CheckStateEx(M2C_UNK, M2C_UNK, M2C_UNK);
-M2C_UNK WM_SetPortCallback(u16, M2C_UNK, M2C_UNK);
+typedef struct WMDataSharingInfo {
+    u8 pad_0[0x80E];
+    u16 aidBitmap;
+    u8 pad_810[0x6];
+    u16 port;
+    u8 pad_818[0x4];
+    u16 state;
+} WMDataSharingInfo;
 
-s32 WM_EndDataSharing(void *arg0) {
-    s32 temp_r0;
+s32 WMi_CheckStateEx(s32, s32, s32);
+s32 WM_SetPortCallback(u16, s32, s32);
 
-    temp_r0 = WMi_CheckStateEx(2, 9, 0xA);
-    if (temp_r0 != 0) {
-        return temp_r0;
+s32 WM_EndDataSharing(WMDataSharingInfo *dataSharingInfo) {
+    s32 result;
+
+    result = WMi_CheckStateEx(2, 9, 0xA);
+    if (result != 0) {
+        return result;
     }
-    if (arg0 == NULL) {
+    if (dataSharingInfo == NULL) {
         return 6;
     }
-    if (M2C_FIELD(arg0, u16 *, 0x80E) == 0) {
+    if (dataSharingInfo->aidBitmap == 0) {
         return 3;
     }
-    WM_SetPortCallback(M2C_FIELD(arg0, u16 *, 0x816), 0, 0);
-    M2C_FIELD(arg0, u16 *, 0x80E) = 0U;
-    M2C_FIELD(arg0, s16 *, 0x81C) = 0;
+    WM_SetPortCallback(dataSharingInfo->port, 0, 0);
+    dataSharingInfo->aidBitmap = 0;
+    dataSharingInfo->state     = 0;
     return 0;
 }

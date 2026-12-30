@@ -1,9 +1,10 @@
 #include "m2c.h"
+#include "ov111_state.h"
 
-M2C_UNK WorldMap_ClearCameraFollow();                      /* extern */
-extern void *data_ov111_020eccd8;
+s32 WorldMap_ClearCameraFollow();
+extern WorldMapScriptActor *sWorldMapScript;
 
 void WorldMap_Op1E_CameraUnfollow(void) {
     WorldMap_ClearCameraFollow();
-    M2C_FIELD(data_ov111_020eccd8, u16 *, 0x50C) = (u16) (M2C_FIELD(data_ov111_020eccd8, u16 *, 0x50C) + 1);
+    sWorldMapScript->posSigned = (u16) (sWorldMapScript->posSigned + 1);
 }

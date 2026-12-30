@@ -1,7 +1,7 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-extern u8 data_ov003_020b1220[];
+extern u8 gWirelessWork[];
 
 struct WmNode {
     s32 pad0;
@@ -16,7 +16,7 @@ void ReleaseWmWorksTrnsWork(void) {
     struct WmNode *cur;
     struct WmNode *node;
 
-    node = *(struct WmNode **) (data_ov003_020b1220 + 0x19C);
+    node = *(struct WmNode **) (gWirelessWork + 0x19C);
     if (node != NULL) {
         do {
             cur  = node;
@@ -30,10 +30,10 @@ void ReleaseWmWorksTrnsWork(void) {
             }
         } while (node != NULL);
     }
-    if (*(void **) (data_ov003_020b1220 + 0x180) != NULL) {
-        OS_FreeToHeap(0, -1, *(void **) (data_ov003_020b1220 + 0x180));
-        *(void **) (data_ov003_020b1220 + 0x180) = NULL;
+    if (*(void **) (gWirelessWork + 0x180) != NULL) {
+        OS_FreeToHeap(0, -1, *(void **) (gWirelessWork + 0x180));
+        *(void **) (gWirelessWork + 0x180) = NULL;
     }
-    *(struct WmNode **) (data_ov003_020b1220 + 0x19C) = NULL;
+    *(struct WmNode **) (gWirelessWork + 0x19C) = NULL;
     ReleaseWmWorkDataw();
 }

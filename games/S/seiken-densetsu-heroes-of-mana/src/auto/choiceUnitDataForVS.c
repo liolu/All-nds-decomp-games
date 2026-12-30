@@ -1,78 +1,40 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
-
-typedef struct Unit {
-    u32 active : 1;
-    u32 b1 : 1;
-    u32 kind : 9;
-    u32 st : 8;
-    u32 rest0 : 13;
-    u32 team : 4;
-    u32 rest1a : 26;
-    u32 f30 : 1;
-    u32 rest1b : 1;
-    u32 rest2a : 13;
-    u32 f13 : 1;
-    u32 rest2b : 9;
-    u32 f23 : 1;
-    u32 rest2c : 8;
-    u8 pad0c[0x29 - 0xc];
-    s8 b29;
-    u8 pad2a[2];
-    u16 h2c;
-    u8 pad2e[0x34 - 0x2e];
-} Unit;
-
-typedef struct Game {
-    u8 pad[0x20];
-    u32 limit;
-    Unit *units;
-    u8 *tbl;
-} Game;
-
-typedef struct Cfg {
-    u8 pad[0x14];
-    u32 lo : 8;
-    u32 team : 4;
-    u32 hi : 20;
-} Cfg;
-
-extern Game *data_02038538;
-extern Cfg *data_ov000_0204d468;
 
 void MIi_CpuCopy16(const void *src, void *dst, u32 size);
 
 void choiceUnitDataForVS(void) {
-    Unit *src;
-    Unit *dst;
+    UnitStatus *src;
+    UnitStatus *dst;
     s32 i;
     s32 n;
     s32 id;
 
     n   = 0;
-    src = data_02038538->units;
+    src = gGameData->units;
     id  = 0;
     i   = 0;
     dst = src;
     for (; i < 0x58; i++, src++) {
-        if (src->active) {
-            if ((data_02038538->limit > src->kind || src->kind == 0x3c) && src->team == data_ov000_0204d468->team) {
+        if (src->used) {
+            if ((gGameData->heroIdLimit > src->unitId || src->unitId == 0x3c) && src->nation == gBattle->myNation) {
                 if (src != dst) {
                     MIi_CpuCopy16(src, dst, 0x34);
-                    dst->b29    = -1;
-                    src->active = 0;
+                    dst->unitObjNo = -1;
+                    src->used      = 0;
                 }
-                dst->st                                                                       = 0;
-                dst->h2c                                                                      = 0;
-                dst->f13                                                                      = 0;
-                dst->f23                                                                      = 0;
-                dst->f30                                                                      = 0;
-                ((u16 *) (data_02038538->tbl + data_ov000_0204d468->team * 0x2d0 + 0x264))[n] = id;
+                dst->condition                                                                 = 0;
+                dst->conditionTimer                                                            = 0;
+                dst->staysWhenDead                                                             = 0;
+                dst->dead                                                                      = 0;
+                dst->selectDisabled                                                            = 0;
+                ((u16 *) (((u8 *) gGameData->nations) + gBattle->myNation * 0x2d0 + 0x264))[n] = id;
                 n++;
                 id++;
                 dst++;
             } else {
-                src->active = 0;
+                src->used = 0;
             }
         }
     }

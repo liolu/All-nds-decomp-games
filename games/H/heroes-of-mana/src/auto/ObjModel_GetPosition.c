@@ -1,7 +1,12 @@
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-void ObjModel_GetPosition(void *arg0, void *arg1) {
-    M2C_FIELD(arg0, s32 *, 0) = (s32) M2C_FIELD(arg1, s32 *, 0x20);
-    M2C_FIELD(arg0, s32 *, 4) = (s32) M2C_FIELD(arg1, s32 *, 0x24);
-    M2C_FIELD(arg0, s32 *, 8) = (s32) M2C_FIELD(arg1, s32 *, 0x28);
+typedef struct {
+    s32 x, y, z;
+} Vec3;
+
+void ObjModel_GetPosition(Vec3 *outPosition, ObjModel *self) {
+    outPosition->x = self->unk_20;
+    outPosition->y = self->unk_24;
+    outPosition->z = self->unk_28;
 }

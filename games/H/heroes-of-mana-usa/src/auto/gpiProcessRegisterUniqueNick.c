@@ -13,37 +13,37 @@ void gpiSetErrorString(s32, void *);
 void gpiSetError(s32, s32, void *);
 s32 gpiCheckForError(s32, s32, s32);
 s32 *DWCi_GsMalloc(s32);
-extern u8 data_ov123_020db1e0[];
+extern u8 kGpKeyRn[];
 extern u8 data_ov123_020db1e8[];
 extern u8 data_ov123_020db218[];
 
-s32 gpiProcessRegisterUniqueNick(s32 arg0, u8 *arg1, s32 arg2) {
-    Q q;
-    s32 *p;
-    s32 r;
+s32 gpiProcessRegisterUniqueNick(s32 connection, u8 *operation, s32 input) {
+    Q callback;
+    s32 *arg;
+    s32 result;
     s32 z;
 
-    if (gpiCheckForError(arg0, arg2, 1) != 0) {
+    if (gpiCheckForError(connection, input, 1) != 0) {
         return 4;
     }
-    if (strncmp(arg2, data_ov123_020db1e0, 4) != 0) {
-        gpiSetError(arg0, 1, data_ov123_020db1e8);
-        gpiCallErrorCallback(arg0, 3, 1);
+    if (strncmp(input, kGpKeyRn, 4) != 0) {
+        gpiSetError(connection, 1, data_ov123_020db1e8);
+        gpiCallErrorCallback(connection, 3, 1);
         return 3;
     }
-    q = *(Q *) (arg1 + 0xC);
-    if (q.a != 0) {
-        p = DWCi_GsMalloc(4);
-        if (p == NULL) {
-            gpiSetErrorString(arg0, data_ov123_020db218);
+    callback = *(Q *) (operation + 0xC);
+    if (callback.a != 0) {
+        arg = DWCi_GsMalloc(4);
+        if (arg == NULL) {
+            gpiSetErrorString(connection, data_ov123_020db218);
             return 1;
         }
-        *p = 0;
-        r  = gpiAddCallback(arg0, q, p, arg1, 0);
-        if (r != 0) {
-            return r;
+        *arg   = 0;
+        result = gpiAddCallback(connection, callback, arg, operation, 0);
+        if (result != 0) {
+            return result;
         }
     }
-    gpiRemoveOperation(arg0, arg1);
+    gpiRemoveOperation(connection, operation);
     return 0;
 }

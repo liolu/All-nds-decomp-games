@@ -1,31 +1,31 @@
 #include "m2c.h"
+#include "ov119_state.h"
 
-s16 Event_GetLabelOffset(s32, s32);                  /* extern */
-M2C_UNK Event_RunCommands(M2C_UNK);               /* extern */
-extern M2C_UNK data_ov119_020ed370;
-extern u8 *data_ov119_020edb88;
+s16 Event_GetLabelOffset(s32, s32);
+s32 Event_RunCommands(s32);
+extern EventRunningObject *sEventRunState;
 
 void Event_RunObjectInit(void) {
-    s32 var_r9;
-    s32 var_r10;
+    s32 i;
+    s32 offset;
     u32 idx;
 
-    var_r9 = 0;
-    if ((s32) M2C_FIELD(&data_ov119_020ed370, u16 *, 0) <= 0) {
+    i = 0;
+    if ((s32) sEventScript.count <= 0) {
         return;
     }
-    var_r10 = 0;
+    offset = 0;
     do {
-        data_ov119_020edb88                          = M2C_FIELD(&data_ov119_020ed370, s32 *, 4) + var_r10;
-        M2C_FIELD(data_ov119_020edb88, s16 *, 0x24)  = Event_GetLabelOffset(var_r9, 0);
-        M2C_FIELD(data_ov119_020edb88, s32 *, 0x20)  = (s32) ((M2C_FIELD(data_ov119_020edb88, s32 *, 0x20) & ~0xFF) | 7);
-        M2C_FIELD(data_ov119_020edb88, s32 *, 0xF0)  = 0;
-        idx                                          = M2C_FIELD(data_ov119_020edb88, u32 *, 0xF0);
-        M2C_FIELD(data_ov119_020edb88, u16 *, 0x4F8) = (u16) M2C_FIELD((idx * 0x18) + (u32) data_ov119_020edb88, u16 *, 0x24);
+        sEventRunState                   = ((s32) sEventScript.objects) + offset;
+        sEventRunState->firstThreadEntry = Event_GetLabelOffset(i, 0);
+        sEventRunState->threadWord       = (sEventRunState->threadWord & ~0xFF) | 7;
+        sEventRunState->idx              = 0;
+        idx                              = sEventRunState->idx;
+        sEventRunState->pc_u16           = (u16) M2C_FIELD((idx * 0x18) + (u32) ((u8 *) sEventRunState), u16 *, 0x24);
         Event_RunCommands(0xFF);
-        var_r9 += 1;
-        idx                                                              = M2C_FIELD(data_ov119_020edb88, u32 *, 0xF0);
-        M2C_FIELD((idx * 0x18) + (u32) data_ov119_020edb88, u16 *, 0x24) = (u16) M2C_FIELD(data_ov119_020edb88, u16 *, 0x4F8);
-        var_r10 += 0x4FC;
-    } while (var_r9 < (s32) M2C_FIELD(&data_ov119_020ed370, u16 *, 0));
+        i += 1;
+        idx                                                                  = sEventRunState->idx;
+        M2C_FIELD((idx * 0x18) + (u32) ((u8 *) sEventRunState), u16 *, 0x24) = (u16) sEventRunState->pc_u16;
+        offset += 0x4FC;
+    } while (i < (s32) sEventScript.count);
 }

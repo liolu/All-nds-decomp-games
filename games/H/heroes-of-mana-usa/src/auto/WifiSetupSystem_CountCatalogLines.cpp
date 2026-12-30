@@ -18,10 +18,10 @@ struct VP {
     virtual void *f15();
 };
 extern "C" {
-extern s32 data_ov123_020e47c8[];
+extern s32 sWifiSystem[];
 void WifiSetupSystem_CountCatalogLines(void) {
     void *o;
-    o = ((VP *) ((u8 *) *(void **) data_ov123_020e47c8 + 0x3bc + 0x2400))->f14();
+    o = ((VP *) ((u8 *) *(void **) sWifiSystem + 0x3bc + 0x2400))->f14();
     ((VP *) o)->f6();
 }
 }

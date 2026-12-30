@@ -1,5 +1,6 @@
+#include "hwregs.h"
 #include "m2c.h"
 
-void MI_SetWramBank(s8 arg0) {
-    *(s8 *) 0x04000247 = arg0;
+void MI_SetWramBank(s8 value) {
+    *(s8 *) REG_WRAMCNT_ADDR = value;
 }

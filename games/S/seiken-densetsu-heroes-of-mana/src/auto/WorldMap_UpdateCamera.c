@@ -1,55 +1,56 @@
 /* compiler: 2.0/sp1p5 */
+#include "hwregs.h"
 #include "m2c.h"
 
 typedef struct {
     s32 x;
     s32 y;
     s32 z;
-} Vec;
+} Vec3;
 
 typedef struct {
     s32 rotX;
     s32 rotY;
     s32 dist;
-    Vec pos;
-    Vec target;
-    Vec up;
-} Cam;
+    Vec3 pos;
+    Vec3 target;
+    Vec3 up;
+} Camera3D;
 
-extern Cam data_ov111_020e733c;
-extern s16 data_02032b88[8192];
+extern Camera3D sWorldMapCamera;
+extern s16 FX_SinCosTable_[8192];
 extern s32 data_ov111_020e7374[12];
-extern s32 data_ov111_020e73a4[12];
+extern s32 gWorldMapInitialMatrix[12];
 
-void G3i_LookAt_(const Vec *pos, const Vec *up, const Vec *target, s32 load, s32 *mtx);
+void G3i_LookAt_(const Vec3 *pos, const Vec3 *up, const Vec3 *target, s32 load, s32 *mtx);
 
 static inline s16 SinIdx(int idx) {
-    return data_02032b88[(idx >> 4) * 2];
+    return FX_SinCosTable_[(idx >> 4) * 2];
 }
 
 static inline s16 CosIdx(int idx) {
-    return data_02032b88[(idx >> 4) * 2 + 1];
+    return FX_SinCosTable_[(idx >> 4) * 2 + 1];
 }
 
-static inline s32 Mul(s32 a, s32 b) {
-    return (a * b) >> 12;
+static inline s32 Mul(s32 x, s32 y) {
+    return (x * y) >> 12;
 }
 
 void WorldMap_UpdateCamera(void) {
-    s16 sx = SinIdx((u16) data_ov111_020e733c.rotX);
-    s16 cx = CosIdx((u16) data_ov111_020e733c.rotX);
-    s16 sy = SinIdx((u16) data_ov111_020e733c.rotY);
-    s16 cy = CosIdx((u16) data_ov111_020e733c.rotY);
+    s16 sinX = SinIdx((u16) sWorldMapCamera.rotX);
+    s16 cosX = CosIdx((u16) sWorldMapCamera.rotX);
+    s16 sinY = SinIdx((u16) sWorldMapCamera.rotY);
+    s16 cosY = CosIdx((u16) sWorldMapCamera.rotY);
 
-    data_ov111_020e733c.pos.x = Mul(Mul(cx, data_ov111_020e733c.dist), sy);
-    data_ov111_020e733c.pos.y = Mul(sx, data_ov111_020e733c.dist);
-    data_ov111_020e733c.pos.z = Mul(Mul(cx, data_ov111_020e733c.dist), cy);
-    data_ov111_020e733c.pos.x += data_ov111_020e733c.target.x;
-    data_ov111_020e733c.pos.y += data_ov111_020e733c.target.y;
-    data_ov111_020e733c.pos.z += data_ov111_020e733c.target.z;
+    sWorldMapCamera.pos.x = Mul(Mul(cosX, sWorldMapCamera.dist), sinY);
+    sWorldMapCamera.pos.y = Mul(sinX, sWorldMapCamera.dist);
+    sWorldMapCamera.pos.z = Mul(Mul(cosX, sWorldMapCamera.dist), cosY);
+    sWorldMapCamera.pos.x += sWorldMapCamera.target.x;
+    sWorldMapCamera.pos.y += sWorldMapCamera.target.y;
+    sWorldMapCamera.pos.z += sWorldMapCamera.target.z;
 
-    G3i_LookAt_(&data_ov111_020e733c.pos, &data_ov111_020e733c.up, &data_ov111_020e733c.target, 1, data_ov111_020e7374);
-    G3i_LookAt_(&data_ov111_020e733c.pos, &data_ov111_020e733c.up, &data_ov111_020e733c.target, 1, data_ov111_020e73a4);
-    *(volatile u32 *) 0x040004C8 = 0x80000;
-    *(volatile u32 *) 0x040004CC = 0x7FFF;
+    G3i_LookAt_(&sWorldMapCamera.pos, &sWorldMapCamera.up, &sWorldMapCamera.target, 1, data_ov111_020e7374);
+    G3i_LookAt_(&sWorldMapCamera.pos, &sWorldMapCamera.up, &sWorldMapCamera.target, 1, gWorldMapInitialMatrix);
+    *(volatile u32 *) REG_LIGHT_VECTOR_ADDR = 0x80000;
+    *(volatile u32 *) REG_LIGHT_COLOR_ADDR  = 0x7FFF;
 }

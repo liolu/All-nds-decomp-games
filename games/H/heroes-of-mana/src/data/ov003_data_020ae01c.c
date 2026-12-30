@@ -62,18 +62,18 @@ extern u8 data_ov003_020adfb4[];
 extern u8 data_ov003_020adfd4[];
 extern u8 data_ov003_020adff4[];
 
-u32 data_ov003_020ae01c[10] = {(u32) &data_ov003_020ada6c, (u32) &data_ov003_020ada58, (u32) &data_ov003_020adba4,
-                               (u32) &data_ov003_020ada80, (u32) &data_ov003_020adc1c, (u32) &data_ov003_020add6c,
-                               (u32) &data_ov003_020adc34, (u32) &data_ov003_020adf28, (u32) &data_ov003_020adda0,
-                               (u32) &data_ov003_020adaa8};
-u32 data_ov003_020ae044[23] = {
+u32 sWhStateNames[10]   = {(u32) &data_ov003_020ada6c, (u32) &data_ov003_020ada58, (u32) &data_ov003_020adba4,
+                           (u32) &data_ov003_020ada80, (u32) &data_ov003_020adc1c, (u32) &data_ov003_020add6c,
+                           (u32) &data_ov003_020adc34, (u32) &data_ov003_020adf28, (u32) &data_ov003_020adda0,
+                           (u32) &data_ov003_020adaa8};
+u32 sWmErrCodeNames[23] = {
     (u32) &data_ov003_020adabc, (u32) &data_ov003_020ada94, (u32) &data_ov003_020adb8c, (u32) &data_ov003_020ade10,
     (u32) &data_ov003_020adbbc, (u32) &data_ov003_020adbec, (u32) &data_ov003_020ade48, (u32) &data_ov003_020adb20,
     (u32) &data_ov003_020adc04, (u32) &data_ov003_020adae4, (u32) &data_ov003_020adf60, (u32) &data_ov003_020adb0c,
     (u32) &data_ov003_020adef0, (u32) &data_ov003_020adfd4, (u32) &data_ov003_020adad0, (u32) &data_ov003_020adcf4,
     (u32) &data_ov003_020adb34, (u32) &data_ov003_020adf7c, (u32) &data_ov003_020ade64, (u32) &data_ov003_020add0c,
     (u32) &data_ov003_020add54, (u32) &data_ov003_020adf98, (u32) &data_ov003_020adb48};
-u32 data_ov003_020ae0a0[27] = {
+u32 sWmStateCodeNames[27] = {
     (u32) &data_ov003_020adf0c, (u32) &data_ov003_020ada54, (u32) &data_ov003_020add84, (u32) &data_ov003_020add24,
     (u32) &data_ov003_020adfb4, (u32) &data_ov003_020ade80, (u32) &data_ov003_020adf44, (u32) &data_ov003_020adc4c,
     (u32) &data_ov003_020addbc, (u32) &data_ov003_020ade9c, (u32) &data_ov003_020adbd4, (u32) &data_ov003_020adc64,

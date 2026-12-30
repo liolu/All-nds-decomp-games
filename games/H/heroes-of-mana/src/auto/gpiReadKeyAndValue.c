@@ -1,5 +1,4 @@
 /* compiler: 1.2/sp3 */
-/* near start: 20 diffs with profile "1.2/sp3" */
 #include "m2c.h"
 
 extern void __msl_assertion_failed(void *, void *, s32, s32);
@@ -62,6 +61,6 @@ s32 gpiReadKeyAndValue(void *ctx, s8 *str, s32 *pos, s8 *out1, s8 *out2) {
         m++;
     }
     *out2 = 0;
-    *pos  = *pos + (str - p - 1);
+    *pos += str - p - 1;
     return 0;
 }

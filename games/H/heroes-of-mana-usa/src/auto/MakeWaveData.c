@@ -433,9 +433,9 @@ typedef struct LoadCommand {
     void *buffer[6];
     u32 bufLen;
 } LoadCommand;
-extern const s8 data_02030580[16];
-extern const s16 data_02030590[89];
-extern u8 *data_0203770c;
+extern const s8 sAdpcmIndexTable[16];
+extern const s16 sAdpcmStepTable[89];
+extern u8 *sArcStrmDecodeBuffer;
 extern OSMutex data_0203771c;
 extern s16 DecodeAdpcm(int code, AdpcmState *state);
 extern void MakeWaveData(LoadCommand *command);
@@ -449,7 +449,7 @@ static inline s16 DecodeAdpcm(int code, AdpcmState *state) {
     sample = state->prevSample;
     index  = state->prevIndex;
 
-    step = data_02030590[index];
+    step = sAdpcmStepTable[index];
 
     d = step >> 3;
     if (code & 4) {
@@ -474,7 +474,7 @@ static inline s16 DecodeAdpcm(int code, AdpcmState *state) {
         }
     }
 
-    index += data_02030580[code];
+    index += sAdpcmIndexTable[code];
 
     if (index < 0) {
         index = 0;
@@ -604,7 +604,7 @@ void MakeWaveData(LoadCommand *command) {
 
                 if (player->info.format == STRM_FORMAT_ADPCM) {
                     OS_LockMutex(&data_0203771c);
-                    read_dest = data_0203770c;
+                    read_dest = sArcStrmDecodeBuffer;
                 }
 
                 resultSize = player->readStreamFunc(player, read_dest, readSize, offset + ch * blockSize);
@@ -622,7 +622,7 @@ void MakeWaveData(LoadCommand *command) {
 
                 if (player->info.format == STRM_FORMAT_ADPCM) {
                     AdpcmState *state = &player->adpcmState[ch];
-                    u8 *srcp          = data_0203770c;
+                    u8 *srcp          = sArcStrmDecodeBuffer;
                     s16 *destp        = dest;
                     u32 i;
                     u32 end;

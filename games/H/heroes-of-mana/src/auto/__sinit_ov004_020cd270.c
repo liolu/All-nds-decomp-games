@@ -1,12 +1,12 @@
 void ClassRegistry_Register(void *o);
-extern char data_ov004_020cee24[];
-extern void *data_ov004_020cf9f4[3];
-extern void *data_ov004_020cfa00;
+extern char gCameraResetEventClassVtable[];
+extern void *gCameraSettingEventDataClass[3];
+extern void *gCameraResetEventClass;
 
 #pragma define_section INIT ".init" \
                             ".init"
 
 __declspec(INIT) void __sinit_ov004_020cd270(void) {
-    ClassRegistry_Register(&data_ov004_020cf9f4[3]);
-    data_ov004_020cfa00 = data_ov004_020cee24;
+    ClassRegistry_Register(&gCameraSettingEventDataClass[3]);
+    gCameraResetEventClass = gCameraResetEventClassVtable;
 }

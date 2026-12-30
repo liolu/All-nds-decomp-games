@@ -1,23 +1,23 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-M2C_UNK OS_WakeupThreadDirect(M2C_UNK *);           /* extern */
-s32 OS_IsThreadTerminated(M2C_UNK *);                       /* extern */
-s32 OS_DisableInterrupts();                                /* extern */
-M2C_UNK OS_RestoreInterrupts(s32);                         /* extern */
-extern s32 data_ov123_020df214;
-extern M2C_UNK data_ov123_020df3bc;
+s32 OS_WakeupThreadDirect(s32 *);
+s32 OS_IsThreadTerminated(s32 *);
+s32 OS_DisableInterrupts();
+s32 OS_RestoreInterrupts(s32);
+extern s32 sCpsCalmDown;
+extern M2C_UNK sScavengerThread;
 
 s32 CPS_CalmDown(void) {
-    s32 temp_r5;
-    s32 temp_r0;
+    s32 irqState;
+    s32 terminated;
 
-    temp_r5 = OS_DisableInterrupts();
-    temp_r0 = OS_IsThreadTerminated(&data_ov123_020df3bc);
-    if ((temp_r0 == 0) && (data_ov123_020df214 == 0)) {
-        data_ov123_020df214 = 1;
-        OS_WakeupThreadDirect(&data_ov123_020df3bc);
+    irqState   = OS_DisableInterrupts();
+    terminated = OS_IsThreadTerminated(&sScavengerThread);
+    if ((terminated == 0) && (sCpsCalmDown == 0)) {
+        sCpsCalmDown = 1;
+        OS_WakeupThreadDirect(&sScavengerThread);
     }
-    OS_RestoreInterrupts(temp_r5);
-    return temp_r0;
+    OS_RestoreInterrupts(irqState);
+    return terminated;
 }

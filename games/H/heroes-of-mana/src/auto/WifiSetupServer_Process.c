@@ -1,14 +1,14 @@
 #include "m2c.h"
 
-M2C_UNK DWC_ProcessFriendsMatch();                      /* extern */
-M2C_UNK WifiSetupServer_Shutdown();                      /* extern */
-M2C_UNK WifiSetupRequest_Process();                      /* extern */
-s32 WifiSetupDwcError_IsSet();                          /* extern */
-M2C_UNK WifiSetupDwcError_Set(M2C_UNK, M2C_UNK);      /* extern */
-s32 WifiSetup_DWC_GetInetStatus();                          /* extern */
-M2C_UNK WifiSetupSession_Process();                      /* extern */
-M2C_UNK WifiSetupFriendData_Update();                      /* extern */
-extern s32 data_ov123_020e4790;
+s32 DWC_ProcessFriendsMatch();
+s32 WifiSetupServer_Shutdown();
+s32 WifiSetupRequest_Process();
+s32 WifiSetupDwcError_IsSet();
+s32 WifiSetupDwcError_Set(s32, s32);
+s32 WifiSetup_DWC_GetInetStatus();
+s32 WifiSetupSession_Process();
+s32 WifiSetupFriendData_Update();
+extern s32 sServer;
 
 void WifiSetupServer_Process(void) {
     DWC_ProcessFriendsMatch();
@@ -17,7 +17,7 @@ void WifiSetupServer_Process(void) {
         WifiSetupServer_Shutdown();
         return;
     }
-    if (data_ov123_020e4790 == 0) {
+    if (sServer == 0) {
         return;
     }
     if (WifiSetupDwcError_IsSet() != 0) {

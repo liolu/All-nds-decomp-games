@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK EventBootEvent_GetStaticClassSlot();                      /* extern */
+s32 EventBootEvent_GetStaticClassSlot();
 
 void EventBootEvent_TouchStatic(void) {
     EventBootEvent_GetStaticClassSlot();

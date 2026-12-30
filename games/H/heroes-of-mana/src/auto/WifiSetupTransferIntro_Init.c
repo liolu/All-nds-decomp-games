@@ -1,16 +1,16 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK WifiSetupMessage_Show(M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK WifiSetup_PrintMessage(M2C_UNK);               /* extern */
-M2C_UNK WifiSetupBackground_LoadHeader(M2C_UNK);               /* extern */
-M2C_UNK WifiSetupApp_SetStateFunc(M2C_UNK *);             /* extern */
-M2C_UNK WifiSetupTransferIntro_LoadGraphics();                      /* extern */
-extern s8 data_ov123_020e4620;
-extern M2C_UNK WifiSetupTransferIntro_FadeIn;
+s32 WifiSetupMessage_Show(s32, s32, s32);
+s32 WifiSetup_PrintMessage(s32);
+s32 WifiSetupBackground_LoadHeader(s32);
+s32 WifiSetupApp_SetStateFunc(s32 *);
+s32 WifiSetupTransferIntro_LoadGraphics();
+extern s8 sTransferIntroNext;
+extern s32 WifiSetupTransferIntro_FadeIn;
 
 void WifiSetupTransferIntro_Init(void) {
-    data_ov123_020e4620 = 0;
+    sTransferIntroNext = 0;
     WifiSetupTransferIntro_LoadGraphics();
     WifiSetupBackground_LoadHeader(0x13);
     WifiSetupMessage_Show(0x3C, -1, 0);

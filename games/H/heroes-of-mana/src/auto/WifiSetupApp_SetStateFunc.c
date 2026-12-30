@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-extern s32 data_ov123_020e45dc;
+extern s32 sAppStateFunc;
 
-void WifiSetupApp_SetStateFunc(s32 arg0) {
-    data_ov123_020e45dc = arg0;
+void WifiSetupApp_SetStateFunc(s32 stateFunc) {
+    sAppStateFunc = stateFunc;
 }

@@ -1,74 +1,67 @@
 /* compiler: 2.0/sp1p5 -profile */
-/* near start: 5 diffs with profile "2.0/sp1p5 -profile" */
+#include "game_state.h"
 #include "m2c.h"
 
-typedef struct G {
-    u8 p[0x290];
-    s32 *sh;
-    u8 q[0x4c];
-    u8 *t;
-} G;
-extern G *data_ov000_0204d468;
 s32 _s32_div_f(s32, s32);
 
 s32 GetCanThroughKai(s32 x, s32 y, s32 mask, s32 sx, s32 sy) {
-    G *g;
-    s32 lim;
-    s32 v;
+    BattleState *battle;
+    s32 maxStep;
+    s32 height;
     s32 i;
     s32 bit;
-    u32 *p;
-    u32 tb;
-    u8 *t;
-    u16 off;
-    g   = data_ov000_0204d468;
-    lim = _s32_div_f(0x5000, 0x28 << *g->sh);
+    u32 *entry;
+    u32 levels;
+    u8 *grid;
+    u16 offset;
+    battle  = gBattle;
+    maxStep = _s32_div_f(0x5000, 0x28 << *((s32 *) battle->terrainModel));
     if (mask != -1) {
-        u32 w = *(u32 *) (g->t + *(u16 *) (g->t + (sy * 0x28 + sx) * 2));
-        if (w & 1) {
+        u32 bits = *(u32 *) (battle->terrainGrid + *(u16 *) (battle->terrainGrid + (sy * 0x28 + sx) * 2));
+        if (bits & 1) {
             return 0;
         }
-        w &= ~0xff000000;
-        w &= mask;
-        if (w != 0) {
-            return w;
+        bits &= ~0xff000000;
+        bits &= mask;
+        if (bits != 0) {
+            return bits;
         }
     }
-    t   = g->t;
-    off = *(u16 *) (t + (y * 0x28 + x) * 2);
-    p   = (u32 *) (t + off);
-    tb  = *p;
-    p++;
+    grid   = battle->terrainGrid;
+    offset = *(u16 *) (grid + (y * 0x28 + x) * 2);
+    entry  = (u32 *) (grid + offset);
+    levels = *entry;
+    entry++;
     bit = 1;
     for (i = 0; i < 0x18; i++, bit <<= 1) {
-        if (tb & bit) {
+        if (levels & bit) {
             if (mask & bit) {
-                v = *p;
+                height = *entry;
                 break;
             }
-            p++;
+            entry++;
         }
     }
     if (i == 0x18) {
         return 0;
     }
-    off = *(u16 *) (t + (sy * 0x28 + sx) * 2);
-    tb  = *(u32 *) (t + off);
-    if (tb & 1) {
+    offset = *(u16 *) (grid + (sy * 0x28 + sx) * 2);
+    levels = *(u32 *) (grid + offset);
+    if (levels & 1) {
         return 0;
     }
-    p   = (u32 *) (t + off + 4);
-    bit = 1;
+    entry = (u32 *) (grid + offset + 4);
+    bit   = 1;
     for (i = 0; i < 0x18; i++, bit <<= 1) {
-        if (tb & bit) {
-            s32 d = v - *p;
-            if (d < 0) {
-                d = -d;
+        if (levels & bit) {
+            s32 diff = height - *entry;
+            if (diff < 0) {
+                diff = -diff;
             }
-            if (d < lim) {
+            if (diff < maxStep) {
                 return bit;
             }
-            p++;
+            entry++;
         }
     }
     return 0;

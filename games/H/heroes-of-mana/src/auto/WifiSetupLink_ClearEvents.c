@@ -3,20 +3,20 @@
 
 s32 OS_DisableInterrupts(void);
 void OS_RestoreInterrupts(s32);
-extern s32 data_ov123_020e3098;
-extern s32 data_ov123_020e309c;
-extern s32 data_ov123_020e30cc;
+extern s32 sEventWritePos;
+extern s32 sEventReadPos;
+extern s32 sEventQueue;
 
 void WifiSetupLink_ClearEvents(void) {
     s32 i;
     s32 *p;
     s32 old;
 
-    old                 = OS_DisableInterrupts();
-    data_ov123_020e3098 = 0;
-    data_ov123_020e309c = 0;
-    p                   = &data_ov123_020e30cc;
-    i                   = 0;
+    old            = OS_DisableInterrupts();
+    sEventWritePos = 0;
+    sEventReadPos  = 0;
+    p              = &sEventQueue;
+    i              = 0;
     do {
         *p++ = 0;
         i++;

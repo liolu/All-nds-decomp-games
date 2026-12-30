@@ -9,50 +9,50 @@ GSIACResult GSIAvailableCheckThink(void) {
     int rcode;
     int disabledservices;
 
-        /* if we don't have a sock, possibly because of an initialization error, default to available */
-    if (data_ov123_020dc2d8.sock == INVALID_SOCKET) {
-        data_ov123_020dc254 = GSIACAvailable;
-        return data_ov123_020dc254;
+    /* if we don't have a sock, possibly because of an initialization error, default to available */
+    if (sAvailableCheck.sock == INVALID_SOCKET) {
+        gsiAvailableResult = GSIACAvailable;
+        return gsiAvailableResult;
     }
 
-        /* did we get a response? */
-    if (CanReceiveOnSocket(data_ov123_020dc2d8.sock)) {
-                /* read it from the socket */
-        rcode = (int) recvfrom(data_ov123_020dc2d8.sock, packet, (int) sizeof(packet), 0, &address, &len);
+    /* did we get a response? */
+    if (CanReceiveOnSocket(sAvailableCheck.sock)) {
+        /* read it from the socket */
+        rcode = (int) recvfrom(sAvailableCheck.sock, packet, (int) sizeof(packet), 0, &address, &len);
 
-                /* verify the packet */
+        /* verify the packet */
         rcode = HandlePacket(packet, rcode, &address, &disabledservices);
         if (rcode == 0) {
-                        /* we got a valid response, clean up */
-            closesocket(data_ov123_020dc2d8.sock);
+            /* we got a valid response, clean up */
+            closesocket(sAvailableCheck.sock);
 
-                        /* set the result based on the bit flags */
+            /* set the result based on the bit flags */
             if (disabledservices & 1) {
-                data_ov123_020dc254 = GSIACUnavailable;
+                gsiAvailableResult = GSIACUnavailable;
             } else if (disabledservices & 2) {
-                data_ov123_020dc254 = GSIACTemporarilyUnavailable;
+                gsiAvailableResult = GSIACTemporarilyUnavailable;
             } else {
-                data_ov123_020dc254 = GSIACAvailable;
+                gsiAvailableResult = GSIACAvailable;
             }
 
-                        /* return it */
-            return data_ov123_020dc254;
+            /* return it */
+            return gsiAvailableResult;
         }
     }
 
-        /* check for a timeout */
-    if (current_time() > (data_ov123_020dc2d8.sendTime + TIMEOUT_TIME)) {
-                /* check for too many retries */
-        if (data_ov123_020dc2d8.retryCount == MAX_RETRIES) {
-                        /* default to available */
-            closesocket(data_ov123_020dc2d8.sock);
-            data_ov123_020dc254 = GSIACAvailable;
-            return data_ov123_020dc254;
+    /* check for a timeout */
+    if (current_time() > (sAvailableCheck.sendTime + TIMEOUT_TIME)) {
+        /* check for too many retries */
+        if (sAvailableCheck.retryCount == MAX_RETRIES) {
+            /* default to available */
+            closesocket(sAvailableCheck.sock);
+            gsiAvailableResult = GSIACAvailable;
+            return gsiAvailableResult;
         }
 
-                /* send a retry */
+        /* send a retry */
         GSIAC_SendPacket();
-        data_ov123_020dc2d8.retryCount++;
+        sAvailableCheck.retryCount++;
     }
 
     return GSIACWaiting;

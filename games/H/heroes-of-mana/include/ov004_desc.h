@@ -54,21 +54,21 @@ struct BaseDesc : Loadable {
     virtual void Load(void *stream);
 };
 
-/* vtable data_ov004_020ce99c */
+/* vtable gAxisSourceVtable */
 struct PairDesc : Loadable {
     s32 unk_04;
     s32 unk_08;
     virtual void Load(void *stream);
 };
 
-/* vtable data_ov004_020ce6dc */
+/* vtable gPointSourceVtable */
 struct KeyDesc : Loadable {
     s32 unk_04;
     s32 unk_08;
     virtual void Load(void *stream);
 };
 
-/* vtable data_ov004_020ce758 */
+/* vtable gObjMotionParamVtable */
 struct PoseDesc : Loadable {
     KeyDesc key1;
     Vec3 unk_10;
@@ -83,7 +83,7 @@ struct PoseDesc : Loadable {
     virtual void Load(void *stream);
 };
 
-/* vtable data_ov004_020ce778 */
+/* vtable gGlowEffectParamVtable */
 struct ColorDesc : Loadable {
     s32 unk_04;
     s32 x, y;
@@ -94,7 +94,7 @@ struct ColorDesc : Loadable {
     virtual void Load(void *stream);
 };
 
-/* vtable data_ov004_020ce798 */
+/* vtable gTrailEffectParamVtable */
 struct ColorDesc2 : Loadable {
     s32 unk_04;
     s32 x, y;

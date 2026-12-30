@@ -1,10 +1,16 @@
 #include "m2c.h"
 
-void DGT_Hash1Reset(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0)    = 0x67452301;
-    M2C_FIELD(arg0, s32 *, 4)    = 0xEFCDAB89;
-    M2C_FIELD(arg0, s32 *, 8)    = 0x98BADCFE;
-    M2C_FIELD(arg0, s32 *, 0xC)  = 0x10325476;
-    M2C_FIELD(arg0, s32 *, 0x10) = 0;
-    M2C_FIELD(arg0, s32 *, 0x14) = 0;
+typedef struct DGTHash1Context {
+    u32 state[4];
+    u32 bitsLo;
+    u32 bitsHi;
+} DGTHash1Context;
+
+void DGT_Hash1Reset(DGTHash1Context *context) {
+    context->state[0] = 0x67452301;
+    context->state[1] = 0xEFCDAB89;
+    context->state[2] = 0x98BADCFE;
+    context->state[3] = 0x10325476;
+    context->bitsLo   = 0;
+    context->bitsHi   = 0;
 }

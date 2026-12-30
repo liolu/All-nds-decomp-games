@@ -66,10 +66,10 @@ typedef struct {
     u32 rest : 25;
 } Wd;
 
-extern Glob *data_ov000_0204d46c;
-extern Glob2 *data_ov000_0204d470;
-extern Inp *data_ov000_0204d468;
-extern Ent data_ov003_020acb90[];
+extern Glob *gDisplay;
+extern Glob2 *gMessage;
+extern Inp *gBattle;
+extern Ent gUnits[];
 
 extern s32 CheckAreaMapMaskDot(s32 x, s32 y);
 extern void DeleteOneObj(Node **pp);
@@ -86,7 +86,7 @@ void ComIcomMoveOnly(Node **pp, s32 lo, s32 hi) {
         s32 x;
         s32 y;
         if (n->b24) {
-            n->x = n->x - data_ov000_0204d470->b455;
+            n->x = n->x - gMessage->b455;
         }
         x     = n->x;
         y     = n->y;
@@ -96,12 +96,12 @@ void ComIcomMoveOnly(Node **pp, s32 lo, s32 hi) {
             case 18: {
                 s32 t = n->s72;
                 if (x < t) {
-                    x = x + data_ov000_0204d46c->faf4 * 4;
+                    x = x + gDisplay->faf4 * 4;
                     if (x >= t) {
                         x = t;
                     }
                 } else if (x > t) {
-                    x = x - data_ov000_0204d46c->faf4 * 4;
+                    x = x - gDisplay->faf4 * 4;
                     if (x < t) {
                         x = t;
                     }
@@ -118,29 +118,29 @@ void ComIcomMoveOnly(Node **pp, s32 lo, s32 hi) {
             case 12:
                 if (CheckAreaMapMaskDot(x, y) == 1) {
                     if (n->f0 == 0) {
-                        n->f0                           = 1;
-                        data_ov003_020acb90[n->cnt].fld = 1;
-                        data_ov003_020acb90[n->cnt].b20 = 0;
+                        n->f0              = 1;
+                        gUnits[n->cnt].fld = 1;
+                        gUnits[n->cnt].b20 = 0;
                     }
                 } else {
                     if (n->f0 != 0) {
-                        n->f0                           = 0;
-                        data_ov003_020acb90[n->cnt].b20 = 1;
+                        n->f0              = 0;
+                        gUnits[n->cnt].b20 = 1;
                     }
                 }
                 break;
             case 13:
                 if (n->f0 == 0) {
-                    n->f0                           = 1;
-                    data_ov003_020acb90[n->cnt].fld = 0x1f;
-                    data_ov003_020acb90[n->cnt].b20 = 0;
+                    n->f0              = 1;
+                    gUnits[n->cnt].fld = 0x1f;
+                    gUnits[n->cnt].b20 = 0;
                 }
                 break;
             case 14:
                 if (n->f0 != 0) {
-                    n->f0                           = 0;
-                    data_ov003_020acb90[n->cnt].b20 = 1;
-                    data_ov003_020acb90[n->cnt].fld = 1;
+                    n->f0              = 0;
+                    gUnits[n->cnt].b20 = 1;
+                    gUnits[n->cnt].fld = 1;
                 }
                 break;
             case 11:
@@ -149,7 +149,7 @@ void ComIcomMoveOnly(Node **pp, s32 lo, s32 hi) {
                 }
                 break;
             case 10: {
-                s32 t = n->cnt - data_ov000_0204d46c->faf4;
+                s32 t = n->cnt - gDisplay->faf4;
                 if (t > 0) {
                     n->cnt = t;
                 } else {
@@ -165,7 +165,7 @@ void ComIcomMoveOnly(Node **pp, s32 lo, s32 hi) {
                 }
                 break;
             case 3:
-                if ((data_ov000_0204d46c->f14c & 1) == 0) {
+                if ((gDisplay->f14c & 1) == 0) {
                     mv = 0;
                 }
             case 4:
@@ -178,7 +178,7 @@ void ComIcomMoveOnly(Node **pp, s32 lo, s32 hi) {
                 break;
         }
         b = n->b4;
-        if ((b == 0 && (data_ov000_0204d468->flags & 0x10)) || (b == 1 && (data_ov000_0204d468->flags & 0x20000))) {
+        if ((b == 0 && (gBattle->flags & 0x10)) || (b == 1 && (gBattle->flags & 0x20000))) {
             if (n->f0 != 0 && mv != 0) {
                 switch (n->state) {
                     case 0:
@@ -212,14 +212,14 @@ void ComIcomMoveOnly(Node **pp, s32 lo, s32 hi) {
                         n->cnt = n->cnt + 1;
                         break;
                     case 7: {
-                        UpDownColor(((u8 *) data_ov000_0204d46c) + 0x368 + b * 0x4b0 + n->col[b] * 32,
-                                    *(u8 **) (((u8 *) data_ov000_0204d46c) + b * 0x4b0 + 0x160) + n->col[b] * 32, n->cnt, 0xf);
+                        UpDownColor(((u8 *) gDisplay) + 0x368 + b * 0x4b0 + n->col[b] * 32,
+                                    *(u8 **) (((u8 *) gDisplay) + b * 0x4b0 + 0x160) + n->col[b] * 32, n->cnt, 0xf);
                         n->cnt = n->cnt + 1;
                         break;
                     }
                     case 8: {
-                        UpDownColor(((u8 *) data_ov000_0204d46c) + 0x368 + b * 0x4b0 + n->col[b] * 32,
-                                    *(u8 **) (((u8 *) data_ov000_0204d46c) + b * 0x4b0 + 0x160) + n->col[b] * 32, 0, 0xf);
+                        UpDownColor(((u8 *) gDisplay) + 0x368 + b * 0x4b0 + n->col[b] * 32,
+                                    *(u8 **) (((u8 *) gDisplay) + b * 0x4b0 + 0x160) + n->col[b] * 32, 0, 0xf);
                         n->state = 0;
                         break;
                     }

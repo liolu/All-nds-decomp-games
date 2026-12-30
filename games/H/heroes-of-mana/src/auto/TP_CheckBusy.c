@@ -1,7 +1,6 @@
 #include "m2c.h"
+#include "system_state.h"
 
-extern M2C_UNK data_0203a630;
-
-s32 TP_CheckBusy(s32 arg0) {
-    return M2C_FIELD(&data_0203a630, u16 *, 0x38) & arg0;
+s32 TP_CheckBusy(s32 requestFlags) {
+    return TPi_Work.errorFlags & requestFlags;
 }

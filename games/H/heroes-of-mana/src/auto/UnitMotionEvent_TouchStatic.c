@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK UnitMotionEvent_GetStaticClassSlot();                      /* extern */
+s32 UnitMotionEvent_GetStaticClassSlot();
 
 void UnitMotionEvent_TouchStatic(void) {
     UnitMotionEvent_GetStaticClassSlot();

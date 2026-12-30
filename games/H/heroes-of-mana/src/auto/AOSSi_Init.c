@@ -1,54 +1,54 @@
 /* compiler: 1.2/sp2p3 -thumb */
 #include "m2c.h"
+#include "ov123_state.h"
 
-M2C_UNK AOSS_Close(s32);                   /* extern */
-M2C_UNK AOSS_StatusExclusion(s32);                   /* extern */
-M2C_UNK AOSS_Release();                      /* extern */
-s32 AOSS_InitMain(void *);                    /* extern */
-M2C_UNK AOSS_Free(s32);                   /* extern */
-s32 AOSS_Malloc(s32);                       /* extern */
-extern s32 data_ov123_020dd4c8;
-extern s32 data_ov123_020e20b4;
-extern s32 data_ov123_020e2e6c;
-extern s32 data_ov123_020e2e78;
+s32 AOSS_Close(s32);
+s32 AOSS_StatusExclusion(s32);
+s32 AOSS_Release();
+s32 AOSS_InitMain(void *);
+s32 AOSS_Free(s32);
+s32 AOSS_Malloc(s32);
+extern s32 sAossSocket;
+extern s32 sAossSeqNo;
+extern s32 sWllaAlloc;
+extern s32 sWllaFree;
 
-s32 AOSSi_Init(void *arg0) {
-    s16 temp_r1;
-    s16 temp_r1_2;
-    s32 temp_r0;
-    s32 temp_r4;
-    s32 var_r0;
-    u16 temp_r2;
+s32 AOSSi_Init(AossClientParam *config) {
+    s16 connectRetry;
+    s16 recvRetry;
+    s32 work;
+    s32 result;
+    s32 error;
+    u16 nameLen2;
 
-    temp_r1 = M2C_FIELD(arg0, s16 *, 0x106);
-    if ((temp_r1 == 0) || (var_r0 = 0, ((s32) temp_r1 < -1)) || ((s32) M2C_FIELD(arg0, s16 *, 0x108) < -1) ||
-        (temp_r1_2 = M2C_FIELD(arg0, s16 *, 0x10A), (temp_r1_2 == 0)) || ((s32) temp_r1_2 < -1) ||
-        ((s32) M2C_FIELD(arg0, s16 *, 0x10C) < -1) || ((s32) M2C_FIELD(arg0, s16 *, 0x10E) < -1) ||
-        (temp_r2 = M2C_FIELD(arg0, u16 *, 4), (temp_r2 == 0)) || ((u32) temp_r2 > 0x100U) ||
-        (M2C_FIELD((arg0 + (temp_r2 - 1)), u8 *, 6) != 0)) {
-        var_r0 = -1;
+    connectRetry = config->unk_106;
+    if ((connectRetry == 0) || (error = 0, ((s32) connectRetry < -1)) || ((s32) config->unk_108 < -1) ||
+        (recvRetry = config->unk_10A, (recvRetry == 0)) || ((s32) recvRetry < -1) || ((s32) config->unk_10C < -1) ||
+        ((s32) config->unk_10E < -1) || (nameLen2 = config->nameLen, (nameLen2 == 0)) || ((u32) nameLen2 > 0x100U) ||
+        (M2C_FIELD((((u8 *) config) + (nameLen2 - 1)), u8 *, 6) != 0)) {
+        error = -1;
     }
-    if ((data_ov123_020e2e6c == 0) || (data_ov123_020e2e78 == 0)) {
-        var_r0 = -1;
+    if ((sWllaAlloc == 0) || (sWllaFree == 0)) {
+        error = -1;
     }
-    if (var_r0 == -1) {
-        M2C_FIELD(arg0, s8 *, 0x116) = 0xF;
+    if (error == -1) {
+        M2C_FIELD(config, s8 *, 0x116) = 0xF;
         AOSS_Release();
         return -1;
     }
-    temp_r0             = AOSS_Malloc(0x5F8);
-    data_ov123_020e20b4 = temp_r0;
-    if (temp_r0 == 0) {
-        M2C_FIELD(arg0, s8 *, 0x116) = 0xF;
+    work       = AOSS_Malloc(0x5F8);
+    sAossSeqNo = work;
+    if (work == 0) {
+        M2C_FIELD(config, s8 *, 0x116) = 0xF;
         AOSS_Release();
         return -1;
     }
     AOSS_StatusExclusion(-1);
-    temp_r4 = AOSS_InitMain(arg0);
-    AOSS_Free(data_ov123_020e20b4);
+    result = AOSS_InitMain(config);
+    AOSS_Free(sAossSeqNo);
     AOSS_Release();
-    if (data_ov123_020dd4c8 != -1) {
-        AOSS_Close(data_ov123_020dd4c8);
+    if (sAossSocket != -1) {
+        AOSS_Close(sAossSocket);
     }
-    return temp_r4;
+    return result;
 }

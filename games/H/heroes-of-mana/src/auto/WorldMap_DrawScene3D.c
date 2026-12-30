@@ -1,93 +1,20 @@
 /* compiler: 2.0/sp1p5 */
+#include "hwregs.h"
 #include "m2c.h"
+#include "ov111_state.h"
 
 typedef struct {
     s32 m[12];
 } Mtx43;
 
-typedef struct {
-    u32 on : 1;
-    u32 two : 1;
-    u32 rest : 30;
-} SFlags;
-
-typedef struct {
-    u32 lo : 8;
-    u32 act : 1;
-    u32 p9 : 8;
-    u32 idx : 15;
-} SSel;
-
-typedef struct {
-    s32 w0;
-    s32 w4;
-    s32 w8;
-    u8 padC[0x10];
-    s32 w1C;
-    u16 h20;
-    u16 h22;
-    u16 h24;
-    u16 h26;
-    u8 pad28[2];
-    u16 h2A;
-    SFlags f;
-    s32 w30;
-    s32 w34;
-    s32 w38;
-    SSel sel;
-} Ent;
-
-typedef struct {
-    u16 pad0 : 1;
-    u16 b1 : 1;
-    u16 b2 : 1;
-    u16 b3 : 1;
-    u16 rest : 12;
-} AFlags;
-
-typedef struct {
-    s32 w0;
-    s32 w4;
-    s32 w8;
-    s32 wC;
-    s32 w10;
-    s32 w14;
-    u16 h18;
-    u16 h1A;
-    u16 h1C;
-    u16 h1E;
-    u8 pad20[0x4EE];
-    AFlags fl;
-} Obj;
-
-typedef struct {
-    u16 cnt;
-    u16 pad;
-    Obj *arr;
-} Pool;
-
-typedef struct {
-    u32 f : 1;
-    u32 rest : 31;
-} GFlag;
-
-typedef struct {
-    u8 pad[0x18];
-    s32 w18;
-    s32 w1C;
-    s32 w20;
-} Vec;
-
-extern Pool data_ov111_020f13c0;
-extern Ent data_ov111_020eca98[];
-extern Vec data_ov111_020ec23c;
-extern GFlag data_ov111_020ec1a8;
-extern s16 data_02030644[];
+extern WorldMapCamera sWorldMapCamera;
+extern WorldMapInputState sWorldMapInputState;
+extern s16 FX_SinCosTable_[];
 extern Mtx43 data_ov111_020ec274;
-extern Mtx43 data_ov111_020ec2a4;
+extern Mtx43 gWorldMapInitialMatrix;
 extern u8 data_ov111_020ec254[];
 extern u8 data_ov111_020ec25c[];
-extern u8 data_ov111_020ec3f4[];
+extern u8 sWorldMapModels[];
 
 void G3X_Reset(void);
 void G3X_ResetMtxStack(void);
@@ -107,124 +34,128 @@ void MTX_RotX43_(Mtx43 *, s32, s32);
 void MTX_Concat43(Mtx43 *, Mtx43 *, Mtx43 *);
 void MTX_ScaleApply43(Mtx43 *, Mtx43 *, s32, s32, s32);
 void WorldMap_TransformNodeTree(void *, u32, Mtx43, Mtx43, s32);
-void WorldMap_DrawNodeTree(void *, u32, Ent *);
+void WorldMap_DrawNodeTree(void *, u32, WorldMapActorModel *);
 
 void WorldMap_DrawScene3D(void) {
-    Ent *e;
-    s32 off;
+    WorldMapActorModel *actorModel;
+    s32 actorOffset;
     s32 i;
-    Obj *o;
-    s32 x;
-    s32 d;
+    WorldMapActor *actor;
+    s32 fadeStep;
+    s32 turnStep;
     s32 t;
     s32 dz;
     s32 dx;
     s32 vx;
     s32 vz;
-    Mtx43 mv;
-    Mtx43 mr;
-    Mtx43 mc;
+    Mtx43 worldMtx;
+    Mtx43 rotMtx;
+    Mtx43 baseMtx;
 
     G3X_Reset();
     G3X_ResetMtxStack();
     i = 0;
-    if (i < data_ov111_020f13c0.cnt) {
-        e   = data_ov111_020eca98;
-        off = 0;
+    if (i < sWorldMapActors.cnt) {
+        actorModel  = sWorldMapActorModels;
+        actorOffset = 0;
         do {
-            if (e->sel.act == 1 && (*(Obj *) ((u8 *) data_ov111_020f13c0.arr + off)).fl.b1 != 0) {
-                if (e->f.on != 0) {
-                    if (e->f.two == 0) {
-                        x = data_ov111_020eca98[i].w34 - data_ov111_020eca98[i].w30;
+            if (actorModel->visible == 1 && (*(WorldMapActor *) ((u8 *) sWorldMapActors.units + actorOffset)).onMinimap != 0) {
+                if (actorModel->fading != 0) {
+                    if (actorModel->fadingIn == 0) {
+                        fadeStep = sWorldMapActorModels[i].fadeDuration - sWorldMapActorModels[i].fadeFrame;
                     } else {
-                        x = data_ov111_020eca98[i].w30;
+                        fadeStep = sWorldMapActorModels[i].fadeFrame;
                     }
-                    data_ov111_020eca98[i].h2A = _s32_div_f(x * 31, data_ov111_020eca98[i].w34);
-                    data_ov111_020eca98[i].w30++;
-                    if (data_ov111_020eca98[i].w30 >= data_ov111_020eca98[i].w34) {
-                        data_ov111_020eca98[i].h2A = 0x1F;
-                        e->f.on                    = 0;
+                    sWorldMapActorModels[i].alpha = _s32_div_f(fadeStep * 31, sWorldMapActorModels[i].fadeDuration);
+                    sWorldMapActorModels[i].fadeFrame++;
+                    if (sWorldMapActorModels[i].fadeFrame >= sWorldMapActorModels[i].fadeDuration) {
+                        sWorldMapActorModels[i].alpha = 0x1F;
+                        actorModel->fading            = 0;
                     }
                 }
-                o                          = &(*(Obj *) ((u8 *) data_ov111_020f13c0.arr + off));
-                data_ov111_020eca98[i].w0  = o->w0;
-                data_ov111_020eca98[i].w4  = o->w4;
-                data_ov111_020eca98[i].w8  = o->w8;
-                data_ov111_020eca98[i].h22 = o->h1A;
-                data_ov111_020eca98[i].h24 = o->h1C;
-                data_ov111_020eca98[i].h26 = o->h1E;
-                if (o->fl.b2 != 0) {
-                    dz = o->w14 - o->w8;
-                    dx = o->wC - o->w0;
+                actor                          = &(*(WorldMapActor *) ((u8 *) sWorldMapActors.units + actorOffset));
+                sWorldMapActorModels[i].x      = actor->x;
+                sWorldMapActorModels[i].y      = actor->y;
+                sWorldMapActorModels[i].z      = actor->z;
+                sWorldMapActorModels[i].unk_22 = actor->unk_1A;
+                sWorldMapActorModels[i].ang    = actor->heading;
+                sWorldMapActorModels[i].unk_26 = actor->unk_1E;
+                if (actor->unk_50E_2 != 0) {
+                    dz = actor->targetZ - actor->z;
+                    dx = actor->targetX - actor->x;
                     if (FX_Sqrt((dx * dx >> 12) + (dz * dz >> 12)) > 0x800) {
-                        (*(Obj *) ((u8 *) data_ov111_020f13c0.arr + off)).h18 =
-                            FX_Atan2Idx((*(Obj *) ((u8 *) data_ov111_020f13c0.arr + off)).wC -
-                                            (*(Obj *) ((u8 *) data_ov111_020f13c0.arr + off)).w0,
-                                        (*(Obj *) ((u8 *) data_ov111_020f13c0.arr + off)).w14 -
-                                            (*(Obj *) ((u8 *) data_ov111_020f13c0.arr + off)).w8);
-                        (*(Obj *) ((u8 *) data_ov111_020f13c0.arr + off)).wC =
-                            (*(Obj *) ((u8 *) data_ov111_020f13c0.arr + off)).w0;
-                        (*(Obj *) ((u8 *) data_ov111_020f13c0.arr + off)).w10 =
-                            (*(Obj *) ((u8 *) data_ov111_020f13c0.arr + off)).w4;
-                        (*(Obj *) ((u8 *) data_ov111_020f13c0.arr + off)).w14 =
-                            (*(Obj *) ((u8 *) data_ov111_020f13c0.arr + off)).w8;
+                        (*(WorldMapActor *) ((u8 *) sWorldMapActors.units + actorOffset)).targetHeading =
+                            FX_Atan2Idx((*(WorldMapActor *) ((u8 *) sWorldMapActors.units + actorOffset)).targetX -
+                                            (*(WorldMapActor *) ((u8 *) sWorldMapActors.units + actorOffset)).x,
+                                        (*(WorldMapActor *) ((u8 *) sWorldMapActors.units + actorOffset)).targetZ -
+                                            (*(WorldMapActor *) ((u8 *) sWorldMapActors.units + actorOffset)).z);
+                        (*(WorldMapActor *) ((u8 *) sWorldMapActors.units + actorOffset)).targetX =
+                            (*(WorldMapActor *) ((u8 *) sWorldMapActors.units + actorOffset)).x;
+                        (*(WorldMapActor *) ((u8 *) sWorldMapActors.units + actorOffset)).targetY =
+                            (*(WorldMapActor *) ((u8 *) sWorldMapActors.units + actorOffset)).y;
+                        (*(WorldMapActor *) ((u8 *) sWorldMapActors.units + actorOffset)).targetZ =
+                            (*(WorldMapActor *) ((u8 *) sWorldMapActors.units + actorOffset)).z;
                     }
-                    d = ((*(Obj *) ((u8 *) data_ov111_020f13c0.arr + off)).h18 -
-                         (*(Obj *) ((u8 *) data_ov111_020f13c0.arr + off)).h1C) /
-                        16;
-                    if (d < 0) {
-                        d = -d;
+                    turnStep = ((*(WorldMapActor *) ((u8 *) sWorldMapActors.units + actorOffset)).targetHeading -
+                                (*(WorldMapActor *) ((u8 *) sWorldMapActors.units + actorOffset)).heading) /
+                               16;
+                    if (turnStep < 0) {
+                        turnStep = -turnStep;
                     }
-                    if (d > 0x200) {
-                        d = 0x200;
+                    if (turnStep > 0x200) {
+                        turnStep = 0x200;
                     }
-                    (*(Obj *) ((u8 *) data_ov111_020f13c0.arr + off)).h1C =
-                        WorldMap_TurnAngleToward((*(Obj *) ((u8 *) data_ov111_020f13c0.arr + off)).h1C,
-                                                 (*(Obj *) ((u8 *) data_ov111_020f13c0.arr + off)).h18, d);
-                    data_ov111_020eca98[i].w1C = (data_02030644[(data_ov111_020eca98[i].h20 >> 4) * 2] << 8) >> 12;
-                    data_ov111_020eca98[i].h20 += 0x200;
+                    (*(WorldMapActor *) ((u8 *) sWorldMapActors.units + actorOffset)).heading = WorldMap_TurnAngleToward(
+                        (*(WorldMapActor *) ((u8 *) sWorldMapActors.units + actorOffset)).heading,
+                        (*(WorldMapActor *) ((u8 *) sWorldMapActors.units + actorOffset)).targetHeading, turnStep);
+                    sWorldMapActorModels[i].bobOffset =
+                        (FX_SinCosTable_[(sWorldMapActorModels[i].bobPhase >> 4) * 2] << 8) >> 12;
+                    sWorldMapActorModels[i].bobPhase += 0x200;
                 }
-                if (data_ov111_020ec1a8.f == 0 && (*(Obj *) ((u8 *) data_ov111_020f13c0.arr + off)).fl.b3 != 0) {
-                    data_ov111_020ec23c.w18 = (*(Obj *) ((u8 *) data_ov111_020f13c0.arr + off)).w0;
-                    data_ov111_020ec23c.w1C = (*(Obj *) ((u8 *) data_ov111_020f13c0.arr + off)).w4;
-                    data_ov111_020ec23c.w20 = (*(Obj *) ((u8 *) data_ov111_020f13c0.arr + off)).w8;
+                if (sWorldMapInputState.unk_0_0 == 0 &&
+                    (*(WorldMapActor *) ((u8 *) sWorldMapActors.units + actorOffset)).unk_50E_3 != 0) {
+                    sWorldMapCamera.target  = (*(WorldMapActor *) ((u8 *) sWorldMapActors.units + actorOffset)).x;
+                    sWorldMapCamera.targetY = (*(WorldMapActor *) ((u8 *) sWorldMapActors.units + actorOffset)).y;
+                    sWorldMapCamera.targetZ = (*(WorldMapActor *) ((u8 *) sWorldMapActors.units + actorOffset)).z;
                 }
             }
-            e++;
-            off += sizeof(Obj);
+            actorModel++;
+            actorOffset += sizeof(WorldMapActor);
             i++;
-        } while (i < data_ov111_020f13c0.cnt);
+        } while (i < sWorldMapActors.cnt);
     }
     WorldMap_WrapMapPosition(data_ov111_020ec254, data_ov111_020ec25c);
     WorldMap_UpdateCamera();
     WorldMap_UpdateModelAnims();
     WorldMap_UpdateActorPaths();
     WorldMap_UpdateCameraPath();
-    *(volatile u32 *) 0x4000440 = 2;
+    *(volatile u32 *) REG_MTX_MODE_ADDR = 2;
     for (i = 0; i < 0x20; i++) {
-        if (data_ov111_020eca98[i].sel.act == 1) {
-            vx = data_ov111_020eca98[i].w0;
-            vz = data_ov111_020eca98[i].w8;
+        if (sWorldMapActorModels[i].visible == 1) {
+            vx = sWorldMapActorModels[i].x;
+            vz = sWorldMapActorModels[i].z;
             if (i < 15) {
                 WorldMap_WrapMapPosition(&vx, &vz);
             }
-            MTX_TransApply43(&data_ov111_020ec274, &mv, vx, data_ov111_020eca98[i].w4 + data_ov111_020eca98[i].w1C, vz);
-            MTX_RotZ43_(&mr, data_02030644[(data_ov111_020eca98[i].h26 >> 4) * 2],
-                        data_02030644[(data_ov111_020eca98[i].h26 >> 4) * 2 + 1]);
-            MTX_Concat43(&mr, &mv, &mv);
-            MTX_RotY43_(&mr, data_02030644[(data_ov111_020eca98[i].h24 >> 4) * 2],
-                        data_02030644[(data_ov111_020eca98[i].h24 >> 4) * 2 + 1]);
-            MTX_Concat43(&mr, &mv, &mv);
-            MTX_RotX43_(&mr, data_02030644[(data_ov111_020eca98[i].h22 >> 4) * 2],
-                        data_02030644[(data_ov111_020eca98[i].h22 >> 4) * 2 + 1]);
-            MTX_Concat43(&mr, &mv, &mv);
-            MTX_ScaleApply43(&mv, &mr, data_ov111_020eca98[i].w38, data_ov111_020eca98[i].w38, data_ov111_020eca98[i].w38);
-            mc = data_ov111_020ec2a4;
-            WorldMap_TransformNodeTree(data_ov111_020ec3f4 + data_ov111_020eca98[i].sel.idx * 0x50,
-                                       data_ov111_020eca98[i].sel.lo, mr, mc, data_ov111_020eca98[i].w38);
-            WorldMap_DrawNodeTree(data_ov111_020ec3f4 + data_ov111_020eca98[i].sel.idx * 0x50, data_ov111_020eca98[i].sel.lo,
-                                  &data_ov111_020eca98[i]);
+            MTX_TransApply43(&data_ov111_020ec274, &worldMtx, vx,
+                             sWorldMapActorModels[i].y + sWorldMapActorModels[i].bobOffset, vz);
+            MTX_RotZ43_(&rotMtx, FX_SinCosTable_[(sWorldMapActorModels[i].unk_26 >> 4) * 2],
+                        FX_SinCosTable_[(sWorldMapActorModels[i].unk_26 >> 4) * 2 + 1]);
+            MTX_Concat43(&rotMtx, &worldMtx, &worldMtx);
+            MTX_RotY43_(&rotMtx, FX_SinCosTable_[(sWorldMapActorModels[i].ang >> 4) * 2],
+                        FX_SinCosTable_[(sWorldMapActorModels[i].ang >> 4) * 2 + 1]);
+            MTX_Concat43(&rotMtx, &worldMtx, &worldMtx);
+            MTX_RotX43_(&rotMtx, FX_SinCosTable_[(sWorldMapActorModels[i].unk_22 >> 4) * 2],
+                        FX_SinCosTable_[(sWorldMapActorModels[i].unk_22 >> 4) * 2 + 1]);
+            MTX_Concat43(&rotMtx, &worldMtx, &worldMtx);
+            MTX_ScaleApply43(&worldMtx, &rotMtx, sWorldMapActorModels[i].scale, sWorldMapActorModels[i].scale,
+                             sWorldMapActorModels[i].scale);
+            baseMtx = gWorldMapInitialMatrix;
+            WorldMap_TransformNodeTree(sWorldMapModels + sWorldMapActorModels[i].modelIndex * 0x50,
+                                       sWorldMapActorModels[i].unk_3C_0, rotMtx, baseMtx, sWorldMapActorModels[i].scale);
+            WorldMap_DrawNodeTree(sWorldMapModels + sWorldMapActorModels[i].modelIndex * 0x50,
+                                  sWorldMapActorModels[i].unk_3C_0, &sWorldMapActorModels[i]);
         }
     }
-    *(volatile u32 *) 0x4000540 = 2;
+    *(volatile u32 *) REG_SWAP_BUFFERS_ADDR = 2;
 }

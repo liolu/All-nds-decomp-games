@@ -1,8 +1,13 @@
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-void SpriteModel_GetColor(void *arg0, void *arg1) {
-    M2C_FIELD(arg0, u8 *, 0) = (u8) M2C_FIELD(arg1, u8 *, 0xC);
-    M2C_FIELD(arg0, u8 *, 1) = (u8) M2C_FIELD(arg1, u8 *, 0xD);
-    M2C_FIELD(arg0, u8 *, 2) = (u8) M2C_FIELD(arg1, u8 *, 0xE);
-    M2C_FIELD(arg0, u8 *, 3) = (u8) M2C_FIELD(arg1, u8 *, 0xF);
+typedef struct {
+    u8 r, g, b, a;
+} Color4;
+
+void SpriteModel_GetColor(Color4 *outColor, SpriteModel *model) {
+    outColor->r = model->unk_C;
+    outColor->g = model->unk_D;
+    outColor->b = model->unk_E;
+    outColor->a = model->unk_F;
 }

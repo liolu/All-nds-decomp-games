@@ -1,9 +1,9 @@
 #include "engine.h"
 #include "m2c.h"
 
-M2C_UNK OS_DisableIrqMask(M2C_UNK);
-void OSi_SetTimerReserved(M2C_UNK);
-extern M2C_UNK OSi_UseAlarm;
+s32 OS_DisableIrqMask(s32);
+void OSi_SetTimerReserved(s32);
+extern s32 OSi_UseAlarm;
 
 void OS_InitAlarm(void) {
     if (M2C_FIELD(&OSi_UseAlarm, u16 *, 0) != 0) {

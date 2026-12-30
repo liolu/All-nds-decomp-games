@@ -210,9 +210,9 @@ s32 SOCLi_GetWriteBufferFreeSize(SOCLSocket *socket) {
 
     ((void) 0);
 
-    wrtbuf_size = (s32) send_pipe->buffer.area.size;
-    wrtbuf_in   = (s32) send_pipe->buffer.in;
-    wrtbuf_out  = (s32) send_pipe->buffer.out;
+    wrtbuf_size = send_pipe->buffer.area.size;
+    wrtbuf_in   = send_pipe->buffer.in;
+    wrtbuf_out  = send_pipe->buffer.out;
 
     available_len = wrtbuf_out - wrtbuf_in - 1;
 

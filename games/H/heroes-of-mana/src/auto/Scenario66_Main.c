@@ -1,3 +1,4 @@
+#include "game_state.h"
 #include "m2c.h"
 
 void OS_SleepThread(s32);
@@ -42,40 +43,23 @@ void EndScriptRoutine(void);
 typedef struct {
     s32 w[7];
 } Copy7;
-typedef struct {
-    u8 pad0[0x8C];
-    s32 w8C;
-    s32 w90;
-    u8 pad94[0x3C];
-    u32 f0 : 5;
-    u32 f5 : 1;
-    u32 f6 : 7;
-    u32 f13 : 4;
-    u32 f17 : 15;
-    u32 step : 16;
-    u32 stepHi : 16;
-    u8 padD8[0x688];
-    u32 b0 : 1;
-    u32 brest : 31;
-} SceneWork;
-extern SceneWork *data_ov000_02051548;
-extern Copy7 data_ov071_020d07c0;
-extern Copy7 data_ov071_020d07dc;
+extern Copy7 gScenario66PartyXTable;
+extern Copy7 gScenario66PartyZTable;
 
 void Scenario66_Main(void) {
-    Copy7 sp58;
-    Copy7 sp3C;
+    Copy7 partyX;
+    Copy7 partyZ;
 
-    sp58 = data_ov071_020d07c0;
-    sp3C = data_ov071_020d07dc;
+    partyX = gScenario66PartyXTable;
+    partyZ = gScenario66PartyZTable;
     for (;;) {
-        switch (data_ov000_02051548->step) {
+        switch (gBattle->step) {
             default:
                 ReleaseRetryData();
                 InitializeOtherKuniAndUnit();
-                if (data_ov000_02051548->f5 != 0) {
+                if (gBattle->flag_D0_5 != 0) {
                     InitializeKuniAndUnit();
-                    data_ov000_02051548->w90 = 0x1A;
+                    gBattle->storyProgress = 0x1A;
                     SG_setParty();
                 }
                 Routine_FadeOutAll();
@@ -91,14 +75,14 @@ void Scenario66_Main(void) {
                 MTG_BGM_FadeOutAndChange(0x28);
                 ObjSet_allclear();
                 SetUpCarisumaSally();
-                data_ov000_02051548->f13 = 3;
+                gBattle->mode_D0_13 = 3;
                 SetUpSallyForCharNo(6, 2);
                 Routine_SetEvPosMode(2);
                 SelectCarisumaChar();
                 Routine_SetEvPos(0);
                 WaitSyncCounter(0xA);
                 ObjSet(0, 5, 0, 0);
-                MTG_CarisumaPosArrange(&sp58, &sp3C);
+                MTG_CarisumaPosArrange(&partyX, &partyZ);
                 WaitSyncCounter(0xA);
                 CameraMoveAndWait(1, 0, 0x24, 8, 0x3E8, 0x1C2, 0xBE);
                 WaitSyncCounter(0xA);
@@ -110,20 +94,20 @@ void Scenario66_Main(void) {
                 EventDurringTitle(0x19C9);
             case 0x19C9:
                 if (GetUnitStatus(0xB) == 0) {
-                    data_ov000_02051548->step = 0x1A24;
+                    gBattle->step = 0x1A24;
                     continue;
                 }
                 if (CheckAllDeathStatusRect(0, 0xA) != 0) {
-                    data_ov000_02051548->step = 0x1A26;
+                    gBattle->step = 0x1A26;
                     continue;
                 }
                 if (CheckAllDeathStatusRect(0xF0A, 0xF11) != 0) {
-                    data_ov000_02051548->step = 0x1A2A;
+                    gBattle->step = 0x1A2A;
                     continue;
                 }
-                data_ov000_02051548->b0 = 0;
+                gBattle->scriptAwake = 0;
                 OS_SleepThread(0);
-                data_ov000_02051548->step = 0x19C9;
+                gBattle->step = 0x19C9;
                 continue;
             case 0x1A24:
                 MTG_StartEvent();

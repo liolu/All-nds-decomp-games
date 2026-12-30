@@ -1,4 +1,6 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
+#include "hwregs.h"
 #include "m2c.h"
 
 typedef volatile u32 vu32;
@@ -9,46 +11,8 @@ typedef struct {
     s32 z;
 } Vec32;
 
-typedef struct {
-    u8 pad0[0x10];
-    u32 f10_lo : 28;
-    u32 b28 : 1;
-    u32 b29 : 1;
-    u32 f10_b30 : 1;
-    u32 b31 : 1;
-    u8 pad14[0xD0 - 0x14];
-    u32 fd0_lo : 9;
-    u32 shake : 1;
-    u32 fd0_hi : 22;
-    u8 padD4[0x1B4 - 0xD4];
-    Vec32 at;
-    u8 pad1c0[0x1DC - 0x1C0];
-    s8 senkyou;
-    u8 pad1dd[0x258 - 0x1DD];
-    u16 f258;
-    u8 pad25a[0x29C - 0x25A];
-    u8 mtx[0x2F8 - 0x29C];
-    u8 lookAt[0x464 - 0x2F8];
-    s32 f464;
-    u8 pad468[0x78C - 0x468];
-    u8 icon0[4];
-    u8 icon1[4];
-    u8 icon2[4];
-    u8 pad798[0x7A8 - 0x798];
-    u32 roll : 1;
-    u32 f7a8_hi : 31;
-} SyncGlob;
-
-typedef struct {
-    u8 pad0[0x14C];
-    s32 frame;
-    u8 pad150[0xAF4 - 0x150];
-    s32 steps;
-} SyncCfg;
-
-extern SyncGlob *data_ov000_02051548;
-extern SyncCfg *data_ov000_0205154c;
-extern Vec32 data_ov003_020a534c;
+extern DisplayWork *gDisplay;
+extern Vec32 sSyncCameraVec;
 
 void G3X_Reset(void);
 void G3X_ResetMtxStack(void);
@@ -65,7 +29,7 @@ void AnimationAllMap_Object(s32 a);
 void FlyArmAllAnime(void);
 void ClearPolWorkOne(s32 a);
 s32 GetRnd(void);
-void G3i_LookAt_(void *eye, Vec32 *cam, Vec32 *at, s32 flag, void *mtx);
+void G3i_LookAt_(void *eye, Vec32 *up, Vec32 *target, s32 flag, void *mtx);
 void G3_LoadMtx43(void *m);
 void PutNowCurSorIn3D(void);
 void putKisekiToDistance(void);
@@ -97,8 +61,8 @@ void TensouOam(s32 idx);
 void deleteObjCharDataInVBlank(void);
 
 void OneSyncUpDate(void) {
-    Vec32 cam;
-    Vec32 at;
+    Vec32 up;
+    Vec32 target;
 
     G3X_Reset();
     G3X_ResetMtxStack();
@@ -106,12 +70,12 @@ void OneSyncUpDate(void) {
     MoveChangeLookPos();
     SetCameraPoint();
     SetCheckMtx();
-    if (data_ov000_02051548->b31) {
+    if (gBattle->unk_10_31) {
         ClearPolWork();
         CutAndMakePolygonType(1);
         changePutObjByRect();
-        data_ov000_02051548->roll = 1;
-        data_ov000_02051548->b31  = 0;
+        gBattle->roll      = 1;
+        gBattle->unk_10_31 = 0;
     }
     changePutObjByRect();
     deleteTexByBefore();
@@ -120,41 +84,41 @@ void OneSyncUpDate(void) {
     FlyArmAllAnime();
     ClearPolWorkOne(0);
     CutAndMakePolygonType(0);
-    cam  = data_ov003_020a534c;
-    at.x = data_ov000_02051548->at.x;
-    at.y = data_ov000_02051548->at.y;
-    at.z = data_ov000_02051548->at.z;
-    if (data_ov000_02051548->shake) {
-        at.x += (GetRnd() & 0x7FF) - 0x3FF;
+    up       = sSyncCameraVec;
+    target.x = gBattle->cameraTargetX;
+    target.y = gBattle->cameraTargetY;
+    target.z = gBattle->cameraTargetZ;
+    if (gBattle->shaking) {
+        target.x += (GetRnd() & 0x7FF) - 0x3FF;
     }
-    G3i_LookAt_(data_ov000_02051548->lookAt, &cam, &at, 1, data_ov000_02051548->mtx);
-    *(vu32 *) 0x040004C8 = 0x2D8B6127;
-    *(vu32 *) 0x040004CC = 0x7FFF;
-    *(vu32 *) 0x04000440 = 2;
-    *(vu32 *) 0x04000444 = 0;
-    G3_LoadMtx43(data_ov000_02051548->mtx);
+    G3i_LookAt_(&gBattle->cameraPosX, &up, &target, 1, gBattle->mtx);
+    *(vu32 *) REG_LIGHT_VECTOR_ADDR = 0x2D8B6127;
+    *(vu32 *) REG_LIGHT_COLOR_ADDR  = 0x7FFF;
+    *(vu32 *) REG_MTX_MODE_ADDR     = 2;
+    *(vu32 *) REG_MTX_PUSH_ADDR     = 0;
+    G3_LoadMtx43(gBattle->mtx);
     PutNowCurSorIn3D();
     putKisekiToDistance();
     DrawModelType(1, 0);
     DrawModelType(0, 0);
-    G3_LoadMtx43(data_ov000_02051548->mtx);
+    G3_LoadMtx43(gBattle->mtx);
     PutNowCurSorIn3D();
     putKisekiToDistance();
     DrawModelType(1, 1);
     DrawModelType(0, 1);
-    G3_LoadMtx43(data_ov000_02051548->mtx);
+    G3_LoadMtx43(gBattle->mtx);
     PutOrderingInitialize();
     putAllP_Obj();
     putAllMap_Object();
     SetHataXYfor3D();
     FlyArmAllPut();
     AikyoEffect_DrawAndUpdateAll(1);
-    *(vu32 *) 0x04000540 = 3;
+    *(vu32 *) REG_SWAP_BUFFERS_ADDR = 3;
     NoAnimeObjIncCount();
     SyncPutMessageOneChar(0);
     SyncPutMessageOneChar(1);
     CameraFlowAfterObject();
-    if (!data_ov000_02051548->b29 || !data_ov000_02051548->b28) {
+    if (!gBattle->isMultiplayer || !gBattle->isChild) {
         ObjConsiderAll();
     }
     CallTrsForMainLoop();
@@ -165,18 +129,18 @@ void OneSyncUpDate(void) {
     AikyoEffect_FlushVram(1);
     ExtObjPaletteTrans();
     ObjPaletteTrans();
-    data_ov000_02051548->senkyou = GetSenkyou(data_ov000_02051548->f258);
-    if (data_ov000_02051548->roll) {
+    gBattle->battleBalance = GetSenkyou(gBattle->mapNo_u16);
+    if (gBattle->roll) {
         AreaMapRoll();
         MovePartysIconInAreaMapByMapXY();
-        data_ov000_02051548->roll = 0;
+        gBattle->roll = 0;
     }
-    ComIcomPut(data_ov000_02051548->icon0, -0x80, 0x180, 0);
-    ComIcomPut(data_ov000_02051548->icon1, -0x80, 0x180, 0);
-    ComIcomPut(data_ov000_02051548->icon2, -0x80, 0x180, 0);
+    ComIcomPut(&gBattle->icons, -0x80, 0x180, 0);
+    ComIcomPut(&gBattle->touchIcon, -0x80, 0x180, 0);
+    ComIcomPut(&gBattle->cameraIcon, -0x80, 0x180, 0);
     NoAnimeObjPutSync();
-    data_ov000_0205154c->frame++;
-    data_ov000_02051548->f464 += data_ov000_0205154c->steps;
+    gDisplay->frameCount++;
+    gBattle->shadowPulse += gDisplay->frameStep;
     TensouOam(0);
     TensouOam(1);
     deleteObjCharDataInVBlank();

@@ -1,9 +1,8 @@
 #include "m2c.h"
-
-extern void *data_ov123_020e4774;
+#include "ov123_state.h"
 
 s32 WifiSetupRequest_Finish(void) {
-    if (M2C_FIELD(data_ov123_020e4774, s32 *, 4) == 0) {
+    if (sRequestPacket->magic == 0) {
         return 1;
     }
     return 0;

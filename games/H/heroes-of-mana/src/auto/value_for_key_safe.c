@@ -1,15 +1,15 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK *value_for_key();                     /* extern */
+s32 *value_for_key();
 extern M2C_UNK data_ov123_020db3ec;
 
-M2C_UNK *value_for_key_safe(void) {
-    M2C_UNK *var_r0;
+s32 *value_for_key_safe(void) {
+    s32 *value;
 
-    var_r0 = value_for_key();
-    if (var_r0 == NULL) {
-        var_r0 = &data_ov123_020db3ec;
+    value = value_for_key();
+    if (value == NULL) {
+        value = &data_ov123_020db3ec;
     }
-    return var_r0;
+    return value;
 }

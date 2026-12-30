@@ -1,18 +1,18 @@
 #include "m2c.h"
 
-M2C_UNK Wifi_DrawList4Row(s32, M2C_UNK, s32);     /* extern */
+s32 Wifi_DrawList4Row(s32, s32, s32);
 
-void Wifi_DrawList4Rows(s32 arg0, M2C_UNK arg1) {
-    s32 temp_r5;
-    s32 var_r6;
+void Wifi_DrawList4Rows(s32 extraRows, s32 waitFrame) {
+    s32 rowCount;
+    s32 row;
 
-    temp_r5 = arg0 + 5;
-    var_r6  = 0;
-    if (temp_r5 <= 0) {
+    rowCount = extraRows + 5;
+    row      = 0;
+    if (rowCount <= 0) {
         return;
     }
     do {
-        Wifi_DrawList4Row(var_r6, arg1, 0);
-        var_r6 += 1;
-    } while (var_r6 < temp_r5);
+        Wifi_DrawList4Row(row, waitFrame, 0);
+        row += 1;
+    } while (row < rowCount);
 }

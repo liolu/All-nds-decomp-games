@@ -1,19 +1,19 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
+#include "ov123_state.h"
 
-s32 DWCi_MOV_WH_StateInStartParent();                          /* extern */
-s32 DWCi_MOV_WH_StateInSetParentWEPKey();                          /* extern */
-M2C_UNK DWCi_MOV_WH_SetError();                      /* extern */
-M2C_UNK DWCi_MOV_WH_ChangeSysState(M2C_UNK);               /* extern */
-extern void *data_ov123_020dfbc8;
+s32 DWCi_MOV_WH_StateInStartParent();
+s32 DWCi_MOV_WH_StateInSetParentWEPKey();
+s32 DWCi_MOV_WH_SetError();
+s32 DWCi_MOV_WH_ChangeSysState(s32);
 
-void DWCi_MOV_WH_StateOutSetParentParam(void *arg0) {
-    if (M2C_FIELD(arg0, u16 *, 2) != 0) {
+void DWCi_MOV_WH_StateOutSetParentParam(void *callback) {
+    if (M2C_FIELD(callback, u16 *, 2) != 0) {
         DWCi_MOV_WH_SetError();
         DWCi_MOV_WH_ChangeSysState(9);
         return;
     }
-    if (M2C_FIELD(data_ov123_020dfbc8, s32 *, 0x13AC) != 0) {
+    if (sWhWork->parentParamCallback != 0) {
         if (DWCi_MOV_WH_StateInSetParentWEPKey() != 0) {
             return;
         }

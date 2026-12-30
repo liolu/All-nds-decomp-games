@@ -2,19 +2,19 @@
 s32 strlen(s8 *s);
 s32 mbtowc(u16 *d, s8 *s, s32 n);
 u32 mbstowcs(u16 *dst, s8 *src, u32 max) {
-    u32 i;
-    s32 len;
-    s32 r;
-    len = strlen(src);
-    i   = 0;
+    u32 count;
+    s32 remaining;
+    s32 charSize;
+    remaining = strlen(src);
+    count     = 0;
     if (dst != 0) {
-        for (; i < max; i++) {
+        for (; count < max; count++) {
             if (*src != 0) {
-                r = mbtowc(dst, src, len);
+                charSize = mbtowc(dst, src, remaining);
                 dst++;
-                if (r > 0) {
-                    src += r;
-                    len -= r;
+                if (charSize > 0) {
+                    src += charSize;
+                    remaining -= charSize;
                 } else {
                     return -1;
                 }
@@ -24,5 +24,5 @@ u32 mbstowcs(u16 *dst, s8 *src, u32 max) {
             }
         }
     }
-    return i;
+    return count;
 }

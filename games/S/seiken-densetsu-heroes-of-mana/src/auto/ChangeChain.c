@@ -1,44 +1,44 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
-void ChangeChain(u32 *p, u32 size, s32 scale) {
+void ChangeChain(u32 *cmd, u32 size, s32 scale) {
     u32 *end;
-    u32 v;
-    u32 c;
-    end = (u32 *) ((u8 *) p + (size & ~3));
-    if (p < end) {
+    u32 cmdWord;
+    u32 opcode;
+    end = (u32 *) ((u8 *) cmd + (size & ~3));
+    if (cmd < end) {
         do {
-            v = *p;
-            p++;
-            if (v != 0) {
+            cmdWord = *cmd;
+            cmd++;
+            if (cmdWord != 0) {
                 do {
-                    c = v & 0xFF;
-                    switch (c) {
+                    opcode = cmdWord & 0xFF;
+                    switch (opcode) {
                         case 0x14:
-                            p++;
+                            cmd++;
                             break;
                         case 0x22:
-                            ((u16 *) p)[1] = (u16) ((s32) (((u16 *) p)[1] * scale) >> 12);
-                            p++;
+                            ((u16 *) cmd)[1] = (u16) ((s32) (((u16 *) cmd)[1] * scale) >> 12);
+                            cmd++;
                             break;
                         case 0x20:
-                            p++;
+                            cmd++;
                             break;
                         case 0x29:
-                            p++;
+                            cmd++;
                             break;
                         case 0x23:
-                            ((u16 *) p)[1] = (u16) ((s32) (((s16 *) p)[1] * scale) >> 12);
-                            p += 2;
+                            ((u16 *) cmd)[1] = (u16) ((s32) (((s16 *) cmd)[1] * scale) >> 12);
+                            cmd += 2;
                             break;
                         case 0x40:
-                            p++;
+                            cmd++;
                             break;
                         case 0x41:
                             break;
                     }
-                    v = v >> 8;
-                } while (v != 0);
+                    cmdWord = cmdWord >> 8;
+                } while (cmdWord != 0);
             }
-        } while (p < end);
+        } while (cmd < end);
     }
 }

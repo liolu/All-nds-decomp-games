@@ -1,8 +1,9 @@
 #include "m2c.h"
+#include "ov123_class_state.h"
 
-extern M2C_UNK data_ov123_020da56c;
+extern M2C_UNK sLoginVtable;
 
-void WifiSetupLogin_Ctor(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &data_ov123_020da56c;
-    M2C_FIELD(arg0, s8 *, 0xEB0)   = 0;
+void WifiSetupLogin_Ctor(WifiSetupLogin *self) {
+    self->unk_0   = &sLoginVtable;
+    self->unk_EB0 = 0;
 }

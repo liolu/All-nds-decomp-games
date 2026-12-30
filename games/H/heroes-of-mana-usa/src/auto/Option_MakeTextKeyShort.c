@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-void Option_MakeTextKeyShort(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0) = 4;
-    M2C_FIELD(arg0, s32 *, 4) = 1;
-    M2C_FIELD(arg0, s32 *, 8) = arg1;
+void Option_MakeTextKeyShort(s32 *key, s32 groupNo) {
+    key[0] = 4;
+    key[1] = 1;
+    key[2] = groupNo;
 }

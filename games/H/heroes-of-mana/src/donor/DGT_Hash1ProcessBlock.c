@@ -11,8 +11,8 @@ typedef struct {
     u64 total;
     u8 buffer[64];
 } MD5Context;
-extern u32 data_02035b9c[64];
-extern u32 data_02035adc[48];
+extern u32 sMd5SineTable[64];
+extern u32 sDgtHash1InitialBlock[48];
 extern void DGT_Hash1ProcessBlock(MD5Context *ctx);
 static inline u32 RotL(u32 x, int n) {
     return (x << n) | (x >> (32 - n));
@@ -42,7 +42,7 @@ void DGT_Hash1ProcessBlock(MD5Context *ctx) {
     u32 c        = ctx->c;
     u32 d        = ctx->d;
     const u32 *x = (const u32 *) ctx->buffer;
-    const u32 *k = data_02035b9c;
+    const u32 *k = sMd5SineTable;
     p            = x;
     for (i = 0; i < 4; i++) {
         a = FF(a, b, c, d, *p++, *k++, 7);
@@ -50,7 +50,7 @@ void DGT_Hash1ProcessBlock(MD5Context *ctx) {
         c = FF(c, d, a, b, *p++, *k++, 17);
         b = FF(b, c, d, a, *p++, *k++, 22);
     }
-    t = data_02035adc;
+    t = sDgtHash1InitialBlock;
     for (i = 0; i < 4; i++) {
         a = GG(a, b, c, d, x[*t++], *k++, 5);
         d = GG(d, a, b, c, x[*t++], *k++, 9);
@@ -74,5 +74,5 @@ void DGT_Hash1ProcessBlock(MD5Context *ctx) {
     ctx->c += c;
     ctx->d += d;
 }
-extern u32 data_02035adc[48];
-extern u32 data_02035b9c[64];
+extern u32 sDgtHash1InitialBlock[48];
+extern u32 sMd5SineTable[64];

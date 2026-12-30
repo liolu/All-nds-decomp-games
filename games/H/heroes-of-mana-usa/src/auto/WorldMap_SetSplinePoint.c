@@ -1,8 +1,8 @@
 #include "m2c.h"
 #include "ov111.h"
 
-void WorldMap_SetSplinePoint(s32 route, f64 a, f64 b, f64 c, s32 idx) {
-    data_ov111_020ed278[route].axis[0].v[idx] = a;
-    data_ov111_020ed278[route].axis[1].v[idx] = b;
-    data_ov111_020ed278[route].axis[2].v[idx] = c;
+void WorldMap_SetSplinePoint(s32 route, f64 x, f64 y, f64 z, s32 pointNo) {
+    sWorldMapPaths[route].axis[0].v[pointNo] = x;
+    sWorldMapPaths[route].axis[1].v[pointNo] = y;
+    sWorldMapPaths[route].axis[2].v[pointNo] = z;
 }

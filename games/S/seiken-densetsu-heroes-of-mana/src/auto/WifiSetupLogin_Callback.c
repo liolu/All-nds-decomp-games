@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-void WifiSetupLogin_Callback(s32 arg0, s32 arg1, void *arg2) {
-    M2C_FIELD(arg2, s8 *, 0)  = 1;
-    M2C_FIELD(arg2, s32 *, 4) = arg0;
-    M2C_FIELD(arg2, s32 *, 8) = arg1;
+void WifiSetupLogin_Callback(s32 error, s32 profileId, void *result) {
+    M2C_FIELD(result, s8 *, 0)  = 1;
+    M2C_FIELD(result, s32 *, 4) = error;
+    M2C_FIELD(result, s32 *, 8) = profileId;
 }

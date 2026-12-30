@@ -1,12 +1,12 @@
+#include "game_state.h"
 #include "m2c.h"
 
-M2C_UNK Wifi_ShowMessage(M2C_UNK, M2C_UNK);      /* extern */
-s32 Wifi_AskRetryAfterError();                          /* extern */
-s32 WifiSetupSystem_IsConnectTypeNot2();                          /* extern */
-extern void *data_0203673c;
+s32 Wifi_ShowMessage(s32, s32);
+s32 Wifi_AskRetryAfterError();
+s32 WifiSetupSystem_IsConnectTypeNot2();
 
 s32 Wifi_StepLogin(void) {
-    void *temp_r1;
+    SaveWork *save2;
 
     if (WifiSetupSystem_IsConnectTypeNot2() == 0) {
         do {
@@ -14,7 +14,7 @@ s32 Wifi_StepLogin(void) {
         } while (Wifi_AskRetryAfterError() == 0);
         return 0;
     }
-    temp_r1                           = M2C_FIELD(data_0203673c, void **, 0x2C);
-    M2C_FIELD(temp_r1, s32 *, 0x108C) = (s32) (M2C_FIELD(temp_r1, s32 *, 0x108C) & ~0x80000000);
+    save2 = (void *) gGameData->save;
+    save2->options &= ~0x80000000;
     return 1;
 }

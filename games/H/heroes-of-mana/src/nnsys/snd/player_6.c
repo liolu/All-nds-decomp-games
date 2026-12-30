@@ -1,13 +1,18 @@
 #include "m2c.h"
 
-void NNS_SndPlayerSetSeqArcNo(void **arg0, s16 arg1, s16 arg2) {
-    void *temp_ip;
+typedef struct NNSSndSeqPlayer {
+    u8 pad_0[0x34];
+    u16 seqType;
+    u8 pad_36[0x2];
+    u16 seqNo;
+    u16 index;
+} NNSSndSeqPlayer;
 
-    temp_ip = *arg0;
-    if (temp_ip == NULL) {
+void NNS_SndPlayerSetSeqArcNo(NNSSndSeqPlayer **handle, s16 seqArcNo, s16 index) {
+    if (*handle == NULL) {
         return;
     }
-    M2C_FIELD(temp_ip, s16 *, 0x34) = 2;
-    M2C_FIELD(*arg0, s16 *, 0x38)   = arg1;
-    M2C_FIELD(*arg0, s16 *, 0x3A)   = arg2;
+    (*handle)->seqType = 2;
+    (*handle)->seqNo   = seqArcNo;
+    (*handle)->index   = index;
 }

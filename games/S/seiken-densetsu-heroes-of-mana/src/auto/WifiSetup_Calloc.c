@@ -1,17 +1,17 @@
 /* compiler: 1.2/sp2p3 -thumb */
 #include "m2c.h"
 
-M2C_UNK memset(s32, s32, s32);                      /* extern */
-extern s32 (*data_ov123_020de4f4)(s32);
+s32 memset(s32, s32, s32);
+extern s32 (*sSetupAlloc)(s32);
 
-s32 WifiSetup_Calloc(s32 arg0, s32 arg1) {
-    s32 temp_r0;
-    s32 temp_r4;
+s32 WifiSetup_Calloc(s32 count, s32 size) {
+    s32 ptr;
+    s32 totalSize;
 
-    temp_r4 = arg0 * arg1;
-    temp_r0 = data_ov123_020de4f4(temp_r4);
-    if (temp_r0 != 0) {
-        memset(temp_r0, 0, temp_r4);
+    totalSize = count * size;
+    ptr       = sSetupAlloc(totalSize);
+    if (ptr != 0) {
+        memset(ptr, 0, totalSize);
     }
-    return temp_r0;
+    return ptr;
 }

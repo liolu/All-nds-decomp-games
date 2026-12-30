@@ -1,47 +1,47 @@
 #include "m2c.h"
 
-struct V3 {
+struct Vec3 {
     s32 x, y, z;
 };
-struct Obj {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void s9(s32 a);
+struct UnitObject {
+    virtual void vfunc_00();
+    virtual void vfunc_04();
+    virtual void vfunc_08();
+    virtual void vfunc_0C();
+    virtual void vfunc_10();
+    virtual void vfunc_14();
+    virtual void vfunc_18();
+    virtual void vfunc_1C();
+    virtual void vfunc_20();
+    virtual void vfunc_24(s32 a);
 };
-struct Fac {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual Obj *mk(s32 a, s32 b);
+struct UnitPool {
+    virtual void vfunc_00();
+    virtual void vfunc_04();
+    virtual void vfunc_08();
+    virtual void vfunc_0C();
+    virtual void vfunc_10();
+    virtual UnitObject *Acquire(s32 a, s32 b);
 };
-struct Self {
-    void **vt;
-    s32 f4;
-    s8 f8;
-    u8 p9[3];
-    s32 fC;
-    s32 f10;
-    s32 f14;
-    Obj *f18;
-    s32 cap;
-    s32 cnt;
-    Obj **arr;
-    s32 v28, v2C, v30;
-    u8 b34;
-    u8 b35;
-    s32 f38;
-    s32 f3C;
-    s32 f40;
-    s32 g44, g48, g4C, g50, g54, g58;
+struct BattleScene {
+    void **vtable;
+    s32 effectKind;
+    s8 isLooping;
+    u8 unk_09[3];
+    s32 loader;
+    s32 effectData;
+    s32 camera;
+    UnitObject *mainUnit;
+    s32 unitCapacity;
+    s32 unitCount;
+    UnitObject **units;
+    s32 originX, originY, originZ;
+    u8 visible;
+    u8 loopEnabled;
+    s32 loopCount;
+    s32 loopIndex;
+    s32 frame;
+    s32 activeCapacity, activeCount, activeEvents, pendingCapacity, pendingCount, pendingStarts;
 };
 
 extern "C" void *MSL_OperatorNew(s32);
@@ -52,99 +52,100 @@ extern "C" void DataStream_LoadInto(s32, s32);
 extern "C" s32 SceneCamera_Construct(void *);
 extern "C" s32 BattleEffectData_Construct(void *);
 extern "C" void BattleUnitPool_AddRef(void);
-extern "C" Fac *BattleUnitPool_GetInstance(void);
-extern u8 data_ov004_020ce564[];
-extern u8 data_ov004_020ce3fc[];
+extern "C" UnitPool *BattleUnitPool_GetInstance(void);
+extern u8 gBattleSceneVtable[];
+extern u8 gSerialBlobVtable[];
 
-extern "C" Self *BattleScene_Construct(Self *self, s32 a1, s8 a2, s32 *a3, s32 a4, s32 n, s32 *list, V3 *v) {
+extern "C" BattleScene *BattleScene_Construct(BattleScene *scene, s32 effectKind, s8 isLooping, s32 *blob, s32 mainUnitNo,
+                                              s32 targetCount, s32 *targetNos, Vec3 *origin) {
     s32 i;
-    self->vt  = (void **) data_ov004_020ce564;
-    self->cap = 0;
-    self->cnt = 0;
-    self->arr = 0;
-    self->v28 = 0;
-    self->v2C = 0;
-    self->v30 = 0;
-    self->v28 = 0;
-    self->v2C = 0;
-    self->v30 = 0;
-    self->g44 = 0;
-    self->g48 = 0;
-    self->g4C = 0;
-    self->g50 = 0;
-    self->g54 = 0;
-    self->g58 = 0;
-    self->f4  = a1;
-    self->f8  = a2;
-    self->b34 = 1;
-    self->b35 = 0;
-    self->f38 = 0;
-    self->f3C = -1;
-    self->f40 = -1;
+    scene->vtable          = (void **) gBattleSceneVtable;
+    scene->unitCapacity    = 0;
+    scene->unitCount       = 0;
+    scene->units           = 0;
+    scene->originX         = 0;
+    scene->originY         = 0;
+    scene->originZ         = 0;
+    scene->originX         = 0;
+    scene->originY         = 0;
+    scene->originZ         = 0;
+    scene->activeCapacity  = 0;
+    scene->activeCount     = 0;
+    scene->activeEvents    = 0;
+    scene->pendingCapacity = 0;
+    scene->pendingCount    = 0;
+    scene->pendingStarts   = 0;
+    scene->effectKind      = effectKind;
+    scene->isLooping       = isLooping;
+    scene->visible         = 1;
+    scene->loopEnabled     = 0;
+    scene->loopCount       = 0;
+    scene->loopIndex       = -1;
+    scene->frame           = -1;
     {
         void *p = MSL_OperatorNew(0x10);
         if (p != 0) {
-            s32 sp[3];
-            sp[0] = (s32) data_ov004_020ce3fc;
-            sp[1] = a3[1];
-            sp[2] = a3[2];
-            p     = (void *) DataStream_Init(p, sp);
+            s32 streamBlob[3];
+            streamBlob[0] = (s32) gSerialBlobVtable;
+            streamBlob[1] = blob[1];
+            streamBlob[2] = blob[2];
+            p             = (void *) DataStream_Init(p, streamBlob);
         }
-        self->fC = (s32) p;
+        scene->loader = (s32) p;
     }
     {
         void *p = MSL_OperatorNew(0x10);
         if (p != 0) {
             p = (void *) BattleEffectData_Construct(p);
         }
-        self->f10 = (s32) p;
+        scene->effectData = (s32) p;
     }
-    DataStream_LoadInto(self->fC, self->f10);
+    DataStream_LoadInto(scene->loader, scene->effectData);
     {
         void *p = MSL_OperatorNew(0xC0);
         if (p != 0) {
             p = (void *) SceneCamera_Construct(p);
         }
-        self->f14 = (s32) p;
+        scene->camera = (s32) p;
     }
     BattleUnitPool_AddRef();
     {
-        Fac *f    = BattleUnitPool_GetInstance();
-        self->f18 = f->mk(a4, self->f14);
-        self->f18->s9(a2);
+        UnitPool *pool  = BattleUnitPool_GetInstance();
+        scene->mainUnit = pool->Acquire(mainUnitNo, scene->camera);
+        scene->mainUnit->vfunc_24(isLooping);
     }
-    for (i = 0; i < n; i++) {
-        Fac *f = BattleUnitPool_GetInstance();
-        Obj *o = f->mk(list[i], self->f14);
-        o->s9(a2);
-        if (self->cap < self->cnt + 1) {
-            Obj **na;
-            s32 nc = self->cap + (self->cap >> 1);
-            Obj **s;
-            Obj **d;
+    for (i = 0; i < targetCount; i++) {
+        UnitPool *pool   = BattleUnitPool_GetInstance();
+        UnitObject *unit = pool->Acquire(targetNos[i], scene->camera);
+        unit->vfunc_24(isLooping);
+        if (scene->unitCapacity < scene->unitCount + 1) {
+            UnitObject **newUnits;
+            s32 newCapacity = scene->unitCapacity + (scene->unitCapacity >> 1);
+            UnitObject **s;
+            UnitObject **d;
             s32 k;
-            if (nc <= self->cnt + 1) {
-                nc = self->cnt + 1;
+            if (newCapacity <= scene->unitCount + 1) {
+                newCapacity = scene->unitCount + 1;
             }
-            na = (Obj **) MSL_OperatorNewArray(nc * 4);
-            d  = na;
-            s  = self->arr;
-            k  = 0;
-            if (self->cnt > 0) {
-                s32 c = self->cnt;
+            newUnits = (UnitObject **) MSL_OperatorNewArray(newCapacity * 4);
+            d        = newUnits;
+            s        = scene->units;
+            k        = 0;
+            if (scene->unitCount > 0) {
+                s32 count = scene->unitCount;
                 do {
                     *d++ = *s++;
                     k++;
-                } while (k < c);
+                } while (k < count);
             }
-            MSL_OperatorDeleteArray(self->arr);
-            self->cap = nc;
-            self->arr = na;
+            MSL_OperatorDeleteArray(scene->units);
+            scene->unitCapacity = newCapacity;
+            scene->units        = newUnits;
         }
-        self->arr[self->cnt++] = o;
+        scene->units[scene->unitCount++] = unit;
     }
-    self->v28 = v->x;
-    self->v2C = v->y;
-    self->v30 = v->z;
-    return self;
+    scene->originX = origin->x;
+    scene->originY = origin->y;
+    scene->originZ = origin->z;
+    return scene;
 }

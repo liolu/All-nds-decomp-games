@@ -1,10 +1,17 @@
 #include "m2c.h"
 
-extern M2C_UNK data_ov004_020cde38;
+typedef struct {
+    void *vtable;
+    s32 unk_4;
+    s32 unk_8;
+    s32 unk_C;
+} KeyingColorData;
 
-void KeyingColorData_ConstructLocal(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &data_ov004_020cde38;
-    M2C_FIELD(arg0, s32 *, 4)      = 0;
-    M2C_FIELD(arg0, s32 *, 8)      = 0;
-    M2C_FIELD(arg0, s32 *, 0xC)    = 0;
+extern M2C_UNK gKeyingColorCurveDataVtable;
+
+void KeyingColorData_ConstructLocal(KeyingColorData *self) {
+    self->vtable = &gKeyingColorCurveDataVtable;
+    self->unk_4  = 0;
+    self->unk_8  = 0;
+    self->unk_C  = 0;
 }

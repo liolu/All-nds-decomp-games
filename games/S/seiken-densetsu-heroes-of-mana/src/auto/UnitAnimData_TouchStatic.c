@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK UnitAnimData_GetStaticClassSlot();                      /* extern */
+s32 UnitAnimData_GetStaticClassSlot();
 
 void UnitAnimData_TouchStatic(void) {
     UnitAnimData_GetStaticClassSlot();

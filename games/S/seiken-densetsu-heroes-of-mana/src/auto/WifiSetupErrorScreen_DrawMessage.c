@@ -1,12 +1,11 @@
 /* compiler: 1.2/sp3 */
-/* near start: 9 diffs with profile "1.2/sp3" */
 #include "m2c.h"
 
-extern s32 data_ov123_020dfb20;
-extern s32 data_ov123_020dfabc;
-extern u8 data_ov123_020d3844[];
+extern s32 sErrorScreenCode;
+extern s32 sMessageBank;
+extern u8 sErrorFontByLanguage[];
 extern u8 data_ov123_020d384c[];
-extern u8 data_ov123_020d3854[];
+extern u8 sErrorTextLayoutTable[];
 extern u8 data_ov123_020d97dc[];
 
 void WifiSetupApp_GetScreenArgs(s32 *, s32 *);
@@ -20,8 +19,8 @@ void DWCi_FNTlDraw(s32, u16, u16, u16, s32, s32, s32, s32);
 void WifiSetupFont_MarkDirty(s32);
 
 void WifiSetupErrorScreen_DrawMessage(void) {
-    s32 sp10;
-    s32 sp14[5];
+    s32 apType;
+    s32 textBuf[5];
     s32 r4;
     s32 r5;
     s32 r6;
@@ -30,8 +29,8 @@ void WifiSetupErrorScreen_DrawMessage(void) {
     u16 h1;
     u16 h6;
 
-    WifiSetupApp_GetScreenArgs(0, &sp10);
-    v = data_ov123_020dfb20;
+    WifiSetupApp_GetScreenArgs(0, &apType);
+    v = sErrorScreenCode;
     if (v >= (s32) 0xFFFFB17D) {
         r4 = 0;
     } else if (v >= (s32) 0xFFFFB17C) {
@@ -61,11 +60,11 @@ void WifiSetupErrorScreen_DrawMessage(void) {
     } else if (v >= (s32) 0xFFFF3C4E) {
         r4 = 0;
     } else if (v >= (s32) 0xFFFF3C4D) {
-        r4 = (sp10 == 2) ? 5 : 7;
+        r4 = (apType == 2) ? 5 : 7;
     } else if (v >= (s32) 0xFFFF3866) {
         r4 = 0;
     } else if (v >= (s32) 0xFFFF3865) {
-        r4 = (sp10 == 2) ? 5 : 8;
+        r4 = (apType == 2) ? 5 : 8;
     } else if (v >= (s32) 0xFFFF3862) {
         r4 = 9;
     } else if (v >= (s32) 0xFFFF3861) {
@@ -103,13 +102,13 @@ void WifiSetupErrorScreen_DrawMessage(void) {
     } else {
         r4 = 0;
     }
-    r5 = (s32) DWCi_FNTlFormBgEx(0, data_ov123_020d3844[WifiSetupApp_GetLanguage()]);
-    r6 = WifiSetupText_GetString(data_ov123_020dfabc, r4);
-    swprintf(sp14, 8, data_ov123_020d97dc, 0 - data_ov123_020dfb20);
+    r5 = (s32) DWCi_FNTlFormBgEx(0, sErrorFontByLanguage[WifiSetupApp_GetLanguage()]);
+    r6 = WifiSetupText_GetString(sMessageBank, r4);
+    swprintf(textBuf, 8, data_ov123_020d97dc, 0 - sErrorScreenCode);
     idx = WifiSetupApp_GetLanguage();
-    h6  = *(u16 *) (data_ov123_020d3854 + 2 + idx * 4);
-    h1  = *(u16 *) (data_ov123_020d3854 + WifiSetupApp_GetLanguage() * 4);
-    DWCi_FNTlDrawStringEx(r5, h1, h6, 2, 0xA, sp14, 0);
+    h6  = *(u16 *) (sErrorTextLayoutTable + 2 + idx * 4);
+    h1  = *(u16 *) (sErrorTextLayoutTable + WifiSetupApp_GetLanguage() * 4);
+    DWCi_FNTlDrawStringEx(r5, h1, h6, 2, 0xA, textBuf, 0);
     DWCi_FNTlDraw(r5, *(u16 *) (data_ov123_020d384c + 0), *(u16 *) (data_ov123_020d384c + 2),
                   *(u16 *) (data_ov123_020d384c + 4), *(u16 *) (data_ov123_020d384c + 6), 2, WifiSetup_GetTextFlags(), r6);
     WifiSetupFont_MarkDirty(r5);

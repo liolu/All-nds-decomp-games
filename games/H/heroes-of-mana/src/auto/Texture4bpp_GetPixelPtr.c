@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK Texture4bpp_CalcPixelAddr();                      /* extern */
+s32 Texture4bpp_CalcPixelAddr();
 
 void Texture4bpp_GetPixelPtr(void) {
     Texture4bpp_CalcPixelAddr();

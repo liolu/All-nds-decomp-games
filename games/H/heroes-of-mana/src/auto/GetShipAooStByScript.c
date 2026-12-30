@@ -1,8 +1,8 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-M2C_UNK GetShipAooSt(s32);                   /* extern */
+s32 GetShipAooSt(s32);
 
-void GetShipAooStByScript(M2C_UNK arg0) {
-    GetShipAooSt(arg0);
+void GetShipAooStByScript(s32 shipNo) {
+    GetShipAooSt(shipNo);
 }

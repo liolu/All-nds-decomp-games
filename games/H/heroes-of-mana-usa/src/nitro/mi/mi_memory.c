@@ -1,26 +1,26 @@
 #include "m2c.h"
 
-void MIi_CpuClear16(s16 arg0, s32 arg1, s32 arg2) {
-    s32 var_r3;
+void MIi_CpuClear16(s16 value, s32 dst, s32 size) {
+    s32 offset;
 
-    var_r3 = 0;
+    offset = 0;
 loop_1:
-    if (var_r3 < arg2) {
-        *(s16 *) (arg1 + var_r3) = (s16) arg0;
-        var_r3 += 2;
+    if (offset < size) {
+        *(s16 *) (dst + offset) = (s16) value;
+        offset += 2;
         goto loop_1;
     }
 }
 
-void MIi_CpuCopy16(s32 arg0, s32 arg1, s32 arg2) {
-    s32 var_ip;
+void MIi_CpuCopy16(s32 value, s32 dst, s32 size) {
+    s32 i;
 
-    var_ip = 0;
+    i = 0;
 loop_1:
-    if (var_ip < arg2) {
-        u16 tmp                  = (u16) * (s16 *) (arg0 + var_ip);
-        *(s16 *) (arg1 + var_ip) = (s16) tmp;
-        var_ip += 2;
+    if (i < size) {
+        u16 tmp            = (u16) * (s16 *) (value + i);
+        *(s16 *) (dst + i) = (s16) tmp;
+        i += 2;
         goto loop_1;
     }
 }

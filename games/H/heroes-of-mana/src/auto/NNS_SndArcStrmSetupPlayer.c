@@ -1,7 +1,7 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-extern u8 data_02037fac[];
+extern u8 sStrmPlayers[];
 extern void SndArcStrm_DisposeCallback(void);
 u8 *NNS_SndArcGetStrmPlayerInfo(s32 i);
 void *NNS_SndHeapAlloc(s32 heap, s32 size, void *cb, void *ud, s32 x);
@@ -10,7 +10,7 @@ void SndArcStrm_ForceStopStrm(u8 *p);
 s32 NNS_SndArcStrmSetupPlayer(s32 heap) {
     s32 i;
     s32 sz;
-    u8 *p = data_02037fac;
+    u8 *p = sStrmPlayers;
     for (i = 0; i < 4; i++, p += 0x170) {
         u8 *info = NNS_SndArcGetStrmPlayerInfo(i);
         if (info != 0) {

@@ -1,14 +1,14 @@
 #include "m2c.h"
 
-M2C_UNK NNSi_SndPlayerMain();
+s32 NNSi_SndPlayerMain();
 
-M2C_UNK NNSi_SndCaptureMain();
+s32 NNSi_SndCaptureMain();
 
-M2C_UNK NNSi_SndArcStrmMain();
+s32 NNSi_SndArcStrmMain();
 
-s32 SND_RecvCommandReply(M2C_UNK);
+s32 SND_RecvCommandReply(s32);
 
-M2C_UNK SND_FlushCommand(M2C_UNK);
+s32 SND_FlushCommand(s32);
 
 void NNS_SndMain(void) {
     do {

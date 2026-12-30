@@ -2,7 +2,7 @@
 
 extern "C" void SpriteAnim_ForceAnim(void *, s32);
 
-struct VA {
+struct SpriteAnimView {
     virtual void f0();
     virtual void f1();
     virtual void f2();
@@ -16,12 +16,12 @@ struct VA {
     virtual void f10();
     virtual void f11();
     virtual void f12();
-    virtual s32 f13();
+    virtual s32 GetAnimNo();
 };
 
-extern "C" void SpriteAnim_SetAnim(VA *arg0, s32 arg1) {
-    if (arg1 == arg0->f13()) {
+extern "C" void SpriteAnim_SetAnim(SpriteAnimView *anim, s32 animNo) {
+    if (animNo == anim->GetAnimNo()) {
         return;
     }
-    SpriteAnim_ForceAnim(arg0, arg1);
+    SpriteAnim_ForceAnim(anim, animNo);
 }

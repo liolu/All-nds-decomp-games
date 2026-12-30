@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-void WifiSetupStorage_OnRequestDone(s32 arg0, s32 arg1, void *arg2) {
-    M2C_FIELD(arg2, s8 *, 0)    = 1;
-    M2C_FIELD(arg2, s32 *, 8)   = arg0;
-    M2C_FIELD(arg2, s32 *, 0xC) = arg1;
+void WifiSetupStorage_OnRequestDone(s32 success, s32 result, void *status) {
+    M2C_FIELD(status, s8 *, 0)    = 1;
+    M2C_FIELD(status, s32 *, 8)   = success;
+    M2C_FIELD(status, s32 *, 0xC) = result;
 }

@@ -1,39 +1,34 @@
+#include "game_state.h"
 #include "m2c.h"
 
-M2C_UNK SetLogicNoForShipIn(M2C_UNK, M2C_UNK);      /* extern */
-M2C_UNK SetDropItemBySetNo(M2C_UNK);               /* extern */
-M2C_UNK SG_setSisetuFree();                      /* extern */
-extern void *data_02038538;
-extern void *data_ov000_0204d468;
+s32 SetLogicNoForShipIn(s32, s32);
+s32 SetDropItemBySetNo(s32);
+s32 SG_setSisetuFree();
 
 void Scenario62_SetupBattle(void) {
-    s32 temp_r2;
-    s32 temp_r3;
-    s32 temp_r5;
-    s32 temp_r5_2;
+    Nation *nation4;
+    Nation *nation;
+    Nation *nation2;
+    Nation *nation3;
 
-    temp_r3 = (((u32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0x14) << 0x14) >> 0x1C) * 0x2D0) +
-              M2C_FIELD(data_02038538, s32 *, 0x28);
-    M2C_FIELD(temp_r3, s32 *, 0x210) = (s32) (M2C_FIELD(temp_r3, s32 *, 0x210) & ~0x3FFF);
-    temp_r5                          = (((u32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0x14) << 0x14) >> 0x1C) * 0x2D0) +
-              M2C_FIELD(data_02038538, s32 *, 0x28);
-    M2C_FIELD(temp_r5, s32 *, 0x210) = (s32) (M2C_FIELD(temp_r5, s32 *, 0x210) & 0xF0003FFF);
-    temp_r5_2                        = ((((u32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0x14) << 0x14) >> 0x1C) ^ 1) * 0x2D0) +
-                M2C_FIELD(data_02038538, s32 *, 0x28);
-    M2C_FIELD(temp_r5_2, s32 *, 0x210) = (s32) (M2C_FIELD(temp_r5_2, s32 *, 0x210) & ~0x3FFF);
-    temp_r2 = ((((u32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0x14) << 0x14) >> 0x1C) ^ 1) * 0x2D0) +
-              M2C_FIELD(data_02038538, s32 *, 0x28);
-    M2C_FIELD(temp_r2, s32 *, 0x210) = (s32) (M2C_FIELD(temp_r2, s32 *, 0x210) & 0xF0003FFF);
+    nation            = &gGameData->nations[gBattle->myNation];
+    nation->bits_210  = nation->bits_210 & ~0x3FFF;
+    nation2           = &gGameData->nations[gBattle->myNation];
+    nation2->bits_210 = nation2->bits_210 & 0xF0003FFF;
+    nation3           = &gGameData->nations[(gBattle->myNation ^ 1)];
+    nation3->bits_210 = nation3->bits_210 & ~0x3FFF;
+    nation4           = &gGameData->nations[(gBattle->myNation ^ 1)];
+    nation4->bits_210 = nation4->bits_210 & 0xF0003FFF;
     SetDropItemBySetNo(0x42);
     SG_setSisetuFree();
     SetLogicNoForShipIn(1, 0);
-    M2C_FIELD(data_ov000_0204d468, s32 *, 0x7C) = 0;
-    M2C_FIELD(data_ov000_0204d468, s32 *, 0x80) = 0x27;
-    M2C_FIELD(data_ov000_0204d468, s32 *, 0x84) = 5;
-    M2C_FIELD(data_ov000_0204d468, s32 *, 0x88) = 0x1D;
-    M2C_FIELD(data_ov000_0204d468, s32 *, 0x6C) = 3;
-    M2C_FIELD(data_ov000_0204d468, s32 *, 0x70) = 0x19;
-    M2C_FIELD(data_ov000_0204d468, s32 *, 0x74) = 5;
-    M2C_FIELD(data_ov000_0204d468, s32 *, 0x78) = 0xE;
-    M2C_FIELD(data_ov000_0204d468, s32 *, 0x8C) = (s32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0x8C) & 0xFFF0F3);
+    gBattle->wanderMinX         = 0;
+    gBattle->wanderRangeX       = 0x27;
+    gBattle->wanderMinY         = 5;
+    gBattle->wanderRangeY       = 0x1D;
+    gBattle->aiMinSameTypeUnits = 3;
+    gBattle->aiMinUnitsForType5 = 0x19;
+    gBattle->aiMaxUnitsForType6 = 5;
+    gBattle->aiMinTotalUnits    = 0xE;
+    gBattle->scriptFlags &= 0xFFF0F3;
 }

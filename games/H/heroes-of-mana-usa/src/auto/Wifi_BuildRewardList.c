@@ -1,112 +1,87 @@
 #include "m2c.h"
+#include "ov122_state.h"
 
-typedef struct Ent {
-    u32 f0 : 1;
-    u32 f1 : 1;
-    u32 kind : 8;
-    u32 pad : 6;
-    u32 id : 16;
-    u32 val;
-} Ent;
-typedef struct Tbl {
-    Ent e[0x80];
-    u8 t1[12];
-    u8 t2[12];
-} Tbl;
-typedef struct C {
-    u8 pad[0xa8];
-    u16 ha8;
-    u8 pad2[8];
-    u16 hb2;
-    u8 pad3[4];
-    u16 hb8;
-    s16 hba;
-    u16 hbc;
-    u16 hbe;
-} C;
-typedef struct D {
-    u8 pad[0x5ac];
-    u8 n;
-    u8 pad2[7];
-    u32 lo : 10;
-    u32 f : 8;
-    u32 hi : 14;
-} D;
-typedef struct E {
-    u8 pad[0xcd4];
-    u32 v;
-} E;
+typedef struct {
+    u8 pad_0[0xa8];
+    u16 selectedEntry;
+    u8 pad_AA[8];
+    u16 trackLength;
+    u8 pad_B4[4];
+    u16 scrollStep;
+    s16 rowOffset;
+    u16 trackY;
+    u16 visibleRows;
+} RewardScrollView;
 
-extern Tbl data_ov122_02062cb0;
-extern u8 data_ov122_020630cc[];
-extern C data_ov122_02063020;
-extern D data_ov122_02062b20;
-extern E data_ov122_02063b20;
+extern u8 sWifiRewardScrollbar[];
+extern RewardScrollView sWifiRewardListInitBase;
+extern WifiListWork sWifiListWork;
+extern WifiList4InitBase sWifiList4InitBase;
 
 void Wifi_ResetScrollbar(void *);
 u32 WifiSetupScore_GetTitleValue(u16);
 s32 WifiSetupScore_PickRandomTitleId(u16);
 
 void Wifi_BuildRewardList(void) {
-    s32 n;
+    s32 count;
     s32 i;
-    Ent *p;
-    u32 r7;
-    s32 k;
+    WifiReward *reward;
+    u32 titleId;
+    s32 level;
 
-    p = data_ov122_02062cb0.e;
+    reward = sWifiRewardList.entries;
     for (i = 0; i < 0x80; i++) {
-        p->f0   = 0;
-        p->f1   = 0;
-        p->kind = 3;
-        p++;
+        reward->used     = 0;
+        reward->unlocked = 0;
+        reward->kind     = 3;
+        reward++;
     }
     for (i = 0; i < 12; i++) {
-        data_ov122_02062cb0.t1[i] = 0xff;
-        data_ov122_02062cb0.t2[i] = 0xff;
+        sWifiRewardList.rowKinds[i] = 0xff;
+        sWifiRewardList.rowIds[i]   = 0xff;
     }
-    Wifi_ResetScrollbar(data_ov122_020630cc);
-    data_ov122_02063020.hbc = 0x38;
-    data_ov122_02063020.hb2 = 0x60;
-    data_ov122_02063020.hbe = 6;
-    data_ov122_02063020.hb8 = 2;
-    data_ov122_02063020.hba = -24;
-    data_ov122_02062b20.f   = 1;
-    k                       = 1;
-    n                       = 0;
-    for (; k < 0x1f; k++) {
-        data_ov122_02062cb0.e[n].f0  = 1;
-        data_ov122_02062cb0.e[n].val = WifiSetupScore_GetTitleValue(k);
-        data_ov122_02062cb0.e[n].id  = k;
-        if (data_ov122_02063b20.v >= data_ov122_02062cb0.e[n].val) {
-            data_ov122_02062cb0.e[n].kind = 2;
+    Wifi_ResetScrollbar(sWifiRewardScrollbar);
+    sWifiRewardListInitBase.trackY      = 0x38;
+    sWifiRewardListInitBase.trackLength = 0x60;
+    sWifiRewardListInitBase.visibleRows = 6;
+    sWifiRewardListInitBase.scrollStep  = 2;
+    sWifiRewardListInitBase.rowOffset   = -24;
+    sWifiListWork.rewardScrollMode      = 1;
+    level                               = 1;
+    count                               = 0;
+    for (; level < 0x1f; level++) {
+        sWifiRewardList.entries[count].used          = 1;
+        sWifiRewardList.entries[count].requiredScore = WifiSetupScore_GetTitleValue(level);
+        sWifiRewardList.entries[count].rewardId      = level;
+        if (sWifiList4InitBase.playerScore >= sWifiRewardList.entries[count].requiredScore) {
+            sWifiRewardList.entries[count].kind = 2;
         } else {
-            if (n == 0) {
-                data_ov122_02062cb0.e[n].kind = 4;
-                n++;
+            if (count == 0) {
+                sWifiRewardList.entries[count].kind = 4;
+                count++;
                 break;
             }
-            if (n != 0 && data_ov122_02062cb0.e[n - 1].kind != 3) {
-                data_ov122_02062cb0.e[n].kind = 4;
-                n++;
+            if (count != 0 && sWifiRewardList.entries[count - 1].kind != 3) {
+                sWifiRewardList.entries[count].kind = 4;
+                count++;
                 break;
             }
-            data_ov122_02062cb0.e[n].kind = 3;
+            sWifiRewardList.entries[count].kind = 3;
         }
-        n++;
-        r7 = (u16) WifiSetupScore_PickRandomTitleId(k);
-        if (r7 != 0) {
-            data_ov122_02062cb0.e[n].f0  = 1;
-            data_ov122_02062cb0.e[n].val = WifiSetupScore_GetTitleValue(k);
-            data_ov122_02062cb0.e[n].id  = (u16) r7;
-            if (data_ov122_02063b20.v >= data_ov122_02062cb0.e[n].val) {
-                data_ov122_02062cb0.e[n].kind = 1;
+        count++;
+        titleId = (u16) WifiSetupScore_PickRandomTitleId(level);
+        if (titleId != 0) {
+            sWifiRewardList.entries[count].used          = 1;
+            sWifiRewardList.entries[count].requiredScore = WifiSetupScore_GetTitleValue(level);
+            sWifiRewardList.entries[count].rewardId      = (u16) titleId;
+            if (sWifiList4InitBase.playerScore >= sWifiRewardList.entries[count].requiredScore) {
+                sWifiRewardList.entries[count].kind = 1;
             } else {
-                data_ov122_02062cb0.e[n].kind = 3;
+                sWifiRewardList.entries[count].kind = 3;
             }
-            n++;
+            count++;
         }
     }
-    data_ov122_02062b20.n   = n;
-    data_ov122_02063020.ha8 = 0;
+    sWifiListWork.rewardCount             = count;
+    sWifiRewardListInitBase.selectedEntry = 0;
 }

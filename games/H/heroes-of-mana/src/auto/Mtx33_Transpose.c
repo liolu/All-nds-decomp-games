@@ -1,19 +1,23 @@
 #include "m2c.h"
 
-void Mtx33_Transpose(void *arg0, void *arg1) {
-    M2C_FIELD(arg0, s32 *, 0)    = (s32) M2C_FIELD(arg1, s32 *, 0);
-    M2C_FIELD(arg0, s32 *, 4)    = (s32) M2C_FIELD(arg1, s32 *, 4);
-    M2C_FIELD(arg0, s32 *, 8)    = (s32) M2C_FIELD(arg1, s32 *, 8);
-    M2C_FIELD(arg0, s32 *, 0xC)  = (s32) M2C_FIELD(arg1, s32 *, 0xC);
-    M2C_FIELD(arg0, s32 *, 0x10) = (s32) M2C_FIELD(arg1, s32 *, 0x10);
-    M2C_FIELD(arg0, s32 *, 0x14) = (s32) M2C_FIELD(arg1, s32 *, 0x14);
-    M2C_FIELD(arg0, s32 *, 0x18) = (s32) M2C_FIELD(arg1, s32 *, 0x18);
-    M2C_FIELD(arg0, s32 *, 0x1C) = (s32) M2C_FIELD(arg1, s32 *, 0x1C);
-    M2C_FIELD(arg0, s32 *, 0x20) = (s32) M2C_FIELD(arg1, s32 *, 0x20);
-    M2C_FIELD(arg0, s32 *, 4)    = (s32) M2C_FIELD(arg1, s32 *, 0xC);
-    M2C_FIELD(arg0, s32 *, 0xC)  = (s32) M2C_FIELD(arg1, s32 *, 4);
-    M2C_FIELD(arg0, s32 *, 8)    = (s32) M2C_FIELD(arg1, s32 *, 0x18);
-    M2C_FIELD(arg0, s32 *, 0x18) = (s32) M2C_FIELD(arg1, s32 *, 8);
-    M2C_FIELD(arg0, s32 *, 0x14) = (s32) M2C_FIELD(arg1, s32 *, 0x1C);
-    M2C_FIELD(arg0, s32 *, 0x1C) = (s32) M2C_FIELD(arg1, s32 *, 0x14);
+typedef struct {
+    s32 m[9];
+} Mtx33;
+
+void Mtx33_Transpose(Mtx33 *dst, Mtx33 *src) {
+    dst->m[0] = src->m[0];
+    dst->m[1] = src->m[1];
+    dst->m[2] = src->m[2];
+    dst->m[3] = src->m[3];
+    dst->m[4] = src->m[4];
+    dst->m[5] = src->m[5];
+    dst->m[6] = src->m[6];
+    dst->m[7] = src->m[7];
+    dst->m[8] = src->m[8];
+    dst->m[1] = src->m[3];
+    dst->m[3] = src->m[1];
+    dst->m[2] = src->m[6];
+    dst->m[6] = src->m[2];
+    dst->m[5] = src->m[7];
+    dst->m[7] = src->m[5];
 }

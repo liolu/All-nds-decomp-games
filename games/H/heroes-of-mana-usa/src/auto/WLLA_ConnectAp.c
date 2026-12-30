@@ -9,9 +9,9 @@ typedef struct {
     u8 data[1];
 } Param;
 
-extern u8 data_ov123_020e2e6c[];
-extern u8 data_ov123_020e2e8c[];
-extern u8 data_ov123_020e2f00[];
+extern u8 sWllaMsgQueue[];
+extern u8 sWllaWepDesc[];
+extern u8 sWllaBssDesc[];
 
 void MI_CpuFill8(void *dst, u32 v, u32 n);
 void MI_CpuCopy8(const void *src, void *dst, u32 n);
@@ -27,7 +27,7 @@ void OS_SetAlarm(void *a, u32 lo, u32 hi, void *fn, s32 arg);
 s32 OS_ReceiveMessage(void *a, void *b, u32 c);
 void OS_CancelAlarm(void *a);
 
-s32 WLLA_ConnectAp(Param *p, s32 arg1) {
+s32 WLLA_ConnectAp(Param *p, s32 status) {
     s32 loop;
     s32 ret;
     s32 tries;
@@ -44,18 +44,18 @@ s32 WLLA_ConnectAp(Param *p, s32 arg1) {
     } else if (p->mode == 1) {
         mask = 0xC0000;
     }
-    MI_CpuFill8(data_ov123_020e2e8c, 0, 0x60);
+    MI_CpuFill8(sWllaWepDesc, 0, 0x60);
     if (p->len == 5) {
-        data_ov123_020e2e8c[0] = 1;
+        sWllaWepDesc[0] = 1;
     } else if (p->len == 13) {
-        data_ov123_020e2e8c[0] = 2;
+        sWllaWepDesc[0] = 2;
     } else if (p->len == 16) {
-        data_ov123_020e2e8c[0] = 3;
+        sWllaWepDesc[0] = 3;
     } else {
         return -1;
     }
-    data_ov123_020e2e8c[1] = 0;
-    MI_CpuCopy8(p->data, data_ov123_020e2e8c + 2, p->len);
+    sWllaWepDesc[1] = 0;
+    MI_CpuCopy8(p->data, sWllaWepDesc + 2, p->len);
     WCM_ClearApList();
     if (WLLA_SearchAsync(0, p->f4, p->f0, 0x30BFFE) == 0) {
         goto end;
@@ -65,7 +65,7 @@ s32 WLLA_ConnectAp(Param *p, s32 arg1) {
     OS_SetAlarm(alarm, 0x3FEC42, 0, WLLA_AlarmCallback, 0x12);
     mask |= 0x30000;
     do {
-        OS_ReceiveMessage(data_ov123_020e2e6c, &msg, 1);
+        OS_ReceiveMessage(sWllaMsgQueue, &msg, 1);
         switch (msg) {
             case 4:
             case 8:
@@ -79,11 +79,11 @@ s32 WLLA_ConnectAp(Param *p, s32 arg1) {
             case 5:
                 if (done == 0) {
                     OS_CancelAlarm(alarm);
-                    if (WLLA_CopyApList(data_ov123_020e2f00, 1) != 1) {
+                    if (WLLA_CopyApList(sWllaBssDesc, 1) != 1) {
                         loop = 0;
                     } else {
-                        WLLA_SetEssid(p, data_ov123_020e2f00);
-                        if (WLLA_ConnectAsync(data_ov123_020e2f00, data_ov123_020e2e8c, mask) == 0) {
+                        WLLA_SetEssid(p, sWllaBssDesc);
+                        if (WLLA_ConnectAsync(sWllaBssDesc, sWllaWepDesc, mask) == 0) {
                             loop = 0;
                         } else {
                             done = 1;
@@ -92,8 +92,8 @@ s32 WLLA_ConnectAp(Param *p, s32 arg1) {
                 }
                 break;
             case 10:
-                WLLA_SetEssid(p, data_ov123_020e2f00);
-                if (WLLA_ConnectAsync(data_ov123_020e2f00, data_ov123_020e2e8c, mask) == 0) {
+                WLLA_SetEssid(p, sWllaBssDesc);
+                if (WLLA_ConnectAsync(sWllaBssDesc, sWllaWepDesc, mask) == 0) {
                     loop = 0;
                 }
                 break;
@@ -103,7 +103,7 @@ s32 WLLA_ConnectAp(Param *p, s32 arg1) {
                 break;
             case 13:
                 if (++tries < 3) {
-                    if (WLLA_ConnectAsync(data_ov123_020e2f00, data_ov123_020e2e8c, mask) == 0) {
+                    if (WLLA_ConnectAsync(sWllaBssDesc, sWllaWepDesc, mask) == 0) {
                         loop = 0;
                     }
                 } else {
@@ -116,9 +116,9 @@ s32 WLLA_ConnectAp(Param *p, s32 arg1) {
         }
     } while (loop != 0);
     OS_CancelAlarm(alarm);
-    while (OS_ReceiveMessage(data_ov123_020e2e6c, &msg, 0) == 1) {
+    while (OS_ReceiveMessage(sWllaMsgQueue, &msg, 0) == 1) {
     }
 end:
-    WLLA_SetConnectResult(arg1, data_ov123_020e2f00, ret == 0);
+    WLLA_SetConnectResult(status, sWllaBssDesc, ret == 0);
     return ret;
 }

@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK OS_Sleep();                            /* extern */
+s32 OS_Sleep();
 
 void msleep(void) {
     OS_Sleep();

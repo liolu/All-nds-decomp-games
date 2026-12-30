@@ -1,26 +1,23 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
-typedef struct {
-    u32 a : 13;
-    u32 sel : 4;
-} BF;
+#include "ov109_state.h"
+
 void DeleteShinjuHouseSel(void);
 void PutDeleteWinInShip(void);
 void PutHelpInShip(s32, s32);
 void PutShisetuUnitName(s32, s32);
-u8 *SetStatusIcon(s32, s32, s32, s32, s32, s32, s32, void *, s32, s32);
-extern u8 *data_0203673c;
-extern u8 *data_ov109_020ea320;
+ShipIconSprite *SetStatusIcon(s32, s32, s32, s32, s32, s32, s32, void *, s32, s32);
 
 void PutShinjuHouseSel(void) {
-    u8 *r;
+    ShipIconSprite *r;
     u32 t;
     DeleteShinjuHouseSel();
-    *(u32 *) data_ov109_020ea320 |= 0x200;
-    r                   = SetStatusIcon(0xFF68, 0x3D, 0xD8, 0x80, data_ov109_020ea320[0x34C], 1, 0, data_ov109_020ea320 + 0x3C,
-                                        *(s32 *) (data_ov109_020ea320 + 0x18), 0);
-    *(s16 *) (r + 0x72) = 0x3D;
-    t                   = ((BF *) (*(u8 **) (data_0203673c + 0x28) + ((BF *) data_ov109_020ea320)->sel * 0x2D0 + 0x25C))->sel;
+    gShipScreen->godHouseShown = 1;
+    r = SetStatusIcon(0xFF68, 0x3D, 0xD8, 0x80, gShipScreen->iconPalette, 1, 0, &gShipScreen->icons, gShipScreen->iconObjData,
+                      0);
+    r->unk_72 = 0x3D;
+    t         = gGameData->nations[gShipScreen->nation].facilities[8].godBeastType;
     PutShisetuUnitName(9, t + 8);
     PutDeleteWinInShip();
     PutHelpInShip(0xA, t + 8);

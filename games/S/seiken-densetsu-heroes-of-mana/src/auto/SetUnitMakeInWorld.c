@@ -1,41 +1,20 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
-typedef struct {
-    u32 k : 4;
-    u32 pad : 13;
-    u32 cnt : 4;
-    u32 pad2 : 11;
-    u32 w2;
-} Item;
-typedef struct {
-    u8 pad[0x21C];
-    Item it[8];
-    u8 pad2[0x74];
-} Ent;
-typedef struct {
-    u8 pad[0x28];
-    Ent *tbl;
-} B;
-typedef struct {
-    u32 pad : 13;
-    u32 idx : 4;
-} A;
-extern A *data_ov109_020e54c0;
-extern B *data_02038538;
+#include "ov109_state.h"
 s32 GetShisetuNo(void *);
-void MakeUnitOne(Ent *, s32);
+void MakeUnitOne(Nation *, s32);
 void SetUnitMakeInWorld(void *self, s32 a, s32 b) {
     s32 s = GetShisetuNo(self);
     if (s != -1) {
-        data_02038538->tbl[data_ov109_020e54c0->idx].it[s].cnt = b;
-        if (data_02038538->tbl[data_ov109_020e54c0->idx].it[s].k == 2) {
+        gGameData->nations[gShipScreen->nation].facilities[s].queuedUnits = b;
+        if (gGameData->nations[gShipScreen->nation].facilities[s].state == 2) {
             while (1) {
-                MakeUnitOne(&data_02038538->tbl[data_ov109_020e54c0->idx], a);
-                if (data_02038538->tbl[data_ov109_020e54c0->idx].it[s].cnt == 0) {
+                MakeUnitOne(&gGameData->nations[gShipScreen->nation], a);
+                if (gGameData->nations[gShipScreen->nation].facilities[s].queuedUnits == 0) {
                     break;
                 }
-                data_02038538->tbl[data_ov109_020e54c0->idx].it[s].cnt =
-                    data_02038538->tbl[data_ov109_020e54c0->idx].it[s].cnt - 1;
+                gGameData->nations[gShipScreen->nation].facilities[s].queuedUnits -= 1;
             }
         }
     }

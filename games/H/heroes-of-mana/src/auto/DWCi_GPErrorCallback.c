@@ -1,13 +1,13 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK DWCi_HandleGPError(M2C_UNK);               /* extern */
+s32 DWCi_HandleGPError(s32);
 
-void DWCi_GPErrorCallback(void *arg0, void *arg1) {
-    s32 temp_r1;
+void DWCi_GPErrorCallback(void *connection, void *errorArg) {
+    s32 errorCode;
 
-    temp_r1 = M2C_FIELD(arg1, s32 *, 4);
-    switch (temp_r1) {                              /* irregular */
+    errorCode = M2C_FIELD(errorArg, s32 *, 4);
+    switch (errorCode) {                              /* irregular */
         case 0x603:
             return;
         case 0x901:

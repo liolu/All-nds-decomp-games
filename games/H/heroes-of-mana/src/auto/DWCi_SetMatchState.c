@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-extern void *data_ov123_020e18e4;
+extern void *stpMatchCnt;
 
-void DWCi_SetMatchState(s32 arg0) {
-    M2C_FIELD(data_ov123_020e18e4, s32 *, 0x1A0) = arg0;
+void DWCi_SetMatchState(s32 state) {
+    M2C_FIELD(stpMatchCnt, s32 *, 0x1A0) = state;
 }

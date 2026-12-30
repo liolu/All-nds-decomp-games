@@ -4,8 +4,8 @@ extern s32 strcpy(s32, u8 *);
 extern s32 strtoul(u8 *, s32, s32);
 extern s32 DWC_GetCommonValueString(u8 *, u8 *, u8 *, s32);
 extern s32 DWCi_GetFriendBuddyStatus(s32, void *);
-extern u8 data_ov123_020dd3b4;
-extern u8 data_ov123_020dd3b8;
+extern u8 kDwcStatusKeySCM;
+extern u8 kDwcStatusKeySCN;
 
 typedef struct St {
     u32 a;
@@ -13,45 +13,45 @@ typedef struct St {
     u8 buf[0x100];
 } St;
 
-u8 DWC_GetFriendStatusSC(s32 arg0, s8 *arg1, s8 *arg2, s32 arg3) {
-    u8 sp10C[0x10C];
+u8 DWC_GetFriendStatusSC(s32 friendData, s8 *maxEntry, s8 *numEntry, s32 statusString) {
+    u8 tmpBuf[0x10C];
     St st;
-    u8 sp0[4];
+    u8 valueStr[4];
 
-    if (DWCi_GetFriendBuddyStatus(arg0, &st) != 0) {
+    if (DWCi_GetFriendBuddyStatus(friendData, &st) != 0) {
         if (st.b == 6) {
-            if (arg1 != NULL) {
-                if (DWC_GetCommonValueString(&data_ov123_020dd3b4, sp0, st.buf, 0x2F) <= 0) {
-                    *arg1 = 0;
+            if (maxEntry != NULL) {
+                if (DWC_GetCommonValueString(&kDwcStatusKeySCM, valueStr, st.buf, 0x2F) <= 0) {
+                    *maxEntry = 0;
                 } else {
-                    *arg1 = strtoul(sp0, 0, 0xA);
+                    *maxEntry = strtoul(valueStr, 0, 0xA);
                 }
             }
-            if (arg2 != NULL) {
-                if (DWC_GetCommonValueString(&data_ov123_020dd3b8, sp0, st.buf, 0x2F) <= 0) {
-                    *arg2 = 0;
+            if (numEntry != NULL) {
+                if (DWC_GetCommonValueString(&kDwcStatusKeySCN, valueStr, st.buf, 0x2F) <= 0) {
+                    *numEntry = 0;
                 } else {
-                    *arg2 = strtoul(sp0, 0, 0xA);
+                    *numEntry = strtoul(valueStr, 0, 0xA);
                 }
             }
         } else {
-            if (arg1 != NULL) {
-                *arg1 = 0;
+            if (maxEntry != NULL) {
+                *maxEntry = 0;
             }
-            if (arg2 != NULL) {
-                *arg2 = 0;
+            if (numEntry != NULL) {
+                *numEntry = 0;
             }
         }
-        if (arg3 != 0) {
-            strcpy(arg3, sp10C);
+        if (statusString != 0) {
+            strcpy(statusString, tmpBuf);
         }
         return (u8) st.b;
     }
-    if (arg1 != NULL) {
-        *arg1 = 0;
+    if (maxEntry != NULL) {
+        *maxEntry = 0;
     }
-    if (arg2 != NULL) {
-        *arg2 = 0;
+    if (numEntry != NULL) {
+        *numEntry = 0;
     }
     return 0U;
 }

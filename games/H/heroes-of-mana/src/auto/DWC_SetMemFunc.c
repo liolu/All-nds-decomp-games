@@ -1,9 +1,9 @@
 #include "m2c.h"
 
-extern s32 data_ov123_020e1724;
-extern s32 data_ov123_020e1728;
+extern s32 sDwcFree;
+extern s32 sDwcAlloc;
 
-void DWC_SetMemFunc(s32 arg0, s32 arg1) {
-    data_ov123_020e1728 = arg0;
-    data_ov123_020e1724 = arg1;
+void DWC_SetMemFunc(s32 allocFunc, s32 freeFunc) {
+    sDwcAlloc = allocFunc;
+    sDwcFree  = freeFunc;
 }

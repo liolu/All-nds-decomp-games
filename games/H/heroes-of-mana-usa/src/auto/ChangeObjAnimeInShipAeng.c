@@ -1,14 +1,15 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
+#include "ov109_state.h"
 
-u8 *SearchComObjByComno(u8 *, s32);
-extern u8 *data_ov109_020ea320;
+ComIcon *SearchComObjByComno(void *, s32);
 
 void ChangeObjAnimeInShipAeng(s32 no, s32 add) {
-    u8 *o = SearchComObjByComno(data_ov109_020ea320 + 0x3C, no);
-    if (o != 0) {
-        *(s16 *) (o + 0x2E) = 0;
-        *(s16 *) (o + 0x2A) = *(s16 *) (o + 0x72) + add;
-        *(u16 *) (o + 0x36) = (u16) 0x8000;
+    ComIcon *icon = SearchComObjByComno(&gShipScreen->icons, no);
+    if (icon != NULL) {
+        icon->animFrame    = 0;
+        icon->animNo       = icon->param + add;
+        icon->loadFlags[0] = 0x8000;
     }
 }

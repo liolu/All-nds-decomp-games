@@ -1,25 +1,25 @@
 #include "m2c.h"
 
-M2C_UNK DC_StoreRange(void *, M2C_UNK);
+s32 DC_StoreRange(void *, s32);
 
-M2C_UNK SNDi_LockMutex();
+s32 SNDi_LockMutex();
 
-M2C_UNK SNDi_UnlockMutex();
+s32 SNDi_UnlockMutex();
 
-void SND_DestroyWaveArc(void *arg0) {
-    void *temp_r6;
-    void *var_r0;
+void SND_DestroyWaveArc(void *waveArc) {
+    void *next;
+    void *link;
 
     SNDi_LockMutex();
-    var_r0 = M2C_FIELD(arg0, void **, 0x18);
-    if (var_r0 != NULL) {
+    link = M2C_FIELD(waveArc, void **, 0x18);
+    if (link != NULL) {
         do {
-            temp_r6                       = M2C_FIELD(var_r0, void **, 4);
-            M2C_FIELD(var_r0, s32 *, 0)   = 0;
-            M2C_FIELD(var_r0, void **, 4) = NULL;
-            DC_StoreRange(var_r0, 8);
-            var_r0 = temp_r6;
-        } while (temp_r6 != NULL);
+            next                        = M2C_FIELD(link, void **, 4);
+            M2C_FIELD(link, s32 *, 0)   = 0;
+            M2C_FIELD(link, void **, 4) = NULL;
+            DC_StoreRange(link, 8);
+            link = next;
+        } while (next != NULL);
     }
     SNDi_UnlockMutex();
 }

@@ -1,12 +1,12 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-M2C_UNK Units_ResetForRetry(s32);                         /* extern */
-M2C_UNK ClearDropItemExist();                      /* extern */
-extern void *data_ov000_02051548;
+s32 Units_ResetForRetry(s32);
+s32 ClearDropItemExist();
 
-void InitializeOtherKuniAndUnit(M2C_UNK arg0) {
-    Units_ResetForRetry(arg0);
-    M2C_FIELD(data_ov000_02051548, s32 *, 0xD0) = (s32) (M2C_FIELD(data_ov000_02051548, s32 *, 0xD0) & ~0x1C0);
+void InitializeOtherKuniAndUnit(s32 kuniNo) {
+    Units_ResetForRetry(kuniNo);
+    gBattle->eventUnitMode = 0;
     ClearDropItemExist();
 }

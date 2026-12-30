@@ -1,27 +1,27 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK WifiSetupButtonBar_Lock();                      /* extern */
-M2C_UNK WifiSetupApp_SetStateFunc(M2C_UNK *);             /* extern */
-s32 WifiSetupClient_GetResult();                          /* extern */
-M2C_UNK WifiSetupSound_Stop();                      /* extern */
-M2C_UNK WifiSetupSound_Play(M2C_UNK);               /* extern */
-M2C_UNK WifiSetupDialog_Open(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
-extern s8 data_ov123_020e4664;
-extern M2C_UNK WifiSetupAutoSearch_WaitErrorDialog;
-extern M2C_UNK WifiSetupAutoSearch_Exit;
+s32 WifiSetupButtonBar_Lock();
+s32 WifiSetupApp_SetStateFunc(s32 *);
+s32 WifiSetupClient_GetResult();
+s32 WifiSetupSound_Stop();
+s32 WifiSetupSound_Play(s32);
+s32 WifiSetupDialog_Open(s32, s32, s32, s32, s32);
+extern s8 sAutoSearchNext;
+extern s32 WifiSetupAutoSearch_WaitErrorDialog;
+extern s32 WifiSetupAutoSearch_Exit;
 
 void WifiSetupAutoSearch_CheckClient(void) {
-    s32 temp_r0;
+    s32 result;
 
-    temp_r0 = WifiSetupClient_GetResult();
-    switch (temp_r0) {                              /* irregular */
+    result = WifiSetupClient_GetResult();
+    switch (result) {                              /* irregular */
         case 1:
-            data_ov123_020e4664 = 1;
+            sAutoSearchNext = 1;
             WifiSetupApp_SetStateFunc(&WifiSetupAutoSearch_Exit);
             return;
         case 4:
-            data_ov123_020e4664 = 0;
+            sAutoSearchNext = 0;
             WifiSetupSound_Stop();
             WifiSetupSound_Play(9);
             WifiSetupDialog_Open(0xD, 1, 1, -1, 0);

@@ -1,19 +1,20 @@
+#include "hwregs.h"
 #include "m2c.h"
 typedef struct {
-    void *data;
-    u32 off;
-    u32 size;
-} Ent;
+    void *src;
+    u32 vramAddr;
+    u32 byteSize;
+} Transfer;
 typedef struct {
     u8 pad[4];
-    u8 v4;
+    u8 deferred;
     u8 pad5[0x10 - 5];
-    s32 texCnt;
-    Ent *tex;
+    s32 imageCount;
+    Transfer *images;
     u8 pad18[0x2c - 0x18];
-    s32 pltCnt;
-    Ent *plt;
-} Obj;
+    s32 paletteCount;
+    Transfer *palettes;
+} TextureMemory;
 void GX_BeginLoadTex(void);
 void GX_EndLoadTex(void);
 void OS_WaitVBlankIntr(void);
@@ -22,53 +23,53 @@ void GX_LoadTex(void *, u32, u32);
 void GX_BeginLoadTexPltt(void);
 void GX_EndLoadTexPltt(void);
 void GX_LoadTexPltt(void *, u32, u32);
-void TextureMemory_FreeQueuedImages(Obj *, s32);
-void TextureMemory_FreeQueuedPalettes(Obj *);
-void TextureMemory_FlushTransfers(Obj *o) {
+void TextureMemory_FreeQueuedImages(TextureMemory *, s32);
+void TextureMemory_FreeQueuedPalettes(TextureMemory *);
+void TextureMemory_FlushTransfers(TextureMemory *memory) {
     s32 i;
     s32 j;
-    s32 v;
-    Ent *e;
-    Ent *p;
-    if (o->v4 == 0) {
-        o->texCnt = 0;
-        o->pltCnt = 0;
+    s32 line;
+    Transfer *entry;
+    Transfer *queue;
+    if (memory->deferred == 0) {
+        memory->imageCount   = 0;
+        memory->paletteCount = 0;
         return;
     }
     GX_BeginLoadTex();
-    for (i = 0; i < o->texCnt; i++) {
-        if (o->tex[i].off < 0xf0000000) {
-            v = *(volatile u16 *) 0x4000006;
-            if (v > 0xd5) {
+    for (i = 0; i < memory->imageCount; i++) {
+        if (memory->images[i].vramAddr < 0xf0000000) {
+            line = *(volatile u16 *) REG_VCOUNT_ADDR;
+            if (line > 0xd5) {
                 GX_EndLoadTex();
                 OS_WaitVBlankIntr();
                 GX_BeginLoadTex();
             }
-            p = o->tex;
-            e = &p[i];
-            DC_FlushRange(p[i].data, e->size);
-            GX_LoadTex(p[i].data, e->off, e->size);
+            queue = memory->images;
+            entry = &queue[i];
+            DC_FlushRange(queue[i].src, entry->byteSize);
+            GX_LoadTex(queue[i].src, entry->vramAddr, entry->byteSize);
         }
     }
     GX_EndLoadTex();
-    o->texCnt = 0;
+    memory->imageCount = 0;
     GX_BeginLoadTexPltt();
-    for (j = 0; j < o->pltCnt; j++) {
-        if (o->plt[j].off < 0xf0000000) {
-            v = *(volatile u16 *) 0x4000006;
-            if (v > 0xd5) {
+    for (j = 0; j < memory->paletteCount; j++) {
+        if (memory->palettes[j].vramAddr < 0xf0000000) {
+            line = *(volatile u16 *) REG_VCOUNT_ADDR;
+            if (line > 0xd5) {
                 GX_EndLoadTexPltt();
                 OS_WaitVBlankIntr();
                 GX_BeginLoadTexPltt();
             }
-            p = o->plt;
-            e = &p[j];
-            DC_FlushRange(p[j].data, e->size);
-            GX_LoadTexPltt(p[j].data, e->off, e->size);
+            queue = memory->palettes;
+            entry = &queue[j];
+            DC_FlushRange(queue[j].src, entry->byteSize);
+            GX_LoadTexPltt(queue[j].src, entry->vramAddr, entry->byteSize);
         }
     }
     GX_EndLoadTexPltt();
-    o->pltCnt = 0;
-    TextureMemory_FreeQueuedImages(o, 0);
-    TextureMemory_FreeQueuedPalettes(o);
+    memory->paletteCount = 0;
+    TextureMemory_FreeQueuedImages(memory, 0);
+    TextureMemory_FreeQueuedPalettes(memory);
 }

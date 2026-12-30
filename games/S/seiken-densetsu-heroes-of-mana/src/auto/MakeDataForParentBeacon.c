@@ -1,4 +1,5 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
 typedef struct {
@@ -34,20 +35,7 @@ typedef struct {
     u8 bss[20][0xC0];
 } TrsWork;
 
-typedef struct {
-    u8 unk_00[8];
-    u32 unk_08_0 : 11;
-    u32 x : 12;
-    u32 unk_08_23 : 9;
-    u32 z : 12;
-    u32 y : 12;
-    u32 unk_0C_24 : 8;
-    u8 unk_10[0x28];
-    s16 unk_38;
-} BeaconSrc;
-
-extern TrsWork data_ov003_020b1220;
-extern BeaconSrc *data_ov000_0204d468;
+extern WirelessWork gWirelessWork;
 
 void WH_SetGgid(u32);
 void MIi_CpuClear16(u16, void *, u32);
@@ -62,8 +50,8 @@ void MakeDataForParentBeacon(void) {
     Beacon *b;
 
     WH_SetGgid(0x425);
-    MIi_CpuClear16(0, data_ov003_020b1220.gameInfo, sizeof(Beacon));
-    b = (Beacon *) data_ov003_020b1220.gameInfo;
+    MIi_CpuClear16(0, (*(TrsWork *) &gWirelessWork).gameInfo, sizeof(Beacon));
+    b = (Beacon *) (*(TrsWork *) &gWirelessWork).gameInfo;
     OS_GetOwnerInfo(&info);
     b->color   = info.favoriteColor;
     b->nameLen = info.nickNameLength;
@@ -71,13 +59,13 @@ void MakeDataForParentBeacon(void) {
     for (i = 0; i < 10; i++) {
         b->name[i] = info.nickName[i];
     }
-    b->mapX = data_ov000_0204d468->x;
-    b->mapZ = data_ov000_0204d468->z;
-    b->mapY = data_ov000_0204d468->y;
+    b->mapX = gBattle->winCount;
+    b->mapZ = gBattle->loseCount;
+    b->mapY = gBattle->drawCount;
     mode    = Kuni_CountFacilities(0);
-    if (data_ov000_0204d468->unk_38 == 0x18) {
+    if (gBattle->scenarioNo == 0x18) {
         mode = 8;
     }
     b->mode = mode;
-    WH_SetUserGameInfo(data_ov003_020b1220.gameInfo, sizeof(Beacon));
+    WH_SetUserGameInfo((*(TrsWork *) &gWirelessWork).gameInfo, sizeof(Beacon));
 }

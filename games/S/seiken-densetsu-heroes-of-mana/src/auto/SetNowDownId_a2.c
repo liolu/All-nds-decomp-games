@@ -1,27 +1,19 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-typedef struct S {
-    u32 f;
-    u8 pad[0x60];
-    s8 x;
-    s8 y;
-    u8 p2[6];
-    s32 z;
-    s32 w;
-} S;
 s32 GetCanThroughKai(s32, s32, s32, s32, s32);
 void SetNowDownId_a(s32, s32, s32);
 
-void SetNowDownId_a2(s8 a, s32 b, S *s) {
-    u32 k = (s->f << 3) >> 29;
-    if (k == 3 || k == 5) {
-        if (GetCanThroughKai(s->x, s->y, s->z, a, b) == 0) {
-            GetCanThroughKai(s->x, s->y, -2, a, b);
+void SetNowDownId_a2(s8 x, s32 y, Unit *unit) {
+    u32 collisionType = unit->collisionType;
+    if (collisionType == 3 || collisionType == 5) {
+        if (GetCanThroughKai(unit->startCellX, unit->startCellY, unit->levelMask, x, y) == 0) {
+            GetCanThroughKai(unit->startCellX, unit->startCellY, -2, x, y);
         }
-        s->x = a;
-        s->y = b;
+        unit->startCellX = x;
+        unit->startCellY = y;
     } else {
-        SetNowDownId_a(a, b, s->w);
+        SetNowDownId_a(x, y, unit->cellLevelMask);
     }
 }

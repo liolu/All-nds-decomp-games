@@ -1,12 +1,12 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-M2C_UNK ReflectSystemConfig();                      /* extern */
-M2C_UNK GetUncompressDataForRetry();                      /* extern */
-extern void *data_ov000_02051548;
+s32 ReflectSystemConfig();
+s32 GetUncompressDataForRetry();
 
 void RestoreRetryData(void) {
-    if (M2C_FIELD(data_ov000_02051548, s32 *, 0x770) != 0) {
+    if (gBattle->retryData != 0) {
         GetUncompressDataForRetry();
         ReflectSystemConfig();
     }

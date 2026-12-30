@@ -8,8 +8,8 @@ u8 *check_frag(u8 *, s32 *);
 void dispatch_udp(u8 *, u8 *, u32);
 void dispatch_icmp(u8 *, u8 *, u32);
 void dispatch_tcp(u8 *, u8 *, u32);
-extern s32 data_ov123_020da700;
-extern void (*data_ov123_020da6f0)(u8 *);
+extern s32 sMyIp;
+extern void (*sCpsFree)(u8 *);
 
 static inline u16 Swap16(u16 v) {
     return (u16) ((v >> 8) | (v << 8));
@@ -43,7 +43,7 @@ void CPSi_ReceiveIp(u8 *p, u32 n) {
         if (calc_checksum(p, (p[0] & 0xF) << 2) != 0xFFFF) {
             return;
         }
-        if (data_ov123_020da700 == Swap32(p + 0x10)) {
+        if (sMyIp == Swap32(p + 0x10)) {
             CPSi_UpdateArp(p - 8, Swap32(p + 0xC), 1);
         }
     }
@@ -59,7 +59,7 @@ void CPSi_ReceiveIp(u8 *p, u32 n) {
     plen  = len - hl * 4;
     if (proto == 0x11) {
         dispatch_udp(q, hp, plen);
-    } else if (data_ov123_020da700 != 0) {
+    } else if (sMyIp != 0) {
         if (proto == 1) {
             dispatch_icmp(q, hp, plen);
         } else if (proto == 6) {
@@ -67,6 +67,6 @@ void CPSi_ReceiveIp(u8 *p, u32 n) {
         }
     }
     if (local != 0) {
-        data_ov123_020da6f0(q - 0xE);
+        sCpsFree(q - 0xE);
     }
 }

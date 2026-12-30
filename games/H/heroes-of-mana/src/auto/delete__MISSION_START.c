@@ -1,22 +1,23 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-M2C_UNK OS_SleepThread(M2C_UNK);                    /* extern */
-void *SearchComObjByComno(void *, s32);             /* extern */
-M2C_UNK Delete_MissionStartCompleteWinLose();                      /* extern */
-M2C_UNK MoveOut_MissionStartAndComplete(s32);                   /* extern */
-extern void *data_ov000_02051548;
+s32 OS_SleepThread(s32);
+void *SearchComObjByComno(s32 *, s32);
+s32 Delete_MissionStartCompleteWinLose();
+s32 MoveOut_MissionStartAndComplete(s32);
 
-void delete__MISSION_START(M2C_UNK arg0, s32 arg5) {
-    void *temp_r0;
+void delete__MISSION_START(s32 unused, s32 unused2) {
+    void *banner;
 
-    MoveOut_MissionStartAndComplete(arg0);
-loop_1:
-    temp_r0 = SearchComObjByComno(data_ov000_02051548 + 0x78C, 0xFFA5);
-    if ((temp_r0 != NULL) && (((u32) (M2C_FIELD(temp_r0, s32 *, 0xC) << 0x16) >> 0x1B) == 0x12)) {
-        M2C_FIELD(data_ov000_02051548, s32 *, 0x760) = (s32) (M2C_FIELD(data_ov000_02051548, s32 *, 0x760) & ~1);
+    MoveOut_MissionStartAndComplete(unused);
+    for (;;) {
+        banner = SearchComObjByComno(&gBattle->icons, 0xFFA5);
+        if (banner == NULL || GET_BITS(M2C_FIELD(banner, s32 *, 0xC), 5, 5) != 0x12) {
+            break;
+        }
+        gBattle->scriptAwake = 0;
         OS_SleepThread(0);
-        goto loop_1;
     }
     Delete_MissionStartCompleteWinLose();
 }

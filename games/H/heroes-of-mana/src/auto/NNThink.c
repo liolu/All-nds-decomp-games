@@ -1,24 +1,24 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK ArrayNth(s32, s32);              /* extern */
-s32 ArrayLength();                          /* extern */
-M2C_UNK NegotiateThink();                      /* extern */
-extern s32 data_ov123_020e12f0;
+s32 ArrayNth(s32, s32);
+s32 ArrayLength();
+s32 NegotiateThink();
+extern s32 sNegotiateList;
 
 void NNThink(void) {
-    s32 var_r5;
+    s32 i;
 
-    if (data_ov123_020e12f0 == 0) {
+    if (sNegotiateList == 0) {
         return;
     }
-    var_r5 = ArrayLength() - 1;
-    if (var_r5 < 0) {
+    i = ArrayLength() - 1;
+    if (i < 0) {
         return;
     }
     do {
-        ArrayNth(data_ov123_020e12f0, var_r5);
+        ArrayNth(sNegotiateList, i);
         NegotiateThink();
-        var_r5 -= 1;
-    } while (var_r5 >= 0);
+        i -= 1;
+    } while (i >= 0);
 }

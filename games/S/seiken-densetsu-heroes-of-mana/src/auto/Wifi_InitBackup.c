@@ -1,10 +1,5 @@
 #include "m2c.h"
-
-typedef struct {
-    s32 f0;
-    s32 f4;
-    s32 f8;
-} D;
+#include "ov122_state.h"
 
 extern s32 CARD_GetBackupTotalSize(void);
 extern s32 CARD_GetCurrentBackupType(void);
@@ -16,29 +11,28 @@ extern void CARD_UnlockBackup(u16);
 extern s32 OS_GetLockID(void);
 extern void OS_ReleaseLockID(u16);
 extern void CARD_Enable(s32);
-extern D data_ov122_020623a4;
 
 s32 Wifi_InitBackup(void) {
     CARD_Init();
-    data_ov122_020623a4.f0 = 0;
-    data_ov122_020623a4.f8 = OS_GetLockID();
-    if (data_ov122_020623a4.f8 == -3) {
+    sWifiBackup.unk_0  = 0;
+    sWifiBackup.lockId = OS_GetLockID();
+    if (sWifiBackup.lockId == -3) {
         return 0;
     }
     if (CARD_IsEnabled() == 0) {
         CARD_Enable(1);
     }
-    CARD_LockBackup((u16) data_ov122_020623a4.f8);
+    CARD_LockBackup((u16) sWifiBackup.lockId);
     if (CARD_IdentifyBackup(0x1202) == 0) {
-        CARD_UnlockBackup((u16) data_ov122_020623a4.f8);
-        OS_ReleaseLockID((u16) data_ov122_020623a4.f8);
+        CARD_UnlockBackup((u16) sWifiBackup.lockId);
+        OS_ReleaseLockID((u16) sWifiBackup.lockId);
         return 0;
     }
     if ((u8) CARD_GetCurrentBackupType() != 2) {
-        CARD_UnlockBackup((u16) data_ov122_020623a4.f8);
-        OS_ReleaseLockID((u16) data_ov122_020623a4.f8);
+        CARD_UnlockBackup((u16) sWifiBackup.lockId);
+        OS_ReleaseLockID((u16) sWifiBackup.lockId);
         return 0;
     }
-    data_ov122_020623a4.f0 = CARD_GetBackupTotalSize();
+    sWifiBackup.unk_0 = CARD_GetBackupTotalSize();
     return 1;
 }

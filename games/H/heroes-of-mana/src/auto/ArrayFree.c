@@ -1,25 +1,25 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK __msl_assertion_failed(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK FreeElement(void *, s32);           /* extern */
-M2C_UNK DWCi_GsFree(void *);                /* extern */
+s32 __msl_assertion_failed(s32 *, s32 *, s32, s32);
+s32 FreeElement(void *, s32);
+s32 DWCi_GsFree(void *);
 extern M2C_UNK data_ov123_020d9b18;
 extern M2C_UNK data_ov123_020d9b70;
 
-void ArrayFree(void *arg0) {
-    s32 var_r4;
+void ArrayFree(void *array) {
+    s32 i;
 
-    if (arg0 == NULL) {
+    if (array == NULL) {
         __msl_assertion_failed(&data_ov123_020d9b70, &data_ov123_020d9b18, 0, 0x69);
     }
-    var_r4 = 0;
-    if ((s32) M2C_FIELD(arg0, s32 *, 0) > 0) {
+    i = 0;
+    if ((s32) M2C_FIELD(array, s32 *, 0) > 0) {
         do {
-            FreeElement(arg0, var_r4);
-            var_r4 += 1;
-        } while (var_r4 < (s32) M2C_FIELD(arg0, s32 *, 0));
+            FreeElement(array, i);
+            i += 1;
+        } while (i < (s32) M2C_FIELD(array, s32 *, 0));
     }
-    DWCi_GsFree(M2C_FIELD(arg0, void **, 0x14));
-    DWCi_GsFree(arg0);
+    DWCi_GsFree(M2C_FIELD(array, void **, 0x14));
+    DWCi_GsFree(array);
 }

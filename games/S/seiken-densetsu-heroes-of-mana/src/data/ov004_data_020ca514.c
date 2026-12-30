@@ -16,19 +16,19 @@ extern u8 UnitMotionEvent_Draw[];
 extern u8 UnitMotionEventClass_CreateInstance[];
 extern u8 UnitMotionEventClass_GetName[];
 
-u32 data_ov004_020ca514[4]  = {(u32) &UnitMotionEventClass_GetName, (u32) &UnitMotionEventClass_CreateInstance, 0x00000000,
-                               0x00000000};
-u32 data_ov004_020ca524[14] = {(u32) &UnitMotionEvent_Destruct,
-                               (u32) &UnitMotionEvent_DeleteDtor,
-                               (u32) &UnitMotionEvent_TouchStatic,
-                               (u32) &SharedPtrCtrl_DisposeNoop,
-                               (u32) &SharedPtrCtrl_GetDeleterNull,
-                               (u32) &SceneEvent_GetType,
-                               (u32) &SceneEvent_GetId,
-                               (u32) &SceneEvent_GetFlag,
-                               (u32) &SceneEvent_GetArg,
-                               (u32) &UnitMotionEvent_IsFinished,
-                               (u32) &UnitMotionEvent_Update,
-                               (u32) &UnitMotionEvent_Draw,
-                               0x00000000,
-                               0x00000000};
+u32 gUnitMotionEventClassVtable[4] = {(u32) &UnitMotionEventClass_GetName, (u32) &UnitMotionEventClass_CreateInstance,
+                                      0x00000000, 0x00000000};
+u32 gUnitMotionEventVtable[14]     = {(u32) &UnitMotionEvent_Destruct,
+                                      (u32) &UnitMotionEvent_DeleteDtor,
+                                      (u32) &UnitMotionEvent_TouchStatic,
+                                      (u32) &SharedPtrCtrl_DisposeNoop,
+                                      (u32) &SharedPtrCtrl_GetDeleterNull,
+                                      (u32) &SceneEvent_GetType,
+                                      (u32) &SceneEvent_GetId,
+                                      (u32) &SceneEvent_GetFlag,
+                                      (u32) &SceneEvent_GetArg,
+                                      (u32) &UnitMotionEvent_IsFinished,
+                                      (u32) &UnitMotionEvent_Update,
+                                      (u32) &UnitMotionEvent_Draw,
+                                      0x00000000,
+                                      0x00000000};

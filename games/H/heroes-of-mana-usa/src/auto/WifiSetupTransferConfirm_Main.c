@@ -1,6 +1,6 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
-extern u8 data_ov123_020e4614;
+extern u8 sTransferConfirmChoice;
 void WifiSetupTransferConfirm_HandleInput(void);
 void WifiSetupTransferConfirm_Update(void);
 s8 WifiSetupDialog_GetSelected(void);
@@ -16,11 +16,11 @@ void WifiSetupTransferConfirm_Main(void) {
     r = WifiSetupDialog_GetSelected();
     switch (r) {
         case 0:
-            data_ov123_020e4614 = 0;
+            sTransferConfirmChoice = 0;
             WifiSetupSound_Play(7);
             break;
         case 1:
-            data_ov123_020e4614 = 1;
+            sTransferConfirmChoice = 1;
             WifiSetupSound_Play(0xe);
             break;
         default:

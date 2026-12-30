@@ -1,15 +1,15 @@
 #include "m2c.h"
 
-s32 strcmp(s32, s32);                        /* extern */
+s32 strcmp(s32, s32);
 
-s32 gpiCheckProfileForUser(void *arg0, void *arg1, void *arg2) {
-    void *temp_r4;
+s32 gpiCheckProfileForUser(void *connection, void *profile, void *data) {
+    void *user;
 
-    temp_r4 = M2C_FIELD(arg1, void **, 0xC);
-    if ((temp_r4 != NULL) && (strcmp(M2C_FIELD(arg2, s32 *, 0), M2C_FIELD(temp_r4, s32 *, 0)) == 0) &&
-        (strcmp(M2C_FIELD(arg2, s32 *, 4), M2C_FIELD(temp_r4, s32 *, 8)) == 0)) {
-        *M2C_FIELD(arg2, void ***, 8) = arg1;
-        M2C_FIELD(arg2, s32 *, 0xC)   = 1;
+    user = M2C_FIELD(profile, void **, 0xC);
+    if ((user != NULL) && (strcmp(M2C_FIELD(data, s32 *, 0), M2C_FIELD(user, s32 *, 0)) == 0) &&
+        (strcmp(M2C_FIELD(data, s32 *, 4), M2C_FIELD(user, s32 *, 8)) == 0)) {
+        *M2C_FIELD(data, void ***, 8) = profile;
+        M2C_FIELD(data, s32 *, 0xC)   = 1;
         return 0;
     }
     return 1;

@@ -1,8 +1,8 @@
 #include "m2c.h"
 
-M2C_UNK OS_DisableIrqMask(M2C_UNK);
+s32 OS_DisableIrqMask(s32);
 
-extern M2C_UNK OSi_UseVAlarm;
+extern s32 OSi_UseVAlarm;
 
 void OS_InitVAlarm(void) {
     if (M2C_FIELD(&OSi_UseVAlarm, u16 *, 0) != 0) {

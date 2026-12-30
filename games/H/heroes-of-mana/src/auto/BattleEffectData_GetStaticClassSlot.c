@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-extern M2C_UNK data_ov004_020cf97c;
+extern M2C_UNK gBattleEffectDataClass;
 
-M2C_UNK *BattleEffectData_GetStaticClassSlot(void) {
-    return &data_ov004_020cf97c;
+s32 *BattleEffectData_GetStaticClassSlot(void) {
+    return &gBattleEffectDataClass;
 }

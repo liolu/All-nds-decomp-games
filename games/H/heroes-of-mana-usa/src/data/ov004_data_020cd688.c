@@ -1,3 +1,3 @@
 #include "m2c.h"
 #pragma explicit_zero_data on
-u32 data_ov004_020cd688[2] = {0};
+u32 gClassEntryVtable[2] = {0};

@@ -1,8 +1,8 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-M2C_UNK BengineAreaMapTrans(s32);                   /* extern */
+s32 BengineAreaMapTrans(s32);
 
-void PutAreaMapUP_LCD(M2C_UNK arg0) {
-    BengineAreaMapTrans(arg0);
+void PutAreaMapUP_LCD(s32 unused) {
+    BengineAreaMapTrans(unused);
 }

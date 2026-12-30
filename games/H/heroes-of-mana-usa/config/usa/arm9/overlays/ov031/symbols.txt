@@ -7,6 +7,6 @@ Scenario26_BossBeginCharge kind:function(arm,size=0x84) addr:0x020d05ec
 Scenario26_BossReleaseSkill kind:function(arm,size=0x88) addr:0x020d0670
 Scenario26_RespawnFromSpawners kind:function(arm,size=0x66c) addr:0x020d06f8
 Scenario26_Main kind:function(arm,size=0x130c) addr:0x020d0d64
-data_ov031_020d2070 kind:data(any) addr:0x020d2070
-data_ov031_020d2078 kind:data(any) addr:0x020d2078
-data_ov031_020d2094 kind:data(any) addr:0x020d2094
+gScenario26SpawnMaskTable kind:data(any) addr:0x020d2070
+gScenario26PartyXTable kind:data(any) addr:0x020d2078
+gScenario26PartyZTable kind:data(any) addr:0x020d2094

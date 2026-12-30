@@ -1,35 +1,33 @@
 /* compiler: 2.0/sp1p5 */
-typedef struct {
-    unsigned int a;
-    unsigned int b;
-} E8;
-extern E8 data_ov117_020f1d7c[];
-extern unsigned char data_ov117_020f23bc[];
-extern int data_ov117_020f23e0[];
-extern unsigned char data_ov117_020f2874[];
+#include "m2c.h"
+#include "ov117_state.h"
+extern MemoCharacterRowRaw sMemoCharacterList[];
+extern unsigned char sMemoCharacterNameCache[];
+extern MemoWork sMemoWork;
+extern unsigned char sMemoRowNameOam[];
 void Memo_ClearRowNameOam(int);
 void Memo_UpdateFrame();
 void Memo_DrawMainScreen();
 void Memo_DrawNameObj(int, int, int, int, int, void *);
-void Memo_DrawCharacterRowName(int a0, int a1, int a2) {
-    int idx;
-    unsigned int v;
-    idx                    = (((unsigned char *) data_ov117_020f1d7c)[0x64D] + a0) % 12;
-    v                      = (data_ov117_020f1d7c[(((unsigned char *) data_ov117_020f1d7c)[0x64D] + a0)].a << 20) >> 23;
-    data_ov117_020f23e0[2] = idx * 32 + 0x550;
-    if (v == data_ov117_020f23bc[idx]) {
+void Memo_DrawCharacterRowName(int row, int updateMode, int mode) {
+    int slot;
+    unsigned int entryNo;
+    slot                  = (((unsigned char *) sMemoCharacterList)[0x64D] + row) % 12;
+    entryNo               = (sMemoCharacterList[(((unsigned char *) sMemoCharacterList)[0x64D] + row)].bits_0 << 20) >> 23;
+    sMemoWork.objTileMain = slot * 32 + 0x550;
+    if (entryNo == sMemoCharacterNameCache[slot]) {
         return;
     }
-    Memo_ClearRowNameOam(idx);
-    if (a1 == 1) {
+    Memo_ClearRowNameOam(slot);
+    if (updateMode == 1) {
         Memo_UpdateFrame();
     }
-    idx                      = (((unsigned char *) data_ov117_020f1d7c)[0x64D] + a0) % 12;
-    data_ov117_020f23e0[2]   = idx * 32 + 0x550;
-    data_ov117_020f23bc[idx] = v;
-    idx                      = (((unsigned char *) data_ov117_020f1d7c)[0x64D] + a0) % 12;
-    Memo_DrawNameObj(0, 0, v, 0, a2, data_ov117_020f2874 + idx * 64);
-    if (a1 != 2) {
+    slot                          = (((unsigned char *) sMemoCharacterList)[0x64D] + row) % 12;
+    sMemoWork.objTileMain         = slot * 32 + 0x550;
+    sMemoCharacterNameCache[slot] = entryNo;
+    slot                          = (((unsigned char *) sMemoCharacterList)[0x64D] + row) % 12;
+    Memo_DrawNameObj(0, 0, entryNo, 0, mode, sMemoRowNameOam + slot * 64);
+    if (updateMode != 2) {
         return;
     }
     Memo_DrawMainScreen();

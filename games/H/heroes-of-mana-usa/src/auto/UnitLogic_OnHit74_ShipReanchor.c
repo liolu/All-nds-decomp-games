@@ -1,23 +1,24 @@
+#include "game_state.h"
 #include "m2c.h"
 
-M2C_UNK changeOccWithKihon(M2C_UNK, void *, s32, M2C_UNK); /* extern */
-s32 GetHookAooNo(void *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK researchHookObj(void *);                 /* extern */
-s32 checkHookStatus(s32);                       /* extern */
+s32 changeOccWithKihon(s32, void *, s32, s32);
+s32 GetHookAooNo(void *, s32, s32, s32);
+s32 researchHookObj(void *);
+s32 checkHookStatus(s32);
 
-void UnitLogic_OnHit74_ShipReanchor(void *arg0) {
-    s32 temp_r0;
+void UnitLogic_OnHit74_ShipReanchor(Unit *ship) {
+    s32 hookNo;
 
-    if (((u32) (M2C_FIELD(arg0, u16 *, 0xA8) << 0x10) >> 0x1E) != 2) {
+    if (ship->anchorState != 2) {
         return;
     }
-    researchHookObj(arg0);
-    temp_r0 = GetHookAooNo(arg0, 2, 0, 1);
-    if (temp_r0 == -1) {
+    researchHookObj(ship);
+    hookNo = GetHookAooNo(ship, 2, 0, 1);
+    if (hookNo == -1) {
         return;
     }
-    if (checkHookStatus(temp_r0) != -1) {
+    if (checkHookStatus(hookNo) != -1) {
         return;
     }
-    changeOccWithKihon(2, arg0, temp_r0, 0);
+    changeOccWithKihon(2, ship, hookNo, 0);
 }

@@ -1,17 +1,17 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK WifiSetupApp_SetStateFunc(M2C_UNK *);             /* extern */
-s32 WifiSetupDialog_IsOpen();                          /* extern */
-M2C_UNK WifiSetupFade_Start(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-extern u8 data_ov123_020e4634;
-extern M2C_UNK WifiSetupTransferConfirm_WaitFadeOut;
+s32 WifiSetupApp_SetStateFunc(s32 *);
+s32 WifiSetupDialog_IsOpen();
+s32 WifiSetupFade_Start(s32, s32, s32, s32);
+extern u8 sTransferConfirmChoice;
+extern s32 WifiSetupTransferConfirm_WaitFadeOut;
 
 void WifiSetupTransferConfirm_WaitDialogClosed(void) {
     if (WifiSetupDialog_IsOpen() != 0) {
         return;
     }
-    if (data_ov123_020e4634 == 0) {
+    if (sTransferConfirmChoice == 0) {
         WifiSetupFade_Start(3, 1, 1, 8);
     }
     WifiSetupFade_Start(3, 0, 0x15, 8);

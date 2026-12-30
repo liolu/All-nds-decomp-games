@@ -1,12 +1,12 @@
 #include "m2c.h"
 
-extern u16 data_ov004_020ca990;
+extern u16 gMathRandomSeed;
 
-s32 Math_RandomRange(s32 arg0, s32 arg1) {
+s32 Math_RandomRange(s32 minValue, s32 maxValue) {
     s32 delta;
 
-    data_ov004_020ca990 = (data_ov004_020ca990 + 5) * 0x43;
-    data_ov004_020ca990 += 0x1F;
-    delta = (arg1 + 1) - arg0;
-    return arg0 + ((delta * (u8) data_ov004_020ca990) >> 8);
+    gMathRandomSeed = (gMathRandomSeed + 5) * 0x43;
+    gMathRandomSeed += 0x1F;
+    delta = (maxValue + 1) - minValue;
+    return minValue + ((delta * (u8) gMathRandomSeed) >> 8);
 }

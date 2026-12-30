@@ -1,56 +1,56 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
+#include "ov123_state.h"
 
-M2C_UNK MI_CpuCopy8(u8 *, void *, M2C_UNK);         /* extern */
-u16 WM_GetDispersionScanPeriod();                   /* extern */
-s32 WcmGetNextScanChannel(M2C_UNK);                   /* extern */
-M2C_UNK WCM_UpdateOption(M2C_UNK);               /* extern */
-extern u8 data_ov123_020d4e88;
-extern u8 data_ov123_020d4e90;
-extern void *data_ov123_020df180;
+s32 MI_CpuCopy8(u8 *, void *, s32);
+u16 WM_GetDispersionScanPeriod();
+s32 WcmGetNextScanChannel(s32);
+s32 WCM_UpdateOption(s32);
+extern u8 kWcmBssidAny;
+extern u8 kWcmEssidAny;
 
-void WcmEditScanExParam(u8 *arg0, u8 *arg1, M2C_UNK arg2) {
-    s16 var_r2;
-    s32 var_r1;
-    u16 var_r0;
-    u8 *var_r4;
+void WcmEditScanExParam(u8 *bssid, u8 *essid, s32 option2) {
+    s16 shortPreamble;
+    s32 essidLen;
+    u16 scanPeriod;
+    u8 *essidPtr;
 
-    var_r4 = arg1;
-    WCM_UpdateOption(arg2);
-    M2C_FIELD(data_ov123_020df180, void **, 0x2288) = (void *) (data_ov123_020df180 + 0x1500);
-    M2C_FIELD(data_ov123_020df180, s16 *, 0x228C)   = 0x400;
-    M2C_FIELD(data_ov123_020df180, s16 *, 0x228E)   = (s16) ((s32) (1 << WcmGetNextScanChannel(0)) >> 1);
-    var_r0                                          = M2C_FIELD(data_ov123_020df180, u16 *, 0x2268);
-    if (var_r0 == 0) {
-        var_r0 = WM_GetDispersionScanPeriod();
+    essidPtr = essid;
+    WCM_UpdateOption(option2);
+    wcmWork2->scanBuf         = (void *) (((u8 *) wcmWork2) + 0x1500);
+    wcmWork2->scanBufSize_s16 = 0x400;
+    wcmWork2->channelList     = (s16) ((s32) (1 << WcmGetNextScanChannel(0)) >> 1);
+    scanPeriod                = wcmWork2->unk_2268;
+    if (scanPeriod == 0) {
+        scanPeriod = WM_GetDispersionScanPeriod();
     }
-    M2C_FIELD(data_ov123_020df180, u16 *, 0x2290) = var_r0;
-    if ((M2C_FIELD(data_ov123_020df180, s32 *, 0x2264) & 0x300000) != 0x300000) {
-        var_r2 = 1;
+    wcmWork2->unk_2290 = scanPeriod;
+    if ((wcmWork2->option & 0x300000) != 0x300000) {
+        shortPreamble = 1;
     } else {
-        var_r2 = 0;
+        shortPreamble = 0;
     }
-    M2C_FIELD(data_ov123_020df180, s16 *, 0x2298) = var_r2;
-    if (arg0 == NULL) {
-        MI_CpuCopy8(&data_ov123_020d4e88, data_ov123_020df180 + 0x2292, 6);
+    wcmWork2->unk_2298 = shortPreamble;
+    if (bssid == NULL) {
+        MI_CpuCopy8(&kWcmBssidAny, ((u8 *) wcmWork2) + 0x2292, 6);
     } else {
-        MI_CpuCopy8(arg0, data_ov123_020df180 + 0x2292, 6);
+        MI_CpuCopy8(bssid, ((u8 *) wcmWork2) + 0x2292, 6);
     }
-    if ((var_r4 == NULL) || (var_r4 == &data_ov123_020d4e90)) {
-        MI_CpuCopy8(&data_ov123_020d4e90, data_ov123_020df180 + 0x229C, 0x20);
-        M2C_FIELD(data_ov123_020df180, s16 *, 0x229A) = 0;
+    if ((essidPtr == NULL) || (essidPtr == &kWcmEssidAny)) {
+        MI_CpuCopy8(&kWcmEssidAny, ((u8 *) wcmWork2) + 0x229C, 0x20);
+        wcmWork2->unk_229A = 0;
     } else {
-        MI_CpuCopy8(var_r4, data_ov123_020df180 + 0x229C, 0x20);
-        var_r1 = 0;
+        MI_CpuCopy8(essidPtr, ((u8 *) wcmWork2) + 0x229C, 0x20);
+        essidLen = 0;
     loop_12:
-        if (*var_r4 != 0) {
-            var_r1 += 1;
-            var_r4 += 1;
-            if (var_r1 < 0x20) {
+        if (*essidPtr != 0) {
+            essidLen += 1;
+            essidPtr += 1;
+            if (essidLen < 0x20) {
                 goto loop_12;
             }
         }
-        M2C_FIELD(data_ov123_020df180, s16 *, 0x229A) = (s16) var_r1;
+        wcmWork2->unk_229A = (s16) essidLen;
     }
-    M2C_FIELD(data_ov123_020df180, s32 *, 0x2284) = 0;
+    wcmWork2->scanCount = 0;
 }

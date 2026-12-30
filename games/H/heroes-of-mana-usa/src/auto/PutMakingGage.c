@@ -1,122 +1,78 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
-
-typedef struct {
-    u32 lo : 4;
-    u32 hi : 4;
-    u32 rest : 24;
-} GageEnt;
-
-typedef struct {
-    GageEnt e;
-    s32 x;
-} GagePair;
-
-typedef struct {
-    u8 unk_000[0x21c];
-    GagePair t[9];
-    u8 unk_264[0x6c];
-} GageRow;
-
-typedef struct {
-    u8 unk_00[0x28];
-    GageRow *rows;
-} GageGlob;
-
-typedef struct {
-    s32 unk_00;
-    s32 unk_04;
-    s32 unk_08;
-    void *a;
-    void *b;
-} GageSlot;
-
-typedef struct {
-    u32 unk_00_0 : 8;
-    u32 on : 1;
-    u32 unk_00_9 : 4;
-    u32 idx : 4;
-    u32 unk_00_17 : 15;
-    u8 unk_04[0x14];
-    s32 unk_18;
-    u8 unk_1c[0x20];
-    u8 list[0x10];
-    GageSlot slot[16];
-    u8 unk_18c[0x34c - 0x18c];
-    u8 unk_34c;
-} GageWork;
+#include "ov109_state.h"
 
 typedef struct {
     u8 unk_00[0x5d];
-    u8 unk_5d;
-    u8 unk_5e[2];
-    s32 *val;
+    u8 unk_5D;
+    u8 unk_5E[2];
+    s32 *value;
     u8 unk_64[4];
     void (*draw)(u16 *, u16 *, void *);
-} GageObj;
+} GaugeIcon;
 
-extern GageWork *data_ov109_020ea320;
-extern GageGlob *data_0203673c;
-extern u8 data_ov003_020aba00[];
-extern s32 data_ov109_020ea1b4[];
+extern u8 gMakeUnitTable[];
+extern s32 gFacilityBoardPosTable[];
 extern void forShipHPbarMake(u16 *, u16 *, void *);
-extern GageObj *SetStatusIcon(s32, s32, s32, s32, s32, s32, s32, void *, s32, s32);
+extern GaugeIcon *SetStatusIcon(s32, s32, s32, s32, s32, s32, s32, void *, s32, s32);
 extern s32 countingWaitCondForUnit(s32, s32);
 extern void deleteComObjBySt(void *, void *);
 extern s32 GetShisetuNo(s32);
 
 void PutMakingGage(void) {
-    GageObj *o;
-    GagePair *p;
-    s32 pal;
+    GaugeIcon *icon;
+    FacilitySlot *facility;
+    s32 iconPalette;
     s32 i;
-    u8 *w;
-    s32 n;
-    s32 f;
-    s32 k;
+    u8 *unitId;
+    s32 count;
+    s32 building;
+    s32 tableIndex;
 
-    data_ov109_020ea320->on = 1;
-    p                       = data_0203673c->rows[data_ov109_020ea320->idx].t;
-    pal                     = data_ov109_020ea320->unk_34c;
-    w                       = data_ov003_020aba00;
-    for (i = 0; i < 9; w++, i++, p++) {
-        if (p->e.lo == 1 || p->e.lo == 3) {
-            if (data_ov109_020ea320->slot[p->e.hi].a == 0) {
-                k         = p->e.hi * 2;
-                o         = SetStatusIcon(0xFF63, 0x48, data_ov109_020ea1b4[k], data_ov109_020ea1b4[k + 1], pal, 2, 0,
-                                          data_ov109_020ea320->list, data_ov109_020ea320->unk_18, 0);
-                o->unk_5d = 1;
-                o->draw   = forShipHPbarMake;
-                o->val    = &p->x;
-                data_ov109_020ea320->slot[p->e.hi].a = o;
-                if (p->e.lo == 3) {
-                    n = countingWaitCondForUnit(data_ov109_020ea320->idx, *w);
-                    if (n != 0) {
-                        k = p->e.hi * 2;
-                        data_ov109_020ea320->slot[p->e.hi].b =
-                            SetStatusIcon(0xFF63, n + 0x6b, data_ov109_020ea1b4[k], data_ov109_020ea1b4[k + 1] - 8, pal, 2, 0,
-                                          data_ov109_020ea320->list, data_ov109_020ea320->unk_18, 0);
+    gShipScreen->gaugeShown = 1;
+    facility                = gGameData->nations[gShipScreen->nation].facilities;
+    iconPalette             = gShipScreen->iconPalette;
+    unitId                  = gMakeUnitTable;
+    for (i = 0; i < 9; unitId++, i++, facility++) {
+        if (facility->state == 1 || facility->state == 3) {
+            if (gShipScreen->facilityGfx[facility->position].gaugeIcon == 0) {
+                tableIndex = facility->position * 2;
+                icon = SetStatusIcon(0xFF63, 0x48, gFacilityBoardPosTable[tableIndex], gFacilityBoardPosTable[tableIndex + 1],
+                                     iconPalette, 2, 0, gShipScreen->icons_arr, gShipScreen->iconObjData, 0);
+                icon->unk_5D                                           = 1;
+                icon->draw                                             = forShipHPbarMake;
+                icon->value                                            = &facility->progress_s32;
+                gShipScreen->facilityGfx[facility->position].gaugeIcon = icon;
+                if (facility->state == 3) {
+                    count = countingWaitCondForUnit(gShipScreen->nation, *unitId);
+                    if (count != 0) {
+                        tableIndex = facility->position * 2;
+                        gShipScreen->facilityGfx[facility->position].waitCountIcon =
+                            SetStatusIcon(0xFF63, count + 0x6b, gFacilityBoardPosTable[tableIndex],
+                                          gFacilityBoardPosTable[tableIndex + 1] - 8, iconPalette, 2, 0,
+                                          gShipScreen->icons_arr, gShipScreen->iconObjData, 0);
                     }
                 }
             }
         }
     }
     for (i = 0; i < 8; i++) {
-        if (data_ov109_020ea320->slot[i].a != 0) {
-            n = GetShisetuNo(i);
-            f = 0;
-            if (n != -1) {
-                GageEnt *e = &data_0203673c->rows[data_ov109_020ea320->idx].t[n].e;
-                if (e->lo == 1 || e->lo == 3) {
-                    f = 1;
+        if (gShipScreen->facilityGfx[i].gaugeIcon != 0) {
+            count    = GetShisetuNo(i);
+            building = 0;
+            if (count != -1) {
+                FacilitySlot *entry = &gGameData->nations[gShipScreen->nation].facilities[count];
+                if (entry->state == 1 || entry->state == 3) {
+                    building = 1;
                 }
             }
-            if (f == 0) {
-                deleteComObjBySt(data_ov109_020ea320->list, data_ov109_020ea320->slot[i].a);
-                data_ov109_020ea320->slot[i].a = 0;
-                if (data_ov109_020ea320->slot[i].b != 0) {
-                    deleteComObjBySt(data_ov109_020ea320->list, data_ov109_020ea320->slot[i].b);
-                    data_ov109_020ea320->slot[i].b = 0;
+            if (building == 0) {
+                deleteComObjBySt(gShipScreen->icons_arr, gShipScreen->facilityGfx[i].gaugeIcon);
+                gShipScreen->facilityGfx[i].gaugeIcon = 0;
+                if (gShipScreen->facilityGfx[i].waitCountIcon != 0) {
+                    deleteComObjBySt(gShipScreen->icons_arr, gShipScreen->facilityGfx[i].waitCountIcon);
+                    gShipScreen->facilityGfx[i].waitCountIcon = 0;
                 }
             }
         }

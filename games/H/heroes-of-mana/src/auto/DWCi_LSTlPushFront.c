@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-M2C_UNK DWCi_LSTlInsert(s32);                   /* extern */
+s32 DWCi_LSTlInsert(s32);
 
-void DWCi_LSTlPushFront(void *arg0) {
-    DWCi_LSTlInsert(M2C_FIELD(arg0, s32 *, 4));
+void DWCi_LSTlPushFront(void *node) {
+    DWCi_LSTlInsert(M2C_FIELD(node, s32 *, 4));
 }

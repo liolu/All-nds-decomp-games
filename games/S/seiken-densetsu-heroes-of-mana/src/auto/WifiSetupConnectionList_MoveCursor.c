@@ -1,13 +1,8 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
+#include "ov123_state.h"
 
-typedef struct {
-    u8 pad[0x1C];
-    u8 b1c;
-} Gs;
-
-extern u8 data_ov123_020dfb50;
-extern Gs *data_ov123_020dfb54;
+extern u8 sConnListCursor;
 void WifiSetupSound_Play(s32);
 void WifiSetupConnectionList_ShowCursor(void);
 
@@ -15,88 +10,88 @@ void WifiSetupConnectionList_MoveCursor(s32 a) {
     s32 ok = 1;
     u8 t;
     s32 n;
-    switch (data_ov123_020dfb50) {
+    switch (sConnListCursor) {
         case 0:
-            data_ov123_020dfb54->b1c = 0;
+            sConnList->unk_1C = 0;
             if (a == 0) {
-                data_ov123_020dfb50 = 2;
+                sConnListCursor = 2;
             } else if (a == 2) {
-                data_ov123_020dfb50 = 1;
+                sConnListCursor = 1;
             } else if (a == 1) {
-                data_ov123_020dfb50 = 3;
+                sConnListCursor = 3;
             } else {
-                data_ov123_020dfb50 = 4;
+                sConnListCursor = 4;
             }
             break;
         case 1:
-            data_ov123_020dfb54->b1c = 1;
+            sConnList->unk_1C = 1;
             if (a == 0) {
-                data_ov123_020dfb50 = 0;
+                sConnListCursor = 0;
             } else if (a == 2) {
-                data_ov123_020dfb50 = 2;
+                sConnListCursor = 2;
             } else if (a == 1) {
-                data_ov123_020dfb50 = 3;
+                sConnListCursor = 3;
             } else {
-                data_ov123_020dfb50 = 5;
+                sConnListCursor = 5;
             }
             break;
         case 2:
-            data_ov123_020dfb54->b1c = 2;
+            sConnList->unk_1C = 2;
             if (a == 0) {
-                data_ov123_020dfb50 = 1;
+                sConnListCursor = 1;
             } else if (a == 2) {
-                data_ov123_020dfb50 = 0;
+                sConnListCursor = 0;
             } else if (a == 1) {
-                data_ov123_020dfb50 = 3;
+                sConnListCursor = 3;
             } else {
-                data_ov123_020dfb50 = 6;
+                sConnListCursor = 6;
             }
             break;
         case 3:
-            t = data_ov123_020dfb54->b1c;
+            t = sConnList->unk_1C;
             n = t + 4;
             if (a == 1) {
-                data_ov123_020dfb50 = n;
+                sConnListCursor = n;
             } else if (a == 3) {
-                data_ov123_020dfb50 = t;
+                sConnListCursor = t;
             } else {
                 ok = 0;
             }
             break;
         case 4:
-            data_ov123_020dfb54->b1c = 0;
+            sConnList->unk_1C = 0;
             if (a == 0) {
-                data_ov123_020dfb50 = 6;
+                sConnListCursor = 6;
             } else if (a == 2) {
-                data_ov123_020dfb50 = 5;
+                sConnListCursor = 5;
             } else if (a == 1) {
-                data_ov123_020dfb50 = 0;
+                sConnListCursor = 0;
             } else {
-                data_ov123_020dfb50 = 3;
+                sConnListCursor = 3;
             }
             break;
         case 5:
-            data_ov123_020dfb54->b1c = 1;
+            sConnList->unk_1C = 1;
             if (a == 0) {
-                data_ov123_020dfb50 = 4;
+                sConnListCursor = 4;
             } else if (a == 2) {
-                data_ov123_020dfb50 = 6;
+                sConnListCursor = 6;
             } else if (a == 1) {
-                data_ov123_020dfb50 = 1;
+                sConnListCursor = 1;
             } else {
-                data_ov123_020dfb50 = 3;
+                sConnListCursor = 3;
             }
             break;
         case 6:
-            data_ov123_020dfb54->b1c = 2;
+            sConnList->unk_1C = 2;
             if (a == 0) {
-                data_ov123_020dfb50 = 5;
+                sConnListCursor = 5;
             } else if (a == 2) {
-                data_ov123_020dfb50 = 4;
+                sConnListCursor = 4;
             } else if (a == 1) {
-                data_ov123_020dfb50 = 2;
+                sConnListCursor = 2;
             } else {
-                data_ov123_020dfb50 = 3;
+                sConnListCursor = 3;
             }
             break;
     }

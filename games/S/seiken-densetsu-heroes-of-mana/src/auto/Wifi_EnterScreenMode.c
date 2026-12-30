@@ -1,576 +1,574 @@
 /* compiler: 2.0/sp1p5 -flag no-opt_strength_reduction -flag no-opt_propagation */
+#include "hwregs.h"
 #include "m2c.h"
+#include "ov122_state.h"
 
-M2C_UNK MIi_CpuClear16(); /* extern */
-M2C_UNK MIi_CpuClear32();      /* extern */
-M2C_UNK MIi_CpuCopy16(); /* extern */
-M2C_UNK MIi_CpuCopy32();         /* extern */
-M2C_UNK *G2_GetBG0ScrPtr();                           /* extern */
-M2C_UNK *G2S_GetBG0ScrPtr();                        /* extern */
-M2C_UNK *G2_GetBG1ScrPtr();                           /* extern */
-M2C_UNK *G2S_GetBG1ScrPtr();                           /* extern */
-s32 G2_GetBG0CharPtr();                                /* extern */
-void VBlankIntrWaitInGame();                   /* extern */
-M2C_UNK Wifi_BuildRewardList();                      /* extern */
-M2C_UNK Wifi_CopyRankingPageEntries();              /* extern */
-M2C_UNK Wifi_BuildRecordList5();                      /* extern */
-M2C_UNK Wifi_BuildRecordList3();                      /* extern */
-M2C_UNK Wifi_BuildRecordList4();                      /* extern */
-M2C_UNK Wifi_LoadPreviewAnim();                   /* extern */
-M2C_UNK Wifi_DrawMessage(); /* extern */
-s32 Wifi_DrawSpriteMessage(); /* extern */
-M2C_UNK Wifi_DrawScrolledBgTextByMap(); /* extern */
-M2C_UNK Wifi_DrawScrolledBgTextByIndex(); /* extern */
-s32 Wifi_DrawSpriteTextGroup8(); /* extern */
-s32 Wifi_DrawSpriteTextGroup22(); /* extern */
-s32 Wifi_DrawSpriteTextGroup23(); /* extern */
-s32 Wifi_DrawSpriteTextGroup24(); /* extern */
-M2C_UNK Wifi_DrawBgTextGroup24(); /* extern */
-M2C_UNK Wifi_DrawBgTextGroup25(); /* extern */
-M2C_UNK Wifi_DrawBgString(); /* extern */
-u32 Wifi_DrawPlayerName(); /* extern */
-M2C_UNK Wifi_BuildPreviewSprites(); /* extern */
-M2C_UNK Wifi_DrawList5Row();     /* extern */
-M2C_UNK Wifi_DrawList3Row();     /* extern */
-M2C_UNK Wifi_DrawList4Row();     /* extern */
-M2C_UNK Wifi_DrawRewardRows();      /* extern */
-M2C_UNK Wifi_DrawScrollingPageScreen();                      /* extern */
-M2C_UNK Wifi_DrawMainScreenByMode();                      /* extern */
-M2C_UNK Wifi_DrawSubScreenByMode();                      /* extern */
-M2C_UNK Wifi_ClearFlagForMode();                   /* extern */
-typedef struct {
-    s16 unk_0;
-    u8 unk_2[0x2];
-    s32 unk_4;
-    u8 unk_8[0x18];
-    s32 unk_20;
-} T_data_ov122_0205ea24;
-typedef struct {
-    u8 unk_0[0x88];
-    s16 unk_88;
-    u16 unk_8A;
-} T_data_ov122_02060620;
+s32 MIi_CpuClear16();
+s32 MIi_CpuClear32();
+s32 MIi_CpuCopy16();
+s32 MIi_CpuCopy32();
+s32 *G2_GetBG0ScrPtr();
+s32 *G2S_GetBG0ScrPtr();
+s32 *G2_GetBG1ScrPtr();
+s32 *G2S_GetBG1ScrPtr();
+s32 G2_GetBG0CharPtr();
+void VBlankIntrWaitInGame();
+s32 Wifi_BuildRewardList();
+s32 Wifi_CopyRankingPageEntries();
+s32 Wifi_BuildRecordList5();
+s32 Wifi_BuildRecordList3();
+s32 Wifi_BuildRecordList4();
+s32 Wifi_LoadPreviewAnim();
+s32 Wifi_DrawMessage();
+s32 Wifi_DrawSpriteMessage();
+s32 Wifi_DrawScrolledBgTextByMap();
+s32 Wifi_DrawScrolledBgTextByIndex();
+s32 Wifi_DrawSpriteTextGroup8();
+s32 Wifi_DrawSpriteTextGroup22();
+s32 Wifi_DrawSpriteTextGroup23();
+s32 Wifi_DrawSpriteTextGroup24();
+s32 Wifi_DrawBgTextGroup24();
+s32 Wifi_DrawBgTextGroup25();
+s32 Wifi_DrawBgString();
+u32 Wifi_DrawPlayerName();
+s32 Wifi_BuildPreviewSprites();
+s32 Wifi_DrawList5Row();
+s32 Wifi_DrawList3Row();
+s32 Wifi_DrawList4Row();
+s32 Wifi_DrawRewardRows();
+s32 Wifi_DrawScrollingPageScreen();
+s32 Wifi_DrawMainScreenByMode();
+s32 Wifi_DrawSubScreenByMode();
+s32 Wifi_ClearFlagForMode();
 typedef struct {
     u8 unk_0[0xCC];
-    u8 unk_CC;
-} T_data_ov122_0205ead8;
-typedef struct {
-    u8 unk_0[0x88];
-    s16 unk_88;
-    u16 unk_8A;
-} T_data_ov122_0205fe80;
-typedef union {
-    struct {
-        u32 lo : 8;
-        u32 rest : 24;
-    } b;
-    u32 w;
-} U0;
-typedef struct {
-    U0 a;
-    u32 w4;
-} E8;
-extern E8 data_ov122_0205dcac[];
-extern s32 data_ov122_0205ea20;
-extern T_data_ov122_0205ea24 data_ov122_0205ea24;
-extern T_data_ov122_0205ead8 data_ov122_0205ead8;
-extern M2C_UNK data_ov122_0205f4c8;
-extern M2C_UNK data_ov122_0205fc68;
-extern T_data_ov122_0205fe80 data_ov122_0205fe80;
-extern M2C_UNK data_ov122_02060408;
-extern T_data_ov122_02060620 data_ov122_02060620;
-extern u8 data_ov122_020606c0;
+    u8 flags_CC;
+} RankingRowsView;
+extern WifiListWork sWifiListWork;
+extern RankingRowsView sWifiRankingRows;
+extern M2C_UNK sWifiRankingHeaderSprites;
+extern M2C_UNK sWifiList4HeaderSprites;
+extern WifiList4Tail sWifiList4Tail;
+extern M2C_UNK sWifiList3HeaderSprites;
+extern u8 sWifiOnlineData;
 extern M2C_UNK data_ov122_020606d0;
 extern M2C_UNK data_ov122_02060704;
-extern M2C_UNK data_ov122_02061504;
-extern M2C_UNK data_ov122_02061974;
+extern WifiWork sWifiWork;
+extern M2C_UNK sWifiNoticeTextSprites;
 extern M2C_UNK data_ov122_020619d4;
-extern M2C_UNK data_ov122_02061d94;
-extern M2C_UNK data_ov122_02062274;
+extern M2C_UNK sWifiSubTextSprites;
+extern M2C_UNK sWifiHeaderTextSprites;
 
 typedef struct {
     u32 unk_0;
-    u8 data[0x14];
-    u16 unk_18;
+    u8 chars[0x14];
+    u16 length;
     u8 pad[0x36];
-} Msg50;
+} PlayerNameEntry;
 
 typedef struct {
     u8 b[0x60];
-} Buf60;
+} TextSpriteRow;
 void Wifi_EnterScreenMode(void) {
-    s32 k = 0x5a4;
-    Msg50 msgA;
-    Msg50 msgB;
-    Msg50 msgC;
-    u8 *var_r8;
-    u8 *var_r8_2;
-    u8 *var_r9_3;
-    u8 *var_r9_4;
-    s32 temp_r1;
-    s32 temp_r1_2;
-    s32 temp_r3;
-    s32 temp_r3_2;
-    s32 temp_r4;
-    s32 temp_r4_2;
-    s32 temp_r4_3;
-    s32 temp_r5_2;
-    s32 temp_r8;
-    u8 *var_r9_2;
-    s32 var_r10_3;
-    s32 var_r10_4;
-    s32 var_r4;
-    s32 var_r7;
-    s32 var_r7_2;
-    s32 var_r7_3;
-    s32 var_r9;
-    u32 temp_r0;
-    u32 temp_r0_2;
-    u32 temp_r0_3;
-    u32 var_r0;
-    u32 var_r0_2;
-    u8 *var_r10;
-    s32 var_r10_2;
-    u8 temp_r2;
-    u8 temp_r2_2;
-    u32 temp_r5;
-    E8 *tbl;
+    s32 objBaseTile = 0x5a4;
+    PlayerNameEntry unusedEntry;
+    PlayerNameEntry nameEntryB;
+    PlayerNameEntry nameEntryC;
+    u8 *rankRow;
+    u8 *rankRow2;
+    u8 *nameSprites;
+    u8 *nameSprites2;
+    s32 vramOffset3;
+    s32 vramOffset4;
+    s32 vramOffset;
+    s32 vramOffset2;
+    s32 firstTile;
+    s32 firstTile2;
+    s32 firstTile3;
+    s32 copySize;
+    s32 mapIndex;
+    u8 *onlineData2;
+    s32 rowNo;
+    s32 rowNo2;
+    s32 messageNo;
+    s32 row;
+    s32 row2;
+    s32 row3;
+    s32 i;
+    u32 textTileNo;
+    u32 state2;
+    u32 isDrawn;
+    u32 isUsed;
+    u32 isUsed2;
+    u8 *onlineData;
+    s32 slot;
+    u8 mapId;
+    u8 mapId2;
+    u32 textNo;
+    WifiMapMessage *mapTable;
 
     VBlankIntrWaitInGame();
-    *(s32 *) 0x04000010 = 0;
-    Wifi_ClearFlagForMode(M2C_FIELD(&data_ov122_02061504, u32 *, 0xDD4));
-    M2C_FIELD(&data_ov122_02061504, s32 *, 0)     = 1;
-    M2C_FIELD(&data_ov122_02061504, s32 *, 4)     = 1;
-    M2C_FIELD(&data_ov122_02061504, s32 *, 8)     = k;
-    M2C_FIELD(&data_ov122_02061504, s32 *, 0xC)   = k;
-    M2C_FIELD(&data_ov122_02061504, s32 *, 0xDE0) = (s32) (M2C_FIELD(&data_ov122_02061504, s32 *, 0xDE0) & ~0x20);
-    switch ((u32) M2C_FIELD(&data_ov122_02061504, u32 *, 0xDD4)) { /* switch 1; irregular */
-        case 0x40000000:                                /* switch 1 */
-        case 0x20000000:                                /* switch 1 */
-        case 0x1000000:                                 /* switch 1 */
+    *(s32 *) REG_BG0OFS_ADDR = 0;
+    Wifi_ClearFlagForMode(sWifiWork.screenMode);
+    sWifiWork.bgTileMain  = 1;
+    sWifiWork.bgTileSub   = 1;
+    sWifiWork.objTileMain = objBaseTile;
+    sWifiWork.objTileSub  = objBaseTile;
+    sWifiWork.bits_DE0 &= ~0x20;
+    switch (sWifiWork.screenMode) {
+/* switch 1; irregular */
+        case 0x40000000:
+/* switch 1 */
+        case 0x20000000:
+/* switch 1 */
+        case 0x1000000:
+/* switch 1 */
         case 0x800000:
-        case 0x400000:                                  /* switch 1 */
-        case 0x1:                                       /* switch 1 */
+        case 0x400000:
+/* switch 1 */
+        case 0x1:
+/* switch 1 */
             MIi_CpuClear16(0, G2_GetBG0ScrPtr(), 0x800);
-            MIi_CpuCopy16(M2C_FIELD(&data_ov122_02061504, M2C_UNK **, 0xE24), G2_GetBG1ScrPtr(), 0x800);
-            switch (M2C_FIELD(&data_ov122_02061504, u32 *, 0xE30)) { /* switch 2 */
-                default:                                    /* switch 2 */
+            MIi_CpuCopy16(sWifiWork.screenMaps[12], G2_GetBG1ScrPtr(), 0x800);
+            switch (sWifiWork.messageBoxType) {
+/* switch 2 */
+                default:
+/* switch 2 */
                     break;
-                case 0:                                     /* switch 2 */
-                    Wifi_DrawMessage(2, 6, M2C_FIELD(&data_ov122_02061504, s32 *, 0xE34), 0, 0, 0);
+                case 0:
+/* switch 2 */
+                    Wifi_DrawMessage(2, 6, sWifiWork.mode, 0, 0, 0);
                     return;
-                case 1:                                     /* switch 2 */
-                    Wifi_DrawScrolledBgTextByMap(2, 6, M2C_FIELD(&data_ov122_02061504, s32 *, 0xE34) + 0x32, 0, 0, 0);
+                case 1:
+/* switch 2 */
+                    Wifi_DrawScrolledBgTextByMap(2, 6, sWifiWork.mode + 0x32, 0, 0, 0);
                     return;
-                case 2:                                     /* switch 2 */
-                    M2C_FIELD(&data_ov122_02061504, s32 *, 0xDE0) =
-                        (s32) (M2C_FIELD(&data_ov122_02061504, s32 *, 0xDE0) | 0x20);
-                    Wifi_DrawScrolledBgTextByIndex(2, 6, M2C_FIELD(&data_ov122_02061504, s32 *, 0xE34), 0, 0, 0);
+                case 2:
+/* switch 2 */
+                    sWifiWork.bits_DE0 = (s32) (sWifiWork.bits_DE0 | 0x20);
+                    Wifi_DrawScrolledBgTextByIndex(2, 6, sWifiWork.mode, 0, 0, 0);
                     Wifi_DrawMessage(0xF, 0x10, 0x40, 0, 0, 0);
                     return;
-                case 3:                                     /* switch 2 */
-                    Wifi_DrawScrolledBgTextByIndex(2, 6, M2C_FIELD(&data_ov122_02061504, s32 *, 0xE34), 0, 0, 0);
+                case 3:
+/* switch 2 */
+                    Wifi_DrawScrolledBgTextByIndex(2, 6, sWifiWork.mode, 0, 0, 0);
                     return;
-                case 4:                                     /* switch 2 */
-                    MIi_CpuCopy16(M2C_FIELD(&data_ov122_02061504, M2C_UNK **, 0xDF8), G2_GetBG1ScrPtr(), 0x800);
-                    Wifi_DrawMessage(2, 7, M2C_FIELD(&data_ov122_02061504, s32 *, 0xE34), 0, 0, 0);
-                    M2C_FIELD(&data_ov122_02061504, s32 *, 0xDD0) = Wifi_DrawSpriteMessage(
-                        0x44, 0x10, M2C_FIELD(&data_ov122_02061504, s32 *, 0xE38), 0, 0, &data_ov122_02062274);
+                case 4:
+/* switch 2 */
+                    MIi_CpuCopy16(sWifiWork.screenMaps[1], G2_GetBG1ScrPtr(), 0x800);
+                    Wifi_DrawMessage(2, 7, sWifiWork.mode, 0, 0, 0);
+                    sWifiWork.headerTextTile =
+                        Wifi_DrawSpriteMessage(0x44, 0x10, sWifiWork.noticeMessageId, 0, 0, &sWifiHeaderTextSprites);
                     return;
-                case 5:                                     /* switch 2 */
-                    MIi_CpuCopy16(M2C_FIELD(&data_ov122_02061504, M2C_UNK **, 0xDF8), G2_GetBG1ScrPtr(), 0x800);
-                    Wifi_DrawMessage(2, 7, M2C_FIELD(&data_ov122_02061504, s32 *, 0xE34), 0, 0, 0);
-                    M2C_FIELD(&data_ov122_02061504, s32 *, 0xDD0) = Wifi_DrawSpriteMessage(
-                        0x44, 0x10, M2C_FIELD(&data_ov122_02061504, s32 *, 0xE38), 0, 0, &data_ov122_02062274);
+                case 5:
+/* switch 2 */
+                    MIi_CpuCopy16(sWifiWork.screenMaps[1], G2_GetBG1ScrPtr(), 0x800);
+                    Wifi_DrawMessage(2, 7, sWifiWork.mode, 0, 0, 0);
+                    sWifiWork.headerTextTile =
+                        Wifi_DrawSpriteMessage(0x44, 0x10, sWifiWork.noticeMessageId, 0, 0, &sWifiHeaderTextSprites);
                     return;
-                case 6:                                     /* switch 2 */
-                    MIi_CpuCopy16(M2C_FIELD(&data_ov122_02061504, M2C_UNK **, 0xDF8), G2_GetBG1ScrPtr(), 0x800);
-                    Wifi_DrawBgString(2, 7, M2C_FIELD(&data_ov122_02061504, s32 *, 0xDF0), 0, 0);
-                    M2C_FIELD(&data_ov122_02061504, s32 *, 0xDD0) = Wifi_DrawSpriteMessage(
-                        0x44, 0x10, M2C_FIELD(&data_ov122_02061504, s32 *, 0xE38), 0, 0, &data_ov122_02062274);
+                case 6:
+/* switch 2 */
+                    MIi_CpuCopy16(sWifiWork.screenMaps[1], G2_GetBG1ScrPtr(), 0x800);
+                    Wifi_DrawBgString(2, 7, sWifiWork.noticeValue, 0, 0);
+                    sWifiWork.headerTextTile =
+                        Wifi_DrawSpriteMessage(0x44, 0x10, sWifiWork.noticeMessageId, 0, 0, &sWifiHeaderTextSprites);
                     return;
-                case 7:                                     /* switch 2 */
-                    MIi_CpuCopy16(M2C_FIELD(&data_ov122_02061504, M2C_UNK **, 0xDF8), G2_GetBG1ScrPtr(), 0x800);
-                    Wifi_DrawBgString(2, 7, M2C_FIELD(&data_ov122_02061504, s32 *, 0xDF0), 0, 0);
-                    M2C_FIELD(&data_ov122_02061504, s32 *, 0xDD0) = Wifi_DrawSpriteMessage(
-                        0x44, 0x10, M2C_FIELD(&data_ov122_02061504, s32 *, 0xE38), 0, 0, &data_ov122_02062274);
+                case 7:
+/* switch 2 */
+                    MIi_CpuCopy16(sWifiWork.screenMaps[1], G2_GetBG1ScrPtr(), 0x800);
+                    Wifi_DrawBgString(2, 7, sWifiWork.noticeValue, 0, 0);
+                    sWifiWork.headerTextTile =
+                        Wifi_DrawSpriteMessage(0x44, 0x10, sWifiWork.noticeMessageId, 0, 0, &sWifiHeaderTextSprites);
                     return;
-                case 8:                                     /* switch 2 */
+                case 8:
+/* switch 2 */
                     MIi_CpuClear16(0, G2S_GetBG0ScrPtr(), 0x800);
                     MIi_CpuClear16(0, G2S_GetBG1ScrPtr(), 0x800);
-                    MIi_CpuCopy16(M2C_FIELD(&data_ov122_02061504, M2C_UNK **, 0xDF8), G2_GetBG1ScrPtr(), 0x800);
-                    Wifi_DrawMessage(5, 7, M2C_FIELD(&data_ov122_02061504, s32 *, 0xE34), 0, 0, 0);
-                    M2C_FIELD(&data_ov122_02061504, s32 *, 0xDD0) = Wifi_DrawSpriteMessage(
-                        0x44, 0x10, M2C_FIELD(&data_ov122_02061504, s32 *, 0xE38), 0, 0, &data_ov122_02062274);
+                    MIi_CpuCopy16(sWifiWork.screenMaps[1], G2_GetBG1ScrPtr(), 0x800);
+                    Wifi_DrawMessage(5, 7, sWifiWork.mode, 0, 0, 0);
+                    sWifiWork.headerTextTile =
+                        Wifi_DrawSpriteMessage(0x44, 0x10, sWifiWork.noticeMessageId, 0, 0, &sWifiHeaderTextSprites);
                     return;
             }
             break;
-        case 0x2:                                       /* switch 1 */
+        case 0x2:
+/* switch 1 */
             MIi_CpuClear16(0, G2_GetBG0ScrPtr(), 0x800);
-            MIi_CpuCopy16(M2C_FIELD(&data_ov122_02061504, M2C_UNK **, 0xE00), G2_GetBG1ScrPtr(), 0x800);
+            MIi_CpuCopy16(sWifiWork.screenMaps[3], G2_GetBG1ScrPtr(), 0x800);
             Wifi_DrawScrolledBgTextByMap(2, 6, 0x39, 0, 0, 0);
             return;
-        case 0x4:                                       /* switch 1 */
+        case 0x4:
+/* switch 1 */
             MIi_CpuClear16(0, G2_GetBG0ScrPtr(), 0x800);
-            MIi_CpuCopy16(M2C_FIELD(&data_ov122_02061504, M2C_UNK **, 0xE00), G2_GetBG1ScrPtr(), 0x800);
-            switch (M2C_FIELD(&data_ov122_02061504, u32 *, 0xE30)) { /* switch 3; irregular */
-                case 0:                                     /* switch 3 */
-                    Wifi_DrawMessage(2, 6, M2C_FIELD(&data_ov122_02061504, s32 *, 0xE34), 1, 0, 0);
+            MIi_CpuCopy16(sWifiWork.screenMaps[3], G2_GetBG1ScrPtr(), 0x800);
+            switch (sWifiWork.messageBoxType) {
+/* switch 3; irregular */
+                case 0:
+/* switch 3 */
+                    Wifi_DrawMessage(2, 6, sWifiWork.mode, 1, 0, 0);
                     return;
-                case 1:                                     /* switch 3 */
-                    Wifi_DrawScrolledBgTextByMap(2, 6, M2C_FIELD(&data_ov122_02061504, s32 *, 0xE34) + 0x32, 1, 0, 0);
+                case 1:
+/* switch 3 */
+                    Wifi_DrawScrolledBgTextByMap(2, 6, sWifiWork.mode + 0x32, 1, 0, 0);
                     return;
-                case 2:                                     /* switch 3 */
-                    Wifi_DrawScrolledBgTextByIndex(2, 6, M2C_FIELD(&data_ov122_02061504, s32 *, 0xE34), 1, 0, 0);
+                case 2:
+/* switch 3 */
+                    Wifi_DrawScrolledBgTextByIndex(2, 6, sWifiWork.mode, 1, 0, 0);
                     return;
             }
             break;
-        case 0x200000:                                  /* switch 1 */
-        case 0x100000:                                  /* switch 1 */
+        case 0x200000:
+/* switch 1 */
+        case 0x100000:
+/* switch 1 */
             MIi_CpuClear16(0, G2_GetBG0ScrPtr(), 0x800);
-            MIi_CpuCopy16(M2C_FIELD(&data_ov122_02061504, M2C_UNK **, 0xE24), G2_GetBG1ScrPtr(), 0x800);
-            Wifi_DrawMessage(4, 6, M2C_FIELD(&data_ov122_02061504, s32 *, 0xE34), 1, 0, 0);
+            MIi_CpuCopy16(sWifiWork.screenMaps[12], G2_GetBG1ScrPtr(), 0x800);
+            Wifi_DrawMessage(4, 6, sWifiWork.mode, 1, 0, 0);
             return;
-        case 0x8:                                       /* switch 1 */
+        case 0x8:
+/* switch 1 */
             MIi_CpuClear16(0, G2_GetBG0ScrPtr(), 0x800);
-            MIi_CpuCopy16(M2C_FIELD(&data_ov122_02061504, M2C_UNK **, 0xDF8), G2_GetBG1ScrPtr(), 0x800);
+            MIi_CpuCopy16(sWifiWork.screenMaps[1], G2_GetBG1ScrPtr(), 0x800);
             Wifi_DrawMessage(3, 7, 0x71, 1, 0, 0);
-            M2C_FIELD(&data_ov122_02061504, s32 *, 0xDD0) =
-                Wifi_DrawSpriteMessage(0x44, 0x10, 0x80, 0, 0, &data_ov122_02062274);
-            M2C_FIELD(&data_ov122_02061504, s32 *, 0xD40) =
-                Wifi_DrawSpriteMessage(0x44, 0x18, 0x76, 0, (M2C_UNK *) 1, &data_ov122_02061d94);
-            MIi_CpuCopy16(M2C_FIELD(&data_ov122_02061504, M2C_UNK **, 0xE18), G2S_GetBG1ScrPtr(), 0x800);
-            var_r10 = &data_ov122_020606c0;
-            var_r9  = 0;
+            sWifiWork.headerTextTile = Wifi_DrawSpriteMessage(0x44, 0x10, 0x80, 0, 0, &sWifiHeaderTextSprites);
+            sWifiWork.textTile12     = Wifi_DrawSpriteMessage(0x44, 0x18, 0x76, 0, (s32 *) 1, &sWifiSubTextSprites);
+            MIi_CpuCopy16(sWifiWork.screenMaps[9], G2S_GetBG1ScrPtr(), 0x800);
+            onlineData = &sWifiOnlineData;
+            i          = 0;
             do {
-                temp_r2 = *var_r10;
-                if (temp_r2 != 0) {
-                    M2C_FIELD((&data_ov122_02061504 + var_r9), s32 *, 0xD44) =
-                        Wifi_DrawSpriteTextGroup22(0x38, 0, data_ov122_0205dcac[(temp_r2 - 0x32)].a.b.lo, 4, (M2C_UNK *) 1,
-                                                   (s32) & ((Buf60 *) &data_ov122_02061d94)[var_r9 + 1]);
+                mapId = *onlineData;
+                if (mapId != 0) {
+                    M2C_FIELD((&(*(M2C_UNK *) &sWifiWork) + i), s32 *, 0xD44) =
+                        Wifi_DrawSpriteTextGroup22(0x38, 0, gWifiMapMessageTable[(mapId - 0x32)].nameMessage, 4, (s32 *) 1,
+                                                   (s32) & ((TextSpriteRow *) &sWifiSubTextSprites)[i + 1]);
                 }
-                var_r10 += 1;
-                var_r9 += 1;
-            } while (var_r9 < 5);
+                onlineData += 1;
+                i += 1;
+            } while (i < 5);
             return;
-        case 0x10:                                      /* switch 1 */
+        case 0x10:
+/* switch 1 */
             MIi_CpuClear16(0, G2_GetBG0ScrPtr(), 0x800);
-            MIi_CpuCopy16(M2C_FIELD(&data_ov122_02061504, M2C_UNK **, 0xDF8), G2_GetBG1ScrPtr(), 0x800);
+            MIi_CpuCopy16(sWifiWork.screenMaps[1], G2_GetBG1ScrPtr(), 0x800);
             Wifi_DrawMessage(8, 7, 0x8B, 1, 0, 0);
-            M2C_FIELD(&data_ov122_02061504, s32 *, 0xDD0) =
-                Wifi_DrawSpriteMessage(0x44, 0x10, 0x80, 0, 0, &data_ov122_02062274);
+            sWifiWork.headerTextTile = Wifi_DrawSpriteMessage(0x44, 0x10, 0x80, 0, 0, &sWifiHeaderTextSprites);
             return;
-        case 0x20:                                      /* switch 1 */
+        case 0x20:
+/* switch 1 */
             MIi_CpuClear16(0, G2_GetBG0ScrPtr(), 0x800);
             MIi_CpuClear16(0, G2S_GetBG0ScrPtr(), 0x800);
             MIi_CpuClear16(0, G2S_GetBG1ScrPtr(), 0x800);
-            MIi_CpuCopy16(M2C_FIELD(&data_ov122_02061504, M2C_UNK **, 0xE20), G2_GetBG1ScrPtr(), 0x800);
+            MIi_CpuCopy16(sWifiWork.screenMaps[11], G2_GetBG1ScrPtr(), 0x800);
             Wifi_DrawMessage(3, 7, 0x75, 1, 0, 0);
-            M2C_FIELD(&data_ov122_02061504, s32 *, 0xDD0) =
-                Wifi_DrawSpriteMessage(0x44, 0x10, 0x7A, 0, 0, &data_ov122_02062274);
+            sWifiWork.headerTextTile = Wifi_DrawSpriteMessage(0x44, 0x10, 0x7A, 0, 0, &sWifiHeaderTextSprites);
             return;
-        case 0x40:                                      /* switch 1 */
+        case 0x40:
+/* switch 1 */
             MIi_CpuClear16(0, G2_GetBG0ScrPtr(), 0x800);
             MIi_CpuClear16(0, G2S_GetBG0ScrPtr(), 0x800);
             MIi_CpuClear16(0, G2S_GetBG1ScrPtr(), 0x800);
-            MIi_CpuCopy16(M2C_FIELD(&data_ov122_02061504, M2C_UNK **, 0xDF8), G2_GetBG1ScrPtr(), 0x800);
+            MIi_CpuCopy16(sWifiWork.screenMaps[1], G2_GetBG1ScrPtr(), 0x800);
             Wifi_DrawMessage(3, 7, 0x83, 1, 0, 0);
-            M2C_FIELD(&data_ov122_02061504, s32 *, 0xD14) = Wifi_DrawSpriteTextGroup24(
-                0x30, 0x50, (u32) M2C_FIELD(&data_ov122_020606c0, u32 *, 8) >> 0x10, 0, 0, &data_ov122_02061974);
+            sWifiWork.textTile1 = Wifi_DrawSpriteTextGroup24(0x30, 0x50, (u32) M2C_FIELD(&sWifiOnlineData, u32 *, 8) >> 0x10,
+                                                             0, 0, &sWifiNoticeTextSprites);
             Wifi_DrawMessage(3, 0xD, 0x84, 1, 0, 0);
-            M2C_FIELD(&data_ov122_02061504, s32 *, 0xDD0) =
-                Wifi_DrawSpriteMessage(0x44, 0x10, 0x7A, 0, 0, &data_ov122_02062274);
+            sWifiWork.headerTextTile = Wifi_DrawSpriteMessage(0x44, 0x10, 0x7A, 0, 0, &sWifiHeaderTextSprites);
             return;
-        case 0x80:                                      /* switch 1 */
+        case 0x80:
+/* switch 1 */
             MIi_CpuClear16(0, G2_GetBG0ScrPtr(), 0x800);
             MIi_CpuClear16(0, G2S_GetBG0ScrPtr(), 0x800);
             MIi_CpuClear16(0, G2S_GetBG1ScrPtr(), 0x800);
-            MIi_CpuCopy16(M2C_FIELD(&data_ov122_02061504, M2C_UNK **, 0xDF8), G2_GetBG1ScrPtr(), 0x800);
-            temp_r0 = (u32) (M2C_FIELD(&data_ov122_02061504, s32 *, 0xDE0) << 0x16) >> 0x1E;
-            switch (temp_r0) {                          /* switch 4; irregular */
-                case 1:                                     /* switch 4 */
-                    var_r4 = 0x6F;
+            MIi_CpuCopy16(sWifiWork.screenMaps[1], G2_GetBG1ScrPtr(), 0x800);
+            textTileNo = GET_BITS(sWifiWork.bits_DE0, 8, 2);
+            switch (textTileNo) {
+/* switch 4; irregular */
+                case 1:
+/* switch 4 */
+                    messageNo = 0x6F;
                     break;
-                case 0:                                     /* switch 4 */
-                    var_r4 = 0x85;
+                case 0:
+/* switch 4 */
+                    messageNo = 0x85;
                     break;
             }
-            Wifi_DrawMessage(3, 7, var_r4, 1, 0, 0);
-            M2C_FIELD(&data_ov122_02061504, s32 *, 0xD14) = Wifi_DrawSpriteTextGroup8(
-                0x30, 0x50, (u16) M2C_FIELD(&data_ov122_020606c0, u32 *, 0xC), 0, 0, &data_ov122_02061974);
+            Wifi_DrawMessage(3, 7, messageNo, 1, 0, 0);
+            sWifiWork.textTile1 = Wifi_DrawSpriteTextGroup8(0x30, 0x50, (u16) M2C_FIELD(&sWifiOnlineData, u32 *, 0xC), 0, 0,
+                                                            &sWifiNoticeTextSprites);
             Wifi_DrawMessage(3, 0xD, 0x74, 1, 0, 0);
-            M2C_FIELD(&data_ov122_02061504, s32 *, 0xDD0) =
-                Wifi_DrawSpriteMessage(0x44, 0x10, 0x7A, 0, 0, &data_ov122_02062274);
+            sWifiWork.headerTextTile = Wifi_DrawSpriteMessage(0x44, 0x10, 0x7A, 0, 0, &sWifiHeaderTextSprites);
             return;
-        case 0x100:                                     /* switch 1 */
+        case 0x100:
+/* switch 1 */
             MIi_CpuClear16(0, G2_GetBG0ScrPtr(), 0x800);
             MIi_CpuClear16(0, G2S_GetBG0ScrPtr(), 0x800);
             MIi_CpuClear16(0, G2S_GetBG1ScrPtr(), 0x800);
-            MIi_CpuCopy16(M2C_FIELD(&data_ov122_02061504, M2C_UNK **, 0xDF8), G2_GetBG1ScrPtr(), 0x800);
-            temp_r0_2 = (u32) (M2C_FIELD(&data_ov122_02061504, s32 *, 0xDE0) << 0x16) >> 0x1E;
-            switch (temp_r0_2) {                        /* switch 5; irregular */
-                case 1:                                     /* switch 5 */
-                    var_r4 = 0x70;
+            MIi_CpuCopy16(sWifiWork.screenMaps[1], G2_GetBG1ScrPtr(), 0x800);
+            state2 = GET_BITS(sWifiWork.bits_DE0, 8, 2);
+            switch (state2) {
+/* switch 5; irregular */
+                case 1:
+/* switch 5 */
+                    messageNo = 0x70;
                     break;
-                case 0:                                     /* switch 5 */
-                    var_r4 = 0x73;
+                case 0:
+/* switch 5 */
+                    messageNo = 0x73;
                     break;
             }
-            temp_r5 = data_ov122_0205dcac[(((u32) M2C_FIELD(&data_ov122_020606c0, u32 *, 0xC) >> 0x10) - 0x32)].a.b.lo;
-            Wifi_DrawMessage(3, 7, var_r4, 1, 0, 0);
-            M2C_FIELD(&data_ov122_02061504, s32 *, 0xD14) =
-                Wifi_DrawSpriteTextGroup22(0x2E, 0x50, temp_r5, 0, 0, &data_ov122_02061974);
+            textNo = gWifiMapMessageTable[(((u32) M2C_FIELD(&sWifiOnlineData, u32 *, 0xC) >> 0x10) - 0x32)].nameMessage;
+            Wifi_DrawMessage(3, 7, messageNo, 1, 0, 0);
+            sWifiWork.textTile1 = Wifi_DrawSpriteTextGroup22(0x2E, 0x50, textNo, 0, 0, &sWifiNoticeTextSprites);
             Wifi_DrawMessage(3, 0xD, 0x74, 1, 0, 0);
-            M2C_FIELD(&data_ov122_02061504, s32 *, 0xDD0) =
-                Wifi_DrawSpriteMessage(0x44, 0x10, 0x7A, 0, 0, &data_ov122_02062274);
+            sWifiWork.headerTextTile = Wifi_DrawSpriteMessage(0x44, 0x10, 0x7A, 0, 0, &sWifiHeaderTextSprites);
             return;
-        case 0x200:                                     /* switch 1 */
+        case 0x200:
+/* switch 1 */
             MIi_CpuClear16(0, G2_GetBG0ScrPtr(), 0x800);
             MIi_CpuClear16(0, G2S_GetBG0ScrPtr(), 0x800);
             MIi_CpuClear16(0, G2S_GetBG1ScrPtr(), 0x800);
-            MIi_CpuCopy16(M2C_FIELD(&data_ov122_02061504, M2C_UNK **, 0xDF4), G2_GetBG1ScrPtr(), 0x800);
+            MIi_CpuCopy16(sWifiWork.screenMaps[0], G2_GetBG1ScrPtr(), 0x800);
             Wifi_DrawMessage(7, 8, 9, 1, 0, 0);
-            M2C_FIELD(&data_ov122_02061504, s32 *, 0xDD0) =
-                Wifi_DrawSpriteMessage(0x38, 0x10, 0x81, 0, 0, &data_ov122_02062274);
+            sWifiWork.headerTextTile = Wifi_DrawSpriteMessage(0x38, 0x10, 0x81, 0, 0, &sWifiHeaderTextSprites);
             return;
-        case 0x400:                                     /* switch 1 */
+        case 0x400:
+/* switch 1 */
             MIi_CpuClear16(0, G2_GetBG0ScrPtr(), 0x800);
-            MIi_CpuCopy16(M2C_FIELD(&data_ov122_02061504, M2C_UNK **, 0xE10), G2_GetBG1ScrPtr(), 0x800);
-            M2C_FIELD(&data_ov122_02061504, s32 *, 0xDD0) =
-                Wifi_DrawSpriteMessage(0x44, 0x10, 0x77, 0, 0, &data_ov122_02062274);
+            MIi_CpuCopy16(sWifiWork.screenMaps[7], G2_GetBG1ScrPtr(), 0x800);
+            sWifiWork.headerTextTile = Wifi_DrawSpriteMessage(0x44, 0x10, 0x77, 0, 0, &sWifiHeaderTextSprites);
             return;
-        case 0x800:                                     /* switch 1 */
+        case 0x800:
+/* switch 1 */
             MIi_CpuClear16(0, G2S_GetBG0ScrPtr(), 0x800);
-            MIi_CpuCopy16(M2C_FIELD(&data_ov122_02061504, M2C_UNK **, 0xE14), G2S_GetBG1ScrPtr(), 0x800);
-            *(s32 *) 0x04001010 = 0x01FE0000;
-            Wifi_DrawBgTextGroup24(4, 3, (u16) M2C_FIELD(&data_ov122_020606c0, s32 *, 0x3C), 4, 1);
+            MIi_CpuCopy16(sWifiWork.screenMaps[8], G2S_GetBG1ScrPtr(), 0x800);
+            *(s32 *) REG_DB_BG0OFS_ADDR = 0x01FE0000;
+            Wifi_DrawBgTextGroup24(4, 3, (u16) M2C_FIELD(&sWifiOnlineData, s32 *, 0x3C), 4, 1);
             Wifi_DrawMessage(4, 0xA, 0x87, 4, 1, 0);
             Wifi_DrawMessage(4, 0xD, 0x88, 4, 1, 0);
             Wifi_DrawMessage(4, 0x12, 0x89, 4, 1, 0);
-            MIi_CpuCopy16(&data_ov122_020606d0, msgA.data, 0x14);
-            msgA.unk_18 = M2C_FIELD(&data_ov122_020606c0, u16 *, 0x24);
-            Wifi_DrawPlayerName(0x20, 0x33, &msgA, 2, 1, &data_ov122_02061d94, 0xC);
+            MIi_CpuCopy16(&data_ov122_020606d0, unusedEntry.chars, 0x14);
+            unusedEntry.length = M2C_FIELD(&sWifiOnlineData, u16 *, 0x24);
+            Wifi_DrawPlayerName(0x20, 0x33, &unusedEntry, 2, 1, &sWifiSubTextSprites, 0xC);
             return;
-        case 0x1000:                                    /* switch 1 */
+        case 0x1000:
+/* switch 1 */
             MIi_CpuClear16(0, G2_GetBG0ScrPtr(), 0x800);
-            MIi_CpuCopy16(M2C_FIELD(&data_ov122_02061504, M2C_UNK **, 0xE1C), G2_GetBG1ScrPtr(), 0x800);
-            M2C_FIELD(&data_ov122_02061504, s32 *, 0xDD0) =
-                Wifi_DrawSpriteMessage(0x44, 0x10, 0x86, 0, 0, &data_ov122_02062274);
-            Wifi_DrawBgString(
-                2, 7, ((s32 *) &data_ov122_02060704)[((u32) (M2C_FIELD(&data_ov122_02061504, s32 *, 0xDDC) << 0x10) >> 0x18)],
-                0, 0);
+            MIi_CpuCopy16(sWifiWork.screenMaps[10], G2_GetBG1ScrPtr(), 0x800);
+            sWifiWork.headerTextTile = Wifi_DrawSpriteMessage(0x44, 0x10, 0x86, 0, 0, &sWifiHeaderTextSprites);
+            Wifi_DrawBgString(2, 7, ((s32 *) &data_ov122_02060704)[GET_BITS(sWifiWork.inputFlags, 8, 8)], 0, 0);
             return;
-        case 0x2000:                                    /* switch 1 */
-            *(M2C_UNK *) 0x04000010 = 0x01FE0000;
-            temp_r8 =
-                ((u32) (M2C_FIELD((data_ov122_0205ea20 + (data_ov122_0205ea24.unk_0 * 0x14)), s32 *, 0x10) * 4) >> 0x18) -
+        case 0x2000:
+/* switch 1 */
+            *(s32 *) REG_BG0OFS_ADDR = 0x01FE0000;
+            mapIndex =
+                ((u32) (M2C_FIELD(((*(s32 *) &sWifiListWork) + (sWifiPreview.selectedRecord * 0x14)), s32 *, 0x10) * 4) >>
+                 0x18) -
                 0x32;
-            M2C_FIELD(&data_ov122_02061504, s32 *, 8) = 0x604;
+            sWifiWork.objTileMain = 0x604;
             MIi_CpuClear32(0, 0x06808000, 0x20);
-            temp_r0_3 = (u32) (data_ov122_0205ea24.unk_4 << 0xF) >> 0x1F;
-            if (temp_r0_3 == 0) {
-                MIi_CpuClear16(0, G2S_GetBG0ScrPtr(temp_r0_3), 0x800);
-                MIi_CpuCopy16(M2C_FIELD(&data_ov122_02061504, M2C_UNK **, 0xE18), G2S_GetBG1ScrPtr(), 0x800);
-                temp_r0   = Wifi_DrawSpriteMessage(0x44, 0x18, 0x76, 0, (M2C_UNK *) 1, &data_ov122_02061d94);
-                var_r9_2  = &data_ov122_020606c0;
-                var_r10_2 = 0;
-                M2C_FIELD(&data_ov122_02061504, s32 *, 0xD40) = temp_r0;
+            isDrawn = GET_BITS(sWifiPreview.bits_4, 16, 1);
+            if (isDrawn == 0) {
+                MIi_CpuClear16(0, G2S_GetBG0ScrPtr(isDrawn), 0x800);
+                MIi_CpuCopy16(sWifiWork.screenMaps[9], G2S_GetBG1ScrPtr(), 0x800);
+                textTileNo           = Wifi_DrawSpriteMessage(0x44, 0x18, 0x76, 0, (s32 *) 1, &sWifiSubTextSprites);
+                onlineData2          = &sWifiOnlineData;
+                slot                 = 0;
+                sWifiWork.textTile12 = textTileNo;
                 do {
-                    temp_r2_2 = M2C_FIELD(var_r9_2, u8 *, 0xCC);
-                    if (temp_r2_2 != 0) {
-                        M2C_FIELD((&data_ov122_02061504 + var_r10_2), s32 *, 0xD44) =
-                            Wifi_DrawSpriteTextGroup22(0x38, 0, data_ov122_0205dcac[(temp_r2_2 - 0x32)].a.b.lo, 4,
-                                                       (M2C_UNK *) 1, (s32) & ((Buf60 *) &data_ov122_02061d94)[var_r10_2 + 1]);
+                    mapId2 = M2C_FIELD(onlineData2, u8 *, 0xCC);
+                    if (mapId2 != 0) {
+                        M2C_FIELD((&(*(M2C_UNK *) &sWifiWork) + slot), s32 *, 0xD44) =
+                            Wifi_DrawSpriteTextGroup22(0x38, 0, gWifiMapMessageTable[(mapId2 - 0x32)].nameMessage, 4,
+                                                       (s32 *) 1, (s32) & ((TextSpriteRow *) &sWifiSubTextSprites)[slot + 1]);
                     }
-                    var_r10_2 += 1;
-                    var_r9_2 += 1;
-                } while (var_r10_2 < 5);
+                    slot += 1;
+                    onlineData2 += 1;
+                } while (slot < 5);
                 MIi_CpuClear16(0, G2_GetBG0ScrPtr(), 0x800);
-                MIi_CpuCopy16(M2C_FIELD(&data_ov122_02061504, M2C_UNK **, 0xE28), G2_GetBG1ScrPtr(), 0x800);
-                M2C_FIELD(&data_ov122_02061504, s32 *, 0xDD0) =
-                    Wifi_DrawSpriteMessage(0x44, 0x10, 0x7B, 0, 0, &data_ov122_02062274);
-                data_ov122_0205ea24.unk_4 = (s32) (data_ov122_0205ea24.unk_4 | 0x10000);
+                MIi_CpuCopy16(sWifiWork.screenMaps[13], G2_GetBG1ScrPtr(), 0x800);
+                sWifiWork.headerTextTile = Wifi_DrawSpriteMessage(0x44, 0x10, 0x7B, 0, 0, &sWifiHeaderTextSprites);
+                sWifiPreview.bits_4 |= 0x10000;
             }
             MIi_CpuClear32(0, 0x06810000, 0x1000);
-            tbl = data_ov122_0205dcac;
-            Wifi_DrawBgTextGroup25(3, 0x11, (u16) tbl[temp_r8].w4, 0, 8);
+            mapTable = gWifiMapMessageTable;
+            Wifi_DrawBgTextGroup25(3, 0x11, (u16) mapTable[mapIndex].descMessage, 0, 8);
             VBlankIntrWaitInGame();
             MIi_CpuCopy32(0x06810000, G2_GetBG0ScrPtr(), 0x1000);
-            temp_r5_2 = (M2C_FIELD(&data_ov122_02061504, s32 *, 0) - 1) << 5;
-            MIi_CpuCopy32(0x06808020, G2_GetBG0CharPtr() + 0x20, temp_r5_2);
-            M2C_FIELD(&data_ov122_02061504, s32 *, 8) = 0x624;
-            data_ov122_0205ea24.unk_20                = 0x624;
-            M2C_FIELD(&data_ov122_02061504, s32 *, 0xD14) =
-                Wifi_DrawSpriteTextGroup22(0x80, 0x5B, tbl[temp_r8].a.b.lo, 0, (M2C_UNK *) 8, (s32) &data_ov122_02061974);
-            M2C_FIELD(&data_ov122_02061504, s32 *, 0xD18) =
-                Wifi_DrawSpriteTextGroup23(0x98, 0x73, (u32) (tbl[temp_r8].a.w << 0x10) >> 0x18, 4, 8, &data_ov122_020619d4);
+            copySize = (sWifiWork.bgTileMain - 1) << 5;
+            MIi_CpuCopy32(0x06808020, G2_GetBG0CharPtr() + 0x20, copySize);
+            sWifiWork.objTileMain = 0x624;
+            sWifiPreview.textTile = 0x624;
+            sWifiWork.textTile1   = Wifi_DrawSpriteTextGroup22(0x80, 0x5B, mapTable[mapIndex].nameMessage, 0, (s32 *) 8,
+                                                               (s32) &sWifiNoticeTextSprites);
+            sWifiWork.textTile2   = Wifi_DrawSpriteTextGroup23(0x98, 0x73, GET_BITS(mapTable[mapIndex].messageIds, 8, 8), 4, 8,
+                                                               &data_ov122_020619d4);
             VBlankIntrWaitInGame();
-            Wifi_LoadPreviewAnim((u32) (tbl[temp_r8].a.w * 0x10) >> 0x18);
+            Wifi_LoadPreviewAnim((u32) (mapTable[mapIndex].messageIds * 0x10) >> 0x18);
             Wifi_BuildPreviewSprites(0x7F, 0x40, 1, 1);
-            temp_r3 = data_ov122_0205ea24.unk_20 << 5;
-            MIi_CpuCopy32(temp_r3 + 0x06808000, temp_r3 + 0x06400000,
-                          (M2C_FIELD(&data_ov122_02061504, s32 *, 8) - data_ov122_0205ea24.unk_20) << 5);
+            vramOffset = sWifiPreview.textTile << 5;
+            MIi_CpuCopy32(vramOffset + 0x06808000, vramOffset + 0x06400000,
+                          (sWifiWork.objTileMain - sWifiPreview.textTile) << 5);
             Wifi_DrawScrollingPageScreen();
             return;
-        case 0x4000:                                    /* switch 1 */
+        case 0x4000:
+/* switch 1 */
             Wifi_BuildRewardList();
             MIi_CpuClear16(0, G2_GetBG0ScrPtr(), 0x800);
-            MIi_CpuCopy16(M2C_FIELD(&data_ov122_02061504, M2C_UNK **, 0xDFC), G2_GetBG1ScrPtr(), 0x800);
-            M2C_FIELD(&data_ov122_02061504, s32 *, 0xDD0) =
-                Wifi_DrawSpriteMessage(0x44, 0x10, 0x7C, 0, 0, &data_ov122_02062274);
+            MIi_CpuCopy16(sWifiWork.screenMaps[2], G2_GetBG1ScrPtr(), 0x800);
+            sWifiWork.headerTextTile = Wifi_DrawSpriteMessage(0x44, 0x10, 0x7C, 0, 0, &sWifiHeaderTextSprites);
             Wifi_DrawRewardRows(0, 1);
             return;
-        case 0x8000:                                    /* switch 1 */
+        case 0x8000:
+/* switch 1 */
             Wifi_BuildRecordList5();
             MIi_CpuClear16(0, G2_GetBG0ScrPtr(), 0x800);
             MIi_CpuClear16(0, G2S_GetBG0ScrPtr(), 0x800);
             MIi_CpuClear16(0, G2S_GetBG1ScrPtr(), 0x800);
-            MIi_CpuCopy16(M2C_FIELD(&data_ov122_02061504, M2C_UNK **, 0xE0C), G2_GetBG1ScrPtr(), 0x800);
-            temp_r4 = M2C_FIELD(&data_ov122_02061504, s32 *, 8);
-            M2C_FIELD(&data_ov122_02061504, s32 *, 0xDD0) =
-                Wifi_DrawSpriteMessage(0x38, 0x10, 0x7E, 0, (M2C_UNK *) 8, &data_ov122_02062274);
-            var_r7 = 0;
+            MIi_CpuCopy16(sWifiWork.screenMaps[6], G2_GetBG1ScrPtr(), 0x800);
+            firstTile                = sWifiWork.objTileMain;
+            sWifiWork.headerTextTile = Wifi_DrawSpriteMessage(0x38, 0x10, 0x7E, 0, (s32 *) 8, &sWifiHeaderTextSprites);
+            row                      = 0;
             do {
-                Wifi_DrawList5Row(var_r7, 0, 8);
-                var_r7 += 1;
-            } while (var_r7 < 2);
-            M2C_FIELD(&data_ov122_02061504, s32 *, 8) = 0x72C;
-            Wifi_DrawSpriteMessage(0, 0, 0x8A, 0, (M2C_UNK *) 8, &data_ov122_0205f4c8);
+                Wifi_DrawList5Row(row, 0, 8);
+                row += 1;
+            } while (row < 2);
+            sWifiWork.objTileMain = 0x72C;
+            Wifi_DrawSpriteMessage(0, 0, 0x8A, 0, (s32 *) 8, &sWifiRankingHeaderSprites);
             VBlankIntrWaitInGame();
-            temp_r3_2 = temp_r4 << 5;
-            MIi_CpuCopy32(temp_r3_2 + 0x06808000, temp_r3_2 + 0x06400000,
-                          (M2C_FIELD(&data_ov122_02061504, s32 *, 8) - temp_r4) << 5);
-            M2C_FIELD(&data_ov122_02061504, s32 *, 0xDDC) = (s32) (M2C_FIELD(&data_ov122_02061504, s32 *, 0xDDC) | 0x02000000);
+            vramOffset2 = firstTile << 5;
+            MIi_CpuCopy32(vramOffset2 + 0x06808000, vramOffset2 + 0x06400000, (sWifiWork.objTileMain - firstTile) << 5);
+            sWifiWork.inputFlags = (s32) (sWifiWork.inputFlags | 0x02000000);
             Wifi_DrawMainScreenByMode();
             return;
-        case 0x10000:                                   /* switch 1 */
+        case 0x10000:
+/* switch 1 */
             Wifi_BuildRecordList3();
             MIi_CpuClear16(0, G2_GetBG0ScrPtr(), 0x800);
             MIi_CpuClear16(0, G2S_GetBG0ScrPtr(), 0x800);
             MIi_CpuClear16(0, G2S_GetBG1ScrPtr(), 0x800);
             Wifi_DrawSubScreenByMode();
-            temp_r4_2 = M2C_FIELD(&data_ov122_02061504, s32 *, 8);
-            M2C_FIELD(&data_ov122_02061504, s32 *, 0xDD0) =
-                Wifi_DrawSpriteMessage(0x38, 0x10, 0x8C, 0, (M2C_UNK *) 8, &data_ov122_02062274);
-            var_r7_2 = 0;
+            firstTile2               = sWifiWork.objTileMain;
+            sWifiWork.headerTextTile = Wifi_DrawSpriteMessage(0x38, 0x10, 0x8C, 0, (s32 *) 8, &sWifiHeaderTextSprites);
+            row2                     = 0;
             do {
-                Wifi_DrawList3Row(var_r7_2, 0, 8);
-                var_r7_2 += 1;
-            } while (var_r7_2 < 5);
-            M2C_FIELD(&data_ov122_02061504, s32 *, 8) = 0x7A4;
-            Wifi_DrawSpriteMessage(0, 0, 0x8A, 0, (M2C_UNK *) 8, &data_ov122_02060408);
+                Wifi_DrawList3Row(row2, 0, 8);
+                row2 += 1;
+            } while (row2 < 5);
+            sWifiWork.objTileMain = 0x7A4;
+            Wifi_DrawSpriteMessage(0, 0, 0x8A, 0, (s32 *) 8, &sWifiList3HeaderSprites);
             VBlankIntrWaitInGame();
-            MIi_CpuCopy16(M2C_FIELD(&data_ov122_02061504, M2C_UNK **, 0xE04), G2_GetBG1ScrPtr(), 0x800);
-            temp_r1 = temp_r4_2 << 5;
-            MIi_CpuCopy32(temp_r1 + 0x06808000, temp_r1 + 0x06400000,
-                          (M2C_FIELD(&data_ov122_02061504, s32 *, 8) - temp_r4_2) << 5);
-            M2C_FIELD(&data_ov122_02061504, s32 *, 0xDDC) = (s32) (M2C_FIELD(&data_ov122_02061504, s32 *, 0xDDC) | 0x02000000);
+            MIi_CpuCopy16(sWifiWork.screenMaps[4], G2_GetBG1ScrPtr(), 0x800);
+            vramOffset3 = firstTile2 << 5;
+            MIi_CpuCopy32(vramOffset3 + 0x06808000, vramOffset3 + 0x06400000, (sWifiWork.objTileMain - firstTile2) << 5);
+            sWifiWork.inputFlags = (s32) (sWifiWork.inputFlags | 0x02000000);
             Wifi_DrawMainScreenByMode();
             return;
-        case 0x20000:                                   /* switch 1 */
-            Wifi_CopyRankingPageEntries(data_ov122_02060620.unk_88, (u32) (data_ov122_02060620.unk_8A << 0x1B) >> 0x1C);
-            var_r8    = (u8 *) &data_ov122_0205ead8;
-            var_r9_3  = (u8 *) &data_ov122_02061d94;
-            var_r10_3 = 0;
+        case 0x20000:
+/* switch 1 */
+            Wifi_CopyRankingPageEntries(sWifiList3Tail.selectedEntry, GET_BITS(sWifiList3Tail.selectedTabBits, 1, 4));
+            rankRow     = (u8 *) &sWifiRankingRows;
+            nameSprites = (u8 *) &sWifiSubTextSprites;
+            rowNo       = 0;
             do {
-                var_r0 = (u32) (M2C_FIELD(var_r8, u8 *, 0x18) << 0x1F) >> 0x1F;
-                if (var_r0 != 0) {
-                    MIi_CpuCopy16(var_r8, msgB.data, 0x14);
-                    msgB.unk_18 = M2C_FIELD(var_r8, u16 *, 0x14);
-                    if (var_r10_3 == 5) {
-                        var_r0 = Wifi_DrawPlayerName(0x30, 0, &msgB, 0, 9, var_r9_3, 0xC);
+                isUsed = GET_BITS(M2C_FIELD(rankRow, u8 *, 0x18), 0, 1);
+                if (isUsed != 0) {
+                    MIi_CpuCopy16(rankRow, nameEntryB.chars, 0x14);
+                    nameEntryB.length = M2C_FIELD(rankRow, u16 *, 0x14);
+                    if (rowNo == 5) {
+                        isUsed = Wifi_DrawPlayerName(0x30, 0, &nameEntryB, 0, 9, nameSprites, 0xC);
                     } else {
-                        var_r0 = Wifi_DrawPlayerName(0x30, 0, &msgB, 2, 9, var_r9_3, 0xC);
+                        isUsed = Wifi_DrawPlayerName(0x30, 0, &nameEntryB, 2, 9, nameSprites, 0xC);
                     }
                 }
-                var_r8 += 0x24;
-                var_r9_3 += 0x60;
-                var_r10_3 += 1;
-            } while (var_r10_3 < 6);
-            VBlankIntrWaitInGame(var_r0);
-            if (((u32) (data_ov122_0205ead8.unk_CC << 0x1F) >> 0x1F) != 0) {
-                MIi_CpuCopy16(M2C_FIELD(&data_ov122_02061504, M2C_UNK **, 0xE08), G2S_GetBG1ScrPtr(), 0x800);
+                rankRow += 0x24;
+                nameSprites += 0x60;
+                rowNo += 1;
+            } while (rowNo < 6);
+            VBlankIntrWaitInGame(isUsed);
+            if (GET_BITS(sWifiRankingRows.flags_CC, 0, 1) != 0) {
+                MIi_CpuCopy16(sWifiWork.screenMaps[5], G2S_GetBG1ScrPtr(), 0x800);
             } else {
                 MIi_CpuClear16(0, G2S_GetBG1ScrPtr(), 0x800);
             }
-            MIi_CpuCopy32(0x06808000 + (k << 5), (M2C_UNK *) (0x06600000 + (k << 5)),
-                          (M2C_FIELD(&data_ov122_02061504, s32 *, 0xC) - k) << 5);
+            MIi_CpuCopy32(0x06808000 + (objBaseTile << 5), (s32 *) (0x06600000 + (objBaseTile << 5)),
+                          (sWifiWork.objTileSub - objBaseTile) << 5);
             Wifi_DrawSubScreenByMode();
             return;
-        case 0x40000:                                   /* switch 1 */
+        case 0x40000:
+/* switch 1 */
             Wifi_BuildRecordList4();
             MIi_CpuClear16(0, G2_GetBG0ScrPtr(), 0x800);
             MIi_CpuClear16(0, G2S_GetBG0ScrPtr(), 0x800);
             MIi_CpuClear16(0, G2S_GetBG1ScrPtr(), 0x800);
             Wifi_DrawSubScreenByMode();
-            temp_r4_3 = M2C_FIELD(&data_ov122_02061504, s32 *, 8);
-            M2C_FIELD(&data_ov122_02061504, s32 *, 0xDD0) =
-                Wifi_DrawSpriteMessage(0x38, 0x10, 0x7D, 0, (M2C_UNK *) 8, &data_ov122_02062274);
-            var_r7_3 = 0;
+            firstTile3               = sWifiWork.objTileMain;
+            sWifiWork.headerTextTile = Wifi_DrawSpriteMessage(0x38, 0x10, 0x7D, 0, (s32 *) 8, &sWifiHeaderTextSprites);
+            row3                     = 0;
             do {
-                Wifi_DrawList4Row(var_r7_3, 0, 8);
-                var_r7_3 += 1;
-            } while (var_r7_3 < 5);
-            M2C_FIELD(&data_ov122_02061504, s32 *, 8) = 0x7A4;
-            Wifi_DrawSpriteMessage(0, 0, 0x8A, 0, (M2C_UNK *) 8, &data_ov122_0205fc68);
+                Wifi_DrawList4Row(row3, 0, 8);
+                row3 += 1;
+            } while (row3 < 5);
+            sWifiWork.objTileMain = 0x7A4;
+            Wifi_DrawSpriteMessage(0, 0, 0x8A, 0, (s32 *) 8, &sWifiList4HeaderSprites);
             VBlankIntrWaitInGame();
-            MIi_CpuCopy16(M2C_FIELD(&data_ov122_02061504, M2C_UNK **, 0xE04), G2_GetBG1ScrPtr(), 0x800);
-            temp_r1_2 = temp_r4_3 << 5;
-            MIi_CpuCopy32(temp_r1_2 + 0x06808000, temp_r1_2 + 0x06400000,
-                          (M2C_FIELD(&data_ov122_02061504, s32 *, 8) - temp_r4_3) << 5);
-            M2C_FIELD(&data_ov122_02061504, s32 *, 0xDDC) = (s32) (M2C_FIELD(&data_ov122_02061504, s32 *, 0xDDC) | 0x02000000);
+            MIi_CpuCopy16(sWifiWork.screenMaps[4], G2_GetBG1ScrPtr(), 0x800);
+            vramOffset4 = firstTile3 << 5;
+            MIi_CpuCopy32(vramOffset4 + 0x06808000, vramOffset4 + 0x06400000, (sWifiWork.objTileMain - firstTile3) << 5);
+            sWifiWork.inputFlags = (s32) (sWifiWork.inputFlags | 0x02000000);
             Wifi_DrawMainScreenByMode();
             return;
-        case 0x80000:                                   /* switch 1 */
-            Wifi_CopyRankingPageEntries(data_ov122_0205fe80.unk_88, (u32) (data_ov122_0205fe80.unk_8A << 0x1B) >> 0x1C);
-            var_r8_2  = (u8 *) &data_ov122_0205ead8;
-            var_r9_4  = (u8 *) &data_ov122_02061d94;
-            var_r10_4 = 0;
+        case 0x80000:
+/* switch 1 */
+            Wifi_CopyRankingPageEntries(sWifiList4Tail.selectedEntry, GET_BITS(sWifiList4Tail.selectedTabBits, 1, 4));
+            rankRow2     = (u8 *) &sWifiRankingRows;
+            nameSprites2 = (u8 *) &sWifiSubTextSprites;
+            rowNo2       = 0;
             do {
-                var_r0_2 = (u32) (M2C_FIELD(var_r8_2, u8 *, 0x18) << 0x1F) >> 0x1F;
-                if (var_r0_2 != 0) {
-                    MIi_CpuCopy16(var_r8_2, msgC.data, 0x14);
-                    msgC.unk_18 = M2C_FIELD(var_r8_2, u16 *, 0x14);
-                    if (var_r10_4 == 5) {
-                        var_r0_2 = Wifi_DrawPlayerName(0x30, 0, &msgC, 0, 9, var_r9_4, 0xC);
+                isUsed2 = GET_BITS(M2C_FIELD(rankRow2, u8 *, 0x18), 0, 1);
+                if (isUsed2 != 0) {
+                    MIi_CpuCopy16(rankRow2, nameEntryC.chars, 0x14);
+                    nameEntryC.length = M2C_FIELD(rankRow2, u16 *, 0x14);
+                    if (rowNo2 == 5) {
+                        isUsed2 = Wifi_DrawPlayerName(0x30, 0, &nameEntryC, 0, 9, nameSprites2, 0xC);
                     } else {
-                        var_r0_2 = Wifi_DrawPlayerName(0x30, 0, &msgC, 2, 9, var_r9_4, 0xC);
+                        isUsed2 = Wifi_DrawPlayerName(0x30, 0, &nameEntryC, 2, 9, nameSprites2, 0xC);
                     }
                 }
-                var_r8_2 += 0x24;
-                var_r9_4 += 0x60;
-                var_r10_4 += 1;
-            } while (var_r10_4 < 6);
-            VBlankIntrWaitInGame(var_r0_2);
-            if (((u32) (data_ov122_0205ead8.unk_CC << 0x1F) >> 0x1F) != 0) {
-                MIi_CpuCopy16(M2C_FIELD(&data_ov122_02061504, M2C_UNK **, 0xE08), G2S_GetBG1ScrPtr(), 0x800);
+                rankRow2 += 0x24;
+                nameSprites2 += 0x60;
+                rowNo2 += 1;
+            } while (rowNo2 < 6);
+            VBlankIntrWaitInGame(isUsed2);
+            if (GET_BITS(sWifiRankingRows.flags_CC, 0, 1) != 0) {
+                MIi_CpuCopy16(sWifiWork.screenMaps[5], G2S_GetBG1ScrPtr(), 0x800);
             } else {
                 MIi_CpuClear16(0, G2S_GetBG1ScrPtr(), 0x800);
             }
-            MIi_CpuCopy32(0x06808000 + (k << 5), (M2C_UNK *) (0x06600000 + (k << 5)),
-                          (M2C_FIELD(&data_ov122_02061504, s32 *, 0xC) - k) << 5);
+            MIi_CpuCopy32(0x06808000 + (objBaseTile << 5), (s32 *) (0x06600000 + (objBaseTile << 5)),
+                          (sWifiWork.objTileSub - objBaseTile) << 5);
             Wifi_DrawSubScreenByMode();
             return;
-        case 0x2000000:                                 /* switch 1 */
+        case 0x2000000:
+/* switch 1 */
             MIi_CpuClear16(0, G2_GetBG0ScrPtr(), 0x800);
-            MIi_CpuCopy16(M2C_FIELD(&data_ov122_02061504, M2C_UNK **, 0xDF8), G2_GetBG1ScrPtr(), 0x800);
+            MIi_CpuCopy16(sWifiWork.screenMaps[1], G2_GetBG1ScrPtr(), 0x800);
             Wifi_DrawScrolledBgTextByMap(2, 7, 0x3B, 1, 0, 0);
-            M2C_FIELD(&data_ov122_02061504, s32 *, 0xDD0) =
-                Wifi_DrawSpriteMessage(0x44, 0x10, 0x82, 0, 0, &data_ov122_02062274);
+            sWifiWork.headerTextTile = Wifi_DrawSpriteMessage(0x44, 0x10, 0x82, 0, 0, &sWifiHeaderTextSprites);
             return;
-        case 0x4000000:                                 /* switch 1 */
+        case 0x4000000:
+/* switch 1 */
             MIi_CpuClear16(0, G2_GetBG0ScrPtr(), 0x800);
-            MIi_CpuCopy16(M2C_FIELD(&data_ov122_02061504, M2C_UNK **, 0xDF8), G2_GetBG1ScrPtr(), 0x800);
+            MIi_CpuCopy16(sWifiWork.screenMaps[1], G2_GetBG1ScrPtr(), 0x800);
             Wifi_DrawScrolledBgTextByMap(2, 7, 0x3C, 1, 0, 0);
-            M2C_FIELD(&data_ov122_02061504, s32 *, 0xDD0) =
-                Wifi_DrawSpriteMessage(0x44, 0x10, 0x82, 0, 0, &data_ov122_02062274);
+            sWifiWork.headerTextTile = Wifi_DrawSpriteMessage(0x44, 0x10, 0x82, 0, 0, &sWifiHeaderTextSprites);
             return;
-        case 0x8000000:                                 /* switch 1 */
+        case 0x8000000:
+/* switch 1 */
             MIi_CpuClear16(0, G2_GetBG0ScrPtr(), 0x800);
-            MIi_CpuCopy16(M2C_FIELD(&data_ov122_02061504, M2C_UNK **, 0xDF8), G2_GetBG1ScrPtr(), 0x800);
+            MIi_CpuCopy16(sWifiWork.screenMaps[1], G2_GetBG1ScrPtr(), 0x800);
             Wifi_DrawScrolledBgTextByMap(2, 7, 0x3D, 1, 0, 0);
-            M2C_FIELD(&data_ov122_02061504, s32 *, 0xDD0) =
-                Wifi_DrawSpriteMessage(0x44, 0x10, 0x82, 0, 0, &data_ov122_02062274);
+            sWifiWork.headerTextTile = Wifi_DrawSpriteMessage(0x44, 0x10, 0x82, 0, 0, &sWifiHeaderTextSprites);
             break;
     }
 }

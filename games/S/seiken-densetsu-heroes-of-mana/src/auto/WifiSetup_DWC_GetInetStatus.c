@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK DWC_GetInetStatus();                      /* extern */
+s32 DWC_GetInetStatus();
 
 void WifiSetup_DWC_GetInetStatus(void) {
     DWC_GetInetStatus();

@@ -1,11 +1,11 @@
 #include "m2c.h"
 
-s32 BattleScene_IsLoopEnabled();                          /* extern */
-s32 BattleScene_AllEventsDone(M2C_UNK);                   /* extern */
+s32 BattleScene_IsLoopEnabled();
+s32 BattleScene_AllEventsDone(s32);
 
-s32 BattleScene_IsFinished(M2C_UNK arg0) {
+s32 BattleScene_IsFinished(s32 self) {
     if (BattleScene_IsLoopEnabled() != 0) {
         return 0;
     }
-    return BattleScene_AllEventsDone(arg0);
+    return BattleScene_AllEventsDone(self);
 }

@@ -1,11 +1,11 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK WifiSetup_PrintMessage(M2C_UNK);               /* extern */
-M2C_UNK WifiSetupApp_SetStateFunc(M2C_UNK *);             /* extern */
-M2C_UNK WifiSetupEraseDone_LoadGraphics();                      /* extern */
-M2C_UNK WifiSetupNet_EraseAll();                      /* extern */
-extern M2C_UNK WifiSetupEraseDone_FadeIn;
+s32 WifiSetup_PrintMessage(s32);
+s32 WifiSetupApp_SetStateFunc(s32 *);
+s32 WifiSetupEraseDone_LoadGraphics();
+s32 WifiSetupNet_EraseAll();
+extern s32 WifiSetupEraseDone_FadeIn;
 
 void WifiSetupEraseDone_Init(void) {
     WifiSetupEraseDone_LoadGraphics();

@@ -5,4 +5,4 @@ extern u8 data_ov123_020dd890[];
 extern u8 data_ov123_020dd8c0[];
 extern u8 data_ov123_020dd8f0[];
 
-u32 data_ov123_020dd868[3] = {(u32) &data_ov123_020dd8f0, (u32) &data_ov123_020dd890, (u32) &data_ov123_020dd8c0};
+u32 sKeyboardLayoutTable[3] = {(u32) &data_ov123_020dd8f0, (u32) &data_ov123_020dd890, (u32) &data_ov123_020dd8c0};

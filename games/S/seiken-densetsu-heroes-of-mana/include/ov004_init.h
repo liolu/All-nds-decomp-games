@@ -10,12 +10,12 @@ struct ObjectStorage {
 };
 
 namespace storage {
-    extern "C" ObjectStorage data_ov004_020cabf0;
+    extern "C" ObjectStorage gAikyoEffectManager;
 }
 
 extern "C" {
-extern ObjectStorage data_ov004_020cabf0;
-extern u32 data_ov004_020cabfc[];
+extern ObjectStorage gAikyoEffectManager;
+extern u32 gAikyoEffectImages[];
 void *AikyoEffect_DestructManager(void *);
 void __register_global_object(void *, void *(*) (void *), u32 *);
 }

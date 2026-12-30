@@ -1,30 +1,27 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
-typedef struct {
-    u16 a : 1;
-    u16 b : 15;
-} B16;
+#include "ov109_state.h"
+
+extern MessageSystem *gMessage;
 extern s32 DeleteShisetuUnitName(void);
-extern void SetStatusIcon(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void SetStatusIcon(s32, s32, s32, s32, s32, s32, s32, void *, s32, s32);
 extern s32 getNameString(s32, s32, s32 *);
 extern void PutStringByObj(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void OS_FreeToHeap(s32, s32, void *);
-extern u8 *data_ov109_020ea320;
-extern u8 *data_ov000_02051550;
+void PutShisetuUnitName(s32 tableNo, s32 nameNo) {
+    s32 length;
+    s32 name;
+    u8 iconPalette = gShipScreen->iconPalette;
 
-void PutShisetuUnitName(s32 a, s32 b) {
-    s32 off;
-    s32 p;
-    u8 t = data_ov109_020ea320[0x34c];
     DeleteShisetuUnitName();
-    *(u32 *) data_ov109_020ea320 |= 0x40;
-    SetStatusIcon(0xff66, 0x35, 0x78, 0x98, t, 1, 0, (s32) (data_ov109_020ea320 + 0x3c), *(s32 *) (data_ov109_020ea320 + 0x18),
-                  0);
-    p                                                 = getNameString(a, b, &off);
-    ((B16 *) (data_ov000_02051550 + 0x300 + 0x38))->a = 1;
-    PutStringByObj(p, p + off, 0, 0x78, 0x90, 0, 1, 0, 0, 1, 0);
-    if (p != 0) {
-        OS_FreeToHeap(0, -1, (void *) p);
+    gShipScreen->bits_0 |= 0x40;
+    SetStatusIcon(0xff66, 0x35, 0x78, 0x98, iconPalette, 1, 0, gShipScreen->icons_arr, gShipScreen->iconObjData, 0);
+    name               = getNameString(tableNo, nameNo, &length);
+    gMessage->useFontB = 1;
+    PutStringByObj(name, name + length, 0, 0x78, 0x90, 0, 1, 0, 0, 1, 0);
+    if (name != 0) {
+        OS_FreeToHeap(0, -1, (void *) name);
     }
-    ((B16 *) (data_ov000_02051550 + 0x300 + 0x38))->a = 0;
+    gMessage->useFontB = 0;
 }

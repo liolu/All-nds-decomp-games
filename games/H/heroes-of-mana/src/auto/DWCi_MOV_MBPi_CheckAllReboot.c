@@ -1,14 +1,14 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
+#include "ov123_state.h"
 
-M2C_UNK MB_EndToIdle();                             /* extern */
-extern void *data_ov123_020e46e8;
+s32 MB_EndToIdle();
 
 void DWCi_MOV_MBPi_CheckAllReboot(void) {
-    if (M2C_FIELD(data_ov123_020e46e8, u16 *, 0) != 4) {
+    if (sMbpState->state != 4) {
         return;
     }
-    if (M2C_FIELD(data_ov123_020e46e8, u16 *, 2) != M2C_FIELD(data_ov123_020e46e8, u16 *, 0xC)) {
+    if (sMbpState->connectChildBmp != sMbpState->rebootChildBmp) {
         return;
     }
     MB_EndToIdle();

@@ -1,15 +1,17 @@
+#include "game_state.h"
 #include "m2c.h"
-typedef struct Rec {
-    u32 w0;
-    u8 pad[0xc];
-    u32 w10;
-} Rec;
-typedef struct G {
-    u8 pad[0x2c];
-    u8 *recs;
-} G;
-extern u8 data_ov116_020e7194[];
-extern G *data_0203673c;
+typedef struct SavedRecord {
+    u32 unk_0;
+    u8 unk_4[0xc];
+    u32 unk_10;
+} SavedRecord;
+typedef struct MissionResult {
+    u8 unk_0[0x10];
+    u32 unk_10_0 : 22;
+    u32 missionNo : 8;
+    u32 unk_10_30 : 2;
+} MissionResult;
+extern u8 sResultMissionRecord[];
 extern void Result_ClearVideo(void);
 extern void Result_InitVideo(void);
 extern s32 Result_AllocScreenBuffers(void);
@@ -23,29 +25,23 @@ extern void Result_TouchLoop(void);
 extern void Result_FadeOut(s32, s32);
 extern void Result_FreeScreenBuffers(void);
 extern void GX_SetBankForBG(s32);
-typedef struct In {
-    u8 pad[0x10];
-    u32 pad2 : 22;
-    u32 idx : 8;
-    u32 rest : 2;
-} In;
-void Result_Run(In *in) {
+void Result_Run(MissionResult *result) {
     u8 *base;
-    Rec *r;
-    s32 off;
+    SavedRecord *record;
+    s32 offset;
     Result_ClearVideo();
     Result_InitVideo();
     if (Result_AllocScreenBuffers() != 1) {
         return;
     }
-    MIi_CpuCopy16(in, data_ov116_020e7194, 0x14);
+    MIi_CpuCopy16(result, sResultMissionRecord, 0x14);
     Result_ComputeRanksAndRewards();
-    off  = in->idx * 0x14;
-    base = data_0203673c->recs;
-    r    = (Rec *) (base + off);
-    MIi_CpuCopy16(data_ov116_020e7194, r, 0x14);
-    *(u32 *) (base + off) = (*(u32 *) (base + off) & ~1) | 3;
-    r->w10 &= ~0x40000000;
+    offset = result->missionNo * 0x14;
+    base   = (u8 *) gGameData->save;
+    record = (SavedRecord *) (base + offset);
+    MIi_CpuCopy16(sResultMissionRecord, record, 0x14);
+    *(u32 *) (base + offset) = (*(u32 *) (base + offset) & ~1) | 3;
+    record->unk_10 &= ~0x40000000;
     Result_LoadGraphics();
     Result_DrawActivePage();
     Result_UpdateActivePage();

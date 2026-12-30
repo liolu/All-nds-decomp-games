@@ -1,46 +1,23 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
 typedef struct {
-    u32 p0 : 11;
-    u32 a : 12;
-    u32 p1 : 9;
-} F8;
-typedef struct {
-    u32 lo : 12;
-    u32 mid : 12;
-    u32 p1 : 8;
-} FC;
-typedef struct {
-    u32 p0 : 28;
-    u32 side : 1;
-    u32 p1 : 3;
-} F10;
-typedef struct {
-    u8 pad0[8];
-    F8 f8;
-    FC fc;
-    F10 f10;
-    u8 pad1[0x38 - 0x14];
-    s16 s38;
-} G;
-typedef struct {
-    u8 c;
-    u8 month;
-    u8 day;
+    u8 favoriteColor;
+    u8 birthMonth;
+    u8 birthDay;
     u8 pad;
-    u16 name[10];
-    u16 len;
+    u16 nickName[10];
+    u16 nickNameLength;
     u8 rest[0x50 - 0x1a];
-} Info;
+} OwnerInfo;
 
-extern G *data_ov000_0204d468;
-extern u8 data_ov003_020b11cc[];
-extern u8 data_ov003_020b11dc[], data_ov003_020b11db[], data_ov003_020b11d7[], data_ov003_020b11d8[], data_ov003_020b11d9[];
+extern u8 gVsSettings[];
+extern u8 data_ov003_020b11dc[], gVsPlayerBirthMonth[], data_ov003_020b11d7[], data_ov003_020b11d8[], data_ov003_020b11d9[];
 extern u8 data_ov003_020b11d4[], data_ov003_020b11d5[];
 
 void MIi_CpuClear16(s32, void *, s32);
-void OS_GetOwnerInfo(Info *);
+void OS_GetOwnerInfo(OwnerInfo *);
 void MIi_CpuCopy16(void *, void *, s32);
 s32 Kuni_CountFacilities(s32);
 u8 *GetCanSelMapInVS(void);
@@ -48,54 +25,54 @@ void OS_FreeToHeap(u32, s32, void *);
 u8 GetCanSelMapNoVS(s32, s32);
 
 void SetMyParemForVS(void) {
-    Info info;
+    OwnerInfo owner;
     s32 i;
-    s32 flag;
-    s32 r;
+    s32 anyMap;
+    s32 facilityCount;
     u8 v;
-    u8 *m;
-    G *g;
-    u8 *d;
+    u8 *maps;
+    BattleState *battle;
+    u8 *settings;
 
-    MIi_CpuClear16(0, data_ov003_020b11cc, 0x48);
-    OS_GetOwnerInfo(&info);
-    MIi_CpuCopy16(info.name, data_ov003_020b11dc + (data_ov000_0204d468->f10.side << 5), info.len * 2);
-    data_ov003_020b11db[data_ov000_0204d468->f10.side << 5] = info.month;
-    data_ov003_020b11d7[data_ov000_0204d468->f10.side << 5] = data_ov000_0204d468->f8.a;
-    data_ov003_020b11d8[data_ov000_0204d468->f10.side << 5] = data_ov000_0204d468->fc.lo;
-    data_ov003_020b11d9[data_ov000_0204d468->f10.side << 5] = data_ov000_0204d468->fc.mid;
-    r                                                       = Kuni_CountFacilities(0);
-    if (data_ov000_0204d468->s38 == 0x18) {
-        r = 8;
+    MIi_CpuClear16(0, gVsSettings, 0x48);
+    OS_GetOwnerInfo(&owner);
+    MIi_CpuCopy16(owner.nickName, data_ov003_020b11dc + (gBattle->isChild << 5), owner.nickNameLength * 2);
+    gVsPlayerBirthMonth[gBattle->isChild << 5] = owner.birthMonth;
+    data_ov003_020b11d7[gBattle->isChild << 5] = gBattle->winCount;
+    data_ov003_020b11d8[gBattle->isChild << 5] = gBattle->loseCount;
+    data_ov003_020b11d9[gBattle->isChild << 5] = gBattle->drawCount;
+    facilityCount                              = Kuni_CountFacilities(0);
+    if (gBattle->scenarioNo == 0x18) {
+        facilityCount = 8;
     }
-    data_ov003_020b11d4[data_ov000_0204d468->f10.side << 5] = (u8) r;
-    data_ov003_020b11d5[data_ov000_0204d468->f10.side << 5] = (u8) r;
-    if (data_ov000_0204d468->f10.side == 0) {
-        m = GetCanSelMapInVS();
-        if (m != NULL) {
-            flag = 0;
-            d    = data_ov003_020b11cc;
+    data_ov003_020b11d4[gBattle->isChild << 5] = (u8) facilityCount;
+    data_ov003_020b11d5[gBattle->isChild << 5] = (u8) facilityCount;
+    if (gBattle->isChild == 0) {
+        maps = GetCanSelMapInVS();
+        if (maps != NULL) {
+            anyMap   = 0;
+            settings = gVsSettings;
             for (i = 0; i < 5; i++) {
-                d[3] = m[i];
-                if (m[i] != 0) {
-                    flag = 1;
+                settings[3] = maps[i];
+                if (maps[i] != 0) {
+                    anyMap = 1;
                 }
-                d++;
+                settings++;
             }
-            if (m != NULL) {
-                OS_FreeToHeap(0, -1, m);
+            if (maps != NULL) {
+                OS_FreeToHeap(0, -1, maps);
             }
-            if (flag == 0) {
-                data_ov003_020b11cc[3] |= 2;
+            if (anyMap == 0) {
+                gVsSettings[3] |= 2;
             }
         } else {
-            d = data_ov003_020b11cc;
+            settings = gVsSettings;
             for (i = 0; i < 5; i++) {
-                d[3] = 0;
-                d++;
+                settings[3] = 0;
+                settings++;
             }
-            data_ov003_020b11cc[3] = 1;
+            gVsSettings[3] = 1;
         }
-        data_ov003_020b11cc[0] = GetCanSelMapNoVS(0, 1);
+        gVsSettings[0] = GetCanSelMapNoVS(0, 1);
     }
 }

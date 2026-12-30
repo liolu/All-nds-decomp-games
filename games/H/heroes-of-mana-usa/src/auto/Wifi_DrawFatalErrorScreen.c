@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-M2C_UNK Wifi_CopyMainOam(M2C_UNK, M2C_UNK);      /* extern */
-M2C_UNK Wifi_ClearOamBuffer();                      /* extern */
+s32 Wifi_CopyMainOam(s32, s32);
+s32 Wifi_ClearOamBuffer();
 
 void Wifi_DrawFatalErrorScreen(void) {
     Wifi_ClearOamBuffer();

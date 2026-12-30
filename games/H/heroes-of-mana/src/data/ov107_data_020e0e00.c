@@ -175,7 +175,7 @@ extern u8 UnitLogic_OnHit87_CastSkill134[];
 extern u8 UnitLogic_Think88_ProtectCharF00[];
 extern u8 UnitLogic_Think89_AttackNonType7[];
 
-u32 data_ov107_020e0e00[448] = {0x00000000,
+u32 gUnitLogicWazaTable[448] = {0x00000000,
                                 (u32) &UnitLogic_Think01_FollowOrderAuto,
                                 (u32) &UnitLogic_OnHit_OrderedUnit,
                                 (u32) &UnitLogic_OnNear_OrderedUnit,

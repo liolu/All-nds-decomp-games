@@ -1,11 +1,11 @@
 #include "m2c.h"
 
-s32 invert_checksum(s32 arg0) {
-    u16 var_r0;
+s32 invert_checksum(s32 sum) {
+    u16 result;
 
-    var_r0 = arg0 ^ 0xFFFF;
-    if (var_r0 == 0) {
-        var_r0 = 0xFFFF;
+    result = sum ^ 0xFFFF;
+    if (result == 0) {
+        result = 0xFFFF;
     }
-    return (s32) var_r0;
+    return (s32) result;
 }

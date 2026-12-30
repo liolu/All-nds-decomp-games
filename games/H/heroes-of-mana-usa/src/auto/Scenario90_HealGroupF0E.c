@@ -1,20 +1,20 @@
 #include "m2c.h"
 
-M2C_UNK Routine_SetEvPos(M2C_UNK);               /* extern */
-s32 GetUnitStatus(s32);                       /* extern */
-M2C_UNK RecoverHpOrResourceByPer(s32, M2C_UNK);          /* extern */
-M2C_UNK Routine_SetEvPosFadeIn();                      /* extern */
+s32 Routine_SetEvPos(s32);
+s32 GetUnitStatus(s32);
+s32 RecoverHpOrResourceByPer(s32, s32);
+s32 Routine_SetEvPosFadeIn();
 
 void Scenario90_HealGroupF0E(void) {
-    s32 var_r5;
+    s32 i;
 
     Routine_SetEvPosFadeIn();
     Routine_SetEvPos(2);
-    var_r5 = 0;
+    i = 0;
     do {
-        if (GetUnitStatus(var_r5 + 0xF0F) != 0) {
-            RecoverHpOrResourceByPer(var_r5 + 0xF0E, 0x64);
+        if (GetUnitStatus(i + 0xF0F) != 0) {
+            RecoverHpOrResourceByPer(i + 0xF0E, 0x64);
         }
-        var_r5 += 1;
-    } while (var_r5 < 0xA);
+        i += 1;
+    } while (i < 0xA);
 }

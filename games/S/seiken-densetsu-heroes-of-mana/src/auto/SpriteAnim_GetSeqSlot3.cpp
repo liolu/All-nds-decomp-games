@@ -1,14 +1,14 @@
 #include "m2c.h"
 
-class VA {
+class SpriteSeqListView {
 public:
     virtual s32 f0(void);
     virtual s32 f1(void);
     virtual s32 f2(void);
-    virtual void f3(void);
+    virtual void GetFrameCount(void);
 };
 
-extern "C" void SpriteAnim_GetSeqSlot3(u8 *arg0) {
-    VA *p = (VA *) (arg0 + 0x28);
-    p->f3();
+extern "C" void SpriteAnim_GetSeqSlot3(u8 *anim) {
+    SpriteSeqListView *seqList = (SpriteSeqListView *) (anim + 0x28);
+    seqList->GetFrameCount();
 }

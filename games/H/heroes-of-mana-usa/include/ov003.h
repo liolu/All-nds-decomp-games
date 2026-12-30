@@ -41,9 +41,9 @@ typedef struct {
     u16 alphaFunc;
 } Ov003MatOverride;
 
-extern Ov003MaterialSet *data_ov003_020aea84;
-extern Ov003MatOverride *data_ov003_020aea80;
-extern s32 (*data_ov003_020a9b4c[])(s32, s32);
+extern Ov003MaterialSet *gCurModelData;
+extern Ov003MatOverride *gCurModel;
+extern s32 (*sAlphaFuncs[])(s32, s32);
 
 /* from hdr */
 typedef struct {
@@ -52,7 +52,7 @@ typedef struct {
     s32 z;
 } Ov003Vec;
 
-extern Ov003Vec data_ov003_020a7c40[4];
+extern Ov003Vec sShadowSlopeTable[4];
 
 /* from hdr */
 typedef struct {
@@ -95,7 +95,7 @@ typedef struct {
     u8 unk_0ec[0x110 - 0xec];
 } Ov003Unit;
 
-extern Ov003Unit data_ov003_020b0cf0[];
+extern Ov003Unit gUnits[];
 
 /* from hdr */
 typedef struct {
@@ -144,12 +144,12 @@ typedef struct {
     Ov003NikoUnit *units;
 } Ov003NikoGlobal;
 
-extern Ov003NikoGlobal *data_0203673c;
+extern Ov003NikoGlobal *gGameData;
 
-extern u16 data_ov003_020a7bcc[];
+extern u16 sNikoCyanIconTable[];
 
 /* from HighLightUpDown */
-extern u16 data_ov003_020a648c[];
+extern u16 sHighLightPalette[];
 
 /* from no */
 typedef struct {
@@ -176,6 +176,6 @@ typedef struct {
     u8 padfe[0x110 - 0xfe];
 } Ov003Kage;
 
-extern Ov003Kage data_ov003_020b08b0[];
+extern Ov003Kage gKageTextures[];
 
 #endif

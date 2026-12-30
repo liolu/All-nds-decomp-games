@@ -182,8 +182,8 @@ typedef struct {
     u32 b0 : 1;
     u32 brest : 31;
 } SceneWork;
-extern SceneWork *data_ov000_02051548;
-extern UTab *data_0203673c;
+extern SceneWork *gBattle;
+extern UTab *gGameData;
 extern S5 data_ov007_020d3a84;
 extern S5 data_ov007_020d3a98;
 extern S6 data_ov007_020d3aac;
@@ -211,7 +211,7 @@ void Scenario2_Main(void) {
     E  = data_ov007_020d3b04;
     ey = E.w[1];
     for (;;) {
-        switch (data_ov000_02051548->step) {
+        switch (gBattle->step) {
             default:  /* L_020d0bec */
                 Routine_FadeOutAll();
                 MTG_BGM_FadeOutAndChange(0x2c);
@@ -232,9 +232,9 @@ void Scenario2_Main(void) {
                 InitializeSiteOfAreaMap();
                 MTG_SaveParaReset();
                 ObjSet_allclear();
-                data_ov000_02051548->w94 = Scenario2_GetLevelParam94();
-                data_ov000_02051548->w98 = Scenario2_GetLevelParam98();
-                data_ov000_02051548->w9c = Scenario2_GetLevelParam9C();
+                gBattle->w94 = Scenario2_GetLevelParam94();
+                gBattle->w98 = Scenario2_GetLevelParam98();
+                gBattle->w9c = Scenario2_GetLevelParam9C();
                 Routine_SetEvPos(0);
                 PutOnePlanePicUP_LCD(0);
                 CameraMoveAndWait(1, 0, 0x1b, 0x13, 0x384, 0x2ee, 0xf0);
@@ -461,7 +461,7 @@ void Scenario2_Main(void) {
                 DeleteTutorialIcon();
                 SetTutorialModeOFF();
                 WaitShipInnerToBtlField();
-                data_ov000_02051548->w40 = data_ov000_02051548->w34;
+                gBattle->w40 = gBattle->w34;
                 MTG_StartEvent();
                 cameraTargetIconOFF();
                 HpBar_Status_IconOFF();
@@ -489,7 +489,7 @@ void Scenario2_Main(void) {
                 PutTutorialIcon(0x18, 0xa8);
                 WaitSyncTouchOrder();
                 DeleteTutorialIcon();
-                data_ov000_02051548->w34 = data_ov000_02051548->w40;
+                gBattle->w34 = gBattle->w40;
                 WaitInShipMode();
                 Scenario2_SetMessageRectTop();
                 MessagePut(-1);
@@ -531,7 +531,7 @@ void Scenario2_Main(void) {
                 DeleteTutorialIcon();
                 SetTutorialModeOFF();
                 WaitShipInnerToBtlField();
-                data_ov000_02051548->w40 = data_ov000_02051548->w34;
+                gBattle->w40 = gBattle->w34;
                 MTG_StartEvent();
                 cameraTargetIconOFF();
                 HpBar_Status_IconOFF();
@@ -542,14 +542,14 @@ void Scenario2_Main(void) {
                 cameraTargetIconON();
                 HpBar_Status_IconON();
                 Scenario2_ShowDarkScreenMessage(0x107, 3, 9);
-                data_ov000_02051548->w44 = data_0203673c->ents[data_ov000_02051548->side].v.lo;
+                gBattle->w44 = gGameData->ents[gBattle->side].v.lo;
                 MoveOnClearTimer();
                 EventDurringTitle(0xe6);
             case 0xe6:  /* L_020d1850 */
                 MovingGameGo();
-                while (data_ov000_02051548->w44 >= data_0203673c->ents[data_ov000_02051548->side].v.lo) {
-                    data_ov000_02051548->w44 = data_0203673c->ents[data_ov000_02051548->side].v.lo;
-                    data_ov000_02051548->b0  = 0;
+                while (gBattle->w44 >= gGameData->ents[gBattle->side].v.lo) {
+                    gBattle->w44 = gGameData->ents[gBattle->side].v.lo;
+                    gBattle->b0  = 0;
                     OS_SleepThread(0);
                 }
                 MTG_StartEvent();
@@ -591,16 +591,16 @@ void Scenario2_Main(void) {
                 cameraTargetIconON();
                 HpBar_Status_IconON();
                 Scenario2_ShowDarkScreenMessage(0x109, 3, 9);
-                data_ov000_02051548->w44 = data_0203673c->ents[data_ov000_02051548->side].v.hi;
+                gBattle->w44 = gGameData->ents[gBattle->side].v.hi;
                 MoveOnClearTimer();
                 EventDurringTitle(0xfa);
             case 0xfa:  /* L_020d1adc */
                 MovingGameGo();
-                while (data_ov000_02051548->w44 >= data_0203673c->ents[data_ov000_02051548->side].v.hi) {
-                    if (data_ov000_02051548->w44 > data_0203673c->ents[data_ov000_02051548->side].v.hi) {
-                        data_ov000_02051548->w44 = data_0203673c->ents[data_ov000_02051548->side].v.hi;
+                while (gBattle->w44 >= gGameData->ents[gBattle->side].v.hi) {
+                    if (gBattle->w44 > gGameData->ents[gBattle->side].v.hi) {
+                        gBattle->w44 = gGameData->ents[gBattle->side].v.hi;
                     }
-                    data_ov000_02051548->b0 = 0;
+                    gBattle->b0 = 0;
                     OS_SleepThread(0);
                 }
                 WaitSyncCounter(0x40);
@@ -609,7 +609,7 @@ void Scenario2_Main(void) {
                 MTG_EndEvent();
                 EventDurringTitle(0xff);
             case 0xff:  /* L_020d1b9c */
-                WaitSyncCounter(data_ov000_02051548->w94 * 0x3c);
+                WaitSyncCounter(gBattle->w94 * 0x3c);
                 MTG_StartEvent();
                 Routine_SetEvPosFadeIn();
                 Routine_SetEvPos(3);
@@ -676,7 +676,7 @@ void Scenario2_Main(void) {
                 EventDurringTitle(0x104);
             case 0x104:  /* L_020d1e54 */
                 if (CountEnemyUnit() == 0x0) {
-                    data_ov000_02051548->step = 0x109;
+                    gBattle->step = 0x109;
                     continue;
                 }
                 if (GetUnitStatus(0) == 1 || GetUnitStatus(0) == 0) {
@@ -687,9 +687,9 @@ void Scenario2_Main(void) {
                     Scenario2_GameOverUnit1Lost();
                 }
                 SG_judgeAdvantage(0xf);
-                data_ov000_02051548->b0 = 0;
+                gBattle->b0 = 0;
                 OS_SleepThread(0);
-                data_ov000_02051548->step = 0x104;
+                gBattle->step = 0x104;
                 continue;
             case 0x109:  /* L_020d1f34 */
                 ObjSet(0, 0xe, 0, 0);
@@ -711,9 +711,9 @@ void Scenario2_Main(void) {
                 MessagePutAndWait(-1);
                 CameraMoveAndWait(0x3c, 1, 0, 0, -1, -1, -1);
                 MessagePutAndWait(-1);
-                if (data_0203673c->ents[data_ov000_02051548->side].v.lo <= 3) {
+                if (gGameData->ents[gBattle->side].v.lo <= 3) {
                     WaitSyncCounter(0x10);
-                    data_0203673c->ents[data_ov000_02051548->side].v.lo += 3;
+                    gGameData->ents[gBattle->side].v.lo += 3;
                     MessagePutAndWait(0x85);
                 }
                 WaitSyncCounter(0x20);
@@ -724,7 +724,7 @@ void Scenario2_Main(void) {
                 MoveOnClearTimer();
                 EventDurringTitle(0x10f);
             case 0x10f:  /* L_020d2110 */
-                data_ov000_02051548->w34 = data_ov000_02051548->w40;
+                gBattle->w34 = gBattle->w40;
                 Scenario2_ShowDarkScreenMessage(-1, 3, 9);
                 SetTutorialModeON();
                 MovingGameGo();
@@ -824,7 +824,7 @@ void Scenario2_Main(void) {
                 EventDurringTitle(0x114);
             case 0x114:  /* L_020d23b8 */
                 MovingGameGo();
-                WaitSyncCounter(data_ov000_02051548->w98 * 0x3c);
+                WaitSyncCounter(gBattle->w98 * 0x3c);
                 MTG_StartEvent();
                 Routine_SetEvPosFadeIn();
                 Routine_SetEvPos(4);
@@ -846,7 +846,7 @@ void Scenario2_Main(void) {
                 EventDurringTitle(0x118);
             case 0x118:  /* L_020d24a4 */
                 if (CountEnemyUnit() == 0x0) {
-                    data_ov000_02051548->step = 0x11d;
+                    gBattle->step = 0x11d;
                     continue;
                 }
                 if (GetUnitStatus(0) == 1 || GetUnitStatus(0) == 0) {
@@ -855,17 +855,17 @@ void Scenario2_Main(void) {
                     Scenario2_GameOverUnit11Lost();
                 } else if (GetUnitStatus(1) == 1) {
                     Scenario2_GameOverUnit1Lost();
-                } else if (GetPlanTimer() >= data_ov000_02051548->w9c) {
+                } else if (GetPlanTimer() >= gBattle->w9c) {
                     Scenario2_SetEnemyGroupAiMode(3);
-                    data_ov000_02051548->b0 = 0;
+                    gBattle->b0 = 0;
                     OS_SleepThread(0);
-                    data_ov000_02051548->step = 0x118;
+                    gBattle->step = 0x118;
                     continue;
                 }
                 SG_judgeAdvantage(0xf);
-                data_ov000_02051548->b0 = 0;
+                gBattle->b0 = 0;
                 OS_SleepThread(0);
-                data_ov000_02051548->step = 0x118;
+                gBattle->step = 0x118;
                 continue;
             case 0x11d:  /* L_020d2624 */
                 MTG_StartEvent();
@@ -1241,8 +1241,8 @@ void Scenario2_Main(void) {
                 Routine_CameraFree();
                 cameraTargetIconON();
                 HpBar_Status_IconON();
-                data_ov000_02051548->h3a = 3;
-                data_ov000_02051548->b0  = 0;
+                gBattle->h3a = 3;
+                gBattle->b0  = 0;
                 OS_SleepThread(0);
                 EndScriptRoutine();
                 continue;

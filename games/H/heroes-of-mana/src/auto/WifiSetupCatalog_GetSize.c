@@ -1,5 +1,6 @@
 #include "m2c.h"
+#include "ov123_class_state.h"
 
-s32 WifiSetupCatalog_GetSize(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x4D44);
+s32 WifiSetupCatalog_GetSize(WifiSetupCatalog *self) {
+    return self->size;
 }

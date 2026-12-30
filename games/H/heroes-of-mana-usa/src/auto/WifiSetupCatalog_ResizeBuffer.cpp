@@ -22,7 +22,7 @@ extern "C" {
 u8 *MSL_OperatorNewArray(s32);
 void MSL_OperatorDeleteArray(u8 *);
 
-s32 WifiSetupCatalog_ResizeBuffer(u8 *arg0, VA *arg1) {
+s32 WifiSetupCatalog_ResizeBuffer(u8 *self, VA *stream) {
     s32 r4;
     u8 *r5;
     s32 r6;
@@ -32,11 +32,11 @@ s32 WifiSetupCatalog_ResizeBuffer(u8 *arg0, VA *arg1) {
     u8 *src;
     u8 *dst;
 
-    obj = arg0;
-    r4  = arg1->f14();
+    obj = self;
+    r4  = stream->f14();
     if (*(s32 *) (obj + 0x4D40) < r4) {
         r6 = *(s32 *) (obj + 0x4D40);
-        r6 = r6 + (r6 >> 1);
+        r6 += r6 >> 1;
         if (r6 <= r4) {
             r6 = r4;
         }

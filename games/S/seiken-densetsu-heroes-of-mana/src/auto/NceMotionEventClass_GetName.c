@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-extern M2C_UNK data_ov004_020c8678;
+extern M2C_UNK sNceMotionEventClassName;
 
-M2C_UNK *NceMotionEventClass_GetName(void) {
-    return &data_ov004_020c8678;
+s32 *NceMotionEventClass_GetName(void) {
+    return &sNceMotionEventClassName;
 }

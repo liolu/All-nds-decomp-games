@@ -1,3 +1,4 @@
+#include "game_state.h"
 #include "m2c.h"
 
 typedef struct H2 {
@@ -19,11 +20,6 @@ typedef struct Out {
     s32 w44;
     u8 b48, b49, b4a, b4b;
 } Out;
-typedef struct Gl {
-    u8 pad[0x2c];
-    u8 *p;
-} Gl;
-extern Gl *data_0203673c;
 s32 WifiSetup_DWC_CheckDirtyFlag(Blk *);
 void WifiSetup_DWC_ClearDirtyFlag(Blk *);
 
@@ -32,7 +28,7 @@ s32 WifiSetupUser_StoreToSave(In *src) {
     if (WifiSetup_DWC_CheckDirtyFlag(&src->blk) != 0) {
         WifiSetup_DWC_ClearDirtyFlag(&src->blk);
     }
-    dst               = (Out *) (data_0203673c->p + 0x9c + 0x1000);
+    dst               = (Out *) (((u8 *) gGameData->save) + 0x9c + 0x1000);
     dst->blk          = src->blk;
     dst->w40          = src->w44;
     dst->w44          = src->w48;

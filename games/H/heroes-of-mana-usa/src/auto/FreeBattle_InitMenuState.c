@@ -1,74 +1,11 @@
-typedef signed short s16;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef signed int s32;
-typedef unsigned char u8;
+#include "game_state.h"
+#include "m2c.h"
+#include "ov120_state.h"
 typedef struct {
-    u32 lo : 16;
-    u32 rest : 16;
-} Lo;
-typedef struct {
-    u32 b0 : 1;
-    u32 r : 31;
-} B0;
-typedef struct {
-    u32 f0 : 8;
-    u32 f8 : 8;
-    u32 b16 : 1;
-    u32 b17 : 1;
-    u32 b18 : 1;
-    u32 b19 : 2;
-    u32 b21 : 1;
-    u32 b22 : 1;
-    u32 b23 : 1;
-    u32 b24 : 1;
-    u32 r : 7;
-} EF;
-typedef struct {
-    u32 lo : 16;
-    u32 mid : 8;
-    u32 b24 : 1;
-    u32 b25 : 1;
-    u32 b26 : 1;
-    u32 b27 : 1;
-    u32 r : 4;
-} WF;
-typedef struct {
-    u16 a : 1;
-    u16 v : 8;
-    u16 r : 7;
-} HV;
-typedef struct {
-    u32 w[4];
-    u32 a : 22;
-    u32 id : 8;
-    u32 z : 2;
-} Ent;
-typedef struct {
-    u8 p0[4];
-    u8 *p4;
-    u8 *p8;
-    u8 pc[0xc];
-    u32 w18;
-    u8 p1c[8];
-    HV h24;
-    s16 s26;
-    s16 s28;
-    u8 p2a[2];
-    WF w2c;
-    u8 p30[0xa4];
-    s16 d4;
-    HV d6;
-    u8 pd8[0xe14];
-    Lo eec;
-    EF ef0;
-} G;
-typedef struct {
-    u8 pad[0x2c];
-    Ent *e;
-} Q;
-extern G data_ov120_020f41e0;
-extern Q *data_0203673c;
+    u32 used : 1;
+    u32 unk_0_1 : 31;
+} RecordUsedBit;
+extern FreeBattleState sFreeBattleState;
 extern s32 FreeBattle_IsMapUnlocked(s32);
 extern void SetMissonFlag(s32, s32);
 extern void FreeBattle_BuildRecordList(void);
@@ -76,53 +13,53 @@ extern void FreeBattle_ComputeCurrentRank(s32);
 extern void FreeBattle_EnterScreenMode(void);
 void FreeBattle_InitMenuState(void) {
     s32 i;
-    data_ov120_020f41e0.ef0.b16 = 0;
-    data_ov120_020f41e0.ef0.b17 = 1;
-    data_ov120_020f41e0.ef0.b18 = 1;
-    data_ov120_020f41e0.eec.lo  = 1;
-    data_ov120_020f41e0.ef0.b21 = 0;
-    data_ov120_020f41e0.w2c.b25 = 0;
-    data_ov120_020f41e0.d6.a    = 0;
-    data_ov120_020f41e0.s28     = 0;
-    data_ov120_020f41e0.d4      = -1;
-    data_ov120_020f41e0.s26     = -1;
-    data_ov120_020f41e0.w2c.b26 = 0;
-    data_ov120_020f41e0.w18     = (data_ov120_020f41e0.w18 & ~0xff) | 0x23;
-    data_ov120_020f41e0.d6.v    = 0x23;
-    data_ov120_020f41e0.h24.v   = 0x23;
-    data_ov120_020f41e0.w2c.lo  = 0x23;
-    data_ov120_020f41e0.w2c.mid = 0x23;
-    data_ov120_020f41e0.w2c.b24 = 0;
-    data_ov120_020f41e0.ef0.b23 = 0;
-    data_ov120_020f41e0.ef0.f8  = 0x23;
+    sFreeBattleState.unk_EF0_16     = 0;
+    sFreeBattleState.unk_EF0_17     = 1;
+    sFreeBattleState.unk_EF0_18     = 1;
+    sFreeBattleState.unk_EEC_0      = 1;
+    sFreeBattleState.unk_EF0_21     = 0;
+    sFreeBattleState.unk_2C_25      = 0;
+    sFreeBattleState.unk_D6_0       = 0;
+    sFreeBattleState.unk_28         = 0;
+    sFreeBattleState.detailRecord   = -1;
+    sFreeBattleState.selectedRecord = -1;
+    sFreeBattleState.previewLoaded  = 0;
+    sFreeBattleState.scrollFlags    = (sFreeBattleState.scrollFlags & ~0xff) | 0x23;
+    sFreeBattleState.detailButton   = 0x23;
+    sFreeBattleState.unk_24_1       = 0x23;
+    sFreeBattleState.pressedButton  = 0x23;
+    sFreeBattleState.unk_2C_16      = 0x23;
+    sFreeBattleState.unk_2C_24      = 0;
+    sFreeBattleState.unk_EF0_23     = 0;
+    sFreeBattleState.unk_EF0_8      = 0x23;
     {
-        u8 v;
+        u8 mapId;
         for (i = 0x32; i <= 0x5c; i++) {
             SetMissonFlag(i, FreeBattle_IsMapUnlocked(i));
-            v                                    = i;
-            data_0203673c->e[i - 0x32 + 0x32].id = v;
+            mapId                                         = i;
+            gGameData->save->unk_0[i - 0x32 + 0x32].mapId = mapId;
         }
     }
-    if (data_ov120_020f41e0.ef0.b24) {
-        data_ov120_020f41e0.d4      = 0;
-        data_ov120_020f41e0.s26     = 0;
-        data_ov120_020f41e0.ef0.b16 = 1;
-        data_ov120_020f41e0.eec.lo  = 0x80;
+    if (sFreeBattleState.unk_EF0_24) {
+        sFreeBattleState.detailRecord   = 0;
+        sFreeBattleState.selectedRecord = 0;
+        sFreeBattleState.unk_EF0_16     = 1;
+        sFreeBattleState.unk_EEC_0      = 0x80;
         FreeBattle_EnterScreenMode();
         return;
     }
     FreeBattle_BuildRecordList();
-    if (data_ov120_020f41e0.ef0.b22) {
-        FreeBattle_ComputeCurrentRank(((Ent *) data_ov120_020f41e0.p8)->id);
-        data_ov120_020f41e0.d4      = 0;
-        data_ov120_020f41e0.s26     = 0;
-        data_ov120_020f41e0.ef0.b16 = 1;
-        data_ov120_020f41e0.eec.lo  = 8;
+    if (sFreeBattleState.unk_EF0_22) {
+        FreeBattle_ComputeCurrentRank(((FreeBattleRecordResult *) sFreeBattleState.rankEntry)->mapId);
+        sFreeBattleState.detailRecord   = 0;
+        sFreeBattleState.selectedRecord = 0;
+        sFreeBattleState.unk_EF0_16     = 1;
+        sFreeBattleState.unk_EEC_0      = 8;
         FreeBattle_EnterScreenMode();
         return;
     }
     FreeBattle_EnterScreenMode();
-    if (((B0 *) (data_ov120_020f41e0.p4 + data_ov120_020f41e0.s28 * 0x14))->b0) {
-        data_ov120_020f41e0.w2c.b27 = 1;
+    if (((RecordUsedBit *) (sFreeBattleState.records + sFreeBattleState.unk_28 * 0x14))->used) {
+        sFreeBattleState.unk_2C_27 = 1;
     }
 }

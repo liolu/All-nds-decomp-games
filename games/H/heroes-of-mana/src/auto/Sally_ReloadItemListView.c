@@ -1,14 +1,8 @@
 #include "m2c.h"
+#include "ov112_state.h"
 
-typedef struct {
-    u8 pad0[0x444];
-    void *f444;
-    u8 pad1[0x40];
-    s32 f488;
-} Dat112;
-
-extern Dat112 data_ov112_020ec588;
-extern u8 data_ov112_020eca1c[];
+extern SallyWork sSallyWork;
+extern u8 sSallyList[];
 
 void *G2_GetBG1ScrPtr(void);
 void MIi_CpuCopy16(void *src, void *dst, s32 size);
@@ -20,14 +14,14 @@ void Sally_ReloadItemListView(void) {
     u8 *p;
 
     dst = G2_GetBG1ScrPtr();
-    MIi_CpuCopy16(data_ov112_020ec588.f444, dst, 0x800);
+    MIi_CpuCopy16(sSallyWork.screenBuffer1, dst, 0x800);
     i = 0;
-    p = data_ov112_020eca1c;
+    p = sSallyList;
     do {
         i += 1;
         p[0xD38] = 0;
         p += 1;
     } while (i < 6);
-    data_ov112_020ec588.f488 = data_ov112_020ec588.f488 & ~0x780000;
+    sSallyWork.sortMode = 0;
     Sally_RebuildItemList(3);
 }

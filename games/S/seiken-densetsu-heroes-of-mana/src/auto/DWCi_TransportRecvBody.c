@@ -1,20 +1,14 @@
 /* compiler: 1.2/sp3 */
-/* near start: 5 diffs with profile "1.2/sp3" */
-/* near start: 6 diffs with profile "1.2/sp3" */
 #include "m2c.h"
+#include "ov123_state.h"
 
-typedef struct G {
-    u8 pad[0x604];
-    void (*cb)(s32, s32, s32);
-    s32 f608;
-} G;
 void MI_CpuCopy8(void *, s32, s32);
 u64 OS_GetTick(void);
 void DWCi_SetError(s32, s32);
 s32 DWCi_GetTransportRecvState(s32);
-extern G *data_ov123_020dd520;
+extern TransportInfo *sTransportInfo;
 
-void DWCi_TransportRecvBody(s32 arg0, void *arg1, s32 arg2) {
+void DWCi_TransportRecvBody(s32 aid, void *data, s32 size) {
     u8 *e;
     s32 lim;
     s32 off;
@@ -22,28 +16,28 @@ void DWCi_TransportRecvBody(s32 arg0, void *arg1, s32 arg2) {
     s32 len;
     void (*cb)(s32, s32, s32);
 
-    e = (u8 *) data_ov123_020dd520 + arg0 * 0x30;
-    if (DWCi_GetTransportRecvState(arg0) == 2) {
+    e = (u8 *) sTransportInfo + aid * 0x30;
+    if (DWCi_GetTransportRecvState(aid) == 2) {
         off = *(s32 *) (e + 0x10);
-        sum = off + arg2;
+        sum = off + size;
         if (sum > *(s32 *) (e + 8)) {
             DWCi_SetError(6, -97620);
             return;
         }
-        MI_CpuCopy8(arg1, *(s32 *) (e + 4) + off, arg2);
+        MI_CpuCopy8(data, *(s32 *) (e + 4) + off, size);
     }
-    *(s32 *) (e + 0x10) += arg2;
+    *(s32 *) (e + 0x10) += size;
     len = *(s32 *) (e + 0x18);
     if (*(s32 *) (e + 0x10) == len) {
         e[0x1D]             = 1;
         *(s32 *) (e + 0x10) = 0;
         *(s32 *) (e + 0x18) = 0;
-        cb                  = data_ov123_020dd520->cb;
+        cb                  = sTransportInfo->recvCallback;
         if (cb != NULL) {
-            cb(arg0, *(s32 *) (e + 4), len);
+            cb(aid, *(s32 *) (e + 4), len);
         }
     }
-    if (data_ov123_020dd520->f608 == 0) {
+    if (sTransportInfo->unk_608 == 0) {
         return;
     }
     if (*(s32 *) (e + 0x2C) == 0) {

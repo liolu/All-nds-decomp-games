@@ -1,9 +1,9 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-M2C_UNK putAllMap_ObjectSub(s32);                   /* extern */
-extern void *data_ov000_0204d468;
+s32 putAllMap_ObjectSub(s32);
 
 void putAllMap_Object(void) {
-    putAllMap_ObjectSub(M2C_FIELD(data_ov000_0204d468, s32 *, 0x2F0));
+    putAllMap_ObjectSub(gBattle->mapObjects);
 }

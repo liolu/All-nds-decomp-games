@@ -2,144 +2,144 @@
 
 typedef struct {
     s32 x, y, z;
-} V3;
+} Vec3s;
 typedef struct {
     s32 v;
-} S4;
+} AxisSource;
 typedef struct {
-    s32 m[9];
-} M9;
+    s32 basis[9];
+} Matrix33;
 typedef struct {
     void **vt;
-} Obj;
+} VirtualObject;
 typedef struct {
     void **vt;
     u8 pad0[0x10];
-    u8 *a;
-    M9 mat;
-    Obj *o3c;
-    Obj *o40;
-    Obj *o44;
-    void *p48;
-    V3 v4c;
-    void *p58;
-    void *p5c;
-} T;
+    u8 *data;
+    Matrix33 orientation;
+    VirtualObject *model;
+    VirtualObject *texAnim;
+    VirtualObject *colorAnim;
+    void *motion;
+    Vec3s position;
+    void *glow;
+    void *trail;
+} MotionEvent;
 typedef struct {
     u8 pad0[0x10];
-    u8 vsrc[0xc];
-    Obj *o1c;
-    Obj *o20;
+    u8 axisSourceData[0xc];
+    VirtualObject *modelData;
+    VirtualObject *texAnimData;
     u8 pad1[4];
-    Obj *o28;
-    u8 b2c[0x88 - 0x2c];
-    u8 b88;
-    u8 b89;
+    VirtualObject *colorData;
+    u8 motionParam[0x88 - 0x2c];
+    u8 translucent;
+    u8 billboard;
     u8 pad2[2];
-    u8 b8c[0x14];
-    u8 ba0[1];
-} A;
+    u8 glowParam[0x14];
+    u8 trailParam[1];
+} MotionEventData;
 
-extern void *data_ov004_020ce838;
-extern void *data_ov004_020ce870;
-extern void *data_ov004_020ce7e8;
-extern void *data_ov004_020ce7c4;
+extern void *gObjMotionEventVtable;
+extern void *gNullModelVtable;
+extern void *gNullTexAnimPlayerVtable;
+extern void *gNullColorPlayerVtable;
 
-void SceneEvent_Construct(T *, A *, void *, s32, s32);
+void SceneEvent_Construct(MotionEvent *, MotionEventData *, void *, s32, s32);
 void Mtx33_Identity(void *);
-void AxisSource_Set(S4 *, void *);
+void AxisSource_Set(AxisSource *, void *);
 s32 BattleScene_GetCamera(void *);
 s32 BattleScene_GetMainUnit(void *);
 s32 BattleScene_GetUnitList(void *);
-void AxisSource_ResolveBasis(M9 *, S4 *, s32, s32, s32);
+void AxisSource_ResolveBasis(Matrix33 *, AxisSource *, s32, s32, s32);
 void *MSL_OperatorNew(s32);
 void *ObjMotion_Construct(void *, void *, void *, void *);
-void ObjMotion_GetPosition(V3 *, void *);
+void ObjMotion_GetPosition(Vec3s *, void *);
 void *GlowEffect_Init(void *, void *, void *);
 void *TrailEffect_Init(void *, void *, void *);
 
-T *ObjMotionEvent_Construct(T *this, A *a, void *b, s32 c, s32 d) {
-    M9 m;
-    s32 s8, s7;
-    void *q;
-    S4 v4;
-    Obj *o;
-    V3 v8;
+MotionEvent *ObjMotionEvent_Construct(MotionEvent *this, MotionEventData *data, void *scene, s32 c, s32 d) {
+    Matrix33 basis;
+    s32 camera, mainUnit;
+    void *obj;
+    AxisSource axisSource;
+    VirtualObject *player;
+    Vec3s startPos;
 
-    SceneEvent_Construct(this, a, b, c, d);
-    this->vt = &data_ov004_020ce838;
-    Mtx33_Identity(&this->mat);
-    this->v4c.x = 0;
-    this->v4c.y = 0;
-    this->v4c.z = 0;
-    this->v4c.x = 0;
-    this->v4c.y = 0;
-    this->v4c.z = 0;
-    this->a     = (u8 *) a;
-    AxisSource_Set(&v4, a->vsrc);
-    s8 = BattleScene_GetCamera(b);
-    s7 = BattleScene_GetMainUnit(b);
-    AxisSource_ResolveBasis(&m, &v4, s8, s7, BattleScene_GetUnitList(b));
-    this->mat.m[0] = m.m[0];
-    this->mat.m[1] = m.m[1];
-    this->mat.m[2] = m.m[2];
-    this->mat.m[3] = m.m[3];
-    this->mat.m[4] = m.m[4];
-    this->mat.m[5] = m.m[5];
-    this->mat.m[6] = m.m[6];
-    this->mat.m[7] = m.m[7];
-    this->mat.m[8] = m.m[8];
-    o              = a->o1c;
-    if (o != NULL) {
-        o = (*(Obj * (**) (Obj *) )((u8 *) o->vt + 0x18))(o);
+    SceneEvent_Construct(this, data, scene, c, d);
+    this->vt = &gObjMotionEventVtable;
+    Mtx33_Identity(&this->orientation);
+    this->position.x = 0;
+    this->position.y = 0;
+    this->position.z = 0;
+    this->position.x = 0;
+    this->position.y = 0;
+    this->position.z = 0;
+    this->data       = (u8 *) data;
+    AxisSource_Set(&axisSource, data->axisSourceData);
+    camera   = BattleScene_GetCamera(scene);
+    mainUnit = BattleScene_GetMainUnit(scene);
+    AxisSource_ResolveBasis(&basis, &axisSource, camera, mainUnit, BattleScene_GetUnitList(scene));
+    this->orientation.basis[0] = basis.basis[0];
+    this->orientation.basis[1] = basis.basis[1];
+    this->orientation.basis[2] = basis.basis[2];
+    this->orientation.basis[3] = basis.basis[3];
+    this->orientation.basis[4] = basis.basis[4];
+    this->orientation.basis[5] = basis.basis[5];
+    this->orientation.basis[6] = basis.basis[6];
+    this->orientation.basis[7] = basis.basis[7];
+    this->orientation.basis[8] = basis.basis[8];
+    player                     = data->modelData;
+    if (player != NULL) {
+        player = (*(VirtualObject * (**) (VirtualObject *) )((u8 *) player->vt + 0x18))(player);
     } else {
-        o = MSL_OperatorNew(4);
-        if (o != NULL) {
-            o->vt = &data_ov004_020ce870;
+        player = MSL_OperatorNew(4);
+        if (player != NULL) {
+            player->vt = &gNullModelVtable;
         }
     }
-    this->o3c = o;
-    (*(void (**)(Obj *, s32))((u8 *) this->o3c->vt + 0x30))(this->o3c, a->b88);
-    (*(void (**)(Obj *, s32))((u8 *) this->o3c->vt + 0x38))(this->o3c, a->b89);
-    o = a->o20;
-    if (o != NULL) {
-        o = (*(Obj * (**) (Obj *) )((u8 *) o->vt + 0x18))(o);
+    this->model = player;
+    (*(void (**)(VirtualObject *, s32))((u8 *) this->model->vt + 0x30))(this->model, data->translucent);
+    (*(void (**)(VirtualObject *, s32))((u8 *) this->model->vt + 0x38))(this->model, data->billboard);
+    player = data->texAnimData;
+    if (player != NULL) {
+        player = (*(VirtualObject * (**) (VirtualObject *) )((u8 *) player->vt + 0x18))(player);
     } else {
-        o = MSL_OperatorNew(4);
-        if (o != NULL) {
-            o->vt = &data_ov004_020ce7e8;
+        player = MSL_OperatorNew(4);
+        if (player != NULL) {
+            player->vt = &gNullTexAnimPlayerVtable;
         }
     }
-    this->o40 = o;
-    (*(void (**)(Obj *, Obj *))((u8 *) this->o3c->vt + 0x10))(this->o3c, this->o40);
-    o = a->o28;
-    if (o != NULL) {
-        o = (*(Obj * (**) (Obj *) )((u8 *) o->vt + 0x18))(o);
+    this->texAnim = player;
+    (*(void (**)(VirtualObject *, VirtualObject *))((u8 *) this->model->vt + 0x10))(this->model, this->texAnim);
+    player = data->colorData;
+    if (player != NULL) {
+        player = (*(VirtualObject * (**) (VirtualObject *) )((u8 *) player->vt + 0x18))(player);
     } else {
-        o = MSL_OperatorNew(4);
-        if (o != NULL) {
-            o->vt = &data_ov004_020ce7c4;
+        player = MSL_OperatorNew(4);
+        if (player != NULL) {
+            player->vt = &gNullColorPlayerVtable;
         }
     }
-    this->o44 = o;
-    q         = MSL_OperatorNew(0x78);
-    if (q != NULL) {
-        q = ObjMotion_Construct(q, a->b2c, &this->mat, b);
+    this->colorAnim = player;
+    obj             = MSL_OperatorNew(0x78);
+    if (obj != NULL) {
+        obj = ObjMotion_Construct(obj, data->motionParam, &this->orientation, scene);
     }
-    this->p48 = q;
-    ObjMotion_GetPosition(&v8, this->p48);
-    this->v4c.x = v8.x;
-    this->v4c.y = v8.y;
-    this->v4c.z = v8.z;
-    q           = MSL_OperatorNew(8);
-    if (q != NULL) {
-        q = GlowEffect_Init(q, a->b8c, this->o3c);
+    this->motion = obj;
+    ObjMotion_GetPosition(&startPos, this->motion);
+    this->position.x = startPos.x;
+    this->position.y = startPos.y;
+    this->position.z = startPos.z;
+    obj              = MSL_OperatorNew(8);
+    if (obj != NULL) {
+        obj = GlowEffect_Init(obj, data->glowParam, this->model);
     }
-    this->p58 = q;
-    q         = MSL_OperatorNew(0x18);
-    if (q != NULL) {
-        q = TrailEffect_Init(q, a->ba0, this->o3c);
+    this->glow = obj;
+    obj        = MSL_OperatorNew(0x18);
+    if (obj != NULL) {
+        obj = TrailEffect_Init(obj, data->trailParam, this->model);
     }
-    this->p5c = q;
+    this->trail = obj;
     return this;
 }

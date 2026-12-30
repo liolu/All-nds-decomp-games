@@ -1,17 +1,17 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-s32 SOCL_CalmDown();                          /* extern */
-s32 SOC_Cleanup();                          /* extern */
+s32 SOCL_CalmDown();
+s32 SOC_Cleanup();
 
 s32 DWCi_AC_CleanupSocket(void) {
-    s32 temp_r0;
+    s32 result;
 
     if (SOCL_CalmDown() != 0) {
         return 0;
     }
-    temp_r0 = SOC_Cleanup();
-    if ((temp_r0 == 0) || (temp_r0 == -0x27)) {
+    result = SOC_Cleanup();
+    if ((result == 0) || (result == -0x27)) {
         return 1;
     }
     return 0;

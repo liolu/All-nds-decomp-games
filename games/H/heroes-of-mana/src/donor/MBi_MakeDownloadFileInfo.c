@@ -63,12 +63,12 @@ typedef struct MbSegmentInfo {
 } MbSegmentInfo;
 typedef struct {
     MbDownloadFileInfoHeader header;
-    MbSegmentInfo seg[(3)];
-    u32 auth_code[(136) / sizeof(u32)];
+    MbSegmentInfo seg[3];
+    u32 auth_code[136 / sizeof(u32)];
     u32 reserved[32 / sizeof(u32)];
 } MBDownloadFileInfo;
-extern const MbSegmentType MBi_defaultLoadSegList[(3)];
-extern const MbSegmentType MBi_defaultLoadSegList[(3)];
+extern const MbSegmentType MBi_defaultLoadSegList[3];
+extern const MbSegmentType MBi_defaultLoadSegList[3];
 extern void MBi_MakeDownloadFileInfo(MbDownloadFileInfoHeader *mbdlFileInfop, const void *buf);
 extern void MBi_SetSegmentInfo(const RomHeader *mbRomHeaderp, const MbSegmentType *loadSegListp, MbSegmentInfo *seg_infop,
                                u32 *child_recv_buff_addr);
@@ -78,19 +78,19 @@ void MBi_MakeDownloadFileInfo(MbDownloadFileInfoHeader *mbdlFileInfop, const voi
     MbSegmentInfo *seg_infop;
     int seg_num;
     const u16 *auth_code;
-    u32 child_recv_buff_addr = (0x02000000 + 0x002c0000);
+    u32 child_recv_buff_addr = 0x02000000 + 0x002c0000;
 
     mbRomHeaderp = (const RomHeader *) buf;
-    auth_code    = (const u16 *) ((u32) buf + (0x160));
+    auth_code    = (const u16 *) ((u32) buf + 0x160);
 
-    mbdlFileInfop->arm9EntryAddr = (u32) mbRomHeaderp->main_entry_address;
-    mbdlFileInfop->arm7EntryAddr = (u32) mbRomHeaderp->sub_entry_address;
+    mbdlFileInfop->arm9EntryAddr = mbRomHeaderp->main_entry_address;
+    mbdlFileInfop->arm7EntryAddr = mbRomHeaderp->sub_entry_address;
     seg_infop                    = (MbSegmentInfo *) (mbdlFileInfop + 1);
     loadSegListp                 = MBi_defaultLoadSegList;
 
     ((void) 0);
 
-    for (seg_num = 0; seg_num < (3); seg_num++) {
+    for (seg_num = 0; seg_num < 3; seg_num++) {
         ((void) 0);
         MBi_SetSegmentInfo(mbRomHeaderp, loadSegListp, seg_infop, &child_recv_buff_addr);
         seg_infop++;
@@ -99,7 +99,7 @@ void MBi_MakeDownloadFileInfo(MbDownloadFileInfoHeader *mbdlFileInfop, const voi
 
     {
         MBDownloadFileInfo *pMdfi = (MBDownloadFileInfo *) mbdlFileInfop;
-        MI_CpuCopy8(auth_code, &pMdfi->auth_code[0], (136));
+        MI_CpuCopy8(auth_code, &pMdfi->auth_code[0], 136);
     }
 }
 void MBi_SetSegmentInfo(const RomHeader *mbRomHeaderp, const MbSegmentType *loadSegListp, MbSegmentInfo *seg_infop,

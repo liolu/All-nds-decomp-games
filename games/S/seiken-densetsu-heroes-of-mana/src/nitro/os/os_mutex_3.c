@@ -1,33 +1,33 @@
 #include "m2c.h"
 
-void OSi_DequeueItem(void *arg0, void *arg1) {
-    void *temp_r1;
-    void *temp_r2;
+void OSi_DequeueItem(void *thread, void *mutex) {
+    void *prevItem;
+    void *prev;
 
-    temp_r2 = M2C_FIELD(arg1, void **, 0x10);
-    temp_r1 = M2C_FIELD(arg1, void **, 0x14);
-    if (temp_r2 == NULL) {
-        M2C_FIELD(arg0, void **, 0x8C) = temp_r1;
+    prev     = M2C_FIELD(mutex, void **, 0x10);
+    prevItem = M2C_FIELD(mutex, void **, 0x14);
+    if (prev == NULL) {
+        M2C_FIELD(thread, void **, 0x8C) = prevItem;
     } else {
-        M2C_FIELD(temp_r2, void **, 0x14) = temp_r1;
+        M2C_FIELD(prev, void **, 0x14) = prevItem;
     }
-    if (temp_r1 == NULL) {
-        M2C_FIELD(arg0, void **, 0x88) = temp_r2;
+    if (prevItem == NULL) {
+        M2C_FIELD(thread, void **, 0x88) = prev;
         return;
     }
-    M2C_FIELD(temp_r1, void **, 0x10) = temp_r2;
+    M2C_FIELD(prevItem, void **, 0x10) = prev;
 }
 
-void OSi_EnqueueTail(void *arg0, void *arg1) {
-    void *temp_r2;
+void OSi_EnqueueTail(void *thread, void *mutex) {
+    void *prev;
 
-    temp_r2 = M2C_FIELD(arg0, void **, 0x8C);
-    if (temp_r2 == NULL) {
-        M2C_FIELD(arg0, void **, 0x88) = arg1;
+    prev = M2C_FIELD(thread, void **, 0x8C);
+    if (prev == NULL) {
+        M2C_FIELD(thread, void **, 0x88) = mutex;
     } else {
-        M2C_FIELD(temp_r2, void **, 0x10) = arg1;
+        M2C_FIELD(prev, void **, 0x10) = mutex;
     }
-    M2C_FIELD(arg1, void **, 0x14) = temp_r2;
-    M2C_FIELD(arg1, s32 *, 0x10)   = 0;
-    M2C_FIELD(arg0, void **, 0x8C) = arg1;
+    M2C_FIELD(mutex, void **, 0x14)  = prev;
+    M2C_FIELD(mutex, s32 *, 0x10)    = 0;
+    M2C_FIELD(thread, void **, 0x8C) = mutex;
 }

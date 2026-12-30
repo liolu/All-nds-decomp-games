@@ -5,19 +5,19 @@
 
 /* The profiler string gives the original name, which the main module also uses for its own handler. */
 extern "C" void VBlankIntr(void) {
-    u32 v;
-    if (data_ov000_02051544.a != NULL) {
-        v = data_ov000_02051544.a->f20.n8;
-        if (v != 0) {
-            VBlankIntrForMovie(v);
+    u32 frame;
+    if (gLowLevelWork.a != NULL) {
+        frame = gLowLevelWork.a->f20.n8;
+        if (frame != 0) {
+            VBlankIntrForMovie(frame);
         }
     }
-    if (data_ov000_02051544.a != NULL) {
-        v = data_ov000_02051544.a->f4.b1;
-        if (v != 0) {
-            AikyoEffect_TickVBlank(v);
+    if (gLowLevelWork.a != NULL) {
+        frame = gLowLevelWork.a->f4.b1;
+        if (frame != 0) {
+            AikyoEffect_TickVBlank(frame);
         }
     }
-    data_ov000_02051544.h0++;
+    gLowLevelWork.h0++;
     ((Ov000Dtcm *) SDK_AUTOLOAD_DTCM_START)->intrCheck |= 1;
 }

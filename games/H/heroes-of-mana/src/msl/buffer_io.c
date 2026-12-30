@@ -1,11 +1,23 @@
 #include "m2c.h"
 
-void __prep_buffer(void *arg0) {
-    s32 temp_r3;
+typedef struct MslFile {
+    u8 pad_0[0x18];
+    u32 position;
+    s32 buffer;
+    s32 bufferSize;
+    s32 bufferPtr;
+    s32 bufferLength;
+    u32 bufferAlignment;
+    u8 pad_30[0x4];
+    u32 bufferPosition;
+} MslFile;
 
-    M2C_FIELD(arg0, s32 *, 0x24) = (s32) M2C_FIELD(arg0, s32 *, 0x1C);
-    temp_r3                      = M2C_FIELD(arg0, s32 *, 0x20);
-    M2C_FIELD(arg0, s32 *, 0x28) = temp_r3;
-    M2C_FIELD(arg0, s32 *, 0x28) = (s32) (temp_r3 - (M2C_FIELD(arg0, s32 *, 0x18) & M2C_FIELD(arg0, s32 *, 0x2C)));
-    M2C_FIELD(arg0, s32 *, 0x34) = (s32) M2C_FIELD(arg0, s32 *, 0x18);
+void __prep_buffer(MslFile *file) {
+    s32 bufferSize;
+
+    file->bufferPtr      = file->buffer;
+    bufferSize           = file->bufferSize;
+    file->bufferLength   = bufferSize;
+    file->bufferLength   = bufferSize - (file->position & file->bufferAlignment);
+    file->bufferPosition = file->position;
 }

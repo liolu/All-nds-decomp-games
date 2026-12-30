@@ -1,14 +1,14 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK WifiSetup_PrintMessage(M2C_UNK);               /* extern */
-M2C_UNK WifiSetupApp_SetStateFunc(M2C_UNK *);             /* extern */
-M2C_UNK WifiSetupConnectionOk_LoadGraphics();                      /* extern */
-extern s8 data_ov123_020e468c;
-extern M2C_UNK WifiSetupConnectionOk_FadeIn;
+s32 WifiSetup_PrintMessage(s32);
+s32 WifiSetupApp_SetStateFunc(s32 *);
+s32 WifiSetupConnectionOk_LoadGraphics();
+extern s8 sConnectionOkTimer;
+extern s32 WifiSetupConnectionOk_FadeIn;
 
 void WifiSetupConnectionOk_Init(void) {
-    data_ov123_020e468c = 0;
+    sConnectionOkTimer = 0;
     WifiSetupConnectionOk_LoadGraphics();
     WifiSetup_PrintMessage(0x2D);
     WifiSetupApp_SetStateFunc(&WifiSetupConnectionOk_FadeIn);

@@ -1,89 +1,89 @@
 #include "m2c.h"
 
-struct Obj {
-    virtual void f0();
-    virtual void f1();
+struct VObject {
+    virtual void vfunc_00();
+    virtual void DeleteDtor();
 };
-struct Sink {
-    virtual void f0();
-    virtual void f1();
-    virtual void f2();
-    virtual void f3();
-    virtual void f4();
-    virtual void f5();
-    virtual void f6(s32);
+struct UnitPool {
+    virtual void vfunc_00();
+    virtual void DeleteDtor();
+    virtual void vfunc_08();
+    virtual void vfunc_0C();
+    virtual void vfunc_10();
+    virtual void vfunc_14();
+    virtual void ReleaseUnit(s32);
 };
-struct Arr {
-    s32 w0;
-    s32 n;
-    Obj **items;
+struct ObjectList {
+    s32 unk_00;
+    s32 count;
+    VObject **items;
 };
-struct O {
-    virtual void f0();
-    u8 p4[8];
-    Arr *arr;
-    Obj *w10;
-    Obj *w14;
-    s32 w18;
-    s32 w1c;
-    s32 n;
-    s32 *list;
-    u8 p28[0x24];
-    s32 w4c;
-    u8 p50[8];
-    s32 w58;
+struct BattleScene {
+    virtual void vfunc_00();
+    u8 unk_04[8];
+    ObjectList *loader;
+    VObject *effectData;
+    VObject *camera;
+    s32 mainUnit;
+    s32 unk_1C;
+    s32 unitCount;
+    s32 *units;
+    u8 unk_28[0x24];
+    s32 activeEvents;
+    u8 unk_50[8];
+    s32 pendingStarts;
 };
 
 extern "C" {
 void MSL_OperatorDelete(void *);
 void MSL_OperatorDeleteArray(void *);
-Sink *BattleUnitPool_GetInstance(void);
+UnitPool *BattleUnitPool_GetInstance(void);
 void BattleUnitPool_Release(void);
-extern u8 data_ov004_020ce584[];
-O *BattleScene_Destruct(O *o);
+extern u8 gBattleSceneVtable[];
+BattleScene *BattleScene_Destruct(BattleScene *scene);
 }
 
-O *BattleScene_Destruct(O *o) {
-    Arr *a;
-    Sink *s;
+BattleScene *BattleScene_Destruct(BattleScene *scene) {
+    ObjectList *objects;
+    UnitPool *pool;
     s32 j;
     s32 i;
-    *(u8 **) o = data_ov004_020ce584;
-    i          = 0;
-    if (o->n > 0) {
+    *(u8 **) scene = gBattleSceneVtable;
+    i              = 0;
+    if (scene->unitCount > 0) {
         do {
-            s = BattleUnitPool_GetInstance();
-            s->f6(o->list[i]);
+            pool = BattleUnitPool_GetInstance();
+            pool->ReleaseUnit(scene->units[i]);
             i++;
-        } while (i < o->n);
+        } while (i < scene->unitCount);
     }
-    s = BattleUnitPool_GetInstance();
-    s->f6(o->w18);
+    pool = BattleUnitPool_GetInstance();
+    pool->ReleaseUnit(scene->mainUnit);
     BattleUnitPool_Release();
-    if (o->w14 != 0) {
-        o->w14->f1();
+    if (scene->camera != 0) {
+        scene->camera->DeleteDtor();
     }
-    a = o->arr;
-    j = 0;
-    if (a->n > 0) {
+    objects = scene->loader;
+    j       = 0;
+    if (objects->count > 0) {
         do {
-            if (a->items[j] != 0) {
-                a->items[j]->f1();
+            if (objects->items[j] != 0) {
+                objects->items[j]->DeleteDtor();
             }
             j++;
-        } while (j < a->n);
+        } while (j < objects->count);
     }
-    a->n = 0;
-    if (o->w10 != 0) {
-        o->w10->f1();
+    objects->count = 0;
+    if (scene->effectData != 0) {
+        scene->effectData->DeleteDtor();
     }
-    a = o->arr;
-    if (a != 0) {
-        MSL_OperatorDeleteArray(a->items);
-        MSL_OperatorDelete(a);
+    objects = scene->loader;
+    if (objects != 0) {
+        MSL_OperatorDeleteArray(objects->items);
+        MSL_OperatorDelete(objects);
     }
-    MSL_OperatorDeleteArray((void *) o->w58);
-    MSL_OperatorDeleteArray((void *) o->w4c);
-    MSL_OperatorDeleteArray(o->list);
-    return o;
+    MSL_OperatorDeleteArray((void *) scene->pendingStarts);
+    MSL_OperatorDeleteArray((void *) scene->activeEvents);
+    MSL_OperatorDeleteArray(scene->units);
+    return scene;
 }

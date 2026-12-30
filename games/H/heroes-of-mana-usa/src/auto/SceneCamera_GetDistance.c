@@ -1,5 +1,5 @@
 #include "m2c.h"
 
-void SceneCamera_GetDistance(s32 *arg0, void *arg1) {
-    *arg0 = M2C_FIELD(arg1, s32 *, 0xB8);
+void SceneCamera_GetDistance(s32 *outDistance, void *self) {
+    *outDistance = M2C_FIELD(self, s32 *, 0xB8);
 }

@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-s32 VramBank_GetLcdcAddress(void *arg0, s32 arg1) {
-    switch (arg1) {                                 /* irregular */
+s32 VramBank_GetLcdcAddress(void *outLcdcAddress, s32 bank) {
+    switch (bank) {                                 /* irregular */
         case 0x1:
             return 0x06800000;
         case 0x2:

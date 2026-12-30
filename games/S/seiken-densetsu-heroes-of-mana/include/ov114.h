@@ -49,14 +49,14 @@ typedef struct Ov114G {
     Ov114Cn c;
 } Ov114G;
 
-extern Ov114G data_ov114_020e11e8;
+extern Ov114G sSaveSelectWork;
 
-extern const Ov114Rng data_ov114_020e082c[];
+extern const Ov114Rng gSaveSelectAnimTable[];
 
-extern const Ov114Rng data_ov114_020e08f4[];
+extern const Ov114Rng gSaveSelectCellTable[];
 
-extern const Ov114Frm data_ov114_020e09e4[];
+extern const Ov114Frm gSaveSelectAnimFrameTable[];
 
-extern const Ov114Src data_ov114_020e0ad8[];
+extern const Ov114Src gSaveSelectCellOamTable[];
 
 #endif

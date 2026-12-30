@@ -1,14 +1,14 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
+#include "ov123_state.h"
 
-M2C_UNK OS_DisableInterrupts();
-M2C_UNK OS_RestoreInterrupts();
-extern M2C_UNK data_ov123_020df164;
+s32 OS_DisableInterrupts();
+s32 OS_RestoreInterrupts();
 
-void WCM_SetRecvDCFCallback(s32 arg0) {
-    M2C_UNK t;
+void WCM_SetRecvDCFCallback(s32 callback) {
+    s32 t;
 
-    t                                            = OS_DisableInterrupts();
-    M2C_FIELD(&data_ov123_020df164, s32 *, 0x28) = arg0;
+    t                         = OS_DisableInterrupts();
+    wcmCpsifWork.recvCallback = callback;
     OS_RestoreInterrupts(t);
 }

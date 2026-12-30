@@ -1,5 +1,5 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-u32 data_ov123_020df358[25];
-u32 data_ov123_020df3bc[48];
+u32 sTcpRstSocket[25];
+u32 sScavengerThread[48];

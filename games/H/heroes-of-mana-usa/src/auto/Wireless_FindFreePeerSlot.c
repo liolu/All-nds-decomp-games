@@ -1,21 +1,17 @@
 #include "m2c.h"
+#include "ov121_state.h"
 
-extern M2C_UNK data_ov121_020f6084;
+extern WirelessPeer sWirelessPeerSlots[];
 
 s32 Wireless_FindFreePeerSlot(void) {
-    M2C_UNK *var_r1;
-    s32 var_r2;
+    WirelessPeer *peer;
+    s32 i;
 
-    var_r1 = &data_ov121_020f6084;
-    var_r2 = 0;
-loop_1:
-    if (((u32) (M2C_FIELD(var_r1, s32 *, 0x58) << 0x1F) >> 0x1F) == 0) {
-        return (var_r2 * 0x5C) + (s32) &data_ov121_020f6084;
+    peer = sWirelessPeerSlots;
+    for (i = 0; i < 0xF; i++, peer++) {
+        if (GET_BITS(*(s32 *) ((u8 *) peer + 0x58), 0, 1) == 0) {
+            return (s32) &sWirelessPeerSlots[i];
+        }
     }
-    var_r2 += 1;
-    var_r1 = (void *) ((u8 *) (u8 *) var_r1 + 0x5C);
-    if (var_r2 >= 0xF) {
-        return 0;
-    }
-    goto loop_1;
+    return 0;
 }

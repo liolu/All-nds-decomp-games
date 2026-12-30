@@ -1,14 +1,14 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-M2C_UNK DeleteNoAnimeObjOnlyOne();                      /* extern */
-M2C_UNK deleteComObjByComno(void *, s32);           /* extern */
-extern void *data_ov000_0204d468;
+s32 DeleteNoAnimeObjOnlyOne();
+s32 deleteComObjByComno(void *, s32);
 
 void deleteTrentoIcon(void) {
-    deleteComObjByComno(data_ov000_0204d468 + 0x78C, 0xFFB9);
-    if (M2C_FIELD(data_ov000_0204d468, s32 *, 0x1F4) != 0) {
+    deleteComObjByComno(((u8 *) gBattle) + 0x78C, 0xFFB9);
+    if (gBattle->trentIcon != 0) {
         DeleteNoAnimeObjOnlyOne();
-        M2C_FIELD(data_ov000_0204d468, s32 *, 0x1F4) = 0;
+        gBattle->trentIcon = 0;
     }
 }

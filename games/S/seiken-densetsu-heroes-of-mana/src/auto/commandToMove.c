@@ -135,13 +135,13 @@ typedef struct {
     u32 *buffer;
 } Message;
 
-extern Game *data_02038538;
-extern Work *data_ov000_0204d468;
-extern Obj data_ov003_020acb90[];
-extern Transfer data_ov003_020b11c8;
-extern u8 data_ov003_020b11cc[];
-extern System data_ov003_020b1388;
-extern Event *data_ov109_020e54c0;
+extern Game *gGameData;
+extern Work *gBattle;
+extern Obj gUnits[];
+extern Transfer gTrsGameWork;
+extern u8 gVsSettings[];
+extern System gTrsRequests;
+extern Event *gShipScreen;
 
 void MIi_CpuCopy16(const void *, void *, u32);
 void OS_FreeToHeap(s32, s32, void *);
@@ -192,27 +192,26 @@ void commandToMove(Message *msg) {
             remaining--;
             switch (cmd) {
                 case 8:
-                    if (data_ov003_020acb90[index].active && data_ov003_020acb90[index].unit != NULL &&
-                        !data_ov003_020acb90[index].unit->disabled) {
-                        if (data_ov000_0204d468->f27 == 0) {
-                            data_ov000_0204d468->f27 = a;
-                            data_ov000_0204d468->f8  = index;
-                            if (data_ov000_0204d468->b29 && !data_ov000_0204d468->b28) {
-                                TrsGodbeastCallToChild(data_ov000_0204d468->f8, data_ov000_0204d468->f27);
+                    if (gUnits[index].active && gUnits[index].unit != NULL && !gUnits[index].unit->disabled) {
+                        if (gBattle->f27 == 0) {
+                            gBattle->f27 = a;
+                            gBattle->f8  = index;
+                            if (gBattle->b29 && !gBattle->b28) {
+                                TrsGodbeastCallToChild(gBattle->f8, gBattle->f27);
                             }
-                            if (data_ov000_0204d468->b12) {
-                                data_ov109_020e54c0->type = 15;
+                            if (gBattle->b12) {
+                                gShipScreen->type = 15;
                             }
-                            data_ov000_0204d468->b16 = 0;
-                            data_ov000_0204d468->f20 = 25;
-                            data_ov000_0204d468->b17 = 1;
+                            gBattle->b16 = 0;
+                            gBattle->f20 = 25;
+                            gBattle->b17 = 1;
                         }
                     } else {
-                        data_ov000_0204d468->b17 = 0;
+                        gBattle->b17 = 0;
                     }
                     break;
                 case 7:
-                    o = &data_ov003_020acb90[index];
+                    o = &gUnits[index];
                     if (o->active && o->unit != NULL && !o->unit->disabled) {
                         SetUseWaza(o, a, o->unit->waza[a]);
                         order = o->order;
@@ -226,7 +225,7 @@ void commandToMove(Message *msg) {
                             break;
                         } else {
                             targets =
-                                GetUnitForAttack(o, o->attackId, &out2, &out1, 1, data_02038538->waza[o->attackId].targetMode);
+                                GetUnitForAttack(o, o->attackId, &out2, &out1, 1, gGameData->waza[o->attackId].targetMode);
                             if (out2 == 0) {
                                 SetUseWaza(o, 0, o->unit->waza[0]);
                             } else {
@@ -241,18 +240,18 @@ void commandToMove(Message *msg) {
                     }
                     break;
                 case 0:
-                    o = &data_ov003_020acb90[index];
+                    o = &gUnits[index];
                     if (o->active && o->unit != NULL && !o->unit->disabled) {
                         objSetDistanceForOrder(o, a, b);
                     }
                     break;
                 case 1:
-                    MakeUnitOne(&data_02038538->kuni[index], a);
+                    MakeUnitOne(&gGameData->kuni[index], a);
                     refresh = 1;
                     break;
                 case 2:
-                    data_02038538->kuni[index].houses[a].state = 0;
-                    SetKUNI_paras(&data_02038538->kuni[index].houses[a], sizeof(House));
+                    gGameData->kuni[index].houses[a].state = 0;
+                    SetKUNI_paras(&gGameData->kuni[index].houses[a], sizeof(House));
                     break;
                 case 3: {
                     s32 h;
@@ -260,117 +259,117 @@ void commandToMove(Message *msg) {
                     if (h >= 8) {
                         h = 8;
                     }
-                    data_02038538->kuni[index].houses[h].type = b;
-                    BuildHouse(&data_02038538->kuni[index], a);
+                    gGameData->kuni[index].houses[h].type = b;
+                    BuildHouse(&gGameData->kuni[index], a);
                 } break;
                 case 4:
-                    RelifeCarisumaOne(&data_02038538->kuni[index], a);
+                    RelifeCarisumaOne(&gGameData->kuni[index], a);
                     break;
                 case 5:
                     Units_RemoveUnit(index);
-                    if (index == data_ov000_0204d468->kuni) {
+                    if (index == gBattle->kuni) {
                         refresh = 1;
                     }
                     break;
                 case 9:
                     Make2DeleteForCarisuma(index);
-                    if (index == data_ov000_0204d468->kuni) {
+                    if (index == gBattle->kuni) {
                         refresh = 1;
                     }
                     break;
                 case 6:
-                    idx                                   = index;
-                    data_02038538->units[idx].unavailable = 1;
-                    data_02038538->units[idx].target      = invalid;
-                    SetUD_ST_paras((u8 *) &data_02038538->units[idx] + 4, 4);
-                    SetUD_ST_paras(&data_02038538->units[idx].target, 1);
+                    idx                               = index;
+                    gGameData->units[idx].unavailable = 1;
+                    gGameData->units[idx].target      = invalid;
+                    SetUD_ST_paras((u8 *) &gGameData->units[idx] + 4, 4);
+                    SetUD_ST_paras(&gGameData->units[idx].target, 1);
                     break;
                 case 10:
                     switch (index) {
                         case 0:
-                            data_ov003_020b11c8.a4 = a;
-                            send                   = 1;
+                            gTrsGameWork.a4 = a;
+                            send            = 1;
                             break;
                         case 1:
-                            data_ov003_020b11c8.a5 = a;
-                            send                   = 1;
+                            gTrsGameWork.a5 = a;
+                            send            = 1;
                             break;
                         case 2:
-                            data_ov003_020b11c8.a6 = a;
-                            send                   = 1;
+                            gTrsGameWork.a6 = a;
+                            send            = 1;
                             break;
                         case 3:
-                            data_ov003_020b11c8.ae = a;
-                            send                   = 1;
+                            gTrsGameWork.ae = a;
+                            send            = 1;
                             break;
                         case 4:
-                            data_ov003_020b11c8.a2e = a;
-                            send                    = 1;
+                            gTrsGameWork.a2e = a;
+                            send             = 1;
                             break;
                         case 5:
-                            data_ov003_020b11c8.ac = a;
-                            send                   = 1;
+                            gTrsGameWork.ac = a;
+                            send            = 1;
                             break;
                         case 6:
-                            data_ov003_020b11c8.a2c = a;
-                            send                    = 1;
+                            gTrsGameWork.a2c = a;
+                            send             = 1;
                             break;
                         case 7:
-                            data_ov003_020b11c8.af = a;
-                            send                   = 1;
+                            gTrsGameWork.af = a;
+                            send            = 1;
                             break;
                         case 8:
-                            data_ov003_020b11c8.a2f = a;
-                            send                    = 1;
+                            gTrsGameWork.a2f = a;
+                            send             = 1;
                             break;
                         case 9:
-                            data_ov003_020b11c8.a10 = a;
-                            send                    = 1;
+                            gTrsGameWork.a10 = a;
+                            send             = 1;
                             break;
                         case 10:
-                            data_ov003_020b11c8.a30 = a;
-                            send                    = 1;
+                            gTrsGameWork.a30 = a;
+                            send             = 1;
                             break;
                         case 11:
-                            data_ov000_0204d468->f2 = 6;
+                            gBattle->f2 = 6;
                             break;
                         case 14:
-                            data_ov000_0204d468->b14 = 1;
+                            gBattle->b14 = 1;
                             break;
                         case 12:
-                            if (!data_ov000_0204d468->b0 && data_ov000_0204d468->command == 0) {
-                                if (!data_ov000_0204d468->b28) {
-                                    if (data_ov000_0204d468->b1) {
-                                        data_ov000_0204d468->command = data_ov000_0204d468->mode;
-                                        SetTrsObjCommand(10, 12, data_ov000_0204d468->mode, 0);
-                                        data_ov000_0204d468->f10 = 5;
-                                        data_ov003_020b1388.callbacks[6]();
-                                        data_ov000_0204d468->f2 = 8;
+                            if (!gBattle->b0 && gBattle->command == 0) {
+                                if (!gBattle->b28) {
+                                    if (gBattle->b1) {
+                                        gBattle->command = gBattle->mode;
+                                        SetTrsObjCommand(10, 12, gBattle->mode, 0);
+                                        gBattle->f10 = 5;
+                                        gTrsRequests.callbacks[6]();
+                                        gBattle->f2 = 8;
                                     } else {
-                                        data_ov000_0204d468->mode    = a;
-                                        data_ov000_0204d468->command = a;
-                                        SetTrsObjCommand(10, 12, data_ov000_0204d468->command, 0);
-                                        data_ov000_0204d468->f10 = 5;
-                                        data_ov003_020b1388.callbacks[6]();
+                                        gBattle->mode    = a;
+                                        gBattle->command = a;
+                                        SetTrsObjCommand(10, 12, gBattle->command, 0);
+                                        gBattle->f10 = 5;
+                                        gTrsRequests.callbacks[6]();
                                     }
-                                } else if (data_ov000_0204d468->b1) {
-                                    data_ov000_0204d468->f2      = 7;
-                                    data_ov000_0204d468->command = a;
-                                    SetTrsObjCommand(10, 12, data_ov000_0204d468->command, 0);
-                                    data_ov000_0204d468->f10 = 5;
-                                    data_ov003_020b1388.callbacks[7]();
+                                } else if (gBattle->b1) {
+                                    gBattle->f2      = 7;
+                                    gBattle->command = a;
+                                    SetTrsObjCommand(10, 12, gBattle->command, 0);
+                                    gBattle->f10 = 5;
+                                    gTrsRequests.callbacks[7]();
                                 } else {
-                                    data_ov000_0204d468->command = a;
-                                    SetTrsObjCommand(10, 12, data_ov000_0204d468->command, 0);
-                                    data_ov000_0204d468->f10 = 5;
-                                    data_ov003_020b1388.callbacks[7]();
+                                    gBattle->command = a;
+                                    SetTrsObjCommand(10, 12, gBattle->command, 0);
+                                    gBattle->f10 = 5;
+                                    gTrsRequests.callbacks[7]();
                                 }
                             }
                             break;
                         case 13:
-                            if (data_ov000_0204d468->b28) {
-                                data_ov000_0204d468->f8_8 = a;
-                                data_ov000_0204d468->b16  = 0;
+                            if (gBattle->b28) {
+                                gBattle->f8_8 = a;
+                                gBattle->b16  = 0;
                             }
                             break;
                     }
@@ -379,13 +378,13 @@ void commandToMove(Message *msg) {
         } while (remaining > 0);
     }
     if (refresh == 1) {
-        checkUnitKazuInShip(data_ov000_0204d468->kuni);
+        checkUnitKazuInShip(gBattle->kuni);
     }
-    if (send == 1 && !data_ov000_0204d468->b28) {
+    if (send == 1 && !gBattle->b28) {
         etc.type = 9;
-        MIi_CpuCopy16(data_ov003_020b11cc, etc.body, 0x48);
+        MIi_CpuCopy16(gVsSettings, etc.body, 0x48);
         SetTrsDataForEtc(&etc, 0x4c);
-        data_ov003_020b1388.callbacks[3]();
+        gTrsRequests.callbacks[3]();
     }
     if (msg->buffer != NULL) {
         OS_FreeToHeap(0, -1, msg->buffer);

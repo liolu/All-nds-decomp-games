@@ -1,9 +1,5 @@
 #include "m2c.h"
-
-typedef struct {
-    u8 pad[0xde0];
-    u32 flags;
-} A;
+#include "ov122_state.h"
 
 s32 Wifi_UpdateMenuInput(void);
 void Wifi_ChangeScreenWithFade(s32, s32);
@@ -13,18 +9,17 @@ u32 WifiSetupSystem_RunLoginDownload(void);
 void WifiSetupSystem_QueueDisconnect(void);
 u32 WifiSetupSystem_RunDisconnect(void);
 s32 WifiSetupSystem_ProcessNetwork(void);
-extern A data_ov122_02061504;
-extern s32 data_ov122_020623b0;
+extern WifiWork sWifiWork;
 
 s32 Wifi_StepConnect(void) {
-    s32 go;
-    data_ov122_02061504.flags |= 0x80;
+    s32 connecting;
+    sWifiWork.bits_DE0 |= 0x80;
     Wifi_ChangeScreenWithFade(2, 0x80000000);
     if (WifiSetupSystem_QueueLoginDownload() == 0) {
         Wifi_HandleNetworkError(3);
         return 0;
     }
-    go = 1;
+    connecting = 1;
     do {
         if (Wifi_UpdateMenuInput() == 3) {
             WifiSetupSystem_QueueDisconnect();
@@ -50,15 +45,15 @@ s32 Wifi_StepConnect(void) {
             case 2:
                 break;
             case 1:
-                go = 0;
+                connecting = 0;
                 break;
             case 3:
             case 4:
                 Wifi_HandleNetworkError(3);
                 return 0;
         }
-    } while (go != 0);
-    data_ov122_02061504.flags &= ~0x80;
-    data_ov122_020623b0 = 1;
+    } while (connecting != 0);
+    sWifiWork.bits_DE0 &= ~0x80;
+    sWifiSession.unk_0 = 1;
     return 1;
 }

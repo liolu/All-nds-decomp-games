@@ -1,33 +1,33 @@
 #include "m2c.h"
+#include "ov123_state.h"
 
-M2C_UNK OS_LockMutex(void *);                       /* extern */
-M2C_UNK OS_UnlockMutex(void *);                      /* extern */
-M2C_UNK WifiSetupSsl_Update();                      /* extern */
-s32 WifiSetupSsl_IsConnected();                          /* extern */
-s32 WifiSetupSsl_IsIdle();                          /* extern */
-s32 WifiSetupSsl_Send(void *, M2C_UNK *, M2C_UNK); /* extern */
-s32 WifiSetupSession_EnsureLogin();                          /* extern */
-M2C_UNK WifiSetupSession_ConnectServer();                      /* extern */
-M2C_UNK WifiSetupSession_ProcessToken();                      /* extern */
-s32 WifiSetupSession_HasToken();                          /* extern */
-extern M2C_UNK data_ov123_020e4784;
-extern M2C_UNK WifiSetupSession_OnSendDone;
+s32 OS_LockMutex(void *);
+s32 OS_UnlockMutex(void *);
+s32 WifiSetupSsl_Update();
+s32 WifiSetupSsl_IsConnected();
+s32 WifiSetupSsl_IsIdle();
+s32 WifiSetupSsl_Send(void *, s32 *, s32);
+s32 WifiSetupSession_EnsureLogin();
+s32 WifiSetupSession_ConnectServer();
+s32 WifiSetupSession_ProcessToken();
+s32 WifiSetupSession_HasToken();
+extern s32 WifiSetupSession_OnSendDone;
 
 void WifiSetupSession_Process(void) {
-    u32 temp_r0;
+    u32 state;
 
     WifiSetupSsl_Update();
-    if (M2C_FIELD(&data_ov123_020e4784, void **, 8) == NULL) {
+    if (((void *) sSession.work) == NULL) {
         return;
     }
     WifiSetupSession_ProcessToken();
-    temp_r0 = M2C_FIELD(M2C_FIELD(&data_ov123_020e4784, void **, 8), u32 *, 0);
-    switch (temp_r0) {
+    state = M2C_FIELD(((void *) sSession.work), u32 *, 0);
+    switch (state) {
         default:
             break;
         case 5:
             if (WifiSetupSsl_IsIdle() != 0) {
-                M2C_FIELD(M2C_FIELD(&data_ov123_020e4784, void **, 8), u32 *, 0) = 0U;
+                M2C_FIELD(((void *) sSession.work), u32 *, 0) = 0U;
             }
             break;
         case 1:
@@ -38,25 +38,25 @@ void WifiSetupSession_Process(void) {
         case 3:
         case 4:
             if (WifiSetupSsl_IsConnected() == 0) {
-                M2C_FIELD(M2C_FIELD(&data_ov123_020e4784, void **, 8), u32 *, 0) = 5U;
-                OS_LockMutex(M2C_FIELD(&data_ov123_020e4784, void **, 8) + 0xD2C);
-                if (M2C_FIELD(M2C_FIELD(&data_ov123_020e4784, void **, 8), s32 *, 0xBD4) == 2) {
-                    M2C_FIELD(M2C_FIELD(&data_ov123_020e4784, void **, 8), s32 *, 0xBD4) = 0;
+                M2C_FIELD(((void *) sSession.work), u32 *, 0) = 5U;
+                OS_LockMutex(((void *) sSession.work) + 0xD2C);
+                if (M2C_FIELD(((void *) sSession.work), s32 *, 0xBD4) == 2) {
+                    M2C_FIELD(((void *) sSession.work), s32 *, 0xBD4) = 0;
                 }
-                OS_UnlockMutex(M2C_FIELD(&data_ov123_020e4784, void **, 8) + 0xD2C);
+                OS_UnlockMutex(((void *) sSession.work) + 0xD2C);
             }
             break;
     }
-    if (M2C_FIELD(M2C_FIELD(&data_ov123_020e4784, void **, 8), s32 *, 0xBD4) != 1) {
+    if (M2C_FIELD(((void *) sSession.work), s32 *, 0xBD4) != 1) {
         return;
     }
     if (WifiSetupSession_EnsureLogin() == 0) {
         return;
     }
-    OS_LockMutex(M2C_FIELD(&data_ov123_020e4784, void **, 8) + 0xD2C);
-    M2C_FIELD(M2C_FIELD(&data_ov123_020e4784, void **, 8), s32 *, 0xBD4) = 2;
-    if (WifiSetupSsl_Send(M2C_FIELD(&data_ov123_020e4784, void **, 8) + 0x620, &WifiSetupSession_OnSendDone, 0) == 0) {
-        M2C_FIELD(M2C_FIELD(&data_ov123_020e4784, void **, 8), s32 *, 0xBD4) = 1;
+    OS_LockMutex(((void *) sSession.work) + 0xD2C);
+    M2C_FIELD(((void *) sSession.work), s32 *, 0xBD4) = 2;
+    if (WifiSetupSsl_Send(((void *) sSession.work) + 0x620, &WifiSetupSession_OnSendDone, 0) == 0) {
+        M2C_FIELD(((void *) sSession.work), s32 *, 0xBD4) = 1;
     }
-    OS_UnlockMutex(M2C_FIELD(&data_ov123_020e4784, void **, 8) + 0xD2C);
+    OS_UnlockMutex(((void *) sSession.work) + 0xD2C);
 }

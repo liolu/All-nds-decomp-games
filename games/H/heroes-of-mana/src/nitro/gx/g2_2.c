@@ -1,41 +1,41 @@
 #include "m2c.h"
 
-void G2x_SetBlendBrightness_(void *arg0, s32 arg1, s32 arg2) {
-    if (arg2 < 0) {
-        M2C_FIELD(arg0, s16 *, 0) = (s16) (arg1 | 0xC0);
-        M2C_FIELD(arg0, s16 *, 4) = (s16) (-arg2);
+void G2x_SetBlendBrightness_(void *reg, s32 plane, s32 brightness) {
+    if (brightness < 0) {
+        M2C_FIELD(reg, s16 *, 0) = (s16) (plane | 0xC0);
+        M2C_FIELD(reg, s16 *, 4) = (s16) (-brightness);
     } else {
-        M2C_FIELD(arg0, s16 *, 0) = (s16) (arg1 | 0x80);
-        M2C_FIELD(arg0, s16 *, 4) = (s16) arg2;
+        M2C_FIELD(reg, s16 *, 0) = (s16) (plane | 0x80);
+        M2C_FIELD(reg, s16 *, 4) = (s16) brightness;
     }
 }
 
-void G2x_SetBlendBrightnessExt_(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
-    M2C_FIELD(arg0, s16 *, 2) = (s16) (arg3 | (arg4 << 8));
-    if (arg5 < 0) {
-        M2C_FIELD(arg0, s16 *, 0) = (s16) (arg1 | 0xC0 | (arg2 << 8));
-        M2C_FIELD(arg0, s16 *, 4) = (s16) (0 - arg5);
+void G2x_SetBlendBrightnessExt_(void *reg, s32 plane, s32 brightness, s32 unused, s32 unused2, s32 brightness2) {
+    M2C_FIELD(reg, s16 *, 2) = (s16) (unused | (unused2 << 8));
+    if (brightness2 < 0) {
+        M2C_FIELD(reg, s16 *, 0) = (s16) (plane | 0xC0 | (brightness << 8));
+        M2C_FIELD(reg, s16 *, 4) = (s16) (0 - brightness2);
         return;
     }
-    M2C_FIELD(arg0, s16 *, 0) = (s16) (arg1 | 0x80 | (arg2 << 8));
-    M2C_FIELD(arg0, s16 *, 4) = (s16) arg5;
+    M2C_FIELD(reg, s16 *, 0) = (s16) (plane | 0x80 | (brightness << 8));
+    M2C_FIELD(reg, s16 *, 4) = (s16) brightness2;
 }
 
-void G2x_ChangeBlendBrightness_(void *arg0, s32 arg1) {
-    s32 temp_r2;
-    u16 temp_r3;
+void G2x_ChangeBlendBrightness_(void *reg, s32 plane) {
+    s32 effect;
+    u16 control;
 
-    temp_r3 = M2C_FIELD(arg0, u16 *, 0);
-    temp_r2 = temp_r3 & 0xC0;
-    if (arg1 < 0) {
-        if (temp_r2 == 0x80) {
-            M2C_FIELD(arg0, u16 *, 0) = (u16) ((temp_r3 & ~0xC0) | 0xC0);
+    control = M2C_FIELD(reg, u16 *, 0);
+    effect  = control & 0xC0;
+    if (plane < 0) {
+        if (effect == 0x80) {
+            M2C_FIELD(reg, u16 *, 0) = (u16) ((control & ~0xC0) | 0xC0);
         }
-        M2C_FIELD(arg0, s16 *, 4) = (s16) (0 - arg1);
+        M2C_FIELD(reg, s16 *, 4) = (s16) (0 - plane);
         return;
     }
-    if (temp_r2 == 0xC0) {
-        M2C_FIELD(arg0, u16 *, 0) = (u16) ((temp_r3 & ~0xC0) | 0x80);
+    if (effect == 0xC0) {
+        M2C_FIELD(reg, u16 *, 0) = (u16) ((control & ~0xC0) | 0x80);
     }
-    M2C_FIELD(arg0, s16 *, 4) = (s16) arg1;
+    M2C_FIELD(reg, s16 *, 4) = (s16) plane;
 }

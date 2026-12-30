@@ -3,8 +3,8 @@
 int FindFinal(int, int);
 void xcode_buf(int, int);
 void ProcessStatement(int, int);
-extern int *data_ov123_020db36c;
-extern int data_ov123_020db370;
+extern int *sStatsXorKey;
+extern int sStatsXorKeyGameSpy;
 
 int ProcessInBuffer(int a, int n) {
     int len;
@@ -13,8 +13,8 @@ int ProcessInBuffer(int a, int n) {
     start = n;
     e     = FindFinal(a, n);
     while (n > 0 && e != 0) {
-        len                 = e - a;
-        data_ov123_020db36c = &data_ov123_020db370;
+        len          = e - a;
+        sStatsXorKey = &sStatsXorKeyGameSpy;
         xcode_buf(a, len);
         ProcessStatement(a, len);
         n -= len + 7;

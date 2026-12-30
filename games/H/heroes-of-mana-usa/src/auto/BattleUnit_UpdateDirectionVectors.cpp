@@ -26,61 +26,61 @@ struct V {
         y = b;
         z = c;
     }
-    V(const V &o) {
-        x = o.x;
-        y = o.y;
-        z = o.z;
+    V(const V &self) {
+        x = self.x;
+        y = self.y;
+        z = self.z;
     }
 };
 
-struct Obj {
-    u8 p0[0x60];
-    s32 dir;
-    Fx ang;
-    Fx ang2;
-    V v6c;
-    V v78;
-    V v84;
-    u8 p90[0xbc - 0x90];
-    void *bc;
+struct BattleUnit {
+    u8 unk_00[0x60];
+    s32 direction;
+    Fx yaw;
+    Fx viewYaw;
+    V axisRight;
+    V axisUp;
+    V axisForward;
+    u8 unk_90[0xbc - 0x90];
+    void *camera;
 };
 
 extern "C" Fx SceneCamera_GetYaw(void *);
 extern "C" V Vec3_RotateY(const V &in, Fx a);
 
-extern "C" void BattleUnit_UpdateDirectionVectors(Obj *o) {
-    o->ang = Fx(0);
-    switch (o->dir) {
+extern "C" void BattleUnit_UpdateDirectionVectors(BattleUnit *self) {
+    self->yaw = Fx(0);
+    switch (self->direction) {
         case 0:
-            o->ang = Fx(0);
+            self->yaw = Fx(0);
             break;
         case 1:
-            o->ang = Fx(0x2d0000);
+            self->yaw = Fx(0x2d0000);
             break;
         case 2:
-            o->ang = Fx(0x5a0000);
+            self->yaw = Fx(0x5a0000);
             break;
         case 3:
-            o->ang = Fx(0x870000);
+            self->yaw = Fx(0x870000);
             break;
         case 4:
-            o->ang = Fx(0xb40000);
+            self->yaw = Fx(0xb40000);
             break;
         case 5:
-            o->ang = Fx(0xe10000);
+            self->yaw = Fx(0xe10000);
             break;
         case 6:
-            o->ang = Fx(0x10e0000);
+            self->yaw = Fx(0x10e0000);
             break;
         case 7:
-            o->ang = Fx(0x13b0000);
+            self->yaw = Fx(0x13b0000);
             break;
     }
-    o->ang2 = o->ang - (SceneCamera_GetYaw(o->bc) - Fx(0x5a0000));
-    if (o->ang2.v < 0) {
-        o->ang2 = o->ang2 + Fx(0x1680000);
+    self->viewYaw = self->yaw - (SceneCamera_GetYaw(self->camera) - Fx(0x5a0000));
+    if (self->viewYaw.v < 0) {
+        self->viewYaw = self->viewYaw + Fx(0x1680000);
     }
-    o->v6c = V(Vec3_RotateY(V(0x10000, 0, 0), o->ang));
-    o->v78 = V(0, 0x10000, 0);
-    o->v84 = V(Vec3_RotateY(V(0, 0, 0x10000), o->ang));
+    self->axisRight   = V(Vec3_RotateY(V(0x10000, 0, 0), self->yaw));
+    self->axisUp      = V(0, 0x10000, 0);
+    self->axisForward = V(Vec3_RotateY(V(0, 0, 0x10000), self->yaw));
 }

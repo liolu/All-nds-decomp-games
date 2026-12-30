@@ -8,11 +8,11 @@ extern u8 KeyingMotionKey_Destruct[];
 extern u8 KeyingMotionKey_Load[];
 extern u8 KeyingMotionKey_DeleteDtor[];
 
-u32 data_ov004_020c9964[8] = {(u32) &KeyingMotionKey_Destruct,
-                              (u32) &KeyingMotionKey_DeleteDtor,
-                              (u32) &SharedPtrCtrl_GetZero,
-                              (u32) &SharedPtrCtrl_DisposeNoop,
-                              (u32) &SharedPtrCtrl_GetDeleterNull,
-                              (u32) &KeyingMotionKey_Load,
-                              0x00000000,
-                              0x00000000};
+u32 gKeyingMotionKeyVtable[8] = {(u32) &KeyingMotionKey_Destruct,
+                                 (u32) &KeyingMotionKey_DeleteDtor,
+                                 (u32) &SharedPtrCtrl_GetZero,
+                                 (u32) &SharedPtrCtrl_DisposeNoop,
+                                 (u32) &SharedPtrCtrl_GetDeleterNull,
+                                 (u32) &KeyingMotionKey_Load,
+                                 0x00000000,
+                                 0x00000000};

@@ -3,30 +3,30 @@ typedef int s32;
 typedef unsigned char u8;
 extern void OS_InitMessageQueue(void *, s32, s32);
 extern void SOCLi_FreeCommandPacket(s32);
-extern u8 *data_ov123_020e09e0;
-extern s32 data_ov123_020e0a24;
-extern u8 data_ov123_020e0a28;
-s32 SOCLi_StartupCommandPacketQueue(s32 arg0) {
-    s32 temp_r0, t2;
-    s32 temp_r5;
-    s32 var_r4;
-    s32 var_r5;
-    var_r4  = arg0;
-    temp_r5 = ((var_r4 * 4) + 3) & ~3;
-    t2      = ((var_r4 * 0x2C) + 3) & ~3;
-    temp_r0 = (*(s32(**)(s32))(data_ov123_020e09e0 + 0x18))(t2 + temp_r5);
-    if (temp_r0 == 0) {
+extern u8 *sSoclConfig;
+extern s32 sCommandPacketPool;
+extern u8 sCommandPacketQueue;
+s32 SOCLi_StartupCommandPacketQueue(s32 count) {
+    s32 memory, t2;
+    s32 queueSize;
+    s32 i;
+    s32 packet;
+    i         = count;
+    queueSize = ((i * 4) + 3) & ~3;
+    t2        = ((i * 0x2C) + 3) & ~3;
+    memory    = (*(s32(**)(s32))(sSoclConfig + 0x18))(t2 + queueSize);
+    if (memory == 0) {
         return -1;
     }
-    OS_InitMessageQueue(&data_ov123_020e0a28, temp_r0, var_r4);
-    var_r5 = temp_r0 + temp_r5;
-    if (var_r4 > 0) {
+    OS_InitMessageQueue(&sCommandPacketQueue, memory, i);
+    packet = memory + queueSize;
+    if (i > 0) {
         do {
-            SOCLi_FreeCommandPacket(var_r5);
-            var_r4 -= 1;
-            var_r5 += 0x2C;
-        } while (var_r4 > 0);
+            SOCLi_FreeCommandPacket(packet);
+            i -= 1;
+            packet += 0x2C;
+        } while (i > 0);
     }
-    data_ov123_020e0a24 = temp_r0;
+    sCommandPacketPool = memory;
     return 0;
 }

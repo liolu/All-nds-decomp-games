@@ -1,26 +1,26 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-s8 DWCi_AC_GetApTypeFromIndex(u8);                         /* extern */
-void *DWCi_AC_GetWork(M2C_UNK);                 /* extern */
+s8 DWCi_AC_GetApTypeFromIndex(u8);
+void *DWCi_AC_GetWork(s32);
 
-void DWCi_AC_SetState(u8 arg0) {
-    void *temp_r4;
-    void *temp_r5;
+void DWCi_AC_SetState(u8 state) {
+    void *searchWork;
+    void *work;
 
-    temp_r5                     = DWCi_AC_GetWork(1);
-    temp_r4                     = DWCi_AC_GetWork(0x10);
-    M2C_FIELD(temp_r5, u8 *, 9) = arg0;
-    if ((u32) arg0 >= 0x10U) {
+    work                     = DWCi_AC_GetWork(1);
+    searchWork               = DWCi_AC_GetWork(0x10);
+    M2C_FIELD(work, u8 *, 9) = state;
+    if ((u32) state >= 0x10U) {
         return;
     }
-    if ((u32) arg0 <= (u32) M2C_FIELD(temp_r5, u8 *, 0x16)) {
+    if ((u32) state <= M2C_FIELD(work, u8 *, 0x16)) {
         return;
     }
-    M2C_FIELD(temp_r5, u8 *, 0x16) = arg0;
-    if ((u32) arg0 <= 7U) {
+    M2C_FIELD(work, u8 *, 0x16) = state;
+    if ((u32) state <= 7U) {
         return;
     }
-    M2C_FIELD(temp_r5, s8 *, 0x15) = DWCi_AC_GetApTypeFromIndex(M2C_FIELD(temp_r4, u8 *, 0xD0D));
-    M2C_FIELD(temp_r5, u8 *, 0x14) = (u8) M2C_FIELD((temp_r4 + (M2C_FIELD(temp_r4, u8 *, 0xD13) * 4)), u8 *, 0x444);
+    M2C_FIELD(work, s8 *, 0x15) = DWCi_AC_GetApTypeFromIndex(M2C_FIELD(searchWork, u8 *, 0xD0D));
+    M2C_FIELD(work, u8 *, 0x14) = (u8) M2C_FIELD((searchWork + (M2C_FIELD(searchWork, u8 *, 0xD13) * 4)), u8 *, 0x444);
 }

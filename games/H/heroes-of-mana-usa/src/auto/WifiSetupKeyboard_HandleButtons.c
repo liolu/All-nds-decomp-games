@@ -1,22 +1,10 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
+#include "ov123_state.h"
 
-typedef struct {
-    u8 pad[0x11C];
-    u8 b11c;
-    u8 b11d;
-    u8 pad11e[3];
-    s8 s121;
-    u8 pad122;
-    u8 b123;
-    u8 b124;
-    u8 b125;
-} St;
-
-extern St *data_ov123_020e459c;
-extern u8 *data_ov123_020dd868[];
-extern u8 data_ov123_020d7a40[];
-extern u8 data_ov123_020d7a14[];
+extern u8 *sKeyboardLayoutTable[];
+extern u8 sKeyboardSpecialKeyCodes[];
+extern u8 sKeyboardSideKeyCodes[];
 s32 DWCi_IPTlCheckRepeat(s32);
 void WifiSetupKeyboard_MoveCursor(s32);
 s32 DWCi_IPTlCheckTrigger(s32);
@@ -28,7 +16,7 @@ s32 DWCi_IPTlCheckRelease(s32);
 
 void WifiSetupKeyboard_HandleButtons(void) {
     s8 i;
-    St *s;
+    KeyboardWork *s;
     if (DWCi_IPTlCheckRepeat(0x20)) {
         WifiSetupKeyboard_MoveCursor(0);
     }
@@ -42,15 +30,15 @@ void WifiSetupKeyboard_HandleButtons(void) {
         WifiSetupKeyboard_MoveCursor(3);
     }
     if (DWCi_IPTlCheckTrigger(1)) {
-        s = data_ov123_020e459c;
-        i = s->s121;
+        s = sKeyboard;
+        i = s->cursor_s8;
         if (i < 0x2F) {
-            if (s->b124 == 0) {
+            if (s->canType == 0) {
                 WifiSetupSound_Play(9);
                 return;
             }
-            s->b11c = data_ov123_020dd868[s->b11d][i];
-            if (data_ov123_020e459c->b11d == 1) {
+            s->input = sKeyboardLayoutTable[s->page][i];
+            if (sKeyboard->page == 1) {
                 WifiSetupKeyboard_SetPage(0);
             }
             return;
@@ -64,40 +52,40 @@ void WifiSetupKeyboard_HandleButtons(void) {
                     WifiSetupKeyboard_ToggleShift();
                     return;
                 case 2:
-                    if (s->b124 == 0) {
+                    if (s->canType == 0) {
                         WifiSetupSound_Play(9);
                         return;
                     }
                     break;
                 case 3:
-                    if (s->b123 == 0) {
+                    if (s->canDelete == 0) {
                         WifiSetupSound_Play(9);
                         return;
                     }
                     break;
             }
-            if (s->b11d == 1) {
+            if (s->page == 1) {
                 WifiSetupKeyboard_SetPage(0);
             }
-            data_ov123_020e459c->b11c = data_ov123_020d7a40[(u32) ((s32) i - 0x2F)];
+            sKeyboard->input = sKeyboardSpecialKeyCodes[(u32) ((s32) i - 0x2F)];
             return;
         }
-        s->b11c = data_ov123_020d7a14[i - 0x33];
+        s->input = sKeyboardSideKeyCodes[i - 0x33];
     }
     if (DWCi_IPTlCheckRepeat(2)) {
-        s = data_ov123_020e459c;
-        if (s->b123 == 0) {
-            if (s->b125 != 0) {
+        s = sKeyboard;
+        if (s->canDelete == 0) {
+            if (s->unk_125 != 0) {
                 return;
             }
             WifiSetupSound_Play(9);
-            data_ov123_020e459c->b125 = 1;
+            sKeyboard->unk_125 = 1;
             return;
         }
-        s->b11c = 0x80;
+        s->input = 0x80;
     } else {
         if (DWCi_IPTlCheckRelease(2)) {
-            data_ov123_020e459c->b125 = 0;
+            sKeyboard->unk_125 = 0;
         }
     }
     if (DWCi_IPTlCheckTrigger(0x400)) {

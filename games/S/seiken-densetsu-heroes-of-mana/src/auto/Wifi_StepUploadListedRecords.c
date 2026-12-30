@@ -26,10 +26,10 @@ typedef struct {
     s32 b;
 } X;
 
-extern G *data_02038538;
-extern u8 data_ov122_020606c0[];
-extern S data_ov122_02061504;
-extern X data_ov122_020623b0;
+extern G *gGameData;
+extern u8 sWifiOnlineData[];
+extern S sWifiWork;
+extern X sWifiSession;
 
 s32 WifiSetupSystem_CountUnlockedOffers(void);
 void Wifi_ChangeScreenWithFade(s32, s32);
@@ -48,9 +48,9 @@ s32 Wifi_StepUploadListedRecords(void) {
     n    = WifiSetupSystem_CountUnlockedOffers();
     flag = 0;
     for (i = 0; i < n; i++) {
-        id = data_ov122_020606c0[i];
+        id = sWifiOnlineData[i];
         if (id >= 0x32 && id <= 0x5c) {
-            if (((B31 *) (data_02038538->p2c + id * 0x14 + 0xc))->b31) {
+            if (((B31 *) (gGameData->p2c + id * 0x14 + 0xc))->b31) {
                 flag = 1;
             }
         }
@@ -69,7 +69,7 @@ s32 Wifi_StepUploadListedRecords(void) {
                     ok = 0;
                 }
             } else {
-                data_ov122_02061504.fde0.b7 = 1;
+                sWifiWork.fde0.b7 = 1;
                 if (WifiSetupSystem_QueueUpload() == 0) {
                     r4 = 3;
                     do {
@@ -87,13 +87,13 @@ s32 Wifi_StepUploadListedRecords(void) {
                     Wifi_UpdateMenuInput();
                     switch (WifiSetupSystem_RunUpload()) {
                         case 1:
-                            r7                    = 0;
-                            data_ov122_020623b0.b = 1;
+                            r7             = 0;
+                            sWifiSession.b = 1;
                             break;
                         case 2:
-                            data_ov122_02061504.e30 = 8;
-                            data_ov122_02061504.e38 = 0x80;
-                            data_ov122_02061504.e34 = 0x36;
+                            sWifiWork.e30 = 8;
+                            sWifiWork.e38 = 0x80;
+                            sWifiWork.e34 = 0x36;
                             do {
                                 Wifi_ChangeScreenWithFade(0x40000000, 0x80000000);
                                 r7 = 1;
@@ -119,11 +119,11 @@ s32 Wifi_StepUploadListedRecords(void) {
                             break;
                     }
                 } while (r7 != 0);
-                ok                          = 0;
-                data_ov122_02061504.fde0.b7 = 0;
+                ok                = 0;
+                sWifiWork.fde0.b7 = 0;
             }
         } while (ok != 0);
     }
-    data_ov122_02061504.fde0.b7 = 0;
+    sWifiWork.fde0.b7 = 0;
     return 1;
 }

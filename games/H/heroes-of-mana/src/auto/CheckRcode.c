@@ -1,14 +1,14 @@
 #include "m2c.h"
 
-extern s32 data_ov123_020e0e54;
+extern s32 sGsSocketError;
 
-s32 CheckRcode(s32 arg0, s32 arg1) {
-    s32 var_r0;
+s32 CheckRcode(s32 rcode, s32 errorValue) {
+    s32 result;
 
-    var_r0 = arg0;
-    if (var_r0 < 0) {
-        data_ov123_020e0e54 = var_r0;
-        var_r0              = arg1;
+    result = rcode;
+    if (result < 0) {
+        sGsSocketError = result;
+        result         = errorValue;
     }
-    return var_r0;
+    return result;
 }

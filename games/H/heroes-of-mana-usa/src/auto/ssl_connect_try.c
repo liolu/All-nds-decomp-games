@@ -26,39 +26,39 @@ extern void create_key_block(T *);
 extern void create_master_secret(T *);
 extern void cache_session(T *, s32, u16);
 
-s32 ssl_connect_try(O *arg0) {
-    s32 temp_r0;
-    T *temp_r4;
+s32 ssl_connect_try(O *socket) {
+    s32 messageType;
+    T *ssl;
 
-    temp_r4 = arg0->f0c;
+    ssl = socket->f0c;
     send_client_hello();
     while (1) {
-        temp_r0 = parse_record(arg0);
-        if (temp_r0 == 9) {
+        messageType = parse_record(socket);
+        if (messageType == 9) {
             return 1;
         }
-        if (temp_r0 == 4 || temp_r4->f31 != 0) {
+        if (messageType == 4 || ssl->f31 != 0) {
             break;
         }
     }
-    if (temp_r4->f31 != 0) {
-        create_key_block(temp_r4);
-        if (mustget_change_cipher_spec_and_finished(arg0) != 0) {
+    if (ssl->f31 != 0) {
+        create_key_block(ssl);
+        if (mustget_change_cipher_spec_and_finished(socket) != 0) {
             return 1;
         }
-        send_change_cipher_spec_and_finished(arg0);
+        send_change_cipher_spec_and_finished(socket);
     } else {
-        send_client_key_exchange(arg0);
-        create_master_secret(temp_r4);
-        if (temp_r4->f30 != 0) {
-            cache_session(temp_r4, arg0->f1c, arg0->f18);
+        send_client_key_exchange(socket);
+        create_master_secret(ssl);
+        if (ssl->f30 != 0) {
+            cache_session(ssl, socket->f1c, socket->f18);
         }
-        create_key_block(temp_r4);
-        send_change_cipher_spec_and_finished(arg0);
-        if (mustget_change_cipher_spec_and_finished(arg0) != 0) {
+        create_key_block(ssl);
+        send_change_cipher_spec_and_finished(socket);
+        if (mustget_change_cipher_spec_and_finished(socket) != 0) {
             return 1;
         }
     }
-    temp_r4->f455 = 8;
+    ssl->f455 = 8;
     return 0;
 }

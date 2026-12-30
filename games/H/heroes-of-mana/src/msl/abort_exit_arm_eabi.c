@@ -1,26 +1,33 @@
 #include "engine.h"
 #include "m2c.h"
 
-void exit(M2C_UNK);
-void raise(M2C_UNK);
-extern M2C_UNK __console_exit;
-M2C_UNK __exit(M2C_UNK);
+typedef struct ConsoleExit {
+    s32 unk_0;
+    void (*exitHook)(void);
+    s32 unk_8;
+    s32 aborting;
+} ConsoleExit;
 
-M2C_UNK __destroy_global_chain();
+void exit(s32);
+void raise(s32);
+extern ConsoleExit __console_exit;
+s32 __exit(s32);
+
+s32 __destroy_global_chain();
 
 void abort(void) {
     raise(1);
-    M2C_FIELD(&__console_exit, s32 *, 0xC) = 1;
+    __console_exit.aborting = 1;
     exit(1);
 }
 
-void exit(M2C_UNK arg0) {
-    if (M2C_FIELD(&__console_exit, s32 *, 0xC) == 0) {
+void exit(s32 status) {
+    if (__console_exit.aborting == 0) {
         __destroy_global_chain();
-        if (M2C_FIELD(&__console_exit, M2C_UNK(**)(), 4) != NULL) {
-            M2C_FIELD(&__console_exit, M2C_UNK(**)(), 4)();
-            M2C_FIELD(&__console_exit, M2C_UNK(**)(), 4) = NULL;
+        if (__console_exit.exitHook != NULL) {
+            __console_exit.exitHook();
+            __console_exit.exitHook = NULL;
         }
     }
-    __exit(arg0);
+    __exit(status);
 }

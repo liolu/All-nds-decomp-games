@@ -1,14 +1,14 @@
 #include "m2c.h"
+#include "ov120_state.h"
 
-extern M2C_UNK data_ov120_020f4228;
-extern M2C_UNK data_ov120_020f42d4;
+extern FreeBattleDetail sFreeBattleDetail;
 
-void FreeBattle_ClearRedrawFlags(s32 arg0) {
-    if (!(arg0 & 1)) {
-        M2C_FIELD(&data_ov120_020f4228, s32 *, 4) = (s32) (M2C_FIELD(&data_ov120_020f4228, s32 *, 4) & ~0x02000000);
+void FreeBattle_ClearRedrawFlags(s32 mode) {
+    if (!(mode & 1)) {
+        sFreeBattleMapSelect.unk_4_25 = 0;
     }
-    if (arg0 & 2) {
+    if (mode & 2) {
         return;
     }
-    M2C_FIELD(&data_ov120_020f42d4, u16 *, 2) = (u16) (M2C_FIELD(&data_ov120_020f42d4, u16 *, 2) & ~1);
+    sFreeBattleDetail.buttonFlags = (u16) (sFreeBattleDetail.buttonFlags & ~1);
 }

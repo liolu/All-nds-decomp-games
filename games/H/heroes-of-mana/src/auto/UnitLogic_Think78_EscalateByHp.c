@@ -15,32 +15,32 @@ s32 distanceForBattle(s32, void *);
 void changeOcc(s32, void *, s32, s32);
 s32 _s32_div_f(s32, s32);
 
-void UnitLogic_Think78_EscalateByHp(UnitA *arg0) {
-    s32 r5;
-    s32 t;
-    ReadySetUpWaza(arg0);
-    r5 = GetEnemyInOneUnitSite(arg0);
-    if (r5 == -1) {
-        u16 *s = arg0->stats;
-        t      = _s32_div_f(s[8] * 100, s[9]);
-        if (t < 50) {
-            r5 = GetAooNoFromCharNo(1);
-            if (r5 == -1) {
+void UnitLogic_Think78_EscalateByHp(UnitA *unit) {
+    s32 targetNo;
+    s32 hpPercent;
+    ReadySetUpWaza(unit);
+    targetNo = GetEnemyInOneUnitSite(unit);
+    if (targetNo == -1) {
+        u16 *status = unit->stats;
+        hpPercent   = _s32_div_f(status[8] * 100, status[9]);
+        if (hpPercent < 50) {
+            targetNo = GetAooNoFromCharNo(1);
+            if (targetNo == -1) {
                 return;
             }
-        } else if (t < 80) {
-            r5 = GetUnitOfFunc(arg0, 1, 3, &SearchUnitFunc);
-            if (r5 == -1) {
+        } else if (hpPercent < 80) {
+            targetNo = GetUnitOfFunc(unit, 1, 3, &SearchUnitFunc);
+            if (targetNo == -1) {
                 return;
             }
         } else {
-            SetDestination(arg0, 11, 38);
+            SetDestination(unit, 11, 38);
             return;
         }
     }
-    if (distanceForBattle(r5, arg0) == 1) {
-        changeOcc(3, arg0, r5, 0);
+    if (distanceForBattle(targetNo, unit) == 1) {
+        changeOcc(3, unit, targetNo, 0);
         return;
     }
-    changeOcc(2, arg0, r5, 0);
+    changeOcc(2, unit, targetNo, 0);
 }

@@ -1,7 +1,6 @@
 #include "m2c.h"
-
-extern void *data_ov123_020e46c8;
+#include "ov123_state.h"
 
 void WifiSetupScrollBar_Enable(void) {
-    M2C_FIELD(data_ov123_020e46c8, s8 *, 0x1E) = 0;
+    sScrollBar->disabled = 0;
 }

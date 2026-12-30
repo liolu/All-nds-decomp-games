@@ -1,8 +1,8 @@
 #include "m2c.h"
 
-M2C_UNK PMi_DeleteList(M2C_UNK *, M2C_UNK);
+s32 PMi_DeleteList(s32 *, s32);
 extern M2C_UNK data_0203a680;
 
-void PM_DeletePostSleepCallback(M2C_UNK arg0) {
-    PMi_DeleteList(&data_0203a680, arg0);
+void PM_DeletePostSleepCallback(s32 info) {
+    PMi_DeleteList(&data_0203a680, info);
 }

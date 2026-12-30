@@ -1,16 +1,17 @@
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-s32 DataStream_ReadS16(M2C_UNK);                   /* extern */
-s32 DataStream_ReadBytes(M2C_UNK, s32);              /* extern */
-M2C_UNK DataStream_Skip(M2C_UNK, M2C_UNK);      /* extern */
+s32 DataStream_ReadS16(s32);
+s32 DataStream_ReadBytes(s32, s32);
+s32 DataStream_Skip(s32, s32);
 
-void TexAnimFrame_Load(void *arg0, M2C_UNK arg1) {
-    M2C_FIELD(arg0, s32 *, 4)   = DataStream_ReadS16(arg1);
-    M2C_FIELD(arg0, s32 *, 8)   = DataStream_ReadS16(arg1);
-    M2C_FIELD(arg0, s32 *, 0xC) = DataStream_ReadS16(arg1);
-    DataStream_Skip(arg1, 2);
-    M2C_FIELD(arg0, s32 *, 0x10) = DataStream_ReadBytes(arg1, M2C_FIELD(arg0, s32 *, 8) * M2C_FIELD(arg0, s32 *, 0xC));
-    M2C_FIELD(arg0, s32 *, 0x14) = DataStream_ReadS16(arg1);
-    DataStream_Skip(arg1, 2);
-    M2C_FIELD(arg0, s32 *, 0x18) = DataStream_ReadBytes(arg1, M2C_FIELD(arg0, s32 *, 0x14) * 2);
+void TexAnimFrame_Load(TexAnimFrame *self, s32 stream) {
+    self->duration = DataStream_ReadS16(stream);
+    self->width    = DataStream_ReadS16(stream);
+    self->height   = DataStream_ReadS16(stream);
+    DataStream_Skip(stream, 2);
+    self->pixels     = DataStream_ReadBytes(stream, self->width * self->height);
+    self->colorCount = DataStream_ReadS16(stream);
+    DataStream_Skip(stream, 2);
+    self->paletteData = DataStream_ReadBytes(stream, self->colorCount * 2);
 }

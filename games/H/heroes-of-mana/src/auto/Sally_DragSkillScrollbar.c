@@ -1,122 +1,111 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
+#include "ov112_state.h"
 
 typedef struct {
     u16 x;
     u16 y;
-    u16 touch;
+    u16 touched;
     u16 validity;
-} TPData;
-
-typedef struct {
-    u8 pad[0xd40];
-    s32 pos;
-    u8 pad2[0xd52 - 0xd44];
-    u8 cur;
-    u8 n;
-    u8 drag;
-    u8 moved;
-    u8 vis;
-} G;
+} TouchSample;
 
 typedef struct {
     u8 pad[0x50];
     volatile s16 scroll;
-} H;
+} ScrollView;
 
-extern G data_ov112_020eca1c;
-extern s32 data_ov112_020ec4c4[];
-extern H data_ov112_020ed71c;
-extern s32 data_ov112_020ec49c[];
+extern SallyList sSallyList;
+extern s32 gSallySkillScrollLimitTable[];
+extern s32 gSallySkillScrollStartTable[];
 
 void Sound_PlaySe(s32);
 s32 FX_Div(s32, s32);
 void Sally_RunFrame(void);
 void TP_RequestSamplingAsync(void);
-s32 TP_WaitCalibratedResult(TPData *);
+s32 TP_WaitCalibratedResult(TouchSample *);
 void Sally_RedrawSkillRowNames(s32, s32);
 
 static inline s32 FX_Mul(s32 a, s32 b) {
     return (s32) (((s64) a * b + 0x800) >> 12);
 }
 
-void Sally_DragSkillScrollbar(TPData *tp) {
-    s32 pos;
-    s32 len;
-    s32 ftotal;
+void Sally_DragSkillScrollbar(TouchSample *start) {
+    s32 startPos;
+    s32 barSize;
+    s32 totalFx;
     s32 total;
-    s32 rest;
-    s32 bot;
-    TPData d;
-    s32 q;
-    s32 frest;
-    s32 top;
+    s32 maxPos;
+    s32 barBottom;
+    TouchSample touch;
+    s32 step;
+    s32 maxPosFx;
+    s32 barTop;
     s32 i;
 
-    if (data_ov112_020eca1c.n <= data_ov112_020eca1c.vis) {
+    if (sSallyList.rowCount <= sSallyList.visibleRows) {
         return;
     }
     Sound_PlaySe(0x66);
-    total = data_ov112_020ec4c4[data_ov112_020eca1c.n];
-    len   = FX_Mul(FX_Div(data_ov112_020eca1c.vis << 12, data_ov112_020eca1c.n << 12), 0x40);
-    rest  = 0x40 - len;
-    frest = rest << 12;
-    q     = FX_Div(frest, data_ov112_020eca1c.n - data_ov112_020eca1c.vis);
-    pos   = (s32) (((s64) q * data_ov112_020eca1c.cur + 0x800) >> 12) >> 12;
+    total    = gSallySkillScrollLimitTable[sSallyList.rowCount];
+    barSize  = FX_Mul(FX_Div(sSallyList.visibleRows << 12, sSallyList.rowCount << 12), 0x40);
+    maxPos   = 0x40 - barSize;
+    maxPosFx = maxPos << 12;
+    step     = FX_Div(maxPosFx, sSallyList.rowCount - sSallyList.visibleRows);
+    startPos = (s32) (((s64) step * sSallyList.firstRow + 0x800) >> 12) >> 12;
 
-    data_ov112_020eca1c.pos = pos;
-    top                     = pos + 0x38;
-    bot                     = len + pos + 0x48;
-    if (top > tp->y || tp->y > bot) {
+    sSallyList.scrollbarPos = startPos;
+    barTop                  = startPos + 0x38;
+    barBottom               = barSize + startPos + 0x48;
+    if (barTop > start->y || start->y > barBottom) {
         return;
     }
-    data_ov112_020eca1c.drag = 1;
-    ftotal                   = total << 12;
+    sSallyList.dragging = 1;
+    totalFx             = total << 12;
     for (;;) {
         Sally_RunFrame();
         do {
             TP_RequestSamplingAsync();
-        } while (TP_WaitCalibratedResult(&d) != 0);
-        if (d.touch != 1) {
+        } while (TP_WaitCalibratedResult(&touch) != 0);
+        if (touch.touched != 1) {
             break;
         }
-        if (d.validity != 0) {
+        if (touch.validity != 0) {
             continue;
         }
-        data_ov112_020eca1c.pos = pos + (d.y - tp->y);
-        if (data_ov112_020eca1c.pos <= 0) {
-            data_ov112_020eca1c.pos = 0;
+        sSallyList.scrollbarPos = startPos + (touch.y - start->y);
+        if (sSallyList.scrollbarPos <= 0) {
+            sSallyList.scrollbarPos = 0;
         }
-        if (data_ov112_020eca1c.pos >= rest) {
-            data_ov112_020eca1c.pos = rest;
+        if (sSallyList.scrollbarPos >= maxPos) {
+            sSallyList.scrollbarPos = maxPos;
         }
-        data_ov112_020ed71c.scroll = FX_Mul(FX_Div(ftotal, frest), data_ov112_020eca1c.pos << 12) >> 12;
-        data_ov112_020eca1c.cur    = 0;
-        for (i = 0; i < data_ov112_020eca1c.n; i++) {
-            if (data_ov112_020ed71c.scroll > data_ov112_020ec4c4[i + 3]) {
+        (*(ScrollView *) &sSallyScroll).scroll = FX_Mul(FX_Div(totalFx, maxPosFx), sSallyList.scrollbarPos << 12) >> 12;
+        sSallyList.firstRow                    = 0;
+        for (i = 0; i < sSallyList.rowCount; i++) {
+            if ((*(ScrollView *) &sSallyScroll).scroll > gSallySkillScrollLimitTable[i + 3]) {
                 break;
             }
-            data_ov112_020eca1c.cur++;
+            sSallyList.firstRow++;
         }
         Sally_RedrawSkillRowNames(1, 0);
-        data_ov112_020eca1c.moved = 1;
+        sSallyList.scrolling = 1;
     }
-    data_ov112_020eca1c.moved = 1;
-    if (data_ov112_020ec49c[data_ov112_020eca1c.cur] <= data_ov112_020ed71c.scroll) {
+    sSallyList.scrolling = 1;
+    if (gSallySkillScrollStartTable[sSallyList.firstRow] <= (*(ScrollView *) &sSallyScroll).scroll) {
         do {
             Sally_RunFrame();
-            data_ov112_020ed71c.scroll += 4;
-        } while (data_ov112_020ed71c.scroll < data_ov112_020ec4c4[data_ov112_020eca1c.cur + 2]);
-        data_ov112_020ed71c.scroll = data_ov112_020ec4c4[data_ov112_020eca1c.cur + 2];
+            (*(ScrollView *) &sSallyScroll).scroll += 4;
+        } while ((*(ScrollView *) &sSallyScroll).scroll < gSallySkillScrollLimitTable[sSallyList.firstRow + 2]);
+        (*(ScrollView *) &sSallyScroll).scroll = gSallySkillScrollLimitTable[sSallyList.firstRow + 2];
     } else {
         do {
             Sally_RunFrame();
-            data_ov112_020ed71c.scroll -= 4;
-        } while (data_ov112_020ed71c.scroll > data_ov112_020ec4c4[data_ov112_020eca1c.cur + 3]);
-        data_ov112_020ed71c.scroll = data_ov112_020ec4c4[data_ov112_020eca1c.cur + 3];
-        data_ov112_020eca1c.cur    = data_ov112_020eca1c.cur + 1;
+            (*(ScrollView *) &sSallyScroll).scroll -= 4;
+        } while ((*(ScrollView *) &sSallyScroll).scroll > gSallySkillScrollLimitTable[sSallyList.firstRow + 3]);
+        (*(ScrollView *) &sSallyScroll).scroll = gSallySkillScrollLimitTable[sSallyList.firstRow + 3];
+        sSallyList.firstRow += 1;
     }
     Sally_RedrawSkillRowNames(1, 0);
-    data_ov112_020eca1c.drag  = 0;
-    data_ov112_020eca1c.moved = 0;
+    sSallyList.dragging  = 0;
+    sSallyList.scrolling = 0;
 }

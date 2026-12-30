@@ -9,7 +9,7 @@ typedef struct {
 void MI_CpuFill8(void *, s32, s32);
 s32 WifiSetup_StrLenBounded(u8 *, s32);
 void DWCi_FNTlDrawStringEx(s32, s32, s32, s32, s32, u16 *, s32);
-extern G74 *data_ov123_020e4674;
+extern G74 *sSettings;
 
 void WifiSetupSettings_DrawText(u8 *str, s32 line) {
     u16 buf[17];
@@ -32,7 +32,7 @@ void WifiSetupSettings_DrawText(u8 *str, s32 line) {
     if (len <= 0x10) {
         y += 5;
     }
-    DWCi_FNTlDrawStringEx(data_ov123_020e4674->f14, 0x48, y, 2, 8, buf, 1);
+    DWCi_FNTlDrawStringEx(sSettings->f14, 0x48, y, 2, 8, buf, 1);
     if (len <= 0x10) {
         return;
     }
@@ -45,5 +45,5 @@ void WifiSetupSettings_DrawText(u8 *str, s32 line) {
             buf[i] = str[i + 0x10];
         }
     }
-    DWCi_FNTlDrawStringEx(data_ov123_020e4674->f14, 0x48, y + 0xC, 2, 8, buf, 1);
+    DWCi_FNTlDrawStringEx(sSettings->f14, 0x48, y + 0xC, 2, 8, buf, 1);
 }

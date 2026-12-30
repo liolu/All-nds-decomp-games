@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-extern s32 data_ov123_020dfb90;
+extern s32 sNetData;
 
 s32 WifiSetupConnections_GetEdit(void) {
-    return data_ov123_020dfb90 + 0x400;
+    return sNetData + 0x400;
 }

@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-M2C_UNK DWC_InitInetEx(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+s32 DWC_InitInetEx(s32, s32, s32, s32);
 
-void DWC_InitInet(M2C_UNK arg0) {
-    DWC_InitInetEx(arg0, 3, 1, 0x14);
+void DWC_InitInet(s32 control) {
+    DWC_InitInetEx(control, 3, 1, 0x14);
 }

@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-extern M2C_UNK data_ov004_020ccb04;
+extern M2C_UNK sEventBootDataClassName;
 
-M2C_UNK *EventBootDataClass_GetName(void) {
-    return &data_ov004_020ccb04;
+s32 *EventBootDataClass_GetName(void) {
+    return &sEventBootDataClassName;
 }

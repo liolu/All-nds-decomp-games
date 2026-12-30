@@ -1,24 +1,19 @@
 #include "m2c.h"
-typedef struct {
-    u8 pad[0x85c];
-    u32 lo : 8;
-    u32 mid : 8;
-    u32 hi : 16;
-} D;
-extern D data_ov115_020e4220;
+#include "ov115_state.h"
+extern OptionWork sOptionWork;
 extern void Sound_PlaySe(s32 a);
 extern s32 Option_WaitButtonRelease(s32 a);
 s32 Option_PressTabButton(u32 a) {
-    D *d;
+    OptionWork *d;
     Sound_PlaySe(0x66);
-    d      = &data_ov115_020e4220;
-    d->mid = a;
+    d                      = &sOptionWork;
+    d->pressedOptionButton = a;
     if (Option_WaitButtonRelease(a) == 0) {
-        d      = &data_ov115_020e4220;
-        d->mid = 0x34;
+        d                      = &sOptionWork;
+        d->pressedOptionButton = 0x34;
         return 0;
     }
-    d      = &data_ov115_020e4220;
-    d->mid = 0x34;
+    d                      = &sOptionWork;
+    d->pressedOptionButton = 0x34;
     return 1;
 }

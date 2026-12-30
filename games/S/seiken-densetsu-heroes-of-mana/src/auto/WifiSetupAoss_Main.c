@@ -11,8 +11,8 @@ void WifiSetupSound_Stop(void);
 void WifiSetupDialog_Open(s32, s32, s32, s32, s32);
 void WifiSetupSound_Play(s32);
 void WifiSetupButtonBar_Lock(void);
-extern s32 data_ov123_020dfb04;
-extern u8 data_ov123_020dfafc;
+extern s32 sAossInputTask;
+extern u8 sAossScreenCancelled;
 extern u8 WifiSetupAoss_WaitFinish;
 extern u8 WifiSetupAoss_WaitErrorDialog;
 
@@ -26,26 +26,26 @@ void WifiSetupAoss_Main(void) {
         case 0:
             return;
         case 1: {
-            s32 v = data_ov123_020dfb04;
+            s32 v = sAossInputTask;
             if (v == 0) {
                 return;
             }
-            data_ov123_020dfafc = 1;
+            sAossScreenCancelled = 1;
             WifiSetupTask_Destroy(1, v);
-            data_ov123_020dfb04 = 0;
+            sAossInputTask = 0;
             WifiSetupApp_SetStateFunc(&WifiSetupAoss_WaitFinish);
             break;
         }
         case 2:
-            if (data_ov123_020dfb04 == 0) {
+            if (sAossInputTask == 0) {
                 return;
             }
             WifiSetupSound_Stop();
             WifiSetupDialog_Open(0xC, 1, 1, -1, 0);
             WifiSetupSound_Play(9);
             WifiSetupButtonBar_Lock();
-            WifiSetupTask_Destroy(1, data_ov123_020dfb04);
-            data_ov123_020dfb04 = 0;
+            WifiSetupTask_Destroy(1, sAossInputTask);
+            sAossInputTask = 0;
             WifiSetupApp_SetStateFunc(&WifiSetupAoss_WaitErrorDialog);
             break;
     }

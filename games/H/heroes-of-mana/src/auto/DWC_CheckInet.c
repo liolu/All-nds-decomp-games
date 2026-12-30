@@ -1,17 +1,17 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
+#include "ov123_state.h"
 
-M2C_UNK DWC_GetInetStatus();                      /* extern */
-extern void *data_ov123_020e172c;
+s32 DWC_GetInetStatus();
 
 s32 DWC_CheckInet(void) {
-    if (data_ov123_020e172c == NULL) {
+    if (((u8 *) stConnCtrl) == NULL) {
         return 0;
     }
-    if (M2C_FIELD(data_ov123_020e172c, s32 *, 0) == 0) {
+    if (stConnCtrl->acState == 0) {
         return 0;
     }
-    M2C_FIELD(data_ov123_020e172c, s16 *, 4) = 3;
+    stConnCtrl->state = 3;
     DWC_GetInetStatus();
     return 1;
 }

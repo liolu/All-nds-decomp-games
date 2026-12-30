@@ -1,44 +1,44 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
+#include "ov123_state.h"
 
-s32 FX_DivS32(u16, M2C_UNK);                    /* extern */
-M2C_UNK WifiSetupListScreen_PositionRows();                      /* extern */
-M2C_UNK WifiSetupListScreen_SetRowIcons(s32, s32);              /* extern */
-M2C_UNK WifiSetupListScreen_DrawRowText(s32, s32);              /* extern */
-M2C_UNK WifiSetupFont_MarkDirty(s32);                   /* extern */
-M2C_UNK DWCi_FNTlClear(s32, M2C_UNK);          /* extern */
-extern u16 data_ov123_020e4650;
-extern void *data_ov123_020e4654;
+s32 FX_DivS32(u16, s32);
+s32 WifiSetupListScreen_PositionRows();
+s32 WifiSetupListScreen_SetRowIcons(s32, s32);
+s32 WifiSetupListScreen_DrawRowText(s32, s32);
+s32 WifiSetupFont_MarkDirty(s32);
+s32 DWCi_FNTlClear(s32, s32);
+extern u16 sApListScroll;
 
 void WifiSetupListScreen_DrawRows(void) {
-    s32 var_r7;
-    s32 var_r6;
-    s32 var_r5;
-    s32 var_r4;
+    s32 row;
+    s32 rowCount;
+    s32 index;
+    s32 i;
 
-    var_r7 = FX_DivS32(data_ov123_020e4650, 0x1C);
-    var_r6 = M2C_FIELD(data_ov123_020e4654, u8 *, 0x51);
-    DWCi_FNTlClear(M2C_FIELD(data_ov123_020e4654, s32 *, 0xC), 0);
-    if (var_r6 > 5) {
-        var_r6 = 5;
+    row      = FX_DivS32(sApListScroll, 0x1C);
+    rowCount = sApList->apCount;
+    DWCi_FNTlClear(((s32) sApList->textHandle), 0);
+    if (rowCount > 5) {
+        rowCount = 5;
     }
-    var_r5 = var_r7;
-    var_r4 = 0;
-    if (var_r6 > 0) {
+    index = row;
+    i     = 0;
+    if (rowCount > 0) {
         do {
-            WifiSetupListScreen_DrawRowText(var_r5, var_r4);
-            var_r4 += 1;
-            var_r5 += 1;
-        } while (var_r4 < var_r6);
+            WifiSetupListScreen_DrawRowText(index, i);
+            i += 1;
+            index += 1;
+        } while (i < rowCount);
     }
-    var_r4 = 0;
-    if (var_r6 > 0) {
+    i = 0;
+    if (rowCount > 0) {
         do {
-            WifiSetupListScreen_SetRowIcons(var_r7, var_r4);
-            var_r4 += 1;
-            var_r7 += 1;
-        } while (var_r4 < var_r6);
+            WifiSetupListScreen_SetRowIcons(row, i);
+            i += 1;
+            row += 1;
+        } while (i < rowCount);
     }
-    WifiSetupFont_MarkDirty(M2C_FIELD(data_ov123_020e4654, s32 *, 0xC));
+    WifiSetupFont_MarkDirty(((s32) sApList->textHandle));
     WifiSetupListScreen_PositionRows();
 }

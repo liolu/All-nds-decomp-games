@@ -10,4 +10,4 @@ Scenario15_GameOverUnit26Lost kind:function(arm,size=0x74) addr:0x020d08d8
 Scenario15_ShowWarningFromUnit7Or12 kind:function(arm,size=0x64) addr:0x020d094c
 Scenario15_GameOverWithUnit0Speech kind:function(arm,size=0x70) addr:0x020d09b0
 Scenario15_Main kind:function(arm,size=0x12fc) addr:0x020d0a20
-data_ov020_020d1d1c kind:data(any) addr:0x020d1d1c
+gScenario15MemberPosTable kind:data(any) addr:0x020d1d1c

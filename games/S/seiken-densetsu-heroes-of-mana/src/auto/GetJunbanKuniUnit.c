@@ -1,13 +1,12 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
-extern u8 data_02038538[];
-u32 GetJunbanKuniUnit(u32 a, u32 key) {
-    u8 *q = *(u8 **) (*(u8 **) data_02038538 + 0x28);
+u32 GetJunbanKuniUnit(u32 nationNo, u32 unitNo) {
+    Nation *nations = gGameData->nations;
     s32 i;
     for (i = 0; i < 0x25; i++) {
-        u16 *t = (u16 *) (q + a * 0x2d0 + 0x200);
-        u32 v  = t[i + 0x32];
-        if (v == key) {
+        u32 no = nations[nationNo].unitNos[i];
+        if (no == unitNo) {
             return i;
         }
     }

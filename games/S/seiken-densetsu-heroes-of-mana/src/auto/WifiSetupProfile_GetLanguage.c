@@ -1,5 +1,6 @@
 #include "m2c.h"
+#include "ov123_class_state.h"
 
-s32 WifiSetupProfile_GetLanguage(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x20);
+s32 WifiSetupProfile_GetLanguage(WifiSetupProfile *self) {
+    return self->language;
 }

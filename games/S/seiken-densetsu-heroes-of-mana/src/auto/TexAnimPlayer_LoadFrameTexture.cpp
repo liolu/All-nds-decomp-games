@@ -1,10 +1,10 @@
 #include "m2c.h"
 
-struct A {
+struct Texture {
     virtual void a0();
     virtual void a1();
-    virtual void a2(s32);
-    virtual void a3(s32);
+    virtual void SetRepeatS(s32);
+    virtual void SetRepeatT(s32);
     virtual void g4();
     virtual void g5();
     virtual void g6();
@@ -24,9 +24,9 @@ struct A {
     virtual void g20();
     virtual void g21();
     virtual void g22();
-    virtual void a23(s32, s32, s32, s32, s32, s32);
+    virtual void UploadRect(s32, s32, s32, s32, s32, s32);
 };
-struct B {
+struct Palette {
     virtual void b0();
     virtual void b1();
     virtual void b2();
@@ -35,88 +35,88 @@ struct B {
     virtual void b5();
     virtual void b6();
     virtual void b7();
-    virtual void b8(s32, s32);
+    virtual void UploadColors(s32, s32);
 };
-struct M1 {
+struct ImagePool {
     virtual void m0();
     virtual void m1();
     virtual void m2();
     virtual void m3();
     virtual void m4();
-    virtual void m5(A *, s32);
-    virtual A *m6(s32);
+    virtual void Insert(Texture *, s32);
+    virtual Texture *Acquire(s32);
 };
-struct M2 {
+struct PalettePool {
     virtual void m0();
     virtual void m1();
     virtual void m2();
     virtual void m3();
     virtual void m4();
-    virtual void m5(B *, s32);
-    virtual B *m6(s32);
+    virtual void Insert(Palette *, s32);
+    virtual Palette *Acquire(s32);
 };
-struct Self {
+struct TexAnimPlayer {
     u8 pad[0xC];
-    void *w;
-    s32 w10;
-    A *a;
-    B *b;
+    void *frameData;
+    s32 unk_10;
+    Texture *texture;
+    Palette *palette;
 };
 
 extern "C" {
 s32 TexAnimFrame_GetWidth(void *);
 s32 TexAnimFrame_GetHeight(void *);
-M1 *TextureImagePool_GetInstance(void);
+ImagePool *TextureImagePool_GetInstance(void);
 s32 TexAnimFrame_GetPixels(void *);
-A *MSL_OperatorNew(s32);
-A *Texture8bpp_Construct(A *, s32, s32);
-M2 *TexturePltPool_GetInstance(void);
+Texture *MSL_OperatorNew(s32);
+Texture *Texture8bpp_Construct(Texture *, s32, s32);
+PalettePool *TexturePltPool_GetInstance(void);
 s32 TexAnimFrame_GetPaletteData(void *);
 s32 TexAnimFrame_GetColorCount(void *);
-B *Palette256_Construct(B *, s32);
-void TexAnimPlayer_LoadFrameTexture(Self *self);
+Palette *Palette256_Construct(Palette *, s32);
+void TexAnimPlayer_LoadFrameTexture(TexAnimPlayer *player);
 }
 
-void TexAnimPlayer_LoadFrameTexture(Self *self) {
-    s32 a;
-    s32 b;
-    M1 *o;
-    A *p;
-    B *q;
-    M2 *o2;
-    s32 t;
+void TexAnimPlayer_LoadFrameTexture(TexAnimPlayer *player) {
+    s32 width;
+    s32 height;
+    ImagePool *imagePool;
+    Texture *newTexture;
+    Palette *newPalette;
+    PalettePool *palettePool;
+    s32 colorCount;
 
-    if (self->w == 0) {
+    if (player->frameData == 0) {
         return;
     }
-    a       = TexAnimFrame_GetWidth(self->w);
-    b       = TexAnimFrame_GetHeight(self->w);
-    o       = TextureImagePool_GetInstance();
-    self->a = o->m6(TexAnimFrame_GetPixels(self->w));
-    if (self->a == 0) {
-        p = MSL_OperatorNew(0x40);
-        if (p != 0) {
-            p = Texture8bpp_Construct(p, a, b);
+    width           = TexAnimFrame_GetWidth(player->frameData);
+    height          = TexAnimFrame_GetHeight(player->frameData);
+    imagePool       = TextureImagePool_GetInstance();
+    player->texture = imagePool->Acquire(TexAnimFrame_GetPixels(player->frameData));
+    if (player->texture == 0) {
+        newTexture = MSL_OperatorNew(0x40);
+        if (newTexture != 0) {
+            newTexture = Texture8bpp_Construct(newTexture, width, height);
         }
-        self->a = p;
-        p->a2(1);
-        self->a->a3(1);
-        self->a->a23(0, 0, a, b, TexAnimFrame_GetPixels(self->w), a);
-        o = TextureImagePool_GetInstance();
-        o->m5(self->a, TexAnimFrame_GetPixels(self->w));
+        player->texture = newTexture;
+        newTexture->SetRepeatS(1);
+        player->texture->SetRepeatT(1);
+        player->texture->UploadRect(0, 0, width, height, TexAnimFrame_GetPixels(player->frameData), width);
+        imagePool = TextureImagePool_GetInstance();
+        imagePool->Insert(player->texture, TexAnimFrame_GetPixels(player->frameData));
     }
-    o2      = TexturePltPool_GetInstance();
-    self->b = o2->m6(TexAnimFrame_GetPaletteData(self->w));
-    if (self->b != 0) {
+    palettePool     = TexturePltPool_GetInstance();
+    player->palette = palettePool->Acquire(TexAnimFrame_GetPaletteData(player->frameData));
+    if (player->palette != 0) {
         return;
     }
-    q = (B *) MSL_OperatorNew(0x1C);
-    if (q != 0) {
-        q = Palette256_Construct(q, TexAnimFrame_GetColorCount(self->w));
+    newPalette = (Palette *) MSL_OperatorNew(0x1C);
+    if (newPalette != 0) {
+        newPalette = Palette256_Construct(newPalette, TexAnimFrame_GetColorCount(player->frameData));
     }
-    self->b = q;
-    t       = TexAnimFrame_GetColorCount(self->w);
-    self->b->b8(t, TexAnimFrame_GetPaletteData(self->w));
-    o2 = TexturePltPool_GetInstance();
-    o2->m5(self->b, TexAnimFrame_GetPaletteData(self->w));
+    player->palette = newPalette;
+    colorCount      = TexAnimFrame_GetColorCount(player->frameData);
+    player->palette->UploadColors(colorCount, TexAnimFrame_GetPaletteData(player->frameData));
+    palettePool = TexturePltPool_GetInstance();
+    palettePool->Insert(player->palette, TexAnimFrame_GetPaletteData(player->frameData));
 }

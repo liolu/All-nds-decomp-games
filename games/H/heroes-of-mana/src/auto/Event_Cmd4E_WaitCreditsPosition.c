@@ -1,13 +1,13 @@
 #include "m2c.h"
+#include "ov119_state.h"
 
-s32 Event_ReadOperandValue(M2C_UNK);                   /* extern */
-extern M2C_UNK data_ov119_020f2258;
-extern void *data_ov119_020f2f68;
+s32 Event_ReadOperandValue(s32);
+extern EventRunningObject *sEventRunState;
 
 void Event_Cmd4E_WaitCreditsPosition(void) {
-    if ((s32) M2C_FIELD(&data_ov119_020f2258, s32 *, 0x438) < Event_ReadOperandValue(1)) {
-        M2C_FIELD(data_ov119_020f2f68, u16 *, 0x4FA) = (u16) ((M2C_FIELD(data_ov119_020f2f68, u16 *, 0x4FA) & ~1) | 1);
+    if ((s32) sEventWork.scroll < Event_ReadOperandValue(1)) {
+        sEventRunState->bits_4FA = (u16) ((sEventRunState->bits_4FA & ~1) | 1);
         return;
     }
-    M2C_FIELD(data_ov119_020f2f68, u16 *, 0x4F8) = (u16) (M2C_FIELD(data_ov119_020f2f68, u16 *, 0x4F8) + 3);
+    sEventRunState->pc_u16 = (u16) (sEventRunState->pc_u16 + 3);
 }

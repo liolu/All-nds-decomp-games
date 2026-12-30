@@ -1,14 +1,18 @@
 #include "m2c.h"
 
-void FreePlayer(void *arg0) {
-    s32 *temp_r2;
+typedef struct StrmPlayer {
+    u8 pad_0[0x110];
+    volatile s32 flags;
+    u8 pad_114[0x38];
+    s32 *handle;
+} StrmPlayer;
 
-    temp_r2 = M2C_FIELD(arg0, s32 **, 0x14C);
-    if (temp_r2 != NULL) {
-        *temp_r2                       = 0;
-        M2C_FIELD(arg0, s32 **, 0x14C) = NULL;
+void FreePlayer(StrmPlayer *player) {
+    if (player->handle != NULL) {
+        *player->handle = 0;
+        player->handle  = NULL;
     }
-    M2C_FIELD(arg0, volatile s32 *, 0x110) = (s32) (M2C_FIELD(arg0, volatile s32 *, 0x110) & ~1);
-    M2C_FIELD(arg0, volatile s32 *, 0x110) = (s32) (M2C_FIELD(arg0, volatile s32 *, 0x110) & ~4);
-    M2C_FIELD(arg0, volatile s32 *, 0x110) = (s32) (M2C_FIELD(arg0, volatile s32 *, 0x110) & ~2);
+    player->flags &= ~1;
+    player->flags &= ~4;
+    player->flags &= ~2;
 }

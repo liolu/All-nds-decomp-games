@@ -12,10 +12,10 @@ struct A {
 };
 
 extern "C" {
-extern u8 *data_ov123_020dfca8;
+extern u8 *sWifiSystem;
 void WifiSetupSystem_GetPlayerLanguage(s32 arg0);
 }
 
 void WifiSetupSystem_GetPlayerLanguage(s32 arg0) {
-    ((A *) (data_ov123_020dfca8 + 0x328 + 0x2C00))->f7();
+    ((A *) (sWifiSystem + 0x328 + 0x2C00))->f7();
 }

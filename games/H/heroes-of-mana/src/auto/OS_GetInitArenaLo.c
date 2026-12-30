@@ -1,10 +1,10 @@
 #include "m2c.h"
 
 s32 OS_GetConsoleType();
-extern M2C_UNK OSi_Initialized;
+extern s32 OSi_Initialized;
 
-s32 OS_GetInitArenaLo(u32 arg0) {
-    switch (arg0) {
+s32 OS_GetInitArenaLo(u32 arenaId) {
+    switch (arenaId) {
         case 0:
             return 0x020F7800;
         case 2:

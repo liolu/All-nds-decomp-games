@@ -17,11 +17,11 @@ struct VC0 {
     virtual void **f14();
 };
 
-extern "C" void *data_ov123_020e47e8;
+extern "C" void *sWifiSystem;
 
-extern "C" void WifiSetupSystem_GetCatalogLine(M2C_UNK arg0) {
-    void **temp_r0;
+extern "C" void WifiSetupSystem_GetCatalogLine(s32 lineIndex) {
+    void **line;
 
-    temp_r0 = ((VC0 *) ((u8 *) data_ov123_020e47e8 + 0x27BC))->f14();
-    M2C_FIELD(*temp_r0, M2C_UNK(**)(void **, M2C_UNK), 0x1C)(temp_r0, arg0);
+    line = ((VC0 *) ((u8 *) sWifiSystem + 0x27BC))->f14();
+    M2C_FIELD(*line, s32(**)(void **, s32), 0x1C)(line, lineIndex);
 }

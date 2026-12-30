@@ -1,9 +1,7 @@
 /* compiler: 1.2/sp2p3 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-extern void *data_ov000_0204d468;
-
-void PutOnOffTimer(M2C_UNK arg0) {
-    M2C_FIELD(data_ov000_0204d468, s32 *, 0xD8) =
-        (s32) ((M2C_FIELD(data_ov000_0204d468, s32 *, 0xD8) & ~0x200000) | ((u32) (arg0 << 0x1F) >> 0xA));
+void PutOnOffTimer(s32 isOn) {
+    gBattle->bits_D8 = (gBattle->bits_D8 & ~0x200000) | ((u32) (isOn << 0x1F) >> 0xA);
 }

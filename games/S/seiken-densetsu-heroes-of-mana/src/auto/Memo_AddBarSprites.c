@@ -19,10 +19,10 @@ typedef struct Gm {
     Cnt c;
 } Gm;
 
-extern Gm data_ov117_020ed4c0;
+extern Gm sMemoWork;
 
 void Memo_AddBarSprites(s32 x, s32 pal, s32 tile) {
-    Ent *tbl = data_ov117_020ed4c0.oam;
+    Ent *tbl = sMemoWork.oam;
     s32 i;
     s32 t;
     u32 n;
@@ -31,14 +31,14 @@ void Memo_AddBarSprites(s32 x, s32 pal, s32 tile) {
     i = 0;
     t = i;
     for (; i < 4; i++) {
-        n = data_ov117_020ed4c0.c.n;
+        n = sMemoWork.c.n;
         if (n >= 0x80) {
             return;
         }
         e    = &tbl[n];
         e->w = (pal & 0xFF) | 0xC0004C00 | ((u32) (x << 23) >> 7);
         e->h = (t + 0x200 + tile) | 0xF400;
-        data_ov117_020ed4c0.c.n++;
+        sMemoWork.c.n++;
         t += 8;
         x += 0x40;
     }

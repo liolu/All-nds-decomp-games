@@ -1,10 +1,11 @@
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-extern M2C_UNK data_ov004_020ce608;
+extern M2C_UNK gBattleEffectDataVtable;
 
-void BattleEffectData_Construct(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &data_ov004_020ce608;
-    M2C_FIELD(arg0, s32 *, 4)      = 0;
-    M2C_FIELD(arg0, s32 *, 8)      = 0;
-    M2C_FIELD(arg0, s32 *, 0xC)    = 0;
+void BattleEffectData_Construct(BattleEffectData *self) {
+    self->unk_0 = &gBattleEffectDataVtable;
+    self->unk_4 = 0;
+    self->unk_8 = 0;
+    self->unk_C = 0;
 }

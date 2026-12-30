@@ -1,18 +1,18 @@
 #include "m2c.h"
+#include "ov123_state.h"
 
-M2C_UNK WifiSetupRequest_ClearRecvHandler();                      /* extern */
-M2C_UNK WifiSetupRequest_Abort(M2C_UNK, M2C_UNK);      /* extern */
-extern void *data_ov123_020e4770;
+s32 WifiSetupRequest_ClearRecvHandler();
+s32 WifiSetupRequest_Abort(s32, s32);
 
 void WifiSetupRequest_Cancel(void) {
-    u32 temp_r0;
+    u32 curState;
 
     WifiSetupRequest_ClearRecvHandler();
-    if (data_ov123_020e4770 == NULL) {
+    if (((u8 *) sServer) == NULL) {
         return;
     }
-    temp_r0 = M2C_FIELD(data_ov123_020e4770, u32 *, 0xE08);
-    switch (temp_r0) {
+    curState = sServer->requestState;
+    switch (curState) {
         default:
             break;
         case 4:
@@ -26,5 +26,5 @@ void WifiSetupRequest_Cancel(void) {
             WifiSetupRequest_Abort(0, 0);
             break;
     }
-    M2C_FIELD(data_ov123_020e4770, u32 *, 0xE08) = 0U;
+    sServer->requestState = 0U;
 }

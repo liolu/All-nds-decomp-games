@@ -35,7 +35,7 @@ void GX_Init(void) {
     (*(vu16 *) 0x04000004) = 0;
     (*(vu32 *) 0x04000000) = 0;
 
-    if (sIsDispOn[1] != (u32) -1) {
+    if (sIsDispOn[1] != -1) {
         MI_DmaFill32(sIsDispOn[1], ((void *) 0x04000008), 0, 0x60);
         (*(vu16 *) 0x0400006c) = 0;
         MI_DmaFill32(sIsDispOn[1], ((void *) 0x04001000), 0, 0x70);

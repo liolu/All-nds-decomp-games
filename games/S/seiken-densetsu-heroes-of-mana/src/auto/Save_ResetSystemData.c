@@ -1,21 +1,21 @@
+#include "game_state.h"
 #include "m2c.h"
 
-M2C_UNK MIi_CpuClear16(M2C_UNK, void *, s32);
-extern void *data_02038538;
+s32 MIi_CpuClear16(s32, void *, s32);
 
 void Save_ResetSystemData(void) {
-    void *temp_r0;
-    void *temp_r0_2;
-    void *temp_r0_3;
-    void *temp_r0_4;
+    SaveWork *saveData;
+    SaveWork *saveData2;
+    SaveWork *saveData3;
+    SaveWork *saveData4;
 
-    MIi_CpuClear16(0, M2C_FIELD(data_02038538, void **, 0x2C), 0x113C);
-    temp_r0                             = M2C_FIELD(data_02038538, void **, 0x2C);
-    M2C_FIELD(temp_r0, s32 *, 0x108C)   = (s32) ((M2C_FIELD(temp_r0, s32 *, 0x108C) & ~7) | 2);
-    temp_r0_2                           = M2C_FIELD(data_02038538, void **, 0x2C);
-    M2C_FIELD(temp_r0_2, s32 *, 0x108C) = (s32) ((M2C_FIELD(temp_r0_2, s32 *, 0x108C) & ~0x38) | 0x20);
-    temp_r0_3                           = M2C_FIELD(data_02038538, void **, 0x2C);
-    M2C_FIELD(temp_r0_3, s32 *, 0x108C) = (s32) ((M2C_FIELD(temp_r0_3, s32 *, 0x108C) & ~0x1C0) | 0x100);
-    temp_r0_4                           = M2C_FIELD(data_02038538, void **, 0x2C);
-    M2C_FIELD(temp_r0_4, s32 *, 0x108C) = (s32) ((M2C_FIELD(temp_r0_4, s32 *, 0x108C) & ~0x1E00) | 0x200);
+    MIi_CpuClear16(0, ((void *) gGameData->save), 0x113C);
+    saveData           = (void *) gGameData->save;
+    saveData->options  = (saveData->options & ~7) | 2;
+    saveData2          = (void *) gGameData->save;
+    saveData2->options = (saveData2->options & ~0x38) | 0x20;
+    saveData3          = (void *) gGameData->save;
+    saveData3->options = (saveData3->options & ~0x1C0) | 0x100;
+    saveData4          = (void *) gGameData->save;
+    saveData4->options = (saveData4->options & ~0x1E00) | 0x200;
 }

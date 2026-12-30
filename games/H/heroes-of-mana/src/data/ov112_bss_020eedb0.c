@@ -1,5 +1,5 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-u32 data_ov112_020eedb0[5];
-u32 data_ov112_020eedc4[7];
+u32 sSallyRandom[5];
+u32 sSallySortBuffer[7];

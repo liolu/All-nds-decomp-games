@@ -1,12 +1,11 @@
 #include "m2c.h"
+#include "ov123_state.h"
 
-extern M2C_UNK data_ov123_020e45c0;
-
-void WifiSetupApp_GetTransition(s32 *arg0, s32 *arg1) {
-    if (arg0 != NULL) {
-        *arg0 = M2C_FIELD(&data_ov123_020e45c0, s32 *, 0);
+void WifiSetupApp_GetTransition(s32 *bannerMode, s32 *buttonBarMode) {
+    if (bannerMode != NULL) {
+        *bannerMode = sAppTransition.bannerType;
     }
-    if (arg1 != NULL) {
-        *arg1 = M2C_FIELD(&data_ov123_020e45c0, s32 *, 4);
+    if (buttonBarMode != NULL) {
+        *buttonBarMode = sAppTransition.buttonBarType;
     }
 }

@@ -1,8 +1,9 @@
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-s32 TexAnimData_GetFirstFrame(void *arg0) {
-    if ((s32) M2C_FIELD(arg0, s32 *, 8) > 0) {
-        return M2C_FIELD(arg0, s32 *, 0xC);
+s32 TexAnimData_GetFirstFrame(TexAnimData *self) {
+    if ((s32) self->unk_8 > 0) {
+        return self->unk_C;
     }
     return 0;
 }

@@ -1,10 +1,10 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-M2C_UNK SearchXYforObjSub(s32, s32, s32);         /* extern */
-extern void *data_ov000_0204d468;
+s32 SearchXYforObjSub(s32, s32, s32);
 
-void SearchXYforObj(void *arg0, void *arg1) {
+void SearchXYforObj(void *x, void *y) {
 
-    SearchXYforObjSub(M2C_FIELD(data_ov000_0204d468, s32 *, 0x4AC), arg0, arg1);
+    SearchXYforObjSub(gBattle->drawOrder, x, y);
 }

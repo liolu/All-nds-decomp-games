@@ -1,13 +1,13 @@
 #include "m2c.h"
 
-extern s32 data_ov123_020e45f4;
-extern u8 data_ov123_020e45ec;
-extern u8 data_ov123_020d7e44[];
+extern s32 sOptionsGfxData;
+extern u8 sOptionsCursor;
+extern u8 sOptionsPaletteTable[];
 
 void WifiSetupBgPalette_CopyRow(s32, u8, u8);
 
 void WifiSetupOptions_HighlightSelection(void) {
-    u8 v = data_ov123_020d7e44[data_ov123_020e45ec];
+    u8 v = sOptionsPaletteTable[sOptionsCursor];
 
-    WifiSetupBgPalette_CopyRow(data_ov123_020e45f4, v, v);
+    WifiSetupBgPalette_CopyRow(sOptionsGfxData, v, v);
 }

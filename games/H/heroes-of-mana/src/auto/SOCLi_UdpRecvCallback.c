@@ -10,13 +10,13 @@ typedef struct Al {
     u8 p0[0x18];
     void *(*f18)(s32);
 } Al;
-extern Al *data_ov123_020e0a00;
+extern Al *sSoclConfig;
 
 typedef struct Cnt {
     s32 a;
     s32 b;
 } Cnt;
-extern Cnt data_ov123_020e0a68;
+extern Cnt sUdpRecvCounters;
 
 typedef struct Node {
     struct Node *next;
@@ -47,41 +47,41 @@ typedef struct Src {
     u16 f74;
 } Src;
 
-s32 SOCLi_UdpRecvCallback(void *arg0, s16 arg1, Src *arg2) {
-    Q *temp_r6;
-    Node *temp_r0;
-    s32 temp_r4;
+s32 SOCLi_UdpRecvCallback(void *unused, s16 dataLen, Src *socket) {
+    Q *queue;
+    Node *node;
+    s32 irqState;
 
-    temp_r6 = *(Q **) ((u8 *) arg2 + 0x64);
-    temp_r4 = OS_DisableInterrupts();
-    if ((u32) temp_r6->cap >= (u32) (temp_r6->used + arg1)) {
-        temp_r0 = data_ov123_020e0a00->f18(arg1 + 0xC);
-        if (temp_r0 != NULL) {
-            temp_r6->used = temp_r6->used + arg1;
-            temp_r0->next = NULL;
-            temp_r0->len  = arg1;
-            temp_r0->f6   = arg2->f18;
-            temp_r0->f8   = arg2->f1c;
-            MI_CpuCopy8(arg0, temp_r0->data, arg1);
-            if (temp_r6->head != NULL) {
-                *temp_r6->head = temp_r0;
+    queue    = *(Q **) ((u8 *) socket + 0x64);
+    irqState = OS_DisableInterrupts();
+    if ((u32) queue->cap >= (queue->used + dataLen)) {
+        node = sSoclConfig->f18(dataLen + 0xC);
+        if (node != NULL) {
+            queue->used += dataLen;
+            node->next = NULL;
+            node->len  = dataLen;
+            node->f6   = socket->f18;
+            node->f8   = socket->f1c;
+            MI_CpuCopy8(unused, node->data, dataLen);
+            if (queue->head != NULL) {
+                *queue->head = node;
             }
-            temp_r6->head = (Node **) temp_r0;
-            if (temp_r6->tail == NULL) {
-                temp_r6->tail = temp_r0;
+            queue->head = (Node **) node;
+            if (queue->tail == NULL) {
+                queue->tail = node;
             }
         } else {
-            data_ov123_020e0a68.a = data_ov123_020e0a68.a + 1;
+            sUdpRecvCounters.a += 1;
         }
     } else {
-        data_ov123_020e0a68.b = data_ov123_020e0a68.b + 1;
+        sUdpRecvCounters.b += 1;
     }
-    if (arg2->f74 == 0) {
-        arg2->f74 = arg2->fa;
+    if (socket->f74 == 0) {
+        socket->f74 = socket->fa;
     }
-    arg2->f18 = arg2->f1a;
-    arg2->f1c = arg2->f20;
-    OS_WakeupThread(temp_r6->thread);
-    OS_RestoreInterrupts(temp_r4);
+    socket->f18 = socket->f1a;
+    socket->f1c = socket->f20;
+    OS_WakeupThread(queue->thread);
+    OS_RestoreInterrupts(irqState);
     return 1;
 }

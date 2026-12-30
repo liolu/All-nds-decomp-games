@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-extern M2C_UNK data_ov004_020cc870;
+extern M2C_UNK sNceTextureDataClassName;
 
-M2C_UNK *NceTextureDataClass_GetName(void) {
-    return &data_ov004_020cc870;
+s32 *NceTextureDataClass_GetName(void) {
+    return &sNceTextureDataClassName;
 }

@@ -1,7 +1,6 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
-
-extern void *data_ov000_0204d468;
 
 void SetMapCanThere(void) {
     s32 col;
@@ -16,12 +15,12 @@ void SetMapCanThere(void) {
     maxx = 0;
     miny = 0x28;
     maxy = 0;
-    p    = M2C_FIELD(data_ov000_0204d468, u16 **, 0x2E0);
+    p    = (void *) gBattle->terrainGrid;
     row  = 0;
     do {
         col = 0;
         do {
-            if (M2C_FIELD(M2C_FIELD(data_ov000_0204d468, u8 **, 0x2E0) + *p, M2C_UNK *, 0) != 0) {
+            if (M2C_FIELD(((void *) gBattle->terrainGrid) + *p, s32 *, 0) != 0) {
                 if (minx > col) {
                     minx = col;
                 }
@@ -40,8 +39,8 @@ void SetMapCanThere(void) {
         } while (col < 0x28);
         row++;
     } while (row < 0x28);
-    M2C_FIELD(data_ov000_0204d468, s16 *, 0x1D4) = (s16) minx;
-    M2C_FIELD(data_ov000_0204d468, s16 *, 0x1D8) = (s16) maxx;
-    M2C_FIELD(data_ov000_0204d468, s16 *, 0x1D6) = (s16) miny;
-    M2C_FIELD(data_ov000_0204d468, s16 *, 0x1DA) = (s16) maxy;
+    gBattle->mapMinX = (s16) minx;
+    gBattle->mapMaxX = (s16) maxx;
+    gBattle->mapMinZ = (s16) miny;
+    gBattle->mapMaxZ = (s16) maxy;
 }

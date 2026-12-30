@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK KeyingMotionData_GetStaticClassSlot();                      /* extern */
+s32 KeyingMotionData_GetStaticClassSlot();
 
 void KeyingMotionData_TouchStatic(void) {
     KeyingMotionData_GetStaticClassSlot();

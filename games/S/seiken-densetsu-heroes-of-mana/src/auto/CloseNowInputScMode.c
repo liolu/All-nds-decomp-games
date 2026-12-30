@@ -1,29 +1,30 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
+#include "hwregs.h"
 #include "m2c.h"
 
-M2C_UNK OS_FreeToHeap(M2C_UNK, M2C_UNK, void *);            /* extern */
-M2C_UNK EndMessageScreenForDS(M2C_UNK);               /* extern */
-M2C_UNK ResetObjPalMapX(u32, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK deleteComObjByComno(void *, s32);           /* extern */
-M2C_UNK deleteTrentoIcon();                      /* extern */
-M2C_UNK deleteGaiaIcon();                      /* extern */
-M2C_UNK deleteSelectCancelBtn();                      /* extern */
-M2C_UNK deleteShipIcon();                      /* extern */
-M2C_UNK deleteGetRECTIcon();                      /* extern */
-M2C_UNK DeleteUnitStatusParam();                      /* extern */
-M2C_UNK ReleaseKaoGraCommonSub(s32);                   /* extern */
-M2C_UNK DeleteUnitRaceIcon();                      /* extern */
-extern void *data_ov000_0204d468;
+s32 OS_FreeToHeap(s32, s32, void *);
+s32 EndMessageScreenForDS(s32);
+s32 ResetObjPalMapX(u32, s32, s32);
+s32 deleteComObjByComno(void *, s32);
+s32 deleteTrentoIcon();
+s32 deleteGaiaIcon();
+s32 deleteSelectCancelBtn();
+s32 deleteShipIcon();
+s32 deleteGetRECTIcon();
+s32 DeleteUnitStatusParam();
+s32 ReleaseKaoGraCommonSub(s32);
+s32 DeleteUnitRaceIcon();
 
 s32 CloseNowInputScMode(void) {
-    u32 temp_r0;
-    u32 temp_r0_2;
-    u32 var_r0;
+    u32 scMode;
+    u32 palette;
+    u32 result;
 
-    var_r0 = (u32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0x20) << 0x13) >> 0x1F;
-    if (var_r0 == 0) {
-        temp_r0 = (u32) (M2C_FIELD(data_ov000_0204d468, u32 *, 0x18) << 0xF) >> 0x18;
-        if ((temp_r0 != 1) && (temp_r0 != 2)) {
+    result = gBattle->inShip;
+    if (result == 0) {
+        scMode = gBattle->inputMode;
+        if ((scMode != 1) && (scMode != 2)) {
 
         } else {
             EndMessageScreenForDS(0);
@@ -33,27 +34,27 @@ s32 CloseNowInputScMode(void) {
             deleteGaiaIcon();
             deleteSelectCancelBtn();
             deleteGetRECTIcon();
-            deleteComObjByComno(data_ov000_0204d468 + 0x78C, 0xFFB1);
-            deleteComObjByComno(data_ov000_0204d468 + 0x78C, 0xFFB6);
-            deleteComObjByComno(data_ov000_0204d468 + 0x78C, 0xFFB7);
-            deleteComObjByComno(data_ov000_0204d468 + 0x78C, 0xFFB8);
-            ReleaseKaoGraCommonSub(M2C_FIELD(data_ov000_0204d468, s32 *, 0x4D4));
+            deleteComObjByComno(((u8 *) gBattle) + 0x78C, 0xFFB1);
+            deleteComObjByComno(((u8 *) gBattle) + 0x78C, 0xFFB6);
+            deleteComObjByComno(((u8 *) gBattle) + 0x78C, 0xFFB7);
+            deleteComObjByComno(((u8 *) gBattle) + 0x78C, 0xFFB8);
+            ReleaseKaoGraCommonSub(gBattle->faceGfx);
             DeleteUnitRaceIcon();
             DeleteUnitStatusParam();
-            M2C_FIELD(data_ov000_0204d468, s32 *, 0x4D4) = 0;
-            if (M2C_FIELD(data_ov000_0204d468, s32 *, 0x138) != 0) {
-                OS_FreeToHeap(0, -1, M2C_FIELD(data_ov000_0204d468, s32 *, 0x138));
-                M2C_FIELD(data_ov000_0204d468, s32 *, 0x138) = 0;
+            gBattle->faceGfx = 0;
+            if (gBattle->nikoIconGfx != 0) {
+                OS_FreeToHeap(0, -1, gBattle->nikoIconGfx);
+                gBattle->nikoIconGfx = 0;
             }
-            temp_r0_2 = (u32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0x20) << 0x19) >> 0x1C;
-            if (temp_r0_2 != 0) {
-                ResetObjPalMapX(temp_r0_2, 1, 0);
-                M2C_FIELD(data_ov000_0204d468, s32 *, 0x20) = (s32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0x20) & ~0x78);
+            palette = gBattle->nikoIconPalette;
+            if (palette != 0) {
+                ResetObjPalMapX(palette, 1, 0);
+                gBattle->nikoIconPalette = 0;
             }
-            *(s32 *) 0x04000000 &= ~0xE000;
+            *(s32 *) REG_DISPCNT_ADDR &= ~0xE000;
         }
-        var_r0                                      = M2C_FIELD(data_ov000_0204d468, u32 *, 0x18) & 0xFFFE01FF;
-        M2C_FIELD(data_ov000_0204d468, u32 *, 0x18) = var_r0;
+        result           = gBattle->bits_18 & 0xFFFE01FF;
+        gBattle->bits_18 = result;
     }
-    return var_r0;
+    return result;
 }

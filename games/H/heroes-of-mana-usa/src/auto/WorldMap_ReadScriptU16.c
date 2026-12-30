@@ -1,13 +1,8 @@
 #include "m2c.h"
-typedef struct G {
-    u8 pad[0x28];
-    u8 *buf;
-    u8 pad2[0x4E0];
-    u16 off;
-} G;
-extern G *data_ov111_020f1bb8;
+#include "ov111_state.h"
+extern WorldMapScriptActor *sWorldMapScript;
 u16 WorldMap_ReadScriptU16(s32 a) {
-    s32 i = data_ov111_020f1bb8->off + a;
-    u8 *b = data_ov111_020f1bb8->buf;
+    s32 i = sWorldMapScript->posSigned + a;
+    u8 *b = sWorldMapScript->code;
     return *(u8 *) ((s32) b + i) + (*(u8 *) ((s32) b + (i + 1)) << 8);
 }

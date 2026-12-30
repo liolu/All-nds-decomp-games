@@ -29,18 +29,18 @@ struct VZ {
 };
 
 extern "C" {
-extern void *data_ov123_020dfca8;
+extern void *sWifiSystem;
 
-void WifiSetupSystem_GetUnlockedItemVal20(s32 arg0, s32 arg1) {
-    s32 t;
-    VT *p;
-    VT *q;
-    VZ *r;
+void WifiSetupSystem_GetUnlockedItemVal20(s32 unlockedIndex, s32 itemIndex) {
+    s32 offerIndex;
+    VT *offer;
+    VT *list;
+    VZ *item;
 
-    t = ((VT *) ((u8 *) data_ov123_020dfca8 + 0x13b4))->f11(arg0);
-    p = (VT *) ((VT *) ((u8 *) data_ov123_020dfca8 + 0x13b4))->f9(t);
-    q = (VT *) p->f10();
-    r = (VZ *) q->f8(arg1);
-    r->f8();
+    offerIndex = ((VT *) ((u8 *) sWifiSystem + 0x13b4))->f11(unlockedIndex);
+    offer      = (VT *) ((VT *) ((u8 *) sWifiSystem + 0x13b4))->f9(offerIndex);
+    list       = (VT *) offer->f10();
+    item       = (VZ *) list->f8(itemIndex);
+    item->f8();
 }
 }

@@ -1,31 +1,31 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-M2C_UNK MIi_CpuCopy16(s32, void *, s32);            /* extern */
-void **OS_AllocFromHeap(M2C_UNK, M2C_UNK, s32);        /* extern */
-extern void *data_ov000_0204d468;
+s32 MIi_CpuCopy16(s32, void *, s32);
+void **OS_AllocFromHeap(s32, s32, s32);
 
-void SetTrsDataForEtc(void *arg0, void *arg1, s32 arg5) {
-    s32 temp_r5;
-    s32 temp_r6;
-    void **var_r0;
-    void **temp_r4;
-    void *var_r1;
+void SetTrsDataForEtc(void *src, void *size, s32 unused) {
+    s32 length;
+    s32 source;
+    void **link;
+    void **node;
+    EtcTrsNode *next2;
 
-    temp_r6    = arg0;
-    temp_r5    = arg1;
-    temp_r4    = OS_AllocFromHeap(0, -1, 0xC);
-    temp_r4[0] = (void *) OS_AllocFromHeap(0, -1, temp_r5);
-    MIi_CpuCopy16(temp_r6, temp_r4[0], temp_r5);
-    temp_r4[1] = (void *) temp_r5;
-    temp_r4[2] = NULL;
-    var_r1     = M2C_FIELD(data_ov000_0204d468, void **, 0x4CC);
-    var_r0     = (void **) ((u8 *) data_ov000_0204d468 + 0x4CC);
-    if (var_r1 != NULL) {
+    source  = src;
+    length  = size;
+    node    = OS_AllocFromHeap(0, -1, 0xC);
+    node[0] = (void *) OS_AllocFromHeap(0, -1, length);
+    MIi_CpuCopy16(source, node[0], length);
+    node[1] = (void *) length;
+    node[2] = NULL;
+    next2   = (void *) gBattle->etcTrsList;
+    link    = (void **) ((u8 *) ((u8 *) gBattle) + 0x4CC);
+    if (next2 != NULL) {
         do {
-            var_r0 = (void **) ((u8 *) var_r1 + 8);
-            var_r1 = M2C_FIELD(var_r1, void **, 8);
-        } while (var_r1 != NULL);
+            link  = (void **) ((u8 *) ((u8 *) next2) + 8);
+            next2 = (void *) next2->next;
+        } while (next2 != NULL);
     }
-    *var_r0 = temp_r4;
+    *link = node;
 }

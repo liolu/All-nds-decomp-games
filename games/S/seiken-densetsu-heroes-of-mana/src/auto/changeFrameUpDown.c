@@ -35,7 +35,7 @@ typedef struct {
     u16 *cur;
 } FrameCtl;
 
-extern FrameEnt *data_ov000_0204d470;
+extern FrameEnt *gMessage;
 
 void DeleteNameByNoAnimeObj(s32 n, u32 face);
 void DeleteFrameMes(s32 n, s32 updown);
@@ -44,22 +44,22 @@ void MIi_CpuClear16(u16 data, void *dest, u32 size);
 
 /* Text column at the start of a line: `indent` columns when a face is shown on this side of the window. */
 static inline void SetLineStart(s32 n, s32 side, s32 indent) {
-    if (data_ov000_0204d470[n].sub[side].flag) {
-        ((FrameCtl *) data_ov000_0204d470)->unk_344 = indent;
+    if (gMessage[n].sub[side].flag) {
+        ((FrameCtl *) gMessage)->unk_344 = indent;
     } else {
-        ((FrameCtl *) data_ov000_0204d470)->unk_344 = 0;
+        ((FrameCtl *) gMessage)->unk_344 = 0;
     }
 }
 
 void changeFrameUpDown(s32 n, s32 updown) {
-    data_ov000_0204d470[n].updown = updown;
-    DeleteNameByNoAnimeObj(n, data_ov000_0204d470[n].face);
+    gMessage[n].updown = updown;
+    DeleteNameByNoAnimeObj(n, gMessage[n].face);
     DeleteFrameMes(n, updown);
-    FaceReleaseInMessage(data_ov000_0204d470[n].face, n);
-    data_ov000_0204d470[n].unk_b4               = 0;
-    data_ov000_0204d470[n].mode                 = 0;
-    ((FrameCtl *) data_ov000_0204d470)->unk_340 = ((FrameCtl *) data_ov000_0204d470)->unk_33e;
-    MIi_CpuClear16(0, data_ov000_0204d470[n].buf, 0x900);
-    ((FrameCtl *) data_ov000_0204d470)->cur = data_ov000_0204d470[n].buf;
-    SetLineStart(n, data_ov000_0204d470[n].face, 0);
+    FaceReleaseInMessage(gMessage[n].face, n);
+    gMessage[n].unk_b4               = 0;
+    gMessage[n].mode                 = 0;
+    ((FrameCtl *) gMessage)->unk_340 = ((FrameCtl *) gMessage)->unk_33e;
+    MIi_CpuClear16(0, gMessage[n].buf, 0x900);
+    ((FrameCtl *) gMessage)->cur = gMessage[n].buf;
+    SetLineStart(n, gMessage[n].face, 0);
 }

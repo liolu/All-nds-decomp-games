@@ -14,24 +14,24 @@ typedef struct {
 } ElemA;
 
 s32 GetOneLineDot(s32, s32, s32);                   /* extern */
-extern void *data_ov000_0204d470;
+extern void *gMessage;
 
-void SetCenteringStr(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+void SetCenteringStr(s32 font, s32 str, s32 end, s32 screen) {
     void *base;
-    s32 dot;
+    s32 lineWidth;
     s32 bit;
-    s32 idx;
-    s32 x;
-    s32 v;
+    s32 window;
+    s32 columns;
+    s32 startX;
 
-    base = data_ov000_0204d470;
+    base = gMessage;
     if (((BaseA *) base)->flag) {
-        idx = arg3 * 0xD0;
-        dot = GetOneLineDot(arg1, arg2, arg0);
-        idx = (s32) ((u8 *) base + idx);
-        x   = (s32) M2C_FIELD(idx + ((ElemA *) idx)->sel * 0x1C, s16 *, 0x6C) - (s32) M2C_FIELD(base, u16 *, 0x364);
-        v   = (x * 8) / 2 - dot / 2;
-        M2C_FIELD(base, u16 *, 0x364)                = (u16) (v / 8);
-        M2C_FIELD(data_ov000_0204d470, u16 *, 0x360) = (u16) (v & 7);
+        window    = screen * 0xD0;
+        lineWidth = GetOneLineDot(str, end, font);
+        window    = (s32) ((u8 *) base + window);
+        columns = (s32) M2C_FIELD(window + ((ElemA *) window)->sel * 0x1C, s16 *, 0x6C) - (s32) M2C_FIELD(base, u16 *, 0x364);
+        startX  = (columns * 8) / 2 - lineWidth / 2;
+        M2C_FIELD(base, u16 *, 0x364)     = (u16) (startX / 8);
+        M2C_FIELD(gMessage, u16 *, 0x360) = (u16) (startX & 7);
     }
 }

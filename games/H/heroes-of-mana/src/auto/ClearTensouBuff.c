@@ -1,14 +1,14 @@
 /* compiler: 1.2/sp3 -profile */
 #include "m2c.h"
 
-extern M2C_UNK data_ov003_020aea88;
+extern M2C_UNK gTensouBuffers;
 
 void ClearTensouBuff(void) {
-    s32 var_r2;
+    s32 i;
 
-    var_r2 = 0;
+    i = 0;
     do {
-        ((s32 *) &data_ov003_020aea88)[var_r2] = 0;
-        var_r2 += 1;
-    } while (var_r2 < 5);
+        ((s32 *) &gTensouBuffers)[i] = 0;
+        i += 1;
+    } while (i < 5);
 }

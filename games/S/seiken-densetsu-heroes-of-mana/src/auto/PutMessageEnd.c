@@ -60,8 +60,8 @@ typedef struct G2 {
     u8 f78c[4];
 } G2;
 
-extern MsgG *data_ov000_0204d470;
-extern G2 *data_ov000_0204d468;
+extern MsgG *gMessage;
+extern G2 *gBattle;
 
 void deleteComObjByComnoRect(void *, s32, s32);
 void OS_FreeToHeap(u32, s32, void *);
@@ -78,9 +78,9 @@ void PutMessageEnd(s32 idx) {
     u16 c;
     s32 bit;
 
-    rc  = &data_ov000_0204d470->msg[idx].win[data_ov000_0204d470->msg[idx].sel].r;
-    buf = data_ov000_0204d470->msg[idx].buf;
-    if (data_ov000_0204d470->f338_4) {
+    rc  = &gMessage->msg[idx].win[gMessage->msg[idx].sel].r;
+    buf = gMessage->msg[idx].buf;
+    if (gMessage->f338_4) {
         for (y = rc->y; y < rc->y + rc->h; y++) {
             for (x = rc->x; x < rc->x + rc->w; x++) {
                 buf[y * 32 + x] = 0;
@@ -93,41 +93,40 @@ void PutMessageEnd(s32 idx) {
             }
         }
     }
-    deleteComObjByComnoRect(data_ov000_0204d468->f78c, 0xffab, 0xffaf);
-    j                         = 0;
-    data_ov000_0204d470->f346 = j;
+    deleteComObjByComnoRect(gBattle->f78c, 0xffab, 0xffaf);
+    j              = 0;
+    gMessage->f346 = j;
     for (; j < 2; j++) {
-        data_ov000_0204d470->msg[idx].win[j].f0  = 0;
-        data_ov000_0204d470->msg[idx].win[j].r.x = 0;
-        data_ov000_0204d470->msg[idx].win[j].r.y = 10;
-        data_ov000_0204d470->msg[idx].win[j].r.w = 0x1f;
-        data_ov000_0204d470->msg[idx].win[j].r.h = 7;
-        for (k = 0;
-             k < (data_ov000_0204d470->f338_4 ? data_ov000_0204d470->msg[idx].win[data_ov000_0204d470->msg[idx].sel].r.h
-                                              : data_ov000_0204d470->msg[idx].win[data_ov000_0204d470->msg[idx].sel].r.h - 1) /
-                         2 +
-                     1;
+        gMessage->msg[idx].win[j].f0  = 0;
+        gMessage->msg[idx].win[j].r.x = 0;
+        gMessage->msg[idx].win[j].r.y = 10;
+        gMessage->msg[idx].win[j].r.w = 0x1f;
+        gMessage->msg[idx].win[j].r.h = 7;
+        for (k = 0; k < (gMessage->f338_4 ? gMessage->msg[idx].win[gMessage->msg[idx].sel].r.h
+                                          : gMessage->msg[idx].win[gMessage->msg[idx].sel].r.h - 1) /
+                                2 +
+                            1;
              k++) {
-            if (data_ov000_0204d470->msg[idx].win[j].list[k] != 0) {
-                for (c = 0; c < data_ov000_0204d470->msg[idx].win[j].cnt; c++) {
-                    bit = c + data_ov000_0204d470->msg[idx].win[j].list[k];
-                    data_ov000_0204d470->msg[idx].bits[bit >> 5] &= ~(1 << (bit & 0x1f));
+            if (gMessage->msg[idx].win[j].list[k] != 0) {
+                for (c = 0; c < gMessage->msg[idx].win[j].cnt; c++) {
+                    bit = c + gMessage->msg[idx].win[j].list[k];
+                    gMessage->msg[idx].bits[bit >> 5] &= ~(1 << (bit & 0x1f));
                 }
             }
-            data_ov000_0204d470->msg[idx].win[j].list[k] = 0;
+            gMessage->msg[idx].win[j].list[k] = 0;
         }
     }
-    if (data_ov000_0204d470->msg[idx].heap != 0) {
-        OS_FreeToHeap(0, -1, data_ov000_0204d470->msg[idx].heap);
-        data_ov000_0204d470->msg[idx].heap = 0;
+    if (gMessage->msg[idx].heap != 0) {
+        OS_FreeToHeap(0, -1, gMessage->msg[idx].heap);
+        gMessage->msg[idx].heap = 0;
     }
-    data_ov000_0204d470->msg[idx].f44_3 = 0;
+    gMessage->msg[idx].f44_3 = 0;
     FaceReleaseInMessage(0, idx);
     FaceReleaseInMessage(1, idx);
-    data_ov000_0204d470->msg[idx].f44_7 = 0;
-    data_ov000_0204d470->msg[idx].f44_8 = 0;
-    data_ov000_0204d470->f338_5         = 0;
-    if (!data_ov000_0204d470->f338_2) {
+    gMessage->msg[idx].f44_7 = 0;
+    gMessage->msg[idx].f44_8 = 0;
+    gMessage->f338_5         = 0;
+    if (!gMessage->f338_2) {
         DeleteNoAnimeObj();
     }
 }

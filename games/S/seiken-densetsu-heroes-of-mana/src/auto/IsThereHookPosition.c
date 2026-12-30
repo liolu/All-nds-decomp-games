@@ -1,27 +1,20 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
 s32 searchHookSamePosObj(s8, s8);
 void *GetShipAooSt(u32);
 
-typedef struct {
-    u16 a : 7;
-    u16 b : 7;
-    u16 c : 2;
-} HB;
+s32 IsThereHookPosition(Unit *unit) {
+    Unit *ship;
 
-s32 IsThereHookPosition(void *arg0) {
-    HB *hb;
-    void *p;
-
-    if (searchHookSamePosObj(M2C_FIELD(arg0, s8 *, 0x60), M2C_FIELD(arg0, s8 *, 0x61)) != -1) {
-        p = GetShipAooSt((u32) (M2C_FIELD(arg0, s32 *, 8) << 5) >> 0x1C);
-        if (p == NULL) {
+    if (searchHookSamePosObj(unit->cellX, unit->cellY) != -1) {
+        ship = GetShipAooSt(unit->nation);
+        if (ship == NULL) {
             return 0;
         }
-        hb = (HB *) ((u8 *) p + 0xA8);
-        if ((((u32) (M2C_FIELD(p, s32 *, 0) << 0x1F) >> 0x1F) != 0) && (((u32) (M2C_FIELD(p, s32 *, 8) * 4) >> 0x1F) != 0) &&
-            (hb->c == 2) && (hb->a == M2C_FIELD(arg0, s8 *, 0x60)) && (hb->b == M2C_FIELD(arg0, s8 *, 0x61))) {
+        if ((ship->active != 0) && (ship->isShip != 0) && (ship->anchorState == 2) && (ship->hookX == unit->cellX) &&
+            (ship->hookY == unit->cellY)) {
             return 1;
         }
     }

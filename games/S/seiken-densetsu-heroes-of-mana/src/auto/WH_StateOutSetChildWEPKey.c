@@ -1,19 +1,24 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-M2C_UNK WH_ChangeSysState(M2C_UNK);               /* extern */
-M2C_UNK WH_SetError();                      /* extern */
-s32 WH_StateInStartChild();                          /* extern */
+s32 WH_ChangeSysState(s32);
+s32 WH_SetError();
+s32 WH_StateInStartChild();
 extern M2C_UNK data_ov003_020aa404;
-extern M2C_UNK data_ov003_020b22e0;
 
-void WH_StateOutSetChildWEPKey(M2C_UNK arg0) {
-    if (M2C_FIELD(arg0, u16 *, 2) != 0) {
+typedef struct {
+    u16 apiid;
+    u16 errcode;
+} WMCallbackHeader;
+
+void WH_StateOutSetChildWEPKey(WMCallbackHeader *callback) {
+    if (callback->errcode != 0) {
         WH_SetError();
         WH_ChangeSysState(9);
     } else if (WH_StateInStartChild() == 0) {
-        if (M2C_FIELD(&data_ov003_020b22e0, M2C_UNK(**)(M2C_UNK *), 0x18) != NULL) {
-            M2C_FIELD(&data_ov003_020b22e0, M2C_UNK(**)(M2C_UNK *), 0x18)(&data_ov003_020aa404);
+        if (gWhWork.debugPrint != NULL) {
+            ((s32(*)(s32 *)) gWhWork.debugPrint)(&data_ov003_020aa404);
         }
         WH_ChangeSysState(9);
     }

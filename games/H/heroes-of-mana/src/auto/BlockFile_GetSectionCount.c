@@ -1,11 +1,12 @@
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-u16 BlockFile_GetSectionCount(void *arg0) {
-    void *temp_r0;
+u16 BlockFile_GetSectionCount(BlockFile *self) {
+    void *header;
 
-    temp_r0 = M2C_FIELD(arg0, void **, 4);
-    if (temp_r0 != NULL) {
-        return M2C_FIELD(temp_r0, u16 *, 6);
+    header = ((void *) self->unk_4);
+    if (header != NULL) {
+        return M2C_FIELD(header, u16 *, 6);
     }
     return 0U;
 }

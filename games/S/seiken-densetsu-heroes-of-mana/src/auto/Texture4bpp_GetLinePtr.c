@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-M2C_UNK Texture4bpp_CalcPixelAddr(M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+s32 Texture4bpp_CalcPixelAddr(s32, s32, s32);
 
-void Texture4bpp_GetLinePtr(M2C_UNK arg0, M2C_UNK arg1) {
-    Texture4bpp_CalcPixelAddr(arg0, 0, arg1);
+void Texture4bpp_GetLinePtr(s32 outLinePtr, s32 y) {
+    Texture4bpp_CalcPixelAddr(outLinePtr, 0, y);
 }

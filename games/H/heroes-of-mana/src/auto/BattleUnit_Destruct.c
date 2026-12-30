@@ -1,10 +1,10 @@
 #include "m2c.h"
 
-M2C_UNK BattleUnit_ReleasePaletteThunk();                      /* extern */
-extern M2C_UNK data_ov004_020ce4b0;
+s32 BattleUnit_ReleasePaletteThunk();
+extern M2C_UNK gBattleUnitVtable;
 
-M2C_UNK **BattleUnit_Destruct(M2C_UNK **arg0) {
-    *arg0 = &data_ov004_020ce4b0;
+s32 **BattleUnit_Destruct(s32 **self) {
+    *self = &gBattleUnitVtable;
     BattleUnit_ReleasePaletteThunk();
-    return arg0;
+    return self;
 }

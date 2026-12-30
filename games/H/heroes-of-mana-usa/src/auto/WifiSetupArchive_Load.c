@@ -27,9 +27,9 @@ extern void *WifiSetupHeap_AllocZeroed(s32, s32);
 extern s32 WifiSetupPool_NewWithItems(s32, void *, s32);
 extern void OS_SPrintf(void *, void *, void *);
 extern void FS_ChangeDir(void *);
-extern u8 *data_ov123_020e46f0;
-extern u8 data_ov123_020de6e0[];
-extern u8 data_ov123_020d843c[];
+extern u8 *sArchive;
+extern u8 kUtilityBinPath[];
+extern u8 kDwcArchiveName[];
 extern u8 data_ov123_020de6f8[];
 extern u8 WifiSetupArchive_Proc[];
 extern u8 WifiSetupArchive_RomReadAsync[];
@@ -43,29 +43,29 @@ void WifiSetupArchive_Load(void) {
     s32 r;
     s32 t;
 
-    data_ov123_020e46f0 = WifiSetupHeap_Alloc(0xE8, 4);
+    sArchive = WifiSetupHeap_Alloc(0xE8, 4);
     FS_InitFile(&file);
-    if (FS_OpenFile(&file, data_ov123_020de6e0) == 0) {
+    if (FS_OpenFile(&file, kUtilityBinPath) == 0) {
         OS_Terminate();
     }
-    *(s16 *) (data_ov123_020e46f0 + 0xE4) = OS_GetLockID();
-    t                                     = file.f24;
+    *(s16 *) (sArchive + 0xE4) = OS_GetLockID();
+    t                          = file.f24;
     FS_ReadFile(&file, &p1, 8);
     FS_ReadFile(&file, &p2, 8);
     FS_CloseFile(&file);
-    FS_InitArchive(data_ov123_020e46f0 + 0x88);
-    if (FS_RegisterArchiveName(data_ov123_020e46f0 + 0x88, data_ov123_020d843c, 3) == 0) {
+    FS_InitArchive(sArchive + 0x88);
+    if (FS_RegisterArchiveName(sArchive + 0x88, kDwcArchiveName, 3) == 0) {
         OS_Terminate();
     }
-    FS_SetArchiveProc(data_ov123_020e46f0 + 0x88, WifiSetupArchive_Proc, 0x602);
-    if (FS_LoadArchive(data_ov123_020e46f0 + 0x88, t, p2.x, p2.y, p1.x, p1.y, WifiSetupArchive_RomReadAsync,
-                       WifiSetupArchive_InitStub) == 0) {
+    FS_SetArchiveProc(sArchive + 0x88, WifiSetupArchive_Proc, 0x602);
+    if (FS_LoadArchive(sArchive + 0x88, t, p2.x, p2.y, p1.x, p1.y, WifiSetupArchive_RomReadAsync, WifiSetupArchive_InitStub) ==
+        0) {
         OS_Terminate();
     }
-    r                              = FS_LoadArchiveTables(data_ov123_020e46f0 + 0x88, 0, 0);
-    *(void **) data_ov123_020e46f0 = WifiSetupHeap_AllocZeroed(r, 4);
-    FS_LoadArchiveTables(data_ov123_020e46f0 + 0x88, *(void **) data_ov123_020e46f0, r);
-    *(s32 *) (data_ov123_020e46f0 + 0x84) = WifiSetupPool_NewWithItems(0x20, data_ov123_020e46f0 + 4, 4);
-    OS_SPrintf(buf, data_ov123_020de6f8, data_ov123_020d843c);
+    r                   = FS_LoadArchiveTables(sArchive + 0x88, 0, 0);
+    *(void **) sArchive = WifiSetupHeap_AllocZeroed(r, 4);
+    FS_LoadArchiveTables(sArchive + 0x88, *(void **) sArchive, r);
+    *(s32 *) (sArchive + 0x84) = WifiSetupPool_NewWithItems(0x20, sArchive + 4, 4);
+    OS_SPrintf(buf, data_ov123_020de6f8, kDwcArchiveName);
     FS_ChangeDir(buf);
 }

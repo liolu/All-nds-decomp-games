@@ -6,28 +6,28 @@ s32 AOSS_Ntohl(s32);
 void AOSS_SetError(s32);
 s32 AOSS_CheckRecvSeqID(u8 *, u8 *, s32 *, u8 *);
 
-s32 AOSS_AstsRestartRes(s32 arg0, u8 *arg1, s32 *arg2, u8 *arg3) {
+s32 AOSS_AstsRestartRes(s32 state, u8 *packet, s32 *retryCount, u8 *seqIdBuf) {
     u8 *p;
     u8 *q;
 
-    if (arg0 != 2) {
-        *arg2 = *arg2 + 1;
-        return arg0;
+    if (state != 2) {
+        *retryCount += 1;
+        return state;
     }
-    p = arg1 + 0x24;
-    q = arg1 + 0xC;
+    p = packet + 0x24;
+    q = packet + 0xC;
     q += 0x10;
-    if (AOSS_CheckRecvSeqID(arg3 + 0x10, q, arg2, arg3 + 0x10) < 0) {
-        *arg2 = *arg2 + 1;
-        return arg0;
+    if (AOSS_CheckRecvSeqID(seqIdBuf + 0x10, q, retryCount, seqIdBuf + 0x10) < 0) {
+        *retryCount += 1;
+        return state;
     }
     if (p[0] != 7) {
-        *arg2 = *arg2 + 1;
-        return arg0;
+        *retryCount += 1;
+        return state;
     }
     if (AOSS_Ntohs(*(u16 *) (p + 2)) == 0) {
-        *arg2 = *arg2 + 1;
-        return arg0;
+        *retryCount += 1;
+        return state;
     }
     if (AOSS_Ntohl(*(s32 *) (p + 4)) == 0) {
         return 100;

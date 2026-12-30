@@ -1,23 +1,20 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
-typedef struct {
-    u16 a : 12;
-    u16 mode : 4;
-} Hd;
 extern s32 CheckOneYOKOline4fly(s32, s32, s32, s32, s32, s32);
 extern s32 CheckOneTATEline4fly(s32, s32, s32, s32, s32, s32);
 
-void CheckBoxAround4fly(u8 *b, s32 r, s32 c) {
+void CheckBoxAround4fly(PathNode *node, s32 outNode, s32 parentNo) {
     s32 x;
     s32 y;
-    switch (((Hd *) (b + 4))->mode) {
+    switch (node->direction) {
         case 0:
-            y = b[1] - b[3] + 1;
-            x = b[0];
+            y = node->y - node->height + 1;
+            x = node->x;
             break;
         case 6:
-            x = b[0] - b[2] + 1;
-            y = b[1];
+            x = node->x - node->width + 1;
+            y = node->y;
             break;
         case 1:
         case 2:
@@ -25,20 +22,20 @@ void CheckBoxAround4fly(u8 *b, s32 r, s32 c) {
         case 4:
         case 5:
         default:
-            y = b[1];
-            x = b[0];
+            y = node->y;
+            x = node->x;
             break;
     }
     if (y - 1 >= 0) {
-        r = CheckOneYOKOline4fly(0, r, x, y - 1, b[2], c);
+        outNode = CheckOneYOKOline4fly(0, outNode, x, y - 1, node->width, parentNo);
     }
-    if (y + b[3] < 0x28) {
-        r = CheckOneYOKOline4fly(4, r, x, y + b[3], b[2], c);
+    if (y + node->height < 0x28) {
+        outNode = CheckOneYOKOline4fly(4, outNode, x, y + node->height, node->width, parentNo);
     }
     if (x - 1 >= 0) {
-        r = CheckOneTATEline4fly(6, r, x - 1, y, b[3], c);
+        outNode = CheckOneTATEline4fly(6, outNode, x - 1, y, node->height, parentNo);
     }
-    if (x + b[2] < 0x28) {
-        CheckOneTATEline4fly(2, r, x + b[2], y, b[3], c);
+    if (x + node->width < 0x28) {
+        CheckOneTATEline4fly(2, outNode, x + node->width, y, node->height, parentNo);
     }
 }

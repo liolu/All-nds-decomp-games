@@ -1,134 +1,110 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
 typedef struct {
     s32 x, y, z;
-} Vec;
+} VecXYZ;
 typedef struct {
     s32 m[12];
 } Mtx43;
 
 typedef struct {
-    void *data;
-    s32 size;
-    u8 pad[0x20];
-} Model;
-
-typedef struct {
     void *buf;
     s32 size;
-    u8 pad[0x24];
-    s32 f2c;
-    s32 f30;
-} Poly;
+    u8 unk_0[0x24];
+    s32 polyCount;
+    s32 vertexCount;
+} ModelPolygons;
 
 typedef struct {
-    u32 lo : 4;
+    u32 unk_0_0 : 4;
     u32 kind : 2;
     u32 type : 8;
-    u32 rest : 18;
-    u8 pad[0x34];
+    u32 unk_0_14 : 18;
+    u8 unk_0[0x34];
     s32 chain;
-    Poly *polys;
-} PolyMgr;
+    ModelPolygons *polys;
+} CutModel;
 
 typedef struct {
-    u8 pad[0x18];
-    Model *models;
-} ModelMgr;
-
-typedef struct {
-    u8 pad0[0x1b4];
-    Vec target;
-    u8 pad1[0x2f8 - 0x1c0];
-    Vec pos;
-    u8 pad2[0x3b8 - 0x304];
-    s32 f3b8;
-    u8 pad3[0x430 - 0x3bc];
-    s32 f430;
-    u8 pad4[0x4a0 - 0x434];
-    s32 f4a0;
-} G3State;
-
-typedef struct {
-    s32 f0;
+    s32 unk_0;
     s32 index;
-} PolyIdx;
+} PolygonClipWork;
 
-void G3i_LookAt_(Vec *pos, Vec *up, Vec *target, s32 a, Mtx43 *out);
+void G3i_LookAt_(VecXYZ *pos, VecXYZ *up, VecXYZ *target, s32 a, Mtx43 *out);
 void mtx_Scale(Mtx43 *m, s32 x, s32 y, s32 z);
 void mtx_Concat(Mtx43 *a, Mtx43 *b, Mtx43 *out);
 void MTX_TransApply43(Mtx43 *m, Mtx43 *out, s32 x, s32 y, s32 z);
 void *OS_AllocFromHeap(s32 a, s32 b, s32 size);
-s32 CheckPolyInBox(Model *m, Mtx43 *box);
+s32 CheckPolyInBox(ModelPart *m, Mtx43 *boxMtx);
 void MIi_CpuCopy16(void *src, void *dst, s32 size);
 void ChangeChain(void *buf, s32 size, s32 chain);
-s32 rectCutModel(void *buf, void *tmp, s32 size, s32 *out);
+s32 rectCutModel(void *buf, void *clipWork, s32 size, s32 *out);
 void OS_FreeToHeap(s32 a, s32 b, void *p);
 void OS_Terminate(void);
 
-extern G3State *data_ov000_02051548;
-extern Vec data_ov003_020a5340;
-extern PolyMgr *data_ov003_020aea80;
-extern ModelMgr *data_ov003_020aea84;
-extern PolyIdx data_ov003_020b5310;
+extern VecXYZ sPolygonUpVec;
+extern CutModel *gCurModel;
+extern ModelData *gCurModelData;
+extern PolygonClipWork gPolygonClipWork;
 
 void MakePolygon(s32 unused, s32 count, s32 mode) {
-    Mtx43 box;
-    Mtx43 scale;
-    Mtx43 mtx;
-    Mtx43 look;
-    Vec up = data_ov003_020a5340;
+    Mtx43 boxMtx;
+    Mtx43 scaleMtx;
+    Mtx43 viewMtx;
+    Mtx43 lookAtMtx;
+    VecXYZ up = sPolygonUpVec;
     s32 i;
-    void *tmp;
+    void *clipWork;
     void *buf;
-    s32 r;
+    s32 polyCount;
 
-    G3i_LookAt_(&data_ov000_02051548->pos, &up, &data_ov000_02051548->target, 0, &look);
-    mtx_Scale(&scale, 0x28000, 0x28000, 0x28000);
-    mtx_Concat(&look, &scale, &mtx);
-    MTX_TransApply43(&mtx, &box, 0, 0, 0);
-    tmp = OS_AllocFromHeap(0, -1, data_ov000_02051548->f4a0);
+    G3i_LookAt_((VecXYZ *) &gBattle->cameraPosX, &up, (VecXYZ *) &gBattle->cameraTargetX, 0, &lookAtMtx);
+    mtx_Scale(&scaleMtx, 0x28000, 0x28000, 0x28000);
+    mtx_Concat(&lookAtMtx, &scaleMtx, &viewMtx);
+    MTX_TransApply43(&viewMtx, &boxMtx, 0, 0, 0);
+    clipWork = OS_AllocFromHeap(0, -1, gBattle->unk_4A0);
     for (i = 0; i < count; i++) {
-        if (mode != 0 && mode == 1 && CheckPolyInBox(&data_ov003_020aea84->models[i], &box) == 0) {
-            data_ov003_020aea80->polys[i].f2c = 0;
-            data_ov003_020aea80->polys[i].f30 = 0;
+        if (mode != 0 && mode == 1 && CheckPolyInBox(&gCurModelData->models[i], &boxMtx) == 0) {
+            gCurModel->polys[i].polyCount   = 0;
+            gCurModel->polys[i].vertexCount = 0;
             continue;
         }
-        data_ov003_020b5310.index = i;
-        data_ov000_02051548->f3b8 = 0;
-        data_ov000_02051548->f430 = 0;
-        if (data_ov003_020aea80->kind == 0 && data_ov003_020aea80->type == 5) {
-            buf = OS_AllocFromHeap(0, -1, data_ov003_020aea84->models[i].size);
-            MIi_CpuCopy16(data_ov003_020aea84->models[i].data, buf, data_ov003_020aea84->models[i].size);
-            data_ov000_02051548->f430 = data_ov003_020aea80->polys[i].size;
-            ChangeChain(buf, data_ov003_020aea84->models[i].size, data_ov003_020aea80->chain);
-            r = rectCutModel(buf, tmp, data_ov003_020aea84->models[i].size, &data_ov003_020aea80->polys[i].size);
+        gPolygonClipWork.index = i;
+        gBattle->polygonCount  = 0;
+        gBattle->unk_430       = 0;
+        if (gCurModel->kind == 0 && gCurModel->type == 5) {
+            buf = OS_AllocFromHeap(0, -1, gCurModelData->models[i].size);
+            MIi_CpuCopy16(gCurModelData->models[i].data, buf, gCurModelData->models[i].size);
+            gBattle->unk_430 = gCurModel->polys[i].size;
+            ChangeChain(buf, gCurModelData->models[i].size, gCurModel->chain);
+            polyCount = rectCutModel(buf, clipWork, gCurModelData->models[i].size, &gCurModel->polys[i].size);
             if (buf != NULL) {
                 OS_FreeToHeap(0, -1, buf);
             }
         } else {
             if (mode == 1) {
-                data_ov003_020aea80->polys[i].f2c = 1;
-                data_ov000_02051548->f430         = data_ov003_020aea80->polys[i].size;
+                gCurModel->polys[i].polyCount = 1;
+                gBattle->unk_430              = gCurModel->polys[i].size;
             } else {
-                data_ov003_020aea80->polys[i].f2c = 1;
+                gCurModel->polys[i].polyCount = 1;
             }
             continue;
         }
-        if (r == -1) {
+        if (polyCount == -1) {
             OS_Terminate();
         }
-        if (r != 0 && data_ov000_02051548->f430 != 0) {
-            data_ov003_020aea80->polys[i].f2c = r;
-            data_ov003_020aea80->polys[i].buf = OS_AllocFromHeap(0, -1, data_ov000_02051548->f430);
-            MIi_CpuCopy16(tmp, data_ov003_020aea80->polys[i].buf, data_ov000_02051548->f430);
+        if (polyCount != 0 && gBattle->unk_430 != 0) {
+            gCurModel->polys[i].polyCount = polyCount;
+            gCurModel->polys[i].buf       = OS_AllocFromHeap(0, -1, gBattle->unk_430);
+            MIi_CpuCopy16(clipWork, gCurModel->polys[i].buf, gBattle->unk_430);
         } else {
-            data_ov003_020aea80->polys[i].f2c = 0;
+            gCurModel->polys[i].polyCount = 0;
         }
-        data_ov003_020aea80->polys[i].f30 = data_ov000_02051548->f3b8;
+        gCurModel->polys[i].vertexCount = gBattle->polygonCount;
     }
-    if (tmp != NULL) {
-        OS_FreeToHeap(0, -1, tmp);
+    if (clipWork != NULL) {
+        OS_FreeToHeap(0, -1, clipWork);
     }
 }

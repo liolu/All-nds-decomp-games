@@ -1,31 +1,31 @@
 #include "m2c.h"
+#include "ov123_state.h"
 
-M2C_UNK OS_LockMutex(void *);                       /* extern */
-M2C_UNK OS_UnlockMutex(void *);                      /* extern */
-s32 WifiSetupSsl_WakeThread(void *);                    /* extern */
-extern void *data_ov123_020e47a0;
+s32 OS_LockMutex(void *);
+s32 OS_UnlockMutex(void *);
+s32 WifiSetupSsl_WakeThread(void *);
 
-s32 WifiSetupSsl_Send(s32 arg0, s32 arg1, s32 arg2) {
-    s32 temp_r1;
+s32 WifiSetupSsl_Send(s32 data, s32 callback, s32 callbackArg) {
+    s32 sslFlags;
 
-    if (data_ov123_020e47a0 == NULL) {
+    if (((u8 *) sSsl) == NULL) {
         return 0;
     }
-    temp_r1 = M2C_FIELD(data_ov123_020e47a0, s32 *, 0);
-    if (!(temp_r1 & 8)) {
+    sslFlags = sSsl->flags;
+    if (!(sslFlags & 8)) {
         return 0;
     }
-    if (temp_r1 & ~0xFFFF) {
+    if (sslFlags & ~0xFFFF) {
         return 0;
     }
-    if (temp_r1 & 0x20) {
+    if (sslFlags & 0x20) {
         return 0;
     }
-    OS_LockMutex(data_ov123_020e47a0 + 4);
-    M2C_FIELD(data_ov123_020e47a0, s32 *, 0x19E8) = arg1;
-    M2C_FIELD(data_ov123_020e47a0, s32 *, 0x19EC) = arg2;
-    M2C_FIELD(data_ov123_020e47a0, s32 *, 0x19F8) = arg0;
-    M2C_FIELD(data_ov123_020e47a0, s32 *, 0)      = (s32) (M2C_FIELD(data_ov123_020e47a0, s32 *, 0) | 0x20);
-    OS_UnlockMutex(data_ov123_020e47a0 + 4);
-    return WifiSetupSsl_WakeThread(data_ov123_020e47a0 + 0x920);
+    OS_LockMutex(((u8 *) sSsl) + 4);
+    sSsl->sendCallback = callback;
+    sSsl->cbarg        = callbackArg;
+    sSsl->sendData     = data;
+    sSsl->flags |= 0x20;
+    OS_UnlockMutex(((u8 *) sSsl) + 4);
+    return WifiSetupSsl_WakeThread(((u8 *) sSsl) + 0x920);
 }

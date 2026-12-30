@@ -1,12 +1,12 @@
 void ClassRegistry_Register(void *o);
-extern char data_ov004_020cf370[];
-extern void *data_ov004_020cfa70[3];
-extern void *data_ov004_020cfa7c;
+extern char gUnitMotionDataClassVtable[];
+extern void *gUnitMotionEventClass[3];
+extern void *gUnitMotionDataClass;
 
 #pragma define_section INIT ".init" \
                             ".init"
 
 __declspec(INIT) void __sinit_ov004_020cd458(void) {
-    ClassRegistry_Register(&data_ov004_020cfa70[3]);
-    data_ov004_020cfa7c = data_ov004_020cf370;
+    ClassRegistry_Register(&gUnitMotionEventClass[3]);
+    gUnitMotionDataClass = gUnitMotionDataClassVtable;
 }

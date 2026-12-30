@@ -1,23 +1,38 @@
 #include "m2c.h"
 
-M2C_UNK DC_InvalidateRange(s32, M2C_UNK);           /* extern */
-s32 OS_DisableInterrupts();                                /* extern */
-M2C_UNK OS_RestoreInterrupts(s32);                         /* extern */
-extern M2C_UNK wmInitialized;
+typedef struct WMStatus {
+    u8 pad_0[0x86];
+    u16 mpReadyAIDs;
+} WMStatus;
+
+typedef struct WMArm9Buf {
+    u8 pad_0[0x4];
+    WMStatus *status;
+} WMArm9Buf;
+
+typedef struct WMiState {
+    s32 initialized;
+    WMArm9Buf *buf;
+} WMiState;
+
+s32 DC_InvalidateRange(void *, s32);
+s32 OS_DisableInterrupts();
+s32 OS_RestoreInterrupts(s32);
+extern WMiState wmInitialized;
 
 u16 WMi_GetMPReadyAIDs(void) {
-    u16 var_r4;
-    s32 temp_r5;
-    void *temp_r4;
+    u16 aids;
+    s32 irqState;
+    WMStatus *status;
 
-    temp_r5 = OS_DisableInterrupts();
-    if (M2C_FIELD(&wmInitialized, void **, 4) == NULL) {
-        var_r4 = 0;
+    irqState = OS_DisableInterrupts();
+    if (wmInitialized.buf == NULL) {
+        aids = 0;
     } else {
-        temp_r4 = M2C_FIELD(M2C_FIELD(&wmInitialized, void **, 4), void **, 4);
-        DC_InvalidateRange(temp_r4 + 0x86, 2);
-        var_r4 = M2C_FIELD(temp_r4, u16 *, 0x86);
+        status = wmInitialized.buf->status;
+        DC_InvalidateRange(&status->mpReadyAIDs, 2);
+        aids = status->mpReadyAIDs;
     }
-    OS_RestoreInterrupts(temp_r5);
-    return var_r4;
+    OS_RestoreInterrupts(irqState);
+    return aids;
 }

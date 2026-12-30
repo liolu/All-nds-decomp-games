@@ -1,8 +1,8 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-M2C_UNK ChangeComObjOneByFuncAndNo(s32);                   /* extern */
+s32 ChangeComObjOneByFuncAndNo(s32);
 
-void ChangeComObjByFuncAndNo(s32 arg0) {
-    ChangeComObjOneByFuncAndNo(arg0);
+void ChangeComObjByFuncAndNo(s32 iconList) {
+    ChangeComObjOneByFuncAndNo(iconList);
 }

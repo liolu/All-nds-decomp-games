@@ -1,15 +1,16 @@
 #include "m2c.h"
+#include "ov122_state.h"
 
-M2C_UNK Wifi_CopyMainOam(M2C_UNK, M2C_UNK);      /* extern */
-M2C_UNK Wifi_ClearOamBuffer();                      /* extern */
-M2C_UNK Wifi_DrawSprite(M2C_UNK, M2C_UNK, s32, M2C_UNK); /* extern */
-s32 Wifi_IsButtonHighlighted(M2C_UNK);                   /* extern */
-M2C_UNK Wifi_DrawHeaderSprites();                      /* extern */
-extern M2C_UNK data_ov122_02061504;
+s32 Wifi_CopyMainOam(s32, s32);
+s32 Wifi_ClearOamBuffer();
+s32 Wifi_DrawSprite(s32, s32, s32, s32);
+s32 Wifi_IsButtonHighlighted(s32);
+s32 Wifi_DrawHeaderSprites();
+extern WifiWork sWifiWork;
 
 void Wifi_DrawNoticeScreenByState(void) {
     Wifi_ClearOamBuffer();
-    switch (M2C_FIELD(&data_ov122_02061504, u32 *, 0xE30)) {
+    switch (sWifiWork.messageBoxType) {
         default:
             break;
         case 0:

@@ -1,24 +1,9 @@
 #include "m2c.h"
+#include "ov119_state.h"
 
-typedef struct {
-    s32 a0;
-    s32 a4;
-    u8 p8[4];
-    s32 ac;
-    s32 a10;
-    s32 a14;
-    s32 a18;
-    u8 pad[0x118 - 0x1c];
-} Ent;
-typedef struct {
-    s32 w;
-    s32 h;
-} Sz;
-
-extern s32 data_ov119_020f1e48;
-extern s32 data_ov119_020f1e4c;
-extern Ent data_ov119_020f2028[2];
-extern Sz data_ov119_020f2258;
+extern s32 sEventTextOffsetY;
+extern s32 sEventTextOffsetX;
+extern EventMessageBox sEventMessageBoxes[2];
 
 s32 Event_MeasureStringOffset(s32, s32, s32);
 void Event_InitMessageBox(s32, s32, s32, s32);
@@ -33,72 +18,72 @@ s32 G2S_GetBG2CharPtr(void);
 s32 GetFilePosForSkana(s32, s32, s32 *);
 s32 ReadOneString(s32, s32, s32 *);
 
-s32 Event_OpenMessageBox(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 flags, s32 a6) {
-    s32 sp4;
-    s32 sp0;
-    s32 r7, r8, r9, r10, r;
+s32 Event_OpenMessageBox(s32 archiveNo, s32 col, s32 row, s32 textNo, s32 colorKind, s32 flags, s32 textKey) {
+    s32 length;
+    s32 filePos;
+    s32 screenAttr, map, vram, isSub, text;
 
-    if (data_ov119_020f1e4c != 0) {
-        data_ov119_020f1e4c = (Event_MeasureStringOffset(a0, a3, a6) + 0x78) / 8;
+    if (sEventTextOffsetX != 0) {
+        sEventTextOffsetX = (Event_MeasureStringOffset(archiveNo, textNo, textKey) + 0x78) / 8;
     }
-    data_ov119_020f2258.w = 0x20;
-    data_ov119_020f2258.h = 0x20;
+    sEventWork.oamTileMain = 0x20;
+    sEventWork.oamTileSub  = 0x20;
     if (!(flags & 2)) {
-        r10 = flags & 1;
-        if (r10 == 0) {
-            r8 = G2_GetBG0ScrPtr();
-            r9 = G2_GetBG0CharPtr();
+        isSub = flags & 1;
+        if (isSub == 0) {
+            map  = G2_GetBG0ScrPtr();
+            vram = G2_GetBG0CharPtr();
         } else {
-            r8 = G2S_GetBG0ScrPtr();
-            r9 = G2S_GetBG0CharPtr();
+            map  = G2S_GetBG0ScrPtr();
+            vram = G2S_GetBG0CharPtr();
         }
     } else {
-        r10 = flags & 1;
-        if (r10 == 0) {
-            r8 = G2_GetBG2ScrPtr();
-            r9 = G2_GetBG2CharPtr();
+        isSub = flags & 1;
+        if (isSub == 0) {
+            map  = G2_GetBG2ScrPtr();
+            vram = G2_GetBG2CharPtr();
         } else {
-            r8 = G2S_GetBG2ScrPtr();
-            r9 = G2S_GetBG2CharPtr();
+            map  = G2S_GetBG2ScrPtr();
+            vram = G2S_GetBG2CharPtr();
         }
         if (flags & 4) {
-            r8 += 0x800;
+            map += 0x800;
         }
     }
     if (flags & 8) {
-        r8 = 0x6810000;
-        r9 = r8 - 0x8000;
+        map  = 0x6810000;
+        vram = map - 0x8000;
     }
-    switch (a4) {
+    switch (colorKind) {
         case 2:
-            r7 = 0xd000;
+            screenAttr = 0xd000;
             break;
         case 4:
-            r7 = 0xe000;
+            screenAttr = 0xe000;
             break;
         default:
-            r7 = 0xf000;
+            screenAttr = 0xf000;
             break;
     }
-    r = ReadOneString(GetFilePosForSkana(a0, a6, &sp0), a3, &sp4);
-    if (r10 == 0) {
-        data_ov119_020f2028[0].a4  = r8;
-        data_ov119_020f2028[0].a0  = r9;
-        data_ov119_020f2028[0].a14 = data_ov119_020f2258.w;
-        data_ov119_020f2028[0].ac  = a1 + data_ov119_020f1e4c;
-        data_ov119_020f2028[0].a10 = a2 + data_ov119_020f1e48;
-        data_ov119_020f2028[0].a18 = r7;
-        Event_InitMessageBox(r, r + sp4, 2, 0);
+    text = ReadOneString(GetFilePosForSkana(archiveNo, textKey, &filePos), textNo, &length);
+    if (isSub == 0) {
+        sEventMessageBoxes[0].map        = map;
+        sEventMessageBoxes[0].vram       = vram;
+        sEventMessageBoxes[0].tileIndex  = sEventWork.oamTileMain;
+        sEventMessageBoxes[0].col        = col + sEventTextOffsetX;
+        sEventMessageBoxes[0].row        = row + sEventTextOffsetY;
+        sEventMessageBoxes[0].screenAttr = screenAttr;
+        Event_InitMessageBox(text, text + length, 2, 0);
     } else {
-        data_ov119_020f2028[1].a4  = r8;
-        data_ov119_020f2028[1].a0  = r9;
-        data_ov119_020f2028[1].a14 = data_ov119_020f2258.h;
-        data_ov119_020f2028[1].ac  = a1 + data_ov119_020f1e4c;
-        data_ov119_020f2028[1].a10 = a2 + data_ov119_020f1e48;
-        data_ov119_020f2028[1].a18 = r7;
-        Event_InitMessageBox(r, r + sp4, 2, 1);
+        sEventMessageBoxes[1].map        = map;
+        sEventMessageBoxes[1].vram       = vram;
+        sEventMessageBoxes[1].tileIndex  = sEventWork.oamTileSub;
+        sEventMessageBoxes[1].col        = col + sEventTextOffsetX;
+        sEventMessageBoxes[1].row        = row + sEventTextOffsetY;
+        sEventMessageBoxes[1].screenAttr = screenAttr;
+        Event_InitMessageBox(text, text + length, 2, 1);
     }
-    data_ov119_020f1e4c = 0;
-    data_ov119_020f1e48 = 0;
+    sEventTextOffsetX = 0;
+    sEventTextOffsetY = 0;
     return 0;
 }

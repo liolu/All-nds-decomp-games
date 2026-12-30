@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-M2C_UNK Wireless_FreePreviewAnim();                      /* extern */
-M2C_UNK Wireless_FreeCommonSpriteData();                      /* extern */
+s32 Wireless_FreePreviewAnim();
+s32 Wireless_FreeCommonSpriteData();
 
 void Wireless_FreeSpriteData(void) {
     Wireless_FreePreviewAnim();

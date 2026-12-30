@@ -3,4 +3,4 @@
 
 extern u8 data_ov116_020e6364[];
 
-u32 data_ov116_020e6360[1] = {(u32) &data_ov116_020e6364};
+u32 gResultAssetPath[1] = {(u32) &data_ov116_020e6364};

@@ -1,31 +1,27 @@
+#include "game_state.h"
 #include "m2c.h"
+#include "ov122_state.h"
 
-typedef struct {
-    u32 w;
-    u16 h;
-    u16 pad;
-} Ent;
-
-static inline void GetPos(const Ent *oam, u32 *x, u32 *y) {
-    *x = (oam->w & 0x01ff0000) >> 16;
-    *y = oam->w & 0x000000ff;
+static inline void GetPos(const WifiTextSprite *oam, u32 *x, u32 *y) {
+    *x = (oam->attr01 & 0x01ff0000) >> 16;
+    *y = oam->attr01 & 0x000000ff;
 }
-static inline s32 GetEffect(const Ent *oam) {
+static inline s32 GetEffect(const WifiTextSprite *oam) {
     s32 effect;
-    effect = oam->w & 0x00000300;
+    effect = oam->attr01 & 0x00000300;
     if (effect == 0x100 || effect == 0x300) {
         return effect;
     }
-    return effect | (oam->w & 0x30000000);
+    return effect | (oam->attr01 & 0x30000000);
 }
-static inline s32 GetShape(const Ent *oam) {
-    return oam->w & (0x0000c000 | 0xc0000000);
+static inline s32 GetShape(const WifiTextSprite *oam) {
+    return oam->attr01 & (0x0000c000 | 0xc0000000);
 }
-static inline s32 GetCharName(const Ent *oam) {
-    return oam->h & 0x03ff;
+static inline s32 GetCharName(const WifiTextSprite *oam) {
+    return oam->attr2 & 0x03ff;
 }
-static inline s32 GetColorParam(const Ent *oam) {
-    return (oam->h & 0xf000) >> 12;
+static inline s32 GetColorParam(const WifiTextSprite *oam) {
+    return (oam->attr2 & 0xf000) >> 12;
 }
 
 void Wifi_ClearOamBuffer(void);
@@ -34,43 +30,23 @@ s32 Wifi_IsButtonHighlighted(s32);
 void Wifi_DrawSprite(s32, s32, s32, s32);
 void Wifi_PushOamEntry(s32, s32, s32, s32, s32, s32, s32, s32);
 void Wifi_CopyMainOam(s32, s32);
-extern Ent data_ov122_02065a74[];
-typedef struct {
-    u32 k : 3;
-    u32 r : 29;
-    u32 f4;
-} TE;
-typedef struct {
-    u32 h0;
-    u32 h1;
-    TE e[1];
-} Tab;
-typedef struct {
-    u8 pad[0xc];
-    Tab *tab;
-} G673;
-typedef struct {
-    u8 pad[0xc];
-    u32 idx : 16;
-    u32 hi : 16;
-} G7c0;
-extern G673 *data_0203673c;
-extern G7c0 data_ov122_020647c0;
+extern WifiTextSprite sWifiNoticeTextSprites[];
+extern WifiOnlineData sWifiOnlineData;
 
 void Wifi_DrawItemRewardScreen(void) {
     s32 i;
-    Ent *e;
+    WifiTextSprite *e;
     u32 px;
     u32 py;
 
     Wifi_ClearOamBuffer();
     Wifi_DrawHeaderSprites();
     Wifi_DrawSprite(0x80, 0xA8, Wifi_IsButtonHighlighted(8) + 0x3A, 1);
-    for (i = 0, e = data_ov122_02065a74; i < 12; i++, e++) {
+    for (i = 0, e = sWifiNoticeTextSprites; i < 12; i++, e++) {
         GetPos(e, &px, &py);
         Wifi_PushOamEntry(px, py, GetColorParam(e), GetCharName(e), GetEffect(e), GetShape(e), 0, 0);
     }
-    switch (data_0203673c->tab->e[data_ov122_020647c0.idx].k) {
+    switch (gGameData->items->entries[sWifiOnlineData.rewardTitleId].slot) {
         case 1:
             Wifi_DrawSprite(0x20, 0x56, 0x7D, 0);
             break;

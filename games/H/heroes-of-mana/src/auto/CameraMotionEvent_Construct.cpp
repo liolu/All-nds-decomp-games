@@ -1,64 +1,64 @@
 #include "m2c.h"
-struct W {
-    virtual void f0();
-    virtual void f1();
-    virtual void f2();
-    virtual void f3();
-    virtual void f4();
-    virtual void f5();
-    virtual void *f6();
+struct MotionData {
+    virtual void vfunc_00();
+    virtual void vfunc_04();
+    virtual void vfunc_08();
+    virtual void vfunc_0C();
+    virtual void vfunc_10();
+    virtual void vfunc_14();
+    virtual void *CreatePlayer();
 };
 struct Q {
-    virtual void f0();
+    virtual void vfunc_00();
     u32 z;
 };
-struct A {
-    u32 vt;
-    u8 p[0x10];
-    s32 f14;
-    s32 f18;
-    s32 f1c;
-    s32 f20;
-    void *f24;
+struct CameraMotionEvent {
+    u32 vtable;
+    u8 unk_04[0x10];
+    s32 camera;
+    s32 startYaw;
+    s32 startPitch;
+    s32 startDistance;
+    void *player;
 };
 extern "C" {
-extern u8 data_ov004_020cec88[];
-extern u8 data_ov004_020ce718[];
+extern u8 gCameraMotionEventVtable[];
+extern u8 gNullMotionPlayerVtable[];
 void SceneEvent_Construct(void *, void *, s32, s32, s32);
 s32 BattleScene_GetCamera(s32);
 void SceneCamera_GetYaw(s32 *, s32);
 void SceneCamera_GetPitch(s32 *, s32);
 void SceneCamera_GetDistance(s32 *, s32);
-W *CameraMotionEventData_GetMotion(void *);
+MotionData *CameraMotionEventData_GetMotion(void *);
 void *MSL_OperatorNew(s32);
-A *CameraMotionEvent_Construct(A *a, void *b, s32 c, s32 d, s32 e);
+CameraMotionEvent *CameraMotionEvent_Construct(CameraMotionEvent *event, void *data, s32 scene, s32 flag, s32 eventArg);
 }
-A *CameraMotionEvent_Construct(A *a, void *b, s32 c, s32 d, s32 e) {
-    s32 tc;
-    s32 t8;
-    s32 t4;
-    void *obj;
-    SceneEvent_Construct(a, b, c, d, e);
-    *(u8 **) a = data_ov004_020cec88;
-    a->f18     = 0;
-    a->f1c     = 0;
-    a->f20     = 0;
-    a->f14     = BattleScene_GetCamera(c);
-    SceneCamera_GetYaw(&tc, a->f14);
-    a->f18 = tc;
-    SceneCamera_GetPitch(&t8, a->f14);
-    a->f1c = t8;
-    SceneCamera_GetDistance(&t4, a->f14);
-    a->f20 = t4;
-    if (CameraMotionEventData_GetMotion(b) != 0) {
-        obj = CameraMotionEventData_GetMotion(b)->f6();
+CameraMotionEvent *CameraMotionEvent_Construct(CameraMotionEvent *event, void *data, s32 scene, s32 flag, s32 eventArg) {
+    s32 yaw;
+    s32 pitch;
+    s32 distance;
+    void *player;
+    SceneEvent_Construct(event, data, scene, flag, eventArg);
+    *(u8 **) event       = gCameraMotionEventVtable;
+    event->startYaw      = 0;
+    event->startPitch    = 0;
+    event->startDistance = 0;
+    event->camera        = BattleScene_GetCamera(scene);
+    SceneCamera_GetYaw(&yaw, event->camera);
+    event->startYaw = yaw;
+    SceneCamera_GetPitch(&pitch, event->camera);
+    event->startPitch = pitch;
+    SceneCamera_GetDistance(&distance, event->camera);
+    event->startDistance = distance;
+    if (CameraMotionEventData_GetMotion(data) != 0) {
+        player = CameraMotionEventData_GetMotion(data)->CreatePlayer();
     } else {
-        obj = MSL_OperatorNew(8);
-        if (obj != 0) {
-            *(u8 **) obj     = data_ov004_020ce718;
-            ((s32 *) obj)[1] = 0;
+        player = MSL_OperatorNew(8);
+        if (player != 0) {
+            *(u8 **) player     = gNullMotionPlayerVtable;
+            ((s32 *) player)[1] = 0;
         }
     }
-    a->f24 = obj;
-    return a;
+    event->player = player;
+    return event;
 }

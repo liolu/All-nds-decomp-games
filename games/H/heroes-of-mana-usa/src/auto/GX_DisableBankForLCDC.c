@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-M2C_UNK disableBankForX_(M2C_UNK *);
-extern M2C_UNK gGXState;
+s32 disableBankForX_(s32 *);
+extern s32 gGXState;
 
 void GX_DisableBankForLCDC(void) {
     disableBankForX_(&gGXState);

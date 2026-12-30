@@ -1,15 +1,15 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-u8 _Z13CurrentActionPK14ActionIterator(void *arg0) {
-    u32 var_r0;
-    u8 *temp_r0;
+u8 _Z13CurrentActionPK14ActionIterator(void *iterator) {
+    u32 action;
+    u8 *actionPtr;
 
-    temp_r0 = M2C_FIELD(arg0, u8 **, 8);
-    if (temp_r0 != NULL) {
-        var_r0 = *temp_r0 & 0x1F;
+    actionPtr = M2C_FIELD(iterator, u8 **, 8);
+    if (actionPtr != NULL) {
+        action = *actionPtr & 0x1F;
     } else {
-        var_r0 = 0;
+        action = 0;
     }
-    return var_r0;
+    return action;
 }

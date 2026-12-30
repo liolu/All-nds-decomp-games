@@ -1,43 +1,24 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
 typedef struct {
-    u32 hdr : 5;
+    u32 command : 5;
     u32 rest : 27;
     u8 data[0x48];
-} Pkt;
-
-typedef struct {
-    u32 pad : 2;
-    u32 mode : 4;
-    u32 b : 22;
-    u32 c : 1;
-    u32 d : 1;
-    u32 e : 2;
-} Fl;
-
-typedef struct {
-    u8 pad[0x10];
-    Fl fl;
-} Ctx;
+} SettingsPacket;
 
 typedef struct {
     u32 a : 11;
-    u32 cnt : 8;
+    u32 startTrigsLeft : 8;
     u32 p : 4;
-    u32 q : 3;
+    u32 frameCount : 3;
     u32 r : 6;
-} T;
+} TrsLoopState;
 
-typedef struct {
-    u32 x[2];
-    T t;
-} T2;
-
-extern Ctx *data_ov000_0204d468;
-extern T data_ov003_020b1390;
-extern T2 data_ov003_020b1388;
-extern u8 data_ov003_020b11cc[];
+extern TrsLoopState gTrsLoopWork;
+extern TrsRequestWork gTrsRequests;
+extern u8 gVsSettings[];
 extern u8 ModeConnect[];
 extern u8 ParentModeConnect[];
 
@@ -48,47 +29,47 @@ void GoTrsObjCommand(void);
 void TrsEtcDataWork(void);
 void TrsSetWorkEtc(void);
 void MIi_CpuCopy16(u8 *, u8 *, s32);
-void SetTrsDataForEtc(Pkt *, s32);
+void SetTrsDataForEtc(SettingsPacket *, s32);
 
 s32 CallTrsForLoopVBlank(void) {
-    Pkt pa;
-    Pkt pb;
-    s32 r;
+    SettingsPacket phase4Packet;
+    SettingsPacket phase10Packet;
+    s32 result;
 
-    if (data_ov000_0204d468->fl.d == 0) {
+    if (gBattle->isMultiplayer == 0) {
         return 1;
     }
-    if (data_ov000_0204d468->fl.c != 0) {
-        r = SyncCallTransBigSizeData(ModeConnect, 1);
+    if (gBattle->isChild != 0) {
+        result = SyncCallTransBigSizeData(ModeConnect, 1);
     } else {
-        r = SyncCallTransBigSizeData(ParentModeConnect, 0);
+        result = SyncCallTransBigSizeData(ParentModeConnect, 0);
         if (WH_GetBitmap() != 1) {
             if (Send_startTrsTrig() == 1) {
-                data_ov003_020b1390.cnt = data_ov003_020b1390.cnt - 1;
+                gTrsLoopWork.startTrigsLeft -= 1;
             }
         } else {
-            data_ov003_020b1388.t.cnt = 10;
+            gTrsRequests.waitCount = 10;
         }
     }
-    data_ov003_020b1390.q = data_ov003_020b1390.q + 1;
-    if (r == 1) {
+    gTrsLoopWork.frameCount += 1;
+    if (result == 1) {
         GoTrsObjCommand();
         TrsEtcDataWork();
         TrsSetWorkEtc();
-        if (data_ov003_020b1388.t.q == 0) {
-            if (data_ov000_0204d468->fl.c != 0) {
-                u32 m = data_ov000_0204d468->fl.mode;
-                if (m == 4) {
-                    pa.hdr = 9;
-                    MIi_CpuCopy16(data_ov003_020b11cc, pa.data, 0x48);
-                    SetTrsDataForEtc(&pa, 0x4C);
-                } else if (m == 10) {
-                    pb.hdr = 9;
-                    MIi_CpuCopy16(data_ov003_020b11cc, pb.data, 0x48);
-                    SetTrsDataForEtc(&pb, 0x4C);
+        if (gTrsRequests.unk_8_23 == 0) {
+            if (gBattle->isChild != 0) {
+                u32 phase = gBattle->vsPhase;
+                if (phase == 4) {
+                    phase4Packet.command = 9;
+                    MIi_CpuCopy16(gVsSettings, phase4Packet.data, 0x48);
+                    SetTrsDataForEtc(&phase4Packet, 0x4C);
+                } else if (phase == 10) {
+                    phase10Packet.command = 9;
+                    MIi_CpuCopy16(gVsSettings, phase10Packet.data, 0x48);
+                    SetTrsDataForEtc(&phase10Packet, 0x4C);
                 }
             }
         }
     }
-    return r;
+    return result;
 }

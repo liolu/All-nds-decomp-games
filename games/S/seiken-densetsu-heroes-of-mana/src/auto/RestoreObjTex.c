@@ -1,12 +1,13 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 typedef struct {
-    unsigned a : 1;
-    unsigned b : 31;
-    unsigned c;
-    unsigned d0 : 29;
-    unsigned d : 1;
-    unsigned d1 : 2;
-} Flg;
+    unsigned active : 1;
+    unsigned unk_0_1 : 31;
+    unsigned unk_4;
+    unsigned unk_8_0 : 29;
+    unsigned isShip : 1;
+    unsigned unk_8_30 : 2;
+} ObjFlags;
 extern void DC_FlushAll(void);
 extern void GX_BeginLoadTex(void);
 extern void GX_EndLoadTex(void);
@@ -15,55 +16,55 @@ extern void OS_FreeToHeap(int, int, void *);
 extern void *OS_AllocFromHeap(int, int, int);
 extern void ReadAnaFileOfsSize(int, void *, int);
 extern void NoAnimeTexToVram(void *);
-extern unsigned char *data_ov000_0204d468;
-extern unsigned char data_ov003_020ac750[];
-extern unsigned char data_ov003_020acb90[];
+extern KageObj gKageTextures[];
 
 void RestoreObjTex(void) {
     int i;
-    unsigned char *p;
-    unsigned char *q;
-    p = data_ov003_020acb90;
-    for (i = 0; i < 0x42; i++, p += 0x110) {
-        Flg *g = (Flg *) p;
-        if (g->a && !g->d) {
-            *(unsigned int *) p |= 0x80;
+    unsigned char *entry;
+    unsigned char *mapObject;
+    entry = (unsigned char *) gUnits;
+    for (i = 0; i < 0x42; i++, entry += 0x110) {
+        ObjFlags *flags = (ObjFlags *) entry;
+        if (flags->active && !flags->isShip) {
+            *(unsigned int *) entry |= 0x80;
         }
     }
-    q = *(unsigned char **) (data_ov000_0204d468 + 0x2F0);
-    for (; q != 0; q = *(unsigned char **) (q + 0xF0)) {
-        Flg *g = (Flg *) q;
-        if (g->a && !g->d) {
-            *(unsigned int *) q |= 0x80;
+    mapObject = (unsigned char *) gBattle->mapObjects;
+    for (; mapObject != 0; mapObject = *(unsigned char **) (mapObject + 0xF0)) {
+        ObjFlags *flags = (ObjFlags *) mapObject;
+        if (flags->active && !flags->isShip) {
+            *(unsigned int *) mapObject |= 0x80;
         }
     }
-    p = data_ov003_020ac750;
-    for (i = 0; i < 4; i++, p += 0x110) {
-        if (*(void **) (p + 0x10) != 0) {
-            unsigned char *t;
-            unsigned char *b;
-            *(void **) (p + 0xAC) = OS_AllocFromHeap(0, -1, *(int *) (p + 0xB0) + 0xC);
-            t                     = *(unsigned char **) (p + 0x10);
-            ReadAnaFileOfsSize(*(int *) (t + 4) +
-                                   (*(int *) (*(int *) (t + 0xC) + *(unsigned short *) (p + 0xFC) * 4 + 4) & 0xFFFFFF),
-                               *(void **) (p + 0xAC), *(int *) (p + 0xB0) + 0xC);
+    entry = (unsigned char *) gKageTextures;
+    for (i = 0; i < 4; i++, entry += 0x110) {
+        if (*(void **) (entry + 0x10) != 0) {
+            unsigned char *pattern;
+            unsigned char *texData;
+            *(void **) (entry + 0xAC) = OS_AllocFromHeap(0, -1, *(int *) (entry + 0xB0) + 0xC);
+            pattern                   = *(unsigned char **) (entry + 0x10);
+            ReadAnaFileOfsSize(
+                *(int *) (pattern + 4) +
+                    (*(int *) (*(int *) (pattern + 0xC) + *(unsigned short *) (entry + 0xFC) * 4 + 4) & 0xFFFFFF),
+                *(void **) (entry + 0xAC), *(int *) (entry + 0xB0) + 0xC);
             GX_BeginLoadTex();
-            b                              = *(unsigned char **) (p + 0xAC);
-            *(unsigned short *) (p + 0x98) = *(unsigned short *) (b + 0);
-            *(unsigned short *) (p + 0x9A) = *(unsigned short *) (b + 2);
-            *(unsigned short *) (p + 0x88) = *(unsigned short *) (b + 4);
-            *(unsigned short *) (p + 0x8A) = *(unsigned short *) (b + 6);
-            *(unsigned short *) (p + 0x8C) = *(unsigned short *) (b + 8);
-            *(unsigned short *) (p + 0x8E) = *(unsigned short *) (b + 0xA);
+            texData                            = *(unsigned char **) (entry + 0xAC);
+            *(unsigned short *) (entry + 0x98) = *(unsigned short *) (texData + 0);
+            *(unsigned short *) (entry + 0x9A) = *(unsigned short *) (texData + 2);
+            *(unsigned short *) (entry + 0x88) = *(unsigned short *) (texData + 4);
+            *(unsigned short *) (entry + 0x8A) = *(unsigned short *) (texData + 6);
+            *(unsigned short *) (entry + 0x8C) = *(unsigned short *) (texData + 8);
+            *(unsigned short *) (entry + 0x8E) = *(unsigned short *) (texData + 0xA);
             DC_FlushAll();
-            GX_LoadTex(b + 0xC, *(int *) (p + 0xB4), (*(unsigned short *) (p + 0x98) * *(unsigned short *) (p + 0x9A)) / 2);
-            if (*(void **) (p + 0xAC) != 0) {
-                OS_FreeToHeap(0, -1, *(void **) (p + 0xAC));
-                *(void **) (p + 0xAC) = 0;
+            GX_LoadTex(texData + 0xC, *(int *) (entry + 0xB4),
+                       (*(unsigned short *) (entry + 0x98) * *(unsigned short *) (entry + 0x9A)) / 2);
+            if (*(void **) (entry + 0xAC) != 0) {
+                OS_FreeToHeap(0, -1, *(void **) (entry + 0xAC));
+                *(void **) (entry + 0xAC) = 0;
             }
             GX_EndLoadTex();
         }
     }
-    NoAnimeTexToVram(data_ov000_0204d468 + 0x510);
-    NoAnimeTexToVram(data_ov000_0204d468 + 0x528);
+    NoAnimeTexToVram((u8 *) gBattle + 0x510);
+    NoAnimeTexToVram((u8 *) gBattle + 0x528);
 }

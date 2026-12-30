@@ -1,16 +1,17 @@
 #include "m2c.h"
+#include "ov117_state.h"
 
-M2C_UNK Memo_DrawMissionListScreen();                      /* extern */
-M2C_UNK Memo_DrawCharacterListScreen();                      /* extern */
-M2C_UNK Memo_DrawTopicListScreen();                      /* extern */
-M2C_UNK Memo_DrawMonsterListScreen();                      /* extern */
-extern M2C_UNK data_ov117_020f23e0;
+s32 Memo_DrawMissionListScreen();
+s32 Memo_DrawCharacterListScreen();
+s32 Memo_DrawTopicListScreen();
+s32 Memo_DrawMonsterListScreen();
+extern MemoWork sMemoWork;
 
 void Memo_DrawMainScreen(void) {
-    u32 temp_r0;
+    u32 tabMode;
 
-    temp_r0 = (u32) (M2C_FIELD(&data_ov117_020f23e0, s32 *, 0xAB0) << 8) >> 0x10;
-    switch (temp_r0) {                              /* irregular */
+    tabMode = sMemoWork.mode;
+    switch (tabMode) {                              /* irregular */
         case 0x1:
         case 0x2:
         case 0x4:

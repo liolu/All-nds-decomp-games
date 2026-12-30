@@ -8,11 +8,11 @@ extern u8 WifiSetupInet_Poll[];
 extern u8 WifiSetupInet_IsConnected[];
 extern u8 WifiSetupInet_Disconnect[];
 
-u32 data_ov123_020da54c[8] = {(u32) &WifiSetupInet_Dtor,
-                              (u32) &WifiSetupInet_DeletingDtor,
-                              (u32) &WifiSetupInet_Connect,
-                              (u32) &WifiSetupInet_Poll,
-                              (u32) &WifiSetupInet_IsConnected,
-                              (u32) &WifiSetupInet_Disconnect,
-                              0x00000000,
-                              0x00000000};
+u32 sInetVtable[8] = {(u32) &WifiSetupInet_Dtor,
+                      (u32) &WifiSetupInet_DeletingDtor,
+                      (u32) &WifiSetupInet_Connect,
+                      (u32) &WifiSetupInet_Poll,
+                      (u32) &WifiSetupInet_IsConnected,
+                      (u32) &WifiSetupInet_Disconnect,
+                      0x00000000,
+                      0x00000000};

@@ -1,29 +1,18 @@
-#include "m2c.h"
+#include "game_state.h"
 
-void Kuni_AddFacilityType(s32 arg0, u8 arg1) {
-    s32 var_ip;
-    s32 var_r3;
-    void *temp_r3;
+void Kuni_AddFacilityType(Nation *nation, u8 facilityType) {
+    s32 slot;
+    s32 i;
 
-    var_r3 = 0;
-loop_1:
-    if (arg1 == M2C_FIELD((arg0 + var_r3), u8 *, 8)) {
-        return;
-    }
-    var_r3 += 1;
-    if (var_r3 >= 8) {
-        var_ip = 0;
-    loop_5:
-        temp_r3 = arg0 + var_ip;
-        if (M2C_FIELD(temp_r3, u8 *, 8) == 8) {
-            M2C_FIELD(temp_r3, u8 *, 8) = arg1;
+    for (i = 0; i < 8; i++) {
+        if (facilityType == nation->facilityTypes[i]) {
             return;
         }
-        var_ip += 1;
-        if (var_ip >= 8) {
+    }
+    for (slot = 0; slot < 8; slot++) {
+        if (nation->facilityTypes[slot] == 8) {
+            nation->facilityTypes[slot] = facilityType;
             return;
         }
-        goto loop_5;
     }
-    goto loop_1;
 }

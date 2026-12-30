@@ -1,14 +1,14 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-extern u8 *data_ov123_020df180;
+extern u8 *wcmWork2;
 extern u8 WcmWmcbReset[];
 extern s32 WM_Reset(void *);
 extern void WcmSetPhase(s32);
 extern void WcmNotify(s32, s32, s32, s32);
 
 void WcmWmReset(void) {
-    u8 *p = data_ov123_020df180;
+    u8 *p = wcmWork2;
 
     if (p[0x2000 + 0x26b] != 0) {
         return;

@@ -1,13 +1,13 @@
 #include "m2c.h"
 
-M2C_UNK **MSL_OperatorNew(M2C_UNK);                   /* extern */
-extern M2C_UNK data_ov004_020ca3b0;
+s32 **MSL_OperatorNew(s32);
+extern M2C_UNK gUnitShadowChangeEventVtable;
 
 void UnitShadowChangeClass_CreateInstance(void) {
-    M2C_UNK **temp_r0;
+    s32 **obj;
 
-    temp_r0 = MSL_OperatorNew(0x18);
-    if (temp_r0 != NULL) {
-        *temp_r0 = &data_ov004_020ca3b0;
+    obj = MSL_OperatorNew(0x18);
+    if (obj != NULL) {
+        *obj = &gUnitShadowChangeEventVtable;
     }
 }

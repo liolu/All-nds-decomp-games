@@ -1,50 +1,50 @@
 /* compiler: 2.0/sp1p5 -flag no-opt_common_subs */
 #include "m2c.h"
 
-typedef struct Ent {
-    u16 key;
+typedef struct PoolEntry {
+    u16 refCount;
     u16 pad;
-    s32 a;
-    s32 b;
-} Ent;
+    s32 image;
+    s32 key;
+} PoolEntry;
 
-typedef struct List {
-    s32 p0;
-    s32 cap;
+typedef struct Pool {
+    s32 unk_00;
+    s32 capacity;
     s32 count;
-    Ent *data;
-} List;
+    PoolEntry *entries;
+} Pool;
 
-static inline void CopyEnt(Ent *d, Ent *s) {
-    d->key = s->key;
-    d->a   = s->a;
-    d->b   = s->b;
+static inline void CopyEntry(PoolEntry *dst, PoolEntry *src) {
+    dst->refCount = src->refCount;
+    dst->image    = src->image;
+    dst->key      = src->key;
 }
 
-s32 TextureImagePool_ReleaseImage(List *l, s32 val) {
-    Ent *src;
-    s32 k;
-    Ent *d;
-    Ent *e;
+s32 TextureImagePool_ReleaseImage(Pool *pool, s32 image) {
+    PoolEntry *src;
+    s32 j;
+    PoolEntry *base;
+    PoolEntry *entry;
     s32 n;
-    Ent *dst;
+    PoolEntry *dst;
     s32 i;
     i = 0;
-    if (i < l->count) {
-        d = l->data;
-        e = d;
+    if (i < pool->count) {
+        base  = pool->entries;
+        entry = base;
         do {
-            if (e->a == val) {
-                d[i].key--;
-                if (d[i].key == 0) {
-                    if (i >= 0 && i < l->count) {
-                        src = &l->data[i + 1];
-                        n   = l->count - 1 - i;
-                        dst = &l->data[i];
-                        for (k = 0; k < n; k++) {
-                            CopyEnt(dst++, src++);
+            if (entry->image == image) {
+                base[i].refCount--;
+                if (base[i].refCount == 0) {
+                    if (i >= 0 && i < pool->count) {
+                        src = &pool->entries[i + 1];
+                        n   = pool->count - 1 - i;
+                        dst = &pool->entries[i];
+                        for (j = 0; j < n; j++) {
+                            CopyEntry(dst++, src++);
                         }
-                        l->count--;
+                        pool->count--;
                         return 1;
                     }
                     return 0;
@@ -52,8 +52,8 @@ s32 TextureImagePool_ReleaseImage(List *l, s32 val) {
                 return 0;
             }
             i++;
-            e++;
-        } while (i < l->count);
+            entry++;
+        } while (i < pool->count);
     }
     return 0;
 }

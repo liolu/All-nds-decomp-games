@@ -1,5 +1,5 @@
 #include "m2c.h"
-extern s32 data_ov117_020f0270[];
+extern s32 gMemoDigitLimitTable[];
 extern void Memo_DrawAnimSprite(s32, s32, s32, s32);
 
 void Memo_DrawNumberSprites(u32 val, s32 x, s32 y, s32 n, s32 blank, s32 arg, s32 base) {
@@ -10,8 +10,8 @@ void Memo_DrawNumberSprites(u32 val, s32 x, s32 y, s32 n, s32 blank, s32 arg, s3
     if (n > 8) {
         n = 8;
     }
-    if ((s32) val >= data_ov117_020f0270[n]) {
-        val = data_ov117_020f0270[n];
+    if ((s32) val >= gMemoDigitLimitTable[n]) {
+        val = gMemoDigitLimitTable[n];
     }
     last = n - 1;
     div  = 1;

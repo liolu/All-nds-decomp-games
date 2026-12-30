@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-M2C_UNK OS_VSNPrintf(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+s32 OS_VSNPrintf(s32, s32, s32, s32);
 
-void OS_VSPrintf(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2) {
-    OS_VSNPrintf(arg0, 0x7FFFFFFF, arg1, arg2);
+void OS_VSPrintf(s32 dst, s32 fmt, s32 vlist) {
+    OS_VSNPrintf(dst, 0x7FFFFFFF, fmt, vlist);
 }

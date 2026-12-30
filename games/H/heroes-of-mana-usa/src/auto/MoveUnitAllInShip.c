@@ -1,128 +1,124 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
 typedef struct {
     s32 x;
     s32 y;
-    u8 p8[0x2a - 8];
-    u16 h2a;
-    u8 p2c[0x30 - 0x2c];
-    u16 h30;
-    u8 p32[0x36 - 0x32];
-    u16 h36;
-    u8 p38[0x3f - 0x38];
-    u8 b3f;
-    u8 p40[0x44 - 0x40];
-    u16 h44;
-    u16 h46;
-    u8 p48[0x4e - 0x48];
-    s16 s4e;
-    u8 p50[0x74 - 0x50];
-    s32 w74;
-} Obj;
+    u8 unk_8[0x2a - 8];
+    u16 animFrame;
+    u8 unk_2C[0x30 - 0x2c];
+    u16 unk_30;
+    u8 unk_32[0x36 - 0x32];
+    u16 unk_36;
+    u8 unk_38[0x3f - 0x38];
+    u8 flags;
+    u8 unk_40[0x44 - 0x40];
+    u16 scaleX;
+    u16 scaleY;
+    u8 unk_48[0x4e - 0x48];
+    s16 rotation;
+    u8 unk_50[0x74 - 0x50];
+    s32 animData;
+} IconSprite;
 
 typedef struct {
-    s32 ec;
-    s32 f0;
-    Obj *obj;
-    u32 lo : 4;
+    s32 ships;
+    s32 ana;
+    IconSprite *icon;
+    u32 unk_0 : 4;
     u32 state : 4;
-    u32 cnt : 16;
-    u32 top : 8;
-} Ent;
+    u32 frames : 16;
+    u32 unk_24 : 8;
+} ShipListEntry;
 
 typedef struct {
-    u8 p0[0xec];
-    Ent e[4][8];
-} S;
+    u8 unk_0[0xec];
+    ShipListEntry entries[4][8];
+} ShipListView;
 
-typedef struct {
-    u8 p0[0xaf4];
-    u32 af4;
-} W4c;
-
-extern S *data_ov109_020ea320;
-extern W4c *data_ov000_0205154c;
-extern s32 data_ov109_020ea1b4[];
+extern ShipListView *gShipScreen;
+extern DisplayWork *gDisplay;
+extern s32 gFacilityBoardPosTable[];
 
 void ReleaseUpUnit256Data(s32, s32);
 s32 GetAnimeParasAob2Data(s32, s32, s32);
 void SetUpEffectForCreate(s32, s32, s32);
 
 void MoveUnitAllInShip(void) {
-    s32 i;
-    s32 j;
-    s32 d;
-    s32 k;
-    u32 c;
-    u32 t;
-    Obj *obj;
+    s32 pos;
+    s32 slot;
+    s32 step;
+    s32 tableIndex;
+    u32 left;
+    u32 elapsed;
+    IconSprite *icon;
 
-    for (i = 0; i < 8; i++) {
-        for (j = 0; j < 4; j++) {
-            if (data_ov109_020ea320->e[j][i].ec == 0 || data_ov109_020ea320->e[j][i].obj == 0) {
+    for (pos = 0; pos < 8; pos++) {
+        for (slot = 0; slot < 4; slot++) {
+            if (gShipScreen->entries[slot][pos].ships == 0 || gShipScreen->entries[slot][pos].icon == 0) {
                 continue;
             }
-            obj = data_ov109_020ea320->e[j][i].obj;
-            switch (data_ov109_020ea320->e[j][i].state) {
+            icon = gShipScreen->entries[slot][pos].icon;
+            switch (gShipScreen->entries[slot][pos].state) {
                 case 2:
-                    if (data_ov000_0205154c->af4 > data_ov109_020ea320->e[j][i].cnt) {
-                        ReleaseUpUnit256Data(i, j);
-                        data_ov109_020ea320->e[j][i].cnt = 0;
+                    if (gDisplay->frameStep > gShipScreen->entries[slot][pos].frames) {
+                        ReleaseUpUnit256Data(pos, slot);
+                        gShipScreen->entries[slot][pos].frames = 0;
                         break;
                     }
-                    obj->h44 = (data_ov109_020ea320->e[j][i].cnt << 8) / 30;
-                    obj->h46 = ((30 - data_ov109_020ea320->e[j][i].cnt) << 8) / 30 + 0x100;
-                    obj->s4e -= data_ov000_0205154c->af4;
-                    obj->y -= data_ov000_0205154c->af4;
-                    data_ov109_020ea320->e[j][i].cnt = data_ov109_020ea320->e[j][i].cnt - data_ov000_0205154c->af4;
-                    obj->h30                         = GetAnimeParasAob2Data(obj->w74, obj->h2a, 0) & 0xff;
-                    obj->h36                         = 0xffff;
-                    obj->h2a                         = (obj->h2a + 1) & 7;
+                    icon->scaleX = (gShipScreen->entries[slot][pos].frames << 8) / 30;
+                    icon->scaleY = ((30 - gShipScreen->entries[slot][pos].frames) << 8) / 30 + 0x100;
+                    icon->rotation -= gDisplay->frameStep;
+                    icon->y -= gDisplay->frameStep;
+                    gShipScreen->entries[slot][pos].frames -= gDisplay->frameStep;
+                    icon->unk_30    = GetAnimeParasAob2Data(icon->animData, icon->animFrame, 0) & 0xff;
+                    icon->unk_36    = 0xffff;
+                    icon->animFrame = (icon->animFrame + 1) & 7;
                     break;
                 case 1:
-                    t = data_ov000_0205154c->af4;
-                    c = data_ov109_020ea320->e[j][i].cnt;
-                    if (c < t) {
-                        data_ov109_020ea320->e[j][i].cnt   = 0x1e;
-                        data_ov109_020ea320->e[j][i].state = 2;
-                        obj->h44                           = 0x100;
-                        obj->h46                           = 0x100;
-                        obj->b3f |= 0x16;
+                    elapsed = gDisplay->frameStep;
+                    left    = gShipScreen->entries[slot][pos].frames;
+                    if (left < elapsed) {
+                        gShipScreen->entries[slot][pos].frames = 0x1e;
+                        gShipScreen->entries[slot][pos].state  = 2;
+                        icon->scaleX                           = 0x100;
+                        icon->scaleY                           = 0x100;
+                        icon->flags |= 0x16;
                         SetUpEffectForCreate(8, 0, 1);
                         break;
                     }
-                    data_ov109_020ea320->e[j][i].cnt = c - t;
-                    d                                = 1;
-                    if (data_ov109_020ea320->e[j][i].cnt > 15) {
-                        d = 4;
-                    } else if (data_ov109_020ea320->e[j][i].cnt > 7) {
-                        d = 3;
-                    } else if (data_ov109_020ea320->e[j][i].cnt > 3) {
-                        d = 2;
+                    gShipScreen->entries[slot][pos].frames = left - elapsed;
+                    step                                   = 1;
+                    if (gShipScreen->entries[slot][pos].frames > 15) {
+                        step = 4;
+                    } else if (gShipScreen->entries[slot][pos].frames > 7) {
+                        step = 3;
+                    } else if (gShipScreen->entries[slot][pos].frames > 3) {
+                        step = 2;
                     }
-                    if (data_ov109_020ea320->e[j][i].cnt % d == 0) {
-                        obj->h30 = GetAnimeParasAob2Data(obj->w74, obj->h2a, 0) & 0xff;
-                        obj->h36 = 0xffff;
-                        obj->h2a = (obj->h2a + 1) & 7;
+                    if (gShipScreen->entries[slot][pos].frames % step == 0) {
+                        icon->unk_30    = GetAnimeParasAob2Data(icon->animData, icon->animFrame, 0) & 0xff;
+                        icon->unk_36    = 0xffff;
+                        icon->animFrame = (icon->animFrame + 1) & 7;
                     }
                     break;
                 case 0:
                 default:
-                    k      = i * 2;
-                    d      = data_ov109_020ea320->e[j][i].cnt;
-                    obj->x = (d * (data_ov109_020ea1b4[k] - 0x80)) / 300 + 0x80;
-                    d      = data_ov109_020ea320->e[j][i].cnt;
-                    obj->y = (d * (data_ov109_020ea1b4[k + 1] - 0x78)) / 300 + 0x88;
-                    if (data_ov109_020ea320->e[j][i].cnt < data_ov000_0205154c->af4) {
-                        data_ov109_020ea320->e[j][i].cnt = 0;
+                    tableIndex = pos * 2;
+                    step       = gShipScreen->entries[slot][pos].frames;
+                    icon->x    = (step * (gFacilityBoardPosTable[tableIndex] - 0x80)) / 300 + 0x80;
+                    step       = gShipScreen->entries[slot][pos].frames;
+                    icon->y    = (step * (gFacilityBoardPosTable[tableIndex + 1] - 0x78)) / 300 + 0x88;
+                    if (gShipScreen->entries[slot][pos].frames < gDisplay->frameStep) {
+                        gShipScreen->entries[slot][pos].frames = 0;
                     } else {
-                        data_ov109_020ea320->e[j][i].cnt -= data_ov000_0205154c->af4;
+                        gShipScreen->entries[slot][pos].frames -= gDisplay->frameStep;
                     }
-                    if (data_ov109_020ea320->e[j][i].cnt == 0) {
-                        data_ov109_020ea320->e[j][i].state = 1;
-                        data_ov109_020ea320->e[j][i].cnt   = 0x1e;
-                        obj->h2a                           = ((obj->h2a - 8) & 7) * 2 + 1;
+                    if (gShipScreen->entries[slot][pos].frames == 0) {
+                        gShipScreen->entries[slot][pos].state  = 1;
+                        gShipScreen->entries[slot][pos].frames = 0x1e;
+                        icon->animFrame                        = ((icon->animFrame - 8) & 7) * 2 + 1;
                     }
                     break;
             }

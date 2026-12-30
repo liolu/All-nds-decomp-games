@@ -1,28 +1,28 @@
 #include "m2c.h"
 
-u32 GetRnd();                          /* extern */
-M2C_UNK changeOcc(M2C_UNK, M2C_UNK, s32, M2C_UNK); /* extern */
-s32 distanceForBattle(s32, M2C_UNK);              /* extern */
-M2C_UNK ReadySetUpWaza();                      /* extern */
-s32 GetEnemyInOneUnitSite(M2C_UNK);                   /* extern */
+u32 GetRnd();
+s32 changeOcc(s32, s32, s32, s32);
+s32 distanceForBattle(s32, s32);
+s32 ReadySetUpWaza();
+s32 GetEnemyInOneUnitSite(s32);
 
-void UnitLogic_Think87_SlowAttack(M2C_UNK arg0) {
-    s32 temp_r0;
-    s32 temp_r0_2;
-    s32 temp_ret;
+void UnitLogic_Think87_SlowAttack(s32 unit) {
+    s32 enemyNo;
+    s32 rollCopy;
+    s32 roll;
 
     ReadySetUpWaza();
-    temp_r0 = GetEnemyInOneUnitSite(arg0);
-    if (temp_r0 == -1) {
+    enemyNo = GetEnemyInOneUnitSite(unit);
+    if (enemyNo == -1) {
         return;
     }
-    if (distanceForBattle(temp_r0, arg0) != 1) {
+    if (distanceForBattle(enemyNo, unit) != 1) {
         return;
     }
-    temp_ret  = GetRnd();
-    temp_r0_2 = temp_ret;
-    if ((temp_ret % 100) >= 0x19) {
+    roll     = GetRnd();
+    rollCopy = roll;
+    if ((roll % 100) >= 0x19) {
         return;
     }
-    changeOcc(3, arg0, temp_r0, 0);
+    changeOcc(3, unit, enemyNo, 0);
 }

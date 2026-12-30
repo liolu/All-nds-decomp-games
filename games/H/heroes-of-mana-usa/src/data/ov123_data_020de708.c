@@ -4,4 +4,4 @@
 extern u8 data_ov123_020de710[];
 extern u8 data_ov123_020de730[];
 
-u32 data_ov123_020de708[2] = {(u32) &data_ov123_020de730, (u32) &data_ov123_020de710};
+u32 sFontPathsDefault[2] = {(u32) &data_ov123_020de730, (u32) &data_ov123_020de710};

@@ -1,30 +1,29 @@
 /* compiler: 1.2/sp3 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-extern M2C_UNK data_ov000_02051544;
-
 s32 GetTouchPanelStatus(void) {
-    M2C_UNK var_r0;
-    u16 temp_r1;
+    s32 touchStatus;
+    u16 releaseTimer;
 
-    if (M2C_FIELD(M2C_FIELD(&data_ov000_02051544, void **, 8), s32 *, 0x13C) == 0) {
-        temp_r1 = M2C_FIELD(M2C_FIELD(&data_ov000_02051544, void **, 8), u16 *, 0x144);
-        if (temp_r1 != 0) {
-            M2C_FIELD(M2C_FIELD(&data_ov000_02051544, void **, 8), u16 *, 0x144) = (u16) (temp_r1 - 1);
-            if (M2C_FIELD(M2C_FIELD(&data_ov000_02051544, void **, 8), u16 *, 0x144) != 0) {
-                var_r0 = 0;
+    if (gLowLevelWork.lowLevel->touchHeld == 0) {
+        releaseTimer = gLowLevelWork.lowLevel->touchReleaseTimer;
+        if (releaseTimer != 0) {
+            gLowLevelWork.lowLevel->touchReleaseTimer = releaseTimer - 1;
+            if (gLowLevelWork.lowLevel->touchReleaseTimer != 0) {
+                touchStatus = 0;
             } else {
-                var_r0 = 2;
+                touchStatus = 2;
             }
         } else {
-            var_r0 = 2;
+            touchStatus = 2;
         }
     } else {
-        var_r0                                                               = 3;
-        M2C_FIELD(M2C_FIELD(&data_ov000_02051544, void **, 8), u16 *, 0x144) = 3U;
-        if (M2C_FIELD(M2C_FIELD(&data_ov000_02051544, void **, 8), s32 *, 0x140) == 0) {
-            var_r0 = 1;
+        touchStatus                               = 3;
+        gLowLevelWork.lowLevel->touchReleaseTimer = 3;
+        if (gLowLevelWork.lowLevel->touchChanged == 0) {
+            touchStatus = 1;
         }
     }
-    return var_r0;
+    return touchStatus;
 }

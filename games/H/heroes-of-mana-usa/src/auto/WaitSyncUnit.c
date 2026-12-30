@@ -1,22 +1,16 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 void OS_SleepThread(s32);
-typedef struct {
-    u32 f : 1;
-    u32 a : 13;
-    u32 id : 8;
-    u32 b : 10;
-} U;
-U *Get_aONEOBJadrsByCharno(void);
-extern u8 *data_ov000_02051548;
+Unit *Get_aONEOBJadrsByCharno(void);
 void WaitSyncUnit(void) {
-    U *u = Get_aONEOBJadrsByCharno();
-    if (u != NULL) {
+    Unit *unit = Get_aONEOBJadrsByCharno();
+    if (unit != NULL) {
         for (;;) {
-            if (!u->f || !u->id) {
+            if (!unit->active || !unit->action) {
                 break;
             }
-            *(u32 *) (data_ov000_02051548 + 0x760) &= ~1;
+            gBattle->scriptAwake = 0;
             OS_SleepThread(0);
         }
     }

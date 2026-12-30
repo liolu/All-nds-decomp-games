@@ -1,14 +1,14 @@
 /* compiler: 1.2/sp3 -profile */
 #include "m2c.h"
 
-M2C_UNK ReleaseUnitListGraDataOne(s32);                   /* extern */
+s32 ReleaseUnitListGraDataOne(s32);
 
 void ReleaseUnitListGraData(void) {
-    s32 var_r4;
+    s32 i;
 
-    var_r4 = 0;
+    i = 0;
     do {
-        ReleaseUnitListGraDataOne(var_r4);
-        var_r4 += 1;
-    } while (var_r4 < 8);
+        ReleaseUnitListGraDataOne(i);
+        i += 1;
+    } while (i < 8);
 }

@@ -1,19 +1,20 @@
 /* compiler: 2.0/sp1 */
 #include "m2c.h"
 
-extern u8 data_ov123_020df0c8[];
+extern u8 sSequencerVtable[];
 
-void WifiSetupSequencer_Ctor(u8 *arg0, s32 a1, s32 a2, s32 a3, s32 s0, s32 s1, s32 s2, s32 s3, s32 s4) {
-    *(u8 **) arg0          = data_ov123_020df0c8;
-    *(s32 *) (arg0 + 0x28) = 0;
-    *(s32 *) (arg0 + 0x2C) = 0;
-    *(s32 *) (arg0 + 0x30) = 0;
-    *(s32 *) (arg0 + 4)    = a1;
-    *(s32 *) (arg0 + 8)    = a2;
-    *(s32 *) (arg0 + 0xC)  = a3;
-    *(s32 *) (arg0 + 0x10) = s0;
-    *(s32 *) (arg0 + 0x14) = s1;
-    *(s32 *) (arg0 + 0x18) = s2;
-    *(s32 *) (arg0 + 0x1C) = s3;
-    *(s32 *) (arg0 + 0x24) = s4;
+void WifiSetupSequencer_Ctor(u8 *sequencer, s32 subsystem1, s32 subsystem2, s32 subsystem3, s32 subsystem4, s32 subsystem5,
+                             s32 subsystem6, s32 subsystem7, s32 subsystem8) {
+    *(u8 **) sequencer          = sSequencerVtable;
+    *(s32 *) (sequencer + 0x28) = 0;
+    *(s32 *) (sequencer + 0x2C) = 0;
+    *(s32 *) (sequencer + 0x30) = 0;
+    *(s32 *) (sequencer + 4)    = subsystem1;
+    *(s32 *) (sequencer + 8)    = subsystem2;
+    *(s32 *) (sequencer + 0xC)  = subsystem3;
+    *(s32 *) (sequencer + 0x10) = subsystem4;
+    *(s32 *) (sequencer + 0x14) = subsystem5;
+    *(s32 *) (sequencer + 0x18) = subsystem6;
+    *(s32 *) (sequencer + 0x1C) = subsystem7;
+    *(s32 *) (sequencer + 0x24) = subsystem8;
 }

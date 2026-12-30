@@ -1,7 +1,8 @@
 #include "m2c.h"
+#include "system_state.h"
 
-extern M2C_UNK data_02037dcc;
+extern MSLLocale data_02037dcc;
 
-void wctomb(s32 arg0, s32 arg1) {
-    M2C_FIELD(M2C_FIELD(&data_02037dcc, void **, 8), M2C_UNK(**)(), 4)(arg0, arg1);
+void wctomb(s32 s, s32 wchar) {
+    M2C_FIELD(((void *) data_02037dcc.ctype_cmpt_ptr), s32(**)(), 4)(s, wchar);
 }

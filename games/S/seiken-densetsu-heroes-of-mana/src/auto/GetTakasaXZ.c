@@ -1,40 +1,34 @@
 /* compiler: 2.0/sp1p5 -profile */
-typedef unsigned int u32;
-typedef unsigned short u16;
-typedef unsigned char u8;
-typedef struct R {
-    char p[0x2e0];
-    u8 *tbl;
-} R;
-extern R *data_ov000_0204d468;
-u32 GetTakasaXZ(u32 mask, int a, int b) {
-    u8 *t;
-    u16 off;
-    u32 w, bit, res;
-    int k;
-    int i = (b * 0x28 + a) * 2;
-    t     = data_ov000_0204d468->tbl;
-    off   = *(u16 *) (t + i);
-    w     = *(u32 *) (t + off);
-    bit   = 1;
-    for (k = 0; k < 24; k++) {
-        if ((mask & bit) && (w & bit)) {
+#include "game_state.h"
+#include "m2c.h"
+u32 GetTakasaXZ(u32 mask, int x, int y) {
+    u8 *grid;
+    u16 offset;
+    u32 levels, bit, index;
+    int level;
+    int cellOfs = (y * 0x28 + x) * 2;
+    grid        = gBattle->terrainGrid;
+    offset      = *(u16 *) (grid + cellOfs);
+    levels      = *(u32 *) (grid + offset);
+    bit         = 1;
+    for (level = 0; level < 24; level++) {
+        if ((mask & bit) && (levels & bit)) {
             break;
         }
         bit <<= 1;
     }
-    res = 1;
-    if (w != 0) {
+    index = 1;
+    if (levels != 0) {
         do {
-            if (k == 0) {
+            if (level == 0) {
                 break;
             }
-            if (w & 1) {
-                res++;
+            if (levels & 1) {
+                index++;
             }
-            k--;
-            w >>= 1;
-        } while (w != 0);
+            level--;
+            levels >>= 1;
+        } while (levels != 0);
     }
-    return ((u32 *) (t + off))[res];
+    return ((u32 *) (grid + offset))[index];
 }

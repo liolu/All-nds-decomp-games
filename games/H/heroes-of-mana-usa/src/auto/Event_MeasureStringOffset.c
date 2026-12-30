@@ -1,50 +1,50 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-typedef struct {
-    u16 n;
-    s16 y;
-    u16 c;
-    u16 fl;
-} E;
-
-typedef struct {
-    s32 a;
-    s32 w;
-    E e[0x80];
-    s32 pad;
-} Info;
+/* 8-byte text records: entry i keeps its x and attr 8 * i bytes after those of entry 0 */
+typedef struct TextCellView {
+    u16 count;
+    s16 x;
+    u16 unk_4;
+    u16 attr;
+} TextCellView;
+typedef struct TextCellList {
+    s32 size;
+    u8 *tiles;
+    TextCellView cells[0x80];
+    s32 unk_408;
+} TextCellList;
 
 void OS_FreeToHeap(s32 heap, s32 size, s32 ptr);
 s32 GetFilePosForSkana(s32 a, s32 b, s32 *c);
 s32 ReadOneString(s32 a, s32 b, s32 *c);
-void Event_BuildTextTiles(s32 a, s32 b, s32 c, Info *d);
+void Event_BuildTextTiles(s32 a, s32 b, s32 c, TextCellList *d);
 
-s32 Event_MeasureStringOffset(s32 arg0, s32 arg1, s32 arg2) {
-    s32 pos;
-    s32 len;
-    Info info;
-    s32 s;
-    s32 k;
+s32 Event_MeasureStringOffset(s32 archiveNo, s32 textNo, s32 textKey) {
+    s32 filePos;
+    s32 length;
+    TextCellList info;
+    s32 text;
+    s32 width;
     s32 i;
-    s32 mx;
-    s32 x;
+    s32 maxRight;
+    s32 right;
 
-    s = GetFilePosForSkana(arg0, arg2, &pos);
-    s = ReadOneString(s, arg1, &len);
-    Event_BuildTextTiles(s, s + len, 2, &info);
-    OS_FreeToHeap(0, -1, s);
-    mx = 0;
-    for (i = 0; i < info.e[0].n; i++) {
-        k = ((u32) (*(u16 *) ((u8 *) &info.e[0].fl + i * 8) << 18) >> 30) * 2;
-        if (k == 0) {
-            k += 1;
+    text = GetFilePosForSkana(archiveNo, textKey, &filePos);
+    text = ReadOneString(text, textNo, &length);
+    Event_BuildTextTiles(text, text + length, 2, &info);
+    OS_FreeToHeap(0, -1, text);
+    maxRight = 0;
+    for (i = 0; i < info.cells[0].count; i++) {
+        width = GET_BITS(*(u16 *) ((u8 *) &info.cells[0].attr + i * 8), 12, 2) * 2;
+        if (width == 0) {
+            width += 1;
         }
-        x = info.e[i].y + (k << 3);
-        if (mx < x) {
-            mx = x;
+        right = info.cells[i].x + (width << 3);
+        if (maxRight < right) {
+            maxRight = right;
         }
     }
-    OS_FreeToHeap(0, -1, info.w);
-    return (-mx) / 2;
+    OS_FreeToHeap(0, -1, info.tiles);
+    return (-maxRight) / 2;
 }

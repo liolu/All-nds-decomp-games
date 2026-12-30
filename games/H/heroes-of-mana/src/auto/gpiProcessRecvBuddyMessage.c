@@ -75,19 +75,19 @@ void strzcpy(char *, const char *, s32);
 void DWCi_GsFree(void *);
 void *DWCi_GsMalloc(s32);
 
-extern char data_ov123_020da000[];
-extern char data_ov123_020da00c[];
+extern char kGpKeyBm2[];
+extern char kGpKeyMsg[];
 extern char data_ov123_020da014[];
-extern char data_ov123_020da044[];
-extern char data_ov123_020da048[];
+extern char kGpKeyF[];
+extern char kGpKeyDate[];
 extern char data_ov123_020da050[];
-extern char data_ov123_020da060[];
-extern char data_ov123_020da06c[];
-extern char data_ov123_020da070[];
-extern char data_ov123_020da078[];
-extern char data_ov123_020da080[];
-extern char data_ov123_020da088[];
-extern char data_ov123_020da08c[];
+extern char kGpFieldSigned[];
+extern char kGpFieldS[];
+extern char kGpFieldSs[];
+extern char kGpFieldLs[];
+extern char kGpFieldIp[];
+extern char kGpFieldP[];
+extern char kGpFieldL[];
 extern char data_ov123_020da090[];
 
 s32 gpiProcessRecvBuddyMessage(IConn **conn, char *input) {
@@ -115,19 +115,19 @@ s32 gpiProcessRecvBuddyMessage(IConn **conn, char *input) {
     IConn *iconn;
 
     iconn = *conn;
-    if (!gpiValueForKey(input, data_ov123_020da000, buffer, 0x1000)) {
+    if (!gpiValueForKey(input, kGpKeyBm2, buffer, 0x1000)) {
         gpiSetError(conn, 1, data_ov123_020da014);
         gpiCallErrorCallback(conn, 3, 1);
         return 3;
     }
     type = atol(buffer);
-    if (!gpiValueForKey(input, data_ov123_020da044, buffer, 0x1000)) {
+    if (!gpiValueForKey(input, kGpKeyF, buffer, 0x1000)) {
         gpiSetError(conn, 1, data_ov123_020da014);
         gpiCallErrorCallback(conn, 3, 1);
         return 3;
     }
     profile = atol(buffer);
-    if (gpiValueForKey(input, data_ov123_020da048, buffer, 0x1000)) {
+    if (gpiValueForKey(input, kGpKeyDate, buffer, 0x1000)) {
         date = atol(buffer);
     } else {
         date = time(0);
@@ -141,7 +141,7 @@ s32 gpiProcessRecvBuddyMessage(IConn **conn, char *input) {
                     gpiSetErrorString(conn, data_ov123_020da050);
                     return 1;
                 }
-                if (!gpiValueForKey(input, data_ov123_020da00c, buffer, 0x1000)) {
+                if (!gpiValueForKey(input, kGpKeyMsg, buffer, 0x1000)) {
                     gpiSetError(conn, 1, data_ov123_020da014);
                     gpiCallErrorCallback(conn, 3, 1);
                     return 3;
@@ -166,12 +166,12 @@ s32 gpiProcessRecvBuddyMessage(IConn **conn, char *input) {
                 gpiSetErrorString(conn, data_ov123_020da050);
                 return 1;
             }
-            if (!gpiValueForKey(input, data_ov123_020da00c, buffer, 0x1000)) {
+            if (!gpiValueForKey(input, kGpKeyMsg, buffer, 0x1000)) {
                 gpiSetError(conn, 1, data_ov123_020da014);
                 gpiCallErrorCallback(conn, 3, 1);
                 return 3;
             }
-            str = strstr(buffer, data_ov123_020da060);
+            str = strstr(buffer, kGpFieldSigned);
             if (str == NULL) {
                 gpiSetError(conn, 1, data_ov123_020da014);
                 gpiCallErrorCallback(conn, 3, 1);
@@ -219,12 +219,12 @@ s32 gpiProcessRecvBuddyMessage(IConn **conn, char *input) {
                 pProfile->status->index = iconn->f430++;
             }
             status = pProfile->status;
-            if (!gpiValueForKey(input, data_ov123_020da00c, buffer, 0x1000)) {
+            if (!gpiValueForKey(input, kGpKeyMsg, buffer, 0x1000)) {
                 gpiSetError(conn, 1, data_ov123_020da014);
                 gpiCallErrorCallback(conn, 3, 1);
                 return 3;
             }
-            if (!gpiValueForKey(buffer, data_ov123_020da06c, intValue, 16)) {
+            if (!gpiValueForKey(buffer, kGpFieldS, intValue, 16)) {
                 gpiSetError(conn, 1, data_ov123_020da014);
                 gpiCallErrorCallback(conn, 3, 1);
                 return 3;
@@ -232,7 +232,7 @@ s32 gpiProcessRecvBuddyMessage(IConn **conn, char *input) {
             status->status = atol(intValue);
             DWCi_GsFree(status->str8);
             status->str8 = NULL;
-            if (!gpiValueForKey(buffer, data_ov123_020da070, strTemp, 0x100)) {
+            if (!gpiValueForKey(buffer, kGpFieldSs, strTemp, 0x100)) {
                 strTemp[0] = 0;
             }
             status->str8 = goastrdup(strTemp);
@@ -242,7 +242,7 @@ s32 gpiProcessRecvBuddyMessage(IConn **conn, char *input) {
             }
             DWCi_GsFree(status->strc);
             status->strc = NULL;
-            if (!gpiValueForKey(buffer, data_ov123_020da078, strTemp, 0x100)) {
+            if (!gpiValueForKey(buffer, kGpFieldLs, strTemp, 0x100)) {
                 strTemp[0] = 0;
             }
             status->strc = goastrdup(strTemp);
@@ -250,14 +250,14 @@ s32 gpiProcessRecvBuddyMessage(IConn **conn, char *input) {
                 gpiSetErrorString(conn, data_ov123_020da050);
                 return 1;
             }
-            if (!gpiValueForKey(buffer, data_ov123_020da080, intValue, 16)) {
+            if (!gpiValueForKey(buffer, kGpFieldIp, intValue, 16)) {
                 status->ip = 0;
             } else {
                 status->ip = (((u32) atol(intValue) << 24) & 0xFF000000) |
                              ((((u32) atol(intValue) << 8) & 0xFF0000) |
                               ((((u32) atol(intValue) >> 24) & 0xFF) | (((u32) atol(intValue) >> 8) & 0xFF00)));
             }
-            if (!gpiValueForKey(buffer, data_ov123_020da088, intValue, 16)) {
+            if (!gpiValueForKey(buffer, kGpFieldP, intValue, 16)) {
                 status->port = 0;
             } else {
                 port         = atol(intValue);
@@ -280,12 +280,12 @@ s32 gpiProcessRecvBuddyMessage(IConn **conn, char *input) {
             }
             break;
         case 101:
-            if (!gpiValueForKey(input, data_ov123_020da00c, buffer, 0x1000)) {
+            if (!gpiValueForKey(input, kGpKeyMsg, buffer, 0x1000)) {
                 gpiSetError(conn, 1, data_ov123_020da014);
                 gpiCallErrorCallback(conn, 3, 1);
                 return 3;
             }
-            p = strstr(buffer, data_ov123_020da088);
+            p = strstr(buffer, kGpFieldP);
             if (p == NULL) {
                 gpiSetError(conn, 1, data_ov123_020da014);
                 gpiCallErrorCallback(conn, 3, 1);
@@ -297,7 +297,7 @@ s32 gpiProcessRecvBuddyMessage(IConn **conn, char *input) {
                 return 3;
             }
             product = atol(p + 3);
-            p       = strstr(buffer, data_ov123_020da08c);
+            p       = strstr(buffer, kGpFieldL);
             if (p == NULL) {
                 strTemp[0] = 0;
             } else {
@@ -320,7 +320,7 @@ s32 gpiProcessRecvBuddyMessage(IConn **conn, char *input) {
             }
             break;
         case 102:
-            if (!gpiValueForKey(input, data_ov123_020da00c, buffer, 0x1000)) {
+            if (!gpiValueForKey(input, kGpKeyMsg, buffer, 0x1000)) {
                 gpiSetError(conn, 1, data_ov123_020da014);
                 gpiCallErrorCallback(conn, 3, 1);
                 return 3;

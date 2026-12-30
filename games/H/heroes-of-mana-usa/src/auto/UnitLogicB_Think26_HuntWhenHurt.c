@@ -1,53 +1,49 @@
+#include "game_state.h"
 #include "m2c.h"
 
-s32 _s32_div_f(s32, u16);                        /* extern */
-s32 CheckObjIsResource(s32);                          /* extern */
-s32 GetAooNoFromCharNo(M2C_UNK);                   /* extern */
-s32 GetUnitTypeByNo(s32);                       /* extern */
-M2C_UNK changeOcc(M2C_UNK, void *, s32, M2C_UNK); /* extern */
-s32 distanceForBattle(s32, void *);               /* extern */
-M2C_UNK ReadySetUpWaza();                      /* extern */
-s32 GetEnemyInOneUnitSite(void *);                    /* extern */
-s32 GetEnemyInSite(void *);                    /* extern */
+s32 CheckObjIsResource(s32);
+s32 GetAooNoFromCharNo(s32);
+s32 GetUnitTypeByNo(s32);
+s32 changeOcc(s32, Unit *, s32, s32);
+s32 distanceForBattle(s32, Unit *);
+s32 ReadySetUpWaza();
+s32 GetEnemyInOneUnitSite(Unit *);
+s32 GetEnemyInSite(Unit *);
 
-void UnitLogicB_Think26_HuntWhenHurt(void *arg0) {
-    s32 var_r4;
-    void *temp_r1;
-    void *temp_r1_2;
+void UnitLogicB_Think26_HuntWhenHurt(Unit *self) {
+    s32 target;
+    UnitStatus *status;
 
     ReadySetUpWaza();
-    var_r4 = GetEnemyInOneUnitSite(arg0);
-    if (var_r4 == -1) {
-        temp_r1 = M2C_FIELD(arg0, void **, 0xE8);
-        if (_s32_div_f(M2C_FIELD(temp_r1, u16 *, 0x10) * 0x64, M2C_FIELD(temp_r1, u16 *, 0x12)) < 0x50) {
-            var_r4 = GetAooNoFromCharNo(1);
-            if (var_r4 == -1) {
-                var_r4 = GetEnemyInSite(arg0);
-                if (var_r4 == -1) {
+    target = GetEnemyInOneUnitSite(self);
+    if (target == -1) {
+        status = self->status;
+        if (status->hp * 100 / status->maxHp < 0x50) {
+            target = GetAooNoFromCharNo(1);
+            if (target == -1) {
+                target = GetEnemyInSite(self);
+                if (target == -1) {
                     return;
                 }
-                if (CheckObjIsResource(var_r4) == 1) {
+                if (CheckObjIsResource(target) == 1) {
                     return;
                 }
-                if (GetUnitTypeByNo(var_r4) != 7) {
+                if (GetUnitTypeByNo(target) != 7) {
                     return;
                 }
-                goto block_10;
             }
-            goto block_10;
+        } else {
+            changeOcc(0, self, 0, 0);
+            return;
         }
-        changeOcc(0, arg0, 0, 0);
+    }
+    if (distanceForBattle(target, self) == 1) {
+        changeOcc(3, self, target, 0);
         return;
     }
-block_10:
-    if (distanceForBattle(var_r4, arg0) == 1) {
-        changeOcc(3, arg0, var_r4, 0);
+    if (self->status->hp * 100 / self->status->maxHp > 0x50) {
+        changeOcc(2, self, target, 0);
         return;
     }
-    temp_r1_2 = M2C_FIELD(arg0, void **, 0xE8);
-    if (_s32_div_f(M2C_FIELD(temp_r1_2, u16 *, 0x10) * 0x64, M2C_FIELD(temp_r1_2, u16 *, 0x12)) > 0x50) {
-        changeOcc(2, arg0, var_r4, 0);
-        return;
-    }
-    changeOcc(0, arg0, 0, 0);
+    changeOcc(0, self, 0, 0);
 }

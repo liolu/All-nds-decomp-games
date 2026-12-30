@@ -1,47 +1,36 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
-typedef struct {
-    u8 p[0x28];
-    u8 *teams;
-} G;
-typedef struct {
-    u8 p[0xc8];
-    u32 q : 1;
-    u32 flag : 1;
-    u32 r : 30;
-} Gs;
-extern G *data_0203673c;
-extern Gs *data_ov000_02051548;
-extern s32 data_ov108_020da3e0;
-extern s32 data_ov107_020e0de0;
+extern s32 gFreeBattleBuildLogicCount;
+extern s32 gShipInLogicCount;
 
-void SetLogicNoForShipIn(s32 a, s32 b) {
-    s32 off;
-    s32 k;
-    if (a < 4) {
-        if (data_ov000_02051548->flag != 0) {
-            if (b >= data_ov108_020da3e0) {
+void SetLogicNoForShipIn(s32 nationNo, s32 logicNo) {
+    s32 offset;
+    s32 nationSize;
+    if (nationNo < 4) {
+        if (gBattle->isFreeBattle) {
+            if (logicNo >= gFreeBattleBuildLogicCount) {
                 return;
             }
-        } else if (b >= data_ov107_020e0de0) {
+        } else if (logicNo >= gShipInLogicCount) {
             return;
         }
-        k = 0x2d0;
-        if (b == 0) {
-            off = a * k;
-            *(u32 *) (data_0203673c->teams + off + 0x210) &= ~0x10000000;
-            *(u32 *) (data_0203673c->teams + off + 0x24c) &= ~0x100;
-            *(u32 *) (data_0203673c->teams + off + 0x25c) &= ~0x100;
+        nationSize = 0x2d0;
+        if (logicNo == 0) {
+            offset = nationNo * nationSize;
+            *(u32 *) (((u8 *) gGameData->nations) + offset + 0x210) &= ~0x10000000;
+            *(u32 *) (((u8 *) gGameData->nations) + offset + 0x24c) &= ~0x100;
+            *(u32 *) (((u8 *) gGameData->nations) + offset + 0x25c) &= ~0x100;
         } else {
-            off = a * k;
-            *(u32 *) (data_0203673c->teams + off + 0x210) |= 0x10000000;
-            *(u32 *) (data_0203673c->teams + off + 0x24c) |= 0x100;
-            *(u32 *) (data_0203673c->teams + off + 0x25c) |= 0x100;
-            *(u32 *) (data_0203673c->teams + off + 4) &= ~0xfc;
+            offset = nationNo * nationSize;
+            *(u32 *) (((u8 *) gGameData->nations) + offset + 0x210) |= 0x10000000;
+            *(u32 *) (((u8 *) gGameData->nations) + offset + 0x24c) |= 0x100;
+            *(u32 *) (((u8 *) gGameData->nations) + offset + 0x25c) |= 0x100;
+            *(u32 *) (((u8 *) gGameData->nations) + offset + 4) &= ~0xfc;
         }
         {
-            u8 *t              = data_0203673c->teams;
-            *(u32 *) (t + off) = (*(u32 *) (t + off) & ~0xfc000000) | (b << 26);
+            u8 *nations                 = (u8 *) gGameData->nations;
+            *(u32 *) (nations + offset) = (*(u32 *) (nations + offset) & ~0xfc000000) | (logicNo << 26);
         }
     }
 }

@@ -8,7 +8,7 @@ extern u8 UnitSelector_Load[];
 extern u8 UnitSelector_Destruct[];
 extern u8 UnitSelector_DeleteDtor[];
 
-u32 data_ov004_020ca380[8] = {(u32) &UnitSelector_Destruct,
+u32 gUnitSelectorVtable[8] = {(u32) &UnitSelector_Destruct,
                               (u32) &UnitSelector_DeleteDtor,
                               (u32) &SharedPtrCtrl_GetZero,
                               (u32) &SharedPtrCtrl_DisposeNoop,

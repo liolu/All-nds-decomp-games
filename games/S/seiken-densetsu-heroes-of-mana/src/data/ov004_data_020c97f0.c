@@ -12,15 +12,15 @@ extern u8 EnvelopeFCurveData_DeleteDtor[];
 extern u8 EnvelopeFCurveDataClass_CreateInstance[];
 extern u8 EnvelopeFCurveDataClass_GetName[];
 
-u32 data_ov004_020c97f0[4]  = {(u32) &EnvelopeFCurveDataClass_GetName, (u32) &EnvelopeFCurveDataClass_CreateInstance,
-                               0x00000000, 0x00000000};
-u32 data_ov004_020c9800[10] = {(u32) &EnvelopeFCurveData_Destruct,
-                               (u32) &EnvelopeFCurveData_DeleteDtor,
-                               (u32) &EnvelopeFCurveData_TouchStatic,
-                               (u32) &SharedPtrCtrl_DisposeNoop,
-                               (u32) &SharedPtrCtrl_GetDeleterNull,
-                               (u32) &EnvelopeFCurveData_Load,
-                               (u32) &EnvelopeFCurveData_CreatePlayer,
-                               (u32) &EnvelopeFCurveData_GetFrameCount,
-                               0x00000000,
-                               0x00000000};
+u32 data_ov004_020c97f0[4]        = {(u32) &EnvelopeFCurveDataClass_GetName, (u32) &EnvelopeFCurveDataClass_CreateInstance,
+                                     0x00000000, 0x00000000};
+u32 gEnvelopeFCurveDataVtable[10] = {(u32) &EnvelopeFCurveData_Destruct,
+                                     (u32) &EnvelopeFCurveData_DeleteDtor,
+                                     (u32) &EnvelopeFCurveData_TouchStatic,
+                                     (u32) &SharedPtrCtrl_DisposeNoop,
+                                     (u32) &SharedPtrCtrl_GetDeleterNull,
+                                     (u32) &EnvelopeFCurveData_Load,
+                                     (u32) &EnvelopeFCurveData_CreatePlayer,
+                                     (u32) &EnvelopeFCurveData_GetFrameCount,
+                                     0x00000000,
+                                     0x00000000};

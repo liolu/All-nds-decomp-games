@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-struct VA {
+struct Texture {
     virtual void f0();
     virtual void f1();
     virtual void f2();
@@ -13,15 +13,15 @@ struct VA {
     virtual void f9();
     virtual void f10();
     virtual void f11();
-    virtual s32 f12();
-    u8 pad[0x38];
-    s32 f3c;
+    virtual s32 GetVramAddr();
+    u8 unk_04[0x38];
+    s32 bytesPerLine;
 };
-extern "C" s32 Texture8bpp_CalcPixelAddr(VA *arg0, s32 arg1, s32 arg2) {
-    s32 m;
-    s32 t;
+extern "C" s32 Texture8bpp_CalcPixelAddr(Texture *texture, s32 x, s32 y) {
+    s32 lineOffset;
+    s32 base;
 
-    t = arg0->f12();
-    m = arg2 * arg0->f3c;
-    return m + t + ((arg1 * 8) / 8);
+    base       = texture->GetVramAddr();
+    lineOffset = y * texture->bytesPerLine;
+    return lineOffset + base + ((x * 8) / 8);
 }

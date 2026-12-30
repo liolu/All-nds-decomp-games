@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK ObjSet(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+s32 ObjSet(s32, s32, s32, s32);
 
 void Scenario70_ConfigureUnits22And33(void) {
     ObjSet(0x16, 0x1D, 0xF, 0);

@@ -3,15 +3,15 @@
  */
 #include "m2c.h"
 
-extern M2C_UNK WM_DMA_NO;
+extern s32 WM_DMA_NO;
 
-void MBi_CheckWmErrcode(s16 arg0, s16 arg1) {
-    volatile s16 sp2;
-    s16 sp0;
+void MBi_CheckWmErrcode(s16 apiId, s16 errcode) {
+    volatile s16 errcodeCopy;
+    s16 apiIdCopy;
 
-    if ((arg1 != 2) && (arg1 != 0)) {
-        sp0 = arg0;
-        sp2 = arg1;
-        M2C_FIELD(M2C_FIELD(&WM_DMA_NO, void **, 8), M2C_UNK(**)(M2C_UNK, s16 *), 0x51C)(0xFF, &sp0);
+    if ((errcode != 2) && (errcode != 0)) {
+        apiIdCopy   = apiId;
+        errcodeCopy = errcode;
+        M2C_FIELD(M2C_FIELD(&WM_DMA_NO, void **, 8), s32(**)(s32, s16 *), 0x51C)(0xFF, &apiIdCopy);
     }
 }

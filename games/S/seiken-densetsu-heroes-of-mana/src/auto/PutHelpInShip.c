@@ -1,13 +1,6 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
-typedef struct {
-    u32 flags0;
-    u8 pad[0x356 - 4];
-    u8 f356 : 1;
-    u8 pad2;
-    u16 *buf358;
-} Ship;
-extern Ship *data_ov109_020e54c0;
+#include "ov109_state.h"
 void DeleteHelpInShip(void);
 u16 *ReadShipsCompFile(s32, s32, s32 *);
 void OS_FreeToHeap(s32, s32, void *);
@@ -23,11 +16,11 @@ void PutHelpInShip(s32 a, s32 b) {
     s32 i;
     void *name;
     DeleteHelpInShip();
-    src                       = ReadShipsCompFile(2, 9, &size);
-    base                      = src;
-    i                         = 0;
-    data_ov109_020e54c0->f356 = 1;
-    dst                       = data_ov109_020e54c0->buf358;
+    src                    = ReadShipsCompFile(2, 9, &size);
+    base                   = src;
+    i                      = 0;
+    gShipScreen->mapDirtyB = 1;
+    dst                    = (u16 *) gShipScreen->mapBufferB;
     for (; i < size / 2;) {
         v = *src;
         i++;
@@ -45,5 +38,5 @@ void PutHelpInShip(s32 a, s32 b) {
     if (name != 0) {
         OS_FreeToHeap(0, -1, name);
     }
-    data_ov109_020e54c0->flags0 |= 0x10;
+    gShipScreen->bits_0 |= 0x10;
 }

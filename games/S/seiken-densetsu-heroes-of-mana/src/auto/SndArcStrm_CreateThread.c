@@ -1,17 +1,26 @@
 /* compiler: 1.2/sp3  */
 #include "m2c.h"
 
-M2C_UNK OS_CreateThread(); /* extern */
-M2C_UNK OS_InitMutex();                       /* extern */
-M2C_UNK OS_WakeupThreadDirect();              /* extern */
-M2C_UNK NNS_FndInitList();             /* extern */
-extern M2C_UNK StrmThread;
+typedef struct StrmThreadWork {
+    u8 thread[0xC0];
+    u8 stack[0x400];
+    void *commandHead;
+    void *commandTail;
+    u8 mutex[0x18];
+    u8 playerList[0xC];
+} StrmThreadWork;
 
-void SndArcStrm_CreateThread(void *arg0, s32 arg1) {
-    OS_CreateThread(arg0, &StrmThread, arg0, arg0 + 0x4C0, 0x400, arg1);
-    NNS_FndInitList(arg0 + 0x4E0, 0);
-    OS_InitMutex(arg0 + 0x4C8);
-    M2C_FIELD(arg0, s32 *, 0x4C4) = 0;
-    M2C_FIELD(arg0, s32 *, 0x4C0) = (s32) M2C_FIELD(arg0, s32 *, 0x4C4);
-    OS_WakeupThreadDirect(arg0);
+s32 OS_CreateThread();
+s32 OS_InitMutex();
+s32 OS_WakeupThreadDirect();
+s32 NNS_FndInitList();
+extern s32 StrmThread;
+
+void SndArcStrm_CreateThread(StrmThreadWork *thread, s32 priority) {
+    OS_CreateThread(thread, &StrmThread, thread, &thread->commandHead, sizeof(thread->stack), priority);
+    NNS_FndInitList(thread->playerList, 0);
+    OS_InitMutex(thread->mutex);
+    thread->commandTail = NULL;
+    thread->commandHead = thread->commandTail;
+    OS_WakeupThreadDirect(thread);
 }

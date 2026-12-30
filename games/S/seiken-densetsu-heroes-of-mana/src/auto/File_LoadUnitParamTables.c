@@ -1,37 +1,37 @@
+#include "game_state.h"
 #include "m2c.h"
 
-M2C_UNK OS_FreeToHeap(M2C_UNK, M2C_UNK, M2C_UNK);  /* extern */
-s32 File_LoadDatabaseTable(M2C_UNK, s32 *);                  /* extern */
-extern void *data_02038538;
+s32 OS_FreeToHeap(s32, s32, s32);
+s32 File_LoadDatabaseTable(s32, s32 *);
 
-void File_LoadUnitParamTables(s32 arg0) {
-    s32 sp0;
-    s32 temp_r2;
-    s32 temp_r2_2;
+void File_LoadUnitParamTables(s32 tableSet) {
+    s32 fileSize;
+    s32 oldParams;
+    s32 oldAtk;
 
-    temp_r2 = M2C_FIELD(data_02038538, s32 *, 4);
-    if (temp_r2 != 0) {
-        if (temp_r2 != 0) {
-            OS_FreeToHeap(0, -1, temp_r2);
-            M2C_FIELD(data_02038538, s32 *, 4) = 0;
+    oldParams = gGameData->unitParams;
+    if (oldParams != 0) {
+        if (oldParams != 0) {
+            OS_FreeToHeap(0, -1, oldParams);
+            gGameData->unitParams = 0;
         }
-        M2C_FIELD(data_02038538, s32 *, 4) = 0;
+        gGameData->unitParams = 0;
     }
-    temp_r2_2 = M2C_FIELD(data_02038538, s32 *, 8);
-    if (temp_r2_2 != 0) {
-        if (temp_r2_2 != 0) {
-            OS_FreeToHeap(0, -1, temp_r2_2);
-            M2C_FIELD(data_02038538, s32 *, 8) = 0;
+    oldAtk = gGameData->attackParams;
+    if (oldAtk != 0) {
+        if (oldAtk != 0) {
+            OS_FreeToHeap(0, -1, oldAtk);
+            gGameData->attackParams = 0;
         }
-        M2C_FIELD(data_02038538, s32 *, 8) = 0;
+        gGameData->attackParams = 0;
     }
-    if ((arg0 != 0) && (arg0 == 1)) {
-        M2C_FIELD(data_02038538, s32 *, 4)    = File_LoadDatabaseTable(0xD, &sp0);
-        M2C_FIELD(data_02038538, u32 *, 0x1C) = (u32) ((u32) (sp0 - 8) >> 5);
-        M2C_FIELD(data_02038538, s32 *, 8)    = File_LoadDatabaseTable(0xE, &sp0);
+    if ((tableSet != 0) && (tableSet == 1)) {
+        gGameData->unitParams     = File_LoadDatabaseTable(0xD, &fileSize);
+        gGameData->unitParamCount = (u32) (fileSize - 8) >> 5;
+        gGameData->attackParams   = File_LoadDatabaseTable(0xE, &fileSize);
         return;
     }
-    M2C_FIELD(data_02038538, s32 *, 4)    = File_LoadDatabaseTable(0, &sp0);
-    M2C_FIELD(data_02038538, u32 *, 0x1C) = (u32) ((u32) (sp0 - 8) >> 5);
-    M2C_FIELD(data_02038538, s32 *, 8)    = File_LoadDatabaseTable(2, &sp0);
+    gGameData->unitParams     = File_LoadDatabaseTable(0, &fileSize);
+    gGameData->unitParamCount = (u32) (fileSize - 8) >> 5;
+    gGameData->attackParams   = File_LoadDatabaseTable(2, &fileSize);
 }

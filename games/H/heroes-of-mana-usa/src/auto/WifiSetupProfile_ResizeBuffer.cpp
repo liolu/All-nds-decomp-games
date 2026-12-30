@@ -23,29 +23,29 @@ extern "C" {
 u8 *MSL_OperatorNewArray(s32);
 void MSL_OperatorDeleteArray(u8 *);
 
-s32 WifiSetupProfile_ResizeBuffer(u8 *arg0, VA *arg1) {
-    u8 *obj;
-    s32 r6;
-    u8 *r7;
+s32 WifiSetupProfile_ResizeBuffer(u8 *profile, VA *stream) {
+    u8 *self;
+    s32 newSize;
+    u8 *newData;
     s32 len;
     s32 i;
     u8 *src;
     u8 *dst;
-    s32 r4;
+    s32 newCapacity;
 
-    obj = arg0;
-    r6  = arg1->f14();
-    if (*(s32 *) (obj + 0x580) < r6) {
-        r4 = *(s32 *) (obj + 0x580);
-        r4 = r4 + (r4 >> 1);
-        if (r4 <= r6) {
-            r4 = r6;
+    self    = profile;
+    newSize = stream->f14();
+    if (*(s32 *) (self + 0x580) < newSize) {
+        newCapacity = *(s32 *) (self + 0x580);
+        newCapacity += newCapacity >> 1;
+        if (newCapacity <= newSize) {
+            newCapacity = newSize;
         }
-        r7  = MSL_OperatorNewArray(r4);
-        len = *(s32 *) (obj + 0x584);
-        src = *(u8 **) (obj + 0x588);
-        dst = r7;
-        i   = 0;
+        newData = MSL_OperatorNewArray(newCapacity);
+        len     = *(s32 *) (self + 0x584);
+        src     = *(u8 **) (self + 0x588);
+        dst     = newData;
+        i       = 0;
         if (len > 0) {
             do {
                 *dst = *src;
@@ -54,11 +54,11 @@ s32 WifiSetupProfile_ResizeBuffer(u8 *arg0, VA *arg1) {
                 dst++;
             } while (i < len);
         }
-        MSL_OperatorDeleteArray(*(u8 **) (obj + 0x588));
-        *(s32 *) (obj + 0x580) = r4;
-        *(u8 **) (obj + 0x588) = r7;
+        MSL_OperatorDeleteArray(*(u8 **) (self + 0x588));
+        *(s32 *) (self + 0x580) = newCapacity;
+        *(u8 **) (self + 0x588) = newData;
     }
-    *(s32 *) (obj + 0x584) = r6;
+    *(s32 *) (self + 0x584) = newSize;
     return 1;
 }
 }

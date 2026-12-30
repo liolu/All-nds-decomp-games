@@ -18,26 +18,26 @@ typedef struct Obj {
 s32 memcmp(void *, void *, s32);
 s32 current_time(void);
 s32 gti2PingCallback(Obj *, s32);
-extern u8 data_ov123_020db548[];
+extern u8 kGt2PongMagic[];
 
-s32 gti2HandlePong(Obj *arg0, u8 *arg1, s32 arg2) {
-    U4 u;
-    B4 *s;
-    B4 *d;
+s32 gti2HandlePong(Obj *connection, u8 *data, s32 length) {
+    U4 startTime;
+    B4 *src;
+    B4 *dst;
 
-    if (arg0->f34 == 0) {
+    if (connection->f34 == 0) {
         return 1;
     }
-    if (arg2 != 8) {
+    if (length != 8) {
         return 1;
     }
-    if (memcmp(arg1, data_ov123_020db548, 4) != 0) {
+    if (memcmp(data, kGt2PongMagic, 4) != 0) {
         return 1;
     }
-    d  = &u.b;
-    s  = (B4 *) (arg1 + 4);
-    *d = *s;
-    if (gti2PingCallback(arg0, current_time() - u.v) != 0) {
+    dst  = &startTime.b;
+    src  = (B4 *) (data + 4);
+    *dst = *src;
+    if (gti2PingCallback(connection, current_time() - startTime.v) != 0) {
         return 1;
     }
     return 0;

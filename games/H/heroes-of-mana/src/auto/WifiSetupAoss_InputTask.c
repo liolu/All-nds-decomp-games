@@ -1,10 +1,10 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK WifiSetupAoss_CheckButtons();                      /* extern */
-M2C_UNK WifiSetupAoss_HandleInput();                      /* extern */
-M2C_UNK DWCi_IPTlUpdate();                      /* extern */
-M2C_UNK DWCi_TSKlDo(M2C_UNK);               /* extern */
+s32 WifiSetupAoss_CheckButtons();
+s32 WifiSetupAoss_HandleInput();
+s32 DWCi_IPTlUpdate();
+s32 DWCi_TSKlDo(s32);
 
 void WifiSetupAoss_InputTask(void) {
     DWCi_IPTlUpdate();

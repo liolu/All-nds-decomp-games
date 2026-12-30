@@ -1,38 +1,8 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-typedef struct {
-    u8 pad0[0x10];
-    u32 f10_lo : 31;
-    u32 f10_b31 : 1;
-    u8 pad14[0xC];
-    u32 compas : 3;
-    u32 f20_hi : 29;
-    u8 pad24[0x110 - 0x24];
-    s32 f110;
-    u8 pad114[0x1E0 - 0x114];
-    s32 cur0;
-    s32 cur1;
-    s32 cur2;
-    u8 pad1ec[0x20C - 0x1EC];
-    s32 tgt0;
-    s32 cnt0;
-    s32 tgt1;
-    s32 cnt1;
-    s32 tgt2;
-    s32 cnt2;
-    u8 pad224[0x7A8 - 0x224];
-    u32 f7a8_b0 : 1;
-    u32 f7a8_hi : 31;
-} LookCtx;
-
-typedef struct {
-    u8 pad0[0xAF4];
-    s32 steps;
-} LookCfg;
-
-extern LookCtx *data_ov000_0204d468;
-extern LookCfg *data_ov000_0204d46c;
+extern DisplayWork *gDisplay;
 
 u32 GetCompasIconAtai(void);
 void ChangeCompasIcon(void);
@@ -43,55 +13,53 @@ void MoveChangeLookPos(void) {
     s32 d;
     u32 old;
 
-    if (data_ov000_0204d468->cnt0 == 0 && data_ov000_0204d468->cnt1 == 0 && data_ov000_0204d468->cnt2 == 0) {
+    if (gBattle->yawFrames == 0 && gBattle->pitchFrames == 0 && gBattle->distanceFrames == 0) {
         return;
     }
-    for (i = 0; i < data_ov000_0204d46c->steps; i++) {
-        if (data_ov000_0204d468->cnt0 != 0) {
-            d = data_ov000_0204d468->tgt0 - data_ov000_0204d468->cur0;
+    for (i = 0; i < gDisplay->frameStep; i++) {
+        if (gBattle->yawFrames != 0) {
+            d = gBattle->yawTarget - gBattle->cameraYaw;
             if ((d < 0 ? -d : d) <= 600) {
-                data_ov000_0204d468->cur0 += d / data_ov000_0204d468->cnt0;
+                gBattle->cameraYaw += d / gBattle->yawFrames;
             } else {
-                data_ov000_0204d468->cur0 -=
-                    ((1200 - (d < 0 ? -d : d)) * (d == 0 ? 0 : (d < 0 ? -1 : 1))) / data_ov000_0204d468->cnt0;
+                gBattle->cameraYaw -= ((1200 - (d < 0 ? -d : d)) * (d == 0 ? 0 : (d < 0 ? -1 : 1))) / gBattle->yawFrames;
             }
-            data_ov000_0204d468->cnt0--;
-            if (data_ov000_0204d468->cur0 < 0) {
-                data_ov000_0204d468->cur0 += 1200;
+            gBattle->yawFrames--;
+            if (gBattle->cameraYaw < 0) {
+                gBattle->cameraYaw += 1200;
             }
-            if (data_ov000_0204d468->cur0 >= 1200) {
-                data_ov000_0204d468->cur0 -= 1200;
+            if (gBattle->cameraYaw >= 1200) {
+                gBattle->cameraYaw -= 1200;
             }
         }
-        if (data_ov000_0204d468->cnt1 != 0) {
-            d = data_ov000_0204d468->tgt1 - data_ov000_0204d468->cur1;
+        if (gBattle->pitchFrames != 0) {
+            d = gBattle->pitchTarget - gBattle->cameraPitch;
             if ((d < 0 ? -d : d) <= 600) {
-                data_ov000_0204d468->cur1 += d / data_ov000_0204d468->cnt1;
+                gBattle->cameraPitch += d / gBattle->pitchFrames;
             } else {
-                data_ov000_0204d468->cur1 -=
-                    ((1200 - (d < 0 ? -d : d)) * (d == 0 ? 0 : (d < 0 ? -1 : 1))) / data_ov000_0204d468->cnt1;
+                gBattle->cameraPitch -= ((1200 - (d < 0 ? -d : d)) * (d == 0 ? 0 : (d < 0 ? -1 : 1))) / gBattle->pitchFrames;
             }
-            if (data_ov000_0204d468->cur1 < 0) {
-                data_ov000_0204d468->cur1 += 1200;
+            if (gBattle->cameraPitch < 0) {
+                gBattle->cameraPitch += 1200;
             }
-            if (data_ov000_0204d468->cur1 >= 1200) {
-                data_ov000_0204d468->cur1 -= 1200;
+            if (gBattle->cameraPitch >= 1200) {
+                gBattle->cameraPitch -= 1200;
             }
-            data_ov000_0204d468->cnt1--;
+            gBattle->pitchFrames--;
         }
-        if (data_ov000_0204d468->cnt2 != 0) {
-            data_ov000_0204d468->cur2 += (data_ov000_0204d468->tgt2 - data_ov000_0204d468->cur2) / data_ov000_0204d468->cnt2;
-            data_ov000_0204d468->cnt2--;
+        if (gBattle->distanceFrames != 0) {
+            gBattle->cameraDistance += (gBattle->distanceTarget - gBattle->cameraDistance) / gBattle->distanceFrames;
+            gBattle->distanceFrames--;
         }
     }
-    if (data_ov000_0204d468->f110 != 0) {
-        old                         = data_ov000_0204d468->compas;
-        data_ov000_0204d468->compas = GetCompasIconAtai();
-        if (data_ov000_0204d468->compas != old) {
+    if (gBattle->compassIcon != 0) {
+        old                 = gBattle->compassDir;
+        gBattle->compassDir = GetCompasIconAtai();
+        if (gBattle->compassDir != old) {
             ChangeCompasIcon();
         }
     }
     changeAnimationObjByMoveLook();
-    data_ov000_0204d468->f7a8_b0 = 1;
-    data_ov000_0204d468->f10_b31 |= 1;
+    gBattle->roll = 1;
+    gBattle->unk_10_31 |= 1;
 }

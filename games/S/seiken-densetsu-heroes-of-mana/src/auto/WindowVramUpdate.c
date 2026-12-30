@@ -1,22 +1,9 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
 void MIi_CpuCopy16(int, int, int);
-typedef struct {
-    u8 p0[0x4c];
-    u32 lo : 12;
-    u32 flag : 1;
-    u32 hi : 19;
-    u8 p1[0x6c];
-    int src;
-    u8 p2[4];
-    int dst;
-    u8 p3[8];
-} W;
-typedef struct {
-    W w[2];
-} G;
-extern G *data_ov000_0204d470;
+extern MessageSystem *gMessage;
 
 void WindowVramUpdate(void) {
     int i;
@@ -24,11 +11,11 @@ void WindowVramUpdate(void) {
     i   = 0;
     off = 0;
     for (; i < 2; i++) {
-        W *w = (W *) ((u8 *) data_ov000_0204d470 + off);
-        if (w->flag) {
-            MIi_CpuCopy16(w->src, w->dst, 0x800);
-            w       = (W *) ((u8 *) data_ov000_0204d470 + off);
-            w->flag = 0;
+        MessageWindow *w = (MessageWindow *) ((u8 *) gMessage + off);
+        if (w->tilemapDirty) {
+            MIi_CpuCopy16(w->tilemap, w->screenVram, 0x800);
+            w               = (MessageWindow *) ((u8 *) gMessage + off);
+            w->tilemapDirty = 0;
         }
         off += 0xd0;
     }

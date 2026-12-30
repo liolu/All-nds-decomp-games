@@ -60,14 +60,14 @@ typedef struct {
     u32 wd4;
 } S;
 
-extern S *data_ov000_0204d468;
-extern G2 *data_02038538;
+extern S *gBattle;
+extern G2 *gGameData;
 
 void Scenario47_Main(void) {
     s32 i;
 
     for (;;) {
-        u16 st = data_ov000_0204d468->wd4;
+        u16 st = gBattle->wd4;
         if (st == 1) {
             goto battle;
         }
@@ -115,11 +115,11 @@ void Scenario47_Main(void) {
         SetUpSallyForCharNo(3, 2);
         Routine_SetEvPosMode(2);
         SelectCarisumaChar();
-        if (data_ov000_0204d468->wd0.f != 0) {
-            data_02038538->arr[data_ov000_0204d468->w14.n].b.lo      = 7;
-            data_02038538->arr[data_ov000_0204d468->w14.n].b.mid     = 8;
-            data_02038538->arr[data_ov000_0204d468->w14.n ^ 1].b.lo  = 7;
-            data_02038538->arr[data_ov000_0204d468->w14.n ^ 1].b.mid = 8;
+        if (gBattle->wd0.f != 0) {
+            gGameData->arr[gBattle->w14.n].b.lo      = 7;
+            gGameData->arr[gBattle->w14.n].b.mid     = 8;
+            gGameData->arr[gBattle->w14.n ^ 1].b.lo  = 7;
+            gGameData->arr[gBattle->w14.n ^ 1].b.mid = 8;
         }
         Routine_KyotenChange(0x1A);
         ObjSet_allclear();

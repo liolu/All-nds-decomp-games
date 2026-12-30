@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-extern s32 data_ov123_020df160;
+extern s32 wcmWork2;
 
 s32 WCMi_GetSystemWork(void) {
-    return data_ov123_020df160;
+    return wcmWork2;
 }

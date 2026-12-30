@@ -1,19 +1,20 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
+#include "ov109_state.h"
 
-void *SearchComObjByComno(void *);                  /* extern */
-extern void *data_ov109_020e54c0;
+ComIcon *SearchComObjByComno(void *);
 
 void PutOffButton(void) {
-    void *temp_r0;
+    ComIcon *icon;
 
-    if (M2C_FIELD(data_ov109_020e54c0, u16 *, 0xC) != 0xFFFF) {
-        temp_r0 = SearchComObjByComno(data_ov109_020e54c0 + 0x3C);
-        if (temp_r0 != NULL) {
-            M2C_FIELD(temp_r0, s16 *, 0x2E) = 0;
-            M2C_FIELD(temp_r0, s16 *, 0x2A) = (s16) M2C_FIELD(temp_r0, s16 *, 0x72);
-            M2C_FIELD(temp_r0, u16 *, 0x36) = 0x8000U;
+    if (gShipScreen->pressedIcon != 0xFFFF) {
+        icon = SearchComObjByComno(&gShipScreen->icons);
+        if (icon != NULL) {
+            icon->animFrame    = 0;
+            icon->animNo       = icon->param;
+            icon->loadFlags[0] = 0x8000;
         }
-        M2C_FIELD(data_ov109_020e54c0, u16 *, 0xC) = 0xFFFFU;
+        gShipScreen->pressedIcon = 0xFFFF;
     }
 }

@@ -1,33 +1,33 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK __msl_assertion_failed(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK gti2CloseSocket(void *);                /* extern */
+s32 __msl_assertion_failed(s32 *, s32 *, s32, s32);
+s32 gti2CloseSocket(void *);
 extern M2C_UNK data_ov123_020db4d8;
 extern M2C_UNK data_ov123_020db4f4;
 
-s32 gti2ConnectAttemptCallback(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3, s32 arg4, s32 arg5, s32 arg6) {
-    if ((arg0 == NULL) || (arg1 == NULL)) {
+s32 gti2ConnectAttemptCallback(void *socket, void *connection, s32 ip, s32 port, s32 latency, s32 message, s32 length) {
+    if ((socket == NULL) || (connection == NULL)) {
         __msl_assertion_failed(&data_ov123_020db4f4, &data_ov123_020db4d8, 0, 0x3D);
     }
-    if ((arg0 == NULL) || (arg1 == NULL)) {
+    if ((socket == NULL) || (connection == NULL)) {
         return 1;
     }
-    if (M2C_FIELD(arg0, M2C_UNK(**)(void *, void *, M2C_UNK, M2C_UNK, s32, s32, s32), 0x20) == NULL) {
+    if (M2C_FIELD(socket, s32(**)(void *, void *, s32, s32, s32, s32, s32), 0x20) == NULL) {
         return 1;
     }
-    if ((arg6 == 0) || (arg5 == 0)) {
-        arg5 = 0;
-        arg6 = 0;
+    if ((length == 0) || (message == 0)) {
+        message = 0;
+        length  = 0;
     }
-    M2C_FIELD(arg0, s32 *, 0x1C) = (s32) (M2C_FIELD(arg0, s32 *, 0x1C) + 1);
-    M2C_FIELD(arg1, s32 *, 0x24) = (s32) (M2C_FIELD(arg1, s32 *, 0x24) + 1);
-    M2C_FIELD(arg0, M2C_UNK(**)(void *, void *, M2C_UNK, M2C_UNK, s32, s32, s32), 0x20)(arg0, arg1, arg2, arg3, arg4, arg5,
-                                                                                        arg6);
-    M2C_FIELD(arg0, s32 *, 0x1C) = (s32) (M2C_FIELD(arg0, s32 *, 0x1C) - 1);
-    M2C_FIELD(arg1, s32 *, 0x24) = (s32) (M2C_FIELD(arg1, s32 *, 0x24) - 1);
-    if ((M2C_FIELD(arg0, s32 *, 0x14) != 0) && (M2C_FIELD(arg0, s32 *, 0x1C) == 0)) {
-        gti2CloseSocket(arg0);
+    M2C_FIELD(socket, s32 *, 0x1C) += 1;
+    M2C_FIELD(connection, s32 *, 0x24) += 1;
+    M2C_FIELD(socket, s32(**)(void *, void *, s32, s32, s32, s32, s32), 0x20)(socket, connection, ip, port, latency, message,
+                                                                              length);
+    M2C_FIELD(socket, s32 *, 0x1C) -= 1;
+    M2C_FIELD(connection, s32 *, 0x24) -= 1;
+    if ((M2C_FIELD(socket, s32 *, 0x14) != 0) && (M2C_FIELD(socket, s32 *, 0x1C) == 0)) {
+        gti2CloseSocket(socket);
         return 0;
     }
     return 1;

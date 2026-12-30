@@ -1,65 +1,68 @@
 #include "m2c.h"
 
-s32 Result_ScoreToRankPoints(u32, u32, u32);             /* extern */
-void *Result_FindMissionEntry(u32);                     /* extern */
+s32 Result_ScoreToRankPoints(u32, u32, u32);
+void *Result_FindMissionEntry(u32);
 
-typedef struct {
-    u32 dummy : 2;
-    u32 f2 : 10;
-    u32 f12 : 10;
-    u32 f22 : 10;
-} A0_020e5668;
+typedef struct MissionStats {
+    u32 : 2;
+    u32 unk_0_2 : 10;
+    u32 unk_0_12 : 10;
+    u32 unk_0_22 : 10;
+} MissionStats;
+typedef struct MissionStats2 {
+    u32 unk_C_0 : 14;
+    u32 unk_C_14 : 14;
+    u32 : 4;
+} MissionStats2;
+typedef struct MissionStats3 {
+    u32 unk_10_0 : 14;
+    u32 unk_10_14 : 8;
+    u32 : 10;
+} MissionStats3;
+/* two targets of a mission, each with its ranking direction */
+typedef struct TargetPair {
+    u32 isInverse0 : 1;
+    u32 target0 : 15;
+    u32 isInverse1 : 1;
+    u32 target1 : 15;
+} TargetPair;
+typedef struct TargetCounts {
+    u32 target0 : 10;
+    u32 target1 : 8;
+    u32 target2 : 14;
+} TargetCounts;
 
-typedef struct {
-    u32 g0 : 14;
-    u32 g14 : 14;
-    u32 dummy : 4;
-} A3_020e5668;
+s32 Result_ComputeCategoryRank(u32 category, u32 missionId, void *record) {
+    TargetPair *targets;
 
-typedef struct {
-    u32 h0 : 14;
-    u32 h14 : 8;
-    u32 dummy : 10;
-} A4_020e5668;
-
-typedef struct {
-    u32 f0 : 1;
-    u32 f1 : 15;
-    u32 f16 : 1;
-    u32 f17 : 15;
-} P_020e5668;
-
-typedef struct {
-    u32 h0 : 10;
-    u32 h10 : 8;
-    u32 h18 : 14;
-} P4_020e5668;
-
-s32 Result_ComputeCategoryRank(u32 arg0, u32 arg1, void *arg2) {
-    P_020e5668 *p;
-
-    p = Result_FindMissionEntry(arg1);
-    if (p == NULL) {
+    targets = Result_FindMissionEntry(missionId);
+    if (targets == NULL) {
         return 0;
     }
-    switch (arg0) {
+    switch (category) {
         case 0:
-            return Result_ScoreToRankPoints(((u32 *) arg2)[1] / 60 * 100 / ((u32 *) p)[1], 0, 0);
+            return Result_ScoreToRankPoints(((u32 *) record)[1] / 60 * 100 / ((u32 *) targets)[1], 0, 0);
         case 4:
-            return Result_ScoreToRankPoints(((A0_020e5668 *) arg2)->f22 * 100 / p[2].f1, 1, p[2].f0);
+            return Result_ScoreToRankPoints(((MissionStats *) record)->unk_0_22 * 100 / targets[2].target0, 1,
+                                            targets[2].isInverse0);
         case 5:
-            return Result_ScoreToRankPoints(((A3_020e5668 *) ((u32 *) arg2 + 3))->g14 * 100 / p[3].f1, 1, p[3].f0);
+            return Result_ScoreToRankPoints(((MissionStats2 *) ((u32 *) record + 3))->unk_C_14 * 100 / targets[3].target0, 1,
+                                            targets[3].isInverse0);
         case 2:
-            return Result_ScoreToRankPoints(((A3_020e5668 *) ((u32 *) arg2 + 3))->g0 * 100 / p[3].f17, 1, p[3].f16);
+            return Result_ScoreToRankPoints(((MissionStats2 *) ((u32 *) record + 3))->unk_C_0 * 100 / targets[3].target1, 1,
+                                            targets[3].isInverse1);
         case 6:
-            return Result_ScoreToRankPoints(((A0_020e5668 *) arg2)->f2 * 100 / ((P4_020e5668 *) p)[4].h0, 0, 0);
+            return Result_ScoreToRankPoints(((MissionStats *) record)->unk_0_2 * 100 / ((TargetCounts *) targets)[4].target0,
+                                            0, 0);
         case 1:
-            return Result_ScoreToRankPoints(((A0_020e5668 *) arg2)->f12 * 100 / p[2].f17, 0, p[2].f16);
+            return Result_ScoreToRankPoints(((MissionStats *) record)->unk_0_12 * 100 / targets[2].target1, 0,
+                                            targets[2].isInverse1);
         case 7:
-            return Result_ScoreToRankPoints(((A4_020e5668 *) ((u32 *) arg2 + 4))->h0 * 100 / ((P4_020e5668 *) p)[4].h18, 0, 0);
+            return Result_ScoreToRankPoints(
+                ((MissionStats3 *) ((u32 *) record + 4))->unk_10_0 * 100 / ((TargetCounts *) targets)[4].target2, 0, 0);
         case 3:
-            return Result_ScoreToRankPoints(((A4_020e5668 *) ((u32 *) arg2 + 4))->h14 * 100 / ((P4_020e5668 *) p)[4].h10, 1,
-                                            0);
+            return Result_ScoreToRankPoints(
+                ((MissionStats3 *) ((u32 *) record + 4))->unk_10_14 * 100 / ((TargetCounts *) targets)[4].target1, 1, 0);
         default:
             return 0;
     }

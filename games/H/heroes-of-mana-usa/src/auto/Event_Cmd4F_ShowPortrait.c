@@ -1,33 +1,33 @@
 extern int Event_ReadOperandValue(int);
 extern void Event_LoadPortrait(int, void *);
 extern int data_ov119_020f1be8[];
-extern unsigned char *data_ov119_020f2f48;
-typedef struct F {
-    unsigned int a0 : 1, b1 : 1, c2 : 1, d3 : 1, e4 : 1, f5 : 1, g6 : 1, h7 : 1;
-    unsigned int mid : 9;
-    unsigned int b17 : 1;
-    unsigned int rest : 14;
-} F;
-extern unsigned char data_ov119_020f1f30[];
+extern unsigned char *sEventRunState;
+typedef struct PortraitFlags {
+    unsigned int loaded : 1, mirrored : 1, visible : 1, subScreen : 1, unk_50_4 : 1, unk_50_5 : 1, unk_50_6 : 1, unk_50_7 : 1;
+    unsigned int unk_50_8 : 9;
+    unsigned int fading : 1;
+    unsigned int unk_50_18 : 14;
+} PortraitFlags;
+extern unsigned char sEventPortraits[];
 
 void Event_Cmd4F_ShowPortrait(void) {
-    int r;
-    int off;
-    F *fp;
-    unsigned char *s;
-    r                                           = Event_ReadOperandValue(3);
-    off                                         = (r & 1) * 0x6C;
-    *(int *) (data_ov119_020f1f30 + 0x5c + off) = -0x80;
-    *(int *) (data_ov119_020f1f30 + 0x60 + off) = 1;
-    *(int *) (data_ov119_020f1f30 + 0x54 + off) = 0x30;
-    *(int *) (data_ov119_020f1f30 + 0x58 + off) = 0x60;
-    *(int *) (data_ov119_020f1f30 + 0x64 + off) = 1;
-    s                                           = data_ov119_020f1f30 + off;
-    fp                                          = (F *) (s + 0x50);
-    fp->d3                                      = 0;
-    fp->c2                                      = 1;
-    fp->b17                                     = 0;
-    fp->b1                                      = r & 1;
-    Event_LoadPortrait(data_ov119_020f1be8[Event_ReadOperandValue(1)], s);
-    *(unsigned short *) (data_ov119_020f2f48 + 0x4F8) += 5;
+    int side;
+    int offset;
+    PortraitFlags *bits;
+    unsigned char *portrait;
+    side                                       = Event_ReadOperandValue(3);
+    offset                                     = (side & 1) * 0x6C;
+    *(int *) (sEventPortraits + 0x5c + offset) = -0x80;
+    *(int *) (sEventPortraits + 0x60 + offset) = 1;
+    *(int *) (sEventPortraits + 0x54 + offset) = 0x30;
+    *(int *) (sEventPortraits + 0x58 + offset) = 0x60;
+    *(int *) (sEventPortraits + 0x64 + offset) = 1;
+    portrait                                   = sEventPortraits + offset;
+    bits                                       = (PortraitFlags *) (portrait + 0x50);
+    bits->subScreen                            = 0;
+    bits->visible                              = 1;
+    bits->fading                               = 0;
+    bits->mirrored                             = side & 1;
+    Event_LoadPortrait(data_ov119_020f1be8[Event_ReadOperandValue(1)], portrait);
+    *(unsigned short *) (sEventRunState + 0x4F8) += 5;
 }

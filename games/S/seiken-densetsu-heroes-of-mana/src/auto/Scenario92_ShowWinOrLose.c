@@ -1,17 +1,17 @@
 #include "m2c.h"
 
-M2C_UNK WaitSyncCounter(M2C_UNK);               /* extern */
-M2C_UNK KuniNameSet(M2C_UNK, M2C_UNK);      /* extern */
-M2C_UNK StopClearTimer();                      /* extern */
-M2C_UNK StopPlanTimer();                      /* extern */
-M2C_UNK SetResultMapReferenceRate();                      /* extern */
-M2C_UNK Put__MISSION_WIN();                      /* extern */
-M2C_UNK Put__MISSION_LOSE();                      /* extern */
-M2C_UNK delete__MISSION_WINLOSEDRAW();                      /* extern */
-M2C_UNK MTG_BGM_FadeOutAndChange(M2C_UNK);               /* extern */
+s32 WaitSyncCounter(s32);
+s32 KuniNameSet(s32, s32);
+s32 StopClearTimer();
+s32 StopPlanTimer();
+s32 SetResultMapReferenceRate();
+s32 Put__MISSION_WIN();
+s32 Put__MISSION_LOSE();
+s32 delete__MISSION_WINLOSEDRAW();
+s32 MTG_BGM_FadeOutAndChange(s32);
 
-void Scenario92_ShowWinOrLose(s32 arg0) {
-    if (arg0 == 1) {
+void Scenario92_ShowWinOrLose(s32 result) {
+    if (result == 1) {
         MTG_BGM_FadeOutAndChange(5);
         Put__MISSION_WIN();
         StopClearTimer();

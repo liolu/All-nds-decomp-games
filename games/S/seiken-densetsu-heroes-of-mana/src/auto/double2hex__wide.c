@@ -3,95 +3,95 @@
 
 /* MSL double2hex__wide: the %a conversion */
 u16 *double2hex__wide(double value, u16 *end, Format f) {
-    Format ef;
+    Format expFormat;
     DecimalFormat form;
     Decimal dec;
     u32 exponent;
     char temp;
-    u8 *hb;
+    u8 *nibbles;
     int i;
-    double v = value;
+    double copy = value;
     int index;
     int j;
     char *bytes;
-    u16 *p;
+    u16 *cursor;
     u8 digit;
     if (f.precision > 509) {
         return 0;
     }
     form.style  = 0;
     form.digits = 32;
-    __num2dec(&form, v, &dec);
+    __num2dec(&form, copy, &dec);
     if (fabs(value) == 0) {
-        p = end - 6;
-        wcscpy(p, data_02037f18);
-        return p;
+        cursor = end - 6;
+        wcscpy(cursor, data_02037f18);
+        return cursor;
     }
     if (dec.digits[0] == 'I') {
         if (dec.sign) {
-            p = end - 5;
+            cursor = end - 5;
             if (f.conversion == 'A') {
-                wcscpy(p, data_02037f24);
+                wcscpy(cursor, data_02037f24);
             } else {
-                wcscpy(p, data_02037f30);
+                wcscpy(cursor, data_02037f30);
             }
         } else {
-            p = end - 4;
+            cursor = end - 4;
             if (f.conversion == 'A') {
-                wcscpy(p, data_02037f3c);
+                wcscpy(cursor, data_02037f3c);
             } else {
-                wcscpy(p, data_02037f44);
+                wcscpy(cursor, data_02037f44);
             }
         }
-        return p;
+        return cursor;
     }
     if (dec.digits[0] == 'N') {
         if (dec.sign) {
-            p = end - 5;
+            cursor = end - 5;
             if (f.conversion == 'A') {
-                wcscpy(p, data_02037f4c);
+                wcscpy(cursor, data_02037f4c);
             } else {
-                wcscpy(p, data_02037f58);
+                wcscpy(cursor, data_02037f58);
             }
         } else {
-            p = end - 4;
+            cursor = end - 4;
             if (f.conversion == 'A') {
-                wcscpy(p, data_02037f64);
+                wcscpy(cursor, data_02037f64);
             } else {
-                wcscpy(p, data_02037f6c);
+                wcscpy(cursor, data_02037f6c);
             }
         }
-        return p;
+        return cursor;
     }
-    ef.justify      = 1;
-    ef.sign         = 1;
-    ef.precisionSet = 0;
-    ef.alternate    = 0;
-    ef.length       = 0;
-    ef.width        = 0;
-    ef.precision    = 1;
-    ef.conversion   = 'd';
-    bytes           = (char *) &value;
+    expFormat.justify      = 1;
+    expFormat.sign         = 1;
+    expFormat.precisionSet = 0;
+    expFormat.alternate    = 0;
+    expFormat.length       = 0;
+    expFormat.width        = 0;
+    expFormat.precision    = 1;
+    expFormat.conversion   = 'd';
+    bytes                  = (char *) &value;
     for (j = 0; j < 4; j++) {
         temp         = bytes[j];
         bytes[j]     = bytes[7 - j];
         bytes[7 - j] = temp;
     }
-    exponent = (u32) ((u8 *) &value)[0] << 25 | (u32) ((u8 *) &value)[1] << 17;
+    exponent = ((u8 *) &value)[0] << 25 | (u32) ((u8 *) &value)[1] << 17;
     exponent = exponent >> 21 & 0x7ff;
-    p        = long2str__wide(exponent - 1023, end, ef);
+    cursor   = long2str__wide(exponent - 1023, end, expFormat);
     if (f.conversion == 'a') {
-        *--p = 'p';
+        *--cursor = 'p';
     } else {
-        *--p = 'P';
+        *--cursor = 'P';
     }
-    hb    = (u8 *) &value;
-    index = f.precision * 4 + 11;
+    nibbles = (u8 *) &value;
+    index   = f.precision * 4 + 11;
     for (i = f.precision; i >= 1; i--) {
         if (index < 64) {
-            digit = hb[index >> 3] >> (7 - (index & 7));
+            digit = nibbles[index >> 3] >> (7 - (index & 7));
             if ((index & ~7) != ((index - 4) & ~7)) {
-                digit |= (hb[(index >> 3) - 1] << 8) >> (7 - (index & 7));
+                digit |= (nibbles[(index >> 3) - 1] << 8) >> (7 - (index & 7));
             }
             digit &= 15;
             if (digit < 10) {
@@ -104,25 +104,25 @@ u16 *double2hex__wide(double value, u16 *end, Format f) {
         } else {
             digit = '0';
         }
-        *--p = digit;
+        *--cursor = digit;
         index -= 4;
     }
     if (f.precision || f.alternate) {
-        *--p = '.';
+        *--cursor = '.';
     }
-    *--p = '1';
+    *--cursor = '1';
     if (f.conversion == 'a') {
-        *--p = 'x';
+        *--cursor = 'x';
     } else {
-        *--p = 'X';
+        *--cursor = 'X';
     }
-    *--p = '0';
+    *--cursor = '0';
     if (dec.sign) {
-        *--p = '-';
+        *--cursor = '-';
     } else if (f.sign == 1) {
-        *--p = '+';
+        *--cursor = '+';
     } else if (f.sign == 2) {
-        *--p = ' ';
+        *--cursor = ' ';
     }
-    return p;
+    return cursor;
 }

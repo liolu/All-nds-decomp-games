@@ -52,7 +52,7 @@ struct Obj {
     Buffer buf;
 };
 
-extern "C" s32 WifiSetupMessages_ResizeBuffer(Obj *arg0, VA *arg1) {
-    arg0->buf.resize(arg1->f14());
+extern "C" s32 WifiSetupMessages_ResizeBuffer(Obj *self, VA *stream) {
+    self->buf.resize(stream->f14());
     return 1;
 }

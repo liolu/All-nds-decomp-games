@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK CanReceiveOnSocket();                      /* extern */
+s32 CanReceiveOnSocket();
 
 void PersistCanReceiveOnSocket(void) {
     CanReceiveOnSocket();

@@ -1,8 +1,8 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-extern u16 data_ov123_020dfb30;
-extern u8 *data_ov123_020dfb34;
+extern u16 sSettingsScroll;
+extern u8 *sSettings;
 void WifiSetupScrollBar_Disable(void);
 void WifiSetupCursor_Hide(void);
 s32 FX_ModS32(s32 a, s32 b);
@@ -13,34 +13,34 @@ void WifiSetupScrollBar_Enable(void);
 void WifiSetupSettings_UpdateCursorItem(void);
 void DWCi_TSKlDelete(s32 a, void *b);
 
-void WifiSetupSettings_ScrollUpTask(void *arg0) {
-    s32 r5;
+void WifiSetupSettings_ScrollUpTask(void *task) {
+    s32 remainder;
     s32 t;
 
     WifiSetupScrollBar_Disable();
     WifiSetupCursor_Hide();
-    if (data_ov123_020dfb30 > 6) {
-        data_ov123_020dfb30 -= 6;
+    if (sSettingsScroll > 6) {
+        sSettingsScroll -= 6;
     } else {
-        data_ov123_020dfb30 = 0;
+        sSettingsScroll = 0;
     }
-    r5 = FX_ModS32(data_ov123_020dfb30, 0x1d);
-    if (r5 == 0x17) {
+    remainder = FX_ModS32(sSettingsScroll, 0x1d);
+    if (remainder == 0x17) {
         WifiSetupSettings_DrawRows();
         return;
     }
-    if (r5 > 0x17) {
-        data_ov123_020dfb30 = data_ov123_020dfb30 + (0x1d - r5);
-        r5                  = 0;
+    if (remainder > 0x17) {
+        sSettingsScroll += 0x1d - remainder;
+        remainder = 0;
     }
     WifiSetupSettings_UpdateObjects();
-    if (r5 != 0) {
+    if (remainder != 0) {
         return;
     }
-    t = (s32) (data_ov123_020dfb30 * 0x37);
+    t = sSettingsScroll * 0x37;
     WifiSetupScrollBar_SetPosition(t / 145);
     WifiSetupScrollBar_Enable();
     WifiSetupSettings_UpdateCursorItem();
-    *(s32 *) (data_ov123_020dfb34 + 0x38) = 0;
-    DWCi_TSKlDelete(0, arg0);
+    *(s32 *) (sSettings + 0x38) = 0;
+    DWCi_TSKlDelete(0, task);
 }

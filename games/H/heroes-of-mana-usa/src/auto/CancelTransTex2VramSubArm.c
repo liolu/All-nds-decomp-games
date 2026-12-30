@@ -1,25 +1,25 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-typedef struct Node {
-    u32 a;
-    u8 pad[0xc];
-    struct Node *next;
-} Node;
-void CancelTransTex2VramSubArm(Node **pp, u32 base);
+typedef struct TransferNode {
+    u32 dest;
+    u8 unk_4[0xc];
+    struct TransferNode *next;
+} TransferNode;
+void CancelTransTex2VramSubArm(TransferNode **link, u32 vramBase);
 void OS_FreeToHeap(s32, s32, void *);
 
-void CancelTransTex2VramSubArm(Node **pp, u32 base) {
-    Node *n = *pp;
-    if (n != 0) {
-        if (n->next != 0) {
-            CancelTransTex2VramSubArm(&n->next, base);
+void CancelTransTex2VramSubArm(TransferNode **link, u32 vramBase) {
+    TransferNode *node = *link;
+    if (node != 0) {
+        if (node->next != 0) {
+            CancelTransTex2VramSubArm(&node->next, vramBase);
         }
-        n = *pp;
-        if (n->a >= base && n->a < base + 0x7c) {
-            *pp = n->next;
-            if (n != 0) {
-                OS_FreeToHeap(0, -1, n);
+        node = *link;
+        if (node->dest >= vramBase && node->dest < vramBase + 0x7c) {
+            *link = node->next;
+            if (node != 0) {
+                OS_FreeToHeap(0, -1, node);
             }
         }
     }

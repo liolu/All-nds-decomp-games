@@ -1,13 +1,14 @@
 #include "m2c.h"
+#include "ov119_state.h"
 
-extern M2C_UNK data_ov119_020ecc48;
-extern void *data_ov119_020edb88;
+extern M2C_UNK sEventMessageBoxes;
+extern EventRunningObject *sEventRunState;
 
 void Event_Cmd24_WaitMessages(void) {
-    if ((((u32) (M2C_FIELD(&data_ov119_020ecc48, s32 *, 8) << 0x1F) >> 0x1F) != 0) ||
-        (((u32) (M2C_FIELD(&data_ov119_020ecc48, s32 *, 0x120) << 0x1F) >> 0x1F) != 0)) {
-        M2C_FIELD(data_ov119_020edb88, u16 *, 0x4FA) = (u16) ((M2C_FIELD(data_ov119_020edb88, u16 *, 0x4FA) & ~1) | 1);
+    if ((GET_BITS(M2C_FIELD(&sEventMessageBoxes, s32 *, 8), 0, 1) != 0) ||
+        (GET_BITS(M2C_FIELD(&sEventMessageBoxes, s32 *, 0x120), 0, 1) != 0)) {
+        sEventRunState->bits_4FA = (u16) ((sEventRunState->bits_4FA & ~1) | 1);
         return;
     }
-    M2C_FIELD(data_ov119_020edb88, u16 *, 0x4F8) = (u16) (M2C_FIELD(data_ov119_020edb88, u16 *, 0x4F8) + 1);
+    sEventRunState->pc_u16 = (u16) (sEventRunState->pc_u16 + 1);
 }

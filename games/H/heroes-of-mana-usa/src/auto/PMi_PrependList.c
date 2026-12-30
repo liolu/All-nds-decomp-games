@@ -1,8 +1,8 @@
 #include "m2c.h"
 
-void PMi_PrependList(void **arg0, void *arg1) {
-    if (arg0 != NULL) {
-        M2C_FIELD(arg1, void **, 8) = (void *) *arg0;
-        *arg0                       = arg1;
+void PMi_PrependList(void **list, void *info) {
+    if (list != NULL) {
+        M2C_FIELD(info, void **, 8) = (void *) *list;
+        *list                       = info;
     }
 }

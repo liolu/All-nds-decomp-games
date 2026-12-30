@@ -11,7 +11,7 @@ struct Fx {
     }
 };
 extern "C" Fx Fx32_WrapDeg360(Fx);
-extern Fx data_ov004_020cc090[];
+extern Fx gFx32SinTable[];
 extern "C" Fx Fx32_CosDeg(Fx a) {
-    return data_ov004_020cc090[(Fx32_WrapDeg360(a) >> 16) + 0x5A];
+    return gFx32SinTable[(Fx32_WrapDeg360(a) >> 16) + 0x5A];
 }

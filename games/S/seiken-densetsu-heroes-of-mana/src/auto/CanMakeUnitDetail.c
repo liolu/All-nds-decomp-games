@@ -1,125 +1,90 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
 typedef struct {
-    u8 pad[0x15];
-    u8 v;
-    u8 pad2[0x20 - 0x16];
-} Row;
+    s32 count;
+    u32 ids[16];
+    u32 locked[16];
+} UnitChoiceList;
 
-typedef struct {
-    u8 pad[4];
-    Row *rows;
-} G;
-
-typedef struct {
-    struct {
-        u32 lo : 23;
-        u32 flag : 1;
-        u32 rest : 8;
-    } w0;
-    u8 pad[0x210 - 4];
-    struct {
-        u32 a : 14;
-        u32 val : 14;
-        u32 r : 4;
-    } w210;
-    struct {
-        u32 c7 : 3;
-        u32 c0 : 3;
-        u32 c1 : 3;
-        u32 c3 : 3;
-        u32 c2 : 3;
-        u32 c5 : 3;
-        u32 rest : 14;
-    } w214;
-} Unit;
-
-typedef struct {
-    s32 n;
-    u32 id[16];
-    u32 flag[16];
-} Out;
-
-extern G *data_02038538;
-
-s32 CanMakeUnitDetail(Unit *u, u32 kind, Out *out) {
+s32 CanMakeUnitDetail(Nation *nation, u32 category, UnitChoiceList *list) {
     u32 i = 0;
 
-    out->n = 0;
-    switch (kind) {
+    list->count = 0;
+    switch (category) {
         case 0:
-            for (; i < u->w214.c0; i++) {
-                u32 id          = i + (!u->w0.flag ? 0x41 : 0x5d);
-                out->id[out->n] = id;
-                if (data_02038538->rows[id].v <= u->w210.val) {
-                    out->flag[out->n] = 0;
+            for (; i < nation->levelFacility0; i++) {
+                u32 unitId             = i + (!nation->useAltShip ? 0x41 : 0x5d);
+                list->ids[list->count] = unitId;
+                if (gGameData->unitParams[unitId].trentCost <= nation->trent) {
+                    list->locked[list->count] = 0;
                 } else {
-                    out->flag[out->n] = 1;
+                    list->locked[list->count] = 1;
                 }
-                out->n++;
+                list->count++;
             }
             break;
         case 1:
-            for (; i < u->w214.c1; i++) {
-                u32 id          = i + (!u->w0.flag ? 0x47 : 0x63);
-                out->id[out->n] = id;
-                if (data_02038538->rows[id].v <= u->w210.val) {
-                    out->flag[out->n] = 0;
+            for (; i < nation->levelFacility1; i++) {
+                u32 unitId             = i + (!nation->useAltShip ? 0x47 : 0x63);
+                list->ids[list->count] = unitId;
+                if (gGameData->unitParams[unitId].trentCost <= nation->trent) {
+                    list->locked[list->count] = 0;
                 } else {
-                    out->flag[out->n] = 1;
+                    list->locked[list->count] = 1;
                 }
-                out->n++;
+                list->count++;
             }
             break;
         case 2:
-            for (; i < u->w214.c2; i++) {
-                u32 id          = i + (!u->w0.flag ? 0x4c : 0x68);
-                out->id[out->n] = id;
-                if (data_02038538->rows[id].v <= u->w210.val) {
-                    out->flag[out->n] = 0;
+            for (; i < nation->levelFacility2; i++) {
+                u32 unitId             = i + (!nation->useAltShip ? 0x4c : 0x68);
+                list->ids[list->count] = unitId;
+                if (gGameData->unitParams[unitId].trentCost <= nation->trent) {
+                    list->locked[list->count] = 0;
                 } else {
-                    out->flag[out->n] = 1;
+                    list->locked[list->count] = 1;
                 }
-                out->n++;
+                list->count++;
             }
             break;
         case 3:
-            for (; i < u->w214.c3; i++) {
-                u32 id          = i + (!u->w0.flag ? 0x51 : 0x6d);
-                out->id[out->n] = id;
-                if (data_02038538->rows[id].v <= u->w210.val) {
-                    out->flag[out->n] = 0;
+            for (; i < nation->levelFacility3; i++) {
+                u32 unitId             = i + (!nation->useAltShip ? 0x51 : 0x6d);
+                list->ids[list->count] = unitId;
+                if (gGameData->unitParams[unitId].trentCost <= nation->trent) {
+                    list->locked[list->count] = 0;
                 } else {
-                    out->flag[out->n] = 1;
+                    list->locked[list->count] = 1;
                 }
-                out->n++;
+                list->count++;
             }
             break;
         case 5:
-            for (; i < u->w214.c5; i++) {
-                u32 id          = i + (!u->w0.flag ? 0x56 : 0x72);
-                out->id[out->n] = id;
-                if (data_02038538->rows[id].v <= u->w210.val) {
-                    out->flag[out->n] = 0;
+            for (; i < nation->levelFacility5; i++) {
+                u32 unitId             = i + (!nation->useAltShip ? 0x56 : 0x72);
+                list->ids[list->count] = unitId;
+                if (gGameData->unitParams[unitId].trentCost <= nation->trent) {
+                    list->locked[list->count] = 0;
                 } else {
-                    out->flag[out->n] = 1;
+                    list->locked[list->count] = 1;
                 }
-                out->n++;
+                list->count++;
             }
             break;
         case 7:
-            for (; i < u->w214.c7; i++) {
-                u32 id          = i + (!u->w0.flag ? 0x3d : 0x59);
-                out->id[out->n] = id;
-                if (data_02038538->rows[id].v <= u->w210.val) {
-                    out->flag[out->n] = 0;
+            for (; i < nation->levelFacility7; i++) {
+                u32 unitId             = i + (!nation->useAltShip ? 0x3d : 0x59);
+                list->ids[list->count] = unitId;
+                if (gGameData->unitParams[unitId].trentCost <= nation->trent) {
+                    list->locked[list->count] = 0;
                 } else {
-                    out->flag[out->n] = 1;
+                    list->locked[list->count] = 1;
                 }
-                out->n++;
+                list->count++;
             }
             break;
     }
-    return out->n != 0;
+    return list->count != 0;
 }

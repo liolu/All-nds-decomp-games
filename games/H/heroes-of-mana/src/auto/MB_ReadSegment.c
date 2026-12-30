@@ -217,7 +217,7 @@ BOOL MB_ReadSegment(FSFile *file, void *buf, u32 len) {
                 ctx.rom_offset = hdr->main_rom_offset;
                 e              = data_02035cd8;
                 ctx.ram_delta  = hdr->main_ram_address - hdr->main_rom_offset;
-                ctx.buf_delta  = (u32) p_cache->list[1].ptr - hdr->main_rom_offset;
+                ctx.buf_delta  = p_cache->list[1].ptr - hdr->main_rom_offset;
                 ctx.len        = len;
                 MBi_ReadSegmentHeader(&ctx, 0x4000, 0x8000, 1);
                 for (; e[1] != 0; e += 2) {

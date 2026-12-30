@@ -1,14 +1,14 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-M2C_UNK WcmWmReset();                      /* extern */
-M2C_UNK WcmSetPhase(M2C_UNK);               /* extern */
-M2C_UNK WcmNotify(M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
+s32 WcmWmReset();
+s32 WcmSetPhase(s32);
+s32 WcmNotify(s32, s32, s32, s32);
 
-void WcmWmcbEndScan(void *arg0) {
+void WcmWmcbEndScan(void *callback) {
     u16 v;
 
-    v = M2C_FIELD(arg0, u16 *, 2);
+    v = M2C_FIELD(callback, u16 *, 2);
     switch (v) {
         case 0:
             WcmSetPhase(3);

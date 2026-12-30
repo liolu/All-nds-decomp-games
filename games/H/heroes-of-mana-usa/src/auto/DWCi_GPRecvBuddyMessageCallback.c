@@ -1,9 +1,9 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-extern u8 data_ov123_020dd33c[];
-extern u8 data_ov123_020dd344[];
-extern void *data_ov123_020e1728;
+extern u8 kDwcMatchMsgPrefix[];
+extern u8 kDwcMatchMsgTag[];
+extern void *stpDwcCnt;
 
 s32 DWCi_GPRecvBuddyAuthCallback(u8 *, u8 *, s32);
 s32 strlen(u8 *);
@@ -13,7 +13,7 @@ void strncpy(u8 *, u8 *, u32);
 s32 strtoul(u8 *, u8 *, s32);
 void DWCi_MatchGPRecvBuddyMsgCallback(u8 *, u32, u8 *);
 
-void DWCi_GPRecvBuddyMessageCallback(u8 *arg0, u8 *arg1, s32 arg2) {
+void DWCi_GPRecvBuddyMessageCallback(u8 *connection, u8 *message, s32 param) {
     u8 buf[12] = {0};
     u8 *r4;
     u32 r7;
@@ -21,15 +21,15 @@ void DWCi_GPRecvBuddyMessageCallback(u8 *arg0, u8 *arg1, s32 arg2) {
     u8 *p;
     s32 t;
 
-    r4 = *(u8 **) (arg1 + 8);
-    if (DWCi_GPRecvBuddyAuthCallback(arg0, arg1, arg2) != 0) {
+    r4 = *(u8 **) (message + 8);
+    if (DWCi_GPRecvBuddyAuthCallback(connection, message, param) != 0) {
         return;
     }
-    n = strlen(data_ov123_020dd33c);
-    if (memcmp(r4, data_ov123_020dd33c, n) != 0) {
+    n = strlen(kDwcMatchMsgPrefix);
+    if (memcmp(r4, kDwcMatchMsgPrefix, n) != 0) {
         return;
     }
-    r4 = r4 + strlen(data_ov123_020dd33c);
+    r4 += strlen(kDwcMatchMsgPrefix);
     r7 = (u32) strchr(r4, 0x76) - (u32) r4;
     strncpy(buf, r4, r7);
     if (r7 > 0xA) {
@@ -38,11 +38,11 @@ void DWCi_GPRecvBuddyMessageCallback(u8 *arg0, u8 *arg1, s32 arg2) {
     if (strtoul(buf, 0, 0xA) != 3) {
         return;
     }
-    r4 = r4 + (r7 + 1);
-    if (memcmp(r4, data_ov123_020dd344, strlen(data_ov123_020dd344)) != 0) {
+    r4 += r7 + 1;
+    if (memcmp(r4, kDwcMatchMsgTag, strlen(kDwcMatchMsgTag)) != 0) {
         return;
     }
-    p = *(u8 **) &data_ov123_020e1728;
+    p = *(u8 **) &stpDwcCnt;
     t = *(s32 *) (p + 0x24);
     if (t != 5) {
         if (t != 6) {
@@ -52,6 +52,6 @@ void DWCi_GPRecvBuddyMessageCallback(u8 *arg0, u8 *arg1, s32 arg2) {
             return;
         }
     }
-    p = r4 + strlen(data_ov123_020dd344);
-    DWCi_MatchGPRecvBuddyMsgCallback(arg0, *(u32 *) arg1, p);
+    p = r4 + strlen(kDwcMatchMsgTag);
+    DWCi_MatchGPRecvBuddyMsgCallback(connection, *(u32 *) message, p);
 }

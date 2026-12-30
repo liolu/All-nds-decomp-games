@@ -1,5 +1,5 @@
 #include "m2c.h"
 
-s32 Movie_ReadFrameRateField(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x14);
+s32 Movie_ReadFrameRateField(void *decoder) {
+    return M2C_FIELD(decoder, s32 *, 0x14);
 }

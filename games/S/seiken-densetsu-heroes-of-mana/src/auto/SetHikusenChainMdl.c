@@ -18,5 +18,5 @@ void SetHikusenChainMdl(void) {
     rot[1]   = 0;
     rot[2]   = 0;
     m        = AddModel(5, 0, scale, pos, rot, 0, 0, 0);
-    m[2]     = m[2] & ~1;
+    m[2] &= ~1;
 }

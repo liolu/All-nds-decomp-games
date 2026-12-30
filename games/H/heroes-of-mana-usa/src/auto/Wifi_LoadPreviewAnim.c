@@ -1,21 +1,13 @@
 /* compiler: 2.0/sp1p5 -O2,p */
+#include "hwregs.h"
 #include "m2c.h"
+#include "ov122_state.h"
 
 typedef struct {
-    u8 pad0[4];
-    s32 name;
-} G1T;
-typedef struct {
-    u8 pad0[4];
-    u32 flags;
-    u8 pad8[0x9c];
-    s32 a4;
-    s32 a8;
-    s32 ac;
-    s32 b0;
-} G2T;
-extern G1T data_ov122_02061cc0;
-extern G2T data_ov122_02062b24;
+    u8 pad_0[4];
+    s32 previewFile;
+} FilePathTable;
+extern FilePathTable gWifiFilePathTable;
 
 void Wifi_FreePreviewAnim(void);
 void FS_InitFile(void *);
@@ -30,72 +22,72 @@ void VBlankIntrWaitInGame(void);
 void MIi_CpuCopy16(void *, void *, u32);
 void OS_FreeToHeap(s32, s32, void *);
 
-void Wifi_LoadPreviewAnim(s32 idx) {
-    u32 len;
-    u8 fs[0x48];
-    s32 name = data_ov122_02061cc0.name;
-    u32 *buf;
-    u32 *dec;
-    u32 sz;
-    u8 *p;
-    u32 n;
-    void *d;
+void Wifi_LoadPreviewAnim(s32 previewNo) {
+    u32 offset;
+    u8 file[0x48];
+    s32 path = gWifiFilePathTable.previewFile;
+    u32 *packed;
+    u32 *data;
+    u32 size;
+    u8 *src;
+    u32 length;
+    void *dst;
 
     Wifi_FreePreviewAnim();
-    FS_InitFile(fs);
-    FS_OpenFile(fs, name);
-    buf = OS_AllocFromHeap(0, -1, 0x4000);
-    if (buf != 0) {
-        FS_SeekFile(fs, idx * 4, 0);
-        FS_ReadFile(fs, &len, 4);
-        FS_SeekFile(fs, len, 0);
-        FS_ReadFile(fs, buf, 0x4000);
-        sz  = *buf >> 8;
-        dec = OS_AllocFromHeap(0, -1, sz);
-        if (dec != 0) {
-            MI_UncompressLZ8(buf, dec);
-            DC_FlushRange(dec, sz);
+    FS_InitFile(file);
+    FS_OpenFile(file, path);
+    packed = OS_AllocFromHeap(0, -1, 0x4000);
+    if (packed != 0) {
+        FS_SeekFile(file, previewNo * 4, 0);
+        FS_ReadFile(file, &offset, 4);
+        FS_SeekFile(file, offset, 0);
+        FS_ReadFile(file, packed, 0x4000);
+        size = *packed >> 8;
+        data = OS_AllocFromHeap(0, -1, size);
+        if (data != 0) {
+            MI_UncompressLZ8(packed, data);
+            DC_FlushRange(data, size);
             VBlankIntrWaitInGame();
-            n                      = *dec;
-            p                      = (u8 *) dec + 4;
-            d                      = OS_AllocFromHeap(0, -1, n);
-            data_ov122_02062b24.ac = (s32) d;
-            MIi_CpuCopy16(p, d, n);
-            p += n;
-            n = *(u32 *) p;
-            p += 4;
-            d                      = OS_AllocFromHeap(0, -1, n);
-            data_ov122_02062b24.b0 = (s32) d;
-            MIi_CpuCopy16(p, d, n);
-            p += n;
-            n = *(u32 *) p;
-            p += 4;
-            d                      = OS_AllocFromHeap(0, -1, n);
-            data_ov122_02062b24.a4 = (s32) d;
-            MIi_CpuCopy16(p, d, n);
-            p += n;
-            n = *(u32 *) p;
-            p += 4;
-            d                      = OS_AllocFromHeap(0, -1, n);
-            data_ov122_02062b24.a8 = (s32) d;
-            MIi_CpuCopy16(p, d, n);
-            p += n;
-            n = *(u32 *) p;
-            p += 4;
+            length             = *data;
+            src                = (u8 *) data + 4;
+            dst                = OS_AllocFromHeap(0, -1, length);
+            sWifiPreview.anims = dst;
+            MIi_CpuCopy16(src, dst, length);
+            src += length;
+            length = *(u32 *) src;
+            src += 4;
+            dst                 = OS_AllocFromHeap(0, -1, length);
+            sWifiPreview.frames = dst;
+            MIi_CpuCopy16(src, dst, length);
+            src += length;
+            length = *(u32 *) src;
+            src += 4;
+            dst                = OS_AllocFromHeap(0, -1, length);
+            sWifiPreview.cells = dst;
+            MIi_CpuCopy16(src, dst, length);
+            src += length;
+            length = *(u32 *) src;
+            src += 4;
+            dst                = OS_AllocFromHeap(0, -1, length);
+            sWifiPreview.parts = dst;
+            MIi_CpuCopy16(src, dst, length);
+            src += length;
+            length = *(u32 *) src;
+            src += 4;
             {
-                u8 *v = (u8 *) 0x6400000;
-                v += 0x3540;
-                v += 0x8000;
-                MIi_CpuCopy16(p, v, n);
+                u8 *vram = (u8 *) HW_OBJ_VRAM;
+                vram += 0x3540;
+                vram += 0x8000;
+                MIi_CpuCopy16(src, vram, length);
             }
-            p += n;
-            n = *(u32 *) p;
-            p += 4;
-            MIi_CpuCopy16(p, (void *) 0x5000340, n);
-            data_ov122_02062b24.flags |= 0x20000;
-            OS_FreeToHeap(0, -1, dec);
+            src += length;
+            length = *(u32 *) src;
+            src += 4;
+            MIi_CpuCopy16(src, (void *) 0x5000340, length);
+            sWifiPreview.bits_4 |= 0x20000;
+            OS_FreeToHeap(0, -1, data);
         }
-        OS_FreeToHeap(0, -1, buf);
+        OS_FreeToHeap(0, -1, packed);
     }
-    FS_CloseFile(fs);
+    FS_CloseFile(file);
 }

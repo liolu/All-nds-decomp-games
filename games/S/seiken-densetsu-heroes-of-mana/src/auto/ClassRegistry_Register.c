@@ -1,23 +1,35 @@
 #include "m2c.h"
 
-void *ClassRegistry_GetList();                        /* extern */
-extern M2C_UNK data_ov004_020c9428;
+void *ClassRegistry_GetList();
+extern M2C_UNK gClassEntryVtable;
 
-void *ClassRegistry_Register(void *arg0) {
-    void *temp_r0;
+typedef struct ClassEntry {
+    void *vtable;
+    struct ClassEntry *next;
+    s32 unk_8;
+} ClassEntry;
 
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &data_ov004_020c9428;
-    temp_r0                        = ClassRegistry_GetList();
-    if ((s32) M2C_FIELD(temp_r0, s32 *, 0) <= 0) {
-        M2C_FIELD(arg0, void **, 4)    = NULL;
-        M2C_FIELD(arg0, s32 *, 8)      = 0;
-        M2C_FIELD(temp_r0, void **, 4) = arg0;
+typedef struct {
+    s32 count;
+    ClassEntry *head;
+    ClassEntry *tail;
+} ClassList;
+
+void *ClassRegistry_Register(ClassEntry *self) {
+    ClassList *list;
+
+    self->vtable = &gClassEntryVtable;
+    list         = ClassRegistry_GetList();
+    if (list->count <= 0) {
+        self->next  = NULL;
+        self->unk_8 = 0;
+        list->head  = self;
     } else {
-        M2C_FIELD(arg0, void **, 4)                           = (void *) M2C_FIELD(temp_r0, void **, 8);
-        M2C_FIELD(arg0, s32 *, 8)                             = 0;
-        M2C_FIELD(M2C_FIELD(temp_r0, void **, 8), void **, 8) = arg0;
+        self->next        = list->tail;
+        self->unk_8       = 0;
+        list->tail->unk_8 = self;
     }
-    M2C_FIELD(temp_r0, void **, 8) = arg0;
-    M2C_FIELD(temp_r0, s32 *, 0)   = (s32) (M2C_FIELD(temp_r0, s32 *, 0) + 1);
-    return arg0;
+    list->tail = self;
+    list->count += 1;
+    return self;
 }

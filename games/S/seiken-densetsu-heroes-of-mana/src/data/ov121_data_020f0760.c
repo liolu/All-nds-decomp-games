@@ -4,4 +4,4 @@
 extern u8 data_ov121_020f0768[];
 extern u8 data_ov121_020f0778[];
 
-u32 data_ov121_020f0760[2] = {(u32) &data_ov121_020f0778, (u32) &data_ov121_020f0768};
+u32 gWirelessFilePathTable[2] = {(u32) &data_ov121_020f0778, (u32) &data_ov121_020f0768};

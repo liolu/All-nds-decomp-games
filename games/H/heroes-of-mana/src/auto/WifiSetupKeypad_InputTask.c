@@ -1,10 +1,10 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK WifiSetupKeypad_HandleButtons();                      /* extern */
-M2C_UNK WifiSetupKeypad_HandleTouchHold();                      /* extern */
-M2C_UNK WifiSetupKeypad_HandleTouchRelease();                      /* extern */
-M2C_UNK WifiSetupKeypad_HandleTouchPress();                      /* extern */
+s32 WifiSetupKeypad_HandleButtons();
+s32 WifiSetupKeypad_HandleTouchHold();
+s32 WifiSetupKeypad_HandleTouchRelease();
+s32 WifiSetupKeypad_HandleTouchPress();
 
 void WifiSetupKeypad_InputTask(void) {
     WifiSetupKeypad_HandleTouchPress();

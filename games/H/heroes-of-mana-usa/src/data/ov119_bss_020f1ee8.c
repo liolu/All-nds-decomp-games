@@ -3,4 +3,4 @@
 
 u32 data_ov119_020f1ee8[1];
 u32 data_ov119_020f1eec[17];
-u32 data_ov119_020f1f30[21];
+u32 sEventPortraits[21];

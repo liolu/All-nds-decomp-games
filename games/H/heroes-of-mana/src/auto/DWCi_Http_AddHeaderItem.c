@@ -6,32 +6,32 @@ extern void *memmove(void *, const void *, u32);
 extern s32 strlen(char *);
 extern char *strstr(s32, char *);
 extern s32 DWCi_Http_GrowBuffer(u8 *, s32 *, s32);
-extern char data_ov123_020dc1a0[];
-extern char data_ov123_020dc2a8[];
+extern char kDwcHeaderEnd[];
+extern char kDwcHeaderFormat[];
 
-s32 DWCi_Http_AddHeaderItem(u8 *arg0, char *arg1, char *arg2) {
-    s32 temp_r1;
-    s32 temp_r4;
-    s32 temp_r4_2;
-    s32 temp_r9;
-    s8 temp_r9_2;
-    char *temp_r8;
-    char *temp_r0;
-    s32 *temp_r5;
+s32 DWCi_Http_AddHeaderItem(u8 *http, char *label, char *value) {
+    s32 freeSize;
+    s32 valueLen;
+    s32 addLen;
+    s32 formatLen;
+    s8 saved;
+    char *insertPos;
+    char *headerEnd;
+    s32 *buf;
 
-    temp_r5   = (s32 *) (arg0 + 0x19F8);
-    temp_r4   = strlen(arg2);
-    temp_r9   = strlen(data_ov123_020dc2a8);
-    temp_r4_2 = temp_r4 + ((temp_r9 - 4) + strlen(arg1));
-    temp_r1   = temp_r5[2] - temp_r5[1];
-    if ((temp_r4_2 + 1 > temp_r1) && (DWCi_Http_GrowBuffer(arg0, temp_r5, (temp_r4_2 - temp_r1) + 1) == 0)) {
+    buf       = (s32 *) (http + 0x19F8);
+    valueLen  = strlen(value);
+    formatLen = strlen(kDwcHeaderFormat);
+    addLen    = valueLen + ((formatLen - 4) + strlen(label));
+    freeSize  = buf[2] - buf[1];
+    if ((addLen + 1 > freeSize) && (DWCi_Http_GrowBuffer(http, buf, (addLen - freeSize) + 1) == 0)) {
         return 1;
     }
-    temp_r0   = strstr(temp_r5[0], data_ov123_020dc1a0);
-    temp_r8   = temp_r0 + 2;
-    temp_r9_2 = temp_r0[2];
-    memmove(temp_r8 + temp_r4_2, temp_r8, strlen(temp_r8) + 1);
-    temp_r8[OS_SNPrintf(temp_r8, temp_r4_2 + 1, data_ov123_020dc2a8, arg1, arg2)] = temp_r9_2;
-    temp_r5[1]                                                                    = temp_r5[1] + temp_r4_2;
+    headerEnd = strstr(buf[0], kDwcHeaderEnd);
+    insertPos = headerEnd + 2;
+    saved     = headerEnd[2];
+    memmove(insertPos + addLen, insertPos, strlen(insertPos) + 1);
+    insertPos[OS_SNPrintf(insertPos, addLen + 1, kDwcHeaderFormat, label, value)] = saved;
+    buf[1] += addLen;
     return 0;
 }

@@ -1,30 +1,30 @@
 #include "m2c.h"
 
-M2C_UNK Wifi_DrawSpriteNumber(s32, s32, M2C_UNK, M2C_UNK, s32, s32, s32); /* extern */
-M2C_UNK Wifi_DrawSprite(s32, M2C_UNK, s32, s32); /* extern */
+s32 Wifi_DrawSpriteNumber(s32, s32, s32, s32, s32, s32, s32);
+s32 Wifi_DrawSprite(s32, s32, s32, s32);
 
-void Wifi_DrawTimeHms(s32 arg0, M2C_UNK arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
-    s32 var_r8;
+void Wifi_DrawTimeHms(s32 x, s32 y, s32 hours, s32 minutes, s32 seconds, s32 digitBase) {
+    s32 dashAnim;
 
-    if ((arg2 == 0) && (arg3 == 0) && (arg4 == 0)) {
-        if (arg5 == 0xF) {
-            var_r8 = 0x9C;
+    if ((hours == 0) && (minutes == 0) && (seconds == 0)) {
+        if (digitBase == 0xF) {
+            dashAnim = 0x9C;
         } else {
-            var_r8 = 0x9D;
+            dashAnim = 0x9D;
         }
-        Wifi_DrawSprite(arg0, arg1, var_r8, 0);
-        Wifi_DrawSprite(arg0 + 8, arg1, var_r8, 0);
-        Wifi_DrawSprite(arg0 + 0x10, arg1, arg5 + 0xA, 0);
-        Wifi_DrawSprite(arg0 + 0x16, arg1, var_r8, 0);
-        Wifi_DrawSprite(arg0 + 0x1E, arg1, var_r8, 0);
-        Wifi_DrawSprite(arg0 + 0x26, arg1, arg5 + 0xA, 0);
-        Wifi_DrawSprite(arg0 + 0x2C, arg1, var_r8, 0);
-        Wifi_DrawSprite(arg0 + 0x34, arg1, var_r8, 0);
+        Wifi_DrawSprite(x, y, dashAnim, 0);
+        Wifi_DrawSprite(x + 8, y, dashAnim, 0);
+        Wifi_DrawSprite(x + 0x10, y, digitBase + 0xA, 0);
+        Wifi_DrawSprite(x + 0x16, y, dashAnim, 0);
+        Wifi_DrawSprite(x + 0x1E, y, dashAnim, 0);
+        Wifi_DrawSprite(x + 0x26, y, digitBase + 0xA, 0);
+        Wifi_DrawSprite(x + 0x2C, y, dashAnim, 0);
+        Wifi_DrawSprite(x + 0x34, y, dashAnim, 0);
         return;
     }
-    Wifi_DrawSpriteNumber(arg2, arg0, arg1, 2, 0, 0, arg5);
-    Wifi_DrawSprite(arg0 + 0x10, arg1, arg5 + 0xA, 0);
-    Wifi_DrawSpriteNumber(arg3, arg0 + 0x16, arg1, 2, 0, 0, arg5);
-    Wifi_DrawSprite(arg0 + 0x26, arg1, arg5 + 0xA, 0);
-    Wifi_DrawSpriteNumber(arg4, arg0 + 0x2C, arg1, 2, 0, 0, arg5);
+    Wifi_DrawSpriteNumber(hours, x, y, 2, 0, 0, digitBase);
+    Wifi_DrawSprite(x + 0x10, y, digitBase + 0xA, 0);
+    Wifi_DrawSpriteNumber(minutes, x + 0x16, y, 2, 0, 0, digitBase);
+    Wifi_DrawSprite(x + 0x26, y, digitBase + 0xA, 0);
+    Wifi_DrawSpriteNumber(seconds, x + 0x2C, y, 2, 0, 0, digitBase);
 }

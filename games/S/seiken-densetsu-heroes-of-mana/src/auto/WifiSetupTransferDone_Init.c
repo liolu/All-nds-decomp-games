@@ -1,10 +1,10 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK WifiSetup_PrintMessage(M2C_UNK);               /* extern */
-M2C_UNK WifiSetupApp_SetStateFunc(M2C_UNK *);             /* extern */
-M2C_UNK WifiSetupTransferDone_LoadGraphics();                      /* extern */
-extern M2C_UNK WifiSetupTransferDone_FadeIn;
+s32 WifiSetup_PrintMessage(s32);
+s32 WifiSetupApp_SetStateFunc(s32 *);
+s32 WifiSetupTransferDone_LoadGraphics();
+extern s32 WifiSetupTransferDone_FadeIn;
 
 void WifiSetupTransferDone_Init(void) {
     WifiSetupTransferDone_LoadGraphics();

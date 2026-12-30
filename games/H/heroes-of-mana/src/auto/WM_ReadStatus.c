@@ -1,23 +1,23 @@
 #include "m2c.h"
 
-M2C_UNK DC_InvalidateRange(s32, M2C_UNK);
-M2C_UNK MIi_CpuCopyFast(s32, s32, M2C_UNK);
+s32 DC_InvalidateRange(s32, s32);
+s32 MIi_CpuCopyFast(s32, s32, s32);
 void *WMi_GetSystemWork();
 s32 WMi_CheckInitialized();
 
-s32 WM_ReadStatus(s32 arg0) {
-    s32 temp_r0;
-    void *temp_r4;
+s32 WM_ReadStatus(s32 statusBuffer) {
+    s32 result;
+    void *systemWork;
 
-    temp_r4 = WMi_GetSystemWork();
-    temp_r0 = WMi_CheckInitialized();
-    if (temp_r0 != 0) {
-        return temp_r0;
+    systemWork = WMi_GetSystemWork();
+    result     = WMi_CheckInitialized();
+    if (result != 0) {
+        return result;
     }
-    if (arg0 == 0) {
+    if (statusBuffer == 0) {
         return 6;
     }
-    DC_InvalidateRange(M2C_FIELD(temp_r4, s32 *, 4), 0x7C0);
-    MIi_CpuCopyFast(M2C_FIELD(temp_r4, s32 *, 4), arg0, 0x7C0);
+    DC_InvalidateRange(M2C_FIELD(systemWork, s32 *, 4), 0x7C0);
+    MIi_CpuCopyFast(M2C_FIELD(systemWork, s32 *, 4), statusBuffer, 0x7C0);
     return 0;
 }

@@ -3,5 +3,5 @@
 extern M2C_UNK data_02036718;
 
 void MSL_CallUnexpectedHandler(void) {
-    M2C_FIELD(&data_02036718, M2C_UNK(**)(), 4)();
+    M2C_FIELD(&data_02036718, s32(**)(), 4)();
 }

@@ -1,28 +1,20 @@
 /* compiler: 2.0/sp1p5 -profile */
-/* near start: 3 diffs with profile "2.0/sp1p5 -profile" */
+#include "game_state.h"
 #include "m2c.h"
 
-typedef struct {
-    u8 pad[0x20];
-    u32 r0 : 7;
-    u32 f : 1;
-    u32 r1 : 24;
-} G;
-extern G *data_ov000_0204d468;
-
 s32 CheckAreaMapMaskForEnemy(s32 x, s32 y) {
-    G *g = data_ov000_0204d468;
-    s32 r;
-    if (g->f) {
-        r = 1;
+    BattleState *battle = gBattle;
+    s32 visible;
+    if (battle->fogDisabled) {
+        visible = 1;
     } else {
-        s32 k = (x + y * 64) >> 5;
-        u32 w = *(u32 *) ((u8 *) g + k * 4 + 0x540);
-        u32 s = x & 0x1F;
-        r     = 1;
-        if (!((1 << s) & w)) {
-            r = 0;
+        s32 wordNo = (x + y * 64) >> 5;
+        u32 mask   = *(u32 *) ((u8 *) battle + wordNo * 4 + 0x540);
+        u32 bit    = x & 0x1F;
+        visible    = 1;
+        if (!((1 << bit) & mask)) {
+            visible = 0;
         }
     }
-    return r;
+    return visible;
 }

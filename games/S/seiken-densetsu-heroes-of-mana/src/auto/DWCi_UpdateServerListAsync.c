@@ -1,5 +1,6 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
+#include "ov123_state.h"
 
 typedef struct {
     u8 p0[0x15];
@@ -27,17 +28,14 @@ extern u8 data_ov123_020d8c3c;
 extern u8 data_ov123_020d8ce8;
 extern u8 data_ov123_020d8cf4;
 extern s32 data_ov123_020dcdc4;
-typedef struct {
-    u8 pad[12];
-} Ent;
-extern Ent data_ov123_020dcde8[];
+extern GameMatchKey sGameMatchKeys[];
 
-s32 DWCi_UpdateServerListAsync(s32 arg0) {
+s32 DWCi_UpdateServerListAsync(s32 profileId) {
     struct {
         u8 buf[0x100];
         u8 tbl[0xa1];
     } L;
-    s32 r5 = arg0;
+    s32 r5 = profileId;
     s32 n  = 7;
     s32 i;
     s32 r;
@@ -52,7 +50,7 @@ s32 DWCi_UpdateServerListAsync(s32 arg0) {
     L.tbl[6] = 0x36;
     if (DWCi_GetMatchWork()->a15 == 0 || DWCi_GetMatchWork()->a15 == 1) {
         p = &L.tbl[7];
-        q = data_ov123_020dcde8[0].pad;
+        q = sGameMatchKeys[0].keyId_arr;
         for (i = 0; i < 0x9a; i++, q += 12) {
             u8 c = *q;
             if (c != 0) {

@@ -78,11 +78,11 @@ typedef struct {
     void (*fp)(s32 a);
 } EffWork;
 
-extern ShipUI *data_ov109_020e54c0;
-extern GameWork *data_02038538;
-extern u8 data_ov003_020a78c0[];
+extern ShipUI *gShipScreen;
+extern GameWork *gGameData;
+extern u8 gMakeUnitTable[];
 extern u8 data_ov109_020e534c[];
-extern EffWork *data_ov000_0204d468;
+extern EffWork *gBattle;
 
 void Ring_SoundEffect(s32 se);
 void PutOffButton(void);
@@ -137,12 +137,12 @@ s32 LeaveTouchPanelActionInShip(void) {
 
     ret = 0;
     err = 0;
-    switch (data_ov109_020e54c0->id) {
+    switch (gShipScreen->id) {
         case 0xff06:
-            if (data_ov109_020e54c0->page != 0) {
-                data_ov109_020e54c0->page = data_ov109_020e54c0->page - 1;
-                data_ov109_020e54c0->b5   = 3;
-                data_ov109_020e54c0->fe   = 3;
+            if (gShipScreen->page != 0) {
+                gShipScreen->page = gShipScreen->page - 1;
+                gShipScreen->b5   = 3;
+                gShipScreen->fe   = 3;
             }
             Ring_SoundEffect(0x65);
             PutOffButton();
@@ -150,42 +150,42 @@ s32 LeaveTouchPanelActionInShip(void) {
             break;
         case 0xff07:
             n = 6;
-            if (data_ov109_020e54c0->state == 0xe) {
+            if (gShipScreen->state == 0xe) {
                 n = 5;
             }
-            page = data_ov109_020e54c0->page;
-            if (n + page < data_ov109_020e54c0->f364[0]) {
-                data_ov109_020e54c0->page = page + 1;
-                data_ov109_020e54c0->b5   = 2;
-                data_ov109_020e54c0->fe   = 3;
+            page = gShipScreen->page;
+            if (n + page < gShipScreen->f364[0]) {
+                gShipScreen->page = page + 1;
+                gShipScreen->b5   = 2;
+                gShipScreen->fe   = 3;
             }
             Ring_SoundEffect(0x65);
             PutOffButton();
             ret = 1;
             break;
         case 0xff65:
-            if (data_ov109_020e54c0->state == 4) {
+            if (gShipScreen->state == 4) {
                 Ring_SoundEffect(0x66);
-                SetFactoryMakeInWorld(data_ov109_020e54c0->f31, data_ov109_020e54c0->fac - 1);
-                SetUpFactoryData(data_ov109_020e54c0->fac - 1, data_ov109_020e54c0->f31);
+                SetFactoryMakeInWorld(gShipScreen->f31, gShipScreen->fac - 1);
+                SetUpFactoryData(gShipScreen->fac - 1, gShipScreen->f31);
                 changeShisetuPosBoard(ret);
-                data_ov109_020e54c0->f31 = ret;
-                data_ov109_020e54c0->f34 = ret;
-            } else if (data_ov109_020e54c0->state == 0xb) {
+                gShipScreen->f31 = ret;
+                gShipScreen->f34 = ret;
+            } else if (gShipScreen->state == 0xb) {
                 Ring_SoundEffect(0x66);
-                SetCarismaUnitRelifeInWorld(data_ov109_020e54c0->fac - 1, data_ov109_020e54c0->f364[data_ov109_020e54c0->sel]);
+                SetCarismaUnitRelifeInWorld(gShipScreen->fac - 1, gShipScreen->f364[gShipScreen->sel]);
                 PutNowCanMakeUnitKazu();
-            } else if (data_ov109_020e54c0->state == 5 || data_ov109_020e54c0->state == 0xe) {
-                k = GetShisetuNo(data_ov109_020e54c0->fac - 1);
-                if (k != -1 && data_ov003_020a78c0[k] != 0) {
-                    map = &data_02038538->maps[data_ov109_020e54c0->w];
-                    lim = ((LimEnt *) ((u8 *) map + 0x2c0))[data_ov003_020a78c0[k]].lim;
-                    if (lim != 0 && GetNowUnitKazuByUnitType(map, data_ov003_020a78c0[k]) >= lim) {
+            } else if (gShipScreen->state == 5 || gShipScreen->state == 0xe) {
+                k = GetShisetuNo(gShipScreen->fac - 1);
+                if (k != -1 && gMakeUnitTable[k] != 0) {
+                    map = &gGameData->maps[gShipScreen->w];
+                    lim = ((LimEnt *) ((u8 *) map + 0x2c0))[gMakeUnitTable[k]].lim;
+                    if (lim != 0 && GetNowUnitKazuByUnitType(map, gMakeUnitTable[k]) >= lim) {
                         ret = 0x1a;
                     }
                 }
                 if (ret == 0) {
-                    if (GetNowUnitKazu(&data_02038538->maps[data_ov109_020e54c0->w]) >= 0x19) {
+                    if (GetNowUnitKazu(&gGameData->maps[gShipScreen->w]) >= 0x19) {
                         ret = 0x19;
                     }
                 }
@@ -201,12 +201,12 @@ s32 LeaveTouchPanelActionInShip(void) {
                     DeleteUnitStatusInShip();
                     PutOffButton();
                     PutConfirmationInShip(7, ret, 1);
-                    data_ov109_020e54c0->state = 0xd;
-                    ret                        = 1;
-                    data_ov109_020e54c0->f30   = k + 10;
+                    gShipScreen->state = 0xd;
+                    ret                = 1;
+                    gShipScreen->f30   = k + 10;
                     break;
                 }
-                SetUnitMakeInWorld(data_ov109_020e54c0->fac - 1, data_ov109_020e54c0->f33, data_ov109_020e54c0->f34);
+                SetUnitMakeInWorld(gShipScreen->fac - 1, gShipScreen->f33, gShipScreen->f34);
                 Ring_SoundEffect(0x66);
                 PutNowCanMakeUnitKazu();
             }
@@ -218,7 +218,7 @@ s32 LeaveTouchPanelActionInShip(void) {
             DeleteDeleteWinInShip();
             DeleteCancelButtonInShip();
             DeleteUnitStatusInShip();
-            data_ov109_020e54c0->state = 0;
+            gShipScreen->state = 0;
             PutOffButton();
             ret = 1;
             break;
@@ -238,8 +238,8 @@ s32 LeaveTouchPanelActionInShip(void) {
         case 0xff17:
         case 0xff18:
         case 0xff19:
-            ret                      = 1;
-            data_ov109_020e54c0->f31 = data_ov109_020e54c0->id - 0xff0a;
+            ret              = 1;
+            gShipScreen->f31 = gShipScreen->id - 0xff0a;
             break;
         case 0xff26:
         case 0xff27:
@@ -250,8 +250,8 @@ s32 LeaveTouchPanelActionInShip(void) {
         case 0xff2c:
         case 0xff2d:
         case 0xff2e:
-            ret                      = 1;
-            data_ov109_020e54c0->f34 = data_ov109_020e54c0->id - 0xff26;
+            ret              = 1;
+            gShipScreen->f34 = gShipScreen->id - 0xff26;
             break;
         case 0xff1c:
         case 0xff1d:
@@ -261,24 +261,24 @@ s32 LeaveTouchPanelActionInShip(void) {
         case 0xff21:
         case 0xff22:
         case 0xff23:
-            if (data_ov109_020e54c0->sel == 0) {
+            if (gShipScreen->sel == 0) {
                 break;
             }
             Ring_SoundEffect(0x66);
-            data_ov109_020e54c0->f32 = data_ov109_020e54c0->sel - 1;
-            ret                      = 1;
-            data_ov109_020e54c0->f33 = data_ov109_020e54c0->f364[data_ov109_020e54c0->sel];
+            gShipScreen->f32 = gShipScreen->sel - 1;
+            ret              = 1;
+            gShipScreen->f33 = gShipScreen->f364[gShipScreen->sel];
             DeleteIconListWinInShip();
-            if (data_ov109_020e54c0->state != 0xb) {
-                data_ov109_020e54c0->state = 0xe;
+            if (gShipScreen->state != 0xb) {
+                gShipScreen->state = 0xe;
                 PutIconListWinInShip();
                 PutSelUnitKazuIcon();
             }
             break;
         case 0xff6f:
         case 0xff70:
-            data_ov109_020e54c0->state = 1;
-            ret                        = 1;
+            gShipScreen->state = 1;
+            ret                = 1;
             Ring_SoundEffect(0x66);
             break;
         case 0xff01:
@@ -291,13 +291,13 @@ s32 LeaveTouchPanelActionInShip(void) {
             DeleteCancelButtonInShip();
             DeleteShinjuHouseSel();
             DeleteUnitStatusInShip();
-            k = GetShisetuNo(data_ov109_020e54c0->fac - 1);
+            k = GetShisetuNo(gShipScreen->fac - 1);
             if (k != -1) {
                 DeleteCommonIconInShip();
                 PutConfirmationInShip(7, k + 2, 0);
-                data_ov109_020e54c0->state = 7;
+                gShipScreen->state = 7;
             } else {
-                data_ov109_020e54c0->state = 0;
+                gShipScreen->state = 0;
             }
             Ring_SoundEffect(0x66);
             ret = 1;
@@ -314,7 +314,7 @@ s32 LeaveTouchPanelActionInShip(void) {
             DeleteUnitStatusInShip();
             VBlankIntrWaitInGame();
             changeShisetuPosBoard(ret);
-            data_ov109_020e54c0->state = 0;
+            gShipScreen->state = 0;
             Ring_SoundEffect(0x66);
             ret = 1;
             break;
@@ -322,78 +322,77 @@ s32 LeaveTouchPanelActionInShip(void) {
             DeleteShinjuHouseSel();
             DeleteCancelButtonInShip();
             DeleteCommonIconInShip();
-            PutConfirmationInShip(7, data_02038538->maps[data_ov109_020e54c0->w].b17 + 0x11, ret);
-            data_ov109_020e54c0->state = 0xc;
+            PutConfirmationInShip(7, gGameData->maps[gShipScreen->w].b17 + 0x11, ret);
+            gShipScreen->state = 0xc;
             Ring_SoundEffect(0x66);
             ret = 1;
             break;
         case 0xff34:
-            if (data_ov109_020e54c0->state == 0xc) {
-                k = GetShisetuNo(data_ov109_020e54c0->fac - 1);
+            if (gShipScreen->state == 0xc) {
+                k = GetShisetuNo(gShipScreen->fac - 1);
                 if (k == 8) {
-                    SetUpEffectForCreate(data_ov109_020e54c0->fac - 1,
-                                         data_ov109_020e534c[data_02038538->maps[data_ov109_020e54c0->w].ent[k].b17], 2);
-                    data_ov000_0204d468->b27 = data_02038538->maps[data_ov109_020e54c0->w].ent[k].b17 + 1;
-                    if (data_ov000_0204d468->fp != NULL) {
-                        data_ov000_0204d468->fp(data_02038538->maps[data_ov109_020e54c0->w].ent[k].b17);
+                    SetUpEffectForCreate(gShipScreen->fac - 1, data_ov109_020e534c[gGameData->maps[gShipScreen->w].ent[k].b17],
+                                         2);
+                    gBattle->b27 = gGameData->maps[gShipScreen->w].ent[k].b17 + 1;
+                    if (gBattle->fp != NULL) {
+                        gBattle->fp(gGameData->maps[gShipScreen->w].ent[k].b17);
                     }
-                    if (data_ov000_0204d468->b29 && !data_ov000_0204d468->b28) {
-                        TrsGodbeastCallToChild(data_ov000_0204d468->q18, data_ov000_0204d468->b27);
+                    if (gBattle->b29 && !gBattle->b28) {
+                        TrsGodbeastCallToChild(gBattle->q18, gBattle->b27);
                     }
-                    data_ov109_020e54c0->b5 = 0x11;
-                    data_ov109_020e54c0->fe = 0x5a;
-                    if (!data_ov000_0204d468->b29 || !data_ov000_0204d468->b28) {
-                        data_ov000_0204d468->b17 = 1;
+                    gShipScreen->b5 = 0x11;
+                    gShipScreen->fe = 0x5a;
+                    if (!gBattle->b29 || !gBattle->b28) {
+                        gBattle->b17 = 1;
                     }
                 }
-            } else if (data_ov109_020e54c0->state == 7) {
-                DeleteShisetuInShip(data_ov109_020e54c0->w, data_ov109_020e54c0->fac);
+            } else if (gShipScreen->state == 7) {
+                DeleteShisetuInShip(gShipScreen->w, gShipScreen->fac);
             }
         case 0xff35:
             VBlankIntrWaitInGame();
             changeShisetuPosBoard(0);
             DeleteConfirmationInShip();
             PutCommonIconInShip();
-            data_ov109_020e54c0->state = 0;
-            ret                        = 1;
+            gShipScreen->state = 0;
+            ret                = 1;
             Ring_SoundEffect(0x66);
-            if (data_ov109_020e54c0->f30 != 0) {
-                k                        = data_ov109_020e54c0->f30 - 10;
-                data_ov109_020e54c0->f30 = 0;
+            if (gShipScreen->f30 != 0) {
+                k                = gShipScreen->f30 - 10;
+                gShipScreen->f30 = 0;
                 if (k != -1) {
                     DeleteCommonIconInShip();
                     PutConfirmationInShip(7, k + 2, 0);
-                    data_ov109_020e54c0->fac   = data_02038538->maps[data_ov109_020e54c0->w].ent[k].b4 + 1;
-                    data_ov109_020e54c0->state = 7;
+                    gShipScreen->fac   = gGameData->maps[gShipScreen->w].ent[k].b4 + 1;
+                    gShipScreen->state = 7;
                 } else {
-                    data_ov109_020e54c0->state = 0;
+                    gShipScreen->state = 0;
                 }
             }
             break;
         case 0xff64:
             ret = 1;
             Ring_SoundEffect(0x66);
-            if (data_ov109_020e54c0->state != 0) {
+            if (gShipScreen->state != 0) {
                 break;
             }
-            q = GetShisetuNo(data_ov109_020e54c0->fac - 1);
+            q = GetShisetuNo(gShipScreen->fac - 1);
             if (q == -1) {
-                data_ov109_020e54c0->state = 4;
+                gShipScreen->state = 4;
                 PutIconListWinInShip();
                 PutShisetuIcon();
                 PutCancelButtonInShip(0xff6a);
                 break;
             }
-            if (data_02038538->maps[data_ov109_020e54c0->w].ent[q].type == 1 ||
-                data_02038538->maps[data_ov109_020e54c0->w].ent[q].type == 3) {
+            if (gGameData->maps[gShipScreen->w].ent[q].type == 1 || gGameData->maps[gShipScreen->w].ent[q].type == 3) {
                 if (q >= 8) {
-                    q += data_02038538->maps[data_ov109_020e54c0->w].ent[q].b17;
+                    q += gGameData->maps[gShipScreen->w].ent[q].b17;
                 }
                 PutShisetuUnitName(9, q);
                 PutHelpInShip(10, q);
                 PutDeleteWinInShip();
                 PutCancelButtonInShip(0xff6a);
-                data_ov109_020e54c0->state = 6;
+                gShipScreen->state = 6;
                 break;
             }
             switch (q) {
@@ -415,9 +414,9 @@ s32 LeaveTouchPanelActionInShip(void) {
                         DeleteShisetuUnitName();
                         DeleteHelpInShip();
                         PutConfirmationInShip(7, err, 1);
-                        data_ov109_020e54c0->state = 0xd;
-                        ret                        = 1;
-                        data_ov109_020e54c0->f30   = q + 10;
+                        gShipScreen->state = 0xd;
+                        ret                = 1;
+                        gShipScreen->f30   = q + 10;
                         break;
                     }
                     PutShisetuUnitName(9, q);
@@ -425,14 +424,14 @@ s32 LeaveTouchPanelActionInShip(void) {
                     PutListUnitIcon(q);
                     PutDeleteWinInShip();
                     PutCancelButtonInShip(0xff6a);
-                    data_ov109_020e54c0->state = 5;
+                    gShipScreen->state = 5;
                     break;
                 case 4:
                     PutShisetuUnitName(9, 4);
                     PutDeleteWinInShip();
                     PutCancelButtonInShip(0xff6a);
                     PutHelpInShip(10, 4);
-                    data_ov109_020e54c0->state = 0xa;
+                    gShipScreen->state = 0xa;
                     break;
                 case 6:
                     if (checkMakeUnitKazu() == 0) {
@@ -444,9 +443,9 @@ s32 LeaveTouchPanelActionInShip(void) {
                         DeleteShisetuUnitName();
                         DeleteHelpInShip();
                         PutConfirmationInShip(7, err, 1);
-                        data_ov109_020e54c0->state = 0xd;
-                        ret                        = 1;
-                        data_ov109_020e54c0->f30   = q + 10;
+                        gShipScreen->state = 0xd;
+                        ret                = 1;
+                        gShipScreen->f30   = q + 10;
                         break;
                     }
                     PutShisetuUnitName(9, q);
@@ -455,17 +454,17 @@ s32 LeaveTouchPanelActionInShip(void) {
                     PutListRelifeIcon();
                     PutDeleteWinInShip();
                     PutCancelButtonInShip(0xff6a);
-                    data_ov109_020e54c0->state = 0xb;
+                    gShipScreen->state = 0xb;
                     break;
                 case 8:
                     PutShinjuHouseSel();
                     PutCancelButtonInShip(0xff6a);
-                    data_ov109_020e54c0->state = 8;
+                    gShipScreen->state = 8;
                     break;
             }
             break;
     }
-    data_ov109_020e54c0->id  = 0xffff;
-    data_ov109_020e54c0->b10 = 0;
+    gShipScreen->id  = 0xffff;
+    gShipScreen->b10 = 0;
     return ret;
 }

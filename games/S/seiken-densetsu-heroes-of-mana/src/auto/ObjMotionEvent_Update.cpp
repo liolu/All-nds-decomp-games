@@ -5,222 +5,222 @@ struct Fx;
 extern "C" Fx Fx32_DivTo(const Fx &a, s32 b);
 
 struct Fx {
-    s32 v;
+    s32 localDir;
     Fx() {}
     Fx(s32 a) {
-        v = a;
+        localDir = a;
     }
     Fx operator-(Fx b) const {
-        return Fx(v - b.v);
+        return Fx(localDir - b.localDir);
     }
     Fx operator/(s32 b) const {
         return Fx32_DivTo(*this, b);
     }
     Fx operator-() const {
-        return Fx(-v);
+        return Fx(-localDir);
     }
 };
 
-struct V3 {
+struct Vec3fx {
     Fx x;
     Fx y;
     Fx z;
-    V3() {}
-    V3(Fx a, Fx b, Fx c) {
+    Vec3fx() {}
+    Vec3fx(Fx a, Fx b, Fx c) {
         x = a;
         y = b;
         z = c;
     }
-    V3(s32 a, s32 b, s32 c) {
-        x.v = a;
-        y.v = b;
-        z.v = c;
+    Vec3fx(s32 a, s32 b, s32 c) {
+        x.localDir = a;
+        y.localDir = b;
+        z.localDir = c;
     }
-    V3(const V3 &o) :
-        x(o.x),
-        y(o.y),
-        z(o.z) {}
-    V3 operator-(const V3 &b) const {
-        return V3(x - b.x, y - b.y, z - b.z);
+    Vec3fx(const Vec3fx &event) :
+        x(event.x),
+        y(event.y),
+        z(event.z) {}
+    Vec3fx operator-(const Vec3fx &b) const {
+        return Vec3fx(x - b.x, y - b.y, z - b.z);
     }
-    V3 operator/(s32 b) const {
-        return V3(x / b, y / b, z / b);
+    Vec3fx operator/(s32 b) const {
+        return Vec3fx(x / b, y / b, z / b);
     }
-    V3 operator-() const {
-        return V3(-x, -y, -z);
+    Vec3fx operator-() const {
+        return Vec3fx(-x, -y, -z);
     }
 };
 
-struct M {
-    V3 a[3];
+struct Matrix33 {
+    Vec3fx a[3];
 };
 
-struct Col {
+struct Color4 {
     u8 r, g, b, a;
-    Col() {}
+    Color4() {}
 };
 
-struct Desc {
+struct MotionEventData {
     u8 pad[0x24];
-    u8 b24;
+    u8 loop;
     u8 unk_25[0x89 - 0x25];
-    u8 b89;
-    u8 b8a;
-    u8 b8b;
+    u8 billboard;
+    u8 faceDirection;
+    u8 useOrientation;
 };
 
-struct VA {
+struct Model {
     virtual void f0();
     virtual void f1();
-    virtual void f2(const Col &);
+    virtual void SetColor(const Color4 &);
     virtual void f3();
     virtual void f4();
     virtual void f5();
-    virtual void f6(const V3 &);
+    virtual void SetPosition(const Vec3fx &);
     virtual void f7();
-    virtual void f8(const V3 &);
+    virtual void SetRotation(const Vec3fx &);
     virtual void f9();
-    virtual void f10(const V3 &);
+    virtual void SetScale(const Vec3fx &);
     virtual void f11();
     virtual void f12();
     virtual void f13();
     virtual void f14();
     virtual void f15();
-    virtual void f16(const M &);
+    virtual void SetOrientationMtx(const Matrix33 &);
     virtual void f17();
     virtual void f18();
     virtual void f19();
-    virtual void f20();
+    virtual void Update();
 };
 
-struct VC {
+struct TexAnim {
     virtual void f0();
     virtual void f1();
     virtual void f2();
     virtual void f3();
-    virtual void f4();
-    virtual s32 f5();
-    virtual s32 f6();
-    virtual void f7();
+    virtual void Reset();
+    virtual s32 GetFrameCount();
+    virtual s32 GetFrame();
+    virtual void Update();
 };
 
-struct VD {
+struct ColorAnim {
     virtual void f0();
     virtual void f1();
-    virtual Col f2();
+    virtual Color4 GetColor();
     virtual void f3();
     virtual void f4();
     virtual void f5();
-    virtual void f6();
+    virtual void Update();
 };
 
-struct VE {
+struct Motion {
     virtual void f0();
     virtual void f1();
     virtual void f2();
     virtual void f3();
-    virtual void f4();
+    virtual void Update();
 };
 
-struct Obj {
+struct MotionEvent {
     virtual void f0();
     virtual void f1();
     virtual void f2();
     virtual void f3();
     virtual void f4();
     virtual void f5();
-    virtual void *f6();
+    virtual void *GetScene();
     u8 unk_04[0x10];
-    Desc *desc;
-    M m;
-    VA *s3c;
-    VC *s40;
-    VD *s44;
-    VE *s48;
-    V3 pos;
-    void *s58;
-    void *s5c;
+    MotionEventData *data;
+    Matrix33 m;
+    Model *model;
+    TexAnim *texAnim;
+    ColorAnim *colorAnim;
+    Motion *motion;
+    Vec3fx pos;
+    void *glow;
+    void *trail;
 };
 
 extern "C" {
 Fx Fx32_Atan2Deg(Fx x, Fx y, Fx z);
 Fx Fx32_Mul(const Fx &a, Fx b);
-s32 Vec3_Length(const V3 *);
-s32 Vec3_LengthSquaredInt(const V3 *);
-V3 Vec3_Cross(const V3 &a, const V3 &b);
-void Mtx33_Identity(M *);
-void Mtx33_SetRow(M *, s32, const V3 &);
-M Mtx33_Transpose(const M &);
-V3 Mtx33_TransformVec3(const M &, const V3 &);
-V3 SceneCamera_GetRight(s32);
-V3 SceneCamera_GetUp(s32);
-V3 SceneCamera_GetForward(s32);
+s32 Vec3_Length(const Vec3fx *);
+s32 Vec3_LengthSquaredInt(const Vec3fx *);
+Vec3fx Vec3_Cross(const Vec3fx &a, const Vec3fx &b);
+void Mtx33_Identity(Matrix33 *);
+void Mtx33_SetRow(Matrix33 *, s32, const Vec3fx &);
+Matrix33 Mtx33_Transpose(const Matrix33 &);
+Vec3fx Mtx33_TransformVec3(const Matrix33 &, const Vec3fx &);
+Vec3fx SceneCamera_GetRight(s32);
+Vec3fx SceneCamera_GetUp(s32);
+Vec3fx SceneCamera_GetForward(s32);
 s32 BattleScene_GetCamera(void *);
-V3 ObjMotion_GetPosition(VE *);
-V3 ObjMotion_GetRotation(VE *);
-V3 ObjMotion_GetScale(VE *);
+Vec3fx ObjMotion_GetPosition(Motion *);
+Vec3fx ObjMotion_GetRotation(Motion *);
+Vec3fx ObjMotion_GetScale(Motion *);
 void GlowEffect_Update(void *);
 void TrailEffect_Update(void *);
 }
 
-static inline void LookAt(M *m, V3 *d) {
-    s16 s  = Vec3_Length(d);
-    V3 fwd = *d / s;
-    V3 up;
-    up.x.v = 0;
-    up.y.v = 0;
-    up.z.v = 0;
-    if (Fx32_Mul(fwd.y, fwd.y).v < 0xFFF9) {
-        up = -Vec3_Cross(V3(0, 0x10000, 0), fwd);
+static inline void LookAt(Matrix33 *m, Vec3fx *delta) {
+    s16 s      = Vec3_Length(delta);
+    Vec3fx fwd = *delta / s;
+    Vec3fx up;
+    up.x.localDir = 0;
+    up.y.localDir = 0;
+    up.z.localDir = 0;
+    if (Fx32_Mul(fwd.y, fwd.y).localDir < 0xFFF9) {
+        up = -Vec3_Cross(Vec3fx(0, 0x10000, 0), fwd);
     } else {
-        up.x.v = 0x10000;
-        up.y.v = 0;
-        up.z.v = 0;
+        up.x.localDir = 0x10000;
+        up.y.localDir = 0;
+        up.z.localDir = 0;
     }
-    V3 side = Vec3_Cross(up, fwd);
+    Vec3fx side = Vec3_Cross(up, fwd);
     Mtx33_Identity(m);
     Mtx33_SetRow(m, 0, up);
     Mtx33_SetRow(m, 1, fwd);
     Mtx33_SetRow(m, 2, side);
 }
 
-extern "C" void ObjMotionEvent_Update(Obj *o) {
-    o->s3c->f20();
-    o->s40->f7();
-    if (o->s40->f6() >= o->s40->f5() && o->desc->b24 != 0) {
-        o->s40->f4();
+extern "C" void ObjMotionEvent_Update(MotionEvent *event) {
+    event->model->Update();
+    event->texAnim->Update();
+    if (event->texAnim->GetFrame() >= event->texAnim->GetFrameCount() && event->data->loop != 0) {
+        event->texAnim->Reset();
     }
-    o->s44->f6();
-    o->s48->f4();
-    o->s3c->f2(o->s44->f2());
-    V3 pos = ObjMotion_GetPosition(o->s48);
-    V3 d   = pos - o->pos;
-    M rot;
-    V3 v;
-    o->s3c->f6(pos);
-    V3 vel = ObjMotion_GetRotation(o->s48);
-    o->s3c->f8(vel);
-    V3 acc = ObjMotion_GetScale(o->s48);
-    o->s3c->f10(acc);
-    if (o->desc->b8a != 0 && Vec3_LengthSquaredInt(&d) > 0) {
-        if (o->desc->b89 == 0) {
-            M mat;
-            LookAt(&mat, &d);
-            o->s3c->f16(mat);
+    event->colorAnim->Update();
+    event->motion->Update();
+    event->model->SetColor(event->colorAnim->GetColor());
+    Vec3fx pos   = ObjMotion_GetPosition(event->motion);
+    Vec3fx delta = pos - event->pos;
+    Matrix33 cameraRot;
+    Vec3fx localDir;
+    event->model->SetPosition(pos);
+    Vec3fx rotation = ObjMotion_GetRotation(event->motion);
+    event->model->SetRotation(rotation);
+    Vec3fx scale = ObjMotion_GetScale(event->motion);
+    event->model->SetScale(scale);
+    if (event->data->faceDirection != 0 && Vec3_LengthSquaredInt(&delta) > 0) {
+        if (event->data->billboard == 0) {
+            Matrix33 lookMtx;
+            LookAt(&lookMtx, &delta);
+            event->model->SetOrientationMtx(lookMtx);
         } else {
-            Mtx33_Identity(&rot);
-            Mtx33_SetRow(&rot, 0, SceneCamera_GetRight(BattleScene_GetCamera(o->f6())));
-            Mtx33_SetRow(&rot, 1, SceneCamera_GetUp(BattleScene_GetCamera(o->f6())));
-            Mtx33_SetRow(&rot, 2, SceneCamera_GetForward(BattleScene_GetCamera(o->f6())));
-            v      = Mtx33_TransformVec3(rot, d);
-            Fx yaw = Fx32_Atan2Deg(v.x, v.y, v.z) - Fx(0x5A0000);
-            o->s3c->f8(V3(Fx(0), Fx(0), yaw));
+            Mtx33_Identity(&cameraRot);
+            Mtx33_SetRow(&cameraRot, 0, SceneCamera_GetRight(BattleScene_GetCamera(event->GetScene())));
+            Mtx33_SetRow(&cameraRot, 1, SceneCamera_GetUp(BattleScene_GetCamera(event->GetScene())));
+            Mtx33_SetRow(&cameraRot, 2, SceneCamera_GetForward(BattleScene_GetCamera(event->GetScene())));
+            localDir = Mtx33_TransformVec3(cameraRot, delta);
+            Fx yaw   = Fx32_Atan2Deg(localDir.x, localDir.y, localDir.z) - Fx(0x5A0000);
+            event->model->SetRotation(Vec3fx(Fx(0), Fx(0), yaw));
         }
     }
-    o->pos = pos;
-    if (o->desc->b8b != 0) {
-        o->s3c->f16(Mtx33_Transpose(o->m));
+    event->pos = pos;
+    if (event->data->useOrientation != 0) {
+        event->model->SetOrientationMtx(Mtx33_Transpose(event->m));
     }
-    GlowEffect_Update(o->s58);
-    TrailEffect_Update(o->s5c);
+    GlowEffect_Update(event->glow);
+    TrailEffect_Update(event->trail);
 }

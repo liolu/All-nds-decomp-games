@@ -34,7 +34,7 @@ typedef struct {
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern Ov000Intr data_ov000_0204d464;
+extern Ov000Intr gLowLevelWork;
 extern u8 SDK_AUTOLOAD_DTCM_START[];
 void VBlankIntrForMovie(u32);
 void AikyoEffect_TickVBlank(u32);

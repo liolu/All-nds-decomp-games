@@ -1,12 +1,13 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "hwregs.h"
 #include "m2c.h"
 #include "ov000.h"
 #include "ov003.h"
 
 typedef struct {
-    u32 w0;
-    u32 w4;
-} Reg;
+    u32 diffuseAmbient;
+    u32 specularEmission;
+} MaterialColorRegs;
 
 s32 SetPolygonAttributeForGame(u16, s32, s32);
 void Set3DDefaultShininessTable(void);
@@ -14,83 +15,84 @@ void SetImage();
 void SetPalette(s16, s16);
 s32 TexAnimeMove(void *, s32);
 
-s32 SetMaterial(s32 idx, s32 arg1) {
-    s8 v;
-    s32 r5;
-    s32 r7;
-    Ov003Material *m;
-    s32 r;
-    s32 g;
-    s32 t;
-    s32 res;
+s32 SetMaterial(s32 materialNo, s32 param) {
+    s8 alpha;
+    s32 blendMode;
+    s32 polygonMode;
+    Ov003Material *material;
+    s32 red;
+    s32 green;
+    s32 blue;
+    s32 animated;
 
-    m = &data_ov003_020aa924->materials[idx];
-    if (m->alphaMode == 0 && m->alphaAlt == 0) {
+    material = &gCurModelData->materials[materialNo];
+    if (material->alphaMode == 0 && material->alphaAlt == 0) {
         return 0;
     }
-    if (m->alphaMode == 1) {
-        v = 0;
+    if (material->alphaMode == 1) {
+        alpha = 0;
     } else {
-        v = m->alphaAlt;
+        alpha = material->alphaAlt;
     }
-    if (data_ov000_0204d468->flag7a8_1 != 0) {
-        v = 0;
+    if (gBattle->flag7a8_1 != 0) {
+        alpha = 0;
     }
-    if (data_ov003_020aa920->alphaFunc != 0) {
-        v = data_ov003_020a5a0c[data_ov003_020aa920->alphaFunc](arg1, v);
-        if (v == -1) {
+    if (gCurModel->alphaFunc != 0) {
+        alpha = sAlphaFuncs[gCurModel->alphaFunc](param, alpha);
+        if (alpha == -1) {
             return 0;
         }
     }
-    r7 = m->polyMode;
-    if (m->blend == 1) {
-        r5 = 1;
+    polygonMode = material->polyMode;
+    if (material->blend == 1) {
+        blendMode = 1;
     } else {
-        r5 = 0;
+        blendMode = 0;
     }
-    if (data_ov000_0204d468->flag7a8_2 != 0) {
-        r7 = 3;
+    if (gBattle->flag7a8_2 != 0) {
+        polygonMode = 3;
     }
-    if (data_ov003_020aa920->u.x.low4 != 0) {
-        u32 w = data_ov000_0204d468->w464;
-        r5    = 1;
-        if (w & 0x20) {
-            t = ((w >> 2) & 7) + 0x18;
+    if (gCurModel->u.x.low4 != 0) {
+        u32 time  = gBattle->w464;
+        blendMode = 1;
+        if (time & 0x20) {
+            blue = ((time >> 2) & 7) + 0x18;
         } else {
-            t = 0x1F - ((w >> 2) & 7);
+            blue = 0x1F - ((time >> 2) & 7);
         }
-        g = t;
-        r = t;
-        if (data_ov003_020aa920->u.y.b1 != 0) {
-            g = m->color[1];
-            t = m->color[2];
+        green = blue;
+        red   = blue;
+        if (gCurModel->u.y.b1 != 0) {
+            green = material->color[1];
+            blue  = material->color[2];
         }
-        if (data_ov003_020aa920->u.y.b2 != 0) {
-            r = m->color[0];
-            t = m->color[2];
+        if (gCurModel->u.y.b2 != 0) {
+            red  = material->color[0];
+            blue = material->color[2];
         }
-        if (data_ov003_020aa920->u.y.b3 != 0) {
-            r = m->color[0];
-            g = m->color[1];
+        if (gCurModel->u.y.b3 != 0) {
+            red   = material->color[0];
+            green = material->color[1];
         }
-        ((volatile Reg *) 0x040004C0)->w0 = (u16) (r | (g << 5) | (t << 10)) | 0x8000;
-        ((volatile Reg *) 0x040004C0)->w4 = 0;
+        ((volatile MaterialColorRegs *) REG_DIF_AMB_ADDR)->diffuseAmbient = (u16) (red | (green << 5) | (blue << 10)) | 0x8000;
+        ((volatile MaterialColorRegs *) REG_DIF_AMB_ADDR)->specularEmission = 0;
         Set3DDefaultShininessTable();
     } else {
-        u16 hi                            = m->color[3] | (m->color[4] << 5) | (m->color[5] << 10);
-        u16 lo                            = m->color[0] | (m->color[1] << 5) | (m->color[2] << 10);
-        ((volatile Reg *) 0x040004C0)->w0 = lo | (hi << 16) | 0x8000;
-        ((volatile Reg *) 0x040004C0)->w4 = (u16) (m->color[6] | (m->color[7] << 5) | (m->color[8] << 10));
+        u16 ambient = material->color[3] | (material->color[4] << 5) | (material->color[5] << 10);
+        u16 diffuse = material->color[0] | (material->color[1] << 5) | (material->color[2] << 10);
+        ((volatile MaterialColorRegs *) REG_DIF_AMB_ADDR)->diffuseAmbient = diffuse | (ambient << 16) | 0x8000;
+        ((volatile MaterialColorRegs *) REG_DIF_AMB_ADDR)->specularEmission =
+            (u16) (material->color[6] | (material->color[7] << 5) | (material->color[8] << 10));
     }
-    SetPolygonAttributeForGame(r5, r7, v);
-    if (m->pal >= 0) {
-        res = 0;
-        if (data_ov003_020aa924->texAnime != NULL) {
-            res = TexAnimeMove(data_ov003_020aa924->texAnime, idx);
+    SetPolygonAttributeForGame(blendMode, polygonMode, alpha);
+    if (material->pal >= 0) {
+        animated = 0;
+        if (gCurModelData->texAnime != NULL) {
+            animated = TexAnimeMove(gCurModelData->texAnime, materialNo);
         }
-        if (res == 0) {
-            SetImage(m->img, idx);
-            SetPalette(m->img, m->pal);
+        if (animated == 0) {
+            SetImage(material->img, materialNo);
+            SetPalette(material->img, material->pal);
         }
     } else {
         SetImage(-1, 0);

@@ -1,12 +1,10 @@
 /* compiler: 1.2/sp3 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-extern void *data_02038538;
+void SystemHelpMessageMaxSet(s32 messageCount) {
+    SaveWork *save2;
 
-void SystemHelpMessageMaxSet(s32 arg0) {
-    void *temp_r0;
-
-    temp_r0 = M2C_FIELD(data_02038538, void **, 0x2C);
-    M2C_FIELD(temp_r0, s32 *, 0x108C) =
-        (s32) ((M2C_FIELD(temp_r0, s32 *, 0x108C) & 0xFFE01FFF) | ((u32) (arg0 << 0x18) >> 0xB));
+    save2          = (void *) gGameData->save;
+    save2->options = (save2->options & 0xFFE01FFF) | ((u32) (messageCount << 0x18) >> 0xB);
 }

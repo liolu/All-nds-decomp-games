@@ -1,10 +1,10 @@
 #include "m2c.h"
 
-M2C_UNK MSL_OperatorDelete(s32);                         /* extern */
-M2C_UNK TexturePalette_DestructBase();                      /* extern */
+s32 MSL_OperatorDelete(s32);
+s32 TexturePalette_DestructBase();
 
-s32 Palette16_DeleteDtor(s32 arg0) {
+s32 Palette16_DeleteDtor(s32 self) {
     TexturePalette_DestructBase();
-    MSL_OperatorDelete(arg0);
-    return arg0;
+    MSL_OperatorDelete(self);
+    return self;
 }

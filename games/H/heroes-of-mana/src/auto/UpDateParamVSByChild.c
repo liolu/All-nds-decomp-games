@@ -1,41 +1,25 @@
 /* compiler: 2.0/sp1p5 -flag no-opt_propagation -profile */
+#include "game_state.h"
 #include "m2c.h"
+#include "ov121_state.h"
 
-typedef struct {
-    u8 pad[0xb4];
-    u32 flags;
-} VSParam;
-typedef struct {
-    u8 v0;
-    u8 v1;
-    u8 v2;
-    u8 pad[0x25];
-    u8 v28;
-    u8 pad29;
-    u8 v2a;
-} VSSrc;
-typedef struct {
-    s16 a;
-    u8 pad[6];
-    s32 c;
-} VSState;
-extern s32 data_ov000_02051540;
-extern VSSrc data_ov003_020b532c;
-extern VSState data_ov121_020f5cac;
-extern VSParam data_ov121_020f5d60;
+extern s32 gWirelessActive;
+extern VsSettings gVsSettings;
+extern WirelessSettings sWirelessSettings;
+extern WirelessPlayers sWirelessPlayers;
 
 void UpDateParamVSByChild(void) {
-    VSParam *p;
+    WirelessPlayers *p;
     u32 f;
 
-    if (data_ov000_02051540 != 0) {
-        p                     = &data_ov121_020f5d60;
-        f                     = p->flags;
-        f                     = (f & ~0x3c00) | ((u32) (data_ov003_020b532c.v1 << 28) >> 18);
-        data_ov121_020f5cac.a = data_ov003_020b532c.v0;
-        p->flags              = (f & ~0x3c0000) | ((u32) (data_ov003_020b532c.v2 << 28) >> 10);
-        p->flags              = (p->flags & ~0x2) | ((u32) (data_ov003_020b532c.v2a << 31) >> 30);
-        p->flags              = (p->flags & ~0x3c000) | ((u32) (data_ov003_020b532c.v28 << 28) >> 14);
-        data_ov121_020f5cac.c = 1;
+    if (gWirelessActive != 0) {
+        p                       = &sWirelessPlayers;
+        f                       = p->bits_B4;
+        f                       = (f & ~0x3c00) | ((u32) (gVsSettings.timeLimitNo << 28) >> 18);
+        sWirelessSettings.unk_0 = gVsSettings.mapNo;
+        p->bits_B4              = (f & ~0x3c0000) | ((u32) (gVsSettings.unk_2 << 28) >> 10);
+        p->bits_B4              = (p->bits_B4 & ~0x2) | ((u32) (gVsSettings.leaderChoice2 << 31) >> 30);
+        p->bits_B4              = (p->bits_B4 & ~0x3c000) | ((u32) (gVsSettings.spiritNo2 << 28) >> 14);
+        sWirelessSettings.dirty = 1;
     }
 }

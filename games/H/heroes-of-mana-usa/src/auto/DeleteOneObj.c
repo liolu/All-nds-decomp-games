@@ -5,27 +5,27 @@ void DeleteAob2Data(void *);
 void DeletePalDataFromVram(void *);
 void OS_FreeToHeap(int, int, void *);
 
-typedef struct O {
-    u8 p0[0xc];
-    u32 lo : 21;
-    u32 nopal : 1;
-    u32 hi : 10;
-    u8 data[0x68];
-    int *link;
-    struct O *next;
-} O;
+typedef struct IconObj {
+    u8 unk_0[0xc];
+    u32 unk_C_0 : 21;
+    u32 sharedPalette : 1;
+    u32 unk_C_22 : 10;
+    u8 aob2Data[0x68];
+    int *owner;
+    struct IconObj *next;
+} IconObj;
 
-void DeleteOneObj(O **pp) {
-    O *o = *pp;
-    *pp  = o->next;
-    DeleteAob2Data(o->data);
-    if (o->link != 0) {
-        *o->link = 0;
+void DeleteOneObj(IconObj **link) {
+    IconObj *icon = *link;
+    *link         = icon->next;
+    DeleteAob2Data(icon->aob2Data);
+    if (icon->owner != 0) {
+        *icon->owner = 0;
     }
-    if (o->nopal == 0) {
-        DeletePalDataFromVram(o->data);
+    if (icon->sharedPalette == 0) {
+        DeletePalDataFromVram(icon->aob2Data);
     }
-    if (o != 0) {
-        OS_FreeToHeap(0, -1, o);
+    if (icon != 0) {
+        OS_FreeToHeap(0, -1, icon);
     }
 }

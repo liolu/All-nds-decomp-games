@@ -48,13 +48,13 @@ struct Obj : VO {
     Pos pos;
 };
 extern "C" {
-extern char data_ov123_020da108[];
+extern char sStreamReaderVtable[];
 void WifiSetupStream_InitReader(Res *r, Req *q);
 void MSL_OperatorDeleteArray(void *p);
 
 int WifiSetupProfile_ParseBuffer(Obj *o) {
     Res res;
-    Req req(data_ov123_020da108, o->x588, o->x584);
+    Req req(sStreamReaderVtable, o->x588, o->x584);
     WifiSetupStream_InitReader(&res, &req);
     o->apply(&res);
     o->pos = o->getPos();

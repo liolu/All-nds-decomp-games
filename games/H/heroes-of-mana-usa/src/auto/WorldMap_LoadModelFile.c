@@ -1,83 +1,70 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
+#include "ov111_state.h"
 
 typedef struct {
     u8 p[0x48];
 } FSFile;
 
 typedef struct {
-    u16 f0;
-    u16 f2;
-    u16 f4;
-    u16 f6;
+    u16 format;
+    u16 width;
+    u16 height;
+    u16 useColor0;
     u32 size;
-    u32 addr;
-} Tex;
+    u32 vramAddr;
+} ModelTexture;
 
 typedef struct {
     u32 size;
-    u32 pos;
-} Pal;
+    u32 vramAddr;
+} ModelPalette;
 
 typedef struct {
     u32 *data;
     u32 size;
-} Blk;
+} DisplayList;
 
 typedef struct {
     s8 c[17];
-} Name;
+} ModelMaterial;
 
 typedef struct {
     u8 id;
-    u8 b[6];
+    u8 links[6];
     u8 pad7;
-    u16 h[3];
+    u16 rot[3];
     u16 pade;
-    u32 w[6];
-} Ent;
+    u32 scaleTrans[6];
+} ModelNode;
 
 typedef struct {
     u32 loaded : 1;
     u32 r1 : 31;
-    u32 f4;
-    u32 f8;
-    u32 fc;
-    u32 f10;
-    s32 n14;
-    u32 *p18;
-    s32 n1c;
-    Tex *p20;
-    s32 n24;
-    Pal *p28;
-    s32 n2c;
-    Blk *p30;
-    s32 n34;
-    Name *p38;
-    s32 n3c;
-    Ent *p40;
-    s32 n44;
-    u32 *p48;
-} Data;
+    u32 unk_4;
+    u32 unk_8;
+    u32 unk_C;
+    u32 unk_10;
+    s32 matrixCount;
+    u32 *matrixNodeIds;
+    s32 textureCount;
+    ModelTexture *textures;
+    s32 paletteCount;
+    ModelPalette *palettes;
+    s32 displayListCount;
+    DisplayList *displayLists;
+    s32 materialCount;
+    ModelMaterial *materials;
+    s32 nodeCount;
+    ModelNode *nodes;
+    s32 meshIndexCount;
+    u32 *meshIndices;
+} ModelFile;
 
-typedef struct {
-    u16 a[0x100];
-    u16 b[0x100];
-    u32 f400;
-    u32 dirty : 1;
-    u32 r1 : 31;
-    u8 p408[8];
-} PalSlot;
-
-typedef struct {
-    u8 p0[0x1040];
-    PalSlot slot[1];
-} PalBuf;
-
-extern char *data_ov111_020ebf84[];
-extern u32 data_ov111_020f1378;
-extern u32 data_ov111_020f1380;
-extern PalBuf *data_ov111_020ec184;
+extern char *gWorldMapModelPathTable[];
+extern u32 sWorldMapTextureVramOffset;
+extern u32 sWorldMapPaletteVramOffset;
+extern WorldMapPaletteWork *sWorldMapPalettes;
 
 void FS_InitFile(FSFile *);
 s32 FS_OpenFile(FSFile *, char *);
@@ -93,234 +80,238 @@ void OS_FreeToHeap(s32, s32, void *);
 void FS_SeekFile(FSFile *, s32, s32);
 void FS_CloseFile(FSFile *);
 
-void WorldMap_LoadModelFile(s32 idx, Data *d) {
+void WorldMap_LoadModelFile(s32 modelNo, ModelFile *model) {
     FSFile file;
-    s8 buf[20];
-    u32 w;
-    u16 h;
-    u8 b;
+    s8 record[20];
+    u32 word;
+    u16 half;
+    u8 byte;
     s32 i;
     s32 j;
     char *path;
-    void *p;
+    void *pixels;
 
-    path = data_ov111_020ebf84[idx];
+    path = gWorldMapModelPathTable[modelNo];
     FS_InitFile(&file);
     if (FS_OpenFile(&file, path) == 0) {
         return;
     }
-    d->loaded = 1;
-    FS_ReadFile(&file, &w, 4);
-    DC_FlushRange(&w, 4);
-    d->f4 = w;
-    FS_ReadFile(&file, &w, 4);
-    DC_FlushRange(&w, 4);
-    d->f8 = w;
-    FS_ReadFile(&file, &w, 4);
-    DC_FlushRange(&w, 4);
-    d->fc = w;
-    FS_ReadFile(&file, &w, 4);
-    DC_FlushRange(&w, 4);
-    d->f10 = w;
-    FS_ReadFile(&file, &w, 4);
-    DC_FlushRange(&w, 4);
-    d->n14 = w;
-    if (d->n14 != 0) {
-        d->p18 = OS_AllocFromHeap(0, -1, d->n14 << 2);
+    model->loaded = 1;
+    FS_ReadFile(&file, &word, 4);
+    DC_FlushRange(&word, 4);
+    model->unk_4 = word;
+    FS_ReadFile(&file, &word, 4);
+    DC_FlushRange(&word, 4);
+    model->unk_8 = word;
+    FS_ReadFile(&file, &word, 4);
+    DC_FlushRange(&word, 4);
+    model->unk_C = word;
+    FS_ReadFile(&file, &word, 4);
+    DC_FlushRange(&word, 4);
+    model->unk_10 = word;
+    FS_ReadFile(&file, &word, 4);
+    DC_FlushRange(&word, 4);
+    model->matrixCount = word;
+    if (model->matrixCount != 0) {
+        model->matrixNodeIds = OS_AllocFromHeap(0, -1, model->matrixCount << 2);
     }
-    for (i = 0; i < d->n14; i++) {
-        FS_ReadFile(&file, &w, 4);
-        DC_FlushRange(&w, 4);
-        d->p18[i] = w;
+    for (i = 0; i < model->matrixCount; i++) {
+        FS_ReadFile(&file, &word, 4);
+        DC_FlushRange(&word, 4);
+        model->matrixNodeIds[i] = word;
     }
 
-    FS_ReadFile(&file, &w, 4);
-    DC_FlushRange(&w, 4);
-    d->n1c = w;
-    if (d->n1c != 0) {
-        d->p20 = OS_AllocFromHeap(0, -1, d->n1c << 4);
-        MIi_CpuClear16(0, d->p20, d->n1c << 4);
+    FS_ReadFile(&file, &word, 4);
+    DC_FlushRange(&word, 4);
+    model->textureCount = word;
+    if (model->textureCount != 0) {
+        model->textures = OS_AllocFromHeap(0, -1, model->textureCount << 4);
+        MIi_CpuClear16(0, model->textures, model->textureCount << 4);
     } else {
-        FS_ReadFile(&file, &w, 4);
-        FS_ReadFile(&file, &w, 4);
-        FS_ReadFile(&file, &w, 4);
+        FS_ReadFile(&file, &word, 4);
+        FS_ReadFile(&file, &word, 4);
+        FS_ReadFile(&file, &word, 4);
     }
-    for (i = 0; i < d->n1c; i++) {
-        FS_ReadFile(&file, &w, 4);
-        DC_FlushRange(&w, 4);
-        d->p20[i].size = w;
-        FS_ReadFile(&file, &h, 2);
-        DC_FlushRange(&h, 2);
-        d->p20[i].f0 = h;
-        FS_ReadFile(&file, &h, 2);
-        DC_FlushRange(&h, 2);
-        d->p20[i].f6 = h;
-        FS_ReadFile(&file, &h, 2);
-        DC_FlushRange(&h, 2);
-        d->p20[i].f2 = h;
-        FS_ReadFile(&file, &h, 2);
-        DC_FlushRange(&h, 2);
-        d->p20[i].f4        = h;
-        d->p20[i].addr      = data_ov111_020f1378;
-        data_ov111_020f1378 = data_ov111_020f1378 + d->p20[i].size;
+    for (i = 0; i < model->textureCount; i++) {
+        FS_ReadFile(&file, &word, 4);
+        DC_FlushRange(&word, 4);
+        model->textures[i].size = word;
+        FS_ReadFile(&file, &half, 2);
+        DC_FlushRange(&half, 2);
+        model->textures[i].format = half;
+        FS_ReadFile(&file, &half, 2);
+        DC_FlushRange(&half, 2);
+        model->textures[i].useColor0 = half;
+        FS_ReadFile(&file, &half, 2);
+        DC_FlushRange(&half, 2);
+        model->textures[i].width = half;
+        FS_ReadFile(&file, &half, 2);
+        DC_FlushRange(&half, 2);
+        model->textures[i].height   = half;
+        model->textures[i].vramAddr = sWorldMapTextureVramOffset;
+        sWorldMapTextureVramOffset += model->textures[i].size;
     }
-    for (i = 0; i < d->n1c; i++) {
+    for (i = 0; i < model->textureCount; i++) {
         GX_BeginLoadTex();
-        p = OS_AllocFromHeap(0, -1, d->p20[i].size);
-        FS_ReadFile(&file, p, d->p20[i].size);
-        DC_FlushRange(p, d->p20[i].size);
-        GX_LoadTex(p, d->p20[i].addr, d->p20[i].size);
+        pixels = OS_AllocFromHeap(0, -1, model->textures[i].size);
+        FS_ReadFile(&file, pixels, model->textures[i].size);
+        DC_FlushRange(pixels, model->textures[i].size);
+        GX_LoadTex(pixels, model->textures[i].vramAddr, model->textures[i].size);
         GX_EndLoadTex();
-        OS_FreeToHeap(0, -1, p);
+        OS_FreeToHeap(0, -1, pixels);
     }
 
-    FS_ReadFile(&file, &w, 4);
-    DC_FlushRange(&w, 4);
-    d->n24 = w;
-    if (d->n24 != 0) {
-        d->p28 = OS_AllocFromHeap(0, -1, d->n24 << 3);
-        MIi_CpuClear16(0, d->p28, d->n24 << 3);
+    FS_ReadFile(&file, &word, 4);
+    DC_FlushRange(&word, 4);
+    model->paletteCount = word;
+    if (model->paletteCount != 0) {
+        model->palettes = OS_AllocFromHeap(0, -1, model->paletteCount << 3);
+        MIi_CpuClear16(0, model->palettes, model->paletteCount << 3);
     } else {
-        FS_ReadFile(&file, &w, 4);
-        DC_FlushRange(&w, 4);
+        FS_ReadFile(&file, &word, 4);
+        DC_FlushRange(&word, 4);
     }
-    for (i = 0; i < d->n24; i++) {
-        FS_ReadFile(&file, &w, 4);
-        DC_FlushRange(&w, 4);
-        d->p28[i].size = w;
+    for (i = 0; i < model->paletteCount; i++) {
+        FS_ReadFile(&file, &word, 4);
+        DC_FlushRange(&word, 4);
+        model->palettes[i].size = word;
     }
-    for (i = 0; i < d->n24; i++) {
-        d->p28[i].pos = data_ov111_020f1380;
-        FS_ReadFile(&file, &data_ov111_020ec184->slot[data_ov111_020f1380 >> 9].b[(data_ov111_020f1380 & 0x1FF) / 2],
-                    d->p28[i].size);
-        DC_FlushRange(&data_ov111_020ec184->slot[data_ov111_020f1380 >> 9].b[(data_ov111_020f1380 & 0x1FF) / 2],
-                      d->p28[i].size);
-        MIi_CpuCopy16(&data_ov111_020ec184->slot[data_ov111_020f1380 >> 9].b[(data_ov111_020f1380 & 0x1FF) / 2],
-                      &data_ov111_020ec184->slot[data_ov111_020f1380 >> 9].a[(data_ov111_020f1380 & 0x1FF) / 2],
-                      d->p28[i].size);
-        data_ov111_020ec184->slot[data_ov111_020f1380 >> 9].dirty = 1;
-        data_ov111_020f1380                                       = data_ov111_020f1380 + d->p28[i].size;
-        if (d->p28[i].size == 8) {
-            data_ov111_020f1380 = data_ov111_020f1380 + 8;
+    for (i = 0; i < model->paletteCount; i++) {
+        model->palettes[i].vramAddr = sWorldMapPaletteVramOffset;
+        FS_ReadFile(
+            &file,
+            &sWorldMapPalettes->slot[sWorldMapPaletteVramOffset >> 9].srcColors[(sWorldMapPaletteVramOffset & 0x1FF) / 2],
+            model->palettes[i].size);
+        DC_FlushRange(
+            &sWorldMapPalettes->slot[sWorldMapPaletteVramOffset >> 9].srcColors[(sWorldMapPaletteVramOffset & 0x1FF) / 2],
+            model->palettes[i].size);
+        MIi_CpuCopy16(
+            &sWorldMapPalettes->slot[sWorldMapPaletteVramOffset >> 9].srcColors[(sWorldMapPaletteVramOffset & 0x1FF) / 2],
+            &sWorldMapPalettes->slot[sWorldMapPaletteVramOffset >> 9].colors[(sWorldMapPaletteVramOffset & 0x1FF) / 2],
+            model->palettes[i].size);
+        sWorldMapPalettes->slot[sWorldMapPaletteVramOffset >> 9].dirty = 1;
+        sWorldMapPaletteVramOffset += model->palettes[i].size;
+        if (model->palettes[i].size == 8) {
+            sWorldMapPaletteVramOffset += 8;
         }
     }
 
-    FS_ReadFile(&file, &w, 4);
-    DC_FlushRange(&w, 4);
-    d->n2c = w;
-    if (d->n2c != 0) {
-        d->p30 = OS_AllocFromHeap(0, -1, d->n2c << 3);
-        MIi_CpuClear16(0, d->p30, d->n2c << 3);
+    FS_ReadFile(&file, &word, 4);
+    DC_FlushRange(&word, 4);
+    model->displayListCount = word;
+    if (model->displayListCount != 0) {
+        model->displayLists = OS_AllocFromHeap(0, -1, model->displayListCount << 3);
+        MIi_CpuClear16(0, model->displayLists, model->displayListCount << 3);
     }
-    for (i = 0; i < d->n2c; i++) {
-        FS_ReadFile(&file, &w, 4);
-        DC_FlushRange(&w, 4);
-        d->p30[i].size = w;
+    for (i = 0; i < model->displayListCount; i++) {
+        FS_ReadFile(&file, &word, 4);
+        DC_FlushRange(&word, 4);
+        model->displayLists[i].size = word;
     }
-    for (i = 0; i < d->n2c; i++) {
-        d->p30[i].data = OS_AllocFromHeap(0, -1, d->p30[i].size << 2);
-        FS_ReadFile(&file, d->p30[i].data, d->p30[i].size << 2);
-        DC_FlushRange(d->p30[i].data, d->p30[i].size << 2);
-        d->p30[i].size = d->p30[i].size << 2;
+    for (i = 0; i < model->displayListCount; i++) {
+        model->displayLists[i].data = OS_AllocFromHeap(0, -1, model->displayLists[i].size << 2);
+        FS_ReadFile(&file, model->displayLists[i].data, model->displayLists[i].size << 2);
+        DC_FlushRange(model->displayLists[i].data, model->displayLists[i].size << 2);
+        model->displayLists[i].size = model->displayLists[i].size << 2;
     }
 
-    FS_ReadFile(&file, &w, 4);
-    DC_FlushRange(&w, 4);
-    d->n34 = w;
-    if (d->n34 != 0) {
-        d->p38 = OS_AllocFromHeap(0, -1, d->n34 * 17);
-        MIi_CpuClear16(0, d->p38, d->n34 * 17);
+    FS_ReadFile(&file, &word, 4);
+    DC_FlushRange(&word, 4);
+    model->materialCount = word;
+    if (model->materialCount != 0) {
+        model->materials = OS_AllocFromHeap(0, -1, model->materialCount * 17);
+        MIi_CpuClear16(0, model->materials, model->materialCount * 17);
     } else {
         FS_SeekFile(&file, 0x14, 1);
     }
-    for (i = 0; i < d->n34; i++) {
-        FS_ReadFile(&file, buf, 0x14);
-        DC_FlushRange(buf, 0x14);
-        d->p38[i].c[0]  = buf[0];
-        d->p38[i].c[1]  = buf[1];
-        d->p38[i].c[2]  = buf[2];
-        d->p38[i].c[3]  = buf[3];
-        d->p38[i].c[4]  = buf[4];
-        d->p38[i].c[5]  = buf[5];
-        d->p38[i].c[6]  = buf[6];
-        d->p38[i].c[7]  = buf[7];
-        d->p38[i].c[8]  = buf[8];
-        d->p38[i].c[9]  = buf[9];
-        d->p38[i].c[10] = buf[10];
-        d->p38[i].c[11] = buf[11];
-        d->p38[i].c[12] = buf[12];
-        d->p38[i].c[13] = buf[13];
-        d->p38[i].c[14] = buf[14];
-        d->p38[i].c[15] = buf[15];
-        d->p38[i].c[16] = buf[16];
+    for (i = 0; i < model->materialCount; i++) {
+        FS_ReadFile(&file, record, 0x14);
+        DC_FlushRange(record, 0x14);
+        model->materials[i].c[0]  = record[0];
+        model->materials[i].c[1]  = record[1];
+        model->materials[i].c[2]  = record[2];
+        model->materials[i].c[3]  = record[3];
+        model->materials[i].c[4]  = record[4];
+        model->materials[i].c[5]  = record[5];
+        model->materials[i].c[6]  = record[6];
+        model->materials[i].c[7]  = record[7];
+        model->materials[i].c[8]  = record[8];
+        model->materials[i].c[9]  = record[9];
+        model->materials[i].c[10] = record[10];
+        model->materials[i].c[11] = record[11];
+        model->materials[i].c[12] = record[12];
+        model->materials[i].c[13] = record[13];
+        model->materials[i].c[14] = record[14];
+        model->materials[i].c[15] = record[15];
+        model->materials[i].c[16] = record[16];
     }
 
-    FS_ReadFile(&file, &w, 4);
-    DC_FlushRange(&w, 4);
-    d->n3c = w;
-    if (d->n3c != 0) {
-        d->p40 = OS_AllocFromHeap(0, -1, d->n3c * 0x28);
-        MIi_CpuClear16(0, d->p40, d->n3c * 0x28);
+    FS_ReadFile(&file, &word, 4);
+    DC_FlushRange(&word, 4);
+    model->nodeCount = word;
+    if (model->nodeCount != 0) {
+        model->nodes = OS_AllocFromHeap(0, -1, model->nodeCount * 0x28);
+        MIi_CpuClear16(0, model->nodes, model->nodeCount * 0x28);
     }
-    for (i = 0; i < d->n3c; i++) {
-        d->p40[i].id = i;
-        FS_ReadFile(&file, &b, 1);
-        DC_FlushRange(&b, 1);
-        d->p40[i].b[0] = b;
-        FS_ReadFile(&file, &b, 1);
-        DC_FlushRange(&b, 1);
-        d->p40[i].b[1] = b;
-        FS_ReadFile(&file, &b, 1);
-        DC_FlushRange(&b, 1);
-        d->p40[i].b[2] = b;
-        FS_ReadFile(&file, &b, 1);
-        DC_FlushRange(&b, 1);
-        d->p40[i].b[3] = b;
-        FS_ReadFile(&file, &b, 1);
-        DC_FlushRange(&b, 1);
-        d->p40[i].b[4] = b;
-        FS_ReadFile(&file, &b, 1);
-        DC_FlushRange(&b, 1);
-        d->p40[i].b[5] = b;
-        FS_ReadFile(&file, &h, 2);
-        DC_FlushRange(&h, 2);
-        d->p40[i].h[0] = h;
-        FS_ReadFile(&file, &h, 2);
-        DC_FlushRange(&h, 2);
-        d->p40[i].h[1] = h;
-        FS_ReadFile(&file, &h, 2);
-        DC_FlushRange(&h, 2);
-        d->p40[i].h[2] = h;
-        FS_ReadFile(&file, &w, 4);
-        DC_FlushRange(&w, 4);
-        d->p40[i].w[0] = w;
-        FS_ReadFile(&file, &w, 4);
-        DC_FlushRange(&w, 4);
-        d->p40[i].w[1] = w;
-        FS_ReadFile(&file, &w, 4);
-        DC_FlushRange(&w, 4);
-        d->p40[i].w[2] = w;
-        FS_ReadFile(&file, &w, 4);
-        DC_FlushRange(&w, 4);
-        d->p40[i].w[3] = w;
-        FS_ReadFile(&file, &w, 4);
-        DC_FlushRange(&w, 4);
-        d->p40[i].w[4] = w;
-        FS_ReadFile(&file, &w, 4);
-        DC_FlushRange(&w, 4);
-        d->p40[i].w[5] = w;
+    for (i = 0; i < model->nodeCount; i++) {
+        model->nodes[i].id = i;
+        FS_ReadFile(&file, &byte, 1);
+        DC_FlushRange(&byte, 1);
+        model->nodes[i].links[0] = byte;
+        FS_ReadFile(&file, &byte, 1);
+        DC_FlushRange(&byte, 1);
+        model->nodes[i].links[1] = byte;
+        FS_ReadFile(&file, &byte, 1);
+        DC_FlushRange(&byte, 1);
+        model->nodes[i].links[2] = byte;
+        FS_ReadFile(&file, &byte, 1);
+        DC_FlushRange(&byte, 1);
+        model->nodes[i].links[3] = byte;
+        FS_ReadFile(&file, &byte, 1);
+        DC_FlushRange(&byte, 1);
+        model->nodes[i].links[4] = byte;
+        FS_ReadFile(&file, &byte, 1);
+        DC_FlushRange(&byte, 1);
+        model->nodes[i].links[5] = byte;
+        FS_ReadFile(&file, &half, 2);
+        DC_FlushRange(&half, 2);
+        model->nodes[i].rot[0] = half;
+        FS_ReadFile(&file, &half, 2);
+        DC_FlushRange(&half, 2);
+        model->nodes[i].rot[1] = half;
+        FS_ReadFile(&file, &half, 2);
+        DC_FlushRange(&half, 2);
+        model->nodes[i].rot[2] = half;
+        FS_ReadFile(&file, &word, 4);
+        DC_FlushRange(&word, 4);
+        model->nodes[i].scaleTrans[0] = word;
+        FS_ReadFile(&file, &word, 4);
+        DC_FlushRange(&word, 4);
+        model->nodes[i].scaleTrans[1] = word;
+        FS_ReadFile(&file, &word, 4);
+        DC_FlushRange(&word, 4);
+        model->nodes[i].scaleTrans[2] = word;
+        FS_ReadFile(&file, &word, 4);
+        DC_FlushRange(&word, 4);
+        model->nodes[i].scaleTrans[3] = word;
+        FS_ReadFile(&file, &word, 4);
+        DC_FlushRange(&word, 4);
+        model->nodes[i].scaleTrans[4] = word;
+        FS_ReadFile(&file, &word, 4);
+        DC_FlushRange(&word, 4);
+        model->nodes[i].scaleTrans[5] = word;
     }
 
-    FS_ReadFile(&file, &w, 4);
-    DC_FlushRange(&w, 4);
-    d->n44 = w;
-    if (d->n44 != 0) {
-        d->p48 = OS_AllocFromHeap(0, -1, d->n44 << 2);
+    FS_ReadFile(&file, &word, 4);
+    DC_FlushRange(&word, 4);
+    model->meshIndexCount = word;
+    if (model->meshIndexCount != 0) {
+        model->meshIndices = OS_AllocFromHeap(0, -1, model->meshIndexCount << 2);
     }
-    for (i = 0; i < d->n44; i++) {
-        FS_ReadFile(&file, &b, 1);
-        DC_FlushRange(&b, 1);
-        d->p48[i] = b;
+    for (i = 0; i < model->meshIndexCount; i++) {
+        FS_ReadFile(&file, &byte, 1);
+        DC_FlushRange(&byte, 1);
+        model->meshIndices[i] = byte;
     }
     FS_CloseFile(&file);
 }

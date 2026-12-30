@@ -1,59 +1,59 @@
 #include "m2c.h"
 
-typedef struct VO {
-    s32 (**vt)(struct VO *);
-} VO;
+typedef struct FCurveData {
+    s32 (**vtable)(struct FCurveData *);
+} FCurveData;
 
 typedef struct {
-    u8 p0[0x14];
-    VO *a;
-    u8 p18[4];
-    VO *b;
-    u8 p20[4];
-    VO *c;
-} Src;
+    u8 unk_00[0x14];
+    FCurveData *yawCurve;
+    u8 unk_18[4];
+    FCurveData *pitchCurve;
+    u8 unk_20[4];
+    FCurveData *distanceCurve;
+} FCurveEventData;
 
 typedef struct {
-    s32 *vt;
-    u8 p4[0x10];
-    Src *src;
-    s32 obj;
-    s32 f1c;
-    s32 f20;
-    s32 f24;
-    s32 f28;
-    s32 f2c;
-    s32 f30;
-    s32 f34;
-} T;
+    s32 *vtable;
+    u8 unk_04[0x10];
+    FCurveEventData *data;
+    s32 camera;
+    s32 startYaw;
+    s32 startPitch;
+    s32 startDistance;
+    s32 yawPlayer;
+    s32 pitchPlayer;
+    s32 distancePlayer;
+    s32 frame;
+} FCurveEvent;
 
-extern s32 data_ov004_020ca124[];
-void SceneEvent_Construct(T *, Src *, s32, s32, s32);
+extern s32 gCameraFCurveEventVtable[];
+void SceneEvent_Construct(FCurveEvent *, FCurveEventData *, s32, s32, s32);
 s32 BattleScene_GetCamera(s32);
 void SceneCamera_GetYaw(s32 *, s32);
 void SceneCamera_GetPitch(s32 *, s32);
 void SceneCamera_GetDistance(s32 *, s32);
 
-T *CameraFCurveEvent_Construct(T *t, Src *src, s32 id, s32 a3, s32 a4) {
-    s32 x;
-    s32 y;
-    s32 z;
-    SceneEvent_Construct(t, src, id, a3, a4);
-    t->vt  = data_ov004_020ca124;
-    t->f1c = 0;
-    t->f20 = 0;
-    t->f24 = 0;
-    t->src = src;
-    t->f34 = -1;
-    t->obj = BattleScene_GetCamera(id);
-    SceneCamera_GetYaw(&x, t->obj);
-    t->f1c = x;
-    SceneCamera_GetPitch(&y, t->obj);
-    t->f20 = y;
-    SceneCamera_GetDistance(&z, t->obj);
-    t->f24 = z;
-    t->f28 = src->a != 0 ? (*src->a->vt[6])(src->a) : 0;
-    t->f2c = src->b != 0 ? (*src->b->vt[6])(src->b) : 0;
-    t->f30 = src->c != 0 ? (*src->c->vt[6])(src->c) : 0;
-    return t;
+FCurveEvent *CameraFCurveEvent_Construct(FCurveEvent *event, FCurveEventData *data, s32 scene, s32 flag, s32 eventArg) {
+    s32 yaw;
+    s32 pitch;
+    s32 distance;
+    SceneEvent_Construct(event, data, scene, flag, eventArg);
+    event->vtable        = gCameraFCurveEventVtable;
+    event->startYaw      = 0;
+    event->startPitch    = 0;
+    event->startDistance = 0;
+    event->data          = data;
+    event->frame         = -1;
+    event->camera        = BattleScene_GetCamera(scene);
+    SceneCamera_GetYaw(&yaw, event->camera);
+    event->startYaw = yaw;
+    SceneCamera_GetPitch(&pitch, event->camera);
+    event->startPitch = pitch;
+    SceneCamera_GetDistance(&distance, event->camera);
+    event->startDistance  = distance;
+    event->yawPlayer      = data->yawCurve != 0 ? (*data->yawCurve->vtable[6])(data->yawCurve) : 0;
+    event->pitchPlayer    = data->pitchCurve != 0 ? (*data->pitchCurve->vtable[6])(data->pitchCurve) : 0;
+    event->distancePlayer = data->distanceCurve != 0 ? (*data->distanceCurve->vtable[6])(data->distanceCurve) : 0;
+    return event;
 }

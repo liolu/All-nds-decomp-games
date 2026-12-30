@@ -1,21 +1,21 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-s32 WifiSetupButtonBar_IsNotClosing();                          /* extern */
-M2C_UNK WifiSetupMessage_Hide();                      /* extern */
-M2C_UNK WifiSetupApp_GetScreenArgs(M2C_UNK, s32 *);        /* extern */
-M2C_UNK WifiSetupApp_SetScreenArgs(M2C_UNK, M2C_UNK);      /* extern */
-M2C_UNK WifiSetupApp_SetTransition(M2C_UNK, M2C_UNK);      /* extern */
-M2C_UNK WifiSetupApp_SetStateFunc(M2C_UNK *);             /* extern */
-M2C_UNK WifiSetupSettings_SetFromMenu(M2C_UNK);               /* extern */
-s32 WifiSetupFade_IsBusy(M2C_UNK);                   /* extern */
-M2C_UNK DWCi_FNTlDeleteBgLcd(M2C_UNK);               /* extern */
-M2C_UNK DWCi_GXlInvisible(M2C_UNK, M2C_UNK);      /* extern */
-extern M2C_UNK WifiSetupSettings_Init;
-extern M2C_UNK WifiSetupConnectionList_Init;
+s32 WifiSetupButtonBar_IsNotClosing();
+s32 WifiSetupMessage_Hide();
+s32 WifiSetupApp_GetScreenArgs(s32, s32 *);
+s32 WifiSetupApp_SetScreenArgs(s32, s32);
+s32 WifiSetupApp_SetTransition(s32, s32);
+s32 WifiSetupApp_SetStateFunc(s32 *);
+s32 WifiSetupSettings_SetFromMenu(s32);
+s32 WifiSetupFade_IsBusy(s32);
+s32 DWCi_FNTlDeleteBgLcd(s32);
+s32 DWCi_GXlInvisible(s32, s32);
+extern s32 WifiSetupSettings_Init;
+extern s32 WifiSetupConnectionList_Init;
 
 void WifiSetupErrorScreen_Exit(void) {
-    s32 sp0;
+    s32 screenArg;
 
     if (WifiSetupFade_IsBusy(1) != 0) {
         return;
@@ -30,8 +30,8 @@ void WifiSetupErrorScreen_Exit(void) {
     WifiSetupMessage_Hide();
     DWCi_GXlInvisible(1, 1);
     DWCi_GXlInvisible(0, 0x15);
-    WifiSetupApp_GetScreenArgs(0, &sp0);
-    if (sp0 != 0) {
+    WifiSetupApp_GetScreenArgs(0, &screenArg);
+    if (screenArg != 0) {
         WifiSetupApp_SetTransition(2, 1);
         WifiSetupApp_SetStateFunc(&WifiSetupConnectionList_Init);
         return;

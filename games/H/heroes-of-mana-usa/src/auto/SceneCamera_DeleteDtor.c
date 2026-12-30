@@ -1,14 +1,15 @@
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-M2C_UNK MSL_OperatorDelete(void *);                      /* extern */
-M2C_UNK SceneCamera_RestoreSceneState();                      /* extern */
-extern M2C_UNK data_ov004_020ce478;
+s32 MSL_OperatorDelete(void *);
+s32 SceneCamera_RestoreSceneState();
+extern M2C_UNK gSceneCameraVtable;
 
-void *SceneCamera_DeleteDtor(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &data_ov004_020ce478;
-    if (M2C_FIELD(arg0, u8 *, 0x34) != 0) {
-        SceneCamera_RestoreSceneState(arg0);
+void *SceneCamera_DeleteDtor(SceneCamera *self) {
+    self->unk_0 = &gSceneCameraVtable;
+    if (self->unk_34 != 0) {
+        SceneCamera_RestoreSceneState(self);
     }
-    MSL_OperatorDelete(arg0);
-    return arg0;
+    MSL_OperatorDelete(self);
+    return self;
 }

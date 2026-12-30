@@ -1,9 +1,9 @@
 #include "m2c.h"
 
-M2C_UNK FS_LoadArchiveTables(M2C_UNK *, M2C_UNK, M2C_UNK);
+s32 FS_LoadArchiveTables(s32 *, s32, s32);
 
-extern M2C_UNK fsi_arc_rom;
+extern s32 fsi_arc_rom;
 
-void FS_TryLoadTable(M2C_UNK arg0, M2C_UNK arg1) {
-    FS_LoadArchiveTables(&fsi_arc_rom, arg0, arg1);
+void FS_TryLoadTable(s32 mem, s32 size) {
+    FS_LoadArchiveTables(&fsi_arc_rom, mem, size);
 }

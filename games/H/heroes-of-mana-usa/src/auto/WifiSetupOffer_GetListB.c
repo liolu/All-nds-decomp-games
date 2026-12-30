@@ -1,5 +1,5 @@
 #include "m2c.h"
 
-s32 WifiSetupOffer_GetListB(s32 arg0) {
-    return arg0 + 0xE8;
+s32 WifiSetupOffer_GetListB(s32 self) {
+    return self + 0xE8;
 }

@@ -1,11 +1,11 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK DWCi_HEAPlFree_(void **);               /* extern */
-M2C_UNK WifiSetupTask_Destroy(M2C_UNK, s32);          /* extern */
-extern void *data_ov123_020e4750;
+s32 DWCi_HEAPlFree_(void **);
+s32 WifiSetupTask_Destroy(s32, s32);
+extern void *sOamMirror;
 
 void DWCi_OBJlEnd(void) {
-    WifiSetupTask_Destroy(1, M2C_FIELD(data_ov123_020e4750, s32 *, 0x808));
-    DWCi_HEAPlFree_(&data_ov123_020e4750);
+    WifiSetupTask_Destroy(1, M2C_FIELD(sOamMirror, s32 *, 0x808));
+    DWCi_HEAPlFree_(&sOamMirror);
 }

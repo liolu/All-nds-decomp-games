@@ -1,25 +1,32 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
+#include "ov109_state.h"
 
-M2C_UNK OS_FreeToHeap(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
-extern s32 data_ov109_020e54c0;
+/* graphics loaded for one entry of the unit list */
+typedef struct {
+    s32 unk_0;
+    s32 unk_4;
+    s32 unk_8;
+} ListGra;
 
-void ReleaseUnitListGraDataOne(s32 arg0) {
-    s32 temp_r2;
-    s32 temp_r4;
+#define LIST_GRA ((ListGra *) gShipScreen->pad_2EC_1)
 
-    temp_r4 = arg0 * 12;
-    temp_r2 = M2C_FIELD(data_ov109_020e54c0 + temp_r4, s32 *, 0x2EC);
-    if (temp_r2 != 0) {
-        if (temp_r2 != 0) {
-            OS_FreeToHeap(0, -1, temp_r2);
-            M2C_FIELD(data_ov109_020e54c0 + temp_r4, s32 *, 0x2EC) = 0;
+s32 OS_FreeToHeap(s32, s32, s32);
+
+void ReleaseUnitListGraDataOne(s32 index) {
+    s32 palette;
+
+    palette = LIST_GRA[index].unk_0;
+    if (palette != 0) {
+        if (palette != 0) {
+            OS_FreeToHeap(0, -1, palette);
+            LIST_GRA[index].unk_0 = 0;
         }
-        if (M2C_FIELD(data_ov109_020e54c0 + temp_r4, s32 *, 0x2F0) != 0) {
-            OS_FreeToHeap(0, -1, M2C_FIELD(data_ov109_020e54c0 + temp_r4, s32 *, 0x2F0));
-            M2C_FIELD(data_ov109_020e54c0 + temp_r4, s32 *, 0x2F0) = 0;
+        if (LIST_GRA[index].unk_4 != 0) {
+            OS_FreeToHeap(0, -1, LIST_GRA[index].unk_4);
+            LIST_GRA[index].unk_4 = 0;
         }
-        M2C_FIELD(data_ov109_020e54c0 + temp_r4, s32 *, 0x2EC) = 0;
-        M2C_FIELD(data_ov109_020e54c0 + temp_r4, s32 *, 0x2F0) = 0;
+        LIST_GRA[index].unk_0 = 0;
+        LIST_GRA[index].unk_4 = 0;
     }
 }

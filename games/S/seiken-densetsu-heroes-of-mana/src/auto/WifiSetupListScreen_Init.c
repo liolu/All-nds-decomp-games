@@ -24,29 +24,29 @@ s8 WifiSetupApScan_GetList(G *);
 s32 DWCi_FNTlFormBgEx(s32, s32);
 G *WifiSetupHeap_Alloc(s32, s32);
 s32 WifiSetupTask_Create(s32, void *, s32, s32);
-extern s8 data_ov123_020dfb0c;
-extern s16 data_ov123_020dfb10;
-extern G *data_ov123_020dfb14;
+extern s8 sApListCursor;
+extern s16 sApListScroll;
+extern G *sApList;
 extern void WifiSetupListScreen_ScrollBgTask(void);
 extern void WifiSetupListScreen_FadeIn(void);
 
 void WifiSetupListScreen_Init(void) {
-    s32 sp0;
-    data_ov123_020dfb14 = WifiSetupHeap_Alloc(0x5c, 4);
-    WifiSetupApp_GetScreenArgs(&sp0, 0);
-    if (sp0 == 0) {
-        data_ov123_020dfb0c = 0;
-        data_ov123_020dfb10 = 0;
+    s32 screenArg;
+    sApList = WifiSetupHeap_Alloc(0x5c, 4);
+    WifiSetupApp_GetScreenArgs(&screenArg, 0);
+    if (screenArg == 0) {
+        sApListCursor = 0;
+        sApListScroll = 0;
     }
-    data_ov123_020dfb14->f51 = WifiSetupApScan_GetList(data_ov123_020dfb14);
+    sApList->f51 = WifiSetupApScan_GetList(sApList);
     WifiSetupListScreen_LoadGraphics();
     WifiSetupBackground_LoadSlotHeader();
     WifiSetupMessage_Show(0x34, -1, 0);
     WifiSetupBanner_Show(2);
     WifiSetupListScreen_CreateScrollBar();
     WifiSetupListScreen_CreateRowObjects();
-    data_ov123_020dfb14->fc  = DWCi_FNTlFormBgEx(0, 0);
-    data_ov123_020dfb14->f3c = WifiSetupTask_Create(1, WifiSetupListScreen_ScrollBgTask, 0, 0x6e);
+    sApList->fc  = DWCi_FNTlFormBgEx(0, 0);
+    sApList->f3c = WifiSetupTask_Create(1, WifiSetupListScreen_ScrollBgTask, 0, 0x6e);
     WifiSetupListScreen_DrawRows();
     WifiSetupListScreen_ShowCursor();
     WifiSetupApp_SetStateFunc(WifiSetupListScreen_FadeIn);

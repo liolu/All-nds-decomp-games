@@ -1,12 +1,12 @@
 #include "m2c.h"
 
-M2C_UNK MSL_OperatorDelete(M2C_UNK **);                  /* extern */
-M2C_UNK BattleUnit_ReleasePaletteThunk();                      /* extern */
-extern M2C_UNK data_ov004_020ce4b0;
+s32 MSL_OperatorDelete(s32 **);
+s32 BattleUnit_ReleasePaletteThunk();
+extern M2C_UNK gBattleUnitVtable;
 
-M2C_UNK **BattleUnit_DeleteDtor(M2C_UNK **arg0) {
-    *arg0 = &data_ov004_020ce4b0;
+s32 **BattleUnit_DeleteDtor(s32 **self) {
+    *self = &gBattleUnitVtable;
     BattleUnit_ReleasePaletteThunk();
-    MSL_OperatorDelete(arg0);
-    return arg0;
+    MSL_OperatorDelete(self);
+    return self;
 }

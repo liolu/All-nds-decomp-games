@@ -1,31 +1,31 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-s32 dhcp_analyze_response(s32, s32);                  /* extern */
-s32 dhcp_send_discover();                          /* extern */
-M2C_UNK CPS_SocRelease();                      /* extern */
-M2C_UNK CPS_SocUse();                      /* extern */
-M2C_UNK CPS_SocBind(M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK CPS_SocDatagramMode();                      /* extern */
+s32 dhcp_analyze_response(s32, s32);
+s32 dhcp_send_discover();
+s32 CPS_SocRelease();
+s32 CPS_SocUse();
+s32 CPS_SocBind(s32, s32, s32);
+s32 CPS_SocDatagramMode();
 
 s32 dhcp_discover_server(void) {
-    s32 temp_r0;
-    s32 var_r4;
+    s32 result;
+    s32 attempt;
 
     CPS_SocUse();
     CPS_SocDatagramMode();
     CPS_SocBind(0x44, 0x43, -1);
-    var_r4 = 0;
+    attempt = 0;
 loop_1:
-    temp_r0 = dhcp_analyze_response(dhcp_send_discover(), var_r4);
-    if (temp_r0 != 1) {
-        var_r4 += 1;
-        if (var_r4 < 4) {
+    result = dhcp_analyze_response(dhcp_send_discover(), attempt);
+    if (result != 1) {
+        attempt += 1;
+        if (attempt < 4) {
             goto loop_1;
         }
     }
     CPS_SocRelease();
-    if (temp_r0 == 1) {
+    if (result == 1) {
         return 1;
     }
     return 0;

@@ -4,15 +4,15 @@
 s32 SOCL_SocketIsInvalid(void *obj);
 s32 SOCLi_ExecEnableSslCommand(void *obj, void *arg);
 
-s32 SOCL_EnableSsl(void *arg0, void *arg1) {
+s32 SOCL_EnableSsl(void *socket, void *sslContext) {
     s32 ok;
     s8 mode;
     s16 flags;
 
-    if (SOCL_SocketIsInvalid(arg0) != 0) {
+    if (SOCL_SocketIsInvalid(socket) != 0) {
         return -28;
     }
-    mode = *(s8 *) ((u8 *) arg0 + 0x73);
+    mode = *(s8 *) ((u8 *) socket + 0x73);
     ok   = 1;
     if (mode != 0) {
         if (mode != 4) {
@@ -23,16 +23,16 @@ s32 SOCL_EnableSsl(void *arg0, void *arg1) {
         return -28;
     }
     ok = 0;
-    if (arg0 != NULL) {
-        flags = *(s16 *) ((u8 *) arg0 + 0x70);
-        ok    = ((flags & 1) != 0);
+    if (socket != NULL) {
+        flags = *(s16 *) ((u8 *) socket + 0x70);
+        ok    = (flags & 1) != 0;
     }
     if (ok == 0) {
         return -39;
     }
-    flags = *(s16 *) ((u8 *) arg0 + 0x70);
+    flags = *(s16 *) ((u8 *) socket + 0x70);
     if ((flags & 2) != 0) {
         return -28;
     }
-    return SOCLi_ExecEnableSslCommand(arg0, arg1);
+    return SOCLi_ExecEnableSslCommand(socket, sslContext);
 }

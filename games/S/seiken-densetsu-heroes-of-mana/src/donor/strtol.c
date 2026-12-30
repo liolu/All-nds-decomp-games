@@ -24,7 +24,7 @@ long strtol(const char *str, char **end, int base) {
     }
 
     if (overflow || (!negative && value > 0x7fffffff) || (negative && value > 0x80000000)) {
-        value = (negative ? 0x80000000 : 0x7fffffff);
+        value = negative ? 0x80000000 : 0x7fffffff;
         errno = 0x22;
     } else if (negative) {
         value = -value;

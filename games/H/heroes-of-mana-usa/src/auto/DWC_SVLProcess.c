@@ -1,14 +1,14 @@
 #include "m2c.h"
 
-s32 DWCi_Svl_Process();                          /* extern */
-M2C_UNK DWCi_Svl_Cleanup();                      /* extern */
+s32 DWCi_Svl_Process();
+s32 DWCi_Svl_Cleanup();
 
 s32 DWC_SVLProcess(void) {
-    s32 temp_r0;
+    s32 state;
 
-    temp_r0 = DWCi_Svl_Process();
-    if ((u32) (temp_r0 - 3) <= 2U) {
+    state = DWCi_Svl_Process();
+    if ((u32) (state - 3) <= 2U) {
         DWCi_Svl_Cleanup();
     }
-    return temp_r0;
+    return state;
 }

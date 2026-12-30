@@ -1,5 +1,5 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-u32 data_ov122_0205ff80[2];
-u32 data_ov122_0205ff88[144];
+u32 sWifiList3RowIds[2];
+u32 sWifiList3NameSpritesA[144];

@@ -1,8 +1,8 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK WifiSetupSettings_HandleScrollBar();                      /* extern */
-M2C_UNK WifiSetupSettings_HandleKeys();                      /* extern */
+s32 WifiSetupSettings_HandleScrollBar();
+s32 WifiSetupSettings_HandleKeys();
 
 void WifiSetupSettings_Main(void) {
     WifiSetupSettings_HandleKeys();

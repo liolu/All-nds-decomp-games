@@ -14,7 +14,7 @@ s32 SBRefStr(u8 *o, s32 key) {
     s[0] = key;
     r    = TableLookup(SBRefStrHash(o), s);
     if (r != 0) {
-        r->c = r->c + 1;
+        r->c += 1;
         return r->v;
     }
     s[0] = goastrdup(key);

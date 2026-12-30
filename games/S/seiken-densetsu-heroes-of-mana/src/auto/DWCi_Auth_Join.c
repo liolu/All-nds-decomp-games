@@ -1,12 +1,12 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
+#include "ov123_state.h"
 
-M2C_UNK OS_JoinThread(void *);                      /* extern */
-extern void *data_ov123_020dcb54;
+s32 OS_JoinThread(void *);
 
 void DWCi_Auth_Join(void) {
-    if (M2C_FIELD(data_ov123_020dcb54, s32 *, 0x1384) == 0) {
+    if (sAuthWork->unk_1384 == 0) {
         return;
     }
-    OS_JoinThread(data_ov123_020dcb54 + 0x1318);
+    OS_JoinThread(((u8 *) sAuthWork) + 0x1318);
 }

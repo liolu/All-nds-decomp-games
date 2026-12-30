@@ -1,3 +1,4 @@
+#include "game_state.h"
 #include "m2c.h"
 
 void Routine_FadeOutAll(void);
@@ -59,54 +60,34 @@ void Routine_MessageRect(s32, s32, s32, s32);
 typedef struct {
     s32 w[7];
 } Copy7;
-typedef struct {
-    u8 pad0[0x14];
-    u32 g0 : 8;
-    u32 side : 4;
-    u32 g12 : 20;
-    u8 pad18[0x78];
-    s32 w90;
-    u8 pad94[0x3C];
-    u32 f0 : 5;
-    u32 f5 : 1;
-    u32 f6 : 7;
-    u32 f13 : 4;
-    u32 f17 : 15;
-    u32 step : 16;
-    u32 stepHi : 16;
-    u8 padD8[0x688];
-    u32 b0 : 1;
-    u32 brest : 31;
-} SceneWork;
-extern SceneWork *data_ov000_0204d468;
-extern Copy7 data_ov091_020cc7dc;
-extern Copy7 data_ov091_020cc7f8;
+extern Copy7 gScenario86PartyXTable;
+extern Copy7 gScenario86PartyZTable;
 void Scenario86_SetupBattle(void);
 void Scenario86_UnequipHero8(void);
 s32 Scenario86_SpawnCampReinforcements(s32);
 void Scenario86_RemoveDeadCampSpawns(s32);
 
 void Scenario86_Main(void) {
-    Copy7 spA;
-    Copy7 spB;
+    Copy7 posTable;
+    Copy7 posTable2;
     s32 s18;
     s32 s14;
     s32 s10;
     s32 s0c;
-    s32 var_r6;
-    s32 var_r7;
-    s32 var_r8;
+    s32 campSide;
+    s32 stage;
+    s32 targetIndex;
     s32 k;
 
-    spA = data_ov091_020cc7dc;
-    spB = data_ov091_020cc7f8;
+    posTable  = gScenario86PartyXTable;
+    posTable2 = gScenario86PartyZTable;
     for (;;) {
-        switch (data_ov000_0204d468->step) {
+        switch (gBattle->step) {
             default:
                 InitializeOtherKuniAndUnit();
-                if (data_ov000_0204d468->f5 != 0) {
+                if (gBattle->flag_D0_5 != 0) {
                     InitializeKuniAndUnit();
-                    data_ov000_0204d468->w90 = 0x19;
+                    gBattle->storyProgress = 0x19;
                 }
                 Routine_FadeOutAll();
                 MTG_BGM_FadeOutAndChange(7);
@@ -180,13 +161,13 @@ void Scenario86_Main(void) {
                 Routine_KyotenChange(0x17);
                 ObjSet_allclear();
                 InitializeOtherKuniAndUnit();
-                var_r6 = 0;
-                s10    = 0;
-                s18    = 0;
-                s14    = 0;
-                s0c    = 0;
-                var_r7 = 0;
-                var_r8 = 0;
+                campSide    = 0;
+                s10         = 0;
+                s18         = 0;
+                s14         = 0;
+                s0c         = 0;
+                stage       = 0;
+                targetIndex = 0;
                 Scenario86_SetupBattle();
                 InitializeSiteOfAreaMap();
                 Routine_FadeOutAll();
@@ -195,64 +176,64 @@ void Scenario86_Main(void) {
                 ObjSet_allclear();
                 SG_setParty();
                 SetUpCarisumaSally();
-                data_ov000_0204d468->f13 = 1;
+                gBattle->mode_D0_13 = 1;
                 SetUpSallyForCharNo(8, 2);
                 Routine_SetEvPosMode(2);
                 SelectCarisumaChar();
-                Routine_SetEvPos(var_r6);
+                Routine_SetEvPos(campSide);
                 WaitSyncCounter(0xA);
-                ObjSet(var_r6, 5, var_r6, var_r6);
-                MTG_CarisumaPosArrange(&spA, &spB);
+                ObjSet(campSide, 5, campSide, campSide);
+                MTG_CarisumaPosArrange(&posTable, &posTable2);
                 WaitSyncCounter(0xA);
-                CameraMoveAndWait(1, 1, 8, var_r6, 0x3E8, 0x1C2, 0xBE);
-                ObjSet(8, 0x14, var_r6, var_r6);
-                ObjSet(0xF20, 0x14, var_r6, var_r6);
-                ObjSet(0xF21, 0x14, var_r6, var_r6);
-                ObjSet(0xF20, 0x1E, var_r6, var_r6);
-                ObjSet(0xF21, 0x1E, var_r6, var_r6);
+                CameraMoveAndWait(1, 1, 8, campSide, 0x3E8, 0x1C2, 0xBE);
+                ObjSet(8, 0x14, campSide, campSide);
+                ObjSet(0xF20, 0x14, campSide, campSide);
+                ObjSet(0xF21, 0x14, campSide, campSide);
+                ObjSet(0xF20, 0x1E, campSide, campSide);
+                ObjSet(0xF21, 0x1E, campSide, campSide);
                 WaitSyncCounter(0xA);
                 Routine_FadeInAll();
                 MTG_BGM_FadeOutAndChange(0x27);
-                KuniNameSet(var_r6, 1);
+                KuniNameSet(campSide, 1);
                 KuniNameSet(1, 8);
                 MTG_BattleStart(0x58, 0x42);
                 EventDurringTitle(0x2199);
             case 0x2199:
-                Scenario86_RemoveDeadCampSpawns(var_r7);
+                Scenario86_RemoveDeadCampSpawns(stage);
                 if (GetUnitStatus(8) == 1) {
-                    data_ov000_0204d468->step = 0x21F4;
+                    gBattle->step = 0x21F4;
                     continue;
                 }
                 if (GetUnitStatus(0xF20) == 1) {
-                    var_r6                    = 0;
-                    data_ov000_0204d468->step = 0x21F6;
+                    campSide      = 0;
+                    gBattle->step = 0x21F6;
                     continue;
                 }
                 if (GetUnitStatus(0xF21) == 1) {
-                    var_r6                    = 1;
-                    data_ov000_0204d468->step = 0x21F6;
+                    campSide      = 1;
+                    gBattle->step = 0x21F6;
                     continue;
                 }
                 if (GetUnitStatus(0xB) == 0) {
-                    data_ov000_0204d468->step = 0x21F8;
+                    gBattle->step = 0x21F8;
                     continue;
                 }
-                if (MTG_Check_Live_No(0xF04, 0xF07) == 0 && var_r7 == 0) {
-                    var_r7                    = 1;
-                    data_ov000_0204d468->step = 0x219A;
+                if (MTG_Check_Live_No(0xF04, 0xF07) == 0 && stage == 0) {
+                    stage         = 1;
+                    gBattle->step = 0x219A;
                     continue;
                 }
-                if (MTG_Check_Live_No(0xF08, 0xF09) == 0 && var_r7 == 1) {
-                    data_ov000_0204d468->step = 0x21FA;
+                if (MTG_Check_Live_No(0xF08, 0xF09) == 0 && stage == 1) {
+                    gBattle->step = 0x21FA;
                     continue;
                 }
                 if (GetClearTimer() - s0c > 0x78 - s10 * 10) {
                     s0c = GetClearTimer();
-                    s10 = Scenario86_SpawnCampReinforcements(var_r7);
+                    s10 = Scenario86_SpawnCampReinforcements(stage);
                 }
-                data_ov000_0204d468->b0 = 0;
+                gBattle->scriptAwake = 0;
                 OS_SleepThread(0);
-                data_ov000_0204d468->step = 0x2199;
+                gBattle->step = 0x2199;
                 continue;
             case 0x219A:
                 MTG_StartEvent();
@@ -278,7 +259,7 @@ void Scenario86_Main(void) {
                 EventDurringTitle(0x219B);
             case 0x219B:
                 MTG_EndEvent();
-                data_ov000_0204d468->step = 0x2199;
+                gBattle->step = 0x2199;
                 continue;
             case 0x21F4:
                 MTG_StartEvent();
@@ -296,8 +277,8 @@ void Scenario86_Main(void) {
             case 0x21F6:
                 MTG_StartEvent();
                 WaitSyncCounter(0x1E);
-                CameraMoveAndWait(0x3C, 1, var_r6 + 0xF20, 0, -1, -1, -1);
-                ObjSet(var_r6 + 0xF20, 0x27, 0, 0);
+                CameraMoveAndWait(0x3C, 1, campSide + 0xF20, 0, -1, -1, -1);
+                ObjSet(campSide + 0xF20, 0x27, 0, 0);
                 WaitSyncCounter(0x1E);
                 MTG_BecomeDarkScreen();
                 Routine_MessageRect(6, 5, 0x1C, 0xA);
@@ -308,21 +289,21 @@ void Scenario86_Main(void) {
                 MTG_ReturnDarkScreen();
                 for (k = 0; k < 6; k++) {
                     if (GetUnitStatus(k + 0xF04) == 3) {
-                        var_r8 = k;
+                        targetIndex = k;
                         GetXZOfUnit(k + 0xF04, &s18, &s14);
                     }
                 }
-                ObjSet(var_r6 + 0xF20, 0xF, 0, 0);
-                ObjSet(var_r6 + 0xF20, 1, 0x320, 0);
-                ObjSet(var_r6 + 0xF20, 0, s18 - 1, s14);
-                WaitSyncUnit(var_r6 + 0xF20);
+                ObjSet(campSide + 0xF20, 0xF, 0, 0);
+                ObjSet(campSide + 0xF20, 1, 0x320, 0);
+                ObjSet(campSide + 0xF20, 0, s18 - 1, s14);
+                WaitSyncUnit(campSide + 0xF20);
                 WaitSyncCounter(0x1E);
-                TG_objLookObj_withRelay(var_r6 + 0xF20, var_r8 + 0xF04);
+                TG_objLookObj_withRelay(campSide + 0xF20, targetIndex + 0xF04);
                 WaitSyncCounter(0x1E);
                 MessagePutAndWait(-1);
                 WaitSyncCounter(0xF);
                 WaitSyncCounter(0x1E);
-                ObjSet(var_r6 + 0xF20, 0xE, 2, 0);
+                ObjSet(campSide + 0xF20, 0xE, 2, 0);
                 WaitSyncCounter(0x18);
                 Routine_SoundEffect(0x25A);
                 Routine_ScreenRGB_ON();

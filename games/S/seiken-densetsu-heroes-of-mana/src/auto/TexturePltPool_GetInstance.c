@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-extern s32 data_ov004_020ca9bc;
+extern s32 gTexturePltPoolHolder;
 
 s32 TexturePltPool_GetInstance(void) {
-    return data_ov004_020ca9bc;
+    return gTexturePltPoolHolder;
 }

@@ -1,53 +1,42 @@
 #include "m2c.h"
-
-typedef struct D1 {
-    u8 pad[0x51c];
-    u8 f51c;
-    u8 f51d;
-} D1;
-
-typedef struct D2 {
-    u8 pad[0x1e];
-    s16 f1e;
-} D2;
+#include "ov114_state.h"
 
 void SaveSelect_RunFrame(void);
-extern D1 data_ov114_020e6128;
-extern D2 data_ov114_020e6628;
+extern SaveSelectScroll sSaveSelectScroll;
 
 s32 SaveSelect_ScrollSummaryLine(s32 mode) {
     s32 i;
     s32 t;
     switch (mode) {
         case 0:
-            if (data_ov114_020e6128.f51d == 0) {
+            if (sSaveSelectWork.summaryTopLine == 0) {
                 return 0;
             }
             i = 0;
             do {
                 SaveSelect_RunFrame();
                 i += 4;
-                data_ov114_020e6628.f1e -= 4;
+                sSaveSelectScroll.scrollY -= 4;
             } while (i < 16);
-            t                        = data_ov114_020e6128.f51d - 1;
-            data_ov114_020e6128.f51d = t;
+            t                              = sSaveSelectWork.summaryTopLine - 1;
+            sSaveSelectWork.summaryTopLine = t;
             if ((t & 0xff) == 0) {
                 return 0;
             }
             break;
         case 1:
-            if (data_ov114_020e6128.f51d >= data_ov114_020e6128.f51c - 8) {
+            if (sSaveSelectWork.summaryTopLine >= sSaveSelectWork.summaryLineCount - 8) {
                 return 0;
             }
             i = 0;
             do {
                 SaveSelect_RunFrame();
                 i += 4;
-                data_ov114_020e6628.f1e += 4;
+                sSaveSelectScroll.scrollY += 4;
             } while (i < 16);
-            t                        = data_ov114_020e6128.f51d + 1;
-            data_ov114_020e6128.f51d = t;
-            if ((t & 0xff) >= data_ov114_020e6128.f51c - 8) {
+            t                              = sSaveSelectWork.summaryTopLine + 1;
+            sSaveSelectWork.summaryTopLine = t;
+            if ((t & 0xff) >= sSaveSelectWork.summaryLineCount - 8) {
                 return 0;
             }
             break;

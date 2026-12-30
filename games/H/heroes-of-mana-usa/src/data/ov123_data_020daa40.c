@@ -1,4 +1,4 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-char data_ov123_020daa40[8] = "\\o1\\";
+char kGpKeyO1[8] = "\\o1\\";

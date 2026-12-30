@@ -1,15 +1,11 @@
 #include "m2c.h"
+#include "ov120_state.h"
 
 extern void FreeBattle_DrawEmptyMainScreen(void);
 extern void FreeBattle_DrawMapSelectSprites(void);
-typedef struct {
-    u8 pad[0xa10];
-    u32 w;
-} S;
-extern S data_ov120_020f46bc;
 
 void FreeBattle_DrawMainScreenByMode(void) {
-    switch ((u32) (u16) data_ov120_020f46bc.w) {
+    switch ((u32) (u16) sFreeBattleWork.modeWord) {
         case 1:
         case 2:
         case 4:

@@ -12,15 +12,15 @@ extern u8 KeyingMotionData_DeleteDtor[];
 extern u8 KeyingMotionDataClass_CreateInstance[];
 extern u8 KeyingMotionDataClass_GetName[];
 
-u32 data_ov004_020c992c[4]  = {(u32) &KeyingMotionDataClass_GetName, (u32) &KeyingMotionDataClass_CreateInstance, 0x00000000,
-                               0x00000000};
-u32 data_ov004_020c993c[10] = {(u32) &KeyingMotionData_Destruct,
-                               (u32) &KeyingMotionData_DeleteDtor,
-                               (u32) &KeyingMotionData_TouchStatic,
-                               (u32) &SharedPtrCtrl_DisposeNoop,
-                               (u32) &SharedPtrCtrl_GetDeleterNull,
-                               (u32) &KeyingMotionData_Load,
-                               (u32) &KeyingMotionData_CreatePlayer,
-                               (u32) &KeyingMotionData_GetFrameCount,
-                               0x00000000,
-                               0x00000000};
+u32 gKeyingMotionDataClassVtable[4] = {(u32) &KeyingMotionDataClass_GetName, (u32) &KeyingMotionDataClass_CreateInstance,
+                                       0x00000000, 0x00000000};
+u32 gKeyingMotionDataVtable[10]     = {(u32) &KeyingMotionData_Destruct,
+                                       (u32) &KeyingMotionData_DeleteDtor,
+                                       (u32) &KeyingMotionData_TouchStatic,
+                                       (u32) &SharedPtrCtrl_DisposeNoop,
+                                       (u32) &SharedPtrCtrl_GetDeleterNull,
+                                       (u32) &KeyingMotionData_Load,
+                                       (u32) &KeyingMotionData_CreatePlayer,
+                                       (u32) &KeyingMotionData_GetFrameCount,
+                                       0x00000000,
+                                       0x00000000};

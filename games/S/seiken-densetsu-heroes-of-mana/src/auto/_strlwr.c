@@ -1,11 +1,11 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
-extern u8 data_02037158[];
+extern u8 sLowerCaseMap[];
 static inline s32 conv(s32 c) {
     if (c < 0 || c >= 0x80) {
         return c;
     }
-    return data_02037158[c];
+    return sLowerCaseMap[c];
 }
 s8 *_strlwr(s8 *p) {
     s8 *start = p;

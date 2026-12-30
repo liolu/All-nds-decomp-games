@@ -1,9 +1,9 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-M2C_UNK SOCLi_SendCommandPacket(s32, M2C_UNK);          /* extern */
-s32 SOCLi_GetCtrlPipe();                          /* extern */
+s32 SOCLi_SendCommandPacket(s32, s32);
+s32 SOCLi_GetCtrlPipe();
 
-void SOCLi_SendCommandPacketToCtrlPipe(void *arg0, M2C_UNK arg1) {
-    SOCLi_SendCommandPacket(SOCLi_GetCtrlPipe(), arg1);
+void SOCLi_SendCommandPacketToCtrlPipe(void *socket, s32 packet) {
+    SOCLi_SendCommandPacket(SOCLi_GetCtrlPipe(), packet);
 }

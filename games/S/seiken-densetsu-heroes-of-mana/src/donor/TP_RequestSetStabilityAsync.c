@@ -81,7 +81,7 @@ extern struct {
     vu16 state;
     vu16 err_flg;
     vu16 command_flg;
-} data_0203c414;
+} TPi_Work;
 static inline BOOL TPi_SetupStability(u16 range) {
     if (0 >
         PXI_SendWordByFifo(PXI_FIFO_TAG_TOUCHPANEL, 0x02000000 | 0x01000000 | (0 << 16) | (0x0003 << 8) | (u32) range, 0)) {
@@ -91,10 +91,10 @@ static inline BOOL TPi_SetupStability(u16 range) {
     return 1;
 }
 static inline void TPi_ErrorAtPxi(TPRequestCommand command) {
-    data_0203c414.err_flg |= (1 << command);
+    TPi_Work.err_flg |= (1 << command);
 
-    if (data_0203c414.callback) {
-        (data_0203c414.callback)(command, TP_RESULT_PXI_BUSY, 0);
+    if (TPi_Work.callback) {
+        (TPi_Work.callback)(command, TP_RESULT_PXI_BUSY, 0);
     }
 }
 void TP_RequestSetStabilityAsync(u8 retry, u16 range) {
@@ -114,8 +114,8 @@ void TP_RequestSetStabilityAsync(u8 retry, u16 range) {
         return;
     }
 
-    data_0203c414.command_flg |= TP_REQUEST_COMMAND_FLAG_SET_STABILITY;
-    data_0203c414.err_flg &= ~TP_REQUEST_COMMAND_FLAG_SET_STABILITY;
+    TPi_Work.command_flg |= TP_REQUEST_COMMAND_FLAG_SET_STABILITY;
+    TPi_Work.err_flg &= ~TP_REQUEST_COMMAND_FLAG_SET_STABILITY;
 
     (void) OS_RestoreInterrupts(enabled);
 }

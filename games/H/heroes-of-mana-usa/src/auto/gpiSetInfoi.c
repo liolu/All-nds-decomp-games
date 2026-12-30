@@ -3,29 +3,29 @@
 
 extern u8 data_ov123_020da7b8[];
 extern u8 data_ov123_020da7bc[];
-extern u8 data_ov123_020da838[];
-extern u8 data_ov123_020da86c[];
-extern u8 data_ov123_020da870[];
-extern u8 data_ov123_020da874[];
-extern u8 data_ov123_020da878[];
-extern u8 data_ov123_020da880[];
-extern u8 data_ov123_020da8c8[];
-extern u8 data_ov123_020da8d0[];
-extern u8 data_ov123_020da8d8[];
-extern u8 data_ov123_020da8e0[];
-extern u8 data_ov123_020da8e8[];
-extern u8 data_ov123_020da8f0[];
-extern u8 data_ov123_020da8f8[];
+extern u8 kGpKeyZipcode[];
+extern u8 kGpZero[];
+extern u8 kGpOne[];
+extern u8 kGpTwo[];
+extern u8 kGpKeySex[];
+extern u8 kGpKeyIcquin[];
+extern u8 kGpKeyPic[];
+extern u8 kGpKeyOcc[];
+extern u8 kGpKeyInd[];
+extern u8 kGpKeyInc[];
+extern u8 kGpKeyMar[];
+extern u8 kGpKeyChc[];
+extern u8 kGpKeyI1[];
 extern u8 data_ov123_020da900[];
 extern u8 data_ov123_020da914[];
-extern u8 data_ov123_020da924[];
-extern u8 data_ov123_020da934[];
-extern u8 data_ov123_020da940[];
-extern u8 data_ov123_020da94c[];
-extern u8 data_ov123_020da95c[];
-extern u8 data_ov123_020da96c[];
-extern u8 data_ov123_020da97c[];
-extern u8 data_ov123_020da990[];
+extern u8 kGpKeyCpubrandid[];
+extern u8 kGpKeyCpuspeed[];
+extern u8 kGpKeyMemory[];
+extern u8 kGpKeyVideocard1ram[];
+extern u8 kGpKeyVideocard2ram[];
+extern u8 kGpKeyConnectionid[];
+extern u8 kGpKeyConnectionspeed[];
+extern u8 kGpKeyHasnetwork[];
 
 void sprintf(u8 *, u8 *, s32);
 s32 gpiSendLocalInfo(void *, u8 *, u8 *);
@@ -42,7 +42,7 @@ s32 gpiSetInfoi(void *o, s32 id, s32 val) {
                 return 2;
             }
             sprintf(buf, data_ov123_020da7b8, val);
-            r = gpiSendLocalInfo(o, data_ov123_020da838, buf);
+            r = gpiSendLocalInfo(o, kGpKeyZipcode, buf);
             if (r != 0) {
                 return r;
             }
@@ -50,19 +50,19 @@ s32 gpiSetInfoi(void *o, s32 id, s32 val) {
         case 1803:
             switch (val) {
                 case 0x500:
-                    r = gpiSendLocalInfo(o, data_ov123_020da878, data_ov123_020da86c);
+                    r = gpiSendLocalInfo(o, kGpKeySex, kGpZero);
                     if (r != 0) {
                         return r;
                     }
                     break;
                 case 0x501:
-                    r = gpiSendLocalInfo(o, data_ov123_020da878, data_ov123_020da870);
+                    r = gpiSendLocalInfo(o, kGpKeySex, kGpOne);
                     if (r != 0) {
                         return r;
                     }
                     break;
                 case 0x502:
-                    r = gpiSendLocalInfo(o, data_ov123_020da878, data_ov123_020da874);
+                    r = gpiSendLocalInfo(o, kGpKeySex, kGpTwo);
                     if (r != 0) {
                         return r;
                     }
@@ -74,56 +74,56 @@ s32 gpiSetInfoi(void *o, s32 id, s32 val) {
             break;
         case 1798:
             sprintf(buf, data_ov123_020da7b8, val);
-            r = gpiSendLocalInfo(o, data_ov123_020da880, buf);
+            r = gpiSendLocalInfo(o, kGpKeyIcquin, buf);
             if (r != 0) {
                 return r;
             }
             break;
         case 1804:
             sprintf(buf, data_ov123_020da7b8, val);
-            r = gpiSendUserInfo(o, data_ov123_020da924, buf);
+            r = gpiSendUserInfo(o, kGpKeyCpubrandid, buf);
             if (r != 0) {
                 return r;
             }
             break;
         case 1805:
             sprintf(buf, data_ov123_020da7b8, val);
-            r = gpiSendUserInfo(o, data_ov123_020da934, buf);
+            r = gpiSendUserInfo(o, kGpKeyCpuspeed, buf);
             if (r != 0) {
                 return r;
             }
             break;
         case 1806:
             sprintf(buf, data_ov123_020da7b8, val / 16);
-            r = gpiSendUserInfo(o, data_ov123_020da940, buf);
+            r = gpiSendUserInfo(o, kGpKeyMemory, buf);
             if (r != 0) {
                 return r;
             }
             break;
         case 1808:
             sprintf(buf, data_ov123_020da7b8, val / 4);
-            r = gpiSendUserInfo(o, data_ov123_020da94c, buf);
+            r = gpiSendUserInfo(o, kGpKeyVideocard1ram, buf);
             if (r != 0) {
                 return r;
             }
             break;
         case 1810:
             sprintf(buf, data_ov123_020da7b8, val / 4);
-            r = gpiSendUserInfo(o, data_ov123_020da95c, buf);
+            r = gpiSendUserInfo(o, kGpKeyVideocard2ram, buf);
             if (r != 0) {
                 return r;
             }
             break;
         case 1811:
             sprintf(buf, data_ov123_020da7b8, val);
-            r = gpiSendUserInfo(o, data_ov123_020da96c, buf);
+            r = gpiSendUserInfo(o, kGpKeyConnectionid, buf);
             if (r != 0) {
                 return r;
             }
             break;
         case 1812:
             sprintf(buf, data_ov123_020da7b8, val);
-            r = gpiSendUserInfo(o, data_ov123_020da97c, buf);
+            r = gpiSendUserInfo(o, kGpKeyConnectionspeed, buf);
             if (r != 0) {
                 return r;
             }
@@ -133,56 +133,56 @@ s32 gpiSetInfoi(void *o, s32 id, s32 val) {
                 val = 1;
             }
             sprintf(buf, data_ov123_020da7b8, val);
-            r = gpiSendUserInfo(o, data_ov123_020da990, buf);
+            r = gpiSendUserInfo(o, kGpKeyHasnetwork, buf);
             if (r != 0) {
                 return r;
             }
             break;
         case 1816:
             sprintf(buf, data_ov123_020da7b8, val);
-            r = gpiSendLocalInfo(o, data_ov123_020da8c8, buf);
+            r = gpiSendLocalInfo(o, kGpKeyPic, buf);
             if (r != 0) {
                 return r;
             }
             break;
         case 1817:
             sprintf(buf, data_ov123_020da7b8, val);
-            r = gpiSendLocalInfo(o, data_ov123_020da8d0, buf);
+            r = gpiSendLocalInfo(o, kGpKeyOcc, buf);
             if (r != 0) {
                 return r;
             }
             break;
         case 1818:
             sprintf(buf, data_ov123_020da7b8, val);
-            r = gpiSendLocalInfo(o, data_ov123_020da8d8, buf);
+            r = gpiSendLocalInfo(o, kGpKeyInd, buf);
             if (r != 0) {
                 return r;
             }
             break;
         case 1819:
             sprintf(buf, data_ov123_020da7b8, val);
-            r = gpiSendLocalInfo(o, data_ov123_020da8e0, buf);
+            r = gpiSendLocalInfo(o, kGpKeyInc, buf);
             if (r != 0) {
                 return r;
             }
             break;
         case 1820:
             sprintf(buf, data_ov123_020da7b8, val);
-            r = gpiSendLocalInfo(o, data_ov123_020da8e8, buf);
+            r = gpiSendLocalInfo(o, kGpKeyMar, buf);
             if (r != 0) {
                 return r;
             }
             break;
         case 1821:
             sprintf(buf, data_ov123_020da7b8, val);
-            r = gpiSendLocalInfo(o, data_ov123_020da8f0, buf);
+            r = gpiSendLocalInfo(o, kGpKeyChc, buf);
             if (r != 0) {
                 return r;
             }
             break;
         case 1822:
             sprintf(buf, data_ov123_020da7b8, val);
-            r = gpiSendLocalInfo(o, data_ov123_020da8f8, buf);
+            r = gpiSendLocalInfo(o, kGpKeyI1, buf);
             if (r != 0) {
                 return r;
             }

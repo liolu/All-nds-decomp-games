@@ -5,34 +5,34 @@ s32 OS_AllocFromHeap(s32, s32, s32);
 
 typedef struct {
     u8 pad[0xA50];
-    void *arr[0xa];
-} S;
+    void *screenMaps[0xa];
+} WirelessScreenBuffers;
 
-extern S data_ov121_020f1b60;
-extern void *data_ov121_020f0980[];
+extern WirelessScreenBuffers sWirelessWork;
+extern void *sWirelessState[];
 
 s32 Wireless_AllocBuffers(void) {
     s32 i;
-    s32 n;
+    s32 failures;
 
     for (i = 0; i < 0xa; i++) {
-        data_ov121_020f1b60.arr[i] = (void *) OS_AllocFromHeap(0, -1, 0x800);
+        sWirelessWork.screenMaps[i] = (void *) OS_AllocFromHeap(0, -1, 0x800);
     }
-    n = 0;
+    failures = 0;
     for (i = 0; i < 0xa; i++) {
-        if (data_ov121_020f1b60.arr[i] == NULL) {
-            n += 1;
+        if (sWirelessWork.screenMaps[i] == NULL) {
+            failures += 1;
         }
     }
-    if (n != 0) {
+    if (failures != 0) {
         for (i = 0; i < 0xa; i++) {
-            void *v = data_ov121_020f1b60.arr[i];
-            if (v != NULL) {
-                OS_FreeToHeap(0, -1, v);
+            void *buffer = sWirelessWork.screenMaps[i];
+            if (buffer != NULL) {
+                OS_FreeToHeap(0, -1, buffer);
             }
         }
         return 0;
     }
-    data_ov121_020f0980[1] = (void *) OS_AllocFromHeap(0, -1, 0xA00);
+    sWirelessState[1] = (void *) OS_AllocFromHeap(0, -1, 0xA00);
     return 1;
 }

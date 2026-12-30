@@ -1,47 +1,41 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 typedef struct {
-    u16 f0;
-    u16 f2;
-    u8 pad[0x14];
-    void (*cb)(void *, u16, u16);
-} W;
-typedef struct {
-    u16 pad0;
-    u16 err;
-    u8 pad[4];
-    u16 ch;
-    u16 val;
-} A;
+    u16 apiid;
+    u16 errcode;
+    u8 unk_4[4];
+    u16 channel;
+    u16 ratio;
+} MeasureResult;
 void WH_ChangeSysState(s32);
 void WH_SetError(u16);
 s32 WH_StateInMeasureChannel(u16);
-extern W data_ov003_020b22e0;
-extern u8 data_ov003_020aa768;
+extern u8 sFmtChannelRatio;
 
-void WH_StateOutMeasureChannel(A *a) {
-    s32 r;
-    u16 ip;
-    u16 r3;
-    if (a->err != 0) {
-        WH_SetError(a->err);
+void WH_StateOutMeasureChannel(MeasureResult *result) {
+    s32 status;
+    u16 channel;
+    u16 ratio;
+    if (result->errcode != 0) {
+        WH_SetError(result->errcode);
         WH_ChangeSysState(9);
     } else {
-        if (data_ov003_020b22e0.cb != NULL) {
-            data_ov003_020b22e0.cb(&data_ov003_020aa768, a->ch, a->val);
+        if (gWhWork.debugPrint != NULL) {
+            ((void (*)(const void *, ...)) gWhWork.debugPrint)(&sFmtChannelRatio, result->channel, result->ratio);
         }
-        r3 = a->val;
-        ip = a->ch;
-        if (data_ov003_020b22e0.f2 > r3) {
-            data_ov003_020b22e0.f2 = r3;
-            data_ov003_020b22e0.f0 = 1 << (ip - 1);
-        } else if (data_ov003_020b22e0.f2 == r3) {
-            data_ov003_020b22e0.f0 |= 1 << (ip - 1);
+        ratio   = result->ratio;
+        channel = result->channel;
+        if (gWhWork.unk_2 > ratio) {
+            gWhWork.unk_2         = ratio;
+            gWhWork.channelBitmap = 1 << (channel - 1);
+        } else if (gWhWork.unk_2 == ratio) {
+            gWhWork.channelBitmap |= 1 << (channel - 1);
         }
-        r = WH_StateInMeasureChannel(ip + 1);
-        if (r == 0x18) {
+        status = WH_StateInMeasureChannel(channel + 1);
+        if (status == 0x18) {
             WH_ChangeSysState(7);
-        } else if (r != 2) {
+        } else if (status != 2) {
             WH_ChangeSysState(9);
         }
     }

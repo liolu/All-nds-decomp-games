@@ -1,12 +1,11 @@
 /* compiler: 1.2/sp3 */
-/* near start: 16 diffs with profile "1.2/sp3" */
 #include "m2c.h"
 
 s32 strlen(s8 *);
 u64 _s32_div_f(u32, s32);
 void GOACryptInit(void *, void *, u32);
 
-void InitCryptKey(s8 *arg0, s8 *arg1, s32 arg2) {
+void InitCryptKey(s8 *enc, s8 *challenge, s32 challengeLen) {
     s8 *b0;
     s8 *b1;
     s32 n;
@@ -21,9 +20,9 @@ void InitCryptKey(s8 *arg0, s8 *arg1, s32 arg2) {
     s8 b;
     s8 c;
 
-    b0  = arg0;
-    b1  = arg1;
-    n   = arg2;
+    b0  = enc;
+    b1  = challenge;
+    n   = challengeLen;
     r5  = strlen(b0 + 0x54);
     tbl = b0 + 0x54;
     i   = 0;

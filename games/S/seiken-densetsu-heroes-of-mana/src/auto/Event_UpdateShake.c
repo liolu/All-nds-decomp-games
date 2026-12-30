@@ -1,42 +1,42 @@
 #include "m2c.h"
 
-s32 _s32_div_f(s32, s32);                        /* extern */
-s32 Event_GetRandom(u16);                       /* extern */
+s32 _s32_div_f(s32, s32);
+s32 Event_GetRandom(u16);
 
 typedef struct {
-    u32 bit0 : 1;
-    u32 bit1 : 1;
-    u32 rest : 30;
-    s32 f4;
-    s32 f8;
-    s32 fc;
-    s32 f10;
-    s32 f14;
-    s32 f18;
-} Obj;
+    u32 active : 1;
+    u32 fadingOut : 1;
+    u32 unk_0_2 : 30;
+    s32 amplitudeX;
+    s32 amplitudeY;
+    s32 duration;
+    s32 frame;
+    s32 offsetX;
+    s32 offsetY;
+} EventShake;
 
-void Event_UpdateShake(Obj *p) {
-    s32 var;
-    s32 t1;
-    s32 t2;
+void Event_UpdateShake(EventShake *shake) {
+    s32 strength;
+    s32 offsetX;
+    s32 offsetY;
 
-    if (!p->bit0) {
+    if (!shake->active) {
         return;
     }
-    if (p->bit1 == 0) {
-        var = p->f10;
+    if (shake->fadingOut == 0) {
+        strength = shake->frame;
     } else {
-        var = p->fc - p->f10;
+        strength = shake->duration - shake->frame;
     }
-    t1     = _s32_div_f(p->f4 * Event_GetRandom((u16) var), p->fc);
-    t2     = _s32_div_f(p->f8 * Event_GetRandom((u16) var), p->fc);
-    p->f14 = t1;
-    p->f18 = t2;
-    if (p->f10 < p->fc) {
-        p->f10 = p->f10 + 1;
+    offsetX        = _s32_div_f(shake->amplitudeX * Event_GetRandom((u16) strength), shake->duration);
+    offsetY        = _s32_div_f(shake->amplitudeY * Event_GetRandom((u16) strength), shake->duration);
+    shake->offsetX = offsetX;
+    shake->offsetY = offsetY;
+    if (shake->frame < shake->duration) {
+        shake->frame += 1;
         return;
     }
-    if (p->bit1) {
-        p->bit0 = 0;
+    if (shake->fadingOut) {
+        shake->active = 0;
     }
 }

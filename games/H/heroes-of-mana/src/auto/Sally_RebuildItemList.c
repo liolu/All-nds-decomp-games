@@ -1,4 +1,6 @@
 /* compiler: 2.0/sp1p5 */
+#include "game_state.h"
+#include "hwregs.h"
 #include "m2c.h"
 
 // clang-format off
@@ -37,264 +39,248 @@ s32 Sally_CompareSkillRowsById(void *, void *);
 s32 Sally_CompareRowsByOrderTable(void *, void *);
 
 typedef struct {
-    u32 b0 : 1;
-    u32 b1 : 7;
-    u32 b8 : 8;
-    u32 hi : 16;
-} EA;
+    u32 isNew : 1;
+    u32 unk_0_1 : 7;
+    u32 skillIndex : 8;
+    u32 id : 16;
+} SkillEntry;
 
 typedef struct {
-    u32 f : 1;
-    u32 cnt : 15;
-    u32 key : 16;
-} EB;
+    u32 isNew : 1;
+    u32 count : 15;
+    u32 id : 16;
+} ItemEntry;
 
 typedef union {
-    u32 raw;
-    EA a;
-    EB b;
-} Row;
+    u32 bits;
+    SkillEntry skill;
+    ItemEntry item;
+} ListRow;
 
 typedef struct {
-    Row rows[0x102];
-    EB list[0x102];
-    EA items[0x102];
+    ListRow rows[0x102];
+    ItemEntry inventory[0x102];
+    SkillEntry skills[0x102];
     u8 pad[0xd00 - 0xc18];
     u8 pad2[0x38];
-    u8 x[3];
-    u8 y[3];
+    u8 unk_D38[3];
+    u8 unk_D3B[3];
     u8 pad3[2];
-    s32 d40;
-    s32 d44;
-    s32 d48;
-    s32 d4c;
-    s16 sy;
-    u8 d52;
-    u8 d53;
-    u8 d54;
-    u8 d55;
-    u8 d56;
-} D1;
+    s32 scrollbarPos;
+    s32 openSkillId;
+    s32 pressedItemId;
+    s32 openSkillTypeId;
+    s16 unk_D50;
+    u8 firstRow;
+    u8 rowCount;
+    u8 dragging;
+    u8 scrolling;
+    u8 visibleRows;
+} SallyListView;
 
 typedef struct {
-    u32 t : 3;
-    u32 r : 29;
-    u32 w4;
-} Item;
+    u32 unk_0 : 3;
+    u32 mode : 8;
+    u32 unk_B : 8;
+    u32 sortMode : 4;
+    u32 itemTab : 3;
+    u32 unk_1A : 6;
+} SallyFlags;
 
 typedef struct {
-    u32 pad[2];
-    Item it[1];
-} Tbl;
+    u8 unk_0[8];
+    s32 objTileMain;
+    u8 unk_C[0x488 - 0xc];
+    SallyFlags flags;
+} SallyView;
 
-typedef struct {
-    u8 pad[0xc];
-    Tbl *tbl;
-} Sys;
+extern SallyView sSallyWork;
+extern SallyListView sSallyList;
+extern void *sSallySortBuffer;
 
-typedef struct {
-    u32 pad : 3;
-    u32 v3 : 8;
-    u32 gap : 8;
-    u32 v19 : 4;
-    u32 f23 : 3;
-    u32 rest : 6;
-} Ctl;
-
-typedef struct {
-    u8 pad0[8];
-    s32 w8;
-    u8 pad[0x488 - 0xc];
-    Ctl c;
-} G;
-
-extern G data_ov112_020ec588;
-extern D1 data_ov112_020eca1c;
-extern Sys *data_0203673c;
-extern void *data_ov112_020eedc4;
-
-void Sally_RebuildItemList(s32 arg) {
+void Sally_RebuildItemList(s32 redrawMode) {
     s32 i;
-    s32 n;
-    s32 m;
-    s32 cat;
-    Sys *sys;
-    s32 a;
-    s32 b;
-    s32 k;
+    s32 count;
+    s32 filled;
+    s32 category;
+    GameData *sys;
+    s32 firstTile;
+    s32 endTile;
+    s32 copySize;
 
-    switch (data_ov112_020ec588.c.f23) {
+    switch (sSallyWork.flags.itemTab) {
         case 0:
-            cat                      = 1;
-            data_ov112_020ec588.c.v3 = 2;
+            category              = 1;
+            sSallyWork.flags.mode = 2;
             break;
         case 1:
-            cat                      = 2;
-            data_ov112_020ec588.c.v3 = 4;
+            category              = 2;
+            sSallyWork.flags.mode = 4;
             break;
         case 2:
-            cat                      = 3;
-            data_ov112_020ec588.c.v3 = 8;
+            category              = 3;
+            sSallyWork.flags.mode = 8;
             break;
         case 3:
-            data_ov112_020ec588.c.v3 = 0x10;
+            sSallyWork.flags.mode = 0x10;
             break;
         default:
             return;
     }
-    data_ov112_020eca1c.d52 = 0;
-    data_ov112_020eca1c.sy  = 0;
-    data_ov112_020eca1c.d55 = 0;
-    data_ov112_020eca1c.d54 = 0;
-    data_ov112_020eca1c.d40 = 0;
-    data_ov112_020eca1c.d48 = 0;
-    data_ov112_020eca1c.d4c = 0;
-    data_ov112_020eca1c.d44 = 0;
-    if (data_ov112_020ec588.c.f23 == 3) {
+    sSallyList.firstRow        = 0;
+    sSallyList.unk_D50         = 0;
+    sSallyList.scrolling       = 0;
+    sSallyList.dragging        = 0;
+    sSallyList.scrollbarPos    = 0;
+    sSallyList.pressedItemId   = 0;
+    sSallyList.openSkillTypeId = 0;
+    sSallyList.openSkillId     = 0;
+    if (sSallyWork.flags.itemTab == 3) {
         for (i = 0; i < 3; i++) {
-            data_ov112_020eca1c.x[i] = 0;
-            data_ov112_020eca1c.y[i] = 0;
+            sSallyList.unk_D38[i] = 0;
+            sSallyList.unk_D3B[i] = 0;
         }
-        n = 0;
+        count = 0;
         for (i = 0; i < 0x102; i++) {
-            if (data_ov112_020eca1c.items[i].hi != 0 && data_ov112_020eca1c.items[i].b1 != 0 &&
-                data_ov112_020eca1c.items[i].b0 != 0 && Sally_IsElementUsedByOtherHero(data_ov112_020eca1c.items[i].hi) == 0) {
-                data_ov112_020eca1c.rows[n].a.b0 = data_ov112_020eca1c.items[i].b0;
-                data_ov112_020eca1c.rows[n].a.hi = data_ov112_020eca1c.items[i].hi;
-                data_ov112_020eca1c.rows[n].a.b8 = data_ov112_020eca1c.items[i].b8;
-                data_ov112_020eca1c.rows[n].a.b1 = data_ov112_020eca1c.items[i].b1;
-                n++;
+            if (sSallyList.skills[i].id != 0 && sSallyList.skills[i].unk_0_1 != 0 && sSallyList.skills[i].isNew != 0 &&
+                Sally_IsElementUsedByOtherHero(sSallyList.skills[i].id) == 0) {
+                sSallyList.rows[count].skill.isNew      = sSallyList.skills[i].isNew;
+                sSallyList.rows[count].skill.id         = sSallyList.skills[i].id;
+                sSallyList.rows[count].skill.skillIndex = sSallyList.skills[i].skillIndex;
+                sSallyList.rows[count].skill.unk_0_1    = sSallyList.skills[i].unk_0_1;
+                count++;
             }
         }
-        m = n;
+        filled = count;
         for (i = 0; i < 0x102; i++) {
-            if (data_ov112_020eca1c.items[i].hi != 0 && data_ov112_020eca1c.items[i].b1 != 0 &&
-                data_ov112_020eca1c.items[i].b0 == 0 && Sally_IsElementUsedByOtherHero(data_ov112_020eca1c.items[i].hi) == 0) {
-                data_ov112_020eca1c.rows[n].a.b0 = data_ov112_020eca1c.items[i].b0;
-                data_ov112_020eca1c.rows[n].a.hi = data_ov112_020eca1c.items[i].hi;
-                data_ov112_020eca1c.rows[n].a.b8 = data_ov112_020eca1c.items[i].b8;
-                data_ov112_020eca1c.rows[n].a.b1 = data_ov112_020eca1c.items[i].b1;
-                n++;
+            if (sSallyList.skills[i].id != 0 && sSallyList.skills[i].unk_0_1 != 0 && sSallyList.skills[i].isNew == 0 &&
+                Sally_IsElementUsedByOtherHero(sSallyList.skills[i].id) == 0) {
+                sSallyList.rows[count].skill.isNew      = sSallyList.skills[i].isNew;
+                sSallyList.rows[count].skill.id         = sSallyList.skills[i].id;
+                sSallyList.rows[count].skill.skillIndex = sSallyList.skills[i].skillIndex;
+                sSallyList.rows[count].skill.unk_0_1    = sSallyList.skills[i].unk_0_1;
+                count++;
             }
         }
-        data_ov112_020eca1c.d53 = n;
-        for (; n < 0x102; n++) {
-            data_ov112_020eca1c.rows[n].a.hi = 0;
-            data_ov112_020eca1c.rows[n].a.b8 = 0;
-            data_ov112_020eca1c.rows[n].a.b1 = 0;
-            data_ov112_020eca1c.rows[n].a.b0 = 0;
+        sSallyList.rowCount = count;
+        for (; count < 0x102; count++) {
+            sSallyList.rows[count].skill.id         = 0;
+            sSallyList.rows[count].skill.skillIndex = 0;
+            sSallyList.rows[count].skill.unk_0_1    = 0;
+            sSallyList.rows[count].skill.isNew      = 0;
         }
-        data_ov112_020eca1c.d56 = 2;
+        sSallyList.visibleRows = 2;
     } else {
-        n = 0;
+        count = 0;
         for (i = 0; i < 0x102; i++) {
-            if (data_ov112_020eca1c.list[i].key != 0 && data_ov112_020eca1c.list[i].cnt != 0 &&
-                data_0203673c->tbl->it[data_ov112_020eca1c.list[i].key].t == cat && data_ov112_020eca1c.list[i].f != 0) {
-                data_ov112_020eca1c.rows[n].b.f   = data_ov112_020eca1c.list[i].f;
-                data_ov112_020eca1c.rows[n].b.key = data_ov112_020eca1c.list[i].key;
-                data_ov112_020eca1c.rows[n].b.cnt = data_ov112_020eca1c.list[i].cnt;
-                n++;
+            if (sSallyList.inventory[i].id != 0 && sSallyList.inventory[i].count != 0 &&
+                gGameData->items->entries[sSallyList.inventory[i].id].slot == category && sSallyList.inventory[i].isNew != 0) {
+                sSallyList.rows[count].item.isNew = sSallyList.inventory[i].isNew;
+                sSallyList.rows[count].item.id    = sSallyList.inventory[i].id;
+                sSallyList.rows[count].item.count = sSallyList.inventory[i].count;
+                count++;
             }
         }
-        m = n;
+        filled = count;
         for (i = 0; i < 0x102; i++) {
-            if (data_ov112_020eca1c.list[i].key != 0 && data_ov112_020eca1c.list[i].cnt != 0 &&
-                data_0203673c->tbl->it[data_ov112_020eca1c.list[i].key].t == cat && data_ov112_020eca1c.list[i].f == 0) {
-                data_ov112_020eca1c.rows[n].b.f   = data_ov112_020eca1c.list[i].f;
-                data_ov112_020eca1c.rows[n].b.key = data_ov112_020eca1c.list[i].key;
-                data_ov112_020eca1c.rows[n].b.cnt = data_ov112_020eca1c.list[i].cnt;
-                n++;
+            if (sSallyList.inventory[i].id != 0 && sSallyList.inventory[i].count != 0 &&
+                gGameData->items->entries[sSallyList.inventory[i].id].slot == category && sSallyList.inventory[i].isNew == 0) {
+                sSallyList.rows[count].item.isNew = sSallyList.inventory[i].isNew;
+                sSallyList.rows[count].item.id    = sSallyList.inventory[i].id;
+                sSallyList.rows[count].item.count = sSallyList.inventory[i].count;
+                count++;
             }
         }
-        data_ov112_020eca1c.d53 = n;
-        for (; n < 0x102; n++) {
-            data_ov112_020eca1c.rows[n].b.key = 0;
-            data_ov112_020eca1c.rows[n].b.cnt = 0;
-            data_ov112_020eca1c.rows[n].b.f   = 0;
+        sSallyList.rowCount = count;
+        for (; count < 0x102; count++) {
+            sSallyList.rows[count].item.id    = 0;
+            sSallyList.rows[count].item.count = 0;
+            sSallyList.rows[count].item.isNew = 0;
         }
-        data_ov112_020eca1c.d56 = 5;
+        sSallyList.visibleRows = 5;
     }
-    data_ov112_020eedc4 = OS_AllocFromHeap(0, -1, MATH_QSortStackBufferSize(0x102));
-    switch (data_ov112_020ec588.c.v19) {
+    sSallySortBuffer = OS_AllocFromHeap(0, -1, MATH_QSortStackBufferSize(0x102));
+    switch (sSallyWork.flags.sortMode) {
         case 0:
-            if (m > 1) {
-                MATH_QSort(&data_ov112_020eca1c, m, 4, Sally_CompareRowsById, data_ov112_020eedc4);
+            if (filled > 1) {
+                MATH_QSort(&sSallyList, filled, 4, Sally_CompareRowsById, sSallySortBuffer);
             }
             break;
         case 1:
-            MATH_QSort(&data_ov112_020eca1c, 0x102, 4, Sally_CompareRowsById, data_ov112_020eedc4);
+            MATH_QSort(&sSallyList, 0x102, 4, Sally_CompareRowsById, sSallySortBuffer);
             break;
         case 2:
-            MATH_QSort(&data_ov112_020eca1c, 0x102, 4, Sally_CompareItemsByStat1, data_ov112_020eedc4);
+            MATH_QSort(&sSallyList, 0x102, 4, Sally_CompareItemsByStat1, sSallySortBuffer);
             break;
         case 3:
-            MATH_QSort(&data_ov112_020eca1c, 0x102, 4, Sally_CompareItemsByStat2, data_ov112_020eedc4);
+            MATH_QSort(&sSallyList, 0x102, 4, Sally_CompareItemsByStat2, sSallySortBuffer);
             break;
         case 4:
-            MATH_QSort(&data_ov112_020eca1c, 0x102, 4, Sally_CompareItemsByStat3, data_ov112_020eedc4);
+            MATH_QSort(&sSallyList, 0x102, 4, Sally_CompareItemsByStat3, sSallySortBuffer);
             break;
         case 5:
-            MATH_QSort(&data_ov112_020eca1c, 0x102, 4, Sally_CompareItemsByStat4, data_ov112_020eedc4);
+            MATH_QSort(&sSallyList, 0x102, 4, Sally_CompareItemsByStat4, sSallySortBuffer);
             break;
         case 6:
-            if (m > 1) {
-                MATH_QSort(&data_ov112_020eca1c, m, 4, Sally_CompareSkillRowsById, data_ov112_020eedc4);
+            if (filled > 1) {
+                MATH_QSort(&sSallyList, filled, 4, Sally_CompareSkillRowsById, sSallySortBuffer);
             }
             break;
         case 7:
-            MATH_QSort(&data_ov112_020eca1c, 0x102, 4, Sally_CompareSkillRowsById, data_ov112_020eedc4);
+            MATH_QSort(&sSallyList, 0x102, 4, Sally_CompareSkillRowsById, sSallySortBuffer);
         case 8:
-            MATH_QSort(&data_ov112_020eca1c, 0x102, 4, Sally_CompareRowsByOrderTable, data_ov112_020eedc4);
+            MATH_QSort(&sSallyList, 0x102, 4, Sally_CompareRowsByOrderTable, sSallySortBuffer);
             break;
     }
-    OS_FreeToHeap(0, -1, data_ov112_020eedc4);
+    OS_FreeToHeap(0, -1, sSallySortBuffer);
     if (Sally_IsSelectedUnitValid() == 0) {
         return;
     }
     i = 0x101;
-    if (data_ov112_020ec588.c.f23 == 3) {
+    if (sSallyWork.flags.itemTab == 3) {
         for (; i > 0; i--) {
-            data_ov112_020eca1c.rows[i].raw = data_ov112_020eca1c.rows[i - 1].raw;
+            sSallyList.rows[i].bits = sSallyList.rows[i - 1].bits;
         }
-        data_ov112_020eca1c.rows[i].a.hi = 0xffff;
-        data_ov112_020eca1c.rows[i].a.b8 = 1;
-        data_ov112_020eca1c.d53++;
-        for (m = 0; m < 3; m++) {
-            Sally_RenderSkillRowNames(m, 1, 8);
+        sSallyList.rows[i].skill.id         = 0xffff;
+        sSallyList.rows[i].skill.skillIndex = 1;
+        sSallyList.rowCount++;
+        for (filled = 0; filled < 3; filled++) {
+            Sally_RenderSkillRowNames(filled, 1, 8);
         }
         VBlankIntrWaitInGame();
-        a                      = 0x420;
-        b                      = 0x480;
-        k                      = (b - a) * 32;
-        data_ov112_020ec588.w8 = b;
-        MIi_CpuCopy32((u8 *) 0x6800000 + (a * 32 + 0x8000), (u8 *) 0x6400000 + a * 32, k);
-        a                      = 0x480;
-        b                      = 0x4e0;
-        k                      = (b - a) * 32;
-        data_ov112_020ec588.w8 = b;
-        MIi_CpuCopy32((u8 *) 0x6800000 + (a * 32 + 0x8000), (u8 *) 0x6400000 + a * 32, k);
+        firstTile              = 0x420;
+        endTile                = 0x480;
+        copySize               = (endTile - firstTile) * 32;
+        sSallyWork.objTileMain = endTile;
+        MIi_CpuCopy32((u8 *) 0x6800000 + (firstTile * 32 + 0x8000), (u8 *) HW_OBJ_VRAM + firstTile * 32, copySize);
+        firstTile              = 0x480;
+        endTile                = 0x4e0;
+        copySize               = (endTile - firstTile) * 32;
+        sSallyWork.objTileMain = endTile;
+        MIi_CpuCopy32((u8 *) 0x6800000 + (firstTile * 32 + 0x8000), (u8 *) HW_OBJ_VRAM + firstTile * 32, copySize);
         Sally_RedrawMainScreen();
     } else {
         for (; i > 0; i--) {
-            data_ov112_020eca1c.rows[i].raw = data_ov112_020eca1c.rows[i - 1].raw;
+            sSallyList.rows[i].bits = sSallyList.rows[i - 1].bits;
         }
-        data_ov112_020eca1c.rows[i].b.key = 0xffff;
-        data_ov112_020eca1c.rows[i].b.cnt = 0x63;
-        data_ov112_020eca1c.d53++;
-        if (arg == 3) {
+        sSallyList.rows[i].item.id    = 0xffff;
+        sSallyList.rows[i].item.count = 0x63;
+        sSallyList.rowCount++;
+        if (redrawMode == 3) {
             VBlankIntrWaitInGame();
-            a = 0x420;
-            MIi_CpuClear16(0, (void *) (0x6800000 + 0x8000 + a * 32), 0x1800);
-            for (m = 0; m < 5; m++) {
-                Sally_RenderItemRowName(m, 3, 8);
+            firstTile = 0x420;
+            MIi_CpuClear16(0, (void *) (0x6800000 + 0x8000 + firstTile * 32), 0x1800);
+            for (filled = 0; filled < 5; filled++) {
+                Sally_RenderItemRowName(filled, 3, 8);
             }
-            a                      = 0x420;
-            b                      = 0x4e0;
-            data_ov112_020ec588.w8 = b;
-            MIi_CpuCopy32((u8 *) 0x6800000 + (a * 32 + 0x8000), (u8 *) 0x6400000 + a * 32, (0x4e0 - 0x420) * 32);
+            firstTile              = 0x420;
+            endTile                = 0x4e0;
+            sSallyWork.objTileMain = endTile;
+            MIi_CpuCopy32((u8 *) 0x6800000 + (firstTile * 32 + 0x8000), (u8 *) HW_OBJ_VRAM + firstTile * 32,
+                          (0x4e0 - 0x420) * 32);
             Sally_RedrawMainScreen();
         } else {
-            Sally_RedrawItemRowNames(0, arg);
+            Sally_RedrawItemRowNames(0, redrawMode);
         }
     }
 }

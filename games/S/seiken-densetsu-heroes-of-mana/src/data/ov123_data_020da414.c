@@ -17,22 +17,22 @@ extern u8 WifiSetupRecord_GetScoreA[];
 extern u8 WifiSetupRecord_GetScoreB[];
 extern u8 WifiSetupRecord_Empty[];
 
-u32 data_ov123_020da414[8]  = {(u32) &WifiSetupRankEntry_DtorThunk,
-                               (u32) &WifiSetupRankEntry_DeletingDtorThunk,
-                               (u32) &WifiSetupStream_ReturnZeroB,
-                               (u32) &WifiSetupStream_EmptyHookC,
-                               (u32) &WifiSetupStream_ReturnZeroA,
-                               (u32) &WifiSetupRankEntry_DeserializeThunk,
-                               0x00000000,
-                               0x00000000};
-u32 data_ov123_020da434[11] = {(u32) &WifiSetupRecord_Dtor,
-                               (u32) &WifiSetupRecord_DeletingDtor,
-                               (u32) &WifiSetupRecord_Serialize,
-                               (u32) &WifiSetupRecord_Deserialize,
-                               (u32) &WifiSetupRecord_IsValid,
-                               (u32) &WifiSetupRecord_FillFromSave,
-                               (u32) &WifiSetupRecord_GetScoreA,
-                               (u32) &WifiSetupRecord_GetScoreB,
-                               (u32) &WifiSetupRecord_Empty,
-                               0x00000000,
-                               0x00000000};
+u32 sRankEntryVtable2[8] = {(u32) &WifiSetupRankEntry_DtorThunk,
+                            (u32) &WifiSetupRankEntry_DeletingDtorThunk,
+                            (u32) &WifiSetupStream_ReturnZeroB,
+                            (u32) &WifiSetupStream_EmptyHookC,
+                            (u32) &WifiSetupStream_ReturnZeroA,
+                            (u32) &WifiSetupRankEntry_DeserializeThunk,
+                            0x00000000,
+                            0x00000000};
+u32 sRecordVtable[11]    = {(u32) &WifiSetupRecord_Dtor,
+                            (u32) &WifiSetupRecord_DeletingDtor,
+                            (u32) &WifiSetupRecord_Serialize,
+                            (u32) &WifiSetupRecord_Deserialize,
+                            (u32) &WifiSetupRecord_IsValid,
+                            (u32) &WifiSetupRecord_FillFromSave,
+                            (u32) &WifiSetupRecord_GetScoreA,
+                            (u32) &WifiSetupRecord_GetScoreB,
+                            (u32) &WifiSetupRecord_Empty,
+                            0x00000000,
+                            0x00000000};

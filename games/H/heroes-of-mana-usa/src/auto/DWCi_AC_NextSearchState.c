@@ -15,32 +15,32 @@ s32 DWCi_AC_StartProbeOrRetry(S *);
 s32 DWCi_AC_RetrySearch(S *);
 void DWCi_AC_StartSearchState(s32);
 
-s32 DWCi_AC_NextSearchState(S *arg0, s32 arg1) {
-    s32 state = arg1;
+s32 DWCi_AC_NextSearchState(S *work, s32 curState) {
+    s32 state = curState;
     switch (state) {
         case 3:
-            if (arg0->b12 != 0 || arg0->h16 != 0) {
+            if (work->b12 != 0 || work->h16 != 0) {
                 if (DWCi_AC_MakeSsidList(1) != 0) {
                     state = 4;
                 } else {
-                    state = DWCi_AC_StartProbeOrRetry(arg0);
+                    state = DWCi_AC_StartProbeOrRetry(work);
                 }
             } else {
-                if (arg0->hi >= 1) {
+                if (work->hi >= 1) {
                     state = 6;
                 } else {
-                    state = DWCi_AC_RetrySearch(arg0);
+                    state = DWCi_AC_RetrySearch(work);
                 }
             }
             break;
         case 4:
-            state = DWCi_AC_StartProbeOrRetry(arg0);
+            state = DWCi_AC_StartProbeOrRetry(work);
             break;
         case 5:
-            if (arg0->hi >= 1) {
+            if (work->hi >= 1) {
                 state = 6;
             } else {
-                state = DWCi_AC_RetrySearch(arg0);
+                state = DWCi_AC_RetrySearch(work);
             }
             break;
     }

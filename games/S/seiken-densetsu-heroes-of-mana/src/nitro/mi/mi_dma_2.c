@@ -11,7 +11,7 @@ extern void OS_Terminate(void);
 /* func_02067384 from https://github.com/GoldieLeGenie/DQIV-DECOMP libs/NitroSDK/src/mi/mi_dma.c (license: none), reused by
  * tools/donor_match.py */
 static inline void UnkWaitDmaBusy(u32 dmaNo) {
-    vu32 *cnt = &(((vu32 *) 0x040000b0)[(dmaNo) * 3 + 2]);
+    vu32 *cnt = &(((vu32 *) 0x040000b0)[dmaNo * 3 + 2]);
     while (*cnt & 0x80000000) {
     }
 }
@@ -32,10 +32,10 @@ void MI_WaitDma(u32 dmaNo) {
  * tools/donor_match.py */
 void MI_StopDma(u32 dmaNo) {
     u32 e = OS_DisableInterrupts();
-    (((vu16 *) 0x040000b0)[(dmaNo) * 6 + 5]) &= ~0x3a00;
-    (((vu16 *) 0x040000b0)[(dmaNo) * 6 + 5]) &= ~0x8000;
-    (((vu16 *) 0x040000b0)[(dmaNo) * 6 + 5]);
-    (((vu16 *) 0x040000b0)[(dmaNo) * 6 + 5]);
+    (((vu16 *) 0x040000b0)[dmaNo * 6 + 5]) &= ~0x3a00;
+    (((vu16 *) 0x040000b0)[dmaNo * 6 + 5]) &= ~0x8000;
+    (((vu16 *) 0x040000b0)[dmaNo * 6 + 5]);
+    (((vu16 *) 0x040000b0)[dmaNo * 6 + 5]);
     if (dmaNo == 0) {
         vu32 *p = (vu32 *) (0x040000b0 + dmaNo * 12);
         p[0]    = 0;
@@ -49,7 +49,7 @@ void MI_StopDma(u32 dmaNo) {
  * tools/donor_match.py */
 void MIi_CheckAnotherAutoDMA(u32 dmaNo, u32 dmaType) {
     s32 i;
-    vu32 *cnt = &(((vu32 *) 0x040000b0)[(0) * 3 + 2]);
+    vu32 *cnt = &(((vu32 *) 0x040000b0)[0 * 3 + 2]);
 
     for (i = 0; i < 3; i++, cnt += 3) {
         u32 dmaCnt;

@@ -1,9 +1,9 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-s32 GetSeireiKazu_ShisetuLevTableSub(void *);                    /* extern */
-extern void *data_ov000_0204d468;
+s32 GetSeireiKazu_ShisetuLevTableSub(void *);
 
 void GetSeireiKazu_ShisetuLevTable(void) {
-    M2C_FIELD(data_ov000_0204d468, s32 *, 0x77C) = GetSeireiKazu_ShisetuLevTableSub(data_ov000_0204d468 + 0x780);
+    gBattle->spiritLevelTable = GetSeireiKazu_ShisetuLevTableSub(((u8 *) gBattle) + 0x780);
 }

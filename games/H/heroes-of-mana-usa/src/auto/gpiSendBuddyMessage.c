@@ -1,49 +1,50 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-s32 gpiSendServerBuddyMessage(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-s32 gpiPeerAddMessage(M2C_UNK, s32, M2C_UNK, M2C_UNK); /* extern */
-s32 gpiPeerStartConnect(M2C_UNK, s32);              /* extern */
-s32 gpiPeerGetSig(M2C_UNK, s32);              /* extern */
-s32 gpiAddPeer(M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-s32 gpiGetPeerByProfile();                          /* extern */
-s32 gpiGetProfile(M2C_UNK, M2C_UNK, void **); /* extern */
+s32 gpiSendServerBuddyMessage(s32, s32, s32, s32);
+s32 gpiPeerAddMessage(s32, s32, s32, s32);
+s32 gpiPeerStartConnect(s32, s32);
+s32 gpiPeerGetSig(s32, s32);
+s32 gpiAddPeer(s32, s32, s32);
+s32 gpiGetPeerByProfile();
+s32 gpiGetProfile(s32, s32, void **);
 
-s32 gpiSendBuddyMessage(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    void *sp0;
-    s32 temp_r0;
-    s32 temp_r0_2;
-    s32 var_r0;
-    s32 var_r8;
-    void *temp_r0_3;
+s32 gpiSendBuddyMessage(s32 connection, s32 profileId, s32 type, s32 message) {
+    void *profile;
+    s32 result;
+    s32 result2;
+    s32 result3;
+    s32 peer;
+    void *buddyStatus;
 
-    var_r8 = gpiGetPeerByProfile();
-    if (var_r8 == 0) {
-        if ((gpiGetProfile(arg0, arg1, &sp0) == 0) || (temp_r0_3 = M2C_FIELD(sp0, void **, 8), (temp_r0_3 == NULL)) ||
-            (M2C_FIELD(temp_r0_3, s32 *, 0x14) == 0)) {
-            return gpiSendServerBuddyMessage(arg0, arg1, arg2, arg3);
+    peer = gpiGetPeerByProfile();
+    if (peer == 0) {
+        if ((gpiGetProfile(connection, profileId, &profile) == 0) ||
+            (buddyStatus = M2C_FIELD(profile, void **, 8), (buddyStatus == NULL)) ||
+            (M2C_FIELD(buddyStatus, s32 *, 0x14) == 0)) {
+            return gpiSendServerBuddyMessage(connection, profileId, type, message);
         }
-        var_r8 = gpiAddPeer(arg0, arg1, 1);
-        if (var_r8 == 0) {
+        peer = gpiAddPeer(connection, profileId, 1);
+        if (peer == 0) {
             return 1;
         }
-        if (M2C_FIELD(sp0, s32 *, 0x18) == 0) {
-            temp_r0_2 = gpiPeerGetSig(arg0, var_r8);
-            if (temp_r0_2 != 0) {
-                return temp_r0_2;
+        if (M2C_FIELD(profile, s32 *, 0x18) == 0) {
+            result2 = gpiPeerGetSig(connection, peer);
+            if (result2 != 0) {
+                return result2;
             }
             goto block_12;
         }
-        temp_r0 = gpiPeerStartConnect(arg0, var_r8);
-        if (temp_r0 != 0) {
-            return temp_r0;
+        result = gpiPeerStartConnect(connection, peer);
+        if (result != 0) {
+            return result;
         }
         goto block_12;
     }
 block_12:
-    var_r0 = gpiPeerAddMessage(arg0, var_r8, arg2, arg3);
-    if (var_r0 == 0) {
-        var_r0 = 0;
+    result3 = gpiPeerAddMessage(connection, peer, type, message);
+    if (result3 == 0) {
+        result3 = 0;
     }
-    return var_r0;
+    return result3;
 }

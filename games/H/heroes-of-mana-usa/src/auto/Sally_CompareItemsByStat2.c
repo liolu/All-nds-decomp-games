@@ -1,56 +1,53 @@
+#include "game_state.h"
 #include "m2c.h"
-typedef struct {
-    u32 a : 3;
-    u32 t1 : 3;
-    u32 v1 : 12;
-    u32 t2 : 3;
-    u32 v2 : 11;
-    u32 w1;
-} Ent;
-typedef struct {
-    u8 pad[0xc];
-    Ent *tab;
-} Tbl;
-extern Tbl *data_0203673c;
+/* stat bonus and penalty of an item */
+typedef struct ItemStats {
+    u32 : 3;
+    u32 bonusKind : 3;
+    u32 bonusValue : 12;
+    u32 penaltyKind : 3;
+    u32 penaltyValue : 11;
+    u32 unk_4;
+} ItemStats;
 
-s32 Sally_CompareItemsByStat2(u32 *p, u32 *q) {
-    s32 ka;
-    s32 kb;
-    u32 a;
-    u32 b;
-    Ent *e1;
-    Ent *e2;
-    a = *p >> 16;
-    if (a == 0) {
-        if ((*q >> 16) == 0) {
+s32 Sally_CompareItemsByStat2(u32 *rowA, u32 *rowB) {
+    s32 statA;
+    s32 statB;
+    u32 idA;
+    u32 idB;
+    ItemStats *itemsA;
+    ItemStats *itemsB;
+    idA = *rowA >> 16;
+    if (idA == 0) {
+        if ((*rowB >> 16) == 0) {
             return 0;
         }
     }
-    if (a == 0) {
+    if (idA == 0) {
         return 1;
     }
-    b = *q >> 16;
-    if (b == 0) {
+    idB = *rowB >> 16;
+    if (idB == 0) {
         return -1;
     }
-    kb = 0;
-    ka = kb;
-    e1 = data_0203673c->tab + 1;
-    if (e1[a].t1 == 2) {
-        ka += e1[a].v1;
+    statB  = 0;
+    statA  = statB;
+    itemsA = (ItemStats *) gGameData->items + 1;
+    if (itemsA[idA].bonusKind == 2) {
+        statA += itemsA[idA].bonusValue;
     }
-    e2 = data_0203673c->tab + 1;
-    if (e2[b].t1 == 2) {
-        kb += e2[b].v1;
+    itemsB = (ItemStats *) gGameData->items + 1;
+    if (itemsB[idB].bonusKind == 2) {
+        statB += itemsB[idB].bonusValue;
     }
-    if (e1[a].t2 == 2) {
-        ka = ka - e1[a].v2;
+    if (itemsA[idA].penaltyKind == 2) {
+        statA -= itemsA[idA].penaltyValue;
     }
-    if (e2[b].t2 == 2) {
-        kb = kb - e2[b].v2;
+    if (itemsB[idB].penaltyKind == 2) {
+        statB -= itemsB[idB].penaltyValue;
     }
-    if (ka == kb) {
-        return a - b;
+    if (statA == statB) {
+        return idA - idB;
     }
-    return kb - ka;
+    return statB - statA;
 }

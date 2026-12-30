@@ -1,19 +1,15 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
-extern u8 data_ov112_020ed764;
+#include "ov112_state.h"
+
+extern SallyUnitSlot sSallyUnitSlots[];
 void Sally_ClearSlotPressedBits(void) {
-    u8 *var_r3;
-    s32 var_r2;
-    u16 temp_r1;
-    void *temp_r0;
-    var_r3 = &data_ov112_020ed764;
-    var_r2 = 0;
-    do {
-        temp_r0 = ((void *) ((u8 *) var_r3 + 0x200));
-        var_r2 += 1;
-        M2C_FIELD(var_r3, u16 *, 0x202) = (u16) (M2C_FIELD(var_r3, u16 *, 0x202) & ~4);
-        temp_r1                         = M2C_FIELD(var_r3, u16 *, 0x202);
-        M2C_FIELD(temp_r0, s16 *, 2)    = (s16) (temp_r1 & ~8);
-        var_r3 += 0x204;
-    } while (var_r2 < 0xB);
+    SallyUnitSlot *slot;
+    s32 i;
+
+    slot = sSallyUnitSlots;
+    for (i = 0; i < 0xB; i++, slot++) {
+        slot->button1Pressed = 0;
+        slot->button2Pressed = 0;
+    }
 }

@@ -3,7 +3,7 @@
 
 void *DWCi_AC_GetWork(s32);
 
-s8 DWCi_AC_GetHiddenSsidChannel(s32 arg0) {
+s8 DWCi_AC_GetHiddenSsidChannel(s32 index) {
     u8 i;
     u8 count;
     u16 mask;
@@ -16,7 +16,7 @@ s8 DWCi_AC_GetHiddenSsidChannel(s32 arg0) {
     count = 0;
     do {
         if (mask & (1 << i)) {
-            if (count == arg0) {
+            if (count == index) {
                 return (s8) i;
             }
             count++;

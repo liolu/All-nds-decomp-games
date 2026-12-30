@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-M2C_UNK DWCi_HEAPlFree2(M2C_UNK);               /* extern */
+s32 DWCi_HEAPlFree2(s32);
 
-void WifiSetupConnectionTest_Free(void *arg0, M2C_UNK arg1) {
-    DWCi_HEAPlFree2(arg1);
+void WifiSetupConnectionTest_Free(void *name, s32 ptr) {
+    DWCi_HEAPlFree2(ptr);
 }

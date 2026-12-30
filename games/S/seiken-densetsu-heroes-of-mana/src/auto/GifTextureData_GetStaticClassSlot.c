@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-extern M2C_UNK data_ov004_020caa38;
+extern M2C_UNK gGifTextureDataClass;
 
-M2C_UNK *GifTextureData_GetStaticClassSlot(void) {
-    return &data_ov004_020caa38;
+s32 *GifTextureData_GetStaticClassSlot(void) {
+    return &gGifTextureDataClass;
 }

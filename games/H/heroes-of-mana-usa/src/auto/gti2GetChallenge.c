@@ -18,8 +18,8 @@ u8 *gti2GetChallenge(u8 *buffer) {
     buffer[0] = 33 + rand() % 93;
     odd       = 0;
     for (i = 1; i < 32; i++) {
-        odd       = ((((odd ^ ((i ^ buffer[i - 1]) & 1)) ^ (buffer[0] & 1)) ^ (buffer[0] < 79 ? 1 : 0)) ^
-               (buffer[i - 1] < buffer[0] ? 1 : 0));
+        odd = (((odd ^ ((i ^ buffer[i - 1]) & 1)) ^ (buffer[0] & 1)) ^ (buffer[0] < 79 ? 1 : 0)) ^
+              (buffer[i - 1] < buffer[0] ? 1 : 0);
         buffer[i] = 33 + rand() % 93;
         if ((odd && !(buffer[i] & 1)) || (!odd && (buffer[i] & 1) == 1)) {
             buffer[i]++;

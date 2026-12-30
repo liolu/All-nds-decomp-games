@@ -1,23 +1,16 @@
 #include "m2c.h"
-typedef struct S {
-    u8 pad[0x14];
-    u8 *code;
-    u8 pad2[0x4e0];
-    u16 pc;
-    u16 done : 1;
-    u16 rest : 15;
-} S;
-extern S *data_ov119_020f2f68;
-extern void (*data_ov119_020f1cf4[])(void);
+#include "ov119_state.h"
+extern EventRunningObject *sEventRunState;
+extern void (*gEventCommandTable[])(void);
 void Event_RunCommands(s32 n) {
-    s32 i                     = 0;
-    data_ov119_020f2f68->done = 0;
+    s32 i                = 0;
+    sEventRunState->done = 0;
     if (n <= 0) {
         return;
     }
     do {
-        data_ov119_020f1cf4[data_ov119_020f2f68->code[data_ov119_020f2f68->pc]]();
-        if (data_ov119_020f2f68->done) {
+        gEventCommandTable[sEventRunState->code[sEventRunState->pc_u16]]();
+        if (sEventRunState->done) {
             return;
         }
         i++;

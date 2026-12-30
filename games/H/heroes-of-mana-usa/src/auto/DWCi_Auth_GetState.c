@@ -1,18 +1,18 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
+#include "ov123_state.h"
 
-M2C_UNK OS_LockMutex(void *);                       /* extern */
-M2C_UNK OS_UnlockMutex(void *);                      /* extern */
-extern void *data_ov123_020e1658;
+s32 OS_LockMutex(void *);
+s32 OS_UnlockMutex(void *);
 
 s32 DWCi_Auth_GetState(void) {
-    s32 temp_r4;
+    s32 state2;
 
-    if (data_ov123_020e1658 == NULL) {
+    if (((u8 *) sAuthWork) == NULL) {
         return 0x16;
     }
-    OS_LockMutex(data_ov123_020e1658 + 0x13D8);
-    temp_r4 = M2C_FIELD(data_ov123_020e1658, s32 *, 0x1004);
-    OS_UnlockMutex(data_ov123_020e1658 + 0x13D8);
-    return temp_r4;
+    OS_LockMutex(((u8 *) sAuthWork) + 0x13D8);
+    state2 = sAuthWork->state;
+    OS_UnlockMutex(((u8 *) sAuthWork) + 0x13D8);
+    return state2;
 }

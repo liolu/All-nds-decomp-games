@@ -1,14 +1,14 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK gsSocketShutdown(s32, M2C_UNK);          /* extern */
-M2C_UNK closesocket(s32);                   /* extern */
-M2C_UNK ClosePendingCallbacks();                      /* extern */
-M2C_UNK DWCi_GsFree();                      /* extern */
+s32 gsSocketShutdown(s32, s32);
+s32 closesocket(s32);
+s32 ClosePendingCallbacks();
+s32 DWCi_GsFree();
 extern s32 data_ov123_020db368;
-extern s32 data_ov123_020e0e94;
-extern s32 data_ov123_020e0e98;
-extern s32 data_ov123_020e0ea8;
+extern s32 sStatsRecvLen;
+extern s32 sStatsRecvBuf;
+extern s32 sStatsRecvMax;
 
 void CloseStatsConnection(void) {
     if (data_ov123_020db368 != -1) {
@@ -17,11 +17,11 @@ void CloseStatsConnection(void) {
     }
     data_ov123_020db368 = -1;
     ClosePendingCallbacks();
-    if (data_ov123_020e0e98 == 0) {
+    if (sStatsRecvBuf == 0) {
         return;
     }
     DWCi_GsFree();
-    data_ov123_020e0e98 = 0;
-    data_ov123_020e0ea8 = 0;
-    data_ov123_020e0e94 = 0;
+    sStatsRecvBuf = 0;
+    sStatsRecvMax = 0;
+    sStatsRecvLen = 0;
 }

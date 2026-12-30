@@ -8,9 +8,9 @@ void CPSi_rc4_crypt(u8 *s, u8 *buf, s32 n) {
     if (n > 0) {
         do {
             u8 a, b;
-            i    = i + 1;
-            a    = S[i];
-            j    = j + a;
+            i += 1;
+            a = S[i];
+            j += a;
             b    = S[j];
             S[i] = b;
             S[j] = a;

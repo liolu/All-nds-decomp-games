@@ -1,10 +1,10 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-M2C_UNK ana_ReadKey();                      /* extern */
-M2C_UNK GetPanelTouch(s32);                   /* extern */
+s32 ana_ReadKey();
+s32 GetPanelTouch(s32);
 
-void GetKeyAndTouch(M2C_UNK arg0) {
-    GetPanelTouch(arg0);
+void GetKeyAndTouch(s32 unused) {
+    GetPanelTouch(unused);
     ana_ReadKey();
 }

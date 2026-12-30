@@ -1,29 +1,29 @@
 /* compiler: 2.0/sp1p5 -profile */
-typedef struct Tbl {
-    int a;
-    int pal;
-    unsigned char idx;
-} Tbl;
-extern Tbl *LoadNclNceNcg2Table(int *, int, int);
+#include "game_state.h"
+typedef struct IconGraphics {
+    int objData;
+    int colors;
+    unsigned char paletteNo;
+} IconGraphics;
+extern IconGraphics *LoadNclNceNcg2Table(int *, int, int);
 extern void SetColorRoll(int, int, int, int, int, int, int);
-extern unsigned char *SetStatusIcon(int, int, int, int, int, int, int, int, int, int);
-extern unsigned char *data_ov000_0205154c;
-extern unsigned char *data_ov000_02051548;
+extern ComIcon *SetStatusIcon(int, int, int, int, int, int, int, s32 *, int, int);
+extern DisplayWork *gDisplay;
 
-void Put_MissionStartCompleteWinLose(int arg) {
-    int info[4];
-    Tbl *t;
-    unsigned char *r;
-    info[3] = arg;
-    info[0] = 5;
-    info[1] = 11;
-    info[2] = 1;
-    t       = LoadNclNceNcg2Table(info, 0, 4);
-    if (t != 0) {
-        SetColorRoll(*(int *) (data_ov000_0205154c + 0x160) + (t->idx << 5), t->pal, 5, 11, 1, 1, 6);
-        r = SetStatusIcon(0xFFA5, 0, 0x180, 0x60, t->idx, 0, 0x12, (int) data_ov000_02051548 + 0x78C, t->a, 0);
-        r[0x3E] |= 0x80;
-        *(int *) (r + 0xC) &= ~0x200000;
-        *(short *) (r + 0x72) = 0x80;
+void Put_MissionStartCompleteWinLose(int variant) {
+    int request[4];
+    IconGraphics *graphics;
+    ComIcon *icon;
+    request[3] = variant;
+    request[0] = 5;
+    request[1] = 11;
+    request[2] = 1;
+    graphics   = LoadNclNceNcg2Table(request, 0, 4);
+    if (graphics != 0) {
+        SetColorRoll((int) gDisplay->objPalette + (graphics->paletteNo << 5), graphics->colors, 5, 11, 1, 1, 6);
+        icon = SetStatusIcon(0xFFA5, 0, 0x180, 0x60, graphics->paletteNo, 0, 0x12, &gBattle->icons, graphics->objData, 0);
+        icon->unk_3E_7 = 1;
+        *(int *) ((u8 *) icon + 0xC) &= ~0x200000;
+        icon->param = 0x80;
     }
 }

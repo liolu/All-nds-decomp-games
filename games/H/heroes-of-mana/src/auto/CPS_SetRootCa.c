@@ -1,19 +1,19 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-extern M2C_UNK OSi_ThreadInfo;
+extern s32 OSi_ThreadInfo;
 
-void CPS_SetRootCa(s32 arg0, s32 arg1) {
-    void *temp_r2;
-    void *temp_r2_2;
+void CPS_SetRootCa(s32 caList, s32 caCount) {
+    void *soc;
+    void *sslContext;
 
-    temp_r2 = M2C_FIELD(M2C_FIELD(&OSi_ThreadInfo, void **, 4), void **, 0xA4);
-    if (temp_r2 == NULL) {
+    soc = M2C_FIELD(M2C_FIELD(&OSi_ThreadInfo, void **, 4), void **, 0xA4);
+    if (soc == NULL) {
         return;
     }
-    temp_r2_2 = M2C_FIELD(temp_r2, void **, 0xC);
-    if (temp_r2_2 != NULL) {
-        M2C_FIELD(temp_r2_2, s32 *, 0x814) = arg0;
-        M2C_FIELD(temp_r2_2, s32 *, 0x818) = arg1;
+    sslContext = M2C_FIELD(soc, void **, 0xC);
+    if (sslContext != NULL) {
+        M2C_FIELD(sslContext, s32 *, 0x814) = caList;
+        M2C_FIELD(sslContext, s32 *, 0x818) = caCount;
     }
 }

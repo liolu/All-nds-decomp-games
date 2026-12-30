@@ -1,10 +1,10 @@
 #include "engine.h"
 #include "m2c.h"
 
-void GX_SetBankForBGExtPltt(M2C_UNK);
-void MI_WaitDma(M2C_UNK);
+void GX_SetBankForBGExtPltt(s32);
+void MI_WaitDma(s32);
 extern s32 GXi_DmaId;
-extern M2C_UNK sSubBGExtPltt;
+extern s32 sSubBGExtPltt;
 s32 GX_ResetBankForOBJExtPltt();
 
 void GX_EndLoadBGExtPltt(void) {
@@ -18,11 +18,11 @@ void GX_EndLoadBGExtPltt(void) {
 }
 
 void GX_BeginLoadOBJExtPltt(void) {
-    s32 temp_r0;
+    s32 bank;
 
-    temp_r0                             = GX_ResetBankForOBJExtPltt();
-    M2C_FIELD(&sSubBGExtPltt, s32 *, 8) = temp_r0;
-    switch (temp_r0) {
+    bank                                = GX_ResetBankForOBJExtPltt();
+    M2C_FIELD(&sSubBGExtPltt, s32 *, 8) = bank;
+    switch (bank) {
         case 0x0:
             return;
         case 0x40:

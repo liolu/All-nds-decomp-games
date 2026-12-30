@@ -9,21 +9,21 @@ typedef struct {
     Fx x;
     Fx y;
     Fx z;
-} VecFx;
+} Vec3fx;
 
-extern "C" void Vec3_RotateY(VecFx *, VecFx *, Fx);
+extern "C" void Vec3_RotateY(Vec3fx *, Vec3fx *, Fx);
 extern "C" void Fx32_CosDeg(Fx *, Fx);
 extern "C" void Fx32_Mul(Fx *, Fx *, Fx);
 extern "C" void Fx32_SinDeg(Fx *, Fx);
 
-extern "C" void Vec3_FromPolar(VecFx *out, Fx b, Fx c, Fx d) {
-    VecFx a;
-    VecFx tmp;
-    Fx u;
-    Fx t;
-    Fx w;
-    Fx r;
-    Fx s;
+extern "C" void Vec3_FromPolar(Vec3fx *out, Fx pitch, Fx yaw, Fx unused) {
+    Vec3fx rotated;
+    Vec3fx result;
+    Fx scaledX;
+    Fx cosPitch;
+    Fx sinPitch;
+    Fx scaledZ;
+    Fx cosPitch2;
 
     out->x.v = 0;
     out->y.v = 0;
@@ -31,15 +31,15 @@ extern "C" void Vec3_FromPolar(VecFx *out, Fx b, Fx c, Fx d) {
     out->x.v = 0;
     out->y.v = 0;
     out->z.v = 0x10000;
-    Vec3_RotateY(&tmp, out, c);
-    a    = tmp;
-    *out = a;
-    Fx32_CosDeg(&t, b);
-    Fx32_Mul(&u, &out->x, t);
-    out->x = u;
-    Fx32_SinDeg(&w, b);
-    out->y = w;
-    Fx32_CosDeg(&s, b);
-    Fx32_Mul(&r, &out->z, s);
-    out->z = r;
+    Vec3_RotateY(&result, out, yaw);
+    rotated = result;
+    *out    = rotated;
+    Fx32_CosDeg(&cosPitch, pitch);
+    Fx32_Mul(&scaledX, &out->x, cosPitch);
+    out->x = scaledX;
+    Fx32_SinDeg(&sinPitch, pitch);
+    out->y = sinPitch;
+    Fx32_CosDeg(&cosPitch2, pitch);
+    Fx32_Mul(&scaledZ, &out->z, cosPitch2);
+    out->z = scaledZ;
 }

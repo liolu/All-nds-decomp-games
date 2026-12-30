@@ -1,18 +1,18 @@
 #include "m2c.h"
 
-M2C_UNK Memo_DrawMonsterRowName(s32, M2C_UNK, M2C_UNK); /* extern */
+s32 Memo_DrawMonsterRowName(s32, s32, s32);
 
-void Memo_RedrawMonsterNames(s32 arg0, M2C_UNK arg1, M2C_UNK arg2) {
-    s32 temp_r4;
-    s32 var_r5;
+void Memo_RedrawMonsterNames(s32 firstRow, s32 redrawMode, s32 screenFlags) {
+    s32 endRow;
+    s32 row;
 
-    temp_r4 = arg0 + 0xB;
-    var_r5  = 0;
-    if (temp_r4 <= 0) {
+    endRow = firstRow + 0xB;
+    row    = 0;
+    if (endRow <= 0) {
         return;
     }
     do {
-        Memo_DrawMonsterRowName(var_r5, arg1, arg2);
-        var_r5 += 1;
-    } while (var_r5 < temp_r4);
+        Memo_DrawMonsterRowName(row, redrawMode, screenFlags);
+        row += 1;
+    } while (row < endRow);
 }

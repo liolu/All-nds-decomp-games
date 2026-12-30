@@ -1,23 +1,24 @@
+#include "hwregs.h"
 #include "m2c.h"
 
-M2C_UNK GXx_SetMasterBrightness_(s32, s32);         /* extern */
-M2C_UNK Wireless_WaitFrames(M2C_UNK);               /* extern */
+s32 GXx_SetMasterBrightness_(s32, s32);
+s32 Wireless_WaitFrames(s32);
 
-void Wireless_FadeOut(s32 arg0, s32 arg1) {
-    s32 var_r6;
+void Wireless_FadeOut(s32 targetBrightness, s32 screenMask) {
+    s32 brightness;
 
-    var_r6 = 0;
-    if (arg0 > 0) {
+    brightness = 0;
+    if (targetBrightness > 0) {
         return;
     }
     do {
         Wireless_WaitFrames(2);
-        if (arg1 & 1) {
-            GXx_SetMasterBrightness_(0x0400006C, var_r6);
+        if (screenMask & 1) {
+            GXx_SetMasterBrightness_(REG_MASTER_BRIGHT_ADDR, brightness);
         }
-        if (arg1 & 2) {
-            GXx_SetMasterBrightness_(0x0400106C, var_r6);
+        if (screenMask & 2) {
+            GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT_ADDR, brightness);
         }
-        var_r6 -= 1;
-    } while (var_r6 >= arg0);
+        brightness -= 1;
+    } while (brightness >= targetBrightness);
 }

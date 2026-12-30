@@ -1,5 +1,5 @@
 /* compiler: 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto */
-/* func_02023c04 from https://github.com/dothacktranslate/okamiden-decomp src/main/func_02023c04.c (license: none), reused by
+/* func_02021388 from https://github.com/dothacktranslate/okamiden-decomp src/main/func_02021388.c (license: none), reused by
  * tools/donor_match.py */
 typedef unsigned int undefined4;
 void _Z14SetupCatchInfoP12ThrowContextll(undefined4 *param_1, int param_2, int param_3)

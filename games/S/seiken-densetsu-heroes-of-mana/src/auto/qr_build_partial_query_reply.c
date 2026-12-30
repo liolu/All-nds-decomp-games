@@ -22,8 +22,8 @@ typedef struct {
     s32 n;
 } Lst;
 
-extern u8 data_ov123_020d6ff8[];
-extern u8 *data_ov123_020d71bc[];
+extern u8 kQr2Unknown[];
+extern u8 *sQr2RegisteredKeyList[];
 extern u8 data_ov123_020d7000[];
 
 void qr2_buffer_addA(Buf *b, u8 *s);
@@ -58,9 +58,9 @@ void qr_build_partial_query_reply(Ctx *c, Buf *b, s32 mode, s32 count, u8 *data)
     if (count == 0xFF) {
         c->fn94(mode, &t, c->p10c);
         for (i = 0; i < t.n; i++) {
-            u8 *s = data_ov123_020d71bc[t.d[i]];
+            u8 *s = sQr2RegisteredKeyList[t.d[i]];
             if (s == 0) {
-                s = data_ov123_020d6ff8;
+                s = kQr2Unknown;
             }
             qr2_buffer_addA(b, s);
             if (mode == 0) {

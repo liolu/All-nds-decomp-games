@@ -1,24 +1,24 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK MIi_CpuCopy16(s32, s32, s32);               /* extern */
-extern s32 data_ov123_020e469c;
+s32 MIi_CpuCopy16(s32, s32, s32);
+extern s32 sScreenMap;
 
-void WifiSetupScreenMap_CopyRect(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s32 var_r6;
-    s32 var_r5;
-    s32 var_r8;
+void WifiSetupScreenMap_CopyRect(s32 srcTiles, s32 dstTile, s32 width, s32 height) {
+    s32 dst;
+    s32 row;
+    s32 src;
 
-    var_r8 = arg0;
-    var_r6 = data_ov123_020e469c + 4 + (arg1 * 2);
-    var_r5 = 0;
-    if (arg3 <= 0) {
+    src = srcTiles;
+    dst = sScreenMap + 4 + (dstTile * 2);
+    row = 0;
+    if (height <= 0) {
         return;
     }
     do {
-        MIi_CpuCopy16(var_r8, var_r6, arg2 * 2);
-        var_r5 += 1;
-        var_r8 += 0x40;
-        var_r6 += 0x40;
-    } while (var_r5 < arg3);
+        MIi_CpuCopy16(src, dst, width * 2);
+        row += 1;
+        src += 0x40;
+        dst += 0x40;
+    } while (row < height);
 }

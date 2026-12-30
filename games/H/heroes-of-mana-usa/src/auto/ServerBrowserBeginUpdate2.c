@@ -6,8 +6,8 @@ extern void SBQueryEngineAddQueryKey(void *, s32);
 extern s32 SBServerListConnectAndQuery(void *, char *, s32, s32, s32);
 extern void msleep(s32);
 extern s32 ServerBrowserThink(void *);
-extern char *data_ov123_020db91c[];
-extern char data_ov123_020dbd74[];
+extern char *sQr2RegisteredKeyList[];
+extern char kSbKeyFormat[];
 
 s32 ServerBrowserBeginUpdate2(u8 *obj, s32 flag, s32 v, u8 *list, s32 n, s32 a, s32 b, s32 c) {
     char buf[256] = {0};
@@ -19,11 +19,11 @@ s32 ServerBrowserBeginUpdate2(u8 *obj, s32 flag, s32 v, u8 *list, s32 n, s32 a, 
     while (i < n) {
         char *s;
         u8 *p = list + i;
-        s     = data_ov123_020db91c[*p];
+        s     = sQr2RegisteredKeyList[*p];
         if (len + strlen(s) + 1 >= 0x100) {
             break;
         }
-        len += sprintf(buf + len, data_ov123_020dbd74, s);
+        len += sprintf(buf + len, kSbKeyFormat, s);
         SBQueryEngineAddQueryKey(obj, *p);
         i++;
     }

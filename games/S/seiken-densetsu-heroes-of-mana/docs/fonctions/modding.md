@@ -238,7 +238,7 @@ Une icône de bataille porte un numéro (0xFF01 et plus) : `SearchComObjByComno`
 
 ## Carte de bataille
 
-La carte fait 40 × 40 cases. `case = (position + 0x50000) >> 14` et, dans l'autre sens, `position = (case << 14) - 0x4E000` (`ObjAZtoAreaAZ` (`0x02056964`), `AreaAZtoObjAZ` (`0x020569c0`)). Le terrain est à +0x2E0 de l'état de bataille (bit 24 = eau, bit 26 = bloqué), le brouillard à +0x540, le numéro de carte à +0x258. La table des cartes est `data_ov003_020a9364`.
+La carte fait 40 × 40 cases. `case = (position + 0x50000) >> 14` et, dans l'autre sens, `position = (case << 14) - 0x4E000` (`ObjAZtoAreaAZ` (`0x02056964`), `AreaAZtoObjAZ` (`0x020569c0`)). Le terrain est à +0x2E0 de l'état de bataille (bit 24 = eau, bit 26 = bloqué), le brouillard à +0x540, le numéro de carte à +0x258. La table des cartes est `gMapTable`.
 
 **Pour un mod**
 
@@ -317,7 +317,7 @@ Un ordre du joueur passe par `objSetDistanceForOrder` (`0x02056cb0`), qui l'envo
 
 ## Combat
 
-`ActionWazaByLogic` (`0x02068300`) lance une attaque ; `calcHitRate` (`0x020934ec`) donne la réussite, `calcDamage` (`0x02093530`) les dégâts, `SetDamagePutWithID` les applique, `ObjToDeath` (`0x0205a814`) fait mourir l'unité. Dégâts = (puissance de l'attaque + de l'attaquant) × 75 à 124 %, puis bonus de métier, éléments (table `data_ov003_020a7e00`), altérations ; maximum 999.
+`ActionWazaByLogic` (`0x02068300`) lance une attaque ; `calcHitRate` (`0x020934ec`) donne la réussite, `calcDamage` (`0x02093530`) les dégâts, `SetDamagePutWithID` les applique, `ObjToDeath` (`0x0205a814`) fait mourir l'unité. Dégâts = (puissance de l'attaque + de l'attaquant) × 75 à 124 %, puis bonus de métier, éléments (table `gElementAffinityTable`), altérations ; maximum 999.
 
 **Pour un mod**
 
@@ -401,7 +401,7 @@ Le vaisseau est à la fois une unité de la carte (ancre, grappin, dégâts) et 
 
 **Pour un mod**
 
-- **À l'ouverture de l'intérieur** : `SetUpDataInShip` (`0x020ddd30`) alloue la zone de travail (`data_ov109_020e54c0`).
+- **À l'ouverture de l'intérieur** : `SetUpDataInShip` (`0x020ddd30`) alloue la zone de travail (`gShipScreen`).
 - **Temps de fabrication** : `CountingTimeInShip` (`0x0208d1cc`) fait avancer les 9 emplacements de chaque vaisseau.
 - **Ancre** : `SetShipAnchor` (`0x0205fb78`), `IsThereHookCondition` (`0x0205f078`).
 - Le vaisseau d'une nation est l'unité dont le numéro est à +0x2AE de la nation.

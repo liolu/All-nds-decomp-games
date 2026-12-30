@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK DWCi_HandleQR2Error();                      /* extern */
+s32 DWCi_HandleQR2Error();
 
 void DWCi_QR2AddErrorCallback(void) {
     DWCi_HandleQR2Error();

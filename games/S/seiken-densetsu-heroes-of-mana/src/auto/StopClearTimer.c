@@ -1,8 +1,7 @@
 /* compiler: 1.2/sp3 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-extern void *data_ov000_0204d468;
-
 void StopClearTimer(void) {
-    M2C_FIELD(data_ov000_0204d468, s32 *, 0xD0) = (s32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0xD0) & ~0x1000);
+    gBattle->eventFlags &= ~0x1000;
 }

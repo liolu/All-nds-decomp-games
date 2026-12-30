@@ -1,11 +1,12 @@
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-u16 SpritePartList_GetCount(void *arg0) {
-    u16 *temp_r0;
+u16 SpritePartList_GetCount(SpritePartList *self) {
+    u16 *data;
 
-    temp_r0 = M2C_FIELD(arg0, u16 **, 4);
-    if (temp_r0 == NULL) {
+    data = ((void *) self->unk_4);
+    if (data == NULL) {
         return 0U;
     }
-    return *temp_r0;
+    return *data;
 }

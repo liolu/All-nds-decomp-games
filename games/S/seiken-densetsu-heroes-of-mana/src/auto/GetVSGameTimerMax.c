@@ -1,10 +1,10 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
-extern u8 data_ov003_020b11cc[];
-extern s32 data_ov003_020a7ed4[];
+extern u8 gVsSettings[];
+extern s32 sVsTimeLimitTable[];
 s32 GetVSGameTimerMax(void) {
-    if (data_ov003_020b11cc[1] >= 4) {
-        data_ov003_020b11cc[1] = 3;
+    if (gVsSettings[1] >= 4) {
+        gVsSettings[1] = 3;
     }
-    return data_ov003_020a7ed4[data_ov003_020b11cc[1]];
+    return sVsTimeLimitTable[gVsSettings[1]];
 }

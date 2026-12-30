@@ -10,28 +10,28 @@ typedef struct {
     u8 conversion_char;
     s32 field_width;
     s32 precision;
-} PF;
+} print_format;
 
-char *longlong2str(s64 num, char *buff, PF format) {
+char *longlong2str(s64 num, char *buff, print_format format) {
     u64 unsigned_num;
     u64 base;
-    char *p;
-    s32 n;
+    char *cursor;
+    s32 digit;
     s32 digits;
     s32 minus     = 0;
     s32 precision = format.precision;
-    u8 alt        = format.alternate_form;
+    u8 alternate  = format.alternate_form;
     s32 width     = format.field_width;
     s32 sign      = format.sign_options;
-    u8 conv       = format.conversion_char;
+    u8 conversion = format.conversion_char;
 
-    p      = buff;
-    *--p   = 0;
-    digits = 0;
-    if (num == 0 && precision == 0 && !(alt && conv == 'o')) {
-        return p;
+    cursor    = buff;
+    *--cursor = 0;
+    digits    = 0;
+    if (num == 0 && precision == 0 && !(alternate && conversion == 'o')) {
+        return cursor;
     }
-    switch (conv) {
+    switch (conversion) {
         case 'd':
         case 'i':
             base = 10;
@@ -58,20 +58,20 @@ char *longlong2str(s64 num, char *buff, PF format) {
     }
     unsigned_num = num;
     do {
-        n = (s32) (unsigned_num % base);
+        digit = unsigned_num % base;
         unsigned_num /= base;
-        if (n < 10) {
-            n += '0';
-        } else if (conv == 'x') {
-            n += 'a' - 10;
+        if (digit < 10) {
+            digit += '0';
+        } else if (conversion == 'x') {
+            digit += 'a' - 10;
         } else {
-            n += 'A' - 10;
+            digit += 'A' - 10;
         }
-        *--p = n;
+        *--cursor = digit;
         ++digits;
     } while (unsigned_num != 0);
-    if (base == 8 && alt && *p != '0') {
-        *--p = '0';
+    if (base == 8 && alternate && *cursor != '0') {
+        *--cursor = '0';
         ++digits;
     }
     if (format.justification == 2) {
@@ -79,28 +79,28 @@ char *longlong2str(s64 num, char *buff, PF format) {
         if (minus || sign) {
             --precision;
         }
-        if (base == 16 && alt) {
+        if (base == 16 && alternate) {
             precision -= 2;
         }
     }
-    if (buff - p + precision > 509) {
+    if (buff - cursor + precision > 509) {
         return 0;
     }
     if (digits < precision) {
         do {
-            *--p = '0';
+            *--cursor = '0';
         } while (++digits < precision);
     }
-    if (base == 16 && alt) {
-        *--p = conv;
-        *--p = '0';
+    if (base == 16 && alternate) {
+        *--cursor = conversion;
+        *--cursor = '0';
     }
     if (minus) {
-        *--p = '-';
+        *--cursor = '-';
     } else if (sign == 1) {
-        *--p = '+';
+        *--cursor = '+';
     } else if (sign == 2) {
-        *--p = ' ';
+        *--cursor = ' ';
     }
-    return p;
+    return cursor;
 }

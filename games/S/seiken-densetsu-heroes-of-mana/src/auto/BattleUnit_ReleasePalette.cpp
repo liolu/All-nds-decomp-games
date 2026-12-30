@@ -1,31 +1,40 @@
 #include "m2c.h"
 
-struct VT {
-    virtual void f0();
-    virtual void f1();
-    virtual void f2();
-    virtual void f3();
-    virtual s32 f4();
+struct Palette16 {
+    virtual void vfunc_00();
+    virtual void DeleteDtor();
+    virtual void vfunc_08();
+    virtual void vfunc_0C();
+    virtual s32 GetData();
+};
+
+struct BattleUnitView {
+    u8 pad_0[0x4];
+    s32 unitIndex;
+    u8 pad_8[0x10];
+    s32 originalColors;
+    u8 pad_1C[0x40];
+    Palette16 *palette;
 };
 
 extern "C" {
-extern u8 data_ov003_020acc4c[];
-void BattleUnit_ReleasePalette(u8 *arg0) {
-    VT *obj;
-    s32 r5;
+extern s32 gUnitPalettePtrs[][0x110 / 4];
+void BattleUnit_ReleasePalette(BattleUnitView *self) {
+    Palette16 *palette;
+    s32 colors;
 
-    obj = *(VT **) (arg0 + 0x5C);
-    if (obj == 0) {
+    palette = self->palette;
+    if (palette == 0) {
         return;
     }
-    r5 = *(s32 *) (data_ov003_020acc4c + *(s32 *) (arg0 + 4) * 0x110);
-    if (r5 != obj->f4()) {
-        *(s32 *) (arg0 + 0x18) = r5;
+    colors = gUnitPalettePtrs[self->unitIndex][0];
+    if (colors != palette->GetData()) {
+        self->originalColors = colors;
     }
-    obj = *(VT **) (arg0 + 0x5C);
-    if (obj != 0) {
-        obj->f1();
+    palette = self->palette;
+    if (palette != 0) {
+        palette->DeleteDtor();
     }
-    *(s32 *) (data_ov003_020acc4c + *(s32 *) (arg0 + 4) * 0x110) = *(s32 *) (arg0 + 0x18);
+    gUnitPalettePtrs[self->unitIndex][0] = self->originalColors;
 }
 }

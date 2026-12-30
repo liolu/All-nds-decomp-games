@@ -1,29 +1,29 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK __msl_assertion_failed(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK memmove(s32, s32, s32);               /* extern */
-s32 ArrayNth(void *, s32);               /* extern */
-M2C_UNK SetElement(void *, M2C_UNK, s32);  /* extern */
-M2C_UNK ArrayGrow(void *);                /* extern */
+s32 __msl_assertion_failed(s32 *, s32 *, s32, s32);
+s32 memmove(s32, s32, s32);
+s32 ArrayNth(void *, s32);
+s32 SetElement(void *, s32, s32);
+s32 ArrayGrow(void *);
 extern M2C_UNK data_ov123_020d5398;
 extern M2C_UNK data_ov123_020d53d0;
 
-void ArrayInsertAt(void *arg0, M2C_UNK arg1, s32 arg2) {
-    s32 temp_r7;
-    s32 temp_r8;
+void ArrayInsertAt(void *array, s32 elem, s32 index) {
+    s32 nextElem;
+    s32 lastIndex;
 
-    if ((arg2 < 0) || (arg2 > (s32) M2C_FIELD(arg0, s32 *, 0))) {
+    if ((index < 0) || (index > (s32) M2C_FIELD(array, s32 *, 0))) {
         __msl_assertion_failed(&data_ov123_020d53d0, &data_ov123_020d5398, 0, 0xA7);
     }
-    if (M2C_FIELD(arg0, s32 *, 0) == M2C_FIELD(arg0, s32 *, 4)) {
-        ArrayGrow(arg0);
+    if (M2C_FIELD(array, s32 *, 0) == M2C_FIELD(array, s32 *, 4)) {
+        ArrayGrow(array);
     }
-    M2C_FIELD(arg0, s32 *, 0) = (s32) (M2C_FIELD(arg0, s32 *, 0) + 1);
-    temp_r8                   = M2C_FIELD(arg0, s32 *, 0) - 1;
-    if (arg2 < temp_r8) {
-        temp_r7 = ArrayNth(arg0, arg2 + 1);
-        memmove(temp_r7, ArrayNth(arg0, arg2), M2C_FIELD(arg0, s32 *, 8) * (temp_r8 - arg2));
+    M2C_FIELD(array, s32 *, 0) += 1;
+    lastIndex = M2C_FIELD(array, s32 *, 0) - 1;
+    if (index < lastIndex) {
+        nextElem = ArrayNth(array, index + 1);
+        memmove(nextElem, ArrayNth(array, index), M2C_FIELD(array, s32 *, 8) * (lastIndex - index));
     }
-    SetElement(arg0, arg1, arg2);
+    SetElement(array, elem, index);
 }

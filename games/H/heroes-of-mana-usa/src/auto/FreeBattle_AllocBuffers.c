@@ -1,48 +1,48 @@
 #include "m2c.h"
+#include "ov120_state.h"
 
-extern s32 data_ov120_020f46bc[];
-extern u8 data_ov120_020f41e0[];
+extern FreeBattleState sFreeBattleState;
 s32 OS_AllocFromHeap(u32 a, s32 b, s32 c);
 void OS_FreeToHeap(u32 a, s32 b, void *c);
 
 s32 FreeBattle_AllocBuffers(void) {
     s32 i;
-    s32 k;
-    s32 n;
-    s32 v;
+    s32 j;
+    s32 failures;
+    s32 buffer;
 
     i = 0;
     do {
-        v                            = OS_AllocFromHeap(0, -1, 0x800);
-        data_ov120_020f46bc[646 + i] = v;
+        buffer                            = OS_AllocFromHeap(0, -1, 0x800);
+        sFreeBattleWork.screenMaps_arr[i] = buffer;
         i += 1;
     } while (i < 0xB);
 
-    n = 0;
-    i = 0;
+    failures = 0;
+    i        = 0;
     do {
-        v = data_ov120_020f46bc[646 + i];
+        buffer = sFreeBattleWork.screenMaps_arr[i];
         i += 1;
-        if (v == 0) {
-            n += 1;
+        if (buffer == 0) {
+            failures += 1;
         }
     } while (i < 0xB);
 
-    if (n != 0) {
-        k = 0;
+    if (failures != 0) {
+        j = 0;
         do {
-            v = data_ov120_020f46bc[646 + k];
-            if (v != 0) {
-                OS_FreeToHeap(0, -1, (void *) v);
+            buffer = sFreeBattleWork.screenMaps_arr[j];
+            if (buffer != 0) {
+                OS_FreeToHeap(0, -1, (void *) buffer);
             }
-            k += 1;
-        } while (k < 0xB);
+            j += 1;
+        } while (j < 0xB);
         return 0;
     }
 
-    *(s32 *) (data_ov120_020f41e0 + 4)   = OS_AllocFromHeap(0, -1, 0xA00);
-    *(s32 *) (data_ov120_020f41e0 + 0xC) = OS_AllocFromHeap(0, -1, 0x600);
-    *(s32 *) (data_ov120_020f41e0 + 8)   = OS_AllocFromHeap(0, -1, 0x14);
-    *(s32 *) (data_ov120_020f41e0 + 0)   = OS_AllocFromHeap(0, -1, 0xC);
+    sFreeBattleState.records   = (u8 *) OS_AllocFromHeap(0, -1, 0xA00);
+    sFreeBattleState.listRanks = (u8 *) OS_AllocFromHeap(0, -1, 0x600);
+    sFreeBattleState.rankEntry = (FreeBattleRankReward *) OS_AllocFromHeap(0, -1, 0x14);
+    sFreeBattleState.result    = (FreeBattleRankResult *) OS_AllocFromHeap(0, -1, 0xC);
     return 1;
 }

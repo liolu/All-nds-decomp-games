@@ -1,26 +1,26 @@
 #include "m2c.h"
 
-s32 gpiFindOperationByID(void **arg0, void **arg1, s32 arg2) {
-    void *var_r3;
+s32 gpiFindOperationByID(void **connection, void **outOperation, s32 id) {
+    void *operation;
 
-    var_r3 = M2C_FIELD(*arg0, void **, 0x424);
-    if (var_r3 != NULL) {
+    operation = M2C_FIELD(*connection, void **, 0x424);
+    if (operation != NULL) {
     loop_1:
-        if (M2C_FIELD(var_r3, s32 *, 0x18) == arg2) {
-            if (arg1 != NULL) {
-                *arg1 = var_r3;
+        if (M2C_FIELD(operation, s32 *, 0x18) == id) {
+            if (outOperation != NULL) {
+                *outOperation = operation;
             }
             return 1;
         }
-        var_r3 = M2C_FIELD(var_r3, void **, 0x20);
-        if (var_r3 == NULL) {
+        operation = M2C_FIELD(operation, void **, 0x20);
+        if (operation == NULL) {
             goto block_6;
         }
         goto loop_1;
     }
 block_6:
-    if (arg1 != NULL) {
-        *arg1 = NULL;
+    if (outOperation != NULL) {
+        *outOperation = NULL;
     }
     return 0;
 }

@@ -1,78 +1,64 @@
+#include "game_state.h"
 #include "m2c.h"
 
-typedef struct St {
-    u8 p[0x10];
-    u16 hp;
-    u16 mhp;
-} St;
-typedef struct Ob {
-    u8 p[0xe8];
-    St *st;
-} Ob;
-typedef struct Gl {
-    u8 p[0x8c];
-    u32 w8c;
-} Gl;
-extern Gl *data_ov000_0204d468;
 extern void SearchGoddessOrHookWithShipFunc(void);
-s32 _s32_div_f(s32, s32);
-s32 GetUnitOfFunc(Ob *, s32, s32, void *);
-s32 distanceForRecover(s32, Ob *);
-void changeOcc(s32, Ob *, s32, s32);
-s32 GetEnemyInOneUnitSite(Ob *);
+s32 GetUnitOfFunc(Unit *, s32, s32, void *);
+s32 distanceForRecover(s32, Unit *);
+void changeOcc(s32, Unit *, s32, s32);
+s32 GetEnemyInOneUnitSite(Unit *);
 s32 GetAooNoFromCharNo(s32);
-void ReadySetUpWaza(Ob *);
-s32 distanceForBattle(s32, Ob *);
+void ReadySetUpWaza(Unit *);
+s32 distanceForBattle(s32, Unit *);
 
-void UnitLogic_Think60_BossHuntChain(Ob *o) {
-    Gl *g;
-    s32 u;
-    u32 fl;
-    St *s = o->st;
-    g     = data_ov000_0204d468;
-    fl    = g->w8c & 0x1000;
-    if (_s32_div_f(s->hp * 100, s->mhp) < 40 || fl == 0x1000) {
-        g->w8c |= 0x1000;
-        if (_s32_div_f(o->st->hp * 100, o->st->mhp) > 80) {
-            data_ov000_0204d468->w8c ^= 0x1000;
+void UnitLogic_Think60_BossHuntChain(Unit *unit) {
+    BattleState *battle;
+    s32 target;
+    u32 retreating;
+    UnitStatus *status = unit->status;
+    battle             = gBattle;
+    retreating         = battle->scriptFlags & 0x1000;
+    if (status->hp * 100 / status->maxHp < 40 || retreating == 0x1000) {
+        battle->scriptFlags |= 0x1000;
+        if (unit->status->hp * 100 / unit->status->maxHp > 80) {
+            gBattle->scriptFlags ^= 0x1000;
         }
-        u = GetUnitOfFunc(o, 0, 1, SearchGoddessOrHookWithShipFunc);
-        if (u != -1) {
-            if (distanceForRecover(u, o) == 1) {
-                changeOcc(0, o, u, 0);
+        target = GetUnitOfFunc(unit, 0, 1, SearchGoddessOrHookWithShipFunc);
+        if (target != -1) {
+            if (distanceForRecover(target, unit) == 1) {
+                changeOcc(0, unit, target, 0);
             } else {
-                changeOcc(6, o, u, 0);
+                changeOcc(6, unit, target, 0);
             }
             return;
         }
     }
-    u = GetEnemyInOneUnitSite(o);
-    if (u == -1) {
-        u = GetUnitOfFunc(o, 0, 1, SearchGoddessOrHookWithShipFunc);
-        if (u != -1 && distanceForRecover(u, o) == 1 && _s32_div_f(o->st->hp * 100, o->st->mhp) < 100) {
-            changeOcc(0, o, u, 0);
+    target = GetEnemyInOneUnitSite(unit);
+    if (target == -1) {
+        target = GetUnitOfFunc(unit, 0, 1, SearchGoddessOrHookWithShipFunc);
+        if (target != -1 && distanceForRecover(target, unit) == 1 && unit->status->hp * 100 / unit->status->maxHp < 100) {
+            changeOcc(0, unit, target, 0);
             return;
         }
-        u = GetAooNoFromCharNo(0x18);
-        if (u == -1 || _s32_div_f(o->st->hp * 100, o->st->mhp) < 60) {
-            u = GetAooNoFromCharNo(2);
-            if (u == -1) {
-                u = GetAooNoFromCharNo(9);
-                if (u == -1) {
-                    u = GetAooNoFromCharNo(0);
+        target = GetAooNoFromCharNo(0x18);
+        if (target == -1 || unit->status->hp * 100 / unit->status->maxHp < 60) {
+            target = GetAooNoFromCharNo(2);
+            if (target == -1) {
+                target = GetAooNoFromCharNo(9);
+                if (target == -1) {
+                    target = GetAooNoFromCharNo(0);
                 }
             }
-            if (u == -1) {
+            if (target == -1) {
                 return;
             }
         }
-        changeOcc(2, o, u, 0);
+        changeOcc(2, unit, target, 0);
     } else {
-        ReadySetUpWaza(o);
-        if (distanceForBattle(u, o) == 1) {
-            changeOcc(3, o, u, 0);
+        ReadySetUpWaza(unit);
+        if (distanceForBattle(target, unit) == 1) {
+            changeOcc(3, unit, target, 0);
         } else {
-            changeOcc(2, o, u, 0);
+            changeOcc(2, unit, target, 0);
         }
     }
 }

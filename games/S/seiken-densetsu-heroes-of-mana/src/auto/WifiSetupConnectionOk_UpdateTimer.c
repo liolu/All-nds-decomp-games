@@ -1,24 +1,24 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-s32 WifiSetupApp_GetKind();                          /* extern */
-M2C_UNK WifiSetupApp_GetScreenArgs(M2C_UNK, s32 *);        /* extern */
-M2C_UNK WifiSetupApp_SetStateFunc(M2C_UNK *);             /* extern */
-extern u8 data_ov123_020dfb6c;
-extern M2C_UNK WifiSetupScreens_StartQuit;
-extern M2C_UNK WifiSetupConnectionOk_FadeOut;
+s32 WifiSetupApp_GetKind();
+s32 WifiSetupApp_GetScreenArgs(s32, s32 *);
+s32 WifiSetupApp_SetStateFunc(s32 *);
+extern u8 sConnectionOkTimer;
+extern s32 WifiSetupScreens_StartQuit;
+extern s32 WifiSetupConnectionOk_FadeOut;
 
 void WifiSetupConnectionOk_UpdateTimer(void) {
-    s32 sp0;
-    s32 temp_r0;
+    s32 screenArg;
+    s32 kind;
 
-    data_ov123_020dfb6c += 1;
-    if ((u32) data_ov123_020dfb6c < 0xB4U) {
+    sConnectionOkTimer += 1;
+    if ((u32) sConnectionOkTimer < 0xB4U) {
         return;
     }
-    WifiSetupApp_GetScreenArgs(0, &sp0);
-    temp_r0 = WifiSetupApp_GetKind();
-    if ((temp_r0 != 0) && (temp_r0 == 1) && (sp0 != 0)) {
+    WifiSetupApp_GetScreenArgs(0, &screenArg);
+    kind = WifiSetupApp_GetKind();
+    if ((kind != 0) && (kind == 1) && (screenArg != 0)) {
         WifiSetupApp_SetStateFunc(&WifiSetupScreens_StartQuit);
         return;
     }

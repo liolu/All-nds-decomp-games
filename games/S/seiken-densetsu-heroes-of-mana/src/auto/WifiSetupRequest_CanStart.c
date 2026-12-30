@@ -1,7 +1,7 @@
 #include "m2c.h"
-extern u8 *data_ov123_020dfc50;
+extern u8 *sServer;
 u32 WifiSetupRequest_CanStart(s32 a, u32 b) {
-    u8 *p = data_ov123_020dfc50;
+    u8 *p = sServer;
     s32 m;
     if (p == 0) {
         return 0;

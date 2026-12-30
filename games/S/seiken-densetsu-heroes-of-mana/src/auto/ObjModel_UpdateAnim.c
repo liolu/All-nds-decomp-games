@@ -1,30 +1,30 @@
 #include "m2c.h"
 typedef struct {
-    s32 p0;
-    u8 *a;
-    s32 c;
-    u8 *cur;
-    s32 idx;
-    u8 *p14;
-} S;
+    s32 unk_00;
+    u8 *data;
+    s32 time;
+    u8 *frameMesh;
+    s32 frameTime;
+    u8 *nextMesh;
+} ObjModel;
 extern u8 *WavefrontObjData_GetNextFrame(u8 *, u8 *);
-void ObjModel_UpdateAnim(S *s) {
+void ObjModel_UpdateAnim(ObjModel *model) {
     s32 i;
-    s->c++;
-    i      = s->idx + 1;
-    s->idx = i;
-    if (i < *(s32 *) (s->cur + 4)) {
+    model->time++;
+    i                = model->frameTime + 1;
+    model->frameTime = i;
+    if (i < *(s32 *) (model->frameMesh + 4)) {
         return;
     }
     {
-        u8 *p = WavefrontObjData_GetNextFrame(s->a, s->cur);
-        if (p != 0) {
-            s->cur = p;
+        u8 *following = WavefrontObjData_GetNextFrame(model->data, model->frameMesh);
+        if (following != 0) {
+            model->frameMesh = following;
         }
     }
-    s->idx = 0;
-    s->p14 = WavefrontObjData_GetNextFrame(s->a, s->cur);
-    if (s->p14 == 0) {
-        s->p14 = s->cur;
+    model->frameTime = 0;
+    model->nextMesh  = WavefrontObjData_GetNextFrame(model->data, model->frameMesh);
+    if (model->nextMesh == 0) {
+        model->nextMesh = model->frameMesh;
     }
 }

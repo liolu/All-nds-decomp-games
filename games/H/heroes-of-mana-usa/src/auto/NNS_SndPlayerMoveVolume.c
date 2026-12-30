@@ -1,17 +1,17 @@
 /* compiler: 1.2/sp3  */
 #include "m2c.h"
 
-M2C_UNK NNSi_SndFaderSet(void *, s32, M2C_UNK);              /* extern */
+s32 NNSi_SndFaderSet(void *, s32, s32);
 
-void NNS_SndPlayerMoveVolume(void **arg0, s32 arg1, s32 arg2) {
-    void *temp_r3;
+void NNS_SndPlayerMoveVolume(void **handle, s32 targetVolume, s32 frames) {
+    void *seqPlayer;
 
-    temp_r3 = *arg0;
-    if (temp_r3 == NULL) {
+    seqPlayer = *handle;
+    if (seqPlayer == NULL) {
         return;
     }
-    if (M2C_FIELD(temp_r3, u8 *, 0x2C) == 2) {
+    if (M2C_FIELD(seqPlayer, u8 *, 0x2C) == 2) {
         return;
     }
-    NNSi_SndFaderSet(temp_r3 + 0x1C, arg1 << 8, arg2);
+    NNSi_SndFaderSet(seqPlayer + 0x1C, targetVolume << 8, frames);
 }

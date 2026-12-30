@@ -11,14 +11,14 @@ extern u8 NceMotionEventData_DeleteDtor[];
 extern u8 NceMotionEventDataClass_CreateInstance[];
 extern u8 NceMotionEventDataClass_GetName[];
 
-u32 data_ov004_020ca064[4] = {(u32) &NceMotionEventDataClass_GetName, (u32) &NceMotionEventDataClass_CreateInstance,
-                              0x00000000, 0x00000000};
-u32 data_ov004_020ca074[9] = {(u32) &NceMotionEventData_Destruct,
-                              (u32) &NceMotionEventData_DeleteDtor,
-                              (u32) &NceMotionEventData_TouchStatic,
-                              (u32) &SharedPtrCtrl_DisposeNoop,
-                              (u32) &SharedPtrCtrl_GetDeleterNull,
-                              (u32) &NceMotionEventData_Load,
-                              (u32) &NceMotionEventData_CreateEvent,
-                              0x00000000,
-                              0x00000000};
+u32 gNceMotionEventDataClassVtable[4] = {(u32) &NceMotionEventDataClass_GetName, (u32) &NceMotionEventDataClass_CreateInstance,
+                                         0x00000000, 0x00000000};
+u32 gNceMotionEventDataVtable[9]      = {(u32) &NceMotionEventData_Destruct,
+                                         (u32) &NceMotionEventData_DeleteDtor,
+                                         (u32) &NceMotionEventData_TouchStatic,
+                                         (u32) &SharedPtrCtrl_DisposeNoop,
+                                         (u32) &SharedPtrCtrl_GetDeleterNull,
+                                         (u32) &NceMotionEventData_Load,
+                                         (u32) &NceMotionEventData_CreateEvent,
+                                         0x00000000,
+                                         0x00000000};

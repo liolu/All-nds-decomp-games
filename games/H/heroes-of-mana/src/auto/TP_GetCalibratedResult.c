@@ -8,13 +8,13 @@ typedef struct {
     u8 pad2[0x28];
     u16 flags;
 } TpWork;
-extern TpWork data_0203a630;
+extern TpWork TPi_Work;
 void TP_GetCalibratedPoint(Cal *a, Cal *b);
 s32 TP_GetCalibratedResult(Cal *out) {
-    if (data_0203a630.flags & 1) {
+    if (TPi_Work.flags & 1) {
         return 1;
     }
-    *out = data_0203a630.cal;
+    *out = TPi_Work.cal;
     TP_GetCalibratedPoint(out, out);
     return 0;
 }

@@ -2,30 +2,31 @@
 typedef struct {
     u16 x;
     u16 y;
-    u8 w;
-    u8 h;
-    u8 flag : 1;
-    u8 mask : 7;
+    u8 width;
+    u8 height;
+    u8 screen : 1;
+    u8 group : 7;
     u8 id;
-} E;
-extern E data_ov112_020ebd84[];
-extern u8 data_ov112_020eca1c[];
-s32 Sally_HitTestButtons(s32 x, s32 y, s32 i, s32 end, u32 flag, u32 mask) {
-    if (mask == 0x10 && data_ov112_020eca1c[0xd52] == 0) {
-        mask = 0x20;
+} ButtonRect;
+extern ButtonRect gSallyButtonTable[];
+extern u8 sSallyList[];
+s32 Sally_HitTestButtons(s32 x, s32 y, s32 i, s32 end, u32 screen, u32 groupMask) {
+    if (groupMask == 0x10 && sSallyList[0xd52] == 0) {
+        groupMask = 0x20;
     }
     if (i < end) {
-        E *e = &data_ov112_020ebd84[i];
+        ButtonRect *button = &gSallyButtonTable[i];
         do {
-            s32 ex = data_ov112_020ebd84[i].x;
-            s32 r  = ex + data_ov112_020ebd84[i].w;
-            s32 ey = data_ov112_020ebd84[i].y;
-            s32 b  = ey + data_ov112_020ebd84[i].h;
-            if (flag == e->flag && (mask & e->mask) != 0 && x > ex && x < r && y > ey && y < b) {
-                return data_ov112_020ebd84[i].id;
+            s32 left   = gSallyButtonTable[i].x;
+            s32 right  = left + gSallyButtonTable[i].width;
+            s32 top    = gSallyButtonTable[i].y;
+            s32 bottom = top + gSallyButtonTable[i].height;
+            if (screen == button->screen && (groupMask & button->group) != 0 && x > left && x < right && y > top &&
+                y < bottom) {
+                return gSallyButtonTable[i].id;
             }
             i++;
-            e++;
+            button++;
         } while (i < end);
     }
     return -1;

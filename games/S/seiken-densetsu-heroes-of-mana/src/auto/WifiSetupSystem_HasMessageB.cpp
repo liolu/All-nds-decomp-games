@@ -9,11 +9,11 @@ struct VC0 {
     virtual void f6();
     virtual void f7();
     virtual void f8();
-    virtual M2C_UNK f9();
+    virtual s32 f9();
 };
 
-extern "C" void *data_ov123_020dfca8;
+extern "C" void *sWifiSystem;
 
 extern "C" void WifiSetupSystem_HasMessageB(void) {
-    ((VC0 *) ((u8 *) data_ov123_020dfca8 + 0xf90))->f9();
+    ((VC0 *) ((u8 *) sWifiSystem + 0xf90))->f9();
 }

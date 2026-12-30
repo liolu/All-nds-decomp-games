@@ -2,19 +2,19 @@
 #include "m2c.h"
 typedef struct {
     u8 pad[4];
-    s32 f4;
-    u32 f8;
-} T;
+    s32 data;
+    u32 size;
+} PaletteData;
 typedef struct {
     u8 pad[0x14];
-    T *t;
+    PaletteData *palette;
     u8 pad2[0xA4];
-    s32 bc;
-} O;
+    s32 paletteAddr;
+} HitMarkObj;
 s32 SearchTexPalMap(u32);
 void SetTexPaletteData(s32, s32, u32, s32);
 
-void SetHitMarkPal(O *o) {
-    o->bc = SearchTexPalMap(o->t->f8 >> 5);
-    SetTexPaletteData(o->t->f4, o->bc, o->t->f8, 0);
+void SetHitMarkPal(HitMarkObj *hitMark) {
+    hitMark->paletteAddr = SearchTexPalMap(hitMark->palette->size >> 5);
+    SetTexPaletteData(hitMark->palette->data, hitMark->paletteAddr, hitMark->palette->size, 0);
 }

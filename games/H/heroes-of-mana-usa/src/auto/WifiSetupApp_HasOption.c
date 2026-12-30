@@ -1,10 +1,10 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-extern u32 data_ov123_020e45b8;
+extern u32 sAppOptions;
 
-s32 WifiSetupApp_HasOption(s32 arg0) {
-    if (((u32) data_ov123_020e45b8 >> 4) & arg0) {
+s32 WifiSetupApp_HasOption(s32 mask) {
+    if (((u32) sAppOptions >> 4) & mask) {
         return 1;
     }
     return 0;

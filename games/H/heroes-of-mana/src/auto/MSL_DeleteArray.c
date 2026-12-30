@@ -1,14 +1,14 @@
 #include "m2c.h"
 
-M2C_UNK MSL_OperatorDeleteArray(s32);
-M2C_UNK MSL_DestroyArray(void *, s32, M2C_UNK);
+s32 MSL_OperatorDeleteArray(s32);
+s32 MSL_DestroyArray(void *, s32, s32);
 
-void MSL_DeleteArray(void *arg0, M2C_UNK arg1, s32 arg2, s32 arg3) {
-    if (arg0 == NULL) {
+void MSL_DeleteArray(void *array, s32 elementSize, s32 dtor, s32 cookieSize) {
+    if (array == NULL) {
         return;
     }
-    if (arg3 != 0) {
-        MSL_DestroyArray(arg0, M2C_FIELD(arg0, s32 *, -4), arg1);
+    if (cookieSize != 0) {
+        MSL_DestroyArray(array, M2C_FIELD(array, s32 *, -4), elementSize);
     }
-    MSL_OperatorDeleteArray(arg0 - arg2);
+    MSL_OperatorDeleteArray(array - dtor);
 }

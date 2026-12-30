@@ -1,38 +1,30 @@
 #include "m2c.h"
+#include "ov112_state.h"
 
-typedef struct F {
-    u32 a : 1;
-    u32 pad : 2;
-    u32 b : 8;
-} F;
-typedef struct G {
-    u8 pad[0x488];
-    F f;
-} G;
-typedef struct Tp {
+typedef struct TPData {
     u16 x;
     u16 y;
-    u16 z;
-    u16 w;
-} Tp;
+    u16 touch;
+    u16 validity;
+} TPData;
 void Sally_RunFrame(void);
 void TP_RequestSamplingAsync(void);
-s32 TP_WaitCalibratedResult(Tp *);
+s32 TP_WaitCalibratedResult(TPData *);
 u32 Sally_HitTestButtons(u16, u16, s32, s32, u32, u32);
-extern G data_ov112_020ec588;
+extern SallyWork sSallyWork;
 
-s32 Sally_WaitButtonRelease(u32 arg) {
-    Tp tp;
-    u32 r;
+s32 Sally_WaitButtonRelease(u32 buttonId) {
+    TPData tp;
+    u32 hit;
     while (1) {
         Sally_RunFrame();
         do {
             TP_RequestSamplingAsync();
         } while (TP_WaitCalibratedResult(&tp) != 0);
-        if (tp.z == 1) {
-            if (tp.w == 0) {
-                r = Sally_HitTestButtons(tp.x, tp.y, arg, 0x78, data_ov112_020ec588.f.a, data_ov112_020ec588.f.b);
-                if (r != arg) {
+        if (tp.touch == 1) {
+            if (tp.validity == 0) {
+                hit = Sally_HitTestButtons(tp.x, tp.y, buttonId, 0x78, sSallyWork.screensSwapped, sSallyWork.mode);
+                if (hit != buttonId) {
                     return 0;
                 }
             }

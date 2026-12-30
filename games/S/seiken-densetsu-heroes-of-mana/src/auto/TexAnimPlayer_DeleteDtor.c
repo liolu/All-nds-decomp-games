@@ -1,12 +1,12 @@
 #include "m2c.h"
 
-M2C_UNK MSL_OperatorDelete(M2C_UNK **);                  /* extern */
-M2C_UNK TexAnimPlayer_ReleaseTexture();                      /* extern */
-extern M2C_UNK data_ov004_020c99bc;
+s32 MSL_OperatorDelete(s32 **);
+s32 TexAnimPlayer_ReleaseTexture();
+extern M2C_UNK gTexAnimPlayerVtable;
 
-M2C_UNK **TexAnimPlayer_DeleteDtor(M2C_UNK **arg0) {
-    *arg0 = &data_ov004_020c99bc;
+s32 **TexAnimPlayer_DeleteDtor(s32 **self) {
+    *self = &gTexAnimPlayerVtable;
     TexAnimPlayer_ReleaseTexture();
-    MSL_OperatorDelete(arg0);
-    return arg0;
+    MSL_OperatorDelete(self);
+    return self;
 }

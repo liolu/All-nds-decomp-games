@@ -1,8 +1,8 @@
 #include "m2c.h"
 
-M2C_UNK SceneEventData_NoopDtor();                      /* extern */
+s32 SceneEventData_NoopDtor();
 
-s32 EventBootData_Destruct(s32 arg0) {
+s32 EventBootData_Destruct(s32 self) {
     SceneEventData_NoopDtor();
-    return arg0;
+    return self;
 }

@@ -1,35 +1,33 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
+#include "ov109_state.h"
+
 u32 GetTouchPanelStatus();
 s32 getComIcon(s32, s16, s16);
 void MomentTouchPanelActionInShip();
 s32 KeepTouchPanelActionInShip();
 s32 LeaveTouchPanelActionInShip();
-extern u8 *data_ov000_0204d468;
-extern u8 *data_ov000_0204d46c;
-extern u8 *data_ov109_020e54c0;
+extern DisplayWork *gDisplay;
 s32 touchIconEffectInShipCom(void) {
-    s32 var_r0;
-    u32 st;
-    if (*(u16 *) (data_ov000_0204d46c + 0x14A) != 0) {
+    s32 result;
+    u32 touchStatus;
+    if (gDisplay->touchLocked != 0) {
         if (GetTouchPanelStatus() == 1) {
-            var_r0 = 0;
+            result = 0;
         } else {
-            *(u16 *) (data_ov000_0204d46c + 0x14A) = 0;
+            gDisplay->touchLocked = 0;
             goto def;
         }
     } else {
-        if ((*(u32 *) (data_ov000_0204d468 + 0x20) << 0x12) >> 0x1F) {
-            st = GetTouchPanelStatus();
-            if ((*(u32 *) (data_ov000_0204d468 + 0x20) << 0x11) >> 0x1F) {
-                var_r0 = 0;
-                goto end;
+        if (gBattle->tutorialMode) {
+            touchStatus = GetTouchPanelStatus();
+            if (gBattle->tutorialTouched) {
+                return 0;
             }
-            if (st == 3 || st == 1) {
-                if (getComIcon(*(s32 *) (data_ov109_020e54c0 + 0x40), *(s16 *) (data_ov000_0204d46c + 0x28),
-                               *(s16 *) (data_ov000_0204d46c + 0x2A)) != 0xFF02) {
-                    var_r0 = 0;
-                    goto end;
+            if (touchStatus == 3 || touchStatus == 1) {
+                if (getComIcon(*(s32 *) gShipScreen->touchIcons, gDisplay->touchX, gDisplay->touchY) != 0xFF02) {
+                    return 0;
                 }
             }
         }
@@ -37,18 +35,17 @@ s32 touchIconEffectInShipCom(void) {
             case 3:
                 MomentTouchPanelActionInShip();
             case 1:
-                var_r0 = KeepTouchPanelActionInShip();
+                result = KeepTouchPanelActionInShip();
                 break;
             case 0:
             case 2:
-                var_r0 = LeaveTouchPanelActionInShip();
+                result = LeaveTouchPanelActionInShip();
                 break;
             default:
             def:
-                var_r0 = 0;
+                result = 0;
                 break;
         }
     }
-end:
-    return var_r0;
+    return result;
 }

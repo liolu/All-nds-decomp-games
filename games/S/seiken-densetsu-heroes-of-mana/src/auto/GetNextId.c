@@ -1,10 +1,6 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
-typedef struct {
-    u8 pad[0x2e0];
-    u8 *tbl;
-} O;
-extern O *data_ov000_0204d468;
 s32 GetNextId(s32 cur, s32 x, s32 y, s32 dx, s32 dy, s32 n) {
     u32 v;
     s32 i;
@@ -14,7 +10,7 @@ s32 GetNextId(s32 cur, s32 x, s32 y, s32 dx, s32 dy, s32 n) {
     if (n != 0) {
         yo  = y * 40;
         dyo = dy * 40;
-        tbl = data_ov000_0204d468->tbl;
+        tbl = gBattle->terrainGrid;
         do {
             x += dx;
             yo += dyo;

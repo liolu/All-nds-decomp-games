@@ -1,66 +1,45 @@
+#include "game_state.h"
 #include "m2c.h"
-typedef struct {
-    u32 pad0 : 11;
-    u32 kind : 8;
-    u32 rest : 13;
-    u8 pad[0x16 - 4];
-    u16 idx;
-} P;
-typedef struct {
-    u8 pad[0xc];
-    u32 t : 6;
-    u32 rest : 26;
-    u8 pad2[0x14 - 0x10];
-} Rec;
-typedef struct {
-    u8 pad[8];
-    Rec *recs;
-} G;
-typedef struct {
-    u8 pad[0xe8];
-    P *p;
-    u8 *q;
-} U;
-extern G *data_02038538;
-s32 GetFriendOfHalfHP(U *);
-s32 GetEnemyInOneUnitSite(U *);
-void SetWazaBySpOrNormal(U *, s32);
-void ReOrderOrderUnit(U *);
-void ReadySetUpWaza(U *);
-s32 distanceForBattle(s32, U *);
-void changeOcc(s32, U *, s32, s32);
+
+s32 GetFriendOfHalfHP(Unit *);
+s32 GetEnemyInOneUnitSite(Unit *);
+void SetWazaBySpOrNormal(Unit *, s32);
+void ReOrderOrderUnit(Unit *);
+void ReadySetUpWaza(Unit *);
+s32 distanceForBattle(s32, Unit *);
+void changeOcc(s32, Unit *, s32, s32);
 s32 GetRnd(void);
-void UnitLogicB_Think12_HealerOrFighter(U *u) {
-    s32 r4;
-    s32 f;
-    if (u->p->kind == 7) {
-        f = 0;
+void UnitLogicB_Think12_HealerOrFighter(Unit *unit) {
+    s32 target;
+    s32 isHealSkill;
+    if (unit->status->condition == 7) {
+        isHealSkill = 0;
     } else {
-        f = data_02038538->recs[u->p->idx].t == 0x15 ? 1 : 0;
+        isHealSkill = gGameData->attackParams[unit->status->specialAttackId_u16].effectType == 0x15 ? 1 : 0;
     }
-    if (f == 1) {
-        r4 = GetFriendOfHalfHP(u);
-        if (r4 == -1) {
-            r4 = GetEnemyInOneUnitSite(u);
-            SetWazaBySpOrNormal(u, 0);
+    if (isHealSkill == 1) {
+        target = GetFriendOfHalfHP(unit);
+        if (target == -1) {
+            target = GetEnemyInOneUnitSite(unit);
+            SetWazaBySpOrNormal(unit, 0);
         } else {
-            SetWazaBySpOrNormal(u, 1);
+            SetWazaBySpOrNormal(unit, 1);
         }
     } else {
-        r4 = GetEnemyInOneUnitSite(u);
+        target = GetEnemyInOneUnitSite(unit);
     }
-    if (r4 == -1) {
-        ReOrderOrderUnit(u);
+    if (target == -1) {
+        ReOrderOrderUnit(unit);
         return;
     }
-    ReadySetUpWaza(u);
-    if (distanceForBattle(r4, u) == 1) {
-        changeOcc(3, u, r4, 0);
+    ReadySetUpWaza(unit);
+    if (distanceForBattle(target, unit) == 1) {
+        changeOcc(3, unit, target, 0);
         return;
     }
-    if (GetRnd() % 100 >= u->q[6]) {
-        ReOrderOrderUnit(u);
+    if (GetRnd() % 100 >= unit->param->reactionChance) {
+        ReOrderOrderUnit(unit);
         return;
     }
-    changeOcc(6, u, r4, 0);
+    changeOcc(6, unit, target, 0);
 }

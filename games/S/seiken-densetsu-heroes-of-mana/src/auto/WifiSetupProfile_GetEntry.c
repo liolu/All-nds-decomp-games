@@ -1,5 +1,5 @@
 #include "m2c.h"
 
-s32 WifiSetupProfile_GetEntry(s32 arg0, s32 arg1) {
-    return (arg1 * 0x4C) + (arg0 + 0x40);
+s32 WifiSetupProfile_GetEntry(s32 self, s32 index) {
+    return (index * 0x4C) + (self + 0x40);
 }

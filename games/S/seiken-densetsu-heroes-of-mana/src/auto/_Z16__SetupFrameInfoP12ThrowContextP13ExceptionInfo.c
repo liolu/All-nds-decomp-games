@@ -24,8 +24,8 @@ typedef struct {
     /* 0x6c */ u8 f6c;
 } Self;
 
-void _Z16__SetupFrameInfoP12ThrowContextP13ExceptionInfo(Self *self, Arg1 *arg1) {
-    u8 *p    = arg1->f04;
+void _Z16__SetupFrameInfoP12ThrowContextP13ExceptionInfo(Self *self, Arg1 *info) {
+    u8 *p    = info->f04;
     u8 flags = *p;
     u8 *q;
 

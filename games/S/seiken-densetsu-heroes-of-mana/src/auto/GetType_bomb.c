@@ -1,44 +1,45 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-extern u8 data_ov003_020a3c54[];
+extern u8 sBombRangeTable[];
 
-s32 GetType_bomb(u8 *a, u8 *b, s32 v, s32 mode) {
-    s32 ip;
-    s32 lr;
+s32 GetType_bomb(Unit *attacker, Unit *target, s32 range, s32 dir) {
+    s32 centerX;
+    s32 centerY;
     s32 dx;
     s32 dy;
     s32 adx;
     s32 ady;
 
-    ip = (s8) a[0x60];
-    lr = (s8) a[0x61];
-    switch (mode) {
+    centerX = attacker->cellX;
+    centerY = attacker->cellY;
+    switch (dir) {
         case 0:
-            lr += 4;
+            centerY += 4;
             break;
         case 4:
-            lr -= 4;
+            centerY -= 4;
             break;
         case 6:
-            ip += 4;
+            centerX += 4;
             break;
         case 2:
-            ip -= 4;
+            centerX -= 4;
             break;
         default:
             return 0;
     }
-    dx  = (s8) b[0x60] - ip;
+    dx  = target->cellX - centerX;
     adx = dx < 0 ? -dx : dx;
     if (adx > 2) {
         return 0;
     }
-    dy  = (s8) b[0x61] - lr;
+    dy  = target->cellY - centerY;
     ady = dy < 0 ? -dy : dy;
     if (ady > 2) {
         return 0;
     }
     dx = (dx + 3) + ((dy + 3) << 3);
-    return v >= data_ov003_020a3c54[dx];
+    return range >= sBombRangeTable[dx];
 }

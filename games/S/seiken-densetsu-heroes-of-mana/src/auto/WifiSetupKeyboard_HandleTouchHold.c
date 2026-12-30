@@ -1,24 +1,13 @@
 /* compiler: 1.2/sp3 */
-/* near start: 4 diffs with profile "2.0/sp1p5" */
 #include "m2c.h"
+#include "ov123_state.h"
 
-typedef struct {
-    u8 pad[0x11C];
-    u8 b11c;
-    u8 pad11d;
-    s8 s11e;
-    u8 pad11f[3];
-    u8 cnt;
-    u8 b123;
-} St;
-
-extern u8 data_ov123_020d3cdc[];
-extern u32 data_ov123_020d32f8[];
-extern u8 data_ov123_020d32ac[];
-extern St *data_ov123_020dfa7c;
+extern u8 kFullScreenRect[];
+extern u32 sKeyboardKeyPosTable[];
+extern u8 sKeyboardTextBoxSize[];
 extern u32 data_ov123_020d32d8[];
 extern u32 data_ov123_020d32e8[];
-extern u32 data_ov123_020d32d0[];
+extern u32 sKeyboardButtonPos[];
 extern u8 data_ov123_020d32a8[];
 s32 DWCi_TPlCheck(void *);
 void DWCi_Coord2Rect(void *, void *, void *);
@@ -28,11 +17,11 @@ void WifiSetupSound_Play(s32);
 void WifiSetupKeyboard_HandleTouchHold(void) {
     u8 buf[12];
     s32 i;
-    if (DWCi_TPlCheck(data_ov123_020d3cdc) != 0) {
+    if (DWCi_TPlCheck(kFullScreenRect) != 0) {
         for (i = 0; i < 0x2F; i++) {
-            DWCi_Coord2Rect(&data_ov123_020d32f8[i], data_ov123_020d32ac, buf);
+            DWCi_Coord2Rect(&sKeyboardKeyPosTable[i], sKeyboardTextBoxSize, buf);
             if (DWCi_TPlCheck(buf) != 0) {
-                if (data_ov123_020dfa7c->s11e != i) {
+                if (sKeyboard->touchedKey != i) {
                     goto fail;
                 }
                 WifiSetupKeyboard_SetHoveredKey(i);
@@ -42,31 +31,31 @@ void WifiSetupKeyboard_HandleTouchHold(void) {
         for (i = 2; i < 4; i++) {
             DWCi_Coord2Rect(&data_ov123_020d32d8[i], &data_ov123_020d32e8[i], buf);
             if (DWCi_TPlCheck(buf) != 0) {
-                if (data_ov123_020dfa7c->s11e != i + 0x2F) {
+                if (sKeyboard->touchedKey != i + 0x2F) {
                     goto fail;
                 }
                 WifiSetupKeyboard_SetHoveredKey(i + 0x2F);
                 if (i != 3) {
                     return;
                 }
-                data_ov123_020dfa7c->cnt++;
-                if (data_ov123_020dfa7c->cnt < 0x28) {
+                sKeyboard->repeatCount++;
+                if (sKeyboard->repeatCount < 0x28) {
                     return;
                 }
-                if (data_ov123_020dfa7c->b123 == 0) {
+                if (sKeyboard->canDelete == 0) {
                     WifiSetupSound_Play(9);
-                    data_ov123_020dfa7c->s11e = -1;
+                    sKeyboard->touchedKey = -1;
                     return;
                 }
-                data_ov123_020dfa7c->b11c = 0x80;
-                data_ov123_020dfa7c->cnt -= 7;
+                sKeyboard->input = 0x80;
+                sKeyboard->repeatCount -= 7;
                 return;
             }
         }
         for (i = 0; i < 2; i++) {
-            DWCi_Coord2Rect(&data_ov123_020d32d0[i], data_ov123_020d32a8, buf);
+            DWCi_Coord2Rect(&sKeyboardButtonPos[i], data_ov123_020d32a8, buf);
             if (DWCi_TPlCheck(buf) != 0) {
-                if (data_ov123_020dfa7c->s11e != i + 0x33) {
+                if (sKeyboard->touchedKey != i + 0x33) {
                     goto fail;
                 }
                 WifiSetupKeyboard_SetHoveredKey(i + 0x33);
@@ -77,5 +66,5 @@ void WifiSetupKeyboard_HandleTouchHold(void) {
 fail:
     WifiSetupKeyboard_SetHoveredKey(-1);
 done:
-    data_ov123_020dfa7c->cnt = 0;
+    sKeyboard->repeatCount = 0;
 }

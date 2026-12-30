@@ -1,36 +1,29 @@
 #include "m2c.h"
+#include "ov121_state.h"
 
-typedef struct Q {
+typedef struct {
     u16 x;
     u16 y;
-    u16 t;
-    u16 v;
-} Q;
-typedef struct D {
-    u8 pad[0xa40];
-    u32 a;
-    u8 pad2[4];
-    u32 f0 : 24;
-    u32 f : 1;
-    u32 f1 : 7;
-} D;
-extern D data_ov121_020f6d40;
+    u16 touch;
+    u16 validity;
+} TouchSample;
+extern St_ov121_020f6d60 sWirelessWork;
 void Wireless_UpdateFrame(void);
 void TP_RequestSamplingAsync(void);
-s32 TP_WaitCalibratedResult(Q *);
+s32 TP_WaitCalibratedResult(TouchSample *);
 s32 Wireless_HitTestButtons(s32, s32, s32, s32, s32, s32);
 
-s32 Wireless_WaitTouchRelease(s32 n) {
-    Q q;
+s32 Wireless_WaitTouchRelease(s32 buttonId) {
+    TouchSample sample;
     while (1) {
         Wireless_UpdateFrame();
         do {
             TP_RequestSamplingAsync();
-        } while (TP_WaitCalibratedResult(&q) != 0);
-        if (q.t == 1) {
-            if (q.v == 0) {
-                s32 t = Wireless_HitTestButtons(q.x, q.y, 0, 0x31, data_ov121_020f6d40.f, data_ov121_020f6d40.a);
-                if (t != n) {
+        } while (TP_WaitCalibratedResult(&sample) != 0);
+        if (sample.touch == 1) {
+            if (sample.validity == 0) {
+                s32 hit = Wireless_HitTestButtons(sample.x, sample.y, 0, 0x31, sWirelessWork.popupOpen, sWirelessWork.mode);
+                if (hit != buttonId) {
                     return 0;
                 }
             }

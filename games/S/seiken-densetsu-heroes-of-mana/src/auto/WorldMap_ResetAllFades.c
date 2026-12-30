@@ -1,24 +1,24 @@
 #include "m2c.h"
 
-M2C_UNK WorldMap_ResetPaletteFade(s32);                   /* extern */
-extern s32 data_ov111_020e72a4;
-extern M2C_UNK data_ov111_020ec4a8;
+s32 WorldMap_ResetPaletteFade(s32);
+extern s32 sWorldMapPalettes;
+extern s32 sWorldMapBrightnessFade[];
 
 void WorldMap_ResetAllFades(void) {
-    s32 var_r5;
-    s32 var_r6;
+    s32 i;
+    s32 offset;
 
-    WorldMap_ResetPaletteFade(data_ov111_020e72a4);
-    WorldMap_ResetPaletteFade(data_ov111_020e72a4 + 0x410);
-    WorldMap_ResetPaletteFade(data_ov111_020e72a4 + 0x820);
-    WorldMap_ResetPaletteFade(data_ov111_020e72a4 + 0xC30);
-    var_r5 = 0;
-    var_r6 = 0;
+    WorldMap_ResetPaletteFade(sWorldMapPalettes);
+    WorldMap_ResetPaletteFade(sWorldMapPalettes + 0x410);
+    WorldMap_ResetPaletteFade(sWorldMapPalettes + 0x820);
+    WorldMap_ResetPaletteFade(sWorldMapPalettes + 0xC30);
+    i      = 0;
+    offset = 0;
     do {
-        WorldMap_ResetPaletteFade(data_ov111_020e72a4 + 0x1040 + var_r6);
-        var_r5 += 1;
-        var_r6 += 0x410;
-    } while (var_r5 < 5);
-    M2C_FIELD(&data_ov111_020ec4a8, s32 *, 0)   = (s32) (M2C_FIELD(&data_ov111_020ec4a8, s32 *, 0) & ~1);
-    M2C_FIELD(&data_ov111_020ec4a8, s32 *, 0xC) = (s32) (M2C_FIELD(&data_ov111_020ec4a8, s32 *, 0xC) & ~1);
+        WorldMap_ResetPaletteFade(sWorldMapPalettes + 0x1040 + offset);
+        i += 1;
+        offset += 0x410;
+    } while (i < 5);
+    sWorldMapBrightnessFade[0] &= ~1;
+    sWorldMapBrightnessFade[3] &= ~1;
 }

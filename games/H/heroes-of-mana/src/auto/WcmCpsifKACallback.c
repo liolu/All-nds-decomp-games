@@ -1,8 +1,8 @@
 #include "m2c.h"
 
-M2C_UNK WcmCpsifUnlockMutexInIRQ(M2C_UNK *);             /* extern */
-extern M2C_UNK data_ov123_020df190;
+s32 WcmCpsifUnlockMutexInIRQ(s32 *);
+extern M2C_UNK sWcmNullPacketMutex;
 
 void WcmCpsifKACallback(void) {
-    WcmCpsifUnlockMutexInIRQ(&data_ov123_020df190);
+    WcmCpsifUnlockMutexInIRQ(&sWcmNullPacketMutex);
 }

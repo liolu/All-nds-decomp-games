@@ -1,16 +1,16 @@
 #include "m2c.h"
 
-M2C_UNK **MSL_OperatorNew(M2C_UNK);                   /* extern */
-M2C_UNK Mtx33_Identity(M2C_UNK **);            /* extern */
-extern M2C_UNK data_ov004_020cf338;
+s32 **MSL_OperatorNew(s32);
+s32 Mtx33_Identity(s32 **);
+extern M2C_UNK gUnitMotionEventVtable;
 
-M2C_UNK **UnitMotionEventClass_CreateInstance(void) {
-    M2C_UNK **temp_r0;
+s32 **UnitMotionEventClass_CreateInstance(void) {
+    s32 **obj;
 
-    temp_r0 = MSL_OperatorNew(0x40);
-    if (temp_r0 != NULL) {
-        *temp_r0 = &data_ov004_020cf338;
-        Mtx33_Identity((void *) ((u8 *) temp_r0 + 0x18));
+    obj = MSL_OperatorNew(0x40);
+    if (obj != NULL) {
+        *obj = &gUnitMotionEventVtable;
+        Mtx33_Identity((void *) ((u8 *) obj + 0x18));
     }
-    return temp_r0;
+    return obj;
 }

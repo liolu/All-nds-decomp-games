@@ -1,19 +1,19 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-extern M2C_UNK data_ov111_020ec4c8;
-extern s32 data_ov111_020eccd8;
+extern M2C_UNK sWorldMapScriptVars;
+extern s32 sWorldMapScript;
 
-void WorldMap_WriteScriptVar(s32 arg0, s32 arg1) {
-    s32 temp_r2;
+void WorldMap_WriteScriptVar(s32 varId, s32 value) {
+    s32 varBank;
 
-    temp_r2 = arg0 & 0xF800;
-    switch (temp_r2) {                              /* irregular */
+    varBank = varId & 0xF800;
+    switch (varBank) {                              /* irregular */
         case 0x1800:
-            *(s32 *) ((u8 *) &data_ov111_020ec4c8 + ((arg0 & 0x1F) * 4)) = arg1;
+            *(s32 *) ((u8 *) &sWorldMapScriptVars + ((varId & 0x1F) * 4)) = value;
             return;
         case 0x0:
-            M2C_FIELD((data_ov111_020eccd8 + ((u32) (arg0 << 0x1B) >> 0x19)), s32 *, 0x10C) = arg1;
+            M2C_FIELD((sWorldMapScript + ((u32) (varId << 0x1B) >> 0x19)), s32 *, 0x10C) = value;
             return;
     }
 }

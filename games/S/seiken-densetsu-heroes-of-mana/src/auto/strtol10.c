@@ -1,20 +1,20 @@
 #include "m2c.h"
 
-s32 strtol10(u8 *arg0, u8 **arg1) {
-    s32 var_ip;
-    u8 *var_r0;
-    u8 temp_r3;
+s32 strtol10(u8 *text, u8 **outEnd) {
+    s32 value;
+    u8 *ptr;
+    u8 digit;
 
-    var_r0 = arg0;
-    *arg1  = var_r0;
-    var_ip = 0;
+    ptr     = text;
+    *outEnd = ptr;
+    value   = 0;
 loop_1:
-    temp_r3 = *var_r0 - 0x30;
-    if ((u32) temp_r3 <= 9U) {
-        var_ip = (0xA * var_ip) + temp_r3;
-        var_r0 += 1;
-        *arg1 = var_r0;
+    digit = *ptr - 0x30;
+    if ((u32) digit <= 9U) {
+        value = (0xA * value) + digit;
+        ptr += 1;
+        *outEnd = ptr;
         goto loop_1;
     }
-    return var_ip;
+    return value;
 }

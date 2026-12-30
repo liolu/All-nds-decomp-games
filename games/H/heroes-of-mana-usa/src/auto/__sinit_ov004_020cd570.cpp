@@ -5,8 +5,8 @@
                             ".init"
 
 extern "C" __declspec(INIT) void __sinit_ov004_020cd570(void) {
-    storage::data_ov004_020cfad0.values[0] = 0;
-    storage::data_ov004_020cfad0.values[1] = 0;
-    storage::data_ov004_020cfad0.values[2] = 0;
-    __register_global_object(data_ov004_020cfadc, AikyoEffect_DestructManager, data_ov004_020cfad0.registration);
+    storage::gAikyoEffectManager.values[0] = 0;
+    storage::gAikyoEffectManager.values[1] = 0;
+    storage::gAikyoEffectManager.values[2] = 0;
+    __register_global_object(gAikyoEffectImages, AikyoEffect_DestructManager, gAikyoEffectManager.registration);
 }

@@ -1,12 +1,12 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-M2C_UNK OS_YieldThread();                           /* extern */
-M2C_UNK OS_Sleep();                            /* extern */
-extern s32 data_ov123_020df1f4;
+s32 OS_YieldThread();
+s32 OS_Sleep();
+extern s32 sYieldWait;
 
 void OS_YieldThread__(void) {
-    if (data_ov123_020df1f4 == 0) {
+    if (sYieldWait == 0) {
         OS_YieldThread();
         return;
     }

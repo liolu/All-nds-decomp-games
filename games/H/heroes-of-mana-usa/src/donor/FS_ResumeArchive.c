@@ -276,12 +276,11 @@ typedef struct FSFile {
         FSCloseFileInfo closefile;
     } arg;
 } FSFile;
-extern FSResult (*const fsi_default_command[])(FSFile *);
 extern FSFile *FSi_NextCommand(FSArchive *p_arc);
 extern void FSi_ExecuteAsyncCommand(FSFile *p_file);
 #pragma thumb off
 BOOL FS_ResumeArchive(FSArchive *p_arc) {
-    FSFile *p_target    = ((void *) 0);
+    FSFile *p_target    = (void *) 0;
     OSIntrMode bak_psr  = OS_DisableInterrupts();
     const BOOL bak_stat = !FS_IsArchiveSuspended(p_arc);
     if (!bak_stat) {

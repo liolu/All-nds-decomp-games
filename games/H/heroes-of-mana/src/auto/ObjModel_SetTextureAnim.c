@@ -1,5 +1,6 @@
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-void ObjModel_SetTextureAnim(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x18) = arg1;
+void ObjModel_SetTextureAnim(ObjModel *self, s32 textureAnim) {
+    self->textureAnim = textureAnim;
 }

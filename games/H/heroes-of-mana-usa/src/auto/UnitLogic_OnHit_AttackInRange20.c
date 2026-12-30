@@ -1,13 +1,13 @@
 #include "m2c.h"
 
-M2C_UNK changeOcc(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-s32 distanceForBattle(M2C_UNK, M2C_UNK);          /* extern */
-M2C_UNK ReadySetUpWazaAt();                      /* extern */
+s32 changeOcc(s32, s32, s32, s32);
+s32 distanceForBattle(s32, s32);
+s32 ReadySetUpWazaAt();
 
-void UnitLogic_OnHit_AttackInRange20(M2C_UNK arg0, M2C_UNK arg1) {
+void UnitLogic_OnHit_AttackInRange20(s32 unit, s32 attackerNo) {
     ReadySetUpWazaAt();
-    if (distanceForBattle(arg1, arg0) != 1) {
+    if (distanceForBattle(attackerNo, unit) != 1) {
         return;
     }
-    changeOcc(3, arg0, arg1, 0);
+    changeOcc(3, unit, attackerNo, 0);
 }

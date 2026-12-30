@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-extern M2C_UNK data_ov004_020caa20;
+extern M2C_UNK gKeyingMotionDataClass;
 
-M2C_UNK *KeyingMotionData_GetStaticClassSlot(void) {
-    return &data_ov004_020caa20;
+s32 *KeyingMotionData_GetStaticClassSlot(void) {
+    return &gKeyingMotionDataClass;
 }

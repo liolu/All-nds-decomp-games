@@ -1,60 +1,60 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-typedef struct Nd {
-    s32 w0;
+typedef struct MemBlock {
+    s32 unk_0;
     u32 size;
-    s32 w8;
-    struct Nd *next;
-} Nd;
+    s32 unk_8;
+    struct MemBlock *next;
+} MemBlock;
 
 typedef struct {
-    Nd *head;
-    u8 pad[0x12 - 4];
-    u16 f;
-} H;
+    MemBlock *head;
+    u8 unk_4[0x12 - 4];
+    u16 flags;
+} MemHeap;
 
 typedef struct {
-    u8 pad[0x24];
-    H h;
-} S;
+    u8 unk_0[0x24];
+    MemHeap heap;
+} MemHeapHeader;
 
-s32 ExpHeap_AllocUsedBlock(H *, Nd *, u32, u32, s32);
+s32 ExpHeap_AllocUsedBlock(MemHeap *, MemBlock *, u32, u32, s32);
 
-s32 ExpHeap_AllocFromHead(S *p, u32 a, s32 align) {
-    H *h = &p->h;
-    Nd *n;
-    Nd *found;
-    u32 best;
-    u32 bestpos;
-    s32 nofirst;
-    u32 sz;
-    u32 pos;
-    u8 *data;
+s32 ExpHeap_AllocFromHead(MemHeapHeader *heapBase, u32 allocSize, s32 alignment) {
+    MemHeap *heap = &heapBase->heap;
+    MemBlock *block;
+    MemBlock *found;
+    u32 foundSize;
+    u32 foundAddr;
+    s32 firstFit;
+    u32 blockSize;
+    u32 addr;
+    u8 *start;
 
-    nofirst = (u16) (h->f & 1) == 0;
-    found   = 0;
-    bestpos = 0;
-    best    = -1;
-    n       = h->head;
-    if (n != 0) {
+    firstFit  = (u16) (heap->flags & 1) == 0;
+    found     = 0;
+    foundAddr = 0;
+    foundSize = -1;
+    block     = heap->head;
+    if (block != 0) {
         do {
-            data = (u8 *) n + 0x10;
-            pos  = ~(align - 1) & ((align - 1) + (u32) data);
-            sz   = n->size;
-            if (sz >= a + (pos - (u32) data) && best > sz) {
-                found   = n;
-                best    = sz;
-                bestpos = pos;
-                if (nofirst != 0 || sz == a) {
+            start     = (u8 *) block + 0x10;
+            addr      = ~(alignment - 1) & ((alignment - 1) + (u32) start);
+            blockSize = block->size;
+            if (blockSize >= allocSize + (addr - (u32) start) && foundSize > blockSize) {
+                found     = block;
+                foundSize = blockSize;
+                foundAddr = addr;
+                if (firstFit != 0 || blockSize == allocSize) {
                     break;
                 }
             }
-            n = n->next;
-        } while (n != 0);
+            block = block->next;
+        } while (block != 0);
     }
     if (found == 0) {
         return 0;
     }
-    return ExpHeap_AllocUsedBlock(h, found, bestpos, a, 0);
+    return ExpHeap_AllocUsedBlock(heap, found, foundAddr, allocSize, 0);
 }

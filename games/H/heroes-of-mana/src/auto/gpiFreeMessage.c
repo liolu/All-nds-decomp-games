@@ -1,8 +1,8 @@
 #include "m2c.h"
 
-M2C_UNK DWCi_GsFree(s32);                   /* extern */
+s32 DWCi_GsFree(s32);
 
-void gpiFreeMessage(s32 *arg0) {
-    DWCi_GsFree(*arg0);
-    *arg0 = 0;
+void gpiFreeMessage(s32 *message) {
+    DWCi_GsFree(*message);
+    *message = 0;
 }

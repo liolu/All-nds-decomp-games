@@ -1,22 +1,22 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-s32 SOCL_ReadFrom(s32, s32, s32, u16 *, u32 *, s32); /* extern */
+s32 SOCL_ReadFrom(s32, s32, s32, u16 *, u32 *, s32);
 
-s32 SOC_RecvFrom(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 *arg4) {
-    u32 spC;
-    u16 sp8;
+s32 SOC_RecvFrom(s32 socket, s32 buffer, s32 len, s32 flags, u8 *sockAddr) {
+    u32 ip;
+    u16 port;
     s32 r;
 
-    r = SOCL_ReadFrom(arg0, arg1, arg2, &sp8, &spC, arg3);
+    r = SOCL_ReadFrom(socket, buffer, len, &port, &ip, flags);
     if (r < 0) {
         return r;
     }
-    if (arg4 == NULL) {
+    if (sockAddr == NULL) {
         return r;
     }
-    M2C_FIELD(arg4, s16 *, 2) = (s16) ((u8) ((s32) sp8 >> 8) | ((sp8 << 8) & 0xFF00));
-    M2C_FIELD(arg4, s32 *, 4) =
-        (s32) (((spC << 0x18) & 0xFF000000) | (((spC << 8) & 0xFF0000) | ((u8) (spC >> 0x18) | ((spC >> 8) & 0xFF00))));
+    M2C_FIELD(sockAddr, s16 *, 2) = (s16) ((u8) ((s32) port >> 8) | ((port << 8) & 0xFF00));
+    M2C_FIELD(sockAddr, s32 *, 4) =
+        ((ip << 0x18) & 0xFF000000) | (((ip << 8) & 0xFF0000) | ((u8) (ip >> 0x18) | ((ip >> 8) & 0xFF00)));
     return r;
 }

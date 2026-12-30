@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK gti2SendPong();                      /* extern */
+s32 gti2SendPong();
 
 void gti2HandlePing(void) {
     gti2SendPong();

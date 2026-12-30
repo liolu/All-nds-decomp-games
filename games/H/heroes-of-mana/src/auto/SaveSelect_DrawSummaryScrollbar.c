@@ -1,54 +1,45 @@
 #include "m2c.h"
+#include "ov114_state.h"
 
 s32 FX_Div(s32, s32);
 void SaveSelect_DrawAnimCell(s32, s32, s32, s32);
-typedef struct {
-    u8 pad0[0x514];
-    u32 f514_a : 12;
-    u32 f514_b : 1;
-    u32 f514_c : 19;
-    u32 pad518;
-    u8 b51C;
-    u8 b51D;
-} A;
-extern A data_ov114_020e6148;
-extern s16 data_ov114_020e6648[];
+extern s16 sSaveSelectScroll[];
 
 void SaveSelect_DrawSummaryScrollbar(void) {
-    s32 q;
-    s32 x;
-    s32 n;
+    s32 ratio;
+    s32 thumbHeight;
+    s32 height;
     s32 i;
-    s32 y;
-    s32 cnt;
-    s32 rem;
-    u32 t;
-    s32 w;
-    if (data_ov114_020e6148.b51C <= 8) {
+    s32 top;
+    s32 segments;
+    s32 remainder;
+    u32 dragging;
+    s32 gap;
+    if (sSaveSelectWork.summaryLineCount <= 8) {
         return;
     }
-    q   = FX_Div(8, data_ov114_020e6148.b51C);
-    x   = (s32) (((s64) q * 0x58 + 0x800) >> 12);
-    n   = (x << 12) >> 12;
-    cnt = n / 8;
-    rem = n % 8;
-    y   = 0x38;
-    q   = FX_Div((0x58 - x) << 12, data_ov114_020e6148.b51C - 8);
-    t   = data_ov114_020e6148.f514_b;
-    if (t != 0) {
-        y += data_ov114_020e6648[0x10];
+    ratio       = FX_Div(8, sSaveSelectWork.summaryLineCount);
+    thumbHeight = ((s64) ratio * 0x58 + 0x800) >> 12;
+    height      = (thumbHeight << 12) >> 12;
+    segments    = height / 8;
+    remainder   = height % 8;
+    top         = 0x38;
+    ratio       = FX_Div((0x58 - thumbHeight) << 12, sSaveSelectWork.summaryLineCount - 8);
+    dragging    = sSaveSelectWork.dragging;
+    if (dragging != 0) {
+        top += sSaveSelectScroll[0x10];
     } else {
-        y += (s32) (((s64) q * data_ov114_020e6148.b51D + 0x800) >> 12) >> 12;
+        top += (s32) (((s64) ratio * sSaveSelectWork.summaryTopLine + 0x800) >> 12) >> 12;
     }
-    SaveSelect_DrawAnimCell(0xF4, y + 8, t * 3 + 0x13, 1);
-    for (i = 0; i < cnt; i++) {
-        SaveSelect_DrawAnimCell(0xF4, y + 0xC, data_ov114_020e6148.f514_b * 3 + 0x15, 1);
-        y += 8;
+    SaveSelect_DrawAnimCell(0xF4, top + 8, dragging * 3 + 0x13, 1);
+    for (i = 0; i < segments; i++) {
+        SaveSelect_DrawAnimCell(0xF4, top + 0xC, sSaveSelectWork.dragging * 3 + 0x15, 1);
+        top += 8;
     }
-    SaveSelect_DrawAnimCell(0xF4, rem + y + 8, data_ov114_020e6148.f514_b * 3 + 0x14, 1);
-    if (rem == 0) {
+    SaveSelect_DrawAnimCell(0xF4, remainder + top + 8, sSaveSelectWork.dragging * 3 + 0x14, 1);
+    if (remainder == 0) {
         return;
     }
-    w = 8 - rem;
-    SaveSelect_DrawAnimCell(0xF4, y - w + 0xC, data_ov114_020e6148.f514_b * 3 + 0x15, 1);
+    gap = 8 - remainder;
+    SaveSelect_DrawAnimCell(0xF4, top - gap + 0xC, sSaveSelectWork.dragging * 3 + 0x15, 1);
 }

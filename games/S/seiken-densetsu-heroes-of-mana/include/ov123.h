@@ -15,7 +15,7 @@ typedef struct {
     u8 y;
 } Ov123Entry;
 
-extern const Ov123Entry data_ov123_020d073c[4][4];
+extern const Ov123Entry sObjShapeTable[4][4];
 
 /* from DWCi_ProcessOptMinComp */
 typedef struct {
@@ -51,7 +51,7 @@ typedef struct {
     u8 f2d0[0x20]; /* 0x2d0 */
 } Ov123Ctx;
 
-extern Ov123Timer *data_ov123_020dcdb8;
+extern Ov123Timer *sOptMinComp;
 
 /* from send_tcp */
 typedef struct {
@@ -109,13 +109,13 @@ typedef struct {
     Ov123TcpHdr hdr;
 } Ov123TcpStatic;
 
-extern u32 data_ov123_020da700;
+extern u32 sMyIp;
 
-extern u16 data_ov123_020da6ac;
+extern u16 sCpsMss;
 
-extern u8 data_ov123_020da95c;
+extern u8 sCpsRecvThread;
 
-extern Ov123TcpStatic data_ov123_020da720;
+extern Ov123TcpStatic sCpsRandContext;
 
 extern Ov123TcpThreadInfo OSi_ThreadInfo;
 
@@ -154,13 +154,13 @@ typedef struct {
 
 extern s8 data_ov123_020d5bf8[];
 
-extern s8 data_ov123_020d5c9c[];
+extern s8 kGpKeyChallenge[];
 
-extern s8 data_ov123_020d5cb0[];
+extern s8 kGpKeyUserid[];
 
-extern s8 data_ov123_020d5cec[];
+extern s8 kGpKeyProfileid[];
 
-extern s8 data_ov123_020d5d0c[];
+extern s8 kGpKeyUniquenick[];
 
 extern s8 data_ov123_020d5d24[];
 
@@ -190,7 +190,7 @@ extern s8 data_ov123_020d5e3c[];
 
 extern s8 data_ov123_020d5e48[];
 
-extern s8 data_ov123_020dc298[];
+extern s8 sNatNegGameName[];
 
 /* from gti2GetChallenge */
 extern char data_ov123_020d6cb0[];
@@ -219,7 +219,7 @@ typedef struct {
     s32 len;
 } Ov123Qr2Buffer;
 
-extern Ov123Qr2 *data_ov123_020d6e74;
+extern Ov123Qr2 *sCurrentQr2Record;
 
 /* from WifiSetupConnectionList_WaitEraseDialog */
 typedef struct {
@@ -227,11 +227,11 @@ typedef struct {
     u16 y;
 } Ov123Pos16;
 
-extern u8 data_ov123_020dfb50;
+extern u8 sConnListCursor;
 
-extern s32 *data_ov123_020dfb54;
+extern s32 *sConnList;
 
-extern u8 data_ov123_020d397c[];
+extern u8 sConnListBlockIds[];
 
 extern Ov123Pos16 data_ov123_020d39a8[];
 
@@ -243,10 +243,10 @@ typedef struct {
 } Ov123Oam;
 
 /* from WifiSetupLink_Open */
-extern s32 (*data_ov123_020de4f4)(s32);
-extern s32 data_ov123_020de530;
-extern s32 data_ov123_020de544;
-extern s32 data_ov123_020de54c;
-extern s32 data_ov123_020de560;
+extern s32 (*sSetupAlloc)(s32);
+extern s32 sLinkWorkBuf;
+extern s32 sLinkOpenBuf;
+extern s32 sLinkApList;
+extern s32 sLinkMaxAps;
 
 #endif

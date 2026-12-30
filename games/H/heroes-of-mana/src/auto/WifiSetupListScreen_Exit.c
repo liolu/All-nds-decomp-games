@@ -1,10 +1,10 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK WifiSetupButtonBar_Lock();                      /* extern */
-M2C_UNK WifiSetupApp_SetStateFunc(M2C_UNK *);             /* extern */
-M2C_UNK WifiSetupFade_StartWait(M2C_UNK);               /* extern */
-extern M2C_UNK WifiSetupListScreen_WaitFadeOut;
+s32 WifiSetupButtonBar_Lock();
+s32 WifiSetupApp_SetStateFunc(s32 *);
+s32 WifiSetupFade_StartWait(s32);
+extern s32 WifiSetupListScreen_WaitFadeOut;
 
 void WifiSetupListScreen_Exit(void) {
     WifiSetupButtonBar_Lock();

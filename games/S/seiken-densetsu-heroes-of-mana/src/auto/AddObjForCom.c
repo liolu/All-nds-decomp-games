@@ -6,30 +6,30 @@ typedef struct {
     s16 x[2];
     s16 y[2];
     u8 pad2[2];
-    s16 f1a;
+    s16 flags;
     u8 pad3[0xA];
-    u16 f26;
-    u16 f28;
-    u8 f2a;
-} O;
+    u16 unk_26;
+    u16 unk_28;
+    u8 unk_2A;
+} ComObj;
 void ObjAnimePatWorkSetForAob2Data(void *, void *);
 void KeepMaxChr(void *, void *);
 
-void AddObjForCom(O *o, s16 a, u16 flags, void *p, s32 b, u16 idx) {
-    s16 *q;
-    o->x[0] = 0;
-    o->y[0] = 0;
-    o->x[1] = 0;
-    o->y[1] = 0;
-    q       = (s16 *) o + idx;
-    q[8]    = a;
-    q[10]   = 1;
-    o->f1a  = flags & ~0x8000;
-    o->f2a  = b;
-    o->f26  = 0xFFFF;
-    o->f28  = 0xFFFF;
-    ObjAnimePatWorkSetForAob2Data(p, o);
+void AddObjForCom(ComObj *obj, s16 baseX, u16 flags, void *animeData, s32 unk2A, u16 engine) {
+    s16 *dst;
+    obj->x[0]   = 0;
+    obj->y[0]   = 0;
+    obj->x[1]   = 0;
+    obj->y[1]   = 0;
+    dst         = (s16 *) obj + engine;
+    dst[8]      = baseX;
+    dst[10]     = 1;
+    obj->flags  = flags & ~0x8000;
+    obj->unk_2A = unk2A;
+    obj->unk_26 = 0xFFFF;
+    obj->unk_28 = 0xFFFF;
+    ObjAnimePatWorkSetForAob2Data(animeData, obj);
     if (flags & 0x8000) {
-        KeepMaxChr(p, o);
+        KeepMaxChr(animeData, obj);
     }
 }

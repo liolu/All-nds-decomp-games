@@ -1,8 +1,15 @@
 #include "m2c.h"
 
-void NNS_FndInitList(void *arg0, s16 arg1) {
-    M2C_FIELD(arg0, s32 *, 0)   = 0;
-    M2C_FIELD(arg0, s32 *, 4)   = 0;
-    M2C_FIELD(arg0, s16 *, 8)   = 0;
-    M2C_FIELD(arg0, s16 *, 0xA) = arg1;
+typedef struct NNSFndList {
+    void *headObject;
+    void *tailObject;
+    u16 numObjects;
+    u16 offset;
+} NNSFndList;
+
+void NNS_FndInitList(NNSFndList *list, s16 linkOffset) {
+    list->headObject = NULL;
+    list->tailObject = NULL;
+    list->numObjects = 0;
+    list->offset     = linkOffset;
 }

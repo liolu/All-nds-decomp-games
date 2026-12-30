@@ -107,8 +107,8 @@ int __sformatter(int (*ReadProc)(void *, int, int), void *ReadProcArg, const cha
         format_ptr = parse_format(format_ptr, &format);
 
         if (!format.suppress_assignment && format.conversion_char != '%') {
-            arg_ptr = (*(char **) ((arg += ((((unsigned int) (sizeof(char *))) + 3U) & ~3U)) -
-                                   ((((unsigned int) (sizeof(char *))) + 3U) & ~3U)));
+            arg_ptr = *(char **) ((arg += ((((unsigned int) (sizeof(char *))) + 3U) & ~3U)) -
+                                  ((((unsigned int) (sizeof(char *))) + 3U) & ~3U));
         } else {
             arg_ptr = 0;
         }
@@ -155,9 +155,9 @@ int __sformatter(int (*ReadProc)(void *, int, int), void *ReadProcArg, const cha
                     chars_read += num_chars;
 
                     if ((format.argument_options == long_long_argument) || (format.argument_options == intmax_argument)) {
-                        long_long_num = (negative ? -u_long_long_num : u_long_long_num);
+                        long_long_num = negative ? -u_long_long_num : u_long_long_num;
                     } else {
-                        long_num = (negative ? -u_long_num : u_long_num);
+                        long_num = negative ? -u_long_num : u_long_num;
                     }
                 }
 
@@ -289,7 +289,7 @@ int __sformatter(int (*ReadProc)(void *, int, int), void *ReadProcArg, const cha
             case 'G':
             flt:
                 if (match_failure) {
-                    long_double_num = (*(float *) __float_nan);
+                    long_double_num = *(float *) __float_nan;
                 } else {
                     long_double_num = __strtold(format.field_width, ReadProc, ReadProcArg, &num_chars, &overflow);
 
@@ -298,7 +298,7 @@ int __sformatter(int (*ReadProc)(void *, int, int), void *ReadProcArg, const cha
                             goto exit;
                         } else {
                             match_failure   = 1;
-                            long_double_num = (*(float *) __float_nan);
+                            long_double_num = *(float *) __float_nan;
                             goto assign_float;
                         }
                     }
@@ -338,8 +338,8 @@ int __sformatter(int (*ReadProc)(void *, int, int), void *ReadProcArg, const cha
                 if (arg_ptr) {
                     if (is_secure) {
                         elem_valid   = 1;
-                        elem_maxsize = (*(size_t *) ((arg += ((((unsigned int) (sizeof(size_t))) + 3U) & ~3U)) -
-                                                     ((((unsigned int) (sizeof(size_t))) + 3U) & ~3U)));
+                        elem_maxsize = *(size_t *) ((arg += ((((unsigned int) (sizeof(size_t))) + 3U) & ~3U)) -
+                                                    ((((unsigned int) (sizeof(size_t))) + 3U) & ~3U));
                     }
 
                     num_chars = 0;

@@ -68,14 +68,14 @@ char *float2str(double x, char *end, FmtSpec spec) {
         case 'I':
             if (x < 0.0) {
                 p = end - 5;
-                if ((((conv) < 0 || (conv) >= 128) ? 0 : (__ctype_mapC[conv] & 0x200))) {
+                if (((conv < 0 || conv >= 128) ? 0 : (__ctype_mapC[conv] & 0x200))) {
                     __memcpy(p, &data_02036054, 5);
                 } else {
                     __memcpy(p, &data_0203605c, 5);
                 }
             } else {
                 p = end - 4;
-                if ((((conv) < 0 || (conv) >= 128) ? 0 : (__ctype_mapC[conv] & 0x200))) {
+                if (((conv < 0 || conv >= 128) ? 0 : (__ctype_mapC[conv] & 0x200))) {
                     __memcpy(p, &data_02036064, 4);
                 } else {
                     __memcpy(p, &data_02036068, 4);
@@ -85,14 +85,14 @@ char *float2str(double x, char *end, FmtSpec spec) {
         case 'N':
             if (d.sign) {
                 p = end - 5;
-                if ((((conv) < 0 || (conv) >= 128) ? 0 : (__ctype_mapC[conv] & 0x200))) {
+                if (((conv < 0 || conv >= 128) ? 0 : (__ctype_mapC[conv] & 0x200))) {
                     __memcpy(p, &data_0203606c, 5);
                 } else {
                     __memcpy(p, &data_02036074, 5);
                 }
             } else {
                 p = end - 4;
-                if ((((conv) < 0 || (conv) >= 128) ? 0 : (__ctype_mapC[conv] & 0x200))) {
+                if (((conv < 0 || conv >= 128) ? 0 : (__ctype_mapC[conv] & 0x200))) {
                     __memcpy(p, &data_0203607c, 4);
                 } else {
                     __memcpy(p, &data_02036080, 4);

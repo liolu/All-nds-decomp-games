@@ -13,7 +13,7 @@ extern void OS_RestoreInterrupts(int mask);
 extern void OS_SleepThread(void *arg);
 extern void OSi_SleepAlarmCallback(void *arg);
 extern void **OSi_SystemCallbackInSwitchThread[];
-void OS_Sleep(u32 arg0) {
+void OS_Sleep(u32 msec) {
     char alarm[0x2c];
     void *thread;
     int mask;
@@ -22,7 +22,7 @@ void OS_Sleep(u32 arg0) {
     thread                              = OSi_SystemCallbackInSwitchThread[2][0];
     mask                                = OS_DisableInterrupts();
     *(void **) ((char *) thread + 0xb0) = alarm;
-    OS_SetAlarm((OSAlarm *) alarm, (u64) arg0 * 0x82eaULL >> 6, OSi_SleepAlarmCallback, &thread);
+    OS_SetAlarm((OSAlarm *) alarm, (u64) msec * 0x82eaULL >> 6, OSi_SleepAlarmCallback, &thread);
     while (thread != 0) {
         OS_SleepThread(0);
     }

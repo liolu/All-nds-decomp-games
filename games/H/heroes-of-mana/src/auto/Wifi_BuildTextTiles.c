@@ -1,23 +1,23 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-typedef struct SEnt {
-    s16 a;
-    s16 c;
-    u16 w0_lo : 10;
-    u16 f1 : 2;
-    u16 f2 : 2;
-    u16 f3 : 2;
-    u16 w1_lo : 3;
-    u16 w1_hi : 13;
-} SEnt;
+typedef struct {
+    s16 x;
+    s16 y;
+    u16 tileNo : 10;
+    u16 shape : 2;
+    u16 size : 2;
+    u16 unk_4_14 : 2;
+    u16 width : 3;
+    u16 unk_6_3 : 13;
+} TextChunk;
 
-typedef struct SObj {
+typedef struct {
     s32 size;
-    u8 *buf;
-    u16 cnt;
-    SEnt e[1];
-} SObj;
+    u8 *data;
+    u16 count;
+    TextChunk chunks[1];
+} TextTileData;
 
 void *OS_AllocFromHeap(u32, s32, s32);
 void MIi_CpuClear16(s16, void *, s32);
@@ -25,87 +25,87 @@ int GetOneStringBitData(int, int, int, void *, u8 *);
 void MIi_CpuCopy16(void *, void *, s32);
 void OS_FreeToHeap(u32, s32, void *);
 
-void Wifi_BuildTextTiles(int p0, int p1, int p2, SObj *obj) {
-    u8 info[20];
-    s32 rem;
+void Wifi_BuildTextTiles(int str, int strEnd, int mode, TextTileData *obj) {
+    u8 lineInfo[20];
+    s32 tilesLeft;
     s32 row;
     s32 x;
     s32 y;
-    u8 *tmp;
-    s32 off;
-    u8 *ip;
+    u8 *bitmap;
+    s32 tileNo;
+    u8 *linePtr;
     s32 i;
-    s32 n;
+    s32 length;
     u8 *src;
     u8 *dst;
 
-    tmp = OS_AllocFromHeap(0, -1, 0x11000);
-    MIi_CpuClear16(0, tmp, 0x11000);
-    n        = GetOneStringBitData(p0, p1, p2, tmp, info) * 2;
-    src      = tmp;
-    obj->buf = OS_AllocFromHeap(0, -1, n);
-    MIi_CpuClear16(0, obj->buf, n);
-    y        = 0;
-    obj->cnt = 0;
-    off      = 0;
-    row      = 0;
-    if ((s32) * (u16 *) info > 0) {
-        ip = info;
+    bitmap = OS_AllocFromHeap(0, -1, 0x11000);
+    MIi_CpuClear16(0, bitmap, 0x11000);
+    length    = GetOneStringBitData(str, strEnd, mode, bitmap, lineInfo) * 2;
+    src       = bitmap;
+    obj->data = OS_AllocFromHeap(0, -1, length);
+    MIi_CpuClear16(0, obj->data, length);
+    y          = 0;
+    obj->count = 0;
+    tileNo     = 0;
+    row        = 0;
+    if ((s32) * (u16 *) lineInfo > 0) {
+        linePtr = lineInfo;
         do {
-            rem = ip[2];
-            x   = 0;
-            if (rem != 0) {
+            tilesLeft = linePtr[2];
+            x         = 0;
+            if (tilesLeft != 0) {
                 do {
-                    s32 a, b, c, k;
-                    if (rem >= 4) {
-                        b = 2;
-                        k = 4;
-                        a = 1;
-                        c = 2;
-                    } else if (rem >= 2) {
-                        b = 1;
-                        k = 2;
-                        a = 0;
-                        c = 1;
+                    s32 shape, size, unk, chunkWidth;
+                    if (tilesLeft >= 4) {
+                        size       = 2;
+                        chunkWidth = 4;
+                        shape      = 1;
+                        unk        = 2;
+                    } else if (tilesLeft >= 2) {
+                        size       = 1;
+                        chunkWidth = 2;
+                        shape      = 0;
+                        unk        = 1;
                     } else {
-                        k = 1;
-                        a = 2;
-                        b = 0;
-                        c = 1;
+                        chunkWidth = 1;
+                        shape      = 2;
+                        size       = 0;
+                        unk        = 1;
                     }
-                    obj->e[obj->cnt].a     = x;
-                    obj->e[obj->cnt].c     = (s16) y;
-                    obj->e[obj->cnt].w0_lo = off / 4;
-                    obj->e[obj->cnt].f1    = a;
-                    obj->e[obj->cnt].f2    = b;
-                    obj->e[obj->cnt].f3    = c;
-                    obj->e[obj->cnt].w1_lo = k;
-                    i                      = 0;
-                    dst                    = obj->buf + off * 32;
-                    if (k > 0) {
-                        s32 o = 0;
+                    obj->chunks[obj->count].x        = x;
+                    obj->chunks[obj->count].y        = (s16) y;
+                    obj->chunks[obj->count].tileNo   = tileNo / 4;
+                    obj->chunks[obj->count].shape    = shape;
+                    obj->chunks[obj->count].size     = size;
+                    obj->chunks[obj->count].unk_4_14 = unk;
+                    obj->chunks[obj->count].width    = chunkWidth;
+                    i                                = 0;
+                    dst                              = obj->data + tileNo * 32;
+                    if (chunkWidth > 0) {
+                        s32 offset = 0;
                         do {
-                            MIi_CpuCopy16(src, dst + o, 0x20);
-                            MIi_CpuCopy16(src + 0x20, dst + o + k * 32, 0x20);
+                            MIi_CpuCopy16(src, dst + offset, 0x20);
+                            MIi_CpuCopy16(src + 0x20, dst + offset + chunkWidth * 32, 0x20);
                             src += 0x40;
-                            o += 0x20;
+                            offset += 0x20;
                             i++;
-                        } while (i < k);
+                        } while (i < chunkWidth);
                     }
-                    off += k * 2;
-                    x += k * 8;
-                    rem -= k;
-                    off = (off + 3) / 4 * 4;
-                    obj->cnt++;
-                } while (rem != 0);
+                    tileNo += chunkWidth * 2;
+                    x += chunkWidth * 8;
+                    tilesLeft -= chunkWidth;
+                    tileNo = (tileNo + 3) / 4 * 4;
+                    obj->count++;
+                } while (tilesLeft != 0);
             }
             row++;
             y += 16;
-            ip++;
-        } while (row < (s32) * (u16 *) info);
+            linePtr++;
+        } while (row < (s32) * (u16 *) lineInfo);
     }
-    if (tmp != NULL) {
-        OS_FreeToHeap(0, -1, tmp);
+    if (bitmap != NULL) {
+        OS_FreeToHeap(0, -1, bitmap);
     }
-    obj->size = off << 5;
+    obj->size = tileNo << 5;
 }

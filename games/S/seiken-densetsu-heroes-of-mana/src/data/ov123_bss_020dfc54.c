@@ -1,5 +1,5 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-u32 data_ov123_020dfc54[1];
-u32 data_ov123_020dfc58[2];
+u32 sRequestPacket[1];
+u32 sDwcError[2];

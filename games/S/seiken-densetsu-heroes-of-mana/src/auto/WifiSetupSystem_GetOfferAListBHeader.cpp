@@ -18,11 +18,11 @@ struct VP {
     virtual void *f15();
 };
 extern "C" {
-extern s32 data_ov123_020dfca8[];
-void WifiSetupSystem_GetOfferAListBHeader(void *arg0) {
-    void *o;
-    o = ((VP *) ((u8 *) *(void **) data_ov123_020dfca8 + 0x3b4 + 0x1000))->f7(arg0);
-    o = ((VP *) o)->f11();
-    ((VP *) o)->f6();
+extern s32 sWifiSystem[];
+void WifiSetupSystem_GetOfferAListBHeader(void *offerIndex) {
+    void *object;
+    object = ((VP *) ((u8 *) *(void **) sWifiSystem + 0x3b4 + 0x1000))->f7(offerIndex);
+    object = ((VP *) object)->f11();
+    ((VP *) object)->f6();
 }
 }

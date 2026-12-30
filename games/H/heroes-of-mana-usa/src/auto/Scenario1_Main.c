@@ -37,13 +37,13 @@ typedef struct {
     u32 b0 : 1;
     u32 rest : 31;
 } G;
-extern G *data_ov000_02051548;
+extern G *gBattle;
 
 void Scenario1_Main(void) {
     s32 i;
     u16 s;
     while (1) {
-        s = (u16) data_ov000_02051548->wd4;
+        s = (u16) gBattle->wd4;
         if (s != 0) {
             if (s == 0x63) {
                 goto L;
@@ -95,8 +95,8 @@ void Scenario1_Main(void) {
         Routine_CameraFree();
         cameraTargetIconON();
         HpBar_Status_IconON();
-        data_ov000_02051548->h3a = 2;
-        data_ov000_02051548->b0  = 0;
+        gBattle->h3a = 2;
+        gBattle->b0  = 0;
         OS_SleepThread(0);
         EndScriptRoutine();
     }

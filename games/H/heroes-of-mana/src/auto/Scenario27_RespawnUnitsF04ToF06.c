@@ -1,13 +1,6 @@
+#include "game_state.h"
 #include "m2c.h"
 
-typedef struct {
-    u8 pad[0x54];
-    s32 flags;
-    s32 v0;
-    s32 v1;
-    s32 v2;
-} Gl;
-extern Gl *data_ov000_02051548;
 s32 GetUnitStatus(s32);
 void Routine_SetEvPosFadeIn(void);
 void Routine_SetEvPos(s32);
@@ -20,8 +13,8 @@ void Scenario27_RespawnUnitsF04ToF06(void) {
         Routine_SetEvPos(5);
         RecoverHpOrResourceByPer(0xF04, 0x64);
         ObjSet(0xF04, 0x1C, 6, 0xC);
-        data_ov000_02051548->flags ^= 8;
-        switch (data_ov000_02051548->v0) {
+        gBattle->scriptVar5 ^= 8;
+        switch (gBattle->scriptVar6) {
             case 0:
                 ObjSet(0xF04, 7, 0x10, 0xC);
                 ObjSet(0xF04, 3, 4, 0);
@@ -52,8 +45,8 @@ void Scenario27_RespawnUnitsF04ToF06(void) {
         Routine_SetEvPos(6);
         RecoverHpOrResourceByPer(0xF05, 0x64);
         ObjSet(0xF05, 0x1C, 6, 0xC);
-        data_ov000_02051548->flags ^= 0x10;
-        switch (data_ov000_02051548->v1) {
+        gBattle->scriptVar5 ^= 0x10;
+        switch (gBattle->scriptVar7) {
             case 0:
                 ObjSet(0xF05, 7, 0x10, 0xC);
                 ObjSet(0xF05, 3, 4, 0);
@@ -84,8 +77,8 @@ void Scenario27_RespawnUnitsF04ToF06(void) {
         Routine_SetEvPos(7);
         RecoverHpOrResourceByPer(0xF06, 0x64);
         ObjSet(0xF06, 0x1C, 6, 0xC);
-        data_ov000_02051548->flags ^= 0x20;
-        switch (data_ov000_02051548->v2) {
+        gBattle->scriptVar5 ^= 0x20;
+        switch (gBattle->scriptVar8) {
             case 0:
                 ObjSet(0xF06, 7, 0x10, 0xC);
                 ObjSet(0xF06, 3, 4, 0);

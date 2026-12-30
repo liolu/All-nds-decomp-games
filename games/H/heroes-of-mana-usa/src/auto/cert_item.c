@@ -55,7 +55,7 @@ int cert_item(CpsSsl *ssl, u8 **input, int nesting, int ordinal, int mode) {
         case 3: /* BIT STRING: signature, or the encoded public key */
             if (nesting == 1 && mode != 2) {
                 ssl->signature       = payload + 1;
-                ssl->signatureLength = (u32) length - 1;
+                ssl->signatureLength = length - 1;
             }
             if (ssl->keyEncoding) {
                 payload++;
@@ -71,7 +71,7 @@ int cert_item(CpsSsl *ssl, u8 **input, int nesting, int ordinal, int mode) {
             int oid     = 0;
             u8 *encoded = payload;
             for (; oid < 6; oid++) {
-                const char *known = data_ov123_020d98d8[oid];
+                const char *known = sCertOidNameTable[oid];
                 if (memcmp(encoded, known, strlen(known)) == 0) {
                     switch (oid) {
                         case CPS_OID_RSA_ENCRYPTION:

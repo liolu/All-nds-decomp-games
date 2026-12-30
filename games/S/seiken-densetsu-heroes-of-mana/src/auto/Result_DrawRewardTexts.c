@@ -4,35 +4,35 @@
 void Result_DrawTextBg(s32, s32, s32, s32, s32, s32);
 void Result_DrawTextObj(s32, s32, s32, s32, s32, void *);
 void Result_DrawItemNameObj(s32, s32, u8, s32, s32, void *);
-extern u8 data_ov116_020e2294[];
-extern s32 data_ov116_020e22a8[];
-typedef struct E30 {
-    u8 b[0x30];
-} E30;
-extern E30 data_ov116_020e26b8[];
-extern u8 data_ov116_020e2778[];
+extern u8 sResultMissionRecord[];
+extern s32 sResultWork[];
+typedef struct NameOamBlock {
+    u8 unk_0[0x30];
+} NameOamBlock;
+extern NameOamBlock data_ov116_020e26b8[];
+extern u8 gResultStatsOamLayout[];
 
-void Result_DrawRewardTexts(s32 a) {
+void Result_DrawRewardTexts(s32 xOffset) {
     s32 i;
-    u8 *p;
+    u8 *record;
     s32 y;
-    s32 n;
-    data_ov116_020e22a8[0] = 0x200;
-    data_ov116_020e22a8[2] = 0x400;
-    Result_DrawTextObj(0x10, 0x10, 0x10, 0, 0, data_ov116_020e2778);
-    Result_DrawTextBg(3, a + 5, 0x12, 2, 0, 0);
-    Result_DrawTextBg(3, a + 0x15, 0x13, 2, 0, 0);
-    Result_DrawTextBg(0x13, a + 6, 0x14, 2, 0, 0);
-    Result_DrawTextBg(0x13, a + 0xC, 0x15, 2, 0, 0);
-    Result_DrawItemNameObj(0x8D, 0x4A, data_ov116_020e2294[8], 0, 0, data_ov116_020e26b8);
-    i = 0;
-    p = data_ov116_020e2294;
-    y = 0x7A;
+    s32 row;
+    sResultWork[0] = 0x200;
+    sResultWork[2] = 0x400;
+    Result_DrawTextObj(0x10, 0x10, 0x10, 0, 0, gResultStatsOamLayout);
+    Result_DrawTextBg(3, xOffset + 5, 0x12, 2, 0, 0);
+    Result_DrawTextBg(3, xOffset + 0x15, 0x13, 2, 0, 0);
+    Result_DrawTextBg(0x13, xOffset + 6, 0x14, 2, 0, 0);
+    Result_DrawTextBg(0x13, xOffset + 0xC, 0x15, 2, 0, 0);
+    Result_DrawItemNameObj(0x8D, 0x4A, sResultMissionRecord[8], 0, 0, data_ov116_020e26b8);
+    i      = 0;
+    record = sResultMissionRecord;
+    y      = 0x7A;
     do {
-        n = i + 1;
-        Result_DrawItemNameObj(0x8D, y, p[9], 0, 0, (u8 *) data_ov116_020e26b8 + n * 0x30);
+        row = i + 1;
+        Result_DrawItemNameObj(0x8D, y, record[9], 0, 0, (u8 *) data_ov116_020e26b8 + row * 0x30);
         i++;
-        p++;
+        record++;
         y += 0x18;
     } while (i < 3);
 }

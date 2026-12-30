@@ -1,9 +1,9 @@
 /* compiler: 1.2/base -thumb */
 #include "m2c.h"
 
-extern void *(*data_ov123_020e2e6c)(u32);
-extern void (*data_ov123_020e2e78)(void *);
-extern u8 data_ov123_020e2e8c[];
+extern void *(*sWllaAlloc)(u32);
+extern void (*sWllaFree)(void *);
+extern u8 sWllaMsgQueue[];
 
 s32 WLLA_SearchAsync(u32 a, u32 b, u32 c, u32 d);
 s32 WLLA_CopyApList(void *a, u32 b);
@@ -33,10 +33,10 @@ s32 WLLA_SearchAp(s32 **out) {
     loop  = 1;
     cnt   = 0;
     tries = 0;
-    if (data_ov123_020e2e6c == 0 || data_ov123_020e2e78 == 0) {
+    if (sWllaAlloc == 0 || sWllaFree == 0) {
         return -1;
     }
-    buf = data_ov123_020e2e6c(0x3000);
+    buf = sWllaAlloc(0x3000);
     if (buf == 0) {
         return -1;
     }
@@ -47,7 +47,7 @@ s32 WLLA_SearchAp(s32 **out) {
     OS_CreateAlarm(alarm);
     OS_SetAlarm(alarm, 0x3FEC42, 0, WLLA_AlarmCallback, 0x13);
     do {
-        OS_ReceiveMessage(data_ov123_020e2e8c, &msg, 1);
+        OS_ReceiveMessage(sWllaMsgQueue, &msg, 1);
         switch (msg) {
             case 4:
             case 8:
@@ -90,12 +90,12 @@ s32 WLLA_SearchAp(s32 **out) {
         }
     } while (loop != 0);
     if (cnt != 0) {
-        p = data_ov123_020e2e6c((cnt - 1) * 0x54 + 0x58);
+        p = sWllaAlloc((cnt - 1) * 0x54 + 0x58);
         if (p == 0) {
             goto fail;
         }
     } else {
-        p = data_ov123_020e2e6c(0x58);
+        p = sWllaAlloc(0x58);
         if (p == 0) {
             goto fail;
         }
@@ -114,9 +114,9 @@ s32 WLLA_SearchAp(s32 **out) {
     }
 fail:
     OS_CancelAlarm(alarm);
-    while (OS_ReceiveMessage(data_ov123_020e2e8c, &msg, 0) == 1) {
+    while (OS_ReceiveMessage(sWllaMsgQueue, &msg, 0) == 1) {
     }
 end:
-    data_ov123_020e2e78(save);
+    sWllaFree(save);
     return ret;
 }

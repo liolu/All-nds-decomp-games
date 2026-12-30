@@ -14,11 +14,11 @@ struct VB {
     virtual s32 f10(s32 a, s32 b, s32 c);
 };
 
-extern "C" s32 WifiSetupCatalog_SaveBlock(u8 *arg0, VB *arg1) {
-    s32 n = *(s32 *) (arg0 + 0x1b44);
+extern "C" s32 WifiSetupCatalog_SaveBlock(u8 *self, VB *stream) {
+    s32 n = *(s32 *) (self + 0x1b44);
 
     if (n <= 0) {
         return 3;
     }
-    return arg1->f10(2, *(s32 *) (arg0 + 0x1b48), n);
+    return stream->f10(2, *(s32 *) (self + 0x1b48), n);
 }

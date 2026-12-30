@@ -1,14 +1,15 @@
 #include "m2c.h"
+#include "ov123_class_state.h"
 
-M2C_UNK __cxa_vec_ctor(void *, M2C_UNK, M2C_UNK, M2C_UNK *, M2C_UNK *); /* extern */
-extern M2C_UNK data_ov123_020da1f8;
-extern M2C_UNK WifiSetupEntry_Ctor;
-extern M2C_UNK WifiSetupEntry_Dtor;
+s32 __cxa_vec_ctor(void *, s32, s32, s32 *, s32 *);
+extern M2C_UNK sEntryListVtable;
+extern s32 WifiSetupEntry_Ctor;
+extern s32 WifiSetupEntry_Dtor;
 
-void *WifiSetupEntryList_Ctor(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &data_ov123_020da1f8;
-    __cxa_vec_ctor(arg0 + 8, 5, 0x28, &WifiSetupEntry_Ctor, &WifiSetupEntry_Dtor);
-    M2C_FIELD(arg0, s16 *, 4) = 0;
-    M2C_FIELD(arg0, s16 *, 6) = 0;
-    return arg0;
+void *WifiSetupEntryList_Ctor(WifiSetupEntryList *self) {
+    self->unk_0 = &sEntryListVtable;
+    __cxa_vec_ctor(((u8 *) self) + 8, 5, 0x28, &WifiSetupEntry_Ctor, &WifiSetupEntry_Dtor);
+    self->header = 0;
+    self->unk_6  = 0;
+    return self;
 }

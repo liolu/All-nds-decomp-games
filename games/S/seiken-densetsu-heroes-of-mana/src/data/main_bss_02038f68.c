@@ -2,4 +2,4 @@
 #include "m2c.h"
 
 u32 data_02038f68[1];
-u32 data_02038f6c[8];
+u32 sCaptureMsgQueue[8];

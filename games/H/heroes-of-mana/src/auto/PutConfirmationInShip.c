@@ -1,33 +1,11 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
+#include "ov109_state.h"
 
 typedef struct {
-    u8 b0 : 1;
-    u8 pad : 7;
-} B;
-typedef struct {
-    u32 pad0 : 5;
-    u32 b5 : 1;
-    u32 pad1 : 26;
-} F0;
-typedef struct {
-    F0 f0;
-    u8 pad0[0x18 - 4];
-    s32 s18;
-    u8 pad1[0x3c - 0x1c];
-    u8 s3c[0x34c - 0x3c];
-    u8 c34c;
-    u8 pad2;
-    B b34e;
-    u8 pad3;
-    u16 *p350;
-} G;
-typedef struct {
-    u8 pad[0x72];
-    u16 h72;
+    u8 unk_00[0x72];
+    u16 param;
 } Icon;
-
-extern G *data_ov109_020ea340;
 
 u16 *ReadShipsCompFile(s32, s32, s32 *);
 void OS_FreeToHeap(s32, s32, void *);
@@ -35,21 +13,21 @@ u8 *getNameString(s32, s32, s32 *);
 void PutStringByObj(u8 *, u8 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 Icon *SetStatusIcon(s32, s32, s32, s32, s32, s32, s32, void *, s32, s32);
 
-void PutConfirmationInShip(s32 a, s32 b, s32 flag) {
-    u16 *orig;
-    G *g;
+void PutConfirmationInShip(s32 tableNo, s32 nameNo, s32 singleButton) {
+    u16 *file;
+    ShipScreen *ship;
     s32 size;
-    Icon *ic;
+    Icon *icon;
     u16 *src;
     u8 *name;
     u16 *dst;
-    s32 col;
-    s32 len;
+    s32 iconPalette;
+    s32 length;
     s32 i;
 
-    orig = src                   = ReadShipsCompFile(2, 6, &size);
-    data_ov109_020ea340->b34e.b0 = 1;
-    dst                          = data_ov109_020ea340->p350;
+    file = src             = ReadShipsCompFile(2, 6, &size);
+    gShipScreen->mapDirtyA = 1;
+    dst                    = gShipScreen->mapBufferA;
     for (i = 0; i < size / 2; i++) {
         if (*src & 0x3ff) {
             *dst |= *src;
@@ -57,24 +35,24 @@ void PutConfirmationInShip(s32 a, s32 b, s32 flag) {
         src++;
         dst++;
     }
-    if (orig != NULL) {
-        OS_FreeToHeap(0, -1, orig);
+    if (file != NULL) {
+        OS_FreeToHeap(0, -1, file);
     }
-    name = getNameString(a, b, &len);
-    PutStringByObj(name, name + len, 0, 0x80, 0x50, 0, 1, 0, 0, 1, 0);
+    name = getNameString(tableNo, nameNo, &length);
+    PutStringByObj(name, name + length, 0, 0x80, 0x50, 0, 1, 0, 0, 1, 0);
     if (name != NULL) {
         OS_FreeToHeap(0, -1, name);
     }
-    if (flag == 0) {
-        col     = data_ov109_020ea340->c34c;
-        ic      = SetStatusIcon(0xff34, 0x49, 0x50, 0x68, col, 0, 0, data_ov109_020ea340->s3c, data_ov109_020ea340->s18, 0);
-        ic->h72 = 0x49;
-        ic      = SetStatusIcon(0xff35, 0x4b, 0xb0, 0x68, col, 0, 0, data_ov109_020ea340->s3c, data_ov109_020ea340->s18, 0);
-        ic->h72 = 0x4b;
+    if (singleButton == 0) {
+        iconPalette = gShipScreen->iconPalette;
+        icon = SetStatusIcon(0xff34, 0x49, 0x50, 0x68, iconPalette, 0, 0, gShipScreen->icons_arr, gShipScreen->iconObjData, 0);
+        icon->param = 0x49;
+        icon = SetStatusIcon(0xff35, 0x4b, 0xb0, 0x68, iconPalette, 0, 0, gShipScreen->icons_arr, gShipScreen->iconObjData, 0);
+        icon->param = 0x4b;
     } else {
-        g       = data_ov109_020ea340;
-        ic      = SetStatusIcon(0xff34, 0x76, 0x80, 0x68, g->c34c, 0, 0, g->s3c, g->s18, 0);
-        ic->h72 = 0x76;
+        ship        = gShipScreen;
+        icon        = SetStatusIcon(0xff34, 0x76, 0x80, 0x68, ship->iconPalette, 0, 0, ship->icons_arr, ship->iconObjData, 0);
+        icon->param = 0x76;
     }
-    data_ov109_020ea340->f0.b5 = 1;
+    gShipScreen->confirmShown = 1;
 }

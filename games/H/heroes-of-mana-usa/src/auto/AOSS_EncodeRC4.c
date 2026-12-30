@@ -19,20 +19,20 @@ typedef struct {
     s32 pad;
 } Fr20;
 
-s32 AOSS_EncodeRC4(s32 a0, s32 a1, s32 a2, u8 *a3, s16 *a4, s16 *a5, s32 a6) {
+s32 AOSS_EncodeRC4(s32 src2, s32 unused, s32 len, u8 *crcOut, s16 *ivOut, s16 *unused2, s32 unused3) {
     Fr20 f;
 
-    *a3   = AOSS_Crc(a0, a2);
-    f.spc = AOSS_Malloc(a2);
+    *crcOut = AOSS_Crc(src2, len);
+    f.spc   = AOSS_Malloc(len);
     if (f.spc == 0) {
         return -1;
     }
     f.sp0 = AOSS_Rand();
-    AOSS_Memcpy(a4, &f.sp0, 2);
-    AOSS_Memcpy(&data_ov123_020e20c8, a4, 2);
-    AOSS_Memcpy(&data_ov123_020e20c8 + 1, a5, a6);
-    AOSS_RC4Init(f.sp4, &data_ov123_020e20c8, a6 + 2, a2);
-    AOSS_RC4Encrypt(f.sp4, a1, a0, a2);
+    AOSS_Memcpy(ivOut, &f.sp0, 2);
+    AOSS_Memcpy(&data_ov123_020e20c8, ivOut, 2);
+    AOSS_Memcpy(&data_ov123_020e20c8 + 1, unused2, unused3);
+    AOSS_RC4Init(f.sp4, &data_ov123_020e20c8, unused3 + 2, len);
+    AOSS_RC4Encrypt(f.sp4, unused, src2, len);
     AOSS_Free(f.spc);
     return 0;
 }

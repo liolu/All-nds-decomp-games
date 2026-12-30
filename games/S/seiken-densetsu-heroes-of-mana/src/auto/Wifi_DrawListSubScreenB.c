@@ -2,9 +2,9 @@
 #include "m2c.h"
 #include "ov122.h"
 
-static inline void GetPos(const Ov122Ent *oam, u32 *x, u32 *y) {
-    *x = (oam->w & 0x01ff0000) >> 16;
-    *y = oam->w & 0x000000ff;
+static inline void GetPos(const Ov122Ent *oam, u32 *x, u32 *iconY) {
+    *x     = (oam->w & 0x01ff0000) >> 16;
+    *iconY = oam->w & 0x000000ff;
 }
 static inline s32 GetEffect(const Ov122Ent *oam) {
     s32 effect;
@@ -32,28 +32,29 @@ void Wifi_CopySubOam(s32, s32);
 
 void Wifi_DrawListSubScreenB(void) {
     s32 i;
-    s32 j;
-    Ov122Ent *e;
+    s32 row;
+    Ov122Ent *sprite;
     u32 px;
     u32 py;
-    s32 dy;
-    u8 *p;
-    s32 y;
+    s32 rowY;
+    u8 *slot;
+    s32 iconY;
 
     Wifi_ClearOamBuffer();
     Wifi_DrawLinkLevelIcon();
-    for (e = data_ov122_02061d94[0], i = 0; i < 12; i++, e++) {
-        GetPos(e, &px, &py);
-        Wifi_PushOamEntry(data_ov122_02061504.unk_d40 + px, py, GetColorParam(e), GetCharName(e), GetEffect(e), GetShape(e), 1,
-                          0);
+    for (sprite = sWifiSubTextSprites[0], i = 0; i < 12; i++, sprite++) {
+        GetPos(sprite, &px, &py);
+        Wifi_PushOamEntry(sWifiWork.unk_d40 + px, py, GetColorParam(sprite), GetCharName(sprite), GetEffect(sprite),
+                          GetShape(sprite), 1, 0);
     }
-    for (j = 0, dy = 0, p = data_ov122_020606c0, y = 0x38; j < 5; j++, dy += 0x18, p++, y += 0x18) {
-        if (*p != 0) {
-            for (i = 0, e = data_ov122_02061d94[j + 1]; i < 12; i++, e++) {
-                GetPos(e, &px, &py);
-                Wifi_PushOamEntry(px, py + dy + 0x31, GetColorParam(e), GetCharName(e), GetEffect(e), GetShape(e), 1, 0);
+    for (row = 0, rowY = 0, slot = sWifiOnlineData, iconY = 0x38; row < 5; row++, rowY += 0x18, slot++, iconY += 0x18) {
+        if (*slot != 0) {
+            for (i = 0, sprite = sWifiSubTextSprites[row + 1]; i < 12; i++, sprite++) {
+                GetPos(sprite, &px, &py);
+                Wifi_PushOamEntry(px, py + rowY + 0x31, GetColorParam(sprite), GetCharName(sprite), GetEffect(sprite),
+                                  GetShape(sprite), 1, 0);
             }
-            Wifi_DrawSprite(0x80, y, 0x3E, 1);
+            Wifi_DrawSprite(0x80, iconY, 0x3E, 1);
         }
     }
     Wifi_CopySubOam(0, 0x400);

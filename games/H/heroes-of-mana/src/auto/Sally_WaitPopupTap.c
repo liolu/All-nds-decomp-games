@@ -1,47 +1,47 @@
 #include "m2c.h"
 
-extern s32 data_ov112_020eedb0;
+extern s32 sSallyRandom;
 void Sally_RunFrame(void);
 void TP_RequestSamplingAsync(void);
 s32 TP_WaitCalibratedResult(u16 *);
 void Sound_PlaySe(s32);
 
-void Sally_WaitPopupTap(s32 arg0) {
-    u16 res[4];
-    s32 cnt;
+void Sally_WaitPopupTap(s32 autoClose) {
+    u16 touch[4];
+    s32 timeout;
 
-    cnt = 0x12C;
+    timeout = 0x12C;
     while (1) {
         Sally_RunFrame();
-        if (data_ov112_020eedb0 != 0) {
+        if (sSallyRandom != 0) {
             return;
         }
         do {
             TP_RequestSamplingAsync();
-        } while (TP_WaitCalibratedResult(res) != 0);
-        if (res[2] != 1) {
+        } while (TP_WaitCalibratedResult(touch) != 0);
+        if (touch[2] != 1) {
             break;
         }
-        if (arg0 != 0) {
-            if (cnt-- < 0) {
+        if (autoClose != 0) {
+            if (timeout-- < 0) {
                 return;
             }
         }
     }
     while (1) {
         Sally_RunFrame();
-        if (data_ov112_020eedb0 != 0) {
+        if (sSallyRandom != 0) {
             return;
         }
         do {
             TP_RequestSamplingAsync();
-        } while (TP_WaitCalibratedResult(res) != 0);
-        if (res[2] == 1 && res[3] == 0) {
+        } while (TP_WaitCalibratedResult(touch) != 0);
+        if (touch[2] == 1 && touch[3] == 0) {
             Sound_PlaySe(0x66);
             return;
         }
-        if (arg0 != 0) {
-            if (cnt-- < 0) {
+        if (autoClose != 0) {
+            if (timeout-- < 0) {
                 return;
             }
         }

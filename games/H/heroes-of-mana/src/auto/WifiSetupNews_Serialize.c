@@ -1,7 +1,8 @@
 #include "m2c.h"
+#include "ov123_class_state.h"
 
-M2C_UNK WifiSetupStream_WriteU32(M2C_UNK, s32);          /* extern */
+s32 WifiSetupStream_WriteU32(s32, s32);
 
-void WifiSetupNews_Serialize(void *arg0, M2C_UNK arg1) {
-    WifiSetupStream_WriteU32(arg1, M2C_FIELD(arg0, s32 *, 8));
+void WifiSetupNews_Serialize(WifiSetupNews *self, s32 stream) {
+    WifiSetupStream_WriteU32(stream, self->value);
 }

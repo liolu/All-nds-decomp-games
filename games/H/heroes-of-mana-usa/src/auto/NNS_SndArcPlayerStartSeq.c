@@ -1,16 +1,24 @@
 /* compiler: 1.2/sp3  */
 #include "m2c.h"
 
-void *NNS_SndArcGetSeqInfo(s32);                    /* extern */
-s32 StartSeq(M2C_UNK, u8, u16, u8, void *, s32); /* extern */
+typedef struct SeqInfo {
+    u32 fileId;
+    u16 bankNo;
+    u8 volume;
+    u8 channelPrio;
+    u8 playerPrio;
+    u8 playerNo;
+} SeqInfo;
 
-s32 NNS_SndArcPlayerStartSeq(M2C_UNK arg0, s32 arg1) {
-    void *temp_r0;
+void *NNS_SndArcGetSeqInfo(s32);
+s32 StartSeq(s32, u8, u16, u8, void *, s32);
 
-    temp_r0 = NNS_SndArcGetSeqInfo(arg1);
-    if (temp_r0 == NULL) {
+s32 NNS_SndArcPlayerStartSeq(s32 handle, s32 seqNo) {
+    SeqInfo *info;
+
+    info = NNS_SndArcGetSeqInfo(seqNo);
+    if (info == NULL) {
         return 0;
     }
-    return StartSeq(arg0, M2C_FIELD(temp_r0, u8 *, 9), M2C_FIELD(temp_r0, u16 *, 4), M2C_FIELD(temp_r0, u8 *, 8), temp_r0,
-                    arg1);
+    return StartSeq(handle, info->playerNo, info->bankNo, info->playerPrio, info, seqNo);
 }

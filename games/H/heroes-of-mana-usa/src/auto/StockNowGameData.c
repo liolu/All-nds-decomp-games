@@ -1,23 +1,22 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-M2C_UNK OS_FreeToHeap(M2C_UNK, M2C_UNK, M2C_UNK);            /* extern */
-s32 GetSaveGameData(void *);                    /* extern */
-extern void *data_ov000_02051548;
+s32 OS_FreeToHeap(s32, s32, s32);
+s32 GetSaveGameData(void *);
 
 void StockNowGameData(void) {
-    s32 temp_r2;
+    s32 buffer;
 
-    temp_r2 = M2C_FIELD(data_ov000_02051548, s32 *, 0x690);
-    if (temp_r2 != 0) {
-        if (temp_r2 != 0) {
-            OS_FreeToHeap(0, -1, temp_r2);
-            M2C_FIELD(data_ov000_02051548, s32 *, 0x690) = 0;
+    buffer = gBattle->storedGameData;
+    if (buffer != 0) {
+        if (buffer != 0) {
+            OS_FreeToHeap(0, -1, buffer);
+            gBattle->storedGameData = 0;
         }
-        M2C_FIELD(data_ov000_02051548, s32 *, 0x690) = 0;
+        gBattle->storedGameData = 0;
     }
-    M2C_FIELD(data_ov000_02051548, s32 *, 0xC) =
-        (s32) ((M2C_FIELD(data_ov000_02051548, s32 *, 0xC) & ~0x03000000) | 0x03000000);
-    M2C_FIELD(data_ov000_02051548, s32 *, 0x690) = GetSaveGameData(data_ov000_02051548 + 0x694);
-    M2C_FIELD(data_ov000_02051548, s32 *, 0xC)   = (s32) (M2C_FIELD(data_ov000_02051548, s32 *, 0xC) & ~0x03000000);
+    gBattle->saveKind       = 3;
+    gBattle->storedGameData = GetSaveGameData(((u8 *) gBattle) + 0x694);
+    gBattle->saveKind       = 0;
 }

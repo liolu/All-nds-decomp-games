@@ -1,18 +1,16 @@
 #include "m2c.h"
+#include "ov121_state.h"
 
-extern M2C_UNK data_ov121_020f77c4;
+u16 Wireless_GetRandom(s32 range) {
+    u32 nextSeed;
 
-u16 Wireless_GetRandom(s32 arg0) {
-    u32 temp_r2;
-
-    if (arg0 == 0) {
+    if (range == 0) {
         return 0U;
     }
-    temp_r2 = (M2C_FIELD(&data_ov121_020f77c4, s32 *, 0xC) * M2C_FIELD(&data_ov121_020f77c4, u32 *, 8)) +
-              M2C_FIELD(&data_ov121_020f77c4, s32 *, 0x10);
-    M2C_FIELD(&data_ov121_020f77c4, u32 *, 8) = temp_r2;
-    if (arg0 == 0) {
-        return (u16) (temp_r2 >> 0x10);
+    nextSeed              = (sWirelessRandom.multiplier * sWirelessRandom.value) + sWirelessRandom.increment;
+    sWirelessRandom.value = nextSeed;
+    if (range == 0) {
+        return (u16) (nextSeed >> 0x10);
     }
-    return (u16) ((u32) ((temp_r2 >> 0x10) * arg0) >> 0x10);
+    return (u16) ((u32) ((nextSeed >> 0x10) * range) >> 0x10);
 }

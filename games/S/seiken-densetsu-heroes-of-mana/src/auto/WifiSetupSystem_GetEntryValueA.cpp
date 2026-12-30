@@ -48,14 +48,14 @@ struct C {
 };
 
 extern "C" {
-extern u8 *data_ov123_020dfca8;
+extern u8 *sWifiSystem;
 void WifiSetupSystem_GetEntryValueA(s32 arg0);
 }
 
 void WifiSetupSystem_GetEntryValueA(s32 arg0) {
     void *o;
 
-    o = ((A *) (data_ov123_020dfca8 + 0x328 + 0x2C00))->f21(arg0);
+    o = ((A *) (sWifiSystem + 0x328 + 0x2C00))->f21(arg0);
     o = ((B *) o)->f8();
     ((C *) o)->f6();
 }

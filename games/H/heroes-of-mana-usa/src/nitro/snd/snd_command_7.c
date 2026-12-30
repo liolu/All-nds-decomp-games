@@ -1,15 +1,15 @@
 #include "m2c.h"
 
-M2C_UNK OS_SpinWait(M2C_UNK);
+s32 OS_SpinWait(s32);
 
 s32 IsCommandAvailable();
 
-M2C_UNK PXI_SetFifoRecvCallback(M2C_UNK, M2C_UNK *);
+s32 PXI_SetFifoRecvCallback(s32, s32 *);
 
-s32 PXI_IsCallbackReady(M2C_UNK, M2C_UNK);
+s32 PXI_IsCallbackReady(s32, s32);
 
-extern M2C_UNK PxiFifoCallback;
-s32 PXI_SendWordByFifo(M2C_UNK, M2C_UNK, M2C_UNK);
+extern s32 PxiFifoCallback;
+s32 PXI_SendWordByFifo(s32, s32, s32);
 
 void InitPXI(void) {
     PXI_SetFifoRecvCallback(7, &PxiFifoCallback);

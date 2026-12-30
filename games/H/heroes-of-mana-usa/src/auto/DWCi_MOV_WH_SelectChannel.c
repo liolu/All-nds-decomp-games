@@ -1,45 +1,44 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
+#include "ov123_state.h"
 
-extern void *data_ov123_020e46e8;
+s16 DWCi_MOV_WH_SelectChannel(u32 bitmap) {
+    u16 count;
+    u32 bits;
+    s16 pos;
+    s16 i;
+    u32 pick;
+    s16 channel;
 
-s16 DWCi_MOV_WH_SelectChannel(u32 arg0) {
-    u16 var_r2;
-    u32 var_r0;
-    s16 var_r1;
-    s16 var_r5;
-    u32 var_r3;
-    s16 var_r4;
-
-    var_r0 = arg0;
-    var_r4 = 0;
-    var_r2 = 0;
-    var_r5 = 0;
+    bits    = bitmap;
+    channel = 0;
+    count   = 0;
+    i       = 0;
     do {
-        if (var_r0 & (1 << var_r5)) {
-            var_r4 = var_r5 + 1;
-            var_r2 += 1;
+        if (bits & (1 << i)) {
+            channel = i + 1;
+            count += 1;
         }
-        var_r5 += 1;
-    } while ((s32) var_r5 < 0x10);
-    if ((u32) var_r2 <= 1U) {
-        return var_r4;
+        i += 1;
+    } while ((s32) i < 0x10);
+    if ((u32) count <= 1U) {
+        return channel;
     }
-    var_r1                                      = 0;
-    M2C_FIELD(data_ov123_020e46e8, s32 *, 0x58) = (s32) ((M2C_FIELD(data_ov123_020e46e8, s32 *, 0x58) * 0x10DCD) + 0x3039);
-    var_r3 = (u32) ((var_r2 * (u8) M2C_FIELD(data_ov123_020e46e8, s32 *, 0x58)) << 8) >> 0x10;
+    pos               = 0;
+    sWhWork->randSeed = (sWhWork->randSeed * 0x10DCD) + 0x3039;
+    pick              = GET_BITS((count * (u8) sWhWork->randSeed), 8, 16);
 loop_7:
-    if (var_r0 & 1) {
-        if (var_r3 == 0) {
-            return (s16) (var_r1 + 1);
+    if (bits & 1) {
+        if (pick == 0) {
+            return (s16) (pos + 1);
         }
-        var_r3 = (u32) (u16) (var_r3 - 1);
+        pick = (u16) (pick - 1);
         goto block_11;
     }
 block_11:
-    var_r0 = (u32) (var_r0 << 0xF) >> 0x10;
-    var_r1 += 1;
-    if ((s32) var_r1 >= 0x10) {
+    bits = GET_BITS(bits, 1, 16);
+    pos += 1;
+    if ((s32) pos >= 0x10) {
         return 0;
     }
     goto loop_7;

@@ -3,66 +3,66 @@
 
 typedef struct {
     void *vt;
-    s32 a;
-    s32 b;
-    s32 c;
-    s32 d;
-    s32 e;
-    s32 f;
-} Elem;
+    s32 duration;
+    s32 width;
+    s32 height;
+    s32 pixels;
+    s32 colorCount;
+    s32 paletteData;
+} Frame;
 
 typedef struct {
-    s32 f0;
-    s32 cap;
+    s32 unk_00;
+    s32 capacity;
     s32 count;
-    Elem *arr;
-} Vec;
+    Frame *frames;
+} TexAnim;
 
 void *MSL_ConstructNewArray(s32, s32, s32, void *, void *);
 void MSL_DeleteArray(void *, s32, s32, void *);
-void DataStream_LoadInto(void *, Elem *);
+void DataStream_LoadInto(void *, Frame *);
 s32 DataStream_ReadS16(void *);
 extern void TexAnimFrame_Construct(void);
 extern void TexAnimFrame_Destruct(void);
 
-static inline void Elem_assign(Elem *dd, Elem *ss) {
-    dd->a = ss->a;
-    dd->b = ss->b;
-    dd->c = ss->c;
-    dd->d = ss->d;
-    dd->e = ss->e;
-    dd->f = ss->f;
+static inline void CopyFrame(Frame *dst, Frame *src) {
+    dst->duration    = src->duration;
+    dst->width       = src->width;
+    dst->height      = src->height;
+    dst->pixels      = src->pixels;
+    dst->colorCount  = src->colorCount;
+    dst->paletteData = src->paletteData;
 }
 
-void TexAnimData_Load(Vec *v, void *src) {
-    s32 n;
-    s32 k;
+void TexAnimData_Load(TexAnim *anim, void *stream) {
+    s32 frameCount;
+    s32 i;
 
-    n = DataStream_ReadS16(src);
-    if (v->cap < n) {
-        Elem *s;
-        Elem *d;
-        s32 cnt;
+    frameCount = DataStream_ReadS16(stream);
+    if (anim->capacity < frameCount) {
+        Frame *from;
+        Frame *to;
+        s32 oldCount;
         s32 i;
-        Elem *na;
-        s32 newcap = v->cap + (v->cap >> 1);
-        if (newcap <= n) {
-            newcap = n;
+        Frame *grown;
+        s32 newCapacity = anim->capacity + (anim->capacity >> 1);
+        if (newCapacity <= frameCount) {
+            newCapacity = frameCount;
         }
-        na  = MSL_ConstructNewArray(newcap, 0x1C, 8, TexAnimFrame_Construct, TexAnimFrame_Destruct);
-        cnt = v->count;
-        d   = na;
-        s   = v->arr;
-        for (i = 0; i < cnt; i++) {
-            Elem_assign(d++, s++);
+        grown    = MSL_ConstructNewArray(newCapacity, 0x1C, 8, TexAnimFrame_Construct, TexAnimFrame_Destruct);
+        oldCount = anim->count;
+        to       = grown;
+        from     = anim->frames;
+        for (i = 0; i < oldCount; i++) {
+            CopyFrame(to++, from++);
         }
-        MSL_DeleteArray(v->arr, 0x1C, 8, TexAnimFrame_Destruct);
-        v->cap = newcap;
-        v->arr = na;
+        MSL_DeleteArray(anim->frames, 0x1C, 8, TexAnimFrame_Destruct);
+        anim->capacity = newCapacity;
+        anim->frames   = grown;
     }
-    v->count = n;
-    DataStream_ReadS16(src);
-    for (k = 0; k < v->count; k++) {
-        DataStream_LoadInto(src, &v->arr[k]);
+    anim->count = frameCount;
+    DataStream_ReadS16(stream);
+    for (i = 0; i < anim->count; i++) {
+        DataStream_LoadInto(stream, &anim->frames[i]);
     }
 }

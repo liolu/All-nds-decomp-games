@@ -1,30 +1,30 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-M2C_UNK WaitSyncTouchXY(M2C_UNK, M2C_UNK);      /* extern */
-M2C_UNK WaitSyncCounter(M2C_UNK);               /* extern */
-M2C_UNK MovingGameGo();                      /* extern */
-M2C_UNK cameraTargetIconON();                      /* extern */
-M2C_UNK HpBar_Status_IconON();                      /* extern */
-M2C_UNK MoveOnClearTimer();                      /* extern */
-M2C_UNK Put__MISSION_START();                      /* extern */
-M2C_UNK delete__MISSION_START();                      /* extern */
-M2C_UNK SetHaibokuJouken(s32);                   /* extern */
-M2C_UNK SetSyouriJouken(s32);                   /* extern */
-M2C_UNK PutHaibokuJouken();                      /* extern */
-M2C_UNK PutSyouriJouken();                      /* extern */
-M2C_UNK delete_SyouriHaibokuJouken();                      /* extern */
-M2C_UNK SetBright3DScreen(M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+s32 WaitSyncTouchXY(s32, s32);
+s32 WaitSyncCounter(s32);
+s32 MovingGameGo();
+s32 cameraTargetIconON();
+s32 HpBar_Status_IconON();
+s32 MoveOnClearTimer();
+s32 Put__MISSION_START();
+s32 delete__MISSION_START();
+s32 SetHaibokuJouken(s32);
+s32 SetSyouriJouken(s32);
+s32 PutHaibokuJouken();
+s32 PutSyouriJouken();
+s32 delete_SyouriHaibokuJouken();
+s32 SetBright3DScreen(s32, s32, s32);
 
-void TG_BattleRestart(void *arg0, void *arg1, s32 arg4) {
-    s32 temp_r4;
-    s32 temp_r5;
+void TG_BattleRestart(void *winCondition, void *loseCondition, s32 unused) {
+    s32 lose;
+    s32 win;
 
-    temp_r5 = arg0;
-    temp_r4 = arg1;
+    win  = winCondition;
+    lose = loseCondition;
     SetBright3DScreen(0, -8, 0x14);
     WaitSyncCounter(0x14);
-    SetSyouriJouken(temp_r5);
+    SetSyouriJouken(win);
     PutSyouriJouken();
     WaitSyncTouchXY(0xF0, 0xB9);
     delete_SyouriHaibokuJouken();
@@ -32,7 +32,7 @@ void TG_BattleRestart(void *arg0, void *arg1, s32 arg4) {
     WaitSyncCounter(0x32);
     SetBright3DScreen(0, -8, 0x14);
     WaitSyncCounter(0x14);
-    SetHaibokuJouken(temp_r4);
+    SetHaibokuJouken(lose);
     PutHaibokuJouken();
     WaitSyncTouchXY(0xF0, 0xB9);
     delete_SyouriHaibokuJouken();

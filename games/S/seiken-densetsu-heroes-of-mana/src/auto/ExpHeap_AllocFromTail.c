@@ -1,46 +1,46 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-typedef struct Node {
-    u32 f0;
+typedef struct MemBlock {
+    u32 unk_0;
     u32 size;
-    struct Node *next;
-    u32 fc;
-} Node;
+    struct MemBlock *next;
+    u32 unk_C;
+} MemBlock;
 typedef struct {
-    u32 f0;
-    Node *head;
-    u8 pad[0xa];
+    u32 unk_0;
+    MemBlock *head;
+    u8 unk_8[0xa];
     u16 flags;
-} Heap;
+} MemHeap;
 
-extern s32 ExpHeap_AllocUsedBlock(Heap *, Node *, u32, u32, s32);
+extern s32 ExpHeap_AllocUsedBlock(MemHeap *, MemBlock *, u32, u32, s32);
 
-s32 ExpHeap_AllocFromTail(u8 *arg0, u32 arg1, u32 arg2) {
-    Heap *h = (Heap *) (arg0 + 0x24);
-    Node *node;
-    u32 selSz   = 0xFFFFFFFF;
-    s32 noBit   = (u16) (h->flags & 1) == 0;
-    Node *sel   = NULL;
-    u32 selAddr = 0;
+s32 ExpHeap_AllocFromTail(u8 *heapBase, u32 allocSize, u32 alignment) {
+    MemHeap *heap = (MemHeap *) (heapBase + 0x24);
+    MemBlock *block;
+    u32 foundSize   = 0xFFFFFFFF;
+    s32 firstFit    = (u16) (heap->flags & 1) == 0;
+    MemBlock *found = NULL;
+    u32 foundAddr   = 0;
 
-    for (node = h->head; node != NULL; node = node->next) {
-        u32 data = (u32) node + 0x10;
-        u32 addr = (node->size + data - arg1) & ~(arg2 - 1);
-        if ((s32) (addr - data) >= 0 && selSz > node->size) {
-            sel     = node;
-            selSz   = node->size;
-            selAddr = addr;
-            if (noBit) {
+    for (block = heap->head; block != NULL; block = block->next) {
+        u32 start = (u32) block + 0x10;
+        u32 addr  = (block->size + start - allocSize) & ~(alignment - 1);
+        if ((s32) (addr - start) >= 0 && foundSize > block->size) {
+            found     = block;
+            foundSize = block->size;
+            foundAddr = addr;
+            if (firstFit) {
                 break;
             }
-            if (node->size == arg1) {
+            if (block->size == allocSize) {
                 break;
             }
         }
     }
-    if (sel == NULL) {
+    if (found == NULL) {
         return 0;
     }
-    return ExpHeap_AllocUsedBlock(h, sel, selAddr, arg1, 1);
+    return ExpHeap_AllocUsedBlock(heap, found, foundAddr, allocSize, 1);
 }

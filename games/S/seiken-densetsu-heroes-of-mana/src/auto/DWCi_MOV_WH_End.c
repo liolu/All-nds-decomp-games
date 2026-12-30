@@ -1,14 +1,14 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
+#include "ov123_state.h"
 
-s32 WM_End(M2C_UNK *);                              /* extern */
-M2C_UNK OS_Terminate();                            /* extern */
-M2C_UNK DWCi_MOV_WH_ChangeSysState(M2C_UNK);               /* extern */
-extern void *data_ov123_020dfbc8;
-extern M2C_UNK DWCi_MOV_WH_StateOutEnd;
+s32 WM_End(s32 *);
+s32 OS_Terminate();
+s32 DWCi_MOV_WH_ChangeSysState(s32);
+extern s32 DWCi_MOV_WH_StateOutEnd;
 
 s32 DWCi_MOV_WH_End(void) {
-    if (M2C_FIELD(data_ov123_020dfbc8, s32 *, 0x40) != 1) {
+    if (sWhWork->sysState != 1) {
         OS_Terminate();
     }
     DWCi_MOV_WH_ChangeSysState(3);

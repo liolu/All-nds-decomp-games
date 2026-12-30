@@ -1,11 +1,11 @@
 #include "m2c.h"
 
-M2C_UNK ObjSet(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-s32 GetUnitStatus(M2C_UNK);                   /* extern */
+s32 ObjSet(s32, s32, s32, s32);
+s32 GetUnitStatus(s32);
 
-void Scenario79_SetBossAiOrder(M2C_UNK arg0) {
+void Scenario79_SetBossAiOrder(s32 order) {
     if (GetUnitStatus(0xF00) == 0) {
         return;
     }
-    ObjSet(0xF00, 0x19, arg0, 0);
+    ObjSet(0xF00, 0x19, order, 0);
 }

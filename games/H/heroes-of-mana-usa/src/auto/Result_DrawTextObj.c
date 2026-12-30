@@ -1,11 +1,11 @@
 #include "m2c.h"
 
-M2C_UNK Result_MakeTextKey(M2C_UNK *, M2C_UNK);    /* extern */
-M2C_UNK Result_RenderStringObj(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, M2C_UNK *, s32, s32); /* extern */
+s32 Result_MakeTextKey(s32 *, s32);
+s32 Result_RenderStringObj(s32, s32, s32, s32, s32, s32, s32 *, s32, s32);
 
-void Result_DrawTextObj(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, s32 arg3, s32 arg4, s32 arg5) {
-    u8 sp14[20];
+void Result_DrawTextObj(s32 x, s32 y, s32 stringId, s32 style, s32 screenFlags, s32 oamOut) {
+    u8 textKey[20];
 
-    Result_MakeTextKey(sp14, 0xC);
-    Result_RenderStringObj(4, arg0, arg1, arg2, arg3, arg4, sp14, arg5, 6);
+    Result_MakeTextKey(textKey, 0xC);
+    Result_RenderStringObj(4, x, y, stringId, style, screenFlags, textKey, oamOut, 6);
 }

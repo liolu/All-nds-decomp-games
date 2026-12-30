@@ -1,15 +1,11 @@
 /* compiler: 2.0/sp1p5 -profile */
-typedef struct Gl {
-    unsigned int pad0[4];
-    unsigned int pad : 28;
-    unsigned int f : 1;
-} Gl;
+#include "game_state.h"
+#include "m2c.h"
 extern void WH_Finalize(void);
 extern int WH_GetSystemState(void);
 extern void OS_WaitVBlankIntr(void);
 extern int WH_GetLastError(void);
 extern int WH_End(void);
-extern Gl *data_ov000_0204d468;
 
 void SafeDisconnect(void) {
     int n = 0;
@@ -17,7 +13,7 @@ void SafeDisconnect(void) {
     if (WH_GetSystemState() != 1) {
         do {
             OS_WaitVBlankIntr();
-            if (data_ov000_0204d468->f != 0) {
+            if (gBattle->isChild != 0) {
                 if (WH_GetSystemState() == 3) {
                     n++;
                     if (n >= 0x1C20) {

@@ -11,9 +11,9 @@ struct H {
     struct P p0;
     struct P p1;
 };
-extern struct H *data_ov123_020dfbf4;
+extern struct H *sInput;
 int DWCi_TPlGet(struct P *o) {
-    struct H *h = data_ov123_020dfbf4;
+    struct H *h = sInput;
     if (!((struct G *) h)->f) {
         *o = h->p1;
         return 0;

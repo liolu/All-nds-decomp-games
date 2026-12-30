@@ -1,15 +1,15 @@
 #include "m2c.h"
+#include "ov123_state.h"
 
-M2C_UNK OS_Sleep(M2C_UNK);                     /* extern */
-s32 DWC_AC_Destroy();                          /* extern */
-extern void *data_ov123_020dcc04;
+s32 OS_Sleep(s32);
+s32 DWC_AC_Destroy();
 
 void DWC_CleanupInet(void) {
-    if (data_ov123_020dcc04 == NULL) {
+    if (((u8 *) stConnCtrl) == NULL) {
         return;
     }
-    if (M2C_FIELD(data_ov123_020dcc04, u16 *, 4) == 1) {
-        data_ov123_020dcc04 = NULL;
+    if (stConnCtrl->state_u16 == 1) {
+        stConnCtrl = NULL;
         return;
     }
     if (DWC_AC_Destroy() == 0) {
@@ -17,5 +17,5 @@ void DWC_CleanupInet(void) {
             OS_Sleep(0xA);
         } while (DWC_AC_Destroy() == 0);
     }
-    data_ov123_020dcc04 = NULL;
+    stConnCtrl = NULL;
 }

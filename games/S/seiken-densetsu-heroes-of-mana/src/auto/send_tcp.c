@@ -14,8 +14,8 @@ void send_tcp(void *data, u32 dlen, Ov123TcpConn *c, u8 flags) {
     if (c->open == 0) {
         return;
     }
-    if (OSi_ThreadInfo.cur == &data_ov123_020da95c) {
-        h = &data_ov123_020da720.hdr;
+    if (OSi_ThreadInfo.cur == &sCpsRecvThread) {
+        h = &sCpsRandContext.hdr;
     } else {
         h = (Ov123TcpHdr *) (c->buf + 0x22);
     }
@@ -24,9 +24,8 @@ void send_tcp(void *data, u32 dlen, Ov123TcpConn *c, u8 flags) {
     } else {
         hlen = 0x14;
     }
-    ((Ov123PseudoHdr *) h)[-1].src_hi =
-        (u16) (((u16) (data_ov123_020da700 >> 16) >> 8) | ((u16) (data_ov123_020da700 >> 16) << 8));
-    ((Ov123PseudoHdr *) h)[-1].src_lo = (u16) (((u16) (data_ov123_020da700) >> 8) | ((u16) (data_ov123_020da700) << 8));
+    ((Ov123PseudoHdr *) h)[-1].src_hi = (u16) (((u16) (sMyIp >> 16) >> 8) | ((u16) (sMyIp >> 16) << 8));
+    ((Ov123PseudoHdr *) h)[-1].src_lo = (u16) (((u16) (sMyIp) >> 8) | ((u16) (sMyIp) << 8));
     ((Ov123PseudoHdr *) h)[-1].dst_hi = (u16) (((u16) (c->rip >> 16) >> 8) | ((u16) (c->rip >> 16) << 8));
     ((Ov123PseudoHdr *) h)[-1].dst_lo = (u16) (((u16) (c->rip) >> 8) | ((u16) (c->rip) << 8));
     ((Ov123PseudoHdr *) h)[-1].proto  = 0x600;
@@ -43,9 +42,9 @@ void send_tcp(void *data, u32 dlen, Ov123TcpConn *c, u8 flags) {
     h->sum                            = 0;
     h->urg                            = 0;
     if (flags & 2) {
-        h->opt_hi = (u16) (((u16) ((u32) (0x02040000 + data_ov123_020da6ac) >> 16) >> 8) |
-                           ((u16) ((u32) (0x02040000 + data_ov123_020da6ac) >> 16) << 8));
-        h->opt_lo = (u16) (((u16) (0x02040000 + data_ov123_020da6ac) >> 8) | ((u16) (0x02040000 + data_ov123_020da6ac) << 8));
+        h->opt_hi =
+            (u16) (((u16) ((u32) (0x02040000 + sCpsMss) >> 16) >> 8) | ((u16) ((u32) (0x02040000 + sCpsMss) >> 16) << 8));
+        h->opt_lo = (u16) (((u16) (0x02040000 + sCpsMss) >> 8) | ((u16) (0x02040000 + sCpsMss) << 8));
     }
     t      = invert_checksum((u16) calc_checksum_do(data, dlen, calc_checksum_do((Ov123PseudoHdr *) h - 1, hlen + 0xc, 0)));
     h->sum = (u16) ((t >> 8) | (t << 8));

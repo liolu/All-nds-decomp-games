@@ -1,17 +1,18 @@
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-M2C_UNK MSL_OperatorDeleteArray(s32);                         /* extern */
-M2C_UNK TextureMemory_FreeQueuedImages();                      /* extern */
-M2C_UNK TextureMemory_FreeQueuedPalettes(void *);                /* extern */
-extern M2C_UNK data_ov004_020cd6b8;
+s32 MSL_OperatorDeleteArray(s32);
+s32 TextureMemory_FreeQueuedImages();
+s32 TextureMemory_FreeQueuedPalettes(void *);
+extern M2C_UNK gTextureMemoryVtable;
 
-void *TextureMemory_Destruct(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &data_ov004_020cd6b8;
+void *TextureMemory_Destruct(TextureMemory *self) {
+    self->unk_0 = &gTextureMemoryVtable;
     TextureMemory_FreeQueuedImages();
-    TextureMemory_FreeQueuedPalettes(arg0);
-    MSL_OperatorDeleteArray(M2C_FIELD(arg0, s32 *, 0x3C));
-    MSL_OperatorDeleteArray(M2C_FIELD(arg0, s32 *, 0x30));
-    MSL_OperatorDeleteArray(M2C_FIELD(arg0, s32 *, 0x20));
-    MSL_OperatorDeleteArray(M2C_FIELD(arg0, s32 *, 0x14));
-    return arg0;
+    TextureMemory_FreeQueuedPalettes(self);
+    MSL_OperatorDeleteArray(self->unk_3C);
+    MSL_OperatorDeleteArray(self->unk_30);
+    MSL_OperatorDeleteArray(self->unk_20);
+    MSL_OperatorDeleteArray(self->unk_14);
+    return self;
 }

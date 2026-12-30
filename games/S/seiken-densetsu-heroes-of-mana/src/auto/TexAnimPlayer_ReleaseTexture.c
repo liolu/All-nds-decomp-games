@@ -1,33 +1,34 @@
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-void **TextureImagePool_GetInstance();                       /* extern */
-void **TexturePltPool_GetInstance();                       /* extern */
+void **TextureImagePool_GetInstance();
+void **TexturePltPool_GetInstance();
 
-void TexAnimPlayer_ReleaseTexture(void *arg0) {
-    void **temp_r0;
-    void **temp_r0_2;
-    void **temp_r0_3;
-    void **temp_r0_4;
-    void **temp_r5;
-    void **temp_r5_2;
+void TexAnimPlayer_ReleaseTexture(TexAnimPlayer *self) {
+    void **palettePool;
+    void **palette2;
+    void **imagePool;
+    void **texture2;
+    void **palette;
+    void **texture;
 
-    temp_r5 = M2C_FIELD(arg0, void ***, 0x18);
-    if (temp_r5 != NULL) {
-        temp_r0 = TexturePltPool_GetInstance();
-        if ((M2C_FIELD(*temp_r0, s32(**)(void **, void **), 0x1C)(temp_r0, temp_r5) != 0) &&
-            (temp_r0_2 = M2C_FIELD(arg0, void ***, 0x18), (temp_r0_2 != NULL))) {
-            (*(void (**)(void *))(*(u8 **) temp_r0_2 + 4))(temp_r0_2);
+    palette = ((void *) self->palette);
+    if (palette != NULL) {
+        palettePool = TexturePltPool_GetInstance();
+        if ((M2C_FIELD(*palettePool, s32(**)(void **, void **), 0x1C)(palettePool, palette) != 0) &&
+            (palette2 = ((void *) self->palette), (palette2 != NULL))) {
+            (*(void (**)(void *))(*(u8 **) palette2 + 4))(palette2);
         }
-        M2C_FIELD(arg0, void ***, 0x18) = NULL;
+        self->palette = NULL;
     }
-    temp_r5_2 = M2C_FIELD(arg0, void ***, 0x14);
-    if (temp_r5_2 == NULL) {
+    texture = ((void *) self->texture);
+    if (texture == NULL) {
         return;
     }
-    temp_r0_3 = TextureImagePool_GetInstance();
-    if ((M2C_FIELD(*temp_r0_3, s32(**)(void **, void **), 0x1C)(temp_r0_3, temp_r5_2) != 0) &&
-        (temp_r0_4 = M2C_FIELD(arg0, void ***, 0x14), (temp_r0_4 != NULL))) {
-        (*(void (**)(void *))(*(u8 **) temp_r0_4 + 4))(temp_r0_4);
+    imagePool = TextureImagePool_GetInstance();
+    if ((M2C_FIELD(*imagePool, s32(**)(void **, void **), 0x1C)(imagePool, texture) != 0) &&
+        (texture2 = ((void *) self->texture), (texture2 != NULL))) {
+        (*(void (**)(void *))(*(u8 **) texture2 + 4))(texture2);
     }
-    M2C_FIELD(arg0, void ***, 0x14) = NULL;
+    self->texture = NULL;
 }

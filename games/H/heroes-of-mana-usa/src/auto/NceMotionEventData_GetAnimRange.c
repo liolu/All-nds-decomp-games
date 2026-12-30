@@ -1,8 +1,8 @@
 #include "m2c.h"
 
 typedef struct {
-    s32 a, b;
-} P;
-void NceMotionEventData_GetAnimRange(P *a, P *b) {
-    *a = *(P *) ((u8 *) b + 0x24);
+    s32 min, max;
+} IntRange;
+void NceMotionEventData_GetAnimRange(IntRange *outRange, IntRange *data) {
+    *outRange = *(IntRange *) ((u8 *) data + 0x24);
 }

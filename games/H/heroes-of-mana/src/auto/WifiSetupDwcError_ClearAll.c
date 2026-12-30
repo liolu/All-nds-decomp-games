@@ -1,12 +1,12 @@
 #include "m2c.h"
+#include "ov123_state.h"
 
-M2C_UNK DWC_ClearError();                      /* extern */
-extern M2C_UNK data_ov123_020e4798;
+s32 DWC_ClearError();
 
 void WifiSetupDwcError_ClearAll(void) {
-    if (M2C_FIELD(&data_ov123_020e4798, s32 *, 0) != 9) {
-        M2C_FIELD(&data_ov123_020e4798, s32 *, 0) = 0;
-        M2C_FIELD(&data_ov123_020e4798, s32 *, 4) = 0;
+    if (sDwcError.errorType != 9) {
+        sDwcError.errorType = 0;
+        sDwcError.errorCode = 0;
     }
     DWC_ClearError();
 }

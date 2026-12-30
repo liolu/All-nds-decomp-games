@@ -74,11 +74,11 @@ void GX_SetBankForSubBGExtPltt(s32 subBgExtPltt) {
 
     switch (subBgExtPltt) {
         case 0x080:
-            (*(u32 *) ((0x04001000) | 0x0)) |= 0x40000000;
+            (*(u32 *) (0x04001000 | 0x0)) |= 0x40000000;
             (*(vu8 *) 0x04000248) = 0x82;
             break;
         case 0x000:
-            (*(u32 *) ((0x04001000) | 0x0)) &= ~0x40000000;
+            (*(u32 *) (0x04001000 | 0x0)) &= ~0x40000000;
             break;
     }
     GX_VRAMCNT_SetLCDC_(gGXState.lcdc);
@@ -92,11 +92,11 @@ void GX_SetBankForSubOBJExtPltt(s32 subObjExtPltt) {
 
     switch (subObjExtPltt) {
         case 0x100:
-            (*(u32 *) ((0x04001000) | 0x0)) |= 0x80000000;
+            (*(u32 *) (0x04001000 | 0x0)) |= 0x80000000;
             (*(vu8 *) 0x04000249) = 0x83;
             break;
         case 0x000:
-            (*(u32 *) ((0x04001000) | 0x0)) &= ~0x80000000;
+            (*(u32 *) (0x04001000 | 0x0)) &= ~0x80000000;
             break;
     }
     GX_VRAMCNT_SetLCDC_(gGXState.lcdc);

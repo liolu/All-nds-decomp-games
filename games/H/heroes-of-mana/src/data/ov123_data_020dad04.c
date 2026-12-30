@@ -1,4 +1,4 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-char data_ov123_020dad04[8] = "\\final\\";
+char kGpKeyFinal2[8] = "\\final\\";

@@ -1,10 +1,10 @@
 #include "m2c.h"
 
-M2C_UNK OSi_ExitThread_ArgSpecified(s32, M2C_UNK);
+s32 OSi_ExitThread_ArgSpecified(s32, s32);
 
-M2C_UNK OS_DisableInterrupts();
+s32 OS_DisableInterrupts();
 
-extern M2C_UNK OSi_SystemCallbackInSwitchThread;
+extern s32 OSi_SystemCallbackInSwitchThread;
 
 void OS_ExitThread(void) {
     OS_DisableInterrupts();

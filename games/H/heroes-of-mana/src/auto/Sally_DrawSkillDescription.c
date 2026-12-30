@@ -1,16 +1,16 @@
 #include "m2c.h"
 
-M2C_UNK Sally_MakeTextKey(M2C_UNK *, M2C_UNK);    /* extern */
-M2C_UNK Sally_DrawBgText(M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, M2C_UNK *, s32, s32); /* extern */
+s32 Sally_MakeTextKey(s32 *, s32);
+s32 Sally_DrawBgText(s32, s32, s32, s32, s32, s32, s32 *, s32, s32);
 
-void Sally_DrawSkillDescription(M2C_UNK arg0, M2C_UNK arg1, s32 arg2, s32 arg3, s32 arg4) {
-    u8 sp14[20];
-    s32 var_r5;
+void Sally_DrawSkillDescription(s32 tileX, s32 tileY, s32 skillId, s32 style, s32 screenFlags) {
+    u8 textKey[20];
+    s32 textId;
 
-    var_r5 = arg2;
-    if (var_r5 != 0) {
-        var_r5 -= 0xA3;
+    textId = skillId;
+    if (textId != 0) {
+        textId -= 0xA3;
     }
-    Sally_MakeTextKey(sp14, 0xB);
-    Sally_DrawBgText(4, arg0, arg1, var_r5, arg3, arg4, sp14, 0x1C, 2);
+    Sally_MakeTextKey(textKey, 0xB);
+    Sally_DrawBgText(4, tileX, tileY, textId, style, screenFlags, textKey, 0x1C, 2);
 }

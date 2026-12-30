@@ -17,19 +17,19 @@ extern u8 WifiSetupPlatform_ClearError[];
 extern u8 WifiSetupPlatform_Create[];
 extern u8 WifiSetupPlatform_GetName[];
 
-u32 data_ov123_020da5f8[4]  = {(u32) &WifiSetupPlatform_GetName, (u32) &WifiSetupPlatform_Create, 0x00000000, 0x00000000};
-u32 data_ov123_020da608[15] = {(u32) &WifiSetupPlatform_Dtor,
-                               (u32) &WifiSetupPlatform_DeletingDtor,
-                               (u32) &WifiSetupPlatform_GetRoot,
-                               (u32) &WifiSetupStream_EmptyHookC,
-                               (u32) &WifiSetupStream_ReturnZeroA,
-                               (u32) &WifiSetupPlatform_Init,
-                               (u32) &WifiSetupPlatform_Empty,
-                               (u32) &WifiSetupPlatform_HandleDwcError,
-                               (u32) &WifiSetupPlatform_RunUtility,
-                               (u32) &WifiSetupPlatform_GetLinkLevel,
-                               (u32) &WifiSetupPlatform_GetErrorType,
-                               (u32) &WifiSetupPlatform_GetErrorCode,
-                               (u32) &WifiSetupPlatform_ClearError,
-                               0x00000000,
-                               0x00000000};
+u32 sStaticRootVtable[4] = {(u32) &WifiSetupPlatform_GetName, (u32) &WifiSetupPlatform_Create, 0x00000000, 0x00000000};
+u32 sPlatformVtable[15]  = {(u32) &WifiSetupPlatform_Dtor,
+                            (u32) &WifiSetupPlatform_DeletingDtor,
+                            (u32) &WifiSetupPlatform_GetRoot,
+                            (u32) &WifiSetupStream_EmptyHookC,
+                            (u32) &WifiSetupStream_ReturnZeroA,
+                            (u32) &WifiSetupPlatform_Init,
+                            (u32) &WifiSetupPlatform_Empty,
+                            (u32) &WifiSetupPlatform_HandleDwcError,
+                            (u32) &WifiSetupPlatform_RunUtility,
+                            (u32) &WifiSetupPlatform_GetLinkLevel,
+                            (u32) &WifiSetupPlatform_GetErrorType,
+                            (u32) &WifiSetupPlatform_GetErrorCode,
+                            (u32) &WifiSetupPlatform_ClearError,
+                            0x00000000,
+                            0x00000000};

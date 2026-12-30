@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-extern s32 data_ov123_020e2028;
+extern s32 sTransportInfo;
 
-u8 DWCi_IsTransportSending(s32 arg0) {
-    return M2C_FIELD(((arg0 * 0x30) + data_ov123_020e2028), u8 *, 0x1C);
+u8 DWCi_IsTransportSending(s32 aid) {
+    return M2C_FIELD(((aid * 0x30) + sTransportInfo), u8 *, 0x1C);
 }

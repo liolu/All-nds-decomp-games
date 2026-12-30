@@ -1,18 +1,18 @@
 /* compiler: 1.2/sp3  */
 #include "m2c.h"
 
-s32 NNS_FndAllocFromFrmHeapEx(s32, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK NNS_FndAppendListObject(void *, s32);       /* extern */
-M2C_UNK SndHeap_InitSection();                            /* extern */
+s32 NNS_FndAllocFromFrmHeapEx(s32, s32, s32);
+s32 NNS_FndAppendListObject(void *, s32);
+s32 SndHeap_InitSection();
 
-s32 SndHeap_NewSection(s32 *arg0) {
-    s32 temp_r0;
+s32 SndHeap_NewSection(s32 *heap) {
+    s32 section;
 
-    temp_r0 = NNS_FndAllocFromFrmHeapEx(*arg0, 0x14, 4);
-    if (temp_r0 == 0) {
+    section = NNS_FndAllocFromFrmHeapEx(*heap, 0x14, 4);
+    if (section == 0) {
         return 0;
     }
     SndHeap_InitSection();
-    NNS_FndAppendListObject(((s8 *) arg0 + 4), temp_r0);
+    NNS_FndAppendListObject(((s8 *) heap + 4), section);
     return 1;
 }

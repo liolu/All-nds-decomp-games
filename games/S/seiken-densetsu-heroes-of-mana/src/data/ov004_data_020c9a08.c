@@ -8,7 +8,7 @@ extern u8 TexAnimFrame_Destruct[];
 extern u8 TexAnimFrame_DeleteDtor[];
 extern u8 TexAnimFrame_Load[];
 
-u32 data_ov004_020c9a08[8] = {(u32) &TexAnimFrame_Destruct,
+u32 gTexAnimFrameVtable[8] = {(u32) &TexAnimFrame_Destruct,
                               (u32) &TexAnimFrame_DeleteDtor,
                               (u32) &SharedPtrCtrl_GetZero,
                               (u32) &SharedPtrCtrl_DisposeNoop,

@@ -1,26 +1,27 @@
+#include "hwregs.h"
 #include "m2c.h"
 
-M2C_UNK GXx_SetMasterBrightness_(s32, s32);         /* extern */
-M2C_UNK G2x_SetBlendAlpha_(s32, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
-M2C_UNK Story_WaitFrames(M2C_UNK);               /* extern */
+s32 GXx_SetMasterBrightness_(s32, s32);
+s32 G2x_SetBlendAlpha_(s32, s32, s32, s32, s32);
+s32 Story_WaitFrames(s32);
 
-void Story_FadeIn(s32 arg0, s32 arg1) {
-    s32 var_r10;
+void Story_FadeIn(s32 startBrightness, s32 screenMask) {
+    s32 brightness;
 
-    var_r10 = arg0;
-    if (var_r10 > 0) {
+    brightness = startBrightness;
+    if (brightness > 0) {
         return;
     }
     do {
         Story_WaitFrames(2);
-        if (arg1 & 1) {
-            GXx_SetMasterBrightness_(0x0400006C, var_r10);
-            G2x_SetBlendAlpha_(0x04000050, 0x14, 0xB, 0x10, 0x10);
+        if (screenMask & 1) {
+            GXx_SetMasterBrightness_(REG_MASTER_BRIGHT_ADDR, brightness);
+            G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, 0x14, 0xB, 0x10, 0x10);
         }
-        if (arg1 & 2) {
-            GXx_SetMasterBrightness_(0x0400106C, var_r10);
-            G2x_SetBlendAlpha_(0x04001050, 4, 8, 0x10, 0x10);
+        if (screenMask & 2) {
+            GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT_ADDR, brightness);
+            G2x_SetBlendAlpha_(REG_DB_BLDCNT_ADDR, 4, 8, 0x10, 0x10);
         }
-        var_r10 += 1;
-    } while (var_r10 <= 0);
+        brightness += 1;
+    } while (brightness <= 0);
 }

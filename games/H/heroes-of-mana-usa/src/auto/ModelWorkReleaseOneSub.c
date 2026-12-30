@@ -1,58 +1,42 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 typedef struct {
-    u32 pad : 4;
-    u32 a : 2;
-    u32 b : 8;
-    u32 id : 8;
-    u32 rest : 10;
-} W;
-typedef struct {
-    u32 pad : 12;
-    u32 cnt : 8;
-    u32 rest : 12;
-} M;
-typedef struct N {
-    W w;
-    u32 p4;
-    u32 p8;
-    struct N *next;
-    u8 pad[0x24];
-    void *p34;
-    u32 p38;
-    void *p3c;
-} N;
-M *SearchModelTypeSt(u32, u32);
+    u32 unk_0 : 12;
+    u32 refCount : 8;
+    u32 unk_14 : 12;
+} ModelTypeCount;
+ModelTypeCount *SearchModelTypeSt(u32, u32);
 void DeleteModelType(u32, u32);
-void ClearPolWorkOnMDA(N *);
+void ClearPolWorkOnMDA(ModelInstance *);
 void OS_FreeToHeap(u32, s32, void *);
-void ModelWorkReleaseOneSub(N **pp, u32 id) {
-    N *n = *pp;
-    if (n != 0) {
-        if (id == n->w.id) {
-            M *m = SearchModelTypeSt(n->w.a, n->w.b);
-            if (m != 0) {
-                if (m->cnt < 2) {
-                    DeleteModelType(n->w.a, n->w.b);
+void ModelWorkReleaseOneSub(ModelInstance **link, u32 modelId) {
+    ModelInstance *model = *link;
+    if (model != 0) {
+        if (modelId == model->unk_0_14) {
+            ModelTypeCount *type = SearchModelTypeSt(model->kind, model->unk_0_6);
+            if (type != 0) {
+                if (type->refCount < 2) {
+                    DeleteModelType(model->kind, model->unk_0_6);
                 } else {
-                    m->cnt = m->cnt - 1;
+                    type->refCount -= 1;
                 }
             }
-            ClearPolWorkOnMDA(n);
-            if (n->p3c != 0) {
-                OS_FreeToHeap(0, -1, n->p3c);
-                n->p3c = 0;
+            ClearPolWorkOnMDA(model);
+            if (model->unk_3C != 0) {
+                OS_FreeToHeap(0, -1, model->unk_3C);
+                model->unk_3C = 0;
             }
-            if (n->p34 != 0) {
-                OS_FreeToHeap(0, -1, n->p34);
-                n->p34 = 0;
+            if (model->unk_34 != 0) {
+                OS_FreeToHeap(0, -1, model->unk_34);
+                model->unk_34 = 0;
             }
-            *pp = n->next;
-            if (n != 0) {
-                OS_FreeToHeap(0, -1, n);
+            *link = model->next;
+            if (model != 0) {
+                OS_FreeToHeap(0, -1, model);
             }
-        } else if (n->next != 0) {
-            ModelWorkReleaseOneSub(&n->next, id);
+        } else if (model->next != 0) {
+            ModelWorkReleaseOneSub(&model->next, modelId);
         }
     }
 }

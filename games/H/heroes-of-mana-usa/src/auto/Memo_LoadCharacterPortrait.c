@@ -1,18 +1,19 @@
 /* compiler: 2.0/sp1p5 -flag no-opt_propagation */
+#include "hwregs.h"
 #include "m2c.h"
 
 typedef struct {
     u8 pad[0x14];
-    void *p14;
-    void *p18;
-    void *p1c;
-    void *p20;
+    void *cells;
+    void *parts;
+    void *anims;
+    void *frames;
     u8 pad24[0x200];
     u32 flags;
-} Ctx;
+} PortraitView;
 
-extern u32 data_ov117_020efb90[];
-extern Ctx data_ov117_020f10c8;
+extern u32 gMemoAssetPathTable[];
+extern PortraitView sMemoCharacterView;
 
 void Memo_FreeAnimData(void);
 void FS_InitFile(void *);
@@ -27,7 +28,7 @@ void MIi_CpuCopy16(void *, void *, u32);
 void OS_FreeToHeap(s32, s32, void *);
 void FS_CloseFile(void *);
 static inline void LoadObj(const void *src, u32 offset, u32 size) {
-    MIi_CpuCopy16((void *) src, (void *) ((u8 *) 0x6600000 + offset), size);
+    MIi_CpuCopy16((void *) src, (void *) ((u8 *) HW_DB_OBJ_VRAM + offset), size);
 }
 
 void Memo_LoadCharacterPortrait(s32 idx) {
@@ -41,7 +42,7 @@ void Memo_LoadCharacterPortrait(s32 idx) {
     u8 *dst;
     u8 *n;
 
-    s32 fid = data_ov117_020efb90[2];
+    s32 fid = gMemoAssetPathTable[2];
     Memo_FreeAnimData();
     FS_InitFile(file);
     FS_OpenFile(file, fid);
@@ -57,28 +58,28 @@ void Memo_LoadCharacterPortrait(s32 idx) {
             MI_UncompressLZ8(raw, dec);
             DC_FlushRange(dec, size);
             VBlankIntrWaitInGame();
-            q                       = dec + 4;
-            len                     = *(u32 *) dec;
-            dst                     = OS_AllocFromHeap(0, -1, len);
-            data_ov117_020f10c8.p1c = dst;
+            q                        = dec + 4;
+            len                      = *(u32 *) dec;
+            dst                      = OS_AllocFromHeap(0, -1, len);
+            sMemoCharacterView.anims = dst;
             MIi_CpuCopy16(q, dst, len);
-            n                       = q + len;
-            len                     = *(u32 *) (q + len);
-            q                       = n + 4;
-            dst                     = OS_AllocFromHeap(0, -1, len);
-            data_ov117_020f10c8.p20 = dst;
+            n                         = q + len;
+            len                       = *(u32 *) (q + len);
+            q                         = n + 4;
+            dst                       = OS_AllocFromHeap(0, -1, len);
+            sMemoCharacterView.frames = dst;
             MIi_CpuCopy16(q, dst, len);
-            n                       = q + len;
-            len                     = *(u32 *) (q + len);
-            q                       = n + 4;
-            dst                     = OS_AllocFromHeap(0, -1, len);
-            data_ov117_020f10c8.p14 = dst;
+            n                        = q + len;
+            len                      = *(u32 *) (q + len);
+            q                        = n + 4;
+            dst                      = OS_AllocFromHeap(0, -1, len);
+            sMemoCharacterView.cells = dst;
             MIi_CpuCopy16(q, dst, len);
-            n                       = q + len;
-            len                     = *(u32 *) (q + len);
-            q                       = n + 4;
-            dst                     = OS_AllocFromHeap(0, -1, len);
-            data_ov117_020f10c8.p18 = dst;
+            n                        = q + len;
+            len                      = *(u32 *) (q + len);
+            q                        = n + 4;
+            dst                      = OS_AllocFromHeap(0, -1, len);
+            sMemoCharacterView.parts = dst;
             MIi_CpuCopy16(q, dst, len);
             n   = q + len;
             len = *(u32 *) (q + len);
@@ -88,7 +89,7 @@ void Memo_LoadCharacterPortrait(s32 idx) {
             len = *(u32 *) (q + len);
             q   = n + 4;
             MIi_CpuCopy16(q, (void *) 0x5000740, len);
-            data_ov117_020f10c8.flags |= 0x10000;
+            sMemoCharacterView.flags |= 0x10000;
             OS_FreeToHeap(0, -1, dec);
         }
         OS_FreeToHeap(0, -1, raw);

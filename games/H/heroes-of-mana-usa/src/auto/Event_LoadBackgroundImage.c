@@ -1,18 +1,10 @@
 /* compiler: 2.0/sp1p5 -flag no-opt_strength_reduction */
 #include "m2c.h"
+#include "ov119_state.h"
 
 typedef struct {
     u8 pad[0x48];
 } FSFile;
-typedef struct {
-    s32 a;
-    s32 file;
-} S1a00;
-typedef struct {
-    u8 pad[0x448];
-    u8 *bg0;
-    u8 *bg1;
-} S2258;
 
 void DC_FlushRange(void *, u32);
 s32 FS_OpenFile(FSFile *, s32);
@@ -26,11 +18,9 @@ void FS_InitFile(FSFile *);
 void FS_CloseFile(FSFile *);
 s32 FS_ReadFile(FSFile *, void *, s32);
 void VBlankIntrWaitInGame(void);
-extern S1a00 data_ov119_020f19e0;
-extern u8 *data_ov119_020f1e20;
-extern S2258 data_ov119_020f2238;
+extern u8 *sEventBuffers;
 
-void Event_LoadBackgroundImage(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+void Event_LoadBackgroundImage(s32 imageNo, s32 screenNo, s32 isHorizontal, s32 slot) {
     FSFile file;
     u32 offset;
     u32 *packed;
@@ -41,13 +31,13 @@ void Event_LoadBackgroundImage(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 j;
     u8 *dst;
 
-    name = data_ov119_020f19e0.file;
-    if (arg0 == -1) {
-        if (arg1 == 0) {
-            MIi_CpuClearFast(0, data_ov119_020f2238.bg0 + arg3 * 0xC800, 0xC800);
+    name = gEventFilePathTable.file;
+    if (imageNo == -1) {
+        if (screenNo == 0) {
+            MIi_CpuClearFast(0, sEventWork.bgBuffers + slot * 0xC800, 0xC800);
             return;
         }
-        MIi_CpuClearFast(0, data_ov119_020f2238.bg1 + arg3 * 0xC800, 0xC800);
+        MIi_CpuClearFast(0, sEventWork.bg1 + slot * 0xC800, 0xC800);
         return;
     }
     FS_InitFile(&file);
@@ -56,7 +46,7 @@ void Event_LoadBackgroundImage(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
     packed = OS_AllocFromHeap(0, -1, 0x10000);
     if (packed != NULL) {
-        FS_SeekFile(&file, arg0 * 4, 0);
+        FS_SeekFile(&file, imageNo * 4, 0);
         FS_ReadFile(&file, &offset, 4);
         FS_SeekFile(&file, offset, 0);
         FS_ReadFile(&file, packed, 0x10000);
@@ -66,20 +56,20 @@ void Event_LoadBackgroundImage(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
             MI_UncompressLZ8(packed, buf);
             DC_FlushRange(buf, size);
             VBlankIntrWaitInGame();
-            if (arg1 == 0) {
-                if (arg3 == 0) {
-                    MIi_CpuCopy16(buf, data_ov119_020f1e20, 0x200);
-                    MIi_CpuCopy16(buf, data_ov119_020f1e20 + 0x200, 0x200);
-                    *(u32 *) (data_ov119_020f1e20 + 0x404) = (*(u32 *) (data_ov119_020f1e20 + 0x404) & ~1) | 1;
+            if (screenNo == 0) {
+                if (slot == 0) {
+                    MIi_CpuCopy16(buf, sEventBuffers, 0x200);
+                    MIi_CpuCopy16(buf, sEventBuffers + 0x200, 0x200);
+                    *(u32 *) (sEventBuffers + 0x404) = (*(u32 *) (sEventBuffers + 0x404) & ~1) | 1;
                 } else {
-                    MIi_CpuCopy16(buf, data_ov119_020f1e20 + 0x820, 0x200);
-                    MIi_CpuCopy16(buf, data_ov119_020f1e20 + 0xA20, 0x200);
-                    *(u32 *) (data_ov119_020f1e20 + 0xC24) = (*(u32 *) (data_ov119_020f1e20 + 0xC24) & ~1) | 1;
+                    MIi_CpuCopy16(buf, sEventBuffers + 0x820, 0x200);
+                    MIi_CpuCopy16(buf, sEventBuffers + 0xA20, 0x200);
+                    *(u32 *) (sEventBuffers + 0xC24) = (*(u32 *) (sEventBuffers + 0xC24) & ~1) | 1;
                 }
-                if (arg2 == 0) {
-                    MIi_CpuCopy16(buf + 0x200, data_ov119_020f2238.bg0 + arg3 * 0xC000, 0xC800);
+                if (isHorizontal == 0) {
+                    MIi_CpuCopy16(buf + 0x200, sEventWork.bgBuffers + slot * 0xC000, 0xC800);
                 } else {
-                    dst = data_ov119_020f2238.bg0 + arg3 * 0xC800;
+                    dst = sEventWork.bgBuffers + slot * 0xC800;
                     {
                         u8 *base;
                         s32 io, jo;
@@ -93,19 +83,19 @@ void Event_LoadBackgroundImage(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
                     }
                 }
             } else {
-                if (arg3 == 0) {
-                    MIi_CpuCopy16(buf, data_ov119_020f1e20 + 0x410, 0x200);
-                    MIi_CpuCopy16(buf, data_ov119_020f1e20 + 0x610, 0x200);
-                    *(u32 *) (data_ov119_020f1e20 + 0x814) = (*(u32 *) (data_ov119_020f1e20 + 0x814) & ~1) | 1;
+                if (slot == 0) {
+                    MIi_CpuCopy16(buf, sEventBuffers + 0x410, 0x200);
+                    MIi_CpuCopy16(buf, sEventBuffers + 0x610, 0x200);
+                    *(u32 *) (sEventBuffers + 0x814) = (*(u32 *) (sEventBuffers + 0x814) & ~1) | 1;
                 } else {
-                    MIi_CpuCopy16(buf, data_ov119_020f1e20 + 0xC30, 0x200);
-                    MIi_CpuCopy16(buf, data_ov119_020f1e20 + 0xE30, 0x200);
-                    *(u32 *) (data_ov119_020f1e20 + 0x1034) = (*(u32 *) (data_ov119_020f1e20 + 0x1034) & ~1) | 1;
+                    MIi_CpuCopy16(buf, sEventBuffers + 0xC30, 0x200);
+                    MIi_CpuCopy16(buf, sEventBuffers + 0xE30, 0x200);
+                    *(u32 *) (sEventBuffers + 0x1034) = (*(u32 *) (sEventBuffers + 0x1034) & ~1) | 1;
                 }
-                if (arg2 == 0) {
-                    MIi_CpuCopy16(buf + 0x200, data_ov119_020f2238.bg1 + arg3 * 0xC000, 0xC800);
+                if (isHorizontal == 0) {
+                    MIi_CpuCopy16(buf + 0x200, sEventWork.bg1 + slot * 0xC000, 0xC800);
                 } else {
-                    dst = data_ov119_020f2238.bg1 + arg3 * 0xC800;
+                    dst = sEventWork.bg1 + slot * 0xC800;
                     {
                         u8 *base;
                         s32 io, jo;

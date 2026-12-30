@@ -1,30 +1,23 @@
+#include "hwregs.h"
 #include "m2c.h"
+#include "ov121_state.h"
 
-M2C_UNK VBlankIntrWaitInGame();                      /* extern */
-M2C_UNK Wireless_SleepIfLidClosed();                      /* extern */
-M2C_UNK Wireless_StepRandom();                      /* extern */
-M2C_UNK Wireless_CheckSoftResetKeys();                      /* extern */
-M2C_UNK Wireless_DrawMainScreenByMode();                      /* extern */
-M2C_UNK Wireless_DrawSubScreenByMode();                      /* extern */
-typedef struct {
-    u32 a : 24;
-    u32 b : 1;
-    u32 r : 7;
-} B_data_ov121_020f6d40;
-typedef struct {
-    u8 pad[2632];
-    B_data_ov121_020f6d40 f;
-} D_data_ov121_020f6d40;
-extern D_data_ov121_020f6d40 data_ov121_020f6d40;
+s32 VBlankIntrWaitInGame();
+s32 Wireless_SleepIfLidClosed();
+s32 Wireless_StepRandom();
+s32 Wireless_CheckSoftResetKeys();
+s32 Wireless_DrawMainScreenByMode();
+s32 Wireless_DrawSubScreenByMode();
+extern St_ov121_020f6d60 sWirelessWork;
 
 void Wireless_UpdateFrame(void) {
     VBlankIntrWaitInGame();
     Wireless_CheckSoftResetKeys();
-    *(u16 *) 0x04000304           = (u16) ((data_ov121_020f6d40.f.b << 15) | (*(u16 *) 0x04000304 & ~0x8000));
-    *(u32 *) (0x04000304 - 0x2EC) = 0x01FF0000 & (data_ov121_020f6d40.f.b << 24);
-    *(u32 *) (0x04000304 - 0x2E8) = 0x01FF0000 & (data_ov121_020f6d40.f.b << 24);
-    *(u32 *) 0x04001018           = 0x01FF0000 & (data_ov121_020f6d40.f.b << 24);
-    *(u32 *) 0x0400101C           = 0x01FF0000 & (data_ov121_020f6d40.f.b << 24);
+    *(u16 *) REG_POWCNT_ADDR      = (u16) ((sWirelessWork.popupOpen << 15) | (*(u16 *) REG_POWCNT_ADDR & ~0x8000));
+    *(u32 *) (0x04000304 - 0x2EC) = 0x01FF0000 & (sWirelessWork.popupOpen << 24);
+    *(u32 *) (0x04000304 - 0x2E8) = 0x01FF0000 & (sWirelessWork.popupOpen << 24);
+    *(u32 *) REG_DB_BG2OFS_ADDR   = 0x01FF0000 & (sWirelessWork.popupOpen << 24);
+    *(u32 *) REG_DB_BG3OFS_ADDR   = 0x01FF0000 & (sWirelessWork.popupOpen << 24);
     Wireless_StepRandom();
     Wireless_SleepIfLidClosed();
     Wireless_DrawMainScreenByMode();

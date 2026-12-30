@@ -1,4 +1,5 @@
 /* compiler: 1.2/sp3 */
+#include "hwregs.h"
 #include "m2c.h"
 
 void FS_Init(s32);
@@ -20,14 +21,14 @@ void DWCi_IPTlInit(void);
 void DWCi_ITRlIntr(void);
 void WifiSetup_SaveVramBanks(void);
 void WifiSetupTask_SystemInit(void);
-extern s32 data_ov123_020e45b4;
+extern s32 sAppLaunchArg;
 
 void WifiSetupApp_InitSystem(void) {
-    s32 sp0;
-    u16 ime                      = *(volatile u16 *) 0x04000208;
-    *(volatile u16 *) 0x04000208 = 0;
+    s32 heapMem;
+    u16 ime                        = *(volatile u16 *) REG_IME_ADDR;
+    *(volatile u16 *) REG_IME_ADDR = 0;
     GX_DispOff(0, ime);
-    *(volatile s32 *) 0x04001000 &= ~0x10000;
+    *(volatile s32 *) REG_DB_DISPCNT_ADDR &= ~0x10000;
     if (OS_IsTickAvailable() == 0) {
         OS_Terminate();
     }
@@ -40,15 +41,15 @@ void WifiSetupApp_InitSystem(void) {
     TP_Init();
     RTC_Init();
     GX_DispOff();
-    *(volatile s32 *) 0x04001000 &= ~0x10000;
+    *(volatile s32 *) REG_DB_DISPCNT_ADDR &= ~0x10000;
     WifiSetup_SaveVramBanks();
-    DWCi_HEAPlInit(data_ov123_020e45b4);
+    DWCi_HEAPlInit(sAppLaunchArg);
     DWCi_ITRlIntr();
     WifiSetupTask_SystemInit();
     WifiSetupArchive_Load();
     DWCi_IPTlInit();
     WifiSetupFade_Init();
-    sp0 = WifiSetupHeap_AllocZeroed(0x700, 0x20);
+    heapMem = WifiSetupHeap_AllocZeroed(0x700, 0x20);
     DWC_BM_Init();
-    DWCi_HEAPlFree_(&sp0);
+    DWCi_HEAPlFree_(&heapMem);
 }

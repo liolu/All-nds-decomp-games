@@ -1,12 +1,12 @@
 #include "m2c.h"
 
-typedef struct D {
-    u8 pad[0x650];
-    s32 n;
-    s32 *items;
-    s32 rounds;
-    u8 flag;
-} D;
+typedef struct EffectManagerState {
+    u8 unk_000[0x650];
+    s32 sceneCount;
+    s32 *scenes;
+    s32 pendingFrames;
+    u8 busy;
+} EffectManagerState;
 
 s32 TextureMemory_GetInstancePtr(void);
 void TextureMemory_SetDeferred(s32, s32);
@@ -24,53 +24,53 @@ s32 BattleScene_IsFinished(s32);
 void BattleScene_Draw(s32, s32);
 s32 AikyoEffect_IsBlocking(void);
 void AikyoEffect_Stop(s32);
-extern D data_ov004_020cfad0;
+extern EffectManagerState gAikyoEffectManager;
 
-void AikyoEffect_DrawAndUpdateAll(s32 arg0) {
-    s32 obj;
-    s32 t;
-    s32 v;
+void AikyoEffect_DrawAndUpdateAll(s32 draw) {
+    s32 engine;
+    s32 textureMemory;
+    s32 deferred;
+    s32 frame;
     s32 i;
-    s32 k;
     s32 j;
 
-    if (data_ov004_020cfad0.n <= 0) {
+    if (gAikyoEffectManager.sceneCount <= 0) {
         return;
     }
-    t = TextureMemory_GetInstancePtr();
-    if (arg0 != 0) {
-        v = 1;
+    textureMemory = TextureMemory_GetInstancePtr();
+    if (draw != 0) {
+        deferred = 1;
     } else {
-        v = 0;
+        deferred = 0;
     }
-    TextureMemory_SetDeferred(t, v);
-    if (arg0 != 0) {
-        obj = GEngine_GetInstancePtr();
-        GEngine_SetMatrixMode(obj, 1);
-        GEngine_SetAlphaBlend(obj, 1);
-        GEngine_SetAlphaTest(obj, 1, 0);
-        GEngine_UnbindTexture(obj);
-        GEngine_PushMatrix(obj);
-        GEngine_Scale(obj, 0x2000, 0x2000, 0x2000, 0x2000, 0x2000, 0x2000);
-        for (k = 0; k < data_ov004_020cfad0.n; k++) {
-            BattleScene_Draw(data_ov004_020cfad0.items[k], obj);
+    TextureMemory_SetDeferred(textureMemory, deferred);
+    if (draw != 0) {
+        engine = GEngine_GetInstancePtr();
+        GEngine_SetMatrixMode(engine, 1);
+        GEngine_SetAlphaBlend(engine, 1);
+        GEngine_SetAlphaTest(engine, 1, 0);
+        GEngine_UnbindTexture(engine);
+        GEngine_PushMatrix(engine);
+        GEngine_Scale(engine, 0x2000, 0x2000, 0x2000, 0x2000, 0x2000, 0x2000);
+        for (i = 0; i < gAikyoEffectManager.sceneCount; i++) {
+            BattleScene_Draw(gAikyoEffectManager.scenes[i], engine);
         }
-        GEngine_PopMatrix(obj);
+        GEngine_PopMatrix(engine);
     }
-    for (i = 0; i < data_ov004_020cfad0.rounds; i++) {
-        for (j = 0; j < data_ov004_020cfad0.n; j++) {
-            if (BattleScene_IsFinished(data_ov004_020cfad0.items[j]) != 0) {
-                if (data_ov004_020cfad0.flag == 0) {
-                    BattleScene_GetField4(data_ov004_020cfad0.items[j]);
+    for (frame = 0; frame < gAikyoEffectManager.pendingFrames; frame++) {
+        for (j = 0; j < gAikyoEffectManager.sceneCount; j++) {
+            if (BattleScene_IsFinished(gAikyoEffectManager.scenes[j]) != 0) {
+                if (gAikyoEffectManager.busy == 0) {
+                    BattleScene_GetField4(gAikyoEffectManager.scenes[j]);
                     if (AikyoEffect_IsBlocking() == 0) {
-                        AikyoEffect_Stop(data_ov004_020cfad0.items[j]);
+                        AikyoEffect_Stop(gAikyoEffectManager.scenes[j]);
                         j -= 1;
                     }
                 }
             } else {
-                BattleScene_Update(data_ov004_020cfad0.items[j]);
+                BattleScene_Update(gAikyoEffectManager.scenes[j]);
             }
         }
     }
-    data_ov004_020cfad0.rounds = 0;
+    gAikyoEffectManager.pendingFrames = 0;
 }

@@ -1,5 +1,4 @@
 /* compiler: 1.2/sp2p3 */
-/* near start: 35 diffs with profile "1.2/sp2p3" */
 #include "m2c.h"
 extern void MI_CpuCopy8(void *, void *, s32);
 extern s32 memcmp(void *, void *, s32);

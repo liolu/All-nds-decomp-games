@@ -25,7 +25,7 @@ extern SndFreeList sFreeList;
 extern u8 sCommandArray[];
 extern s32 sWaitingCommandListQueue[];
 
-s32 SND_FlushCommand(s32 arg0) {
+s32 SND_FlushCommand(s32 flags) {
     s32 saved;
     u32 i;
     u32 val;
@@ -36,7 +36,7 @@ s32 SND_FlushCommand(s32 arg0) {
         return 1;
     }
     if (sFreeList.f1C >= 8) {
-        if (!(arg0 & 1)) {
+        if (!(flags & 1)) {
             OS_RestoreInterrupts(saved);
             return 0;
         }
@@ -46,7 +46,7 @@ s32 SND_FlushCommand(s32 arg0) {
     }
     DC_FlushRange(sCommandArray, 0x1800);
     if (PXI_SendWordByFifo(7, sFreeList.f8, 0) < 0) {
-        if (!(arg0 & 1)) {
+        if (!(flags & 1)) {
             OS_RestoreInterrupts(saved);
             return 0;
         }
@@ -56,7 +56,7 @@ s32 SND_FlushCommand(s32 arg0) {
             saved = OS_DisableInterrupts();
         }
     }
-    if (arg0 & 2) {
+    if (flags & 2) {
         RequestCommandProc();
     }
     sWaitingCommandListQueue[sFreeList.f18] = sFreeList.f8;

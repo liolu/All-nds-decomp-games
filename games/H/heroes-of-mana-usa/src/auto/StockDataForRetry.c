@@ -1,8 +1,8 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-M2C_UNK StockRetryData(s32);                   /* extern */
+s32 StockRetryData(s32);
 
-void StockDataForRetry(M2C_UNK arg0) {
-    StockRetryData(arg0);
+void StockDataForRetry(s32 unused) {
+    StockRetryData(unused);
 }

@@ -1,11 +1,11 @@
 #include "m2c.h"
 
-s32 gpiCheckForBuddy(void *arg0, void *arg1, void *arg2) {
-    s32 *temp_r0;
+s32 gpiCheckForBuddy(void *connection, void *profile, void *data) {
+    s32 *buddyStatus;
 
-    temp_r0 = M2C_FIELD(arg1, s32 **, 8);
-    if ((temp_r0 != NULL) && (M2C_FIELD(arg2, s32 *, 0) == *temp_r0)) {
-        M2C_FIELD(arg2, void **, 4) = arg1;
+    buddyStatus = M2C_FIELD(profile, s32 **, 8);
+    if ((buddyStatus != NULL) && (M2C_FIELD(data, s32 *, 0) == *buddyStatus)) {
+        M2C_FIELD(data, void **, 4) = profile;
         return 0;
     }
     return 1;

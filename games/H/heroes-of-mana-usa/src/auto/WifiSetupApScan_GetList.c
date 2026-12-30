@@ -1,19 +1,19 @@
 /* compiler: 1.2/sp3 */
 int memcmp(int, char *, int);
-extern char data_ov123_020d8294;
-extern int data_ov123_020e46ac;
-int WifiSetupApScan_GetList(int *arg0) {
-    int var_r4;
-    int var_r8;
-    int var_r7;
-    var_r4 = 0;
-    *arg0  = data_ov123_020e46ac + 0x1300;
-    var_r7 = *arg0;
-    for (var_r8 = 0; var_r8 < 0x14; var_r8++) {
-        if (memcmp(var_r7 + 0x20, &data_ov123_020d8294, 6) != 0) {
-            var_r4 += 1;
+extern char kZeroMacAddr;
+extern int sApScan;
+int WifiSetupApScan_GetList(int *listOut) {
+    int count;
+    int i;
+    int entry;
+    count    = 0;
+    *listOut = sApScan + 0x1300;
+    entry    = *listOut;
+    for (i = 0; i < 0x14; i++) {
+        if (memcmp(entry + 0x20, &kZeroMacAddr, 6) != 0) {
+            count += 1;
         }
-        var_r7 += 0x2A;
+        entry += 0x2A;
     }
-    return var_r4;
+    return count;
 }

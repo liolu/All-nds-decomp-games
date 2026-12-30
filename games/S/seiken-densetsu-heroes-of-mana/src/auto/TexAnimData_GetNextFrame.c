@@ -3,23 +3,23 @@
 typedef struct {
     u8 pad[8];
     volatile s32 count;
-    u8 *volatile arr;
-} S;
+    u8 *volatile frames;
+} FrameArray;
 
-void *TexAnimData_GetNextFrame(S *arg0, u8 *arg1) {
+void *TexAnimData_GetNextFrame(FrameArray *anim, u8 *frame) {
     s32 i;
-    u8 *p;
+    u8 *it;
 
     i = 0;
-    if (arg0->count > 1) {
-        p = arg0->arr;
+    if (anim->count > 1) {
+        it = anim->frames;
         do {
-            if (p == arg1) {
-                return arg0->arr + (i + 1) * 0x1C;
+            if (it == frame) {
+                return anim->frames + (i + 1) * 0x1C;
             }
             i++;
-            p += 0x1C;
-        } while (i + 1 < arg0->count);
+            it += 0x1C;
+        } while (i + 1 < anim->count);
     }
     return 0;
 }

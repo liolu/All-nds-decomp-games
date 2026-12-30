@@ -1,34 +1,27 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
+#include "hwregs.h"
 #include "m2c.h"
-typedef struct {
-    u8 pad[0x48];
-    s32 f48;
-    u32 f4c;
-    u32 f50;
-    u32 m : 2;
-    u32 rest : 30;
-    u8 pad2[0x64];
-    void *fbc;
-    u8 pad3[0x10];
-} Ent;
-extern u8 *data_ov000_02051550;
+
+extern MessageSystem *gMessage;
 void MesFrameChrLoad(s32);
 void putOneSomeFrame(void *, void *, s32, s32, s32);
+
 void MessageFramePutWriteSub(void *self, s32 idx) {
     s32 z;
     MesFrameChrLoad(idx);
     z = 0;
-    putOneSomeFrame(self, ((Ent *) (data_ov000_02051550 + idx * 0xD0))->fbc, z, idx, z);
-    ((Ent *) (data_ov000_02051550 + idx * 0xD0))->m   = 1;
-    ((Ent *) (data_ov000_02051550 + idx * 0xD0))->f48 = 1;
-    ((Ent *) (data_ov000_02051550 + idx * 0xD0))->f4c |= 0x1000;
-    *(s8 *) (data_ov000_02051550 + 0x456) = -0x40;
+    putOneSomeFrame(self, gMessage->windows[idx].tilemap, z, idx, z);
+    gMessage->windows[idx].panes[0].mode   = 1;
+    *(s32 *) gMessage->windows[idx].pad_48 = 1;
+    gMessage->windows[idx].tilemapDirty    = 1;
+    gMessage->scrollPos                    = -0x40;
     if (idx == 0) {
-        *(volatile u32 *) 0x4000014 = *(s8 *) (data_ov000_02051550 + 0x456) & 0x1FF;
+        *(volatile u32 *) REG_BG1OFS_ADDR = gMessage->scrollPos & 0x1FF;
     } else {
-        *(volatile u32 *) 0x4001014 = *(s8 *) (data_ov000_02051550 + 0x456) & 0x1FF;
+        *(volatile u32 *) REG_DB_BG1OFS_ADDR = gMessage->scrollPos & 0x1FF;
     }
-    *(s8 *) (data_ov000_02051550 + 0x454) = -*(s8 *) (data_ov000_02051550 + 0x456);
-    *(s8 *) (data_ov000_02051550 + 0x455) = 0;
-    *(u16 *) (data_ov000_02051550 + 0x338) &= ~0x40;
+    gMessage->scrollRemaining = -gMessage->scrollPos;
+    gMessage->scrollStep      = 0;
+    *(u16 *) &gMessage->textFlags &= ~0x40;
 }

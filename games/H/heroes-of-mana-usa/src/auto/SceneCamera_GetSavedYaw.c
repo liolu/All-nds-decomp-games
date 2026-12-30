@@ -1,5 +1,5 @@
 #include "m2c.h"
 
-void SceneCamera_GetSavedYaw(s32 *arg0, void *arg1) {
-    *arg0 = M2C_FIELD(arg1, s32 *, 0x1C) * 0x4CCC;
+void SceneCamera_GetSavedYaw(s32 *outSavedYaw, void *self) {
+    *outSavedYaw = M2C_FIELD(self, s32 *, 0x1C) * 0x4CCC;
 }

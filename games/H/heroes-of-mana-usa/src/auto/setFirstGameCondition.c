@@ -1,16 +1,17 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-extern void *data_ov003_020b5328;
-extern M2C_UNK ObjParaSetFirstForParent;
+extern TrsGameWorkPtr *gTrsGameWork;
+extern s32 ObjParaSetFirstForParent;
 
 void setFirstGameCondition(void) {
-    M2C_FIELD(data_ov003_020b5328, s32 *, 0x20)      = (s32) (M2C_FIELD(data_ov003_020b5328, s32 *, 0x20) | 4);
-    M2C_FIELD(data_ov003_020b5328, s32 *, 0x20)      = (s32) (M2C_FIELD(data_ov003_020b5328, s32 *, 0x20) | 8);
-    M2C_FIELD(data_ov003_020b5328, M2C_UNK **, 0x2C) = &ObjParaSetFirstForParent;
-    M2C_FIELD(data_ov003_020b5328, s32 *, 0x20)      = (s32) (M2C_FIELD(data_ov003_020b5328, s32 *, 0x20) & 0xFFF0000F);
-    M2C_FIELD(data_ov003_020b5328, s32 *, 0x20)      = (s32) (M2C_FIELD(data_ov003_020b5328, s32 *, 0x20) & ~1);
-    M2C_FIELD(data_ov003_020b5328, s32 *, 0x20)      = (s32) (M2C_FIELD(data_ov003_020b5328, s32 *, 0x20) & ~2);
-    M2C_FIELD(data_ov003_020b5328, s32 *, 0x24)      = 0;
-    M2C_FIELD(data_ov003_020b5328, s32 *, 0x28)      = 0;
+    gTrsGameWork->unk_20 |= 4;
+    gTrsGameWork->unk_20 |= 8;
+    gTrsGameWork->unk_2C = &ObjParaSetFirstForParent;
+    gTrsGameWork->unk_20 &= 0xFFF0000F;
+    gTrsGameWork->unk_20 &= ~1;
+    gTrsGameWork->unk_20 &= ~2;
+    gTrsGameWork->unk_24 = 0;
+    gTrsGameWork->unk_28 = 0;
 }

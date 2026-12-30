@@ -7,16 +7,16 @@ M2C_UNK Memo_DrawMissionInfoPage();                      /* extern */
 M2C_UNK Memo_DrawCharacterDetail();                      /* extern */
 M2C_UNK Memo_DrawTopicDetail();                      /* extern */
 M2C_UNK Memo_DrawMonsterDetail();                      /* extern */
-extern M2C_UNK data_ov117_020ecdf8;
-extern M2C_UNK data_ov117_020ed45c;
-extern M2C_UNK data_ov117_020ed4c0;
-extern M2C_UNK data_ov117_020eee70;
+extern M2C_UNK sMemoTopicPage;
+extern M2C_UNK sMemoCharacterPage;
+extern M2C_UNK sMemoWork;
+extern M2C_UNK sMemoMonsterPage;
 
 void Memo_DrawSubScreen(void) {
-    u32 temp_r0;
+    u32 tabMode;
 
-    temp_r0 = (u32) (M2C_FIELD(&data_ov117_020ed4c0, s32 *, 0xaac) << 8) >> 0x10;
-    switch (temp_r0) {                              /* irregular */
+    tabMode = (u32) (M2C_FIELD(&sMemoWork, s32 *, 0xaac) << 8) >> 0x10;
+    switch (tabMode) {                              /* irregular */
         case 0x7:
             Memo_DrawEmptySubScreen();
             return;
@@ -31,7 +31,7 @@ void Memo_DrawSubScreen(void) {
             return;
         case 0x10:
         case 0x8:
-            if (M2C_FIELD(&data_ov117_020ed45c, s16 *, 0x60) == -1) {
+            if (M2C_FIELD(&sMemoCharacterPage, s16 *, 0x60) == -1) {
                 Memo_DrawEmptySubScreen();
                 return;
             }
@@ -39,7 +39,7 @@ void Memo_DrawSubScreen(void) {
             return;
         case 0x40:
         case 0x20:
-            if (M2C_FIELD(&data_ov117_020ecdf8, s16 *, 0x60) == -1) {
+            if (M2C_FIELD(&sMemoTopicPage, s16 *, 0x60) == -1) {
                 Memo_DrawEmptySubScreen();
                 return;
             }
@@ -47,7 +47,7 @@ void Memo_DrawSubScreen(void) {
             return;
         case 0x100:
         case 0x80:
-            if (M2C_FIELD(&data_ov117_020eee70, s16 *, 0x20) == -1) {
+            if (M2C_FIELD(&sMemoMonsterPage, s16 *, 0x20) == -1) {
                 Memo_DrawEmptySubScreen();
                 return;
             }

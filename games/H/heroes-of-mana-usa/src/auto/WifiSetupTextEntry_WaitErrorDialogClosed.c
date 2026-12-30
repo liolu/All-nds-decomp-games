@@ -1,18 +1,18 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
+#include "ov123_state.h"
 
-M2C_UNK WifiSetupApp_SetStateFunc(M2C_UNK *);             /* extern */
-s32 WifiSetupDialog_IsOpen();                          /* extern */
-extern void *data_ov123_020e4638;
-extern M2C_UNK WifiSetupTextEntry_WaitFadeIn;
+s32 WifiSetupApp_SetStateFunc(s32 *);
+s32 WifiSetupDialog_IsOpen();
+extern s32 WifiSetupTextEntry_WaitFadeIn;
 
 void WifiSetupTextEntry_WaitErrorDialogClosed(void) {
-    s32 *temp_r3;
+    s32 *cursorOam2;
 
     if (WifiSetupDialog_IsOpen() != 0) {
         return;
     }
-    temp_r3 = M2C_FIELD(data_ov123_020e4638, s32 **, 4);
-    *temp_r3 &= 0xC1FFFCFF;
+    cursorOam2 = (void *) sTextEntry->cursorOam;
+    *cursorOam2 &= 0xC1FFFCFF;
     WifiSetupApp_SetStateFunc(&WifiSetupTextEntry_WaitFadeIn);
 }

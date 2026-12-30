@@ -1,143 +1,112 @@
 #include "m2c.h"
+#include "ov111_state.h"
 
 typedef struct {
-    u16 c0 : 5;
-    u16 c1 : 5;
-    u16 c2 : 5;
-    u16 r : 1;
-    u16 pad2;
-    u32 b0 : 1;
-    u32 b1 : 1;
-    u32 f0 : 1;
-    u32 pad3 : 8;
-    u32 f11 : 9;
-    u32 f20 : 9;
-    u32 g29 : 1;
-    u32 g30 : 1;
-    u32 g31 : 1;
-    u32 w8;
-    u32 wc;
-    u8 pad10[0x400];
-} Ent;
+    u32 unk_4_0 : 1;
+    u32 active : 1;
+    u32 unk_4_2 : 1;
+    u32 : 8;
+    u32 firstColor : 9;
+    u32 colorEnd : 9;
+    u32 unk_4_29 : 1;
+    u32 unk_4_30 : 1;
+    u32 unk_4_31 : 1;
+} FadeFlags;
 
 typedef struct {
-    u32 b0 : 1;
-    u32 b1 : 1;
-    u32 f0 : 1;
-    u32 pad3 : 8;
-    u32 f11 : 9;
-    u32 f20 : 9;
-    u32 g29 : 1;
-    u32 g30 : 1;
-    u32 g31 : 1;
-} FE;
+    u16 red : 5;
+    u16 green : 5;
+    u16 blue : 5;
+    u16 : 1;
+} FadeColor;
 
 typedef struct {
-    u16 c0 : 5;
-    u16 c1 : 5;
-    u16 c2 : 5;
-    u16 r : 1;
-} CE;
+    u8 pad_0[0xc20];
+    WorldMapPaletteFade fades[2];
+} FadesFromC20;
 
-typedef struct {
-    u8 pad0[0x400];
-    Ent g[8];
-} PS;
-
-typedef struct {
-    u8 pad0[0x28];
-    u8 *p28;
-    u8 pad2c[0x50c - 0x2c];
-    u16 h50c;
-} P2;
-
-typedef struct {
-    u8 pad[0xc20];
-    Ent h[2];
-} H2;
-
-extern PS *data_ov111_020e72a4;
-extern P2 *data_ov111_020eccd8;
+extern WorldMapPaletteWork *sWorldMapPalettes;
+extern WorldMapScriptActor *sWorldMapScript;
 extern s32 WorldMap_ReadScriptOperand(s32);
 
 void WorldMap_Op29_PaletteFade(void) {
-    s32 a4;
-    s32 f0;
-    s32 f1;
-    s32 idx;
-    s32 a6;
-    s32 a8;
-    s32 a10;
-    s32 a12;
-    s32 f2;
-    s32 b;
+    s32 targets;
+    s32 flag0;
+    s32 flag1;
+    s32 paletteNo;
+    s32 red;
+    s32 green;
+    s32 blue;
+    s32 duration;
+    s32 flag2;
+    s32 flags;
     s32 k;
-    s32 off;
+    s32 fadeOffset;
 
-    idx = WorldMap_ReadScriptOperand(2);
-    a4  = WorldMap_ReadScriptOperand(4);
-    a6  = WorldMap_ReadScriptOperand(6);
-    a8  = WorldMap_ReadScriptOperand(8);
-    a10 = WorldMap_ReadScriptOperand(10);
-    a12 = WorldMap_ReadScriptOperand(12);
-    b   = data_ov111_020eccd8->p28[data_ov111_020eccd8->h50c + 1];
-    f0  = b & 1;
-    f1  = (b >> 4) & 1;
-    f2  = (b >> 7) & 1;
-    if (a4 & 0x10) {
-        data_ov111_020e72a4->g[4].b1  = 1;
-        data_ov111_020e72a4->g[4].c0  = (u16) a6;
-        data_ov111_020e72a4->g[4].c1  = (u16) a8;
-        data_ov111_020e72a4->g[4].c2  = (u16) a10;
-        data_ov111_020e72a4->g[4].f11 = 0;
-        data_ov111_020e72a4->g[4].f20 = 0x100;
-        data_ov111_020e72a4->g[4].w8  = 0;
-        data_ov111_020e72a4->g[4].wc  = a12;
-        data_ov111_020e72a4->g[4].f0  = f0;
-        data_ov111_020e72a4->g[4].g29 = f1;
-        data_ov111_020e72a4->g[4].g30 = f2;
+    paletteNo = WorldMap_ReadScriptOperand(2);
+    targets   = WorldMap_ReadScriptOperand(4);
+    red       = WorldMap_ReadScriptOperand(6);
+    green     = WorldMap_ReadScriptOperand(8);
+    blue      = WorldMap_ReadScriptOperand(10);
+    duration  = WorldMap_ReadScriptOperand(12);
+    flags     = sWorldMapScript->code[sWorldMapScript->posSigned + 1];
+    flag0     = flags & 1;
+    flag1     = (flags >> 4) & 1;
+    flag2     = (flags >> 7) & 1;
+    if (targets & 0x10) {
+        sWorldMapPalettes->fades[4].active     = 1;
+        sWorldMapPalettes->fades[4].red        = (u16) red;
+        sWorldMapPalettes->fades[4].green      = (u16) green;
+        sWorldMapPalettes->fades[4].blue       = (u16) blue;
+        sWorldMapPalettes->fades[4].firstColor = 0;
+        sWorldMapPalettes->fades[4].colorEnd   = 0x100;
+        sWorldMapPalettes->fades[4].frame      = 0;
+        sWorldMapPalettes->fades[4].duration   = duration;
+        sWorldMapPalettes->fades[4].unk_4_2    = flag0;
+        sWorldMapPalettes->fades[4].unk_4_29   = flag1;
+        sWorldMapPalettes->fades[4].unk_4_30   = flag2;
     }
-    if (a4 & 0x14) {
-        for (k = 1, off = 0x410; k < 5; k++) {
-            ((FE *) ((u8 *) data_ov111_020e72a4 + 0x1444 + off))->b1  = 1;
-            ((Ent *) ((u8 *) data_ov111_020e72a4 + 0x1440 + off))->c0 = (u16) a6;
-            ((Ent *) ((u8 *) data_ov111_020e72a4 + 0x1440 + off))->c1 = (u16) a8;
-            ((Ent *) ((u8 *) data_ov111_020e72a4 + 0x1440 + off))->c2 = (u16) a10;
-            ((FE *) ((u8 *) data_ov111_020e72a4 + 0x1444 + off))->f11 = 0;
-            ((FE *) ((u8 *) data_ov111_020e72a4 + 0x1444 + off))->f20 = 0x100;
-            *(u32 *) ((u8 *) data_ov111_020e72a4 + 0x1448 + off)      = 0;
-            *(u32 *) ((u8 *) data_ov111_020e72a4 + 0x144c + off)      = a12;
-            ((FE *) ((u8 *) data_ov111_020e72a4 + 0x1444 + off))->f0  = f0;
-            ((FE *) ((u8 *) data_ov111_020e72a4 + 0x1444 + off))->g29 = f1;
-            ((FE *) ((u8 *) data_ov111_020e72a4 + 0x1444 + off))->g30 = f2;
-            off += 0x410;
+    if (targets & 0x14) {
+        for (k = 1, fadeOffset = 0x410; k < 5; k++) {
+            ((FadeFlags *) ((u8 *) sWorldMapPalettes + 0x1444 + fadeOffset))->active          = 1;
+            ((WorldMapPaletteFade *) ((u8 *) sWorldMapPalettes + 0x1440 + fadeOffset))->red   = (u16) red;
+            ((WorldMapPaletteFade *) ((u8 *) sWorldMapPalettes + 0x1440 + fadeOffset))->green = (u16) green;
+            ((WorldMapPaletteFade *) ((u8 *) sWorldMapPalettes + 0x1440 + fadeOffset))->blue  = (u16) blue;
+            ((FadeFlags *) ((u8 *) sWorldMapPalettes + 0x1444 + fadeOffset))->firstColor      = 0;
+            ((FadeFlags *) ((u8 *) sWorldMapPalettes + 0x1444 + fadeOffset))->colorEnd        = 0x100;
+            *(u32 *) ((u8 *) sWorldMapPalettes + 0x1448 + fadeOffset)                         = 0;
+            *(u32 *) ((u8 *) sWorldMapPalettes + 0x144c + fadeOffset)                         = duration;
+            ((FadeFlags *) ((u8 *) sWorldMapPalettes + 0x1444 + fadeOffset))->unk_4_2         = flag0;
+            ((FadeFlags *) ((u8 *) sWorldMapPalettes + 0x1444 + fadeOffset))->unk_4_29        = flag1;
+            ((FadeFlags *) ((u8 *) sWorldMapPalettes + 0x1444 + fadeOffset))->unk_4_30        = flag2;
+            fadeOffset += 0x410;
         }
     }
-    if (a4 & 4) {
-        ((FE *) ((u8 *) data_ov111_020e72a4 + idx * 0x410 + 0x404))->b1  = 1;
-        ((CE *) ((u8 *) data_ov111_020e72a4 + idx * 0x410 + 0x400))->c0  = (u16) a6;
-        ((CE *) ((u8 *) data_ov111_020e72a4 + idx * 0x410 + 0x400))->c1  = (u16) a8;
-        ((CE *) ((u8 *) data_ov111_020e72a4 + idx * 0x410 + 0x400))->c2  = (u16) a10;
-        ((FE *) ((u8 *) data_ov111_020e72a4 + idx * 0x410 + 0x404))->f11 = 0;
-        ((FE *) ((u8 *) data_ov111_020e72a4 + idx * 0x410 + 0x404))->f20 = 0x100;
-        *(u32 *) ((u8 *) data_ov111_020e72a4 + idx * 0x410 + 0x408)      = 0;
-        *(u32 *) ((u8 *) data_ov111_020e72a4 + idx * 0x410 + 0x40c)      = a12;
-        ((FE *) ((u8 *) data_ov111_020e72a4 + idx * 0x410 + 0x404))->f0  = f0;
-        ((FE *) ((u8 *) data_ov111_020e72a4 + idx * 0x410 + 0x404))->g29 = f1;
-        ((FE *) ((u8 *) data_ov111_020e72a4 + idx * 0x410 + 0x404))->g30 = f2;
+    if (targets & 4) {
+        ((FadeFlags *) ((u8 *) sWorldMapPalettes + paletteNo * 0x410 + 0x404))->active     = 1;
+        ((FadeColor *) ((u8 *) sWorldMapPalettes + paletteNo * 0x410 + 0x400))->red        = (u16) red;
+        ((FadeColor *) ((u8 *) sWorldMapPalettes + paletteNo * 0x410 + 0x400))->green      = (u16) green;
+        ((FadeColor *) ((u8 *) sWorldMapPalettes + paletteNo * 0x410 + 0x400))->blue       = (u16) blue;
+        ((FadeFlags *) ((u8 *) sWorldMapPalettes + paletteNo * 0x410 + 0x404))->firstColor = 0;
+        ((FadeFlags *) ((u8 *) sWorldMapPalettes + paletteNo * 0x410 + 0x404))->colorEnd   = 0x100;
+        *(u32 *) ((u8 *) sWorldMapPalettes + paletteNo * 0x410 + 0x408)                    = 0;
+        *(u32 *) ((u8 *) sWorldMapPalettes + paletteNo * 0x410 + 0x40c)                    = duration;
+        ((FadeFlags *) ((u8 *) sWorldMapPalettes + paletteNo * 0x410 + 0x404))->unk_4_2    = flag0;
+        ((FadeFlags *) ((u8 *) sWorldMapPalettes + paletteNo * 0x410 + 0x404))->unk_4_29   = flag1;
+        ((FadeFlags *) ((u8 *) sWorldMapPalettes + paletteNo * 0x410 + 0x404))->unk_4_30   = flag2;
     }
-    if (a4 & 8) {
-        ((H2 *) data_ov111_020e72a4)->h[idx].b1  = 1;
-        ((H2 *) data_ov111_020e72a4)->h[idx].c0  = (u16) a6;
-        ((H2 *) data_ov111_020e72a4)->h[idx].c1  = (u16) a8;
-        ((H2 *) data_ov111_020e72a4)->h[idx].c2  = (u16) a10;
-        ((H2 *) data_ov111_020e72a4)->h[idx].f11 = 0;
-        ((H2 *) data_ov111_020e72a4)->h[idx].f20 = 0x100;
-        ((H2 *) data_ov111_020e72a4)->h[idx].w8  = 0;
-        ((H2 *) data_ov111_020e72a4)->h[idx].wc  = a12;
-        ((H2 *) data_ov111_020e72a4)->h[idx].f0  = f0;
-        ((H2 *) data_ov111_020e72a4)->h[idx].g29 = f1;
-        ((H2 *) data_ov111_020e72a4)->h[idx].g30 = f2;
+    if (targets & 8) {
+        ((FadesFromC20 *) sWorldMapPalettes)->fades[paletteNo].active     = 1;
+        ((FadesFromC20 *) sWorldMapPalettes)->fades[paletteNo].red        = (u16) red;
+        ((FadesFromC20 *) sWorldMapPalettes)->fades[paletteNo].green      = (u16) green;
+        ((FadesFromC20 *) sWorldMapPalettes)->fades[paletteNo].blue       = (u16) blue;
+        ((FadesFromC20 *) sWorldMapPalettes)->fades[paletteNo].firstColor = 0;
+        ((FadesFromC20 *) sWorldMapPalettes)->fades[paletteNo].colorEnd   = 0x100;
+        ((FadesFromC20 *) sWorldMapPalettes)->fades[paletteNo].frame      = 0;
+        ((FadesFromC20 *) sWorldMapPalettes)->fades[paletteNo].duration   = duration;
+        ((FadesFromC20 *) sWorldMapPalettes)->fades[paletteNo].unk_4_2    = flag0;
+        ((FadesFromC20 *) sWorldMapPalettes)->fades[paletteNo].unk_4_29   = flag1;
+        ((FadesFromC20 *) sWorldMapPalettes)->fades[paletteNo].unk_4_30   = flag2;
     }
-    data_ov111_020eccd8->h50c += 0xe;
+    sWorldMapScript->posSigned += 0xe;
 }

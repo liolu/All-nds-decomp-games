@@ -1,82 +1,71 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 typedef struct {
     u32 pad : 5;
-    u32 f : 9;
+    u32 armNo : 9;
     u32 pad1 : 18;
-    u32 g : 9;
+    u32 attackId : 9;
     u32 pad2 : 23;
     s16 x;
     s16 y;
     s16 z;
-    s16 x2;
-    s16 pad3;
-    s16 z2;
-} O;
+    s16 targetX;
+    s16 targetY;
+    s16 targetZ;
+} TrsFlyArm;
 typedef struct {
     s32 x;
     s32 y;
     s32 z;
-} V;
-typedef struct {
-    u8 pad[8];
-    u32 p0 : 7;
-    u32 m : 4;
-    u32 p1 : 21;
-    u8 pad2[8];
-} Rec;
-typedef struct {
-    u8 pad[8];
-    Rec *tab;
-} T;
-extern T *data_0203673c;
+} Vec32i;
 void *OS_AllocFromHeap(s32, s32, s32);
 s32 FX_Atan2Idx(s32, s32);
 s32 FX_Sqrt(s32);
 void MIi_CpuCopy16(void *, void *, s32);
-void SetFlyArmAOM(void *, O *, s32);
-void SetOneFlyArmWork(V *, u16, s32, s32, s32, s32, void *);
+void SetFlyArmAOM(void *, TrsFlyArm *, s32);
+void SetOneFlyArmWork(Vec32i *, u16, s32, s32, s32, s32, void *);
 
-void Set3DireWazaworkBoth(O *o) {
+void Set3DireWazaworkBoth(TrsFlyArm *trs) {
     s32 dx;
     s32 dz;
-    s32 mx;
-    V v;
-    void *obj;
-    u16 ang;
-    void *obj2;
-    s32 mz;
-    s32 t1;
-    s32 d2;
-    s32 t2;
-    s32 m;
-    s32 d;
+    s32 totalX;
+    Vec32i position;
+    void *aom;
+    u16 angle;
+    void *sideAom;
+    s32 totalZ;
+    s32 sideZ;
+    s32 sideDistance;
+    s32 sideX;
+    s32 hitCount;
+    s32 distance;
 
-    obj = OS_AllocFromHeap(0, -1, 0xC);
-    v.x = o->x * 0x10;
-    v.y = o->y * 0x10;
-    v.z = o->z * 0x10;
-    SetFlyArmAOM(obj, o, o->g);
-    dx  = o->x2 - o->x;
-    dz  = o->z2 - o->z;
-    m   = data_0203673c->tab[o->g].m;
-    mz  = dz * m;
-    mx  = dx * m;
-    d   = FX_Sqrt(((mx * mx) >> 4) + ((mz * mz) >> 4)) / 0x400;
-    ang = (u32) ((u16) (FX_Atan2Idx((0 - mx) >> 8, mz >> 8) + 0x8000) * 0x4B0) >> 0x10;
-    SetOneFlyArmWork(&v, ang, 0x12C, 0x400, d, o->f, obj);
-    if (data_0203673c->tab[o->g].m > 1) {
-        t2   = mx - dx;
-        t1   = mz - dz;
-        t2   = (t2 * 0x8D) / 100;
-        t1   = (t1 * 0x8D) / 100;
-        d2   = FX_Sqrt(((t2 * t2) >> 4) + ((t1 * t1) >> 4)) / 0x400;
-        obj2 = OS_AllocFromHeap(0, -1, 0xC);
-        MIi_CpuCopy16(obj, obj2, 0xC);
-        ang += 0x1800;
-        SetOneFlyArmWork(&v, ang, 0x12C, 0x400, d2, o->f, obj2);
-        obj2 = OS_AllocFromHeap(0, -1, 0xC);
-        MIi_CpuCopy16(obj, obj2, 0xC);
-        SetOneFlyArmWork(&v, ang - 0x3000, 0x12C, 0x400, d2, o->f, obj2);
+    aom        = OS_AllocFromHeap(0, -1, 0xC);
+    position.x = trs->x * 0x10;
+    position.y = trs->y * 0x10;
+    position.z = trs->z * 0x10;
+    SetFlyArmAOM(aom, trs, trs->attackId);
+    dx       = trs->targetX - trs->x;
+    dz       = trs->targetZ - trs->z;
+    hitCount = gGameData->attackParams[trs->attackId].hitCount;
+    totalZ   = dz * hitCount;
+    totalX   = dx * hitCount;
+    distance = FX_Sqrt(((totalX * totalX) >> 4) + ((totalZ * totalZ) >> 4)) / 0x400;
+    angle    = (u32) ((u16) (FX_Atan2Idx((0 - totalX) >> 8, totalZ >> 8) + 0x8000) * 0x4B0) >> 0x10;
+    SetOneFlyArmWork(&position, angle, 0x12C, 0x400, distance, trs->armNo, aom);
+    if (gGameData->attackParams[trs->attackId].hitCount > 1) {
+        sideX        = totalX - dx;
+        sideZ        = totalZ - dz;
+        sideX        = (sideX * 0x8D) / 100;
+        sideZ        = (sideZ * 0x8D) / 100;
+        sideDistance = FX_Sqrt(((sideX * sideX) >> 4) + ((sideZ * sideZ) >> 4)) / 0x400;
+        sideAom      = OS_AllocFromHeap(0, -1, 0xC);
+        MIi_CpuCopy16(aom, sideAom, 0xC);
+        angle += 0x1800;
+        SetOneFlyArmWork(&position, angle, 0x12C, 0x400, sideDistance, trs->armNo, sideAom);
+        sideAom = OS_AllocFromHeap(0, -1, 0xC);
+        MIi_CpuCopy16(aom, sideAom, 0xC);
+        SetOneFlyArmWork(&position, angle - 0x3000, 0x12C, 0x400, sideDistance, trs->armNo, sideAom);
     }
 }

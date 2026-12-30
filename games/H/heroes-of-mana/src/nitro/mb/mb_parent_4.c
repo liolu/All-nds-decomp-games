@@ -2,12 +2,12 @@
 
 extern void *mbc;
 
-void MBi_CommChangeParentStateCallbackOnly(s32 arg0, s32 arg1, s32 arg2) {
-    M2C_UNK (*temp_r3)(arg0, arg1, arg2);
+void MBi_CommChangeParentStateCallbackOnly(s32 childAid, s32 state, s32 arg) {
+    s32 (*stateCallback)(childAid, state, arg);
 
-    temp_r3 = M2C_FIELD(mbc, M2C_UNK(**)(), 0x14E4);
-    if (temp_r3 == NULL) {
+    stateCallback = M2C_FIELD(mbc, s32(**)(), 0x14E4);
+    if (stateCallback == NULL) {
         return;
     }
-    temp_r3(arg0, arg1, arg2);
+    stateCallback(childAid, state, arg);
 }

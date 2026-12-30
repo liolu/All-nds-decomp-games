@@ -1,18 +1,19 @@
 #include "m2c.h"
+#include "ov123_class_state.h"
 
-extern M2C_UNK data_ov123_020de8e4;
-extern M2C_UNK data_ov123_020dec5c;
-extern M2C_UNK data_ov123_020decac;
-extern M2C_UNK data_ov123_020ded04;
+extern M2C_UNK sDataBaseVtable2;
+extern M2C_UNK sDataBaseVtable;
+extern M2C_UNK sNewsVtable;
+extern M2C_UNK sNewsVtable2;
 
-void WifiSetupNews_Ctor(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &data_ov123_020dec5c;
-    M2C_FIELD(arg0, M2C_UNK **, 4) = &data_ov123_020de8e4;
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &data_ov123_020decac;
-    M2C_FIELD(arg0, M2C_UNK **, 4) = &data_ov123_020ded04;
-    M2C_FIELD(arg0, s32 *, 0x10)   = 0;
-    M2C_FIELD(arg0, s32 *, 0x14)   = 0;
-    M2C_FIELD(arg0, s32 *, 0x18)   = 0;
-    M2C_FIELD(arg0, s32 *, 8)      = 0;
-    M2C_FIELD(arg0, s8 *, 0xC)     = 0;
+void WifiSetupNews_Ctor(WifiSetupNews *self) {
+    self->unk_0     = &sDataBaseVtable;
+    self->unk_4     = &sDataBaseVtable2;
+    self->unk_0     = &sNewsVtable;
+    self->unk_4     = &sNewsVtable2;
+    self->unk_10    = 0;
+    self->size      = 0;
+    self->unk_18    = 0;
+    self->value     = 0;
+    self->available = 0;
 }

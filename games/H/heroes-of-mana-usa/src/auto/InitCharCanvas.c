@@ -1,12 +1,13 @@
 #include "m2c.h"
 
-void InitCharCanvas(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8) {
-    M2C_FIELD(arg0, s32 *, 4)    = arg2;
-    M2C_FIELD(arg0, s32 *, 8)    = arg3;
-    M2C_FIELD(arg0, s8 *, 0xC)   = (s8) arg4;
-    M2C_FIELD(arg0, s32 *, 0)    = arg1;
-    M2C_FIELD(arg0, s32 *, 0x14) = arg5;
-    M2C_FIELD(arg0, s32 *, 0x18) = arg6;
-    M2C_FIELD(arg0, s32 *, 0x1C) = arg7;
-    M2C_FIELD(arg0, s32 *, 0x10) = arg8;
+void InitCharCanvas(void *canvas, s32 charBase, s32 areaWidth, s32 areaHeight, s32 colorMode, s32 drawGlyphFunc, s32 clearFunc,
+                    s32 clearAreaFunc, s32 param) {
+    M2C_FIELD(canvas, s32 *, 4)    = areaWidth;
+    M2C_FIELD(canvas, s32 *, 8)    = areaHeight;
+    M2C_FIELD(canvas, s8 *, 0xC)   = (s8) colorMode;
+    M2C_FIELD(canvas, s32 *, 0)    = charBase;
+    M2C_FIELD(canvas, s32 *, 0x14) = drawGlyphFunc;
+    M2C_FIELD(canvas, s32 *, 0x18) = clearFunc;
+    M2C_FIELD(canvas, s32 *, 0x1C) = clearAreaFunc;
+    M2C_FIELD(canvas, s32 *, 0x10) = param;
 }

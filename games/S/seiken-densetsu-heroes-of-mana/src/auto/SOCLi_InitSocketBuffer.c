@@ -1,18 +1,18 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-s32 SOCLi_RoundUp4(s32);                       /* extern */
+s32 SOCLi_RoundUp4(s32);
 
-s32 SOCLi_InitSocketBuffer(s32 arg0, void *arg1, s32 arg2) {
-    s32 temp_r4;
-    s32 var_r0;
+s32 SOCLi_InitSocketBuffer(s32 addr, void *sockBuf, s32 size) {
+    s32 start;
+    s32 data;
 
-    var_r0  = arg0;
-    temp_r4 = var_r0;
-    if (arg2 == 0) {
-        var_r0 = 0;
+    data  = addr;
+    start = data;
+    if (size == 0) {
+        data = 0;
     }
-    M2C_FIELD(arg1, s32 *, 4) = var_r0;
-    M2C_FIELD(arg1, s32 *, 0) = arg2;
-    return temp_r4 + SOCLi_RoundUp4(arg2);
+    M2C_FIELD(sockBuf, s32 *, 4) = data;
+    M2C_FIELD(sockBuf, s32 *, 0) = size;
+    return start + SOCLi_RoundUp4(size);
 }

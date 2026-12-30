@@ -17,10 +17,10 @@ typedef struct {
     s16 pad;
     s32 p10c;
 } Obj;
-extern Obj data_ov123_020db5d8;
+extern Obj sStaticQr2Record;
 extern char data_ov123_020db7c4[];
-extern s32 data_ov123_020e14d4;
-extern s8 data_ov123_020e14ec;
+extern s32 sNumLocalIps;
+extern s8 sQr2MasterHostname;
 Obj *DWCi_GsMalloc(s32);
 void current_time(void);
 void MSL_SetRandSeed(void);
@@ -29,69 +29,70 @@ s32 rand(void);
 void enum_local_ips(void);
 void sprintf(char *, const char *, const char *);
 s32 qr2_get_sockaddrin(s8 *, s32, void *, s32);
-s32 qr2_init_socketA(Obj **arg0, s32 arg1, s32 arg2, const char *arg3, const char *arg4, s32 arg5, s32 arg6, s32 arg7,
-                     s32 arg8, s32 arg9, s32 argA, s32 argB, s32 argC, s32 argD) {
-    char buf[64];
+s32 qr2_init_socketA(Obj **outQrec, s32 socket, s32 boundPort, const char *gameName, const char *secretKey, s32 isPublic,
+                     s32 natNegotiate, s32 serverKeyCallback, s32 playerKeyCallback, s32 teamKeyCallback, s32 keyListCallback,
+                     s32 countCallback, s32 addErrorCallback, s32 userData) {
+    char hostname[64];
     s32 i;
-    s32 r;
+    s32 result;
     s8 c;
-    Obj *o;
-    if (arg0 == 0) {
-        o = &data_ov123_020db5d8;
+    Obj *qrec;
+    if (outQrec == 0) {
+        qrec = &sStaticQr2Record;
     } else {
-        *arg0 = DWCi_GsMalloc(0x110);
-        o     = *arg0;
+        *outQrec = DWCi_GsMalloc(0x110);
+        qrec     = *outQrec;
     }
     current_time();
     MSL_SetRandSeed();
-    strcpy(o->name1, arg3);
-    strcpy(o->name2, arg4);
-    o->pc0  = arg2;
-    i       = 0;
-    o->pac  = 0;
-    o->pb0  = 0;
-    o->w0   = arg1;
-    o->pb8  = 1;
-    o->p10c = argD;
-    o->p88  = arg7;
-    o->p8c  = arg8;
-    o->p90  = arg9;
-    o->p94  = argA;
-    o->p98  = argB;
-    o->p9c  = argC;
-    o->pa0  = 0;
-    o->pa4  = 0;
-    o->pd4  = 0;
-    o->pbc  = arg5;
-    o->pc4  = 0;
-    o->pc8  = arg6;
-    o->p104 = 0;
-    o->p108 = 0;
-    o->pa8  = 0;
-    o->pb4  = 0;
+    strcpy(qrec->name1, gameName);
+    strcpy(qrec->name2, secretKey);
+    qrec->pc0  = boundPort;
+    i          = 0;
+    qrec->pac  = 0;
+    qrec->pb0  = 0;
+    qrec->w0   = socket;
+    qrec->pb8  = 1;
+    qrec->p10c = userData;
+    qrec->p88  = serverKeyCallback;
+    qrec->p8c  = playerKeyCallback;
+    qrec->p90  = teamKeyCallback;
+    qrec->p94  = keyListCallback;
+    qrec->p98  = countCallback;
+    qrec->p9c  = addErrorCallback;
+    qrec->pa0  = 0;
+    qrec->pa4  = 0;
+    qrec->pd4  = 0;
+    qrec->pbc  = isPublic;
+    qrec->pc4  = 0;
+    qrec->pc8  = natNegotiate;
+    qrec->p104 = 0;
+    qrec->p108 = 0;
+    qrec->pa8  = 0;
+    qrec->pb4  = 0;
     do {
-        o->rnd[i] = rand() % 0xFF;
+        qrec->rnd[i] = rand() % 0xFF;
         i++;
     } while (i < 4);
     i = 0;
     do {
-        o->pd8[i] = -1;
+        qrec->pd8[i] = -1;
         i++;
     } while (i < 10);
-    o->p100 = 0;
-    if (data_ov123_020e14d4 == 0) {
+    qrec->p100 = 0;
+    if (sNumLocalIps == 0) {
         enum_local_ips();
     }
-    if (arg5 != 0) {
-        c = data_ov123_020e14ec;
+    if (isPublic != 0) {
+        c = sQr2MasterHostname;
         if (c == 0) {
-            sprintf(buf, data_ov123_020db7c4, arg3);
+            sprintf(hostname, data_ov123_020db7c4, gameName);
         }
-        r = qr2_get_sockaddrin(c != 0 ? &data_ov123_020e14ec : (s8 *) buf, 0x6CFC, o->cc, 0);
+        result = qr2_get_sockaddrin(c != 0 ? &sQr2MasterHostname : (s8 *) hostname, 0x6CFC, qrec->cc, 0);
     } else {
-        r = 1;
+        result = 1;
     }
-    if (r != 0) {
+    if (result != 0) {
         return 0;
     }
     return 3;

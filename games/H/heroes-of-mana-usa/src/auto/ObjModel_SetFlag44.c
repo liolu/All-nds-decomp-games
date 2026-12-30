@@ -1,5 +1,5 @@
 #include "m2c.h"
 
-void ObjModel_SetFlag44(void *arg0, s8 arg1) {
-    M2C_FIELD(arg0, s8 *, 0x44) = arg1;
+void ObjModel_SetFlag44(void *self, s8 enabled) {
+    M2C_FIELD(self, s8 *, 0x44) = enabled;
 }

@@ -65,7 +65,7 @@ s32 gt2StringToAddress(s8 *name, u32 *outId, u16 *outNum) {
 lookup:
     if (name != NULL) {
         id = inet_addr(name);
-        if (id == (u32) -1) {
+        if (id == -1) {
             o = SOC_GetHostByName(name);
             if (o == NULL) {
                 return 0;

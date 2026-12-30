@@ -1,31 +1,31 @@
 #include "m2c.h"
 
-M2C_UNK OS_SendMessage(M2C_UNK *, s32, M2C_UNK);
+s32 OS_SendMessage(s32 *, s32, s32);
 
-M2C_UNK DC_StoreRange(s32, M2C_UNK);
+s32 DC_StoreRange(s32, s32);
 
-M2C_UNK MI_CpuCopy8(M2C_UNK, s32, M2C_UNK);
+s32 MI_CpuCopy8(s32, s32, s32);
 
-s32 PXI_SendWordByFifo(M2C_UNK, s32, M2C_UNK);
+s32 PXI_SendWordByFifo(s32, s32, s32);
 
 s32 WmGetCommandBuffer4Arm7();
 
-extern M2C_UNK bufMsgQ;
-extern M2C_UNK wmInitialized;
+extern s32 bufMsgQ;
+extern s32 wmInitialized;
 
-s32 WMi_SendCommandDirect(M2C_UNK arg0, M2C_UNK arg1) {
-    s32 temp_r0;
-    s32 temp_r4;
+s32 WMi_SendCommandDirect(s32 data, s32 length) {
+    s32 command;
+    s32 sent;
 
-    temp_r0 = WmGetCommandBuffer4Arm7();
-    if (temp_r0 == 0) {
+    command = WmGetCommandBuffer4Arm7();
+    if (command == 0) {
         return 8;
     }
-    MI_CpuCopy8(arg0, temp_r0, arg1);
-    DC_StoreRange(temp_r0, arg1);
-    temp_r4 = PXI_SendWordByFifo(0xA, temp_r0, 0);
-    OS_SendMessage(&bufMsgQ, temp_r0, 1);
-    if (temp_r4 < 0) {
+    MI_CpuCopy8(data, command, length);
+    DC_StoreRange(command, length);
+    sent = PXI_SendWordByFifo(0xA, command, 0);
+    OS_SendMessage(&bufMsgQ, command, 1);
+    if (sent < 0) {
         return 8;
     }
     return 2;

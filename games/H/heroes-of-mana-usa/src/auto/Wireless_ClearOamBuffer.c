@@ -1,14 +1,14 @@
 /* compiler: 2.0/sp1p5 -O4,s */
 #include "m2c.h"
 
-extern s32 data_ov121_020f6d40[];
+extern s32 sWirelessWork[];
 
 void Wireless_ClearOamBuffer(void) {
     s32 i;
 
     for (i = 0; i < 0x80; i++) {
-        data_ov121_020f6d40[i * 2 + 4]                       = 0x200;
-        *(s16 *) ((u8 *) data_ov121_020f6d40 + i * 8 + 0x14) = 0;
+        sWirelessWork[i * 2 + 4]                       = 0x200;
+        *(s16 *) ((u8 *) sWirelessWork + i * 8 + 0x14) = 0;
     }
-    data_ov121_020f6d40[0xA48 / 4] &= ~0xFF0000;
+    sWirelessWork[0xA48 / 4] &= ~0xFF0000;
 }

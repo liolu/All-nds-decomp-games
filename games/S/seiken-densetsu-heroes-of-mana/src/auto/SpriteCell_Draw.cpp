@@ -1,4 +1,5 @@
 /* compiler: 2.0/sp1p5 */
+#include "hwregs.h"
 #include "m2c.h"
 
 struct Fx {
@@ -9,50 +10,50 @@ struct Fx {
     Fx(s32 x) {
         v = x;
     }
-    s16 tc(s32 o) const {
-        return ((v >> 4) + (o << 12)) >> 8;
+    s16 tc(s32 cell) const {
+        return ((v >> 4) + (cell << 12)) >> 8;
     }
     Fx operator<<(s32 n) const {
         return Fx(v << n);
     }
 };
 
-struct V3 {
+struct Vec3fx {
     Fx x;
     Fx y;
     Fx z;
 };
 
-struct Ctx {
+struct GEngine {
     u8 pad[0xC];
-    u16 shs;
-    u16 sht;
+    u16 sShift;
+    u16 tShift;
 };
 
-struct Cell {
+struct SpritePart {
     s16 x;
     s16 y;
     u8 pad4;
-    u8 w;
-    u8 h;
+    u8 width;
+    u8 height;
     u8 lo : 5;
-    u8 fs : 1;
-    u8 ft : 1;
+    u8 flipS : 1;
+    u8 flipT : 1;
     u8 hi : 1;
     u8 pad8[2];
-    u8 idx;
+    u8 paletteNo;
     u8 padb;
 };
 
-struct List {
+struct PartList {
     virtual void f0();
     virtual void f1();
     virtual void f2();
-    virtual s32 count();
-    virtual Cell *get(s32 i);
+    virtual s32 GetCount();
+    virtual SpritePart *GetPart(s32 i);
 };
 
-struct Bank {
+struct PaletteSet {
     virtual void f0();
     virtual void f1();
     virtual void f2();
@@ -65,112 +66,113 @@ struct Bank {
     virtual void f9();
     virtual void f10();
     virtual void f11();
-    virtual s32 count();
-    virtual void *get(s32 i);
+    virtual s32 GetCount();
+    virtual void *GetPalette(s32 i);
 };
 
-struct Obj {
+struct SpriteCellData {
     u8 pad[0x28];
-    List list;
+    PartList parts;
     u8 pad2c[0x34 - 0x2C];
-    s32 n34;
-    void **arr;
+    s32 textureCount;
+    void **textures;
 };
 
-extern "C" Ctx *GEngine_GetInstancePtr(void);
-extern "C" void GEngine_SetMatrixMode(Ctx *, s32);
-extern "C" void GEngine_PushMatrix(Ctx *);
-extern "C" void GEngine_PopMatrix(Ctx *);
-extern "C" void GEngine_Translate(Ctx *, V3);
-extern "C" void GEngine_RotateX(Ctx *, Fx);
-extern "C" void GEngine_RotateY(Ctx *, Fx);
-extern "C" void GEngine_RotateZ(Ctx *, Fx);
-extern "C" void GEngine_Scale(Ctx *, V3);
-extern "C" void GEngine_BeginQuads(Ctx *, s32);
-extern "C" void GEngine_BindTexture(Ctx *, void *, void *);
-extern "C" void GEngine_UnbindTexture(Ctx *);
-extern "C" void GEngine_EndPrimitive(Ctx *);
+extern "C" GEngine *GEngine_GetInstancePtr(void);
+extern "C" void GEngine_SetMatrixMode(GEngine *, s32);
+extern "C" void GEngine_PushMatrix(GEngine *);
+extern "C" void GEngine_PopMatrix(GEngine *);
+extern "C" void GEngine_Translate(GEngine *, Vec3fx);
+extern "C" void GEngine_RotateX(GEngine *, Fx);
+extern "C" void GEngine_RotateY(GEngine *, Fx);
+extern "C" void GEngine_RotateZ(GEngine *, Fx);
+extern "C" void GEngine_Scale(GEngine *, Vec3fx);
+extern "C" void GEngine_BeginQuads(GEngine *, s32);
+extern "C" void GEngine_BindTexture(GEngine *, void *, void *);
+extern "C" void GEngine_UnbindTexture(GEngine *);
+extern "C" void GEngine_EndPrimitive(GEngine *);
 
-static inline void TexCoord(Ctx *ctx, Fx s, Fx t, s32 os, s32 ot) {
-    s.v <<= ctx->shs;
-    t.v <<= ctx->sht;
-    *(volatile u32 *) 0x04000488 =
-        (u16) (s16) (((s.v >> 4) + (os << 12)) >> 8) | ((u32) (u16) (s16) (((t.v >> 4) + (ot << 12)) >> 8) << 16);
+static inline void TexCoord(GEngine *engine, Fx s, Fx t, s32 sOffset, s32 tOffset) {
+    s.v <<= engine->sShift;
+    t.v <<= engine->tShift;
+    *(volatile u32 *) REG_TEXCOORD_ADDR =
+        (u16) (s16) (((s.v >> 4) + (sOffset << 12)) >> 8) | ((u32) (u16) (s16) (((t.v >> 4) + (tOffset << 12)) >> 8) << 16);
 }
 
 static inline void Vtx(s32 x, s32 y) {
-    *(volatile u32 *) 0x0400048C = (u16) (s16) (x << 5) | ((u32) (u16) (s16) (y << 5) << 16);
-    *(volatile u32 *) 0x0400048C = 0;
+    *(volatile u32 *) REG_VTX_16_ADDR = (u16) (s16) (x << 5) | ((u32) (u16) (s16) (y << 5) << 16);
+    *(volatile u32 *) REG_VTX_16_ADDR = 0;
 }
 
-extern "C" void SpriteCell_Draw(Obj *o, V3 *pos, V3 *rot, V3 *scale, u8 *col, Bank *bank) {
-    Ctx *ctx = GEngine_GetInstancePtr();
-    GEngine_SetMatrixMode(ctx, 1);
-    GEngine_PushMatrix(ctx);
-    GEngine_Translate(ctx, *pos);
-    GEngine_RotateX(ctx, rot->x);
-    GEngine_RotateY(ctx, rot->y);
-    GEngine_RotateZ(ctx, rot->z);
-    GEngine_Scale(ctx, *scale);
-    Cell *c                      = o->list.get(0);
-    *(volatile u32 *) 0x04000480 = (u16) ((col[0] >> 3) | ((col[1] >> 3) << 5) | ((col[2] >> 3) << 10));
-    GEngine_BeginQuads(ctx, col[3]);
+extern "C" void SpriteCell_Draw(SpriteCellData *cell, Vec3fx *pos, Vec3fx *rot, Vec3fx *scale, u8 *color,
+                                PaletteSet *palettes) {
+    GEngine *engine = GEngine_GetInstancePtr();
+    GEngine_SetMatrixMode(engine, 1);
+    GEngine_PushMatrix(engine);
+    GEngine_Translate(engine, *pos);
+    GEngine_RotateX(engine, rot->x);
+    GEngine_RotateY(engine, rot->y);
+    GEngine_RotateZ(engine, rot->z);
+    GEngine_Scale(engine, *scale);
+    SpritePart *part                 = cell->parts.GetPart(0);
+    *(volatile u32 *) REG_COLOR_ADDR = (u16) ((color[0] >> 3) | ((color[1] >> 3) << 5) | ((color[2] >> 3) << 10));
+    GEngine_BeginQuads(engine, color[3]);
     s32 i = 0;
-    s32 off;
-    if (o->list.count() > 0) {
-        off = 0;
+    s32 offset;
+    if (cell->parts.GetCount() > 0) {
+        offset = 0;
         do {
-            if (i < o->n34) {
-                u8 idx = c->idx;
-                if (idx < bank->count()) {
-                    u8 *a = (u8 *) o->arr;
-                    GEngine_BindTexture(ctx, *(void **) (a + off), bank->get(idx));
+            if (i < cell->textureCount) {
+                u8 paletteNo = part->paletteNo;
+                if (paletteNo < palettes->GetCount()) {
+                    u8 *a = (u8 *) cell->textures;
+                    GEngine_BindTexture(engine, *(void **) (a + offset), palettes->GetPalette(paletteNo));
                 }
             }
             Fx s[4];
             Fx t[4];
-            s32 os;
-            s32 ot;
-            if (c->fs != 1) {
-                s[0].v = 0;
-                s[1].v = 0;
-                s[2].v = 0x10000;
-                s[3].v = 0x10000;
-                os     = 0;
+            s32 sOffset;
+            s32 tOffset;
+            if (part->flipS != 1) {
+                s[0].v  = 0;
+                s[1].v  = 0;
+                s[2].v  = 0x10000;
+                s[3].v  = 0x10000;
+                sOffset = 0;
             } else {
-                s[0].v = 0x10000;
-                s[1].v = 0x10000;
-                os     = -1;
-                s[2].v = 0;
-                s[3].v = 0;
+                s[0].v  = 0x10000;
+                s[1].v  = 0x10000;
+                sOffset = -1;
+                s[2].v  = 0;
+                s[3].v  = 0;
             }
-            if (c->ft != 1) {
-                t[0].v = 0;
-                t[1].v = 0x10000;
-                t[2].v = 0x10000;
-                t[3].v = 0;
-                ot     = 0;
+            if (part->flipT != 1) {
+                t[0].v  = 0;
+                t[1].v  = 0x10000;
+                t[2].v  = 0x10000;
+                t[3].v  = 0;
+                tOffset = 0;
             } else {
-                t[0].v = 0x10000;
-                t[1].v = 0;
-                t[2].v = 0;
-                ot     = -1;
-                t[3].v = 0x10000;
+                t[0].v  = 0x10000;
+                t[1].v  = 0;
+                t[2].v  = 0;
+                tOffset = -1;
+                t[3].v  = 0x10000;
             }
-            TexCoord(ctx, s[0], t[0], os, ot);
-            Vtx(c->x, -c->y);
-            TexCoord(ctx, s[1], t[1], os, ot);
-            Vtx(c->x, -(c->y + c->h));
-            TexCoord(ctx, s[2], t[2], os, ot);
-            Vtx(c->x + c->w, -(c->y + c->h));
-            TexCoord(ctx, s[3], t[3], os, ot);
-            Vtx(c->x + c->w, -c->y);
-            GEngine_UnbindTexture(ctx);
+            TexCoord(engine, s[0], t[0], sOffset, tOffset);
+            Vtx(part->x, -part->y);
+            TexCoord(engine, s[1], t[1], sOffset, tOffset);
+            Vtx(part->x, -(part->y + part->height));
+            TexCoord(engine, s[2], t[2], sOffset, tOffset);
+            Vtx(part->x + part->width, -(part->y + part->height));
+            TexCoord(engine, s[3], t[3], sOffset, tOffset);
+            Vtx(part->x + part->width, -part->y);
+            GEngine_UnbindTexture(engine);
             i++;
-            c++;
-            off += 4;
-        } while (i < o->list.count());
+            part++;
+            offset += 4;
+        } while (i < cell->parts.GetCount());
     }
-    GEngine_EndPrimitive(ctx);
-    GEngine_PopMatrix(ctx);
+    GEngine_EndPrimitive(engine);
+    GEngine_PopMatrix(engine);
 }

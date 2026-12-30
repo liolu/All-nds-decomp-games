@@ -1,18 +1,18 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-M2C_UNK OS_FreeToHeap(M2C_UNK, M2C_UNK, void *);    /* extern */
+s32 OS_FreeToHeap(s32, s32, void *);
 
-void DeleteAllObjPal(void *arg0) {
-
-    if (arg0 != NULL) {
-        DeleteAllObjPal(M2C_FIELD(arg0, s32 *, 0xC));
-        if (M2C_FIELD(arg0, s32 *, 4) != 0) {
-            OS_FreeToHeap(0, -1, M2C_FIELD(arg0, s32 *, 4));
-            M2C_FIELD(arg0, s32 *, 4) = 0;
+void DeleteAllObjPal(ObjectGfx *gfx) {
+    if (gfx != NULL) {
+        DeleteAllObjPal(gfx->next);
+        if (gfx->paletteData != NULL) {
+            OS_FreeToHeap(0, -1, gfx->paletteData);
+            gfx->paletteData = NULL;
         }
-        if (arg0 != NULL) {
-            OS_FreeToHeap(0, -1, arg0);
+        if (gfx != NULL) {
+            OS_FreeToHeap(0, -1, gfx);
         }
     }
 }

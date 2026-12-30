@@ -1,9 +1,10 @@
 #include "m2c.h"
+#include "ov123_state.h"
 
-extern void *data_ov123_020e46dc;
+extern StepBannerWork *sStepBanner;
 
 s32 WifiSetupStepBanner_IsBusy(void) {
-    if (M2C_FIELD(data_ov123_020e46dc, s32 *, 0x14) != 0) {
+    if (sStepBanner->busy != 0) {
         return 1;
     }
     return 0;

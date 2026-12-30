@@ -1,10 +1,10 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-extern void *data_ov123_020e16f8;
-extern u8 data_ov123_020dc5d8;
-extern u8 data_ov123_020dc5e0;
-extern u8 data_ov123_020dc5ec;
+extern void *sSvlWork;
+extern u8 kDwcDate2;
+extern u8 kDwcHttpresult4;
+extern u8 kDwcReturncd3;
 extern u8 data_ov123_020dc5f8;
 extern u8 data_ov123_020dc600;
 extern u8 data_ov123_020dc610;
@@ -19,19 +19,19 @@ s32 DWCi_Http_GetBase64Entry(void *a, void *b, void *c, s32 d);
 
 s32 DWCi_Svl_ReadResponse(void) {
     u8 *r4;
-    signed char sp0;
+    signed char statusStr;
     s32 r2;
     s32 ok;
 
-    r4 = (u8 *) data_ov123_020e16f8 + 8;
+    r4 = (u8 *) sSvlWork + 8;
     if (DWCi_Http_ParseResponse(r4, 0) == 0) {
         DWCi_SetError(0x10, 0xFFFF9DF3);
         return 0;
     }
-    if (DWCi_Http_GetEntry(r4, &data_ov123_020dc5d8) != 0) {
+    if (DWCi_Http_GetEntry(r4, &kDwcDate2) != 0) {
         DWCi_ParseServerDate();
     }
-    ok = DWCi_Http_GetEntry(r4, &data_ov123_020dc5e0);
+    ok = DWCi_Http_GetEntry(r4, &kDwcHttpresult4);
     if (ok == 0) {
         DWCi_SetError(0x10, 0xFFFF9DF3);
         return 0;
@@ -45,11 +45,11 @@ s32 DWCi_Svl_ReadResponse(void) {
         DWCi_SetError(0x10, (s32) 0xFFFF9E58 - r2);
         return 0;
     }
-    if (DWCi_Http_GetBase64Entry(r4, &data_ov123_020dc5ec, &sp0, 4) <= 0) {
+    if (DWCi_Http_GetBase64Entry(r4, &kDwcReturncd3, &statusStr, 4) <= 0) {
         DWCi_SetError(0x10, 0xFFFF9DF3);
         return 0;
     }
-    r2 = atol(&sp0);
+    r2 = atol(&statusStr);
     if (errno == 0x22) {
         DWCi_SetError(0x10, 0xFFFF9DF3);
         return 0;
@@ -58,13 +58,13 @@ s32 DWCi_Svl_ReadResponse(void) {
         DWCi_SetError(0x10, (s32) 0xFFFFA240 - r2);
         return 0;
     }
-    DWCi_Http_GetBase64Entry(r4, &data_ov123_020dc5f8, *(u8 **) ((u8 *) data_ov123_020e16f8 + 0x1C1C) + 4, 0x40);
-    DWCi_Http_GetBase64Entry(r4, &data_ov123_020dc600, *(u8 **) ((u8 *) data_ov123_020e16f8 + 0x1C1C) + 0x45, 0x12C);
-    DWCi_Http_GetBase64Entry(r4, &data_ov123_020dc610, &sp0, 1);
-    if (sp0 == 0x59) {
-        *(s32 *) *(u8 **) ((u8 *) data_ov123_020e16f8 + 0x1C1C) = 1;
+    DWCi_Http_GetBase64Entry(r4, &data_ov123_020dc5f8, *(u8 **) ((u8 *) sSvlWork + 0x1C1C) + 4, 0x40);
+    DWCi_Http_GetBase64Entry(r4, &data_ov123_020dc600, *(u8 **) ((u8 *) sSvlWork + 0x1C1C) + 0x45, 0x12C);
+    DWCi_Http_GetBase64Entry(r4, &data_ov123_020dc610, &statusStr, 1);
+    if (statusStr == 0x59) {
+        *(s32 *) *(u8 **) ((u8 *) sSvlWork + 0x1C1C) = 1;
     } else {
-        *(s32 *) *(u8 **) ((u8 *) data_ov123_020e16f8 + 0x1C1C) = 0;
+        *(s32 *) *(u8 **) ((u8 *) sSvlWork + 0x1C1C) = 0;
     }
     return 1;
 }

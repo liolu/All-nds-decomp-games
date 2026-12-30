@@ -1,8 +1,8 @@
 /* compiler: 1.2/sp2p3 -thumb */
 #include "m2c.h"
 
-M2C_UNK MI_CpuFill8(M2C_UNK, u8);                   /* extern */
+s32 MI_CpuFill8(s32, u8);
 
-void AOSS_Memset(M2C_UNK arg0, s8 arg1) {
-    MI_CpuFill8(arg0, arg1);
+void AOSS_Memset(s32 dst, s8 value) {
+    MI_CpuFill8(dst, value);
 }

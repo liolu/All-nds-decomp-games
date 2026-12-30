@@ -1,3 +1,4 @@
+#include "game_state.h"
 #include "m2c.h"
 
 void ReleaseRetryData(void);
@@ -58,38 +59,18 @@ void WaitSyncUnit(s32);
 typedef struct {
     s32 w[7];
 } Copy7;
-typedef struct {
-    u8 pad0[0x14];
-    u32 g0 : 8;
-    u32 side : 4;
-    u32 g12 : 20;
-    u8 pad18[0x78];
-    s32 w90;
-    u8 pad94[0x3C];
-    u32 f0 : 5;
-    u32 f5 : 1;
-    u32 f6 : 7;
-    u32 f13 : 4;
-    u32 f17 : 15;
-    u32 step : 16;
-    u32 stepHi : 16;
-    u8 padD8[0x688];
-    u32 b0 : 1;
-    u32 brest : 31;
-} SceneWork;
 s32 GetHpOrResource(s32);
-extern SceneWork *data_ov000_02051548;
 void Scenario81_SetupBattle(void);
 void Scenario81_ResetHeroEquipment(void);
 void Scenario81_EnrageUnitF0F(void);
 void Scenario81_EnrageUnitF10(void);
 void Scenario81_EnrageUnitF1B(void);
-extern Copy7 data_ov086_020d1964;
-extern Copy7 data_ov086_020d1980;
+extern Copy7 gScenario81PartyXTable;
+extern Copy7 gScenario81PartyZTable;
 
 void Scenario81_Main(void) {
-    Copy7 spA;
-    Copy7 spB;
+    Copy7 posTable;
+    Copy7 posTable2;
     s32 vU = 0;
     s32 vD = 0;
     s32 vC = 0;
@@ -101,16 +82,16 @@ void Scenario81_Main(void) {
     s32 k;
     s32 i;
 
-    spA = data_ov086_020d1964;
-    spB = data_ov086_020d1980;
+    posTable  = gScenario81PartyXTable;
+    posTable2 = gScenario81PartyZTable;
     for (;;) {
-        switch (data_ov000_02051548->step) {
+        switch (gBattle->step) {
             default:
                 ReleaseRetryData();
                 InitializeOtherKuniAndUnit();
-                if (data_ov000_02051548->f5 != 0) {
+                if (gBattle->flag_D0_5 != 0) {
                     InitializeKuniAndUnit();
-                    data_ov000_02051548->w90 = 0x19;
+                    gBattle->storyProgress = 0x19;
                 }
                 Routine_FadeOutAll();
                 MTG_BGM_FadeOutAndChange(7);
@@ -217,7 +198,7 @@ void Scenario81_Main(void) {
                 ObjSet_allclear();
                 SG_setParty();
                 SetUpCarisumaSally();
-                data_ov000_02051548->f13 = 2;
+                gBattle->mode_D0_13 = 2;
                 SetUpSallyForCharNo(5, 2);
                 SetUpSallyForCharNo(7, 2);
                 Routine_SetEvPosMode(2);
@@ -225,7 +206,7 @@ void Scenario81_Main(void) {
                 Routine_SetEvPos(vU);
                 WaitSyncCounter(0xA);
                 ObjSet(vU, 5, vU, vU);
-                MTG_CarisumaPosArrange(&spA, &spB);
+                MTG_CarisumaPosArrange(&posTable, &posTable2);
                 WaitSyncCounter(0xA);
                 CameraMoveAndWait(1, 1, 0xE, vU, 0x3E8, 0x1C2, 0xBE);
                 ObjSet(0xE, 0x14, vU, vU);
@@ -241,28 +222,28 @@ void Scenario81_Main(void) {
                 EventDurringTitle(0x1FA5);
             case 0x1FA5:
                 if (GetUnitStatus(0xE) == 1) {
-                    data_ov000_02051548->step = 0x1FFE;
+                    gBattle->step = 0x1FFE;
                     continue;
                 }
                 if (GetUnitStatus(5) == 1) {
-                    data_ov000_02051548->step = 0x2000;
+                    gBattle->step = 0x2000;
                     continue;
                 }
                 if (GetUnitStatus(7) == 1) {
-                    data_ov000_02051548->step = 0x2002;
+                    gBattle->step = 0x2002;
                     continue;
                 }
                 if (GetUnitStatus(0xB) == 0) {
-                    data_ov000_02051548->step = 0x2004;
+                    gBattle->step = 0x2004;
                     continue;
                 }
                 if (GetUnitStatus(0xF1B) == 1 && vH == 1) {
-                    data_ov000_02051548->step = 0x2006;
+                    gBattle->step = 0x2006;
                     continue;
                 }
                 if (MTG_Check_Live_No(0xF0C, 0xF10) == 0 && vH == 0) {
-                    vH                        = 1;
-                    data_ov000_02051548->step = 0x1FA8;
+                    vH            = 1;
+                    gBattle->step = 0x1FA8;
                     continue;
                 }
                 for (i = 0; i < 5; i++) {
@@ -271,8 +252,8 @@ void Scenario81_Main(void) {
                     }
                 }
                 if (MTG_Check_Live_No(0xF0C, 0xF10) < 5 && vD == 0 && vH == 0) {
-                    vD                        = 1;
-                    data_ov000_02051548->step = 0x1FA6;
+                    vD            = 1;
+                    gBattle->step = 0x1FA6;
                     continue;
                 }
                 GetHpOrResourceAndMax(0xF0F, &cur, &mx);
@@ -287,13 +268,13 @@ void Scenario81_Main(void) {
                 }
                 GetHpOrResourceAndMax(0xF1B, &cur, &mx);
                 if (cur < mx * 50 / 100 && vA == 0) {
-                    vA                        = 1;
-                    data_ov000_02051548->step = 0x1FAA;
+                    vA            = 1;
+                    gBattle->step = 0x1FAA;
                     continue;
                 }
-                data_ov000_02051548->b0 = 0;
+                gBattle->scriptAwake = 0;
                 OS_SleepThread(0);
-                data_ov000_02051548->step = 0x1FA5;
+                gBattle->step = 0x1FA5;
                 continue;
             case 0x1FA6:
                 MTG_StartEvent();
@@ -308,7 +289,7 @@ void Scenario81_Main(void) {
                 EventDurringTitle(0x1FA7);
             case 0x1FA7:
                 MTG_EndEvent();
-                data_ov000_02051548->step = 0x1FA5;
+                gBattle->step = 0x1FA5;
                 continue;
             case 0x1FA8:
                 MTG_StartEvent();
@@ -368,7 +349,7 @@ void Scenario81_Main(void) {
                 EventDurringTitle(0x1FA9);
             case 0x1FA9:
                 MTG_EndEvent();
-                data_ov000_02051548->step = 0x1FA5;
+                gBattle->step = 0x1FA5;
                 continue;
             case 0x1FAA:
                 MTG_StartEvent();
@@ -392,7 +373,7 @@ void Scenario81_Main(void) {
                 EventDurringTitle(0x1FAB);
             case 0x1FAB:
                 MTG_EndEvent();
-                data_ov000_02051548->step = 0x1FA5;
+                gBattle->step = 0x1FA5;
                 continue;
             case 0x1FFE:
                 MTG_StartEvent();

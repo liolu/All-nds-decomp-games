@@ -25,7 +25,7 @@ struct TPState {
 extern int OS_DisableInterrupts(void);
 extern void OS_RestoreInterrupts(int state);
 extern int PXI_SendWordByFifo(int channel, int word, int flag);
-extern struct TPState data_0203a630;
+extern struct TPState TPi_Work;
 void TP_RequestAutoSamplingStartAsync(int vcount, int frequence, char *samplingBufs, unsigned int bufSize) {
     void (*callback)(int, int, int);
     int i;
@@ -33,13 +33,13 @@ void TP_RequestAutoSamplingStartAsync(int vcount, int frequence, char *samplingB
     int ok;
     int result;
 
-    data_0203a630.samplingBufs14 = (struct TPSample *) samplingBufs;
-    data_0203a630.index10        = 0;
-    data_0203a630.frequence12    = (short) frequence;
-    data_0203a630.bufSize18      = (short) bufSize;
+    TPi_Work.samplingBufs14 = (struct TPSample *) samplingBufs;
+    TPi_Work.index10        = 0;
+    TPi_Work.frequence12    = (short) frequence;
+    TPi_Work.bufSize18      = (short) bufSize;
 
     for (i = 0; i < bufSize; i++) {
-        data_0203a630.samplingBufs14[i].touch04 = 0;
+        TPi_Work.samplingBufs14[i].touch04 = 0;
     }
 
     interruptState = OS_DisableInterrupts();
@@ -56,8 +56,8 @@ void TP_RequestAutoSamplingStartAsync(int vcount, int frequence, char *samplingB
 
     if ((ok & 0xff) == 0) {
         OS_RestoreInterrupts(interruptState);
-        data_0203a630.errFlags38 |= 2;
-        callback = data_0203a630.callback04;
+        TPi_Work.errFlags38 |= 2;
+        callback = TPi_Work.callback04;
         if (callback == 0) {
             return;
         }
@@ -66,8 +66,8 @@ void TP_RequestAutoSamplingStartAsync(int vcount, int frequence, char *samplingB
     }
 
     {
-        data_0203a630.commandFlags3a |= 2;
-        data_0203a630.errFlags38 &= ~2;
+        TPi_Work.commandFlags3a |= 2;
+        TPi_Work.errFlags38 &= ~2;
     }
     OS_RestoreInterrupts(interruptState);
 }

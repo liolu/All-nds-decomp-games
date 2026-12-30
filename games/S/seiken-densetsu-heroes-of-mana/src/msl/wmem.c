@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-M2C_UNK memcpy(M2C_UNK, M2C_UNK, s32);
+s32 memcpy(s32, s32, s32);
 
-void wmemcpy(M2C_UNK arg0, M2C_UNK arg1, s32 arg2) {
-    memcpy(arg0, arg1, arg2 * 2);
+void wmemcpy(s32 dst, s32 src, s32 len) {
+    memcpy(dst, src, len * 2);
 }

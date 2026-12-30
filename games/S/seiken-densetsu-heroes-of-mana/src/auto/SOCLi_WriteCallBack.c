@@ -25,13 +25,13 @@ void CPS_SocBind(u16, u16, s32);
 s32 SOCLi_MemCpy(s32, s32, void *);
 s32 SOCLi_GetOptimumSendBufLen(s32);
 
-s32 SOCLi_WriteCallBack(u8 *arg0) {
+s32 SOCLi_WriteCallBack(u8 *command) {
     s32 p9;
-    B *b = *(B **) (arg0 + 4);
+    B *b = *(B **) (command + 4);
     u8 *t;
     s32 p5;
     s32 r = 0;
-    A *a  = (A *) arg0;
+    A *a  = (A *) command;
     s32 f1;
     s32 f2;
     s32 f3;

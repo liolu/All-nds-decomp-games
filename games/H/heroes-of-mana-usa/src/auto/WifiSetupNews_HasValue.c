@@ -1,7 +1,8 @@
 #include "m2c.h"
+#include "ov123_class_state.h"
 
-s32 WifiSetupNews_HasValue(void *arg0) {
-    if (M2C_FIELD(arg0, s32 *, 8) != 0) {
+s32 WifiSetupNews_HasValue(WifiSetupNews *self) {
+    if (self->value != 0) {
         return 1;
     }
     return 0;

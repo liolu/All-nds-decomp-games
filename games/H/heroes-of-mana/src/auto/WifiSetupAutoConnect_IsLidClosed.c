@@ -1,7 +1,8 @@
+#include "hwregs.h"
 #include "m2c.h"
 
 s32 WifiSetupAutoConnect_IsLidClosed(void) {
-    if (((s32) (*(u16 *) 0x027FFFA8 & 0x8000) >> 0xF) != 0) {
+    if (((s32) (*(u16 *) HW_BUTTON_XY_BUF & 0x8000) >> 0xF) != 0) {
         return 1;
     }
     return 0;

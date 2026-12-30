@@ -1,11 +1,11 @@
 #include "m2c.h"
 
-M2C_UNK PXI_Init();
+s32 PXI_Init();
 
-M2C_UNK PXI_SetFifoRecvCallback(M2C_UNK, M2C_UNK *);
+s32 PXI_SetFifoRecvCallback(s32, s32 *);
 
-extern M2C_UNK CARDi_IsPulledOutFlag;
-extern M2C_UNK CARDi_PulledOutCallback;
+extern s32 CARDi_IsPulledOutFlag;
+extern s32 CARDi_PulledOutCallback;
 
 void CARD_InitPulledOutCallback(void) {
     PXI_Init();

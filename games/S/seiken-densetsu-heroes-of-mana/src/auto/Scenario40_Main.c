@@ -1,3 +1,4 @@
+#include "game_state.h"
 #include "m2c.h"
 
 void Routine_FadeOutAll(void);
@@ -51,22 +52,8 @@ void EndScriptRoutine(void);
 typedef struct {
     s32 w[10];
 } Copy10;
-typedef struct {
-    u8 pad0[0xD0];
-    u32 f0 : 5;
-    u32 f5 : 1;
-    u32 f6 : 7;
-    u32 f13 : 4;
-    u32 f17 : 15;
-    u32 step : 16;
-    u32 stepHi : 16;
-    u8 padD8[0x688];
-    u32 b0 : 1;
-    u32 brest : 31;
-} SceneWork;
-extern SceneWork *data_ov000_0204d468;
-extern SceneWork *data_ov000_0204d468;
-extern Copy10 data_ov045_020cc8b0;
+extern BattleState *gBattle;
+extern Copy10 gScenario40MemberPosTable;
 void Scenario40_SetupPartyAndResources(void);
 void Scenario40_EnrageUnitF20(void);
 void Scenario40_EnrageUnitF21(void);
@@ -84,7 +71,7 @@ void Scenario40_GiveRandomBossItem(s32);
 
 void Scenario40_Main(void) {
     Copy10 loc;
-    Copy10 spA;
+    Copy10 memberPosTable;
     s32 s44;
     s32 s40;
     s32 s3c;
@@ -96,23 +83,23 @@ void Scenario40_Main(void) {
     s32 t;
     s32 w;
     s32 q;
-    s32 lastTimer = 0;
-    s32 var_r8    = 0;
-    s32 var_r9    = 0;
-    s32 x2c       = 0;
-    s32 var_r11   = 0;
-    s32 x28       = 0;
-    s32 x24       = 0;
-    s32 x20       = 0;
-    s32 x1c       = 0;
-    s32 x18       = 0;
-    s32 x14       = 0;
-    s32 x10       = 0;
-    s32 x0c       = 0;
+    s32 lastTimer    = 0;
+    s32 boss1Arrived = 0;
+    s32 boss2Arrived = 0;
+    s32 x2c          = 0;
+    s32 wave3Spawned = 0;
+    s32 x28          = 0;
+    s32 x24          = 0;
+    s32 x20          = 0;
+    s32 x1c          = 0;
+    s32 x18          = 0;
+    s32 x14          = 0;
+    s32 x10          = 0;
+    s32 x0c          = 0;
 
-    spA = data_ov045_020cc8b0;
+    memberPosTable = gScenario40MemberPosTable;
     for (;;) {
-        switch (data_ov000_0204d468->step) {
+        switch (gBattle->step) {
             default:
                 Routine_FadeOutAll();
                 InitializeOtherKuniAndUnit();
@@ -144,7 +131,7 @@ void Scenario40_Main(void) {
                 InitializeOtherKuniAndUnit();
                 SG_setParty();
                 Scenario40_SetupPartyAndResources();
-                data_ov000_0204d468->f13 = 5;
+                gBattle->mode_D0_13 = 5;
                 SetUpSallyForCharNo(0, 2);
                 Routine_SetEvPosMode(2);
                 SelectCarisumaChar();
@@ -153,7 +140,7 @@ void Scenario40_Main(void) {
                 KuniNameSet(1, 8);
                 WaitSyncCounter(0xA);
                 PutAreaMapUP_LCD();
-                loc = spA;
+                loc = memberPosTable;
                 i   = 0;
                 j   = 0;
                 for (; i < 0xB; i++) {
@@ -174,29 +161,29 @@ void Scenario40_Main(void) {
                 GetHpOrResourceAndMax(0xF18, &s3c, &s38);
                 GetHpOrResourceAndMax(0xF20, &s44, &s40);
                 maxHp = s40;
-                if (GetUnitStatus(0xF24) == 1 && var_r8 == 1) {
-                    data_ov000_0204d468->step = 0x2224;
+                if (GetUnitStatus(0xF24) == 1 && boss1Arrived == 1) {
+                    gBattle->step = 0x2224;
                     continue;
                 }
-                if (GetUnitStatus(0xF25) == 1 && var_r9 == 1) {
-                    data_ov000_0204d468->step = 0x222E;
+                if (GetUnitStatus(0xF25) == 1 && boss2Arrived == 1) {
+                    gBattle->step = 0x222E;
                     continue;
                 }
                 if (GetPlanTimer() % 0xF0 == 0 && GetPlanTimer() != 0 && lastTimer != GetPlanTimer() &&
-                    (var_r8 == 1 || var_r9 == 1)) {
-                    lastTimer                 = GetPlanTimer();
-                    data_ov000_0204d468->step = 0x221F;
+                    (boss1Arrived == 1 || boss2Arrived == 1)) {
+                    lastTimer     = GetPlanTimer();
+                    gBattle->step = 0x221F;
                     continue;
                 }
-                if (x2c == 1 && var_r11 == 1 && var_r9 == 0 && var_r8 == 0) {
+                if (x2c == 1 && wave3Spawned == 1 && boss2Arrived == 0 && boss1Arrived == 0) {
                     if (CountEnemyUnit() == 0 && GetPlanTimer() <= 0x4B0) {
-                        var_r9                    = 1;
-                        data_ov000_0204d468->step = 0x221A;
+                        boss2Arrived  = 1;
+                        gBattle->step = 0x221A;
                         continue;
                     }
                     if (CountEnemyUnit() == 0 || GetPlanTimer() >= 0x5DC) {
-                        var_r8                    = 1;
-                        data_ov000_0204d468->step = 0x2210;
+                        boss1Arrived  = 1;
+                        gBattle->step = 0x2210;
                         continue;
                     }
                 }
@@ -204,8 +191,8 @@ void Scenario40_Main(void) {
                     x2c = 1;
                     Routine_SetEvPosFadeIn();
                     Routine_SetEvPos(2);
-                } else if ((CountEnemyUnit() == 0 || GetPlanTimer() >= 0x4B0) && var_r11 == 0) {
-                    var_r11 = 1;
+                } else if ((CountEnemyUnit() == 0 || GetPlanTimer() >= 0x4B0) && wave3Spawned == 0) {
+                    wave3Spawned = 1;
                     Routine_SetEvPosFadeIn();
                     Routine_SetEvPos(3);
                     for (i = 0; i < 4; i++) {
@@ -250,12 +237,12 @@ void Scenario40_Main(void) {
                 } else if (GetUnitStatus(0xB) == 1 || GetUnitStatus(0xB) == 0) {
                     Scenario40_GameOverUnit11Lost();
                 }
-                if (var_r8 == 1 || var_r9 == 1) {
+                if (boss1Arrived == 1 || boss2Arrived == 1) {
                     Scenario40_GrantGroupKillRewards(&L34);
                 }
-                data_ov000_0204d468->b0 = 0;
+                gBattle->scriptAwake = 0;
                 OS_SleepThread(0);
-                data_ov000_0204d468->step = 0x2206;
+                gBattle->step = 0x2206;
                 continue;
             case 0x2210:
                 MTG_StartEvent();
@@ -275,9 +262,9 @@ void Scenario40_Main(void) {
                 ObjSet(0xF24, 0x21, 2, 0);
                 TG_BattleRestart(0x33, 0x43);
                 MoveOnPlanTimer();
-                data_ov000_0204d468->b0 = 0;
+                gBattle->scriptAwake = 0;
                 OS_SleepThread(0);
-                data_ov000_0204d468->step = 0x2206;
+                gBattle->step = 0x2206;
                 continue;
             case 0x221A:
                 MTG_StartEvent();
@@ -301,13 +288,13 @@ void Scenario40_Main(void) {
                 ObjSet(0xF25, 0x21, 2, 0);
                 TG_BattleRestart(0x5F, 0x43);
                 MoveOnPlanTimer();
-                data_ov000_0204d468->b0 = 0;
+                gBattle->scriptAwake = 0;
                 OS_SleepThread(0);
-                data_ov000_0204d468->step = 0x2206;
+                gBattle->step = 0x2206;
                 continue;
             case 0x221F:
                 MTG_StartEvent();
-                if (var_r8 == 1) {
+                if (boss1Arrived == 1) {
                     t = 0xF24;
                     q = 4;
                     if (CountEnemyUnit() <= 6) {
@@ -355,7 +342,7 @@ void Scenario40_Main(void) {
                     ObjSet(t, 0xE, 0, 0);
                     ObjSet(t, 0x1B, 0, 0);
                 }
-                if (var_r9 == 1) {
+                if (boss2Arrived == 1) {
                     Scenario40_RandomizeUnitF25AndBgm();
                 } else {
                     ObjSet(0xF19, 0x1E, 0x12F, 0);
@@ -363,9 +350,9 @@ void Scenario40_Main(void) {
                 Scenario40_HealRandomUnitGroup(&L34);
                 MTG_EndEvent();
                 MoveOnPlanTimer();
-                data_ov000_0204d468->b0 = 0;
+                gBattle->scriptAwake = 0;
                 OS_SleepThread(0);
-                data_ov000_0204d468->step = 0x2206;
+                gBattle->step = 0x2206;
                 continue;
             case 0x2224:
                 MTG_FreeBattleEnd1();
@@ -374,7 +361,7 @@ void Scenario40_Main(void) {
                 MessagePutAndWait(0x2210);
                 WaitSyncCounter(0x80);
                 Scenario40_GiveRandomBossItem(0);
-                data_ov000_0204d468->step = 0x2238;
+                gBattle->step = 0x2238;
                 continue;
             case 0x222E:
                 MTG_FreeBattleEnd1();
@@ -383,7 +370,7 @@ void Scenario40_Main(void) {
                 MessagePutAndWait(0x2215);
                 WaitSyncCounter(0x80);
                 Scenario40_GiveRandomBossItem(1);
-                data_ov000_0204d468->step = 0x2238;
+                gBattle->step = 0x2238;
                 continue;
             case 0x2238:
                 Routine_FadeOutAllByCount(0x60);

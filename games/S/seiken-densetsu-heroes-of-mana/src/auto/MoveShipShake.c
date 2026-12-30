@@ -1,28 +1,23 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "hwregs.h"
 #include "m2c.h"
+#include "ov109_state.h"
 
-typedef struct Gm {
-    u32 f0;
-    u32 lo : 27;
-    u32 cnt : 4;
-    u32 top : 1;
-} Gm;
-typedef struct Mt {
+typedef struct AffineMatrix {
     s32 a[4];
-} Mt;
+} AffineMatrix;
 void G2x_SetBGyAffine_(u32, void *, s32, s32, s32, s32);
 void MTX_Identity22_(void *);
-extern s8 data_ov109_020e4c30[];
-extern Gm *data_ov109_020e54c0;
+extern s8 gShipShakeTable[];
 
 void MoveShipShake(void) {
-    Mt m;
+    AffineMatrix matrix;
 
-    if (data_ov109_020e54c0->cnt != 0) {
-        data_ov109_020e54c0->cnt     = data_ov109_020e54c0->cnt - 1;
-        *(volatile s32 *) 0x04000010 = data_ov109_020e4c30[data_ov109_020e54c0->cnt] & 0x1FF;
-        MTX_Identity22_(&m);
-        G2x_SetBGyAffine_(0x04000020, &m, data_ov109_020e4c30[data_ov109_020e54c0->cnt], 0, 0, 0);
-        G2x_SetBGyAffine_(0x04000030, &m, data_ov109_020e4c30[data_ov109_020e54c0->cnt], 0, 0, 0);
+    if (gShipScreen->shakeFrames != 0) {
+        gShipScreen->shakeFrames -= 1;
+        *(volatile s32 *) REG_BG0OFS_ADDR = gShipShakeTable[gShipScreen->shakeFrames] & 0x1FF;
+        MTX_Identity22_(&matrix);
+        G2x_SetBGyAffine_(REG_BG2PA_ADDR, &matrix, gShipShakeTable[gShipScreen->shakeFrames], 0, 0, 0);
+        G2x_SetBGyAffine_(REG_BG3PA_ADDR, &matrix, gShipShakeTable[gShipScreen->shakeFrames], 0, 0, 0);
     }
 }

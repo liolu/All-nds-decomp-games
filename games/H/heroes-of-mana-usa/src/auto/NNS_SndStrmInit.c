@@ -1,22 +1,39 @@
 #include "m2c.h"
 
-M2C_UNK NNS_FndInitList(M2C_UNK *, M2C_UNK);
-extern s32 data_02037098;
-extern M2C_UNK sStrmList;
-extern M2C_UNK EndSleep;
-extern M2C_UNK SndStrm_BeginSleep;
+typedef struct SleepCallbackInfo {
+    s32 *callback;
+    void *arg;
+    void *next;
+} SleepCallbackInfo;
 
-void NNS_SndStrmInit(void *arg0) {
-    if (data_02037098 == 0) {
+typedef struct NNSSndStrm {
+    u8 pad_0[0x8];
+    SleepCallbackInfo preSleep;
+    SleepCallbackInfo postSleep;
+    u8 pad_20[0x4];
+    volatile s32 flags;
+    u8 pad_28[0x1C];
+    volatile u32 channelMask;
+    volatile s32 channelCount;
+} NNSSndStrm;
+
+s32 NNS_FndInitList(s32 *, s32);
+extern s32 sStrmListInitialized;
+extern s32 sStrmList;
+extern s32 EndSleep;
+extern s32 SndStrm_BeginSleep;
+
+void NNS_SndStrmInit(NNSSndStrm *stream) {
+    if (sStrmListInitialized == 0) {
         NNS_FndInitList(&sStrmList, 0);
-        data_02037098 = 1;
+        sStrmListInitialized = 1;
     }
-    M2C_FIELD(arg0, M2C_UNK **, 8)        = &SndStrm_BeginSleep;
-    M2C_FIELD(arg0, void **, 0xC)         = arg0;
-    M2C_FIELD(arg0, M2C_UNK **, 0x14)     = &EndSleep;
-    M2C_FIELD(arg0, void **, 0x18)        = arg0;
-    M2C_FIELD(arg0, volatile s32 *, 0x44) = 0;
-    M2C_FIELD(arg0, volatile s32 *, 0x48) = 0;
-    M2C_FIELD(arg0, volatile s32 *, 0x24) = (s32) (M2C_FIELD(arg0, volatile s32 *, 0x24) & ~1);
-    M2C_FIELD(arg0, volatile s32 *, 0x24) = (s32) (M2C_FIELD(arg0, volatile s32 *, 0x24) & ~2);
+    stream->preSleep.callback  = &SndStrm_BeginSleep;
+    stream->preSleep.arg       = stream;
+    stream->postSleep.callback = &EndSleep;
+    stream->postSleep.arg      = stream;
+    stream->channelMask        = 0;
+    stream->channelCount       = 0;
+    stream->flags &= ~1;
+    stream->flags &= ~2;
 }

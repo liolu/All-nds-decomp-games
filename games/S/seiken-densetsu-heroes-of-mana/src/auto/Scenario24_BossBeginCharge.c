@@ -1,7 +1,7 @@
+#include "game_state.h"
 #include "m2c.h"
 
-M2C_UNK ObjSet(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-extern void *data_ov000_0204d468;
+s32 ObjSet(s32, s32, s32, s32);
 
 void Scenario24_BossBeginCharge(void) {
     ObjSet(0x2C, 0xE, 0xD, 0);
@@ -9,5 +9,5 @@ void Scenario24_BossBeginCharge(void) {
     ObjSet(0x2C, 0x1C, 0, 0);
     ObjSet(0x2C, 0xE, 0xE, 0);
     ObjSet(0x2C, 0x1B, 1, 0);
-    M2C_FIELD(data_ov000_0204d468, s32 *, 0x8C) = (s32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0x8C) | 0x200000);
+    gBattle->scriptFlags |= 0x200000;
 }

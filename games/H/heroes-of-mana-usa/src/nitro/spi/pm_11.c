@@ -1,29 +1,29 @@
 #include "m2c.h"
 
-M2C_UNK PMi_PrependList(M2C_UNK *, M2C_UNK);
+s32 PMi_PrependList(s32 *, s32);
 
 extern M2C_UNK data_0203a678;
-M2C_UNK PMi_AppendList(M2C_UNK *, M2C_UNK);
+s32 PMi_AppendList(s32 *, s32);
 
 extern M2C_UNK data_0203a680;
 
-void PMi_ExecuteList(void *arg0) {
-    void *var_r4;
+void PMi_ExecuteList(void *list) {
+    void *info;
 
-    var_r4 = arg0;
-    if (var_r4 == NULL) {
+    info = list;
+    if (info == NULL) {
         return;
     }
     do {
-        M2C_FIELD(var_r4, M2C_UNK(**)(s32), 0)(M2C_FIELD(var_r4, s32 *, 4));
-        var_r4 = M2C_FIELD(var_r4, void **, 8);
-    } while (var_r4 != NULL);
+        M2C_FIELD(info, s32(**)(s32), 0)(M2C_FIELD(info, s32 *, 4));
+        info = M2C_FIELD(info, void **, 8);
+    } while (info != NULL);
 }
 
-void PM_PrependPreSleepCallback(M2C_UNK arg0) {
-    PMi_PrependList(&data_0203a678, arg0);
+void PM_PrependPreSleepCallback(s32 list) {
+    PMi_PrependList(&data_0203a678, list);
 }
 
-void PM_AppendPostSleepCallback(M2C_UNK arg0) {
-    PMi_AppendList(&data_0203a680, arg0);
+void PM_AppendPostSleepCallback(s32 list) {
+    PMi_AppendList(&data_0203a680, list);
 }

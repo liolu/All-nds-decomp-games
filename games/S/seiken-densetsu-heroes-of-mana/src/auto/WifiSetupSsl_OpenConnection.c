@@ -1,47 +1,47 @@
 #include "m2c.h"
+#include "ov123_state.h"
 
-s32 SOC_Connect(s32, void *);               /* extern */
-s32 SOC_Socket(M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-s32 SOCL_EnableSsl(s32, void *);               /* extern */
-M2C_UNK WifiSetupDwcError_Set(M2C_UNK, M2C_UNK);      /* extern */
-s32 WifiSetupSsl_ResolveHost();                          /* extern */
-extern void *data_ov123_020dfc60;
+s32 SOC_Connect(s32, void *);
+s32 SOC_Socket(s32, s32, s32);
+s32 SOCL_EnableSsl(s32, void *);
+s32 WifiSetupDwcError_Set(s32, s32);
+s32 WifiSetupSsl_ResolveHost();
 
 void WifiSetupSsl_OpenConnection(void) {
-    s32 temp_r0;
+    s32 socketFd;
 
-    if (M2C_FIELD(data_ov123_020dfc60, s32 *, 0) & 0x100) {
+    if (sSsl->flags & 0x100) {
         return;
     }
     if (WifiSetupSsl_ResolveHost() < 0) {
-        M2C_FIELD(data_ov123_020dfc60, s32 *, 0) = (s32) (M2C_FIELD(data_ov123_020dfc60, s32 *, 0) | 0x10000);
+        sSsl->flags |= 0x10000;
         WifiSetupDwcError_Set(6, -0x1E);
         return;
     }
-    if (M2C_FIELD(data_ov123_020dfc60, s32 *, 0) & 0x100) {
+    if (sSsl->flags & 0x100) {
         return;
     }
-    temp_r0 = SOC_Socket(2, 1, 0);
-    if (temp_r0 < 0) {
-        M2C_FIELD(data_ov123_020dfc60, s32 *, 0) = (s32) (M2C_FIELD(data_ov123_020dfc60, s32 *, 0) | 0x10000);
+    socketFd = SOC_Socket(2, 1, 0);
+    if (socketFd < 0) {
+        sSsl->flags |= 0x10000;
         WifiSetupDwcError_Set(6, -0x32);
         return;
     }
-    M2C_FIELD(data_ov123_020dfc60, s32 *, 0x2C) = temp_r0;
-    if (M2C_FIELD(data_ov123_020dfc60, s32 *, 0) & 0x100) {
+    sSsl->sock = socketFd;
+    if (sSsl->flags & 0x100) {
         return;
     }
-    if (SOCL_EnableSsl(M2C_FIELD(data_ov123_020dfc60, s32 *, 0x2C), data_ov123_020dfc60 + 0x30) < 0) {
-        M2C_FIELD(data_ov123_020dfc60, s32 *, 0) = (s32) (M2C_FIELD(data_ov123_020dfc60, s32 *, 0) | 0x10000);
+    if (SOCL_EnableSsl(sSsl->sock, ((u8 *) sSsl) + 0x30) < 0) {
+        sSsl->flags |= 0x10000;
         WifiSetupDwcError_Set(6, -0x32);
         return;
     }
-    if (M2C_FIELD(data_ov123_020dfc60, s32 *, 0) & 0x100) {
+    if (sSsl->flags & 0x100) {
         return;
     }
-    if (SOC_Connect(M2C_FIELD(data_ov123_020dfc60, s32 *, 0x2C), data_ov123_020dfc60 + 0x24) >= 0) {
+    if (SOC_Connect(sSsl->sock, ((u8 *) sSsl) + 0x24) >= 0) {
         return;
     }
-    M2C_FIELD(data_ov123_020dfc60, s32 *, 0) = (s32) (M2C_FIELD(data_ov123_020dfc60, s32 *, 0) | 0x10000);
+    sSsl->flags |= 0x10000;
     WifiSetupDwcError_Set(6, -0x3C);
 }

@@ -17,8 +17,8 @@ typedef struct {
     u8 pad3[0x170 - 0x15c];
 } StrmPlayer;
 
-extern StrmPlayer data_02039dac[4];
-extern s16 data_02036cfc[];
+extern StrmPlayer sStrmPlayers[4];
+extern s16 sDecibelSquareTable[];
 
 void SndArcStrm_ForceStopStrm(StrmPlayer *p);
 s32 NNS_SndStrmStart(StrmPlayer *p);
@@ -32,7 +32,7 @@ void NNSi_SndArcStrmMain(void) {
     s32 vol;
     s32 v0;
     s32 v1;
-    StrmPlayer *p = data_02039dac;
+    StrmPlayer *p = sStrmPlayers;
     for (i = 0; i < 4; i++, p++) {
         if (!p->active) {
             continue;
@@ -50,8 +50,8 @@ void NNSi_SndArcStrmMain(void) {
             continue;
         }
         NNSi_SndFaderUpdate(p->fader);
-        v0  = data_02036cfc[p->vol];
-        v1  = data_02036cfc[NNSi_SndFaderGet(p->fader) >> 8];
+        v0  = sDecibelSquareTable[p->vol];
+        v1  = sDecibelSquareTable[NNSi_SndFaderGet(p->fader) >> 8];
         vol = v1 + v0;
         if (vol != p->curVol) {
             NNS_SndStrmSetVolume(p, vol);

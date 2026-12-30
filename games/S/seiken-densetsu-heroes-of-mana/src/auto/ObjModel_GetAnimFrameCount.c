@@ -1,7 +1,8 @@
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-M2C_UNK WavefrontObjData_GetTotalDuration(s32);                   /* extern */
+s32 WavefrontObjData_GetTotalDuration(s32);
 
-void ObjModel_GetAnimFrameCount(void *arg0) {
-    WavefrontObjData_GetTotalDuration(M2C_FIELD(arg0, s32 *, 4));
+void ObjModel_GetAnimFrameCount(ObjModel *self) {
+    WavefrontObjData_GetTotalDuration(self->animFrameCount);
 }

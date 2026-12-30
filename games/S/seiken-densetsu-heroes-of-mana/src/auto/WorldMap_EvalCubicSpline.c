@@ -1,28 +1,28 @@
 #include "m2c.h"
 
-typedef struct P {
-    u8 pad0[0x88];
-    double c0[17];
-    double c1[17];
-    double c2[17];
-    double c3[17];
-    s32 n;
-} P;
+typedef struct CubicSpline {
+    u8 pad_0[0x88];
+    double constant[17];
+    double linear[17];
+    double square[17];
+    double cube[17];
+    s32 count;
+} CubicSpline;
 
 extern void floor(void);
 extern s32 _dfix(void);
 extern double _dflt(s32);
 
-double WorldMap_EvalCubicSpline(double x, P *p) {
+double WorldMap_EvalCubicSpline(double x, CubicSpline *spline) {
     s32 i;
-    double d;
+    double t;
     floor();
     i = _dfix();
     if (i < 0) {
         i = 0;
-    } else if (i >= p->n) {
-        i = p->n - 1;
+    } else if (i >= spline->count) {
+        i = spline->count - 1;
     }
-    d = x - _dflt(i);
-    return p->c0[i] + d * (p->c1[i] + d * (p->c2[i] + d * p->c3[i]));
+    t = x - _dflt(i);
+    return spline->constant[i] + t * (spline->linear[i] + t * (spline->square[i] + t * spline->cube[i]));
 }

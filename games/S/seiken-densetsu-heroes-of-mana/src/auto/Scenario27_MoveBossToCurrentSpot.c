@@ -1,15 +1,12 @@
-typedef struct {
-    unsigned char pad[0x64];
-    int st;
-} G;
-extern G *data_ov000_0204d468;
+#include "game_state.h"
+#include "m2c.h"
 int GetUnitStatus(int);
 void ObjSet(int, int, int, int);
 void Routine_SoundEffect(int);
 
 void Scenario27_MoveBossToCurrentSpot(void) {
     if (GetUnitStatus(0xF00) == 2 || GetUnitStatus(0xF00) == 3) {
-        switch (data_ov000_0204d468->st) {
+        switch (gBattle->scriptVar9) {
             case 0:
                 ObjSet(3840, 14, 12, 0);
                 Routine_SoundEffect(0x27A);
@@ -54,7 +51,7 @@ void Scenario27_MoveBossToCurrentSpot(void) {
                 break;
         }
     } else if (GetUnitStatus(0xF19) == 2 || GetUnitStatus(0xF19) == 3) {
-        switch (data_ov000_0204d468->st) {
+        switch (gBattle->scriptVar9) {
             case 0:
                 ObjSet(3865, 14, 12, 0);
                 Routine_SoundEffect(0x27A);

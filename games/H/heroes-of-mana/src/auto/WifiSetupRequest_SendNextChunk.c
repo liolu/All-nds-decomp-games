@@ -1,69 +1,52 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
+#include "ov123_state.h"
 
-typedef struct G {
-    u8 pad[0xE08];
-    s32 state;
-    u8 mutex[0x2C];
-    u32 f38;
-    u32 end;
-    u32 pos;
-} G;
-typedef struct H {
-    s32 f0;
-    s32 f4;
-    s32 f8;
-    s32 fc;
-    u32 f10;
-    u8 data[1];
-} H;
 void MI_CpuCopy8(s32, void *, u32);
 void OS_LockMutex(void *);
 void OS_UnlockMutex(void *);
 void WifiSetupRequest_SendPacket();
-extern G *data_ov123_020e4790;
-extern H *data_ov123_020e4794;
 
-void WifiSetupRequest_SendNextChunk(s32 arg0) {
-    s32 base;
-    s32 flag;
+void WifiSetupRequest_SendNextChunk(s32 ready) {
+    s32 buffer2;
+    s32 moreFlag;
     u32 end;
     u32 pos;
-    u32 n;
+    u32 chunkLen;
 
-    if (data_ov123_020e4790->state != 5) {
+    if (sServer->requestState != 5) {
         return;
     }
-    if (arg0 == 0) {
+    if (ready == 0) {
         WifiSetupRequest_SendPacket();
         return;
     }
-    OS_LockMutex(data_ov123_020e4790->mutex);
-    end = data_ov123_020e4790->end;
-    pos = data_ov123_020e4790->pos;
+    OS_LockMutex(sServer->requestMutex);
+    end = sServer->bufferSize;
+    pos = sServer->pos;
     if (end > pos) {
-        n    = end - pos;
-        base = data_ov123_020e4790->f38;
-        flag = 1;
-        if (n > 0x400U) {
-            n    = 0x400;
-            flag = 0;
+        chunkLen = end - pos;
+        buffer2  = sServer->buffer;
+        moreFlag = 1;
+        if (chunkLen > 0x400U) {
+            chunkLen = 0x400;
+            moreFlag = 0;
         }
-        data_ov123_020e4794->f0 = n + 0x14;
-        data_ov123_020e4794->f4 = 0x44535359;
-        data_ov123_020e4794->f8 = 0xCF;
-        if (flag == 0) {
-            flag = 1;
+        sRequestPacket->size  = chunkLen + 0x14;
+        sRequestPacket->magic = 0x44535359;
+        sRequestPacket->type  = 0xCF;
+        if (moreFlag == 0) {
+            moreFlag = 1;
         } else {
-            flag = 0;
+            moreFlag = 0;
         }
-        data_ov123_020e4794->fc  = flag;
-        data_ov123_020e4794->f10 = n;
-        if (base != 0) {
-            MI_CpuCopy8(base + pos, data_ov123_020e4794->data, n);
+        sRequestPacket->param = moreFlag;
+        sRequestPacket->len   = chunkLen;
+        if (buffer2 != 0) {
+            MI_CpuCopy8(buffer2 + pos, sRequestPacket->data, chunkLen);
         }
-        data_ov123_020e4790->pos = data_ov123_020e4790->pos + n;
+        sServer->pos += chunkLen;
         WifiSetupRequest_SendPacket();
     }
-    OS_UnlockMutex(data_ov123_020e4790->mutex);
+    OS_UnlockMutex(sServer->requestMutex);
 }

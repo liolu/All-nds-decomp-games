@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-M2C_UNK OSi_DoUnlockByWord(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+s32 OSi_DoUnlockByWord(s32, s32, s32, s32);
 
-void OS_UnlockByWord(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2) {
-    OSi_DoUnlockByWord(arg0, arg1, arg2, 0);
+void OS_UnlockByWord(s32 lockId, s32 lockWord, s32 ctrlFunc) {
+    OSi_DoUnlockByWord(lockId, lockWord, ctrlFunc, 0);
 }

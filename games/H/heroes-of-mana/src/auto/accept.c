@@ -4,11 +4,11 @@
 s32 SOC_Accept(void *);
 void CheckRcode(s32, s32);
 
-void accept(void *arg0, u8 *arg1, s32 *arg2) {
-    s32 r;
+void accept(void *socket, u8 *address, s32 *addressLength) {
+    s32 result;
 
-    *arg1 = (u8) *arg2;
-    r     = SOC_Accept(arg0);
-    *arg2 = (s32) *arg1;
-    CheckRcode(r, -1);
+    *address       = (u8) *addressLength;
+    result         = SOC_Accept(socket);
+    *addressLength = *address;
+    CheckRcode(result, -1);
 }

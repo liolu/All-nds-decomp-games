@@ -15,26 +15,26 @@ u32 strlen(char *);
 void strncpy(char *, char *, int);
 char *strstr(char *, void *);
 s16 atol(char *);
-extern char data_ov123_020d7ac4[];
-extern char data_ov123_020d7acc[];
-extern char data_ov123_020d7ad8[];
-extern char data_ov123_020d7adc[];
-s32 DWCi_Http_ParseUrl(S *s, char *arg1) {
+extern char kDwcHttpScheme[];
+extern char kDwcHttpsScheme[];
+extern char kDwcColon[];
+extern char kDwcSlash[];
+s32 DWCi_Http_ParseUrl(S *s, char *url) {
     char *a = 0;
     char *t;
-    if (strlen(arg1) >= 0x100U) {
+    if (strlen(url) >= 0x100U) {
         return 0;
     }
-    strncpy(s->buf, arg1, 0x100);
-    if (strlen(arg1) != strlen(s->buf)) {
+    strncpy(s->buf, url, 0x100);
+    if (strlen(url) != strlen(s->buf)) {
         return 0;
     }
-    if (strstr(s->buf, data_ov123_020d7ac4) != 0) {
+    if (strstr(s->buf, kDwcHttpScheme) != 0) {
         s->p    = s->buf + 7;
         s->kind = 0;
         s->port = 0x50;
     } else {
-        t = strstr(s->buf, data_ov123_020d7acc);
+        t = strstr(s->buf, kDwcHttpsScheme);
         if (t == 0) {
             return 0;
         }
@@ -42,12 +42,12 @@ s32 DWCi_Http_ParseUrl(S *s, char *arg1) {
         s->kind = 1;
         s->port = 0x1BB;
     }
-    t = strstr(s->p, data_ov123_020d7ad8);
+    t = strstr(s->p, kDwcColon);
     if (t != 0) {
         *t = 0;
         a  = t + 1;
     }
-    t = strstr(s->p, data_ov123_020d7adc);
+    t = strstr(s->p, kDwcSlash);
     if (t == 0) {
         s->q = 0;
     } else {

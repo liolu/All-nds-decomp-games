@@ -31,16 +31,16 @@ s32 DWCi_ProcessMatchSynTimeout(void) {
                         return 0;
                     }
                 } else {
-                    u8 *g    = DWCi_GetMatchWork();
-                    g[0x1AD] = g[0x1AD] + 1;
+                    u8 *g = DWCi_GetMatchWork();
+                    g[0x1AD] += 1;
                     DWCi_SendMatchSynPacket(DWCi_GetMatchWork()[0x2D0], 3);
                 }
             }
             break;
         case 16:
             if (t > 0x1770) {
-                u8 *g    = DWCi_GetMatchWork();
-                g[0x1AB] = g[0x1AB] + 1;
+                u8 *g = DWCi_GetMatchWork();
+                g[0x1AB] += 1;
                 if (DWCi_GetMatchWork()[0x1AB] > 5) {
                     if (DWCi_GetMatchWork()[0x15] == 0 || DWCi_GetMatchWork()[0x15] == 1) {
                         DWCi_CloseAllConnectionsByTimeout();

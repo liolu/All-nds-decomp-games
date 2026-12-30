@@ -1,4 +1,5 @@
 /* compiler: 1.2/sp3 */
+#include "hwregs.h"
 #include "m2c.h"
 
 typedef struct {
@@ -21,8 +22,8 @@ typedef struct {
     u8 f54;
 } G;
 
-extern G *data_ov123_020e4654;
-extern u8 data_ov123_020e464c;
+extern G *sApList;
+extern u8 sApListCursor;
 extern void WifiSetupMethodMenu_Init(void);
 extern void WifiSetupApScanScreen_Init(void);
 extern void WifiSetupTextEntry_Init(void);
@@ -60,39 +61,39 @@ void WifiSetupListScreen_End(void) {
     if (WifiSetupButtonBar_IsNotClosing() == 0) {
         return;
     }
-    WifiSetupTask_Destroy(1, data_ov123_020e4654->f3c);
+    WifiSetupTask_Destroy(1, sApList->f3c);
     for (i = 0; i < 5; i++) {
-        if (data_ov123_020e4654->a[i] != 0) {
-            DWCi_OBJlDelete(data_ov123_020e4654->a[i]);
+        if (sApList->a[i] != 0) {
+            DWCi_OBJlDelete(sApList->a[i]);
         }
-        if (data_ov123_020e4654->b[i] != 0) {
-            DWCi_OBJlDelete(data_ov123_020e4654->b[i]);
+        if (sApList->b[i] != 0) {
+            DWCi_OBJlDelete(sApList->b[i]);
         }
     }
-    DWCi_FNTlDeleteBg(data_ov123_020e4654->fc);
+    DWCi_FNTlDeleteBg(sApList->fc);
     WifiSetupScrollBar_Destroy();
     WifiSetupCursor_Hide();
     WifiSetupMessage_Hide();
     WifiSetupScreenMap_Free();
-    DWCi_ARClRelease(data_ov123_020e4654->f4);
-    DWCi_ARClRelease(data_ov123_020e4654->f8);
+    DWCi_ARClRelease(sApList->f4);
+    DWCi_ARClRelease(sApList->f8);
     DWCi_GXlInvisible(1, 1);
     DWCi_GXlInvisible(0, 0x1D);
-    *(volatile s32 *) 0x04000010 = 0;
-    *(volatile s32 *) 0x04000018 = 0;
-    if (data_ov123_020e4654->f54 == 0) {
+    *(volatile s32 *) REG_BG0OFS_ADDR = 0;
+    *(volatile s32 *) REG_BG2OFS_ADDR = 0;
+    if (sApList->f54 == 0) {
         WifiSetupApScan_Free();
         WifiSetupNet_LoadEdit(WifiSetupConnections_GetEdit()[0xF4]);
         WifiSetupApp_SetTransition(2, 0);
         WifiSetupApp_SetStateFunc((void *) WifiSetupMethodMenu_Init);
-    } else if (data_ov123_020e464c == 4) {
+    } else if (sApListCursor == 4) {
         WifiSetupApScan_Free();
         WifiSetupApp_SetTransition(0, 1);
         WifiSetupApp_SetStateFunc((void *) WifiSetupApScanScreen_Init);
     } else {
-        WifiSetupNet_SetSsid(&data_ov123_020e4654->units[data_ov123_020e4654->f52]);
+        WifiSetupNet_SetSsid(&sApList->units[sApList->f52]);
         WifiSetupApp_SetTransition(0, 0);
-        if (data_ov123_020e4654->units[data_ov123_020e4654->f52].f28 != 0) {
+        if (sApList->units[sApList->f52].f28 != 0) {
             WifiSetupApp_SetTransition(0, 1);
             WifiSetupApp_SetScreenArgs(1, 1);
             WifiSetupApp_SetStateFunc((void *) WifiSetupTextEntry_Init);
@@ -102,5 +103,5 @@ void WifiSetupListScreen_End(void) {
             WifiSetupApp_SetStateFunc((void *) WifiSetupTestPrompt_Init);
         }
     }
-    DWCi_HEAPlFree_(&data_ov123_020e4654);
+    DWCi_HEAPlFree_(&sApList);
 }

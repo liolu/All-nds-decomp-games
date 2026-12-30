@@ -1,30 +1,18 @@
 #include "m2c.h"
+#include "ov111_state.h"
 
-typedef struct {
-    u32 lo;
-    u16 hi;
-    u16 pad;
-} Entry;
+extern WorldMapWork sWorldMapWork;
 
-typedef struct {
-    u32 hdr[4];
-    Entry table[128];
-    u32 count : 8;
-    u32 rest : 24;
-} D;
-
-extern D data_ov111_020e7774;
-
-void WorldMap_AddOamEntry(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
-    Entry *e;
+void WorldMap_AddOamEntry(s32 x, s32 y, s32 paletteNo, s32 charNo, s32 effect, s32 shape, s32 priority, s32 objMode) {
+    WorldMapOamEntry *e;
     u32 idx;
 
-    idx = data_ov111_020e7774.count;
+    idx = sWorldMapWork.count;
     if (idx >= 0x80) {
         return;
     }
-    e     = &data_ov111_020e7774.table[idx];
-    e->lo = arg4 | (arg5 | ((arg1 & 0xFF) | (arg7 << 10)) | ((u32) (arg0 & 0x1FF) << 16));
-    e->hi = arg3 | (arg6 << 10) | (arg2 << 12);
-    data_ov111_020e7774.count++;
+    e         = &sWorldMapWork.oam[idx];
+    e->attr01 = effect | (shape | ((y & 0xFF) | (objMode << 10)) | ((u32) (x & 0x1FF) << 16));
+    e->attr2  = charNo | (priority << 10) | (paletteNo << 12);
+    sWorldMapWork.count++;
 }

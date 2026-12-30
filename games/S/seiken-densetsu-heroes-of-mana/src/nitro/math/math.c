@@ -1,14 +1,14 @@
 #include "m2c.h"
 
-u8 MATH_CountPopulation(u32 arg0) {
-    u32 temp_r0;
-    u32 temp_r0_2;
-    u32 temp_r0_3;
-    u32 temp_r1;
+u8 MATH_CountPopulation(u32 x) {
+    u32 count;
+    u32 pairs;
+    u32 bytes;
+    u32 nibbles;
 
-    temp_r0_2 = arg0 - (0x55555555 & (arg0 >> 1));
-    temp_r1   = (temp_r0_2 & 0x33333333) + (0x33333333 & (temp_r0_2 >> 2));
-    temp_r0_3 = (temp_r1 + (temp_r1 >> 4)) & 0x0F0F0F0F;
-    temp_r0   = temp_r0_3 + (temp_r0_3 >> 8);
-    return (u8) (temp_r0 + (temp_r0 >> 0x10));
+    pairs   = x - (0x55555555 & (x >> 1));
+    nibbles = (pairs & 0x33333333) + (0x33333333 & (pairs >> 2));
+    bytes   = (nibbles + (nibbles >> 4)) & 0x0F0F0F0F;
+    count   = bytes + (bytes >> 8);
+    return (u8) (count + (count >> 0x10));
 }

@@ -1,5 +1,4 @@
 /* compiler: 1.2/sp2p3 */
-/* near start: 35 diffs with profile "1.2/sp2p3" */
 #include "m2c.h"
 
 extern void MI_CpuFill8(void *, s32, s32);
@@ -8,8 +7,8 @@ extern s32 count_digits(u16 *, s32);
 extern void CPSi_big_sqr(u16 *, u16 *, s32);
 extern void CPSi_big_div(s32, u16 *, s32, u16 *, s32, u16 *);
 extern void CPSi_big_mult(u16 *, u16 *, u16 *, s32);
-extern void *(*data_ov123_020df1c4)(s32);
-extern void (*data_ov123_020df1f0)(void *);
+extern void *(*sCpsAlloc)(s32);
+extern void (*sCpsFree)(void *);
 
 void CPSi_big_power(u16 *out, u16 *base, u16 *exp, s32 n, s32 arg) {
     u16 *tmp;
@@ -19,7 +18,7 @@ void CPSi_big_power(u16 *out, u16 *base, u16 *exp, s32 n, s32 arg) {
     s32 m;
     s32 sz;
 
-    tmp = data_ov123_020df1c4(n * 8);
+    tmp = sCpsAlloc(n * 8);
     if (tmp == 0) {
         return;
     }
@@ -53,5 +52,5 @@ void CPSi_big_power(u16 *out, u16 *base, u16 *exp, s32 n, s32 arg) {
             i++;
         } while ((u32) i < (u32) end);
     }
-    data_ov123_020df1f0(tmp);
+    sCpsFree(tmp);
 }

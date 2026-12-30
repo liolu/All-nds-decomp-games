@@ -1,8 +1,8 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-M2C_UNK GetRnd(s32);                   /* extern */
+s32 GetRnd(s32);
 
-void CalRnd(M2C_UNK arg0) {
-    GetRnd(arg0);
+void CalRnd(s32 unused) {
+    GetRnd(unused);
 }

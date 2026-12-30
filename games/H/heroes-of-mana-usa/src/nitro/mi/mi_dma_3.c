@@ -1,27 +1,27 @@
 #include "m2c.h"
 
-M2C_UNK OS_Terminate();
+s32 OS_Terminate();
 
-void MIi_CheckDma0SourceAddress(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s32 var_r1;
-    u32 temp_ip;
-    u32 temp_r0;
+void MIi_CheckDma0SourceAddress(s32 dmaNo, s32 src, s32 size, s32 dir) {
+    s32 addr;
+    u32 startRegion;
+    u32 endRegion;
 
-    var_r1 = arg1;
-    if (arg0 != 0) {
+    addr = src;
+    if (dmaNo != 0) {
         return;
     }
-    temp_ip = var_r1 & 0xFF000000;
-    switch (arg3) {
+    startRegion = addr & 0xFF000000;
+    switch (dir) {
         case 0x800000:
-            var_r1 -= arg2;
+            addr -= size;
             break;
         case 0x0:
-            var_r1 += arg2;
+            addr += size;
             break;
     }
-    temp_r0 = var_r1 & 0xFF000000;
-    if ((temp_ip != 0x04000000) && (temp_ip < 0x08000000U) && (temp_r0 != 0x04000000) && (temp_r0 < 0x08000000U)) {
+    endRegion = addr & 0xFF000000;
+    if ((startRegion != 0x04000000) && (startRegion < 0x08000000U) && (endRegion != 0x04000000) && (endRegion < 0x08000000U)) {
         return;
     }
     OS_Terminate();

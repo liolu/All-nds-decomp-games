@@ -14,21 +14,21 @@ typedef struct {
     u32 w[0x95];
 } Blk254;
 
-extern s32 data_ov123_020de50c;
-extern s32 data_ov123_020de528;
-extern u32 data_ov123_020d8df0;
-extern u8 data_ov123_020de59c[];
-extern u8 data_ov123_020df224[];
-extern u8 data_ov123_020de540[];
-extern s32 data_ov123_020de504;
-extern u8 data_ov123_020dea24[];
-extern u8 data_ov123_020de5c4[];
-extern u8 data_ov123_020de5cc[];
-extern s32 data_ov123_020de524;
-extern Blk254 data_ov123_020de7d0;
-extern s8 data_ov123_020de8d0[];
+extern s32 sSessionState;
+extern s32 sSimpleStartStatus;
+extern u32 sSimpleStartDeadline;
+extern u8 sSessionSettingsBuf[];
+extern u8 sSessionRecvBuf[];
+extern u8 sVersionString[];
+extern s32 sSessionPacketLen;
+extern u8 sRecordList[];
+extern u8 sSessionReplyBuf[];
+extern u8 sSessionAckData[];
+extern s32 sSessionPayload;
+extern Blk254 sParsedSettings;
+extern s8 sReceivedSettings[];
 extern u8 data_ov123_020de4f0;
-extern s32 data_ov123_020de500;
+extern s32 sSimpleStartCancel;
 
 void OS_Sleep(u32 arg0);
 s32 WifiSetup_FindSetupAccessPoint(void);
@@ -55,9 +55,9 @@ s32 WifiSetup_StoreSimpleStartResult(void);
 s32 memcmp(const void *, const void *, s32);
 void WifiSetup_FormatMacAddress(char *, u8 *);
 void WifiSetup_GetOwnMacAddress(u8 *);
-extern s32 data_ov123_020d8de8;
+extern s32 sSendMacPair;
 extern u8 data_ov123_020d8eac[];
-extern u8 data_ov123_020de574[];
+extern u8 sMyMacForSetup[];
 extern u8 data_ov123_020de57c[];
 
 #endif

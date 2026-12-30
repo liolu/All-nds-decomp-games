@@ -1,10 +1,10 @@
 #include "m2c.h"
 
-M2C_UNK SceneEventData_Construct();                      /* extern */
-extern M2C_UNK data_ov004_020cf52c;
+s32 SceneEventData_Construct();
+extern M2C_UNK gSoundEventDataVtable;
 
-M2C_UNK **SoundEventData_ConstructLocal(M2C_UNK **arg0) {
+s32 **SoundEventData_ConstructLocal(s32 **self) {
     SceneEventData_Construct();
-    *arg0 = &data_ov004_020cf52c;
-    return arg0;
+    *self = &gSoundEventDataVtable;
+    return self;
 }

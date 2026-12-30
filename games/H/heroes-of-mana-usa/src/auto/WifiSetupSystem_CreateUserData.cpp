@@ -4,11 +4,11 @@ struct VC0 {
     virtual void f1();
     virtual void f2();
     virtual void f3();
-    virtual M2C_UNK f4();
+    virtual s32 f4();
 };
 
-extern "C" void *data_ov123_020e47c8;
+extern "C" void *sWifiSystem;
 
 extern "C" void WifiSetupSystem_CreateUserData(void) {
-    ((VC0 *) ((u8 *) data_ov123_020e47c8 + 0xEFC))->f4();
+    ((VC0 *) ((u8 *) sWifiSystem + 0xEFC))->f4();
 }

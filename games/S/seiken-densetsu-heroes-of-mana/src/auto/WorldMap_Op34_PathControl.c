@@ -1,62 +1,52 @@
 #include "m2c.h"
-
-typedef struct {
-    s32 x;
-    s32 y;
-    s32 z;
-    u8 pad0c[0x1C - 0x0C];
-    u16 ang;
-    u8 pad1e[0x28 - 0x1E];
-    u8 *prog;
-    u8 pad2c[0x50C - 0x2C];
-    u16 pc;
-} Efc;
+#include "ov111_state.h"
 
 s64 _dflt(s32);
 s32 WorldMap_ReadScriptOperand(s32);
 void WorldMap_SetSplinePoint(s32, s64, s64, s64, s32);
 void WorldMap_BuildSpline3D(void *);
 
-extern Efc *data_ov111_020eccd8;
-extern s16 data_02032b88[];
-extern s32 data_ov111_020eccdc[];
-extern u8 data_ov111_020e8b9c[];
-extern u8 data_ov111_020e8398[];
-extern u8 data_ov111_020e8ba8[];
+extern WorldMapScriptActor *sWorldMapScript;
+extern s16 FX_SinCosTable_[];
+extern s32 sWorldMapPathKeyCounts[];
+extern u8 sWorldMapPathTimes[];
+extern u8 sWorldMapPaths[];
+extern u8 sWorldMapPathPointCounts[];
 extern u8 data_ov111_020e8bac[];
 
 void WorldMap_Op34_PathControl(void) {
-    s32 r6;
-    Efc *e;
-    Efc *f;
-    s32 idx;
-    s32 off;
+    s32 pathNo;
+    WorldMapScriptActor *actor;
+    WorldMapScriptActor *current;
+    s32 angleIdx;
+    s32 pathOffset;
 
-    r6 = WorldMap_ReadScriptOperand(2);
-    e  = data_ov111_020eccd8;
-    switch (e->prog[e->pc + 1]) {
+    pathNo = WorldMap_ReadScriptOperand(2);
+    actor  = sWorldMapScript;
+    switch (actor->code[actor->posSigned + 1]) {
         case 2:
-            WorldMap_SetSplinePoint(r6, _dflt(e->x), _dflt(e->y), _dflt(e->z), 0);
-            f   = data_ov111_020eccd8;
-            idx = ((s32) (u16) (f->ang + 0x8000) >> 4) * 2;
-            WorldMap_SetSplinePoint(r6, _dflt(f->x + ((*(s16 *) ((u8 *) data_02032b88 + idx * 2) * 0x5000) >> 12)),
-                                    _dflt(f->y),
-                                    _dflt(f->z + ((*(s16 *) ((u8 *) data_02032b88 + (idx + 1) * 2) * 0x5000) >> 12)), 1);
-            data_ov111_020eccdc[r6]              = 2;
-            off                                  = r6 * 0x820;
-            *(s64 *) (data_ov111_020e8b9c + off) = 0;
+            WorldMap_SetSplinePoint(pathNo, _dflt(actor->x), _dflt(actor->y), _dflt(actor->z), 0);
+            current  = sWorldMapScript;
+            angleIdx = ((s32) (u16) (current->ang + 0x8000) >> 4) * 2;
+            WorldMap_SetSplinePoint(
+                pathNo, _dflt(current->x + ((*(s16 *) ((u8 *) FX_SinCosTable_ + angleIdx * 2) * 0x5000) >> 12)),
+                _dflt(current->y),
+                _dflt(current->z + ((*(s16 *) ((u8 *) FX_SinCosTable_ + (angleIdx + 1) * 2) * 0x5000) >> 12)), 1);
+            sWorldMapPathKeyCounts[pathNo]             = 2;
+            pathOffset                                 = pathNo * 0x820;
+            *(s64 *) (sWorldMapPathTimes + pathOffset) = 0;
             break;
         case 0:
-            off                                  = r6 * 0x820;
-            data_ov111_020eccdc[r6]              = 0;
-            *(s64 *) (data_ov111_020e8b9c + off) = 0;
+            pathOffset                                 = pathNo * 0x820;
+            sWorldMapPathKeyCounts[pathNo]             = 0;
+            *(s64 *) (sWorldMapPathTimes + pathOffset) = 0;
             break;
         case 1:
-            off                                  = r6 * 0x820;
-            *(s32 *) (data_ov111_020e8ba8 + off) = data_ov111_020eccdc[r6];
-            WorldMap_BuildSpline3D(data_ov111_020e8398 + off);
-            *(s32 *) (data_ov111_020e8bac + off) = 0;
+            pathOffset                                       = pathNo * 0x820;
+            *(s32 *) (sWorldMapPathPointCounts + pathOffset) = sWorldMapPathKeyCounts[pathNo];
+            WorldMap_BuildSpline3D(sWorldMapPaths + pathOffset);
+            *(s32 *) (data_ov111_020e8bac + pathOffset) = 0;
             break;
     }
-    data_ov111_020eccd8->pc += 4;
+    sWorldMapScript->posSigned += 4;
 }

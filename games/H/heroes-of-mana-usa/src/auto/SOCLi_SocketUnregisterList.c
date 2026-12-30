@@ -1,13 +1,13 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-s32 *SOCLi_SocketGetNextPtr();                         /* extern */
+s32 *SOCLi_SocketGetNextPtr();
 
-void SOCLi_SocketUnregisterList(void *arg0, void *arg1) {
-    s32 *temp_r0;
+void SOCLi_SocketUnregisterList(void *list, void *socket) {
+    s32 *prevNext;
 
-    temp_r0 = SOCLi_SocketGetNextPtr();
-    if (temp_r0 != NULL) {
-        *temp_r0 = M2C_FIELD(arg1, s32 *, 0x7C);
+    prevNext = SOCLi_SocketGetNextPtr();
+    if (prevNext != NULL) {
+        *prevNext = M2C_FIELD(socket, s32 *, 0x7C);
     }
 }

@@ -3,4 +3,4 @@
 
 extern u8 data_ov123_020d771c[];
 
-u32 data_ov123_020d76dc[1] = {(u32) &data_ov123_020d771c};
+u32 sShopSsidXorKey2[1] = {(u32) &data_ov123_020d771c};

@@ -1,12 +1,12 @@
 #include "m2c.h"
 
-M2C_UNK GX_SetBankForBG(M2C_UNK);                   /* extern */
-M2C_UNK Wireless_ClearVideo();                      /* extern */
-M2C_UNK Wireless_FreeBuffers();                      /* extern */
-extern s32 data_ov000_02051540;
+s32 GX_SetBankForBG(s32);
+s32 Wireless_ClearVideo();
+s32 Wireless_FreeBuffers();
+extern s32 gWirelessActive;
 
 void Wireless_Shutdown(void) {
-    data_ov000_02051540 = 0;
+    gWirelessActive = 0;
     Wireless_FreeBuffers();
     Wireless_ClearVideo();
     GX_SetBankForBG(1);

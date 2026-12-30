@@ -1,15 +1,15 @@
+#include "game_state.h"
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-extern void *data_ov000_0204d468;
-
-void SceneCamera_RestoreSceneState(void *arg0) {
-    M2C_FIELD(data_ov000_0204d468, s32 *, 0x1E0) = (s32) M2C_FIELD(arg0, s32 *, 0x1C);
-    M2C_FIELD(data_ov000_0204d468, s32 *, 0x20C) = (s32) M2C_FIELD(arg0, s32 *, 0x1C);
-    M2C_FIELD(data_ov000_0204d468, s32 *, 0x210) = 1;
-    M2C_FIELD(data_ov000_0204d468, s32 *, 0x1E4) = (s32) M2C_FIELD(arg0, s32 *, 0x24);
-    M2C_FIELD(data_ov000_0204d468, s32 *, 0x214) = (s32) M2C_FIELD(arg0, s32 *, 0x24);
-    M2C_FIELD(data_ov000_0204d468, s32 *, 0x218) = 1;
-    M2C_FIELD(data_ov000_0204d468, s32 *, 0x1E8) = (s32) M2C_FIELD(arg0, s32 *, 0x2C);
-    M2C_FIELD(data_ov000_0204d468, s32 *, 0x21C) = (s32) M2C_FIELD(arg0, s32 *, 0x2C);
-    M2C_FIELD(data_ov000_0204d468, s32 *, 0x220) = 1;
+void SceneCamera_RestoreSceneState(SceneCamera *self) {
+    gBattle->cameraYaw      = self->unk_1C;
+    gBattle->yawTarget      = self->unk_1C;
+    gBattle->yawFrames      = 1;
+    gBattle->cameraPitch    = self->unk_24;
+    gBattle->pitchTarget    = self->unk_24;
+    gBattle->pitchFrames    = 1;
+    gBattle->cameraDistance = self->unk_2C;
+    gBattle->distanceTarget = self->unk_2C;
+    gBattle->distanceFrames = 1;
 }

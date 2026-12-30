@@ -1,26 +1,26 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
-typedef struct Obj {
+typedef struct ComObj {
     u8 pad[0xc];
-    u32 f0 : 25;
-    u32 flag : 1;
-    u32 f1 : 6;
+    u32 unk_C_0 : 25;
+    u32 disabled : 1;
+    u32 unk_C_26 : 6;
     u8 pad1[0x60];
-    u16 no;
+    u16 comNo;
     u8 pad2[0xa];
-    struct Obj *child;
-} Obj;
-void ChangeComObjOneByFuncAndNo(Obj **pp, s32 no, void (*fn)(Obj *)) {
-    Obj *o = *pp;
-    if (o != 0) {
-        if (o->child != 0) {
-            ChangeComObjOneByFuncAndNo(&o->child, no, fn);
+    struct ComObj *next;
+} ComObj;
+void ChangeComObjOneByFuncAndNo(ComObj **link, s32 comNo, void (*func)(ComObj *)) {
+    ComObj *obj = *link;
+    if (obj != 0) {
+        if (obj->next != 0) {
+            ChangeComObjOneByFuncAndNo(&obj->next, comNo, func);
         }
         {
-            s32 n = (*pp)->no;
-            if (n == no) {
-                if (!(*pp)->flag) {
-                    fn(*pp);
+            s32 objNo = (*link)->comNo;
+            if (objNo == comNo) {
+                if (!(*link)->disabled) {
+                    func(*link);
                 }
             }
         }

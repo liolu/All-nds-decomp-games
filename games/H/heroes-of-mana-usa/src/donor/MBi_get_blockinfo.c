@@ -26,8 +26,8 @@ typedef struct MbSegmentInfo {
     u32 rsv : 31;
 } MbSegmentInfo;
 typedef struct {
-    u32 seg_src_offset[(3)];
-    u16 seg_head_blockno[(3)];
+    u32 seg_src_offset[3];
+    u16 seg_head_blockno[3];
     u16 block_num;
 } MB_BlockInfoTable;
 typedef struct {
@@ -42,8 +42,8 @@ static inline MbSegmentInfo *MBi_GetSegmentInfo(MbDownloadFileInfoHeader *mdfi, 
 }
 extern BOOL MBi_get_blockinfo(MB_BlockInfo *bi, MB_BlockInfoTable *table, u32 block, MbDownloadFileInfoHeader *mdfi);
 typedef struct MB_CommCommonWork {
-    u32 sendbuf[(0x400) / sizeof(u32)] __attribute__((aligned(32)));
-    u32 recvbuf[(0x80) * 15 * 2 / sizeof(u32)] __attribute__((aligned(32)));
+    u32 sendbuf[0x400 / sizeof(u32)] __attribute__((aligned(32)));
+    u32 recvbuf[0x80 * 15 * 2 / sizeof(u32)] __attribute__((aligned(32)));
     MBUserInfo user;
     u16 isMbInitialized;
     int block_size_max;
@@ -60,7 +60,7 @@ BOOL MBi_get_blockinfo(MB_BlockInfo *bi, MB_BlockInfoTable *table, u32 block, Mb
         return 0;
     }
 
-    for (i = (3) - 1; i >= 0; i--) {
+    for (i = 3 - 1; i >= 0; i--) {
         if (block >= table->seg_head_blockno[i]) {
             break;
         }
@@ -78,11 +78,11 @@ BOOL MBi_get_blockinfo(MB_BlockInfo *bi, MB_BlockInfoTable *table, u32 block, Mb
         bi->size          = si->size - block_adr_offset;
 
         if (bi->size > mbc->block_size_max) {
-            bi->size = (u32) mbc->block_size_max;
+            bi->size = mbc->block_size_max;
         }
 
-        bi->offset        = (u32) (block_adr_offset + table->seg_src_offset[i]);
-        bi->child_address = (u32) (block_adr_offset + (u32) (si->recv_addr));
+        bi->offset        = block_adr_offset + table->seg_src_offset[i];
+        bi->child_address = block_adr_offset + (u32) (si->recv_addr);
         bi->segment_no    = (u8) i;
     }
 

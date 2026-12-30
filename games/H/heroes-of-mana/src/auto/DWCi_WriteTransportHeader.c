@@ -1,10 +1,10 @@
 #include "m2c.h"
 
-M2C_UNK strncpy(s32, M2C_UNK *, M2C_UNK);     /* extern */
-extern M2C_UNK data_ov123_020dd4c0;
+s32 strncpy(s32, s32 *, s32);
+extern M2C_UNK kDwcTransportMagic;
 
-void DWCi_WriteTransportHeader(void *arg0, s16 arg1, s32 arg2) {
-    strncpy(arg0 + 6, &data_ov123_020dd4c0, 2);
-    M2C_FIELD(arg0, s16 *, 4) = arg1;
-    M2C_FIELD(arg0, s32 *, 0) = arg2;
+void DWCi_WriteTransportHeader(void *header, s16 type, s32 size) {
+    strncpy(header + 6, &kDwcTransportMagic, 2);
+    M2C_FIELD(header, s16 *, 4) = type;
+    M2C_FIELD(header, s32 *, 0) = size;
 }

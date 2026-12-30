@@ -1,16 +1,15 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-u32 SOCL_InetAtoH();                          /* extern */
+u32 SOCL_InetAtoH();
 
-s32 SOC_InetAtoN(void *arg0, s32 *arg1) {
-    u32 temp_r0;
+s32 SOC_InetAtoN(void *str, s32 *addrOut) {
+    u32 addr;
 
-    temp_r0 = SOCL_InetAtoH();
-    if (temp_r0 == 0) {
+    addr = SOCL_InetAtoH();
+    if (addr == 0) {
         return 0;
     }
-    *arg1 = ((temp_r0 << 0x18) & 0xFF000000) |
-            (((temp_r0 << 8) & 0xFF0000) | ((u8) (temp_r0 >> 0x18) | ((temp_r0 >> 8) & 0xFF00)));
+    *addrOut = ((addr << 0x18) & 0xFF000000) | (((addr << 8) & 0xFF0000) | ((u8) (addr >> 0x18) | ((addr >> 8) & 0xFF00)));
     return 1;
 }

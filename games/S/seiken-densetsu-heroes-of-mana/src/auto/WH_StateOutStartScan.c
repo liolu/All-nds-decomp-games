@@ -29,13 +29,13 @@ typedef struct {
     u32 ggid;
 } WHCtx;
 
-extern WHCtx data_ov003_020b22e0;
-extern u8 data_ov003_020b23c0[];
-extern const char data_ov003_020aa2e8[];
-extern const char data_ov003_020aa320[];
-extern const char data_ov003_020aa338[];
-extern const char data_ov003_020aa350[];
-extern const char data_ov003_020aa364[];
+extern WHCtx gWhWork;
+extern u8 sBssDesc[];
+extern const char sFmtScanMac[];
+extern const char sMsgPictochatParent[];
+extern const char sMsgNotMyGgid[];
+extern const char sMsgNotReceiveEntry[];
+extern const char sMsgParentFind[];
 
 void WH_SetError(s32);
 void WH_ChangeSysState(s32);
@@ -52,8 +52,8 @@ void WH_StateOutStartScan(ScanCb *cb) {
         WH_ChangeSysState(9);
         return;
     }
-    if (data_ov003_020b22e0.sysState != 2) {
-        data_ov003_020b22e0.endReq = 0;
+    if (gWhWork.sysState != 2) {
+        gWhWork.endReq = 0;
         if (!WH_StateInEndScan()) {
             WH_ChangeSysState(9);
         }
@@ -65,17 +65,16 @@ void WH_StateOutStartScan(ScanCb *cb) {
         case 4:
             break;
         case 5:
-            if (*(u32 *) &data_ov003_020b22e0.trace != 0) {
-                data_ov003_020b22e0.trace(data_ov003_020aa2e8, cb->mac[0], cb->mac[1], cb->mac[2], cb->mac[3], cb->mac[4],
-                                          cb->mac[5]);
+            if (*(u32 *) &gWhWork.trace != 0) {
+                gWhWork.trace(sFmtScanMac, cb->mac[0], cb->mac[1], cb->mac[2], cb->mac[3], cb->mac[4], cb->mac[5]);
             }
-            DC_InvalidateRange(data_ov003_020b23c0, 0xc0);
-            if (data_ov003_020b22e0.agbCheck != 0 && CTRDGi_IsAgbCartridge(data_ov003_020b23c0)) {
-                if (data_ov003_020b22e0.trace != NULL) {
-                    data_ov003_020b22e0.trace(data_ov003_020aa320);
+            DC_InvalidateRange(sBssDesc, 0xc0);
+            if (gWhWork.agbCheck != 0 && CTRDGi_IsAgbCartridge(sBssDesc)) {
+                if (gWhWork.trace != NULL) {
+                    gWhWork.trace(sMsgPictochatParent);
                 }
-                if (data_ov003_020b22e0.found != NULL) {
-                    data_ov003_020b22e0.found(data_ov003_020b23c0);
+                if (gWhWork.found != NULL) {
+                    gWhWork.found(sBssDesc);
                 }
                 break;
             }
@@ -83,25 +82,25 @@ void WH_StateOutStartScan(ScanCb *cb) {
             if (cb->ssidLen >= 0x10 && cb->ssidMatch == 1) {
                 ok = 1;
             }
-            if (!ok || cb->ggid != data_ov003_020b22e0.ggid) {
-                if (data_ov003_020b22e0.trace != NULL) {
-                    data_ov003_020b22e0.trace(data_ov003_020aa338);
+            if (!ok || cb->ggid != gWhWork.ggid) {
+                if (gWhWork.trace != NULL) {
+                    gWhWork.trace(sMsgNotMyGgid);
                 }
                 break;
             }
             if ((cb->attr & 3) != 1) {
-                if (data_ov003_020b22e0.trace != NULL) {
-                    data_ov003_020b22e0.trace(data_ov003_020aa350);
+                if (gWhWork.trace != NULL) {
+                    gWhWork.trace(sMsgNotReceiveEntry);
                 }
                 break;
             }
-            if (data_ov003_020b22e0.trace != NULL) {
-                data_ov003_020b22e0.trace(data_ov003_020aa364);
+            if (gWhWork.trace != NULL) {
+                gWhWork.trace(sMsgParentFind);
             }
-            if (data_ov003_020b22e0.found != NULL) {
-                data_ov003_020b22e0.found(data_ov003_020b23c0);
+            if (gWhWork.found != NULL) {
+                gWhWork.found(sBssDesc);
             }
-            if (data_ov003_020b22e0.endReq != 0) {
+            if (gWhWork.endReq != 0) {
                 if (!WH_StateInEndScan()) {
                     WH_ChangeSysState(9);
                 }

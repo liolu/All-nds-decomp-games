@@ -1,15 +1,15 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-M2C_UNK OS_FreeToHeap(M2C_UNK, M2C_UNK, M2C_UNK);            /* extern */
-extern void *data_ov000_0204d468;
+s32 OS_FreeToHeap(s32, s32, s32);
 
 void ReleaseHitMarkSt(void) {
-    s32 temp_r2;
-    temp_r2 = M2C_FIELD(data_ov000_0204d468, s32 *, 0x24C);
-    if (temp_r2 != 0) {
-        OS_FreeToHeap(0, -1, temp_r2);
-        M2C_FIELD(data_ov000_0204d468, s32 *, 0x24C) = 0;
+    s32 hitMark;
+    hitMark = gBattle->hitMarkModel;
+    if (hitMark != 0) {
+        OS_FreeToHeap(0, -1, hitMark);
+        gBattle->hitMarkModel = 0;
     }
-    M2C_FIELD(data_ov000_0204d468, s32 *, 0x24C) = 0;
+    gBattle->hitMarkModel = 0;
 }

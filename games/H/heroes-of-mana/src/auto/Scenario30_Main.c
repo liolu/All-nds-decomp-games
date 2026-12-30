@@ -1,3 +1,4 @@
+#include "game_state.h"
 #include "m2c.h"
 
 void ReleaseRetryData(void);
@@ -53,36 +54,25 @@ typedef struct {
 typedef struct {
     s32 w[10];
 } Copy10;
-typedef struct {
-    u8 pad0[0x3A];
-    u16 h3a;
-    u8 pad3c[0xD4 - 0x3C];
-    u32 step : 16;
-    u32 stepHi : 16;
-    u8 padD8[0x688];
-    u32 b0 : 1;
-    u32 brest : 31;
-} SceneWork;
-extern SceneWork *data_ov000_02051548;
-extern Copy5 data_ov035_020d1364;
-extern Copy4 data_ov035_020d1354;
-extern Copy2 data_ov035_020d133c;
-extern Copy4 data_ov035_020d1344;
-extern Copy10 data_ov035_020d1378;
+extern Copy5 gScenario30WaitFrameTable;
+extern Copy4 gScenario30UnitXTable;
+extern Copy2 gScenario30EventUnitTable;
+extern Copy4 gScenario30UnitZTable;
+extern Copy10 gScenario30EventUnitTable2;
 void Scenario30_UnlockMemoEntries(void);
 
 void Scenario30_Main(void) {
-    Copy5 A = data_ov035_020d1364;
-    Copy4 B = data_ov035_020d1354;
-    Copy4 D = data_ov035_020d1344;
+    Copy5 A = gScenario30WaitFrameTable;
+    Copy4 B = gScenario30UnitXTable;
+    Copy4 D = gScenario30UnitZTable;
     Copy10 F;
-    Copy10 E = data_ov035_020d1378;
+    Copy10 E = gScenario30EventUnitTable2;
     Copy2 G;
-    Copy2 C = data_ov035_020d133c;
+    Copy2 C = gScenario30EventUnitTable;
     s32 i;
 
     for (;;) {
-        switch (data_ov000_02051548->step) {
+        switch (gBattle->step) {
             default:
                 ReleaseRetryData();
                 Routine_FadeOutAllByCount(0x10);
@@ -395,8 +385,8 @@ void Scenario30_Main(void) {
                 Routine_CameraFree();
                 cameraTargetIconON();
                 HpBar_Status_IconON();
-                data_ov000_02051548->h3a = 6;
-                data_ov000_02051548->b0  = 0;
+                gBattle->nextScenarioNo_u16 = 6;
+                gBattle->scriptAwake        = 0;
                 OS_SleepThread(0);
                 EndScriptRoutine();
                 continue;

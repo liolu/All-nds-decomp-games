@@ -11,10 +11,10 @@ typedef struct Q {
 extern void MI_CpuCopy8(void *, void *, int);
 extern void MI_CpuFill8(void *, int, int);
 extern void WifiSetupNet_CommitEdit(void);
-extern unsigned char *data_ov123_020dfb90;
+extern unsigned char *sNetData;
 
 void WifiSetupNet_StoreAossResult(unsigned char *a) {
-    Q *q = (Q *) (data_ov123_020dfb90 + 0x400);
+    Q *q = (Q *) (sNetData + 0x400);
     MI_CpuFill8(q, 0, 0xEF);
     MI_CpuCopy8(a, q->b + 0xD1, 5);
     MI_CpuCopy8(a + 6, q->b + 0xD6, 5);

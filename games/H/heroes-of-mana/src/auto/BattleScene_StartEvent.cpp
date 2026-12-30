@@ -1,54 +1,54 @@
 #include "m2c.h"
 
-struct VA {
-    virtual void f0();
-    virtual void f1();
-    virtual void f2();
-    virtual void f3();
-    virtual void f4();
-    virtual void f5();
-    virtual s32 f6(void *, s32, s32);
+struct SceneEventData {
+    virtual void vfunc_00();
+    virtual void vfunc_04();
+    virtual void vfunc_08();
+    virtual void vfunc_0C();
+    virtual void vfunc_10();
+    virtual void vfunc_14();
+    virtual s32 CreateEvent(void *, s32, s32);
 };
 
-struct Self {
-    u8 pad[0x44];
-    s32 cap;
-    s32 cnt;
-    s32 *data;
+struct BattleScene {
+    u8 unk_00[0x44];
+    s32 activeCapacity;
+    s32 count;
+    s32 *activeEvents;
 };
 
 extern "C" void *MSL_OperatorNewArray(s32);
 extern "C" void MSL_OperatorDeleteArray(void *);
-extern "C" void BattleScene_StartEventsOnStart(Self *, s32);
+extern "C" void BattleScene_StartEventsOnStart(BattleScene *, s32);
 
-extern "C" void BattleScene_StartEvent(Self *self, VA *obj, s32 a2, s32 a3) {
-    s32 r;
-    s32 *nar;
+extern "C" void BattleScene_StartEvent(BattleScene *scene, SceneEventData *eventData, s32 flag, s32 arg) {
+    s32 event;
+    s32 *newEvents;
     s32 *dst;
     s32 *src;
-    s32 cnt;
+    s32 count;
     s32 i;
     s32 need;
-    s32 n;
+    s32 newCapacity;
 
-    r    = obj->f6(self, a2, a3);
-    need = self->cnt + 1;
-    if (self->cap < need) {
-        n = self->cap + (self->cap >> 1);
-        if (n <= need) {
-            n = need;
+    event = eventData->CreateEvent(scene, flag, arg);
+    need  = scene->count + 1;
+    if (scene->activeCapacity < need) {
+        newCapacity = scene->activeCapacity + (scene->activeCapacity >> 1);
+        if (newCapacity <= need) {
+            newCapacity = need;
         }
-        nar = (s32 *) MSL_OperatorNewArray(n << 2);
-        cnt = self->cnt;
-        dst = nar;
-        src = self->data;
-        for (i = 0; i < cnt; i++) {
+        newEvents = (s32 *) MSL_OperatorNewArray(newCapacity << 2);
+        count     = scene->count;
+        dst       = newEvents;
+        src       = scene->activeEvents;
+        for (i = 0; i < count; i++) {
             *dst++ = *src++;
         }
-        MSL_OperatorDeleteArray(self->data);
-        self->cap  = n;
-        self->data = nar;
+        MSL_OperatorDeleteArray(scene->activeEvents);
+        scene->activeCapacity = newCapacity;
+        scene->activeEvents   = newEvents;
     }
-    self->data[self->cnt++] = r;
-    BattleScene_StartEventsOnStart(self, r);
+    scene->activeEvents[scene->count++] = event;
+    BattleScene_StartEventsOnStart(scene, event);
 }

@@ -5,95 +5,102 @@ extern u64 OS_GetTick(void);
 s32 CPS_SocGetLength(void);
 void OS_YieldThread__(void);
 u8 *CPS_SocRead(u32 *len);
-s32 maccmp(void *a, void *b);
+s32 maccmp(void *xidHi, void *xidLo);
 void CPS_SocConsume(u32 len);
 
-extern s32 (*data_ov123_020df218)(void);
-extern s32 data_ov123_020df1ec;
-extern s32 data_ov123_020df1f0;
-extern s32 data_ov123_020df1fc;
-extern s32 data_ov123_020df204;
-extern s32 data_ov123_020df21c;
-extern s32 data_ov123_020df220;
-extern u8 data_ov123_020df230;
-extern s32 data_ov123_020df238[2];
+extern s32 (*sLinkIsOn)(void);
+extern s32 sNetMask;
+extern s32 sDhcpServerId;
+extern s32 sGatewayIp;
+extern s32 sRequestedIp;
+extern s32 sDhcpLeaseTime;
+extern s32 sMyIp;
+extern u8 sMyMac;
+extern s32 sDnsServers[2];
 
-s32 dhcp_analyze_response(u32 arg0, s32 arg1) {
+s32 dhcp_analyze_response(u32 xid, s32 attempt) {
     u32 len;
     u32 start;
-    s32 limit;
-    s32 res;
-    u8 *p;
-    u8 *q;
+    s32 timeout;
+    s32 result;
+    u8 *packet;
+    u8 *option;
     u8 *end;
-    u32 id;
-    u32 hdr;
-    s32 c;
-    u16 a;
-    u16 b;
+    u32 packetXid;
+    u32 yourIp;
+    s32 optionCode;
+    u16 xidHi;
+    u16 xidLo;
 
-    limit = (arg1 + 1) * 0xF;
-    start = (u32) (OS_GetTick() >> 16);
-    res   = 0;
-    while (data_ov123_020df218() != 0 && res == 0 && (s32) ((u32) (OS_GetTick() >> 16) - start) < limit) {
+    timeout = (attempt + 1) * 0xF;
+    start   = OS_GetTick() >> 16;
+    result  = 0;
+    while (sLinkIsOn() != 0 && result == 0 && (s32) ((u32) (OS_GetTick() >> 16) - start) < timeout) {
         if (CPS_SocGetLength() == 0) {
             OS_YieldThread__();
             continue;
         }
-        p = CPS_SocRead(&len);
-        if (len > 0xF0 && p[0] == 2) {
-            a  = *(u16 *) (p + 4);
-            b  = *(u16 *) (p + 6);
-            id = ((u32) (u16) ((a >> 8) | (a << 8)) << 16) | (u16) ((b >> 8) | (b << 8));
-            if (arg0 == id && maccmp(p + 0x1C, &data_ov123_020df230) == 0) {
-                hdr = ((u32) (u16) (p[0x10] << 8 | p[0x11]) << 16) | (u16) (p[0x12] << 8 | p[0x13]);
-                res = 3;
-                end = p + len;
-                if (p[0xEC] == 0x63 && p[0xED] == 0x82 && p[0xEE] == 0x53 && (q = p + 0xF0, p[0xEF] == 0x63)) {
-                    while (q < end && (c = *q++) != 0xFF) {
-                        if (c == 0) {
+        packet = CPS_SocRead(&len);
+        if (len > 0xF0 && packet[0] == 2) {
+            xidHi     = *(u16 *) (packet + 4);
+            xidLo     = *(u16 *) (packet + 6);
+            packetXid = ((u32) (u16) ((xidHi >> 8) | (xidHi << 8)) << 16) | (u16) ((xidLo >> 8) | (xidLo << 8));
+            if (xid == packetXid && maccmp(packet + 0x1C, &sMyMac) == 0) {
+                yourIp = ((u32) (u16) (packet[0x10] << 8 | packet[0x11]) << 16) | (u16) (packet[0x12] << 8 | packet[0x13]);
+                result = 3;
+                end    = packet + len;
+                if (packet[0xEC] == 0x63 && packet[0xED] == 0x82 && packet[0xEE] == 0x53 &&
+                    (option = packet + 0xF0, packet[0xEF] == 0x63)) {
+                    while (option < end && (optionCode = *option++) != 0xFF) {
+                        if (optionCode == 0) {
                             continue;
                         }
-                        switch (c) {
+                        switch (optionCode) {
                             case 1:
-                                data_ov123_020df1ec = ((u32) (u16) (q[1] << 8 | q[2]) << 16) | (u16) (q[3] << 8 | q[4]);
+                                sNetMask =
+                                    ((u32) (u16) (option[1] << 8 | option[2]) << 16) | (u16) (option[3] << 8 | option[4]);
                                 break;
                             case 3:
-                                data_ov123_020df1fc = ((u32) (u16) (q[1] << 8 | q[2]) << 16) | (u16) (q[3] << 8 | q[4]);
+                                sGatewayIp =
+                                    ((u32) (u16) (option[1] << 8 | option[2]) << 16) | (u16) (option[3] << 8 | option[4]);
                                 break;
                             case 6:
-                                if (q[0] < 8) {
-                                    data_ov123_020df238[1] = 0;
+                                if (option[0] < 8) {
+                                    sDnsServers[1] = 0;
                                 } else {
-                                    data_ov123_020df238[1] = ((u32) (u16) (q[5] << 8 | q[6]) << 16) | (u16) (q[7] << 8 | q[8]);
+                                    sDnsServers[1] =
+                                        ((u32) (u16) (option[5] << 8 | option[6]) << 16) | (u16) (option[7] << 8 | option[8]);
                                 }
-                                data_ov123_020df238[0] = ((u32) (u16) (q[1] << 8 | q[2]) << 16) | (u16) (q[3] << 8 | q[4]);
+                                sDnsServers[0] =
+                                    ((u32) (u16) (option[1] << 8 | option[2]) << 16) | (u16) (option[3] << 8 | option[4]);
                                 break;
                             case 0x33:
-                                data_ov123_020df21c = ((u32) (u16) (q[1] << 8 | q[2]) << 16) | (u16) (q[3] << 8 | q[4]);
+                                sDhcpLeaseTime =
+                                    ((u32) (u16) (option[1] << 8 | option[2]) << 16) | (u16) (option[3] << 8 | option[4]);
                                 break;
                             case 0x35:
-                                switch (q[1]) {
+                                switch (option[1]) {
                                     case 2:
-                                        res                 = 1;
-                                        data_ov123_020df204 = hdr;
+                                        result       = 1;
+                                        sRequestedIp = yourIp;
                                         break;
                                     case 5:
-                                        res                 = 2;
-                                        data_ov123_020df220 = hdr;
+                                        result = 2;
+                                        sMyIp  = yourIp;
                                         break;
                                 }
                                 break;
                             case 0x36:
-                                data_ov123_020df1f0 = ((u32) (u16) (q[1] << 8 | q[2]) << 16) | (u16) (q[3] << 8 | q[4]);
+                                sDhcpServerId =
+                                    ((u32) (u16) (option[1] << 8 | option[2]) << 16) | (u16) (option[3] << 8 | option[4]);
                                 break;
                         }
-                        q += q[0] + 1;
+                        option += option[0] + 1;
                     }
                 }
             }
         }
         CPS_SocConsume(len);
     }
-    return res;
+    return result;
 }

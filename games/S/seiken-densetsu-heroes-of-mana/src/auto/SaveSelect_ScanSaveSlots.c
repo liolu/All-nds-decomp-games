@@ -1,8 +1,8 @@
 #include "m2c.h"
 
-M2C_UNK SaveSelect_UnlockBackup();                      /* extern */
-s32 SaveSelect_LockBackup();                          /* extern */
-s32 SaveSelect_ReadSlotHeaders();                          /* extern */
+s32 SaveSelect_UnlockBackup();
+s32 SaveSelect_LockBackup();
+s32 SaveSelect_ReadSlotHeaders();
 
 s32 SaveSelect_ScanSaveSlots(void) {
     if (SaveSelect_LockBackup() == 0) {

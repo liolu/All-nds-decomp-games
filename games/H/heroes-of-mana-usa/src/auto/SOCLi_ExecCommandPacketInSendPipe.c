@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-M2C_UNK SOCLi_ExecCommandPacket(s32);                   /* extern */
+s32 SOCLi_ExecCommandPacket(s32);
 
-void SOCLi_ExecCommandPacketInSendPipe(void *arg0) {
-    SOCLi_ExecCommandPacket(M2C_FIELD(arg0, s32 *, 0x68));
+void SOCLi_ExecCommandPacketInSendPipe(void *packet) {
+    SOCLi_ExecCommandPacket(M2C_FIELD(packet, s32 *, 0x68));
 }

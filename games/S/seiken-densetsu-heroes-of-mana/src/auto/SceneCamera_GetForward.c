@@ -1,7 +1,16 @@
 #include "m2c.h"
 
-void SceneCamera_GetForward(void *arg0, void *arg1) {
-    M2C_FIELD(arg0, s32 *, 0) = (s32) M2C_FIELD(arg1, s32 *, 0x5C);
-    M2C_FIELD(arg0, s32 *, 4) = (s32) M2C_FIELD(arg1, s32 *, 0x60);
-    M2C_FIELD(arg0, s32 *, 8) = (s32) M2C_FIELD(arg1, s32 *, 0x64);
+typedef struct {
+    s32 x, y, z;
+} Vec3;
+
+typedef struct {
+    u8 pad_0[0x5C];
+    Vec3 forward;
+} SceneCameraView;
+
+void SceneCamera_GetForward(Vec3 *outForward, SceneCameraView *self) {
+    outForward->x = self->forward.x;
+    outForward->y = self->forward.y;
+    outForward->z = self->forward.z;
 }

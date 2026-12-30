@@ -1,25 +1,24 @@
 #include "m2c.h"
-
-extern M2C_UNK data_ov111_020f13a0;
+#include "ov111_state.h"
 
 void WorldMap_ClearCameraFollow(void) {
-    void *temp_r0_2;
-    s32 var_r3;
-    s32 var_ip;
-    u16 temp_r2;
-    void *temp_r0;
+    void *actorHigh;
+    s32 i;
+    s32 offset;
+    u16 flags;
+    void *actor;
 
-    var_r3 = 0;
-    if ((s32) M2C_FIELD(&data_ov111_020f13a0, u16 *, 0) <= 0) {
+    i = 0;
+    if ((s32) sWorldMapActors.cnt <= 0) {
         return;
     }
-    var_ip = 0;
+    offset = 0;
     do {
-        var_r3 += 1;
-        temp_r0   = M2C_FIELD(&data_ov111_020f13a0, s32 *, 4) + var_ip;
-        temp_r0_2 = temp_r0 + 0x500;
-        temp_r2   = M2C_FIELD(temp_r0, u16 *, 0x50E);
-        var_ip += 0x510;
-        M2C_FIELD(temp_r0_2, s16 *, 0xE) = (s16) (temp_r2 & ~8);
-    } while (var_r3 < (s32) M2C_FIELD(&data_ov111_020f13a0, u16 *, 0));
+        i += 1;
+        actor     = ((s32) sWorldMapActors.units) + offset;
+        actorHigh = actor + 0x500;
+        flags     = M2C_FIELD(actor, u16 *, 0x50E);
+        offset += 0x510;
+        M2C_FIELD(actorHigh, s16 *, 0xE) = (s16) (flags & ~8);
+    } while (i < (s32) sWorldMapActors.cnt);
 }

@@ -1,52 +1,52 @@
 #include "m2c.h"
-struct S {
-    virtual void f0();
-    virtual void f1();
+struct Deletable {
+    virtual void Destruct();
+    virtual void Delete();
 };
-struct B {
-    u8 p[0x14];
-    s32 v14;
+struct TrailObj {
+    u8 unk_00[0x14];
+    s32 points;
 };
-struct A {
-    u32 vt;
-    u8 p[0x38];
-    S *s3c;
-    S *s40;
-    S *s44;
-    S *s48;
-    u8 q[0xc];
-    void *f58;
-    B *f5c;
+struct MotionEvent {
+    u32 vtable;
+    u8 unk_00[0x38];
+    Deletable *model;
+    Deletable *texAnim;
+    Deletable *colorAnim;
+    Deletable *motion;
+    u8 unk_4C[0xc];
+    void *glow;
+    TrailObj *trail;
 };
 extern "C" {
-extern u8 data_ov004_020ce858[];
+extern u8 gObjMotionEventVtable[];
 void MSL_OperatorDelete(void *);
 void MSL_OperatorDeleteArray(s32);
 void SceneEvent_NoopHook(void *);
-A *ObjMotionEvent_DeleteDtor(A *a);
+MotionEvent *ObjMotionEvent_DeleteDtor(MotionEvent *event);
 }
-A *ObjMotionEvent_DeleteDtor(A *a) {
-    B *b;
-    *(u8 **) a = data_ov004_020ce858;
-    MSL_OperatorDelete(a->f58);
-    b = a->f5c;
-    if (b != 0) {
-        MSL_OperatorDeleteArray(b->v14);
-        MSL_OperatorDelete(b);
+MotionEvent *ObjMotionEvent_DeleteDtor(MotionEvent *event) {
+    TrailObj *trail;
+    *(u8 **) event = gObjMotionEventVtable;
+    MSL_OperatorDelete(event->glow);
+    trail = event->trail;
+    if (trail != 0) {
+        MSL_OperatorDeleteArray(trail->points);
+        MSL_OperatorDelete(trail);
     }
-    if (a->s48 != 0) {
-        a->s48->f1();
+    if (event->motion != 0) {
+        event->motion->Delete();
     }
-    if (a->s44 != 0) {
-        a->s44->f1();
+    if (event->colorAnim != 0) {
+        event->colorAnim->Delete();
     }
-    if (a->s40 != 0) {
-        a->s40->f1();
+    if (event->texAnim != 0) {
+        event->texAnim->Delete();
     }
-    if (a->s3c != 0) {
-        a->s3c->f1();
+    if (event->model != 0) {
+        event->model->Delete();
     }
-    SceneEvent_NoopHook(a);
-    MSL_OperatorDelete(a);
-    return a;
+    SceneEvent_NoopHook(event);
+    MSL_OperatorDelete(event);
+    return event;
 }

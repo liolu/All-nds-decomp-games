@@ -1,8 +1,8 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-M2C_UNK GetResourceNoFromShip(s32, M2C_UNK, M2C_UNK); /* extern */
+s32 GetResourceNoFromShip(s32, s32, s32);
 
-void GetTrentFromShip(M2C_UNK arg0) {
-    GetResourceNoFromShip(arg0, 6, -1);
+void GetTrentFromShip(s32 kuniNo) {
+    GetResourceNoFromShip(kuniNo, 6, -1);
 }

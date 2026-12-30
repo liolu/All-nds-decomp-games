@@ -1,37 +1,38 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
+#include "ov123_state.h"
 
-M2C_UNK GX_SetBankForARM7(s32);                     /* extern */
-s32 GX_DisableBankForBG();                                /* extern */
-s32 GX_DisableBankForOBJ();                                /* extern */
-s32 GX_DisableBankForBGExtPltt();                                /* extern */
-s32 GX_DisableBankForOBJExtPltt();                                /* extern */
-s32 GX_DisableBankForTex();                                /* extern */
-s32 GX_DisableBankForTexPltt();                                /* extern */
-s32 GX_DisableBankForClearImage();                                /* extern */
-s32 GX_DisableBankForARM7();                                /* extern */
-s32 GX_DisableBankForLCDC();                                /* extern */
-s32 GX_DisableBankForSubBG();                                /* extern */
-s32 GX_DisableBankForSubOBJ();                                /* extern */
-s32 GX_DisableBankForSubBGExtPltt();                                /* extern */
-s32 GX_DisableBankForSubOBJExtPltt();                                /* extern */
-M2C_UNK WifiSetup_ClearVideoMemory();                      /* extern */
-extern M2C_UNK data_ov123_020e4758;
+s32 GX_SetBankForARM7(s32);
+s32 GX_DisableBankForBG();
+s32 GX_DisableBankForOBJ();
+s32 GX_DisableBankForBGExtPltt();
+s32 GX_DisableBankForOBJExtPltt();
+s32 GX_DisableBankForTex();
+s32 GX_DisableBankForTexPltt();
+s32 GX_DisableBankForClearImage();
+s32 GX_DisableBankForARM7();
+s32 GX_DisableBankForLCDC();
+s32 GX_DisableBankForSubBG();
+s32 GX_DisableBankForSubOBJ();
+s32 GX_DisableBankForSubBGExtPltt();
+s32 GX_DisableBankForSubOBJExtPltt();
+s32 WifiSetup_ClearVideoMemory();
+extern SavedVramBanks sSavedVramBanks;
 
 void WifiSetup_SaveVramBanks(void) {
-    M2C_FIELD(&data_ov123_020e4758, s32 *, 0)    = GX_DisableBankForBG();
-    M2C_FIELD(&data_ov123_020e4758, s32 *, 4)    = GX_DisableBankForOBJ();
-    M2C_FIELD(&data_ov123_020e4758, s32 *, 8)    = GX_DisableBankForBGExtPltt();
-    M2C_FIELD(&data_ov123_020e4758, s32 *, 0xC)  = GX_DisableBankForOBJExtPltt();
-    M2C_FIELD(&data_ov123_020e4758, s32 *, 0x10) = GX_DisableBankForTex();
-    M2C_FIELD(&data_ov123_020e4758, s32 *, 0x14) = GX_DisableBankForTexPltt();
-    M2C_FIELD(&data_ov123_020e4758, s32 *, 0x18) = GX_DisableBankForClearImage();
-    M2C_FIELD(&data_ov123_020e4758, s32 *, 0x1C) = GX_DisableBankForSubBG();
-    M2C_FIELD(&data_ov123_020e4758, s32 *, 0x20) = GX_DisableBankForSubOBJ();
-    M2C_FIELD(&data_ov123_020e4758, s32 *, 0x24) = GX_DisableBankForSubBGExtPltt();
-    M2C_FIELD(&data_ov123_020e4758, s32 *, 0x28) = GX_DisableBankForSubOBJExtPltt();
-    M2C_FIELD(&data_ov123_020e4758, s32 *, 0x2C) = GX_DisableBankForARM7();
-    M2C_FIELD(&data_ov123_020e4758, s32 *, 0x30) = GX_DisableBankForLCDC();
-    GX_SetBankForARM7(M2C_FIELD(&data_ov123_020e4758, s32 *, 0x2C));
+    sSavedVramBanks.bg            = GX_DisableBankForBG();
+    sSavedVramBanks.obj           = GX_DisableBankForOBJ();
+    sSavedVramBanks.bgExtPltt     = GX_DisableBankForBGExtPltt();
+    sSavedVramBanks.objExtPltt    = GX_DisableBankForOBJExtPltt();
+    sSavedVramBanks.tex           = GX_DisableBankForTex();
+    sSavedVramBanks.texPltt       = GX_DisableBankForTexPltt();
+    sSavedVramBanks.clearImage    = GX_DisableBankForClearImage();
+    sSavedVramBanks.subBg         = GX_DisableBankForSubBG();
+    sSavedVramBanks.subObj        = GX_DisableBankForSubOBJ();
+    sSavedVramBanks.subBgExtPltt  = GX_DisableBankForSubBGExtPltt();
+    sSavedVramBanks.subObjExtPltt = GX_DisableBankForSubOBJExtPltt();
+    sSavedVramBanks.arm7          = GX_DisableBankForARM7();
+    sSavedVramBanks.lcdc          = GX_DisableBankForLCDC();
+    GX_SetBankForARM7(sSavedVramBanks.arm7);
     WifiSetup_ClearVideoMemory();
 }

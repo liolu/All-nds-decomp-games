@@ -1,104 +1,83 @@
 /* compiler: 2.0/sp1p5 */
+#include "game_state.h"
 #include "m2c.h"
+#include "ov112_state.h"
 
-typedef struct K {
-    u8 pad[8];
-    u32 kind : 3;
+typedef struct ItemEntryRef {
+    u8 pad_0[8];
+    u32 slot : 3;
     u32 rest : 29;
-} K;
+} ItemEntryRef;
 
-typedef struct Item {
-    u8 pad[0xC];
-    u8 v[3];
-    u8 pad2[0x34 - 0xF];
-} Item;
-
-typedef struct G {
-    u8 pad0[0xC];
-    u8 *ents;
-    u8 pad1[0x24 - 0x10];
-    struct Item *items;
-} G;
-
-typedef struct St {
-    u8 pad[0x488];
-    u32 pad2 : 2;
-    u32 flag : 1;
-    u32 pad20 : 20;
-    u32 st : 3;
-    u32 rest : 6;
-} St;
-
-typedef struct E {
-    u32 flag : 1;
-    u32 pad : 15;
+typedef struct ItemRow {
+    u32 isNew : 1;
+    u32 count : 15;
     u32 id : 16;
-} E;
+} ItemRow;
 
 s32 Sally_IsSelectedUnitValid(void);
 void Sally_AddItemToInventory(u8);
 void Sally_RemoveItemFromInventory(u32);
 void Sally_RebuildItemList(s32);
-extern G *data_0203673c;
-extern St data_ov112_020ec568;
-extern u8 data_ov112_020ec968[];
-extern volatile E data_ov112_020ec9fc[];
-extern E data_ov112_020ece04[];
+extern SallyWork sSallyWork;
+extern u8 sSallySelection[];
+extern volatile ItemRow sSallyList[];
+extern ItemRow sSallyInventory[];
 
-void Sally_EquipItemFromRow(s32 arg0) {
-    u32 var_r2;
+void Sally_EquipItemFromRow(s32 row) {
+    u32 category;
     s32 i;
-    E *p;
-    Item *it;
-    u8 *v;
-    u8 old;
+    ItemRow *inventoryRow;
+    UnitStatus *status;
+    u8 *equipped;
+    u8 oldItemId;
 
     if (Sally_IsSelectedUnitValid() == 0) {
         return;
     }
-    it     = &data_0203673c->items[*(u16 *) (data_ov112_020ec968 + 0x80)];
-    var_r2 = ((K *) (data_0203673c->ents + data_ov112_020ec9fc[arg0].id * 8))->kind;
-    switch (var_r2) {
+    status   = &gGameData->units[*(u16 *) (sSallySelection + 0x80)];
+    category = ((ItemEntryRef *) (((u8 *) gGameData->items) + sSallyList[row].id * 8))->slot;
+    switch (category) {
         case 1:
-            if (data_ov112_020ec568.st != 0) {
+            if (sSallyWork.itemTab != 0) {
                 return;
             }
-            var_r2 = 0;
+            category = 0;
             break;
         case 2:
-            if (data_ov112_020ec568.st != 1) {
+            if (sSallyWork.itemTab != 1) {
                 return;
             }
-            var_r2 = 1;
+            category = 1;
             break;
         case 3:
-            if (data_ov112_020ec568.st != 2) {
+            if (sSallyWork.itemTab != 2) {
                 return;
             }
-            var_r2 = 2;
+            category = 2;
             break;
         default:
             return;
     }
-    data_ov112_020ec9fc[arg0].flag = 0;
-    p                              = data_ov112_020ece04;
+    sSallyList[row].isNew = 0;
+    inventoryRow          = sSallyInventory;
     for (i = 0; i < 0x102; i++) {
-        if (p->id == data_ov112_020ec9fc[arg0].id) {
-            p->flag = 0;
+        if (inventoryRow->id == sSallyList[row].id) {
+            inventoryRow->isNew = 0;
         }
-        p++;
+        inventoryRow++;
     }
-    v   = it->v;
-    old = v[var_r2];
-    if (old == 0) {
-        v[var_r2] = data_ov112_020ec9fc[arg0].id;
-        Sally_RemoveItemFromInventory(data_ov112_020ec9fc[arg0].id);
+    equipped  = status->items_arr;
+    oldItemId = equipped[category];
+    if (oldItemId == 0) {
+        equipped[category] = sSallyList[row].id;
+        Sally_RemoveItemFromInventory(sSallyList[row].id);
         Sally_RebuildItemList(1);
     } else {
-        v[var_r2] = data_ov112_020ec9fc[arg0].id;
-        Sally_RemoveItemFromInventory(data_ov112_020ec9fc[arg0].id);
-        Sally_AddItemToInventory(old);
+        equipped[category] = sSallyList[row].id;
+        Sally_RemoveItemFromInventory(sSallyList[row].id);
+        Sally_AddItemToInventory(oldItemId);
         Sally_RebuildItemList(1);
     }
-    data_ov112_020ec568.flag = 1;
+    sSallyWork.subDirty = 1;
 }

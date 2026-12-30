@@ -1,11 +1,11 @@
 #include "m2c.h"
 
-s32 Wifi_MinValue(s32 arg0, s32 arg1) {
-    s32 var_r1;
+s32 Wifi_MinValue(s32 a, s32 b) {
+    s32 result;
 
-    var_r1 = arg1;
-    if (arg0 <= var_r1) {
-        var_r1 = arg0;
+    result = b;
+    if (a <= result) {
+        result = a;
     }
-    return var_r1;
+    return result;
 }

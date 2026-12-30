@@ -1,51 +1,41 @@
 #include "m2c.h"
-
-typedef struct {
-    u8 pad[0xd];
-    u8 b;
-} G;
-typedef struct {
-    u8 pad[8];
-    s32 v;
-} X;
-typedef struct {
-    u8 b[0x5c];
-} Y;
+#include "ov121_state.h"
 
 extern void Wireless_ClearPeerNameSprites(s32);
 extern void Wireless_UpdateFrame(void);
 extern void Wireless_DrawPlayerName(s32, s32, void *, s32, s32, void *, s32);
 extern s32 Wireless_MinValue(s32, s32);
 extern void Wireless_WriteNumberToObjTiles(s32, s32, s32, s32);
-extern G data_ov121_020f1408;
-extern Y data_ov121_020f1428[];
-extern X data_ov121_020f1b60;
-extern u8 data_ov121_020f1990[];
+extern WirelessPeerList sWirelessPeerList;
+extern WirelessPlayer sWirelessPeerSnapshot[];
+extern St_ov121_020f6d60 sWirelessWork;
+extern u8 sWirelessPeerNameSprites[];
 extern u32 data_ov121_020f1478[];
-extern u32 data_ov121_020f147c[];
+extern u32 sWirelessPeerBssTable[];
 
-void Wireless_DrawPeerRow(s32 a, s32 flag) {
-    s32 k;
+void Wireless_DrawPeerRow(s32 row, s32 waitFrame) {
+    s32 peerIndex;
 
-    k = data_ov121_020f1408.b + a;
-    if (k >= 15) {
+    peerIndex = sWirelessPeerList.pos + row;
+    if (peerIndex >= 15) {
         return;
     }
-    data_ov121_020f1b60.v = (k % 6) * 0x20 + 0x720;
-    Wireless_ClearPeerNameSprites(k % 6);
-    if (flag != 0) {
+    sWirelessWork.objTileMain = (peerIndex % 6) * 0x20 + 0x720;
+    Wireless_ClearPeerNameSprites(peerIndex % 6);
+    if (waitFrame != 0) {
         Wireless_UpdateFrame();
     }
-    k                     = data_ov121_020f1408.b + a;
-    data_ov121_020f1b60.v = (k % 6) * 0x20 + 0x720;
-    Wireless_DrawPlayerName(0, 0, &data_ov121_020f1428[k], 0, 0, data_ov121_020f1990 + (k % 6) * 0x40, 8);
-    k = data_ov121_020f1408.b + a;
-    Wireless_WriteNumberToObjTiles(Wireless_MinValue((u16) * (u32 *) ((u8 *) data_ov121_020f1478 + k * 0x5c), 0x63), 4, 1,
-                                   (k % 4) * 3);
-    k = data_ov121_020f1408.b + a;
-    Wireless_WriteNumberToObjTiles(Wireless_MinValue(*(u32 *) ((u8 *) data_ov121_020f1478 + k * 0x5c) >> 16, 0x63), 4, 1,
-                                   (k % 4) * 3 + 1);
-    k = data_ov121_020f1408.b + a;
-    Wireless_WriteNumberToObjTiles(Wireless_MinValue((u16) * (u32 *) ((u8 *) data_ov121_020f147c + k * 0x5c), 0x63), 4, 1,
-                                   (k % 4) * 3 + 2);
+    peerIndex                 = sWirelessPeerList.pos + row;
+    sWirelessWork.objTileMain = (peerIndex % 6) * 0x20 + 0x720;
+    Wireless_DrawPlayerName(0, 0, &sWirelessPeerSnapshot[peerIndex], 0, 0, sWirelessPeerNameSprites + (peerIndex % 6) * 0x40,
+                            8);
+    peerIndex = sWirelessPeerList.pos + row;
+    Wireless_WriteNumberToObjTiles(Wireless_MinValue((u16) * (u32 *) ((u8 *) data_ov121_020f1478 + peerIndex * 0x5c), 0x63), 4,
+                                   1, (peerIndex % 4) * 3);
+    peerIndex = sWirelessPeerList.pos + row;
+    Wireless_WriteNumberToObjTiles(Wireless_MinValue(*(u32 *) ((u8 *) data_ov121_020f1478 + peerIndex * 0x5c) >> 16, 0x63), 4,
+                                   1, (peerIndex % 4) * 3 + 1);
+    peerIndex = sWirelessPeerList.pos + row;
+    Wireless_WriteNumberToObjTiles(Wireless_MinValue((u16) * (u32 *) ((u8 *) sWirelessPeerBssTable + peerIndex * 0x5c), 0x63),
+                                   4, 1, (peerIndex % 4) * 3 + 2);
 }

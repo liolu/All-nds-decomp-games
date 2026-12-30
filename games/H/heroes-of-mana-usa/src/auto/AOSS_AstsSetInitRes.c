@@ -1,8 +1,8 @@
 /* compiler: 1.2/sp2p3 -thumb */
 #include "m2c.h"
 
-extern s32 data_ov123_020e212c;
-extern s32 data_ov123_020e2080;
+extern s32 sAossProductInfo;
+extern s32 sAossSecurityType;
 
 s32 AOSS_CheckRecvSeqID(s32, u8 *);
 s32 AOSS_Ntohs(u16);
@@ -18,18 +18,18 @@ s32 AOSS_AstsSetInitRes(s32 a0, u8 *a1, s32 *a2, s32 a3) {
     u16 v;
 
     if (a0 != 0) {
-        *a2 = *a2 + 1;
+        *a2 += 1;
         return a0;
     }
     r7 = a1 + 0xC;
     r4 = a1 + 0x24;
     if (AOSS_CheckRecvSeqID(a3, r7 + 0x10) < 0) {
-        *a2 = *a2 + 1;
+        *a2 += 1;
         return a0;
     }
     v = *(u16 *) (r4 + 2);
     if (AOSS_Ntohs(v) == 0) {
-        *a2 = *a2 + 1;
+        *a2 += 1;
         return a0;
     }
     if (r4[0] == 7) {
@@ -44,20 +44,20 @@ s32 AOSS_AstsSetInitRes(s32 a0, u8 *a1, s32 *a2, s32 a3) {
         return ~0;
     }
     if (r4[0] != 1) {
-        *a2 = *a2 + 1;
+        *a2 += 1;
         return a0;
     }
-    r = AOSS_GetProductInfo(r4 + 4, &data_ov123_020e212c);
+    r = AOSS_GetProductInfo(r4 + 4, &sAossProductInfo);
     if (r < 0) {
         if (r == -2) {
             AOSS_SetError(0x16);
             return ~0;
         }
-        *a2 = *a2 + 1;
+        *a2 += 1;
         return a0;
     }
-    v                   = *(u16 *) (r7 + 0xC);
-    data_ov123_020e2080 = AOSS_GetSecurityType(AOSS_Ntohs(v));
-    *a2                 = 0;
+    v                 = *(u16 *) (r7 + 0xC);
+    sAossSecurityType = AOSS_GetSecurityType(AOSS_Ntohs(v));
+    *a2               = 0;
     return 1;
 }

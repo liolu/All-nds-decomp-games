@@ -1,12 +1,6 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
-
-typedef struct {
-    u8 pad[0x2a];
-    u8 mode;
-} Ctx;
-
-extern Ctx *data_ov123_020dfb18;
+#include "ov123_state.h"
 
 u8 WifiSetupDialog_GetSelected(void);
 void WifiSetupSound_Play(s32 v);
@@ -15,8 +9,8 @@ void WifiSetupApp_SetStateFunc(void *f);
 extern void WifiSetupTextEntry_WaitConfirmDialogClosed(void);
 
 void WifiSetupTextEntry_WaitConfirmDialog(void) {
-    data_ov123_020dfb18->mode = WifiSetupDialog_GetSelected();
-    switch (data_ov123_020dfb18->mode) {
+    sTextEntry->dialogResult = WifiSetupDialog_GetSelected();
+    switch (sTextEntry->dialogResult) {
         case 0:
             WifiSetupSound_Play(7);
             break;

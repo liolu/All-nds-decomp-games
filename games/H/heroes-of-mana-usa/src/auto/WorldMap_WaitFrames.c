@@ -1,13 +1,13 @@
 #include "m2c.h"
 
-M2C_UNK WorldMap_FrameStep();                      /* extern */
+s32 WorldMap_FrameStep();
 
-void WorldMap_WaitFrames(s32 arg0) {
-    s32 var_r4;
+void WorldMap_WaitFrames(s32 frames) {
+    s32 remaining;
 
-    var_r4 = arg0;
+    remaining = frames;
     do {
         WorldMap_FrameStep();
-        var_r4 -= 1;
-    } while (var_r4 != 0);
+        remaining -= 1;
+    } while (remaining != 0);
 }

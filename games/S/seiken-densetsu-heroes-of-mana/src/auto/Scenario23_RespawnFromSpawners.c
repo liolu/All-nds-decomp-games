@@ -1,25 +1,25 @@
 typedef struct {
     unsigned char b[6];
-} T;
-extern T data_ov028_020ccc1c;
+} SpawnMaskList;
+extern SpawnMaskList gScenario23SpawnMaskTable;
 int GetUnitStatus(int);
 void Routine_SetEvPosFadeIn(void);
 void Routine_SetEvPos(int);
 void RecoverHpOrResourceByPer(int, int);
 
 int Scenario23_RespawnFromSpawners(void) {
-    T t   = data_ov028_020ccc1c;
-    int n = 0;
-    int r;
+    SpawnMaskList spawnMasks = gScenario23SpawnMaskTable;
+    int inactiveCount        = 0;
+    int spawnMask;
     int i;
     if (GetUnitStatus(0xF09) == 2 || GetUnitStatus(0xF09) == 3) {
-        r = 0;
+        spawnMask = 0;
         for (i = 0; i < 3; i++) {
             if (GetUnitStatus(0xF0E + i) == 0) {
-                r = t.b[i];
+                spawnMask = spawnMasks.b[i];
             }
         }
-        switch (r) {
+        switch (spawnMask) {
             case 1:
                 Routine_SetEvPosFadeIn();
                 Routine_SetEvPos(2);
@@ -37,16 +37,16 @@ int Scenario23_RespawnFromSpawners(void) {
                 break;
         }
     } else {
-        n++;
+        inactiveCount++;
     }
     if (GetUnitStatus(0xF0A) == 2 || GetUnitStatus(0xF0A) == 3) {
-        r = 0;
+        spawnMask = 0;
         for (i = 0; i < 3; i++) {
             if (GetUnitStatus(0xF11 + i) == 0) {
-                r = t.b[i];
+                spawnMask = spawnMasks.b[i];
             }
         }
-        switch (r) {
+        switch (spawnMask) {
             case 1:
                 Routine_SetEvPosFadeIn();
                 Routine_SetEvPos(5);
@@ -64,16 +64,16 @@ int Scenario23_RespawnFromSpawners(void) {
                 break;
         }
     } else {
-        n++;
+        inactiveCount++;
     }
     if (GetUnitStatus(0xF0B) == 2 || GetUnitStatus(0xF0B) == 3) {
-        r = 0;
+        spawnMask = 0;
         for (i = 0; i < 4; i++) {
             if (GetUnitStatus(0xF14 + i) == 0) {
-                r = t.b[i];
+                spawnMask = spawnMasks.b[i];
             }
         }
-        switch (r) {
+        switch (spawnMask) {
             case 1:
                 Routine_SetEvPosFadeIn();
                 Routine_SetEvPos(8);
@@ -96,16 +96,16 @@ int Scenario23_RespawnFromSpawners(void) {
                 break;
         }
     } else {
-        n++;
+        inactiveCount++;
     }
     if (GetUnitStatus(0xF0C) == 2 || GetUnitStatus(0xF0C) == 3) {
-        r = 0;
+        spawnMask = 0;
         for (i = 0; i < 4; i++) {
             if (GetUnitStatus(0xF18 + i) == 0) {
-                r = t.b[i];
+                spawnMask = spawnMasks.b[i];
             }
         }
-        switch (r) {
+        switch (spawnMask) {
             case 1:
                 Routine_SetEvPosFadeIn();
                 Routine_SetEvPos(12);
@@ -128,16 +128,16 @@ int Scenario23_RespawnFromSpawners(void) {
                 break;
         }
     } else {
-        n++;
+        inactiveCount++;
     }
     if (GetUnitStatus(0xF0D) == 2 || GetUnitStatus(0xF0D) == 3) {
-        r = 0;
+        spawnMask = 0;
         for (i = 0; i < 6; i++) {
             if (GetUnitStatus(0xF1C + i) == 0) {
-                r = t.b[i];
+                spawnMask = spawnMasks.b[i];
             }
         }
-        switch (r) {
+        switch (spawnMask) {
             case 1:
                 Routine_SetEvPosFadeIn();
                 Routine_SetEvPos(16);
@@ -170,7 +170,7 @@ int Scenario23_RespawnFromSpawners(void) {
                 break;
         }
     } else {
-        n++;
+        inactiveCount++;
     }
-    return n;
+    return inactiveCount;
 }

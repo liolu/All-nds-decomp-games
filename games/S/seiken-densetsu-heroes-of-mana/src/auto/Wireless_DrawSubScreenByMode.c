@@ -1,10 +1,10 @@
 #include "m2c.h"
 extern void Wireless_DrawSubScreenLinkOnly(void);
 extern void Wireless_DrawVersusInfoSubScreen(void);
-extern u8 data_ov121_020f1b60[];
+extern u8 sWirelessWork[];
 
 void Wireless_DrawSubScreenByMode(void) {
-    switch (*(u32 *) (data_ov121_020f1b60 + 0xa40)) {
+    switch (*(u32 *) (sWirelessWork + 0xa40)) {
         case 1:
         case 2:
         case 4:

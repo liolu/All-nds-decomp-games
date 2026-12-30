@@ -1,8 +1,8 @@
 #include "m2c.h"
 
-M2C_UNK Title_CopySubOam(M2C_UNK, M2C_UNK);      /* extern */
-M2C_UNK Title_ClearOamBuffer();                      /* extern */
-M2C_UNK Title_IntroStateMachine();                      /* extern */
+s32 Title_CopySubOam(s32, s32);
+s32 Title_ClearOamBuffer();
+s32 Title_IntroStateMachine();
 
 void Title_UpdateSubScreenMain(void) {
     Title_ClearOamBuffer();

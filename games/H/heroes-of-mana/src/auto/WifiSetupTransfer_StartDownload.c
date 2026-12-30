@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK WifiSetup_AdvanceState5To6();                      /* extern */
+s32 WifiSetup_AdvanceState5To6();
 
 void WifiSetupTransfer_StartDownload(void) {
     WifiSetup_AdvanceState5To6();

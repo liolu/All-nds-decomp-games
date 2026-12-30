@@ -1,17 +1,17 @@
-#include "m2c.h"
+#include "system_state.h"
 
-extern M2C_UNK data_0203a66c;
+extern PMWork PMi_Work;
 
-void PMi_CallCallbackAndUnlock(u32 param_1) {
-    void (*cb)(u32, u32, void *, u32) = *(void (**)(u32, u32, void *, u32))((u8 *) &data_0203a66c + 0x1c);
-    u32 count                         = *(u32 *) ((u8 *) &data_0203a66c + 0x18);
-    u32 arg                           = *(u32 *) ((u8 *) &data_0203a66c + 0x20);
+void PMi_CallCallbackAndUnlock(u32 result) {
+    void (*cb)(u32, u32, void *, u32) = (void (*)(u32, u32, void *, u32)) PMi_Work.callback;
+    u32 lock                          = PMi_Work.lock;
+    u32 arg                           = (u32) PMi_Work.callbackArg;
 
-    if (count != 0) {
-        *(u32 *) ((u8 *) &data_0203a66c + 0x18) = 0;
+    if (lock != 0) {
+        PMi_Work.lock = 0;
     }
     if (cb != NULL) {
-        *(u32 *) ((u8 *) &data_0203a66c + 0x1c) = 0;
-        cb(param_1, arg, &data_0203a66c, 0);
+        PMi_Work.callback = NULL;
+        cb(result, arg, &PMi_Work, 0);
     }
 }

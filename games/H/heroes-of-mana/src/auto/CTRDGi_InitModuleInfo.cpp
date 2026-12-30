@@ -1,5 +1,6 @@
 /* compiler: 2.0/sp1p5 -O2 -flag no-opt_propagation */
-/* thunkobj: rename isInitialized = data_02041640 */
+/* thunkobj: rename isInitialized = CTRDGi_PulledOutWork */
+#include "hwregs.h"
 #include "m2c.h"
 
 extern "C" {
@@ -31,13 +32,13 @@ extern RH data_02041660;
 extern u8 data_02041664[];
 
 static inline u16 OS_EnableIrq(void) {
-    u16 prep                    = *(volatile u16 *) 0x4000208;
-    *(volatile u16 *) 0x4000208 = 1;
+    u16 prep                       = *(volatile u16 *) REG_IME_ADDR;
+    *(volatile u16 *) REG_IME_ADDR = 1;
     return prep;
 }
 static inline u16 OS_RestoreIrq(u16 e) {
-    u16 prep                    = *(volatile u16 *) 0x4000208;
-    *(volatile u16 *) 0x4000208 = e;
+    u16 prep                       = *(volatile u16 *) REG_IME_ADDR;
+    *(volatile u16 *) REG_IME_ADDR = e;
     return prep;
 }
 
@@ -56,18 +57,18 @@ void CTRDGi_InitModuleInfo(void) {
         return;
     }
     isInitialized = 1;
-    if (!(*(volatile u16 *) 0x4000300 & 1)) {
+    if (!(*(volatile u16 *) REG_PAUSE_ADDR & 1)) {
         return;
     }
     irq = OS_SetIrqMask(0x40000);
     ime = OS_EnableIrq();
     CTRDGi_LockByProcessor(CTRDGi_Work[1], lock);
-    save = (s32) (*(volatile u16 *) 0x4000204 & 0x8000) >> 15;
+    save = (*(volatile u16 *) REG_EXMEMCNT_ADDR & 0x8000) >> 15;
     CTRDGi_ChangeLatestAccessCycle(cycle);
-    *(volatile u16 *) 0x4000204 &= ~0x8000;
+    *(volatile u16 *) REG_EXMEMCNT_ADDR &= ~0x8000;
     DC_InvalidateRange((u8 *) &data_02041660 + 0x80, 0x40);
     MI_DmaCopy16(1, (void *) 0x8000080, (u8 *) &data_02041660 + 0x80, 0x40);
-    *(volatile u16 *) 0x4000204 = (*(volatile u16 *) 0x4000204 & ~0x8000) | (save << 15);
+    *(volatile u16 *) REG_EXMEMCNT_ADDR = (*(volatile u16 *) REG_EXMEMCNT_ADDR & ~0x8000) | (save << 15);
     CTRDGi_RestoreAccessCycle(cycle);
     CTRDGi_UnlockByProcessor(CTRDGi_Work[1], lock);
     chp        = (u8 *) &data_02041660;

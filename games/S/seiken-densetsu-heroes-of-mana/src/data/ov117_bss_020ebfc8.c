@@ -1,6 +1,6 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-u32 data_ov117_020ebfc8[1];
-u32 data_ov117_020ebfcc[5];
-u32 data_ov117_020ebfe0[6];
+u32 sMemoDescriptionPage[1];
+u32 sMemoDescriptionScroll[5];
+u32 sMemoRankPage[6];

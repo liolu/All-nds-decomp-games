@@ -1,10 +1,10 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-u64 _ll_udiv(u64, u64);                             /* extern */
-s32 OS_IsTickAvailable();                                /* extern */
-u64 OS_GetTick();                                /* extern */
-M2C_UNK __msl_assertion_failed(M2C_UNK *, M2C_UNK *, M2C_UNK, s32); /* extern */
+u64 _ll_udiv(u64, u64);
+s32 OS_IsTickAvailable();
+u64 OS_GetTick();
+s32 __msl_assertion_failed(s32 *, s32 *, s32, s32);
 extern M2C_UNK data_ov123_020d546c;
 extern M2C_UNK data_ov123_020d548c;
 

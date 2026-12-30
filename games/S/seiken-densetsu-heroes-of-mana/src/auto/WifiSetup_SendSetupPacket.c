@@ -1,8 +1,8 @@
 /* compiler: 2.0/sp1p5 -thumb */
 #include "m2c.h"
 
-M2C_UNK WifiSetup_BroadcastDatagram(M2C_UNK, s32, s32);     /* extern */
+s32 WifiSetup_BroadcastDatagram(s32, s32, s32);
 
-void WifiSetup_SendSetupPacket(M2C_UNK arg0, void *arg1, s32 arg2, s32 arg3) {
-    WifiSetup_BroadcastDatagram(arg0, arg2, arg3);
+void WifiSetup_SendSetupPacket(s32 socket, void *data, s32 length, s32 type) {
+    WifiSetup_BroadcastDatagram(socket, length, type);
 }

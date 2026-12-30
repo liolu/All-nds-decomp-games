@@ -1,8 +1,8 @@
 #include "m2c.h"
 
-M2C_UNK MSL_OperatorDeleteArray(s32);                         /* extern */
+s32 MSL_OperatorDeleteArray(s32);
 
-void *AikyoEffect_DestructManager(void *arg0) {
-    MSL_OperatorDeleteArray(M2C_FIELD(arg0, s32 *, 0x648));
-    return arg0;
+void *AikyoEffect_DestructManager(void *self) {
+    MSL_OperatorDeleteArray(M2C_FIELD(self, s32 *, 0x648));
+    return self;
 }

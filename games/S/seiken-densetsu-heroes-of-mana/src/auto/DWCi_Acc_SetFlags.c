@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-M2C_UNK DWCi_Acc_SetMaskBits(M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
+s32 DWCi_Acc_SetMaskBits(s32, s32, s32, s32);
 
-void DWCi_Acc_SetFlags(M2C_UNK arg0, M2C_UNK arg1) {
-    DWCi_Acc_SetMaskBits(arg0, arg1, 0xB, 0x1FFFFF);
+void DWCi_Acc_SetFlags(s32 friendData, s32 flags) {
+    DWCi_Acc_SetMaskBits(friendData, flags, 0xB, 0x1FFFFF);
 }

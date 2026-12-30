@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-extern M2C_UNK data_ov004_020cf9f8;
+extern M2C_UNK gPivotMotionEventClass;
 
-M2C_UNK *PivotMotionEvent_GetStaticClassSlot(void) {
-    return &data_ov004_020cf9f8;
+s32 *PivotMotionEvent_GetStaticClassSlot(void) {
+    return &gPivotMotionEventClass;
 }

@@ -1,29 +1,28 @@
 /* compiler: 1.2/sp3 */
-/* near start: 13 diffs with profile "1.2/sp3" */
 #include "m2c.h"
 
 s32 sscanf(void *, void *, u32 *, s32 *);
 extern u8 data_ov123_020d700c;
 
-void handle_public_address(u8 *arg0, void *arg1) {
-    u32 a;
-    s32 b;
+void handle_public_address(u8 *info, void *data) {
+    u32 ip;
+    s32 port;
     u32 sw;
-    u16 hw;
+    u16 publicPort;
 
-    sscanf(arg1, &data_ov123_020d700c, &a, &b);
-    hw = (u16) b;
-    a  = ((a >> 0x18) & 0xFF) | ((a >> 8) & 0xFF00) | ((a << 8) & 0xFF0000) | ((a << 0x18) & 0xFF000000);
-    if (a == 0) {
+    sscanf(data, &data_ov123_020d700c, &ip, &port);
+    publicPort = (u16) port;
+    ip         = ((ip >> 0x18) & 0xFF) | ((ip >> 8) & 0xFF00) | ((ip << 8) & 0xFF0000) | ((ip << 0x18) & 0xFF000000);
+    if (ip == 0) {
         return;
     }
-    if (hw == 0) {
+    if (publicPort == 0) {
         return;
     }
-    if (*(u32 *) (arg0 + 0x104) == a && *(u16 *) (arg0 + 0x108) == hw) {
+    if (*(u32 *) (info + 0x104) == ip && *(u16 *) (info + 0x108) == publicPort) {
         return;
     }
-    *(u32 *) (arg0 + 0x104) = a;
-    *(u16 *) (arg0 + 0x108) = hw;
-    ((void (*)(u32, u32, s32)) * (void **) (arg0 + 0xA8))(a, hw, *(s32 *) (arg0 + 0x10C));
+    *(u32 *) (info + 0x104) = ip;
+    *(u16 *) (info + 0x108) = publicPort;
+    ((void (*)(u32, u32, s32)) * (void **) (info + 0xA8))(ip, publicPort, *(s32 *) (info + 0x10C));
 }

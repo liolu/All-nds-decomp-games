@@ -2,16 +2,16 @@
 #include "m2c.h"
 void WH_SetError(s32);
 typedef struct {
-    u16 pad;
-    u16 st;
-    u8 pad2[28];
-    void (*cb)(s32);
-} W;
-void WH_StateOutSetMPData(W *w) {
-    u16 s = w->st;
-    if (s != 0 && s != 0xf) {
-        WH_SetError(s);
-    } else if (w->cb != NULL) {
-        w->cb(s == 0);
+    u16 apiid;
+    u16 errcode;
+    u8 unk_4[28];
+    void (*arg)(s32);
+} MpSendResult;
+void WH_StateOutSetMPData(MpSendResult *result) {
+    u16 errcode = result->errcode;
+    if (errcode != 0 && errcode != 0xf) {
+        WH_SetError(errcode);
+    } else if (result->arg != NULL) {
+        result->arg(errcode == 0);
     }
 }

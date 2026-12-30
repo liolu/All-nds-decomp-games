@@ -1,52 +1,41 @@
 #include "m2c.h"
-typedef struct {
-    u8 pad[0x9a4];
-    u8 c4;
-    u8 c5;
-    u8 p[2];
-    u32 flags;
-} A;
-typedef struct {
-    u8 pad[0xa6];
-    s16 s;
-} B;
-extern A data_ov116_020e7188;
-extern B data_ov116_020e7a88;
+#include "ov116_state.h"
+extern ResultWork sResultWork;
 void Result_UpdateFrame(void);
 s32 Result_ScrollOneLine(s32 mode) {
     s32 i;
     switch (mode) {
         case 3: {
-            if (data_ov116_020e7188.c5 == 0) {
+            if (sResultWork.firstRow == 0) {
                 return 0;
             }
-            data_ov116_020e7188.flags |= 0x100000;
-            data_ov116_020e7188.c5--;
-            data_ov116_020e7a88.s = -24;
+            sResultWork.hasScrollbar = 1;
+            sResultWork.firstRow--;
+            sResultUiState.scrollOffsetY = -24;
             for (i = 0; i < 24; i += 4) {
                 Result_UpdateFrame();
-                data_ov116_020e7a88.s += 4;
+                sResultUiState.scrollOffsetY += 4;
             }
-            data_ov116_020e7188.flags &= ~0x100000;
-            data_ov116_020e7a88.s = 0;
-            if (data_ov116_020e7188.c5 == 0) {
+            sResultWork.hasScrollbar     = 0;
+            sResultUiState.scrollOffsetY = 0;
+            if (sResultWork.firstRow == 0) {
                 return 0;
             }
             break;
         }
         case 4: {
-            if (data_ov116_020e7188.c5 + 6 >= data_ov116_020e7188.c4) {
+            if (sResultWork.firstRow + 6 >= sResultWork.rowCount) {
                 return 0;
             }
-            data_ov116_020e7188.flags |= 0x100000;
+            sResultWork.hasScrollbar = 1;
             for (i = 0; i < 24; i += 4) {
                 Result_UpdateFrame();
-                data_ov116_020e7a88.s -= 4;
+                sResultUiState.scrollOffsetY -= 4;
             }
-            data_ov116_020e7188.c5++;
-            data_ov116_020e7a88.s = 0;
-            data_ov116_020e7188.flags &= ~0x100000;
-            if (data_ov116_020e7188.c5 + 6 >= data_ov116_020e7188.c4) {
+            sResultWork.firstRow++;
+            sResultUiState.scrollOffsetY = 0;
+            sResultWork.hasScrollbar     = 0;
+            if (sResultWork.firstRow + 6 >= sResultWork.rowCount) {
                 return 0;
             }
         }

@@ -1,22 +1,15 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
 extern void *OS_AllocFromHeap(s32, s32, s32);
-extern u8 *data_ov000_02051548;
 
-typedef struct {
-    u32 a : 10;
-    u32 b : 1;
-    u32 c : 10;
-    u32 d : 11;
-} VramReg;
+void ResetVramMapX(s32 start, s32 count, s32 screen) {
+    DeletedChar *entry = (DeletedChar *) OS_AllocFromHeap(0, -1, 8);
 
-void ResetVramMapX(s32 a0, s32 a1, s32 a2) {
-    VramReg *r = (VramReg *) OS_AllocFromHeap(0, -1, 8);
-
-    r->a                                     = a0;
-    r->b                                     = a2;
-    r->c                                     = a1;
-    *(u32 *) ((u8 *) r + 4)                  = *(u32 *) (data_ov000_02051548 + 0x13c);
-    *(void **) (data_ov000_02051548 + 0x13c) = r;
+    entry->start          = start;
+    entry->bank           = screen;
+    entry->count          = count;
+    entry->next           = gBattle->deletedChars;
+    gBattle->deletedChars = entry;
 }

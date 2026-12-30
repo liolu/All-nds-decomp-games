@@ -1,5 +1,4 @@
 /* compiler: 1.2/sp3 */
-/* near start: 11 diffs with profile "1.2/sp3" */
 #include "m2c.h"
 
 typedef struct {
@@ -10,46 +9,46 @@ typedef struct {
     s32 *e;
 } FI;
 
-void NNSi_G2dUnpackNFT(u8 *arg0) {
-    u8 *var_r2;
-    s32 var_r1;
-    FI *temp_r6;
-    FI *temp_r6_2;
-    FI *temp_r6_3;
+void NNSi_G2dUnpackNFT(u8 *header) {
+    u8 *block;
+    s32 i;
+    FI *finf;
+    FI *cwdh;
+    FI *cmap;
 
-    var_r1 = 0;
-    var_r2 = arg0 + *(u16 *) (arg0 + 0xC);
-    if ((s32) * (u16 *) (arg0 + 0xE) <= 0) {
+    i     = 0;
+    block = header + *(u16 *) (header + 0xC);
+    if ((s32) * (u16 *) (header + 0xE) <= 0) {
         return;
     }
     do {
-        switch (*(u32 *) var_r2) {
+        switch (*(u32 *) block) {
             case 0x46494E46:
-                temp_r6    = (FI *) (var_r2 + 8);
-                temp_r6->c = (s32 *) ((u8 *) temp_r6->c + (s32) arg0);
-                if (temp_r6->d != NULL) {
-                    temp_r6->d = (s32 *) ((u8 *) temp_r6->d + (s32) arg0);
+                finf    = (FI *) (block + 8);
+                finf->c = (s32 *) ((u8 *) finf->c + (s32) header);
+                if (finf->d != NULL) {
+                    finf->d = (s32 *) ((u8 *) finf->d + (s32) header);
                 }
-                if (temp_r6->e != NULL) {
-                    temp_r6->e = (s32 *) ((u8 *) temp_r6->e + (s32) arg0);
+                if (finf->e != NULL) {
+                    finf->e = (s32 *) ((u8 *) finf->e + (s32) header);
                 }
                 break;
             case 0x43574448:
-                temp_r6_2 = (FI *) (var_r2 + 8);
-                if (temp_r6_2->b != 0) {
-                    temp_r6_2->b = temp_r6_2->b + (s32) arg0;
+                cwdh = (FI *) (block + 8);
+                if (cwdh->b != 0) {
+                    cwdh->b += (s32) header;
                 }
                 break;
             case 0x434D4150:
-                temp_r6_3 = (FI *) (var_r2 + 8);
-                if (temp_r6_3->c != NULL) {
-                    temp_r6_3->c = (s32 *) ((u8 *) temp_r6_3->c + (s32) arg0);
+                cmap = (FI *) (block + 8);
+                if (cmap->c != NULL) {
+                    cmap->c = (s32 *) ((u8 *) cmap->c + (s32) header);
                 }
                 break;
             case 0x43474C50:
                 break;
         }
-        var_r1 += 1;
-        var_r2 += *(s32 *) (var_r2 + 4);
-    } while (var_r1 < (s32) * (u16 *) (arg0 + 0xE));
+        i += 1;
+        block += *(s32 *) (block + 4);
+    } while (i < (s32) * (u16 *) (header + 0xE));
 }

@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK WifiSetupSession_SetRecvHandler(M2C_UNK, M2C_UNK);      /* extern */
+s32 WifiSetupSession_SetRecvHandler(s32, s32);
 
 void WifiSetupRequest_ClearRecvHandler(void) {
     WifiSetupSession_SetRecvHandler(0, 0);

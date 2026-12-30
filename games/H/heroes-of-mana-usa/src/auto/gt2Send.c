@@ -6,14 +6,14 @@ extern void gti2SendFilterCallback(void *, s32, s32, s32, s32);
 extern void gti2Send(void *, s32, s32, s32);
 extern void gti2MessageCheck(s32 *, s32 *);
 
-void gt2Send(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, ...) {
-    if (*(s32 *) (arg0 + 0xC) != 5) {
+void gt2Send(u8 *connection, s32 message, s32 length, s32 reliable, ...) {
+    if (*(s32 *) (connection + 0xC) != 5) {
         return;
     }
-    gti2MessageCheck(&arg1, &arg2);
-    if (ArrayLength(*(s32 *) (arg0 + 0x98)) != 0) {
-        gti2SendFilterCallback(arg0, 0, arg1, arg2, arg3);
+    gti2MessageCheck(&message, &length);
+    if (ArrayLength(*(s32 *) (connection + 0x98)) != 0) {
+        gti2SendFilterCallback(connection, 0, message, length, reliable);
         return;
     }
-    gti2Send(arg0, arg1, arg2, arg3);
+    gti2Send(connection, message, length, reliable);
 }

@@ -1,12 +1,12 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-extern s32 data_ov123_020e16fc;
-extern s32 data_ov123_020e1700;
+extern s32 sDwcLastError;
+extern s32 sDwcLastErrorCode;
 
 void DWC_ClearError(void) {
-    if (data_ov123_020e16fc != 9) {
-        data_ov123_020e16fc = 0;
-        data_ov123_020e1700 = 0;
+    if (sDwcLastError != 9) {
+        sDwcLastError     = 0;
+        sDwcLastErrorCode = 0;
     }
 }

@@ -1,53 +1,53 @@
 #include "m2c.h"
-typedef struct W {
-    void *vt;
-    s32 pad;
-    u8 a;
-    u8 b;
-    u8 c;
-    u8 d;
-} W;
-typedef struct O {
-    u8 pad[4];
-    void *p4;
-    s32 i8;
-    W *w;
-    s32 i10;
-    W *w14;
-    u8 b18;
-    u8 b19;
-    u8 b1a;
-    u8 b1b;
-} O;
+typedef struct ColorKey {
+    void *vtable;
+    s32 unk_04;
+    u8 red;
+    u8 green;
+    u8 blue;
+    u8 alpha;
+} ColorKey;
+typedef struct ColorCurvePlayer {
+    u8 unk_00[4];
+    void *data;
+    s32 frame;
+    ColorKey *key;
+    s32 keyFrame;
+    ColorKey *nextKey;
+    u8 red;
+    u8 green;
+    u8 blue;
+    u8 alpha;
+} ColorCurvePlayer;
 extern s32 KeyingColorCurveData_GetFirstKey(void *);
-extern W *MSL_OperatorNew(s32);
-extern W *KeyingColorCurveData_GetNextKey(void *, W *);
-extern void KeyingColorKey_GetColor(u8 *, W *);
-extern u8 data_ov004_020c98e0[];
-void KeyingColorCurvePlayer_Reset(O *o) {
-    u8 t[4];
-    W *w;
-    o->i8 = -1;
-    o->w  = (W *) KeyingColorCurveData_GetFirstKey(o->p4);
-    if (o->w == 0) {
-        w = MSL_OperatorNew(12);
-        if (w != 0) {
-            w->vt = data_ov004_020c98e0;
-            w->a  = 0;
-            w->b  = 0;
-            w->c  = 0;
-            w->d  = 0xff;
+extern ColorKey *MSL_OperatorNew(s32);
+extern ColorKey *KeyingColorCurveData_GetNextKey(void *, ColorKey *);
+extern void KeyingColorKey_GetColor(u8 *, ColorKey *);
+extern u8 gKeyingColorKeyVtable[];
+void KeyingColorCurvePlayer_Reset(ColorCurvePlayer *player) {
+    u8 color[4];
+    ColorKey *key;
+    player->frame = -1;
+    player->key   = (ColorKey *) KeyingColorCurveData_GetFirstKey(player->data);
+    if (player->key == 0) {
+        key = MSL_OperatorNew(12);
+        if (key != 0) {
+            key->vtable = gKeyingColorKeyVtable;
+            key->red    = 0;
+            key->green  = 0;
+            key->blue   = 0;
+            key->alpha  = 0xff;
         }
-        o->w = w;
+        player->key = key;
     }
-    o->i10 = 0;
-    o->w14 = KeyingColorCurveData_GetNextKey(o->p4, o->w);
-    if (o->w14 == 0) {
-        o->w14 = o->w;
+    player->keyFrame = 0;
+    player->nextKey  = KeyingColorCurveData_GetNextKey(player->data, player->key);
+    if (player->nextKey == 0) {
+        player->nextKey = player->key;
     }
-    KeyingColorKey_GetColor(t, o->w);
-    o->b18 = t[0];
-    o->b19 = t[1];
-    o->b1a = t[2];
-    o->b1b = t[3];
+    KeyingColorKey_GetColor(color, player->key);
+    player->red   = color[0];
+    player->green = color[1];
+    player->blue  = color[2];
+    player->alpha = color[3];
 }

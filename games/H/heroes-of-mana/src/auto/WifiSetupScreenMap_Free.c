@@ -1,11 +1,11 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK DWCi_HEAPlFree_(s32 **);                /* extern */
-M2C_UNK WifiSetupTask_Destroy(M2C_UNK, s32);          /* extern */
-extern s32 *data_ov123_020e46bc;
+s32 DWCi_HEAPlFree_(s32 **);
+s32 WifiSetupTask_Destroy(s32, s32);
+extern s32 *sScreenMap;
 
 void WifiSetupScreenMap_Free(void) {
-    WifiSetupTask_Destroy(1, *data_ov123_020e46bc);
-    DWCi_HEAPlFree_(&data_ov123_020e46bc);
+    WifiSetupTask_Destroy(1, *sScreenMap);
+    DWCi_HEAPlFree_(&sScreenMap);
 }

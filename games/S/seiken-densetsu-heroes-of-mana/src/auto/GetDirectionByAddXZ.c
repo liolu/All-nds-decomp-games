@@ -1,29 +1,29 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
-extern u8 data_ov003_020a3a54[];
+extern u8 sDirectionTable[];
 
-u8 GetDirectionByAddXZ(s32 arg0, s32 arg1) {
-    s32 temp_r0;
-    s32 temp_r2;
+u8 GetDirectionByAddXZ(s32 dx, s32 dz) {
+    s32 zSign;
+    s32 xSign;
     s32 idx;
 
-    if (arg0 > 0) {
-        temp_r2 = 1;
-    } else if (arg0 < 0) {
-        temp_r2 = 2;
+    if (dx > 0) {
+        xSign = 1;
+    } else if (dx < 0) {
+        xSign = 2;
     } else {
-        temp_r2 = 0;
+        xSign = 0;
     }
-    if (arg1 > 0) {
-        temp_r0 = 1;
+    if (dz > 0) {
+        zSign = 1;
     } else {
-        if (arg1 < 0) {
-            temp_r0 = 2;
+        if (dz < 0) {
+            zSign = 2;
         } else {
-            temp_r0 = 0;
+            zSign = 0;
         }
     }
-    idx = temp_r2;
-    idx = idx + temp_r0 * 3;
-    return data_ov003_020a3a54[idx];
+    idx = xSign;
+    idx += zSign * 3;
+    return sDirectionTable[idx];
 }

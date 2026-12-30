@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK WifiSetupStatic_GetData();                      /* extern */
+s32 WifiSetupStatic_GetData();
 
 void WifiSetupPlatform_GetRoot(void) {
     WifiSetupStatic_GetData();

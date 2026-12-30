@@ -1,56 +1,54 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-extern u8 *data_0203673c;
-extern u8 data_ov003_020b0cf0[];
-
 void Local2Global_ObjPara(void) {
-    u8 *p;
-    u8 *q;
-    u8 *r;
+    Unit *unit;
+    UnitStatus *entry;
+    UnitStatus *status;
     s32 i;
     s32 n;
-    u32 lr;
+    u32 bits;
 
-    p = data_ov003_020b0cf0;
-    i = 0;
-    q = *(u8 **) (data_0203673c + 0x24);
+    unit  = gUnits;
+    i     = 0;
+    entry = gGameData->units;
     do {
         i += 1;
-        *(s8 *) (q + 0x29) = -1;
-        q += 0x34;
+        entry->unitObjNo = -1;
+        entry++;
     } while (i < 0x58);
     n = 0;
     do {
-        r = (u8 *) ((u32) (*(s32 *) p << 0x1F) >> 0x1F);
-        if (r != 0 && (r = *(u8 **) (p + 0xE8), r != 0)) {
-            *(s8 *) (r + 0x18) = *(s8 *) (p + 0x66);
-            *(s8 *) (r + 0x19) = *(s8 *) (p + 0x67);
-            *(s8 *) (r + 0x1A) = *(s8 *) (p + 0x60);
-            *(s8 *) (r + 0x1B) = *(s8 *) (p + 0x61);
-            *(u8 *) (r + 0x1C) = *(u8 *) (p + 0xCC);
-            *(s8 *) (r + 0x1D) = *(s8 *) (p + 0xCD);
-            *(s8 *) (r + 0x1E) = *(s8 *) (p + 0xCE);
-            *(s8 *) (r + 0x1F) = *(s8 *) (p + 0xCF);
-            if (((u32) (*(u16 *) (p + 0xA8) << 0x10) >> 0x1E) == 2) {
-                *(u8 *) (r + 0x1C) = 5;
-                *(s8 *) (r + 0x1E) = (s8) ((u32) (*(u16 *) (p + 0xA8) << 0x19) >> 0x19);
-                *(s8 *) (r + 0x1F) = (s8) ((u32) (*(u16 *) (p + 0xA8) << 0x12) >> 0x19);
+        status = (UnitStatus *) unit->active;
+        if (status != 0 && (status = unit->status, status != 0)) {
+            status->unk_18         = unit->destX;
+            status->unk_19         = unit->destY;
+            status->x              = unit->cellX;
+            status->y              = unit->cellY;
+            status->considerType   = unit->considerType_u8;
+            status->considerTarget = unit->considerTarget;
+            status->considerX      = unit->considerX_s8;
+            status->considerY      = unit->considerY;
+            if (unit->anchorState == 2) {
+                status->considerType = 5;
+                status->considerX    = unit->hookX;
+                status->considerY    = unit->hookY;
             }
-            *(u8 *) (r + 0x20)  = *(u8 *) (p + 0xD0);
-            *(s8 *) (r + 0x21)  = *(s8 *) (p + 0xD1);
-            *(s8 *) (r + 0x22)  = *(s8 *) (p + 0xD2);
-            *(s8 *) (r + 0x23)  = *(s8 *) (p + 0xD3);
-            *(s32 *) (r + 0x24) = *(s32 *) (p + 0x6C);
-            lr                  = *(u32 *) p;
-            if ((((u32) (lr << 0xA) >> 0x18) == 1) || (((u32) (lr * 4) >> 0x1F) != 0)) {
-                *(u8 *) (r + 0x28) = (u8) ((*(u8 *) (r + 0x28) & ~7) | ((u8) * (s16 *) (p + 0x30) & 7));
+            status->orderType       = unit->orderType;
+            status->orderTarget     = unit->orderTarget;
+            status->orderX          = unit->orderX;
+            status->orderY          = unit->orderY;
+            status->levelMaskOrWait = unit->levelMask;
+            bits                    = unit->bits_0;
+            if ((GET_BITS(bits, 14, 8) == 1) || (((u32) (bits * 4) >> 0x1F) != 0)) {
+                status->dir = (u8) unit->targetDir;
             } else {
-                *(u8 *) (r + 0x28) = (u8) ((*(u8 *) (r + 0x28) & ~7) | ((u8) ((u32) (lr << 0x15) >> 0x1D) & 7));
+                status->dir = GET_BITS(bits, 8, 3);
             }
-            *(s8 *) (r + 0x29) = n;
+            status->unitObjNo = n;
         }
         n += 1;
-        p += 0x110;
-    } while ((s32) n < 0x42);
+        unit++;
+    } while (n < 0x42);
 }

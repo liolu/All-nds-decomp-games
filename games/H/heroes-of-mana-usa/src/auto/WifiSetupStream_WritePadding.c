@@ -4,7 +4,7 @@ typedef struct {
     s32 size;
     u8 *data;
 } V;
-extern u8 data_ov123_020de844;
+extern u8 kZeroPadding;
 u8 *MSL_OperatorNewArray(s32);
 void MSL_OperatorDeleteArray(u8 *);
 void WifiSetupStream_WritePadding(V **pv, s32 n) {
@@ -34,6 +34,6 @@ void WifiSetupStream_WritePadding(V **pv, s32 n) {
             v->cap  = ncap;
             v->data = nd;
         }
-        v->data[v->size++] = data_ov123_020de844;
+        v->data[v->size++] = kZeroPadding;
     }
 }

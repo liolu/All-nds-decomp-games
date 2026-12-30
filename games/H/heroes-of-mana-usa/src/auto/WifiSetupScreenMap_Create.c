@@ -1,16 +1,16 @@
 #include "m2c.h"
 
-M2C_UNK MIi_CpuCopyFast(M2C_UNK, s32, M2C_UNK);     /* extern */
-s32 *WifiSetupHeap_Alloc(s32, M2C_UNK);             /* extern */
-s32 WifiSetupTask_Create(M2C_UNK, M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
-extern s32 *data_ov123_020e469c;
-extern M2C_UNK WifiSetupScreenMap_VBlankUpload;
+s32 MIi_CpuCopyFast(s32, s32, s32);
+s32 *WifiSetupHeap_Alloc(s32, s32);
+s32 WifiSetupTask_Create(s32, s32 *, s32, s32);
+extern s32 *sScreenMap;
+extern s32 WifiSetupScreenMap_VBlankUpload;
 
-void WifiSetupScreenMap_Create(M2C_UNK arg0) {
-    s32 *temp_r0;
+void WifiSetupScreenMap_Create(s32 unused) {
+    s32 *screenMap;
 
-    temp_r0             = WifiSetupHeap_Alloc(0x608, 4);
-    data_ov123_020e469c = temp_r0;
-    MIi_CpuCopyFast(arg0, ((void *) ((u8 *) temp_r0 + 4)), 0x600);
-    *data_ov123_020e469c = WifiSetupTask_Create(1, &WifiSetupScreenMap_VBlankUpload, 0, 0x78);
+    screenMap  = WifiSetupHeap_Alloc(0x608, 4);
+    sScreenMap = screenMap;
+    MIi_CpuCopyFast(unused, ((void *) ((u8 *) screenMap + 4)), 0x600);
+    *sScreenMap = WifiSetupTask_Create(1, &WifiSetupScreenMap_VBlankUpload, 0, 0x78);
 }

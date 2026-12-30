@@ -1,15 +1,15 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK WifiSetupButtonBar_Lock();                      /* extern */
-M2C_UNK WifiSetupApp_SetStateFunc(M2C_UNK *);             /* extern */
-M2C_UNK WifiSetupTransfer_Cancel();                      /* extern */
-M2C_UNK WifiSetupFade_StartWait(M2C_UNK);               /* extern */
-extern u8 data_ov123_020dfaf8;
-extern M2C_UNK WifiSetupTransferWait_WaitFadeOut;
+s32 WifiSetupButtonBar_Lock();
+s32 WifiSetupApp_SetStateFunc(s32 *);
+s32 WifiSetupTransfer_Cancel();
+s32 WifiSetupFade_StartWait(s32);
+extern u8 sTransferWaitEvent;
+extern s32 WifiSetupTransferWait_WaitFadeOut;
 
 void WifiSetupTransferWait_Exit(void) {
-    if (data_ov123_020dfaf8 == 0) {
+    if (sTransferWaitEvent == 0) {
         WifiSetupTransfer_Cancel();
     }
     WifiSetupButtonBar_Lock();

@@ -1,14 +1,14 @@
 #include "m2c.h"
 
-typedef struct S {
-    u8 cnt;
-    u8 cur;
-    s16 x;
-    s32 pad4;
+typedef struct {
+    u8 totalRows;
+    u8 topRow;
+    s16 scrollOffset;
+    s32 unk_4;
     s32 flags;
-    u8 padc[6];
-    s16 n;
-} S;
+    u8 unk_C[6];
+    s16 visibleRows;
+} ListScrollbar;
 
 void Wifi_UpdateFrame(void);
 void Wifi_DrawRewardRow(s32, s32);
@@ -16,164 +16,164 @@ void Wifi_DrawList3Row(s32, s32, s32);
 void Wifi_DrawList4Row(s32, s32, s32);
 void Wifi_DrawList5Row(s32, s32, s32);
 
-s32 Wifi_ScrollByArrow(s32 arg0, S *s) {
+s32 Wifi_ScrollByArrow(s32 buttonId, ListScrollbar *scrollbar) {
     s32 i;
-    switch (arg0) {
+    switch (buttonId) {
         default:
             break;
         case 23:
-            if (s->cur == 0) {
+            if (scrollbar->topRow == 0) {
                 return 0;
             }
-            s->flags |= 0x100;
-            s->cur--;
+            scrollbar->flags |= 0x100;
+            scrollbar->topRow--;
             Wifi_DrawRewardRow(0, 0);
-            s->x = -24;
-            i    = 0;
+            scrollbar->scrollOffset = -24;
+            i                       = 0;
             do {
                 Wifi_UpdateFrame();
                 i += 4;
-                s->x += 4;
+                scrollbar->scrollOffset += 4;
             } while (i < 24);
-            s->flags &= ~0x100;
-            s->x = 0;
-            if (s->cur == 0) {
+            scrollbar->flags &= ~0x100;
+            scrollbar->scrollOffset = 0;
+            if (scrollbar->topRow == 0) {
                 return 0;
             }
             break;
         case 24:
-            if (s->cur + s->n >= s->cnt) {
+            if (scrollbar->topRow + scrollbar->visibleRows >= scrollbar->totalRows) {
                 return 0;
             }
-            s->flags |= 0x100;
+            scrollbar->flags |= 0x100;
             Wifi_DrawRewardRow(0xb, 0);
             i = 0;
             do {
                 Wifi_UpdateFrame();
                 i += 4;
-                s->x -= 4;
+                scrollbar->scrollOffset -= 4;
             } while (i < 24);
-            s->cur++;
-            s->x = 0;
-            s->flags &= ~0x100;
-            if (s->cur + s->n >= s->cnt) {
+            scrollbar->topRow++;
+            scrollbar->scrollOffset = 0;
+            scrollbar->flags &= ~0x100;
+            if (scrollbar->topRow + scrollbar->visibleRows >= scrollbar->totalRows) {
                 return 0;
             }
             break;
         case 31:
-            if (s->cur == 0) {
+            if (scrollbar->topRow == 0) {
                 return 0;
             }
-            s->flags |= 0x100;
-            s->cur--;
+            scrollbar->flags |= 0x100;
+            scrollbar->topRow--;
             Wifi_DrawList3Row(0, 0, 0);
-            s->x = -72;
-            i    = 0;
+            scrollbar->scrollOffset = -72;
+            i                       = 0;
             do {
                 Wifi_UpdateFrame();
                 i += 8;
-                s->x += 8;
+                scrollbar->scrollOffset += 8;
             } while (i < 72);
-            s->flags &= ~0x100;
-            s->x = 0;
-            if (s->cur == 0) {
+            scrollbar->flags &= ~0x100;
+            scrollbar->scrollOffset = 0;
+            if (scrollbar->topRow == 0) {
                 return 0;
             }
             break;
         case 32:
-            if (s->cur + s->n >= s->cnt) {
+            if (scrollbar->topRow + scrollbar->visibleRows >= scrollbar->totalRows) {
                 return 0;
             }
-            s->flags |= 0x100;
+            scrollbar->flags |= 0x100;
             Wifi_DrawList3Row(5, 0, 0);
             i = 0;
             do {
                 Wifi_UpdateFrame();
                 i += 8;
-                s->x -= 8;
+                scrollbar->scrollOffset -= 8;
             } while (i < 72);
-            s->cur++;
-            s->x = 0;
-            s->flags &= ~0x100;
-            if (s->cur + s->n >= s->cnt) {
+            scrollbar->topRow++;
+            scrollbar->scrollOffset = 0;
+            scrollbar->flags &= ~0x100;
+            if (scrollbar->topRow + scrollbar->visibleRows >= scrollbar->totalRows) {
                 return 0;
             }
             break;
         case 38:
-            if (s->cur == 0) {
+            if (scrollbar->topRow == 0) {
                 return 0;
             }
-            s->flags |= 0x100;
-            s->cur--;
+            scrollbar->flags |= 0x100;
+            scrollbar->topRow--;
             Wifi_DrawList4Row(0, 0, 0);
-            s->x = -48;
-            i    = 0;
+            scrollbar->scrollOffset = -48;
+            i                       = 0;
             do {
                 Wifi_UpdateFrame();
                 i += 8;
-                s->x += 8;
+                scrollbar->scrollOffset += 8;
             } while (i < 48);
-            s->flags &= ~0x100;
-            s->x = 0;
-            if (s->cur == 0) {
+            scrollbar->flags &= ~0x100;
+            scrollbar->scrollOffset = 0;
+            if (scrollbar->topRow == 0) {
                 return 0;
             }
             break;
         case 39:
-            if (s->cur + s->n >= s->cnt) {
+            if (scrollbar->topRow + scrollbar->visibleRows >= scrollbar->totalRows) {
                 return 0;
             }
-            s->flags |= 0x100;
+            scrollbar->flags |= 0x100;
             Wifi_DrawList4Row(5, 0, 0);
             i = 0;
             do {
                 Wifi_UpdateFrame();
                 i += 8;
-                s->x -= 8;
+                scrollbar->scrollOffset -= 8;
             } while (i < 48);
-            s->cur++;
-            s->x = 0;
-            s->flags &= ~0x100;
-            if (s->cur + s->n >= s->cnt) {
+            scrollbar->topRow++;
+            scrollbar->scrollOffset = 0;
+            scrollbar->flags &= ~0x100;
+            if (scrollbar->topRow + scrollbar->visibleRows >= scrollbar->totalRows) {
                 return 0;
             }
             break;
         case 44:
-            if (s->cur == 0) {
+            if (scrollbar->topRow == 0) {
                 return 0;
             }
-            s->flags |= 0x100;
-            s->cur--;
+            scrollbar->flags |= 0x100;
+            scrollbar->topRow--;
             Wifi_DrawList5Row(0, 0, 0);
-            s->x = -168;
-            i    = 0;
+            scrollbar->scrollOffset = -168;
+            i                       = 0;
             do {
                 Wifi_UpdateFrame();
                 i += 8;
-                s->x += 8;
+                scrollbar->scrollOffset += 8;
             } while (i < 168);
-            s->flags &= ~0x100;
-            s->x = 0;
-            if (s->cur == 0) {
+            scrollbar->flags &= ~0x100;
+            scrollbar->scrollOffset = 0;
+            if (scrollbar->topRow == 0) {
                 return 0;
             }
             break;
         case 45:
-            if (s->cur + s->n >= s->cnt) {
+            if (scrollbar->topRow + scrollbar->visibleRows >= scrollbar->totalRows) {
                 return 0;
             }
-            s->flags |= 0x100;
+            scrollbar->flags |= 0x100;
             Wifi_DrawList5Row(2, 0, 0);
             i = 0;
             do {
                 Wifi_UpdateFrame();
                 i += 8;
-                s->x -= 8;
+                scrollbar->scrollOffset -= 8;
             } while (i < 168);
-            s->cur++;
-            s->x = 0;
-            s->flags &= ~0x100;
-            if (s->cur + s->n >= s->cnt) {
+            scrollbar->topRow++;
+            scrollbar->scrollOffset = 0;
+            scrollbar->flags &= ~0x100;
+            if (scrollbar->topRow + scrollbar->visibleRows >= scrollbar->totalRows) {
                 return 0;
             }
             break;

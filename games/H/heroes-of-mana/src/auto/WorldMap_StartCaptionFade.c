@@ -1,30 +1,30 @@
-/* near start: 10 diffs with profile "2.0/sp1p5" */
+#include "hwregs.h"
 #include "m2c.h"
 
-extern u8 data_ov111_020ec2dc[];
-extern u8 data_ov111_020ec2d4[];
-extern u8 data_ov111_020ec2e0[];
-extern u8 *data_ov111_020f1bd8;
+extern u8 sWorldMapCaptionFrames[];
+extern u8 sWorldMapCaptions[];
+extern u8 sWorldMapCaptionDurations[];
+extern u8 *sWorldMapScript;
 extern s32 WorldMap_ReadScriptOperand(s32 a);
 extern void G2x_SetBlendAlpha_(u32 a, s32 b, s32 c, s32 d, s32 e);
 
-void WorldMap_StartCaptionFade(s32 idx, s32 arg) {
-    u32 off;
-    u32 v;
-    u8 *p;
+void WorldMap_StartCaptionFade(s32 captionNo, s32 blendPlane) {
+    u32 captionOffset;
+    u32 bits;
+    u8 *script;
 
-    off                                           = idx * 0x90;
-    *(u32 *) (data_ov111_020ec2dc + off)          = 0;
-    v                                             = WorldMap_ReadScriptOperand(2);
-    v                                             = (*(u32 *) (data_ov111_020ec2d4 + off) & 0x80007fff) | ((v << 16) >> 1);
-    *(volatile u32 *) (data_ov111_020ec2d4 + off) = v;
-    *(volatile u32 *) (data_ov111_020ec2e0 + off) = (v << 1) >> 16;
-    *(volatile u32 *) (data_ov111_020ec2d4 + off) |= 0x4400;
-    if (idx == 0) {
-        G2x_SetBlendAlpha_(0x4000050, arg, 0x3f, 0x10, 0);
+    captionOffset                                     = captionNo * 0x90;
+    *(u32 *) (sWorldMapCaptionFrames + captionOffset) = 0;
+    bits                                              = WorldMap_ReadScriptOperand(2);
+    bits = (*(u32 *) (sWorldMapCaptions + captionOffset) & 0x80007fff) | ((bits << 16) >> 1);
+    *(volatile u32 *) (sWorldMapCaptions + captionOffset)         = bits;
+    *(volatile u32 *) (sWorldMapCaptionDurations + captionOffset) = (bits << 1) >> 16;
+    *(volatile u32 *) (sWorldMapCaptions + captionOffset) |= 0x4400;
+    if (captionNo == 0) {
+        G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, blendPlane, 0x3f, 0x10, 0);
     } else {
-        G2x_SetBlendAlpha_(0x4001050, arg, 0x3f, 0x10, 0);
+        G2x_SetBlendAlpha_(REG_DB_BLDCNT_ADDR, blendPlane, 0x3f, 0x10, 0);
     }
-    p = data_ov111_020f1bd8;
-    *(u16 *) (p + 0x500 + 0xc) += 4;
+    script = sWorldMapScript;
+    *(u16 *) (script + 0x500 + 0xc) += 4;
 }

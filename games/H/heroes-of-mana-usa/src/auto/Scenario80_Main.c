@@ -1,4 +1,4 @@
-#include "m2c.h"
+#include "game_state.h"
 
 void InitializeOtherKuniAndUnit(void);
 void InitializeKuniAndUnit(void);
@@ -37,27 +37,16 @@ void MTG_FreeBattleEnd1(void);
 void MTG_FreeBattleEnd2(s32);
 void EndScriptRoutine(void);
 
-typedef struct {
-    u8 p0[0x90];
-    s32 f90;
-    u8 p1[0x3C];
-    u32 fD0;
-    u32 fD4;
-    u8 p2[0x688];
-    u32 f760;
-} G;
-extern G *data_ov000_02051548;
-
 void Scenario80_Main(void) {
     s32 flag = 0;
 
     for (;;) {
-        switch (data_ov000_02051548->fD4 & 0xFFFF) {
+        switch (gBattle->step) {
             default:
                 InitializeOtherKuniAndUnit();
-                if ((data_ov000_02051548->fD0 << 26) >> 31) {
+                if (gBattle->flag_D0_5) {
                     InitializeKuniAndUnit();
-                    data_ov000_02051548->f90 = 0x1A;
+                    gBattle->storyProgress = 0x1A;
                     SG_setParty();
                 }
                 Routine_FadeOutAll();
@@ -74,7 +63,7 @@ void Scenario80_Main(void) {
                 MTG_BGM_FadeOutAndChange(0x28);
                 ObjSet_allclear();
                 SetUpCarisumaSally();
-                data_ov000_02051548->fD0 = (data_ov000_02051548->fD0 & ~0x1E000) | 0x4000;
+                gBattle->mode_D0_13 = 2;
                 Routine_SetEvPosMode(2);
                 SelectCarisumaChar();
                 Routine_SetEvPos(flag);
@@ -91,19 +80,19 @@ void Scenario80_Main(void) {
                 EventDurringTitle(0x1F41);
             case 0x1F41:
                 if (GetUnitStatus(0xB) == 0) {
-                    data_ov000_02051548->fD4 = (data_ov000_02051548->fD4 & 0xFFFF0000) | 0x1F9C;
+                    gBattle->step = 0x1F9C;
                 } else if (CheckAllDeathStatusRect(0, 0xA) != 0) {
-                    data_ov000_02051548->fD4 = (data_ov000_02051548->fD4 & 0xFFFF0000) | 0x1F9E;
+                    gBattle->step = 0x1F9E;
                 } else if (CheckAllDeathStatusRect(0xF08, 0xF0F) != 0) {
-                    data_ov000_02051548->fD4 = (data_ov000_02051548->fD4 & 0xFFFF0000) | 0x1FA2;
+                    gBattle->step = 0x1FA2;
                 } else {
                     if (GetClearTimer() > 0x168 && flag == 0) {
                         flag = 1;
                         Scenario80_SetEnemyAiOrder(3);
                     }
-                    data_ov000_02051548->f760 &= ~1;
+                    gBattle->scriptAwake = 0;
                     OS_SleepThread(0);
-                    data_ov000_02051548->fD4 = (data_ov000_02051548->fD4 & 0xFFFF0000) | 0x1F41;
+                    gBattle->step = 0x1F41;
                 }
                 continue;
             case 0x1F9C:

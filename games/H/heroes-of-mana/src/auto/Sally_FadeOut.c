@@ -1,23 +1,24 @@
+#include "hwregs.h"
 #include "m2c.h"
 
-M2C_UNK GXx_SetMasterBrightness_(s32, s32);         /* extern */
-M2C_UNK Sally_WaitFrames(M2C_UNK);               /* extern */
+s32 GXx_SetMasterBrightness_(s32, s32);
+s32 Sally_WaitFrames(s32);
 
-void Sally_FadeOut(s32 arg0, s32 arg1, M2C_UNK arg2) {
-    s32 var_r5;
+void Sally_FadeOut(s32 endBrightness, s32 screenMask, s32 framesPerStep) {
+    s32 level;
 
-    var_r5 = 0;
-    if (arg0 > 0) {
+    level = 0;
+    if (endBrightness > 0) {
         return;
     }
     do {
-        Sally_WaitFrames(arg2);
-        if (arg1 & 1) {
-            GXx_SetMasterBrightness_(0x0400006C, var_r5);
+        Sally_WaitFrames(framesPerStep);
+        if (screenMask & 1) {
+            GXx_SetMasterBrightness_(REG_MASTER_BRIGHT_ADDR, level);
         }
-        if (arg1 & 2) {
-            GXx_SetMasterBrightness_(0x0400106C, var_r5);
+        if (screenMask & 2) {
+            GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT_ADDR, level);
         }
-        var_r5 -= 1;
-    } while (var_r5 >= arg0);
+        level -= 1;
+    } while (level >= endBrightness);
 }

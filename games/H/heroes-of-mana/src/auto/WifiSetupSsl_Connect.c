@@ -1,26 +1,26 @@
 #include "m2c.h"
+#include "ov123_state.h"
 
-M2C_UNK OS_CreateThread(void *, M2C_UNK *, M2C_UNK, void *, s32, s32); /* extern */
-M2C_UNK OS_KillThread(void *, M2C_UNK);             /* extern */
-s32 OS_IsThreadTerminated(void *);                          /* extern */
-M2C_UNK OS_SetThreadStackWarningOffset(void *, M2C_UNK);             /* extern */
-M2C_UNK WifiSetupDwcError_Set(M2C_UNK, M2C_UNK);      /* extern */
-s32 WifiSetupSsl_IsIdle();                          /* extern */
-M2C_UNK WifiSetupSsl_CloseSocket();                      /* extern */
-M2C_UNK WifiSetupSsl_WakeThread(void *);                /* extern */
-extern void *data_ov123_020e47a0;
-extern M2C_UNK WifiSetupSsl_RecvThread;
+s32 OS_CreateThread(void *, s32 *, s32, void *, s32, s32);
+s32 OS_KillThread(void *, s32);
+s32 OS_IsThreadTerminated(void *);
+s32 OS_SetThreadStackWarningOffset(void *, s32);
+s32 WifiSetupDwcError_Set(s32, s32);
+s32 WifiSetupSsl_IsIdle();
+s32 WifiSetupSsl_CloseSocket();
+s32 WifiSetupSsl_WakeThread(void *);
+extern s32 WifiSetupSsl_RecvThread;
 
-void WifiSetupSsl_Connect(s32 arg0, s16 arg1, s32 arg2) {
-    if (data_ov123_020e47a0 == NULL) {
+void WifiSetupSsl_Connect(s32 hostname, s16 port2, s32 callback) {
+    if (((u8 *) sSsl) == NULL) {
         WifiSetupDwcError_Set(6, -0x32);
         return;
     }
-    if (arg0 == 0) {
+    if (hostname == 0) {
         WifiSetupDwcError_Set(6, -0x32);
         return;
     }
-    if (M2C_FIELD(data_ov123_020e47a0, s32 *, 0) & ~0xFFFF) {
+    if (sSsl->flags & ~0xFFFF) {
         WifiSetupDwcError_Set(6, -0x32);
         return;
     }
@@ -28,21 +28,20 @@ void WifiSetupSsl_Connect(s32 arg0, s16 arg1, s32 arg2) {
         WifiSetupDwcError_Set(6, -0x32);
         return;
     }
-    M2C_FIELD(data_ov123_020e47a0, s32 *, 0x1C)   = arg0;
-    M2C_FIELD(data_ov123_020e47a0, s16 *, 0x20)   = arg1;
-    M2C_FIELD(data_ov123_020e47a0, s32 *, 0x19E4) = arg2;
-    if (OS_IsThreadTerminated(data_ov123_020e47a0 + 0x920) == 0) {
-        OS_KillThread(data_ov123_020e47a0 + 0x920, 0);
+    sSsl->hostName        = hostname;
+    sSsl->port            = port2;
+    sSsl->connectCallback = callback;
+    if (OS_IsThreadTerminated(((u8 *) sSsl) + 0x920) == 0) {
+        OS_KillThread(((u8 *) sSsl) + 0x920, 0);
     }
-    if (OS_IsThreadTerminated(data_ov123_020e47a0 + 0x860) == 0) {
-        OS_KillThread(data_ov123_020e47a0 + 0x860, 0);
+    if (OS_IsThreadTerminated(((u8 *) sSsl) + 0x860) == 0) {
+        OS_KillThread(((u8 *) sSsl) + 0x860, 0);
     }
-    if ((s32) M2C_FIELD(data_ov123_020e47a0, s32 *, 0x2C) >= 0) {
+    if ((s32) sSsl->sock >= 0) {
         WifiSetupSsl_CloseSocket();
     }
-    OS_CreateThread(data_ov123_020e47a0 + 0x860, &WifiSetupSsl_RecvThread, 0, data_ov123_020e47a0 + 0x11E4, 0x800,
-                    (s32) M2C_FIELD(data_ov123_020e47a0, u8 *, 0x9E0));
-    OS_SetThreadStackWarningOffset(data_ov123_020e47a0 + 0x860, 0x80);
-    WifiSetupSsl_WakeThread(data_ov123_020e47a0 + 0x860);
-    M2C_FIELD(data_ov123_020e47a0, s32 *, 0) = (s32) (M2C_FIELD(data_ov123_020e47a0, s32 *, 0) | 2);
+    OS_CreateThread(((u8 *) sSsl) + 0x860, &WifiSetupSsl_RecvThread, 0, ((u8 *) sSsl) + 0x11E4, 0x800, (s32) sSsl->unk_9E0);
+    OS_SetThreadStackWarningOffset(((u8 *) sSsl) + 0x860, 0x80);
+    WifiSetupSsl_WakeThread(((u8 *) sSsl) + 0x860);
+    sSsl->flags |= 2;
 }

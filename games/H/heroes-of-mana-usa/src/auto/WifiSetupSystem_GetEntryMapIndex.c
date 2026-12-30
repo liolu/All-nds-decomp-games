@@ -1,9 +1,9 @@
 #include "m2c.h"
-extern u8 *data_ov123_020e47c8;
+extern u8 *sWifiSystem;
 typedef void *(*Ov123M1)(void *, s32);
 typedef s32 (*Ov123M3)(void *);
 u16 WifiSetupSystem_GetEntryMapIndex(s32 a) {
-    u8 *p = data_ov123_020e47c8 + 0x530;
+    u8 *p = sWifiSystem + 0x530;
     void *r;
     p += 0x7000;
     r = (*(Ov123M1 *) (*(u8 **) p + 0x54))(p, a);

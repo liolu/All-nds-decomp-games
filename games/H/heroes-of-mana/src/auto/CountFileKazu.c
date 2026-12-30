@@ -5,48 +5,48 @@ extern unsigned int *OS_AllocFromHeap(int, int, int);
 extern void OS_Terminate(void);
 extern void FS_ReadFile(void *, unsigned int *, int);
 extern unsigned int *changePosNoForOverSea(int, int *, int *);
-extern int data_02036744;
+extern int gSkanaFile;
 
-unsigned int CountFileKazu(int arg16, unsigned int *p, ...) {
-    int sp0[10];
+unsigned int CountFileKazu(int depth, unsigned int *indices, ...) {
+    int indexBuffer[10];
     int i;
-    unsigned int *tbl;
+    unsigned int *path;
     unsigned int *buf;
-    unsigned int off;
-    unsigned int res;
-    tbl = changePosNoForOverSea((int) p, &arg16, sp0);
-    buf = OS_AllocFromHeap(0, -1, 0x10);
-    p   = tbl + 1;
-    if (FS_SeekFile(&data_02036744, *tbl * 4 + 4, 0) == 0) {
+    unsigned int dirPos;
+    unsigned int count;
+    path    = changePosNoForOverSea((int) indices, &depth, indexBuffer);
+    buf     = OS_AllocFromHeap(0, -1, 0x10);
+    indices = path + 1;
+    if (FS_SeekFile(&gSkanaFile, *path * 4 + 4, 0) == 0) {
         OS_Terminate();
     }
-    FS_ReadFile(&data_02036744, buf, 8);
-    off = *buf;
-    i   = 0;
-    if (arg16 - 1 > 0) {
+    FS_ReadFile(&gSkanaFile, buf, 8);
+    dirPos = *buf;
+    i      = 0;
+    if (depth - 1 > 0) {
         do {
-            if (FS_SeekFile(&data_02036744, off, 0) == 0) {
+            if (FS_SeekFile(&gSkanaFile, dirPos, 0) == 0) {
                 OS_Terminate();
             }
-            FS_ReadFile(&data_02036744, buf, 4);
-            if (*buf <= *p) {
-                *p = 0;
+            FS_ReadFile(&gSkanaFile, buf, 4);
+            if (*buf <= *indices) {
+                *indices = 0;
             }
-            if (FS_SeekFile(&data_02036744, off + (*p++ * 4 + 4), 0) == 0) {
+            if (FS_SeekFile(&gSkanaFile, dirPos + (*indices++ * 4 + 4), 0) == 0) {
                 OS_Terminate();
             }
-            FS_ReadFile(&data_02036744, buf, 8);
+            FS_ReadFile(&gSkanaFile, buf, 8);
             i++;
-            off = *buf;
-        } while (i < arg16 - 1);
+            dirPos = *buf;
+        } while (i < depth - 1);
     }
-    if (FS_SeekFile(&data_02036744, off, 0) == 0) {
+    if (FS_SeekFile(&gSkanaFile, dirPos, 0) == 0) {
         OS_Terminate();
     }
-    FS_ReadFile(&data_02036744, buf, 4);
-    res = *buf;
+    FS_ReadFile(&gSkanaFile, buf, 4);
+    count = *buf;
     if (buf != 0) {
         OS_FreeToHeap(0, -1, buf);
     }
-    return res;
+    return count;
 }

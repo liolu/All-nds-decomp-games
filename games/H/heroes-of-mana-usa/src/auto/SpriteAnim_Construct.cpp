@@ -9,10 +9,10 @@ struct Fx {
     }
 };
 
-struct V3 {
+struct Vec3fx {
     Fx x, y, z;
-    V3() {}
-    V3(s32 a, s32 b, s32 c) {
+    Vec3fx() {}
+    Vec3fx(s32 a, s32 b, s32 c) {
         x.v = a;
         y.v = b;
         z.v = c;
@@ -22,10 +22,10 @@ struct V3 {
         y.v = 0;
         z.v = 0;
     }
-    void Set(const V3 &o) {
-        x = o.x;
-        y = o.y;
-        z = o.z;
+    void Set(const Vec3fx &anim) {
+        x = anim.x;
+        y = anim.y;
+        z = anim.z;
     }
 };
 
@@ -33,71 +33,71 @@ struct Color {
     u8 r, g, b, a;
 };
 
-struct Sub {
+struct ObjData {
     virtual void f0();
     virtual void f1();
-    virtual void Init(s32 a);
+    virtual void Load(s32 a);
     u8 unk_4[0x20];
 };
 
-struct Obj {
+struct SpriteAnim {
     void *vt;
-    Sub sub;
-    u8 list28[8];
-    u8 list30[8];
-    s32 f38;
-    s32 f3c;
-    s32 f40;
-    V3 v44;
-    V3 v50;
-    V3 scale;
+    ObjData objData;
+    u8 seqList[8];
+    u8 partList[8];
+    s32 animNo;
+    s32 frame;
+    s32 speed;
+    Vec3fx position;
+    Vec3fx rotation;
+    Vec3fx scale;
     Color color;
-    u8 f6c;
-    s32 f70;
-    s32 f74;
-    s32 f78;
+    u8 flags;
+    s32 drawParam;
+    s32 currentStep;
+    s32 currentCell;
 };
 
 extern "C" {
-extern u8 data_ov004_020cf76c[];
-void ObjData_Construct(Sub *);
+extern u8 gSpriteAnimVtable[];
+void ObjData_Construct(ObjData *);
 void SpriteSeqList_Construct(void *);
 void SpritePartList_Construct(void *);
-void SpriteAnim_ForceAnim(Obj *, s32);
-Obj *SpriteAnim_Construct(Obj *o, s32 arg);
+void SpriteAnim_ForceAnim(SpriteAnim *, s32);
+SpriteAnim *SpriteAnim_Construct(SpriteAnim *anim, s32 source);
 }
 
-Obj *SpriteAnim_Construct(Obj *o, s32 arg) {
-    o->vt = data_ov004_020cf76c;
-    ObjData_Construct(&o->sub);
-    SpriteSeqList_Construct(o->list28);
-    SpritePartList_Construct(o->list30);
-    o->f3c = 0;
-    o->f40 = 0;
+SpriteAnim *SpriteAnim_Construct(SpriteAnim *anim, s32 source) {
+    anim->vt = gSpriteAnimVtable;
+    ObjData_Construct(&anim->objData);
+    SpriteSeqList_Construct(anim->seqList);
+    SpritePartList_Construct(anim->partList);
+    anim->frame = 0;
+    anim->speed = 0;
     // each vector is cleared by its default constructor, then by the member initialiser
-    o->v44.Zero();
-    o->v44.Zero();
-    o->v50.Zero();
-    o->v50.Zero();
-    o->scale.Zero();
-    o->scale.Zero();
-    o->color.r = 0;
-    o->color.g = 0;
-    o->color.b = 0;
-    o->color.a = 0xff;
-    o->f38     = 0;
-    o->f3c     = 0;
-    o->f40     = 0x10000;
-    o->scale.Set(V3(0x10000, 0x10000, 0x10000));
-    o->color.r = 0xff;
-    o->color.g = 0xff;
-    o->color.b = 0xff;
-    o->color.a = 0xff;
-    o->f6c     = 1;
-    o->f70     = 0;
-    o->f74     = 0;
-    o->f78     = 0;
-    o->sub.Init(arg);
-    SpriteAnim_ForceAnim(o, 0);
-    return o;
+    anim->position.Zero();
+    anim->position.Zero();
+    anim->rotation.Zero();
+    anim->rotation.Zero();
+    anim->scale.Zero();
+    anim->scale.Zero();
+    anim->color.r = 0;
+    anim->color.g = 0;
+    anim->color.b = 0;
+    anim->color.a = 0xff;
+    anim->animNo  = 0;
+    anim->frame   = 0;
+    anim->speed   = 0x10000;
+    anim->scale.Set(Vec3fx(0x10000, 0x10000, 0x10000));
+    anim->color.r     = 0xff;
+    anim->color.g     = 0xff;
+    anim->color.b     = 0xff;
+    anim->color.a     = 0xff;
+    anim->flags       = 1;
+    anim->drawParam   = 0;
+    anim->currentStep = 0;
+    anim->currentCell = 0;
+    anim->objData.Load(source);
+    SpriteAnim_ForceAnim(anim, 0);
+    return anim;
 }

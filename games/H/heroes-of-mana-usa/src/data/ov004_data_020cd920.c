@@ -9,14 +9,14 @@ extern u8 SharedPtrCtrl_BaseDtor[];
 extern u8 TexturePltPoolClass_CreateInstance[];
 extern u8 TexturePltPoolClass_GetName[];
 
-u32 data_ov004_020cd920[11] = {(u32) &TexturePltPoolClass_GetName,
-                               (u32) &TexturePltPoolClass_CreateInstance,
-                               0x00000000,
-                               0x00000000,
-                               (u32) &SharedPtrCtrl_BaseDtor,
-                               (u32) &SharedPtrCtrl_BaseDeleteDtor,
-                               (u32) &SharedPtrCtrl_GetZero,
-                               (u32) &SharedPtrCtrl_DisposeNoop,
-                               (u32) &SharedPtrCtrl_GetDeleterNull,
-                               0x00000000,
-                               0x00000000};
+u32 gTexturePltPoolClassVtable[11] = {(u32) &TexturePltPoolClass_GetName,
+                                      (u32) &TexturePltPoolClass_CreateInstance,
+                                      0x00000000,
+                                      0x00000000,
+                                      (u32) &SharedPtrCtrl_BaseDtor,
+                                      (u32) &SharedPtrCtrl_BaseDeleteDtor,
+                                      (u32) &SharedPtrCtrl_GetZero,
+                                      (u32) &SharedPtrCtrl_DisposeNoop,
+                                      (u32) &SharedPtrCtrl_GetDeleterNull,
+                                      0x00000000,
+                                      0x00000000};

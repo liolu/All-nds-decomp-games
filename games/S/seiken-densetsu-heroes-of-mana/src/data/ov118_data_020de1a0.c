@@ -4,4 +4,4 @@
 extern u8 data_ov118_020de1a8[];
 extern u8 data_ov118_020de1b8[];
 
-u32 data_ov118_020de1a0[2] = {(u32) &data_ov118_020de1b8, (u32) &data_ov118_020de1a8};
+u32 gStoryFilePathTable[2] = {(u32) &data_ov118_020de1b8, (u32) &data_ov118_020de1a8};

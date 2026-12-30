@@ -1,5 +1,7 @@
 /* compiler: 2.0/sp1p5 */
+#include "hwregs.h"
 #include "m2c.h"
+#include "ov111_state.h"
 
 void MIi_CpuClearFast(s32, void *, s32);
 void MIi_CpuClear16(s32, void *, s32);
@@ -10,228 +12,198 @@ s32 WorldMap_ShowMessageFrame(s32);
 s32 WorldMap_ScrollMessageText(s32);
 s32 setOneMojiChr(u16, u16, void *, u16);
 
-typedef struct {
-    u32 on : 1;
-    u32 p1 : 4;
-    u32 b5 : 1;
-    u32 b6 : 1;
-    u32 b7 : 1;
-    u32 b8 : 1;
-    u32 b9 : 1;
-    u32 mode : 3;
-    u32 b13 : 1;
-    u32 rest : 18;
-} Flags;
+extern WorldMapMessageWindow sWorldMapMessageWindows[];
 
-typedef struct {
-    u32 w0;
-    u16 *f1c0;
-    Flags f;
-    s32 f1c8;
-    s32 f1cc;
-    s32 f1d0;
-    s32 f1d4;
-    s32 f1d8;
-    u8 *f1dc;
-    void *f1e0;
-    void *f1e4;
-    u8 *f1e8;
-    u8 *f1ec;
-    u16 f1f0;
-    u16 f1f2;
-    u16 f1f4;
-    u16 f1f6;
-    u16 f1f8;
-    u16 f1fa;
-} Ent;
-
-extern Ent data_ov111_020ec19c[];
-
-static inline void finish(int no) {
-    data_ov111_020ec19c[no].f.b13  = 1;
-    data_ov111_020ec19c[no].f.mode = 4;
+static inline void finishWindow(int windowNo) {
+    sWorldMapMessageWindows[windowNo].stalled = 1;
+    sWorldMapMessageWindows[windowNo].mode    = 4;
 }
 
-static inline void putChr(int i, s32 sz) {
-    MIi_CpuCopy16(data_ov111_020ec19c[i].f1dc, (u8 *) data_ov111_020ec19c[i].w0 + (data_ov111_020ec19c[i].f1d0 << 5), sz);
+static inline void copyCharTiles(int windowNo, s32 size) {
+    MIi_CpuCopy16(sWorldMapMessageWindows[windowNo].drawPtr,
+                  (u8 *) sWorldMapMessageWindows[windowNo].vram + (sWorldMapMessageWindows[windowNo].tileIndex << 5), size);
 }
 
-void WorldMap_ProcessMessageChars(s32 i) {
-    Ent *e;
-    u8 *cur;
-    s32 fin;
-    s32 did;
-    s32 lines;
-    u32 c;
+void WorldMap_ProcessMessageChars(s32 windowNo) {
+    WorldMapMessageWindow *window;
+    u8 *text;
+    s32 atEnd;
+    s32 drew;
+    s32 columns;
+    u32 code;
 
-    fin = 0;
-    did = 0;
+    atEnd = 0;
+    drew  = 0;
 
-    e = &data_ov111_020ec19c[i];
-    if (e->f.on == 0) {
+    window = &sWorldMapMessageWindows[windowNo];
+    if (window->active == 0) {
         return;
     }
-    cur   = data_ov111_020ec19c[i].f1e8;
-    lines = 0;
-    if (cur >= data_ov111_020ec19c[i].f1ec || *cur == 0xFF) {
-        fin = 1;
+    text    = sWorldMapMessageWindows[windowNo].textCursor;
+    columns = 0;
+    if (text >= sWorldMapMessageWindows[windowNo].textEnd || *text == 0xFF) {
+        atEnd = 1;
     }
-    if (fin != 0) {
-        if (e->f.mode == 0) {
-            e->f.mode = 1;
+    if (atEnd != 0) {
+        if (window->mode == 0) {
+            window->mode = 1;
         } else {
-            switch (e->f.mode) {
+            switch (window->mode) {
                 case 1:
                 case 3:
-                    finish(i);
+                    finishWindow(windowNo);
                     break;
                 case 4:
-                    if (e->f.b9 == 0) {
-                        MIi_CpuClearFast(0, data_ov111_020ec19c[i].f1c0, 0x800);
+                    if (window->keepText == 0) {
+                        MIi_CpuClearFast(0, sWorldMapMessageWindows[windowNo].screenMap, 0x800);
                     }
-                    OS_FreeToHeap(0, -1, data_ov111_020ec19c[i].f1e4);
-                    OS_FreeToHeap(0, -1, data_ov111_020ec19c[i].f1e0);
-                    e->f.on = 0;
-                    if (i == 0) {
-                        *(u16 *) 0x4000050 = 0;
+                    OS_FreeToHeap(0, -1, sWorldMapMessageWindows[windowNo].textData);
+                    OS_FreeToHeap(0, -1, sWorldMapMessageWindows[windowNo].tileBuffer);
+                    window->active = 0;
+                    if (windowNo == 0) {
+                        *(u16 *) REG_BLDCNT_ADDR = 0;
                     } else {
-                        *(u16 *) 0x4001050 = 0;
+                        *(u16 *) REG_DB_BLDCNT_ADDR = 0;
                     }
                     break;
             }
         }
     } else {
-        c = *cur;
-        if (c >= 0xE0) {
-            switch (c - 0xE0) {
+        code = *text;
+        if (code >= 0xE0) {
+            switch (code - 0xE0) {
                 case 0:
-                    data_ov111_020ec19c[i].f1f2 = data_ov111_020ec19c[i].f1f0;
-                    cur++;
-                    MIi_CpuClear16(0, data_ov111_020ec19c[i].f1e0, 0x900);
-                    data_ov111_020ec19c[i].f1dc = data_ov111_020ec19c[i].f1e0;
-                    data_ov111_020ec19c[i].f1f4 = 0;
-                    if (data_ov111_020ec19c[i].f1f6 >= 4 && e->f.b6 == 0) {
-                        e->f.b5                     = 1;
-                        data_ov111_020ec19c[i].f1fa = 2;
+                    sWorldMapMessageWindows[windowNo].penXSigned_u16 = sWorldMapMessageWindows[windowNo].startXSigned_u16;
+                    text++;
+                    MIi_CpuClear16(0, sWorldMapMessageWindows[windowNo].tileBuffer, 0x900);
+                    sWorldMapMessageWindows[windowNo].drawPtr             = sWorldMapMessageWindows[windowNo].tileBuffer;
+                    sWorldMapMessageWindows[windowNo].penColumnSigned_u16 = 0;
+                    if (sWorldMapMessageWindows[windowNo].penLineSigned_u16 >= 4 && window->noFrame == 0) {
+                        window->scrolling                            = 1;
+                        sWorldMapMessageWindows[windowNo].scrollRows = 2;
                     } else {
-                        data_ov111_020ec19c[i].f1f6 += 2;
+                        sWorldMapMessageWindows[windowNo].penLineSigned_u16 += 2;
                     }
                     break;
                 case 1:
                 case 3:
                 case 4:
-                    cur++;
+                    text++;
                     break;
                 case 2:
-                    if (WorldMap_WaitMessageAdvance(i) != 0) {
-                        cur++;
+                    if (WorldMap_WaitMessageAdvance(windowNo) != 0) {
+                        text++;
                     }
                     break;
                 case 5:
-                    cur++;
+                    text++;
                     break;
                 case 8:
-                    cur += 2;
+                    text += 2;
                     break;
                 case 13:
-                    cur += 2;
+                    text += 2;
                     break;
                 case 14:
-                    cur += 2;
+                    text += 2;
                     break;
                 case 11:
-                    cur++;
-                    e->f.b7 = 1;
+                    text++;
+                    window->frameStyle = 1;
                     break;
                 case 12:
-                    cur++;
-                    e->f.b6 = 1;
+                    text++;
+                    window->noFrame = 1;
                     break;
                 case 18:
-                    cur++;
-                    e->f.b9 = 1;
+                    text++;
+                    window->keepText = 1;
                     break;
                 default:
-                    cur++;
+                    text++;
                     break;
             }
         } else {
-            if (WorldMap_ShowMessageFrame(i) == 0) {
-                e->f.b13 = 1;
+            if (WorldMap_ShowMessageFrame(windowNo) == 0) {
+                window->stalled = 1;
                 return;
             }
-            if (WorldMap_ScrollMessageText(i) == 0) {
-                e->f.b13 = 1;
+            if (WorldMap_ScrollMessageText(windowNo) == 0) {
+                window->stalled = 1;
                 return;
             }
-            c = data_ov111_020ec19c[i].f1f2 + (u16) setOneMojiChr((cur[0] << 8) | cur[1], data_ov111_020ec19c[i].f1f8,
-                                                                  data_ov111_020ec19c[i].f1dc, data_ov111_020ec19c[i].f1f2);
-            cur += 2;
-            data_ov111_020ec19c[i].f1f2 = c & 7;
-            lines += (s32) c >> 3;
-            did = 1;
+            code = sWorldMapMessageWindows[windowNo].penXSigned_u16 +
+                   (u16) setOneMojiChr((text[0] << 8) | text[1], sWorldMapMessageWindows[windowNo].colorSigned_u16,
+                                       sWorldMapMessageWindows[windowNo].drawPtr,
+                                       sWorldMapMessageWindows[windowNo].penXSigned_u16);
+            text += 2;
+            sWorldMapMessageWindows[windowNo].penXSigned_u16 = code & 7;
+            columns += (s32) code >> 3;
+            drew = 1;
         }
     }
-    data_ov111_020ec19c[i].f1e8 = cur;
-    if (did == 0) {
+    sWorldMapMessageWindows[windowNo].textCursor = text;
+    if (drew == 0) {
         return;
     }
     {
-        u16 n;
-        int sz;
-        s32 v;
-        int col;
-        u8 *buf;
-        u16 *p;
+        u16 tileColumns;
+        int size;
+        s32 tileAttr;
+        int bgColor;
+        u8 *pixels;
+        u16 *screen;
         s32 k;
-        u32 col4;
+        u32 bgColorHigh;
         int pos;
 
-        if (e->f.b6 == 0) {
-            col = 0x88;
+        if (window->noFrame == 0) {
+            bgColor = 0x88;
         } else {
-            data_ov111_020ec19c[i].f1d4 = 0xE000;
-            col                         = 0;
+            sWorldMapMessageWindows[windowNo].screenAttr = 0xE000;
+            bgColor                                      = 0;
         }
-        if (data_ov111_020ec19c[i].f1f2 & 7) {
-            n = lines + 1;
+        if (sWorldMapMessageWindows[windowNo].penXSigned_u16 & 7) {
+            tileColumns = columns + 1;
         } else {
-            n = lines;
+            tileColumns = columns;
         }
-        sz  = n << 6;
-        buf = data_ov111_020ec19c[i].f1dc;
-        k   = 0;
-        if (sz > 0) {
-            col4 = col << 4;
+        size   = tileColumns << 6;
+        pixels = sWorldMapMessageWindows[windowNo].drawPtr;
+        k      = 0;
+        if (size > 0) {
+            bgColorHigh = bgColor << 4;
             do {
                 u32 lo;
                 u32 hi;
 
-                lo = buf[k];
+                lo = pixels[k];
                 hi = lo & 0xF0;
                 if (hi == 0) {
-                    hi = col4;
+                    hi = bgColorHigh;
                 }
                 lo &= 0xF;
                 if (lo == 0) {
-                    lo = col;
+                    lo = bgColor;
                 }
-                buf[k] = lo | hi;
+                pixels[k] = lo | hi;
                 k++;
-            } while (k < sz);
+            } while (k < size);
         }
-        putChr(i, sz);
-        pos = data_ov111_020ec19c[i].f1f4 + (data_ov111_020ec19c[i].f1c8 + (data_ov111_020ec19c[i].f1cc << 5));
-        p   = data_ov111_020ec19c[i].f1c0 + (pos + (data_ov111_020ec19c[i].f1f6 << 5));
-        v   = data_ov111_020ec19c[i].f1d0 + data_ov111_020ec19c[i].f1d4;
-        for (k = 0; k < n; k++) {
-            p[0]    = v;
-            p[0x20] = v + 1;
-            v += 2;
-            p++;
+        copyCharTiles(windowNo, size);
+        pos = sWorldMapMessageWindows[windowNo].penColumnSigned_u16 +
+              (sWorldMapMessageWindows[windowNo].column + (sWorldMapMessageWindows[windowNo].row << 5));
+        screen =
+            sWorldMapMessageWindows[windowNo].screenMap + (pos + (sWorldMapMessageWindows[windowNo].penLineSigned_u16 << 5));
+        tileAttr = sWorldMapMessageWindows[windowNo].tileIndex + sWorldMapMessageWindows[windowNo].screenAttr;
+        for (k = 0; k < tileColumns; k++) {
+            screen[0]    = tileAttr;
+            screen[0x20] = tileAttr + 1;
+            tileAttr += 2;
+            screen++;
         }
-        data_ov111_020ec19c[i].f1d0 += sz / 32;
-        data_ov111_020ec19c[i].f1dc += lines << 6;
-        data_ov111_020ec19c[i].f1f4 += lines;
+        sWorldMapMessageWindows[windowNo].tileIndex += size / 32;
+        sWorldMapMessageWindows[windowNo].drawPtr += columns << 6;
+        sWorldMapMessageWindows[windowNo].penColumnSigned_u16 += columns;
     }
 }

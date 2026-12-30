@@ -1,10 +1,16 @@
 #include "m2c.h"
 
-M2C_UNK FS_WaitAsync(s32);                          /* extern */
+typedef struct MovieStream {
+    u8 pad_0[0xC];
+    s32 file;
+    u8 busy;
+} MovieStream;
 
-void Movie_StreamWaitAsync(void *arg0) {
-    if (M2C_FIELD(arg0, u8 *, 0x10) == 1) {
-        FS_WaitAsync(M2C_FIELD(arg0, s32 *, 0xC));
+s32 FS_WaitAsync(s32);
+
+void Movie_StreamWaitAsync(MovieStream *stream) {
+    if (stream->busy == 1) {
+        FS_WaitAsync(stream->file);
     }
-    M2C_FIELD(arg0, u8 *, 0x10) = 0U;
+    stream->busy = 0;
 }

@@ -1,133 +1,98 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-typedef struct V3 {
+typedef struct Vec32i {
     s32 x, y, z;
-} V3;
+} Vec32i;
 
 typedef struct {
-    u8 pad0[4];
-    u16 h4;
-    u16 h6;
-    u16 h8;
-    u8 padA[2];
-    s32 *wc;
-    s32 w10;
-    s32 w14;
-    s32 w18;
-    u8 pad1c[0x7C - 0x1C];
-} FlyArm;
-
-typedef struct {
-    u8 pad0[0x1C];
-    u32 f1c_lo : 12;
-    u32 count : 8;
-    u32 f1c_hi : 12;
-    u8 pad20[0x1E0 - 0x20];
-    s32 w1e0;
-    u8 pad1e4[0x248 - 0x1E4];
-    FlyArm *arms;
-} FlyGlobal;
-
-typedef struct {
-    s32 kind;
-    u16 h4;
-    u16 h6;
+    s32 unitNo;
+    u16 patternNo;
+    u16 paletteNo;
     u32 arm : 8;
     u32 mode : 5;
     u32 w8b : 19;
-} FlyArg;
+} FlyArmDesc;
 
 typedef struct {
-    u32 w0lo : 8;
-    u32 dir : 3;
-    u32 w0hi : 21;
-    u8 pad4[0x22 - 4];
-    u16 h22;
-    u8 pad24[0x110 - 0x24];
-} UnitTbl;
-
-typedef struct {
-    u32 kind : 8;
-    u32 w0hi : 24;
-    u16 h4;
-    u16 h6;
-    u16 h8;
-    u16 ha;
-    s32 *wc;
-    s32 w10;
-    s32 w14;
-    s32 w18;
-    s16 h1c;
-    s16 h1e;
-    s16 h20;
-    u16 h22;
-    s32 w24, w28, w2c;
-    s32 w30;
+    u32 unitNo : 8;
+    u32 unk_0_8 : 24;
+    u16 patternNo;
+    u16 paletteNo;
+    u16 animPattern;
+    u16 attackSerial;
+    s32 *pattern;
+    s32 palette;
+    s32 patternSize;
+    s32 unk_18;
+    s16 yaw;
+    s16 speed;
+    s16 unk_20;
+    u16 totalFrames;
+    s32 startX, startY, startZ;
+    s32 unk_30;
     u8 pad34[0x40 - 0x34];
-    s32 w40, w44, w48;
-    s16 h4c;
-    s16 h4e;
-    s16 h50;
-    u16 h52;
-    s32 w54;
-    s32 w58;
-    s32 w5c;
+    s32 posX, posY, posZ;
+    s16 frames;
+    s16 pitch;
+    s16 delay;
+    u16 unk_52;
+    s32 texData;
+    s32 tex;
+    s32 palAddr;
     u8 pad60[0x7C - 0x60];
-} FlyWork;
+} FlyArmWork;
 
-extern FlyGlobal *data_ov000_0204d468;
-extern UnitTbl data_ov003_020acb90[];
-
-void *OS_AllocFromHeap(u32 a, s32 b, s32 c);
+void *OS_AllocFromHeap(u32, s32, s32);
 void MIi_CpuClear16(s32 v, void *dst, s32 n);
-void SetFlyAnimation(void *o, s32 a, s32 b);
+void SetFlyAnimation(void *work, s32 a, s32 speed);
 void ReadAnaFileOfsSize(s32 ofs, void *dst, s32 size);
-void AddFlyArm(void *o, void *c);
+void AddFlyArm(void *work, void *desc);
 
-void SetOneFlyArmWork(V3 *pos, u16 ang, s32 b, s32 d, s32 e, s32 f, FlyArg *c) {
-    FlyArm *arms;
-    FlyWork *o;
-    FlyArm *src;
-    u32 idx;
+void SetOneFlyArmWork(Vec32i *pos, u16 yaw, s32 speed, s32 pitch, s32 frames, s32 delay, FlyArmDesc *desc) {
+    FlyArmRes *flyArms;
+    FlyArmWork *work;
+    FlyArmRes *armRes;
+    u32 armNo;
     s32 anim;
-    s32 r;
+    s32 angle;
 
-    arms = data_ov000_0204d468->arms;
-    o    = OS_AllocFromHeap(0, -1, 0x7C);
-    MIi_CpuClear16(0, o, 0x7C);
-    idx = c->arm;
-    if (idx >= data_ov000_0204d468->count) {
-        idx = 0;
+    flyArms = gBattle->flyArmData;
+    work    = OS_AllocFromHeap(0, -1, 0x7C);
+    MIi_CpuClear16(0, work, 0x7C);
+    armNo = desc->arm;
+    if (armNo >= gBattle->flyArmCount) {
+        armNo = 0;
     }
-    o->w24 = o->w40 = pos->x;
-    o->w28 = o->w44 = pos->y;
-    o->w2c = o->w48 = pos->z;
-    o->h1c          = ang;
-    o->h1e          = b;
-    src             = &arms[idx];
-    o->w30          = b;
-    o->h4c          = e;
-    o->h22          = e;
-    o->h4e          = d;
-    o->h50          = f;
-    anim            = 0;
-    o->h20          = 0;
-    o->h8           = src->h8;
-    o->h4           = src->h4;
-    o->h6           = src->h6;
-    o->wc           = src->wc;
-    o->w10          = src->w10;
-    o->w14          = src->w14;
-    o->w18          = src->w18;
-    o->h52          = c->h6;
-    o->kind         = c->kind;
-    o->ha           = data_ov003_020acb90[o->kind].h22;
-    switch (c->mode) {
+    work->startX = work->posX = pos->x;
+    work->startY = work->posY = pos->y;
+    work->startZ = work->posZ = pos->z;
+    work->yaw                 = yaw;
+    work->speed               = speed;
+    armRes                    = &flyArms[armNo];
+    work->unk_30              = speed;
+    work->frames              = frames;
+    work->totalFrames         = frames;
+    work->pitch               = pitch;
+    work->delay               = delay;
+    anim                      = 0;
+    work->unk_20              = 0;
+    work->animPattern         = armRes->animPattern;
+    work->patternNo           = armRes->patternNo;
+    work->paletteNo           = armRes->paletteNo;
+    work->pattern             = (s32 *) armRes->pattern;
+    work->palette             = armRes->palette;
+    work->patternSize         = armRes->unk_14;
+    work->unk_18              = armRes->unk_18;
+    work->unk_52              = desc->paletteNo;
+    work->unitNo              = desc->unitNo;
+    work->attackSerial        = gUnits[work->unitNo].attackSerial;
+    switch (desc->mode) {
         case 2:
-            r      = -(data_ov000_0204d468->w1e0 - 0x2A3);
-            o->h4e = data_ov003_020acb90[c->kind].dir;
-            switch ((((s32) data_ov003_020acb90[c->kind].dir + ((u16) ((r << 16) / 1200) >> 13)) & 7) >> 1) {
+            angle       = -(gBattle->cameraYaw - 0x2A3);
+            work->pitch = gUnits[desc->unitNo].dir;
+            switch ((((s32) gUnits[desc->unitNo].dir + ((u16) ((angle << 16) / 1200) >> 13)) & 7) >> 1) {
                 case 0:
                 case 1:
                     anim = 0;
@@ -142,29 +107,30 @@ void SetOneFlyArmWork(V3 *pos, u16 ang, s32 b, s32 d, s32 e, s32 f, FlyArg *c) {
                     anim = 0;
                     break;
             }
-            SetFlyAnimation(o, anim, 0);
-            *(u32 *) o |= 0x200;
+            SetFlyAnimation(work, anim, 0);
+            *(u32 *) work |= 0x200;
             break;
         case 3:
         case 6:
-            SetFlyAnimation(o, anim, anim);
-            *(u32 *) o |= 0x200;
+            SetFlyAnimation(work, anim, anim);
+            *(u32 *) work |= 0x200;
             break;
         default:
         case 0:
         case 1:
         case 4:
         case 5:
-            SetFlyAnimation(o, 0, 0);
+            SetFlyAnimation(work, 0, 0);
             break;
     }
-    *(u32 *) o |= 0x400;
-    if (o->wc[1] == 0) {
-        o->w54 = o->wc[2] + (((s32 *) o->wc[3])[1] & ~0xFF000000);
+    *(u32 *) work |= 0x400;
+    if (work->pattern[1] == 0) {
+        work->texData = work->pattern[2] + (((s32 *) work->pattern[3])[1] & ~0xFF000000);
     } else {
-        o->w54 = (s32) OS_AllocFromHeap(0, -1, o->w14 + 0xC);
-        ReadAnaFileOfsSize(o->wc[1] + (((s32 *) o->wc[3])[1] & ~0xFF000000), (void *) o->w54, o->w14 + 0xC);
+        work->texData = OS_AllocFromHeap(0, -1, work->patternSize + 0xC);
+        ReadAnaFileOfsSize(work->pattern[1] + (((s32 *) work->pattern[3])[1] & ~0xFF000000), (void *) work->texData,
+                           work->patternSize + 0xC);
     }
-    o->w58 = o->w5c = -1;
-    AddFlyArm(o, c);
+    work->tex = work->palAddr = -1;
+    AddFlyArm(work, desc);
 }

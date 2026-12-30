@@ -1,13 +1,13 @@
 #include "m2c.h"
 
-M2C_UNK **MSL_OperatorNew(M2C_UNK);                   /* extern */
-extern M2C_UNK data_ov004_020cedb8;
+s32 **MSL_OperatorNew(s32);
+extern M2C_UNK gCameraSettingEventVtable;
 
 void CameraSettingEventClass_CreateInstance(void) {
-    M2C_UNK **temp_r0;
+    s32 **obj;
 
-    temp_r0 = MSL_OperatorNew(0x14);
-    if (temp_r0 != NULL) {
-        *temp_r0 = &data_ov004_020cedb8;
+    obj = MSL_OperatorNew(0x14);
+    if (obj != NULL) {
+        *obj = &gCameraSettingEventVtable;
     }
 }

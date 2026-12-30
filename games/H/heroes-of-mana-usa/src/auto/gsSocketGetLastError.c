@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-extern s32 data_ov123_020e0e34;
+extern s32 sGsSocketError;
 
 s32 gsSocketGetLastError(void) {
-    return data_ov123_020e0e34;
+    return sGsSocketError;
 }

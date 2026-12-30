@@ -1,20 +1,21 @@
 #include "m2c.h"
+#include "ov123_class_state.h"
 
-M2C_UNK WifiSetupStream_Deserialize(M2C_UNK, void *);       /* extern */
-s16 WifiSetupStream_ReadU16(M2C_UNK);                   /* extern */
-M2C_UNK WifiSetupStream_Skip(M2C_UNK, M2C_UNK);      /* extern */
+s32 WifiSetupStream_Deserialize(s32, void *);
+s16 WifiSetupStream_ReadU16(s32);
+s32 WifiSetupStream_Skip(s32, s32);
 
-void WifiSetupEntryList_Deserialize(void *arg0, M2C_UNK arg1) {
-    s32 var_r4;
-    void *var_r5;
+void WifiSetupEntryList_Deserialize(WifiSetupEntryList *self, s32 stream) {
+    s32 i;
+    void *entry;
 
-    M2C_FIELD(arg0, s16 *, 4) = WifiSetupStream_ReadU16(arg1);
-    WifiSetupStream_Skip(arg1, 2);
-    var_r5 = arg0 + 8;
-    var_r4 = 0;
+    self->header = WifiSetupStream_ReadU16(stream);
+    WifiSetupStream_Skip(stream, 2);
+    entry = ((u8 *) self) + 8;
+    i     = 0;
     do {
-        WifiSetupStream_Deserialize(arg1, var_r5);
-        var_r4 += 1;
-        var_r5 += 0x28;
-    } while (var_r4 < 5);
+        WifiSetupStream_Deserialize(stream, entry);
+        i += 1;
+        entry += 0x28;
+    } while (i < 5);
 }

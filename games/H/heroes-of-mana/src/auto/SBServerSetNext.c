@@ -1,5 +1,5 @@
 #include "m2c.h"
 
-void SBServerSetNext(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x20) = arg1;
+void SBServerSetNext(void *server, s32 next) {
+    M2C_FIELD(server, s32 *, 0x20) = next;
 }

@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK DWCi_Acc_CreateUserData();                      /* extern */
+s32 DWCi_Acc_CreateUserData();
 
 void DWC_CreateUserData(void) {
     DWCi_Acc_CreateUserData();

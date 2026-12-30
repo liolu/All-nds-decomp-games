@@ -1,16 +1,16 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-M2C_UNK WaitSyncCounter(M2C_UNK);               /* extern */
-M2C_UNK RestoreCameraPositon(M2C_UNK);               /* extern */
-M2C_UNK WaitSyncCamera();                      /* extern */
-M2C_UNK MovingGameGo();                      /* extern */
-M2C_UNK cameraTargetIconON(s32);                   /* extern */
-M2C_UNK HpBar_Status_IconON();                      /* extern */
-M2C_UNK MoveOnClearTimer();                      /* extern */
+s32 WaitSyncCounter(s32);
+s32 RestoreCameraPositon(s32);
+s32 WaitSyncCamera();
+s32 MovingGameGo();
+s32 cameraTargetIconON(s32);
+s32 HpBar_Status_IconON();
+s32 MoveOnClearTimer();
 
-void MTG_EndEvent(M2C_UNK arg0) {
-    cameraTargetIconON(arg0);
+void MTG_EndEvent(s32 unused) {
+    cameraTargetIconON(unused);
     HpBar_Status_IconON();
     RestoreCameraPositon(0x3C);
     WaitSyncCamera();

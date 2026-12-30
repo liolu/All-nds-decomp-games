@@ -1,23 +1,23 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK gpiAppendIntToBuffer(void **, void *, s32);  /* extern */
-M2C_UNK gpiAppendStringToBuffer(void **, void *, M2C_UNK *); /* extern */
+s32 gpiAppendIntToBuffer(void **, void *, s32);
+s32 gpiAppendStringToBuffer(void **, void *, s32 *);
 extern M2C_UNK data_ov123_020da7a4;
-extern M2C_UNK data_ov123_020da7bc;
+extern M2C_UNK kGpKeyProfileid2;
 extern M2C_UNK data_ov123_020da7c8;
 extern M2C_UNK data_ov123_020da7d0;
 
-s32 gpiSendGetInfo(void **arg0, s32 arg1, s32 arg2) {
-    void *temp_r4;
+s32 gpiSendGetInfo(void **connection, s32 profileId, s32 operationId) {
+    void *iconnection;
 
-    temp_r4 = *arg0;
-    gpiAppendStringToBuffer(arg0, temp_r4 + 0x1F4, &data_ov123_020da7a4);
-    gpiAppendIntToBuffer(arg0, temp_r4 + 0x1F4, M2C_FIELD(temp_r4, s32 *, 0x198));
-    gpiAppendStringToBuffer(arg0, temp_r4 + 0x1F4, &data_ov123_020da7bc);
-    gpiAppendIntToBuffer(arg0, temp_r4 + 0x1F4, arg1);
-    gpiAppendStringToBuffer(arg0, temp_r4 + 0x1F4, &data_ov123_020da7c8);
-    gpiAppendIntToBuffer(arg0, temp_r4 + 0x1F4, arg2);
-    gpiAppendStringToBuffer(arg0, temp_r4 + 0x1F4, &data_ov123_020da7d0);
+    iconnection = *connection;
+    gpiAppendStringToBuffer(connection, iconnection + 0x1F4, &data_ov123_020da7a4);
+    gpiAppendIntToBuffer(connection, iconnection + 0x1F4, M2C_FIELD(iconnection, s32 *, 0x198));
+    gpiAppendStringToBuffer(connection, iconnection + 0x1F4, &kGpKeyProfileid2);
+    gpiAppendIntToBuffer(connection, iconnection + 0x1F4, profileId);
+    gpiAppendStringToBuffer(connection, iconnection + 0x1F4, &data_ov123_020da7c8);
+    gpiAppendIntToBuffer(connection, iconnection + 0x1F4, operationId);
+    gpiAppendStringToBuffer(connection, iconnection + 0x1F4, &data_ov123_020da7d0);
     return 0;
 }

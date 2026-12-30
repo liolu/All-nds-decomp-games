@@ -7,11 +7,11 @@ typedef struct {
 R *SOCLi_CreateCommandPacket(void *, s32, s32);
 s32 SOCLi_ExecCommandPacketInRecvPipe(s32, R *);
 extern u8 SOCLi_EnableSslCallBack[];
-s32 SOCLi_ExecEnableSslCommand(s32 arg0, s32 arg1) {
-    R *r = SOCLi_CreateCommandPacket(SOCLi_EnableSslCallBack, arg0, 1);
+s32 SOCLi_ExecEnableSslCommand(s32 socket, s32 sslContext) {
+    R *r = SOCLi_CreateCommandPacket(SOCLi_EnableSslCallBack, socket, 1);
     if (r == NULL) {
         return -0x21;
     }
-    r->v = arg1;
-    return SOCLi_ExecCommandPacketInRecvPipe(arg0, r);
+    r->v = sslContext;
+    return SOCLi_ExecCommandPacketInRecvPipe(socket, r);
 }

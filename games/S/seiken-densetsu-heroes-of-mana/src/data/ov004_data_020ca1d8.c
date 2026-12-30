@@ -11,14 +11,14 @@ extern u8 CameraSettingEventData_DeleteDtor[];
 extern u8 CameraSettingEventDataClass_CreateInstance[];
 extern u8 CameraSettingEventDataClass_GetName[];
 
-u32 data_ov004_020ca1d8[4] = {(u32) &CameraSettingEventDataClass_GetName, (u32) &CameraSettingEventDataClass_CreateInstance,
-                              0x00000000, 0x00000000};
-u32 data_ov004_020ca1e8[9] = {(u32) &CameraSettingEventData_Destruct,
-                              (u32) &CameraSettingEventData_DeleteDtor,
-                              (u32) &CameraSettingEventData_TouchStatic,
-                              (u32) &SharedPtrCtrl_DisposeNoop,
-                              (u32) &SharedPtrCtrl_GetDeleterNull,
-                              (u32) &CameraSettingEventData_Load,
-                              (u32) &CameraSettingEventData_CreateEvent,
-                              0x00000000,
-                              0x00000000};
+u32 gCameraSettingEventDataClassVtable[4] = {(u32) &CameraSettingEventDataClass_GetName,
+                                             (u32) &CameraSettingEventDataClass_CreateInstance, 0x00000000, 0x00000000};
+u32 gCameraSettingEventDataVtable[9]      = {(u32) &CameraSettingEventData_Destruct,
+                                             (u32) &CameraSettingEventData_DeleteDtor,
+                                             (u32) &CameraSettingEventData_TouchStatic,
+                                             (u32) &SharedPtrCtrl_DisposeNoop,
+                                             (u32) &SharedPtrCtrl_GetDeleterNull,
+                                             (u32) &CameraSettingEventData_Load,
+                                             (u32) &CameraSettingEventData_CreateEvent,
+                                             0x00000000,
+                                             0x00000000};

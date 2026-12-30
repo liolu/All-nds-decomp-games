@@ -1,24 +1,11 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef int s32;
+#include "game_state.h"
 
 typedef struct {
     s32 w[7];
 } Pos7;
-typedef struct {
-    u8 pad0[0x90];
-    s32 f90;
-    u8 pad1[0xd0 - 0x94];
-    u32 fd0;
-    u32 fd4;
-    u8 pad2[0x760 - 0xd8];
-    u32 f760;
-} Glob;
 
-extern Glob *data_ov000_02051548;
-extern Pos7 data_ov078_020d077c;
-extern Pos7 data_ov078_020d0798;
+extern Pos7 gScenario73PartyXTable;
+extern Pos7 gScenario73PartyZTable;
 
 void InitializeOtherKuniAndUnit(void);
 void InitializeKuniAndUnit(void);
@@ -60,19 +47,19 @@ void MTG_FreeBattleEnd2(s32);
 void EndScriptRoutine(void);
 
 void Scenario73_Main(void) {
-    Pos7 a   = data_ov078_020d077c;
-    Pos7 b   = data_ov078_020d0798;
+    Pos7 a   = gScenario73PartyXTable;
+    Pos7 b   = gScenario73PartyZTable;
     s32 flag = 0;
 
     for (;;) {
-        switch ((u32) (u16) data_ov000_02051548->fd4) {
+        switch (gBattle->step) {
             default:
             case 0x1ce4:
             case 0x1ce5:
                 InitializeOtherKuniAndUnit();
-                if ((data_ov000_02051548->fd0 << 26) >> 31) {
+                if (gBattle->flag_D0_5) {
                     InitializeKuniAndUnit();
-                    data_ov000_02051548->f90 = 0x1a;
+                    gBattle->storyProgress = 0x1a;
                     SG_setParty();
                 }
                 Routine_FadeOutAll();
@@ -88,7 +75,7 @@ void Scenario73_Main(void) {
                 MTG_BGM_FadeOutAndChange(0x28);
                 ObjSet_allclear();
                 SetUpCarisumaSally();
-                data_ov000_02051548->fd0 = (data_ov000_02051548->fd0 & ~0x1e000) | 0xa000;
+                gBattle->mode_D0_13 = 5;
                 Routine_SetEvPosMode(2);
                 SelectCarisumaChar();
                 Routine_SetEvPos(0);
@@ -106,19 +93,19 @@ void Scenario73_Main(void) {
                 EventDurringTitle(0x1c85);
             case 0x1c85:
                 if (GetUnitStatus(0xb) == 0) {
-                    data_ov000_02051548->fd4 = (data_ov000_02051548->fd4 & 0xffff0000) | 0x1ce0;
+                    gBattle->step = 0x1ce0;
                 } else if (CheckAllDeathStatusRect(0, 10) != 0) {
-                    data_ov000_02051548->fd4 = (data_ov000_02051548->fd4 & 0xffff0000) | 0x1ce2;
+                    gBattle->step = 0x1ce2;
                 } else if (CountEnemyUnit() == 0) {
-                    data_ov000_02051548->fd4 = (data_ov000_02051548->fd4 & 0xffff0000) | 0x1ce6;
+                    gBattle->step = 0x1ce6;
                 } else {
                     if (MTG_Check_Live_No(0xf0b, 0xf23) <= 10 && flag == 0) {
                         flag = 1;
                         Scenario73_SetEnemyAiOrder(3);
                     }
-                    data_ov000_02051548->f760 &= ~1;
+                    gBattle->scriptAwake = 0;
                     OS_SleepThread(0);
-                    data_ov000_02051548->fd4 = (data_ov000_02051548->fd4 & 0xffff0000) | 0x1c85;
+                    gBattle->step = 0x1c85;
                 }
                 continue;
             case 0x1ce0:

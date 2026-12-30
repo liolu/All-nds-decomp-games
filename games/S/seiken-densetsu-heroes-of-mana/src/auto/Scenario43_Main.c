@@ -1,32 +1,6 @@
+#include "game_state.h"
 #include "m2c.h"
 
-typedef struct {
-    u8 pad0[0x14];
-    u32 p14 : 8;
-    u32 tsel : 4;
-    u32 q14 : 20;
-    u8 pad18[0xb8];
-    u32 wd0_lo : 5;
-    u32 wd0_f : 1;
-    u32 wd0_hi : 26;
-    u32 hd4 : 16;
-    u32 hd4hi : 16;
-} G;
-
-typedef struct {
-    u8 pad[0x210];
-    u32 lo : 14;
-    u32 mid : 14;
-    u32 hi : 4;
-} Ent;
-
-typedef struct {
-    u8 pad[0x28];
-    u8 *tbl;
-} Gl;
-
-extern G *data_ov000_0204d468;
-extern Gl *data_02038538;
 void InitializeKuniAndUnit(void);
 void KuniNameSet(s32, s32);
 void SetShisetuLevel(s32, s32);
@@ -58,9 +32,8 @@ void EndScriptRoutine(void);
 void Scenario43_Main(void) {
     s32 i;
     s32 j;
-    Ent *e;
     while (1) {
-        switch (data_ov000_0204d468->hd4) {
+        switch (gBattle->step) {
             default:
                 InitializeKuniAndUnit();
                 KuniNameSet(0, 1);
@@ -101,15 +74,11 @@ void Scenario43_Main(void) {
                 SetUpSallyForCharNo(3, 2);
                 Routine_SetEvPosMode(2);
                 SelectCarisumaChar();
-                if (data_ov000_0204d468->wd0_f) {
-                    e      = (Ent *) (data_02038538->tbl + data_ov000_0204d468->tsel * 0x2D0);
-                    e->lo  = 7;
-                    e      = (Ent *) (data_02038538->tbl + data_ov000_0204d468->tsel * 0x2D0);
-                    e->mid = 8;
-                    e      = (Ent *) (data_02038538->tbl + (data_ov000_0204d468->tsel ^ 1) * 0x2D0);
-                    e->lo  = 7;
-                    e      = (Ent *) (data_02038538->tbl + (data_ov000_0204d468->tsel ^ 1) * 0x2D0);
-                    e->mid = 8;
+                if (gBattle->flag_D0_5) {
+                    gGameData->nations[gBattle->myNation].gaia      = 7;
+                    gGameData->nations[gBattle->myNation].trent     = 8;
+                    gGameData->nations[gBattle->myNation ^ 1].gaia  = 7;
+                    gGameData->nations[gBattle->myNation ^ 1].trent = 8;
                 }
                 Routine_KyotenChange(0x1a);
                 ObjSet_allclear();

@@ -3,13 +3,13 @@
 
 void DWCi_StopMatching(s32, s32);
 
-s32 DWCi_HandleNNResult(s32 arg0) {
+s32 DWCi_HandleNNResult(s32 nnResult) {
     s32 err;
 
-    if (arg0 == 0) {
+    if (nnResult == 0) {
         return 0;
     }
-    switch (arg0) {
+    switch (nnResult) {
         case 1:
             return 1;
         case 2:
@@ -19,5 +19,5 @@ s32 DWCi_HandleNNResult(s32 arg0) {
     if (err != 0) {
         DWCi_StopMatching(err, 0xFFFEB007);
     }
-    return arg0;
+    return nnResult;
 }

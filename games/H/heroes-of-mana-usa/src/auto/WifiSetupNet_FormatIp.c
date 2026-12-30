@@ -2,14 +2,14 @@
 #include "m2c.h"
 
 void OS_SPrintf(void *, char *, u32, u32, u32, u32);
-extern u8 *data_ov123_020e46b0;
+extern u8 *sNetData;
 extern char data_ov123_020de2cc[];
 
-void WifiSetupNet_FormatIp(void *arg0) {
+void WifiSetupNet_FormatIp(void *textOut) {
     u8 *base;
     u8 *t;
 
-    base = data_ov123_020e46b0;
+    base = sNetData;
     t    = base + 0x4C0;
-    OS_SPrintf(arg0, data_ov123_020de2cc, t[0], t[1], t[2], t[3]);
+    OS_SPrintf(textOut, data_ov123_020de2cc, t[0], t[1], t[2], t[3]);
 }

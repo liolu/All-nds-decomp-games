@@ -1,122 +1,108 @@
 /* compiler: 2.0/sp1p5 */
+#include "game_state.h"
 #include "m2c.h"
 typedef struct {
     s32 w[7];
 } Copy7;
 
-void CameraMoveAndWait(s32, s32, s32, s32, s32, s32, s32); /* extern */
-s32 CheckAllDeathStatusRect(s32, s32);          /* extern */
-void EndScriptRoutine(void);                         /* extern */
-void EventDurringTitle(s32);                     /* extern */
-s32 GetClearTimer(void);                                /* extern */
-s32 GetDireOfUnit(s32);                             /* extern */
-void GetHpOrResourceAndMax(s32, s32 *, s32 *);   /* extern */
-s32 GetUnitStatus(s32);                             /* extern */
-void GetXZOfUnit(s32, s32 *, s32 *);             /* extern */
-void HpBar_Status_IconOFF(void);                     /* extern */
-void InitializeKuniAndUnit(void);                    /* extern */
-void InitializeOtherKuniAndUnit(void);               /* extern */
-void InitializeSiteOfAreaMap(void);                  /* extern */
-void KuniNameSet(s32, s32);              /* extern */
-void MTG_BGM_FadeOutAndChange(s32);          /* extern */
-void MTG_BattleStart(s32, s32);          /* extern */
-void MTG_CarisumaPosArrange(Copy7 *, Copy7 *); /* extern */
-void MTG_EndEvent(void);                             /* extern */
-void MTG_FreeBattleEnd1(void);                       /* extern */
-void MTG_FreeBattleEnd2(s32);                /* extern */
-void MTG_StartEvent(void);                           /* extern */
-void MessagePutAndWait(s32);                     /* extern */
-void OS_SleepThread(s32);                    /* extern */
-void ObjSet(s32, s32, s32, s32);             /* extern */
-void ObjSet_allclear(void);                          /* extern */
-void PutAreaMapUP_LCD(void);                         /* extern */
-void PutBtlResultForFreeWithoutSave(void);           /* extern */
-void PutOnOffTimer(s32);                     /* extern */
-void PutOnePlanePicUP_LCD(s32);              /* extern */
-void RecoverHpOrResourceByPer(s32, s32);     /* extern */
-void Routine_BGMvolChange(s32, s32);     /* extern */
-void Routine_FadeInAll(void);                        /* extern */
-void Routine_FadeInAllWithMoveByCount(s32);  /* extern */
-void Routine_FadeOutAll(void);                       /* extern */
-void Routine_FadeOutAllByCount(s32);         /* extern */
-void Routine_FadeOutAllWithMoveByCount(s32); /* extern */
-void Routine_KyotenChange(s32);              /* extern */
-void Routine_ScreenRGB_OFF(void);                    /* extern */
-void Routine_ScreenRGB_ON(void);                     /* extern */
-void Routine_ScreenRGB_alpha(s32, s32, s32); /* extern */
-void Routine_ScreenRGB_rgb(s32, s32, s32, s32); /* extern */
-void Routine_SetEvPos(s32);                      /* extern */
-void Routine_SetEvPosFadeIn(void);                   /* extern */
-void Routine_SetEvPosMode(s32);              /* extern */
-void Routine_ShakeScreen(s32, s32);      /* extern */
-void Routine_SoundEffect(s32);                   /* extern */
-void Routine_StopSoundEffect(s32, s32);      /* extern */
-void SG_setParty(void);                              /* extern */
-void SG_setSisetuFree(void);                         /* extern */
-void SelectCarisumaChar(void);                       /* extern */
-void SetAikyoEffectWithXYZ(s32, s32, s32, s32, s32, s32, s32); /* extern */
-void SetRoutineByCallGodBeast(void (*)(void));        /* extern */
-void SetUpCarisumaSally(void);                       /* extern */
-void StockDataForRetry(void);                        /* extern */
-void StopMovingGame(void);                           /* extern */
-void TG_objLookObj_withRelay(s32, s32);  /* extern */
-void TG_setObjDirection_withRelay(s32, s32); /* extern */
-void WaitSyncAikyoEffect(s32, s32);      /* extern */
-void WaitSyncCounter(s32);                   /* extern */
-void WaitSyncUnit(s32);                      /* extern */
-void cameraTargetIconOFF(void);                      /* extern */
-void Scenario91_SetupBattle(void);                      /* extern */
-void Scenario91_PickRandomSpot(s32 *, s32 *);          /* extern */
-typedef struct {
-    u8 pad0[0x90];
-    s32 w90;
-    u8 pad94[0x3C];
-    u32 f0 : 5;
-    u32 f5 : 1;
-    u32 f6 : 7;
-    u32 f13 : 4;
-    u32 f17 : 15;
-    u32 step : 16;
-    u32 stepHi : 16;
-    u8 padD8[0x688];
-    u32 b0 : 1;
-    u32 brest : 31;
-} SceneWork;
-extern SceneWork *data_ov000_0204d468;
-extern Copy7 data_ov096_020cc940;
-extern Copy7 data_ov096_020cc95c;
-extern s32 data_ov096_020cc980;
+void CameraMoveAndWait(s32, s32, s32, s32, s32, s32, s32);
+s32 CheckAllDeathStatusRect(s32, s32);
+void EndScriptRoutine(void);
+void EventDurringTitle(s32);
+s32 GetClearTimer(void);
+s32 GetDireOfUnit(s32);
+void GetHpOrResourceAndMax(s32, s32 *, s32 *);
+s32 GetUnitStatus(s32);
+void GetXZOfUnit(s32, s32 *, s32 *);
+void HpBar_Status_IconOFF(void);
+void InitializeKuniAndUnit(void);
+void InitializeOtherKuniAndUnit(void);
+void InitializeSiteOfAreaMap(void);
+void KuniNameSet(s32, s32);
+void MTG_BGM_FadeOutAndChange(s32);
+void MTG_BattleStart(s32, s32);
+void MTG_CarisumaPosArrange(Copy7 *, Copy7 *);
+void MTG_EndEvent(void);
+void MTG_FreeBattleEnd1(void);
+void MTG_FreeBattleEnd2(s32);
+void MTG_StartEvent(void);
+void MessagePutAndWait(s32);
+void OS_SleepThread(s32);
+void ObjSet(s32, s32, s32, s32);
+void ObjSet_allclear(void);
+void PutAreaMapUP_LCD(void);
+void PutBtlResultForFreeWithoutSave(void);
+void PutOnOffTimer(s32);
+void PutOnePlanePicUP_LCD(s32);
+void RecoverHpOrResourceByPer(s32, s32);
+void ReleaseRetryData(void);
+void Routine_BGMvolChange(s32, s32);
+void Routine_FadeInAll(void);
+void Routine_FadeInAllWithMoveByCount(s32);
+void Routine_FadeOutAll(void);
+void Routine_FadeOutAllByCount(s32);
+void Routine_FadeOutAllWithMoveByCount(s32);
+void Routine_KyotenChange(s32);
+void Routine_ScreenRGB_OFF(void);
+void Routine_ScreenRGB_ON(void);
+void Routine_ScreenRGB_alpha(s32, s32, s32);
+void Routine_ScreenRGB_rgb(s32, s32, s32, s32);
+void Routine_SetEvPos(s32);
+void Routine_SetEvPosFadeIn(void);
+void Routine_SetEvPosMode(s32);
+void Routine_ShakeScreen(s32, s32);
+void Routine_SoundEffect(s32);
+void Routine_StopSoundEffect(s32, s32);
+void SG_setParty(void);
+void SG_setSisetuFree(void);
+void SelectCarisumaChar(void);
+void SetAikyoEffectWithXYZ(s32, s32, s32, s32, s32, s32, s32);
+void SetRoutineByCallGodBeast(void (*)(void));
+void SetUpCarisumaSally(void);
+void StockDataForRetry(void);
+void StopMovingGame(void);
+void TG_objLookObj_withRelay(s32, s32);
+void TG_setObjDirection_withRelay(s32, s32);
+void WaitSyncAikyoEffect(s32, s32);
+void WaitSyncCounter(s32);
+void WaitSyncUnit(s32);
+void cameraTargetIconOFF(void);
+void Scenario91_SetupBattle(void);
+void Scenario91_PickRandomSpot(s32 *, s32 *);
+extern Copy7 gScenario91PartyXTable;
+extern Copy7 gScenario91PartyZTable;
+extern s32 gScenario91GodBeastCalled;
 void Scenario91_SetGodBeastFlag(void);
 
 void Scenario91_Main(void) {
-    Copy7 spA = data_ov096_020cc940;
-    Copy7 spB = data_ov096_020cc95c;
-    s32 sp24;
-    s32 sp20;
-    s32 sp1C;
-    s32 sp18;
-    s32 sp14;
-    s32 sp10;
-    s32 spC;
-    s32 var_r8;
-    s32 var_r7;
-    s32 var_r6;
-    s32 var_r11;
-    s32 var_r5;
-    s32 var_r9;
+    Copy7 posTable  = gScenario91PartyXTable;
+    Copy7 posTable2 = gScenario91PartyZTable;
+    s32 spotX;
+    s32 spotZ;
+    s32 hp;
+    s32 hpMax;
+    s32 bossX;
+    s32 bossZ;
+    s32 startTime;
+    s32 fallenId;
+    s32 isFallen;
+    s32 isWaiting;
+    s32 moveCount;
+    s32 n;
+    s32 j;
 
-    var_r8  = 0;
-    var_r7  = 0;
-    var_r6  = 0;
-    spC     = 0;
-    var_r11 = 0;
+    fallenId  = 0;
+    isFallen  = 0;
+    isWaiting = 0;
+    startTime = 0;
+    moveCount = 0;
     for (;;) {
-        switch (data_ov000_0204d468->step) {
+        switch (gBattle->step) {
             default:
                 InitializeOtherKuniAndUnit();
-                if (data_ov000_0204d468->f5 != 0) {
+                if (gBattle->flag_D0_5 != 0) {
                     InitializeKuniAndUnit();
-                    data_ov000_0204d468->w90 = 0x19;
+                    gBattle->storyProgress = 0x19;
                 }
                 Routine_FadeOutAll();
                 Routine_BGMvolChange(0, 1);
@@ -187,12 +173,12 @@ void Scenario91_Main(void) {
                 WaitSyncCounter(0x1E);
                 CameraMoveAndWait(0x3C, 1, 8, 0, -1, 0x96, -1);
                 WaitSyncCounter(0x3C);
-                var_r6 = 0;
+                isWaiting = 0;
                 do {
                     MessagePutAndWait(-1);
                     WaitSyncCounter(0xF);
-                    var_r6 += 1;
-                } while (var_r6 < 3);
+                    isWaiting += 1;
+                } while (isWaiting < 3);
                 Routine_SetEvPosFadeIn();
                 Routine_SetEvPos(7);
                 CameraMoveAndWait(0x3C, 1, 7, 0, -1, -1, -1);
@@ -201,12 +187,12 @@ void Scenario91_Main(void) {
                 ObjSet(5, 0x17, 0, -1);
                 WaitSyncUnit(5);
                 WaitSyncCounter(0x1E);
-                var_r6 = 0;
+                isWaiting = 0;
                 do {
                     MessagePutAndWait(-1);
                     WaitSyncCounter(0xF);
-                    var_r6 += 1;
-                } while (var_r6 < 8);
+                    isWaiting += 1;
+                } while (isWaiting < 8);
                 Routine_FadeOutAllWithMoveByCount(0x3C);
                 StockDataForRetry();
                 EventDurringTitle(0x238C);
@@ -216,35 +202,35 @@ void Scenario91_Main(void) {
                 InitializeOtherKuniAndUnit();
                 SG_setParty();
                 Scenario91_SetupBattle();
-                var_r8  = 0;
-                sp24    = 0;
-                sp20    = 0;
-                sp1C    = 0;
-                sp18    = 0;
-                var_r7  = 0;
-                var_r6  = 0;
-                spC     = 0;
-                var_r11 = 0;
+                fallenId  = 0;
+                spotX     = 0;
+                spotZ     = 0;
+                hp        = 0;
+                hpMax     = 0;
+                isFallen  = 0;
+                isWaiting = 0;
+                startTime = 0;
+                moveCount = 0;
                 InitializeSiteOfAreaMap();
                 Routine_FadeOutAll();
                 PutAreaMapUP_LCD();
                 MTG_BGM_FadeOutAndChange(0x28);
                 ObjSet_allclear();
                 SetUpCarisumaSally();
-                data_ov000_0204d468->f13 = 5;
+                gBattle->mode_D0_13 = 5;
                 Routine_SetEvPosMode(2);
                 SelectCarisumaChar();
                 Routine_SetEvPos(0);
                 WaitSyncCounter(0xA);
                 ObjSet(0, 5, 0, 0);
-                MTG_CarisumaPosArrange(&spA, &spB);
+                MTG_CarisumaPosArrange(&posTable, &posTable2);
                 WaitSyncCounter(0xA);
                 ObjSet(0xF12, 0x14, 0, 0);
-                var_r9 = 0;
+                j = 0;
                 do {
-                    ObjSet(var_r9, 0x14, 0, 0);
-                    var_r9 += 1;
-                } while (var_r9 < 0xB);
+                    ObjSet(j, 0x14, 0, 0);
+                    j += 1;
+                } while (j < 0xB);
                 ObjSet(0xF12, 0x1C, 1, 0xC);
                 CameraMoveAndWait(1, 0, 0xF, 0x1F, 0x3E8, 0x1C2, 0xBE);
                 WaitSyncCounter(0xA);
@@ -257,35 +243,35 @@ void Scenario91_Main(void) {
                 EventDurringTitle(0x238D);
             case 0x238D:
                 if (CheckAllDeathStatusRect(0xF0C, 0xF11) != 0) {
-                    data_ov000_0204d468->step = 0x23E8;
+                    gBattle->step = 0x23E8;
                 } else {
-                    var_r5 = 0;
+                    n = 0;
                     do {
-                        if (GetUnitStatus(var_r5) == 1) {
-                            var_r8 = var_r5;
-                            var_r7 = 1;
+                        if (GetUnitStatus(n) == 1) {
+                            fallenId = n;
+                            isFallen = 1;
                         }
-                        var_r5 += 1;
-                    } while (var_r5 < 0xB);
-                    if (var_r7 == 1) {
-                        data_ov000_0204d468->step = 0x23EA;
+                        n += 1;
+                    } while (n < 0xB);
+                    if (isFallen == 1) {
+                        gBattle->step = 0x23EA;
                     } else if (GetUnitStatus(0xB) == 0) {
-                        data_ov000_0204d468->step = 0x23EC;
-                    } else if ((data_ov096_020cc980 == 1) && (var_r6 == 0)) {
-                        data_ov096_020cc980       = 0;
-                        var_r6                    = 1;
-                        spC                       = GetClearTimer();
-                        data_ov000_0204d468->step = 0x238E;
-                    } else if (((s32) (GetClearTimer() - spC) > 0x1E) && (var_r6 == 1)) {
-                        var_r6 = 0;
-                        var_r11 += 1;
-                        data_ov000_0204d468->step = 0x2390;
+                        gBattle->step = 0x23EC;
+                    } else if ((gScenario91GodBeastCalled == 1) && (isWaiting == 0)) {
+                        gScenario91GodBeastCalled = 0;
+                        isWaiting                 = 1;
+                        startTime                 = GetClearTimer();
+                        gBattle->step             = 0x238E;
+                    } else if (((s32) (GetClearTimer() - startTime) > 0x1E) && (isWaiting == 1)) {
+                        isWaiting = 0;
+                        moveCount += 1;
+                        gBattle->step = 0x2390;
                     } else if (GetUnitStatus(0xF12) == 1) {
-                        data_ov000_0204d468->step = 0x23EE;
+                        gBattle->step = 0x23EE;
                     } else {
-                        data_ov000_0204d468->b0 = 0;
+                        gBattle->scriptAwake = 0;
                         OS_SleepThread(0);
-                        data_ov000_0204d468->step = 0x238D;
+                        gBattle->step = 0x238D;
                     }
                 }
                 break;
@@ -307,7 +293,7 @@ void Scenario91_Main(void) {
                 MTG_StartEvent();
                 PutOnOffTimer(0);
                 WaitSyncCounter(0x1E);
-                CameraMoveAndWait(0x3C, 1, var_r8, 0, -1, -1, -1);
+                CameraMoveAndWait(0x3C, 1, fallenId, 0, -1, -1, -1);
                 WaitSyncCounter(0x3C);
                 MessagePutAndWait(0x23AF);
                 WaitSyncCounter(0x3C);
@@ -351,7 +337,7 @@ void Scenario91_Main(void) {
                 EventDurringTitle(0x238F);
             case 0x238F:
                 MTG_EndEvent();
-                data_ov000_0204d468->step = 0x238D;
+                gBattle->step = 0x238D;
                 break;
             case 0x2390:
                 MTG_StartEvent();
@@ -359,38 +345,48 @@ void Scenario91_Main(void) {
                 WaitSyncCounter(0x1E);
                 CameraMoveAndWait(0x3C, 1, 0xF12, 0, -1, -1, -1);
                 WaitSyncCounter(0x3C);
-                Scenario91_PickRandomSpot(&sp24, &sp20);
+                Scenario91_PickRandomSpot(&spotX, &spotZ);
                 Routine_SoundEffect(0x27A);
                 ObjSet(0xF12, 0xE, 0xE, 0);
                 WaitSyncCounter(0x20);
                 ObjSet(0xF12, 0x24, 0, 1);
                 WaitSyncCounter(1);
-                ObjSet(0xF12, 7, sp24, sp20);
-                switch (GetDireOfUnit(0xF12)) {            /* switch 4 */
-                    default:                        /* switch 4 */
+                ObjSet(0xF12, 7, spotX, spotZ);
+                switch (GetDireOfUnit(0xF12)) {
+/* switch 4 */
+                    default:
+/* switch 4 */
                         break;
-                    case 0:                         /* switch 4 */
+                    case 0:
+/* switch 4 */
                         CameraMoveAndWait(0x3C, 1, 0xF12, 0, -1, 0x2EE, -1);
                         break;
-                    case 1:                         /* switch 4 */
+                    case 1:
+/* switch 4 */
                         CameraMoveAndWait(0x3C, 1, 0xF12, 0, -1, 0x2EE, -1);
                         break;
-                    case 2:                         /* switch 4 */
+                    case 2:
+/* switch 4 */
                         CameraMoveAndWait(0x3C, 1, 0xF12, 0, -1, 0x2EE, -1);
                         break;
-                    case 3:                         /* switch 4 */
+                    case 3:
+/* switch 4 */
                         CameraMoveAndWait(0x3C, 1, 0xF12, 0, -1, 0x41A, -1);
                         break;
-                    case 4:                         /* switch 4 */
+                    case 4:
+/* switch 4 */
                         CameraMoveAndWait(0x3C, 1, 0xF12, 0, -1, 0x41A, -1);
                         break;
-                    case 5:                         /* switch 4 */
+                    case 5:
+/* switch 4 */
                         CameraMoveAndWait(0x3C, 1, 0xF12, 0, -1, 0x96, -1);
                         break;
-                    case 6:                         /* switch 4 */
+                    case 6:
+/* switch 4 */
                         CameraMoveAndWait(0x3C, 1, 0xF12, 0, -1, 0x1C2, -1);
                         break;
-                    case 7:                         /* switch 4 */
+                    case 7:
+/* switch 4 */
                         CameraMoveAndWait(0x3C, 1, 0xF12, 0, -1, 0x1C2, -1);
                         break;
                 }
@@ -408,52 +404,56 @@ void Scenario91_Main(void) {
                 WaitSyncCounter(0x3C);
                 ObjSet(0xF12, 0xE, 3, 0);
                 ObjSet(0xF12, 0x1C, 1, 0xC);
-                switch (var_r11) {              /* switch 5; irregular */
-                    case 1:                         /* switch 5 */
+                switch (moveCount) {
+/* switch 5; irregular */
+                    case 1:
+/* switch 5 */
                         Routine_SetEvPosFadeIn();
                         Routine_SetEvPos(1);
                         break;
-                    case 2:                         /* switch 5 */
+                    case 2:
+/* switch 5 */
                         Routine_SetEvPosFadeIn();
                         Routine_SetEvPos(1);
                         Routine_SetEvPosFadeIn();
                         Routine_SetEvPos(2);
-                        var_r9 = 0;
+                        j = 0;
                         do {
-                            GetHpOrResourceAndMax(var_r9 + 0xF18, &sp1C, &sp18);
-                            if (sp1C != sp18) {
-                                RecoverHpOrResourceByPer(var_r9 + 0xF18, 0x64);
+                            GetHpOrResourceAndMax(j + 0xF18, &hp, &hpMax);
+                            if (hp != hpMax) {
+                                RecoverHpOrResourceByPer(j + 0xF18, 0x64);
                             }
-                            var_r9 += 1;
-                        } while (var_r9 < 0xD);
+                            j += 1;
+                        } while (j < 0xD);
                         break;
-                    default:                        /* switch 5 */
+                    default:
+/* switch 5 */
                         Routine_SetEvPosFadeIn();
                         Routine_SetEvPos(1);
                         Routine_SetEvPosFadeIn();
                         Routine_SetEvPos(2);
                         Routine_SetEvPosFadeIn();
                         Routine_SetEvPos(3);
-                        var_r9 = 0;
+                        j = 0;
                         do {
-                            GetHpOrResourceAndMax(var_r9 + 0xF18, &sp1C, &sp18);
-                            if (sp1C != sp18) {
-                                RecoverHpOrResourceByPer(var_r9 + 0xF18, 0x64);
+                            GetHpOrResourceAndMax(j + 0xF18, &hp, &hpMax);
+                            if (hp != hpMax) {
+                                RecoverHpOrResourceByPer(j + 0xF18, 0x64);
                             }
-                            var_r9 += 1;
-                        } while (var_r9 < 0xD);
+                            j += 1;
+                        } while (j < 0xD);
                         break;
                 }
                 EventDurringTitle(0x2391);
             case 0x2391:
                 MTG_EndEvent();
-                data_ov000_0204d468->step = 0x238D;
+                gBattle->step = 0x238D;
                 break;
             case 0x23EE:
                 MTG_StartEvent();
                 SG_setSisetuFree();
                 ObjSet(0xF12, 0x21, 1, 0);
-                GetXZOfUnit(0xF12, &sp14, &sp10);
+                GetXZOfUnit(0xF12, &bossX, &bossZ);
                 CameraMoveAndWait(0x3C, 1, 0xF12, 0, -1, -1, -1);
                 WaitSyncCounter(0x1E);
                 Routine_ShakeScreen(1, 0);
@@ -474,7 +474,7 @@ void Scenario91_Main(void) {
                 MTG_BGM_FadeOutAndChange(0x30);
                 WaitSyncCounter(0x3C);
                 Routine_SetEvPos(4);
-                ObjSet(0x2E, 7, sp14, sp10);
+                ObjSet(0x2E, 7, bossX, bossZ);
                 ObjSet(0x2E, 0x12, 0, 0);
                 ObjSet(0x2E, 0x26, 0, 0);
                 ObjSet(0x2E, 0x24, 0, 1);
@@ -509,12 +509,12 @@ void Scenario91_Main(void) {
                 WaitSyncCounter(0x3C);
                 MessagePutAndWait(0x23BE);
                 WaitSyncCounter(0xF);
-                var_r9 = 0;
+                j = 0;
                 do {
                     MessagePutAndWait(-1);
                     WaitSyncCounter(0xF);
-                    var_r9 += 1;
-                } while (var_r9 < 5);
+                    j += 1;
+                } while (j < 5);
                 ObjSet(5, 0xF, 0, 0);
                 ObjSet(7, 0xF, 0, 0);
                 ObjSet(5, 0x17, 8, 0);

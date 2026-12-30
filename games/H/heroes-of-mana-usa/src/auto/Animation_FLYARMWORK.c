@@ -1,87 +1,75 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
 typedef struct {
     u8 pad0[0x10];
-    s32 w10;
-} Sub;
+    s32 animData;
+} FlyArmAnimRes;
 
 typedef struct {
     u32 pad0 : 8;
-    u32 a : 1;
-    u32 b : 1;
-    u32 c : 1;
+    u32 animEnded : 1;
+    u32 animOnce : 1;
+    u32 textureDirty : 1;
     u32 pad1 : 21;
     u8 padx[8];
-    Sub *p0c;
+    FlyArmAnimRes *pattern;
     u8 pad2[0x54 - 0x10];
-    u8 *p54;
+    u8 *gfx;
     u8 pad3[4];
-    s32 w5c;
-    u16 w60;
-    u16 w62;
-    u16 w64;
-    s16 s66;
-    u16 w68;
-    u16 w6a;
-    u16 w6c;
+    s32 texAddr;
+    u16 animNo;
+    u16 frameNo;
+    u16 frameCount;
+    s16 frameTimer;
+    u16 pictureNo;
+    u16 texWidth;
+    u16 texHeight;
     u8 pad4[0x78 - 0x6E];
     u8 data[4];
-} Obj;
-
-typedef struct {
-    u8 pad0[0x20];
-    u32 pad20a : 12;
-    u32 f : 1;
-    u32 pad20b : 19;
-} G1;
-
-typedef struct {
-    u8 pad0[0xAF4];
-    s32 dt;
-} G2;
+} FlyArmWork;
 
 extern void getAnimation(s32, u16, u16, s32 *);
-extern void setP_ObjTextureFlyArm(Obj *, u16);
+extern void setP_ObjTextureFlyArm(FlyArmWork *, u16);
 extern s32 GetTexArea(s32);
 extern void SetTex(u8 *, s32, s32, u8 *);
-extern G1 *data_ov000_02051548;
-extern G2 *data_ov000_0205154c;
+extern DisplayWork *gDisplay;
 
-void Animation_FLYARMWORK(Obj *o, s32 tex) {
-    s32 sp[3];
-    s32 idx;
+void Animation_FLYARMWORK(FlyArmWork *arm, s32 unused) {
+    s32 animData[3];
+    s32 texOffset;
 
-    if (o->a == 0) {
-        if (o->s66 != 0) {
-            o->s66 = o->s66 - data_ov000_0205154c->dt;
+    if (arm->animEnded == 0) {
+        if (arm->frameTimer != 0) {
+            arm->frameTimer -= gDisplay->frameStep;
         }
-        if (o->s66 <= 0) {
-            if (o->w62 + 1 >= o->w64) {
-                if (o->b != 0) {
-                    o->a = 1;
+        if (arm->frameTimer <= 0) {
+            if (arm->frameNo + 1 >= arm->frameCount) {
+                if (arm->animOnce != 0) {
+                    arm->animEnded = 1;
                 } else {
-                    o->w62 = 0;
+                    arm->frameNo = 0;
                 }
             } else {
-                o->w62 = o->w62 + 1;
+                arm->frameNo += 1;
             }
-            if (o->a == 0) {
-                getAnimation(o->p0c->w10, o->w60, o->w62, sp);
-                o->s66 = sp[0];
-                if (o->w68 != sp[2]) {
-                    o->c   = 1;
-                    o->w68 = sp[2];
+            if (arm->animEnded == 0) {
+                getAnimation(arm->pattern->animData, arm->animNo, arm->frameNo, animData);
+                arm->frameTimer = animData[0];
+                if (arm->pictureNo != animData[2]) {
+                    arm->textureDirty = 1;
+                    arm->pictureNo    = animData[2];
                 }
             }
         }
     }
-    if (data_ov000_02051548->f == 0 && o->c != 0 && o->w5c == -1) {
-        setP_ObjTextureFlyArm(o, o->w68);
-        idx = o->w5c = GetTexArea((o->w6a * o->w6c) / 2);
-        if (idx != -1) {
-            SetTex(o->p54 + 0xC, idx, (o->w6a * o->w6c) / 2, o->data);
-            o->c = 0;
+    if (gBattle->inShip == 0 && arm->textureDirty != 0 && arm->texAddr == -1) {
+        setP_ObjTextureFlyArm(arm, arm->pictureNo);
+        texOffset = arm->texAddr = GetTexArea((arm->texWidth * arm->texHeight) / 2);
+        if (texOffset != -1) {
+            SetTex(arm->gfx + 0xC, texOffset, (arm->texWidth * arm->texHeight) / 2, arm->data);
+            arm->textureDirty = 0;
         }
     }
 }

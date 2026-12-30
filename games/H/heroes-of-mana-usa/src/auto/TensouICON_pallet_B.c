@@ -1,29 +1,30 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-M2C_UNK MIi_CpuCopy16(void *, void *, M2C_UNK);     /* extern */
-extern void *data_ov000_0205154c;
+s32 MIi_CpuCopy16(void *, void *, s32);
+extern DisplayWork *gDisplay;
 
 typedef struct {
-    u8 pad0[0x368];
+    u8 unk_0[0x368];
     u8 pal[0x4B0];
-} S;
+} PaletteBlock;
 
-void TensouICON_pallet_B(void *arg0, void *arg1, s32 arg5) {
-    s32 temp_r5;
-    s32 temp_r6;
-    u16 temp_r4;
-    S *s;
+void TensouICON_pallet_B(void *srcPalette, void *dstSlot, s32 unused) {
+    s32 dstNo;
+    s32 srcNo;
+    u16 color;
+    PaletteBlock *display;
 
-    temp_r6 = arg0;
-    temp_r5 = arg1;
-    s       = (S *) data_ov000_0205154c;
-    temp_r4 = M2C_FIELD(data_ov000_0205154c, u16 *, 0xA1E);
-    if (((u32) (M2C_FIELD(data_ov000_0205154c, s32 *, 0x608) << 0x1F) >> 0x1F) == 1) {
-        MIi_CpuCopy16((u8 *) s->pal + 0x4B0 + ((temp_r6 + M2C_FIELD(data_ov000_0205154c, u16 *, 0xA1C)) << 5),
-                      M2C_FIELD(data_ov000_0205154c, s32 *, 0x610) + ((temp_r4 + temp_r5) << 5), 0x20);
+    srcNo   = srcPalette;
+    dstNo   = dstSlot;
+    display = (PaletteBlock *) ((u8 *) gDisplay);
+    color   = gDisplay->areaIconPalette;
+    if (gDisplay->unk_608_0 == 1) {
+        MIi_CpuCopy16((u8 *) display->pal + 0x4B0 + ((srcNo + gDisplay->unk_A1C) << 5),
+                      gDisplay->subObjPalette + ((color + dstNo) << 5), 0x20);
     }
-    s = (S *) data_ov000_0205154c;
-    MIi_CpuCopy16((u8 *) s->pal + 0x4B0 + ((temp_r6 + M2C_FIELD(data_ov000_0205154c, u16 *, 0xA1C)) << 5),
-                  (u8 *) s->pal + 0x4B0 + ((temp_r4 + temp_r5) << 5), 0x20);
+    display = (PaletteBlock *) ((u8 *) gDisplay);
+    MIi_CpuCopy16((u8 *) display->pal + 0x4B0 + ((srcNo + gDisplay->unk_A1C) << 5),
+                  (u8 *) display->pal + 0x4B0 + ((color + dstNo) << 5), 0x20);
 }

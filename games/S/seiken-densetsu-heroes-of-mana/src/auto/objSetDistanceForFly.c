@@ -1,68 +1,44 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-typedef struct Ob {
-    u32 f_a : 8;
-    u32 dir : 3;
-    u32 f_b : 3;
-    u32 st : 8;
-    u32 f_c : 10;
-    u8 p0[0x2a];
-    u16 t2e;
-    u8 p1[0xc];
-    s32 f3c;
-    u8 p2[0x20];
-    s8 x;
-    s8 y;
-    u8 p3[4];
-    u8 a;
-    u8 b;
-    u8 p4[0x5c];
-    void *buf;
-    u16 h;
-} Ob;
-typedef struct G {
-    u8 p[0x2f4];
-    u16 v;
-} G;
-extern G *data_ov000_0204d468;
 void OS_FreeToHeap(u32, s32, void *);
 void *OnStartFly(s32, s32, s32, s32);
-void changeAnimationObj(Ob *, s32, s32);
-s32 CheckShipMoveTiming(Ob *);
-void CheckAndSetGoingHook(Ob *, s32, s32);
-void SetNextKisekiPointAndDire(Ob *);
+void changeAnimationObj(Unit *, s32, s32);
+s32 CheckShipMoveTiming(Unit *);
+void CheckAndSetGoingHook(Unit *, s32, s32);
+void SetNextKisekiPointAndDire(Unit *);
 
-s32 objSetDistanceForFly(Ob *o, s32 a, s32 b) {
-    if (o->buf != 0) {
-        if (o->buf != 0) {
-            OS_FreeToHeap(0, -1, o->buf);
-            o->buf = 0;
+s32 objSetDistanceForFly(Unit *unit, s32 destX, s32 destY) {
+    if (unit->route != 0) {
+        if (unit->route != 0) {
+            OS_FreeToHeap(0, -1, (void *) unit->route);
+            unit->route = 0;
         }
-        o->h = 0;
+        unit->routeLength = 0;
     }
-    o->a   = a;
-    o->b   = b;
-    o->buf = OnStartFly(o->x, o->y, a, b);
-    o->h   = data_ov000_0204d468->v;
-    if (o->h == 0 || o->buf == 0) {
-        changeAnimationObj(o, 0, o->dir);
-        o->st  = 5;
-        o->t2e = 0x3c;
-        o->f3c = 3;
+    unit->destX_u8    = destX;
+    unit->destY_u8    = destY;
+    unit->route       = (u32) OnStartFly(unit->cellX, unit->cellY, destX, destY);
+    unit->routeLength = gBattle->pathNodeCount2;
+    if (unit->routeLength == 0 || unit->route == 0) {
+        changeAnimationObj(unit, 0, unit->dir);
+        unit->action          = 5;
+        unit->actionTimer_u16 = 0x3c;
+        unit->unk_3C          = 3;
         return 0;
     }
-    if (CheckShipMoveTiming(o) == 1) {
-        CheckAndSetGoingHook(o, a, b);
-        o->st  = 3;
-        o->f3c = 0;
-        SetNextKisekiPointAndDire(o);
+    if (CheckShipMoveTiming(unit) == 1) {
+        CheckAndSetGoingHook(unit, destX, destY);
+        unit->action = 3;
+        unit->unk_3C = 0;
+        SetNextKisekiPointAndDire(unit);
     } else {
-        SetNextKisekiPointAndDire(o);
-        changeAnimationObj(o, 0, o->dir);
-        o->st  = 5;
-        o->t2e = 0x3c;
-        o->f3c = 3;
+        SetNextKisekiPointAndDire(unit);
+        changeAnimationObj(unit, 0, unit->dir);
+        unit->action          = 5;
+        unit->actionTimer_u16 = 0x3c;
+        unit->unk_3C          = 3;
     }
     return 1;
 }

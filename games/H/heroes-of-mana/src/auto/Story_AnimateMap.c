@@ -1,20 +1,11 @@
+#include "hwregs.h"
 #include "m2c.h"
+#include "ov118_state.h"
 
-typedef struct St {
-    u8 pad[0x40];
-    s16 f40;
-    s16 f42;
-    s16 f44;
-    s16 f46;
-    s16 f48;
-    u16 s : 4;
-    u16 rest : 12;
-} St;
-
-typedef struct Pal {
-    u16 n : 4;
-    u16 rest : 12;
-} Pal;
+typedef struct PaletteRow {
+    u16 row : 4;
+    u16 unk_0_4 : 12;
+} PaletteRow;
 
 s32 Story_GetChapterMarkerX(void);
 s32 Story_GetChapterMarkerY(void);
@@ -23,84 +14,82 @@ void G2x_SetBlendAlpha_(void *, s32, s32, s32, s32);
 u16 Story_ScaleColor(u16, s32);
 void MIi_CpuCopy16(void *, void *, s32);
 void Story_RotatePaletteColors(void *);
-extern s32 data_ov118_020e30c8[];
-extern u16 data_ov118_020e31e0[];
+extern s32 gStoryMarkerColorRowTable[];
+extern u16 sStoryWork[];
 extern u8 data_ov118_020e3200[];
-extern St data_ov118_020e32e0;
 extern u16 data_ov118_020e3300[];
-extern Pal data_ov118_020e332a;
+extern PaletteRow data_ov118_020e332a;
 
-void Story_AnimateMap(s32 arg0) {
-    u16 buf[16];
-    s32 a;
-    s32 b;
+void Story_AnimateMap(s32 isAdvancing) {
+    u16 colors[16];
+    s32 x;
+    s32 y;
     s32 j;
-    s32 mod;
-    s16 t;
-    u16 *pp;
+    s32 colorStep;
+    s16 previous;
 
-    if (arg0 != 0) {
+    if (isAdvancing != 0) {
         return;
     }
-    t                       = data_ov118_020e32e0.f44;
-    data_ov118_020e32e0.f44 = t + 1;
-    if (!(t & 3)) {
-        t                       = data_ov118_020e32e0.f48;
-        data_ov118_020e32e0.f48 = t + 1;
-        *(u32 *) 0x400001c      = 0x1ff0000 & (t << 16);
+    previous               = sStoryAnimState.unk_44;
+    sStoryAnimState.unk_44 = previous + 1;
+    if (!(previous & 3)) {
+        previous                 = sStoryAnimState.unk_48;
+        sStoryAnimState.unk_48   = previous + 1;
+        *(u32 *) REG_BG3OFS_ADDR = 0x1ff0000 & (previous << 16);
     }
-    mod = (data_ov118_020e32e0.f44 >> 2) % 14;
-    switch (data_ov118_020e32e0.s) {
+    colorStep = (sStoryAnimState.unk_44 >> 2) % 14;
+    switch (sStoryAnimState.phase) {
         case 0:
-            if (data_ov118_020e32e0.f46 > 0) {
-                data_ov118_020e32e0.f46 -= 8;
-                a = Story_GetChapterMarkerX();
-                b = Story_GetChapterMarkerY();
-                Story_DrawAnimSprite(a - data_ov118_020e32e0.f46, b, 1, 0, 0);
+            if (sStoryAnimState.unk_46 > 0) {
+                sStoryAnimState.unk_46 -= 8;
+                x = Story_GetChapterMarkerX();
+                y = Story_GetChapterMarkerY();
+                Story_DrawAnimSprite(x - sStoryAnimState.unk_46, y, 1, 0, 0);
             } else {
-                t                       = data_ov118_020e32e0.f40;
-                data_ov118_020e32e0.f40 = t + 1;
-                b                       = Story_GetChapterMarkerY();
-                a                       = Story_GetChapterMarkerX();
-                if (Story_DrawAnimSprite(a, b, 2, 0, t) != 0) {
-                    data_ov118_020e332a.n++;
-                    data_ov118_020e32e0.f40 = 0;
-                    data_ov118_020e32e0.f46 = 0;
+                previous               = sStoryAnimState.unk_40;
+                sStoryAnimState.unk_40 = previous + 1;
+                y                      = Story_GetChapterMarkerY();
+                x                      = Story_GetChapterMarkerX();
+                if (Story_DrawAnimSprite(x, y, 2, 0, previous) != 0) {
+                    data_ov118_020e332a.row++;
+                    sStoryAnimState.unk_40 = 0;
+                    sStoryAnimState.unk_46 = 0;
                 }
             }
-            *(u32 *) 0x4000014 = data_ov118_020e32e0.f46 & 0x1ff;
+            *(u32 *) REG_BG1OFS_ADDR = sStoryAnimState.unk_46 & 0x1ff;
             return;
         case 1:
-            if (data_ov118_020e32e0.f40 < 0x20) {
-                data_ov118_020e32e0.f40++;
-                G2x_SetBlendAlpha_((void *) 0x4000050, 0x15, 0xe, 0x10, 0x10 - data_ov118_020e32e0.f40 / 2);
-                *(volatile u32 *) 0x4000000 = (*(volatile u32 *) 0x4000000 & ~0x1f00) | 0x1b00;
-                j                           = 0;
+            if (sStoryAnimState.unk_40 < 0x20) {
+                sStoryAnimState.unk_40++;
+                G2x_SetBlendAlpha_((void *) REG_BLDCNT_ADDR, 0x15, 0xe, 0x10, 0x10 - sStoryAnimState.unk_40 / 2);
+                *(volatile u32 *) REG_DISPCNT_ADDR = (*(volatile u32 *) REG_DISPCNT_ADDR & ~0x1f00) | 0x1b00;
+                j                                  = 0;
                 do {
-                    buf[j] = Story_ScaleColor(data_ov118_020e31e0[0x10 + j + data_ov118_020e30c8[mod] * 16],
-                                              data_ov118_020e32e0.f40);
+                    colors[j] = Story_ScaleColor(sStoryWork[0x10 + j + gStoryMarkerColorRowTable[colorStep] * 16],
+                                                 sStoryAnimState.unk_40);
                     j++;
                 } while (j < 16);
-                MIi_CpuCopy16(buf, (void *) 0x5000080, 0x20);
+                MIi_CpuCopy16(colors, (void *) 0x5000080, 0x20);
             } else {
-                data_ov118_020e32e0.s   = data_ov118_020e32e0.s + 1;
-                data_ov118_020e32e0.f40 = 0;
+                sStoryAnimState.phase  = sStoryAnimState.phase + 1;
+                sStoryAnimState.unk_40 = 0;
             }
             return;
         case 2:
-            if (data_ov118_020e32e0.f40 < 0x20) {
-                data_ov118_020e32e0.f40++;
-                G2x_SetBlendAlpha_((void *) 0x4000050, 0x14, 0xe, 0x10, data_ov118_020e32e0.f40 / 2);
-                *(u32 *) 0x4000000 = (*(u32 *) 0x4000000 & ~0x1f00) | 0x1f00;
+            if (sStoryAnimState.unk_40 < 0x20) {
+                sStoryAnimState.unk_40++;
+                G2x_SetBlendAlpha_((void *) REG_BLDCNT_ADDR, 0x14, 0xe, 0x10, sStoryAnimState.unk_40 / 2);
+                *(u32 *) REG_DISPCNT_ADDR = (*(u32 *) REG_DISPCNT_ADDR & ~0x1f00) | 0x1f00;
             }
-            t                       = data_ov118_020e32e0.f42;
-            data_ov118_020e32e0.f42 = t + 1;
-            if (t > 6) {
-                data_ov118_020e32e0.f42 = 0;
+            previous               = sStoryAnimState.unk_42;
+            sStoryAnimState.unk_42 = previous + 1;
+            if (previous > 6) {
+                sStoryAnimState.unk_42 = 0;
                 Story_RotatePaletteColors(data_ov118_020e3300);
                 MIi_CpuCopy16(data_ov118_020e3300, (void *) 0x5000060, 0x20);
             }
-            MIi_CpuCopy16(data_ov118_020e3200 + data_ov118_020e30c8[mod] * 0x20, (void *) 0x5000080, 0x20);
+            MIi_CpuCopy16(data_ov118_020e3200 + gStoryMarkerColorRowTable[colorStep] * 0x20, (void *) 0x5000080, 0x20);
             return;
     }
 }

@@ -4,7 +4,7 @@
 /* NitroWiFi CPS, SSL part (overlay 123, built with mwcc 1.2) */
 #include "m2c.h"
 
-/* cert_item object identifiers (index in data_ov123_020d5178) */
+/* cert_item object identifiers (index in sCertOidNameTable) */
 #define CPS_OID_RSA_ENCRYPTION 1
 #define CPS_OID_RSA 2
 #define CPS_OID_MD5_WITH_RSA 3
@@ -106,7 +106,7 @@ typedef struct CpsSsl {
     u32 recordOffset; /* 0x82C, bytes consumed */
 } CpsSsl;
 
-extern const char *data_ov123_020d5178[6]; /* gCpsCertOids */
+extern const char *sCertOidNameTable[6]; /* gCpsCertOids */
 
 int memcmp(const void *a, const void *b, u32 size); /* memcmp */
 u32 strlen(const char *s); /* strlen */

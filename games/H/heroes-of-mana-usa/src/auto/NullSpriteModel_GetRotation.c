@@ -1,10 +1,14 @@
 #include "m2c.h"
 
-void NullSpriteModel_GetRotation(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+typedef struct {
+    s32 x, y, z;
+} Vec3;
+
+void NullSpriteModel_GetRotation(Vec3 *outRotation) {
+    outRotation->x = 0;
+    outRotation->y = 0;
+    outRotation->z = 0;
+    outRotation->x = 0;
+    outRotation->y = 0;
+    outRotation->z = 0;
 }

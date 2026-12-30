@@ -1,62 +1,62 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK __msl_assertion_failed(M2C_UNK *, M2C_UNK *, M2C_UNK, s32); /* extern */
-M2C_UNK ArrayDeleteAt(s32, M2C_UNK);          /* extern */
-void *ArrayNth(s32, M2C_UNK);            /* extern */
-s32 ArrayLength(s32);                       /* extern */
-M2C_UNK gpiSendServerBuddyMessage(void **, s32, s32, s32); /* extern */
-M2C_UNK gpiDestroyPeer(void **, void *);       /* extern */
-M2C_UNK gsDebugFormat(void **, M2C_UNK *);    /* extern */
+s32 __msl_assertion_failed(s32 *, s32 *, s32, s32);
+s32 ArrayDeleteAt(s32, s32);
+void *ArrayNth(s32, s32);
+s32 ArrayLength(s32);
+s32 gpiSendServerBuddyMessage(void **, s32, s32, s32);
+s32 gpiDestroyPeer(void **, void *);
+s32 gsDebugFormat(void **, s32 *);
 extern M2C_UNK data_ov123_020dab68;
 extern M2C_UNK data_ov123_020dab78;
 extern M2C_UNK data_ov123_020dac7c;
 extern M2C_UNK data_ov123_020dac80;
 
-void gpiRemovePeer(void **arg0, void *arg1) {
-    s32 temp_r2;
-    void *temp_r0;
-    void *temp_r6;
-    void *var_r0;
-    void *var_r1;
+void gpiRemovePeer(void **connection, void *peer) {
+    s32 type;
+    void *message;
+    void *iconnection;
+    void *cur;
+    void *prev;
 
-    temp_r6 = *arg0;
-    if (arg1 == NULL) {
+    iconnection = *connection;
+    if (peer == NULL) {
         __msl_assertion_failed(&data_ov123_020dab68, &data_ov123_020dab78, 0, 0x213);
     }
-    var_r1 = M2C_FIELD(temp_r6, void **, 0x434);
-    if (var_r1 == arg1) {
-        M2C_FIELD(temp_r6, void **, 0x434) = (void *) M2C_FIELD(arg1, void **, 0x3C);
+    prev = M2C_FIELD(iconnection, void **, 0x434);
+    if (prev == peer) {
+        M2C_FIELD(iconnection, void **, 0x434) = (void *) M2C_FIELD(peer, void **, 0x3C);
         goto block_9;
     }
-    var_r0 = M2C_FIELD(var_r1, void **, 0x3C);
-    if (var_r0 != arg1) {
+    cur = M2C_FIELD(prev, void **, 0x3C);
+    if (cur != peer) {
     loop_5:
-        if (var_r0 == NULL) {
+        if (cur == NULL) {
             __msl_assertion_failed(&data_ov123_020dac7c, &data_ov123_020dab78, 0, 0x225);
-            gsDebugFormat(arg0, &data_ov123_020dac80);
+            gsDebugFormat(connection, &data_ov123_020dac80);
             return;
         }
-        var_r1 = var_r0;
-        var_r0 = M2C_FIELD(var_r0, void **, 0x3C);
-        if (var_r0 == arg1) {
+        prev = cur;
+        cur  = M2C_FIELD(cur, void **, 0x3C);
+        if (cur == peer) {
             goto block_8;
         }
         goto loop_5;
     }
 block_8:
-    M2C_FIELD(var_r1, void **, 0x3C) = (void *) M2C_FIELD(arg1, void **, 0x3C);
+    M2C_FIELD(prev, void **, 0x3C) = (void *) M2C_FIELD(peer, void **, 0x3C);
 block_9:
-    if (ArrayLength(M2C_FIELD(arg1, s32 *, 0x38)) != 0) {
+    if (ArrayLength(M2C_FIELD(peer, s32 *, 0x38)) != 0) {
         do {
-            temp_r0 = ArrayNth(M2C_FIELD(arg1, s32 *, 0x38), 0);
-            temp_r2 = M2C_FIELD(temp_r0, s32 *, 0x10);
-            if (temp_r2 < 0x64) {
-                gpiSendServerBuddyMessage(arg0, M2C_FIELD(arg1, s32 *, 0xC), temp_r2,
-                                          M2C_FIELD(temp_r0, s32 *, 0) + M2C_FIELD(temp_r0, s32 *, 0x14));
+            message = ArrayNth(M2C_FIELD(peer, s32 *, 0x38), 0);
+            type    = M2C_FIELD(message, s32 *, 0x10);
+            if (type < 0x64) {
+                gpiSendServerBuddyMessage(connection, M2C_FIELD(peer, s32 *, 0xC), type,
+                                          M2C_FIELD(message, s32 *, 0) + M2C_FIELD(message, s32 *, 0x14));
             }
-            ArrayDeleteAt(M2C_FIELD(arg1, s32 *, 0x38), 0);
-        } while (ArrayLength(M2C_FIELD(arg1, s32 *, 0x38)) != 0);
+            ArrayDeleteAt(M2C_FIELD(peer, s32 *, 0x38), 0);
+        } while (ArrayLength(M2C_FIELD(peer, s32 *, 0x38)) != 0);
     }
-    gpiDestroyPeer(arg0, arg1);
+    gpiDestroyPeer(connection, peer);
 }

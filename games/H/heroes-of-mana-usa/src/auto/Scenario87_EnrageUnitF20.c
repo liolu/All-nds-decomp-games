@@ -1,8 +1,8 @@
 #include "m2c.h"
 
-M2C_UNK WaitSyncUnit(M2C_UNK);               /* extern */
-M2C_UNK ObjSet(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK Routine_SoundEffect(M2C_UNK);               /* extern */
+s32 WaitSyncUnit(s32);
+s32 ObjSet(s32, s32, s32, s32);
+s32 Routine_SoundEffect(s32);
 
 void Scenario87_EnrageUnitF20(void) {
     ObjSet(0xF20, 0xE, 0xC, 0);

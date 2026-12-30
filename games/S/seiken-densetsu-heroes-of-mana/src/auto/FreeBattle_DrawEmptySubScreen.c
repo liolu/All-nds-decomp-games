@@ -1,13 +1,13 @@
 #include "m2c.h"
+#include "ov120_state.h"
 
-M2C_UNK FreeBattle_CopySubOam(M2C_UNK, M2C_UNK);      /* extern */
-M2C_UNK FreeBattle_ClearOamBuffer();                      /* extern */
-M2C_UNK FreeBattle_DrawSprite(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-extern M2C_UNK data_ov120_020ef63c;
+s32 FreeBattle_CopySubOam(s32, s32);
+s32 FreeBattle_ClearOamBuffer();
+s32 FreeBattle_DrawSprite(s32, s32, s32, s32);
 
 void FreeBattle_DrawEmptySubScreen(void) {
     FreeBattle_ClearOamBuffer();
-    if (((u32) (M2C_FIELD(&data_ov120_020ef63c, s32 *, 0xA14) << 0xF) >> 0x1F) != 0) {
+    if (sFreeBattleWork.popupOpen != 0) {
         FreeBattle_DrawSprite(0xF0, 0x10, 0x11, 1);
     }
     FreeBattle_CopySubOam(0, 0x400);

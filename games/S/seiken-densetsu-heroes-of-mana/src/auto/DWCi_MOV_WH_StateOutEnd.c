@@ -1,10 +1,10 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK DWCi_MOV_WH_ChangeSysState(M2C_UNK);               /* extern */
+s32 DWCi_MOV_WH_ChangeSysState(s32);
 
-void DWCi_MOV_WH_StateOutEnd(void *arg0) {
-    if (M2C_FIELD(arg0, u16 *, 2) != 0) {
+void DWCi_MOV_WH_StateOutEnd(void *callback) {
+    if (M2C_FIELD(callback, u16 *, 2) != 0) {
         DWCi_MOV_WH_ChangeSysState(0xA);
         return;
     }

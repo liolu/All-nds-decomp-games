@@ -1,27 +1,17 @@
+#include "game_state.h"
 #include "m2c.h"
-typedef struct Src {
-    u32 a : 3;
-    u32 b : 3;
-    u32 c : 3;
-    u32 d : 1;
-    u32 rest : 22;
-} Src;
-typedef struct Dst {
-    u32 a : 3;
-    u32 b : 3;
-    u32 c : 3;
-    u32 d : 4;
-    u32 rest : 19;
-} Dst;
-typedef struct G {
-    u8 pad[0x2c];
-    u8 *p;
-} G;
-extern G *data_02038538;
-extern Src data_ov115_020e3de0;
+#include "ov115_state.h"
+typedef struct SaveConfig {
+    u32 level0 : 3;
+    u32 level1 : 3;
+    u32 level2 : 3;
+    u32 unk_0_9 : 4;
+    u32 unk_0_13 : 19;
+} SaveConfig;
+extern OptionConfig sOptionConfig;
 void Option_StoreConfigToGame(void) {
-    ((Dst *) (data_02038538->p + 0x108c - 0x0))->a = data_ov115_020e3de0.a;
-    ((Dst *) (data_02038538->p + 0x108c))->b       = data_ov115_020e3de0.b;
-    ((Dst *) (data_02038538->p + 0x108c))->c       = data_ov115_020e3de0.c;
-    ((Dst *) (data_02038538->p + 0x108c))->d       = data_ov115_020e3de0.d << 1;
+    ((SaveConfig *) (((u8 *) gGameData->save) + 0x108c))->level0  = sOptionConfig.level0;
+    ((SaveConfig *) (((u8 *) gGameData->save) + 0x108c))->level1  = sOptionConfig.level1;
+    ((SaveConfig *) (((u8 *) gGameData->save) + 0x108c))->level2  = sOptionConfig.level2;
+    ((SaveConfig *) (((u8 *) gGameData->save) + 0x108c))->unk_0_9 = sOptionConfig.unk_0_9 << 1;
 }

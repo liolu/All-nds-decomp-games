@@ -1,72 +1,46 @@
+#include "hwregs.h"
 #include "m2c.h"
+#include "ov115_state.h"
 
 typedef struct {
-    u32 f0 : 8;
+    u32 unk_0 : 8;
     u32 mode : 8;
     u32 idx : 8;
-    u32 top : 8;
-} W858;
+    u32 pressedSlotButton : 8;
+} PageWord;
 
 typedef struct {
-    u32 f0 : 8;
-    u32 f8 : 8;
-    u32 b16 : 1;
-    u32 b17 : 1;
-    u32 b18 : 1;
-    u32 b19 : 1;
-    u32 rest : 12;
-} W85C;
+    u32 pressedPageButton : 8;
+    u32 pressedOptionButton : 8;
+    u32 popupOpen : 1;
+    u32 flag : 1;
+    u32 unk_12 : 1;
+    u32 unk_13 : 1;
+    u32 unk_14 : 12;
+} InputFlags;
 
 typedef struct {
-    u32 w0;
-    u32 w4;
-    u32 w8;
-    u32 wc;
-    u8 pad10[0x850 - 0x10];
-    s32 w850;
-    s32 w854;
-    W858 w858;
-    W85C w85c;
-    s32 w860;
-    s32 w864;
-    u8 pad868[4];
-    s32 w86c;
-    s32 w870;
-} G;
+    u32 bgTileMain;
+    u32 bgTileSub;
+    u32 objTileMain;
+    u32 objTileSub;
+    u8 unk_10[0x850 - 0x10];
+    s32 slotTextTile;
+    s32 headerTextTile;
+    PageWord page;
+    InputFlags input;
+    s32 screenBuffer0;
+    s32 screenBuffer1;
+    u8 unk_868[4];
+    s32 screenBuffer3;
+    s32 screenBuffer4;
+} OptionView;
 
-typedef struct {
-    u8 pad0[4];
-    u8 b4;
-    u8 pad5[5];
-    u16 ha;
-    u32 pre : 10;
-    u32 f10 : 8;
-    u32 rest : 14;
-    u16 h10;
-    u16 h12;
-    u16 h14;
-    u16 h16;
-} D8;
-
-typedef struct {
-    u32 w0;
-    u32 w4;
-    u32 w8;
-    u32 wc;
-} E16;
-
-extern G data_ov115_020e9160;
-extern u8 data_ov115_020e9970[];
-extern u8 data_ov115_020e95f0[];
-extern s32 data_ov115_020e99e4[];
-extern D8 data_ov115_020e8d24;
-extern u8 data_ov115_020e8d28[];
-extern E16 data_ov115_020e9a04[];
-typedef struct {
-    u8 pad[0x22];
-    u16 h22;
-} H913;
-extern H913 data_ov115_020e913c;
+extern OptionView sOptionWork;
+extern u8 sOptionHeaderTextSprites[];
+extern u8 sOptionSaveSlotTextSprites[];
+extern s32 sOptionSaveSlotBlocks[];
+extern u8 sOptionSaveScrollbar[];
 
 extern void MIi_CpuClear32(s32, void *, s32);
 extern void MIi_CpuCopy32(void *, void *, s32);
@@ -90,126 +64,125 @@ extern void Option_LoadScenarioPicture(s32);
 extern void Option_DrawScenarioNameSprites(s32, s32, s32, s32, s32);
 extern void Option_DrawSaveDetailScreen(void);
 
-void Option_SetupPage(s32 arg0) {
-    s32 r4 = arg0;
+void Option_SetupPage(s32 keepMarks) {
+    s32 value = keepMarks;
 
-    data_ov115_020e9160.w85c.b19 = 0;
-    data_ov115_020e9160.w858.top = 0x34;
-    data_ov115_020e9160.w85c.f0  = 0x34;
-    data_ov115_020e9160.w85c.f8  = 0x34;
-    data_ov115_020e9160.w85c.b18 = 1;
-    switch (data_ov115_020e9160.w858.mode) {
+    sOptionWork.input.unk_13              = 0;
+    sOptionWork.page.pressedSlotButton    = 0x34;
+    sOptionWork.input.pressedPageButton   = 0x34;
+    sOptionWork.input.pressedOptionButton = 0x34;
+    sOptionWork.input.unk_12              = 1;
+    switch (sOptionWork.page.mode) {
         case 1:
-            data_ov115_020e9160.w858.idx = 0x34;
+            sOptionWork.page.idx = 0x34;
             MIi_CpuClear32(0, G2S_GetBG0ScrPtr(), 0x1000);
             MIi_CpuClear32(0, (u8 *) G2_GetBG0ScrPtr() + 0x800, 0x800);
             Option_DrawSaveSlotTexts(0x20);
-            data_ov115_020e9160.w8   = 0x7e0;
-            data_ov115_020e9160.w854 = Option_DrawMessageSprites(0x30, 0x10, 3, 0, 0, data_ov115_020e9970);
-            data_ov115_020e9160.w850 = Option_DrawMessageSprites(0x64, 0, 7, 0, 0, data_ov115_020e95f0);
+            sOptionWork.objTileMain    = 0x7e0;
+            sOptionWork.headerTextTile = Option_DrawMessageSprites(0x30, 0x10, 3, 0, 0, sOptionHeaderTextSprites);
+            sOptionWork.slotTextTile   = Option_DrawMessageSprites(0x64, 0, 7, 0, 0, sOptionSaveSlotTextSprites);
             VBlankIntrWaitInGame();
             Option_DrawMainByPage();
-            data_ov115_020e9160.w8   = 0x7c0;
-            data_ov115_020e9160.w854 = Option_DrawMessageSprites(0x30, 0x10, 3, 0, 0, data_ov115_020e9970);
-            data_ov115_020e9160.w850 = Option_DrawMessageSprites(0x64, 0, 7, 0, 0, data_ov115_020e95f0);
-            MIi_CpuCopy32((void *) data_ov115_020e9160.w86c, G2_GetBG1ScrPtr(), 0x800);
-            r4 = (s32) G2_GetBG0ScrPtr();
-            MIi_CpuCopy32((u8 *) G2_GetBG0ScrPtr() + 0x800, (void *) r4, 0x800);
-            *(volatile u32 *) 0x4000010 = 2;
+            sOptionWork.objTileMain    = 0x7c0;
+            sOptionWork.headerTextTile = Option_DrawMessageSprites(0x30, 0x10, 3, 0, 0, sOptionHeaderTextSprites);
+            sOptionWork.slotTextTile   = Option_DrawMessageSprites(0x64, 0, 7, 0, 0, sOptionSaveSlotTextSprites);
+            MIi_CpuCopy32((void *) sOptionWork.screenBuffer3, G2_GetBG1ScrPtr(), 0x800);
+            value = G2_GetBG0ScrPtr();
+            MIi_CpuCopy32((u8 *) G2_GetBG0ScrPtr() + 0x800, (void *) value, 0x800);
+            *(volatile u32 *) REG_BG0OFS_ADDR = 2;
             break;
         case 2: {
-            s32 idx;
-            s32 r5;
+            s32 slot;
+            s32 copySize;
             MIi_CpuClear32(0, (void *) 0x6810000, 0x1000);
             MIi_CpuClear32(0, (void *) 0x6808000, 0x20);
-            r4  = 0;
-            idx = data_ov115_020e9160.w858.idx;
-            if (idx == 0x34 || data_ov115_020e99e4[idx] == r4 - 1) {
-                data_ov115_020e8d24.b4 = 0;
+            value = 0;
+            slot  = sOptionWork.page.idx;
+            if (slot == 0x34 || sOptionSaveSlotBlocks[slot] == value - 1) {
+                sOptionSaveDetailBase.totalRows_u8 = 0;
             } else {
-                Option_ResetScrollbar(data_ov115_020e8d28);
-                data_ov115_020e8d24.h14 = 0x38;
-                data_ov115_020e8d24.ha  = 0x58;
-                data_ov115_020e8d24.h16 = 8;
-                data_ov115_020e8d24.h10 = 1;
-                data_ov115_020e8d24.h12 = 0x10;
-                data_ov115_020e8d24.f10 = 1;
-                data_ov115_020e8d24.b4  = Option_DrawScenarioSummary(
-                    2, 5, *((u32 *) ((u8 *) data_ov115_020e9a04 + data_ov115_020e9160.w858.idx * 16 + 4)) >> 24, 2, 9, 0);
-                Option_LoadScenarioPicture(*((u32 *) ((u8 *) data_ov115_020e9a04 + data_ov115_020e9160.w858.idx * 16 + 4)) >>
-                                           24);
-                data_ov115_020e9160.wc = 0x240;
-                r4                     = *((u32 *) ((u8 *) data_ov115_020e9a04 + data_ov115_020e9160.w858.idx * 16 + 4)) >> 24;
-                if ((r4 & 1) == 0) {
-                    if (r4 != 0) {
-                        r4 = r4 - 1;
+                Option_ResetScrollbar(sOptionSaveScrollbar);
+                sOptionSaveDetailBase.trackY       = 0x38;
+                sOptionSaveDetailBase.trackLength  = 0x58;
+                sOptionSaveDetailBase.visibleRows  = 8;
+                sOptionSaveDetailBase.scrollStep   = 1;
+                sOptionSaveDetailBase.rowOffset    = 0x10;
+                sOptionSaveDetailBase.scrollMode   = 1;
+                sOptionSaveDetailBase.totalRows_u8 = Option_DrawScenarioSummary(
+                    2, 5, *((u32 *) ((u8 *) sOptionSaveHeaders + sOptionWork.page.idx * 16 + 4)) >> 24, 2, 9, 0);
+                Option_LoadScenarioPicture(*((u32 *) ((u8 *) sOptionSaveHeaders + sOptionWork.page.idx * 16 + 4)) >> 24);
+                sOptionWork.objTileSub = 0x240;
+                value                  = *((u32 *) ((u8 *) sOptionSaveHeaders + sOptionWork.page.idx * 16 + 4)) >> 24;
+                if ((value & 1) == 0) {
+                    if (value != 0) {
+                        value -= 1;
                     }
                 }
-                Option_DrawScenarioNameSprites(0x10, 0x10, r4, 0, 1);
+                Option_DrawScenarioNameSprites(0x10, 0x10, value, 0, 1);
             }
             VBlankIntrWaitInGame();
             MIi_CpuCopy32((void *) 0x6810000, G2S_GetBG0ScrPtr(), 0x1000);
-            r5 = data_ov115_020e9160.w4 << 5;
+            copySize = sOptionWork.bgTileSub << 5;
             {
-                void *d = G2S_GetBG0CharPtr();
-                MIi_CpuCopy32((void *) 0x6808000, d, r5);
+                void *charPtr = G2S_GetBG0CharPtr();
+                MIi_CpuCopy32((void *) 0x6808000, charPtr, copySize);
             }
             Option_DrawSaveDetailScreen();
-            idx = data_ov115_020e9160.w858.idx;
-            if (idx != 0x34 && data_ov115_020e99e4[idx] != -1) {
-                data_ov115_020e9160.wc = 0x200;
-                Option_DrawScenarioNameSprites(0x10, 0x10, r4, 0, 1);
+            slot = sOptionWork.page.idx;
+            if (slot != 0x34 && sOptionSaveSlotBlocks[slot] != -1) {
+                sOptionWork.objTileSub = 0x200;
+                Option_DrawScenarioNameSprites(0x10, 0x10, value, 0, 1);
             }
             break;
         }
         case 4:
             MIi_CpuClear32(0, (u8 *) G2_GetBG0ScrPtr() + 0x800, 0x800);
             Option_DrawConfigLabels(0x20);
-            data_ov115_020e9160.w8   = 0x7e0;
-            data_ov115_020e9160.w854 = Option_DrawMessageSprites(0x30, 0x10, 0xe, 0, 0, data_ov115_020e9970);
+            sOptionWork.objTileMain    = 0x7e0;
+            sOptionWork.headerTextTile = Option_DrawMessageSprites(0x30, 0x10, 0xe, 0, 0, sOptionHeaderTextSprites);
             VBlankIntrWaitInGame();
             Option_DrawMainByPage();
-            data_ov115_020e9160.w8      = 0x7c0;
-            data_ov115_020e9160.w854    = Option_DrawMessageSprites(0x30, 0x10, 0xe, 0, 0, data_ov115_020e9970);
-            *(volatile u32 *) 0x4001000 = (*(volatile u32 *) 0x4001000 & ~0x1f00) | 0x1c00;
-            MIi_CpuCopy32((void *) data_ov115_020e9160.w864, G2_GetBG1ScrPtr(), 0x800);
-            r4 = (s32) G2_GetBG0ScrPtr();
-            MIi_CpuCopy32((u8 *) G2_GetBG0ScrPtr() + 0x800, (void *) r4, 0x800);
-            *(volatile u32 *) 0x4000010 = 0x1ff;
+            sOptionWork.objTileMain               = 0x7c0;
+            sOptionWork.headerTextTile            = Option_DrawMessageSprites(0x30, 0x10, 0xe, 0, 0, sOptionHeaderTextSprites);
+            *(volatile u32 *) REG_DB_DISPCNT_ADDR = (*(volatile u32 *) REG_DB_DISPCNT_ADDR & ~0x1f00) | 0x1c00;
+            MIi_CpuCopy32((void *) sOptionWork.screenBuffer1, G2_GetBG1ScrPtr(), 0x800);
+            value = G2_GetBG0ScrPtr();
+            MIi_CpuCopy32((u8 *) G2_GetBG0ScrPtr() + 0x800, (void *) value, 0x800);
+            *(volatile u32 *) REG_BG0OFS_ADDR = 0x1ff;
             break;
         case 0x18:
             MIi_CpuClear32(0, (u8 *) G2_GetBG0ScrPtr() + 0x800, 0x800);
             Option_DrawObjectiveTexts(0x20);
-            data_ov115_020e9160.w8   = 0x7e0;
-            data_ov115_020e9160.w854 = Option_DrawMessageSprites(0x30, 0x10, 0xf, 0, 0, data_ov115_020e9970);
+            sOptionWork.objTileMain    = 0x7e0;
+            sOptionWork.headerTextTile = Option_DrawMessageSprites(0x30, 0x10, 0xf, 0, 0, sOptionHeaderTextSprites);
             VBlankIntrWaitInGame();
             Option_DrawMainByPage();
-            data_ov115_020e9160.w8      = 0x7c0;
-            data_ov115_020e9160.w854    = Option_DrawMessageSprites(0x30, 0x10, 0xf, 0, 0, data_ov115_020e9970);
-            *(volatile u32 *) 0x4001000 = (*(volatile u32 *) 0x4001000 & ~0x1f00) | 0x1c00;
-            MIi_CpuCopy32((void *) data_ov115_020e9160.w860, G2_GetBG1ScrPtr(), 0x800);
-            r4 = (s32) G2_GetBG0ScrPtr();
-            MIi_CpuCopy32((u8 *) G2_GetBG0ScrPtr() + 0x800, (void *) r4, 0x800);
-            *(volatile u32 *) 0x4000010 = 0x1fd0002;
+            sOptionWork.objTileMain               = 0x7c0;
+            sOptionWork.headerTextTile            = Option_DrawMessageSprites(0x30, 0x10, 0xf, 0, 0, sOptionHeaderTextSprites);
+            *(volatile u32 *) REG_DB_DISPCNT_ADDR = (*(volatile u32 *) REG_DB_DISPCNT_ADDR & ~0x1f00) | 0x1c00;
+            MIi_CpuCopy32((void *) sOptionWork.screenBuffer0, G2_GetBG1ScrPtr(), 0x800);
+            value = G2_GetBG0ScrPtr();
+            MIi_CpuCopy32((u8 *) G2_GetBG0ScrPtr() + 0x800, (void *) value, 0x800);
+            *(volatile u32 *) REG_BG0OFS_ADDR = 0x1fd0002;
             break;
         case 0x40:
             MIi_CpuClear32(0, (u8 *) G2_GetBG0ScrPtr() + 0x800, 0x800);
-            Option_BuildEventList(r4);
+            Option_BuildEventList(value);
             Option_RedrawEventRowNames(0, 0, 0);
             Option_SetTextTileBase0x100(0x20);
-            data_ov115_020e9160.w8   = 0x7e0;
-            data_ov115_020e9160.w854 = Option_DrawMessageSprites(0x30, 0x10, 0x27, 0, 0, data_ov115_020e9970);
+            sOptionWork.objTileMain    = 0x7e0;
+            sOptionWork.headerTextTile = Option_DrawMessageSprites(0x30, 0x10, 0x27, 0, 0, sOptionHeaderTextSprites);
             VBlankIntrWaitInGame();
             Option_DrawMainByPage();
-            data_ov115_020e9160.w8      = 0x7c0;
-            data_ov115_020e9160.w854    = Option_DrawMessageSprites(0x30, 0x10, 0x27, 0, 0, data_ov115_020e9970);
-            *(volatile u32 *) 0x4001000 = (*(volatile u32 *) 0x4001000 & ~0x1f00) | 0x1c00;
-            MIi_CpuCopy32((void *) data_ov115_020e9160.w870, G2_GetBG1ScrPtr(), 0x800);
-            r4 = (s32) G2_GetBG0ScrPtr();
-            MIi_CpuCopy32((u8 *) G2_GetBG0ScrPtr() + 0x800, (void *) r4, 0x800);
-            *(volatile u32 *) 0x4000010  = 2;
-            data_ov115_020e9160.w85c.b17 = 1;
-            data_ov115_020e913c.h22 |= 2;
+            sOptionWork.objTileMain    = 0x7c0;
+            sOptionWork.headerTextTile = Option_DrawMessageSprites(0x30, 0x10, 0x27, 0, 0, sOptionHeaderTextSprites);
+            *(volatile u32 *) REG_DB_DISPCNT_ADDR = (*(volatile u32 *) REG_DB_DISPCNT_ADDR & ~0x1f00) | 0x1c00;
+            MIi_CpuCopy32((void *) sOptionWork.screenBuffer4, G2_GetBG1ScrPtr(), 0x800);
+            value = G2_GetBG0ScrPtr();
+            MIi_CpuCopy32((u8 *) G2_GetBG0ScrPtr() + 0x800, (void *) value, 0x800);
+            *(volatile u32 *) REG_BG0OFS_ADDR = 2;
+            sOptionWork.input.flag            = 1;
+            sOptionEventScrollBase.bits_22 |= 2;
             break;
         default:
             break;

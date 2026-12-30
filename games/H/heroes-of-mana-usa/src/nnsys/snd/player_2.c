@@ -1,22 +1,39 @@
 #include "m2c.h"
 
-M2C_UNK NNS_SndHeapDestroy();
+typedef struct SeqPlayer {
+    u8 pad_0[0x8];
+    void *heap;
+} SeqPlayer;
 
-M2C_UNK NNS_FndRemoveListObject(s32, void *);
+typedef struct PlayerHeap {
+    u8 pad_0[0x8];
+    s32 handle;
+    SeqPlayer *seqPlayer;
+    s32 playerNo;
+} PlayerHeap;
 
-extern M2C_UNK sPlayer;
+typedef struct Player {
+    u8 pad_0[0xC];
+    u8 heapList[0x18];
+} Player;
 
-void PlayerHeapDisposeCallback(void *arg0) {
-    void *temp_r1;
+s32 NNS_SndHeapDestroy();
 
-    if (M2C_FIELD(arg0, s32 *, 8) == 0) {
+s32 NNS_FndRemoveListObject(void *, void *);
+
+extern Player sPlayer[];
+
+void PlayerHeapDisposeCallback(PlayerHeap *playerHeap) {
+    SeqPlayer *seqPlayer;
+
+    if (playerHeap->handle == 0) {
         return;
     }
     NNS_SndHeapDestroy();
-    temp_r1 = M2C_FIELD(arg0, void **, 0xC);
-    if (temp_r1 != NULL) {
-        M2C_FIELD(temp_r1, s32 *, 8) = 0;
+    seqPlayer = playerHeap->seqPlayer;
+    if (seqPlayer != NULL) {
+        seqPlayer->heap = NULL;
         return;
     }
-    NNS_FndRemoveListObject((M2C_FIELD(arg0, s32 *, 0x10) * 0x24) + (s32) &sPlayer + 0xC, arg0);
+    NNS_FndRemoveListObject(sPlayer[playerHeap->playerNo].heapList, playerHeap);
 }

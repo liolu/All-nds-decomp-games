@@ -1,7 +1,7 @@
 #include "m2c.h"
-void NullModel_GetColor(u8 *arg0) {
-    arg0[0] = 0;
-    arg0[1] = 0;
-    arg0[2] = 0;
-    arg0[3] = 0xFF;
+void NullModel_GetColor(u8 *outColor) {
+    outColor[0] = 0;
+    outColor[1] = 0;
+    outColor[2] = 0;
+    outColor[3] = 0xFF;
 }

@@ -1,5 +1,5 @@
 #include "m2c.h"
 
-void PMi_DummyCallback(s32 arg0, s32 *arg1) {
-    *arg1 = arg0;
+void PMi_DummyCallback(s32 result, s32 *outResult) {
+    *outResult = result;
 }

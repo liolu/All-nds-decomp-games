@@ -1,15 +1,17 @@
 /* compiler: 2.0/sp1p5 -flag no-opt_strength_reduction */
+#include "hwregs.h"
 #include "m2c.h"
+#include "ov112_state.h"
 
 typedef struct {
     u16 start;
     u16 count;
-} Range;
+} EntryRange;
 
 typedef struct {
     u16 cell;
     u16 weight;
-} Choice;
+} WeightedCell;
 
 typedef struct {
     u16 pal : 8;
@@ -18,94 +20,79 @@ typedef struct {
     u16 shape : 2;
     u16 size : 2;
     u16 unk_14 : 2;
-} Attr;
+} CellAttr;
 
 typedef struct {
     s16 x;
     s16 y;
     u16 tile;
-    Attr attr;
-} Cell;
+    CellAttr attr;
+} CellPart;
 
-typedef struct {
-    u32 w0;
-    u16 w4;
-    u16 w6;
-} Oam;
-
-typedef struct {
-    u8 unk_000[0x10];
-    Oam oam[128];
-    u8 unk_410[0x488 - 0x410];
-    u32 unk_488 : 11;
-    u32 oamCount : 8;
-    u32 unk_48a : 13;
-} G588;
-
-extern G588 data_ov112_020e7668;
-extern Range data_ov112_020e5eb4[];
-extern Range data_ov112_020e6134[];
-extern Choice data_ov112_020e63f8[];
-extern Cell data_ov112_020e66c8[];
+extern SallyWork sSallyWork;
+extern EntryRange gSallyAnimTable[];
+extern EntryRange gSallyCellTable[];
+extern WeightedCell gSallyAnimFrameTable[];
+extern CellPart gSallyCellOamTable[];
 
 static inline void setOam(u32 n, s32 x, s32 y, s32 prio, u32 hflip, u32 vflip, u32 size, u32 shape, s32 tile, s32 pal) {
-    u32 form;
-    u32 flip;
-    Oam *o;
+    u32 shapeBits;
+    u32 flipBits;
+    SallyOamEntry *entry;
 
-    form = shape << 14;
-    form |= size << 30;
-    flip = hflip << 28;
-    flip |= vflip << 29;
-    o     = &data_ov112_020e7668.oam[n];
-    o->w0 = flip | ((form | (y & 0xff)) | ((x & 0x1ff) << 16));
-    o->w4 = (tile | (prio << 10)) | (pal << 12);
+    shapeBits = shape << 14;
+    shapeBits |= size << 30;
+    flipBits = hflip << 28;
+    flipBits |= vflip << 29;
+    entry         = &sSallyWork.oam[n];
+    entry->attr01 = flipBits | ((shapeBits | (y & 0xff)) | ((x & 0x1ff) << 16));
+    entry->attr2  = (tile | (prio << 10)) | (pal << 12);
 }
 
 /* draws one randomly chosen (weighted) cell group of an animation */
 void Sally_DrawAnimCell(s32 x, s32 y, s32 anim, s32 prio) {
-    s32 k;
-    s32 acc;
-    s32 sum;
+    s32 partNo;
+    s32 weightSum;
+    s32 weightTotal;
     s32 cellCount;
-    s32 start;
-    s32 n;
-    u16 cell;
+    s32 firstChoice;
+    s32 choiceCount;
+    u16 cellNo;
     s32 i;
-    Attr *a;
-    u32 c;
-    s32 base;
-    s32 rnd;
+    CellAttr *attr;
+    u32 oamNo;
+    s32 firstPart;
+    s32 pick;
     s32 j;
 
     anim--;
-    n     = data_ov112_020e5eb4[anim].count;
-    start = data_ov112_020e5eb4[anim].start;
-    sum   = 0;
-    for (i = 0; i < n; i++) {
-        sum += data_ov112_020e63f8[start + i].weight;
+    choiceCount = gSallyAnimTable[anim].count;
+    firstChoice = gSallyAnimTable[anim].start;
+    weightTotal = 0;
+    for (i = 0; i < choiceCount; i++) {
+        weightTotal += gSallyAnimFrameTable[firstChoice + i].weight;
     }
-    rnd = *(s32 *) 0x027FFC3C % sum;
-    acc = 0;
-    for (j = 0; j < n; j++) {
-        acc += data_ov112_020e63f8[start + j].weight;
-        if (rnd < acc) {
+    pick      = *(s32 *) HW_VBLANK_COUNT_BUF % weightTotal;
+    weightSum = 0;
+    for (j = 0; j < choiceCount; j++) {
+        weightSum += gSallyAnimFrameTable[firstChoice + j].weight;
+        if (pick < weightSum) {
             break;
         }
     }
-    cell      = data_ov112_020e63f8[start + j].cell;
-    k         = data_ov112_020e6134[cell].start;
-    cellCount = data_ov112_020e6134[cell].count;
-    base      = k;
+    cellNo    = gSallyAnimFrameTable[firstChoice + j].cell;
+    partNo    = gSallyCellTable[cellNo].start;
+    cellCount = gSallyCellTable[cellNo].count;
+    firstPart = partNo;
     for (j = 0; j < cellCount; j++) {
-        c = data_ov112_020e7668.oamCount;
-        if (c >= 0x80) {
+        oamNo = sSallyWork.oamCount;
+        if (oamNo >= 0x80) {
             return;
         }
-        a = &data_ov112_020e66c8[k].attr;
-        setOam(c, x + data_ov112_020e66c8[base + j].x, y + data_ov112_020e66c8[base + j].y, prio, a->hflip, a->vflip, a->size,
-               a->shape, data_ov112_020e66c8[base + j].tile, a->pal);
-        data_ov112_020e7668.oamCount++;
-        k++;
+        attr = &gSallyCellOamTable[partNo].attr;
+        setOam(oamNo, x + gSallyCellOamTable[firstPart + j].x, y + gSallyCellOamTable[firstPart + j].y, prio, attr->hflip,
+               attr->vflip, attr->size, attr->shape, gSallyCellOamTable[firstPart + j].tile, attr->pal);
+        sSallyWork.oamCount++;
+        partNo++;
     }
 }

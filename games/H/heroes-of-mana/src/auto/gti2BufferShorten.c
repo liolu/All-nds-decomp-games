@@ -1,26 +1,26 @@
 #include "m2c.h"
 
-M2C_UNK __msl_assertion_failed(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK memmove(s32, s32, s32);               /* extern */
+s32 __msl_assertion_failed(s32 *, s32 *, s32, s32);
+s32 memmove(s32, s32, s32);
 extern M2C_UNK data_ov123_020db444;
 extern M2C_UNK data_ov123_020db45c;
 extern M2C_UNK data_ov123_020db468;
 
-void gti2BufferShorten(void *arg0, s32 arg1, s32 arg2) {
-    s32 temp_r0;
-    s32 var_r5;
+void gti2BufferShorten(void *buffer, s32 start, s32 shortenBy) {
+    s32 dst;
+    s32 offset;
 
-    var_r5 = arg1;
-    if (var_r5 == -1) {
-        var_r5 = M2C_FIELD(arg0, s32 *, 8) - arg2;
+    offset = start;
+    if (offset == -1) {
+        offset = M2C_FIELD(buffer, s32 *, 8) - shortenBy;
     }
-    if (var_r5 > (s32) M2C_FIELD(arg0, s32 *, 8)) {
+    if (offset > (s32) M2C_FIELD(buffer, s32 *, 8)) {
         __msl_assertion_failed(&data_ov123_020db444, &data_ov123_020db45c, 0, 0x4F);
     }
-    if (arg2 > (s32) (M2C_FIELD(arg0, s32 *, 8) - var_r5)) {
+    if (shortenBy > (s32) (M2C_FIELD(buffer, s32 *, 8) - offset)) {
         __msl_assertion_failed(&data_ov123_020db468, &data_ov123_020db45c, 0, 0x50);
     }
-    temp_r0 = M2C_FIELD(arg0, s32 *, 0) + var_r5;
-    memmove(temp_r0, temp_r0 + arg2, (M2C_FIELD(arg0, s32 *, 8) - var_r5) - arg2);
-    M2C_FIELD(arg0, s32 *, 8) = (s32) (M2C_FIELD(arg0, s32 *, 8) - arg2);
+    dst = M2C_FIELD(buffer, s32 *, 0) + offset;
+    memmove(dst, dst + shortenBy, (M2C_FIELD(buffer, s32 *, 8) - offset) - shortenBy);
+    M2C_FIELD(buffer, s32 *, 8) -= shortenBy;
 }

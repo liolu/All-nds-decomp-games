@@ -1,29 +1,31 @@
+#include "hwregs.h"
 #include "m2c.h"
+#include "ov122_state.h"
 
-M2C_UNK GXx_SetMasterBrightness_(s32, s32);         /* extern */
-M2C_UNK G2x_SetBlendAlpha_(s32, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
-M2C_UNK Wifi_WaitFrames(M2C_UNK);               /* extern */
-extern M2C_UNK data_ov122_02065604;
+s32 GXx_SetMasterBrightness_(s32, s32);
+s32 G2x_SetBlendAlpha_(s32, s32, s32, s32, s32);
+s32 Wifi_WaitFrames(s32);
+extern WifiWork sWifiWork;
 
-void Wifi_FadeIn(s32 arg0, s32 arg1, M2C_UNK arg2) {
-    s32 var_r10;
+void Wifi_FadeIn(s32 startBrightness, s32 screenMask, s32 framesPerStep) {
+    s32 brightness;
 
-    var_r10 = arg0;
-    if (var_r10 > 0) {
+    brightness = startBrightness;
+    if (brightness > 0) {
         return;
     }
     do {
-        Wifi_WaitFrames(arg2);
-        if (arg1 & 1) {
-            GXx_SetMasterBrightness_(0x0400006C, var_r10);
-            G2x_SetBlendAlpha_(0x04000050, 4, 8, 9, 0xE);
-            M2C_FIELD(&data_ov122_02065604, s32 *, 0xDE0) = (s32) (M2C_FIELD(&data_ov122_02065604, s32 *, 0xDE0) | 2);
+        Wifi_WaitFrames(framesPerStep);
+        if (screenMask & 1) {
+            GXx_SetMasterBrightness_(REG_MASTER_BRIGHT_ADDR, brightness);
+            G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, 4, 8, 9, 0xE);
+            sWifiWork.bits_DE0 |= 2;
         }
-        if (arg1 & 2) {
-            GXx_SetMasterBrightness_(0x0400106C, var_r10);
-            G2x_SetBlendAlpha_(0x04001050, 4, 8, 9, 0xE);
-            M2C_FIELD(&data_ov122_02065604, s32 *, 0xDE0) = (s32) (M2C_FIELD(&data_ov122_02065604, s32 *, 0xDE0) | 4);
+        if (screenMask & 2) {
+            GXx_SetMasterBrightness_(REG_DB_MASTER_BRIGHT_ADDR, brightness);
+            G2x_SetBlendAlpha_(REG_DB_BLDCNT_ADDR, 4, 8, 9, 0xE);
+            sWifiWork.bits_DE0 |= 4;
         }
-        var_r10 += 1;
-    } while (var_r10 <= 0);
+        brightness += 1;
+    } while (brightness <= 0);
 }

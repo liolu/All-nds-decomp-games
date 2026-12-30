@@ -1,4 +1,4 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-char data_ov004_020ca7ec[8] = "anm ";
+char sAnmSectionTag[8] = "anm ";

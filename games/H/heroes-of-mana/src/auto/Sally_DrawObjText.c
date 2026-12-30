@@ -1,110 +1,103 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
+#include "ov112_state.h"
 
-typedef struct Ent {
-    u16 h0;
+typedef struct CharObj {
+    u16 count;
     s16 x;
     s16 y;
-    u16 idx : 10;
-    u16 sz : 2;
+    u16 charNo : 10;
+    u16 size : 2;
     u16 shape : 2;
     u16 pad : 2;
-} Ent;
-typedef struct Obj {
+} CharObj;
+typedef struct StringObj {
     s32 size;
-    void *ptr;
-    Ent e[0x80];
+    void *tiles;
+    CharObj chars[0x80];
     u32 pad;
-} Obj;
-typedef struct Out {
-    u32 w0;
-    u16 h4;
+} StringObj;
+typedef struct OamAttr {
+    u32 attr01;
+    u16 attr2;
     u16 pad;
-} Out;
-typedef struct G {
-    u32 pad0;
-    u32 pad4;
-    s32 f8;
-    s32 fc;
-} G;
+} OamAttr;
 
-extern G data_ov112_020ec588;
+extern SallyWork sSallyWork;
 
 void *GetFilePosForSkana(s32, s32, s32 *);
 void *ReadOneString(void *, s32, s32 *);
-void setStringToObj(void *, void *, s32, Obj *);
+void setStringToObj(void *, void *, s32, StringObj *);
 void OS_FreeToHeap(u32, s32, void *);
 void MIi_CpuCopy16(void *, s32, s32);
 
-s32 Sally_DrawObjText(s32 a0, s32 a1, s32 a2, s32 a3, s32 mode, u32 flags, s32 farg, Out *out) {
-    s32 dst;
+s32 Sally_DrawObjText(s32 archiveNo, s32 x, s32 y, s32 textNo, s32 mode, u32 flags, s32 textKey, OamAttr *out) {
+    s32 vram;
     s32 i;
-    u32 at;
-    s32 m;
+    s32 maxRight;
     s32 len;
     s32 pos;
-    s32 v;
-    s32 sh;
-    s32 j2;
-    s32 pal;
-    s32 idx;
-    u32 wd;
-    Obj obj;
-    s32 hv;
-    u8 *buf;
+    s32 right;
+    s32 width;
+    s32 j;
+    s32 tileNo;
+    u32 attr;
+    StringObj obj;
+    s32 tile;
+    u8 *string;
 
-    if (a3 == 0xffff) {
+    if (textNo == 0xffff) {
         return 0;
     }
-    buf = ReadOneString(GetFilePosForSkana(a0, farg, &pos), a3, &len);
-    setStringToObj(buf, buf + len, 2, &obj);
-    OS_FreeToHeap(0, -1, buf);
+    string = ReadOneString(GetFilePosForSkana(archiveNo, textKey, &pos), textNo, &len);
+    setStringToObj(string, string + len, 2, &obj);
+    OS_FreeToHeap(0, -1, string);
     if (!(flags & 1)) {
-        idx                    = data_ov112_020ec588.f8;
-        data_ov112_020ec588.f8 = idx + obj.size / 32;
-        dst                    = 0x6400000;
+        tileNo                 = sSallyWork.objTileMain;
+        sSallyWork.objTileMain = tileNo + obj.size / 32;
+        vram                   = 0x6400000;
     } else {
-        idx                    = data_ov112_020ec588.fc;
-        data_ov112_020ec588.fc = idx + obj.size / 32;
-        dst                    = 0x6600000;
+        tileNo                = sSallyWork.objTileSub;
+        sSallyWork.objTileSub = tileNo + obj.size / 32;
+        vram                  = 0x6600000;
     }
     if (flags & 8) {
-        dst = 0x6808000;
+        vram = 0x6808000;
     }
     if (flags & 0x10) {
-        dst = 0x6818000;
+        vram = 0x6818000;
     }
-    MIi_CpuCopy16(obj.ptr, dst + idx * 32, obj.size);
-    for (i = 0; i < obj.e[0].h0; i++) {
+    MIi_CpuCopy16(obj.tiles, vram + tileNo * 32, obj.size);
+    for (i = 0; i < obj.chars[0].count; i++) {
         if (i >= 6) {
             return 0;
         }
-        hv = (idx + obj.e[i].idx * 4) / 2;
-        wd = ((u32) obj.e[i].sz << 14) | ((u32) obj.e[i].shape << 30);
+        tile = (tileNo + obj.chars[i].charNo * 4) / 2;
+        attr = ((u32) obj.chars[i].size << 14) | ((u32) obj.chars[i].shape << 30);
         {
-            s32 ty = a2 + obj.e[i].y;
-            s32 tx = a1 + obj.e[i].x;
-            wd     = wd | (ty & 0xff) | ((tx & 0x1ff) << 16);
+            s32 objY = y + obj.chars[i].y;
+            s32 objX = x + obj.chars[i].x;
+            attr     = attr | (objY & 0xff) | ((objX & 0x1ff) << 16);
         }
-        out[i].w0 = wd;
-        out[i].h4 = hv | 0xf000;
+        out[i].attr01 = attr;
+        out[i].attr2  = tile | 0xf000;
     }
     for (; i < 6; i++) {
-        out[i].w0 = 0x200;
-        out[i].h4 = 0;
+        out[i].attr01 = 0x200;
+        out[i].attr2  = 0;
     }
-    a2 = obj.e[0].h0;
-    m  = 0;
-    for (j2 = 0; j2 < a2; j2++) {
-        sh = obj.e[j2].shape * 2;
-        if (sh == 0) {
-            sh++;
+    y        = obj.chars[0].count;
+    maxRight = 0;
+    for (j = 0; j < y; j++) {
+        width = obj.chars[j].shape * 2;
+        if (width == 0) {
+            width++;
         }
-        v = obj.e[j2].x + sh * 8;
-        if (m < v) {
-            m = v;
+        right = obj.chars[j].x + width * 8;
+        if (maxRight < right) {
+            maxRight = right;
         }
     }
-    OS_FreeToHeap(0, -1, obj.ptr);
-    return -m / 2;
+    OS_FreeToHeap(0, -1, obj.tiles);
+    return -maxRight / 2;
 }

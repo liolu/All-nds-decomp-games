@@ -12,15 +12,15 @@ extern u8 KeyingColorCurveData_DeleteDtor[];
 extern u8 KeyingColorCurveDataClass_CreateInstance[];
 extern u8 KeyingColorCurveDataClass_GetName[];
 
-u32 data_ov004_020c98a8[4]  = {(u32) &KeyingColorCurveDataClass_GetName, (u32) &KeyingColorCurveDataClass_CreateInstance,
-                               0x00000000, 0x00000000};
-u32 data_ov004_020c98b8[10] = {(u32) &KeyingColorCurveData_Destruct,
-                               (u32) &KeyingColorCurveData_DeleteDtor,
-                               (u32) &KeyingColorCurveData_TouchStatic,
-                               (u32) &SharedPtrCtrl_DisposeNoop,
-                               (u32) &SharedPtrCtrl_GetDeleterNull,
-                               (u32) &KeyingColorCurveData_Load,
-                               (u32) &KeyingColorCurveData_CreatePlayer,
-                               (u32) &KeyingColorCurveData_GetFrameCount,
-                               0x00000000,
-                               0x00000000};
+u32 gKeyingColorCurveDataClassVtable[4] = {(u32) &KeyingColorCurveDataClass_GetName,
+                                           (u32) &KeyingColorCurveDataClass_CreateInstance, 0x00000000, 0x00000000};
+u32 gKeyingColorCurveDataVtable[10]     = {(u32) &KeyingColorCurveData_Destruct,
+                                           (u32) &KeyingColorCurveData_DeleteDtor,
+                                           (u32) &KeyingColorCurveData_TouchStatic,
+                                           (u32) &SharedPtrCtrl_DisposeNoop,
+                                           (u32) &SharedPtrCtrl_GetDeleterNull,
+                                           (u32) &KeyingColorCurveData_Load,
+                                           (u32) &KeyingColorCurveData_CreatePlayer,
+                                           (u32) &KeyingColorCurveData_GetFrameCount,
+                                           0x00000000,
+                                           0x00000000};

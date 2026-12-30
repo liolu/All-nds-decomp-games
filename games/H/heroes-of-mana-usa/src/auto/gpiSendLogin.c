@@ -45,13 +45,13 @@ s32 gpiSendLogin(Ov123GpConnection **connection, Ov123GpConnectData *data) {
         }
     }
     gpiAppendStringToBuffer(connection, iconnection->outputBuffer, data_ov123_020da570);
-    gpiAppendStringToBuffer(connection, iconnection->outputBuffer, data_ov123_020da3fc);
+    gpiAppendStringToBuffer(connection, iconnection->outputBuffer, kGpKeyChallenge);
     gpiAppendStringToBuffer(connection, iconnection->outputBuffer, data->userChallenge);
     if (data->authtoken[0] != 0) {
         gpiAppendStringToBuffer(connection, iconnection->outputBuffer, data_ov123_020da578);
         gpiAppendStringToBuffer(connection, iconnection->outputBuffer, data->authtoken);
     } else if (iconnection->uniquenick[0] != 0) {
-        gpiAppendStringToBuffer(connection, iconnection->outputBuffer, data_ov123_020da46c);
+        gpiAppendStringToBuffer(connection, iconnection->outputBuffer, kGpKeyUniquenick);
         gpiAppendStringToBuffer(connection, iconnection->outputBuffer, iconnection->uniquenick);
     } else {
         gpiAppendStringToBuffer(connection, iconnection->outputBuffer, data_ov123_020da584);
@@ -60,11 +60,11 @@ s32 gpiSendLogin(Ov123GpConnection **connection, Ov123GpConnectData *data) {
         gpiAppendStringToBuffer(connection, iconnection->outputBuffer, iconnection->email);
     }
     if (iconnection->userid != 0) {
-        gpiAppendStringToBuffer(connection, iconnection->outputBuffer, data_ov123_020da410);
+        gpiAppendStringToBuffer(connection, iconnection->outputBuffer, kGpKeyUserid);
         gpiAppendIntToBuffer(connection, iconnection->outputBuffer, iconnection->userid);
     }
     if (iconnection->profileid != 0) {
-        gpiAppendStringToBuffer(connection, iconnection->outputBuffer, data_ov123_020da44c);
+        gpiAppendStringToBuffer(connection, iconnection->outputBuffer, kGpKeyProfileid);
         gpiAppendIntToBuffer(connection, iconnection->outputBuffer, iconnection->profileid);
     }
     gpiAppendStringToBuffer(connection, iconnection->outputBuffer, data_ov123_020da590);
@@ -79,7 +79,7 @@ s32 gpiSendLogin(Ov123GpConnection **connection, Ov123GpConnectData *data) {
     gpiAppendStringToBuffer(connection, iconnection->outputBuffer, data_ov123_020da534);
     gpiAppendIntToBuffer(connection, iconnection->outputBuffer, iconnection->productID);
     gpiAppendStringToBuffer(connection, iconnection->outputBuffer, data_ov123_020da540);
-    gpiAppendStringToBuffer(connection, iconnection->outputBuffer, data_ov123_020e0d98);
+    gpiAppendStringToBuffer(connection, iconnection->outputBuffer, sNatNegGameName);
     gpiAppendStringToBuffer(connection, iconnection->outputBuffer, data_ov123_020da54c);
     gpiAppendIntToBuffer(connection, iconnection->outputBuffer, iconnection->namespaceID);
     gpiAppendStringToBuffer(connection, iconnection->outputBuffer, data_ov123_020da568);

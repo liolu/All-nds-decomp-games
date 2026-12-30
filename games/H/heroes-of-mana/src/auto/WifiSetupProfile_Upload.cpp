@@ -19,14 +19,14 @@ struct VB {
     virtual void f12(s32 a, s32 b, s32 c);
 };
 
-extern "C" void WifiSetupProfile_Upload(u8 *arg0, VB *arg1) {
-    s32 sp0;
-    s32 t0;
-    s32 t1;
+extern "C" void WifiSetupProfile_Upload(u8 *profile, VB *stream) {
+    s32 unused;
+    s32 data;
+    s32 size;
 
-    WifiSetupStream_InitWriter(&sp0, arg0 + 0x580);
-    ((VB *) arg0)->f2(&sp0);
-    t0 = *(s32 *) (arg0 + 0x588);
-    t1 = *(s32 *) (arg0 + 0x584);
-    arg1->f12(2, t0, t1);
+    WifiSetupStream_InitWriter(&unused, profile + 0x580);
+    ((VB *) profile)->f2(&unused);
+    data = *(s32 *) (profile + 0x588);
+    size = *(s32 *) (profile + 0x584);
+    stream->f12(2, data, size);
 }

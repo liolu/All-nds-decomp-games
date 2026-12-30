@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-extern s32 data_ov123_020e46d0;
+extern s32 sNetData;
 
-u8 WifiSetupNet_GetSlotType(s32 arg0) {
-    return M2C_FIELD((data_ov123_020e46d0 + (arg0 << 8)), u8 *, 0xE7);
+u8 WifiSetupNet_GetSlotType(s32 slot) {
+    return M2C_FIELD((sNetData + (slot << 8)), u8 *, 0xE7);
 }

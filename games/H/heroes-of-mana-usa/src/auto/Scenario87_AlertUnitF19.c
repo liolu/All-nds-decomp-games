@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-M2C_UNK WaitSyncCounter(M2C_UNK);               /* extern */
-M2C_UNK ObjSet(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+s32 WaitSyncCounter(s32);
+s32 ObjSet(s32, s32, s32, s32);
 
 void Scenario87_AlertUnitF19(void) {
     ObjSet(0xF19, 0xE, 0xD, 0);

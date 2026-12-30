@@ -2,6 +2,6 @@
 
 extern s32 random_next;
 
-void MSL_SetRandSeed(s32 arg0) {
-    random_next = arg0;
+void MSL_SetRandSeed(s32 seed) {
+    random_next = seed;
 }

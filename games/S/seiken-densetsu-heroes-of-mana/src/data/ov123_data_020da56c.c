@@ -8,5 +8,5 @@ extern u8 WifiSetupLogin_Poll[];
 extern u8 WifiSetupLogin_IsLoggedIn[];
 extern u8 WifiSetupLogin_Logout[];
 
-u32 data_ov123_020da56c[6] = {(u32) &WifiSetupLogin_Dtor, (u32) &WifiSetupLogin_DeletingDtor, (u32) &WifiSetupLogin_Start,
-                              (u32) &WifiSetupLogin_Poll, (u32) &WifiSetupLogin_IsLoggedIn,   (u32) &WifiSetupLogin_Logout};
+u32 sLoginVtable[6] = {(u32) &WifiSetupLogin_Dtor, (u32) &WifiSetupLogin_DeletingDtor, (u32) &WifiSetupLogin_Start,
+                       (u32) &WifiSetupLogin_Poll, (u32) &WifiSetupLogin_IsLoggedIn,   (u32) &WifiSetupLogin_Logout};

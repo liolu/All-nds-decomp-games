@@ -1,11 +1,11 @@
 #include "m2c.h"
 
-s32 gti2SendClosed();                          /* extern */
-s32 gti2ConnectionError(M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+s32 gti2SendClosed();
+s32 gti2ConnectionError(s32, s32, s32);
 
-s32 gti2ConnectionMemoryError(M2C_UNK arg0) {
+s32 gti2ConnectionMemoryError(s32 connection) {
     if (gti2SendClosed() == 0) {
         return 0;
     }
-    return gti2ConnectionError(arg0, 1, 4);
+    return gti2ConnectionError(connection, 1, 4);
 }

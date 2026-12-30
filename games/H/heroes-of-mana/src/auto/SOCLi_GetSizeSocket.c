@@ -4,20 +4,20 @@
 s32 SOCLi_RoundUp4(u16);
 s32 SOCLi_GetSizeCommandPipe(void *);
 
-s32 SOCLi_GetSizeSocket(u16 *arg0) {
+s32 SOCLi_GetSizeSocket(u16 *config) {
     s32 sum = 0x80;
-    if (arg0[1] != 0) {
+    if (config[1] != 0) {
         sum += 0x114;
-        sum += SOCLi_RoundUp4(arg0[1]);
-        sum += SOCLi_RoundUp4(arg0[4]);
-        sum += SOCLi_GetSizeCommandPipe(arg0 + 8);
+        sum += SOCLi_RoundUp4(config[1]);
+        sum += SOCLi_RoundUp4(config[4]);
+        sum += SOCLi_GetSizeCommandPipe(config + 8);
     }
-    if (arg0[3] != 0) {
+    if (config[3] != 0) {
         sum += 0x110;
-        sum += SOCLi_RoundUp4(arg0[3]);
-        sum += SOCLi_RoundUp4(arg0[5]);
-        sum += SOCLi_RoundUp4(arg0[6]);
-        sum += SOCLi_GetSizeCommandPipe(arg0 + 10);
+        sum += SOCLi_RoundUp4(config[3]);
+        sum += SOCLi_RoundUp4(config[5]);
+        sum += SOCLi_RoundUp4(config[6]);
+        sum += SOCLi_GetSizeCommandPipe(config + 10);
     }
     return sum;
 }

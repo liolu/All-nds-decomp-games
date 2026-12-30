@@ -1,21 +1,22 @@
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-s32 KeyingColorKey_GetDuration(s32);                       /* extern */
+s32 KeyingColorKey_GetDuration(s32);
 
-s32 KeyingColorCurveData_GetFrameCount(void *arg0) {
-    s32 var_r4;
-    s32 var_r5;
-    s32 var_r6;
+s32 KeyingColorCurveData_GetFrameCount(KeyingColorCurveData *self) {
+    s32 total;
+    s32 i;
+    s32 byteOffset;
 
-    var_r4 = 0;
-    var_r5 = 0;
-    if ((s32) M2C_FIELD(arg0, s32 *, 8) > 0) {
-        var_r6 = 0;
+    total = 0;
+    i     = 0;
+    if ((s32) self->unk_8 > 0) {
+        byteOffset = 0;
         do {
-            var_r4 += KeyingColorKey_GetDuration(M2C_FIELD(arg0, s32 *, 0xC) + var_r6);
-            var_r5 += 1;
-            var_r6 += 0xC;
-        } while (var_r5 < (s32) M2C_FIELD(arg0, s32 *, 8));
+            total += KeyingColorKey_GetDuration(self->unk_C + byteOffset);
+            i += 1;
+            byteOffset += 0xC;
+        } while (i < (s32) self->unk_8);
     }
-    return var_r4;
+    return total;
 }

@@ -1,10 +1,10 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK OSi_ReferSymbol(s32);                       /* extern */
-M2C_UNK Movie_ParseVxHeader(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+s32 OSi_ReferSymbol(s32);
+s32 Movie_ParseVxHeader(s32, s32, s32, s32);
 
-void Movie_OpenDecoderOnStream(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3) {
+void Movie_OpenDecoderOnStream(s32 decoder, s32 stream, s32 option1, s32 option2) {
     OSi_ReferSymbol(0x02000B98);
-    Movie_ParseVxHeader(arg0, arg1, arg2, arg3);
+    Movie_ParseVxHeader(decoder, stream, option1, option2);
 }

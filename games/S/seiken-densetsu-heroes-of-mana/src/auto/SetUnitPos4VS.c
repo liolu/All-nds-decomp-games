@@ -1,13 +1,13 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-M2C_UNK UseObjectSetUp(s32, M2C_UNK *);        /* extern */
-M2C_UNK MakeKYOTEN_SET_GND_ByKyotenNo(u16, M2C_UNK *);        /* extern */
-extern void *data_ov000_0204d468;
+s32 UseObjectSetUp(s32, s32 *);
+s32 MakeKYOTEN_SET_GND_ByKyotenNo(u16, s32 *);
 
 void SetUnitPos4VS(void) {
-    u8 sp0[8];
+    u8 positions[8];
 
-    MakeKYOTEN_SET_GND_ByKyotenNo(M2C_FIELD(data_ov000_0204d468, u16 *, 0x258), (void *) sp0);
-    UseObjectSetUp(M2C_FIELD(data_ov000_0204d468, u16 *, 0x258) + 1, (void *) sp0);
+    MakeKYOTEN_SET_GND_ByKyotenNo(gBattle->mapNo_u16, (void *) positions);
+    UseObjectSetUp(gBattle->mapNo_u16 + 1, (void *) positions);
 }

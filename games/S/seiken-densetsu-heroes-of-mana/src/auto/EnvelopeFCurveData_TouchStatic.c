@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK EnvelopeFCurveData_GetStaticClassSlot();                      /* extern */
+s32 EnvelopeFCurveData_GetStaticClassSlot();
 
 void EnvelopeFCurveData_TouchStatic(void) {
     EnvelopeFCurveData_GetStaticClassSlot();

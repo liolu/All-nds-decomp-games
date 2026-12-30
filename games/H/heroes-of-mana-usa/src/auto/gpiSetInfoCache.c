@@ -14,21 +14,21 @@ void gpiFreeInfoCache(void *p);
 void *DWCi_GsMalloc(s32 n);
 s32 goastrdup(s32 v);
 
-s32 gpiSetInfoCache(u8 **arg0, Rec *a, s32 *src) {
-    if (*(s32 *) (*arg0 + 0x100) == 0) {
+s32 gpiSetInfoCache(u8 **connection, Rec *profile, s32 *info) {
+    if (*(s32 *) (*connection + 0x100) == 0) {
         return 1;
     }
-    gpiFreeInfoCache(a);
-    a->c = DWCi_GsMalloc(0xF0);
-    if (a->c != NULL) {
-        *(Blk *) a->c = *(Blk *) src;
-        a->c[0]       = goastrdup(src[0]);
-        a->c[1]       = goastrdup(src[1]);
-        a->c[2]       = goastrdup(src[2]);
-        a->c[3]       = goastrdup(src[3]);
-        a->c[4]       = goastrdup(src[4]);
-        a->c[5]       = goastrdup(src[5]);
-        a->c[0x32]    = goastrdup(src[0x32]);
+    gpiFreeInfoCache(profile);
+    profile->c = DWCi_GsMalloc(0xF0);
+    if (profile->c != NULL) {
+        *(Blk *) profile->c = *(Blk *) info;
+        profile->c[0]       = goastrdup(info[0]);
+        profile->c[1]       = goastrdup(info[1]);
+        profile->c[2]       = goastrdup(info[2]);
+        profile->c[3]       = goastrdup(info[3]);
+        profile->c[4]       = goastrdup(info[4]);
+        profile->c[5]       = goastrdup(info[5]);
+        profile->c[0x32]    = goastrdup(info[0x32]);
     }
-    return a->c != NULL;
+    return profile->c != NULL;
 }

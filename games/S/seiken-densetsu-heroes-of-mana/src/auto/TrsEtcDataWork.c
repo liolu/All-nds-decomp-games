@@ -1,39 +1,26 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
-
-typedef struct Node {
-    void *data;
-    s32 size;
-    struct Node *next;
-} Node;
-typedef struct {
-    u8 pad[0x4c4];
-    u8 *buf;
-    u32 unk;
-    Node *head;
-    s32 used;
-} G;
 
 extern void MIi_CpuCopy16(void *, void *, s32);
 extern void OS_FreeToHeap(u32, s32, void *);
-extern G *data_ov000_0204d468;
 
 void TrsEtcDataWork(void) {
-    Node *n;
-    Node *cur;
+    EtcTrsNode *n;
+    EtcTrsNode *cur;
     u8 *dst;
 
-    n   = data_ov000_0204d468->head;
-    dst = data_ov000_0204d468->buf + data_ov000_0204d468->used;
+    n   = gBattle->etcTrsList;
+    dst = gBattle->trsData + gBattle->trsOffset;
     if (n != NULL) {
         do {
-            if (data_ov000_0204d468->used > 0x800 - n->size) {
+            if (gBattle->trsOffset > 0x800 - n->size) {
                 break;
             }
             cur = n;
             MIi_CpuCopy16(n->data, dst, n->size);
             dst += n->size;
-            data_ov000_0204d468->used += n->size;
+            gBattle->trsOffset += n->size;
             n = n->next;
             if (cur->data != NULL) {
                 OS_FreeToHeap(0, -1, cur->data);
@@ -44,5 +31,5 @@ void TrsEtcDataWork(void) {
             }
         } while (n != NULL);
     }
-    data_ov000_0204d468->head = n;
+    gBattle->etcTrsList = n;
 }

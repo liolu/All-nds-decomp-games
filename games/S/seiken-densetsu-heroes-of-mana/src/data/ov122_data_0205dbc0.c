@@ -4,4 +4,4 @@
 extern u8 data_ov122_0205dbc8[];
 extern u8 data_ov122_0205dbd8[];
 
-u32 data_ov122_0205dbc0[2] = {(u32) &data_ov122_0205dbc8, (u32) &data_ov122_0205dbd8};
+u32 gWifiFilePathTable[2] = {(u32) &data_ov122_0205dbc8, (u32) &data_ov122_0205dbd8};

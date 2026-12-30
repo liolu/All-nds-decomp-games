@@ -1,17 +1,17 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-void *DWCi_AC_GetWork(M2C_UNK);                 /* extern */
+void *DWCi_AC_GetWork(s32);
 
-void DWCi_AC_Free(s32 arg0, M2C_UNK arg1, M2C_UNK arg2) {
-    u8 temp_r2;
-    void *temp_r0;
+void DWCi_AC_Free(s32 flag, s32 ptr, s32 size) {
+    u8 allocFlags;
+    void *work;
 
-    temp_r0 = DWCi_AC_GetWork(1);
-    temp_r2 = M2C_FIELD(temp_r0, u8 *, 8);
-    if (!(temp_r2 & arg0)) {
+    work       = DWCi_AC_GetWork(1);
+    allocFlags = M2C_FIELD(work, u8 *, 8);
+    if (!(allocFlags & flag)) {
         return;
     }
-    M2C_FIELD(temp_r0, u8 *, 8) = (u8) (temp_r2 & ~arg0);
-    M2C_FIELD(temp_r0, M2C_UNK(**)(s32, M2C_UNK, M2C_UNK), 4)(arg0, arg1, arg2);
+    M2C_FIELD(work, u8 *, 8) = (u8) (allocFlags & ~flag);
+    M2C_FIELD(work, s32(**)(s32, s32, s32), 4)(flag, ptr, size);
 }

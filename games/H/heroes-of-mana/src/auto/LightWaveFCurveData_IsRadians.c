@@ -1,5 +1,6 @@
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-u8 LightWaveFCurveData_IsRadians(void *arg0) {
-    return M2C_FIELD(arg0, u8 *, 0x10);
+u8 LightWaveFCurveData_IsRadians(LightWaveFCurveData *self) {
+    return self->radians;
 }

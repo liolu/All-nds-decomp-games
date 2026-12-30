@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-extern M2C_UNK data_ov004_020c859c;
+extern M2C_UNK sLightWaveFCurveDataClassName;
 
-M2C_UNK *LightWaveFCurveDataClass_GetName(void) {
-    return &data_ov004_020c859c;
+s32 *LightWaveFCurveDataClass_GetName(void) {
+    return &sLightWaveFCurveDataClassName;
 }

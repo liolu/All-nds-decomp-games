@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-extern M2C_UNK data_ov004_020cc79c;
+extern M2C_UNK sTexturePltPoolClassName;
 
-M2C_UNK *TexturePltPoolClass_GetName(void) {
-    return &data_ov004_020cc79c;
+s32 *TexturePltPoolClass_GetName(void) {
+    return &sTexturePltPoolClassName;
 }

@@ -16,7 +16,7 @@ typedef struct {
     Buf buf;
 } G;
 
-extern G *data_ov123_020da660;
+extern G *wcmWork2;
 s32 OS_DisableInterrupts(void);
 void OS_RestoreInterrupts(s32);
 void WcmEditScanExParam(s32, s32, s32);
@@ -29,11 +29,11 @@ s32 WCM_BeginSearchAsync(s32 a, s32 b, s32 c) {
     s32 irq;
 
     irq = OS_DisableInterrupts();
-    if (data_ov123_020da660 == NULL) {
+    if (wcmWork2 == NULL) {
         OS_RestoreInterrupts(irq);
         return 1;
     }
-    switch (data_ov123_020da660->state) {
+    switch (wcmWork2->state) {
         case 5:
             WcmEditScanExParam(a, b, c);
             OS_RestoreInterrupts(irq);
@@ -47,12 +47,12 @@ s32 WCM_BeginSearchAsync(s32 a, s32 b, s32 c) {
             return 1;
         case 3:
             WcmEditScanExParam(a, b, c);
-            DC_InvalidateRange(data_ov123_020da660->buf.p, data_ov123_020da660->buf.sz);
-            data_ov123_020da660->cnt++;
-            switch (WM_StartScanEx(WcmWmcbScanEx, &data_ov123_020da660->buf)) {
+            DC_InvalidateRange(wcmWork2->buf.p, wcmWork2->buf.sz);
+            wcmWork2->cnt++;
+            switch (WM_StartScanEx(WcmWmcbScanEx, &wcmWork2->buf)) {
                 case 2:
                     WcmSetPhase(5);
-                    data_ov123_020da660->f80 = 3;
+                    wcmWork2->f80 = 3;
                     break;
                 case 8:
                     OS_RestoreInterrupts(irq);

@@ -1,62 +1,62 @@
 #include "m2c.h"
 
-typedef struct P {
-    u8 a;
-    u8 u1;
-    u8 p0[2];
-    s16 w4;
-    u16 c;
-    u32 pad : 9;
-    u32 f : 1;
-    u32 rest : 22;
-    u8 p1[4];
-    s16 x;
-    s16 b;
-} P;
+typedef struct {
+    u8 totalRows;
+    u8 topRow;
+    u8 unk_2[2];
+    s16 thumbOffset;
+    u16 trackLength;
+    u32 unk_8_0 : 9;
+    u32 isHeld : 1;
+    u32 unk_8_10 : 22;
+    u8 unk_C[4];
+    s16 trackY;
+    s16 visibleRows;
+} ScrollbarView;
 s32 FX_Div(s32, s32);
 void Wifi_DrawSprite(s32, s32, s32, s32);
 
-void Wifi_DrawScrollbar(P *p) {
+void Wifi_DrawScrollbar(ScrollbarView *scrollbar) {
     s32 i;
-    s32 base;
-    s16 b;
-    s32 y;
-    s32 d;
-    s32 k;
-    s32 t;
-    u8 a;
-    s32 c;
-    s32 n;
-    s32 d2;
-    s32 v;
-    s32 rem;
-    if (p->a <= p->b) {
+    s32 thumbY;
+    s16 visibleRows;
+    s32 freeLength;
+    s32 ratio;
+    s32 overlap;
+    s32 thumbLength;
+    u8 totalRows;
+    s32 trackLength;
+    s32 segments;
+    s32 step;
+    s32 middleLength;
+    s32 remainder;
+    if (scrollbar->totalRows <= scrollbar->visibleRows) {
         return;
     }
-    c    = p->c;
-    d    = FX_Div(p->b, p->a);
-    t    = (s32) (((s64) d * c + 0x800) >> 12);
-    v    = (t << 12) >> 12;
-    y    = p->c - t;
-    a    = p->a;
-    b    = p->b;
-    n    = v / 8;
-    rem  = v % 8;
-    base = p->x;
-    d2   = FX_Div(y << 12, a - b);
-    if (p->f != 0) {
-        base += p->w4;
+    trackLength  = scrollbar->trackLength;
+    ratio        = FX_Div(scrollbar->visibleRows, scrollbar->totalRows);
+    thumbLength  = ((s64) ratio * trackLength + 0x800) >> 12;
+    middleLength = (thumbLength << 12) >> 12;
+    freeLength   = scrollbar->trackLength - thumbLength;
+    totalRows    = scrollbar->totalRows;
+    visibleRows  = scrollbar->visibleRows;
+    segments     = middleLength / 8;
+    remainder    = middleLength % 8;
+    thumbY       = scrollbar->trackY;
+    step         = FX_Div(freeLength << 12, totalRows - visibleRows);
+    if (scrollbar->isHeld != 0) {
+        thumbY += scrollbar->thumbOffset;
     } else {
-        base += (s32) (((s64) d2 * p->u1 + 0x800) >> 12) >> 12;
+        thumbY += (s32) (((s64) step * scrollbar->topRow + 0x800) >> 12) >> 12;
     }
-    Wifi_DrawSprite(0xf4, base + 8, p->f * 3 + 0x1f, 1);
-    for (i = 0; i < n; i++) {
-        Wifi_DrawSprite(0xf4, base + 0xc, p->f * 3 + 0x21, 1);
-        base += 8;
+    Wifi_DrawSprite(0xf4, thumbY + 8, scrollbar->isHeld * 3 + 0x1f, 1);
+    for (i = 0; i < segments; i++) {
+        Wifi_DrawSprite(0xf4, thumbY + 0xc, scrollbar->isHeld * 3 + 0x21, 1);
+        thumbY += 8;
     }
-    Wifi_DrawSprite(0xf4, rem + base + 8, p->f * 3 + 0x20, 1);
-    if (rem != 0) {
-        k = 8 - rem;
-        Wifi_DrawSprite(0xf4, base - k + 0xc, p->f * 3 + 0x21, 1);
+    Wifi_DrawSprite(0xf4, remainder + thumbY + 8, scrollbar->isHeld * 3 + 0x20, 1);
+    if (remainder != 0) {
+        overlap = 8 - remainder;
+        Wifi_DrawSprite(0xf4, thumbY - overlap + 0xc, scrollbar->isHeld * 3 + 0x21, 1);
     }
 }

@@ -2,13 +2,13 @@
 #include "m2c.h"
 u32 WM_StepDataSharing(void *, u16 *, void *);
 void DWCi_MOV_WH_SetError(s32);
-extern u8 *data_ov123_020e4708;
+extern u8 *sWhWork;
 extern void (*data_ov123_020e4704)(s32, char *);
 extern char data_ov123_020de538[];
 extern char data_ov123_020de568[];
 s32 DWCi_MOV_WH_StepDS(u16 *a) {
     u32 r;
-    r = WM_StepDataSharing(data_ov123_020e4708 + 0x13e0, a, data_ov123_020e4708 + 0x1c00);
+    r = WM_StepDataSharing(sWhWork + 0x13e0, a, sWhWork + 0x1c00);
     if (r == 7) {
         if (data_ov123_020e4704 != 0) {
             data_ov123_020e4704(0x8000000, data_ov123_020de538);

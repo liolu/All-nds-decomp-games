@@ -1,22 +1,22 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-M2C_UNK RelifeCarisumaOne(s32, s32);              /* extern */
-s32 GetShisetuNo(s32);                       /* extern */
-extern void *data_0203673c;
-extern s32 *data_ov109_020ea320;
+s32 RelifeCarisumaOne(s32, s32);
+s32 GetShisetuNo(s32);
+extern s32 *gShipScreen;
 
-void SetCarismaUnitRelifeInWorld(void *arg0, void *arg1) {
-    s32 temp_r0;
-    s32 temp_r1;
-    s32 temp_r4;
+void SetCarismaUnitRelifeInWorld(void *boardPos, void *unitIdArg) {
+    s32 facilityNo;
+    s32 nation;
+    s32 unitId;
 
-    temp_r4 = arg1;
-    temp_r0 = GetShisetuNo(arg0);
-    if (temp_r0 != -1) {
-        temp_r1 = (((u32) (*data_ov109_020ea320 << 0xF) >> 0x1C) * 0x2D0) + M2C_FIELD(data_0203673c, s32 *, 0x28);
-        if (((u32) (M2C_FIELD((temp_r1 + (temp_r0 * 8)), s32 *, 0x21C) << 0x1C) >> 0x1C) == 2) {
-            RelifeCarisumaOne(temp_r1, temp_r4);
+    unitId     = unitIdArg;
+    facilityNo = GetShisetuNo(boardPos);
+    if (facilityNo != -1) {
+        nation = &gGameData->nations[GET_BITS(*gShipScreen, 13, 4)];
+        if (GET_BITS(M2C_FIELD((nation + (facilityNo * 8)), s32 *, 0x21C), 0, 4) == 2) {
+            RelifeCarisumaOne(nation, unitId);
         }
     }
 }

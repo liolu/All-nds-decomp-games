@@ -1,15 +1,15 @@
 #include "m2c.h"
-M2C_UNK WifiSetupSettings_DrawRows();
-M2C_UNK WifiSetupNet_SetAutoDns(s8);
+#include "ov123_state.h"
+s32 WifiSetupSettings_DrawRows();
+s32 WifiSetupNet_SetAutoDns(s8);
 void *WifiSetupConnections_GetEdit();
-extern void *data_ov123_020e4654;
 
-void WifiSetupSettings_SetAutoDns(s8 arg0) {
-    u8 v = M2C_FIELD(WifiSetupConnections_GetEdit(), u8 *, 0xF6);
-    if (v == arg0) {
+void WifiSetupSettings_SetAutoDns(s8 isAuto) {
+    u8 current = M2C_FIELD(WifiSetupConnections_GetEdit(), u8 *, 0xF6);
+    if (current == isAuto) {
         return;
     }
-    M2C_FIELD(data_ov123_020e4654, s8 *, 0x43) = arg0;
-    WifiSetupNet_SetAutoDns(arg0);
+    sSettings->unk_43_s8 = isAuto;
+    WifiSetupNet_SetAutoDns(isAuto);
     WifiSetupSettings_DrawRows();
 }

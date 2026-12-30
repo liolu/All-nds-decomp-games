@@ -1,23 +1,24 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "hwregs.h"
 #include "m2c.h"
 
-M2C_UNK GX_HBlankIntr(M2C_UNK);                     /* extern */
-M2C_UNK GX_VBlankIntr(M2C_UNK, u16);                /* extern */
-M2C_UNK OS_DisableIrqMask(M2C_UNK);                 /* extern */
-M2C_UNK OS_EnableIrqMask(s32);                      /* extern */
-M2C_UNK OS_SetIrqFunction(M2C_UNK, M2C_UNK *);      /* extern */
-extern M2C_UNK Sys_VBlankInterrupt;
-extern M2C_UNK HBlankIntr;
+s32 GX_HBlankIntr(s32);
+s32 GX_VBlankIntr(s32, u16);
+s32 OS_DisableIrqMask(s32);
+s32 OS_EnableIrqMask(s32);
+s32 OS_SetIrqFunction(s32, s32 *);
+extern s32 Sys_VBlankInterrupt;
+extern s32 HBlankIntr;
 
 void SetAnaIntr(void) {
-    u16 temp_r1;
+    u16 savedIme;
 
     OS_DisableIrqMask(3);
     OS_SetIrqFunction(1, &Sys_VBlankInterrupt);
     OS_SetIrqFunction(2, &HBlankIntr);
     OS_EnableIrqMask(0x40003);
-    temp_r1             = *(u16 *) 0x04000208;
-    *(u16 *) 0x04000208 = 1;
-    GX_VBlankIntr(1, temp_r1);
+    savedIme              = *(u16 *) REG_IME_ADDR;
+    *(u16 *) REG_IME_ADDR = 1;
+    GX_VBlankIntr(1, savedIme);
     GX_HBlankIntr(1);
 }

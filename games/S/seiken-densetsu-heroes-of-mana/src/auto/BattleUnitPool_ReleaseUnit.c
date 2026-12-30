@@ -1,66 +1,66 @@
 #include "m2c.h"
 
-typedef struct Ent {
-    void *p;
-    s32 n;
-} Ent;
+typedef struct PoolEntry {
+    void *unit;
+    s32 tailCount;
+} PoolEntry;
 
-typedef struct L {
-    u8 pad[8];
+typedef struct UnitCache {
+    u8 unk_00[8];
     s32 count;
-    Ent *arr;
-} L;
+    PoolEntry *entries;
+} UnitCache;
 
-void BattleUnitPool_ReleaseUnit(L *l, void *obj) {
-    s32 n;
-    Ent *dst;
+void BattleUnitPool_ReleaseUnit(UnitCache *pool, void *unit) {
+    s32 tailCount;
+    PoolEntry *dst;
     s32 k;
-    Ent *src;
-    void *v;
+    PoolEntry *src;
+    void *moved;
     s32 i = 0;
-    Ent *q;
+    PoolEntry *entry;
     s32 off;
-    Ent *ti;
-    Ent *tl;
-    if (l->count <= 0) {
+    PoolEntry *from;
+    PoolEntry *to;
+    if (pool->count <= 0) {
         return;
     }
     off = 0;
     do {
-        if (l->arr[i].p == obj) {
-            q = (Ent *) ((u8 *) l->arr + off);
-            q->n -= 1;
-            if (q->n <= 0) {
-                if (l->arr[i].p != 0) {
-                    (*(void (**)(void *))(*(u8 **) l->arr[i].p + 4))(l->arr[i].p);
+        if (pool->entries[i].unit == unit) {
+            entry = (PoolEntry *) ((u8 *) pool->entries + off);
+            entry->tailCount -= 1;
+            if (entry->tailCount <= 0) {
+                if (pool->entries[i].unit != 0) {
+                    (*(void (**)(void *))(*(u8 **) pool->entries[i].unit + 4))(pool->entries[i].unit);
                 }
                 if (i < 0) {
                     return;
                 }
-                if (i >= l->count) {
+                if (i >= pool->count) {
                     return;
                 }
-                n   = l->count - 1 - i;
-                dst = l->arr + i;
-                src = l->arr + (i + 1);
-                k   = 0;
-                if (n > 0) {
+                tailCount = pool->count - 1 - i;
+                dst       = pool->entries + i;
+                src       = pool->entries + (i + 1);
+                k         = 0;
+                if (tailCount > 0) {
                     do {
-                        ti = src;
-                        v  = src->p;
+                        from  = src;
+                        moved = src->unit;
                         src++;
-                        tl     = dst;
-                        dst->p = v;
+                        to        = dst;
+                        dst->unit = moved;
                         dst++;
                         k++;
-                        tl->n = ti->n;
-                    } while (k < n);
+                        to->tailCount = from->tailCount;
+                    } while (k < tailCount);
                 }
-                l->count -= 1;
+                pool->count -= 1;
                 return;
             }
         }
         i++;
         off += 8;
-    } while (i < l->count);
+    } while (i < pool->count);
 }

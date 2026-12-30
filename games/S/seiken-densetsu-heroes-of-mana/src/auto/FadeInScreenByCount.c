@@ -1,17 +1,6 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
-typedef struct {
-    u8 pad[0x10];
-    u32 f10 : 1;
-    u32 pad10 : 31;
-    u32 pad14;
-    u32 scr : 2;
-    u32 pad18 : 30;
-    u32 pad1c : 20;
-    u32 bgmFlag : 1;
-    u32 bgm : 8;
-} G;
-extern G *data_ov000_0204d468;
 s32 _s32_div_f(s32, s32);
 void SetBrightnessEng(s32, s32);
 void onceLoopOnAna(s32, s32, s32);
@@ -21,8 +10,8 @@ void BGM_Change(s32);
 void ReflectSystemConfig(void);
 void FadeInScreenByCount(s32 a, s32 b, s32 c) {
     s32 i;
-    if (a != (a & data_ov000_0204d468->scr)) {
-        a &= a ^ data_ov000_0204d468->scr;
+    if (a != (a & gBattle->fadedInScreens)) {
+        a &= a ^ gBattle->fadedInScreens;
         i = -b;
         if (i <= 0) {
             do {
@@ -32,18 +21,18 @@ void FadeInScreenByCount(s32 a, s32 b, s32 c) {
                 } else {
                     VBlankIntrWaitInGame();
                     if (CallTrsForLoop() == 0) {
-                        data_ov000_0204d468->f10 = 1;
+                        gBattle->linkError = 1;
                     }
                 }
                 i++;
             } while (i <= 0);
         }
         SetBrightnessEng(a, 0);
-        data_ov000_0204d468->scr = a | data_ov000_0204d468->scr;
-        if (data_ov000_0204d468->bgmFlag != 0) {
-            BGM_Change(data_ov000_0204d468->bgm);
+        gBattle->fadedInScreens = a | gBattle->fadedInScreens;
+        if (gBattle->bgmPending != 0) {
+            BGM_Change(gBattle->pendingBgm);
             ReflectSystemConfig();
-            data_ov000_0204d468->bgmFlag = 0;
+            gBattle->bgmPending = 0;
         }
     }
 }

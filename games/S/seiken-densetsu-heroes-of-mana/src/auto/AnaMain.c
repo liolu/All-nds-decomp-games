@@ -1,25 +1,9 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
+#include "hwregs.h"
 #include "m2c.h"
 
-typedef struct G {
-    u8 p0[0x10];
-    u32 f10_a : 29;
-    u32 f10_b : 1;
-    u32 f10_c : 2;
-    u32 f14;
-    u8 p1[0x22];
-    s16 f3a;
-    u8 p2[0x8c];
-    u32 fc8;
-    u8 p3[0x192];
-    u16 f25e;
-} G;
-typedef struct H {
-    u8 p[0x14c];
-    s32 v;
-} H;
-extern G *data_ov000_0204d468;
-extern H *data_ov000_0204d46c;
+extern DisplayWork *gDisplay;
 void Kuni_LoadInitialNations(void);
 void Scenario_PlaceInitialUnits(s32, s32);
 void ReadUnitLogic(s32);
@@ -45,17 +29,17 @@ void ReleaseWorkForMapChange(void);
 void ReleaseSenarioScript(void);
 
 void AnaMain(s32 a) {
-    data_ov000_0204d468->f25e = 0;
+    gBattle->linkLostFrames = 0;
     if (a != 0) {
         Kuni_LoadInitialNations();
         Scenario_PlaceInitialUnits(-1, 0);
-        data_ov000_0204d468->fc8 &= ~2;
+        gBattle->isFreeBattle = 0;
         ReadUnitLogic(0);
         ChangeGamenMode();
         FadeInScreen(3);
     }
-    data_ov000_0204d46c->v      = 0;
-    *(volatile u16 *) 0x4000060 = (*(volatile u16 *) 0x4000060 & ~0x3000) | 8;
+    gDisplay->frameCount                 = 0;
+    *(volatile u16 *) REG_DISP3DCNT_ADDR = (*(volatile u16 *) REG_DISP3DCNT_ADDR & ~0x3000) | 8;
     while (onceLoopOnAna(1, 1, 0x3f) != 0) {
     }
     FadeOutScreen(3);
@@ -65,7 +49,7 @@ void AnaMain(s32 a) {
     ReleaseNowGameData();
     ReleaseRetryData();
     ReleaseAllColorRoll();
-    if (data_ov000_0204d468->f10_b != 0) {
+    if (gBattle->isMultiplayer != 0) {
         ReleaseTrsCommand();
         ReleaseObjTrsDataOneWork();
         TrsGameWorkRelease();
@@ -77,8 +61,8 @@ void AnaMain(s32 a) {
     }
     UnReadUnitLogic();
     StopAllAikyoEffect();
-    data_ov000_0204d468->f14 &= ~6;
+    gBattle->mode = 0;
     ReleaseWorkForMapChange();
-    data_ov000_0204d468->f3a = -1;
+    gBattle->nextScenarioNo = -1;
     ReleaseSenarioScript();
 }

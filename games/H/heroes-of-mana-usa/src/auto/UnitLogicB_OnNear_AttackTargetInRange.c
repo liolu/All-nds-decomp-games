@@ -1,15 +1,15 @@
 #include "m2c.h"
 
-s32 GetTargetObj();                          /* extern */
-M2C_UNK changeOcc(M2C_UNK, M2C_UNK, s32, M2C_UNK); /* extern */
-s32 distanceForBattle(s32, M2C_UNK);              /* extern */
+s32 GetTargetObj();
+s32 changeOcc(s32, s32, s32, s32);
+s32 distanceForBattle(s32, s32);
 
-s32 UnitLogicB_OnNear_AttackTargetInRange(M2C_UNK arg0, s32 arg1) {
-    if (arg1 == GetTargetObj()) {
-        if (distanceForBattle(arg1, arg0) != 1) {
+s32 UnitLogicB_OnNear_AttackTargetInRange(s32 self, s32 target) {
+    if (target == GetTargetObj()) {
+        if (distanceForBattle(target, self) != 1) {
             return 0;
         }
-        changeOcc(3, arg0, arg1, 0);
+        changeOcc(3, self, target, 0);
         return 1;
     }
     return 0;

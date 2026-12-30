@@ -1,8 +1,8 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
-extern s32 data_ov123_020da700;
-extern u8 data_ov123_020d50d8;
-extern u8 data_ov123_020da710;
+extern s32 sMyIp;
+extern u8 kLlcSnapHeader;
+extern u8 sMyMac;
 s32 calc_checksum(u8 *, s32);
 void send_ether(u8 *, s32, s32, s32, s32, s32);
 s32 is_multicast(s32);
@@ -20,16 +20,16 @@ void send_ip_frag(u8 *buf, s32 p1, s32 a2, s32 len, s32 ip, s32 x) {
     *(u16 *) (buf - 0xA)  = 0;
     chk                   = calc_checksum(buf - 0x14, 0x14);
     *(u16 *) (buf - 0xA)  = (chk >> 8) | (chk << 8);
-    if (ip != 0x7F000001 && ip != data_ov123_020da700) {
+    if (ip != 0x7F000001 && ip != sMyIp) {
         send_ether(buf - 0x14, p1 + 0x14, a2, len, ip, 0x800);
     }
-    if (ip != 0x7F000001 && ip != data_ov123_020da700) {
+    if (ip != 0x7F000001 && ip != sMyIp) {
         if (is_multicast(ip) == 0) {
             return;
         }
     }
-    MI_CpuCopy8(&data_ov123_020d50d8, buf - 0x1C, 8);
+    MI_CpuCopy8(&kLlcSnapHeader, buf - 0x1C, 8);
     s = OS_DisableInterrupts();
-    put_in_buffer(&data_ov123_020da710, &data_ov123_020da710, buf - 0x1C, p1 + 0x1C, a2, len);
+    put_in_buffer(&sMyMac, &sMyMac, buf - 0x1C, p1 + 0x1C, a2, len);
     OS_RestoreInterrupts(s);
 }

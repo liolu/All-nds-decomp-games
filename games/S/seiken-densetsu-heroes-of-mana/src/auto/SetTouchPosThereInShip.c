@@ -1,45 +1,33 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
-
-typedef struct {
-    u8 p0[0x28];
-    u16 x;
-    u16 y;
-} P;
-typedef struct {
-    u8 p0[0x44];
-    s32 f44;
-    s32 *f48;
-    u8 p1[0x300];
-    u8 f34c;
-} Q;
+#include "ov109_state.h"
 
 extern s32 GetTouchPanelStatus(void);
 extern void Ring_SoundEffect(s32);
 extern void SetStatusIcon(s32, s32, u16, u16, s32, s32, s32, s32 **, s32, s32);
 extern void deleteComObj(s32 **);
-extern P *data_ov000_0204d46c;
-extern Q *data_ov109_020e54c0;
+extern DisplayWork *gDisplay;
 
 void SetTouchPosThereInShip(void) {
-    s32 temp_r0;
-    s32 *temp_r2;
+    s32 touchStatus;
+    s32 *cursor;
 
-    temp_r0 = GetTouchPanelStatus();
-    if ((temp_r0 == 1) || (temp_r0 == 3)) {
-        temp_r2 = data_ov109_020e54c0->f48;
-        if (temp_r2 == NULL) {
-            SetStatusIcon(0xFFFF, 1, data_ov000_0204d46c->x, data_ov000_0204d46c->y, data_ov109_020e54c0->f34c, 0, 0,
-                          &data_ov109_020e54c0->f48, data_ov109_020e54c0->f44, 0);
+    touchStatus = GetTouchPanelStatus();
+    if ((touchStatus == 1) || (touchStatus == 3)) {
+        cursor = gShipScreen->touchIcon;
+        if (cursor == NULL) {
+            SetStatusIcon(0xFFFF, 1, gDisplay->touchX_u16, gDisplay->touchY_u16, gShipScreen->iconPalette, 0, 0,
+                          &gShipScreen->touchIcon, gShipScreen->touchIconData, 0);
             Ring_SoundEffect(0x65);
         } else {
-            temp_r2[0] = data_ov000_0204d46c->x;
-            temp_r2[1] = data_ov000_0204d46c->y;
+            cursor[0] = gDisplay->touchX_u16;
+            cursor[1] = gDisplay->touchY_u16;
         }
     } else {
-        if (data_ov109_020e54c0->f48 != NULL) {
-            deleteComObj(&data_ov109_020e54c0->f48);
-            data_ov109_020e54c0->f48 = NULL;
+        if (gShipScreen->touchIcon != NULL) {
+            deleteComObj(&gShipScreen->touchIcon);
+            gShipScreen->touchIcon = NULL;
         }
     }
 }

@@ -1,16 +1,15 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-extern s32 data_ov123_020da6cc;
-extern s32 data_ov123_020da700;
+extern s32 sNetMask;
+extern s32 sMyIp;
 
-s32 CPSi_IsOnLink(s32 arg0) {
-    s32 var_ip;
+s32 CPSi_IsOnLink(s32 ipAddr) {
+    s32 result;
 
-    var_ip = 1;
-    if ((arg0 != -1) && (arg0 != 0x7F000001) &&
-        ((arg0 & data_ov123_020da6cc) != (data_ov123_020da700 & data_ov123_020da6cc))) {
-        var_ip = 0;
+    result = 1;
+    if ((ipAddr != -1) && (ipAddr != 0x7F000001) && ((ipAddr & sNetMask) != (sMyIp & sNetMask))) {
+        result = 0;
     }
-    return var_ip;
+    return result;
 }

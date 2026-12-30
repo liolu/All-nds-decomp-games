@@ -1,13 +1,13 @@
 #include "m2c.h"
 
-s32 ArrayNth(void *, M2C_UNK);           /* extern */
+s32 ArrayNth(void *, s32);
 
-void FreeElement(void *arg0, M2C_UNK arg1) {
-    s32 temp_r0;
+void FreeElement(void *array, s32 index) {
+    s32 elem;
 
-    if (M2C_FIELD(arg0, M2C_UNK(**)(s32), 0x10) == NULL) {
+    if (M2C_FIELD(array, s32(**)(s32), 0x10) == NULL) {
         return;
     }
-    temp_r0 = ArrayNth(arg0, arg1);
-    M2C_FIELD(arg0, M2C_UNK(**)(s32), 0x10)(temp_r0);
+    elem = ArrayNth(array, index);
+    M2C_FIELD(array, s32(**)(s32), 0x10)(elem);
 }

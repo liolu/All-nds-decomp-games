@@ -1,12 +1,11 @@
 #include "m2c.h"
+#include "ov123_state.h"
 
-extern void *data_ov123_020dfc50;
-
-void WifiSetupRequest_SetBuffer(s32 arg0, s32 arg1) {
-    M2C_FIELD(data_ov123_020dfc50, s32 *, 0xE38) = 0;
-    M2C_FIELD(data_ov123_020dfc50, s32 *, 0xE3C) = 0;
-    M2C_FIELD(data_ov123_020dfc50, s32 *, 0xE40) = 0;
-    M2C_FIELD(data_ov123_020dfc50, s32 *, 0xE30) = arg0;
-    M2C_FIELD(data_ov123_020dfc50, s32 *, 0xE34) = arg1;
-    M2C_FIELD(data_ov123_020dfc50, s32 *, 0xE24) = 0;
+void WifiSetupRequest_SetBuffer(s32 callback, s32 callbackArg) {
+    sServer->buffer     = 0;
+    sServer->bufferSize = 0;
+    sServer->pos        = 0;
+    sServer->unk_E30    = callback;
+    sServer->unk_E34    = callbackArg;
+    sServer->unk_E24    = 0;
 }

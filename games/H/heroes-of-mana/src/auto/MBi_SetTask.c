@@ -17,7 +17,7 @@ void OS_WakeupThreadDirect(void *);
 int OS_DisableInterrupts(void);
 void OS_RestoreInterrupts(int);
 extern Work *mbi_task_work;
-void MBi_SetTask(Task *task, int arg1, int arg2, unsigned int prio) {
+void MBi_SetTask(Task *task, int taskFunc, int taskCallback, unsigned int prio) {
     Work *w = mbi_task_work;
     int irq;
     Task *p;
@@ -51,8 +51,8 @@ void MBi_SetTask(Task *task, int arg1, int arg2, unsigned int prio) {
     irq        = OS_DisableInterrupts();
     task->busy = 1;
     task->prio = prio;
-    task->a    = arg1;
-    task->b    = arg2;
+    task->a    = taskFunc;
+    task->b    = taskCallback;
     if (*(Task *volatile *) &w->head == 0) {
         if (task == &w->list) {
             mbi_task_work = 0;

@@ -1,15 +1,5 @@
+#include "game_state.h"
 #include "m2c.h"
-
-typedef struct {
-    u8 pad[0x10];
-    u16 hp;
-    u16 maxhp;
-} Info;
-
-typedef struct {
-    u8 pad[0xE8];
-    Info *info;
-} Unit;
 
 extern s32 SearchGoddessOrHookWithShipFunc(void);
 
@@ -25,61 +15,61 @@ void changeOcc(s32, Unit *, s32, s32);
 void ReadySetUpWaza(Unit *);
 s32 distanceForBattle(s32, Unit *);
 
-void UnitLogic_Think66_HuntByBaseNo(Unit *u) {
-    s32 e;
-    s32 t;
+void UnitLogic_Think66_HuntByBaseNo(Unit *unit) {
+    s32 enemy;
+    s32 target;
 
-    e = GetEnemyInOneUnitSite(u);
-    if (e == -1) {
-        if (GetUnitBaseNoByAoo(u) == 0x31) {
-            e = GetFriendOfHalfHP(u);
+    enemy = GetEnemyInOneUnitSite(unit);
+    if (enemy == -1) {
+        if (GetUnitBaseNoByAoo(unit) == 0x31) {
+            enemy = GetFriendOfHalfHP(unit);
         } else {
-            e = GetEnemyInSite(u);
+            enemy = GetEnemyInSite(unit);
         }
     }
-    if (e == -1 || e == GetAooNoFromCharNo(0xF21)) {
-        e = GetUnitOfFunc(u, 0, 1, SearchGoddessOrHookWithShipFunc);
-        if (e != -1) {
-            if (distanceForRecover(e, u) == 1) {
-                if (_s32_div_f(u->info->hp * 100, u->info->maxhp) < 100) {
-                    changeOcc(0, u, e, 0);
+    if (enemy == -1 || enemy == GetAooNoFromCharNo(0xF21)) {
+        enemy = GetUnitOfFunc(unit, 0, 1, SearchGoddessOrHookWithShipFunc);
+        if (enemy != -1) {
+            if (distanceForRecover(enemy, unit) == 1) {
+                if (_s32_div_f(unit->status->hp * 100, unit->status->maxHp) < 100) {
+                    changeOcc(0, unit, enemy, 0);
                     return;
                 }
             }
         }
-        switch (GetUnitBaseNoByAoo(u)) {
+        switch (GetUnitBaseNoByAoo(unit)) {
             case 0x29:
-                t = GetAooNoFromCharNo(7);
+                target = GetAooNoFromCharNo(7);
                 break;
             case 0x2B:
-                t = GetAooNoFromCharNo(6);
+                target = GetAooNoFromCharNo(6);
                 break;
             case 0x2F:
-                t = GetAooNoFromCharNo(5);
+                target = GetAooNoFromCharNo(5);
                 break;
             case 0x31:
-                t = GetAooNoFromCharNo(8);
+                target = GetAooNoFromCharNo(8);
                 break;
             case 0x33:
-                t = GetAooNoFromCharNo(9);
+                target = GetAooNoFromCharNo(9);
                 break;
             default:
-                t = -1;
+                target = -1;
                 break;
         }
-        if (t == -1) {
-            t = GetAooNoFromCharNo(0xE);
+        if (target == -1) {
+            target = GetAooNoFromCharNo(0xE);
         }
-        if (t == -1) {
+        if (target == -1) {
             return;
         }
-        changeOcc(2, u, t, 0);
+        changeOcc(2, unit, target, 0);
         return;
     }
-    ReadySetUpWaza(u);
-    if (distanceForBattle(e, u) == 1) {
-        changeOcc(3, u, e, 0);
+    ReadySetUpWaza(unit);
+    if (distanceForBattle(enemy, unit) == 1) {
+        changeOcc(3, unit, enemy, 0);
     } else {
-        changeOcc(2, u, e, 0);
+        changeOcc(2, unit, enemy, 0);
     }
 }

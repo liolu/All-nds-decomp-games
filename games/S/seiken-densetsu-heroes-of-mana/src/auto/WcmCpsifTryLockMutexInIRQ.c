@@ -1,19 +1,19 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-extern M2C_UNK OS_IrqHandler;
+extern s32 OS_IrqHandler;
 
-s32 WcmCpsifTryLockMutexInIRQ(void *arg0) {
-    M2C_UNK *temp_r2;
+s32 WcmCpsifTryLockMutexInIRQ(void *mutex) {
+    s32 *owner;
 
-    temp_r2 = M2C_FIELD(arg0, M2C_UNK **, 8);
-    if (temp_r2 == NULL) {
-        M2C_FIELD(arg0, M2C_UNK **, 8) = &OS_IrqHandler;
-        M2C_FIELD(arg0, s32 *, 0xC)    = (s32) (M2C_FIELD(arg0, s32 *, 0xC) + 1);
+    owner = M2C_FIELD(mutex, s32 **, 8);
+    if (owner == NULL) {
+        M2C_FIELD(mutex, s32 **, 8) = &OS_IrqHandler;
+        M2C_FIELD(mutex, s32 *, 0xC) += 1;
         return 1;
     }
-    if (temp_r2 == &OS_IrqHandler) {
-        M2C_FIELD(arg0, s32 *, 0xC) = (s32) (M2C_FIELD(arg0, s32 *, 0xC) + 1);
+    if (owner == &OS_IrqHandler) {
+        M2C_FIELD(mutex, s32 *, 0xC) += 1;
         return 1;
     }
     return 0;

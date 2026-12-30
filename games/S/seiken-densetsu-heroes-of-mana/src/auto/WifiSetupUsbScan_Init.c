@@ -47,35 +47,35 @@ void DWCi_HEAPlFree_(Wk **);
 void WifiSetupUsbScan_ReportTimeout(void);
 void WifiSetupUsbScan_WmCallback(void);
 u16 WM_GetDispersionScanPeriod(void);
-extern Wk *data_ov123_020dfba0;
-extern Blk44 data_ov123_020d3bb0;
-extern u8 data_ov123_020d3ba4[];
+extern Wk *sUsbScan;
+extern Blk44 sUsbScanParamInit;
+extern u8 kUsbApSsidPrefix[];
 
-s32 WifiSetupUsbScan_Init(s32 arg0) {
-    Owner info;
-    Wk *w;
+s32 WifiSetupUsbScan_Init(s32 callback) {
+    Owner owner;
+    Wk *work;
 
-    data_ov123_020dfba0        = WifiSetupHeap_Alloc(0x1BA0, 0x20);
-    data_ov123_020dfba0->f1370 = arg0;
-    w                          = data_ov123_020dfba0;
-    w->tick                    = OS_GetTick();
-    if (WM_Initialize(w, WifiSetupUsbScan_WmCallback, 3) == 2) {
+    sUsbScan        = WifiSetupHeap_Alloc(0x1BA0, 0x20);
+    sUsbScan->f1370 = callback;
+    work            = sUsbScan;
+    work->tick      = OS_GetTick();
+    if (WM_Initialize(work, WifiSetupUsbScan_WmCallback, 3) == 2) {
         do {
-            WM_ReadStatus(&data_ov123_020dfba0->state);
-        } while (data_ov123_020dfba0->state != 2);
-        w                             = data_ov123_020dfba0;
-        w->blk                        = data_ov123_020d3bb0;
-        w->blk.p                      = w->buf;
-        data_ov123_020dfba0->blk.scan = WM_GetDispersionScanPeriod();
-        OS_GetOwnerInfo(&info);
-        MI_CpuCopy8(data_ov123_020d3ba4, data_ov123_020dfba0->blk.mac, 8);
-        data_ov123_020dfba0->blk.b1d = 1;
-        MI_CpuCopy8(info.nick, data_ov123_020dfba0->blk.nick, info.nickLen * 2);
+            WM_ReadStatus(&sUsbScan->state);
+        } while (sUsbScan->state != 2);
+        work               = sUsbScan;
+        work->blk          = sUsbScanParamInit;
+        work->blk.p        = work->buf;
+        sUsbScan->blk.scan = WM_GetDispersionScanPeriod();
+        OS_GetOwnerInfo(&owner);
+        MI_CpuCopy8(kUsbApSsidPrefix, sUsbScan->blk.mac, 8);
+        sUsbScan->blk.b1d = 1;
+        MI_CpuCopy8(owner.nick, sUsbScan->blk.nick, owner.nickLen * 2);
         if (WifiSetupUsbScan_StartScan() != 0) {
-            data_ov123_020dfba0->f1b80 = WifiSetupTask_Create(0, WifiSetupUsbScan_ReportTimeout, 0, 0x78);
+            sUsbScan->f1b80 = WifiSetupTask_Create(0, WifiSetupUsbScan_ReportTimeout, 0, 0x78);
             return 1;
         }
     }
-    DWCi_HEAPlFree_(&data_ov123_020dfba0);
+    DWCi_HEAPlFree_(&sUsbScan);
     return 0;
 }

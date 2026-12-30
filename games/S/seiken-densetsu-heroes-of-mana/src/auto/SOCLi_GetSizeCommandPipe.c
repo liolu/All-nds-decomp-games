@@ -3,9 +3,9 @@
 
 s32 SOCLi_RoundUp4(u32);
 
-s32 SOCLi_GetSizeCommandPipe(void *arg0) {
-    s32 temp_r4;
+s32 SOCLi_GetSizeCommandPipe(void *pipeConfig) {
+    s32 queueSize;
 
-    temp_r4 = SOCLi_RoundUp4(((u8 *) arg0)[3] * 4);
-    return temp_r4 + SOCLi_RoundUp4((u32) * (u16 *) arg0);
+    queueSize = SOCLi_RoundUp4(((u8 *) pipeConfig)[3] * 4);
+    return queueSize + SOCLi_RoundUp4((u32) * (u16 *) pipeConfig);
 }

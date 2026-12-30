@@ -1,40 +1,35 @@
+#include "game_state.h"
 #include "m2c.h"
 
-s32 GetUnitStatus(s32);                       /* extern */
-extern void *data_0203673c;
-extern void *data_ov000_02051548;
+s32 GetUnitStatus(s32);
 
-void Scenario87_GrantGroupKillRewards(s32 *arg0) {
-    s32 temp_r2;
-    s32 temp_r5;
-    s32 temp_r0;
-    s32 var_r8;
-    s32 temp_r5_2;
-    s32 temp_r0_2;
-    s32 temp_r9;
-    s32 temp_r3;
+void Scenario87_GrantGroupKillRewards(s32 *groupMask) {
+    s32 resources;
+    s32 bit;
+    Nation *nation;
+    s32 i;
+    s32 bitNo2;
+    Nation *nation2;
+    s32 bit2;
+    s32 resources2;
 
-    var_r8 = 0;
+    i = 0;
     do {
-        temp_r5 = *arg0 & (1 << var_r8);
-        if ((GetUnitStatus(var_r8 + 0xF0C) == 1) && (temp_r5 == (1 << var_r8))) {
-            temp_r0 = (((u32) (M2C_FIELD(data_ov000_02051548, s32 *, 0x14) << 0x14) >> 0x1C) * 0x2D0) +
-                      M2C_FIELD(data_0203673c, s32 *, 0x28);
-            temp_r2 = M2C_FIELD(temp_r0, s32 *, 0x210);
-            M2C_FIELD(temp_r0, s32 *, 0x210) =
-                (s32) ((temp_r2 & ~0x3FFF) | ((((u32) (temp_r2 << 0x12) >> 0x12) + 5) & (-0x4000U >> 0x12)));
-            *arg0 ^= 1 << var_r8;
+        bit = *groupMask & (1 << i);
+        if ((GetUnitStatus(i + 0xF0C) == 1) && (bit == (1 << i))) {
+            nation           = &gGameData->nations[gBattle->myNation];
+            resources        = nation->bits_210;
+            nation->bits_210 = ((resources & ~0x3FFF) | ((GET_BITS(resources, 0, 14) + 5) & (-0x4000U >> 0x12)));
+            *groupMask ^= 1 << i;
         }
-        temp_r5_2 = var_r8 + 6;
-        temp_r9   = *arg0 & (1 << temp_r5_2);
-        if ((GetUnitStatus(var_r8 + 0xF12) == 1) && (temp_r9 == (1 << temp_r5_2))) {
-            temp_r0_2 = (((u32) (M2C_FIELD(data_ov000_02051548, s32 *, 0x14) << 0x14) >> 0x1C) * 0x2D0) +
-                        M2C_FIELD(data_0203673c, s32 *, 0x28);
-            temp_r3 = M2C_FIELD(temp_r0_2, s32 *, 0x210);
-            M2C_FIELD(temp_r0_2, s32 *, 0x210) =
-                (s32) ((temp_r3 & 0xF0003FFF) | ((u32) ((((u32) (temp_r3 * 0x10) >> 0x12) + 5) << 0x12) >> 4));
-            *arg0 ^= 1 << temp_r5_2;
+        bitNo2 = i + 6;
+        bit2   = *groupMask & (1 << bitNo2);
+        if ((GetUnitStatus(i + 0xF12) == 1) && (bit2 == (1 << bitNo2))) {
+            nation2           = &gGameData->nations[gBattle->myNation];
+            resources2        = nation2->bits_210;
+            nation2->bits_210 = (resources2 & 0xF0003FFF) | ((u32) ((((u32) (resources2 * 0x10) >> 0x12) + 5) << 0x12) >> 4);
+            *groupMask ^= 1 << bitNo2;
         }
-        var_r8 += 1;
-    } while (var_r8 < 6);
+        i += 1;
+    } while (i < 6);
 }

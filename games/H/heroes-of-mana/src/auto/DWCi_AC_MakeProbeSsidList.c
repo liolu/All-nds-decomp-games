@@ -15,8 +15,8 @@ u8 DWCi_AC_MakeProbeSsidList(u8 *p) {
     u32 t;
     r4 = p + 0x300;
     r5 = DWCi_AC_AddUserSsids(p);
-    r4 = r4 + r5 * 0x24;
-    t  = ((BF *) (p + 0xD0C))->v;
+    r4 += r5 * 0x24;
+    t = ((BF *) (p + 0xD0C))->v;
     if (t == 0 || t == 4) {
         MI_CpuCopy8(&data_ov123_020dbe38, r4 + 4, 8);
         r4[3] = 8;

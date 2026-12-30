@@ -1,16 +1,9 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
+#include "ov121_state.h"
 
-typedef struct G {
-    u8 pad[0xa40];
-    s32 mode;
-    u8 pad2[4];
-    u32 : 31;
-    u32 top : 1;
-} G;
-
-extern s32 data_ov000_02051540;
-extern G data_ov121_020f6d60;
+extern s32 gWirelessActive;
+extern St_ov121_020f6d60 sWirelessWork;
 extern void Wireless_ClosePopupDialog(void);
 extern void Wireless_OpenPopupDialog(s32, s32);
 extern s32 Wireless_UpdatePopupDialog(void);
@@ -22,11 +15,11 @@ extern s32 Wireless_UpdateLobbyInput(void);
 
 void GetVSErrorByError_WireLessBad(void) {
     s32 r;
-    if (data_ov000_02051540 != 0) {
-        if (data_ov121_020f6d60.top != 0) {
+    if (gWirelessActive != 0) {
+        if (sWirelessWork.popupActive != 0) {
             Wireless_ClosePopupDialog();
         }
-        if (data_ov121_020f6d60.mode == 1) {
+        if (sWirelessWork.mode == 1) {
             Wireless_OpenPopupDialog(0, 0x6b);
             do {
                 r = Wireless_UpdatePopupDialog();

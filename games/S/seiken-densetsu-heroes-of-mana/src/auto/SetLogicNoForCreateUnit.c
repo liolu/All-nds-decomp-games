@@ -1,20 +1,10 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-typedef struct E {
-    u16 id : 8;
-    u16 fl : 1;
-    u16 rest : 7;
-} E;
-typedef struct W {
-    u8 pad[0x28];
-    u8 *p;
-} W;
-extern W *data_02038538;
-
-void SetLogicNoForCreateUnit(s32 a, s32 b, s32 fl, s32 id) {
-    if (a < 4 && b < 8) {
-        ((E *) (data_02038538->p + a * 0x2D0 + 0x2C0))[b].id = (u16) id;
-        ((E *) (data_02038538->p + a * 0x2D0 + 0x2C0))[b].fl = (u16) fl;
+void SetLogicNoForCreateUnit(s32 nationNo, s32 unitType, s32 extraLogic, s32 logicNo) {
+    if (nationNo < 4 && unitType < 8) {
+        gGameData->nations[nationNo].unitTypeSettings[unitType].logicNo    = (u16) logicNo;
+        gGameData->nations[nationNo].unitTypeSettings[unitType].extraLogic = (u16) extraLogic;
     }
 }

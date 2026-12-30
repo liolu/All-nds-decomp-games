@@ -11,8 +11,8 @@ s32 FS_SeekFile(void *, s32, s32);
 s32 GetFilePosForSkana(s32, Q *, s32 *);
 void OS_Terminate(void);
 s32 FS_ReadFile(void *, void *, s32);
-extern u8 data_02038540[];
-extern u8 *data_ov000_0204d470;
+extern u8 gSkanaFile[];
+extern u8 *gMessage;
 
 void SetUpStringReadHeaderPos(void) {
     Q q;
@@ -27,13 +27,13 @@ void SetUpStringReadHeaderPos(void) {
     q.a = 4;
     q.b = 1;
     do {
-        q.c                                        = i;
-        pos                                        = GetFilePosForSkana(3, &q, &out);
-        ((s32 *) (data_ov000_0204d470 + 0x258))[i] = pos;
-        if (FS_SeekFile(data_02038540, pos, 0) == 0) {
+        q.c                             = i;
+        pos                             = GetFilePosForSkana(3, &q, &out);
+        ((s32 *) (gMessage + 0x258))[i] = pos;
+        if (FS_SeekFile(gSkanaFile, pos, 0) == 0) {
             OS_Terminate();
         }
-        if (FS_ReadFile(data_02038540, data_ov000_0204d470 + 0x298 + off, 0xc) == 0) {
+        if (FS_ReadFile(gSkanaFile, gMessage + 0x298 + off, 0xc) == 0) {
             OS_Terminate();
         }
         i++;
@@ -44,13 +44,13 @@ void SetUpStringReadHeaderPos(void) {
     q.a  = 4;
     q.b  = 0;
     do {
-        q.c                                        = j;
-        pos                                        = GetFilePosForSkana(3, &q, &out);
-        ((s32 *) (data_ov000_0204d470 + 0x228))[j] = pos;
-        if (FS_SeekFile(data_02038540, pos, 0) == 0) {
+        q.c                             = j;
+        pos                             = GetFilePosForSkana(3, &q, &out);
+        ((s32 *) (gMessage + 0x228))[j] = pos;
+        if (FS_SeekFile(gSkanaFile, pos, 0) == 0) {
             OS_Terminate();
         }
-        if (FS_ReadFile(data_02038540, data_ov000_0204d470 + 0x234 + off2, 0xc) == 0) {
+        if (FS_ReadFile(gSkanaFile, gMessage + 0x234 + off2, 0xc) == 0) {
             OS_Terminate();
         }
         j++;

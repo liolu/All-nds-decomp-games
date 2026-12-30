@@ -1,5 +1,5 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-u32 data_ov121_020f098c[1];
-u32 data_ov121_020f0990[17];
+u32 sWirelessSetupPage1[1];
+u32 sWirelessSetupPage4TextSprites[17];

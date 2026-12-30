@@ -1,40 +1,70 @@
 #include "m2c.h"
 
-M2C_UNK NNSi_SndFaderSet(void *, M2C_UNK, M2C_UNK);
+typedef struct PlayerHeap PlayerHeap;
 
-M2C_UNK NNSi_SndFaderInit(void *);
-M2C_UNK NNS_SndHeapClear(s32);
+typedef struct SeqPlayer {
+    u8 pad_0[0x8];
+    PlayerHeap *heap;
+    u8 pad_C[0x10];
+    u8 fader[0x10];
+    u8 status;
+    u8 startFlag;
+    u8 prepareFlag;
+    u8 pauseFlag;
+    u8 pad_30[0x4];
+    u16 seqType;
+    u8 pad_36[0x8];
+    u16 initVolumeFlag;
+    u8 volume;
+    u8 extVolume;
+} SeqPlayer;
 
-void *NNS_FndGetNextListObject(s32, M2C_UNK);
+struct PlayerHeap {
+    u8 pad_0[0x8];
+    s32 handle;
+    SeqPlayer *seqPlayer;
+};
 
-M2C_UNK NNS_FndRemoveListObject(s32, void *);
+typedef struct Player {
+    u8 pad_0[0xC];
+    u8 heapList[0x18];
+} Player;
 
-extern M2C_UNK sPlayer;
+s32 NNSi_SndFaderSet(void *, s32, s32);
 
-void InitPlayer(void *arg0) {
-    M2C_FIELD(arg0, s8 *, 0x2E)  = 0;
-    M2C_FIELD(arg0, s8 *, 0x2D)  = 0;
-    M2C_FIELD(arg0, s8 *, 0x2F)  = 0;
-    M2C_FIELD(arg0, s16 *, 0x34) = 0;
-    M2C_FIELD(arg0, s16 *, 0x3E) = 0;
-    M2C_FIELD(arg0, s8 *, 0x40)  = 0x7F;
-    M2C_FIELD(arg0, s8 *, 0x41)  = 0x7F;
-    NNSi_SndFaderInit(arg0 + 0x1C);
-    NNSi_SndFaderSet(arg0 + 0x1C, 0x7F00, 1);
+s32 NNSi_SndFaderInit(void *);
+s32 NNS_SndHeapClear(s32);
+
+void *NNS_FndGetNextListObject(void *, s32);
+
+s32 NNS_FndRemoveListObject(void *, void *);
+
+extern Player sPlayer[];
+
+void InitPlayer(SeqPlayer *seqPlayer) {
+    seqPlayer->prepareFlag    = 0;
+    seqPlayer->startFlag      = 0;
+    seqPlayer->pauseFlag      = 0;
+    seqPlayer->seqType        = 0;
+    seqPlayer->initVolumeFlag = 0;
+    seqPlayer->volume         = 0x7F;
+    seqPlayer->extVolume      = 0x7F;
+    NNSi_SndFaderInit(seqPlayer->fader);
+    NNSi_SndFaderSet(seqPlayer->fader, 0x7F00, 1);
 }
 
-s32 NNSi_SndPlayerAllocHeap(s32 arg0, void *arg1) {
-    s32 temp_r5;
-    void *temp_r0;
+s32 NNSi_SndPlayerAllocHeap(s32 playerNo, SeqPlayer *seqPlayer) {
+    Player *player;
+    PlayerHeap *playerHeap;
 
-    temp_r5 = (arg0 * 0x24) + (s32) &sPlayer;
-    temp_r0 = NNS_FndGetNextListObject(temp_r5 + 0xC, 0);
-    if (temp_r0 == NULL) {
+    player     = &sPlayer[playerNo];
+    playerHeap = NNS_FndGetNextListObject(player->heapList, 0);
+    if (playerHeap == NULL) {
         return 0;
     }
-    NNS_FndRemoveListObject(temp_r5 + 0xC, temp_r0);
-    M2C_FIELD(temp_r0, void **, 0xC) = arg1;
-    M2C_FIELD(arg1, void **, 8)      = temp_r0;
-    NNS_SndHeapClear(M2C_FIELD(temp_r0, s32 *, 8));
-    return M2C_FIELD(temp_r0, s32 *, 8);
+    NNS_FndRemoveListObject(player->heapList, playerHeap);
+    playerHeap->seqPlayer = seqPlayer;
+    seqPlayer->heap       = playerHeap;
+    NNS_SndHeapClear(playerHeap->handle);
+    return playerHeap->handle;
 }

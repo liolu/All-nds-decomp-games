@@ -1,12 +1,13 @@
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-extern M2C_UNK data_ov004_020c9800;
+extern M2C_UNK gEnvelopeFCurveDataVtable;
 
-void EnvelopeFCurveData_ConstructLocal(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &data_ov004_020c9800;
-    M2C_FIELD(arg0, s32 *, 4)      = 0;
-    M2C_FIELD(arg0, s32 *, 0xC)    = 0;
-    M2C_FIELD(arg0, s32 *, 0x14)   = 0;
-    M2C_FIELD(arg0, s32 *, 0x1C)   = 0;
-    M2C_FIELD(arg0, s32 *, 0x24)   = 0;
+void EnvelopeFCurveData_ConstructLocal(EnvelopeFCurveData *self) {
+    self->unk_0  = &gEnvelopeFCurveDataVtable;
+    self->unk_4  = 0;
+    self->unk_C  = 0;
+    self->unk_14 = 0;
+    self->unk_1C = 0;
+    self->unk_24 = 0;
 }

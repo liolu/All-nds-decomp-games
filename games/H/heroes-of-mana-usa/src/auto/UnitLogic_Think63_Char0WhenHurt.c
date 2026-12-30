@@ -7,22 +7,22 @@ extern s32 GetAooNoFromCharNo(s32);
 extern s32 distanceForBattle(s32, void *);
 extern void changeOcc(s32, void *, s32, s32);
 
-void UnitLogic_Think63_Char0WhenHurt(u8 *arg0) {
-    s32 r4;
-    ReadySetUpWaza(arg0);
-    r4 = GetEnemyInOneUnitSite(arg0);
-    if (r4 == -1) {
-        u8 *p = *(u8 **) (arg0 + 0xE8);
-        if (_s32_div_f(*(u16 *) (p + 0x10) * 100, *(u16 *) (p + 0x12)) < 99) {
-            r4 = GetAooNoFromCharNo(0);
+void UnitLogic_Think63_Char0WhenHurt(u8 *unit) {
+    s32 targetNo;
+    ReadySetUpWaza(unit);
+    targetNo = GetEnemyInOneUnitSite(unit);
+    if (targetNo == -1) {
+        u8 *status = *(u8 **) (unit + 0xE8);
+        if (_s32_div_f(*(u16 *) (status + 0x10) * 100, *(u16 *) (status + 0x12)) < 99) {
+            targetNo = GetAooNoFromCharNo(0);
         }
     }
-    if (r4 == -1) {
+    if (targetNo == -1) {
         return;
     }
-    if (distanceForBattle(r4, arg0) == 1) {
-        changeOcc(3, arg0, r4, 0);
+    if (distanceForBattle(targetNo, unit) == 1) {
+        changeOcc(3, unit, targetNo, 0);
         return;
     }
-    changeOcc(2, arg0, r4, 0);
+    changeOcc(2, unit, targetNo, 0);
 }

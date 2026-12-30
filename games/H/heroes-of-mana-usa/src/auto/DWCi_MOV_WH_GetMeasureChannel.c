@@ -1,21 +1,21 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
+#include "ov123_state.h"
 
-M2C_UNK OS_Terminate();                            /* extern */
-u16 DWCi_MOV_WH_SelectChannel(u16);                       /* extern */
-M2C_UNK DWCi_MOV_WH_ChangeSysState(M2C_UNK);               /* extern */
+s32 OS_Terminate();
+u16 DWCi_MOV_WH_SelectChannel(u16);
+s32 DWCi_MOV_WH_ChangeSysState(s32);
 extern M2C_UNK data_ov123_020de5c8;
-extern M2C_UNK (*data_ov123_020e46e4)(M2C_UNK, M2C_UNK *, u16);
-extern void *data_ov123_020e46e8;
+extern s32 (*data_ov123_020e46e4)(s32, s32 *, u16);
 
 u16 DWCi_MOV_WH_GetMeasureChannel(void) {
-    if (M2C_FIELD(data_ov123_020e46e8, s32 *, 0x40) != 7) {
+    if (sWhWork->sysState != 7) {
         OS_Terminate();
     }
     DWCi_MOV_WH_ChangeSysState(1);
-    M2C_FIELD(data_ov123_020e46e8, u16 *, 0x5C) = DWCi_MOV_WH_SelectChannel(M2C_FIELD(data_ov123_020e46e8, u16 *, 0x60));
+    sWhWork->selectedChannel = DWCi_MOV_WH_SelectChannel(sWhWork->channelBitmap);
     if (data_ov123_020e46e4 != NULL) {
-        data_ov123_020e46e4(0x08000000, &data_ov123_020de5c8, M2C_FIELD(data_ov123_020e46e8, u16 *, 0x5C));
+        data_ov123_020e46e4(0x08000000, &data_ov123_020de5c8, sWhWork->selectedChannel);
     }
-    return M2C_FIELD(data_ov123_020e46e8, u16 *, 0x5C);
+    return sWhWork->selectedChannel;
 }

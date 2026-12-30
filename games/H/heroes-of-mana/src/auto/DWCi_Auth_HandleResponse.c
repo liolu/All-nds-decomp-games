@@ -18,36 +18,36 @@ typedef struct Big {
     u8 pad[0x1000];
     Sub s;
 } Big;
-extern u8 data_ov123_020dbfe0[];
+extern u8 kDwcAllocBmwork[];
 extern u8 data_ov123_020dbff0[];
-extern Big *data_ov123_020e1678;
-extern u8 data_ov123_020e167c[];
+extern Big *sAuthWork;
+extern u8 sAuthWifiId[];
 s32 DWCi_Auth_HandleResponse(void) {
     Sub *s;
     s32 (*alloc)(void *, s32);
     void (*release)(void *, s32, s32);
     s32 r;
-    s       = &data_ov123_020e1678->s;
+    s       = &sAuthWork->s;
     alloc   = s->alloc;
     release = s->release;
     if (DWCi_Http_ParseResponse(s->handle, 0) != 1) {
-        data_ov123_020e1678->s.state = 0x4E84;
+        sAuthWork->s.state = 0x4E84;
         return 0xE;
     }
     if (DWCi_Auth_ReadResponse() != 0) {
         return 0xE;
     }
-    s = &data_ov123_020e1678->s;
+    s = &sAuthWork->s;
     if (s->state < 0x4E84) {
         if (s->state == 0x4E22) {
-            r = alloc(data_ov123_020dbfe0, 0x71F);
+            r = alloc(kDwcAllocBmwork, 0x71F);
             if (r == 0) {
-                data_ov123_020e1678->s.state = 0x4E84;
+                sAuthWork->s.state = 0x4E84;
                 return 2;
             }
-            if (DWCi_AUTH_UpDateWiFiID(data_ov123_020e167c, (r + 0x1F) & ~0x1F) != 1) {
+            if (DWCi_AUTH_UpDateWiFiID(sAuthWifiId, (r + 0x1F) & ~0x1F) != 1) {
                 release(data_ov123_020dbff0, r, 0);
-                data_ov123_020e1678->s.state = 0x4E84;
+                sAuthWork->s.state = 0x4E84;
                 return 0xF;
             }
             release(data_ov123_020dbff0, r, 0);
@@ -56,18 +56,18 @@ s32 DWCi_Auth_HandleResponse(void) {
     }
     switch (s->state) {
         case 0x4E88:
-            DWCi_AUTH_RemakeWiFiID(data_ov123_020e167c);
-            data_ov123_020e1678->s.state = 0x4E88;
+            DWCi_AUTH_RemakeWiFiID(sAuthWifiId);
+            sAuthWork->s.state = 0x4E88;
             return 0x10;
         case 0x4E8C:
-            r = alloc(data_ov123_020dbfe0, 0x700);
+            r = alloc(kDwcAllocBmwork, 0x700);
             if (r == 0) {
-                data_ov123_020e1678->s.state = 0x4E8C;
+                sAuthWork->s.state = 0x4E8C;
                 return 0x11;
             }
             DWCi_AUTH_MakeWiFiID((r + 0x1F) & ~0x1F);
             release(data_ov123_020dbff0, r, 0);
-            data_ov123_020e1678->s.state = 0x4E8C;
+            sAuthWork->s.state = 0x4E8C;
             return 0x11;
         default:
             return 0x12;

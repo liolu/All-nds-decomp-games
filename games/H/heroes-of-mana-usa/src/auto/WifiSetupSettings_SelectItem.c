@@ -1,11 +1,7 @@
 /* compiler: 1.2/sp3 */
-typedef unsigned int u32;
-typedef struct G {
-    char pad[0x40];
-    signed char b40;
-} G;
-extern G *data_ov123_020e4654;
-extern unsigned char data_ov123_020d8028[];
+#include "m2c.h"
+#include "ov123_state.h"
+extern unsigned char sSettingsItemRowTable[];
 extern char WifiSetupSettings_WaitIncompleteDialog;
 extern char WifiSetupSettings_StartClose;
 extern int WifiSetupSettings_IsItemEnabled(void);
@@ -38,7 +34,7 @@ void WifiSetupSettings_SelectItem(u32 a) {
             WifiSetupSettings_SetAutoDns(((a - 7) ^ 1) != 0);
             return;
         default:
-            data_ov123_020e4654->b40 = a;
+            sSettings->cursorItem_s8 = a;
             if (a - 0xb <= 1) {
                 WifiSetupSettings_HighlightButton();
                 if (WifiSetupSettings_IsComplete() == 0) {
@@ -57,7 +53,7 @@ void WifiSetupSettings_SelectItem(u32 a) {
                 WifiSetupSound_Play(7);
             } else {
                 WifiSetupSound_Play(6);
-                WifiSetupSettings_SetButtonOam(0, 1, WifiSetupSettings_GetItemRow(data_ov123_020d8028[a]));
+                WifiSetupSettings_SetButtonOam(0, 1, WifiSetupSettings_GetItemRow(sSettingsItemRowTable[a]));
                 WifiSetupSettings_UpdateObjects();
             }
             WifiSetupScrollBar_Disable();

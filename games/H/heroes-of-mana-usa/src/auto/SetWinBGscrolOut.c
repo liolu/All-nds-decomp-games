@@ -1,12 +1,13 @@
 /* compiler: 1.2/sp3 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-extern void *data_ov000_02051550;
+extern MessageSystem *gMessage;
 
 void SetWinBGscrolOut(void) {
-    M2C_FIELD(data_ov000_02051550, s8 *, 0x455)  = 0;
-    M2C_FIELD(data_ov000_02051550, u16 *, 0x338) = (u16) (M2C_FIELD(data_ov000_02051550, u16 *, 0x338) | 0x40);
-    if (M2C_FIELD(data_ov000_02051550, s8 *, 0x454) == 0) {
-        M2C_FIELD(data_ov000_02051550, s8 *, 0x454) = 1;
+    gMessage->scrollStep = 0;
+    gMessage->textFlags  = (u16) (gMessage->textFlags | 0x40);
+    if (gMessage->scrollRemaining == 0) {
+        gMessage->scrollRemaining = 1;
     }
 }

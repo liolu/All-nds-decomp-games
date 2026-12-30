@@ -1,16 +1,16 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 extern void MI_CpuFill8(void *, s32, s32);
-void CPSi_big_from_char(u16 *arg0, u8 *arg1, s32 arg2, s32 arg3) {
-    MI_CpuFill8(arg0, 0, arg3 * 2);
-    arg1 += arg2 - 1;
-    while (arg2 > 1) {
-        arg2 -= 2;
-        *arg0 = arg1[0] + (arg1[-1] << 8);
-        arg0++;
-        arg1 -= 2;
+void CPSi_big_from_char(u16 *dst, u8 *src, s32 len, s32 unused) {
+    MI_CpuFill8(dst, 0, unused * 2);
+    src += len - 1;
+    while (len > 1) {
+        len -= 2;
+        *dst = src[0] + (src[-1] << 8);
+        dst++;
+        src -= 2;
     }
-    if (arg2 > 0) {
-        *arg0 = *arg1;
+    if (len > 0) {
+        *dst = *src;
     }
 }

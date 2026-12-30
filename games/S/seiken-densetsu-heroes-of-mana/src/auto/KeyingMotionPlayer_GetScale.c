@@ -1,7 +1,16 @@
 #include "m2c.h"
 
-void KeyingMotionPlayer_GetScale(void *arg0, void *arg1) {
-    M2C_FIELD(arg0, s32 *, 0) = (s32) M2C_FIELD(arg1, s32 *, 0x30);
-    M2C_FIELD(arg0, s32 *, 4) = (s32) M2C_FIELD(arg1, s32 *, 0x34);
-    M2C_FIELD(arg0, s32 *, 8) = (s32) M2C_FIELD(arg1, s32 *, 0x38);
+typedef struct {
+    s32 x, y, z;
+} Vec3;
+
+typedef struct {
+    u8 pad_0[0x30];
+    Vec3 scale;
+} KeyingMotionPlayerView;
+
+void KeyingMotionPlayer_GetScale(Vec3 *outScale, KeyingMotionPlayerView *self) {
+    outScale->x = self->scale.x;
+    outScale->y = self->scale.y;
+    outScale->z = self->scale.z;
 }

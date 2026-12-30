@@ -42,7 +42,7 @@ s32 MB_SetParentCommParam(u16 a, u16 b);
 void MB_CommSetParentStateCallback(void *cb);
 void DWCi_MOV_MBP_ChangeState(s32 a);
 void DWCi_MOV_MBP_ParentStateCallback(void);
-extern MbWork *data_ov123_020dfba8;
+extern MbWork *sMbpState;
 
 void DWCi_MOV_MBP_Init(u32 ggid, u32 tgid) {
     LocalInfo loc;
@@ -63,10 +63,10 @@ void DWCi_MOV_MBP_Init(u32 ggid, u32 tgid) {
     zp->v[4]          = 0;
     zp->v[5]          = 0;
     zp->v[6]          = 0;
-    g                 = data_ov123_020dfba8;
+    g                 = sMbpState;
     g->head           = *zp;
     g->work           = (u8 *) g + 0x10040;
-    if (MB_Init(data_ov123_020dfba8->work, &loc.user, ggid, tgid, 2) != 0) {
+    if (MB_Init(sMbpState->work, &loc.user, ggid, tgid, 2) != 0) {
         OS_Terminate();
     }
     MB_SetParentCommParam(0x100, 1);

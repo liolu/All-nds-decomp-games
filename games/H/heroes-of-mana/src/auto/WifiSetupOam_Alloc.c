@@ -1,8 +1,8 @@
 #include "m2c.h"
 
-M2C_UNK WifiSetupPool_Pop(s32);                   /* extern */
-extern s32 data_ov123_020e4750;
+s32 WifiSetupPool_Pop(s32);
+extern s32 sOamMirror;
 
-void WifiSetupOam_Alloc(s32 arg0) {
-    WifiSetupPool_Pop(M2C_FIELD((data_ov123_020e4750 + (arg0 * 4)), s32 *, 0x800));
+void WifiSetupOam_Alloc(s32 screen) {
+    WifiSetupPool_Pop(M2C_FIELD((sOamMirror + (screen * 4)), s32 *, 0x800));
 }

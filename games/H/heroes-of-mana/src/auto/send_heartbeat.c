@@ -9,7 +9,7 @@ typedef struct {
     s32 len;
 } SB;
 
-extern s32 data_ov123_020e14f4;
+extern s32 sNumLocalIps;
 extern W data_ov123_020e14f8[];
 extern u8 data_ov123_020db708[], data_ov123_020db714[], data_ov123_020db720[], data_ov123_020db728[];
 extern u8 data_ov123_020db72c[], data_ov123_020db730[], data_ov123_020db740[], data_ov123_020db74c[], data_ov123_020db758[];
@@ -30,7 +30,7 @@ void send_heartbeat(u8 *o, s32 mode) {
 
     sb.len = 0;
     qr_add_packet_header(sb.d, 3, o + 0x84);
-    for (i = 0; i < data_ov123_020e14f4; i++) {
+    for (i = 0; i < sNumLocalIps; i++) {
         sprintf(tmp, data_ov123_020db708, i);
         qr2_buffer_addA(sb.d, tmp);
         qr2_buffer_addA(sb.d, SOC_InetNtoA(data_ov123_020e14f8[i]));

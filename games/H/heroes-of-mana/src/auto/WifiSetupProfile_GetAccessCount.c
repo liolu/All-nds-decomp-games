@@ -1,5 +1,6 @@
 #include "m2c.h"
+#include "ov123_class_state.h"
 
-s32 WifiSetupProfile_GetAccessCount(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x28);
+s32 WifiSetupProfile_GetAccessCount(WifiSetupProfile *self) {
+    return self->accessCount;
 }

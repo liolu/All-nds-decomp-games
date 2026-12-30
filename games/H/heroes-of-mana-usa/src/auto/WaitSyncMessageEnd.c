@@ -1,17 +1,17 @@
 /* compiler: 1.2/sp3 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-M2C_UNK OS_SleepThread(M2C_UNK);                    /* extern */
-extern void *data_ov000_02051548;
-extern void *data_ov000_02051550;
+s32 OS_SleepThread(s32);
+extern MessageSystem *gMessage;
 
-void WaitSyncMessageEnd(s32 arg5) {
-    if (((u32) (M2C_FIELD(data_ov000_02051550, s32 *, 0x44) << 0x1C) >> 0x1F) != 0) {
+void WaitSyncMessageEnd(s32 unused) {
+    if (gMessage->win0Printing != 0) {
         do {
-            M2C_FIELD(data_ov000_02051548, s32 *, 0x760) = (s32) (M2C_FIELD(data_ov000_02051548, s32 *, 0x760) & ~1);
+            gBattle->scriptAwake = 0;
             OS_SleepThread(0);
-        } while (((u32) (M2C_FIELD(data_ov000_02051550, s32 *, 0x44) << 0x1C) >> 0x1F) != 0);
+        } while (gMessage->win0Printing != 0);
     }
-    M2C_FIELD(data_ov000_02051548, s32 *, 0x760) = (s32) (M2C_FIELD(data_ov000_02051548, s32 *, 0x760) & ~1);
+    gBattle->scriptAwake = 0;
     OS_SleepThread(0);
 }

@@ -2,19 +2,19 @@
 
 s32 OS_GetConsoleType();
 
-s32 OS_GetInitArenaHi(M2C_UNK);
+s32 OS_GetInitArenaHi(s32);
 
-s32 OS_GetInitArenaLo(M2C_UNK);
+s32 OS_GetInitArenaLo(s32);
 
-M2C_UNK OS_SetArenaHi(M2C_UNK, s32);
+s32 OS_SetArenaHi(s32, s32);
 
-M2C_UNK OS_SetArenaLo(M2C_UNK, s32);
+s32 OS_SetArenaLo(s32, s32);
 
-M2C_UNK OS_SetProtectionRegion1(s32);
+s32 OS_SetProtectionRegion1(s32);
 
-M2C_UNK OS_SetProtectionRegion2(s32);
+s32 OS_SetProtectionRegion2(s32);
 
-extern M2C_UNK OSi_Initialized;
+extern s32 OSi_Initialized;
 
 void OS_InitArenaEx(void) {
     OS_SetArenaHi(2, OS_GetInitArenaHi(2));
@@ -26,10 +26,10 @@ void OS_InitArenaEx(void) {
     OS_SetProtectionRegion2(0x023E0021);
 }
 
-s32 OS_GetArenaHi(s32 arg0) {
-    return ((s32 *) (0x027FF000 + 0xDC4))[arg0];
+s32 OS_GetArenaHi(s32 arenaId) {
+    return ((s32 *) (0x027FF000 + 0xDC4))[arenaId];
 }
 
-s32 OS_GetArenaLo(s32 arg0) {
-    return ((s32 *) (0x027FF000 + 0xDA0))[arg0];
+s32 OS_GetArenaLo(s32 arenaId) {
+    return ((s32 *) (0x027FF000 + 0xDA0))[arenaId];
 }

@@ -8,18 +8,18 @@ typedef struct S5a {
     u16 d;
 } S5a;
 
-extern u8 data_ov123_020e2058[];
+extern u8 sWifiIdPacked[];
 extern u8 data_ov123_020e2064;
 void MI_CpuCopy8(void *, void *, s32);
 
-void DWCi_BM_GetWiFiInfo(S5a *arg0) {
-    MI_CpuCopy8(data_ov123_020e2058, arg0, 6);
-    arg0->a = arg0->a & (s64) 0x7FFFFFFFFFF;
-    MI_CpuCopy8(data_ov123_020e2058 + 5, &arg0->b, 6);
-    arg0->b = arg0->b >> 3;
-    arg0->b = arg0->b & (s64) 0x7FFFFFFFFFF;
-    MI_CpuCopy8(data_ov123_020e2058 + 0xa, &arg0->c, 2);
-    arg0->c = (s32) arg0->c >> 6;
-    arg0->c = arg0->c & 0x3FF;
-    MI_CpuCopy8(&data_ov123_020e2064, &arg0->d, 2);
+void DWCi_BM_GetWiFiInfo(S5a *info) {
+    MI_CpuCopy8(sWifiIdPacked, info, 6);
+    info->a &= (s64) 0x7FFFFFFFFFF;
+    MI_CpuCopy8(sWifiIdPacked + 5, &info->b, 6);
+    info->b = info->b >> 3;
+    info->b &= (s64) 0x7FFFFFFFFFF;
+    MI_CpuCopy8(sWifiIdPacked + 0xa, &info->c, 2);
+    info->c = info->c >> 6;
+    info->c &= 0x3FF;
+    MI_CpuCopy8(&data_ov123_020e2064, &info->d, 2);
 }

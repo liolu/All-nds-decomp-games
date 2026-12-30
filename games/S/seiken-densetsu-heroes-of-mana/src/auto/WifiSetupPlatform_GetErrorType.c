@@ -1,12 +1,12 @@
 #include "m2c.h"
 
-M2C_UNK WifiSetupDwcError_GetType(M2C_UNK, u32 *);        /* extern */
+s32 WifiSetupDwcError_GetType(s32, u32 *);
 
 s32 WifiSetupPlatform_GetErrorType(void) {
-    u32 sp0;
+    u32 errorType;
 
-    WifiSetupDwcError_GetType(0, &sp0);
-    switch (sp0) {
+    WifiSetupDwcError_GetType(0, &errorType);
+    switch (errorType) {
         case 0:
             return 0;
         case 1:

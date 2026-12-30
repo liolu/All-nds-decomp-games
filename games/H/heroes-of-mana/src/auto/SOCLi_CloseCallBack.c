@@ -1,48 +1,48 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-M2C_UNK OS_JoinThread(s32);                         /* extern */
-s32 OS_DisableInterrupts();                                /* extern */
-M2C_UNK OS_RestoreInterrupts(s32);                         /* extern */
-M2C_UNK CPS_TcpClose();                      /* extern */
-M2C_UNK CPS_TcpShutdown();                      /* extern */
-M2C_UNK CPS_SocRelease();                      /* extern */
-M2C_UNK CPS_SocUnRegister();                      /* extern */
-M2C_UNK SOCLi_SendCommandPacket(s32, M2C_UNK);          /* extern */
-M2C_UNK SOCLi_SocketUnregister(void *);                /* extern */
-M2C_UNK SOCLi_SocketRegisterTrash(void *);                /* extern */
+s32 OS_JoinThread(s32);
+s32 OS_DisableInterrupts();
+s32 OS_RestoreInterrupts(s32);
+s32 CPS_TcpClose();
+s32 CPS_TcpShutdown();
+s32 CPS_SocRelease();
+s32 CPS_SocUnRegister();
+s32 SOCLi_SendCommandPacket(s32, s32);
+s32 SOCLi_SocketUnregister(void *);
+s32 SOCLi_SocketRegisterTrash(void *);
 
-s32 SOCLi_CloseCallBack(void *arg0) {
-    s32 temp_r5;
-    s32 var_r0;
-    s32 var_r1;
-    s8 temp_r0;
-    void *temp_r4;
+s32 SOCLi_CloseCallBack(void *command) {
+    s32 irqState;
+    s32 pipe;
+    s32 isTcp;
+    s8 type;
+    void *socket;
 
-    temp_r4 = M2C_FIELD(arg0, void **, 4);
-    var_r1  = 1;
-    temp_r0 = M2C_FIELD(temp_r4, s8 *, 0x73);
-    if ((temp_r0 != 0) && (temp_r0 != 4)) {
-        var_r1 = 0;
+    socket = M2C_FIELD(command, void **, 4);
+    isTcp  = 1;
+    type   = M2C_FIELD(socket, s8 *, 0x73);
+    if ((type != 0) && (type != 4)) {
+        isTcp = 0;
     }
-    if (var_r1 != 0) {
-        OS_JoinThread(M2C_FIELD(temp_r4, s32 *, 0x68) + 0x20);
+    if (isTcp != 0) {
+        OS_JoinThread(M2C_FIELD(socket, s32 *, 0x68) + 0x20);
         CPS_TcpShutdown();
         CPS_TcpClose();
         CPS_SocRelease();
     }
     CPS_SocUnRegister();
-    M2C_FIELD(temp_r4, s16 *, 0x70) = (s16) (M2C_FIELD(temp_r4, s16 *, 0x70) & ~6);
-    if (M2C_FIELD(temp_r4, s8 *, 0x73) == 2) {
-        var_r0 = M2C_FIELD(temp_r4, s32 *, 0x68);
+    M2C_FIELD(socket, s16 *, 0x70) = (s16) (M2C_FIELD(socket, s16 *, 0x70) & ~6);
+    if (M2C_FIELD(socket, s8 *, 0x73) == 2) {
+        pipe = M2C_FIELD(socket, s32 *, 0x68);
     } else {
-        var_r0 = M2C_FIELD(temp_r4, s32 *, 0x64);
+        pipe = M2C_FIELD(socket, s32 *, 0x64);
     }
-    SOCLi_SendCommandPacket(var_r0, 0);
-    temp_r5 = OS_DisableInterrupts();
-    SOCLi_SocketUnregister(temp_r4);
-    SOCLi_SocketRegisterTrash(temp_r4);
-    OS_RestoreInterrupts(temp_r5);
-    M2C_FIELD(temp_r4, s16 *, 0x70) = (s16) (M2C_FIELD(temp_r4, s16 *, 0x70) | 0x20);
+    SOCLi_SendCommandPacket(pipe, 0);
+    irqState = OS_DisableInterrupts();
+    SOCLi_SocketUnregister(socket);
+    SOCLi_SocketRegisterTrash(socket);
+    OS_RestoreInterrupts(irqState);
+    M2C_FIELD(socket, s16 *, 0x70) = (s16) (M2C_FIELD(socket, s16 *, 0x70) | 0x20);
     return 0;
 }

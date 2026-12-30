@@ -1,8 +1,8 @@
 #include "m2c.h"
 
-M2C_UNK NNS_G2dCharCanvasDrawChar(M2C_UNK, s32, M2C_UNK, M2C_UNK, s32, s32); /* extern */
-extern s32 data_ov123_020e4724;
+s32 NNS_G2dCharCanvasDrawChar(s32, s32, s32, s32, s32, s32);
+extern s32 sFont;
 
-void DWCi_FNTlDrawCharEx(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, s32 arg3, u16 arg4, s32 arg5) {
-    NNS_G2dCharCanvasDrawChar(arg0, (arg5 * 0xC) + data_ov123_020e4724, arg1, arg2, arg3, (s32) arg4);
+void DWCi_FNTlDrawCharEx(s32 text, s32 x, s32 y, s32 color, u16 charCode, s32 font) {
+    NNS_G2dCharCanvasDrawChar(text, (font * 0xC) + sFont, x, y, color, (s32) charCode);
 }

@@ -35,7 +35,7 @@ void OS_RestoreInterrupts(s32);
 void SOCLi_FreeCommandPipe(Sub *);
 void SOCLi_SocketUnregisterTrash(Obj *);
 void SOCLi_SocketUnregister(Obj *);
-extern Alloc *data_ov123_020dbee0;
+extern Alloc *sSoclConfig;
 
 void SOCLi_CleanupSocket(Obj *o) {
     s32 irq;
@@ -60,7 +60,7 @@ void SOCLi_CleanupSocket(Obj *o) {
         if (n != NULL) {
             do {
                 next = n->next;
-                data_ov123_020dbee0->fn(n);
+                sSoclConfig->fn(n);
                 n = next;
             } while (next != NULL);
         }
@@ -75,6 +75,6 @@ void SOCLi_CleanupSocket(Obj *o) {
     irq = OS_DisableInterrupts();
     SOCLi_SocketUnregister(o);
     SOCLi_SocketUnregisterTrash(o);
-    data_ov123_020dbee0->fn(o);
+    sSoclConfig->fn(o);
     OS_RestoreInterrupts(irq);
 }

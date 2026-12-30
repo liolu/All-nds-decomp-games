@@ -1,14 +1,8 @@
 /* compiler: 1.2/base -thumb */
 #include "m2c.h"
+#include "ov123_state.h"
 
-typedef struct {
-    void *data;
-    s32 len;
-    u8 pad[0x11];
-    s8 kind;
-} Src;
-
-extern Src data_ov123_020e20cc;
+extern AossContext sAossContext;
 
 s32 _s32_div_f(s32 a, s32 b);
 u16 AOSS_Htons(u16 v);
@@ -22,10 +16,10 @@ s16 AOSS_SetStaData(u8 *buf) {
     u8 *q;
     u32 tmp;
 
-    buf[0] = data_ov123_020e20cc.kind;
+    buf[0] = sAossContext.kind_s8;
     buf[1] = 1;
-    len    = data_ov123_020e20cc.len;
-    AOSS_Memcpy(buf + 6, data_ov123_020e20cc.data, len);
+    len    = sAossContext.nameLen;
+    AOSS_Memcpy(buf + 6, sAossContext.name, len);
     *(u16 *) (buf + 2) = AOSS_Htons(len);
     n                  = _s32_div_f((s16) (len + 6) + 1, 2) * 2;
     *(u16 *) (buf + 4) = AOSS_Htons(n);

@@ -59,9 +59,9 @@ int DWCi_SendReservationToNextFriend(BOOL delay, BOOL init, int resendPid) {
             gpResult |= gpGetBuddyStatus(DWCi_GetMatchWork()->pGpObj, buddyIdx, &status);
 
             if (!gpResult && (status.status == DWC_STATUS_MATCH_FRIEND)) {
-                versionLen       = DWC_GetCommonValueString(data_ov123_020dd3d8, version, status.statusString, '/');
-                numEntryLen      = DWC_GetCommonValueString(data_ov123_020dd3dc, numEntry, status.statusString, '/');
-                distantFriendLen = DWC_GetCommonValueString(data_ov123_020dd3e0, distantFriend, status.statusString, '/');
+                versionLen       = DWC_GetCommonValueString(kDwcStatusKeyVER, version, status.statusString, '/');
+                numEntryLen      = DWC_GetCommonValueString(kDwcStatusKeyFME, numEntry, status.statusString, '/');
+                distantFriendLen = DWC_GetCommonValueString(kDwcStatusKeyMDF, distantFriend, status.statusString, '/');
 
                 if ((versionLen > 0) && (numEntryLen > 0) && (distantFriendLen > 0) &&
                     (strtoul(version, NULL, 10) == DWC_MATCHING_VERSION) &&

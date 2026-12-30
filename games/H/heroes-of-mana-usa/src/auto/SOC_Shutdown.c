@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK SOCL_Shutdown();                      /* extern */
+s32 SOCL_Shutdown();
 
 void SOC_Shutdown(void) {
     SOCL_Shutdown();

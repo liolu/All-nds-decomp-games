@@ -11,14 +11,14 @@ extern u8 WavefrontObjData_DeleteDtor[];
 extern u8 WavefrontObjDataClass_CreateInstance[];
 extern u8 WavefrontObjDataClass_GetName[];
 
-u32 data_ov004_020c9af4[4] = {(u32) &WavefrontObjDataClass_GetName, (u32) &WavefrontObjDataClass_CreateInstance, 0x00000000,
-                              0x00000000};
-u32 data_ov004_020c9b04[9] = {(u32) &WavefrontObjData_Destruct,
-                              (u32) &WavefrontObjData_DeleteDtor,
-                              (u32) &WavefrontObjData_TouchStatic,
-                              (u32) &SharedPtrCtrl_DisposeNoop,
-                              (u32) &SharedPtrCtrl_GetDeleterNull,
-                              (u32) &WavefrontObjData_Load,
-                              (u32) &WavefrontObjData_CreateModel,
-                              0x00000000,
-                              0x00000000};
+u32 gWavefrontObjDataClassVtable[4] = {(u32) &WavefrontObjDataClass_GetName, (u32) &WavefrontObjDataClass_CreateInstance,
+                                       0x00000000, 0x00000000};
+u32 gWavefrontObjDataVtable[9]      = {(u32) &WavefrontObjData_Destruct,
+                                       (u32) &WavefrontObjData_DeleteDtor,
+                                       (u32) &WavefrontObjData_TouchStatic,
+                                       (u32) &SharedPtrCtrl_DisposeNoop,
+                                       (u32) &SharedPtrCtrl_GetDeleterNull,
+                                       (u32) &WavefrontObjData_Load,
+                                       (u32) &WavefrontObjData_CreateModel,
+                                       0x00000000,
+                                       0x00000000};

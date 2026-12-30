@@ -1,20 +1,29 @@
 #include "m2c.h"
 
-extern M2C_UNK sUnlockFunc;
+typedef struct MBiWork {
+    u8 pad_0[0x1C];
+    u8 *param;
+    u8 *sendPtr;
+    u8 state;
+    u8 pad_25[0x3];
+    u8 dataType;
+} MBiWork;
+
+extern MBiWork sUnlockFunc;
 
 void MBi_InitSendFixedBeacon(void) {
-    u8 *buf;
+    u8 *param;
 
-    if (*(u8 *) ((u8 *) &sUnlockFunc + 0x24) != 2) {
+    if (sUnlockFunc.state != 2) {
         return;
     }
-    buf = *(u8 **) ((u8 *) &sUnlockFunc + 0x1C);
-    if (*(u8 *) (buf + 0x4B2) == 0) {
-        *(u8 *) ((u8 *) &sUnlockFunc + 0x28)  = 9;
-        *(u8 **) ((u8 *) &sUnlockFunc + 0x20) = buf;
+    param = sUnlockFunc.param;
+    if (param[0x4B2] == 0) {
+        sUnlockFunc.dataType = 9;
+        sUnlockFunc.sendPtr  = param;
     } else {
-        *(u8 *) ((u8 *) &sUnlockFunc + 0x28)  = 4;
-        *(u8 **) ((u8 *) &sUnlockFunc + 0x20) = buf + 0x220;
+        sUnlockFunc.dataType = 4;
+        sUnlockFunc.sendPtr  = param + 0x220;
     }
-    *(u8 *) ((u8 *) &sUnlockFunc + 0x24) = 3;
+    sUnlockFunc.state = 3;
 }

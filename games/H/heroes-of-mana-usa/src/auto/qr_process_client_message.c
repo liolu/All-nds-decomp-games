@@ -17,7 +17,7 @@ typedef struct {
     s32 user;
 } CbObj;
 
-extern const Hdr data_ov123_020d5028;
+extern const Hdr kNatNegMagicInit;
 
 void qr_process_client_message(CbObj *obj, u8 *pkt, s32 n) {
     Hdr hdr;
@@ -28,7 +28,7 @@ void qr_process_client_message(CbObj *obj, u8 *pkt, s32 n) {
     u8 *src;
     u8 *dst;
 
-    hdr = data_ov123_020d5028;
+    hdr = kNatNegMagicInit;
     p   = hdr.b;
     ok  = 1;
     if (n >= 10) {

@@ -1,4 +1,5 @@
 /* compiler: 1.2/sp4 */
+#include "hwregs.h"
 #include "m2c.h"
 
 typedef struct {
@@ -22,10 +23,10 @@ typedef struct {
     s32 unk_04;
 } SetListWork;
 
-extern SetListWork data_ov123_020e4674;
-extern const Name23 data_ov123_020d809c;
-extern const Name21 data_ov123_020d806c;
-extern const Name22 data_ov123_020d8084;
+extern SetListWork sSettings;
+extern const Name23 sSettingsBackScreenPath;
+extern const Name21 sSettingsPalettePath;
+extern const Name22 sSettingsPushPalettePath;
 extern char data_ov123_020ddfd0[];
 extern char data_ov123_020ddfe4[];
 extern char data_ov123_020ddffc[];
@@ -49,29 +50,29 @@ static inline void SetBGPriority(volatile u16 *reg, int priority) {
 
 /* DWC utility, settings list: loads the backgrounds and palettes */
 void WifiSetupSettings_LoadGraphics(void) {
-    Name23 SCR_BACK  = data_ov123_020d809c;
-    Name21 PLLT      = data_ov123_020d806c;
-    Name22 PLLT_PUSH = data_ov123_020d8084;
+    Name23 SCR_BACK  = sSettingsBackScreenPath;
+    Name21 PLLT      = sSettingsPalettePath;
+    Name22 PLLT_PUSH = sSettingsPushPalettePath;
     char *n;
 
-    *(volatile u16 *) 0x0400000C = (u16) ((*(volatile u16 *) 0x0400000C & 0x43) | 0xE18);
+    *(volatile u16 *) REG_BG2CNT_ADDR = (u16) ((*(volatile u16 *) REG_BG2CNT_ADDR & 0x43) | 0xE18);
     WifiSetup_LoadGraphics(data_ov123_020ddfd0, GX_LoadOBJPltt);
     WifiSetup_LoadGraphics(data_ov123_020ddfe4, GX_LoadBG3Char);
     WifiSetup_LoadGraphics(data_ov123_020ddffc, GX_LoadBG2Char);
     WifiSetup_LoadGraphics(PLLT.s, GX_LoadBGPltt);
     WifiSetup_LoadGraphics(data_ov123_020de014, GX_LoadBG3Scr);
-    n                                = (char *) WifiSetup_LocalizePath((unsigned char *) SCR_BACK.s);
-    data_ov123_020e4674.MemSsl->back = WifiSetupFile_Load(n, 0, 4);
-    WifiSetupScreenMap_Create(data_ov123_020e4674.MemSsl->back);
+    n                      = (char *) WifiSetup_LocalizePath((unsigned char *) SCR_BACK.s);
+    sSettings.MemSsl->back = WifiSetupFile_Load(n, 0, 4);
+    WifiSetupScreenMap_Create(sSettings.MemSsl->back);
     WifiSetupScreenMap_SetDirty();
-    n                                   = (char *) WifiSetup_LocalizePath((unsigned char *) PLLT.s);
-    data_ov123_020e4674.MemSsl->pltt[0] = WifiSetupFile_Load(n, 0, 4);
-    n                                   = (char *) WifiSetup_LocalizePath((unsigned char *) PLLT_PUSH.s);
-    data_ov123_020e4674.MemSsl->pltt[1] = WifiSetupFile_Load(n, 0, 4);
-    SetBGPriority((volatile u16 *) 0x04001008, 3);
-    SetBGPriority((volatile u16 *) 0x0400100A, 3);
-    SetBGPriority((volatile u16 *) 0x04000008, 3);
-    SetBGPriority((volatile u16 *) 0x0400000A, 2);
-    SetBGPriority((volatile u16 *) 0x0400000C, 3);
-    SetBGPriority((volatile u16 *) 0x0400000E, 2);
+    n                         = (char *) WifiSetup_LocalizePath((unsigned char *) PLLT.s);
+    sSettings.MemSsl->pltt[0] = WifiSetupFile_Load(n, 0, 4);
+    n                         = (char *) WifiSetup_LocalizePath((unsigned char *) PLLT_PUSH.s);
+    sSettings.MemSsl->pltt[1] = WifiSetupFile_Load(n, 0, 4);
+    SetBGPriority((volatile u16 *) REG_DB_BG0CNT_ADDR, 3);
+    SetBGPriority((volatile u16 *) REG_DB_BG1CNT_ADDR, 3);
+    SetBGPriority((volatile u16 *) REG_BG0CNT_ADDR, 3);
+    SetBGPriority((volatile u16 *) REG_BG1CNT_ADDR, 2);
+    SetBGPriority((volatile u16 *) REG_BG2CNT_ADDR, 3);
+    SetBGPriority((volatile u16 *) REG_BG3CNT_ADDR, 2);
 }

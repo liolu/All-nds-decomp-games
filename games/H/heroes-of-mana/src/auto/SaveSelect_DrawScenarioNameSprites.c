@@ -1,17 +1,17 @@
 #include "m2c.h"
 
-M2C_UNK SaveSelect_MakeTextKey(M2C_UNK *, M2C_UNK);    /* extern */
-M2C_UNK SaveSelect_DrawObjText(M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, M2C_UNK *, M2C_UNK *, s32); /* extern */
+s32 SaveSelect_MakeTextKey(s32 *, s32);
+s32 SaveSelect_DrawObjText(s32, s32, s32, s32, s32, s32, s32 *, s32 *, s32);
 extern M2C_UNK data_ov114_020e6558;
 
-void SaveSelect_DrawScenarioNameSprites(M2C_UNK arg0, M2C_UNK arg1, s32 arg2, s32 arg3, s32 arg4) {
-    u8 sp14[20];
-    s32 var_r5;
+void SaveSelect_DrawScenarioNameSprites(s32 x, s32 y, s32 scenarioId, s32 style, s32 screenFlags) {
+    u8 textKey[20];
+    s32 textId;
 
-    var_r5 = arg2;
-    SaveSelect_MakeTextKey(sp14, 0xD);
-    if (var_r5 >= 0xC8) {
-        var_r5 -= 0xC8;
+    textId = scenarioId;
+    SaveSelect_MakeTextKey(textKey, 0xD);
+    if (textId >= 0xC8) {
+        textId -= 0xC8;
     }
-    SaveSelect_DrawObjText(4, arg0, arg1, var_r5, arg3, arg4, sp14, &data_ov114_020e6558, 0x10);
+    SaveSelect_DrawObjText(4, x, y, textId, style, screenFlags, textKey, &data_ov114_020e6558, 0x10);
 }

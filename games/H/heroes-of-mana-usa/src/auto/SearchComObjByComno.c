@@ -1,8 +1,8 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-M2C_UNK SearchComObjOneByComno(s32);                   /* extern */
+s32 SearchComObjOneByComno(s32);
 
-void SearchComObjByComno(s32 arg0) {
-    SearchComObjOneByComno(arg0);
+void SearchComObjByComno(s32 comNo) {
+    SearchComObjOneByComno(comNo);
 }

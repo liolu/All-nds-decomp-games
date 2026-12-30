@@ -8,23 +8,23 @@ extern s32 gpiSetErrorString(void **, void *);
 extern s32 gpiGetInfo(void **, s32, s32, s32, Cb, s32);
 extern s32 data_ov123_020d54a4;
 extern s32 data_ov123_020d54e8;
-s32 gpGetInfo(void **arg0, s32 arg1, s32 arg2, s32 arg3, Cb arg4, s32 arg5) {
-    void *r4;
-    if (arg0 == NULL || (r4 = *arg0) == NULL || arg1 == 0) {
+s32 gpGetInfo(void **connection, s32 profileId, s32 checkCache, s32 blocking, Cb callback, s32 param) {
+    void *iconnection;
+    if (connection == NULL || (iconnection = *connection) == NULL || profileId == 0) {
         return 2;
     }
-    if (arg4 == NULL) {
-        gpiSetErrorString(arg0, &data_ov123_020d54e8);
+    if (callback == NULL) {
+        gpiSetErrorString(connection, &data_ov123_020d54e8);
         return 2;
     }
-    if (M2C_FIELD(r4, s32 *, 0x108) != 0) {
-        Buf buf = {0};
-        arg4(arg0, &buf, arg5);
+    if (M2C_FIELD(iconnection, s32 *, 0x108) != 0) {
+        Buf arg = {0};
+        callback(connection, &arg, param);
         return 0;
     }
-    if (M2C_FIELD(r4, s32 *, 0x1D8) == 4) {
-        gpiSetErrorString(arg0, &data_ov123_020d54a4);
+    if (M2C_FIELD(iconnection, s32 *, 0x1D8) == 4) {
+        gpiSetErrorString(connection, &data_ov123_020d54a4);
         return 2;
     }
-    return gpiGetInfo(arg0, arg1, arg2, arg3, arg4, arg5);
+    return gpiGetInfo(connection, profileId, checkCache, blocking, callback, param);
 }

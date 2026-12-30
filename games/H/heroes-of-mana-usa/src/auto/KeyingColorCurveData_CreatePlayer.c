@@ -1,14 +1,14 @@
 #include "m2c.h"
 
-s32 MSL_OperatorNew(M2C_UNK);                         /* extern */
-M2C_UNK KeyingColorCurvePlayer_Construct(s32, M2C_UNK);          /* extern */
+s32 MSL_OperatorNew(s32);
+s32 KeyingColorCurvePlayer_Construct(s32, s32);
 
-void KeyingColorCurveData_CreatePlayer(M2C_UNK arg0) {
-    s32 temp_r0;
+void KeyingColorCurveData_CreatePlayer(s32 self) {
+    s32 player;
 
-    temp_r0 = MSL_OperatorNew(0x1C);
-    if (temp_r0 == 0) {
+    player = MSL_OperatorNew(0x1C);
+    if (player == 0) {
         return;
     }
-    KeyingColorCurvePlayer_Construct(temp_r0, arg0);
+    KeyingColorCurvePlayer_Construct(player, self);
 }

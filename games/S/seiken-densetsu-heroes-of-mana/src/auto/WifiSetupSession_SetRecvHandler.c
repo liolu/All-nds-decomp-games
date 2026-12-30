@@ -1,9 +1,8 @@
 #include "m2c.h"
+#include "ov123_state.h"
 
-extern M2C_UNK data_ov123_020dfc64;
-
-void WifiSetupSession_SetRecvHandler(s32 arg0, s32 arg1) {
-    if (M2C_FIELD(&data_ov123_020dfc64, s32 *, 8) != 0) {
-        M2C_FIELD((M2C_FIELD(&data_ov123_020dfc64, s32 *, 8) + (arg0 * 4)), s32 *, 0xD24) = arg1;
+void WifiSetupSession_SetRecvHandler(s32 handlerIndex, s32 handler) {
+    if (sSession.work != 0) {
+        M2C_FIELD((((s32) sSession.work) + (handlerIndex * 4)), s32 *, 0xD24) = handler;
     }
 }

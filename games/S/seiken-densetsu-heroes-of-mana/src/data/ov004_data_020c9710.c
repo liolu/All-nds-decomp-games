@@ -12,15 +12,15 @@ extern u8 KeyingFCurveData_DeleteDtor[];
 extern u8 KeyingFCurveDataClass_CreateInstance[];
 extern u8 KeyingFCurveDataClass_GetName[];
 
-u32 data_ov004_020c9710[4]  = {(u32) &KeyingFCurveDataClass_GetName, (u32) &KeyingFCurveDataClass_CreateInstance, 0x00000000,
-                               0x00000000};
-u32 data_ov004_020c9720[10] = {(u32) &KeyingFCurveData_Destruct,
-                               (u32) &KeyingFCurveData_DeleteDtor,
-                               (u32) &KeyingFCurveData_TouchStatic,
-                               (u32) &SharedPtrCtrl_DisposeNoop,
-                               (u32) &SharedPtrCtrl_GetDeleterNull,
-                               (u32) &KeyingFCurveData_Load,
-                               (u32) &KeyingFCurveData_CreatePlayer,
-                               (u32) &KeyingFCurveData_GetFrameCount,
-                               0x00000000,
-                               0x00000000};
+u32 gKeyingFCurveDataClassVtable[4] = {(u32) &KeyingFCurveDataClass_GetName, (u32) &KeyingFCurveDataClass_CreateInstance,
+                                       0x00000000, 0x00000000};
+u32 gKeyingFCurveDataVtable[10]     = {(u32) &KeyingFCurveData_Destruct,
+                                       (u32) &KeyingFCurveData_DeleteDtor,
+                                       (u32) &KeyingFCurveData_TouchStatic,
+                                       (u32) &SharedPtrCtrl_DisposeNoop,
+                                       (u32) &SharedPtrCtrl_GetDeleterNull,
+                                       (u32) &KeyingFCurveData_Load,
+                                       (u32) &KeyingFCurveData_CreatePlayer,
+                                       (u32) &KeyingFCurveData_GetFrameCount,
+                                       0x00000000,
+                                       0x00000000};

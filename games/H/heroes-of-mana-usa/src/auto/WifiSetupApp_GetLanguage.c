@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-extern u8 data_ov123_020e45ac;
+extern u8 sLanguage;
 
 u8 WifiSetupApp_GetLanguage(void) {
-    return data_ov123_020e45ac;
+    return sLanguage;
 }

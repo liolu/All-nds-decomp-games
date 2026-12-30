@@ -1,10 +1,10 @@
 #include "m2c.h"
 
-M2C_UNK SceneEventData_Construct();                      /* extern */
-extern M2C_UNK data_ov004_020cf028;
+s32 SceneEventData_Construct();
+extern M2C_UNK gCameraColorEventDataVtable;
 
-M2C_UNK **CameraColorData_ConstructLocal(M2C_UNK **arg0) {
+s32 **CameraColorData_ConstructLocal(s32 **self) {
     SceneEventData_Construct();
-    *arg0 = &data_ov004_020cf028;
-    return arg0;
+    *self = &gCameraColorEventDataVtable;
+    return self;
 }

@@ -1,9 +1,9 @@
 #include "m2c.h"
 
-M2C_UNK WifiSetupRequest_Cancel();                      /* extern */
+s32 WifiSetupRequest_Cancel();
 
-s32 WifiSetupStorage_Disconnect(void *arg0) {
+s32 WifiSetupStorage_Disconnect(void *storage) {
     WifiSetupRequest_Cancel();
-    M2C_FIELD(arg0, s8 *, 4) = 0;
+    M2C_FIELD(storage, s8 *, 4) = 0;
     return 1;
 }

@@ -1,19 +1,20 @@
 #include "m2c.h"
+#include "ov120_state.h"
 
-M2C_UNK OS_FreeToHeap(M2C_UNK, M2C_UNK, s32);       /* extern */
-extern M2C_UNK data_ov120_020ef160;
+s32 OS_FreeToHeap(s32, s32, s32);
+extern FreeBattleState sFreeBattleState;
 
 u32 FreeBattle_FreePreviewAnim(void) {
-    u32 temp_r0;
+    u32 isLoaded;
 
-    temp_r0 = (u32) (M2C_FIELD(&data_ov120_020ef160, s32 *, 0x2C) << 5) >> 0x1F;
-    if (temp_r0 == 0) {
-        return temp_r0;
+    isLoaded = sFreeBattleState.previewLoaded;
+    if (isLoaded == 0) {
+        return isLoaded;
     }
-    OS_FreeToHeap(0, -1, M2C_FIELD(&data_ov120_020ef160, s32 *, 0xC4));
-    OS_FreeToHeap(0, -1, M2C_FIELD(&data_ov120_020ef160, s32 *, 0xC8));
-    OS_FreeToHeap(0, -1, M2C_FIELD(&data_ov120_020ef160, s32 *, 0xCC));
-    OS_FreeToHeap(0, -1, M2C_FIELD(&data_ov120_020ef160, s32 *, 0xD0));
-    M2C_FIELD(&data_ov120_020ef160, s32 *, 0x2C) = (s32) (M2C_FIELD(&data_ov120_020ef160, s32 *, 0x2C) & ~0x04000000);
-    return (u32) &data_ov120_020ef160;
+    OS_FreeToHeap(0, -1, sFreeBattleState.previewCells);
+    OS_FreeToHeap(0, -1, sFreeBattleState.previewParts);
+    OS_FreeToHeap(0, -1, sFreeBattleState.previewAnims);
+    OS_FreeToHeap(0, -1, sFreeBattleState.previewFrames);
+    sFreeBattleState.previewLoaded = 0;
+    return (u32) &sFreeBattleState;
 }

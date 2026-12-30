@@ -5,17 +5,17 @@ extern void WifiSetupConnectionList_ShowCursor(void);
 extern int DWCi_TPlCheckTrigger(void *);
 extern int DWCi_IPTlCheckRepeat(int);
 extern int DWCi_IPTlCheckTrigger(int);
-extern unsigned char data_ov123_020d39c0[];
-extern unsigned char data_ov123_020dfb50;
+extern unsigned char sConnListTouchRects[];
+extern unsigned char sConnListCursor;
 
 void WifiSetupConnectionList_HandleInput(void) {
     unsigned int i;
     unsigned char *p;
-    p = data_ov123_020d39c0;
+    p = sConnListTouchRects;
     for (i = 0; i < 7; i++) {
         if (DWCi_TPlCheckTrigger(p) != 0) {
             WifiSetupButtonBar_SelectIfNone(1);
-            data_ov123_020dfb50 = i;
+            sConnListCursor = i;
             WifiSetupConnectionList_ShowCursor();
             return;
         }

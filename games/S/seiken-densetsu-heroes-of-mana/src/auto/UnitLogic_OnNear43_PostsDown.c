@@ -1,61 +1,60 @@
+#include "game_state.h"
 #include "m2c.h"
 
 extern s32 GetAooNoFromCharNo(s32);
-extern s32 _s32_div_f(s32, s32);
-extern s32 distanceForBattle(s32, u8 *);
-extern void changeOcc(s32, u8 *, s32, s32);
-extern u8 data_ov003_020acc78[];
+extern s32 distanceForBattle(s32, Unit *);
+extern void changeOcc(s32, Unit *, s32, s32);
 
-s32 UnitLogic_OnNear43_PostsDown(u8 *obj) {
-    s32 r4;
-    s32 r5;
-    s32 n;
-    u8 *p;
+s32 UnitLogic_OnNear43_PostsDown(Unit *unit) {
+    s32 downMask;
+    s32 target;
+    s32 post;
+    UnitStatus *status;
 
-    r4 = 0;
-    n  = GetAooNoFromCharNo(0xf0d);
-    if (n == -1) {
-        r4 = 1;
+    downMask = 0;
+    post     = GetAooNoFromCharNo(0xf0d);
+    if (post == -1) {
+        downMask = 1;
     } else {
-        p = *(u8 **) (data_ov003_020acc78 + n * 0x110);
-        if (*(u16 *) (p + 0x10) < 0x32) {
-            r4 = 1;
+        status = gUnitStatusPtrs[post].status;
+        if (status->hp < 0x32) {
+            downMask = 1;
         }
     }
-    n = GetAooNoFromCharNo(0xf0e);
-    if (n == -1) {
-        s32 t = r4 | 2;
-        r4    = t & 0xff;
+    post = GetAooNoFromCharNo(0xf0e);
+    if (post == -1) {
+        s32 mask = downMask | 2;
+        downMask = mask & 0xff;
     } else {
-        p = *(u8 **) (data_ov003_020acc78 + n * 0x110);
-        if (*(u16 *) (p + 0x10) < 0x32) {
-            s32 t = r4 | 2;
-            r4    = t & 0xff;
+        status = gUnitStatusPtrs[post].status;
+        if (status->hp < 0x32) {
+            s32 mask = downMask | 2;
+            downMask = mask & 0xff;
         }
     }
-    r5 = GetAooNoFromCharNo(0xf0f);
-    if (r5 == -1) {
-        s32 t = r4 | 4;
-        r4    = t & 0xff;
+    target = GetAooNoFromCharNo(0xf0f);
+    if (target == -1) {
+        s32 mask = downMask | 4;
+        downMask = mask & 0xff;
     } else {
-        p = *(u8 **) (data_ov003_020acc78 + r5 * 0x110);
-        if (*(u16 *) (p + 0x10) < 0x32) {
-            s32 t = r4 | 4;
-            r4    = t & 0xff;
+        status = gUnitStatusPtrs[target].status;
+        if (status->hp < 0x32) {
+            s32 mask = downMask | 4;
+            downMask = mask & 0xff;
         }
     }
-    p  = *(u8 **) (obj + 0xe8);
-    r4 = r4 & 7;
-    if (_s32_div_f(*(u16 *) (p + 0x10) * 100, *(u16 *) (p + 0x12)) < 0x32) {
-        r4 = 7;
+    status = unit->status;
+    downMask &= 7;
+    if (status->hp * 100 / status->maxHp < 0x32) {
+        downMask = 7;
     }
-    if (r4 == 7) {
+    if (downMask == 7) {
         return 0;
     }
-    if (distanceForBattle(r5, obj) == 1) {
-        changeOcc(3, obj, r5, 0);
+    if (distanceForBattle(target, unit) == 1) {
+        changeOcc(3, unit, target, 0);
         return 1;
     }
-    changeOcc(2, obj, r5, 0);
+    changeOcc(2, unit, target, 0);
     return 1;
 }

@@ -1,28 +1,36 @@
 /* compiler: 1.2/sp3  */
 #include "m2c.h"
 
-s32 NNS_SndArcGetFileAddress(s32);                  /* extern */
-s32 *NNS_SndArcGetSeqArcInfo(s32);                  /* extern */
-void *NNSi_SndSeqArcGetSeqInfo(s32, s32);           /* extern */
-s32 StartSeqArc(M2C_UNK, u8, u16, u8, void *, s32, s32, s32); /* extern */
+typedef struct SeqArcSeqInfo {
+    u32 offset;
+    u16 bankNo;
+    u8 volume;
+    u8 channelPrio;
+    u8 playerPrio;
+    u8 playerNo;
+} SeqArcSeqInfo;
 
-s32 NNS_SndArcPlayerStartSeqArc(M2C_UNK arg0, s32 arg1, s32 arg2) {
-    s32 *temp_r0_3;
-    s32 temp_r0_2;
-    void *temp_r0;
+s32 NNS_SndArcGetFileAddress(s32);
+s32 *NNS_SndArcGetSeqArcInfo(s32);
+void *NNSi_SndSeqArcGetSeqInfo(s32, s32);
+s32 StartSeqArc(s32, u8, u16, u8, void *, s32, s32, s32);
 
-    temp_r0_3 = NNS_SndArcGetSeqArcInfo(arg1);
-    if (temp_r0_3 == NULL) {
+s32 NNS_SndArcPlayerStartSeqArc(s32 handle, s32 seqArcNo, s32 index) {
+    s32 *arcInfo;
+    s32 seqArc;
+    SeqArcSeqInfo *seqInfo;
+
+    arcInfo = NNS_SndArcGetSeqArcInfo(seqArcNo);
+    if (arcInfo == NULL) {
         return 0;
     }
-    temp_r0_2 = NNS_SndArcGetFileAddress(*temp_r0_3);
-    if (temp_r0_2 == 0) {
+    seqArc = NNS_SndArcGetFileAddress(*arcInfo);
+    if (seqArc == 0) {
         return 0;
     }
-    temp_r0 = NNSi_SndSeqArcGetSeqInfo(temp_r0_2, arg2);
-    if (temp_r0 == NULL) {
+    seqInfo = NNSi_SndSeqArcGetSeqInfo(seqArc, index);
+    if (seqInfo == NULL) {
         return 0;
     }
-    return StartSeqArc(arg0, M2C_FIELD(temp_r0, u8 *, 9), M2C_FIELD(temp_r0, u16 *, 4), M2C_FIELD(temp_r0, u8 *, 8), temp_r0,
-                       temp_r0_2, arg1, arg2);
+    return StartSeqArc(handle, seqInfo->playerNo, seqInfo->bankNo, seqInfo->playerPrio, seqInfo, seqArc, seqArcNo, index);
 }

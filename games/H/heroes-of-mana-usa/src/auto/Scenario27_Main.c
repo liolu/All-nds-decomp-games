@@ -139,7 +139,7 @@ typedef struct {
     u32 b0 : 1;
     u32 brest : 31;
 } SceneWork;
-extern SceneWork *data_ov000_02051548;
+extern SceneWork *gBattle;
 extern W10 data_ov032_020d6ba8;
 extern H1 data_ov032_020d6b78[2];
 
@@ -170,7 +170,7 @@ void Scenario27_Main(void) {
     ha = data_ov032_020d6b78[0];
     hb = data_ov032_020d6b78[1];
     for (;;) {
-        switch (data_ov000_02051548->step) {
+        switch (gBattle->step) {
             default:  /* L_020d4650 */
                 InitializeOtherKuniAndUnit();
                 Routine_FadeOutAll();
@@ -178,8 +178,8 @@ void Scenario27_Main(void) {
                 Routine_WorldMap2(0x21);
                 SetTitleNameNo(0x35);
                 TG_eventTitle(0x1b);
-                if (data_ov000_02051548->f5) {
-                    data_ov000_02051548->w90 = 0x1A;
+                if (gBattle->f5) {
+                    gBattle->w90 = 0x1A;
                 }
                 Routine_KyotenChange(0x1a);
                 WaitSyncCounter(0xa);
@@ -233,13 +233,13 @@ void Scenario27_Main(void) {
                 InitializeSiteOfAreaMap();
                 MTG_SaveParaReset();
                 ObjSet_allclear();
-                data_ov000_02051548->w94 = Scenario27_GetLevelParam94();
-                data_ov000_02051548->w98 = Scenario27_GetLevelParam98();
-                data_ov000_02051548->w9c = Scenario27_GetLevelParam9C();
+                gBattle->w94 = Scenario27_GetLevelParam94();
+                gBattle->w98 = Scenario27_GetLevelParam98();
+                gBattle->w9c = Scenario27_GetLevelParam9C();
                 InitializeOtherKuniAndUnit();
                 Scenario27_SetupLevelSettings();
                 SG_setParty();
-                data_ov000_02051548->f13 = 5;
+                gBattle->f13 = 5;
                 SetUpSallyForCharNo(0, 2);
                 Routine_SetEvPosMode(2);
                 SelectCarisumaChar();
@@ -280,13 +280,13 @@ void Scenario27_Main(void) {
                 GetHpOrResourceAndMax(0xF19, &hpB, &maxB);
                 ma = maxA;
                 mb = maxB;
-                if (GetUnitStatus(0xF19) == 1 && data_ov000_02051548->w44 == 1) {
-                    if (data_ov000_02051548->w40 == 1) {
-                        data_ov000_02051548->step = 0xAB4;
+                if (GetUnitStatus(0xF19) == 1 && gBattle->w44 == 1) {
+                    if (gBattle->w40 == 1) {
+                        gBattle->step = 0xAB4;
                         continue;
                     }
-                    data_ov000_02051548->w40  = 1;
-                    data_ov000_02051548->step = 0xABE;
+                    gBattle->w40  = 1;
+                    gBattle->step = 0xABE;
                     continue;
                 }
                 if (GetUnitStatus(0) == 1 || GetUnitStatus(0) == 0) {
@@ -296,47 +296,47 @@ void Scenario27_Main(void) {
                 }
                 Scenario27_GrantKillRewards();
                 if ((GetUnitStatus(0xF01) == 1 || GetUnitStatus(0xF02) == 1 || GetUnitStatus(0xF03) == 1) &&
-                    data_ov000_02051548->w48 == 0 && data_ov000_02051548->w44 == 0) {
-                    data_ov000_02051548->step = 0xA96;
+                    gBattle->w48 == 0 && gBattle->w44 == 0) {
+                    gBattle->step = 0xA96;
                     continue;
                 }
-                if (hpA <= ma >> 2 && data_ov000_02051548->w4c == 0 && data_ov000_02051548->w44 == 0) {
-                    data_ov000_02051548->step = 0xAA0;
+                if (hpA <= ma >> 2 && gBattle->w4c == 0 && gBattle->w44 == 0) {
+                    gBattle->step = 0xAA0;
                     continue;
                 }
-                if (GetUnitStatus(0xF00) == 1 && data_ov000_02051548->w44 == 0) {
-                    data_ov000_02051548->step = 0xAA5;
+                if (GetUnitStatus(0xF00) == 1 && gBattle->w44 == 0) {
+                    gBattle->step = 0xAA5;
                     continue;
                 }
-                if (GetPlanTimer() % data_ov000_02051548->w94 == 0 && GetPlanTimer() != 0 && data_ov000_02051548->w44 == 0) {
-                    data_ov000_02051548->step = 0xA9B;
+                if (GetPlanTimer() % gBattle->w94 == 0 && GetPlanTimer() != 0 && gBattle->w44 == 0) {
+                    gBattle->step = 0xA9B;
                     continue;
                 }
-                if (hpB <= mb >> 2 && data_ov000_02051548->w50 == 0 && data_ov000_02051548->w44 == 1) {
-                    data_ov000_02051548->step = 0xAAF;
+                if (hpB <= mb >> 2 && gBattle->w50 == 0 && gBattle->w44 == 1) {
+                    gBattle->step = 0xAAF;
                     continue;
                 }
-                w = data_ov000_02051548;
+                w = gBattle;
                 if (GetPlanTimer() >= w->wa8 && w->w40 == 1 && w->wac == 0) {
-                    w->wac                    = 1;
-                    data_ov000_02051548->step = 0xAC3;
+                    w->wac        = 1;
+                    gBattle->step = 0xAC3;
                     continue;
                 }
-                if (GetPlanTimer() % data_ov000_02051548->w98 == 0 && GetPlanTimer() != 0) {
-                    w = data_ov000_02051548;
+                if (GetPlanTimer() % gBattle->w98 == 0 && GetPlanTimer() != 0) {
+                    w = gBattle;
                     if (w->wb0 != GetPlanTimer() && w->w44 == 1 && w->w40 == 0) {
                         w->step = 0xAAA;
                         continue;
                     }
                 }
-                if (data_ov000_02051548->w44 == 0) {
+                if (gBattle->w44 == 0) {
                     SG_judgeAdvantage(0x1d);
-                } else if (data_ov000_02051548->w40 == 0) {
+                } else if (gBattle->w40 == 0) {
                     SG_judgeAdvantage(0x1e);
                 }
-                data_ov000_02051548->b0 = 0;
+                gBattle->b0 = 0;
                 OS_SleepThread(0);
-                data_ov000_02051548->step = 0xa91;
+                gBattle->step = 0xa91;
                 continue;
             case 0xa96:  /* L_020d4eec */
                 MTG_StartEvent();
@@ -377,11 +377,11 @@ void Scenario27_Main(void) {
                 WaitSyncCounter(0x20);
                 SetPlanTimer(0);
                 MoveOnPlanTimer();
-                data_ov000_02051548->w48 = 1;
+                gBattle->w48 = 1;
                 MTG_EndEvent();
-                data_ov000_02051548->b0 = 0;
+                gBattle->b0 = 0;
                 OS_SleepThread(0);
-                data_ov000_02051548->step = 0xa91;
+                gBattle->step = 0xa91;
                 continue;
             case 0xa9b:  /* L_020d50f0 */
                 Scenario27_ReviveGroupsBySpot();
@@ -445,20 +445,20 @@ void Scenario27_Main(void) {
                     SetPlanTimer(0);
                     MoveOnPlanTimer();
                 }
-                data_ov000_02051548->b0 = 0;
+                gBattle->b0 = 0;
                 OS_SleepThread(0);
-                data_ov000_02051548->step = 0xa91;
+                gBattle->step = 0xa91;
                 continue;
             case 0xaa0:  /* L_020d5418 */
                 MTG_StartEvent();
                 Scenario27_ShowMessageNearUnit1(0xaec);
                 SetPlanTimer(0);
                 MoveOnPlanTimer();
-                data_ov000_02051548->w4c = 1;
+                gBattle->w4c = 1;
                 MTG_EndEvent();
-                data_ov000_02051548->b0 = 0;
+                gBattle->b0 = 0;
                 OS_SleepThread(0);
-                data_ov000_02051548->step = 0xa91;
+                gBattle->step = 0xa91;
                 continue;
             case 0xaa5:  /* L_020d54d4 */
                 MTG_StartEvent();
@@ -546,13 +546,13 @@ void Scenario27_Main(void) {
                     ObjSet(i + 0xF04, 0x21, 2, 0);
                 }
                 ObjSet(0xf19, 0x14, 0, 0);
-                data_ov000_02051548->w44 = 1;
+                gBattle->w44 = 1;
                 SetPlanTimer(0);
                 MoveOnPlanTimer();
                 EventDurringTitle(0xaa7);
             case 0xaa7:  /* L_020d5a04 */
                 TG_BattleRestart(0x33, 0x1b);
-                data_ov000_02051548->step = 0xa91;
+                gBattle->step = 0xa91;
                 continue;
             case 0xaaa:  /* L_020d5a38 */
                 Scenario27_ReviveGroupsBySpot();
@@ -577,22 +577,22 @@ void Scenario27_Main(void) {
                 Scenario27_WarpGuardToSpot(6);
                 Scenario27_WarpGuardToSpot(7);
                 Scenario27_WarpGuardToSpot(8);
-                data_ov000_02051548->wb0 = GetPlanTimer();
+                gBattle->wb0 = GetPlanTimer();
                 MoveOnPlanTimer();
-                data_ov000_02051548->b0 = 0;
+                gBattle->b0 = 0;
                 OS_SleepThread(0);
-                data_ov000_02051548->step = 0xa91;
+                gBattle->step = 0xa91;
                 continue;
             case 0xaaf:  /* L_020d5b5c */
                 MTG_StartEvent();
                 Scenario27_ShowMessageNearUnit1(0xaed);
                 SetPlanTimer(0);
                 MoveOnPlanTimer();
-                data_ov000_02051548->w50 = 1;
+                gBattle->w50 = 1;
                 MTG_EndEvent();
-                data_ov000_02051548->b0 = 0;
+                gBattle->b0 = 0;
                 OS_SleepThread(0);
-                data_ov000_02051548->step = 0xa91;
+                gBattle->step = 0xa91;
                 continue;
             case 0xabe:  /* L_020d5bcc */
                 ObjSet(0xf19, 0x19, 2, 0);
@@ -641,13 +641,13 @@ void Scenario27_Main(void) {
                 RecoverHpOrResourceByPer(0xf19, 1);
                 ObjSet(0xf19, 0x1c, 6, 0);
                 SetPlanTimer(0);
-                data_ov000_02051548->wa8 = GetPlanTimer() + 0x5a;
+                gBattle->wa8 = GetPlanTimer() + 0x5a;
                 MoveOnPlanTimer();
-                data_ov000_02051548->w50 = 1;
+                gBattle->w50 = 1;
                 MTG_EndEvent();
-                data_ov000_02051548->b0 = 0;
+                gBattle->b0 = 0;
                 OS_SleepThread(0);
-                data_ov000_02051548->step = 0xa91;
+                gBattle->step = 0xa91;
                 continue;
             case 0xac3:  /* L_020d5e2c */
                 MTG_StartEvent();
@@ -671,9 +671,9 @@ void Scenario27_Main(void) {
                 WaitSyncCounter(0x20);
                 MoveOnPlanTimer();
                 MTG_EndEvent();
-                data_ov000_02051548->b0 = 0;
+                gBattle->b0 = 0;
                 OS_SleepThread(0);
-                data_ov000_02051548->step = 0xa91;
+                gBattle->step = 0xa91;
                 continue;
             case 0xab4:  /* L_020d5f48 */
                 MTG_StartEvent();

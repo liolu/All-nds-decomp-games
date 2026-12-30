@@ -1,7 +1,7 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-extern s32 (*data_ov123_020da6f8)(void);
+extern s32 (*sLinkIsOn)(void);
 
 s32 CPS_SocWrite(u8 *, s32);
 u64 OS_GetTick(void);
@@ -72,8 +72,8 @@ s32 resolve_common(u8 *name, u32 type, s32 id, u8 *out, u32 maxlen) {
     CPS_SocWrite(q, wp + 5 - q);
     result = 0;
     tk     = OS_GetTick();
-    start  = (u32) (tk >> 16);
-    while (data_ov123_020da6f8() != 0 && result == 0 &&
+    start  = tk >> 16;
+    while (sLinkIsOn() != 0 && result == 0 &&
            (tk = OS_GetTick(), now = (u32) tk >> 16 | (u32) (tk >> 32) << 16, (s32) (now - start) < 15)) {
         if (CPS_SocGetLength() == 0) {
             OS_YieldThread__();

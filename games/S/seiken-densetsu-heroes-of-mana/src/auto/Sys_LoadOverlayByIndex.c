@@ -1,13 +1,13 @@
 #include "m2c.h"
 
-s32 FS_LoadOverlay(M2C_UNK, s32);
-M2C_UNK OS_Terminate();
-M2C_UNK FS_SetDefaultDMA(M2C_UNK);
-extern M2C_UNK data_020376e0;
+s32 FS_LoadOverlay(s32, s32);
+s32 OS_Terminate();
+s32 FS_SetDefaultDMA(s32);
+extern M2C_UNK gOverlayIdTable;
 
-void Sys_LoadOverlayByIndex(s32 arg0) {
+void Sys_LoadOverlayByIndex(s32 index) {
     FS_SetDefaultDMA(4);
-    if (FS_LoadOverlay(0, *((M2C_UNK *) ((s8 *) &data_020376e0 + (arg0 * 4)))) != 0) {
+    if (FS_LoadOverlay(0, *((s32 *) ((s8 *) &gOverlayIdTable + (index * 4)))) != 0) {
         return;
     }
     OS_Terminate();

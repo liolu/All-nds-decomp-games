@@ -1,3 +1,4 @@
+#include "game_state.h"
 #include "m2c.h"
 
 void ReadySetUpWaza(void *);
@@ -9,35 +10,35 @@ void changeOcc(s32, void *, s32, s32);
 s32 distanceForBattle(s32, void *);
 s32 _s32_div_f(s32, u16);
 
-void UnitLogicB_Think23_HuntExceptType3(void *a0) {
-    s32 e;
-    ReadySetUpWaza(a0);
-    e = GetEnemyInOneUnitSite(a0);
-    if (e == -1 || GetUnitTypeByNo(e) == 3) {
-        u8 *s;
-        e = GetEnemyInSite(a0);
-        s = *(u8 **) ((u8 *) a0 + 0xE8);
-        if (_s32_div_f(*(u16 *) (s + 0x10) * 0x64, *(u16 *) (s + 0x12)) >= 0x32) {
-            if (e == -1) {
+void UnitLogicB_Think23_HuntExceptType3(Unit *unit) {
+    s32 target;
+    ReadySetUpWaza(unit);
+    target = GetEnemyInOneUnitSite(unit);
+    if (target == -1 || GetUnitTypeByNo(target) == 3) {
+        UnitStatus *status;
+        target = GetEnemyInSite(unit);
+        status = unit->status;
+        if (_s32_div_f(status->hp * 0x64, status->maxHp) >= 0x32) {
+            if (target == -1) {
                 return;
             }
-            if (GetUnitTypeByNo(e) != 0) {
+            if (GetUnitTypeByNo(target) != 0) {
                 return;
             }
         } else {
-            if (e == -1 || GetUnitTypeByNo(e) != 7) {
-                e = ShipIsAtHook(a0);
-                if (e == -1) {
+            if (target == -1 || GetUnitTypeByNo(target) != 7) {
+                target = ShipIsAtHook(unit);
+                if (target == -1) {
                     return;
                 }
             }
         }
-        changeOcc(2, a0, e, 0);
+        changeOcc(2, unit, target, 0);
         return;
     }
-    if (distanceForBattle(e, a0) == 1) {
-        changeOcc(3, a0, e, 0);
+    if (distanceForBattle(target, unit) == 1) {
+        changeOcc(3, unit, target, 0);
         return;
     }
-    changeOcc(2, a0, e, 0);
+    changeOcc(2, unit, target, 0);
 }

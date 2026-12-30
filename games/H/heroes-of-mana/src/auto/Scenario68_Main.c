@@ -1,32 +1,12 @@
+#include "game_state.h"
 #include "m2c.h"
 
 typedef struct {
     s32 v[7];
 } Arr7;
-typedef struct {
-    u32 a : 5;
-    u32 flag : 1;
-    u32 b : 7;
-    u32 mode : 4;
-    u32 rest : 15;
-} D0;
-typedef struct {
-    u32 bit0 : 1;
-    u32 rest : 31;
-} B760;
-typedef struct {
-    u8 pad0[0x90];
-    s32 f90;
-    u8 pad1[0x3c];
-    D0 d0;
-    u32 d4;
-    u8 pad2[0x688];
-    B760 f760;
-} G;
 
-extern Arr7 data_ov073_020d0850;
-extern Arr7 data_ov073_020d086c;
-extern G *data_ov000_02051548;
+extern Arr7 gScenario68PartyXTable;
+extern Arr7 gScenario68PartyZTable;
 
 void ReleaseRetryData(void);
 void InitializeOtherKuniAndUnit(void);
@@ -68,17 +48,17 @@ void MTG_FreeBattleEnd2(s32);
 void EndScriptRoutine(void);
 
 void Scenario68_Main(void) {
-    Arr7 a = data_ov073_020d0850;
-    Arr7 b = data_ov073_020d086c;
+    Arr7 a = gScenario68PartyXTable;
+    Arr7 b = gScenario68PartyZTable;
 
     for (;;) {
-        switch (data_ov000_02051548->d4 & 0xffff) {
+        switch (gBattle->bits_D4 & 0xffff) {
             default:
                 ReleaseRetryData();
                 InitializeOtherKuniAndUnit();
-                if (data_ov000_02051548->d0.flag != 0) {
+                if (gBattle->flag_D0_5 != 0) {
                     InitializeKuniAndUnit();
-                    data_ov000_02051548->f90 = 0x1a;
+                    gBattle->storyProgress = 0x1a;
                     SG_setParty();
                 }
                 Routine_FadeOutAll();
@@ -94,7 +74,7 @@ void Scenario68_Main(void) {
                 MTG_BGM_FadeOutAndChange(0x28);
                 ObjSet_allclear();
                 SetUpCarisumaSally();
-                data_ov000_02051548->d0.mode = 2;
+                gBattle->mode_D0_13 = 2;
                 SetUpSallyForCharNo(2, 2);
                 SetUpSallyForCharNo(9, 2);
                 Routine_SetEvPosMode(2);
@@ -115,15 +95,15 @@ void Scenario68_Main(void) {
                 EventDurringTitle(0x1a91);
             case 0x1a91:
                 if (GetUnitStatus(0xb) == 0) {
-                    data_ov000_02051548->d4 = (data_ov000_02051548->d4 & 0xffff0000) | 0x1aec;
+                    gBattle->step = 0x1AEC;
                 } else if (GetUnitStatus(2) == 1 || GetUnitStatus(9) == 1 || GetUnitStatus(0xd) == 1) {
-                    data_ov000_02051548->d4 = (data_ov000_02051548->d4 & 0xffff0000) | 0x1aee;
+                    gBattle->step = 0x1AEE;
                 } else if (CheckAllDeathStatusRect(0xf0a, 0xf10) != 0) {
-                    data_ov000_02051548->d4 = (data_ov000_02051548->d4 & 0xffff0000) | 0x1af2;
+                    gBattle->step = 0x1AF2;
                 } else {
-                    data_ov000_02051548->f760.bit0 = 0;
+                    gBattle->scriptAwake = 0;
                     OS_SleepThread(0);
-                    data_ov000_02051548->d4 = (data_ov000_02051548->d4 & 0xffff0000) | 0x1a91;
+                    gBattle->step = 0x1A91;
                 }
                 break;
             case 0x1aec:

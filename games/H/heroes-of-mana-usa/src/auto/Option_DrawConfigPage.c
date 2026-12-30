@@ -1,65 +1,60 @@
 #include "m2c.h"
+#include "ov115_state.h"
 
-M2C_UNK Option_CopyMainOam(M2C_UNK, M2C_UNK);      /* extern */
-M2C_UNK Option_ClearOamBuffer();                      /* extern */
-M2C_UNK Option_DrawAnimCell(s32, M2C_UNK, s32, s32); /* extern */
-s32 Option_IsButtonPressed(s32);                       /* extern */
-M2C_UNK Option_DrawPageHeader();                      /* extern */
-M2C_UNK Option_DrawConfigLabels(M2C_UNK);               /* extern */
-typedef struct S9160 {
-    u8 pad[0x85C];
-    u32 low : 17;
-    u32 bit17 : 1;
-    u32 high : 14;
-} S9160;
-extern S9160 data_ov115_020e9140;
+s32 Option_CopyMainOam(s32, s32);
+s32 Option_ClearOamBuffer();
+s32 Option_DrawAnimCell(s32, s32, s32, s32);
+s32 Option_IsButtonPressed(s32);
+s32 Option_DrawPageHeader();
+s32 Option_DrawConfigLabels(s32);
+extern OptionWork sOptionWork;
 
 void Option_DrawConfigPage(void) {
-    s32 var_r6;
-    s32 var_r6_2;
-    s32 var_r6_3;
-    s32 var_r7;
-    s32 var_r7_2;
-    s32 var_r7_3;
+    s32 i;
+    s32 posX2;
+    s32 posX3;
+    s32 posX;
+    s32 j;
+    s32 k;
 
-    M2C_FIELD(&data_ov115_020e9140, s32 *, 8) = 1;
+    sOptionWork.objTileMain = 1;
     Option_ClearOamBuffer();
     Option_DrawPageHeader();
     Option_DrawAnimCell(0x74, 0x36, Option_IsButtonPressed(0x10) + 0x1A, 0);
     Option_DrawAnimCell(0xEC, 0x36, Option_IsButtonPressed(0x14) + 0x1C, 0);
-    var_r6 = 0;
-    var_r7 = 0x90;
+    i    = 0;
+    posX = 0x90;
     do {
-        Option_DrawAnimCell(var_r7, 0x39, Option_IsButtonPressed(var_r6 + 0x18) + 0x1E, 0);
-        var_r6 += 1;
-        var_r7 += 0x10;
-    } while (var_r6 < 5);
+        Option_DrawAnimCell(posX, 0x39, Option_IsButtonPressed(i + 0x18) + 0x1E, 0);
+        i += 1;
+        posX += 0x10;
+    } while (i < 5);
     Option_DrawAnimCell(0x74, 0x56, Option_IsButtonPressed(0x11) + 0x1A, 0);
     Option_DrawAnimCell(0xEC, 0x56, Option_IsButtonPressed(0x15) + 0x1C, 0);
-    var_r7_2 = 0;
-    var_r6_2 = 0x90;
+    j     = 0;
+    posX2 = 0x90;
     do {
-        Option_DrawAnimCell(var_r6_2, 0x59, Option_IsButtonPressed(var_r7_2 + 0x1D) + 0x1E, 0);
-        var_r7_2 += 1;
-        var_r6_2 += 0x10;
-    } while (var_r7_2 < 5);
+        Option_DrawAnimCell(posX2, 0x59, Option_IsButtonPressed(j + 0x1D) + 0x1E, 0);
+        j += 1;
+        posX2 += 0x10;
+    } while (j < 5);
     Option_DrawAnimCell(0x74, 0x76, Option_IsButtonPressed(0x12) + 0x1A, 0);
     Option_DrawAnimCell(0xEC, 0x76, Option_IsButtonPressed(0x16) + 0x1C, 0);
-    var_r7_3 = 0;
-    var_r6_3 = 0x90;
+    k     = 0;
+    posX3 = 0x90;
     do {
-        Option_DrawAnimCell(var_r6_3, 0x79, Option_IsButtonPressed(var_r7_3 + 0x22) + 0x1E, 0);
-        var_r7_3 += 1;
-        var_r6_3 += 0x10;
-    } while (var_r7_3 < 5);
+        Option_DrawAnimCell(posX3, 0x79, Option_IsButtonPressed(k + 0x22) + 0x1E, 0);
+        k += 1;
+        posX3 += 0x10;
+    } while (k < 5);
     Option_DrawAnimCell(0x74, 0x96, Option_IsButtonPressed(0x13) + 0x1A, 0);
     Option_DrawAnimCell(0xEC, 0x96, Option_IsButtonPressed(0x17) + 0x1C, 0);
     Option_DrawAnimCell(0xB0, 0x99, Option_IsButtonPressed(0x27) + 0x20, 0);
     Option_DrawAnimCell(0x80, 0xB0, Option_IsButtonPressed(0x28) + 0x26, 0);
     Option_CopyMainOam(0, 0x400);
-    if (data_ov115_020e9140.bit17 == 0) {
+    if (sOptionWork.flag == 0) {
         return;
     }
-    data_ov115_020e9140.bit17 = 0;
+    sOptionWork.flag = 0;
     Option_DrawConfigLabels(0);
 }

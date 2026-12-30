@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-extern M2C_UNK data_ov004_020caa94;
+extern M2C_UNK gObjMotionEventDataClass;
 
-M2C_UNK *ObjMotionEventData_GetStaticClassSlot(void) {
-    return &data_ov004_020caa94;
+s32 *ObjMotionEventData_GetStaticClassSlot(void) {
+    return &gObjMotionEventDataClass;
 }

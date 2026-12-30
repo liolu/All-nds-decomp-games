@@ -1,7 +1,12 @@
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-void ObjModel_GetRotation(void *arg0, void *arg1) {
-    M2C_FIELD(arg0, s32 *, 0) = (s32) M2C_FIELD(arg1, s32 *, 0x2C);
-    M2C_FIELD(arg0, s32 *, 4) = (s32) M2C_FIELD(arg1, s32 *, 0x30);
-    M2C_FIELD(arg0, s32 *, 8) = (s32) M2C_FIELD(arg1, s32 *, 0x34);
+typedef struct {
+    s32 x, y, z;
+} Vec3;
+
+void ObjModel_GetRotation(Vec3 *outRotation, ObjModel *self) {
+    outRotation->x = self->unk_2C;
+    outRotation->y = self->unk_30;
+    outRotation->z = self->unk_34;
 }

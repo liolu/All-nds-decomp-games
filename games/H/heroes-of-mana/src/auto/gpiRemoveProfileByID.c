@@ -1,16 +1,16 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK TableRemove(s32, s32);              /* extern */
-s32 gpiGetProfile(void **, M2C_UNK, s32 *);   /* extern */
+s32 TableRemove(s32, s32);
+s32 gpiGetProfile(void **, s32, s32 *);
 
-void gpiRemoveProfileByID(void **arg0, M2C_UNK arg1) {
-    s32 sp0;
-    void *temp_r4;
+void gpiRemoveProfileByID(void **connection, s32 profileId) {
+    s32 profile;
+    void *iconnection;
 
-    temp_r4 = *arg0;
-    if (gpiGetProfile(arg0, arg1, &sp0) == 0) {
+    iconnection = *connection;
+    if (gpiGetProfile(connection, profileId, &profile) == 0) {
         return;
     }
-    TableRemove(M2C_FIELD(temp_r4, s32 *, 0x428), sp0);
+    TableRemove(M2C_FIELD(iconnection, s32 *, 0x428), profile);
 }

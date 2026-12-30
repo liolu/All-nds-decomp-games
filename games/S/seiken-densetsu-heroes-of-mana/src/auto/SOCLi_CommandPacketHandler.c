@@ -1,5 +1,5 @@
 /* compiler: 1.2/sp2p3 */
-/* SPLIT SYMBOL: target = SOCLi_CommandPacketHandler (0xa8) + func_ov123_0206cbac (0xc, the trailing epilogue add sp/pop/bx, no
+/* SPLIT SYMBOL: target = SOCLi_CommandPacketHandler (0xa8) + func_ov123_02070d20 (0xc, the trailing epilogue add sp/pop/bx, no
  * refs). With size=0xb4 this C is byte-identical. */
 #include "m2c.h"
 

@@ -9,7 +9,7 @@ typedef struct {
     u8 *p;
 } T;
 extern T OSi_ThreadInfo;
-extern s32 (*data_ov123_020da6f8)(void);
+extern s32 (*sLinkIsOn)(void);
 
 void CPS_TcpClose(void) {
     u8 *r4;
@@ -22,8 +22,8 @@ void CPS_TcpClose(void) {
     if (r4[9] != 0) {
         CPSi_SslClose(r4);
     }
-    r6 = (u32) (OS_GetTick() >> 16);
-    while (data_ov123_020da6f8() != 0 && r4[8] != 0 && (s32) ((u32) (OS_GetTick() >> 16) - r6) < 0x27) {
+    r6 = OS_GetTick() >> 16;
+    while (sLinkIsOn() != 0 && r4[8] != 0 && (s32) ((u32) (OS_GetTick() >> 16) - r6) < 0x27) {
         OS_YieldThread__();
     }
     r4[8] = 0;

@@ -1,21 +1,21 @@
 #include "m2c.h"
 
-M2C_UNK OS_InitMutex(M2C_UNK *);
+s32 OS_InitMutex(s32 *);
 
-M2C_UNK SND_CommandInit();
+s32 SND_CommandInit();
 
-M2C_UNK SND_AlarmInit();
+s32 SND_AlarmInit();
 
-extern s32 data_0203a7b0;
-extern M2C_UNK sSndMutex;
-M2C_UNK OS_LockMutex(M2C_UNK *);
-M2C_UNK OS_UnlockMutex(M2C_UNK *);
+extern s32 sSndMainInitialized;
+extern s32 sSndMutex;
+s32 OS_LockMutex(s32 *);
+s32 OS_UnlockMutex(s32 *);
 
 void SND_Init(void) {
-    if (data_0203a7b0 != 0) {
+    if (sSndMainInitialized != 0) {
         return;
     }
-    data_0203a7b0 = 1;
+    sSndMainInitialized = 1;
     OS_InitMutex(&sSndMutex);
     SND_CommandInit();
     SND_AlarmInit();

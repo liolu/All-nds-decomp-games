@@ -2,24 +2,24 @@
 #include "m2c.h"
 
 typedef struct {
-    u32 a;
-    u32 b;
-    u32 c;
-} PalInfo;
+    u32 unk_0;
+    u32 data;
+    u32 size;
+} PaletteData;
 typedef struct {
-    u32 cnt;
-    u32 ent[1];
-} PatList;
+    u32 count;
+    u32 entries[1];
+} ImageList;
 typedef struct {
     u32 pad0;
-    u32 base;
+    u32 dataOffset;
     u32 pad8;
-    PatList *list;
-    u32 *sz;
-} PatInfo;
+    ImageList *imageList;
+    u32 *texSize;
+} ImagePattern;
 typedef struct {
-    s32 area;
-    s16 f4;
+    s32 texAddr;
+    s16 duration;
     u16 f6;
     u16 f8;
     u16 fa;
@@ -27,67 +27,69 @@ typedef struct {
     u16 fe;
     u16 f10;
     u16 f12;
-} TexEnt;
+} AnimeTexImage;
 typedef struct {
-    PatInfo *pat;
-    PalInfo *pal;
+    ImagePattern *pattern;
+    PaletteData *palette;
     s32 size;
-    s32 palmap;
+    s32 paletteAddr;
     u32 count;
-    TexEnt *tex;
-} Obj;
+    AnimeTexImage *images;
+} AnimeTexSet;
 typedef struct {
     u16 h[6];
-} Hdr;
+} ImageHeader;
 
-M2C_UNK DC_FlushAll();
-M2C_UNK GX_BeginLoadTex();
-M2C_UNK GX_EndLoadTex();
-M2C_UNK GX_LoadTex(void *, s32, s32);
+s32 DC_FlushAll();
+s32 GX_BeginLoadTex();
+s32 GX_EndLoadTex();
+s32 GX_LoadTex(void *, s32, s32);
 s32 GetTexArea(s32);
-M2C_UNK OS_FreeToHeap(M2C_UNK, M2C_UNK, void *);
-M2C_UNK ReadAnaFileOfsSize(s32, void *, s32);
+s32 OS_FreeToHeap(s32, s32, void *);
+s32 ReadAnaFileOfsSize(s32, void *, s32);
 s32 SearchTexPalMap(u32);
-M2C_UNK SetTexPaletteData(s32, s32, u32, M2C_UNK);
-void *OS_AllocFromHeap(M2C_UNK, M2C_UNK, s32);
-void *getNewPattern(M2C_UNK);
-void *getNewPatternPalette(M2C_UNK, s32);
+s32 SetTexPaletteData(s32, s32, u32, s32);
+void *OS_AllocFromHeap(s32, s32, s32);
+void *getNewPattern(s32);
+void *getNewPatternPalette(s32, s32);
 
-void SetNoneAnimeTex(Obj *o, s32 a, s32 b) {
+void SetNoneAnimeTex(AnimeTexSet *set, s32 paletteMode, s32 setNo) {
     u32 i;
-    Hdr *h;
-    s32 off;
-    o->pat    = getNewPattern(b);
-    o->pal    = getNewPatternPalette(b, a);
-    o->count  = o->pat->list->cnt;
-    o->tex    = OS_AllocFromHeap(0, -1, o->count * 0x14);
-    o->size   = *o->pat->sz;
-    o->palmap = SearchTexPalMap(o->pal->c >> 5);
-    h         = OS_AllocFromHeap(0, -1, o->size + 0xC);
+    ImageHeader *header;
+    s32 offset;
+    set->pattern     = getNewPattern(setNo);
+    set->palette     = getNewPatternPalette(setNo, paletteMode);
+    set->count       = set->pattern->imageList->count;
+    set->images      = OS_AllocFromHeap(0, -1, set->count * 0x14);
+    set->size        = *set->pattern->texSize;
+    set->paletteAddr = SearchTexPalMap(set->palette->size >> 5);
+    header           = OS_AllocFromHeap(0, -1, set->size + 0xC);
     GX_BeginLoadTex();
     i = 0;
-    if (i < o->count) {
-        off = 0;
+    if (i < set->count) {
+        offset = 0;
         do {
-            ReadAnaFileOfsSize(o->pat->base + (o->pat->list->ent[i] & 0xFFFFFF), h, o->size + 0xC);
-            *(s32 *) ((u8 *) o->tex + off)        = GetTexArea(o->size);
-            *(s16 *) ((u8 *) o->tex + off + 4)    = o->pat->list->ent[i] >> 24;
-            *(u16 *) ((u8 *) o->tex + off + 0xE)  = h->h[0];
-            *(u16 *) ((u8 *) o->tex + off + 0x10) = h->h[1];
-            *(u16 *) ((u8 *) o->tex + off + 6)    = h->h[2];
-            *(u16 *) ((u8 *) o->tex + off + 8)    = h->h[3];
-            *(u16 *) ((u8 *) o->tex + off + 0xA)  = h->h[4];
-            *(u16 *) ((u8 *) o->tex + off + 0xC)  = h->h[5];
+            ReadAnaFileOfsSize(set->pattern->dataOffset + (set->pattern->imageList->entries[i] & 0xFFFFFF), header,
+                               set->size + 0xC);
+            *(s32 *) ((u8 *) set->images + offset)        = GetTexArea(set->size);
+            *(s16 *) ((u8 *) set->images + offset + 4)    = set->pattern->imageList->entries[i] >> 24;
+            *(u16 *) ((u8 *) set->images + offset + 0xE)  = header->h[0];
+            *(u16 *) ((u8 *) set->images + offset + 0x10) = header->h[1];
+            *(u16 *) ((u8 *) set->images + offset + 6)    = header->h[2];
+            *(u16 *) ((u8 *) set->images + offset + 8)    = header->h[3];
+            *(u16 *) ((u8 *) set->images + offset + 0xA)  = header->h[4];
+            *(u16 *) ((u8 *) set->images + offset + 0xC)  = header->h[5];
             DC_FlushAll();
-            GX_LoadTex((u8 *) h + 0xC, *(s32 *) ((u8 *) o->tex + off),
-                       (s32) (*(u16 *) ((u8 *) o->tex + off + 0xE) * *(u16 *) ((u8 *) o->tex + off + 0x10)) / 2);
-            off += 0x14;
+            GX_LoadTex((u8 *) header + 0xC, *(s32 *) ((u8 *) set->images + offset),
+                       (s32) (*(u16 *) ((u8 *) set->images + offset + 0xE) * *(u16 *) ((u8 *) set->images + offset + 0x10)) /
+                           2);
+            offset += 0x14;
             i++;
-        } while (i < o->count);
+        } while (i < set->count);
     }
     GX_EndLoadTex();
-    SetTexPaletteData(o->pal->b, o->palmap, o->pal->c, 0);
-    if (h != NULL) {
-        OS_FreeToHeap(0, -1, h);
+    SetTexPaletteData(set->palette->data, set->paletteAddr, set->palette->size, 0);
+    if (header != NULL) {
+        OS_FreeToHeap(0, -1, header);
     }
 }

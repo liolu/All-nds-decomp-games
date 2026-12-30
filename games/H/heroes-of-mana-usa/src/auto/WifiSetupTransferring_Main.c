@@ -1,8 +1,8 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK WifiSetupTransferring_Update();                      /* extern */
-M2C_UNK WifiSetupTransferring_HandleInput();                      /* extern */
+s32 WifiSetupTransferring_Update();
+s32 WifiSetupTransferring_HandleInput();
 
 void WifiSetupTransferring_Main(void) {
     WifiSetupTransferring_HandleInput();

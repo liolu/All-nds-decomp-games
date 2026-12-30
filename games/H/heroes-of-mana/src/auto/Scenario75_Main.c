@@ -1,4 +1,4 @@
-#include "m2c.h"
+#include "game_state.h"
 
 void ReleaseRetryData(void);
 void InitializeOtherKuniAndUnit(void);
@@ -42,33 +42,23 @@ void MTG_FreeBattleEnd2(s32);
 void EndScriptRoutine(void);
 
 typedef struct {
-    u8 p0[0x90];
-    s32 f90;
-    u8 p1[0x3C];
-    u32 fD0;
-    u32 fD4;
-    u8 p2[0x688];
-    u32 f760;
-} G;
-typedef struct {
     s32 v[7];
-} S28;
-extern G *data_ov000_02051548;
-extern S28 data_ov080_020d0754;
-extern S28 data_ov080_020d0770;
+} PartyPosList;
+extern PartyPosList gScenario75PartyXTable;
+extern PartyPosList gScenario75PartyZTable;
 
 void Scenario75_Main(void) {
-    S28 a = data_ov080_020d0754;
-    S28 b = data_ov080_020d0770;
+    PartyPosList partyX = gScenario75PartyXTable;
+    PartyPosList partyZ = gScenario75PartyZTable;
 
     for (;;) {
-        switch (data_ov000_02051548->fD4 & 0xFFFF) {
+        switch (gBattle->step) {
             default:
                 ReleaseRetryData();
                 InitializeOtherKuniAndUnit();
-                if ((data_ov000_02051548->fD0 << 26) >> 31) {
+                if (gBattle->flag_D0_5) {
                     InitializeKuniAndUnit();
-                    data_ov000_02051548->f90 = 0x1A;
+                    gBattle->storyProgress = 0x1A;
                     SG_setParty();
                 }
                 Routine_FadeOutAll();
@@ -84,13 +74,13 @@ void Scenario75_Main(void) {
                 MTG_BGM_FadeOutAndChange(0x28);
                 ObjSet_allclear();
                 SetUpCarisumaSally();
-                data_ov000_02051548->fD0 = (data_ov000_02051548->fD0 & ~0x1E000) | 0xA000;
+                gBattle->mode_D0_13 = 5;
                 Routine_SetEvPosMode(2);
                 SelectCarisumaChar();
                 Routine_SetEvPos(0);
                 WaitSyncCounter(10);
                 ObjSet(0, 5, 0, 0);
-                MTG_CarisumaPosArrange(&a, &b);
+                MTG_CarisumaPosArrange(&partyX, &partyZ);
                 WaitSyncCounter(10);
                 CameraMoveAndWait(1, 0, 0x14, 0x21, 0x3E8, 0x41A, 0xBE);
                 SetPlanTimer(0x708);
@@ -106,15 +96,15 @@ void Scenario75_Main(void) {
                 EventDurringTitle(0x1D4D);
             case 0x1D4D:
                 if (GetUnitStatus(0xB) == 0) {
-                    data_ov000_02051548->fD4 = (data_ov000_02051548->fD4 & 0xFFFF0000) | 0x1DA8;
+                    gBattle->step = 0x1DA8;
                 } else if (GetPlanTimer() > 0x708) {
-                    data_ov000_02051548->fD4 = (data_ov000_02051548->fD4 & 0xFFFF0000) | 0x1DAC;
+                    gBattle->step = 0x1DAC;
                 } else if (GetUnitStatus(0x11) == 1) {
-                    data_ov000_02051548->fD4 = (data_ov000_02051548->fD4 & 0xFFFF0000) | 0x1DAE;
+                    gBattle->step = 0x1DAE;
                 } else {
-                    data_ov000_02051548->f760 &= ~1;
+                    gBattle->scriptAwake = 0;
                     OS_SleepThread(0);
-                    data_ov000_02051548->fD4 = (data_ov000_02051548->fD4 & 0xFFFF0000) | 0x1D4D;
+                    gBattle->step = 0x1D4D;
                 }
                 continue;
             case 0x1DA8:

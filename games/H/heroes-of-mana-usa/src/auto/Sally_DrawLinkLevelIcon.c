@@ -1,20 +1,21 @@
 #include "m2c.h"
+#include "ov112_state.h"
 
-s32 WM_GetLinkLevel(s32, u32, u32);                 /* extern */
-M2C_UNK Sally_DrawAnimCell(M2C_UNK, M2C_UNK, s32, M2C_UNK); /* extern */
-extern M2C_UNK data_ov112_020ec568;
+s32 WM_GetLinkLevel(s32, u32, u32);
+s32 Sally_DrawAnimCell(s32, s32, s32, s32);
+extern SallyWork sSallyWork;
 
-void Sally_DrawLinkLevelIcon(s32 arg0) {
-    u32 temp_r1;
-    u32 temp_r2;
+void Sally_DrawLinkLevelIcon(s32 screen) {
+    u32 shownScreen;
+    u32 linkActive2;
 
-    temp_r2 = (u32) (M2C_FIELD(&data_ov112_020ec568, s32 *, 0x48C) << 0xE) >> 0x1F;
-    if (temp_r2 == 0) {
+    linkActive2 = sSallyWork.linkActive;
+    if (linkActive2 == 0) {
         return;
     }
-    temp_r1 = (u32) (M2C_FIELD(&data_ov112_020ec568, s32 *, 0x488) << 0x1F) >> 0x1F;
-    if (temp_r1 == arg0) {
+    shownScreen = sSallyWork.screensSwapped;
+    if (shownScreen == screen) {
         return;
     }
-    Sally_DrawAnimCell(8, 8, WM_GetLinkLevel(arg0, temp_r1, temp_r2) + 0x97, 1);
+    Sally_DrawAnimCell(8, 8, WM_GetLinkLevel(screen, shownScreen, linkActive2) + 0x97, 1);
 }

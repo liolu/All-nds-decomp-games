@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-extern s8 data_ov123_020e456c;
+extern s8 sTitleMessageShown;
 
 void WifiSetupMessage_Reset(void) {
-    data_ov123_020e456c = 0;
+    sTitleMessageShown = 0;
 }

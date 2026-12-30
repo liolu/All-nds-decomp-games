@@ -2,17 +2,17 @@
 #include "m2c.h"
 
 void MI_CpuFill8(s32, s32, s32);
-extern u8 *data_ov123_020e18bc;
+extern u8 *stpFriendCnt;
 
 void DWCi_DeleteFriendFromList(u8 *base, s32 idx, s32 x) {
     u8 *g;
     void (*fn)(s32, s32, s32);
 
-    if (data_ov123_020e18bc == NULL) {
+    if (stpFriendCnt == NULL) {
         return;
     }
     MI_CpuFill8((s32) (base + idx * 12), 0, 12);
-    g  = data_ov123_020e18bc;
+    g  = stpFriendCnt;
     fn = *(void (**)(s32, s32, s32))(g + 0x3c);
     if (fn == NULL) {
         return;

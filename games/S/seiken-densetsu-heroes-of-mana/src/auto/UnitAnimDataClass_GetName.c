@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-extern M2C_UNK data_ov004_020c87ec;
+extern M2C_UNK sUnitAnimDataClassName;
 
-M2C_UNK *UnitAnimDataClass_GetName(void) {
-    return &data_ov004_020c87ec;
+s32 *UnitAnimDataClass_GetName(void) {
+    return &sUnitAnimDataClassName;
 }

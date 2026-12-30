@@ -1,5 +1,5 @@
 #include "m2c.h"
 
-void BattleScene_SetLoopEnabled(void *arg0, s8 arg1) {
-    M2C_FIELD(arg0, s8 *, 0x35) = arg1;
+void BattleScene_SetLoopEnabled(void *self, s8 enabled) {
+    M2C_FIELD(self, s8 *, 0x35) = enabled;
 }

@@ -1,11 +1,11 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK WifiSetupCursor_Hide();                      /* extern */
-M2C_UNK DWCi_HEAPlFree_(M2C_UNK *);             /* extern */
-extern M2C_UNK data_ov123_020e45b0;
+s32 WifiSetupCursor_Hide();
+s32 DWCi_HEAPlFree_(s32 *);
+extern M2C_UNK sCursorWork;
 
 void WifiSetupCursor_Free(void) {
     WifiSetupCursor_Hide();
-    DWCi_HEAPlFree_(&data_ov123_020e45b0);
+    DWCi_HEAPlFree_(&sCursorWork);
 }

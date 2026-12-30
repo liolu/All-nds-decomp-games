@@ -32,7 +32,7 @@ void *OS_GetInitArenaHi(s32 id) {
                     sysStackLo = (u32) SDK_SECTION_ARENA_DTCM_START;
                 }
             } else if ((s32) SDK_SYS_STACKSIZE < 0) {
-                sysStackLo = (u32) SDK_SECTION_ARENA_DTCM_START - (s32) SDK_SYS_STACKSIZE;
+                sysStackLo = SDK_SECTION_ARENA_DTCM_START - (s32) SDK_SYS_STACKSIZE;
             } else {
                 sysStackLo = irqStackLo - (s32) SDK_SYS_STACKSIZE;
             }

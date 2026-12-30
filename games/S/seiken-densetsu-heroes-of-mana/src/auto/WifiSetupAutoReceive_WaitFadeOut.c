@@ -1,19 +1,19 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK WifiSetupButtonBar_Close();                      /* extern */
-M2C_UNK WifiSetupApp_SetStateFunc(M2C_UNK *);             /* extern */
-M2C_UNK WifiSetupFade_Start(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-s32 WifiSetupFade_IsBusy(M2C_UNK);                   /* extern */
-extern u8 data_ov123_020dfb3c;
-extern M2C_UNK WifiSetupAutoReceive_End;
+s32 WifiSetupButtonBar_Close();
+s32 WifiSetupApp_SetStateFunc(s32 *);
+s32 WifiSetupFade_Start(s32, s32, s32, s32);
+s32 WifiSetupFade_IsBusy(s32);
+extern u8 sAutoReceiveNext;
+extern s32 WifiSetupAutoReceive_End;
 
 void WifiSetupAutoReceive_WaitFadeOut(void) {
     if (WifiSetupFade_IsBusy(1) != 0) {
         return;
     }
     WifiSetupButtonBar_Close();
-    if (data_ov123_020dfb3c == 0) {
+    if (sAutoReceiveNext == 0) {
         WifiSetupFade_Start(3, 1, 1, 8);
     }
     WifiSetupFade_Start(3, 0, 0x15, 8);

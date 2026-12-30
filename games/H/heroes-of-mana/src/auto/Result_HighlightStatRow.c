@@ -1,9 +1,9 @@
 #include "m2c.h"
 
-M2C_UNK Result_ResetRowPalettes();                      /* extern */
-M2C_UNK Result_SetRowPalette(M2C_UNK, s32, M2C_UNK, M2C_UNK); /* extern */
+s32 Result_ResetRowPalettes();
+s32 Result_SetRowPalette(s32, s32, s32, s32);
 
-void Result_HighlightStatRow(s32 arg0) {
+void Result_HighlightStatRow(s32 row) {
     Result_ResetRowPalettes();
-    Result_SetRowPalette(0, (arg0 * 3) + 6, 0x1F, 9);
+    Result_SetRowPalette(0, (row * 3) + 6, 0x1F, 9);
 }

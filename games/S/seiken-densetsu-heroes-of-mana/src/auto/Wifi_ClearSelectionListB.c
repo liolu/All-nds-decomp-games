@@ -1,20 +1,20 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-extern s32 data_ov122_0205f780;
+extern s32 sWifiList4;
 
 void Wifi_ClearSelectionListB(void) {
-    s32 *var_r3;
-    s32 temp_r1;
-    s32 var_r2;
+    s32 *entry;
+    s32 flags;
+    s32 i;
 
-    var_r3 = &data_ov122_0205f780;
-    var_r2 = 0;
+    entry = &sWifiList4;
+    i     = 0;
     do {
-        var_r2 += 1;
-        temp_r1 = *var_r3 & ~2;
-        *var_r3 = temp_r1;
-        *var_r3 = temp_r1 & ~4;
-        var_r3  = (void *) ((u8 *) (u8 *) var_r3 + 8);
-    } while (var_r2 < 0xC);
+        i += 1;
+        flags  = *entry & ~2;
+        *entry = flags;
+        *entry = flags & ~4;
+        entry  = (void *) ((u8 *) (u8 *) entry + 8);
+    } while (i < 0xC);
 }

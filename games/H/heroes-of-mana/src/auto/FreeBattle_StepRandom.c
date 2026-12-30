@@ -1,9 +1,14 @@
 #include "m2c.h"
 
-extern M2C_UNK data_ov120_020f5140;
+/* LCG state */
+typedef struct Random {
+    s32 value;
+    s32 multiplier;
+    s32 increment;
+} Random;
+
+extern Random data_ov120_020f5140;
 
 void FreeBattle_StepRandom(void) {
-    M2C_FIELD(&data_ov120_020f5140, s32 *, 0) =
-        (s32) ((M2C_FIELD(&data_ov120_020f5140, s32 *, 4) * M2C_FIELD(&data_ov120_020f5140, s32 *, 0)) +
-               M2C_FIELD(&data_ov120_020f5140, s32 *, 8));
+    data_ov120_020f5140.value = data_ov120_020f5140.multiplier * data_ov120_020f5140.value + data_ov120_020f5140.increment;
 }

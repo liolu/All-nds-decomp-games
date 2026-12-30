@@ -1,8 +1,8 @@
 #include "engine.h"
 #include "m2c.h"
 
-void GX_SetBankForSubBGExtPltt(M2C_UNK);
-void MI_WaitDma(M2C_UNK);
+void GX_SetBankForSubBGExtPltt(s32);
+void MI_WaitDma(s32);
 extern s32 GXi_DmaId;
 extern s32 sSubBGExtPltt;
 

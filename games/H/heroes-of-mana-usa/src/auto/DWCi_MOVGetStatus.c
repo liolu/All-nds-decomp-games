@@ -1,14 +1,13 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
+#include "ov123_state.h"
 
-extern void *data_ov123_020e46ec;
-
-void DWCi_MOVGetStatus(u8 *arg0, s8 *arg1) {
-    *arg0 = M2C_FIELD(data_ov123_020e46ec, u8 *, 0xA90);
-    if (M2C_FIELD(data_ov123_020e46ec, u8 *, 0xA90) != M2C_FIELD(data_ov123_020e46ec, u8 *, 0xA91)) {
-        *arg1 = 1;
+void DWCi_MOVGetStatus(u8 *stateOut, s8 *changedOut) {
+    *stateOut = sMoveWork->state;
+    if (sMoveWork->state != sMoveWork->unk_A91) {
+        *changedOut = 1;
     } else {
-        *arg1 = 0;
+        *changedOut = 0;
     }
-    M2C_FIELD(data_ov123_020e46ec, u8 *, 0xA91) = (u8) M2C_FIELD(data_ov123_020e46ec, u8 *, 0xA90);
+    sMoveWork->unk_A91 = (u8) sMoveWork->state;
 }

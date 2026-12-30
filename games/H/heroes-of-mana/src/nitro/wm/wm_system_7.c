@@ -3,9 +3,9 @@
 
 s32 WMi_CheckInitialized();
 
-extern M2C_UNK wmInitialized;
-M2C_UNK OS_DisableInterrupts(void);
-void OS_RestoreInterrupts(M2C_UNK);
+extern s32 wmInitialized;
+s32 OS_DisableInterrupts(void);
+void OS_RestoreInterrupts(s32);
 
 s32 WMi_GetStatusAddress(void) {
     if (WMi_CheckInitialized() != 0) {
@@ -15,29 +15,29 @@ s32 WMi_GetStatusAddress(void) {
 }
 
 s32 WM_GetAID(void) {
-    s32 temp_r0;
-    u16 var_r4;
+    s32 irqState;
+    u16 aid;
 
-    temp_r0 = OS_DisableInterrupts();
+    irqState = OS_DisableInterrupts();
     if (M2C_FIELD(&wmInitialized, void **, 4) != NULL) {
-        var_r4 = M2C_FIELD(M2C_FIELD(&wmInitialized, void **, 4), u16 *, 0x150);
+        aid = M2C_FIELD(M2C_FIELD(&wmInitialized, void **, 4), u16 *, 0x150);
     } else {
-        var_r4 = 0;
+        aid = 0;
     }
-    OS_RestoreInterrupts(temp_r0);
-    return (s32) var_r4;
+    OS_RestoreInterrupts(irqState);
+    return (s32) aid;
 }
 
 s32 WM_GetConnectedAIDs(void) {
-    s32 temp_r0;
-    s32 var_r4;
+    s32 irqState;
+    s32 aid;
 
-    temp_r0 = OS_DisableInterrupts();
+    irqState = OS_DisableInterrupts();
     if (M2C_FIELD(&wmInitialized, void **, 4) != NULL) {
-        var_r4 = M2C_FIELD(M2C_FIELD(&wmInitialized, void **, 4), s32 *, 0x14C);
+        aid = M2C_FIELD(M2C_FIELD(&wmInitialized, void **, 4), s32 *, 0x14C);
     } else {
-        var_r4 = 0;
+        aid = 0;
     }
-    OS_RestoreInterrupts(temp_r0);
-    return (s32) (u16) var_r4;
+    OS_RestoreInterrupts(irqState);
+    return (s32) (u16) aid;
 }

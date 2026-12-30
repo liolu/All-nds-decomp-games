@@ -1,9 +1,9 @@
 #include "m2c.h"
 
-M2C_UNK SBEngineHaltUpdates(s32);                   /* extern */
-M2C_UNK SBServerListDisconnect(s32);                   /* extern */
+s32 SBEngineHaltUpdates(s32);
+s32 SBServerListDisconnect(s32);
 
-void ServerBrowserHalt(s32 arg0) {
-    SBServerListDisconnect(arg0 + 0x4C);
-    SBEngineHaltUpdates(arg0);
+void ServerBrowserHalt(s32 sb) {
+    SBServerListDisconnect(sb + 0x4C);
+    SBEngineHaltUpdates(sb);
 }

@@ -1,48 +1,48 @@
 #include "m2c.h"
 
-M2C_UNK OS_FreeToHeap(M2C_UNK, M2C_UNK, s32);       /* extern */
-s32 OS_AllocFromHeap(M2C_UNK, M2C_UNK, M2C_UNK);       /* extern */
-M2C_UNK WifiSetup_DWC_StartUtility(s32, M2C_UNK, M2C_UNK); /* extern */
-u32 WifiSetup_GetLanguage();                          /* extern */
+s32 OS_FreeToHeap(s32, s32, s32);
+s32 OS_AllocFromHeap(s32, s32, s32);
+s32 WifiSetup_DWC_StartUtility(s32, s32, s32);
+u32 WifiSetup_GetLanguage();
 
 void WifiSetupPlatform_RunUtility(void) {
-    M2C_UNK var_r1;
-    M2C_UNK var_r2;
-    s32 temp_r4;
-    u32 temp_r0;
+    s32 language;
+    s32 region;
+    s32 work;
+    u32 systemLanguage;
 
-    temp_r4 = OS_AllocFromHeap(0, -1, 0x40000);
-    temp_r0 = WifiSetup_GetLanguage();
-    switch (temp_r0) {
+    work           = OS_AllocFromHeap(0, -1, 0x40000);
+    systemLanguage = WifiSetup_GetLanguage();
+    switch (systemLanguage) {
         case 0:
-            var_r1 = 0;
-            var_r2 = 0x10;
+            language = 0;
+            region   = 0x10;
             break;
         case 1:
-            var_r1 = 1;
-            var_r2 = 0;
+            language = 1;
+            region   = 0;
             break;
         case 2:
-            var_r1 = 2;
-            var_r2 = 0;
+            language = 2;
+            region   = 0;
             break;
         case 3:
-            var_r1 = 3;
-            var_r2 = 0;
+            language = 3;
+            region   = 0;
             break;
         case 4:
-            var_r1 = 4;
-            var_r2 = 0;
+            language = 4;
+            region   = 0;
             break;
         case 5:
-            var_r1 = 5;
-            var_r2 = 0;
+            language = 5;
+            region   = 0;
             break;
         default:
-            var_r1 = 0;
-            var_r2 = 0x10;
+            language = 0;
+            region   = 0x10;
             break;
     }
-    WifiSetup_DWC_StartUtility(temp_r4, var_r1, var_r2);
-    OS_FreeToHeap(0, -1, temp_r4);
+    WifiSetup_DWC_StartUtility(work, language, region);
+    OS_FreeToHeap(0, -1, work);
 }

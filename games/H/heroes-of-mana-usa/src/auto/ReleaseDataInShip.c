@@ -1,24 +1,6 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
-
-typedef struct E {
-    void *p;
-    void *q;
-} E;
-typedef struct Ship {
-    u8 p0[0x18];
-    void *a18;
-    void *a1c[3];
-    void *a28;
-    void *a2c;
-    u8 p30[0xC];
-    u8 c3c[4];
-    u8 c40[4];
-    void *a44;
-    u8 p48[0x308];
-    E e350[2];
-    void *a360;
-} Ship;
+#include "ov109_state.h"
 
 void OS_FreeToHeap(s32, s32, void *);
 void ReleaseUpUnit256Data(s32, s32);
@@ -32,7 +14,6 @@ void DeleteCommonIconInShip(void);
 void DeleteHelpInShip(void);
 void DeleteConfirmationInShip(void);
 void deleteComObj(void *);
-extern Ship *data_ov109_020ea320;
 
 void ReleaseDataInShip(void) {
     s32 i;
@@ -52,46 +33,46 @@ void ReleaseDataInShip(void) {
     DeleteCommonIconInShip();
     DeleteHelpInShip();
     DeleteConfirmationInShip();
-    if (data_ov109_020ea320->a18 != NULL) {
-        OS_FreeToHeap(0, -1, data_ov109_020ea320->a18);
-        data_ov109_020ea320->a18 = NULL;
+    if (((void *) gShipScreen->iconObjData) != NULL) {
+        OS_FreeToHeap(0, -1, ((void *) gShipScreen->iconObjData));
+        gShipScreen->iconObjData = NULL;
     }
     for (i = 0; i < 3; i++) {
-        if (data_ov109_020ea320->a1c[i] != NULL) {
-            OS_FreeToHeap(0, -1, data_ov109_020ea320->a1c[i]);
-            data_ov109_020ea320->a1c[i] = NULL;
+        if (gShipScreen->unk_1C[i] != NULL) {
+            OS_FreeToHeap(0, -1, gShipScreen->unk_1C[i]);
+            gShipScreen->unk_1C[i] = NULL;
         }
     }
-    if (data_ov109_020ea320->a28 != NULL) {
-        OS_FreeToHeap(0, -1, data_ov109_020ea320->a28);
-        data_ov109_020ea320->a28 = NULL;
+    if (gShipScreen->iconObjData2 != NULL) {
+        OS_FreeToHeap(0, -1, gShipScreen->iconObjData2);
+        gShipScreen->iconObjData2 = NULL;
     }
-    if (data_ov109_020ea320->a2c != NULL) {
-        OS_FreeToHeap(0, -1, data_ov109_020ea320->a2c);
-        data_ov109_020ea320->a2c = NULL;
+    if (gShipScreen->iconObjData3 != NULL) {
+        OS_FreeToHeap(0, -1, gShipScreen->iconObjData3);
+        gShipScreen->iconObjData3 = NULL;
     }
-    if (data_ov109_020ea320->a44 != NULL) {
-        OS_FreeToHeap(0, -1, data_ov109_020ea320->a44);
-        data_ov109_020ea320->a44 = NULL;
+    if (gShipScreen->touchIconData != NULL) {
+        OS_FreeToHeap(0, -1, gShipScreen->touchIconData);
+        gShipScreen->touchIconData = NULL;
     }
-    if (data_ov109_020ea320->e350[1].q != NULL) {
-        OS_FreeToHeap(0, -1, data_ov109_020ea320->e350[1].q);
-        data_ov109_020ea320->e350[1].q = NULL;
+    if (gShipScreen->mapBufferA_arr[1].unk_4 != NULL) {
+        OS_FreeToHeap(0, -1, gShipScreen->mapBufferA_arr[1].unk_4);
+        gShipScreen->mapBufferA_arr[1].unk_4 = NULL;
     }
-    if (data_ov109_020ea320->a360 != NULL) {
-        OS_FreeToHeap(0, -1, data_ov109_020ea320->a360);
-        data_ov109_020ea320->a360 = NULL;
+    if (gShipScreen->boardPaletteSel != NULL) {
+        OS_FreeToHeap(0, -1, gShipScreen->boardPaletteSel);
+        gShipScreen->boardPaletteSel = NULL;
     }
     for (i = 0; i < 2; i++) {
-        if (data_ov109_020ea320->e350[i].p != NULL) {
-            OS_FreeToHeap(0, -1, data_ov109_020ea320->e350[i].p);
-            data_ov109_020ea320->e350[i].p = NULL;
+        if (gShipScreen->mapBufferA_arr[i].unk_0 != NULL) {
+            OS_FreeToHeap(0, -1, gShipScreen->mapBufferA_arr[i].unk_0);
+            gShipScreen->mapBufferA_arr[i].unk_0 = NULL;
         }
     }
-    deleteComObj(data_ov109_020ea320->c3c);
-    deleteComObj(data_ov109_020ea320->c40);
-    if (data_ov109_020ea320 != NULL) {
-        OS_FreeToHeap(0, -1, data_ov109_020ea320);
-        data_ov109_020ea320 = NULL;
+    deleteComObj(gShipScreen->icons_arr);
+    deleteComObj(gShipScreen->touchIcons);
+    if (gShipScreen != NULL) {
+        OS_FreeToHeap(0, -1, gShipScreen);
+        gShipScreen = NULL;
     }
 }

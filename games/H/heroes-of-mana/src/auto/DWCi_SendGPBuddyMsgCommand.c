@@ -1,6 +1,6 @@
-extern char data_ov123_020dd404[];
-extern char data_ov123_020dd40c[];
-extern char data_ov123_020dd414[];
+extern char kDwcMatchMsgFormat[];
+extern char kDwcMatchMsgName[];
+extern char kDwcMatchMsgType[];
 int OS_SNPrintf(char *, int, char *, char *, ...);
 int strlen(char *);
 void MI_CpuCopy8(void *, void *, int);
@@ -10,7 +10,7 @@ void DWCi_SendGPBuddyMsgCommand(int a, int c, int b, char *s) {
     int len;
     char *p;
     int n;
-    len            = OS_SNPrintf(buf, 0x200, data_ov123_020dd404, data_ov123_020dd40c, 3, data_ov123_020dd414);
+    len            = OS_SNPrintf(buf, 0x200, kDwcMatchMsgFormat, kDwcMatchMsgName, 3, kDwcMatchMsgType);
     buf[len]       = c;
     (buf + 1)[len] = 0;
     p              = buf + 1 + len;

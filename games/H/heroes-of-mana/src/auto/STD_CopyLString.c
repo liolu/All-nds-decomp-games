@@ -1,21 +1,21 @@
 #include "m2c.h"
 
-void STD_CopyLString(s32 arg0, s8 *arg1, s32 arg2) {
-    s32 temp_r3;
-    s32 var_ip;
-    s8 *var_r1;
+void STD_CopyLString(s32 dst, s8 *src, s32 size) {
+    s32 maxLen;
+    s32 i;
+    s8 *srcPtr;
 
-    var_r1  = arg1;
-    temp_r3 = arg2 - 1;
-    var_ip  = 0;
-    if (temp_r3 > 0) {
+    srcPtr = src;
+    maxLen = size - 1;
+    i      = 0;
+    if (maxLen > 0) {
         do {
-            *(s8 *) (arg0 + var_ip) = *var_r1;
-            var_ip += 1;
-            if (*var_r1 != 0) {
-                var_r1 += 1;
+            *(s8 *) (dst + i) = *srcPtr;
+            i += 1;
+            if (*srcPtr != 0) {
+                srcPtr += 1;
             }
-        } while (var_ip < temp_r3);
+        } while (i < maxLen);
     }
-    *(s8 *) (arg0 + var_ip) = 0;
+    *(s8 *) (dst + i) = 0;
 }

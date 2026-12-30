@@ -1,42 +1,27 @@
 /* compiler: 2.0/sp1p5 -profile */
-/* near start: 2 diffs with profile "2.0/sp1p5 -profile" */
+#include "game_state.h"
 #include "m2c.h"
 
-typedef struct A {
-    s32 a;
-    s32 b;
-    s32 c;
-} A;
-typedef struct P {
-    u8 pad[0x10];
-    s32 v;
-} P;
-typedef struct O {
-    u32 w0;
-    u32 w4;
-    u8 pad[8];
-    P *p;
-    u8 pad2[0xe2];
-    s16 f6;
-    s16 f8;
-    s16 fa;
-    u16 fc;
-} O;
-void getAnimation(s32, s32, s32, A *);
+typedef struct AnimeFrameData {
+    s32 wait;
+    s32 pictureNo;
+    s32 unk_8;
+} AnimeFrameData;
+void getAnimation(s32, s32, s32, AnimeFrameData *);
 
-void ChgObjAnimeDirect(O *o, s32 id) {
-    A a;
-    o->f6 = 0;
-    getAnimation(o->p->v, id, o->f6, &a);
-    o->f8 = a.b;
-    o->fa = a.a;
-    if (o->fc != a.c) {
-        o->fc = a.c;
-        o->w0 |= 0x80;
+void ChgObjAnimeDirect(Unit *unit, s32 animNo) {
+    AnimeFrameData frame;
+    unit->animFrame = 0;
+    getAnimation((s32) unit->pattern->animData, animNo, unit->animFrame, &frame);
+    unit->unk_F8    = frame.pictureNo;
+    unit->animTimer = frame.wait;
+    if (unit->unk_FC != frame.unk_8) {
+        unit->unk_FC = frame.unk_8;
+        unit->bits_0 |= 0x80;
     }
-    o->w0 &= ~0x80000000;
-    o->w0 &= ~0x40000000;
-    o->w0 &= ~4;
-    o->w4 &= ~1;
-    o->w4 |= 1;
+    unit->bits_0 &= ~0x80000000;
+    unit->bits_0 &= ~0x40000000;
+    unit->bits_0 &= ~4;
+    unit->bits_4 &= ~1;
+    unit->bits_4 |= 1;
 }

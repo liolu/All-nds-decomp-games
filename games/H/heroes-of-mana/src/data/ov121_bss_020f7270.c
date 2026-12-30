@@ -1,4 +1,4 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-u32 data_ov121_020f7270[16];
+u32 sWirelessSettingTextSprites3[16];

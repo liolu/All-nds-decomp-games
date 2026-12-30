@@ -1,48 +1,14 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-typedef struct Trs {
-    u32 a : 5;
-    u32 b : 8;
-    u32 c : 8;
-    u32 d : 1;
+typedef struct TrsHitMark {
+    u32 type : 5;
+    u32 unitNo : 8;
+    u32 markType : 8;
+    u32 weakSound : 1;
     u32 e : 10;
-} Trs;
-
-typedef struct Obj {
-    u32 pa0 : 6;
-    u32 b6 : 1;
-    u32 pb0 : 25;
-    u8 pad4[4];
-    u32 pa8 : 29;
-    u32 b29 : 1;
-    u32 pb8 : 2;
-    u8 padc[0x2c];
-    u8 id;
-    u8 pad39[7];
-    s32 x;
-    s32 y;
-    s32 z;
-    s32 w;
-    u8 pad50[0x3a];
-    u16 a;
-    u16 pad8c;
-    s16 b;
-} Obj;
-typedef struct Glob {
-    u8 pad0[4];
-    u32 pa4 : 16;
-    u32 b16 : 1;
-    u32 pb4 : 15;
-    u8 pad8[8];
-    u32 pa10 : 28;
-    u32 b28 : 1;
-    u32 b29 : 1;
-    u32 pb10 : 2;
-    u8 pad14[0x1cc];
-    s32 rotB;
-    s32 rotA;
-} Glob;
+} TrsHitMark;
 
 void DeleteMap_ObjectOneByIDandOpt(s32, s32);
 s32 GetRnd(void);
@@ -52,56 +18,57 @@ void SetOneHitMarkWork(s32, void *, s32);
 void SetTrsDataForEtc(void *, s32);
 void MTX_RotX33_(void *, s32, s32);
 void MTX_RotY33_(void *, s32, s32);
-extern s16 data_02032b88;
-extern Glob *data_ov000_0204d468;
+extern s16 FX_SinCosTable_;
 extern u16 data_ov003_020a3ad4[];
 
-void PutOneHITmark(Obj *o, s32 idx, s32 flag) {
-    s32 out[3];
-    s32 v[3];
-    s32 tmp[3];
-    s32 m[9];
-    Trs t;
-    s32 i;
+void PutOneHITmark(Unit *unit, s32 markType, s32 weakSound) {
+    s32 position[3];
+    s32 offset[3];
+    s32 rotated[3];
+    s32 mtx[9];
+    TrsHitMark trs;
+    s32 angleIndex;
 
-    if (data_ov000_0204d468->b29 && !data_ov000_0204d468->b28) {
-        t.a = 7;
-        t.b = o->id;
-        t.c = idx;
-        t.d = flag;
-        SetTrsDataForEtc(&t, 4);
+    if (gBattle->isMultiplayer && !gBattle->isChild) {
+        trs.type      = 7;
+        trs.unitNo    = unit->unitNo;
+        trs.markType  = markType;
+        trs.weakSound = weakSound;
+        SetTrsDataForEtc(&trs, 4);
     }
-    if (flag == 0) {
-        Ring_SoundEffect(data_ov003_020a3ad4[idx]);
+    if (weakSound == 0) {
+        Ring_SoundEffect(data_ov003_020a3ad4[markType]);
     } else {
         Ring_SoundEffect(0x23c);
     }
-    if (o->b6 && !data_ov000_0204d468->b16) {
-        if (!o->b29) {
-            DeleteMap_ObjectOneByIDandOpt(4, o->id);
+    if (unit->visible && !gBattle->unk_4_16) {
+        if (!unit->isShip) {
+            DeleteMap_ObjectOneByIDandOpt(4, unit->unitNo);
         }
-        v[0] = 0;
-        v[2] = (o->b - (o->a >> 1)) * 0x2aa;
-        if (o->b29) {
-            v[0] += ((GetRnd() & 0x1f) - 0x10) * 0x2aa;
-            v[2] += ((GetRnd() & 0x1f) - 0x10) * 0x2aa;
-            v[1] = 0x4e20;
+        offset[0] = 0;
+        offset[2] = (unit->drawOffsetY - (unit->texHeight_u16 >> 1)) * 0x2aa;
+        if (unit->isShip) {
+            offset[0] += ((GetRnd() & 0x1f) - 0x10) * 0x2aa;
+            offset[2] += ((GetRnd() & 0x1f) - 0x10) * 0x2aa;
+            offset[1] = 0x4e20;
         } else {
-            v[0] += ((GetRnd() & 7) - 4) * 0x2aa;
-            v[2] += ((GetRnd() & 7) - 4) * 0x2aa;
-            v[1] = 1000;
+            offset[0] += ((GetRnd() & 7) - 4) * 0x2aa;
+            offset[2] += ((GetRnd() & 7) - 4) * 0x2aa;
+            offset[1] = 1000;
         }
-        i = (u16) ((-data_ov000_0204d468->rotA << 16) / 1200) >> 4;
-        i *= 2;
-        MTX_RotX33_(m, *(s16 *) ((u8 *) &data_02032b88 + i * 2), *(s16 *) ((u8 *) &data_02032b88 + (i + 1) * 2));
-        MTX_MultVec33(v, m, tmp);
-        i = (u16) ((-data_ov000_0204d468->rotB << 16) / 1200) >> 4;
-        i *= 2;
-        MTX_RotY33_(m, *(s16 *) ((u8 *) &data_02032b88 + i * 2), *(s16 *) ((u8 *) &data_02032b88 + (i + 1) * 2));
-        MTX_MultVec33(tmp, m, v);
-        out[0] = o->x + v[0];
-        out[1] = v[1] + (o->y + o->w);
-        out[2] = o->z + v[2];
-        SetOneHitMarkWork(idx, out, o->id);
+        angleIndex = (u16) ((-gBattle->cameraPitch << 16) / 1200) >> 4;
+        angleIndex *= 2;
+        MTX_RotX33_(mtx, *(s16 *) ((u8 *) &FX_SinCosTable_ + angleIndex * 2),
+                    *(s16 *) ((u8 *) &FX_SinCosTable_ + (angleIndex + 1) * 2));
+        MTX_MultVec33(offset, mtx, rotated);
+        angleIndex = (u16) ((-gBattle->cameraYaw << 16) / 1200) >> 4;
+        angleIndex *= 2;
+        MTX_RotY33_(mtx, *(s16 *) ((u8 *) &FX_SinCosTable_ + angleIndex * 2),
+                    *(s16 *) ((u8 *) &FX_SinCosTable_ + (angleIndex + 1) * 2));
+        MTX_MultVec33(rotated, mtx, offset);
+        position[0] = unit->posX + offset[0];
+        position[1] = offset[1] + (unit->posY + unit->height);
+        position[2] = unit->posZ + offset[2];
+        SetOneHitMarkWork(markType, position, unit->unitNo);
     }
 }

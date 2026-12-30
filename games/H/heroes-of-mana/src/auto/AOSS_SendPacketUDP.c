@@ -8,7 +8,7 @@ typedef struct {
     s32 w;
 } Pk;
 
-extern u8 data_ov123_020e20cc[];
+extern u8 sAossContext[];
 
 s16 AOSS_Htons(s32 v);
 s32 AOSS_Htonl(s32 v);
@@ -21,8 +21,8 @@ void AOSS_SendPacketUDP(s32 a, s32 b, s32 c, s32 d) {
     AOSS_Memset(&p, 0, 8);
     p.b1 = 2;
     p.h  = AOSS_Htons(0x5790);
-    p.w  = AOSS_Htonl(*(s32 *) (data_ov123_020e20cc + 0x10));
-    if (c == 0xFF || *(s8 *) (data_ov123_020e20cc + 0x18) == 0) {
+    p.w  = AOSS_Htonl(*(s32 *) (sAossContext + 0x10));
+    if (c == 0xFF || *(s8 *) (sAossContext + 0x18) == 0) {
         p.w = -1;
     }
     AOSS_Sendto(d, a, b, 0, &p, 8);

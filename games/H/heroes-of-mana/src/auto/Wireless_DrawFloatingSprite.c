@@ -1,24 +1,11 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
+#include "ov121_state.h"
 
-typedef struct {
-    u32 count : 31;
-    u32 stopped : 1;
-    u32 x : 16;
-    u32 y : 16;
-    u32 dx : 16;
-    u32 dy : 16;
-} Sway;
+extern WirelessPlayers sWirelessPlayers;
 
-typedef struct {
-    u8 unk_0[0x2D8];
-    Sway sway[9];
-} St121;
-
-extern St121 data_ov121_020f5d60;
-
-extern s16 data_ov121_020f59e4[];
-extern s16 data_02030644[][2];
+extern s16 gWirelessFloatSpriteTable[];
+extern s16 FX_SinCosTable_[][2];
 
 u32 Wireless_GetOwnRecordNibble(void);
 void Wireless_DrawSprite(s32 x, s32 y, s32 id, s32 prio);
@@ -35,29 +22,29 @@ void Wireless_DrawFloatingSprite(s32 i) {
     s32 dy;
     int pos = i * 3;
 
-    if (data_ov121_020f59e4[pos + 2] > (s32) Wireless_GetOwnRecordNibble()) {
+    if (gWirelessFloatSpriteTable[pos + 2] > (s32) Wireless_GetOwnRecordNibble()) {
         return;
     }
-    x = data_ov121_020f59e4[pos];
-    y = data_ov121_020f59e4[pos + 1];
-    if (data_ov121_020f5d60.sway[i].stopped) {
+    x = gWirelessFloatSpriteTable[pos];
+    y = gWirelessFloatSpriteTable[pos + 1];
+    if (sWirelessPlayers.sway[i].stopped) {
         id    = 0x59;
         count = 0;
     } else {
-        count                             = data_ov121_020f5d60.sway[i].count;
-        data_ov121_020f5d60.sway[i].count = count + 1;
-        id                                = 0x58;
-        if (data_ov121_020f5d60.sway[i].count >= 0x6C) {
-            data_ov121_020f5d60.sway[i].stopped = 1;
+        count                          = sWirelessPlayers.sway[i].count;
+        sWirelessPlayers.sway[i].count = count + 1;
+        id                             = 0x58;
+        if (sWirelessPlayers.sway[i].count >= 0x6C) {
+            sWirelessPlayers.sway[i].stopped = 1;
         }
     }
-    ax = data_ov121_020f5d60.sway[i].x;
-    ay = data_ov121_020f5d60.sway[i].y;
-    dx = data_02030644[ay >> 4][0] << 4;
-    dy = data_02030644[ax >> 4][0] << 3;
-    data_ov121_020f5d60.sway[i].y += data_ov121_020f5d60.sway[i].dx;
-    data_ov121_020f5d60.sway[i].x += data_ov121_020f5d60.sway[i].dy;
-    if (data_ov121_020f5d60.sway[i].y > 0x4000 && data_ov121_020f5d60.sway[i].y < 0xC000) {
+    ax = sWirelessPlayers.sway[i].phaseX;
+    ay = sWirelessPlayers.sway[i].phaseY;
+    dx = FX_SinCosTable_[ay >> 4][0] << 4;
+    dy = FX_SinCosTable_[ax >> 4][0] << 3;
+    sWirelessPlayers.sway[i].phaseY += sWirelessPlayers.sway[i].speedY;
+    sWirelessPlayers.sway[i].phaseX += sWirelessPlayers.sway[i].speedX;
+    if (sWirelessPlayers.sway[i].phaseY > 0x4000 && sWirelessPlayers.sway[i].phaseY < 0xC000) {
         Wireless_DrawSprite(x + (dx >> 12), y + (dy >> 12), 0x57, 2);
         Wireless_DrawSpriteAtTime(x, y, id, 2, count);
     } else {

@@ -1,87 +1,87 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-struct VB {
+struct VirtualObject {
     virtual void f0();
     virtual void f1();
-    virtual s32 f2();
+    virtual s32 GetClassId();
     virtual void f3();
     virtual void f4();
     virtual void f5();
-    virtual void *f6();
+    virtual void *CreatePlayer();
 };
 
-struct Item : VB {
-    s32 pad[5];
-    s32 v18;
+struct ColorEvent : VirtualObject {
+    s32 unk_04[5];
+    s32 unit;
 };
 
-struct Lst {
+struct EventList {
     s32 pad;
     volatile s32 n;
-    Item **items;
+    ColorEvent **items;
 };
 
-static inline Item **LstAt(Lst *l, s32 i) {
-    if (i >= 0 && i < l->n) {
-        return &l->items[i];
+static inline ColorEvent **EventAt(EventList *list, s32 i) {
+    if (i >= 0 && i < list->n) {
+        return &list->items[i];
     }
-    return &l->items[0];
+    return &list->items[0];
 }
 
-struct Self : VB {
-    s32 pad4[4];
-    s32 a14;
-    s32 v18;
-    void *o1c;
-    s32 v20;
+struct ColorEventSelf : VirtualObject {
+    s32 unk_04[4];
+    s32 data;
+    s32 unit;
+    void *colorPlayer;
+    s32 active;
 };
 
 extern "C" {
-void SceneEvent_Construct(Self *self, s32 a1, s32 a2, s32 a3, s32 a4);
-void UnitSelector_Set(s32 *out, s32 a);
-s32 UnitSelector_Resolve(s32 *p, s32 a, s32 b);
-s32 UnitColorData_GetUnitSelector(s32 a);
-VB *UnitColorData_GetColorCurve(s32 a);
-s32 BattleScene_GetMainUnit(s32 a);
-s32 BattleScene_GetUnitList(s32 a);
-Lst *BattleScene_GetActiveEventList(s32 a);
+void SceneEvent_Construct(ColorEventSelf *self, s32 data, s32 scene, s32 flag, s32 eventArg);
+void UnitSelector_Set(s32 *out, s32 mainUnit);
+s32 UnitSelector_Resolve(s32 *p, s32 mainUnit, s32 b);
+s32 UnitColorData_GetUnitSelector(s32 mainUnit);
+VirtualObject *UnitColorData_GetColorCurve(s32 mainUnit);
+s32 BattleScene_GetMainUnit(s32 mainUnit);
+s32 BattleScene_GetUnitList(s32 mainUnit);
+EventList *BattleScene_GetActiveEventList(s32 mainUnit);
 void *MSL_OperatorNew(u32 n);
-extern char data_ov004_020cf284[];
-extern char data_ov004_020ce7e4[];
-Self *UnitColorEvent_Construct(Self *self, s32 a1, s32 a2, s32 a3, s32 a4);
+extern char gUnitColorEventVtable[];
+extern char gNullColorPlayerVtable[];
+ColorEventSelf *UnitColorEvent_Construct(ColorEventSelf *self, s32 data, s32 scene, s32 flag, s32 eventArg);
 }
 
-Self *UnitColorEvent_Construct(Self *self, s32 a1, s32 a2, s32 a3, s32 a4) {
-    s32 tmp;
-    s32 a;
-    Lst *lst;
+ColorEventSelf *UnitColorEvent_Construct(ColorEventSelf *self, s32 data, s32 scene, s32 flag, s32 eventArg) {
+    s32 selectorRef;
+    s32 mainUnit;
+    EventList *list;
     s32 i;
-    void *o;
-    Item *it;
+    void *player;
+    ColorEvent *other;
 
-    SceneEvent_Construct(self, a1, a2, a3, a4);
-    *(char **) self = data_ov004_020cf284;
-    self->a14       = a1;
-    UnitSelector_Set(&tmp, UnitColorData_GetUnitSelector(a1));
-    a         = BattleScene_GetMainUnit(a2);
-    self->v18 = UnitSelector_Resolve(&tmp, a, BattleScene_GetUnitList(a2));
-    if (UnitColorData_GetColorCurve(a1) != 0) {
-        o = UnitColorData_GetColorCurve(a1)->f6();
+    SceneEvent_Construct(self, data, scene, flag, eventArg);
+    *(char **) self = gUnitColorEventVtable;
+    self->data      = data;
+    UnitSelector_Set(&selectorRef, UnitColorData_GetUnitSelector(data));
+    mainUnit   = BattleScene_GetMainUnit(scene);
+    self->unit = UnitSelector_Resolve(&selectorRef, mainUnit, BattleScene_GetUnitList(scene));
+    if (UnitColorData_GetColorCurve(data) != 0) {
+        player = UnitColorData_GetColorCurve(data)->CreatePlayer();
     } else {
-        o = MSL_OperatorNew(4);
-        if (o != 0) {
-            *(char **) o = data_ov004_020ce7e4;
+        player = MSL_OperatorNew(4);
+        if (player != 0) {
+            *(char **) player = gNullColorPlayerVtable;
         }
     }
-    self->o1c = o;
-    self->v20 = 1;
-    lst       = BattleScene_GetActiveEventList(a2);
-    for (i = 0; i < lst->n; i++) {
-        if ((*LstAt(lst, i))->f2() == self->f2()) {
-            it = *LstAt(lst, i);
-            if (it->v18 == self->v18) {
-                (*LstAt(lst, i))->v18 = 0;
+    self->colorPlayer = player;
+    self->active      = 1;
+    list              = BattleScene_GetActiveEventList(scene);
+    for (i = 0; i < list->n; i++) {
+        if ((*EventAt(list, i))->GetClassId() == self->GetClassId()) {
+            other = *EventAt(list, i);
+            if (other->unit == self->unit) {
+                (*EventAt(list, i))->unit = 0;
             }
         }
     }

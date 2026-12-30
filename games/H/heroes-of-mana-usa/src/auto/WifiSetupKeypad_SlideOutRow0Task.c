@@ -1,24 +1,19 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
-
-typedef struct {
-    u8 pad[0x10];
-    u32 *unk10;
-} A;
+#include "ov123_state.h"
 
 void WifiSetupKeypad_SetRowY(s32, s32);
-void WifiSetupTask_SetFunc(void *, M2C_UNK *);
-extern A *data_ov123_020e45a0;
-extern M2C_UNK WifiSetupKeypad_DestroyTask;
+void WifiSetupTask_SetFunc(void *, s32 *);
+extern s32 WifiSetupKeypad_DestroyTask;
 
-void WifiSetupKeypad_SlideOutRow0Task(void *arg0) {
+void WifiSetupKeypad_SlideOutRow0Task(void *task) {
     u32 *p;
     u8 buf[8];
     s32 t;
 
-    p                  = ((A *) data_ov123_020e45a0)->unk10;
-    *(s32 *) buf       = (s32) ((*p & 0x01FF0000) >> 0x10);
-    t                  = (s32) (*p & 0xFF);
+    p                  = ((KeypadWork *) sKeypad)->row0Oams_ptr;
+    *(s32 *) buf       = (*p & 0x01FF0000) >> 0x10;
+    t                  = *p & 0xFF;
     *(s32 *) (buf + 4) = t;
     t += 0xC;
     *(s32 *) (buf + 4) = t;
@@ -26,5 +21,5 @@ void WifiSetupKeypad_SlideOutRow0Task(void *arg0) {
     if (*(s32 *) (buf + 4) < 0xC0) {
         return;
     }
-    WifiSetupTask_SetFunc(arg0, &WifiSetupKeypad_DestroyTask);
+    WifiSetupTask_SetFunc(task, &WifiSetupKeypad_DestroyTask);
 }

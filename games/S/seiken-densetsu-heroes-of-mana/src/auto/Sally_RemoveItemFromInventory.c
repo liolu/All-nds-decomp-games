@@ -1,28 +1,23 @@
 #include "m2c.h"
+#include "ov112_state.h"
 
-typedef struct {
-    u32 flag : 1;
-    u32 count : 15;
-    u32 id : 16;
-} Slot;
-
-extern Slot data_ov112_020e7f04[];
+extern SallyInventoryEntry sSallyInventory[];
 
 void Sally_RemoveItemFromInventory(u32 id) {
-    Slot *p;
+    SallyInventoryEntry *p;
     s32 i;
 
     if (id == 0) {
         return;
     }
-    p = data_ov112_020e7f04;
+    p = sSallyInventory;
     for (i = 0; i < 0x102; i++, p++) {
         if (id == p->id) {
-            if (data_ov112_020e7f04[i].count != 1) {
-                data_ov112_020e7f04[i].count--;
+            if (sSallyInventory[i].count != 1) {
+                sSallyInventory[i].count--;
             } else {
-                data_ov112_020e7f04[i].id    = 0;
-                data_ov112_020e7f04[i].count = 0;
+                sSallyInventory[i].id    = 0;
+                sSallyInventory[i].count = 0;
             }
             return;
         }

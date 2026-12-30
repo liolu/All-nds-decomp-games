@@ -1,12 +1,12 @@
 /* compiler: 1.2/sp2p3 -thumb */
 #include "m2c.h"
 
-M2C_UNK WifiSetup_FillStatus(M2C_UNK *);             /* extern */
-extern M2C_UNK (*data_ov123_020de56c)(M2C_UNK *);
+s32 WifiSetup_FillStatus(s32 *);
+extern s32 (*data_ov123_020de56c)(s32 *);
 
 void WifiSetup_NotifyState(void) {
-    u8 sp0[8];
+    u8 status[8];
 
-    WifiSetup_FillStatus((void *) sp0);
-    data_ov123_020de56c((void *) sp0);
+    WifiSetup_FillStatus((void *) status);
+    data_ov123_020de56c((void *) status);
 }

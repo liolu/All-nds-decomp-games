@@ -23,8 +23,8 @@ typedef struct {
     s32 f644;
 } G;
 
-extern G *data_ov123_020dcc20;
-extern s32 data_ov123_020dcc28[];
+extern G *stpDwcCnt;
+extern s32 sGt2Connections[];
 extern u8 data_ov123_020d8bd8;
 
 u8 *gt2GetConnectionData(s32);
@@ -43,7 +43,7 @@ s32 DWCi_ProcessMatchClosing(s32, s32, s32);
 void DWCi_ClearQR2Key(void);
 void DWCi_ResetTransportChannel(u8);
 
-void DWCi_GT2ClosedCallback(s32 arg0, u32 arg1) {
+void DWCi_GT2ClosedCallback(s32 connection, u32 reason) {
     s32 r10;
     u8 r8;
     s32 r7;
@@ -58,7 +58,7 @@ void DWCi_GT2ClosedCallback(s32 arg0, u32 arg1) {
     if (DWCi_IsShutdownMatch() != 0) {
         return;
     }
-    switch (arg1) {
+    switch (reason) {
         case 0:
         case 1:
             r4 = 0;
@@ -74,26 +74,26 @@ void DWCi_GT2ClosedCallback(s32 arg0, u32 arg1) {
             break;
     }
     if (r4 == 0) {
-        obj = gt2GetConnectionData(arg0);
+        obj = gt2GetConnectionData(connection);
         if (obj == 0) {
             return;
         }
         r8 = obj[1];
         r5 = 1;
-        if (!(data_ov123_020dcc20->f644 & (1 << r8))) {
+        if (!(stpDwcCnt->f644 & (1 << r8))) {
             r5 = 0;
         }
         DWCi_ResetTransportChannel(r8);
-        if ((data_ov123_020dcc20->f369 == 2 && arg1 == 0) || (data_ov123_020dcc20->f369 == 3 && r8 == 0)) {
+        if ((stpDwcCnt->f369 == 2 && reason == 0) || (stpDwcCnt->f369 == 3 && r8 == 0)) {
             r10 = 1;
         }
-        r7                          = DWCi_DeleteAID(r8);
-        data_ov123_020dcc28[obj[0]] = 0;
-        data_ov123_020dcc20->f361   = data_ov123_020dcc20->f361 - 1;
-        data_ov123_020dcc20->f368   = data_ov123_020dcc20->f368 - 1;
+        r7                      = DWCi_DeleteAID(r8);
+        sGt2Connections[obj[0]] = 0;
+        stpDwcCnt->f361 -= 1;
+        stpDwcCnt->f368 -= 1;
     }
-    if (data_ov123_020dcc20->f2d == 0 && data_ov123_020dcc20->f24 == 6 && r5 == 0) {
-        if (data_ov123_020dcc20->f369 != 2) {
+    if (stpDwcCnt->f2d == 0 && stpDwcCnt->f24 == 6 && r5 == 0) {
+        if (stpDwcCnt->f369 != 2) {
             return;
         }
         if (r4 != 0) {
@@ -110,41 +110,41 @@ void DWCi_GT2ClosedCallback(s32 arg0, u32 arg1) {
         DWCi_SetError(r4, r6);
         return;
     }
-    if (data_ov123_020dcc20->f2d == 0 && (data_ov123_020dcc20->f369 == 2 || data_ov123_020dcc20->f369 == 3)) {
-        u8 t   = data_ov123_020dcc20->f361;
+    if (stpDwcCnt->f2d == 0 && (stpDwcCnt->f369 == 2 || stpDwcCnt->f369 == 3)) {
+        u8 t   = stpDwcCnt->f361;
         s32 t2 = t + 2;
-        if (data_ov123_020dcc20->f448[t2] != 0) {
-            data_ov123_020dcc20->f624[t + 1] = data_ov123_020dcc20->f624[t2];
-            t                                = data_ov123_020dcc20->f361;
+        if (stpDwcCnt->f448[t2] != 0) {
+            stpDwcCnt->f624[t + 1] = stpDwcCnt->f624[t2];
+            t                      = stpDwcCnt->f361;
             DWCi_DeleteHostByIndex(t + 1, t + 3);
         }
     }
-    if (data_ov123_020dcc20->f369 == 2) {
-        if (data_ov123_020dcc20->f2d == 0) {
+    if (stpDwcCnt->f369 == 2) {
+        if (stpDwcCnt->f2d == 0) {
             DWCi_SetMatchStatusString();
-        } else if (data_ov123_020dcc20->f361 == 0) {
+        } else if (stpDwcCnt->f361 == 0) {
             DWCi_SetGPStatus(1, &data_ov123_020d8bd8, 0);
         }
-    } else if (data_ov123_020dcc20->f361 == 0) {
+    } else if (stpDwcCnt->f361 == 0) {
         DWCi_SetGPStatus(1, &data_ov123_020d8bd8, 0);
     }
-    if (data_ov123_020dcc20->f369 == 0 || data_ov123_020dcc20->f369 == 1) {
-        data_ov123_020dcc20->f36a = data_ov123_020dcc20->f368;
-        qr2_send_statechanged(data_ov123_020dcc20->f364);
+    if (stpDwcCnt->f369 == 0 || stpDwcCnt->f369 == 1) {
+        stpDwcCnt->f36a = stpDwcCnt->f368;
+        qr2_send_statechanged(stpDwcCnt->f364);
     }
-    g = data_ov123_020dcc20;
+    g = stpDwcCnt;
     if (g->f90 != 0 && r5 != 0) {
-        if (arg1 == 0) {
+        if (reason == 0) {
             r5 = 1;
         } else {
             r5 = 0;
         }
-        data_ov123_020dcc20->f90(r4, r5, r10, r8, DWCi_GetFriendListIndex(r7), g->f94);
+        stpDwcCnt->f90(r4, r5, r10, r8, DWCi_GetFriendListIndex(r7), g->f94);
     }
-    if (data_ov123_020dcc20->f2d == 0 && data_ov123_020dcc20->f369 == 2) {
+    if (stpDwcCnt->f2d == 0 && stpDwcCnt->f369 == 2) {
         return;
     }
-    if (data_ov123_020dcc20->f361 != 0) {
+    if (stpDwcCnt->f361 != 0) {
         return;
     }
     NNFreeNegotiateList();

@@ -1,59 +1,12 @@
 /* compiler: 2.0/sp1p5 */
+#include "game_state.h"
 #include "m2c.h"
 
 /* unit slot, 0x34 bytes, 0x58 of them */
-typedef struct {
-    u32 used : 1;
-    u32 unk_0_1 : 1;
-    u32 charNo : 9;
-    u32 unk_0_11 : 8;
-    u32 unk_0_19 : 12;
-    u32 unk_0_31 : 1;
-    u32 kuni : 4;
-    u32 unk_4_4 : 2;
-    u32 size : 2;
-    u32 unk_4_8 : 8;
-    u32 unk_4_16 : 16;
-    u32 unk_8_0 : 4;
-    u32 hp : 9;
-    u32 unk_8_13 : 19;
-    u8 pos[3];
-    u8 unk_F;
-    u16 unk_10;
-    u16 unk_12;
-    u16 unk_14[2];
-    u8 unk_18[0x1c];
-} Unit;
 
 /* unit parameters by character number, 0x20 bytes */
-typedef struct {
-    u8 unk_0[8];
-    u32 unk_8_0 : 1;
-    u32 hp : 9;
-    u32 unk_8_10 : 14;
-    u32 unk_8_24 : 8;
-    u16 unk_C;
-    u16 unk_E;
-    u16 unk_10[2];
-    u8 unk_14[0xc];
-} UnitParam;
 
 /* one side of the battle, 0x2d0 bytes */
-typedef struct {
-    u8 unk_0[0x264];
-    u16 units[0x25];
-    u16 ship;
-    u8 unk_2B0[0x20];
-} Kuni;
-
-typedef struct {
-    s32 unk_0;
-    UnitParam *params;
-    u8 unk_8[0x18];
-    u32 charMax;
-    Unit *units;
-    Kuni *kuni;
-} Game;
 
 /* placement file: a header, then one entry per unit */
 typedef struct {
@@ -70,22 +23,20 @@ typedef struct {
     Entry entries[1];
 } PlaceFile;
 
-extern Game *data_0203673c;
-
 PlaceFile *File_LoadSkanaEntry(s32, s32 *, s32 *);
 s32 Units_FindFreeSlot(void);
 void MIi_CpuClear16(u32, void *, u32);
 void OS_FreeToHeap(s32, s32, void *);
 
-void Scenario_PlaceInitialUnits(s32 arg0, s32 onlyPlayer) {
+void Scenario_PlaceInitialUnits(s32 unused, s32 onlyPlayer) {
     s32 path[4];
     s32 rest;
     PlaceFile *file;
-    Entry *e;
+    Entry *entry;
     s32 i;
-    Kuni *kuni;
-    Unit *unit;
-    s32 no;
+    Nation *kuni;
+    UnitStatus *unit;
+    s32 slot;
 
     path[0] = 5;
     path[1] = 4;
@@ -94,74 +45,74 @@ void Scenario_PlaceInitialUnits(s32 arg0, s32 onlyPlayer) {
     if (rest == 0) {
         return;
     }
-    e = file->entries;
+    entry = file->entries;
     for (rest = file->count; rest != 0; rest--) {
-        if (onlyPlayer == 0 || e->kuni == 0) {
-            switch (e->type) {
+        if (onlyPlayer == 0 || entry->kuni == 0) {
+            switch (entry->type) {
                 case 1:
-                    kuni = &data_0203673c->kuni[e->kuni];
+                    kuni = &gGameData->nations[entry->kuni];
                     for (i = 0; i < 0x25; i++) {
-                        if (kuni->units[i] == 0xffff) {
+                        if (kuni->unitNos[i] == 0xffff) {
                             break;
                         }
                     }
-                    no = Units_FindFreeSlot();
-                    if (no != 0xffff && i != 0x25) {
-                        kuni->units[i] = no;
-                        unit           = &data_0203673c->units[no];
-                        MIi_CpuClear16(0, unit, sizeof(Unit));
-                        unit->used     = 1;
-                        unit->charNo   = e->charNo;
-                        unit->unk_0_19 = 0;
-                        if (e->charNo < data_0203673c->charMax || e->charNo == 0x3c) {
-                            unit->size = 0;
+                    slot = Units_FindFreeSlot();
+                    if (slot != 0xffff && i != 0x25) {
+                        kuni->unitNos[i] = slot;
+                        unit             = &gGameData->units[slot];
+                        MIi_CpuClear16(0, unit, sizeof(UnitStatus));
+                        unit->used   = 1;
+                        unit->unitId = entry->charNo;
+                        unit->charNo = 0;
+                        if (entry->charNo < gGameData->heroIdLimit || entry->charNo == 0x3c) {
+                            unit->placeState = 0;
                         } else {
-                            unit->size = 1;
+                            unit->placeState = 1;
                         }
-                        unit->kuni    = e->kuni;
-                        unit->unk_10  = data_0203673c->params[e->charNo].unk_C;
-                        unit->hp      = data_0203673c->params[e->charNo].hp;
-                        unit->unk_4_8 = data_0203673c->params[e->charNo].unk_8_24;
+                        unit->nation    = entry->kuni;
+                        unit->hp        = gGameData->unitParams[entry->charNo].maxHp;
+                        unit->pictureNo = gGameData->unitParams[entry->charNo].pictureNo;
+                        unit->logicNo   = gGameData->unitParams[entry->charNo].logicNo;
                         for (i = 0; i < 3; i++) {
-                            unit->pos[i] = e->pos[i];
+                            unit->items_arr[i] = entry->pos[i];
                         }
-                        unit->unk_12 = unit->unk_10;
+                        unit->maxHp = unit->hp;
                         for (i = 0; i < 2; i++) {
-                            unit->unk_14[i] = data_0203673c->params[e->charNo].unk_10[i];
+                            unit->attackIds_arr[i] = gGameData->unitParams[entry->charNo].attackIds_arr[i];
                         }
                     }
                     break;
                 case 0:
                 default:
-                    kuni = &data_0203673c->kuni[e->kuni];
-                    if (kuni->ship == 0xffff) {
-                        no = Units_FindFreeSlot();
-                        if (no != 0xffff) {
-                            kuni->ship = no;
-                            unit       = &data_0203673c->units[no];
-                            MIi_CpuClear16(0, unit, sizeof(Unit));
-                            unit->used     = 1;
-                            unit->unk_0_31 = 1;
-                            unit->charNo   = e->charNo;
-                            unit->size     = 1;
-                            unit->unk_0_19 = 0;
-                            unit->kuni     = e->kuni;
-                            unit->unk_10   = data_0203673c->params[e->charNo].unk_C;
-                            unit->unk_4_8  = data_0203673c->params[e->charNo].unk_8_24;
-                            unit->hp       = data_0203673c->params[e->charNo].hp;
+                    kuni = &gGameData->nations[entry->kuni];
+                    if (kuni->leaderUnitNo == 0xffff) {
+                        slot = Units_FindFreeSlot();
+                        if (slot != 0xffff) {
+                            kuni->leaderUnitNo = slot;
+                            unit               = &gGameData->units[slot];
+                            MIi_CpuClear16(0, unit, sizeof(UnitStatus));
+                            unit->used       = 1;
+                            unit->isLeader   = 1;
+                            unit->unitId     = entry->charNo;
+                            unit->placeState = 1;
+                            unit->charNo     = 0;
+                            unit->nation     = entry->kuni;
+                            unit->hp         = gGameData->unitParams[entry->charNo].maxHp;
+                            unit->logicNo    = gGameData->unitParams[entry->charNo].logicNo;
+                            unit->pictureNo  = gGameData->unitParams[entry->charNo].pictureNo;
                             for (i = 0; i < 3; i++) {
-                                unit->pos[i] = e->pos[i];
+                                unit->items_arr[i] = entry->pos[i];
                             }
-                            unit->unk_12 = unit->unk_10;
+                            unit->maxHp = unit->hp;
                             for (i = 0; i < 2; i++) {
-                                unit->unk_14[i] = data_0203673c->params[e->charNo].unk_10[i];
+                                unit->attackIds_arr[i] = gGameData->unitParams[entry->charNo].attackIds_arr[i];
                             }
                         }
                     }
                     break;
             }
         }
-        e++;
+        entry++;
     }
     if (file != NULL) {
         OS_FreeToHeap(0, -1, file);

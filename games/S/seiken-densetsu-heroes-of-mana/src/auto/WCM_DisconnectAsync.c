@@ -4,18 +4,18 @@ s32 WM_EndDCF(void *);
 u32 OS_DisableInterrupts(void);
 void OS_RestoreInterrupts(u32);
 void WcmSetPhase(s32);
-extern u8 *data_ov123_020da660;
+extern u8 *wcmWork2;
 extern u8 WcmWmcbEndDCF[];
 
 s32 WCM_DisconnectAsync(void) {
     s32 r;
     u32 irq;
     irq = OS_DisableInterrupts();
-    if (data_ov123_020da660 == NULL) {
+    if (wcmWork2 == NULL) {
         OS_RestoreInterrupts(irq);
         return 1;
     }
-    switch (*(s32 *) (data_ov123_020da660 + 0x2260)) {
+    switch (*(s32 *) (wcmWork2 + 0x2260)) {
         case 10:
             OS_RestoreInterrupts(irq);
             return 2;
@@ -26,16 +26,16 @@ s32 WCM_DisconnectAsync(void) {
             OS_RestoreInterrupts(irq);
             return 1;
         case 9:
-            if (*(u8 *) (data_ov123_020da660 + 0x226b) == 1) {
+            if (*(u8 *) (wcmWork2 + 0x226b) == 1) {
                 WcmSetPhase(0xa);
-                *(s16 *) (data_ov123_020da660 + 0x2280) = 6;
+                *(s16 *) (wcmWork2 + 0x2280) = 6;
                 goto end3;
             }
             r = WM_EndDCF(WcmWmcbEndDCF);
             switch (r) {
                 case 2:
                     WcmSetPhase(0xa);
-                    *(s16 *) (data_ov123_020da660 + 0x2280) = 6;
+                    *(s16 *) (wcmWork2 + 0x2280) = 6;
                     goto end3;
                 case 8:
                     OS_RestoreInterrupts(irq);

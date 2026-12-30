@@ -1,19 +1,19 @@
 #include "m2c.h"
 
-void *SOC_GetHostByName(M2C_UNK);                 /* extern */
-s32 inet_addr();                          /* extern */
+void *SOC_GetHostByName(s32);
+s32 inet_addr();
 
-s32 NatNegNameToIp(M2C_UNK arg0) {
-    s32 temp_r0_2;
-    void *temp_r0;
+s32 NatNegNameToIp(s32 name) {
+    s32 addr;
+    void *hostEntry;
 
-    temp_r0_2 = inet_addr();
-    if (temp_r0_2 != -1) {
-        return temp_r0_2;
+    addr = inet_addr();
+    if (addr != -1) {
+        return addr;
     }
-    temp_r0 = SOC_GetHostByName(arg0);
-    if (temp_r0 == NULL) {
+    hostEntry = SOC_GetHostByName(name);
+    if (hostEntry == NULL) {
         return 0;
     }
-    return **M2C_FIELD(temp_r0, s32 ***, 0xC);
+    return **M2C_FIELD(hostEntry, s32 ***, 0xC);
 }

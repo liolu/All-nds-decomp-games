@@ -8,28 +8,28 @@ typedef struct UnkPmCallbackInfo {
     struct UnkPmCallbackInfo *next;
 } UnkPmCallbackInfo;
 
-void PMi_AppendList(void **arg0, void *arg1) {
-    void *var_r0;
-    void *var_r2;
+void PMi_AppendList(void **head, void *node) {
+    void *nextNode;
+    void *tail;
 
-    if (arg0 == NULL) {
+    if (head == NULL) {
         return;
     }
-    var_r2 = *arg0;
-    if (var_r2 == NULL) {
-        M2C_FIELD(arg1, void **, 8) = NULL;
-        *arg0                       = arg1;
+    tail = *head;
+    if (tail == NULL) {
+        M2C_FIELD(node, void **, 8) = NULL;
+        *head                       = node;
         return;
     }
-    var_r0 = M2C_FIELD(var_r2, void **, 8);
-    if (var_r0 != NULL) {
+    nextNode = M2C_FIELD(tail, void **, 8);
+    if (nextNode != NULL) {
         do {
-            var_r2 = var_r0;
-            var_r0 = M2C_FIELD(var_r0, void **, 8);
-        } while (var_r0 != NULL);
+            tail     = nextNode;
+            nextNode = M2C_FIELD(nextNode, void **, 8);
+        } while (nextNode != NULL);
     }
-    M2C_FIELD(arg1, void **, 8)   = var_r0;
-    M2C_FIELD(var_r2, void **, 8) = arg1;
+    M2C_FIELD(node, void **, 8) = nextNode;
+    M2C_FIELD(tail, void **, 8) = node;
 }
 
 /* func_0207c154 from https://github.com/GoldieLeGenie/DQIV-DECOMP libs/NitroSDK/src/spi/pm.c (license: none), reused by

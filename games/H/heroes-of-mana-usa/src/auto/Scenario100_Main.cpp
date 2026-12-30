@@ -14,29 +14,29 @@ extern "C" void Scenario100_Main(void) {
     timeLimit = GetVSGameTimerMax();
     for (;;) {
         for (i = 0; i < 2; i++) {
-            data_ov105_020d08e0[i] = 0;
-            data_ov105_020d08e4[i] = 0;
+            sVersusLossCountsA[i] = 0;
+            sVersusLossCountsB[i] = 0;
         }
         StopMovingGame();
-        data_ov000_02051548->v.outcome = 0;
+        gBattle->v.outcome = 0;
         SetDeathCheckForVS(Scenario100_OnUnitDeathVS);
         extraCondition = 0;
-        switch (data_ov003_020b532c.mode) {
+        switch (gVsSettings.mode) {
             case 0:
                 condition = 0x50;
-                if (data_ov003_020b532c.f1 != 0) {
+                if (gVsSettings.f1 != 0) {
                     extraCondition = 0x51;
                 }
                 break;
             case 1:
                 condition = 0x52;
-                if (data_ov003_020b532c.f1 != 0) {
+                if (gVsSettings.f1 != 0) {
                     extraCondition = 0x53;
                 }
                 break;
             case 2:
                 condition = 0x54;
-                if (data_ov003_020b532c.f1 != 0) {
+                if (gVsSettings.f1 != 0) {
                     extraCondition = 0x55;
                 }
                 break;
@@ -62,68 +62,68 @@ extern "C" void Scenario100_Main(void) {
         MoveOnPlanTimer();
 
         do {
-            data_ov000_02051548->bit0 = 0;
+            gBattle->bit0 = 0;
             OS_SleepThread(0);
             if (timeLimit != 0 && GetPlanTimer() > timeLimit) {
-                switch (data_ov003_020b532c.mode) {
+                switch (gVsSettings.mode) {
                     case 0:
-                        if (results::data_ov105_020d08e0[2] == results::data_ov105_020d08e0[3]) {
-                            data_ov000_02051548->v.outcome = 3;
-                        } else if (results::data_ov105_020d08e0[2] < results::data_ov105_020d08e0[3]) {
-                            data_ov000_02051548->v.outcome = 1;
+                        if (results::sVersusLossCountsA[2] == results::sVersusLossCountsA[3]) {
+                            gBattle->v.outcome = 3;
+                        } else if (results::sVersusLossCountsA[2] < results::sVersusLossCountsA[3]) {
+                            gBattle->v.outcome = 1;
                         } else {
-                            data_ov000_02051548->v.outcome = 2;
+                            gBattle->v.outcome = 2;
                         }
                         break;
                     case 1:
                         shipA = GetShipAooStByScript(0);
                         shipB = GetShipAooStByScript(1);
                         if (shipA == 0 && shipB == 0) {
-                            data_ov000_02051548->v.outcome = 3;
+                            gBattle->v.outcome = 3;
                         } else if (shipA == 0) {
-                            data_ov000_02051548->v.outcome = 2;
+                            gBattle->v.outcome = 2;
                         } else if (shipB == 0) {
-                            data_ov000_02051548->v.outcome = 1;
+                            gBattle->v.outcome = 1;
                         } else {
                             differenceB = shipB->in->h12 - shipB->in->h10;
                             differenceA = shipA->in->h12 - shipA->in->h10;
                             if (differenceA == differenceB) {
-                                data_ov000_02051548->v.outcome = 3;
+                                gBattle->v.outcome = 3;
                             } else if (differenceA > differenceB) {
-                                data_ov000_02051548->v.outcome = 2;
+                                gBattle->v.outcome = 2;
                             } else {
-                                data_ov000_02051548->v.outcome = 1;
+                                gBattle->v.outcome = 1;
                             }
                         }
                         break;
                     case 2:
-                        if (results::data_ov105_020d08e0[0] == results::data_ov105_020d08e0[1]) {
-                            data_ov000_02051548->v.outcome = 3;
-                        } else if (results::data_ov105_020d08e0[0] < results::data_ov105_020d08e0[1]) {
-                            data_ov000_02051548->v.outcome = 1;
+                        if (results::sVersusLossCountsA[0] == results::sVersusLossCountsA[1]) {
+                            gBattle->v.outcome = 3;
+                        } else if (results::sVersusLossCountsA[0] < results::sVersusLossCountsA[1]) {
+                            gBattle->v.outcome = 1;
                         } else {
-                            data_ov000_02051548->v.outcome = 2;
+                            gBattle->v.outcome = 2;
                         }
                         break;
                     case 3:
                     default:
-                        data_ov000_02051548->v.outcome = 3;
+                        gBattle->v.outcome = 3;
                         break;
                 }
-                data_ov000_02051548->v.outcome = data_ov000_02051548->v.outcome | 4;
+                gBattle->v.outcome |= 4;
             }
-        } while (data_ov000_02051548->v.outcome == 0);
+        } while (gBattle->v.outcome == 0);
         StopMovingGame();
         TellToChild_VS_Battle_Endding();
         CancelPutShipInner();
         WaitShipInnerToBtlField();
-        if (data_ov000_02051548->v.outcome & 4) {
+        if (gBattle->v.outcome & 4) {
             Put__MISSION_TIMEUP();
             WaitSyncCounter(0x78);
             delete__MISSION_WINLOSEDRAW();
             WaitSyncCounter(0x1e);
         }
-        switch (data_ov000_02051548->v.outcome & ~4) {
+        switch (gBattle->v.outcome & ~4) {
             case 1:
                 Scenario100_FadeToBgm(5);
                 Put__MISSION_WIN();

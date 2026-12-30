@@ -1,17 +1,17 @@
 #include "m2c.h"
 
-s32 WorldMap_TexRepeatBits(s32 arg0, s32 arg1) {
-    s32 var_r0;
+s32 WorldMap_TexRepeatBits(s32 repeatS, s32 repeatT) {
+    s32 bits;
 
-    if (arg0 != 0) {
-        if (arg1 != 0) {
-            var_r0 = 3;
+    if (repeatS != 0) {
+        if (repeatT != 0) {
+            bits = 3;
         } else {
-            var_r0 = 1;
+            bits = 1;
         }
-        return var_r0;
+        return bits;
     }
-    if (arg1 != 0) {
+    if (repeatT != 0) {
         return 2;
     }
     return 0;

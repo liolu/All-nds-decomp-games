@@ -1,140 +1,62 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-typedef struct {
-    u32 r0 : 11;
-    u32 kind : 8;
-    u32 r19 : 13;
-    u32 unk_04;
-    u32 r8_0 : 23;
-    u32 b23 : 1;
-    u32 r8_24 : 8;
-    u8 unk_0c[0x10 - 0xc];
-    u16 hp;
-    u16 maxhp;
-    u8 unk_14[0x2c - 0x14];
-    u16 timer;
-} Unit;
+extern DisplayWork *gDisplay;
+void OneAooGetDamage(Unit *unit, s32 attacker);
+void PutOneDamageHpRecover(Unit *unit, s32 damage, s32 attacker, s32 b);
+void Obj2DeadStatus(Unit *unit, s32 attacker);
+void Status2Normal(Unit *unit);
 
-typedef struct {
-    u32 r0 : 2;
-    u32 b1 : 1;
-    u32 r3 : 29;
-    u32 unk_04;
-    u32 r8_0 : 29;
-    u32 b29 : 1;
-    u32 r8_30 : 2;
-    u8 unk_0c[0x2c - 0xc];
-    u16 h0 : 1;
-    u16 b1h : 1;
-    u16 h2 : 14;
-    u8 unk_2e[0xe8 - 0x2e];
-    Unit *unit;
-} Obj;
-
-typedef struct {
-    u32 e0 : 9;
-    u32 e9 : 3;
-    u32 rate : 5;
-    u32 e17 : 15;
-} Eff;
-
-typedef struct {
-    u8 unk_00[8];
-    Eff e[1];
-} EffTbl;
-
-typedef struct {
-    u32 cnt : 14;
-    u32 r14 : 18;
-} Cnt;
-
-typedef struct {
-    u8 unk_00[0x10];
-    Cnt c;
-} CntWork;
-
-typedef struct {
-    u8 unk_00[0x10];
-    EffTbl *eff;
-    u8 unk_14[0x30 - 0x14];
-    CntWork *cw;
-} Gl;
-
-typedef struct {
-    u8 unk_00[0x10];
-    u32 r0 : 28;
-    u32 b28 : 1;
-    u32 b29 : 1;
-    u32 r30 : 2;
-    u8 unk_14[0x24 - 0x14];
-    u32 s0 : 8;
-    u32 b8 : 1;
-    u32 s9 : 23;
-} Ctx;
-
-typedef struct {
-    u8 unk_00[0xaf4];
-    s32 dec;
-} Time;
-
-extern Gl *data_02038538;
-extern Ctx *data_ov000_0204d468;
-extern Time *data_ov000_0204d46c;
-void OneAooGetDamage(Obj *obj, s32 a);
-void PutOneDamageHpRecover(Obj *obj, s32 dmg, s32 a, s32 b);
-void Obj2DeadStatus(Obj *obj, s32 a);
-void Status2Normal(Obj *obj);
-
-void UnitStatusEffect(Obj *obj) {
+void UnitStatusEffect(Unit *unit) {
     s32 hp;
-    int r;
-    Eff *e;
-    int t;
-    s32 dmg;
-    int per;
-    Unit *unit;
-    int rate;
+    int timeLeft;
+    ConditionParam *condition;
+    int oldTime;
+    s32 damage;
+    int period;
+    UnitStatus *status;
+    int damageRate;
 
-    unit = obj->unit;
-    e    = &data_02038538->eff->e[unit->kind];
-    if (e->e0 == 0 || obj->unit->b23) {
+    status    = unit->status;
+    condition = &gGameData->conditions->entries[status->condition];
+    if (condition->duration == 0 || unit->status->dead) {
         return;
     }
 
-    if (data_ov000_0204d468->b8) {
+    if (gBattle->eventRunning) {
         return;
     }
-    t = r = obj->unit->timer;
-    r -= data_ov000_0204d46c->dec;
-    rate = e->rate;
-    if (rate != 0) {
-        per = rate * 60;
-        if (r / per != t / per || r <= 0) {
-            if (!(data_ov000_0204d468->b29 && data_ov000_0204d468->b28)) {
-                hp  = obj->unit->hp;
-                dmg = (obj->unit->maxhp * rate) / 100u;
-                hp -= dmg;
+    oldTime = timeLeft = unit->status->conditionTimer;
+    timeLeft -= gDisplay->frameStep;
+    damageRate = condition->damageRate;
+    if (damageRate != 0) {
+        period = damageRate * 60;
+        if (timeLeft / period != oldTime / period || timeLeft <= 0) {
+            if (!(gBattle->isMultiplayer && gBattle->isChild)) {
+                hp     = unit->status->hp;
+                damage = (unit->status->maxHp * damageRate) / 100u;
+                hp -= damage;
                 if (hp < 0) {
                     hp = 0;
                 }
-                obj->unit->hp = hp;
-                OneAooGetDamage(obj, 1);
-                PutOneDamageHpRecover(obj, dmg, 0, 0);
-                if (obj->b1h && obj->b29) {
-                    data_02038538->cw->c.cnt += dmg;
-                    if (data_02038538->cw->c.cnt > 0x270f) {
-                        data_02038538->cw->c.cnt = 0x270f;
+                unit->status->hp = hp;
+                OneAooGetDamage(unit, 1);
+                PutOneDamageHpRecover(unit, damage, 0, 0);
+                if (unit->isMine && unit->isShip) {
+                    gGameData->result->damageTotal += damage;
+                    if (gGameData->result->damageTotal > 0x270f) {
+                        gGameData->result->damageTotal = 0x270f;
                     }
                 }
-                if (obj->unit->hp == 0) {
-                    Obj2DeadStatus(obj, -1);
+                if (unit->status->hp == 0) {
+                    Obj2DeadStatus(unit, -1);
                 }
             }
         }
     }
-    if (r <= 0) {
-        Status2Normal(obj);
+    if (timeLeft <= 0) {
+        Status2Normal(unit);
     }
-    obj->unit->timer = r;
+    unit->status->conditionTimer = timeLeft;
 }

@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-s32 TexturePalette_ColorCountForFormat(void *arg0, u32 arg1) {
-    switch (arg1) {
+s32 TexturePalette_ColorCountForFormat(void *self, u32 format) {
+    switch (format) {
         case 0:
             return 0;
         case 1:

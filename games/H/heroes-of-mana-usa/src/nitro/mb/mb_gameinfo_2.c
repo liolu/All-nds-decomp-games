@@ -1,26 +1,26 @@
 #include "m2c.h"
 
-extern M2C_UNK sUnlockFunc;
-M2C_UNK MBi_ClearSendStatus();
+extern s32 sUnlockFunc;
+s32 MBi_ClearSendStatus();
 
-void MB_AddGameInfo(void *arg0) {
-    void *var_r1;
-    void *var_r2;
+void MB_AddGameInfo(void *gameStatus) {
+    void *next;
+    void *tail;
 
-    var_r2 = M2C_FIELD(&sUnlockFunc, void **, 0x18);
-    if (var_r2 == NULL) {
-        M2C_FIELD(&sUnlockFunc, void **, 0x18) = arg0;
+    tail = M2C_FIELD(&sUnlockFunc, void **, 0x18);
+    if (tail == NULL) {
+        M2C_FIELD(&sUnlockFunc, void **, 0x18) = gameStatus;
     } else {
-        var_r1 = M2C_FIELD(var_r2, void **, 0x4BC);
-        if (var_r1 != NULL) {
+        next = M2C_FIELD(tail, void **, 0x4BC);
+        if (next != NULL) {
             do {
-                var_r2 = var_r1;
-                var_r1 = M2C_FIELD(var_r1, void **, 0x4BC);
-            } while (var_r1 != NULL);
+                tail = next;
+                next = M2C_FIELD(next, void **, 0x4BC);
+            } while (next != NULL);
         }
-        M2C_FIELD(var_r2, void **, 0x4BC) = arg0;
+        M2C_FIELD(tail, void **, 0x4BC) = gameStatus;
     }
-    M2C_FIELD(arg0, s32 *, 0x4BC) = 0;
+    M2C_FIELD(gameStatus, s32 *, 0x4BC) = 0;
 }
 
 void MB_InitSendGameInfoStatus(void) {

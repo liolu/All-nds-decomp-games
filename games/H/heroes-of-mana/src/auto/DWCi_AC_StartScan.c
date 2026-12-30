@@ -7,12 +7,12 @@ typedef struct {
 } Z;
 u64 OS_GetTick(void);
 void DWCi_AC_SearchAsync(void *, void *, s32, s32);
-extern u8 data_ov123_020d4e88[];
-extern u8 data_ov123_020d4e90[];
+extern u8 kWcmBssidAny[];
+extern u8 kWcmEssidAny[];
 s32 DWCi_AC_StartScan(Z *z) {
     z->t = OS_GetTick();
     z->f = 0;
     z->t = OS_GetTick();
-    DWCi_AC_SearchAsync(data_ov123_020d4e88, data_ov123_020d4e90, z->f, 0x200000);
+    DWCi_AC_SearchAsync(kWcmBssidAny, kWcmEssidAny, z->f, 0x200000);
     return 3;
 }

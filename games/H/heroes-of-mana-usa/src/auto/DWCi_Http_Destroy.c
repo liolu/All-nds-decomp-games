@@ -7,21 +7,21 @@ extern void MI_CpuFill8(void *, u8, u32);
 extern u8 data_ov123_020dc308;
 extern u8 data_ov123_020dc320;
 
-void DWCi_Http_Destroy(u8 *arg0) {
-    void (*fn)(void *, s32, s32) = *(void (**)(void *, s32, s32))(arg0 + 0x1014);
-    if (arg0 == 0) {
+void DWCi_Http_Destroy(u8 *http) {
+    void (*fn)(void *, s32, s32) = *(void (**)(void *, s32, s32))(http + 0x1014);
+    if (http == 0) {
         return;
     }
-    DWCi_Http_FreeEntries(arg0, arg0 + 0x1a38, 0x20);
-    DWCi_Http_FreeBuffer(arg0, arg0 + 0x1a08);
-    DWCi_Http_FreeBuffer(arg0, arg0 + 0x19f8);
-    if (*(s32 *) (arg0 + 0x19cc) != 0) {
-        fn(&data_ov123_020dc308, *(s32 *) (arg0 + 0x19cc), 0);
-        *(s32 *) (arg0 + 0x19cc) = 0;
+    DWCi_Http_FreeEntries(http, http + 0x1a38, 0x20);
+    DWCi_Http_FreeBuffer(http, http + 0x1a08);
+    DWCi_Http_FreeBuffer(http, http + 0x19f8);
+    if (*(s32 *) (http + 0x19cc) != 0) {
+        fn(&data_ov123_020dc308, *(s32 *) (http + 0x19cc), 0);
+        *(s32 *) (http + 0x19cc) = 0;
     }
-    if (*(s32 *) (arg0 + 0x19d0) != 0) {
-        fn(&data_ov123_020dc320, *(s32 *) (arg0 + 0x19d0), 0);
-        *(s32 *) (arg0 + 0x19d0) = 0;
+    if (*(s32 *) (http + 0x19d0) != 0) {
+        fn(&data_ov123_020dc320, *(s32 *) (http + 0x19d0), 0);
+        *(s32 *) (http + 0x19d0) = 0;
     }
-    MI_CpuFill8(arg0, 0, 0x1c14);
+    MI_CpuFill8(http, 0, 0x1c14);
 }

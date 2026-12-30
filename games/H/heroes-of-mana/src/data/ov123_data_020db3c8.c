@@ -1,4 +1,4 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-char data_ov123_020db3c8[4] = "pid";
+char kStatsPid[4] = "pid";

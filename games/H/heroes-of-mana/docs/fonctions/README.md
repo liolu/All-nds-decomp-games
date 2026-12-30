@@ -123,6 +123,8 @@ Une accroche vise une adresse. Pour `ov000`, `ov003` et le module principal, pas
 | `0x020b0cf0` | unités sur la carte : 66 × 0x110 octets | [Unités](units.md) |
 | `0x02035880` | numéros des overlays | [Boucle principale](main-loop.md) |
 
+La fiche [Structures du jeu](structures.md) donne chaque champ avec son décalage.
+
 `[adresse]` veut dire : lire d'abord le pointeur rangé à cette adresse, puis ajouter le décalage.
 
 ## Légende
@@ -141,7 +143,7 @@ D'où vient le nom :
 | bibliothèque | le nom connu de la fonction dans le SDK Nintendo, NitroSystem, GameSpy, la bibliothèque C... | 3 452 |
 | (rien) | un nom **choisi** d'après ce que fait le code ; ce n'est pas celui des développeurs | 4 401 |
 
-Les rôles viennent de la lecture du code ; la plupart n'ont pas été essayés en jeu. `arg0`, `arg1`... sont les arguments dans l'ordre. Les types des prototypes sont ceux de la décompilation : `M2C_UNK` = type inconnu, et un `void` peut cacher un résultat.
+Les rôles viennent de la lecture du code ; la plupart n'ont pas été essayés en jeu. Dans les rôles, `arg0`, `arg1`... sont les arguments dans l'ordre. Les types des prototypes sont ceux de la décompilation : `s32` y sert aussi de type par défaut, et un `void` peut cacher un résultat.
 
 ## Chercher une fonction, ou un ancien nom
 

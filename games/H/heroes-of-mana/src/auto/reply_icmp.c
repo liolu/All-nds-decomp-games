@@ -1,37 +1,37 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-M2C_UNK send_ip(void *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
-M2C_UNK send_arprequest(s32);                   /* extern */
-s32 inq_arpcache();                          /* extern */
-s32 get_targetip(s32);                       /* extern */
-s32 calc_checksum(void *, M2C_UNK);           /* extern */
+s32 send_ip(void *, s32, s32, s32, s32, s32);
+s32 send_arprequest(s32);
+s32 inq_arpcache();
+s32 get_targetip(s32);
+s32 calc_checksum(void *, s32);
 
-void reply_icmp(void *arg0, void *arg1, M2C_UNK arg2) {
-    s32 temp_r0;
-    s32 temp_r0_2;
-    u16 temp_r1;
-    u16 temp_r3;
-    u16 temp_r4;
-    u16 temp_r6;
+void reply_icmp(void *ipHeader, void *icmp, s32 length) {
+    s32 valid;
+    s32 checksum;
+    u16 srcIpHi2;
+    u16 srcIpHi;
+    u16 srcIpLo;
+    u16 srcIpLo2;
 
-    temp_r3 = M2C_FIELD(arg0, u16 *, 0xC);
-    temp_r4 = M2C_FIELD(arg0, u16 *, 0xE);
-    temp_r0 =
-        get_targetip(((u16) (((s32) temp_r3 >> 8) | (temp_r3 << 8)) << 0x10) | (u16) (((s32) temp_r4 >> 8) | (temp_r4 << 8)));
-    if (temp_r0 == 0) {
+    srcIpHi = M2C_FIELD(ipHeader, u16 *, 0xC);
+    srcIpLo = M2C_FIELD(ipHeader, u16 *, 0xE);
+    valid =
+        get_targetip(((u16) (((s32) srcIpHi >> 8) | (srcIpHi << 8)) << 0x10) | (u16) (((s32) srcIpLo >> 8) | (srcIpLo << 8)));
+    if (valid == 0) {
         return;
     }
     if (inq_arpcache() == 0) {
-        send_arprequest(temp_r0);
+        send_arprequest(valid);
         return;
     }
-    M2C_FIELD(arg1, s8 *, 0)  = 0;
-    M2C_FIELD(arg1, s16 *, 2) = 0;
-    temp_r0_2                 = calc_checksum(arg1, arg2);
-    M2C_FIELD(arg1, s16 *, 2) = (s16) ((temp_r0_2 >> 8) | (temp_r0_2 << 8));
-    temp_r1                   = M2C_FIELD(arg0, u16 *, 0xC);
-    temp_r6                   = M2C_FIELD(arg0, u16 *, 0xE);
-    send_ip(arg1, arg2, 0, 0,
-            ((u16) (((s32) temp_r1 >> 8) | (temp_r1 << 8)) << 0x10) | (u16) (((s32) temp_r6 >> 8) | (temp_r6 << 8)), 1);
+    M2C_FIELD(icmp, s8 *, 0)  = 0;
+    M2C_FIELD(icmp, s16 *, 2) = 0;
+    checksum                  = calc_checksum(icmp, length);
+    M2C_FIELD(icmp, s16 *, 2) = (s16) ((checksum >> 8) | (checksum << 8));
+    srcIpHi2                  = M2C_FIELD(ipHeader, u16 *, 0xC);
+    srcIpLo2                  = M2C_FIELD(ipHeader, u16 *, 0xE);
+    send_ip(icmp, length, 0, 0,
+            ((u16) (((s32) srcIpHi2 >> 8) | (srcIpHi2 << 8)) << 0x10) | (u16) (((s32) srcIpLo2 >> 8) | (srcIpLo2 << 8)), 1);
 }

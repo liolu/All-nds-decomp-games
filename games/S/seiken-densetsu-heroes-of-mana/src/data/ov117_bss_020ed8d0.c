@@ -2,4 +2,4 @@
 #include "m2c.h"
 
 u32 data_ov117_020ed8d0[32];
-u32 data_ov117_020ed950[192];
+u32 sMemoRowNameOam[192];

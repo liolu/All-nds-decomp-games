@@ -1,43 +1,34 @@
+#include "game_state.h"
 #include "m2c.h"
+#include "ov112_state.h"
 
-typedef struct {
-    u8 p0[0x440];
-    void *arr[0x10];
-} S1;
-
-typedef struct {
-    u8 p0[0x20];
-    s32 f20;
-} S3;
-
-extern S1 data_ov112_020e7668;
-extern u8 *data_02038538;
-extern u8 data_ov112_020e7660[];
+extern SallyWork sSallyWork;
+extern u8 sSallySkillNewMarks[];
 
 void *OS_AllocFromHeap(u32 a, s32 b, s32 c);
 void OS_FreeToHeap(u32 a, s32 b, void *p);
 
 s32 Sally_AllocWorkBuffers(void) {
     s32 i;
-    s32 n;
+    s32 failCount;
 
     for (i = 0; i < 0x10; i++) {
-        data_ov112_020e7668.arr[i] = OS_AllocFromHeap(0, -1, 0x800);
+        sSallyWork.screenBuffers[i] = OS_AllocFromHeap(0, -1, 0x800);
     }
-    n = 0;
+    failCount = 0;
     for (i = 0; i < 0x10; i++) {
-        if (data_ov112_020e7668.arr[i] == NULL) {
-            n += 1;
+        if (sSallyWork.screenBuffers[i] == NULL) {
+            failCount += 1;
         }
     }
-    if (n != 0) {
+    if (failCount != 0) {
         for (i = 0; i < 0x10; i++) {
-            if (data_ov112_020e7668.arr[i] != NULL) {
-                OS_FreeToHeap(0, -1, data_ov112_020e7668.arr[i]);
+            if (sSallyWork.screenBuffers[i] != NULL) {
+                OS_FreeToHeap(0, -1, sSallyWork.screenBuffers[i]);
             }
         }
         return 0;
     }
-    *(void **) (data_ov112_020e7660) = OS_AllocFromHeap(0, -1, (((S3 *) data_02038538)->f20 + 1) * 0x108);
+    *(void **) (sSallySkillNewMarks) = OS_AllocFromHeap(0, -1, (gGameData->heroIdLimit + 1) * 0x108);
     return 1;
 }

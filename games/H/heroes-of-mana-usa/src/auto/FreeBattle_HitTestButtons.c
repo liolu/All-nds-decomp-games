@@ -1,11 +1,22 @@
 #include "m2c.h"
 
-extern u8 data_ov120_020f19ac[];
+/* touch button area */
+typedef struct Button {
+    u16 x;
+    u16 y;
+    u8 width;
+    u8 height;
+    u16 screen;
+    u16 mask;
+    u16 id;
+} Button;
 
-s32 FreeBattle_HitTestButtons(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
-    s32 a4;
-    s32 a5;
-    u8 *e;
+extern Button gFreeBattleButtonTable[];
+
+s32 FreeBattle_HitTestButtons(s32 touchX, s32 touchY, s32 firstIndex, s32 endIndex, s32 group, s32 modeMask) {
+    s32 wantedScreen;
+    s32 wantedMask;
+    Button *button;
     s32 i;
     s32 f;
     s32 x0;
@@ -13,23 +24,24 @@ s32 FreeBattle_HitTestButtons(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, 
     s32 y0;
     s32 ye;
 
-    a4 = arg4;
-    a5 = arg5;
-    i  = arg2;
-    if (i < arg3) {
-        e = data_ov120_020f19ac + i * 12;
+    wantedScreen = group;
+    wantedMask   = modeMask;
+    i            = firstIndex;
+    if (i < endIndex) {
+        button = &gFreeBattleButtonTable[i];
         do {
-            f  = *(u16 *) (e + 6);
-            x0 = *(u16 *) e;
-            xe = x0 + e[4];
-            y0 = *(u16 *) (e + 2);
-            ye = y0 + e[5];
-            if ((a4 == f) && (a5 & *(u16 *) (e + 8)) && (arg0 > x0) && (arg0 < xe) && (arg1 > y0) && (arg1 < ye)) {
-                return *(u16 *) (data_ov120_020f19ac + 0xA + i * 12);
+            f  = button->screen;
+            x0 = button->x;
+            xe = x0 + button->width;
+            y0 = button->y;
+            ye = y0 + button->height;
+            if ((wantedScreen == f) && (wantedMask & button->mask) && (touchX > x0) && (touchX < xe) && (touchY > y0) &&
+                (touchY < ye)) {
+                return gFreeBattleButtonTable[i].id;
             }
             i += 1;
-            e += 12;
-        } while (i < arg3);
+            button++;
+        } while (i < endIndex);
     }
     return -1;
 }

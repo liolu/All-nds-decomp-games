@@ -5,7 +5,7 @@ s32 GetDireOfUnit(s32 c) {
     s32 *p = Get_aONEOBJadrsByCharno(c);
     s32 r;
     if (p != 0) {
-        r = (u32) (*p << 21) >> 29;
+        r = GET_BITS(*p, 8, 3);
     } else {
         r = -1;
     }

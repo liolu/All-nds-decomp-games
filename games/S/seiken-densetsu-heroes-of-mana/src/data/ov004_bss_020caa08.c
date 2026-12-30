@@ -1,4 +1,4 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-u32 data_ov004_020caa08[3];
+u32 gLightWaveFCurveDataClass[3];

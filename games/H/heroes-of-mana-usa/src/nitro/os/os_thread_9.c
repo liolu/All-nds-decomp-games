@@ -1,38 +1,38 @@
 #include "engine.h"
 #include "m2c.h"
 
-void OSi_ExitThread_ArgSpecified(M2C_UNK, M2C_UNK);
+void OSi_ExitThread_ArgSpecified(s32, s32);
 void OSi_ExitThread(void);
-void OSi_CancelThreadAlarmForSleep(M2C_UNK);
+void OSi_CancelThreadAlarmForSleep(s32);
 void OSi_RescheduleThread(void);
-void OS_SetThreadPriority(M2C_UNK, M2C_UNK);
+void OS_SetThreadPriority(s32, s32);
 void OS_DisableScheduler(void);
 void OS_EnableScheduler(void);
-void OS_InitContext(M2C_UNK, M2C_UNK, M2C_UNK);
-M2C_UNK OS_DisableInterrupts(void);
-void OS_RestoreInterrupts(M2C_UNK);
-extern M2C_UNK OSi_SystemCallbackInSwitchThread;
+void OS_InitContext(s32, s32, s32);
+s32 OS_DisableInterrupts(void);
+void OS_RestoreInterrupts(s32);
+extern s32 OSi_SystemCallbackInSwitchThread;
 
-void OS_KillThreadWithPriority(s32 arg0, s32 arg1, s32 arg2) {
-    s32 temp_r4;
-    s32 var_r2;
+void OS_KillThreadWithPriority(s32 thread, s32 arg, s32 priority) {
+    s32 irqState;
+    s32 stack;
 
-    temp_r4 = OS_DisableInterrupts();
-    if (arg0 == M2C_FIELD(&OSi_SystemCallbackInSwitchThread, s32 *, 0x28)) {
-        OSi_ExitThread_ArgSpecified(arg0, arg1);
+    irqState = OS_DisableInterrupts();
+    if (thread == M2C_FIELD(&OSi_SystemCallbackInSwitchThread, s32 *, 0x28)) {
+        OSi_ExitThread_ArgSpecified(thread, arg);
     }
-    OSi_CancelThreadAlarmForSleep(arg0);
-    var_r2 = M2C_FIELD(&OSi_SystemCallbackInSwitchThread, s32 *, 0x1C);
-    if (var_r2 == 0) {
-        var_r2 = M2C_FIELD(arg0, s32 *, 0x94) - 4;
+    OSi_CancelThreadAlarmForSleep(thread);
+    stack = M2C_FIELD(&OSi_SystemCallbackInSwitchThread, s32 *, 0x1C);
+    if (stack == 0) {
+        stack = M2C_FIELD(thread, s32 *, 0x94) - 4;
     }
-    OS_InitContext(arg0, (s32) OSi_ExitThread, var_r2);
-    M2C_FIELD(arg0, s32 *, 4)    = arg1;
-    M2C_FIELD(arg0, s32 *, 0)    = (s32) (M2C_FIELD(arg0, s32 *, 0) | 0x80);
-    M2C_FIELD(arg0, s32 *, 0x64) = 1;
+    OS_InitContext(thread, (s32) OSi_ExitThread, stack);
+    M2C_FIELD(thread, s32 *, 4) = arg;
+    M2C_FIELD(thread, s32 *, 0) |= 0x80;
+    M2C_FIELD(thread, s32 *, 0x64) = 1;
     OS_DisableScheduler();
-    OS_SetThreadPriority(arg0, arg2);
+    OS_SetThreadPriority(thread, priority);
     OS_EnableScheduler();
     OSi_RescheduleThread();
-    OS_RestoreInterrupts(temp_r4);
+    OS_RestoreInterrupts(irqState);
 }

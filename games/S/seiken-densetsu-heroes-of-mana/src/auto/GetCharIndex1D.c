@@ -5,12 +5,12 @@
 static inline const ObjectSize *GetMaxObjectSize(int w, int h) {
     int log_w = w >= 8 ? 3 : MATH_ILog2(w);
     int log_h = h >= 8 ? 3 : MATH_ILog2(h);
-    return &data_ov123_020d073c[log_h][log_w];
+    return &sObjShapeTable[log_h][log_w];
 }
 
 /* NitroSystem GetCharIndex1D: index of the character (cx, cy) in a canvas made of 1D mapped OBJs */
 u32 GetCharIndex1D(u32 cx, u32 cy, u32 areaWidth, u32 areaHeight, u32 objWidth, u32 objHeight) {
-    const u32 fullbits = (u32) (~0);
+    const u32 fullbits = ~0;
     u32 idx            = 0;
 
     for (;;) {
@@ -38,17 +38,17 @@ u32 GetCharIndex1D(u32 cx, u32 cy, u32 areaWidth, u32 areaHeight, u32 objWidth, 
             const u32 objHeightMask = ~objHeightMaskInv;
 
             if (areaAWidth <= cx) {
-                idx += (u32) (areaAWidth * areaAHeight);
+                idx += areaAWidth * areaAHeight;
 
                 cx -= areaAWidth;
                 areaWidth -= areaAWidth;
                 areaHeight = areaAHeight;
             } else {
                 const u32 objWidthMask = ~objWidthMaskInv;
-                idx += (u32) (cy & objHeightMaskInv) * areaAWidth;
-                idx += (u32) (cx & objWidthMaskInv) << objHeight;
-                idx += (u32) (cy & objHeightMask) << objWidth;
-                idx += (u32) (cx & objWidthMask);
+                idx += (cy & objHeightMaskInv) * areaAWidth;
+                idx += (cx & objWidthMaskInv) << objHeight;
+                idx += (cy & objHeightMask) << objWidth;
+                idx += cx & objWidthMask;
                 return idx;
             }
         }

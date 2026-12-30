@@ -1,41 +1,66 @@
 #include "m2c.h"
 
-M2C_UNK SceneEventData_Construct();                      /* extern */
-extern M2C_UNK data_ov004_020ce6dc;
-extern M2C_UNK data_ov004_020ce758;
-extern M2C_UNK data_ov004_020ce99c;
-extern M2C_UNK data_ov004_020cef8c;
+typedef struct {
+    void *vtable;
+    u8 pad_4[0xC];
+    void *vtable_10;
+    u8 pad_14[0x8];
+    void *vtable_1C;
+    void *vtable_20;
+    u8 pad_24[0x8];
+    s32 unk_2C;
+    s32 unk_30;
+    s32 unk_34;
+    s32 unk_38;
+    s32 unk_3C;
+    s32 unk_40;
+    u8 pad_44[0x4];
+    void *vtable_48;
+    u8 pad_4C[0x8];
+    s32 unk_54;
+    s32 unk_58;
+    s32 unk_5C;
+    s32 unk_60;
+    s32 unk_64;
+    s32 unk_68;
+} PivotMotionData;
 
-void *PivotMotionData_ConstructLocal(void *arg0) {
+s32 SceneEventData_Construct();
+extern M2C_UNK gPointSourceVtable;
+extern M2C_UNK gObjMotionParamVtable;
+extern M2C_UNK gAxisSourceVtable;
+extern M2C_UNK gPivotMotionEventDataVtable;
+
+void *PivotMotionData_ConstructLocal(PivotMotionData *self) {
     SceneEventData_Construct();
-    M2C_FIELD(arg0, M2C_UNK **, 0)    = &data_ov004_020cef8c;
-    M2C_FIELD(arg0, M2C_UNK **, 0x10) = &data_ov004_020ce99c;
-    M2C_FIELD(arg0, M2C_UNK **, 0x1C) = &data_ov004_020ce758;
-    M2C_FIELD(arg0, M2C_UNK **, 0x20) = &data_ov004_020ce6dc;
-    M2C_FIELD(arg0, s32 *, 0x2C)      = 0;
-    M2C_FIELD(arg0, s32 *, 0x30)      = 0;
-    M2C_FIELD(arg0, s32 *, 0x34)      = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C)      = 0;
-    M2C_FIELD(arg0, s32 *, 0x30)      = 0;
-    M2C_FIELD(arg0, s32 *, 0x34)      = 0;
-    M2C_FIELD(arg0, s32 *, 0x38)      = 0;
-    M2C_FIELD(arg0, s32 *, 0x3C)      = 0;
-    M2C_FIELD(arg0, s32 *, 0x40)      = 0;
-    M2C_FIELD(arg0, s32 *, 0x38)      = 0;
-    M2C_FIELD(arg0, s32 *, 0x3C)      = 0;
-    M2C_FIELD(arg0, s32 *, 0x40)      = 0;
-    M2C_FIELD(arg0, M2C_UNK **, 0x48) = &data_ov004_020ce6dc;
-    M2C_FIELD(arg0, s32 *, 0x54)      = 0;
-    M2C_FIELD(arg0, s32 *, 0x58)      = 0;
-    M2C_FIELD(arg0, s32 *, 0x5C)      = 0;
-    M2C_FIELD(arg0, s32 *, 0x54)      = 0;
-    M2C_FIELD(arg0, s32 *, 0x58)      = 0;
-    M2C_FIELD(arg0, s32 *, 0x5C)      = 0;
-    M2C_FIELD(arg0, s32 *, 0x60)      = 0;
-    M2C_FIELD(arg0, s32 *, 0x64)      = 0;
-    M2C_FIELD(arg0, s32 *, 0x68)      = 0;
-    M2C_FIELD(arg0, s32 *, 0x60)      = 0;
-    M2C_FIELD(arg0, s32 *, 0x64)      = 0;
-    M2C_FIELD(arg0, s32 *, 0x68)      = 0;
-    return arg0;
+    self->vtable    = &gPivotMotionEventDataVtable;
+    self->vtable_10 = &gAxisSourceVtable;
+    self->vtable_1C = &gObjMotionParamVtable;
+    self->vtable_20 = &gPointSourceVtable;
+    self->unk_2C    = 0;
+    self->unk_30    = 0;
+    self->unk_34    = 0;
+    self->unk_2C    = 0;
+    self->unk_30    = 0;
+    self->unk_34    = 0;
+    self->unk_38    = 0;
+    self->unk_3C    = 0;
+    self->unk_40    = 0;
+    self->unk_38    = 0;
+    self->unk_3C    = 0;
+    self->unk_40    = 0;
+    self->vtable_48 = &gPointSourceVtable;
+    self->unk_54    = 0;
+    self->unk_58    = 0;
+    self->unk_5C    = 0;
+    self->unk_54    = 0;
+    self->unk_58    = 0;
+    self->unk_5C    = 0;
+    self->unk_60    = 0;
+    self->unk_64    = 0;
+    self->unk_68    = 0;
+    self->unk_60    = 0;
+    self->unk_64    = 0;
+    self->unk_68    = 0;
+    return self;
 }

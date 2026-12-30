@@ -1,58 +1,58 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK WifiSetupButtonBar_Lock();                      /* extern */
-M2C_UNK WifiSetupApp_SetStateFunc(M2C_UNK *);             /* extern */
-s32 WifiSetupApScan_GetList(void **);                   /* extern */
-M2C_UNK WifiSetupSound_Stop();                      /* extern */
-M2C_UNK WifiSetupSound_Play(M2C_UNK);               /* extern */
-M2C_UNK WifiSetupDialog_Open(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
-extern s8 data_ov123_020e4688;
-extern u16 data_ov123_020e468c;
-extern M2C_UNK WifiSetupApScanScreen_WaitDialog;
-extern M2C_UNK WifiSetupApScanScreen_Exit;
+s32 WifiSetupButtonBar_Lock();
+s32 WifiSetupApp_SetStateFunc(s32 *);
+s32 WifiSetupApScan_GetList(void **);
+s32 WifiSetupSound_Stop();
+s32 WifiSetupSound_Play(s32);
+s32 WifiSetupDialog_Open(s32, s32, s32, s32, s32);
+extern s8 sApScanScreenState;
+extern u16 sApScanTimer;
+extern s32 WifiSetupApScanScreen_WaitDialog;
+extern s32 WifiSetupApScanScreen_Exit;
 
 void WifiSetupApScanScreen_UpdateScan(void) {
-    void *sp4;
-    s32 temp_r0;
-    s32 var_r3;
-    void *var_r2;
+    void *apList;
+    s32 apCount;
+    s32 i;
+    void *ap;
 
-    data_ov123_020e468c += 1;
-    if ((u32) data_ov123_020e468c < 0x12CU) {
+    sApScanTimer += 1;
+    if ((u32) sApScanTimer < 0x12CU) {
         return;
     }
     WifiSetupSound_Stop();
-    temp_r0 = WifiSetupApScan_GetList(&sp4);
-    if (temp_r0 == 0) {
-        data_ov123_020e4688 = 2;
+    apCount = WifiSetupApScan_GetList(&apList);
+    if (apCount == 0) {
+        sApScanScreenState = 2;
         WifiSetupDialog_Open(0xF, 1, 1, -1, 0);
         WifiSetupSound_Play(0x12);
         WifiSetupButtonBar_Lock();
         WifiSetupApp_SetStateFunc(&WifiSetupApScanScreen_WaitDialog);
         return;
     }
-    var_r3 = 0;
-    if (temp_r0 > 0) {
-        var_r2 = sp4;
+    i = 0;
+    if (apCount > 0) {
+        ap = apList;
     loop_6:
-        if (M2C_FIELD(var_r2, u8 *, 0x28) == 2) {
-            var_r3 += 1;
-            var_r2 += 0x2A;
-            if (var_r3 < temp_r0) {
+        if (M2C_FIELD(ap, u8 *, 0x28) == 2) {
+            i += 1;
+            ap += 0x2A;
+            if (i < apCount) {
                 goto loop_6;
             }
         }
     }
-    if (var_r3 == temp_r0) {
-        data_ov123_020e4688 = 3;
+    if (i == apCount) {
+        sApScanScreenState = 3;
         WifiSetupDialog_Open(0xE, 1, 1, -1, 0);
         WifiSetupSound_Play(0x12);
         WifiSetupButtonBar_Lock();
         WifiSetupApp_SetStateFunc(&WifiSetupApScanScreen_WaitDialog);
         return;
     }
-    data_ov123_020e4688 = 1;
+    sApScanScreenState = 1;
     WifiSetupSound_Play(0xF);
     WifiSetupApp_SetStateFunc(&WifiSetupApScanScreen_Exit);
 }

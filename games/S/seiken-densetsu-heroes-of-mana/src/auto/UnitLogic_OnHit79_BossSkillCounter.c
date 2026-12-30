@@ -1,46 +1,25 @@
+#include "game_state.h"
 #include "m2c.h"
 
-typedef struct U {
-    u8 pad[0x10];
-    u16 f10;
-    u16 f12;
-} U;
+void ActionWazaByLogic(Unit *, s32, s32, s32);
+void ReadySetUpWazaAt(Unit *);
+s32 distanceForBattle(s32, Unit *);
+void changeOcc(s32, Unit *, s32, s32);
 
-typedef struct A {
-    u8 pad[0xe8];
-    U *fe8;
-} A;
-
-typedef struct G {
-    u8 pad[0x40];
-    s32 f40;
-    u8 pad2[0x68 - 0x44];
-    s32 f68;
-    u8 pad3[0x8c - 0x6c];
-    u32 f8c;
-} G;
-
-void ActionWazaByLogic(A *, s32, s32, s32);
-s32 _s32_div_f(s32, u16);
-void ReadySetUpWazaAt(A *);
-s32 distanceForBattle(s32, A *);
-void changeOcc(s32, A *, s32, s32);
-extern G *data_ov000_0204d468;
-
-void UnitLogic_OnHit79_BossSkillCounter(A *a, s32 b) {
+void UnitLogic_OnHit79_BossSkillCounter(Unit *a, s32 b) {
     u32 fl;
-    if (data_ov000_0204d468->f40 == 0) {
-        data_ov000_0204d468->f68 = 0;
+    if (gBattle->scriptVar0 == 0) {
+        gBattle->scriptVar10 = 0;
     }
-    fl = data_ov000_0204d468->f8c & 0x200000;
-    if (data_ov000_0204d468->f68 >= 10 && fl != 0x200000) {
+    fl = gBattle->scriptFlags & 0x200000;
+    if (gBattle->scriptVar10 >= 10 && fl != 0x200000) {
         ActionWazaByLogic(a, 0xd, 0x145, -1);
-        data_ov000_0204d468->f8c |= 0x200000;
-        data_ov000_0204d468->f68 += 1;
+        gBattle->scriptFlags |= 0x200000;
+        gBattle->scriptVar10 += 1;
         return;
     }
-    data_ov000_0204d468->f68 += 1;
-    if (_s32_div_f(a->fe8->f10 * 100, a->fe8->f12) >= 30) {
+    gBattle->scriptVar10 += 1;
+    if (a->status->hp * 100 / a->status->maxHp >= 30) {
         return;
     }
     ReadySetUpWazaAt(a);

@@ -1,113 +1,113 @@
 #include "m2c.h"
-typedef struct D16 {
+typedef struct CheckpointDeck {
     s8 b[16];
-} D16;
-extern D16 data_ov088_020d1828;
+} CheckpointDeck;
+extern CheckpointDeck gScenario83CheckpointDeck;
 s32 CalRnd();
 
-void Scenario83_ShuffleCheckpoints(s32 *a, s32 *b, s32 *c) {
-    D16 deck = data_ov088_020d1828;
+void Scenario83_ShuffleCheckpoints(s32 *campX, s32 *campZ, s32 *campCameraArg) {
+    CheckpointDeck deck = gScenario83CheckpointDeck;
     s32 i;
     s32 j;
-    s8 t;
-    s8 *base;
-    s32 r;
-    s8 *p;
-    p    = deck.b;
-    base = p;
+    s8 tmp;
+    s8 *cards;
+    s32 other;
+    s8 *card;
+    card  = deck.b;
+    cards = card;
     for (j = 0; j < 16; j++) {
-        r       = CalRnd() % 16;
-        t       = *p;
-        *p      = base[r];
-        base[r] = t;
-        p++;
+        other        = CalRnd() % 16;
+        tmp          = *card;
+        *card        = cards[other];
+        cards[other] = tmp;
+        card++;
     }
-    for (i = 0; i < 8; base++, i++) {
-        switch (*base) {
+    for (i = 0; i < 8; cards++, i++) {
+        switch (*cards) {
             case 0:
-                a[i] = 7;
-                b[i] = 1;
-                c[i] = 750;
+                campX[i]         = 7;
+                campZ[i]         = 1;
+                campCameraArg[i] = 750;
                 break;
             case 1:
-                a[i] = 16;
-                b[i] = 5;
-                c[i] = 1050;
+                campX[i]         = 16;
+                campZ[i]         = 5;
+                campCameraArg[i] = 1050;
                 break;
             case 2:
-                a[i] = 22;
-                b[i] = 6;
-                c[i] = 750;
+                campX[i]         = 22;
+                campZ[i]         = 6;
+                campCameraArg[i] = 750;
                 break;
             case 3:
-                a[i] = 27;
-                b[i] = 5;
-                c[i] = 1050;
+                campX[i]         = 27;
+                campZ[i]         = 5;
+                campCameraArg[i] = 1050;
                 break;
             case 4:
-                a[i] = 33;
-                b[i] = 0;
-                c[i] = 1050;
+                campX[i]         = 33;
+                campZ[i]         = 0;
+                campCameraArg[i] = 1050;
                 break;
             case 5:
-                a[i] = 10;
-                b[i] = 12;
-                c[i] = 450;
+                campX[i]         = 10;
+                campZ[i]         = 12;
+                campCameraArg[i] = 450;
                 break;
             case 6:
-                a[i] = 9;
-                b[i] = 23;
-                c[i] = 150;
+                campX[i]         = 9;
+                campZ[i]         = 23;
+                campCameraArg[i] = 150;
                 break;
             case 7:
-                a[i] = 8;
-                b[i] = 27;
-                c[i] = 750;
+                campX[i]         = 8;
+                campZ[i]         = 27;
+                campCameraArg[i] = 750;
                 break;
             case 8:
-                a[i] = 33;
-                b[i] = 19;
-                c[i] = 1050;
+                campX[i]         = 33;
+                campZ[i]         = 19;
+                campCameraArg[i] = 1050;
                 break;
             case 9:
-                a[i] = 26;
-                b[i] = 28;
-                c[i] = 450;
+                campX[i]         = 26;
+                campZ[i]         = 28;
+                campCameraArg[i] = 450;
                 break;
             case 10:
-                a[i] = 8;
-                b[i] = 33;
-                c[i] = 150;
+                campX[i]         = 8;
+                campZ[i]         = 33;
+                campCameraArg[i] = 150;
                 break;
             case 11:
-                a[i] = 15;
-                b[i] = 34;
-                c[i] = 450;
+                campX[i]         = 15;
+                campZ[i]         = 34;
+                campCameraArg[i] = 450;
                 break;
             case 12:
-                a[i] = 16;
-                b[i] = 38;
-                c[i] = 1050;
+                campX[i]         = 16;
+                campZ[i]         = 38;
+                campCameraArg[i] = 1050;
                 break;
             case 13:
-                a[i] = 32;
-                b[i] = 29;
-                c[i] = 1050;
+                campX[i]         = 32;
+                campZ[i]         = 29;
+                campCameraArg[i] = 1050;
                 break;
             case 14:
-                a[i] = 18;
-                b[i] = 16;
-                c[i] = 150;
+                campX[i]         = 18;
+                campZ[i]         = 16;
+                campCameraArg[i] = 150;
                 break;
             case 15:
-                a[i] = 22;
-                b[i] = 16;
-                c[i] = 450;
+                campX[i]         = 22;
+                campZ[i]         = 16;
+                campCameraArg[i] = 450;
                 break;
             default:
-                a[i] = 7;
-                b[i] = 1;
-                c[i] = 750;
+                campX[i]         = 7;
+                campZ[i]         = 1;
+                campCameraArg[i] = 750;
                 break;
         }
     }

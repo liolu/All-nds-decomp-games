@@ -84,7 +84,7 @@ void DWCi_StopMatching(s32, s32);
 void DWCi_StopResendingMatchCommand(void);
 void DWCi_QR2Think(s32);
 
-void DWCi_MatchProcess(s32 arg0) {
+void DWCi_MatchProcess(s32 fullProcess) {
     u32 limit;
 
     if (DWCi_GetMatchWork() == NULL) {
@@ -93,7 +93,7 @@ void DWCi_MatchProcess(s32 arg0) {
     if (DWCi_IsError()) {
         return;
     }
-    if (arg0 == 0) {
+    if (fullProcess == 0) {
         if (DWCi_GetMatchWork()->f10 != 0) {
             qr2_think(DWCi_GetMatchWork()->f10);
         }

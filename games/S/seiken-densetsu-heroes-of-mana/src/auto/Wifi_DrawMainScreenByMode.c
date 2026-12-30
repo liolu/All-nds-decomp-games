@@ -1,37 +1,38 @@
 #include "m2c.h"
+#include "ov122_state.h"
 
-M2C_UNK Wifi_DrawEmptyMainScreen();                      /* extern */
-M2C_UNK Wifi_DrawScrollingPageScreen();                      /* extern */
-M2C_UNK Wifi_DrawRetryCancelScreen();                      /* extern */
-M2C_UNK Wifi_DrawSendingScreen();                      /* extern */
-M2C_UNK Wifi_DrawSendDoneScreen();                      /* extern */
-M2C_UNK Wifi_DrawYesNoBoxScreen();                      /* extern */
-M2C_UNK Wifi_DrawButton2BoxScreen();                      /* extern */
-M2C_UNK Wifi_DrawButton3BoxScreen();                      /* extern */
-M2C_UNK Wifi_DrawButton50Screen();                      /* extern */
-M2C_UNK Wifi_DrawNoticeScreenByState();                      /* extern */
-M2C_UNK Wifi_DrawNoButtonBoxScreen();                      /* extern */
-M2C_UNK Wifi_DrawQuestionScreenMode2();                      /* extern */
-M2C_UNK Wifi_DrawScreenMode4();                      /* extern */
-M2C_UNK Wifi_DrawFatalErrorScreen();                      /* extern */
-M2C_UNK Wifi_DrawDownloadWaitScreen();                      /* extern */
-M2C_UNK Wifi_DrawConfirmOverwriteScreen();                      /* extern */
-M2C_UNK Wifi_DrawProgressScreen();                      /* extern */
-M2C_UNK Wifi_DrawPointsGainedScreen();                      /* extern */
-M2C_UNK Wifi_DrawRankUpScreen();                      /* extern */
-M2C_UNK Wifi_DrawMapUnlockScreen();                      /* extern */
-M2C_UNK Wifi_DrawItemRewardScreen();                      /* extern */
-M2C_UNK Wifi_DrawFourButtonMenu();                      /* extern */
-M2C_UNK Wifi_DrawPageNavScreen();                      /* extern */
-M2C_UNK Wifi_DrawSavingScreen();                      /* extern */
-M2C_UNK Wifi_DrawRewardListScreen();                      /* extern */
-M2C_UNK Wifi_DrawRankingListScreen();                      /* extern */
-M2C_UNK Wifi_DrawList3Screen();                      /* extern */
-M2C_UNK Wifi_DrawList4Screen();                      /* extern */
-extern M2C_UNK data_ov122_02061504;
+s32 Wifi_DrawEmptyMainScreen();
+s32 Wifi_DrawScrollingPageScreen();
+s32 Wifi_DrawRetryCancelScreen();
+s32 Wifi_DrawSendingScreen();
+s32 Wifi_DrawSendDoneScreen();
+s32 Wifi_DrawYesNoBoxScreen();
+s32 Wifi_DrawButton2BoxScreen();
+s32 Wifi_DrawButton3BoxScreen();
+s32 Wifi_DrawButton50Screen();
+s32 Wifi_DrawNoticeScreenByState();
+s32 Wifi_DrawNoButtonBoxScreen();
+s32 Wifi_DrawQuestionScreenMode2();
+s32 Wifi_DrawScreenMode4();
+s32 Wifi_DrawFatalErrorScreen();
+s32 Wifi_DrawDownloadWaitScreen();
+s32 Wifi_DrawConfirmOverwriteScreen();
+s32 Wifi_DrawProgressScreen();
+s32 Wifi_DrawPointsGainedScreen();
+s32 Wifi_DrawRankUpScreen();
+s32 Wifi_DrawMapUnlockScreen();
+s32 Wifi_DrawItemRewardScreen();
+s32 Wifi_DrawFourButtonMenu();
+s32 Wifi_DrawPageNavScreen();
+s32 Wifi_DrawSavingScreen();
+s32 Wifi_DrawRewardListScreen();
+s32 Wifi_DrawRankingListScreen();
+s32 Wifi_DrawList3Screen();
+s32 Wifi_DrawList4Screen();
+extern WifiWork sWifiWork;
 
 void Wifi_DrawMainScreenByMode(void) {
-    switch ((u32) M2C_FIELD(&data_ov122_02061504, u32 *, 0xDD4)) { /* irregular */
+    switch ((u32) sWifiWork.screenMode) { /* irregular */
         case 0x2000000:
             Wifi_DrawRetryCancelScreen();
             return;

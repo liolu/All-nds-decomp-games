@@ -16,20 +16,20 @@ void WifiSetup_MD5Update(BitSt *s, u8 *data, u32 len) {
     u32 r4;
     u32 bits;
 
-    t         = (s->bitpos >> 3) & 0x3F;
-    bits      = len << 3;
-    s->bitpos = s->bitpos + bits;
+    t    = (s->bitpos >> 3) & 0x3F;
+    bits = len << 3;
+    s->bitpos += bits;
     if (s->bitpos < bits) {
-        s->bytes = s->bytes + 1;
+        s->bytes += 1;
     }
-    s->bytes = s->bytes + (len >> 0x1D);
-    r4       = 0x40 - t;
+    s->bytes += len >> 0x1D;
+    r4 = 0x40 - t;
     if (len >= r4) {
         WifiSetup_MD5Memcpy(s->buf + t, data, r4);
         WifiSetup_MD5Transform(s, s->buf);
         while (r4 + 0x3F < len) {
             WifiSetup_MD5Transform(s, data + r4);
-            r4 = r4 + 0x40;
+            r4 += 0x40;
         }
         t = 0;
     } else {

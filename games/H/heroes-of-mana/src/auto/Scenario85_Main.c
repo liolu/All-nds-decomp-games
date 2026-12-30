@@ -1,3 +1,4 @@
+#include "game_state.h"
 #include "m2c.h"
 
 void OS_SleepThread(s32);
@@ -46,50 +47,17 @@ void MTG_FreeBattleEnd1(void);
 void MTG_FreeBattleEnd2(s32);
 void EndScriptRoutine(void);
 
-typedef struct {
-    u8 pad0[0x210];
-    u32 a : 14;
-    u32 b : 14;
-    u32 c : 4;
-    u8 pad1[0x2d0 - 0x214];
-} Unit;
-typedef struct {
-    u8 pad0[0x28];
-    Unit *units;
-} Glob;
-typedef struct {
-    u8 pad0[0x14];
-    u32 lo : 8;
-    u32 idx : 4;
-    u32 hi : 20;
-    u8 pad1[0x90 - 0x18];
-    s32 w90;
-    u8 pad3[0xd0 - 0x94];
-    u32 f0 : 5;
-    u32 f5 : 1;
-    u32 f6 : 7;
-    u32 f13 : 4;
-    u32 f17 : 15;
-    u32 step : 16;
-    u32 stepHi : 16;
-    u8 padD8[0x688];
-    u32 b0 : 1;
-    u32 brest : 31;
-} SceneWork;
-extern SceneWork *data_ov000_02051548;
-extern Glob *data_0203673c;
-
 void Scenario85_Main(void) {
     s32 seen;
 
     for (;;) {
-        switch (data_ov000_02051548->step) {
+        switch (gBattle->step) {
             default:
                 ReleaseRetryData();
                 InitializeOtherKuniAndUnit();
-                if (data_ov000_02051548->f5 != 0) {
+                if (gBattle->flag_D0_5 != 0) {
                     InitializeKuniAndUnit();
-                    data_ov000_02051548->w90 = 0x19;
+                    gBattle->storyProgress = 0x19;
                 }
                 Routine_FadeOutAll();
                 MTG_BGM_FadeOutAndChange(0x20);
@@ -140,7 +108,7 @@ void Scenario85_Main(void) {
                 ObjSet_allclear();
                 SG_setParty();
                 SetUpCarisumaSally();
-                data_ov000_02051548->f13 = 1;
+                gBattle->mode_D0_13 = 1;
                 SetUpSallyForCharNo(0xA, 2);
                 Routine_SetEvPosMode(2);
                 SelectCarisumaChar();
@@ -161,29 +129,29 @@ void Scenario85_Main(void) {
                 EventDurringTitle(0x2135);
             case 0x2135:
                 if (GetUnitStatus(0xA) == 1) {
-                    data_ov000_02051548->step = 0x2192;
+                    gBattle->step = 0x2192;
                     continue;
                 }
                 if (GetUnitStatus(0xF04) == 1) {
-                    data_ov000_02051548->step = 0x2190;
+                    gBattle->step = 0x2190;
                     continue;
                 }
                 if (GetUnitStatus(0xB) == 0) {
-                    data_ov000_02051548->step = 0x2194;
+                    gBattle->step = 0x2194;
                     continue;
                 }
                 if (checkCanSeeUnit(0xF01) != 0 && seen == 0) {
-                    seen                      = 1;
-                    data_ov000_02051548->step = 0x2136;
+                    seen          = 1;
+                    gBattle->step = 0x2136;
                     continue;
                 }
-                if (data_0203673c->units[data_ov000_02051548->idx].b != 0) {
-                    data_ov000_02051548->step = 0x2196;
+                if (gGameData->nations[gBattle->myNation].trent != 0) {
+                    gBattle->step = 0x2196;
                     continue;
                 }
-                data_ov000_02051548->b0 = 0;
+                gBattle->scriptAwake = 0;
                 OS_SleepThread(0);
-                data_ov000_02051548->step = 0x2135;
+                gBattle->step = 0x2135;
                 continue;
             case 0x2192:
                 MTG_StartEvent();
@@ -226,7 +194,7 @@ void Scenario85_Main(void) {
                 EventDurringTitle(0x2137);
             case 0x2137:
                 MTG_EndEvent();
-                data_ov000_02051548->step = 0x2135;
+                gBattle->step = 0x2135;
                 continue;
             case 0x2194:
                 MTG_StartEvent();

@@ -1,21 +1,15 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-M2C_UNK FaceReleaseInMessage(s32, s32);              /* extern */
+s32 FaceReleaseInMessage(s32, s32);
 
-void AllFaceReleaseInMessage(s32 arg5) {
-    s32 var_r5;
-    s32 var_r6;
+void AllFaceReleaseInMessage(s32 unused) {
+    s32 screen;
+    s32 side;
 
-    var_r5 = 0;
-    do {
-        var_r6 = 0;
-    loop_2:
-        FaceReleaseInMessage(var_r6, var_r5);
-        var_r6 += 1;
-        if (var_r6 < 2) {
-            goto loop_2;
+    for (screen = 0; screen < 2; screen++) {
+        for (side = 0; side < 2; side++) {
+            FaceReleaseInMessage(side, screen);
         }
-        var_r5 += 1;
-    } while (var_r5 < 2);
+    }
 }

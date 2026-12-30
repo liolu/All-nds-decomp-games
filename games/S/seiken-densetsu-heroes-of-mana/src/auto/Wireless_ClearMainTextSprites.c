@@ -1,17 +1,12 @@
 #include "m2c.h"
-
-typedef struct {
-    s32 unk0;
-    s16 unk4;
-    u16 pad;
-} E;
+#include "ov121_state.h"
 
 typedef struct {
     u8 pad[0x410];
-    E arr[12][8];
-} D;
+    WirelessTextRowSprite rows[12][8];
+} WirelessTextRows;
 
-extern D data_ov121_020f1b60;
+extern St_ov121_020f6d60 sWirelessWork;
 
 void Wireless_ClearMainTextSprites(void) {
     s32 i;
@@ -19,8 +14,8 @@ void Wireless_ClearMainTextSprites(void) {
 
     for (i = 0; i < 12; i++) {
         for (j = 0; j < 8; j++) {
-            data_ov121_020f1b60.arr[i][j].unk0 = 0x200;
-            data_ov121_020f1b60.arr[i][j].unk4 = 0;
+            (*(WirelessTextRows *) &sWirelessWork).rows[i][j].attr01 = 0x200;
+            (*(WirelessTextRows *) &sWirelessWork).rows[i][j].attr2  = 0;
         }
     }
 }

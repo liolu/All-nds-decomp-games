@@ -1,91 +1,90 @@
-#include "m2c.h"
+#include "game_state.h"
 
-M2C_UNK Routine_SetEvPos(M2C_UNK);               /* extern */
-M2C_UNK ObjSet(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-s32 GetUnitStatus(s32);                       /* extern */
-M2C_UNK RecoverHpOrResourceByPer(s32, M2C_UNK);          /* extern */
-M2C_UNK Routine_SetEvPosFadeIn();                      /* extern */
-extern void *data_ov000_02051548;
+s32 Routine_SetEvPos(s32);
+s32 ObjSet(s32, s32, s32, s32);
+s32 GetUnitStatus(s32);
+s32 RecoverHpOrResourceByPer(s32, s32);
+s32 Routine_SetEvPosFadeIn();
 
 void Scenario27_RespawnUnitsF01ToF03(void) {
-    s32 var_r4;
-    u32 temp_r0;
-    u32 temp_r0_2;
-    u32 temp_r0_3;
+    s32 spotBit;
+    u32 spot;
+    u32 spot2;
+    u32 spot3;
 
-    var_r4 = 0;
+    spotBit = 0;
     if ((GetUnitStatus(0xF04) == 2) || (GetUnitStatus(0xF04) == 3)) {
-        temp_r0 = M2C_FIELD(data_ov000_02051548, u32 *, 0x58);
-        switch (temp_r0) {                          /* switch 1 */
+        spot = gBattle->scriptVar6;
+        switch (spot) {                          /* switch 1 */
             default:                                    /* switch 1 */
                 break;
             case 0:                                     /* switch 1 */
-                var_r4 = 1;
-                if ((M2C_FIELD(data_ov000_02051548, u32 *, 0x5C) == 5) && (GetUnitStatus(0xF02) != 0)) {
-                    var_r4 = 0;
-                } else if ((M2C_FIELD(data_ov000_02051548, u32 *, 0x60) == 5) && (GetUnitStatus(0xF03) != 0)) {
-                    var_r4 = 0;
-                } else if (M2C_FIELD(data_ov000_02051548, s32 *, 0x64) == 5) {
-                    var_r4 = 0;
+                spotBit = 1;
+                if ((gBattle->scriptVar7 == 5) && (GetUnitStatus(0xF02) != 0)) {
+                    spotBit = 0;
+                } else if ((gBattle->scriptVar8 == 5) && (GetUnitStatus(0xF03) != 0)) {
+                    spotBit = 0;
+                } else if (gBattle->scriptVar9 == 5) {
+                    spotBit = 0;
                 }
                 break;
             case 1:                                     /* switch 1 */
-                var_r4 = 2;
-                if ((M2C_FIELD(data_ov000_02051548, u32 *, 0x5C) == 4) && (GetUnitStatus(0xF02) != 0)) {
-                    var_r4 = 0;
-                } else if ((M2C_FIELD(data_ov000_02051548, u32 *, 0x60) == 4) && (GetUnitStatus(0xF03) != 0)) {
-                    var_r4 = 0;
-                } else if (M2C_FIELD(data_ov000_02051548, s32 *, 0x64) == 4) {
-                    var_r4 = 0;
+                spotBit = 2;
+                if ((gBattle->scriptVar7 == 4) && (GetUnitStatus(0xF02) != 0)) {
+                    spotBit = 0;
+                } else if ((gBattle->scriptVar8 == 4) && (GetUnitStatus(0xF03) != 0)) {
+                    spotBit = 0;
+                } else if (gBattle->scriptVar9 == 4) {
+                    spotBit = 0;
                 }
                 break;
             case 2:                                     /* switch 1 */
-                var_r4 = 4;
-                if ((M2C_FIELD(data_ov000_02051548, u32 *, 0x5C) == 3) && (GetUnitStatus(0xF02) != 0)) {
-                    var_r4 = 0;
-                } else if ((M2C_FIELD(data_ov000_02051548, u32 *, 0x60) == 3) && (GetUnitStatus(0xF03) != 0)) {
-                    var_r4 = 0;
-                } else if (M2C_FIELD(data_ov000_02051548, s32 *, 0x64) == 3) {
-                    var_r4 = 0;
+                spotBit = 4;
+                if ((gBattle->scriptVar7 == 3) && (GetUnitStatus(0xF02) != 0)) {
+                    spotBit = 0;
+                } else if ((gBattle->scriptVar8 == 3) && (GetUnitStatus(0xF03) != 0)) {
+                    spotBit = 0;
+                } else if (gBattle->scriptVar9 == 3) {
+                    spotBit = 0;
                 }
                 break;
             case 3:                                     /* switch 1 */
-                var_r4 = 8;
-                if ((M2C_FIELD(data_ov000_02051548, u32 *, 0x5C) == 2) && (GetUnitStatus(0xF02) != 0)) {
-                    var_r4 = 0;
-                } else if ((M2C_FIELD(data_ov000_02051548, u32 *, 0x60) == 2) && (GetUnitStatus(0xF03) != 0)) {
-                    var_r4 = 0;
-                } else if (M2C_FIELD(data_ov000_02051548, s32 *, 0x64) == 2) {
-                    var_r4 = 0;
+                spotBit = 8;
+                if ((gBattle->scriptVar7 == 2) && (GetUnitStatus(0xF02) != 0)) {
+                    spotBit = 0;
+                } else if ((gBattle->scriptVar8 == 2) && (GetUnitStatus(0xF03) != 0)) {
+                    spotBit = 0;
+                } else if (gBattle->scriptVar9 == 2) {
+                    spotBit = 0;
                 }
                 break;
             case 4:                                     /* switch 1 */
-                var_r4 = 0x10;
-                if ((M2C_FIELD(data_ov000_02051548, u32 *, 0x5C) == 1) && (GetUnitStatus(0xF02) != 0)) {
-                    var_r4 = 0;
-                } else if ((M2C_FIELD(data_ov000_02051548, u32 *, 0x60) == 1) && (GetUnitStatus(0xF03) != 0)) {
-                    var_r4 = 0;
-                } else if (M2C_FIELD(data_ov000_02051548, s32 *, 0x64) == 1) {
-                    var_r4 = 0;
+                spotBit = 0x10;
+                if ((gBattle->scriptVar7 == 1) && (GetUnitStatus(0xF02) != 0)) {
+                    spotBit = 0;
+                } else if ((gBattle->scriptVar8 == 1) && (GetUnitStatus(0xF03) != 0)) {
+                    spotBit = 0;
+                } else if (gBattle->scriptVar9 == 1) {
+                    spotBit = 0;
                 }
                 break;
             case 5:                                     /* switch 1 */
-                var_r4 = 0x20;
-                if ((M2C_FIELD(data_ov000_02051548, u32 *, 0x5C) == 0) && (GetUnitStatus(0xF02) != 0)) {
-                    var_r4 = 0;
-                } else if ((M2C_FIELD(data_ov000_02051548, u32 *, 0x60) == 0) && (GetUnitStatus(0xF03) != 0)) {
-                    var_r4 = 0;
-                } else if (M2C_FIELD(data_ov000_02051548, s32 *, 0x64) == 0) {
-                    var_r4 = 0;
+                spotBit = 0x20;
+                if ((gBattle->scriptVar7 == 0) && (GetUnitStatus(0xF02) != 0)) {
+                    spotBit = 0;
+                } else if ((gBattle->scriptVar8 == 0) && (GetUnitStatus(0xF03) != 0)) {
+                    spotBit = 0;
+                } else if (gBattle->scriptVar9 == 0) {
+                    spotBit = 0;
                 }
                 break;
         }
-        if ((GetUnitStatus(0xF01) == 0) && (var_r4 != 0)) {
+        if ((GetUnitStatus(0xF01) == 0) && (spotBit != 0)) {
             Routine_SetEvPosFadeIn();
             Routine_SetEvPos(2);
             RecoverHpOrResourceByPer(0xF01, 0x64);
-            M2C_FIELD(data_ov000_02051548, s32 *, 0x54) = (s32) (M2C_FIELD(data_ov000_02051548, s32 *, 0x54) ^ 1);
-            switch (var_r4) {                       /* switch 2; irregular */
+            gBattle->scriptVar5 ^= 1;
+            switch (spotBit) {                       /* switch 2; irregular */
                 case 1:                                 /* switch 2 */
                     ObjSet(0xF01, 7, 0x10, 0xB);
                     ObjSet(0xF01, 3, 4, 0);
@@ -113,69 +112,69 @@ void Scenario27_RespawnUnitsF01ToF03(void) {
             }
         }
     }
-    if ((var_r4 != 0) && ((GetUnitStatus(0xF05) == 2) || (GetUnitStatus(0xF05) == 3))) {
-        temp_r0_2 = M2C_FIELD(data_ov000_02051548, u32 *, 0x5C);
-        switch (temp_r0_2) {                        /* switch 3 */
+    if ((spotBit != 0) && ((GetUnitStatus(0xF05) == 2) || (GetUnitStatus(0xF05) == 3))) {
+        spot2 = gBattle->scriptVar7;
+        switch (spot2) {                        /* switch 3 */
             default:                                    /* switch 3 */
                 break;
             case 0:                                     /* switch 3 */
-                var_r4 = 1;
-                if ((M2C_FIELD(data_ov000_02051548, u32 *, 0x58) == 5) && (GetUnitStatus(0xF01) != 0)) {
-                    var_r4 = 0;
-                } else if ((M2C_FIELD(data_ov000_02051548, u32 *, 0x60) == 5) && (GetUnitStatus(0xF03) != 0)) {
-                    var_r4 = 0;
-                } else if (M2C_FIELD(data_ov000_02051548, s32 *, 0x64) == 5) {
-                    var_r4 = 0;
+                spotBit = 1;
+                if ((gBattle->scriptVar6 == 5) && (GetUnitStatus(0xF01) != 0)) {
+                    spotBit = 0;
+                } else if ((gBattle->scriptVar8 == 5) && (GetUnitStatus(0xF03) != 0)) {
+                    spotBit = 0;
+                } else if (gBattle->scriptVar9 == 5) {
+                    spotBit = 0;
                 }
                 break;
             case 1:                                     /* switch 3 */
-                var_r4 = 2;
-                if ((M2C_FIELD(data_ov000_02051548, u32 *, 0x58) == 4) && (GetUnitStatus(0xF01) != 0)) {
-                    var_r4 = 0;
-                } else if ((M2C_FIELD(data_ov000_02051548, u32 *, 0x60) == 4) && (GetUnitStatus(0xF03) != 0)) {
-                    var_r4 = 0;
-                } else if (M2C_FIELD(data_ov000_02051548, s32 *, 0x64) == 4) {
-                    var_r4 = 0;
+                spotBit = 2;
+                if ((gBattle->scriptVar6 == 4) && (GetUnitStatus(0xF01) != 0)) {
+                    spotBit = 0;
+                } else if ((gBattle->scriptVar8 == 4) && (GetUnitStatus(0xF03) != 0)) {
+                    spotBit = 0;
+                } else if (gBattle->scriptVar9 == 4) {
+                    spotBit = 0;
                 }
                 break;
             case 2:                                     /* switch 3 */
-                var_r4 = 4;
-                if ((M2C_FIELD(data_ov000_02051548, u32 *, 0x58) == 3) && (GetUnitStatus(0xF01) != 0)) {
-                    var_r4 = 0;
-                } else if ((M2C_FIELD(data_ov000_02051548, u32 *, 0x60) == 3) && (GetUnitStatus(0xF03) != 0)) {
-                    var_r4 = 0;
-                } else if (M2C_FIELD(data_ov000_02051548, s32 *, 0x64) == 3) {
-                    var_r4 = 0;
+                spotBit = 4;
+                if ((gBattle->scriptVar6 == 3) && (GetUnitStatus(0xF01) != 0)) {
+                    spotBit = 0;
+                } else if ((gBattle->scriptVar8 == 3) && (GetUnitStatus(0xF03) != 0)) {
+                    spotBit = 0;
+                } else if (gBattle->scriptVar9 == 3) {
+                    spotBit = 0;
                 }
                 break;
             case 3:                                     /* switch 3 */
-                var_r4 = 8;
-                if ((M2C_FIELD(data_ov000_02051548, u32 *, 0x58) == 2) && (GetUnitStatus(0xF01) != 0)) {
-                    var_r4 = 0;
-                } else if ((M2C_FIELD(data_ov000_02051548, u32 *, 0x60) == 2) && (GetUnitStatus(0xF03) != 0)) {
-                    var_r4 = 0;
-                } else if (M2C_FIELD(data_ov000_02051548, s32 *, 0x64) == 2) {
-                    var_r4 = 0;
+                spotBit = 8;
+                if ((gBattle->scriptVar6 == 2) && (GetUnitStatus(0xF01) != 0)) {
+                    spotBit = 0;
+                } else if ((gBattle->scriptVar8 == 2) && (GetUnitStatus(0xF03) != 0)) {
+                    spotBit = 0;
+                } else if (gBattle->scriptVar9 == 2) {
+                    spotBit = 0;
                 }
                 break;
             case 4:                                     /* switch 3 */
-                var_r4 = 0x10;
-                if ((M2C_FIELD(data_ov000_02051548, u32 *, 0x58) == 1) && (GetUnitStatus(0xF01) != 0)) {
-                    var_r4 = 0;
-                } else if ((M2C_FIELD(data_ov000_02051548, u32 *, 0x60) == 1) && (GetUnitStatus(0xF03) != 0)) {
-                    var_r4 = 0;
-                } else if (M2C_FIELD(data_ov000_02051548, s32 *, 0x64) == 1) {
-                    var_r4 = 0;
+                spotBit = 0x10;
+                if ((gBattle->scriptVar6 == 1) && (GetUnitStatus(0xF01) != 0)) {
+                    spotBit = 0;
+                } else if ((gBattle->scriptVar8 == 1) && (GetUnitStatus(0xF03) != 0)) {
+                    spotBit = 0;
+                } else if (gBattle->scriptVar9 == 1) {
+                    spotBit = 0;
                 }
                 break;
             case 5:                                     /* switch 3 */
-                var_r4 = 0x20;
-                if ((M2C_FIELD(data_ov000_02051548, u32 *, 0x58) == 0) && (GetUnitStatus(0xF01) != 0)) {
-                    var_r4 = 0;
-                } else if ((M2C_FIELD(data_ov000_02051548, u32 *, 0x60) == 0) && (GetUnitStatus(0xF03) != 0)) {
-                    var_r4 = 0;
-                } else if (M2C_FIELD(data_ov000_02051548, s32 *, 0x64) == 0) {
-                    var_r4 = 0;
+                spotBit = 0x20;
+                if ((gBattle->scriptVar6 == 0) && (GetUnitStatus(0xF01) != 0)) {
+                    spotBit = 0;
+                } else if ((gBattle->scriptVar8 == 0) && (GetUnitStatus(0xF03) != 0)) {
+                    spotBit = 0;
+                } else if (gBattle->scriptVar9 == 0) {
+                    spotBit = 0;
                 }
                 break;
         }
@@ -183,8 +182,8 @@ void Scenario27_RespawnUnitsF01ToF03(void) {
             Routine_SetEvPosFadeIn();
             Routine_SetEvPos(3);
             RecoverHpOrResourceByPer(0xF02, 0x64);
-            M2C_FIELD(data_ov000_02051548, s32 *, 0x54) = (s32) (M2C_FIELD(data_ov000_02051548, s32 *, 0x54) ^ 2);
-            switch (var_r4) {                       /* switch 4; irregular */
+            gBattle->scriptVar5 ^= 2;
+            switch (spotBit) {                       /* switch 4; irregular */
                 case 1:                                 /* switch 4 */
                     ObjSet(0xF02, 7, 0x10, 0xB);
                     ObjSet(0xF02, 3, 4, 0);
@@ -212,74 +211,74 @@ void Scenario27_RespawnUnitsF01ToF03(void) {
             }
         }
     }
-    if (var_r4 == 0) {
+    if (spotBit == 0) {
         return;
     }
     if ((GetUnitStatus(0xF06) != 2) && (GetUnitStatus(0xF06) != 3)) {
         return;
     }
-    temp_r0_3 = M2C_FIELD(data_ov000_02051548, u32 *, 0x60);
-    switch (temp_r0_3) {                            /* switch 5 */
+    spot3 = gBattle->scriptVar8;
+    switch (spot3) {                            /* switch 5 */
         default:                                        /* switch 5 */
             break;
         case 0:                                         /* switch 5 */
-            var_r4 = 1;
-            if ((M2C_FIELD(data_ov000_02051548, u32 *, 0x58) == 5) && (GetUnitStatus(0xF01) != 0)) {
-                var_r4 = 0;
-            } else if ((M2C_FIELD(data_ov000_02051548, u32 *, 0x5C) == 5) && (GetUnitStatus(0xF02) != 0)) {
-                var_r4 = 0;
-            } else if (M2C_FIELD(data_ov000_02051548, s32 *, 0x64) == 5) {
-                var_r4 = 0;
+            spotBit = 1;
+            if ((gBattle->scriptVar6 == 5) && (GetUnitStatus(0xF01) != 0)) {
+                spotBit = 0;
+            } else if ((gBattle->scriptVar7 == 5) && (GetUnitStatus(0xF02) != 0)) {
+                spotBit = 0;
+            } else if (gBattle->scriptVar9 == 5) {
+                spotBit = 0;
             }
             break;
         case 1:                                         /* switch 5 */
-            var_r4 = 2;
-            if ((M2C_FIELD(data_ov000_02051548, u32 *, 0x58) == 4) && (GetUnitStatus(0xF01) != 0)) {
-                var_r4 = 0;
-            } else if ((M2C_FIELD(data_ov000_02051548, u32 *, 0x5C) == 4) && (GetUnitStatus(0xF02) != 0)) {
-                var_r4 = 0;
-            } else if (M2C_FIELD(data_ov000_02051548, s32 *, 0x64) == 4) {
-                var_r4 = 0;
+            spotBit = 2;
+            if ((gBattle->scriptVar6 == 4) && (GetUnitStatus(0xF01) != 0)) {
+                spotBit = 0;
+            } else if ((gBattle->scriptVar7 == 4) && (GetUnitStatus(0xF02) != 0)) {
+                spotBit = 0;
+            } else if (gBattle->scriptVar9 == 4) {
+                spotBit = 0;
             }
             break;
         case 2:                                         /* switch 5 */
-            var_r4 = 4;
-            if ((M2C_FIELD(data_ov000_02051548, u32 *, 0x58) == 3) && (GetUnitStatus(0xF01) != 0)) {
-                var_r4 = 0;
-            } else if ((M2C_FIELD(data_ov000_02051548, u32 *, 0x5C) == 3) && (GetUnitStatus(0xF02) != 0)) {
-                var_r4 = 0;
-            } else if (M2C_FIELD(data_ov000_02051548, s32 *, 0x64) == 3) {
-                var_r4 = 0;
+            spotBit = 4;
+            if ((gBattle->scriptVar6 == 3) && (GetUnitStatus(0xF01) != 0)) {
+                spotBit = 0;
+            } else if ((gBattle->scriptVar7 == 3) && (GetUnitStatus(0xF02) != 0)) {
+                spotBit = 0;
+            } else if (gBattle->scriptVar9 == 3) {
+                spotBit = 0;
             }
             break;
         case 3:                                         /* switch 5 */
-            var_r4 = 8;
-            if ((M2C_FIELD(data_ov000_02051548, u32 *, 0x58) == 2) && (GetUnitStatus(0xF01) != 0)) {
-                var_r4 = 0;
-            } else if ((M2C_FIELD(data_ov000_02051548, u32 *, 0x5C) == 2) && (GetUnitStatus(0xF02) != 0)) {
-                var_r4 = 0;
-            } else if (M2C_FIELD(data_ov000_02051548, s32 *, 0x64) == 2) {
-                var_r4 = 0;
+            spotBit = 8;
+            if ((gBattle->scriptVar6 == 2) && (GetUnitStatus(0xF01) != 0)) {
+                spotBit = 0;
+            } else if ((gBattle->scriptVar7 == 2) && (GetUnitStatus(0xF02) != 0)) {
+                spotBit = 0;
+            } else if (gBattle->scriptVar9 == 2) {
+                spotBit = 0;
             }
             break;
         case 4:                                         /* switch 5 */
-            var_r4 = 0x10;
-            if ((M2C_FIELD(data_ov000_02051548, u32 *, 0x58) == 1) && (GetUnitStatus(0xF01) != 0)) {
-                var_r4 = 0;
-            } else if ((M2C_FIELD(data_ov000_02051548, u32 *, 0x5C) == 1) && (GetUnitStatus(0xF02) != 0)) {
-                var_r4 = 0;
-            } else if (M2C_FIELD(data_ov000_02051548, s32 *, 0x64) == 1) {
-                var_r4 = 0;
+            spotBit = 0x10;
+            if ((gBattle->scriptVar6 == 1) && (GetUnitStatus(0xF01) != 0)) {
+                spotBit = 0;
+            } else if ((gBattle->scriptVar7 == 1) && (GetUnitStatus(0xF02) != 0)) {
+                spotBit = 0;
+            } else if (gBattle->scriptVar9 == 1) {
+                spotBit = 0;
             }
             break;
         case 5:                                         /* switch 5 */
-            var_r4 = 0x20;
-            if ((M2C_FIELD(data_ov000_02051548, u32 *, 0x58) == 0) && (GetUnitStatus(0xF01) != 0)) {
-                var_r4 = 0;
-            } else if ((M2C_FIELD(data_ov000_02051548, u32 *, 0x5C) == 0) && (GetUnitStatus(0xF02) != 0)) {
-                var_r4 = 0;
-            } else if (M2C_FIELD(data_ov000_02051548, s32 *, 0x64) == 0) {
-                var_r4 = 0;
+            spotBit = 0x20;
+            if ((gBattle->scriptVar6 == 0) && (GetUnitStatus(0xF01) != 0)) {
+                spotBit = 0;
+            } else if ((gBattle->scriptVar7 == 0) && (GetUnitStatus(0xF02) != 0)) {
+                spotBit = 0;
+            } else if (gBattle->scriptVar9 == 0) {
+                spotBit = 0;
             }
             break;
     }
@@ -289,8 +288,8 @@ void Scenario27_RespawnUnitsF01ToF03(void) {
     Routine_SetEvPosFadeIn();
     Routine_SetEvPos(4);
     RecoverHpOrResourceByPer(0xF03, 0x64);
-    M2C_FIELD(data_ov000_02051548, s32 *, 0x54) = (s32) (M2C_FIELD(data_ov000_02051548, s32 *, 0x54) ^ 4);
-    switch (var_r4) {                               /* switch 6; irregular */
+    gBattle->scriptVar5 ^= 4;
+    switch (spotBit) {                               /* switch 6; irregular */
         case 1:                                         /* switch 6 */
             ObjSet(0xF03, 7, 0x10, 0xB);
             ObjSet(0xF03, 3, 4, 0);

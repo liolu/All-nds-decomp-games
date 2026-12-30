@@ -1,11 +1,7 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
-typedef struct {
-    u8 pad[0x1d];
-    u8 f1d;
-} G;
-extern G *data_ov123_020dfb54;
-extern u8 data_ov123_020dfb50;
+#include "ov123_state.h"
+extern u8 sConnListCursor;
 extern s8 data_ov123_020d3988[];
 extern void WifiSetupScreens_StartQuit(void);
 extern void WifiSetupConnectionList_WaitEraseDialog(void);
@@ -30,7 +26,7 @@ void WifiSetupConnectionList_CheckButtons(void) {
             switch (WifiSetupApp_GetKind()) {
                 case 0:
                     WifiSetupSound_Play(7);
-                    data_ov123_020dfb54->f1d = 2;
+                    sConnList->exitState = 2;
                     break;
                 case 1:
                     WifiSetupButtonBar_Lock();
@@ -39,8 +35,8 @@ void WifiSetupConnectionList_CheckButtons(void) {
             }
             break;
         case 1:
-            data_ov123_020dfb54->f1d = 1;
-            v                        = data_ov123_020dfb50;
+            sConnList->exitState = 1;
+            v                    = sConnListCursor;
             if (v >= 4) {
                 r4 = v - 4;
                 if (WifiSetupNet_GetSlotType(r4) == 0xff) {

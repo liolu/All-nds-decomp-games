@@ -1,29 +1,29 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
-typedef struct Kao {
-    void *a;
-    void *b;
-    u32 flag : 1;
+typedef struct FaceGfx {
+    void *chars;
+    void *palette;
+    u32 keepChars : 1;
     u32 rest : 31;
-    struct Kao *next;
-} Kao;
+    struct FaceGfx *next;
+} FaceGfx;
 void OS_FreeToHeap(u32, s32, void *);
-void ReleaseKaoGraCommonSub(Kao *k) {
-    if (k == 0) {
+void ReleaseKaoGraCommonSub(FaceGfx *gfx) {
+    if (gfx == 0) {
         return;
     }
-    if (k->next != 0) {
-        ReleaseKaoGraCommonSub(k->next);
+    if (gfx->next != 0) {
+        ReleaseKaoGraCommonSub(gfx->next);
     }
-    if (k->flag == 0 && k->a != 0) {
-        OS_FreeToHeap(0, -1, k->a);
-        k->a = 0;
+    if (gfx->keepChars == 0 && gfx->chars != 0) {
+        OS_FreeToHeap(0, -1, gfx->chars);
+        gfx->chars = 0;
     }
-    if (k->b != 0) {
-        OS_FreeToHeap(0, -1, k->b);
-        k->b = 0;
+    if (gfx->palette != 0) {
+        OS_FreeToHeap(0, -1, gfx->palette);
+        gfx->palette = 0;
     }
-    if (k != 0) {
-        OS_FreeToHeap(0, -1, k);
+    if (gfx != 0) {
+        OS_FreeToHeap(0, -1, gfx);
     }
 }

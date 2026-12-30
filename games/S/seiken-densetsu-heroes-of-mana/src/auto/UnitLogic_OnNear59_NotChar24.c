@@ -1,23 +1,23 @@
 #include "m2c.h"
 
-u32 GetRnd();                          /* extern */
-s32 GetAooNoFromCharNo(M2C_UNK);                   /* extern */
-M2C_UNK changeOcc(M2C_UNK, void *, s32, M2C_UNK); /* extern */
-s32 distanceForBattle(s32, void *);               /* extern */
+u32 GetRnd();
+s32 GetAooNoFromCharNo(s32);
+s32 changeOcc(s32, void *, s32, s32);
+s32 distanceForBattle(s32, void *);
 
-s32 UnitLogic_OnNear59_NotChar24(void *arg0, s32 arg1) {
-    s32 temp_r0;
-    s32 temp_ret;
+s32 UnitLogic_OnNear59_NotChar24(void *unit, s32 enemyNo) {
+    s32 rollCopy;
+    s32 roll;
 
-    if ((distanceForBattle(arg1, arg0) == 1) && (arg1 != GetAooNoFromCharNo(0x18))) {
-        changeOcc(3, arg0, arg1, 0);
+    if ((distanceForBattle(enemyNo, unit) == 1) && (enemyNo != GetAooNoFromCharNo(0x18))) {
+        changeOcc(3, unit, enemyNo, 0);
         return 1;
     }
-    temp_ret = GetRnd();
-    temp_r0  = temp_ret;
-    if ((temp_ret % 100) >= (s32) M2C_FIELD(M2C_FIELD(arg0, void **, 0xEC), u8 *, 6)) {
+    roll     = GetRnd();
+    rollCopy = roll;
+    if ((roll % 100) >= M2C_FIELD(M2C_FIELD(unit, void **, 0xEC), u8 *, 6)) {
         return 0;
     }
-    changeOcc(6, arg0, arg1, 0);
+    changeOcc(6, unit, enemyNo, 0);
     return 1;
 }

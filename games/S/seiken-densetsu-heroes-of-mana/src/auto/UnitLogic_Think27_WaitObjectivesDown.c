@@ -1,16 +1,16 @@
+#include "game_state.h"
 #include "m2c.h"
 
-extern void ReadySetUpWaza(s32);
-extern s32 GetEnemyInOneUnitSite(s32);
+extern void ReadySetUpWaza(Unit *);
+extern s32 GetEnemyInOneUnitSite(Unit *);
 extern s32 GetAooNoFromCharNo(s32);
-extern s32 GetUnitOfFunc(s32, s32, s32, void *);
-extern void SetDestination(s32, s32, s32);
-extern s32 distanceForBattle(s32, s32);
-extern void changeOcc(s32, s32, s32, s32);
-extern u8 data_ov003_020acc78[];
-extern u8 SearchUnitFunc[];
+extern s32 GetUnitOfFunc(Unit *, s32, s32, void *);
+extern void SetDestination(Unit *, s32, s32);
+extern s32 distanceForBattle(s32, Unit *);
+extern void changeOcc(s32, Unit *, s32, s32);
+extern void SearchUnitFunc(void);
 
-void UnitLogic_Think27_WaitObjectivesDown(s32 unit) {
+void UnitLogic_Think27_WaitObjectivesDown(Unit *unit) {
     s32 no;
     s32 target;
     s32 mask;
@@ -23,25 +23,25 @@ void UnitLogic_Think27_WaitObjectivesDown(s32 unit) {
         no = GetAooNoFromCharNo(0xF1B);
         if (no == -1) {
             flags = 1;
-        } else if (*(u16 *) (*(u8 **) (data_ov003_020acc78 + no * 0x110) + 0x10) <= 0x32) {
+        } else if (gUnitStatusPtrs[no].status->hp <= 0x32) {
             flags = 1;
         }
         no = GetAooNoFromCharNo(0xF1C);
         if (no == -1) {
             flags |= 2;
-        } else if (*(u16 *) (*(u8 **) (data_ov003_020acc78 + no * 0x110) + 0x10) <= 0x32) {
+        } else if (gUnitStatusPtrs[no].status->hp <= 0x32) {
             flags |= 2;
         }
         no = GetAooNoFromCharNo(0xF1D);
         if (no == -1) {
             flags |= 4;
-        } else if (*(u16 *) (*(u8 **) (data_ov003_020acc78 + no * 0x110) + 0x10) <= 0x32) {
+        } else if (gUnitStatusPtrs[no].status->hp <= 0x32) {
             flags |= 4;
         }
         no = GetAooNoFromCharNo(0xF1E);
         if (no == -1) {
             flags |= 8;
-        } else if (*(u16 *) (*(u8 **) (data_ov003_020acc78 + no * 0x110) + 0x10) <= 0x32) {
+        } else if (gUnitStatusPtrs[no].status->hp <= 0x32) {
             flags |= 8;
         }
         mask = flags & 0xF;
@@ -54,12 +54,11 @@ void UnitLogic_Think27_WaitObjectivesDown(s32 unit) {
             if (target == -1) {
                 return;
             }
-            goto fight;
+        } else {
+            SetDestination(unit, 0xD, 1);
+            return;
         }
-        SetDestination(unit, 0xD, 1);
-        return;
     }
-fight:
     if (distanceForBattle(target, unit) == 1) {
         changeOcc(3, unit, target, 0);
         return;

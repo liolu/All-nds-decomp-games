@@ -1,4 +1,5 @@
 /* compiler: 2.0/sp1p5 */
+#include "game_state.h"
 #include "m2c.h"
 
 void ReleaseRetryData(void);
@@ -52,44 +53,8 @@ void CameraMove(s32, s32, s32, s32, s32, s32, s32);
 void TG_setObjDirection_withRelay(s32, s32);
 void WaitSyncUnit(s32);
 typedef struct {
-    u8 pad0[0x14];
-    u32 g0 : 8;
-    u32 side : 4;
-    u32 g12 : 20;
-    u8 pad18[0x22];
-    u16 h3a;
-    u8 pad3c[8];
-    s32 w44;
-    s32 w48;
-    s32 w4c;
-    s32 w50;
-    s32 w54;
-    s32 w58;
-    s32 w5c;
-    s32 w60;
-    s32 w64;
-    u8 pad68[0x24];
-    s32 w8c;
-    s32 w90;
-    s32 w94;
-    s32 w98;
-    s32 w9c;
-    u8 pada0[0x30];
-    u32 f0 : 5;
-    u32 f5 : 1;
-    u32 f6 : 7;
-    u32 f13 : 4;
-    u32 f17 : 15;
-    u32 step : 16;
-    u32 stepHi : 16;
-    u8 padD8[0x688];
-    u32 b0 : 1;
-    u32 brest : 31;
-} SceneWork;
-extern SceneWork *data_ov000_02051548;
-typedef struct {
     s32 w[10];
-} W10;
+} MemberPosList;
 void Routine_WorldMap2(s32);
 void SetTitleNameNo(s32);
 void TG_eventTitle(s32);
@@ -119,28 +84,28 @@ void Scenario22_TriggerUnitTransform(s32);
 void Scenario22_LightningFlashAndShake(s32);
 void Scenario22_SpawnUnitF16At(s32, s32);
 void Scenario22_UnlockMemoEntries(void);
-extern W10 data_ov027_020d253c;
+extern MemberPosList gScenario22MemberPosTable;
 
 void Scenario22_Main(void) {
-    W10 C;
-    W10 A;
-    s32 c1;
-    s32 m1;
-    s32 c2;
-    s32 m2;
-    s32 c3;
-    s32 m3;
-    s32 x;
-    s32 z;
-    s32 y;
-    s32 f;
+    MemberPosList posCopy;
+    MemberPosList memberPos;
+    s32 bossHpA;
+    s32 bossMaxHpA;
+    s32 bossHpB;
+    s32 bossMaxHpB;
+    s32 transformedHp;
+    s32 transformedMaxHp;
+    s32 limitA;
+    s32 limitC;
+    s32 limitB;
+    s32 isFlag1Set;
     s32 i;
     s32 j;
-    SceneWork *w;
+    BattleState *battle;
 
-    A = data_ov027_020d253c;
+    memberPos = gScenario22MemberPosTable;
     for (;;) {
-        switch (data_ov000_02051548->step) {
+        switch (gBattle->step) {
             default:
                 ReleaseRetryData();
                 InitializeOtherKuniAndUnit();
@@ -206,13 +171,13 @@ void Scenario22_Main(void) {
                 InitializeSiteOfAreaMap();
                 MTG_SaveParaReset();
                 ObjSet_allclear();
-                data_ov000_02051548->w94 = Scenario22_GetLevelParam94();
-                data_ov000_02051548->w98 = Scenario22_GetLevelParam98();
-                data_ov000_02051548->w9c = Scenario22_GetLevelParam9C();
+                gBattle->scriptTime0 = Scenario22_GetLevelParam94();
+                gBattle->scriptTime1 = Scenario22_GetLevelParam98();
+                gBattle->scriptTime2 = Scenario22_GetLevelParam9C();
                 InitializeOtherKuniAndUnit();
                 Scenario22_SetupLevelSettings();
                 SG_setParty();
-                data_ov000_02051548->f13 = 5;
+                gBattle->mode_D0_13 = 5;
                 SetUpSallyForCharNo(0, 2);
                 Routine_SetEvPosMode(2);
                 SelectCarisumaChar();
@@ -220,12 +185,12 @@ void Scenario22_Main(void) {
                 KuniNameSet(1, 8);
                 WaitSyncCounter(0xA);
                 PutAreaMapUP_LCD();
-                C = A;
-                i = 0;
-                j = 0;
+                posCopy = memberPos;
+                i       = 0;
+                j       = 0;
                 for (; i < 0xB; i++) {
                     if (GetUnitStatus(i) == 2) {
-                        ObjSet(i, 7, C.w[j], C.w[j + 1]);
+                        ObjSet(i, 7, posCopy.w[j], posCopy.w[j + 1]);
                         j += 2;
                     }
                 }
@@ -241,25 +206,25 @@ void Scenario22_Main(void) {
                 Routine_FadeInAll();
                 SetPlanTimer(0);
                 MoveOnPlanTimer();
-                data_ov000_02051548->w64 = 0;
+                gBattle->scriptVar9 = 0;
                 MTG_BattleStart(0x2A, 0x16);
                 EventDurringTitle(0x8A2);
             case 0x8A2:
-                GetHpOrResourceAndMax(0x23, &c1, &m1);
-                GetHpOrResourceAndMax(0x16, &c2, &m2);
+                GetHpOrResourceAndMax(0x23, &bossHpA, &bossMaxHpA);
+                GetHpOrResourceAndMax(0x16, &bossHpB, &bossMaxHpB);
                 if (GetUnitStatus(0xF0F) != 0) {
-                    GetHpOrResourceAndMax(0xF0F, &c3, &m3);
+                    GetHpOrResourceAndMax(0xF0F, &transformedHp, &transformedMaxHp);
                 } else if (GetUnitStatus(0xF10) != 0) {
-                    GetHpOrResourceAndMax(0xF10, &c3, &m3);
+                    GetHpOrResourceAndMax(0xF10, &transformedHp, &transformedMaxHp);
                 } else if (GetUnitStatus(0xF11) != 0) {
-                    GetHpOrResourceAndMax(0xF11, &c3, &m3);
+                    GetHpOrResourceAndMax(0xF11, &transformedHp, &transformedMaxHp);
                 } else if (GetUnitStatus(0xF12) != 0) {
-                    GetHpOrResourceAndMax(0xF12, &c3, &m3);
+                    GetHpOrResourceAndMax(0xF12, &transformedHp, &transformedMaxHp);
                 }
-                x = m1;
-                y = m2;
-                z = m3;
-                f = data_ov000_02051548->w8c & 1;
+                limitA     = bossMaxHpA;
+                limitB     = bossMaxHpB;
+                limitC     = transformedMaxHp;
+                isFlag1Set = gBattle->scriptFlags & 1;
                 if (GetUnitStatus(0xF) == 1) {
                     WaitSyncCounter(2);
                     MTG_StartEvent();
@@ -268,7 +233,7 @@ void Scenario22_Main(void) {
                     MessagePutAndWait(0x8D5);
                     ObjSet(0xF, 0x15, 1, 0);
                     WaitSyncCounter(0xC0);
-                    data_ov000_02051548->step = 0x8D4;
+                    gBattle->step = 0x8D4;
                     continue;
                 }
                 if (GetUnitStatus(0) == 1 || GetUnitStatus(0) == 0) {
@@ -276,78 +241,78 @@ void Scenario22_Main(void) {
                 } else if (GetUnitStatus(0xB) == 1 || GetUnitStatus(0xB) == 0) {
                     Scenario22_GameOverUnit11Lost();
                 } else {
-                    if (c1 <= (x >> 2) && data_ov000_02051548->w4c == 0) {
-                        data_ov000_02051548->step = 0x8B6;
+                    if (bossHpA <= (limitA >> 2) && gBattle->scriptVar3 == 0) {
+                        gBattle->step = 0x8B6;
                         continue;
                     }
-                    if (c2 <= (y >> 2) && data_ov000_02051548->w50 == 0) {
-                        data_ov000_02051548->step = 0x8BB;
+                    if (bossHpB <= (limitB >> 2) && gBattle->scriptVar4 == 0) {
+                        gBattle->step = 0x8BB;
                         continue;
                     }
-                    w = data_ov000_02051548;
-                    if (GetPlanTimer() >= w->w94 && w->w44 == 0) {
-                        w->step = 0x8AC;
+                    battle = gBattle;
+                    if (GetPlanTimer() >= battle->scriptTime0 && battle->scriptVar1 == 0) {
+                        battle->step = 0x8AC;
                         continue;
                     }
-                    w = data_ov000_02051548;
-                    if (GetPlanTimer() >= w->w98 && w->w44 == 1 && w->w48 == 0) {
-                        w->step = 0x8B1;
+                    battle = gBattle;
+                    if (GetPlanTimer() >= battle->scriptTime1 && battle->scriptVar1 == 1 && battle->scriptVar2 == 0) {
+                        battle->step = 0x8B1;
                         continue;
                     }
-                    if (GetHpOrResource(0xF0F) <= (z >> 1) && GetHpOrResource(0xF0F) > 0 && data_ov000_02051548->w44 == 1 &&
-                        data_ov000_02051548->w54 == 0) {
-                        data_ov000_02051548->step = 0x8C0;
+                    if (GetHpOrResource(0xF0F) <= (limitC >> 1) && GetHpOrResource(0xF0F) > 0 && gBattle->scriptVar1 == 1 &&
+                        gBattle->scriptVar5 == 0) {
+                        gBattle->step = 0x8C0;
                         continue;
                     }
-                    if (GetHpOrResource(0xF10) <= (z >> 1) && GetHpOrResource(0xF10) > 0 && data_ov000_02051548->w44 == 1 &&
-                        data_ov000_02051548->w58 == 0) {
-                        data_ov000_02051548->step = 0x8C5;
+                    if (GetHpOrResource(0xF10) <= (limitC >> 1) && GetHpOrResource(0xF10) > 0 && gBattle->scriptVar1 == 1 &&
+                        gBattle->scriptVar6 == 0) {
+                        gBattle->step = 0x8C5;
                         continue;
                     }
-                    if (GetHpOrResource(0xF11) <= (z >> 1) && GetHpOrResource(0xF11) > 0 && data_ov000_02051548->w48 == 1 &&
-                        data_ov000_02051548->w5c == 0) {
-                        data_ov000_02051548->step = 0x8CA;
+                    if (GetHpOrResource(0xF11) <= (limitC >> 1) && GetHpOrResource(0xF11) > 0 && gBattle->scriptVar2 == 1 &&
+                        gBattle->scriptVar7 == 0) {
+                        gBattle->step = 0x8CA;
                         continue;
                     }
-                    if (GetHpOrResource(0xF12) <= (z >> 1) && GetHpOrResource(0xF12) > 0 && data_ov000_02051548->w48 == 1 &&
-                        data_ov000_02051548->w60 == 0) {
-                        data_ov000_02051548->step = 0x8CF;
+                    if (GetHpOrResource(0xF12) <= (limitC >> 1) && GetHpOrResource(0xF12) > 0 && gBattle->scriptVar2 == 1 &&
+                        gBattle->scriptVar8 == 0) {
+                        gBattle->step = 0x8CF;
                         continue;
                     }
                 }
-                if (f == 1) {
-                    data_ov000_02051548->w64 = data_ov000_02051548->w64 + 1;
+                if (isFlag1Set == 1) {
+                    gBattle->scriptVar9 += 1;
                 }
-                w = data_ov000_02051548;
-                if (w->w64 % w->w9c == 0 && w->w8c != 0 && GetUnitStatus(0xF16) == 0) {
-                    data_ov000_02051548->step = 0x8D7;
+                battle = gBattle;
+                if (battle->scriptVar9 % battle->scriptTime2 == 0 && battle->scriptFlags != 0 && GetUnitStatus(0xF16) == 0) {
+                    gBattle->step = 0x8D7;
                     continue;
                 }
                 SG_judgeAdvantage(0x19);
                 Scenario22_SetLevelFields6CTo78();
-                data_ov000_02051548->b0 = 0;
+                gBattle->scriptAwake = 0;
                 OS_SleepThread(0);
-                data_ov000_02051548->step = 0x8A2;
+                gBattle->step = 0x8A2;
                 continue;
             case 0x8B6:
                 MTG_StartEvent();
                 Scenario22_DefeatBossWithMessage(0x23);
-                data_ov000_02051548->w4c = 1;
+                gBattle->scriptVar3 = 1;
                 MoveOnPlanTimer();
                 MTG_EndEvent();
-                data_ov000_02051548->b0 = 0;
+                gBattle->scriptAwake = 0;
                 OS_SleepThread(0);
-                data_ov000_02051548->step = 0x8A2;
+                gBattle->step = 0x8A2;
                 continue;
             case 0x8BB:
                 MTG_StartEvent();
                 Scenario22_DefeatBossWithMessage(0x16);
-                data_ov000_02051548->w50 = 1;
+                gBattle->scriptVar4 = 1;
                 MoveOnPlanTimer();
                 MTG_EndEvent();
-                data_ov000_02051548->b0 = 0;
+                gBattle->scriptAwake = 0;
                 OS_SleepThread(0);
-                data_ov000_02051548->step = 0x8A2;
+                gBattle->step = 0x8A2;
                 continue;
             case 0x8AC:
                 MTG_StartEvent();
@@ -368,13 +333,13 @@ void Scenario22_Main(void) {
                 }
                 ObjSet(0xF0F, 0x21, 2, 0);
                 ObjSet(0xF10, 0x21, 2, 0);
-                data_ov000_02051548->w44 = 1;
+                gBattle->scriptVar1 = 1;
                 SetPlanTimer(0);
                 MoveOnPlanTimer();
                 MTG_EndEvent();
-                data_ov000_02051548->b0 = 0;
+                gBattle->scriptAwake = 0;
                 OS_SleepThread(0);
-                data_ov000_02051548->step = 0x8A2;
+                gBattle->step = 0x8A2;
                 continue;
             case 0x8B1:
                 MTG_StartEvent();
@@ -392,53 +357,53 @@ void Scenario22_Main(void) {
                 MessagePutAndWait(-1);
                 ObjSet(0xF11, 0x21, 2, 0);
                 ObjSet(0xF12, 0x21, 2, 0);
-                data_ov000_02051548->w48 = 1;
+                gBattle->scriptVar2 = 1;
                 MoveOnPlanTimer();
                 MTG_EndEvent();
-                data_ov000_02051548->b0 = 0;
+                gBattle->scriptAwake = 0;
                 OS_SleepThread(0);
-                data_ov000_02051548->step = 0x8A2;
+                gBattle->step = 0x8A2;
                 continue;
             case 0x8C0:
                 Scenario22_TriggerUnitTransform(0xF0F);
-                data_ov000_02051548->w54 = 1;
+                gBattle->scriptVar5 = 1;
                 MoveOnPlanTimer();
-                data_ov000_02051548->b0 = 0;
+                gBattle->scriptAwake = 0;
                 OS_SleepThread(0);
-                data_ov000_02051548->step = 0x8A2;
+                gBattle->step = 0x8A2;
                 continue;
             case 0x8C5:
                 Scenario22_TriggerUnitTransform(0xF10);
-                data_ov000_02051548->w58 = 1;
+                gBattle->scriptVar6 = 1;
                 MoveOnPlanTimer();
-                data_ov000_02051548->b0 = 0;
+                gBattle->scriptAwake = 0;
                 OS_SleepThread(0);
-                data_ov000_02051548->step = 0x8A2;
+                gBattle->step = 0x8A2;
                 continue;
             case 0x8CA:
                 Scenario22_TriggerUnitTransform(0xF11);
-                data_ov000_02051548->w5c = 1;
+                gBattle->scriptVar7 = 1;
                 MoveOnPlanTimer();
-                data_ov000_02051548->b0 = 0;
+                gBattle->scriptAwake = 0;
                 OS_SleepThread(0);
-                data_ov000_02051548->step = 0x8A2;
+                gBattle->step = 0x8A2;
                 continue;
             case 0x8CF:
                 Scenario22_TriggerUnitTransform(0xF12);
-                data_ov000_02051548->w60 = 1;
+                gBattle->scriptVar8 = 1;
                 MoveOnPlanTimer();
-                data_ov000_02051548->b0 = 0;
+                gBattle->scriptAwake = 0;
                 OS_SleepThread(0);
-                data_ov000_02051548->step = 0x8A2;
+                gBattle->step = 0x8A2;
                 continue;
             case 0x8D7:
                 ObjSet(0xF16, 0x15, 0, 0);
                 Routine_SetEvPosFadeIn();
                 Routine_SetEvPos(5);
                 RecoverHpOrResourceByPer(0xF16, 0x64);
-                data_ov000_02051548->b0 = 0;
+                gBattle->scriptAwake = 0;
                 OS_SleepThread(0);
-                data_ov000_02051548->step = 0x8A2;
+                gBattle->step = 0x8A2;
                 continue;
             case 0x8D4:
                 MTG_StartLastEvent(0x16);
@@ -605,8 +570,8 @@ void Scenario22_Main(void) {
                 Routine_CameraFree();
                 cameraTargetIconON();
                 HpBar_Status_IconON();
-                data_ov000_02051548->h3a = 0x17;
-                data_ov000_02051548->b0  = 0;
+                gBattle->nextScenarioNo_u16 = 0x17;
+                gBattle->scriptAwake        = 0;
                 OS_SleepThread(0);
                 EndScriptRoutine();
                 continue;

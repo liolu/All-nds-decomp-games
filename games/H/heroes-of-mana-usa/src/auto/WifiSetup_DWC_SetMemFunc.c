@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK DWC_SetMemFunc();                      /* extern */
+s32 DWC_SetMemFunc();
 
 void WifiSetup_DWC_SetMemFunc(void) {
     DWC_SetMemFunc();

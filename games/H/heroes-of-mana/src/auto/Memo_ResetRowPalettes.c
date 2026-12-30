@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK Memo_SetRowPalette(s32, s32, s32, s32);    /* extern */
+s32 Memo_SetRowPalette(s32, s32, s32, s32);
 extern s32 data_ov117_020efd64[];
 
 void Memo_ResetRowPalettes(void) {

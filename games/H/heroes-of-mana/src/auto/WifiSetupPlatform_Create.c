@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-s32 MSL_OperatorNew(M2C_UNK);                         /* extern */
-M2C_UNK WifiSetupPlatform_Ctor();                      /* extern */
+s32 MSL_OperatorNew(s32);
+s32 WifiSetupPlatform_Ctor();
 
 void WifiSetupPlatform_Create(void) {
     if (MSL_OperatorNew(0x720) == 0) {

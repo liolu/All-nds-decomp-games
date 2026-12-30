@@ -1,25 +1,25 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-s32 SBServerGetNext(s32);                       /* extern */
-M2C_UNK SBServerFree(s32 *);                 /* extern */
+s32 SBServerGetNext(s32);
+s32 SBServerFree(s32 *);
 
-void SBFreeDeadList(void *arg0) {
-    s32 sp0;
-    s32 temp_r0;
-    s32 temp_r5;
+void SBFreeDeadList(void *slist) {
+    s32 server;
+    s32 deadList;
+    s32 nextServer;
 
-    temp_r0 = M2C_FIELD(arg0, s32 *, 0x5D0);
-    if (temp_r0 == 0) {
+    deadList = M2C_FIELD(slist, s32 *, 0x5D0);
+    if (deadList == 0) {
         return;
     }
-    sp0 = temp_r0;
-    if (temp_r0 != 0) {
+    server = deadList;
+    if (deadList != 0) {
         do {
-            temp_r5 = SBServerGetNext(sp0);
-            SBServerFree(&sp0);
-            sp0 = temp_r5;
-        } while (temp_r5 != 0);
+            nextServer = SBServerGetNext(server);
+            SBServerFree(&server);
+            server = nextServer;
+        } while (nextServer != 0);
     }
-    M2C_FIELD(arg0, s32 *, 0x5D0) = 0;
+    M2C_FIELD(slist, s32 *, 0x5D0) = 0;
 }

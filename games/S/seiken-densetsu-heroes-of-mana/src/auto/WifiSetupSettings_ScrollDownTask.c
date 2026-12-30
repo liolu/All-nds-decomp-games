@@ -1,8 +1,8 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-extern u16 data_ov123_020dfb30;
-extern u8 *data_ov123_020dfb34;
+extern u16 sSettingsScroll;
+extern u8 *sSettings;
 extern void WifiSetupScrollBar_Disable(void);
 extern void WifiSetupCursor_Hide(void);
 extern s32 FX_ModS32(s32, s32);
@@ -18,17 +18,17 @@ void WifiSetupSettings_ScrollDownTask(void *arg) {
 
     WifiSetupScrollBar_Disable();
     WifiSetupCursor_Hide();
-    data_ov123_020dfb30 += 6;
-    r = FX_ModS32(data_ov123_020dfb30, 0x1d);
+    sSettingsScroll += 6;
+    r = FX_ModS32(sSettingsScroll, 0x1d);
     if (r >= 6) {
         WifiSetupSettings_UpdateObjects();
         return;
     }
-    data_ov123_020dfb30 -= r;
+    sSettingsScroll -= r;
     WifiSetupSettings_DrawRows();
-    WifiSetupScrollBar_SetPosition((s32) data_ov123_020dfb30 * 55 / 145);
+    WifiSetupScrollBar_SetPosition((s32) sSettingsScroll * 55 / 145);
     WifiSetupScrollBar_Enable();
     WifiSetupSettings_UpdateCursorItem();
-    *(s32 *) (data_ov123_020dfb34 + 0x38) = 0;
+    *(s32 *) (sSettings + 0x38) = 0;
     DWCi_TSKlDelete(0, arg);
 }

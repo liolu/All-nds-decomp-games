@@ -1,18 +1,18 @@
 #include "m2c.h"
 
-u16 WorldMap_TurnAngleToward(s32 arg0, u16 arg1, s32 arg2) {
-    s32 var_r2;
+u16 WorldMap_TurnAngleToward(s32 angle, u16 target, s32 maxStep) {
+    s32 result;
 
-    if ((s32) (u16) (arg0 - arg1) < 0x8000) {
-        var_r2 = arg0 - arg2;
-        if ((s32) (u16) (var_r2 - arg1) >= 0x8000) {
-            var_r2 = arg1;
+    if ((s32) (u16) (angle - target) < 0x8000) {
+        result = angle - maxStep;
+        if ((s32) (u16) (result - target) >= 0x8000) {
+            result = target;
         }
     } else {
-        var_r2 = arg0 + arg2;
-        if ((s32) (u16) (var_r2 - arg1) <= 0x8000) {
-            var_r2 = arg1;
+        result = angle + maxStep;
+        if ((s32) (u16) (result - target) <= 0x8000) {
+            result = target;
         }
     }
-    return var_r2;
+    return result;
 }

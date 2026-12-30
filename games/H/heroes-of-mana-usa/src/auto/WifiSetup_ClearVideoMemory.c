@@ -1,9 +1,10 @@
 /* compiler: 1.2/sp3 */
+#include "hwregs.h"
 #include "m2c.h"
 
-M2C_UNK GX_SetBankForLCDC(s32);                     /* extern */
-M2C_UNK MIi_CpuClearFast(M2C_UNK, s32, M2C_UNK);    /* extern */
-M2C_UNK GX_DisableBankForLCDC();                            /* extern */
+s32 GX_SetBankForLCDC(s32);
+s32 MIi_CpuClearFast(s32, s32, s32);
+s32 GX_DisableBankForLCDC();
 
 void WifiSetup_ClearVideoMemory(void) {
     GX_SetBankForLCDC(0x1F3);
@@ -12,6 +13,6 @@ void WifiSetup_ClearVideoMemory(void) {
     GX_DisableBankForLCDC();
     MIi_CpuClearFast(0x200, 0x07000000, 0x400);
     MIi_CpuClearFast(0, 0x05000000, 0x400);
-    MIi_CpuClearFast(0x200, 0x07000400, 0x400);
-    MIi_CpuClearFast(0, 0x05000400, 0x400);
+    MIi_CpuClearFast(0x200, HW_DB_OAM, 0x400);
+    MIi_CpuClearFast(0, HW_DB_BG_PLTT, 0x400);
 }

@@ -1,22 +1,22 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
+#include "ov123_state.h"
 
-M2C_UNK OS_JoinThread(void *);                      /* extern */
-M2C_UNK DWCi_Auth_Abort();                      /* extern */
-M2C_UNK DWCi_Http_Abort();                      /* extern */
-extern void *data_ov123_020e1674;
-extern s32 data_ov123_020e1684;
+s32 OS_JoinThread(void *);
+s32 DWCi_Auth_Abort();
+s32 DWCi_Http_Abort();
+extern s32 sNetCheckHttp;
 
 void DWCi_NetCheck_Abort(void) {
-    if (data_ov123_020e1674 == NULL) {
+    if (((u8 *) sNetCheckWork) == NULL) {
         return;
     }
-    if (data_ov123_020e1684 != 0) {
+    if (sNetCheckHttp != 0) {
         DWCi_Http_Abort();
     }
     DWCi_Auth_Abort();
-    if (M2C_FIELD(data_ov123_020e1674, s32 *, 0x1188) != 0) {
-        OS_JoinThread(data_ov123_020e1674 + 0x111C);
+    if (sNetCheckWork->unk_1188 != 0) {
+        OS_JoinThread(((u8 *) sNetCheckWork) + 0x111C);
     }
-    M2C_FIELD(data_ov123_020e1674, s32 *, 0x1004) = -7;
+    sNetCheckWork->err = -7;
 }

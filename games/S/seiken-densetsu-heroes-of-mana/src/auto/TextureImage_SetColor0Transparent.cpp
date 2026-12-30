@@ -1,6 +1,6 @@
 typedef int s32;
 typedef unsigned char u8;
-struct VA {
+struct TextureImage {
     virtual int f0();
     virtual int f1();
     virtual int f2();
@@ -19,16 +19,16 @@ struct VA {
     virtual int f15();
     virtual int f16();
     virtual int f17();
-    virtual int f18();
+    virtual int IsColor0Transparent();
     virtual int f19();
 };
-extern "C" void *TextureImage_MakeColor0Bit(void *arg0, s32 arg1);
-extern "C" void TextureImage_SetColor0Transparent(void *arg0, s32 arg1) {
-    u8 *p = (u8 *) arg0;
-    if (arg1 == 1) {
-        p[0x18] = p[0x18] | 0x10;
+extern "C" void *TextureImage_MakeColor0Bit(void *image, s32 transparent);
+extern "C" void TextureImage_SetColor0Transparent(void *image, s32 transparent) {
+    u8 *bytes = (u8 *) image;
+    if (transparent == 1) {
+        bytes[0x18] |= 0x10;
     } else {
-        p[0x18] = p[0x18] & ~0x10;
+        bytes[0x18] &= ~0x10;
     }
-    *(void **) (p + 0x38) = TextureImage_MakeColor0Bit(arg0, ((VA *) arg0)->f18());
+    *(void **) (bytes + 0x38) = TextureImage_MakeColor0Bit(image, ((TextureImage *) image)->IsColor0Transparent());
 }

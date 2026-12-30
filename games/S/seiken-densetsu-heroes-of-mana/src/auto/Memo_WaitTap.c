@@ -1,27 +1,27 @@
 #include "m2c.h"
-typedef struct {
-    u16 a;
-    u16 b;
+typedef struct TPData {
+    u16 x;
+    u16 y;
     u16 touch;
-    u16 valid;
-} TP;
+    u16 validity;
+} TPData;
 void Memo_UpdateFrame(void);
 void TP_RequestSamplingAsync(void);
-s32 TP_WaitCalibratedResult(TP *);
+s32 TP_WaitCalibratedResult(TPData *);
 void Sound_PlaySe(s32);
-void Memo_WaitTap(s32 wait) {
-    TP t;
-    s32 cnt = 0x12c;
+void Memo_WaitTap(s32 useTimeout) {
+    TPData tp;
+    s32 framesLeft = 0x12c;
     for (;;) {
         Memo_UpdateFrame();
         do {
             TP_RequestSamplingAsync();
-        } while (TP_WaitCalibratedResult(&t) != 0);
-        if (t.touch != 1) {
+        } while (TP_WaitCalibratedResult(&tp) != 0);
+        if (tp.touch != 1) {
             break;
         }
-        if (wait != 0) {
-            if (cnt-- < 0) {
+        if (useTimeout != 0) {
+            if (framesLeft-- < 0) {
                 return;
             }
         }
@@ -30,13 +30,13 @@ void Memo_WaitTap(s32 wait) {
         Memo_UpdateFrame();
         do {
             TP_RequestSamplingAsync();
-        } while (TP_WaitCalibratedResult(&t) != 0);
-        if (t.touch == 1 && t.valid == 0) {
+        } while (TP_WaitCalibratedResult(&tp) != 0);
+        if (tp.touch == 1 && tp.validity == 0) {
             Sound_PlaySe(0x66);
             return;
         }
-        if (wait != 0) {
-            if (cnt-- < 0) {
+        if (useTimeout != 0) {
+            if (framesLeft-- < 0) {
                 return;
             }
         }

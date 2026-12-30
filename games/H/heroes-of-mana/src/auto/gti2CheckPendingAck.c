@@ -3,15 +3,15 @@
 
 s32 gti2SendAck(u8 *);
 
-s32 gti2CheckPendingAck(u8 *arg0, s32 arg1) {
-    s32 v;
+s32 gti2CheckPendingAck(u8 *connection, s32 now) {
+    s32 ackTime;
 
-    if (*(s32 *) (arg0 + 0x90) == 0) {
+    if (*(s32 *) (connection + 0x90) == 0) {
         return 1;
     }
-    v = *(s32 *) (arg0 + 0x94);
-    if ((u32) (arg1 - v) > 0x64) {
-        if (gti2SendAck(arg0) == 0) {
+    ackTime = *(s32 *) (connection + 0x94);
+    if ((u32) (now - ackTime) > 0x64) {
+        if (gti2SendAck(connection) == 0) {
             return 0;
         }
     }

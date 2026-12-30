@@ -1,10 +1,10 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-M2C_UNK SearchModelTypeStSub(s32, s32, s32);         /* extern */
-extern void *data_ov000_0204d468;
+s32 SearchModelTypeStSub(s32, s32, s32);
 
-void SearchModelTypeSt(void *arg0, void *arg1) {
+void SearchModelTypeSt(void *category, void *modelNo) {
 
-    SearchModelTypeStSub(arg0, arg1, M2C_FIELD(data_ov000_0204d468, s32 *, 0x2D0));
+    SearchModelTypeStSub(category, modelNo, gBattle->modelTypes);
 }

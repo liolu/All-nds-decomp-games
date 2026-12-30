@@ -1,10 +1,11 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
+#include "ov123_state.h"
 
-M2C_UNK MI_CpuCopy8(M2C_UNK, void *, M2C_UNK);      /* extern */
-extern void *data_ov123_020dfb90;
+s32 MI_CpuCopy8(s32, void *, s32);
+extern NetData *sNetData;
 
-void WifiSetupNet_SetSsid(M2C_UNK arg0) {
-    MI_CpuCopy8(arg0, data_ov123_020dfb90 + 0x440, 0x20);
-    M2C_FIELD(data_ov123_020dfb90, s8 *, 0x4E7) = 0;
+void WifiSetupNet_SetSsid(s32 ssid) {
+    MI_CpuCopy8(ssid, ((u8 *) sNetData) + 0x440, 0x20);
+    sNetData->unk_4E7 = 0;
 }

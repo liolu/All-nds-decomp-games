@@ -1,38 +1,28 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
 extern void Put_MissionStartCompleteWinLose(int);
-extern u8 *data_ov000_02051548;
-extern u8 data_ov003_020b532c[];
-
-typedef struct {
-    u32 lo : 12;
-    u32 hi : 20;
-} BF12;
+extern u8 gVsSettings[];
 
 void Put__MISSION_LOSE(void) {
-    BF12 *bf;
-    s32 t;
-
-    bf     = (BF12 *) (data_ov000_02051548 + 0xc);
-    bf->lo = bf->lo + 1;
-    bf     = (BF12 *) (data_ov000_02051548 + 0xc);
-    if (bf->lo >= 0x63) {
-        bf->lo = 0x63;
+    gBattle->loseCount += 1;
+    if (gBattle->loseCount >= 0x63) {
+        gBattle->loseCount = 0x63;
     }
-    if (((*(u32 *) (data_ov000_02051548 + 0x10)) << 3) >> 31 == 0) {
-        if (++data_ov003_020b532c[0xc] >= 0x63) {
-            data_ov003_020b532c[0xc] = 0x63;
+    if (gBattle->isChild == 0) {
+        if (++gVsSettings[0xc] >= 0x63) {
+            gVsSettings[0xc] = 0x63;
         }
-        if (++data_ov003_020b532c[0x2b] >= 0x63) {
-            data_ov003_020b532c[0x2b] = 0x63;
+        if (++gVsSettings[0x2b] >= 0x63) {
+            gVsSettings[0x2b] = 0x63;
         }
     } else {
-        if (++data_ov003_020b532c[0x2c] >= 0x63) {
-            data_ov003_020b532c[0x2c] = 0x63;
+        if (++gVsSettings[0x2c] >= 0x63) {
+            gVsSettings[0x2c] = 0x63;
         }
-        if (++data_ov003_020b532c[0xb] >= 0x63) {
-            data_ov003_020b532c[0xb] = 0x63;
+        if (++gVsSettings[0xb] >= 0x63) {
+            gVsSettings[0xb] = 0x63;
         }
     }
     Put_MissionStartCompleteWinLose(6);

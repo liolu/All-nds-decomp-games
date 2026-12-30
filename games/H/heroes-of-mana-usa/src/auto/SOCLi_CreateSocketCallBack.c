@@ -1,28 +1,28 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-M2C_UNK CPS_SetUdpCallback(M2C_UNK *);
-M2C_UNK CPS_SocDup(s32);
-M2C_UNK CPS_SocUse();
-M2C_UNK CPS_SocDatagramMode();
-M2C_UNK CPS_SocRegister(void *);
-extern M2C_UNK SOCLi_UdpRecvCallback;
+s32 CPS_SetUdpCallback(s32 *);
+s32 CPS_SocDup(s32);
+s32 CPS_SocUse();
+s32 CPS_SocDatagramMode();
+s32 CPS_SocRegister(void *);
+extern s32 SOCLi_UdpRecvCallback;
 
-s32 SOCLi_CreateSocketCallBack(void *arg0) {
-    s8 temp_r0;
-    s32 temp_r1;
-    void *temp_r4;
+s32 SOCLi_CreateSocketCallBack(void *command) {
+    s8 type;
+    s32 sendPipe;
+    void *socket;
 
-    temp_r4 = M2C_FIELD(arg0, void **, 4);
-    CPS_SocRegister(temp_r4);
-    temp_r0 = M2C_FIELD(temp_r4, s8 *, 0x73);
-    temp_r1 = M2C_FIELD(temp_r4, s32 *, 0x68);
-    switch (temp_r0) {
+    socket = M2C_FIELD(command, void **, 4);
+    CPS_SocRegister(socket);
+    type     = M2C_FIELD(socket, s8 *, 0x73);
+    sendPipe = M2C_FIELD(socket, s32 *, 0x68);
+    switch (type) {
         default:
             break;
         case 0:
         case 4:
-            CPS_SocDup(temp_r1 + 0x20);
+            CPS_SocDup(sendPipe + 0x20);
             CPS_SocUse();
             break;
         case 1:
@@ -34,6 +34,6 @@ s32 SOCLi_CreateSocketCallBack(void *arg0) {
             CPS_SocDatagramMode();
             break;
     }
-    M2C_FIELD(temp_r4, s16 *, 0x70) = 1;
+    M2C_FIELD(socket, s16 *, 0x70) = 1;
     return 0;
 }

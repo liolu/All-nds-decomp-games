@@ -1,16 +1,16 @@
 /* compiler: 1.2/sp2p3 -thumb */
 #include "m2c.h"
 
-s32 AOSS_NotifyStatus();                          /* extern */
-extern s32 data_ov123_020dd4b0;
+s32 AOSS_NotifyStatus();
+extern s32 sAossLastStatus;
 
-s32 AOSS_StatusExclusion(s32 arg0) {
-    if (arg0 == -1) {
-        data_ov123_020dd4b0 = arg0;
+s32 AOSS_StatusExclusion(s32 status) {
+    if (status == -1) {
+        sAossLastStatus = status;
         return 0;
     }
-    if (data_ov123_020dd4b0 != arg0) {
-        data_ov123_020dd4b0 = arg0;
+    if (sAossLastStatus != status) {
+        sAossLastStatus = status;
         return AOSS_NotifyStatus();
     }
     return 0;

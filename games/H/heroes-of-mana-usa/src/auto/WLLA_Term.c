@@ -1,10 +1,10 @@
 /* compiler: 1.2/base -thumb -flag no-opt_loop_invariants */
 #include "m2c.h"
 
-extern s32 data_ov123_020e2e58;
-extern s32 data_ov123_020e2e6c;
-extern s32 data_ov123_020e2e54;
-extern s32 data_ov123_020e2e4c;
+extern s32 sWllaFree;
+extern s32 sWllaMsgQueue;
+extern s32 sWllaWork;
+extern s32 sWllaAlloc;
 
 s32 WLLA_CleanupAsync(void);
 void OS_ReceiveMessage(s32, s32, s32);
@@ -19,14 +19,14 @@ s32 WLLA_Term(void) {
 
     r4 = 1;
     r5 = ~0;
-    if (data_ov123_020e2e58 == 0) {
+    if (sWllaFree == 0) {
         return r5;
     }
     if (WLLA_CleanupAsync() == 0) {
         return -1;
     }
     do {
-        OS_ReceiveMessage((s32) &data_ov123_020e2e6c, (s32) &local, 1);
+        OS_ReceiveMessage((s32) &sWllaMsgQueue, (s32) &local, 1);
         switch (local) {
             case 4:
             case 5:
@@ -34,7 +34,7 @@ s32 WLLA_Term(void) {
             case 20:
                 r4 = 0;
                 r5 = r4;
-                ((void (*)(s32)) data_ov123_020e2e58)(data_ov123_020e2e54);
+                ((void (*)(s32)) sWllaFree)(sWllaWork);
                 break;
             case 0:
             case 1:
@@ -59,9 +59,9 @@ s32 WLLA_Term(void) {
                 break;
         }
     } while (r4 != 0);
-    e                   = OS_DisableInterrupts();
-    data_ov123_020e2e4c = 0;
-    data_ov123_020e2e58 = 0;
+    e          = OS_DisableInterrupts();
+    sWllaAlloc = 0;
+    sWllaFree  = 0;
     OS_RestoreInterrupts(e);
     return r5;
 }

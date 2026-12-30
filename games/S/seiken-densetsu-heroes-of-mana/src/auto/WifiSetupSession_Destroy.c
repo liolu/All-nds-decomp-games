@@ -1,14 +1,14 @@
 #include "m2c.h"
+#include "ov123_state.h"
 
-M2C_UNK WifiSetup_DwcFree(M2C_UNK, s32, s32);     /* extern */
-M2C_UNK WifiSetupSsl_End();                      /* extern */
-extern M2C_UNK data_ov123_020dfc64;
+s32 WifiSetup_DwcFree(s32, s32, s32);
+s32 WifiSetupSsl_End();
 
 void WifiSetupSession_Destroy(void) {
     WifiSetupSsl_End();
-    if (M2C_FIELD(&data_ov123_020dfc64, s32 *, 8) == 0) {
+    if (sSession.work == 0) {
         return;
     }
-    WifiSetup_DwcFree(0, M2C_FIELD(&data_ov123_020dfc64, s32 *, 8), 0x2CF4);
-    M2C_FIELD(&data_ov123_020dfc64, s32 *, 8) = 0;
+    WifiSetup_DwcFree(0, sSession.work, 0x2CF4);
+    sSession.work = 0;
 }

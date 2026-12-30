@@ -49,13 +49,13 @@ struct VQ {
     virtual void f4();
 };
 extern "C" {
-extern u8 *data_ov123_020e47e8;
-void WifiSetupSystem_IsRecordBValid(s32 arg0);
+extern u8 *sWifiSystem;
+void WifiSetupSystem_IsRecordBValid(s32 unlockedIndex);
 }
-extern "C" void WifiSetupSystem_IsRecordBValid(s32 arg0) {
-    s32 r;
-    void *x;
-    r = ((VO *) (data_ov123_020e47e8 + 0x3bc + 0x2400))->f11(arg0);
-    x = ((VP *) (data_ov123_020e47e8 + 0x530 + 0x7000))->f25(r);
-    ((VQ *) x)->f4();
+extern "C" void WifiSetupSystem_IsRecordBValid(s32 unlockedIndex) {
+    s32 offerIndex;
+    void *record;
+    offerIndex = ((VO *) (sWifiSystem + 0x3bc + 0x2400))->f11(unlockedIndex);
+    record     = ((VP *) (sWifiSystem + 0x530 + 0x7000))->f25(offerIndex);
+    ((VQ *) record)->f4();
 }

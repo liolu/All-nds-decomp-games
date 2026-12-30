@@ -3,13 +3,13 @@
 M2C_UNK Memo_CopySubOam(M2C_UNK, M2C_UNK);      /* extern */
 M2C_UNK Memo_ClearOam();                      /* extern */
 M2C_UNK Memo_DrawAnimSprite(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-extern M2C_UNK data_ov117_020ed4c0;
+extern M2C_UNK sMemoWork;
 
 void Memo_DrawEmptySubScreen(void) {
-    M2C_FIELD(&data_ov117_020ed4c0, s32 *, 4)   = 1;
-    M2C_FIELD(&data_ov117_020ed4c0, s32 *, 0xC) = 1;
+    M2C_FIELD(&sMemoWork, s32 *, 4)   = 1;
+    M2C_FIELD(&sMemoWork, s32 *, 0xC) = 1;
     Memo_ClearOam();
-    if (((u32) (M2C_FIELD(&data_ov117_020ed4c0, s32 *, 0xaac) << 7) >> 0x1F) != 0) {
+    if (((u32) (M2C_FIELD(&sMemoWork, s32 *, 0xaac) << 7) >> 0x1F) != 0) {
         Memo_DrawAnimSprite(0xF0, 0x10, 9, 1);
     }
     Memo_CopySubOam(0, 0x400);

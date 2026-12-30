@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK WifiSetup_GetOwnerLanguage();                      /* extern */
+s32 WifiSetup_GetOwnerLanguage();
 
 void WifiSetupSystem_GetLanguageForRecordA(void) {
     WifiSetup_GetOwnerLanguage();

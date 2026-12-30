@@ -5,14 +5,14 @@ typedef struct S {
     u32 b;
     u32 c;
 } S;
-extern S data_ov123_020dfc80;
-extern u32 data_ov123_020dfc84;
+extern S sStaticRootInit;
+extern u32 sStaticRoot;
 u32 *WifiSetupStatic_GetRoot(void) {
-    if (!(data_ov123_020dfc80.flag & 1)) {
-        data_ov123_020dfc80.a = 0;
-        data_ov123_020dfc80.b = 0;
-        data_ov123_020dfc80.c = 0;
-        data_ov123_020dfc80.flag |= 1;
+    if (!(sStaticRootInit.flag & 1)) {
+        sStaticRootInit.a = 0;
+        sStaticRootInit.b = 0;
+        sStaticRootInit.c = 0;
+        sStaticRootInit.flag |= 1;
     }
-    return &data_ov123_020dfc84;
+    return &sStaticRoot;
 }

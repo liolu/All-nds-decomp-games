@@ -1,9 +1,10 @@
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-s32 DataStream_ReadBytes(void *arg0, s32 arg1) {
-    s32 temp_r2;
+s32 DataStream_ReadBytes(DataStream *self, s32 size) {
+    s32 cursor;
 
-    temp_r2                     = M2C_FIELD(arg0, s32 *, 0xC);
-    M2C_FIELD(arg0, s32 *, 0xC) = (s32) (temp_r2 + arg1);
-    return temp_r2;
+    cursor      = self->unk_C;
+    self->unk_C = cursor + size;
+    return cursor;
 }

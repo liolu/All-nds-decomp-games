@@ -1,14 +1,14 @@
 #include "m2c.h"
 
-void __end__catch(void *arg0) {
-    M2C_UNK (*temp_r2)(s32, M2C_UNK);
-    s32 temp_r1;
+void __end__catch(void *catchInfo) {
+    s32 (*dtor)(s32, s32);
+    s32 location;
 
-    temp_r1 = M2C_FIELD(arg0, s32 *, 0);
-    if (temp_r1 != 0) {
-        temp_r2 = M2C_FIELD(arg0, M2C_UNK(**)(s32, M2C_UNK), 8);
-        if (temp_r2 != NULL) {
-            temp_r2(temp_r1, -1);
+    location = M2C_FIELD(catchInfo, s32 *, 0);
+    if (location != 0) {
+        dtor = M2C_FIELD(catchInfo, s32(**)(s32, s32), 8);
+        if (dtor != NULL) {
+            dtor(location, -1);
         }
     }
 }

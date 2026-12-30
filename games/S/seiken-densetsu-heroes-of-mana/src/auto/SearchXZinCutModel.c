@@ -1,171 +1,159 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
 typedef struct {
     s32 x, y, z;
-} Vec;
-typedef struct {
-    u8 pad0[0x30C];
-    u8 m30C[0x30];
-    u8 m33C[0x30];
-    u8 pad36C[0xB8];
-    s32 cnt;
-    u8 pad428[0x30];
-    s16 h458;
-    s16 h45A;
-    s32 w45C;
-    s32 w460;
-} CutWork;
-extern CutWork *data_ov000_0204d468;
+} Vec32i;
 
-void MTX_MultVec43(void *v, void *m, void *out);
-void VEC_CrossProduct(void *a, void *b, void *out);
-void VEC_Normalize(void *a, void *out);
-s32 _s32_div_f(s32 a, s32 b);
+void MTX_MultVec43(void *command, void *m, void *out);
+void VEC_CrossProduct(void *edge0, void *edge1, void *out);
+void VEC_Normalize(void *edge0, void *out);
+s32 _s32_div_f(s32 edge0, s32 edge1);
 
-s32 SearchXZinCutModel(u32 *p, s32 ax, s32 az, s32 d) {
-    Vec tri[3];
-    Vec a;
-    Vec b;
-    Vec c;
-    Vec n;
-    Vec P;
-    Vec n2;
-    s32 t14;
-    s32 den;
-    s32 s1;
-    s32 s2;
-    s32 s3;
-    u32 v;
+s32 SearchXZinCutModel(u32 *commands, s32 rayX, s32 rayY, s32 rayZ) {
+    Vec32i triangle[3];
+    Vec32i edge0;
+    Vec32i edge1;
+    Vec32i edge2;
+    Vec32i normal;
+    Vec32i hit;
+    Vec32i cross;
+    s32 slopeX;
+    s32 slopeY;
+    s32 side0;
+    s32 side1;
+    s32 side2;
+    u32 command;
     s32 hx, hy, hz;
 
-    data_ov000_0204d468->cnt = 0;
+    gBattle->triVertexCount = 0;
     for (;;) {
         do {
-            v = *p++;
-        } while (v == 0);
+            command = *commands++;
+        } while (command == 0);
         do {
-            switch (v & 0xFF) {
+            switch (command & 0xFF) {
                 case 0x14:
-                    p++;
+                    commands++;
                     break;
                 case 0x40:
-                    data_ov000_0204d468->cnt = 0;
-                    p++;
+                    gBattle->triVertexCount = 0;
+                    commands++;
                     break;
                 case 0x22:
-                    p++;
+                    commands++;
                     break;
                 case 0x20:
-                    p++;
+                    commands++;
                     break;
                 case 0x29:
-                    p++;
+                    commands++;
                     break;
                 case 0x23: {
-                    hz  = ((s16 *) p)[2];
-                    hy  = ((s16 *) p)[1];
-                    hx  = ((s16 *) p)[0];
-                    a.x = hx;
-                    a.y = hy;
-                    a.z = hz;
-                    p += 2;
-                    MTX_MultVec43(&a, data_ov000_0204d468->m30C, &tri[data_ov000_0204d468->cnt]);
-                    data_ov000_0204d468->cnt++;
-                    if (data_ov000_0204d468->cnt == 3) {
+                    hz      = ((s16 *) commands)[2];
+                    hy      = ((s16 *) commands)[1];
+                    hx      = ((s16 *) commands)[0];
+                    edge0.x = hx;
+                    edge0.y = hy;
+                    edge0.z = hz;
+                    commands += 2;
+                    MTX_MultVec43(&edge0, gBattle->viewMtx, &triangle[gBattle->triVertexCount]);
+                    gBattle->triVertexCount++;
+                    if (gBattle->triVertexCount == 3) {
                         s32 nx;
                         s32 ny;
                         s32 nz;
                         s32 ty;
                         s32 tz;
                         s32 tx;
-                        data_ov000_0204d468->cnt = 0;
+                        gBattle->triVertexCount = 0;
                         {
-                            a.x = tri[1].x - tri[0].x;
-                            a.y = tri[1].y - tri[0].y;
-                            a.z = tri[1].z - tri[0].z;
-                            b.x = tri[2].x - tri[0].x;
-                            b.y = tri[2].y - tri[0].y;
-                            b.z = tri[2].z - tri[0].z;
-                            VEC_CrossProduct(&a, &b, &n);
+                            edge0.x = triangle[1].x - triangle[0].x;
+                            edge0.y = triangle[1].y - triangle[0].y;
+                            edge0.z = triangle[1].z - triangle[0].z;
+                            edge1.x = triangle[2].x - triangle[0].x;
+                            edge1.y = triangle[2].y - triangle[0].y;
+                            edge1.z = triangle[2].z - triangle[0].z;
+                            VEC_CrossProduct(&edge0, &edge1, &normal);
                         }
-                        VEC_Normalize(&n, &n);
-                        ny  = n.y;
-                        nz  = n.z;
-                        ty  = tri[0].y;
-                        tx  = tri[0].x;
-                        tz  = tri[0].z;
-                        nx  = n.x;
-                        t14 = _s32_div_f(nx * ax, d);
-                        den = _s32_div_f(ny * az, d);
-                        P.z = _s32_div_f(nx * tx + ny * ty + nz * tz, nz + (t14 + den));
-                        P.y = _s32_div_f(P.z * az, d);
-                        P.x = _s32_div_f(P.z * ax, d);
-                        if (P.y > ty && P.y > tri[1].y && P.y > tri[2].y) {
+                        VEC_Normalize(&normal, &normal);
+                        ny     = normal.y;
+                        nz     = normal.z;
+                        ty     = triangle[0].y;
+                        tx     = triangle[0].x;
+                        tz     = triangle[0].z;
+                        nx     = normal.x;
+                        slopeX = _s32_div_f(nx * rayX, rayZ);
+                        slopeY = _s32_div_f(ny * rayY, rayZ);
+                        hit.z  = _s32_div_f(nx * tx + ny * ty + nz * tz, nz + (slopeX + slopeY));
+                        hit.y  = _s32_div_f(hit.z * rayY, rayZ);
+                        hit.x  = _s32_div_f(hit.z * rayX, rayZ);
+                        if (hit.y > ty && hit.y > triangle[1].y && hit.y > triangle[2].y) {
                             break;
                         }
-                        if (P.y < ty && P.y < tri[1].y && P.y < tri[2].y) {
+                        if (hit.y < ty && hit.y < triangle[1].y && hit.y < triangle[2].y) {
                             break;
                         }
-                        if (P.x > tx && P.x > tri[1].x && P.x > tri[2].x) {
+                        if (hit.x > tx && hit.x > triangle[1].x && hit.x > triangle[2].x) {
                             break;
                         }
-                        if (P.x < tx && P.x < tri[1].x && P.x < tri[2].x) {
+                        if (hit.x < tx && hit.x < triangle[1].x && hit.x < triangle[2].x) {
                             break;
                         }
-                        if (P.z > tz && P.z > tri[1].z && P.z > tri[2].z) {
+                        if (hit.z > tz && hit.z > triangle[1].z && hit.z > triangle[2].z) {
                             break;
                         }
-                        if (P.z < tz && P.z < tri[1].z && P.z < tri[2].z) {
+                        if (hit.z < tz && hit.z < triangle[1].z && hit.z < triangle[2].z) {
                             break;
                         }
-                        if (P.z >= 0) {
+                        if (hit.z >= 0) {
                             break;
                         }
                         if (nz < 0) {
                             break;
                         }
                         {
-                            a.x = P.x - tx;
-                            a.y = P.y - ty;
-                            a.z = P.z - tz;
-                            b.x = P.x - tri[1].x;
-                            b.y = P.y - tri[1].y;
-                            b.z = P.z - tri[1].z;
-                            c.x = P.x - tri[2].x;
-                            c.y = P.y - tri[2].y;
-                            c.z = P.z - tri[2].z;
-                            VEC_CrossProduct(&a, &b, &n2);
-                            s1 = -(n2.y == 0 ? 0 : (n2.y < 0 ? -1 : 1));
-                            VEC_CrossProduct(&b, &c, &n2);
-                            s2 = -(n2.y == 0 ? 0 : (n2.y < 0 ? -1 : 1));
-                            VEC_CrossProduct(&c, &a, &n2);
-                            s3 = -(n2.y == 0 ? 0 : (n2.y < 0 ? -1 : 1));
-                            if (s1 > 0 || s2 > 0 || s3 > 0) {
+                            edge0.x = hit.x - tx;
+                            edge0.y = hit.y - ty;
+                            edge0.z = hit.z - tz;
+                            edge1.x = hit.x - triangle[1].x;
+                            edge1.y = hit.y - triangle[1].y;
+                            edge1.z = hit.z - triangle[1].z;
+                            edge2.x = hit.x - triangle[2].x;
+                            edge2.y = hit.y - triangle[2].y;
+                            edge2.z = hit.z - triangle[2].z;
+                            VEC_CrossProduct(&edge0, &edge1, &cross);
+                            side0 = -(cross.y == 0 ? 0 : (cross.y < 0 ? -1 : 1));
+                            VEC_CrossProduct(&edge1, &edge2, &cross);
+                            side1 = -(cross.y == 0 ? 0 : (cross.y < 0 ? -1 : 1));
+                            VEC_CrossProduct(&edge2, &edge0, &cross);
+                            side2 = -(cross.y == 0 ? 0 : (cross.y < 0 ? -1 : 1));
+                            if (side0 > 0 || side1 > 0 || side2 > 0) {
                                 break;
                             }
-                            if ((s1 | s2 | s3) == 0) {
+                            if ((side0 | side1 | side2) == 0) {
                                 break;
                             }
-                            MTX_MultVec43(&P, data_ov000_0204d468->m33C, &a);
-                            if (data_ov000_0204d468->w460 >= P.z) {
+                            MTX_MultVec43(&hit, gBattle->inverseViewMtx, &edge0);
+                            if (gBattle->touchNearestZ >= hit.z) {
                                 break;
                             }
-                            data_ov000_0204d468->h458 = (a.x + 0x2000) / 409;
-                            data_ov000_0204d468->h45A = (a.z + 0x2000) / 409;
-                            data_ov000_0204d468->w45C = a.y;
-                            data_ov000_0204d468->w460 = P.z;
+                            gBattle->touchCellX    = (edge0.x + 0x2000) / 409;
+                            gBattle->touchCellY    = (edge0.z + 0x2000) / 409;
+                            gBattle->touchHeight   = edge0.y;
+                            gBattle->touchNearestZ = hit.z;
                         }
                     }
                     break;
                 }
                 case 0x41:
-                    data_ov000_0204d468->cnt = 0;
+                    gBattle->triVertexCount = 0;
                     return 0;
                 default:
                     break;
             }
-            v >>= 8;
-        } while (v != 0);
+            command >>= 8;
+        } while (command != 0);
     }
 }

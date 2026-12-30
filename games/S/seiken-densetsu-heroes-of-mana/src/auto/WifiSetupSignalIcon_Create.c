@@ -1,30 +1,30 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
+#include "ov123_state.h"
 
-s32 *WifiSetupOamTemplate_AllocOam(M2C_UNK, u8);              /* extern */
-void *WifiSetupHeap_AllocZeroed(M2C_UNK, M2C_UNK);        /* extern */
-s32 WifiSetupTask_Create(M2C_UNK, M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
-extern M2C_UNK data_ov123_020d3284;
-extern u8 data_ov123_020d3288;
-extern void *data_ov123_020dfa78;
-extern M2C_UNK WifiSetupSignalIcon_Task;
+s32 *WifiSetupOamTemplate_AllocOam(s32, u8);
+void *WifiSetupHeap_AllocZeroed(s32, s32);
+s32 WifiSetupTask_Create(s32, s32 *, s32, s32);
+extern SignalIconPos sSignalIconPos;
+extern u8 sSignalIconOamTable;
+extern SignalIconWork *sSignalIcon;
+extern s32 WifiSetupSignalIcon_Task;
 
-void WifiSetupSignalIcon_Create(s8 arg0) {
-    s32 *temp_lr;
-    s32 *temp_r4;
-    void *temp_r0;
+void WifiSetupSignalIcon_Create(s8 type) {
+    s32 *oam2;
+    s32 *oam3;
+    void *icon;
 
-    if (data_ov123_020dfa78 != NULL) {
+    if (((u8 *) sSignalIcon) != NULL) {
         return;
     }
-    temp_r0                                   = WifiSetupHeap_AllocZeroed(0xC, 4);
-    data_ov123_020dfa78                       = temp_r0;
-    M2C_FIELD(temp_r0, s8 *, 8)               = arg0;
-    M2C_FIELD(data_ov123_020dfa78, s32 **, 0) = WifiSetupOamTemplate_AllocOam(0, *(&data_ov123_020d3288 + (arg0 * 4)));
-    temp_r4                                   = M2C_FIELD(data_ov123_020dfa78, s32 **, 0);
-    *temp_r4                                  = (*temp_r4 & 0xFE00FF00) | (u8) M2C_FIELD(&data_ov123_020d3284, u16 *, 2) |
-               ((M2C_FIELD(&data_ov123_020d3284, u16 *, 0) & 0x1FF) << 0x10);
-    temp_lr                                  = M2C_FIELD(data_ov123_020dfa78, s32 **, 0);
-    M2C_FIELD(temp_lr, u16 *, 4)             = (u16) ((M2C_FIELD(temp_lr, u16 *, 4) & ~0xC00) | 0x800);
-    M2C_FIELD(data_ov123_020dfa78, s32 *, 4) = WifiSetupTask_Create(0, &WifiSetupSignalIcon_Task, 0, 0x78);
+    icon                      = WifiSetupHeap_AllocZeroed(0xC, 4);
+    sSignalIcon               = icon;
+    M2C_FIELD(icon, s8 *, 8)  = type;
+    sSignalIcon->oam          = WifiSetupOamTemplate_AllocOam(0, *(&sSignalIconOamTable + (type * 4)));
+    oam3                      = (void *) sSignalIcon->oam;
+    *oam3                     = (*oam3 & 0xFE00FF00) | (u8) sSignalIconPos.y | ((sSignalIconPos.x & 0x1FF) << 0x10);
+    oam2                      = (void *) sSignalIcon->oam;
+    M2C_FIELD(oam2, u16 *, 4) = (u16) ((M2C_FIELD(oam2, u16 *, 4) & ~0xC00) | 0x800);
+    sSignalIcon->task         = WifiSetupTask_Create(0, &WifiSetupSignalIcon_Task, 0, 0x78);
 }

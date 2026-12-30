@@ -2,45 +2,45 @@
 
 s32 OS_DisableInterrupts();
 
-M2C_UNK OS_RestoreInterrupts(s32);
+s32 OS_RestoreInterrupts(s32);
 
-s32 FSi_GetPackedName(M2C_UNK, M2C_UNK);
+s32 FSi_GetPackedName(s32, s32);
 
-s32 FS_FindArchive(M2C_UNK, M2C_UNK);
+s32 FS_FindArchive(s32, s32);
 
-extern M2C_UNK arc_list;
+extern s32 arc_list;
 
-s32 FS_RegisterArchiveName(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
-    s32 temp_r4;
-    s32 var_r8;
-    void *var_r0;
-    void *var_r1;
+s32 FS_RegisterArchiveName(void *arc, s32 name, s32 nameLen) {
+    s32 irqState;
+    s32 result;
+    void *next;
+    void *tail;
 
-    var_r8  = 0;
-    temp_r4 = OS_DisableInterrupts();
-    if (FS_FindArchive(arg1, arg2) == 0) {
-        var_r1 = M2C_FIELD(&arc_list, void **, 0);
-        if (var_r1 == NULL) {
-            M2C_FIELD(&arc_list, void **, 0) = arg0;
-            M2C_FIELD(&arc_list, void **, 4) = arg0;
+    result   = 0;
+    irqState = OS_DisableInterrupts();
+    if (FS_FindArchive(name, nameLen) == 0) {
+        tail = M2C_FIELD(&arc_list, void **, 0);
+        if (tail == NULL) {
+            M2C_FIELD(&arc_list, void **, 0) = arc;
+            M2C_FIELD(&arc_list, void **, 4) = arc;
             M2C_FIELD(&arc_list, s32 *, 0xC) = 0;
             M2C_FIELD(&arc_list, s16 *, 0xA) = 0;
             M2C_FIELD(&arc_list, s16 *, 8)   = 0;
         } else {
-            var_r0 = M2C_FIELD(var_r1, void **, 4);
-            if (var_r0 != NULL) {
+            next = M2C_FIELD(tail, void **, 4);
+            if (next != NULL) {
                 do {
-                    var_r1 = var_r0;
-                    var_r0 = M2C_FIELD(var_r0, void **, 4);
-                } while (var_r0 != NULL);
+                    tail = next;
+                    next = M2C_FIELD(next, void **, 4);
+                } while (next != NULL);
             }
-            M2C_FIELD(var_r1, void **, 4) = arg0;
-            M2C_FIELD(arg0, void **, 8)   = var_r1;
+            M2C_FIELD(tail, void **, 4) = arc;
+            M2C_FIELD(arc, void **, 8)  = tail;
         }
-        M2C_FIELD(arg0, s32 *, 0)    = FSi_GetPackedName(arg1, arg2);
-        var_r8                       = 1;
-        M2C_FIELD(arg0, s32 *, 0x1C) = (s32) (M2C_FIELD(arg0, s32 *, 0x1C) | 1);
+        M2C_FIELD(arc, s32 *, 0) = FSi_GetPackedName(name, nameLen);
+        result                   = 1;
+        M2C_FIELD(arc, s32 *, 0x1C) |= 1;
     }
-    OS_RestoreInterrupts(temp_r4);
-    return var_r8;
+    OS_RestoreInterrupts(irqState);
+    return result;
 }

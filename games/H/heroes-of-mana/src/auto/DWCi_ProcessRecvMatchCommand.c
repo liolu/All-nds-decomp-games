@@ -109,9 +109,9 @@ void DWCi_SendMatchCommand(s32, s32, s32, u16, void *, s32);
 void DWCi_StartNatNegotiation(s32, s32, s32);
 void DWCi_UpdateServerListAsync(s32);
 void DWCi_StopMatching(s32, s32);
-extern Timer *data_ov123_020e18e0;
+extern Timer *sOptMinComp;
 
-s32 DWCi_ProcessRecvMatchCommand(s32 cmd, s32 id, s32 arg2, u16 arg3, u32 *args, s32 count) {
+s32 DWCi_ProcessRecvMatchCommand(s32 cmd, s32 id, s32 publicIp, u16 publicPort, u32 *args, s32 count) {
     u32 buf[65];
     s32 aid;
     Info info;
@@ -135,13 +135,13 @@ s32 DWCi_ProcessRecvMatchCommand(s32 cmd, s32 id, s32 arg2, u16 arg3, u32 *args,
         case 1:
         case 11:
             if (DWCi_GetMatchWork()->f15 != 0) {
-                arg3 = args[2];
-                arg2 = args[1];
+                publicPort = args[2];
+                publicIp   = args[1];
             }
-            ret = DWCi_CheckResvCommand(id, arg2, arg3, args[0], cmd == 11);
+            ret = DWCi_CheckResvCommand(id, publicIp, publicPort, args[0], cmd == 11);
             if (ret == 2) {
                 DWCi_GetMatchWork()->f1dc = 0;
-                DWCi_ProcessResvOK(id, arg2, arg3);
+                DWCi_ProcessResvOK(id, publicIp, publicPort);
                 if (DWCi_HandleMatchCommandError()) {
                     return 0;
                 }
@@ -162,7 +162,7 @@ s32 DWCi_ProcessRecvMatchCommand(s32 cmd, s32 id, s32 arg2, u16 arg3, u32 *args,
                 }
             }
             if (ret != 0xFF) {
-                DWCi_SendMatchCommand(ret, id, arg2, arg3, buf, n);
+                DWCi_SendMatchCommand(ret, id, publicIp, publicPort, buf, n);
                 if (DWCi_HandleMatchCommandError()) {
                     return 0;
                 }
@@ -298,7 +298,7 @@ s32 DWCi_ProcessRecvMatchCommand(s32 cmd, s32 id, s32 arg2, u16 arg3, u32 *args,
             v8  = args[1];
             if (DWCi_GetMatchWork()->f15 == 1 && DWCi_GetMatchWork()->f1a6 == 0) {
                 buf[0] = DWCi_IsFriendProfile(aid);
-                DWCi_SendMatchCommand(0x20, id, arg2, arg3, buf, 1);
+                DWCi_SendMatchCommand(0x20, id, publicIp, publicPort, buf, 1);
                 if (DWCi_HandleMatchCommandError()) {
                     return 0;
                 }
@@ -401,20 +401,20 @@ s32 DWCi_ProcessRecvMatchCommand(s32 cmd, s32 id, s32 arg2, u16 arg3, u32 *args,
             if (id != DWCi_GetMatchWork()->ff4[0]) {
                 return 1;
             }
-            for (arg2 = 0; arg2 < count; arg2++) {
-                if (DWCi_GetAidFromProfile(args[arg2], n) != 0xFF) {
+            for (publicIp = 0; publicIp < count; publicIp++) {
+                if (DWCi_GetAidFromProfile(args[publicIp], n) != 0xFF) {
                     DWC_CloseConnectionHard();
                 }
             }
             break;
         case 17:
-            tm = data_ov123_020e18e0;
+            tm = sOptMinComp;
             if (tm != NULL && tm->f0 != 0 && ((OS_GetTick() - tm->f10) * 64) / 0x82EA >= tm->f4) {
                 buf[0] = 1;
             } else {
                 buf[0] = 0;
             }
-            DWCi_SendMatchCommand(0x12, id, arg2, arg3, buf, 1);
+            DWCi_SendMatchCommand(0x12, id, publicIp, publicPort, buf, 1);
             if (DWCi_HandleMatchCommandError()) {
                 return 0;
             }
@@ -427,9 +427,9 @@ s32 DWCi_ProcessRecvMatchCommand(s32 cmd, s32 id, s32 arg2, u16 arg3, u32 *args,
             if (bit == 0xFF) {
                 break;
             }
-            data_ov123_020e18e0->f8 |= 1 << bit;
+            sOptMinComp->f8 |= 1 << bit;
             if (args[0] != 0) {
-                data_ov123_020e18e0->fc |= 1 << bit;
+                sOptMinComp->fc |= 1 << bit;
             }
             break;
         case 19:
@@ -463,7 +463,7 @@ s32 DWCi_ProcessRecvMatchCommand(s32 cmd, s32 id, s32 arg2, u16 arg3, u32 *args,
         case 0x40:
             for (n = 1; n <= DWCi_GetMatchWork()->d; n++) {
                 if (id == DWCi_GetMatchWork()->ff4[n]) {
-                    DWCi_SendMatchCommand(0x41, id, arg2, arg3, NULL, 0);
+                    DWCi_SendMatchCommand(0x41, id, publicIp, publicPort, NULL, 0);
                     if (DWCi_HandleMatchCommandError()) {
                         return 0;
                     }

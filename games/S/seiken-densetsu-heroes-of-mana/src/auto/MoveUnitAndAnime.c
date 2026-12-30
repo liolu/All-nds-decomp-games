@@ -49,7 +49,7 @@ extern void CallOtherPersonProgramOnStandAlone(s32, s32, s32);
 extern void GoAikyoEffect(void);
 extern void AikyoEffect_DrawAndUpdateAll(s32);
 extern void AikyoEffect_FlushVram(s32);
-extern G *data_ov000_0204d468;
+extern G *gBattle;
 
 void MoveUnitAndAnime(s32 a, s32 b) {
     if (a != 0 && ((s32) (*(volatile u16 *) 0x27FFFA8 & 0x8000) >> 15) == 1) {
@@ -63,25 +63,25 @@ void MoveUnitAndAnime(s32 a, s32 b) {
     MoveScriptAlphaChgAll();
     MoveActionAllP_Obj();
     MakeHouseAndUnitInShip();
-    if (data_ov000_0204d468->w10.a == 0 || data_ov000_0204d468->w10.b == 0) {
+    if (gBattle->w10.a == 0 || gBattle->w10.b == 0) {
         ObjConsiderAll();
     }
-    if (data_ov000_0204d468->w10.a != 0) {
+    if (gBattle->w10.a != 0) {
         if (WM_GetLinkLevel() == 0) {
-            data_ov000_0204d468->w25e = data_ov000_0204d468->w25e + 1;
-            if (data_ov000_0204d468->w25e >= 5) {
-                data_ov000_0204d468->w10.c = 1;
+            gBattle->w25e = gBattle->w25e + 1;
+            if (gBattle->w25e >= 5) {
+                gBattle->w10.c = 1;
             }
         } else {
-            data_ov000_0204d468->w25e = 0;
+            gBattle->w25e = 0;
         }
     }
     if (CallTrsForMainLoop() == 0) {
-        data_ov000_0204d468->w10.c = 1;
+        gBattle->w10.c = 1;
     }
-    if (data_ov000_0204d468->w4.x != 0 && data_ov000_0204d468->w4.y == 0) {
-        CallOtherPersonProgramOnStandAlone(data_ov000_0204d468->w4.x, data_ov000_0204d468->w18.lo, 1);
-        data_ov000_0204d468->w4.x = 0;
+    if (gBattle->w4.x != 0 && gBattle->w4.y == 0) {
+        CallOtherPersonProgramOnStandAlone(gBattle->w4.x, gBattle->w18.lo, 1);
+        gBattle->w4.x = 0;
     }
     GoAikyoEffect();
     AikyoEffect_DrawAndUpdateAll(b);

@@ -1,43 +1,70 @@
 #include "m2c.h"
 
-M2C_UNK SceneEventData_Construct();                      /* extern */
-extern M2C_UNK data_ov004_020ce6dc;
-extern M2C_UNK data_ov004_020ce758;
-extern M2C_UNK data_ov004_020ce99c;
-extern M2C_UNK data_ov004_020cf06c;
-extern M2C_UNK data_ov004_020cf3fc;
+typedef struct {
+    void *vtable;
+    u8 pad_4[0xC];
+    void *vtable_10;
+    u8 pad_14[0x8];
+    void *vtable_1C;
+    u8 pad_20[0x8];
+    void *vtable_28;
+    void *vtable_2C;
+    u8 pad_30[0x8];
+    s32 unk_38;
+    s32 unk_3C;
+    s32 unk_40;
+    s32 unk_44;
+    s32 unk_48;
+    s32 unk_4C;
+    u8 pad_50[0x4];
+    void *vtable_54;
+    u8 pad_58[0x8];
+    s32 unk_60;
+    s32 unk_64;
+    s32 unk_68;
+    s32 unk_6C;
+    s32 unk_70;
+    s32 unk_74;
+} UnitMotionData;
 
-void *UnitMotionData_ConstructLocal(void *arg0) {
+s32 SceneEventData_Construct();
+extern M2C_UNK gPointSourceVtable;
+extern M2C_UNK gObjMotionParamVtable;
+extern M2C_UNK gAxisSourceVtable;
+extern M2C_UNK gUnitSelectorVtable;
+extern M2C_UNK gUnitMotionEventDataVtable;
+
+void *UnitMotionData_ConstructLocal(UnitMotionData *self) {
     SceneEventData_Construct();
-    M2C_FIELD(arg0, M2C_UNK **, 0)    = &data_ov004_020cf3fc;
-    M2C_FIELD(arg0, M2C_UNK **, 0x10) = &data_ov004_020cf06c;
-    M2C_FIELD(arg0, M2C_UNK **, 0x1C) = &data_ov004_020ce99c;
-    M2C_FIELD(arg0, M2C_UNK **, 0x28) = &data_ov004_020ce758;
-    M2C_FIELD(arg0, M2C_UNK **, 0x2C) = &data_ov004_020ce6dc;
-    M2C_FIELD(arg0, s32 *, 0x38)      = 0;
-    M2C_FIELD(arg0, s32 *, 0x3C)      = 0;
-    M2C_FIELD(arg0, s32 *, 0x40)      = 0;
-    M2C_FIELD(arg0, s32 *, 0x38)      = 0;
-    M2C_FIELD(arg0, s32 *, 0x3C)      = 0;
-    M2C_FIELD(arg0, s32 *, 0x40)      = 0;
-    M2C_FIELD(arg0, s32 *, 0x44)      = 0;
-    M2C_FIELD(arg0, s32 *, 0x48)      = 0;
-    M2C_FIELD(arg0, s32 *, 0x4C)      = 0;
-    M2C_FIELD(arg0, s32 *, 0x44)      = 0;
-    M2C_FIELD(arg0, s32 *, 0x48)      = 0;
-    M2C_FIELD(arg0, s32 *, 0x4C)      = 0;
-    M2C_FIELD(arg0, M2C_UNK **, 0x54) = &data_ov004_020ce6dc;
-    M2C_FIELD(arg0, s32 *, 0x60)      = 0;
-    M2C_FIELD(arg0, s32 *, 0x64)      = 0;
-    M2C_FIELD(arg0, s32 *, 0x68)      = 0;
-    M2C_FIELD(arg0, s32 *, 0x60)      = 0;
-    M2C_FIELD(arg0, s32 *, 0x64)      = 0;
-    M2C_FIELD(arg0, s32 *, 0x68)      = 0;
-    M2C_FIELD(arg0, s32 *, 0x6C)      = 0;
-    M2C_FIELD(arg0, s32 *, 0x70)      = 0;
-    M2C_FIELD(arg0, s32 *, 0x74)      = 0;
-    M2C_FIELD(arg0, s32 *, 0x6C)      = 0;
-    M2C_FIELD(arg0, s32 *, 0x70)      = 0;
-    M2C_FIELD(arg0, s32 *, 0x74)      = 0;
-    return arg0;
+    self->vtable    = &gUnitMotionEventDataVtable;
+    self->vtable_10 = &gUnitSelectorVtable;
+    self->vtable_1C = &gAxisSourceVtable;
+    self->vtable_28 = &gObjMotionParamVtable;
+    self->vtable_2C = &gPointSourceVtable;
+    self->unk_38    = 0;
+    self->unk_3C    = 0;
+    self->unk_40    = 0;
+    self->unk_38    = 0;
+    self->unk_3C    = 0;
+    self->unk_40    = 0;
+    self->unk_44    = 0;
+    self->unk_48    = 0;
+    self->unk_4C    = 0;
+    self->unk_44    = 0;
+    self->unk_48    = 0;
+    self->unk_4C    = 0;
+    self->vtable_54 = &gPointSourceVtable;
+    self->unk_60    = 0;
+    self->unk_64    = 0;
+    self->unk_68    = 0;
+    self->unk_60    = 0;
+    self->unk_64    = 0;
+    self->unk_68    = 0;
+    self->unk_6C    = 0;
+    self->unk_70    = 0;
+    self->unk_74    = 0;
+    self->unk_6C    = 0;
+    self->unk_70    = 0;
+    self->unk_74    = 0;
+    return self;
 }

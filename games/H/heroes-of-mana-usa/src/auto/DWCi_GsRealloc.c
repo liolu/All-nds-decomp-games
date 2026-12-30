@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-M2C_UNK DWC_Realloc(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+s32 DWC_Realloc(s32, s32, s32, s32);
 
-void DWCi_GsRealloc(M2C_UNK arg0, M2C_UNK arg1) {
-    DWC_Realloc(5, arg0, arg1, arg1);
+void DWCi_GsRealloc(s32 ptr, s32 size) {
+    DWC_Realloc(5, ptr, size, size);
 }

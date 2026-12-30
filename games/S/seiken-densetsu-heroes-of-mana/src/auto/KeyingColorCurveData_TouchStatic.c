@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK KeyingColorCurveData_GetStaticClassSlot();                      /* extern */
+s32 KeyingColorCurveData_GetStaticClassSlot();
 
 void KeyingColorCurveData_TouchStatic(void) {
     KeyingColorCurveData_GetStaticClassSlot();

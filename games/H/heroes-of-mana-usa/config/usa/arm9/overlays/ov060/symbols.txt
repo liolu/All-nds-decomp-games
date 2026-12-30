@@ -1,5 +1,5 @@
 Scenario55_SetupBattle kind:function(arm,size=0x18c) addr:0x020d0140
 Scenario55_SetEnemyAiOrder kind:function(arm,size=0x50) addr:0x020d02cc
 Scenario55_Main kind:function(arm,size=0x43c) addr:0x020d031c
-data_ov060_020d0758 kind:data(any) addr:0x020d0758
-data_ov060_020d0774 kind:data(any) addr:0x020d0774
+gScenario55PartyXTable kind:data(any) addr:0x020d0758
+gScenario55PartyZTable kind:data(any) addr:0x020d0774

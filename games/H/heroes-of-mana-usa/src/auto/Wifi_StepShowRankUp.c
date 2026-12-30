@@ -1,4 +1,5 @@
 #include "m2c.h"
+#include "ov122_state.h"
 
 void Sound_PlaySe(s32);
 s32 Wifi_UpdateMenuInput(void);
@@ -13,24 +14,8 @@ s32 WifiSetupSystem_GetPlayerTitle(void);
 s32 WifiSetupSystem_GetUserTitle(void);
 u16 WifiSetupScore_PickRandomTitleId(u16);
 
-typedef struct {
-    u8 pad[8];
-    u32 lo8 : 16;
-    u32 hi8 : 16;
-    u32 loc : 16;
-    u32 hic : 16;
-} P;
-typedef struct {
-    u8 pad[0xC];
-    s32 f;
-} Q;
-typedef struct {
-    u8 pad[0xDE0];
-    u32 f;
-} R;
-extern P data_ov122_020647c0;
-extern R data_ov122_02065604;
-extern Q data_ov122_020664b0;
+extern WifiOnlineData sWifiOnlineData;
+extern WifiWork sWifiWork;
 
 s32 Wifi_StepShowRankUp(void) {
     s32 a;
@@ -39,7 +24,7 @@ s32 Wifi_StepShowRankUp(void) {
     a = WifiSetupSystem_GetPlayerTitle();
     b = WifiSetupSystem_GetUserTitle();
     if (a != b) {
-        data_ov122_020647c0.hi8 = a;
+        sWifiOnlineData.newRank = a;
         Wifi_ChangeScreenWithFade(0x40, 0x80000000);
         Sound_PlaySe(0x86);
         while (1) {
@@ -62,9 +47,9 @@ s32 Wifi_StepShowRankUp(void) {
             do {
                 if (WifiSetupScore_PickRandomTitleId((u16) b) != 0) {
                     Wifi_FadeOutForScreenChange(0x80000000);
-                    data_ov122_020664b0.f   = 1;
-                    data_ov122_020647c0.loc = WifiSetupScore_PickRandomTitleId((u16) b);
-                    data_ov122_02065604.f   = data_ov122_02065604.f & ~0x300;
+                    sWifiSession.flag             = 1;
+                    sWifiOnlineData.rewardTitleId = WifiSetupScore_PickRandomTitleId((u16) b);
+                    sWifiWork.unk_DE0_8           = 0;
                     Wifi_ChangeScreenAfterFadeOut(0x80, 0x80000000);
                     Sound_PlaySe(0x86);
                     while (1) {
@@ -76,7 +61,7 @@ s32 Wifi_StepShowRankUp(void) {
                             break;
                         }
                     }
-                    Wifi_AddInventoryItem(data_ov122_020647c0.loc, 1);
+                    Wifi_AddInventoryItem(sWifiOnlineData.rewardTitleId, 1);
                 }
                 b += 1;
             } while (b <= a);

@@ -1,6 +1,7 @@
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-void BattleUnit_SetAnim(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0xC)  = arg1;
-    M2C_FIELD(arg0, u16 *, 0xB8) = (u16) (M2C_FIELD(arg0, u16 *, 0xB8) | 2);
+void BattleUnit_SetAnim(BattleUnit *self, s32 animNo) {
+    self->anim   = animNo;
+    self->unk_B8 = (u16) (self->unk_B8 | 2);
 }

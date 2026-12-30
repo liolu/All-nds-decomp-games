@@ -1,10 +1,11 @@
+#include "hwregs.h"
 #include "m2c.h"
 extern void OS_DisableScheduler(void);
 extern s32 OS_IsThreadTerminated(s32 a);
 extern void OS_WakeupThreadDirect(s32 a);
 extern void OS_EnableScheduler(void);
 s32 WifiSetupSsl_WakeThread(s32 t) {
-    volatile u16 *ime = (volatile u16 *) 0x4000208;
+    volatile u16 *ime = (volatile u16 *) REG_IME_ADDR;
     s32 r             = 0;
     u16 old           = *ime;
     *ime              = 0;

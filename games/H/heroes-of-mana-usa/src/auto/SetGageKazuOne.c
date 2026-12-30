@@ -1,21 +1,21 @@
 /* compiler: 2.0/sp1p5 -profile */
 typedef unsigned char u8;
 int _s32_div_f(int, int);
-int SetGageKazuOne(int v, u8 *out) {
+int SetGageKazuOne(int value, u8 *digits) {
     int started = 0;
-    int n       = 0;
-    int d       = 1000;
+    int count   = 0;
+    int divisor = 1000;
     int i;
     for (i = 0; i < 3; i++) {
-        int q = _s32_div_f(v, d);
-        if (q != 0 || started != 0) {
-            started = 1;
-            *out++  = q;
-            n++;
-            v -= q * d;
+        int digit = _s32_div_f(value, divisor);
+        if (digit != 0 || started != 0) {
+            started   = 1;
+            *digits++ = digit;
+            count++;
+            value -= digit * divisor;
         }
-        d /= 10;
+        divisor /= 10;
     }
-    *out = v;
-    return n + 1;
+    *digits = value;
+    return count + 1;
 }

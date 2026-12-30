@@ -1,24 +1,24 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK WifiSetupButtonBar_Lock();                      /* extern */
-M2C_UNK WifiSetupApp_SetStateFunc(M2C_UNK *);             /* extern */
-M2C_UNK WifiSetupSound_Stop();                      /* extern */
-M2C_UNK WifiSetupSound_Play(M2C_UNK);               /* extern */
-M2C_UNK WifiSetupUsbScan_SetCallback(M2C_UNK);               /* extern */
-M2C_UNK WifiSetupDialog_Open(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
-extern u8 data_ov123_020e4698;
-extern M2C_UNK WifiSetupUsbConnector_WaitChoice;
-extern M2C_UNK WifiSetupUsbConnector_WaitNotFound;
-extern M2C_UNK WifiSetupUsbSearch_LockAndWait;
+s32 WifiSetupButtonBar_Lock();
+s32 WifiSetupApp_SetStateFunc(s32 *);
+s32 WifiSetupSound_Stop();
+s32 WifiSetupSound_Play(s32);
+s32 WifiSetupUsbScan_SetCallback(s32);
+s32 WifiSetupDialog_Open(s32, s32, s32, s32, s32);
+extern u8 sUsbSearchState;
+extern s32 WifiSetupUsbConnector_WaitChoice;
+extern s32 WifiSetupUsbConnector_WaitNotFound;
+extern s32 WifiSetupUsbSearch_LockAndWait;
 
-void WifiSetupUsbSearch_OnResult(u32 arg0) {
-    if (data_ov123_020e4698 != 0) {
+void WifiSetupUsbSearch_OnResult(u32 result) {
+    if (sUsbSearchState != 0) {
         return;
     }
-    switch (arg0) {
+    switch (result) {
         case 0:
-            data_ov123_020e4698 = 3;
+            sUsbSearchState = 3;
             WifiSetupSound_Stop();
             WifiSetupSound_Play(0x12);
             WifiSetupDialog_Open(0x10, 1, 1, -1, 0);
@@ -26,7 +26,7 @@ void WifiSetupUsbSearch_OnResult(u32 arg0) {
             WifiSetupApp_SetStateFunc(&WifiSetupUsbConnector_WaitNotFound);
             return;
         case 1:
-            data_ov123_020e4698 = 1;
+            sUsbSearchState = 1;
             WifiSetupSound_Stop();
             WifiSetupApp_SetStateFunc(&WifiSetupUsbSearch_LockAndWait);
             return;
@@ -38,7 +38,7 @@ void WifiSetupUsbSearch_OnResult(u32 arg0) {
             WifiSetupApp_SetStateFunc(&WifiSetupUsbConnector_WaitChoice);
             return;
         case 3:
-            data_ov123_020e4698 = 2;
+            sUsbSearchState = 2;
             WifiSetupSound_Stop();
             WifiSetupSound_Play(9);
             WifiSetupApp_SetStateFunc(&WifiSetupUsbSearch_LockAndWait);

@@ -1,31 +1,30 @@
 /* compiler: 1.2/sp3  */
 #include "m2c.h"
 
-s32 NNS_SndArcGetFileAddress(s32, s32);             /* extern */
-s32 *NNS_SndArcGetSeqArcInfo();                     /* extern */
-s32 LoadSeqArc(s32, M2C_UNK, M2C_UNK);           /* extern */
+s32 NNS_SndArcGetFileAddress(s32, s32);
+s32 *NNS_SndArcGetSeqArcInfo();
+s32 LoadSeqArc(s32, s32, s32);
 
-s32 NNSi_SndArcLoadSeqArc(s32 arg0, s32 arg1, M2C_UNK arg2, M2C_UNK arg3, s32 *arg4) {
-    s32 *temp_r0;
-    s32 temp_r1;
-    s32 var_r0;
+s32 NNSi_SndArcLoadSeqArc(s32 seqArcNo, s32 loadFlag, s32 heap, s32 setAddress, s32 *outData) {
+    s32 *info;
+    s32 loadBit;
+    s32 seqArcData;
 
-    temp_r0 = NNS_SndArcGetSeqArcInfo();
-    if (temp_r0 == NULL) {
+    info = NNS_SndArcGetSeqArcInfo();
+    if (info == NULL) {
         return 3;
     }
-    temp_r1 = arg1 & 8;
-    if (temp_r1 != 0) {
-        var_r0 = LoadSeqArc(*temp_r0, arg2, arg3);
-        if (var_r0 == 0) {
+    loadBit = loadFlag & 8;
+    if (loadBit != 0) {
+        seqArcData = LoadSeqArc(*info, heap, setAddress);
+        if (seqArcData == 0) {
             return 7;
         }
-        goto block_6;
+    } else {
+        seqArcData = NNS_SndArcGetFileAddress(*info, loadBit);
     }
-    var_r0 = NNS_SndArcGetFileAddress(*temp_r0, temp_r1);
-block_6:
-    if (arg4 != NULL) {
-        *arg4 = var_r0;
+    if (outData != NULL) {
+        *outData = seqArcData;
     }
     return 0;
 }

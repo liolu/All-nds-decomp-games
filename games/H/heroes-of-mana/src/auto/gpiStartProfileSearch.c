@@ -24,7 +24,7 @@ typedef struct {
     s32 f14;
 } B;
 
-extern u8 data_ov123_020dae34[], data_ov123_020db0fc[], data_ov123_020db124[], data_ov123_020dadf4[];
+extern u8 data_ov123_020dae34[], data_ov123_020db0fc[], data_ov123_020db124[], kGpspHostname[];
 extern u8 data_ov123_020db158[], data_ov123_020db188[], data_ov123_020dae64[], data_ov123_020db1a8[];
 
 void *DWCi_GsMalloc(s32);
@@ -64,7 +64,7 @@ s32 gpiStartProfileSearch(void *ctx, B *b) {
         gpiCallErrorCallback(ctx, 3, 1);
         return 3;
     }
-    h = SOC_GetHostByName(data_ov123_020dadf4);
+    h = SOC_GetHostByName(kGpspHostname);
     if (h == 0) {
         gpiSetError(ctx, 5, data_ov123_020db158);
         gpiCallErrorCallback(ctx, 3, 1);

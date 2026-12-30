@@ -1,33 +1,33 @@
 #include "m2c.h"
 
-s32 GetRnd();                          /* extern */
-s32 IsItEnemy();                          /* extern */
-s32 GetObjNoInDestination(M2C_UNK);                   /* extern */
-M2C_UNK SetDestination(M2C_UNK, s32, s32);     /* extern */
-s32 SetObjGo(M2C_UNK);                   /* extern */
-M2C_UNK SetObjWaitAndGo(M2C_UNK, s32);          /* extern */
-s32 GetNearDestination(M2C_UNK, s32 *, s32 *);     /* extern */
-s32 GetNearDistance(M2C_UNK, M2C_UNK);          /* extern */
-M2C_UNK changeOcc(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+s32 GetRnd();
+s32 IsItEnemy();
+s32 GetObjNoInDestination(s32);
+s32 SetDestination(s32, s32, s32);
+s32 SetObjGo(s32);
+s32 SetObjWaitAndGo(s32, s32);
+s32 GetNearDestination(s32, s32 *, s32 *);
+s32 GetNearDistance(s32, s32);
+s32 changeOcc(s32, s32, s32, s32);
 
-void UnitLogicB_OnBlocked_AttackOrReroute(M2C_UNK arg0, M2C_UNK arg1) {
-    s32 sp4;
-    s32 sp0;
+void UnitLogicB_OnBlocked_AttackOrReroute(s32 self, s32 obstacle) {
+    s32 destX;
+    s32 destY;
 
     if (IsItEnemy() == 1) {
-        changeOcc(3, arg0, arg1, 0);
+        changeOcc(3, self, obstacle, 0);
         return;
     }
-    if ((GetNearDistance(arg0, 3) == 1) && (GetObjNoInDestination(arg0) != -1)) {
-        if (GetNearDestination(arg0, &sp4, &sp0) == 1) {
-            SetDestination(arg0, sp4, sp0);
+    if ((GetNearDistance(self, 3) == 1) && (GetObjNoInDestination(self) != -1)) {
+        if (GetNearDestination(self, &destX, &destY) == 1) {
+            SetDestination(self, destX, destY);
             return;
         }
-        SetObjWaitAndGo(arg0, (GetRnd() & 0x1F) + 0x1E);
+        SetObjWaitAndGo(self, (GetRnd() & 0x1F) + 0x1E);
         return;
     }
-    if (SetObjGo(arg0) != 0) {
+    if (SetObjGo(self) != 0) {
         return;
     }
-    SetObjWaitAndGo(arg0, (GetRnd() & 0x1F) + 0x1E);
+    SetObjWaitAndGo(self, (GetRnd() & 0x1F) + 0x1E);
 }

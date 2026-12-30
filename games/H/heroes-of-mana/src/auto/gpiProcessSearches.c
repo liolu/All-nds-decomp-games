@@ -1,5 +1,4 @@
 /* compiler: 1.2/sp3 */
-/* near start: 12 diffs with profile "1.2/sp3" */
 #include "m2c.h"
 typedef struct {
     u8 pad[0x13C];
@@ -31,60 +30,60 @@ extern u8 data_ov123_020dae34;
 extern u8 data_ov123_020dae44;
 extern u8 data_ov123_020dae64;
 
-s32 gpiProcessSearches(Ctx **arg0) {
-    Ctx *c;
-    Node **arr;
-    Node *n;
-    s32 cnt;
+s32 gpiProcessSearches(Ctx **connection) {
+    Ctx *iconnection;
+    Node **searches;
+    Node *operation;
+    s32 searchCount;
     s32 i;
     s32 j;
-    s32 r;
-    Obj *o;
+    s32 result;
+    Obj *search;
 
-    c   = *arg0;
-    cnt = 0;
-    if (c->count > 0) {
-        arr = DWCi_GsMalloc(c->count * 4);
-        if (arr == 0) {
-            gpiSetErrorString(arg0, &data_ov123_020dae34);
+    iconnection = *connection;
+    searchCount = 0;
+    if (iconnection->count > 0) {
+        searches = DWCi_GsMalloc(iconnection->count * 4);
+        if (searches == 0) {
+            gpiSetErrorString(connection, &data_ov123_020dae34);
             return 1;
         }
-        n = c->head;
-        if (n != NULL) {
+        operation = iconnection->head;
+        if (operation != NULL) {
             do {
-                if (n->type == 3 && n->f14 != 5 && n->obj->mark == 0) {
-                    if (cnt >= c->count) {
+                if (operation->type == 3 && operation->f14 != 5 && operation->obj->mark == 0) {
+                    if (searchCount >= iconnection->count) {
                         __msl_assertion_failed(&data_ov123_020dae44, &data_ov123_020dae64, 0, 0x563);
                     }
-                    arr[cnt] = n;
-                    cnt++;
-                    n->obj->mark = 1;
+                    searches[searchCount] = operation;
+                    searchCount++;
+                    operation->obj->mark = 1;
                 }
-                n = n->next;
-            } while (n != NULL);
+                operation = operation->next;
+            } while (operation != NULL);
         }
         i = 0;
-        if (cnt > 0) {
+        if (searchCount > 0) {
             do {
-                r = gpiProcessSearch(arg0, arr[i]);
-                if (r != 0) {
-                    arr[i]->f1c = r;
+                result = gpiProcessSearch(connection, searches[i]);
+                if (result != 0) {
+                    searches[i]->f1c = result;
                 }
                 i++;
-            } while (i < cnt);
+            } while (i < searchCount);
         }
         i = 0;
-        if (cnt > 0) {
+        if (searchCount > 0) {
             do {
-                o       = arr[i]->obj;
-                o->mark = 0;
-                if (o->f140 != 0) {
-                    gpiRemoveOperation(arg0, arr[i]);
+                search       = searches[i]->obj;
+                search->mark = 0;
+                if (search->f140 != 0) {
+                    gpiRemoveOperation(connection, searches[i]);
                 }
                 i++;
-            } while (i < cnt);
+            } while (i < searchCount);
         }
-        DWCi_GsFree(arr);
+        DWCi_GsFree(searches);
     }
     return 0;
 }

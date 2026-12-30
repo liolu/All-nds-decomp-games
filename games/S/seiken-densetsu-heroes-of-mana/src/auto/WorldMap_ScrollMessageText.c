@@ -1,69 +1,57 @@
 /* compiler: 2.0/sp1p5 */
-typedef struct Row {
-    int w0;
-    unsigned char *buf;
-    unsigned int f0 : 5;
-    unsigned int fa : 1;
-    unsigned int fb : 1;
-    unsigned int fc : 7;
-    unsigned int fd : 1;
-    unsigned int fe : 17;
-    int x;
-    int y;
-    unsigned char pad[0x26];
-    unsigned short cnt;
-    unsigned char pad2[4];
-} Row;
+#include "m2c.h"
+#include "ov111_state.h"
 extern void MIi_CpuClear16(int, void *, int);
 extern void MIi_CpuCopy16(void *, void *, int);
-typedef struct PI {
-    unsigned char *v;
+typedef struct WindowBufferField {
+    unsigned char *value;
     unsigned char pad[0x3C];
-} PI;
-typedef struct PN {
-    int v;
+} WindowBufferField;
+typedef struct WindowIntField {
+    int value;
     unsigned char pad[0x3C];
-} PN;
-typedef struct PH {
-    unsigned short v;
+} WindowIntField;
+typedef struct WindowRowsField {
+    unsigned short value;
     unsigned char pad[0x3E];
-} PH;
-extern Row data_ov111_020e72bc[];
-extern PI data_ov111_020e72c0[];
-extern PN data_ov111_020e72c8[];
-extern PN data_ov111_020e72cc[];
-extern PH data_ov111_020e72fa[];
+} WindowRowsField;
+extern WorldMapMessageWindow sWorldMapMessageWindows[];
+extern WindowBufferField data_ov111_020e72c0[];
+extern WindowIntField data_ov111_020e72c8[];
+extern WindowIntField data_ov111_020e72cc[];
+extern WindowRowsField data_ov111_020e72fa[];
 
-int WorldMap_ScrollMessageText(int idx) {
-    Row *r2;
+int WorldMap_ScrollMessageText(int windowNo) {
+    WorldMapMessageWindow *copyWindow;
     int i;
-    int off;
-    int end;
-    int x;
-    Row *r = &data_ov111_020e72bc[idx];
-    if (r->fa == 0) {
+    int rowOffset;
+    int rightColumn;
+    WorldMapMessageWindow *window = &sWorldMapMessageWindows[windowNo];
+    if (window->scrolling == 0) {
         return 1;
     }
-    if (r->fd != 0) {
-        end = 0x1D;
+    if (window->narrowWindow != 0) {
+        rightColumn = 0x1D;
     } else {
-        end = 0x1E;
+        rightColumn = 0x1E;
     }
-    off = i = 0;
-    r2      = (Row *) ((unsigned char *) data_ov111_020e72bc + (idx << 6));
+    rowOffset = i = 0;
+    copyWindow    = (WorldMapMessageWindow *) ((unsigned char *) sWorldMapMessageWindows + (windowNo << 6));
     do {
-        MIi_CpuCopy16(r2->buf + ((r2->y + 1) << 6) + r2->x * 2 + off, r2->buf + (r2->y << 6) + r2->x * 2 + off,
-                      (end - r2->x) * 2);
+        MIi_CpuCopy16(((u8 *) copyWindow->screenMap) + ((copyWindow->row + 1) << 6) + copyWindow->column * 2 + rowOffset,
+                      ((u8 *) copyWindow->screenMap) + (copyWindow->row << 6) + copyWindow->column * 2 + rowOffset,
+                      (rightColumn - copyWindow->column) * 2);
         i++;
-        off += 0x40;
+        rowOffset += 0x40;
     } while (i < 5);
-    MIi_CpuClear16(r->fb != 0 ? 0 : 0x6007,
-                   data_ov111_020e72c0[idx].v + 0x140 + data_ov111_020e72c8[idx].v * 2 + (data_ov111_020e72cc[idx].v << 6),
-                   (end - data_ov111_020e72c8[idx].v) * 2);
-    data_ov111_020e72fa[idx].v--;
-    if (data_ov111_020e72fa[idx].v != 0) {
+    MIi_CpuClear16(window->noFrame != 0 ? 0 : 0x6007,
+                   data_ov111_020e72c0[windowNo].value + 0x140 + data_ov111_020e72c8[windowNo].value * 2 +
+                       (data_ov111_020e72cc[windowNo].value << 6),
+                   (rightColumn - data_ov111_020e72c8[windowNo].value) * 2);
+    data_ov111_020e72fa[windowNo].value--;
+    if (data_ov111_020e72fa[windowNo].value != 0) {
         return 0;
     }
-    r->fa = 0;
+    window->scrolling = 0;
     return 1;
 }

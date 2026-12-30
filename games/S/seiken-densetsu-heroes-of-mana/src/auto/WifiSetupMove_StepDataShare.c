@@ -1,8 +1,7 @@
 /* compiler: 1.2/sp3 */
-/* near start: 8 diffs with profile "1.2/sp3" */
 #include "m2c.h"
 
-extern u8 *data_ov123_020dfbcc;
+extern u8 *sMoveWork;
 extern void MI_CpuCopy8(u8 *, u8 *, s32);
 extern s32 DWCi_MOV_WH_GetSystemState(void);
 extern s32 DWCi_MOV_WH_StepDS(u8 *);
@@ -15,31 +14,31 @@ void WifiSetupMove_StepDataShare(s32 x, s32 y, u8 *z) {
     s32 r;
     u8 *src;
 
-    r5 = data_ov123_020dfbcc;
+    r5 = sMoveWork;
     if (*(u8 *) (r5 + 0xA93) == 1) {
-        *(u16 *) (*(u8 **) (data_ov123_020dfbcc + 0xAB0))     = (u16) x;
-        *(u16 *) (*(u8 **) (data_ov123_020dfbcc + 0xAB0) + 2) = (u16) y;
-        MI_CpuCopy8(z, *(u8 **) (data_ov123_020dfbcc + 0xAB0) + 4, 0x40);
+        *(u16 *) (*(u8 **) (sMoveWork + 0xAB0))     = (u16) x;
+        *(u16 *) (*(u8 **) (sMoveWork + 0xAB0) + 2) = (u16) y;
+        MI_CpuCopy8(z, *(u8 **) (sMoveWork + 0xAB0) + 4, 0x40);
     } else {
-        *(s32 *) (r5 + 0x204)                                = *(s32 *) (r5 + 0x204) + 1;
-        *(u16 *) (*(u8 **) (data_ov123_020dfbcc + 0xAB0))    = 0xBC;
-        *(u8 *) (*(u8 **) (data_ov123_020dfbcc + 0xAB0) + 4) = *(u8 *) (data_ov123_020dfbcc + 0xA92);
+        *(s32 *) (r5 + 0x204) += 1;
+        *(u16 *) (*(u8 **) (sMoveWork + 0xAB0))    = 0xBC;
+        *(u8 *) (*(u8 **) (sMoveWork + 0xAB0) + 4) = *(u8 *) (sMoveWork + 0xA92);
     }
     r = DWCi_MOV_WH_GetSystemState();
     if (r != 5) {
         return;
     }
-    if (DWCi_MOV_WH_StepDS(data_ov123_020dfbcc) == 0) {
-        *(s32 *) (data_ov123_020dfbcc + 0x204) = *(s32 *) (data_ov123_020dfbcc + 0x204) + 4;
+    if (DWCi_MOV_WH_StepDS(sMoveWork) == 0) {
+        *(s32 *) (sMoveWork + 0x204) += 4;
         return;
     }
-    if (*(u8 *) (data_ov123_020dfbcc + 0xA93) == 0) {
-        *(s32 *) (data_ov123_020dfbcc + 0x204) = *(s32 *) (data_ov123_020dfbcc + 0x204) + 1;
+    if (*(u8 *) (sMoveWork + 0xA93) == 0) {
+        *(s32 *) (sMoveWork + 0x204) += 1;
     } else {
-        *(s32 *) (data_ov123_020dfbcc + 0x204) = 0;
-        r                                      = DWCi_MOV_WH_GetBitmap();
+        *(s32 *) (sMoveWork + 0x204) = 0;
+        r                            = DWCi_MOV_WH_GetBitmap();
         if (r != 3) {
-            *(u8 *) (data_ov123_020dfbcc + 0xA90) = 0x1B;
+            *(u8 *) (sMoveWork + 0xA90) = 0x1B;
             return;
         }
     }
@@ -47,10 +46,10 @@ void WifiSetupMove_StepDataShare(s32 x, s32 y, u8 *z) {
     do {
         src = (u8 *) DWCi_MOV_WH_GetSharedDataAdr(r7);
         if (src != 0) {
-            MI_CpuCopy8(src, data_ov123_020dfbcc + 0x100 + r7 * 0x44, 0x44);
-            *(s32 *) (data_ov123_020dfbcc + 0x208 + r7 * 4) = 1;
+            MI_CpuCopy8(src, sMoveWork + 0x100 + r7 * 0x44, 0x44);
+            *(s32 *) (sMoveWork + 0x208 + r7 * 4) = 1;
         } else {
-            *(s32 *) (data_ov123_020dfbcc + 0x208 + r7 * 4) = 0;
+            *(s32 *) (sMoveWork + 0x208 + r7 * 4) = 0;
         }
         r7++;
     } while (r7 < 2);

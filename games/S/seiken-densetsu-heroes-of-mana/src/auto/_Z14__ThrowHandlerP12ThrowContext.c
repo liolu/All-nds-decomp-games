@@ -12,33 +12,33 @@ void _Z14SetupCatchInfoP12ThrowContextll(void *, s32, s32);
 void _ZSt9terminatev(void);
 void _Z16__SetupFrameInfoP12ThrowContextP13ExceptionInfo(void *, S *);
 void _Z17__TransferControlP12ThrowContextP13ExceptionInfoPc(void *, S *, s32);
-void _Z14__ThrowHandlerP12ThrowContext(u8 *arg0) {
-    s32 spC;
-    s32 sp8;
-    volatile s32 sp4;
-    s32 sp0;
+void _Z14__ThrowHandlerP12ThrowContext(u8 *context) {
+    s32 unused2;
+    s32 unused;
+    volatile s32 catchType;
+    s32 handlerOffset;
     S s;
-    s32 temp_r0;
-    u8 *temp_r4;
+    s32 exception;
+    u8 *handler;
 
-    _Z19FindExceptionRecordPcP13ExceptionInfo(*(s32 *) (arg0 + 0x10), &s);
+    _Z19FindExceptionRecordPcP13ExceptionInfo(*(s32 *) (context + 0x10), &s);
     if (s.b == 0) {
         _ZSt9terminatev();
     }
-    _Z16__SetupFrameInfoP12ThrowContextP13ExceptionInfo(arg0, &s);
-    if (*(s32 *) arg0 != 0) {
-        *(s32 *) (arg0 + 0xC) = 0;
+    _Z16__SetupFrameInfoP12ThrowContextP13ExceptionInfo(context, &s);
+    if (*(s32 *) context != 0) {
+        *(s32 *) (context + 0xC) = 0;
     } else {
-        temp_r0               = _Z23FindMostRecentExceptionP12ThrowContextP13ExceptionInfo(arg0, &s);
-        *(s32 *) (arg0 + 0xC) = temp_r0;
-        if (temp_r0 == 0) {
+        exception                = _Z23FindMostRecentExceptionP12ThrowContextP13ExceptionInfo(context, &s);
+        *(s32 *) (context + 0xC) = exception;
+        if (exception == 0) {
             _ZSt9terminatev();
         }
     }
-    temp_r4 = _Z20FindExceptionHandlerP12ThrowContextP13ExceptionInfoPl(arg0, &s, &sp0);
-    sp4     = temp_r4[1] | (temp_r4[2] << 8) | (temp_r4[3] << 0x10) | (temp_r4[4] << 0x18);
-    _Z20__DecodeSignedNumberPcPl(_Z22__DecodeUnsignedNumberPcPm(temp_r4 + 5, &sp8), &spC);
-    _Z11UnwindStackP12ThrowContextP13ExceptionInfoPc(arg0, &s, temp_r4);
-    _Z14SetupCatchInfoP12ThrowContextll(arg0, spC, sp0);
-    _Z17__TransferControlP12ThrowContextP13ExceptionInfoPc(arg0, &s, s.a + sp8);
+    handler   = _Z20FindExceptionHandlerP12ThrowContextP13ExceptionInfoPl(context, &s, &handlerOffset);
+    catchType = handler[1] | (handler[2] << 8) | (handler[3] << 0x10) | (handler[4] << 0x18);
+    _Z20__DecodeSignedNumberPcPl(_Z22__DecodeUnsignedNumberPcPm(handler + 5, &unused), &unused2);
+    _Z11UnwindStackP12ThrowContextP13ExceptionInfoPc(context, &s, handler);
+    _Z14SetupCatchInfoP12ThrowContextll(context, unused2, handlerOffset);
+    _Z17__TransferControlP12ThrowContextP13ExceptionInfoPc(context, &s, s.a + unused);
 }

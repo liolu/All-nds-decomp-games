@@ -35,7 +35,7 @@ typedef struct {
     u16 f5 : 11;
 } Sys;
 
-extern Sys *data_ov000_0204d470;
+extern Sys *gMessage;
 void InitMessageScreenForDS(int);
 
 void MessageRectChange(Rect *rect, int idx) {
@@ -44,25 +44,24 @@ void MessageRectChange(Rect *rect, int idx) {
     u16 j;
 
     InitMessageScreenForDS(idx);
-    k = data_ov000_0204d470->win[idx].side;
-    for (i = 0;
-         i < (data_ov000_0204d470->f4 ? data_ov000_0204d470->win[idx].pane[data_ov000_0204d470->win[idx].side].rect.h
-                                      : data_ov000_0204d470->win[idx].pane[data_ov000_0204d470->win[idx].side].rect.h - 1) /
-                     2 +
-                 1;
+    k = gMessage->win[idx].side;
+    for (i = 0; i < (gMessage->f4 ? gMessage->win[idx].pane[gMessage->win[idx].side].rect.h
+                                  : gMessage->win[idx].pane[gMessage->win[idx].side].rect.h - 1) /
+                            2 +
+                        1;
          i++) {
-        if (data_ov000_0204d470->win[idx].pane[k].line[i] != 0) {
-            for (j = 0; j < data_ov000_0204d470->win[idx].pane[k].n; j++) {
-                int b = j + data_ov000_0204d470->win[idx].pane[k].line[i];
-                data_ov000_0204d470->win[idx].used[b >> 5] &= ~(1 << (b & 0x1F));
+        if (gMessage->win[idx].pane[k].line[i] != 0) {
+            for (j = 0; j < gMessage->win[idx].pane[k].n; j++) {
+                int b = j + gMessage->win[idx].pane[k].line[i];
+                gMessage->win[idx].used[b >> 5] &= ~(1 << (b & 0x1F));
             }
-            data_ov000_0204d470->win[idx].pane[k].line[i] = 0;
+            gMessage->win[idx].pane[k].line[i] = 0;
         }
     }
-    data_ov000_0204d470->win[idx].pane[k].rect.x = rect->x;
-    data_ov000_0204d470->win[idx].pane[k].rect.y = rect->y;
-    data_ov000_0204d470->win[idx].pane[k].rect.w = rect->w - 1;
-    data_ov000_0204d470->win[idx].pane[k].rect.h = rect->h - 1;
-    data_ov000_0204d470->win[idx].pane[k].n      = (data_ov000_0204d470->win[idx].pane[k].rect.w - 1) * 2;
-    data_ov000_0204d470->f4                      = 0;
+    gMessage->win[idx].pane[k].rect.x = rect->x;
+    gMessage->win[idx].pane[k].rect.y = rect->y;
+    gMessage->win[idx].pane[k].rect.w = rect->w - 1;
+    gMessage->win[idx].pane[k].rect.h = rect->h - 1;
+    gMessage->win[idx].pane[k].n      = (gMessage->win[idx].pane[k].rect.w - 1) * 2;
+    gMessage->f4                      = 0;
 }

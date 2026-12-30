@@ -1,81 +1,80 @@
 #include "m2c.h"
 
-M2C_UNK OS_SNPrintf(M2C_UNK *, M2C_UNK, M2C_UNK *, M2C_UNK, s32); /* extern */
-s32 strlen(M2C_UNK *);                       /* extern */
-s32 wcslen(void *);                          /* extern */
-s32 DWCi_Http_AddPostItem(M2C_UNK, M2C_UNK *, M2C_UNK *, s32); /* extern */
-s32 DWCi_Http_AddHeaderItem(M2C_UNK, M2C_UNK *, M2C_UNK *); /* extern */
+s32 OS_SNPrintf(s32 *, s32, s32 *, s32, s32);
+s32 strlen(s32 *);
+s32 wcslen(void *);
+s32 DWCi_Http_AddPostItem(s32, s32 *, s32 *, s32);
+s32 DWCi_Http_AddHeaderItem(s32, s32 *, s32 *);
 extern M2C_UNK data_ov123_020dc03c;
-extern M2C_UNK data_ov123_020dc048;
-extern M2C_UNK data_ov123_020dc050;
-extern M2C_UNK data_ov123_020dc058;
-extern M2C_UNK data_ov123_020dc060;
-extern M2C_UNK data_ov123_020dc068;
-extern M2C_UNK data_ov123_020dc070;
-extern M2C_UNK data_ov123_020dc078;
-extern M2C_UNK data_ov123_020dc080;
-extern M2C_UNK data_ov123_020dc088;
-extern M2C_UNK data_ov123_020dc090;
-extern M2C_UNK data_ov123_020dc098;
-extern M2C_UNK data_ov123_020dc0a0;
-extern M2C_UNK data_ov123_020dc0a8;
-extern M2C_UNK data_ov123_020dc0b0;
+extern M2C_UNK kDwcSdkver;
+extern M2C_UNK kDwcUserid;
+extern M2C_UNK kDwcPasswd;
+extern M2C_UNK kDwcBssid;
+extern M2C_UNK kDwcApinfo;
+extern M2C_UNK kDwcGamecd;
+extern M2C_UNK kDwcMakercd;
+extern M2C_UNK kDwcUnitcd;
+extern M2C_UNK kDwcMacadr;
+extern M2C_UNK kDwcLang;
+extern M2C_UNK kDwcBirth;
+extern M2C_UNK kDwcDevtime;
+extern M2C_UNK kDwcDevname;
+extern M2C_UNK kDwcSsid;
 extern M2C_UNK data_ov123_020dc0b8;
-extern M2C_UNK data_ov123_020dc0d0;
-extern M2C_UNK data_ov123_020dc0dc;
+extern M2C_UNK kDwcUserAgent;
+extern M2C_UNK kDwcHTTPXGAMECD;
 
-s32 DWCi_Auth_AddCommonPostFields(M2C_UNK arg0, M2C_UNK *arg1, s32 arg2) {
-    u8 sp4[36];
+s32 DWCi_Auth_AddCommonPostFields(s32 http, s32 *fields, s32 isLogin) {
+    u8 userAgent[36];
 
-    OS_SNPrintf((M2C_UNK *) sp4, 0x21, &data_ov123_020dc03c, 1, 3);
-    if (DWCi_Http_AddPostItem(arg0, &data_ov123_020dc048, sp4, strlen((M2C_UNK *) sp4)) != 0) {
+    OS_SNPrintf((s32 *) userAgent, 0x21, &data_ov123_020dc03c, 1, 3);
+    if (DWCi_Http_AddPostItem(http, &kDwcSdkver, userAgent, strlen((s32 *) userAgent)) != 0) {
         return 0;
     }
-    if (DWCi_Http_AddPostItem(arg0, &data_ov123_020dc050, arg1, strlen(arg1)) != 0) {
+    if (DWCi_Http_AddPostItem(http, &kDwcUserid, fields, strlen(fields)) != 0) {
         return 0;
     }
-    if (DWCi_Http_AddPostItem(arg0, &data_ov123_020dc058, (u8 *) arg1 + 0xE, strlen((u8 *) arg1 + 0xE)) != 0) {
+    if (DWCi_Http_AddPostItem(http, &kDwcPasswd, (u8 *) fields + 0xE, strlen((u8 *) fields + 0xE)) != 0) {
         return 0;
     }
-    if (DWCi_Http_AddPostItem(arg0, &data_ov123_020dc060, (u8 *) arg1 + 0x41, strlen((u8 *) arg1 + 0x41)) != 0) {
+    if (DWCi_Http_AddPostItem(http, &kDwcBssid, (u8 *) fields + 0x41, strlen((u8 *) fields + 0x41)) != 0) {
         return 0;
     }
-    if (DWCi_Http_AddPostItem(arg0, &data_ov123_020dc068, (u8 *) arg1 + 0x6F, strlen((u8 *) arg1 + 0x6F)) != 0) {
+    if (DWCi_Http_AddPostItem(http, &kDwcApinfo, (u8 *) fields + 0x6F, strlen((u8 *) fields + 0x6F)) != 0) {
         return 0;
     }
-    if (DWCi_Http_AddPostItem(arg0, &data_ov123_020dc070, (u8 *) arg1 + 0x15, strlen((u8 *) arg1 + 0x15)) != 0) {
+    if (DWCi_Http_AddPostItem(http, &kDwcGamecd, (u8 *) fields + 0x15, strlen((u8 *) fields + 0x15)) != 0) {
         return 0;
     }
-    if (DWCi_Http_AddPostItem(arg0, &data_ov123_020dc078, (u8 *) arg1 + 0x1A, strlen((u8 *) arg1 + 0x1A)) != 0) {
+    if (DWCi_Http_AddPostItem(http, &kDwcMakercd, (u8 *) fields + 0x1A, strlen((u8 *) fields + 0x1A)) != 0) {
         return 0;
     }
-    if (DWCi_Http_AddPostItem(arg0, &data_ov123_020dc080, (u8 *) arg1 + 0x1D, strlen((u8 *) arg1 + 0x1D)) != 0) {
+    if (DWCi_Http_AddPostItem(http, &kDwcUnitcd, (u8 *) fields + 0x1D, strlen((u8 *) fields + 0x1D)) != 0) {
         return 0;
     }
-    if (DWCi_Http_AddPostItem(arg0, &data_ov123_020dc088, (u8 *) arg1 + 0x1F, strlen((u8 *) arg1 + 0x1F)) != 0) {
+    if (DWCi_Http_AddPostItem(http, &kDwcMacadr, (u8 *) fields + 0x1F, strlen((u8 *) fields + 0x1F)) != 0) {
         return 0;
     }
-    if (DWCi_Http_AddPostItem(arg0, &data_ov123_020dc090, (u8 *) arg1 + 0x2C, strlen((u8 *) arg1 + 0x2C)) != 0) {
+    if (DWCi_Http_AddPostItem(http, &kDwcLang, (u8 *) fields + 0x2C, strlen((u8 *) fields + 0x2C)) != 0) {
         return 0;
     }
-    if (DWCi_Http_AddPostItem(arg0, &data_ov123_020dc098, (u8 *) arg1 + 0x2F, strlen((u8 *) arg1 + 0x2F)) != 0) {
+    if (DWCi_Http_AddPostItem(http, &kDwcBirth, (u8 *) fields + 0x2F, strlen((u8 *) fields + 0x2F)) != 0) {
         return 0;
     }
-    if (DWCi_Http_AddPostItem(arg0, &data_ov123_020dc0a0, (u8 *) arg1 + 0x34, strlen((u8 *) arg1 + 0x34)) != 0) {
+    if (DWCi_Http_AddPostItem(http, &kDwcDevtime, (u8 *) fields + 0x34, strlen((u8 *) fields + 0x34)) != 0) {
         return 0;
     }
-    if (DWCi_Http_AddPostItem(arg0, &data_ov123_020dc0a8, (u8 *) arg1 + 0x7E, wcslen((u8 *) arg1 + 0x7E) * 2) != 0) {
+    if (DWCi_Http_AddPostItem(http, &kDwcDevname, (u8 *) fields + 0x7E, wcslen((u8 *) fields + 0x7E) * 2) != 0) {
         return 0;
     }
-    if ((arg2 == 1) &&
-        (DWCi_Http_AddPostItem(arg0, &data_ov123_020dc0b0, (u8 *) arg1 + 0x4E, strlen((u8 *) arg1 + 0x4E)) != 0)) {
+    if ((isLogin == 1) && (DWCi_Http_AddPostItem(http, &kDwcSsid, (u8 *) fields + 0x4E, strlen((u8 *) fields + 0x4E)) != 0)) {
         return 0;
     }
-    OS_SNPrintf(sp4, 0x21, &data_ov123_020dc0b8, 1, 3);
-    if (DWCi_Http_AddHeaderItem(arg0, &data_ov123_020dc0d0, sp4) != 0) {
+    OS_SNPrintf(userAgent, 0x21, &data_ov123_020dc0b8, 1, 3);
+    if (DWCi_Http_AddHeaderItem(http, &kDwcUserAgent, userAgent) != 0) {
         return 0;
     }
-    if (DWCi_Http_AddHeaderItem(arg0, &data_ov123_020dc0dc, (u8 *) arg1 + 0x15) == 0) {
+    if (DWCi_Http_AddHeaderItem(http, &kDwcHTTPXGAMECD, (u8 *) fields + 0x15) == 0) {
         return 1;
     }
     return 0;

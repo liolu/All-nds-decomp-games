@@ -1,11 +1,11 @@
 /* compiler: 1.2/sp3  */
 #include "m2c.h"
 
-M2C_UNK SndStrm_ForceStopStrm();                            /* extern */
+s32 SndStrm_ForceStopStrm();
 
-void NNS_SndStrmStop(void *arg0) {
-    if (((s32) (M2C_FIELD(arg0, s32 *, 0x24) << 0x1F) >> 0x1F) == 0) {
+void NNS_SndStrmStop(void *stream) {
+    if (GET_SBITS(M2C_FIELD(stream, s32 *, 0x24), 0, 1) == 0) {
         return;
     }
-    SndStrm_ForceStopStrm(arg0);
+    SndStrm_ForceStopStrm(stream);
 }

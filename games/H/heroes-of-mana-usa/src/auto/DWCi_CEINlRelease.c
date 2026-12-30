@@ -1,9 +1,9 @@
 #include "m2c.h"
 
-M2C_UNK DWCi_ARClRelease(s32);                   /* extern */
-extern M2C_UNK data_ov123_020e46f8;
+s32 DWCi_ARClRelease(s32);
+extern M2C_UNK sOamTemplates;
 
-void DWCi_CEINlRelease(s32 arg0) {
-    DWCi_ARClRelease(*(&data_ov123_020e46f8 + arg0));
-    *(&data_ov123_020e46f8 + arg0) = 0;
+void DWCi_CEINlRelease(s32 index) {
+    DWCi_ARClRelease(*(&sOamTemplates + index));
+    *(&sOamTemplates + index) = 0;
 }

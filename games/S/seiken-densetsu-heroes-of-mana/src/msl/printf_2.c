@@ -1,19 +1,25 @@
 #include "m2c.h"
 
-M2C_UNK memcpy(s32, M2C_UNK, s32);
+typedef struct StringWriteCtrl {
+    s32 buffer;
+    u32 maxChars;
+    s32 charsWritten;
+} StringWriteCtrl;
 
-s32 __StringWrite(void *arg0, M2C_UNK arg1, s32 arg2) {
-    s32 temp_r3;
-    s32 var_r5;
-    u32 temp_r2;
+s32 memcpy(s32, s32, s32);
 
-    temp_r3 = M2C_FIELD(arg0, s32 *, 8);
-    var_r5  = arg2;
-    temp_r2 = M2C_FIELD(arg0, u32 *, 4);
-    if ((u32) (temp_r3 + var_r5) > temp_r2) {
-        var_r5 = temp_r2 - temp_r3;
+s32 __StringWrite(StringWriteCtrl *outCtrl, s32 buffer, s32 len) {
+    s32 curLen;
+    s32 copyLen;
+    u32 maxLen;
+
+    curLen  = outCtrl->charsWritten;
+    copyLen = len;
+    maxLen  = outCtrl->maxChars;
+    if ((u32) (curLen + copyLen) > maxLen) {
+        copyLen = maxLen - curLen;
     }
-    memcpy(M2C_FIELD(arg0, s32 *, 0) + temp_r3, arg1, var_r5);
-    M2C_FIELD(arg0, s32 *, 8) = (s32) (M2C_FIELD(arg0, s32 *, 8) + var_r5);
+    memcpy(outCtrl->buffer + curLen, buffer, copyLen);
+    outCtrl->charsWritten += copyLen;
     return 1;
 }

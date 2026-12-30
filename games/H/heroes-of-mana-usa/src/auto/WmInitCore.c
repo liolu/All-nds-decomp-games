@@ -55,10 +55,10 @@ extern void OS_InitMessageQueue(void *, void *, int);
 extern void DC_StoreRange(void *, int);
 extern void OS_SendMessage(void *, void *, int);
 extern void PXI_SetFifoRecvCallback(int, void *);
-extern M2C_UNK bufMsgQ;
+extern s32 bufMsgQ;
 extern M2C_UNK data_0203b028;
 extern u32 data_0203b0a0[][WM_FIFO_BUF_SIZE / 4];
-extern M2C_UNK WmReceiveFifo;
+extern s32 WmReceiveFifo;
 
 #pragma push
 #pragma optimization_level 2

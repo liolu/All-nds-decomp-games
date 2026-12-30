@@ -1,22 +1,11 @@
+#include "game_state.h"
 #include "m2c.h"
 
 typedef struct {
     s32 a[10];
-} T10;
-typedef struct {
-    u8 pad0[0xd0];
-    u32 r0 : 13;
-    u32 sel : 4;
-    u32 r1 : 15;
-    u32 ev : 16;
-    u32 hi : 16;
-    u8 pad1[0x760 - 0xd8];
-    u32 flag : 1;
-    u32 rest : 31;
-} G;
+} MemberPosList;
 
-extern G *data_ov000_02051548;
-extern T10 data_ov087_020d0864;
+extern MemberPosList gScenario82MemberPosTable;
 
 void OS_SleepThread();
 void Routine_FadeOutAll();
@@ -61,19 +50,19 @@ void HpBar_Status_IconON();
 void EndScriptRoutine();
 
 void Scenario82_Main(void) {
-    s32 sp10;
-    s32 spC;
-    T10 cp;
-    T10 tbl;
+    s32 reviveCount;
+    s32 revivedMask;
+    MemberPosList posCopy;
+    MemberPosList memberPos;
     s32 i;
     s32 k;
     s32 j;
 
-    sp10 = 0;
-    spC  = 0;
-    tbl  = data_ov087_020d0864;
+    reviveCount = 0;
+    revivedMask = 0;
+    memberPos   = gScenario82MemberPosTable;
     for (;;) {
-        switch (data_ov000_02051548->ev) {
+        switch (gBattle->step) {
             default:
                 Routine_FadeOutAll();
                 InitializeOtherKuniAndUnit();
@@ -120,7 +109,7 @@ void Scenario82_Main(void) {
                 InitializeOtherKuniAndUnit();
                 Scenario82_SetupBattle();
                 SG_setParty();
-                data_ov000_02051548->sel = 5;
+                gBattle->mode_D0_13 = 5;
                 Routine_SetEvPosMode(2);
                 SelectCarisumaChar();
                 for (i = 0; i < 6; i++) {
@@ -129,11 +118,11 @@ void Scenario82_Main(void) {
                 KuniNameSet(1, 8);
                 WaitSyncCounter(10);
                 PutAreaMapUP_LCD();
-                cp = tbl;
+                posCopy = memberPos;
                 k = j = 0;
                 for (; j < 11; j++) {
                     if (GetUnitStatus(j) == 2) {
-                        ObjSet(j, 7, cp.a[k], cp.a[k + 1]);
+                        ObjSet(j, 7, posCopy.a[k], posCopy.a[k + 1]);
                         k += 2;
                     }
                 }
@@ -146,17 +135,17 @@ void Scenario82_Main(void) {
                 MTG_BattleStart(0x54, 0x3e);
                 EventDurringTitle(0x2012);
             case 0x2012:
-                if (sp10 >= 100) {
-                    data_ov000_02051548->ev = 0x201c;
+                if (reviveCount >= 100) {
+                    gBattle->step = 0x201c;
                     break;
                 }
                 if (GetUnitStatus(0xb) == 1) {
                     Scenario82_GameOverUnit11Lost();
                 }
-                Scenario82_ReviveEnemyWaves(&sp10, &spC);
-                data_ov000_02051548->flag = 0;
+                Scenario82_ReviveEnemyWaves(&reviveCount, &revivedMask);
+                gBattle->scriptAwake = 0;
                 OS_SleepThread(0);
-                data_ov000_02051548->ev = 0x2012;
+                gBattle->step = 0x2012;
                 break;
             case 0x201c:
                 MTG_FreeBattleEnd1();

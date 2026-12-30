@@ -1,8 +1,8 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-M2C_UNK WCMi_ResetKeepAliveAlarm();                      /* extern */
-M2C_UNK WCMi_CpsifSendNullPacket();                      /* extern */
+s32 WCMi_ResetKeepAliveAlarm();
+s32 WCMi_CpsifSendNullPacket();
 
 void WcmKeepAliveAlarm(void) {
     WCMi_CpsifSendNullPacket();

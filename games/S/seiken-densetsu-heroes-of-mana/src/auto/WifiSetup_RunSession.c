@@ -14,24 +14,24 @@ s32 WifiSetup_RunSession(void) {
     u32 len;
     u32 now;
 
-    sock                = 0;
-    result              = -5;
-    sentAt              = 0;
-    retry               = 0;
-    done                = 0;
-    data_ov123_020de50c = 1;
-    while (done == 0 && data_ov123_020de500 == 0) {
+    sock          = 0;
+    result        = -5;
+    sentAt        = 0;
+    retry         = 0;
+    done          = 0;
+    sSessionState = 1;
+    while (done == 0 && sSimpleStartCancel == 0) {
         OS_Sleep(500);
-        switch (data_ov123_020de50c) {
+        switch (sSessionState) {
             case 1:
                 result = WifiSetup_FindSetupAccessPoint();
                 if (result != 1) {
                     done = 1;
                     break;
                 }
-                data_ov123_020de528 = 3;
+                sSimpleStartStatus = 3;
                 WifiSetup_NotifyState();
-                data_ov123_020de50c = 2;
+                sSessionState = 2;
                 break;
             case 2:
                 result = WifiSetupLink_ConnectSelectedAp();
@@ -39,7 +39,7 @@ s32 WifiSetup_RunSession(void) {
                     done = 1;
                     break;
                 }
-                data_ov123_020de50c = 3;
+                sSessionState = 3;
                 break;
             case 3:
                 sock = SOC_Socket(2, 2, 0);
@@ -59,84 +59,82 @@ s32 WifiSetup_RunSession(void) {
                     done   = 1;
                     break;
                 }
-                data_ov123_020de50c = 4;
+                sSessionState = 4;
                 break;
             case 4:
-                if (WifiSetup_GetTimeMs() >= data_ov123_020d8df0) {
+                if (WifiSetup_GetTimeMs() >= sSimpleStartDeadline) {
                     SOC_Close(sock);
                     result = -3;
                     done   = 1;
                     break;
                 }
                 remoteAddr.len = 8;
-                WifiSetup_BuildMacPair(data_ov123_020de59c, &remoteAddr);
-                if (SOC_RecvFrom(sock, data_ov123_020df224, 0x800, 4, &remoteAddr) <= 0) {
+                WifiSetup_BuildMacPair(sSessionSettingsBuf, &remoteAddr);
+                if (SOC_RecvFrom(sock, sSessionRecvBuf, 0x800, 4, &remoteAddr) <= 0) {
                     break;
                 }
-                if (WifiSetup_CheckVersionReply(data_ov123_020df224, data_ov123_020de540) == 0) {
+                if (WifiSetup_CheckVersionReply(sSessionRecvBuf, sVersionString) == 0) {
                     break;
                 }
-                data_ov123_020d8df0 = WifiSetup_GetTimeMs() + 30000;
-                data_ov123_020de50c = 5;
-                data_ov123_020de528 = 4;
+                sSimpleStartDeadline = WifiSetup_GetTimeMs() + 30000;
+                sSessionState        = 5;
+                sSimpleStartStatus   = 4;
                 WifiSetup_NotifyState();
                 break;
             case 5:
-                WifiSetup_SendSetupPacket(sock, &remoteAddr, data_ov123_020df224,
-                                          data_ov123_020de504 = WifiSetup_BuildVersionRequest(data_ov123_020df224));
-                sentAt              = WifiSetup_GetTimeMs();
-                data_ov123_020de50c = 6;
+                WifiSetup_SendSetupPacket(sock, &remoteAddr, sSessionRecvBuf,
+                                          sSessionPacketLen = WifiSetup_BuildVersionRequest(sSessionRecvBuf));
+                sentAt        = WifiSetup_GetTimeMs();
+                sSessionState = 6;
                 break;
             case 6:
-                if (WifiSetup_GetTimeMs() >= data_ov123_020d8df0) {
+                if (WifiSetup_GetTimeMs() >= sSimpleStartDeadline) {
                     SOC_Close(sock);
                     result = -4;
                     done   = 1;
                     break;
                 }
-                if (SOC_RecvFrom(sock, data_ov123_020df224, 0x800, 4, &remoteAddr) > 0 &&
-                    WifiSetup_ReadPacket(data_ov123_020df224, 3, data_ov123_020dea24, data_ov123_020de59c) != 0) {
-                    payload = WifiSetup_FirstRecord(data_ov123_020dea24, &type, &len);
+                if (SOC_RecvFrom(sock, sSessionRecvBuf, 0x800, 4, &remoteAddr) > 0 &&
+                    WifiSetup_ReadPacket(sSessionRecvBuf, 3, sRecordList, sSessionSettingsBuf) != 0) {
+                    payload = WifiSetup_FirstRecord(sRecordList, &type, &len);
                     if (type != 0x101) {
                         break;
                     }
                     now = WifiSetup_GetTimeMs();
-                    __memcpy(data_ov123_020de5c4, payload, 8);
-                    WifiSetup_MD5Hash(data_ov123_020de5cc, &now, 4);
-                    retry               = 0;
-                    data_ov123_020de50c = 7;
-                    data_ov123_020de528 = 5;
-                    data_ov123_020d8df0 = -1;
+                    __memcpy(sSessionReplyBuf, payload, 8);
+                    WifiSetup_MD5Hash(sSessionAckData, &now, 4);
+                    retry                = 0;
+                    sSessionState        = 7;
+                    sSimpleStartStatus   = 5;
+                    sSimpleStartDeadline = -1;
                     WifiSetup_NotifyState();
                     break;
                 }
                 if (WifiSetup_GetTimeMs() >= sentAt + 1000) {
-                    data_ov123_020de50c = 5;
+                    sSessionState = 5;
                 }
                 break;
             case 7:
-                data_ov123_020de524 = WifiSetup_BuildSingleRecordList(data_ov123_020dea24, 0x102, data_ov123_020de5cc, 8);
-                WifiSetup_SendSetupPacket(sock, &remoteAddr, data_ov123_020df224,
-                                          data_ov123_020de504 =
-                                              WifiSetup_BuildPacket(data_ov123_020df224, 4, data_ov123_020dea24,
-                                                                    data_ov123_020de524, data_ov123_020de59c));
+                sSessionPayload = WifiSetup_BuildSingleRecordList(sRecordList, 0x102, sSessionAckData, 8);
+                WifiSetup_SendSetupPacket(sock, &remoteAddr, sSessionRecvBuf,
+                                          sSessionPacketLen = WifiSetup_BuildPacket(sSessionRecvBuf, 4, sRecordList,
+                                                                                    sSessionPayload, sSessionSettingsBuf));
                 sentAt = WifiSetup_GetTimeMs();
                 /* Reset the reply buffer before waiting for the next packet. */
-                __builtin__clear(&data_ov123_020de7d0, sizeof(Blk254));
-                data_ov123_020de50c = 8;
+                __builtin__clear(&sParsedSettings, sizeof(Blk254));
+                sSessionState = 8;
                 break;
             case 8:
-                if (SOC_RecvFrom(sock, data_ov123_020df224, 0x800, 4, &remoteAddr) > 0 &&
-                    (data_ov123_020de524 =
-                         WifiSetup_ReadPacket(data_ov123_020df224, 5, data_ov123_020dea24, data_ov123_020de5c4)) != 0 &&
-                    WifiSetup_ParseSettingsRecords(data_ov123_020dea24) != 0) {
-                    if (data_ov123_020de8d0[0] != 0) {
+                if (SOC_RecvFrom(sock, sSessionRecvBuf, 0x800, 4, &remoteAddr) > 0 &&
+                    (sSessionPayload = WifiSetup_ReadPacket(sSessionRecvBuf, 5, sRecordList, sSessionReplyBuf)) != 0 &&
+                    WifiSetup_ParseSettingsRecords(sRecordList) != 0) {
+                    if (sReceivedSettings[0] != 0) {
                         data_ov123_020de4f0 = 1;
                     } else {
                         data_ov123_020de4f0 = 0;
                     }
-                    retry               = 0;
-                    data_ov123_020de50c = 9;
+                    retry         = 0;
+                    sSessionState = 9;
                     break;
                 }
                 if (WifiSetup_GetTimeMs() < sentAt + 1000) {
@@ -148,21 +146,20 @@ s32 WifiSetup_RunSession(void) {
                     done   = 1;
                     break;
                 }
-                data_ov123_020de50c = 7;
+                sSessionState = 7;
                 break;
             case 9:
-                data_ov123_020de524 = WifiSetup_BuildSingleRecordList(data_ov123_020dea24, 0x301, &data_ov123_020de4f0, 1);
-                data_ov123_020de504 = WifiSetup_BuildPacket(data_ov123_020df224, 6, data_ov123_020dea24, data_ov123_020de524,
-                                                            data_ov123_020de5c4);
+                sSessionPayload   = WifiSetup_BuildSingleRecordList(sRecordList, 0x301, &data_ov123_020de4f0, 1);
+                sSessionPacketLen = WifiSetup_BuildPacket(sSessionRecvBuf, 6, sRecordList, sSessionPayload, sSessionReplyBuf);
                 if (WifiSetupLink_GetState() != 7) {
-                    sentAt              = WifiSetup_GetTimeMs() + 1000;
-                    retry               = 10;
-                    data_ov123_020de50c = 10;
+                    sentAt        = WifiSetup_GetTimeMs() + 1000;
+                    retry         = 10;
+                    sSessionState = 10;
                     break;
                 }
-                WifiSetup_SendSetupPacket(sock, &remoteAddr, data_ov123_020df224, data_ov123_020de504);
-                sentAt              = WifiSetup_GetTimeMs();
-                data_ov123_020de50c = 10;
+                WifiSetup_SendSetupPacket(sock, &remoteAddr, sSessionRecvBuf, sSessionPacketLen);
+                sentAt        = WifiSetup_GetTimeMs();
+                sSessionState = 10;
                 break;
             case 10:
                 if (WifiSetup_GetTimeMs() < sentAt + 1000) {
@@ -172,7 +169,7 @@ s32 WifiSetup_RunSession(void) {
                     done   = 1;
                     result = WifiSetup_StoreSimpleStartResult();
                 } else {
-                    data_ov123_020de50c = 9;
+                    sSessionState = 9;
                 }
                 break;
         }
@@ -180,7 +177,7 @@ s32 WifiSetup_RunSession(void) {
     if (sock != 0) {
         SOC_Close(sock);
     }
-    if (data_ov123_020de500 != 0) {
+    if (sSimpleStartCancel != 0) {
         result = -8;
     }
     return result;

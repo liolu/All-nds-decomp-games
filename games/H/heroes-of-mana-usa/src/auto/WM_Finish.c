@@ -1,20 +1,20 @@
 #include "m2c.h"
 
-M2C_UNK PXI_SetFifoRecvCallback(M2C_UNK, M2C_UNK);
+s32 PXI_SetFifoRecvCallback(s32, s32);
 s32 WMi_CheckInitialized();
-s32 WMi_CheckStateEx(M2C_UNK, M2C_UNK);
-M2C_UNK WmClearFifoRecvFlag();
-extern M2C_UNK wmInitialized;
+s32 WMi_CheckStateEx(s32, s32);
+s32 WmClearFifoRecvFlag();
+extern s32 wmInitialized;
 
 s32 WM_Finish(void) {
-    s32 temp_r0;
+    s32 result;
 
     if (WMi_CheckInitialized() != 0) {
         return 3;
     }
-    temp_r0 = WMi_CheckStateEx(1, 0);
-    if (temp_r0 != 0) {
-        return temp_r0;
+    result = WMi_CheckStateEx(1, 0);
+    if (result != 0) {
+        return result;
     }
     WmClearFifoRecvFlag();
     PXI_SetFifoRecvCallback(0xA, 0);

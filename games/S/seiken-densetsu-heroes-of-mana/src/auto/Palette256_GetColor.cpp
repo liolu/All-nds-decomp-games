@@ -1,12 +1,12 @@
-struct VA {
+struct Palette {
     virtual void f0();
     virtual void f1();
     virtual void f2();
     virtual void f3();
-    virtual void *f4();
+    virtual void *GetVramAddr();
 };
 
-extern "C" short Palette256_GetColor(VA *o, int i) {
-    void *r = o->f4();
-    return ((short *) r)[i];
+extern "C" short Palette256_GetColor(Palette *palette, int index) {
+    void *vram = palette->GetVramAddr();
+    return ((short *) vram)[index];
 }

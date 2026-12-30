@@ -1,45 +1,45 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-M2C_UNK EndMessageScreenForDS(M2C_UNK);               /* extern */
-M2C_UNK InitNowSelectUnitInAreaMap();                      /* extern */
-M2C_UNK DeleteNoAnimeObj();                      /* extern */
-M2C_UNK deleteCompasIcon();                      /* extern */
-M2C_UNK deleteUPDOWNIcon();                      /* extern */
-M2C_UNK deleteHataIcon();                      /* extern */
-M2C_UNK DeleteUnitStatusParam();                      /* extern */
-M2C_UNK DeleteWin_HookTakeOff();                      /* extern */
-M2C_UNK CloseNowInputScMode();                      /* extern */
-M2C_UNK ReleaseFlyArmWork();                      /* extern */
-extern void *data_ov000_0204d468;
+s32 EndMessageScreenForDS(s32);
+s32 InitNowSelectUnitInAreaMap();
+s32 DeleteNoAnimeObj();
+s32 deleteCompasIcon();
+s32 deleteUPDOWNIcon();
+s32 deleteHataIcon();
+s32 DeleteUnitStatusParam();
+s32 DeleteWin_HookTakeOff();
+s32 CloseNowInputScMode();
+s32 ReleaseFlyArmWork();
 
 void StopMovingGame(void) {
-    s32 temp_r1;
+    s32 flags;
 
-    if (((u32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0x10) << 0x16) >> 0x1C) == 2) {
+    if (gBattle->touchMode == 2) {
         DeleteWin_HookTakeOff();
-        M2C_FIELD(data_ov000_0204d468, s32 *, 0x10) = (s32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0x10) & ~0x3C0);
+        gBattle->touchMode = 0;
     }
-    temp_r1 = M2C_FIELD(data_ov000_0204d468, s32 *, 0x10);
-    if ((u32) (((u32) (temp_r1 << 0x16) >> 0x1C) - 3) <= 1U) {
-        M2C_FIELD(data_ov000_0204d468, s32 *, 0x10) = (s32) (temp_r1 & ~0x3C0);
+    flags = gBattle->bits_10;
+    if ((u32) (GET_BITS(flags, 6, 4) - 3) <= 1U) {
+        gBattle->bits_10 = flags & ~0x3C0;
     }
     EndMessageScreenForDS(0);
     EndMessageScreenForDS(1);
     ReleaseFlyArmWork();
-    M2C_FIELD(data_ov000_0204d468, s32 *, 4)     = (s32) (M2C_FIELD(data_ov000_0204d468, s32 *, 4) & ~0x10000);
-    M2C_FIELD(data_ov000_0204d468, s32 *, 0x440) = (s32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0x440) & ~3);
+    gBattle->unk_4_16    = 0;
+    gBattle->cursor2Type = 0;
     CloseNowInputScMode();
-    M2C_FIELD(data_ov000_0204d468, s32 *, 0x14) = (s32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0x14) & ~0xF8000);
+    gBattle->uiRebuildRequest = 0;
     deleteUPDOWNIcon();
     deleteCompasIcon();
     deleteHataIcon();
-    M2C_FIELD(data_ov000_0204d468, s32 *, 0x434) = (s32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0x434) & ~3);
+    gBattle->cursorType = 0;
     DeleteUnitStatusParam();
     InitNowSelectUnitInAreaMap();
-    M2C_FIELD(data_ov000_0204d468, s32 *, 0x14) = (s32) ((M2C_FIELD(data_ov000_0204d468, s32 *, 0x14) & ~0xF8000) | 0x10000);
-    M2C_FIELD(data_ov000_0204d468, s32 *, 0x24) = (s32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0x24) | 0x100);
-    M2C_FIELD(data_ov000_0204d468, s32 *, 0x1C) = (s32) (M2C_FIELD(data_ov000_0204d468, s32 *, 0x1C) & ~0x20000000);
-    M2C_FIELD(data_ov000_0204d468, s16 *, 0x3C) = 0;
+    gBattle->uiRebuildRequest = 2;
+    gBattle->eventRunning     = 1;
+    gBattle->mapScrolling     = 0;
+    gBattle->eventTimer       = 0;
     DeleteNoAnimeObj();
 }

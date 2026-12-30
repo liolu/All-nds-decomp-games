@@ -1,45 +1,45 @@
 #include "m2c.h"
 typedef struct {
-    s32 pad;
-    s32 cap;
-    s32 size;
-    s32 *data;
-} V;
+    s32 unk_00;
+    s32 capacity;
+    s32 count;
+    s32 *events;
+} EventList;
 s32 DataStream_ReadS16(s32);
 void DataStream_Skip(s32, s32);
 s32 DataStream_ReadObject(s32);
 s32 *MSL_OperatorNewArray(s32);
 void MSL_OperatorDeleteArray(s32 *);
-void BattleEffectData_Load(V *v, s32 arg) {
-    s32 n;
+void BattleEffectData_Load(EventList *list, s32 stream) {
+    s32 objectCount;
     s32 i;
-    s32 val;
-    s32 *nd;
-    s32 ncap;
+    s32 object;
+    s32 *newData;
+    s32 newCapacity;
     s32 *dst;
     s32 *src;
-    s32 sz;
+    s32 count;
     s32 j;
-    n = DataStream_ReadS16(arg);
-    DataStream_Skip(arg, 2);
-    for (i = 0; i < n; i++) {
-        val = DataStream_ReadObject(arg);
-        if (v->cap < v->size + 1) {
-            ncap = v->cap + (v->cap >> 1);
-            if (ncap <= v->size + 1) {
-                ncap = v->size + 1;
+    objectCount = DataStream_ReadS16(stream);
+    DataStream_Skip(stream, 2);
+    for (i = 0; i < objectCount; i++) {
+        object = DataStream_ReadObject(stream);
+        if (list->capacity < list->count + 1) {
+            newCapacity = list->capacity + (list->capacity >> 1);
+            if (newCapacity <= list->count + 1) {
+                newCapacity = list->count + 1;
             }
-            nd  = MSL_OperatorNewArray(ncap << 2);
-            sz  = v->size;
-            dst = nd;
-            src = v->data;
-            for (j = 0; j < sz; j++) {
+            newData = MSL_OperatorNewArray(newCapacity << 2);
+            count   = list->count;
+            dst     = newData;
+            src     = list->events;
+            for (j = 0; j < count; j++) {
                 *dst++ = *src++;
             }
-            MSL_OperatorDeleteArray(v->data);
-            v->cap  = ncap;
-            v->data = nd;
+            MSL_OperatorDeleteArray(list->events);
+            list->capacity = newCapacity;
+            list->events   = newData;
         }
-        v->data[v->size++] = val;
+        list->events[list->count++] = object;
     }
 }

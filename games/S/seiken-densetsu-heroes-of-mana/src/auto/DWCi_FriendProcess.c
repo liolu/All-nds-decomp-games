@@ -1,24 +1,24 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
+#include "ov123_state.h"
 
-M2C_UNK PersistThink();                      /* extern */
-s32 IsStatsConnected();                          /* extern */
-s32 DWCi_IsError();                          /* extern */
-s32 DWCi_GetPersCallbackLevel();                          /* extern */
-M2C_UNK DWCi_EndUpdateServers();                      /* extern */
-M2C_UNK DWCi_UpdateFriendReq(s32, s32);              /* extern */
-s32 DWCi_GPProcess();                          /* extern */
-extern void *data_ov123_020dcdb4;
+s32 PersistThink();
+s32 IsStatsConnected();
+s32 DWCi_IsError();
+s32 DWCi_GetPersCallbackLevel();
+s32 DWCi_EndUpdateServers();
+s32 DWCi_UpdateFriendReq(s32, s32);
+s32 DWCi_GPProcess();
 
 void DWCi_FriendProcess(void) {
-    s32 *temp_r0;
-    s32 temp_r0_2;
-    u8 temp_r2;
+    s32 *gp;
+    s32 friendList2;
+    u8 updateState;
 
-    if (data_ov123_020dcdb4 == NULL) {
+    if (((u8 *) stpFriendCnt) == NULL) {
         return;
     }
-    if (M2C_FIELD(data_ov123_020dcdb4, s32 *, 0x18) == 0) {
+    if (stpFriendCnt->friendList == 0) {
         return;
     }
     if (DWCi_IsError() != 0) {
@@ -27,32 +27,32 @@ void DWCi_FriendProcess(void) {
     if ((DWCi_GetPersCallbackLevel() != 0) || (IsStatsConnected() != 0)) {
         PersistThink();
     }
-    temp_r0 = M2C_FIELD(data_ov123_020dcdb4, s32 **, 4);
-    if ((temp_r0 != NULL) && (*temp_r0 != 0)) {
+    gp = (void *) stpFriendCnt->gpObj;
+    if ((gp != NULL) && (*gp != 0)) {
         if (DWCi_GPProcess() != 0) {
             return;
         }
-        if (M2C_FIELD(data_ov123_020dcdb4, s32 *, 0) == 0) {
+        if (stpFriendCnt->state == 0) {
         }
-        temp_r0_2 = M2C_FIELD(data_ov123_020dcdb4, s32 *, 0x18);
-        if (temp_r0_2 != 0) {
-            temp_r2 = M2C_FIELD(data_ov123_020dcdb4, u8 *, 0x1E);
-            if ((temp_r2 != 3) && ((u32) M2C_FIELD(data_ov123_020dcdb4, u32 *, 8) > 7U)) {
-                if ((u32) temp_r2 <= 1U) {
-                    DWCi_UpdateFriendReq(temp_r0_2, M2C_FIELD(data_ov123_020dcdb4, s32 *, 0x14));
+        friendList2 = (s32) stpFriendCnt->friendList;
+        if (friendList2 != 0) {
+            updateState = stpFriendCnt->unk_1E_u8;
+            if ((updateState != 3) && ((u32) stpFriendCnt->cnt > 7U)) {
+                if ((u32) updateState <= 1U) {
+                    DWCi_UpdateFriendReq(friendList2, stpFriendCnt->friendListLen);
                 }
-                if ((s32) M2C_FIELD(data_ov123_020dcdb4, u8 *, 0x1C) >= (s32) M2C_FIELD(data_ov123_020dcdb4, s32 *, 0x14)) {
-                    M2C_FIELD(data_ov123_020dcdb4, u8 *, 0x1E) = 3U;
-                    M2C_FIELD(data_ov123_020dcdb4, u8 *, 0x1F) = (u8) (M2C_FIELD(data_ov123_020dcdb4, u8 *, 0x1F) + 1);
+                if ((s32) stpFriendCnt->friendIndex >= stpFriendCnt->friendListLen) {
+                    stpFriendCnt->unk_1E_u8 = 3U;
+                    stpFriendCnt->unk_1F_u8 = (u8) (stpFriendCnt->unk_1F_u8 + 1);
                 }
             }
         }
         goto block_22;
     }
 block_22:
-    if ((u32) M2C_FIELD(data_ov123_020dcdb4, u8 *, 0x1F) < 2U) {
+    if ((u32) stpFriendCnt->unk_1F_u8 < 2U) {
         return;
     }
-    M2C_FIELD(data_ov123_020dcdb4, u8 *, 0x1F) = 0U;
+    stpFriendCnt->unk_1F_u8 = 0U;
     DWCi_EndUpdateServers();
 }

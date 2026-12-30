@@ -1,39 +1,32 @@
 #include "m2c.h"
+#include "ov112_state.h"
+#include "system_state.h"
 
-M2C_UNK Sound_PlayBgm(s32);                         /* extern */
-M2C_UNK Sound_LoadSoundSet(s32, M2C_UNK);                /* extern */
-M2C_UNK BGM_Fade(M2C_UNK);               /* extern */
-M2C_UNK Sally_RunMain(M2C_UNK, M2C_UNK);      /* extern */
-extern void *data_0203678c;
+s32 Sound_PlayBgm(s32);
+s32 Sound_LoadSoundSet(s32, s32);
+s32 BGM_Fade(s32);
+s32 Sally_RunMain(s32, s32);
 
-typedef struct {
-    u8 pad[0x48C];
-    u32 f0 : 17;
-    u32 f17 : 1;
-    u32 f18 : 1;
-    u32 f19 : 13;
-} Flags112;
+extern SallyWork sSallyWork;
 
-extern Flags112 data_ov112_020ec588;
+void Sally_RunScreen(s32 nationIndex) {
+    s32 prevBgm;
 
-void Sally_RunScreen(M2C_UNK arg0) {
-    s32 temp_r4;
-
-    temp_r4                 = M2C_FIELD(data_0203678c, s32 *, 0xA0);
-    data_ov112_020ec588.f17 = 0;
-    data_ov112_020ec588.f18 = 0;
-    if (M2C_FIELD(data_0203678c, s32 *, 0xA0) != 0x28) {
+    prevBgm               = gSoundWork->bgm;
+    sSallyWork.linkActive = 0;
+    sSallyWork.unk_48C_18 = 0;
+    if (gSoundWork->bgm != 0x28) {
         BGM_Fade(1);
         Sound_LoadSoundSet(0x28, 0);
         Sound_PlayBgm(0x28);
         BGM_Fade(0);
     }
-    Sally_RunMain(arg0, 0);
-    if (M2C_FIELD(data_0203678c, s32 *, 0xA0) == temp_r4) {
+    Sally_RunMain(nationIndex, 0);
+    if (gSoundWork->bgm == prevBgm) {
         return;
     }
     BGM_Fade(1);
-    Sound_LoadSoundSet(temp_r4, 0);
-    Sound_PlayBgm(temp_r4);
+    Sound_LoadSoundSet(prevBgm, 0);
+    Sound_PlayBgm(prevBgm);
     BGM_Fade(0);
 }

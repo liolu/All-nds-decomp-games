@@ -1,109 +1,58 @@
 /* compiler: 2.0/sp1p5 -flag no-opt_strength_reduction -flag no-opt_dead_assignments */
-/* MATCH (r60 c29, 2026-12-15): 0b8 shape (o = G.oam local, counter read G.c.v), rnd param reused (thr = rnd % sum; rnd = thr;
- * dead store kept by no-opt_dead_assignments), shape word single expression (size << 30) | (shape << 14) with inline params
- * (size, shape) and b12 passed first, eff b9 first */
-typedef signed short s16;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef signed int s32;
-typedef unsigned char u8;
+#include "m2c.h"
+#include "ov119_state.h"
 
-typedef struct {
-    u16 s;
-    u16 n;
-} SN;
-
-typedef struct {
-    u16 lo : 8;
-    u16 b8 : 1;
-    u16 b9 : 1;
-    u16 b10 : 2;
-    u16 b12 : 2;
-    u16 r : 2;
-} At;
-
-typedef struct {
-    s16 dx;
-    s16 dy;
-    u16 t;
-    At h;
-} E8;
-
-typedef struct {
-    u32 w0;
-    u16 w4;
-    u16 w6;
-} OB;
-
-typedef struct {
-    u32 lo : 3;
-    u32 v : 8;
-    u32 r : 21;
-} Cn;
-
-typedef struct {
-    u8 pad[0x10];
-    SN *sn2;
-    E8 *ent;
-    SN *snk;
-    SN *cw;
-    u8 pad2[0x34 - 0x20];
-    Cn c;
-    OB oam[128];
-} Tb;
-
-extern Tb data_ov119_020f2258;
-
-static inline void setattr(OB *o, s32 x, s32 y, s32 prio, u32 eff, u32 size, u32 shape, s32 cn, s32 cp, s32 mode) {
-    u32 s = (size << 30) | (shape << 14);
-    o->w0 = (eff | ((s | ((y & 0xff) | (mode << 10))) | ((x & 0x1ff) << 16)));
-    o->w4 = (cn | (prio << 10)) | (cp << 12);
+static inline void SetOamAttr(EventOamEntry *oam, s32 x, s32 y, s32 prio, u32 flip, u32 size, u32 shape, s32 tile, s32 palette,
+                              s32 mode) {
+    u32 attr    = (size << 30) | (shape << 14);
+    oam->attr01 = flip | ((attr | ((y & 0xff) | (mode << 10))) | ((x & 0x1ff) << 16));
+    oam->attr2  = (tile | (prio << 10)) | (palette << 12);
 }
 
-s32 Event_DrawAnimSprite(s32 x, s32 y, s32 k, s32 pal, s32 rnd, s32 mode) {
+s32 Event_DrawAnimSprite(s32 x, s32 y, s32 anim, s32 prio, s32 time, s32 mode) {
     s32 i;
-    s32 st;
+    s32 first;
     s32 n;
-    s32 sum;
-    s32 acc;
-    s32 thr;
-    u32 c;
-    s32 j;
-    At *ea;
-    OB *o;
+    s32 duration;
+    s32 elapsed;
+    s32 frameTime;
+    u32 oamNo;
+    s32 flagsNo;
+    EventSpritePart *flags;
+    EventOamEntry *oam;
 
-    k--;
-    n   = data_ov119_020f2258.snk[k].n;
-    st  = data_ov119_020f2258.snk[k].s;
-    sum = 0;
+    anim--;
+    n        = sEventWork.snk[anim].count;
+    first    = sEventWork.snk[anim].start;
+    duration = 0;
     for (i = 0; i < n; i++) {
-        sum += data_ov119_020f2258.cw[st + i].n;
+        duration += sEventWork.frames[first + i].count;
     }
-    thr = rnd % sum;
-    rnd = thr;
-    acc = 0;
+    frameTime = time % duration;
+    time      = frameTime;
+    elapsed   = 0;
     for (i = 0; i < n; i++) {
-        acc += data_ov119_020f2258.cw[st + i].n;
-        if (thr < acc) {
+        elapsed += sEventWork.frames[first + i].count;
+        if (frameTime < elapsed) {
             break;
         }
     }
-    i  = data_ov119_020f2258.cw[st + i].s;
-    n  = data_ov119_020f2258.sn2[i].n;
-    st = data_ov119_020f2258.sn2[i].s;
-    j  = st;
-    o  = data_ov119_020f2258.oam;
+    i       = sEventWork.frames[first + i].start;
+    n       = sEventWork.sn2[i].count;
+    first   = sEventWork.sn2[i].start;
+    flagsNo = first;
+    oam     = sEventWork.oam;
     for (i = 0; i < n; i++) {
-        c = data_ov119_020f2258.c.v;
-        if (c >= 0x80) {
+        oamNo = sEventWork.oamCount;
+        if (oamNo >= 0x80) {
             return 0;
         }
-        ea = &data_ov119_020f2258.ent[j].h;
-        setattr(o + c, x + data_ov119_020f2258.ent[st + i].dx, y + data_ov119_020f2258.ent[st + i].dy, pal,
-                ((u32) ea->b9 << 29) | ((u32) ea->b8 << 28), (u32) ea->b12, (u32) ea->b10,
-                data_ov119_020f2258.ent[st + i].t + 0x200, ea->lo, mode);
-        j++;
-        data_ov119_020f2258.c.v++;
+        flags = &sEventWork.parts[flagsNo];
+        SetOamAttr(oam + oamNo, x + sEventWork.parts[first + i].x, y + sEventWork.parts[first + i].y, prio,
+                   ((u32) flags->vflip << 29) | ((u32) flags->hflip << 28), (u32) flags->size, (u32) flags->shape,
+                   sEventWork.parts[first + i].tile + 0x200, flags->pal, mode);
+        flagsNo++;
+        sEventWork.oamCount++;
     }
     return 0;
 }

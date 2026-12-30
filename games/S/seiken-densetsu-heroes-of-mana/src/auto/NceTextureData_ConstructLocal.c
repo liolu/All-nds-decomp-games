@@ -1,10 +1,10 @@
 #include "m2c.h"
 
-M2C_UNK TexAnimData_Construct();                      /* extern */
-extern M2C_UNK data_ov004_020c9a6c;
+s32 TexAnimData_Construct();
+extern M2C_UNK gNceTextureDataVtable;
 
-M2C_UNK **NceTextureData_ConstructLocal(M2C_UNK **arg0) {
+s32 **NceTextureData_ConstructLocal(s32 **self) {
     TexAnimData_Construct();
-    *arg0 = &data_ov004_020c9a6c;
-    return arg0;
+    *self = &gNceTextureDataVtable;
+    return self;
 }

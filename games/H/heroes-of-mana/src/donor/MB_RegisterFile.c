@@ -38,7 +38,7 @@ typedef struct W36016Data {
     W36016Cache part1;
     u8 part2[];
 } W36016Data;
-extern u8 data_0203bb24;
+extern u8 sMbFileNo;
 typedef struct GameInfo {
     u8 prefix[0x4b3];
     u8 number, padding, index;
@@ -99,7 +99,7 @@ int MB_RegisterFile(register void *file, W36016Data *data) {
         OS_RestoreInterrupts(flags);
         return 0;
     }
-    if ((*((u8 *) (mbc) + (0x1524))) + 1 > 16) {
+    if ((*((u8 *) (mbc) + 0x1524)) + 1 > 16) {
         OS_RestoreInterrupts(flags);
         return 0;
     }
@@ -132,7 +132,7 @@ int MB_RegisterFile(register void *file, W36016Data *data) {
     MB_AddGameInfo((GameInfo *) (mbc + 0x186c + offset));
     {
         s16 number;
-        number                     = data_0203bb24;
+        number                     = sMbFileNo;
         GetSlot(free)->game.number = number;
         GetSlot(free)->active      = 1;
         {
@@ -142,7 +142,7 @@ int MB_RegisterFile(register void *file, W36016Data *data) {
             GetSlot(free)->cache   = cache;
             number                 = number + 1;
             GetSlot(free)->payload = payload;
-            data_0203bb24          = number;
+            sMbFileNo              = number;
         }
     }
     if (GetSlot(free)->cache->available && !MBi_IsTaskAvailable()) {
@@ -150,7 +150,7 @@ int MB_RegisterFile(register void *file, W36016Data *data) {
         MBi_InitTaskThread(mbc + 0x74e0, 0x800);
     }
     GetSlot(free)->used = 1;
-    (*((u8 *) (mbc) + (0x1524)))++;
+    (*((u8 *) (mbc) + 0x1524))++;
     OS_RestoreInterrupts(flags);
     return 1;
 }

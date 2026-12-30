@@ -1,4 +1,4 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-u32 data_ov121_020f6cf0[20];
+u32 sWirelessPeerDetailSprites[20];

@@ -1,107 +1,93 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
 typedef struct {
-    u32 a : 5;
-    u32 b : 9;
-    u32 c : 6;
-    u32 d : 6;
+    u32 type : 5;
+    u32 armNo : 9;
+    u32 attackerNo : 6;
+    u32 targetNo : 6;
     u32 pad : 6;
-    u32 e : 9;
-    u32 pad2 : 23;
-    s16 p[3];
-    s16 q[3];
-} Work;
+    u32 attackId : 9;
+    u32 unk_4 : 23;
+    s16 position[3];
+    s16 targetPosition[3];
+} TrsFlyArm;
 
 typedef struct {
     u32 pad0 : 19;
-    u32 kind : 3;
+    u32 aimKind : 3;
     u32 pad1 : 10;
     u32 w4;
     u32 w8;
-    u32 pad2 : 16;
-    u32 idx1 : 8;
-    u32 idx2 : 8;
+    u32 unk_4 : 16;
+    u32 pointNo : 8;
+    u32 targetPointNo : 8;
     u32 w10;
-} Ent;
+} AttackAim;
 
-typedef struct {
-    u32 pad0 : 8;
-    u32 dir : 3;
-    u32 pad1 : 21;
-} UnitHdr;
-
-typedef struct {
-    u32 pad0 : 28;
-    u32 f28 : 1;
-    u32 f29 : 1;
-    u32 pad1 : 2;
-} Flags;
-
-extern u8 *data_02038538;
-extern u8 *data_ov000_0204d468;
-extern s8 data_ov003_020a74b4[];
-extern s8 data_ov003_020a74bc[];
+extern s8 gDirDzTable[];
+extern s8 gDirDxTable[];
 
 s32 GetArmOutByUnitType(void *unit, s32 *out);
 void GetArmOutInPos(void *unit, u32 idx, s32 *out);
 s32 GetHighPlace(s32 a, s32 b);
-void SetTrsFlyArm(Work *w);
-void SetYUMIworkBoth(Work *w);
+void SetTrsFlyArm(TrsFlyArm *trs);
+void SetYUMIworkBoth(TrsFlyArm *trs);
 void AreaAZtoObjAZ(s32 *a, s32 *b);
 
-void SetBOMBwork(u8 *unit, u8 *obj, u32 c) {
-    Work w;
-    s32 px;
-    s32 pos[3];
-    s32 py;
-    s32 tmp;
-    Ent *ent;
+void SetBOMBwork(Unit *unit, Unit *target, u32 armNo) {
+    TrsFlyArm trs;
+    s32 cellX;
+    s32 outPos[3];
+    s32 cellY;
+    s32 height;
+    AttackAim *aim;
 
-    ent = (Ent *) (*(u8 **) (data_02038538 + 8) + 8 + *(u16 *) (unit + 0xD6) * 0x14);
-    w.a = 1;
-    w.b = c;
-    w.e = *(u16 *) (unit + 0xD6);
-    w.c = unit[0x38];
-    w.d = obj[0x38];
-    if (GetArmOutByUnitType(unit, pos) == 1) {
-        w.p[0] = pos[0];
-        w.p[1] = pos[1];
-        w.p[2] = pos[2];
+    aim            = (AttackAim *) ((u8 *) gGameData->attackParams + 8 + unit->attackId * 0x14);
+    trs.type       = 1;
+    trs.armNo      = armNo;
+    trs.attackId   = unit->attackId;
+    trs.attackerNo = unit->unitNo;
+    trs.targetNo   = target->unitNo;
+    if (GetArmOutByUnitType(unit, outPos) == 1) {
+        trs.position[0] = outPos[0];
+        trs.position[1] = outPos[1];
+        trs.position[2] = outPos[2];
     } else {
-        GetArmOutInPos(unit, ent->idx1, pos);
-        w.p[0] = pos[0];
-        w.p[1] = pos[1];
-        w.p[2] = pos[2];
+        GetArmOutInPos(unit, aim->pointNo, outPos);
+        trs.position[0] = outPos[0];
+        trs.position[1] = outPos[1];
+        trs.position[2] = outPos[2];
     }
-    if (ent->kind == 1) {
-        GetArmOutInPos(obj, ent->idx2, pos);
+    if (aim->aimKind == 1) {
+        GetArmOutInPos(target, aim->targetPointNo, outPos);
     } else {
-        px = ((s8 *) unit)[0x60] + data_ov003_020a74bc[((UnitHdr *) unit)->dir] * 4;
-        py = ((s8 *) unit)[0x61] + data_ov003_020a74b4[((UnitHdr *) unit)->dir] * 4;
-        if (px < 0) {
-            px = 0;
+        cellX = unit->cellX + gDirDxTable[unit->dir] * 4;
+        cellY = unit->cellY + gDirDzTable[unit->dir] * 4;
+        if (cellX < 0) {
+            cellX = 0;
         }
-        if (py < 0) {
-            py = 0;
+        if (cellY < 0) {
+            cellY = 0;
         }
-        if (px >= 0x28) {
-            px = 0x27;
+        if (cellX >= 0x28) {
+            cellX = 0x27;
         }
-        if (py >= 0x28) {
-            py = 0x27;
+        if (cellY >= 0x28) {
+            cellY = 0x27;
         }
-        tmp = (0x28 << **(s32 **) (data_ov000_0204d468 + 0x290)) * GetHighPlace(px, py);
-        AreaAZtoObjAZ(&px, &py);
-        pos[0] = px >> 4;
-        pos[1] = tmp >> 4;
-        pos[2] = py >> 4;
+        height = (0x28 << *(s32 *) gBattle->terrainModel) * GetHighPlace(cellX, cellY);
+        AreaAZtoObjAZ(&cellX, &cellY);
+        outPos[0] = cellX >> 4;
+        outPos[1] = height >> 4;
+        outPos[2] = cellY >> 4;
     }
-    w.q[0] = pos[0];
-    w.q[1] = pos[1];
-    w.q[2] = pos[2];
-    if (((Flags *) (data_ov000_0204d468 + 0x10))->f29 != 0 && ((Flags *) (data_ov000_0204d468 + 0x10))->f28 == 0) {
-        SetTrsFlyArm(&w);
+    trs.targetPosition[0] = outPos[0];
+    trs.targetPosition[1] = outPos[1];
+    trs.targetPosition[2] = outPos[2];
+    if (gBattle->isMultiplayer != 0 && gBattle->isChild == 0) {
+        SetTrsFlyArm(&trs);
     }
-    SetYUMIworkBoth(&w);
+    SetYUMIworkBoth(&trs);
 }

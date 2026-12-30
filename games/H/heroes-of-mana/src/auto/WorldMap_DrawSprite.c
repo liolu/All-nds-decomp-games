@@ -2,6 +2,6 @@
 
 void WorldMap_DrawSpriteAnim(s32, s32, s32, s32, s32, s32, s32);
 
-void WorldMap_DrawSprite(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    WorldMap_DrawSpriteAnim(arg0, arg1, arg2, arg3, 0, 0, 0);
+void WorldMap_DrawSprite(s32 x, s32 y, s32 animNo, s32 priority) {
+    WorldMap_DrawSpriteAnim(x, y, animNo, priority, 0, 0, 0);
 }

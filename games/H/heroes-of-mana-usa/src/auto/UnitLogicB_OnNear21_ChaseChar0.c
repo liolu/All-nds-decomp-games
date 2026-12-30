@@ -1,17 +1,17 @@
 #include "m2c.h"
 
-s32 GetAooNoFromCharNo(M2C_UNK);                   /* extern */
-M2C_UNK changeOcc(M2C_UNK, M2C_UNK, s32, M2C_UNK); /* extern */
-s32 distanceForBattle(s32, M2C_UNK);              /* extern */
+s32 GetAooNoFromCharNo(s32);
+s32 changeOcc(s32, s32, s32, s32);
+s32 distanceForBattle(s32, s32);
 
-s32 UnitLogicB_OnNear21_ChaseChar0(M2C_UNK arg0, s32 arg1) {
-    if (distanceForBattle(arg1, arg0) == 1) {
-        changeOcc(3, arg0, arg1, 0);
+s32 UnitLogicB_OnNear21_ChaseChar0(s32 self, s32 target) {
+    if (distanceForBattle(target, self) == 1) {
+        changeOcc(3, self, target, 0);
         return 1;
     }
-    if (arg1 != GetAooNoFromCharNo(0)) {
+    if (target != GetAooNoFromCharNo(0)) {
         return 0;
     }
-    changeOcc(2, arg0, arg1, 0);
+    changeOcc(2, self, target, 0);
     return 1;
 }

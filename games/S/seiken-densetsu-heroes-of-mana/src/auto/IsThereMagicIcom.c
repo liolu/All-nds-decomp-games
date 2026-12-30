@@ -1,16 +1,16 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-s32 IsThereIconByComno(s32, s32);                  /* extern */
-extern void *data_ov000_0204d468;
+s32 IsThereIconByComno(s32, s32);
 
 s32 IsThereMagicIcom(void) {
-    M2C_UNK var_r0;
+    s32 result;
 
-    if (IsThereIconByComno(M2C_FIELD(data_ov000_0204d468, s32 *, 0x78C), 0xFFB6) != 0) {
-        var_r0 = 1;
+    if (IsThereIconByComno(gBattle->icons, 0xFFB6) != 0) {
+        result = 1;
     } else {
-        var_r0 = 0;
+        result = 0;
     }
-    return var_r0;
+    return result;
 }

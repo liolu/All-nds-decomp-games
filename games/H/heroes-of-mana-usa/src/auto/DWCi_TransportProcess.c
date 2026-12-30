@@ -23,7 +23,7 @@ typedef struct {
     u16 chunk;
 } G;
 
-extern G *data_ov123_020e2028;
+extern G *sTransportInfo;
 s32 DWC_GetAIDList(u8 **);
 s32 DWC_IsValidAID(u8);
 E *DWCi_GetTransportChannel(u8);
@@ -44,7 +44,7 @@ void DWCi_TransportProcess(void) {
     s32 rem;
     u32 len;
 
-    if (data_ov123_020e2028 == NULL) {
+    if (sTransportInfo == NULL) {
         return;
     }
     n = DWC_GetAIDList(&ids);
@@ -56,17 +56,17 @@ void DWCi_TransportProcess(void) {
         id = ids[i];
         if (DWC_IsValidAID(id) != 0) {
             e = DWCi_GetTransportChannel(id);
-            if (data_ov123_020e2028->cb608 != NULL && e->timeout != 0) {
+            if (sTransportInfo->cb608 != NULL && e->timeout != 0) {
                 now = OS_GetTick();
                 if ((u32) (((now - e->t) * 64) / 0x82ea) > e->timeout) {
-                    data_ov123_020e2028->cb608(id);
+                    sTransportInfo->cb608(id);
                     e->t = now;
                 }
             }
         }
         if (id != DWC_GetMyAID() && DWCi_IsTransportSending(id) == 1) {
             e     = DWCi_GetTransportChannel(id);
-            chunk = data_ov123_020e2028->chunk;
+            chunk = sTransportInfo->chunk;
             rem   = e->len - e->pos;
             if (rem <= chunk) {
                 chunk = rem;
@@ -80,8 +80,8 @@ void DWCi_TransportProcess(void) {
                     e->buf = NULL;
                     e->pos = 0;
                     e->len = 0;
-                    if (data_ov123_020e2028->cb600 != NULL) {
-                        data_ov123_020e2028->cb600(len, id);
+                    if (sTransportInfo->cb600 != NULL) {
+                        sTransportInfo->cb600(len, id);
                     }
                 }
             }

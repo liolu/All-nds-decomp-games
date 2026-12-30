@@ -1,9 +1,7 @@
 /* compiler: 1.2/sp3 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-extern void *data_ov000_0204d468;
-
-void ShipUnitSelCanOrNot(s32 arg0) {
-    M2C_FIELD(data_ov000_0204d468, s32 *, 0xD4) =
-        (s32) ((M2C_FIELD(data_ov000_0204d468, s32 *, 0xD4) & ~0x20000) | ((u32) (arg0 << 0x1F) >> 0xE));
+void ShipUnitSelCanOrNot(s32 allow) {
+    gBattle->bits_D4 = (gBattle->bits_D4 & ~0x20000) | ((u32) (allow << 0x1F) >> 0xE);
 }

@@ -1,12 +1,12 @@
 void ClassRegistry_Register(void *o);
-extern char data_ov004_020ca688[];
-extern void *data_ov004_020cabcc[3];
-extern void *data_ov004_020cabd8;
+extern char gEventBootEventClassVtable[];
+extern void *gSoundEventDataClass[3];
+extern void *gEventBootEventClass;
 
 #pragma define_section INIT ".init" \
                             ".init"
 
 __declspec(INIT) void __sinit_ov004_020c92d0(void) {
-    ClassRegistry_Register(&data_ov004_020cabcc[3]);
-    data_ov004_020cabd8 = data_ov004_020ca688;
+    ClassRegistry_Register(&gSoundEventDataClass[3]);
+    gEventBootEventClass = gEventBootEventClassVtable;
 }

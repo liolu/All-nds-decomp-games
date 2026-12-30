@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-extern u16 *data_ov123_020dfba8;
+extern u16 *sMbpState;
 
 u16 DWCi_MOV_MBP_GetState(void) {
-    return *data_ov123_020dfba8;
+    return *sMbpState;
 }

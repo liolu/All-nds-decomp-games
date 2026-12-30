@@ -7,8 +7,16 @@
  */
 #include "m2c.h"
 
+typedef struct CARDiCommand {
+    u32 result;
+    u8 unk_4[0x8];
+    u32 src;
+    void *dst;
+    u32 len;
+} CARDiCommand;
+
 typedef struct UnkCardCommon {
-    void *unk_000;
+    CARDiCommand *cmd;
     u32 unk_004;
     u32 unk_008;
     u32 unk_00c;
@@ -50,7 +58,7 @@ extern void OS_WakeupThreadDirect(void *);
 extern s32 CARDi_IdentifyBackupCore(s32);
 extern s32 CARDi_Request(void *, s32, s32);
 
-s32 CARD_IdentifyBackup(s32 arg0) {
+s32 CARD_IdentifyBackup(s32 backupType) {
     UnkCardCommon *const p = &cardi_common;
     s32 irq1;
     s32 irq2;
@@ -59,7 +67,7 @@ s32 CARD_IdentifyBackup(s32 arg0) {
 
     /* "[SD][INTENTDONE:BACKUP]" */
     OSi_ReferSymbol((void *) 0x2000B80);
-    if (arg0 == 0) {
+    if (backupType == 0) {
         OS_Terminate();
     }
     CARD_CheckEnabled();
@@ -71,12 +79,12 @@ s32 CARD_IdentifyBackup(s32 arg0) {
     p->unk_038 = 0;
     p->unk_03c = 0;
     OS_RestoreInterrupts(irq1);
-    CARDi_IdentifyBackupCore(arg0);
+    CARDi_IdentifyBackupCore(backupType);
     cardi_common.unk_104 = OSi_ThreadInfo.tail;
     CARDi_Request(p, 2, 1);
-    M2C_FIELD(M2C_FIELD(p, void **, 0), u32 *, 0xC)  = 0;
-    M2C_FIELD(M2C_FIELD(p, void **, 0), u32 *, 0x10) = &p->unk_120;
-    M2C_FIELD(M2C_FIELD(p, void **, 0), u32 *, 0x14) = 1;
+    p->cmd->src = 0;
+    p->cmd->dst = p->unk_120;
+    p->cmd->len = 1;
     CARDi_Request(p, 6, 1);
     cb    = p->unk_038;
     cbarg = p->unk_03c;
@@ -90,5 +98,5 @@ s32 CARD_IdentifyBackup(s32 arg0) {
     if (cb != 0) {
         cb(cbarg);
     }
-    return M2C_FIELD(M2C_FIELD(p, void **, 0), u32 *, 0) == 0;
+    return p->cmd->result == 0;
 }

@@ -45,7 +45,7 @@ struct Sink {
 };
 
 extern "C" {
-extern u8 *data_ov123_020dfca8;
+extern u8 *sWifiSystem;
 s32 WifiSetupSystem_GetBestRecordRank(void);
 }
 
@@ -57,20 +57,20 @@ s32 WifiSetupSystem_GetBestRecordRank(void) {
 
     lo = 0xF4240;
     i  = 0;
-    if (((Sink *) (data_ov123_020dfca8 + 0x2f28))->f22() > 0) {
+    if (((Sink *) (sWifiSystem + 0x2f28))->f22() > 0) {
         do {
-            if (((Sink *) (data_ov123_020dfca8 + 0x2f28))->f23(i)->f4() != 0) {
-                t0 = ((Sink *) (data_ov123_020dfca8 + 0x2f28))->f23(i)->f6()->f5();
+            if (((Sink *) (sWifiSystem + 0x2f28))->f23(i)->f4() != 0) {
+                t0 = ((Sink *) (sWifiSystem + 0x2f28))->f23(i)->f6()->f5();
                 if (lo >= t0) {
                     lo = t0;
                 }
-                t1 = ((Sink *) (data_ov123_020dfca8 + 0x2f28))->f23(i)->f7()->f5();
+                t1 = ((Sink *) (sWifiSystem + 0x2f28))->f23(i)->f7()->f5();
                 if (lo >= t1) {
                     lo = t1;
                 }
             }
             i += 1;
-        } while (i < ((Sink *) (data_ov123_020dfca8 + 0x2f28))->f22());
+        } while (i < ((Sink *) (sWifiSystem + 0x2f28))->f22());
     }
     if (lo == 0xF4240) {
         lo = 0;

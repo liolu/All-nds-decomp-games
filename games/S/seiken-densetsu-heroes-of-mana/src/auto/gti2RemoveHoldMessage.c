@@ -6,34 +6,34 @@ s32 ArrayLength(void *);
 s32 *ArrayNth(void *, s32);
 void gti2BufferShorten(void *, s32, s32);
 
-void gti2RemoveHoldMessage(u8 *arg0, s32 *arg1, s32 arg2) {
-    s32 best;
-    s32 lim;
-    s32 sub;
-    s32 cnt;
+void gti2RemoveHoldMessage(u8 *connection, s32 *message, s32 index) {
+    s32 used;
+    s32 start;
+    s32 length;
+    s32 count;
     s32 i;
-    s32 *p;
-    s32 v;
+    s32 *other;
+    s32 offset;
 
-    lim  = arg1[0];
-    sub  = arg1[1];
-    best = 0;
-    ArrayDeleteAt(*(void **) (arg0 + 0x5C), arg2);
-    cnt = ArrayLength(*(void **) (arg0 + 0x5C));
-    i   = 0;
-    if (cnt > 0) {
+    start  = message[0];
+    length = message[1];
+    used   = 0;
+    ArrayDeleteAt(*(void **) (connection + 0x5C), index);
+    count = ArrayLength(*(void **) (connection + 0x5C));
+    i     = 0;
+    if (count > 0) {
         do {
-            p = ArrayNth(*(void **) (arg0 + 0x5C), i);
-            v = p[0];
-            if (v > lim) {
-                p[0] = v - sub;
-                v    = p[0] + p[1];
-                if (best <= v) {
-                    best = v;
+            other  = ArrayNth(*(void **) (connection + 0x5C), i);
+            offset = other[0];
+            if (offset > start) {
+                other[0] = offset - length;
+                offset   = other[0] + other[1];
+                if (used <= offset) {
+                    used = offset;
                 }
             }
             i++;
-        } while (i < cnt);
+        } while (i < count);
     }
-    gti2BufferShorten(arg0 + 0x44, lim, sub);
+    gti2BufferShorten(connection + 0x44, start, length);
 }

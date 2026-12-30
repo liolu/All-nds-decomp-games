@@ -1,9 +1,9 @@
 #include "m2c.h"
 
-M2C_UNK Wifi_CopyMainOam(M2C_UNK, M2C_UNK);      /* extern */
-M2C_UNK Wifi_ClearOamBuffer();                      /* extern */
-M2C_UNK Wifi_DrawSprite(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK Wifi_DrawHeaderSprites();                      /* extern */
+s32 Wifi_CopyMainOam(s32, s32);
+s32 Wifi_ClearOamBuffer();
+s32 Wifi_DrawSprite(s32, s32, s32, s32);
+s32 Wifi_DrawHeaderSprites();
 
 void Wifi_DrawProgressScreen(void) {
     Wifi_ClearOamBuffer();

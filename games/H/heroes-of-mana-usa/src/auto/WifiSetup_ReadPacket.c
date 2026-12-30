@@ -5,23 +5,23 @@ s32 WifiSetup_GetPacketPayload(void *, s32 *, s32 *);
 void WifiSetup_AesKeyUnwrap(void *, s32, s32, s32, s32);
 void memcpy(void *, s32, s32);
 
-s32 WifiSetup_ReadPacket(void *arg0, s32 arg1, void *arg2, s32 arg3) {
-    s32 a;
-    s32 b;
-    s32 t;
+s32 WifiSetup_ReadPacket(void *packet, s32 expectedType, void *dst, s32 key) {
+    s32 type;
+    s32 length;
+    s32 payload;
 
-    t = WifiSetup_GetPacketPayload(arg0, &a, &b);
-    if (t == 0) {
+    payload = WifiSetup_GetPacketPayload(packet, &type, &length);
+    if (payload == 0) {
         return 0;
     }
-    if (a != arg1) {
+    if (type != expectedType) {
         return 0;
     }
-    if (arg3 != 0) {
-        WifiSetup_AesKeyUnwrap(arg2, t, b, arg3, 0x10);
-        b -= 8;
+    if (key != 0) {
+        WifiSetup_AesKeyUnwrap(dst, payload, length, key, 0x10);
+        length -= 8;
     } else {
-        memcpy(arg2, t, b);
+        memcpy(dst, payload, length);
     }
-    return b;
+    return length;
 }

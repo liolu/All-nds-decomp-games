@@ -1,40 +1,40 @@
 #include "m2c.h"
 
-s32 GetAooNoFromCharNo(M2C_UNK);                   /* extern */
-M2C_UNK changeOcc(M2C_UNK, M2C_UNK, s32, M2C_UNK); /* extern */
-s32 distanceForBattle(s32, M2C_UNK);              /* extern */
-M2C_UNK ReadySetUpWaza();                      /* extern */
-s32 GetEnemyInOneUnitSite(M2C_UNK);                   /* extern */
-extern M2C_UNK data_ov003_020acc78;
+s32 GetAooNoFromCharNo(s32);
+s32 changeOcc(s32, s32, s32, s32);
+s32 distanceForBattle(s32, s32);
+s32 ReadySetUpWaza();
+s32 GetEnemyInOneUnitSite(s32);
+extern M2C_UNK gUnitStatusPtrs;
 
-void UnitLogic_Think80_ProtectChars44And22(M2C_UNK arg0) {
-    s32 temp_r0;
-    s32 temp_r0_2;
-    s32 temp_r0_3;
+void UnitLogic_Think80_ProtectChars44And22(s32 unit) {
+    s32 enemyNo;
+    s32 charNo;
+    s32 charNo2;
 
     ReadySetUpWaza();
-    temp_r0 = GetEnemyInOneUnitSite(arg0);
-    if (temp_r0 == -1) {
-        temp_r0_2 = GetAooNoFromCharNo(0x2C);
-        if (temp_r0_2 == -1) {
+    enemyNo = GetEnemyInOneUnitSite(unit);
+    if (enemyNo == -1) {
+        charNo = GetAooNoFromCharNo(0x2C);
+        if (charNo == -1) {
             return;
         }
-        if ((u32) M2C_FIELD(*(s32 *) ((u8 *) &data_ov003_020acc78 + (temp_r0_2 * 0x110)), u16 *, 0x10) < 0x320U) {
-            changeOcc(2, arg0, temp_r0_2, 0);
+        if ((u32) M2C_FIELD(*(s32 *) ((u8 *) &gUnitStatusPtrs + (charNo * 0x110)), u16 *, 0x10) < 0x320U) {
+            changeOcc(2, unit, charNo, 0);
             return;
         }
-        temp_r0_3 = GetAooNoFromCharNo(0x16);
-        if (temp_r0_3 == -1) {
+        charNo2 = GetAooNoFromCharNo(0x16);
+        if (charNo2 == -1) {
             return;
         }
-        if ((u32) M2C_FIELD(*(s32 *) ((u8 *) &data_ov003_020acc78 + (temp_r0_3 * 0x110)), u16 *, 0x10) >= 0x320U) {
+        if ((u32) M2C_FIELD(*(s32 *) ((u8 *) &gUnitStatusPtrs + (charNo2 * 0x110)), u16 *, 0x10) >= 0x320U) {
             return;
         }
-        changeOcc(2, arg0, temp_r0_3, 0);
+        changeOcc(2, unit, charNo2, 0);
         return;
     }
-    if (distanceForBattle(temp_r0, arg0) != 1) {
+    if (distanceForBattle(enemyNo, unit) != 1) {
         return;
     }
-    changeOcc(3, arg0, temp_r0, 0);
+    changeOcc(3, unit, enemyNo, 0);
 }

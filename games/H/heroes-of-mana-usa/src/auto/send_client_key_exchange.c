@@ -1,6 +1,4 @@
 /* compiler: 1.2/sp2p3 */
-/* near start: 4 diffs with profile "1.2/sp2p3" */
-/* near start: 19 diffs with profile "1.2/sp2p3" */
 #include "m2c.h"
 
 typedef struct Sess {
@@ -18,8 +16,8 @@ typedef struct Obj {
     Sess *s;
 } Obj;
 
-extern void *(*data_ov123_020df1c4)(s32);
-extern void (*data_ov123_020df1f0)(void *);
+extern void *(*sCpsAlloc)(s32);
+extern void (*sCpsFree)(void *);
 
 void set_random(void *, s32);
 void CPSi_big_from_char(void *, void *, s32, s32);
@@ -49,7 +47,7 @@ void send_client_key_exchange(Obj *o) {
     set_random(&s->b0 + 2, 0x2e);
     n  = *(s32 *) ((u8 *) s + 0x594);
     h  = (n * 2) / 2;
-    p5 = data_ov123_020df1c4(n);
+    p5 = sCpsAlloc(n);
     if (p5 == 0) {
         *((u8 *) s + 0x455) = 9;
         return;
@@ -60,9 +58,9 @@ void send_client_key_exchange(Obj *o) {
     t     = n - 0x31;
     p5[t] = 0;
     MI_CpuCopy8(s, p5 + n - 0x30, 0x30);
-    p9 = data_ov123_020df1c4(h * 8);
+    p9 = sCpsAlloc(h * 8);
     if (p9 == 0) {
-        data_ov123_020df1f0(p5);
+        sCpsFree(p5);
         *((u8 *) s + 0x455) = 9;
         return;
     }
@@ -75,10 +73,10 @@ void send_client_key_exchange(Obj *o) {
     t = enter_computebound();
     CPSi_big_power(p9, a, b, h, c);
     exit_computebound(t);
-    p6 = data_ov123_020df1c4(n + 0x49);
+    p6 = sCpsAlloc(n + 0x49);
     if (p6 == 0) {
-        data_ov123_020df1f0(p5);
-        data_ov123_020df1f0(p9);
+        sCpsFree(p5);
+        sCpsFree(p9);
         *((u8 *) s + 0x455) = 9;
         return;
     }
@@ -101,7 +99,7 @@ void send_client_key_exchange(Obj *o) {
     }
     CPSi_TcpWrite2Raw(p6, n + 9, 0, 0, o);
     update_digest(s, p6 + 5, n + 4);
-    data_ov123_020df1f0(p6);
-    data_ov123_020df1f0(p9);
-    data_ov123_020df1f0(p5);
+    sCpsFree(p6);
+    sCpsFree(p9);
+    sCpsFree(p5);
 }

@@ -1,10 +1,10 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
 void PickUpItem(int);
-extern u8 *data_ov000_0204d468;
 
-typedef struct {
+typedef struct Drop {
     u32 id : 8;
     u32 x : 6;
     u32 y : 6;
@@ -12,13 +12,13 @@ typedef struct {
     u32 valid : 1;
 } Drop;
 
-int CheckDropItem(u32 a, u32 b) {
+int CheckDropItem(u32 x, u32 y) {
     int i;
-    Drop *p = (Drop *) (data_ov000_0204d468 + 0xE4);
-    for (i = 0; i < 3; i++, p++) {
-        if (p->valid != 0 && a == p->x && b == p->y) {
-            p->valid = 0;
-            PickUpItem(p->id);
+    Drop *drop = (Drop *) gBattle->dropItems;
+    for (i = 0; i < 3; i++, drop++) {
+        if (drop->valid != 0 && x == drop->x && y == drop->y) {
+            drop->valid = 0;
+            PickUpItem(drop->id);
             return 1;
         }
     }

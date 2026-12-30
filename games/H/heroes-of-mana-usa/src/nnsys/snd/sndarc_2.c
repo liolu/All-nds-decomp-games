@@ -1,23 +1,41 @@
 #include "m2c.h"
 
-extern void *sCurrent;
+typedef struct SndArcFileInfo {
+    u32 offset;
+    u32 size;
+    void *address;
+    u32 reserved;
+} SndArcFileInfo;
 
-s32 NNS_SndArcGetFileSize(u32 arg0) {
-    void *temp_r2;
+typedef struct SndArcFat {
+    u8 pad_0[0x8];
+    u32 count;
+    SndArcFileInfo files[1];
+} SndArcFat;
 
-    temp_r2 = M2C_FIELD(sCurrent, void **, 0x84);
-    if (arg0 >= (u32) M2C_FIELD(temp_r2, u32 *, 8)) {
+typedef struct SndArc {
+    u8 pad_0[0x84];
+    SndArcFat *fat;
+} SndArc;
+
+extern SndArc *sCurrent;
+
+s32 NNS_SndArcGetFileSize(u32 fileId) {
+    SndArcFat *fat;
+
+    fat = sCurrent->fat;
+    if (fileId >= fat->count) {
         return 0;
     }
-    return M2C_FIELD((temp_r2 + (arg0 * 0x10)), s32 *, 0x10);
+    return fat->files[fileId].size;
 }
 
-s32 NNS_SndArcGetFileOffset(u32 arg0) {
-    void *temp_r2;
+s32 NNS_SndArcGetFileOffset(u32 fileId) {
+    SndArcFat *fat;
 
-    temp_r2 = M2C_FIELD(sCurrent, void **, 0x84);
-    if (arg0 >= (u32) M2C_FIELD(temp_r2, u32 *, 8)) {
+    fat = sCurrent->fat;
+    if (fileId >= fat->count) {
         return 0;
     }
-    return M2C_FIELD((temp_r2 + (arg0 * 0x10)), s32 *, 0xC);
+    return fat->files[fileId].offset;
 }

@@ -18,7 +18,7 @@ static inline void CP_SetDivImm32_32_NS_(u32 numer, u32 denom) {
     *(REGType64 *) (0x04000000 + 0x298) = denom;
 }
 static inline void CP_SetDiv32_32(u32 numer, u32 denom) {
-    (*(REGType16v *) (0x04000000 + 0x280)) = (0UL << 0);
+    (*(REGType16v *) (0x04000000 + 0x280)) = 0UL << 0;
     CP_SetDivImm32_32_NS_(numer, denom);
 }
 static inline s32 CP_IsDivBusy(void) {
@@ -67,21 +67,21 @@ u32 TP_CalcCalibrateParam(TPCalibrateParam *calibrate, u16 raw_x1, u16 raw_y1, u
 
     enabled = OS_DisableInterrupts();
 
-    CP_SetDiv32_32(((u32) rx_width) << 8, (u32) dx_width);
+    CP_SetDiv32_32(rx_width << 8, (u32) dx_width);
 
     ry_width = raw_y1 - raw_y2;
     dy_width = dy1 - dy2;
 
     tmp32 = CP_GetDivResult32();
-    CP_SetDiv32_32(((u32) ry_width) << 8, (u32) dy_width);
+    CP_SetDiv32_32(ry_width << 8, (u32) dy_width);
 
-    if (!((tmp32) < 0x8000 && (tmp32) >= -0x8000)) {
+    if (!(tmp32 < 0x8000 && tmp32 >= -0x8000)) {
         (void) OS_RestoreInterrupts(enabled);
         return 1;
     }
     calibrate->xDotSize = (s16) tmp32;
     tmp32               = (s16) ((((s32) (raw_x1 + raw_x2) << 8) - ((s32) (dx1 + dx2) * calibrate->xDotSize)) >> (8 - 2 + 1));
-    if (!((tmp32) < 0x8000 && (tmp32) >= -0x8000)) {
+    if (!(tmp32 < 0x8000 && tmp32 >= -0x8000)) {
         (void) OS_RestoreInterrupts(enabled);
         return 1;
     }
@@ -90,13 +90,13 @@ u32 TP_CalcCalibrateParam(TPCalibrateParam *calibrate, u16 raw_x1, u16 raw_y1, u
     tmp32 = CP_GetDivResult32();
     (void) OS_RestoreInterrupts(enabled);
 
-    if (!((tmp32) < 0x8000 && (tmp32) >= -0x8000)) {
+    if (!(tmp32 < 0x8000 && tmp32 >= -0x8000)) {
         return 1;
     }
 
     calibrate->yDotSize = (s16) tmp32;
     tmp32               = (s16) ((((s32) (raw_y1 + raw_y2) << 8) - ((s32) (dy1 + dy2) * calibrate->yDotSize)) >> (8 - 2 + 1));
-    if (!((tmp32) < 0x8000 && (tmp32) >= -0x8000)) {
+    if (!(tmp32 < 0x8000 && tmp32 >= -0x8000)) {
         return 1;
     }
 

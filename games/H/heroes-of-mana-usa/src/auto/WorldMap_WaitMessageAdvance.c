@@ -1,36 +1,29 @@
+#include "hwregs.h"
 #include "m2c.h"
+#include "ov111_state.h"
 
 extern void Sound_PlaySe(s32);
 extern s32 WorldMap_IsScreenTouched(void);
 
-typedef struct {
-    u32 w0;
-    u32 w1;
-    u32 pad : 3;
-    u32 a : 1;
-    u32 b : 1;
-    u32 rest : 27;
-    u8 tail[0x34];
-} Ent;
-extern Ent data_ov111_020ec19c[];
+extern WorldMapMessageWindow sWorldMapMessageWindows[];
 
-s32 WorldMap_WaitMessageAdvance(s32 arg0) {
-    Ent *p = &data_ov111_020ec19c[arg0];
-    if (p->b == 0) {
-        if ((u16) (((*(volatile u16 *) 0x04000130 | *(volatile u16 *) 0x027FFFA8) ^ 0x2FFF) & 0x2FFF) & 1 ||
+s32 WorldMap_WaitMessageAdvance(s32 windowNo) {
+    WorldMapMessageWindow *p = &sWorldMapMessageWindows[windowNo];
+    if (p->unk_8_4 == 0) {
+        if ((u16) (((*(volatile u16 *) REG_KEYINPUT_ADDR | *(volatile u16 *) HW_BUTTON_XY_BUF) ^ 0x2FFF) & 0x2FFF) & 1 ||
             WorldMap_IsScreenTouched() != 0) {
             return 0;
         }
-        p->a = 1;
-        p->b = 1;
+        p->waitingInput = 1;
+        p->unk_8_4      = 1;
     }
-    if ((u16) (((*(volatile u16 *) 0x04000130 | *(volatile u16 *) 0x027FFFA8) ^ 0x2FFF) & 0x2FFF) & 3 ||
+    if ((u16) (((*(volatile u16 *) REG_KEYINPUT_ADDR | *(volatile u16 *) HW_BUTTON_XY_BUF) ^ 0x2FFF) & 0x2FFF) & 3 ||
         WorldMap_IsScreenTouched() != 0) {
         Sound_PlaySe(0x65);
-        p->a = 0;
-        p->b = 0;
+        p->waitingInput = 0;
+        p->unk_8_4      = 0;
         return 1;
     }
-    p->a = 1;
+    p->waitingInput = 1;
     return 0;
 }

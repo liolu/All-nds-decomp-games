@@ -1,8 +1,8 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-M2C_UNK SOCL_WriteTo(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
+s32 SOCL_WriteTo(s32, s32, s32, s32, s32, s32);
 
-void SOC_Send(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, s32 arg3) {
-    SOCL_WriteTo(arg0, arg1, arg2, 0, 0, arg3);
+void SOC_Send(s32 socket, s32 buffer, s32 len, s32 flags) {
+    SOCL_WriteTo(socket, buffer, len, 0, 0, flags);
 }

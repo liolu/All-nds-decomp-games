@@ -93,7 +93,7 @@ typedef struct NNSiG2dBitReader {
     u8 padding_[2];
 } NNSiG2dBitReader;
 
-extern const ObjectSize data_ov123_020d073c[4][4];
+extern const ObjectSize sObjShapeTable[4][4];
 
 void MIi_CpuClearFast(u32 data, void *dst, u32 size);
 u32 NNSi_G2dBitReaderRead(NNSiG2dBitReader *reader, int nBits);

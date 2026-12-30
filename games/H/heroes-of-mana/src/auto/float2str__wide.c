@@ -36,14 +36,14 @@ wchar_t *float2str__wide(double x, wchar_t *end, FmtSpec spec) {
     int alt;
     int prec;
     wchar_t conv;
-    char *p;
-    char *q;
-    wchar_t *w;
-    DecForm f;
-    DecDigits d;
+    char *cursor;
+    char *digit;
+    wchar_t *result;
+    DecForm form;
+    DecDigits dec;
     char buff[512];
-    int ex, n, i, k;
-    char esign;
+    int exponent, expDigits, i, k;
+    char expSign;
     int whole;
     int frac;
     prec = spec.prec;
@@ -53,67 +53,67 @@ wchar_t *float2str__wide(double x, wchar_t *end, FmtSpec spec) {
     if (prec > 509) {
         return 0;
     }
-    f.mode    = 0;
-    f.ndigits = 32;
-    __num2dec(&f, x, &d);
-    p = (char *) d.text + d.len;
-    while (d.len > 1 && *--p == '0') {
-        d.len--;
-        d.exp++;
+    form.mode    = 0;
+    form.ndigits = 32;
+    __num2dec(&form, x, &dec);
+    cursor = (char *) dec.text + dec.len;
+    while (dec.len > 1 && *--cursor == '0') {
+        dec.len--;
+        dec.exp++;
     }
-    switch (d.text[0]) {
+    switch (dec.text[0]) {
         case '0':
-            d.exp = 0;
+            dec.exp = 0;
             break;
         case 'I':
             if (x < 0.0) {
-                w = end - 5;
+                result = end - 5;
                 if ((conv >= 128 ? 0 : (data_0203564c[conv] & 0x200))) {
-                    wcscpy(w, data_0203609c);
+                    wcscpy(result, data_0203609c);
                 } else {
-                    wcscpy(w, data_020360a8);
+                    wcscpy(result, data_020360a8);
                 }
             } else {
-                w = end - 4;
+                result = end - 4;
                 if ((conv >= 128 ? 0 : (data_0203564c[conv] & 0x200))) {
-                    wcscpy(w, data_020360b4);
+                    wcscpy(result, data_020360b4);
                 } else {
-                    wcscpy(w, data_020360bc);
+                    wcscpy(result, data_020360bc);
                 }
             }
-            return w;
+            return result;
         case 'N':
-            if (d.sign) {
-                w = end - 5;
+            if (dec.sign) {
+                result = end - 5;
                 if ((conv >= 128 ? 0 : (data_0203564c[conv] & 0x200))) {
-                    wcscpy(w, data_020360c4);
+                    wcscpy(result, data_020360c4);
                 } else {
-                    wcscpy(w, data_020360d0);
+                    wcscpy(result, data_020360d0);
                 }
             } else {
-                w = end - 4;
+                result = end - 4;
                 if ((conv >= 128 ? 0 : (data_0203564c[conv] & 0x200))) {
-                    wcscpy(w, data_020360dc);
+                    wcscpy(result, data_020360dc);
                 } else {
-                    wcscpy(w, data_020360e4);
+                    wcscpy(result, data_020360e4);
                 }
             }
-            return w;
+            return result;
     }
-    d.exp += d.len - 1;
-    p    = buff + 512;
-    *--p = 0;
+    dec.exp += dec.len - 1;
+    cursor    = buff + 512;
+    *--cursor = 0;
     switch (conv) {
         case 'g':
         case 'G':
-            if (d.len > prec) {
-                round_decimal__wide(&d, prec);
+            if (dec.len > prec) {
+                round_decimal__wide(&dec, prec);
             }
-            if (d.exp < -4 || d.exp >= prec) {
+            if (dec.exp < -4 || dec.exp >= prec) {
                 if (alt) {
                     prec--;
                 } else {
-                    prec = d.len - 1;
+                    prec = dec.len - 1;
                 }
                 if (conv == 'g') {
                     conv = 'e';
@@ -123,9 +123,9 @@ wchar_t *float2str__wide(double x, wchar_t *end, FmtSpec spec) {
                 goto do_e;
             } else {
                 if (alt) {
-                    prec -= d.exp + 1;
+                    prec -= dec.exp + 1;
                 } else {
-                    prec = d.len - (d.exp + 1);
+                    prec = dec.len - (dec.exp + 1);
                     if (prec < 0) {
                         prec = 0;
                     }
@@ -135,101 +135,101 @@ wchar_t *float2str__wide(double x, wchar_t *end, FmtSpec spec) {
         case 'e':
         case 'E':
         do_e:
-            if (d.len > prec + 1) {
-                round_decimal__wide(&d, prec + 1);
+            if (dec.len > prec + 1) {
+                round_decimal__wide(&dec, prec + 1);
             }
-            ex    = d.exp;
-            esign = '+';
-            n     = 0;
-            if (ex < 0) {
-                ex    = -ex;
-                esign = '-';
+            exponent  = dec.exp;
+            expSign   = '+';
+            expDigits = 0;
+            if (exponent < 0) {
+                exponent = -exponent;
+                expSign  = '-';
             }
-            while (ex != 0 || n < 2) {
-                *--p = ex % 10 + '0';
-                ex /= 10;
-                n++;
+            while (exponent != 0 || expDigits < 2) {
+                *--cursor = exponent % 10 + '0';
+                exponent /= 10;
+                expDigits++;
             }
-            *--p = esign;
-            *--p = conv;
-            if ((buff - p) + prec > 509) {
+            *--cursor = expSign;
+            *--cursor = conv;
+            if ((buff - cursor) + prec > 509) {
                 return 0;
             }
-            if (d.len < prec + 1) {
-                for (i = prec + 2 - d.len; --i != 0;) {
-                    *--p = '0';
+            if (dec.len < prec + 1) {
+                for (i = prec + 2 - dec.len; --i != 0;) {
+                    *--cursor = '0';
                 }
             }
-            q = (char *) d.text + d.len;
-            for (i = d.len - 1; i != 0; i--) {
-                *--p = *--q;
+            digit = (char *) dec.text + dec.len;
+            for (i = dec.len - 1; i != 0; i--) {
+                *--cursor = *--digit;
             }
             if (prec != 0 || alt != 0) {
-                *--p = '.';
+                *--cursor = '.';
             }
-            *--p = d.text[0];
-            if (d.sign) {
-                *--p = '-';
+            *--cursor = dec.text[0];
+            if (dec.sign) {
+                *--cursor = '-';
             } else if (sign == 1) {
-                *--p = '+';
+                *--cursor = '+';
             } else if (sign == 2) {
-                *--p = ' ';
+                *--cursor = ' ';
             }
             break;
         case 'f':
         case 'F':
         do_f:
-            frac = d.len - d.exp - 1;
+            frac = dec.len - dec.exp - 1;
             if (frac < 0) {
                 frac = 0;
             }
             if (frac > prec) {
-                round_decimal__wide(&d, d.len - (frac - prec));
-                frac = d.len - d.exp - 1;
+                round_decimal__wide(&dec, dec.len - (frac - prec));
+                frac = dec.len - dec.exp - 1;
                 if (frac < 0) {
                     frac = 0;
                 }
             }
-            whole = d.exp + 1;
+            whole = dec.exp + 1;
             if (whole < 0) {
                 whole = 0;
             }
             if (whole + frac > 509) {
                 return 0;
             }
-            q = (char *) d.text + d.len;
+            digit = (char *) dec.text + dec.len;
             for (i = 0; i < prec - frac; i++) {
-                *--p = '0';
+                *--cursor = '0';
             }
-            for (i = 0; i < frac && i < d.len; i++) {
-                *--p = *--q;
+            for (i = 0; i < frac && i < dec.len; i++) {
+                *--cursor = *--digit;
             }
             for (; i < frac; i++) {
-                *--p = '0';
+                *--cursor = '0';
             }
             if (prec != 0 || alt != 0) {
-                *--p = '.';
+                *--cursor = '.';
             }
             if (whole != 0) {
-                for (k = 0; k < whole - d.len; k++) {
-                    *--p = '0';
+                for (k = 0; k < whole - dec.len; k++) {
+                    *--cursor = '0';
                 }
                 for (; k < whole; k++) {
-                    *--p = *--q;
+                    *--cursor = *--digit;
                 }
             } else {
-                *--p = '0';
+                *--cursor = '0';
             }
-            if (d.sign) {
-                *--p = '-';
+            if (dec.sign) {
+                *--cursor = '-';
             } else if (sign == 1) {
-                *--p = '+';
+                *--cursor = '+';
             } else if (sign == 2) {
-                *--p = ' ';
+                *--cursor = ' ';
             }
             break;
     }
-    w = end - strlen(p) - 1;
-    mbstowcs(w, p, strlen(p));
-    return w;
+    result = end - strlen(cursor) - 1;
+    mbstowcs(result, cursor, strlen(cursor));
+    return result;
 }

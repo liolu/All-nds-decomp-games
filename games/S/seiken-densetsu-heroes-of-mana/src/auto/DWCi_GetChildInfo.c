@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK MB_CommGetChildUser(M2C_UNK);               /* extern */
+s32 MB_CommGetChildUser(s32);
 
 void DWCi_GetChildInfo(void) {
     MB_CommGetChildUser(1);

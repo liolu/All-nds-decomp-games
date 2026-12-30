@@ -1,9 +1,9 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
-extern u8 *data_ov123_020e4704;
-void WifiSetupFont_MarkDirty(u8 *arg0) {
-    u8 *p = data_ov123_020e4704;
-    if (arg0 == p + 0x718) {
+extern u8 *sFont;
+void WifiSetupFont_MarkDirty(u8 *textArea) {
+    u8 *p = sFont;
+    if (textArea == p + 0x718) {
         p[0x794] = 1;
     } else {
         p[0x795] = 1;

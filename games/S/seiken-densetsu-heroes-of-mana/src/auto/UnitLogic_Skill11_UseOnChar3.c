@@ -1,40 +1,34 @@
+#include "game_state.h"
 #include "m2c.h"
 
-s32 GetAooNoFromCharNo(s32);                       /* extern */
-s32 distanceForBattle(s32, void *);               /* extern */
-M2C_UNK SetWazaBySpOrNormal(void *, M2C_UNK);       /* extern */
-extern void *data_02038538;
+s32 GetAooNoFromCharNo(s32);
+s32 distanceForBattle(s32, Unit *);
+s32 SetWazaBySpOrNormal(Unit *, s32);
 
-s32 UnitLogic_Skill11_UseOnChar3(void *arg0) {
-    s32 var_r0;
-    s32 var_r5;
-    void *temp_r1;
+s32 UnitLogic_Skill11_UseOnChar3(Unit *aoo) {
+    s32 isHealer;
+    s32 i;
+    UnitStatus *status;
 
-    SetWazaBySpOrNormal(arg0, 1);
-    if (distanceForBattle(GetAooNoFromCharNo(3), arg0) == 1) {
+    SetWazaBySpOrNormal(aoo, 1);
+    if (distanceForBattle(GetAooNoFromCharNo(3), aoo) == 1) {
         return 1;
     }
-    temp_r1 = M2C_FIELD(arg0, void **, 0xE8);
-    if (((u32) (M2C_FIELD(temp_r1, s32 *, 0) << 0xD) >> 0x18) == 7) {
-        var_r0 = 0;
-    } else if (((u32) (M2C_FIELD(((M2C_FIELD(temp_r1, u16 *, 0x16) * 0x14) + M2C_FIELD(data_02038538, s32 *, 8)), s32 *, 0xC)
-                       << 0x1A) >>
-                0x1A) == 0x15) {
-        var_r0 = 1;
+    status = aoo->status;
+    if (status->condition == 7) {
+        isHealer = 0;
+    } else if (gGameData->attackParams[status->specialAttackId_u16].effectType == 0x15) {
+        isHealer = 1;
     } else {
-        var_r0 = 0;
+        isHealer = 0;
     }
-    if (var_r0 == 1) {
+    if (isHealer == 1) {
         return 0;
     }
-    var_r5 = 0;
-loop_10:
-    if (distanceForBattle(GetAooNoFromCharNo(var_r5 + 0xF1B), arg0) == 1) {
-        return 1;
+    for (i = 0; i < 0xD; i++) {
+        if (distanceForBattle(GetAooNoFromCharNo(i + 0xF1B), aoo) == 1) {
+            return 1;
+        }
     }
-    var_r5 += 1;
-    if (var_r5 >= 0xD) {
-        return 0;
-    }
-    goto loop_10;
+    return 0;
 }

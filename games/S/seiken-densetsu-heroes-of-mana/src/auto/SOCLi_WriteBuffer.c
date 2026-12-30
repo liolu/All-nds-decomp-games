@@ -16,11 +16,11 @@ typedef struct O {
 extern int SOCLi_ExecWriteCommand(void *, int, int, int, int, int, int);
 extern int SOCLi_AllocWriteBuffer(void *, int, int, int *, int);
 
-int SOCLi_WriteBuffer(O *o, int a1, int a2, int a3, int a4, int a5) {
+int SOCLi_WriteBuffer(O *o, int a1, int a2, int a3, int a4, int flags) {
     int n;
     int lim;
-    int sp10;
-    int sp14;
+    int chunkMax;
+    int chunkBuf;
     int total;
     total = 0;
     lim   = o->p68->p10c->w48;
@@ -28,25 +28,25 @@ int SOCLi_WriteBuffer(O *o, int a1, int a2, int a3, int a4, int a5) {
         if (a2 > lim - 0x2A) {
             return -0x23;
         }
-        sp10 = a2;
+        chunkMax = a2;
     } else {
-        sp10 = lim - 0x36;
-        if (a2 <= sp10) {
-            sp10 = a2;
+        chunkMax = lim - 0x36;
+        if (a2 <= chunkMax) {
+            chunkMax = a2;
         }
     }
     if (a2 > 0) {
         do {
-            n = SOCLi_AllocWriteBuffer(o, a2, sp10, &sp14, a5);
+            n = SOCLi_AllocWriteBuffer(o, a2, chunkMax, &chunkBuf, flags);
             if (n > 0) {
-                if (SOCLi_ExecWriteCommand(o, a1, n, sp14, a3, a4, a5) <= 0) {
+                if (SOCLi_ExecWriteCommand(o, a1, n, chunkBuf, a3, a4, flags) <= 0) {
                     return -6;
                 }
                 a1 += n;
                 a2 -= n;
                 total += n;
             }
-            if ((a5 & 1) == 0) {
+            if ((flags & 1) == 0) {
                 if (n <= 0) {
                     return -6;
                 }

@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-s32 Texture_HeightToLog2(void *arg0, s32 arg1) {
-    switch (arg1) {                                 /* irregular */
+s32 Texture_HeightToLog2(void *self, s32 height) {
+    switch (height) {                                 /* irregular */
         case 0x8:
             return 3;
         case 0x10:

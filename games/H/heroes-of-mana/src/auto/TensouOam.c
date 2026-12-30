@@ -1,16 +1,17 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
 typedef struct OamNode {
-    s16 f0;
-    s16 rot;
-    s16 sx;
-    s16 sy;
+    s16 unk_0;
+    s16 angle;
+    s16 scaleX;
+    s16 scaleY;
     u16 attr0;
     u16 attr1;
     u16 attr2;
-    u8 padE;
-    u8 shareAff;
+    u8 unk_E;
+    u8 sharesAffine;
     struct OamNode *next;
 } OamNode;
 
@@ -21,82 +22,71 @@ typedef struct {
 } OamScreen;
 
 typedef struct {
-    u16 count;
-    u8 pad2[0xF08 - 2];
-} OamCount;
-
-typedef struct {
     OamNode *head;
     u8 pad4[0xF08 - 4];
 } OamHead;
 
-extern OamScreen *data_ov000_0205154c;
-extern OamCount data_ov003_020aea9c[];
-extern OamHead data_ov003_020aeaa0[];
-extern s16 data_02030644[];
+extern DisplayWork *gDisplay;
+extern OamHead gPutObjSortHeads[];
+extern s16 FX_SinCosTable_[];
 
-s32 _s32_div_f(s32 a, s32 b);
+s32 _s32_div_f(s32 angleIdx, s32 b);
 
-void TensouOam(s32 idx) {
+void TensouOam(s32 screen) {
     u16 *oam;
-    u16 aff;
+    u16 affineNo;
     OamNode *node;
-    u16 *affp;
-    u16 n;
-    s16 k;
+    u16 *affine;
+    u16 affineCount;
+    s16 i;
     u16 attr0;
-    s16 sx;
-    s16 sy;
-    s32 a;
-    s32 sn;
-    s32 cs;
+    s16 scaleX;
+    s16 scaleY;
+    s32 angleIdx;
+    s32 sinValue;
+    s32 cosValue;
 
-    oam  = data_ov000_0205154c[idx].oam;
-    aff  = 0;
-    node = data_ov003_020aeaa0[idx].head;
-    n    = 0;
-    affp = oam;
-    for (k = 0; k < 0x200; k++) {
-        oam[k] = 0x200;
+    oam         = ((OamScreen *) gDisplay)[screen].oam;
+    affineNo    = 0;
+    node        = gPutObjSortHeads[screen].head;
+    affineCount = 0;
+    affine      = oam;
+    for (i = 0; i < 0x200; i++) {
+        oam[i] = 0x200;
     }
-    if (data_ov003_020aea9c[idx].count > 0x80) {
-        data_ov003_020aea9c[idx].count = 0x80;
+    if (gPutObjLists[screen].count > 0x80) {
+        gPutObjLists[screen].count = 0x80;
     }
-    for (k = 0; k < data_ov003_020aea9c[idx].count; k++) {
+    for (i = 0; i < gPutObjLists[screen].count; i++) {
         attr0 = node->attr0;
         if (attr0 & 0x300) {
-            if (n >= 0x20) {
+            if (affineCount >= 0x20) {
                 node = node->next;
                 continue;
             }
-            sx = node->sx;
-            if ((sx < 0 ? -sx : sx) < 2) {
-                goto skip;
-            }
-            sy = node->sy;
-            if ((sy < 0 ? -sy : sy) < 2) {
-            skip:
+            scaleX = node->scaleX;
+            if ((scaleX < 0 ? -scaleX : scaleX) < 2 || (scaleY = node->scaleY, (scaleY < 0 ? -scaleY : scaleY) < 2)) {
                 node = node->next;
                 continue;
             }
-            if (node->shareAff) {
+            if (node->sharesAffine) {
                 oam[0] = attr0;
-                oam[1] = (node->attr1 & 0xC1FF) | ((aff - 1) << 9);
+                oam[1] = (node->attr1 & 0xC1FF) | ((affineNo - 1) << 9);
                 oam[2] = node->attr2;
                 oam += 4;
             } else {
-                a        = (((u8) -node->rot << 8) >> 4) << 1;
-                sn       = data_02030644[a] << 8;
-                cs       = data_02030644[a + 1] << 8;
-                affp[3]  = _s32_div_f(cs, sx) >> 4;
-                affp[7]  = _s32_div_f(sn, sx) >> 4;
-                affp[11] = -_s32_div_f(sn, sy) >> 4;
-                affp[15] = _s32_div_f(cs, sy) >> 4;
-                n++;
+                angleIdx   = (((u8) -node->angle << 8) >> 4) << 1;
+                sinValue   = FX_SinCosTable_[angleIdx] << 8;
+                cosValue   = FX_SinCosTable_[angleIdx + 1] << 8;
+                affine[3]  = _s32_div_f(cosValue, scaleX) >> 4;
+                affine[7]  = _s32_div_f(sinValue, scaleX) >> 4;
+                affine[11] = -_s32_div_f(sinValue, scaleY) >> 4;
+                affine[15] = _s32_div_f(cosValue, scaleY) >> 4;
+                affineCount++;
                 oam[0] = node->attr0;
-                oam[1] = (node->attr1 & 0xC1FF) | (aff << 9);
-                aff++;
-                affp += 16;
+                oam[1] = (node->attr1 & 0xC1FF) | (affineNo << 9);
+                affineNo++;
+                affine += 16;
                 oam[2] = node->attr2;
                 oam += 4;
             }
@@ -108,12 +98,12 @@ void TensouOam(s32 idx) {
         }
         node = node->next;
     }
-    while ((s32) oam < (s32) (data_ov000_0205154c[idx].oam + 0x200)) {
+    while ((s32) oam < (s32) (((OamScreen *) gDisplay)[screen].oam + 0x200)) {
         oam[0] = 0x200;
         oam[1] = 0;
         oam[2] = 0;
         oam += 4;
     }
-    data_ov003_020aea9c[idx].count = 0;
-    data_ov003_020aeaa0[idx].head  = NULL;
+    gPutObjLists[screen].count    = 0;
+    gPutObjSortHeads[screen].head = NULL;
 }

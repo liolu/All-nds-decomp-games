@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-M2C_UNK SOCLi_ConsumeCPSBuffer(s32);                   /* extern */
+s32 SOCLi_ConsumeCPSBuffer(s32);
 
-void SOCLi_ConsumeCallBack(void *arg0) {
-    SOCLi_ConsumeCPSBuffer(M2C_FIELD(arg0, s32 *, 4));
+void SOCLi_ConsumeCallBack(void *command) {
+    SOCLi_ConsumeCPSBuffer(M2C_FIELD(command, s32 *, 4));
 }

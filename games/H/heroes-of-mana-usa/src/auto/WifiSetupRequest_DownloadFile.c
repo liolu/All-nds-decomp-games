@@ -1,11 +1,11 @@
 #include "m2c.h"
 
-s32 WifiSetupRequest_SendDownload(s32, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
-s32 WifiSetupRequest_CanStart(M2C_UNK, s32);              /* extern */
+s32 WifiSetupRequest_SendDownload(s32, s32, s32, s32, s32);
+s32 WifiSetupRequest_CanStart(s32, s32);
 
-s32 WifiSetupRequest_DownloadFile(s32 arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3, s32 arg4) {
-    if (WifiSetupRequest_CanStart(1, arg0) == 0) {
+s32 WifiSetupRequest_DownloadFile(s32 fileId, s32 buffer, s32 bufferSize, s32 callback, s32 callbackArg) {
+    if (WifiSetupRequest_CanStart(1, fileId) == 0) {
         return 0;
     }
-    return WifiSetupRequest_SendDownload(arg0 + 0x400, arg1, arg2, arg3, arg4);
+    return WifiSetupRequest_SendDownload(fileId + 0x400, buffer, bufferSize, callback, callbackArg);
 }

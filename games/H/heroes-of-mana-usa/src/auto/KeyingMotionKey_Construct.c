@@ -1,25 +1,26 @@
 #include "m2c.h"
+#include "ov004_class_state.h"
 
-extern M2C_UNK data_ov004_020cdfcc;
+extern M2C_UNK gKeyingMotionKeyVtable;
 
-void KeyingMotionKey_Construct(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &data_ov004_020cdfcc;
-    M2C_FIELD(arg0, s32 *, 8)      = 0;
-    M2C_FIELD(arg0, s32 *, 0xC)    = 0;
-    M2C_FIELD(arg0, s32 *, 0x10)   = 0;
-    M2C_FIELD(arg0, s32 *, 8)      = 0;
-    M2C_FIELD(arg0, s32 *, 0xC)    = 0;
-    M2C_FIELD(arg0, s32 *, 0x10)   = 0;
-    M2C_FIELD(arg0, s32 *, 0x14)   = 0;
-    M2C_FIELD(arg0, s32 *, 0x18)   = 0;
-    M2C_FIELD(arg0, s32 *, 0x1C)   = 0;
-    M2C_FIELD(arg0, s32 *, 0x14)   = 0;
-    M2C_FIELD(arg0, s32 *, 0x18)   = 0;
-    M2C_FIELD(arg0, s32 *, 0x1C)   = 0;
-    M2C_FIELD(arg0, s32 *, 0x20)   = 0;
-    M2C_FIELD(arg0, s32 *, 0x24)   = 0;
-    M2C_FIELD(arg0, s32 *, 0x28)   = 0;
-    M2C_FIELD(arg0, s32 *, 0x20)   = 0;
-    M2C_FIELD(arg0, s32 *, 0x24)   = 0;
-    M2C_FIELD(arg0, s32 *, 0x28)   = 0;
+void KeyingMotionKey_Construct(KeyingMotionKey *self) {
+    self->unk_0  = &gKeyingMotionKeyVtable;
+    self->unk_8  = 0;
+    self->unk_C  = 0;
+    self->unk_10 = 0;
+    self->unk_8  = 0;
+    self->unk_C  = 0;
+    self->unk_10 = 0;
+    self->unk_14 = 0;
+    self->unk_18 = 0;
+    self->unk_1C = 0;
+    self->unk_14 = 0;
+    self->unk_18 = 0;
+    self->unk_1C = 0;
+    self->unk_20 = 0;
+    self->unk_24 = 0;
+    self->unk_28 = 0;
+    self->unk_20 = 0;
+    self->unk_24 = 0;
+    self->unk_28 = 0;
 }

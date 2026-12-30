@@ -18,7 +18,7 @@ extern void WifiSetupSettings_SetFromMenu(s32);
 extern void DWCi_HEAPlFree_(void *);
 extern u8 GX_LoadOBJPltt;
 extern u8 data_ov123_020de130;
-extern u8 data_ov123_020e4690;
+extern u8 sConnListCursor;
 typedef struct {
     void *a;
     u32 b[3];
@@ -26,7 +26,7 @@ typedef struct {
     u8 pad[0x1d - 0x1c];
     u8 d;
 } Ss;
-extern Ss *data_ov123_020e4694;
+extern Ss *sConnList;
 extern u8 WifiSetupTopMenu_Init;
 extern u8 WifiSetupSettings_Init;
 extern u8 WifiSetupMethodMenu_Init;
@@ -49,26 +49,26 @@ void WifiSetupConnectionList_End(void) {
         return;
     }
     for (i = 0; i < 3; i++) {
-        if (data_ov123_020e4694->b[i] != 0) {
+        if (sConnList->b[i] != 0) {
             WifiSetupOam_Delete();
         }
     }
     for (j = 0; j < 3; j++) {
-        if (data_ov123_020e4694->c[j] != 0) {
+        if (sConnList->c[j] != 0) {
             WifiSetupOam_Delete();
         }
     }
     WifiSetupCursor_Hide();
     WifiSetupMessage_Hide();
-    DWCi_ARClRelease(data_ov123_020e4694->a);
+    DWCi_ARClRelease(sConnList->a);
     WifiSetup_LoadGraphics(&data_ov123_020de130, &GX_LoadOBJPltt);
     DWCi_GXlInvisible(1, 1);
     DWCi_GXlInvisible(0, 0x14);
-    if (data_ov123_020e4694->d == 2) {
+    if (sConnList->d == 2) {
         WifiSetupApp_SetTransition(0, 0);
         WifiSetupApp_SetStateFunc(&WifiSetupTopMenu_Init);
     } else {
-        switch (data_ov123_020e4690) {
+        switch (sConnListCursor) {
             default:
                 break;
             case 0:
@@ -89,5 +89,5 @@ void WifiSetupConnectionList_End(void) {
                 break;
         }
     }
-    DWCi_HEAPlFree_(&data_ov123_020e4694);
+    DWCi_HEAPlFree_(&sConnList);
 }

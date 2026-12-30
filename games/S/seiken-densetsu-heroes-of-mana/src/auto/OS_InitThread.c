@@ -29,7 +29,7 @@ extern OSThreadInfo OSi_ThreadInfo;
 extern OSThread OSi_LauncherThread;
 extern OSThread OSi_IdleThread;
 extern OSThread **data_0203a444;
-extern s32 data_0203a448;
+extern s32 OSi_IsThreadInitialized;
 extern u32 OSi_Initialized[];
 extern u8 SDK_AUTOLOAD_DTCM_START[];
 extern char SDK_SECTION_ARENA_DTCM_START[];
@@ -40,10 +40,10 @@ void OS_CreateThread(OSThread *, void (*)(void *), void *, void *, u32, u32);
 void OSi_IdleThreadProc(void *);
 void OS_InitThread(void) {
     void *stackLo;
-    if (data_0203a448) {
+    if (OSi_IsThreadInitialized) {
         return;
     }
-    data_0203a448                                           = 1;
+    OSi_IsThreadInitialized                                 = 1;
     data_0203a444                                           = &OSi_ThreadInfo.current;
     OSi_LauncherThread.priority                             = 0x10;
     OSi_LauncherThread.id                                   = 0;

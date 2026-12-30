@@ -8,12 +8,12 @@ extern u8 SceneEventData_Destruct[];
 extern u8 SceneEventData_DeleteDtor[];
 extern u8 SceneEventData_LoadTrigger[];
 
-u32 data_ov004_020ce698[9] = {(u32) &SceneEventData_Destruct,
-                              (u32) &SceneEventData_DeleteDtor,
-                              (u32) &SharedPtrCtrl_GetZero,
-                              (u32) &SharedPtrCtrl_DisposeNoop,
-                              (u32) &SharedPtrCtrl_GetDeleterNull,
-                              (u32) &SceneEventData_LoadTrigger,
-                              0x00000000,
-                              0x00000000,
-                              0x00000000};
+u32 gSceneEventDataVtable[9] = {(u32) &SceneEventData_Destruct,
+                                (u32) &SceneEventData_DeleteDtor,
+                                (u32) &SharedPtrCtrl_GetZero,
+                                (u32) &SharedPtrCtrl_DisposeNoop,
+                                (u32) &SharedPtrCtrl_GetDeleterNull,
+                                (u32) &SceneEventData_LoadTrigger,
+                                0x00000000,
+                                0x00000000,
+                                0x00000000};

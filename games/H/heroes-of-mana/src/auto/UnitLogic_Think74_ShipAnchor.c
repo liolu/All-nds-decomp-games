@@ -1,61 +1,38 @@
+#include "game_state.h"
 #include "m2c.h"
-
-typedef struct {
-    u16 pad[0x10 / 2];
-    u16 flag;
-} Info;
-
-typedef struct {
-    Info *info;
-    u8 pad[0x110 - 4];
-} Unit;
-
-typedef struct {
-    u8 pad[0x28];
-    u8 *g;
-} Glob;
-
-typedef struct {
-    u8 pad[0xa8];
-    u16 lo : 14;
-    u16 mode : 2;
-} Obj;
-
-extern Glob *data_0203673c;
-extern Unit data_ov003_020b0dd8[];
 
 s32 GetNowUnitKazu(u8 *);
 s32 GetAooNoFromCharNo(s32);
-void researchHookObj(Obj *);
-s32 GetHookAooNo(Obj *, s32, s32, s32);
+void researchHookObj(Unit *);
+s32 GetHookAooNo(Unit *, s32, s32, s32);
 s32 checkHookStatus(s32);
-void changeOccWithKihon(s32, Obj *, s32, s32);
+void changeOccWithKihon(s32, Unit *, s32, s32);
 
-void UnitLogic_Think74_ShipAnchor(Obj *o) {
-    u8 *g = data_0203673c->g;
-    s32 a;
-    if (o->mode == 2) {
-        if (GetNowUnitKazu(g + 0x2d0) < 5) {
+void UnitLogic_Think74_ShipAnchor(Unit *ship) {
+    Nation *nations = gGameData->nations;
+    s32 hookNo;
+    if (ship->anchorState == 2) {
+        if (GetNowUnitKazu((u8 *) &nations[1]) < 5) {
             return;
         }
-        if (GetNowUnitKazu(g + 0x2d0) > 0x14) {
+        if (GetNowUnitKazu((u8 *) &nations[1]) > 0x14) {
             return;
         }
-        a = GetAooNoFromCharNo(0x2a);
-        if (a != -1 && data_ov003_020b0dd8[a].info->flag != 0) {
+        hookNo = GetAooNoFromCharNo(0x2a);
+        if (hookNo != -1 && gUnitStatusPtrs[hookNo].status->hp != 0) {
             return;
         }
     }
-    researchHookObj(o);
-    a = GetHookAooNo(o, 2, 1, 1);
-    if (a == -1 || checkHookStatus(a) != -1) {
-        a = GetHookAooNo(o, 2, 0, 1);
+    researchHookObj(ship);
+    hookNo = GetHookAooNo(ship, 2, 1, 1);
+    if (hookNo == -1 || checkHookStatus(hookNo) != -1) {
+        hookNo = GetHookAooNo(ship, 2, 0, 1);
     }
-    if (a == -1) {
+    if (hookNo == -1) {
         return;
     }
-    if (checkHookStatus(a) != -1) {
+    if (checkHookStatus(hookNo) != -1) {
         return;
     }
-    changeOccWithKihon(2, o, a, 0);
+    changeOccWithKihon(2, ship, hookNo, 0);
 }

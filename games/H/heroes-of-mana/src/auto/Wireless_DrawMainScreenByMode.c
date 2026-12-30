@@ -1,9 +1,6 @@
-typedef unsigned int u32;
-typedef struct G {
-    char pad[0xa40];
-    u32 sel;
-} G;
-extern G data_ov121_020f6d60;
+#include "m2c.h"
+#include "ov121_state.h"
+extern St_ov121_020f6d60 sWirelessWork;
 extern void Wireless_DrawEmptyMainScreen(void);
 extern void Wireless_DrawPeerListScreen(void);
 extern void Wireless_DrawWaitingScreen(void);
@@ -18,7 +15,7 @@ extern void Wireless_DrawFourChoiceScreen(void);
 extern void Wireless_DrawThreeChoiceScreen(void);
 
 void Wireless_DrawMainScreenByMode(void) {
-    switch (data_ov121_020f6d60.sel) {
+    switch (((u32) sWirelessWork.mode)) {
         case 0x4000:
         case 0x1:
         case 0x2:

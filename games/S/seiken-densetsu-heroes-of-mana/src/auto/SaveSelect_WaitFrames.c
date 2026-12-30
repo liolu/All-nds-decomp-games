@@ -1,13 +1,13 @@
 #include "m2c.h"
 
-M2C_UNK SaveSelect_RunFrame();                      /* extern */
+s32 SaveSelect_RunFrame();
 
-void SaveSelect_WaitFrames(s32 arg0) {
-    s32 var_r4;
+void SaveSelect_WaitFrames(s32 frames) {
+    s32 remaining;
 
-    var_r4 = arg0;
+    remaining = frames;
     do {
         SaveSelect_RunFrame();
-        var_r4 -= 1;
-    } while (var_r4 != 0);
+        remaining -= 1;
+    } while (remaining != 0);
 }

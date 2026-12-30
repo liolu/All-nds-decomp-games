@@ -1,3 +1,4 @@
+#include "game_state.h"
 #include "m2c.h"
 
 void Routine_FadeOutAll(void);
@@ -41,39 +42,6 @@ void Routine_MessageRect(s32, s32, s32, s32);
 typedef struct {
     s32 w[7];
 } Copy7;
-typedef struct {
-    u32 pad : 14;
-    u32 val : 14;
-    u32 rest : 4;
-} Val14;
-typedef struct {
-    u8 pad[0x210];
-    Val14 v;
-    u8 tail[0x2D0 - 0x214];
-} UEnt;
-typedef struct {
-    u8 pad[0x28];
-    UEnt *ents;
-} UTab;
-typedef struct {
-    u8 pad0[0x14];
-    u32 g0 : 8;
-    u32 side : 4;
-    u32 g12 : 20;
-    u8 pad18[0x78];
-    s32 w90;
-    u8 pad94[0x3C];
-    u32 f0 : 5;
-    u32 f5 : 1;
-    u32 f6 : 26;
-    u32 step : 16;
-    u32 stepHi : 16;
-    u8 padD8[0x688];
-    u32 b0 : 1;
-    u32 brest : 31;
-} SceneWork;
-extern SceneWork *data_ov000_02051548;
-extern UTab *data_0203673c;
 void Scenario92_SetupBattle(void);
 void Scenario92_SumEnemyHp(s32 *, s32 *);
 void Scenario92_ShowWinOrLose(s32);
@@ -83,17 +51,17 @@ void Scenario92_Main(void) {
     Copy7 z2 = {0};
     s32 sB;
     s32 sA;
-    s32 var_a = 0;
-    s32 var_b = 0;
+    s32 warnedHalf    = 0;
+    s32 warnedQuarter = 0;
     s32 k;
 
     for (;;) {
-        switch (data_ov000_02051548->step) {
+        switch (gBattle->step) {
             default:
                 InitializeOtherKuniAndUnit();
-                if (data_ov000_02051548->f5 != 0) {
+                if (gBattle->flag_D0_5 != 0) {
                     InitializeKuniAndUnit();
-                    data_ov000_02051548->w90 = 0x19;
+                    gBattle->storyProgress = 0x19;
                 }
                 Routine_FadeOutAll();
                 MTG_BGM_FadeOutAndChange(0x23);
@@ -155,59 +123,58 @@ void Scenario92_Main(void) {
                 ObjSet_allclear();
                 InitializeOtherKuniAndUnit();
                 Scenario92_SetupBattle();
-                var_a = 0;
-                sB    = 0;
-                sA    = 0;
-                var_b = 0;
+                warnedHalf    = 0;
+                sB            = 0;
+                sA            = 0;
+                warnedQuarter = 0;
                 InitializeSiteOfAreaMap();
                 Routine_FadeOutAll();
                 PutAreaMapUP_LCD();
                 ObjSet_allclear();
-                Routine_SetEvPos(var_a);
+                Routine_SetEvPos(warnedHalf);
                 WaitSyncCounter(0xA);
-                ObjSet(var_a, 5, var_a, var_a);
+                ObjSet(warnedHalf, 5, warnedHalf, warnedHalf);
                 WaitSyncCounter(0xA);
-                CameraMoveAndWait(1, 1, 0xB, var_a, 0x3E8, 0x41A, 0xBE);
+                CameraMoveAndWait(1, 1, 0xB, warnedHalf, 0x3E8, 0x41A, 0xBE);
                 WaitSyncCounter(0xA);
                 WaitSyncCounter(0x1E);
                 Routine_FadeInAll();
                 MTG_BGM_FadeOutAndChange(0x2F);
-                KuniNameSet(var_a, 1);
+                KuniNameSet(warnedHalf, 1);
                 KuniNameSet(1, 8);
                 MTG_BattleStart(0x5E, 0x48);
                 EventDurringTitle(0x23F1);
             case 0x23F1:
                 Scenario92_SumEnemyHp(&sA, &sB);
                 if (GetUnitStatus(0xB) == 0) {
-                    data_ov000_02051548->step = 0x244C;
+                    gBattle->step = 0x244C;
                     continue;
                 }
                 if (GetUnitStatus(0xC) == 1) {
-                    data_ov000_02051548->step = 0x2452;
+                    gBattle->step = 0x2452;
                     continue;
                 }
-                if (sB <= sA / 2 && var_a == 0) {
-                    var_a                     = 1;
-                    data_ov000_02051548->step = 0x23F2;
+                if (sB <= sA / 2 && warnedHalf == 0) {
+                    warnedHalf    = 1;
+                    gBattle->step = 0x23F2;
                     continue;
                 }
-                if (sB <= sA / 4 && var_b == 0) {
-                    var_b                     = 1;
-                    data_ov000_02051548->step = 0x23F4;
+                if (sB <= sA / 4 && warnedQuarter == 0) {
+                    warnedQuarter = 1;
+                    gBattle->step = 0x23F4;
                     continue;
                 }
                 if (sB == 0) {
-                    if (data_0203673c->ents[data_ov000_02051548->side].v.val >
-                        data_0203673c->ents[data_ov000_02051548->side ^ 1].v.val) {
-                        data_ov000_02051548->step = 0x2450;
+                    if (gGameData->nations[gBattle->myNation].trent > gGameData->nations[gBattle->myNation ^ 1].trent) {
+                        gBattle->step = 0x2450;
                     } else {
-                        data_ov000_02051548->step = 0x244E;
+                        gBattle->step = 0x244E;
                     }
                     continue;
                 }
-                data_ov000_02051548->b0 = 0;
+                gBattle->scriptAwake = 0;
                 OS_SleepThread(0);
-                data_ov000_02051548->step = 0x23F1;
+                gBattle->step = 0x23F1;
                 continue;
             case 0x23F2:
                 MTG_StartEvent();
@@ -220,7 +187,7 @@ void Scenario92_Main(void) {
                 EventDurringTitle(0x23F3);
             case 0x23F3:
                 MTG_EndEvent();
-                data_ov000_02051548->step = 0x23F1;
+                gBattle->step = 0x23F1;
                 continue;
             case 0x23F4:
                 MTG_StartEvent();
@@ -233,7 +200,7 @@ void Scenario92_Main(void) {
                 EventDurringTitle(0x23F5);
             case 0x23F5:
                 MTG_EndEvent();
-                data_ov000_02051548->step = 0x23F1;
+                gBattle->step = 0x23F1;
                 continue;
             case 0x244C:
                 MTG_StartEvent();

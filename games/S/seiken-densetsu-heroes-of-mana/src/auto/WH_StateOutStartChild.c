@@ -1,73 +1,67 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
 typedef struct {
-    u8 pad0[2];
-    u16 err;
-    u8 pad1[4];
+    u16 apiid;
+    u16 errcode;
+    u8 unk_4[4];
     u16 state;
-    u16 v;
-} Arg;
-typedef struct {
-    u8 pad0[0xA];
-    u16 sa;
-    u8 pad1[0xC];
-    void (*cb)(void *, ...);
-} W;
-
+    u16 aid;
+} ConnectResult;
 void WH_ChangeSysState(s32);
 s32 WH_GetWMStateCodeName(s32);
 void WH_SetError(s32);
 s32 WH_StateInStartChildMP(void);
-extern u8 data_ov003_020aa494[];
-extern u8 data_ov003_020aa4a8[];
-extern u8 data_ov003_020aa4c8[];
-extern u8 data_ov003_020aa4e4[];
-extern W data_ov003_020b22e0;
+extern u8 sMsgConnectToParent[];
+extern u8 sMsgStartChildMpFailed[];
+extern u8 sMsgDisconnectedFromParent[];
+extern u8 sFmtUnknownState[];
 
-void WH_StateOutStartChild(Arg *arg) {
-    u16 e;
-    u16 st;
+void WH_StateOutStartChild(ConnectResult *result) {
+    u16 error;
+    u16 state;
 
-    if (arg->err != 0) {
-        WH_SetError(arg->err);
-        e = arg->err;
-        if (e == 12) {
+    if (result->errcode != 0) {
+        WH_SetError(result->errcode);
+        error = result->errcode;
+        if (error == 12) {
             WH_ChangeSysState(9);
-        } else if (e == 11) {
+        } else if (error == 11) {
             WH_ChangeSysState(9);
-        } else if (e == 1) {
+        } else if (error == 1) {
             WH_ChangeSysState(8);
         } else {
             WH_ChangeSysState(9);
         }
     } else {
-        st = arg->state;
-        if (st == 8) {
-        } else if (st == 7) {
-            if (data_ov003_020b22e0.cb != NULL) {
-                data_ov003_020b22e0.cb(data_ov003_020aa494);
+        state = result->state;
+        if (state == 8) {
+        } else if (state == 7) {
+            if (gWhWork.debugPrint != NULL) {
+                ((void (*)(const void *, ...)) gWhWork.debugPrint)(sMsgConnectToParent);
             }
             WH_ChangeSysState(4);
             if (WH_StateInStartChildMP() == 0) {
-                if (data_ov003_020b22e0.cb != NULL) {
-                    data_ov003_020b22e0.cb(data_ov003_020aa4a8);
+                if (gWhWork.debugPrint != NULL) {
+                    ((void (*)(const void *, ...)) gWhWork.debugPrint)(sMsgStartChildMpFailed);
                 }
                 WH_ChangeSysState(3);
             } else {
-                data_ov003_020b22e0.sa = arg->v;
+                gWhWork.myAid = result->aid;
             }
-        } else if (st == 6) {
-        } else if (st == 9) {
-            if (data_ov003_020b22e0.cb != NULL) {
-                data_ov003_020b22e0.cb(data_ov003_020aa4c8);
+        } else if (state == 6) {
+        } else if (state == 9) {
+            if (gWhWork.debugPrint != NULL) {
+                ((void (*)(const void *, ...)) gWhWork.debugPrint)(sMsgDisconnectedFromParent);
             }
             WH_SetError(0x14);
             WH_ChangeSysState(9);
-        } else if (st == 26) {
+        } else if (state == 26) {
         } else {
-            if (data_ov003_020b22e0.cb != NULL) {
-                data_ov003_020b22e0.cb(data_ov003_020aa4e4, arg->state, WH_GetWMStateCodeName(arg->state));
+            if (gWhWork.debugPrint != NULL) {
+                ((void (*)(const void *, ...)) gWhWork.debugPrint)(sFmtUnknownState, result->state,
+                                                                   WH_GetWMStateCodeName(result->state));
             }
             WH_ChangeSysState(9);
         }

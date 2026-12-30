@@ -1,68 +1,51 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
 typedef struct {
     u32 p0 : 8;
-    u32 t : 3;
+    u32 dir : 3;
     u32 p1 : 21;
-} T0;
+} IconUnitFlags;
 typedef struct {
     u32 p0 : 23;
-    u32 k : 4;
+    u32 nation : 4;
     u32 p1 : 2;
-    u32 b29 : 1;
+    u32 isShip : 1;
     u32 p2 : 2;
-} F8;
+} IconUnitNation;
 typedef struct {
-    u16 b0 : 1;
+    u16 isEnemy : 1;
     u16 p0 : 15;
-} H2C;
+} IconUnitSide;
 typedef struct {
-    u32 p0 : 10;
-    u32 v : 4;
-    u32 p1 : 18;
-} UT;
-typedef struct {
-    T0 w0;
+    IconUnitFlags flags;
     u8 pad0[4];
-    F8 f8;
+    IconUnitNation flags8;
     u8 pad1[0x2c - 0xc];
-    H2C h2c;
+    IconUnitSide side;
     u8 pad2[0x39 - 0x2e];
-    u8 b39;
+    u8 animNo;
     u8 pad3[0x80 - 0x3a];
-    u8 b80;
+    u8 unk_80;
     u8 pad4[0xd8 - 0x81];
-    u16 hd8;
+    u16 statusNo;
     u8 pad5[0xec - 0xda];
-    UT *unit;
-} O;
-typedef struct {
-    u8 pad[0x10];
-    u16 h10;
-    u16 h12;
-    u8 pad2[0x34 - 0x14];
-} E;
-typedef struct {
-    u8 pad[0x24];
-    E *e;
-} G;
+    UnitParamView *param;
+} IconUnit;
 
-extern u16 data_ov003_020a7bac[];
-extern G *data_0203673c;
+extern u16 sAreaMapIconTable[];
 
 s32 _s32_div_f(s32, s32);
 
-s32 GetAreaMapIcon(O *o) {
-    s32 icon, pct;
-    u32 k;
-    E *e;
-    s32 idx;
+s32 GetAreaMapIcon(IconUnit *unit) {
+    s32 icon, hpRatio;
+    u32 nation;
 
-    icon = data_ov003_020a7bac[o->b39];
-    k    = o->f8.k;
-    if (k >= 4) {
-        switch (k) {
+    icon   = sAreaMapIconTable[unit->animNo];
+    nation = unit->flags8.nation;
+    if (nation >= 4) {
+        switch (nation) {
             case 4:
                 icon = 0x2b;
                 break;
@@ -80,68 +63,68 @@ s32 GetAreaMapIcon(O *o) {
                 break;
         }
     } else {
-        if (o->f8.b29) {
+        if (unit->flags8.isShip) {
             if (icon != 0x13) {
-                if (o->w0.t == 2) {
+                if (unit->flags.dir == 2) {
                     icon = 0x18;
-                } else if (o->w0.t == 6) {
+                } else if (unit->flags.dir == 6) {
                     icon = 0x16;
                 } else {
-                    if (o->w0.t < 2 || o->w0.t > 6) {
+                    if (unit->flags.dir < 2 || unit->flags.dir > 6) {
                         icon = 0x17;
                     } else {
                         icon = 0x15;
                     }
                 }
 
-                pct = _s32_div_f(data_0203673c->e[o->hd8].h10 * 100, data_0203673c->e[o->hd8].h12);
-                if (pct < 0x51) {
-                    if (pct >= 0x33) {
+                hpRatio = _s32_div_f(gGameData->units[unit->statusNo].hp * 100, gGameData->units[unit->statusNo].maxHp);
+                if (hpRatio < 0x51) {
+                    if (hpRatio >= 0x33) {
                         icon += 4;
-                    } else if (pct >= 0x15) {
+                    } else if (hpRatio >= 0x15) {
                         icon += 8;
                     } else {
                         icon += 12;
                     }
                 }
-                if (k & 2) {
+                if (nation & 2) {
                     icon += 0x2f;
-                } else if (o->h2c.b0) {
+                } else if (unit->side.isEnemy) {
                     icon += 0x1b;
                 }
             }
         } else {
             if (icon == 1) {
-                if (o->w0.t == 2) {
+                if (unit->flags.dir == 2) {
                     icon = 4;
-                } else if (o->w0.t == 6) {
+                } else if (unit->flags.dir == 6) {
                     icon = 2;
-                } else if (o->w0.t == 0) {
+                } else if (unit->flags.dir == 0) {
                     icon = 3;
-                } else if (o->w0.t == 4) {
+                } else if (unit->flags.dir == 4) {
                     icon = 1;
                 } else {
-                    icon = o->b80;
+                    icon = unit->unk_80;
                 }
             }
-            if (icon == 0 && o->unit->v == 5) {
+            if (icon == 0 && unit->param->type == 5) {
                 icon = 6;
-                if (k & 2) {
+                if (nation & 2) {
                     icon = 0x14;
-                } else if (o->h2c.b0) {
+                } else if (unit->side.isEnemy) {
                     icon = 0xd;
                 }
-            } else if (icon == 0 && o->unit->v == 7) {
+            } else if (icon == 0 && unit->param->type == 7) {
                 icon = 0x2d;
-                if (k & 2) {
+                if (nation & 2) {
                     icon = 0x2f;
-                } else if (o->h2c.b0) {
+                } else if (unit->side.isEnemy) {
                     icon = 0x2e;
                 }
             } else {
-                if (k & 2) {
+                if (nation & 2) {
                     icon += 0xe;
-                } else if (o->h2c.b0) {
+                } else if (unit->side.isEnemy) {
                     icon += 7;
                 }
             }

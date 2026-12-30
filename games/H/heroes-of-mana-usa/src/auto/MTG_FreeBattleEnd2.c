@@ -1,15 +1,15 @@
 /* compiler: 2.0/sp1p5 -profile */
 #include "m2c.h"
 
-M2C_UNK Routine_FadeOutAll();                      /* extern */
-M2C_UNK SetScenarioNoForResult(s32);                   /* extern */
-M2C_UNK PutBtlResultForFree();                      /* extern */
-M2C_UNK MTG_BGM_FadeOutAndChange(M2C_UNK);               /* extern */
+s32 Routine_FadeOutAll();
+s32 SetScenarioNoForResult(s32);
+s32 PutBtlResultForFree();
+s32 MTG_BGM_FadeOutAndChange(s32);
 
-void MTG_FreeBattleEnd2(void *arg0) {
+void MTG_FreeBattleEnd2(void *scenarioNo) {
 
     Routine_FadeOutAll();
     MTG_BGM_FadeOutAndChange(0x25);
-    SetScenarioNoForResult(arg0);
+    SetScenarioNoForResult(scenarioNo);
     PutBtlResultForFree();
 }

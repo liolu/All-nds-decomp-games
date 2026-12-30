@@ -1,73 +1,73 @@
 #include "m2c.h"
 typedef struct {
     u8 c[4];
-} Col;
+} Color4;
 typedef struct {
     s32 v;
-} W;
+} Fx32;
 typedef struct {
-    s32 p0;
-    void *p4;
-    s32 w8;
-    void *cur;
-    s32 pos;
-    void *next;
-    u8 r;
-    u8 g;
-    u8 b;
-    u8 a;
-} P;
+    s32 unk_00;
+    void *data;
+    s32 frame;
+    void *key;
+    s32 keyFrame;
+    void *nextKey;
+    u8 red;
+    u8 green;
+    u8 blue;
+    u8 alpha;
+} ColorCurvePlayer;
 extern s32 KeyingColorKey_GetDuration(void *);
 extern void *KeyingColorCurveData_GetNextKey(void *, void *);
-extern void Fx32_DivTo(W *, s32 *, s32);
-extern void KeyingColorKey_GetColor(Col *, void *);
-extern s32 Math_LerpInt(s32, s32, W);
+extern void Fx32_DivTo(Fx32 *, s32 *, s32);
+extern void KeyingColorKey_GetColor(Color4 *, void *);
+extern s32 Math_LerpInt(s32, s32, Fx32);
 
-void KeyingColorCurvePlayer_Update(P *p) {
-    W t;
-    s32 u;
-    Col a0;
-    Col b0;
-    Col a1;
-    Col b1;
-    Col a2;
-    Col b2;
-    Col a3;
-    Col b3;
-    s32 r0;
-    s32 r1;
-    s32 r2;
-    s32 r3;
-    void *n;
-    p->w8  = p->w8 + 1;
-    p->pos = p->pos + 1;
-    if (p->pos >= KeyingColorKey_GetDuration(p->cur)) {
-        n = KeyingColorCurveData_GetNextKey(p->p4, p->cur);
-        if (n != 0) {
-            p->cur = n;
+void KeyingColorCurvePlayer_Update(ColorCurvePlayer *player) {
+    Fx32 ratio;
+    s32 elapsed;
+    Color4 fromR;
+    Color4 toR;
+    Color4 fromG;
+    Color4 toG;
+    Color4 fromB;
+    Color4 toB;
+    Color4 fromA;
+    Color4 toA;
+    s32 red0;
+    s32 green0;
+    s32 blue0;
+    s32 alpha0;
+    void *following;
+    player->frame += 1;
+    player->keyFrame += 1;
+    if (player->keyFrame >= KeyingColorKey_GetDuration(player->key)) {
+        following = KeyingColorCurveData_GetNextKey(player->data, player->key);
+        if (following != 0) {
+            player->key = following;
         }
-        p->pos  = 0;
-        p->next = KeyingColorCurveData_GetNextKey(p->p4, p->cur);
-        if (p->next == 0) {
-            p->next = p->cur;
+        player->keyFrame = 0;
+        player->nextKey  = KeyingColorCurveData_GetNextKey(player->data, player->key);
+        if (player->nextKey == 0) {
+            player->nextKey = player->key;
         }
     }
-    u = p->pos << 16;
-    Fx32_DivTo(&t, &u, KeyingColorKey_GetDuration(p->cur));
-    KeyingColorKey_GetColor(&a0, p->cur);
-    KeyingColorKey_GetColor(&b0, p->next);
-    r0 = Math_LerpInt(a0.c[0], b0.c[0], t);
-    KeyingColorKey_GetColor(&a1, p->cur);
-    KeyingColorKey_GetColor(&b1, p->next);
-    r1 = Math_LerpInt(a1.c[1], b1.c[1], t);
-    KeyingColorKey_GetColor(&a2, p->cur);
-    KeyingColorKey_GetColor(&b2, p->next);
-    r2 = Math_LerpInt(a2.c[2], b2.c[2], t);
-    KeyingColorKey_GetColor(&a3, p->cur);
-    KeyingColorKey_GetColor(&b3, p->next);
-    r3   = Math_LerpInt(a3.c[3], b3.c[3], t);
-    p->r = r0;
-    p->g = r1;
-    p->b = r2;
-    p->a = r3;
+    elapsed = player->keyFrame << 16;
+    Fx32_DivTo(&ratio, &elapsed, KeyingColorKey_GetDuration(player->key));
+    KeyingColorKey_GetColor(&fromR, player->key);
+    KeyingColorKey_GetColor(&toR, player->nextKey);
+    red0 = Math_LerpInt(fromR.c[0], toR.c[0], ratio);
+    KeyingColorKey_GetColor(&fromG, player->key);
+    KeyingColorKey_GetColor(&toG, player->nextKey);
+    green0 = Math_LerpInt(fromG.c[1], toG.c[1], ratio);
+    KeyingColorKey_GetColor(&fromB, player->key);
+    KeyingColorKey_GetColor(&toB, player->nextKey);
+    blue0 = Math_LerpInt(fromB.c[2], toB.c[2], ratio);
+    KeyingColorKey_GetColor(&fromA, player->key);
+    KeyingColorKey_GetColor(&toA, player->nextKey);
+    alpha0        = Math_LerpInt(fromA.c[3], toA.c[3], ratio);
+    player->red   = red0;
+    player->green = green0;
+    player->blue  = blue0;
+    player->alpha = alpha0;
 }

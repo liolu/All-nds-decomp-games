@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-s32 DWCi_Acc_IsDirty(void *arg0) {
-    if ((M2C_FIELD(arg0, s32 *, 0x20) & 1) == 1) {
+s32 DWCi_Acc_IsDirty(void *userData) {
+    if ((M2C_FIELD(userData, s32 *, 0x20) & 1) == 1) {
         return 1;
     }
     return 0;

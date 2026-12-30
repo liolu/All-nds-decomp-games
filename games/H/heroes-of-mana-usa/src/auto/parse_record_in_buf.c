@@ -15,7 +15,7 @@ typedef struct P {
     s32 w828;
     s32 w82c;
 } P;
-extern void (*data_ov123_020df1f0)(u8 *);
+extern void (*sCpsFree)(u8 *);
 s32 make_plaintext(P *, u8 *);
 void client_hello(P *, u8 *);
 void rcv_client_key_exchange(P *, u8 *);
@@ -32,7 +32,7 @@ void parse_record_in_buf(P *p, u8 *q) {
     s32 k;
     s32 sub;
     if (p->state == 9) {
-        data_ov123_020df1f0(q);
+        sCpsFree(q);
         return;
     }
     len = (q[3] << 8) + q[4] + 5;
@@ -104,5 +104,5 @@ void parse_record_in_buf(P *p, u8 *q) {
             p->state = 9;
             break;
     }
-    data_ov123_020df1f0(q);
+    sCpsFree(q);
 }

@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-extern M2C_UNK data_ov004_020c8734;
+extern M2C_UNK sCameraResetEventDataClassName;
 
-M2C_UNK *CameraResetEventDataClass_GetName(void) {
-    return &data_ov004_020c8734;
+s32 *CameraResetEventDataClass_GetName(void) {
+    return &sCameraResetEventDataClassName;
 }

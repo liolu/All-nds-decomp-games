@@ -1,18 +1,18 @@
 #include "m2c.h"
 
-M2C_UNK Option_RenderEventRowName(s32, M2C_UNK, M2C_UNK); /* extern */
+s32 Option_RenderEventRowName(s32, s32, s32);
 
-void Option_RedrawEventRowNames(s32 arg0, M2C_UNK arg1, M2C_UNK arg2) {
-    s32 temp_r4;
-    s32 var_r5;
+void Option_RedrawEventRowNames(s32 extraRows, s32 param2, s32 param3) {
+    s32 rowCount;
+    s32 row;
 
-    temp_r4 = arg0 + 0xB;
-    var_r5  = 0;
-    if (temp_r4 <= 0) {
+    rowCount = extraRows + 0xB;
+    row      = 0;
+    if (rowCount <= 0) {
         return;
     }
     do {
-        Option_RenderEventRowName(var_r5, arg1, arg2);
-        var_r5 += 1;
-    } while (var_r5 < temp_r4);
+        Option_RenderEventRowName(row, param2, param3);
+        row += 1;
+    } while (row < rowCount);
 }

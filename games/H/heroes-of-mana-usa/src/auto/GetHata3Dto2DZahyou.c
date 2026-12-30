@@ -1,24 +1,19 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
+#include "m2c.h"
 typedef struct {
     int x;
     int y;
     int z;
-} V;
-typedef struct {
-    unsigned char pad[0x27c];
-    int x;
-    int y;
-    int z;
-} G;
-extern G *data_ov000_02051548;
-extern void objZahyou2ScreenZahyou(V *);
-void GetHata3Dto2DZahyou(int *ox, int *oy) {
-    V v;
-    G *g = data_ov000_02051548;
-    v.x  = g->x;
-    v.y  = g->y;
-    v.z  = g->z;
-    objZahyou2ScreenZahyou(&v);
-    *ox = v.x;
-    *oy = v.y;
+} VecPos;
+extern void objZahyou2ScreenZahyou(VecPos *);
+void GetHata3Dto2DZahyou(int *screenX, int *screenY) {
+    VecPos pos;
+    BattleState *battle = gBattle;
+    pos.x               = battle->flagPosX;
+    pos.y               = battle->flagPosY;
+    pos.z               = battle->flagPosZ;
+    objZahyou2ScreenZahyou(&pos);
+    *screenX = pos.x;
+    *screenY = pos.y;
 }

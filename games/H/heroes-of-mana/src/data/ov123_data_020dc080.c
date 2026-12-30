@@ -1,4 +1,4 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-char data_ov123_020dc080[8] = "unitcd";
+char kDwcUnitcd[8] = "unitcd";

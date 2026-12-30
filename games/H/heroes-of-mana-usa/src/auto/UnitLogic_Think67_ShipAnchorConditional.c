@@ -1,45 +1,9 @@
+#include "game_state.h"
 #include "m2c.h"
 
-typedef struct {
-    u8 pad[0x10];
-    u16 a;
-    u16 b;
-} Sub;
-
-typedef struct {
-    u8 pad[0xa8];
-    u16 lo : 14;
-    u16 mode : 2;
-    u8 pad2[0x3e];
-    Sub *sub;
-} Unit;
-
-typedef struct {
-    u8 pad[0x8c];
-    u32 flags;
-} Glob;
-
-typedef struct {
-    u8 pad[0x28];
-    u8 *p28;
-} Ctx;
-
-typedef struct {
-    u8 pad[0x10];
-    u16 hp;
-} Rec;
-
-typedef struct {
-    Rec *p;
-    u8 pad[268];
-} Ent;
-
-extern Glob *data_ov000_02051548;
-extern Ctx *data_0203673c;
-extern Ent data_ov003_020b0dd8[];
 s32 _s32_div_f(s32, s32);
 void SetDestination(Unit *, s32, s32);
-s32 GetNowUnitKazu(u8 *);
+s32 GetNowUnitKazu(Nation *);
 void ReOrderOrderUnit(Unit *);
 s32 GetAooNoFromCharNo(s32);
 s32 GetGaiaTrentFromShip(Unit *);
@@ -48,47 +12,47 @@ s32 GetHookAooNo(Unit *, s32, s32, s32);
 s32 checkHookStatus(s32);
 void changeOccWithKihon(s32, Unit *, s32, s32);
 
-void UnitLogic_Think67_ShipAnchorConditional(Unit *unit) {
-    u8 *c;
-    s32 h;
-    s32 t;
+void UnitLogic_Think67_ShipAnchorConditional(Unit *ship) {
+    Nation *nations;
+    s32 hookUnit;
+    s32 target;
 
-    c = data_0203673c->p28;
-    if ((data_ov000_02051548->flags & 2) == 2) {
-        SetDestination(unit, 0, 39);
+    nations = gGameData->nations;
+    if ((gBattle->scriptFlags & 2) == 2) {
+        SetDestination(ship, 0, 39);
         return;
     }
-    if (unit->mode == 2) {
-        if (_s32_div_f(unit->sub->a * 100, unit->sub->b) <= 50) {
-            if (GetNowUnitKazu(c + 0x2d0) < 20) {
-                ReOrderOrderUnit(unit);
+    if (ship->anchorState == 2) {
+        if (_s32_div_f(ship->status->hp * 100, ship->status->maxHp) <= 50) {
+            if (GetNowUnitKazu(&nations[1]) < 20) {
+                ReOrderOrderUnit(ship);
                 return;
             }
         } else if (GetAooNoFromCharNo(29) != -1) {
-            ReOrderOrderUnit(unit);
+            ReOrderOrderUnit(ship);
             return;
         }
-        t = GetGaiaTrentFromShip(unit);
-        if (t == -1) {
+        target = GetGaiaTrentFromShip(ship);
+        if (target == -1) {
             return;
         }
-        if (data_ov003_020b0dd8[t].p->hp >= 5) {
-            ReOrderOrderUnit(unit);
+        if (gUnitStatusPtrs[target].status->hp >= 5) {
+            ReOrderOrderUnit(ship);
             return;
         }
     }
-    researchHookObj(unit);
-    h = GetHookAooNo(unit, 0, 0, 1);
-    if (h == -1 || checkHookStatus(h) != -1) {
-        h = GetHookAooNo(unit, 0, 0, 2);
+    researchHookObj(ship);
+    hookUnit = GetHookAooNo(ship, 0, 0, 1);
+    if (hookUnit == -1 || checkHookStatus(hookUnit) != -1) {
+        hookUnit = GetHookAooNo(ship, 0, 0, 2);
     }
-    if (h == -1 || checkHookStatus(h) != -1) {
-        h = GetHookAooNo(unit, 0, 0, 3);
+    if (hookUnit == -1 || checkHookStatus(hookUnit) != -1) {
+        hookUnit = GetHookAooNo(ship, 0, 0, 3);
     }
-    if (h == -1) {
+    if (hookUnit == -1) {
         return;
     }
-    if (checkHookStatus(h) == -1) {
-        changeOccWithKihon(2, unit, h, 0);
+    if (checkHookStatus(hookUnit) == -1) {
+        changeOccWithKihon(2, ship, hookUnit, 0);
     }
 }

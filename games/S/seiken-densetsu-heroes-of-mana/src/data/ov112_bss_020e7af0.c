@@ -2,4 +2,4 @@
 #include "m2c.h"
 
 u32 data_ov112_020e7af0[3];
-u32 data_ov112_020e7afc[258];
+u32 sSallyList[258];

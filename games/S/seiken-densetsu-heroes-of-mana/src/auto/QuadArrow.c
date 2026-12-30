@@ -1,17 +1,18 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "hwregs.h"
 #include "m2c.h"
 
-extern s16 data_ov003_020a5aa4[42]; // 14 vertices, x y z
+extern s16 sArrowVtxTable[42]; // 14 vertices, x y z
 
 // Send one vertex to the geometry engine (VTX_16: x and y in the first word, z in the second)
 static inline void PutVtx16(s16 x, s16 y, s16 z) {
-    *(volatile u32 *) 0x0400048C = (u16) x | ((u16) y << 16);
-    *(volatile u32 *) 0x0400048C = (u16) z;
+    *(volatile u32 *) REG_VTX_16_ADDR = (u16) x | ((u16) y << 16);
+    *(volatile u32 *) REG_VTX_16_ADDR = (u16) z;
 }
 
-void QuadArrow(int a, int b, int c, int d) {
-    PutVtx16(data_ov003_020a5aa4[a * 3], data_ov003_020a5aa4[a * 3 + 1], data_ov003_020a5aa4[a * 3 + 2]);
-    PutVtx16(data_ov003_020a5aa4[b * 3], data_ov003_020a5aa4[b * 3 + 1], data_ov003_020a5aa4[b * 3 + 2]);
-    PutVtx16(data_ov003_020a5aa4[c * 3], data_ov003_020a5aa4[c * 3 + 1], data_ov003_020a5aa4[c * 3 + 2]);
-    PutVtx16(data_ov003_020a5aa4[d * 3], data_ov003_020a5aa4[d * 3 + 1], data_ov003_020a5aa4[d * 3 + 2]);
+void QuadArrow(int v0, int v1, int v2, int v3) {
+    PutVtx16(sArrowVtxTable[v0 * 3], sArrowVtxTable[v0 * 3 + 1], sArrowVtxTable[v0 * 3 + 2]);
+    PutVtx16(sArrowVtxTable[v1 * 3], sArrowVtxTable[v1 * 3 + 1], sArrowVtxTable[v1 * 3 + 2]);
+    PutVtx16(sArrowVtxTable[v2 * 3], sArrowVtxTable[v2 * 3 + 1], sArrowVtxTable[v2 * 3 + 2]);
+    PutVtx16(sArrowVtxTable[v3 * 3], sArrowVtxTable[v3 * 3 + 1], sArrowVtxTable[v3 * 3 + 2]);
 }

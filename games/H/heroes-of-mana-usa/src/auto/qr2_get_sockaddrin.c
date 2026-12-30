@@ -10,7 +10,7 @@ typedef struct {
     u8 pad[0xc];
     s32 **list;
 } H;
-extern char data_ov123_020db778[];
+extern char kBroadcastIpStr[];
 s32 inet_addr(char *);
 s32 strcmp(char *, char *);
 H *SOC_GetHostByName(char *);
@@ -25,7 +25,7 @@ s32 qr2_get_sockaddrin(char *host, s32 port0, SA *sa, H **out) {
         sa->addr = inet_addr(host);
     }
     if (sa->addr == -1) {
-        if (strcmp(host, data_ov123_020db778) != 0) {
+        if (strcmp(host, kBroadcastIpStr) != 0) {
             h = SOC_GetHostByName(host);
             if (h == 0) {
                 return 0;

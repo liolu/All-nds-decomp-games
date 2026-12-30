@@ -1,20 +1,21 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
 
-M2C_UNK deleteObjCharDataInVBlank();                      /* extern */
-M2C_UNK ObjWorkInitialize();                      /* extern */
-M2C_UNK KihonPalTrans();                      /* extern */
-M2C_UNK IconPalTrans();                      /* extern */
-M2C_UNK MesPalTransToObjPal();                      /* extern */
-M2C_UNK DeleteNoAnimeObj(s32);                   /* extern */
-extern void *data_ov000_0205154c;
+s32 deleteObjCharDataInVBlank();
+s32 ObjWorkInitialize();
+s32 KihonPalTrans();
+s32 IconPalTrans();
+s32 MesPalTransToObjPal();
+s32 DeleteNoAnimeObj(s32);
+extern DisplayWork *gDisplay;
 
-void InitObjectETC(M2C_UNK arg0) {
-    DeleteNoAnimeObj(arg0);
+void InitObjectETC(s32 unused) {
+    DeleteNoAnimeObj(unused);
     deleteObjCharDataInVBlank();
     ObjWorkInitialize();
-    M2C_FIELD(data_ov000_0205154c, s32 *, 0x158) = (s32) ((M2C_FIELD(data_ov000_0205154c, s32 *, 0x158) & ~1) | 1);
-    M2C_FIELD(data_ov000_0205154c, s32 *, 0x608) = (s32) ((M2C_FIELD(data_ov000_0205154c, s32 *, 0x608) & ~1) | 1);
+    gDisplay->vram      = 1;
+    gDisplay->unk_608_0 = 1;
     KihonPalTrans();
     IconPalTrans();
     MesPalTransToObjPal();

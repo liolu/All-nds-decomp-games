@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-M2C_UNK DWC_Free();                      /* extern */
+s32 DWC_Free();
 
 void WifiSetup_DwcFree(void) {
     DWC_Free();

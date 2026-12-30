@@ -33,12 +33,12 @@ typedef struct {
     u8 unk_tail[8];
 } Ov115Scroll;
 
-extern Ov115Scroll data_ov115_020e8d04;
-extern u8 data_ov115_020e8d08[];
-extern Ov115Work data_ov115_020e9140;
+extern Ov115Scroll sOptionSaveDetailBase;
+extern u8 sOptionSaveScrollbar[];
+extern Ov115Work sOptionWork;
 extern u8 data_ov115_020e9150[];
 extern u8 data_ov115_020e9550[];
 extern Ov115ByteBf data_ov115_020e9998;
-extern s32 data_ov115_020e99c4[];
+extern s32 sOptionSaveSlotBlocks[];
 
 #endif

@@ -87,9 +87,9 @@ typedef struct {
     u32 rest : 27;
 } Sh;
 
-extern G *data_ov000_0204d468;
-extern Sh *data_ov109_020e54c0;
-extern Ent data_ov003_020acb90[];
+extern G *gBattle;
+extern Sh *gShipScreen;
+extern Ent gUnits[];
 
 s32 AikyoEffect_IsBlocking(u32);
 void *OS_AllocFromHeap(u32, s32, s32);
@@ -114,32 +114,32 @@ void GoAikyoEffect(void) {
     s32 k;
     Ent *e;
 
-    if (data_ov000_0204d468->b7 == 0) {
-        save                     = data_ov000_0204d468->b18;
-        data_ov000_0204d468->b18 = 1;
-        data_ov000_0204d468->b7  = 1;
-        n                        = data_ov000_0204d468->head;
-        pp                       = &data_ov000_0204d468->head;
+    if (gBattle->b7 == 0) {
+        save         = gBattle->b18;
+        gBattle->b18 = 1;
+        gBattle->b7  = 1;
+        n            = gBattle->head;
+        pp           = &gBattle->head;
         for (; n != 0; n = *pp) {
             r6 = 0;
-            if (data_ov000_0204d468->b17 != 0 && (n->s4 < 0xBC || n->s4 > 0xC2)) {
+            if (gBattle->b17 != 0 && (n->s4 < 0xBC || n->s4 > 0xC2)) {
                 pp = &n->next;
                 continue;
             }
             if (AikyoEffect_IsBlocking(n->id) == 1) {
-                if (data_ov000_0204d468->b13 != 0) {
-                    data_ov109_020e54c0->st = 0xF;
+                if (gBattle->b13 != 0) {
+                    gShipScreen->st = 0xF;
                     break;
                 }
-                if (data_ov000_0204d468->b15 != 0) {
+                if (gBattle->b15 != 0) {
                     break;
                 }
                 r6 = 1;
-                if (data_ov000_0204d468->w1D0 != 0) {
-                    data_ov000_0204d468->w1D0 = 0;
-                    data_ov000_0204d468->w1CC = 0;
-                    if (data_ov000_0204d468->f9 == 2 || data_ov000_0204d468->f15 == 3) {
-                        data_ov000_0204d468->f15 = 2;
+                if (gBattle->w1D0 != 0) {
+                    gBattle->w1D0 = 0;
+                    gBattle->w1CC = 0;
+                    if (gBattle->f9 == 2 || gBattle->f15 == 3) {
+                        gBattle->f15 = 2;
                     }
                 }
             }
@@ -153,7 +153,7 @@ void GoAikyoEffect(void) {
                     buf = 0;
                 }
                 if (n->sub < 0x42) {
-                    e = &data_ov003_020acb90[n->sub];
+                    e = &gUnits[n->sub];
                     if (e->b0 != 0 && e->p != 0 && e->p->b23 == 0 && e->b29 == 0) {
                         e->b2 = 1;
                     }
@@ -177,18 +177,18 @@ void GoAikyoEffect(void) {
                     OS_FreeToHeap(0, -1, buf);
                 }
                 if (r6 == 1) {
-                    if (data_ov000_0204d468->lo != 0) {
-                        BGM_Change(data_ov000_0204d468->lo);
-                        data_ov000_0204d468->lo = 0;
+                    if (gBattle->lo != 0) {
+                        BGM_Change(gBattle->lo);
+                        gBattle->lo = 0;
                     }
                     if (n->s4 >= 0xBC && n->s4 <= 0xC2) {
-                        data_ov000_0204d468->b17 = 0;
+                        gBattle->b17 = 0;
                         ResetUnitSelect();
                         FadeInScreen(2);
-                        data_ov000_0204d468->f6 = 0;
-                        PutIconInit(data_ov000_0204d468->h7AC != 0 ? 1 : 0, 0);
-                        data_ov000_0204d468->f15 = 2;
-                        data_ov000_0204d468->f27 = 0;
+                        gBattle->f6 = 0;
+                        PutIconInit(gBattle->h7AC != 0 ? 1 : 0, 0);
+                        gBattle->f15 = 2;
+                        gBattle->f27 = 0;
                     }
                     if (n->s4 != 0) {
                         if (n->b26 != 0) {
@@ -210,7 +210,7 @@ void GoAikyoEffect(void) {
             }
             pp = &(*pp)->next;
         }
-        data_ov000_0204d468->b18 = save;
-        data_ov000_0204d468->b7  = 0;
+        gBattle->b18 = save;
+        gBattle->b7  = 0;
     }
 }

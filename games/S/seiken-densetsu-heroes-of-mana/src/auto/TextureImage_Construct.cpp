@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-struct O {
+struct TextureImage {
     virtual void f0();
     virtual void f1();
     virtual void f2();
@@ -8,59 +8,59 @@ struct O {
     virtual void f4();
     virtual void f5();
     virtual void f6();
-    virtual s32 f7();
-    virtual s32 f8();
+    virtual s32 GetFormat();
+    virtual s32 GetWidth();
     virtual void f9();
-    virtual s32 f10();
+    virtual s32 GetHeight();
     virtual void f11();
     virtual void f12();
     virtual void f13();
-    virtual s32 f14();
-    virtual s32 f15();
-    virtual s32 f16();
-    virtual s32 f17();
-    virtual s32 f18();
-    s32 a4, a8, ac, a10, a14;
-    u8 b18;
+    virtual s32 IsRepeatS();
+    virtual s32 IsRepeatT();
+    virtual s32 IsFlipS();
+    virtual s32 IsFlipT();
+    virtual s32 IsColor0Transparent();
+    s32 format, roundedWidth, log2Width, roundedHeight, log2Height;
+    u8 flags;
     char pad[3];
-    s32 a1c, a20, a24, a28, a2c, a30, a34, a38;
+    s32 vramAddr, byteSize, gxFormat, gxSizeS, gxSizeT, repeatBits, flipBits, color0Bit;
 };
 extern "C" {
-extern char data_ov004_020c9474[];
+extern char gTextureImageVtable[];
 s32 Texture_RoundUpWidth(s32);
-s32 Texture_WidthToLog2(O *, s32);
+s32 Texture_WidthToLog2(TextureImage *, s32);
 s32 Texture_RoundUpHeight(s32);
-s32 Texture_HeightToLog2(O *, s32);
-s32 Texture_CalcByteSize(O *, s32, s32, s32);
+s32 Texture_HeightToLog2(TextureImage *, s32);
+s32 Texture_CalcByteSize(TextureImage *, s32, s32, s32);
 s32 TextureMemory_GetInstancePtr(void);
 s32 TextureMemory_AllocImageArea(s32, s32);
-s32 TextureImage_FormatToGxFormat(O *, s32);
-s32 Texture_WidthToGxSizeS(O *, s32);
-s32 Texture_HeightToGxSizeT(O *, s32);
-s32 TextureImage_MakeRepeatBits(O *, s32, s32);
-s32 TextureImage_MakeFlipBits(O *, s32, s32);
-s32 TextureImage_MakeColor0Bit(O *, s32);
-O *TextureImage_Construct(O *o, s32 a1, s32 a2, s32 a3);
+s32 TextureImage_FormatToGxFormat(TextureImage *, s32);
+s32 Texture_WidthToGxSizeS(TextureImage *, s32);
+s32 Texture_HeightToGxSizeT(TextureImage *, s32);
+s32 TextureImage_MakeRepeatBits(TextureImage *, s32, s32);
+s32 TextureImage_MakeFlipBits(TextureImage *, s32, s32);
+s32 TextureImage_MakeColor0Bit(TextureImage *, s32);
+TextureImage *TextureImage_Construct(TextureImage *image, s32 format, s32 width, s32 height);
 }
 
-O *TextureImage_Construct(O *o, s32 a1, s32 a2, s32 a3) {
-    s32 t;
-    *(char **) o = data_ov004_020c9474;
-    o->a4        = a1;
-    o->a8        = Texture_RoundUpWidth(a2);
-    o->ac        = Texture_WidthToLog2(o, a2);
-    o->a10       = Texture_RoundUpHeight(a3);
-    o->a14       = Texture_HeightToLog2(o, a3);
-    o->b18       = 0;
-    o->a20       = Texture_CalcByteSize(o, a1, o->a8, o->a10);
-    o->a1c       = TextureMemory_AllocImageArea(TextureMemory_GetInstancePtr(), o->a20);
-    o->a24       = TextureImage_FormatToGxFormat(o, o->f7());
-    o->a28       = Texture_WidthToGxSizeS(o, o->f8());
-    o->a2c       = Texture_HeightToGxSizeT(o, o->f10());
-    t            = o->f14();
-    o->a30       = TextureImage_MakeRepeatBits(o, t, o->f15());
-    t            = o->f16();
-    o->a34       = TextureImage_MakeFlipBits(o, t, o->f17());
-    o->a38       = TextureImage_MakeColor0Bit(o, o->f18());
-    return o;
+TextureImage *TextureImage_Construct(TextureImage *image, s32 format, s32 width, s32 height) {
+    s32 s;
+    *(char **) image     = gTextureImageVtable;
+    image->format        = format;
+    image->roundedWidth  = Texture_RoundUpWidth(width);
+    image->log2Width     = Texture_WidthToLog2(image, width);
+    image->roundedHeight = Texture_RoundUpHeight(height);
+    image->log2Height    = Texture_HeightToLog2(image, height);
+    image->flags         = 0;
+    image->byteSize      = Texture_CalcByteSize(image, format, image->roundedWidth, image->roundedHeight);
+    image->vramAddr      = TextureMemory_AllocImageArea(TextureMemory_GetInstancePtr(), image->byteSize);
+    image->gxFormat      = TextureImage_FormatToGxFormat(image, image->GetFormat());
+    image->gxSizeS       = Texture_WidthToGxSizeS(image, image->GetWidth());
+    image->gxSizeT       = Texture_HeightToGxSizeT(image, image->GetHeight());
+    s                    = image->IsRepeatS();
+    image->repeatBits    = TextureImage_MakeRepeatBits(image, s, image->IsRepeatT());
+    s                    = image->IsFlipS();
+    image->flipBits      = TextureImage_MakeFlipBits(image, s, image->IsFlipT());
+    image->color0Bit     = TextureImage_MakeColor0Bit(image, image->IsColor0Transparent());
+    return image;
 }

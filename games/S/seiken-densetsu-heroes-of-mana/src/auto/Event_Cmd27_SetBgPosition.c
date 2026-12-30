@@ -1,27 +1,27 @@
 #include "m2c.h"
-typedef struct {
+typedef struct BgPosition {
     s32 x;
     s32 y;
-    u8 pad[0x1c];
-} E;
+    u8 unk_8[0x1c];
+} BgPosition;
 s32 Event_ReadOperandValue(s32);
-extern E data_ov119_020ecacc[];
-extern u8 *data_ov119_020edb88;
+extern BgPosition sEventBgPositions[];
+extern u8 *sEventRunState;
 void Event_Cmd27_SetBgPosition(void) {
-    s32 i                    = Event_ReadOperandValue(1);
-    data_ov119_020ecacc[i].x = Event_ReadOperandValue(3);
-    data_ov119_020ecacc[i].y = Event_ReadOperandValue(5);
-    if (data_ov119_020ecacc[i].x >= 0x100) {
-        data_ov119_020ecacc[i].x = 0x100;
+    s32 bgNo                  = Event_ReadOperandValue(1);
+    sEventBgPositions[bgNo].x = Event_ReadOperandValue(3);
+    sEventBgPositions[bgNo].y = Event_ReadOperandValue(5);
+    if (sEventBgPositions[bgNo].x >= 0x100) {
+        sEventBgPositions[bgNo].x = 0x100;
     }
-    if (data_ov119_020ecacc[i].x < 0) {
-        data_ov119_020ecacc[i].x = 0;
+    if (sEventBgPositions[bgNo].x < 0) {
+        sEventBgPositions[bgNo].x = 0;
     }
-    if (data_ov119_020ecacc[i].y >= 0xC0) {
-        data_ov119_020ecacc[i].y = 0xC0;
+    if (sEventBgPositions[bgNo].y >= 0xC0) {
+        sEventBgPositions[bgNo].y = 0xC0;
     }
-    if (data_ov119_020ecacc[i].y < 0) {
-        data_ov119_020ecacc[i].y = 0;
+    if (sEventBgPositions[bgNo].y < 0) {
+        sEventBgPositions[bgNo].y = 0;
     }
-    *(u16 *) (data_ov119_020edb88 + 0x4F8) += 7;
+    *(u16 *) (sEventRunState + 0x4F8) += 7;
 }

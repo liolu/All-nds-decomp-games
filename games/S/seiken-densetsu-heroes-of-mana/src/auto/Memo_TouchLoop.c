@@ -105,13 +105,13 @@ typedef struct {
     u32 v : 8;
     u32 rest : 22;
 } T_data_ov117_020ec010;
-extern void *data_02038538;
-extern s32 data_ov117_020ebfc4;
-extern T_data_ov117_020ebfc8 data_ov117_020ebfc8;
-extern M2C_UNK data_ov117_020ebfcc;
-extern T_data_ov117_020ebfe0 data_ov117_020ebfe0;
-extern T_data_ov117_020ebff8 data_ov117_020ebff8;
-extern T_data_ov117_020ec010 data_ov117_020ec010;
+extern void *gGameData;
+extern s32 sMemoMissionRecords;
+extern T_data_ov117_020ebfc8 sMemoDescriptionPage;
+extern M2C_UNK sMemoDescriptionScroll;
+extern T_data_ov117_020ebfe0 sMemoRankPage;
+extern T_data_ov117_020ebff8 sMemoTopicText;
+extern T_data_ov117_020ec010 sMemoMonsterView;
 typedef struct {
     u16 b0 : 1;
     u16 b1 : 1;
@@ -147,20 +147,20 @@ typedef struct {
     u8 pf0e[6];
     u32 sel;
 } T_ar2;
-extern T_fc4 data_ov117_020ec0a4;
-extern M2C_UNK data_ov117_020ec1b0;
-extern T_data_ov117_020ec1c8 data_ov117_020ec1c8;
-extern T_data_ov117_020ec3f0 data_ov117_020ec3f0;
-extern T_ar1 data_ov117_020ec7f8;
-extern T_data_ov117_020ecdf8 data_ov117_020ecdf8;
-extern M2C_UNK data_ov117_020ece44;
-extern T_ar1 data_ov117_020ece5c;
-extern T_data_ov117_020ed45c data_ov117_020ed45c;
-extern M2C_UNK data_ov117_020ed4a8;
-extern T_data_ov117_020ed4c0 data_ov117_020ed4c0;
-extern T_ar2 data_ov117_020edf70;
-extern T_data_ov117_020eee70 data_ov117_020eee70;
-extern u8 data_ov117_020eee7c[];
+extern T_fc4 sMemoMissionList;
+extern M2C_UNK sMemoMissionScroll;
+extern T_data_ov117_020ec1c8 sMemoCharacterView;
+extern T_data_ov117_020ec3f0 sMemoMissionPage;
+extern T_ar1 sMemoTopicList;
+extern T_data_ov117_020ecdf8 sMemoTopicPage;
+extern M2C_UNK sMemoTopicScroll;
+extern T_ar1 sMemoCharacterList;
+extern T_data_ov117_020ed45c sMemoCharacterPage;
+extern M2C_UNK sMemoCharacterScroll;
+extern T_data_ov117_020ed4c0 sMemoWork;
+extern T_ar2 sMemoMonsterList;
+extern T_data_ov117_020eee70 sMemoMonsterPage;
+extern u8 sMemoMonsterScroll[];
 
 typedef struct {
     u16 x;
@@ -169,71 +169,71 @@ typedef struct {
     u16 validity;
 } TPData;
 static inline void ResetSel(void) {
-    data_ov117_020ec0a4.sel   = (s32) ((data_ov117_020ec0a4.sel & ~0xFF) | 0x65);
-    data_ov117_020ebfc8.unk_C = (s32) ((data_ov117_020ebfc8.unk_C & ~0xFF) | 0x65);
-    data_ov117_020ebfe0.unk_8 = (s32) ((data_ov117_020ebfe0.unk_8 & ~0xFF) | 0x65);
-    data_ov117_020ece5c.sel   = (s32) ((data_ov117_020ece5c.sel & ~0xFF) | 0x65);
-    data_ov117_020ec1c8.unk_8 = (s32) ((data_ov117_020ec1c8.unk_8 & ~0xFF) | 0x65);
-    data_ov117_020ec7f8.sel   = (s32) ((data_ov117_020ec7f8.sel & ~0xFF) | 0x65);
-    data_ov117_020ebff8.unk_8 = (s32) ((data_ov117_020ebff8.unk_8 & ~0xFF) | 0x65);
-    data_ov117_020edf70.sel   = (s32) ((data_ov117_020edf70.sel & ~0xFF) | 0x65);
+    sMemoMissionList.sel       = (s32) ((sMemoMissionList.sel & ~0xFF) | 0x65);
+    sMemoDescriptionPage.unk_C = (s32) ((sMemoDescriptionPage.unk_C & ~0xFF) | 0x65);
+    sMemoRankPage.unk_8        = (s32) ((sMemoRankPage.unk_8 & ~0xFF) | 0x65);
+    sMemoCharacterList.sel     = (s32) ((sMemoCharacterList.sel & ~0xFF) | 0x65);
+    sMemoCharacterView.unk_8   = (s32) ((sMemoCharacterView.unk_8 & ~0xFF) | 0x65);
+    sMemoTopicList.sel         = (s32) ((sMemoTopicList.sel & ~0xFF) | 0x65);
+    sMemoTopicText.unk_8       = (s32) ((sMemoTopicText.unk_8 & ~0xFF) | 0x65);
+    sMemoMonsterList.sel       = (s32) ((sMemoMonsterList.sel & ~0xFF) | 0x65);
 }
 void Memo_TouchLoop(void) {
-    u8 calib[8];
+    u8 calibration[8];
     CellBF *cb;
     TPData tp;
-    s32 temp_r1_3;
-    s32 temp_r1_4;
-    s32 temp_r1_5;
-    s32 temp_r0_6;
-    s32 temp_r1;
-    s32 temp_r1_2;
-    s32 temp_r9;
-    s32 temp_r9_2;
-    s32 temp_r9_3;
-    s32 temp_r9_4;
-    s32 var_r5;
-    s32 var_r6;
-    s32 var_r7;
-    u16 temp_r0_2;
-    u16 temp_r0_4;
-    u32 temp_r0;
-    u32 temp_r0_3;
-    u32 temp_r0_5;
-    u32 temp_r8;
-    s32 temp_r9_5;
-    u8 temp_r0_7;
-    void *temp_r4;
-    void *temp_r8_2;
+    s32 characterIndex;
+    s32 topicIndex;
+    s32 monsterIndex;
+    s32 traitBits;
+    s32 missionIndex;
+    s32 missionIndex2;
+    s32 missionRow;
+    s32 characterRow;
+    s32 topicRow;
+    s32 monsterRow;
+    s32 repeatDelay;
+    s32 touchHeld;
+    s32 firstFrame;
+    u16 unused;
+    u16 unused3;
+    u32 button;
+    u32 unused2;
+    u32 unused4;
+    u32 monsterType;
+    s32 unitTypeTable;
+    u8 itemId;
+    void *monsterData;
+    void *monsterData2;
 
-    if (TP_GetUserInfo(calib) != 0) {
-        TP_SetCalibrateParam(calib);
+    if (TP_GetUserInfo(calibration) != 0) {
+        TP_SetCalibrateParam(calibration);
     }
-    var_r6 = 0;
-    var_r7 = 1;
-    var_r5 = 0x10;
+    touchHeld   = 0;
+    firstFrame  = 1;
+    repeatDelay = 0x10;
     for (;;) {
         Memo_UpdateFrame();
-        if (((u16) (((*(u16 *) 0x04000130 | *(u16 *) 0x027FFFA8) ^ 0x2FFF) & 0x2FFF) & 8) && (var_r7 == 0)) {
+        if (((u16) (((*(u16 *) 0x04000130 | *(u16 *) 0x027FFFA8) ^ 0x2FFF) & 0x2FFF) & 8) && (firstFrame == 0)) {
             Sound_PlaySe(0x66);
             return;
         }
-        var_r7 = 0;
+        firstFrame = 0;
         do {
             TP_RequestSamplingAsync();
         } while (TP_WaitCalibratedResult(&tp) != 0);
         if (tp.touch == 1) {
             if (tp.validity == 0) {
-                if (var_r6 == 0) {
-                    if (var_r5 > 0) {
-                        var_r6 = 1;
-                        var_r5 -= 1;
+                if (touchHeld == 0) {
+                    if (repeatDelay > 0) {
+                        touchHeld = 1;
+                        repeatDelay -= 1;
                     } else {
-                        var_r6 = 0;
+                        touchHeld = 0;
                     }
                     ResetSel();
-                    temp_r0 = Memo_HitTestButtons(tp.x, tp.y, 0, 0x65, data_ov117_020ed4c0.b24, data_ov117_020ed4c0.mode);
-                    switch (temp_r0) {
+                    button = Memo_HitTestButtons(tp.x, tp.y, 0, 0x65, sMemoWork.b24, sMemoWork.mode);
+                    switch (button) {
                         default:
                         case 0x5:
                         case 0x6:
@@ -242,91 +242,91 @@ void Memo_TouchLoop(void) {
                         case 0xB:
                         case 0xC:
                             Sound_PlaySe(0x68);
-                            var_r5                  = 0xFFFF;
-                            data_ov117_020ed4c0.b24 = (u32) data_ov117_020ed4c0.b24 + 1;
+                            repeatDelay   = 0xFFFF;
+                            sMemoWork.b24 = (u32) sMemoWork.b24 + 1;
                             break;
                         case 0x4:
-                            data_ov117_020ed4c0.top = 1;
+                            sMemoWork.top = 1;
                             Sound_PlaySe(0x89);
-                            if (Memo_WaitButtonRelease(temp_r0) != 0) {
+                            if (Memo_WaitButtonRelease(button) != 0) {
                                 return;
                             }
-                            data_ov117_020ed4c0.top = 0;
+                            sMemoWork.top = 0;
                             break;
                         case 0x0:
-                            if (data_ov117_020ed4c0.mode != 7) {
-                                var_r5 = 0xFFFF;
+                            if (sMemoWork.mode != 7) {
+                                repeatDelay = 0xFFFF;
                                 Sound_PlaySe(0x81);
-                                data_ov117_020ed4c0.mode = 0x7;
+                                sMemoWork.mode = 0x7;
                                 Memo_OpenCurrentPage();
                             }
                             break;
                         case 0x1:
-                            if (data_ov117_020ed4c0.mode != 8) {
-                                var_r5 = 0xFFFF;
+                            if (sMemoWork.mode != 8) {
+                                repeatDelay = 0xFFFF;
                                 Sound_PlaySe(0x81);
-                                data_ov117_020ed4c0.mode = 0x8;
+                                sMemoWork.mode = 0x8;
                                 Memo_OpenCurrentPage();
                             }
                             break;
                         case 0x2:
-                            if (data_ov117_020ed4c0.mode != 0x20) {
-                                var_r5 = 0xFFFF;
+                            if (sMemoWork.mode != 0x20) {
+                                repeatDelay = 0xFFFF;
                                 Sound_PlaySe(0x81);
-                                data_ov117_020ed4c0.mode = 0x20;
+                                sMemoWork.mode = 0x20;
                                 Memo_OpenCurrentPage();
                             }
                             break;
                         case 0x3:
-                            if (data_ov117_020ed4c0.mode != 0x80) {
-                                var_r5 = 0xFFFF;
+                            if (sMemoWork.mode != 0x80) {
+                                repeatDelay = 0xFFFF;
                                 Sound_PlaySe(0x81);
-                                data_ov117_020ed4c0.mode = 0x80;
+                                sMemoWork.mode = 0x80;
                                 Memo_OpenCurrentPage();
                             }
                             break;
                         case 0x8:
                         case 0x9:
                             Sound_PlaySe(0x88);
-                            data_ov117_020ec0a4.sel = (s32) ((data_ov117_020ec0a4.sel & ~0xFF) | (u8) temp_r0);
-                            if (Memo_ScrollOneStep(temp_r0, &data_ov117_020ec1b0) == 0) {
-                                var_r5 = 0xFFFF;
+                            sMemoMissionList.sel = (s32) ((sMemoMissionList.sel & ~0xFF) | (u8) button);
+                            if (Memo_ScrollOneStep(button, &sMemoMissionScroll) == 0) {
+                                repeatDelay = 0xFFFF;
                             }
                             break;
                         case 0xA:
-                            var_r5 = 0xFFFF;
-                            Memo_DragScrollbar(&tp, &data_ov117_020ec1b0);
+                            repeatDelay = 0xFFFF;
+                            Memo_DragScrollbar(&tp, &sMemoMissionScroll);
                             break;
                         case 0x13:
                         case 0x14:
-                            if (data_ov117_020ed4c0.mode == 1) {
+                            if (sMemoWork.mode == 1) {
                                 Sound_PlaySe(0x88);
-                                data_ov117_020ebfc8.unk_C = (s32) ((data_ov117_020ebfc8.unk_C & ~0xFF) | (u8) temp_r0);
-                                if (Memo_ScrollOneStep(temp_r0, &data_ov117_020ebfcc) == 0) {
-                                    var_r5 = 0xFFFF;
+                                sMemoDescriptionPage.unk_C = (s32) ((sMemoDescriptionPage.unk_C & ~0xFF) | (u8) button);
+                                if (Memo_ScrollOneStep(button, &sMemoDescriptionScroll) == 0) {
+                                    repeatDelay = 0xFFFF;
                                 }
                             }
                             break;
                         case 0x15:
-                            if (data_ov117_020ed4c0.mode == 1) {
-                                var_r5 = 0xFFFF;
-                                Memo_DragScrollbar(&tp, &data_ov117_020ebfcc);
+                            if (sMemoWork.mode == 1) {
+                                repeatDelay = 0xFFFF;
+                                Memo_DragScrollbar(&tp, &sMemoDescriptionScroll);
                             }
                             break;
                         case 0x26:
                         case 0x27:
-                            if (data_ov117_020ed4c0.mode == 4) {
+                            if (sMemoWork.mode == 4) {
                                 Sound_PlaySe(0x88);
-                                data_ov117_020ebfe0.unk_8 = (s32) ((data_ov117_020ebfe0.unk_8 & ~0xFF) | (u8) temp_r0);
-                                if (Memo_ScrollOneStep(temp_r0, &data_ov117_020ebfe0) == 0) {
-                                    var_r5 = 0xFFFF;
+                                sMemoRankPage.unk_8 = (s32) ((sMemoRankPage.unk_8 & ~0xFF) | (u8) button);
+                                if (Memo_ScrollOneStep(button, &sMemoRankPage) == 0) {
+                                    repeatDelay = 0xFFFF;
                                 }
                             }
                             break;
                         case 0x28:
-                            if (data_ov117_020ed4c0.mode == 4) {
-                                var_r5 = 0xFFFF;
-                                Memo_DragScrollbar(&tp, &data_ov117_020ebfe0);
+                            if (sMemoWork.mode == 4) {
+                                repeatDelay = 0xFFFF;
+                                Memo_DragScrollbar(&tp, &sMemoRankPage);
                             }
                             break;
                         case 0xD:
@@ -335,23 +335,22 @@ void Memo_TouchLoop(void) {
                         case 0x10:
                         case 0x11:
                         case 0x12:
-                            var_r5 = 0xFFFF;
-                            if (((u32) (*(u16 *) ((u8 *) &data_ov117_020ec0a4 +
-                                                  (((data_ov117_020ec0a4.base + temp_r0) - 0xD)) * 2)
+                            repeatDelay = 0xFFFF;
+                            if (((u32) (*(u16 *) ((u8 *) &sMemoMissionList + (((sMemoMissionList.base + button) - 0xD)) * 2)
                                         << 0x1E) >>
                                  0x1F) != 0) {
                                 Sound_PlaySe(0x66);
                                 Memo_ClearMissionMarks();
-                                temp_r9 = ((data_ov117_020ec0a4.base + temp_r0) - 0xD);
-                                *(u16 *) ((u8 *) &data_ov117_020ec0a4 + (temp_r9) * 2) =
-                                    *(u16 *) ((u8 *) &data_ov117_020ec0a4 + (temp_r9) * 2) | 4;
-                                data_ov117_020ed4c0.mode = 0x1;
-                                data_ov117_020ebfc8.unk_0 =
-                                    (s16) ((u32) (*(u16 *) ((u8 *) &data_ov117_020ec0a4 +
-                                                            (((data_ov117_020ec0a4.base + temp_r0) - 0xD)) * 2)
+                                missionRow = ((sMemoMissionList.base + button) - 0xD);
+                                *(u16 *) ((u8 *) &sMemoMissionList + (missionRow) * 2) =
+                                    *(u16 *) ((u8 *) &sMemoMissionList + (missionRow) * 2) | 4;
+                                sMemoWork.mode = 0x1;
+                                sMemoDescriptionPage.unk_0 =
+                                    (s16) ((u32) (*(u16 *) ((u8 *) &sMemoMissionList +
+                                                            (((sMemoMissionList.base + button) - 0xD)) * 2)
                                                   << 0x13) >>
                                            0x18);
-                                Memo_MarkMissionRead((data_ov117_020ec0a4.base + temp_r0) - 0xD);
+                                Memo_MarkMissionRead((sMemoMissionList.base + button) - 0xD);
                                 Memo_OpenCurrentPage();
                             }
                             break;
@@ -361,18 +360,17 @@ void Memo_TouchLoop(void) {
                         case 0x19:
                         case 0x1A:
                         case 0x1B:
-                            var_r5 = 0xFFFF;
-                            cb =
-                                (CellBF *) ((u8 *) &data_ov117_020ec0a4 + (((data_ov117_020ec0a4.base + temp_r0) - 0x16)) * 2);
+                            repeatDelay = 0xFFFF;
+                            cb = (CellBF *) ((u8 *) &sMemoMissionList + (((sMemoMissionList.base + button) - 0x16)) * 2);
                             if (cb->b1 && cb->id != 1 && cb->id != 0x65) {
                                 Sound_PlaySe(0x66);
                                 Memo_ClearMissionMarks();
-                                temp_r1 = ((data_ov117_020ec0a4.base + temp_r0) - 0x16);
-                                *(u16 *) ((u8 *) &data_ov117_020ec0a4 + (temp_r1) * 2) =
-                                    *(u16 *) ((u8 *) &data_ov117_020ec0a4 + (temp_r1) * 2) | 8;
-                                Memo_MarkMissionRead((data_ov117_020ec0a4.base + temp_r0) - 0x16);
-                                data_ov117_020ed4c0.mode  = 0x2;
-                                data_ov117_020ec3f0.unk_0 = (s16) ((data_ov117_020ec0a4.base + temp_r0) - 0x16);
+                                missionIndex = ((sMemoMissionList.base + button) - 0x16);
+                                *(u16 *) ((u8 *) &sMemoMissionList + (missionIndex) * 2) =
+                                    *(u16 *) ((u8 *) &sMemoMissionList + (missionIndex) * 2) | 8;
+                                Memo_MarkMissionRead((sMemoMissionList.base + button) - 0x16);
+                                sMemoWork.mode         = 0x2;
+                                sMemoMissionPage.unk_0 = (s16) ((sMemoMissionList.base + button) - 0x16);
                                 Memo_OpenCurrentPage();
                             }
                             break;
@@ -382,44 +380,43 @@ void Memo_TouchLoop(void) {
                         case 0x1F:
                         case 0x20:
                         case 0x21:
-                            var_r5 = 0xFFFF;
-                            cb =
-                                (CellBF *) ((u8 *) &data_ov117_020ec0a4 + (((data_ov117_020ec0a4.base + temp_r0) - 0x1C)) * 2);
+                            repeatDelay = 0xFFFF;
+                            cb = (CellBF *) ((u8 *) &sMemoMissionList + (((sMemoMissionList.base + button) - 0x1C)) * 2);
                             if (cb->b1 && cb->id != 1 && cb->id != 0x65) {
                                 Sound_PlaySe(0x66);
                                 Memo_ClearMissionMarks();
-                                temp_r1_2 = ((data_ov117_020ec0a4.base + temp_r0) - 0x1C);
-                                *(u16 *) ((u8 *) &data_ov117_020ec0a4 + (temp_r1_2) * 2) =
-                                    *(u16 *) ((u8 *) &data_ov117_020ec0a4 + (temp_r1_2) * 2) | 0x10;
-                                Memo_MarkMissionRead((data_ov117_020ec0a4.base + temp_r0) - 0x1C);
-                                data_ov117_020ed4c0.mode   = 0x4;
-                                data_ov117_020ebfe0.unk_14 = (s16) ((data_ov117_020ec0a4.base + temp_r0) - 0x1C);
+                                missionIndex2 = ((sMemoMissionList.base + button) - 0x1C);
+                                *(u16 *) ((u8 *) &sMemoMissionList + (missionIndex2) * 2) =
+                                    *(u16 *) ((u8 *) &sMemoMissionList + (missionIndex2) * 2) | 0x10;
+                                Memo_MarkMissionRead((sMemoMissionList.base + button) - 0x1C);
+                                sMemoWork.mode       = 0x4;
+                                sMemoRankPage.unk_14 = (s16) ((sMemoMissionList.base + button) - 0x1C);
                                 Memo_OpenCurrentPage();
                             }
                             break;
                         case 0x29:
                         case 0x2A:
                             Sound_PlaySe(0x88);
-                            data_ov117_020ece5c.sel = (s32) ((data_ov117_020ece5c.sel & ~0xFF) | (u8) temp_r0);
-                            if (Memo_ScrollOneStep(temp_r0, &data_ov117_020ed4a8) == 0) {
-                                var_r5 = 0xFFFF;
+                            sMemoCharacterList.sel = (s32) ((sMemoCharacterList.sel & ~0xFF) | (u8) button);
+                            if (Memo_ScrollOneStep(button, &sMemoCharacterScroll) == 0) {
+                                repeatDelay = 0xFFFF;
                             }
                             break;
                         case 0x2B:
-                            var_r5 = 0xFFFF;
-                            Memo_DragScrollbar(&tp, &data_ov117_020ed4a8);
+                            repeatDelay = 0xFFFF;
+                            Memo_DragScrollbar(&tp, &sMemoCharacterScroll);
                             break;
                         case 0x2C:
                         case 0x2D:
                             Sound_PlaySe(0x88);
-                            data_ov117_020ec1c8.unk_8 = (s32) ((data_ov117_020ec1c8.unk_8 & ~0xFF) | (u8) temp_r0);
-                            if (Memo_ScrollOneStep(temp_r0, &data_ov117_020ec1c8) == 0) {
-                                var_r5 = 0xFFFF;
+                            sMemoCharacterView.unk_8 = (s32) ((sMemoCharacterView.unk_8 & ~0xFF) | (u8) button);
+                            if (Memo_ScrollOneStep(button, &sMemoCharacterView) == 0) {
+                                repeatDelay = 0xFFFF;
                             }
                             break;
                         case 0x2E:
-                            var_r5 = 0xFFFF;
-                            Memo_DragScrollbar(&tp, &data_ov117_020ec1c8);
+                            repeatDelay = 0xFFFF;
+                            Memo_DragScrollbar(&tp, &sMemoCharacterView);
                             break;
                         case 0x2F:
                         case 0x30:
@@ -427,19 +424,19 @@ void Memo_TouchLoop(void) {
                         case 0x32:
                         case 0x33:
                         case 0x34:
-                            var_r5 = 0xFFFF;
-                            if (((u32) (((E8 *) &data_ov117_020ece5c)[(s32) ((data_ov117_020ece5c.base + temp_r0) - 0x2F)].w
+                            repeatDelay = 0xFFFF;
+                            if (((u32) (((E8 *) &sMemoCharacterList)[(s32) ((sMemoCharacterList.base + button) - 0x2F)].w
                                         << 0x1E) >>
                                  0x1F) != 0) {
                                 Sound_PlaySe(0x66);
                                 Memo_ClearCharacterMarks();
-                                temp_r9_2 = (data_ov117_020ece5c.base + temp_r0) - 0x2F;
-                                ((E8 *) &data_ov117_020ece5c)[(s32) temp_r9_2].w =
-                                    ((E8 *) &data_ov117_020ece5c)[(s32) temp_r9_2].w | 4;
-                                data_ov117_020ed4c0.mode   = 0x10;
-                                temp_r1_3                  = (data_ov117_020ece5c.base + temp_r0) - 0x2F;
-                                data_ov117_020ed45c.unk_60 = temp_r1_3;
-                                Memo_MarkCharacterRead((u32) (((E8 *) &data_ov117_020ece5c)[(s32) temp_r1_3].w << 0x14) >>
+                                characterRow = (sMemoCharacterList.base + button) - 0x2F;
+                                ((E8 *) &sMemoCharacterList)[(s32) characterRow].w =
+                                    ((E8 *) &sMemoCharacterList)[(s32) characterRow].w | 4;
+                                sMemoWork.mode            = 0x10;
+                                characterIndex            = (sMemoCharacterList.base + button) - 0x2F;
+                                sMemoCharacterPage.unk_60 = characterIndex;
+                                Memo_MarkCharacterRead((u32) (((E8 *) &sMemoCharacterList)[(s32) characterIndex].w << 0x14) >>
                                                        0x17);
                                 Memo_OpenCurrentPage();
                             }
@@ -447,14 +444,14 @@ void Memo_TouchLoop(void) {
                         case 0x35:
                         case 0x36:
                         case 0x37:
-                            var_r5 = 0xFFFF;
+                            repeatDelay = 0xFFFF;
                             Sound_PlaySe(0x82);
-                            data_ov117_020ed45c.unk_60  = -1;
-                            data_ov117_020ed45c.lo      = temp_r0 - 0x35;
-                            data_ov117_020ed45c.b8      = 0;
-                            data_ov117_020ec1c8.unk_224 = (s32) (data_ov117_020ec1c8.unk_224 & ~0x20000);
+                            sMemoCharacterPage.unk_60  = -1;
+                            sMemoCharacterPage.lo      = button - 0x35;
+                            sMemoCharacterPage.b8      = 0;
+                            sMemoCharacterView.unk_224 = (s32) (sMemoCharacterView.unk_224 & ~0x20000);
                             Memo_ClearCharacterMarks();
-                            Memo_SortList(data_ov117_020ed45c.lo);
+                            Memo_SortList(sMemoCharacterPage.lo);
                             Memo_RedrawCharacterNames(0, 1, 0);
                             MIi_CpuClear32(0, G2S_GetBG1ScrPtr(), 0x800);
                             MIi_CpuClear32(0, G2S_GetBG0ScrPtr(), 0x1000);
@@ -462,26 +459,26 @@ void Memo_TouchLoop(void) {
                         case 0x38:
                         case 0x39:
                             Sound_PlaySe(0x88);
-                            data_ov117_020ec7f8.sel = (s32) ((data_ov117_020ec7f8.sel & ~0xFF) | (u8) temp_r0);
-                            if (Memo_ScrollOneStep(temp_r0, &data_ov117_020ece44) == 0) {
-                                var_r5 = 0xFFFF;
+                            sMemoTopicList.sel = (s32) ((sMemoTopicList.sel & ~0xFF) | (u8) button);
+                            if (Memo_ScrollOneStep(button, &sMemoTopicScroll) == 0) {
+                                repeatDelay = 0xFFFF;
                             }
                             break;
                         case 0x3A:
-                            var_r5 = 0xFFFF;
-                            Memo_DragScrollbar(&tp, &data_ov117_020ece44);
+                            repeatDelay = 0xFFFF;
+                            Memo_DragScrollbar(&tp, &sMemoTopicScroll);
                             break;
                         case 0x3B:
                         case 0x3C:
                             Sound_PlaySe(0x88);
-                            data_ov117_020ebff8.unk_8 = (s32) ((data_ov117_020ebff8.unk_8 & ~0xFF) | (u8) temp_r0);
-                            if (Memo_ScrollOneStep(temp_r0, &data_ov117_020ebff8) == 0) {
-                                var_r5 = 0xFFFF;
+                            sMemoTopicText.unk_8 = (s32) ((sMemoTopicText.unk_8 & ~0xFF) | (u8) button);
+                            if (Memo_ScrollOneStep(button, &sMemoTopicText) == 0) {
+                                repeatDelay = 0xFFFF;
                             }
                             break;
                         case 0x3D:
-                            var_r5 = 0xFFFF;
-                            Memo_DragScrollbar(&tp, &data_ov117_020ebff8);
+                            repeatDelay = 0xFFFF;
+                            Memo_DragScrollbar(&tp, &sMemoTopicText);
                             break;
                         case 0x3E:
                         case 0x3F:
@@ -489,33 +486,31 @@ void Memo_TouchLoop(void) {
                         case 0x41:
                         case 0x42:
                         case 0x43:
-                            var_r5 = 0xFFFF;
-                            if (((u32) (((E8 *) &data_ov117_020ec7f8)[(s32) ((data_ov117_020ec7f8.base + temp_r0) - 0x3E)].w
-                                        << 0x1E) >>
+                            repeatDelay = 0xFFFF;
+                            if (((u32) (((E8 *) &sMemoTopicList)[(s32) ((sMemoTopicList.base + button) - 0x3E)].w << 0x1E) >>
                                  0x1F) != 0) {
                                 Sound_PlaySe(0x66);
                                 Memo_ClearTopicMarks();
-                                temp_r9_3 = (data_ov117_020ec7f8.base + temp_r0) - 0x3E;
-                                ((E8 *) &data_ov117_020ec7f8)[(s32) temp_r9_3].w =
-                                    ((E8 *) &data_ov117_020ec7f8)[(s32) temp_r9_3].w | 4;
-                                data_ov117_020ed4c0.mode   = 0x40;
-                                temp_r1_4                  = (data_ov117_020ec7f8.base + temp_r0) - 0x3E;
-                                data_ov117_020ecdf8.unk_60 = temp_r1_4;
-                                Memo_MarkTopicRead((u32) (((E8 *) &data_ov117_020ec7f8)[(s32) temp_r1_4].w << 0x14) >> 0x17);
+                                topicRow                                   = (sMemoTopicList.base + button) - 0x3E;
+                                ((E8 *) &sMemoTopicList)[(s32) topicRow].w = ((E8 *) &sMemoTopicList)[(s32) topicRow].w | 4;
+                                sMemoWork.mode                             = 0x40;
+                                topicIndex                                 = (sMemoTopicList.base + button) - 0x3E;
+                                sMemoTopicPage.unk_60                      = topicIndex;
+                                Memo_MarkTopicRead((u32) (((E8 *) &sMemoTopicList)[(s32) topicIndex].w << 0x14) >> 0x17);
                                 Memo_OpenCurrentPage();
                             }
                             break;
                         case 0x44:
                         case 0x45:
                         case 0x46:
-                            var_r5 = 0xFFFF;
+                            repeatDelay = 0xFFFF;
                             Sound_PlaySe(0x82);
-                            data_ov117_020ecdf8.unk_60 = -1;
-                            data_ov117_020ecdf8.lo     = temp_r0 - 0x41;
-                            data_ov117_020ecdf8.b8     = 0;
-                            data_ov117_020ebff8.unk_14 = (s32) (data_ov117_020ebff8.unk_14 & ~1);
+                            sMemoTopicPage.unk_60 = -1;
+                            sMemoTopicPage.lo     = button - 0x41;
+                            sMemoTopicPage.b8     = 0;
+                            sMemoTopicText.unk_14 = (s32) (sMemoTopicText.unk_14 & ~1);
                             Memo_ClearTopicMarks();
-                            Memo_SortList(data_ov117_020ecdf8.lo);
+                            Memo_SortList(sMemoTopicPage.lo);
                             Memo_RedrawTopicNames(0, 1, 0);
                             MIi_CpuClear32(0, G2S_GetBG1ScrPtr(), 0x800);
                             MIi_CpuClear32(0, G2S_GetBG0ScrPtr(), 0x1000);
@@ -523,14 +518,14 @@ void Memo_TouchLoop(void) {
                         case 0x47:
                         case 0x48:
                             Sound_PlaySe(0x88);
-                            data_ov117_020edf70.sel = (s32) ((data_ov117_020edf70.sel & ~0xFF) | (u8) temp_r0);
-                            if (Memo_ScrollOneStep(temp_r0, &data_ov117_020eee7c) == 0) {
-                                var_r5 = 0xFFFF;
+                            sMemoMonsterList.sel = (s32) ((sMemoMonsterList.sel & ~0xFF) | (u8) button);
+                            if (Memo_ScrollOneStep(button, &sMemoMonsterScroll) == 0) {
+                                repeatDelay = 0xFFFF;
                             }
                             break;
                         case 0x49:
-                            var_r5 = 0xFFFF;
-                            Memo_DragScrollbar(&tp, &data_ov117_020eee7c);
+                            repeatDelay = 0xFFFF;
+                            Memo_DragScrollbar(&tp, &sMemoMonsterScroll);
                             break;
                         case 0x4A:
                         case 0x4B:
@@ -538,53 +533,52 @@ void Memo_TouchLoop(void) {
                         case 0x4D:
                         case 0x4E:
                         case 0x4F:
-                            var_r5 = 0xFFFF;
-                            if (((u32) (((E8 *) &data_ov117_020edf70)[(s32) ((data_ov117_020edf70.base + temp_r0) - 0x4A)].w
+                            repeatDelay = 0xFFFF;
+                            if (((u32) (((E8 *) &sMemoMonsterList)[(s32) ((sMemoMonsterList.base + button) - 0x4A)].w
                                         << 0x1E) >>
                                  0x1F) != 0) {
                                 Sound_PlaySe(0x66);
                                 Memo_ClearMonsterMarks();
-                                temp_r9_4 = (data_ov117_020edf70.base + temp_r0) - 0x4A;
-                                ((E8 *) &data_ov117_020edf70)[(s32) temp_r9_4].w =
-                                    ((E8 *) &data_ov117_020edf70)[(s32) temp_r9_4].w | 4;
-                                data_ov117_020ed4c0.mode   = 0x100;
-                                temp_r1_5                  = (data_ov117_020edf70.base + temp_r0) - 0x4A;
-                                data_ov117_020eee70.unk_20 = temp_r1_5;
-                                Memo_MarkMonsterRead((u32) (((E8 *) &data_ov117_020edf70)[(s32) temp_r1_5].w << 0x14) >> 0x17);
-                                data_ov117_020eee70.f9 = 0;
+                                monsterRow = (sMemoMonsterList.base + button) - 0x4A;
+                                ((E8 *) &sMemoMonsterList)[(s32) monsterRow].w =
+                                    ((E8 *) &sMemoMonsterList)[(s32) monsterRow].w | 4;
+                                sMemoWork.mode          = 0x100;
+                                monsterIndex            = (sMemoMonsterList.base + button) - 0x4A;
+                                sMemoMonsterPage.unk_20 = monsterIndex;
+                                Memo_MarkMonsterRead((u32) (((E8 *) &sMemoMonsterList)[(s32) monsterIndex].w << 0x14) >> 0x17);
+                                sMemoMonsterPage.f9 = 0;
                                 Memo_OpenCurrentPage();
                             }
                             break;
                         case 0x50:
                         case 0x51:
                         case 0x52:
-                            var_r5 = 0xFFFF;
+                            repeatDelay = 0xFFFF;
                             Sound_PlaySe(0x82);
-                            data_ov117_020eee70.unk_20 = -1;
-                            data_ov117_020eee70.lo     = temp_r0 - 0x4A;
-                            data_ov117_020eee70.b8     = 0;
-                            data_ov117_020ec010.b0     = 0;
+                            sMemoMonsterPage.unk_20 = -1;
+                            sMemoMonsterPage.lo     = button - 0x4A;
+                            sMemoMonsterPage.b8     = 0;
+                            sMemoMonsterView.b0     = 0;
                             Memo_ClearMonsterMarks();
-                            Memo_SortList(data_ov117_020eee70.lo);
+                            Memo_SortList(sMemoMonsterPage.lo);
                             Memo_RedrawMonsterNames(0, 1, 0);
                             MIi_CpuClear32(0, G2S_GetBG1ScrPtr(), 0x800);
                             MIi_CpuClear32(0, G2S_GetBG0ScrPtr(), 0x1000);
                             break;
                         case 0x53:
-                            if (data_ov117_020eee70.unk_20 != -1) {
-                                temp_r4 =
-                                    M2C_FIELD(data_02038538, s32 *, 4) + 8 +
-                                    (((u32) (((E8 *) &data_ov117_020edf70)[(s32) data_ov117_020eee70.unk_20].w << 0x14) >>
-                                      0x17)
+                            if (sMemoMonsterPage.unk_20 != -1) {
+                                monsterData =
+                                    M2C_FIELD(gGameData, s32 *, 4) + 8 +
+                                    (((u32) (((E8 *) &sMemoMonsterList)[(s32) sMemoMonsterPage.unk_20].w << 0x14) >> 0x17)
                                      << 5);
-                                var_r5 = 0xFFFF;
+                                repeatDelay = 0xFFFF;
                                 Sound_PlaySe(0x66);
-                                if (M2C_FIELD(temp_r4, u16 *, 0xA) == 0) {
-                                    data_ov117_020eee70.f9 = (data_ov117_020eee70.f9 + 1) & 1;
+                                if (M2C_FIELD(monsterData, u16 *, 0xA) == 0) {
+                                    sMemoMonsterPage.f9 = (sMemoMonsterPage.f9 + 1) & 1;
                                 } else {
-                                    ((B3db6 *) (data_ov117_020eee7c + 0x16))->f9++;
-                                    if (data_ov117_020eee70.f9 == 3) {
-                                        data_ov117_020eee70.f9 = 0;
+                                    ((B3db6 *) (sMemoMonsterScroll + 0x16))->f9++;
+                                    if (sMemoMonsterPage.f9 == 3) {
+                                        sMemoMonsterPage.f9 = 0;
                                     }
                                 }
                             }
@@ -596,62 +590,61 @@ void Memo_TouchLoop(void) {
                         case 0x5A:
                         case 0x5B:
                         case 0x5C:
-                            if (data_ov117_020eee70.unk_20 != -1) {
+                            if (sMemoMonsterPage.unk_20 != -1) {
                                 Sound_PlaySe(0x87);
-                                data_ov117_020ec010.v = temp_r0;
-                                if (Memo_WaitButtonRelease(temp_r0) == 0) {
-                                    data_ov117_020ec010.v = 0;
+                                sMemoMonsterView.v = button;
+                                if (Memo_WaitButtonRelease(button) == 0) {
+                                    sMemoMonsterView.v = 0;
                                 } else {
-                                    data_ov117_020ec010.v = temp_r0;
-                                    Memo_ShowDetailPopup(temp_r0 - 0x55, 0);
-                                    data_ov117_020ec010.v = 0;
+                                    sMemoMonsterView.v = button;
+                                    Memo_ShowDetailPopup(button - 0x55, 0);
+                                    sMemoMonsterView.v = 0;
                                 }
                             }
                             break;
                         case 0x54:
                         case 0x55:
-                            if (data_ov117_020eee70.unk_20 != -1) {
-                                temp_r9_5 = M2C_FIELD(data_02038538, s32 *, 4) + 8;
-                                temp_r8 =
-                                    (u32) (((E8 *) &data_ov117_020edf70)[(s32) data_ov117_020eee70.unk_20].w << 0x14) >> 0x17;
+                            if (sMemoMonsterPage.unk_20 != -1) {
+                                unitTypeTable = M2C_FIELD(gGameData, s32 *, 4) + 8;
+                                monsterType =
+                                    (u32) (((E8 *) &sMemoMonsterList)[(s32) sMemoMonsterPage.unk_20].w << 0x14) >> 0x17;
                                 Sound_PlaySe(0x87);
-                                data_ov117_020ec010.v = temp_r0;
-                                if (Memo_WaitButtonRelease(temp_r0) == 0) {
-                                    data_ov117_020ec010.v = 0;
+                                sMemoMonsterView.v = button;
+                                if (Memo_WaitButtonRelease(button) == 0) {
+                                    sMemoMonsterView.v = 0;
                                 } else {
-                                    data_ov117_020ec010.v = temp_r0;
-                                    temp_r0_6             = *(s32 *) (temp_r9_5 + (temp_r8 << 5));
-                                    if (temp_r0 == 0x54) {
-                                        Memo_ShowDetailPopup(((u32) (temp_r0_6 << 0x12) >> 0x1C) + 8, 0);
+                                    sMemoMonsterView.v = button;
+                                    traitBits          = *(s32 *) (unitTypeTable + (monsterType << 5));
+                                    if (button == 0x54) {
+                                        Memo_ShowDetailPopup(((u32) (traitBits << 0x12) >> 0x1C) + 8, 0);
                                     } else {
-                                        Memo_ShowDetailPopup(((u32) (temp_r0_6 << 8) >> 0x1D) + 0x10, 0);
+                                        Memo_ShowDetailPopup(((u32) (traitBits << 8) >> 0x1D) + 0x10, 0);
                                     }
-                                    data_ov117_020ec010.v = 0;
+                                    sMemoMonsterView.v = 0;
                                 }
                             }
                             break;
                         case 0x5D:
                         case 0x5E:
-                            if (data_ov117_020eee70.unk_20 != -1) {
-                                temp_r8_2 =
-                                    M2C_FIELD(data_02038538, s32 *, 4) + 8 +
-                                    (((u32) (((E8 *) &data_ov117_020edf70)[(s32) data_ov117_020eee70.unk_20].w << 0x14) >>
-                                      0x17)
+                            if (sMemoMonsterPage.unk_20 != -1) {
+                                monsterData2 =
+                                    M2C_FIELD(gGameData, s32 *, 4) + 8 +
+                                    (((u32) (((E8 *) &sMemoMonsterList)[(s32) sMemoMonsterPage.unk_20].w << 0x14) >> 0x17)
                                      << 5);
                                 Sound_PlaySe(0x87);
-                                data_ov117_020ec010.v = temp_r0;
-                                if (Memo_WaitButtonRelease(temp_r0) == 0) {
-                                    data_ov117_020ec010.v = 0x65;
+                                sMemoMonsterView.v = button;
+                                if (Memo_WaitButtonRelease(button) == 0) {
+                                    sMemoMonsterView.v = 0x65;
                                 } else {
-                                    data_ov117_020ec010.v = temp_r0;
-                                    if (temp_r0 == 0x5D) {
-                                        if (M2C_FIELD(temp_r8_2, u16 *, 8) != 0) {
-                                            Memo_ShowDetailPopup(temp_r0 - 0x54, 1);
+                                    sMemoMonsterView.v = button;
+                                    if (button == 0x5D) {
+                                        if (M2C_FIELD(monsterData2, u16 *, 8) != 0) {
+                                            Memo_ShowDetailPopup(button - 0x54, 1);
                                         }
-                                    } else if (M2C_FIELD(temp_r8_2, u16 *, 0xA) != 0) {
-                                        Memo_ShowDetailPopup(temp_r0 - 0x54, 2);
+                                    } else if (M2C_FIELD(monsterData2, u16 *, 0xA) != 0) {
+                                        Memo_ShowDetailPopup(button - 0x54, 2);
                                     }
-                                    data_ov117_020ec010.v = 0x65;
+                                    sMemoMonsterView.v = 0x65;
                                 }
                             }
                             break;
@@ -659,20 +652,20 @@ void Memo_TouchLoop(void) {
                         case 0x23:
                         case 0x24:
                         case 0x25:
-                            if (data_ov117_020ed4c0.mode == 2) {
-                                var_r5 = 0xFFFF;
+                            if (sMemoWork.mode == 2) {
+                                repeatDelay = 0xFFFF;
                                 Sound_PlaySe(0x87);
-                                data_ov117_020ec3f0.unk_2 =
-                                    (u16) ((data_ov117_020ec3f0.unk_2 & ~0x1FE) | ((u32) ((u16) temp_r0 << 0x18) >> 0x17));
-                                if (Memo_WaitButtonRelease(temp_r0) == 0) {
-                                    data_ov117_020ec3f0.unk_2 = (u16) ((data_ov117_020ec3f0.unk_2 & ~0x1FE) | 0xCA);
+                                sMemoMissionPage.unk_2 =
+                                    (u16) ((sMemoMissionPage.unk_2 & ~0x1FE) | ((u32) ((u16) button << 0x18) >> 0x17));
+                                if (Memo_WaitButtonRelease(button) == 0) {
+                                    sMemoMissionPage.unk_2 = (u16) ((sMemoMissionPage.unk_2 & ~0x1FE) | 0xCA);
                                 } else {
-                                    temp_r0_7 = M2C_FIELD(
-                                        (temp_r0 + (data_ov117_020ebfc4 + (data_ov117_020ec3f0.unk_0 * 0x14))), u8 *, -0x1A);
-                                    if (temp_r0_7 != 0) {
-                                        Memo_ShowDetailPopup(temp_r0_7, 3);
+                                    itemId = M2C_FIELD((button + (sMemoMissionRecords + (sMemoMissionPage.unk_0 * 0x14))),
+                                                       u8 *, -0x1A);
+                                    if (itemId != 0) {
+                                        Memo_ShowDetailPopup(itemId, 3);
                                     }
-                                    data_ov117_020ec3f0.unk_2 = (u16) ((data_ov117_020ec3f0.unk_2 & 0xFFFFFE01) | 0xCA);
+                                    sMemoMissionPage.unk_2 = (u16) ((sMemoMissionPage.unk_2 & 0xFFFFFE01) | 0xCA);
                                 }
                             }
                             break;
@@ -682,38 +675,38 @@ void Memo_TouchLoop(void) {
                         case 0x62:
                         case 0x63:
                         case 0x64:
-                            if (data_ov117_020ed4c0.mode == 4) {
+                            if (sMemoWork.mode == 4) {
                                 Sound_PlaySe(0x87);
-                                data_ov117_020ebfe0.unk_16 = (u16) ((data_ov117_020ebfe0.unk_16 & 0xFFFFFE01) |
-                                                                    ((u32) ((u16) temp_r0 << 0x18) >> 0x17));
-                                Memo_HighlightStatRow((data_ov117_020ebfe0.unk_1 + temp_r0) - 0x5F);
-                                if (Memo_WaitButtonRelease(temp_r0) == 0) {
-                                    data_ov117_020ebfe0.unk_16 = (u16) ((data_ov117_020ebfe0.unk_16 & 0xFFFFFE01) | 0xCA);
+                                sMemoRankPage.unk_16 =
+                                    (u16) ((sMemoRankPage.unk_16 & 0xFFFFFE01) | ((u32) ((u16) button << 0x18) >> 0x17));
+                                Memo_HighlightStatRow((sMemoRankPage.unk_1 + button) - 0x5F);
+                                if (Memo_WaitButtonRelease(button) == 0) {
+                                    sMemoRankPage.unk_16 = (u16) ((sMemoRankPage.unk_16 & 0xFFFFFE01) | 0xCA);
                                     Memo_ResetRowPalettes();
                                 } else {
-                                    Memo_ShowDetailPopup((data_ov117_020ebfe0.unk_1 + temp_r0) - 0x5F, 4);
-                                    data_ov117_020ebfe0.unk_16 = (u16) ((data_ov117_020ebfe0.unk_16 & 0xFFFFFE01) | 0xCA);
+                                    Memo_ShowDetailPopup((sMemoRankPage.unk_1 + button) - 0x5F, 4);
+                                    sMemoRankPage.unk_16 = (u16) ((sMemoRankPage.unk_16 & 0xFFFFFE01) | 0xCA);
                                     Memo_ResetRowPalettes();
                                 }
                             }
                             break;
                     }
-                    if (var_r5 == 0xFFFF) {
-                        var_r6 = 1;
+                    if (repeatDelay == 0xFFFF) {
+                        touchHeld = 1;
                     }
                 } else {
-                    if (var_r5 > 0) {
-                        var_r6 = 1;
-                        var_r5 -= 1;
+                    if (repeatDelay > 0) {
+                        touchHeld = 1;
+                        repeatDelay -= 1;
                     } else {
-                        var_r6 = 0;
+                        touchHeld = 0;
                     }
                 }
             }
         } else {
             ResetSel();
-            var_r5 = 0x10;
-            var_r6 = 0;
+            repeatDelay = 0x10;
+            touchHeld   = 0;
         }
     }
 }

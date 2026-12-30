@@ -1,28 +1,28 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
 
-M2C_UNK DWC_AC_GetStatus();                      /* extern */
-s32 DWC_AC_Process();                          /* extern */
-M2C_UNK WifiSetupSignalIcon_Destroy();                      /* extern */
-M2C_UNK WifiSetupApp_SetStateFunc(M2C_UNK *);             /* extern */
-M2C_UNK WifiSetupErrorScreen_SetCode();                      /* extern */
-M2C_UNK WifiSetupSound_Stop();                      /* extern */
-M2C_UNK WifiSetupSound_Play(M2C_UNK);               /* extern */
-M2C_UNK DWCi_TSKlDelete(M2C_UNK, M2C_UNK);      /* extern */
-extern s8 data_ov123_020dfb68;
-extern M2C_UNK WifiSetupConnectionTest_FadeOut;
+s32 DWC_AC_GetStatus();
+s32 DWC_AC_Process();
+s32 WifiSetupSignalIcon_Destroy();
+s32 WifiSetupApp_SetStateFunc(s32 *);
+s32 WifiSetupErrorScreen_SetCode();
+s32 WifiSetupSound_Stop();
+s32 WifiSetupSound_Play(s32);
+s32 DWCi_TSKlDelete(s32, s32);
+extern s8 sConnectionTestDone;
+extern s32 WifiSetupConnectionTest_FadeOut;
 
-void WifiSetupConnectionTest_PollTask(M2C_UNK arg0) {
-    s32 temp_r0;
+void WifiSetupConnectionTest_PollTask(s32 task) {
+    s32 result;
 
-    temp_r0 = DWC_AC_Process();
-    if (temp_r0 == 0) {
+    result = DWC_AC_Process();
+    if (result == 0) {
         return;
     }
     WifiSetupSignalIcon_Destroy();
     WifiSetupSound_Stop();
-    if (temp_r0 > 0) {
-        data_ov123_020dfb68 = 1;
+    if (result > 0) {
+        sConnectionTestDone = 1;
         WifiSetupSound_Play(0x11);
     } else {
         DWC_AC_GetStatus();
@@ -30,5 +30,5 @@ void WifiSetupConnectionTest_PollTask(M2C_UNK arg0) {
         WifiSetupSound_Play(0x12);
     }
     WifiSetupApp_SetStateFunc(&WifiSetupConnectionTest_FadeOut);
-    DWCi_TSKlDelete(0, arg0);
+    DWCi_TSKlDelete(0, task);
 }

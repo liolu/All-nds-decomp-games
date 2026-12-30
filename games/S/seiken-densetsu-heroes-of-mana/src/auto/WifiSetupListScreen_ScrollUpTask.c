@@ -1,48 +1,48 @@
 /* compiler: 1.2/sp3 */
 #include "m2c.h"
+#include "ov123_state.h"
 
-M2C_UNK FX_DivS32(s32, u16);                    /* extern */
-s32 FX_ModS32(u16, M2C_UNK);                    /* extern */
-M2C_UNK WifiSetupCursor_Hide();                      /* extern */
-M2C_UNK WifiSetupListScreen_ShowCursor();                      /* extern */
-M2C_UNK WifiSetupListScreen_PositionRows();                      /* extern */
-M2C_UNK WifiSetupListScreen_DrawRows();                      /* extern */
-M2C_UNK WifiSetupScrollBar_Disable();                      /* extern */
-M2C_UNK WifiSetupScrollBar_Enable();                      /* extern */
-M2C_UNK WifiSetupScrollBar_SetPosition();                      /* extern */
-M2C_UNK DWCi_TSKlDelete(M2C_UNK, M2C_UNK);      /* extern */
-extern u16 data_ov123_020dfb10;
-extern void *data_ov123_020dfb14;
+s32 FX_DivS32(s32, u16);
+s32 FX_ModS32(u16, s32);
+s32 WifiSetupCursor_Hide();
+s32 WifiSetupListScreen_ShowCursor();
+s32 WifiSetupListScreen_PositionRows();
+s32 WifiSetupListScreen_DrawRows();
+s32 WifiSetupScrollBar_Disable();
+s32 WifiSetupScrollBar_Enable();
+s32 WifiSetupScrollBar_SetPosition();
+s32 DWCi_TSKlDelete(s32, s32);
+extern u16 sApListScroll;
 
-void WifiSetupListScreen_ScrollUpTask(M2C_UNK arg0) {
-    s32 temp_r1;
-    s32 var_r5;
+void WifiSetupListScreen_ScrollUpTask(s32 task) {
+    s32 step;
+    s32 remainder;
 
     WifiSetupScrollBar_Disable();
     WifiSetupCursor_Hide();
-    if ((u32) data_ov123_020dfb10 > 4U) {
-        data_ov123_020dfb10 -= 4;
+    if ((u32) sApListScroll > 4U) {
+        sApListScroll -= 4;
     } else {
-        data_ov123_020dfb10 = 0;
+        sApListScroll = 0;
     }
-    var_r5 = FX_ModS32(data_ov123_020dfb10, 0x1C);
-    if (var_r5 == 0x18) {
+    remainder = FX_ModS32(sApListScroll, 0x1C);
+    if (remainder == 0x18) {
         WifiSetupListScreen_DrawRows();
         return;
     }
-    if (var_r5 > 0x18) {
-        temp_r1 = 0x1C - var_r5;
-        data_ov123_020dfb10 += temp_r1;
-        var_r5 = 0;
+    if (remainder > 0x18) {
+        step = 0x1C - remainder;
+        sApListScroll += step;
+        remainder = 0;
     }
     WifiSetupListScreen_PositionRows();
-    if (var_r5 != 0) {
+    if (remainder != 0) {
         return;
     }
-    FX_DivS32(data_ov123_020dfb10 * M2C_FIELD(data_ov123_020dfb14, u8 *, 0x53), M2C_FIELD(data_ov123_020dfb14, u16 *, 0x40));
+    FX_DivS32(sApListScroll * sApList->unk_53, sApList->scrollRange);
     WifiSetupScrollBar_SetPosition();
     WifiSetupScrollBar_Enable();
     WifiSetupListScreen_ShowCursor();
-    M2C_FIELD(data_ov123_020dfb14, s32 *, 0x38) = 0;
-    DWCi_TSKlDelete(0, arg0);
+    sApList->isScrolling = 0;
+    DWCi_TSKlDelete(0, task);
 }

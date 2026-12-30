@@ -8,40 +8,40 @@ extern u8 data_ov123_020dad70;
 typedef struct {
     s32 f0, f4, f8, fc, f10, f14, f18;
 } S;
-s32 gpiProfileListAdd(s32 *arg0, s32 arg1) {
-    S s;
-    s32 out;
-    volatile s32 *q;
-    u8 *temp_r6;
+s32 gpiProfileListAdd(s32 *connection, s32 profileId) {
+    S profile;
+    s32 found;
+    volatile s32 *words;
+    u8 *profileList;
 
-    temp_r6 = (u8 *) (*arg0 + 0x428);
-    if (arg1 <= 0) {
+    profileList = (u8 *) (*connection + 0x428);
+    if (profileId <= 0) {
         __msl_assertion_failed(&data_ov123_020dad68, &data_ov123_020dad70, 0, 0x2B5);
     }
-    if (arg1 <= 0) {
+    if (profileId <= 0) {
         return 0;
     }
-    if (gpiGetProfile(arg0, arg1, &out) != 0) {
-        return out;
+    if (gpiGetProfile(connection, profileId, &found) != 0) {
+        return found;
     }
-    q     = (volatile s32 *) &s;
-    q[0]  = 0;
-    q[1]  = 0;
-    q[2]  = 0;
-    q[3]  = 0;
-    q[4]  = 0;
-    q[5]  = 0;
-    q[6]  = 0;
-    s.f0  = arg1;
-    s.f4  = 0;
-    s.fc  = 0;
-    s.f10 = 0;
-    s.f18 = 0;
-    s.f14 = 0;
-    TableEnter(*(s32 *) temp_r6);
-    *(s32 *) (temp_r6 + 4) = *(s32 *) (temp_r6 + 4) + 1;
-    if (gpiGetProfile(arg0, arg1, &out) != 0) {
-        return out;
+    words       = (volatile s32 *) &profile;
+    words[0]    = 0;
+    words[1]    = 0;
+    words[2]    = 0;
+    words[3]    = 0;
+    words[4]    = 0;
+    words[5]    = 0;
+    words[6]    = 0;
+    profile.f0  = profileId;
+    profile.f4  = 0;
+    profile.fc  = 0;
+    profile.f10 = 0;
+    profile.f18 = 0;
+    profile.f14 = 0;
+    TableEnter(*(s32 *) profileList);
+    *(s32 *) (profileList + 4) += 1;
+    if (gpiGetProfile(connection, profileId, &found) != 0) {
+        return found;
     }
     return 0;
 }

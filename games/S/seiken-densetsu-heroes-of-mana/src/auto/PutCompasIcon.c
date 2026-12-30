@@ -1,31 +1,16 @@
 /* compiler: 2.0/sp1p5 -profile */
+#include "game_state.h"
 #include "m2c.h"
-typedef struct Icon {
-    u8 pad0[0x3e];
-    u8 b3e;
-    u8 pad1[0x39];
-    void *p78;
-} Icon;
-typedef struct {
-    u8 pad[0x20];
-    u32 atai : 3;
-    u32 pad20 : 29;
-    u8 pad2[0xec];
-    Icon *icon;
-    u8 pad3[0x18];
-    s32 f12c;
-} G;
-extern G *data_ov000_0204d468;
-extern u8 *data_ov000_0204d46c;
+extern DisplayWork *gDisplay;
 s32 GetCompasIconAtai(void);
-Icon *SetStatusIcon(s32, s32, s32, s32, s32, s32, s32, u8 *, s32, s32);
+CompassIcon *SetStatusIcon(s32, s32, s32, s32, s32, s32, s32, u8 *, s32, s32);
 void PutCompasIcon(s32 n) {
-    if (data_ov000_0204d468->icon == 0) {
-        data_ov000_0204d468->atai      = GetCompasIconAtai();
-        data_ov000_0204d468->icon      = SetStatusIcon(0xffb5, data_ov000_0204d468->atai + 0xe, 0x10, 0x10,
-                                                       *(u16 *) (data_ov000_0204d46c + n * 0x4b0 + 0x56c), 0, 0,
-                                                       (u8 *) data_ov000_0204d468 + 0x78c, data_ov000_0204d468->f12c, n);
-        data_ov000_0204d468->icon->p78 = &data_ov000_0204d468->icon;
-        data_ov000_0204d468->icon->b3e |= 0x80;
+    if (gBattle->compassIcon == 0) {
+        gBattle->compassDir = GetCompasIconAtai();
+        gBattle->compassIcon =
+            SetStatusIcon(0xffb5, gBattle->compassDir + 0xe, 0x10, 0x10, *(u16 *) (((u8 *) gDisplay) + n * 0x4b0 + 0x56c), 0,
+                          0, (u8 *) gBattle + 0x78c, gBattle->iconObjData0, n);
+        gBattle->compassIcon->unk_78 = &gBattle->compassIcon;
+        gBattle->compassIcon->unk_3E |= 0x80;
     }
 }

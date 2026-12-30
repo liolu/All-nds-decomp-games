@@ -1,17 +1,25 @@
 #include "m2c.h"
 
-void *MSL_OperatorNew(M2C_UNK);                       /* extern */
-extern M2C_UNK data_ov004_020cec88;
+typedef struct {
+    void *vtable;
+    u8 pad_4[0x14];
+    s32 unk_18;
+    s32 unk_1C;
+    s32 unk_20;
+} CameraMotionEvent;
+
+void *MSL_OperatorNew(s32);
+extern M2C_UNK gCameraMotionEventVtable;
 
 void CameraMotionEventClass_CreateInstance(void) {
-    void *temp_r0;
+    CameraMotionEvent *obj;
 
-    temp_r0 = MSL_OperatorNew(0x28);
-    if (temp_r0 == NULL) {
+    obj = MSL_OperatorNew(0x28);
+    if (obj == NULL) {
         return;
     }
-    M2C_FIELD(temp_r0, M2C_UNK **, 0) = &data_ov004_020cec88;
-    M2C_FIELD(temp_r0, s32 *, 0x18)   = 0;
-    M2C_FIELD(temp_r0, s32 *, 0x1C)   = 0;
-    M2C_FIELD(temp_r0, s32 *, 0x20)   = 0;
+    obj->vtable = &gCameraMotionEventVtable;
+    obj->unk_18 = 0;
+    obj->unk_1C = 0;
+    obj->unk_20 = 0;
 }

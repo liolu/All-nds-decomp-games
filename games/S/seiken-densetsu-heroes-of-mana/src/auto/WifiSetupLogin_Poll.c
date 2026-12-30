@@ -1,15 +1,16 @@
 #include "m2c.h"
+#include "ov123_class_state.h"
 
-s32 WifiSetupLogin_Poll(void *arg0) {
-    s32 var_r0;
+s32 WifiSetupLogin_Poll(WifiSetupLogin *self) {
+    s32 status;
 
-    if (M2C_FIELD(arg0, u8 *, 0xEB0) != 0) {
-        if (M2C_FIELD(arg0, s32 *, 0xEB4) == 0) {
-            var_r0 = 1;
+    if (M2C_FIELD(self, u8 *, 0xEB0) != 0) {
+        if (self->unk_EB4 == 0) {
+            status = 1;
         } else {
-            var_r0 = 3;
+            status = 3;
         }
-        return var_r0;
+        return status;
     }
     return 0;
 }

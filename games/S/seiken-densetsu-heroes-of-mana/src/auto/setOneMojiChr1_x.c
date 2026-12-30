@@ -25,7 +25,7 @@ typedef struct FontG {
 
 u16 *ReadOneFontData(s32, void *);
 void OS_FreeToHeap(u32, s32, void *);
-extern FontG *data_ov000_0204d470;
+extern FontG *gMessage;
 
 s32 setOneMojiChr1_x(s32 ch, s32 pal, u32 *out, s32 xo, s32 sz) {
     u32 row[16];
@@ -55,15 +55,15 @@ s32 setOneMojiChr1_x(s32 ch, s32 pal, u32 *out, s32 xo, s32 sz) {
         row[i] = 0;
     }
     wcol = (8 - xo) * sz / (sz - 1);
-    if (data_ov000_0204d470->f338_1) {
-        n     = (data_ov000_0204d470->f204[(u32) ch >> 1] >> ((ch & 1) << 2)) & 0xF;
-        glyph = ReadOneFontData(ch, data_ov000_0204d470->f1f0);
-    } else if (data_ov000_0204d470->f338_0 && (u32) ch < 0x100) {
-        n     = (data_ov000_0204d470->f1e4[(u32) ch >> 1] >> ((ch & 1) << 2)) & 0xF;
-        glyph = ReadOneFontData(ch, data_ov000_0204d470->f1d0);
+    if (gMessage->f338_1) {
+        n     = (gMessage->f204[(u32) ch >> 1] >> ((ch & 1) << 2)) & 0xF;
+        glyph = ReadOneFontData(ch, gMessage->f1f0);
+    } else if (gMessage->f338_0 && (u32) ch < 0x100) {
+        n     = (gMessage->f1e4[(u32) ch >> 1] >> ((ch & 1) << 2)) & 0xF;
+        glyph = ReadOneFontData(ch, gMessage->f1d0);
     } else {
-        n     = (data_ov000_0204d470->f1c4[(u32) ch >> 1] >> ((ch & 1) << 2)) & 0xF;
-        glyph = ReadOneFontData(ch, data_ov000_0204d470->f1b0);
+        n     = (gMessage->f1c4[(u32) ch >> 1] >> ((ch & 1) << 2)) & 0xF;
+        glyph = ReadOneFontData(ch, gMessage->f1b0);
     }
     total = n;
     gcur  = glyph;

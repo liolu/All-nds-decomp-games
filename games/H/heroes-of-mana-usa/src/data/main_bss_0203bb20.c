@@ -2,5 +2,5 @@
 #include "m2c.h"
 
 u32 any_recv_bitmap[1];
-u32 data_0203bb24[7];
+u32 sMbFileNo[7];
 u32 sUnlockFunc[16];

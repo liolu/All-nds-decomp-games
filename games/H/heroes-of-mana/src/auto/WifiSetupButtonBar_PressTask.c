@@ -1,54 +1,39 @@
 /* compiler: 1.2/sp3 */
-/* near start: 15 diffs with profile "1.2/sp3 -O2,p" */
 #include "m2c.h"
-
-typedef struct {
-    s32 p[4];
-    s32 w10;
-    u16 cnt;
-    s8 f16;
-    u8 f17;
-} G;
-
-typedef struct {
-    u16 a;
-    u16 b;
-} Pr;
+#include "ov123_state.h"
 
 void WifiSetupButtonBar_SetY(u16);
 void WifiSetupOamBlock_SetPriority(s32, s32, s32);
 s32 WifiSetupOamBlock_GetOam(s32, s32);
 void WifiSetupOamTemplate_Copy(s32, u8, s32);
 void DWCi_TSKlDelete(s32, s32);
-extern Pr data_ov123_020d7968;
-extern u8 data_ov123_020d7970[];
-extern u8 data_ov123_020d7980[];
-extern G *data_ov123_020e4568;
+extern u8 sButtonBarCountTable[];
+extern u8 sButtonBarGfxTable[];
 
 void WifiSetupButtonBar_PressTask(s32 arg) {
     s32 n;
     s32 i;
     u8 id;
-    data_ov123_020e4568->cnt = data_ov123_020e4568->cnt + 1;
-    if (data_ov123_020e4568->cnt < 0x10) {
+    sButtonBar->frameCount += 1;
+    if (sButtonBar->frameCount < 0x10) {
         return;
     }
     i = 0;
-    n = data_ov123_020d7970[data_ov123_020e4568->f17];
+    n = sButtonBarCountTable[sButtonBar->barType];
     if (n > 0) {
         do {
-            id = *(data_ov123_020d7980 + data_ov123_020e4568->f17 * 2 + i);
-            WifiSetupOamTemplate_Copy(0, id, WifiSetupOamBlock_GetOam(data_ov123_020e4568->p[i], 0));
-            WifiSetupOamBlock_SetPriority(data_ov123_020e4568->p[i], -1, 1);
+            id = *(sButtonBarGfxTable + sButtonBar->barType * 2 + i);
+            WifiSetupOamTemplate_Copy(0, id, WifiSetupOamBlock_GetOam(sButtonBar->slot[i], 0));
+            WifiSetupOamBlock_SetPriority(sButtonBar->slot[i], -1, 1);
             i++;
         } while (i < n);
     }
-    WifiSetupButtonBar_SetY(data_ov123_020d7968.b);
-    data_ov123_020e4568->cnt = 0;
-    data_ov123_020e4568->f16 = -1;
-    if (data_ov123_020e4568->w10 == 0) {
+    WifiSetupButtonBar_SetY(sButtonBarBasePos.shownY);
+    sButtonBar->frameCount = 0;
+    sButtonBar->selected   = -1;
+    if (sButtonBar->unk_10 == 0) {
         return;
     }
-    data_ov123_020e4568->w10 = 0;
+    sButtonBar->unk_10 = 0;
     DWCi_TSKlDelete(0, arg);
 }

@@ -1,20 +1,20 @@
 #include "m2c.h"
+#include "ov113_state.h"
 
-M2C_UNK MIi_CpuClear16(M2C_UNK, s32, M2C_UNK);      /* extern */
-M2C_UNK MIi_CpuCopy16(s32, s32, M2C_UNK);           /* extern */
-s32 G2_GetBG1ScrPtr();                                /* extern */
-extern M2C_UNK data_ov113_020e4944;
+s32 MIi_CpuClear16(s32, s32, s32);
+s32 MIi_CpuCopy16(s32, s32, s32);
+s32 G2_GetBG1ScrPtr();
 
 void Title_InitBg1ByMode(void) {
-    u32 temp_r0;
+    u32 menuMode;
 
-    temp_r0 = (u32) M2C_FIELD(&data_ov113_020e4944, u32 *, 0x410) >> 0x10;
-    switch (temp_r0) {                              /* irregular */
+    menuMode = ((u32) sTitleWork.bits_410) >> 0x10;
+    switch (menuMode) {                              /* irregular */
         case 1:
             MIi_CpuClear16(0, G2_GetBG1ScrPtr(), 0x800);
             return;
         case 2:
-            MIi_CpuCopy16(M2C_FIELD(&data_ov113_020e4944, s32 *, 0x424), G2_GetBG1ScrPtr(), 0x800);
+            MIi_CpuCopy16(sTitleWork.screenBuffer3, G2_GetBG1ScrPtr(), 0x800);
             return;
     }
 }

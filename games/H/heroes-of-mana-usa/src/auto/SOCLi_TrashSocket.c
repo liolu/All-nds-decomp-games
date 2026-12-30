@@ -1,19 +1,19 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-s32 OS_DisableInterrupts();                                /* extern */
-M2C_UNK OS_RestoreInterrupts(s32);                         /* extern */
-M2C_UNK SOCLi_CleanupSocket();                      /* extern */
-extern s32 data_ov123_020e0a54;
+s32 OS_DisableInterrupts();
+s32 OS_RestoreInterrupts(s32);
+s32 SOCLi_CleanupSocket();
+extern s32 sSocketTrashList;
 
 void SOCLi_TrashSocket(void) {
-    s32 temp_r5;
+    s32 irqState;
 
-    temp_r5 = OS_DisableInterrupts();
-    if (data_ov123_020e0a54 != 0) {
+    irqState = OS_DisableInterrupts();
+    if (sSocketTrashList != 0) {
         do {
             SOCLi_CleanupSocket();
-        } while (data_ov123_020e0a54 != 0);
+        } while (sSocketTrashList != 0);
     }
-    OS_RestoreInterrupts(temp_r5);
+    OS_RestoreInterrupts(irqState);
 }

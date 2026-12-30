@@ -15,11 +15,11 @@ struct VC0 {
     virtual void f12();
     virtual void f13();
     virtual void f14();
-    virtual M2C_UNK f15();
+    virtual s32 f15();
 };
 
-extern "C" void *data_ov123_020e47e8;
+extern "C" void *sWifiSystem;
 
 extern "C" void WifiSetupSystem_GetSavedUserScore(void) {
-    ((VC0 *) ((u8 *) data_ov123_020e47e8 + 0xEFC))->f15();
+    ((VC0 *) ((u8 *) sWifiSystem + 0xEFC))->f15();
 }
